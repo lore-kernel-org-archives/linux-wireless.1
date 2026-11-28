@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795908726;
-	b=V+RB6JNOuL7qS/qbNnkTki6ZyPKeIYyjrCJpqGKVJ9e8m9xdmPGCOVauCcDoDPcuIfST
-	 l7onQodw26o+8kqz5c9qO/CJyLEnqSbVxz5uRSw3klpLTKcpfshbmY/gr1NWTvUZDrKIJ
-	 PQgVSeqL600ILoY8Y4iSYMFL6YT3q1qRSOW4jkAzugHl1D+FjcOCEaeW1GpVw3hdbwquV
-	 KQAUNPRQYn1p0W74FyywlbukMocIHpGeRMW3WN7r5QLK3hpzVu8zNx7goywU95kCaGm/8
-	 Rfob7giGsxGhw8F5mXYX3hXm/+uH0UhHV12ySr1eUXlZutDckgtYqg5ygtSZaTUclEg==
+	t=1795908728;
+	b=iWMN6K/lWti1jzCFG8ahmKHrv9vv9BPs0OOsMnTY6iqWp4BcW2j33THbFg6qEru0Hb1r
+	 MfLydvMxL1KD/GKdC04nzIw9d1olMB61wnBdPkgLv3nwCgYkAO8XDRWbxP0BGKqylqPWT
+	 pmz1WVoc7ZwbHW41fY3ZIkBn5344Qo5/XGaaagnTiqSAMKO/2dSh7psiNMvhAc3S01cKY
+	 kLlfRHxbdoOZNALiBHemvtkqU8Eg4pcVW58kiit8Aj8+UjwwtYfdyWUKgzAwRYnc5+Urj
+	 0yaOIXG1Ofkt0mh5hStSmp5PZX7k7lIX+1MVDkNldjmCydCmUe/mGqbMCsdV65iI8OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908726;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795908728;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ggv2Qi+HXuuuJJl3nV88qdfs5JqOReglAjB9p0WG8wA=;
-	b=c/aH7+kmx3qBXSULudKlAz4lp/2sBfZggGRWDhpjmnPqhOdgVXlC8dif2njkMLguUGiG
-	 77jkb6xeiQKrb2MaArjduu/mcI2uM3ESt0aa1VYi64waH+VuWCXrM8AyYWJX/M1DlV+kN
-	 plIrYNNmHe8P2ru27+zTRLIRw2vlo6vpnDsaZt/GnegmMw0bmk9tIs6bURQPiFV1q8Jpr
-	 6jJzqK6mkV4rpMLnBnqCvhPOXzZ+0IYsCkN9hc/z8ecVuIZzjU3m5OLZ8WE4Et4cNMsAo
-	 pRyk2ZR3YkZtQ8ETYcy3ojdFszXj5N0NKQ8cw/t7YWWPSHJ+I8NJ9j+bxparAGmvacg==
+	bh=0sJOIclZ9qDMkXfjnmZ5zUNtX2TuAoksMmtGZfqm8lo=;
+	b=vY5m0Q851smMvdp5GK/e+75jxp0rWmmDuVa5I3Q70qAJ4a0i1LSwcHvjSDGGSjctHDt/
+	 MDnrX/Vkve6WKNGdkbX4cQ4kg66ZiRTc3gRhNNJz/BroHMwk2GRGr2ESikb6aLm2L5poB
+	 mM36xh7Rnk09hbSjnDH3A3wkCyOJZUT4QH7QDcxvichrA729LtVYubHxT8K4GWINJ2wNb
+	 jHqCRHdsPtN1Sc6u4xAFnRW0VYkVwLeKgrmTuQaiRQ77NgnS4JKV/+p+5U5rg9ChbLB7G
+	 t2iH9s9UiSgrNKypgpFmHu1fBAjo/5wnRM7k/JT827014TdP8oPk3ZXgeM1wcrmXucQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V3j4ffQN;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXrvbCdj;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CE4D606A321
-	for <linux-wireless@vger.kernel.org>; Sat, 28 Nov 2026 23:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CE4D606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55E3606A333
+	for <linux-wireless@vger.kernel.org>; Sat, 28 Nov 2026 23:32:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E55E3606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V3j4ffQN
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-498f5fa5103so5431067f8f.2
-        for <linux-wireless@vger.kernel.org>; Sat, 28 Nov 2026 15:32:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tXrvbCdj
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so5036439f8f.0
+        for <linux-wireless@vger.kernel.org>; Sat, 28 Nov 2026 15:32:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795908724; x=1796513524; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795908726; x=1796513526; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ggv2Qi+HXuuuJJl3nV88qdfs5JqOReglAjB9p0WG8wA=;
-        b=V3j4ffQN0Q234e14Rzb16gyl5/qSDAEFfgHHgTCnYYLcp8gBxY6cBYs4ERWT00NObJ
-         G+eSdIxwNeNZ9eZH+867gOpv4Juisw3GookkH5ftc6FjA5V5NxiKMxuaA7mSRPW05OMb
-         Pd7KawFY9IpR314AbBr16uskHps3j7Uabd7fmcOtpB9ecaFTYlMrMjqSEGS67QEs2TNd
-         76PlFhuQbzPcGURN2MvIB2JSdOKllKzubTy7dqD9EHFwXNj1AUAAACQpffehRVkOPuja
-         Vvnc0hpVAfJRwlbzYFQtNCX0xNVHDEkDaAU6FFhTmzHz3iCsT5wD7QV5Ckti/na9jUfB
-         Cicg==
+        bh=0sJOIclZ9qDMkXfjnmZ5zUNtX2TuAoksMmtGZfqm8lo=;
+        b=tXrvbCdjhhGr54G88EJquyM4WHyiRMPvBmULZq3zGwjTjE6tPdy4vWKduKA8fbm1AR
+         k88910OIpLatUHTut/mOgMr1sQQvcJPn3qV+claKfot683HlGcK7JueoRAGURPXhQjo8
+         dLgJbsL7DrazvQvsbgWGvOJJKZHiHpDbY7KitB4Xum2nplZUPpP/aIxPgWxgIP+K02cv
+         mv6hyHHFo5j0sNOUuzzkfEI118vhbE7+6MuGss45jdP4NulhQkB5dshN0AgWkSt8tCWK
+         mBqKSdkHECfeHSJt/YEhbuR8f1pktJwN6HQZEzoVioqwcLsxptSs/jCi+46xSeoZE/rC
+         1Oyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795908724; x=1796513524;
+        d=1e100.net; s=20260707; t=1795908726; x=1796513526;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ggv2Qi+HXuuuJJl3nV88qdfs5JqOReglAjB9p0WG8wA=;
-        b=kgYzaGzLZ4blBgEWttdxXBXSuxNnSsmlpW/okVge17mffWHskTG223aOChBEZJDDtK
-         HXTto+KZkohK+nnR/7MT3oldJ3nuHyoXxE0V8MK8rRerlfq6qDZ7P3kIJgix+ldAIwxw
-         ZMFiIEpruFiOffwGFsZOnPfF8MQMlv714qhprD7UpKJrxO9145L22U/LzhtXKRKw3s1p
-         FvjzjQxgY1KTZhR36lMmN+e8VL9RJ4ua9rg/jIcPR+2crmYbgZte+vFULVuJUyYebeD5
-         4J9azoVSmhni/a38PuIIpeQUVP50zpeUrTXHdB7m3ipFgTFXwrXXLNnTmILzZBT+Rz8g
-         4DLg==
-X-Forwarded-Encrypted: i=1; AL+hErEaMQ9w+eUTOsWECyCObK7UXTBs0CMxWK4Cow61ARX9WIOIxpt7ysK/94L3Ak9n0l2L4A831VSpk4X4L809IA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9kiV3N4Ef9j//PpY8Whl9zWC2rJTIOh8iBTRXObsmKIxXBdxlG
-	5Wgwph12hXISOgKjjc/7mbgKcP0zRjPfsE4zsA2B2n6QnQQKiKHGU6zC
-X-Gm-Gg: AZFdTZfPj1gY+mpZ1IevXNEZfk/BHmMGVRcTajtjLs4ZECsQW1LoMGNLH5V2OT9ddWw
-	/tJew9KUS1igqQtbFffsS18YkT02DQfrpfKisLX+2rdxEqxnN5XVrNjm2iZK5xdn13XirkXVpw6
-	TAW1PGwQQQjf+ONOc7XyXTRckFpBbgQ9CMSd77pzjCs4pxg+6TgopvZzCLQNcIzB3HDLpoPDFVQ
-	njXPnClqOzMNdpIiWo+3R90Yk95HPHc8A1YX9W1aOP91bGYRbbzsIz2mt5ItJWHjttSNYDRrEal
-	GuAeWib7sbteib/e0HO/4zR/bA5kBIAA2Xp3AYMbSTYrZL1jRL/tA0lZnCPNS8rb52PzSu4fqTi
-	wXGnr1qDjZ2s8b9Q2Qq8ZYzbwBrJsq+X+KRkUpzv24ECX8EZwu63IYDczPJNesU9dIcO6BLnAiW
-	CSfClygSgkR3gnvAZNaucVxSoCz5oFFyS9p9rpArhJbLErUPvzJFsyi2lLJIka7Md1WDE2ORkHg
-	G3Q+YmAgYOknDy6eH8YtlEzFY3SgxMqQFs2CGT+U+FIsgykbhgZFy8W5l51B+gH3Y8PCKUrKfB5
-	jqeSRfWJPAcJ+Nw6y7qjemQQUBHeIaOQC2pIKCQpTyn0cMJMsbP9DEVa9tOu6UJ2b3o0PNUASrk
+        bh=0sJOIclZ9qDMkXfjnmZ5zUNtX2TuAoksMmtGZfqm8lo=;
+        b=Sp9w+u4J4WNWwcuetwk6P2It5etS3i/vssYYhn/dnKvDlDxR0qNQr6edrr662+Yvv9
+         TiK21nY2SUTChziMxX7+lyN1fKzXzpx4xjrQVwtNvW/B3W8xi7+GtBvw2NC19WOQNhhT
+         hgHioAFf62veUb5css6FIrayi3WAjTSxZxSnoRi3CiYG3xx53FR0fZ8b1tkDWhHSj2kr
+         tcCO6JxC4oXM6dEh5EA+8GGSc9sEvPl8HwUc02aXqmztxLxj04BVIDDWS3xK3uzwRhHu
+         lCBqE/qqnOjc/zK1dQyl6PyYVzDtEJ0/ju6RZXNciM0njFs0tSp8IdSHrTIu2xTwQCxY
+         qVHA==
+X-Forwarded-Encrypted: i=1; AL+hErFw1PxTwnCsHPfTrRvSTyEMgdGYEPVfHhdJ6e5LbTrBAenjKsn5Y/167vitk4IYBsMualsdzmQcBLLsV3UAkg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/I0DdqyGg4hwXOyK4TtaY7pGXhQPzsVJNL13rfCAH1Xu3m6p4A
+	pmfsUnaUZYOfYUAZXpS+B+MfVhUt/cHnydNK2FnVepw3+2qLpyj0SKmh
+X-Gm-Gg: AZFdTZeBNrOnKuzJT8IT/Ztki8KkPWcAMVqiijcYNlkdkENSxj9+BTBiR0kuAVhfmed
+	7bFO5CtDn4m+1UEITCAq0uTavPAL83i1Un4eOH08bbcvFnl8ToMVyV6QkyfupPl34cvAbedQSh1
+	4iN39Ws0T45rqcXj92VZsEULm7SWwv6iKSYBZNZNRWdiUAbsAbtwNPRIb5vyFFcSzjvqqxPWoSA
+	GtVKBsMsC+swQBgaVC1c+TsOHKokbT4MgtcTgRfrgOdOXewxWU7BGAbCvv3PviJieK2GGs91pGk
+	pFcSBoDY8jxpBqDC6zQ0RXP0/6RvfpJE2RLwrCeH9TpZzjecQk2kiogWyw+ap4ecAM7zlCv5A7d
+	BE35pel7y/HXvKR9kmIoM+sI1CyaGrd10rMDKsZe23cvnlfGaxhb7IfK1sidX95WKNacagbvXqy
+	A13MoW4giHxON+SXTmhmKPUuH3S2Kqt4woZJMU6u0umqzyazkoyQwT7ECzQXefBTHvy42jg6z4J
+	sLNXI26gJcctD5JhvypkTLoC4XDdEghbfZGL1cI3hDIPHIhWRnZldR6eDYO2VG3WvWItFht/8sU
+	3oPqqv1Yfqqs35rNzt9T+IkXt6wGC3DPHaKhb6x6U5dOFSa6sVdHQqrqC/QA9+4VYgkPgxicTGY
 	=
-X-Received: by 2002:a05:6000:4616:b0:48d:e61d:68da with SMTP id ffacd0b85a97d-4abb3678783mr48359635f8f.20.1795908724404;
-        Sat, 28 Nov 2026 15:32:04 -0800 (PST)
+X-Received: by 2002:a5d:5d0c:0:b0:4c4:64b0:9379 with SMTP id ffacd0b85a97d-4c464b0954bmr519775f8f.57.1795908726256;
+        Sat, 28 Nov 2026 15:32:06 -0800 (PST)
 Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm10540130f8f.53.2026.11.28.15.32.02
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4bef07f9e0dsm10540130f8f.53.2026.11.28.15.32.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 15:32:04 -0800 (PST)
+        Sat, 28 Nov 2026 15:32:05 -0800 (PST)
 From: Vladimir Bely <vlwwwwww@gmail.com>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
 	Jeff Johnson <jjohnson@kernel.org>
@@ -86,9 +86,9 @@ Cc: wcn36xx@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH ath-next 2/3] wifi: wcn36xx: track WoWLAN GTK offload validity and skip with MFP
-Date: Sun, 29 Nov 2026 02:31:56 +0300
-Message-ID: <20261128233157.966718-3-vlwwwwww@gmail.com>
+Subject: [PATCH ath-next 3/3] wifi: wcn36xx: enable MFP (802.11w) support
+Date: Sun, 29 Nov 2026 02:31:57 +0300
+Message-ID: <20261128233157.966718-4-vlwwwwww@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261128233157.966718-1-vlwwwwww@gmail.com>
 References: <20261128233157.966718-1-vlwwwwww@gmail.com>
@@ -103,115 +103,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wcn36xx_set_rekey_data() sets vif_priv->rekey_data.valid = true, but
-the flag is never cleared on disconnect or checked in wcn36xx_suspend()
-and wcn36xx_resume(). As a result, firmware GTK offload is enabled even
-on open networks or with stale KEK/KCK data from a previous association.
+wcn36xx does not currently advertise IEEE80211_HW_MFP_CAPABLE or BIP
+cipher suites, which prevents connecting to networks requiring 802.11w
+Management Frame Protection (MFP), including WPA3-SAE, OWE, and
+WPA2-PSK-SHA256 with MFPR (cfg80211 rejects IGTK installation with
+-EINVAL).
 
-Check vif_priv->rekey_data.valid before enabling/disabling GTK offload
-during suspend/resume, and clear it on disassociation/BSSID teardown.
-Additionally, skip enabling firmware GTK offload when MFP is active
-(sta->mfp), as BIP/IGTK is handled in software by mac80211 and older
-WCNSS firmware cannot safely offload SAE or IGTK rekeying; waking the
-host on group rekey frames lets wpa_supplicant and mac80211 update both
-GTK and IGTK consistently.
+Enable MFP using mac80211 software crypto for protected management
+frames while keeping data frames on the hardware DPU, following the
+same pattern as ath9k, ath5k, carl9170, and rtl8xxxu:
+- Advertise IEEE80211_HW_MFP_CAPABLE and the four BIP cipher suites
+  (AES-CMAC, BIP-CMAC-256, BIP-GMAC-128, BIP-GMAC-256) in
+  wcn36xx_init_ieee80211().
+- Return -EOPNOTSUPP without logging an error for BIP ciphers in
+  wcn36xx_set_key() so mac80211 installs them as software keys.
+- Set IEEE80211_KEY_FLAG_SW_MGMT_TX on CCMP keys during SET_KEY so
+  mac80211 encrypts unicast robust management frames in software,
+  matching wcn36xx_set_tx_mgmt() which always sets bd->dpu_ne = 1.
+
+Note that WCN36XX_TXBD_SSN_FILL_DPU_NON_QOS in wcn36xx_set_tx_mgmt()
+does not invalidate CCMP or BIP MICs, since the 802.11 sequence number
+is masked out of CCMP AAD and excluded from BIP AAD. Using software
+crypto for low-rate management frames works uniformly across WCN36xx
+firmware versions and supports all four BIP ciphers.
+
+Tested on Samsung Galaxy A3 (SM-A300F, MSM8916, WCN3620, firmware
+CNSS-PR-2-0-1-c8-00048) across Open, OWE, WPA2-PSK-TKIP,
+WPA2-PSK-CCMP, WPA2-PSK-SHA256 with MFPR, WPA2/WPA3-Transition (both
+PSK and SAE), and WPA3-SAE/SAE-EXT-KEY networks, including encrypted
+TX/RX Deauth and AddBA Action frames as well as broadcast BIP Deauth.
 
 Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
- drivers/net/wireless/ath/wcn36xx/main.c | 35 +++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 5 deletions(-)
+ drivers/net/wireless/ath/wcn36xx/main.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/net/wireless/ath/wcn36xx/main.c b/drivers/net/wireless/ath/wcn36xx/main.c
-index ad8a4bd91..f7e0a4aa8 100644
+index f7e0a4aa8..f31a55f4e 100644
 --- a/drivers/net/wireless/ath/wcn36xx/main.c
 +++ b/drivers/net/wireless/ath/wcn36xx/main.c
-@@ -835,6 +835,7 @@ static void wcn36xx_bss_info_changed(struct ieee80211_hw *hw,
- 					       bss_conf->bssid, false);
- 		} else {
- 			vif_priv->is_joining = false;
-+			vif_priv->rekey_data.valid = false;
- 			wcn36xx_smd_delete_bss(wcn, vif);
- 			wcn36xx_smd_set_link_st(wcn, bss_conf->bssid, vif->addr,
- 						WCN36XX_HAL_LINK_IDLE_STATE);
-@@ -906,6 +907,7 @@ static void wcn36xx_bss_info_changed(struct ieee80211_hw *hw,
- 				    vif->addr,
- 				    vif->cfg.aid);
- 			vif_priv->sta_assoc = false;
-+			vif_priv->rekey_data.valid = false;
- 			wcn36xx_smd_set_link_st(wcn,
- 						bss_conf->bssid,
- 						vif->addr,
-@@ -1102,15 +1104,19 @@ static int wcn36xx_suspend(struct ieee80211_hw *hw, struct cfg80211_wowlan *wow)
- 
- 	vif = wcn36xx_get_first_assoc_vif(wcn);
- 	if (vif) {
-+		struct wcn36xx_vif *vif_priv = wcn36xx_vif_to_priv(vif);
-+
- 		ret = wcn36xx_smd_arp_offload(wcn, vif, true);
- 		if (ret)
- 			goto out;
- 		ret = wcn36xx_smd_ipv6_ns_offload(wcn, vif, true);
- 		if (ret)
- 			goto out;
--		ret = wcn36xx_smd_gtk_offload(wcn, vif, true);
--		if (ret)
--			goto out;
-+		if (vif_priv->rekey_data.valid) {
-+			ret = wcn36xx_smd_gtk_offload(wcn, vif, true);
-+			if (ret)
-+				goto out;
-+		}
- 		ret = wcn36xx_smd_set_power_params(wcn, true);
- 		if (ret)
- 			goto out;
-@@ -1138,10 +1144,14 @@ static int wcn36xx_resume(struct ieee80211_hw *hw)
- 	mutex_lock(&wcn->conf_mutex);
- 	vif = wcn36xx_get_first_assoc_vif(wcn);
- 	if (vif) {
-+		struct wcn36xx_vif *vif_priv = wcn36xx_vif_to_priv(vif);
-+
- 		wcn36xx_smd_host_resume(wcn);
- 		wcn36xx_smd_set_power_params(wcn, false);
--		wcn36xx_smd_gtk_offload_get_info(wcn, vif);
--		wcn36xx_smd_gtk_offload(wcn, vif, false);
-+		if (vif_priv->rekey_data.valid) {
-+			wcn36xx_smd_gtk_offload_get_info(wcn, vif);
-+			wcn36xx_smd_gtk_offload(wcn, vif, false);
-+		}
- 		wcn36xx_smd_ipv6_ns_offload(wcn, vif, false);
- 		wcn36xx_smd_arp_offload(wcn, vif, false);
- 	}
-@@ -1160,15 +1170,30 @@ static void wcn36xx_set_rekey_data(struct ieee80211_hw *hw,
- {
- 	struct wcn36xx *wcn = hw->priv;
- 	struct wcn36xx_vif *vif_priv = wcn36xx_vif_to_priv(vif);
-+	struct ieee80211_sta *sta;
- 
- 	mutex_lock(&wcn->conf_mutex);
- 
-+	/*
-+	 * With MFP active, BIP/IGTK is handled in software by mac80211 and
-+	 * firmware GTK offload cannot safely handle SAE/IGTK rekeying.
-+	 */
-+	rcu_read_lock();
-+	sta = ieee80211_find_sta(vif, vif->bss_conf.bssid);
-+	if (sta && sta->mfp) {
-+		rcu_read_unlock();
-+		vif_priv->rekey_data.valid = false;
+@@ -530,6 +530,13 @@ static int wcn36xx_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 	case WLAN_CIPHER_SUITE_TKIP:
+ 		vif_priv->encrypt_type = WCN36XX_HAL_ED_TKIP;
+ 		break;
++	case WLAN_CIPHER_SUITE_AES_CMAC:
++	case WLAN_CIPHER_SUITE_BIP_CMAC_256:
++	case WLAN_CIPHER_SUITE_BIP_GMAC_128:
++	case WLAN_CIPHER_SUITE_BIP_GMAC_256:
++		/* Handled in software by mac80211 */
++		ret = -EOPNOTSUPP;
 +		goto out;
-+	}
-+	rcu_read_unlock();
-+
- 	memcpy(vif_priv->rekey_data.kek, data->kek, NL80211_KEK_LEN);
- 	memcpy(vif_priv->rekey_data.kck, data->kck, NL80211_KCK_LEN);
- 	vif_priv->rekey_data.replay_ctr =
- 		cpu_to_le64(be64_to_cpup((__be64 *)data->replay_ctr));
- 	vif_priv->rekey_data.valid = true;
+ 	default:
+ 		wcn36xx_err("Unsupported key type 0x%x\n",
+ 			      key_conf->cipher);
+@@ -539,6 +546,8 @@ static int wcn36xx_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
  
-+out:
- 	mutex_unlock(&wcn->conf_mutex);
- }
+ 	switch (cmd) {
+ 	case SET_KEY:
++		if (key_conf->cipher == WLAN_CIPHER_SUITE_CCMP)
++			key_conf->flags |= IEEE80211_KEY_FLAG_SW_MGMT_TX;
+ 		if (WCN36XX_HAL_ED_TKIP == vif_priv->encrypt_type) {
+ 			/*
+ 			 * Supplicant is sending key in the wrong order:
+@@ -1447,6 +1456,10 @@ static int wcn36xx_init_ieee80211(struct wcn36xx *wcn)
+ 		WLAN_CIPHER_SUITE_WEP104,
+ 		WLAN_CIPHER_SUITE_TKIP,
+ 		WLAN_CIPHER_SUITE_CCMP,
++		WLAN_CIPHER_SUITE_AES_CMAC,
++		WLAN_CIPHER_SUITE_BIP_CMAC_256,
++		WLAN_CIPHER_SUITE_BIP_GMAC_128,
++		WLAN_CIPHER_SUITE_BIP_GMAC_256,
+ 	};
  
+ 	ieee80211_hw_set(wcn->hw, TIMING_BEACON_ONLY);
+@@ -1456,6 +1469,7 @@ static int wcn36xx_init_ieee80211(struct wcn36xx *wcn)
+ 	ieee80211_hw_set(wcn->hw, HAS_RATE_CONTROL);
+ 	ieee80211_hw_set(wcn->hw, SINGLE_SCAN_ON_ALL_BANDS);
+ 	ieee80211_hw_set(wcn->hw, REPORTS_TX_ACK_STATUS);
++	ieee80211_hw_set(wcn->hw, MFP_CAPABLE);
+ 
+ 	wcn->hw->wiphy->interface_modes = BIT(NL80211_IFTYPE_STATION) |
+ 		BIT(NL80211_IFTYPE_AP) |
 -- 
 2.43.0
 
