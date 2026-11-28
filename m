@@ -1,73 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795900665;
-	b=zS2FxxD8ACqpaYx7zOgZARPSLsbaA0ccVXOsYnz/P4KY6KT4/bllpB6X2llmDegePOja
-	 jz8WLkIhU9x12dGQsNfd9JYKUFPdZKIuQJYWIuHr9iO1xu0n/fzRaFsgBAGYK0WF8W7FF
-	 rwAe2MvVN4nkJ6YP2na0/Kx2Kk+buShAggpoJA+nfnVJfidDlF5s9lkI71V8PvJrKYymT
-	 4LySDHnPoOlKJttcaPHJH3+IqRVKwt9Aup9O8ixmuMv+0ga8gKlWTyxy0HZl3JdDa81iA
-	 CmHM59uzvNlTlZBS6NJfIMeywYF2A4CDYCnCXyqyEtVY8+OEeSwV3LwwXSWnzkkxaHQ==
+	t=1795903993;
+	b=AbaHTBzPyYxQ5kUxuLD+ACsAc5KsBACso+VhIWbpVfqRDsmHMwGC0W3QyXUhQDbg1C6m
+	 vR/GET+OiHQ9sGBiaHRKXyfkiDULz0JfMt1DMcDsJK5oTwQNNw9sgWradBvjPFpjINBKr
+	 y4IZfQnq8yHV9l89ZoUfnWYBoWsK0rlZ7cq9/ALwGxO9nZnG4N38R1XqS9JcbPZxU9hQM
+	 wCCIScdGTZrO0SVhrOIvNvoiEwQp+19AQ8d/sgDdkvWnp2agYE51DQDwNRwMet63evhNl
+	 dPt4kfsH/PYkEz8Z8zcRLLLFXKsnom5tj9k23tmdZ6lsHA66TPZO4gcGxdnyWKscKng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795900665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795903993;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=hllTBQuf67E2Jxi983HTcEZ9APfdtVNwLgqKQWWR9IM=;
-	b=PrgvJCaHRuBlifPCLPsYlDMWzGKvzH/h3lwZdhOQuHmaewqdbxlGhr5qpPEt2Gwibg5V
-	 oIGvqyg+CvgPrGBQAfoN7v6zGuN12sTIADv25FwOWPVj02Wc3WOOxfBL02rM19Lzo6f9c
-	 1b5fPIPjMv775LX4jnWJStkWfdTtG2GQdu3SzS0xldOGQYusvMGnrTflCXJqeSTa/KMTZ
-	 UHb4KjkjdhSOaKhjllgCvvLIvarPGadR0/idhJfTBsj8OM/0D1nHFJ8Z+QyGJstOinySn
-	 Y3KxMsZLs4kEPNkDS3MX+apMPjFjmendfsWG07ReSEB54b6+5E2l0bCs/HpsLum4qcw==
+	 To:Cc:Subject:In-Reply-To:User-Agent:Content-Type:MIME-Version:
+	 Content-Disposition:X-Virus-Scanned;
+	bh=hwiYgPMpkBKSOKwE9nRIzVWzKw91Kqof4uHaY7JWj2w=;
+	b=JwnGYa1DLFs3oOBMngtbn4TXjUnL0i+gQZ4QaH0T73pg4wwJFny0fX05dElrGbON1AuK
+	 f5fzP0+Ymqdc9Cky5HQujR06SD2qtlyCfZBP+IKC/tJ3OVJcg3AbYY+J15fX2jfVjOK4L
+	 ktSgTse19Y51Tfzp/he8r93R66t7u+VB3LuYy7XxkPIP4oZ3JwyKYpHVgv5W9/B0sSCu7
+	 t4dXNGo07Pxp0BI2ejAGByE0d82E4ZHtqyt4keyQ8//BzjMpa9CNp9vEhEPBMKSrKnD4J
+	 f0ZBuBw6ZmbxmTWGoN+7rxCtos6w/COCPKGxNMpMlOeurIbNTZiCwE2nk9HYLeXyQBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=rfdeck.de;
 	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=NPXqXUUq;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=SfY2kboI;
 	arc=none smtp.remote-ip=188.40.28.6
 Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E216F606A31C
-	for <linux-wireless@vger.kernel.org>; Sat, 28 Nov 2026 21:17:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E216F606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26637606A321
+	for <linux-wireless@vger.kernel.org>; Sat, 28 Nov 2026 22:13:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26637606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=NPXqXUUq
+	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=SfY2kboI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:Subject:Cc:To:From:
+	Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=hllTBQuf67E2Jxi983HTcEZ9APfdtVNwLgqKQWWR9IM=; b=NPXqXU
-	UqyYZxlkSw++YsDWlHNNd/NHP3tJXoUS0z5QvFuJIuSR5Tt+qOuFeJtq+h3ZA+n4BhXnBLUxdJI2/
-	iV98u6j26uHABI7M2rs6didAPVy+xluO3aWoiX29J6UwSzjE/BBa8CYwmmwKDafB9nabcAO+oAx8x
-	nL0O2l0eQdGXJTj5RfOSAW9qjzsNW2jsfSbgH+yPExKYff8UarxqMBl1Rqk4WV5uIsvu9RCyRPbK0
-	9rOJyVeIG7DQbvzHJz8gfr0mkyYKG4bKljDixUF44LnwZZ1BEqxAZPt1IVwhI8OYbHKH2bQ1ZAf62
-	R8wtReb+uZQCxoy+RrR5h/SDt0vQ==;
+	:Resent-Message-ID:References;
+	bh=hwiYgPMpkBKSOKwE9nRIzVWzKw91Kqof4uHaY7JWj2w=; b=SfY2kboImXh5rXSTzIlFVaMqSP
+	hfDOWHbA2FBh7ntDqKeDNZ3MxnLUB4cqSw2+AXkXD35z/sFdbj2HX/mY8NMxzOS2ce1224PXhodtA
+	7SJObv+xosFNSm9aD6y9Tts8gze4hQNpgZtjqjIiJh70ZdFO7f4S9FzMminFGfmyvvRctBOdbMoW3
+	FGuSNDfV9z/OLjFBoDQ/G1WuLKPoQIVuORM+SpXjAuOKFo2OTsbUGO9ZSXKvjh0pfVYbaHeTmourJ
+	jBY5YKWBNyj1hlQ7aKCryVgvj0oeNFnuoaSG58k3m+EuzodlCg+LWxTL26VT5gk9vdduAbqfkFSKo
+	adQ/O3jw==;
 Received: from sslproxy03.your-server.de ([88.198.220.132])
 	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96.2)
 	(envelope-from <martin@rfdeck.de>)
-	id 1xXPnZ-000HSb-2R;
-	Sat, 28 Nov 2026 22:17:33 +0100
+	id 1xXQfO-000OjJ-18;
+	Sat, 28 Nov 2026 23:13:10 +0100
 Received: from [192.168.0.32] (helo=mail.your-server.de)
 	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <martin@rfdeck.de>)
-	id 1xXPnZ-000A5m-0z;
-	Sat, 28 Nov 2026 22:17:33 +0100
-Date: Sat, 28 Nov 2026 22:17:33 +0100
-Message-ID: <20261128221733.Horde.bchNgALIycFe6w11dQo08_6@mail.your-server.de>
+	id 1xXQfO-0003EB-0K;
+	Sat, 28 Nov 2026 23:13:10 +0100
+Date: Sat, 28 Nov 2026 23:13:09 +0100
+Message-ID: <20261128231309.Horde.6X__O6-Q_6BbxNQxiTllp6g@mail.your-server.de>
 From: martin@rfdeck.de
-To: Devin Wittmayer <lucid_duck@justthetip.ca>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>, Aaron Beckendorf <albecken@mtu.edu>,
- linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH mt76-next 0/4] wifi: mt76: connac: honour more of
- radiotap for injected frames
-References: <20261104142737.186484-1-albecken@mtu.edu>
- <20261128194156.112602-1-lucid_duck@justthetip.ca>
-In-Reply-To: <20261128194156.112602-1-lucid_duck@justthetip.ca>
+To: noliox <noliox@proton.me>
+Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com,
+ rtl8821cerfe2@gmail.com
+Subject: Re: [REGRESSION?] rtw88_8822bu: severe throughput drops and USB
+ errors in USB 3.0, stable in USB 2.0
+In-Reply-To: <iZ9bP3cARzuiEkrj1I8naGm8zxeaN7YW3iJJKm2OJxA3zZumoHGPXkO8CQHnI6yQsz_FbZrsDu7dPzz0DML7vmuaGZdPDAOQTRg-Wst1Z80=@proton.me>
 User-Agent: Horde Application Framework 5
 Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-wireless@vger.kernel.org
@@ -82,39 +79,32 @@ MIME-Version: 1.0
 Content-Disposition: inline
 X-Virus-Scanned: Clear (ClamAV 1.4.6/28194/Wed Nov 25 07:26:59 2026)
 
-Devin Wittmayer <lucid_duck@justthetip.ca> wrote:
+noliox <noliox@proton.me> wrote:
 
-Hi Devin,
+Hi,
 
-thanks for picking this up so quickly. I tested the four patches on
-top of Aaron's v2 on an MT7921AU (USB) with Ubuntu's 7.0 kernel
-(7.0.0-43). Both applied without fuzz; only mt76-connac-lib was
-rebuilt. Receivers were an RTL8812AU, RTL8814AU and RTL8822BU (rtw88)
-and an AX200 for the GI, LDPC and STBC flags. 50 frames per run, to an
-absent unicast address or to broadcast.
+one data point that may help separate the messages. We run an
+RTL8822BU (also 2357:0138, firmware 27.2.0) with rtw88 on a USB 3 port
+with switch_usb_mode=Y, mostly as a monitor-mode receiver.
 
-- Unicast data on 5 GHz (channel 36, 80 MHz): VHT MCS 7 and 9 at
-   80 MHz, HT MCS 7 and legacy 6 and 24 all arrive at the requested
-   rate, with about 15 copies each since nobody acks. With Aaron's v2
-   alone none of them reached the air. A kprobe on
-   mt76_connac2_mac_tx_rate_val now fires once per frame; before it did
-   not fire for these frames.
-- Unicast data on 2.4 GHz (channel 6): HT MCS 7 and legacy 6 and 54
-   at the requested rate instead of 1 Mbit/s.
-- Legacy broadcast: 24 and 54 on 5 GHz, 2, 11 and 54 on 2.4 GHz, as
-   requested.
-- HT MCS 7 broadcast with short GI, LDPC, STBC and all three
-   together: the AX200 reports each as requested, and unicast STBC too.
-   Short GI with VHT I could not check: the rtw88 receivers always
-   report a long GI, and the AX200 did not decode the VHT frames.
-- No-ack unicast: exactly one copy per frame, retry bit clear, against
-   about 15 copies without it. I saw no RTS to the injected or an empty
-   address from the MT7921AU, with or without no-ack, so here patch 4
-   shows only in the missing retries.
-- With the stock module unicast data is still not sent and broadcast
-   goes out at 6 Mbit/s.
+On every load we get the same two lines:
 
-Tested-by: Martin <martin@rfdeck.de>
+   rtw88_8822bu 1-10:1.0: write register 0xc4 failed with -71
+   rtw88_8822bu 1-10:1.0: rtw_usb_reg_sec: reg 0x4e0, usb write 1  
+fail, status: -71
+
+They come right after the firmware version line, while the driver
+switches the adapter to USB 3: it then disconnects from the high-speed
+port and comes back a second later as a SuperSpeed device. After that
+we have seen no -71 and never a -110 in about two weeks of logs.
+
+Do your -71 lines also appear only at that point, or during the
+stalls as well? If only at load, they are probably unrelated to the
+throughput drops, and the -110 and the missing TX reports under load
+would be the interesting part.
+
+We have not run sustained station traffic over USB 3 on this adapter,
+so we cannot say whether it shows the drops here.
 
 Martin
 
