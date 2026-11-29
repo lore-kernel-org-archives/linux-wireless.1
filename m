@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984612;
-	b=MTtHtbvAFlalbGWsX+TcNwbT19kd/LHHd3fuM1a6cbya0gpG+61VPJokJFG5APFfO0cD
-	 DosGM6RLRll+fsWxMvChBTDlBx7gEfLi5USr2XTu1okI7SPwGXoHeBUW005LP/IkESGHX
-	 DtaAlafUuydHI8h5quvNOqDGWjrX+jd4pGgEuL1w2phcDZ4kStMSEBpjE0dtAqeYFcRnZ
-	 klNw7Lj6Jby6H9xc5HV3l1pGyla64ToDWMOZm5C4/k02KtoilZTlEPTjDo16I6DV0L3+P
-	 nNmmn8HHQz2xtr0woLXHDuWY2Ddq9jnlgkDf7TQwI4w8WmhQt9mxVpKisKy9kctcGvg==
+	t=1795984863;
+	b=bmx3xKZVVTVu2GkKt3OJjOHs1vcby0Jr9aLhRN+d4PAQcrTmFagpBEVvhFz4ASQX5hpi
+	 wLYPWlFYF7z3Po/wfnO2Rq9StA/rZaOG01LsDruur2jM5fRKatQaTDwyiazwN3CnJAmMT
+	 Yo1pO28fiMlYIm6GeL180zyNxQ+gHAS0PW3MOuGACdZxU/weoK3XAomOPjzqpIaVxEejR
+	 lAYOxZL8xq4Wu6X/5nFU8b/aiguYALOCcT6yktoxg2v08Ehia8FmdF4tccUmSCgdMCW8H
+	 2OPjI+6OMHQkAjR4GaoG8n1yQq4Yzyi/2NbP04erZD3G/S6I92ZsYBUir9PXQo5Ev8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984863;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+XPMRNQ+SeltQG6x6yS8PiDE8HD9XhksEde3rGyi/28=;
-	b=ee4hoTQereJIIV3rJb1g8cIJmyndufL32YMUNBYbz+bRNV12ZUMFc1b+tZabo5IULFIb
-	 n79ZjiWEMg/oBRNjDKmuD3AdNsvabK7YTk8jJ7Pw/cFuesaLt56EzusBF6ZpfNsqAMj74
-	 ZPqPrKGZbh8Fyyn3X2itZhLV0YpjSLilHf+3mzfvIshmCKn4TluVgsfOJURE4gTiF8SZG
-	 NI6o5VAokYQ+DlaN8oSwYBz4qL8CazRGY6UlcxYX/oH0NGDr5y3Hn3Ue7y6NEKLdbFlq5
-	 o82PdhyPRLVGulKu54MVMJq/FOhrF9vN0pI5Z+PmBjfXcBmYef5CP84htH0aHKeCaFg==
+	bh=ygJ/EqXqf2cVSO+qCs/1dfp04wNL9ZDf+lmlfgoD8Po=;
+	b=hNeb6nPpeBLRv7u119AXvAXqiGSWEn/AMbZGvqJjgCN6tPUlGL2rwXV2E9fOMGM5aBq2
+	 pka7ohDgITFwrpcEEEZ5pmAUkeAe+4hn98WgrgpK82NDi3kyYd7anWhNj5xLg6HJ11dBA
+	 zfj2qLR++oznNIuQR5RKXOQhpdvu+9lc1Pkq+CnLZaByyzzrsO6/aADt8Xx2AjnvE5Nw4
+	 AEMTQ0y42VfaYO8QJpVNjEfrKh9Gbv8Q7ZrZkzIG2XMJ/CXjUg/W+X7gS+mhjss19ScJ6
+	 nO8+lpB/zrGtPrSMzOGuyut38HRvMpit+xMm7O1SQB6oUEJOBBP+OOSF39xQ/ikDrhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXNhIAcL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/Dti7Df";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20547606A31C
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7C8606A325;
+	Sun, 29 Nov 2026 20:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXNhIAcL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D3431F00896;
-	Sun, 29 Nov 2026 20:36:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/Dti7Df
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CA681F000C1;
+	Sun, 29 Nov 2026 20:41:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795984611;
-	bh=+XPMRNQ+SeltQG6x6yS8PiDE8HD9XhksEde3rGyi/28=;
+	s=k20260515; t=1795984862;
+	bh=ygJ/EqXqf2cVSO+qCs/1dfp04wNL9ZDf+lmlfgoD8Po=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HXNhIAcL2SnC4jJtvu/vvw3ntSR26cOhstV+4rdwNBPCTPunubLYM7rir4mAW+u5O
-	 M1d4IADa6n8GZY1b5uWT0Mb28ABfN4DCV+OcbZ+EkQrOGmx4jlpBWxqqgI82DGgKM7
-	 TUTSTSIONqgqTrq4SNtYXNxNrFksG2x+KN/YFUmHEX+PaT1T4W18C1s54HD6mQ5CwJ
-	 bltJOdMHcE76Rftm7o+84lupmm4VB7o3AlWwW6DqvWlaIIVeiSQCKVf2iF8W8puSeK
-	 /qqByfwAVVEqZp/2TYYh3NOPg63r/FzujSYz6+VvPyhUPcm4B2extGWF5KnURi5+fN
-	 zJAjZPcMW7xjw==
-Date: Sun, 29 Nov 2026 21:36:49 +0100
+	b=H/Dti7Df5+o2V9wj1AXqSArv/wMz5JbJTIjQSwA7wU0+Bw9vTwboHvqBufNXxppR3
+	 uFXWbBm7egoMup5vGP7vp+JzHlwMBUuE75rUBcV2y4UOpli/74vbHXD727Qt7P+zE4
+	 P6FZPshkZPnUpFxJG1619y93oHi69Zbbdt6R9zLJ8djt00uxdhyl6AmXg+bQGOHIL0
+	 NczQJA+8aVZ0eEDm/FvQ56m2TzUXWmVpMes4mIzf0MxyAL439lqJG/dtqEZFuCoMKy
+	 Mh90Y/KWpi7YH3nDyqbpCl576NRL0p7wdPisCfiTbSsLn2YBxKCYW7rWW8gOhQrcg2
+	 Se26hrQPemwKA==
+Date: Sun, 29 Nov 2026 21:41:00 +0100
 From: Lorenzo Bianconi <lorenzo@kernel.org>
 To: Felix Fietkau <nbd@nbd.name>
-Cc: linux-wireless@vger.kernel.org
-Subject: Re: [PATCH mt76-next 04/20] wifi: mt76: mt7996: clean up the DMA
- when the NPU RX queue init fails
-Message-ID: <awyM4QLEEvwo7wkg@lore-desk>
+Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH mt76-next 18/20] wifi: mt76: mt7925: fix out-of-bounds
+ read in mt7925_mac_add_txs
+Message-ID: <awyN3CM_bCWpPHx3@lore-desk>
 References: <20261129193131.3367661-1-nbd@nbd.name>
- <20261129193131.3367661-4-nbd@nbd.name>
+ <20261129193131.3367661-18-nbd@nbd.name>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,131 +58,63 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="GxOAbpioTei8w7Z5"
+	protocol="application/pgp-signature"; boundary="giWHVx0nsHujinpS"
 Content-Disposition: inline
-In-Reply-To: <20261129193131.3367661-4-nbd@nbd.name>
+In-Reply-To: <20261129193131.3367661-18-nbd@nbd.name>
 
---GxOAbpioTei8w7Z5
+--giWHVx0nsHujinpS
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-> mt7996_dma_init() returns an error of mt7996_npu_rx_queues_init() after
-> mt76_init_queues() enabled the RX NAPIs, and the probe then frees the
-> device. The RX NAPIs stay in the global NAPI hash inside the freed
-> memory, and their threads, page pools and dummy netdevs leak.
+> mt7925_queue_rx_skb() walks the TXS entries up to skb->len. An skb from
+> the USB scatter-gather RX path in mt76u_process_rx_entry() is not
+> linear, so skb->data only covers skb_headlen(skb) bytes, and the loop
+> reads past the head buffer of the skb.
 >=20
-> On this error, disable the RX NAPIs and clean up the DMA, as the stop of
-> the hardware does. Set up the TX NAPI before the NPU RX queues, since
-> mt76_dma_cleanup() needs it.
+> Bound the walk by skb_headlen(skb). For a linear skb both lengths are
+> equal.
 >=20
-> Fixes: 377aa17d2aed ("wifi: mt76: mt7996: Add NPU offload support to MT79=
-96 driver")
+> Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for =
+mt7925 chips")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Felix Fietkau <nbd@nbd.name>
 
 Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
 > ---
->  .../net/wireless/mediatek/mt76/mt7996/dma.c   | 21 +++++++++++++++----
->  .../net/wireless/mediatek/mt76/mt7996/init.c  |  7 +------
->  .../wireless/mediatek/mt76/mt7996/mt7996.h    |  1 +
->  3 files changed, 19 insertions(+), 10 deletions(-)
+>  drivers/net/wireless/mediatek/mt76/mt7925/mac.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/dma.c b/drivers/ne=
-t/wireless/mediatek/mt76/mt7996/dma.c
-> index 4450d35e9439..46d213c196a5 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7996/dma.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7996/dma.c
-> @@ -945,14 +945,17 @@ int mt7996_dma_init(struct mt7996_dev *dev)
->  	if (ret < 0)
->  		return ret;
-> =20
-> -	ret =3D mt7996_npu_rx_queues_init(dev);
-> -	if (ret)
-> -		return ret;
-> -
->  	netif_napi_add_tx(dev->mt76.tx_napi_dev, &dev->mt76.tx_napi,
->  			  mt7996_poll_tx);
->  	napi_enable(&dev->mt76.tx_napi);
-> =20
-> +	ret =3D mt7996_npu_rx_queues_init(dev);
-> +	if (ret) {
-> +		mt7996_dma_rx_napi_disable(dev);
-> +		mt7996_dma_cleanup(dev);
-> +		return ret;
-> +	}
-> +
->  	mt7996_dma_enable(dev, false);
-> =20
->  	return 0;
-> @@ -1072,6 +1075,16 @@ void mt7996_dma_reset(struct mt7996_dev *dev, bool=
- force)
->  	mt7996_dma_enable(dev, !force);
->  }
-> =20
-> +void mt7996_dma_rx_napi_disable(struct mt7996_dev *dev)
-> +{
-> +	int i;
-> +
-> +	for (i =3D 0; i < ARRAY_SIZE(dev->mt76.napi); i++) {
-> +		if (dev->mt76.napi[i].dev)
-> +			napi_disable(&dev->mt76.napi[i]);
-> +	}
-> +}
-> +
->  void mt7996_dma_cleanup(struct mt7996_dev *dev)
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/ne=
+t/wireless/mediatek/mt76/mt7925/mac.c
+> index 09156e73df1a..6d5abedcd507 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+> @@ -1501,7 +1501,7 @@ void mt7925_queue_rx_skb(struct mt76_dev *mdev, enu=
+m mt76_rxq_id q,
 >  {
->  	mt7996_dma_disable(dev, true);
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/init.c b/drivers/n=
-et/wireless/mediatek/mt76/mt7996/init.c
-> index 0363476ea708..8962d4dab678 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7996/init.c
-> @@ -1272,14 +1272,9 @@ int mt7996_global_wcid_init(struct mt7996_dev *dev)
+>  	struct mt792x_dev *dev =3D container_of(mdev, struct mt792x_dev, mt76);
+>  	__le32 *rxd =3D (__le32 *)skb->data;
+> -	__le32 *end =3D (__le32 *)&skb->data[skb->len];
+> +	__le32 *end =3D (__le32 *)&skb->data[skb_headlen(skb)];
+>  	enum rx_pkt_type type;
+>  	u16 flag;
 > =20
->  static void mt7996_stop_hardware(struct mt7996_dev *dev)
->  {
-> -	int i;
-> -
->  	cancel_work_sync(&dev->dump_work);
->  	cancel_work_sync(&dev->reset_work);
-> -	for (i =3D 0; i < ARRAY_SIZE(dev->mt76.napi); i++) {
-> -		if (dev->mt76.napi[i].dev)
-> -			napi_disable(&dev->mt76.napi[i]);
-> -	}
-> +	mt7996_dma_rx_napi_disable(dev);
->  	mt7996_mcu_exit(dev);
->  	mt7996_tx_token_put(dev);
->  	mt7996_dma_cleanup(dev);
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h b/drivers=
-/net/wireless/mediatek/mt76/mt7996/mt7996.h
-> index 86c718d6ec82..fda43d2ae620 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
-> @@ -732,6 +732,7 @@ bool mt7996_eeprom_has_background_radar(struct mt7996=
-_dev *dev);
->  int mt7996_dma_init(struct mt7996_dev *dev);
->  void mt7996_dma_reset(struct mt7996_dev *dev, bool force);
->  void mt7996_dma_prefetch(struct mt7996_dev *dev);
-> +void mt7996_dma_rx_napi_disable(struct mt7996_dev *dev);
->  void mt7996_dma_cleanup(struct mt7996_dev *dev);
->  void mt7996_dma_start(struct mt7996_dev *dev, bool reset, bool wed_reset=
-);
->  int mt7996_init_tx_queues(struct mt7996_phy *phy, int idx,
 > --=20
 > 2.47.3
 >=20
 >=20
 
---GxOAbpioTei8w7Z5
+--giWHVx0nsHujinpS
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyM4QAKCRA6cBh0uS2t
-rCscAQCH7g/xZ9Qd9kMX636DiEeYhZ/URIgipKNsKvKJ46h1uQD+Nu8QooqWELdJ
-LmfYBv9t2bFnpzm+bwFsmAbVzmhB6AA=
-=OLUF
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyN3AAKCRA6cBh0uS2t
+rAFlAP4t/Dh8DcZKbLVmX0Myj6BAU7w7njZimP9HdXqh/5Y26AEAsL8bREKQZCEz
+0F+1eXBnGmsQG9JJyDuG7F96oD7rSw4=
+=Wl40
 -----END PGP SIGNATURE-----
 
---GxOAbpioTei8w7Z5--
+--giWHVx0nsHujinpS--
