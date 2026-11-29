@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.205.69.213
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795983590;
-	b=ElsAm+2cwY9UoW9G+ZHa0100d/wHK/QPGyfFr+++AuT/iHj2BvjjOw0EA4nKOuvjsXSb
-	 q29x5Hx+BNAavFcJErZ9VbWSaF+fRdWza2tS9bZzqzk1DieubwoX/rRW+OWIZHjC6ake7
-	 KQ/camRhqdmGXuQa+8dXvjQWrRlT6kKK0+6uh03KEXXQx8qBDKxOUh0pOIvFXJhDxttVu
-	 3wxbhvN1WrdsiTQC3JaOEC5r6dMrPrqJslt6jCZ4jxvQiIhPTXa24keuR8TP4mJ2Q2Jsb
-	 C0kZ/GR9EsgM4/YOUYwjVjBEPTJ+4cO2pvL1NAqh1JKDWsLd0DtQAnHQ47MnsXidv1A==
+	t=1795983888;
+	b=QDWC+4R5eoc1eZL/CfR2MMA1HG0ZPxVhWjj9zLAmtht/spCYcVFJGjVj2n+oqp+BwL4V
+	 iMQ3s3BmBitFfN0nfBb2eX+hqKTYp5gS4zxYA/AxfWLiZYw6psKEK0ZAFwiAliImCNxuG
+	 PrO/BPmLiZnCy767yAQHWu1iUVziVr8w8lzaoMO/lv4rVkdc3tP6voZsUteU9zs982Z3E
+	 dFAnw91av8R+D81eYPYYFfBxUrgMAJBdkrk0c1u09cZO9gjCHNgwgW3GUhHU24mRzBjke
+	 B6yZ1Sg3Urlr7K00BAdecQWL+KCY7cAm8Vc/z5ITwshu8UKQ4Y8BB6UzIj+uG9f821Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795983590;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Message-ID:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
-	bh=rM/fsCc4qUx4BwBwhHI/BHAdvXsz6VcvMH2O7jdbFfg=;
-	b=puDme8sum9JDURe+E5YGBHTaXPDhOkwwkTZx1qHLrQLfBqxlTqZZ+qlK0OVB0kxEFEWD
-	 bZA1D2IHxPcD3WPQFovq/co8lLctHerBaNi5n6EZPJhzbEmffkkNv7BrTU0HGmNJbUBRl
-	 oET6H2/EA6i+6RKLqrYBxXOn2TxLKncItKMC2P9dCwrgY95PZ3SlvevLh3q6tlE+nQG78
-	 qB5Rjmc5plk5c16FTZndKHDd7Z52dpQmA2NrD23ACNvyyAuYsBsg4UC+Xe9/jLNCMfOIA
-	 fbAZc08q374FRiFwvxc7G1MOF8FbI/BQiSxdfbP0pN+J7/ueSBxXHLHbQ15S3MW+IBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983888;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mbC3z1yitG5VgjT6dRmBvanQWRV844ukJRRuTzWXs60=;
+	b=Ij/MCc+YC4ZW3WfMBlZ/TRUiodOhUvSDgCjhXSGNHxJs4bZh8RV0Fp9c6TW3/W34lg92
+	 wErgKvmCeo7YviYkVy1ljBmrjRsSDseN4tcpR758139oWM2mc2JPfAsT00n5qDD4YR+f1
+	 GQCmeoeBbUlZWAf+3GuFFV0GhddZ9hYFsxaofAna70KzDsYZHEQtTS+gw5T4H4K4MXQMm
+	 YI+mgxTExInrlbG7WSgOOY6AkRHKNCxLBB8WJ1B5PPrkajgY9Z5k5h2fDCwrPnPj29pau
+	 dUf12KxaVhoeht7CpWQ/eyYUgmC5xjwcJ3aRoODYpuQD+unCIwJ6RNQ3YVmNeK/MU5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuta.io;
-	spf=pass smtp.mailfrom=tuta.io;
-	dkim=pass header.d=tuta.io header.i=@tuta.io header.a=rsa-sha256 header.s=s1 header.b=yD8sdCu1;
-	arc=none smtp.remote-ip=185.205.69.213
-Received: from mail.w13.tutanota.de (mail.w13.tutanota.de [185.205.69.213])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="l/43BPYB";
+	arc=none smtp.remote-ip=109.224.244.27
+Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89540606A329
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:19:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89540606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuta.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuta.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D887A606A31C
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:24:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D887A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tuta.io header.i=@tuta.io header.a=rsa-sha256 header.s=s1 header.b=yD8sdCu1
-Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
-	by mail.w13.tutanota.de (Postfix) with ESMTP id CD9DF1AEFD874
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 21:19:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1795983587;
-	s=s1; d=tuta.io;
-	h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Date:Date:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:Sender:Feedback-ID;
-	bh=rM/fsCc4qUx4BwBwhHI/BHAdvXsz6VcvMH2O7jdbFfg=;
-	b=yD8sdCu1cMJ9uJDPjeKK8l9VIbGZ6rTc9sDF5i/xRsD59C8xDulrMTzZwPv1JZgM
-	iN3ZPdSEOi7onmXvNKEo3S/dPHSY4bgq/YrH1bTLZZbpGncehZLIZ2HV6o55RmXqja2
-	0j97tnYvmEDply3KefiG+y5rfBROHgLf4AqEPtHaSCiIipZW5GL6AXddxqAiMUev7Yr
-	93uzNtDP3uFXYObvhjrNrrE7B9rLlih/V4sHODROKvEb2aqzfeZN7LAi1QLFdgOy2WX
-	jkPVxzgJMtlpwrycGEy4Rkh4mg2SYUNW/9fOjUGlPHtyDvGWdcl2fT65eOD7de596ZP
-	5/GUqnyJ0Q==
-Date: Sun, 29 Nov 2026 21:19:47 +0100 (CET)
-From: lpx1@tuta.io
-To: Linux Wireless <linux-wireless@vger.kernel.org>
-Message-ID: <P7cxbo_--F-9@tuta.io>
-Subject: [BUG] RTL8852CE
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=l/43BPYB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795983883; x=1796243083;
+	bh=mbC3z1yitG5VgjT6dRmBvanQWRV844ukJRRuTzWXs60=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=l/43BPYBJqbXonLUungtPyukGE6rfRDqsr6iB26F7Rkvta3hEzhK9hVbESeXUaSy8
+	 v30D8F1vNYSruDwSUCNGfs2n0w3GJLbbrKqdLnJZjUkndFDiASQ6WRA6SGJbytPSTH
+	 MxPFxo+Npm0sfqJgPj2tr4zTuJbyB598M2twpqAMF7Pia5N0evd2OmqETTlGOjcJx3
+	 KgI+CiZnQw4OBaO4vldmcIEsZIUOnXgLPSetDd1LiyqkCmFZGrjhcFxvFdxGbEJ1EZ
+	 rt9iGmX1jnEQktkOvOTuAcdBMHEH4mapCNdlCuvJht+JeyBGZEXeTqaDyhX4XHSMot
+	 tKcO6VN91vz8g==
+Date: Sun, 29 Nov 2026 20:24:40 +0000
+To: martin@rfdeck.de
+From: noliox <noliox@proton.me>
+Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com, rtl8821cerfe2@gmail.com
+Subject: Re: [REGRESSION?] rtw88_8822bu: severe throughput drops and USB errors in USB 3.0, stable in USB 2.0
+Message-ID: <1J4uQHHGXi8zjv-mn9jBZFYiVJky4d970LNEx75_aITOOSQGu9-zvk3h56PWb2CguI_7MtbKNxQdcGv6L2UBBsuCg_YxNCjsorDFU7NDCuI=@proton.me>
+In-Reply-To: <20261129124912.Horde.kkahyRH_F9yszmmTQ4ZVd2O@mail.your-server.de>
+References: <20261128231309.Horde.6X__O6-Q_6BbxNQxiTllp6g@mail.your-server.de> <4Wl7Boxxf4oErMUGzqTlx6UJpccqSaz_rGkKWUc57ZU_zO7oElwPYSY21KgG9qR0Kh3M8YQKOyjkSPSftlrJd_doAnMvQpmqejuySUv18go=@proton.me> <20261129124912.Horde.kkahyRH_F9yszmmTQ4ZVd2O@mail.your-server.de>
+Feedback-ID: 215756000:user:proton
+X-Pm-Message-ID: 62c82b8fa4301d39ba138a5e0cb93b3f57524a1a
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,124 +64,40 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Feedback-ID: 0190704aa0a8ea1b408a9ea3cd784bdfdf60bf6de1abbc2297f5cc3465a8e3a2bcffbae80c5e5b1c014dace6be5a87afaa:015d499086c9e19ca1198f3589dd0a8b0d1cecd0304eac8bf27a73871772c95da727bfc533977c0c48023f637ae33d6ab7:tutamail
 
+Hi Martin,
 
-Hello,
+Thanks for the pointers. I followed them.
 
+1) The wpa_supplicant/NetworkManager log around 22:59:06 (UTC):
 
-I am also experiencing the same firmware regression with the Realtek RTL885=
-2CE WiFi adapter on Arch Linux and Fedora 45 Linux Kernel=C2=A0
+22:58:58.8  CTRL-EVENT-BEACON-LOSS
+22:59:01.8  CTRL-EVENT-BEACON-LOSS (3 s later)
+22:59:02.16 CTRL-EVENT-DISCONNECTED reason=3D4 locally_generated=3D1
+22:59:06.1  supplicant retries the same BSSID (it had put it on its
+            ignore list for a few seconds)
+22:59:06.775 associated; pings resume ~0.2 s later
 
+The kernel log shows nothing in that window. So the reassociation was
+a consequence of beacon loss, and the open question is why no beacons
+were received for several seconds. This capture was on 5 GHz (5260 MHz,
+channel 52, with another AP on the same channel). My earlier "stable
+with N" test was on 2.4 GHz, so Y vs N has not been compared on the same
+band and load yet. I will redo that on 5 GHz.
 
-The problem started after updating linux-firmware-realtek from version 2026=
-1019-1 to 20261124-1.
+2) Code. rtw88's usb.c does differ between 7.2.11 and 7.3.6 (I compared
+the stable tarballs), but the only change is TX queue selection for
+broadcast/multicast frames. rtw_usb_reg_sec() and the mode switch are
+unchanged, so I agree this is not from rtw88. In xhci-ring.c, 7.3.6
+contains the new EP_DROP_PENDING logic ("don't restart endpoints after
+port disconnect/link error", from Mathias Nyman's series). My unverified
+guess is that this is why the control write to the departing
+High-Speed device now ends with -110 after the 500 ms timeout instead of
+-71. That would fit the 501-510 ms I measured, and 7.3.5 is the first
+7.3.x I ran.
 
-
-Hardware:
-
-WiFi adapter: Realtek RTL8852CE
-Driver: rtw89_8852ce
-Distribution: Arch Linux Fedora 45=C2=A0
-
-Affected firmware:
-
-0.27.138.1 (20261124) =E2=80=93 crashes
-0.27.129.4 (20261019) =E2=80=93 works correctly
-
-Error messages:
-
-SER catches error: 0x4000
-firmware failed to ack for leaving ps mode
-rtw89: failed to leave lps state
-
-Downgrading to the previous firmware version fixes the problem.
-
-
-This appears to be a firmware regression affecting multiple RTL8852CE users=
-.
-
-
-Could you please investigate this issue and provide a fix?
-
-
-I can provide additional logs and hardware information if needed.
-
-
-Best regards
-
-
-buci@fedora:~$ lspci -nnk | grep -A 4 -i network
-01:00.0 Network controller [0280]: Realtek Semiconductor Co., Ltd. RTL8852C=
-E PCIe 802.11ax Wireless Network Controller [10ec:c852] (rev 01)
-Subsystem: Realtek Semiconductor Co., Ltd. Device [10ec:c886]
-Kernel driver in use: rtw89_8852ce
-Kernel modules: rtw89_8852ce
-02:00.0 Non-Volatile memory controller [0108]: Micron Technology Inc 2550 N=
-VMe SSD (DRAM-less) [1344:5416] (rev 01)
-buci@fedora:~$ sudo dmesg | grep -iE 'rtw89|firmware'
-[sudo] Passwort f=C3=BCr buci:=C2=A0
-[=C2=A0 582.976952] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.976993] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977034] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977076] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977116] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977130] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977145] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977159] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977178] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977268] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 582.977281] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
-[=C2=A0 583.094187] rtw89_8852ce 0000:01:00.0: firmware failed to ack for l=
-eaving ps mode
-[=C2=A0 583.094190] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
-[=C2=A0 583.108598] rtw89_8852ce 0000:01:00.0: c2h reg timeout
-[=C2=A0 583.170371] rtw89_8852ce 0000:01:00.0: rtw89: failed to leave lps s=
-tate
-[=C2=A0 583.590560] rtw89_8852ce 0000:01:00.0: FW status =3D 0xf6001228
-[=C2=A0 583.590808] rtw89_8852ce 0000:01:00.0: FW BADADDR =3D 0x0
-[=C2=A0 583.590816] rtw89_8852ce 0000:01:00.0: FW EPC/RA =3D 0x20148bb2
-[=C2=A0 583.590822] rtw89_8852ce 0000:01:00.0: FW MISC =3D 0x0
-[=C2=A0 583.590829] rtw89_8852ce 0000:01:00.0: R_AX_HALT_C2H =3D 0x30000036
-[=C2=A0 583.590835] rtw89_8852ce 0000:01:00.0: R_AX_HALT_C2H_CTRL =3D 0x0
-[=C2=A0 583.590840] rtw89_8852ce 0000:01:00.0: R_AX_HALT_H2C =3D 0x0
-[=C2=A0 583.590846] rtw89_8852ce 0000:01:00.0: R_AX_HALT_H2C_CTRL =3D 0x0
-[=C2=A0 583.590852] rtw89_8852ce 0000:01:00.0: R_AX_SER_DBG_INFO =3D 0x0
-[=C2=A0 583.590861] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.590955] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.590972] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.590989] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591006] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591023] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591040] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591057] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591074] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591091] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591108] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591125] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591142] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591159] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591176] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
-[=C2=A0 583.591221] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
-[=C2=A0 583.708110] rtw89_8852ce 0000:01:00.0: firmware failed to ack for l=
-eaving ps mode
-[=C2=A0 583.708112] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
-[=C2=A0 583.722122] rtw89_8852ce 0000:01:00.0: c2h reg timeout
-[=C2=A0 583.784002] rtw89_8852ce 0000:01:00.0: rtw89: failed to leave lps s=
-tate
-[=C2=A0 584.219516] rtw89_8852ce 0000:01:00.0: FW status =3D 0x5c001228
-
-https://bbs.archlinux.org/viewtopic.php?pid=3D2315316#p2315316
-
-https://lore-kernel.gnuweeb.org/linux-wireless/CA%2BqHB0qP9Bm2noNr2Z0M2mCE0=
-YwGOL5tjFFCkjOGT8EsLxF9hw%40mail.gmail.com/?utm_source=3Dchatgpt.com
-
-https://lore-kernel.gnuweeb.org/linux-wireless/aMbkCjwx2a_a2S2WTeeGSBqtBdco=
-MBQllfpHQHMj8uNfjhmnLdZWoK8cNQqvMtoOLaUmMfpfa7-kRZmlX7-oE1gF93yUNDgs6-QKPE2=
-AVqM%3D%40proton.me/?utm_source=3Dchatgpt.com
-
-
-
-
+Either way both lines look like a side effect of the re-enumeration,
+as you said. I'll report back after repeating the stall test on 5 GHz
+with iw event, station dump and usbmon.
