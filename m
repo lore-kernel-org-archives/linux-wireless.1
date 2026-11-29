@@ -1,86 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795990312;
-	b=i3SNudMoOER4ADcyG2BcxI6VDaS78yJ7DEZSft7WwfV8WttPnmldo8WvQqlSgz2nuiQV
-	 VvGmEHJid3nWngjHAhxYxxP8htzZkR+a5Z2ftjZv9QEnP/Aie9oB6vrPc49lf2VP9sPSv
-	 /bdVjLaQn6IITQpsDJ9kJSq/C/u58HPgY/8FL4d636KpT35x4nxFZaEz4JeGP2KFVGV1e
-	 3vGgoExUio+jp8G2nvH9kH1g94jkidrByRgpgFxLrN6k0pl58n0WVaD2CilgE1AY+g4fw
-	 KRI6S0hevFAic+peQlOm86Ryw816557uEu5wa1BOsgXyYmwxfg4eKVtAEqEBnkTmQ0g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795990312;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795991260;
+	b=Sjrwm2he89DspVi/E11AGVjmAUZs4KplZosLRcmyiNHoMeWKlnA8+RFjrm26E2ad+jgB
+	 gF9jbMCDQbKPqRGKPkUhE4gcc9MKt1tCPCls5EqQzttwpSwHg10Ch1ttTd411aAFi5W3H
+	 6nyxk8hAWm6ErH1GcB3Xi0ZGbDg7C+eZYOdK/5Hp7lOzEiRXtTEbIcIXyEcFURxP7yGaq
+	 tehkNHwlwgVa23ltNcg6MnwqrT4f/sGBzaIUUqdcFpJBoQiJ2GLx+SvlVKlzeEkLX6Igt
+	 BhafQCddbwbPJLGqzaMvyykMDWcEO9GCzBAqurpQ/3+5IJmHPCz338EYtYgGsu+YsBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795991260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=BmaPrYtAfoPCPqir6Cw2CMTTXwHqKeFnk38s+lptxMc=;
-	b=qhaYRpF+Ul3l2QR355Pvfv5WASKjm7SH4EexCf9SWbU/zDOTeGYjL+JSYYo2ploCF0vt
-	 sZiSoW6TE7Pwfju6S9hOICA+gZgfqM7NvazefAsPBqdfgp0IKgM2YKpm0T+97BQv5ylAz
-	 nZyEjS5symuYLqwgZ7TBp7lGX1VaXWOdtHPR1MhUdIBftULjhKd0wf27RQvUC3sT0yrcg
-	 wvERHKl3w0riObyyfKHlzoLTC1Fw6Dgx8YzWTSfcWr+6pXrchExXL86tCba4PzpcKKILD
-	 /0bH/dNn8owyZ6MSaMCE7Bpe+itMZFhixEsp3TZuy383sB2cPq0PZwPUGETh9/kfdBQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=fD5caisIBOkJT35m9i1dXRD1ltB3smMGgGDQSIscmj0=;
+	b=W8V4KBB9+e4+JqewPZ0U3JnQAkeWoGctJrcoijxJsxMI9rmf60bFjVXQCYapHO9HAl2I
+	 AG0hOOEjlGFYOMBDIQUtKHSAv7bYGvoxo1LFNi4180CUEXKohL0DwTlp3dv9GOLFkDayn
+	 /ph7Dw5vsZioAcZ9uxYIE0N+8nNgeGj4pBRlTSAuhbl+eugnZVoLEjqet6/s/6kdHpBXP
+	 eU+2MRsh5Lp2ILE4y5pXxc8foT5DzVFNXs7aM1YZqDm0r+KBP1QOjZAt/oOuoqiBwjChS
+	 40AbA4r0Nquqa4OZAt+yYKggjYxKCpTwopzJDrSsa3Kq0yxq0QCQ9j2hn5geuBZmVCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSICdfE+;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Go6hzEq1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB37D606A31C
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 22:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB37D606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E48B606A31C
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 22:27:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E48B606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSICdfE+
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so8904939f8f.1
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 14:11:51 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Go6hzEq1
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ccca948203aso6441336a12.3
+        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 14:27:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795991260; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SrFOWMF8/CJCQ+9/+mtNz5G9yEZyl1I5mJEcOZOCN+1w4qKu8eQvfetDiNK2eptON+
+         6psRozoRjAyfgLwLv5zt6bDd/XICOB1AYv1/qZN4s7Sf/rY0DXk+yBXQv9EPRUKouZJ6
+         w9B5ycexIdQ2geZRmLXDbGGtsAZvXrj/Te7z7jWIYegD3f05Qd3sxfu0ngFvUx5U9v+t
+         zLlu8biG34lrFLZVoWtmMG8tXyKXHZYLzq50dXyGkRaieJLAx1W9nZAQWVtl5auxlt6z
+         04dnytXLhE4x0hY2aUrIAeLcnw23a7BGrCa4h+D8wUfmm41BKKhKLMukHU3Sq88rK+Ur
+         dd8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=fD5caisIBOkJT35m9i1dXRD1ltB3smMGgGDQSIscmj0=;
+        fh=0R2h+R9iSpVn/mu2fTDnlNGNpFILbhVNO2N9aT7OuqE=;
+        b=VbHltZ55jSHxxaHqVN+CIYxHXfSOd68E8SQJ7UppCGpdsKkvITcX46Z3b8nPtMGFRa
+         ACsirtBedOkYlWH4TZb83GBZ6rigyv+bFV7fyxHhICTwQc/arXWrKD2+bUiv+EaTg0fO
+         UJPE35r+3aRI4Lc7gfV67RqiKqoS/ptaB8klwJ8RsiW4q4ipJSb0kFmTQwAAhjcP/B2K
+         wwT9Ihmc6EiQPkPihOToGhFVh15/d1MdDizgCSTJnPof3RKKxdRf2wnR2Bw8d3x6Q1UP
+         IZXPbhNkTwRyPQj+4mBmtDpE4jncmkfoi3Ral6vFTwqi1AZN3BIbnnOKInQcjDYob3Im
+         m2TA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795990310; x=1796595110; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:to:subject:from:user-agent:mime-version:date:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BmaPrYtAfoPCPqir6Cw2CMTTXwHqKeFnk38s+lptxMc=;
-        b=JSICdfE+ReQBmf8Mi1H7kf5nWpe3HQT5aLaas9F2yJ81GIzvlpRiT70d1vH99gDvVc
-         M7LjTQWhVoL2vYspQ4eSK4nnQXoYQiNiej6MTXMjQYFI3bviF7TPAFclxugb5KIV4qCg
-         ykdSeyeIz7x7XDoQS8TKz4DQUOw+IqgngGvmnkJ0xaQSqGB8IMDWpbdttt0gZhEJqwTn
-         TR1goOK1F67mHuk+4zQn+vI7GRMhQhKS61s+CF8InIJeQZHscZcXHv7b4eKvXlfc6u7Q
-         18+ukesi8k5y8C/9KGGxfBRM+o1KtiyN3LdZpIoXrRnORv6vIa7QoCrBIRh9p19k0cu6
-         GTFA==
+        d=gmail.com; s=20260707; t=1795991260; x=1796596060; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fD5caisIBOkJT35m9i1dXRD1ltB3smMGgGDQSIscmj0=;
+        b=Go6hzEq19Mjnc+lMRarJcupaCn/OoLGZbmH7A8XUliLz3RsebFq/ei47dltKhRaQEV
+         4OGz/zcDjcoh+geexHNoFsZ8az/rMFeSzzgp+4kMkD11bE0J7a9sYyVSUgNlWG+MLBn9
+         LP9QA0QHW7/5U+koTJAi+fPagYYpTRCOV0KdSW/mZ/zSnUuE/NEBdIzeezGqATMJq8u8
+         lwHGQy48KtVeKALW/nl5oDtbJqDY3jzTl1YvZEHOPp2Umr8seQSkseziWg3zcAdROsGX
+         J13jiJDy5qGrFKl6Ibw46dpD38qKYoWsnLA8Ju5qEM0ry/jEk5seFtsGSDg5RWy6LPr2
+         uLdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795990310; x=1796595110;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:to:subject:from:user-agent:mime-version:date:message-id
+        d=1e100.net; s=20260707; t=1795991260; x=1796596060;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=BmaPrYtAfoPCPqir6Cw2CMTTXwHqKeFnk38s+lptxMc=;
-        b=2Y11tSNQ2VGzp3kMqMI1Cv1jYj6AqBG8qD4n9mzjC8caQSbSFirR5Dw6NxZuL3e/0u
-         0+0j7tjTuEGsbNZ+k+hY+bz3BWlbe8FApKiIIyFE8BUm6YCup6zSlvxzfdNJUQiO7u5G
-         /zO2b6yduz6CPuZsE1KH9ANB7dUekvyZkOInsTHf0TOcc4zrOF1Ny3eUZAFN3wTP4bR7
-         Ai+D3csIJIe5AfTZigrACGx/K2Dog1kwGLxczw9cXlzuY5YRawDyngUjroCE+K6cYl8R
-         JbavVZa75wDiqc5p85G3oSXlm7TGzmfQzdOEtAk2amQG7g/b4bNoOxgYm+nLVAxaxuRf
-         MPbQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLlCt5aKDoUqPMq1wXdgxlaX1Zjt/Tp0ueNp0U3duFngkeymfTrOwVFvwbSclRCb1RYzZTmvUQ8T8eJydKSQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z80TXZm7yoxYvZDudLLyABOgxxs88L/ethc1Q3Pi6KwL8+Jxxjk
-	aCCP8vea1bfH29/7CJwwDMpa8qGWbLUpmuvtbATmhBcooR9qiH7SyWlD
-X-Gm-Gg: AZFdTZcGLB1tK9ZNM7vdX44vjDRnMNlF7T+PdkIUTcSISUnvmFa0KdYbjuLWzIb2w6i
-	geL2hXlWL3Kt2Zi9E9K6t7lAKbBNoni5JBto9pkwgomwvd4DKFCzbnR5jb71aBJ1V3NtNs80ss6
-	XF2Vz0F5yn0Ze8rnI0T49gvOZ89IS/zCvL0Gl3QEdXYnlMvHbw0idMmnvh0kVrupENnL4QfYdmo
-	+2eUWgaKzjOWqHuXWf0Ye32E16EIuAIwWhDcJK4G6saJ13ETqqrcIvsejPB+MgRbJcUN8GtP1o9
-	uuXtDdIk77lwoJsxdjuOUudDP4MMxID5jEFpek066TA9rkDJg07qJ++CKfDotCvc9od32UqQts7
-	5c1ynbd1noePgMKvLo8gC7DyEEKwkGwCLOm3xl/1HKdv5gaOJBgHtGkRRTqu+S9h5AzUhBSznBL
-	UjkGCyweUpZ4vme3DZmVOhM5VJ25H/VaGwQRp82Tkz0a7lRozc7qbvWyQfzUnr7/ky3Hb6idOLX
-	Vv2DfhcX5ageVz38FnVGxFvLJAr1g7AC37gCz5hqmlBONFm3h9jowWE0h+zlaGOVJroX0OqelHK
-	HkE5fa5frifyA4NmWTbK2Na+L+ZKxdJ/RD4R
-X-Received: by 2002:a05:600d:1c:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bb9dbdff35mr355901335e9.9.1795990309983;
-        Sun, 29 Nov 2026 14:11:49 -0800 (PST)
-Received: from [192.168.1.6] ([188.27.124.101])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88442693sm806018595e9.1.2026.11.29.14.11.48
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 29 Nov 2026 14:11:49 -0800 (PST)
-Message-ID: <1de30408-2512-4df0-b5fb-2e04b732aad2@gmail.com>
-Date: Mon, 30 Nov 2026 00:11:47 +0200
+        bh=fD5caisIBOkJT35m9i1dXRD1ltB3smMGgGDQSIscmj0=;
+        b=pPw4LreGiTMDJAsqYOaC2SOpJxWTCaUCJ1UCg1MsHp41HYorFcCxMm0LeljXanVvhK
+         fWW72d+n2TVWX5CRmDpI9gpL7ySG6UL8yaHWKtGz0uGhnc67d9rBBKG6/jkcnkSJM0ue
+         pKD6ZvYVcRJHixOfehbxER7ob+59GEPNLlvJ9u/ZFnJPeTHrA4w5W+nzWUFdrqxtsGhr
+         p+1ZDjHtyYQTEk2cDUofKMLSRrelTBkVH50D4STf9RKpi9RLaPeg6p/0ONvny9IkutCf
+         kUM8sl5nS63BLcwuBkpC6A265xSlsU2Eqi94K2+8r3vnM+b5yoOOuh5ru3yHAWcL0vBV
+         bYww==
+X-Gm-Message-State: APuU4Z+mZho8+bQwELeTg5SIv4Y2PZo6U6X2sJ3gaXMbCx6RNuLWtN+w
+	9sA5QCrsm/7cFjga8mtu1tp29PMhn2e+X8/SnG/LfhvF6NlJ3Ww06jXuwunHK1bPMFmeW3e5bgC
+	IWFz8QUSml6LN1Ppflbi9zEaqnJr7EFg=
+X-Gm-Gg: AZFdTZcSr05WZUdhf/gJL4skVt4zlDD9HRaDT1SXwmkafqweRoWESMuhQ/iA4Mte/BS
+	YORfpx5ZuTiDyWklxu2uB5EcNWfWop4/Ia5EeaZ0+uZBGS1IVdWQMUO9n91ZoDiNUc7+vfPhz9w
+	16ujAacAxmA4foXqWxKhhv9VYYegRPtinAEppsjTsKp1nagnG/q2uc96uD0sByyUDzbhzbUg8Sj
+	BDvexYEo3PjWzQdk9wrJ3SVRM4k3vDGdQ1wvjq/OL7CpGzt/EKPGt6c4yRu7lflA2Bep/3l4zaV
+	5Q145CjVl1fcEyNWsiiYy9H/kvWOq7P+nTlH1zd7yNz8Yrkbfy7HfcjF/Y1ny7Yx+MJ/KAThiNM
+	3dIx8YgKXsjddmwwbFFZJEjjaDDRKjFLRBVa0TTKt+CmodLG9R3ZYRrS7QCI=
+X-Received: by 2002:a05:6a20:7345:b0:3fa:df2d:d3dd with SMTP id
+ adf61e73a8af0-4014c757eedmr31821624637.20.1795991259529; Sun, 29 Nov 2026
+ 14:27:39 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,204 +99,152 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: Re: [PATCH rtw-next 4/5] wifi: rtw88: pci: Add functions to support
- older chips
-To: Ping-Ke Shih <pkshih@realtek.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-References: <2033f1b1-fb12-4a04-aef4-923590e64463@gmail.com>
- <35e9d20a-4f0c-42c3-9d06-358a5620251c@gmail.com>
- <f7a9c585-3c3b-4818-a262-6c9f8103387a@gmail.com>
- <fd5ab121d9214a299f8ff72a18a83fe2@realtek.com>
-Content-Language: en-US
-In-Reply-To: <fd5ab121d9214a299f8ff72a18a83fe2@realtek.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Chris <hoopyfrood42@gmail.com>
+Date: Sun, 29 Nov 2026 17:27:26 -0500
+X-Gm-Features: Aa3M54oeuJPXB4v1Hr_tutvaXL-NwbQAZEUKOVv0vLgK00zg8NwHbit91kldEBQ
+Message-ID: <CAHaeJsRN0D4DEjBxEW=6No6ncbMzp8OFa62T5dciSfA7t1PzCw@mail.gmail.com>
+Subject: MT7925 (USB) in monitor mode: group frames delivered with their
+ 802.11 header replaced, no FCS error flagged
+To: michael.shih@mediatek.com
+Cc: linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>, 
+	Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Deren Wu <deren.wu@mediatek.com>, lucid_duck@justthetip.ca
+Content-Type: text/plain; charset="UTF-8"
 
-On 25/11/2026 03:52, Ping-Ke Shih wrote:
-> Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
->> On 24/10/2026 02:02, Bitterblue Smith wrote:
->>> Add pci_old.{c,h} to support older chips, like RTL8821AE and RTL8812AE.
->>> They handle the PCI communications differently.
->>>
->>> Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
->>> ---
->>>  drivers/net/wireless/realtek/rtw88/Makefile  |   2 +-
->>>  drivers/net/wireless/realtek/rtw88/pci.c     |   9 +-
->>>  drivers/net/wireless/realtek/rtw88/pci.h     |   6 +
->>>  drivers/net/wireless/realtek/rtw88/pci_old.c | 522 +++++++++++++++++++
->>>  drivers/net/wireless/realtek/rtw88/pci_old.h |  39 ++
->>>  drivers/net/wireless/realtek/rtw88/reg.h     |   3 +
->>>  drivers/net/wireless/realtek/rtw88/rx.h      |   4 +
->>>  drivers/net/wireless/realtek/rtw88/tx.h      |   5 +
->>>  8 files changed, 584 insertions(+), 6 deletions(-)
->>>  create mode 100644 drivers/net/wireless/realtek/rtw88/pci_old.c
->>>  create mode 100644 drivers/net/wireless/realtek/rtw88/pci_old.h
->>>
->>> diff --git a/drivers/net/wireless/realtek/rtw88/Makefile
->> b/drivers/net/wireless/realtek/rtw88/Makefile
->>> index 6889b3796449..d4007ca2b2ca 100644
->>> --- a/drivers/net/wireless/realtek/rtw88/Makefile
->>> +++ b/drivers/net/wireless/realtek/rtw88/Makefile
->>> @@ -110,7 +110,7 @@ obj-$(CONFIG_RTW88_8814AU)        += rtw88_8814au.o
->>>  rtw88_8814au-objs            := rtw8814au.o
->>>
->>>  obj-$(CONFIG_RTW88_PCI)              += rtw88_pci.o
->>> -rtw88_pci-objs                       := pci.o
->>> +rtw88_pci-objs                       := pci.o pci_old.o
->>>
->>>  obj-$(CONFIG_RTW88_SDIO)     += rtw88_sdio.o
->>>  rtw88_sdio-objs                      := sdio.o
->>> diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
->>> index c51ad15cfba7..35f45e3ede81 100644
->>> --- a/drivers/net/wireless/realtek/rtw88/pci.c
->>> +++ b/drivers/net/wireless/realtek/rtw88/pci.c
->>> @@ -16,7 +16,7 @@
->>>  #include "mac.h"
->>>
->>>  static bool rtw_disable_msi;
->>> -static bool rtw_pci_disable_aspm;
->>> +bool rtw_pci_disable_aspm;
->>>  module_param_named(disable_msi, rtw_disable_msi, bool, 0644);
->>>  module_param_named(disable_aspm, rtw_pci_disable_aspm, bool, 0644);
->>>  MODULE_PARM_DESC(disable_msi, "Set Y to disable MSI interrupt support");
->>> @@ -32,8 +32,7 @@ static const u32 rtw_pci_tx_queue_idx_addr[] = {
->>>       [RTW_TX_QUEUE_H2C]      = RTK_PCI_TXBD_IDX_H2CQ,
->>>  };
->>>
->>> -static u8 rtw_pci_get_tx_qsel(struct sk_buff *skb,
->>> -                           enum rtw_tx_queue_type queue)
->>> +u8 rtw_pci_get_tx_qsel(struct sk_buff *skb, enum rtw_tx_queue_type queue)
->>>  {
->>>       switch (queue) {
->>>       case RTW_TX_QUEUE_BCN:
->>> @@ -675,8 +674,8 @@ static void rtw_pci_deep_ps(struct rtw_dev *rtwdev, bool enter)
->>>       spin_unlock_bh(&rtwpci->irq_lock);
->>>  }
->>>
->>> -static void rtw_pci_release_rsvd_page(struct rtw_pci *rtwpci,
->>> -                                   struct rtw_pci_tx_ring *ring)
->>> +void rtw_pci_release_rsvd_page(struct rtw_pci *rtwpci,
->>> +                            struct rtw_pci_tx_ring *ring)
->>>  {
->>>       struct sk_buff *prev = skb_dequeue(&ring->queue);
->>>       struct rtw_pci_tx_data *tx_data;
->>> diff --git a/drivers/net/wireless/realtek/rtw88/pci.h b/drivers/net/wireless/realtek/rtw88/pci.h
->>> index 5ab78ba3255d..92532f842ebc 100644
->>> --- a/drivers/net/wireless/realtek/rtw88/pci.h
->>> +++ b/drivers/net/wireless/realtek/rtw88/pci.h
->>> @@ -144,6 +144,8 @@
->>>  /* IMR 3 */
->>>  #define IMR_H2CDOK           BIT(16)
->>>
->>> +extern bool rtw_pci_disable_aspm;
->>> +
->>>  enum rtw_pci_flags {
->>>       RTW_PCI_FLAG_NAPI_RUNNING,
->>>
->>> @@ -268,6 +270,10 @@ extern const struct dev_pm_ops rtw_pm_ops;
->>>  extern const struct pci_error_handlers rtw_pci_err_handler;
->>>  extern const struct rtw_pci_gen rtw_pci_gen_new;
->>>
->>> +u8 rtw_pci_get_tx_qsel(struct sk_buff *skb, enum rtw_tx_queue_type queue);
->>> +void rtw_pci_release_rsvd_page(struct rtw_pci *rtwpci,
->>> +                            struct rtw_pci_tx_ring *ring);
->>> +
->>>  int rtw_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id);
->>>  void rtw_pci_remove(struct pci_dev *pdev);
->>>  void rtw_pci_shutdown(struct pci_dev *pdev);
->>> diff --git a/drivers/net/wireless/realtek/rtw88/pci_old.c
->> b/drivers/net/wireless/realtek/rtw88/pci_old.c
->>> new file mode 100644
->>> index 000000000000..464b57d8a629
->>> --- /dev/null
->>> +++ b/drivers/net/wireless/realtek/rtw88/pci_old.c
->>> @@ -0,0 +1,522 @@
->>
->> [...]
->>
->>> +
->>> +static void rtw_pci_old_clkreq_set(struct rtw_dev *rtwdev, bool enable)
->>> +{
->>> +}
->>> +
->>> +static void rtw_pci_old_aspm_set(struct rtw_dev *rtwdev, bool enable)
->>> +{
->>> +     struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
->>> +     struct pci_dev *pdev = rtwpci->pdev;
->>> +
->>> +     if (rtw_pci_disable_aspm)
->>> +             return;
->>> +
->>> +     if (enable) {
->>> +             pcie_capability_set_word(pdev, PCI_EXP_LNKCTL,
->>> +                     PCI_EXP_LNKCTL_CCC | PCI_EXP_LNKCTL_ASPMC);
->>> +
->>> +             pcie_capability_set_word(pdev, PCI_EXP_LNKCTL,
->>> +                                      PCI_EXP_LNKCTL_CLKREQ_EN);
->>> +     } else {
->>> +             pcie_capability_clear_word(pdev, PCI_EXP_LNKCTL,
->>> +                                        PCI_EXP_LNKCTL_CLKREQ_EN);
->>> +
->>> +             pcie_capability_clear_and_set_word(pdev, PCI_EXP_LNKCTL,
->>> +                     PCI_EXP_LNKCTL_CCC | PCI_EXP_LNKCTL_ASPMC,
->>> +                     PCI_EXP_LNKCTL_CCC);
->>> +     }
->>
->> Is this the right way? rtw88 (pci.c) never writes PCI_EXP_LNKCTL,
->> only reads it. Instead it uses DBI writes to RTK_PCIE_LINK_CFG to
->> enable or disable BIT_L1_SW_EN and BIT_CLKREQ_SW_EN.
-> 
-> The rtw88 should not change the PCI standard capability normally,
-> because it should be PnP, BIOS or OS assign the values.
-> 
-> The RTK_PCIE_LINK_CFG is Realtek proprietary settings. rtw88 should
-> control this only.
-> 
-> About the DBI is an interface to access PCI configuration via 
-> register space. Mostly, it can be replaced by pcie_capability_set_word()
-> (and its friends). 
-> 
->>
->> rtlwifi writes PCI_EXP_LNKCTL as above, and additionally always
->> writes RTK_PCIE_LINK_CFG to enable BIT_L1_SW_EN and BIT_CLKREQ_SW_EN
->> in _rtl8821ae_enable_aspm_back_door().
->>
->> rtlwifi writes PCI_EXP_LNKCTL only when the device is probed, whereas
->> rtw_pci_old_aspm_set() runs when LPS is enabled/disabled.
-> 
-> I have no idea about old design. What current rtw88 and rtw89 do is
-> suggested by hardware designers. 
-> 
->>
->> Does the comment in rtw_pci_link_cfg() apply to this older design?
-> 
-> Yes.
-> 
->>
->>         /* Though there is standard PCIE configuration space to set the
->>          * link control register, but by Realtek's design, driver should
->>          * check if host supports CLKREQ/ASPM to enable the HW module.
->>          *
->>          * These functions are implemented by two HW modules associated,
->>          * one is responsible to access PCIE configuration space to
->>          * follow the host settings, and another is in charge of doing
->>          * CLKREQ/ASPM mechanisms, it is default disabled. Because sometimes
->>          * the host does not support it, and due to some reasons or wrong
->>          * settings (ex. CLKREQ# not Bi-Direction), it could lead to device
->>          * loss if HW misbehaves on the link.
->>          *
->>          * Hence it's designed that driver should first check the PCIE
->>          * configuration space is sync'ed and enabled, then driver can turn
->>          * on the other module that is actually working on the mechanism.
->>          */
->>
->> (I'm looking at this again because BIT_CLKREQ_SW_EN is required
->> for Wowlan. The card can't wake the laptop unless this bit is set.)
-> 
-> I'll check this bit internally and get back to you if any input. 
+Subject: MT7925 (USB) in monitor mode: group frames delivered with
+their 802.11 header replaced, no FCS error flagged
 
-Then I guess I will delete rtw_pci_old_aspm_set() and rtw_pci_old_clkreq_set().
-Instead I will add dbi_read8 and dbi_write8 members to struct rtw_pci_gen and
-make use of the existing rtw_pci_aspm_set() and rtw_pci_clkreq_set().
+Hi Michael,
+
+One more MT7925 observation, from receive this time. I use the chip
+mainly as a passive monitor-mode scanner. Now and then it delivers a
+run of frames whose first 24 bytes (the 802.11 MAC header) are wrong,
+while the rest of each frame looks right and the FCS error bit is not set.
+I caught one run and compared it byte for byte with the same AP's
+whole frames.
+
+Setup
+
+- Netgear A9000: MT7925, USB 0846:9072, mt7925u. Firmware: WM build
+  20260605184805, from linux-firmware 20260319.
+- Kernel 7.0.0-43-generic (Ubuntu). The mt76 modules are built from
+  that kernel's tree with our local patches: the survey busy-time
+  change from the earlier thread, the survey channel fix, the UNI
+  event TLV fix, and the EHT radiotap headroom check. The only one on
+  the receive path is the headroom check, and it acts only on EHT
+  frames. These were legacy frames. The same thing happened on an
+  older build with the first version of the busy-time change.
+- Monitor interface, flags "fcsfail control otherbss". Frames with the
+  FCS error bit are delivered and flagged, and I drop those. Locked
+  on channel 44 (5220 MHz).
+
+What I see
+
+A weak AP, received at -88 to -90 dBm, sends encrypted mDNS multicast
+(FC 08 42, DA 01:00:5e:00:00:fb, CCMP key 1). It sends three frames
+per cycle, of 220, 563 and 578 bytes. On 2026-11-16 I captured this.
+Times are from the first frame; PN is the low two bytes of the CCMP
+packet number.
+
+Whole frames. In each, bytes 0-23 are FC 08 42, Duration 00 00,
+DA 01:00:5e:00:00:fb, the AP's BSSID, the source address (SA1 to SA3
+here) and the sequence control. Bytes 24-31 are the CCMP header, for
+example f9 e7 00 60 03 00 00 00 for PN e7f9.
+
+  0.000 ms, 220 bytes, SA1, seq ctl 50 cc, PN e7f9
+  2.974 ms, 563 bytes, SA2, seq ctl 70 cc, PN e7fb
+  4.079 ms, 220 bytes, SA1, seq ctl 80 cc, PN e7fc
+  5.075 ms, 563 bytes, SA2, seq ctl 90 cc, PN e7fd
+  5.822 ms, 578 bytes, SA3, seq ctl a0 cc, PN e7fe
+  6.823 ms, 563 bytes, SA2, seq ctl b0 cc, PN e7ff
+  8.573 ms, 563 bytes, SA2, seq ctl d0 cc, PN e801
+  8.818 ms, 220 bytes, SA1, seq ctl f0 cc, PN e803 (FC 08 62)
+
+Then, after 2.6 ms in which PN e804 to e807 never arrived, these 13,
+in the order they were delivered. In each, bytes 24-31 are a correct
+CCMP header, xx e8 00 60 03 00 00 00. Bytes 0-23 are copied exactly:
+
+PN e808, 11.452 ms, 563 bytes:
+  27 00 00 00 ea 04 80 04 7a 06 80 08 22 10 e5 14 77 06 80 00 00 00 00 c4
+PN e809, 11.571 ms, 220 bytes:
+  00 00 00 00 22 12 00 00 00 00 00 33 01 22 01 1a 02 00 01 a1 2a 00 00 48
+PN e80a, 12.322 ms, 563 bytes:
+  2a 00 00 00 e4 04 80 84 48 06 80 08 22 10 e5 d4 bf 06 80 00 00 00 00 c4
+PN e80b, 13.075 ms, 578 bytes:
+  00 00 00 00 22 12 00 00 00 00 00 4a 00 74 02 1a 00 00 01 c8 2a 00 00 28
+PN e80c, 13.317 ms, 220 bytes:
+  00 00 00 00 00 00 00 6b 22 12 00 00 00 00 00 b2 00 62 00 1a 00 00 01 96
+PN e80d, 14.070 ms, 578 bytes:
+  02 00 00 00 2a 00 00 68 eb 04 80 44 5b 06 80 08 22 10 e5 f4 a5 06 80 00
+PN e80e, 14.318 ms, 220 bytes:
+  0c 46 00 00 00 20 01 d0 22 00 00 48 6e 59 00 44 be 06 80 08 22 10 e5 14
+PN e80f, 15.073 ms, 563 bytes:
+  22 10 00 00 b5 06 80 00 00 00 00 84 84 06 80 26 00 00 00 60 05 96 22 88
+PN e810, 15.821 ms, 578 bytes:
+  82 88 00 00 2f 63 6c 6c 0f 32 42 de a0 01 1b 6d 06 dd 2d b9 9b f1 0c ed
+PN e811, 16.068 ms, 220 bytes:
+  00 00 00 00 00 00 00 1c 05 04 e5 84 72 06 80 84 72 06 80 88 ae 5d 00 00
+PN e812, 16.823 ms, 563 bytes:
+  51 98 00 00 74 55 8d 76 5c 4b e5 31 0e da 29 05 06 85 5f 23 9e 27 73 66
+PN e813, 17.572 ms, 578 bytes:
+  93 f9 00 00 09 b8 1a 98 45 9f 03 3f 7c 6b 61 bf 7d 1e 3b 4c 11 84 69 54
+PN e802, 18.573 ms, 578 bytes:
+  95 32 00 00 e2 37 ed 03 11 bc 7d 03 b1 2d 85 c4 b7 51 75 3b 13 94 d4 82
+
+After that, other BSSs' beacons arrived whole.
+
+What I can say from this:
+
+- What follows the header is right as far as I can check. The CCMP
+  headers carry the next PNs in sequence and the AP's key ID, and the
+  lengths follow its 220/563/578 pattern. I can't decrypt the bodies
+  to check them.
+- The radiotap header looks like a normal frame's. It is 56 bytes,
+  with the same present words as every good frame and Flags 0, and
+  signal -88 to -90. It has a Rate field and no MCS/VHT/HE/EHT field.
+- Bytes 2-3 (Duration) are 00 00 in all 13, as in the genuine frames.
+  The other 22 bytes are not the frame's, apart from a byte here and
+  there that matches by chance.
+- Some of the replaced bytes look structured. They repeat words such
+  as 06 80, 04 80, 08 22 10 e5 and 22 12 00 00. Others look like
+  ciphertext.
+- One frame was reordered. PN e802 was not delivered in order: it
+  came last, about 10 ms late, and was replaced too.
+- Nothing else was delivered while the run lasted.
+
+A header damaged on the air should fail the FCS, so I think it is
+lost after reception: in the chip, the firmware or the driver. I
+haven't traced it in mt76. One guess is that the MPDU's header part
+of the receive buffer was not written and still holds older contents.
+
+How often
+
+Almost always on channel 44, where this AP is. On 2026-11-14 I saw
+27 such runs in about six hours. From 2026-11-16 16:40 to 11-17 01:12
+I saw 83, often about a minute apart (17:00:43, 17:01:43, 17:04:43,
+17:07:44, 17:08:44, ...). Each run makes up to a few dozen "devices"
+out of the garbage addresses, which is how I noticed. Addresses from
+the other runs are made of the same kind of bytes, including pieces
+of the addresses in this AP's frames and of 01:00:5e:00:00:fb. I
+drop nothing but FCS-flagged frames, so for now these go into my
+device list.
+
+Questions
+
+1. Can the MT7925's receive path deliver an MPDU whose MAC header was
+   not written, or was written from another buffer, while the RX
+   descriptor, length and body are right? Is this known for
+   group-addressed protected frames, or in monitor mode?
+2. Do the replaced bytes above look like RX descriptor or RXV words,
+   or another frame's contents? That might show where they come from.
+3. Is there a bit in the RX descriptor that would mark such a frame,
+   so the driver could drop it or flag it? For example, a
+   header-translation status, or a field I could check against the
+   header.
+
+I'm happy to test firmware or driver changes. If it helps, I can add
+a debug print of the RX descriptor for frames like these and send it.
+
+Thanks,
+Chris
