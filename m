@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795980703;
-	b=I39E05fPDHgSrbwcT+uqa0s2gYFEtN3A0pp9pkgE2y8xy+yOPYhLKpAIaAboEhlC9z6h
-	 ltY7IBpjHRt9h8HASJI48TCWlb3PfYhj65j/0hZ8LrvEmZb3AoFXJvPf5h2vqjidUUUF9
-	 OxBxDmJzG8V7OzESl5a++tVtQY1pZeeAOyFja3mMvsdP3jGkzB4oMiq9iPWacD/AmpYDt
-	 MLIS7TlgDV0NonZI32jwAYwyh0VJ2sxWjlo3WK89SaCq1Lt6yJQ2xWqs2kqxuCsjgOEwB
-	 56j12fsmu9bXXtCOGCAIjtOKQ3KfY+Gs4YfEcEXkpf16deE7EkuymHnfpewxvwgXieA==
+	b=MuYyuyi06xa8UyLfQ+p7x1DaInRgnviRXWQBbVt1j0RRJfwSssx/TjcGiEnWhwRX/aND
+	 r2AiNDGI3xDh65vLR7WD8PdZ2Zqdll9kTjR1bjp08L7hDgJ1V/CUS9aWd0Eh7Ow2BOt0Q
+	 AyOekSPwY8D5xh+oDDG7u71bycDlDP41o50DSy/LqQAf8wVx1Sk1NtyXIn1UKONM6mV/k
+	 4fOvJIY/w4rfIIhXZS6BU3BFPk0EMRoRU38n2YSYke7Jawrv4mseEnJyXlzO10JmnlxxF
+	 WARUNTTl+jJesUqObqMmKAxtwlI++H2HdMOJtDGw5M9weBnmvxdygSdJRhGp14QOwZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795980703;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=nowyP4WGjofD8Pod8FQje9pZkcYpjIVClrdFVcRQN30=;
-	b=2RPuleevScGIDuNAbzI+pNFumJcwtPJI68QwZTsWsu1wiuqM6/GwzIcjHzAzcusfELjd
-	 IwQo3Y/RCVe4RHm80BKUgpuzCpPcLd/x76d64MVUPPxD5Jxv5VbT/CRckwu1RQQ4ja89/
-	 wkEkSSHCnZZtTX+iPPdMRfw6m8tVCqBLalGnW8caz7Pub0Ftt3vPtwpZ/YyfL7HUkm+bJ
-	 /ZRvLWpBxEJHwydqCav2ReKbK0tbrHFkUraKQOvBJveiEzZg2HJKcHBsMQ1z96ZRtsglj
-	 iYzM76ErzDAWnGYTsIn6N9s1SSANU1jlQFxcvDEUupPOhrezXAOzZcGpYyxuT078i8Q==
+	bh=jGXMRh0T7+Vi5EsPYlb71pldHKteO8eokq9f1n0NVeY=;
+	b=rowf07prPQQyb1ziwuPxWWXD1W4JbUv/t7tlNUn8Ql7R8szh4TJ7Mfsyvv3OUqsQXPKm
+	 behuV6x6qoKedQxhN8GuMfvbJF5titC6eTsZME7iM7hJwVhvyc39e//+FlBBG9z6xCFMj
+	 q44/RUOGjWBDn8g++7ZaPmWOo72GRRewIKRbiN1yV3/fE/yW8JtWyEHDoo8hFi3cKHbku
+	 sXWRu8m3TS5ukkyBuekr5K8WeyEhRvW8FLo4IjRBcuJ3nXO1nzyKvQcyqhNXoSnlDNjf4
+	 LElLPwh6jqgRObsbVqzaCPpPZ5TkIhJtMVQN3DWOcfdrBv//lVDC59QLQ3ruY8rhUhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nbd.name;
 	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=Uq9CWuCW;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=hN+edKTR;
 	arc=none smtp.remote-ip=46.4.11.11
 Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27199606A69B
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 19:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27199606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28784606A69D;
+	Sun, 29 Nov 2026 19:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28784606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=Uq9CWuCW
+	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=hN+edKTR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
 	s=20160729; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=nowyP4WGjofD8Pod8FQje9pZkcYpjIVClrdFVcRQN30=; b=Uq9CWuCWFZgBBIJQ2nhWZkSxLW
-	8ABoidMf+dMiHBcuHVqHho0a4MLxWYOwVM8gOTCytP0D6Q6ijFIEknN0z4/kqxOCeekevHROO89T6
-	dMEWETl3cvSsJWMtI64SoKqbyiELKX5bIribjYEAGkw1b5DuByKJjf2BMQFDTyFoalXs=;
+	bh=jGXMRh0T7+Vi5EsPYlb71pldHKteO8eokq9f1n0NVeY=; b=hN+edKTRuXseJSDbGeAknMIvc+
+	rq5A7V8+nxltvDIYY9wWgipxz5+m3MwTizI6q2lDGH0LSjX1SPwvEi5ipcjeqo/0LExgfOyesxp8u
+	qoVkHK/mdVi70dz8Dwdlno+4Qp0HMavmwavoR41vc+YPh1Nr4GBTm5p592140TjEF3UA=;
 Received: from p200300cadf03580000000000000005bb.dip0.t-ipconnect.de ([2003:ca:df03:5800::5bb] helo=localhost.localdomain)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <nbd@nbd.name>)
-	id 1xXkca-009vfL-1d
-	for linux-wireless@vger.kernel.org;
+	id 1xXkca-009vfL-01;
 	Sun, 29 Nov 2026 20:31:36 +0100
 From: Felix Fietkau <nbd@nbd.name>
 To: linux-wireless@vger.kernel.org
-Subject: [PATCH mt76-next 19/20] wifi: mt76: mt7925: apply the dwell time of a scan request
-Date: Sun, 29 Nov 2026 20:31:29 +0100
-Message-ID: <20261129193131.3367661-19-nbd@nbd.name>
+Cc: stable@vger.kernel.org
+Subject: [PATCH mt76-next 16/20] wifi: mt76: mt7925: bound the header gap by the linear data of a frame
+Date: Sun, 29 Nov 2026 20:31:26 +0100
+Message-ID: <20261129193131.3367661-16-nbd@nbd.name>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129193131.3367661-1-nbd@nbd.name>
 References: <20261129193131.3367661-1-nbd@nbd.name>
@@ -68,61 +68,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt792x_init_wiphy() advertises NL80211_EXT_FEATURE_SET_SCAN_DWELL, but
-mt7925_mcu_hw_scan() ignores the duration of the scan request. Since
-commit efeaabc5680c ("wifi: mt76: mt7925: config the dwell time by
-firmware") it leaves the dwell fields of the scan command at 0, so the
-firmware uses its default dwell time on every channel. That default is
-shorter than a beacon interval. A scan for a beacon report with a
-duration of 150 TU thus misses APs whose beacon does not fall into the
-dwell and whose probe response comes late.
+mt7925_mac_fill_rx() and mt7925_reverse_frag0_hdr_trans() check hdr_gap
+against skb->len. A frame of several DMA buffers is not linear, and the
+hardware sets the length of the first buffer. A hdr_gap past the linear
+data thus still hits the BUG() in __skb_pull(), and the Ethernet header
+of a first fragment is read past the linear data.
 
-Pass the duration of the request, converted to ms, as the minimum and
-the maximum dwell time. The firmware sends its probe requests only
-within the minimum dwell time, so both carry the same value. A request
-without a duration keeps the firmware default, which that commit chose
-for a shorter scan.
+Check hdr_gap against the linear data of the skb.
 
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
+Fixes: 211a71c64347 ("wifi: mt76: mt7925: drop RX frame with a header gap past its end")
+Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
- drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h | 8 ++++++++
- drivers/net/wireless/mediatek/mt76/mt7925/mcu.c      | 3 +++
- 2 files changed, 11 insertions(+)
+ drivers/net/wireless/mediatek/mt76/mt7925/mac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-index bd0ae510202f..2ced2a526fb9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-@@ -2093,6 +2093,14 @@ mt76_connac_mcu_he_ldpc(struct ieee80211_bss_conf *link_conf)
- 	return link_conf->vif->type != NL80211_IFTYPE_AP || link_conf->he_ldpc;
- }
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+index d83a9fcb1bb0..09156e73df1a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+@@ -215,7 +215,7 @@ static int mt7925_reverse_frag0_hdr_trans(struct sk_buff *skb, u16 hdr_gap)
+ 	struct ieee80211_hdr hdr;
+ 	u16 frame_control;
  
-+static inline u16
-+mt76_connac_mcu_scan_dwell(struct cfg80211_scan_request *sreq)
-+{
-+	return min_t(unsigned long,
-+		     ieee80211_tu_to_usec(sreq->duration) / USEC_PER_MSEC,
-+		     U16_MAX);
-+}
-+
- int mt76_connac_mcu_set_channel_domain(struct mt76_phy *phy);
- int mt76_connac_mcu_set_vif_ps(struct mt76_dev *dev, struct ieee80211_vif *vif);
- void mt76_connac_mcu_sta_basic_tlv(struct mt76_dev *dev, struct sk_buff *skb,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index 86b01c522a55..f01172f01984 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -3459,6 +3459,9 @@ int mt7925_mcu_hw_scan(struct mt76_phy *phy, struct ieee80211_vif *vif,
- 	req = (struct scan_req_tlv *)tlv;
- 	req->scan_type = sreq->n_ssids ? 1 : 0;
- 	req->probe_req_num = sreq->n_ssids ? 2 : 0;
-+	req->channel_min_dwell_time =
-+		cpu_to_le16(mt76_connac_mcu_scan_dwell(sreq));
-+	req->channel_dwell_time = req->channel_min_dwell_time;
+-	if (skb->len < hdr_gap + sizeof(*eth_hdr))
++	if (skb_headlen(skb) < hdr_gap + sizeof(*eth_hdr))
+ 		return -EINVAL;
  
- 	tlv = mt76_connac_mcu_add_tlv(skb, UNI_SCAN_SSID, sizeof(*ssid));
- 	ssid = (struct scan_ssid_tlv *)tlv;
+ 	if (le32_get_bits(rxd[3], MT_RXD3_NORMAL_ADDR_TYPE) !=
+@@ -604,7 +604,7 @@ mt7925_mac_fill_rx(struct mt792x_dev *dev, struct sk_buff *skb)
+ 	}
+ 
+ 	hdr_gap = (u8 *)rxd - skb->data + 2 * remove_pad;
+-	if (hdr_gap >= skb->len)
++	if (hdr_gap >= skb_headlen(skb))
+ 		return -EINVAL;
+ 
+ 	if (hdr_trans && ieee80211_has_morefrags(fc)) {
 -- 
 2.47.3
 
