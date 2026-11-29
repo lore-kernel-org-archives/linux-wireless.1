@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795984923;
-	b=ro2jTVuIB1KJW59y5dj4tSvWKBKXEU21xf7uWe4ndMlkExoTDl0j5yiHZ+oBMPxaASzm
-	 3LGRffw6RDb+k9MI8eH9Q3qphjJ/58GIObk2O0bkfcRq+ZZC5rc/NpbMyvf2V+V7Y74Om
-	 qqxQT0hk4CyyfPNU5AZqSjhdK4/cHaqEV1E8iaVAPyQsy6E8kGzo7fZnxgKXYCoFrgE8b
-	 oHSvXWaglVqXvGqoJIsWT4WyNO6Fz9vXTdRLnOo1EwYCD7kBVGUe7dh5gcSvAyGbFZ/kd
-	 P+YqNI4AGcYyGUfKIeyqsqfxdIFgGKZX1K0814xoyt8KvD6CcUjpwoeT8IsWCV8tqDA==
+	t=1795984946;
+	b=BT/xP4SZn0sPKxaDxaPGYQj6gkAjrhVIfUKtXvouXJgnXZ+KQJeDb85sr/J7ceKPHJy8
+	 IPlw/4G1plU75nQ9HjoR1GS7MkgPUPoxC9klUCJip3MB5toWNpnU3khTp14z2I7hYq5dU
+	 WNGzzE01Pg1jeldpaOJqsxRUhtc8Fe6mg05BwCTuDWngFkcDJ/be8q/PD/GMi36aCwoBk
+	 3SJmygnttn4OUUZmAoG6zC4StjCQ0BxgIx1cALZ8SEzpYrLvEEERWXx28AM9Xj+VEJ1SY
+	 Z1jRN3BfAtb7+6fqsbb3uVIgRP+ntyZIW+lYhWwOn9eaMw0LFqh7MI9iKZOYrHJOFSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795984923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795984946;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=kpoPxkfPy91SHSxQ1k87nn7jXOLCG4kuKZh/LfjAMaQ=;
-	b=gCcwJLFOh73roDJHEfmLkrl5Ja2pQXDD1rHTc9cuozyzH1AjsqxBrGB2W4daJC0xGw5E
-	 e7nDoXB/3Op7YxMhWdS6rkYS/B6yE5SeSEg9LSZckO0TKGFh/AeUzWxWKc6y7CHsQ3fLZ
-	 SQofYKPdwTgK8GV4aitTK314l83x0Ef4R9yhJkauxw8FN3zlHvIzaZ1owvILkcHyIOSli
-	 DFcfYdcrlGkXmVo4QQTlon93VO7cFO0ZmWaMI2ptg1FklbHFVJlrKrFTsoALXQmrsncYc
-	 ndeIXpplm9yIJUs5A0ZH6el98rMpYOTn8Kw5R7jaXZOLEF4yrxss/Rh7IGRMA175p3Q==
+	bh=3W9gxyL+Jfvq+x4DDi+nKGvFFifL7eZyJjQxXjUrehc=;
+	b=QdziI5q9euS/+2zqw3irS9GJMZoNmlpOrbp2Ze8eTof3mGv35Wt6MnVITwD9JA6rF1/3
+	 d8evQ6AnXE6XWVrDzgscyLCjx1hEygg9N69mvyOZn0Zbg7Fd6ik+RVtu3/Dx/YJx4ox+k
+	 IplbOk0rcfpZZe4ZXrG+Ei/ckNuqcvWYgHSLnKzOSBAHbLpRc8ekiv+Tmu7WiVL8rEl0h
+	 KUdRJnhlg4af/P8oCiiUKj//zANsMUPuwU+uhLpxFtI4pc4XxGDHy/lOYYePQiG2h4YMA
+	 JOSnsFbDxFczy9tbUhxGX4TRywYWP5V8uMYbtl0No021i91UsYBZvMbY2SCUnWBw0TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6OBsPqV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idNomsKQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E02606A31C
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BAED606A31C;
+	Sun, 29 Nov 2026 20:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M6OBsPqV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061CE1F000C1;
-	Sun, 29 Nov 2026 20:42:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idNomsKQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 691971F000C1;
+	Sun, 29 Nov 2026 20:42:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795984923;
-	bh=kpoPxkfPy91SHSxQ1k87nn7jXOLCG4kuKZh/LfjAMaQ=;
+	s=k20260515; t=1795984946;
+	bh=3W9gxyL+Jfvq+x4DDi+nKGvFFifL7eZyJjQxXjUrehc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M6OBsPqVpNncdQx8iCEqEYf3htBXQlGA8QC99X6BjBW7L+mC64sAFk1lw37nwT5wy
-	 2026B3psLhr0kp6TEU9D+VLhQe2Mx+tf9KPh58tt1oXWkV9WtfhKzfbChDwQg3iEs3
-	 909AU4281wG425o0qF7DYRN+c5lzAiu6Z7TCJB8r70RTTSOCEDf0gMkE3Ril8flEdr
-	 B+m0kXXqs5OhabvG4goGTJYazsWduTSbmwAQp4IVz5gDfrp1jyrUi2WvqW7RNBlDcW
-	 VJe9AMjADnu2U1AvFX+V2lcW5Xeztkb52TSLeq9/7IQtsQQTJe7YoeyjJB83VtAg6s
-	 swwdqWVjKa7Pg==
-Date: Sun, 29 Nov 2026 21:42:01 +0100
+	b=idNomsKQW9lP3NmiMsrEcHp7qlvKAuGLEib41dsOlbjNktWgOJF9TSpf4pk/EA1Q+
+	 DUCvWEdh9pmZypqkrjHlFN5QNKyeqqrisYEtov12W5ymKN01YHRtNn1si++vxyz1KC
+	 M8l32PGYG6B36xU+0QYJEVCZ4EEAUy2Es3YVx0rrje5eshgSih3tqgtr7sS/stLBOE
+	 x6aHUE5eeLJXKAgdiE3S2iV0AWUqcDh8lCQcBBu62RnO5LOWZk/Yo8Rz+FMtAgRIsg
+	 mHAVYHWnokr6WBWWHkqIZdFmtY4KMqhQRpg3vNBFjacBsSuAM6IRZ/XL2gdfPkeWVg
+	 xTyA2gndcMAAQ==
+Date: Sun, 29 Nov 2026 21:42:23 +0100
 From: Lorenzo Bianconi <lorenzo@kernel.org>
 To: Felix Fietkau <nbd@nbd.name>
-Cc: linux-wireless@vger.kernel.org
-Subject: Re: [PATCH mt76-next 05/20] wifi: mt76: mt7996: name the link and
- the error of a failed key install
-Message-ID: <awyOGbah56uI4hOX@lore-desk>
+Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH mt76-next 17/20] wifi: mt76: mt7921: fix out-of-bounds
+ read in mt7921_mac_add_txs
+Message-ID: <awyOL9Oj6jbWYqCt@lore-desk>
 References: <20261129193131.3367661-1-nbd@nbd.name>
- <20261129193131.3367661-5-nbd@nbd.name>
+ <20261129193131.3367661-17-nbd@nbd.name>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,70 +58,63 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5B4jCUfXpqMcL+Qt"
+	protocol="application/pgp-signature"; boundary="JhrHbKnOhyvaU9mC"
 Content-Disposition: inline
-In-Reply-To: <20261129193131.3367661-5-nbd@nbd.name>
+In-Reply-To: <20261129193131.3367661-17-nbd@nbd.name>
 
---5B4jCUfXpqMcL+Qt
+--JhrHbKnOhyvaU9mC
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-> mt7996_key_iter() installs the keys of an interface or a station on a
-> link that is added. If an install fails, it warns without the key, the
-> link or the error. mac80211 still holds the key as uploaded, so it does
-> not encrypt frames for that link in software.
+On Nov 29, Felix Fietkau wrote:
+> mt7921_queue_rx_skb() walks the TXS entries up to skb->len. An skb from
+> the USB scatter-gather RX path in mt76u_process_rx_entry() is not
+> linear, so skb->data only covers skb_headlen(skb) bytes, and the loop
+> reads past the head buffer of the skb.
 >=20
-> Print the key index, the link and the error in the warning.
+> Bound the walk by skb_headlen(skb). For a linear skb both lengths are
+> equal.
 >=20
+> Fixes: 0d2afe09fad5 ("mt76: mt7921: add mt7921u driver")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Felix Fietkau <nbd@nbd.name>
 
 Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
 > ---
->  drivers/net/wireless/mediatek/mt76/mt7996/main.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
+>  drivers/net/wireless/mediatek/mt76/mt7921/mac.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 >=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/n=
-et/wireless/mediatek/mt76/mt7996/main.c
-> index 5b0f6f931de4..62b24f87d980 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
-> @@ -295,6 +295,7 @@ mt7996_key_iter(struct ieee80211_hw *hw, struct ieee8=
-0211_vif *vif,
->  		void *data)
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c b/drivers/ne=
+t/wireless/mediatek/mt76/mt7921/mac.c
+> index 23bc0d946c56..1eb33d75c35d 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
+> @@ -588,7 +588,7 @@ void mt7921_queue_rx_skb(struct mt76_dev *mdev, enum =
+mt76_rxq_id q,
 >  {
->  	struct mt7996_key_iter_data *it =3D data;
-> +	int err;
+>  	struct mt792x_dev *dev =3D container_of(mdev, struct mt792x_dev, mt76);
+>  	__le32 *rxd =3D (__le32 *)skb->data;
+> -	__le32 *end =3D (__le32 *)&skb->data[skb->len];
+> +	__le32 *end =3D (__le32 *)&skb->data[skb_headlen(skb)];
+>  	enum rx_pkt_type type;
+>  	u16 flag;
 > =20
->  	if (sta !=3D it->sta)
->  		return;
-> @@ -302,7 +303,9 @@ mt7996_key_iter(struct ieee80211_hw *hw, struct ieee8=
-0211_vif *vif,
->  	if (key->link_id >=3D 0 && key->link_id !=3D it->link_id)
->  		return;
-> =20
-> -	WARN_ON(mt7996_set_hw_key(hw, it->cmd, vif, sta, it->link_id, key));
-> +	err =3D mt7996_set_hw_key(hw, it->cmd, vif, sta, it->link_id, key);
-> +	WARN(err, "key %d not installed on link %u: %d\n", key->keyidx,
-> +	     it->link_id, err);
->  }
-> =20
->  static void mt7996_vif_link_teardown(struct mt7996_phy *phy,
 > --=20
 > 2.47.3
 >=20
 >=20
 
---5B4jCUfXpqMcL+Qt
+--JhrHbKnOhyvaU9mC
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyOGQAKCRA6cBh0uS2t
-rD+wAP9xsLh8oeZ13aQU8vgTQKDfb0H+0vfyc7VBOk7/9JlH7gEAoQIH2KY70a9G
-gDjLEP9KOltlvrbMwn7jZSI+NjmPhgY=
-=/G5W
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyOLwAKCRA6cBh0uS2t
+rPBpAQDU0elCpAZHyWr3bhOB3JnqpwNb6ICGvK0fbsK+sVk2LgEA5c0FCep4M/td
+ENoPvcQNkPC6egbI0YRfG1+GwW2BUg8=
+=npQI
 -----END PGP SIGNATURE-----
 
---5B4jCUfXpqMcL+Qt--
+--JhrHbKnOhyvaU9mC--
