@@ -1,113 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795985608;
-	b=3rZn4kM1IBfoNgufpiAxLaL/gef/bnhXq44RTwJ8fdku7CY21wtoE0kyO1IIy9Z6whJ7
-	 PfgdZrbsmT+ecclX3KmQ6RjVGNkWctHzY+x6LOyualWe2mHr5nIv2eD9EszlQuT2J1GNg
-	 BaOKg5BlM3vy9MuMchIYn4rdWgDqwt/Edp2cIHQYtQ30bDsw0fWToxiSiS/vpDHV5Gbu7
-	 pjWfxkhiQyQD2EbYWEUMIkMd2kxr3TVGzc1x/CRhouCGH1l6IBUbGrHyZZkc32aKQJMPa
-	 NqK3ogVZ6QLNLbFahmmkRwQHqtrk/jC3+rKc1Nmct+pEOf1ELjJqzrTmG9uvL+9P6zA==
+	t=1795987061;
+	b=d6sCaTOkEChMxZaPxr4FrEHYgjezlD9PhHfFCI15EPGEdY80h/a5Td2h/U50DLq85dOO
+	 boCZha67pq1XvocU/Hl2PTQK2ckcljhl9EEvM3saPfKzF0O9IsqEdTUn5Y7TTMBoJudEo
+	 Lo/qyjnCR9erME1e6xZtI4/BDL3lH47aDSl8dPimgeEgxY/Jt8tsQ9L4XuZRaDTIN1Ycb
+	 kzj4zMn1MwKs7TZdNpQXvtIhdIOnPzKD5soD6UPnMnfC/NHZPtjhwomXQyV7IXJY0D3MX
+	 d6DnXNuCUZpgcTY9Amm9Sv4iVacdvshqF3HJYke5XD9AXNtwVQSf7vY1cjMP4yq1fcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795985608;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=kuA9wt/N9ITd+Ga3XuqIm/kGUzQmamJe3xjl9hwpnqo=;
-	b=LSYn7+DB2OgyA8wNp3h6xMr2y0jCnT00GWkevzaVPAdF5mS34qr3MfADUOuy5yI0JHLD
-	 yTC7w/TlSVvETJcIk9//8O1WJs5MjiQ+3ounwzsNC9mgJ4zj/wloHINCE93xZHH11rAb0
-	 SkQblmUpIxJnDxvlTSu8s88W/ZQC7XN11oObJp46t5WZKH6eXAheV+yCrVh4oTC5yz0cx
-	 Cv855iXWtpshJhQqaPJoYeXTU0ZvEz3r7324ZlRdYXWao/9GJUos7XBzD+phGvYSOg/tX
-	 jg93OKor/h4qXxx0awOcu5G/Tp2nHyRiYi4UiZKyLGHccpQL4hNLyQ8kWDxxW0/astg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795987061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
+	b=0CV9Bv95R9+bbp6TAI1dVk2a7qCf9dgRY9jpJH9THUP1r1Mks5xbmWo4BvTEQaAQvI+t
+	 VxOrGhaw2I72QGzwkdBlBZo9NOi7KOwGIrQ2r8PATr4yACYKxWrCC9MzCwpUHjfQG5w9Y
+	 P7y7Zvb8EFCnYz5jlG30w8wq+w/8pWeFuHuYDdOyD6OOibabb8JznrEMjcq1seAzd6At1
+	 uuVcjMXipF5ay6dnI7q5BfuZGnaPg7eeYfJkuW9OnXpqvw9smNnY5H7VvwCG0kS33Fuql
+	 KSC8CkdrAeiqMO0/R77k5u9fmJIucjOkkFJ0E6NJd6vDjylnTGFFuHZPqhb2Am46oKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Da8jekKX;
-	arc=none smtp.remote-ip=209.85.216.100
-Received: from mail-pj1-f100.google.com (mail-pj1-f100.google.com [209.85.216.100])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QI9jeM5v;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58981606A325
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:53:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58981606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E9F606A329
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 21:17:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86E9F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Da8jekKX
-Received: by mail-pj1-f100.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso5966296a91.2
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 12:53:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QI9jeM5v
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so1564850266b.2
+        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 13:17:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1795987060; x=1796591860; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
+        b=QI9jeM5v9Xx4YGUkESmjsv2K7oJaQPHH451DOH/TZu/XYgLzFfMw+LN5/FeozUIcPE
+         h/8EnAOO2j6sJxFEKW9CamKk3+MYWKMKa3dgyyb+iCJBJ2/lefT8wA4AiQwebSn3gGiU
+         napaX7czDKhIMjtP4xdfZp6ifFe3zuu5D4xq+7JIgSBcmyab+Oo+NKWPCKutc+hDMzzR
+         3UCjY0cLyIthquu1LPQ9lM9JNtr1k8/yRRAcgqg2yTAKYzfm5yBQOnyQaFU9RYD41f6q
+         PSK2MgfoZVEa9hIMgKrFWwjkMbDifGp3nV4s10Z1u78GhcC8nLHWBIxOlmbMl7ROxStU
+         GOww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795985608; x=1796590408;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+        d=1e100.net; s=20260707; t=1795987060; x=1796591860;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=kuA9wt/N9ITd+Ga3XuqIm/kGUzQmamJe3xjl9hwpnqo=;
-        b=MbaL1r0FPSuf7PmbVgGA6aj8s8HZLMauFpT+W3d0c5nxf2rL/KY6WvQBUkazGkcyuj
-         dejl53YMto71Kj6hI62hwRFOo38+L0hXX54fDzkGeFKn1UZfxZtrqYR62UtMoDf1LcA4
-         QxH8EutbIlPg1wS8KA4nZ4uApcQV3agPbKt6pbYeWGzoArybUJzEXCUgL9I5N3Zw+atQ
-         F+Nfc1HEsmRuBGEanuzC8OAWZ57g2MRMpeeOrUhSV7xJFuwncKHjtTXFt8/NtBlucOj1
-         YwrGcDDScmZs+TrJBcPLvEEAr+M1qX7KEDlZdWB5tX5tb1f3bZd421754/d0489ohNwc
-         wDPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZatqiHaPPtg2agY2i+PTbp9+IDTLQwgIi31PKO61Kj30hYq03f/m6Pg1oot5tBjyGW9pPzyJZ0hn6UIx9gQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/mJGEHQS+4aO56le+GbUN6IBlsUDzktE7/Hrb5vvQCPUXO7iaV
-	Zp5jnjkesRlNESoFhqNcDyLIp7XmqQVYmEMMfnZMamdoYXYsvoCcRBHsm9GgywjVaWiPDOddSe3
-	NlnQcz81ilWcBtK10Azc4P/CbQN4xrIydZ1d6SNMvcurd9ffA8zFenoCh87uwL3+sD8n0SOPj3u
-	SeoZtb3ZeIc2ZLB0GhMZ0DSoUq8Q4D3vnmyJ8YV2w8eXyRKrwvyP7feIOxSCI4YelrhrgIdb4Z0
-	hC9JcnbqERptWvEM8LsUM77FnmB
-X-Gm-Gg: AZFdTZdnCVKyYZuFySZiMSXSFlWQmMa4w//cO0XXoPVMtSnKn2hNRPLjhFy+bZGgmoY
-	3dbSMNkVteiZJpOhvd7HJIhKQpCsApLMfZeFvQjlmXdsEqrNJqBShO2BNUAnGUG1t6IjNOo67SE
-	fviocXjbMtbPUPsbf4wGH/ViqMNb0oNWohcrYlxZy+CW8klXEP1H9v4q7aO8x3qbqlErkjdY9lT
-	QvmzmPLLXxGQ91aF6/wcIj+m//rNSqeO9go4vIz2BrPchrlZ6vrkvQfb7pwUSB0aEEWREwNun3B
-	TkNiM63k+BF/dN25pCJftQcVZqtk0JSKN7TKgNR03CjVMMKnMByZpJAvQvOZgqY8v7+j+PZR6Vg
-	ci+JgWtGMgJrvtCZ8vdZH505pMdHS/w6oVbzy/4Hv4Cc/lEyFv3D9Edyi1FfcdAH1fD6SEx9ftu
-	MBbNqrRZC6LnvJP6x9rQt4WP/vFGFI0mwb/tMAP4o=
-X-Received: by 2002:a17:90b:5109:b0:3b4:aed:d423 with SMTP id 98e67ed59e1d1-3b41c95ce8amr32189851a91.57.1795985607420;
-        Sun, 29 Nov 2026 12:53:27 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b4ddf8baaesm11111607a91.4.2026.11.29.12.53.26
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:53:27 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-30bcb065bfdso9774924eec.0
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 12:53:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1795985605; x=1796590405; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kuA9wt/N9ITd+Ga3XuqIm/kGUzQmamJe3xjl9hwpnqo=;
-        b=Da8jekKXA8VWhuK4lxz/5xGeIt0zTzJYEmeVWpQ7j9QTAf+Yjacz4wck4h6/a9DNpC
-         qip7/noxlH6/Hf5T7NIigSMcpwoW3nCn1V+HLB1fb0hcKSbD7m+jsrckx1RGgVA9yUkc
-         Q/on3Sy9KrzURDGguMrIsc1ZyU7yXtcI2PIG0=
-X-Forwarded-Encrypted: i=1; AL+hErG03LZPWVR8gRkJfCm1FTvuhqbxoQ9uHNPanKRnGsc7oVQXWQZhhNSRlnNRZclfCGmbTqacjb8ISipo/jtcTg==@vger.kernel.org
-X-Received: by 2002:a05:693c:8209:b0:383:e7af:c28d with SMTP id 5a478bee46e88-3856f14d5b2mr30372346eec.9.1795985605319;
-        Sun, 29 Nov 2026 12:53:25 -0800 (PST)
-X-Received: by 2002:a05:693c:8209:b0:383:e7af:c28d with SMTP id 5a478bee46e88-3856f14d5b2mr30372321eec.9.1795985604636;
-        Sun, 29 Nov 2026 12:53:24 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm104191786eec.21.2026.11.29.12.53.22
+        bh=9aCZUGHg24Yom94hlnszRW9QVWqZSS0CHruNfoZybR0=;
+        b=labIYrdhMKuYr1BEPQQ9WkP0/3FQzgs+0nlod6lS52+ZY/KjOtFad3mju3N3GOzX2Q
+         +4ppumqcygUcM5UvtBZeH5DcuosL+GTDO+jq1edm2npYIvRqYY/LkNwJgUHhcXIGiX+R
+         6xZZfa1XuNOkPdsiiliI1OJpNRRFJvGXaIRgxBdOJkuoMjTEQz58HCiiN8cKo3w1+isf
+         GyGTr+HmSmItMftjj6XWpO6eDC+toBKwuqfruPazqx/Lr/AYwK4oLxBhzWTX5TZUOpRR
+         AEYHcOvMgcfSiN6DvXHn9EKcVLm7R8zc35zTveiVOIZekFh7Ga7SM8+Ee3MHoeMRjZlP
+         zTxA==
+X-Forwarded-Encrypted: i=1; AL+hErGvb3+GYsv8maOhM+LzDRB8pKBMdQKD84gLrZ3OKrZZ4GiCFA8R6ZysVSnQ08lAZJgVtdIKg5Ksjkdl5Njc7w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5lrewMlIWpFbc5LsZ+8diKK7D1hfnj5atrSlTLE3EN7tLJkz8
+	8j9ipBg9hdo/kwzZoLO/tYnWpUl+bKUqelDOLzBoQAizPHfBQQ3Iu1ItSZFw8pMK3g==
+X-Gm-Gg: AZFdTZdKASoXBQ3WDa3FiVmCEAgMFcY0+lWuVXSHiloINrIzWJepQm2RsYf9n3oq+oW
+	vR+OTMLyi/bXDQxbXUaHJz0riDTOwK2WEdU12q3oo4QAGKqH67vJjs8v3OsFEREaJUJnMqYSHnL
+	6XNtF7AFW6Wl4fkb0Hw7N71h7deu7C25y3LAws2BB9u1HRGJV1QVLuw/D3bIwE/aGUx0Wn4ijW7
+	6HqCdiT4QMmJh8rNx0thhe5WC1+wdcjX/qnaxPtZB52yaDdz1sonZnqr5d5CjnUIIMC0VXUYO8X
+	BaruAMdxwt5U53yhapKqf9Lu5Rdk1E48j5q7FudbgtVd45yDF9O/tyvi+D9CpJ9dAy7FB1UoloH
+	5RwdZlzyW2TLogYlS9z0NjFterWV9geLW7XQXt4/8gScrdFNcRoShgrD9qZh2vs1+5PdWY1AXiC
+	tUW42c9PBwf60iqVCYU3jwLC/Xwg0GuM8qrkCAWaGmJ2Thm6SYLZI3v1JTNc5mJgl27tqOhIGWH
+	k8lfyvuQuTHsf2l7fr5Q2U6qrQ4g5QNyZXFhJ9i5B4qePZKUkCzFJiaTw6cJ5wkokLXRV0HAmhv
+	uljSwCQCbn1ALrPRRlL12WUdweZo6bxL18DE3f8ZNTbG8ByUBXHeJNghN4zeMv9Ma0QaGIHluJZ
+	iwUvhVv8DVTyikVDh6epdLMDVEmDaLMoeI2rUHHHXmvmfY6kfi+V3cm2jh7UrnNd6fWBtbWbdjJ
+	Jr1nJS89sKVyV+CPlBlm1bXWx6bf4U1IS8BZp7tmzEPdjvXwXg8losyYoZfiVCsHVZfwltPFuiA
+	a4TsstAemVPqYaGzaNU4bj5DikW1f+QUQ7DgqHk3lV+WBbNHHFS31nLTG1gVjHPNZYab34VU190
+	816d8d1hURnD
+X-Received: by 2002:a17:907:ea94:b0:c29:f5d8:9c73 with SMTP id a640c23a62f3a-c513a9aa815mr2571198466b.34.1795987059515;
+        Sun, 29 Nov 2026 13:17:39 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([217.26.234.239])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513b003eacsm1070869266b.81.2026.11.29.13.17.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 12:53:24 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Tristan Madani <tristmd@gmail.com>
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Franky Lin <frankyl@broadcom.com>,
+        Sun, 29 Nov 2026 13:17:38 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: george.moussalem@outlook.com
+Cc: johannes@sipsolutions.net,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	jjohnson@kernel.org,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
 	linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	stable@vger.kernel.org,
-	Tristan Madani <tristan@talencesecurity.com>
-Subject: Re: [PATCH wireless v3] wifi: brcmfmac: zero-pad SDIO write buffer to 4-byte boundary
-Date: Sun, 29 Nov 2026 21:53:18 +0100
-Message-ID: <20261129205318.811743-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261126212416.1397643-1-tristmd@gmail.com>
-References: <20261126212416.1397643-1-tristmd@gmail.com>
+	devicetree@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	vignesh.viswanathan@oss.qualcomm.com,
+	varadarajan.narayanan@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH ath-next 15/16] wifi: ath11k: define userPDs for QCN6122
+Date: Sun, 29 Nov 2026 22:17:37 +0100
+Message-ID: <20261129211737.3072047-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
+References: <20260923-ipq5018-qcn6122-mpd-v1-0-86729521a75c@outlook.com> <20260923-ipq5018-qcn6122-mpd-v1-15-86729521a75c@outlook.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -117,70 +114,35 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Thu, 26 Nov 2026 21:24:16 +0000, Tristan Madani <tristmd@gmail.com> wrote:
-> brcmf_sdiod_skbuff_write() rounds skb->len up to the next 4-byte
-> boundary and passes the larger size to sdio_memcpy_toio().  The 1-3
-> padding bytes beyond skb->data + skb->len are sent to the wireless
-> device uninitialized.
+On Wed, Sep 23, 2026 at 04:05:21PM +0400, George Moussalem wrote:
+> On IPQ5018/QCN6122 boards, the default mapping is as follows:
+[ ... ]
+> Root PD +---> User PD 2 ----> QCN6122 5G/6G Radio on PCIe rail 1
+[ ... ]
+>           +-> User PD 3 ----> QCN6122 5G/6G Radio on PCIe rail 0
 
-[...]
+This is only the firmware's fallback, with reset GPIO 18 for userPD 2
+and GPIO 15 for userPD 3, used when the host writes no userPD boot info
+(SMEM item 507) before the rootPD starts. Nothing in this series writes
+it, so a QCN6122 wired differently cannot be described by any userPD
+choice. In OpenWrt's qualcommax DTS, CMCC RAX3000Q, Mercusys MR80X v2
+and TP-Link RE700X have it on PCIe rail 1 with reset GPIO 27, and the
+RE700X DTS notes that without the record its QCN6122 userPD stalls in
+the firmware watchdog.
 
-> Fixes: 78b3f1c5be8f ("brcmfmac: replace brcmf_sdioh_request_buffer with brcmf_sdio_buffrw")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-> ---
+> +	case ATH11K_HW_QCN6122_HW10:
+> +		if (userpd_id != ATH11K_AHB_USERPD_ID_2 &&
+> +		    userpd_id != ATH11K_AHB_USERPD_ID_3)
+> +			return -EINVAL;
 
-[...]
+OpenWrt writes the version 1 record from qcom_q6v5_mpd's ->load() op
+out of a boot-args array (your "remoteproc: qcom_q6v5_mpd: add support
+for passing v1 bootargs"). Here the rootPD is booted on the first wifi
+probe (ath11k_ahb_configure_rproc(), patch 3) and the record covers all
+userPDs, so a fix needs each QCN6122's PCIe rail and reset GPIO in the
+binding and one writer of the record before that rproc_boot().
 
->  .../net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-
-The original patch was already applied to wireless/main as
-f935e48bd9a6 ("wifi: brcmfmac: zero-pad SDIO write to 4-byte boundary").
-That actually was my mistake. I acked it, but left it in my todo list.
-So I had a second look at it. As a consequence this patch no longer
-applies. Please send a new incremental fix on top of current wireless/main
-and use f935e48bd9a6 in the Fixes tag.
-
-The version history is also off: the original unversioned posting was v1
-and I could not find a v2. Since this is now a fix for f935e48bd9a6,
-I suggest sending it as a new unversioned patch with a subject such as
-"wifi: brcmfmac: ensure tailroom before zero-padding SDIO writes".
-
-[...]
-
-> @@ -317,12 +317,23 @@ static int brcmf_sdiod_skbuff_write(struct brcmf_sdio_dev *sdiodev,
->  				    struct sk_buff *skb)
->  {
->  	unsigned int req_sz;
-> +	unsigned int pad;
->  	int err;
->  
->  	/* Single skb use the standard mmc interface */
->  	req_sz = skb->len + 3;
->  	req_sz &= (uint)~3;
->  
-> +	pad = req_sz - skb->len;
-> +	if (pad > 0) {
-> +		if (skb_tailroom(skb) < pad) {
-> +			err = pskb_expand_head(skb, 0, pad, GFP_ATOMIC);
-> +			if (err)
-> +				return err;
-> +		}
-> +		memset(skb->data + skb->len, 0, pad);
-> +	}
-> +
->  	err = sdio_memcpy_toio(func, addr, ((u8 *)(skb->data)), req_sz);
-
-The tailroom handling itself looks correct, but GFP_ATOMIC is not needed
-here. This function is always called in thread context, so please use
-GFP_KERNEL.
-
-Has this patch with pskb_expand_head() in place been tested or do you not
-have a device for testing with this driver.
-
-Regards,
-Arend
+Julius
