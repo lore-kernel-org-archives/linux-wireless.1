@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795980703;
-	b=PWkzD3Gd42GSh4vout3LTGX/sJUak3zVdyXCjVwb249MoAAMsbkElGKzrCJg0CaqxH0h
-	 F+OizoLSTiDrmyUPsFppFY+stkrtqoS87znWg10UbwVJTBXCQSsS+qNXZ6cOU8jDnTkrp
-	 K0Px5LvIkcb9c4kEPzfOsYy3Kqvb4dYgL4zLgLvavVoFhmBk9kVWFj6eBfOk3vyNWipAz
-	 NQUJDL7GI/fLzRjDjIIgX3/+LX/aAubdsaQbMf1wanQsZkzRJBcn5q32dy+8EsYXqeYGh
-	 za6WyQUhHag0AdbAIwwD5Q8uRGr3HM0dt7360ixR4hAPQXi8F37AA3h5RbRxKi88Klg==
+	b=R59xT4Mkzlv3uUeex+C30253e50q8wbVsa4h8e/yiRHrmuv2MWZDAj+BsXr8Raoogc2+
+	 xrs51gBKt3AgzDA6vbMcx72NeLrqiFqpInR4ViTbLPsWdESC99OKQNNEmyBK0PSqX6S8Q
+	 gfoZf3rpSBbwPtRFJJFMxSMNRp6cAqOC/xMXG1uOWS+VNF2nnXzW5Jity6uj0myIQMdig
+	 dWndWGhPFSAP08OAAwATE7zlXRfEjSi/mhmssvRufzePrmwGVWkM7hUXUcWbGDh0G8hQw
+	 1iTLqygTGSsD0aU0JyGY8iF7pwMUC/iLqV1Givp83rb72bccyFqMbI3QGvjcVrHjAQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795980703;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ObPM5t5PHpf6zuo7DN+hNWo3eBy05OoVlqnCVcqtlYE=;
-	b=PfhGLftWH6mM4s9V3RjC2RtAIpywMjlQwdBwOXiAL7AonoklKXn1Sj38OO5l1Hnxvnv8
-	 y2xtnqmpaulS060DM3uur5xKx21EsJf27djKj2K8/RG7zzbkQfxN+TSC3qwzOvt4M8OQ6
-	 ujiySK3MMEd9lVBecXoUqC+E7w3R79EUZzD9d+s46a5MMbKty0pLG+ultiCS7Kr68o6Go
-	 uMQTZLXreswwF/ZbGR9pI7tWM5pujvagF1mB5EYayA7yfi9pNrwvmC+2nXWvRGUyNyAyx
-	 XJqe3Lg7xN4QtvhUQZch4vyf4v8Q1ErvzNEkpZ97fybB97k16+MNQfeQvMth2BlHw0w==
+	bh=JMIwOb2dd4dOqqFHVeRnBHSijh5lTQhZppw91u/CTcQ=;
+	b=yFAymrGRHQls2GE9dbqhU6hVjUSD3DRtcVajJEAIwZhrxOkutCA4H7w76PW+kIN+c0N0
+	 chzJ6x2g69j6jORCT2QB3Ub/zyFiQ9YzOGaiI88G3mFpiukiotc8d6rJeaEL5r+bzRtWV
+	 ziKjj3izhf4DMM/jOm01uFcqT6U9jRJbBkn2G1htrF+ahrCBHCcTLSqFhsh5vWZPqBIkv
+	 tipw9roewefIUAddAP+AjrYxUyIyC2NNA1shhT3jJFyiNbjtj9iKYK0QYEVbdNMHEPFfx
+	 1uLQ6/Nu/ljMvCOzBdxIB7p7P4rN08t5HWow6IaI0vptTSYt6DAOPtYAlPLmaTa2EoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nbd.name;
 	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=l3a8WnSo;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=Xn5h3NT+;
 	arc=none smtp.remote-ip=46.4.11.11
 Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594F3606A33E
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 19:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 594F3606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A09B606A695;
+	Sun, 29 Nov 2026 19:31:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A09B606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=l3a8WnSo
+	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=Xn5h3NT+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
 	s=20160729; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=ObPM5t5PHpf6zuo7DN+hNWo3eBy05OoVlqnCVcqtlYE=; b=l3a8WnSoxGCOIyM+B4Z84H3wuC
-	JkqNEwrP1IxmkgrY4l9aSl50xzC++4nLhrLD5epNgkAHOA+7TwtZVXCv+O8ccRrFCz4ASn+GnxR8A
-	znVhiC7EgmtL9nfFTU7P51gVA9E4XTLJMJNu9Cgd4ir9jaTeTIRWMEbt22wNGZgszmfk=;
+	bh=JMIwOb2dd4dOqqFHVeRnBHSijh5lTQhZppw91u/CTcQ=; b=Xn5h3NT+A8n7WWy/0RsRnxnr5M
+	HrNNx4usL5TWLvufoHJ81+CW3Hh+iVq4vgmlRdbJbqIRQr+m4AhOYL1jD8Uw1KC0NZbch7Qt4BlFq
+	TsxnmYrTE/M6gVhGh4GeJ2Br1HAR2t/U1aL0d0MuWjrcyZZ5V//ExilolFE+cjWjfvuQ=;
 Received: from p200300cadf03580000000000000005bb.dip0.t-ipconnect.de ([2003:ca:df03:5800::5bb] helo=localhost.localdomain)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <nbd@nbd.name>)
-	id 1xXkcY-009vfL-2t
-	for linux-wireless@vger.kernel.org;
-	Sun, 29 Nov 2026 20:31:34 +0100
+	id 1xXkcZ-009vfL-26;
+	Sun, 29 Nov 2026 20:31:35 +0100
 From: Felix Fietkau <nbd@nbd.name>
 To: linux-wireless@vger.kernel.org
-Subject: [PATCH mt76-next 10/20] wifi: mt76: mt7925: read the EHT capabilities of a station as LE
-Date: Sun, 29 Nov 2026 20:31:20 +0100
-Message-ID: <20261129193131.3367661-10-nbd@nbd.name>
+Cc: stable@vger.kernel.org
+Subject: [PATCH mt76-next 14/20] wifi: mt76: mt7921: drop RX frame with a header gap past its end
+Date: Sun, 29 Nov 2026 20:31:24 +0100
+Message-ID: <20261129193131.3367661-14-nbd@nbd.name>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129193131.3367661-1-nbd@nbd.name>
 References: <20261129193131.3367661-1-nbd@nbd.name>
@@ -68,34 +68,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt7925_mcu_sta_eht_tlv() reads the EHT MAC and PHY capability bytes as
-host integers. On a big-endian host the firmware thus gets these bytes
-in reverse order. The casts also assume an alignment that the u8 arrays
-do not guarantee.
+mt7921_mac_fill_rx() does not check hdr_gap against the linear data of
+the skb. A frame of several DMA buffers is not linear, and the hardware
+sets the length of the first buffer. If hdr_gap is too large, skb_pull()
+hits the BUG() in __skb_pull(), or fails and leaves no headroom, so the
+__skb_push() in mt76_insert_ccmp_hdr() writes before skb->head.
 
-Read both fields with the unaligned little-endian helpers.
+Drop the frame if hdr_gap is not within the linear data.
 
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
+Fixes: 163f4d22c118 ("mt76: mt7921: add MAC support")
+Cc: stable@vger.kernel.org
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
- drivers/net/wireless/mediatek/mt76/mt7925/mcu.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7921/mac.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index 5eb6a2047045..86b01c522a55 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -1965,8 +1965,8 @@ mt7925_mcu_sta_eht_tlv(struct sk_buff *skb, struct ieee80211_link_sta *link_sta)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
+index 7f80ffbd278c..23bc0d946c56 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/mac.c
+@@ -383,6 +383,9 @@ mt7921_mac_fill_rx(struct mt792x_dev *dev, struct sk_buff *skb)
+ 	}
  
- 	eht = (struct sta_rec_eht *)tlv;
- 	eht->tid_bitmap = 0xff;
--	eht->mac_cap = cpu_to_le16(*(u16 *)elem->mac_cap_info);
--	eht->phy_cap = cpu_to_le64(*(u64 *)elem->phy_cap_info);
-+	eht->mac_cap = cpu_to_le16(get_unaligned_le16(elem->mac_cap_info));
-+	eht->phy_cap = cpu_to_le64(get_unaligned_le64(elem->phy_cap_info));
- 	eht->phy_cap_ext = cpu_to_le64(elem->phy_cap_info[8]);
- 
- 	if (link_sta->bandwidth == IEEE80211_STA_RX_BW_20)
+ 	hdr_gap = (u8 *)rxd - skb->data + 2 * remove_pad;
++	if (hdr_gap >= skb_headlen(skb))
++		return -EINVAL;
++
+ 	if (hdr_trans && ieee80211_has_morefrags(fc)) {
+ 		struct ieee80211_vif *vif;
+ 		int err;
 -- 
 2.47.3
 
