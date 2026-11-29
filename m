@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795985493;
-	b=tKAzbNAblWNkjvImPLFzVY6qz0ZHEwxti/djNy1TAKPnzyimmYszC1C0f5wsv+U9M7Zx
-	 tuNqp1G6Ic2CXpfSTSpUlxzWQNFzW5yhjyCAETjFfaJO/ziwJ3gwzagk4+sy/FTlQNGNG
-	 G+UNYZvo6kymQcbAyr311ZGMgmlY3B/HSsuqgXF3T3+eOxrN4upcY0xEaIm4/OZppCAHH
-	 QRSe2apc5juPlscSIT5lUdDqbzAOB/nAuAY5DfPJA9rnLp/ycySK8NwkiOatMpjGfvdKV
-	 4gltPmyeSzJyYFS7ppckF3pbS2nzQKc0wOUvHIpIL/n9sI6+aH10uzBgO9stCv01i4w==
+	t=1795985511;
+	b=P2ISXWgSp+5lsb3YACudgVeb5s7nw9JhfoYLXJlahHSxtT9LAR2JXiyALHa3/idPxVY3
+	 LYf1VKOmveqEYqlGWDUFy+4MQnWxREf59XocqZ6/0GfKqftaMILhd00jp4kLvTvk76dwm
+	 FpQ6HbYIrwMn6UUpg2O1zMQ1CsrZJ5FJsI/nO8XrqrEYF4Ow9t0uYydLIN1sd5Its5Od9
+	 OvaV9kEvALoJ27B9RbsmZuW6nZ5Z/15gWYHEZ8ZDu13Z9cmPG0mfGo5evaoxRZ75FqQmR
+	 krD2tMG72du9NTbR1oih1mSE3TLChmNledRTY3aK7YGxrulXA4YwXkCYjq8ZFxNeYiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795985493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795985511;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=owjal6rrlW530nVykWdGbXbIq8Iqz+WnwE9YCTNDiCA=;
-	b=qK8U8x+M8LoI/rwgTnBnmyb/hE2zHqHlt/07PflZAAlcMHtnLRl1CyIEmJJ7xggUWbHa
-	 TLI4/D0mnH4MVUmCcHR3hWlJJuiSqFptwcGyH0tw26M2H5pV/aIZA9elfJDxqHxn0rtpJ
-	 ohPjip3hUB3ph6cT13T4Beu0Vu1MP0QiTI1LmHMnDQkS8EuqvCxm0r7+lpYjiYmy0qMTp
-	 e/Om7QQd3uHXHA6JnV1Ws+8XRekCo2//bjw7KYCm0BDu+D5VLGvY8vJSUlYqKOUy5uT3K
-	 DryCX/DsHyf3RyhJLcTOIPryRAOGUyVd7c/u24GR205ScO04kX0wBbzpqmGsHeXUL1Q==
+	bh=ldsGYXd9RIaSplDQ6pvC/vJRDZNU//xd//RU+52qNoc=;
+	b=cC/gxa39aqLbr6b/+tjpC1OMSf8Laf6fp4gux7D/l1YrHwD4/nQVL4XMCMktuHzEhJs1
+	 f8B6Rx0oBBbQkupi0vhyxs54RaZHBQmQssq9qPD7VjpuR5JvcoOLdeprZwBflhlF2jjRs
+	 ziFmjbfZWN/UYzUtDUmmuCaUtalBGeE7xGUa0KJtDT1WRTu9hVYUvbYF8814LTIquxH4t
+	 cFmo2vhMUQZ3ZVv2XS373yRNrjwT5NtkaM+SwLkcuilZJqbKEFwYdAJ44UUPoFPyMf7wS
+	 A6Dzwk0lM1JOtCvJUIX7G6uP91O2MYc2/SltmqNiUeFLF35jrSnyrhSBdq0pj4FyzfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dd/COF45";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcLFnUle;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3D3606A31C
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:51:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D878606A31C;
+	Sun, 29 Nov 2026 20:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dd/COF45
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 864881F00897;
-	Sun, 29 Nov 2026 20:51:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcLFnUle
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23E61F00897;
+	Sun, 29 Nov 2026 20:51:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795985493;
-	bh=owjal6rrlW530nVykWdGbXbIq8Iqz+WnwE9YCTNDiCA=;
+	s=k20260515; t=1795985511;
+	bh=ldsGYXd9RIaSplDQ6pvC/vJRDZNU//xd//RU+52qNoc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dd/COF45xttKDX0mRncYppr9DEsTaN02MmWGdoe8LHqIJtOJ4/RbHpoubt4tiXvL1
-	 JYDrIbhfN9rS/AswHxYB15OJRaiXe9cp5DxCD20LhN75oTk4vkiyOxiHz9H3ia6LyY
-	 024GcywaR4aYpiBujgixaNqljoskdvvjMDCYxq4nzCb20W3vgYS9s+mllLhG9Dc9cM
-	 I/KJfI/E3qqBTzQcSIap7r1C3htpMGd3QHbhBpqp85sC9fTt9M4xVBhE2rWcQ9zzBk
-	 1ifF/lmpH+yuPOC2T8qjMWZR4KJRALu6BPm+spXQYSqufhaDXPs9sC8tcyNuWoZruR
-	 dgGHHWJ7S8reg==
-Date: Sun, 29 Nov 2026 21:51:30 +0100
+	b=LcLFnUleD8Q8z0CbY0cC7lSWSB7jRn7UWG/YK2ofYS4jGzb6pQA2UciOvAf9jmZs0
+	 NhKRUua3ywcaVHY3NpRhO3U1OZGDWjB2ogv52jqY2iHNIqPI1bSPCqwNu1T/qpCmiy
+	 67viRoBUZl7pigNdJwVl40y/efpz35ooQ03wYGjyjAElykKrnqf/q1kNJg7gs7rZy4
+	 vT8HnKXeTbm/W2vm18svEbk8ecaz0z9NeRRRnsFUAQA5d/6Cb+CiiS4RBOSzoM1hz8
+	 fjYBzYQbgxN3jkmbWG5ifhsfNJ+YLE/ItEWhjcKnr0LuRDF1EldHYUbwFctTNePciZ
+	 CCc9pcTfjoA/w==
+Date: Sun, 29 Nov 2026 21:51:49 +0100
 From: Lorenzo Bianconi <lorenzo@kernel.org>
 To: Felix Fietkau <nbd@nbd.name>
-Cc: linux-wireless@vger.kernel.org
-Subject: Re: [PATCH mt76-next 02/20] wifi: mt76: mt7996: report the TX
- statistics of each link of a station
-Message-ID: <awyQUr9xDmJQ5JXx@lore-desk>
+Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH mt76-next 15/20] wifi: mt76: mt7996: drop RX frame with a
+ header gap past its end
+Message-ID: <awyQZaCWWEYFAd72@lore-desk>
 References: <20261129193131.3367661-1-nbd@nbd.name>
- <20261129193131.3367661-2-nbd@nbd.name>
+ <20261129193131.3367661-15-nbd@nbd.name>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,143 +58,79 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="f3WzfHtLzzS44vXc"
+	protocol="application/pgp-signature"; boundary="ukPk39DacO202Ydx"
 Content-Disposition: inline
-In-Reply-To: <20261129193131.3367661-2-nbd@nbd.name>
+In-Reply-To: <20261129193131.3367661-15-nbd@nbd.name>
 
---f3WzfHtLzzS44vXc
+--ukPk39DacO202Ydx
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-> The TXD of QoS data of an MLD peer names the wcid of one of two links.
-> Even TIDs take the default link, and odd TIDs take the secondary link.
-> The TX free and the TX status count on the wcid of the TXD. With WED,
-> the firmware also reports the byte and packet counts per link wcid.
-> mt7996_sta_statistics() and mt7996_ethtool_worker() read the counters of
-> the default link alone, so the counts of the other links are lost.
+> mt7996_mac_fill_rx() does not check hdr_gap against the linear data of
+> the skb. A frame of several DMA buffers is not linear, and the hardware
+> sets the length of the first buffer. If hdr_gap is too large, skb_pull()
+> hits the BUG() in __skb_pull(), or fails and leaves no headroom, so the
+> __skb_push() in mt76_insert_ccmp_hdr() writes before skb->head. For a
+> first fragment, mt7996_reverse_frag0_hdr_trans() reads an Ethernet
+> header after hdr_gap, and a frame too short for it makes the skb_push()
+> of the LLC header hit skb_under_panic().
 >=20
-> Report the sum over the link wcids of the station, in the station info
-> and in the ethtool statistics.
+> Drop the frame if hdr_gap is not within the linear data, or if a first
+> fragment holds no full Ethernet header there.
 >=20
-> Fixes: 85cd5534a3f2 ("wifi: mt76: mt7996: use correct link_id when fillin=
-g TXD and TXP")
+> Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7=
+ (802.11be) devices")
+> Cc: stable@vger.kernel.org
 > Signed-off-by: Felix Fietkau <nbd@nbd.name>
 
 Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
 > ---
->  .../net/wireless/mediatek/mt76/mt7996/main.c  | 40 ++++++++++++++-----
->  1 file changed, 29 insertions(+), 11 deletions(-)
+>  drivers/net/wireless/mediatek/mt76/mt7996/mac.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
 >=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/n=
-et/wireless/mediatek/mt76/mt7996/main.c
-> index 7e5bf40c257d..5b0f6f931de4 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
-> @@ -2575,10 +2575,13 @@ static void mt7996_sta_statistics(struct ieee8021=
-1_hw *hw,
->  				  struct ieee80211_sta *sta,
->  				  struct station_info *sinfo)
->  {
-> +	u32 tx_packets =3D 0, rx_packets =3D 0, tx_failed =3D 0, tx_retries =3D=
- 0;
->  	struct mt7996_dev *dev =3D mt7996_hw_dev(hw);
->  	struct mt7996_sta *msta =3D (struct mt7996_sta *)sta->drv_priv;
->  	struct mt7996_sta_link *msta_link;
-> +	u64 tx_bytes =3D 0, rx_bytes =3D 0;
->  	struct rate_info *txrate;
-> +	unsigned int link_id;
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/ne=
+t/wireless/mediatek/mt76/mt7996/mac.c
+> index b2e871b679dd..dfce362a0cc9 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+> @@ -203,6 +203,9 @@ static int mt7996_reverse_frag0_hdr_trans(struct sk_b=
+uff *skb, u16 hdr_gap)
+>  	struct mt7996_sta *msta;
+>  	u16 frame_control;
 > =20
->  	rcu_read_lock();
-> =20
-> @@ -2603,10 +2606,24 @@ static void mt7996_sta_statistics(struct ieee8021=
-1_hw *hw,
->  		sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_TX_BITRATE);
->  	}
-> =20
-> -	sinfo->tx_failed =3D msta_link->wcid.stats.tx_failed;
-> +	for (link_id =3D 0; link_id < ARRAY_SIZE(msta->link); link_id++) {
-> +		struct mt7996_sta_link *iter =3D mt7996_sta_link(msta, link_id);
+> +	if (skb_headlen(skb) < hdr_gap + sizeof(*eth_hdr))
+> +		return -EINVAL;
 > +
-> +		if (!iter)
-> +			continue;
+>  	if (le32_get_bits(rxd[3], MT_RXD3_NORMAL_ADDR_TYPE) !=3D
+>  	    MT_RXD3_NORMAL_U2M)
+>  		return -EINVAL;
+> @@ -642,6 +645,9 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_=
+rxq_id q,
+>  		return -EINVAL;
+> =20
+>  	hdr_gap =3D (u8 *)rxd - skb->data + 2 * remove_pad;
+> +	if (hdr_gap >=3D skb_headlen(skb))
+> +		return -EINVAL;
 > +
-> +		tx_failed +=3D iter->wcid.stats.tx_failed;
-> +		tx_retries +=3D iter->wcid.stats.tx_retries;
-> +		tx_bytes +=3D iter->wcid.stats.tx_bytes;
-> +		rx_bytes +=3D iter->wcid.stats.rx_bytes;
-> +		tx_packets +=3D iter->wcid.stats.tx_packets;
-> +		rx_packets +=3D iter->wcid.stats.rx_packets;
-> +	}
-> +
-> +	sinfo->tx_failed =3D tx_failed;
->  	sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_TX_FAILED);
-> =20
-> -	sinfo->tx_retries =3D msta_link->wcid.stats.tx_retries;
-> +	sinfo->tx_retries =3D tx_retries;
->  	sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_TX_RETRIES);
-> =20
->  	sinfo->ack_signal =3D (s8)msta_link->ack_signal;
-> @@ -2617,16 +2634,16 @@ static void mt7996_sta_statistics(struct ieee8021=
-1_hw *hw,
->  	sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_ACK_SIGNAL_AVG);
-> =20
->  	if (mtk_wed_device_active(&dev->mt76.mmio.wed)) {
-> -		sinfo->tx_bytes =3D msta_link->wcid.stats.tx_bytes;
-> +		sinfo->tx_bytes =3D tx_bytes;
->  		sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_TX_BYTES64);
-> =20
-> -		sinfo->rx_bytes =3D msta_link->wcid.stats.rx_bytes;
-> +		sinfo->rx_bytes =3D rx_bytes;
->  		sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_RX_BYTES64);
-> =20
-> -		sinfo->tx_packets =3D msta_link->wcid.stats.tx_packets;
-> +		sinfo->tx_packets =3D tx_packets;
->  		sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_TX_PACKETS);
-> =20
-> -		sinfo->rx_packets =3D msta_link->wcid.stats.rx_packets;
-> +		sinfo->rx_packets =3D rx_packets;
->  		sinfo->filled |=3D BIT_ULL(NL80211_STA_INFO_RX_PACKETS);
->  	}
-> =20
-> @@ -2919,15 +2936,16 @@ static void mt7996_ethtool_worker(void *wi_data, =
-struct ieee80211_sta *sta)
->  	struct mt76_ethtool_worker_info *wi =3D wi_data;
->  	struct mt7996_sta *msta =3D (struct mt7996_sta *)sta->drv_priv;
->  	struct mt7996_sta_link *msta_link;
-> +	unsigned int link_id;
-> =20
->  	if (msta->vif->deflink.mt76.idx !=3D wi->idx)
->  		return;
-> =20
-> -	msta_link =3D mt7996_sta_link(msta, msta->deflink_id);
-> -	if (!msta_link)
-> -		return;
-> -
-> -	mt76_ethtool_worker(wi, &msta_link->wcid.stats, true);
-> +	for (link_id =3D 0; link_id < ARRAY_SIZE(msta->link); link_id++) {
-> +		msta_link =3D mt7996_sta_link(msta, link_id);
-> +		if (msta_link)
-> +			mt76_ethtool_worker(wi, &msta_link->wcid.stats, true);
-> +	}
->  }
-> =20
->  static
+>  	if (hdr_trans && ieee80211_has_morefrags(fc)) {
+>  		if (mt7996_reverse_frag0_hdr_trans(skb, hdr_gap))
+>  			return -EINVAL;
 > --=20
 > 2.47.3
 >=20
 >=20
 
---f3WzfHtLzzS44vXc
+--ukPk39DacO202Ydx
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyQUgAKCRA6cBh0uS2t
-rBcEAQC0exnFZ4M9nRS/MxJVWXVtSzDqxHc1e+17g2g1BHD65AD+O8w8WOESLBVJ
-j82a4Efu+tb+XwgsrF7NGHedQoh9RgM=
-=rB91
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCawyQZQAKCRA6cBh0uS2t
+rK3cAP9cBOW2rku7wTX/3CE+wch3Nor7y7+ZfTlCZeLG94MwbgD8DCMafgUTLhRp
+HfPlQHf2GXyIhL+bUX+tSOUnLMJl+ws=
+=SPaR
 -----END PGP SIGNATURE-----
 
---f3WzfHtLzzS44vXc--
+--ukPk39DacO202Ydx--
