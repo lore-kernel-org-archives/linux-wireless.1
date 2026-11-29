@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795950499;
-	b=ZcAFwprwvbrG6ilWUglVNigObINDl+pw23gLEayOMaYZ12AwlbA4swDh3YZHnOfjenIv
-	 L9GytS0XnC7lai2HICDMYZacWxyUi7iCOdgE2Sw+jz50OPAGv0JOW36r91+aCCstHjt/c
-	 jMaxgS8Doj36EnsJVaIbnUAuVS8hmQzYB8hP1pq1Tl8l+mBUJhIJ4LAkp817F//PsAxgM
-	 L3m4Ord/iZ8KsPYtglIVTQT137N+QHA/hp5FlenPZ2E8xM4pR/Qua0dAXX5j4/9vKKgIz
-	 pkzrMpvmwqxbADMyexR7Hgn1bhrfVWmettHV5Urm+4RFwz8+ahoD6cAeW4Y+9fYCAWQ==
+	t=1795952957;
+	b=yYu38i4IaKLQqob38EH6GDDsQNGyHq2mDweGyWem1z8YZw2COmY+PqEZUXwJe+L1S+B6
+	 9gDejghLCiqYyFHT9VkC8637EaAKzDjD/Chmy5HRCzt2/P2ZsN7quEOJ+bGNEb5K0rRjr
+	 gH8ocwszXj68thXLKf5ZXQdeP/5o3RD3poYaUqbYdnUWPOfGg/FXa3guzVd5lv+xClkgv
+	 x1CeWDgrhinfdmPqOQ8fPqpEGTrc5/MbRfEattx57Q6xX3ZN2UBj8VzqSHLR+xvhTKYeC
+	 gtWp2VunL3AAj5TLla3jaaKnemd10tA4JIvywHst9bZMxnKxg2lVHsB2EQJaSQ2rT5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950499;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FALg66zlbJy9jBoTdV8AKe4Luhorhd1fQQjFSmjTwlo=;
-	b=Y3ihTpGW8xWiG0LiK1vGOxw5//h4X2ws9LvWNUsx+keZjGhIny2T/9QqqZQ2lF4aK8nf
-	 2U4uVCI5ivhbY9OHLC007X9hLzNe70qPQddnIP0hVM6XZbWvVji02R0xMFgNfFkrbKuJu
-	 lo4WCpW2n9DFqDHa5uhrurrvbp11v9+e3fnXYLHCZ6vj0ZjhuW7g3MSV9Hj0IQ6Ytf/Km
-	 cqi7CVjhMxAeDpctS/l1j9JUwd96zerDDv33nuVfTqVLE6SfeAZxa5vEE4V0NoXYiiqMB
-	 LrOO5Sw/eczyFoBUOP52lYLtvxkDsx9Y554Hjs0MnQc5EFdMhD1FF/w9j+6QHUH8HFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952957;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
+	 MIME-Version:Content-Disposition:X-Virus-Scanned;
+	bh=M1YnR3NiZl1SNFTp/wCnxnDerZa/Tegr5CmgIWxWB2s=;
+	b=QqolONbCyJAE/iBojwWyoWKIoWtSEBjyrE67pFzVUJ8wwhn3vdO/oDT9wRoZ7OVTPJ7a
+	 Ls9SZ5NpV9iO2cdDGrXLoJgvSjcywROd2hwg5gJQ6xOVqzUCsnkL5/IeemSLFPLwoi+gp
+	 7v+yishPHSk2yLMnbbCjGtT4/0Gs78DJnOjSx3e1o+5UdHW1zgupJ+D07Qu/2oMssV6f4
+	 VJlxS2KuFUctZHyq76TMkJos2IGlQKPHnGelkwuSHiKDWYnA5Rs9i3Hd/8vJHmalxJQs8
+	 /tG60DYVjAPdRTlE8h0VyrmX/i+zaEf303NJH1Wwc4rnO0B3k1TZbvq+M1wB/9q+B6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=o8Ack5oV;
-	arc=none smtp.remote-ip=185.70.43.167
-Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=lhSsVsCR;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC06D606A329
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 11:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC06D606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487B0606A686
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 11:49:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487B0606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=o8Ack5oV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1795950495; x=1796209695;
-	bh=FALg66zlbJy9jBoTdV8AKe4Luhorhd1fQQjFSmjTwlo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=o8Ack5oV9OtbcmKo5m6hoA8ThIYZ5eOUxsjOipJRkIP1Yg0qRbZKeD0SJCuBSvbQZ
-	 K9rIgPeWJ/lv0mRqIOqEIDU+j0MKx+gm991CG/fgASCjyZNbisJPT0fLgvq0aw0p2P
-	 bdguKhU+tv+8JbQCKLZFm9BSb+aBm9A9uXEo/iRm0gTN/Dc5+E8xpXNsIHd9Miuqus
-	 9N+RcqOKd0paREHohhTQ4SZ1WO1q8F0HK05wWuVep1ZGSQkRW5J62NYiKqLLN8hBMs
-	 SAZ7SH1drflW2xi4wG4cFwa2pi1il5F3aOZZdsnouvz6Z8uzDgC3jgTwKh1pLr4L5w
-	 E+QTYWNIDOBmg==
-Date: Sun, 29 Nov 2026 11:08:11 +0000
-To: martin@rfdeck.de
-From: noliox <noliox@proton.me>
-Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com, rtl8821cerfe2@gmail.com
-Subject: Re: [REGRESSION?] rtw88_8822bu: severe throughput drops and USB errors in USB 3.0, stable in USB 2.0
-Message-ID: <4Wl7Boxxf4oErMUGzqTlx6UJpccqSaz_rGkKWUc57ZU_zO7oElwPYSY21KgG9qR0Kh3M8YQKOyjkSPSftlrJd_doAnMvQpmqejuySUv18go=@proton.me>
-In-Reply-To: <20261128231309.Horde.6X__O6-Q_6BbxNQxiTllp6g@mail.your-server.de>
+	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=lhSsVsCR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
+	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=M1YnR3NiZl1SNFTp/wCnxnDerZa/Tegr5CmgIWxWB2s=; b=lhSsVs
+	CRlunfJSTdj0r36nJdXZlzKvaBdX/XVlfcJZPArC9HKt5kOXnqkbO27euVfrDmFVBkvZptmYy44gZ
+	JV4mHjPAIn9e2wLHShRLYFh0v6PqDxcNoP2agYiTP70+s36vAHB9RScZHUcBxxGxKPS0BYwaS7b6o
+	077x76u30ylVxVlLimIYJq9rIsx6qplouEzRQHPWBiBCEXxZ8SAjgjaaVEYcej5AwB+ct62XpF8Yj
+	B8l5yJqb9aXe5mB0JfgQVWbyAcjnuG3TV/hpJtPFGSQm5ThJ791M/J3PLdeL/5BsmC3zEEcl+4J13
+	2icKrOCkjI4ItzUiVUnErCMUuRJw==;
+Received: from sslproxy01.your-server.de ([78.46.139.224])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xXdP7-0007vW-0q;
+	Sun, 29 Nov 2026 12:49:13 +0100
+Received: from [192.168.0.30] (helo=mail.your-server.de)
+	by sslproxy01.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xXdP6-000Fhu-38;
+	Sun, 29 Nov 2026 12:49:12 +0100
+Date: Sun, 29 Nov 2026 12:49:12 +0100
+Message-ID: <20261129124912.Horde.kkahyRH_F9yszmmTQ4ZVd2O@mail.your-server.de>
+From: martin@rfdeck.de
+To: noliox <noliox@proton.me>
+Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com,
+ rtl8821cerfe2@gmail.com
+Subject: Re: [REGRESSION?] rtw88_8822bu: severe throughput drops and USB
+ errors in USB 3.0, stable in USB 2.0
 References: <20261128231309.Horde.6X__O6-Q_6BbxNQxiTllp6g@mail.your-server.de>
-Feedback-ID: 215756000:user:proton
-X-Pm-Message-ID: 1649ab265e1f8d3e65061d56457bc5e4dc4a2989
+ <4Wl7Boxxf4oErMUGzqTlx6UJpccqSaz_rGkKWUc57ZU_zO7oElwPYSY21KgG9qR0Kh3M8YQKOyjkSPSftlrJd_doAnMvQpmqejuySUv18go=@proton.me>
+In-Reply-To: <4Wl7Boxxf4oErMUGzqTlx6UJpccqSaz_rGkKWUc57ZU_zO7oElwPYSY21KgG9qR0Kh3M8YQKOyjkSPSftlrJd_doAnMvQpmqejuySUv18go=@proton.me>
+User-Agent: Horde Application Framework 5
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,66 +77,29 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+X-Virus-Scanned: Clear (ClamAV 1.4.6/28196/Sun Nov 29 07:25:42 2026)
 
-Hi Martin, and list,
+noliox <noliox@proton.me> wrote:
+> Martin, which kernel version are you running? That would tell whether
+> the -71/-110 split follows the kernel.
 
-Some context for the list, since this thread may have started without
-it: RTL8822BU (TP-Link 2357:0138, rtw88_8822bu, firmware 30.20.0) on
-Fedora, plugged straight into a USB 3 port. With switch_usb_mode=3DY
-(the default) the adapter re-enumerates as SuperSpeed and, under
-sustained download, I get severe stalls: multi-second ping latencies,
-the activity LED going off, and the link to the AP dropping. With
-switch_usb_mode=3DN (USB 2.0) the same adapter has been stable in the
-short tests I have done so far. Martin has the same model with
-firmware 27.2.0 and asked whether my -71 errors show up only at load
-or also during the stalls.
+Ubuntu's 7.0.0-43-generic, which is based on 7.0. In our logs both
+lines fail with -71 at every mode switch, within the same second, so
+that matches your 7.1/7.2 sequences.
 
-Answer for my capture (switch_usb_mode=3DY, station mode): both errors
-appear only during the High-Speed -> SuperSpeed re-enumeration, not
-during the stalls.
+rtw88's usb.c is the same in v7.2 and v7.3, and between v7.0 and v7.2
+only TX/RX error paths changed, not rtw_usb_reg_sec or the mode
+switch. So if the split follows the kernel, it comes from below the
+driver (USB core or xhci): a control transfer to a device that is
+leaving the bus now times out instead of failing with -71. Either way
+both lines look like a side effect of the re-enumeration, not of the
+stalls.
 
-22:57:49.520867 3-2: Firmware version 30.20.0, H2C version 14
-22:57:49.746872 3-2: write register 0xc4 failed with -71
-22:57:50.226249 4-2: Firmware version 30.20.0, H2C version 14
-22:57:50.251877 3-2: rtw_usb_reg_sec: reg 0x4e0, usb write 1 fail, status: =
--110
-22:57:50.252143 usb 3-2: USB disconnect, device number 10
+That leaves the reassociation at 22:59:06 as the one event during the
+stall. The wpa_supplicant or NetworkManager log around that time may
+say why it reconnected (a CTRL-EVENT-DISCONNECTED reason, or a beacon
+loss), which the kernel log does not show.
 
-I also went through ~3 months of boot logs (Aug 23 - Nov 28):
+Martin
 
-- 66 mode-switch sequences (3-x -> 4-x) with kernels 7.1.9 through
-  7.2.11 show your errors: the 0xc4 and/or reg 0x4e0 write failing
-  with -71, always logged before the firmware line of the SuperSpeed
-  device.
-- The 14 sequences with kernels 7.3.5 and 7.3.6 (since Nov 27 12:27)
-  all show -110 instead: on reg 0x4e0 in 13 of them, only on 0xc4 in
-  one. In the 10 sequences where 0xc4 fails with -71 and reg 0x4e0
-  with -110, the latter comes 501-510 ms after the former, matching
-  the 500 ms timeout of the usb_control_msg in rtw_usb_reg_sec.
-- Outside the mode switch I see 6 bursts of -71 on the bus 4
-  (SuperSpeed) instance during operation, and no other -71/-110
-  there. For 5 of them the full kernel log is still available: each
-  ends in "USB disconnect" of the device within 26 ms of the first
-  error, with no xhci errors, and the device comes back 2.5-8 s
-  later. In three of those it reappeared on a different physical
-  port, so it was replugged by hand; for the other two I cannot say.
-  I read them as register accesses racing with the device going away.
-
-During the Speedtest stall in the capture above I saw no further -71
-or -110, and no "failed to get tx report". The only kernel event was a
-new authentication/association with the AP at 22:59:06, about 0.2 s
-before pings resumed. I do not know what triggered it.
-
-"failed to get tx report from firmware" appears across kernels from
-7.1.9 through 7.3.6, so it is not new in 7.3. The logs don't tell me
-how much traffic there was at those moments. I also saw it with a
-different chip (RTL8821AU) on a High-Speed port, so it may not be
-specific to the mode switch.
-
-Note that my kernel is tainted by the out-of-tree NVIDIA driver (P, O,
-E). I can repeat the test without it if that helps.
-
-Martin, which kernel version are you running? That would tell whether
-the -71/-110 split follows the kernel.
