@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795947269;
-	b=YBdE1AeuNlPrpAYJ9P82eJ+OJtiW02uJvyM0YbIw0HOcP4BSVEMIMGz59Kjp5qzG51Cm
-	 D+MGgxMu6Lds/sK5meEbclA0ojmEZ5+zuEGrmE2Dx338zyokXVpGzTt0H70Xn7VPWTVog
-	 DApDqed2M90Ci15QIztybTA88iYWv86RVtMvGuYVDxKpIuCapbvvQkFs6kvWQkT3nz8bG
-	 60Qzhijn/p0yFkb0JHOXbtziGgsxTXTo8LWZ0Ata0+Fr+1ORMJCdb12xibf/kslYP5thu
-	 lAs54ixpe+uice+ll66G/eRZFr+Kf+D5cagC4JzI7q/vRMTiv/cIFXjkiTHakFLwYCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795947269;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795950499;
+	b=ZcAFwprwvbrG6ilWUglVNigObINDl+pw23gLEayOMaYZ12AwlbA4swDh3YZHnOfjenIv
+	 L9GytS0XnC7lai2HICDMYZacWxyUi7iCOdgE2Sw+jz50OPAGv0JOW36r91+aCCstHjt/c
+	 jMaxgS8Doj36EnsJVaIbnUAuVS8hmQzYB8hP1pq1Tl8l+mBUJhIJ4LAkp817F//PsAxgM
+	 L3m4Ord/iZ8KsPYtglIVTQT137N+QHA/hp5FlenPZ2E8xM4pR/Qua0dAXX5j4/9vKKgIz
+	 pkzrMpvmwqxbADMyexR7Hgn1bhrfVWmettHV5Urm+4RFwz8+ahoD6cAeW4Y+9fYCAWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950499;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=i8S3h2PR/gEfmYrPgwvW1TzjDSTpTKjM36T6WycymLs=;
-	b=nQO8HnTvusDNBeqGLuMCABmJfxRphDePLogQp4Owr85mgPbzPVOdy11U3QfRhheC4TPj
-	 dZUrov55c1lFbE5DNmX+Y8OvgcTN4/S27xcq9kNiVB8YqFuNUSrhxAq5GhqYr5Zj3Gnlk
-	 A2qeVtXgcPyx/cR44k38L6bDn5xp1KIxpSo98BwzPjpnGDm8WmAVFakm8i+OPtPthnqbT
-	 MUWItdGGFCrwLRwEEfOdGJnVbb+RVWpXb4omHEuh3rXKfEinE7caXgKz4g2Se2e7OjhUb
-	 t4bbimA58mSCfCDwwTad7NlmaOSLV5D/QmoNgJM6TfObRQh3U6djzQnQuGaLND5mQOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k/5bfuel";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	bh=FALg66zlbJy9jBoTdV8AKe4Luhorhd1fQQjFSmjTwlo=;
+	b=Y3ihTpGW8xWiG0LiK1vGOxw5//h4X2ws9LvWNUsx+keZjGhIny2T/9QqqZQ2lF4aK8nf
+	 2U4uVCI5ivhbY9OHLC007X9hLzNe70qPQddnIP0hVM6XZbWvVji02R0xMFgNfFkrbKuJu
+	 lo4WCpW2n9DFqDHa5uhrurrvbp11v9+e3fnXYLHCZ6vj0ZjhuW7g3MSV9Hj0IQ6Ytf/Km
+	 cqi7CVjhMxAeDpctS/l1j9JUwd96zerDDv33nuVfTqVLE6SfeAZxa5vEE4V0NoXYiiqMB
+	 LrOO5Sw/eczyFoBUOP52lYLtvxkDsx9Y554Hjs0MnQc5EFdMhD1FF/w9j+6QHUH8HFw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=o8Ack5oV;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFF7606A323
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 10:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBFF7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC06D606A329
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 11:08:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC06D606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/5bfuel
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67db0791748so10649070d50.1
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 02:14:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795947268; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GSCsCfTcR6LunPt5pWinzGmvalnjrYkA7R2YwBOy5Vd30+LlJf14yHv+k1GQoyNE0a
-         7m5ZL+BavPFn+tizsWh6eVvAbnklA9SySZkAZU4x8KTwfNRCZEMi6YL8YN1qLN+zocFv
-         pQzOEUPuB/6AStgi2oJBytYSWfvcjXTFOFvKv6Qdzq6kQREewWBZDSoonMVq2TjxyBVg
-         9guWo5am8tf6V4mRIKruU+eeOBUvhJZ7tgwR1sk0DJOPWuvPK93QQOavZv73NyXebvSW
-         Y0jc1o62BnVCSapfTJmsf/YNvo7mRUZhaJSdGtJZ3JJgJCe3Aawlp/cQH0nSLlvihXIP
-         WJew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=i8S3h2PR/gEfmYrPgwvW1TzjDSTpTKjM36T6WycymLs=;
-        fh=AwcCQh3jQH8FvkwYU6qmmw3L+QsZ2i9/1DIjGGRydL4=;
-        b=BP3wXpNTNRTeOm35BfUEiczkkTcZwj/F0B6PHZkIwsqoaryOoPOp0iNF4e2v7Ef6s+
-         pZ0RCDF5J+jhE6r2ROTufYgUlPa3lXl5NjKmsfGtM03vZmXGAVP6rilGuB/eR5s+Tj94
-         NNY0nF9fCbXfD8AMiSLPE47iLGBYMbe//tDMPOvZaRmKVvdaYLr9BSe4UP/dAtcVYYRT
-         aD5IVwU9WgMiep3utuRNBeZMxNcPkpFU9tkccwR9gksM48ICI0bvilqYYVFXhPhC4o1K
-         4TsJ4AmlluKN+7/tobBauyq9G0+7dDlwDcGue2oke7f8+2ihPhFBT8w7Ht7Kx/+QYDVD
-         dpNg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795947268; x=1796552068; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=i8S3h2PR/gEfmYrPgwvW1TzjDSTpTKjM36T6WycymLs=;
-        b=k/5bfuel6ml5H2U3hEEoNQVTofrv/Y1FCSry1375euoPPWUHdAmZT7iJNinHn2dYfd
-         9ZL+B/4QY0Upz5ikk4if4uSig2b0jYt7s4DZ9+bN5/QJ+UYn/mv8SUZjPh3b52rlsTpY
-         k5T58UjQfs8kfb7t2ywgWOKGtw9bSk8HRS9giqdOeWLJO7KpaIkKhL1wq9aJx1ZmYp5x
-         vKHdgUGPUo6w4WOXcruX3fvo3/h2D/c57UNeHiJB2MUMAjUHu4m23Q+tCnBthY/cXYkb
-         flmK5IWJOhq/fCOmRju/RMdVKzx3KOTRL3XvGi1shPT0Wq8OOpt6kvWbs0JLnJde+546
-         56rg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795947268; x=1796552068;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=i8S3h2PR/gEfmYrPgwvW1TzjDSTpTKjM36T6WycymLs=;
-        b=RFxRKTav/6VgD8f7jdoILGpdNSGwJU0684UGeyOcxBA8qvpsORHQ7I5c0ENt2EI781
-         CyZCBHSf2EM5MYNX1jQQrJOMg11mLegpdDNVowG4Qz+TUCIuaN4J9vm3AQjuM6VGxa3v
-         xwZQhJ7RVtRb607kfvbmlBj8YFtXUd3VkNBtBIOWNuebcuCegSM8gH9y27gsSABX+dGx
-         XrXSH3FlcKgihWlylOoBzNZ+6NyNDFO50EGcAzQ8ZyP4HBWSumEZ9Rhfsi/LtO9FmBmq
-         5qg3Jb1da8e87dWm2izn4kIizU6vshamycoFxW3uhYqW4rovxwtP6cxSGCy9Jana1sPM
-         BG3Q==
-X-Gm-Message-State: APuU4Z84+4pFU0jSHCVv4l5C5IzvdmQGuKKBc/o10n3vqvpCfXm3oXfo
-	oWKAr9W/E/8cBuQgw59jemNu6tBXpBOU458OeND8w3cDW02LudFeHAcOOj/NDSHdEt4+h0lzUOU
-	IuYo/+tcbNnhYGOaC2giWO5ytg/LXHiQ=
-X-Gm-Gg: AZFdTZeDD3X7KYiQtIIgUa6GMLHbcHP/d2rQcNGaQSgL/I8ehnLbF+TLgssQSXaeFiy
-	XYcg1Y2A1DaE/84PInx6IyoT7dhpL/bErByvQg+1VCAnHFVljPE1evgjMiyGfQexOkTGxPpqyG5
-	uTcRYpaQqbm8ew4p4a1inF/nqmxI7CgRnFxKm1J6NNrGojoZ+y8ho+XvIqDiywB0SquE424Arz3
-	XAdsufY/BuEs+xyFkTCBqmw0I/tDBXtIVEqA2yWq5gJJ/sdxyNCNV//XGUyAxT7Pi8JEqJGtKeU
-	KuGHcgTRoYBC5at1QoHaiwpV3HdRXcsEOsGyD95Hk3fRIfz0bBzLoz1SAYHE0yOpdrfwzon4Qem
-	9skpCDehX6iS11PHvAEF7VJouN/AudjU46LTUM+fZ
-X-Received: by 2002:a05:690e:4845:b0:67c:65c:55d with SMTP id
- 956f58d0204a3-67df42bce96mr7273416d50.11.1795947267747; Sun, 29 Nov 2026
- 02:14:27 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=o8Ack5oV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795950495; x=1796209695;
+	bh=FALg66zlbJy9jBoTdV8AKe4Luhorhd1fQQjFSmjTwlo=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=o8Ack5oV9OtbcmKo5m6hoA8ThIYZ5eOUxsjOipJRkIP1Yg0qRbZKeD0SJCuBSvbQZ
+	 K9rIgPeWJ/lv0mRqIOqEIDU+j0MKx+gm991CG/fgASCjyZNbisJPT0fLgvq0aw0p2P
+	 bdguKhU+tv+8JbQCKLZFm9BSb+aBm9A9uXEo/iRm0gTN/Dc5+E8xpXNsIHd9Miuqus
+	 9N+RcqOKd0paREHohhTQ4SZ1WO1q8F0HK05wWuVep1ZGSQkRW5J62NYiKqLLN8hBMs
+	 SAZ7SH1drflW2xi4wG4cFwa2pi1il5F3aOZZdsnouvz6Z8uzDgC3jgTwKh1pLr4L5w
+	 E+QTYWNIDOBmg==
+Date: Sun, 29 Nov 2026 11:08:11 +0000
+To: martin@rfdeck.de
+From: noliox <noliox@proton.me>
+Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com, rtl8821cerfe2@gmail.com
+Subject: Re: [REGRESSION?] rtw88_8822bu: severe throughput drops and USB errors in USB 3.0, stable in USB 2.0
+Message-ID: <4Wl7Boxxf4oErMUGzqTlx6UJpccqSaz_rGkKWUc57ZU_zO7oElwPYSY21KgG9qR0Kh3M8YQKOyjkSPSftlrJd_doAnMvQpmqejuySUv18go=@proton.me>
+In-Reply-To: <20261128231309.Horde.6X__O6-Q_6BbxNQxiTllp6g@mail.your-server.de>
+References: <20261128231309.Horde.6X__O6-Q_6BbxNQxiTllp6g@mail.your-server.de>
+Feedback-ID: 215756000:user:proton
+X-Pm-Message-ID: 1649ab265e1f8d3e65061d56457bc5e4dc4a2989
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,133 +64,66 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CALTviDkEWERPrtc51WFB1K3Sn7wLdt6YhB=_Ck4PwBPdLcojBQ@mail.gmail.com>
- <2c8319def838488cb8a3e4d5dc44f357@realtek.com> <7d68ebe2-d24e-4c07-9b49-7f76551a12bb@gmail.com>
- <CALTviDn=ypR2HCjVxu7U-5RDRU002YNxCbPqeH7a+5LTNxCNbg@mail.gmail.com>
- <36da0b32-9f97-4e82-a06e-53dcd42125dd@gmail.com> <CALTviDksF1-AoDXUDpyH0eQLbtrMBJ+DsnSuKGm=3W1E3q_O7w@mail.gmail.com>
- <8f5486b8-9bcd-4c6c-b0ab-500bb80ebf00@gmail.com> <3E4C2E08-4DB8-4017-954D-C2412CEB171A@linux.dev>
- <CALTviDnvzt5bCti+0x0bqNBfDwBKRRUog8QtrBgeS9DnnbDu5Q@mail.gmail.com> <E271B0DA-1A99-4BC0-A227-5BDE48C52356@linux.dev>
-In-Reply-To: <E271B0DA-1A99-4BC0-A227-5BDE48C52356@linux.dev>
-From: =?UTF-8?B?UGFibG8gTWFydMOtbmV6IFLDrW9z?= <pabloriosmartinez@gmail.com>
-Date: Sun, 29 Nov 2026 11:14:17 +0100
-X-Gm-Features: Aa3M54olJdAMB6IGNybV79uSsDIq3n_wQurEvjL0ZlxzaULp0Cz3bMMYTaUf1Qk
-Message-ID: <CALTviD=k51ukkAcOMpFPvo=pM6J0BREa2EJpqVbunHQkAopR_w@mail.gmail.com>
-Subject: Re: rtw88: RTL8822BE (10ec:b822) never authenticates on 5 GHz with a
- Huawei router; poor 2.4 GHz link; same hardware works fine on Windows
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>, 
-	Ping-Ke Shih <pkshih@realtek.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Luka, hi Ping-Ke, hi Bitterblue,
+Hi Martin, and list,
 
-I did the test you asked for (Ubuntu 26.10 live, 7.3.0-9-generic;
-this kernel loads firmware 30.20.0, H2C 14, while the Debian 6.12.107
-kernel I used before loaded 27.2.0, H2C 13, so both firmware versions
-fail the same way). Upstairs, same spot, router's 5 GHz primary channel
-fixed to 36. Before each phase I checked the BSS with "iw scan dump"
-(80 MHz: "secondary channel offset: above", "channel width: 1 (80 MHz)";
-20 MHz: "no secondary", "channel width: 0"). I polled
-phy_info every 50 ms while NetworkManager tried to connect
-(nmcli connection up, 25 s timeout) and took the last polled state
-before each first "send auth":
+Some context for the list, since this thread may have started without
+it: RTL8822BU (TP-Link 2357:0138, rtw88_8822bu, firmware 30.20.0) on
+Fedora, plugged straight into a USB 3 port. With switch_usb_mode=3DY
+(the default) the adapter re-enumerates as SuperSpeed and, under
+sustained download, I get severe stalls: multi-second ping latencies,
+the activity LED going off, and the link to the AP dropping. With
+switch_usb_mode=3DN (USB 2.0) the same adapter has been stable in the
+short tests I have done so far. Martin has the same model with
+firmware 27.2.0 and asked whether my -71 errors show up only at load
+or also during the stalls.
 
-- Router at 80 MHz: 6 rounds, always "Current CH(fc) =3D 42, Current BW =3D
-  2"; no authentication succeeded.
-- Router at 20 MHz: 7 rounds, always "Current CH(fc) =3D 36, Current BW =3D
-  0" (in two rounds the CH=3D36 line appears 1-5 ms after the first
-  "send auth" because of the polling interval); no authentication
-  succeeded. Same pattern as before: 3 "send auth" about 10 ms apart,
-  then "authentication ... timed out" about 30 ms after the first one.
-- Router back at 80 MHz: 4 rounds, CH=3D42 BW=3D2; no authentication.
+Answer for my capture (switch_usb_mode=3DY, station mode): both errors
+appear only during the High-Speed -> SuperSpeed re-enumeration, not
+during the stalls.
 
-So with the radio on CH=3D36 BW=3D0 the station-mode authentication still
-fails; bandwidth does not seem to be the cause in station mode. The
-injection result stays as reported (20 MHz ACKed, 40/80 MHz not ACKed),
-but it does not explain the station-mode failure.
+22:57:49.520867 3-2: Firmware version 30.20.0, H2C version 14
+22:57:49.746872 3-2: write register 0xc4 failed with -71
+22:57:50.226249 4-2: Firmware version 30.20.0, H2C version 14
+22:57:50.251877 3-2: rtw_usb_reg_sec: reg 0x4e0, usb write 1 fail, status: =
+-110
+22:57:50.252143 usb 3-2: USB disconnect, device number 10
 
-About your question on the injection ACK counts: they come from captured
-frames, i.e. control ACK frames addressed to my MAC received by the
-monitor interface; the copies of my own injected frames were counted
-separately and not included.
+I also went through ~3 months of boot logs (Aug 23 - Nov 28):
 
-On Nov 8, with a monitor interface running during station attempts
-(router at 80 MHz then, radio probably on CH 42/80 MHz), the monitor saw
-my authentication frames but no ACK and no response, and only about 1
-beacon in 32 s. I do not consider it conclusive.
+- 66 mode-switch sequences (3-x -> 4-x) with kernels 7.1.9 through
+  7.2.11 show your errors: the 0xc4 and/or reg 0x4e0 write failing
+  with -71, always logged before the firmware line of the SuperSpeed
+  device.
+- The 14 sequences with kernels 7.3.5 and 7.3.6 (since Nov 27 12:27)
+  all show -110 instead: on reg 0x4e0 in 13 of them, only on 0xc4 in
+  one. In the 10 sequences where 0xc4 fails with -71 and reg 0x4e0
+  with -110, the latter comes 501-510 ms after the former, matching
+  the 500 ms timeout of the usb_control_msg in rtw_usb_reg_sec.
+- Outside the mode switch I see 6 bursts of -71 on the bus 4
+  (SuperSpeed) instance during operation, and no other -71/-110
+  there. For 5 of them the full kernel log is still available: each
+  ends in "USB disconnect" of the device within 26 ms of the first
+  error, with no xhci errors, and the device comes back 2.5-8 s
+  later. In three of those it reappeared on a different physical
+  port, so it was replugged by hand; for the other two I cannot say.
+  I read them as register accesses racing with the device going away.
 
-I also switched off ASPM L1 on the card's PCIe link at runtime
-(writing 0 to link/l1_aspm; lspci shows "ASPM Disabled" afterwards; my
-earlier disable_aspm=3DY test was not valid because lspci still showed L1
-enabled). 3 connection attempts with the default and 3 with ASPM off:
-no connection in any of them.
+During the Speedtest stall in the capture above I saw no further -71
+or -110, and no "failed to get tx report". The only kernel event was a
+new authentication/association with the AP at 22:59:06, about 0.2 s
+before pings resumed. I do not know what triggered it.
 
-A correctable "PCIe Bus Error ... [ 7] BadDLLP" has been logged a few
-times in different sessions (about five so far), both during failing
-attempts and once next to the router between connections that worked,
-so I do not think it is related.
+"failed to get tx report from firmware" appears across kernels from
+7.1.9 through 7.3.6, so it is not new in 7.3. The logs don't tell me
+how much traffic there was at those moments. I also saw it with a
+different chip (RTL8821AU) on a High-Speed port, so it may not be
+specific to the mode switch.
 
-Questions:
-1) What differs in rtw88 between an injected management frame (which the
-   AP ACKs at 20 MHz) and the authentication frame sent by the station
-   interface on the same channel (TX report request, macid / rate
-   adaptation info, BSSID or MAC registers set at authentication, etc.)?
-2) I do not have a second adapter. Now that the radio sits on CH=3D36
-   BW=3D0 during the attempts, I can run a monitor interface on the same
-   card during the station attempts; it only sees the 30-60 ms the radio
-   is on channel 36 per attempt, and it would show the echoed TX frames
-   with their radiotap TX flags/rate. Would that be useful, or would you
-   prefer a debug patch printing the TX descriptor and TX report status
-   of the authentication frames?
+Note that my kernel is tainted by the out-of-tree NVIDIA driver (P, O,
+E). I can repeat the test without it if that helps.
 
-Thanks,
-Pablo
-
-El mi=C3=A9, 25 nov 2026 a las 23:10, Luka Gejak (<luka.gejak@linux.dev>) e=
-scribi=C3=B3:
->
-> Hi Pablo,
->
-> Thanks for running these tests. I have a few comments.
->
-> On November 24, 2026 6:20:01 PM GMT+01:00, Pablo Mart=C3=ADnez R=C3=ADos
-> <pabloriosmartinez@gmail.com> wrote:
->
-> > patched modules, ES, twice: no connection
->
-> With the same failure under 00 and with the patch under ES, I think we
-> can set aside my ETSI threshold hypothesis. The edcca_enable switch puts
-> the 8822B back in normal EDCCA mode, so it still has an energy threshold.
->
-> [ ... ]
->
-> > mac80211 configures the full 80 MHz
-> > channel already for the authentication?
->
-> Yes. mac80211 sets the channel from the BSS before sending auth. rtw88
-> uses a legacy OFDM rate and sets DATA_BW to 20 MHz for the auth frame.
-> It sets the primary 20 MHz position in REG_DATA_SC and leaves DATA_SC
-> in the descriptor at zero. The old staging driver filled in that field
-> too. The vendor driver for the same PCI chip leaves it at zero for
-> ordinary management frames.
->
-> Ping-Ke, do you know if the 8822BE takes the primary position from
-> REG_DATA_SC when DATA_SC is zero for a legacy frame?
->
-> [ ... ]
->
-> > set to 20 MHz, logging the radio's bandwidth.
->
-> I'd start with that. Could you keep primary channel 36, confirm CH=3D36
-> and BW=3D0 during station auth, then switch the router back to 80 MHz and
-> repeat from the same spot? The 10 ms retries fit the path where rtw88
-> reports a TX failure and mac80211 retries without waiting for a reply.
->
-> If you have a second adapter, a capture near the router at 20 MHz on
-> channel 36 with control frames enabled would help. Can it see the auth
-> request, the router's ACK and the auth response during a failed attempt?
-> Also, were the injection ACK counts from captured frames or TX status?
->
-> Best regards,
-> Luka Gejak
+Martin, which kernel version are you running? That would tell whether
+the -71/-110 split follows the kernel.
