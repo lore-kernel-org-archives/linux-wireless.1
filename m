@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.205.69.213
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982864;
-	b=1d2cIpWHxBdmny+DKeMQXOd9ZiHbtSOIzOlDUqPpXywev5Ux3Daw/0G/eS1om0LIGdlR
-	 bR9dvq+x9mRas1dQkVp0C8txrAVCoNHsTSgxeDLuWD8J1NoG4CBHcXFGnp2oUQk5Cv7nQ
-	 8W6RH6xl+Z9D2uA89jt4XslPgbhfEuz8kTwMteb2ExwGbimHa9uWTwAr+9nIBPeuRuPSE
-	 fnfJVDFQzhTMxIXQPoPF3wrzlGibzW+6rLT0kW3M7JgbX+c9F4ERtsftJAT6eQcfSzGx0
-	 nvddhOdCLI0Jwv+NdQGnzWCr7i9KqQaj+ieWIyTQuwLyrrDgXTMM4c/bQm2eC4kUc3w==
+	t=1795983590;
+	b=ElsAm+2cwY9UoW9G+ZHa0100d/wHK/QPGyfFr+++AuT/iHj2BvjjOw0EA4nKOuvjsXSb
+	 q29x5Hx+BNAavFcJErZ9VbWSaF+fRdWza2tS9bZzqzk1DieubwoX/rRW+OWIZHjC6ake7
+	 KQ/camRhqdmGXuQa+8dXvjQWrRlT6kKK0+6uh03KEXXQx8qBDKxOUh0pOIvFXJhDxttVu
+	 3wxbhvN1WrdsiTQC3JaOEC5r6dMrPrqJslt6jCZ4jxvQiIhPTXa24keuR8TP4mJ2Q2Jsb
+	 C0kZ/GR9EsgM4/YOUYwjVjBEPTJ+4cO2pvL1NAqh1JKDWsLd0DtQAnHQ47MnsXidv1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982864;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=xcAS6h5Tl6/bPcZSSIATc/1ITXeHulEurSlpw6h/SQA=;
-	b=grVUqNplNH6M9XCurTHsNW/gw7C7G3TcNNcD3bYgoMp/WibmNl1zvqEV0F7omHl/7XaB
-	 1hp+mFcjZ2VjdcA7f96QUo/OS1JhFk9udXJrinuf/xxOEzPhC+oPKSGeLadCQBlaOstEL
-	 zQIwJLrUIa9Y4SWjpfJd1aQyz/TTyrkLVQTCSKp5Ana1gyvflQ42aX0j9JuFpM+s/o5yw
-	 5m9oTtCCgnDXauOcJOrZKpOTTi0wgT/Nxy8qCQHe58QKfcYPUEurWhPp5A2+eV8M0lRwr
-	 Y9qFWmPFKcRNIRkpbOkgFXTKXoA1hUtkVnT7+wsgB5oL9uJI+Ob4/l+WXyJwIRfsrXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795983590;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Message-ID:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=rM/fsCc4qUx4BwBwhHI/BHAdvXsz6VcvMH2O7jdbFfg=;
+	b=puDme8sum9JDURe+E5YGBHTaXPDhOkwwkTZx1qHLrQLfBqxlTqZZ+qlK0OVB0kxEFEWD
+	 bZA1D2IHxPcD3WPQFovq/co8lLctHerBaNi5n6EZPJhzbEmffkkNv7BrTU0HGmNJbUBRl
+	 oET6H2/EA6i+6RKLqrYBxXOn2TxLKncItKMC2P9dCwrgY95PZ3SlvevLh3q6tlE+nQG78
+	 qB5Rjmc5plk5c16FTZndKHDd7Z52dpQmA2NrD23ACNvyyAuYsBsg4UC+Xe9/jLNCMfOIA
+	 fbAZc08q374FRiFwvxc7G1MOF8FbI/BQiSxdfbP0pN+J7/ueSBxXHLHbQ15S3MW+IBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZwbuE1RQ;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=tuta.io;
+	spf=pass smtp.mailfrom=tuta.io;
+	dkim=pass header.d=tuta.io header.i=@tuta.io header.a=rsa-sha256 header.s=s1 header.b=yD8sdCu1;
+	arc=none smtp.remote-ip=185.205.69.213
+Received: from mail.w13.tutanota.de (mail.w13.tutanota.de [185.205.69.213])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B415606A31C
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B415606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89540606A329
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 20:19:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89540606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuta.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuta.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=ZwbuE1RQ
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f01f296937so71852055ad.3
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 12:07:43 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795982863; x=1796587663;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xcAS6h5Tl6/bPcZSSIATc/1ITXeHulEurSlpw6h/SQA=;
-        b=BMgO8Li8iMvdQFzCqQvbU8kxOrR3F1IaOQhbnDl0XBd5lsWvNNcDhzDjQBkZnQcmaq
-         GGckBGRfgDOuK3KIQ4QgOhhw1QffkiKJlC3Zze1r/jCJyXSGHrmrU+/Uv1djbubqPYx+
-         Vy0SF+QiexnKkND+9HdlRjO8M+WnFAIrsVNIjpOoeKE5Y4fIu+Xgu6pfw/DTo4AlTYfU
-         x2Yub35FchQYbak6T8W7HvdpV2/USt2PdY8fHaW63ITOE3NS6TChQj9xQEqFKLzbA4oR
-         3N0k4ezTQaJD3Es6aPqZDKXjXadQd+ROt4sIFvQrVLjTDo6PKiaQ8cOS0z73HxkZwUz8
-         rpQQ==
-X-Gm-Message-State: APuU4Z/NPCn9nbyVX04cUUbu7LXty+wfm2If4x1PYEbdHolATT53AEgq
-	t/TtvPSC/soATKjySHqlOl6A0r6GoH1x26Dcz5Oy/s5TSw0QXlhkunZ+AFo909Gt6jw4BIrie+u
-	Ys12pz7SEPtVq8HLe59c38FbLIeUg9PyHzKqshiyieIhPbomm6b1ZRLKSpL9spuApgN9VRAk5SR
-	u85Jck2gZ07tpSMYL4zo8i8kMo8RdgBFesj8VBox/nxMxjOE9FyxoDVNTY8d7AjHRzfkOlariz4
-	zCANnxZk0zNMCbI4Kao1vqtcA==
-X-Gm-Gg: AZFdTZcwwzod/tSy+kFN26QEJo716jSCthGQC5HdInT0GRC7zqvP4xLOJNOL7f5M0FI
-	RqH1UAwJiL/MUPws08AbmxJ30lyDSuvshK+wIj3gIpXEoiRP9cVcTIwu3VYUwjiE1DfrcW712Wv
-	SzaNGzvO5EzFdM04AOI9TDe2pEE4kkZMPm0ZD+VpX+oiJSypWp0wDu6g51ZPNSBmPx5cGb2dP0Z
-	jZSXXLWaNoKOVs7MNE85EUlKKtxgxMsLsTteAZBZDE6TgM6tICYmwW8w4D7zx9qO0UNABUOzwRi
-	0w3x+T6XfZFPKL8yraXiH/EpGLSy1mOs5dvAKAxplVPEQ/rYnXoJ1nij+17GayMxExh2tza1iJk
-	p9amiu+dEyyB8gk0+SHb3uiWRqgZ3qgnaR+hQAI94wf9jnKNozmB5SXQ7MN75x2jM06ncAnbxjd
-	vY88BykLctfUd90Hc5PrCl9CPA0c5p3HWL03B+QTwJwQ==
-X-Received: by 2002:a17:90a:d2c7:b0:3b4:a90:7f3a with SMTP id 98e67ed59e1d1-3b41c95da5bmr29576205a91.55.1795982863288;
-        Sun, 29 Nov 2026 12:07:43 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b411775fa6sm21756303a91.1.2026.11.29.12.07.42
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Sun, 29 Nov 2026 12:07:43 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93909014c85so1759682085a.0
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 12:07:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1795982862; x=1796587662; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xcAS6h5Tl6/bPcZSSIATc/1ITXeHulEurSlpw6h/SQA=;
-        b=ZwbuE1RQVOZm/rNlypOvlzX6cQNDW7Tv7JwiKT+I4kyxMOtl+q30Z//EHS2A60ApOa
-         m5E+STeChMh2TYFM0c7YNxW03jLmt2b6om+wjZbcn/Lwdb29DoVcntUmHlhOpaxYbLwA
-         x1oPIq0lRn3m4hmowsWK/t+WVqJHFXScxVIe0=
-X-Received: by 2002:a05:620a:f04:b0:949:a71b:ec68 with SMTP id af79cd13be357-949ba823b7bmr5709347685a.3.1795982861916;
-        Sun, 29 Nov 2026 12:07:41 -0800 (PST)
-X-Received: by 2002:a05:620a:f04:b0:949:a71b:ec68 with SMTP id af79cd13be357-949ba823b7bmr5709342985a.3.1795982861489;
-        Sun, 29 Nov 2026 12:07:41 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921366d853esm268734026d6.27.2026.11.29.12.07.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 12:07:40 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH wireless-next v2 0/7] wifi: brcmsmac: embed fixed-size allocations in brcms_c_info
-Date: Sun, 29 Nov 2026 21:07:36 +0100
-Message-ID: <20261129200736.327846-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261124215040.1261999-1-rosenp@gmail.com>
-References: <20261124215040.1261999-1-rosenp@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=tuta.io header.i=@tuta.io header.a=rsa-sha256 header.s=s1 header.b=yD8sdCu1
+Received: from tutadb.w10.tutanota.de (w10.api.tuta.com [IPv6:fd:ac::d:10])
+	by mail.w13.tutanota.de (Postfix) with ESMTP id CD9DF1AEFD874
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 21:19:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1795983587;
+	s=s1; d=tuta.io;
+	h=From:From:To:To:Subject:Subject:Content-Description:Content-ID:Content-Type:Content-Type:Content-Transfer-Encoding:Content-Transfer-Encoding:Cc:Date:Date:In-Reply-To:MIME-Version:MIME-Version:Message-ID:Message-ID:Reply-To:References:Sender:Feedback-ID;
+	bh=rM/fsCc4qUx4BwBwhHI/BHAdvXsz6VcvMH2O7jdbFfg=;
+	b=yD8sdCu1cMJ9uJDPjeKK8l9VIbGZ6rTc9sDF5i/xRsD59C8xDulrMTzZwPv1JZgM
+	iN3ZPdSEOi7onmXvNKEo3S/dPHSY4bgq/YrH1bTLZZbpGncehZLIZ2HV6o55RmXqja2
+	0j97tnYvmEDply3KefiG+y5rfBROHgLf4AqEPtHaSCiIipZW5GL6AXddxqAiMUev7Yr
+	93uzNtDP3uFXYObvhjrNrrE7B9rLlih/V4sHODROKvEb2aqzfeZN7LAi1QLFdgOy2WX
+	jkPVxzgJMtlpwrycGEy4Rkh4mg2SYUNW/9fOjUGlPHtyDvGWdcl2fT65eOD7de596ZP
+	5/GUqnyJ0Q==
+Date: Sun, 29 Nov 2026 21:19:47 +0100 (CET)
+From: lpx1@tuta.io
+To: Linux Wireless <linux-wireless@vger.kernel.org>
+Message-ID: <P7cxbo_--F-9@tuta.io>
+Subject: [BUG] RTL8852CE
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -116,18 +59,124 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Feedback-ID: 0190704aa0a8ea1b408a9ea3cd784bdfdf60bf6de1abbc2297f5cc3465a8e3a2bcffbae80c5e5b1c014dace6be5a87afaa:015d499086c9e19ca1198f3589dd0a8b0d1cecd0304eac8bf27a73871772c95da727bfc533977c0c48023f637ae33d6ab7:tutamail
 
-On Tue, 24 Nov 2026 13:50:33 -0800, Rosen Penev <rosenp@gmail.com> wrote:
-> Changes in v2:
-> - Patch 6: remove the redundant core pointer and use corestate
->   directly (Arend).
-> - Collect Arend's Acked-by on patches 1-7.
-> - Link to v1: https://lore.kernel.org/linux-wireless/20261111042554.232998-1-rosenp@gmail.com/
 
-All looks good to me. Thanks for the additional core cleanup in patch 6;
-that addresses my only comment on v1. The Acked-by tags stand as before.
+Hello,
 
-Regards,
-Arend
+
+I am also experiencing the same firmware regression with the Realtek RTL885=
+2CE WiFi adapter on Arch Linux and Fedora 45 Linux Kernel=C2=A0
+
+
+The problem started after updating linux-firmware-realtek from version 2026=
+1019-1 to 20261124-1.
+
+
+Hardware:
+
+WiFi adapter: Realtek RTL8852CE
+Driver: rtw89_8852ce
+Distribution: Arch Linux Fedora 45=C2=A0
+
+Affected firmware:
+
+0.27.138.1 (20261124) =E2=80=93 crashes
+0.27.129.4 (20261019) =E2=80=93 works correctly
+
+Error messages:
+
+SER catches error: 0x4000
+firmware failed to ack for leaving ps mode
+rtw89: failed to leave lps state
+
+Downgrading to the previous firmware version fixes the problem.
+
+
+This appears to be a firmware regression affecting multiple RTL8852CE users=
+.
+
+
+Could you please investigate this issue and provide a fix?
+
+
+I can provide additional logs and hardware information if needed.
+
+
+Best regards
+
+
+buci@fedora:~$ lspci -nnk | grep -A 4 -i network
+01:00.0 Network controller [0280]: Realtek Semiconductor Co., Ltd. RTL8852C=
+E PCIe 802.11ax Wireless Network Controller [10ec:c852] (rev 01)
+Subsystem: Realtek Semiconductor Co., Ltd. Device [10ec:c886]
+Kernel driver in use: rtw89_8852ce
+Kernel modules: rtw89_8852ce
+02:00.0 Non-Volatile memory controller [0108]: Micron Technology Inc 2550 N=
+VMe SSD (DRAM-less) [1344:5416] (rev 01)
+buci@fedora:~$ sudo dmesg | grep -iE 'rtw89|firmware'
+[sudo] Passwort f=C3=BCr buci:=C2=A0
+[=C2=A0 582.976952] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.976993] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977034] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977076] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977116] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977130] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977145] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977159] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977178] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977268] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 582.977281] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
+[=C2=A0 583.094187] rtw89_8852ce 0000:01:00.0: firmware failed to ack for l=
+eaving ps mode
+[=C2=A0 583.094190] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
+[=C2=A0 583.108598] rtw89_8852ce 0000:01:00.0: c2h reg timeout
+[=C2=A0 583.170371] rtw89_8852ce 0000:01:00.0: rtw89: failed to leave lps s=
+tate
+[=C2=A0 583.590560] rtw89_8852ce 0000:01:00.0: FW status =3D 0xf6001228
+[=C2=A0 583.590808] rtw89_8852ce 0000:01:00.0: FW BADADDR =3D 0x0
+[=C2=A0 583.590816] rtw89_8852ce 0000:01:00.0: FW EPC/RA =3D 0x20148bb2
+[=C2=A0 583.590822] rtw89_8852ce 0000:01:00.0: FW MISC =3D 0x0
+[=C2=A0 583.590829] rtw89_8852ce 0000:01:00.0: R_AX_HALT_C2H =3D 0x30000036
+[=C2=A0 583.590835] rtw89_8852ce 0000:01:00.0: R_AX_HALT_C2H_CTRL =3D 0x0
+[=C2=A0 583.590840] rtw89_8852ce 0000:01:00.0: R_AX_HALT_H2C =3D 0x0
+[=C2=A0 583.590846] rtw89_8852ce 0000:01:00.0: R_AX_HALT_H2C_CTRL =3D 0x0
+[=C2=A0 583.590852] rtw89_8852ce 0000:01:00.0: R_AX_SER_DBG_INFO =3D 0x0
+[=C2=A0 583.590861] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.590955] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.590972] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.590989] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591006] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591023] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591040] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591057] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591074] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591091] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591108] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591125] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591142] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591159] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591176] rtw89_8852ce 0000:01:00.0: [ERR]fw PC =3D 0x20150b6a
+[=C2=A0 583.591221] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
+[=C2=A0 583.708110] rtw89_8852ce 0000:01:00.0: firmware failed to ack for l=
+eaving ps mode
+[=C2=A0 583.708112] rtw89_8852ce 0000:01:00.0: SER catches error: 0x4000
+[=C2=A0 583.722122] rtw89_8852ce 0000:01:00.0: c2h reg timeout
+[=C2=A0 583.784002] rtw89_8852ce 0000:01:00.0: rtw89: failed to leave lps s=
+tate
+[=C2=A0 584.219516] rtw89_8852ce 0000:01:00.0: FW status =3D 0x5c001228
+
+https://bbs.archlinux.org/viewtopic.php?pid=3D2315316#p2315316
+
+https://lore-kernel.gnuweeb.org/linux-wireless/CA%2BqHB0qP9Bm2noNr2Z0M2mCE0=
+YwGOL5tjFFCkjOGT8EsLxF9hw%40mail.gmail.com/?utm_source=3Dchatgpt.com
+
+https://lore-kernel.gnuweeb.org/linux-wireless/aMbkCjwx2a_a2S2WTeeGSBqtBdco=
+MBQllfpHQHMj8uNfjhmnLdZWoK8cNQqvMtoOLaUmMfpfa7-kRZmlX7-oE1gF93yUNDgs6-QKPE2=
+AVqM%3D%40proton.me/?utm_source=3Dchatgpt.com
+
+
+
+
