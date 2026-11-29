@@ -1,93 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795967236;
-	b=CWs/IK9cogtLkiCLOjheAXxttk40W692ls/hux4oiqJI3km7nIzmkQ2ASXoSYa9cGtC5
-	 q/D+k/IjXfbuxie1uzg7CdlT657iA6vLStewF3YLjwQ2sqSTh99RkbihDLcPy17GSaj/X
-	 r9d70exDyUCyxOUEBBfZ/JZ+7koUshRYqo7iWD53gBoaSbg0BrIP89sTL9MLZLZYU9pdu
-	 uf9uHKD9vflizstEbscYEEVQ5rOAFKWKJykJ2RH+wDoHkWE/mQ08wSKp4Y9NUGGM5359A
-	 5t3lzQq1sKXS7RleXzoodwYT9cSMD19ba1+lyM4EOab+20oNdG822QDV3NsIfVHr1zg==
+	t=1795970920;
+	b=BJvJPIMhujC0pfESzok8EU1l0+iXwSto2qiLD0hcwC7qaTGogfYtAMGmXk3X/os6HWCO
+	 Vi7LfdtvfCCVKN8pxAK6RtAF0Q1ROGg1bhTbtvKe3mXYN/EzkK7hoaWtQhaWNjJrBkCHg
+	 DEGz9lG7/rXlMqJJg23tqsITPiQzlp84a4r01nDFw9phDx/GrogTKa0Lf++ov15hEHRgr
+	 Vd+n2lyxeqAFlUOUe+mdlXx/MZB14GuwXX30hogGm5fBDJbQutVwKuYZNwCne7Dt7HMq9
+	 TqrFyb2pGwjQdKw5yLRlUf3hFsCmueh8WOWy/eLEHDFOMmWrdCoLv7TrLwfKv1jnDOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795967236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795970920;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xEPFGaSpwlGvVArYaBHGQWPPAH/5h5N/iMZHHIrnxzk=;
-	b=CaIi0vbT7yjFQCEOGCNYa7PvfYg5XQaoF7CSyacGCrQJ+HjJRNkjumn4TQyy4joypzdR
-	 ud59QDJjU+EOUrnXlEEdcrPDIF/C/6GJ+rTlE0tn5XLAQFREyKrdKMQpQ95znF8WWW2Uj
-	 1V2vyCFXcqyqPw9kkHG3yTjL68nbWJeMoU4hFVm7NJloAF8f9mtDl7pqz2769n7GYO6p0
-	 4Ky0/lPqbHmcU4OxXMSYbFWyMAf2PSxX7raIyF6fs8JVA6bmO3FZlUZmQOkE0vgx5we63
-	 ovcbMWJwOG+EfCK35JkcGRjYTRCUNGQ3CKoXthBE8L/cngDws5A/eCFO5EYghCEsxSQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3IBrd4fveKrpFE8URJc0/B7OVVNEuCJNKmYo+DkpS28=;
+	b=VzlKLDvUMR6caayyDgmYs8EH+DRzYp5aX+Yi47/rZlPA7KA1wyeYIO4Ivur2op+lllzu
+	 az0h0UQRGF3PKeZXKjDk2Fmv7uY7ug5q7SscIvYktVaHNlme2AnCsnPMhGMMITx+ZZhtO
+	 zZVPklPg/C7rzZcRlDhrowvFASm7cCB9YaJK+w03UWk/dTgZfzgu9nh0d8gf6bY5E3MNB
+	 dHWkqG2I4F3AIlWYIqG6TPnFuepRMzMiv+/ZLfrEPDf12vmAFHW9vUkWdWq19+zelC7z3
+	 sP8Z9tbF1raTD1neBKDkxn6aBjP0Y8cmqKwcknS1z9CTDzZTQpEO+hrMNaGP2wTwImw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe5bV9om;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Io5gmaRh;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E52606A329
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 15:47:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0E52606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 117CF606A323
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 16:48:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 117CF606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qe5bV9om
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so66071185e9.0
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 07:47:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Io5gmaRh
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1ae58d17cd9so11068964c88.1
+        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 08:48:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795967234; x=1796572034; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xEPFGaSpwlGvVArYaBHGQWPPAH/5h5N/iMZHHIrnxzk=;
-        b=qe5bV9omMFnMmVAl7Yur/AidW9/Cm4IPLEWgwnRDAyLPtZXkOO191GbwfYb2Mmcast
-         C61LSt2Y64L3DCYMRHAMWofzn+wbsBoZB9UctYfMbhD6A4lXPQPpZuTkupnLJrNlZVuE
-         gK/5gBxVbgg0nAcb+2zPNSdDwYYZDHm3fKEKE/F398y7eNW6oIZpaZqHaLHaESUQfZaU
-         oa7ox91vgbxGrHcIgkIptwnfhb1/tmLrquwGwDXBSvxTrp4OpqkOIoAe5x9b4E7HeAJL
-         cbupgXTD50n1LhAa1KyJeNbnaiPQ9UkuQfIpiIwfern7nQTem89Ba5O/2DpC1brpLFWZ
-         Yq/w==
+        d=gmail.com; s=20260707; t=1795970919; x=1796575719; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3IBrd4fveKrpFE8URJc0/B7OVVNEuCJNKmYo+DkpS28=;
+        b=Io5gmaRhEP4eujFv1S1FCR6OMx2plNRDFZHxkfl4+RuxHP1L0UsKcYv/cYNkZRWSlE
+         eAU8WrzMi2bvPUX2mdX1E11xRCQIheHds2x4gcgDaixcNzJOdLOFNNDLcXspdgI3mVfO
+         yOHHAJ+EA77wWbhSQkCT5CH27hs6Ump7pJw4DqnFKZSI9r6SIX3o3lVZLE6uZs8mQpJh
+         0JzxDpuqkxVqzhUlSal/rvKfhN58dfIagzvriOHW+LuNhoUGHQobsYgTlAbh6sEnyG88
+         crK729f3JEZgbVNxdsB2/mZZhrxlIwHHEMKRTV0owrHGbBshVckgAKSUrhaicbZK3rCx
+         mu7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795967234; x=1796572034;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xEPFGaSpwlGvVArYaBHGQWPPAH/5h5N/iMZHHIrnxzk=;
-        b=eGXtNc671Oj3NB9vzIvlX7MXUmpDauBP+uAMy9ff02GKU0gxTHT1irOMe4hKlMezBD
-         up16PKAHWlMHpTeC5t/5f+IOmIyuJW5+1VYJLXP8mSt+KIZdHu5sy90IY6KSd5oRR1p1
-         OUXbhxh3daP4AGrWBL59WpsXwq8OJJpT6s6O5IZG3rIRZ4jUGOxfoZVhSQqqZrs5uZcY
-         5gbqzWDrIjl84SkdVEmC4KGauw0SHhPgS1FkKZHykihiHnez0yfGvkL9pri0/vBlhl9K
-         jNGGhollN66PzfmXwcCFnTlOErFsYppwMrdEyeFzigaY1oXVJzTdwB7Dau0TSb8VEPxF
-         H2BA==
-X-Gm-Message-State: APuU4Z97vCaQ2F6lDrupsyY1P8rcPpxQoudr/rL0ZDVyD24A2YXsfyJr
-	Wj2cFjMppqhLT9pNtIY2tOyWJrs0FukAprusvL7LA+Zrjz7GFT9b0c79rY3e3euJ
-X-Gm-Gg: AZFdTZeOp2gwqvCMEYSY1IbjI3S4L0Jkpg5vzT7J/fchRdbjpc/bmMK4Ymaw02Rrz9F
-	CRIhV4wyWpPbkgt9rhk+R5Tu3kXCI9bOZb136Q+Z0ViZ7KCNq08Zy3aVc0D4ySXqCkpc0VTrWSa
-	DG1BNinCZDUtp49EgtZBaO+u63pjxzq5cJBzCPTdZIFM0Z4rEPsS0KmBPisypj5AprXdSp5b1rw
-	vrrAltv6+0j3QGnLp5eTz6qv6+/4/6g5vpVWzVcVETCfJ+8bvybke+PtisY1CnOO8DvlCZzmKl9
-	b5dTcwfO+4hWtwWZ/ULwwha4+CAiwik3357qfLIS1lT5c7mNC0F8DeQqOe4azwhALgk4sCI6Wrd
-	Swsxma1j7Dz/fZP151O5qCqQIuxd+jXUEHSkeItNmv8jKFW2KeWOHz4SjmB2OPziOqoAUBcgLos
-	1GJaT3F97/XXcD2pzfDnbfaiqZg/aC27g1qM8x7TcLBoTuUwtg+IMFF2QtQMQyDXyyOUiImkt/1
-	WGosltHErAhFcTQv4AKl0+v79xNLPPJAOTqSyycqFGC2UqMp1LdammAfdRN8GehPhXTyqTKnRoi
-	+meIldGBCuHaUEjCuRhRSH0P+8S2zCXj6lKPAkfrwwh3ARsNYZlIsNq4zqtdiNbtaXFWs7Z2JkU
-	/0bg95bZV4QImDAfbdzd5380g13+FyZAVjoNlQvugS1cR7Zo50IiyuA1yDuZ3cEXr4dXhzmhxsV
-	a2ZRbKAjlbaep6M2T5VP2L0XhzHeBKv8u3vXOIbXAo09jtJHHYb8Sq
-X-Received: by 2002:a05:600c:638f:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bb8892692dmr565079595e9.22.1795967234350;
-        Sun, 29 Nov 2026 07:47:14 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1080-8fd8-c252-0ba8.ipv6.o2.cz. [2a00:1028:8388:a84e:1080:8fd8:c252:ba8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8526cbd0sm1161558905e9.0.2026.11.29.07.47.13
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 07:47:13 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH ath-next 3/3] wifi: ath6kl: use test_bit() for firmware capabilities
-Date: Sun, 29 Nov 2026 16:47:10 +0100
-Message-ID: <20261129154710.86640-4-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261129154710.86640-1-pepe.schlehofer@gmail.com>
-References: <20261129154710.86640-1-pepe.schlehofer@gmail.com>
+        d=1e100.net; s=20260707; t=1795970919; x=1796575719;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3IBrd4fveKrpFE8URJc0/B7OVVNEuCJNKmYo+DkpS28=;
+        b=nG0p28cqqxSNT7gtLGMK7LjbHmxW5L9dZP9eNIIBn/C2yV+GeDb9nxRvBikgUvovdF
+         j+9pRDxcae9NmsbRIMVBsURhcyXSyzW26mWA30JLY9LWKojewx+RRWp8Q0DEtiHhi/Sz
+         3WOgbBxeg/SAP90eSFMOC7cxUsImEC+OoMpm6gDppZA1n7XHOf15/7Pw85cRgYDZurck
+         NTCVOFi6UyQXQAhmZL33YHXRCVtpQpMos0VhL0nMU8eC2kjJYA+S+tQXAaKDgU0+Ypql
+         YgZ7NdJo6+lqEcarQWej3qtN7KSb6XgpxX1dXphJCn8A0PCd6rJaQlS7IuYwcpZ2P/9Z
+         tVMA==
+X-Gm-Message-State: APuU4Z955AubdRpzC8tM/b/QreXjHZiHF4oGLpu+Gb9mMVaQt/OejXzC
+	azybJCm7FRZAVV9uJBXMZC0cPh4r0FUkmlj31UMrBFjtAXq/CDdgMjnt
+X-Gm-Gg: AZFdTZeyKjIQTJZ5zJ1s21eYHS/vFnrKmkv/xsJtwGdFoFrk6soFVuXSgxTviAZ0+BU
+	nPB8wpAjR2PT2h1+gXur0WwLptWzkPGQvHsn7eCGxsZvKwvR0SJuPXHMpI6jwKn9Uwf2n2HEBoX
+	VjgZPFeQUP6ANMlHyU4CyxKJyn4kH0Y2EguXMtS5KXuyWCIdCiQ0af1xzHq+6jLyEmgNlbq1KUu
+	6UATyyAH6Q/zcIlXgU0OVcnalyaO19o4c1p8TCVoxGugI+xPWKp0gIkoQCCAg/xmUi4GkKX19M+
+	DteI6v+XXX9ShlnDzrF+hVO5+XyNOT6szx7VKkmV4hdTpcVJZTpjKa/WVAalgzDWzpU088pm6G1
+	b4uGvtNFoYr8nfvpyU1LpSwk6AraxlrcrXkcXSAH0n6rafA7hFpNdbKt82DNHMqwvSItJDG4grX
+	PYYyqHh7/aIefaaJPBiLo3iPkWmRAO1wr8Pj4BOG2+V+1lcrI+PaBZGuztewA/4kR2fIcotLYFv
+	kFObIPSnlCyV0LVXIj76T/Fi9CA4YROcXzOc4p0tB2++FPGofWNQ2V+lx4rgsJLhJZITt8zRZsl
+	vtNS67DvL9gQKlg19XYiXcNCNfCiUPT8EI9V5qWwxwE80FsfDjE8YAVwJyG0Fg3kqSxKYYhr9mS
+	Dxs9cltPDqnTCb/i1DImRU1m9gc8=
+X-Received: by 2002:a05:7022:ea8c:b0:1b5:9d8b:fc85 with SMTP id a92af1059eb24-1b59d8bfcaamr6871717c88.30.1795970919035;
+        Sun, 29 Nov 2026 08:48:39 -0800 (PST)
+Received: from acemagic-m1.lan ([2401:7400:c804:b668:201b:f838:b7fe:aaf7])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm83246839c88.6.2026.11.29.08.48.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 08:48:38 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	Ho Jie Feng <hjf3108@gmail.com>
+Subject: [PATCH wireless] wifi: mac80211: copy the operation elements in cfg80211_beacon_dup()
+Date: Mon, 30 Nov 2026 00:48:32 +0800
+Message-ID: <20261129164832.65959-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,55 +95,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-fw_capabilities is an unsigned long bitmap filled with __set_bit().
-ath6kl_init_get_fwcaps() reads it as bytes, which reports the wrong
-capabilities on big-endian hosts. Use test_bit() to check each
-capability.
+For a copy made by cfg80211_beacon_dup(), such as during a channel
+switch, the *_oper pointers are not copied over, even though the tail
+is. Therefore, ieee80211_calc_ap_he_and_lower() finds no operation
+element and returns 20 MHz, which is inaccurate. It stays there until
+the next beacon is received, then it is parsed again and corrected.
 
-With 64BIT_RATES, MAP_LP_ENDPOINT and NO_IP_CHECKSUM set, a big-endian
-MIPS host printed "rssi-scan-thold,tx-err-notify" instead. With this
-patch it prints all three (tested on a QCA9563 with backports
-6.18.55).
+Driver's own rate control or minstrel_ht can run between updates, so
+it started over at 20 MHz and again at 80 MHz.
 
-Fixes: e72c27464cce ("ath6kl: print firmware capabilities")
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Point the four pointers of the copy at the same offsets in the copy's
+tail.
+
+Fixes: c9b62ab79133 ("wifi: mac80211: fix per-station PHY capability bandwidth")
+Fixes: 14b1a85518a1 ("wifi: mac80211: AP: handle DBE for clients")
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- drivers/net/wireless/ath/ath6kl/init.c | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ net/mac80211/cfg.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath6kl/init.c b/drivers/net/wireless/ath/ath6kl/init.c
-index 6481da4c1..b91d96cb2 100644
---- a/drivers/net/wireless/ath/ath6kl/init.c
-+++ b/drivers/net/wireless/ath/ath6kl/init.c
-@@ -1660,18 +1660,11 @@ static const char *ath6kl_init_get_fw_capa_name(unsigned int id)
+diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
+index 9d7c03b6a6..34e5f1764b 100644
+--- a/net/mac80211/cfg.c
++++ b/net/mac80211/cfg.c
+@@ -12,6 +12,7 @@
+ #include <linux/nl80211.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/slab.h>
++#include <linux/util_macros.h>
+ #include <net/net_namespace.h>
+ #include <linux/rcupdate.h>
+ #include <linux/fips.h>
+@@ -4601,6 +4602,17 @@ static void ieee80211_end_cac(struct wiphy *wiphy,
+ 	}
+ }
  
- static void ath6kl_init_get_fwcaps(struct ath6kl *ar, char *buf, size_t buf_len)
++static const void *
++ieee80211_beacon_dup_tail_elem(const struct cfg80211_beacon_data *beacon,
++			       const struct cfg80211_beacon_data *new_beacon,
++			       const void *elem)
++{
++	const u8 *pos = elem;
++
++	/* nl80211 guarantees it is a valid offset into the source tail */
++	return PTR_IF(pos, new_beacon->tail + (pos - beacon->tail));
++}
++
+ static struct cfg80211_beacon_data *
+ cfg80211_beacon_dup(struct cfg80211_beacon_data *beacon)
  {
--	u8 *data = (u8 *) ar->fw_capabilities;
- 	size_t trunc_len, len = 0;
--	int i, index, bit;
-+	int i;
- 	char *trunc = "...";
- 
- 	for (i = 0; i < ATH6KL_FW_CAPABILITY_MAX; i++) {
--		index = i / 8;
--		bit = i % 8;
--
--		if (index >= sizeof(ar->fw_capabilities) * 4)
--			break;
--
- 		if (buf_len - len < 4) {
- 			ath6kl_warn("firmware capability buffer too small!\n");
- 
-@@ -1682,7 +1675,7 @@ static void ath6kl_init_get_fwcaps(struct ath6kl *ar, char *buf, size_t buf_len)
- 			return;
- 		}
- 
--		if (data[index] & (1 << bit)) {
-+		if (test_bit(i, ar->fw_capabilities)) {
- 			len += scnprintf(buf + len, buf_len - len, "%s,",
- 					    ath6kl_init_get_fw_capa_name(i));
- 		}
+@@ -4654,6 +4666,19 @@ cfg80211_beacon_dup(struct cfg80211_beacon_data *beacon)
+ 		new_beacon->tail = pos;
+ 		memcpy(pos, beacon->tail, beacon->tail_len);
+ 		pos += beacon->tail_len;
++
++		new_beacon->ht_oper =
++			ieee80211_beacon_dup_tail_elem(beacon, new_beacon,
++						       beacon->ht_oper);
++		new_beacon->vht_oper =
++			ieee80211_beacon_dup_tail_elem(beacon, new_beacon,
++						       beacon->vht_oper);
++		new_beacon->he_oper =
++			ieee80211_beacon_dup_tail_elem(beacon, new_beacon,
++						       beacon->he_oper);
++		new_beacon->eht_oper =
++			ieee80211_beacon_dup_tail_elem(beacon, new_beacon,
++						       beacon->eht_oper);
+ 	}
+ 	if (beacon->beacon_ies_len) {
+ 		new_beacon->beacon_ies_len = beacon->beacon_ies_len;
 -- 
-2.54.0 (Apple Git-157)
+2.53.0
 
