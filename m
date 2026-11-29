@@ -1,82 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795966687;
-	b=ua5XR0NZS1fcarqI+4/CoS1MLWuxgWLuWXA3J9zDxmT1W4GymJeePDml7k7UchQUH9Cu
-	 gvQu7Pj2IHVw3OyIzdWQo9qJUKVYnyw9ND4meF2IdpRGzUpj2UcsYu44cvoyAuDIf3Q5+
-	 1h+5uBAZiP0r1tWgseKbEMzmYeZmAnzOtCYo1mAHvC+97D0s720O+za9aDD97hWgbhKTj
-	 DSFMk+LUo7SwdJ7LTNugZXXslZO83irHdvVdQiVFUDneza4oxKttNSsrDd4M841R2aSQH
-	 XfIPk0pszdlBGw1OVyAOE9qU4fA3W47PPEc1BdakhIS9VP3AXBNTFPQLa32g+Jx2YlA==
+	t=1795966710;
+	b=sKxx98RwAZEO65u5fUldpIvBiTxo3NN/8VSeNIL7It8G1s02GdTt3fdknMQgkhsPx85a
+	 K4+CHQrUDlBpzdzJCZ8WeLsho5Bvk9z0HUfzBRGajkON89KxMmsF9qXbTOwrlMcPWQNAv
+	 liAcLAZmbVuLlrMsxeMXjSY8lNH7oDpWAUOD8vIUmCf3v4IgfqmctvRvfTrvoT4ri95Ey
+	 4ZeikRI+iuAnffbSSPARVViV8bWCIuPDHwYxnByJp6JldDXY7r3RsNkXLnhkj9mB12vPv
+	 DBrE5KSc4MHL92ac4iwj8O2612GxU/ZEZcj2Ty2G3e2ZuMpzR9UaV8Oa327OMfiq5OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795966687;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=SudLqTZVzgPjo55QJfOt2tRojfAFH3guH/AcTJY1Baw=;
-	b=XfO8TvH0b/raIE306Yqjg2GruTgaT72BgpJFQlT8YwDJgQxSJwjJ0S9HCO/PdhGMyplN
-	 6WOnQF7fnGNRqxvT5OzYMjaDCjtOnwbI3qZxn2fl9xSmPfDPfzsV7fPRvZ3QO9qoAwDp5
-	 10ePkwde0c+gDPCaE+OcY8xpTdkVcFyAfnk+FHykFF3L36SsMCELcoA5wCMPs0smMgt/8
-	 olLQ/Na4eWaN76qtnWrjk35c3I/wkvlTbzyba5+wnQTIC+4iS2RwiM2oWtcmiaOgrmjOO
-	 3saKoB3tQe+PTT0ZNLFu38SnhV0rUOpdgbkKaLo9EpODD3vZQ7mvB6Qcu/hsg4Funqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795966710;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=TjnVagC0ob2+AyHObwUjsYBsAE9deDQehUZumaZ8qiY=;
+	b=H2LrijkBIeoxG25JlstTKzebkfQ87K3wK93bf5Mlkhcyp6V6WJYTkk9XEBzEq+/1ntHn
+	 q6nFRoRANVL2iv4uBRPC/yz13XyaIT/I6bxhdW6TZEsgpXQkoPYmFLZYGU8dLtsMM3Xq9
+	 kiacnKO0IWjtF9TspDPeE6zFDi0x2/Wp6EfzMqIfhbqE+/6KXbvF4ro+CFOXFheSw4sNW
+	 B8P50kMoChbG5s2Mk9uF4rh6sXexQu5FopR0DrOZee9JNhPbxjAs/j1tmLQk/LlDu1w7u
+	 ubQAtuQJ8y2+Fe2y3hDsOUGdCDm7h9QdqK/dA2zfWTl3RGSb0Sg5jRGmz4OLPwsNSqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=PXrx7FcY;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ru6LFcks;
+	arc=none smtp.remote-ip=209.85.222.227
+Received: from mail-qk1-f227.google.com (mail-qk1-f227.google.com [209.85.222.227])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B82BC606A323
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 15:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B82BC606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75103606A682
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 15:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75103606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=PXrx7FcY
-X-UUID: d8071f8aec0a11f1b9cf3d4034dccee2-20261129
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=SudLqTZVzgPjo55QJfOt2tRojfAFH3guH/AcTJY1Baw=;
-	b=PXrx7FcY+mP5eh2QUHsCL2+iVM0WWIBNOnc/IpRN+rEl/CtS10xPEBbY5sljnBNAoRpysWrrFpjPCu8axYpyj9YRa41qNuygj8v+JZppp1cwJFn2Ln6koTg5luAXN0CjWfg3i8vyfrxKj9f7JifjVcvX/MgGaVeMW6VPFVJlmYE=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:b3d71dbf-6465-4eed-aa4a-8068320cf05b,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:b0318ac,CLOUDID:5df07f31-f289-4656-bb36-27baf4489f11,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,CO
-	L:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d8071f8aec0a11f1b9cf3d4034dccee2-20261129
-Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
-	(envelope-from <emery.hsin@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1763189461; Sun, 29 Nov 2026 23:37:54 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 29 Nov 2026 23:37:53 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 29 Nov 2026 23:37:53 +0800
-From: Emery Hsin <emery.hsin@mediatek.com>
-To: <nbd@nbd.name>, <lorenzo@kernel.org>
-CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
-	<Quan.Zhou@mediatek.com>, <linux-wireless@vger.kernel.org>,
-	<linux-mediatek@lists.infradead.org>, <matthias.bgg@gmail.com>,
-	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
-	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
- Hsin <emery.hsin@mediatek.com>
-Subject: [mt76-next,2/2] wifi: mt76: mt7921: use the BSS channel definition for ROC requests
-Date: Sun, 29 Nov 2026 23:37:35 +0800
-Message-ID: <20261129153735.2141924-3-emery.hsin@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261129153735.2141924-1-emery.hsin@mediatek.com>
-References: <20261129153735.2141924-1-emery.hsin@mediatek.com>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Ru6LFcks
+Received: by mail-qk1-f227.google.com with SMTP id af79cd13be357-93f20c3aaa5so805750085a.2
+        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 07:38:28 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795966707; x=1796571507;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TjnVagC0ob2+AyHObwUjsYBsAE9deDQehUZumaZ8qiY=;
+        b=VxX2yH9YBdgAzfWQtF1/Id78TD6nlzKXfJKlqcCqLeAjvdHuDlevvVoXqBsg7IWrbB
+         OF/xY9hJ3attjY7SnhqDosxvRHG7bki3eVGdOCl5N/hfktOVb4ClDxZRUgoddCeBnnSt
+         H+3mQn7l6KstAV0jnIhbh1eeZrwHnmFqb5DeFRzmETn0iMRMk0vEn1oXUfRmYt7GNuro
+         4+97kWSd+k0TbFr3WZ4n+IEEOA7NPrxDQJ8uL/mE/A+4e1ZkjQeiU8cNTBBFSl/HD6oe
+         yhDFHrlu6NqvOVQ94PjQ9YPIR2mbhhDp1dyrRKGrWtJldzB66fnIGfy+xnGdvnxEcBMw
+         HDPg==
+X-Forwarded-Encrypted: i=1; AL+hErGyRwtq5UQgzsyvJSCWPWfoOj1jRmbICsa17vzRZWBwfkUmMPJuVtHqJ/debbeOOxBm3BKLLlTAgBSBK1gUpQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5PsIknFR3AVtNgk7iFCfGij15B8NXLTI+WAMYpe769D0WKCle
+	egnJIqhrXnFa1ZcUmegBhNmAMpxlKVO7sGQBKs/H5rd+VQZmqIorNcbib2nn48IIoYZYnUDczFU
+	LSLecnyIlFZUrWvqSaKlxqguRPkPiVV2gYU59GKmEesf1awbgcrG7rnZXlnxHN7DCl7+JlRwvkO
+	xvyEkZM7t+nfZZV8r+SxmgCdxDGvVjwUYFciImeC7FtgAC2OdFlby/DlOMFncdQzIR0hzzBGn6D
+	1O3CHs8GJd/7bYzm9vSP0YaHuST
+X-Gm-Gg: AZFdTZcUg724xd9k5BALc4C7BobozxXdBDyM1Jr4wt6hZu1b184qxJJt6g6SYHcVJG4
+	ScNvjJSscGpppjwn9SWwlfDysTZp4eOw2cpn+Evo8NsMVeLkMktolShl4zjQtnmESQG59W+uh/6
+	/ADo6IQWVyAcfC7JmaidpE7bkOl6LfUN+3fCBEUMuYP+fPlXtz2HyjNyjGvqLqONxRLMfYjtOqd
+	hHbTbzgDuDdjg96xUbpaSE0NAl1UYfTy8zN71hTfRFw+ADwHPPPTxRxfSey0DCR/hzesQoN/wiY
+	AsWU2V114yjRDj8gcHS/ub1N3iBJD6/qZx+CliLO2E11b1RYjU/27vdZPZgO26pxyn5vyAcvmtc
+	OHDHv+RpV4BELJyaQTMKB0sPnf8fPDoiKlbd6Gt3YwKL3dPIgUCgQiTXbVHLa+Dxb/lNJhW51wT
+	+G9UG4uP12lygiT15gVKQ4NDbZ/ZFMJM1RDUfXjs8=
+X-Received: by 2002:a05:620a:450e:b0:947:b201:fadb with SMTP id af79cd13be357-949ba9b7434mr5974512285a.29.1795966707373;
+        Sun, 29 Nov 2026 07:38:27 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-94a350b6b4esm28255785a.13.2026.11.29.07.38.27
+        for <linux-wireless@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 29 Nov 2026 07:38:27 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9210ec7cb34so98666686d6.0
+        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 07:38:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1795966707; x=1796571507; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TjnVagC0ob2+AyHObwUjsYBsAE9deDQehUZumaZ8qiY=;
+        b=Ru6LFckshLT98TmlNcl5NaBPyrZsiQd6ASC8/GXmrGzNIfastsHKyHoCoCndpGwRJo
+         QJ1dsxyAgUBKH0YkKwNPywOdyAuRlIX6rtPZxXUkhHUNUHr9n/mPMgzTbq5drzgN/iG2
+         GJMhAFhxMkH8ceNfwtMSqKQXY8FA32cwwzdek=
+X-Forwarded-Encrypted: i=1; AL+hErGdApiv9vkU1I/9zegNogd8YfXYw7HhQ+G6XIyMj8IE2htZnAhD+FSedZVc95WWCkox6dPbs+VPwQQWSYa61g==@vger.kernel.org
+X-Received: by 2002:a05:6214:3d85:b0:921:3dda:a7a7 with SMTP id 6a1803df08f44-9213ddaa812mr539833466d6.5.1795966706708;
+        Sun, 29 Nov 2026 07:38:26 -0800 (PST)
+X-Received: by 2002:a05:6214:3d85:b0:921:3dda:a7a7 with SMTP id 6a1803df08f44-9213ddaa812mr539833146d6.5.1795966706352;
+        Sun, 29 Nov 2026 07:38:26 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bfe82dsm268054636d6.0.2026.11.29.07.38.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 07:38:25 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Andre Eikmeyer <dev@deq.rocks>
+Cc: arend.vanspriel@broadcom.com,
+	linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Sasha Finkelstein <k@chaosmail.tech>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Yossef Osman <Yossef.Osman@proton.me>
+Subject: Re: [PATCH wireless-next v3 5/6] wifi: brcmfmac: add vendor commands for AWDL
+Date: Sun, 29 Nov 2026 16:38:19 +0100
+Message-ID: <20261129153819.1017394-2-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261127124104.233236-6-dev@deq.rocks>
+References: <20261127124104.233236-6-dev@deq.rocks>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,97 +121,78 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-The ROC request always carried a 20 MHz bandwidth and a secondary channel
-offset that was always 0. Use the chandef of the BSS channel context when
-joining on the BSS channel, and a 20 MHz no-HT chandef otherwise, as
-mt7925 does. Fill the bandwidth from the firmware channel width enum.
+On Fri, 27 Nov 2026 13:41:03 +0100, Andre Eikmeyer <dev@deq.rocks> wrote:
+> AWDL election, peer discovery and services run in user space, the
+> firmware carries the AWDL frames and data. Add vendor commands of the
+> Broadcom OUI on the primary interface, described in vendor.h:
 
-Signed-off-by: Emery Hsin <emery.hsin@mediatek.com>
----
- .../net/wireless/mediatek/mt76/mt7921/mcu.c   | 51 +++++++++++++++----
- 1 file changed, 42 insertions(+), 9 deletions(-)
+[...]
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-index 77d3c07486cb..6171fa567d6b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-@@ -848,12 +848,29 @@ int mt7921_mcu_set_tx(struct mt792x_dev *dev, struct ieee80211_vif *vif)
- 				 &req_mu, sizeof(req_mu), false);
- }
- 
-+static void
-+mt7921_mcu_roc_chandef(struct mt792x_vif *vif, struct ieee80211_channel *chan,
-+		       enum mt7921_roc_req type, struct cfg80211_chan_def *chandef)
-+{
-+	struct mt76_vif_link *mlink = &vif->bss_conf.mt76;
-+
-+	if (type == MT7921_ROC_REQ_JOIN && mlink->ctx &&
-+	    mlink->ctx->def.chan == chan) {
-+		*chandef = mlink->ctx->def;
-+		return;
-+	}
-+
-+	cfg80211_chandef_create(chandef, chan, NL80211_CHAN_NO_HT);
-+}
-+
- int mt7921_mcu_set_roc(struct mt792x_phy *phy, struct mt792x_vif *vif,
- 		       struct ieee80211_channel *chan, int duration,
- 		       enum mt7921_roc_req type, u8 token_id)
- {
--	int center_ch = ieee80211_frequency_to_channel(chan->center_freq);
- 	struct mt792x_dev *dev = phy->dev;
-+	struct cfg80211_chan_def chandef;
-+	int center_ch, pri40_freq;
-+	u8 bw;
- 	struct {
- 		struct {
- 			u8 rsv[4];
-@@ -886,18 +903,34 @@ int mt7921_mcu_set_roc(struct mt792x_phy *phy, struct mt792x_vif *vif,
- 			.maxinterval = cpu_to_le32(duration),
- 			.bss_idx = vif->bss_conf.mt76.idx,
- 			.control_channel = chan->hw_value,
--			.bw = CMD_CBW_20MHZ,
--			.bw_from_ap = CMD_CBW_20MHZ,
--			.center_chan = center_ch,
--			.center_chan_from_ap = center_ch,
- 			.dbdcband = 0xff, /* auto */
- 		},
- 	};
- 
--	if (chan->hw_value < center_ch)
--		req.roc.sco = 1; /* SCA */
--	else if (chan->hw_value > center_ch)
--		req.roc.sco = 3; /* SCB */
-+	mt7921_mcu_roc_chandef(vif, chan, type, &chandef);
-+	center_ch = ieee80211_frequency_to_channel(chandef.center_freq1);
-+	bw = mt792x_chandef_to_cw(&chandef);
-+
-+	req.roc.bw = bw;
-+	req.roc.bw_from_ap = bw;
-+	req.roc.center_chan = center_ch;
-+	req.roc.center_chan_from_ap = center_ch;
-+
-+	if (chandef.center_freq2) {
-+		u8 center_ch2 = ieee80211_frequency_to_channel(chandef.center_freq2);
-+
-+		req.roc.center_chan2 = center_ch2;
-+		req.roc.center_chan2_from_ap = center_ch2;
-+	}
-+
-+	if (nl80211_chan_width_to_mhz(chandef.width) >= 40) {
-+		pri40_freq = cfg80211_chandef_primary(&chandef,
-+						      NL80211_CHAN_WIDTH_40, NULL);
-+		if (pri40_freq > 0)
-+			req.roc.sco = chan->center_freq < pri40_freq ?
-+				      IEEE80211_HT_PARAM_CHA_SEC_ABOVE :
-+				      IEEE80211_HT_PARAM_CHA_SEC_BELOW;
-+	}
- 
- 	switch (chan->band) {
- 	case NL80211_BAND_6GHZ:
--- 
-2.45.2
+> Tested-by: Yossef Osman <Yossef.Osman@proton.me>
+> Tested-by: Aditya Garg <aditya.garg@linux.dev>
+> Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
+> ---
+>  .../broadcom/brcm80211/brcmfmac/awdl.c        | 726 +++++++++++++++++-
+>  .../broadcom/brcm80211/brcmfmac/awdl.h        |  64 +-
+>  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |   5 +-
+>  .../broadcom/brcm80211/brcmfmac/feature.c     |   6 +
+>  .../broadcom/brcm80211/brcmfmac/feature.h     |   5 +-
+>  .../broadcom/brcm80211/brcmfmac/vendor.c      |  82 ++
+>  .../broadcom/brcm80211/brcmfmac/vendor.h      |  97 +++
+>  7 files changed, 959 insertions(+), 26 deletions(-)
 
+[...]
+
+> +static void brcmf_awdl_remove_work(struct work_struct *work)
+> +{
+> +	struct brcmf_awdl *awdl = container_of(work, struct brcmf_awdl,
+> +					       remove_work);
+> +	struct brcmf_pub *drvr = container_of(awdl, struct brcmf_pub, awdl);
+> +	bool gone;
+> +
+> +	rtnl_lock();
+> +	wiphy_lock(drvr->wiphy);
+> +	/* After a STOP, a suspend or the detach there is nothing left */
+> +	spin_lock(&awdl->lock);
+> +	gone = awdl->ifp && awdl->fw_removed;
+> +	spin_unlock(&awdl->lock);
+> +	if (gone && !brcmf_awdl_del(drvr))
+> +		brcmf_awdl_send_result(drvr, BRCMF_VNDR_EVTS_AWDL_STOPPED,
+> +				       -ENOLINK, NULL);
+> +	wiphy_unlock(drvr->wiphy);
+> +	rtnl_unlock();
+> +}
+
+[...]
+
+> +	if (awdl->op != BRCMF_AWDL_OP_NONE)
+> +		return -EBUSY;
+> +	if (!awdl->ifp)
+> +		return -ENOENT;
+> +
+> +	spin_lock(&awdl->lock);
+> +	awdl->op = BRCMF_AWDL_OP_STOP;
+> +	spin_unlock(&awdl->lock);
+> +	schedule_work(&awdl->ctrl_work);
+> +	return 0;
+> +}
+
+After an unsolicited removal sets fw_removed and queues remove_work,
+AWDL_STOP can still see ifp and queue ctrl_work. If remove_work gets the
+locks first, it sends AWDL_STOPPED(-ENOLINK), then ctrl_work consumes the
+accepted STOP and sends a second AWDL_STOPPED(-ENOENT).
+
+The driver state remains safe here, and the two events can be viewed as the
+unsolicited removal followed by the result of the accepted STOP. I leave it
+to you as I do not know whether user space can handle duplicate STOPPED
+events, or whether the pending STOP should be coalesced with the
+unsolicited-removal work (have remove_work consume pending STOP).
+
+You may add my acknowledgement in v4.
+
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+
+Regards,
+Arend
