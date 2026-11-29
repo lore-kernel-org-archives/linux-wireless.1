@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795953762;
-	b=oyPBDbsYOkDyB7Eb1ut8xlCIgMzk2TP4jHp/u/w+6J7r1CxUfoMT0rk0USjgtZGxCD9B
-	 CSSYE4zCNUmuADJQUXBLnknoYk3tq75ykvj9i254Wgtx29E0YoY7UNY0n5rEz6ZZ09Qu8
-	 yMGgfM3cX5V7h/7eAXdvVsrDngZ8EgBeXDZ9Oukha+xe8NnNe8WfUoNT8wKwrG6rPORFt
-	 rcQmKje4lF7Me1rSvfOP4NZTQQL6u/UHFKDRIJvcdAtpYUkbcJVnp/Qm38YOpLw+yghGH
-	 5i4xn7Hz6UkzgGQ3GdulEymZx/jSIRHkQuC5jAHRb+kEz3opXRlceYpOCFLFLfOMfzA==
+	t=1795954071;
+	b=fDT7p9B0YGdJRvwTUFTP9abOxQabv5Fw6/h4OO4owwFZtHpacLVVYejvThvclqjtFNPE
+	 xJNb3Lr3Dx+KfCphd8hYcp74JpHwD9o8ypmMPK1JFAL7UeEQ+EWrzS2/Y30Ys9dmVUV5L
+	 880EanHmjh8AaOVDEoTpsvX4kXTjvKpzITswSRXgcZvpqMUQCRTotRl7U6x9NKAiAR2Gv
+	 eaiTGWaw8AtcCirtZV6MWUKAfA/L2uMQmCgEuo90hJPEuTDj0caUX27NJjbzMhAcJ/wW2
+	 TlOzhKA8hBFs9omyjlAJcGFHvfmvAFH5NqpAY/3RR+ld2n8kIV2EgEcAHXfHbvqrPaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795953762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954071;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ElKoyLnUERz9cjuRgt1qGMst0x6q/XMpx8fo8G4C2bA=;
-	b=NdtGaq7DWnuYjF7JvRrKR8nuITEKlMb73QRYHwTZI8V4QxLwxARLYrIQ2+zrt/T7G9yE
-	 CjVDjoDJCwpBIYW3qcNxe8NOpwvBhcGhMXP9rxmuWmrfvIlbf+y5GiSBdhALQUDXxRMJq
-	 5TqwD4varIcik2yG9qfcsnVgXtMnfdID1ws1t1h+/2dKHU9VyWchMibVauRPDfphgp0B3
-	 69f1zNAeDZOzpMoQLivzpm5yivU1HENAp+efTmYPa/JCU8i9HsLGmleo5PVWwx2v/Viwy
-	 p8EPqefHNUEHt8p1ikzQYjEiEaLy8TsYeTjfZtW90ReTQlNMwlF9O0aKo0vYvgn1bDg==
+	bh=D7QC5ygXDU6GvBgSjRPX9YGGSV8t5a7AdZzbqJFu/1I=;
+	b=mUW3V/QdtnIn5swknxIW6vD6DN9wecG4yHoxkJRSO2N4j6F/ghIG5+HnLkLFXlLhAtmr
+	 AwGEavFihdKn6XSkdHleyljWFVMlkPZ9cYsFIpuUJA2riI+yWqZEhygokT9EqY6si6xpU
+	 VdkC5MxtWnEenDOyx6+29BgBDMv+H3fC+/B0XuvDiuPAFtl+ThRJ/Fg1MZYccIr+IhrCb
+	 1DF9r46Et9Nn0QV3CytXlkinVbXW9NFJNrfxE2oUgm0XU74r7Yrev+eqyFK0aBAkoHZqE
+	 7uxHL1MeaLkxHSUBl/FCW0IC3yoCjJwDE4nGU3sxGmMRrsZjogeOYCUGEwuHOk8mC5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=getfabric.com;
-	spf=pass smtp.mailfrom=getfabric.com;
-	dkim=pass header.d=getfabric.com header.i=@getfabric.com header.a=rsa-sha256 header.s=google header.b="FAA/utck";
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMd+DfC6;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F79B606A336
-	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 12:02:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F79B606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=getfabric.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=getfabric.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B81F606A329
+	for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 12:07:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B81F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=getfabric.com header.i=@getfabric.com header.a=rsa-sha256 header.s=google header.b=FAA/utck
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso39105245e9.1
-        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 04:02:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AMd+DfC6
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so92158175e9.3
+        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 04:07:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=getfabric.com; s=google; t=1795953759; x=1796558559; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ElKoyLnUERz9cjuRgt1qGMst0x6q/XMpx8fo8G4C2bA=;
-        b=FAA/utck9nKyB0IpRl4tW3K/UTV6/RJ/BjkA4JlG7qRulCtP1DgiLnD6fAVWzyOwfP
-         D+MfkrpDPzV7KMghopIGcfOa0XmsnKLD5kQFRGRMDTaskBMjkMi4is+tY6DO6tEBIxqd
-         tQ/irSJ6vufR4Z+xG1eW3RH+b5f7j7Z6R+IwiDSgItEs0x8RJjiTc+XL7aLmtqEKTg0/
-         U61MkW9TeoDFpF+r+VwuJJqKeDIhz/ISVV+OPH7q+cI4rAzCtLR4e12cSoUO8/Dto2tq
-         Wi4Kpje4EgaSyh1XdfNCL8w8IZV3ctRMdUYgY59l2LwQisU2cZezfUE+EE6fc02/rSLh
-         JMeg==
+        d=gmail.com; s=20260707; t=1795954066; x=1796558866; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D7QC5ygXDU6GvBgSjRPX9YGGSV8t5a7AdZzbqJFu/1I=;
+        b=AMd+DfC6J474+P068IksmmqQannw3dNQJQp3e2/q5SlY/dx8auWcjcJcv1Jv1z5Fzb
+         LbhmeH/CJwo3H1DNfv8wnajpP5qTRmn3EbYnO0zKTDGpVj0iyu6Nh+JKBctYgMClW4Sj
+         9Tm3dMoPh4dUQOu8w2eLUL1IMPVcjaGj+gzNEClUi7VpCVNheVlGz4WsKs+c0b1jOmC7
+         t+OVYXhWJpBNCeBH6zLmRhzEXYgKeJIchiR3KAdslsKztXESI/3Z/f/bgtDP1bcdZen9
+         hlN7rLi8Kzpsmqew0RNsPRzRdqM1VjRJvlMLFrFHmnLPMwoVQD/V7iZezJI4Pbh3lsSf
+         dqvQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795953759; x=1796558559;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ElKoyLnUERz9cjuRgt1qGMst0x6q/XMpx8fo8G4C2bA=;
-        b=PyF+kyC6XBGvym0KriTEK5i9eZZ4zdhq4ibtlBW6m/xJVTCN4SbLYRjY8Ee0BWigb9
-         G+STI/+Y1LlKeWpI3UAm2kFaGhVsU5YiGjB0T+PCTfkATbXjD/w2F79t0ommbwVApir+
-         no1a91bcDBlQDeT+HId73AeECdfX1cx+aWjuqHEOIbjoVbMZjD7/UQpdNl3jLjD4p3m+
-         B2ekc5Q9OEuiY6SWhP+9rCqlcpsQyNBdgaBWfJr8WMZ+Qxc4y0W5YLXoCc8Jkh3J2PiQ
-         bqnq3N7v96vpLUpKmjbGGMm6SisY9Nc95HmShUkcmiPFRN3oUYNMwSJtdjGtBWatBanx
-         6aiw==
-X-Gm-Message-State: APuU4Z9uFS+tOqqZ5hrYtvR7lLx8NbjcnOua38gAKkAWShywyJqlkdz1
-	4dcjOd6IdDnkIv+f/860itYqB5I39sLPP/N385xwsFUjnMjPzggdUL+I+VNUQLO+H4tF5nWHrAb
-	7NnvCK+8=
-X-Gm-Gg: AZFdTZdTd3qC1JyvxsRo3joQPKr7a6ADdf65b4tPGxuvk4+qIDW9qek3VOwY5tM3Mys
-	IorTt9fU85G5LPOonzjdZD7xMzd1jEkpFP8Q/Lj1WGNJKL0IVQR2rGzkr8EI8eGs5s6WUnOGDns
-	0c77sc2iszyqLlLf7cI00f2DSDKK+XwdZC8AQzoBZO4+GVt/VH/xADLnbx6voNXl5M6rn2IeRIN
-	e1n0e3Ub4g/7UudF66wJSRkx2vmdsoRWgvvVmzhXE4TYa4tR+trZLaJ9rgxKHRRrhRXDZKdBy2v
-	q2B4QpVMKCFopXn+PKSNQMwwXV4KBSpegw/Rp8qPkU1oczJXsuBvDLR696x4n4NhwRhps4qU/nA
-	c9li9D9yuR3obVbOVMCjOQkvueypSkNoFuy8nagrRA9TpSxkiJJFE8lUAfCz8BmZ8keYGKwboiw
-	e1WNvsw/lJOOy/byQWLVKpEgEbn/QxMR7HqmqsHQX3Cp8xyp37/FeGPHHdco0tR60JIb47Ly+wn
-	+Mh7Pn1ogIMgn9bGkZt/azqq/XUtse9TMZ/b/ziP00G+qCHa/Io4CtdhFCXBy00aJIKoyhZ8fLv
-	z2uEcFLTp5foqBoqx4JuDSLTk+Bwr6/ogXSjn9qUt/6d4wmq295gQG9BUOc21Lv8efpUuak4oA1
-	w44YWwjuUMWMEBt9IqU4XTFsNPlKEYpFmlhxK1CsGiOH/CJ+vQXleDA==
-X-Received: by 2002:a05:600c:3491:b0:4a2:c2b:a91b with SMTP id 5b1f17b1804b1-4bb8880014dmr630763975e9.10.1795953759209;
-        Sun, 29 Nov 2026 04:02:39 -0800 (PST)
-Received: from LeavOa-P3591.cs-robotics.com (bzq-79-177-131-204.red.bezeqint.net. [79.177.131.204])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b3a7sm947769255e9.3.2026.11.29.04.02.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:02:38 -0800 (PST)
-From: Leav Oz-Ari <leav.oz-ari@getfabric.com>
-To: linux-wireless@vger.kernel.org
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Leav Oz-Ari <leav.oz-ari@getfabric.com>
-Subject: [PATCH wireless-next 2/2] wifi: wlcore: don't report the FW RSSI average right after association
-Date: Sun, 29 Nov 2026 14:02:31 +0200
-Message-ID: <20261129120231.255314-3-leav.oz-ari@getfabric.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129120231.255314-1-leav.oz-ari@getfabric.com>
-References: <20261129120231.255314-1-leav.oz-ari@getfabric.com>
+        d=1e100.net; s=20260707; t=1795954066; x=1796558866;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D7QC5ygXDU6GvBgSjRPX9YGGSV8t5a7AdZzbqJFu/1I=;
+        b=uqxK4GwWSzLxrERR2Ns2Vt53GKrt8z5ONqu5FqrvX/m5nvGC2+oXf47UIswRtNNlBG
+         PckIUM3aLQqpEH/bhZFNedd8juxc5a0jipcaibshwcV4PcW3KnsxGGGp7wEeWw5lBQ3Q
+         /X8/bY1/8OUF79GNAnzB6/uUB6MUiT7ROLKOOjTJGm2ymndl5yCVfpykLeovwv21Oq+C
+         TeLqory8P8fzeFCMLXvB+D1MId09gY3HbB1XGxUVKUC/GQEj+bPvRqUN5HgA7M7KI3j2
+         Dyi4PDDUq2WU0i+ycvVSP94EMdMAq/t1JRrIzHo2KnDfzu14R0K34Ytw+fUzFLM2iDLL
+         cwFw==
+X-Forwarded-Encrypted: i=1; AL+hErESB++Bs4eUE8hPHV9oHSKQTA2LnkJYuTgMs8B309f7oxjVPRFBDHNRKFQ59qcOXwIWCsm/2tiQDMyAdbwZsw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ENddkgHxxkPgJZOVR9b4W++99tqVMBzkDl+qYA0TPsRLbP88R
+	CWtkF1g7el6loSL9Pl9WVtm7xp0aSgGBpu58PDp6IJ3MXW22gETujVdcUMazkQ==
+X-Gm-Gg: AZFdTZe6kFFCprXb1FFQfY1hPVBQYU2v4OqztdwdeF9OpncsNn5xupkkRr6m/BrnI28
+	uU41waufnmdznfZGwyU/2vsLmlX9dvwU6ym9S0j2FgBJbnC6ovPhhdIKPf2gC3ByrmB4xroK6qZ
+	TcG83TiWWJkK/wPM14Yv+nCm6QxKfQrb2TmDyserspik3i6yh2b0SJvDR15oBw63/i2mhX5HIrT
+	FPpSScN9De9+iNvW2XKqoI3dQ+aaprh7Q2T1V2KxMn0yrqZxBS7Jshlpnwm/YgTJOLmxsTWZUId
+	eKsrstSLDTQS4K0CqUx6FZc4wsG1U5ap5RvlJOeHYfuVLKPFwJwHtpn/pw22axjJflZbSg0H13T
+	6lCh1JMfCc+apYyBOPfxC1qV9+xWpe1ahOfRXxOYPi4KDkOThJYvpXrZMAKuuI9iHq5KzI0S8Pq
+	T6RDRR78AVMYWPBZ2jO9/1ZmK21Ubvw8fRaL/aUA4C2I5KFkk+Dvd0ZCuoP8+yW2JvuI/MTzD38
+	xb08yS+hC2HWcpqaC66PJxyh0VwpCH2SCRgsyHJvRa7Y3NhZKxCqwl8J3SCC4Kxu/t8lykuKQgR
+	nOPY9nukRzCPj3Pni1WLFoU7eJb+NXweRv84bMajg/0gtSY4ScivKJ8OqmsVvwYcihymDg1smnm
+	y9+5VK8SnbHSbg0+/U06bv5qDmehuZOt4w4JCCxk73bQoQtWqA2+GHmtbkBCJZ1HdjYbhgcGvut
+	uP8yl5vaCkrYEw+0rKL6McwPqET7MASgkSCo4KcPGv06ORHEIhRQPo
+X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id 5b1f17b1804b1-4bb88938d38mr622973415e9.30.1795954066262;
+        Sun, 29 Nov 2026 04:07:46 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1080-8fd8-c252-0ba8.ipv6.o2.cz. [2a00:1028:8388:a84e:1080:8fd8:c252:ba8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm501661185e9.3.2026.11.29.04.07.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 04:07:45 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
+	linux-wireless@vger.kernel.org
+Subject: [PATCH rtw-next 0/2] wifi: rtw89: allow AP mode on 6 GHz
+Date: Sun, 29 Nov 2026 13:07:42 +0100
+Message-ID: <20261129120744.88178-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,113 +98,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For several seconds after association, the station signal reported by
-wlcore is wrong, often far above 0 dBm. signal_poll every ~120 ms on a
-WL1807MOD, 100 TU beacon interval, real signal -36 dBm (the first
-reading is left over from the previous connection):
+rtw89 currently refuses to start an AP on 6 GHz. This series adds
+support for it. I tested it with a Cudy BE6500 (RTL8922AU) as the
+6 GHz AP on a Turris Omnia running OpenWrt.
 
-    after assoc   signal      after assoc   signal
-       0.03 s     -37 dBm        1.26 s     -20 dBm
-       0.15 s     -89 dBm        1.38 s     -24 dBm
-       0.27 s     125 dBm        1.50 s     -26 dBm
-       0.40 s      92 dBm        1.63 s     -28 dBm
-       0.52 s      44 dBm        1.75 s     -32 dBm
-       0.64 s      27 dBm        1.87 s     -33 dBm
-       0.77 s      13 dBm        2.00 s     -34 dBm
-       0.89 s       2 dBm        2.12 s     -35 dBm
-       1.01 s      -5 dBm        2.24 s     -35 dBm
-       1.13 s     -16 dBm        2.37 s     -36 dBm
+Patch 1 advertises the HE 6 GHz antenna pattern consistency bits that
+hostapd requires by default. Patch 2 reads the AP's 6 GHz power type
+from the beacon's HE Operation element, since mac80211 does not set a
+power type for AP interfaces. It accepts LPI and VLP at AP start, and
+other power types make the start fail. If a later beacon advertises an
+unsupported power type, the driver falls back to the default power
+type.
 
-This happens on every reconnect; the first reading can also be 0 dBm
-or about -100 dBm. wpa_supplicant's bgscan picks its scan interval from
-a single signal_poll right after connecting, and the FW CQM only
-reports crossings, so a bad first reading sticks for the whole
-connection. With the stock driver the first poll was wrong in 13 of 35
-reconnects.
+There are two points I'd particularly like feedback on:
 
-The signal comes from the FW beacon RSSI average
-(ACX_ROAMING_STATISTICS_TBL), which restarts from about +125 dBm after
-association and moves 20% per beacon (avg_weight_rssi_beacon = 20).
-It was within 3 dB after 15-21 beacons, and within 1 dB after 18-26
-at 300 TU, so the time scales with the beacon interval: about 2 s at
-100 TU, 6 s at 300 TU.
+- If policy blocks VLP and a running AP changes its beacon to VLP,
+  patch 2 falls back to the default power type, which also selects
+  the VLP table. Should this case be handled differently?
+- Patch 1 omits both antenna pattern consistency bits when Tx path
+  diversity is enabled. Does Tx path diversity actually affect the Rx
+  antenna pattern? If not, could the Rx consistency bit still be set?
 
-Leave the signal unset for 30 beacon intervals after association, so
-mac80211 reports the last RX signal instead. The FW filters beacons,
-so the driver can't count them and uses beacon intervals instead. 30
-covers a weak -90 dBm link (about 26 beacons to within 1 dB) plus a
-few missed beacons.
+Two related issues are outside this series:
 
-With both patches, no reading was more than 5 dB off in 20 of 20
-reconnects at 100 and 300 TU; a fixed 3 s window still let wrong
-readings through in 10 of 10 reconnects at 300 TU.
+- From reading the code, stopping the AP while a 6 GHz station is
+  also active leaves the station on the default power type until the
+  next recalculation. Two stations behave the same today. I plan to
+  address it separately.
+- I found no check that stops a P2P GO from moving to 6 GHz with a
+  channel switch.
 
-Tested on WL1807MOD (wl18xx, PG 2.2), FW 8.9.1.0.2, on 5.15 with the
-patches backported; build-tested on wireless-next. wl12xx shares this
-code but was not tested.
+Testing: RTL8922AU with firmware 0.35.80.3, using OpenWrt main's
+rtw89 driver (backports from 7.2, plus commit a8cddb62c573 ("wifi:
+rtw89: check return values in rtw89_ops_start_ap()") and my two fixes:
+"regd: avoid freeing devm-allocated 6 GHz band" and "fix 6 GHz peer
+rate lookup"). Both patches also build on plain rtw-next, without my
+two fixes (arm64, W=1). A phone was used as the client. A second
+adapter in monitor mode saw the beacons 9 dB weaker with VLP than with
+LPI, as the ETSI limits in the firmware tables predict.
 
-An AI assistant (Claude) helped analyse the code and draft this patch.
+The failed-start unwind and blocked-VLP fallback paths were tested
+with a temporary patch that forced the corresponding failures. The
+reset when an AP leaves 6 GHz was compile-tested only: hostapd refused
+the 6-to-5 GHz channel switch, so I could not test that path at runtime.
 
-Fixes: 0a9ffac09f77 ("wlcore: report rssi from roaming statistics")
-Signed-off-by: Leav Oz-Ari <leav.oz-ari@getfabric.com>
----
- drivers/net/wireless/ti/wlcore/main.c     | 14 ++++++++++++++
- drivers/net/wireless/ti/wlcore/wlcore_i.h |  3 +++
- 2 files changed, 17 insertions(+)
+Josef Schlehofer (2):
+  wifi: rtw89: advertise HE 6 GHz antenna pattern consistency
+  wifi: rtw89: allow AP mode on 6 GHz
 
-diff --git a/drivers/net/wireless/ti/wlcore/main.c b/drivers/net/wireless/ti/wlcore/main.c
-index 26aabf4ea..87396ba31 100644
---- a/drivers/net/wireless/ti/wlcore/main.c
-+++ b/drivers/net/wireless/ti/wlcore/main.c
-@@ -31,6 +31,8 @@
- 
- #define WL1271_BOOT_RETRIES 3
- #define WL1271_WAKEUP_TIMEOUT 500
-+/* FW beacon RSSI average: ~26 beacons to settle from its post-join garbage */
-+#define WLCORE_RSSI_SETTLE_BEACONS 30
- 
- static const u32 cipher_suites[] = {
- 	WLAN_CIPHER_SUITE_WEP40,
-@@ -69,6 +71,9 @@ static int wl12xx_set_authorized(struct wl1271 *wl, struct wl12xx_vif *wlvif)
- 	if (ret < 0)
- 		return ret;
- 
-+	wlvif->sta.fw_rssi_valid_at = jiffies +
-+		usecs_to_jiffies(WLCORE_RSSI_SETTLE_BEACONS *
-+				 ieee80211_tu_to_usec(wlvif->beacon_int));
- 	wl1271_info("Association completed.");
- 	return 0;
- }
-@@ -5809,6 +5814,15 @@ static void wlcore_op_sta_statistics(struct ieee80211_hw *hw,
- 	if (unlikely(wl->state != WLCORE_STATE_ON))
- 		goto out;
- 
-+	/*
-+	 * The FW beacon RSSI average is garbage until enough beacons have
-+	 * been averaged after association. Leave the signal unset so
-+	 * mac80211 reports the last RX signal instead.
-+	 */
-+	if (wlvif->bss_type == BSS_TYPE_STA_BSS &&
-+	    time_before(jiffies, wlvif->sta.fw_rssi_valid_at))
-+		goto out;
-+
- 	ret = pm_runtime_resume_and_get(wl->dev);
- 	if (ret < 0)
- 		goto out_sleep;
-diff --git a/drivers/net/wireless/ti/wlcore/wlcore_i.h b/drivers/net/wireless/ti/wlcore/wlcore_i.h
-index 5bdcb3416..6d9329e31 100644
---- a/drivers/net/wireless/ti/wlcore/wlcore_i.h
-+++ b/drivers/net/wireless/ti/wlcore/wlcore_i.h
-@@ -370,6 +370,9 @@ struct wl12xx_vif {
- 			bool qos;
- 			/* channel type we started the STA role with */
- 			enum nl80211_channel_type role_chan_type;
-+
-+			/* FW beacon RSSI average is valid from this time on */
-+			unsigned long fw_rssi_valid_at;
- 		} sta;
- 		struct {
- 			u8 global_hlid;
+ drivers/net/wireless/realtek/rtw89/core.c     |   3 +
+ drivers/net/wireless/realtek/rtw89/core.h     |   1 +
+ drivers/net/wireless/realtek/rtw89/mac80211.c | 119 ++++++++++++++++--
+ drivers/net/wireless/realtek/rtw89/regd.c     |  10 +-
+ 4 files changed, 123 insertions(+), 10 deletions(-)
+
 -- 
-2.53.0
+2.54.0 (Apple Git-157)
 
