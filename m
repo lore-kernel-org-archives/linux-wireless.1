@@ -1,79 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796014455;
-	b=WaNxUslGHtleLOM0s4TtGZYLu/OYrygqLde0Ka6iTx3/lcsRideAsnQR9QO1keGyqRMF
-	 D0E+IxWChSIpEGan756wMJLosqk2Acs4gdHUkRKIhRbfejNFUUjb4u4ObgR5kUUguPzFT
-	 V37Pscsl/8d23qZw/FPWOqI3Vauk3u8HUoatEMskVP495QiqQ0lTHMfHVFBDYQ/3AI1ea
-	 wvqfQ0A8Dwqtq6Zn/mF5J8KsoZ1Py5WSDNv1z3m0DEnSCHnuGqjFTN9gfBGMr01hd7Coz
-	 j64sNxTaWTR3PypydpzAyY0/5AviHLwDPhzUd9+74ZkcE1955pqsEcYglrynHKAaZDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796014455;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
-	b=lQHaFkR6Muya0FmrQeVCI5AUFjVaOkYxUk4nBiVd+n6JtIgCbcxzo00kU13k9Aixge6k
-	 lGGJRyNv2LuDAebgcMlX31bTjR++CTZjSkATI9v5VBvii9TPXswoK6bFpnjJ+AnO5BdHO
-	 RBEmefAw+BnBVNItSeZZNnirXjyF9jBFpuuCjWfpbE2YH2d5sOuIxzreYMEXVgWK+hpXG
-	 fVDAxVH1VYqJfl/BqI4yc36aJWqvwKw/fV+8ihl16gXHN7xU62er+m2Bikz2aKp5bY/LK
-	 z2R29XQDxepvg4XTllI5+PtNuuQflshOTEPo4HjlspyP2f9FSOo3ulYIiFABvfa9qiw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyoGlInX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796014821;
+	b=gPrgdcjTVmiZ8fj8IZ1DHdFV/b3KL4XUK9X4aHjF5KR+qEjRFXb8W5561UBeuMtAnkDa
+	 K05WRcUcodOOZ5s4DCGUzWwck3e41fq7tgLTBlLAKlvvaauj8f6dUjuZ28DBOIl5Vx6+P
+	 fsYx3c+Kp6OJvJql3Mo4SZ90abjaBezYKIgpD9PCvPVVfv05cOatSFCuCbZu9XkiDA5yL
+	 Ou2DgcmaSRTdB9JnxKKwsVYtFSbiEX/xmze+UNZTZPV/BF16XPmnzURIDoNfkDjXjusiv
+	 jTlfMPR7MNy7sMimL69g/83vU+jAd7KGyHQXaZLwLdmEiDTjzaEjvdokdh2IxYg0D2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796014821;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=jeSxFRWiWbzoQiC120znWbwGm8hM/aZvogZMw8bJ9ig=;
+	b=1Nh6BcMQCqO2qsyMEyAySDtZS6H30kWeMgQ0lY2xxJTdMGcsANXAAYNBc9Reh22767dn
+	 fgoIH7lD2mGMGnHV8ryCyLMC9nvzZ/Tu3OTE7SmfiqJmNyMOK9jJ9omRITNzAq71YrD7Q
+	 CY4pFXVKMliYcmSx6vCSEw92dfiyoHzJdTK/ZDMi3LkEv3ved6Fpw0VBZpbUPgarA+ydu
+	 dIp50l86/9CWKbtTCD0SfTE9dtaQPc6AhugVgfw6VM5zIu4RoKo9Nj4l7SQ3Swa3iUC/C
+	 BNxfrc8g+LMO72bP5QqGMz9k/Y7ITkkH12KiInrYPfattLvz7zSBYuz+10VXJ28MJ+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6009606A325;
-	Mon, 30 Nov 2026 04:54:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KyoGlInX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796014455;
-	b=LIsXg2oyYnnVWoFgQhf6w6B4I4gOw4oE8L9cWKav9UuAa4wxamhF8YPmXJSBv/rpk4Ix
-	 fiqLCVyInHKEdLkO5k5K+8b3phc5zZRj3jw17X1y7ZvaJXMl4vPI8bMA/ZM9Opbp7PdeE
-	 vwvz/T6VZbpvmuLJdDuNi4ohrIpd7YP0EWNapU0vEPgHStMHeMvPnhHsYyIrYUah9/Qcu
-	 fm8yaKD7fjUWHPa2xSTWjTCV0aZRA97S8nFp4PYRGn9Z8En1K+JsEifodcC0UnauUIaWg
-	 6V5/ENbOOGmn1VFtOH+lQRv2GdomCbEcfDQfEZASGthVYxgm2bfNeCC/5dxQtVsWo/g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796014455;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
-	b=nvqkOVH9WEr/aXtNLofe96pYyO7SPajnJ7nrlYerBk8F6wxnLQX0QT0rw1fsfC6LgCPl
-	 BrQ+6epkLp6YiwgG/HWGnZvXeDN1naRebNYqqsXrH4HeeGYa4LFrUuIi+1ON2zbQTXNtt
-	 qoY0Tx2X1+qdKBsnx2vZeb9VTEkrScBkRP+B7NPow29cL9Qkdt5f2lDua0TgzUorfqr8c
-	 +ABT3C9Q41zHEbUvIPy8WWQkKQ6JGQ1YSeMyLWpaMv7YFOfvit5bAzisfmje6yWr1o4wo
-	 4bS9I1Wv1Act3vHZAIrH4n4gVeQdEk0XOLw0LqIsAj8PJ/yIBqZcICv/hFQgbLecCfw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 41A2F1F00896;
-	Mon, 30 Nov 2026 04:54:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796014455;
-	bh=LkE/6SAvotOfEFN/4B4taEH1z77159ijvFsVz8l7pzM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KyoGlInXtWJW4mw8cjG7llE1a/5OWV2o+Gu/PCkTz2cRk4LIOHmXyi64xJHQse0o0
-	 776sxp7uJ1TjvR/YAVkwkoH2bKCCfCj0cRVUNoqeywlO/oEGPOk49MR5AugKNqZaSA
-	 RswyaBq7a6wpGLUEa8zQjDcflIFTLUEORWqmycREDhFJNgQ5OZbTmwJ9G8g6+bINhK
-	 BroD6gbaU8NRvUimF4JNJepC7RzCcaqX5rglNrSBOvmvbv/+acN7GNhUO/SlHmGptz
-	 /oPPMkb+1t52RKozMySkzXLWuwL5MTrd2QjG6HeMr4wcYG4g5DCb9tzmGChrBzOQVT
-	 4ArnBkUHMXrow==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C1B164E6A6;
-	Mon, 30 Nov 2026 04:54:02 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 22:54:03 -0600
-Subject: [PATCH ath-next] wifi: ath11k: don't send the probe request OUI to
- IPQ6018
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFAB606A327;
+	Mon, 30 Nov 2026 05:00:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EFAB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: esmtpsz18t1796014795tddeef5f4
+X-QQ-Originating-IP: mvpDRfbwewUhpfBPSFoJdmxlsCrBq4UU/zYBmjTCiNc=
+Received: from kylinsec-189.localdomain ( [175.0.188.152])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Mon, 30 Nov 2026 12:59:53 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 1358183070594685500
+From: Hu Xinyao <huxinyao@kylinsec.com.cn>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless] wifi: mac80211: Avoid out-of-bounds read in
+ ieee80211_rx_mesh_data()
+Date: Mon, 30 Nov 2026 13:59:50 +0900
+Message-ID: <A94592C570CAD61F+1796014790.205263-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,138 +56,67 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-b4-ath11k-ipq6018-prob-req-oui-v1-1-95dd9cb03a7b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAGoBDWsC/yWNQQ6CMBBFr0Jm7SRMRSxehbigdZTRpC1tISSEu
- 1N1+fLy398gcRROcKs2iLxIEu8K0KkCOw7uxSiPwqBq1RKpDk2DQx6JPihhamvSGKI3GHlCPwv
- q7sqWWJ9Vc4ESCZGfsv4OeihDdLxmuP9Nms2bbf72Yd8P2bhycowAAAA=
-X-Change-ID: 20261129-b4-ath11k-ipq6018-prob-req-oui-897ec1e83245
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796014442; l=4461;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=f79M9IB8RX4xODFQepyFMslWviz373zQRLfMdp1I27s=;
- b=YyoSghdYxfB6q7LFN+v4lxhYsjvukeYykxkf0scS0HL2g/q4NNY5408/0FIfM8JqJQ3OkCbfd
- iWDSs12xihkDvm90JAHlGOEXwF4g2qAuwNQw2mj5dzscOeZx/feL3bX
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Mailer: git-send-email-compatible/1.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: OJaSdNvGbayWa1j9yuw/xsY835rA3GlfUvEqYN1McD6jed/5+tbzX9Sm
+	446eAbz+IxKpPtUdFHpfUvWR2m+THbUbcA7ptv3lSiMGjUUZGA/w9beDgQM7s96anaLLNbX
+	vTqBdl3pHPA8KMpTpx+C7Vncf5Pkr0uQz1jZ2Upf9c6iq3F/cMKiDmIXqLjFY14tjB1mLiS
+	iuqhVr9r3VuENOlwDeIlfsBzjqCl1eTksiTJD4cyIzvx47k0Avv46tDr6t1Iiyof8ItDZku
+	3xWkTceVswCnpVONv94Y2CcePOhfoX/ea/iBN0j/xS2bmENrR+Mvj7eCK4CFiLEv3IsJ+9X
+	ijHA4/Se9mT0aD/N+J3cwfOSN1/5AmW1IobDFWZ10kj+tgSyazNmGuMxFEXPxyTVBZIWW69
+	Z8RraIQYB4yg84N25S8nz+XGf3lNYANFXeDeOKn/R4vQxI5tlDrUyy83naanqZunOz7z4X8
+	L2HokTKWFKtx3puLhE9dLI88FfTbeX7heWd71mNBfBv1UEvy97J+tXR0uFc6ZPY9V5ITbDL
+	4O9uNsPqFEV9Og/gnegaLuEL3GgD3kwpsEFz+66b4Ki2tOSTCdV3cSw3tTktdAmNzkLR4Lc
+	0Oy8ZPgPbchZqf/zo/+2mr446dLdBoPXE1pVvrz/cGCaCU3bvZEcB0uqRec/hTwerUlFvuB
+	jQNt9tgu/dWX2A0xMDv+Z7sA7xdounJ6LSZ9sAU+wfjRv4OsDJYWnoD7xuv6pjDdOSzb62j
+	0DZBHDJ0xgSSffccP7O/u4UkeJPynwRTNYz8PC0TIhZ3/rWJEh+2aMC2ZTRL3o2JSAZ+D6C
+	/wzqWRlkyeISPmtg0vwdGq90GTCoxNTwwgv5P6fbKfztD9yowzfvHNcSg5XL+1Cgmak54A6
+	Ay8t6GBy/NTSjqccxb0rmL/OVyAz1FQu1RRYgko5ux7KzNM0By2xdXkC0cmp/H0EzJGrD7Z
+	dolq8cOEu70fR4SulX5L/2fj2YVA+eEpwnkqQ/T90LCTvB2nqtPSu+0Ip3K3B7wF94sX472
+	Pf65t3fzjC9pfrDfVBdgKYwkXNOf4=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+ieee80211_rx_mesh_data() only pulls sizeof(*eth) + mesh_hdrlen bytes on
+entry, allowing forwarded mesh data frames with fewer than 8 payload
+bytes.
 
-IPQ6018 firmware WLAN.HK.2.7.0.1-02409, the build in linux-firmware,
-asserts when an AP vdev is deleted after the chip's other radio was
-started while that vdev existed. Every Wi-Fi reload does both, so with
-this firmware a reload can take the radios down. The q6 reports a
-fatal error in the thread of the radio being torn down, always at
-the same PC, and recovery asserts again:
+After pushing the 802.11 header onto the linearized fwd_skb and adding
+mesh_hdrlen to hdrlen, ieee80211_get_8023_tunnel_proto() reads 8 bytes
+at fwd_skb->data + hdrlen without checking the remaining frame length,
+reading past fwd_skb->tail when the payload is shorter than 8 bytes
+(unlike ieee80211_strip_8023_mesh_hdr(), which checks hdrlen + 8).
 
-  qcom-wcss-secure-pil cd00000.remoteproc: fatal error received:
-  Thread ID      : 0x00000069  Thread name    : WLAN RT0  Process ID     : 0
-  PC : 0x4acdd5cc
+Check skb_headlen(fwd_skb) >= hdrlen + 8 before calling
+ieee80211_get_8023_tunnel_proto().
 
-On an Arista W-318 it asserted at 8 of 11 AP teardowns, with the
-board's own board data and with Qualcomm's, and on an Arista C-200 at
-the first one.
+Found during a GLM-5.4-assisted code audit and verified manually against
+mainline; compile-tested only (not triggered at runtime).
 
-It does not happen when the driver leaves out the
-WMI_SCAN_PROB_REQ_OUI command it sends at every radio start. Without
-that command the same firmware went through 17 AP teardowns on the
-W-318 with no assert, 11 of them in the condition above, and with this
-change 10 each on a W-318 and a C-200, 7 of them in that condition.
-WLAN.HK.2.5.0.1-03982 takes the command without trouble.
-
-The command sets the OUI of probe requests sent from a random address,
-which only a station's scans use. Don't send it to IPQ6018, and don't
-advertise random address scans there.
-
-The change and this message were written with Claude, an AI coding
-assistant.
-
-Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.7.0.1-02409-QCAHKSWPL_SILICONZ-1
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Fixes: 986e43b19ae9 ("wifi: mac80211: fix receiving A-MSDU frames on mesh interfaces")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
 ---
-Found on Arista W-318 and C-200 APs (IPQ6018) running OpenWrt, when
-moving them from WLAN.HK.2.5.0.1-03982 to 2.7.0.1-02409. Tested on
-both boards with Linux 6.18 and ath11k from backports 7.2 carrying the
-same change; the W-318 and C-200 have run it on 02409 since. On
-ath-next the patch is compile-tested only.
+ net/mac80211/rx.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-A question for Qualcomm: is this assert known, and is it fixed in a
-later IPQ6018 build? If it is, the flag can go once linux-firmware
-carries that build.
----
- drivers/net/wireless/ath/ath11k/core.c | 1 +
- drivers/net/wireless/ath/ath11k/hw.h   | 2 ++
- drivers/net/wireless/ath/ath11k/mac.c  | 6 ++++--
- 3 files changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f43..0511b559ea201 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -214,6 +214,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 		.cfr_support = false,
- 		.cfr_num_stream_bufs = 0,
- 		.cfr_stream_buf_size = 0,
-+		.scan_prob_req_oui_broken = true,
- 	},
- 	{
- 		.name = "qca6390 hw2.0",
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 4996536fbd14f..f52b3808b494d 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -231,6 +231,8 @@ struct ath11k_hw_params {
- 	bool cfr_support;
- 	u32 cfr_num_stream_bufs;
- 	u32 cfr_stream_buf_size;
-+	/* the firmware mishandles WMI_SCAN_PROB_REQ_OUI: don't send it */
-+	bool scan_prob_req_oui_broken;
- };
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index 64352e4..f4bb98b 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -2925,7 +2925,8 @@ ieee80211_rx_mesh_data(struct ieee80211_sub_if_data *sdata, struct sta_info *sta
  
- struct ath11k_hw_ops {
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 04acd526a3ab9..2c227a155dab7 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6671,7 +6671,8 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 		goto err;
- 	}
- 
--	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map)) {
-+	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map) &&
-+	    !ab->hw_params.scan_prob_req_oui_broken) {
- 		ret = ath11k_wmi_scan_prob_req_oui(ar, ar->mac_addr);
- 		if (ret) {
- 			ath11k_err(ab, "failed to set prob req oui: %i\n", ret);
-@@ -10568,7 +10569,8 @@ static int __ath11k_mac_register(struct ath11k *ar)
- 
- 	ar->hw->wiphy->max_ap_assoc_sta = ar->max_num_stations;
- 
--	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map)) {
-+	if (test_bit(WMI_TLV_SERVICE_SPOOF_MAC_SUPPORT, ar->wmi->wmi_ab->svc_map) &&
-+	    !ar->ab->hw_params.scan_prob_req_oui_broken) {
- 		ar->hw->wiphy->features |=
- 			NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
- 	}
-
----
-base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
-change-id: 20261129-b4-ath11k-ipq6018-prob-req-oui-897ec1e83245
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+ 	skb_reset_mac_header(fwd_skb);
+ 	hdrlen += mesh_hdrlen;
+-	if (ieee80211_get_8023_tunnel_proto(fwd_skb->data + hdrlen,
++	if (skb_headlen(fwd_skb) >= hdrlen + 8 &&
++	    ieee80211_get_8023_tunnel_proto(fwd_skb->data + hdrlen,
+ 					    &fwd_skb->protocol))
+ 		hdrlen += ETH_ALEN;
+ 	else
+-- 
+2.43.0
 
