@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796046981;
-	b=JalDTsiC4QiDCm5LyAdU/jBZ7ekaqjPTg2sN+I75YKS6Pe3SCfZY1NBHL03FmGx/1o0R
-	 0GDm3DHyCKO23tydRuk69zgmFjbxSVfN68xufO39m2JRIEijscNl1LG7UHnOq3YnBsa9N
-	 Lcyw/x5ipqeOW1eQ9CXsZLq+s4BNJFwvP5BFPqdKG1N5dwJv8g0RNC3NX7VFCA76WenV5
-	 QAU6YXCfQ1g2c5JPYf6uJasK6lNoLW8LJ4u0J1xAu7bb+YvCLCaAKlFjnsgwPQTZG/nDa
-	 kj97sqRfVIAi2v9B5ho+pvXibxStEw7NW0YTmR0ibOAlYEBuVsyUcSJLg8ldyUsqrwQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796046981;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kxwWC6Phnxcr5S7FXf0q0yf4+bz+UCV1WEByIRWe6yA=;
-	b=Eo3juh03vdERw8TT9cHPu4Ttv/vCqBc13/5XeJbHAtMOq7L8vhyNTlXYA719aVnLQ9pa
-	 btdEgA/DNnd9KbdJBHAcpV6INSbRxsCD13BRrd9wle2K6MjANfB8zFHKC5Zrg6gfML+2m
-	 F1sGeZ2TvlsrVcOgrfc60dbc8nfnc/+vA8kelgO8KysRoiVSbLRdVv1Lem1FObxhXU0dD
-	 t4whHgI3vlGMTjYtmb6e4nKbeWBnpXsHWuJHapiMM0BcgQVU0cAblhawhugkjZ6tnJrmL
-	 o9orvrsLOEGfJ8Xnt1md6UDQK8yVLrx+Oaz3hwh+mGPGjQz1hO7J7s84QBWh4kO495w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fajninMZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69624606A33F;
-	Mon, 30 Nov 2026 13:56:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fajninMZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796046981;
-	b=x75IlnijG+A570SwPl6XQceQ8ATqzHDYjCTR5Vg3gRaNDbeXHF12mjeLUAKLea8j4XOE
-	 d5008FeYY66wj+F/UKQ52RUiXvF5C+wdpmqtwoh0p54/RgZaxLRhqj2o0nzwrctzrP4em
-	 N022VjfmLf1fqIOzxEqrqnfB8rkW/5tKRp4ydld3J9ktwwWTxDo0to7epE+dW98+5C7bW
-	 Oqw4ngh9MLlMTrpudOMoquw0LnPOHASyN7ERW6uTl0nqU9UQQFruQYSqheGVN22F0DM1M
-	 G/blvGoB9H9cbVCfxSlm52A+typhdrVwDsK4D9/C+jRnT2snQTw50I0FA03pRZT9CUw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796046981;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kxwWC6Phnxcr5S7FXf0q0yf4+bz+UCV1WEByIRWe6yA=;
-	b=CLtPUQQxw/yTRVt4I4vM+0rdHTsupdvnc4ZxERvyokFLz+pQCk6ydbkujoec6lGQ2uDH
-	 AhIfpdmo1wdpArNQ72MiTpO1I19f4CEQA56w6yAvTKHJzn81wNNuStIYBso77pSaB4uQv
-	 h4jfgaQBCaZZoZF0U5wYge07Kf1jn01188AIACv+lIbqObx8rytNtNeFDfxgcrMYhg0Xq
-	 Dd/jsmpnkv6HHqGLLn2MLDiHxE1RlKu0FtEhuY6BzE1wzVe2QgJVQkDNi9xz/ENETxS3/
-	 jhRrHmtVniol6f1m2WbAO7g8AaVV322j4v1uiLtRFYlVlTz/SvRFojC0uUvUfQJTaGA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796047130;
+	b=hQfZNS9Umm1A0vHeIlh5G3fXeIKqkV5+5IShmbhU0EVlRqmXcumGMXGtjj69PIzcHxNx
+	 kpkCqgbZNGzIuts2QZ/Wu3fgw1dqxTdslQOW9Z3GfRWc6n5bHTCHyJfQcj/afvv0eGSvk
+	 ZATAkiVX8GdZn57EbOsCx+6KxtYIjNuTjcRvMTHl01a4TF4oo8mH2hm7N6NJiezVgR6Pa
+	 QqYOMFUhV3PiwCTXUSADcfIeR3DlTGLVC2pczQmnup2Panqwo//wkPxBAmJyz6D2bzZhV
+	 MNJHIpI2L5LK3LlpRG9LsDxdTBGsK1P+mUGJt5SVycf0aFXlcnKj3AacbJwnJmOcmfQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047130;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u9JMi/5kycn+VJK2ABrCtvDjK16zuKDKeB+yNXYbDbc=;
+	b=0H75s0JsIeozxYWVrbMxb6aHHtfpiXxaYqueieocFE4JDYu+/F8+jyx4ohilji0NnDoJ
+	 QtWIMqOV9RqwWAZYuvmdscD4hgN94VmVg86VnXkUB644qUHAqaSIDc+QeOF9kdqhQfB76
+	 LL/xclMIoNBzxxDFDJAqiCfd/EKBb6RzLex7e1ty+t9ANSUMYxpCBZoRLeitLI81ShbSx
+	 mCU88W+6+gTBNBRW4JaId0DJsU3osTS0Rj3dIGJA99EyMtbiqyBMLhmHmEJy4fGRtllnJ
+	 NTr9vS1BRHd5LrHO5VA/9F/ZneOY0IJXkd3hv3tKnyM1Ev2u6Gfnw1GEt7/dR9v+MDA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJZKJGNx;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D5B521F00898;
-	Mon, 30 Nov 2026 13:56:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796046981;
-	bh=kxwWC6Phnxcr5S7FXf0q0yf4+bz+UCV1WEByIRWe6yA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fajninMZs+80cYWAm1nie8YsVqH5WHU08ZTcjMab28rZwcwOsOChK4kMGMUYex7Tr
-	 xc+hXAK79ZV6y8/ahFHY3M+dqiGA3VSkyRVocjSk+WU77TVUMbvDyfKBjnEAgXOU8U
-	 MB2R0ip5EsXCSq/F7wcpoyq/tLIm5TWbIwAIUxjI1MQjhBA6LlmwKXA4qzV9HVxFeh
-	 w59j97BFOdRvnUJDh6vUAqXvagKsPKBqsrWuqoo3Kyh8+suo7KxbQId9bNZBAnt250
-	 EFJMrEW2o0+iu3WcAwiq9RFwnHrwRngvHtUdyNJ3hN6xBsBRJYsKzn9zPYfL9Fm6Tu
-	 itGzxpQ7XpCbg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5F0FF4E8B4;
-	Mon, 30 Nov 2026 13:56:10 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Mon, 30 Nov 2026 14:56:10 +0100
-Subject: [PATCH v4 2/3] wifi: wcn36xx: Do not enforce interrupt trigger
- type
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F740606A32D
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 13:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F740606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vJZKJGNx
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f06ff94acfso49251955ad.0
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 05:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796047130; x=1796651930; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=u9JMi/5kycn+VJK2ABrCtvDjK16zuKDKeB+yNXYbDbc=;
+        b=vJZKJGNx0rH1W57qoI4rdY3/OvMY4nEiRwzpEKFx2zZKffvzQNPFOhEc7zRT0Lm+4S
+         Ln4JgQhoY9PxKV5YSKFTQHLHRgCljpKhlBox/bsuQENMxluVQmjYmrFVkJf5URpFMbEC
+         c5zYpnmOvIEDqkMV7Q0So/R4dG4n5+sio5Vtgfzc5A5OL68+0eOpWNLNVrs4kJZm2pWK
+         /F81Z7DBnoUDT/XcLhTSg00bkTW+Z9ZaX1FBYBASvqsVJ0hmrc8IA1KjaEpHAZT14ZIi
+         2yL12ZQ26ykWeM5+vt4HkLAGfFRT6kqA8ZJHLFCGHFT/D4femYCv+pgbBhZ5cm03E2Qy
+         gSvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796047130; x=1796651930;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u9JMi/5kycn+VJK2ABrCtvDjK16zuKDKeB+yNXYbDbc=;
+        b=DGALAiKfppmD+Zh2g6qV3mKAPsMX6Drwcvdv/qvVcbqRgi5f+ucr+nnTk8MSOqI5oS
+         UvOW2Kk1h/B0SBJH1qGj3xCmgL6VGvbPemFbZSbix+x65FyFkmHgpU6doKKboczYu1Hj
+         q2CkPBD6PwnqaeL+1x2KIPgmhZxpbO8+Yzel2XyvieqLDCycAuIFADuUs1aSSUnNyh3h
+         g0LcPcx+FjqTS+3qaoDg+7KZEv6O6Y8Fq8pH7BC/de/HRSbYNcLjdc8xwJA1PK/ZoPI/
+         +y1UrnH8bgfFtwRGuBZNDewcvIEP0U4LwaN7mAkOWwDO1jzGjPAlb15BIUdf6AyH/qWb
+         6yjQ==
+X-Forwarded-Encrypted: i=1; AL+hErG18O/Pu8Ckm7aDE8PF0KHjBRRScqhdAqPd9j6hkYYFVj41hZ1Uep2OK++e1nl/pQswu4XihLNQHglOsLGMBw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9wP5r6FM4oLA7FnqdybZm7WUMCaHYRv32jmLAy8inroG9KQLgS
+	+8Gsx/h+ZrkWcKIgW961aBXFpoHpPijYwumxh9XCtpio9goqr0hWvBCk
+X-Gm-Gg: AZFdTZe7IwM491GFmPvNirqE10G5FAc8son4raP5iHJvZidI6FxBCeF3B4YPyjoJLnV
+	F5bRnDcbbh0Z6ni59cRdbf9MHLdI0jPhHSk1+Jwkq5z3DzhfFgODQX8dPQU3Zfy4/3SGH3ciZe3
+	fAaxy29qJwENcaTmrTLKHSzwHrdYsqabgwog9b2CYcPLwQSrvEWlR/QLuUwb/6cXYwXE4nKf+G8
+	A07xAVSZwxx42n/krLW6OPs71d7gP0ch7mhQyXwxE69bf4gKGFPHDibYKiJnn3uCRc/GnTNPyce
+	Gq+/SXtTt3bwU87XIhJNfKt24wMvUrYratEmQF1x+NVoILHVrMHJKwtvmKx9OfdPmfAVSyGtCTY
+	uqNWBKhx0ySQO4M28b29bDADBDmfY7PIjPFys9T+fuyqlzMeeE0x10NvUoGBWu/ClCoB39VGRop
+	Av2CEOiTeJXqAEfw+40ckelHpp+N66MpYK+3VW/ODg5dgLGaGnEdPHj7qCJ0KyyIuAIqeHNT+9J
+	w8BzKoK2KOXlXsjmvL0+oWlGvBn9zgvqwNwE4KNyVYPWx8U5josgufTgXleWtvoMxMeYNMA3XBX
+	jBEr+p7171WtS0XJbBWuVAXyhR1DcRyH62TPxDjDbR2JZtJdAZt0rg==
+X-Received: by 2002:a17:903:3b8d:b0:2ef:e946:cdd with SMTP id d9443c01a7336-2f03f17f019mr301587155ad.53.1796047129638;
+        Mon, 30 Nov 2026 05:58:49 -0800 (PST)
+Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215e2sm167744975ad.63.2026.11.30.05.58.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 05:58:49 -0800 (PST)
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-wireless@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH mt76] wifi: mt76: mt7603: drop RX frame with a header gap past its end
+Date: Mon, 30 Nov 2026 21:58:43 +0800
+Message-Id: <20261130135843.2678300-1-maoyixie.tju@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,70 +101,50 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-wcnss-series-v1-v4-2-83143e2bcd88@atlr-engineering.com>
-References: <20261130-wcnss-series-v1-v4-0-83143e2bcd88@atlr-engineering.com>
-In-Reply-To: <20261130-wcnss-series-v1-v4-0-83143e2bcd88@atlr-engineering.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Luca Weiss <luca@lucaweiss.eu>, Eugene Krasnikov <k.eugene.e@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, wcn36xx@lists.infradead.org, 
- linux-wireless@vger.kernel.org, 
- Alexandre Rapaille <arapaille@atlr-engineering.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796046969; l=1287;
- i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=opg2pIdQt1BIXScPcwff7J+9nDVwePEaBNHsTBD8+xA=;
- b=XvW0qxngSQnUP/3QyO/JBresWHneg5PySFY9UNXah0muf4iPk795o1fxos3ltjsfH7LhIaJy4
- EBy49TkjFr+Agqk4+Hlzp15VyNTzqtRlnjD9ULUdZ1P6ReWUIJWBXf/
-X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
- pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
-X-Endpoint-Received: by B4 Relay for
- arapaille@atlr-engineering.com/20261118 with auth_id=1560
-X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Reply-To: arapaille@atlr-engineering.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+mt7603_mac_fill_rx() does not check the header gap against the linear
+data of the skb. A frame of several DMA buffers is not linear, and the
+hardware sets the length of the first buffer. If the header gap is too
+large, skb_pull() hits the BUG() in __skb_pull(), or fails and leaves no
+headroom, so the __skb_push() in mt76_insert_ccmp_hdr() writes before
+skb->head.
 
-request_irq() with IRQF_TRIGGER_HIGH stores level on the IRQ mapping,
-which outlives the driver, so a DT with another type gets "type
-mismatch" and -ENXIO on the next probe. Rely on the DT, as ath10k does.
+Drop the frame if the header gap is not within the linear data.
 
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under AddressSanitizer. Not tested on
+hardware.
+
+Fixes: c8846e101502 ("mt76: add driver for MT7603E and MT7628/7688")
+Cc: stable@vger.kernel.org
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
- drivers/net/wireless/ath/wcn36xx/dxe.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is the same check as the mt7915 patch at [1], for mt7603.
 
-diff --git a/drivers/net/wireless/ath/wcn36xx/dxe.c b/drivers/net/wireless/ath/wcn36xx/dxe.c
-index 801f1218ef89..7852f7136801 100644
---- a/drivers/net/wireless/ath/wcn36xx/dxe.c
-+++ b/drivers/net/wireless/ath/wcn36xx/dxe.c
-@@ -552,14 +552,14 @@ static int wcn36xx_dxe_request_irqs(struct wcn36xx *wcn)
- {
- 	int ret;
- 
--	ret = request_irq(wcn->tx_irq, wcn36xx_irq_tx_complete,
--			  IRQF_TRIGGER_HIGH, "wcn36xx_tx", wcn);
-+	ret = request_irq(wcn->tx_irq, wcn36xx_irq_tx_complete, 0,
-+			  "wcn36xx_tx", wcn);
- 	if (ret) {
- 		wcn36xx_err("failed to alloc tx irq\n");
- 		goto out_err;
+I used an LLM to help write the harness and this patch.
+
+[1] https://lore.kernel.org/linux-wireless/20261129193131.3367661-13-nbd@nbd.name/
+
+ drivers/net/wireless/mediatek/mt76/mt7603/mac.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7603/mac.c b/drivers/net/wireless/mediatek/mt76/mt7603/mac.c
+index c884576c9385..a1a2aa5b47a0 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7603/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7603/mac.c
+@@ -692,6 +692,9 @@ mt7603_mac_fill_rx(struct mt7603_dev *dev, struct sk_buff *skb)
+ 		return -EINVAL;
  	}
  
--	ret = request_irq(wcn->rx_irq, wcn36xx_irq_rx_ready, IRQF_TRIGGER_HIGH,
-+	ret = request_irq(wcn->rx_irq, wcn36xx_irq_rx_ready, 0,
- 			  "wcn36xx_rx", wcn);
- 	if (ret) {
- 		wcn36xx_err("failed to alloc rx irq\n");
++	if ((u8 *)rxd - skb->data + 2 * remove_pad >= skb_headlen(skb))
++		return -EINVAL;
++
+ 	skb_pull(skb, (u8 *)rxd - skb->data + 2 * remove_pad);
+ 
+ 	if (insert_ccmp_hdr) {
 
+base-commit: 87868333220b542ff6237c93abdca84c71337f59
 -- 
-2.43.0
-
+2.34.1
 
