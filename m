@@ -1,87 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031832;
-	b=3IAkRTaeMtABRq3EdjyrIteL/0AdhGZPOClUlT/pYqOAOvznlZRx5PMul2b0C8AQriFZ
-	 4K2wdv0tOmu+fi/APPmbtObpGzKpvWWb45JRvknHGeH179Pvlqp7hq6UF3VIeBYiGTrXu
-	 K1Ti7M3JBvLrgoVOnkZKSeV0NWwKBtyfK+lkRUGd0NZ+sDj+Z5FCOz+qd8lhFMBIDroV8
-	 /R+tzaJ72T0ryXGQTCwF7nsS4n0/2+6GMLRFQPENAefgfXdg799Fl4R5o8DdzK4IFFIok
-	 mPA/z+WiQmH8wIqm7/o8sNzIGTrWYthRhEifBvzbCqwT6Ze3f3Q0jkcasngKkmGxnbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031832;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796031947;
+	b=GpcQzq4RpQqasU1SK495DG7TtWnaidylnfte6kN7pNC0husnPszlzZp6upetr3T+M/cO
+	 bl4Awgaqy+jenHYXUZhRhD4O4ScTqZtAzjUrm9yRyEOANWUX3mWk1Zt45Yv6KdK4UmxFD
+	 yG83qpMIa6dGGqKnUevlqjxCjX2ynh5xn69F/lzwVGYYG3aaNZ0W3N9FYkkrnQjIVpLMb
+	 iYiD8VqS/sfbSvPJKb6FHQDPyy3Cdc0tNzFPSCYT28xVgR+DQEkL0Fs+la82jLQn2dJqE
+	 d1B8uk0AMwee6Uk8UqY5S19MnV+FNJcT1HnjK6o4RoC5U7mmzZ+WAmabBzQrHB6v0XA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031947;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pgC6YB/DsSLYfAPB7hClZjSf9gfZc/KXlTIwZppgE6g=;
-	b=Erzxq55O9bBVzh78/cgUe/67tQpIx/QbB71UJu623+LhbduKi3MkwlLa4lFUwVMChDwa
-	 2DC1bUisjL6VcPr3GVLzXSQx0df6Ah7zLBlT+ZBYcofm2k2HQ0XmlCzQwETB7iOpzqK1K
-	 ZpX0aZmFakhW6F5mS+hasfQLGgCxf1cKt8B4IizWfFGL1xx2lPo4hVGvpfXhIzgPu77cT
-	 3suOlY7eGi4R1poTD2fYSixnS3zYtNIEncj5QDazx99OQCGZzyf0IfP7xzqemIJAP4sZT
-	 IQeq9guxLteyp2trGCLbJbuv5QV4i6OWdxZloU+Xfg9jeSl/ONcgQNpcDW/F0sOQT5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+	b=WRj3ggXAeInPeFMhg2nugWD8QN1TP+mUCqxJ9klf/fzu5lPv6qpc0HeL2x/j4cKYdcx3
+	 jjVtfjI2M1fOmQHsvrp5N5uAcZg7JrZ7w/IHel2S1alIU7n7kzt9OmUAbFdWuVKy+stsd
+	 XMG7xvg8AlpludzQZHA1ezXCJCUSJPSEjeesIo38aEF4ukrR0pJmj6N302xkqFdSkcSQA
+	 fggviS395Fgw4Vw7LcUtlO2CV1N46peR/jddxnHKghyOp43+EPCmJDrRiI0JW1R2G0pL5
+	 ZJvWVnTlka9RW5b3p8y6qWPwTLYtt6OEspKIIheiOJSJfhvUEYT9SqbxatXtAxy2FjQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSjTsXEx;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzN6xiGM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39324606A320
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 09:43:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39324606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A774606A325
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 09:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A774606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pSjTsXEx
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f037bc348dso80354985ad.0
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 01:43:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzN6xiGM
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso7021522e87.1
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 01:45:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796031945; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q8plUcfws5QaErquMR4NvQIVv62mJsD8UvIZ41PKMC5PNRppC9PiwjUGtvzEN8pfN3
+         L9hXlQMPGIa/1b9CR9XtARKzIgdxrYeSkVZKYsE0bhlzGR8lvkmpRrJvoQliwhSy0LiK
+         wewMMImE5yM2G0KAPjz6fXsMA3p70sbLQE1GNxJLL1gInKDwoh6tTdLZmbfibxZsD/rx
+         ySd3AaNnrFmj+XFbrnZuWnBJHfDdZ6g+NtNAqwGJIvc7tbe5vzjXQCf0Ab3zDn1MBry2
+         NiyNvj20wwwlrnkmdEzd+dHBBRSvFYHxcgy+zzswIOoXwPyt6ZNdEWLKOvxg4tJ1VOIV
+         nxDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+        fh=+tivLVsM5agISKceYYcP6WzeMXvp1RhMg3qaAQRepkk=;
+        b=PEuG8iIKcObgZJrH4eQTjmw8s4uBQ8HuMro+P5Da8LB4PmQMH8LjJ12Nn8fG41QkRx
+         XXwTXduMS4TSgnxMHf72pFFflrZ4G/DkFeqI59t1mIzBa1ykd16weNW0IdLt5Pi27WaP
+         fziw5SP1hOexiyO0YgvamiErIpVXmf1bS270pIPisSJ49peahjO4uJYh2eMu7w5aVk19
+         QmARcJYSbPaU8QiNrzb/ZB9j+AEI62m+SWg8/cEoAAdDDB4l+mbN69fkb6242j6DPRVd
+         gUaetR445xN/fWpkvTOz4kHmPRClw1jJWxQKDLs1TuGSP7sIzfF4CN1ZUbouSStdwSMy
+         pr7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796031831; x=1796636631; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pgC6YB/DsSLYfAPB7hClZjSf9gfZc/KXlTIwZppgE6g=;
-        b=pSjTsXExELngu+P1dvCwrNIJqRkg0iphe/gChBHHCG01uJFMRxlvDcAchyMb9ThdyS
-         kAppyLVPMmD1AbXsultUgvx4zXx8JmrU1/eoDgITPEXTT4nNFv5lbHh0RRQlZozBwxU1
-         DgEy/Vn47swzpVXDgM64T9tPPJOVcfiPVNu7X5F62EppB7e3iliFvca1nGAyk/K26lqT
-         7A4CSkSLDrnoTVwYh7WYKuA25SNA7TzQPQgymHj9GAAP5OKayHKYtJ/VQOFea+OYvik0
-         Y39dBCrXeXReBht9M92S3nBZbnuJB4xE5d5+KHmWJtc0gAPteeqeXCm79TJfmXQoxcK0
-         tdsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796031831; x=1796636631;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796031945; x=1796636745; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=pgC6YB/DsSLYfAPB7hClZjSf9gfZc/KXlTIwZppgE6g=;
-        b=IuBlk//HgZztvaRGId0QsOXgcna3voFPBisaghtTU6vlQD7GusHtFhdOrOtdmrdyFZ
-         subdwxn7XZINuJQWjE1QwF0C4Kw3mc9xIdra2Jth3oZ4pHK6WLH3MNxKhjL4COOqRsOu
-         CKjMGTbrtMcxNntSdgez7lRkrLxXcbMK3iWDhAri+NK4BCZCP7LVJOSwX61hJDOS78nL
-         eGXYNJKMXtX6UJPh1tRa9TnHWNqYp8RdzB/x5A8lqz//anSW8f4feCOoDvctEEInzvIc
-         OHY3j2zD6iwdXwYdYCJSBmdfSWpNMMneBdOSmG7kniSBGEaRp4nWWB8Zabos39qZBujD
-         tKIA==
-X-Gm-Message-State: APuU4Z8ufsGepYC9PFJUCOqG8v+evrBnkFwlu4v9vfylM0RG9z3M22sz
-	qwoTEKLsHG66AlnG4yCxE+HVBnRNzVqTiuTYetj+R0kNzVhFpciPo0EW4Zu97682+us=
-X-Gm-Gg: AZFdTZd0J2uqvNE3uTAHPY4W6cJ10Q8jF6ZC7CHLOpjYe22VzZlZH7SwrOhG2vBZ0oF
-	oT27Pj89RU4b/vCCyz5z3nfBh8xRZE3FRsJnHSvVAfBAMj7IPFq/V/Prnhatft338dDhWC2E3Ey
-	CVTCBDo3cyil8ZABiBsTR+HHhwl4xsuyHfi4nkP7k4AJzoXKLbtMHwikFvqoqSAO97q91hxwS9m
-	gdIrCthI9aT0jIGKIeqrWznMrxSriGtm2O4JI80dtxFVIpZBssS/0BClg3SAMqzCNzk8S14fqZt
-	mqmVS4ZBe75W8NluOaD+8p5tGo/fWANpQWGx5kFOkvKMukxJ9EixqjSrxGyAaMpb1H6wTVEuFsK
-	ZiukGQEU7xVG85GfLiobt5b5AbPOj2kuwXn/qjYaVVMvb6kfANJpBbcdExtoXXQZswpSci7tJqB
-	b7gyrENXogPBi+I2E9nz4DwMcGhY0971dUCFr96b5EjXSMV8LmvZBOGWJNvFTMMT0vGVY1AtyMo
-	NNnDwYc2qH8gewijDNxwggtKJijGynq3460gNnxmBaLGKMXSc9k22UQ9ZGH8dGBppnJTJZcH0IF
-	9VBLoiwtTiWfhZS6WO5Xk7goCLUOkvEhr8I=
-X-Received: by 2002:a17:902:ec8b:b0:2ef:f4c2:d65f with SMTP id d9443c01a7336-2f03f248b82mr308836145ad.33.1796031831389;
-        Mon, 30 Nov 2026 01:43:51 -0800 (PST)
-Received: from [192.168.45.62] ([218.48.198.193])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0fe9e36f9sm62194805ad.55.2026.11.30.01.43.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:43:51 -0800 (PST)
-From: "Baek Kyu, Kim" <pocj8ur4in@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH wireless v2] wifi: cfg80211: restore all moved interfaces on netns errors
-Date: Mon, 30 Nov 2026 18:43:35 +0900
-Message-ID: <179603181557.69273.7342032883182787609.c25-v2@gmail.com>
+        bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+        b=zzN6xiGMfvpqxP97rbV3z+uaOV44LG8FHRTpai4mjSeuw8kdl7YBRmmU4o1bdbR6Zq
+         z6KHyokvDxLYnbauUbPaXJELY6CnzbszVNRWA2BCPrVVJX/ZrVe+l/Rso3Z1wyO8+8CF
+         QsXcqJpvVRuSB/QRI0ZlPLfNGFzHTpUE/fxiTmpFG5+3pnrp/ObgzsNDKng7+UzReuky
+         5mj4ZOKkWbKS10lPj7mMwgmhOqiuIbJik8Lh8w2Y0bCZLt6lJCL7VlTDXy9styb+Y20j
+         FZT68+LdZzuefAXW7Qg197jVedukv94ffdVvh3scS9JSD121Qq4Jw/nakPKw8Im//Mr5
+         kJ3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796031945; x=1796636745;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gc2MxCepDr4VFvWFhVoaq4EppbOfDtXnEwQbmd1F1o8=;
+        b=R58Etdmfxm2gjzhe3Nkw7xVZM5DxDJLfobKP7wksp7ZsITIeAVmsXi0QVd1FCgNzfC
+         pUE+fCcu5kJOgEdfPuaFGZDq/nXV8/gLIBKDNbU+3iaVfbSJKN7lPNSKfhxEJ2GWAG78
+         HcNLld8d+REl5N3mPmHsgOb1g9oLhOm5kTMgqWDDeDW+TMHNwFRkilyi+ABhNjLOWsAx
+         A+KVODgcJRpVCAsOapGQ7zKrwiJjJplHO3WfZjMSKOsS5bFCWx8i6XF8I8qCVMvzEApw
+         aYwWjiA38IM9k90lV7XgHNhFExrOB8BWxqr1jENgd9xx2zfU/ZxWUFnrHGomBR2fluCx
+         BE7w==
+X-Forwarded-Encrypted: i=1; AL+hErGwiVnjt6yAdPljjlWYG+Eta+wS42OMgXwkjgfq4Z4m7sL1j9GtdnTNqlRzKJ3DxjhHR8edosXSXGbL/TwQwg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z93oClLmBJ0L1keeYt5c2Rjuem2cza16+YT65czbBJ4648I+JTH
+	VEMJTJKRXKNzEVEDgyRB8QY3oOdH5LcKnk7xI4aWyd/FuK6HKE3W7uNV+xP+FYm+f9cw5BVCiBt
+	3k71RbiangfYB2O1ohqvjDlT6h4tD1UJ8D0DRAFjMEA==
+X-Gm-Gg: AZFdTZcvd+ptAzrGvWia8d1LqE/UDRDOlmpqwsMtBFtTxVdP/gZ8Rli+0B6AFxwhIYz
+	/JijgnrWQjGlAJXV4jFOb9ym2Sdl/MTB59hc7Y+LaC9M8Zbo/+kVBAdmGoYoqAum/vY4gGOaZJ+
+	xjlRP61YZzTow3DwEO8Mcz4PRfTSA4yhV+kQ8CTY1uHWzIo9piSr2U1rDC1aXB7wfFGQ0uatNGV
+	oL1G4cMv/C+nRzqSOg6yQvNz8/DV3r1q7+2EHpXmdGvDPiEF6p3gtqRhZq7pk9vdMhjBicXjJyW
+	UTKa8LganRaLjTux5FI5AJKVkN2S8cPn8YSVbTgYjzgKeDCxIEhIoczNIe/HFKW+UFH85QFcJS8
+	ai6bfteODrXC2bKNLzz1CzHwj61UhdhisM/1CpaT/40zjQc/QLoVKuIcCE57yp6V/PB9d9HCeno
+	of04yGemCZAB3SeeFPFxavd/xAG/iZgBzPqw==
+X-Received: by 2002:a05:6512:b9a:b0:5c3:3776:a345 with SMTP id
+ 2adb3069b0e04-5c33776a3efmr3376696e87.61.1796031945199; Mon, 30 Nov 2026
+ 01:45:45 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -91,79 +105,110 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20260827175850.89395-1-gvalkov@gmail.com> <20260827175850.89395-3-gvalkov@gmail.com>
+ <87jyly1esi.fsf@BLaptop.bootlin.com>
+In-Reply-To: <87jyly1esi.fsf@BLaptop.bootlin.com>
+From: George Valkov <gvalkov@gmail.com>
+Date: Mon, 30 Nov 2026 11:45:33 +0200
+X-Gm-Features: Aa3M54oBedt9oFFS-05juKMo4B0-2-F5WYQJFHUVnPAP9rGEPU9WVQCdfUfVR78
+Message-ID: <CADOrJmYw8J7kH+wAhK6P8_J432R2Usn0Tv+Xc73pwFOaXM=_xA@mail.gmail.com>
+Subject: Re: [PATCH v9 3/3] ARM: dts: armada: WRT3200ACM: add marvell,invalid-reg-hint-in-rom
+To: Gregory CLEMENT <gregory.clement@bootlin.com>
+Cc: briannorris@chromium.org, johannes@sipsolutions.net, andrew@lunn.ch, 
+	krzk+dt@kernel.org, francesco@dolcini.it, johannes.berg@intel.com, 
+	kees@kernel.org, miriam.rachel.korenblit@intel.com, rongqianfeng@vivo.com, 
+	wenst@chromium.org, rafael.beims@toradex.com, avraham.stern@intel.com, 
+	error27@gmail.com, s.kerkmann@pengutronix.de, sebastian.hesselbarth@gmail.com, 
+	robh@kernel.org, conor+dt@kernel.org, Frank.Li@nxp.com, 
+	chunfan.chen@gmail.com, arend.vanspriel@broadcom.com, 
+	peddolla.reddy@oss.qualcomm.com, linux-arm-kernel@lists.infradead.org, 
+	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Moving a netdev to another namespace unregisters and re-registers
-its wireless_dev at the head of wdev_list. When a later move or
-wiphy rename fails, the reverse undo walk restores its first entry,
-which is again reinserted at the head. The walk then reaches the list
-head and skips other interfaces that were already moved. The wiphy may
-remain in the old namespace while those interfaces remain in the new
-one.
+Hello Gregory, and thank you for the update!
+Is there anything else which I need to do or just wait
+for the last patch to get accepted and backport to OpenWrt?
 
-Keep the failed entry as the undo boundary and walk forward with a
-cached next pointer. This restores each successful move once despite
-notifier-driven list changes and leaves the failed and unvisited
-entries alone.
+Georgi
 
-Fixes: 463d01832385 ("cfg80211: make aware of net namespaces")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
----
-Changes in v2:
-- Resend the unchanged patch with 7bit transfer encoding after the v1
-  diff arrived with wrapped hunk headers and damaged context whitespace.
-
-On arm64 QEMU/KVM with mac80211_hwsim and an injected -ENOMEM at an
-interface move or wiphy rename boundary, the original 7.4-rc5
-kernel failed rollback in five of eleven completed cases. The
-changed kernel restored all moved interfaces in all eleven. A
-hook-free image passed four normal movement and teardown cases.
-These runs used down virtual interfaces; real allocation failures
-and physical Wi-Fi devices were not tested.
-
- net/wireless/core.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index 4e39db0c595c..cba215215862 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -168,7 +168,7 @@ static int __cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
- 				   struct net *net, bool force)
- {
- 	struct net *old_net = wiphy_net(&rdev->wiphy);
--	struct wireless_dev *wdev, *tmp;
-+	struct wireless_dev *wdev, *tmp, *stop;
- 	int err = 0;
- 
- 	/* make the whole switch atomic for cfg80211_mutex holders, e.g. dumps */
-@@ -218,16 +218,20 @@ static int __cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
- 	if (!err || force)
- 		return err;
- 
--	/* set to the last one to undo all of them */
-+	/* use the list head as the undo boundary */
- 	wdev = list_entry(&rdev->wiphy.wdev_list, typeof(*wdev), list);
- undo:
- 	/*
--	 * Move back everything, if this fails again (allocation failures)
--	 * then things get stuck in different network namespaces.
-+	 * Move back previously moved interfaces. Moving a netdev reinserts
-+	 * its wdev at the list head, so cache the next entry before moving it.
-+	 * If undo fails, interfaces may remain in different namespaces.
- 	 */
--	list_for_each_entry_continue_reverse(wdev, &rdev->wiphy.wdev_list,
--					     list)
-+	stop = wdev;
-+	list_for_each_entry_safe(wdev, tmp, &rdev->wiphy.wdev_list, list) {
-+		if (wdev == stop)
-+			break;
- 		WARN_ON(cfg80211_switch_wdev_netns(wdev, old_net));
-+	}
- 
- 	return err;
- }
--- 
-2.55.0
-
+On Fri, 27 Nov 2026 at 17:21, Gregory CLEMENT
+<gregory.clement@bootlin.com> wrote:
+>
+> Hello Georgi,
+>
+> > WRT3200ACM and WRT32x routers always report a fixed US regulatory domai=
+n
+> > from the mwifiex ROM, which conflicts with the platform regulatory
+> > configuration on units sold outside the US market. For example:
+> > - phy0 mwlwifi 5 GHz, hard-coded region 98 EU mapped to FR
+> > - phy1 mwlwifi 2.4 GHz, hard-coded region 98 EU mapped to FR
+> > - phy2 mwifiex 2.4 and 5 GHz, hard-coded region US
+> >
+> > When the system boots, it detects a conflict between the user selected
+> > region and the radios, e.g. BG FR US, and applies extreme restrictions,
+> > preventing phy0 from starting on any DFS channel. phy2 works.
+> >
+> > Add node wifi@1 with a flag marvell,invalid-reg-hint-in-rom to the
+> > WRT3200ACM device-tree, which signals mwifiex that its regulatory
+> > hint from ROM conflicts with the platform and should be ignored, so the
+> > platform regulatory domain can be used. This does not allow the user to
+> > change the regulatory config of any radio. It only allows phy0 to start
+> > and operate according to its certified configuration. All radios in
+> > WRT3200ACM/WRT32x are locked to the hard-coded configuration for which
+> > they are certified.
+> >
+> > On WRT3200ACM, the platform configuration is stored on the devinfo mtd3
+> > partition, which is read-only: cert_region=3DEU modelNumber=3DWRT3200AC=
+M-EU
+> >
+> > The Linux kernel sources do not have support for WRT32x. An equivalent
+> > patch for these routers has to be sent to OpenWrt.
+> >
+> > [1] https://github.com/kaloz/mwlwifi/issues/173#issuecomment-307879699
+> > [2] https://github.com/openwrt/openwrt/issues/9956
+>
+> the binding and the driver was merged, let's apply the dt now
+>
+> Applied on mvebu/dt
+>
+> Thanks,
+>
+> Gregory
+>
+> >
+> > Signed-off-by: Georgi Valkov <gvalkov@gmail.com>
+> > ---
+> >  arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts | 9 +++++++++
+> >  1 file changed, 9 insertions(+)
+> >
+> > diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts b/a=
+rch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
+> > index 4ab45f294de2..2bf29981a031 100644
+> > --- a/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
+> > +++ b/arch/arm/boot/dts/marvell/armada-385-linksys-rango.dts
+> > @@ -165,6 +165,15 @@ &sdhci {
+> >       wp-inverted;
+> >       bus-width =3D <8>;
+> >       status =3D "okay";
+> > +
+> > +     #address-cells =3D <1>;
+> > +     #size-cells =3D <0>;
+> > +
+> > +     wifi@1 {
+> > +             compatible =3D "marvell,sd8897";
+> > +             reg =3D <1>;
+> > +             marvell,invalid-reg-hint-in-rom;
+> > +     };
+> >  };
+> >
+> >  &usb3_1_vbus {
+> > --
+> > 2.55.0
+> >
+>
+> --
+> Gr=C3=A9gory CLEMENT, Bootlin
+> Embedded Linux and Kernel engineering
+> https://bootlin.com
