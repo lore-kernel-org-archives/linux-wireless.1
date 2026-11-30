@@ -1,58 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796034786;
-	b=FylNdxBzN6+YRUjaJfOkxtVmQthtlrCmKxtq65U8amxIpp/5P2l1I+f+eLr32Da1TLXo
-	 ojawkJL0D65ikHQJME5gVmNhlfxMM8yQcnwT2FC5pKaH1AQquJkalnACFQkrld3uRntOD
-	 bmJ7QpWvlkLKW7m+sCW3RcJeb9zsHtzmCVbdldvRbrTBVc9MjgbSGzABItDTXjzR/C1pF
-	 EmSGPNoGiJtY27ZtvO6u7LIt0txizQp5WPatj/q59u42XdEJ7AEHPTFgrBwPaq3FRFjpT
-	 F5vOwEf+4GirKvmehyNj/aDTLLgcZdheXJjB38V8hbrlAQ5Lb/u9w10hTt7nDgZ5S6Q==
+	t=1796034803;
+	b=XJqm4c5LjLEySeCxF43L1y6xOR47h6LTKo2o9SFR3fc5kypbRk7fm1zPuObFPKKKnnfE
+	 /eqxkxO+JWkFp1TT62bRw94EjPXmZ6drNnuqCxxI49VuUhP+QfVSZO9HN0rbpEzYyA+H9
+	 ewDMbKWhk3AUrUBueZ/I/hE8NGuSg+GaFffs9U+8Z6kREH648FeJBBU1chioc3fpAs7AV
+	 RJ0TSIFNc/FFqOLf6dMUCCwA2qtINJjcEXitCLNWYCI1mlYPXL5LOxlNlLhbpkdRgvO+E
+	 gRhRnUaZtrBJRIsRZFOi5JSqo3dV5unMaVOzeLzjx1LWWPFL3DIy3pKX2PLyHCAylbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796034786;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=FmWACdY8FV3Mj7Z2CitHYpCgdzDTQWugBregYoCkaa0=;
-	b=fPaKzMz1dt+1yVTxmTdwSlVXRRKm1X0+DR16gTxDqFS8gwqg43qw5QiEjwg77RUQjQiY
-	 gN9YbSo7UFw6fUZQa8/j8iCA/5IBI7lDmyxsw0tWOVKSYJxFKX9e4RO1C/kqvushWVETF
-	 FrvgfX2KglPkt184gWyOZEgjjxatt627E6s35jj8KCFoEdE3JLIY5WphzCOAQQTGQ5FhP
-	 yU4nRfs9hnKCoKSlZe4JgXJiA8O6eJN7DifHKywsP8jtAXUjLNppz1bUjeJAteebUVHSY
-	 +FQixCa0rqgNfqK6est/IrKyixEwIjLuh9UeYH3tuUh/cT/IVGP9yvDVmt1VDhIpFGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796034803;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Sbdc6oZ5cBjNJeKjzxF7mz8biXh+zoLjR41MPx2mBYk=;
+	b=Ywo65xMNJfcZNN1Y+45Azhm59VpUmK1DhXTetZlc5dPzTeMdBQvjAYPov7FjzwdHkLkj
+	 YFD54sPslVwxbPCCZuV1r3GRAU4oj6Wpke/h2Ej1BYAp7dn8yxgTtozgkmbMnCnR9/eMK
+	 A/WWQxcgcfaUVAJygrUpA3jlqP0guni43GIbj/mfxACUpcxG9IbhiZktZMPDydXQFbp1N
+	 B5ILrmHgspIoivEIEkPfKEwHG39bOff3cKDNpn2fFne5Q/YI2Y+eGA3meusGKJH1CRF+j
+	 g0lcrzFyUggALM3Ntwqqd8w3LRKomvDhpzL++V8uxoJbYUD9ROHTdjC6tJBnh94W+nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=e9VvC6OZ;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZqQKkuO;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D2B606A31C;
-	Mon, 30 Nov 2026 10:33:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26D2B606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9B23606A31C
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 10:33:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9B23606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=e9VvC6OZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Fm
-	WACdY8FV3Mj7Z2CitHYpCgdzDTQWugBregYoCkaa0=; b=e9VvC6OZJB5TSzy0vK
-	ZowvtGVQqPdZKio7grwkd/85YQnburAKag27r7ek54/N9+mFC6TbzpaeL+8N0NRq
-	h4ZrvQE1vts5zUXdOIsLoA/jZTdM9Hhxq8RZE5soGMdcgZD+0RdQhEk9gLD5fP7p
-	W2AUu/vu3ESgZEqzdP2Il50qk=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3f6rNUA1rJRL0LQ--.16248S2;
-	Mon, 30 Nov 2026 18:32:46 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
-	Dan Callaghan <dan.callaghan@morsemicro.com>,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Arien Judge <arien.judge@morsemicro.com>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZqQKkuO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796034803; x=1827570803;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=Sbdc6oZ5cBjNJeKjzxF7mz8biXh+zoLjR41MPx2mBYk=;
+  b=fZqQKkuOsHQPETSeUPKevzNiofNmuT1cINFUKCgMjnbZ0vnp1NGb8g6S
+   MSr+pSGW90j0Cj8oRjeLNqu3mS25NTKP9rDEsJWbMRn7AGJBUdeX4eP6H
+   7UU0LxzmMMpafFUuvhLEZFz8ekJEdV05MBEob/JWTbpT0XEksD3dYNeDV
+   k0bOiUa/w5m96kwkqPqdWMkovaohBBNA+bVr8LEkAvp0/t08DJWkCZ0+4
+   z1xaSPryN2Pz+kcTOhgPC34kypmh9wB1NpZp9wrUx4sawtKZJ4tI1L7aF
+   14NqsRWw55M0jIpLfOu2Y2EFVcOL+rgX9hdNc5OwfrYVZgOpjssr4WbaD
+   g==;
+X-CSE-ConnectionGUID: CiKLbORXTeKJHMaHmddaPg==
+X-CSE-MsgGUID: /JBIT64KQ5ivIdE1SlojcA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11981"; a="4763616"
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="4763616"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:33:22 -0800
+X-CSE-ConnectionGUID: UEsMBWROSf2u/D3xApYYCw==
+X-CSE-MsgGUID: pM2eLBp2S6CYqAr1H9qfhw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,242,1787036400"; 
+   d="scan'208";a="14905244"
+Received: from elitpts26.ger.corp.intel.com (HELO 1421a3f665cf.iil.intel.com) ([10.189.180.26])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 02:33:21 -0800
+From: Andrei Otcheretianski <andrei.otcheretianski@intel.com>
+To: Shivani Baranwal <shivani.baranwal@oss.qualcomm.com>,
+	johannes@sipsolutions.net
+Cc: Andrei Otcheretianski <andrei.otcheretianski@intel.com>,
 	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: mm81x: fix multicast filter count truncation and allocation overflow
-Date: Mon, 30 Nov 2026 18:32:45 +0800
-Message-ID: <20261130103245.1383760-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	kavita.kavita@oss.qualcomm.com,
+	vamsin@qti.qualcomm.com,
+	vganneva@qti.qualcomm.com
+Subject: Re: [PATCH wireless-next v4 16/19] wifi: nl80211/cfg80211: support updating an offloaded NAN publish function
+Date: Mon, 30 Nov 2026 12:33:12 +0200
+Message-ID: <20261130103318.1790305-1-andrei.otcheretianski@intel.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261118063554.2260397-17-shivani.baranwal@oss.qualcomm.com>
+References: <20261118063554.2260397-1-shivani.baranwal@oss.qualcomm.com> <20261118063554.2260397-17-shivani.baranwal@oss.qualcomm.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -62,107 +84,17 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3f6rNUA1rJRL0LQ--.16248S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr43KF4xKF1xZrW3ZFykAFb_yoWrJF4kpF
-	1aka4Utr4ktF18GwsxJa12kryFqan8JFWa9FyxK3sY9F1jqrsxCanrGrW5tas5Zr4xX34U
-	XrWj9F98AanxX3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZcTQUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q5ltWsNUM57YgAA3S
 
-mm81x_mac_ops_prepare_multicast() stores netdev_hw_addr_list_count()
-and the computed allocation length in u16 variables before checking
-addr_count > MCAST_FILTER_COUNT_MAX:
+On Wed, Nov 18, 2026 at 12:05:51PM +0530, Shivani Baranwal wrote:
+> diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+> @@ -4735,6 +4735,21 @@ struct cfg80211_nan_func {
+> + * @serv_spec_info: replacement service-specific information. The pointer is
+> + *	valid only for the duration of the callback and must not be retained.
 
-1. With 16383 entries, len wraps to 0; kzalloc(0) returns ZERO_SIZE_PTR
-   and writing filter->count = 0 faults.
-2. With 65536 entries, u16 addr_count truncates to 0, passing the bounds
-   check after allocating only sizeof(*filter) while the subsequent
-   netdev_hw_addr_list_for_each() writes all list entries out of bounds.
-3. MCAST_FILTER_COUNT_MAX evaluates to 256 while struct
-   mm81x_mcast_filter.count is a u8, allowing count to wrap to 0 at 256.
+That's true for any cfg80211_ops argument, no need to spell it out (and
+it's repeated in @nan_update_publish too).
 
-Keep addr_count as int, cap MCAST_FILTER_COUNT_MAX at U8_MAX, validate
-addr_count before allocating, and size the valid buffer with struct_size().
-
-Found by LLM-assisted static analysis. Compile-tested on x86_64 with
-CONFIG_MM81X=m; no hardware test.
-
-Fixes: b1906cea00b0 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/net/wireless/morsemicro/mm81x/mac.c | 37 ++++++++++++---------
- 1 file changed, 21 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
-index cd0bb4d21..3310fd626 100644
---- a/drivers/net/wireless/morsemicro/mm81x/mac.c
-+++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
-@@ -10,6 +10,8 @@
- #include <net/ieee80211_radiotap.h>
- #include <asm/div64.h>
- #include <linux/kernel.h>
-+#include <linux/limits.h>
-+#include <linux/overflow.h>
- #include "hif.h"
- #include "mac.h"
- #include "bus.h"
-@@ -21,7 +23,7 @@
-  * the command does not exceed page/MTU size. This will be far greater than
-  * the number of filters supported by the firmware.
-  */
--#define MCAST_FILTER_COUNT_MAX (1024 / sizeof(filter->addr_list[0]))
-+#define MCAST_FILTER_COUNT_MAX min_t(int, 1024 / sizeof(__le32), U8_MAX)
- 
- /* Calculate average RSSI for Rx status */
- #define CALC_AVG_RSSI(_avg, _sample) ((((_avg) * 9 + (_sample)) / 10))
-@@ -1615,26 +1617,29 @@ static u64 mm81x_mac_ops_prepare_multicast(struct ieee80211_hw *hw,
- 	struct mm81x *mors = hw->priv;
- 	struct mm81x_mcast_filter *filter;
- 	struct netdev_hw_addr *addr;
--	u16 addr_count = netdev_hw_addr_list_count(mc_list);
--	u16 len = sizeof(*filter) + addr_count * sizeof(filter->addr_list[0]);
-+	int addr_count = netdev_hw_addr_list_count(mc_list);
-+	size_t len;
-+
-+	if (addr_count < 0 || addr_count > MCAST_FILTER_COUNT_MAX) {
-+		dev_warn(mors->dev,
-+			 "Multicast filtering disabled - too many groups (%d) > %d",
-+			 addr_count, MCAST_FILTER_COUNT_MAX);
-+		filter = kzalloc_obj(*filter, GFP_ATOMIC);
-+		if (!filter)
-+			return 0;
-+		filter->count = 0;
-+		return (u64)(unsigned long)filter;
-+	}
- 
-+	len = struct_size(filter, addr_list, addr_count);
- 	filter = kzalloc(len, GFP_ATOMIC);
- 	if (!filter)
- 		return 0;
- 
--	if (addr_count > MCAST_FILTER_COUNT_MAX) {
--		dev_warn(
--			mors->dev,
--			"Multicast filtering disabled - too many groups (%d) > %u",
--			addr_count, (u16)MCAST_FILTER_COUNT_MAX);
--		filter->count = 0;
--	} else {
--		netdev_hw_addr_list_for_each(addr, mc_list) {
--			dev_dbg(mors->dev, "mcast whitelist (%d): %pM",
--				filter->count, addr->addr);
--			filter->addr_list[filter->count++] =
--				mac2le32(addr->addr);
--		}
-+	netdev_hw_addr_list_for_each(addr, mc_list) {
-+		dev_dbg(mors->dev, "mcast whitelist (%d): %pM",
-+			filter->count, addr->addr);
-+		filter->addr_list[filter->count++] = mac2le32(addr->addr);
- 	}
- 
- 	return (u64)(unsigned long)filter;
-
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
-
+Thanks,
+Andrei
