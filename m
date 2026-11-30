@@ -1,96 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796063550;
-	b=X0ufGvtYF7Xt/1i/2YZ3Dzgl7IbhgLk7SVFLnxkvbD7FiigLAiIASmWI5zyaxNw4B1GW
-	 IJvGn5ktSG8/TPiso1igraOT/aMWIPxcAFoJa0p3E3+5dg5HjajQzCCNLyBcJt7GSDR29
-	 1ZtuQCeF/wOoJEQa0bE3VcghLG3QSlJuz04dS0YxOEH4Y69D/r2tklinO+0F94cJSiuTG
-	 DR1Qnb3s73WTeBYq8MVUpMcm3lxMpeP8MpDBpd7QUCViMfITG+YmhvJvmdX+M2xB88YaV
-	 t0p+yGMSE2HYDFscPNfcyTLbvqLwkq6EujHLrRy+glfRgsAxTVmdNAWU+suFL4xKUng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=A73qwvLikcGL9en1neb8lrQm0T/ggQmnEUuvHUAr7v8=;
-	b=akSKKdxptSrTnpqtLw6jVS9oA1Pu3859pcvqqn9q+VqrZAquG/0mBCHnBi6jqDG9ldvQ
-	 /uIJEUkhefcX+c+Z2YD/pIdEFivb93sG/oMB5uupGUWsU5SE3kT+eOYAXSf4eqyf7b5hR
-	 KKFRzs9cBN6frISnWvFpibiS/1eRzVa2qIYisHBdjkUmzCAuA2v3pATHjOjbHS6zk6a7G
-	 tzInWatKiKCd4jTDPuLDkL+e90gQt9JalUxOVOmvmZAiY6aY2KyjA9wm2MJJGKkS4jzEt
-	 qT96wHQpp85Vep3wq9pkjRwCF+y0GnophdaXso2TnkDifzxmkmD7MZHlM0GNSZFOqxw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZXFWZFro;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796067626;
+	b=D9kdC2jU0jQKcrUaR2Kr48W1rOCnaMu4eDKTp9h08ViPCm2W4bBPpjVYptt7f6yrwP2o
+	 ot7eteiB5/DdimnHTMMPryjspWuIk3IJP2CXhE8aNaA7apVgrrsx8VUZKlmiIOaarWCim
+	 yE4/m4iXKZJGpQ5oadX5aPV3AOVElkgmSrd8qvzJfRPMmz2x43XHYXj/1Z8RGwJ260GEM
+	 5iTWSeiFHEb0A+NqRV3WPwkPkuKdRKFlSY5AvpJU1C1u6BjLbymJDloBE2PIqqWBYxH8Y
+	 K7Ha/3UDVvSVROpvvy2K7kCjuyWwp0fIPVUb9q4A3DDpzyA8m7qHuZv22IPPAYC8RmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796067626;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GzpzfRl84QEY4JxvjG/S0+82UsUtI5memqi9U48Oax8=;
+	b=df1bdgT7XwfnBOwaA0zEesLL34oQpLoQiHyrCi+WVFBDdnaK3vMRdbNtTU8F3iF67NNW
+	 y3HeJGD5Keb/7BTup5ocCFEZJIY9iJdeIvtWkgMRtZ4gkjdZhgL4pPuoi0p+BwjZwf5za
+	 p36YNetwqjBfnZiFh5R3h8s8CE/LOx6XTkP9e6NwijovkSOgd5Ck5U3GNh9gl0+rqVw5u
+	 SJQbw058czEZ1nFvBgh4jYxLiwZ/w3FsNgnQEiXa9ZLPyc9hQAc5wBx4vRkM0O7eOakji
+	 T+cz2C5kluPP3sytqPbmdb31B/YRK7/swBL62mEs1CRGnjOdzb4YPj5jS12+Qauokug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=qp8WnTo0;
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E07606A320
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 18:32:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E07606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91DB606A327
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 19:40:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E91DB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZXFWZFro
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so1987738566b.1
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 10:32:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796063548; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K6Sgd3lFDyrZNGPO/K8D3A7OHJyiMXlZ9Xklz6f1Ia243qFQvHVLTdJoeBhU5hgowx
-         3v7IQFlzpShU0GJwegu56nhQWEIaQ5shgYWJFUkm+fbcbf0hFX7lA5d/ot8JwasrBar1
-         X+ELwa+frLPRRUiUURdfgtzCXdOkDWqwpuXRP+cJMHYciIqE3z56YpeJILlA+/9o5EcY
-         nAhfrxxAKb2iZk3L0yMNTCPWKJ8cPbvxjH3pfJDRmtC1uN9RELz3mL0W4NvhVC5Awmhq
-         nELQbAmEnYIgiL8rTF0LvCTWlo3Yajt12LNCQq6342qSjSarc6Ktk9/pFbaILmoV3IVz
-         JVHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=A73qwvLikcGL9en1neb8lrQm0T/ggQmnEUuvHUAr7v8=;
-        fh=2OtDbLj+DyS/wbI+ZtbYSy2qA8h7ljLpZqKYOgvie9A=;
-        b=oahHGyNVJnUaw9QkfeX6039cIhuUrde9x2CsWZHY1+AbjJjvPJEw8auStiGGY6LajE
-         WXTHNFH3IdqZCzvgJfpylEPCFLi5Wv/ryy3/8Wf2vfFs7K4El12BTp/dCwWYPYaj0LfK
-         cWR+W2QW/svsQaIc4SVWqgWiDVGNdNhfhmMKzL0FPTJrT5w14SbixbIy9lI4l2kTSoJt
-         2zj577rMIc4MtZ88YUsHKEDJAGy5lnYMbE64aE0Ttbtv7wEVU/D7Fl8NjdEje3PjwtT/
-         WL3rTA6iwAOicNw4536rSbbh2BPXNNEdVhMqy0W37e6NkIfV9dhiFygVTy+5T00TFBvI
-         h+Hw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796063548; x=1796668348; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=A73qwvLikcGL9en1neb8lrQm0T/ggQmnEUuvHUAr7v8=;
-        b=ZXFWZFroKWSKPuRCUO3pVT6zQ5LYLWjBT3uYajZilQECQN82vrbhzTF30P/heTtu2l
-         ZEffauU5ftn1ZOqHT01ZNMLKjAtVoERgU276gXhdoD5D52XP+My9ZcDgsFH5T6kY9hAt
-         ryKhYP7sD13AFgQftEq+1e6jDVLA4al3zm3JuiSPOEWmylcmC1lbYA+J2+mvDjQ5TXbN
-         rEkeottpbQRwrCK26yWaFCFtgGltSYbHwYD2Gc94NK3YsjhAVxR59k+PIm6ccr4JHrF1
-         a4aTIWWK3Q24rACYgfwlZABUvNS8qFEPUE+Olt8ra5HkukY91hkVoAdxU1/2wfn/jllV
-         jMMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063548; x=1796668348;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=A73qwvLikcGL9en1neb8lrQm0T/ggQmnEUuvHUAr7v8=;
-        b=oDb8Ka8yAVRX6YgLWAYWyNt2nMYRoEUbvXJEsUGS3lga9Cq6m/CucLHt05JOP5VEqf
-         Zm2WmadTEm8JjdFb7PRsod84q4+rYJ4XTgnT0KwS+DcfzThHeurITOmC5ZgI/PSQ+dq8
-         c865UPcVd/wVR8DBC0JswagIGAxPKuDuktTqBetKqS4utjqpmhnR+EmOWFkFMXyVO8Eg
-         mDl/D0AbmamPiBgdEdvk9+55PcaHEf4KoS9yURG5GZzjNQ2216OCez+SeTfS96NBbP4U
-         8j7titA+UfAeta3fup2Jomc5aPQuphouIUYPTeU2KQcx8YXP360V/CwEKlxfiooVHG0D
-         1Agw==
-X-Gm-Message-State: APuU4Z/oiSNiJzENPu2E3cv6d2YAdrkhsNvJcqxMpBaPufpzLf2Yazx4
-	/DNOSgWTqLizEwEzQ4JZ/5GgENP4GkrkYDXcs8kWZbRn/EQc2/rhhLtHbHusz51bADewe/Md/Nl
-	gAOTOd+WCev6qggbBwr0uhLXuEX72SH4JgWLJ
-X-Gm-Gg: AZFdTZebtP6o3klpl5z1waaMNtbaoDzDdN2m8XEkH5KNAEJ8mNUjkldSl06K5/lZvR9
-	+X3r7xnpTIoMYqWmuYxUd69nCRkHu7KpxE1ETXQHfpvkf43KzR1jIDJvF6YuA5wzsbytPDWhNIC
-	sHUhYltvpxpVgAxx0iEXtWQ2oSzK3/UfHYUqEIFsE0sUuv2/mEW+IXr7raqxy4NtO0h/V5tH1iv
-	G9jfRvyvTT9WJSk/OSWdAAdWtGDzwmwg8kD0E62OR6hllVYHP98WjZuQdxvJyv12CiqIJ3dWLtj
-	2aHamtzr29slu3EqSgmAlj+I2pOYiibMW5VPtom8PtKy9hGcs4p0uxKdbthCM1C3uwhr8lwEaV/
-	C0234FvUC6BiK9HSa/t+5YkANZcmf1ouBsIGfDP6KkrMDP1x7DLwFTbu+KEkE8+UjxWYTVPr243
-	s7DOD8ImU84rNBPiAtvus=
-X-Received: by 2002:a17:907:c0a:b0:c51:5589:31dd with SMTP id
- a640c23a62f3a-c5155898474mr2652225466b.22.1796063547953; Mon, 30 Nov 2026
- 10:32:27 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=qp8WnTo0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1796067623; x=1796326823;
+	bh=GzpzfRl84QEY4JxvjG/S0+82UsUtI5memqi9U48Oax8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=qp8WnTo0HyGIK9QozVyuaG1VNk7S0mwerWWeuCN3H97SY4vUz2mrwOwXpiYQaar9r
+	 JBRoHASZoXcpki/cc2RCge5Eki1nnl0bIwbqDQWey0r6iGyn7YlMsHSUlahPuYLgqu
+	 sILXlf6hloJ3JvTL+tuXbOcn6/1WO7+hpeJmS4on9iPl4Mwtmn+NIao+lZRB8U2b81
+	 HgFp4fpCxIyGKJHs/ei5PzyxpA77ytvP1IuYgviP/1k/VVPwCtFhIGhheYRn1ot1Tj
+	 HD+OzgK0HKnmDkPDHhOrNIQv6oytSieT7Kf4WzEKCBnEyCPtecoKGYsk3nXf+vx67h
+	 m+KyAIngnOFGQ==
+Date: Mon, 30 Nov 2026 19:40:18 +0000
+To: Ping-Ke Shih <pkshih@realtek.com>
+From: Ahmet Zeren <niko3x@proton.me>
+Cc: "martin@rfdeck.de" <martin@rfdeck.de>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries and bandwidth of injected frames
+Message-ID: <5rP7Ap6yfScS4XAuA7to3QnqHqqYbXxeGZ0CXo21RTDJFZw4djsZ7vNqH-dFoe4A1ju1ocujdOS23IlRaT5aChSpMiyL-NkJ14nh2SPCZpM=@proton.me>
+In-Reply-To: <b1f7af4bef0c44d2b272a9c311d0f68c@realtek.com>
+References: <20261127161943.Horde.JkGhYA0aQ3kFZkRWztLNi5H@mail.your-server.de> <semDCz-DacL4vKeB_8iKu6ZwI8pQDusEK2fvgerTJWRkQ1MAxvs0nX-lSJviX_LDplBuBKniLMaMy9FtGH2_EkckFD-LR2YY6pPSPwrTCk0=@proton.me> <b1f7af4bef0c44d2b272a9c311d0f68c@realtek.com>
+Feedback-ID: 201311995:user:proton
+X-Pm-Message-ID: 93a7c949514ba15f3a73a6a80a6b9d54e40adb23
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,80 +64,50 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Dominik Ostafin <dominiq592@gmail.com>
-Date: Mon, 30 Nov 2026 19:32:16 +0100
-X-Gm-Features: Aa3M54oAlK7UHxliAWcI086IiUnkzyjNTJLn2w0G-oSLtigZaDn1NmktQWL9-_U
-Message-ID: <CAKJopGZJYz5Ygwu9+Q5_QfFCxKWHntCzyN8sMfdse==Xvgg9Ng@mail.gmail.com>
-Subject: rtl8xxxu: group key in the wrong CAM entry breaks broadcast RX after
- a GTK rekey (station mode)
-To: linux-wireless@vger.kernel.org
-Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>, Martin Kaistra <martin.kaistra@linutronix.de>, 
-	Ping-Ke Shih <pkshih@realtek.com>, Jes Sorensen <Jes.Sorensen@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Ping-Ke,
 
-I'm hitting the problem Bitterblue described in [1] (group key's
-hw_key_idx != keyidx), but with a different trigger, so here's another
-data point.
+Thanks, that helps a lot.
 
-Hardware: RTL8188EUS (0bda:8179), station mode, wpa_supplicant with
-WPA3-SAE, Ubuntu kernel 7.0.0-34. rtl8xxxu_set_key() is unchanged in
-mainline.
+> bit[6] is life time over
+> bit[7] is retry over
+[...]
+> 0: TX OK
+> 1: retry drop
+> 2: life time drop
+> 3: mac drop
 
-wpa_supplicant installs the pairwise key first, so it gets CAM entry 0
-and the first group key gets entry 1. The AP alternates the GTK index
-between 1 and 2 at every group rekey:
+So Martin's 0x80 is "retry over" in the V0 report. In v3 I'll report a
+NO_ACK frame as IEEE80211_TX_STAT_NOACK_TRANSMITTED when it was sent OK
+or hit the retry limit, in either report version, but not on a life
+time or mac drop, like Enver's rtw89 fix.
 
-- If the station associates while the AP uses index 1, everything
-  lines up.
-- If it associates while the AP uses index 2, the GTK sits in entry 1.
-  With SEC_CFG_RXBC_USE_DEFKEY the chip looks up group addressed frames
-  in entry 2, which is empty, so they fall back to software decryption
-  and things work.
-- At the first rekey the index-1 GTK goes into the next free entry, 2.
-  From then on the chip decrypts group addressed frames with the wrong
-  key and passes them up as decrypted, and mac80211 drops them.
+> I think so. Don't these work?
+[...]
+> By the way, you can try 'fix_rate' entry in debugfs to check if it works.
 
-ARP, NDP and mDNS towards the station are lost until it reassociates,
-while its own unicast traffic keeps working. So the station looks fine
-locally but becomes unreachable for other hosts. About every second
-association breaks this way, at its first rekey.
+Thanks. In Martin's tests VHT MCS8/9 didn't go out on the RTL8812AU,
+neither injected nor in station mode with rate adaptation. Martin, if
+you have time, could you try them in station mode with fix_rate? That
+keeps the station's VHT rate ID, so it would show whether the rate ID
+of injected frames is the problem:
 
-In the bad case the mac80211 debugfs key table showed the group key
-with keyidx 2 at hw_key_idx 1. A broadcast/multicast RX counter on the
-interface (nft) stopped exactly at the rekey.
+  echo 0x34 > /sys/kernel/debug/ieee80211/phy*/rtw88/fix_rate   # VHT 1SS M=
+CS8
+  echo 0x35 > /sys/kernel/debug/ieee80211/phy*/rtw88/fix_rate   # VHT 1SS M=
+CS9
+  echo 255 > /sys/kernel/debug/ieee80211/phy*/rtw88/fix_rate    # back to a=
+uto
 
-As a workaround I keep group keys out of the CAM in station mode, so
-mac80211 decrypts them in software (my mail client may mangle the
-whitespace; the clean patch is in the repository below):
+If MCS8/9 go out that way, I'll set a VHT rate ID for injected VHT
+frames in v3.
 
---- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-@@ -6932,6 +6932,22 @@
-  if (key->keyidx > 3)
-  return -EOPNOTSUPP;
+Thanks for the reviews on the rtl8xxxu fixes too.
 
-+ /* ...explanation... */
-+ if (vif->type == NL80211_IFTYPE_STATION &&
-+    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
-+ return -EOPNOTSUPP;
-+
-  switch (key->cipher) {
+Ahmet
 
-It has been running since 2026-09-25 on kernels 7.0.0-34 to 7.0.0-44.
-The bad case survived the rekey that used to break it, and there has
-been no broadcast loss since. The patch and a build script for people
-who need it now are here:
 
-  https://github.com/demonik28/rtl8xxxu-gtk-rekey-fix
 
-Bitterblue's approach in [1] (group keys at hw_key_idx == keyidx, like
-rtw88) should fix this case as well, and I'm happy to test patches on
-the RTL8188EUS. If a minimal fix would be preferred for stable, I can
-also send the change above as a proper patch.
-
-[1] https://lore.kernel.org/linux-wireless/b47a1c95-60c4-468d-9944-c59546e082bf@gmail.com/
-
-Thanks,
-Dominik (demonik28 on GitHub)
+Sent with Proton Mail secure email.
