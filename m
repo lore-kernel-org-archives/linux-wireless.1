@@ -1,91 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796032249;
-	b=WYnibPhTboYkvbz4ODamAS+LME4zvNvgs+TBhifkaNwF4QdV6OPkq2HGJh6y4MzABgW3
-	 BOnwanMx4n20AoksN++TaTqWHnbvvHsCa7h1SskNb4fRtP6pEJOuW4K+kT3QEWwRuplN/
-	 E42jM3kbtomZzH96rgQTZ12FyzXV+BFSByv8CebSUWrnTkAsTerBwayr1N4bn8DaQl+Gs
-	 L9TOht/lrtF21972rgW6Bk6mRm+wqm+HR+YV/obXSKJiJNmmePO8gbh55WixWAWVoVZrK
-	 AOBf3qhCryjUXQUU7Ft/oI0cgTwAAFndNoyCpj81YRZJy6m1EFLx9YSD/6WB6A5vvJw==
+	t=1796032250;
+	b=JSC3GMZ3UQYy3I/JW9CaJBj1PcublWtw6bVC2UBSB0rpTvJDuFnsPieH6ZVXsoTerM/8
+	 y43zPP/txqiHLI+ZAt8BoFcZRt8slttnIieuKS3Wg8Udp/vmKw6l1suCiOVq+EIW7SB/o
+	 WJBl3l2LLVsNXbQKA7Otub03BQEKVkExUiB2fZp8kbLQQrT2yI/TEZMAnt9nEx20ias/7
+	 Omslx1mREF7SHkq41ldX/bkurdM4RK1mIXas54j1YUZysEKpjn+A3yy9OXLTHsZnjwpVO
+	 W7V9+o1VTWovk1RN+WIqF7mIeqxk4oK6oan2bGyMTVUFuGu2Q2s7y47e2V+wmqUsN8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796032249;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796032250;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wWLz9i1EaKq9TcKUPrzFq8SNtlY0Y7hhsEXkxjHmvlE=;
-	b=LHEwd3kfXID70s9DVMGCYctQ9DPy4D5u6rGG+0s4lBzuZ3234ab7rps9Eabt0TGxV/1V
-	 trRgx6Fjzuty7aWhJoKrImLnZpWV4nw/3pS8Jh1K466HKnZEhYe03SUIGQLqrXqpnxsVW
-	 27sEm+7JC9VGS0hV6ywynCFcyJ2IIX2zeD4kCzLuxq1qIDigSQ2/MAWWMuE6iiB05SZk4
-	 dA5TnGtSo0KJ6vnC0du5sKeBG1QfwU8qrmWzUir+qaeKuoRzre4B/Plr5CPeYNHaM8xz7
-	 WlYks0+2sfsJPdJl8XRnSbcGktdmsteX7Glf0CxLZ/yWXQ34CTcpjyxuZiSrOUtgPFw==
+	bh=rmOusNq18odZn0kZwpkQGx5AGJw94BJ71Egxa9Xx4xA=;
+	b=Vuk54QoR/GIDzhF2HKRQFimaWcH/11CAxVUje8m279e5uu9szkO3KCXsarn9wBJqcaxB
+	 xA4wO0av54kvEIOEYIxtbSWC2KQPuI6xl+x6Xr2AKjccMk8o0NzfgRHkoqbmpGousrhvq
+	 /BPZ2auf3YwQxESF+H4kqr7CGOBiQGkoItred0wrA8D+K8Q093L4NPkb3pnd2eaSk0P2o
+	 sWSJHGvbxisUGO3dDitXVTkZcg7iqlW9Ow9yDL0z86vEnLi2jC/7OH/IFfaXIfQ/FVAeh
+	 T7Kwmg/kYxuF5GX1LUkXTYbYpglgifUILZV9e2Dd6Gg7mEIPiIS2VrRUTJAIU2Z3c9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RvfEo1lZ;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pkYcq1y9;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748A0606A69B
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 09:50:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 748A0606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BF8E606A329
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 09:50:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BF8E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RvfEo1lZ
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso45333225e9.1
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 01:50:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pkYcq1y9
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so107830695e9.0
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 01:50:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796032248; x=1796637048; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796032249; x=1796637049; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wWLz9i1EaKq9TcKUPrzFq8SNtlY0Y7hhsEXkxjHmvlE=;
-        b=RvfEo1lZ037h9n+ITKI0rbLtWxHXQoPwpsK80T8zX0KlqRMRVTiT7EHtq3Yf4zLDnG
-         DisZhJhKUHxKF62Z2ZcsVT3TCJbgJd4Z+zg+sKoQpZLyy4UjLLqwN40HtMZBPC+4WK9Y
-         +PHSLynPOYc4ixDGYc8GWH0MiJqrVVxeVQVLcdc+Yu7qWUrwf7lC1GhuSBRLESuCGj3s
-         tjIngFbWu0AGLuP48zcFIQbcNnF4foHT4DSG4Kcy5xeNEun5etBbDVpiN/DLLY8bWuHN
-         a9tU2V0OqsisMwt8g/Qr+s/E+scKL2FcWtjRPcAEtQp9BLdP41RJ2PaaTlUoIsTvZWZA
-         xfbg==
+        bh=rmOusNq18odZn0kZwpkQGx5AGJw94BJ71Egxa9Xx4xA=;
+        b=pkYcq1y9GHRe/MrMEGzZzga3KpMn/uEcGpx05nkqAIkehukWk+uC0ys8hAAcJE5fRh
+         BchgRiOfN3eCm4FdHzlYxHXFvJrBLxpbOazQuavY6ycwpOQKeXQLfTbi2EzJOqECWnXw
+         fWhFis8w513F01y8giAbSFZCobtm4o3uk0BL4F6G9+ahoE7YoplUHL364CjJ0c78CzsC
+         yu9mzFofow3KV39CSfOPcjWpSCJNhM72MvEHlDltJR6t75VUOP+kWNm0V3HQY0hUxLFJ
+         TEoaSByddQKaC+/BKEPDCVYsLqyfiwqKP/76t7dCMmEFdh7Shh849aVfn9pTvxS4ufNy
+         babg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796032248; x=1796637048;
+        d=1e100.net; s=20260707; t=1796032249; x=1796637049;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wWLz9i1EaKq9TcKUPrzFq8SNtlY0Y7hhsEXkxjHmvlE=;
-        b=lGdHRB5L30DASomZ9k0Q0YcADVA6WPZzay1tJE1yTMtBxXcoAdmCLJFgFXToNTWMmq
-         +iVdvQ9RLkBF4ccpFpcSLWcE0ys64lR+1t9GWFe8e6l9GqLuPq7rqBUu9E4lz8gtEhp3
-         BwVujCd2IYm74Nt/DxVokv97EW3NBUuoBlbG933hJxoPjTOivBe4L6hUimdT0i2iw/46
-         ze8X/OCUDmIua82iEjjCq7jp7CoKGkK+8w590M6r9jL9GLsQ4COlGNXJ2u3mwAXR/nYh
-         XUXVUko8PHWzSphwDo7Mmme3feG2Qjg0p6Q01ufexhye3rzprkIV3+qVnmlMXAaHfbTm
-         MSyA==
-X-Gm-Message-State: APuU4Z+rVfr9/Lkl4dgNgobxQ23Y1rKFqkFQuKFqxoN6PBDa3mdPT8md
-	3kuoRfqIQJ0K0gDarsIZIk8bJXXuFBtb3K6HUM7jt0G332ib+mraGChWX4a8EFs+
-X-Gm-Gg: AZFdTZfHxOx1wLsZmGn4AGITRUpxfoVR2/rZjd/uLiPBRk+7vHIZ8YG5tR5dxzWCP+P
-	C7XgNlU6QplGiTPiUp1rVcW14/bYQt8anvXLyUOoqbYB0odaBiRwWQXK6FXLf8G51l6yPv2lU3i
-	2Ggfwr+Z74BdxSY17rbSaHwDcC/R/blT+bhLbM6FBNJxaYb3lbg49I/SGUXL1gKiExhoTow6dfG
-	c23UIHPFB70X0D18wfIgT8fyFJMI87ECLAA3rxzxuWtK89O2fj20UCsLypF5DSJ+FkNs56nkZXR
-	3VglQRRswwlE/q+kTQ6lLhOTYI0ioTDQjM4se9lOvd53/m4eZbmHKh6kWtZPF7Qec+AHS8TUNQ+
-	PABjEdMqnCCVPONQAPe8Qr4InSxsSAl0EjmrRp/llUa+c7KFwCCTWmnNnfjlQDvgWnLPHLuI420
-	e/pxFIfljrOEViHDjI9SCHOHBqrcNxItk9LD23v1YydC9cXMTFG7H+e43Wv4kdq2FlAA7oxYhtM
-	5JnP5uAXKWcNWxn4+jkkLqX9TNDJ96lXYJ8L3JAzfCRTmZKFSAzgTmsKGONjoim2qGCceTv+H4Y
-	fB3nWslX+jtmfpPHaUFFIYs4tetJD0U6AInz2G/fYHaX+zIjImSsbHOa4OyuxSnAW3shGjbUDzr
-	Ah8XI7fhuq3n5G+wAuLvNyFoLni7ENMe21RFE/GmFhyUynra4Tcn5XyG7pUhQmPt6TqLNWReK9P
-	2AZxTXhCIUvmucRdMIvM9IdGoP3c4d/QOQDgZHKErRxArwvWtzxgKGDv3e+dEvO6Rb8jkS55o9k
-	w==
-X-Received: by 2002:a05:600c:83ca:b0:4a1:9661:14b5 with SMTP id 5b1f17b1804b1-4bb888176eamr698603205e9.29.1796032247791;
-        Mon, 30 Nov 2026 01:50:47 -0800 (PST)
+        bh=rmOusNq18odZn0kZwpkQGx5AGJw94BJ71Egxa9Xx4xA=;
+        b=QivYu3re0swSuOWKzZwqD3Dtx5j+TNrmbXgDWQ6jW0MffWtwtu93ZIyHA/8V32/fuk
+         00fHtvVGo5AkYQHVAuoGQomYDB7EVd4D3R3cy1oSdZF76JwLvLHSejfNdfJeoylRtmqU
+         4ihUD0BneuqrEuif6xiEr3QnIkRPsq/DBGZSzP3xmHjYXMz++kMw7rBknpneJwa0kPWB
+         jBRNJOK+cNjR00oMy3m59CJmj+ZFSm6xAGEtbUmCrRDdneL6AetrzytAWrJbyTGsJQ1K
+         +JSVrwCEEpjaP2FV3y5xYH7w+NJJnHQ0wYd/QRNXQSQHVdA1phg8/AvXDd6oT1mLZttM
+         w5xw==
+X-Gm-Message-State: APuU4Z+exOitzLGlKWIVAYGpoIMBqmRhLYMIYhbExowLULTcq+d/1/uV
+	4ZgKkHkHGLCfIHO8dk+NERvxXVTLL+XKbM17Z4Lv8AN5s5zpwq4kLwHT
+X-Gm-Gg: AZFdTZes6xSLtyy5mVHX0g9XE7s3xt7tkgIE0JcCia4ff/o8Pp//8MgPXsCgZeTpzMc
+	kVsmvpiV3XvVjBMTae1S16kRbHhHnv6wSlI1VjqDmOR7duzDJKZ5waS5GD7rB59uRlqq1/hOysI
+	R999yTOEWPphJymAV2W6rnHOaYJ3c27AtNt+cJhSKbHAsawrG6cNqYhl/HPA+EdjMKpHmQC8myc
+	P/c1XHbEAYpj7WOj+8KXqeNDyekXAdM/kl7VVR4yfcVr/zBghnAaJLGbtkaEsv1aVhQDxEkV7P6
+	lB7HRHU/MjTTFL+0aDLgStPs5NATxcyxC7N7k+1AUKUJK0gE19j1jcASapQk4J9PbHRG3lODZes
+	x5lCRpaECRFfbBiCzSt9ogaPPSOa6WvWR43g3IHJXPyFU1abBBMO8mL3jvokfrFhvq6jYQtPIbs
+	J21jIHrckfkf7+uE9LQHrByfk5RzjBi6h/r+inyJ54P9QFvrn0XQMcxWZJNBNf4QqnuBIJp2kH/
+	w/sqIBhO6u0xgvFOqFtZeUilwzkxNDtx0zPJY5VpFBiTiZjIbIhzkxoNMcVJRTYTsa6/HgCVTFO
+	ev0rRjNRvBiQ3F6qPoLqlEEJMjeIYZDLuGxwxTyMVcYLZMJKIP5V5bLLwEpL5wJv81eXzev7sdc
+	EV+GxhYzeQMJp4wFXbdPSmCPSqwnGaWQJr+zW4ZVpIc775eNgq66KPKg7Tdia+uo09DXgVK54zI
+	YyAe5lpl4bhSpMuQZF6DAGp44rAgRlRm04/0o+d1S5TA4+fGgUXzNhwiIQd6qaLQeijQzJkn+BZ
+	g==
+X-Received: by 2002:a05:600c:4e87:b0:4a3:59c9:a758 with SMTP id 5b1f17b1804b1-4bb88922c81mr646594165e9.32.1796032248729;
+        Mon, 30 Nov 2026 01:50:48 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-1080-8fd8-c252-0ba8.ipv6.o2.cz. [2a00:1028:8388:a84e:1080:8fd8:c252:ba8])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b5f6sm59591566f8f.34.2026.11.30.01.50.47
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 01:50:47 -0800 (PST)
+        Mon, 30 Nov 2026 01:50:48 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH ath-next 4/9] wifi: ath6kl: use per-device band and channel copies
-Date: Mon, 30 Nov 2026 10:50:37 +0100
-Message-ID: <20261130095042.41330-5-pepe.schlehofer@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH ath-next 5/9] dt-bindings: net: wireless: add QCA6006 binding
+Date: Mon, 30 Nov 2026 10:50:38 +0100
+Message-ID: <20261130095042.41330-6-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261130095042.41330-1-pepe.schlehofer@gmail.com>
 References: <20261130095042.41330-1-pepe.schlehofer@gmail.com>
@@ -100,172 +106,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath6kl registers the same static band and channel structures for
-every device. ath6kl_cfg80211_init() already changes the HT
-capabilities of these shared structures to match the firmware of the
-device being probed, so a second device inherits them. A per-board
-channel limit from the device tree would have the same problem.
+Describe the QCA6006 (AR6006 hw1.1) USB wireless chip as a USB device
+node, so a board can give it a MAC address and an ieee80211-freq-limit.
+The Xiaomi AIoT AC2350 router needs both. Its QCA6006 has only a
+2.4 GHz front end, and its board data carries the Atheros default MAC
+address.
 
-Copy the band and channel templates into struct ath6kl and register
-the copies. The HT adjustments and the one reader of the 2.4 GHz HT
-support now use the copies. The bitrate tables stay shared.
+The compatible follows usb-device.yaml, with VID and PID in lower case
+and leading zeroes suppressed. The common wireless properties come
+from wireless-controller.yaml.
 
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
-This touches every ath6kl chip. Only an AR6006 hw1.1 on USB was
-available for testing. It ran there with the rest of the series, but
-two ath6kl devices side by side did not run.
+ .../bindings/net/wireless/qcom,qca6006.yaml   | 56 +++++++++++++++++++
+ MAINTAINERS                                   |  1 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
 
- drivers/net/wireless/ath/ath6kl/cfg80211.c | 50 ++++++++++++++--------
- drivers/net/wireless/ath/ath6kl/core.h     |  9 ++++
- 2 files changed, 40 insertions(+), 19 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.c b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-index c91560d55..6b03627e2 100644
---- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
-+++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-@@ -85,7 +85,7 @@ static struct ieee80211_rate ath6kl_rates[] = {
- 			IEEE80211_HT_CAP_SGI_20		 | \
- 			IEEE80211_HT_CAP_SGI_40)
- 
--static struct ieee80211_channel ath6kl_2ghz_channels[] = {
-+static const struct ieee80211_channel ath6kl_2ghz_channels[] = {
- 	CHAN2G(1, 2412, 0),
- 	CHAN2G(2, 2417, 0),
- 	CHAN2G(3, 2422, 0),
-@@ -102,7 +102,7 @@ static struct ieee80211_channel ath6kl_2ghz_channels[] = {
- 	CHAN2G(14, 2484, 0),
- };
- 
--static struct ieee80211_channel ath6kl_5ghz_a_channels[] = {
-+static const struct ieee80211_channel ath6kl_5ghz_a_channels[] = {
- 	CHAN5G(36, 0), CHAN5G(40, 0),
- 	CHAN5G(44, 0), CHAN5G(48, 0),
- 	CHAN5G(52, 0), CHAN5G(56, 0),
-@@ -122,18 +122,16 @@ static struct ieee80211_channel ath6kl_5ghz_a_channels[] = {
- 	CHAN5G(216, 0),
- };
- 
--static struct ieee80211_supported_band ath6kl_band_2ghz = {
-+static const struct ieee80211_supported_band ath6kl_band_2ghz = {
- 	.n_channels = ARRAY_SIZE(ath6kl_2ghz_channels),
--	.channels = ath6kl_2ghz_channels,
- 	.n_bitrates = ath6kl_g_rates_size,
- 	.bitrates = ath6kl_g_rates,
- 	.ht_cap.cap = ath6kl_g_htcap,
- 	.ht_cap.ht_supported = true,
- };
- 
--static struct ieee80211_supported_band ath6kl_band_5ghz = {
-+static const struct ieee80211_supported_band ath6kl_band_5ghz = {
- 	.n_channels = ARRAY_SIZE(ath6kl_5ghz_a_channels),
--	.channels = ath6kl_5ghz_a_channels,
- 	.n_bitrates = ath6kl_a_rates_size,
- 	.bitrates = ath6kl_a_rates,
- 	.ht_cap.cap = ath6kl_a_htcap,
-@@ -1121,7 +1119,7 @@ void ath6kl_cfg80211_ch_switch_notify(struct ath6kl_vif *vif, int freq,
- 	cfg80211_chandef_create(&chandef,
- 				ieee80211_get_channel(vif->ar->wiphy, freq),
- 				(mode == WMI_11G_HT20 &&
--				 ath6kl_band_2ghz.ht_cap.ht_supported) ?
-+				 vif->ar->band_2ghz.ht_cap.ht_supported) ?
- 					NL80211_CHAN_HT20 : NL80211_CHAN_NO_HT);
- 
- 	wiphy_lock(vif->ar->wiphy);
-@@ -3931,6 +3929,20 @@ int ath6kl_cfg80211_init(struct ath6kl *ar)
- 		return -EINVAL;
- 	}
- 
-+	BUILD_BUG_ON(ARRAY_SIZE(ath6kl_2ghz_channels) !=
-+		     ATH6KL_NUM_2GHZ_CHANNELS);
-+	BUILD_BUG_ON(ARRAY_SIZE(ath6kl_5ghz_a_channels) !=
-+		     ATH6KL_NUM_5GHZ_CHANNELS);
+diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
+new file mode 100644
+index 000000000..3f727c368
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
+@@ -0,0 +1,56 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/wireless/qcom,qca6006.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+	memcpy(ar->channels_2ghz, ath6kl_2ghz_channels,
-+	       sizeof(ar->channels_2ghz));
-+	memcpy(ar->channels_5ghz, ath6kl_5ghz_a_channels,
-+	       sizeof(ar->channels_5ghz));
-+	ar->band_2ghz = ath6kl_band_2ghz;
-+	ar->band_2ghz.channels = ar->channels_2ghz;
-+	ar->band_5ghz = ath6kl_band_5ghz;
-+	ar->band_5ghz.channels = ar->channels_5ghz;
++title: Qualcomm Atheros QCA6006 USB wireless chip
 +
- 	/*
- 	 * Even if the fw has HT support, advertise HT cap only when
- 	 * the firmware has support to override RSN capability, otherwise
-@@ -3939,10 +3951,10 @@ int ath6kl_cfg80211_init(struct ath6kl *ar)
- 	if (!(ht &&
- 	      test_bit(ATH6KL_FW_CAPABILITY_RSN_CAP_OVERRIDE,
- 		       ar->fw_capabilities))) {
--		ath6kl_band_2ghz.ht_cap.cap = 0;
--		ath6kl_band_2ghz.ht_cap.ht_supported = false;
--		ath6kl_band_5ghz.ht_cap.cap = 0;
--		ath6kl_band_5ghz.ht_cap.ht_supported = false;
-+		ar->band_2ghz.ht_cap.cap = 0;
-+		ar->band_2ghz.ht_cap.ht_supported = false;
-+		ar->band_5ghz.ht_cap.cap = 0;
-+		ar->band_5ghz.ht_cap.ht_supported = false;
- 
- 		if (ht)
- 			ath6kl_err("Firmware lacks RSN-CAP-OVERRIDE, so HT (802.11n) is disabled.");
-@@ -3950,15 +3962,15 @@ int ath6kl_cfg80211_init(struct ath6kl *ar)
- 
- 	if (test_bit(ATH6KL_FW_CAPABILITY_64BIT_RATES,
- 		     ar->fw_capabilities)) {
--		ath6kl_band_2ghz.ht_cap.mcs.rx_mask[0] = 0xff;
--		ath6kl_band_5ghz.ht_cap.mcs.rx_mask[0] = 0xff;
--		ath6kl_band_2ghz.ht_cap.mcs.rx_mask[1] = 0xff;
--		ath6kl_band_5ghz.ht_cap.mcs.rx_mask[1] = 0xff;
-+		ar->band_2ghz.ht_cap.mcs.rx_mask[0] = 0xff;
-+		ar->band_5ghz.ht_cap.mcs.rx_mask[0] = 0xff;
-+		ar->band_2ghz.ht_cap.mcs.rx_mask[1] = 0xff;
-+		ar->band_5ghz.ht_cap.mcs.rx_mask[1] = 0xff;
- 		ar->hw.tx_ant = 0x3; /* mask, 2 antenna */
- 		ar->hw.rx_ant = 0x3;
- 	} else {
--		ath6kl_band_2ghz.ht_cap.mcs.rx_mask[0] = 0xff;
--		ath6kl_band_5ghz.ht_cap.mcs.rx_mask[0] = 0xff;
-+		ar->band_2ghz.ht_cap.mcs.rx_mask[0] = 0xff;
-+		ar->band_5ghz.ht_cap.mcs.rx_mask[0] = 0xff;
- 		ar->hw.tx_ant = 1;
- 		ar->hw.rx_ant = 1;
- 	}
-@@ -3967,9 +3979,9 @@ int ath6kl_cfg80211_init(struct ath6kl *ar)
- 	wiphy->available_antennas_rx = ar->hw.rx_ant;
- 
- 	if (band_2gig)
--		wiphy->bands[NL80211_BAND_2GHZ] = &ath6kl_band_2ghz;
-+		wiphy->bands[NL80211_BAND_2GHZ] = &ar->band_2ghz;
- 	if (band_5gig)
--		wiphy->bands[NL80211_BAND_5GHZ] = &ath6kl_band_5ghz;
-+		wiphy->bands[NL80211_BAND_5GHZ] = &ar->band_5ghz;
- 
- 	wiphy->signal_type = CFG80211_SIGNAL_TYPE_MBM;
- 
-diff --git a/drivers/net/wireless/ath/ath6kl/core.h b/drivers/net/wireless/ath/ath6kl/core.h
-index 31cd88d83..da85c8dfb 100644
---- a/drivers/net/wireless/ath/ath6kl/core.h
-+++ b/drivers/net/wireless/ath/ath6kl/core.h
-@@ -703,10 +703,19 @@ enum ath6kl_fw_err {
- 	ATH6KL_FW_EP_FULL,
- };
- 
-+#define ATH6KL_NUM_2GHZ_CHANNELS	14
-+#define ATH6KL_NUM_5GHZ_CHANNELS	33
++maintainers:
++  - Josef Schlehofer <pepe.schlehofer@gmail.com>
 +
- struct ath6kl {
- 	struct device *dev;
- 	struct wiphy *wiphy;
- 
-+	/* per device copies, a board may disable channels or change HT caps */
-+	struct ieee80211_supported_band band_2ghz;
-+	struct ieee80211_supported_band band_5ghz;
-+	struct ieee80211_channel channels_2ghz[ATH6KL_NUM_2GHZ_CHANNELS];
-+	struct ieee80211_channel channels_5ghz[ATH6KL_NUM_5GHZ_CHANNELS];
++description:
++  The QCA6006 (AR6006 hw1.1) is a wireless chip connected over USB. The
++  node describes the USB device on the port of its hub.
 +
- 	enum ath6kl_state state;
- 	unsigned int testmode;
++allOf:
++  - $ref: /schemas/usb/usb-device.yaml#
++  - $ref: wireless-controller.yaml#
++
++properties:
++  compatible:
++    const: usbcf3,9372  # QCA6006 (AR6006 hw1.1)
++
++  nvmem-cells:
++    maxItems: 1
++    description: Reference to an nvmem node for the MAC address
++
++  nvmem-cell-names:
++    items:
++      - const: mac-address
++
++required:
++  - compatible
++  - reg
++
++dependentRequired:
++  nvmem-cells: [nvmem-cell-names]
++  nvmem-cell-names: [nvmem-cells]
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    usb {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        wifi@1 {
++            compatible = "usbcf3,9372";
++            reg = <1>;
++            ieee80211-freq-limit = <2400000 2483000>;
++            local-mac-address = [02 00 00 00 00 01];
++        };
++    };
++
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index deb787820..7b9e18566 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4384,6 +4384,7 @@ ATHEROS ATH6KL WIRELESS DRIVER
+ L:	linux-wireless@vger.kernel.org
+ S:	Orphan
+ W:	https://wireless.docs.kernel.org/en/latest/en/users/drivers/ath6kl.html
++F:	Documentation/devicetree/bindings/net/wireless/qcom,qca6006.yaml
+ F:	drivers/net/wireless/ath/ath6kl/
  
+ ATI_REMOTE2 DRIVER
 -- 
 2.54.0 (Apple Git-157)
 
