@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074687;
-	b=fcXz6Be/wUpHfvpisLb89T/kwG/1LXABtl5Dehjcq7bIcUbTWWI3GvNQkne/CfG0+1g1
-	 ldDZEWFeuKcO8OuUGzxEvI6pVvZj4EF7nL+AEGTJeImphn2iiKnj4LBLIKv0uu6BEtYKz
-	 AMLgeeADCm2+DmdA+PvSIt6hPFJ/xCmiPFomZQ5kkYaloca04JOY5O4CKWQMA8dPSzrhm
-	 NSd7TJ5h2LkDHluA34Gdp1za+2pSuGCuyJqRk4C01nWdEo5XJZQtS/98YuRGs3hLgtWMH
-	 WcRksHkaTqHkAQS6o0otB8808ytamNUeV1q7sE/ST5GiPTS5dJOURq0q9uisjZppt2g==
+	t=1796076352;
+	b=adqLl6wUWU+Gb+C6OJxNmM6pMyquyqtWPIeF+0nIywhDS1fMnwMXpSx1KpYHSPR2FXMo
+	 1SVRo8lUBgiepwZPfVxP9ABOSvYfVfDwHaKJtFP9hAIbcQrWlXTIu3gOFH8eLqYIY4LT+
+	 ohlY8PxonQOsfCJ1v1RZfXvonbyRk0uQmD7FE6M/6HkjUUlQJBDwkyJRYVDDsg7Y7W5mo
+	 DBCpox0zHVduL3giESbr9KZbFvxIfiqjjR5n72eiyW9tGmt3wXW/Y2BlXKvSlOslIKHJS
+	 l9QPfO0TiBodIDCh3ZBAAf6Xr4lU3u71ts0JDO8+A+3IrX/+QLa67volsuaxvsKPPzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074687;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076352;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=LDwy4F3Fxd7JH92zCHSWlVMqQYK70MHbBCXHYkwios0=;
-	b=3+5aV/FFCU6HFNQzpBzjKmVaT/n9deDJWh7GG1j43TrntsmctS1trqt+b32sikE4C5Qn
-	 lf4G80riFMurBXao8TbilliXb6AGisbrtWjcVJ/DU39FvsM3sIO68EfC5b/7RbOVWkgV9
-	 yN/tEp8Q7CAqiwsMHkyfK+ngLQ3BinPrgV/3YGc3PxEHEBA3ZGLbfaut436r3x2U1lPOW
-	 4He9A8degHIFMtqb70NTziyX0Tc8T6qRNKncQBd2vwK0AM0RX9XktDeEEmcESctpAji/8
-	 ueTLdGAzgZnjz3l4x39uiPIP3/FUpGEW268DroAnusep2Am8j6BOOjmVDHHf14Jv7bw==
+	bh=48OWsNHrlxa3INyISY0LF7euqtNop38Oo6f/rLh4C2Q=;
+	b=i2Hs9m9YjzxRFf96PuamI5yp8WsoH0bfzfZqiXrhpUuCybPhOQPz7U99/A5G6tQ8gCF9
+	 LkbrgP8ohOut66VDHEX3t2KwwtiB1XkbhY+WXo49boPfJYSQsjZn/687jnipJNvhztoP4
+	 ZdijjMed2bpIZut5FWNYVttYEDokb6m0fMoVqglKraN9yXBOTe4+g/sy47oitYu0N5Ygw
+	 Xx5umwTE3pqNL7CgZOV9vm6PrDg3Zggkuqn8/2QvCnzb/XjnTGze+5zdrakuvT6falIfz
+	 gBt0ermIDe3JRjApGl+uoLBIpcyo98XuvNlYkIIl6zbIfLD9BQrEOYuTQ4AowfXYciA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkePWysz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=j7a6c3dxevhbjdjkjsegd4bzfq.protonmail2 header.b="nqth/xM4";
+	arc=none smtp.remote-ip=79.135.106.96
+Received: from mail-10696.protonmail.ch (mail-10696.protonmail.ch [79.135.106.96])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 214E560A263B;
-	Mon, 30 Nov 2026 21:38:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE260606A31A;
+	Mon, 30 Nov 2026 22:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE260606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QkePWysz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 998631F0181E;
-	Mon, 30 Nov 2026 21:38:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074686;
-	bh=LDwy4F3Fxd7JH92zCHSWlVMqQYK70MHbBCXHYkwios0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=QkePWyszUKZ8tHV3nawNrYNAayOFUvrS1Bpm8VJ2U8PhtzJT5WVBbi858SK7azh2Z
-	 ZzKCxK87kdlax8sXPXuEJcNi4s6Hs4FX6T++IDHyAONstWHxmkPMDoMctvbGGnZ9Mk
-	 BFMpVRxk2OYhRY7Wmho9gE5C5+W8cWK2Ncob5OweL9MWD/1yFoyGUD84pvSDWyJVFf
-	 u1Fm6OwF7udXLKVvwo+4ZBYaTIX7RCwLHGYYElmn2S+9Xn3Yfglswz2wzlGVLivKMt
-	 HzDJrPXlJ0LsF+HHsWG1ki3ObdmN87y58tv3+h54Cn/P7tqQdGt87KiNm2tM5JAmwB
-	 3z0Rz52FjOtsA==
-Message-ID: <6aa42305-03a5-4c7a-b811-ba82548bd6c8@kernel.org>
-Date: Mon, 30 Nov 2026 13:38:05 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=j7a6c3dxevhbjdjkjsegd4bzfq.protonmail2 header.b=nqth/xM4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=j7a6c3dxevhbjdjkjsegd4bzfq.protonmail2; t=1796076349;
+	x=1796335549; bh=48OWsNHrlxa3INyISY0LF7euqtNop38Oo6f/rLh4C2Q=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=nqth/xM4RLp86D1GiPglz3XRPTm/lBCAP2W+W0dvryJVxcB0E1SlRUApo19dGHxhE
+	 xA3lh5TsiqJg0uZy2YrsA9L1wmjPh9eZ9qWdBEBIUy353Y0dpX0QiSYoOBOJQ6eJbF
+	 rQ4C7yTgXHGIFhHptVMAw0dNZRh/tiKk/3STx2snZK2OiDoHe4bGsMZtlWHQX6x/LN
+	 HcNmX6ishpxPPV5tgVm/iaqE8MIeoMH8VupqxXW4OqPTTyAaxEccn7RrNAB7C+X/jZ
+	 FJ/k4uiN2q7prlLxphLH9/24uLA0Ty+694RsExuwIK64CI8OGoURpg4VUihputIeAc
+	 BLeqnLjm/ryuA==
+Date: Mon, 30 Nov 2026 22:05:44 +0000
+To: martin@rfdeck.de
+From: Ahmet Zeren <niko3x@proton.me>
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, Luka Gejak <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v3 0/2] wifi: rtw88: honour rate, retries and bandwidth of injected frames
+Message-ID: <qXLyqIih9VvrA-qaOl6f4MzV3V83wUjp-0OU3CmFAnCCSlS_xkyQdMikPjVKzTWF6xryglhmlvI3Sw9ifP6XECOMaK8LcQydwyin-OdiRT4=@proton.me>
+In-Reply-To: <20261130221610.Horde.eFHjZseA5_cEXfOmVYWbspd@mail.your-server.de>
+References: <20261130221610.Horde.eFHjZseA5_cEXfOmVYWbspd@mail.your-server.de>
+Feedback-ID: 201311995:user:proton
+X-Pm-Message-ID: 6a857df5efe8615bdb1b22503b77b65a9e222c1b
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -51,112 +64,26 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next 0/7] wifi: ath12k: fix MLO active-links handling
-To: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>, jjohnson@kernel.org
-Cc: ath12k@lists.infradead.org, linux-wireless@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261118025520.39269-1-miaoqing.pan@oss.qualcomm.com>
-From: Jeff Johnson <jjohnson@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261118025520.39269-1-miaoqing.pan@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 11/17/2026 6:55 PM, Miaoqing Pan wrote:
-> mac80211 calls drv_change_vif_links() and drv_change_sta_links() for
-> both valid-links and active-links changes. ath12k does not distinguish
-> between the two, causing WARN_ON/incorrect teardown in change_vif_links(),
-> inconsistent vdev state in the chanctx callbacks, and silent
-> firmware miss in change_sta_links().
-> 
-> This series derives link object lifetime from vif->valid_links and
-> sta->valid_links, which mac80211 updates before calling the driver,
-> instead of from the active-links sets. A STA link vdev keeps running when
-> its link is deactivated. The active/inactive link state is programmed to
-> firmware with WMI_MLO_LINK_SET_ACTIVE_CMDID, sent to each device that
-> holds vdevs of the STA, and only when it differs from the state last
-> programmed.
-> 
-> Patch 1 adds WMI infrastructure: the response event struct,
-> WMI_TAG_MLO_LINK_SET_ACTIVE_RESP_EVENT tag, and the event handler
-> registered in ath12k_wmi_op_rx(). The handler only parses and logs
-> the event at this point; delivery to the waiter is wired up in patch 7.
-> 
-> Patch 2 sets CTRL_F_OVERWRITE_FORCE_ACTIVE_BITMAP and
-> CTRL_F_OVERWRITE_FORCE_INACTIVE_BITMAP for FORCE_ACTIVE_INACTIVE, so that
-> firmware replaces the force bitmaps instead of accumulating them. It also
-> copies the AP MLD address into the command, and fixes the
-> CRTL_F_DYNC_FORCE_LINK_NUM typo.
-> 
-> Patch 3 fixes ath12k_mac_op_change_vif_links() so that link vif lifetime
-> follows vif->valid_links. A link that is only deactivated keeps its link
-> vif, and a disconnect (valid_links == 0) removes all remaining link vifs.
-> 
-> Patch 4 makes ath12k_mac_get_vif_up() skip links without a channel
-> context. A deactivated link keeps its vdev up in firmware but has
-> released its channel context, so it must not be used to derive the
-> target pdev. The WARN_ON() in ath12k_mac_get_target_pdev_id_from_vif()
-> is kept.
-> 
-> Patch 5 stops clearing is_started for a STA vdev in
-> unassign_vif_chanctx(). The vdev is not stopped there, so the flag now
-> keeps matching the firmware state. assign_vif_chanctx() then compares the
-> new channel with started_chandef: if it is unchanged nothing is done.
-> Otherwise the vdev is restarted on the new channel, or stopped and started
-> if it is not up. Station removal clears is_started once the STA vdev has
-> been stopped, so that a reconnect on targets with vdev_start_delay starts
-> the vdev again.
-> 
-> Patch 6 fixes the bounds checks in ath12k_mac_mlo_sta_set_link_active().
-> The vdev_bitmap and inactive_vdev_bitmap arrays are sized by
-> WMI_MLO_VDEV_BITMAP_SZ, but the checks compared against
-> WMI_MLO_LINK_NUM_SZ. Both are 2 today, so there is no functional change.
-> The checks now use the constant of the array they guard.
-> 
-> Patch 7 makes ath12k_mac_op_change_sta_links() create link STAs for
-> sta->valid_links that are not yet in links_map. Link STA removal is
-> still left to STA removal, as firmware does not support it. Once the STA
-> is authorized, a link holding a channel context is active, and a link
-> with a link STA and link vif but no channel context is inactive. The
-> result is compared with ahvif->fw_active_links and
-> ahvif->fw_inactive_links, and WMI_MLO_LINK_SET_ACTIVE_CMDID is sent only
-> when it differs. It is sent to each device that holds vdevs of the STA,
-> with that device's links, and the driver waits for each device's
-> response, except in the INACTIVE_LINK_NUM case, which is sent without
-> waiting. If a device holds some of the STA's links but none of them is
-> active, the update fails with -EOPNOTSUPP. If the device crashes while a request is pending,
-> ath12k_core_pre_reconfigure_recovery() releases the waiter before it
-> takes the wiphy lock.
-> 
-> Patch 7 depends on patches 1, 2, 3 and 5: it needs the response event
-> from patch 1, the ap_mld_addr argument from patch 2, link vifs that
-> survive deactivation from patch 3, and a STA link vdev that stays
-> started across deactivation from patch 5. Patches 1-6 each apply to the
-> base on their own, and the whole series applies in order.
-> 
-> 
-> Miaoqing Pan (7):
->   wifi: ath12k: add WMI response handling for MLO link set active
->     command
->   wifi: ath12k: send overwrite flags and AP MLD addr in MLO link set
->     active
->   wifi: ath12k: fix ath12k_mac_op_change_vif_links() for active-link
->     updates
->   wifi: ath12k: skip links without channel context in
->     ath12k_mac_get_vif_up()
->   wifi: ath12k: restart STA link vdev on chanctx assign if channel
->     changed
->   wifi: ath12k: use WMI_MLO_VDEV_BITMAP_SZ for vdev bitmap bounds check
->   wifi: ath12k: handle MLO active link updates
-> 
->  drivers/net/wireless/ath/ath12k/core.c |  15 ++
->  drivers/net/wireless/ath/ath12k/core.h |  25 ++
->  drivers/net/wireless/ath/ath12k/mac.c  | 335 ++++++++++++++++++++++---
->  drivers/net/wireless/ath/ath12k/wmi.c  |  54 +++-
->  drivers/net/wireless/ath/ath12k/wmi.h  |  11 +-
->  5 files changed, 405 insertions(+), 35 deletions(-)
-> 
-> 
-> base-commit: 4016f6c3149e7e3faccc1654db6a3030c069383a
-pw-bot: cr
+Hi Martin,
+
+Thanks for testing v3 so quickly, and for the Tested-by.
+
+> - At 80 MHz only with a retry count: with --retries 3 the frames arrive
+>    as VHT MCS8 NSS1 80 MHz, also with short GI, and most first attempts
+>    are among them. Without a retry count, i.e. a retry limit of 0, no
+>    frame reached the receiver, although the TX report says retry over
+>    for each one.
+
+That's odd, since with retries the first attempts do arrive. Ping-Ke,
+do you know of anything on the 8812A that behaves differently with a
+retry limit of 0 at 80 MHz? Before this series VHT MCS8 didn't go out
+at all, so I'd leave it as it is unless there's a known cause.
+
+Ahmet
+
+
+
+Sent with Proton Mail secure email.
