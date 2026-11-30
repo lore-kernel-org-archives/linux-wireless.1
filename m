@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796060059;
-	b=XjRbyT0hfMSblug4NTrgSzoGlfXQ2N2MOZYP+6cjlcSlzLDX0VAz8hFiIEuFbYUR9jp6
-	 tucAEQuSJ2c8nol+0WpMmLD1G/QDlbpByQSZ6nSxuIvYld2jWwVC5ca/HxajP2gVqqCKq
-	 C9YvSW+j93rjHYDJMwwBzgoa3A9g4lgjGZLbX2LlMxRqY/PpTlTo571NDZweSGAkvaLzS
-	 8j90QaeUmFdCtkq70ugT0CgGR2iN7Xd+5ZfVVRTzlrBUYXARtjgldOjxrx1yIOFoLAmuP
-	 fGpC9U6SfkwzQ/wYdoL5etOOUWXRYD6520xQM3CHg64O5AY3Miy8Mv5WD/NhihIfeyw==
+	t=1796060060;
+	b=CRJX2yU3Htwq9bjOxerjHfK1p1qCptk+pnWkCKmlvhIksxyXbAoiuqxQFQq+aPLhyRa+
+	 xYYfsPzAy5JWv3IT8SEKQX8V6tg59EBOzgiUj/CJJ4Xm9AFGX73a0h+lTqN1kWbeKLxBW
+	 sHL3ZSCN0fUP4mtRTiKa6XWrvUXu4sRb310fp9dN4C+JVtaUaZgCh7R5SHsoXtL8SzUwQ
+	 66sU8kxBUz0X++Y1UpUJsuYHVmp2dqIy5sTK0wM8t6Xd3VFrZhLeXj2ZbygMPB+hxENIw
+	 PHiTbecKcKnUZYksN7N+K0gCX3ZdhAJ1rViU9ESlibQX8azxKKYyaYTfCZ2cfKlwBJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796060059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
-	b=P1NUh1tn+9RY3zA/FuB3BERCiZ0G6raAf/EA+Z5w/hBbNjD5n8SSmBo283tQDtMyVJxY
-	 LL91/+JNVjKDPcbpsLfE7WPvZMkMnDtiHyJC5LGD13v7Sf6GBwN453xwDx29IBW+0Pfsi
-	 aZL80UZIsZapqG3Zou5+/JVJgnS7H0ZmZ1bi3OXklmIGxYt6+e/3TORUDULop8YlGipMy
-	 2m4XDZKI5lM9wtlgDZCxzrZxquJRLbS8SPO2HEsmYdetzfjt2wDkLp8OTL8FOUNzZsbBs
-	 AXgrkHYpAxYHrNv/6487HS+ml2sjUiZsVWOaXRPbj029uJxZSw3BLl0N724lS3jtIbQ==
+	bh=CFtAbBiCKf5vzzpTw9U/CWh4J5YFdfajGBX/BYMFpmI=;
+	b=EhDg52KcP8gIxaiF2zLGOmW49AylRjO1yHkI8oKDYCAQ9GNKsXWnlOtTzT8R18wr7FeD
+	 QnUBPSjoVVdTdb/9IRgZ4WaBBETy3AZbQ52U/ZJpmpuwMlk1YVI6UyLyqLjIuZIACuO1e
+	 Sju9P53qb8ujN2/lC+yA7WdKBYRMhLecJivlN/G/7lpeWpK2fyJ8Fds5OGZTtLmGzPZ5E
+	 lPVb/DhGmNgmdkdYDmcNuGC4HP6rVGBifAeHbWZYdZO+S5+UwhVerV/i0oubOJRF935HN
+	 AxDXL83cUJtH+paGaa9R+8aWIZWq9LLSgSPtkbjdzFXhRGq7AFVl6V5ZtDfe9PtU0nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPDBJgs9;
-	arc=none smtp.remote-ip=209.85.210.66
-Received: from mail-ot1-f66.google.com (mail-ot1-f66.google.com [209.85.210.66])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVN1tgqZ;
+	arc=none smtp.remote-ip=74.125.231.130
+Received: from mail-oo2-f2.google.com (mail-oo2-f2.google.com [74.125.231.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03ED606A325
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 17:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03ED606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 304AE606A336
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 17:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 304AE606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPDBJgs9
-Received: by mail-ot1-f66.google.com with SMTP id 46e09a7af769-86156cf8a7eso8306029a34.1
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 09:34:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YVN1tgqZ
+Received: by mail-oo2-f2.google.com with SMTP id 46e09a7af769-849c2965b9eso1919424a34.1
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 09:34:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796060058; x=1796664858; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
-        b=vPDBJgs9xQmSgxqBvwzz6TnJwX46/n105lLSMAgzRDGgEhJtZdUk7IVC2KEMqK4dF0
-         AvrRxcAsSWUMgNm4akRGBqcvM4ckaSHjDny7SD+bpmdFiOXBRktiuSRbu9bczBbrT0LY
-         Yt1o+qXXK2Fy4qADemX+Wr9XJfBNTR/JS0MOtxEf9dL5AXuOfjiwWSnx556X9AB2m3jX
-         zpd62JOyekLJ7fYwpVQY2JMvZFzuvMKXONAoey7wpNJyqoLLkUKWw3Al4j9kXhzocOmy
-         auxnz/0Zv63tOLr4ap2EvcHoVJYP2xQnaxJXfLhCtuaWGvRmFYBEfJOaX1jZTfi6rdBR
-         yHCQ==
+        d=gmail.com; s=20260707; t=1796060059; x=1796664859; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CFtAbBiCKf5vzzpTw9U/CWh4J5YFdfajGBX/BYMFpmI=;
+        b=YVN1tgqZAXbWpGnjcdlBHnVuVTZnMdo725F+JV5NObNht0Ckta31DM/4SFy8q8FPpr
+         MaMxa8NM9edtsoasUPQoZ7I/gsr4XooT3Qb8yRg8tuZvuUTx2/Wkaenyz9c+7qXXAPEF
+         C2E3fdLZrSFuGE9p5qoVfyUCykVQjOLx5sslJioMQvNv2GSrYCp8hZcaKsIonXP+t+Zm
+         yg83BYW/tV/K4iA7OetiBf+fDNr7fqcR8Ho3XJ+OrZsXy2O1yBOC3j7lORfJHcsA6TfX
+         GkgXptUpdrmawmonRWqp0jEvTq88ZdU3KGJe1b7MTRhhkkRCqyJUJ9KvWdBETbOXjgnU
+         +Igw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796060058; x=1796664858;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Al0EjfZl3MHf59c8huSkGPBcdnyYiW0dTNMChSymcLk=;
-        b=AOiQrOz6bvAJXwW7xCiG8HI3ocP+Ayufa+YYjXOP+7rxPJ1qqHTjJqJxka278NY+SW
-         OykiYBjGdueyUVCm8eYx578/TZ0fDFVtOeD7cdx61ZUYYagPaumu5oJOIXhn6oEMIpyG
-         1AWd+aYbBjSu79Y7W/liJaDQcnfpn7/JZSqr5gnH/9RWNpF+r/EZL8JohxlsmOh7lSPu
-         GxrytRmpenIrcRq0WXFSmAajEcV0WU60cUS61KbtXjRJoD5oJj0Zv20rqK2PJM5quUuk
-         +Wyk5OKrvHykE0Zdc9f1IVV1JPRVoLHurrHg8owt57Qd8J/AiYB/qH+8jk9C+LYmLkoJ
-         Ct8A==
-X-Gm-Message-State: APuU4Z8mZA2JL8AJgwQaqqzOyuPGtmCpiRDCJoMaAzsIj3p73Ep2as0V
-	FUnmImXhtF6ytj4VqST81Bjgnu1wiPdip1Ao0LhwQ/xP2aA5iLt2DWpr
-X-Gm-Gg: AZFdTZdif+InxlFLfNl67p40BM3WDSVA0xORbZOc9RHDvlTUn2jaG8kersgpuH0SugG
-	ddDzAA1Q0gALzSXyvbTyKZxNEQAauTGnEhtpRwkCfEtoyuL65w8dQ7xIm5y7eE7oE6u6OOHNIZK
-	IR3sbAJkmhgBBHSUJoCgkv/WqhTI3lpa/F9Gz9mp0akZ79kQzPAaHiXps1mFvc6o3gK4r1VJXfs
-	f8/nY7zSCsPyNN1p0RqWe8sloSAt45bb6s+4P3iwlNZUKMXCUgaNmGBU46ZjpI5lRXGSNXKowFa
-	pYdbXO9MJlWVRvIWrih+kAi30CZ2zVC6SscN+Zb4Fk3D7N8HuifMUEeEgTxWCyrl2a7qZ51B9v+
-	OZX/+dfVB7QwP9KOhz+h4N8ODMPCmuSifhD/cd/UVIRWda3Z4+Z5+oRwuNaZimJj5HkULCKbxlA
-	uGJvlsNdyW/u9KChDZlJznDwroXFB/aEse7gXDYUeqLx7dVI3NRgrSFaVxkJSrUbSnLnySRQ+uk
-	Tbdpx74s492nr/eVHByUAhiTtRrWxz1pA04o+WTDn/SdECWuXTDbuLWJXuWmdvZFg13U1L8dWQx
-	/LKx54rvKqzsvp9Yt1Rlxk26BCQgnJ7AxcTjwPRXL2gaFvO5W/MBQq8ThUc/2zqta19+KCocy2d
-	9jVZ/YR32MP/nvuuv7Us=
-X-Received: by 2002:a05:6820:7083:10b0:71b:7a73:de5d with SMTP id 006d021491bc7-71b7a73e5d1mr8953048eaf.17.1796060057886;
-        Mon, 30 Nov 2026 09:34:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796060059; x=1796664859;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CFtAbBiCKf5vzzpTw9U/CWh4J5YFdfajGBX/BYMFpmI=;
+        b=rrggXn1yGK9TETyH9cvhKb33Ngq8elwtZRBZFYp2fA+dBHqJrq4Osi5yJsGF7APesK
+         WMIdJsFUC2lC73T8QSYXVOANDh88PrwBjf6AyVbTEpr/C/b3RzJO6s1Ql6i4fD2xu5Ps
+         7wyxV5/M++vNMftYYTO9DkjPKFWmjGdSL2Un8LCJLjx62bhS0g0WnHgb9+qMWeNFQll6
+         Q2kg0rFjShZ3cYWpzdxWriPFx0JAPID92pe227lt9Az1Xtcx2II1FSnEdB268JdJBDNz
+         RXut1PzZRjy1NawyL6UbKWgVLEBSjuajhXkBcwcZ+uGJLhrN4qUaFbr5m+vi81VJ4/3Y
+         UWLg==
+X-Gm-Message-State: APuU4Z8OmcrCYgtFqRyN+s/l60vSQPU9XQWa3Cs/LMtcubu7ZgzG/mjU
+	bLCcTyeQLLgoQd8LeRrY0lSoheYfEfghZY9LBrxh/0KW6+mcVMvEhaxn
+X-Gm-Gg: AZFdTZeVyD/HhjAqflo3O2uQatNNEvQ2z/4Q16NGKkAAGUhhsUQ+1U/EOJRuJg2lv6Q
+	b+BRsuX/+8Aev/rgbj1SHuv4zImMO61P87Lm6Y8wHVL6xU8TEeQcC7UzTGlxQ4naenKUh1yJSP6
+	ivgLnG1+v+xiBxHXfJUw9Ls5WoqnQ2IzFH/u8eG+V5iuJLschXHctsE9hzFafBMAbU07jHRE7Ku
+	Ysiv+A3Vhoo9QGiQyz26OVR8k7uA18/s8/ZvtxEqfI6ds8bkRhRy2GIvxmQYmcavcdmh4mXQRYA
+	jIt4NXOZ0fpswG1GkCa/L/S1azpUGOx6UAyWoLksgO+a8G1ecVTVR4xPI25J52aGETjQFD4ozMM
+	xeS2poXHYWngF5YjIzhIfsVGDUPScW+6TGmE//JtNJi2xJXfnlqXQlYojhFQvkfBzrAvlSpR278
+	3GTQGeyDa3gUzan4X22bzH2cjl7LPCKLH5mcBM/ItuS5/vDGUqHY6dNOkVROZgwPAzkmh2ZTcm/
+	DqhGGbJxdoDDZxXIpLiSlcmEpBK/IKYrinkqRTgK7waAM217TrsnE/un5i3lArX0YAVHQA1uPXX
+	MlxNbZOZ+dP9Ex9urOr0ZvJl/TCkBd4NwoVUytSrmfDBDqPjHu1+VLlgL8IbbqvYH6y00EzGTKB
+	2oJeI6p95C1OraItUw2M=
+X-Received: by 2002:a05:6830:44a7:b0:845:8d86:9f7f with SMTP id 46e09a7af769-86315622239mr35669013a34.8.1796060059168;
+        Mon, 30 Nov 2026 09:34:19 -0800 (PST)
 Received: from [10.10.18.223] (wsip-64-207-253-118.tu.ok.cox.net. [64.207.253.118])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdc75sm26121126a34.8.2026.11.30.09.34.16
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168bdc75sm26121126a34.8.2026.11.30.09.34.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 09:34:17 -0800 (PST)
+        Mon, 30 Nov 2026 09:34:18 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Subject: [PATCH 0/4] wifi: mt76: mt7663s: less work on an idle link
-Date: Mon, 30 Nov 2026 11:34:12 -0600
-Message-Id: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-0-a3eab86bbd8c@gmail.com>
+Date: Mon, 30 Nov 2026 11:34:13 -0600
+Subject: [PATCH 1/4] wifi: mt76: mt7615: count beaconing interfaces again
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,10 +94,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBtoO1DsVcSPzmQa0FYSlYF49
- 8HeBd4NxipskNwNypeY1ALJhcbBtOQyMwpBchB9bEMIHepbT0ZbeKVa8NztUM6blBm3o2vRSCo
- KrYwT++ipp1efMzQOduWPfP/VMD7PD4ocXDh6AAAA
-X-Change-ID: 20261117-rbrue-sheldon-upstreaming-mt76-sdio-idle-ce020d9d39aa
+Message-Id: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-1-a3eab86bbd8c@gmail.com>
+References: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-0-a3eab86bbd8c@gmail.com>
+In-Reply-To: <20261130-rbrue-sheldon-upstreaming-mt76-sdio-idle-v1-0-a3eab86bbd8c@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
  Sean Wang <sean.wang@mediatek.com>, 
@@ -107,73 +106,113 @@ Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Ryan Brue <ryanbrue.dev@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060056; l=3185;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796060056; l=3523;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=w6npckWZH/Sbhi9xll6eK9zEiyPAbiuyDPuj1udbaaI=;
- b=87MZKPmR+WL8aqB+oXPIJiCcbvz9O3lOq8yEWRE4Ctki9JUQ8hDmpqY71ZXa9H5t/nd+93vF/
- jRQUOADCf27AntA3VXJzY8tEvCjVrUWSS07QsvHloy6cauiAkQAldHR
+ bh=vEfV8jYCfFc9oBilrGG3/rdMQR6LCyEizqvSS/796xQ=;
+ b=ImIFuR0BIgCKo38hloICDhBYkAk51zVMrQTuE7CgVpzVnNnpKznI8EPc2WsRpUJQcqDRdQ2Ox
+ jrlfymuDNgLBSvO1WFw+IJ/HOK3ji9VOC4kQ/p5fJzRPEuUJvL7FGIx
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 
-On an MT7663 SDIO module (mt7663s, an Amazon Fire TV Stick 3rd gen,
-MT8695) associated to a 2.4 GHz access point and otherwise idle, the
-SDIO host took about 6200 interrupts a second, and the CPU frequency
-changed about 90 times a second as the FIFO txrx worker kept waking.
-I found two causes, patches 2 and 3:
+phy->n_beacon_vif is meant to count the AP, mesh and IBSS interfaces.
+When a station associates, mt7615_mac_set_beacon_filter() leaves the
+firmware's BSS power save and the other-BSS beacon drop in MT_WF_RFCR
+off if one is up, and debugfs refuses to enable runtime PM while one is.
+It was counted in mt7615_mac_set_beacon_filter(), called from
+add/remove_interface, until commit 4bec61d9fb96 ("mt76: mt7663: fix when
+beacon filter is being applied") moved that call to BSS_CHANGED_ASSOC,
+which only station interfaces get. The count has stayed 0 since: with an
+AP up, debugfs turns runtime PM on and off freely (seen on an mt7663s
+with a NetworkManager hotspot).
 
-2. The other-BSS beacon drop that mt7615_mac_set_beacon_filter() turns
-   on at association is undone by the next configure_filter call, so
-   every beacon on the channel reached mac80211 (about 300 a second
-   here). With the bit kept, it is now set only while associated and
-   cleared while mac80211 asks for other BSSs' frames (monitor). This
-   one affects the PCIe parts as well.
-3. The SDIO status worker was woken on every queue pass, with or
-   without completed entries. mt7921s shares this code; I could only
-   test it on mt7663s.
+Count the beaconing interfaces in add/remove_interface again, without
+the beacon filter MCU command that commit moved away, and clear the
+beacon drop when one comes up. A station that is already associated
+keeps its power save settings until it reassociates.
 
-With both, the interrupt rate falls to about 3600 a second (and the
-status worker's wakeups from about 1100 to 200); association, ping and
-a 40 MB download behave as before.
-
-Patch 1 comes first because patch 2 makes the beacon drop stick: the
-count of AP/mesh/IBSS interfaces that should turn it off has stayed 0
-since 2021, so without patch 1 an AP brought up on the same phy would
-keep dropping other BSSs' beacons. Tested with a NetworkManager hotspot:
-MT_WF_RFCR bit 11 clear with the AP up, set again after reassociating as
-a station, and debugfs refuses runtime PM while the AP is up. I could
-not check the AP's beaconing from here (no 2.4 GHz receiver at hand,
-and the world regulatory domain doesn't allow a 5 GHz AP).
-
-Patch 4 came up while trying runtime PM: switching it off through
-debugfs left mac_work stopped. A related question, without a patch:
-with runtime PM on, mt76_connac_power_save_sched() cancels the pending
-mac_work on every activity while the chip is awake, and on this idle
-link mac_work then never ran (0 times in 20 s), so the survey, MIB
-counters, SCS and the tx status timeout stop. Is that intended, or
-should mac_work be cancelled only when the chip goes to sleep? mt7921
-and mt7925 have the same pattern as patch 4 in their pm_set debugfs
-handlers; I have no hardware to test them on, so I didn't edit them.
-
-These patches were written with the help of an LLM.
-
+Fixes: 4bec61d9fb96 ("mt76: mt7663: fix when beacon filter is being applied")
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
-Ryan Brue (4):
-      wifi: mt76: mt7615: count beaconing interfaces again
-      wifi: mt76: mt7615: keep the other-BSS beacon drop in rxfilter
-      wifi: mt76: sdio: wake the status worker only for completed entries
-      wifi: mt76: mt7615: restart mac_work when runtime PM is disabled
+ drivers/net/wireless/mediatek/mt76/mt7615/mac.c  | 15 ---------------
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c | 24 ++++++++++++++++++++++++
+ 2 files changed, 24 insertions(+), 15 deletions(-)
 
- .../net/wireless/mediatek/mt76/mt7615/debugfs.c    |  7 +++++
- drivers/net/wireless/mediatek/mt76/mt7615/mac.c    | 32 +++++++++-------------
- drivers/net/wireless/mediatek/mt76/mt7615/main.c   | 28 ++++++++++++++++++-
- drivers/net/wireless/mediatek/mt76/sdio_txrx.c     | 14 ++++++----
- 4 files changed, 56 insertions(+), 25 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261117-rbrue-sheldon-upstreaming-mt76-sdio-idle-ce020d9d39aa
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/mac.c b/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
+index aad232c5a6fa..3d7128cdca8b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/mac.c
+@@ -2273,21 +2273,6 @@ int mt7615_mac_set_beacon_filter(struct mt7615_phy *phy,
+ 	if (!mt7615_firmware_offload(dev))
+ 		return -EOPNOTSUPP;
+ 
+-	switch (vif->type) {
+-	case NL80211_IFTYPE_MONITOR:
+-		return 0;
+-	case NL80211_IFTYPE_MESH_POINT:
+-	case NL80211_IFTYPE_ADHOC:
+-	case NL80211_IFTYPE_AP:
+-		if (enable)
+-			phy->n_beacon_vif++;
+-		else
+-			phy->n_beacon_vif--;
+-		fallthrough;
+-	default:
+-		break;
+-	}
+-
+ 	err = mt7615_mcu_set_bss_pm(dev, vif, !phy->n_beacon_vif);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
+index 175e847f49ef..a7ffb3af9b9a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
+@@ -176,6 +176,18 @@ static int get_omac_idx(enum nl80211_iftype type, u64 mask)
+ 	return -1;
+ }
+ 
++static bool mt7615_vif_sends_beacons(struct ieee80211_vif *vif)
++{
++	switch (vif->type) {
++	case NL80211_IFTYPE_AP:
++	case NL80211_IFTYPE_MESH_POINT:
++	case NL80211_IFTYPE_ADHOC:
++		return true;
++	default:
++		return false;
++	}
++}
++
+ static int mt7615_add_interface(struct ieee80211_hw *hw,
+ 				struct ieee80211_vif *vif)
+ {
+@@ -237,6 +249,15 @@ static int mt7615_add_interface(struct ieee80211_hw *hw,
+ 	}
+ 
+ 	ret = mt7615_mcu_add_dev_info(phy, vif, true);
++	if (ret)
++		goto out;
++
++	/* a beaconing vif wants other BSSs' beacons and no runtime PM */
++	if (mt7615_vif_sends_beacons(vif)) {
++		phy->n_beacon_vif++;
++		mt76_clear(dev, MT_WF_RFCR(ext_phy),
++			   MT_WF_RFCR_DROP_OTHER_BEACON);
++	}
+ out:
+ 	mt7615_mutex_release(dev);
+ 
+@@ -267,6 +288,9 @@ static void mt7615_remove_interface(struct ieee80211_hw *hw,
+ 
+ 	mt7615_mcu_add_dev_info(phy, vif, false);
+ 
++	if (mt7615_vif_sends_beacons(vif))
++		phy->n_beacon_vif--;
++
+ 	rcu_assign_pointer(dev->mt76.wcid[idx], NULL);
+ 
+ 	dev->mt76.vif_mask &= ~BIT_ULL(mvif->mt76.idx);
 
-Best regards,
 -- 
-Ryan Brue <ryanbrue.dev@gmail.com>
+2.56.1
 
