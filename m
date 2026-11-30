@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079225;
-	b=4VG5iTXlrG6iwzgjxGVOhrWNWNAjAXLS7a2iQNqRRW5rXs0g1XgaffcbpoP1z/BusdGA
-	 kD7gRKpdnscafof0W2y93SlShYTxeM77I967pP6cprPHy9X+sHNrKn/uTPSLOPS+rSXVp
-	 furZdyxlGSmHadz2gx2YvFWyQ1xvLbq+l1WZ2Q7nnp8tP42ztIivfxZ1XbqQ1OOAaLX15
-	 N+E1RXPKQ5E60kwaESN79zLVT+OyLWGNeW+Eok+ecQmYqoQfIyQlsTmCjb2z+AffRT1ND
-	 WMaBYIRgWCZFFW5xTS0K9t3++aiVfi7opwwyadPlD0N3qmuTMSUXKKtJWTf3RnabOTw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079225;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=dEye92UdeKyLkwfQiTootz09mETST5QXTH2nzUpK8rM=;
-	b=obenXBw6wkO6g3cfrEmN5hzEAuxKqX3Sn1Iz6Fjwi3izgZKIGyirXpZgjAajA7WmpptZ
-	 YWOj1haGkGKFKyfQs0ZTFYUKMUnRWrOA/dO5r++DZ7q7edMm5HUWQL2Zde1/EyaQKaK4c
-	 fB5obV/RYQ2wpvfZVz1B+XNwRoXtutj3EDVSRB0d/6KCTAyLhX6+G7Nwe7o5pR9PWSbw7
-	 a5Uxm2wDeOeqDzCRXt/TUClqOhNNxcTt9RyllBB9ZcQHKuJGgM13PJlLEWwuYp8YmFENx
-	 sCGVu/VMtGxZ/fs+p77sNd0PJipRU3BbvVzIeiDZnKQvy+nBsucln8dR3s311oz1Rgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOdQVO6E;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796079354;
+	b=t4DSJ0toGldkzyUYPX1OD0KoJcg+zTB/F+HVpUPH11Nf/Rx+6gmIwV7+BxJSW1Su/3lo
+	 O7e89nml+xws7EmntLlF5x13tnxuPh+mIK3ek4F2dJRB754l4C3ztX+bNaq1FVibNRvq8
+	 9ZJgnnw58qzAqevJ+xE5MukJdrjdND8kNTm1XkQbZNw4GOby1TmSIeb/9WoiE1Rzhg0dz
+	 wVQ7GdMnVlE9UoSvJJoDDamQOf6U/SmBloQdXlnNlHYVH2Z3rmc0uBgZLuCLvtgZGCZsG
+	 KyU+RrQF1M8brHarYICGbRjbO92OVZVvJE9vy390teCfZzVAfYsaRrsnWE+gqVljlig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079354;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sXXYp4QFIKDX1J9iG4OekeJIwispMur6a4G7tNT+i7o=;
+	b=oXKaqNUNwlzBbeQr13oEp9r1Fun/r08bHMLQlgE01Dh9ja+Hc/n9mNVjPNzARDh9lBxF
+	 mqanCCKQIDiV0TctHCtxpbQ3QMw//9UY04F64Eg5QFs9dOCh0Dj1mku3kd3ZXHe2pdO4l
+	 nDc01u4ZUQvn24AqSY6gtFs15c41PwEKODt7lXYF+knic5u4ScZgo6o4d3JDgqxSI12h9
+	 22ayFkODNMXua215wljFY4Mqjv003rHzMvAJSN3tmt5MjeP9mnNwKxmpeORmO/J/kua1R
+	 IzeIvT1DLCaYbA0SlNu7bfBPOB7RKorMdSV3BL3gfUqAmbXe4J5F5ReZ4Uan1znCAHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1v0q24W;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AFB606A320
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 22:55:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C1v0q24W
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796079353;
+	b=n9inJAKvZ2Vd7GP5eMmZx9ykbHcENo1+mR5bnAmzoreRPp4UIYRF/eFdK1hhIHk/c0o7
+	 tHNDL90mFrYiOGn7pCXBuayGDp6eK2ZpomTPS85s38emHF3GkzV4N3lGk10LpVF8Tv81v
+	 ax3jlP3YToCzjEz4CVNcVNgZQiEEfnfVHBGSnOrd6E3ZTfzbaIeZK0sJRq6WiOk94tT71
+	 4mFO/rXrVN/hUvAmL+Uo5rAaoLRkrOKle1oPRTqeBfrIhab5FHSUJHtaZVH0udQdt49bu
+	 6LvFxKLv+/K1MTKrquvrSlPApkd8CNSki2mh5SSk2IDK68Oadllxm5O1FGxis107f0Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796079353;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sXXYp4QFIKDX1J9iG4OekeJIwispMur6a4G7tNT+i7o=;
+	b=S313k2kyTulOGb3ls1F3QsrVa7O3F00L8kkpA2F8ivz8YhJFpAYIwv4HK4CjRSIGHAjV
+	 WZT99vPOFqsMkw1JTRPE6YLhAAUIyPaojYgyEcDC/14JqCyIstW9oUy71GJX52tnTuzn3
+	 PouEI237hCvB7Wx1F2BM8m8tRlU8kpPSm+gvnj59Cc6DmmfV4wVC7dCLkwtN3daWYYQiM
+	 3acI2Xb6TjvYQDTg9MZJEjwtnh2KIxwIAhJl00CLH8bp6uCH7O38irFjUZH6ZFTyjV2R/
+	 PVr8PVNnQb1qzmesb7WHUvLIZHPUUY8kxE+1haQw8CMhM/uQDuxe3espZ70PbK9yMjA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B6E606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 22:53:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOdQVO6E
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso79443635e9.1
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 14:53:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796079224; x=1796684024; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dEye92UdeKyLkwfQiTootz09mETST5QXTH2nzUpK8rM=;
-        b=XOdQVO6Eg8MBp+aaUgL4JvCEnTYJ+U/xzpml+Pv22MLWBpcLubBjGJcjNfhigO7SAZ
-         gZ2KxnhQXhrzGoe82xE4wk5pXx8H8jxEBsgU/2cq1I7/cf2773R1jLcs8yvW1wriI/8V
-         3uRb1roGawQ3yaHsEEM0W4QhAo4R6ZDs7ngJOC2hFd5ZLBvb+wILCDZ9X9ESjszX1KWU
-         jOaHu8AtP9rx8SxzqWukpdwWkGunQK+Tipg/Un23HcmFnG9a9JEPCz/9CMW1d66iVzi8
-         EgdOWc7my6HitEj41BoblhUD6d8TMO4wkvnlNNiGOYYp58YN9/V3OcIckK6qDOii1qhl
-         FbSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079224; x=1796684024;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dEye92UdeKyLkwfQiTootz09mETST5QXTH2nzUpK8rM=;
-        b=BSugTY8VVPOGqTQVskNilMXu1sc/KD4tt1+0bNJS6fxVJqOmATYkxwOHbRk8vxbZxl
-         3Z/ocRXXKa31j6vA4o+zd5ny/HyW2AhZrsgnxp8nSzMY3PxDqfW98Hoo7YLs3n+NNBGu
-         F1+sbctRS3/djKtP+JapogH2gP0V/ZzS5xcY4w06g8N+bu3JoIYu2OIfGyl6zoBkP0O/
-         Q48KBpwS+HjCTBFdsAnyswEYxb7FBCtLft+4M6zQoo8BEQdQ2MPXpnOP053reyWVe2ml
-         ZOICFDrvbGukBVDe2kMBK9Jw5nIDfvu9WkrA9q6H4a3L9YI/tczWjHq/SgSwVQcjjtZ6
-         qfsA==
-X-Forwarded-Encrypted: i=1; AL+hErEKf7zH9xH8Ys49atk4y1BjD60J8IZ+hdT1GuHn44mQeoAM6VmJuhrw0fARsF5UmdCkemXqDHfzXJLVZ6b8lw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Is9rx8ZYQ0XzIhxIg+zmjkfb4opzTfewx2RY1oWRsJ3wuTyeV
-	Q7TQ2DRZN/tyE+2JsxFPDENm9IFOpcC46QdIuEOyC+Mwubl2BxLWlME6
-X-Gm-Gg: AZFdTZfQzO4du0YrMa1gxMoKRbjF3z0liN8loc42tkg4lMeMxg9vnW0jqLOHE+5XCB0
-	i92PmRMsKEsgIxnxufeNsslYZmJMcRb9+2RdJGl3CORikMXZ8jolfESMzaaL2oN/Ul8bShGMm/X
-	PExEL10oSd2jC/+Nx3K+Q2ke9KHEq+zGSaoLOU/IQaUPDMMYkm728n41NwUNHsCFBVrae1Tlgfq
-	XVH7P5uHJph6SzMNI17HN+Mr11XTjze3RFw7PeW3s67eqjdzfXGCAOKEHecjOw/diiKAzN2fyPD
-	fVpGSxWatmWlAU4Ap/tYs+2p9v98ft33TzmmOAsPJ/DcGV3JAdY1lsrRDjDSPhTIyMjd4FF+UeA
-	XGnI8rjqlOCRTsdZ/YrmuN94k37D5SqmW39A6MneoBKffQdohJUweqAYk4NblU7Tw7PaxqWKrhg
-	1E74sOlVjSngTnY266PQOzKKGw54r2QEh+MVPpluOFUKlXE9KqVeVaKMXlbYd4SlfO5qJ9rlHGX
-	lL3Ak0XrgaZxCTB6ePqt5y1TUcHXUW1eeYsQU/PRIrLsOh0d7fGprr8eSWYaUU47vkWbpeVVrqJ
-	jqKrkRpAQvI6V/+aIUxbqu4bAL4ehgSNb0edZZ81qf6iXkDUG9ott9kgw5UGFRBmGmE5cPxGIEK
-	xxjUtOXES61GVYSIdpDym
-X-Received: by 2002:a05:600c:848a:b0:4a1:fbd2:f689 with SMTP id 5b1f17b1804b1-4bb8880993amr659675645e9.7.1796079223687;
-        Mon, 30 Nov 2026 14:53:43 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc98e876asm65650485e9.7.2026.11.30.14.53.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:53:43 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Jeff Johnson <jjohnson@kernel.org>,
-	wcn36xx@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 1/3] wifi: wcn36xx: set RX decryption flags only on encrypted data frames
-Date: Tue,  1 Dec 2026 01:53:41 +0300
-Message-ID: <20261130225341.303658-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CAFEp6-3t1sj+9ASvTX9pNKTEtao9tUMCZ7aYNZ8S8sG0NG+j-g@mail.gmail.com>
-References: <20261128233157.966718-1-vlwwwwww@gmail.com> <20261128233157.966718-2-vlwwwwww@gmail.com> <CAFEp6-3t1sj+9ASvTX9pNKTEtao9tUMCZ7aYNZ8S8sG0NG+j-g@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 520FA1F0089B;
+	Mon, 30 Nov 2026 22:55:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796079353;
+	bh=sXXYp4QFIKDX1J9iG4OekeJIwispMur6a4G7tNT+i7o=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=C1v0q24W1EQFn21jSXvnDVFRQnSaN+X1AbJ0bloMb3U92jN0UzXJgP/g4OZW4jgD6
+	 T5VtCw/X727IpDFFuUEbXDiwAczNIkGsuYDvBWpvQhTNJumrdR2u4bMgNWffjR9h6V
+	 uQ9sdvtIljb4WffIG4HpOOg6xuU91VLc6ROh4CDmATmO35A+DR4dYJgiVve8R5+CT0
+	 gVKF2e27qjqV1VWU9ouxGQRH3m2SW1mjtzQgMcSbvg8dzr5fEbSuIQrQfQop/YybiE
+	 b3/5m+pthOGpmxvI3Ob6NjPDPExyq3ko2zwE/Of9K2skBKebUTz8Oyzs9zelVx803+
+	 YZZ8q/9bPchJQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CEF1F4EAC2;
+	Mon, 30 Nov 2026 22:55:47 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:55:45 +0400
+Subject: [PATCH wireless-next] wifi: wlcore: Fix runtime PM put after
+ failed resume in sta_statistics
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -101,33 +83,72 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-c07-v1-1-0f6a0fffa96d@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqCQBBFf0XmuQF3pRX7lejBxmuNyCY7WoL47
+ 235eDiHs5EhKYwuxUYJbzV9xQzuVJA82/gAa5eZfOmDc75h8xNLWXNVhdoFaVrpzpTrKaHX9X+
+ 60kcTRphxxDrT7dC23AfI/LvRvn8BYxkEJ3oAAAA=
+X-Change-ID: 20261129-s2p-c07-336716c9acd5
+To: Minghao Chi <chi.minghao@zte.com.cn>, Kalle Valo <kvalo@kernel.org>
+Cc: linux-wireless@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796079346; l=1574;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=ePpQn9U7pBuZU/wRxHqQb6ipXeZQm9Abf7qo229mukM=;
+ b=9/vqcE7IqD/DMisFSE/ONueK22s4k1fdiJBS+YBxz461OAE6CiJHKojzlaYCCkQlG2vTobgc8
+ j31ceXbQdgEDIaH7UzH1uhabTCwH3UuMv1uhUPA3EywHSVHrmd/PjbY
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Hi Loic,
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-On Mon, Nov 30, 2026 at 09:59:58AM +0100, Loic Poulain wrote:
-> Does this cause any user-visible issues, such as connection problems?
-> Should we consider it for stable, with a Fixes tag.
+When the resume fails, wlcore_op_sta_statistics() jumps to out_sleep,
+which calls pm_runtime_put_autosuspend(). The usage count was never
+taken, so this drops a count that belongs to someone else.
 
-Without MFP (patch 3/3), it does not cause visible connection problems
-on standard WPA2-PSK/Open networks -- 4-way handshake EAPOL frames still
-pass through even when falsely marked RX_FLAG_DECRYPTED.
+The bug came with the switch to runtime PM: the error path then called
+pm_runtime_put_noidle() and still jumped to out_sleep, so the count was
+dropped twice. The later conversion to pm_runtime_resume_and_get()
+removed the put_noidle() but kept the jump.
 
-However, it is a real security issue on current kernels: because
-RX_FLAG_DECRYPTED is always set, mac80211 skips the plaintext checks in
-ieee80211_drop_unencrypted() and ieee80211_drop_unencrypted_mgmt() even
-when a key is installed, so injected unencrypted data (or unprotected
-dual-action management) frames would not be dropped. Once MFP is enabled
-in patch 3/3, it also breaks software decryption of robust management
-frames.
+Jump to out instead, like the other callers in this file.
 
-So yes, it seems worth backporting to stable with:
-Fixes: 8e84c2582169 ("wcn36xx: mac80211 driver for Qualcomm WCN3660/WCN3680 hardware")
-Cc: stable@vger.kernel.org
+Fixes: fa2648a34e73 ("wlcore: Add support for runtime PM")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/net/wireless/ti/wlcore/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Would you prefer that I add those tags to patch 1/3 in v2 of this
-ath-next series, or send patch 1/3 separately targeting ath-current?
+diff --git a/drivers/net/wireless/ti/wlcore/main.c b/drivers/net/wireless/ti/wlcore/main.c
+index 26aabf4ea127..94ad11b8d74e 100644
+--- a/drivers/net/wireless/ti/wlcore/main.c
++++ b/drivers/net/wireless/ti/wlcore/main.c
+@@ -5811,7 +5811,7 @@ static void wlcore_op_sta_statistics(struct ieee80211_hw *hw,
+ 
+ 	ret = pm_runtime_resume_and_get(wl->dev);
+ 	if (ret < 0)
+-		goto out_sleep;
++		goto out;
+ 
+ 	ret = wlcore_acx_average_rssi(wl, wlvif, &rssi_dbm);
+ 	if (ret < 0)
 
-Thanks,
-Vladimir
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-c07-336716c9acd5
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
