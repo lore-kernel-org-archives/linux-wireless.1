@@ -1,113 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057511;
-	b=FrE/cixJahFdsLp532f5aOgQU9PQphKCTEjXzq35pBTHdfTbLi+cdozFXPUF4Rkswofb
-	 L+z+ubnURyS9isIQDdCed6+PVt8vNf+qmtKGRFGPfyZ1YzjefSY9W0xRZdLUng+5CEoLc
-	 vH7DkeQ5x4k+RNLOvHFwbefiw2atiwdRNjl26xxb1F+jw1T1Hy93eOsbWKCr/7vvt4Bgc
-	 BcuFt06esM/W9KuzOZn3LEjGonEFldTNA8MiQ+kXuhPzwCGF7N7f1tVrvyKKVlFx5JErV
-	 1zB9svgQf9rjT4Z/2khUn4GTHGkSLq4cCmWFDuAxIZfApa4WdylncnFslMKo/dHGdOg==
+	t=1796057514;
+	b=O5jFtZon+0PJDzA4Q2j120JYyRBNOPl5IG+hepqV8ty0b/IBSc6deJ5sfZ/NRdCiwjDg
+	 o0S5z1XLEREDOAj3kBxAAWx2VcoYY62h113LMwC4yEcLUEYSHitDzVbYl1XGBErrfIgXI
+	 fpzx8Ro2xqV4+q6m/0gQ3GoF9qUVcrEMeyMSrwCOYcNFHTBCt7cTvRlMyj1l62C42Bipz
+	 mnU0G8tdrqbf0xK0uKF1eiTa8I6Lb97f5hkZuJf0vhidlCCMZdXBE7r7vwOoyu3QVhdZ8
+	 4MkhMtp4i1BsCfySB5pouQwus92/yAALA2Iz/n6vR7NPi/Ug5B+0Peqk0wSX3rHuoEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057514;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=+O+xMjJ8MDrSPMZ4MTxlRUusht1Xfe4ZXgHbciax4/c=;
-	b=19GIWaM/aVnX1w4JpOO8ljaV1KjeJIqskiS4yoUkXaIm3pP9ThcWnE8S9+NsXSZWgoBq
-	 QvTKH8yKGnxrvIrGjkTusW2C2mdUbz33ZcH2cBr0eUZRGBfBfYRXHaAqzff7efhijnu5N
-	 AySN0cf49t6vPdPLYQIrcevolzaabOptKFuMTi/QpNQByt4fP4XUqsMKud+UOhlqjeJUM
-	 yAy4vpaz43oENm8DJYWzpgxhIDw/y6ufw3wprY5xk9IEqxA4ZP5QPNl7nHStC1b00PydG
-	 BgLeFvfuU/EX1oTcMw2eL5hjG6ocvYdqHtvBkZSeCvfCfoiSIXoUKXjbSoquGFVtyxA==
+	bh=dm4VKg0J3RjhvMxit7jzlUa/ZKlygHKE7XqUMQ8Q2D0=;
+	b=3irRUVTgJiJFQLJglp900XY8lAtNlKz38jd2fdCVixrjbmwrF1gaNn1OZSIhiYdAGDHA
+	 tU+57Gkivb1gqnBkMQ4d/gKweHjPHo30JpP1DEPxhImZZrxbyI0PaNuAF3AD1xLTE19B9
+	 NvVvu2dIVptMDbVKqQBgA8li//MTwTL9QLk6cTOfb8TI2H8eQ4w1rbsXNFFhSoxfpzf4k
+	 mJ097ZRLlMq/RyCx3LrxHqTQEor6UphLYrcHt6Yr5bHZTOwMKpXxUaExsH/agCZfYTVio
+	 Myo8beLQplmG1AhR1h/1XmbAJOkQ/5XvLT8lVYjk3BQtyCT824oACOYIKOhHPOQuKBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="WL5tV9/0";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ofcw8bzA;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YjR1uaVV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZoJM47lt;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 013CA606A31C
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 16:51:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 013CA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332A4606A31C
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 16:51:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 332A4606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WL5tV9/0;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ofcw8bzA
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUFjvET1406656
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 16:51:50 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YjR1uaVV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZoJM47lt
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6AUG8EB41251084
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 16:51:53 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=+O+xMjJ8MDr
-	SPMZ4MTxlRUusht1Xfe4ZXgHbciax4/c=; b=WL5tV9/0s5cY1Q1UIlwV81lzyvl
-	VeR7xKBuZ+RmqUTVFn8N0fuNKvAqkONvs6g9l5YHn9FUPtGC4uaC79gSzKneZ7Ja
-	PmYD2jnvHz7+GQeLhK3Ydp+3w88svv4QbJ5JN2eKU7oPVjaoisP6klYxUttB098D
-	dVxvFxu5Pb74OPbIUup2vKP7sQXSYmpPAQfj8e47o/GeyXwWmUGxSQ/e1AK9CJ2e
-	Iuv5C9x/PhasrKYDYmu4f57bGePtr4tt8i54e/xlzmEcC4UlY48R1+X0oN7d6RhH
-	sPABd7wAI6ulUieu+PZB/BEM1p69T6XDf+d/U736Qe+zeNXvgdbub4DRoTw==
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j94jrjaap-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=dm4VKg0J3Rj
+	hvMxit7jzlUa/ZKlygHKE7XqUMQ8Q2D0=; b=YjR1uaVVjs7mt26Dg/odo0HHjlM
+	GoAFHKCfstIHoWj35LXQmgd8IfW3DYizjzs7Do4jdcux+pYBBKEIpmg8a1P9hsWK
+	YMGoofmCpRBWXskeZu6lpMe4C9znLkt/uw7VVLw0XtJ1qHM/jPlb+xownXvIGm1G
+	cBISj6Zb3iIHbGJibVo2omIoPtGfbE6Sp8f41wUlX2dQy3OXDNtSycdBILwwqrHm
+	N3H6rDt6yYnCDS3wjbBzsXD41DaNIkXVQxrRJagARpyoC/5bzromlZDZYoWOLlLN
+	43DlSLueouiY8vkqOAr516p1YPCJTg2FUW8DAzXzdhGlXlD9/HvnZ8QzQQQ==
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j9cd3g5ph-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 16:51:50 +0000 (GMT)
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71addb06a78so10361150eaf.3
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 08:51:49 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 16:51:53 +0000 (GMT)
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-6e1fc036608so5198470eaf.0
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 08:51:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796057509; x=1796662309; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796057512; x=1796662312; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+O+xMjJ8MDrSPMZ4MTxlRUusht1Xfe4ZXgHbciax4/c=;
-        b=Ofcw8bzAO4q+iqbBMHFrGMNSbpKdH9uD4XzQeNO7C5flCB28tZTWCVuO5dKrPcua8V
-         R8Bn1XlibG1Yrj+4/hMpWk/8D5kp6G2ftHd/VCL7CEcr+2seEGKH/b7KLZFTHCyCO1e8
-         jsHIaZsDm00sp90RHS+vEzW0v8rwGy7U1YEEFpelHGD7fU4WzhwXXLhiInHyExdt0xFS
-         oJTJjiRqiEcrJshXOnjd9WaAAh19Y3FB3Tvc11RXVQhgAgGD+kY+/PrdiONPxRsvc/O0
-         oE69KhDDmP6po1lXkPRwiOeCMpP4K0tWlpPZ7TxUIhdP6ExnGVhlltOS/TgYz0ZMZbzM
-         Ewmw==
+        bh=dm4VKg0J3RjhvMxit7jzlUa/ZKlygHKE7XqUMQ8Q2D0=;
+        b=ZoJM47ltxwKon55ipeoiumoK0FO2h27sbC52P4ZIRIyW2WGxWCdyhf/0EUb90Xbngj
+         26PD5nznppMrvo+PqhCos0OhOH2RkwtII6XMMkbCuoNYun/ra2CPY28MoDJQjbX3AMKV
+         hEv9qE4oRuxwp701RPyIpgufl/At2ec3lPPySrVm17VgZnzfApVnHo+xiezZCFZ7diRT
+         Akf2IVE4NxO1pwcIy1+i8CHl6PG7WFoTCkSS+rPK7ip/jMhbPvLP6xYWZb0SzvyL4lb1
+         11RWQbWk3zmFgFstqWSiBYj+/IvJilAsYo7Ix4tH4d7O46NXiyTK9TItuuHSSsJFkBsm
+         XxUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057509; x=1796662309;
+        d=1e100.net; s=20260707; t=1796057512; x=1796662312;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+O+xMjJ8MDrSPMZ4MTxlRUusht1Xfe4ZXgHbciax4/c=;
-        b=so7MGT3DK5kshKyS2hUQMmtc4MhDc2SQcn9DOgKzeJWZXbahNt42Q7CsP+LQw3Hd0z
-         7zRoSVvhEj/zqByYp06fyKosRKZcw3CKvAMNdIlVbxRs3pIUiz1Lu5eNrQGGIDZ8Pbxh
-         dnZWD5YeT+8oo4APxI2IRwL9p7D4nv4e63SwGqFr+1nZMoTuPB/YS89s2w0JMaUHSRrD
-         T0T5LiOl2qoZSKWKMAy+i144hs6PpTJhLNV5W/EcaG4z51luuM6KK+6qgZeUtL6YD6JM
-         6hC+8kwOs0Razr04KlovWopAA0rmDAw8TEfuQRSlAApkIeNzjOOMShGy4nDGw/syoPx9
-         TgEA==
-X-Gm-Message-State: APuU4Z9ywJ16YUB9L1KR4DOUd2H6m/j7e3nrhgfNzPqZwArh1r1TAA5O
-	H1xtLVITLY/hFeZOmDPbtGo2ii3yaC2cQKt7pzZOtiOs2HNopia9yYvHZvtmTFldgDJx7tItQqt
-	cedMMySS8vTabC1gc4ovQwDfWOWQiUdq/9i8QdupDE93uegsY+oXbbZ8BaVjVh9A7aIiIDWCOsH
-	amJQ==
-X-Gm-Gg: AZFdTZex6f0sFaWPn/ZMeiG17isxEzZ1We5OaqssKoG0jGDrPScXNNriu0zO3anyUqq
-	sawmW7CCHyoUq3ge7wSZrNQkGKpR13omsouwOssRlMpCXqd8kvHWrZH5YbXZIjZQcgXrRsB1Gee
-	J7sxoSIjyetgKxER/Q+r+qGnbMk7bx7sYFpBfAyKFv3huIk+9cUhvmrvuNB9sGiWfzfxH2zIRs8
-	WNZVNgW0ntk2Y5x9Lc70G2D6yrRtgJq/R0ip1KH/FPvvISybvPXefbkLxvgsbnmBDHmnEI3SYpi
-	OQj/bvQwoXskb5LGlFci3Jf+yr2xvgpJTTJv5w1218XqySA5ivqddta9WNe2fMQnFwhNI7lOKs4
-	UTHSTNObul+vxgknFundE9kQblzPrdu24kH8LimO7Innh9Lml+EyyWrmeH6+xbnwmrU/t2c7OH4
-	PWQCokhSS9BFM=
-X-Received: by 2002:a05:6820:718e:b0:71b:69a:cf80 with SMTP id 006d021491bc7-71b395ea81bmr22422068eaf.74.1796057509113;
-        Mon, 30 Nov 2026 08:51:49 -0800 (PST)
-X-Received: by 2002:a05:6820:718e:b0:71b:69a:cf80 with SMTP id 006d021491bc7-71b395ea81bmr22422052eaf.74.1796057508614;
-        Mon, 30 Nov 2026 08:51:48 -0800 (PST)
+        bh=dm4VKg0J3RjhvMxit7jzlUa/ZKlygHKE7XqUMQ8Q2D0=;
+        b=PWQcaXMOu/M/ruI25bFa+CWfneL5zRYpKahgUne92vym5u/+W6NIqTTItoa8eQIJx8
+         uNEwb+i+w8HdDriRTUQMH5uHAH1+mjRRevkOZ4gu/ye6ZwdigwOi6TBuuCSe8KnKzIPl
+         KVbgkMxo1Ye2mbjucDo73FtjuwdHd3Eohv9dtknbQNjgS/XFyhTgFNKBVEWifBzVEnLt
+         nSOZ4OrZ+JarDLO6bVczzcSGyj0I+sPMLqGCMh6nTRFB8kNXD6vdnqiXS322tA64bvUE
+         VrS95RM8seTqFTz8rfVsFm03zMrwCvXR3EKm/y5uK6V6zYQcc72i7o6I0J2qcnZ+gteI
+         WMfQ==
+X-Gm-Message-State: APuU4Z+TyNJSN33aZkvSihGvMBf1vB/tk1+LM75TMsf9PZdb8+cZOMPv
+	/uGD/1AQzsiXe4/Ix+UHw4ElKYEhMRIaIINL6lLC6GzAvOF4EqOZgy/mD56otvp791lcB8VQK8k
+	zyYta8Q6UbUL0rmUXqSOJFfwFd+lj2R8MN8K3M1xmDqqsbdeVUH+3emnW0Mz+Fn8EBTeCSw==
+X-Gm-Gg: AZFdTZdEW0R3Rz+EPC9Bzj7nvm4AZx6cz00NRrekVBGLLVmx5oZi5QjIlWo57MJq3gn
+	L1a1am6N6lMx6c66iwgs8XRY33JFARFcoYJP5XpG61SHqQ518YWpK7Flxy+POEk6UiIc96KxwOb
+	RM/8H6JCbYdjcIOffk0+FbmOXZdW71RhgEvBTFhsf3OGswOFE0NPTH/SbNOxedvFZtmFlEJAJJU
+	pVtPmiUj1GY9Qhpjb3dKpvJk323S/TXfUlbiICCTfdxI/GJSwAASBYloOTFGHQ5l6Kj9WhKD8xL
+	QXvXLCbs+PyfWAv+LGvoBXUuHtnAoEUIaF5SFaM8fAGPmYERbABeKB9x/CG4K7HQZP+Kmt9hQdL
+	YUrvu2cxS4XsKS9AFDePKKA74jaqZ9pSA4YIEh3FOGaQCBIL6mIMm48sLm/uN/+dsG+f9HFgl60
+	XpBH9evWBABMw=
+X-Received: by 2002:a05:6820:809:b0:703:27e0:354 with SMTP id 006d021491bc7-71b3954bedbmr25754713eaf.66.1796057512204;
+        Mon, 30 Nov 2026 08:51:52 -0800 (PST)
+X-Received: by 2002:a05:6820:809:b0:703:27e0:354 with SMTP id 006d021491bc7-71b3954bedbmr25754688eaf.66.1796057511752;
+        Mon, 30 Nov 2026 08:51:51 -0800 (PST)
 Received: from hu-shivbara-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dd6besm23729317a34.11.2026.11.30.08.51.46
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168dd6besm23729317a34.11.2026.11.30.08.51.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:51:48 -0800 (PST)
+        Mon, 30 Nov 2026 08:51:51 -0800 (PST)
 From: Shivani Baranwal <shivani.baranwal@oss.qualcomm.com>
 To: johannes@sipsolutions.net
 Cc: linux-wireless@vger.kernel.org, kavita.kavita@oss.qualcomm.com,
         vamsin@qti.qualcomm.com, vganneva@qti.qualcomm.com
-Subject: [PATCH wireless-next v5 08/21] wifi: nl80211/cfg80211: add ranging results to NAN match event
-Date: Mon, 30 Nov 2026 22:20:55 +0530
-Message-Id: <20261130165108.3137042-9-shivani.baranwal@oss.qualcomm.com>
+Subject: [PATCH wireless-next v5 09/21] wifi: nl80211: add NDP offload capability advertisement
+Date: Mon, 30 Nov 2026 22:20:56 +0530
+Message-Id: <20261130165108.3137042-10-shivani.baranwal@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130165108.3137042-1-shivani.baranwal@oss.qualcomm.com>
 References: <20261130165108.3137042-1-shivani.baranwal@oss.qualcomm.com>
@@ -121,133 +120,224 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfXyh5PY8DSNTZ2
- fVdJnWbEWIwVRHYqcouaQVGjPMwI7j4Dg8Q408qno6DokEajyvj/hGOBjznO5tqbc7BYF2wS5qI
- kPOiF3BoilccHjdzGNXUiCV/WK9mhJlfULoxXXOMlCVSh47emcAvSRrOIa60ohd8APaj/4LTQsh
- WqPhl4q0N7iCGBmVeN1m2MbZXvdTZw2OBfy7+yMFsX6B9jBJe+TeUnR/YlUrRlA6I9sQ7pYAhpO
- rqFfjodcsYuRaLHu+YuvuJc3Z+cepwy4+uxA7sqBBWfjLQLXXZt+gyoxLjDt5YIRlY/QawrMPuW
- dAiLeIUcsqSfXHRr3Meu0gDFpyWt5N45u9Ye8A0E9eMgoaft+mp6Cf12haSN6jD9PuelGL7PbtA
- EpmDxx9HKCkj9Ef95iSyrTkaGtnI/pJCuX+MWjmu7YvyH7NZyCgU9Th+0vqJ6ztMP+hXGt4SWJY
- ToBoN2aS8T4MA5a4/uQ==
-X-Proofpoint-ORIG-GUID: z45oZG-MVCaASvA-K45oUDzgxUeQfdIP
-X-Proofpoint-GUID: z45oZG-MVCaASvA-K45oUDzgxUeQfdIP
-X-Authority-Analysis: v=2.4 cv=NepzRGD4 c=1 sm=1 tr=0 ts=6b0da9a6 cx=c_pps
- a=lVi5GcDxkcJcfCmEjVJoaw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-ORIG-GUID: 6EWkWkW_BoXbkonlw32QiW-vz94O9-LT
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfX1twpPJ3WFsIn
+ dFdpHiQCkAxWAxbJHJtUtGqJyT1EdEr8tOVA8UCQkVgjYaS6+vYFat09M8OUtCzZXq1+/9g2vqY
+ 02rImvoSQ4Xyl89ce+Py+n2SA17mBx9OORZsvCN2pRPPE5claLSOzIJuynzON1P4yV5tfqOG73k
+ Uw6IJeRIONlEUSCXLWt/TJtiMKGVjzc0yZhgT6FmqdyOioLh2jOSKkeTHAabm35E1Swa2NqjA3T
+ 6EZQrebgU58+HS5Enyete0oV5Zj7LZ+X2nF5oSYs+Zza2Fme5gc37V36GW5meJecLWSVCU9669l
+ 8NELiFh9ouq1rn4Ljsh5/lCvFwu8zNhSPmsJ9tq4FyDh6hD5sZx17iORg9Gz24ZRVzzVEnQhVtw
+ X5lG0fyYGEbWyY109tnAxGxFjwpGut+dnNeMXlkZPZL58wyJ2MXSX+FHdtMyMWi/qCroLRsuXFF
+ FwakqU+Z1irky+laprQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfXwNNxK+5dvbc4
+ WKAWRkR3Ph5UC6VJT9IbEMf9eh5XjAoVyh/eEMALgALDM7uD7kDE3hnR/g2ZutNgZhrKq96x6/C
+ wzuCOkk6xMb5PdxM7GT6pmTg5Ll3an0=
+X-Proofpoint-GUID: 6EWkWkW_BoXbkonlw32QiW-vz94O9-LT
+X-Authority-Analysis: v=2.4 cv=HIhWhYtv c=1 sm=1 tr=0 ts=6b0da9a9 cx=c_pps
+ a=wURt19dY5n+H4uQbQt9s7g==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=HBrtoi3ke_hx9toI9_oA:9 a=rBiNkAWo9uy_4UTK5NWh:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NyBTYWx0ZWRfX9YcgefhAmZWU
- J1CnjM8hkPV7eLH3udX8lv4yEdG54rWpMiyar2QlofakBp5P2LwHUGclC/ZsHUNWKQlxoFlcooz
- RzApuhYYFspc7uSrGOvgOKv0lY4O80E=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
+ a=bYXroO-CYqovnl4j7UQA:9 a=-UhsvdU3ccFDOXFxFb4l:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0
- priorityscore=1501 suspectscore=0 clxscore=1015 adultscore=0 spamscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2611300067
+ impostorscore=0 suspectscore=0 priorityscore=1501 malwarescore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 clxscore=1015 phishscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300067
 
-From: Kavita Kavita <kavita.kavita@oss.qualcomm.com>
+Advertise whether a device performs the complete NAN Data Path setup and
+teardown handshake with its peer, including security negotiation. The
+device assigns NDP IDs for locally initiated sessions, manages NDI peer
+stations, and derives, installs, and removes PTKs and, when requested,
+the GTK.
 
-Extend cfg80211_nan_match_params with ranging_indication and
-ranging_measurement fields to allow the driver/firmware to report
-NAN Ranging results as part of the NAN Service Match indication
-in offload mode.
+An offloaded device negotiates NDLs for its NDPs within the local NAN
+schedule configured by userspace. This includes NDC and immutable
+schedules and their updates, while honoring per-NDP QoS requirements.
+Userspace continues to configure the local schedule and non-evacuable
+channels. The device manages peer schedules, so reject only
+NL80211_CMD_NAN_SET_PEER_SCHED for devices with this capability.
 
-Add the corresponding attributes NL80211_NAN_MATCH_RANGING_INDICATION
-and NL80211_NAN_MATCH_RANGING_MEASUREMENT and serialize them in
-cfg80211_nan_match() so that userspace (e.g., wpa_supplicant) can
-receive the NAN Ranging Report along with the NAN Service Match event.
+Expose the capability through the NAN capabilities response so userspace
+can determine whether the device supports the NAN NDP commands and
+notifications. Secure NDPs additionally require SECURE_NAN.
 
-Send ranging info to userspace only if ranging_indication is non-zero.
-ranging_indication is a bitmask with four valid combinations:
-- bit 0 set: continuous ranging
-- bit 1 set: ingress condition met
-- bit 2 set: egress condition met
-- bit 1 and bit 2 set: both ingress and egress conditions met
-
-Leave validation of the combination to userspace (e.g., wpa_supplicant).
-
-Signed-off-by: Kavita Kavita <kavita.kavita@oss.qualcomm.com>
 Signed-off-by: Shivani Baranwal <shivani.baranwal@oss.qualcomm.com>
 ---
- include/net/cfg80211.h       |  4 ++++
- include/uapi/linux/nl80211.h |  8 ++++++++
- net/wireless/nl80211.c       | 11 +++++++++++
- 3 files changed, 23 insertions(+)
+ include/net/cfg80211.h       | 33 +++++++++++++++++++++++++++++++--
+ include/uapi/linux/nl80211.h | 31 +++++++++++++++++++++++++++++++
+ net/wireless/nl80211.c       | 10 ++++++++++
+ 3 files changed, 72 insertions(+), 2 deletions(-)
 
 diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 9d386803e101..4689d8d15c42 100644
+index 4689d8d15c42..47939950e30c 100644
 --- a/include/net/cfg80211.h
 +++ b/include/net/cfg80211.h
-@@ -10771,6 +10771,8 @@ void cfg80211_free_nan_func(struct cfg80211_nan_func *f);
-  *	Only valid when @rssi_valid is true.
-  * @rssi_valid: if true, @rssi contains a valid RSSI measurement.
-  * @cookie: unique identifier of the corresponding function
-+ * @ranging_indication: bitmap indicating the type of ranging performed.
-+ * @ranging_measurement: distance to the peer in millimetres.
+@@ -5355,7 +5355,8 @@ struct mgmt_frame_regs {
+  *	in which each entry maps each time slot to the channel on which the
+  *	radio should operate on. If the chandef of a NAN channel is not
+  *	changed, the channel entry must also remain unchanged. It is the
+- *	driver's responsibility to verify this.
++ *	driver's responsibility to verify this. For offloaded NDPs, the device
++ *	negotiates each NDL within this user-configured local schedule.
+  * @nan_set_peer_sched: configure the peer schedule for NAN. The schedule
+  *	consists of an array of %cfg80211_nan_channel and the schedule itself,
+  *	in which each entry maps each time slot to a channel on which the
+@@ -5363,12 +5364,16 @@ struct mgmt_frame_regs {
+  *	information such as committed DW, etc. When updating an existing peer
+  *	schedule, the full new schedule is provided - partial updates are not
+  *	supported, and the new schedule completely replaces the previous one.
++ *	Not supported when %WIPHY_NAN_FLAGS_OFFLOAD_NDP is set; the device
++ *	learns and manages peer schedules for offloaded NDPs.
+  *
+  * @nan_set_non_evac_channels: set the list of local schedule channels that
+  *	must not be evacuated for concurrent operations. The provided list
+  *	replaces the previous set; channels of the current schedule that are
+  *	not included become evacuable again. All provided channels are
+- *	guaranteed by cfg80211 to belong to the current local schedule.
++ *	guaranteed by cfg80211 to belong to the current local schedule. For
++ *	offloaded NDPs, userspace configures these channels for the device to
++ *	consider while negotiating NDL schedules.
+  *
+  * @set_multicast_to_unicast: configure multicast to unicast conversion for BSS
+  *
+@@ -6486,12 +6491,36 @@ struct wiphy_radio {
+  * @WIPHY_NAN_FLAGS_OFFLOAD_RANGING: Firmware supports fully offloaded NAN
+  *	ranging procedure, including ranging session setup, update, and
+  *	termination, FTM protocol and procedure, and ranging report.
++ * @WIPHY_NAN_FLAGS_OFFLOAD_NDP: Device offloads the complete NDP setup and
++ *	teardown handshake with its peer, including NDP Request/Response/Confirm
++ *	and security handshakes. Within the local NAN schedule configured by
++ *	userspace, the device negotiates NDLs for offloaded NDPs, including NDC,
++ *	immutable schedules, and schedule updates, honoring NDP QoS
++ *	requirements. Userspace continues to configure the local schedule with
++ *	%NL80211_CMD_NAN_SET_LOCAL_SCHED and its non-evacuable channels with
++ *	%NL80211_CMD_NAN_SET_NON_EVAC_CHANNELS. The device learns and manages
++ *	peer NAN schedules; userspace must not set them with
++ *	%NL80211_CMD_NAN_SET_PEER_SCHED. The device assigns NDP IDs for locally
++ *	initiated NDPs, derives, installs, and removes PTKs and, when requested,
++ *	GTKs. The device creates and removes NDI peer stations for offloaded
++ *	NDPs. NDP offload is supported on all bands in
++ *	&wiphy.nan_supported_bands. The device supplies the band-specific
++ *	capabilities, such as the HE 6 GHz band and EHT capabilities, and the
++ *	regulatory information in the frames it builds. The driver implements
++ *	the &cfg80211_ops.nan_ndp_initiate, &cfg80211_ops.nan_ndp_respond, and
++ *	&cfg80211_ops.nan_ndp_terminate callbacks. It supports
++ *	%NL80211_CMD_NAN_NDP_INITIATE, %NL80211_CMD_NAN_NDP_RESPOND, and
++ *	%NL80211_CMD_NAN_NDP_TERMINATE, and reports peer requests, setup status,
++ *	and termination with cfg80211_nan_ndp_request(),
++ *	cfg80211_nan_ndp_status(), and cfg80211_nan_ndp_terminated(). Secure
++ *	NDPs require %NL80211_EXT_FEATURE_SECURE_NAN.
   */
- struct cfg80211_nan_match_params {
- 	enum nl80211_nan_function_type type;
-@@ -10785,6 +10787,8 @@ struct cfg80211_nan_match_params {
- 	s32 rssi;
- 	bool rssi_valid;
- 	u64 cookie;
-+	u8 ranging_indication;
-+	s32 ranging_measurement;
+ enum wiphy_nan_flags {
+ 	WIPHY_NAN_FLAGS_CONFIGURABLE_SYNC = BIT(0),
+ 	WIPHY_NAN_FLAGS_USERSPACE_DE   = BIT(1),
+ 	WIPHY_NAN_FLAGS_INSTANT_COMM = BIT(2),
+ 	WIPHY_NAN_FLAGS_OFFLOAD_RANGING = BIT(3),
++	WIPHY_NAN_FLAGS_OFFLOAD_NDP = BIT(4),
  };
  
  /**
 diff --git a/include/uapi/linux/nl80211.h b/include/uapi/linux/nl80211.h
-index 6955dc5a28f5..56ed7e2c12ed 100644
+index 56ed7e2c12ed..894754addd93 100644
 --- a/include/uapi/linux/nl80211.h
 +++ b/include/uapi/linux/nl80211.h
-@@ -7968,6 +7968,12 @@ enum nl80211_nan_srf_attributes {
-  * @NL80211_NAN_MATCH_FUNC_PEER: the peer function
-  *	that caused the match. This is a nested attribute.
-  *	See &enum nl80211_nan_func_attributes.
-+ * @NL80211_NAN_MATCH_RANGING_INDICATION: u8 attribute. Bitmap indicating
-+ *	the type of ranging performed: bit 0: continuous ranging,
-+ *	bit 1: ingress condition met, bit 2: egress condition met,
-+ *	bit 1 and bit 2: both conditions met. Only present when non-zero.
-+ * @NL80211_NAN_MATCH_RANGING_MEASUREMENT: s32 attribute. Distance to
-+ *	the peer in millimetres measured via FTM.
-  *
-  * @NUM_NL80211_NAN_MATCH_ATTR: internal
-  * @NL80211_NAN_MATCH_ATTR_MAX: highest NAN match attribute
-@@ -7976,6 +7982,8 @@ enum nl80211_nan_match_attributes {
- 	__NL80211_NAN_MATCH_INVALID,
- 	NL80211_NAN_MATCH_FUNC_LOCAL,
- 	NL80211_NAN_MATCH_FUNC_PEER,
-+	NL80211_NAN_MATCH_RANGING_INDICATION,
-+	NL80211_NAN_MATCH_RANGING_MEASUREMENT,
- 
+@@ -1455,6 +1455,8 @@
+  *	channels that remain in the new schedule keep their marking, channels
+  *	that are removed simply lose it, and newly added channels are
+  *	evacuable by default.
++ *	For offloaded NDPs, the device negotiates NDL schedules within this
++ *	user-configured local schedule.
+  * @NL80211_CMD_NAN_SCHED_UPDATE_DONE: Event sent to user space to notify that
+  *	a deferred local NAN schedule update (requested with
+  *	%NL80211_CMD_NAN_SET_LOCAL_SCHED and %NL80211_ATTR_NAN_SCHED_DEFERRED)
+@@ -1462,6 +1464,8 @@
+  *	indicates that the update was successful.
+  * @NL80211_CMD_NAN_SET_PEER_SCHED: Set the peer NAN schedule. NAN
+  *	must be operational (%NL80211_CMD_START_NAN was executed).
++ *	Not supported when %NL80211_NAN_CAPA_OFFLOAD_NDP is advertised; the
++ *	device learns and manages peer schedules for offloaded NDPs.
+  *	Required attributes: %NL80211_ATTR_MAC (peer NMI address) and
+  *	%NL80211_ATTR_NAN_COMMITTED_DW.
+  *	Optionally, the full schedule can be provided by including all of:
+@@ -1523,6 +1527,8 @@
+  *	keep their non-evacuable marking, removed channels lose it, and newly
+  *	added channels are evacuable by default; issue this command again to
+  *	change the non-evacuable set.
++ *	For offloaded NDPs, userspace configures non-evacuable channels for the
++ *	device to consider while negotiating NDL schedules.
+  * @NL80211_CMD_UPDATE_BEACON: Update the beacon and other templates of an AP
+  *	interface, but only that. Same attributes as %NL80211_CMD_SET_BEACON,
+  *	%NL80211_ATTR_BEACON_HEAD and %NL80211_ATTR_BEACON_TAIL are required,
+@@ -9347,6 +9353,30 @@ enum nl80211_s1g_short_beacon_attrs {
+  *	fully offloaded NAN ranging procedure, including ranging session setup,
+  *	update, and termination, FTM protocol and procedure, and ranging
+  *	reports.
++ * @NL80211_NAN_CAPA_OFFLOAD_NDP: flag attribute. The device performs the
++ *	complete NAN Data Path setup and teardown handshake with the peer,
++ *	including NDP Request/Response/Confirm and the security handshake.
++ *	Within the local NAN schedule configured by userspace, the device
++ *	negotiates NDLs for offloaded NDPs, including NDC, immutable schedules,
++ *	and schedule updates, honoring NDP QoS requirements. Userspace continues
++ *	to configure the local schedule with %NL80211_CMD_NAN_SET_LOCAL_SCHED
++ *	and its non-evacuable channels with
++ *	%NL80211_CMD_NAN_SET_NON_EVAC_CHANNELS. The device learns and manages
++ *	peer NAN schedules; userspace must not set them with
++ *	%NL80211_CMD_NAN_SET_PEER_SCHED. The device assigns NDP IDs for locally
++ *	initiated NDPs and derives, installs, and removes data path keys (PTK
++ *	and, when requested, GTK). The device creates and removes NDI peer
++ *	stations for offloaded NDPs. Userspace must not add those NDI peer
++ *	stations or their keys. NDP offload is supported on every band that the
++ *	device reports for NAN in %NL80211_ATTR_BANDS. The device supplies the
++ *	band-specific capabilities, such as the HE 6 GHz band and EHT
++ *	capabilities, and the regulatory information in the frames it builds.
++ *	The device supports %NL80211_CMD_NAN_NDP_INITIATE,
++ *	%NL80211_CMD_NAN_NDP_RESPOND, and %NL80211_CMD_NAN_NDP_TERMINATE, and
++ *	reports peer requests, setup status, and termination with
++ *	%NL80211_CMD_NAN_NDP_INITIATE, %NL80211_CMD_NAN_NDP_STATUS, and
++ *	%NL80211_CMD_NAN_NDP_TERMINATE. Secure NDPs additionally require
++ *	%NL80211_EXT_FEATURE_SECURE_NAN.
+  * @__NL80211_NAN_CAPABILITIES_LAST: Internal
+  * @NL80211_NAN_CAPABILITIES_MAX: Highest NAN capability attribute.
+  */
+@@ -9362,6 +9392,7 @@ enum nl80211_nan_capabilities {
+ 	NL80211_NAN_CAPA_PHY,
+ 	NL80211_NAN_CAPA_INSTANT_COMM,
+ 	NL80211_NAN_CAPA_OFFLOAD_RANGING,
++	NL80211_NAN_CAPA_OFFLOAD_NDP,
  	/* keep last */
- 	NUM_NL80211_NAN_MATCH_ATTR,
+ 	__NL80211_NAN_CAPABILITIES_LAST,
+ 	NL80211_NAN_CAPABILITIES_MAX = __NL80211_NAN_CAPABILITIES_LAST - 1,
 diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 5aed12783097..7f069c0908d8 100644
+index 7f069c0908d8..8c7ee9be0df3 100644
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -18046,6 +18046,17 @@ void cfg80211_nan_match(struct wireless_dev *wdev,
- 		goto nla_put_failure;
+@@ -3224,6 +3224,10 @@ static int nl80211_put_nan_capa(struct wiphy *wiphy, struct sk_buff *msg)
+ 	    nla_put_flag(msg, NL80211_NAN_CAPA_OFFLOAD_RANGING))
+ 		goto fail;
  
- 	nla_nest_end(msg, peer_func_attr);
++	if ((wiphy->nan_capa.flags & WIPHY_NAN_FLAGS_OFFLOAD_NDP) &&
++	    nla_put_flag(msg, NL80211_NAN_CAPA_OFFLOAD_NDP))
++		goto fail;
 +
-+	/* report ranging info only if ranging was indicated */
-+	if (match->ranging_indication) {
-+		if (nla_put_u8(msg, NL80211_NAN_MATCH_RANGING_INDICATION,
-+			       match->ranging_indication))
-+			goto nla_put_failure;
-+
-+		if (nla_put_s32(msg, NL80211_NAN_MATCH_RANGING_MEASUREMENT,
-+				match->ranging_measurement))
-+			goto nla_put_failure;
+ 	if (nla_put_u8(msg, NL80211_NAN_CAPA_OP_MODE,
+ 		       wiphy->nan_capa.op_mode) ||
+ 	    nla_put_u8(msg, NL80211_NAN_CAPA_NUM_ANTENNAS,
+@@ -18363,6 +18367,12 @@ static int nl80211_nan_set_peer_sched(struct sk_buff *skb,
+ 	if (wdev->iftype != NL80211_IFTYPE_NAN)
+ 		return -EOPNOTSUPP;
+ 
++	if (rdev->wiphy.nan_capa.flags & WIPHY_NAN_FLAGS_OFFLOAD_NDP) {
++		NL_SET_ERR_MSG(info->extack,
++			       "Peer NAN schedule is managed by the device with NDP offload");
++		return -EOPNOTSUPP;
 +	}
- 	nla_nest_end(msg, match_attr);
- 	genlmsg_end(msg, hdr);
- 
++
+ 	if (!info->attrs[NL80211_ATTR_MAC] ||
+ 	    !info->attrs[NL80211_ATTR_NAN_COMMITTED_DW]) {
+ 		NL_SET_ERR_MSG(info->extack,
 -- 
 2.34.1
 
