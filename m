@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795999746;
-	b=QGWfXeP4JtKc+vtkZlAOOi2wDWpDHCvsq21y/pThJqRz6+qQx+47EcRGLvsm2yyO/RJr
-	 cD+6tLixSCx/R/rqPN8EGpxLP0zVXKWpzouPa3LcUDJNsw5mHrAkjRRuGft0uUD8z81x+
-	 IKsYWKiRzOpJO7IUkO9YJvtgMy8DRvbp9H+gtKgoM71BDiUoHWaxqR64BdTqCSi4ZbLM9
-	 dzJXC20U5d9dNwnVMACtFkAFWvp3Ag4AgpSpu5NKSc6Q1qrPw11S1qtgNU2GqNejdsWtQ
-	 VmJbobvKT0+l4+hBkrB/MRaliKGMJ9RTXWlEr6TMlYlmXyvr6gdqPHSntFYWvtJKxEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999746;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+pox6pjMeXqm65B1RiKRIopTF+Se2/FRWa4CoZ+EuPA=;
-	b=W37ytJu6li5XNKILMsioUACjede0T5vHTaVXLwhh9SGLehGb3uR1QDQSXVGVkoHm9Mmw
-	 R9bN6lIQFM67K7hG11kxUcTecVZ+EJV74YTbqXvmI4q2qta0XOWaKZb69y2G3QRHAqfsQ
-	 Y/FPPoids1yAkN3SgtOhAtYXJqZ0Rs/a0V0kI3WAyl3DmYmW6Nv+l/UQBrLivItwSbSdE
-	 4+6jIijp1I6sCdlfV210euyb0Px4slTA2YnWVhMnPcfG2RuAPMicElkdl+HbdMvgaiomO
-	 VJUv5wQG9gZo89TI68pWK+hSBeL2u1M+fUXXdhQAzSKTfl3luGl8oavr+rrfIliSGlA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3OgoElT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B59606A31C;
-	Mon, 30 Nov 2026 00:49:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3OgoElT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795999745;
-	b=grrNlpBIFd4szRiPpvC6AoBvDAt6XJUDduN5/poxoH75z/LvRMgII7PxXX0KhOCrktTI
-	 TSPszQtFsKAl+SGJjD6nR2urELxQwChgFTDgZFwYya0yDB0xPFrfPwujIAF3YUXCkkrHH
-	 QZaYPVqHrrsPPaARQByCUMunIiwDw502yvP5nqQjvu+qSslnaVgAzsCYu4e6eEhEuIseb
-	 XPli+VjtM0oyoh83kLHFhaIWj/g8brOj8TivotIISolaZRjyXHNM4SyuIgbcO2jt3fKEC
-	 V4sJry/wpzVmiG1biNGTIKJG7Ykbh6ecz1IOId/RzY5TzB9wD+xx9MKjz6rZOszh7yQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795999745;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+pox6pjMeXqm65B1RiKRIopTF+Se2/FRWa4CoZ+EuPA=;
-	b=KBZ44h4Ij6zk+aU1x9qv2gN5nvIdFh9h4tAQwQahsFmMaVNoR7EFqo/QtxrZ/yXtBgTY
-	 svmEi4Rxe/f1KnTg1Ogzw/+ta24buNOR1d4MIiajet6WOXbwSY+a2k2wtvoRI/Q+AvhQe
-	 FZU4QR3AHLHezVdqQBFtxJS9Qsrg5Uu1JOTQAQaVw9IOe550Ak6z5bEWvW4URGJaQxZxs
-	 Dpw55EVMfj4TLeEsFzy/LAjY16EXWpPoOiSvgwDgQDUxrJqaC3378psQlAV5B1IxAv1IN
-	 umPyh00zkmFy1fiv2Y2c9Qti9xp//k9hP+czDpKInFVhMR4AwIyud3yGAQtNpkmfTJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795999959;
+	b=kYuKY4pHU3/kt7/IJsnYMJ3fAoxOLH0ftDYtl1qVDxZiFQpiIzV30ozaD19F34L0GCjo
+	 EltD/kF9To9oRsYOgWVd1e5yd2Dx6xNK/aySXIOASBl1Ej4U2u2kXlZR1WvvAhAGxZ8Id
+	 KC+G/9rj2AnY9Y0heHh74ctCSdI8oSHEUCEOo27vEH3pBSU6gK5X731H2kG3vTlS7JZY8
+	 cK9IE8rwT7UJEPj7u4f96BZa9uoESPb60PwQy0kylT25/vMOhnphBJV++CBtGrR1erBNb
+	 p0FIXkyIuzwCmB9aCie6lxksiIUvAkKP7DLwmpdeYoS79IwukOnAoM7+eCjwK4Ef4FQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999959;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=2eiL26S4EaDJ7/PMXQteEW5zd7IA/siKiMoKoyt5pKc=;
+	b=V6eKo39I/uSNNQCxyT3L7p0XTde/K3ND0Oea1MkqDk+MLY2EYWP69mZhHbOvBAQVQs2g
+	 1NJBkZDDn+qe7A+np1Be4kFmci1w6tkDn5DXwWesFp9hXNErNVekIqHEl5Zzx4FOn1cjp
+	 QarC2H2uUPdyLMR/oUdce1uGRHiAIvTVsdzXgR+p7TLkXaECGpxzy45+7SToKfo5vnMfx
+	 YHVEtJ9FaHGJpPfgHPJTko/jhJkxmU+VR373q9xUBfDhuYzyo1a5WM/j9rRevSXHXVDmP
+	 BrAbJ8bdR8jqdg5hnQGs+Oet6+wf0Ltg+wI9EL9xLeekF0vd7/u02GWxCMskQbB6KKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LIa8pW1u;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7BBC51F000C1;
-	Mon, 30 Nov 2026 00:49:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795999745;
-	bh=+pox6pjMeXqm65B1RiKRIopTF+Se2/FRWa4CoZ+EuPA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=P3OgoElTnwvgPrAQdvAHZs2rtoHbNq7e0G1onoNHRE1KzhPFBo0ngKBjFy2Wl/Py/
-	 KM+nJl8rc2Kwgoe2pAh0b0PQ6W4fVc0QfS9XtKbG9GpwyflKSNBJDS5H6JdJGVWj0J
-	 0jCiaeWSyPkytHhqZqoOdsz1Aw46ed+RuGkAHTJVgWazWjusLAPkIQcrbNvgArTJwb
-	 er5e6R9indYSY5+7azA0cluaNxglwgLArNSmFeiqSj27qoTN8PZXbJp1mm47o2sowk
-	 pQ2sLXKc4OL2M8fCXlCxwt5ubpNVPafjTJEW9Ellza3xmCE+55dB1tWjASXEszq+9b
-	 p8Ijr5BNwyU5w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D19D44E624;
-	Mon, 30 Nov 2026 00:49:02 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Sun, 29 Nov 2026 18:49:03 -0600
-Subject: [PATCH ath-next v2] wifi: ath12k: don't zero the 6 GHz TX power on
- a vdev restart
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC33606A31C
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 00:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC33606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LIa8pW1u
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so8505934f8f.1
+        for <linux-wireless@vger.kernel.org>; Sun, 29 Nov 2026 16:52:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795999957; x=1796604757; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2eiL26S4EaDJ7/PMXQteEW5zd7IA/siKiMoKoyt5pKc=;
+        b=LIa8pW1u3pJVfIJgSZT+hrCNl4BKmzdx7qVJeCoivn+9Fp5hwW5c1yxQUYoLBFzo8w
+         a/+hasYPA/F/6KMBoMbLO9WsJdmOouuGUkGC6SbhPfJvxgSylhA+ZO3TwzR7Gs1Y1JIF
+         0+B77dbEA3qnNWgyDs9ZBCuP4nUmNgxJRw5zC2NcssxCBKj/g0FqS0XSso9QehneqLoG
+         Kw/XUZhPkw/RpWmPFVe/ptF166pk5iNe9zqew7UTxZQVeXHBpMWtz/2CdAf2jorkjvR5
+         kFG43VTmvqmHsx3rGQodFz3rfmk6jzsAbkmcJtWE+t9WgD9iiKcP4v8oIh4JTtXh2DS8
+         BpPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795999957; x=1796604757;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2eiL26S4EaDJ7/PMXQteEW5zd7IA/siKiMoKoyt5pKc=;
+        b=pHxBCo1j58Wj3RbfOZpaN9Z/H/4gLPExDGEi4/LqCibtIqRrY55aFrs16JfgIwPpED
+         NaXGdWF0XgyAZcdIO0xChWcmCU+utjnvZ5zQT0T4UPNZa1i72JZzalmHYINsGQ0p8SWO
+         cCXlfUjKXSBh+nJ1fpfKy4SLpsYs1XWQvwDb0R7j4mDb9INUBb64QHlTTXHhfeFaYXup
+         TLFIaO4X0+801TDZ/DeNMy/d5SMXI2z9DlSVKpbi5OGct/1qbUq8LCnPnVacu7EbHW1S
+         r9MWa+f8e21a4lsxNxoWSAy4nJbyi812UaLsjKgckB4yuVYf144B+5S191QHb2aQCiF8
+         Dseg==
+X-Gm-Message-State: APuU4Z+Sj2RvN1EMvdHPpF5HYKHPtGNJN025RhWkgwCYNxBlXuzHCD0D
+	164Oe/n6hrsXfyrOXcvU8ZWnAMUNuLgJdI0i4FWuRkn5QqKIdOqqX26hxQZ71k3C
+X-Gm-Gg: AZFdTZeOADvtTp88sCjCUMCGW72yNPpoLM9eRby9P9ke3cy8Lll2W0YXcNIw7qw20m6
+	8zh7mxqL2Yt8HOBaV9sKTlCzhXILM8UjtmK+lUGcFaae702mgvfj7tmiOZpDWJMyvD7iT39Tu4N
+	c0+S0Vj0y7qoQqUW738v+JGlNwf9th7kQBFgVGb/rtSimK1DU+3H/kPcxHyQ+vPshYC4hvEo+Wu
+	iTtEgf8iXN+lkU2ArqLWPg0slMhV/nf2oRAZYmEj7XnPwhstqfSBI4cnLKacI2mb4OjLr/Klnyf
+	TX87e1vt0vQBnP3c7rem30V+y2bRxWRx33pwA/44Qn32AK5COCTxTxgvdIKJm0iAye3gQx3mbqF
+	bQNjv1o8Sp6XWzsVAzbn0Kr93hMsDI6wAMM8PnwBod1OB108q7zfjsdLHrNBxCBU7S47LYy7qBZ
+	gzHBI6eKcSy0vdjNTdpXiMGcxhzKy3N1GkWNpQXkJeL9ibGwnoH6sWg6Qlbw+YBiBkUDpYWnb7f
+	5h2RZ0NpMWdC7DKXbSLXlBD4IuFkuvRUHHhJ3UB8qu6yfVYcYDRQiRPZD6rfBed8q54NncvXWeB
+	nwYh6kujK5EJgFM5Cr9ecsQGzFW78VMDd2PH7w4Cf8EIb+hLI2GZJUdZ
+X-Received: by 2002:a05:600c:4f50:b0:4a2:1612:637a with SMTP id 5b1f17b1804b1-4bb888063f3mr797253825e9.16.1795999956749;
+        Sun, 29 Nov 2026 16:52:36 -0800 (PST)
+Received: from localhost.localdomain ([89.36.2.203])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba6a0d65fsm401797265e9.3.2026.11.29.16.52.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 16:52:36 -0800 (PST)
+From: =?UTF-8?q?Antonio=20Mart=C3=ADnez=20Ram=C3=ADrez?= <antoniomartinezramirez@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: pkshih@realtek.com
+Subject: [RFC] wifi: rtlwifi: rtl8192ce: signal validity without PHY status
+Date: Mon, 30 Nov 2026 01:52:08 +0100
+Message-ID: <20261130005208.3375-1-antoniomartinezramirez@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,150 +91,76 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-ath12k-6ghz-tpc-vdev-restart-v2-1-069877cfc1c2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAP7HDGsC/42OzQ6CMBCEX4Xs2TVsgUI8+R6GQykLVOUnbW1Qw
- rsL+AIeJzPzzSzg2Bp2cIkWsByMM+OwCXGKQHdqaBlNvWkQsZBElKLyHYkHyrb7oJ80hpoDWnZ
- eWY9NVpFMm4SSSsKGmCw3Zj7wN9iaOPDsofw57lXdWfudvmc74/xo38eTQEfjv9FASJjJIla1K
- nKd5Ne2V+Z51mMP5bquX9r+6OfkAAAA
-X-Change-ID: 20261114-ath12k-6ghz-tpc-vdev-restart-f5b164f313b6
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795999742; l=4871;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=LyQPAg0F477UjivX2GOeSfg18eYALXp9kJbKY7d18c8=;
- b=Hv6EzhXX6syS2Hg7llru7r3q7ZIJEylgbdZhcFtnf1MGTzkZvnaVPi2U3vpbMmXFpol6lf8ev
- EtAgShD8T6nAi0pMX6JugaUS9NlwuvWAcvnUHdIAaTsMV/3xjTmtqQ7
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+Hi Ping-Ke and linux-wireless,
 
-ath12k_mac_fill_reg_tpc_info() takes a non-zero
-reg_tpc_info.num_pwr_levels to mean that a TPE element was parsed, and
-then limits every power level by reg_tpc_info.tpe[]. But it also stores
-the number of levels it filled in that same field.
+Would it be appropriate to extend Ho Jie Feng's RTL8192D change,
+d25adca7a8d5 ("wifi: rtlwifi: rtl8192d: report no signal for frames
+without PHY status") [1], to RTL8192CE with the two-line change below?
 
-An AP vdev never parses a TPE element. Its first vdev start finds the
-field zero and fills the levels from the regulatory rules; every later
-start or restart of the vdev, such as a channel switch, finds the count
-of the last fill there, takes the "TPE received" branch with the level
-count of the old width, and limits every level by tpe[], which is all
-zeroes. WMI_VDEV_SET_TPC_POWER_CMDID then carries a limit of 0 dBm, and
-the AP transmits at that until the interface is removed and added
-again. A station whose AP sent no TPE element for its power type goes
-the same way on its next vdev start.
+rtl92ce_rx_query_desc() skips the PHY translator when phystatus is
+zero, but still assigns stats->recvsignalpower + 10 to
+rx_status->signal. The PCI RX loop reuses stats across descriptors
+while clearing rx_status for each one. As a result, the no-PHY path
+can assign a seemingly valid signal using a zero or stale power value.
 
-On a 6 GHz AP, after a channel switch from channel 149 to 165 at
-80 MHz, or one that only changes the width (80 to 320 MHz, or back),
-iw reports "txpower 0.00 dBm", tpc_stats shows "power limit-0" where it
-showed 48 before the switch, and a station next to the AP hears it
-15 dB lower.
+On 29 November 2026 I traced the original loaded driver on an RTL8192CE
+(PCI 10ec:8178), Debian 13, kernel 7.2.2-antonio. Using an entry kprobe and a kretprobe, I captured one RX descriptor
+with matching entry and return records:
 
-Keep whether a TPE element was parsed in a flag of its own, set by
-ath12k_mac_parse_tx_pwr_env(), and test that instead. With the change
-the power is the same before and after seven channel switches, three of
-them width changes.
+  entry:  phystatus=0, recvsignalpower=0
+  return: phystatus=0, recvsignalpower=0, signal=+10 dBm,
+          RX_FLAG_NO_SIGNAL_VAL=0, return value=true
 
-The change and this message were written with Claude, an AI coding
-assistant.
+The capture stopped after 9.1348 seconds. Both probes recorded 65 hits
+with zero missed; only one descriptor pair was recorded and analyzed.
+Buffer-loss counters were zero. The probes were removed and the
+preexisting BPF hook was preserved. Kernel pointers are omitted here.
+PAGGR/FAGGR were both set; frame type and PPDU membership were not traced.
 
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.4.1-00199-QCAHKSWPL_SILICONZ-1
+This confirms the behaviour observed in rtl92ce_rx_query_desc(),
+but it does not establish delivery to mac80211 or an update to station
+statistics. The proposed change has not been tested on hardware.
+All eight rtl8192ce C files compiled and rtl8192ce.o linked with W=1
+and no warnings against rtw-next ae6b9e98b904. This did not include a
+final .ko/modpost build or any module installation or loading.
 
-Fixes: aeda163bb0c7 ("wifi: ath12k: fill parameters for vdev set TPC power WMI command")
-Fixes: a44958c83e52 ("wifi: ath12k: Send WMI_VDEV_SET_TPC_POWER_CMD for AP vdev")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+The proposal preserves the historical +10 assignment and marks the
+value unavailable when PHY status is missing, following RTL8192D.
+Does RTL8192CE have a hardware-specific rule that makes reuse valid,
+or should NO_SIGNAL_VAL be set for every missing-PHY descriptor,
+including management/control frames? If you think this approach is appropriate, would you recommend
+preparing a follow-up patch against rtw or rtw-next?
+
+AI assistance: ChatGPT (GPT-6.2) and OpenAI Codex (GPT-6.1 Sol)
+assisted with reviewing the RX path, adapting the RTL8192D precedent,
+preparing and analysing the temporary tracing script, and drafting this
+RFC. The trace was performed on the original driver; the proposed change
+has not been tested on hardware. This is a discussion RFC. I would only
+submit a formal patch after my own review and with a Signed-off-by if I
+can personally certify the DCO.
+
+[1] https://lore.kernel.org/linux-wireless/20261120113116.153232-3-hjf3108@gmail.com/
+    https://github.com/pkshih/rtw/commit/d25adca7a8d556f24816b67e6b8e5aab62e920de
+
 ---
-Found on an Arista C-460 (IPQ9574 with three QCN9274 hw2.0) running
-OpenWrt: its 6 GHz AP went to 0 dBm after every channel switch, and
-stayed there until the interface was taken down and brought up again.
-The cause was found by reading the code.
+Proposed minimal change for discussion:
+ drivers/net/wireless/realtek/rtlwifi/rtl8192ce/trx.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Tested on that board with Linux 6.18 and ath12k from backports 7.2,
-carrying the same change: without it four of four channel switches
-left "txpower 0.00 dBm"; with it seven of seven kept the power. The
-code in ath-next is the same there. On ath-next the patch is
-compile-tested only.
----
-Changes in v2:
-- No code change. Rebased on ath-next 18d0bedbb5f0, which still has the
-  fault.
-- Name the target tree (ath-next) in the subject.
-- Cc Vasanthakumar Thiagarajan.
-- Link to v1: https://patch.msgid.link/20261114-ath12k-6ghz-tpc-vdev-restart-v1-1-5680ada87c37@gmail.com
----
- drivers/net/wireless/ath/ath12k/mac.c | 5 ++++-
- drivers/net/wireless/ath/ath12k/mac.h | 2 ++
- 2 files changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index a247dcf387def..201ced1afb6d4 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -12138,7 +12138,7 @@ void ath12k_mac_fill_reg_tpc_info(struct ath12k *ar,
- 	start_freq = ath12k_mac_get_6ghz_start_frequency(&ctx->def);
- 	pwr_reduction = bss_conf->pwr_reduction;
- 
--	if (arvif->reg_tpc_info.num_pwr_levels) {
-+	if (reg_tpc_info->tpe_present) {
- 		is_tpe_present = true;
- 		num_pwr_levels = arvif->reg_tpc_info.num_pwr_levels;
- 	} else {
-@@ -12327,6 +12327,7 @@ static void ath12k_mac_parse_tx_pwr_env(struct ath12k *ar,
- 		ath12k_warn(ab,
- 			    "no transmit power envelope match client power type %d\n",
- 			    client_type);
-+		tpc_info->tpe_present = false;
- 		return;
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ce/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ce/trx.c
+index 99472053ccff..005093cfb8d7 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ce/trx.c
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ce/trx.c
+@@ -331,6 +331,8 @@ bool rtl92ce_rx_query_desc(struct ieee80211_hw *hw,
+ 		_rtl92ce_translate_rx_signal_stuff(hw,
+ 						   skb, stats, pdesc,
+ 						   p_drvinfo);
++	} else {
++		rx_status->flag |= RX_FLAG_NO_SIGNAL_VAL;
  	}
  
-@@ -12366,6 +12367,8 @@ static void ath12k_mac_parse_tx_pwr_env(struct ath12k *ar,
- 				   i, tpc_info->tpe[i]);
- 		}
- 	}
-+
-+	tpc_info->tpe_present = tpc_info->num_pwr_levels > 0;
- }
- 
- int
-diff --git a/drivers/net/wireless/ath/ath12k/mac.h b/drivers/net/wireless/ath/ath12k/mac.h
-index 61c2ec8865a39..1da758837c7b1 100644
---- a/drivers/net/wireless/ath/ath12k/mac.h
-+++ b/drivers/net/wireless/ath/ath12k/mac.h
-@@ -119,6 +119,7 @@ struct ath12k_chan_power_info {
- /**
-  * struct ath12k_reg_tpc_power_info - regulatory TPC power info
-  * @is_psd_power: is PSD power or not
-+ * @tpe_present: @num_pwr_levels and @tpe are from a parsed TPE element
-  * @eirp_power: Maximum EIRP power (dBm), valid only if power is PSD
-  * @ap_power_type: type of power (SP/LPI/VLP)
-  * @num_pwr_levels: number of power levels
-@@ -129,6 +130,7 @@ struct ath12k_chan_power_info {
-  */
- struct ath12k_reg_tpc_power_info {
- 	bool is_psd_power;
-+	bool tpe_present;
- 	u8 eirp_power;
- 	enum wmi_reg_6g_ap_type ap_power_type;
- 	u8 num_pwr_levels;
+ 	/*rx_status->qual = stats->signal; */
 
----
-base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
-change-id: 20261114-ath12k-6ghz-tpc-vdev-restart-f5b164f313b6
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
-
+base-commit: ae6b9e98b9045e47f609ec2a8197a3f3109627cb
