@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796076475;
-	b=zgYuXoJsKiFDPrTRtXH1J3l7kwCAjwoo9lWg5LppOIoYGZaiBHajBp6Uhqk8WDg0ghJN
-	 JFeuwPYU0rwfb54xAIjtXY9K6mgMx1gTrPcS6Yi+vXpEIqf35e699Zg/wU0peNmd2NWSn
-	 KumjYifTxpoqGMTHrKYclG44xePn+cl3pVDBDogrsk/YxLZvOO0iGj9fw0Xou635IAMrm
-	 wg3mb3PjZaOhfKTAQLxCSHePzBkjNKY0AqMS17jxVYRxKZUYls2EhiSWVkhzjfRr0sa1H
-	 xSzYoxgBBBkYft+Fv02qNlOr+Pv4HbFFVFywpEAtYd3AMYPHepsuBPfhKFpm1mQyC/w==
+	t=1796079225;
+	b=4VG5iTXlrG6iwzgjxGVOhrWNWNAjAXLS7a2iQNqRRW5rXs0g1XgaffcbpoP1z/BusdGA
+	 kD7gRKpdnscafof0W2y93SlShYTxeM77I967pP6cprPHy9X+sHNrKn/uTPSLOPS+rSXVp
+	 furZdyxlGSmHadz2gx2YvFWyQ1xvLbq+l1WZ2Q7nnp8tP42ztIivfxZ1XbqQ1OOAaLX15
+	 N+E1RXPKQ5E60kwaESN79zLVT+OyLWGNeW+Eok+ecQmYqoQfIyQlsTmCjb2z+AffRT1ND
+	 WMaBYIRgWCZFFW5xTS0K9t3++aiVfi7opwwyadPlD0N3qmuTMSUXKKtJWTf3RnabOTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796076475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079225;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4h1DUo/DUVQMQISweffBfvj2EIwK+6fB0Sj/JPzk9N0=;
-	b=mEcpjkWJyiLEEuIe3g/rmNe9NFyrYXoqp8uwEy4F8c/fWl/8sF5h0JBELKKNZ7muDRwM
-	 tF3ULSj22+JuFJH6tGHt8WRsHjCDgcFMVED+YC//Qc9l5/ypjt1Ho69WjfaDpZJON9t6D
-	 XZoaCvKIdfTG516+cl/o9YioOul8A8MwhViEvEsnxrlq7cfRV5gWXruAVk/1xJsWszvPH
-	 MyLsGNZeeBGGUQrF9JGLw+FVwwF07yVEoGL80TYZcymmmS8SIj5Zc8KWYxPoBZc7eiw0v
-	 fw21dA2hHai9EISo2TKK/KoHxIKpthe6kCX0MKvOmTQtk5l0WM1A860g3co2nEWyHJQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=dEye92UdeKyLkwfQiTootz09mETST5QXTH2nzUpK8rM=;
+	b=obenXBw6wkO6g3cfrEmN5hzEAuxKqX3Sn1Iz6Fjwi3izgZKIGyirXpZgjAajA7WmpptZ
+	 YWOj1haGkGKFKyfQs0ZTFYUKMUnRWrOA/dO5r++DZ7q7edMm5HUWQL2Zde1/EyaQKaK4c
+	 fB5obV/RYQ2wpvfZVz1B+XNwRoXtutj3EDVSRB0d/6KCTAyLhX6+G7Nwe7o5pR9PWSbw7
+	 a5Uxm2wDeOeqDzCRXt/TUClqOhNNxcTt9RyllBB9ZcQHKuJGgM13PJlLEWwuYp8YmFENx
+	 sCGVu/VMtGxZ/fs+p77sNd0PJipRU3BbvVzIeiDZnKQvy+nBsucln8dR3s311oz1Rgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMUZwYA4;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOdQVO6E;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6536A606A329
-	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 22:07:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6536A606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B6E606A31A
+	for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 22:53:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65B6E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NMUZwYA4
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-49412eb1474so7406146f8f.3
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 14:07:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XOdQVO6E
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso79443635e9.1
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 14:53:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796076474; x=1796681274; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4h1DUo/DUVQMQISweffBfvj2EIwK+6fB0Sj/JPzk9N0=;
-        b=NMUZwYA4oRIUJWqlOzUeK+eBJo3zU5MG8FRFrHcJGZe2UdFxkYUTiGupXy/G2VRTcq
-         YGbmrOlIoUbepa3LO5ndGpCj724Te96fzKJAfkRlBo1byx8eOMSbNJFU4ipApcqm8ooU
-         nu3iTsY8feo5q1mNkzY873SWhoBZSTGK34tUwN3BNiOYvJlwIU6rfEPsfKRQ6MAmbspu
-         iBKFfqkDV6jVOt+nEnWSulnh0QAI0XQ/22cEPnjiaE9DckAadccHdLK5NJTpjoAKwLnD
-         3juGhhv5P3y0O6TmxsgXcnpcokgH9UteeEvO/dAc0PHJBtjymZo8INe4CItNAi6l7wyP
-         az0w==
+        d=gmail.com; s=20260707; t=1796079224; x=1796684024; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dEye92UdeKyLkwfQiTootz09mETST5QXTH2nzUpK8rM=;
+        b=XOdQVO6Eg8MBp+aaUgL4JvCEnTYJ+U/xzpml+Pv22MLWBpcLubBjGJcjNfhigO7SAZ
+         gZ2KxnhQXhrzGoe82xE4wk5pXx8H8jxEBsgU/2cq1I7/cf2773R1jLcs8yvW1wriI/8V
+         3uRb1roGawQ3yaHsEEM0W4QhAo4R6ZDs7ngJOC2hFd5ZLBvb+wILCDZ9X9ESjszX1KWU
+         jOaHu8AtP9rx8SxzqWukpdwWkGunQK+Tipg/Un23HcmFnG9a9JEPCz/9CMW1d66iVzi8
+         EgdOWc7my6HitEj41BoblhUD6d8TMO4wkvnlNNiGOYYp58YN9/V3OcIckK6qDOii1qhl
+         FbSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796076474; x=1796681274;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4h1DUo/DUVQMQISweffBfvj2EIwK+6fB0Sj/JPzk9N0=;
-        b=AX/1X8TEiaAXPBjivy5ClWDHVpVi9tvThtHA+h1CIqVh3ccu21OA1XaR6VQR8b4uns
-         081RRS5AJFJnL1oRZEz0kA34W81OhG/o3gu9D5SS9vtpk55kiqlbQOgRGZBZ+mqWSHaf
-         go/EhKtjjB4wYnLCuOnQqEn07krF3FTGpN+96DnxgLt1Cp7jhAz/ysKrJuHSmL9MWd1n
-         q/3rH7Ij5vLYVRRWQD/ErlqNkxCulrejU4rDhwolZHxW+Jd2qkwJU9XkVySjtsv/hd/H
-         VFdlkHKg2elkahhrlSR9JCdRwIwIoxBNo2wA+m18d0bDYB6xSJNE0ZHm8vo3yA+C3ZJQ
-         /Zvg==
-X-Forwarded-Encrypted: i=1; AL+hErELLcJKkIh21rqbU+1G0UXGQEKtbqIBuVH7YOVjuZnlfL5SDeyPTabeAcyHGX9V6qszH7r7UshLIQ9rL/DahA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9KLeFOMWatFt8SN6C3PshD9uxl2wt61r4ml8StiVvkG1JAzlz6
-	WsXM1ysLZNkEm7tarlxissijyHPdMlWiuM3/JdjYVM7E3kKs5HKaneg=
-X-Gm-Gg: AZFdTZeZflxhLeSmwyKnW9YHRMFCKQHSWPSTJMmyly8Lvys8doQlrkly1tGHigZ6Lse
-	Slz3FzTOxAgFI8kCB/1uzxN9cn8w3YJ5Uxg+S7UKlq9HpaztqHfdFpMaByiSml4qSXqblhZxr9W
-	GiZow1gdYBb9kl5DdMkGj0PFeUrnlCJUqnXH4rxB4jGlpmc9Mt7HRBhp7W8alEuiIKmVww4ML7J
-	vVP3nZEEZ9NUpCj6wzHmqKt9ADka3mFW4cHdqXr0i2CTMo9jXWGGcg7ssmlOPnsvFvMakR/qIaT
-	C7Gbto/IMBqBPAbZ6cti5ZwkFjE/uy1CvAEExXoguxHCsmLf4VAhw1/LH08hNyb/OY/f28HF9JR
-	XtR/iDi4CVimKVx7H9rzd4jZ+fpe9lLB0mbGf+JmDj7mCR6QRsVxlU4Px2wcdUB7jv5XxCGo+S1
-	NuSxt5+CoTquGDFaYVKp/JPAppoFN1G4gQVIDfg87O6Ro5wKjHHUsRfkL/tGA15zIPRhDcEHWu3
-	Xfl9RP9EwJ+OxsU6/81uvJO0uR2UyMWJCyoijUWFIBDnu/MGeLQNVk2fJ3OmJ2dnRhlQ4ciL6xu
-	WWrD6EJR+CwvXTob5T36leU0jSWol7cTyj6WutK6YgI8QWTA/xu1yZRTSc+1jQVPvoN9xFYaij+
-	gz5khqNW0ZR/YiuuyxJb/NDurNAQ34bSgIiIE8xwayr4LxFxDUWFXiGrC+e0RMkkBTpmCqKyHje
-	YKLJHGIYoPSRJUDpcoUQ/CoCLkU5qNCOxFe02S
-X-Received: by 2002:a5d:5e85:0:b0:492:b5d9:f627 with SMTP id ffacd0b85a97d-4abb6eed70bmr60916763f8f.46.1796076473582;
-        Mon, 30 Nov 2026 14:07:53 -0800 (PST)
-Received: from sissix.lzampier.com (brnt-07-b2-v4wan-169820-cust69.vm7.cable.virginm.net. [81.102.32.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb42absm66589960f8f.1.2026.11.30.14.07.53
+        d=1e100.net; s=20260707; t=1796079224; x=1796684024;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dEye92UdeKyLkwfQiTootz09mETST5QXTH2nzUpK8rM=;
+        b=BSugTY8VVPOGqTQVskNilMXu1sc/KD4tt1+0bNJS6fxVJqOmATYkxwOHbRk8vxbZxl
+         3Z/ocRXXKa31j6vA4o+zd5ny/HyW2AhZrsgnxp8nSzMY3PxDqfW98Hoo7YLs3n+NNBGu
+         F1+sbctRS3/djKtP+JapogH2gP0V/ZzS5xcY4w06g8N+bu3JoIYu2OIfGyl6zoBkP0O/
+         Q48KBpwS+HjCTBFdsAnyswEYxb7FBCtLft+4M6zQoo8BEQdQ2MPXpnOP053reyWVe2ml
+         ZOICFDrvbGukBVDe2kMBK9Jw5nIDfvu9WkrA9q6H4a3L9YI/tczWjHq/SgSwVQcjjtZ6
+         qfsA==
+X-Forwarded-Encrypted: i=1; AL+hErEKf7zH9xH8Ys49atk4y1BjD60J8IZ+hdT1GuHn44mQeoAM6VmJuhrw0fARsF5UmdCkemXqDHfzXJLVZ6b8lw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Is9rx8ZYQ0XzIhxIg+zmjkfb4opzTfewx2RY1oWRsJ3wuTyeV
+	Q7TQ2DRZN/tyE+2JsxFPDENm9IFOpcC46QdIuEOyC+Mwubl2BxLWlME6
+X-Gm-Gg: AZFdTZfQzO4du0YrMa1gxMoKRbjF3z0liN8loc42tkg4lMeMxg9vnW0jqLOHE+5XCB0
+	i92PmRMsKEsgIxnxufeNsslYZmJMcRb9+2RdJGl3CORikMXZ8jolfESMzaaL2oN/Ul8bShGMm/X
+	PExEL10oSd2jC/+Nx3K+Q2ke9KHEq+zGSaoLOU/IQaUPDMMYkm728n41NwUNHsCFBVrae1Tlgfq
+	XVH7P5uHJph6SzMNI17HN+Mr11XTjze3RFw7PeW3s67eqjdzfXGCAOKEHecjOw/diiKAzN2fyPD
+	fVpGSxWatmWlAU4Ap/tYs+2p9v98ft33TzmmOAsPJ/DcGV3JAdY1lsrRDjDSPhTIyMjd4FF+UeA
+	XGnI8rjqlOCRTsdZ/YrmuN94k37D5SqmW39A6MneoBKffQdohJUweqAYk4NblU7Tw7PaxqWKrhg
+	1E74sOlVjSngTnY266PQOzKKGw54r2QEh+MVPpluOFUKlXE9KqVeVaKMXlbYd4SlfO5qJ9rlHGX
+	lL3Ak0XrgaZxCTB6ePqt5y1TUcHXUW1eeYsQU/PRIrLsOh0d7fGprr8eSWYaUU47vkWbpeVVrqJ
+	jqKrkRpAQvI6V/+aIUxbqu4bAL4ehgSNb0edZZ81qf6iXkDUG9ott9kgw5UGFRBmGmE5cPxGIEK
+	xxjUtOXES61GVYSIdpDym
+X-Received: by 2002:a05:600c:848a:b0:4a1:fbd2:f689 with SMTP id 5b1f17b1804b1-4bb8880993amr659675645e9.7.1796079223687;
+        Mon, 30 Nov 2026 14:53:43 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc98e876asm65650485e9.7.2026.11.30.14.53.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 14:07:53 -0800 (PST)
-From: Lucas Zampieri <lcasmz54@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org
-Cc: Lucas Zampieri <lcasmz54@gmail.com>,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	=?UTF-8?q?N=C3=ADcolas=20F=2E=20R=2E=20A=2E=20Prado?= <nfraprado@collabora.com>
-Subject: [PATCH rtw-next] wifi: rtw89: usb: shorten the RX aggregation hold on RTL8852CU over USB 3
-Date: Mon, 30 Nov 2026 22:07:52 +0000
-Message-ID: <20261130220752.596129-1-lcasmz54@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Mon, 30 Nov 2026 14:53:43 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Jeff Johnson <jjohnson@kernel.org>,
+	wcn36xx@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ath-next 1/3] wifi: wcn36xx: set RX decryption flags only on encrypted data frames
+Date: Tue,  1 Dec 2026 01:53:41 +0300
+Message-ID: <20261130225341.303658-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <CAFEp6-3t1sj+9ASvTX9pNKTEtao9tUMCZ7aYNZ8S8sG0NG+j-g@mail.gmail.com>
+References: <20261128233157.966718-1-vlwwwwww@gmail.com> <20261128233157.966718-2-vlwwwwww@gmail.com> <CAFEp6-3t1sj+9ASvTX9pNKTEtao9tUMCZ7aYNZ8S8sG0NG+j-g@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -98,61 +101,33 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The RTL8852CU holds received frames for up to a millisecond before
-handing them to the host. On USB 3 that adds up to a millisecond to
-every round trip. Commit 83de3a16c7b3 ("wifi: rtw89: usb: shorten the
-RX aggregation hold on RTL8922AU over USB 3") fixed the same value for
-the RTL8922AU and notes that it was carried over from the RTL8852CU.
+Hi Loic,
 
-Shorten the hold on USB 3 only, as that commit does. USB 2 keeps the
-long hold.
+On Mon, Nov 30, 2026 at 09:59:58AM +0100, Loic Poulain wrote:
+> Does this cause any user-visible issues, such as connection problems?
+> Should we consider it for stable, with a Fixes tag.
 
-Tested with a Valve Steam Frame. Its wireless adapter (28de:2432,
-RTL8852CU) is on USB 3 as a client of the headset's access point,
-6 GHz 160 MHz, power save off:
+Without MFP (patch 3/3), it does not cause visible connection problems
+on standard WPA2-PSK/Open networks -- 4-way handshake EAPOL frames still
+pass through even when falsely marked RX_FLAG_DECRYPTED.
 
-                              before   after
-  round trip, median            3.65    2.60   ms
-  USB interrupts, UDP 200M      2070    4880   /s
-  irq+softirq, UDP 200M         15.0    15.9   % of one core
+However, it is a real security issue on current kernels: because
+RX_FLAG_DECRYPTED is always set, mac80211 skips the plaintext checks in
+ieee80211_drop_unencrypted() and ieee80211_drop_unencrypted_mgmt() even
+when a key is installed, so injected unencrypted data (or unprotected
+dual-action management) frames would not be dropped. Once MFP is enabled
+in patch 3/3, it also breaks software decryption of robust management
+frames.
 
-The round trip is the median of 400 pings at 10 ms intervals, repeated
-with the module swapped between runs. TCP download throughput is
-unchanged within run-to-run noise, 1.1 to 1.4 Gbit/s with either
-value, and UDP download at 200 Mbit/s shows no added loss.
+So yes, it seems worth backporting to stable with:
+Fixes: 8e84c2582169 ("wcn36xx: mac80211 driver for Qualcomm WCN3660/WCN3680 hardware")
+Cc: stable@vger.kernel.org
 
-Signed-off-by: Lucas Zampieri <lcasmz54@gmail.com>
----
- drivers/net/wireless/realtek/rtw89/usb.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Would you prefer that I add those tags to patch 1/3 in v2 of this
+ath-next series, or send patch 1/3 separately targeting ath-current?
 
-diff --git a/drivers/net/wireless/realtek/rtw89/usb.c b/drivers/net/wireless/realtek/rtw89/usb.c
-index 8dc2c93e502e..17b88f02ba7f 100644
---- a/drivers/net/wireless/realtek/rtw89/usb.c
-+++ b/drivers/net/wireless/realtek/rtw89/usb.c
-@@ -808,10 +808,15 @@ static void rtw89_usb_rx_agg_cfg_v1(struct rtw89_dev *rtwdev)
- 
- static void rtw89_usb_rx_agg_cfg_v2(struct rtw89_dev *rtwdev)
- {
--	const u32 rxagg_0 = FIELD_PREP_CONST(B_AX_RXAGG_0_EN, 1) |
--			    FIELD_PREP_CONST(B_AX_RXAGG_0_NUM_TH, 255) |
--			    FIELD_PREP_CONST(B_AX_RXAGG_0_TIME_32US_TH, 32) |
--			    FIELD_PREP_CONST(B_AX_RXAGG_0_BUF_SZ_1K, 20);
-+	struct rtw89_usb *rtwusb = rtw89_usb_priv(rtwdev);
-+	u32 rxagg_0 = FIELD_PREP_CONST(B_AX_RXAGG_0_EN, 1) |
-+		      FIELD_PREP_CONST(B_AX_RXAGG_0_NUM_TH, 255) |
-+		      FIELD_PREP_CONST(B_AX_RXAGG_0_BUF_SZ_1K, 20);
-+
-+	if (rtwusb->udev->speed == USB_SPEED_SUPER)
-+		rxagg_0 |= FIELD_PREP_CONST(B_AX_RXAGG_0_TIME_32US_TH, 1);
-+	else
-+		rxagg_0 |= FIELD_PREP_CONST(B_AX_RXAGG_0_TIME_32US_TH, 32);
- 
- 	rtw89_write32(rtwdev, R_AX_RXAGG_0_V1, rxagg_0);
- 	rtw89_write32(rtwdev, R_AX_RXAGG_1_V1, 0x1F);
-
-base-commit: ae6b9e98b9045e47f609ec2a8197a3f3109627cb
--- 
-2.56.1
+Thanks,
+Vladimir
