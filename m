@@ -1,87 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795999318;
-	b=FSXsoh/XrwQOXF1ZblcW1N655Pn4eT5Rcd3Em0qd8g42C7bqqRN21T3mUEH559d2aJPm
-	 h4aXM2EA1oVC16xSpY/a5+anLSlXQoObFS4pmBt9iOtIzd4iWad3OWxcUit3ZkH1bpCfJ
-	 GDtHbT7t62EsWnJ735YbiRmBVyDZTjn4JRRI3BU0fnABkbycgGqL4qK+CmgjmvPOgXR/y
-	 56ooKBJgocIi6M7P1nkIFf0Bdkc32wZN2BiPqN6VwtqVIMtJUHbrP6F5gUuqe8u1LT/wl
-	 x/GDiHFmeQfX/ZWijiD2gsgrtvvvYifvt+r7KlpQIEMRMyK9kw/2JIJ96o281rrStig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795999318;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=xjO+u+ETbuFWSoW0PWDZIsphdiJFuOYkcLTjDuzeuiE=;
-	b=Dcqm+OP4CvaQlBYv7fL5VP5Y3Y+M+eaHdDpsoAlK6MELaYO20GQqisMfw7LpomS9qOj5
-	 AcBBQXNg5tvyC9FPvHapjYeJVdLL6nboGGS7EqPzyjj7pFqSE4VI986xzp31CmqGIS1L2
-	 D2zeqYFncRM5LvEJEu9b5QGP/tIvchBCxJd4u2BptKvFYXxYzQH0T9u7q811NnhadClkS
-	 64eGc+favr+nazMNhIlaO6BxuVCWSW5xHkGzsQXMRgSFNzUFfB3x4hcpaJ76/q9PG+6AP
-	 RtRzwX2AxKK89CcQhSKCw/KTuXaOwhymL6NaA27MRK3yrtH5cvEC18rtZCYbO2PV7og==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fSy9LGxE;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795999746;
+	b=QGWfXeP4JtKc+vtkZlAOOi2wDWpDHCvsq21y/pThJqRz6+qQx+47EcRGLvsm2yyO/RJr
+	 cD+6tLixSCx/R/rqPN8EGpxLP0zVXKWpzouPa3LcUDJNsw5mHrAkjRRuGft0uUD8z81x+
+	 IKsYWKiRzOpJO7IUkO9YJvtgMy8DRvbp9H+gtKgoM71BDiUoHWaxqR64BdTqCSi4ZbLM9
+	 dzJXC20U5d9dNwnVMACtFkAFWvp3Ag4AgpSpu5NKSc6Q1qrPw11S1qtgNU2GqNejdsWtQ
+	 VmJbobvKT0+l4+hBkrB/MRaliKGMJ9RTXWlEr6TMlYlmXyvr6gdqPHSntFYWvtJKxEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795999746;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+pox6pjMeXqm65B1RiKRIopTF+Se2/FRWa4CoZ+EuPA=;
+	b=W37ytJu6li5XNKILMsioUACjede0T5vHTaVXLwhh9SGLehGb3uR1QDQSXVGVkoHm9Mmw
+	 R9bN6lIQFM67K7hG11kxUcTecVZ+EJV74YTbqXvmI4q2qta0XOWaKZb69y2G3QRHAqfsQ
+	 Y/FPPoids1yAkN3SgtOhAtYXJqZ0Rs/a0V0kI3WAyl3DmYmW6Nv+l/UQBrLivItwSbSdE
+	 4+6jIijp1I6sCdlfV210euyb0Px4slTA2YnWVhMnPcfG2RuAPMicElkdl+HbdMvgaiomO
+	 VJUv5wQG9gZo89TI68pWK+hSBeL2u1M+fUXXdhQAzSKTfl3luGl8oavr+rrfIliSGlA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3OgoElT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B59606A31C;
+	Mon, 30 Nov 2026 00:49:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3OgoElT
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795999745;
+	b=grrNlpBIFd4szRiPpvC6AoBvDAt6XJUDduN5/poxoH75z/LvRMgII7PxXX0KhOCrktTI
+	 TSPszQtFsKAl+SGJjD6nR2urELxQwChgFTDgZFwYya0yDB0xPFrfPwujIAF3YUXCkkrHH
+	 QZaYPVqHrrsPPaARQByCUMunIiwDw502yvP5nqQjvu+qSslnaVgAzsCYu4e6eEhEuIseb
+	 XPli+VjtM0oyoh83kLHFhaIWj/g8brOj8TivotIISolaZRjyXHNM4SyuIgbcO2jt3fKEC
+	 V4sJry/wpzVmiG1biNGTIKJG7Ykbh6ecz1IOId/RzY5TzB9wD+xx9MKjz6rZOszh7yQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795999745;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+pox6pjMeXqm65B1RiKRIopTF+Se2/FRWa4CoZ+EuPA=;
+	b=KBZ44h4Ij6zk+aU1x9qv2gN5nvIdFh9h4tAQwQahsFmMaVNoR7EFqo/QtxrZ/yXtBgTY
+	 svmEi4Rxe/f1KnTg1Ogzw/+ta24buNOR1d4MIiajet6WOXbwSY+a2k2wtvoRI/Q+AvhQe
+	 FZU4QR3AHLHezVdqQBFtxJS9Qsrg5Uu1JOTQAQaVw9IOe550Ak6z5bEWvW4URGJaQxZxs
+	 Dpw55EVMfj4TLeEsFzy/LAjY16EXWpPoOiSvgwDgQDUxrJqaC3378psQlAV5B1IxAv1IN
+	 umPyh00zkmFy1fiv2Y2c9Qti9xp//k9hP+czDpKInFVhMR4AwIyud3yGAQtNpkmfTJw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E59606A31C;
-	Mon, 30 Nov 2026 00:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89E59606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=fSy9LGxE
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6AU0fEerD2932055, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1795999274; bh=xjO+u+ETbuFWSoW0PWDZIsphdiJFuOYkcLTjDuzeuiE=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=fSy9LGxEyiOvydPxMlaCrPC8I0wBVQiuOXEbw4C+Mv+/2Kbcag8pHAGreHukC8Pqr
-	 cRgtax9KZE8wCzngms9mf28BE5snq2eebkl4PWXLh3v7do1OzbjIEWuR2zoWF/Klh4
-	 mJmhTzGFb6EyIQuh91d+y34623oNufTU/l0ZPHSPK7tUeVfu601+9Xuna9ZSe9yat0
-	 WHoNRpwFk+avYvxSumjpIb16Xz+eHPKuq9RlwdeuvsVlR8sG3Mgo1hFjjhFpKlY4Y/
-	 dsg6ijbgCVlZtCbyt6xc127rM7TQaMzSIW5GeLCnlWyLjIXcNTWL1mci54cHJDjnTK
-	 gRvql5ZULO1gg==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6AU0fEerD2932055
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 30 Nov 2026 08:41:14 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 08:41:15 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 30 Nov 2026 08:41:15 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Mon, 30 Nov 2026 08:41:15 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Enver Ikromov <owner@ph4ntom-rev.uz>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "Ahmet
- Zeren" <niko3x@proton.me>, Luka Gejak <luka.gejak@linux.dev>, "Bitterblue
- Smith" <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH rtw-next 1/2] wifi: rtw89: fix retry limit and NO_ACK
- status for injected frames
-Thread-Topic: [PATCH rtw-next 1/2] wifi: rtw89: fix retry limit and NO_ACK
- status for injected frames
-Thread-Index: AQHdfYDfe0tgBtSsfEy+aX+JF/+RGLdBgwoA//+rkICABJsXQA==
-Date: Mon, 30 Nov 2026 00:41:15 +0000
-Message-ID: <72f64aa30acf4d7ab879cf20cd3cee6e@realtek.com>
-References: <20261126083141.1470-1-owner@ph4ntom-rev.uz>
- <20261126083141.1470-2-owner@ph4ntom-rev.uz>
- <06298e2d51ca45e482165b9c7bdbfdf3@realtek.com>
- <20261127101251.1850-1-owner@ph4ntom-rev.uz>
-In-Reply-To: <20261127101251.1850-1-owner@ph4ntom-rev.uz>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.kernel.org (Postfix) with ESMTPS id 7BBC51F000C1;
+	Mon, 30 Nov 2026 00:49:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795999745;
+	bh=+pox6pjMeXqm65B1RiKRIopTF+Se2/FRWa4CoZ+EuPA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=P3OgoElTnwvgPrAQdvAHZs2rtoHbNq7e0G1onoNHRE1KzhPFBo0ngKBjFy2Wl/Py/
+	 KM+nJl8rc2Kwgoe2pAh0b0PQ6W4fVc0QfS9XtKbG9GpwyflKSNBJDS5H6JdJGVWj0J
+	 0jCiaeWSyPkytHhqZqoOdsz1Aw46ed+RuGkAHTJVgWazWjusLAPkIQcrbNvgArTJwb
+	 er5e6R9indYSY5+7azA0cluaNxglwgLArNSmFeiqSj27qoTN8PZXbJp1mm47o2sowk
+	 pQ2sLXKc4OL2M8fCXlCxwt5ubpNVPafjTJEW9Ellza3xmCE+55dB1tWjASXEszq+9b
+	 p8Ijr5BNwyU5w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D19D44E624;
+	Mon, 30 Nov 2026 00:49:02 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Sun, 29 Nov 2026 18:49:03 -0600
+Subject: [PATCH ath-next v2] wifi: ath12k: don't zero the 6 GHz TX power on
+ a vdev restart
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -91,27 +83,150 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261129-ath12k-6ghz-tpc-vdev-restart-v2-1-069877cfc1c2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAP7HDGsC/42OzQ6CMBCEX4Xs2TVsgUI8+R6GQykLVOUnbW1Qw
+ rsL+AIeJzPzzSzg2Bp2cIkWsByMM+OwCXGKQHdqaBlNvWkQsZBElKLyHYkHyrb7oJ80hpoDWnZ
+ eWY9NVpFMm4SSSsKGmCw3Zj7wN9iaOPDsofw57lXdWfudvmc74/xo38eTQEfjv9FASJjJIla1K
+ nKd5Ne2V+Z51mMP5bquX9r+6OfkAAAA
+X-Change-ID: 20261114-ath12k-6ghz-tpc-vdev-restart-f5b164f313b6
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795999742; l=4871;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=LyQPAg0F477UjivX2GOeSfg18eYALXp9kJbKY7d18c8=;
+ b=Hv6EzhXX6syS2Hg7llru7r3q7ZIJEylgbdZhcFtnf1MGTzkZvnaVPi2U3vpbMmXFpol6lf8ev
+ EtAgShD8T6nAi0pMX6JugaUS9NlwuvWAcvnUHdIAaTsMV/3xjTmtqQ7
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-RW52ZXIgSWtyb21vdiA8b3duZXJAcGg0bnRvbS1yZXYudXo+IHdyb3RlOg0KPiBPbiBGcmksIE5v
-diAyNywgMjAyNiBhdCAwNzoyNzoxMkFNICswMDAwLCBQaW5nLUtlIFNoaWggd3JvdGU6DQo+ID4g
-PiBDb21taXQgOTI2MDhiYjVmMTRmICgid2lmaTogcnR3ODk6IGhvbm9yIEFTU0lHTl9TRVEsIHJl
-dHJpZXMsIGFuZA0KPiA+ID4gTk9fQUNLIGZvciBpbmplY3RlZCBmcmFtZXMiKSBoYXMgdGhyZWUg
-aXNzdWVzOg0KPiA+DQo+ID4gWW91ciBGaXhlcyB0YWcgaGFzIHNhaWQgdGhpcy4NCj4gWy4uLl0N
-Cj4gPiA+IDMuIHJ0dzg5X3R4X3JwdF90eF9zdGF0dXMoKSBzZXRzIElFRUU4MDIxMV9UWF9TVEFU
-X05PQUNLX1RSQU5TTUlUVEVEDQo+ID4gPiAgICB1bmNvbmRpdGlvbmFsbHkgZm9yIE5PX0FDSyBm
-cmFtZXMgKGluY2x1ZGluZyBSVFc4OV9UWF9NQUNJRF9EUk9QIGFuZA0KPiA+ID4gICAgUlRXODlf
-VFhfTElGRV9USU1FKQ0KPiA+DQo+ID4gSSBkb24ndCBrbm93IHdoeSB0aGVyZSBpcyBhIHByb2Js
-ZW0/DQo+IA0KPiBJbiBtYWM4MDIxMSAoc3RhdHVzLmMpLCBJRUVFODAyMTFfVFhfU1RBVF9OT0FD
-S19UUkFOU01JVFRFRCBzZXRzDQo+IG5vYWNrX3N1Y2Nlc3MgPSB0cnVlLCBzbyBhIGRyb3BwZWQg
-c2tiIGdldHMgY291bnRlZCBpbg0KPiBkb3QxMVRyYW5zbWl0dGVkRnJhbWVDb3VudCAoYW5kIHNr
-aXBzIHJldHJ5X2ZhaWxlZCAvIGxvc3RfcGFja2V0IHdoZW4NCj4gc3RhIGlzIHByZXNlbnQpIGV2
-ZW4gdGhvdWdoIGl0IHdhcyBuZXZlciBzZW50Lg0KDQpBcyBJIHNlZSwgaXQgYWZmZWN0cyB0aGUg
-Y291bnRlciBvbmx5LCByaWdodD8gDQoNCnN0YS0+ZGVmbGluay5zdGF0dXNfc3RhdHMubXNkdV9m
-YWlsZWRbdGlkXSsrOw0KDQo+IA0KPiBbLi4uXQ0KPiA+IEdlbmVyYXRlZCBieSBMTE0/IENhbiB5
-b3UgcmV3b3JkIGNvbW1pdCBtZXNzYWdlIHlvdXJzZWxmPw0KPiANCj4gWWVzLCBzb3JyeSBmb3Ig
-dGhlIG5vaXNlLiBFbmdsaXNoIGlzbid0IG15IGZpcnN0IGxhbmd1YWdlIHNvIEkgdXNlZCBhbg0K
-PiBMTE0gdG8gcG9saXNoIHRoZSBjb21taXQgbG9nIGFuZCBpdCBjYW1lIG91dCB3YXkgdG9vIHZl
-cmJvc2UuIEknbGwNCj4gcmV3cml0ZSBpdCBwbGFpbmx5IG15c2VsZiBpbiB2MiBhbmQgZHJvcCB0
-aGUgcmVkdW5kYW50IEZpeGVzIHNlbnRlbmNlLg0KDQpOb3QgbWluZSBmaXJzdCBsYW5ndWFnZSBl
-aXRoZXIuIEkgdGhpbmsgeW91IGNhbiB0ZWxsIExMTSB0byBleHBsYWluDQp3aHkgYXQgZmlyc3Qg
-cGFyYWdyYXBoIG9mIGNvbW1pdCBtZXNzYWdlLg0KDQoNCg==
+From: Christopher Griffin <christophergriffin05@gmail.com>
+
+ath12k_mac_fill_reg_tpc_info() takes a non-zero
+reg_tpc_info.num_pwr_levels to mean that a TPE element was parsed, and
+then limits every power level by reg_tpc_info.tpe[]. But it also stores
+the number of levels it filled in that same field.
+
+An AP vdev never parses a TPE element. Its first vdev start finds the
+field zero and fills the levels from the regulatory rules; every later
+start or restart of the vdev, such as a channel switch, finds the count
+of the last fill there, takes the "TPE received" branch with the level
+count of the old width, and limits every level by tpe[], which is all
+zeroes. WMI_VDEV_SET_TPC_POWER_CMDID then carries a limit of 0 dBm, and
+the AP transmits at that until the interface is removed and added
+again. A station whose AP sent no TPE element for its power type goes
+the same way on its next vdev start.
+
+On a 6 GHz AP, after a channel switch from channel 149 to 165 at
+80 MHz, or one that only changes the width (80 to 320 MHz, or back),
+iw reports "txpower 0.00 dBm", tpc_stats shows "power limit-0" where it
+showed 48 before the switch, and a station next to the AP hears it
+15 dB lower.
+
+Keep whether a TPE element was parsed in a flag of its own, set by
+ath12k_mac_parse_tx_pwr_env(), and test that instead. With the change
+the power is the same before and after seven channel switches, three of
+them width changes.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.4.1-00199-QCAHKSWPL_SILICONZ-1
+
+Fixes: aeda163bb0c7 ("wifi: ath12k: fill parameters for vdev set TPC power WMI command")
+Fixes: a44958c83e52 ("wifi: ath12k: Send WMI_VDEV_SET_TPC_POWER_CMD for AP vdev")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+---
+Found on an Arista C-460 (IPQ9574 with three QCN9274 hw2.0) running
+OpenWrt: its 6 GHz AP went to 0 dBm after every channel switch, and
+stayed there until the interface was taken down and brought up again.
+The cause was found by reading the code.
+
+Tested on that board with Linux 6.18 and ath12k from backports 7.2,
+carrying the same change: without it four of four channel switches
+left "txpower 0.00 dBm"; with it seven of seven kept the power. The
+code in ath-next is the same there. On ath-next the patch is
+compile-tested only.
+---
+Changes in v2:
+- No code change. Rebased on ath-next 18d0bedbb5f0, which still has the
+  fault.
+- Name the target tree (ath-next) in the subject.
+- Cc Vasanthakumar Thiagarajan.
+- Link to v1: https://patch.msgid.link/20261114-ath12k-6ghz-tpc-vdev-restart-v1-1-5680ada87c37@gmail.com
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 5 ++++-
+ drivers/net/wireless/ath/ath12k/mac.h | 2 ++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index a247dcf387def..201ced1afb6d4 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -12138,7 +12138,7 @@ void ath12k_mac_fill_reg_tpc_info(struct ath12k *ar,
+ 	start_freq = ath12k_mac_get_6ghz_start_frequency(&ctx->def);
+ 	pwr_reduction = bss_conf->pwr_reduction;
+ 
+-	if (arvif->reg_tpc_info.num_pwr_levels) {
++	if (reg_tpc_info->tpe_present) {
+ 		is_tpe_present = true;
+ 		num_pwr_levels = arvif->reg_tpc_info.num_pwr_levels;
+ 	} else {
+@@ -12327,6 +12327,7 @@ static void ath12k_mac_parse_tx_pwr_env(struct ath12k *ar,
+ 		ath12k_warn(ab,
+ 			    "no transmit power envelope match client power type %d\n",
+ 			    client_type);
++		tpc_info->tpe_present = false;
+ 		return;
+ 	}
+ 
+@@ -12366,6 +12367,8 @@ static void ath12k_mac_parse_tx_pwr_env(struct ath12k *ar,
+ 				   i, tpc_info->tpe[i]);
+ 		}
+ 	}
++
++	tpc_info->tpe_present = tpc_info->num_pwr_levels > 0;
+ }
+ 
+ int
+diff --git a/drivers/net/wireless/ath/ath12k/mac.h b/drivers/net/wireless/ath/ath12k/mac.h
+index 61c2ec8865a39..1da758837c7b1 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.h
++++ b/drivers/net/wireless/ath/ath12k/mac.h
+@@ -119,6 +119,7 @@ struct ath12k_chan_power_info {
+ /**
+  * struct ath12k_reg_tpc_power_info - regulatory TPC power info
+  * @is_psd_power: is PSD power or not
++ * @tpe_present: @num_pwr_levels and @tpe are from a parsed TPE element
+  * @eirp_power: Maximum EIRP power (dBm), valid only if power is PSD
+  * @ap_power_type: type of power (SP/LPI/VLP)
+  * @num_pwr_levels: number of power levels
+@@ -129,6 +130,7 @@ struct ath12k_chan_power_info {
+  */
+ struct ath12k_reg_tpc_power_info {
+ 	bool is_psd_power;
++	bool tpe_present;
+ 	u8 eirp_power;
+ 	enum wmi_reg_6g_ap_type ap_power_type;
+ 	u8 num_pwr_levels;
+
+---
+base-commit: 18d0bedbb5f0538396cb7f763ed9cd1dd69c5b23
+change-id: 20261114-ath12k-6ghz-tpc-vdev-restart-f5b164f313b6
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
+
