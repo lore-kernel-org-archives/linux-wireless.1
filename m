@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094559;
-	b=pJwPRoOVjDsDcXKnUrIBTu4QnrBgbSgkzQ81qkEMVSfW4GJzd2l8JTMprr984s2mrHig
-	 z592wwvpzbfXw3yyio/J2D9DNwlZ/1blpKIowg1b7oDATf3eiiYFS7oM8+ufuPJGFDIhJ
-	 51zA+mUocZ68x0gaOMT4ZuDNTf/DchuI4MygFquXGJTTG3Ic1ZOsQ53qRGMVk/XzL/tZu
-	 gPsPv17uvJtoXxGlFPeL+SaaHDJiPl9dFtdzkiauRqy4xhDgj7rmfchRhPiuW6g8xDEfN
-	 vX81Dt2FFDZXZlaIjyyaqNdcf4JQI0o18/NPgfdL8J5749ZTfCVMW24oSxVyOH46zhw==
+	t=1796104972;
+	b=z4ZEEbELXkRh4E+VfevE+B+AvBFcJRUY9RcewrXhkrzcq8vir0RvR7SbuQmzt4GTelHm
+	 K07siAm8hKszQhroPMmglENhx30h8hyT+xA8h/S46cTBm68jYPVMltDD5KcptTb1NkTu7
+	 8VD7s7tWL9D/5+wBGS/r4IW0zxtuy9mK60+NMQdKZ13Yabm/bt5evV25dG0Vj6+PmxNc2
+	 OzALW7jdqQObvNo2tib8iFLZTD+FEgf9adYUjNzlfhuqd5BI63QYeXXUlLVlDdT3ql7zZ
+	 UgNuDDdsSLu967uCRlSwv7eqxJo3Rt3tHol0mRV2RvhBZRTD5DmCUFwXZBD1Q9/5obw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094559;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796104972;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PGw4AhjBQ0wJ4WjcggVgmN4YmzU7j4CFvlUXNwkEbjs=;
-	b=gcZavblP+Zv4CyqTZG6trLqswpedNq8N7ets7AmfORi9bzGqsmhqtOuZf2rI3EhrdkhQ
-	 DixsP51uxLj7Xi4ewcojG0KLjLUeIyzh8yWWJfd8LcpjO9a36OOba7LmcVDemNlBN8/Z9
-	 8r4e7OpDqVfONjFXMZLHr4v1yZkK34JEuLYAUWXbn0x0DkRNC3ypkaCgJ911xJ+3fM2nv
-	 m7bLkSn1Zv49UzlHCHgZsBwK9Rgo0VxzcswPoactua1rLxVoxMRF4rFi1/5NQMqfUZrN3
-	 U8xrxMuTTwnOqhNMeVV3xNvOUAngTE5CvMvZeHuMetqKkLEFmhyNkwjhic+bDbQrh6g==
+	bh=GYIrSBFp8uuJLrPKggopFUWP6VJoSYTx4trURMINqxo=;
+	b=ZNFFsTAB2elRTaHwx9tJOHdSSbxq5FfcPRb0DsDxP1Wr51V36TQXrhP9h8APkN5WeJ3/
+	 g1fGgVCCWzQMBJxUM/mAm4MDdNxGRPg7vxm7DCrX6NO8UlJCiQQYx3ymDBx8WNdfWuqed
+	 1YnY0jP2wlDtwJHXP7Y9duPSh0FJS5aw2eFAZ49hUg6e2AYd0laTv782RHJKsKo5yeCvX
+	 sllRggYgVMyk8LxucScQxQBSeGGyZfzjTl42SmBsbveD0PRwZTP/YYO6HSaBwkn14I92j
+	 vOVvVbMMlZVxHfB2mW23SHpFTKkBVLqDSlTYFWMUfFzIyjdUjOgbC6Ex6DtrGvEOmiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ft2OdlSA;
-	arc=none smtp.remote-ip=79.135.106.101
-Received: from mail-106101.protonmail.ch (mail-106101.protonmail.ch [79.135.106.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=araI9p3g;
+	arc=none smtp.remote-ip=95.215.58.63
+Received: from mta1.migadu.com (out-63.mta1.migadu.com [95.215.58.63])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208D4606A31A
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 03:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 208D4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD46606A327
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 06:02:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD46606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ft2OdlSA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796094555; x=1796353755;
-	bh=PGw4AhjBQ0wJ4WjcggVgmN4YmzU7j4CFvlUXNwkEbjs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ft2OdlSAuEJ0A+1QU3pKg1voFH1fpq40HdDi1PEsaBHLDAHn00gohhoxYy2VEgok9
-	 zklrAR9orU6em3cHsnvUhmt3fkFF0Lgf3+P+aAuS1BXhMNOR1xWmscevr5N3JMXZRa
-	 XWcb6mPhqbnQkZs+wGeL4tncDEGC7oMw7yRBPWSg1lvVaaC91S/zCgqGp5mQCoze88
-	 spA1zLZRo2/3aUit7rDoeCr//Jvr8wOUzNXCvUOnAv18L9yiRwm28UdGzSS9JOWgyx
-	 iyQOMLNG9idUKoCWlyrLVgGSzYSCM/SuHO3Y/JGmKm0zbJZL+4naAXAUzpwvBKIE/0
-	 h8VoqYHKIoinw==
-Date: Tue, 01 Dec 2026 03:09:09 +0000
-To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-From: Cristian <cristianpacheco@protonmail.com>
-Cc: "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, "linux-firmware@kernel.org" <linux-firmware@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "nbd@nbd.name" <nbd@nbd.name>, "lorenzo@kernel.org" <lorenzo@kernel.org>, "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>, "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>, "sean.wang@mediatek.com" <sean.wang@mediatek.com>, "cristianpacheco@fastmail.com" <cristianpacheco@fastmail.com>
-Subject: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-Message-ID: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
-Feedback-ID: 5024784:user:proton
-X-Pm-Message-ID: 89675ccd3519bd02551993d813a14fafb6c5b92b
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=araI9p3g
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sq8SgrsbH/rGQBUT0JqPe4KcsoG9HqSKvf+j7yapZso=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796104969; v=1; x=1796709769;
+ b=araI9p3g1Yyc09im/WVdHG3EtNwsj3WgrBC5PqDFrMyXW0btYDaQ+wGwFD412qpRvQ1go+/T
+ dQxb7v0j0uun6R5Bb/xmPCm5yxAha8gBYmdLE83m0IluXrms92vOZU9A1L/D3KqfnXDgi0LEY4n
+ +2ASrTfTnPVkOICKdUkXRnL8=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2aeb8e1e8c4dab65;
+	Tue, 01 Dec 2026 06:02:49 +0000
+X-Mizu-Trace-ID: 2aeb8e1e8c4dab65
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Ahmet Zeren <niko3x@proton.me>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Martin <martin@rfdeck.de>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v3 1/2] wifi: rtw88: use the rate, bandwidth and GI of injected frames
+Date: Tue,  1 Dec 2026 07:02:47 +0100
+Message-ID: <179610495595.388673.1196096326230618192.rtw88-v3-reply-1@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130-b4-rtw88-inject-v3-1-d79a5bd7f7b5@proton.me>
+References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me> <20261130-b4-rtw88-inject-v3-1-d79a5bd7f7b5@proton.me>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,88 +70,32 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Ahmet,
 
-After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
-MT7925 can no longer transmit reliably: on 6 GHz it associates and
-completes the 4-way handshake but never gets an IP (almost every TX frame
-is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
-heavy retries. Downgrading only the firmware fixes it on the same
-kernels. The same new firmware works fine with the 6.18 LTS driver.
+Thanks for the update. One comment below.
 
-Hardware / software
--------------------
-  Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
-  Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
-             [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
-  Driver:    mt7925e
-  Distro:    Arch Linux
-  Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
-  Regdomain: MX (6 GHz LPI, 12 dBm)
-  AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
-             WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
-             (WiFi 6E and WiFi 7) work fine on the same APs.
+On November 30, 2026 11:35:57 PM GMT+03:00, Ahmet Zeren
+<niko3x@proton.me> wrote:
 
-Firmware versions (as reported by the driver)
----------------------------------------------
-  linux-firmware 20261019 (good):
-    HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
-    WM Firmware Version: ____000000, Build Time: 20260813113118
-  linux-firmware 20261124 (bad):
-    HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
-    WM Firmware Version: ____000000, Build Time: 20261016233029
+[ ... ]
+> +	if (rate->flags & IEEE80211_TX_RC_80_MHZ_WIDTH)
+> +		pkt_info->bw = RTW_CHANNEL_WIDTH_80;
+> +	else if (rate->flags & IEEE80211_TX_RC_40_MHZ_WIDTH)
+> +		pkt_info->bw = RTW_CHANNEL_WIDTH_40;
+> +	else
+> +		pkt_info->bw = RTW_CHANNEL_WIDTH_20;
 
-  Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
-         mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+As far as I can see, the mac80211 parser already accepts VHT MCS9 at
+20 MHz with one stream. It checks the VHT map, which advertises MCS9
+without specifying widths. That combination is invalid in 802.11ac.
 
-Test matrix (6 GHz, same AP, same location, signal -44 dBm)
------------------------------------------------------------
-  kernel           firmware   result
-  7.3.5-arch1-1    20261019   OK
-  7.3.5-arch1-1    20261124   BROKEN
-  7.3.6-arch1-2    20261019   OK
-  7.3.6-arch1-2    20261124   BROKEN
-  6.18.65 (LTS)    20261124   OK
+Before this patch rtw88 ignored the requested rate. It would now
+program that combination as a fixed rate. This seems to be a
+preexisting issue that is only now made reachable in rtw88, so I think
+the parser check belongs in a separate mac80211 patch. I am fine with
+whoever sends it.
 
-Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
-  signal: -44 dBm
-  tx packets: 21   tx retries: 210   tx failed: 15
-  tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
-  NetworkManager stuck in "getting IP configuration".
-  Packet capture on wlan0: DHCP Discover/Request frames are sent,
-  zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
-
-Broken case, 5 GHz (control, 5785 MHz):
-  Association and DHCP succeed, but TX is degraded:
-  7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
-         rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
-         tx packets 53 / tx retries 305 / tx failed 7
-  7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
-         tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
-
-Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
-  tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
-  tx failed: 0, ping to gateway 0% loss, ~3 ms
-Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
-  tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
-  tx packets 45 / tx retries 29 / tx failed 0
-Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
-  tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
-
-Since the receive side works and only TX is affected, and since the
-6.18 driver copes with the new firmware while the 7.3.x driver does not,
-this looks like an incompatibility between the 20261124 firmware and the
-mt7925 driver in recent mainline (possibly TX power / rate control,
-given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
-
-Full logs (iw link, station dump, kernel firmware lines) and the DHCP
-packet captures are available on request.
-
-#regzbot introduced: linux-firmware 20261019..20261124
-
-Thanks,
-Cristian Pacheco
-
+Best regards,
+Luka Gejak
