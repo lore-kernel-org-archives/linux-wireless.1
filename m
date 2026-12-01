@@ -1,97 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092048;
-	b=Ylk2mNSpA1rH4p/jZiaEAevjHXXwtt/sOPDWa2G2UIKfCc5le+X0zZlvFWfeFZBVbdoN
-	 dndHEXH31C/dXtsGxQ5noRp+tfY/6RofLORSESVzKRbFQtdFigdRd2Kb/625hpVDBxDLN
-	 EN05yisLPoDkE6FU0w0Y5aaZZlAssmc1CwCXWuK90+GDBOjJ/wbB+/eJ3kNRXrI6FYhle
-	 vmCdSDPLHBb2yZlOopiFFTvFoyhqHQiEAmELgb3CDVKzuUkpLmxOm9ZYYvXOTMKKEkcSI
-	 zZOc5wQEKAGiWhAQWi82jA+d2gQzoUSsPvYOhEB3td6VQs3Afxh4zd9SCgzyO/BG15w==
+	t=1796092049;
+	b=KsUrAUnb6NBClOerQvoKb4Yp6rra+y4TFRMZQNOEVuOMSCwuVK12V+QmZEG2uDaAgvgx
+	 84wKOYu+j6d/xilIeZqeEhhqlCW5AAvQ5qkQ2BFPONrr0NPrn0fgFlYN6j9vbxx0hn2O7
+	 NdRIITsHX88QWSbQjyEthflXYHpzSt03jYUWcQ6jaf9MTZzOa9SClA/Pg8KQMWyO7JU2r
+	 h2AwogOZUPelPXwrEJZtE+GjltXPixtqzdORYhGm7/iJmzcL+EMVFgUwOvwFk8yBkDOUG
+	 K4phs+h+8cPGn/eM4J3SWWHgmNnAErnoz1fhjyuUcwHeISoyDl3jKbutuT1C3grmhWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092048;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796092049;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xbKKmiWsPN/rZxls/QCbURAtye+C2NFIm8W1vpEb2kI=;
-	b=heS8FoFvtfMvunu/taoDdEoYV//nLusnQlLDapPuHxmd1klYs+uC/8xOLWPJ1NoaJ2Ke
-	 jnbR70t+HoGxr8Sjy/HuCWeU52YYrPG1x8M0JnVZT20kFOCi2QMSOXKlpYPtPorQUSKq5
-	 6PEGSJI0TfL+/+pzzw9rvKz9Qw+i3OJCGKdTM6adUa08msAl3CFU1OvHarhUFcNeQ2IDn
-	 7EmOupvJS8QwyJxFGr/AV2Sdtb+aFByRMVBBNaktZtIgskpbQejFwurpby6999X2SCfdi
-	 k5uYMVR0iX8UMBXEKiLaV2Zmk7MB1nS/VirioTBinGP63/nU7pBAs0yyX6Lfbff7jRQ==
+	bh=Cldd4LbhS5USLg506H7zUVM7TylJF+SnBU28MfymndM=;
+	b=HkZf4QOfDoFpYU+g2cnxmmPQdC4u/Z5FvfxvFNN8NtDaBWE1o+mLf6eYywMoh3BfPeqv
+	 pXP9jirQ7W8No+/vxMUxaYX3YtZHhrmYvSRSQgvoyvYDNqPYxP4n42i0ZbLN9IlfQ/3/0
+	 GhT0zna4wAwZLFZKGC9V5L4nMV3dXFiUgJefZY9LyYNQEltvwneWY6Wc8L9V5VrXoaglb
+	 OANt4vMttqcjXmxWn5wJvkEeABISSuFz/Py+l/fUur8dzWbbYkyBQgnWKpTYGLvUnXDRm
+	 z4PkLm12WIta3ClIz40LiIDzUXf678yY1jj1nDuRp3X73rUyO7RGoLtts5pk2HZDCtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMQhWoSL;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OHHPgRKc;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3BE606A335
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 02:27:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC3BE606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8CE606A320
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 02:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C8CE606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMQhWoSL
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-15ea896ddc8so18428624c88.0
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 18:27:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OHHPgRKc
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-3863db981d4so15566622eec.0
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 18:27:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796092047; x=1796696847; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796092048; x=1796696848; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xbKKmiWsPN/rZxls/QCbURAtye+C2NFIm8W1vpEb2kI=;
-        b=GMQhWoSLzPg1FUhYDOJpG0Hpvij4EeItfOFNQbC1wpPuzPXvroJPON5dyu0O0W4RLD
-         RusPzjvumV0FFP+CUAq+Vg3eoxJDSyHyhniWJ+yUrI+V3bqpbZWy6U4rKeMTSTqdeRDZ
-         NfLlx3uSwdlujy7E65GiU3oFnno1D/RvpYDVDyNj6Es2LiMGNRwXNMiX89wflI5KQ/ip
-         J4+V9yF/MyRXAPqa+N4esbOIZ8i6U5v4lh2BbTh0t+P+EedVyvkEXyWKde6Pn8gXDK1H
-         PchbLUmN/32GTcq2iPmi/XS1PvxRnkmXGzZpvj8JOaoq6+Qzr7zzjglJYHtDs5oXTacA
-         Fp1A==
+        bh=Cldd4LbhS5USLg506H7zUVM7TylJF+SnBU28MfymndM=;
+        b=OHHPgRKcB1Du/ZQfkxo6hmIqamNfg203/1u1Y3yDSw4MByN+ow7ooHlHgVCXCnR6kG
+         BmaUeKnsGK6Qk4BZNqUp6j/oz6zTa7BNS+PLCzdqu6NwU/UtffgMYHnbIdCy019GuHP4
+         1euXiicWwfXpU6D+un6JvkXfIxUNDHqiLxqybOG0GkqCM25P5eCGeUFWIdLOX0kMivme
+         6W7UK8z7Tv9qTms5F5c6c8DVHJX4gp1wY7h+4drm8KNaQlZp5jyi3MGagUkX6c35/cXu
+         aWS8avr4w1nAsZpJ6cmVLkUpy6AuB4KQNRZ//mzN110c0tKG6rpGUax7yLah96NBJoKe
+         LA7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092047; x=1796696847;
+        d=1e100.net; s=20260707; t=1796092048; x=1796696848;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xbKKmiWsPN/rZxls/QCbURAtye+C2NFIm8W1vpEb2kI=;
-        b=B3TtsOiyX+s5L2Ky+uZ2ers/uU6JG1j5JIQsWTc6PY3eJJvVYu2Q96amJfBVjnQ2gE
-         OagbQnwwlBYtZa160xLZfsKxBn2qjUMcr4hMXsBUTDMqo7Kn/sv+aWhXYC+IfMeVrYVv
-         b/gHKNEZW5O4x6p6JdDKGzyaLH/UJt+xSUuisCclBa12P2RB9DEEtqHJJqDPEhVILHDO
-         TFFIf22gjjPPeVwfYDF76V/E90mYY4Ze3oncPRrA0xuYFIalB7Zndzranm1d9K2LOnSz
-         ctBVSWZEPbF3stxedFOe2gLCU8ptBtuLDf3FIxhuXfWZTRuv1pSOOgNQdW0XT9TAdR2j
-         v4Iw==
-X-Forwarded-Encrypted: i=1; AL+hErGIV72uWE9+ZFTGJbLD1poCBhy5G1KC15ebcLNzt91vb+ZDsNEeQzbZhPb/T5k5LGJwDcOYdSsTSYiaYoxspw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+pluSW/lzLdE6x4NKVhlf+5uB1Yjb9i/o3J7S1WkJ7VdfqCcPO
-	5q4YmGhy1vl7t+36Q8eDq2evCAYclgScJmK/lu0kn2rYlAYCTtmpGR7v
-X-Gm-Gg: AZFdTZdVbRuQ2QdqbsozJujv3Ba4cwINj8AJl4fWloyAb4HfQ0USpn9qJFqEDoDbOD2
-	F+Zs6fPmoWREHtKigtEhT0LE6OsO/8hODZZ7JAmwxr3nA6il1iwJU2VQnyFv6JXteDXRfH0PYx6
-	EneLzkHOkqBgZIrFSt5Fr1WFFLc0nhzsh3PHuJAa+u9ZqIfDBQGdYwU7XyWCVrxiKakASHG1FE1
-	JEcyOEwtVFA6806bV6TyOd160nrYF1ttk4jPX5oBhvOe/mWnuArkXOvbDQmipkUxUXTuxeHaIwo
-	6Dnr9FHOWWKVbgaom22GtPzyIT++ajPYBN/MPLegQJJ1pvwOZBxCPgk26aN0W8uJaIREeoh8SZu
-	LPBxGJs1t29MkAeZpImLZOeJIIiiv/0VAkMw2uTSe4X0gmOAukTSompd8+NS9lpUrOI6u5bctAP
-	RwYIAvZ0MutxGXQ7/o10oCwx9W/LuZ8gv3QqzfQEWbUoeFTq2oUluvbTbB7gWBhxiHmUWZJwXSv
-	PmlhfAUga6V9FzwZq2As3fWGyt8twYTEJ1teT2pB2paHiANbMSzFhPtO71Ez1VL9FLtT/0BHtJj
-	t1/9jw/adRlgwErWB9CH/rrfFRs9wCNG87zAC8cCZKWRoFI=
-X-Received: by 2002:a05:7301:da86:b0:386:d481:8160 with SMTP id 5a478bee46e88-386d48183aemr15739129eec.37.1796092046964;
-        Mon, 30 Nov 2026 18:27:26 -0800 (PST)
+        bh=Cldd4LbhS5USLg506H7zUVM7TylJF+SnBU28MfymndM=;
+        b=eSdwQgxa1r7PCfD/0FCSVcxUmB3fNIrr9kt9I1aaeZHLtVm6n9GcxuwUNECO5uLU8y
+         kwHATpt77fHPws+uBoEso7/nMJE+RjEupaz656UTeOZLtLs/WO4uF94Fp6d4DC1/M4PA
+         YPY5J28OEuPZrYYXlMhYbliEov8Ay2DWcccZk7va5+OwBCaoOk6WFlAYnxu/FEEQ2kL1
+         SBBIbohZLGTuceKM012umOPayCANGKHfb2dn09C2DyqXKBGiIrnUTskDPKWI7Xxg7Hvj
+         QDFH/bFw5mp8/6mGZRlb7S3z4/XApkofAbu85BAu7FZbhz7uXZvEGp9HIr+6mT9gLXxU
+         +cSQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwRApaMtYCdKFi0VqifPBy5RJ3aMosNHcwjUVNZd983Ni2hn7F7kPjqmO2y+22EVcaj215PPOPHP0Z7+4PsA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/m2NsIUjSvFef+Tyvv4vfTd6PUkP1M2jGaglxM+1gqKVqOiFKi
+	vvBWQaM6Y694IrTlTijns0pB2lEINKpDtAjz3ZbVxu2P7zYjOFUj7+N9
+X-Gm-Gg: AZFdTZeV25amcbBXmQpIWkffRwkJDak/CB+GExrgrzRpQRKRxDwu2Q1OLlGjq09jGTv
+	90+GsJYjSLpYM3Bg/w/N99ijF0GN0sw0oXcGy7O46BVpzIN+0YZ4DRHm9w605rzLggnLCPhe2kd
+	uhugT/+EbD5Xe06YB9agRfjxv4B/iQdDqnqgNLkolslyGuMkgC1/18exflth+t2yXijOkqub6FJ
+	aV8aLSRdcYDn48Tam8nxKIxLy9/NmkchFkxJw9pKarbTwzjrbDVk66Ge1YQb6J7B7UIwl1qZPif
+	ksbh2fVFuGpTzUL3RPnfckrbMkRxKpxVM/8eYZJIRltvvMo5bWWC3PJvQ2AQuZKI9NQrPUmiP4F
+	V/92321tMNsV5g2jUrBnI6eEWjPT+0ZJQaaYSlkpsET/wU8j7/khUpwxpLuL+FDhE4mpAs0SUQJ
+	ArvPgmvaqB8R31GCBb29jorvDBq42tFE23kmY65hpcfENNd3S/9A425tWKljiZv+crRtgyxsAfa
+	M0q6yWHEmZb6uM9aTnh+ZQJqcRxaEKiK4zFPmtEDGfzRkR26fsxFUQ0ehrMhJhT7E8SXGk06oL1
+	TR1oIkIQDuzItScd7T7yEmcTSCABL6IcmR9+PKXSB3+ozUY=
+X-Received: by 2002:a05:7301:10c4:b0:386:d310:4c1c with SMTP id 5a478bee46e88-386d3104c52mr23449686eec.21.1796092048091;
+        Mon, 30 Nov 2026 18:27:28 -0800 (PST)
 Received: from henryzhang62-XPS-15-9500.. ([24.7.106.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm116475958eec.24.2026.11.30.18.27.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm116475958eec.24.2026.11.30.18.27.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:27:26 -0800 (PST)
+        Mon, 30 Nov 2026 18:27:27 -0800 (PST)
 From: Henry Zhang <henryzhang62@gmail.com>
 To: stable@vger.kernel.org
-Cc: Henry Zhang <henryzhang62@gmail.com>,
+Cc: Lingbo Kong <quic_lingbok@quicinc.com>,
 	greg@kroah.com,
 	jjohnson@kernel.org,
-	quic_lingbok@quicinc.com,
 	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org
-Subject: [PATCH 6.6.y 0/2] wifi: ath11k: fix ack and average signal strength
-Date: Mon, 30 Nov 2026 18:27:19 -0800
-Message-Id: <cover.1795996800.git.henryzhang62@gmail.com>
+	ath11k@lists.infradead.org,
+	Henry Zhang <henryzhang62@gmail.com>
+Subject: [PATCH 6.6.y 1/2] wifi: ath11k: fix ack signal strength calculation
+Date: Mon, 30 Nov 2026 18:27:20 -0800
+Message-Id: <083ae2cbf5ba4cf6c3f2a03a2c84c2c5c87a470f.1795996800.git.henryzhang62@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <2026112814-habitable-falsify-b2ab@gregkh>
-References: <2026112814-habitable-falsify-b2ab@gregkh>
+In-Reply-To: <cover.1795996800.git.henryzhang62@gmail.com>
+References: <2026112814-habitable-falsify-b2ab@gregkh> <cover.1795996800.git.henryzhang62@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,57 +103,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Backports of two ath11k fixes from mainline (v6.11), as requested in:
-https://lore.kernel.org/stable/2026112814-habitable-falsify-b2ab@gregkh/
+From: Lingbo Kong <quic_lingbok@quicinc.com>
 
-  94f228ac4f5b ("wifi: ath11k: fix ack signal strength calculation")
-  aadeee47e9d7 ("wifi: ath11k: modify the calculation of the average
-                 signal strength in station mode")
+commit 94f228ac4f5b8c22f83865e51d3346c2d44d370d upstream.
 
-On firmware that reports signal in dBm, 6.6.y adds the noise floor to an
-unsigned ack signal and to the average signal, so "iw station dump"
-reports incorrect values, including impossible positive values.
+Currently, the calculation of ack signal strength is incorrect.
 
-Both commits apply to 6.6.y as-is.
+This is because before calculating the ack signal strength, ath11k need
+to determine whether the hardware and firmware support db2dbm. If the
+hardware and firmware support db2dbm, do not need to add noise floor,
+otherwise, need to add noise floor.
 
-Testing:
+Besides, the value of ack_rssi passed by firmware to ath11k should be a
+signed number, so change its type to s8.
 
-- A full x86_64 kernel and modules build on top of v6.6.163 completed
-  with CONFIG_ATH11K=m and CONFIG_ATH11K_PCI=m. A separate W=1 ath11k
-  build had the same one pre-existing debugfs warning before and after
-  the series, with no errors.
-- Runtime-tested the same code changes on a QCA6390 (hw2.0,
-  fw 0x101c06cc) with Ubuntu 6.8.0-149. The stock and patched ath11k
-  modules were built from the same Ubuntu source. The stock module's
-  srcversion matched the installed running module, and the patched
-  module's srcversion matched the module loaded at boot.
-- The affected calculations and field declarations in that Ubuntu
-  source match 6.6.y; surrounding source differences do not affect the
-  patched code. I have not booted a 6.6.y kernel.
+After that, "iw wlan0 station dump" show the correct ack signal strength.
 
-Representative station dumps from separate boots, using the same AP
-and frequency:
+Such as:
+root@CDCCSTEX0799733-LIN:~# iw wlp88s0 station dump
+Station 00:03:7f:12:df:df (on wlp88s0)
+        inactive time:  75 ms
+        rx bytes:       11599
+        rx packets:     99
+        tx bytes:       9029
+        tx packets:     81
+        tx retries:     4
+        tx failed:      0
+        rx drop misc:   2
+        signal:         -16 dBm
+        signal avg:     -24 dBm
+        tx bitrate:     1560.0 MBit/s VHT-MCS 9 80MHz VHT-NSS 4
+        tx duration:    9230 us
+        rx bitrate:     1560.0 MBit/s VHT-MCS 9 80MHz VHT-NSS 4
+        rx duration:    7201 us
+        last ack signal:-23 dBm
+        avg ack signal: -22 dBm
 
-  station dump              stock           with the two commits
-  signal                    -63 dBm         -63 dBm
-  signal avg                 98 dBm         -61 dBm
-  last ack signal           102 dBm         -60 dBm
-  avg ack signal            -97 dBm         -60 dBm
+Tested-on: WCN6855 hw2.0 PCI WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.30
+Tested-on: QCN9074 hw1.0 PCI WLAN.HK.2.7.0.1-01744-QCAHKSWPL_SILICONZ-1
 
-  (Beacon signal average was -57 dBm in both boots. Both boots also
-   completed 60 gateway pings with no packet loss.)
-
-Lingbo Kong (2):
-  wifi: ath11k: fix ack signal strength calculation
-  wifi: ath11k: modify the calculation of the average signal strength in
-    station mode
-
+Signed-off-by: Lingbo Kong <quic_lingbok@quicinc.com>
+Acked-by: Jeff Johnson <quic_jjohnson@quicinc.com>
+Signed-off-by: Kalle Valo <quic_kvalo@quicinc.com>
+Link: https://patch.msgid.link/20240611022550.59078-1-quic_lingbok@quicinc.com
+Signed-off-by: Henry Zhang <henryzhang62@gmail.com>
+---
  drivers/net/wireless/ath/ath11k/dp_tx.c  | 16 ++++++++++++----
  drivers/net/wireless/ath/ath11k/dp_tx.h  |  4 ++--
  drivers/net/wireless/ath/ath11k/hal_tx.h |  4 ++--
- drivers/net/wireless/ath/ath11k/mac.c    |  7 +++++--
- 4 files changed, 21 insertions(+), 10 deletions(-)
+ 3 files changed, 16 insertions(+), 8 deletions(-)
 
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
+index 22a0d5070..52f0c43ed 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
+@@ -353,8 +353,12 @@ ath11k_dp_tx_htt_tx_complete_buf(struct ath11k_base *ab,
+ 	if (ts->acked) {
+ 		if (!(info->flags & IEEE80211_TX_CTL_NO_ACK)) {
+ 			info->flags |= IEEE80211_TX_STAT_ACK;
+-			info->status.ack_signal = ATH11K_DEFAULT_NOISE_FLOOR +
+-						  ts->ack_rssi;
++			info->status.ack_signal = ts->ack_rssi;
++
++			if (!test_bit(WMI_TLV_SERVICE_HW_DB2DBM_CONVERSION_SUPPORT,
++				      ab->wmi_ab.svc_map))
++				info->status.ack_signal += ATH11K_DEFAULT_NOISE_FLOOR;
++
+ 			info->status.flags |=
+ 				IEEE80211_TX_STATUS_ACK_SIGNAL_VALID;
+ 		} else {
+@@ -584,8 +588,12 @@ static void ath11k_dp_tx_complete_msdu(struct ath11k *ar,
+ 	if (ts->status == HAL_WBM_TQM_REL_REASON_FRAME_ACKED &&
+ 	    !(info->flags & IEEE80211_TX_CTL_NO_ACK)) {
+ 		info->flags |= IEEE80211_TX_STAT_ACK;
+-		info->status.ack_signal = ATH11K_DEFAULT_NOISE_FLOOR +
+-					  ts->ack_rssi;
++		info->status.ack_signal = ts->ack_rssi;
++
++		if (!test_bit(WMI_TLV_SERVICE_HW_DB2DBM_CONVERSION_SUPPORT,
++			      ab->wmi_ab.svc_map))
++			info->status.ack_signal += ATH11K_DEFAULT_NOISE_FLOOR;
++
+ 		info->status.flags |= IEEE80211_TX_STATUS_ACK_SIGNAL_VALID;
+ 	}
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.h b/drivers/net/wireless/ath/ath11k/dp_tx.h
+index 61be2265e..795fe3b8f 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.h
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: BSD-3-Clause-Clear */
+ /*
+  * Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
+- * Copyright (c) 2021, 2023 Qualcomm Innovation Center, Inc. All rights reserved.
++ * Copyright (c) 2021, 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
+  */
+ 
+ #ifndef ATH11K_DP_TX_H
+@@ -13,7 +13,7 @@
+ struct ath11k_dp_htt_wbm_tx_status {
+ 	u32 msdu_id;
+ 	bool acked;
+-	int ack_rssi;
++	s8 ack_rssi;
+ 	u16 peer_id;
+ };
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/hal_tx.h b/drivers/net/wireless/ath/ath11k/hal_tx.h
+index c5e88364a..46d17abd8 100644
+--- a/drivers/net/wireless/ath/ath11k/hal_tx.h
++++ b/drivers/net/wireless/ath/ath11k/hal_tx.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: BSD-3-Clause-Clear */
+ /*
+  * Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
+- * Copyright (c) 2022 Qualcomm Innovation Center, Inc. All rights reserved.
++ * Copyright (c) 2022, 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+  */
+ 
+ #ifndef ATH11K_HAL_TX_H
+@@ -54,7 +54,7 @@ struct hal_tx_info {
+ struct hal_tx_status {
+ 	enum hal_wbm_rel_src_module buf_rel_source;
+ 	enum hal_wbm_tqm_rel_reason status;
+-	u8 ack_rssi;
++	s8 ack_rssi;
+ 	u32 flags; /* %HAL_TX_STATUS_FLAGS_ */
+ 	u32 ppdu_id;
+ 	u8 try_cnt;
 -- 
 2.34.1
 
