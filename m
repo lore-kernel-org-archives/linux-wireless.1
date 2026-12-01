@@ -1,74 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113785;
-	b=sEFK4enTNvC1WnbHB5jdjU7ln588SWmfOPo1iFCP81EBYoPQDe/5QlOApDVG5X9j162V
-	 n9gZMEYpTUMFTPLanRbbpXqiCndHq8X0FE2A8fIyXfEaK78v8kkNIujmBIOCNGwkOM7Yb
-	 XwTnnCGg4G5lOdYERNCQ8vEipMNs2RJAfBvxSbeCHzBeM0rJbIHi6Pyc7lMgmn2c7xkFl
-	 uThgfb0ZBPPZzLMsqseBF91QGzVMr6uXqMkU6iWWro6hAk0w2U8+rML06Oz/z1yNAXqdj
-	 Arg7EdbmYOrA897/eMM7v1wm9g8MdY1vFKAeUw24SFxT/VRMFaOR9xR6e2VsVIvtHQg==
+	t=1796114141;
+	b=hihR1fiZhuEUreAEf75yp1uERVwYsliyvan4yZ0EUE+zMTLplv27SFaGoH/mwQJRYUZy
+	 eZYSzUfKlGKV0GC7rM6G+nUmjyLPxfUHBWcIdYu4eRCEXNS4db9wRvQFoKTFYxsen1r+r
+	 kWh2qlwDMfg56kPECYdTn90VmW7zSjIiN8vdPoMGbRNm4F6dhcv65T171zfxbKYnNCjJ3
+	 uOFxcyvZK2Taw0Ziq4qE+wQHtGRQhic5nO51tx8SBDTxl8wIe9cQHbQ2ZHURTihP07l4a
+	 19xLW6SxrR8cTbGoXZkZRx881ZynbRypuaYAYquikp3cXP+8fF8qzwUoFkSu6N6wLSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796114141;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
 	 Message-ID:Date:MIME-Version:Content-Type;
-	bh=nwydwFt5c5kUSt+KEHqheCkxRvuyp19MNPz6oo12c1k=;
-	b=xF5jG0N04Lch8WQ1ZzONctEeGR2DbkYDFgzytYi5rKmI0ajHpW4Ai/FvDM0ENHyMuPA4
-	 mADSfv4EJbH8FfEC5a/Tc5MGtri2x4BWp2lodkgNX654NLdbYrF3MGMnb9W1zit2c1aRW
-	 K+BjA9HnsL+T0qLsPD7gCQ8tiM6djaaNNmwEB8C6M+Eg22qlXzAlcGNqL7diuzQA2x1Cq
-	 Xl0krTZPWyrkH4f8w+AR9YP5SH+rap0M2LwqBvbeJWl489AFKVWRlSz2X04Loabqq+RnH
-	 vOIcDC1mjpPio+2C1T2fhydFu7UJhatMbag0MDky5TBvP3Zfd+dmqgqDqUUWltBNL6g==
+	bh=RYUO9WihLwHj8j3u1Gg3GX/x0K/z1PmZshJgZ9DOlvw=;
+	b=M9H5pZLDaam2sjIYrSzqWjk6ihRv6OWjKRnty7NlScbv+qOLTXQmqwJ8MKjTEOU0NjJ+
+	 U+GYsYD9xLIepRdJL1WMHQ6gGiiyoTgl6u4/a2kuqf4REny1unYwZgXatFpIQ0spV0g0n
+	 ZNy/le6imtgi1hHTCRB/ldF48oz6PRj5XG5NGQFmnctSNpmRNxoOOW7I+x5CpmGpLUaIk
+	 m5k939b54nMrgBRLL99W+hhtkOVzRxylLT+tCbg2CN0jnDTMsdgdRkqMx9KLDIv0mP5zJ
+	 dS8bKacLOmawcuM1h9PjQxwyBt1kWPY3Tcx78O0G6BixtKKW3MXq/hrJS6wFTnnA8Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=HPw1rbCY;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=HUJ184R6;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BC4606A327
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 08:29:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74BC4606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFD95606A320
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 08:35:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFD95606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=HPw1rbCY
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B18TfqV64095206, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=HUJ184R6
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B18ZavF64097284, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796113781; bh=nwydwFt5c5kUSt+KEHqheCkxRvuyp19MNPz6oo12c1k=;
+	t=1796114136; bh=RYUO9WihLwHj8j3u1Gg3GX/x0K/z1PmZshJgZ9DOlvw=;
 	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
 	 MIME-Version:Content-Type;
-	b=HPw1rbCYiqlEmTZji6NH7vOd3jGC6VzdtvRvKox/v/3yyGUXRSEzPqmwCiFcqfKL9
-	 aKRQEhyT+p5Lfa79IA1C9z1pd6xRPfd3rNZPuQAJtwX4L3Ot0LRhj725kQDOxsu81O
-	 giKplhqbdWRHKR+mBu2fqqcTMZhnvI+j4Ax9aO5HzdIgJJ32P6VcSAHMFlSsLbCCs4
-	 zriqoGyXeAXlSRYzgu4wDAVOb3fbDGdN/udAocOl5Xri2Yt2JGI/4sfiXKaXr34bXk
-	 NTbrnFlypbUB6it76FxXRjy44gudW/FAOC67rQsbLwZNBGcEzSj12j4+d8gZ+Z+KeM
-	 p2WDwyOJ0g5vw==
+	b=HUJ184R6aBvfoeNWng8V358EMwtEdl4PEM9TaQqAx3ZldHeRN/XkfC6D/iRaaxgtL
+	 kfwBxm/WzfWdaoCxAa64uOPyVYpWUKacd1o8J6xGPS2ToTY6jyc6JUcROTxg+5Vs4T
+	 NCaHhw6jejEYh64WKPTfBMzNTa3pBKRSYubcGgf0aa+xZXsWoF/KeABdxy9SBPjslg
+	 1RrfxAKK5E4TskdF6fydIjFMAyUJEb2uAau+OZAiVvf3K+pFYDT8gKahodPqYtXuvT
+	 CQrUaEQp2coWTUrVxz7lrhI1A+T9HVYApY5lelq8BxcSTZ8UbBSfcAA0mylA/eDXdR
+	 tGzImKBEtU6xw==
 Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B18TfqV64095206
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B18ZavF64097284
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 16:29:41 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+	Tue, 1 Dec 2026 16:35:36 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
  RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 16:29:41 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ 15.2.2562.56; Tue, 1 Dec 2026 16:35:36 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 16:29:40 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
- (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
+ 15.2.2562.56; Tue, 1 Dec 2026 16:35:36 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
+ (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Tue, 1 Dec 2026 16:29:40 +0800
+ Transport; Tue, 1 Dec 2026 16:35:36 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Maoyi Xie <maoyixie.tju@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
-CC: <linux-wireless@vger.kernel.org>, Bitterblue Smith
-	<rtl8821cerfe2@gmail.com>
-Subject: Re: [PATCH rtw-next] wifi: rtw88: usb: reject oversized RX packets
-In-Reply-To: <20261128055454.4121906-1-maoyixie.tju@gmail.com>
-References: <20261128055454.4121906-1-maoyixie.tju@gmail.com>
-Message-ID: <56192939-fe05-4988-bb4d-c53db9f14fa0@RTKEXHMBS06.realtek.com.tw>
-Date: Tue, 1 Dec 2026 16:29:40 +0800
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>, Ping-Ke Shih
+	<pkshih@realtek.com>
+CC: <linux-wireless@vger.kernel.org>
+Subject: Re: [PATCH rtw-next] wifi: rtw89: regd: avoid freeing devm-allocated 6 GHz band
+In-Reply-To: <20261129084438.57812-1-pepe.schlehofer@gmail.com>
+References: <20261129084438.57812-1-pepe.schlehofer@gmail.com>
+Message-ID: <163e235c-7348-474d-93ce-182fc4ff1999@RTKEXHMBS05.realtek.com.tw>
+Date: Tue, 1 Dec 2026 16:35:36 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,28 +80,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Maoyi Xie <maoyixie.tju@gmail.com> wrote:
+Josef Schlehofer <pepe.schlehofer@gmail.com> wrote:
 
-> rtw_usb_rx_handler() checks pkt_len + pkt_offset of each aggregated RX
-> packet only against max_skb_len. If a corrupted descriptor claims more
-> than the bytes left in the URB, skb_put_data() reads up to about 11 KB
-> past the received data.
+> When ACPI disallows 6 GHz, rtw89_regd_setup_6ghz() frees the band and
+> its iftype data with kfree(), even though both are devm-allocated.
+> Devres then frees them again during device teardown.
 > 
-> Stop the walk when a packet does not fit in the rest of the URB.
+> Only clear the wiphy band pointer and leave the allocations to devres.
 > 
-> Found with a CodeQL-based static analysis tool that we are developing.
-> Reproduced in a userspace harness under AddressSanitizer. Not tested on
-> hardware.
-> 
-> Fixes: e9048e2935f7 ("wifi: rtw88: usb: Copy instead of cloning the RX skb")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+> Fixes: 145df52a8671 ("wifi: rtw89: Convert rtw89_core_set_supported_band to use devm_*")
+> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 > Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
 1 patch(es) applied to rtw-next branch of rtw.git, thanks.
 
-6b94f519cbc9 wifi: rtw88: usb: reject oversized RX packets
+b54406f99ed2 wifi: rtw89: regd: avoid freeing devm-allocated 6 GHz band
 
 ---
 https://github.com/pkshih/rtw.git
