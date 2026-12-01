@@ -1,75 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796113608;
-	b=aZbAE3aQfCv4yDZPhw32dQ46rfa6s0d48C1o1V4jYqFolM9ED85oDzid2XMyZDW9IWkD
-	 bDhqpsoCkpkARVLdHBn6UQv5JyIVUyJFe3E7gCn1hblb+7l5tUvKa7HXPMkoPKyVhdm4G
-	 WlUQiMAdbr3ETICayFkYB361BOsDvguxKRKMMRpeo4pL+uG0V95N6CDlqMZrnNcLYL/32
-	 74lDjaaOqPzEDWLpZAi2KSqZvgrrP5/wL8BsO8MRWainZvAc9iU6NH3whmtuS99HII57O
-	 +70tUncOPDY/uXFN/XWgXMZ7UrreC8m3JaWM8ChaQuZfMI2EDLE8/HkPZhKcCGuEVzg==
+	t=1796113737;
+	b=2Lc5USuYc9QauLdv0H1uJiMQ4JIui0Mg6Yreft+MGh1vKJkkQlWrMEVXqlcatQAYcduh
+	 sziDFuNmkew+akXJXlJUd7r8PvimsUML98ZTFuUj57PsyMc1iusNuaXUql8XYPKyrHqI1
+	 3mkZ0OWtt0lN2P39MV8eZS5J6GYZM81bnOItXZH+ppaHdB52EpTcKFLpfgusY3p5F4/eA
+	 2jr+likB2WCPGyTLdBpqoD2+lJv2y/DkH9inleNWWCCpTv4vaKgfjVglfsc4CSTEqAc2T
+	 /Qxvl/wLhZY69Rm35HtZv39FKbp5kxbEepPC7cDjTbEQR0d0mftQGPVV2Hu+8NupeRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796113608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796113737;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
-	 Message-ID:Date:MIME-Version:Content-Type;
-	bh=JE1lo+qYfZMfciLdBHbDnpCbromtZukBw6sLF/A+4Qw=;
-	b=IrlTQ2H4VP1XRatMY1xYr2OOu6vRr3HGPmIQ4R6f5SEcsF+0/+lSCZflo+WGu8gn1nd2
-	 0PNKBQvp1aQmzxpxwyYWZypnMp0vB5j3nyO3leocPlQvBlh4WK4eM53amXfj6U9r8I86V
-	 7MQlbAOqVS+M56Mhv7bA7GVA1X1mkGMsDqWPR0ki/6GTjtoCyC0SenjRO2I4KBmm18jk8
-	 JKsydPewTq1ojiPz0mAgSpIVd6rOERp6KIkb6Uxk8sj+2tcY5wHz9Kfimw5AHqwxaxmrr
-	 /NSjb1LX+r8xiSjmF2fbHHcOTvZIrmaz147172Imly5S090uz8NG812hT0LVaERo1zw==
+	 Received:From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
+	 MIME-Version:Content-Type;
+	bh=PSOHqRdQNjsfeGif8U3gxGzeap5aua+qmLnCZxRBqOM=;
+	b=TEqwmXoVbhDvYaU0ZIBKUbJbQGDhRJnrgUqQxijcTvJDTq6ETrWLNGkTbw2X5Dzlocsg
+	 bm2y2/bTW7K54jrn4ib0rVdKHGFEqUyECGd9+TzBlDzxBOwwZ6GPj2+krS4ujz3dKSDsg
+	 pIKGorYeAjP8b6Z8xTC2RmlDVn8taxrpD4eUyGiOuTFntBiH3gcH+cEln0Tu+t+Q2IhZW
+	 XYWJxSreQP+VU6Yajt5hNugIcV7ZoXT8curnN6ZNMQ94zuii/uGpWebOa89ZSsrBKxd5u
+	 4KwS1oF6tNHdTWa5P+5sW9cPOPZD6sllpXriU27YKCHylItWnGtyKObsv1GBfI7sZTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=mDTANHlw;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=h6eG1Ksy;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5D94606A320;
-	Tue,  1 Dec 2026 08:26:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5D94606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A233606A335
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 08:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A233606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=mDTANHlw
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B18QDVL04093872, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=h6eG1Ksy
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B18SZa344094930, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796113574; bh=JE1lo+qYfZMfciLdBHbDnpCbromtZukBw6sLF/A+4Qw=;
+	t=1796113716; bh=PSOHqRdQNjsfeGif8U3gxGzeap5aua+qmLnCZxRBqOM=;
 	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
 	 MIME-Version:Content-Type;
-	b=mDTANHlwRnsRQz5QQ70ER6zSrKbW1DGMBO0AKcGzIWue6RIM6c2URSAHE8D7+isfb
-	 GUcusolyM3TNDYARXBoZ4PvPPxnWz49/yErlzsgnSiImw/V4dg68UdyrmxnrI+cqpn
-	 O/+wrrp0bYbeddoD+uOglSgxxKAqtAHUt3YTFPZgwfv2XabEhwwc0svfHCPG02MI74
-	 HtRYCFlmvOrev6Y9OtkhkGr6nP4cHaxVYKlK9HwU6byiSF6sJfYBVGd0aX2i4/zSbZ
-	 jIuqIwP1pJKrCV+nGQAnnEECfZznl3EL6pDRNWTXds3DwHCR0Ii/FX5zkIhTBT9G1Y
-	 RK5XMbN28wm7Q==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B18QDVL04093872
+	b=h6eG1KsyKtV/sBW5CH8NfCWOeiZee4/cZVNTxtT/UaI2bZKLQaupsqsbhRf+zxB8A
+	 UDI74DblnbVltpKWT6UbETS+MwlGxwzVZeqq4EyDZjoh6cEdAiTJCZY4u/xWiE2Fwy
+	 gzepu8GGFrv7UueqQ3z9NSrxnaTQKxZS2ps+6osDyozS6c7a/v7wrw622yAcJrf8Zo
+	 Co/SQp2PNkhoDpzey+gVD6C1nnOeQKIqbNxrNrHQloasw7fwiAnv45KHcULtLzlDKf
+	 FL3Ba44qotO1pTdMbPSDNHu0Vh46rYNQpcYBxNVJu0A6p5d3CLjiVSjWROqsm0CJk/
+	 B1OYNBhkZNyQg==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B18SZa344094930
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 16:26:13 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+	Tue, 1 Dec 2026 16:28:35 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 16:26:14 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 16:26:13 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
- (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
+ 15.2.2562.56; Tue, 1 Dec 2026 16:28:35 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
+ (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Tue, 1 Dec 2026 16:26:08 +0800
+ Transport; Tue, 1 Dec 2026 16:28:30 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Enver Ikromov <owner@ph4ntom-rev.uz>, Ping-Ke Shih <pkshih@realtek.com>
-CC: <linux-wireless@vger.kernel.org>, Ahmet Zeren <niko3x@proton.me>, "Luka
- Gejak" <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	<linux-kernel@vger.kernel.org>, Enver Ikromov <owner@ph4ntom-rev.uz>
-Subject: Re: [PATCH rtw-next v2 1/2] wifi: rtw89: fix retry limit and NO_ACK status for injected frames
-In-Reply-To: <20261127101307.15-2-owner@ph4ntom-rev.uz>
-References: <20261127101307.15-1-owner@ph4ntom-rev.uz> <20261127101307.15-2-owner@ph4ntom-rev.uz>
-Message-ID: <f6c6b25d-be35-4ef9-a5b8-f51eb74ecdff@RTKEXHMBS06.realtek.com.tw>
-Date: Tue, 1 Dec 2026 16:26:08 +0800
+To: Ahmet Zeren <niko3x@proton.me>, Ping-Ke Shih <pkshih@realtek.com>, Jes
+ Sorensen <Jes.Sorensen@gmail.com>
+CC: <linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>, Ahmet
+ Zeren <niko3x@proton.me>
+Subject: Re: [PATCH rtw-next 1/2] wifi: rtl8xxxu: limit max_rate_tries to what mac80211 can pass
+In-Reply-To: <20261127-b4-rtl8xxxu-retry-v1-1-b263ab1e0d1b@proton.me>
+References: <20261127-b4-rtl8xxxu-retry-v1-0-b263ab1e0d1b@proton.me> <20261127-b4-rtl8xxxu-retry-v1-1-b263ab1e0d1b@proton.me>
+Message-ID: <53d03204-6ff1-4e53-8845-eea532e93c21@RTKEXHMBS05.realtek.com.tw>
+Date: Tue, 1 Dec 2026 16:28:30 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -81,35 +77,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Enver Ikromov <owner@ph4ntom-rev.uz> wrote:
+Ahmet Zeren <niko3x@proton.me> wrote:
 
-> mac80211 clears IEEE80211_TX_CTRL_RATE_INJECT if the injected rate is
-> unsupported, but still fills rates[0].count. Check RATE_INJECT before
-> applying rates[0].count in rtw89_core_tx_update_injection().
+> From: Ahmet Zeren <niko3x@proton.me>
 > 
-> Cap hw->max_rate_tries at min(RTW89_TX_DATA_CNT_LMT_MAX,
-> IEEE80211_MAX_TX_RETRY) so radiotap retry counts do not overflow the
-> 5-bit rates[0].count field.
+> The retry count of a rate is a 5-bit field in mac80211, so it cannot
+> hold the 64 tries set as max_rate_tries. Radiotap retry counts above 30
+> wrap around: 31 retries fall back to the default retry limit and 40
+> retries become 8.
 > 
-> In rtw89_tx_rpt_tx_status(), setting IEEE80211_TX_STAT_NOACK_TRANSMITTED
-> on dropped NO_ACK skbs (MACID_DROP or LIFE_TIME) makes mac80211 count
-> them as transmitted instead of failed. Only set NOACK_TRANSMITTED on
-> RTW89_TX_DONE, or on RTW89_TX_RETRY_LIMIT for AX unicast NO_ACK frames
-> sent once with tx_cnt_lmt = 1, and do not set IEEE80211_TX_STAT_ACK on
-> NO_ACK frames.
+> Limit max_rate_tries by IEEE80211_MAX_TX_RETRY as well.
 > 
-> Fixes: 92608bb5f14f ("wifi: rtw89: honor ASSIGN_SEQ, retries, and NO_ACK for injected frames")
-> Reported-by: Luka Gejak <luka.gejak@linux.dev>
-> Closes: https://lore.kernel.org/linux-wireless/7904907C-A864-4DE9-AE9B-65082A38B29B@linux.dev/
-> Reported-by: Ahmet Zeren <niko3x@proton.me>
-> Closes: https://lore.kernel.org/linux-wireless/Qmyu_zaapR7fisQhYB1W9CDM3OG849otNXR4xWRbIaRocvy40VyY4N2Jte4IHqD33nCI_txHle2bL5F7S0b6Bv_uXvCyk9MJ35CFHWzopyE=@proton.me/
-> Signed-off-by: Enver Ikromov <owner@ph4ntom-rev.uz>
-> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+> Tested on RTL8192CU (0bda:8178) with injected frames to an absent
+> station, reading the retry count from the TX report: 31 and 40
+> requested retries are now capped at 30.
+> 
+> Fixes: b2ccb6a04761 ("wifi: rtl8xxxu: honour the retry count of injected frames on gen1 chips")
+> Signed-off-by: Ahmet Zeren <niko3x@proton.me>
+> Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
 
 2 patch(es) applied to rtw-next branch of rtw.git, thanks.
 
-f754e82fe7ba wifi: rtw89: fix retry limit and NO_ACK status for injected frames
-3726cfb25e29 wifi: rtw89: pci: fix NO_ACK TX status reporting
+ab16c19bf428 wifi: rtl8xxxu: limit max_rate_tries to what mac80211 can pass
+d1236e82c4b6 wifi: rtl8xxxu: limit the retry count in the TX report
 
 ---
 https://github.com/pkshih/rtw.git
