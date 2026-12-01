@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796151722;
-	b=h97Vx45U8oA9Bmmr7Mc0N+4IfRw1j0A9m1a6W8hcbzIFclwWjDwWRKuwLyRD3GOzR69V
-	 ghEa8zZHaQ34TV70VWTax/YfY8tgJ2MqN5sBF4dpJwhycjNO9AI7TNPrBI0wCbO4hF2/T
-	 8BosS9/X3SqPm1QPlpNgWlWWlGDV2McFJ15x1xW8uVEgSB+OANYIZrFHbhO1UEMIEfhtC
-	 ZTD+xgfevvlE52gQA1wpZ3EIoaMPLGeR84FJDVJ5Q2Opc30M1VFGSqQXFqUzi9/FV2i7i
-	 Z1BUVPWomgSCS4YVbsyt8QjaUmhJ8rkR1Geh1azJm3KiKsIGC+2ylVz5PU8GINBoakw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796151722;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=KzR/JQD9hjZb/iybCHVGdmq9EULiZvJvKAc9HfN7+TE=;
-	b=Amb1nAfej3ITTfpOhymFOUl6khhkPqz0TgwipP1lzQCU3ZyBLGEgKz7lalQmnSOjuYSy
-	 LA/IDbkmfYyZqH198XjTlySoMh2+1F22TYcNoSRNFngUvMJ/ITOSo2cjuqYdmszqPymib
-	 d2sJj073sRnUf7GApeVF8CPAin2hhGUITMQjNuPJikKsDpBLsvgHuYFf25awHB09UCmT7
-	 dp/k69tKtFKMyzZdwkzQAluvTtTKDSfXoJ8v8E4MP8kXwDJdQGW6N1ntbO7XicLTBiZ6j
-	 reMC8EnswFOGI8C7mq1oVR7Xyuf1lOREWAVMpFJWIQvcGQD892ECpWsWVDXHsbP6JSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=TdvDWByd;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796153193;
+	b=EKcK/rdZtCpQxBD9/6+cU7r/jMQaim9AGy+ful2KJoAAwU+gaCUQE8xJz/g00qT9XTh2
+	 G23K0caHm+Xnc6yE1HBJtaEfpToYhHpwAhFrwOVuQJ6oAbRrx9OCvo+WND40pu1gzaogb
+	 MJwtuDbx25GBRXqzjc2JNrmj663l9rQT/EeQ6fgWfnwX2iObv+DL+q3GRA0Jbc433lxAi
+	 2h5FCRonbLBXqmTtQb7wbbrjuvwjRerV0E0+CEuw/nEO174CuP2lIBNcvRJEr7dK7j8hG
+	 dfWyy3rwtGQrVEGqK1TmcwgXqHEoQzA5TMyZWvJNvSZwWwkd485mwN4fIU9mNaSTzQQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153193;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UUaHhtl9l1lcYiVEzYoD0yE08vKSJb9iHf0HvkN+I5g=;
+	b=CTs6VjdDFE/265Cq+KvuxKkdlxjvoTaVOx9al0t7bhNgag0tP+aC8V7DexF6y+7WZsio
+	 1uZfrHAliDWW6A0qyMRfi0rBASVyFeiqkdZMMFCe5uH1Om1AKUxSvUpaSnwHMXww2b5VM
+	 1OoertHuwgy4uPf9rZ9A+e+HpZB0/9rDG8FhGQL+KFLLiQMzNS+ckrL3VVF5eRaIbP++2
+	 vrAlX5nROQaqk5cJGkxZmHv6a2eLbOeJ9U9LPsYp8nNfJkqK6XdzNUUacPCm95CYi8m0V
+	 NFN4f+1ycE7UGViBVdz/dw3ZbtvVLcaFuLNo84yI4ITN1krg13I7M/p9KBM5IKS6UUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDey5gga;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851D9606A31A
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 19:26:33 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDey5gga
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796153193;
+	b=1yA19QJ94cUhzKMlaIqa6Ha/TnBmP+Eyp6w2CiSGx4RzbALGoVcv4Gxz8EuTl7J2mZwN
+	 jATyfSF7G15dpgNMgg/cY18f5fKhoh6YbZuaQ3UIqNIAlxfgSrcIO210zSe5dQOUSbZ0C
+	 48hK8FXiq0Ok1Opv46vhnSuwf7gPW/FTHFWF9dKiK386KMp/QtR/l35J59TpZlT8BHllv
+	 Gx9GhXt205b4VU3F8Mmkphd5K8vNsHVbpbDmoUliykCsEUtG/EYbP4O1a1OS7Tum/AfuA
+	 55wbwAQiEVpdLHtzgUXCGzi4ixQJXe77sXWOBAeHB2UsRhl7JFlREGRaWpIjU8PqYHQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796153193;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=UUaHhtl9l1lcYiVEzYoD0yE08vKSJb9iHf0HvkN+I5g=;
+	b=Y9IOGiKM4SQ6JKU8EmI5ndDZKIC8a0uKdnvUEMB7YWRl8Yh3pQs2JfI4FVfGa3e68fgg
+	 ErpLzg/fyc/RW5RMBdlqqgmkXdFRTHhPyyupQcSHbdZRh+0qhpLjPIpoTDgAGe9bxanz9
+	 lSCrOf2IxzopFdWQKARMct7V4tKl7lYyfRi12SVUzeQK7Xl8nLiyLlEkA16VSJgcetM1D
+	 pjooMJ0eM/xEufAbxbmmsL9mTvhrjCLXsH2xfcwDKs5l53e/PLX9aqN8PF4lgPk+VfCa1
+	 q717bdJYpnxGbp5kLIQbsafYZ2pFuvyrvSfzHf3u97QIN+61ko4BStzs55M0QdYCV8A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E137B606A322;
-	Tue,  1 Dec 2026 19:02:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E137B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=TdvDWByd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=KzR/JQD9hjZb/iybCHVGdmq9EULiZvJvKAc9HfN7+TE=; b=TdvDWB
-	ydoDm6S4xGDGoxbRgJXNaTjHkYxJdyvCeXE6D+gsls6uhh0+lBzqBnxABccFMMQpPWESMx8WQzVzo
-	10PNUR2pkfq6rK46+Dij39eo0FyrvS8iqlfA9bl3NUvIJJdQqjNsfRXw72LFOEtRCuggqVJGb9ixL
-	CYoMA6yyautu0LB4rLGE6Z8+ChuIT1VAjjF0Bz434UnuuiB5NC3tb1Zvxt94rnfj8vDVpi4ynkFxs
-	ZwE01oZSCCusuOP6YU7hLtFCvXBVK+zy82VGyGQbECuDHpqm50Ci+Zx/MB+UPfUYNkaQgFde03ZLT
-	Ppgp8uCAZZDzT3x4Xqp3x1etUbTw==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYT70-0001Nv-12;
-	Tue, 01 Dec 2026 20:01:58 +0100
-Received: from [192.168.0.32] (helo=mail.your-server.de)
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYT6z-000PqL-2y;
-	Tue, 01 Dec 2026 20:01:57 +0100
-Date: Tue, 01 Dec 2026 20:01:57 +0100
-Message-ID: <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
-From: martin@rfdeck.de
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: Ahmet Zeren <niko3x@proton.me>, Ping-Ke Shih <pkshih@realtek.com>,
- linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
- and NO_ACK of injected frames
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
- <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me>
- <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev>
- <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
- <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
-In-Reply-To: <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	by smtp.kernel.org (Postfix) with ESMTPS id 6485F1F00897;
+	Tue,  1 Dec 2026 19:26:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796153193;
+	bh=UUaHhtl9l1lcYiVEzYoD0yE08vKSJb9iHf0HvkN+I5g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=YDey5ggaeZ9RSVCMxbOrznF9UunOl3ZfqlWv1BUIuXTbc1L2Znb2CXjNdOOnsm0VQ
+	 93JLf93XFiPdUdlJ1o6xwyexzjyUvCYTdZOPidiRPwr39WNBvWrrqdt1unseM9bGpS
+	 RtnIvvGa3EyXA34cRd7aIdk5xqXAiY/Zu/cHvGTeq2xasObnNxjnLOvHT3ADuZlE2Z
+	 QD6boBOVv4NTVizExvuy6PRBgPonKOCL0a5seJmO1FnPJZt5zs4/7TUuJ1/xfdcIvK
+	 jyqmBjcS+CDbFi/2/3KeNJ3fIyX+tBh3uAb2gS1EPWgBuFb5F4sdZERwV/nz9UtjYz
+	 CxAUQlAKL5dCg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E96884EF3F;
+	Tue,  1 Dec 2026 19:26:20 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 23:26:17 +0400
+Subject: [PATCH ath-next] wifi: ath11k: map the device BAR only once
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -81,41 +82,80 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.6/28198/Tue Dec  1 07:26:42 2026)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-s2p-lpr-ath-v1-1-f74354048f9a@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywqDMBBFf0Xu2oEk9P0r4iKN0zoiacikRRD/v
+ bFdHu49Z4VyFlbcmhWZP6LyihVs2yCMPj6ZZKgMZ9zJOmNJXaI5ZfJlJHMO4Xo4XjwPBtVImR+
+ y/God9kPkpaD/L/q+TxzKHsO2fQHu5kkXeQAAAA==
+X-Change-ID: 20261201-s2p-lpr-ath-07cc9458aed0
+To: Kalle Valo <kvalo@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153179; l=2040;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=ty2eYjGrL7qCG680rPkoW/7G/nWgvGpi9XdFzmGxFb0=;
+ b=pupKb7miscUI2Le1l5IPLRqEY//VB1JqcImnvIprQgYntrwH82NnuKcdglZU5IuIC91iw0HJv
+ eouEJzZ49DCDg8Ha+zbjMzx3IXp9hUEOnfpCjuVi0HNeiKx+D4bA5Z0
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-Luka Gejak <luka.gejak@linux.dev> wrote:
-> I couldn't establish when the chip sets retry over. Ping-Ke, does the
-> final data rate have a defined value when no data attempt was made?
-> That might give us something else to check in Martin's 80 MHz reports.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-I dumped the raw TX reports with v3. The RTL8814AU uses the V1 format,
-the RTL8812AU V0.
+On hybrid bus devices ath11k_qmi_request_device_info() maps the BAR
+reported by the firmware with devm_ioremap() and stores it in ab->mem.
+This runs every time the firmware QMI service arrives, so again after
+each firmware crash and after ath11k_core_reset(). Every recovery adds
+a 2 MiB mapping and the previous one stays until the driver is
+unbound.
 
-- RTL8814AU, freshly loaded, v3: injected unicast to an absent address
-   now goes out as requested: legacy, HT MCS7/15, VHT MCS7 NSS1 and NSS2
-   at 80 MHz, VHT MCS8 at 40 MHz, one copy each, up to 4 with
-   --retries 3. VHT MCS8 at 80 MHz arrived only partly (26 of 50, none
-   with --retries 3 in that run), VHT MCS7 NSS3 never.
-- Its V1 reports look like "0f 08 4N 00 00 RR CC 00 SS 40": N is the
-   retry limit from the descriptor, RR the requested rate (04 for
-   6 Mbit/s, 34 for VHT 1SS MCS8, 47 for VHT 3SS MCS7), CC a small
-   count (1-2, 5-10 with a retry limit of 3), SS the sequence number,
-   and the status is 0x40 for every frame.
-- With the RTL8814AU in the silent state from my last mail, no frame
-   reached any receiver, but the reports looked the same: status 0x40,
-   the requested rate, a small count, and NO_ACK frames reported as
-   NOACK_TRANSMITTED. The same holds for VHT MCS7 NSS3, which no
-   receiver ever saw.
+Keep the first mapping and skip devm_ioremap() when ab->mem is already
+set. The request is still sent and the response is still checked.
 
-So on this chip neither the status nor the rate in the report shows
-whether a frame was on the air.
+Fixes: 676f8905fff9 ("ath11k: Fetch device information via QMI for WCN6750")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Each firmware recovery on WCN6750 maps the device BAR again with
+devm_ioremap(), and the old 2 MiB mapping stays until unbind.
 
-One correction to my last mail: what brought transmission back was
-setting the interface up again on a different frequency (2.4 GHz or
-another 5 GHz channel); just changing the channel with set freq
-doesn't help, and only a second setup on the same frequency triggers
-the silent state.
+I found this with spec2patch. I model-checked the probe and remove paths
+of the driver with CBMC against formal specifications of the kernel APIs
+it calls. The specifications are checked against the kernel source, and
+some of them are proved in Rocq against a transcription of the kernel
+code. I also checked lock usage separately. With the help of an AI
+coding assistant (Claude); I reviewed the analysis and the fix.
+Compile-tested only, not tested on hardware.
+---
+ drivers/net/wireless/ath/ath11k/qmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Martin
+diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
+index 7dc07339b957..d82730b08e78 100644
+--- a/drivers/net/wireless/ath/ath11k/qmi.c
++++ b/drivers/net/wireless/ath/ath11k/qmi.c
+@@ -2174,6 +2174,10 @@ static int ath11k_qmi_request_device_info(struct ath11k_base *ab)
+ 		goto out;
+ 	}
+ 
++	/* the mapping is kept across firmware restarts */
++	if (ab->mem)
++		return 0;
++
+ 	bar_addr_va = devm_ioremap(ab->dev, resp.bar_addr, resp.bar_size);
+ 
+ 	if (!bar_addr_va) {
+
+---
+base-commit: 92adc530e9b0c1f680a3b78326e069b55ccf2029
+change-id: 20261201-s2p-lpr-ath-07cc9458aed0
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
