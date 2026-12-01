@@ -1,97 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092087;
-	b=1ObYC/PDMojspqqB3gq6M0S+cIexsh016Dbx8stYJsWIyWS5n+RbDdg0xkKa34upe6Hh
-	 WwbY2Pp9N0FCKVn2a+Bpq+A2WM4rMvuapayi65JOQs22ws06bpjJ5YK5PZM3jm8HN9hNA
-	 80hrk7QpjVHBpY+7dDFK+F3sUKIaR+uo9Oib8N9OpLgZ1iDCWyIaxRtNCeGr+r5IG9HKi
-	 uz2PSmG4HV4ON3xFYKdbH7DcufDo0kZXSe4peTYvPYg2eNgMiueZpijAASBd9pmd50pig
-	 eduNBO0lCvWGEMzCCV0SgXIq07D4/OdpSr038XCMmddFtwGTvJr9czu2fz2e/JvSolw==
+	t=1796092387;
+	b=2NUXtw0vWz8BRwAV8SFoU/ey7Iu+kYy+9qdZ9umk+3TsD24x/rDrtmMJehITpi070gql
+	 g/QSxvM5olKkmRawlx4WI4Q1xteu6EaGqlhPVAohrvmUN76o0kbOJns7X695Pk27QkOB3
+	 wm1cmM+LzD74zapdPNDCLy1kbRQgNtA3wZs4PYvkmkc4TdYXbGxgDtLyulhq6dHRo92F4
+	 bp7wiZUK2q5DPuJ3qr9LM2C5g913FBx5rUz7QmBYfUwu27+ID5vBllIRh+Lf7uw1yEWsS
+	 Gw+Ws8Vlny6VNYbo7UEdaDOWA4bltWxBEpxS9yANMzVa54USmaCO+UfziT07Wbu2skQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092087;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oBRCiF9z/HUKajrFCoFQar/144QzD/URGpU0wM8mBUM=;
-	b=0HG1JZ7VzvxuHh6gfPohceTyejqyE7XgiFvj3D20x7ndfp8tZFdR6NsjB2hP4oNFL7dx
-	 LraGmv1UF8bAWADPgapRUKmg7Mtm5ECYlanb2g11KJENF/sdPfaLzKufmzyS+PrGVvzJM
-	 7REnDpisAyf20KqncUZ33XSimde88e25TP0E8gK/9T3uhmy95FQ6VnHrxOqmjUDp4lwWx
-	 f43oFusc1xxd4hdwZ24ytRbAVuoDihBfLeQAPUnJmPkHMz0BwpzsBZUKfOa1POix1mUd/
-	 ClK+eajT3y1vFoV43uqVbYgkulP1d0GhDqkSBM7CjgIQwcES/yYovoKAGhwNgpUliqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796092387;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=eu7AgcqmH67EZnCxyFh19y6ZEb5Ow+STzVCwVQtCAHo=;
+	b=yNTcxqNntywEFfsu81CvHt0nF3QTt3mziWwXc5FSkvGBDDnzTAZzdcViQLkq3I72JF1F
+	 pvMoeL9WHyaQp6iEvitMN3BJPSFT8hG8NdzItg51i0dm7IHudT7UTWQWF2yHuBkT8ut5Q
+	 azjWtzj2UHtlXPB6nBDx/W/HeZ0MsmM/OypK9NlClJPQyIznHqRjHRmWIrTHXhnv/LVLW
+	 DxrHLzWgdBqZNCPEqPZF3HYBiJJuaXMSDDtMl+HZpHolNyABbRvFby0cB5nSsQ6eAoudq
+	 shfuR244VcJDBAN0FcTZQSxE/b/wVdNFI7Xr6W0MyZaH53Hfp4Me3I+WLoyihWEqknA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtVjSSGD;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=DIZTNhRr;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08BD5606A320
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 02:28:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08BD5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23857606A31A
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 02:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23857606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtVjSSGD
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386d1859e1cso5281341eec.0
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 18:28:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796092086; x=1796696886; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oBRCiF9z/HUKajrFCoFQar/144QzD/URGpU0wM8mBUM=;
-        b=jtVjSSGDZYvB3ITKgr4GQck4jIFGZHgs6fEgTCJqZS2/cmXRw3Y9QkEIYvGQ4m6n/h
-         MGjbcQpmoHP/lTAl8xP+c8IDSmNwricyWwT6iFosChS5GtGexEqmwz7c+20vuXTyuaQE
-         UGu9zwwOsvQNjX/vqiaHl/UmZSKZPLbHrIAtWJh4VzcfT+gu2MNX6comW2YIWlPKRU6X
-         oon7Jhw0lRYTWGvTLmSAgXzX76HaEefbcwXgRutR/571V0jlpNUkpMEu/peZFijlWdS2
-         ekyvTLWlJnfOSNteZgiC1Ol1t8Q4w9sTAPI4MqXr2b1OQIwNTOUGa2whF8fIxzlIwg1g
-         JFyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092086; x=1796696886;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oBRCiF9z/HUKajrFCoFQar/144QzD/URGpU0wM8mBUM=;
-        b=uovBwr+ZNbblAzVeYM0KgQHO2fH4YrtS0vuxI9jQsRfrqaBqXFhLF391gTr49IE9TM
-         hVSWoeUUODNeJYtoKjJMFhTnXugFVCVFN967ew00B5EPEELl5SN+HSlSPF81sapYpcH8
-         tktzlGfuF+o+siKmHVMjF9CKUgqqBYm44YsFJzofABiuAPak6ckcSau+S+0TjnqzpC0E
-         Fw6MxLLhmIfqjleqg6jnMm61WE3BOkC6xlV+J5dfIPp8w47qHua5F/az48JowGad7xcj
-         DpgLEzCZFsE5Qg27auAE5mkplZL/EnoT/sLWUuYhZ+fDPOP96xfcOOav/p0PJeqpkxGJ
-         Gbjw==
-X-Forwarded-Encrypted: i=1; AL+hErESm0K7Wx0XdKX2VQvE/8OlDd+oG+lu48inLTg0JBNAZN0fLoGqHfKnLolvKgpPPkMvbLyQIku7ZF6wo0pY1Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+RY510dJPDtdiQHiCF5xR37XcNuOKHul/evhACIMbUa8jHSvr/
-	5c42Ck7umvQxVfiYnKo9GsRzXrXAFpf2t+NmFvagDd2h75qVephV/9E3Kcpxlg==
-X-Gm-Gg: AZFdTZcZvu+A5rrtqgZBS+krRXvw3gNHOhtMQq9gp6osWsBLDSsVO9rDZOUoziNGB18
-	4Gp+tKk2/TrH2b2z1sJbY7E+lpm9ATWV5oaY5GJ2PCEQCr7nL0mkuyquJjuCh9wEvvxVD7bpoxK
-	/5cvY/vfGGa0/2a0c+BYgT+64ORxvpT0YL0G5GYt9V4X1pvEDS+u1wBjHVtOizZyi4XHOzzlcjD
-	LxkYTY0/ixLEMCGUD82rjjZINVcS8JPiN2xrlJecnzGIydoeN8EECjnUJDLA+4MRyTnNEsy7xRI
-	lnwVvTsRrjLoou5+rGnApEsF+y4eA1E1P0hEDJf+s4nSC/bZLJSZuCYc4InGV5DX9vxPJ7JTY8N
-	kklSpUeRxKN+XneIO+etoAj8+1nq+5oGhQuN1AvqpvjWoZqDzTk0jRjpX+QIpmcK5pJ0VdhnS9F
-	f5uRwo/+aD2woy0lw0qgyExE2be0X/8rhGZXbBBN8NeSqZ9N05sTHGZpgIKTAxgTm5VG1dCvcRU
-	EffCTfY0E0+rpnnRBGu17XVloSZr8LOMKwVErnzVKKerSFNJhVlv/L6pDnGvcFgm+lGXJHBna0G
-	YHDG3q/Y0xeB+9J+rZ61WiSzmJtOrD8qNYCeiz37S6IBXlA=
-X-Received: by 2002:a05:7301:6782:b0:385:2ea8:aac7 with SMTP id 5a478bee46e88-3852ea8d7d4mr47972312eec.23.1796092086201;
-        Mon, 30 Nov 2026 18:28:06 -0800 (PST)
-Received: from henryzhang62-XPS-15-9500.. ([24.7.106.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385d2b93dd9sm116478427eec.24.2026.11.30.18.28.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 18:28:05 -0800 (PST)
-From: Henry Zhang <henryzhang62@gmail.com>
-To: stable@vger.kernel.org
-Cc: Lingbo Kong <quic_lingbok@quicinc.com>,
-	greg@kroah.com,
-	jjohnson@kernel.org,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	Henry Zhang <henryzhang62@gmail.com>
-Subject: [PATCH 6.1.y 2/2] wifi: ath11k: modify the calculation of the average signal strength in station mode
-Date: Mon, 30 Nov 2026 18:27:59 -0800
-Message-Id: <fd768333e7baa5482f4bef84e7137eed5a8b2ed2.1795996801.git.henryzhang62@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <cover.1795996801.git.henryzhang62@gmail.com>
-References: <2026112814-habitable-falsify-b2ab@gregkh> <cover.1795996801.git.henryzhang62@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=DIZTNhRr
+X-UUID: 8751648aed2f11f1b9cf3d4034dccee2-20261201
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=eu7AgcqmH67EZnCxyFh19y6ZEb5Ow+STzVCwVQtCAHo=;
+	b=DIZTNhRr/d6S02AWA50TI/1YJm69wSZcY+OLyIUwKFdpoZfF8Fli2XwGySOmEbZ5oRuB5rtdzS2pV5dqxn9KDwRPswAlINWwFw5LVzK0NzhWFqwMlniaC3qH1pUZkadFgs79ENjft6WIAQ+PHgRNFDLcaYFKvy0YJcU5i5ES6eU=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.21,REQID:52e8ff53-74c8-4aa3-a043-90671ae0eb5c,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:b0318ac,CLOUDID:12c10367-4b51-4c95-bb1b-80ac6aad9c96,B
+	ulkID:nil,BulkQuantity:0,SF:102|136|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
+	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 8751648aed2f11f1b9cf3d4034dccee2-20261201
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
+	(envelope-from <jb.tsai@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 953126148; Tue, 01 Dec 2026 10:33:01 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 1 Dec 2026 10:33:01 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 1 Dec 2026 10:33:01 +0800
+From: JB Tsai <jb.tsai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<Sean.Wang@mediatek.com>, <Yung-lun.Chien@mediatek.com>,
+	<jb.tsai@mediatek.com>, allen.chien <yung-lun.chien@mediatek.com>
+Subject: [PATCH] wifi: mt76: mt792x: restore deep sleep after chip reset
+Date: Tue, 1 Dec 2026 10:32:59 +0800
+Message-ID: <20261201023300.401992-1-jb.tsai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,48 +81,64 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-From: Lingbo Kong <quic_lingbok@quicinc.com>
+From: "allen.chien" <yung-lun.chien@mediatek.com>
 
-commit aadeee47e9d7ae98f7116f63fa63fcceffffc65c upstream.
+The firmware is back to its default power setting after a chip reset,
+so the chip never sleeps again. Send the deep sleep setting again at
+the end of the reset flow, as it is done at init time.
 
-Currently, the calculation of the average signal strength in station mode
-is incorrect.
-
-This is because before calculating the average signal strength, ath11k need
-to determine whether the hardware and firmware support db2dbm, if the
-hardware and firmware support db2dbm, do not need to add noise floor,
-otherwise, need to add noise floor.
-
-Tested-on: WCN6855 hw2.0 PCI WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.23
-
-Signed-off-by: Lingbo Kong <quic_lingbok@quicinc.com>
-Acked-by: Jeff Johnson <quic_jjohnson@quicinc.com>
-Signed-off-by: Kalle Valo <quic_kvalo@quicinc.com>
-Link: https://patch.msgid.link/20240309121129.5379-1-quic_lingbok@quicinc.com
-Signed-off-by: Henry Zhang <henryzhang62@gmail.com>
+Signed-off-by: allen.chien <yung-lun.chien@mediatek.com>
 ---
- drivers/net/wireless/ath/ath11k/mac.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c  | 3 +++
+ drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c | 3 +++
+ drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c  | 3 +++
+ 3 files changed, 9 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index b4b977d29..e626435cf 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -8201,8 +8201,11 @@ static void ath11k_mac_op_sta_statistics(struct ieee80211_hw *hw,
- 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_SIGNAL);
- 	}
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c
+index b3f36a630292..af05a5accf1a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c
+@@ -121,6 +121,9 @@ int mt7921e_mac_reset(struct mt792x_dev *dev)
+ 	if (err)
+ 		goto out;
  
--	sinfo->signal_avg = ewma_avg_rssi_read(&arsta->avg_rssi) +
--		ATH11K_DEFAULT_NOISE_FLOOR;
-+	sinfo->signal_avg = ewma_avg_rssi_read(&arsta->avg_rssi);
++	/* the reloaded firmware is back to its default power setting */
++	mt76_connac_mcu_set_deep_sleep(&dev->mt76, dev->pm.ds_enable);
 +
-+	if (!db2dbm)
-+		sinfo->signal_avg += ATH11K_DEFAULT_NOISE_FLOOR;
-+
- 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_SIGNAL_AVG);
- }
+ 	if (is_mt7922(&dev->mt76)) {
+ 		err = mt792x_mcu_set_dyn_pcie_gen(dev);
+ 		if (err)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
+index 416d49e53499..887abd8ff0b0 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
+@@ -190,6 +190,9 @@ int mt7921s_mac_reset(struct mt792x_dev *dev)
+ 	if (err)
+ 		goto out;
  
++	/* the reloaded firmware is back to its default power setting */
++	mt76_connac_mcu_set_deep_sleep(&dev->mt76, dev->pm.ds_enable);
++
+ 	err = __mt7921_start(&dev->phy);
+ out:
+ 
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c
+index 31667c80ab74..d77e544cd088 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c
+@@ -199,6 +199,9 @@ int mt7925e_mac_reset(struct mt792x_dev *dev)
+ 	if (err)
+ 		goto out;
+ 
++	/* the reloaded firmware is back to its default power setting */
++	mt7925_mcu_set_deep_sleep(dev, dev->pm.ds_enable);
++
+ 	if (is_mt7927(&dev->mt76)) {
+ 		err = mt7925_mcu_set_dbdc(&dev->mphy, true);
+ 		if (err)
 -- 
-2.34.1
+2.45.2
 
