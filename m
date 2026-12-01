@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796149263;
-	b=4bJRH1LnBLxSMrjKkG/vVxE5uYqrVpIwYNiyOhcB7bMvCN7hlwJgSa0lfdYNzjR0vpHd
-	 5tLQCII4uHIc/6D1m4UIgA0x0HNp+EUgQqmzIfY54vjyGJAfv3bhNhfpXAtz3dRSznAFF
-	 Z/CaDplWvuDyixnzIB7H1kDdeY5mixbXONB6eQtqZDqH6rwatDZZ3gg5aru4BTL5uJ2lI
-	 NzUPqkiSsOpd84W/tg8vGFR3VtxXma+8HxIMi23REKt3S5ayEPXLbyhlzfk4EWxisxnKq
-	 m+erkhJA43ZmVYHqVFj/McIA2IwQR2om7DSUCu23+tBTHsPWHTowCGaIX0gSWG/c/CA==
+	t=1796151722;
+	b=h97Vx45U8oA9Bmmr7Mc0N+4IfRw1j0A9m1a6W8hcbzIFclwWjDwWRKuwLyRD3GOzR69V
+	 ghEa8zZHaQ34TV70VWTax/YfY8tgJ2MqN5sBF4dpJwhycjNO9AI7TNPrBI0wCbO4hF2/T
+	 8BosS9/X3SqPm1QPlpNgWlWWlGDV2McFJ15x1xW8uVEgSB+OANYIZrFHbhO1UEMIEfhtC
+	 ZTD+xgfevvlE52gQA1wpZ3EIoaMPLGeR84FJDVJ5Q2Opc30M1VFGSqQXFqUzi9/FV2i7i
+	 Z1BUVPWomgSCS4YVbsyt8QjaUmhJ8rkR1Geh1azJm3KiKsIGC+2ylVz5PU8GINBoakw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796149263;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
-	b=5RFw2fnYGE/JADkZjdyC6Lhz2170Zur+hBOMQaKnWHAN9mrOIgGwmbt0hg9c/4HnFvPa
-	 nvY8B5UE9jyI3yqgYD2QtuJaa48X5HV2LXgfnn68a7tdgi7pblxll5Buxz2CB5xrOHEte
-	 VBYqsgrTUdPz1aRKi7f/SwyEpzImkVGEvpJPGdtEgnudup+v8KPz3o3oN73AogEyKnmQo
-	 mMIzjIlxeGD6ZL/NO5wz3yk6o5pGx+qzxU/1aalhGwJ4+2z6286meqLDtISI2IAK+c659
-	 aJQXGGCaj0hVjnqlDbl7tNg17wxfKrOCEVZ1yIwXUnHaNJdJboxxXoO782A1ynNEfcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796151722;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
+	 MIME-Version:Content-Disposition:X-Virus-Scanned;
+	bh=KzR/JQD9hjZb/iybCHVGdmq9EULiZvJvKAc9HfN7+TE=;
+	b=Amb1nAfej3ITTfpOhymFOUl6khhkPqz0TgwipP1lzQCU3ZyBLGEgKz7lalQmnSOjuYSy
+	 LA/IDbkmfYyZqH198XjTlySoMh2+1F22TYcNoSRNFngUvMJ/ITOSo2cjuqYdmszqPymib
+	 d2sJj073sRnUf7GApeVF8CPAin2hhGUITMQjNuPJikKsDpBLsvgHuYFf25awHB09UCmT7
+	 dp/k69tKtFKMyzZdwkzQAluvTtTKDSfXoJ8v8E4MP8kXwDJdQGW6N1ntbO7XicLTBiZ6j
+	 reMC8EnswFOGI8C7mq1oVR7Xyuf1lOREWAVMpFJWIQvcGQD892ECpWsWVDXHsbP6JSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=TdvDWByd;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00E72606A31A;
-	Tue,  1 Dec 2026 18:21:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E137B606A322;
+	Tue,  1 Dec 2026 19:02:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E137B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B3MrSN4d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96D5F1F00893;
-	Tue,  1 Dec 2026 18:21:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796149262;
-	bh=A70weegJOumBGVagUjWDYfd3+iQPxYskF9fqe3VB0lM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=B3MrSN4dnQaQ2gMa9sgLlor5DARW6e31RZB/Mjwykl//PVbXLpjUSgaZqy4COwReS
-	 pr/u7UGxSMobmXeuN3f8ptBm/awnxm3e8UEBrfaI+Y4vX+svoK4ms0w/VVJTu4CE1l
-	 ImBuj1AMxPPmn9RQdUvfVqduG9xBzwU3w4NOZpkGEYI5kFDOgtMNCgNpZcVdN5UgdS
-	 Zpam8eVo7oZO82/uNvo/TfNhP3Byq6brUV39lUNELnPV1xuWA7Q+GmYibTNMrI92OY
-	 jcMBLvOzF4D7pNlS36aFUWdwZApHC+Tvsk9Xz1iEnL7tQ1ki7+1hd3mbTIVEFo+lnD
-	 v/Ecvo9YqUSjA==
-Date: Tue, 1 Dec 2026 18:20:57 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Heymans <arthur@aheymans.xyz>
-Cc: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
-	Solomon Peachy <pizza@shaftnet.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next 07/10] dt-bindings: net: wireless: add
- XRadio XR819
-Message-ID: <20261201-stoop-dilation-9eb0563bdd6c@spud>
-References: <20261119175002.458988-1-arthur@aheymans.xyz>
- <20261119175002.458988-8-arthur@aheymans.xyz>
- <20261119-cyclic-shoplift-fde1709c7180@spud>
- <20261201083900.1-reply-conor@aheymans.xyz>
+	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=TdvDWByd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
+	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=KzR/JQD9hjZb/iybCHVGdmq9EULiZvJvKAc9HfN7+TE=; b=TdvDWB
+	ydoDm6S4xGDGoxbRgJXNaTjHkYxJdyvCeXE6D+gsls6uhh0+lBzqBnxABccFMMQpPWESMx8WQzVzo
+	10PNUR2pkfq6rK46+Dij39eo0FyrvS8iqlfA9bl3NUvIJJdQqjNsfRXw72LFOEtRCuggqVJGb9ixL
+	CYoMA6yyautu0LB4rLGE6Z8+ChuIT1VAjjF0Bz434UnuuiB5NC3tb1Zvxt94rnfj8vDVpi4ynkFxs
+	ZwE01oZSCCusuOP6YU7hLtFCvXBVK+zy82VGyGQbECuDHpqm50Ci+Zx/MB+UPfUYNkaQgFde03ZLT
+	Ppgp8uCAZZDzT3x4Xqp3x1etUbTw==;
+Received: from sslproxy03.your-server.de ([88.198.220.132])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xYT70-0001Nv-12;
+	Tue, 01 Dec 2026 20:01:58 +0100
+Received: from [192.168.0.32] (helo=mail.your-server.de)
+	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xYT6z-000PqL-2y;
+	Tue, 01 Dec 2026 20:01:57 +0100
+Date: Tue, 01 Dec 2026 20:01:57 +0100
+Message-ID: <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
+From: martin@rfdeck.de
+To: Luka Gejak <luka.gejak@linux.dev>
+Cc: Ahmet Zeren <niko3x@proton.me>, Ping-Ke Shih <pkshih@realtek.com>,
+ linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
+ and NO_ACK of injected frames
+References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
+ <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me>
+ <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev>
+ <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
+ <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
+In-Reply-To: <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
+User-Agent: Horde Application Framework 5
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,48 +81,41 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dmr+4aXTWkp2QTTv"
 Content-Disposition: inline
-In-Reply-To: <20261201083900.1-reply-conor@aheymans.xyz>
+X-Virus-Scanned: Clear (ClamAV 1.4.6/28198/Tue Dec  1 07:26:42 2026)
 
---dmr+4aXTWkp2QTTv
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Luka Gejak <luka.gejak@linux.dev> wrote:
+> I couldn't establish when the chip sets retry over. Ping-Ke, does the
+> final data rate have a defined value when no data attempt was made?
+> That might give us something else to check in Martin's 80 MHz reports.
 
-On Tue, Dec 01, 2026 at 09:39:00AM +0100, Arthur Heymans wrote:
-> On Thu, Nov 19, 2026 at 06:01:25PM +0000, Conor Dooley wrote:
-> > Is this not missing several clocks and supplies?
-> > Datasheet I found online had multiple of both.
->=20
-> Hi Conor,
->=20
-> On the Orange Pi Zero I tested on, power and reset are already on the
-> parent mmc1 node (vmmc-supply and mmc-pwrseq-simple in
-> sun8i-h2-plus-orangepi-zero.dts) so the card can enumerate over SDIO,
-> the 24 MHz reference is an onboard crystal, and LPCLK uses the internal
-> RC oscillator.
->=20
-> I wasn't sure how SDIO bindings usually handle this =E2=80=94 is it enoug=
-h to
-> mention the parent MMC/pwrseq setup in the description (like
-> silabs,wfx.yaml does), or
+I dumped the raw TX reports with v3. The RTL8814AU uses the V1 format,
+the RTL8812AU V0.
 
-> should the chip's supplies and clocks still be
-> described as optional properties on the child node?
+- RTL8814AU, freshly loaded, v3: injected unicast to an absent address
+   now goes out as requested: legacy, HT MCS7/15, VHT MCS7 NSS1 and NSS2
+   at 80 MHz, VHT MCS8 at 40 MHz, one copy each, up to 4 with
+   --retries 3. VHT MCS8 at 80 MHz arrived only partly (26 of 50, none
+   with --retries 3 in that run), VHT MCS7 NSS3 never.
+- Its V1 reports look like "0f 08 4N 00 00 RR CC 00 SS 40": N is the
+   retry limit from the descriptor, RR the requested rate (04 for
+   6 Mbit/s, 34 for VHT 1SS MCS8, 47 for VHT 3SS MCS7), CC a small
+   count (1-2, 5-10 with a retry limit of 3), SS the sequence number,
+   and the status is 0x40 for every frame.
+- With the RTL8814AU in the silent state from my last mail, no frame
+   reached any receiver, but the reports looked the same: status 0x40,
+   the requested rate, a small count, and NO_ACK frames reported as
+   NOACK_TRANSMITTED. The same holds for VHT MCS7 NSS3, which no
+   receiver ever saw.
 
-I think that's probably a good idea.
+So on this chip neither the status nor the rate in the report shows
+whether a frame was on the air.
 
---dmr+4aXTWkp2QTTv
-Content-Type: application/pgp-signature; name=signature.asc
+One correction to my last mail: what brought transmission back was
+setting the interface up again on a different frequency (2.4 GHz or
+another 5 GHz channel); just changing the channel with set freq
+doesn't help, and only a second setup on the same frequency triggers
+the silent state.
 
------BEGIN PGP SIGNATURE-----
+Martin
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaw8QCQAKCRB4tDGHoIJi
-0hvzAP93BwotQe2c6+tFSovUwhrhG2VcsT++Rcrpn4BsVHWvogD9E300knZCurdZ
-MTbsqMeQmnNBdDIGdrxv+9cI5jzypQo=
-=a1cF
------END PGP SIGNATURE-----
-
---dmr+4aXTWkp2QTTv--
