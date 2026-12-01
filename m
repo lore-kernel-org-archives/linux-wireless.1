@@ -1,61 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796143191;
-	b=yrjl0xNcoJjtLph7+FdSTa4pjWFWvyiPLmOWHqcKSTTm0MDPQKGBuIJklywtyUenS4/E
-	 YSBJIkRUuUBlLm0/yl122tXZJ+8n75Lel5/KCmJyHyROd9x9o8eyrQIZ6Ayyq65h6h/rw
-	 v0pZlkqyatvzhiu2YY5fAAwWFXJreJ+ZszdkM5KvK9WwSp62J11/ygsy7b1p5yn0luFig
-	 K2fmwCZzg0XPxuTFamgNwHLLSXtbJsw0cbDRxwQ8TfkZsRN/Ou0f3NiP8PDH3iWvOZ0ik
-	 7I6j7bZDlhydYWjeRLpDl72y4idlSesl2ikdV0EiGVXxZLgwVsko2EJB2YD0CvxSWnw==
+	t=1796144016;
+	b=Q2K3UdIet5NRhJdGXrt2bp5FM0vRbfhFLMCn1wgeOTDj6rblSGFvpr0tQgQBTCrdRZKw
+	 z7rGKsz9x0/8QHieJrA0RNtT0aY+ceMzC3Zjbq/k/qpkD90VqCDUxfP7DjNXfnCWOH515
+	 3O08SBudKcb2y9MNJs8IxmsD5a49gDF/zB3NklmsoFL6hl4coYLlU0798YTiEaZ1cB9Aj
+	 QkMjKWIzLvF1j4ulLMONif5ynDP3i/lroMENJVnZ+hxWdfuRwQJCpJT2ZT+kfp4BmJFmu
+	 kifY7oG8aHYcf8InOcEo+XBZvw175Pzf3AmJ5Wl2O+PcPDp/rXXRfiP3OkVlgJsfqZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796143191;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=+2+6nP70AP5yhFzsmfAtlR00NB1CuUP6cPS2gap44rE=;
-	b=G4847oRsdN1siVZkXxiYUNMjjNvDb98UhmiiAfEs67W7yHM2gdkfHhnNPSizIjcSJ0AW
-	 Im+uMcOnsGgtDP6tp1GqVOrIpzBn36Sy8aNsTyibp3nIcuYxygwe5sSt46FWLlfFkfYpV
-	 0OBFq+wNWrPDKZverMEKn7XBhzHiwXJbCFrLlo/1MaoZejNUTqqtKXNNJqaCi0llFK7ob
-	 dLTPTpmGTZtVlLG6hOFV5MAYBqN9ERocb9DHQZ9wDl1z/G6ekGoW3AOub6RloiJ7T1k9h
-	 9Ke+0XBlHY3O81/a8QgayLXQ3tdxrb24SnK5CWT8TcdENJC8vfS44Ri6e6UjQGvAxoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144016;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CPIxIH8gIgH0cLJOqbH1LTtUVhhQLV7Ie6KIEZst3S4=;
+	b=I4DBYl9Khb2ruZe0kRCXII1ln63vhlYa9Y2qoxMCW5fd6Fj+8MqvyRIanOFAl5VmerUC
+	 S3iZkhJY7rOmxFzvIP0iM6uOGwdsI+JEjyywtps0W+v+pkYiNdI5BARN0ZbNFFUgEhwYz
+	 V+oxQIAmIiqJdQoCuYTaos9C3iNn+GWpZwMFX+wFAl/GnFxpbGD5Q44zOaACqGYpokjkV
+	 MK+1klwnAUO2RNwu1c0VuCGYYH3tGjGbFMKk4IZP+I5FydN3EV/DzfD7QkcG6bi2j3sgR
+	 pSrVaBRBjfEBPb/70HXKmsSccgLLHIW/P38PIeC86lRvB+tark9/CK9EGumTkRAOO8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b="a3/Vfksb";
-	arc=none smtp.remote-ip=212.77.101.12
-Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qCTX5WGN;
+	arc=none smtp.remote-ip=91.218.175.44
+Received: from mta0.migadu.com (out-44.mta0.migadu.com [91.218.175.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B173606A322
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 16:39:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B173606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A5D606A32E
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 16:53:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A5D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=a3/Vfksb
-Received: (wp-smtpd smtp.wp.pl 12118 invoked from network); 1 Dec 2026 17:39:41 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796143181; bh=+2+6nP70AP5yhFzsmfAtlR00NB1CuUP6cPS2gap44rE=;
-          h=From:To:Cc:Subject;
-          b=a3/VfksblqzXQd/PxJ/DjMOn9j5PW+XxTZogIuXmmkjnnsOnl6rvhcbtz4cicOBbl
-           HRCwyMIkQDRVDWl4JhbDa2bd2JLsUnzra04EQbNc3tPIQpEPI80oQmYHjT5llmryj6
-           0wwLNFwOudrfexREnXaRCfkySgUupxFNTSWMiOmT4uQol+28+SefbQWKzRgSXy+DXt
-           VeiETRLicIhSd+aVGr/m6lDFGfzJvsg2u/eL+IlovMDKBch1v5RFcxGiK7qaMJGiEj
-           lg9w+KDVS64bbelI/J7RHW7JbdoSVXngCEmAaTwrKq6uf1Uu+gBKHxAiYeprbhPgBf
-           Z8sy14t2BRuqQ==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <luob87709@gmail.com>; 1 Dec 2026 17:39:41 +0100
-Date: Tue, 1 Dec 2026 17:39:41 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] wifi: rt2x00: prevent txstatus_timer rearm during USB
- uninitialize
-Message-ID: <aw74TesphbfOjFdW@wp.pl>
-References: <20261126065132.971-1-luob87709@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qCTX5WGN
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=yOWkNG/+5XxOHHfAlwQLSTNmsxB24E36XuGhlGUpvIU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796144012; v=1; x=1796748812;
+ b=qCTX5WGN4YkoCvtAuw8bM7ydRGUNdYNXcAvqaAdqsau+U2e60td4EF/t4vG7Jdv5p1uMnk+1
+ JOmzPpXgLPDMQQL6hPM4YKbZaNjYvshD6afOx0vPuPBqZ//c6CATp+SoEFHkLTtiJDlZS6Ag9Os
+ OiaNVFA8F14B9afnqZ9pLlcs=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f2bb75d421b9eb01;
+	Tue, 01 Dec 2026 16:53:32 +0000
+X-Mizu-Trace-ID: f2bb75d421b9eb01
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Mehmet Fide <mehmet.fide@gmail.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH rtw-next v16 2/3] wifi: rtw88: support channel switch in AP mode
+Date: Tue,  1 Dec 2026 17:53:31 +0100
+Message-ID: <179614397914.541347.2058941307456321622@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201080842.1733777-3-mehmet.fide@gmail.com>
+References: <20261201080842.1733777-1-mehmet.fide@gmail.com> <20261201080842.1733777-3-mehmet.fide@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,99 +70,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126065132.971-1-luob87709@gmail.com>
-X-WP-MailID: 72304e2f11f8298529fa45aff7534810
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [oQMU]                               
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Mehmet,
 
-On Thu, Nov 26, 2026 at 02:51:32PM +0800, Bin Luo (University of Electronic Science and Technology of China) wrote:
-> rt2x00usb_uninitialize() cancels rt2x00dev->txstatus_timer before
-> calling cancel_work_sync(&rt2x00dev->txdone_work). Because
-> rt2800usb_work_txdone() calls rt2800usb_async_read_tx_status() and
+Thanks for the v16. I think the calibration still needs two changes.
 
-This is under condition:
+On December 1, 2026 9:08:40 AM GMT+01:00, Mehmet Fide
+<mehmet.fide@gmail.com> wrote:
 
-  if (rt2800_txstatus_pending(rt2x00dev))
+> diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
 
-which should be false at this point, or I missed something?
+[ ... ]
 
-Regards
-Stanislaw
-
-> rearms txstatus_timer, the timer can remain armed after
-> rt2x00usb_uninitialize() frees queue entries via
-> rt2x00usb_free_entries(), allowing rt2800usb_tx_sta_fifo_timeout() to
-> submit new async register-read URBs and queue txdone_work on torn-down
-> queues.
-> 
-> Because rt2x00lib_uninitialize() clears DEVICE_STATE_INITIALIZED before
-> calling rt2x00usb_uninitialize(), guard txstatus_timer rearming and
-> timer-driven async register reads with DEVICE_STATE_INITIALIZED and
-> cancel txstatus_timer after cancel_work_sync(&rt2x00dev->txdone_work).
-> 
-> Fixes: 6232c17438ed ("rt2x00: avoid introducing a USB dependency in the rt2x00lib module")
-> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
-> ---
-> Found by code inspection. Compile-tested on x86_64 with W=1 and KASAN (drivers/net/wireless/ralink/rt2x00/rt2800usb.o and rt2x00usb.o); not runtime-tested on Ralink USB hardware.
-> 
->  drivers/net/wireless/ralink/rt2x00/rt2800usb.c | 10 +++++++++-
->  drivers/net/wireless/ralink/rt2x00/rt2x00usb.c |  2 +-
->  2 files changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> index 15de3db..57e04c6 100644
-> --- a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> +++ b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> @@ -118,7 +118,8 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
->  	if (rt2800_txstatus_timeout(rt2x00dev))
->  		queue_work(rt2x00dev->workqueue, &rt2x00dev->txdone_work);
->  
-> -	if (rt2800_txstatus_pending(rt2x00dev)) {
-> +	if (rt2800_txstatus_pending(rt2x00dev) &&
-> +	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
->  		/* Read register after 1 ms */
->  		hrtimer_start(&rt2x00dev->txstatus_timer,
->  			      TXSTATUS_READ_INTERVAL,
-> @@ -142,6 +143,8 @@ stop_reading:
->  
->  static void rt2800usb_async_read_tx_status(struct rt2x00_dev *rt2x00dev)
->  {
-> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags))
-> +		return;
->  
->  	if (test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
->  		return;
-> @@ -164,6 +167,11 @@ static enum hrtimer_restart rt2800usb_tx_sta_fifo_timeout(struct hrtimer *timer)
->  	struct rt2x00_dev *rt2x00dev =
->  	    container_of(timer, struct rt2x00_dev, txstatus_timer);
->  
-> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
-> +		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
-> +		return HRTIMER_NORESTART;
+> -	if (changed & IEEE80211_CONF_CHANGE_CHANNEL)
+> +	if (changed & IEEE80211_CONF_CHANGE_CHANNEL) {
+>  		rtw_set_channel(rtwdev);
+> +		if (rtw_fw_csa_active(rtwdev) && chip->ops->switch_calibration)
+> +			chip->ops->switch_calibration(rtwdev);
 > +	}
-> +
->  	rt2x00usb_register_read_async(rt2x00dev, TX_STA_FIFO,
->  				      rt2800usb_tx_sta_fifo_read_completed);
->  
-> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> index c9fbc37..bfd5a81 100644
-> --- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> +++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> @@ -746,9 +746,9 @@ void rt2x00usb_uninitialize(struct rt2x00_dev *rt2x00dev)
->  	struct data_queue *queue;
->  
->  	usb_kill_anchored_urbs(rt2x00dev->anchor);
-> -	hrtimer_cancel(&rt2x00dev->txstatus_timer);
->  	cancel_work_sync(&rt2x00dev->rxdone_work);
->  	cancel_work_sync(&rt2x00dev->txdone_work);
-> +	hrtimer_cancel(&rt2x00dev->txstatus_timer);
->  
->  	queue_for_each(rt2x00dev, queue)
->  		rt2x00usb_free_entries(queue);
-> -- 
-> 2.43.0
-> 
+
+As far as I can see, a count of 0 or 1 still skips IQK. mac80211
+finalizes directly, without the beacon notification that sets csa.vif,
+so rtw_fw_csa_active() is false here.
+
+A user can reach this with a normal hostapd_cli chan_switch request
+using count 1.
+
+I think we should cover the immediate switch path too.
+
+[ ... ]
+
+> diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
+
+[ ... ]
+
+>  	hw->wiphy->flags |= WIPHY_FLAG_SUPPORTS_TDLS |
+> -			    WIPHY_FLAG_TDLS_EXTERNAL_SETUP;
+> +			    WIPHY_FLAG_TDLS_EXTERNAL_SETUP |
+> +			    WIPHY_FLAG_HAS_CHANNEL_SWITCH;
+
+I think RTL8812AU still misses its channel specific setup.
+rtw8812a_phy_calibration() selects different AGC tables for channels
+36 through 64 and for channels 100 and above.
+
+A user can hit this with a normal switch, e.g. from channel 36 to 149,
+where both channels are permitted.
+
+That leaves the low channel table in use. rtw88xxa_set_channel() and the
+watchdog's IQK path do not load the other table, and this chip has no
+switch_calibration callback.
+
+We should cover that chip's channel specific setup too.
+
+Best regards,
+Luka Gejak
