@@ -1,76 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092387;
-	b=2NUXtw0vWz8BRwAV8SFoU/ey7Iu+kYy+9qdZ9umk+3TsD24x/rDrtmMJehITpi070gql
-	 g/QSxvM5olKkmRawlx4WI4Q1xteu6EaGqlhPVAohrvmUN76o0kbOJns7X695Pk27QkOB3
-	 wm1cmM+LzD74zapdPNDCLy1kbRQgNtA3wZs4PYvkmkc4TdYXbGxgDtLyulhq6dHRo92F4
-	 bp7wiZUK2q5DPuJ3qr9LM2C5g913FBx5rUz7QmBYfUwu27+ID5vBllIRh+Lf7uw1yEWsS
-	 Gw+Ws8Vlny6VNYbo7UEdaDOWA4bltWxBEpxS9yANMzVa54USmaCO+UfziT07Wbu2skQ==
+	t=1796092769;
+	b=ClfdMoNNMMbGVBUcVIaXEvnBr5CnBr+F9SInqgJvuIIZBnZ/oBr4/YUm/fmgLTzLfQzH
+	 BanZfs7vGKWw9Zj/pO3YE3/L9vgJh38xRmkczCC3376z22PEOlah/H+4uJQKxzni4xQGf
+	 7F7iN981MKi6I74NLM/DCZAZz6R5wHGXb8sVFxaU6tY5/hpAjwWw7FayJY5tsOCq4q16w
+	 Qry6gv3j96t5dJcEBENL8daPqXVy3dz5j96FhvSUii4acbWQzA3TwkAeKExNkmn5Zri0n
+	 921RU+6pTjRqp37scJxpvBmJ4U6P4VHD1BqBs1Ve2Ld6NqA7SP4NDXp+TuZhjwUJXAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092387;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
-	bh=eu7AgcqmH67EZnCxyFh19y6ZEb5Ow+STzVCwVQtCAHo=;
-	b=yNTcxqNntywEFfsu81CvHt0nF3QTt3mziWwXc5FSkvGBDDnzTAZzdcViQLkq3I72JF1F
-	 pvMoeL9WHyaQp6iEvitMN3BJPSFT8hG8NdzItg51i0dm7IHudT7UTWQWF2yHuBkT8ut5Q
-	 azjWtzj2UHtlXPB6nBDx/W/HeZ0MsmM/OypK9NlClJPQyIznHqRjHRmWIrTHXhnv/LVLW
-	 DxrHLzWgdBqZNCPEqPZF3HYBiJJuaXMSDDtMl+HZpHolNyABbRvFby0cB5nSsQ6eAoudq
-	 shfuR244VcJDBAN0FcTZQSxE/b/wVdNFI7Xr6W0MyZaH53Hfp4Me3I+WLoyihWEqknA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796092769;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=LridaSsmb8GmdqIz8diWa/neajlldrBQa+nZ3MjmS/4=;
+	b=QgEP2Fdepw3WqSHHwNZ9UANx1yHsCbgFM382Jm7AveAZAfVgjQU4to5xlsRSRdGAxmr9
+	 M6c/CT78Sd8vB9sfnxm1Cp42BRuKY5ytmGQWSe4u61J2NXvsxP1oyoCHxgB1x6SUl0x7W
+	 v7VcL7R59chzUKDei4P15nMYaxI5kg3Ak424P/yH4BE87GVGf81O5Q9y384px9bSZi+cb
+	 dux54aid7fcpbBJndQooxkiRnu4KwTNIulvQgAK6jBNmfw6ymZZmADfcX91MpN8ozgTIZ
+	 PoehJLg6yqnpkJ1YIs13E8pj79Tx5xUiq7cg6z94iwGcSqhF9dFPNZq2pZlR8tXIh3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=DIZTNhRr;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QnVmVPT6;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23857606A31A
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 02:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23857606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8A8606A31A;
+	Tue,  1 Dec 2026 02:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8A8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=DIZTNhRr
-X-UUID: 8751648aed2f11f1b9cf3d4034dccee2-20261201
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=eu7AgcqmH67EZnCxyFh19y6ZEb5Ow+STzVCwVQtCAHo=;
-	b=DIZTNhRr/d6S02AWA50TI/1YJm69wSZcY+OLyIUwKFdpoZfF8Fli2XwGySOmEbZ5oRuB5rtdzS2pV5dqxn9KDwRPswAlINWwFw5LVzK0NzhWFqwMlniaC3qH1pUZkadFgs79ENjft6WIAQ+PHgRNFDLcaYFKvy0YJcU5i5ES6eU=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.21,REQID:52e8ff53-74c8-4aa3-a043-90671ae0eb5c,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:b0318ac,CLOUDID:12c10367-4b51-4c95-bb1b-80ac6aad9c96,B
-	ulkID:nil,BulkQuantity:0,SF:102|136|836|865|888|898,TC:-5,Content:0|15|50|
-	99,EDM:-3|-100,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
-	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 8751648aed2f11f1b9cf3d4034dccee2-20261201
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
-	(envelope-from <jb.tsai@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 953126148; Tue, 01 Dec 2026 10:33:01 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QnVmVPT6
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B12cmu473874625, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796092728; bh=LridaSsmb8GmdqIz8diWa/neajlldrBQa+nZ3MjmS/4=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=QnVmVPT6RcVWE0ceBYElxKVKkhzH7UnvRZsW7Y586gYGdN0F8fJYYfkmKQt/yCW1E
+	 vltTFJhXkQfM9NTtCdXlwnYj/RCC7nQZZ/HRWpN1AMx5di1QQMPV6o1RLlo0zIAvga
+	 PTtC9XN6hrc1PwR7kA7fuiasgxU9p45PH/IY5DY/mu/AMpBZN8t9PNUtiOgWWRdtgH
+	 pbx8lDarYGtXvjt/8SaBSGL6y8VsscpJhD2RHNYuiQvlAHemcXKL0SvT64JHmcHyvc
+	 Z/YKr00GyBXti3L9KLHwDncYHhm6EqAHQSMSWgrSf3djjKIvMAAYqn2qoFlLSXTnfq
+	 1zIDE1TdrF6Yg==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B12cmu473874625
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 1 Dec 2026 10:38:48 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 10:33:01 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 1 Dec 2026 10:33:01 +0800
-From: JB Tsai <jb.tsai@mediatek.com>
-To: <nbd@nbd.name>, <lorenzo@kernel.org>
-CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<Sean.Wang@mediatek.com>, <Yung-lun.Chien@mediatek.com>,
-	<jb.tsai@mediatek.com>, allen.chien <yung-lun.chien@mediatek.com>
-Subject: [PATCH] wifi: mt76: mt792x: restore deep sleep after chip reset
-Date: Tue, 1 Dec 2026 10:32:59 +0800
-Message-ID: <20261201023300.401992-1-jb.tsai@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+ 15.2.2562.56; Tue, 1 Dec 2026 10:38:35 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Tue, 1 Dec 2026 10:38:35 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: "martin@rfdeck.de" <martin@rfdeck.de>
+CC: Ahmet Zeren <niko3x@proton.me>, "linux-wireless@vger.kernel.org"
+	<linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries and
+ bandwidth of injected frames
+Thread-Topic: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries
+ and bandwidth of injected frames
+Thread-Index: AQHdfk25B6ewGEvUEUSxnJ2Up3ARJbdBgr2AgAA8iACAAZrspoACnCBAgACMmACAAPo3sA==
+Date: Tue, 1 Dec 2026 02:38:34 +0000
+Message-ID: <562f9a42d21e4b7e87556aa48c993f2d@realtek.com>
+References: <20261127161943.Horde.JkGhYA0aQ3kFZkRWztLNi5H@mail.your-server.de>
+ <semDCz-DacL4vKeB_8iKu6ZwI8pQDusEK2fvgerTJWRkQ1MAxvs0nX-lSJviX_LDplBuBKniLMaMy9FtGH2_EkckFD-LR2YY6pPSPwrTCk0=@proton.me>
+ <20261128113304.Horde.AlVGhIssVk0T26G9XwXTpD-@mail.your-server.de>
+ <VlXplLX5apZBM3LPGxqkM1o7u2AvhUYD8YHGKQVhZo2aZhE5oLqDDEAP1nheF3fmtNHE3TCLvFSMhnFddrGV7PBF2z9h_kXHMHxX0BlLyBA=@proton.me>
+ <ad2dab1f2ce44ffcabf9d5e831d47d73@realtek.com>
+ <20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail.your-server.de>
+In-Reply-To: <20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail.your-server.de>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,65 +89,17 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
 
-From: "allen.chien" <yung-lun.chien@mediatek.com>
-
-The firmware is back to its default power setting after a chip reset,
-so the chip never sleeps again. Send the deep sleep setting again at
-the end of the reset flow, as it is done at init time.
-
-Signed-off-by: allen.chien <yung-lun.chien@mediatek.com>
----
- drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c  | 3 +++
- drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c | 3 +++
- drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c  | 3 +++
- 3 files changed, 9 insertions(+)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c
-index b3f36a630292..af05a5accf1a 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/pci_mac.c
-@@ -121,6 +121,9 @@ int mt7921e_mac_reset(struct mt792x_dev *dev)
- 	if (err)
- 		goto out;
- 
-+	/* the reloaded firmware is back to its default power setting */
-+	mt76_connac_mcu_set_deep_sleep(&dev->mt76, dev->pm.ds_enable);
-+
- 	if (is_mt7922(&dev->mt76)) {
- 		err = mt792x_mcu_set_dyn_pcie_gen(dev);
- 		if (err)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c b/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
-index 416d49e53499..887abd8ff0b0 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/sdio_mac.c
-@@ -190,6 +190,9 @@ int mt7921s_mac_reset(struct mt792x_dev *dev)
- 	if (err)
- 		goto out;
- 
-+	/* the reloaded firmware is back to its default power setting */
-+	mt76_connac_mcu_set_deep_sleep(&dev->mt76, dev->pm.ds_enable);
-+
- 	err = __mt7921_start(&dev->phy);
- out:
- 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c
-index 31667c80ab74..d77e544cd088 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/pci_mac.c
-@@ -199,6 +199,9 @@ int mt7925e_mac_reset(struct mt792x_dev *dev)
- 	if (err)
- 		goto out;
- 
-+	/* the reloaded firmware is back to its default power setting */
-+	mt7925_mcu_set_deep_sleep(dev, dev->pm.ds_enable);
-+
- 	if (is_mt7927(&dev->mt76)) {
- 		err = mt7925_mcu_set_dbdc(&dev->mphy, true);
- 		if (err)
--- 
-2.45.2
-
+bWFydGluQHJmZGVjay5kZSA8bWFydGluQHJmZGVjay5kZT4gd3JvdGU6DQo+IFBpbmctS2UgU2hp
+aCA8cGtzaGloQHJlYWx0ZWsuY29tPiB3cm90ZToNCj4gPiBJIHRoaW5rIHNvLiBEb24ndCB0aGVz
+ZSB3b3JrPw0KPiA+DQo+ID4gICAgICAgREVTQ19SQVRFVkhUMVNTX01DUzggICAgPSAweDM0LA0K
+PiA+ICAgICAgIERFU0NfUkFURVZIVDFTU19NQ1M5ICAgID0gMHgzNSwNCj4gPg0KPiA+ICAgICAg
+IERFU0NfUkFURVZIVDJTU19NQ1M4ICAgID0gMHgzZSwNCj4gPiAgICAgICBERVNDX1JBVEVWSFQy
+U1NfTUNTOSAgICA9IDB4M2YsDQo+ID4NCj4gPiBCeSB0aGUgd2F5LCB5b3UgY2FuIHRyeSAnZml4
+X3JhdGUnIGVudHJ5IGluIGRlYnVnZnMgdG8gY2hlY2sgaWYgaXQgd29ya3MuDQo+IA0KPiBUaGFu
+a3MuIEkgdHJpZWQgZml4X3JhdGUgb24gdGhlIFJUTDg4MTJBVSAocnR3ODhfODgxMmF1LCBmaXJt
+d2FyZQ0KPiA1Mi4xNC4wLCBVYnVudHUgNy4wLjAtNDMpIGFzIGEgc3RhdGlvbiBvbiBhIFZIVDgw
+IEFQIG9uIGNoYW5uZWwgMzYsDQo+IFRDUCB1cGxvYWQsIHdpdGggYW4gUlRMODgxNEFVIHNuaWZm
+ZXIgYW5kIHRoZSBBUCdzIHJ4IGJpdHJhdGU6DQoNClR3byBxdWVzdGlvbnM6DQoNCkhvdyBhYm91
+dCB0cnlpbmcgb3Bwb3NpdGUgd2F5LCBSVEw4ODE0QVUgYXMgaW5qZWN0aW9uPw0KDQpDYW4gUlRM
+ODgxMkFVIGluIHN0YXRpb24gbW9kZSBUWC9SWCAyU1MgcmF0ZT8NCg0KUGluZy1LZQ0KDQo=
