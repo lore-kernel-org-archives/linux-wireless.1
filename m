@@ -1,72 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796154977;
-	b=25zBYs2tMJuI+dfnNDNydAhwVdXD0J7nBeiNaus/VnAq6hNlOs513+EAmPEFuIOSOhKg
-	 KgZyHCaXvP8Zk3z++bmVCLEgl0pIPab/I801YpdKbGZaBAVB4iwiITwpra0ggjGXAL7U7
-	 sdzhtYlQdC3OKAcveviYxxR5Scei5kyGreO8C7NaqMO9XwwonXw5H7kiWlau7SXU9oKhc
-	 2vllQ61xT0BGZ2nqZf7Z/8NqTeQt6uLK4WMjNH5D239gQ7StACMgRPlK/QBKkivA8SGfv
-	 GqfsJ5jleOq8MVUYndjsjCuTPktrI/UHjDYgbIE3TjbgG7mBMzjlh72dKBoxnPCti0Q==
+	t=1796156669;
+	b=oNf8i4TK6eWov9B2PTQV7YzgTfJa7FKqXUP3H4rCdcFjU+64v7cTElfepC5bec64Lne9
+	 TP5H0o4niMqpIgOBxUJnYCSaMP+JdgrovUh6K7Uh176Hkm5KvVPZCFXAP8t+V1H9GaTO/
+	 YcUcGhnXiY05uGfn4o0KIl6rDMe/DnAuh7I3eDMMZYstZExFYRxmOjCvNG/B47phBma51
+	 0UT8lmuh5aU7V086X73+XR/sbD4ff0MwN1C8AZzK9pVK+4kbqWI8GoAtpYl84LpFNdAkO
+	 SGRAoHqeCMK83xROWL79pfT7+TYGTVLyYG0N82VDQacbXNZY11jHQv73WBIzPdgDxYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796154977;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:In-Reply-To:User-Agent:Content-Type:MIME-Version:
-	 Content-Disposition:X-Virus-Scanned;
-	bh=AxulZUMU3Xbx7TVsSWG91fpH7KpQZxfavYRNJA4lIFo=;
-	b=rKdtCmSVBp7S8ozB9hGwJS8dT5HkKsKJJFlnA/kCatM9pdb9snrSzfRRclFdawOpOFY8
-	 pJKBy3ofPTyUyBJjJcu9EmrskwCKn8c+1zz4jswPUkEx27gu7wBqYgZTOFG3PnGqf8XMq
-	 +qXHc6QbkykQFciFphJWpXgFwSQ8417rzcvBiUKYAPip7QfAdQ03yozXlW1IlllZAb1vZ
-	 +2tvA3SzgfS3dcn8wx0qqa/ZdlUEU/N4wctId5+4OLA5m6T31ekt7y1LHzK/AgsJS9kjC
-	 Dib24DmlJ19e17cgfHTf7mQM3AiLLOWv/VLf8t0KA5PedF9Nr7wiHs+WZD6LY7u5ORg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796156669;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=hzul6HRL5B3h2iQH08G8ya72dC/7boKYTEebxS/proI=;
+	b=H1l55YiCghQP7bSkPNnahLVqU2F3TjlXGdZK9jV13KTMsJffeeBFsxZ5UCLcbjYQ5VGe
+	 fVASqWK6WLuzKfcnpS7ADOjLr9+4pCAHpPjX4+iv7YH2dK11er656dnLbYDovV/C24hT1
+	 Hzd3+cKxXw4G8H3zuuIyPHAPsHROCYH4sOW5mqXqWkkDbHFrsk1PIYn2OoKxyIIybzwqz
+	 OqpF+/0gbUWqK8S6ESX5tRK0RpwMG71or+1oVSyOBRzwM/KbonbcBTqjUde6c8N9uJ6Mi
+	 VB5BpNOGsT2GQ4ZsrWU+lcSzwQbjte12sNry4rXdgeM7lst2Z0qZgtJSZ8QH1UE0FRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=ge04m2hj;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=trailofbits.com;
+	spf=pass smtp.mailfrom=trailofbits.com;
+	dkim=pass header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=TIYCUP84;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14955606A696
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 19:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14955606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E07606A31A
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 20:24:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E07606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=trailofbits.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=trailofbits.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=ge04m2hj
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:References;
-	bh=AxulZUMU3Xbx7TVsSWG91fpH7KpQZxfavYRNJA4lIFo=; b=ge04m2hjc4iTl9VRcuzJVCcLsL
-	n4If2qS7PV30NcN1KsNYhcoIozdnjWWeVVCa2kNBCd1Q4DKFYYb7sFxQ8DGa/zB9u4wBUdIl7IuY3
-	qOck/4BbM5CObv1DSe+sVOovbOGro8SP3jkXPnuJtyKZTuXMwI0vQyqsmbzZsgt5l9d4mIopYjFx9
-	xkB0D0I9cVPoRrmui36wp3Ey6SuKdzC4TG7Vo4NA89tQ25fw4OwWpZ1j8klWqBCRjmL/1vBEre4PF
-	Dh9148OWO4Zw34A6uE8kzlCd/goiGTz6GXoDErUniEc7T3ZBDdOid/VX38CA6RDhy0dK9HH7DYnJX
-	S0XupoaA==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYTxW-0009Dt-1C;
-	Tue, 01 Dec 2026 20:56:14 +0100
-Received: from [192.168.0.32] (helo=mail.your-server.de)
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYTxW-000OCF-0K;
-	Tue, 01 Dec 2026 20:56:14 +0100
-Date: Tue, 01 Dec 2026 20:56:13 +0100
-Message-ID: <20261201205613.Horde.pRuXRuI7Dvp2KV59MQlefRO@mail.your-server.de>
-From: martin@rfdeck.de
+	dkim=pass (2048-bit key, unprotected) header.d=trailofbits.com header.i=@trailofbits.com header.a=rsa-sha256 header.s=google header.b=TIYCUP84
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3869f03af6aso11541707eec.1
+        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 12:24:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=trailofbits.com; s=google; t=1796156668; x=1796761468; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hzul6HRL5B3h2iQH08G8ya72dC/7boKYTEebxS/proI=;
+        b=TIYCUP84Ar5DY4bXQOO74ssKKNXZuqRRkP/eKYKZenuDtjqfeexljsMJ7TcPVBD/QP
+         209FqPrsgbySeRvYY+t5J0q+xbYD60bGeHwXqRm0YhlVO2li/8EJlDHQRjwEjMeHJlDs
+         NBO0sZ6uQvXhkPNq1QWuMxypIhYpXw8PTaCIlUL1pqcgU6wCXrV6eCI1Fiu/yTXdTpaJ
+         gevYbCJKMSEoKIToBUanknvXSc/8kjqHlqU9OGUzaRXF0Tho/fq4VTVkWl00Vjrq2+Km
+         A7Ua5ZpA8CYtoRpXMz3uutrUtEciNf5eIzKBVySF2hLMvmgdAr5R2bifi2CVY7BtAXum
+         jkog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796156668; x=1796761468;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hzul6HRL5B3h2iQH08G8ya72dC/7boKYTEebxS/proI=;
+        b=KeWso2AvjZAVt1noveMPWyaliyfAJRnp6Gys3QVAARRAcrzcEymemdaddl/gfLBwOo
+         LG1HN3Pq+vj8lnnkdDfsV7q3o4KfLiBPhxg+dUKg1Izlxn3sh6vi6QYXZxriBer248lD
+         3xlhrLKASLsGcrwlD8v7s2lcxFxrDbkmdMjjnJCsbRKDx4ktLhEm1ztQvgwnmBZ/kBQz
+         1aKzzh4ovCvrntu5r5kaUShfI4oCKGNhu+aPwWjlDFyQAgwtdpni4iTdVClBZGGcK7Ve
+         rfwc05IxOsObrp3SzAJV9RPtNXsyE0iTgMK+5NMiLLUdYuImdj0899oYA60J+KQLLFre
+         s7/g==
+X-Gm-Message-State: APuU4Z+JxE1gItIMshxhs44Ni981/UifyFSuiQn7N+cDA3UkN/pS8uQk
+	MnEsSDckCmvhX77a/xGTDXeCVckrwpz++6yN05RFZYUU+e9ElbaKZ/2sxifGAfWedGN/AWmGYUB
+	EisqY
+X-Gm-Gg: AZFdTZdMKkkM5Gf6e02nq1pBklBbfdefiS/OkdndatuluanWTw0HO1q2c+cH+IH3lh0
+	4aZynVcvf7oVhJSSDJpQ1WLr5cFjCAQxR3K9XqeAVRdciOVOG/zci+xymZgFYhjnJS164O/fFKQ
+	+RH8tupOm2t12yeOBNR2N8H9kFnS927rwv4lIExQOtkWamg2R0tzq75ZUJhFgenKFMK2PVnPw9o
+	79VHkT9dBkNxCP0Hv+GHfNbrzpWUyPYdXkwqjgxjYXoo70CCiQcGqmXrEe7xfkr9j5F630mnc5q
+	HlbImTYG5hRaH4nZ+DAu9aHhmdd8U3CQfjnC8VC9/BiEDoguT6NAxTBVwZWkhow55dnx3RsjGnK
+	bNY9D7Qko56wP9kb2jK7twa7s3TyDAzwQe9T3jBZF+TM0Or4y/MTz7gUBpPkx8tZaCZkLGRgyF7
+	L7AAyeGmQB5XQs66ckbKaVocLI0vSnv6VOj/xhOFsuMRgUnOMPxxsZiV7O18ErfpAxjBOvcKMY9
+	UV6AbHnGqHg5OdZwjodnEGAZcmtu0la0LowtChWrUcV8f60RyPoG6A70GzP1gEUnzGZ8x8aD8M9
+	KnNemZjQibGxUqnyJxwgYaty1iSh1s0SlGBx8Keoup/OGu4sMu9V51pPZD4BisB8++Moi5J/0rg
+	WPlIc4xeNeL16tHTTm5QyFp+V
+X-Received: by 2002:a05:693c:414b:20b0:386:a10b:f709 with SMTP id 5a478bee46e88-386a10bf99bmr35102089eec.21.1796156668312;
+        Tue, 01 Dec 2026 12:24:28 -0800 (PST)
+Received: from localhost.localdomain ([2603:8003:6d40:6669:64d9:8f5c:3d5:8f62])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm117480463eec.6.2026.12.01.12.24.27
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 12:24:27 -0800 (PST)
+From: Artem Dinaburg <artem@trailofbits.com>
 To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org, luka.gejak@linux.dev,
- rtl8821cerfe2@gmail.com
-Subject: Re: wifi: rtw88: usb: no TX on 5 GHz after setting up a monitor
- interface again on the same frequency
-In-Reply-To: <20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+Cc: linux-wireless@vger.kernel.org
+Subject: [PATCH] wifi: rtw89: usb: cancel TX URBs on probe failure
+Date: Tue,  1 Dec 2026 15:24:25 -0500
+Message-ID: <20261201202421.32470.11331.01-rtw89-usb-probe-tx-anchor-patch@trailofbits.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -76,85 +92,45 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.6/28198/Tue Dec  1 07:26:42 2026)
+Content-Transfer-Encoding: 8bit
 
-Adding Bitterblue and Luka; their addresses got mangled in the Cc of
-the original mail. The report is quoted below.
+Chip information setup can leave firmware TX URBs pending when USB probe
+fails. The error path then frees the USB private state while those URBs
+still reference its TX anchor.
 
-Martin
+Cancel pending TX URBs before core teardown, as the disconnect path does.
 
-Quoting martin@rfdeck.de:
+Found and fixed with AI assistance; validated with a KASAN-enabled
+kernel build.
 
-> Hi,
->
-> On rtw88 USB adapters, a monitor interface that is set up a second
-> time on the same 5 GHz frequency, without reloading the driver, stops
-> transmitting. On the RTL8814AU it also stops receiving.
->
-> Setup: Ubuntu 7.0.0-43-generic with its stock rtw88 modules,
-> RTL8814AU (firmware 33.6.0) and RTL8812AU (firmware 52.14.0) on USB 3,
-> an MT7921AU as receiver. Injected unicast data frames, 50 per run.
->
-> Steps:
->
->   ip link set wlan0 down
->   iw dev wlan0 set type monitor
->   ip link set wlan0 up
->   iw dev wlan0 set freq 5180 80 5210
->   # inject: arrives (49 tries per frame at 6 Mbit/s)
->
->   ip link set wlan0 down
->   iw dev wlan0 set type monitor
->   ip link set wlan0 up
->   iw dev wlan0 set freq 5180 80 5210
->   # inject: nothing arrives
->
-> What I see:
-> - After the second setup no injected frame reaches the receiver, on
->   any 20 MHz channel of that block. The RTL8814AU then also receives
->   no beacons; the RTL8812AU keeps receiving.
-> - The same happens at 20 MHz (5180 set up twice).
-> - A second setup on a different frequency (5200/80/5210, or 2437)
->   transmits normally.
-> - In the silent state, set freq to another channel and back does not
->   bring transmission back. On the RTL8814AU, a detour over 5200
->   brings reception back, but not transmission.
-> - With Ahmet's injection v3 patches the TX reports in the silent state
->   look like those of frames that went out (status 0x40, the requested
->   rate), so the driver does not notice.
-> - Restarting Kismet with an RTL8814AU on a fixed 5 GHz channel hits
->   this: the first run receives, the second gets nothing until the
->   driver is reloaded.
->
-> Register dumps of the RTL8814AU (debugfs mac_*/bb_*/rf_dump) after
-> the first setup, the second setup on the same frequency, and a setup
-> on 5200 differ in about 50 values that are only different in the
-> silent state. Among them (first and third setup / silent state):
->
->   0x0cb0, 0x0eb0, 0x18b4  33173317 / 54775477  (RFE pinmux A/B/C)
->   0x1ab4                  77177717 / 54775477  (RFE pinmux D)
->   0x1abc                  73300000 / 77700000
->   0x0454                  ...80 / ...05        (BIT_CHECK_CCK_EN gone)
->   0x004c                  c0228282 / 04228282
->
-> 33173317 is what rtw8814a_set_rfe_reg_5g() writes for rfe_option 1,
-> which this adapter has; 54775477 is the rfe_option 0 value. And the
-> band bit in REG_CCK_CHECK, which rtw8814a_set_channel() reads to
-> decide on switch_band(), says 2.4 GHz. So it looks as if the channel
-> and band setup is not redone after the power-on when the frequency
-> stays the same. I haven't traced that through mac80211, and the
-> RTL8812AU shows the same lack of TX with its own code.
->
-> Deleting and re-adding the monitor interface doesn't help; reloading
-> rtw88_8814au alone or a USB unbind/bind does, until the next setup on
-> the same frequency.
->
-> I haven't tried 2.4 GHz twice on the same channel, nor the RTL8822BU
-> or RTL8821CU. The full register diffs are available, and I can test
-> patches on both adapters.
->
-> Martin
+Fixes: 26a42d804aa8 ("wifi: rtw89: usb: anchor TX URBs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
+---
+KASAN report from a USB emulation replay of a failed probe:
 
+  rtw89_8852bu ... failed to setup chip information
+  rtw89_8852bu ... probe with driver rtw89_8852bu failed with error -110
+  BUG: KASAN: slab-use-after-free in usb_anchor_suspend_wakeups+0x1b/0x30
+  Write of size 4 ...
 
+A reproducer is available privately on request.
+
+ drivers/net/wireless/realtek/rtw89/usb.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw89/usb.c b/drivers/net/wireless/realtek/rtw89/usb.c
+index 8dc2c93e502e..38d2a92fb984 100644
+--- a/drivers/net/wireless/realtek/rtw89/usb.c
++++ b/drivers/net/wireless/realtek/rtw89/usb.c
+@@ -1288,6 +1288,7 @@ int rtw89_usb_probe(struct usb_interface *intf,
+ 	return 0;
+ 
+ err_core_deinit:
++	rtw89_usb_cancel_tx_bufs(rtwusb);
+ 	rtw89_core_deinit(rtwdev);
+ err_deinit_rx:
+ 	rtw89_usb_deinit_rx(rtwdev);
+-- 
+2.39.5
 
