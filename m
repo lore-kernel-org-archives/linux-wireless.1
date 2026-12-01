@@ -1,85 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092769;
-	b=ClfdMoNNMMbGVBUcVIaXEvnBr5CnBr+F9SInqgJvuIIZBnZ/oBr4/YUm/fmgLTzLfQzH
-	 BanZfs7vGKWw9Zj/pO3YE3/L9vgJh38xRmkczCC3376z22PEOlah/H+4uJQKxzni4xQGf
-	 7F7iN981MKi6I74NLM/DCZAZz6R5wHGXb8sVFxaU6tY5/hpAjwWw7FayJY5tsOCq4q16w
-	 Qry6gv3j96t5dJcEBENL8daPqXVy3dz5j96FhvSUii4acbWQzA3TwkAeKExNkmn5Zri0n
-	 921RU+6pTjRqp37scJxpvBmJ4U6P4VHD1BqBs1Ve2Ld6NqA7SP4NDXp+TuZhjwUJXAw==
+	t=1796093560;
+	b=lDkFJalls+Lz0/jhXgITOqNi5zJttJP0Qxs2fPXPi+ndOJulLpSYvpVrE23zQe7vpfkB
+	 s7Tr4MyXinU6mKdsgUUl+L6z/nktC1NHPfbyqWRUeyGFzgyHMXasvMeSxys+L3CaCR7Lt
+	 KusWcSr+68gZJ7mDY62lTTGhbg+UObjjwGLeAuFILXCaKW2fYBZBdFmV1g+2olcAgk8VZ
+	 LfJbAc03AuC0Es+wVC54b6hqqNI5OFMZNIG9t1rGDnpQWJ8WP/8SZj1rPyd9V79NEbdlw
+	 /ttta7ZR3yTeDH8LPdT68e/vJbtxxouABcQ9HNP1Po47GPQfHZXnSLt0WXRzOCQGcVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092769;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=LridaSsmb8GmdqIz8diWa/neajlldrBQa+nZ3MjmS/4=;
-	b=QgEP2Fdepw3WqSHHwNZ9UANx1yHsCbgFM382Jm7AveAZAfVgjQU4to5xlsRSRdGAxmr9
-	 M6c/CT78Sd8vB9sfnxm1Cp42BRuKY5ytmGQWSe4u61J2NXvsxP1oyoCHxgB1x6SUl0x7W
-	 v7VcL7R59chzUKDei4P15nMYaxI5kg3Ak424P/yH4BE87GVGf81O5Q9y384px9bSZi+cb
-	 dux54aid7fcpbBJndQooxkiRnu4KwTNIulvQgAK6jBNmfw6ymZZmADfcX91MpN8ozgTIZ
-	 PoehJLg6yqnpkJ1YIs13E8pj79Tx5xUiq7cg6z94iwGcSqhF9dFPNZq2pZlR8tXIh3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093560;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gt8gePihxxoHwY3Juc/PLrUs6XaJbZBdiaGF0mu83dc=;
+	b=1eAYKZOkYdHk/yeasBx6GlgFdNW0vP4ehrrmNa8XPP3FYi4HYY8bUW3OWFGLUrK+SHl3
+	 OYAyqLdsbJZkSYfUI5QG+ufJkdcAiFVKuaPpxfDXmjsA1JDWrbWXtKZL89TzCvtn8CYi0
+	 erE0aKXt3jHQyXkND5kQRTwbKYi93b5llv8/am92Bg0CysDlb+u/x92Wm4usXjF+gxx9+
+	 C2oALYB0YPyd9svkUw6W8jkclWgilVW0sLxLDQn6HXYo4PuNKYhKpvf8ZFm1d50NctV8K
+	 v2iO7xgo9nV6cpvXQxlM+kexYKhwTPpuLh7RwcZtd6MT6mjKqckHwnjeHIrDLIJMuWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QnVmVPT6;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFp8scBr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8A8606A31A;
-	Tue,  1 Dec 2026 02:39:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E8A8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C0E606A31A;
+	Tue,  1 Dec 2026 02:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QnVmVPT6
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B12cmu473874625, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796092728; bh=LridaSsmb8GmdqIz8diWa/neajlldrBQa+nZ3MjmS/4=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=QnVmVPT6RcVWE0ceBYElxKVKkhzH7UnvRZsW7Y586gYGdN0F8fJYYfkmKQt/yCW1E
-	 vltTFJhXkQfM9NTtCdXlwnYj/RCC7nQZZ/HRWpN1AMx5di1QQMPV6o1RLlo0zIAvga
-	 PTtC9XN6hrc1PwR7kA7fuiasgxU9p45PH/IY5DY/mu/AMpBZN8t9PNUtiOgWWRdtgH
-	 pbx8lDarYGtXvjt/8SaBSGL6y8VsscpJhD2RHNYuiQvlAHemcXKL0SvT64JHmcHyvc
-	 Z/YKr00GyBXti3L9KLHwDncYHhm6EqAHQSMSWgrSf3djjKIvMAAYqn2qoFlLSXTnfq
-	 1zIDE1TdrF6Yg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B12cmu473874625
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 1 Dec 2026 10:38:48 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 1 Dec 2026 10:38:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Tue, 1 Dec 2026 10:38:35 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: "martin@rfdeck.de" <martin@rfdeck.de>
-CC: Ahmet Zeren <niko3x@proton.me>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries and
- bandwidth of injected frames
-Thread-Topic: [PATCH RFT rtw-next v2 0/2] wifi: rtw88: honour rate, retries
- and bandwidth of injected frames
-Thread-Index: AQHdfk25B6ewGEvUEUSxnJ2Up3ARJbdBgr2AgAA8iACAAZrspoACnCBAgACMmACAAPo3sA==
-Date: Tue, 1 Dec 2026 02:38:34 +0000
-Message-ID: <562f9a42d21e4b7e87556aa48c993f2d@realtek.com>
-References: <20261127161943.Horde.JkGhYA0aQ3kFZkRWztLNi5H@mail.your-server.de>
- <semDCz-DacL4vKeB_8iKu6ZwI8pQDusEK2fvgerTJWRkQ1MAxvs0nX-lSJviX_LDplBuBKniLMaMy9FtGH2_EkckFD-LR2YY6pPSPwrTCk0=@proton.me>
- <20261128113304.Horde.AlVGhIssVk0T26G9XwXTpD-@mail.your-server.de>
- <VlXplLX5apZBM3LPGxqkM1o7u2AvhUYD8YHGKQVhZo2aZhE5oLqDDEAP1nheF3fmtNHE3TCLvFSMhnFddrGV7PBF2z9h_kXHMHxX0BlLyBA=@proton.me>
- <ad2dab1f2ce44ffcabf9d5e831d47d73@realtek.com>
- <20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail.your-server.de>
-In-Reply-To: <20261130204138.Horde.8OBRqxXTtAAme6nkxkynmdM@mail.your-server.de>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFp8scBr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8311F00897;
+	Tue,  1 Dec 2026 02:52:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796093559;
+	bh=gt8gePihxxoHwY3Juc/PLrUs6XaJbZBdiaGF0mu83dc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NFp8scBrNJG7HbbgF5hYi5MLg6OKW90tdinCWauqqhDU7QhENZyJWNFTFx0f5Z5P3
+	 5Wy+jujyHz5wl5798dyHQ5QFacbTJ9TB2g5RUuTqbZwxHeaYGVyLITDGxfPOB+FU1S
+	 qCsaz/940O/NNbKLbq2H71DQD94RLF90gyv1FBDBVFHSUK6i37QKfF2nfYA5We1DNR
+	 WtfLLKdBx27hf2efNtCSrNoYVNAw+qeN5Q2Jwh2Y/7RDN9I5SzkHP5mHFCKiZLHHuS
+	 gHnQ41ydJH40W+eJ1GgNtXVewkxw32KHNMiQrTW1VXHhYg98SQ4LwicSSDb5rw6cGE
+	 W+/qSeiDu24KA==
+Date: Mon, 30 Nov 2026 20:52:37 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Vitor Soares <ivitro@gmail.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, ath12k@lists.infradead.org,
+	Jeff Johnson <jjohnson@kernel.org>, linux-kernel@vger.kernel.org,
+	Vitor Soares <vitor.soares@toradex.com>,
+	linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Subject: Re: [PATCH 1/2] dt-bindings: wireless: ath12k: Make WCN7850 supplies
+ optional
+Message-ID: <179609355655.4014732.1808063728783682256.robh@kernel.org>
+References: <20261117174154.549590-4-ivitro@gmail.com>
+ <20261117174154.549590-5-ivitro@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -89,17 +63,35 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261117174154.549590-5-ivitro@gmail.com>
 
-bWFydGluQHJmZGVjay5kZSA8bWFydGluQHJmZGVjay5kZT4gd3JvdGU6DQo+IFBpbmctS2UgU2hp
-aCA8cGtzaGloQHJlYWx0ZWsuY29tPiB3cm90ZToNCj4gPiBJIHRoaW5rIHNvLiBEb24ndCB0aGVz
-ZSB3b3JrPw0KPiA+DQo+ID4gICAgICAgREVTQ19SQVRFVkhUMVNTX01DUzggICAgPSAweDM0LA0K
-PiA+ICAgICAgIERFU0NfUkFURVZIVDFTU19NQ1M5ICAgID0gMHgzNSwNCj4gPg0KPiA+ICAgICAg
-IERFU0NfUkFURVZIVDJTU19NQ1M4ICAgID0gMHgzZSwNCj4gPiAgICAgICBERVNDX1JBVEVWSFQy
-U1NfTUNTOSAgICA9IDB4M2YsDQo+ID4NCj4gPiBCeSB0aGUgd2F5LCB5b3UgY2FuIHRyeSAnZml4
-X3JhdGUnIGVudHJ5IGluIGRlYnVnZnMgdG8gY2hlY2sgaWYgaXQgd29ya3MuDQo+IA0KPiBUaGFu
-a3MuIEkgdHJpZWQgZml4X3JhdGUgb24gdGhlIFJUTDg4MTJBVSAocnR3ODhfODgxMmF1LCBmaXJt
-d2FyZQ0KPiA1Mi4xNC4wLCBVYnVudHUgNy4wLjAtNDMpIGFzIGEgc3RhdGlvbiBvbiBhIFZIVDgw
-IEFQIG9uIGNoYW5uZWwgMzYsDQo+IFRDUCB1cGxvYWQsIHdpdGggYW4gUlRMODgxNEFVIHNuaWZm
-ZXIgYW5kIHRoZSBBUCdzIHJ4IGJpdHJhdGU6DQoNClR3byBxdWVzdGlvbnM6DQoNCkhvdyBhYm91
-dCB0cnlpbmcgb3Bwb3NpdGUgd2F5LCBSVEw4ODE0QVUgYXMgaW5qZWN0aW9uPw0KDQpDYW4gUlRM
-ODgxMkFVIGluIHN0YXRpb24gbW9kZSBUWC9SWCAyU1MgcmF0ZT8NCg0KUGluZy1LZQ0KDQo=
+
+On Tue, 17 Nov 2026 17:41:55 +0000, Vitor Soares wrote:
+> From: Vitor Soares <vitor.soares@toradex.com>
+> 
+> The binding requires all nine WCN7850 power inputs. This matches designs
+> where the chip is placed on the board and its rails come from the
+> WCN7850 PMU described in DT.
+> 
+> WCN7850 is also used in modules, such as the Silex SX-PCEBE, where the
+> PMU and its rails are on the module and powered from the slot. None of
+> these supplies are connected to the host, so there is nothing to
+> describe. The DT node is still needed to set qcom,calibration-variant.
+> 
+> When the binding was introduced, it was agreed that the supplies can
+> be made optional for cases such as M.2 boards once the need arises [1].
+> 
+> Make the supplies optional. Keep requiring all of them once any is
+> present, so designs using the PMU are validated as before.
+> 
+> Link: https://lore.kernel.org/all/87ikyenx5c.fsf@kernel.org/ [1]
+> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+> ---
+>  .../bindings/net/wireless/qcom,ath12k.yaml    | 33 ++++++++++++++-----
+>  1 file changed, 24 insertions(+), 9 deletions(-)
+> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
