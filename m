@@ -1,66 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796140336;
-	b=w6deMtZJq7prLyF00s6K28ckzcCdSnWeHb8Xrj3JHPtAbsaXTufFGoruEJFFpEoiTTEk
-	 N6ey3LJtwfzvH7jOeFDhCYojuYayvCbJt+bs7608q0Uy7QDQiurSopFa9Y/J/Is1S+IGk
-	 7euBLdrsy7289PaYfLrpeKAxGdJ7PTxcgpPYbgCZ+7mPdSlijvhC5dHKRBsfguPG/pAP2
-	 NYzLvy6sup/ie/gzm0zo62VDwYj5rCIb+i1KCcTLqPftWAUAr39BSyE9S+iznMBe3s5Ug
-	 7jOBF+ah03iIpiheSJ/f4YlscURgsgTuzuE/pEzIPk52D9b3PgkxJajR5h/OaKXO8Sg==
+	t=1796140630;
+	b=qmBIq61auUVNNj19oQhlqrAgntDQqxyXLc/jF0sTKe6jNFInMp9PgsoH8sW+MwTU08Hq
+	 X1FLM1AN51q7CUegRHQQlVnsB3kLFRB/gR/i8MLPhNlOCLTNn8bG6TtXVUYmG4VtR4A1z
+	 qC/zOy9ENzbOvuQ5wM2O1+4Ev3AMwUf/xwtZxsOfNyhfIi0FhtEbfwAei6X0hkJXYMC/9
+	 x2J3fOgJZHw+ta/iTVoMnhURSUY9kgwBbxjEnTrPIF4l9z4Ekt5vSZ75TIag5wl/HurgL
+	 aKk5UNulgmUzeKAE5cmyJ4dajLUjfV8O7VGslhwFR3Ip6izmu6xa/tGeu7GnHVGOr/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796140336;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mRMpQHwqJjS/kh81FnFboeZ39h9LC2gwS5ARraVJtPA=;
-	b=n+BzFP0q9f3BKpx4LwSVw/HKLmmLmpybXbuydlKfryPZ0LbntDFmFBkHm3lJbuNDBpm8
-	 3AdzMoPilHPnLVcQ0ezcfH9F73LQ0Y+eGKhblYYQ4MEOqaBqkVMPQXjGOWrMKGHebp5jR
-	 t63+Dj62TC4JPmflTd+bMD7DW1lO9Y+wqWMXg7tQ3M0mOw8cExWCrZnBuXIBNO4YuPzhX
-	 kPSBh2kH8N+BsrkMYXlkfPtJb7T73lszLihHgGIh0Xeaqery2kIZnL3a0PYmLQcAa52oM
-	 etRkIY+ehEUnPZdOMi6uRyB5qgc8dIlxFBaJBYCznWcl93GLhyKizr6q4oo5a9u5scw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796140630;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
+	 MIME-Version:Content-Disposition:X-Virus-Scanned;
+	bh=2xxi8luiCrAfOdRBcExjnwTuhtBu3JXjLEnr6IqhKJY=;
+	b=Uv18s4AQiK+4o5G77lpT2zHS6smhMLgnvkQXNWjPhz0ICzape/GkhWCVOHHkmn1yjvfo
+	 qMpnVTxnHt92mrNq9q+0/5IBWHpHHAPloo+eZNddJnL+pQXzFpHxA5T5Hhm0XlbxoVK1+
+	 MKNxgBu3Jc1tc3pLiHssrLO+uhKRdqPvMBZ+j151HpcMFbqwiuJH8VneY1YP30CHhpgnG
+	 HYeCSvMJpYcxldlXtX6XnEDzxv3izuUEwpkmHAWMMtgFZCxWN/ohvTIJMxm6lWJNUYy72
+	 1xrzvV2ohLQwzEHliR5JT65ax/O+ke+/o5H9GqYK31v3jYiLVxrfZLSv2rUXrYDUb9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GfWBFZ5P;
-	arc=none smtp.remote-ip=91.218.175.223
-Received: from mta0.migadu.com (out-223.mta0.migadu.com [91.218.175.223])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=RYuw1bFG;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF66E606A33C
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 15:52:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF66E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56513606A31A;
+	Tue,  1 Dec 2026 15:57:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56513606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GfWBFZ5P
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mRMpQHwqJjS/kh81FnFboeZ39h9LC2gwS5ARraVJtPA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796140334; v=1; x=1796745134;
- b=GfWBFZ5P78PSqyDRXVlRcs1rIe8jDuQdbJGnCIDaaDLrJ+jdCJg0ZcVkOPNxV8Egry4twLE3
- RdAlHDVNKjH0rEe7StI3g+Sh+3M52YPmnOjFu2rX7YV+cYcGu+q0AGSvpyOefHnt/MKNs0l2BVW
- Cix2g6M/EeK3P/5NIeZypDqo=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fd4848b0234f2599;
-	Tue, 01 Dec 2026 15:52:14 +0000
-X-Mizu-Trace-ID: fd4848b0234f2599
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=RYuw1bFG
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
+	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=2xxi8luiCrAfOdRBcExjnwTuhtBu3JXjLEnr6IqhKJY=; b=RYuw1b
+	FGOswhoCKr6T5gJsdznfstwI3tfAowQvRo2GAYWO1Nv6F9s/r/m+BvO2fFVefI0BBMsZ77E4gdUiG
+	R7yyza689/ldW6YOWVjW8SEwNDqZYeDqNLHnCC558XsJ4IlQNqJxMfYclwTuCYUVMGp+LiJ0LDinD
+	VSX714zP6sIBrBgt0AqYC/dvVsq9r5ICpt/y4+KkyuKIa5s7c9OwDI721J4h/J0Ly4zEPllunI4nV
+	Yu4k0kne8AzEHQgrUTYYaktyN7KdV/HffeSu8KIpY6NsNwaNYctn1AnUB8WVbS7EIxp4P9oUWaW0T
+	TuF1hS/KZ8PAsWxPEYmCUf39TucQ==;
+Received: from sslproxy03.your-server.de ([88.198.220.132])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xYQE6-000Pyh-2S;
+	Tue, 01 Dec 2026 16:57:06 +0100
+Received: from [192.168.0.32] (helo=mail.your-server.de)
+	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xYQE6-000MFD-1J;
+	Tue, 01 Dec 2026 16:57:06 +0100
+Date: Tue, 01 Dec 2026 16:57:06 +0100
+Message-ID: <20261201165706.Horde.tRjf3Meizqs8tPxFXLayOyl@mail.your-server.de>
+From: martin@rfdeck.de
 To: Ahmet Zeren <niko3x@proton.me>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	Martin <martin@rfdeck.de>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count and NO_ACK of injected frames
-Date: Tue,  1 Dec 2026 16:52:08 +0100
-Message-ID: <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me> <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me> <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev> <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
-Content-Type: text/plain; charset="us-ascii"
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, Luka
+ Gejak <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v3 0/2] wifi: rtw88: honour rate, retries
+ and bandwidth of injected frames
+References: <20261130221610.Horde.eFHjZseA5_cEXfOmVYWbspd@mail.your-server.de>
+ <qXLyqIih9VvrA-qaOl6f4MzV3V83wUjp-0OU3CmFAnCCSlS_xkyQdMikPjVKzTWF6xryglhmlvI3Sw9ifP6XECOMaK8LcQydwyin-OdiRT4=@proton.me>
+ <524b527f0ee4499a8819e0f63849eebe@realtek.com>
+ <LCJPoCMi1vGtMe6RVZ2q8Yx0LPEeI61iOYGX7ri_t0lvzkjnYcfv6z3vdoTFes8Iio306JO6q-GLGw9SfmjphjDt1Fxfu7TXjyzyxzIdh7Y=@proton.me>
+In-Reply-To: <LCJPoCMi1vGtMe6RVZ2q8Yx0LPEeI61iOYGX7ri_t0lvzkjnYcfv6z3vdoTFes8Iio306JO6q-GLGw9SfmjphjDt1Fxfu7TXjyzyxzIdh7Y=@proton.me>
+User-Agent: Horde Application Framework 5
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -70,27 +80,39 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+X-Virus-Scanned: Clear (ClamAV 1.4.6/28198/Tue Dec  1 07:26:42 2026)
 
-Hi Ahmet,
+Ahmet Zeren <niko3x@proton.me> wrote:
+> Martin, if you have time, could you inject VHT MCS8 at 80 MHz with
+> --retries 1 and see whether the first attempts arrive?
 
-Thanks for the test details.
+Done, with the same v3 modules (RTL8812AU, channel 36, 80 MHz, unicast
+to an absent address, 50 frames per run, MT7921AU receiver):
 
-On December 1, 2026 3:11:59 PM GMT+00:00, Ahmet Zeren
-<niko3x@proton.me> wrote:
+- --retries 1: 71 frames for 47 of the 50 sequence numbers, at most 2
+   copies each, 31 of them first attempts. --retries 2: at most 3
+   copies. The retry limit is honoured exactly.
+- This time a retry limit of 0 worked as well: without a retry count
+   48 of 50 arrived, with --retries 0 20 of 50, and with NO_ACK 49 of
+   50, all reported as NOACK_TRANSMITTED. So the zero from my last run
+   did not repeat with the same modules and firmware, and I can't say
+   what was different then.
 
-[ ... ]
-> Ping-Ke, can retry over be reported for a frame that was never
-> transmitted?
+To Ping-Ke's questions:
+- RTL8812AU in station mode: it receives up to VHT MCS9 NSS2 at
+   80 MHz. It sends 2SS only at low rates, the highest I saw was VHT
+   MCS3 NSS2, and with fix_rate 0x3d-0x3f put nothing on the air.
+- RTL8814AU as the injector (firmware 33.6.0, v3 modules): not a single
+   frame reached the MT7921AU or the RTL8812AU, at any rate, including
+   legacy 6 Mbit/s and HT MCS7, with or without retries, although the
+   sender's monitor capture shows each frame with the requested rate.
+   I haven't tried the RTL8814AU with the stock modules yet.
 
-The vendor header puts retry over in bit 7 of payload byte 0. It also
-defines a data retry count in the low six bits of byte 2 and the final
-data rate in byte 5. A retry count of zero would fit one attempt with
-no retries.
+That also bears on Luka's question: the RTL8814AU's TX reports show
+status 0x40 for all of these frames, which in the V1 report format is
+retry drop if I read the code right, so v3 reports its NO_ACK frames
+as NOACK_TRANSMITTED although no receiver saw them, even at 6 Mbit/s.
 
-I couldn't establish when the chip sets retry over. Ping-Ke, does the
-final data rate have a defined value when no data attempt was made?
-That might give us something else to check in Martin's 80 MHz reports.
+Martin
 
-Best regards,
-Luka Gejak
