@@ -1,102 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141323;
-	b=PYBChlGjh9GY5fQE0VFYz8hOmcciF/69man3lneZteU9bLRp2cFjmCtzxeKT6aIP0Q0G
-	 SjRZH/Q4gcrGDT/oj9cHLz69c6MHIMDIv2lYlyaiy4wDitSKH/mT7Y0t5oMR3vKMgFaj4
-	 3yByXOLInXxzcuMrrqXwV7lPnXSHxPIXqmLFbpWib0QjbpL10AwRNLRnHuH4Y84SDJmV5
-	 5ZDaGyPabYF2FPG1JWcdM0G+sA4lhRHkzRpJqR0wN7kuoaDgf1s2aZ1Wd9SxmbxHx6h0C
-	 oMLLNEV/uuoOSDjRS3hcUKfPCF54MJY7uqUuQFT5bPoTwhr1Lp878OIvrODO6z/T4KA==
+	t=1796142966;
+	b=GMtFhue/YpQRelG6nl14gqw0jofXUcZgzEu+30g2TxXLsys+mhEowAnmFBXCGetebsyF
+	 xETEbPIKadSjW2oyTgUj+8E9ugJUYbVyCp7Ws57bcAxmE/HkQC82K4iDT14H+YjOZb3Nn
+	 MUahvE8CoGQ0J4c4aa3qCp0X9b1G0Ga9iNeroDMkJumkR+0E/6UmFjY+Oh7kLyDFltJ7z
+	 r1fzauXkhObLobS65kcGyMCTGsu//q3nD4hxTNtUfl9HiJfpe9dMrllQv7uGQtNBE3puQ
+	 QDP+QDqH2mwYQaoZqBzzlgOSVQ3PrluZ6kD7kgMLdBjwmvTPbEbRB4TU2VuyhBUp0yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796142966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=n8yt7Ipzh1tnpuY1lqQn9n+QdqYu49s+xPUz94BqMuo=;
-	b=I36SNLY5CPngrc495rtSFLQ7ZOUfYW9nFwD2APX/q1UcCuVvRtqqz+6rmAqNrRFZ2yS1
-	 SWzbVOhjwi9XYfCG2gSWJBr6CrTcNI2D2+vDdRwo9VSrAA6izpZP4wbaYm46WNfdrxlHs
-	 UTRJjSxVBLshjspE+pCf0vYWPQK0WU23dAyzm8b0yW7HP3vJqHu2pOt/nzX2kAKSvmdwy
-	 LM5LEIrZO1Qy8Ll5BAsEov0SZtFVxl1UFysipG+mReLxni0OlKFfTdMGIs1o17Yn7b1aj
-	 VhVWt/5R8O1fDcZENiIDNF9XHVBOjawhXGdUtNBpnZfEW/C+7WbYl0LdOwNlVIHaXng==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WqEwzTj/bAE5IwbTfbJLEibd0MIl8UYHl/Fk+mgC4vg=;
+	b=xsvi7GFRCTrxEWKZGF+wQ8WXmRoiXsIZ1O9hSCU1RR4h9ZjJ9z1JJKAgLGaLp0DvUJsR
+	 6suhqf0a9tMIWHMalcGZBPOKJbY8p4eb+5Dfzjq/TwG47B99jAeEkpb/gPL1gRKzlBYnK
+	 J4F41L+lq0TaS18qVVt0Z2gbcH5iygt//u0Ah5PX+8ez2J5r2bvj14t2aGYnqGTYJVQAs
+	 O127mwdqivoqCr16DRaWpEOcJWR6B2UlWLhfAi/wM4SfeKIqAqNp41B6tOoRZbWhhM/M9
+	 gar0Yv3qa/b95DMnzRgEudJDNI3Pumnlf6mgQBNgIt/mt5YL946IPk84yh13YlCbfCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmNnkogj;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dmarc=pass header.from=mtu.edu;
+	spf=pass smtp.mailfrom=mtu.edu;
+	dkim=pass header.d=mtu.edu header.i=@mtu.edu header.a=rsa-sha256 header.s=google header.b=M59IE3L5;
+	arc=none smtp.remote-ip=209.85.161.50
+Received: from mail-oo1-f50.google.com (mail-oo1-f50.google.com [209.85.161.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5390606A32E
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 16:08:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5390606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E2D9606A31A
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 16:36:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E2D9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mtu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mtu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmNnkogj
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38699cf08dfso16561427eec.1
-        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 08:08:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=mtu.edu header.i=@mtu.edu header.a=rsa-sha256 header.s=google header.b=M59IE3L5
+Received: by mail-oo1-f50.google.com with SMTP id 006d021491bc7-71ab5e64742so7238552eaf.3
+        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 08:36:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796141322; x=1796746122; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n8yt7Ipzh1tnpuY1lqQn9n+QdqYu49s+xPUz94BqMuo=;
-        b=BmNnkogjYggqXw53c4MT6ugyv/M/8X4m8RVDUoeraZw6YNFWCPW4OZtSeIX6ggD2vs
-         BHU2V4kT5ISj/5XaytiH5XfTsf+CKPcvmXngZJuuSAlz8oozvj01BP/rC19XWkOR+Hnz
-         2UIPrFSbOY1ZpEB8gC3vU+DT/BWObQaub5DurIdMK3QN1fCRZ0peyk2pqcll4guD3Io4
-         DoG4lzQekoxdNNNRz7tKu/lLukPr2tbGylmIfYbCrkPMZZFnvNX/Bmbpscf0rLzxjzAp
-         pKzleEIsgOW1VrETlzJnl2NA3FDdK3YK+86Lrj44rLV1iQKG5bMZ1As1fO5rvcgCY0el
-         WzBg==
+        d=mtu.edu; s=google; t=1796142964; x=1796747764; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WqEwzTj/bAE5IwbTfbJLEibd0MIl8UYHl/Fk+mgC4vg=;
+        b=M59IE3L5It78jla+RRgDjAsdVu+9aq/a5Zd1ZE+JnPR8FnusOf4xbsmSKNWvJ6QF/A
+         8W06SSaTPSAmrjtcmN9flqsFmsRI/ReHGy0DAAjvnrC/VjZifsWMEeZoBOimSNUtj3Nh
+         LZxHG7F9FQoynS4lzXeKgtZIqqi5tH6+TRSh7H5FgA+plLXj6s29NUOgV85+1goExpwJ
+         nJaFr7mEcqZx4zSQdcVOqqUz33T6WpCVLVRunlHNBUsfKbOLxC70OnwIBZdV35FX+vxb
+         r/ctbu0tcfHQhhVzKkRneVV6GVp07gv/wDnF4Ke7tpyMRzFgiQ/8S4WF+6yeSp0VI33e
+         RLtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141322; x=1796746122;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n8yt7Ipzh1tnpuY1lqQn9n+QdqYu49s+xPUz94BqMuo=;
-        b=r9AJXZhNO947T7AQFNF+bt0gPNHRPLdWGu0RiejJSqEtgvrgiJjd4dHAp7U9nI4vWJ
-         TOeZG7ti2fbI5HlEiI2FiOezqGBQ888EnMfHFfrJrlotubWI1ioegkgS+3XtFYHaFNfS
-         V0rGqWQeWJ/+dFTSQqUyN7hS3D7LhJeIIQN8p9RG4h5vkNhxge86pfQ3joDwh+ZGNgMm
-         T1CfB8/RKDWmZKClqePgh1SUKdFytznTNMIGzwDHOFojkU8MzZZqGc1AzclWEuCYkCkc
-         qt7UYplCv4tZdMuaKm3vZnFOAsCe5lQKd9gzj9R+7OvgYXiKAcnKocFauDNYKTlMbEqJ
-         YgFA==
-X-Forwarded-Encrypted: i=1; AL+hErEV5Cgp2r1s/J6xYAxPqQ4mFl/gM/xd7krIIxFzsFcj8NzunQg0BH0grGNSjcYgiqnJEkJaxBU2oxq7uOxMyA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+0P1PWOjWn2WX2cPu2qjc9SO8A4uTlk4UIkht3a7WDnuFY2n1r
-	fL2MRcpSn1sdTbr3OvFmxu9jMMre/7LUUM6FVmm70l/h+AVBAu7U90bb
-X-Gm-Gg: AZFdTZdl4sabWNlp4rT0wvPnrevFYdKP8HAaboH0nnYWGGcniUe+WD5Y2Wh+volLbeh
-	TAzPZr/Al+tNJRTKgidpu08pxAkyWeMvQl8ccQwVQc4PZ1lqAp0Y2a4Lx3lVLi+sw37oNfOw290
-	VZ16HytmsO81odi3fZaCvqbUR+4I4FCfhw9oRvUHBLFVAPLIlsR2IVDs0l0gcixEYPOx3eRQbsL
-	lE/T5oh0K4CgZGdbJQ55Jd9569qMkKIl0NkQD2mU03vx6hlWV8S/Ls9WJvIfZmCgd5g4LT2G0lo
-	BZhqeFQchh1XiRUnxHaA+D2+gU3hBveoCh/OYIth7vvCAP92TVuAqGj97g4JGgXtnYwIgvCrIsi
-	2KgW4giP7NCUPIoAyNV+GY9g7K9TNxex48pMuDP1mc+by8C3pqwvd1RXTlaPMC60/HN1tDF8dKM
-	bj/wKGnREpwWMga6UOjeKOmfsCuQwcas9ziKo+BjbA+I5NySCk9UWtZcK1H0A3tj7I3kmwZ+GHd
-	wFtbwUu3mWy1aJY2F+maRdz3g62YpsUlF6giLYN8yXQ6UrsCAN4q3Tdm8UrcwatZ/qk8WwLyMA9
-	jgAOlVNlRfb+P2tP+lM2F9dJeMQ=
-X-Received: by 2002:a05:7300:1909:b0:383:f646:9feb with SMTP id 5a478bee46e88-3856c4b8304mr54531365eec.2.1796141321670;
-        Tue, 01 Dec 2026 08:08:41 -0800 (PST)
-Received: from debian.corp.tfbnw.net ([2620:10d:c090:500::4:aaae])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm45280743eec.4.2026.12.01.08.08.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:08:41 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Arthur Heymans <arthur@aheymans.xyz>
-Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>,
-	linux-mmc@vger.kernel.org,
-	Solomon Peachy <pizza@shaftnet.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v2 00/12] wifi: cw1200: add XRadio XR819 support
-Date: Tue,  1 Dec 2026 16:07:13 +0000
-Message-ID: <20261201160713.20869-1-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201083948.2283803-1-arthur@aheymans.xyz>
-References: <20261201083948.2283803-1-arthur@aheymans.xyz>
+        d=1e100.net; s=20260707; t=1796142964; x=1796747764;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WqEwzTj/bAE5IwbTfbJLEibd0MIl8UYHl/Fk+mgC4vg=;
+        b=SrOnXFwYslcA1BiuqOsxreppbUmxhuxOOFK0stnoKj+4eq9qG5phd0KqooR1E6Z0O7
+         zbNJFDB22J5CvAArlwf/lYCq3IB7ZQXSQYbTbO6Q2D1E99lWgjyQBEZ2GhWA2kJ242Mf
+         nma2TQy32KMjQYX6U5rR1mKCIW67T5QXUTRZStMGt4lfyz2WMQ7KhcHQYWiqnigR6MyI
+         CT46AXM1d5qtnydq/BYeSjc6MeHmuMPI+IED55aqvi7ag3nNvn5JwkjrmdkUh8zBf57q
+         ve/lr1a+5GMkpRMW3us28T1/LicsFQTHny5okIwKfHKhUnOrbQ2ZHrvUpFI+7NIbiWjs
+         GfDA==
+X-Forwarded-Encrypted: i=1; AL+hErH5RJSkYbP69qZgWDp4rPzrYNtkcRQA7t1VEG1qMsKyPaTa/2lUzxZgfDHdPgUm63VxmBf+P0JAClnPeYE7+g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9OqqYD2zGWqEH5rqy66gxEQbrsTXZGFr75RFe/H18Cz1TMoDt9
+	hzHiXMP1VmAH+om+2ziPeFJ9gL2xvBl3iQ+Reyfn81bCQ4WDMXk2v260ZM5mxgjBEg==
+X-Gm-Gg: AZFdTZda1iiyzaiWZhcz8lrNA5tzsxFLQhiqS6XdvcJmFBq7YN2g67i7WgQJUIsTtH0
+	7+fABT4YGyRqkiBRAhQ57r0wCKZgzJiUb+rOFJbF4Rd6zKzZPMqgRYvVCkAiQhgmjSKBk5CCJhI
+	qis9KeGRR3/Ih/0+I1gpHhTyCVV5HeHjmBLo5ZyOr/t7iXx+RiFPBb3Jw4cIMD25YbzKD5vMRAe
+	X1aKjnKDFJU6HX9sZ110om+9xT51rdMYKVw4ZZDbBBrYoeS7IbAZeM3hGN+YdmemFd3UvWD+oqL
+	Q6Nq8EkZZa78oLXl0TrQ/HY1l99ftmXkccffnf4UEBRJiElIG/7Xk1lLlqH1aSkYl+oS6ARhrYw
+	fdauy54ms4j9sy9As6iTR2EaDLMr4N6G+VItCJYXzVEadTBOWGy1+bsRUj8Cy7jrz4hOuj60+Cw
+	SEzf9IwMcVd3lKHwnrN1bj2+CwmMGVJlmp2ykNdnEvcbxvw7Ec6Bttibo/u7+s93dXiUAHhZaJr
+	cgrS4oYeKsUKxbFy2anQhGj5frutG30vT8pVAjdu2FCuD101QRmkT7yw4SfrHblFkNf1xlBakRS
+	IcEExv7JWntAfuBJ2m3oZjz1fCpJbw0EaZUdbUOjCCuK+p9bPQJli49SIZbgicass1h+8zekBFU
+	=
+X-Received: by 2002:a05:6820:1c85:b0:71a:eeee:a49c with SMTP id 006d021491bc7-71b47e16d7dmr27947849eaf.88.1796142964439;
+        Tue, 01 Dec 2026 08:36:04 -0800 (PST)
+Received: from ?IPV6:2600:6c47:a200:6200:afa0:6442:e8ab:2fa2? ([2600:6c47:a200:6200:afa0:6442:e8ab:2fa2])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc55895b9csm30098205fac.0.2026.12.01.08.36.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 08:36:03 -0800 (PST)
+Message-ID: <af26206e-5d76-4063-8ebf-c826ccf853bd@mtu.edu>
+Date: Tue, 1 Dec 2026 11:36:02 -0500
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -106,29 +93,116 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] wifi: mt76: connac: honour injected HT/VHT rate and
+ bandwidth
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
+ <sean.wang@mediatek.com>, Devin <lucid_duck@justthetip.ca>,
+ linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
+References: <20261104142737.186484-1-albecken@mtu.edu>
+Content-Language: en-US
+From: Aaron Beckendorf <albecken@mtu.edu>
+In-Reply-To: <20261104142737.186484-1-albecken@mtu.edu>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 1, 2026 at 9:39 AM Arthur Heymans <arthur@aheymans.xyz> wrote:
-> The vendor firmware is not redistributable, and it speaks a dialect of
-> WSM that cw1200 does not: it reads bits 6-7 of the message ID as an
-> interface number where cw1200 puts a link ID,
+Hi Devin,
 
-cw1200 only uses non-zero link IDs in AP mode. In station mode these
-bits are 0, which is interface 0 for the vendor firmware.
+Thanks for putting together this follow-up series on top of v2, and
+thanks to both you and Martin for the thorough testing on MT7921AU and
+MT7922.
 
-[...]
-> It is licensed MIT OR Apache-2.0 and builds the three files the driver
-> requests, xr819/boot_xr819.bin, xr819/fw_xr819.bin and
-> xr819/sdd_xr819.bin (this one is pure calibration data).
+The split across the four patches looks clean and addresses the
+remaining radiotap injection gaps on connac2 without changing the normal
+managed TX path. From my side, v2 needs no further changes and is ready
+to serve as the base for this series in mt76-next.
 
-These are the names the vendor firmware already has in Armbian and
-other distributions, so on those systems the driver loads the vendor
-firmware, which then asserts on the first WSM_SWITCH_CHANNEL_REQ.
-Could the open firmware use different names?
-
-My series "[PATCH wireless-next 0/4] wifi: cw1200: add XRadio XR819
-support" from Nov 2 handles that, and runs the vendor firmware in
-station mode.
+Acked-by: Aaron Beckendorf albecken@mtu.edu
 
 Thanks,
-Pablo
+Aaron
+
+On 11/4/26 09:26, Aaron Beckendorf wrote:
+> On connac2 parts the fixed-rate TXD path uses the basic rate from
+> mt76_connac2_mac_tx_rate_val() and ignores the rate carried in an
+> injected frame's radiotap header, so monitor-mode injection always goes
+> out at a legacy 20 MHz rate and cannot choose the modulation or channel
+> width.
+> 
+> When info->control.rates[0] contains an HT or VHT MCS, set the TXD6 rate
+> from it instead: mode (HT/VHT), MCS, NSS, and the channel width from the
+> rate flags; for HT the whole MCS index is used, as mt7615 does. Legacy
+> injection and the normal (non-fixed-rate) data path are unchanged.
+> 
+> This makes 20/40/80 MHz HT/VHT injection work on mt7921u. mt7925 and
+> mt7996 build their own TX descriptor and are not affected.
+> 
+> Signed-off-by: Aaron Beckendorf <albecken@mtu.edu>
+> ---
+> v2:
+>  - HT: use the whole MCS index in the rate index field; the v1 mask
+>    (tr->idx & 0x7) dropped the second spatial stream, so HT MCS 8-15
+>    went out as 0-7.  Caught in review by Devin <lucid_duck@justthetip.ca>.
+>  - Also set the 160 MHz width; the shared mt76_connac2_mac_write_txwi()
+>    is used by the 160-capable mt7915 family and mt7922, matching mt7615.
+>  - Drop the mt7925u claim; mt7925 has its own mt7925_mac_write_txwi()
+>    and never reaches this path.
+> 
+>  .../wireless/mediatek/mt76/mt76_connac_mac.c  | 37 +++++++++++++++++++
+>  1 file changed, 37 insertions(+)
+> 
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
+> index 8481eac8d783..e62d39cb1ba5 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
+> @@ -602,6 +602,43 @@ void mt76_connac2_mac_write_txwi(struct mt76_dev *dev, __le32 *txwi,
+>  		u32 val = MT_TXD6_FIXED_BW;
+>  		u8 spe_idx = mt76_connac_spe_idx(mphy->antenna_mask);
+>  
+> +		/* Honour an injected HT/VHT rate and bandwidth from radiotap:
+> +		 * connac otherwise transmits at the basic rate picked by
+> +		 * mt76_connac2_mac_tx_rate_val(), so monitor injection cannot
+> +		 * select the modulation or channel width.
+> +		 */
+> +		if (info->control.rates[0].idx >= 0 &&
+> +		    (info->control.rates[0].flags &
+> +		     (IEEE80211_TX_RC_MCS | IEEE80211_TX_RC_VHT_MCS))) {
+> +			struct ieee80211_tx_rate *tr = &info->control.rates[0];
+> +			u8 mode, mcs, nss = 0, bw = 0;
+> +
+> +			if (tr->flags & IEEE80211_TX_RC_VHT_MCS) {
+> +				mode = MT_PHY_TYPE_VHT;
+> +				mcs = ieee80211_rate_get_vht_mcs(tr);
+> +				nss = ieee80211_rate_get_vht_nss(tr) - 1;
+> +			} else {
+> +				mode = MT_PHY_TYPE_HT;
+> +				/* the HT rate index encodes NSS in its upper
+> +				 * bits, so pass it whole, as mt7615 does
+> +				 */
+> +				mcs = tr->idx;
+> +				nss = tr->idx >> 3;
+> +			}
+> +
+> +			if (tr->flags & IEEE80211_TX_RC_80_MHZ_WIDTH)
+> +				bw = 2;
+> +			else if (tr->flags & IEEE80211_TX_RC_40_MHZ_WIDTH)
+> +				bw = 1;
+> +			else if (tr->flags & IEEE80211_TX_RC_160_MHZ_WIDTH)
+> +				bw = 3;
+> +
+> +			rate = FIELD_PREP(MT_TX_RATE_MODE, mode) |
+> +			       FIELD_PREP(MT_TX_RATE_IDX, mcs) |
+> +			       FIELD_PREP(MT_TX_RATE_NSS, nss);
+> +			val = MT_TXD6_FIXED_BW | FIELD_PREP(MT_TXD6_BW, bw);
+> +		}
+> +
+>  		/* hardware won't add HTC for mgmt/ctrl frame */
+>  		txwi[2] |= cpu_to_le32(MT_TXD2_HTC_VLD);
+>  
+> 
+> base-commit: 991a73f4909f1348ffb4b38765cdb522a775e4c2
+
+
+
