@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796137968;
-	b=JqoK67ogw6+eRW0yWhXF3uwCXFGQB5Oh4YmE9Q5MfIPltrL5E/PZu/pSmJacWJu/4Qyr
-	 2BA5iKXM9jvL1T3VgyGLjTFO8xgwcUZ7PV2lOpiWBypxUc62QFhkPo/XFWEwNuBCrL+uI
-	 ldfhvpJBmOGURqVHIjHDrKutNoane7NGmrVn+nxebtGRbiGezf/oCuGzx8695hORnhtV/
-	 UwH97aqtp3QFgdolxRKlNlrNmc0WhpcQUr76i+j94gaxRInocBZCFJqDzWQ2g6OzltUnG
-	 bHiqPl3Q5Ze3f0fo8wBGaGaB1cs600jnkh6bhv2B8YaI9FvAgvuS3xJrOEdEgP36Wqw==
+	t=1796138084;
+	b=JQ4jhx2ZtXfFJxrQSxr4/Ns7Goo0Au3ecvLMBlqKtctvp5zAE8DLJzmvDo2JLgEO1bhO
+	 TUyyFF345K2iS/1p9TMkP/aBRH5cV7caSG8aZR+T0JI8N84F45A2bK/2WlqtpDh71bZBw
+	 sNIYzCF12ykZNiFdNhcRzugumF16IFaVfhZW0yPhfLLY5P1frchOy1mqhDSlDYlypT3Ux
+	 U35QDN7vjA667Odu+Zs3AnM3BoTJDQ5//trXnOssDm997nqIKDLcgDtVqa5Om6L3Vm2nZ
+	 UT32npcM8OoVt2nfeU8pohCXZfbho+78IX+mQ+3jH0g45shbj0QxRo33XeEf5kDcXgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796137968;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138084;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=R5Z0WegIUlvRlEJDEYg34cXciTzgIF2apFyJcdO9dj8=;
-	b=4tmM/H7Zh1Dyi3jhpXmPwK0Sn6VaI/2b5SenQauKa1rBkUe2MNSU3hUIz/qgr1GrroN9
-	 UKJRSMda9a7wKrq4NkVp9LQ/aPr7uNXGQmXfZx+ChgdujXQ2hisxjspG/HeCALoVh3Mby
-	 jb+WOAemfiHp3ZiipzeyMP+nvECXYqwPS9HJzPu/MaBA0APjYmfcePDrBwDmtOQ/BoZWV
-	 1bFbgoakcb3x+A1iFEnv8fVaBJIaxld1Q7XbJ/UNhikNPXDd+59RiJ2f/5MvCGbZbgq7J
-	 zb34M9R77Snvk1dUO72QKj6kmeV0KsAVr/hIY3vg3oKBuKLIdoqGFabjSyvXmw6kB1g==
+	bh=WTr6FvMAeZtIwfOdW81AeigCXvn3iNEaiVp1L8ed3Nw=;
+	b=NVwq7/TJBasTzVddtwBSRenAkhahnvoi88xDYGq8lzmseklTHNiuUL275A01ZbTJb3Q/
+	 nGx7yI45aqUSDLmroTnDZ5j+8QQn1Jii6vBuIALUEM2NbKsrgV758NDcSdrM3fVQJ/od3
+	 0KgELifUml+bOotIso+r3qMjXEfyfhjSY0GPHwg5CEtpzI7RSNV+0UGtSSCg8NQJyWu23
+	 590R1mZegj0LazDLZmK+MrKSmghoWtaMQ5Rb7FXpiSKusNTFGgHwlTVYR1jF0YC61FAlz
+	 oDUFvSevIlABnZ9ThBVIOU8QrfX9Nrg8jGUEdVWHTOk6DKHZ8t2Tk8oVOyBXSYu9RfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=tb45nhcs6zfzfk4fjuwnqhbuc4.protonmail2 header.b=ACflLO5I;
-	arc=none smtp.remote-ip=79.135.106.97
-Received: from mail-10697.protonmail.ch (mail-10697.protonmail.ch [79.135.106.97])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=vzUwJklk;
+	arc=none smtp.remote-ip=79.135.106.98
+Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6515606A320
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 15:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6515606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD4D606A320
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 15:14:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDD4D606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=tb45nhcs6zfzfk4fjuwnqhbuc4.protonmail2 header.b=ACflLO5I
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=vzUwJklk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=tb45nhcs6zfzfk4fjuwnqhbuc4.protonmail2; t=1796137965;
-	x=1796397165; bh=R5Z0WegIUlvRlEJDEYg34cXciTzgIF2apFyJcdO9dj8=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	s=protonmail2; t=1796138081; x=1796397281;
+	bh=WTr6FvMAeZtIwfOdW81AeigCXvn3iNEaiVp1L8ed3Nw=;
+	h=Date:To:From:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=ACflLO5II8jlZLLxDRvN6wtum8KpyjGiEabLWbiFzBKdaaGcpvBRZPUjdk+FMZomN
-	 +rimMOBnMPtGeothLXDUKPQJLCW+WHYAt6wWt5Z/+N3T82zcGb2IjmhCHLPR8Qbqk1
-	 QVMcG2NVMuwiUFWQdf7ssstVF4gTzzhMzzT9vlaE7MBiTq/TC8AS/lwUJiD2jfD6h+
-	 SatbyIYghZrmL+KlwkrFk4o1BneZ398C9v5g8k8feuR0aXq4MjgAxGCwlGWYeEo9vx
-	 2bv6VNr3F6WNOtnKKPwcxowNe7dv9uFUrEnDdtU4A8+9JhPxoowzbVJZbXtel/8dy0
-	 W1JfinQ+EzKdQ==
-Date: Tue, 01 Dec 2026 15:12:41 +0000
-To: Luka Gejak <luka.gejak@linux.dev>
-From: Ahmet Zeren <niko3x@proton.me>
-Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>, Martin <martin@rfdeck.de>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 1/2] wifi: rtw88: use the rate, bandwidth and GI of injected frames
-Message-ID: <_-jqafj9upA_HGgDB7W69DAhBDhHL5LZsPmEyBUIiKcAj8ZjOz87zHROwhuzaO_fpMHK5F3n2Cs4fjwYGhOtvv3yPm0WDbx4mtyCKFuTUF8=@proton.me>
-In-Reply-To: <179610495595.388673.1196096326230618192.rtw88-v3-reply-1@linux.dev>
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me> <20261130-b4-rtw88-inject-v3-1-d79a5bd7f7b5@proton.me> <179610495595.388673.1196096326230618192.rtw88-v3-reply-1@linux.dev>
-Feedback-ID: 201311995:user:proton
-X-Pm-Message-ID: 3a322e4251be1fbbaa17bef243fa8548202b8a02
+	b=vzUwJklkg0AOpBktU2jtgcNmT0ZaGJTRLLet8krGC18rekcBagmGq0H91QAkVeaGd
+	 9oRHo0hS6mr/QIwnKOCNFRcowJLOQYgQ7dGezjeh3HARCFh2KcSciSnZeuIPG9O1UP
+	 0CyHZZmFq3DfMP39AcikREL5xEuq/UplxJGQql13w679YR97IDSVIlCQELDZFki2cr
+	 cCH6w1YSSk8rHE0juYF3+A+bPSUBqqgvtvwlyVbXiXwx5t+ghHkn9cH450AK9NCicx
+	 hnEpQAXShKpUbN2AOVKQSh1zaPJrqor+ZxmwuWbYIOWLdMDQbXvcCkUc8YPqEruq1q
+	 QHA6yiKYg2XAA==
+Date: Tue, 01 Dec 2026 15:14:37 +0000
+To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, Ping-Ke Shih <pkshih@realtek.com>
+From: Janderland <janderland@proton.me>
+Subject: RE: wifi: rtw89: 8852ce: firmware crash with v0.27.138.1
+Message-ID: <4gJCHmqT40sm9AZj9k6JMXC6sn7MtOwRT5keK1NVSvlNRKgAkPEXS9J9oOHeDdCVm12C-xgdvs1Fwe4evyZbq81_8ciKoTEgZ3FP9mGpr0w=@proton.me>
+In-Reply-To: <cdea0ca0e1f3435fae220b1a624adb98@realtek.com>
+References: <aMbkCjwx2a_a2S2WTeeGSBqtBdcoMBQllfpHQHMj8uNfjhmnLdZWoK8cNQqvMtoOLaUmMfpfa7-kRZmlX7-oE1gF93yUNDgs6-QKPE2AVqM=@proton.me> <57e439acf2f242658a24218ce0749b43@realtek.com> <LyrbBZqkYfWGFDl_ol5tLYLkRN3fAWFG_J-PNVlpUd5ZQme_MsgZrK6lmauqYnlcrCSm86mnA5FuWXY5bsEFzp6GNcMXj00CDDmd6R8ONak=@proton.me> <cdea0ca0e1f3435fae220b1a624adb98@realtek.com>
+Feedback-ID: 103273240:user:proton
+X-Pm-Message-ID: 3c8dde2dc223941fcce9526c7db56a92518c8533
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -67,21 +66,55 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Luka,
 
-> As far as I can see, the mac80211 parser already accepts VHT MCS9 at
-> 20 MHz with one stream. It checks the VHT map, which advertises MCS9
-> without specifying widths. That combination is invalid in 802.11ac.
+Hi,
+Early result with the test firmware (md5sum 5438c1e3225effb71f6648ea9145463=
+5):
+no crash after 30 minutes, including suspend-to-RAM, WireGuard traffic and =
+a Bluetooth headset connected while streaming some music. Kernel 7.3.6-arch=
+1-2.
 
-Yes. I'll send a separate mac80211 patch so that
-ieee80211_parse_tx_radiotap() also rejects the MCS, NSS and bandwidth
-combinations that 802.11ac doesn't allow, like
-minstrel_get_valid_vht_rates() does.
+I will keep testing and report back.
 
 Thanks,
-Ahmet
+Jose
 
 
 
+El martes, 1 de diciembre de 2026 a las 08:45, Ping-Ke Shih <pkshih@realtek=
+.com> escribi=C3=B3:
 
-Sent with Proton Mail secure email.
+> Janderland <janderland@proton.me> wrote:
+> > Hi,
+> > I applied your patch and reproduced the crash. Registers 0x518-0x534:
+> >
+> > 0x518 =3D 0x78656f43
+> > 0x51c =3D 0x6e6f4d5f
+> > 0x520 =3D 0x6d69745f
+> > 0x524 =3D 0x00007265
+> > 0x528-0x534 =3D 0x00000000
+> >
+> > Read as little-endian ASCII, this is "Coex_Mon_timer".
+> >
+> > FW EPC/RA (0x20148bb2) and fw PC (0x20150b6a) match my original report.
+> >
+> > Kernel: 7.3.6-arch1-1
+> > Firmware version: 0.27.138.1
+> > Full kernel logs (MAC addresses and hostname redacted):
+> > Bluetooth enabled: https://gist.github.com/bolorino/4c0b58368a34ae5d0f3=
+9e347c80366c4
+> > Bluetooth blocked: https://gist.github.com/bolorino/b813f6b090a15e1fc70=
+f02e9c38cf668
+> >
+>=20
+> Please use attached firmware to see if it can help.
+>=20
+> Since the firmware version is the same as before, please use md5sum to co=
+nfirm:
+>=20
+> 5438c1e3225effb71f6648ea91454635  /lib/firmware/rtw89/rtw8852c_fw-2.bin
+>=20
+> Ping-Ke
+>=20
+>=20
+> 
