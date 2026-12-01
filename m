@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796124382;
-	b=NmbVW5ZQSk4wQSZKYgtBcRsQzNtAfSAG2sXJvADYDpEUgAsbMAiNuWtcEzoKNOcgLrV5
-	 pnU0qATnOYloo/HWn8/N5xMEsZHwyO0TelNfGnsJolTissj37QBSUj/Dxoww9eYMgp0Gs
-	 eriaWWpGpAe7NNXJLmUm0Vem6u+6Pzlumvp69qw2FVsd3nnQ8dNAipx5yKpU2pODuIZVU
-	 ik/46NNNAmVnioKbcko1YS/rCDsZTlEmJykBWSoYAAq/+pLEAeHoJsqYTa9AJSvttfr0H
-	 nVqo4FGKwDU7+yV5Mea1PeUocCqiSCFvVHiL2Pk9vU6WbmfnN3dYx4GvaosL4vQrixQ==
+	t=1796124821;
+	b=CpzfGCWQ9HpytyM/U/kepvoEaaIkv4OlksRwPdIUrKxHkYiPISlsEux9XdR4J8g454hH
+	 wLe+GI08gZVEAh4YnxYsVeGzu8dhICoBNBMx8L3nUhsafk/ip03maJ43T0Ftn6k7cEHM+
+	 VAgDgq8Z8R82xLB5baN8iNUbGixM1hnBWjxpnK8X6FfoIIMYTiGXcwB+F1GLAv4IYPMdY
+	 6cRW2/Q6PGkMLx4eydS0bAeDJ0YbGydLQkDLmXO8dJ9o9W/tMe6RxT8ZfEzKAhF4/LNHx
+	 VuqSkBXJCdn9978c0WN5GC3KryjqP4jgNHLaUxDBUWTmlylK7dG9YfPoyfZ7YBNV73A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796124382;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=P4qhucmIke16ygjnXsyzTMsv3WtL3Y/uK8DFDJtJhw8=;
-	b=fge5Td1K/GID936SrVqCIWWlUFdKgu39egdLiWuOHyK56D0KgQqVbmai4fkCQ7re37+M
-	 f5MzExzIM/qJezP3IRWBmdyN1scguhkXez8eKZMInEVNq4dGBlT0rJ3Dz5EUSGV3VAdZG
-	 5RxSxfUzpwyC3aHLd8Od8qL9zT6EoZiRLJqMR9Q7KqjdSDPvq2Ji7lyUeq/DY7fkzDYcC
-	 INAfdd1815+LlaTymHnOWDNAdsUxpcaxTQrVk0XYOVCKvQ22uyCJWcDFaCBeuEZvOL+7/
-	 qkSMq8VgIX0FSXlpKjb0SNYc6Vu9cyVoXJhogcBnejJmSqNjE7nBNTrV4ws/alTN1xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796124821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SuOdEzqGDMcDfK+y0qM0OI0AER1QTmkQxgQ9ME+JiTY=;
+	b=FEgMKahkMl6pPGhA3lRqfxAu20X1Ayw6UBC7GpcnedDL+Szyb8Wp9dch3YgnXpxiiM4b
+	 Y4MolVqb4ZE6qnG/q9g+njxeptNm/BPe7ZK5GN+lT0byETJHU9tl3Ve5n40q+ziYW063e
+	 CFj2G5fpFjdroGjFQe6TVmbpxJqJHoxszJZA6IGkOtQaDtIhkH0mD9PMVHSzMk/NzBu6b
+	 q9jzRSpVXL1WOgUQ7R1f2LDjHJrI1TT6sTK6CtmHsC3sCNbBGGx44ruIUEdmf41Eg0vkr
+	 XbjqhgEqn0GYjKyYe9KypQdTF5Ca2UWrBEeKWAkxdP3ixW7UBI4SrT67G/kAGUMPxnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7HDaWY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UU2Jnfsw;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563A7606A320;
-	Tue,  1 Dec 2026 11:26:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EBD606A31A
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 11:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32EBD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KN7HDaWY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B4021F000C1;
-	Tue,  1 Dec 2026 11:25:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796124381;
-	bh=P4qhucmIke16ygjnXsyzTMsv3WtL3Y/uK8DFDJtJhw8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KN7HDaWYetoTbmqkDmCuMzKitCZGUwxMtAQ8DSauOU3wY5qqzMD7pAzD2jBToEsVi
-	 gvCdkyuy9bA0I8KDyLUudPXhn2fChY8MqR7+mmzgtvsBCXZIIZtop9Emab3VQHcDxw
-	 8H5ODLNo7GBTo00eiqYP/04Ibhv/fxbivvnH53/CFQZbErJBUdrF+xZ8MtStRGvq3K
-	 0IOSXHhVkcTE1qeXiDx883rj5Va9LWXoddUVHXaanxis1GUoqHuq9Qi3H6kDzzR1sC
-	 YXlNnceBJ/sYYbjIdYAF7F2fdlSHwLzmT5OoJraP7kfSDNUbBG0ILPDXffwNlC3rkz
-	 Xvpu9tSzNWyMQ==
-Message-ID: <370ed54f-3050-4999-b402-01ce06d12d69@kernel.org>
-Date: Tue, 1 Dec 2026 12:25:41 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UU2Jnfsw
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb9d8e8e90so86279855e9.3
+        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 03:33:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796124819; x=1796729619; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=SuOdEzqGDMcDfK+y0qM0OI0AER1QTmkQxgQ9ME+JiTY=;
+        b=UU2JnfswfLmZvZfyjJHXuJJhjW4NQmlATeTKr8olfS8A6sVKExyyR/3u9/uhLBtdTq
+         lMtiUp3OBapKU+27Oue5AMr3JcGI30IK8KJdUg0btHwCVnEFkHGjt2xV8LRkquRi/xib
+         efMXBu7ez1XNIJjTfG7oqDB/ZJ9inT3Xw4UsHehG3aC0S/oBjMGVV8qo8PECeX+eyYbE
+         xmDJA5uMZbH8n+8qQO5Qdb6bKlHJuH6krdI8cIPGh7dFZYI3g8DY6cktxndfPcquRNuD
+         mTznx4E8d+FapSn/CJK54hflL8LoKDHkgO7qS0NSEjJ0y4cIHyLDOmZ0zfs4jQo0ispO
+         vXYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796124819; x=1796729619;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=SuOdEzqGDMcDfK+y0qM0OI0AER1QTmkQxgQ9ME+JiTY=;
+        b=VNXC1QaISDs2oVGuTRLCHeM2ULYHCP7mbX6/4flr6PByMu+fPnLoxfMMNLpYyUE+yu
+         O0UOee2pnnGa4mlgWRluXUxBbreOJKMXf0JCfasKdQ+NRPmkWHTWkpO3HkkEz0NxE/tC
+         kxC4qeVwAwoNPLCrQPyjp0hXMXFz9hbxRqNLuV9WXFR4Fd6g8a6ZDlMRTbuDYQtiHlmW
+         p06H6QchUIjHv/KzTv9CCMjlted9QMBmlo73JiIg8VnCNKZd78MbD8dtY2Ij8YTVgOAq
+         RelJ14ZsppZfSZyhCMkY1uY02JwlciNdayoA1n7pjdIbe0tVIHazqK/6+wzEAGCfQbCA
+         3YDA==
+X-Gm-Message-State: APuU4Z80wKG1ikHXHG7YHhn3WK5S6wmZbwYai44WuxCicVuzFOAOEGNg
+	Z8+q3lkhBsMXv/34YM5PdRcKbsgKi77D2nMzSnJn18SVEuJtAoMvKqDvxOvSvA==
+X-Gm-Gg: AZFdTZf67o/AnQwjejlbO9fsHKX+N66VqBB63LBOmb6DzV8zlMIpHgSnfRBulabHiSb
+	zvzEIeSzZ7DoP+OneDxJ+H8Va1UziX4PJ41KD5+XNcljFT4WkEMSnN4k9pYr9RELpcmk6Tehgop
+	2jtRK3SY2w3Ru79ELEkM4f0DJ0EoIRNKmVe+5HUHcIF2sfyzkDzMQ3RaHRvRGd0VatE2kkf7ntT
+	eUTX2yFx32c66DaIVlVcpzL30rSUlSJQQ+Zk361ohwRGTJx4xcqGZs2c4qF4G3294kf/LGLDqgn
+	eyWsZx0PNLslUcjY4GcleKAaceBBMZLNuY4K5nGwe2OOr3w3nM1qJ1zA1zfeEKpTlWvtsit7aME
+	Ng7A+0L9SipA0sSYhaoRptclELObKAvGgvMa7Dc5UMvOY4zAN0393/QMTYKIg0yizG5KcYhEpcE
+	nKpkUtE2r6d6yMzc7lkLb2LKJbTOc0HPMIk4eC72vS+9+wvfQH3ynjRhsIpt3femHcDOTSzCQju
+	ypd5jFJfUE4GkzccbMftVGFMHD7a664x80f3PWnvrnnhfP7jwS8i4e/Zc14BTuuhGE74BYkkg7Z
+	1Uh3oGffrSkQwPylMo+QVae6nbJtzeVy3qtiND98Yu1Q3vREE7HaQBMdF6k1AeyqKFVHM7nfkcl
+	D8SLczpKryCeXJET+KzbBNsjGW4GiQFj0YL6xJXsFlD1zCZ46Y0qt8yzvDRV1WZctWiMMDvlzGm
+	myAudzDQ2UBID7cxJH7pUC+jz92sWTa9xhaKxVotC8cuMzb/YCnqkknqUkcyJoH/Mi2DbpvW+Bh
+	A==
+X-Received: by 2002:a05:600c:37c9:b0:4a4:4d57:8487 with SMTP id 5b1f17b1804b1-4bb887fe7f7mr626878305e9.5.1796124819269;
+        Tue, 01 Dec 2026 03:33:39 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-2ccc-be5f-84ca-049e.ipv6.o2.cz. [2a00:1028:8388:a84e:2ccc:be5f:84ca:49e])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1001063975e9.2.2026.12.01.03.33.38
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 03:33:38 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Subject: Re: [PATCH rtw-next] wifi: rtw89: 8922a: redo channel RFK on a bad DPK result
+Date: Tue,  1 Dec 2026 12:33:37 +0100
+Message-ID: <20261201113337.4073-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <c91c3a9e2f5b44c4a1983f245a350037@realtek.com>
+References: <20261123193413.71430-1-pepe.schlehofer@gmail.com> <e743abd631724374b35f7789143c11e7@realtek.com> <20261129091753.6977-1-pepe.schlehofer@gmail.com> <31b6a0c046fc4d6ea53b967c965abca5@realtek.com> <20261130092941.27672-1-pepe.schlehofer@gmail.com> <c91c3a9e2f5b44c4a1983f245a350037@realtek.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -51,183 +101,174 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net-next v4 01/16] ipv4: introduce CONFIG_IPV4 to decouple
- the IPv4 stack
-Content-Language: fr
-To: Fernando Fernandez Mancera <fmancera@suse.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- Chuck Lever <cel@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>,
- Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
- <anthony.l.nguyen@intel.com>, Przemek Kitszel
- <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
- Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
- Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
- Petr Machata <petrm@nvidia.com>, Jiri Pirko <jiri@resnulli.us>,
- Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
- Maxime Chevallier <maxime.chevallier@bootlin.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Arend van Spriel <arend.vanspriel@broadcom.com>,
- Miri Korenblit <miriam.rachel.korenblit@intel.com>,
- Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
- <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
- Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>,
- Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
- David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
- Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
- Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
- Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
- Marek Lindner <marek.lindner@mailbox.org>,
- Simon Wunderlich <sw@simonwunderlich.de>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Sven Eckelmann <sven@narfation.org>,
- Nikolay Aleksandrov <razor@blackwall.org>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
- Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
- Allison Henderson <achender@kernel.org>, Jamal Hadi Salim
- <jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
- Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
- Dust Li <dust.li@linux.alibaba.com>, Sidraya Jayagond
- <sidraya@linux.ibm.com>, Mahanta Jambigi <mjambigi@linux.ibm.com>,
- Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
- Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen
- <tung.quang.nguyen@est.tech>, Steffen Klassert
- <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Qingfang Deng <qingfang.deng@linux.dev>, Julian Braha
- <julianbraha@gmail.com>, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Eric Biggers <ebiggers@kernel.org>, David Disseldorp <ddiss@suse.de>,
- Ard Biesheuvel <ardb@kernel.org>,
- Lukas Prause <lukas.prause@ikt.uni-hannover.de>,
- Tim Fuechsel <t.fuechsel@gmx.de>, Kuniyuki Iwashima <kuniyu@google.com>,
- Martin KaFai Lau <martin.lau@kernel.org>, Amery Hung <ameryhung@gmail.com>,
- Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
- intel-wired-lan@lists.osuosl.org, linux-net-drivers@amd.com,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
- linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
- linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
- linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
- bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
- rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
- tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
- linux-security-module@vger.kernel.org
-References: <20261127171824.27362-1-fmancera@suse.de>
- <20261127171824.27362-2-fmancera@suse.de>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261127171824.27362-2-fmancera@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Fernando,
+Ping-Ke Shih <pkshih@realtek.com> wrote:
+> And,
+>
+>                    ch36              ch149      6GHz-ch5
+> station mode       good              good       good
+> AP mode            NG                good
+>
+> How about AP mode on 6GHz?
 
-On 27/11/2026 18:17, Fernando Fernandez Mancera wrote:
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
+First a correction of my last mail. In the 6 GHz station run,
+2 of the 8 low connections (both at 0x31) were dropped by the
+hotspot 4 seconds after association with reason 15
+(4WAY_HANDSHAKE_TIMEOUT). They reconnected with a new DPK result,
+and my traffic test ran on that second connection. None of the
+other 38 connections had this timeout.
 
-Thank you for implementing April fool jokes^H^H^H^H looking at that! :)
+I ran AP mode on 6 GHz channel 5 with 160 MHz bandwidth, with my
+6 GHz AP series applied. In 79 starts over two boots, path B
+TXAGC was 0x38 or 0x39 in 57, 0x34 or 0x36 in 16 and 0x31 or 0x32
+in 6. Blocks on channel 36 between the 6 GHz blocks gave 0x32 to
+0x34 in 103 of 120 starts and 0x30 or lower in 17.
 
-(...)
->  net/mptcp/Kconfig                             |  2 +-
+To see which values matter, I kept single AP starts up and
+connected a phone at -49 to -63 dBm. The test build needed commit
+154d3668b64 ("wifi: rtw89: set RA init rate level when the
+station RSSI is known") for this. Without it the TX rate often
+stays at HE-MCS 2 and hides the difference. TX rate to the phone
+under load:
 
-(...)
+  ch 36   path B 0x33    HE-MCS 9, 80 MHz
+  ch 36   path B 0x2a    HE-MCS 2, 40 MHz
+  6 GHz   path B 0x39    HE-MCS 9 to 11 (2 starts)
+  6 GHz   path B 0x35    HE-MCS 0
+  6 GHz   path B 0x34    HE-MCS 1
+  6 GHz   path B 0x32    HE-MCS 0 to 3
+  6 GHz   path B 0x31    HE-MCS 0 to 4
 
-> diff --git a/net/mptcp/Kconfig b/net/mptcp/Kconfig
-> index be71fc9b4638..c5b660fdda4c 100644
-> --- a/net/mptcp/Kconfig
-> +++ b/net/mptcp/Kconfig
-> @@ -1,7 +1,7 @@
->  
->  config MPTCP
->  	bool "MPTCP: Multipath TCP"
-> -	depends on INET
-> +	depends on INET && IPV4
->  	select SKB_EXTENSIONS
->  	select CRYPTO_LIB_SHA256
->  	select CRYPTO_LIB_UTILS
+A 1500 packet ping passed without loss in all of them, so only
+the rate shows it. An rtw88 client on the 0x2a AP lost half of
+its pings. On 6 GHz I tested 0x39 but not 0x38. These are single
+starts with one phone.
 
-For MPTCP:
+Starts or connections with path B below the usual value (0x32 to
+0x34 on channel 36, 0x38 or 0x39 on channel 149 and on 6 GHz):
 
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+                 ch 36        ch 149      6 GHz ch 5
+station mode     0 of 40      4 of 40     12 of 40
+AP mode          26 of 160    5 of 50     22 of 79
 
-Cheers,
-Matt
--- 
-Sponsored by the NGI0 Core fund.
+The AP numbers for channel 36 and 149 include my older runs. I
+did not test channel 149 with a client. The check in my patch
+(TX AGC difference above 5) would miss most of the low 6 GHz
+starts, because path A is about 0x37 there.
 
+> Could you share your hostpad configuration and the script to check
+> bad DPK? Then I can build the environment quickly.
+
+Both are at the end of this mail. The script restarts hostapd and
+prints path A and B TXAGC from the DPK report of every start. It
+only needs RTW89_DBG_RFK. Its LOW flag (path B below 0x32) is
+meant for channel 36. I ran these two files here and 1 of
+30 starts was low (0x2a). The rate changes a lot between runs, so
+please give it 40 starts or more.
+
+> I have only RTL8922AE (PCI) on my hand. So I'd want to know if you
+> tested RTL8922AE too? If not, I will try to borrow a RTL8922AU from
+> other team.
+
+No, only USB. My adapter is a Cudy BE6500 (0bda:8912) in a USB 3
+port. The driver prints "chip info CID: 71, CV: 1, AID: 6933,
+ACV: 1, RFE: 1" for it.
+
+> By your test results. It looks like station mode work well. I'm
+> thinking what they are different?
+
+I do not know. Both modes run the same rtw8922a_rfk_channel().
+Station mode calls it from rtw89_core_sta_link_add() before
+authentication. AP mode calls it from rtw89_ops_start_ap() after
+rtw89_mac_port_update() and the role, join and CAM H2Cs. In both
+modes the chip is powered on shortly before, and the DPK report
+comes about 0.2 s (station) or 0.35 s (AP) after the last DACK.
+On 6 GHz both modes are low about equally often.
+
+I have the kernel log of every start if the RFK team wants them.
+
+---- hostapd.conf ----
+interface=wlan0
+driver=nl80211
+ctrl_interface=/var/run/hostapd
+ssid=rtw89-test
+country_code=CZ
+ieee80211d=1
+ieee80211h=1
+hw_mode=a
+channel=36
+beacon_int=100
+dtim_period=2
+wmm_enabled=1
+ieee80211n=1
+ht_capab=[HT40+][LDPC][SHORT-GI-20][SHORT-GI-40][TX-STBC][MAX-AMSDU-7935][DSSS_CCK-40][RX-STBC1]
+ieee80211ac=1
+vht_oper_chwidth=1
+vht_oper_centr_freq_seg0_idx=42
+vht_capab=[RXLDPC][SHORT-GI-80][TX-STBC-2BY1][SU-BEAMFORMEE][MU-BEAMFORMEE][HTC-VHT][RX-STBC-1][BF-ANTENNA-4][MAX-MPDU-11454][MAX-A-MPDU-LEN-EXP7]
+ieee80211ax=1
+he_oper_chwidth=1
+he_oper_centr_freq_seg0_idx=42
+he_su_beamformee=1
+wpa=2
+wpa_key_mgmt=SAE
+wpa_pairwise=CCMP
+ieee80211w=2
+sae_pwe=2
+sae_password=CHANGEME
+
+---- dpkloop.sh ----
+#!/bin/sh
+# dpkloop.sh IFACE HOSTAPD_CONF [N]
+#
+# Restart an rtw89 AP N times (default 40) with plain hostapd and print the
+# firmware DPK report of every start. Needs root, hostapd, iw and a driver
+# built with CONFIG_RTW89_DEBUGMSG. Only RTW89_DBG_RFK (0x2) is switched on.
+#
+# One line per start:  <n> txagc A=<path A> B=<path B> dpk_ms=<n> [LOW]
+# LOW marks a start with path B below 0x32. On 5 GHz channel 36 the normal
+# value here is 0x33 or 0x34, the bad starts had 0x29 to 0x30 or 0x00.
+
+IF=$1; CONF=$2; N=${3:-40}
+[ -n "$IF" ] && [ -r "$CONF" ] || { echo "usage: $0 IFACE HOSTAPD_CONF [N]"; exit 1; }
+
+MASK=/sys/module/rtw89_core/parameters/debug_mask
+KM=/tmp/dpkloop.kmsg
+PID=/tmp/dpkloop.pid
+[ -w $MASK ] || { echo "$MASK missing, is rtw89 built with debug messages?"; exit 1; }
+
+OLD=$(cat $MASK)
+echo 0x2 > $MASK
+: > $KM
+cat /dev/kmsg >> $KM 2>/dev/null &
+CAT=$!
+stop_ap() { [ -f $PID ] && kill "$(cat $PID)" 2>/dev/null; rm -f $PID; }
+trap 'stop_ap; kill $CAT 2>/dev/null; echo $OLD > $MASK' EXIT
+trap 'exit 1' INT TERM
+sleep 1
+
+low=0; none=0; i=1
+while [ $i -le $N ]; do
+	stop_ap
+	sleep 1
+	ip link set $IF down 2>/dev/null
+	sleep 3
+	: > $KM
+	hostapd -B -P $PID "$CONF" > /tmp/dpkloop.hostapd 2>&1 || { echo "$i hostapd failed, see /tmp/dpkloop.hostapd"; exit 1; }
+	j=0
+	while [ $j -lt 30 ] && ! grep -aq "DPK txagc:" $KM; do sleep 1; j=$((j + 1)); done
+	sleep 2
+	TX=$(grep -a "DPK txagc:" $KM | tail -1 | sed 's/.*DPK txagc:\(.. ..\).*/\1/')
+	MS=$(grep -a "RF DPK takes" $KM | tail -1 | sed 's/.*takes \([0-9]*\) ms.*/\1/')
+	if [ -z "$TX" ]; then
+		echo "$i no DPK report within 30 s"
+		none=$((none + 1))
+	else
+		A=${TX% *}; B=${TX#* }; FLAG=""
+		[ $((0x$B)) -lt $((0x32)) ] && { FLAG=" LOW"; low=$((low + 1)); cp $KM /tmp/dpkloop-$i.kmsg; }
+		echo "$i txagc A=$A B=$B dpk_ms=$MS$FLAG"
+	fi
+	i=$((i + 1))
+done
+echo "done: $low of $N starts with low path B, $none without a report, $(iw dev $IF info 2>/dev/null | grep channel | sed 's/^[ \t]*//')"
