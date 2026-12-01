@@ -1,97 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796110461;
-	b=oyVn1Ch3BYIKRRV1Dpqu1V6RZz1EC8T6ci6HbUuKOhLc73fgOToekMpwJwGpeUDFjJNe
-	 x1bsC5+Wa5fI7cIok2IJiuD80vQF1GXlvlZ3Xo1wUXZeD0yqSpOD3EpS0aJtBmh91iPVp
-	 G7CuxYGEidZJ+pur0mNoARBHYDiJKa3OTemgf1hB07mfzbjsbJR1PKmwlCuZuJLTieeTQ
-	 4J0lrgqXtWwHL0j73QmE+WDL2TkR0JEaICJCyCwaPNAMIWZa4k4xZjyl0NN3uhrWewS9Z
-	 FOV83Ia40Rk/7Vus9jI/TR5Lk+3vhzhTdnS/nCKgMmLoetsWcxuSSPOVtafExTHbeNQ==
+	t=1796110715;
+	b=vePlRCNOAnig1xf5dlMcVQqUjM1ANNv2emiENJDKSjt4ZN7AuV29t0BfVIzd29frP+gc
+	 e0QmVtjW8dx5i6fCkrr6Ea8SxV57RRvo4nlMUGCZzYW30CZmQMUNzZpaANE4CwDbbTiXl
+	 fTmj7OhuQsbguDRT9gpz5MogOPnd8Vqej9bXnef3ogCV/VuI9vLh/yDLZDkoOqFg4gch4
+	 NqnyfOWQn3/yfkSemQdiCf/vspKfmUOXmr5k9cJ8gI+dgpRoMBKEv+BHuCtaBb6zQyu5B
+	 +bocu2vivmmQgeqhSLfq7qYOHVjwA5MLvEecvlL9S3mRVRadJrNjXcqFg2iMLsVVPIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796110461;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bEtYVBPnetlu+mkT/eB9yST4JrqgOiDIGUxKuUjNecw=;
-	b=2pu/wYlVAnehIRTFmkZUplri2g4iOhNOk8nDgJZQLWtLTXn05rxysHAcWWkib/QIFYNC
-	 AC8Ml9/xvW0X3z/9BXjmVmv9TcK8DWe0RcZ9GWp1bEKkGoXGYvYljOXtDwYlNOZ6vOI/d
-	 f+hArOR0jms2k6HDtzkHqbltAL9aBziwwPRka7fobSQ79u0Zm9Bn+BZQzFt5hf3X04x55
-	 4XFpdfeBcj1/O4+9A44oyQwzB+4AaT2HA5JvwdJAGmmZcV3aTGF87TYmsfXcn1nzUsu7G
-	 HitW1aPt/008PDPd03+Eg4PX5zF4RA84o682X+JdnOic9hhWQWvgRb0Pxu+Xt9DdsUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796110715;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=32VdYGfIOWk0GcWpPsmVZUjAlZd+TdaQenBABB7smoE=;
+	b=vBJMovb8QMvFshgfAdD+JG6lYpR4iS+f2Ju2PinlsbSz/HYrfiJc+iYHTvXQYUwW9yoJ
+	 Hyg6DcS4FsThmncwA2yjSPEgR3bgB3kmD3wlRO1fkwDA1/mLNxJRbn+kwW+fv+Ho0gsCa
+	 icQ9nqZXhXHCOe9d0cjYWVn4KuYIZYOYVf0p3wc6ysak45DHrUpYBP/ZqZ5hJaZ4/vwV+
+	 IMrrBCHTOShtMLvfplFW19iovFVOUS3ptDNCa7VpALeeq8JJLdeYU9STY83m5rhMCPIXl
+	 BzJ03o4RgT3sXy7B7TdvLYGfdr3bqT7moz5ZDUL5gehKXGA1/qtWtk3TXnAN4uXvdFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I3EdOUWi;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGLyG7eX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18BF606A33A
-	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 07:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F18BF606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59296606A31A
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 07:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I3EdOUWi
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-15dd124bbe7so19382533c88.1
-        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 23:34:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796110460; x=1796715260; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bEtYVBPnetlu+mkT/eB9yST4JrqgOiDIGUxKuUjNecw=;
-        b=I3EdOUWibzDRRt1q7fwF19TREFvllCd0PQiRUK5uMZyWkUpb4mvCARDpF8JVfus5b8
-         +Frzi8eOcuFMO+5E/O1ZVHHZ5tdP9iU2o6VcMD69gpOScpFApCrd4hICMPqPgqvQltpV
-         J04WgYDr67l+Cl1NQziQkOl2VatD79nJ+tyjE/BDyYAM0EU9Ts6w4negW3Pyrtzc2pTq
-         8LlB6r2r0Bpd60KoEOgP/pzZlknF6P5AXVM5RQ3jyyGaKqrTJ01yjppPTS8V1OBh07X+
-         UOifHznzj3kQ7K3khNY81K7SuTH01t8LNJnfz3ybjMYdnJ18j2owh27M6d1QggYkjonW
-         /bFA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796110460; x=1796715260;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bEtYVBPnetlu+mkT/eB9yST4JrqgOiDIGUxKuUjNecw=;
-        b=mXGkTBDoEACwbYhOLDiUHr/cjr0VYmG1Gqi5k+TDwMbHQutwN8UsmlrFJmL1kRo1S1
-         hHOK6SB+2qB7RzUxc9RkaAwDulms7YglXADBIbV7whxnXRlV4uMlwn6S//OGzsW2PogR
-         QJ+lnrUk+conMUPclTPxerTT6Ve9n7YqGQGwN7IauExEZDgn8oaXZOqjXgXCxV9vthkw
-         BtTxP2MGh+y/uoT05+AsCMb865bLdrt8JRMyztW2PuJnUJm+P5Fcx8AHdbDoFAFmca64
-         9nO4EHSpnuy8MK+Hp5olF/wOCsajWeMIMsiGidFaLcSUBPhSMMQu90so7vL5ENlmxeZd
-         t1Fw==
-X-Forwarded-Encrypted: i=1; AL+hErEHTqBYcxza0h9k3hmxitJtZGdscqxeWsFagpUXaoVE1sFs2yPvTSvJ/YBnP0j+uDwVabnXmLMXrxHkZB2bDQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lmavnL16bmbKlXK9UPGhUzSzg9Jrt9vaD78/Jz8TdJA+jeTCU
-	FAVeuru947OglOBEh4ZY/z/7O7iZ9irMXYmnoOOEppOjrLuoruBYcMRl
-X-Gm-Gg: AZFdTZeE6rV1Vt4e69cT8QlZPV0J2jKrUqLYHDOTY7R+esE5/6syI1NO1Twg83O3L2h
-	eqPa8WfRDQfR4jU8tUdzKo88Y0AD/Xiuz0pEdAW0RsWW2GQ0wH2OTX34NpeosQVrz62efoWPQJR
-	0BJ2btcJC4RZMm5pNB395xWEONJN97UHiW/Z4WvgNbMZf9/GzNLaOGOYRZi8RZ9/lf3ON2veD4P
-	ZgMXUA/tjLuoQLzySik8bQKzOQZrxY4HLjT0AmgKh6M14wOsg599o6ziTtgsKR5f9ZuNKKALZuX
-	N/cJIxR+wnha2ySgs0fmi1jNLAIqw1bKaPRVcxsxZ5b3cbnHPkw44QQnH/VWR6XVmdWBlJBJUK/
-	NV7y/vPz593yFOod0QfN5M8coXdPtwNTAPjH65qBgQeQeyfn5OG3mPQ/WKpqyTUzK+v/eHXyUzW
-	lK1wtya6MlDwlxe+bAz5u5Xj97tOZS5Gi+iZ/SjwC2J8JpydVVv1C9oD1am0hfWlXYK0cVauqIy
-	GcVu8CXHf3LLmYIFwTUUwf/JbTMuLp7Sy4N2bWh+haifjbQSuqtzjOW28B2KSNUpDwXvuSV7DI6
-	5dEg2dPoBHt4Xe7b2ufUz7B5BQGfBSovbB+QjtC5xmTBFH6vvA==
-X-Received: by 2002:a05:7022:ea45:b0:1b5:31db:cc3e with SMTP id a92af1059eb24-1b5568b2b4bmr31493319c88.11.1796110460055;
-        Mon, 30 Nov 2026 23:34:20 -0800 (PST)
-Received: from Mac.lan ([2409:40d2:2011:872e:f431:a5dd:a675:986c])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm100438879eec.16.2026.11.30.23.34.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 23:34:19 -0800 (PST)
-From: Tanuj Sharma <ertanuj96@gmail.com>
-To: pkshih@realtek.com
-Cc: security@kernel.org,
-	kvalo@kernel.org,
-	linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org,
-	gregkh@linuxfoundation.org,
-	Tanuj Sharma <ertanuj96@gmail.com>
-Subject: [PATCH v3] wifi: rtlwifi: fix P2P NoA bounds check using truncated length
-Date: Tue,  1 Dec 2026 13:04:12 +0530
-Message-ID: <20261201073412.83583-1-ertanuj96@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <4999a75ee6e24db18c019bb6e5fcda6a@realtek.com>
-References: <4999a75ee6e24db18c019bb6e5fcda6a@realtek.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KGLyG7eX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78B81F00898
+	for <linux-wireless@vger.kernel.org>; Tue,  1 Dec 2026 07:38:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796110714;
+	bh=32VdYGfIOWk0GcWpPsmVZUjAlZd+TdaQenBABB7smoE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KGLyG7eXb42VGBITTFFc7zU+G0nkHm9itVeSWi44mXEqo+tlj4AgfnyzVNC+769CN
+	 9yngdXr15iT+A0vEkJCn6rveDyeIS2li5FckKGFuQ9a/X732CYX3gumhEA5EPp/ebD
+	 +ar6yxcGp2G5nkHoLga5NdRJ0Q8vM6HDPMXcq00M0g8seAlsCOKSzcG8bELHAYJIBi
+	 4ZnSyDtHovuD20PGlotZiz+769tLRqoCDTkhg2+tNFlQYZG68DRH11FCefGOSbfxYv
+	 TLV3MhUCqC5rozG1JvvTw93mGAXo+bOXfuGhoXv9IsHG3o5PpTTSscJ/NnlPL9FzFw
+	 nug9tLQ8sufVw==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae417eb235so96666211fa.3
+        for <linux-wireless@vger.kernel.org>; Mon, 30 Nov 2026 23:38:34 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEKkcXBEcMr6UEgYeKOfpYFHtrpRdkQ5/qHVpaIcCcm0yrUl5gJsMaOnVcSCyncOCBs9/ZC2xBdGlmtH9izvw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4DTaxXmrWak2I4+d2xo6EdTCin6H7zqIj6nCwUMQOy9D9rNFB
+	jgCdfpgB88+yqb/bDybkjyUzXADFlbOPnMcYmW7B+kFbhFAyosAQH3bVBdndyR1ETMo3tDf1TX1
+	sCc4HkLVHTmUBJynB4iXHgaIeAMWXpHw=
+X-Received: by 2002:a05:6512:6d0:b0:5c1:5bcc:befc with SMTP id
+ 2adb3069b0e04-5c1bc7fb293mr10185441e87.38.1796110713459; Mon, 30 Nov 2026
+ 23:38:33 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -101,72 +59,47 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
+In-Reply-To: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 08:38:21 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=mnvWW-r4i9HSCuxQ-KvXXvLL9cbekiup5MtxG44mzMQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qa-AWtLDGEa4QPAed8cOSMM2SgLMAczszMs8OaKpNRLNixPHNclOyYa5A
+Message-ID: <CAD++jL=mnvWW-r4i9HSCuxQ-KvXXvLL9cbekiup5MtxG44mzMQ@mail.gmail.com>
+Subject: Re: [PATCH wireless-next] wifi: brcmfmac: pcie: Do not leak Apple
+ board type strings
+To: arina.kharlamova@mbzuai.ac.ae
+Cc: Arend van Spriel <arend.vanspriel@broadcom.com>, Hector Martin <marcan@marcan.st>, 
+	=?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>, 
+	"Russell King (Oracle)" <rmk+kernel@armlinux.org.uk>, Kalle Valo <kvalo@kernel.org>, 
+	linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Both rtl_p2p_noa_ie() and rtl_p2p_action_ie() parse P2P sub-elements
-whose length field is 16 bits (little-endian at bytes 1-2 of each
-sub-element header). The code reads the full 16-bit value into noa_len:
+On Mon, Nov 30, 2026 at 11:56=E2=80=AFPM Arina Kharlamova via B4 Relay
+<devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org> wrote:
 
-    noa_len = le16_to_cpu(*((__le16 *)&ie[1]));
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>
+> brcmf_pcie_prepare_fw_request() builds the Apple board type strings with
+> devm_kasprintf() on the PCI device. The function runs at probe, on every
+> bus reset (firmware crash recovery or a write to the debugfs "reset"
+> file) and on every resume that has to re-probe the chip.
+> Each call adds up to five more strings to the devres list of the PCI
+> device, and they are only freed when the driver is unbound.
+>
+> The strings only depend on the board settings, which come from DT,
+> ACPI or DMI, and on the OTP data, so build them once with kasprintf(),
+> keep them in brcmf_pciedev_info, and free them together with it.
+>
+> Fixes: 6bad3eeab6d3 ("wifi: brcmfmac: pcie: Perform firmware selection fo=
+r Apple platforms")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-but the bounds check only uses the low byte:
+The patch looks good, makes the kernel a better place so:
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-    if (ie + 3 + ie[1] > end)
-
-When the high byte (ie[2]) is non-zero, the bounds check passes with a
-smaller value than the actual length, allowing the inner NOA descriptor
-loop to read up to 26 bytes past the validated region. Use noa_len in the
-bounds check to match the actual length used for parsing.
-
-Additionally, the while loop condition 'ie + 1 < end' only guarantees
-ie[0] and ie[1] are readable, but the le16_to_cpu read accesses both
-ie[1] and ie[2]. Change the condition to 'ie + 2 < end' to ensure the
-full 3-byte sub-element header (attribute ID + 16-bit length) is
-accessible before reading.
-
-Cc: stable@vger.kernel.org
-Fixes: 26634c4b1868 ("rtlwifi Modify existing bits to match vendor version 2013.02.07")
-Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
----
-Changes in v3:
-  - Fix the Fixes tag to point to the commit that introduced the
-    vulnerable code (Ping-Ke Shih)
-
-Changes in v2:
-  - Use 'ie + 2 < end' instead of 'ie + 3 <= end' for the while loop
-    condition to match the existing coding style (Ping-Ke Shih)
-
- drivers/net/wireless/realtek/rtlwifi/ps.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/wireless/realtek/rtlwifi/ps.c b/drivers/net/wireless/realtek/rtlwifi/ps.c
-index 6241e4fed4f64..807d88fc5c6bc 100644
---- a/drivers/net/wireless/realtek/rtlwifi/ps.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/ps.c
-@@ -720,9 +720,9 @@ static void rtl_p2p_noa_ie(struct ieee80211_hw *hw, void *data,
- 		return;
- 	find_p2p_ie = true;
- 	/*to find noa ie*/
--	while (ie + 1 < end) {
-+	while (ie + 2 < end) {
- 		noa_len = le16_to_cpu(*((__le16 *)&ie[1]));
--		if (ie + 3 + ie[1] > end)
-+		if (ie + 3 + noa_len > end)
- 			return;
-
- 		if (ie[0] == 12) {
-@@ -815,9 +815,9 @@ static void rtl_p2p_action_ie(struct ieee80211_hw *hw, void *data,
-
- 	rtl_dbg(rtlpriv, COMP_FW, DBG_LOUD, "action frame find P2P IE.\n");
- 	/*to find noa ie*/
--	while (ie + 1 < end) {
-+	while (ie + 2 < end) {
- 		noa_len = le16_to_cpu(*(__le16 *)&ie[1]);
--		if (ie + 3 + ie[1] > end)
-+		if (ie + 3 + noa_len > end)
- 			return;
-
- 		if (ie[0] == 12) {
---
-2.43.0
+Yours,
+Linus Walleij
