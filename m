@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232326;
-	b=AMETAM24eXmV05spaJxNPcXhHBzZWboPLIkB0zj6rIQMDTHmZho6f/fsBH5A5cLwZjoI
-	 cyXyzYB+MOix0AYkEMoCDBEW01+RYIYJTfryzUZtgurb/9T9s9EsHTQjEq8CJwwZ+uNO7
-	 zwub+2kbAaGP8w046Lbp83N21OnyEDgiLqK/dPl9RNWXi6sGk0SrHCXNfVKku1V9PSgUK
-	 B/mKHocM1veN5jw6yA73svYyyTXy4Dfk2dqdAl3GCC7OIaaiGIbjfLKmIt/tDNwxd4BPt
-	 9dL1ZLV0nEmyHjOVcuOrDG6DiTM4ZW884bR29WafXOMUWEiuz0BPRkP7DhxaCqp5J5A==
+	t=1796232329;
+	b=iyjYUHcRRqNaIRrI/IRy2IOV+XdFkfm9o5yW+yrBEhGaozzHk7d0W3hlO8BoODjxf/i5
+	 1h7j5tB7yMZldjpGt/6xXdYY+QCi/SsRRIvBPDiIUnJKc3bbiI/P9/l98MsZSP1q0Bb4r
+	 Ft3/Otd0fRgSUpWhmgrO+C+/7lE0vfZo+oot3gkkJc3gPYUlpuwrDoIGOj9tp/PnlG8eo
+	 hR8JmtGbIvaH9/QdSh1MsOGv/QcfOH5sTs9ih+Bmu/8ekOITlkbDffsl+8JbEMcGlSPlR
+	 oO5PZl2pNgftpIeFhUcbjXlfmh00zkUqYFfn0ix86PPAq2xTyshDCsl4O6ka7zWEWCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/71/Lm12FZbkjmMud7bWGyu2N/0LpLgwpqnEqdexBnY=;
-	b=YVLd3V9KUCeTqFWkvV8S5SVMeaw/6zGSZ4YcPBSobaF3jDCwgUbLQpyMhpaPRNNvL/jo
-	 wXGU4kLYFI+J9LaoKzj4dv65mBZh5l12FP3/+c2l750pZSHGmU/TPu+Djg198JYgZ0XO5
-	 VyaKTW7mhIU1Zap0h8cuVaU/OXtxHchPzmZ4hbw1Ghhm+HZwp/X3sS04JQgCKavfzj4WO
-	 4PfsNeoMgn4/IeSYyGMURuYiLvmXCnLGp/infpAgnDs5io/RlVpZm82eY5L7Hv8tVKn2j
-	 ZVIrxWCqJltPwvPTI7GH8cWWvKo2Yw8zZFUPqnzOJfqyeHlLD+rsX9AKw7dAv0ccboQ==
+	bh=0MdLgm9fXU152SlfHh3hdf8/ShevilOHoNx42q8iMss=;
+	b=0xANDFK2dz2FCJAGYR0snorW2/8ene8naa0QKEabnwHLo9nE5zCLuriU7eS1S8oW6uxw
+	 LLLuHyua7T47L6DlinIhgB5yOlOC3V4+Rq22O97iwa9e7GAjDDy74tUE+DIenKA/rDvYc
+	 PJj7K0+hFV0fxW/bIl1Ebc/pxB78yFyl8xGrZylVZJfi6LpPzGIUl3xBID0q+K8PCYgPJ
+	 MIi8+Mbi3qZRRrqui85oGQ/RmjEHTNyUVK7YZ6W/2iuJJPiu2YFkNUezUktDN3ZgtVh/2
+	 eLgfjU+pauwCt1TdpGT8qR51ow3lB3lF9CoIdJkOURbfv2qlXvqi/A6aUuPTfoXlU3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUDu5V2E;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qmwx3QvT;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A02606A31A
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 17:25:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65A02606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE55606A322
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 17:25:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE55606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUDu5V2E
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f03eeda984so72505965ad.2
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 09:25:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qmwx3QvT
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f041f88577so72722085ad.1
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 09:25:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232325; x=1796837125; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796232328; x=1796837128; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/71/Lm12FZbkjmMud7bWGyu2N/0LpLgwpqnEqdexBnY=;
-        b=tUDu5V2EO4OIHio701o6wMoOmm6l8S0SjmjOKlRCEB2+JYgm9fTfmPp7rVuyJsASFe
-         oPCefHuG4N6cn6A7GWOoD6njIj9hkAIXKzZogz6XF4Z7Y+7YVZb+eaJ1l2LgfVixl7EZ
-         Nz6L/yShz1AGlDlo0z0eFG7NREJZTupCO7g4sR7Wq0syQha4+rUxJXO32ACEovdiKCD0
-         KXuXUfsOWtgisj3Ms6Xg3GOz2XzDenykqB3bq3249SQdNeEX15dF3eSa/5oxibFON4Ba
-         VubVvLdCGGOwcloIDfSG+Q74RfZKl5+/Iab7QRxjIRi/F/Q8n8J2YZCVn5KgeZN5xqec
-         kOgw==
+        bh=0MdLgm9fXU152SlfHh3hdf8/ShevilOHoNx42q8iMss=;
+        b=Qmwx3QvT3gvp70b8NlnTw9wfrmThbmaqMaKI4qA9YXJUm6kHRgVxzvJw9SRIyMivWL
+         hR9mU6WJYnKBhlh+aZUgboC6RyTmf71rkn9iV4lNkUP1s7vXrHlEwPGndffCJl2BjPul
+         nH6ErW0Y1U8IbVEWS/TcTiH9/PiSE+sYTqSLKjJLRbvmzYIepzoV3OQz7BV/6DIbCLrH
+         ag93uCs1oOc1ku7gwqeyKU5MdOgEVZf1znyal9h58S4O1D6LD4dPlfAteHad3ehF282W
+         eyQOwqqkBozEFatdWiolMRuoylAvfg21IbO95CKYR10fG7vUb6APB8tt+ZKMElhB06Oj
+         AOtw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232325; x=1796837125;
+        d=1e100.net; s=20260707; t=1796232328; x=1796837128;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/71/Lm12FZbkjmMud7bWGyu2N/0LpLgwpqnEqdexBnY=;
-        b=XU6jY9czdrv3bwVUMDxIHWRY/JlEHALJZw9uKk+3i+GCm/mI1AzmOv5QN1hohOD8n5
-         QPiStRt8horNXOM/Q+pBc6vk5SMNAjKFcPjqAUxBcKr4G+00DeLr9ZmZbpy+sWkDLl7a
-         tzF6UAmGItrkprnaRmcSZmPGNnI0H0axxA7VwGRp1YCrwyWCvbx7CxEM6q0EMQQF+p6e
-         p3PLkYSyvsj10BGdJI1uBF6p86GJWGkvhOrVPJ6TRgIs+kF9dKF7qiFljvNoJyjBjc0I
-         6WuHkutIRlGBeazm0Asae90B4Q8kWWG+2ul2DsmP5aU92Tt8PYv8DEdzL0Kp3+UDbDUA
-         YmuA==
-X-Gm-Message-State: APuU4Z/z+eXat9hkoRfJa+oGkljOnJHx3oXPmAgGuZJRO2rE3MzTMrmG
-	/sI56REPf0+DxCWj5Liu0bfJzcuaHjH5PPri1y5otImMcAOaZRxJOP95
-X-Gm-Gg: AZFdTZcM278wvv9GqYbTDbXTQSw1VreyFSzYv/H7vHQBlfraU9kIRUrOopql4JQnrw7
-	XKRP6lqZnCR4xE6jUB/JHGjlGdR6HP2kUwsrA3//WgYhdn/gpQ9IR2xLJYDaaUoHGkndkRBS4Xn
-	etpFwxU8GR+29GcfkX+JPCfsu1jZz57X18lfJeR9BKNEkfZR9Fp/n+6qOnwf1BXDK1C6TtbkApM
-	Od1+hum1kX6PNthm0oxtZ9TGwPT9E+rbl3S6J5fbMIVlnHfeVm6ysPAz8dGvU4gZX92IIpkF5xA
-	x1s2VpzutlA3N7H+/bRJ2ggPnAXSfVRnH7NAhahotUi3x+xf5TVQrI2OW7/00tiY4KZuos8I+kA
-	1N2RMdHvsQAUrM8kXZTomSmDNRrvQdPK175ISGoAqEqKDZuyE93YaylIPYCn0izmaDm4ih9kddj
-	mSheGC7vjXIFzi6FCz/6/KQavRWU+N0leuNEUCtkqZ2s0k/3ksfe0I6B+wXwh4R+auStgd5qf3l
-	whPsNXuWB4jV6Q1db19uw9wGqtbeeaLK+VAPjrDExVnjg90ea9wKmZ1Mh2l+VKIfAtWXnpMNkf9
-	lrDcznbry1PU1AQHcSBwB/ZLHjiDN9l7iioIKYKIvyAXC0k6JdMxFpd26PidXQCujy/C4SdqDAK
-	tBder8oC12X1XuqkEwRC3Ng==
-X-Received: by 2002:a17:903:22c8:b0:2e2:dd98:59e8 with SMTP id d9443c01a7336-2f03ef59ce4mr407447685ad.3.1796232325498;
-        Wed, 02 Dec 2026 09:25:25 -0800 (PST)
+        bh=0MdLgm9fXU152SlfHh3hdf8/ShevilOHoNx42q8iMss=;
+        b=SiaTTCpK6GriMZ00aJIpfXv0LZY0Ge8FRhLoEM7OI5uVonwK80oE4MNX976l+ryYpH
+         lEcEj5vcmUrzs57kEso4I2HNvCoqAgfXOwVsotUYegpf0G1d9vfisjzRcqBlQ6XJTSkx
+         AMQDsAVVpzhwmKrPeb/uhAAGl9yKpKcl+NklBGAj4Oa/Txaj6gyZJWV8KkP2tH8zuMwv
+         Yn5iVPsA1ES6DfVDN85prqxwfEByQBwEM+2HHViFGsGG7fn85zUQ+GYNESypV6UyZyRZ
+         QzwHPlHh5hiTyeL37gm34bHWhF3LmLS34ngEEPQ0sCoPPAWe1AixhX77loKE4EcVyuUH
+         m+7w==
+X-Gm-Message-State: APuU4Z+4+9yGk8z+1JxBgVY/6YPJKIGs0Uk7mpZuVjVGldHEoyazde9M
+	t/yTwd1hWzdhqRNHSEnl0rnILx07phvTiZI7gYJQ6nPOfEVf2rmqeBpX
+X-Gm-Gg: AZFdTZef6dGHdNwc9F4vblq79KTX27RiuBfJYIgJtS4UsPKgQ+1NeEwEtlfqn7npvf5
+	i0anCdU7mi/QDVAXsUb8dRneezWaJ0YjJ2a0IZutlTnOdSVH62HsPD3rIbSTOJ107pmkpArqRhN
+	IFhuFmRh7MDPFhrqaeFbHoHgNS3azGajUJodJLifm5lqsyay2nEJtup8fkyS4Yzef1C91RCM+l9
+	S+1gq2ZOxO/jox2/nFVQhiHyez1shs1A1R+PTO2AyHQt+mwAjtFpmaVR2ofy7nHQ4CtYdy+4yMX
+	gpJl8eKZJJ5i1Sojw9XaMTt7nQyP7tRfBKJM+0R7LD3IRJlotgSNmQBZJi/uGdh+gdX/QbHeNwZ
+	0351eBEwA9JYUcOOtZfvN12amvCT888FJqZ0XIbrlYK08+uGwshkOFSD68uGq0LhKnWbE2pw239
+	qfHsH8vC8KAAzeekfSpA8d/4xyAafjAR5P8WrtCManUipM7GJZJXcHeKrkjvl692nFh1cNNljRC
+	Rzr1nckhDH17heuqA1/b3ep9PDsFpoqVRVaacxzgBiHB1nAgDMJwqlxIP+LdWbUsu9cRtPnV15A
+	dh8wWYMXk0rr7SKii2j2/CvVxoNV4gorZuyg+zYGbA9ttSWFIClHSIaxT7ozBTkPC4I6RDDgxEM
+	zG+mBspgMgGj5FHXKrN2iGwU=
+X-Received: by 2002:a17:903:b0e:b0:2ef:ced4:35e8 with SMTP id d9443c01a7336-2f03f1e0d60mr406040625ad.52.1796232328374;
+        Wed, 02 Dec 2026 09:25:28 -0800 (PST)
 Received: from acemagic-m1 ([2401:7400:c804:b668:2cb0:9e6f:8e7d:c2f1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm153199695ad.45.2026.12.02.09.25.23
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm153199695ad.45.2026.12.02.09.25.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:25:25 -0800 (PST)
+        Wed, 02 Dec 2026 09:25:28 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: linux-wireless@vger.kernel.org,
 	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
 	Luka Gejak <luka.gejak@linux.dev>,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH rtw-next v7 2/7] wifi: rtw88: skip the dynamic CSI rate without a cfg_csi_rate op
-Date: Thu,  3 Dec 2026 01:24:54 +0800
-Message-ID: <20261202172503.1699801-3-hjf3108@gmail.com>
+Subject: [PATCH rtw-next v7 3/7] wifi: rtw88: correctly expose beamformee capabilities
+Date: Thu,  3 Dec 2026 01:24:55 +0800
+Message-ID: <20261202172503.1699801-4-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202172503.1699801-1-hjf3108@gmail.com>
 References: <20261202172503.1699801-1-hjf3108@gmail.com>
@@ -101,35 +101,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtw_dynamic_csi_rate() runs from the watchdog for each vif that is a
-SU or MU beamformee. new_csi_rate_idx is only written by the
-cfg_csi_rate chip op, so on a chip without that op such as 88xxa,
-an uninitialized value is compared with cur_csi_rpt_rate.
+Both SU and MU beamformee flags were set on every VHT chip,
+regardless of the chip limits bfer_su_max_num and bfer_mu_max_num.
+This is wrong when the chip does not support SU or MU beamformee.
 
-Return early when the chip has no cfg_csi_rate op.
+rtw_bf_assoc() also checks these flags. With an AP that is a MU
+beamformer, the MU flag makes it take the MU branch and return at
+bfer_mu_max_num, so a chip without MU support is never set up as a
+SU beamformee either.
 
-Suggested-by: Luka Gejak <luka.gejak@linux.dev>
+Make MU and SU capability flags each depend on the chip declared
+maximum instead of setting both flags together.
+
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
 Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 ---
- drivers/net/wireless/realtek/rtw88/main.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/wireless/realtek/rtw88/main.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
-index adac9b3236..e4d975c2ad 100644
+index e4d975c2ad..d6df7ede3e 100644
 --- a/drivers/net/wireless/realtek/rtw88/main.c
 +++ b/drivers/net/wireless/realtek/rtw88/main.c
-@@ -174,6 +174,9 @@ static void rtw_dynamic_csi_rate(struct rtw_dev *rtwdev, struct rtw_vif *rtwvif)
- 	u8 fix_rate_enable = 0;
- 	u8 new_csi_rate_idx;
+@@ -1614,6 +1614,7 @@ static void rtw_init_ht_cap(struct rtw_dev *rtwdev,
+ static void rtw_init_vht_cap(struct rtw_dev *rtwdev,
+ 			     struct ieee80211_sta_vht_cap *vht_cap)
+ {
++	const struct rtw_chip_info *chip = rtwdev->chip;
+ 	struct rtw_efuse *efuse = &rtwdev->efuse;
+ 	u16 mcs_map = 0;
+ 	__le16 highest;
+@@ -1632,10 +1633,13 @@ static void rtw_init_vht_cap(struct rtw_dev *rtwdev,
+ 		       0;
+ 	if (rtwdev->hal.rf_path_num > 1)
+ 		vht_cap->cap |= IEEE80211_VHT_CAP_TXSTBC;
+-	vht_cap->cap |= IEEE80211_VHT_CAP_MU_BEAMFORMEE_CAPABLE |
+-			IEEE80211_VHT_CAP_SU_BEAMFORMEE_CAPABLE;
+-	vht_cap->cap |= (rtwdev->hal.bfee_sts_cap <<
+-			IEEE80211_VHT_CAP_BEAMFORMEE_STS_SHIFT);
++	if (chip->bfer_su_max_num) {
++		vht_cap->cap |= IEEE80211_VHT_CAP_SU_BEAMFORMEE_CAPABLE;
++		vht_cap->cap |= rtwdev->hal.bfee_sts_cap <<
++				IEEE80211_VHT_CAP_BEAMFORMEE_STS_SHIFT;
++	}
++	if (chip->bfer_mu_max_num)
++		vht_cap->cap |= IEEE80211_VHT_CAP_MU_BEAMFORMEE_CAPABLE;
  
-+	if (!rtwdev->chip->ops->cfg_csi_rate)
-+		return;
-+
- 	if (rtwvif->bfee.role != RTW_BFEE_SU &&
- 	    rtwvif->bfee.role != RTW_BFEE_MU)
- 		return;
+ 	if (rtw_chip_has_rx_ldpc(rtwdev))
+ 		vht_cap->cap |= IEEE80211_VHT_CAP_RXLDPC;
 -- 
 2.53.0
 
