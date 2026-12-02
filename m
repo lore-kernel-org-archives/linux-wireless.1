@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197560;
-	b=nbGEaitYLIkgwKnB89Kuw/Ikh1Gn4Y4lJJMRYXmdiV55lGwxXw8Cqu/4lgGwHuyLLIUe
-	 WqNf4Fp7lxC3JQ2pquqT9gVAqNbl9xjj4ojkMV4h4iB7AUDFl8f4eGKyY91mhsbBQBVSB
-	 DRK0luKwrqKmg5kMCytSpjqdUJh/XPJ0X7eqhY5IKMxxwlS4+etZnnb4vATQy/C2nBY26
-	 jrngIQi/yEyQnlyFdjklec/7vl7Fs+Jl2kK/TTGFmip5DJuxPrttCOozIOlTJ6Y04ZWOJ
-	 /jCg25NBW/XEaCG80Y5p/zPYb6+ymF35Q5PGYaBGgX0e0DmaLmEhskRlbgw6czGF3Xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mbE7dzs4KtcJFCvs6Cb+IBFdmJ6aKVaqviei7u/tYO0=;
-	b=YvUwGE0UavWU1oF99kLFMIrIXgjqVmQ6oTckzDBOf9wDAfStfRlRkmHKpffIb/LpTKq6
-	 XbhBKUsUV/H2jttPOjtY8/BS7Ut7523sk7L2uGmjZhRW3dCdojyVZbVeeeG5ylOkPiw73
-	 TExc7pQaEo2t9CEOHz+6LYQXrj5tfZyfCjAnRM3WR0lEqNoFNC7xB0CRbpoJ2ZK0qpv61
-	 aVnKvjED2Odrd92Ca/rj2HW3uOf4N66ddkx+WjQ5Z9LSgLVSBpl11vpI0MF4qUwT68ZnQ
-	 4npZmxfAImaBdcQ6clkqwweHcI+S1YXI1k/d85pLVLf2Iiiso7zFI1OiXMtrIHBe3yQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzzimsZx;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796197956;
+	b=sE7Ztu6F9W4rQ0kyPaPZxJx4O7mCoHZnYteHPLocHcEpEJqMcM224T6Vm7kRpgihdNpH
+	 IgYlCY77m/Dj210K2q05TQ2klJc3BfVjYue1T7tQ7xpgXVdiv3kGWu2k4LWbGmMxSjN1L
+	 HmWMEiM7UwIEJH+Cw0oxjpSYJySolg0P0kUtbw3Ryn5A1sy3e+IlcePboS0lUxb9shhLC
+	 LNDriY4GCcECRTwJxG6K+P02O/qAcnJ9ZkqEGeg47CfLihwpAVy3+xr0lukNQGobiJseO
+	 d9ZPLVkHCpwR+4kgo9Fd1crcAG761xUP49WIpH3IxeRk4WYSa+5j2SZ9Mg5idIWKp+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197956;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hc83V2oZ9/G1DSzexLaUay+wL/uqWQhrO1H9YIiOZfI=;
+	b=U7xykzQrNj7U2mwYKkt+ySoQ7SaWN/qe415hk41SPw00hJGkqo9ZNU9y/+4gkqJPCzVJ
+	 gDcsTePmJy4JRAaW7rVLXcWI8fCTIocuDQbHNEFbrfADMX3v3Ua4FkHeO3xMqIddlFkRd
+	 aa1qqms6rMwi5cmnbZTYMszPjkpIKKsIRaCIC4juBCVRkxhKCyvNNPFcSviu6qsa1sxeC
+	 TmLykYVD29xtklC0YpxqXfHHhWAFNbM0DCXm/DjwoR75csK4DOf37SB29tU9lHlXjpGHS
+	 1nTeMC2F3mn5/Fpuh4b5LwVbNqWfp3d78er1RLvXL6BoRhAp2O7xZW6A93HfgEa2qDw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHZle5qE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E512606A31A
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 07:52:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QHZle5qE
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796197956;
+	b=IqDHWlkNJLe7FpAT8TUxU6hhBuLbanohgmoOLc7YIQjskBBsLHizSSytBDJXC8b28fHQ
+	 XYv8e7Q9Nf+PNasOi1QLxz1aPV/gq9mLqvia3H/b2skEBfPzk2CK6VC421qNe/4Ub+jsT
+	 LWVhJbEQnYp6yfXxBGBYIiAzbWsN/jws7n8CWjf8/Ipbv9TRmN+y5vIQTqeU3+MeNlZw2
+	 ohnS4nuvE2rdQCRN4o3X6p5YuzxyyBwK43OpwjAFfN8MuPKiIRTsx6uXZrP7k7iNzf2y/
+	 3wtTCn4AZ1AEIHIwm6BgAoDyjiTVqmlZwHaYUq6B8vWWwmCK1ySeUXcoz7C6mnkaM3w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796197956;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hc83V2oZ9/G1DSzexLaUay+wL/uqWQhrO1H9YIiOZfI=;
+	b=k/1PmUSn2J0xvYydy67Y1NfF29QvVAlXyWHHhvOzKPcc0Kvtp4rXpVxIDvS9X37pdSpP
+	 H1zRmdjB1vOLbmf2pc3FFSR+qubWTSC4z6ZzrsjTsTgqJpwYIOyFIGY41aKMtUG7xLvmt
+	 +PrKp2YOrb7t8HjseNG1fbrxShaGMIfksMTFFxOMr3iuQY9vRTxUt+uYm5syBWe2wgAXW
+	 otIImbUyVcxWnCzc4xDB1FAP5HjnYcIMvh9xpvv3ff9QZ7gvelMTLwXLQLCLSphRodUWC
+	 b6OcMMW8SY7FfTZ04gTMSKoyIFXEAFX3S/apD6PGJEjOs4nuVY/PzvRKTuwQhwymORg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0509606A31A
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 07:45:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0509606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzzimsZx
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so88830685e9.0
-        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 23:45:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796197558; x=1796802358; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mbE7dzs4KtcJFCvs6Cb+IBFdmJ6aKVaqviei7u/tYO0=;
-        b=YzzimsZxS9OZlUbihpXWl8PRFYcJ9qc59m2tEt7ZZxtcbTgsJ7y9wWBV5JpsNgBezQ
-         KsDbwhp9ZWW908jsdzVtTDfH6nH2WwRdCdijMXiYaAo+bIAXb9/0xlT5ZKLmwRoI4sZB
-         Ce7HxREg6tzukX8KWMmLpefLCtKmi9Be1ulOLyf0tBBioLJ66iOkQNVGabIflk1tvTnt
-         c0Lhvngp+uct1DGZ6AufIkTPO0fwVfhe8Oo3oil0Zua1JowjUZ400iu6b0o+fuH1/tP7
-         CHpjascA/KtdbURRxUUJJfhM0VaVoq65IqGaQihnhbdtzxw3b+Z/YhRLLfLdy1g41t++
-         iAjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796197558; x=1796802358;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mbE7dzs4KtcJFCvs6Cb+IBFdmJ6aKVaqviei7u/tYO0=;
-        b=uIW7b2ak3D7uALP27mdhr0jSpYl2AAZWgNAZ6p9fyppweDz0zcPQGMiHvDo9m+Wb5S
-         3PTljss8eBo80QCt5N5UyqevxQHRuORaaRl3fziEmPFUVin2h54mIG5gYvPae3cjGj9J
-         /kgpBu4ox5mNPzlLz53BgxIBjcAoYH4pQor91/Ldmv7geM7LXGMtJqZFwEA39iHJ0hJC
-         MdWPBIQGqGkr+l9ohM9Y1rNrtX2hizEvGZPyvQfXBRh5L3QWEywdZG95l3N4+Xw6q1Mv
-         on9QoJLqkM5C6HyeJyEC1+/ukIE1Bm5MMh7Ku7hqwye7KJg6nEKYhhJX7MP0DBUQEHQQ
-         Nl/A==
-X-Forwarded-Encrypted: i=1; AL+hErHeJm4tVsZhV+MGGRis9Ppox5mDEIl6hn17Vxq984ilEMKLJWbraM6dpoiJ8+1S1khjEFZ5e2OhttCxU6EILg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+OeEEjLCS/rL/wQHhJExnAyt1lyUu8rzm1wwzcxgXfnAJQWRJT
-	n4vpbA8DWtTY0TD1eDSYx10S/FXhOqGHR7DCWfv9zQXlAg5nxvjCxkxa
-X-Gm-Gg: AZFdTZcx8KHla6S1exa2LWHbjbHz7LFFq4xZOhl0n8juYF9zcoYs0GS2tHU0gykVyBH
-	8SSOsBNttTG0vrVBnvqN2Kq3su54aUWW7kairc50c1DYMjBVUuL4QlwLGBzY3sMmQXqwSZxXh1I
-	7YBq1eG2Adg6opQRICCxk8wPUe0MFUJZhNumjM7kqrwmGhQTVnkd/0VZTt2bPqaaPW2SgLXJmDB
-	c+AucfgEk9FiPRUG7G1iXrgeweKKc1rc+PwY3wSjL+QE7OwHfhC8628CQj4TQ6swbqWl1L9V7xx
-	tsXWgtGyd+tESuLVyve5NDeBPd3zIWqMWaOs6sQTdCeH4eTj7OTJRY/3zr50nuQSw3pPujlpB8P
-	k7/nVlxE5PaSFXfD31AL4CUdel5PI9t30x5pz5u9Pm37JLpTQmCHIqbeRZAif/NqLTlU0O43Ye8
-	dfDKRKHD/9rYo2qVKOsTJPc+BgwaIb23+XJPkq065G08S/fGmpAsdyyd7CFo/bP82FAcqgAqcwE
-	HX14y4SUfvAYlNIf2GSsdU4q7zzle4mD2HJC2Qs63+a1pHfvEZh002rAtYqgd3CHinEjx30Bc1p
-	QRqJtZcRyM6x/bBzOE84ZS+ZqollE9sj2tg=
-X-Received: by 2002:a05:600c:45d4:b0:4bb:5df4:685b with SMTP id 5b1f17b1804b1-4bb88926da4mr793902785e9.23.1796197557796;
-        Tue, 01 Dec 2026 23:45:57 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1695846025e9.14.2026.12.01.23.45.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:45:57 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	Jes Sorensen <Jes.Sorensen@gmail.com>,
-	Martin Kaistra <martin.kaistra@linutronix.de>,
-	=?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>,
-	Shreyansh Khajanchi <hi@shreyan.sh>,
-	linux-wireless@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH rtw-next 1/2] wifi: rtl8xxxu: keep the A-MPDU session state per station
-Date: Wed,  2 Dec 2026 08:45:56 +0100
-Message-ID: <20261202074556.2513620-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <5be7b26350544a1ba31468e188e40e53@realtek.com>
-References: 
+	by smtp.kernel.org (Postfix) with ESMTPS id 9FBAB1F00919;
+	Wed,  2 Dec 2026 07:52:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796197956;
+	bh=hc83V2oZ9/G1DSzexLaUay+wL/uqWQhrO1H9YIiOZfI=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=QHZle5qEq3Hz9jtk4zYkruIsF5euSsJkmOURMxbqtG0EOv5N+zaoPzSww7eSZbVqj
+	 xHoRFEQd42XnnhGQtT51ef+cGu7UnxcUKGL0yb0cNuT13acmx8V8N078C+cVwx/K+D
+	 xQx/oGF5+nGy3BCSHmZ3/fPAL4mMGeCdIuU9uR6Utm1emyE6wjQeG/hqwwZKqRQP0E
+	 oDYHjEo4QzRvZx0kyc/O/rIxAI6cnk7hRhdoY5iw2fnwT/N/Z+n0g4yGucCxMHl61V
+	 uedL2aMXsEKMMtjKWUK3yPfT6/4SEsdSVLPnQDCn3SIsG9Dy+iTHfPFKizUA4QLaYy
+	 9rmucBnDJX9bg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2C1394F2E7;
+	Wed,  2 Dec 2026 07:52:35 +0000 (UTC)
+From: Zichao-xu via B4 Relay <devnull+xvzichao2333.gmail.com@kernel.org>
+Subject: [PATCH RFC 0/3] wifi: mt76: mt7996: fix TX stalls of MLO clients
+ that switch links
+Date: Wed, 02 Dec 2026 16:52:33 +0900
+Message-Id: <20261202-rfc-v1-0-eff86f0bf9e6@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,32 +84,97 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAEHOD2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKFblJasa5hqZGScYmGRYmJiogRUWVCUmpZZATYlWinIzVkpFiJYXJq
+ UlZpcAtKvVFsLAJrEZ2hsAAAA
+X-Change-ID: 20261202-rfc-1e223d88d444
+To: linux-wireless@vger.kernel.org
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-mediatek@lists.infradead.org, 
+ Zichao-xu <xvzichao2333@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796197954; l=3342;
+ i=xvzichao2333@gmail.com; s=20261202; h=from:subject:message-id;
+ bh=wR1Az5BxzweA6gGPaecVR3HX7i4kdCrJep0k/XTmHT0=;
+ b=64/Xt70ckD20ROyhgFh9Qw15t/zZobhrY8+ISDuMCD0vRSsct2npmuww2BpPtyYpsNtNKl0SP
+ kjV4+bIWVy0AA6Jh9eVovMRtmMza+yBCor8G4STxXop9KROckjY+pv1
+X-Developer-Key: i=xvzichao2333@gmail.com; a=ed25519;
+ pk=4y2PCqVVaZTmU/wzky/gd6WColWnjFznkFN8fXd+GMI=
+X-Endpoint-Received: by B4 Relay for xvzichao2333@gmail.com/20261202 with
+ auth_id=1717
+X-Original-From: Zichao-xu <xvzichao2333@gmail.com>
+Reply-To: xvzichao2333@gmail.com
 
-Hi Ping-Ke,
+Hi,
 
-> I'd like to treat this patch as a feature. How about you?
+On a Banana Pi BPI-R4 with the tri-band MT7996 NIC, running a single AP MLD
+(2.4 + 5 + 6 GHz links), MLO clients regularly stop receiving anything while
+they keep sending: the backlog of the station in mac80211 grows to hundreds
+of frames, the head fid of its AC queue in the PLE (hw-queues debugfs) does
+not move, and only a disassociation recovers. While the station is stuck,
+its backlog can also fill the UDP send buffer of dnsmasq, which breaks DNS
+for the whole LAN, as reported in openwrt/mt76 #1195.
 
-Fine with me, v2 drops the Fixes tag.
+Base: openwrt/mt76 master 10be1829 (2026-11-27), firmware build 20260721
+(WM/WA/DSP), clients: two phones with 2.4 + 5 GHz MLO links, one of them an
+iPhone using eMLSR. Without these patches (and with earlier attempts that
+only looked at the PS state) a station got stuck 12 times in 7 days,
+detected and recovered by a userspace watchdog that disassociates the
+station once its TX counter stops moving with a backlog.
 
-> At first glance, I'd check IEEE80211_TX_CTL_AMPDU by rtl8xxxu_tx() and
-> concrete into ampdu_enable.
->
-> But there are many (tricky) conditions to ampdu_enable. Could you help to
-> check if it is possible?
+I found two ways for frames to get stuck on a link the client does not
+receive on:
 
-It is possible. Besides the AGG_ENABLE bit, ampdu_enable turns on RTS
-at 24M in the three fill_txdesc functions, and today it is true for
-every QoS data frame to an HT station. With IEEE80211_TX_CTL_AMPDU in
-it, the frames outside a session, such as the EAPOL frames and those
-before the session starts, go out without RTS unless mac80211 asks for
-it. The vendor driver of the 8188eu also turns on RTS for an A-MPDU
-only. I will test it on the RTL8188EU, as a station and as an AP, for
-v2.
+1. The data frames of an MLO peer are mapped to a link by TID parity, so
+   some of them go to a link the client is not active on (patch 2).
+2. When the client moves to another link, frames already queued for the old
+   link stay there (patch 3).
 
-> And remove the comment " /* (tx_info->flags & IEEE80211_TX_CTL_AMPDU) && */"
-> by the way, if possible.
+In both cases the stuck frames count against MT_MAX_NON_AQL_PKT, which is
+shared by all links of the peer, so TX to the peer stops on every link.
 
-v2 removes it.
+The per-link PS state reported through PS_SYNC does not tell which link the
+client is on: for these clients it toggles on both links together, also on
+the link the client never sends anything on. (mac80211 does not see the PS
+state of MLD peers at all, see openwrt/mt76 #1196.) So patch 2 uses the
+link of the last unicast RX instead.
 
-Mehmet
+Testing so far: with patches 1 and 2 the board ran 21 hours with one stall,
+the case fixed by patch 3. Patch 3 has only been running since today, hence
+RFC. I will follow up with results after a few days.
+
+Questions for MediaTek:
+
+- Is the firmware expected to keep holding the frames of a link while an
+  eMLSR client dozes there but is active on another link? Is there a
+  firmware mechanism to move such frames to another link, or to flush the
+  queue of one link, that the driver should use instead of patch 3?
+- Is the PS state that PS_SYNC reports for an MLD peer meant to be per
+  link?
+- Is STA_REC_PS_LEAVE valid for any peer on MT7996 firmware, or only for the
+  4-address case it is used for today?
+
+---
+Zichao-xu (3):
+      wifi: mt76: limit non-AQL frames queued for a sleeping station
+      wifi: mt76: mt7996: steer MLO data frames to the link the peer is active on
+      wifi: mt76: mt7996: wake a link that an MLO peer left with frames queued
+
+ drivers/net/wireless/mediatek/mt76/mt76.h          |   1 +
+ drivers/net/wireless/mediatek/mt76/mt7996/mac.c    | 111 +++++++++++++++++++++
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c    |  68 ++++++++++++-
+ drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h |  18 ++++
+ drivers/net/wireless/mediatek/mt76/tx.c            |   9 ++
+ 5 files changed, 204 insertions(+), 3 deletions(-)
+---
+base: openwrt/mt76 10be1829783cff271f5e81111258387a72b5192b (master, 2026-11-27)
+change-id: 20261202-rfc-1e223d88d444
+
+Best regards,
+-- 
+Zichao-xu <xvzichao2333@gmail.com>
+
+
