@@ -1,100 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796208290;
-	b=xP4fu1MMJ5f8W0MXyggccJHWoGGIGutS6oqZc/Oj06lZAZRop44eQixV91QtOBK7G9Jm
-	 XueuHHPCaXFkd+d6qhcdw6WD3v7rq3YWYaPR1FRBhR4YmEBfj0yrJbH0ijhXy7VUkevHe
-	 B5JdcWT62EOypLB2X8Byybf8URw8o6/QIvkU+lXZiGO+9s4aC//QvxxOmBBuB8PafZMLk
-	 DLO5Uj35rd5Q++X9v5HdeaM6mYzsDKuWxRwWJApp96WOzV9gace+X18cLiwC51zrwT8Ps
-	 iI1eHRCJTkWoL9FYyGw0tcKMS7RKqnXvd7d5guxLI2dPUsEk62+0Z9HXoiyrMfKRiWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208290;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796209085;
+	b=wECok7nWQIPixZKM5fYrO4JN9Mkx/rxo+Ltoprx+ye47TpO6N2LaQ5OjJWlxv9Za/9MA
+	 zXJaTHyp7KKRhTWUuU+uN6GrpSs6Q3nm5XaFMfMooSgVUrB3Cmt7XUBfnLFWicS46wMeW
+	 wDTkZaR5HUY4kpwKoehLO0rcdcsC2nKcieSyYESCeZI1AI1mxjezHZgKswFzgblKJn8AS
+	 ArNMVsdKKUHG7ZqO1wtxiV5XGhku2iNFYBFU0TGwtrPv8N9c6DPamIqVyV9LbvAElRdox
+	 +DlcOOk+fAXfOcg+X/tWbkQl4XzumqG9nHoZqrxvt5xbE02bqFMt2PIf2kl0cDBeIRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209085;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Ps4MPYpLn5RETAIkGVeiNVb5lOg1bYw0FMfBrKrN29w=;
-	b=bzC19xIwswgQRt5qYT3E6z2nloQmQ3Pa5SSVzrkdH4LDmDjVZA2ZbjwasjnJXmNTs78Q
-	 QWRnuc3XOtboytJKp+TR27byuwBCfxJTc5kR2vnX2zgPBK4iBMMhzEd/NJuzKkImIk88R
-	 DxCjaDejDREKlQ/NcWtCIhJtjjkfLGPHWOKigPVzNePVROFQuQd5b5mvhhVJdniZlmgOe
-	 VBVYEAXMDeGGnaCwkZCgdpmkFtKVtM4H7bF8lWeMP1wE65jIESC/JwCvLA2eWcZ84VPaU
-	 WQwSWdq7g4dzc1SOJZwtJAelmJjFUrSNCZkb2u8IDqwAnZ9v//JAgvOMo/unPAYJpyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VH9Tm/T6XxeUwQo6lzPGI+HwxJ1tH468vBNBT5k/V3U=;
+	b=2KYD53EB8IfRD8iv1IBbk+mzTSwbGTNPVNP55W1OwxYU7QWAeSpJH9NcK2jS3a1+ewcG
+	 L2uZV7ZoDAv93CuK2O2f83isRHt8SQzXruUSzwEi4Am2OH62I+bGzdft+5SJoz0DEBSKj
+	 WOg946gtVK9nV85u7TIQvxcaRIEu2YXHUm+zT5U5wHdGxvf7R4jYz5+Npes1heEa/Nvg6
+	 reX0JImMZ3241GX0aQX3AGNCy/4MqN+pjLWbvoGA6JA4PVnD/0uWZ3MyOkgENesaM8P2J
+	 WvrmOsSkpWIa7bgpw0QsMw3OtS70bqug8tSlRuSffPG0KwYg79nfKcELphAXlF23uKA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rubOZVJO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ww5K96nc;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95159606A337
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95159606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64B8606A32C
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:58:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C64B8606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rubOZVJO
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-46556b9e02cso9478340fac.1
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:44:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796208288; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Vd9FP34J9dvlJeSSlLQY3i626Y3xZb7nZ7FPGiiTzz+YLg0jORQLaPyYGjstnAsPvH
-         twsV1ebkWzeBHx7FWhbgRcFCHcnfepGRIRNdUV3v8egHkLJvCOAf7jG7wJuLmQztKp0s
-         BlnLv+FrGXvgMcEmNYc+n2IDOHMHBBj848pNvkoWENn/clExYdwAP60zjEqkYGKsIOSO
-         7lRIq0FVteC1gXbnYi2bUz/za9htw4TAjmez9AwOX7rwTKGG2P2eb7vUhYvlB/b1fQ8t
-         BmAEVpHrGsF26zUuKqRBS+xVKly13tfHJjGvnj803zC8OO1TJjMCG6x7jZcFXp/1ZDnO
-         faJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Ps4MPYpLn5RETAIkGVeiNVb5lOg1bYw0FMfBrKrN29w=;
-        fh=HO3bNZ4bO5cY7/jGYcf05M2jIdI+Izft8AYIEv5JPw8=;
-        b=kv6mgVAdaqx4eufsGK2IppTeKW1JrytdgafTgaUEtpWJe4YDtURvJvJPSiQLdA2BHH
-         XEM7bOqm+XRTIcC1+lTd/8fuUcO3MhtTYCns0NJOpfSe4yv/87kCOxse2OwahTWexSQ2
-         hAO38ZpfJpAWwK9l7med+Hz+b9ouB8DjKzN+VPJUA1ngERsmf8y0rf9EjtqUIp5nj+kZ
-         EIIIGRGlvU6hDuRwrRuHF6YMuDWe8CIADKxfncvaqV7JH8CD/IrReiZviaMZWvjDKG7/
-         uWWhN3UoFyKvBy/GctMY4RnpVHpgO9gHfZPUCwtr2vS6GI0f9VIoeGhaxbZ/fdZUuRR8
-         mHyg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ww5K96nc
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so88171455e9.2
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:58:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796208288; x=1796813088; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ps4MPYpLn5RETAIkGVeiNVb5lOg1bYw0FMfBrKrN29w=;
-        b=rubOZVJO9uvlH0jganNiQNVOPgBob5itRjtfmrR/H4mz+jCWJ4Q6b8PH/1VopE8P7W
-         li4olWi1K8oyrwJmTQxT1KV9rYNkuYWByrAdc4KVcZckQ8H8Ka7euQM3X6goV+XOolem
-         ZBgGrUvb7pi7z8g4mf3mvJotr39XBtC7DKLu9klO1DN7+Oae35HVGyJpcXeNx3+X7NcM
-         QdlBGO/0AbppktntwpIj7xVHL0ihZyNmoYbtCfp9sKxMdg/3lw8AS4B7JH1E7ZtmDsQs
-         h3mc3X9fXIXzcNJMOzDSCGeEoYRnfFLCLjNuaOfkobthErepR9g7470StrAZGg467pn2
-         dzJg==
+        d=gmail.com; s=20260707; t=1796209082; x=1796813882; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VH9Tm/T6XxeUwQo6lzPGI+HwxJ1tH468vBNBT5k/V3U=;
+        b=ww5K96ncJ7Jc9D9+f+lngwvGAtt4EudE5lDCs7cPuGFIp0RVLp4RACGji0vv+lEKdb
+         hYFCr0lXvWcVDpU5C3KzpZZyUBEtWN53BlZCYk+RErrqtg/BDVtXlKba+Kqm5l0gKzfb
+         T1ZGhuGOh1E2Ilq2Qvyxw67i9g5oLlFDhucmJmwZtJyqEruaJhKchaOfMpIosn1/aBQi
+         ywE7+M+Q5IY6pk9ErWKz5xrqfJT8hSqGsVl2L3aqlTFVoy8lSAstY2E0G7U9m/LEFOXy
+         8+mgNkZk8MTo0qKdUJQ5Khx8h2KpEK13tJAKDV8g0xA1dSBGtqnh5DB6yxfyh1Hoe+fR
+         eEFA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796208288; x=1796813088;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ps4MPYpLn5RETAIkGVeiNVb5lOg1bYw0FMfBrKrN29w=;
-        b=iqC413E+Cp7t94AAwBLNAg5aJmIoK4U/WLEjSOMtZnjzuVYEiXSsVa5e9Yr9Zv+NBP
-         +XxkuuLbngxpQbpDYPzbh5HQxUwLCAOx38NPdDEelzJyXC+m9aQu/A7IUD/KRcWv+sag
-         yd6lc2jhJVbqqBKNLaFLc5+21BA+XnT2GP0y+iy/ombHovZ+MAaAg8VI28VX38KYeQRE
-         OUT+c6okN3mbJv/ljo44FFUmV6hAW2PumWA3bnr8x5xR8OOLru2xtNZe4xm9Tm4iBdbv
-         4Y7WTM5OssDLHT+B+WUsTD5O0BW0JBeIKjkATPNo/Ta0Qj7bnfJMqv4vEyn6Ulnku7XR
-         GGSA==
-X-Gm-Message-State: APuU4Z/2OZTVQItXpv3JlCxAx2AuY/Zv3wPiqmrADOKHak9z0pQZIvYj
-	/1dz1bO3EDQYT7rjqg9d2WkBzaqzqrI3xV2r4G5BHOZoUQNyX2TyFJXzm393fgl7U+rLK+0x6Cw
-	otG9weL8bW91pppI2I5hJdtZqexMyebU=
-X-Gm-Gg: AZFdTZcxl7uEWyLZqSMo66eRpBc3IW+V78sMgDKBTz62QkUwY8BEkrZOw4UaX3Vqnih
-	LXSeTmLnkg9bf+66UKYAzAoJ9aiHi2Z3NRRU8EGhgdKGCqSoBRxm0k7seyp825H9dlPG/0zZ7I3
-	lEYH4HS029pmI1ly/rTht5bFuBfSBN44+CYIHdmjaFr6T0yM0/tiOlAJKDcje0rDR95N/egxR0s
-	zX7FNk4ivUbY+pgQUVtZWHu7zz75RUQPlW+hXgJemQHi7rfH0L1LNd/RuejqccggHpOaEw6LA82
-	26mbDjLqq75F82wR9o83eXfmMFkS0kA3KfsBfMcGEpz1Z/6fwnzZUdpLrhOfcvncNmVC8WZlf1A
-	fiJsPzHCOViEXfuBGzKDA4zrZj4FN07sLgtGKyV4aEbA1R6OS9b+ZZCLt9zXRa3QyPVzp7K1L3Y
-	JrMwKoka+4uNaMsdyMP/ixwYtTnEGtCVQNvAFhVEsWAAhdyTZrLJ1uxdLJOfC+3L4rTsGeIVZdl
-	iVsGyitcsqM
-X-Received: by 2002:a05:6870:3516:b0:4a6:d389:ea78 with SMTP id
- 586e51a60fabf-4bb3b977e65mr27885200fac.34.1796208288493; Wed, 02 Dec 2026
- 02:44:48 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796209082; x=1796813882;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VH9Tm/T6XxeUwQo6lzPGI+HwxJ1tH468vBNBT5k/V3U=;
+        b=W7O/SqULqWjZGl6/4YkPTvsdAeUUGgPpSwjGqbRaLiAcLahSaD1n5CHDp+kf22qBhz
+         +RDCfSLqTi+nseq1zz2q5AGFa7BGqx+TvHbS+mYUSsyOSt5rvR3ObfNafZLK+xGHWYvm
+         dcjPUcXAMvFH+oJPHlgObZl5dJVp/uObUgwPKScjXhX7x2g/T272xcqHR6EQX+UMFkyB
+         7fq16EwXkZ9dBPoEh0pLYaX0J9lCwY6jwNXkmqmhCHEPAulWXprD0AKh9cUHyW/5/n9s
+         tyxh24xPa9b4XDr+RLtyqQY1ixP82696PTI3Uv0Pmw5p3cEf6sSSa5bk++60U+/Ve92y
+         3kiA==
+X-Forwarded-Encrypted: i=1; AL+hErEuqKmBOvqPm3+4ycxRqaxAC75D+gchK1oq8TLiIk1zZq0zCLgJrnNq1ZpQYiWGQ6yAX3HJDd5OuOjiLWw4ew==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XOH2T/sTSWEfyceQYfCm9WDhvUBahYArGMa8xSos5iPyS+/wR
+	D05s0+hSU9mjDMIFji0xihdIaEpjKlolzgc/0d88MOzxOSG+Ypi1NHTi
+X-Gm-Gg: AZFdTZdU59XzGFrj4bgC3A2Nm4rhXYE4ISnnPs553ODEHhzU2SFDHPEgH3kpP4l3g5W
+	k/7YOJWsMYa2kbLiMmX+lRR9mKkQ/khSFvoUFqr9h2TjHFvMR6mtAVGJntYxQrOKDH+B3mcz1pC
+	ZGTAHBcmS5dJM5LFByCr+R98yBgnAIIsxRNys1OZPuQ4/swTYKl/Dvz4ep7pafSMHCkg5Dho3Cs
+	ePHxRDvmkCbJM5eqyikNZoN1z5GtgTZUrBus/+FxOPh6h9AxXPl7sM0wVBFrb0mT1+Rlh8x5Vuf
+	zML7xFr2P+5wdUq2Db1z26+skmJcyNQ7bNHlL0MsabLyJmFaGghc+OEVt504vMty7b/l/DeXm04
+	gf5quFfhLh4nd74iX7jor6aP+XXHusaF2Ub1Zl2pYtHLPbA7uekwZV8PENMyqFqFC8jfNa/7Ibx
+	VUSwjqDyEy1cevoyp7nKw9OHz+qv2Mlw/JMuOEZJOsH/1in+0Hp6WQ682Sd7llg+aLZwpSGxosK
+	YDkm+piG+yfrUTmbaGE/zdXdsz4rh6eX7Y+CbCgPBB5T7m4VAlKECmb25cmzg1gpH8pdmW/7pTw
+	70DpwVA/j/GmgGUYwbCa7DzGyiIYsgOu85U=
+X-Received: by 2002:a05:600c:a08e:b0:4bb:647d:dabe with SMTP id 5b1f17b1804b1-4bb887c3afamr838579595e9.3.1796209082011;
+        Wed, 02 Dec 2026 02:58:02 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm902211745e9.0.2026.12.02.02.58.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:58:01 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
+	Martin Kaistra <martin.kaistra@linutronix.de>,
+	Kalle Valo <kvalo@kernel.org>,
+	Taehee Yoo <ap420073@gmail.com>,
+	Andrea Merello <andrea.merello@gmail.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	=?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>,
+	Shreyansh Khajanchi <hi@shreyan.sh>,
+	linux-wireless@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH rtw-next v2 0/2] wifi: rtl8xxxu: A-MPDU sessions per station, FCS
+Date: Wed,  2 Dec 2026 11:57:58 +0100
+Message-ID: <20261202105800.2584278-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,94 +102,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202095833.1645785-1-hjf3108@gmail.com>
-In-Reply-To: <20261202095833.1645785-1-hjf3108@gmail.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Wed, 2 Dec 2026 18:44:12 +0800
-X-Gm-Features: Aa3M54rI3jgcftRgGTl6dq5zkjWEoM4cJT50BBzwr832jojVFNVhWXLFNFxAke8
-Message-ID: <CABOQOSUDbWW5xsXZ6=cFXvmpQP6R8w-Eu+F0SKNG6DhwMg4Vow@mail.gmail.com>
-Subject: Re: [PATCH rtw-next v6 0/7] wifi: rtw88: extend 88xxA support
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>, 
-	Luka Gejak <luka.gejak@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Please ignore this patch, I had missed adding Luka's reviewed by, will resend.
-On Wed, 2 Dec 2026 at 17:58, Ho Jie Feng <hjf3108@gmail.com> wrote:
->
-> This series enables HT STBC transmission, VHT SU beamformed reception
-> and carrier-frequency-offset correction on supported 88xxA devices.
->
-> Tested on RTL8812AU:
-> TX went from 136.0 to 144.2.
-> RX went from 215.5 to 249.2.
->
-> Changelog v6:
-> - Add Acked-by from Ping-Ke
-> - Fix reverse xmas order in beamformee commit
-> - Remove casting in cfo commit
-> - Describe what bit 31 means in the AMPDU commit
-> - Link to v5: https://lore.kernel.org/linux-wireless/20261127180034.1058591-1-hjf3108@gmail.com/
->
-> Changelog v5:
-> - Rebase on latest rtw-next
-> - Beamformee caps: drop the support_bf check, so support_bf can
->   still be enabled at runtime
-> - Expand the commit messages
-> - Link to v4: https://lore.kernel.org/linux-wireless/20261115114336.1739863-1-hjf3108@gmail.com/
->
-> Changelog v4:
-> - Restore "wifi: rtw88: correctly expose beamformee capabilities"
-> - Add a patch to skip the dynamic CSI rate on chips without a
->   cfg_csi_rate op.
-> - Describe magic numbers
-> - Link to v3: https://lore.kernel.org/linux-wireless/20261112173246.3201729-1-hjf3108@gmail.com/
->
-> Changelog v3:
-> - Remove EDCCA commits since it causes problems in some situations
-> - Beamformee: gate on spatial streams instead of the RX antennas,
->   in case an antenna is disabled
-> - Beamformee: writes RTL8814A use rtw_write32_mask() instead of
->   an unaligned 16-bit write
-> - Beamformee: drop the chip ID from the debug message, style fixes
-> - CFO: add RTW_XCAP_MASK to phy.h
-> - CFO: use 0x20 as the RTL8814A crystal cap when the efuse is empty,
->   following the vendor driver
-> - CFO: add comment on why min(...,2) is needed for rtl8814
-> - A-MPDU: set BIT(31) of REG_AMPDU_MAX_LENGTH, like the vendor driver
-> - A-MPDU: limit RTL8821A with IEEE80211_VHT_MAX_AMPDU_64K
-> - Link to v2: https://lore.kernel.org/linux-wireless/20261031070950.425176-1-hjf3108@gmail.com/
->
-> Changelog v2:
-> - Split correcting beamform caps into its own commit
-> - Adjust EDCCA threshold on scan to avoid high latency
-> - Link to v1: https://lore.kernel.org/linux-wireless/20261029055212.84711-1-hjf3108@gmail.com/
->
-> Ho Jie Feng (7):
->   wifi: rtw88: 8812a, 8814a: enable STBC for HT transmissions
->   wifi: rtw88: skip the dynamic CSI rate without a cfg_csi_rate op
->   wifi: rtw88: correctly expose beamformee capabilities
->   wifi: rtw88: 88xxa: receive VHT SU beamformed transmissions
->   wifi: rtw88: prepare frequency-offset correction for more chips
->   wifi: rtw88: 88xxa: correct carrier-frequency offset
->   wifi: rtw88: 8812a, 8821a: respect peer A-MPDU size limits
->
->  drivers/net/wireless/realtek/rtw88/bf.h       |   7 +
->  drivers/net/wireless/realtek/rtw88/main.c     |  17 ++-
->  drivers/net/wireless/realtek/rtw88/phy.c      | 109 +++++++++++++++-
->  drivers/net/wireless/realtek/rtw88/phy.h      |   8 ++
->  drivers/net/wireless/realtek/rtw88/reg.h      |   2 +
->  drivers/net/wireless/realtek/rtw88/rtw8812a.c |  16 ++-
->  drivers/net/wireless/realtek/rtw88/rtw8814a.c |  75 ++++++++++-
->  drivers/net/wireless/realtek/rtw88/rtw8821a.c |  15 ++-
->  drivers/net/wireless/realtek/rtw88/rtw8822c.c | 100 +--------------
->  drivers/net/wireless/realtek/rtw88/rtw8822c.h |   3 -
->  drivers/net/wireless/realtek/rtw88/rtw88xxa.c | 120 ++++++++++++++++--
->  drivers/net/wireless/realtek/rtw88/rtw88xxa.h |   3 +
->  12 files changed, 352 insertions(+), 123 deletions(-)
->
->
-> base-commit: f496c65cc2870f2342ff37736dd31d0748588c72
-> --
-> 2.53.0
->
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+
+Two patches found while testing the RTL8188EU as an access point. The
+AP mode series for the 8188e will follow on top of them.
+
+1 keeps the TX block ack sessions per station. They were per device,
+so in AP mode only the first station got a block ack session, and the
+other stations got aggregated frames without one.
+
+2 lets every chip append the FCS to received frames. Without it the
+8188e reports some MPDUs of an A-MPDU 4 bytes short, and with CCMP
+they lose 4 bytes of payload. This happens in station mode too.
+
+Tested with an RTL8188EU, rtl8xxxu from rtw-next: as a WPA2 station of
+an MT7921AU and of an RTL8822BU AP, as an AP for nine stations with
+the AP mode series on top, and as a monitor. I have no other rtl8xxxu
+chip, so both patches ran on the RTL8188EU only.
+
+With RTS for an A-MPDU only, the station got the same TCP throughput
+as with v1, 11/4.9 against 10.7/4.6 Mbit/s up/down (medians of eight
+runs), and the nine stations of the AP 6.9 to 9.1 against 6.8 to 7.6
+Mbit/s in total (three runs each).
+
+Patch 2 applies to 6.12.y and later. 6.6.y still has the old file
+names and needs a separate backport.
+
+v2:
+- 1/2: no Fixes tag, AP mode is a new feature (Ping-Ke)
+- 1/2: ampdu_enable is set only for a frame marked with
+  IEEE80211_TX_CTL_AMPDU, so RTS is on for an A-MPDU only, as in the
+  vendor drivers; the commented out check is gone (Ping-Ke)
+- 1/2: the throughput numbers are gone; they came from single runs that
+  three runs each on the current rtw-next did not repeat
+- 2/2: every chip appends the FCS, and RX_INCLUDES_FCS lets mac80211
+  remove it, so a monitor interface gets it too (Bitterblue)
+- 2/2: the v1 message said that the vendor driver appends the FCS; it
+  does so only in monitor mode
+- 2/2: Closes tag for the report of 2023
+- rebased on rtw-next
+
+Mehmet Fide (2):
+  wifi: rtl8xxxu: keep the A-MPDU session state per station
+  wifi: rtl8xxxu: append the FCS to received frames
+
+ drivers/net/wireless/realtek/rtl8xxxu/core.c  | 31 +++++++++----------
+ .../net/wireless/realtek/rtl8xxxu/rtl8xxxu.h  |  3 +-
+ 2 files changed, 15 insertions(+), 19 deletions(-)
+
+
+base-commit: f496c65cc2870f2342ff37736dd31d0748588c72
+-- 
+2.56.0
+
