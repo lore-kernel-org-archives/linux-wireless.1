@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173300;
-	b=qGd2KY1pn2UdmZ2MQtz8MEXx0T/oeuhDmKuOLdzdSf2R8YBBG23CIGqNaY9KbIMbptLs
-	 yj6gUSIi9oX1kAMmt2yB3FcCdE0XoZ49Fqbt+69gp+/QQPgmKPFMMiKis2vdmU51OHLm7
-	 8Jb5DOGdWec1hlKgTx0Si63dVfiG1pveryIifiJVJCr1iyGOhu4XtnxIGO8ysPbYz76YO
-	 UxvmVGomDC0P6mQNk3ZemMx1rLaelh8lfWzTgIIP+F6F8IHCt3ELDHUHWFnVVBoGRJk3u
-	 YtcOTRp/upbV72Iq6i4tI2vyA2MHS/qxuGyW3Qg+r5+TxrQ7poCeKO3Bk1tOPVpzMPw==
+	t=1796173303;
+	b=WB8yPyaSeOd39ELMyldFVzQ5ZW6q5kkzIYlSciZvEL9Ja9/B+JNN2W/wCVfwzrN2Lzz+
+	 A9g2MUn/gEwjiSbRHYviYkc9PgHwYvFoTHloL48Gwy/cCMk4vhdF1wKcj8mPGeXOBgjnI
+	 8qHugi67JlBE+QvGbgyOWsYKYqamvE3R/E49A1rLyLRyhY1qRwNmBe3UOF2bgCu1Al9X4
+	 8ypLCYmDwBNJz7h1SMTEOm7W9qy7TVYKdEnwPvcCBwhrQf4zGTynNy7zYy8qj6hqy/axk
+	 agTNaQtqPm/6dhfkEZmzVt+l5daGzWGP4Xs5wzb/uJ+ln4qhUKpfmn20+zhBVXhYpLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173303;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=juAcgo0P2p+XATq8AImJ4/2EmWJGI4YsTUIxozQFTcA=;
-	b=uj+t0V8Cg5IXNmbcndwgvJhW/ip+Xri5aebuh/7Uke/XL/B7X4qui9LFkeg8X4N7SWuw
-	 DggryLnDrXecbF5Sksr2DxxFkVaH37X3Mxkl5d6ZmpWlA8LhCFLcOHYCtdyGSanjy5x6p
-	 61zBbX4zHzIngZyLm3CB1MAZgFpDoa0DjF+o1QBesSJdi/FOPvHfXK9sQ/rK3ST5I5ZjW
-	 qt5pbuxOqhQtDEyf+ZP3n447g3eQeBdoScvnTdcIAYHAG8rv1OamuRINqbKSuZbCv9yXf
-	 WwwvZjRlTanfYqoQcXvlXvshXRPwGwZe37p+TBNdVBtZMcXlHeXec0IFyPSBZt8cvgQ==
+	bh=r8fmjW+LzFouUh5KTovYS0ixgH3MdELEA3J4gb1cKqs=;
+	b=ujymcq1mYunsT2LOfWxOTk6od8UPSKXqadKlkpMBJmSViXiJM0epVbkcLHgeHi25Tt+h
+	 tlSy4CU+1JlzihAlS6O8ouP/amJ1i18ia0EcZPeOr9MOYwrg8Re44aytZFJTYe7FnQoe9
+	 hPiimaMtDqhupZC3nKSNDDwoDQjHOjQfZP95Frd3YTLODVNh0MyGi/Uvnk3mgSQkWf+89
+	 JdZXYQt2t38xaTrrKmbpr+CA1YAoDV+ZxYzJgufCxBsRWINjWp1cRsM4UvvxOh2kgFlAV
+	 myEU/avxiqPqW2pwvd4ptlvZ502K5C0q2hDLta95T08K8SRq3IqsKmlefkAsE1q/lXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VX+5lXuT;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsU8c24f;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3AA606A31A
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 01:01:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3AA606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C77606A31A
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 01:01:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32C77606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VX+5lXuT
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386ab9ab619so18799034eec.1
-        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 17:01:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HsU8c24f
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385d8a00598so21480124eec.1
+        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 17:01:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796173299; x=1796778099; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796173302; x=1796778102; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=juAcgo0P2p+XATq8AImJ4/2EmWJGI4YsTUIxozQFTcA=;
-        b=VX+5lXuT0ZgGA6SEfRb0gV1LNA2vJCXCdutCKRydlDKPn8/sdgB84xcMFkqAEd1rR5
-         z1DTgKFXHEkmwIlPYda7rPHodo5e6ww0LghgmVG8NfQLVyfWij/aumzKaEU0A1qJjdC4
-         Hui8OYxNamPC57/Nx8WV4SrhfpPyjbm2k7ks0xU+Hl1GWbH/Ztt5KSzVLJdVh5rI9r1J
-         xXXTTZdq6u8sjN2hh70olU5UUwaFgohnGSXIely5D9ACmD5CKqCpYYcMbeX83tBbLgJK
-         1uPtYLuCHfcH/rwqHFbDTMkFzIW8qAW//5VssEliJHS/A5RmjJ6tZILpe66Vc9jAOe7I
-         MNvQ==
+        bh=r8fmjW+LzFouUh5KTovYS0ixgH3MdELEA3J4gb1cKqs=;
+        b=HsU8c24fyqLmo+StWJ8h5vZhp0fI+rX0iW++ePXtoj3op/CWVebqQw04/cIwt6a4RI
+         ywIJM4/dUtd58pU6rYnCbx1+PUKxwfy07Z3zMNgncDV8LAD3MAUi+N5DNfQlu1vfdqxQ
+         2ay45vAB4JThdUbHQyK8Gx+HvvqnceozkZVmuUmEnQ6VJV9yLb+4T2kFSkYFmy0la7Sd
+         XRJ9htLdCM4pkIjXjOdp2L7wHTz/L3JVv1kKut4Cy7in7t3Tf17IEBxFDBM+s2rJ9QQH
+         6I0Ca7EBS6ebZ7d+44ImkmejK0VDO41YVQymtJYsMm7eSyGzJoRqLg3tsgZ/Ab+aBs3R
+         CKWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796173299; x=1796778099;
+        d=1e100.net; s=20260707; t=1796173302; x=1796778102;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=juAcgo0P2p+XATq8AImJ4/2EmWJGI4YsTUIxozQFTcA=;
-        b=lAfqQxJqu0bW3yb9G4/O1cWYA1PlvVLn/voOnBMIpgVUupEa9XtdY18h+YpJbxvNpr
-         EDsqgzDvBrhLYDZrBgPFByqSrRSfshJ2X1aU3UuBjA4Zuv99HeE/aGmccMqzT0yjj6z2
-         hwCM0oNto/+m8FKsW7ckWpD4wCh/uNZjB0kXlW3c+/ycMfqnntIIPpXP8ZpZNmlcH3UX
-         MsueXyyP05kCJoW0S1CdPQvexecBTsJqMjrEOhiahzH87dsFIFUd8pjfDbajPET4uN2u
-         b5ti9FAI4v9RZKNWdGugDBnWCJIJ5vi+CsNbohCoHOAip1dhJiPYY05gyiN1zHyv1cx0
-         R0xQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSi6mCSiA8OYdkO6qTBAZIlphlF0/+flODXjN6WTe75wDsttqskNO/WJ5heO7jTaZP9tTG3FBTeV4nBDnlLA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eptmAidIsalGOvL1zngM+l4M1kAmAnQfHNlIL8L4LKJO2nqE1
-	dgjLabjk6cIi0lI3zJFWiYV1vqPiSaZ1pOKkddLWkYpGQSQ5n+H+PUEU17iQCg==
-X-Gm-Gg: AZFdTZerLBj/noXZma5sV7EG1fIA5LkPBQGZFQrsXdcDrxObPhx9xZeiiWh89nP3coB
-	/NscZpsiVLFB3wPhu8fDWJfR+gxxVlVmtcJPFngg5Gow30uA+js1Xqc3khRBOlwQRlT9fiqTSpb
-	DFkNeTJA1lWeDDKJ36ijv2vuJeM4T8bVs/HbQqKY7NyQQBdNvh+IDrOhoJX7PnoyDaHgz1iijNE
-	O2ZxRU/BCAebA6BRZM9q0UNJJkvzjWqeKUr+q3BiZJBAXLkVn73d4p1TvOmMHxM0KPfiuJiiFL7
-	DAgBQlpgIlr7jR0HP8jkovz6N0JglfgGBu/44giKlsWpIXv6urebieCXeENQlvuDOpNtuBxZmGD
-	q0I8GlQ5KK5GHCiLsBbNxIDpVkx8CycVArAuVnQwz1IWog47eX9pXqmRhsB5gjVkWWhh9jZgX53
-	VhTAChIpHBC3qn7rFYeYfVb3Gwt1C9Tix4wsnT1pEc6SLKH6W5Aw/fb8gYrn1ZzlQyHm7bDfcUv
-	kDbFzFkysSMuxCrlre63MVUzuDNlR0jTmerHZO2xmgWBYpXZBkxo8IH23MFDFLwezqoVkKg3KEL
-	/vgddEiKPlU2ShC7Up8NH8SkEl6/SetJrWjHBOIZxSCZT9bkdk0nlw==
-X-Received: by 2002:a05:7300:c011:20b0:386:b100:467f with SMTP id 5a478bee46e88-386b1004ac7mr32610045eec.11.1796173298858;
-        Tue, 01 Dec 2026 17:01:38 -0800 (PST)
+        bh=r8fmjW+LzFouUh5KTovYS0ixgH3MdELEA3J4gb1cKqs=;
+        b=PlhM2EPMOkGbzycBJ4zC9fmpPT9dAcv66ovBAuQ2baeeSdzayzTakcp8MF32q7QC+t
+         6tyaY3ykFUAeizwi/SxYhqYwzIUUKhfAWcCdA/mIyMX3JdnE/v4reIUwux+Xo2Zl05A9
+         zXnl8VlKrXpKLfLHLTkQLH11OogVQlSDfQqQzT29inWGFipHRAkP/Zh5LBG90rvtgieH
+         KGvxWFNWEvasIEffwglDhNqEXjL0Yy1o2cQn6ba7SulwX3HQx9V3Lgqymtcmuu+hAhB6
+         Hkujn7D260taz0wNN9scdSV5lZJWVXgXGt34RwpTutptayWP6U3ttkialTjTIEQqH3jQ
+         i7yA==
+X-Forwarded-Encrypted: i=1; AL+hErFlzqkqBEOqWpYJJlIa9/R8NOMDgyM2UdYOGuAi/IOtSpiHW84D46aZm+ePvcW1YfvbhaBxeoh516teFKla1A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z80UfsySpWrZMGGrL3N4ULsGq86mvJm3e8wHEZw5su77cCE4aJ+
+	6jg0z72pPi+QuJIZ+LCRrCXik4w4laXVpKoh9nFqT4gYa2FNu0TknQUm
+X-Gm-Gg: AZFdTZdAtJlUfDlnPD/jNL9b6rCJQnM06ppFz4fi611ri8n5VQGsP3dAdiGnKd3cSuw
+	Ln7iyvLYcjTNv+Yk13StO8+gU5oVmmGzef7ijCCRdQ7YDLvRJB4WbJGpN0cSKhJcyq1Dt9mtTMh
+	TNxXynHwK2qMhpvvhEXClJjzIItjmQhiHTt+6EF+31KEAcNxetjbbto+tXZ4rK0bVCfjUdZMtXS
+	ZoCgW6Lvlq84WUq1SA3Z7BEOuMrEc3nWNk523lT1vh3XLAn26uGjH1zdlykTqH6fYxOuT0s2v6a
+	9QjdY71HViMoNngRCtQYQ8ajb+A8skTNURc6A6MpKJcC7GQ74mvc4XNU23c3MU2/B8nUREvkbYl
+	8e/iXxlrYAH3Ne2litkc4BFhgxlCvOk73JtkD2uUksbKDbpxmHfLbK6OOI7hJ/y7iswXAlXCThJ
+	qPWBVTw3z59nDx73nvAIG+E2h3QL9eT8t15Hpt4MmZ3lJliFTAyv61LS6/hjfEWw4VO+3WIrad7
+	O02ugaHk8uwPqWs2OnjsvDbDS8nkoghHqlxY8yBOW0g6ZNh67ErtbqCXv5IFjIthAj6ZePbZ2r8
+	h5PhKrqQopk3gN3C6o0c5QSmUcOLIu/LgGEdDWieHEaXYJb7BQFMjRU=
+X-Received: by 2002:a05:7300:c01b:10b0:386:c3c2:a37b with SMTP id 5a478bee46e88-386c3c2a444mr28074326eec.4.1796173302001;
+        Tue, 01 Dec 2026 17:01:42 -0800 (PST)
 Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm138917113eec.10.2026.12.01.17.01.36
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm138917113eec.10.2026.12.01.17.01.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 17:01:38 -0800 (PST)
+        Tue, 01 Dec 2026 17:01:41 -0800 (PST)
 From: Maoyi Xie <maoyixie.tju@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -89,9 +89,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-wireless@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76 1/3] wifi: mt76: mt7603: fix out-of-bounds read in mt7603_mac_add_txs
-Date: Wed,  2 Dec 2026 09:01:28 +0800
-Message-Id: <20261202010130.442099-2-maoyixie.tju@gmail.com>
+Subject: [PATCH mt76 2/3] wifi: mt76: mt7915: fix out-of-bounds read in mt7915_mac_add_txs
+Date: Wed,  2 Dec 2026 09:01:29 +0800
+Message-Id: <20261202010130.442099-3-maoyixie.tju@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202010130.442099-1-maoyixie.tju@gmail.com>
 References: <20261202010130.442099-1-maoyixie.tju@gmail.com>
@@ -106,7 +106,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt7603_queue_rx_skb() walks the TXS entries up to skb->len. A frame of
+mt7915_queue_rx_skb() walks the TXS entries up to skb->len. A frame of
 several DMA buffers is not linear, so skb->data only covers
 skb_headlen(skb) bytes, and the loop reads past the head buffer of the
 skb.
@@ -117,22 +117,22 @@ equal.
 Found with a CodeQL-based static analysis tool. Reproduced in a
 userspace harness under AddressSanitizer. Not tested on hardware.
 
-Fixes: c8846e101502 ("mt76: add driver for MT7603E and MT7628/7688")
+Fixes: 3de4cb175656 ("mt76: mt7915: add support for tx status reporting")
 Cc: stable@vger.kernel.org
 Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
 I used an LLM to help write the harness and this patch.
 
- drivers/net/wireless/mediatek/mt76/mt7603/dma.c | 2 +-
+ drivers/net/wireless/mediatek/mt76/mt7915/mac.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7603/dma.c b/drivers/net/wireless/mediatek/mt76/mt7603/dma.c
-index 491c8c937031..b7cddd3e56d8 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7603/dma.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7603/dma.c
-@@ -113,7 +113,7 @@ void mt7603_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
+index 334af60f543e..2265f9adb336 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
+@@ -1060,7 +1060,7 @@ void mt7915_queue_rx_skb(struct mt76_dev *mdev, enum mt76_rxq_id q,
  {
- 	struct mt7603_dev *dev = container_of(mdev, struct mt7603_dev, mt76);
+ 	struct mt7915_dev *dev = container_of(mdev, struct mt7915_dev, mt76);
  	__le32 *rxd = (__le32 *)skb->data;
 -	__le32 *end = (__le32 *)&skb->data[skb->len];
 +	__le32 *end = (__le32 *)&skb->data[skb_headlen(skb)];
