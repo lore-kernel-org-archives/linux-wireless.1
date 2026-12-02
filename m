@@ -1,112 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207352;
-	b=1vk+xHSFWEhy80ae5gqIQRPPhwN69u+RXCDpKGhUpDfXzZ91qh9z55BPJ8FiklvopAL6
-	 bewKvrHGax0QTHszLZXZjuJM2Q9rKkl7G4hwbuY91zIkzFBD2WXGUNqBbvF9PdYFyW7u3
-	 htNL4oRIO9JRd6boZvwGChppkrbNvvQnNrzohA/VbfMyFUzsiB7ldd2g7TFVqepKGANXa
-	 FUljLSKuudcFQ40Q3s2Ocrd4196F9iH+Ejp5oPihYzosaqLb5lwKwPXYN5WVPipSsguyZ
-	 GP+J38bspSM4DBCy+KQXc2m9qeU4RdZjDkjMmeWtnMufWrgfQoW2RzU8TZTZGHqf0Lw==
+	t=1796207353;
+	b=AqgzIEa+BDT2oOdGFzVQvBZUbJm83keidrh+SY+okeGIM1bwRWxqfD6yDE2a7Yve6TDN
+	 my54zkIfwbLgB+1EzSmMP9255YsrchlP+Ql1lUR4s2wP0kOgQZgBUMx00XA1rwR3i82HE
+	 o32p1VyWQwCMPM2Q9+q3IJ0LgFyIzCQEnDGE7HXgJQfk+hmV/KBpqOvNvSZ4s6wKhi1fm
+	 Ay/dhglCGg7g88Q4tuY+uh9v5mw6I5FvnI6xHMQaQcgpLDXNm7NXXDIOmz7s7c6vG1uoP
+	 nEpIe0mVRi387a8WkIZo6U8ZiUF+auM2KBgQow7kSCqv2cUrE4ztwgVgK2G69cZ9m/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207353;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=qxv7CNZSwhvE8LlGH64ALmwyZuASIv8eUUKq+KUzF9Y=;
-	b=MiGAGv0V1edhr1USITgBjh7H8Ehbz+IbdiBqM1lOFfo2mq0oH5kexaSS4GsvByx3vgNX
-	 Vsmbp38abaWO6E5n0xT3U0vsoXrzPLw2xQP7A56dHtPQ0n4nTjTSGvG11BwKGkZCRxnTx
-	 nSa0jdWFWio/RLq06V81Ern1PTQb4zKroyTfJRdfadZ9FQH+WT7y+BSiRTW7DhDPBudV+
-	 9BF6FrCQVDnZhLJzr+EXXxMa7QTxCPNbkQ7di9D+9VzPFoYjrughaKgVCx33wVdXRTEdH
-	 kgEDIfHd1nRuqM7xKoFUyAA17DdubGbhnuVse0ZXCR5fDA2UM0hcnnU5Ynqlh0vAOxg==
+	bh=IIjrLizjpMDxKoGjdXJka1gi9Pz8T4QZJRtgDYJd3tM=;
+	b=m0D549YIV2n2MAZ7gP6lhkCwIQsHOkUJisxlyDs2Mrz3MKHaPDHiAjHBZRrnSjFeQwtX
+	 oicnZR2Wa5EcM4nMZnrHmcFp9j+klZM/6Q3Ys8e7e60p6K1yFla927WwUsvUPvz6XIv9C
+	 HOz8Av/9D7JK5QIxwFul7GPMs+wH9/oCmgtbyt4E2AeLBDz3djLujvRf7hnSacfh2LHpC
+	 N/oecrQbtuiJBqODGy96pFp5PBTzrKcTNWa8RHjKqDXVnVFP9Rb3iJhbN+QrZl1sjKLtF
+	 67FU9whlo/55M2ELSqUwS4awMXdvmHIWBLNpUfATjnlbFKjlSIPGXvf4B6W7ECRFcRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Q+M3/4wu";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DjAmAfWp;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fwrSKimF;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TseSxXdW;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A12606A33F
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:29:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A12606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57641606A33B
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:29:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57641606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q+M3/4wu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DjAmAfWp
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p9Jm018889
-	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 10:29:11 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fwrSKimF;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TseSxXdW
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AB6c83653795
+	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 10:29:12 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qxv7CNZSwhvE8LlGH64ALmwyZuASIv8eUUKq+KUzF9Y=; b=Q+M3/4wuBEitjBGO
-	Xr+VIYgPdFOgFLL68Ze+f07b/QtQ5EpvLem0OZlxb8JdmDabfNKxm1FG5Yrjj4h9
-	ND7OKNBNwKraaXBhTbEaZHJN1ZQ3PnfcIREwmqitBh+tOaf78NCEVAtdFZdaKhX/
-	Bp91H6FzPDPLAWcWE+NlKTdvhozN2uAysiOk6a4JT0+ukVL5N57ayOPqojdpMwDe
-	13HzW26TLVILePkDr81Qx0P11FOhhMcpK84XHfUBMLpHGWGnF2+BT1YE5Ycl5ypV
-	B19U+Cn4dlM+kx0TFzvi++15FkPGe/+Pgy+otQXxg5qgV3YOHbZDFN99qRrJvvxM
-	mP7LIw==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k0b298-1
+	IIjrLizjpMDxKoGjdXJka1gi9Pz8T4QZJRtgDYJd3tM=; b=fwrSKimFTlWXb/og
+	+wT3meg30/AGz8pue5iPyuPFzLwwmg2bHJzC2n8rDAx76Z/qFCM88yYPqvLQ4NIw
+	W84GUScBPiuo2t8B3aqX3RJeSwat2Akc1kizSpWTBnd0Pbma32ADkeenXDNskhhH
+	23aVmWbpvNI72Gkp2EXb323gAC68A7nL4x1+Z8gqX9uc1NW/nMBMF3xSw54lEKL9
+	hfm5x7pxT/Qr2BkP/XyElDilqHRMV+VSyHgYaapL6u/uT8PxH5fnRuG3Xbbn1/6i
+	qKW6AO5rbyoVRcfueJA6UzVJAbe1f4RJf07rEoErOwztDx7YDVtxpvC/9Pee8VNI
+	GNsUFw==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahbx02fj-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 10:29:10 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8a0688a43d3so9673282b3a.0
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:29:10 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 10:29:12 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd3b9e70f88so8113467a12.0
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:29:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796207350; x=1796812150; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796207352; x=1796812152; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qxv7CNZSwhvE8LlGH64ALmwyZuASIv8eUUKq+KUzF9Y=;
-        b=DjAmAfWpItb1+8HjQKrCRfEQxzYeoOOWjDqvsbbdceprVUV/kv862dZYJmvpShOBaZ
-         yFHiZ+Iyi9ctC1vWvCgwTeV0Aibb2NizKQNBzWkZEouqHzvvy8G9BLZSTgPbwmMYqMvs
-         ZDvtF6c8GyQ6bBvmJQ24KzLku8jrLEHGYwi8NWhHpkxsq6yVXl4xl/9+b6l26H8k+JoG
-         GlNrxscLshI2YHGwSTVnU8aucg5LSosH5h2mNjpkWwvU/s3a9C08NXJUmJPySTzPtKn8
-         yN0E1Mxck28FYnEj//Gv10YqKNQVWsg7tTQBQLJVclr5YTBJGBsytOP/n9Sqjvb4l8XM
-         VihQ==
+        bh=IIjrLizjpMDxKoGjdXJka1gi9Pz8T4QZJRtgDYJd3tM=;
+        b=TseSxXdWanl1TxKHjjko2wO7BOwV3G/B08hR3i1X3M5UBclfl7osXr15n+NYfDWdRk
+         RqDoTB/jieYK0zTYtpkOfNSwcvmfytPsNNODIT92TZipUdPH35dJLcxDEvoV3Jrg1TQU
+         Xr/5c5bgSyy3Krh9v/LLw8WLCPU0lT23W2snzpif3RzNUR6AOL6RJjjQAS1gYNAFhqvN
+         PkkzvxQTahAM6bTvHFu+ZPuv8c0wnXu+PT2XeLo396uwyE4xZUkUq9TjsMHx5EaLLWh3
+         Ipv61jeLjcrNqfgcIsrT+IcMPG7iu5Pebgf2kjq38IM8GIf8WyVgm3aVmri5s2umx3Q7
+         y7sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207350; x=1796812150;
+        d=1e100.net; s=20260707; t=1796207352; x=1796812152;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qxv7CNZSwhvE8LlGH64ALmwyZuASIv8eUUKq+KUzF9Y=;
-        b=BpPp9gbsT3bLq5l9gsW7v3FvG0Q/wBm0Z9dWGbdnl29a/bU7ooTgZg1REknCcwTi52
-         TGXukm3DS2AE9Uhu7xkAqHnQBJCOiCHW7QGgAPwsIBKy6lIUmCBKB75DgqBRt6x6fsZm
-         in1fN9w7e5iCfrcz+BySNfqaUjC1ADAJ6ReJUziaivYva9mktR9l0JAhKMrxfjOW333k
-         hXFG561qZPoGH9rUWJzkyuN/YNOVPg+u8Nan3YdY/pz5vMNhZRZUFNVskWqYCsiRrw8y
-         O4FuoPWB1aUQlRG69IjBcoK2DAyFMcDPiRuDHi0QzRgY6UaGIPOmZjAyQQ/kvTUddQE9
-         ITcQ==
-X-Gm-Message-State: APuU4Z+r5U4IlYHDVoEzvQlzDVaRCsTo2K2wbAXnIn9hpbxJOIzAV+97
-	JHI66oI0K/U1EzVzK0dMTi1a70md5xqLN5jGvh5TmLl8lPrLjwfpOFUBwxXFgq/QRWzQ7PdpDhP
-	FnQEbqpqmwTJvCjWyLhmjSwc8pRSZWgDpYHir+Jv9GO6hRAfoGC8vcpjxMkkce0rx1pwYQyYSSJ
-	U7
-X-Gm-Gg: AZFdTZdbG8uADMY/BT/AM8QHD3ZYbMdDZRFihW7cdBMXw9TKl8/frTWta3mQJLRfrNz
-	/hzE+kgiD5ZOLb1hJp/BJXSVOICotxeKW0ePe9YuDeqg847Kw21uAxUhOlLoJUBDWEfZX3YiOat
-	q5zQJUAk/Yb9BQRH9yBIyB+eWpQ4J+K1M/07HcYIYmZT/tGzboSquUueJrCq+VTewtah2L3ZfjX
-	QbESR2jL79P2w1QYimw4ztvqwDTqIpVPUiiHY3kX5+b9+/FDhYwyyYwr7Sf9WVO99S7XusP23me
-	b9pbvrcLn6tWe5mOJswKZGdKkktpFO+mS1eq58a03ZM4iK9v15JXxjD0qnEIBQsBM2TaAV4RYEk
-	dzaog0RikWeE2IPwDBNUv0XRA1d/V4UNdM6UBYFgiZqdnyiUcddjBLr7go/Pr4DBwC4nKQHh3tu
-	dzVJrk2lMGp4iucNW2m5K9rQFq32zl/ew956U4YO41MIvEQlnLYbXO7bbIA7FLUCoHTfxBQyE=
-X-Received: by 2002:a05:6a21:7988:b0:3fa:84a8:fade with SMTP id adf61e73a8af0-4014e4535e5mr32673251637.49.1796207349668;
-        Wed, 02 Dec 2026 02:29:09 -0800 (PST)
-X-Received: by 2002:a05:6a21:7988:b0:3fa:84a8:fade with SMTP id adf61e73a8af0-4014e4535e5mr32673236637.49.1796207349157;
-        Wed, 02 Dec 2026 02:29:09 -0800 (PST)
+        bh=IIjrLizjpMDxKoGjdXJka1gi9Pz8T4QZJRtgDYJd3tM=;
+        b=HMQZGcttNEkc372d0bxif4viaZVhXuw+eGTu3h6eWnzYMMrPkWObiCIXi9EUoEgFjT
+         9m5OIYhkdKalQ/EBs+elkK9xLKfB7apjocijl+Kn1gygnEdVHdGprhdOZfSOhMn5hYWW
+         +oyeF4fFo+/j2DFL+Yn82z1F4MSa3VMmeUwaW2GZDUiZ0QQnf9AE3iEuxOkWiHkfvDT5
+         Js28A8Kg/cTalPWr2J5AqTBC5H4WKXQ3vYdiIJz7Q7ewdlnHi7cLSAdSt/jbtYXEqxU7
+         5WeQUfe/wlopbhqh9KboNV69XDy63/1Przr37WCw7xcaoBwrjHta+8hbOllgpUArIgwD
+         FNlQ==
+X-Gm-Message-State: APuU4Z+o6gzrj9e7HcCveWa2wzWJ1cU3s9qIS8GVc3Ul9qUv09h+hcgU
+	VzJJn7eIAXKeOGFcPl2TuwIXnyyg/zqNUbklCVlxZ3+CMj8HZo1TLeIMA7hxQ4DL+TJP5SIY6DQ
+	3puhaQRNKKWgqjpRO0X1UKljXS7hMzAEn+o9uii4rHAd6MGK588fZrfG8JsrzNyuHad75
+X-Gm-Gg: AZFdTZdR04FLI2ZvgxhAxXtQfSDrBUDdPlKyh2lZHyGycg8ixqx5PrljRiJF6EEpf6d
+	EevJm06W+/GWmJ0rtJqaJQa2beD39kzdjYzU1wrfESck7NxmjY/sf5fmI01ME3foLj1L97yJ9kb
+	D3VEgnfdS6CN135giUsMJzxE9YquKqFGYKo4m/A1Kn+5j4MJqhK7d8aYD8rHG2rjjTdecrseNj9
+	6em2tmiasWiXY6mPTpXUVLFnfstbeV3jL9xMosmdm5tB7BZTqOU0PY63LvuAif7YOlOhB4qJAXl
+	lrpr8BwrDUnTubZlA45QexDZPRUm3OuIwc/OGE5opRA0+DypiylkOSXxh3/JPkoKdBCUj5TI6hP
+	chHzAQyQd5+sLdScljBe8pzaU/IEOBZ4lo26CYCVgoBE6YRD0Jvu0iPIw2NKlaNY3AL8GHKNneb
+	8hXgtdc7kKrnqN59auyeBTRDFfnbhAUEwKzi9o6qjjablPiEw/JFYRH/47aY6Ve95g1f6mJNU=
+X-Received: by 2002:a05:6a21:e113:b0:3fa:ab6:3879 with SMTP id adf61e73a8af0-4014db64243mr49858367637.49.1796207351973;
+        Wed, 02 Dec 2026 02:29:11 -0800 (PST)
+X-Received: by 2002:a05:6a21:e113:b0:3fa:ab6:3879 with SMTP id adf61e73a8af0-4014db64243mr49858348637.49.1796207351512;
+        Wed, 02 Dec 2026 02:29:11 -0800 (PST)
 Received: from hu-pooventh-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d026d6fsm21699027a12.19.2026.12.02.02.29.07
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d026d6fsm21699027a12.19.2026.12.02.02.29.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:29:08 -0800 (PST)
+        Wed, 02 Dec 2026 02:29:11 -0800 (PST)
 From: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 15:58:11 +0530
-Subject: [PATCH wireless-next v5 16/19] wifi: mac80211: handle UHR Link
- Reconfiguration frame
+Date: Wed, 02 Dec 2026 15:58:12 +0530
+Subject: [PATCH wireless-next v5 17/19] wifi: mac80211: add mac80211
+ support to handle NL80211_CMD_SET_ST_CTX
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -118,205 +117,208 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com>
+Message-Id: <20261202-smd-v5-17-1b020be65c7c@oss.qualcomm.com>
 References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
 In-Reply-To: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
         pooventhiran.g@oss.qualcomm.com
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX1EVPuLH4EgVu
- fJQtCJT/kiCnw5fZMdNvX15Z3MhdXiYMzlNYuxlgwvInBLLYqVRFxVo6S6teBdg0lRR/wVnBAEk
- Cbu0nqO0X4OBpchxWlLXIiWcNEjOkmURiBpxvl9DE65kEuTgLtRv0XCGEllykXSdGu5+8lEnWpD
- O+yBJAIjZ9vETHMYM2mIHP9yqslrtoE8eIyudw/6ELNHNNDReWZ5L+31ue1ZvMuG+YrqUk8DIAz
- Pvx41d0HycVeicqroMW35ucCKlQJLJnQu4PgTC820g2w2IkSP6oxbnAmQIMUB8jgnZzLPQkmj4w
- +blnc1vjNlkJvzhkfueCVo46mP0WcR4dOstlMaxP1Bo1pWTCy+9mZ8ur4opl3WhnUqNz8DXlntG
- 2GeuchwP1VLEMLLeuPnVpUsYj0+CmtHWjZQfy0pi1J7N5hKsvnswS+MsyWp6iGphAU8PWap4Msy
- luY5CAwmX8cuzQfdbQw==
-X-Proofpoint-GUID: QWssA0OQArw3y679glDN2NIVuWf5fg3R
-X-Proofpoint-ORIG-GUID: QWssA0OQArw3y679glDN2NIVuWf5fg3R
-X-Authority-Analysis: v=2.4 cv=I+Tw19gg c=1 sm=1 tr=0 ts=6b0ff2f6 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Authority-Analysis: v=2.4 cv=K5+3jCWI c=1 sm=1 tr=0 ts=6b0ff2f8 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=mmNMiK8mH_XHg-uE2pIA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX0WC1BjzCA4Rx
- Jn1Wo0kiPxYi7q4tTMhxRBY4w/TLTfsvnYom8oXGK1TaNMtNgo05zSBqlW37EnzmKrGO9expnr7
- 7LIZJSEhevon610p8BTXdMXQWXP8O6c=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=CfIXnFgf48XKRvpxHxsA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-GUID: hKsb3EB9UoBgdDe8SKniocw0sLvixsOL
+X-Proofpoint-ORIG-GUID: hKsb3EB9UoBgdDe8SKniocw0sLvixsOL
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfXzEH9LYj0wTPo
+ JGUgrDERxShKe6tOYGC39EVTF88v7CaWgkIw04CFMJWQmQ4Fb4yL16HV02Ml4IQtmOZawXW6HzR
+ PhtB5o2enGhcRlXUlkC14VE3rp1cMpw=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX/36g6Bfr4mZL
+ nd3QdXHEGdAdU1hPLnk8FIRdzOYuW+HeI5JnSsRB5mrOVwcZfYev6QFzOJVMDWhb/tnxnvHqJDx
+ Jp4SVYLxhRnBTZmpVaTgRkpFHrqJ4FY/H6s776av5Tb7aTRJT0HNh2OOLcPdeJI8d0n1Sfrbevy
+ tFxOdgzFZohTUe3eU6z6QpigWOY6NNR/8CL5KjjL91MvMU7+9n2+Gvha7BmgwlCx2V0wKYNJNdP
+ uSeUax67oj/BdHZrZZgMDRBd6ybqTh6DA9B3olHsoFOdFUVyF52HZFj5F1/lZoC6jRvFQj5jnOt
+ puGrKDsX7O+VJcKYzu10svqhcSetCZ+5VMmdluqJfnZH9a9r96OmgHW1Bkl8u/S1LiEWZezkTvX
+ zYP5EFT4Q7jw3QmnnG1xt0EB+IEWQ69BvdMwwdFMXkasTAavdynqxxiPIfQXlNxpaLIvO62GgoA
+ hHBkac1P9wTsA/JPk2w==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0 priorityscore=1501
+ priorityscore=1501 clxscore=1015 phishscore=0 spamscore=0 impostorscore=0
+ malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020041
 
-A UHR Link Reconfiguration Request frame (ST Preparation or Execution)
-triggers SMD Transition on the current AP MLD. Userspace needs reporting
-of the STA's dynamic context along with such frames so that the same can
-be transported to the target AP MLD for setting up the STA TX and RX
+cfg80211 supports NL80211_CMD_SET_ST_CTX on the target AP MLD for
+userspace to program the station's dynamic context on the TX and RX
 queues.
 
-Reserve a field in ieee80211_rx_status that enables drivers to attach
-the STA's dynamic context to the corresponding frame. Since the maximum
-possible context can grow too big, attach the pointer to the context to
-the frame. Add handling for UHR ST Preparation and Execution Request
-frames so that the associated context is propagated through cfg80211 and
-nl80211 for userspace reporting.
+Add mac80211 support to handle this command in driver and lower layers
+so that the context is installed and the target AP MLD is ready to
+continue data transfer with the non-AP MLD from where it may have left
+off at the current AP MLD. This facilitates the seamless roaming benefit
+of the ST procedure.
 
 Signed-off-by: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
 ---
- include/net/mac80211.h     | 10 +++++++++-
- net/mac80211/ieee80211_i.h |  2 ++
- net/mac80211/rx.c          | 36 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 47 insertions(+), 1 deletion(-)
+ include/net/mac80211.h    |  5 +++++
+ net/mac80211/cfg.c        | 30 ++++++++++++++++++++++++++++++
+ net/mac80211/driver-ops.h | 24 ++++++++++++++++++++++++
+ net/mac80211/trace.h      | 36 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 95 insertions(+)
 
 diff --git a/include/net/mac80211.h b/include/net/mac80211.h
-index 63de0df466dd..be8406bb0d73 100644
+index be8406bb0d73..6b500d039374 100644
 --- a/include/net/mac80211.h
 +++ b/include/net/mac80211.h
-@@ -1733,6 +1733,10 @@ enum mac80211_rx_encoding {
-  * @ack_tx_hwtstamp: Hardware timestamp for the ack TX in nanoseconds. Only
-  *	needed for Timing measurement and Fine timing measurement action frames.
-  *	Only reported by devices that have timestamping enabled.
-+ * @st_ctx: Pointer to IEEE P802.11bn SMD Transition context information.
-+ *	Only needed for ST Preparation Request and ST Execution Request action
-+ *	frames. The pointer will be consumed by mac80211; must be kmalloc-ed.
-+ *	Indicated by @st_ctx_valid.
-  * @device_timestamp: arbitrary timestamp for the device, mac80211 doesn't use
-  *	it but can store it and pass it back to the driver for synchronisation
-  * @band: the active band when this frame was received
-@@ -1774,12 +1778,15 @@ enum mac80211_rx_encoding {
-  *	mac80211 internally, it uses @freq set by the driver to identify the
-  *	correct link per vif. Set to %IEEE80211_LINK_UNSPECIFIED for non-MLD
-  *	or if link information is not applicable.
-+ * @st_ctx_valid: if @st_ctx has a valid pointer to the ST context. This flag
-+ *	is used only for ST Preparation or ST Execution Request frames.
+@@ -4807,6 +4807,8 @@ enum ieee80211_sta_st_state {
+  *	notification frame.
+  * @sta_notify_st: Notifies low level driver about IEEE 802.11bn ST substate
+  *	transition of a station. The callback can sleep.
++ * @set_st_ctx: Set the ST context for the non-AP MLD. This is used on the
++ *	target AP MLD side to program dynamic context.
   */
- struct ieee80211_rx_status {
- 	u64 mactime;
- 	union {
- 		u64 boottime_ns;
- 		ktime_t ack_tx_hwtstamp;
-+		struct ieee80211_st_ctx *st_ctx;
- 	};
- 	u32 device_timestamp;
- 	u32 ampdu_reference;
-@@ -1813,7 +1820,8 @@ struct ieee80211_rx_status {
- 	u8 chains;
- 	s8 chain_signal[IEEE80211_MAX_CHAINS];
- 	u8 zero_length_psdu_type;
--	u8 link_id:4;
-+	u8 link_id:4,
-+	   st_ctx_valid:1;
+ struct ieee80211_ops {
+ 	void (*tx)(struct ieee80211_hw *hw,
+@@ -5224,6 +5226,9 @@ struct ieee80211_ops {
+ 			      struct ieee80211_vif *vif,
+ 			      struct ieee80211_sta *sta,
+ 			      enum ieee80211_sta_st_state state);
++	int (*set_st_ctx)(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
++			  struct ieee80211_sta *sta,
++			  struct cfg80211_smd_transition_info *st_info);
  };
  
- static_assert(sizeof(struct ieee80211_rx_status) <= sizeof_field(struct sk_buff, cb));
-diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
-index a74b1e711733..e77eebb62886 100644
---- a/net/mac80211/ieee80211_i.h
-+++ b/net/mac80211/ieee80211_i.h
-@@ -279,6 +279,8 @@ struct ieee80211_rx_data {
- 	};
- 
- 	u8 link_addrs[3 * ETH_ALEN];
-+
-+	struct ieee80211_st_ctx *st_ctx;
- };
- 
- struct ieee80211_csa_settings {
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index d7d662c9ccd5..c2f1a30d5c12 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -4006,6 +4006,22 @@ ieee80211_rx_h_action(struct ieee80211_rx_data *rx)
- 	return RX_QUEUED;
+ /**
+diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
+index 0a4ba00c962e..9f0083fa7dd9 100644
+--- a/net/mac80211/cfg.c
++++ b/net/mac80211/cfg.c
+@@ -6351,6 +6351,35 @@ ieee80211_set_nan_non_evac_channels(struct wiphy *wiphy,
+ 	return ieee80211_nan_set_non_evac_channels(sdata, channels);
  }
  
-+static void
-+ieee80211_rx_h_userspace_mgmt_st_req_frame(struct cfg80211_rx_info *info,
-+					   struct ieee80211_rx_data *rx)
++static int ieee80211_set_st_ctx(struct wiphy *wiphy, struct wireless_dev *wdev,
++				const u8 *addr,
++				struct cfg80211_smd_transition_info *st_info)
 +{
-+	struct ieee80211_mgmt *mgmt = (void *)info->buf;
-+	u8 type;
++	struct ieee80211_local *local = wiphy_priv(wiphy);
++	struct ieee80211_sub_if_data *sdata;
++	struct sta_info *sta;
 +
-+	if (!rx->st_ctx)
-+		return;
++	lockdep_assert_wiphy(wiphy);
 +
-+	type = mgmt->u.action.uhr_link_reconf_req.type;
++	sdata = IEEE80211_WDEV_TO_SUB_IF(wdev);
 +
-+	info->st_info.type = type;
-+	info->st_info.ctx = rx->st_ctx;
++	if (sdata->vif.type != NL80211_IFTYPE_AP &&
++	    sdata->vif.type != NL80211_IFTYPE_AP_VLAN)
++		return -EOPNOTSUPP;
++
++	sta = sta_info_get_bss(sdata, addr);
++	if (!sta)
++		return -ENOENT;
++	if (!sta->sta.smd_sta ||
++	    sta->st_state != IEEE80211_STA_ST_PREPARED)
++		return -EINVAL;
++
++	if (!wiphy_dereference(wiphy, sta->ptk[sta->ptk_idx]))
++		return -EINVAL;
++
++	return drv_set_st_ctx(local, sdata, &sta->sta, st_info);
 +}
 +
- static ieee80211_rx_result debug_noinline
- ieee80211_rx_h_userspace_mgmt(struct ieee80211_rx_data *rx)
- {
-@@ -4017,6 +4033,7 @@ ieee80211_rx_h_userspace_mgmt(struct ieee80211_rx_data *rx)
- 		.link_id = rx->link_id,
- 		.have_link_id = rx->link_id >= 0,
- 		.no_sta = !rx->sta,
-+		.st_info.ctx = NULL,
- 	};
+ const struct cfg80211_ops mac80211_config_ops = {
+ 	.add_virtual_intf = ieee80211_add_iface,
+ 	.del_virtual_intf = ieee80211_del_iface,
+@@ -6474,4 +6503,5 @@ const struct cfg80211_ops mac80211_config_ops = {
+ 	.nan_set_local_sched = ieee80211_set_local_nan_sched,
+ 	.nan_set_peer_sched = ieee80211_set_peer_nan_sched,
+ 	.nan_set_non_evac_channels = ieee80211_set_nan_non_evac_channels,
++	.set_st_ctx = ieee80211_set_st_ctx,
+ };
+diff --git a/net/mac80211/driver-ops.h b/net/mac80211/driver-ops.h
+index 8b35f3f89f78..5cef900b7809 100644
+--- a/net/mac80211/driver-ops.h
++++ b/net/mac80211/driver-ops.h
+@@ -1793,4 +1793,28 @@ void drv_sta_notify_st(struct ieee80211_local *local,
+ 		       struct ieee80211_sta *sta,
+ 		       enum ieee80211_sta_st_state state);
  
- 	/* skip known-bad action frames and return them in the next handler */
-@@ -4038,6 +4055,9 @@ ieee80211_rx_h_userspace_mgmt(struct ieee80211_rx_data *rx)
- 	    ieee80211_is_ftm(rx->skb)) {
- 		info.rx_tstamp = ktime_to_ns(skb_hwtstamps(rx->skb)->hwtstamp);
- 		info.ack_tstamp = ktime_to_ns(status->ack_tx_hwtstamp);
-+	} else if (ieee80211_is_st_prep_req(rx->skb) ||
-+		   ieee80211_is_st_exec_req(rx->skb)) {
-+		ieee80211_rx_h_userspace_mgmt_st_req_frame(&info, rx);
- 	}
- 
- 	if (cfg80211_rx_mgmt_ext(&rx->sdata->wdev, &info)) {
-@@ -5687,10 +5707,18 @@ void ieee80211_rx_list(struct ieee80211_hw *hw,
- 	struct ieee80211_supported_band *sband;
- 	struct ieee80211_rx_status *status = IEEE80211_SKB_RXCB(skb);
- 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
-+	struct ieee80211_st_ctx *st_ctx = NULL;
- 	struct ieee80211_rx_data rx = {};
- 
- 	WARN_ON_ONCE(softirq_count() == 0);
- 
-+	/* cache the pointer to free it later */
-+	if (status->st_ctx_valid) {
-+		st_ctx = status->st_ctx;
-+		status->st_ctx = NULL;
-+		status->st_ctx_valid = false;
-+	}
++static inline int drv_set_st_ctx(struct ieee80211_local *local,
++				 struct ieee80211_sub_if_data *sdata,
++				 struct ieee80211_sta *sta,
++				 struct cfg80211_smd_transition_info *st_info)
++{
++	int ret;
 +
- 	if (WARN_ON(status->band >= NUM_NL80211_BANDS))
- 		goto drop;
- 
-@@ -5822,6 +5850,12 @@ void ieee80211_rx_list(struct ieee80211_hw *hw,
- 
- 	kcov_remote_start_common(skb_get_kcov_handle(skb));
- 
-+	rx.st_ctx = st_ctx;
++	if (!local->ops->set_st_ctx)
++		return -EOPNOTSUPP;
 +
-+	if (WARN_ONCE((status->flag & RX_FLAG_8023) && rx.st_ctx,
-+		      "802.3 packet but with IEEE P802.11bn ST context"))
-+		goto drop;
++	sdata = get_bss_sdata(sdata);
 +
- 	/*
- 	 * Frames with failed FCS/PLCP checksum are not returned,
- 	 * all other frames are returned without radiotap header
-@@ -5841,10 +5875,12 @@ void ieee80211_rx_list(struct ieee80211_hw *hw,
- 			__ieee80211_rx_handle_packet(hw, link_pubsta, skb,
- 						     list, &rx);
- 	}
-+	kfree(st_ctx);
++	lockdep_assert_wiphy(local->hw.wiphy);
++
++	if (!check_sdata_in_driver(sdata))
++		return -EIO;
++
++	trace_drv_set_st_ctx(local, sdata, sta, st_info);
++	ret = local->ops->set_st_ctx(&local->hw, &sdata->vif, sta, st_info);
++	trace_drv_return_int(local, ret);
++
++	return ret;
++}
++
+ #endif /* __MAC80211_DRIVER_OPS */
+diff --git a/net/mac80211/trace.h b/net/mac80211/trace.h
+index 00464c6f3ae7..c996f99ea1b2 100644
+--- a/net/mac80211/trace.h
++++ b/net/mac80211/trace.h
+@@ -3454,6 +3454,42 @@ TRACE_EVENT(drv_sta_notify_st,
+ 	)
+ );
  
- 	kcov_remote_stop();
- 	return;
-  drop:
-+	kfree(st_ctx);
- 	kfree_skb(skb);
- }
- EXPORT_SYMBOL(ieee80211_rx_list);
++TRACE_EVENT(drv_set_st_ctx,
++	TP_PROTO(struct ieee80211_local *local,
++		 struct ieee80211_sub_if_data *sdata,
++		 struct ieee80211_sta *sta,
++		 struct cfg80211_smd_transition_info *st_info),
++
++	TP_ARGS(local, sdata, sta, st_info),
++
++	TP_STRUCT__entry(
++		LOCAL_ENTRY
++		VIF_ENTRY
++		STA_ENTRY
++		__field(u8, st_type)
++		__field(u8, dl_tid_bitmap)
++		__field(u8, ul_tid_bitmap)
++	),
++
++	TP_fast_assign(
++		struct ieee80211_st_ctx *ctx = st_info->ctx;
++
++		LOCAL_ASSIGN;
++		VIF_ASSIGN;
++		STA_ASSIGN;
++		__entry->st_type = st_info->type;
++		__entry->dl_tid_bitmap = ctx->dl.valid_tid_bmap;
++		__entry->ul_tid_bitmap = ctx->ul.valid_tid_bmap;
++	),
++
++	TP_printk(LOCAL_PR_FMT VIF_PR_FMT STA_PR_FMT
++		  ", ST type=%u DL TIDs: 0x%x, UL TIDs: 0x%x",
++		  LOCAL_PR_ARG, VIF_PR_ARG, STA_PR_ARG,
++		  __entry->st_type,
++		  __entry->dl_tid_bitmap, __entry->ul_tid_bitmap
++	)
++);
++
+ #endif /* !__MAC80211_DRIVER_TRACE || TRACE_HEADER_MULTI_READ */
+ 
+ #undef TRACE_INCLUDE_PATH
 
 -- 
 2.34.1
