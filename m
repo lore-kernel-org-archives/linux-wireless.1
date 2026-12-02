@@ -1,83 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=152.67.88.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199495;
-	b=WOsethFXtFlBr0PC8ZVJEH6Hq79hoDwpiOf8erniSJV31JNX8gituxcZUaIWC44qLil4
-	 QsrN+L9R2IMAYzZfXevlhmz/iTUy+SHOjMvYY0fyYCi0MPrJeEK225vcEViqqd1nw70mf
-	 FjQb3VyDK1spArnTMkIKuEhp8PCiwWMjilmmn54l8F8fZO2blH6yAC4VHLoCgtOtD3rEv
-	 VdlQ3agm5KemNLYDx0jnXt7G6sbQw4iAAWDq3RyRX384udTVI9x7IV+aBHKZ+KjgAJFHD
-	 F2L0Bzy3v1lHJcqbY5+VTwOI7vRWXx4EMCUtcGzfSuTv93A71jveaF3nuEqfeq7HJ3A==
+	t=1796199640;
+	b=Zk4KWDGtqks3BaMxiEOE2BsXX7rv5VAlSPFMB+bsg+nR3KbDjfNzLf+U7e/CgBvOQoBX
+	 FaHyXoRhB1j1xp79QRfr6fW0U0TeqNDYPsBAhLwzhAUIV/cCLQ8VHbFjq1hVO6nKmKJ2z
+	 HRLehAmD4hlo5WGyXCQd+n9BZcBqZ9/XXWhSmNZgICstHG95qhmiqSPKLGEVrgbnN3wIc
+	 Do+900yRA3JKPthSZhtMog9mB0VbndlsCGcT565HYFVsIwaZV3IowdrvDzYW0hYN3EYjn
+	 zcRDIvLHFRxDnl68q9HqYyyVeYCaiu5ILF+63tgX64ZDeHRAyQAbaVYNEaOQbiyNVmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199495;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-MTK;
-	bh=D/Xe0+mCA9jFe8QM0RFFzS5bAFct5fnZv2NRc3TyvtA=;
-	b=PdkUmAnjGjoFKeuenISwnDNHFrJccy7y2NC1NfIXFCZLp/cZTRyjt9KmAVw0tmvzwW8j
-	 VX2Q5faMXlbHzSdQ/JvlcfosQPMhqPP3QBsQcBIY1lxc1TCW7mVnE4mUyxZPsrnnhsUkz
-	 N/RBY4q5fIt+pDhn0/U1SSvWSOn5WflfyjZ8v1WO7GUrt28tC1h8kNf48u7Yw/H2zcbYn
-	 sXg/P3pF1K7KXKXKymtedyKxcxmdo5rrgus6P/kfWG7WeIVfxINjPoqu2NFgJ1AfN69Wj
-	 WUsLrDF3DRTYCsuGA1tB+HNybJRqlUTVQA04W81Ep+RTGaf2VKL2QwO1QCXTRCopdfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199640;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Nf+Lqu97Pv2/uKE9856Q3rRPFI5Ec/CSPo5oxCkeDKA=;
+	b=gxv9wk48HXh1STxO8pxJvY4nzqgCmLiJqGzUEEpp/K8cM+Q4bseY973oIuFv6W9XekDl
+	 Rn7fhhvXqxp+MBlbJx7UbME43SWWhcCyudkuAYo+sgzBpsVkWqaP2jxrsRNcpiioVhsHH
+	 w+YubhmonKPBpYJ3LCOYnWbeauk/lNw6A+fD5Ewi6jr1TwcJz9RLPDitbck/NmWrMt7P/
+	 rce2gsWJA/Bt/WzAPtA8URnge1eAL6ddUwUS+5Gkdj2QbGMliWFPg9+7PobcGiOxjGNvT
+	 m2WQF38cMG5q9ckppLGsbTHH38hcsuKgSJ1LfrmRZLZ/geKiFpRIC7FiUqIxPgLgGOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=O+z1m9cC;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dmarc=pass header.from=cubiculum.net;
+	spf=pass smtp.mailfrom=cubiculum.net;
+	dkim=pass header.d=cubiculum.net header.i=@cubiculum.net header.a=ed25519-sha256 header.s=202501e header.b=PkfVpB7l;
+	dkim=pass header.d=cubiculum.net header.i=@cubiculum.net header.a=rsa-sha256 header.s=202501r header.b=HLdNFsOG;
+	arc=none smtp.remote-ip=152.67.88.11
+Received: from mail.cubiculum.net (mail.cubiculum.net [152.67.88.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22524606A323
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 08:18:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22524606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F48606A31A
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 08:20:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08F48606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cubiculum.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cubiculum.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=O+z1m9cC
-X-UUID: e82a510aee2811f1a7aecdb2598be72c-20261202
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=D/Xe0+mCA9jFe8QM0RFFzS5bAFct5fnZv2NRc3TyvtA=;
-	b=O+z1m9cCY/EocPNuKuUNrzqZ09lnTzEnwHuOk0ljrfAj6EIGtfeD4EW93WrxYFp5xgQ/OghzjXb/wO+W5jrUPRymJ9mmiKzHuuw3kS+ALB+NRswkm7oldEPFnjfcxopjVN/yTYuMAW9TgfcSAmkLHdnCmLfoMM/RlK+Rsxk2oes=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:a6166347-499e-454c-8af8-42836b5efc1c,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:7a9e5a1a-ae4c-4a2b-b1c4-72e411efd0c9,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|836|865|888|898,TC:-5,Content:0|15|5
-	0|99,EDM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
-	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: e82a510aee2811f1a7aecdb2598be72c-20261202
-Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw02.mediatek.com
-	(envelope-from <mtk10484@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1059046742; Wed, 02 Dec 2026 16:18:08 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 16:18:07 +0800
-Received: from mediatek.com (10.233.130.16) by mtkmbs13n1.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Wed, 2 Dec 2026 16:18:07 +0800
-Received: by mediatek.com (Postfix, from userid 10010484)
-	id 57C7B20268; Wed,  2 Dec 2026 16:18:07 +0800 (CST)
-From: Anthony Liu <anthony.liu@mediatek.com>
-To: <anthony.liu@mediatek.com>
-CC: <Emery.Hsin@mediatek.com>, <Jb.Tsai@mediatek.com>,
-	<Leon.Yen@mediatek.com>, <Litien.Chang@mediatek.com>,
-	<Quan.Zhou@mediatek.com>, <Ryder.Lee@mediatek.com>, <Sean.Wang@mediatek.com>,
-	<kun.wu@mediatek.com>, <linux-wireless@vger.kernel.org>,
-	<lorenzo@kernel.org>, <nbd@nbd.name>
-Subject: [PATCH v1 2/2] wifi: mt76: add boundary check to array accesses
-Date: Wed, 2 Dec 2026 16:18:06 +0800
-Message-ID: <20261202081806.1297416-2-anthony.liu@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261202081806.1297416-1-anthony.liu@mediatek.com>
-References: <20261202081806.1297416-1-anthony.liu@mediatek.com>
+	dkim=pass header.d=cubiculum.net header.i=@cubiculum.net header.a=ed25519-sha256 header.s=202501e header.b=PkfVpB7l;
+	dkim=pass (2048-bit key) header.d=cubiculum.net header.i=@cubiculum.net header.a=rsa-sha256 header.s=202501r header.b=HLdNFsOG
+DKIM-Signature: v=1; a=ed25519-sha256; s=202501e; d=cubiculum.net; c=relaxed/relaxed; r=y;
+	h=Message-ID:Date:Subject:To:From; t=1796199586; bh=Nf+Lqu97Pv2/uKE9856Q3rR
+	PFI5Ec/CSPo5oxCkeDKA=; b=PkfVpB7lKRj+sEAoUqONSwCUHjrDZrSONVfUPRd/Jhscm+cJem
+	TfeW4x2s6iy71+aAbr9tXEOKnB6AyvAnC2Cg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=202501r; d=cubiculum.net; c=relaxed/relaxed; r=y;
+	h=Message-ID:Date:Subject:To:From; t=1796199586; bh=Nf+Lqu97Pv2/uKE9856Q3rR
+	PFI5Ec/CSPo5oxCkeDKA=; b=HLdNFsOGSKjBiTlGIsmmbzUZIXehWckQueVeqRPVPMW4CEXTk6
+	C355Jmqmned9s1D80RRk4L6QwZ6eZUClmjfGwXZ2dyQtPEEbRoyUIZWyWZPbX4TuBUBuORk7SpN
+	PEdciWW1fvx7O4tMYuA/e6aRj9SBnaKFSUU4mzySKlHR6U7NeXjrZhNqo41enfFl8C5BRI9e+AM
+	KT2dt1aspTLk61m5L8E5EEyQ+V7MxjE6uD93y84SCjPOf79hlG5jpFyCWndn985MtrgRcfC7s4z
+	rFvzI0YECjRR9unsPq5v+FzC02TEBGWdyHcweqngaAsAb2a4f2wPpUKkz6+fiVLGNNQ==;
+Message-Instance: m=1; h=sha256:ZTxDnyuFa/gYxn7V8deabIoJ1FxOgQYTL2lG5rsn
+	MYw=:BPOWzKNVCJiAinKx1/dp/Lv5Lfd4wS/4VV0okCCzZUo=;
+DKIM2-Signature: i=1; m=1; t=1796199586; d=cubiculum.net; mf=PGtlcm5lbEBj
+	dWJpY3VsdW0ubmV0Pg==; rt=PGtlcm5lbEBjdWJpY3VsdW0ubmV0Pg==,PGtldmluX3lhbmdA
+	cmVhbHRlay5jb20+,PHBrc2hpaEByZWFsdGVrLmNvbT4=,PGxpbnV4LXdpcmVsZXNzQHZnZXIu
+	a2VybmVsLm9yZz4=; s=v2-ed25519-20260926:ed25519-sha256:XKE1QlcEtr+5KUFks4Pt
+	csUvjDjBgsiTfCKfQ5mvGtKhwrpkgzHMDZ9aloNIO7Z0HL0yNTPikPDH8KoSKeAdCA==|
+	v2-rsa-20260926:rsa-sha256:oQILJsGZhaj9JmhBSclwjwDjgI3qYtlNeb64PSAqXYV03sn3
+	IOkloGCG6290c/klHhRm9R5zd/ZZ51RrZDrY1kwuZ5JrCtbVY97QhltGrxZ6HITpYEd5Al1U
+	QrPY+7AHXc7MZKKvOd8rbJQAhofr7wykBIOfI8hLvBQ4DJxqaz1XjfPbXrtcCGSQCbfNCZTp
+	DBpQTSGbmIO0PqIVBjSSKpr76owS+8yCSbufwEI7hAo2RZOEAY6x1dWHg6nMblw4xAb3eJB7
+	oYy7La/GnpoiqRsxXNxeYbrZPEqqf3FzFhmhyuB1xNtikTqlcLX1qrZk33r1X0AfGogbjDrJ
+	QX2IkA==;
+From: rcfa <kernel@cubiculum.net>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Zong-Zhe Yang <kevin_yang@realtek.com>,
+	kernel@cubiculum.net
+Subject: [PATCH rtw-next v2] wifi: rtw89: allocate rfe_data with kvzalloc
+Date: Wed,  2 Dec 2026 08:19:34 +0000
+Message-ID: <20261202081934.2897419-1-kernel@cubiculum.net>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -88,67 +78,87 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
 
-Add array boundary check to functions accessing Tx qeueus, MCU
-queues, and ACPI data tables.
+struct rtw89_rfe_data holds the TX power tables from the firmware
+file's elements and is 1190784 bytes, so kzalloc() asks for an order-9
+(2 MiB) contiguous block. On a host that has been up for a while there
+may be none, and probing a USB adapter that is plugged in then fails:
 
-Signed-off-by: Anthony Liu <anthony.liu@mediatek.com>
+  kworker/12:1: page allocation failure: order:9, mode:0x40dc0(GFP_KERNEL|__GFP_ZERO|__GFP_COMP)
+  ...
+  failed to recognize firmware elements
+  failed to setup chip information
+  probe with driver rtw89_8922au_git failed with error -12
+
+Tested on an RTL8922AU (a USB 2 adapter).
+
+Fixes: 5ee7b2ea07cc ("wifi: rtw89: load TX power related tables from FW elements")
+Signed-off-by: rcfa <kernel@cubiculum.net>
 ---
- drivers/net/wireless/mediatek/mt76/mt76.h            | 6 ++++++
- drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c | 7 +++++++
- 2 files changed, 13 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
-index 237057caf35e..f9c38a8c0722 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76.h
-@@ -1397,6 +1397,9 @@ static inline int mt76_init_tx_queue(struct mt76_phy *phy, int qid, int idx,
+Notes:
+    v2:
+    - Commit message reduced to the problem and the test line, as asked;
+      the rest of v1's message follows here.
+    - Rebased on rtw-next ae6b9e98b904; the code is unchanged.
+    
+    On the name: rcfa is the name I sign with everywhere, and it is my
+    GitHub identity (https://github.com/rcfa), where the out-of-tree side
+    of this rtw89 work is public, e.g. morrownr/rtw89 pull requests #139
+    and #141. submitting-patches.rst asks for "a known identity" (since
+    d4563201f33a, 2023), not a legal name. I hope that is acceptable.
+    
+    v1: https://lore.kernel.org/linux-wireless/20261107230713.3675421-1-kernel@cubiculum.net/
+    
+    Only the CPU reads the tables, so vmalloc memory is fine for them.
+    
+    Test details: the out-of-tree copy of this driver (morrownr/rtw89,
+    which carries rtw-next as of 2026-11-05; hence the module name in the
+    log), kernel 7.2.15. The failure came from replugging the adapter after
+    16 hours of uptime, when the Normal zone had no free block of order 8
+    or above. With this change the driver probes, connects and unloads
+    cleanly, and it has run on that host since 2026-11-07. A test build
+    that always used vzalloc() for rfe_data, to exercise the fallback path,
+    put the tables in vmalloc space (1196032 bytes in /proc/vmallocinfo),
+    showed the same debugfs txpwr_table as the unchanged driver on the same
+    association, passed traffic and unloaded without warnings.
+    
+    The problem was found with Claude Code (Claude Opus 5.5) while testing
+    the driver; this change and its changelog were written in the same
+    session.
+
+ drivers/net/wireless/realtek/rtw89/core.c | 2 +-
+ drivers/net/wireless/realtek/rtw89/fw.c   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
+index 3a80ac8dbbd9..273546964f45 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.c
++++ b/drivers/net/wireless/realtek/rtw89/core.c
+@@ -7839,7 +7839,7 @@ EXPORT_SYMBOL(rtw89_alloc_ieee80211_hw);
+ void rtw89_free_ieee80211_hw(struct rtw89_dev *rtwdev)
  {
- 	struct mt76_queue *q;
+ 	kfree(rtwdev->ops);
+-	kfree(rtwdev->rfe_data);
++	kvfree(rtwdev->rfe_data);
+ 	release_firmware(rtwdev->fw.req.firmware);
+ 	ieee80211_free_hw(rtwdev->hw);
+ }
+diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
+index 89559454ebe2..654bc2ce7428 100644
+--- a/drivers/net/wireless/realtek/rtw89/fw.c
++++ b/drivers/net/wireless/realtek/rtw89/fw.c
+@@ -1285,7 +1285,7 @@ int rtw89_fw_recognize_txpwr_from_elm(struct rtw89_dev *rtwdev,
+ 		return 1;
  
-+	if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
-+		return -EINVAL;
-+
- 	q = mt76_init_queue(phy->dev, qid, idx, n_desc, ring_base, wed, flags);
- 	if (IS_ERR(q))
- 		return PTR_ERR(q);
-@@ -1411,6 +1414,9 @@ static inline int mt76_init_mcu_queue(struct mt76_dev *dev, int qid, int idx,
- {
- 	struct mt76_queue *q;
- 
-+	if (qid < 0 || qid >= ARRAY_SIZE(dev->q_mcu))
-+		return -EINVAL;
-+
- 	q = mt76_init_queue(dev, qid, idx, n_desc, ring_base, NULL, 0);
- 	if (IS_ERR(q))
- 		return PTR_ERR(q);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c b/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c
-index d8268ec56f98..459d5c86c095 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c
-@@ -432,6 +432,9 @@ mt792x_acpi_get_mtcl_map_v3(int row, int column, struct mt792x_asar_cl_v3 *cl)
- 	u32 config = 0;
- 	u8 mode_be = 0;
- 
-+	if (row < 0 || row >= ARRAY_SIZE(cl->clbe))
-+		return 0;
-+
- 	mode_be = (cl->mode_be > 0x02) ? 0 : cl->mode_be;
- 
- 	if (cl->version > 2 && cl->clbe[row] & BIT(column))
-@@ -446,6 +449,10 @@ mt792x_acpi_get_mtcl_map(int row, int column, struct mt792x_asar_cl *cl)
- 	u32 config = 0;
- 	u8 mode_6g, mode_5g9;
- 
-+	if (row < 0 || row >= ARRAY_SIZE(cl->cl6g) ||
-+	    row >= ARRAY_SIZE(cl->cl5g9))
-+		return 0;
-+
- 	mode_6g = (cl->mode_6g > 0x02) ? 0 : cl->mode_6g;
- 	mode_5g9 = (cl->mode_5g9 > 0x01) ? 0 : cl->mode_5g9;
- 
+ 	if (!rtwdev->rfe_data) {
+-		rtwdev->rfe_data = kzalloc_obj(*rtwdev->rfe_data);
++		rtwdev->rfe_data = kvzalloc_obj(*rtwdev->rfe_data);
+ 		if (!rtwdev->rfe_data)
+ 			return -ENOMEM;
+ 	}
+
+base-commit: ae6b9e98b9045e47f609ec2a8197a3f3109627cb
 -- 
-2.45.2
+2.53.0
 
