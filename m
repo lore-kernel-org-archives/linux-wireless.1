@@ -1,92 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202318;
-	b=eIQc/R5YUcn6oZ3YZrsZ19JZ8TH08Hl54Q5Z6fvwpZMQbWv2o7WEyIcbK/xFyra+2ef1
-	 GHxkWzNjqjuG+fGQfeVA8OzwFSkM6ZDlCaKTJw+GB8eS2XUGH21X8nZXs/ISi4e+6ZyJp
-	 fK6+7pE2CdL9bqhTINP+JrySL0QxUSrpTuBsFqk5/pxyh1veigC3mPS2/woyhmq+8Bhkk
-	 02kr4OG4Q5Thbfj/kWMIZVLEifhnBgWAxyEaSlMZjfqRpYixSYY+rGWsMNFXzFcyC/Mwp
-	 CPHOPqLTdKgQPwnSzto/S3QThjqUtAL6gch8JpdwnkERGMDfu5NJl+ZJR6ZWiFetimQ==
+	t=1796202526;
+	b=Pld/lSrwTS6skBBjq+h6SBSYwBnzJ5JZl8gMDnaarhJwwvFRddA6Qps+8IU4EAIjwOrd
+	 2B61soc1ka5xh6zURvMpxedRhdBax91QzSHPk4tCdxzX7FvrfATLVfK6BEXjkQ5dUyFpF
+	 imlzwzG7W056Uf1YFEp47Srp0Lu9UOb6Z8leOypA1TH6fmTiS7Nv+59sVLt6rWLN2dS8u
+	 N8x1HKvDIitn0X5ZLKKl8kOAtyG1VyhhKd1PiySyl7y+FjvbAm5LF0TKgI2g7G/AzRxJo
+	 j4BsB8EsiaSaYuLblXsyIWXMZ4C/kKXDnqDgYvPAPMQNJaA9ILwxsEaDtrI0pcTN1Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202318;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MWOYTFM5IjREzAO/n+1UfF2e2NqvoBZmQRV8IcE0gps=;
-	b=G+C30fW/wysY/Q1/XpPxlYozYSV3akuw8jCXAj1AOtSsPCp1BL79ZKW2awwayKyeVtsL
-	 l3XKPhKYxVwNjK418zT992Fueew9iX/pppUpspRyqep8mAHPvLfd0dDH7QyS5d0PNlvb5
-	 /A1bNAUDXdg1aXZFKDE3j1yK+HGTqYbbvbPLary6J7iStOgVEdbao9/YUYNy1c/PBepap
-	 LLK/oCa1vfMGlgBozf9W8LxQ3Nh3ANgruewWdAShwNgnx0PN0ebiKIkmdmJSQdecaTNER
-	 Tgqu+CkS5XYvPDcRx0eoobwuu3tNFD6qugin6nuctB2AcwuSY3WZW1cywr7dNtv2cHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202526;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=CF6GoiklbkEW14woOh9q+3YyN6U54m9NtHOskqIR6t4=;
+	b=EW04ZDTtymenfun9gIfuMtpHvTX2+zz5eyu2XFxqOzkMdNlf8EFNNrr1rqEVPWHz79cW
+	 bEpOgRGcudpLJTpFlI8QR94p4gI18bL6t/BIXF6xdhsB3xwpWKIYuYlpbrKjZS7Rs07DT
+	 scXhluYBfKo2n9382jc/Hjt8ABshAV0F5EubB4G7Vh1hfOfan/OOuQDOtd3J27nE6+IxL
+	 MzkumMO8X/MD95q7/sIz0f6VGYrNXr4645GVjhdyJD7luFWhEcGOu6V+tlnCpeyNwZJi3
+	 9Gq+0mWZI7xJgIPH5OBGr4GLkFZKVroF6UB2y9WOpP4xDgvveWOVRDQCzZAh9t0y0Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vX0MSK6B;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=eFO3DMsi;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DF9606A323
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 09:05:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26DF9606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03CB606A323
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 09:08:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E03CB606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vX0MSK6B
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so774195eec.1
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 01:05:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796202317; x=1796807117; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MWOYTFM5IjREzAO/n+1UfF2e2NqvoBZmQRV8IcE0gps=;
-        b=vX0MSK6BDyaoOUNuGfiM+0/uEs2v/tJe5a3V8V9+uyp5FMeox/crkE5LuNIGQ9QOX9
-         z+T3XTFIIvRMT/MBJvj6LqVwr9x7CiS+krZtk4c6/fqzXaLP8zvxu7GHT55yrD3lIjDg
-         AJKUVko65ICWRRRHD9l+Qp/vu48TSQ21F8eUjUz5T/rdGFlta9gbNDxXSEjTdWhBkY47
-         jOErNh8qiizjg1f90e/JxCXfpsunoj3nG9C+O0Fzcg1ZwVpIb4C3xvBgVu05Fh5zQABl
-         HMhts8eHZfX7WlxRa4OvA2okjgdSDjchAVtw/hnpRlZMq6/l4JCtr0GbcV2lpnlEPjjG
-         OpOA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202317; x=1796807117;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MWOYTFM5IjREzAO/n+1UfF2e2NqvoBZmQRV8IcE0gps=;
-        b=GQ3984NcShliIQ03wWgM9Nmq0izTFBf8V6nIpWEYR5hCkPYflPdY03zh8ALabaEjhH
-         d0Mu173IyqCNsoJg+nfocxNDdAvLA5zT0JT1zWdGKNQNDeoBAgvcEDay8xYLe3FigypE
-         /WxEFxPm12CIQhBQ3ytaNYjXbbnlmvD5sYfsXNFeh24FnSg2lsc5NROHPBYxHII/i8XD
-         3d+lgMVYY9dHmNpPLGmeXN7OjlZFXM8Alt0o5zXWDzaQ85WAg75XveDodnPE/qvhd9vF
-         t3Ua5Dxel0C0YvkhwCRJieyGnCdM+sR2F91W5okB0COwxeB8p3osR5hmPuKhvny4Bz4J
-         gGew==
-X-Gm-Message-State: APuU4Z9WdkldpuBMTKAIGH1js4LkLu0AlAYpIXhfhXqepxZPEARm/nLo
-	FByIy+swsU1mAyfYroPUBvqIjNZI9HpVf0HWEDh6QH27ZmuExm9K5Sk9HOx59Q==
-X-Gm-Gg: AZFdTZdK+PoxZSPaOC258HOm/lFD0x/k/iJgpHGwoedTrRmIEhwB2s8lB0NZRqvWCCQ
-	XQ4Jsixh+RSt4CPHgmk1aRuZH8wMJQRbAWIqwstyh00UeP2jleMN40rBCv5GXaBidoWOUaKtX5I
-	R2bONDuSsP5z+kyvhrv0M+YjgWxAQ6vvfsWTKM6QyX/h1jpKKT62Dz4rTYY+c0LN09QvLkVfvPF
-	RkplUpNhm8W/1uSfEMhsTcCFTZ6SZF88iC9l4v4FpykIEIK8VSKxSwBz90FeFJozLNc8YZSqc+5
-	F8reonm3Rx1Towv/Tg7TRPGJpEGSIaa2r4Ky+quCuJWuH2nk7FwkrvGrerIrfIldP8uSgLrZPC7
-	jKp/GeFM2T0slnA4zhBKljt6jlT8YC+4hOFRAI6cDW4ltSJw4nZayhO15jMDatmS7n66WKVWOgz
-	CDYl/ycXCHLdsNlpkGxHl9FzIBEKyQhkfBdRawuKohgAFBBuwVm3IKIeL3qA0EqfujA3vz1Z6sy
-	qvJhEVJc2FkUvbiFwlItjpU9lpc5KOTOhaTw2c8ug0cyAbPfU/9w+DlUwi5rCKiASgQatPvE876
-	2EFerwYFD7YrkkMcdoOcheZp8ASuvJek2yVN/RsHQPLu+JAfDjPoKynrLa/Gp6ABnuV85hNylyY
-	=
-X-Received: by 2002:a05:7300:c38f:b0:386:e4ce:7524 with SMTP id 5a478bee46e88-386e4ce7546mr18725666eec.36.1796202317205;
-        Wed, 02 Dec 2026 01:05:17 -0800 (PST)
-Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm116526757eec.23.2026.12.02.01.05.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:05:16 -0800 (PST)
-From: Maoyi Xie <maoyixie.tju@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH rtw-next v2 4/4] wifi: rtw89: phy: check cur_idx of TAS power report
-Date: Wed,  2 Dec 2026 17:05:07 +0800
-Message-Id: <20261202090507.1613331-5-maoyixie.tju@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202090507.1613331-1-maoyixie.tju@gmail.com>
-References: <20261202090507.1613331-1-maoyixie.tju@gmail.com>
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=eFO3DMsi
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B298fI82833249, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796202521; bh=CF6GoiklbkEW14woOh9q+3YyN6U54m9NtHOskqIR6t4=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=eFO3DMsisRCTAzUxD5Eq2i2xP0REntVzxDXxIzJ8FC5BoeTGolU/B6s8MMMmofiyf
+	 CGkcl1nnnpLnur27M18QhAL+yrxqbwSs3tcJSGb4ofqbi2nG9EXDQ+/UzXuD9R4BLG
+	 xQQTPtQU/kIkswW5axvCfNqYHdfI1WR8pFA6KhYw+zIysLmI6xo/m3Lf0Vgf0bNy27
+	 QlBI9c5BJppOblOU9bzfGpQ7+Z76i1vLbnI9d73Ceq2xiOsgNmZWkccYuFKhcVtoyR
+	 aMFEkR+ie0/aW0h/TznQD/tuJtTndeOvAL8+f84oCRIFHvbxl1VuUS6GuJ/TWhzc0q
+	 t2K8/ITPeAmrw==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B298fI82833249
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 2 Dec 2026 17:08:41 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 17:08:41 +0800
+Received: from RTKEXHMBS03.realtek.com.tw (10.21.1.53) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 17:08:41 +0800
+Received: from RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01]) by
+ RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01%9]) with mapi id
+ 15.02.2562.056; Wed, 2 Dec 2026 17:08:41 +0800
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>, Ping-Ke Shih
+	<pkshih@realtek.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: RE: [PATCH rtw-next 2/2] wifi: rtw89: allow AP mode on 6 GHz
+Thread-Topic: [PATCH rtw-next 2/2] wifi: rtw89: allow AP mode on 6 GHz
+Thread-Index: AQHdf/pDYAcGMbvVd0yehgFIRy1gfbdJcZdw
+Date: Wed, 2 Dec 2026 09:08:41 +0000
+Message-ID: <ff6c7422b44d4b2eaab4b558c00d5b61@realtek.com>
+References: <20261129120744.88178-1-pepe.schlehofer@gmail.com>
+ <20261129120744.88178-3-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261129120744.88178-3-pepe.schlehofer@gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -96,42 +85,322 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-rtw89_phy_c2h_rfk_tas_pwr() averages txpwr_history[i] for i below
-cur_idx. cur_idx comes from the firmware report, and nothing checks it
-against the 20 entries of txpwr_history[]. A larger value makes the
-loop read past the report.
+Josef Schlehofer <pepe.schlehofer@gmail.com> wrote:
+>=20
+> Since commit f6baa1d3d570 ("wifi: rtw89: process regulatory for 6 GHz
+> power type") rtw89 refuses to start an AP on 6 GHz. The 6 GHz power
+> type follows the AP that a station connects to, and nothing selects one
+> for an AP of its own.
+>=20
+> mac80211 sets no power type for an AP. Read it from the HE operation
+> element of the beacon instead, as cfg80211 does for its regulatory
+> checks. Allow LPI and VLP when the AP starts, and refuse other power
+> types. Recalculate the 6 GHz power type when the AP starts, stops,
+> changes its beacon or leaves 6 GHz, and undo it when starting the AP
+> fails. If a later beacon has a power type that cannot be used, fall
+> back to the default power type.
+>=20
+> Keep refusing a P2P GO on 6 GHz. rtw89 has no HE capabilities for P2P
+> interfaces, and 6 GHz needs HE.
+>=20
+> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+> ---
+>  drivers/net/wireless/realtek/rtw89/core.h     |   1 +
+>  drivers/net/wireless/realtek/rtw89/mac80211.c | 119 ++++++++++++++++--
+>  drivers/net/wireless/realtek/rtw89/regd.c     |  10 +-
+>  3 files changed, 120 insertions(+), 10 deletions(-)
+>=20
+> diff --git a/drivers/net/wireless/realtek/rtw89/core.h
+> b/drivers/net/wireless/realtek/rtw89/core.h
+> index 8425bd0b3b8..a46ba36abd9 100644
+> --- a/drivers/net/wireless/realtek/rtw89/core.h
+> +++ b/drivers/net/wireless/realtek/rtw89/core.h
+> @@ -4872,6 +4872,7 @@ struct rtw89_vif_link {
+>         enum rtw89_chanctx_idx chanctx_idx;
+>         enum rtw89_reg_6ghz_power reg_6ghz_power;
+>         struct rtw89_reg_6ghz_tpe reg_6ghz_tpe;
+> +       enum ieee80211_ap_reg_power ap_reg_power;
 
-Ignore the report when cur_idx exceeds the size of txpwr_history[].
+Could you reuse reg_6ghz_power for AP mode ?
 
-Found with a CodeQL-based static analysis tool. Reproduced in a
-userspace harness under AddressSanitizer. Not tested on hardware.
+>=20
+>         u8 mac_id;
+>         u8 port;
+> diff --git a/drivers/net/wireless/realtek/rtw89/mac80211.c
+> b/drivers/net/wireless/realtek/rtw89/mac80211.c
+> index 98f4b5c98f6..44365cb7bb2 100644
+> --- a/drivers/net/wireless/realtek/rtw89/mac80211.c
+> +++ b/drivers/net/wireless/realtek/rtw89/mac80211.c
+> @@ -150,6 +150,7 @@ static int __rtw89_ops_add_iface_link(struct
+> rtw89_dev *rtwdev,
+>         rtwvif_link->chanctx_assigned =3D false;
+>         rtwvif_link->chanctx_idx =3D RTW89_CHANCTX_0;
+>         rtwvif_link->reg_6ghz_power =3D RTW89_REG_6GHZ_POWER_DFLT;
+> +       rtwvif_link->ap_reg_power =3D IEEE80211_REG_UNSET_AP;
+>         rtwvif_link->rand_tsf_done =3D false;
+>         rtwvif_link->detect_bcn_count =3D 0;
+>         rtwvif_link->last_sync_bcn_tsf =3D 0;
+> @@ -771,6 +772,83 @@ static void rtw89_ops_vif_cfg_changed(struct
+> ieee80211_hw *hw,
+>         }
+>  }
+>=20
+> +/* mac80211 sets no 6 GHz power type for an AP, read it from the beacon =
+*/
+> +static enum ieee80211_ap_reg_power
+> +rtw89_ap_6ghz_power_type(struct rtw89_dev *rtwdev,
+> +                        struct rtw89_vif_link *rtwvif_link)
+> +{
+> +       const size_t ies_offset =3D offsetof(struct ieee80211_mgmt,
+> u.beacon.variable);
+> +       enum ieee80211_ap_reg_power power_type =3D
+> IEEE80211_REG_UNSET_AP;
+> +       struct ieee80211_vif *vif =3D rtwvif_link_to_vif(rtwvif_link);
+> +       const struct ieee80211_he_6ghz_oper *he_6ghz_oper;
+> +       const struct ieee80211_he_operation *he_oper;
+> +       const struct element *elem;
+> +       struct sk_buff *skb;
+> +
+> +       skb =3D ieee80211_beacon_get_template(rtwdev->hw, vif, NULL,
+> +                                           rtwvif_link->link_id);
+> +       if (!skb)
+> +               return IEEE80211_REG_UNSET_AP;
+> +
+> +       if (skb->len < ies_offset)
+> +               goto out;
+> +
+> +       elem =3D cfg80211_find_ext_elem(WLAN_EID_EXT_HE_OPERATION,
+> +                                     skb->data + ies_offset,
+> +                                     skb->len - ies_offset);
+> +       if (!elem || elem->datalen < sizeof(*he_oper) + 1 ||
+> +           elem->datalen < ieee80211_he_oper_size(elem->data + 1))
+> +               goto out;
+> +
+> +       he_oper =3D (const void *)&elem->data[1];
+> +       he_6ghz_oper =3D ieee80211_he_6ghz_oper(he_oper);
+> +       if (!he_6ghz_oper)
+> +               goto out;
+> +
+> +       power_type =3D cfg80211_6ghz_power_type(he_6ghz_oper->control,
+> 0);
+> +
+> +       /* only LPI and VLP are supported for an AP */
+> +       if (power_type !=3D IEEE80211_REG_LPI_AP &&
+> +           power_type !=3D IEEE80211_REG_VLP_AP)
+> +               power_type =3D IEEE80211_REG_UNSET_AP;
+> +
+> +out:
+> +       dev_kfree_skb_any(skb);
+> +       return power_type;
+> +}
+> +
+> +static void rtw89_ap_6ghz_power_update(struct rtw89_dev *rtwdev,
+> +                                      struct rtw89_vif_link
+> *rtwvif_link)
+> +{
+> +       struct ieee80211_vif *vif =3D rtwvif_link_to_vif(rtwvif_link);
+> +       enum ieee80211_ap_reg_power power_type;
+> +       const struct rtw89_chan *chan;
+> +
+> +       if (vif->type !=3D NL80211_IFTYPE_AP || vif->p2p)
+> +               return;
+> +
+> +       chan =3D rtw89_chan_get(rtwdev, rtwvif_link->chanctx_idx);
+> +       if (chan->band_type !=3D RTW89_BAND_6G) {
+> +               /* the AP may have left 6 GHz with a channel switch */
+> +               if (rtwvif_link->ap_reg_power !=3D
+> IEEE80211_REG_UNSET_AP) {
+> +                       rtwvif_link->ap_reg_power =3D
+> IEEE80211_REG_UNSET_AP;
+> +                       rtw89_reg_6ghz_recalc(rtwdev, rtwvif_link,
+> false);
+> +               }
+> +               return;
+> +       }
+> +
+> +       power_type =3D rtw89_ap_6ghz_power_type(rtwdev, rtwvif_link);
+> +       if (power_type =3D=3D rtwvif_link->ap_reg_power)
+> +               return;
+> +
+> +       rtwvif_link->ap_reg_power =3D power_type;
+> +       if (rtw89_reg_6ghz_recalc(rtwdev, rtwvif_link, true)) {
+> +               /* fall back to the default power type, retry on the next
+> beacon */
+> +               rtwvif_link->ap_reg_power =3D IEEE80211_REG_UNSET_AP;
+> +               rtw89_reg_6ghz_recalc(rtwdev, rtwvif_link, false);
+> +       }
+> +}
+> +
 
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
----
-I used an LLM to help write the harness and this patch.
+Handle the AP mode things in rtw89_reg_6ghz_recalc().
+See below.
 
-v2: Add Acked-by.
+>  static void rtw89_ops_link_info_changed(struct ieee80211_hw *hw,
+>                                         struct ieee80211_vif *vif,
+>                                         struct ieee80211_bss_conf
+> *conf,
+> @@ -799,8 +877,10 @@ static void rtw89_ops_link_info_changed(struct
+> ieee80211_hw *hw,
+>                 WRITE_ONCE(rtwvif_link->sync_bcn_tsf, 0);
+>         }
+>=20
+> -       if (changed & BSS_CHANGED_BEACON)
+> +       if (changed & BSS_CHANGED_BEACON) {
+> +               rtw89_ap_6ghz_power_update(rtwdev, rtwvif_link);
+>                 rtw89_chip_h2c_update_beacon(rtwdev, rtwvif_link);
+> +       }
+>=20
+>         if (changed & BSS_CHANGED_ERP_SLOT)
+>                 rtw89_conf_tx(rtwdev, rtwvif_link);
+> @@ -841,43 +921,56 @@ static int rtw89_ops_start_ap(struct ieee80211_hw
+> *hw,
+>                 return -ENOLINK;
+>         }
+>=20
+> +       rtwvif_link->ap_reg_power =3D IEEE80211_REG_UNSET_AP;
+> +
+>         chan =3D rtw89_chan_get(rtwdev, rtwvif_link->chanctx_idx);
+> -       if (chan->band_type =3D=3D RTW89_BAND_6G)
+> -               return -EOPNOTSUPP;
+> +       if (chan->band_type =3D=3D RTW89_BAND_6G) {
+> +               if (vif->p2p)
+> +                       return -EOPNOTSUPP;
 
- drivers/net/wireless/realtek/rtw89/phy.c | 3 +++
- 1 file changed, 3 insertions(+)
+Given that our p2p has no he cap, would this case really happen ?
 
-diff --git a/drivers/net/wireless/realtek/rtw89/phy.c b/drivers/net/wireless/realtek/rtw89/phy.c
-index 139f5a9abc32..4cacc5584296 100644
---- a/drivers/net/wireless/realtek/rtw89/phy.c
-+++ b/drivers/net/wireless/realtek/rtw89/phy.c
-@@ -3541,6 +3541,9 @@ void rtw89_phy_c2h_rfk_tas_pwr(struct rtw89_dev *rtwdev,
- 		return;
- 
- 	cur_idx = le32_to_cpu(content->cur_idx);
-+	if (cur_idx > ARRAY_SIZE(content->txpwr_history))
-+		return;
-+
- 	for (i = 0; i < cur_idx; i++) {
- 		txpwr = le16_to_cpu(content->txpwr_history[i]);
- 		linear += rtw89_db_quarter_to_linear(txpwr);
--- 
-2.34.1
+> +
+> +               rtwvif_link->ap_reg_power =3D
+> rtw89_ap_6ghz_power_type(rtwdev, rtwvif_link);
+> +               if (rtwvif_link->ap_reg_power =3D=3D
+> IEEE80211_REG_UNSET_AP)
+> +                       return -EOPNOTSUPP;
+> +       }
+>=20
+>         if (rtwdev->scanning)
+>                 rtw89_hw_scan_abort(rtwdev,
+> rtwdev->scan_info.scanning_vif);
+>=20
+> +       /* must do rtw89_reg_6ghz_recalc() before rfk channel */
+> +       ret =3D rtw89_reg_6ghz_recalc(rtwdev, rtwvif_link, true);
+> +       if (ret)
+> +               goto err;
+> +
+>         ether_addr_copy(rtwvif_link->bssid, link_conf->bssid);
+>         rtw89_cam_bssid_changed(rtwdev, rtwvif_link);
+>         ret =3D rtw89_mac_port_update(rtwdev, rtwvif_link);
+>         if (ret) {
+>                 rtw89_warn(rtwdev, "failed to update mac port\n");
+> -               return ret;
+> +               goto err;
+>         }
+>=20
+>         ret =3D rtw89_chip_h2c_assoc_cmac_tbl(rtwdev, rtwvif_link, NULL);
+>         if (ret) {
+>                 rtw89_warn(rtwdev, "failed to send h2c cmac table\n");
+> -               return ret;
+> +               goto err;
+>         }
+>=20
+>         ret =3D rtw89_fw_h2c_role_maintain(rtwdev, rtwvif_link, NULL,
+> RTW89_ROLE_TYPE_CHANGE);
+>         if (ret) {
+>                 rtw89_warn(rtwdev, "failed to send h2c role info\n");
+> -               return ret;
+> +               goto err;
+>         }
+>=20
+>         ret =3D rtw89_fw_h2c_join_info(rtwdev, rtwvif_link, NULL, true);
+>         if (ret) {
+>                 rtw89_warn(rtwdev, "failed to send h2c join info\n");
+> -               return ret;
+> +               goto err;
+>         }
+>=20
+>         ret =3D rtw89_fw_h2c_cam(rtwdev, rtwvif_link, NULL, NULL,
+> RTW89_ROLE_TYPE_CHANGE);
+>         if (ret) {
+>                 rtw89_warn(rtwdev, "failed to send h2c cam\n");
+> -               return ret;
+> +               goto err;
+>         }
+>=20
+>         rtw89_chip_rfk_channel(rtwdev, rtwvif_link);
+> @@ -885,12 +978,17 @@ static int rtw89_ops_start_ap(struct ieee80211_hw
+> *hw,
+>         if (RTW89_CHK_FW_FEATURE(NOTIFY_AP_INFO, &rtwdev->fw)) {
+>                 ret =3D rtw89_fw_h2c_ap_info_refcount(rtwdev, true);
+>                 if (ret)
+> -                       return ret;
+> +                       goto err;
+>         }
+>=20
+>         rtw89_queue_chanctx_work(rtwdev);
+>=20
+>         return 0;
+> +
+> +err:
+> +       rtwvif_link->ap_reg_power =3D IEEE80211_REG_UNSET_AP;
+> +       rtw89_reg_6ghz_recalc(rtwdev, rtwvif_link, false);
+> +       return ret;
+>  }
+>=20
+>  static
+> @@ -917,6 +1015,9 @@ void rtw89_ops_stop_ap(struct ieee80211_hw *hw,
+> struct ieee80211_vif *vif,
+>         rtw89_mac_stop_ap(rtwdev, rtwvif_link);
+>         rtw89_chip_h2c_assoc_cmac_tbl(rtwdev, rtwvif_link, NULL);
+>         rtw89_fw_h2c_join_info(rtwdev, rtwvif_link, NULL, true);
+> +
+> +       rtwvif_link->ap_reg_power =3D IEEE80211_REG_UNSET_AP;
+> +       rtw89_reg_6ghz_recalc(rtwdev, rtwvif_link, false);
+>  }
+>=20
+>  static int rtw89_ops_set_tim(struct ieee80211_hw *hw, struct ieee80211_s=
+ta
+> *sta,
+> diff --git a/drivers/net/wireless/realtek/rtw89/regd.c
+> b/drivers/net/wireless/realtek/rtw89/regd.c
+> index 017e6a2b4b0..a88e14a031c 100644
+> --- a/drivers/net/wireless/realtek/rtw89/regd.c
+> +++ b/drivers/net/wireless/realtek/rtw89/regd.c
+> @@ -1392,9 +1392,11 @@ static int rtw89_reg_6ghz_power_recalc(struct
+> rtw89_dev *rtwdev,
+>                                        unsigned int *changed)
+>  {
+>         struct rtw89_regulatory_info *regulatory =3D &rtwdev->regulatory;
+> +       struct ieee80211_vif *vif =3D rtwvif_link_to_vif(rtwvif_link);
+>         const struct rtw89_regd *regd =3D regulatory->regd;
+>         bool blocked[NUM_OF_RTW89_REG_6GHZ_POWER] =3D {};
+>         u8 index =3D rtw89_regd_get_index(rtwdev, regd);
+> +       enum ieee80211_ap_reg_power power_type;
+>         struct ieee80211_bss_conf *bss_conf;
+>         bool dflt =3D false;
+>=20
+> @@ -1407,7 +1409,13 @@ static int rtw89_reg_6ghz_power_recalc(struct
+> rtw89_dev *rtwdev,
+>         bss_conf =3D rtw89_vif_rcu_dereference_link(rtwvif_link, true);
+>=20
+>         if (active) {
+> -               switch (bss_conf->power_type) {
+> +               /* an AP uses the power type that rtw89 read from its
+> beacon */
+> +               if (vif->type =3D=3D NL80211_IFTYPE_AP)
+> +                       power_type =3D rtwvif_link->ap_reg_power;
+> +               else
+> +                       power_type =3D bss_conf->power_type;
+> +
+
+What I think in mind is:
+For AP mode, get power_type from rtw89_ap_6ghz_power_type() here.
+And deal with another sub-function in rtw89_reg_6ghz_recalc() for AP mode.
+Then, replace rtw89_ap_6ghz_power_update with rtw89_reg_6ghz_recalc().
+
+> +               switch (power_type) {
+>                 case IEEE80211_REG_VLP_AP:
+>                         rtwvif_link->reg_6ghz_power =3D
+> RTW89_REG_6GHZ_POWER_VLP;
+>                         break;
+> --
+> 2.54.0 (Apple Git-157)
 
