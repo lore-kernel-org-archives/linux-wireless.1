@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796240776;
-	b=HkKonY259eVZLqcnxyCKEXXahmTpBLMkoNxn4p+qvGO5pVy/AIUhpgA2wZTtgMcrqSmp
-	 omrX2E3EepWxLOoBGIPa7ZXu/6c+umqDDA7x8oIuDwTsLAVmNrUoU92luRvsVUsrPfd9p
-	 Q09tGx8hn2mE/+OrnAVmQgKQw134sIYJnXk/L4MbQ21bTMHVw7/xXBVWT4od+MwU6TCEc
-	 PY8DC5WsOiSb9eAgT8kvAa6qBcLzBK1QhJ4AAEouXCXWeCf9khoErDQSKT3sU7f0oKyyS
-	 FWPmixhyXoRCzHYnPxGpQITRhSqjmllXltAkkpGSsB/4V0+Di12O+UE8WgmDoWLZyiQ==
+	b=XDCSrc9QphYCf/Qhy4/O4XrPILHYTOj88Iu/0L6S0CS+H8v+2GQMJJGSlAlqCpZv1yEy
+	 Ob14IV0WJFjFH9DDxZ3GozCKDJZU13J5wg1+z/E+CNrDXeB8nomTiosfGXInbRWwUV+xE
+	 4/UE0kDcj1hqRuKBJIn+ML3hfpXpvWB+Av1z50ZdwEETTfNBVf7DrCCTHlh6b8Q4H/X7R
+	 077J8SnM79MOW00QXGHv/sVlnfbbHxMOsEChBr6hIwsRoSUfI6iY3IMjVqLnWhvnmdsiN
+	 JrESZ5hfb5smIHLVNoDqIhJWW4PkFTMs2v8y00c1XxJsUT1X6uW4ntTpAiE6zaav8WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796240776;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,61 +13,61 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=Ezzqnf/qyNqG2M+KCCOZ0Fv2CON6vIiwdTqMA5W9SSc=;
-	b=xY8KGiwevVm9qfsb4ek8MTqjshET+A+hVpKHhg7ekG55ICMDqQ8lkwYE3/er8gfVlFMx
-	 5sp0MvUGDzmcPkJ9Cvouq1axFskR2Ldk0ZaiuBpEYJ2fi7JRZBfVze3cONQGQYIs7ur1t
-	 4BTbZ4uikEGU+OJ7oJpXzI8jhnGYZauZ9FRG2QM9/4tpQSeFjcfpYNwOz6OKeq82f7FIc
-	 G8MaexlmSoeZPCo8W4OkunXxlRlb3JZ/pxfljpSu8R95yvc40TlOyo5gGvfzmfhcIG1Bn
-	 llR9zqNrlY9s1KE6VWe/gQnlin6QNZw28xzK3YcOxqnvcRh494cRKD2v82ez/GnZYbw==
+	bh=daW1seqW4xagCdSG8AnCovjOguK2mjuERwWYi2MASkY=;
+	b=VdihH6jGey9tTyffU9ybRoL2cmZmVWw6+Y/gJEkapTcNu6WstobCMCoqmb4/OjLXRwzp
+	 +kOl5pH9oAVPpcMOVLSh5eXhcYBQBcg1qdUC9WXtyVxuTmkmJhW2HUytU8ZtX5r7FpB2t
+	 5bmdwcnqPMZ6JvDYwHKUH2iRq1cE3NJJ3X+Suajq4JNw68+ZaqdN6z87IUufdCJ2Je4XH
+	 c0o2smlzJXO/AmwCLhxovVKaJhr1dbvCTnj93SAfrbcccoEaJ8wiILgZAy8OUsPVo+m0O
+	 pyhZurXKx9lrzcn0ViKZMZWLIdppqTzLOjkH3dfAcU8VBYn97uIHX45J9kdQg0W2OWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZjY+YFU4;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HzyhRjyN;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C210606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C1A606A681
 	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 19:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C210606A33F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9C1A606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZjY+YFU4
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HzyhRjyN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796240776; x=1827776776;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Ezzqnf/qyNqG2M+KCCOZ0Fv2CON6vIiwdTqMA5W9SSc=;
-  b=ZjY+YFU4z076etVfvCZnZK26j6NmntKfEiyTwVPTM6uVk6vsi3Z/qchu
-   /+zwWNNTaSS2w6RB6faVI3oyMM/xiQ0EEJd3XKiLTLjqjTPt1lmYmUaHA
-   Rzq6ZKhJBzB484goeNEXE8VIW1t30rxRIDN6PU/Eb9cuuySHS7+zm0JWN
-   0m4TDXfnZYdPTClM2AG6mPuJpjOIxGjYC+JX/JiEs2l33NNfvAcfGyrfE
-   /Hw7vrwaiNcnDL0F0tCbCUMb2o8jrbgo14wK7Zsbp9aHN0KL7QLKlU0yY
-   xfLF6z6u8OJ82bF97U21MjBQ8vhhxDcVVaQjSK3ce7TCadYGnbyeprkhe
-   Q==;
-X-CSE-ConnectionGUID: KyXVd9swR/6I93JWdJTmvA==
-X-CSE-MsgGUID: oDBBBL6CTmq2wxDFmhZ5RQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182862"
+  bh=daW1seqW4xagCdSG8AnCovjOguK2mjuERwWYi2MASkY=;
+  b=HzyhRjyNyPSTMME7msjgKUqDDD3IljbbeHpDlB+Uc5DxcQyui/Qf0ZEe
+   10s7o9lczi5QPLQm84m2kGvNveC/qREqArVRUenUGJtwuN+4f6uXLdmTd
+   eohNkzp9HrrcwngBTtoCo9RyhmicfFMCxvCQq7opFu9H8hxnNpBiwY8ON
+   kIuLEvbEcXGYDX1m2Ik0g95VH60pa924htQshQrKkS2ZZpuajNCGjE+y1
+   9snuusuHsELIL95ZQ76I9UPb9zDYH2MNVElhqrZpS4SEHwwZ3FVxquzY2
+   yL5SZ7Jt+ICFBlPGvqWjZ8ytZQLZ3lHks4SIlL2K8zoGNCuCixtWiTs13
+   g==;
+X-CSE-ConnectionGUID: vkGJU8VeTMm045pI01bP6A==
+X-CSE-MsgGUID: +mEHjc4DQx2FZ8cN8JIDNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182849"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5182862"
+   d="scan'208";a="5182849"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:09 -0800
-X-CSE-ConnectionGUID: FTKkySFxQMifC/9crmt0ww==
-X-CSE-MsgGUID: 4rqYRsnlR9WGNCB/uDmvzA==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:02 -0800
+X-CSE-ConnectionGUID: 44kULLHlTvebdnzaDUErIA==
+X-CSE-MsgGUID: YSPIm5qhTD+RzSZbTAnFZg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13396215"
+   d="scan'208";a="13396186"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:09 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:02 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
-	Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Subject: [PATCH v3 iwlwifi-next 08/15] wifi: iwlwifi: add PDGC platform config reader
-Date: Wed,  2 Dec 2026 21:13:42 +0200
-Message-Id: <20261202211131.fa766c964d27.I785df7c50a66018888f8bab9681b42db6a17f9b5@changeid>
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH v3 iwlwifi-next 03/15] wifi: iwlwifi: mld: request per-STA GTKs for the AP
+Date: Wed,  2 Dec 2026 21:13:37 +0200
+Message-Id: <20261202211131.78d117fe8da7.I50229b16c33419e4875020d1074aa444f4cfa282@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
 References: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
@@ -83,303 +83,210 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-Add a helper to read the PDGC (Platform and Device General
-Configuration) table from BIOS.
+Request getting the STA pointer for the AP for GTKs
+installed in client mode, and remove the code that
+was necessary to work around not having them while
+the firmware requires the station entry.
 
-Upcoming FSEQ handling will call this helper to select the correct
-external FSEQ image on supported devices.
-
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/fw/acpi.c  | 29 ++++++++++++++
- drivers/net/wireless/intel/iwlwifi/fw/acpi.h  | 12 ++++++
- .../wireless/intel/iwlwifi/fw/regulatory.c    | 10 +++++
- .../wireless/intel/iwlwifi/fw/regulatory.h    |  2 +
- drivers/net/wireless/intel/iwlwifi/fw/uefi.c  | 38 +++++++++++++++----
- drivers/net/wireless/intel/iwlwifi/fw/uefi.h  | 18 +++++++++
- 6 files changed, 101 insertions(+), 8 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/d3.c   |  8 ++--
+ drivers/net/wireless/intel/iwlwifi/mld/key.c  | 46 +------------------
+ drivers/net/wireless/intel/iwlwifi/mld/key.h  |  6 +--
+ .../net/wireless/intel/iwlwifi/mld/mac80211.c | 13 +-----
+ drivers/net/wireless/intel/iwlwifi/mld/sta.c  |  7 ---
+ 5 files changed, 8 insertions(+), 72 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-index a1184da82b11..cad7dd303e93 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-@@ -1301,6 +1301,35 @@ void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
- 	kfree(data);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/d3.c b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
+index 77e485034e3b..c2c75db40749 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/d3.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
+@@ -71,8 +71,8 @@ iwl_mld_wake_pkt_key_iter(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 			  struct ieee80211_sta *sta,
+ 			  struct ieee80211_key_conf *key, void *_data)
+ {
++	bool is_group_key = !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE);
+ 	struct iwl_mld_wake_pkt_iter_data *data = _data;
+-	bool is_group_key = !sta;
+ 
+ 	/* ignore anything that is not a PTK / GTK */
+ 	if (key->keyidx > 3)
+@@ -1060,7 +1060,7 @@ iwl_mld_resume_keys_iter(struct ieee80211_hw *hw,
+ 	if (rsc_notif_ver == IWL_FW_CMD_VER_UNKNOWN &&
+ 	    key->keyidx >= 0 && key->keyidx <= 3) {
+ 		/* PTK */
+-		if (sta) {
++		if (key->flags & IEEE80211_KEY_FLAG_PAIRWISE) {
+ 			iwl_mld_update_ptk_rx_seq(data->mld, wowlan_status,
+ 						  sta, key,
+ 						  key->cipher ==
+@@ -1100,7 +1100,7 @@ iwl_mld_rsc_update_key_iter(struct ieee80211_hw *hw,
+ 	if (key->keyidx > 3)
+ 		return;
+ 
+-	if (sta) {
++	if (key->flags & IEEE80211_KEY_FLAG_PAIRWISE) {
+ 		/* PTK */
+ 		BUILD_BUG_ON(ARRAY_SIZE(data->notif->ucast_rsc) !=
+ 			     IWL_MAX_TID_COUNT);
+@@ -1827,7 +1827,7 @@ iwl_mld_suspend_key_data_iter(struct ieee80211_hw *hw,
+ 	case WLAN_CIPHER_SUITE_TKIP:
+ 		if (!cipher)
+ 			cipher = cpu_to_le32(STA_KEY_FLG_TKIP);
+-		if (sta) {
++		if (key->flags & IEEE80211_KEY_FLAG_PAIRWISE) {
+ 			key_rsc = data->rsc->ucast_rsc;
+ 			if (key->cipher == WLAN_CIPHER_SUITE_TKIP)
+ 				iwl_mld_suspend_convert_tkip_ipn(key, key_rsc);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/key.c b/drivers/net/wireless/intel/iwlwifi/mld/key.c
+index 74b483783de8..5ee5e0ed0350 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/key.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/key.c
+@@ -346,49 +346,6 @@ int iwl_mld_add_key(struct iwl_mld *mld,
+ 	return 0;
  }
  
-+int iwl_acpi_get_pdgc(struct iwl_trans *trans, u32 *value)
-+{
-+	union acpi_object *wifi_pkg, *data __free(kfree);
-+	int tbl_rev;
-+
-+	data = iwl_acpi_get_object(trans->dev, ACPI_PDGC_METHOD);
-+	if (IS_ERR(data))
-+		return PTR_ERR(data);
-+
-+	wifi_pkg = iwl_acpi_get_wifi_pkg(trans->dev, data,
-+					 ACPI_PDGC_WIFI_DATA_SIZE, &tbl_rev);
-+	if (IS_ERR(wifi_pkg))
-+		return PTR_ERR(wifi_pkg);
-+
-+	if (tbl_rev != ACPI_PDGC_WIFI_DATA_REV) {
-+		IWL_DEBUG_RADIO(trans, "Unsupported ACPI PDGC revision:%d\n",
-+				tbl_rev);
-+		return -ENOENT;
-+	}
-+
-+	if (wifi_pkg->package.elements[1].type != ACPI_TYPE_INTEGER)
-+		return -EINVAL;
-+
-+	*value = wifi_pkg->package.elements[1].integer.value &
-+		 IWL_PDGC_REV0_PLATFORM_CONFIG_MASK;
-+	IWL_DEBUG_RADIO(trans, "Loaded PDGC config from ACPI: 0x%x\n", *value);
-+	return 0;
-+}
-+
- int iwl_acpi_get_wbem(struct iwl_fw_runtime *fwrt, u32 *value)
- {
- 	union acpi_object *wifi_pkg, *data;
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/acpi.h b/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
-index c7c474555868..03949fff32ec 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
-@@ -26,6 +26,7 @@
- #define ACPI_GLAI_METHOD	"GLAI"
- #define ACPI_WBEM_METHOD	"WBEM"
- #define ACPI_DSBR_METHOD	"DSBR"
-+#define ACPI_PDGC_METHOD	"PDGC"
+-struct remove_ap_keys_iter_data {
+-	u8 link_id;
+-	struct ieee80211_sta *sta;
+-};
+-
+-static void iwl_mld_remove_ap_keys_iter(struct ieee80211_hw *hw,
+-					struct ieee80211_vif *vif,
+-					struct ieee80211_sta *sta,
+-					struct ieee80211_key_conf *key,
+-					void *_data)
+-{
+-	struct iwl_mld *mld = IWL_MAC80211_GET_MLD(hw);
+-	struct remove_ap_keys_iter_data *data = _data;
+-
+-	if (key->hw_key_idx == STA_KEY_IDX_INVALID)
+-		return;
+-
+-	/* All the pairwise keys should have been removed by now */
+-	if (WARN_ON(sta))
+-		return;
+-
+-	if (key->link_id >= 0 && key->link_id != data->link_id)
+-		return;
+-
+-	iwl_mld_remove_key(mld, vif, data->sta, key);
+-}
+-
+-void iwl_mld_remove_ap_keys(struct iwl_mld *mld, struct ieee80211_vif *vif,
+-			    struct ieee80211_sta *sta, unsigned int link_id)
+-{
+-	struct remove_ap_keys_iter_data iter_data = {
+-		.link_id = link_id,
+-		.sta = sta,
+-	};
+-
+-	if (WARN_ON_ONCE(vif->type != NL80211_IFTYPE_STATION))
+-		return;
+-
+-	ieee80211_iter_keys(mld->hw, vif,
+-			    iwl_mld_remove_ap_keys_iter,
+-			    &iter_data);
+-}
+-
+ struct iwl_mvm_sta_key_update_data {
+ 	struct ieee80211_sta *sta;
+ 	u32 old_sta_mask;
+@@ -414,8 +371,7 @@ static void iwl_mld_update_sta_key_iter(struct ieee80211_hw *hw,
+ 	};
+ 	int err;
  
- #define ACPI_WIFI_DOMAIN	(0x07)
+-	/* only need to do this for pairwise keys (link_id == -1) */
+-	if (sta != data->sta || key->link_id >= 0)
++	if (sta != data->sta || !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
+ 		return;
  
-@@ -86,6 +87,10 @@
- #define ACPI_DSBR_WIFI_DATA_SIZE	2
- #define ACPI_DSBR_WIFI_DATA_REV		1
- 
-+/* One element for domain type, and one for platform config */
-+#define ACPI_PDGC_WIFI_DATA_SIZE	2
-+#define ACPI_PDGC_WIFI_DATA_REV		0
-+
+ 	err = iwl_mld_send_cmd_pdu(mld, WIDE_ID(DATA_PATH_GROUP, SEC_KEY_CMD),
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/key.h b/drivers/net/wireless/intel/iwlwifi/mld/key.h
+index 5a9efdaa3b03..ddd1e7b52e4b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/key.h
++++ b/drivers/net/wireless/intel/iwlwifi/mld/key.h
+@@ -1,6 +1,6 @@
+ /* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause */
  /*
-  * One element for domain type,
-  * and one for the status
-@@ -192,6 +197,8 @@ int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt);
+- * Copyright (C) 2024 Intel Corporation
++ * Copyright (C) 2024. 2026 Intel Corporation
+  */
+ #ifndef __iwl_mld_key_h__
+ #define __iwl_mld_key_h__
+@@ -17,10 +17,6 @@ int iwl_mld_add_key(struct iwl_mld *mld,
+ 		    struct ieee80211_vif *vif,
+ 		    struct ieee80211_sta *sta,
+ 		    struct ieee80211_key_conf *key);
+-void iwl_mld_remove_ap_keys(struct iwl_mld *mld,
+-			    struct ieee80211_vif *vif,
+-			    struct ieee80211_sta *sta,
+-			    unsigned int link_id);
  
- void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans);
- 
-+int iwl_acpi_get_pdgc(struct iwl_trans *trans, u32 *value);
-+
- int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
- 		     enum iwl_dsm_funcs func, u32 *value);
- 
-@@ -270,6 +277,11 @@ static inline void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
- {
+ int iwl_mld_update_sta_keys(struct iwl_mld *mld,
+ 			    struct ieee80211_vif *vif,
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
+index 821cd2d2a73b..728863d818fd 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
+@@ -263,6 +263,7 @@ static void iwl_mac_hw_set_flags(struct iwl_mld *mld)
+ 	ieee80211_hw_set(hw, SINGLE_SCAN_ON_ALL_BANDS);
+ 	ieee80211_hw_set(hw, SUPPORTS_AMSDU_IN_AMPDU);
+ 	ieee80211_hw_set(hw, TDLS_WIDER_BW);
++	ieee80211_hw_set(hw, PER_STA_AP_GTK);
  }
  
-+static inline int iwl_acpi_get_pdgc(struct iwl_trans *trans, u32 *value)
-+{
-+	return -ENOENT;
-+}
-+
- static inline int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
- 				   enum iwl_dsm_funcs func, u32 *value)
+ static void iwl_mld_hw_set_nan(struct iwl_mld *mld)
+@@ -2355,20 +2356,9 @@ static int iwl_mld_mac80211_set_key(struct ieee80211_hw *hw,
+ 				    struct ieee80211_sta *sta,
+ 				    struct ieee80211_key_conf *key)
  {
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-index 01f24db2216b..7acdd2d78564 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-@@ -42,6 +42,16 @@ IWL_BIOS_TABLE_LOADER_DATA(eckv, u32);
- IWL_BIOS_TABLE_LOADER_DATA(wbem, u32);
- IWL_BIOS_TABLE_LOADER_DATA(dsbr, u32);
+-	struct iwl_mld_vif *mld_vif = iwl_mld_vif_from_mac80211(vif);
+ 	struct iwl_mld *mld = IWL_MAC80211_GET_MLD(hw);
+ 	int ret;
  
-+int iwl_bios_get_pdgc(struct iwl_trans *trans, u32 *value)
-+{
-+	int ret;
+-	/*
+-	 * FW always needs the AP STA for client mode.
+-	 * Note that during removal this could already
+-	 * be NULL (mac80211 removes keys after STAs)
+-	 * but then we'll already have removed the key
+-	 * and set hw_key_idx = STA_KEY_IDX_INVALID.
+-	 */
+-	if (!sta && vif->type == NL80211_IFTYPE_STATION)
+-		sta = mld_vif->ap_sta;
+-
+ 	switch (cmd) {
+ 	case SET_KEY:
+ 		ret = iwl_mld_set_key_add(mld, vif, sta, key);
+@@ -2595,6 +2585,7 @@ static void iwl_mld_sta_pre_rcu_remove(struct ieee80211_hw *hw,
+ 	 * on further RCU synchronisation after the sta_state()
+ 	 * callback deleted the station.
+ 	 */
 +
-+	ret = iwl_uefi_get_pdgc(trans, value);
-+	if (ret < 0)
-+		ret = iwl_acpi_get_pdgc(trans, value);
-+
-+	return ret;
-+}
+ 	for_each_mld_link_sta(mld_sta, mld_link_sta, link_id)
+ 		RCU_INIT_POINTER(mld->fw_id_to_link_sta[mld_link_sta->fw_id],
+ 				 NULL);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/sta.c b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+index cfdf7c1baaaf..d66b1164b8e2 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/sta.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+@@ -920,13 +920,6 @@ void iwl_mld_remove_sta(struct iwl_mld *mld, struct ieee80211_sta *sta)
+ 		iwl_mld_remove_txq(mld, sta->txq[i]);
  
- static const struct dmi_system_id dmi_ppag_approved_list[] = {
- 	{ .ident = "HP",
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
-index 98fcb66f459e..e25f241110fa 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
-@@ -262,10 +262,12 @@ bool iwl_puncturing_is_allowed_in_bios(u32 puncturing, u16 mcc);
- 
- #define IWL_DSBR_FW_MODIFIED_URM_MASK	BIT(8)
- #define IWL_DSBR_PERMANENT_URM_MASK	BIT(9)
-+#define IWL_PDGC_REV0_PLATFORM_CONFIG_MASK	BIT(0)
- 
- int iwl_bios_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value);
- int iwl_bios_get_phy_filters(struct iwl_fw_runtime *fwrt);
- void iwl_bios_get_guid_lock_status(struct iwl_trans *trans);
-+int iwl_bios_get_pdgc(struct iwl_trans *trans, u32 *value);
- 
- static inline void iwl_bios_setup_step(struct iwl_trans *trans,
- 				       struct iwl_fw_runtime *fwrt)
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-index 6f08e3b19efc..fa792acfcc81 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-@@ -135,7 +135,7 @@ iwl_uefi_get_variable_guid(struct iwl_trans *trans,
- }
- 
- static void *
--iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
-+iwl_uefi_get_verified_variable_guid(struct iwl_trans *trans,
- 				    efi_guid_t *guid,
- 				    efi_char16_t *uefi_var_name,
- 				    char *var_name,
-@@ -146,16 +146,16 @@ iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
- 	u32 attributes = 0;
- 	void *var;
- 
--	if (fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
-+	if (trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
- 		return ERR_PTR(-EINVAL);
- 
- 	/* In x86 either GLUI or GLAI should exist */
- 	if ((IS_ENABLED(CONFIG_X86) || IS_ENABLED(CONFIG_X86_64) ||
- 	     IS_ENABLED(CONFIG_X86_32)) &&
--	    fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
-+	    trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
- 		return ERR_PTR(-EINVAL);
- 
--	var = iwl_uefi_get_variable_guid(fwrt->trans,
-+	var = iwl_uefi_get_variable_guid(trans,
- 					 guid,
- 					 uefi_var_name, var_name,
- 					 expected_size, &var_size,
-@@ -163,7 +163,7 @@ iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
- 	if (IS_ERR(var))
- 		return var;
- 
--	if (fwrt->trans->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
-+	if (trans->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
- 		goto out;
- 
- 	/*
-@@ -200,7 +200,8 @@ iwl_uefi_get_verified_wifi_var(struct iwl_fw_runtime *fwrt,
- 			       unsigned int expected_size,
- 			       unsigned long *size)
- {
--	return iwl_uefi_get_verified_variable_guid(fwrt, &IWL_EFI_WIFI_GUID,
-+	return iwl_uefi_get_verified_variable_guid(fwrt->trans,
-+						   &IWL_EFI_WIFI_GUID,
- 						   uefi_var_name, var_name,
- 						   expected_size, size);
- }
-@@ -1080,7 +1081,7 @@ int iwl_uefi_get_eckv(struct iwl_fw_runtime *fwrt, u32 *extl_clk)
- 	struct uefi_cnv_var_eckv *data;
- 	int ret = 0;
- 
--	data = iwl_uefi_get_verified_variable_guid(fwrt,
-+	data = iwl_uefi_get_verified_variable_guid(fwrt->trans,
- 						   &IWL_EFI_WIFI_BT_GUID,
- 						   IWL_UEFI_ECKV_NAME,
- 						   "ECKV", sizeof(*data), NULL);
-@@ -1242,7 +1243,7 @@ int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value)
- 	struct uefi_cnv_wlan_dsbr_data *data;
- 	int ret = 0;
- 
--	data = iwl_uefi_get_verified_variable_guid(fwrt,
-+	data = iwl_uefi_get_verified_variable_guid(fwrt->trans,
- 						   &IWL_EFI_WIFI_BT_GUID,
- 						   IWL_UEFI_DSBR_NAME, "DSBR",
- 						   sizeof(*data), NULL);
-@@ -1263,6 +1264,27 @@ int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value)
- 	return ret;
- }
- 
-+int iwl_uefi_get_pdgc(struct iwl_trans *trans, u32 *value)
-+{
-+	struct uefi_cnv_common_pdgc_data *data __free(kfree);
-+
-+	data = iwl_uefi_get_verified_variable_guid(trans, &IWL_EFI_WIFI_BT_GUID,
-+						   IWL_UEFI_PDGC_NAME, "PDGC",
-+						   sizeof(*data), NULL);
-+	if (IS_ERR(data))
-+		return PTR_ERR(data);
-+
-+	if (data->revision != IWL_UEFI_PDGC_REVISION) {
-+		IWL_DEBUG_RADIO(trans, "Unsupported UEFI PDGC revision:%d\n",
-+				data->revision);
-+		return -EINVAL;
-+	}
-+
-+	*value = data->platform_config & IWL_PDGC_REV0_PLATFORM_CONFIG_MASK;
-+	IWL_DEBUG_RADIO(trans, "Loaded PDGC config from UEFI: 0x%x\n", *value);
-+	return 0;
-+}
-+
- int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
- {
- 	struct uefi_cnv_wpfc_data *data __free(kfree);
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.h b/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
-index df5782862fef..74fda88b3fad 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
-@@ -27,6 +27,7 @@
- #define IWL_UEFI_WBEM_NAME		L"UefiCnvWlanWBEM"
- #define IWL_UEFI_PUNCTURING_NAME	L"UefiCnvWlanPuncturing"
- #define IWL_UEFI_DSBR_NAME		L"UefiCnvCommonDSBR"
-+#define IWL_UEFI_PDGC_NAME		L"UefiCnvCommonPDGC"
- #define IWL_UEFI_WPFC_NAME		L"WPFC"
- #define IWL_UEFI_UNEB_NAME		L"CnvUefiWlanUNEB"
- 
-@@ -44,6 +45,7 @@
- #define IWL_UEFI_PUNCTURING_REVISION	0
- #define IWL_UEFI_DSBR_REVISION		1
- #define IWL_UEFI_GLUI_REVISION		0
-+#define IWL_UEFI_PDGC_REVISION		0
- 
- struct pnvm_sku_package {
- 	u8 rev;
-@@ -310,6 +312,16 @@ struct uefi_cnv_wlan_dsbr_data {
- 	u32 config;
- } __packed;
- 
-+/**
-+ * struct uefi_cnv_common_pdgc_data - platform config as defined in UEFI
-+ * @revision: the revision of the table
-+ * @platform_config: platform configuration bitmap
-+ */
-+struct uefi_cnv_common_pdgc_data {
-+	u8 revision;
-+	u32 platform_config;
-+} __packed;
-+
- /**
-  * struct uefi_cnv_wpfc_data - BIOS Wi-Fi PHY filter Configuration
-  * @revision: the revision of the table
-@@ -359,6 +371,7 @@ void iwl_uefi_get_uneb_table(struct iwl_trans *trans,
- 			     struct iwl_fw_runtime *fwrt);
- int iwl_uefi_get_puncturing(struct iwl_fw_runtime *fwrt);
- int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value);
-+int iwl_uefi_get_pdgc(struct iwl_trans *trans, u32 *value);
- int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt);
- void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans);
- #else /* CONFIG_EFI */
-@@ -484,6 +497,11 @@ int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value)
- 	return -ENOENT;
- }
- 
-+static inline int iwl_uefi_get_pdgc(struct iwl_trans *trans, u32 *value)
-+{
-+	return -ENOENT;
-+}
-+
- static inline int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
- {
- 	return -ENOENT;
+ 	for_each_sta_active_link(sta, link_sta, link_id) {
+-		/* Mac8011 will remove the groupwise keys after the sta is
+-		 * removed, but FW expects all the keys to be removed before
+-		 * the STA is, so remove them all here.
+-		 */
+-		if (vif->type == NL80211_IFTYPE_STATION && !sta->tdls)
+-			iwl_mld_remove_ap_keys(mld, vif, sta, link_id);
+-
+ 		/* Remove the link_sta */
+ 		iwl_mld_remove_link_sta(mld, link_sta);
+ 	}
 -- 
 2.34.1
 
