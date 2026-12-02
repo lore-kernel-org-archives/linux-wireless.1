@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232333;
-	b=gIvPc9waqXlQMRXqB5ZHfJWpMBAggf9FXFTMYc0HgpGvUmvfxg/Pocr+rTxl6RRwolat
-	 jhiDF38boHVRrhzb1BuKEwAC1dEdPPynAUlSJnIODeYoWtjkI9g6HLki70d8gGPAaE1RB
-	 igSR/0WgrP3dZiQyBecY6mta5zK3oAu4S+Z7gNWVhoIi1kaARdZEFUa23QhTtaFEZ2B1I
-	 AdBonJoQLMDy6Fivz3n3//lCdmcIbw4XdddXlQOH4NdsYrhO4d0qclKdYNhKu7SUh9vpq
-	 LpBFx5c+oQjlEmBMJLmeaQX4AHknHTsIohObCGg5tbMyHm6A4H8+0aQK73rIdvGW8Kg==
+	t=1796232337;
+	b=DWbdsx5Y6HoKFHhtX20UF4pBnZlbZcqrQUiAPOL6bZ+I9aCuRVQ4xrNI2+GXCgf15s92
+	 MushKk3/cPFc3hwj0emXyphBFKRzERtbZU+MmB1Vu3qqRhGYCE6j0n9zq8yOuDXs6CSFG
+	 +YpqORfB3fZeTq2YnZc9fVZs8f9oamLLrfGjXc2rPhqonlsgUaY/iaaV2MWRhheCBsPqx
+	 aTgtiLWkOdMZhvNeHktIbn3kkY8hD24lWkRX1rUfjDM1TYfoZnyFVErPPzhqAhy6Rl6EG
+	 1SQ719CL0V11f7FiwjyLF0kXIABVQ+5sjQ9jBbP6imV0HV7QD3F2bKzTwQFGcErRh2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232337;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cbUv6fJ///11+gzy9eTcDNkS/KsID0vX6vOeQNSChNQ=;
-	b=VUkpDJ1LJzsBx/1nUhQqWQKWChsZRaTP5aWISWmUYwC4YBTjfzwZNCDATEZ3d2NvCvFF
-	 H2WV5nXqe2UKcET4hi4E+boD94bQCcaJjR0YRMNgb9j/SjpIQrlEBTwoxKoiIsVCZhnh2
-	 afycYcn7xhXGIrhasxlTdORJZ8hjS2NZN2SBoHJ86I6kD7xhULjZYDgqVF04j6uB46qUs
-	 xFzBurizSZ17OoJKSFg6zeJ6GFtcVsFUWlUUVjhG6xZ56kwB4KysmDTj+7PrikFxW8X4S
-	 aRnDHFW4a4KQlilJ/TM0Iun8x1yhGh6TV/stfiesTsGJcb/TDmloPbZVe1R1e4cZmXw==
+	bh=gi4OuAhjSIM7cw8JNRvY+NlTuGQ+4P+ydP/Vt/KOAdo=;
+	b=QuTdb7NuapMLaQP5O4lxhSh1mRwjejW6MvIpbAyK4klcGSPBTnACo26KEbucqCIq1QJn
+	 0YrgVaCrq6ygej3QkdJ1j1VpXF1pQzO2CB29RA8AZLJLWaN/z9hWYLkPTIOscwIiyBpVK
+	 qBWH8rzOZP8RIIqTXbaxB/uMXg09T5b2yjA/gtBpMnsaPcKlyLnjTUpJhKlRNUiwkbXty
+	 40HFUd3ebYHScDsj1lpWyen1flm9c2SjQe+hPaFngsuJG5ssT5Z+Rcfu7efzpGRPgtNAz
+	 baCKjrSVJO+KzqvQ8RC3JQfyljUIHCc1nbKiWCeg/7dzMBx/KlleZ3LcVB1pva6cYiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=itREgqdP;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W2zybO7K;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EBEE606A331
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 17:25:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EBEE606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA287606A322
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 17:25:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA287606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=itREgqdP
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f041f88577so72723135ad.1
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 09:25:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W2zybO7K
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f066274caeso68019605ad.2
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 09:25:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232332; x=1796837132; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796232336; x=1796837136; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cbUv6fJ///11+gzy9eTcDNkS/KsID0vX6vOeQNSChNQ=;
-        b=itREgqdPLKc9QIkGEGOT6CgNm2wO1XTPK5Dcox5jaPXdDf65Nz8uM4ZwrmoAzPW66W
-         P1NZVKY4p5p46HhyhBliHgWcCpLIcDbP0RCC4hi5ozkw9fyvKXj3P4PdSj/LASHyOaW1
-         uVzbdGmKpCNxhlaQhyEcX/bVv6STtq414fadpVq5DwdVsKETDlkt7lqHeLWQeoBQsXg1
-         rDBXNXPNeiSSjQnPhY40/5tVW4ZKu9fPyKjVent7Lj3ckkeCcARxKJUKG3pvU9qD9K2O
-         LWdStTAtWX7qJVB+ripn+tvceEzMYARVEEme+R9pFH7AE4OOkKV8ZXFgRw/iDeV8c+ql
-         EV1w==
+        bh=gi4OuAhjSIM7cw8JNRvY+NlTuGQ+4P+ydP/Vt/KOAdo=;
+        b=W2zybO7KwlTue9HgyLWdgBM5cPSJF7RqYS7b5URdfD1sbeXev8707MUOX6IrwkZpDx
+         4kg5BUPVYd4OHG7bHTnur3YsoML0BOQZ2V0SOjx4ZaBjKwwdz3qrfDLcuiD2o3bP3ywF
+         mDvagsVh9HrUzrJSMuOqkGDvoY3di5wihsI9e4FRBBEVGCLoM0yz2IPHP9zcYPcIFbKz
+         sQBWgoED0nPxDNHH3V6Y+MYx/vcBqFdgSElGTKqFzNmXHvpnRLwtcW9s3KHiubLMcTNY
+         3fnMuoPRPkKqBXqnmJuCIjhbFgJIrlVA7sPgtEH0EFzE2FD5BoiZNBVij18pBIePxWwn
+         3khw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232332; x=1796837132;
+        d=1e100.net; s=20260707; t=1796232336; x=1796837136;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cbUv6fJ///11+gzy9eTcDNkS/KsID0vX6vOeQNSChNQ=;
-        b=ZhGFW0/pNw+W0BHPBEr2mWc+iptQ47eBbslFpcNEm2qTJphRxuaeNBg+qsXeFYZjdr
-         u/JOOrnJEENhNOaUJEIq/9r9LiZ9Wx/QXVBDYg/otneJjRhpufGXhfqZ2Y1KBmZd7qVf
-         AfXljqaCEgfHs7z/RBJwV6KShlOd7nkpavbiWHfQXxpo8y99Vu+jsyh2JTlSOyk1YWkP
-         UnKx0Oxv/FxwO4WhGsyV5IMo9esvpKDni/Bu8p4TYbnZeszQV1m8eA1WKJogtDXu07th
-         8x1wfW/Rh1IGwLa2awhM7n8y97myXUE85UbIQ17wO1YObNV34m3RIXIDIHvCnQZvYPYc
-         HqnQ==
-X-Gm-Message-State: APuU4Z+6niRyD7oD46sqWGvHpUXKUCzoFSoakLNGutR+gSKbYfSBz7DY
-	1jZOF41cO56DHA/2WYySRBtiavkPAaM+HZ+zKFotY2tQmH1B02sRuNhz
-X-Gm-Gg: AZFdTZcanUger/W6mP3xbSUKrYn+AMac8qCCRTUNzkO6ixikgZWIySYjXFp46uyR8Xk
-	OURW9pJRbRRzYhxvEiOHi+EeiM2jQsCRy2mZCkpwKKFB8SH1FSa2wiTZpr7Smz9SwZ1q+ryP6gX
-	Q66YDBmZ5xSkRNeksGCzxS8ZbfyIFaGMa0Zx34dczNYtk90Fqw/6ENRxwkvbb68XizpgF7ez6L2
-	v0wqBxYe1CCXvj5q4gutuRg/3RwbTCSCTOdVgvv8kuzj6sH9nPXlqpAPy5Xoaat1Va+EQBNWdL8
-	OzWGRoUFJaLBH1tn/oMBC3XyChXaPWn0jD8heP2xHc4MlyWrJSemJaNFDkFzBNpwqNpDjoau7KN
-	2LnwgddjcfCRuCR2R5oPRpVOkFX/iCxZKpsGTmwfuCRmBkHZKijI9Csft+5+6WIWsvxZA9907D0
-	BIw3xiG8VscodfIilXj/tN5VdxNID4PLVHKnrFLpPCjfYic2sXX/nhOerytmrcGHx2rnrY2lWO9
-	TtKj8fRCzifkxMYxYskUs6xXcfve9fxbITBEjfi2vw0Adkd1f2MIZ28TOd8u+vw2onzXwSfbs2Q
-	wkwpKiuRHrIY+fdagSbRXUZg4DARqeMu6W7yQL0BCGBJ/Mqz2qRe5w9BLu11bSA/cicPOAgSijJ
-	0iJ+yMadHGvmtPLpiD8NkIw==
-X-Received: by 2002:a17:903:41cd:b0:2e9:8bd4:577d with SMTP id d9443c01a7336-2f03f1bfa6fmr436983995ad.37.1796232332246;
-        Wed, 02 Dec 2026 09:25:32 -0800 (PST)
+        bh=gi4OuAhjSIM7cw8JNRvY+NlTuGQ+4P+ydP/Vt/KOAdo=;
+        b=JL/l5jm2StZ1f5xlY3uXVaftucYVdh2BqVzqgqeUWupVn6kY3uhdrrWET96QNxX+rP
+         dAH7WuVoWPMKp2T+piwbqwkqzJrwMCEU+UdUfJE83nmXM2ycC0sQCIyzWJIxNkXM3Rg+
+         mihFzY3FYdy6hWsovGyQhwEPkRCOlpTWrsPzuwlYseLKytWVEXDHrVSutPUdDyqYCi29
+         hmarUEySmpWxrlFlvj8epgx4lcwuZBrCP/46dhN9Ra3B461PwfILLhRUIjx0qlC2Kvho
+         eT9Ww1AhmURqp6A/mNkQlXqYwiCji8tPXroA/zPeP1ZW7rVUK8qtuP/KzgIkBLJciQzQ
+         r+Mw==
+X-Gm-Message-State: APuU4Z/JJMpex6N8Deq+WxPy2mX7VHPo3pRTH96hApQLG9X7yyN6RNkf
+	6avnN0xA/fY9gSOFTWlD5FuU9NeFWttN+Zp3Z9xYu0bvjuo8YE/lvCzk
+X-Gm-Gg: AZFdTZe7j9o2uqHlr/zb3oh5eVDvPSDAUXHE1ViqUNp/5YuhgsrRlIAVnghO6Z5qlAl
+	q4XRgvvhGPachq/a7b3uaEIanZEj0nxlEnVpbI+bh+ifO5cskXA/Zl4kt2mXVkrdoQ8pYqbA3Vn
+	/zFFSWjtAc2JxCfSAHMSDMPKKJKnFlv7vpYWUFpqf0WbgpPiFerL38ceNBlV8oGoUFKYnpIJfkN
+	PNn5pu8247GlUUej6fijmCTnjPLrb9jPOoZg7eJeAdwDvXTasvPkJF/LLIlFaXozPUs5SNxPjWn
+	wtGLnVZQdqXPYvF3XgmeT9upD86mwMTu2CKzREBhGCQZHZhGUGAillZ0XdwMFjnHZWMeyFK9Kl4
+	Exvzt0vi44m6S8DHdGVQcJgwds/7qoQxk0seQVhi56sD3HCV3v/aLi5sYqmRDY/H5mThPfVMc/y
+	igFJ4d42zn4esQJh9Pv0LqiWjYHGq0RwmfF1FqG4i6hfAoEeuTIuY04ZrDgTM5yIxfnwcQJ+pVg
+	8PWn1VGX9eDkOi/3wo6sZO0Kvbc77+jGgoU8LmdHIK/i5Ktma3HgCJTXNvOjb5qBRqJd/aXdH0p
+	JuH4qMmFzlgznArgDPpv8J5DirSXkxTxLoXc5D03tBCD7SI+Q2Fxa/U0whrRpNPWtaxLukB/VJC
+	27fA+cPGPytFjSTlvNyRlow==
+X-Received: by 2002:a17:902:dace:b0:2ed:eb27:6c5f with SMTP id d9443c01a7336-2f03f1cd7ecmr461629215ad.45.1796232336016;
+        Wed, 02 Dec 2026 09:25:36 -0800 (PST)
 Received: from acemagic-m1 ([2401:7400:c804:b668:2cb0:9e6f:8e7d:c2f1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm153199695ad.45.2026.12.02.09.25.30
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm153199695ad.45.2026.12.02.09.25.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:25:31 -0800 (PST)
+        Wed, 02 Dec 2026 09:25:35 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: linux-wireless@vger.kernel.org,
 	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
 	Luka Gejak <luka.gejak@linux.dev>,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH rtw-next v7 4/7] wifi: rtw88: 88xxa: receive VHT SU beamformed transmissions
-Date: Thu,  3 Dec 2026 01:24:56 +0800
-Message-ID: <20261202172503.1699801-5-hjf3108@gmail.com>
+Subject: [PATCH rtw-next v7 5/7] wifi: rtw88: prepare frequency-offset correction for more chips
+Date: Thu,  3 Dec 2026 01:24:57 +0800
+Message-ID: <20261202172503.1699801-6-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202172503.1699801-1-hjf3108@gmail.com>
 References: <20261202172503.1699801-1-hjf3108@gmail.com>
@@ -101,288 +101,289 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RTL8812A, RTL8821A and RTL8814A can be a VHT SU beamformee, but they
-have no config_bfee callback and bfer_su_max_num is 0, so
-rtw_bf_assoc() never sets them up.
+Promote chip specific functions from RTL8822C into the common
+core for cfo tracking. These become helpers which can be used
+by the other drivers. No logic or functional change.
 
-This adds the SU beamformee setup for these chips, for up to two
-beamformers. This is done by enabling sounding to the AP and
-setting the correct CSI report parameters.
+Crystal register writes stay in the chip code, while common
+tracking logic is promoted. This ensures that the chip specific
+portion stays within the per chip files.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
 Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 ---
- drivers/net/wireless/realtek/rtw88/bf.h       |  7 ++
- drivers/net/wireless/realtek/rtw88/reg.h      |  1 +
- drivers/net/wireless/realtek/rtw88/rtw8812a.c |  3 +-
- drivers/net/wireless/realtek/rtw88/rtw8814a.c | 42 ++++++++++-
- drivers/net/wireless/realtek/rtw88/rtw8821a.c |  3 +-
- drivers/net/wireless/realtek/rtw88/rtw88xxa.c | 73 +++++++++++++++++++
- drivers/net/wireless/realtek/rtw88/rtw88xxa.h |  2 +
- 7 files changed, 126 insertions(+), 5 deletions(-)
+ drivers/net/wireless/realtek/rtw88/phy.c      | 106 ++++++++++++++++++
+ drivers/net/wireless/realtek/rtw88/phy.h      |   2 +
+ drivers/net/wireless/realtek/rtw88/rtw8822c.c | 100 +----------------
+ drivers/net/wireless/realtek/rtw88/rtw8822c.h |   3 -
+ 4 files changed, 113 insertions(+), 98 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/bf.h b/drivers/net/wireless/realtek/rtw88/bf.h
-index a5d3010e6b..3a53e69d01 100644
---- a/drivers/net/wireless/realtek/rtw88/bf.h
-+++ b/drivers/net/wireless/realtek/rtw88/bf.h
-@@ -12,9 +12,16 @@
- #define REG_ASSOCIATED_BFMER0_INFO	0x06E4
- #define REG_ASSOCIATED_BFMER1_INFO	0x06EC
- #define REG_TX_CSI_RPT_PARAM_BW20	0x06F4
-+#define REG_TX_CSI_RPT_PARAM_BW40	0x06F8
-+#define REG_TX_CSI_RPT_PARAM_BW80	0x06FC
- #define REG_SND_PTCL_CTRL		0x0718
-+#define BIT_USE_NSTS			BIT(7)
- #define BIT_DIS_CHK_VHTSIGB_CRC		BIT(6)
- #define BIT_DIS_CHK_VHTSIGA_CRC		BIT(5)
-+#define BIT_BFPARAM_SEL			BIT(4)
-+#define BIT_CSISEQ_SEL			BIT(3)
-+#define BIT_HT_NDPA_EN			BIT(1)
-+#define BIT_VHT_NDPA_EN			BIT(0)
- #define BIT_MASK_BEAMFORM		(GENMASK(4, 0) | BIT(7))
- #define REG_MU_TX_CTL			0x14C0
- #define REG_MU_STA_GID_VLD		0x14C4
-diff --git a/drivers/net/wireless/realtek/rtw88/reg.h b/drivers/net/wireless/realtek/rtw88/reg.h
-index 877b82640e..afb6d762a2 100644
---- a/drivers/net/wireless/realtek/rtw88/reg.h
-+++ b/drivers/net/wireless/realtek/rtw88/reg.h
-@@ -672,6 +672,7 @@
- #define REG_IQK_COM96		0x0984
+diff --git a/drivers/net/wireless/realtek/rtw88/phy.c b/drivers/net/wireless/realtek/rtw88/phy.c
+index e2515a662b..d0c1fb65be 100644
+--- a/drivers/net/wireless/realtek/rtw88/phy.c
++++ b/drivers/net/wireless/realtek/rtw88/phy.c
+@@ -720,6 +720,112 @@ void rtw_phy_parsing_cfo(struct rtw_dev *rtwdev,
+ }
+ EXPORT_SYMBOL(rtw_phy_parsing_cfo);
  
- #define REG_FAS			0x09a4
-+#define REG_CSI_CONTENT_VALUE	0x09b4
- #define REG_RXSB		0x0a00
- #define BIT_RXSB_ANA_DIV	BIT(15)
- #define REG_CCK_RX		0x0a04
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8812a.c b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-index 55f1d3d324..5d58dff4fc 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-@@ -931,7 +931,7 @@ static const struct rtw_chip_ops rtw8812a_ops = {
- 	.phy_calibration	= rtw8812a_phy_calibration,
- 	.cck_pd_set		= rtw_phy_cck_pd_set,
- 	.pwr_track		= rtw8812a_pwr_track,
--	.config_bfee		= NULL,
-+	.config_bfee		= rtw88xxa_bf_config_bfee,
- 	.set_gid_table		= NULL,
- 	.cfg_csi_rate		= NULL,
- 	.led_set		= rtw8812a_led_set,
-@@ -1084,6 +1084,7 @@ const struct rtw_chip_info rtw8812a_hw_spec = {
- 	.old_datarate_fb_limit = true,
- 	.usb_tx_agg_desc_num = 1,
- 	.iqk_threshold = 8,
-+	.bfer_su_max_num = 2,
- 	.ampdu_density = IEEE80211_HT_MPDU_DENSITY_16,
- 	.max_scan_ie_len = IEEE80211_MAX_DATA_LEN,
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8814a.c b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-index e35c57c9d1..13c22d2e50 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-@@ -4,6 +4,7 @@
- 
- #include <linux/usb.h>
- #include "main.h"
-+#include "bf.h"
- #include "coex.h"
- #include "tx.h"
- #include "phy.h"
-@@ -115,10 +116,13 @@ static void rtw8814a_init_hwcap(struct rtw_dev *rtwdev)
- 			   BIT(RTW_CHANNEL_WIDTH_80);
- 	efuse->hw_cap.ptcl = EFUSE_HW_CAP_PTCL_VHT;
- 
--	if (hal->rf_type == RF_3T3R)
-+	if (hal->rf_type == RF_3T3R) {
- 		efuse->hw_cap.nss = 3;
--	else
-+		hal->bfee_sts_cap = 2;
++#define CFO_TRK_ENABLE_TH	20
++#define CFO_TRK_STOP_TH		10
++#define CFO_TRK_ADJ_TH		10
++
++static u8 rtw_phy_cfo_tracking_reset(struct rtw_dev *rtwdev)
++{
++	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
++	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
++
++	cfo->is_adjust = true;
++
++	if (cfo->crystal_cap > rtwdev->efuse.crystal_cap)
++		return cfo->crystal_cap - 1;
++	else if (cfo->crystal_cap < rtwdev->efuse.crystal_cap)
++		return cfo->crystal_cap + 1;
++
++	return cfo->crystal_cap;
++}
++
++void rtw_phy_cfo_xcap_init(struct rtw_dev *rtwdev)
++{
++	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
++	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
++
++	cfo->crystal_cap = rtwdev->efuse.crystal_cap;
++	cfo->is_adjust = true;
++}
++EXPORT_SYMBOL(rtw_phy_cfo_xcap_init);
++
++#define REPORT_TO_KHZ(val) ({typeof(val) _v = (val); (_v << 1) + (_v >> 1); })
++static s32 rtw_phy_cfo_calc_avg(struct rtw_dev *rtwdev, u8 path_num)
++{
++	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
++	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
++	s32 cfo_avg, cfo_path_sum = 0, cfo_rpt_sum;
++	u8 i;
++
++	for (i = 0; i < path_num; i++) {
++		cfo_rpt_sum = REPORT_TO_KHZ(cfo->cfo_tail[i]);
++
++		if (cfo->cfo_cnt[i])
++			cfo_avg = cfo_rpt_sum / cfo->cfo_cnt[i];
++		else
++			cfo_avg = 0;
++
++		cfo_path_sum += cfo_avg;
++	}
++
++	for (i = 0; i < path_num; i++) {
++		cfo->cfo_tail[i] = 0;
++		cfo->cfo_cnt[i] = 0;
++	}
++
++	return cfo_path_sum / path_num;
++}
++
++static void rtw_phy_cfo_need_adjust(struct rtw_dev *rtwdev, s32 cfo_avg)
++{
++	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
++	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
++
++	if (!cfo->is_adjust) {
++		if (abs(cfo_avg) > CFO_TRK_ENABLE_TH)
++			cfo->is_adjust = true;
 +	} else {
- 		efuse->hw_cap.nss = 2;
-+		hal->bfee_sts_cap = 1;
++		if (abs(cfo_avg) <= CFO_TRK_STOP_TH)
++			cfo->is_adjust = false;
 +	}
- 
- 	rtw_dbg(rtwdev, RTW_DBG_EFUSE,
- 		"hw cap: hci=0x%02x, bw=0x%02x, ptcl=0x%02x, ant_num=%d, nss=%d\n",
-@@ -2039,6 +2043,37 @@ static void rtw8814a_led_set(struct led_classdev *led,
- 	rtw_write32(rtwdev, REG_GPIO_PIN_CTRL_2, led_gpio_cfg);
- }
- 
-+#define RTW_NDP_RX_STANDBY_TIME_8814A	0x40
-+#define RTW_SND_CTRL_SOUNDING_8814A	(BIT_USE_NSTS | \
-+					 BIT_DIS_CHK_VHTSIGB_CRC | \
-+					 BIT_BFPARAM_SEL | BIT_CSISEQ_SEL | \
-+					 BIT_HT_NDPA_EN | BIT_VHT_NDPA_EN)
-+#define RTW_CSI_RPT_OFFSET_VHT_8814A	2
-+#define RTW_CSI_RPT_OFFSET_HT_8814A	2
-+
-+static void rtw8814a_bf_enable_bfee_su(struct rtw_dev *rtwdev,
-+				       struct rtw_vif *vif,
-+				       struct rtw_bfee *bfee)
-+{
-+	rtw_bf_enable_bfee_su(rtwdev, vif, bfee);
-+
-+	rtw_write8(rtwdev, REG_SND_PTCL_CTRL + 1, RTW_CSI_RPT_OFFSET_VHT_8814A);
-+	rtw_write8(rtwdev, REG_SND_PTCL_CTRL + 2, RTW_CSI_RPT_OFFSET_HT_8814A);
-+	rtw_write8(rtwdev, REG_SND_PTCL_CTRL, RTW_SND_CTRL_SOUNDING_8814A);
-+	rtw_write8(rtwdev, REG_SND_PTCL_CTRL + 3,
-+		   RTW_NDP_RX_STANDBY_TIME_8814A);
 +}
 +
-+static void rtw8814a_bf_config_bfee(struct rtw_dev *rtwdev,
-+				    struct rtw_vif *vif,
-+				    struct rtw_bfee *bfee, bool enable)
++u8 rtw_phy_cfo_xcap_track(struct rtw_dev *rtwdev, u8 xcap_max, bool bt_hold)
 +{
-+	if (enable)
-+		rtw8814a_bf_enable_bfee_su(rtwdev, vif, bfee);
-+	else
-+		rtw_bf_remove_bfee_su(rtwdev, bfee);
-+}
++	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
++	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
++	u8 path_num = rtwdev->hal.rf_path_num;
++	s8 crystal_cap = cfo->crystal_cap;
++	s32 cfo_avg = 0;
 +
- static void rtw8814a_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
- 					  u8 *txdesc)
-@@ -2068,7 +2103,7 @@ static const struct rtw_chip_ops rtw8814a_ops = {
- 	.phy_calibration	= rtw8814a_phy_calibration,
- 	.cck_pd_set		= rtw8814a_phy_cck_pd_set,
- 	.pwr_track		= rtw8814a_pwr_track,
--	.config_bfee		= NULL,
-+	.config_bfee		= rtw8814a_bf_config_bfee,
- 	.set_gid_table		= NULL,
- 	.cfg_csi_rate		= NULL,
- 	.led_set		= rtw8814a_led_set,
-@@ -2231,6 +2266,7 @@ const struct rtw_chip_info rtw8814a_hw_spec = {
- 	.rfe_defs = rtw8814a_rfe_defs,
- 	.rfe_defs_size = ARRAY_SIZE(rtw8814a_rfe_defs),
- 	.iqk_threshold = 8,
-+	.bfer_su_max_num = 2,
- 	.max_scan_ie_len = IEEE80211_MAX_DATA_LEN,
- 
- 	.coex_para_ver = 0,
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821a.c b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-index 6096d3b8e4..6d106ae70d 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-@@ -877,7 +877,7 @@ static const struct rtw_chip_ops rtw8821a_ops = {
- 	.phy_calibration	= rtw8821a_phy_calibration,
- 	.cck_pd_set		= rtw_phy_cck_pd_set,
- 	.pwr_track		= rtw8821a_pwr_track,
--	.config_bfee		= NULL,
-+	.config_bfee		= rtw88xxa_bf_config_bfee,
- 	.set_gid_table		= NULL,
- 	.cfg_csi_rate		= NULL,
- 	.led_set		= rtw8821a_led_set,
-@@ -1188,6 +1188,7 @@ const struct rtw_chip_info rtw8821a_hw_spec = {
- 	.old_datarate_fb_limit = true,
- 	.usb_tx_agg_desc_num = 6,
- 	.iqk_threshold = 8,
-+	.bfer_su_max_num = 2,
- 	.ampdu_density = IEEE80211_HT_MPDU_DENSITY_16,
- 	.max_scan_ie_len = IEEE80211_MAX_DATA_LEN,
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-index 5ffa29d181..698d2cc249 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-@@ -138,6 +138,7 @@ static void rtw88xxa_read_usb_type(struct rtw_dev *rtwdev)
- 		efuse->hw_cap.nss = 1;
- 	else
- 		efuse->hw_cap.nss = 2;
-+	hal->bfee_sts_cap = 1;
- 
- 	if (rtwdev->chip->id == RTW_CHIP_TYPE_8821A)
- 		goto print_hw_cap;
-@@ -197,6 +198,78 @@ static void rtw88xxa_read_usb_type(struct rtw_dev *rtwdev)
- 		efuse->hw_cap.ant_num, efuse->hw_cap.nss);
- }
- 
-+#define RTW_NDP_RX_STANDBY_TIME_88XXA	0x50
-+#define RTW_SND_CTRL_REMOVE_88XXA	(BIT_USE_NSTS | \
-+					 BIT_DIS_CHK_VHTSIGB_CRC | \
-+					 BIT_CSISEQ_SEL)
-+#define RTW_SND_CTRL_SOUNDING_88XXA	(RTW_SND_CTRL_REMOVE_88XXA | \
-+					 BIT_HT_NDPA_EN | BIT_VHT_NDPA_EN)
-+/* REG_CSI_CONTENT_VALUE from the 8812a (2T2R) and 8821a (1T1R) bb tables */
-+#define RTW_CSI_CONTENT_2T2R_88XXA	0x00000000
-+#define RTW_CSI_CONTENT_1T1R_88XXA	0x01081008
++	if (rtwdev->sta_cnt != 1)
++		return rtw_phy_cfo_tracking_reset(rtwdev);
 +
-+void rtw88xxa_bf_config_bfee(struct rtw_dev *rtwdev, struct rtw_vif *vif,
-+			     struct rtw_bfee *bfee, bool enable)
-+{
-+	static const u32 csi_rpt_regs[] = {
-+		REG_TX_CSI_RPT_PARAM_BW20,
-+		REG_TX_CSI_RPT_PARAM_BW40,
-+		REG_TX_CSI_RPT_PARAM_BW80,
-+	};
-+	u8 nr_index = 1, grouping = 0, codebookinfo = 1, coefficientsize = 0;
-+	struct rtw_bf_info *bf_info = &rtwdev->bf_info;
-+	u8 nc_index = rtwdev->efuse.hw_cap.nss - 1;
-+	u8 slot = bfee->su_reg_index;
-+	u32 addr_bfer_info;
-+	u32 csi_param;
-+	int i;
++	if (cfo->packet_count == cfo->packet_count_pre)
++		return cfo->crystal_cap;
 +
-+	if (bfee->role != RTW_BFEE_SU || slot >= 2)
-+		return;
++	cfo->packet_count_pre = cfo->packet_count;
++	cfo_avg = rtw_phy_cfo_calc_avg(rtwdev, path_num);
++	rtw_phy_cfo_need_adjust(rtwdev, cfo_avg);
 +
-+	addr_bfer_info = slot ? REG_ASSOCIATED_BFMER1_INFO :
-+				REG_ASSOCIATED_BFMER0_INFO;
-+
-+	rtw_dbg(rtwdev, RTW_DBG_BF, "SU beamformee %s slot %u\n",
-+		enable ? "enable" : "disable", slot);
-+
-+	if (!enable) {
-+		rtw_write32(rtwdev, addr_bfer_info, 0);
-+		rtw_write16(rtwdev, addr_bfer_info + 4, 0);
-+
-+		clear_bit(slot, bf_info->bfer_su_reg_maping);
-+		bfee->su_reg_index = 0xff;
-+
-+		if (!bf_info->bfer_su_cnt)
-+			rtw_write8(rtwdev, REG_SND_PTCL_CTRL,
-+				   RTW_SND_CTRL_REMOVE_88XXA);
-+		return;
++	if (bt_hold) {
++		cfo->is_adjust = false;
++		return rtwdev->efuse.crystal_cap;
 +	}
 +
-+	if (rtwdev->efuse.hw_cap.nss == 2)
-+		rtw_write32(rtwdev, REG_CSI_CONTENT_VALUE,
-+			    RTW_CSI_CONTENT_2T2R_88XXA);
-+	else
-+		rtw_write32(rtwdev, REG_CSI_CONTENT_VALUE,
-+			    RTW_CSI_CONTENT_1T1R_88XXA);
++	if (cfo->is_adjust) {
++		if (cfo_avg > CFO_TRK_ADJ_TH)
++			crystal_cap++;
++		else if (cfo_avg < -CFO_TRK_ADJ_TH)
++			crystal_cap--;
 +
-+	csi_param = (coefficientsize << 10) | (codebookinfo << 8) |
-+		    (grouping << 6) | (nr_index << 3) | nc_index;
-+	/* same parameters for both beamformer slots */
-+	csi_param |= csi_param << 16;
++		crystal_cap = clamp_t(s8, crystal_cap, 0, xcap_max);
++	}
 +
-+	rtw_write8(rtwdev, REG_SND_PTCL_CTRL, RTW_SND_CTRL_SOUNDING_88XXA);
-+	for (i = 0; i < ETH_ALEN; i++)
-+		rtw_write8(rtwdev, addr_bfer_info + i, bfee->mac_addr[i]);
-+
-+	for (i = 0; i < ARRAY_SIZE(csi_rpt_regs); i++)
-+		rtw_write32(rtwdev, csi_rpt_regs[i], csi_param);
-+
-+	rtw_write8(rtwdev, REG_SND_PTCL_CTRL + 3,
-+		   RTW_NDP_RX_STANDBY_TIME_88XXA);
++	return (u8)crystal_cap;
 +}
-+EXPORT_SYMBOL(rtw88xxa_bf_config_bfee);
++EXPORT_SYMBOL(rtw_phy_cfo_xcap_track);
 +
- int rtw88xxa_read_efuse(struct rtw_dev *rtwdev, u8 *log_map, u8 *phy_map)
+ static void rtw_phy_cfo_track(struct rtw_dev *rtwdev)
  {
  	const struct rtw_chip_info *chip = rtwdev->chip;
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw88xxa.h b/drivers/net/wireless/realtek/rtw88/rtw88xxa.h
-index 6597ca0dfc..150e86ea74 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw88xxa.h
-+++ b/drivers/net/wireless/realtek/rtw88/rtw88xxa.h
-@@ -170,5 +170,7 @@ bool rtw88xxa_iqk_finish(int average, int threshold,
- void rtw88xxa_phy_pwrtrack(struct rtw_dev *rtwdev,
- 			   void (*do_lck)(struct rtw_dev *rtwdev),
- 			   void (*do_iqk)(struct rtw_dev *rtwdev));
-+void rtw88xxa_bf_config_bfee(struct rtw_dev *rtwdev, struct rtw_vif *vif,
-+			     struct rtw_bfee *bfee, bool enable);
+diff --git a/drivers/net/wireless/realtek/rtw88/phy.h b/drivers/net/wireless/realtek/rtw88/phy.h
+index 8a843aac73..b551cb860d 100644
+--- a/drivers/net/wireless/realtek/rtw88/phy.h
++++ b/drivers/net/wireless/realtek/rtw88/phy.h
+@@ -68,6 +68,8 @@ void rtw_phy_adaptivity_set_mode(struct rtw_dev *rtwdev);
+ void rtw_phy_cck_pd_set(struct rtw_dev *rtwdev, u8 new_lvl);
+ void rtw_phy_parsing_cfo(struct rtw_dev *rtwdev,
+ 			 struct rtw_rx_pkt_stat *pkt_stat);
++void rtw_phy_cfo_xcap_init(struct rtw_dev *rtwdev);
++u8 rtw_phy_cfo_xcap_track(struct rtw_dev *rtwdev, u8 xcap_max, bool bt_hold);
+ void rtw_phy_tx_path_diversity(struct rtw_dev *rtwdev);
  
- #endif
+ struct rtw_txpwr_lmt_cfg_pair {
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.c b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
+index 830dea8169..a224a30bbe 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822c.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
+@@ -4243,103 +4243,13 @@ static void rtw8822c_set_crystal_cap(struct rtw_dev *rtwdev, u8 crystal_cap)
+ 	rtw8822c_set_crystal_cap_reg(rtwdev, crystal_cap);
+ }
+ 
+-static void rtw8822c_cfo_tracking_reset(struct rtw_dev *rtwdev)
+-{
+-	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
+-	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
+-
+-	cfo->is_adjust = true;
+-
+-	if (cfo->crystal_cap > rtwdev->efuse.crystal_cap)
+-		rtw8822c_set_crystal_cap(rtwdev, cfo->crystal_cap - 1);
+-	else if (cfo->crystal_cap < rtwdev->efuse.crystal_cap)
+-		rtw8822c_set_crystal_cap(rtwdev, cfo->crystal_cap + 1);
+-}
+-
+-static void rtw8822c_cfo_init(struct rtw_dev *rtwdev)
+-{
+-	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
+-	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
+-
+-	cfo->crystal_cap = rtwdev->efuse.crystal_cap;
+-	cfo->is_adjust = true;
+-}
+-
+-#define REPORT_TO_KHZ(val) ({typeof(val) _v = (val); (_v << 1) + (_v >> 1); })
+-static s32 rtw8822c_cfo_calc_avg(struct rtw_dev *rtwdev, u8 path_num)
+-{
+-	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
+-	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
+-	s32 cfo_avg, cfo_path_sum = 0, cfo_rpt_sum;
+-	u8 i;
+-
+-	for (i = 0; i < path_num; i++) {
+-		cfo_rpt_sum = REPORT_TO_KHZ(cfo->cfo_tail[i]);
+-
+-		if (cfo->cfo_cnt[i])
+-			cfo_avg = cfo_rpt_sum / cfo->cfo_cnt[i];
+-		else
+-			cfo_avg = 0;
+-
+-		cfo_path_sum += cfo_avg;
+-	}
+-
+-	for (i = 0; i < path_num; i++) {
+-		cfo->cfo_tail[i] = 0;
+-		cfo->cfo_cnt[i] = 0;
+-	}
+-
+-	return cfo_path_sum / path_num;
+-}
+-
+-static void rtw8822c_cfo_need_adjust(struct rtw_dev *rtwdev, s32 cfo_avg)
+-{
+-	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
+-	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
+-
+-	if (!cfo->is_adjust) {
+-		if (abs(cfo_avg) > CFO_TRK_ENABLE_TH)
+-			cfo->is_adjust = true;
+-	} else {
+-		if (abs(cfo_avg) <= CFO_TRK_STOP_TH)
+-			cfo->is_adjust = false;
+-	}
+-
+-	if (!rtw_coex_disabled(rtwdev)) {
+-		cfo->is_adjust = false;
+-		rtw8822c_set_crystal_cap(rtwdev, rtwdev->efuse.crystal_cap);
+-	}
+-}
+-
+ static void rtw8822c_cfo_track(struct rtw_dev *rtwdev)
+ {
+-	struct rtw_dm_info *dm_info = &rtwdev->dm_info;
+-	struct rtw_cfo_track *cfo = &dm_info->cfo_track;
+-	u8 path_num = rtwdev->hal.rf_path_num;
+-	s8 crystal_cap = cfo->crystal_cap;
+-	s32 cfo_avg = 0;
+-
+-	if (rtwdev->sta_cnt != 1) {
+-		rtw8822c_cfo_tracking_reset(rtwdev);
+-		return;
+-	}
+-
+-	if (cfo->packet_count == cfo->packet_count_pre)
+-		return;
+-
+-	cfo->packet_count_pre = cfo->packet_count;
+-	cfo_avg = rtw8822c_cfo_calc_avg(rtwdev, path_num);
+-	rtw8822c_cfo_need_adjust(rtwdev, cfo_avg);
+-
+-	if (cfo->is_adjust) {
+-		if (cfo_avg > CFO_TRK_ADJ_TH)
+-			crystal_cap++;
+-		else if (cfo_avg < -CFO_TRK_ADJ_TH)
+-			crystal_cap--;
++	u8 crystal_cap;
+ 
+-		crystal_cap = clamp_t(s8, crystal_cap, 0, XCAP_MASK);
+-		rtw8822c_set_crystal_cap(rtwdev, (u8)crystal_cap);
+-	}
++	crystal_cap = rtw_phy_cfo_xcap_track(rtwdev, XCAP_MASK,
++					     !rtw_coex_disabled(rtwdev));
++	rtw8822c_set_crystal_cap(rtwdev, crystal_cap);
+ }
+ 
+ static const struct rtw_phy_cck_pd_reg
+@@ -4988,7 +4898,7 @@ static const struct rtw_chip_ops rtw8822c_ops = {
+ 	.cfg_csi_rate		= rtw_bf_cfg_csi_rate,
+ 	.adaptivity_init	= rtw8822c_adaptivity_init,
+ 	.adaptivity		= rtw8822c_adaptivity,
+-	.cfo_init		= rtw8822c_cfo_init,
++	.cfo_init		= rtw_phy_cfo_xcap_init,
+ 	.cfo_track		= rtw8822c_cfo_track,
+ 	.config_tx_path		= rtw8822c_config_tx_path,
+ 	.config_txrx_mode	= rtw8822c_config_trx_mode,
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.h b/drivers/net/wireless/realtek/rtw88/rtw8822c.h
+index fc62b67a15..c27e4c394a 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822c.h
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.h
+@@ -181,9 +181,6 @@ const struct rtw_table name ## _tbl = {			\
+ #define REG_ANAPARLDO_POW_MAC	0x0029
+ #define BIT_LDOE25_PON		BIT(0)
+ #define XCAP_MASK		GENMASK(6, 0)
+-#define CFO_TRK_ENABLE_TH	20
+-#define CFO_TRK_STOP_TH		10
+-#define CFO_TRK_ADJ_TH		10
+ 
+ #define REG_TXDFIR0		0x808
+ #define REG_DFIRBW		0x810
 -- 
 2.53.0
 
