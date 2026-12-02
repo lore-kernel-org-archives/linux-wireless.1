@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796207680;
-	b=bbM0kKafwAbIQMeHSGZLO7EN/1lOVJiIvTfulAAJmiuSVBocjYMQwX7XsspSjIXuFK/z
-	 l8jS8bSpMSBnJZIW7QDPh7KdpKgQ7hUzl3DN99QfLqfxVOF6ttqmkTaOn1lE5JTNCkJhq
-	 bjanojLevBSsuwu4PzGkEgF0mwub7Lv6q7koewiNpEYgV3rc4NdOuFWrHV7G1liOxYL/F
-	 ULXlD680nJCCBrkOL9ezpiFzvkqc3PJKjpEuif3RBwCVGQTepsj40wX5yLHu647HB6d+i
-	 7Als2GWg3jDyQBrqHBY7Xk7zQgHl7QRGis7jh97vt2823EDkrfizSW0ABfCWUBEtqgw==
+	b=M/tE4DfBaxEbw2ADCyQNBxDj9F5CywpndgtjkjrXfD0wjNOZKh/PVTQybKOW7BbHdeGD
+	 jlMw9G/ySm9Fh50AXK3ju3OZZIQGBNipov6+SK048hgJ3vo0cZuTrEqxpBnjlmQ61PBN7
+	 a0ntB9Zc6qgn5MOG1RxJfbb94YAXcX8+JhdhS7FXyiS+Ti9KiVY7quqrl7aXJ7PKHdp7J
+	 1NXP0wpjXH/y7WYSEctg2ePzgrcpOIytfN0PWt61AZ7exopDW3H0rT+o0pBMx6D55PJTp
+	 b6VfKl1l1769d+plphwQcNn/KNiELcTu7P2RqyA5tsH3GqvVTVvSFMLkjpIPPyvRZDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796207680;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yJWCWo8LEGO7oYQCyv5vbHXqJ4DAK5IfK37QjpyyC+U=;
-	b=dTtDdhQkuN0zVZzUUGPG8fLCID9ghx80Wukn/1/6R59/p6LZGHfqgr3a8CQi1RP7Dj9M
-	 19N1pUuXhPZlkMym+QW2iaKzpqwqYS151ADaauEleM+ageM+8tY3dBhXv07SCUmweNhAi
-	 VwFVBP5k+DQKJhndBzyumQhklCv+XLjGFFTA2mXOtaxBt4wss6yFlQou3YzzoND99DY+l
-	 ud2Ej5/R2GRO+E+quk529DH2zjUfkn1nQPiPcikP/sjznRpE+t1qA6XBTlFYs4nMWES8k
-	 +76BUqY5/OGCQXM03xT9nso2w0zixN1vtq6KkiXXCB/zirKjnmz1tVZDpJK7hPSp/zg==
+	bh=GUPvyDmBkwqmMNmDGIqrl9JRzLug58d1ciU0NoNK0LY=;
+	b=dXxxnEj4+bZWgqEgFNdEufOg/s/4DukRQ3VjwO2iO2O+vkDvzRbuEpujvHg3CIaJEpms
+	 mUwg4BJVtYS5hFm1UlR8RfY6C6a609qca7/d0/EO8grvFqEHlKTYrrnYqgAOmbSdcsuPJ
+	 +rDkxeZvJVykHGwjwhsebvoXSz96/76JgeratxAcBkx1ScdyoPRK009Hntv4BNx5rwCZ3
+	 BqinTfCXw4ZrKLKJ9JT/0EFz35AuuSM5oM/ddbvZbBF8I4OepXLGHbWuXDKldYWJx3gXn
+	 fG7qXZEc6WjWvkhkA8u0ypDd2Q9KQZmJMB7LyvEw857ARPnyKoeEWtAgI/mEx5YKnvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aheymans.xyz;
 	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=laQ3f1kZ;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pfuep8F9;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C5660A380E
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:34:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C5660A380E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE47606A6A3
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE47606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=laQ3f1kZ
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so115429665e9.2
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:34:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=pfuep8F9
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so8198150f8f.2
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:34:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207678; x=1796812478; darn=vger.kernel.org;
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207679; x=1796812479; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yJWCWo8LEGO7oYQCyv5vbHXqJ4DAK5IfK37QjpyyC+U=;
-        b=laQ3f1kZLz6tmNoGBgmxLNZJeePRd3zlZcTULs36usqi90tqhetg5p5AiaR8sVStpB
-         +QSrjOTFtvKzrZK2LvHnBSI2n+z86cGLwh1VbP/54Y3ZlPLu2Oh9wvP18HRxFY5cJZXr
-         AYG/OoLbnhpr7G4mtXftz2Suz4iqhTbAkqfs70fpSTxcUdZecMfXYxhIC+C1NHZFiRaN
-         4QlBPR4az8FXEYvbOXlIkhFlH4wlGi5J9NeOspXXtM6LYni4dNNkEy/j8xAbzDqxyCeo
-         2R9s8/YiaTGx1WLfmJiOtwcyWdi4qdN1gxwzrvttkhUbLBx2pLTd72vdtHE7CMVxlQ9H
-         BU9A==
+        bh=GUPvyDmBkwqmMNmDGIqrl9JRzLug58d1ciU0NoNK0LY=;
+        b=pfuep8F96WAlvCZTt1Mkn3GqD1nkFpS7Ia4bY9f0pr+WdiSWolJKQcAXR+c1z7CnEE
+         ToWtse+RZBoKIfqN2qV9Al1dMMzJWJ9w/bfunB4CPmr6Go3vZCytXeWIg3RxEhhr1ZKz
+         j0Hh0V9F8CCgkcUNTDEWvV07dwYqxMDDjwjbFpuRHOnmF9cCxer2VQGyemiq0Wvam52d
+         WZOHcCPFx3Y5RZB95ActQfxyDqE4MFJc4Liom3giYNEBYcbQKoLo/M0I2xHd3GovqOBL
+         YNUBueWzoL9slDQ8drQw28Pv0+58mdWZga3+EY2yWI8zJLL9njObhcv3L5sSBv7V/XfK
+         cpwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207678; x=1796812478;
+        d=1e100.net; s=20260707; t=1796207679; x=1796812479;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yJWCWo8LEGO7oYQCyv5vbHXqJ4DAK5IfK37QjpyyC+U=;
-        b=GIoerIwSiHD0BMRVIXSMynGWib3F5VIWQGP3Q+RmRVm5xV5994n9pkZn5loEO29/Uk
-         rXQIf3KdcPgksGbnPRfylH4jaQobkurvzzKQmhPtBKI414OgRVfc5qu2ezYnKDIEMy5K
-         VeA+E/mvW1BarSdDVWjeTc/fl51nQ9Ug1DR1ujnyfITe52nb+Wm3EfT8OLyEJowKjalp
-         1X/SZnpn92t31fBirjsMDXitSwVyux4p804oNpBWWt2lDwW3xlGlGm2zT2ocimdpWhGM
-         ZCFrs0OFbj25KxsRgk4irM+6kj4/aQA4hRkTE5pa5xofdG3GkHw83TZypSTVvAj4rl4f
-         bdhw==
-X-Gm-Message-State: APuU4Z+FgNjdL/PC9u8zVjgytCKivpmHoYrm/HT7Dq/BBxNLSeFhLoC3
-	z0NGNWI6Q8T9gYyxVcU2oFpXT3UYft3dGV94NrGOAl/gYNd5IoYm3ukZkd3kixbYKk20srscWPM
-	BGnnR+VU=
-X-Gm-Gg: AZFdTZc9wamVmlXcWSkwtuei1aMyEKeErwoARCc1NcmzluWyM+nqdo0eoaqD1AFZi3h
-	xfBY/0AvwHRYCePjpLZjj0ClHv99YLN2/FH+N7io3MeiY1scWCJUIXDIZ3SpmInlA3opOdxOz32
-	3yGIdj25vTDCFL1gX3kNMffqaM1x7XZSV9XXQsUN8GFJ+Kq+Zqi9q1AYqs/hqrU8VuJKFmNYp1j
-	wOGSDatbNx/cm4BKfsjV44zZm6HWA0cvD83kT9WwQ8zjdfn+7DKcmmKstMDksTiRXa5QYAPqCNi
-	ktu9tcShQtk1fkR1iVmyaTnd1BuyjKikGKCmDNMOYVNOzMCACsGqritCft42f2riemq0ZrM7QyP
-	WmWV+fAm7xjIs0/rUaZfJDacU4oUwy2gmvCs4eGZbs8B4tJKTlFhow+bfaEMuOv0nrdupDxKzMN
-	2rCNiMsEbN41qHXr9sd6bWXGOjnxqBKPzVnxLC+LkNgHFdH8W0yo5FV6pOAYC9vaFoEFfb3CMU2
-	MBYTX7SiyfIRJJ+9x0aQNYJB7P+rKK5xyAiYD3BHjqzsOEHYbwNX5sF4zfUXbajEcBJsLf7zNRv
-	byhiK0CgEGIIgC5ch74TKVwJ7qsIqoPEMoGptIXTsgGxNoPouiQpUYXCs08Y1L/GdluI+vfcgsT
-	JqmWbfGv0m5capmt71Mf8toQp6PyeKs1NfZtJeqf5S6fa7T2Qm0m0czvEqH3m4Lo/tO94Zga28q
-	D1NSXhiHjodTDZn1+VOyDZ0LEJ/bVsM+zGS/ZkCqm+aRz3rBdIqtB/7Qx6nbmpI3EFfA==
-X-Received: by 2002:a05:600c:34c9:b0:4a3:5d64:df91 with SMTP id 5b1f17b1804b1-4bb88810d28mr866435875e9.18.1796207678241;
+        bh=GUPvyDmBkwqmMNmDGIqrl9JRzLug58d1ciU0NoNK0LY=;
+        b=AkYw41jOWif3bfMnP/HISCvAHFXxO1p4cqxCYabRsoYzdSjyLWGmhUdtnK29m1Vbtu
+         FAimmcPcDyWR8zgE30AqOgxKD6uOLJ/XxyyMTN1rQ89EZLIPkWXiO2WeIYS4qljWzMqo
+         rFIwkPkujniWQgB2UdvjQKl4ezsU65NWjHeKRDqzrdcJjtcqATkgDINCStR0eFpbTyYV
+         Nlv33stWjhnQ7G8o+U6C09Q5OAgksWaG0C/4ezbUPgA/8L3eFMgcnHjQl5fVz3zKcz23
+         5hrWTOpbq0ghcmMiJxW+NKN0ikzf4A6AvwYamamSjbDBW/N5xCK9T3OUeQEyJ5BHeA8A
+         nrGw==
+X-Gm-Message-State: APuU4Z9q/OKxiI1y/slPPQjcXUZ/a2oDrZuLhRlmk/XgXiEN0Sj3tXA2
+	janbZQ6cHwm6tOsvFa/7f+fZ1qWBElFI5oJ0iyRFXfmmh9YNUiU76QJTKNeC11eENqHwrNEMrje
+	/5GDqgTo=
+X-Gm-Gg: AZFdTZcEWQJXqmOH4M1OWe5/sgdM9EeiG1M/sv08Os81uVoVmVUJ60NXZYnwgOGnuYU
+	ZVnA2n9yrAdVt312PqoM2XPHi9sK40bVdQwJdIZ/f52TrEen1FRyG8cQrp7hYFD7uoVmjJizJwN
+	/sb9d+gX+EcGhkJtN9H44gP5ELUB1QsZCCjJ4+nc12DrNnyvW5GAL8yItdW59NaL0wL4Pu1NwOI
+	Gm6yAxo708yqkJ9ub1dE4pwWioyrg2nIPlm1D4RD+JxA12d+KYxqeSQmHR2GrsObcvtCzPmC+K9
+	Zb2RBtr7HVkmyRbAraDOdnFUGSxljUHh6ENHFbf4RfZMry/l348IZXwF82U4Fkn7sSYRWJ/pLS+
+	qxzycR7yZlyMjGgm5zX4GB42kFTTc+m/+jU9s+hPEMahmwKKjBPNzppDnj8U6soUze5fYq1R7ro
+	gg+FSU1hOi6/l3Edn9e4Q9hqWDpynOyvBaGyt3Qar86wUZCqVrtcLph7DVA7Pj+UJHRHPoGjOqZ
+	aTvIplgWVT6bWoA+MQB2QKL+jDLYxLZ1vbjScCNkcArgF8RBaE2p+yeg8o9oA+XY6tdY2NZ6Z61
+	/+bwy8+rY7uoMV/NgtRWfNwAY3R8dQBin99qJKT0nwdnGFLXPzvgonwDgXxIqKM0HQ/NEo7jOPk
+	8FaratS93QrEDmBWjJFzrydBa+/xrldd+et8yPcq2GuzdkrKflcGNPmkQ3/yWt3135jSE7lEpGM
+	MlrBNUnJwaNI/xy7jMLP4xn1+Hos/b8QOECtM0jtFOsnNOJyPr7EFHK6X5Ydyi5pfUCw==
+X-Received: by 2002:a05:6000:4617:b0:4a9:760f:1824 with SMTP id ffacd0b85a97d-4abb19c153bmr75770395f8f.21.1796207678886;
         Wed, 02 Dec 2026 02:34:38 -0800 (PST)
 Received: from localhost (2a02-1810-b422-d400-cd2f-cdf9-6b2a-3429.ip6.access.telenet.be. [2a02:1810:b422:d400:cd2f:cdf9:6b2a:3429])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b2437sm1454696275e9.13.2026.12.02.02.34.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ad6403fdbbsm64538348f8f.15.2026.12.02.02.34.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:37 -0800 (PST)
+        Wed, 02 Dec 2026 02:34:38 -0800 (PST)
 From: Arthur Heymans <arthur@aheymans.xyz>
 To: linux-wireless@vger.kernel.org,
 	Johannes Berg <johannes@sipsolutions.net>
@@ -93,9 +93,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	Pablo Mazzini <pmazzini@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	Arthur Heymans <arthur@aheymans.xyz>
-Subject: [PATCH wireless-next v3 08/12] wifi: cw1200: load the XR819 bootloader into SRAM
-Date: Wed,  2 Dec 2026 11:34:27 +0100
-Message-ID: <20261202103431.3727508-9-arthur@aheymans.xyz>
+Subject: [PATCH wireless-next v3 09/12] wifi: cw1200: copy platform data into per-device storage
+Date: Wed,  2 Dec 2026 11:34:28 +0100
+Message-ID: <20261202103431.3727508-10-arthur@aheymans.xyz>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202103431.3727508-1-arthur@aheymans.xyz>
 References: <20261202103431.3727508-1-arthur@aheymans.xyz>
@@ -110,249 +110,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-XR819 shares the CW1x60 revision field but needs a first-stage loader
-at 0x08000000. Write it before releasing the CPU from reset, then use
-the existing firmware download path.
+Instead of pointing self->pdata directly at global_plat_data, copy it
+into per-device storage in struct hwbus_priv so probe can override
+device-specific parameters without mutating global state.
 
+Reviewed-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
 ---
- drivers/net/wireless/st/cw1200/cw1200.h |  8 +++
- drivers/net/wireless/st/cw1200/fwio.c   | 67 +++++++++++++++++++++++--
- drivers/net/wireless/st/cw1200/fwio.h   |  3 ++
- drivers/net/wireless/st/cw1200/hwio.h   |  1 +
- drivers/net/wireless/st/cw1200/main.c   | 37 +++++++++++---
- 5 files changed, 105 insertions(+), 11 deletions(-)
+ drivers/net/wireless/st/cw1200/cw1200_sdio.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/st/cw1200/cw1200.h b/drivers/net/wireless/st/cw1200/cw1200.h
-index 6dc85ef6e0fa..b25b60d377f6 100644
---- a/drivers/net/wireless/st/cw1200/cw1200.h
-+++ b/drivers/net/wireless/st/cw1200/cw1200.h
-@@ -116,7 +116,9 @@ struct cw1200_common {
- 		CW1200_HW_REV_CUT20 = 20,
- 		CW1200_HW_REV_CUT22 = 22,
- 		CW1X60_HW_REV       = 40,
-+		XR819_HW_REV        = 41,
- 	} hw_revision;
-+	bool				is_xr819;
- 	int                             hw_refclk;
- 	bool				hw_have_5ghz;
- 	const struct firmware		*sdd;
-@@ -293,6 +295,12 @@ int cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
- 		      struct cw1200_common **pself,
- 		      int ref_clk, const u8 *macaddr,
- 		      const char *sdd_path, bool have_5ghz);
-+int cw1200_core_probe_xr819(const struct hwbus_ops *hwbus_ops,
-+			    struct hwbus_priv *hwbus,
-+			    struct device *pdev,
-+			    struct cw1200_common **pself,
-+			    int ref_clk, const u8 *macaddr,
-+			    const char *sdd_path);
- void cw1200_core_unregister(struct cw1200_common *self);
- void cw1200_core_release(struct cw1200_common *self);
+diff --git a/drivers/net/wireless/st/cw1200/cw1200_sdio.c b/drivers/net/wireless/st/cw1200/cw1200_sdio.c
+index 4f4bd668ebd2..2f25cf0028eb 100644
+--- a/drivers/net/wireless/st/cw1200/cw1200_sdio.c
++++ b/drivers/net/wireless/st/cw1200/cw1200_sdio.c
+@@ -50,6 +50,7 @@ struct hwbus_priv {
+ 	struct sdio_func	*func;
+ 	struct cw1200_common	*core;
+ 	const struct cw1200_platform_data_sdio *pdata;
++	struct cw1200_platform_data_sdio pdata_storage;
+ };
  
-diff --git a/drivers/net/wireless/st/cw1200/fwio.c b/drivers/net/wireless/st/cw1200/fwio.c
-index 2a03dc533b6a..08b6f02e3ffd 100644
---- a/drivers/net/wireless/st/cw1200/fwio.c
-+++ b/drivers/net/wireless/st/cw1200/fwio.c
-@@ -14,6 +14,7 @@
- #include <linux/vmalloc.h>
- #include <linux/sched.h>
- #include <linux/firmware.h>
-+#include <linux/unaligned.h>
+ static const struct sdio_device_id cw1200_sdio_ids[] = {
+@@ -324,7 +325,8 @@ static int cw1200_sdio_probe(struct sdio_func *func,
  
- #include "cw1200.h"
- #include "fwio.h"
-@@ -116,6 +117,11 @@ static int cw1200_load_firmware_cw1200(struct cw1200_common *priv)
- 		if (!priv->sdd_path)
- 			priv->sdd_path = SDD_FILE_CW1X60;
- 		break;
-+	case XR819_HW_REV:
-+		fw_path = FIRMWARE_XR819;
-+		if (!priv->sdd_path)
-+			priv->sdd_path = SDD_FILE_XR819;
-+		break;
- 	default:
- 		pr_err("Invalid silicon revision %d.\n", priv->hw_revision);
- 		return -EINVAL;
-@@ -128,9 +134,11 @@ static int cw1200_load_firmware_cw1200(struct cw1200_common *priv)
- 	APB_WRITE(DOWNLOAD_STATUS_REG, DOWNLOAD_PENDING);
- 	APB_WRITE(DOWNLOAD_FLAGS_REG, 0);
+ 	func->card->quirks |= MMC_QUIRK_LENIENT_FN0;
  
--	/* Write the NOP Instruction */
--	REG_WRITE(ST90TDS_SRAM_BASE_ADDR_REG_ID, 0xFFF20000);
--	REG_WRITE(ST90TDS_AHB_DPORT_REG_ID, 0xEAFFFFFE);
-+	if (!priv->is_xr819) {
-+		/* Write the NOP Instruction */
-+		REG_WRITE(ST90TDS_SRAM_BASE_ADDR_REG_ID, 0xFFF20000);
-+		REG_WRITE(ST90TDS_AHB_DPORT_REG_ID, 0xEAFFFFFE);
-+	}
- 
- 	/* Release CPU from RESET */
- 	REG_READ(ST90TDS_CONFIG_REG_ID, val32);
-@@ -261,6 +269,45 @@ static int cw1200_load_firmware_cw1200(struct cw1200_common *priv)
- #undef REG_READ
- }
- 
-+static int cw1200_load_bootloader_xr819(struct cw1200_common *priv)
-+{
-+	const struct firmware *bootloader;
-+	u32 addr = XR819_BOOT_BASE;
-+	size_t i;
-+	int ret;
-+
-+	ret = request_firmware(&bootloader, BOOTLOADER_XR819, priv->pdev);
-+	if (ret) {
-+		dev_err(priv->pdev, "can't load bootloader file %s\n",
-+			BOOTLOADER_XR819);
-+		return ret;
-+	}
-+
-+	if (!bootloader->size || bootloader->size > U32_MAX - addr ||
-+	    !IS_ALIGNED(bootloader->size, sizeof(u32))) {
-+		dev_err(priv->pdev, "invalid bootloader size %zu\n", bootloader->size);
-+		ret = -EINVAL;
-+		goto release;
-+	}
-+
-+	for (i = 0; i < bootloader->size; i += sizeof(u32), addr += sizeof(u32)) {
-+		u32 word = get_unaligned_le32(bootloader->data + i);
-+
-+		ret = cw1200_reg_write_32(priv, ST90TDS_SRAM_BASE_ADDR_REG_ID,
-+					  addr);
-+		if (ret)
-+			goto release;
-+
-+		ret = cw1200_reg_write_32(priv, ST90TDS_AHB_DPORT_REG_ID, word);
-+		if (ret)
-+			goto release;
-+	}
-+
-+release:
-+	release_firmware(bootloader);
-+	return ret;
-+}
-+
- 
- static int config_reg_read(struct cw1200_common *priv, u32 *val)
- {
-@@ -443,8 +490,13 @@ int cw1200_load_firmware(struct cw1200_common *priv)
- 		break;
- 	}
- 	case 4:
--		pr_info("CW1x60 silicon detected.\n");
--		priv->hw_revision = CW1X60_HW_REV;
-+		if (priv->is_xr819) {
-+			dev_info(priv->pdev, "XR819 silicon detected\n");
-+			priv->hw_revision = XR819_HW_REV;
-+		} else {
-+			pr_info("CW1x60 silicon detected.\n");
-+			priv->hw_revision = CW1X60_HW_REV;
-+		}
- 		break;
- 	default:
- 		pr_err("Unsupported silicon major revision %d.\n",
-@@ -473,6 +525,11 @@ int cw1200_load_firmware(struct cw1200_common *priv)
- 			ret = -ENOTSUPP;
- 			goto out;
- 		}
-+		if (priv->is_xr819) {
-+			ret = cw1200_load_bootloader_xr819(priv);
-+			if (ret)
-+				goto out;
-+		}
- 		ret = cw1200_load_firmware_cw1200(priv);
- 		break;
- 	default:
-diff --git a/drivers/net/wireless/st/cw1200/fwio.h b/drivers/net/wireless/st/cw1200/fwio.h
-index c287160a492e..46eafc688f65 100644
---- a/drivers/net/wireless/st/cw1200/fwio.h
-+++ b/drivers/net/wireless/st/cw1200/fwio.h
-@@ -25,6 +25,9 @@
- #define SDD_FILE_20		"sdd_20.bin"
- #define SDD_FILE_11		"sdd_11.bin"
- #define SDD_FILE_10		"sdd_10.bin"
-+#define BOOTLOADER_XR819	"xr819/boot_xr819_open.bin"
-+#define FIRMWARE_XR819		"xr819/fw_xr819_open.bin"
-+#define SDD_FILE_XR819		"xr819/sdd_xr819_open.bin"
- 
- int cw1200_load_firmware(struct cw1200_common *priv);
- 
-diff --git a/drivers/net/wireless/st/cw1200/hwio.h b/drivers/net/wireless/st/cw1200/hwio.h
-index d1e629a566c2..376dd1525fe2 100644
---- a/drivers/net/wireless/st/cw1200/hwio.h
-+++ b/drivers/net/wireless/st/cw1200/hwio.h
-@@ -89,6 +89,7 @@ struct download_cntl_t {
- 
- 
- #define SYS_BASE_ADDR_SILICON		(0)
-+#define XR819_BOOT_BASE			0x08000000
- #define PAC_BASE_ADDRESS_SILICON	(SYS_BASE_ADDR_SILICON + 0x09000000)
- #define PAC_SHARED_MEMORY_SILICON	(PAC_BASE_ADDRESS_SILICON)
- 
-diff --git a/drivers/net/wireless/st/cw1200/main.c b/drivers/net/wireless/st/cw1200/main.c
-index ee9fcecb0100..998b8e45e503 100644
---- a/drivers/net/wireless/st/cw1200/main.c
-+++ b/drivers/net/wireless/st/cw1200/main.c
-@@ -515,12 +515,13 @@ u32 cw1200_dpll_from_clk(u16 clk_khz)
- 	}
- }
- 
--int cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
--		      struct hwbus_priv *hwbus,
--		      struct device *pdev,
--		      struct cw1200_common **core,
--		      int ref_clk, const u8 *macaddr,
--		      const char *sdd_path, bool have_5ghz)
-+static int __cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
-+			       struct hwbus_priv *hwbus,
-+			       struct device *pdev,
-+			       struct cw1200_common **core,
-+			       int ref_clk, const u8 *macaddr,
-+			       const char *sdd_path, bool have_5ghz,
-+			       bool is_xr819)
- {
- 	int err = -EINVAL;
- 	struct ieee80211_hw *dev;
-@@ -535,6 +536,7 @@ int cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
- 		goto err;
- 
- 	priv = dev->priv;
-+	priv->is_xr819 = is_xr819;
- 	priv->hw_refclk = ref_clk;
- 	if (cw1200_refclk)
- 		priv->hw_refclk = cw1200_refclk;
-@@ -590,8 +592,31 @@ int cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
- 	*core = NULL;
- 	return err;
- }
-+
-+int cw1200_core_probe(const struct hwbus_ops *hwbus_ops,
-+		      struct hwbus_priv *hwbus,
-+		      struct device *pdev,
-+		      struct cw1200_common **core,
-+		      int ref_clk, const u8 *macaddr,
-+		      const char *sdd_path, bool have_5ghz)
-+{
-+	return __cw1200_core_probe(hwbus_ops, hwbus, pdev, core, ref_clk,
-+				   macaddr, sdd_path, have_5ghz, false);
-+}
- EXPORT_SYMBOL_GPL(cw1200_core_probe);
- 
-+int cw1200_core_probe_xr819(const struct hwbus_ops *hwbus_ops,
-+			    struct hwbus_priv *hwbus,
-+			    struct device *pdev,
-+			    struct cw1200_common **core,
-+			    int ref_clk, const u8 *macaddr,
-+			    const char *sdd_path)
-+{
-+	return __cw1200_core_probe(hwbus_ops, hwbus, pdev, core, ref_clk,
-+				   macaddr, sdd_path, false, true);
-+}
-+EXPORT_SYMBOL_GPL(cw1200_core_probe_xr819);
-+
- /*
-  * Removing the interfaces sends WSM commands, which need the device
-  * interrupt for their confirmations, so the bus driver calls this before
+-	self->pdata = global_plat_data; /* FIXME */
++	self->pdata_storage = *global_plat_data;
++	self->pdata = &self->pdata_storage;
+ 	self->func = func;
+ 	sdio_set_drvdata(func, self);
+ 	sdio_claim_host(func);
 -- 
 2.56.1
 
