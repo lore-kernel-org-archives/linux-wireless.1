@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240775;
-	b=yKsTIQ3ybQdKsnMDW6qa5S81YSVgDw3o3QLEf3Aku2xU1xsd9FbqrwNeLvt8kPRBeuA6
-	 tvyKEAFhDluv3CejVsgWXEWcU/7UDb1rOugxyD1vkKv0bfrtW7KvfnN9/0KX3fxC2ZkJg
-	 73NZlc9jIHwKaHAsxxUolijMrZSoZJF/QcGX/IALLMtSZDLHA+8DhQQTCpXTXIVi8Khu6
-	 aMN1nAlhK4IJrpaFKAbIrEFqvoEZ+APi94gE+trPRbU7nCLy2QLYT/WpU4ydjQHJ+Uj81
-	 kTDPodBnt5Z/XJ0dLEsdboV9R6HixYxQNKvNdyxMz/hBhzfXm2VSzQ6/fjJyYMHGwTg==
+	t=1796240776;
+	b=HkKonY259eVZLqcnxyCKEXXahmTpBLMkoNxn4p+qvGO5pVy/AIUhpgA2wZTtgMcrqSmp
+	 omrX2E3EepWxLOoBGIPa7ZXu/6c+umqDDA7x8oIuDwTsLAVmNrUoU92luRvsVUsrPfd9p
+	 Q09tGx8hn2mE/+OrnAVmQgKQw134sIYJnXk/L4MbQ21bTMHVw7/xXBVWT4od+MwU6TCEc
+	 PY8DC5WsOiSb9eAgT8kvAa6qBcLzBK1QhJ4AAEouXCXWeCf9khoErDQSKT3sU7f0oKyyS
+	 FWPmixhyXoRCzHYnPxGpQITRhSqjmllXltAkkpGSsB/4V0+Di12O+UE8WgmDoWLZyiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240776;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=Gcsy+5WHFq6rhpsJhzLZ/5VJMqp3eqaw4f4uZJoc3hY=;
-	b=OpKZtvf08Ae7u3dj1ym3oDpjHgyNfa9PvGg3LGqHi499QRgOJNAxtcim4/8lmPuFlh5t
-	 E3ZzKj1DVORLNiuegfxeZPSGm7R/wZFBP2lRXxvCU3cUgLjbQXbevndjzJdYckYK+gL88
-	 keNs6seO90P9RMIhWZJZJ3e+LszL1rfKw3KCr4eS1Mlq12Fk80wRZ30gocdCCOxcRh4bz
-	 ulNiu2/CaOMmzYfl0MKes5uCUAncFHybwlwEu+5Q0ohu9ZB3RIu8t9/iADqrFX7CWlpuJ
-	 hPaRpb4NG45qDRZj/p4xUC7Q0usoWhlPEm5FY+jDSy4jEDqeEH+QusiSi4q1UWDewCg==
+	bh=Ezzqnf/qyNqG2M+KCCOZ0Fv2CON6vIiwdTqMA5W9SSc=;
+	b=xY8KGiwevVm9qfsb4ek8MTqjshET+A+hVpKHhg7ekG55ICMDqQ8lkwYE3/er8gfVlFMx
+	 5sp0MvUGDzmcPkJ9Cvouq1axFskR2Ldk0ZaiuBpEYJ2fi7JRZBfVze3cONQGQYIs7ur1t
+	 4BTbZ4uikEGU+OJ7oJpXzI8jhnGYZauZ9FRG2QM9/4tpQSeFjcfpYNwOz6OKeq82f7FIc
+	 G8MaexlmSoeZPCo8W4OkunXxlRlb3JZ/pxfljpSu8R95yvc40TlOyo5gGvfzmfhcIG1Bn
+	 llR9zqNrlY9s1KE6VWe/gQnlin6QNZw28xzK3YcOxqnvcRh494cRKD2v82ez/GnZYbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WKpKCKcX;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZjY+YFU4;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7CB6606A336
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 19:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7CB6606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C210606A33F
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 19:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C210606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WKpKCKcX
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZjY+YFU4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796240775; x=1827776775;
+  t=1796240776; x=1827776776;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=Gcsy+5WHFq6rhpsJhzLZ/5VJMqp3eqaw4f4uZJoc3hY=;
-  b=WKpKCKcXvCdv87RVa4RhYYUd7C1PKmGhe86wPztR14LGBscKUs9cj/8f
-   R1hZ483a4axYjOAV1ULGUH0mrxVg8fGSu1Hbswa0jsjPIoIfhNmp+7AdN
-   8IFLxgLnXgsJOLKLvDub+9FWupilJoX95/w/Kbu5RtITD4QRLDVMy23dc
-   l0+a/aYA/UfkFuixpeZFgY4JLUCkQq95iyYvugeHsorFtx16mXetc7iko
-   4rZPEECHC55Xqn29Pohcm+Amump+SZ2oCXE9JozDPkIWyEDQfJtQoLQnP
-   oOfeE4NxpTtef8QPXwROd1Lkjbah/saDJ52eJplrw76hBDe1s1ZWDB9CT
+  bh=Ezzqnf/qyNqG2M+KCCOZ0Fv2CON6vIiwdTqMA5W9SSc=;
+  b=ZjY+YFU4z076etVfvCZnZK26j6NmntKfEiyTwVPTM6uVk6vsi3Z/qchu
+   /+zwWNNTaSS2w6RB6faVI3oyMM/xiQ0EEJd3XKiLTLjqjTPt1lmYmUaHA
+   Rzq6ZKhJBzB484goeNEXE8VIW1t30rxRIDN6PU/Eb9cuuySHS7+zm0JWN
+   0m4TDXfnZYdPTClM2AG6mPuJpjOIxGjYC+JX/JiEs2l33NNfvAcfGyrfE
+   /Hw7vrwaiNcnDL0F0tCbCUMb2o8jrbgo14wK7Zsbp9aHN0KL7QLKlU0yY
+   xfLF6z6u8OJ82bF97U21MjBQ8vhhxDcVVaQjSK3ce7TCadYGnbyeprkhe
    Q==;
-X-CSE-ConnectionGUID: t5qUNytKSh2nnRveuIdOQQ==
-X-CSE-MsgGUID: ED4ZZD1URbqbKQY96SAdCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182861"
+X-CSE-ConnectionGUID: KyXVd9swR/6I93JWdJTmvA==
+X-CSE-MsgGUID: oDBBBL6CTmq2wxDFmhZ5RQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182862"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5182861"
+   d="scan'208";a="5182862"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:08 -0800
-X-CSE-ConnectionGUID: Tbp+TVMUSpq46wZo2UBmwQ==
-X-CSE-MsgGUID: JewVX/TlSE2pvSK+X92QRw==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:09 -0800
+X-CSE-ConnectionGUID: FTKkySFxQMifC/9crmt0ww==
+X-CSE-MsgGUID: 4rqYRsnlR9WGNCB/uDmvzA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13396212"
+   d="scan'208";a="13396215"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:07 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:09 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
 	Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Subject: [PATCH v3 iwlwifi-next 07/15] wifi: iwlwifi: move UEFI GUID lock status to transport
-Date: Wed,  2 Dec 2026 21:13:41 +0200
-Message-Id: <20261202211131.d61744f5d2ea.Ie3c053dcd6655e5a95b611f0423919ef0b5ab91b@changeid>
+Subject: [PATCH v3 iwlwifi-next 08/15] wifi: iwlwifi: add PDGC platform config reader
+Date: Wed,  2 Dec 2026 21:13:42 +0200
+Message-Id: <20261202211131.fa766c964d27.I785df7c50a66018888f8bab9681b42db6a17f9b5@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
 References: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
@@ -85,352 +85,301 @@ Content-Transfer-Encoding: 8bit
 
 From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-Currently, it is initialized by the opmode, but now we will need this
-information before the opmode even starts, when selecting the fseq image.
-Store it in struct trans rather than in struct iwl_fw_runtime.
+Add a helper to read the PDGC (Platform and Device General
+Configuration) table from BIOS.
 
-Resolve the BIOS GUID lock status while allocating the transport layer,
-so it is cached once at probe time and available before an opmode and its
-firmware runtime are created. This removes the need to query it whenever
-an opmode starts.
-
-Update the UEFI, ACPI, and regulatory helpers to operate directly on
-struct iwl_trans. Firmware-runtime users access the cached status
-through their transport pointer. Remove the per-opmode GUID lock status
-queries.
+Upcoming FSEQ handling will call this helper to select the correct
+external FSEQ image on supported devices.
 
 Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/fw/acpi.c  | 14 ++++++-------
- drivers/net/wireless/intel/iwlwifi/fw/acpi.h  |  4 ++--
- drivers/net/wireless/intel/iwlwifi/fw/init.c  |  2 --
- .../wireless/intel/iwlwifi/fw/regulatory.c    | 18 +++++++++--------
- .../wireless/intel/iwlwifi/fw/regulatory.h    |  2 +-
- .../net/wireless/intel/iwlwifi/fw/runtime.h   |  4 ----
- drivers/net/wireless/intel/iwlwifi/fw/uefi.c  | 20 +++++++++----------
- drivers/net/wireless/intel/iwlwifi/fw/uefi.h  |  4 ++--
- .../net/wireless/intel/iwlwifi/iwl-trans.c    |  2 ++
- .../net/wireless/intel/iwlwifi/iwl-trans.h    |  4 ++++
- .../wireless/intel/iwlwifi/mld/regulatory.c   |  2 --
- drivers/net/wireless/intel/iwlwifi/mvm/fw.c   |  2 --
- 12 files changed, 38 insertions(+), 40 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/fw/acpi.c  | 29 ++++++++++++++
+ drivers/net/wireless/intel/iwlwifi/fw/acpi.h  | 12 ++++++
+ .../wireless/intel/iwlwifi/fw/regulatory.c    | 10 +++++
+ .../wireless/intel/iwlwifi/fw/regulatory.h    |  2 +
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.c  | 38 +++++++++++++++----
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.h  | 18 +++++++++
+ 6 files changed, 101 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-index 7b11316a3062..a1184da82b11 100644
+index a1184da82b11..cad7dd303e93 100644
 --- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
 +++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-@@ -1266,23 +1266,23 @@ int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt)
- }
- IWL_EXPORT_SYMBOL(iwl_acpi_get_phy_filters);
- 
--void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
-+void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
- {
- 	union acpi_object *wifi_pkg, *data;
- 	int tbl_rev;
- 
--	data = iwl_acpi_get_object(fwrt->dev, ACPI_GLAI_METHOD);
-+	data = iwl_acpi_get_object(trans->dev, ACPI_GLAI_METHOD);
- 	if (IS_ERR(data))
- 		return;
- 
--	wifi_pkg = iwl_acpi_get_wifi_pkg(fwrt->dev, data,
-+	wifi_pkg = iwl_acpi_get_wifi_pkg(trans->dev, data,
- 					 ACPI_GLAI_WIFI_DATA_SIZE,
- 					 &tbl_rev);
- 	if (IS_ERR(wifi_pkg))
- 		goto out_free;
- 
- 	if (tbl_rev != 0) {
--		IWL_DEBUG_RADIO(fwrt, "Invalid GLAI revision: %d\n", tbl_rev);
-+		IWL_DEBUG_RADIO(trans, "Invalid GLAI revision: %d\n", tbl_rev);
- 		goto out_free;
- 	}
- 
-@@ -1291,12 +1291,12 @@ void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
- 	    UEFI_CNV_GUID_TEST_MODE)
- 		goto out_free;
- 
--	fwrt->uefi_tables_lock_status =
-+	trans->uefi_tables_lock_status =
- 		wifi_pkg->package.elements[1].integer.value;
- 
--	IWL_DEBUG_RADIO(fwrt,
-+	IWL_DEBUG_RADIO(trans,
- 			"Loaded UEFI WIFI GUID lock status: %d from ACPI\n",
--			fwrt->uefi_tables_lock_status);
-+			trans->uefi_tables_lock_status);
- out_free:
+@@ -1301,6 +1301,35 @@ void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
  	kfree(data);
  }
+ 
++int iwl_acpi_get_pdgc(struct iwl_trans *trans, u32 *value)
++{
++	union acpi_object *wifi_pkg, *data __free(kfree);
++	int tbl_rev;
++
++	data = iwl_acpi_get_object(trans->dev, ACPI_PDGC_METHOD);
++	if (IS_ERR(data))
++		return PTR_ERR(data);
++
++	wifi_pkg = iwl_acpi_get_wifi_pkg(trans->dev, data,
++					 ACPI_PDGC_WIFI_DATA_SIZE, &tbl_rev);
++	if (IS_ERR(wifi_pkg))
++		return PTR_ERR(wifi_pkg);
++
++	if (tbl_rev != ACPI_PDGC_WIFI_DATA_REV) {
++		IWL_DEBUG_RADIO(trans, "Unsupported ACPI PDGC revision:%d\n",
++				tbl_rev);
++		return -ENOENT;
++	}
++
++	if (wifi_pkg->package.elements[1].type != ACPI_TYPE_INTEGER)
++		return -EINVAL;
++
++	*value = wifi_pkg->package.elements[1].integer.value &
++		 IWL_PDGC_REV0_PLATFORM_CONFIG_MASK;
++	IWL_DEBUG_RADIO(trans, "Loaded PDGC config from ACPI: 0x%x\n", *value);
++	return 0;
++}
++
+ int iwl_acpi_get_wbem(struct iwl_fw_runtime *fwrt, u32 *value)
+ {
+ 	union acpi_object *wifi_pkg, *data;
 diff --git a/drivers/net/wireless/intel/iwlwifi/fw/acpi.h b/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
-index b722beae2f00..c7c474555868 100644
+index c7c474555868..03949fff32ec 100644
 --- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
 +++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
-@@ -190,7 +190,7 @@ int iwl_acpi_get_ppag_table(struct iwl_fw_runtime *fwrt);
+@@ -26,6 +26,7 @@
+ #define ACPI_GLAI_METHOD	"GLAI"
+ #define ACPI_WBEM_METHOD	"WBEM"
+ #define ACPI_DSBR_METHOD	"DSBR"
++#define ACPI_PDGC_METHOD	"PDGC"
  
- int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt);
+ #define ACPI_WIFI_DOMAIN	(0x07)
  
--void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt);
-+void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans);
+@@ -86,6 +87,10 @@
+ #define ACPI_DSBR_WIFI_DATA_SIZE	2
+ #define ACPI_DSBR_WIFI_DATA_REV		1
  
++/* One element for domain type, and one for platform config */
++#define ACPI_PDGC_WIFI_DATA_SIZE	2
++#define ACPI_PDGC_WIFI_DATA_REV		0
++
+ /*
+  * One element for domain type,
+  * and one for the status
+@@ -192,6 +197,8 @@ int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt);
+ 
+ void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans);
+ 
++int iwl_acpi_get_pdgc(struct iwl_trans *trans, u32 *value);
++
  int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
  		     enum iwl_dsm_funcs func, u32 *value);
-@@ -266,7 +266,7 @@ static inline int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt)
- 	return -ENOENT;
- }
  
--static inline void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
-+static inline void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
+@@ -270,6 +277,11 @@ static inline void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
  {
  }
  
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/init.c b/drivers/net/wireless/intel/iwlwifi/fw/init.c
-index f62c6a69f0dc..4eaf3c951d23 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/init.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/init.c
-@@ -33,8 +33,6 @@ void iwl_fw_runtime_init(struct iwl_fw_runtime *fwrt, struct iwl_trans *trans,
- 	fwrt->sanitize_ops = sanitize_ops;
- 	fwrt->sanitize_ctx = sanitize_ctx;
- 	fwrt->ops_ctx = ops_ctx;
--	/* default until the connectivity GUID lock status is resolved */
--	fwrt->uefi_tables_lock_status = UEFI_CNV_GUID_UNKNOWN;
- 	for (i = 0; i < IWL_FW_RUNTIME_DUMP_WK_NUM; i++) {
- 		fwrt->dump.wks[i].idx = i;
- 		INIT_DELAYED_WORK(&fwrt->dump.wks[i].wk, iwl_fw_error_dump_wk);
++static inline int iwl_acpi_get_pdgc(struct iwl_trans *trans, u32 *value)
++{
++	return -ENOENT;
++}
++
+ static inline int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
+ 				   enum iwl_dsm_funcs func, u32 *value)
+ {
 diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-index b6707312c188..01f24db2216b 100644
+index 01f24db2216b..7acdd2d78564 100644
 --- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
 +++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-@@ -477,7 +477,7 @@ IWL_EXPORT_SYMBOL(iwl_rfi_is_enabled_in_bios);
+@@ -42,6 +42,16 @@ IWL_BIOS_TABLE_LOADER_DATA(eckv, u32);
+ IWL_BIOS_TABLE_LOADER_DATA(wbem, u32);
+ IWL_BIOS_TABLE_LOADER_DATA(dsbr, u32);
  
- /**
-  * iwl_bios_get_guid_lock_status - resolve connectivity variables lock status
-- * @fwrt: the firmware runtime context
-+ * @trans: the transport context
-  *
-  * Determine the root-of-trust for the connectivity UEFI variables. The UEFI
-  * GUID Lock Indicator (GLUI) is preferred: if it attests the tables as locked
-@@ -485,16 +485,18 @@ IWL_EXPORT_SYMBOL(iwl_rfi_is_enabled_in_bios);
-  * reports unlocked) the ACPI GUID Lock Indicator is consulted and can override
-  * the GLUI result.
-  *
-- * This only caches the result in &fwrt->uefi_tables_lock_status
-+ * This only caches the result in &trans->uefi_tables_lock_status
-  * (see &enum iwl_uefi_cnv_guid_status).
-  */
--void iwl_bios_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
-+void iwl_bios_get_guid_lock_status(struct iwl_trans *trans)
- {
--	iwl_uefi_get_guid_lock_status(fwrt);
--	if (fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_LOCKED ||
--	    fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_TEST_MODE)
-+	/* default until the GUID lock status is resolved */
-+	trans->uefi_tables_lock_status = UEFI_CNV_GUID_UNKNOWN;
++int iwl_bios_get_pdgc(struct iwl_trans *trans, u32 *value)
++{
++	int ret;
 +
-+	iwl_uefi_get_guid_lock_status(trans);
-+	if (trans->uefi_tables_lock_status == UEFI_CNV_GUID_LOCKED ||
-+	    trans->uefi_tables_lock_status == UEFI_CNV_GUID_TEST_MODE)
- 		return;
++	ret = iwl_uefi_get_pdgc(trans, value);
++	if (ret < 0)
++		ret = iwl_acpi_get_pdgc(trans, value);
++
++	return ret;
++}
  
--	iwl_acpi_get_guid_lock_status(fwrt);
-+	iwl_acpi_get_guid_lock_status(trans);
- }
--IWL_EXPORT_SYMBOL(iwl_bios_get_guid_lock_status);
+ static const struct dmi_system_id dmi_ppag_approved_list[] = {
+ 	{ .ident = "HP",
 diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
-index e32e107812b1..98fcb66f459e 100644
+index 98fcb66f459e..e25f241110fa 100644
 --- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
 +++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
-@@ -265,7 +265,7 @@ bool iwl_puncturing_is_allowed_in_bios(u32 puncturing, u16 mcc);
+@@ -262,10 +262,12 @@ bool iwl_puncturing_is_allowed_in_bios(u32 puncturing, u16 mcc);
+ 
+ #define IWL_DSBR_FW_MODIFIED_URM_MASK	BIT(8)
+ #define IWL_DSBR_PERMANENT_URM_MASK	BIT(9)
++#define IWL_PDGC_REV0_PLATFORM_CONFIG_MASK	BIT(0)
  
  int iwl_bios_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value);
  int iwl_bios_get_phy_filters(struct iwl_fw_runtime *fwrt);
--void iwl_bios_get_guid_lock_status(struct iwl_fw_runtime *fwrt);
-+void iwl_bios_get_guid_lock_status(struct iwl_trans *trans);
+ void iwl_bios_get_guid_lock_status(struct iwl_trans *trans);
++int iwl_bios_get_pdgc(struct iwl_trans *trans, u32 *value);
  
  static inline void iwl_bios_setup_step(struct iwl_trans *trans,
  				       struct iwl_fw_runtime *fwrt)
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/runtime.h b/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
-index 33ce06f1a60a..6a9e783e38ba 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
-@@ -108,9 +108,6 @@ struct iwl_txf_iter_data {
-  * @dump: debug dump data
-  * @ap_type_cmd: AP type tables (for enablement on 6 GHz)
-  * @ap_type_cmd_valid: if &ap_type_cmd is valid
-- * @uefi_tables_lock_status: the status of the WIFI GUID UEFI variables lock,
-- *	see &enum iwl_uefi_cnv_guid_status.
-- *	Trust the UEFI variables if locked or in test mode.
-  * @sar_profiles: sar profiles as read from WRDS/EWRD BIOS tables
-  * @sar_standalone_profiles: standalone sar profiles as read from
-  *	WSSS/EWSS BIOS tables (for Wi-Fi HB/UHB without concurrent BT)
-@@ -229,7 +226,6 @@ struct iwl_fw_runtime {
- 	bool sgom_enabled;
- 	struct iwl_mcc_allowed_ap_type_cmd ap_type_cmd;
- 	bool ap_type_cmd_valid;
--	u8 uefi_tables_lock_status;
- 	struct iwl_phy_specific_cfg phy_filters;
- 	enum bios_source dsm_source;
- 	u8 dsm_revision;
 diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-index a654ab29ee42..6f08e3b19efc 100644
+index 6f08e3b19efc..fa792acfcc81 100644
 --- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
 +++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
-@@ -146,13 +146,13 @@ iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
+@@ -135,7 +135,7 @@ iwl_uefi_get_variable_guid(struct iwl_trans *trans,
+ }
+ 
+ static void *
+-iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
++iwl_uefi_get_verified_variable_guid(struct iwl_trans *trans,
+ 				    efi_guid_t *guid,
+ 				    efi_char16_t *uefi_var_name,
+ 				    char *var_name,
+@@ -146,16 +146,16 @@ iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
  	u32 attributes = 0;
  	void *var;
  
--	if (fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
-+	if (fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
+-	if (fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
++	if (trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
  		return ERR_PTR(-EINVAL);
  
  	/* In x86 either GLUI or GLAI should exist */
  	if ((IS_ENABLED(CONFIG_X86) || IS_ENABLED(CONFIG_X86_64) ||
  	     IS_ENABLED(CONFIG_X86_32)) &&
--	    fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
-+	    fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
+-	    fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
++	    trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
  		return ERR_PTR(-EINVAL);
  
- 	var = iwl_uefi_get_variable_guid(fwrt->trans,
+-	var = iwl_uefi_get_variable_guid(fwrt->trans,
++	var = iwl_uefi_get_variable_guid(trans,
+ 					 guid,
+ 					 uefi_var_name, var_name,
+ 					 expected_size, &var_size,
 @@ -163,7 +163,7 @@ iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
  	if (IS_ERR(var))
  		return var;
  
--	if (fwrt->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
-+	if (fwrt->trans->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
+-	if (fwrt->trans->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
++	if (trans->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
  		goto out;
  
  	/*
-@@ -1292,10 +1292,10 @@ int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
- 	return 0;
- }
- 
--void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
-+void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans)
+@@ -200,7 +200,8 @@ iwl_uefi_get_verified_wifi_var(struct iwl_fw_runtime *fwrt,
+ 			       unsigned int expected_size,
+ 			       unsigned long *size)
  {
- 	struct uefi_cnv_var_glui *data __free(kfree) =
--		iwl_uefi_get_variable_guid(fwrt->trans,
-+		iwl_uefi_get_variable_guid(trans,
- 					   &IWL_EFI_GLUI_GUID,
- 					   IWL_UEFI_GLUI_NAME, "GLUI",
- 					   sizeof(*data), NULL, NULL);
-@@ -1304,20 +1304,20 @@ void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
- 		return;
- 
- 	if (data->revision != IWL_UEFI_GLUI_REVISION) {
--		IWL_DEBUG_RADIO(fwrt, "Unsupported UEFI GLUI revision:%d\n",
-+		IWL_DEBUG_RADIO(trans, "Unsupported UEFI GLUI revision:%d\n",
- 				data->revision);
- 		return;
- 	}
- 
- 	/* UEFI_CNV_GUID_TEST_MODE is the max value the BIOS can report */
- 	if (data->guid_lock_status > UEFI_CNV_GUID_TEST_MODE) {
--		IWL_DEBUG_RADIO(fwrt, "Invalid UEFI GUID lock status:%d\n",
-+		IWL_DEBUG_RADIO(trans, "Invalid UEFI GUID lock status:%d\n",
- 				data->guid_lock_status);
- 		return;
- 	}
- 
--	fwrt->uefi_tables_lock_status = data->guid_lock_status;
-+	trans->uefi_tables_lock_status = data->guid_lock_status;
- 
--	IWL_DEBUG_RADIO(fwrt, "Loaded UEFI WIFI GUID lock status: %d\n",
--			fwrt->uefi_tables_lock_status);
-+	IWL_DEBUG_RADIO(trans, "Loaded UEFI WIFI GUID lock status: %d\n",
-+			trans->uefi_tables_lock_status);
+-	return iwl_uefi_get_verified_variable_guid(fwrt, &IWL_EFI_WIFI_GUID,
++	return iwl_uefi_get_verified_variable_guid(fwrt->trans,
++						   &IWL_EFI_WIFI_GUID,
+ 						   uefi_var_name, var_name,
+ 						   expected_size, size);
  }
+@@ -1080,7 +1081,7 @@ int iwl_uefi_get_eckv(struct iwl_fw_runtime *fwrt, u32 *extl_clk)
+ 	struct uefi_cnv_var_eckv *data;
+ 	int ret = 0;
+ 
+-	data = iwl_uefi_get_verified_variable_guid(fwrt,
++	data = iwl_uefi_get_verified_variable_guid(fwrt->trans,
+ 						   &IWL_EFI_WIFI_BT_GUID,
+ 						   IWL_UEFI_ECKV_NAME,
+ 						   "ECKV", sizeof(*data), NULL);
+@@ -1242,7 +1243,7 @@ int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value)
+ 	struct uefi_cnv_wlan_dsbr_data *data;
+ 	int ret = 0;
+ 
+-	data = iwl_uefi_get_verified_variable_guid(fwrt,
++	data = iwl_uefi_get_verified_variable_guid(fwrt->trans,
+ 						   &IWL_EFI_WIFI_BT_GUID,
+ 						   IWL_UEFI_DSBR_NAME, "DSBR",
+ 						   sizeof(*data), NULL);
+@@ -1263,6 +1264,27 @@ int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value)
+ 	return ret;
+ }
+ 
++int iwl_uefi_get_pdgc(struct iwl_trans *trans, u32 *value)
++{
++	struct uefi_cnv_common_pdgc_data *data __free(kfree);
++
++	data = iwl_uefi_get_verified_variable_guid(trans, &IWL_EFI_WIFI_BT_GUID,
++						   IWL_UEFI_PDGC_NAME, "PDGC",
++						   sizeof(*data), NULL);
++	if (IS_ERR(data))
++		return PTR_ERR(data);
++
++	if (data->revision != IWL_UEFI_PDGC_REVISION) {
++		IWL_DEBUG_RADIO(trans, "Unsupported UEFI PDGC revision:%d\n",
++				data->revision);
++		return -EINVAL;
++	}
++
++	*value = data->platform_config & IWL_PDGC_REV0_PLATFORM_CONFIG_MASK;
++	IWL_DEBUG_RADIO(trans, "Loaded PDGC config from UEFI: 0x%x\n", *value);
++	return 0;
++}
++
+ int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
+ {
+ 	struct uefi_cnv_wpfc_data *data __free(kfree);
 diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.h b/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
-index f4f7a447e528..df5782862fef 100644
+index df5782862fef..74fda88b3fad 100644
 --- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
 +++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
-@@ -360,7 +360,7 @@ void iwl_uefi_get_uneb_table(struct iwl_trans *trans,
+@@ -27,6 +27,7 @@
+ #define IWL_UEFI_WBEM_NAME		L"UefiCnvWlanWBEM"
+ #define IWL_UEFI_PUNCTURING_NAME	L"UefiCnvWlanPuncturing"
+ #define IWL_UEFI_DSBR_NAME		L"UefiCnvCommonDSBR"
++#define IWL_UEFI_PDGC_NAME		L"UefiCnvCommonPDGC"
+ #define IWL_UEFI_WPFC_NAME		L"WPFC"
+ #define IWL_UEFI_UNEB_NAME		L"CnvUefiWlanUNEB"
+ 
+@@ -44,6 +45,7 @@
+ #define IWL_UEFI_PUNCTURING_REVISION	0
+ #define IWL_UEFI_DSBR_REVISION		1
+ #define IWL_UEFI_GLUI_REVISION		0
++#define IWL_UEFI_PDGC_REVISION		0
+ 
+ struct pnvm_sku_package {
+ 	u8 rev;
+@@ -310,6 +312,16 @@ struct uefi_cnv_wlan_dsbr_data {
+ 	u32 config;
+ } __packed;
+ 
++/**
++ * struct uefi_cnv_common_pdgc_data - platform config as defined in UEFI
++ * @revision: the revision of the table
++ * @platform_config: platform configuration bitmap
++ */
++struct uefi_cnv_common_pdgc_data {
++	u8 revision;
++	u32 platform_config;
++} __packed;
++
+ /**
+  * struct uefi_cnv_wpfc_data - BIOS Wi-Fi PHY filter Configuration
+  * @revision: the revision of the table
+@@ -359,6 +371,7 @@ void iwl_uefi_get_uneb_table(struct iwl_trans *trans,
+ 			     struct iwl_fw_runtime *fwrt);
  int iwl_uefi_get_puncturing(struct iwl_fw_runtime *fwrt);
  int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value);
++int iwl_uefi_get_pdgc(struct iwl_trans *trans, u32 *value);
  int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt);
--void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt);
-+void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans);
+ void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans);
  #else /* CONFIG_EFI */
- static inline void *iwl_uefi_get_pnvm(struct iwl_trans *trans, size_t *len)
- {
-@@ -489,7 +489,7 @@ static inline int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
+@@ -484,6 +497,11 @@ int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value)
  	return -ENOENT;
  }
  
--static inline void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
-+static inline void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans)
++static inline int iwl_uefi_get_pdgc(struct iwl_trans *trans, u32 *value)
++{
++	return -ENOENT;
++}
++
+ static inline int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
  {
- }
- #endif /* CONFIG_EFI */
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-index 6ddf4945ed1c..e75d3a6cf5a6 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-@@ -14,6 +14,7 @@
- #include "iwl-prph.h"
- #include <linux/dmapool.h>
- #include "fw/api/commands.h"
-+#include "fw/regulatory.h"
- 
- struct iwl_trans_dev_restart_data {
- 	struct list_head list;
-@@ -287,6 +288,7 @@ struct iwl_trans *iwl_trans_alloc(unsigned int priv_size,
- #endif
- 
- 	trans->dev = dev;
-+	iwl_bios_get_guid_lock_status(trans);
- 
- 	INIT_DELAYED_WORK(&trans->restart.wk, iwl_trans_restart_wk);
- 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.h b/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
-index a07dd492beb5..c65d9f012d15 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
-@@ -770,6 +770,9 @@ struct iwl_trans_ops;
-  *	worker that should be scheduled (with appropriate reason)
-  * @do_top_reset: indication to the (PCIe) transport/context-info
-  *	to do the TOP reset
-+ * @uefi_tables_lock_status: the status of the WIFI GUID UEFI variables lock,
-+ *	see &enum iwl_uefi_cnv_guid_status.
-+ *	Trust the UEFI variables if locked or in test mode.
-  */
- struct iwl_trans {
- 	bool csme_own;
-@@ -811,6 +814,7 @@ struct iwl_trans {
- 
- 	u8 request_top_reset:1,
- 	   do_top_reset:1;
-+	u8 uefi_tables_lock_status;
- 
- 	/* pointer to trans specific struct */
- 	/*Ensure that this pointer will always be aligned to sizeof pointer */
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
-index 8a20d7622329..e9d7a23fda3c 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
-@@ -36,8 +36,6 @@ void iwl_mld_get_bios_tables(struct iwl_mld *mld)
- {
- 	int ret;
- 
--	iwl_bios_get_guid_lock_status(&mld->fwrt);
--
- 	ret = iwl_bios_get_ppag_table(&mld->fwrt);
- 	if (ret < 0) {
- 		IWL_DEBUG_RADIO(mld,
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-index ae109e3ea141..bad54d17d27d 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-@@ -1576,8 +1576,6 @@ void iwl_mvm_get_bios_tables(struct iwl_mvm *mvm)
- {
- 	int ret;
- 
--	iwl_bios_get_guid_lock_status(&mvm->fwrt);
--
- 	/* read PPAG table */
- 	ret = iwl_bios_get_ppag_table(&mvm->fwrt);
- 	if (ret < 0) {
+ 	return -ENOENT;
 -- 
 2.34.1
 
