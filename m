@@ -1,114 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191771;
-	b=atz06utzUStuc1s3eoBN8uxzo0vgE1GRJcq6EMpmtfmaYlZUw8InSVmIVzvrdE3zt5ou
-	 Euo/Czrz9TAOEWQVbsdtxUuBswjUhfGW80U5XEpAQe/OUBjopl3+OC2Q9AK5jDjK6lMwh
-	 4/tvW+A09e/RWJHH2a46eSbijSHBHIFZjfmV8qLbD9OyxQ4mLJGaCqQ8bcyOF2Iy3Pb3H
-	 FfDvmasPrsnez2Piiu50jPmxENlmCZhcEQcrdOSGTHPsBGS4iIDVP9z6uAQ+AtJvofknD
-	 qRQj2hBfftMLmee6LdZYhkvziFyNq4LqqobSs3t15JMRza0TqOKoDPR7v5YUsvzKdEg==
+	t=1796191768;
+	b=uBFttKMsomd8EmLXWl0Ag5dGBiiJQCvn7Y/ZVv8ajlXqzZjB/7Fuz6JTBZ9c7/vxGvi3
+	 Iu9D53sz8vPBOHM7bWWTqUpKxPEkj6HFKViCCQNdeZvYM8vkt0OuqYMSz/YAiq11G+Nq3
+	 MpNLvMAKCdg75XzAgI7CvbmhbKqDsjBWunncNqFbl4R+abHGCD9vCHfTt7B0XsmcudGUh
+	 G7iBLcMqUyMebryuIGkEiqkg+Y42imHb6WwHFI907gZhYsJYzSw/f0p7zKUgy0qVXkDGH
+	 9aaG4Bn+3G3Xh7fAWMCjzWHQAdL4U8xq7j8yAchNIQ8+xLxYXlH2/64Q6jHtUFvI0eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191768;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=UFn8Y6ylbdqS/QX+Juajq+ibYTL1GAf0nwRU799z248=;
-	b=Y/B59BPb+9mBafyJQMMS6XNnIjoPsQuvOU5tuK4iBqCA2IrHhuNs848T2K6gaTwasqtc
-	 ubM2OtgK5csxAOeMTwYLMOtMuHuy9aKnjzFrbdoSe68XSv6ZDFr6MyqVMvMm2QZFgYM7W
-	 fM9NzfWxISiPE2xE2WBAnWasu8f2HYfBgOmibNrC1eohXGcrh16LXmRtgAQ8LaGZNqqKc
-	 109+7KW+rr/CpwbjC0/VYgvNEbX94q8NQCR9DPTum2zYjc04vCPMZ1TCC0x0S0HujuOyC
-	 P+rgCr8bCMsuKkPD2z4YIFue8ed6DFDi9xd56Uf0Jz2PETSoR61nawTmfJtD3n6yUZQ==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=c6EXx1N6c9VUJlv8Dir2o845MT0G3EZpvExkdwrRHI0=;
+	b=G0ZSX42aXc0JGPvm2YKRliDR384w3vQc/slHQPTNph6jF2udyydN9nQ8CosmVNzEU3zv
+	 oPNiL3Z3i1qKnY86tB9t7kRTuzVTaxAgkFoWq6C7bGVEbWutqVLLbPN8DzdHILVwyi5Me
+	 fwWpl1we36HwH3gZIb8dbHSNj9dI4F7qMUD4wyM+cBzvyo+TpiXBUWHBvdU77LdRwTuT/
+	 IVhEnNWqWSWijtfek/VJAv9hFGwkaFrZtTbQR02dRgfGBf57oDfUgtwDd+6djoFxicDAF
+	 /qYF9BLWOM4dCknxN2CDg59H4iE06F2pEJKxwT68V8qpG+CDc1INpXsS97zbiex1zfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BbCiIAxJ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CvbNkoyS;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jWq5DxLx;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="YVm7/4TH";
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EC3606A336
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 06:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0EC3606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD77A606A333
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 06:09:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD77A606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BbCiIAxJ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CvbNkoyS
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22uGIq3158755
-	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 06:09:30 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jWq5DxLx;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YVm7/4TH
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22uCDS3933127
+	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 06:09:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UFn8Y6ylbdqS/QX+Juajq+ibYTL1GAf0nwRU799z248=; b=BbCiIAxJJ1NC9V7N
-	A3iGl1uSnCilo4Ys8auhGtssAJW7gcqO4Bi3DW3V67R7Kyi1vsdekfDZLgPwPTJz
-	8nUSxUO+pBG3gv33TbbhyQQxhiiB/fvQBE4j4ior6rkxOu5K7J2Mpz6IcE5Qtels
-	pkfRirHYp8NSkC2N90tLuXwenc635emjrzp01dztVAsy+atKm+TNx5YzE2bA3LEg
-	SiEo1nkUZQ8kvAT6irUbMyP5qg6kQZCsCdxPPHowq6NGvdJZB5soNQl1yyfD/1KF
-	5X33keydKNSRjajQJ2b0VplEHp8sikkDWR78oBsh8raBAeHCGRL0UhQswqXWR9jT
-	GyCXmA==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1a1nh-1
+	c6EXx1N6c9VUJlv8Dir2o845MT0G3EZpvExkdwrRHI0=; b=jWq5DxLxxlESxXku
+	sVnhxmqxj8jS2DZCcs07eB5zR7/IxoB8D3G3XYX2/vVEYJt0pUBIqAf5aMsLrhw/
+	sBtZekPr4emwbzCTBC5ae4l9IVcejA3WUHZTMW8N3SLrbSqhu/Z7/NeuXnOaIInO
+	g160z7hYny6dEZZPSFhxhlAFC1DJDuts/mzRutRieo8rWaMnJSspGq/W3BSatxLV
+	eEjFfADXOtU4kKTbu+h4DHkIfkw/hi5L4G74ZEGMV6Ov2GTkX2r6lgaRKNo7zGwF
+	1wvPWx/fmXN2Dd5llx0JgPLD1/F1Au54IgILYgdx+b57mcJ6o6qPs9acn20ciK/8
+	6tIJZg==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3ax2dh2-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 06:09:29 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-33713e5e6daso18678542eec.0
-        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 22:09:29 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 06:09:27 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a65fca25so12343596eec.0
+        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 22:09:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796191769; x=1796796569; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796191767; x=1796796567; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UFn8Y6ylbdqS/QX+Juajq+ibYTL1GAf0nwRU799z248=;
-        b=CvbNkoySjXr0IJSCvhU+cD0yjx0Qr01L+dcgfLfQo6zQc8/w+FRLZRREn/Ubrgs8kl
-         8Ntt0fqum0DUY2TRuzpVZX+eYENM/uKN9kxm0EUiHfzOfWpCNIWtgcL3Bf+ICCNrbXEu
-         wsFgwW3QurAv5K2jtg//zqzDb9Yb2NF//IJnLUXVh3WR2IdEtA1eZLCEzHVB+PMQMwvN
-         lcn2vpuoORPt1PjhyVfvBZmXns7QvkmuWdCynxxA8IktQe/Zye/zo+/JFcSS2oOUS5ZH
-         Sh2VZZdGB492avhW/P7hHYvMtz4rB6W+ocsOhCbhoRXD7cMUBNudziR87lfbCcJlGIuR
-         t0tg==
+        bh=c6EXx1N6c9VUJlv8Dir2o845MT0G3EZpvExkdwrRHI0=;
+        b=YVm7/4THEZUxp9pg1EL0pECqCF2llpzFLNcCTIuqPSS6FFjBA1AWKGTT8jAKXweqaA
+         iwGYXmoRPy4xiynomqCFiq3eeK+hhBeINZQReHVtmF+3LM+EYjkbKt9uWKXk3bjqau+G
+         PydJ4NAJ9nJWsIzE3sBb7o9pVT624ALCSH7bTDiG8Vd25iKSz8IUxb1E6g2uBJ3bfzvD
+         qJLipD5R7t0bix39JOh95LBqtqU+tw801H3zp5PdciukfQX3oA5gUDHA7i1/wD6Qtkbn
+         SNDE8dl+FzAj8tFA92LaprubdR2cbQPvKprWP0/vsd6qBxQu8pcwadM3qDx6s54iV7Rr
+         USVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191769; x=1796796569;
+        d=1e100.net; s=20260707; t=1796191767; x=1796796567;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UFn8Y6ylbdqS/QX+Juajq+ibYTL1GAf0nwRU799z248=;
-        b=NjYuYPStF/Zcmpk8/o39M/kFTr/MuyE7Uxedc9sPlDo+3JEdguURSh2bfm0T2ALHtO
-         mKuxWWW5u8TRPE/dcQdzap+lI6RkXi0iM8r4iPP2kcQ+0CZbHCTK21Nig9FSGiVs6D2F
-         mc4DcrUt5qf2MRWa/J1khsVpplRZ0BawjqpKVVkAHNz2XLQiGS87ftuh5pt0d2kGw4FW
-         4TJBb6vNGppOCymyjI/IVWucC8IYvkwGIpIxCHs08bJHB7mbIDtVSRF0q6ZInHcx2pi/
-         H1mMah/2XBNVwpZL1QlsA2z9OsL3Sb/8GiP8a6OdK7f2e/KyU8mItTWsxXo/IeBuYSRw
-         Td4w==
-X-Forwarded-Encrypted: i=1; AL+hErFZQEgmQoJ/2KdrLmfIpDAkb6Q1H5SOlV9AgJaXjEO5UNhy/8AhJiQLd2W65myLKtB1o9taEc2eCLog/Ew5vw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8rtzLOZ8R2RRryNZcHApzDFcgif9ubUfOcB9UcICghqbdE6ybK
-	hH8jn7u+MG1AHNL4gv8FziMafsXcOTiFbHoK5eJYnIU9r5BKicxDH7Uewn8If/YKU8Zbm3ppH3M
-	kbJv/xUn6zNTJcvvFmsfiysPctflR/g4ToOxDUAT9qlN4naDtfGyQ/oKA44rif42QUmTXid8C8b
-	XpfiEk
-X-Gm-Gg: AZFdTZc/uY2M3s02fjm7XbXJ3gVPMqpFI6ETDUqmvaJ/+3Webn3Pkdwhbb35cIDfG/n
-	jaiECXVQgEzMrV/lT17UrtdpHNCo+O83dRH9VgD5swU2W74gDULjxaWdyP/ZZR77Av6Qf/95heS
-	68WmLWiB+5tW51FWPuqPLQm2KhF/703LqWm2LMt5SX1mf3jKeIP4ReSYfskqSSw0hmUVhlGExPl
-	Ga79ilZQHkVTPeC2Bx/T6CsMg6OjK1zRj8iMWYhKN3XVgpWopA5uEut+FDYo5jpyHZh9cOMHGHt
-	gk2yIbzBzxqWOWys6vk8SIeYurU3P3uoome1iNiBbwYn6MfQK78qktO/ak+i2kRLnsSJ3isXRik
-	gd07TPC5TQ0gA6NM4RQv7bgU6bFcUI+oaU6H6WpRgK8inkCHkTzkIewxweUlvwCjZt6ktrZjnM9
-	VDP7IaATn0AnuBBYGSnu6BFZgN
-X-Received: by 2002:a05:7300:cc9c:b0:386:a217:aade with SMTP id 5a478bee46e88-386a217e7cemr33123525eec.29.1796191768956;
-        Tue, 01 Dec 2026 22:09:28 -0800 (PST)
-X-Received: by 2002:a05:7300:cc9c:b0:386:a217:aade with SMTP id 5a478bee46e88-386a217e7cemr33123498eec.29.1796191768216;
-        Tue, 01 Dec 2026 22:09:28 -0800 (PST)
+        bh=c6EXx1N6c9VUJlv8Dir2o845MT0G3EZpvExkdwrRHI0=;
+        b=LQt892bl/fHETRLxHVERF0u6Df4Qn7hvzVoP0hl6NaHLdgwho6a3E1WD96LaiOM2vY
+         zYQk9WoeeY5w1LucqMPlzDIHEG2bmuUbd94yzn+oWz/H83lO/GoqSADwOpaNaMXeml2y
+         aa5lQAnR3YWox3kEIlJ5nV7VxxT5jEcqcsuqGBJOxQMoLIkyJbk34NOy4Dk0uA0ss5bJ
+         Rm/xJiKqKTUFxOBTkYVrEvqvEYNQEKpbJZ0ImmuQgX0B8Pa18eQqHSgcLGPPPiHEzGGq
+         ggqIyFCkHZyCqmp51EerxvMd+m0rr16WayUxuB9UsWX9lftSJXvMp9naW1axyFYedrOo
+         r8Xw==
+X-Forwarded-Encrypted: i=1; AL+hErEeX9i3LgYv5tdgnohLKR2OHIrEtcGjN+mgG5edLtNTCNcud5LjWbMqseCXwKQqpTN1VGV9VGWYhDaCjxba5g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z942ej9wzfvSFS5+lrjKJhOeynl750Lmz8EPZeFCMxXf+d4Qypz
+	qmbLqUxVDSgbkipeJ06qW4DMKn/Ng+I5NsPF03/vsQcUw+xfqretL5ZwPJI1vp2Zwg2QFlSfcZv
+	G1gxrlXbmRoWBH+GwrqbFhjCBRAT7Cud1DCOnLo/hCSB30uESY7oENtpSYyQ4L7Kmc7pzRzb2ZJ
+	yXFSt7
+X-Gm-Gg: AZFdTZcpIps158jUJpj4biafE02aJLFgWzV6rV04mw8Oj3QP5nOs2Tk3vRrzXb/KkI9
+	zsHril2MkR8T8piaynAZ+rXepgLCkS0wTtnryD7VFhkDMeE/xR9rXBNwSqA5DERVmWhdi71WV42
+	7D8WD48QHFc0yNANnxamKiT0+qd14iIuhZMZj6UCvI/2dRdzFKOW4BIbJ1sPTXLifNu1Mf21mTz
+	16KsO6pcZZTC31O0BcZszCj9cokX3iNb8x+pkJUPyrO/NjAPg+NsR91raYv0nWgvVIGgp7XeBn1
+	Max61bKMgJE+L/wvFPhKCdPPqBGFp7VF/RiHrDpvIQafhQiw8tPsn9WfsgAGb/ZjgN9PK/n+hDH
+	Hlv5Uky+RtFhh+qAEZFKZl+P4yCwp4tCP3WIYVZMDQGwXJffMnT4WVTRP78rfTusIruAgBk+EX1
+	VXu2MCiVIOrtXLzp+RaSY7fp+O
+X-Received: by 2002:a05:693c:8843:b0:386:b526:251e with SMTP id 5a478bee46e88-386b52637c1mr26748497eec.10.1796191766380;
+        Tue, 01 Dec 2026 22:09:26 -0800 (PST)
+X-Received: by 2002:a05:693c:8843:b0:386:b526:251e with SMTP id 5a478bee46e88-386b52637c1mr26748484eec.10.1796191765891;
+        Tue, 01 Dec 2026 22:09:25 -0800 (PST)
 Received: from hu-kangyang-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm145065345eec.11.2026.12.01.22.09.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm145065345eec.11.2026.12.01.22.09.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:09:27 -0800 (PST)
+        Tue, 01 Dec 2026 22:09:25 -0800 (PST)
 From: Kang Yang <kang.yang@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 22:09:13 -0800
-Subject: [PATCH ath-next v5 04/12] wifi: ath10k: wake blocked waiters when
- entering WEDGED state
+Date: Tue, 01 Dec 2026 22:09:11 -0800
+Subject: [PATCH ath-next v5 02/12] wifi: ath10k: replace the recovery
+ failure count with a single deadline
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -120,7 +120,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-recovery-v4-v5-4-f980968eec16@oss.qualcomm.com>
+Message-Id: <20261201-recovery-v4-v5-2-f980968eec16@oss.qualcomm.com>
 References: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
 In-Reply-To: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
 To: Jeff Johnson <jjohnson@kernel.org>,
@@ -130,149 +130,187 @@ Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
         linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
         linux-kernel@vger.kernel.org, Kang Yang <kang.yang@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796191762; l=4095;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796191762; l=6094;
  i=kang.yang@oss.qualcomm.com; s=20260921; h=from:subject:message-id;
- bh=AP+YxEaqhAd+NVDmpTVSzerGv4dD3VdqTf/keQwcs/0=;
- b=/bnScMnsEZjyCn8x1qq63Gt00N2N1HEgFpeUde+DDpKqAHFbR1cbLycdP92yqHsCBM/Guwgj9
- 9Yt2x8NdLxvBy+prBCJUQaQZuYg6BCIdCIql2qvUCTXRYzimhur4RWq
+ bh=3SLVxsYBazuy6smjII4OCoyEoscFXssA+0o7dPQE0gU=;
+ b=zT/2XUdYfYWFmmwY9SOsQedsqBuAdmPez3U1+n71BwBP4iFlLRfUjQr3qohFOJEzdFhnS5v2n
+ 1pqKUqN0gYXAAN8JBN2F1+YVSjyRabVzAwWOAU6GVsVR96UTlWkwVWs
 X-Developer-Key: i=kang.yang@oss.qualcomm.com; a=ed25519;
  pk=qz684ZqyU2kfjPKl3UVYeUcHg1oCLfFIhi0n3vK+MFk=
-X-Proofpoint-GUID: ooB8Qk3eBy4bsAFxy3gqSJgGKEG3n8PD
-X-Proofpoint-ORIG-GUID: ooB8Qk3eBy4bsAFxy3gqSJgGKEG3n8PD
-X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0fb619 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX7gCOTM82sK0L
+ 3P8DpD3iGuFUqN9YPfBxocetB4MYEuD9SSe7mYMVDLQEZAx9zS9Fwm3XHXcNcvcqeLb+ZLooCwL
+ LQT2O9X7fBubAJ5zoM1+hCImYW3iWtI=
+X-Authority-Analysis: v=2.4 cv=J5s/fwnS c=1 sm=1 tr=0 ts=6b0fb617 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=6QK6Bl5UZFK8huMW9Y4A:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX3aBKEhqdKYCR
- nHdzTsvyovOvjYxOpdc2C2knhQmv25K3Vq504J5hgpRJgq5BAruf7zbHCNxo/Zwp/F6CXezBava
- aT/YNDn1g30V+etvXhDF+s8ErGGrfLmSKPxXaWPGSCkXhiAwbTsAhqZCsA3PI8Bs1kEl8+80PJv
- 9cVSUPpGkKZl5Dv/scclcWFVccoEQyAQOKbYV+86/9sNabTg9EEvDXrRIOkGag3xTjUVPvaUo8k
- PB5dyGKbIlww2MKXJ3ZOKVMHP8NQGFXsec/d8BafyIDnjmjIY3Rm/Tdsx9ftdQUNmUpfRrKA0TR
- 6ZQwfiXIYgV0qIuf9qJALEWYG7yYU6J/XjUBDudHcoqb8/igO6s7bYDHh7uSs87G/O3XTka+fJo
- QlyHwi+9TqUL7o+P/BDlewYzlCAaftRSUbpk2aNLD6hvt4ulv46Uyv/leZGzaCdCQqEmlKYfi9v
- W+waW7qRW+WJHlbt0Kg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX9F4Jmtcd6t/e
- +k8mXV2+j+cNUsAhVZnNHf7ZnTkZz8nA6/eHS+tUpMkSjv+RdCG+eYQ1eQiJWel3IFlwwyticMn
- 9PVNzB72CAXi5dBM+cRkh89zUIzwd38=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=XYBpr08n-QOV9fPM5ogA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: is75H0Yw7OgA2pz6qc2r7c65ihUtdb3C
+X-Proofpoint-ORIG-GUID: is75H0Yw7OgA2pz6qc2r7c65ihUtdb3C
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX89Xn7cA0sKcZ
+ +9j5EwGfxHaXs2ec0LrHrlFf8Nwx+ExQyY7+YY01T5mM/G70+RstugkXc8vy153k0XX4KpGDsun
+ gBHp/lgwZzK1cWcmtGG5TOKZh8ivGfAw8p7CwqL3+ipdvaTaPHBNKwOUzSSY8J29mzPLqsvbu4e
+ P3ioTop2uSHzX3BRTLZ0JjCHO0FN1WDD3GR5zEIXTekYpTnmv6MwY0JcmQfpXNdpL1VsqPI/3Km
+ lX4VKX6rb2hUf1sEB4op6rQCACYy4CTfD4XTbDop2FhlwaaJHPZ8kTcowN1CpwqmtA/64z5hMFI
+ qS9rWZlzZVHYsEa5ktUAnKL1Djeorsnr+7J6HGslXswAGn3aN75DGWZw2F2r5YuyGoY/b6dkr0b
+ ZHSl2LEBVhq/joXU+ZkcLl0JA2zAp+TqG76yeDeYVUj8ubw8KNfIF8iqAju73izeFiRF+UExXM1
+ +qeIPT87kM6Uhu2W/Lg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
- phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
+ priorityscore=1501 phishscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ malwarescore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020024
 
-Commit c256a94d1b1b ("wifi: ath10k: shutdown driver when
-hardware is unreliable") added a fail-count based transition
-to ATH10K_STATE_WEDGED after repeated recovery failures.
+The recovery monitor re-arms itself every ATH10K_RECOVERY_TIMEOUT_HZ
+(5 s) and counts the expirations in fail_cont_count, declaring the
+device WEDGED once the count reaches ATH10K_RECOVERY_MAX_FAIL_COUNT (4).
+Nothing restarts restart_work between those expirations, so the count
+only measures how long the single pending recovery has been running:
+4 x 5 s = 20 s.
 
-When recovery starts, ath10k_core_restart() sets
-ATH10K_FLAG_CRASH_FLUSH and wakes waiters already blocked at
-the time the failure is detected. However, additional waits
-may be created later while the recovery attempt is still in
-progress.
+Replace it with a one-shot delayed work armed by
+ath10k_core_start_recovery() for the full 20 s. If pending_recovery is
+still set when it fires, recovery did not complete and the device is
+marked WEDGED. The monitor is still cancelled when recovery completes
+or the device is stopped.
 
-If recovery ultimately fails and the device transitions to
-ATH10K_STATE_WEDGED, those later waiters continue sleeping
-until their individual timeouts expire even though no further
-progress is possible.
+In ath10k_reconfig_complete(), move cancel_delayed_work_sync() and
+the pending_recovery reset in front of the RESTARTED check. The monitor
+runs on its own timeline, so after an unsuccessful recovery the state
+has already been set to WEDGED and the monitor may still be scheduled.
+Cancelling it up front also pairs the monitor cancellation with the
+pending_recovery reset so neither can race with a late expiration.
 
-On suspend/resume, these extra wait timeouts consume watchdog
-budget. Crash logs show cases where one or two such timeouts
-are enough to cause the suspend watchdog to fire before the
-driver finishes shutting down.
-
-Apply the same CRASH_FLUSH, queue-stop and waiter wakeup
-handling when entering ATH10K_STATE_WEDGED so blocked callers
-fail immediately once the driver gives up.
+This drops fail_cont_count, its resets in ath10k_core_start_recovery(),
+ath10k_stop() and ath10k_reconfig_complete(), and the self re-arming.
+The time allowed for recovery to complete is unchanged.
 
 Tested-on: QCA6174 hw3.2 PCI WLAN.RM.4.4.1-00288-QCARMSWPZ-1
 Tested-on: QCA6174 hw3.2 SDIO WLAN.RMH.4.4.1-00189
 
-Fixes: c256a94d1b1b ("wifi: ath10k: shutdown driver when hardware is unreliable")
 Signed-off-by: Kang Yang <kang.yang@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath10k/core.c | 43 +++++++++++++++++++++++-----------
- 1 file changed, 29 insertions(+), 14 deletions(-)
+ drivers/net/wireless/ath/ath10k/core.c | 24 ++++--------------------
+ drivers/net/wireless/ath/ath10k/core.h |  5 +----
+ drivers/net/wireless/ath/ath10k/mac.c  | 15 ++++++---------
+ 3 files changed, 11 insertions(+), 33 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index b617066df652..e907ca1aed3e 100644
+index ab461aaf5c01..b617066df652 100644
 --- a/drivers/net/wireless/ath/ath10k/core.c
 +++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -2533,6 +2533,32 @@ static int ath10k_init_hw_params(struct ath10k *ar)
- 	return 0;
- }
- 
-+static void ath10k_core_wake_all_waiters(struct ath10k *ar)
-+{
-+	complete(&ar->scan.started);
-+	complete(&ar->scan.completed);
-+	complete(&ar->scan.on_channel);
-+	complete(&ar->offchan_tx_completed);
-+	complete(&ar->install_key_done);
-+	complete(&ar->vdev_setup_done);
-+	complete(&ar->vdev_delete_done);
-+	complete(&ar->thermal.wmi_sync);
-+	complete(&ar->bss_survey_done);
-+	wake_up(&ar->htt.empty_tx_wq);
-+	wake_up(&ar->wmi.tx_credits_wq);
-+	wake_up(&ar->peer_mapping_wq);
-+}
-+
-+static void ath10k_core_enter_wedged(struct ath10k *ar)
-+{
-+	ar->state = ATH10K_STATE_WEDGED;
-+
-+	set_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
-+
-+	ieee80211_stop_queues(ar->hw);
-+	ath10k_core_wake_all_waiters(ar);
-+}
-+
- static void ath10k_core_recovery_check_work(struct work_struct *work)
+@@ -2537,31 +2537,17 @@ static void ath10k_core_recovery_check_work(struct work_struct *work)
  {
  	struct ath10k *ar = container_of(work, struct ath10k,
-@@ -2547,7 +2573,7 @@ static void ath10k_core_recovery_check_work(struct work_struct *work)
+ 					 recovery_check_work.work);
+-	int fail_count;
  
- 	ath10k_err(ar, "recovery did not complete in %u ms, will shutdown driver!\n",
- 		   jiffies_to_msecs(ATH10K_RECOVERY_TIMEOUT_HZ));
--	ar->state = ATH10K_STATE_WEDGED;
-+	ath10k_core_enter_wedged(ar);
+ 	if (ar->state == ATH10K_STATE_WEDGED)
+ 		return;
+ 
+-	/*
+-	 * Pure monitor: only ath10k_core_start_recovery() starts a fresh
+-	 * cycle. Bail if there is nothing in flight.
+-	 */
++	/* Deadline monitor: bail if no recovery is in flight. */
+ 	if (!atomic_read(&ar->pending_recovery))
+ 		return;
+ 
+-	/* Record the continuous recovery fail count when recovery is late. */
+-	fail_count = atomic_inc_return(&ar->fail_cont_count);
+-
+-	if (fail_count >= ATH10K_RECOVERY_MAX_FAIL_COUNT) {
+-		ath10k_err(ar, "consecutive fail %d times, will shutdown driver!",
+-			   fail_count);
+-		ar->state = ATH10K_STATE_WEDGED;
+-		return;
+-	}
+-
+-	/* Recovery still in flight; check again later. */
+-	queue_delayed_work(ar->workqueue_aux, &ar->recovery_check_work,
+-			   ATH10K_RECOVERY_TIMEOUT_HZ);
++	ath10k_err(ar, "recovery did not complete in %u ms, will shutdown driver!\n",
++		   jiffies_to_msecs(ATH10K_RECOVERY_TIMEOUT_HZ));
++	ar->state = ATH10K_STATE_WEDGED;
  }
  
  void ath10k_core_start_recovery(struct ath10k *ar)
-@@ -2608,18 +2634,7 @@ static void ath10k_core_restart(struct work_struct *work)
+@@ -2574,8 +2560,6 @@ void ath10k_core_start_recovery(struct ath10k *ar)
+ 		return;
+ 	ath10k_dbg(ar, ATH10K_DBG_BOOT, "total recovery count: %d",
+ 		   ++ar->recovery_count);
+-	/* Start a fresh failure budget; the last cycle may not have completed. */
+-	atomic_set(&ar->fail_cont_count, 0);
+ 	/* Arm the monitor first; restart_work may cancel it. */
+ 	queue_delayed_work(ar->workqueue_aux, &ar->recovery_check_work,
+ 			   ATH10K_RECOVERY_TIMEOUT_HZ);
+diff --git a/drivers/net/wireless/ath/ath10k/core.h b/drivers/net/wireless/ath/ath10k/core.h
+index e8fcbef38ca6..2e100dd246e2 100644
+--- a/drivers/net/wireless/ath/ath10k/core.h
++++ b/drivers/net/wireless/ath/ath10k/core.h
+@@ -87,8 +87,7 @@
+ 				  IEEE80211_IFACE_SKIP_SDATA_NOT_IN_DRIVER)
+ #define ATH10K_ITER_RESUME_FLAGS (IEEE80211_IFACE_ITER_RESUME_ALL |\
+ 				  IEEE80211_IFACE_SKIP_SDATA_NOT_IN_DRIVER)
+-#define ATH10K_RECOVERY_TIMEOUT_HZ			(5 * HZ)
+-#define ATH10K_RECOVERY_MAX_FAIL_COUNT			4
++#define ATH10K_RECOVERY_TIMEOUT_HZ			(20 * HZ)
  
- 	ieee80211_stop_queues(ar->hw);
- 	ath10k_drain_tx(ar);
--	complete(&ar->scan.started);
--	complete(&ar->scan.completed);
--	complete(&ar->scan.on_channel);
--	complete(&ar->offchan_tx_completed);
--	complete(&ar->install_key_done);
--	complete(&ar->vdev_setup_done);
--	complete(&ar->vdev_delete_done);
--	complete(&ar->thermal.wmi_sync);
--	complete(&ar->bss_survey_done);
--	wake_up(&ar->htt.empty_tx_wq);
--	wake_up(&ar->wmi.tx_credits_wq);
--	wake_up(&ar->peer_mapping_wq);
-+	ath10k_core_wake_all_waiters(ar);
+ struct ath10k;
  
- 	/* TODO: We can have one instance of cancelling coverage_class_work by
- 	 * moving it to ath10k_halt(), so that both stop() and restart() would
-@@ -2650,7 +2665,7 @@ static void ath10k_core_restart(struct work_struct *work)
- 		/* hw restart might be requested from multiple places */
- 		break;
- 	case ATH10K_STATE_RESTARTED:
--		ar->state = ATH10K_STATE_WEDGED;
-+		ath10k_core_enter_wedged(ar);
- 		fallthrough;
- 	case ATH10K_STATE_WEDGED:
- 		ath10k_warn(ar, "device is wedged, will not restart\n");
+@@ -1213,8 +1212,6 @@ struct ath10k {
+ 
+ 	atomic_t pending_recovery;
+ 	unsigned int recovery_count;
+-	/* continuous recovery fail count */
+-	atomic_t fail_cont_count;
+ 
+ 	/* cycle count is reported twice for each visited channel during scan.
+ 	 * access protected by data_lock
+diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
+index c224d3db10f6..a51eb070d987 100644
+--- a/drivers/net/wireless/ath/ath10k/mac.c
++++ b/drivers/net/wireless/ath/ath10k/mac.c
+@@ -5430,7 +5430,6 @@ static void ath10k_stop(struct ieee80211_hw *hw, bool suspend)
+ 	cancel_delayed_work_sync(&ar->recovery_check_work);
+ 
+ 	/* Works are cancelled; clear stale recovery state for next start. */
+-	atomic_set(&ar->fail_cont_count, 0);
+ 	atomic_set(&ar->pending_recovery, 0);
+ }
+ 
+@@ -8166,21 +8165,19 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
+ 
+ 	mutex_lock(&ar->conf_mutex);
+ 
+-	/* If device failed to restart it will be in a different state, e.g.
++	/* Cancel the monitor first so it cannot wedge a recovered device. */
++	cancel_delayed_work_sync(&ar->recovery_check_work);
++	atomic_set(&ar->pending_recovery, 0);
++
++	/*
++	 * If device failed to restart it will be in a different state, e.g.
+ 	 * ATH10K_STATE_WEDGED
+ 	 */
+ 	if (ar->state == ATH10K_STATE_RESTARTED) {
+ 		ath10k_info(ar, "device successfully recovered\n");
+ 		ar->state = ATH10K_STATE_ON;
+ 		ieee80211_wake_queues(ar->hw);
+-
+-		/* Cancel the monitor first so it cannot bump the count after reset. */
+-		cancel_delayed_work_sync(&ar->recovery_check_work);
+-
+-		/* Clear recovery state. */
+ 		complete(&ar->driver_recovery);
+-		atomic_set(&ar->fail_cont_count, 0);
+-		atomic_set(&ar->pending_recovery, 0);
+ 
+ 		if (ar->hw_params.hw_restart_disconnect) {
+ 			list_for_each_entry(arvif, &ar->arvifs, list) {
 
 -- 
 2.34.1
