@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198348;
-	b=SoHTRzgNa0t23DRbdTaGJA1c5beLGvgyNnk7qGp5kzKeRIv0qjMhbXUcw5LmSyR349p2
-	 +FnR7iZ2FEAm8BJs4p45Gg+mL1uqkI2FhH9/FGc9V3hI5Tbo6oxb74z7jtJ8TbhMgHP4v
-	 bShtL/lkOGblLiXoIXHQaZs5ZSDHkVIjqN3xRvgJ60oLR+qGn2UxPmmovWlmrHBxa5JDG
-	 xoLwIhOa/RIksyhfZtFs5mHQ0gJxHlmnRyMa9ge01gVS9c1uOTjCuPOlbCoyb7iN1XS1D
-	 Run69XsqrWKhZ9kbSrA5xCbmdnwyoeBZ/mRGyRp5a+9O11QNUxk1LAVUKlIHUu2YcoA==
+	t=1796198351;
+	b=Rp0X2Jka+89WItc7Sf1jTQKGrznbDvztwBddkhq1YZYn4ULZJapAEivaYVW86TeTGkSK
+	 eewfPuEmM+WfLNMRajhTEmruE9ceMR0/jrdyccaKeiMWfHBF8V+WYpRnWfKgP4Im9NMbO
+	 bZXpRubaNH24cVMaXuswQpgby4bA94dsDJz8iFUW/2HO0TibD3uHKTJ8Aylyf83knGvBS
+	 Oe+A5WxjvEsYYlDoUC96tUvJgOPrfHyYSt3Qgy4tJZn4cNwmZNrvXDkOjQd9EDfxA2SIm
+	 Q1dtIV3M+qw+vbG/QEbfCbO/h+s3s5to8aEJFp4oHPe79RJ0gWq/997Hr+J7HEhSY0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198351;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
@@ -16,99 +16,99 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=QK080KtEmKxSzXdGodtXq/PtoJkFLe5yFqvdQfGdKX0=;
-	b=y5zPllGcTDLBqTzfKXhGvTlIbVySIKWqyaFbmGMhDRav0v+BD+vQLgEyOOT3hp4UFVP1
-	 FF52qkflx+NkW3WaPXI+oR2JyCAOQMphkBni3cM1tDT7lH81DFTDTTBbmniJvdz0dvwjZ
-	 x7rc/Gf0RIcJWyHcHsOCJtIiw3Ysva7SgsArN3JQSj3ats7H7wIbzjPg0o8IKyO/KHdkx
-	 9+1xDLSYTg8NSHgD1Y6+LHFDfAQPmYgmDB5e2xNAp4McMIOxBlSy5zNKcP3vLJizSlnR9
-	 At3uDerMnUNmV6AhD+Rl4UOJFzbJpqGk8CzWvnSdg0t5eQJ71VTGAfIz/7j+haOm7tg==
+	bh=SW4RgGCEXo2vT+QxN+Vdwul+/MTxpWgRHzI4kqJAD1A=;
+	b=njDRQOkjtbnYbixJhjuU0N8ZFlNZcF49DCEi9ZIdn7gB6XAkntMmdNHEA2NSqlpPQj7A
+	 QEPDBI2JXOlauu79l0q9XYrM2bW4eahia7rBkQVKF9sm1LgtauktqLSe4hoWeVPC6n6cI
+	 3C19aVLQqpjndbPi8UHcZ/Z8QPFGhI88o88/GFKwPjaKHuo4ibJMcCCuarLDvfcXA+WrT
+	 uPZ0bmBH2MekaQv7hEy1Y3q9+0gxKAcnLYUZk9WegmPRObZ+q+xb9QUfU9zEg1VV9YA4S
+	 6bjlyGiIyMfWzPc8IS4a5otfbwIcVqzdX/fNXUMGdCIM4cligw3PDQcBlRxobVzLMjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FfoudEap;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Qn0Q7d8G;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F27ZnWbA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RgVOruZ4;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81312606A333
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 07:59:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81312606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDE9606A32E
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 07:59:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDDE9606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FfoudEap;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Qn0Q7d8G
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p6PF2382937
-	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 07:59:08 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F27ZnWbA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RgVOruZ4
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p39R854732
+	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 07:59:10 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=QK080KtEmKx
-	SzXdGodtXq/PtoJkFLe5yFqvdQfGdKX0=; b=FfoudEapTVzfwYWS2sx10IXJFgk
-	5ObpUJuv8AsydT9Ds1cUdYZx7oxABDaD6tj2Rotzblq4dwxrZd8DaKVfYz/0ljqe
-	4GcEpAueAIaFFidme3OziN/+x0yZeTBIyFL9ruS2lCPsoNlcTOk8PeH68ZSEmu9M
-	48dEf174ZqgRNDH04+rSBA8tDEG8Iwe0BYR9LfiXenPSN/i51R9yzgblnALKFDhf
-	PLSAARgCfu87zqcZhPj0m9M3MGgVkFdrNtxvht7f/wOm1jnCcfqtpTF17gtfp/KO
-	7+5AG6lidSBngIhMGTUFa5D+aXUcmiq0NK/FmfdvwTPn+BQfNSgOWpmN4gg==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja5p9j6pj-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=SW4RgGCEXo2
+	vT+QxN+Vdwul+/MTxpWgRHzI4kqJAD1A=; b=F27ZnWbAObIbcA1X9snpgfFuaYO
+	eRG42TClPzmLDs2UodZKI5435d//c+gpG6iVaK/QQNH0bf9BMbLXHfnT6WCcuIB4
+	v+j5zZkRbFU7PHcEFp3knw5Gdd8gmwsc6xGYQEYrHMufPUzkkOJHunPB3oUG4Nd7
+	5o001rz1V42Pr4/+7rfmdBu45rdHm7Cg9JxFdRsSwMaWay/DmZY0vvZmgtPKKRd1
+	LdfPR1JAV4whxi9GeuyXLZzhFi8mKzBIamHvmZ04NHXl1j5+9yH+0LgSk6VIVCl3
+	blS7L6+DTkeNnw1dwDT10E1ZOIqbpzSdum1gTJsAiRizah0ZBSmZzjMPR8w==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4kyag6k-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 07:59:07 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdd48746a49so7403031a12.0
-        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 23:59:07 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 07:59:10 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b427e5a37dso10918583a91.2
+        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 23:59:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796198347; x=1796803147; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796198349; x=1796803149; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QK080KtEmKxSzXdGodtXq/PtoJkFLe5yFqvdQfGdKX0=;
-        b=Qn0Q7d8GPH/sV/ChbPG7KfhvbIRJ+jR6vsvG82s4XPr9oMAEKfX6pnKrMAwVZvW2HF
-         aEX1WwRb47t78E8gVpRSofJnT2kVAWufHfNeUBQfrP2Iw+5XQ3uO1zCQSUYcfpWmArLY
-         FdzlCH5suwJreaHkXIpXhtxdJK81qfbVqwFhgSc22l72VekhgVusGXJb80nMo0Yc7ugk
-         ZqruzIrARlJNXGUPYcC2XcIc57MGmXhDYMZauYmSPZBMpwHbj1MinHMnmbBdQ+oOCrhA
-         FOSD0DoNS3b4iBJokGc03U7hKXmdVnVg7QlpjbkXMsM7ffR58KRe7C8ISN+dHj2wp8S6
-         amxQ==
+        bh=SW4RgGCEXo2vT+QxN+Vdwul+/MTxpWgRHzI4kqJAD1A=;
+        b=RgVOruZ4CVUo2Jfq/IfFTVM6EYcfPY+CqmylRakmdxxesKm528J3D7YhKEFSfwYolN
+         8YXckuMufTVk8KHgDvqrQjlauu7QmDZRCUsu/SdQjcvIzzuLRAVYtipF6gOiZmxt7b5u
+         4EMBQOpN55oyAqXwFfeiwIUN5g6KnQ+PN5yteebGpm3YB3W63izuDLXRvr+hnEg7l/2d
+         uITCd1GE8e/jRSACpZE+rSka+GhuvR+X2O5ydh3mxwG24bQ+21O7fwA1rfzwmmsgn5hb
+         d5zY68ASzIBJJik1q9wQRcHU8Pb8NkxTwXeULCovSPD1epadcReQoVGB1QYlHQ/NpFMk
+         uVlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796198347; x=1796803147;
+        d=1e100.net; s=20260707; t=1796198349; x=1796803149;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QK080KtEmKxSzXdGodtXq/PtoJkFLe5yFqvdQfGdKX0=;
-        b=QMnGdcJfM9jHF+PoF3uR33j9cVHcWn2oJiM6pVGfk6IReWOkkIsyDwFcUhIouQe2Uz
-         GZ3pkLD8ZmPXmudS/oVb2zhUKCwY39Jn37x9tcNlkKR5VPi4ffy7Gi/xY7sD0w06uD7v
-         O5RhIz+IeojWHOTprnhJe6D8ygpbHGdlGdzfv1Uuif/QbbwTjJv71UIxhk1+9Sv4ZbYd
-         TSHXjmLQC2UEWha6b39HfCpeBkidVu4MTkE84b20xUDrKyCdi62xwV92KFz9DNkJU4wI
-         isDxHKVnyGJKJWUk71J6WhBtDxD/MSpc7UsEQOQsp40SDrSJZiSv/RgL3fMSzDhC4YaA
-         QHEQ==
-X-Forwarded-Encrypted: i=1; AL+hErETN7pCe64UACOAgKPIzjefE2LtBY9HH7nlZ/nZzbVBvulF2xycgqQKet5CFiBEgCzgXtlL1fbr+vdYhbiUbA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FH2ZIe/U5rOnX8Ovf3yih5OuWOcugszFMGEAwZ7dOjjdUnxxC
-	zKPYfhpwKJGC6aj4zrxNbVJPf2eFTWKOIF0gUSpWKx+uper2z5cgvhmhTvCm7t6k7G/EQjNMsCy
-	i3qMjPFrEnhkqHtbJaTzqr6leQmnrPPHJRfXdbfeMK6F3XH3dvB7kD8kZJJJJB6+TMplXPg==
-X-Gm-Gg: AZFdTZeTrwB0QjE/CkwJ94TfPD3i2RXPbva8JJ+MQ7+stuXfgCUU4rFe+/3+AbtcNnu
-	1YmhnGKZl5o3uzN8z7tvBCGGxglby3qC7CSZhXvdZB4Y8z8ttl21HZuoViTqAU1Y606edtYoASs
-	alOKEhRAS4SSsKo6uZCdyMCXRdKNzKylglo51M3j8zCCv1rNJdcJ6DslKoLrudoYX/YqNkDC10P
-	6V1GKFTSwQoCdTNYJw1ucxrM5v0V3HFV+CoJXR2JbB0YOynh0CY1x8Ww9IiUlEiB5qODKJyrFiK
-	c+S0WNV/ZBEftP9shiz+Q34uGjWj9xhLUdQo85H+wKLHqR6KO/BIAAhBRBcOtMTNu/mCAjsf/0I
-	pVy7LgBVFpzjFrQpUkcXPi8xZ9bvFvpHgMpDvZGqCH1vdWCK0m2qMNHcp68x3B7IT5ZW6laE2VD
-	6bVJs6Iy0M888XzlU3K+wNyqeSxEMMof0=
-X-Received: by 2002:a05:6a21:170f:b0:3e2:b295:7678 with SMTP id adf61e73a8af0-4014c258979mr41418159637.50.1796198347038;
-        Tue, 01 Dec 2026 23:59:07 -0800 (PST)
-X-Received: by 2002:a05:6a21:170f:b0:3e2:b295:7678 with SMTP id adf61e73a8af0-4014c258979mr41418143637.50.1796198346571;
-        Tue, 01 Dec 2026 23:59:06 -0800 (PST)
+        bh=SW4RgGCEXo2vT+QxN+Vdwul+/MTxpWgRHzI4kqJAD1A=;
+        b=voJrq481UZAhaA43kIr8rdqvZlYUTayZgdowk6KZTc0Smc9f+NxRQp1xA6tIFnVGat
+         e8wyyJhB8EHAgxc3GG5ycj8mHrQhrzYgkaSYfJ6dMur6qUckliRb5g5suag/iJSBYEqC
+         1paY6ll8oSRO0Xz7BIMwmMWxIEOPu0F0rvyVBWPoPbNyzQjtU2KIPFaG3Hobw2GWSRxb
+         Pw/e7hTFGCYOVSQNHBCFvDpi/rp/wnhM6ftephx4A6Kdet4v4Borjk/n1esSz6NgJHlW
+         RTedCXBTqvRwikusw1UmeTTemim4bjvUaHt9hTHUyWnr57PKglRTr8oBr2N3NXz8YFMx
+         HckQ==
+X-Forwarded-Encrypted: i=1; AL+hErHcrmnaYUB103UrVWn3hIk1oaAYqEQoZQVkUuRdd7vu3WHvCycs1Tx8YBpnre/Qj7SzL2cbeG8CmdXTfWuLIg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8YPCrD9bKq+iP76p5gZwYjmm6VWHwLR7N6QpPpiU2CjXIqhMcX
+	vqtju5bPmraqfmeFmTWQBUpOJT/1RoXzQ2SoJi2n/V0zzJrcLsnbHBK9atynKuGFAEAJxQ0Er4I
+	tFo1gaajj5mH3iCF0XPfWFAuTuOSeb+L7JnSWWFGcOwwLwtq4ebsGD5GshQd0+LUT4HeUFg==
+X-Gm-Gg: AZFdTZfGrtMSGA6ziDo1UO4HAxE+ea2ME4TNLtUmuJ2YIjhSXL3319FuPMt/Su2UYb9
+	hdzG5qwuyNwqNrJwMq5ZOuwb9pfgB6eRFINaBogUAcj4s6Dp/eo+hw6cHV9tZcYxUVMCIE2oAdP
+	qajXybDdgmS/XxFIWYrIpQF714SjGoAgzUn1GkUXlVQWTGu4ST6qXM22MikuGWQlNUgxmWuHVBg
+	hvCDeDtRGofXE+9dF5fvPXxCpC2I3c+IXaLmRZnrLWBHpNGt0eLq7nHAdvYVPq/+THCtSxV6UQL
+	PDQnNAH3PWvy4/4k38Hi3FNbW55MT1ALW+gjARr/gn0pQHY7YOjCcAO4hZx05xTTTYtAbpr/0Yq
+	Bpfm27FslLTtxTPzk6n6QPHsReNO6yWqtImugh5MlkFJLVE77ppbi3Akl9vLx72Q3NicrsyYj3z
+	44mUMvRG1sugzEh8kik1TD2qO7qFxN4x0=
+X-Received: by 2002:a17:90b:17cd:b0:3b0:bc3c:3e7 with SMTP id 98e67ed59e1d1-3b41c8ffaaamr38043892a91.10.1796198349298;
+        Tue, 01 Dec 2026 23:59:09 -0800 (PST)
+X-Received: by 2002:a17:90b:17cd:b0:3b0:bc3c:3e7 with SMTP id 98e67ed59e1d1-3b41c8ffaaamr38043870a91.10.1796198348838;
+        Tue, 01 Dec 2026 23:59:08 -0800 (PST)
 Received: from Z2-SFF-G9-MQ.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde9bb05981sm15810382a12.26.2026.12.01.23.59.04
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde9bb05981sm15810382a12.26.2026.12.01.23.59.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:59:06 -0800 (PST)
+        Tue, 01 Dec 2026 23:59:08 -0800 (PST)
 From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 To: jjohnson@kernel.org
 Cc: ath12k@lists.infradead.org, linux-wireless@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
-Subject: [PATCH ath-next v3 3/7] wifi: ath12k: fix ath12k_mac_op_change_vif_links() for active-link updates
-Date: Wed,  2 Dec 2026 15:58:50 +0800
-Message-Id: <20261202075854.709417-4-miaoqing.pan@oss.qualcomm.com>
+Subject: [PATCH ath-next v3 4/7] wifi: ath12k: skip links without channel context in ath12k_mac_get_vif_up()
+Date: Wed,  2 Dec 2026 15:58:51 +0800
+Message-Id: <20261202075854.709417-5-miaoqing.pan@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202075854.709417-1-miaoqing.pan@oss.qualcomm.com>
 References: <20261202075854.709417-1-miaoqing.pan@oss.qualcomm.com>
@@ -122,138 +122,81 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Ft6QbGrq c=1 sm=1 tr=0 ts=6b0fcfcb cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
+X-Authority-Analysis: v=2.4 cv=O8ysLx9W c=1 sm=1 tr=0 ts=6b0fcfce cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=iY5KbFySskYotYI1M6cA:9 a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfX8itpfy6WGJPf
- JUUkFRS39RFQD4MGODHCAoEPae3487UWVZCxoESRrJR3wEz9E5tp/cZh0X9gjj9bgIY07h12ZwA
- JNA5yQPPh1vGwiM4yiuI8YaqHniu0uk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfX7rMIWjA8aKV8
- Faq90GXlLwJrtRdJ/RkF/g2lkRPgvXHm2lDnfe1rv9ISSu5PSQyQ971MjnAE9PtKiIUw3643dhb
- ug/5D/mjKrvpm2EUW9FJ4pE9oV27LErncqdQdlz6vETL0L2/CX2SaQkrzYtQ4ZxOT7M5iSbGGOE
- NNs06uBgXRbh5uUm+eH3CxcK9SDmwd7Y3FCCqSKaIM2rmwwG8kIgAJPah3qVwDO3Xul5FEvKLF2
- L7WeyDW80Fuz/O1OgynI7mfZyRn8dKr7EQk26ScZsrgaS8w128iMJHMwae+Rs6ThYfVzg5UckoT
- 70XOpEbtyP+P5KQVIruwsf10x0wrXLwIOyHe5U3rXuvt3EuOIXNm8B7B0uBPFsuRp21mUHobkta
- nIaNqxTHNnk7gPsp6VMo5ylIiwOm0ha+T+B1ReIPUIQB+HveHC1FOH4nbH7prPoFJQx1ByY0R+4
- r105Ty5QZMu88+vDvEA==
-X-Proofpoint-ORIG-GUID: Kjn0jzWopI5rSTUcUldT6J8saj4EaQxI
-X-Proofpoint-GUID: Kjn0jzWopI5rSTUcUldT6J8saj4EaQxI
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=gfZQdUK8Rj-w2-3WJ4IA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfXx+s6HBA/5Bpd
+ dywgIrareVSf07fQY7rejSU4uv+bES/dVUWt6fwzCPAU4gzOmUtzaQoQijFIeNnjeuL/g0t6TnZ
+ a8FRUg8hsNjDw3H+kfXYdgPLwqE6B+o=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMSBTYWx0ZWRfXyGDMM1NifBN/
+ WnEW/AanVJZCg8bqfUxZkJBHQLg1BcntBxtOVHoyXrs2tC1h5CBTVXJF97F9U951PSTgVpEXUiP
+ TiCC0IC0dnjatf75IJ6QNgAdlbQiYjU0f8KFcrtMSASzkLgLkgnI/BKFjtc/rGwaae2BoIj7KOm
+ wIATGTQp71lfx7s9lqqdCM+LH8O3zJViMPnr6pYKVZY56I0tX2i/2XiZZbdh4vItkQPZbpv5mC9
+ UXYMf8FqziIi+aiHD+8Qr158gqcZhzOPZnfVaHML6HSTmz7C1bz67SRL7dW6nvBDQrX7pCrIHCp
+ W0iXXukOP9ubXB9a3YXd3rFzFy5QSzmSUEl4K4xZNCGaJM3Sdis7Uzkbq7hPdTNWxzknb69mmF6
+ XX9ra4nhBrDjPXocZBc2rZ6U5tdkeJwADq4WHK2q/XTOC44GmjOCbzZDVl84W7mjxdLcd1oEqlP
+ gFd16CYCP7haAJTpx0w==
+X-Proofpoint-ORIG-GUID: zCNfo-AiAq-QnloXL4VM51OkYnlGFuJ1
+X-Proofpoint-GUID: zCNfo-AiAq-QnloXL4VM51OkYnlGFuJ1
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 malwarescore=0 adultscore=0 suspectscore=0
- priorityscore=1501 lowpriorityscore=0 bulkscore=0 clxscore=1015
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020031
+ clxscore=1015 phishscore=0 bulkscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 adultscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020031
 
-Currently, ath12k_mac_op_change_vif_links() derives the links to add and
-remove from the old_links/new_links arguments: it creates a link vif
-(arvif) for each link in ~old_links & new_links and frees the arvif of
-each link in old_links & ~new_links.
+Active-link deactivation releases the channel context of a link while its
+vdev stays up in firmware. ath12k_mac_get_vif_up() returns the first vdev
+that is up, and that vdev is used to derive the target pdev. It could pick
+such a deactivated link, and ath12k_mac_get_target_pdev_id_from_vif() would
+then find no channel for it.
 
-However, mac80211 invokes drv_change_vif_links() both when the valid
-links change and when the active links change. In both cases
-old_links/new_links are only the active links, and for an active-link
-change vif->valid_links is not modified. A link that is deactivated is
-therefore reported as removed, although it is still a valid link of the
-MLD.
-
-To fix this, derive the arvif lifetime from vif->valid_links, which
-mac80211 updates before calling the driver and which an active-link
-change leaves untouched. Create an arvif for each link in
-valid_links & ~links_map and remove those in links_map & ~valid_links.
-A link that is only deactivated keeps its arvif. For a station, a link
-removed from valid_links keeps its arvif as well: ML reconfiguration
-deactivates the link first, so the removal is not reported to the
-driver, and the firmware does not support deleting the vdev of a single
-link while the ML association is up. On disconnect (valid_links == 0)
-every remaining arvif is removed.
-
-A removed link has no bss_conf anymore, so skip links that are not in
-vif->valid_links in the change_chanctx iterators.
+Skip links without a channel context in ath12k_mac_get_vif_up(). The
+WARN_ON() in ath12k_mac_get_target_pdev_id_from_vif() is kept, since
+callers reaching it are expected to have a channel context.
 
 Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
-Fixes: 315d80be304a ("wifi: ath12k: allocate new links in change_vif_links()")
 Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/mac.c | 35 ++++++++++++++++++++-------
- 1 file changed, 26 insertions(+), 9 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 0411e8a4e309..d454031a231d 100644
+index d454031a231d..4478a7ac5253 100644
 --- a/drivers/net/wireless/ath/ath12k/mac.c
 +++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -4390,9 +4390,8 @@ ath12k_mac_op_change_vif_links(struct ieee80211_hw *hw,
- 			       struct ieee80211_bss_conf *ol[IEEE80211_MLD_MAX_NUM_LINKS])
+@@ -953,12 +953,23 @@ void ath12k_mac_get_any_chanctx_conf_iter(struct ieee80211_hw *hw,
+ static struct ath12k_link_vif *ath12k_mac_get_vif_up(struct ath12k *ar)
  {
- 	struct ath12k_vif *ahvif = ath12k_vif_to_ahvif(vif);
--	unsigned long to_remove = old_links & ~new_links;
--	unsigned long to_add = ~old_links & new_links;
- 	struct ath12k_hw *ah = ath12k_hw_to_ah(hw);
-+	unsigned long to_remove, to_add;
  	struct ath12k_link_vif *arvif;
- 	u8 link_id;
++	struct cfg80211_chan_def def;
  
-@@ -4402,14 +4401,20 @@ ath12k_mac_op_change_vif_links(struct ieee80211_hw *hw,
- 			   "mac vif link changed for MLD %pM old_links 0x%x new_links 0x%x\n",
- 			   vif->addr, old_links, new_links);
+ 	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
  
--	for_each_set_bit(link_id, &to_add, IEEE80211_MLD_MAX_NUM_LINKS) {
--		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
--		/* mac80211 wants to add link but driver already has the
--		 * link. This should not happen ideally.
--		 */
--		if (WARN_ON(arvif))
--			return -EINVAL;
-+	/*
-+	 * old_links/new_links only describe the active links, so link vifs
-+	 * follow vif->valid_links. A link that leaves valid_links while it is
-+	 * inactive (ML reconfiguration deactivates it first) is not reported
-+	 * through this callback, and firmware can't delete the vdev/peer of a
-+	 * single link of an ML association. So an associated STA MLD keeps
-+	 * all link vifs until valid_links becomes 0.
-+	 */
-+	to_add = vif->valid_links & ~ahvif->links_map;
-+	to_remove = ahvif->links_map & ~vif->valid_links;
-+	if (vif->type == NL80211_IFTYPE_STATION && vif->valid_links)
-+		to_remove = 0;
- 
-+	for_each_set_bit(link_id, &to_add, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		arvif = ath12k_mac_assign_link_vif(ah, vif, link_id);
- 		if (WARN_ON(!arvif))
- 			return -EINVAL;
-@@ -11601,6 +11606,12 @@ ath12k_mac_change_chanctx_cnt_iter(void *data, u8 *mac,
- 	lockdep_assert_wiphy(ahvif->ah->hw->wiphy);
- 
- 	links_map = ahvif->links_map;
-+	/*
-+	 * skip links removed by the AP but kept until disconnect
-+	 */
-+	if (ieee80211_vif_is_mld(vif))
-+		links_map &= vif->valid_links;
+ 	list_for_each_entry(arvif, &ar->arvifs, list) {
+-		if (arvif->is_up)
+-			return arvif;
++		if (!arvif->is_up)
++			continue;
 +
- 	for_each_set_bit(link_id, &links_map, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		arvif = wiphy_dereference(ahvif->ah->hw->wiphy, ahvif->link[link_id]);
- 		if (WARN_ON(!arvif))
-@@ -11636,6 +11647,12 @@ ath12k_mac_change_chanctx_fill_iter(void *data, u8 *mac,
- 	lockdep_assert_wiphy(ahvif->ah->hw->wiphy);
- 
- 	links_map = ahvif->links_map;
-+	/*
-+	 * skip links removed by the AP but kept until disconnect
-+	 */
-+	if (ieee80211_vif_is_mld(vif))
-+		links_map &= vif->valid_links;
++		/*
++		 * A deactivated MLO link keeps its vdev up in firmware but has
++		 * released its channel context, so it cannot be used to pick
++		 * the target pdev.
++		 */
++		if (ath12k_mac_vif_link_chan(arvif->ahvif->vif, arvif->link_id, &def))
++			continue;
 +
- 	for_each_set_bit(link_id, &links_map, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		arvif = wiphy_dereference(ahvif->ah->hw->wiphy, ahvif->link[link_id]);
- 		if (WARN_ON(!arvif))
++		return arvif;
+ 	}
+ 
+ 	return NULL;
 -- 
 2.34.1
 
