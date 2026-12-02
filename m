@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.221.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796254496;
-	b=RnSyc3fBqL8cu4db29iTV/YgeCp1jlLbAbjdqArKEx4H6QpIsjE718TTfdefHZecdaux
-	 VA5/GxFNBWWC7vkPfwYript92jZEOB6rwOk717n01DMuvSQDJk8vcAkW518K64rzIZP/v
-	 Isab4sQZOyLutzNWTv0J67VNJFuYVnoyO5DoBbdi8Nw+Z9NkMqonJErQ4UVojbxfcBtd9
-	 QUFstbH3gb/qY/b/wDzUR9tyzQM5yYOaDi+oF1KutwwDF6nInjz+vBgnsFkrOc6or6q8e
-	 18lwAxomHLUEjCaBuBUrha1hRO0XXlfheA/KaBKPQZfc3lDzO1vdAMjUm6b87yUgzbg==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796255596;
+	b=F5nwJcXLa002btM3Y/MReazq4XF0rdq5UqJgO7EnFa8rLmFYzSpOJjSnNa+wWOy1z1VT
+	 mOPpjxU3yVAX8ZL55RR3hp7JDU+GdYCM7wgxBXo9mT0RDOj5ZgW/2DIbAH7Dam5GpodFR
+	 RTH1BItOgxEyYOIeI2BGaFPeQzIOKZKdRzW4vpS38FY+3tZpeJEu5/OnMXatVG4B7TjlO
+	 XeJp8QS/KZ7vUVEt7SDnLTfE0pOk6ZKLy3/GyBYhmuH5uDGl5j7auQ5UrOd4LeXeX+re9
+	 WGV9bZ2evt8J1iTEDxym7vh/+I1gQAQAQZxCtRPjr3hDrd2iDNWBJ9NJwONwaC1zTNw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255596;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-	b=YSgo+NyLThOkT4YHyVPIUw5sCU4r7uzRhxUzj2uqEYQ74kzTDn7r1+FBuCA17GDQxsGk
-	 /Q2JvnYDvyIMYESre0x0CLe5Sl9iyY3lLyp33UN65ScJmxcYaXSlhK29sbUaQRV5Y1P9g
-	 hzG2AvuZDWrvtZVrVp13QB1l+CLufdFUbdIiDzdKuPX+CRrnHiAcjo1oeQsdedaZEgYyz
-	 twK56OiZ7yUUoq1+X9CjH8IR/MQaeRozMQ/sTYmke9DnJ5XelleSqdK1fuIKeD63VoIG7
-	 mun9HyCsab/pY8WuYEOogPrFShsVVl2EtbegoxtqN2dg3EnZY9buwi+3Juz6olhN+oA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+	b=fLW/31mMfxpyN9CZsD9HK2COZyPWMDs0YkE0ZJauMwvMCsQf/8SikyJf2bWz+g7gvLvr
+	 Ty5GIgHX/5DpWe/ddK0f1rdHg8+bmI5PXyOolnsOmD7QG/Pa4wAv2+G/jCuktNEavO5Us
+	 sYYfpz52Werye7UOuZvM0czlAk/vivE1Ke/iuTywAVaQg839zcTVQz2vRAHGYvNxEP5dG
+	 pgOu+7CjAKbGdzlUtDpEntzoviKtkxI4c4HSGFjoA0MBe2m2CvAFoFoYG6I5R0GE3eVUZ
+	 a68690/nCn9lcE6byxmftXJ+tBWlMhzqvVhqI8FnWlwSjRmajZqzeEqSpqR5jcvnziQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54Atl0V;
-	arc=fail smtp.remote-ip=209.85.221.180
-Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODOuVryu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7D0606A32C
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 23:34:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7D0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DC9606A322
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 23:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90DC9606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54Atl0V
-Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5eac319a6c2so9174090e0c.0
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 15:34:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796254495; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODOuVryu
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso106771765e9.0
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 15:53:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796255594; cv=none;
         d=google.com; s=arc-20260327;
-        b=Xl0jwcnd2PDwlhurnrCEWPBiXNu5zQM3qGqhzktqn6KbiTDRElwLCbUXlOXMG5wuWg
-         kU0BEDC2F+fIhDEPdXtng1CIawKLBnYLxiqb/J9pgBQKpP9iqsiAdnI8IhoV0WpE5gSj
-         H6/Z8SQooyhmajrgGmzGjVI9IEM8AJZCrLDImx8Wu9vmyeSQ4Ep3DqXDtzfBguY/rYX4
-         GrxR9JR2tKDbcvgDr9bpA/RJ5ztPRB39tHyke7QG52diG6pKbO6S8tGo2w9aPfL7cNwx
-         KfYUYD/zVSqYndNvrS57IuYz/jFWxlWFgjG//XL7PozpvUY3XfVMpM3tqQR+1x5VfK4g
-         5u/A==
+        b=iiaXNejmi34/JdabNH4N68holPt8E2u6drto71a/tXY0LY6oKayEqRMfrYppSOFtVf
+         +nqXiREldRuPtVRe/S9f2ikrvCx8JgKgYJhsv0XVzviynRM3MxisIenUgxs3fNWluk0b
+         J4vlZv7lKf6Ii/zlmOx/Bk3tXgf1IRz7hThKWa+4VIX9PzTKDFT1hOXoMrq3yWW48wm0
+         tKcd0dHuqA3/X4j2ipNOnwHiK2LuWuAvqtPx/CUsu+o3wyGWgz4CauINyKXUuA/M8iGS
+         IMHIcdJ25gyBUR9Xj6kRQPurDMFbYQDTF1cVe2u4ru8zuI0sl0JD7xmnfzMmY9WGIx0m
+         TGSw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-        fh=lTDWwLzvcWGx9Lr8q+wuDTKM/1ggovfSFZDEyOsenJI=;
-        b=aYjeagqBsLnF23Ed4/dN00dZqe2AlV8aAGgS5mPlVRRPTm+Uxpk3NbqNUzPqzqt3eR
-         P5peWTF7Pj2b10Vgl+91wzrkS1q02magAcyeRxHhL4GqBM02dnARSutw+xoQSdul9i3X
-         St3AkcETeMba+wGydI/yQxvP/7GWcgQ/rgJjWFNdoxwB2baIVcMkdRqM7KKkYcTPutQW
-         4PYws1IRELrHApIT4ct8GylI5k12cTnySRL3MwkxGH8G2NsHDUlhguhgDLaUflsRXsV9
-         pW3/2GdpjxXWkc5M6MX4WSWIA7YTOM/G5ko4zRMl3HYd7nW+HF+UJfLqM54xD0dcD5TS
-         VTVQ==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+        fh=C5B/1P/bpHWadLYxxRfnSKJtI4iHX2uocl7jhl9PeDs=;
+        b=WfO+RuTtFpEcSQ4BlT67W9b7qbmnsIPql+9An/OBAzjSYjd+FM9Ze24bIHxdxcW7aw
+         Lr/izT31qXummFLGkEdq5cE6omwXWOkCIj6plnHkVuj+OzbvHUyFtsIGEti4MtMCd17X
+         ANfgbs3P4iF2sO9d1IieHnhoFLLJZPwQhFcSBPF2yxUGU3WDt/dsmOMzbMInE6P/BOIW
+         lqaqKpwFvauo8d8iUu/lrOvthK8Q2AFz6FsnGB1SCMIude+AaQQfXzw+8vSTL3R17PHy
+         mIuye+do9u1vPqMJqKeJFgJkZTcBVzvse7C0lBSs3WlQ0miSc+wh5QUieFQKjJ4ent3p
+         o1Vw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796254495; x=1796859295; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-        b=b54Atl0VyNw5BiNNa3Z5IivnhSl4fIsOCNKwrjvKal6Hgs/7TTrr1kbwf9P6JOrGFa
-         lnlnGOmZHYtZknBM0Jk7tOHM/BXPe5hk9WnFpsux7qy4l+88X8n8iQMqHzH/1JvYYb7z
-         bmUQNtoKNzs5Vtm9EeGhrkgEbgrMV9rAvnnWoCVvEo6w3eP1MIV63LXyYkY+cl6hF0Vy
-         OOnniK/U+ypsyqyll+brIW9HtRq5dPpDB3w5bjtbfApOpTfcOdiRc0py5/j/GMA8kDZK
-         yGC8ZjhkTJ5O8wZo+zKRSqWlS0N76NX8l259gRfis4wq1g7QjYP6nCbVTgmS/yUkVa8w
-         v0IQ==
+        d=gmail.com; s=20260707; t=1796255594; x=1796860394; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+        b=ODOuVryu64EzzZAWcB4u63scnhXbhNL3FVBJiBi16JQOIOL2RhrgxQf1z879SgvjUE
+         CtCodw2/0kJfJA5R3r5IjFMofwdQAS+b2HsAONrol/s28nLZZWQNssiH7NXuHlvyN242
+         hsh/mS56mewrWzkuoF7Qkk0gSjEhlDq5vF5ZNBuMuiquOUfPfPBlzZJe3oRz16mlIyLy
+         wWYQIpDdu8fupNbIC5W62M3qfDkFLlJaf0nm20CDKqydvxt+LbRkO/DZCdu7Ok7Bznu7
+         M0TgQ+pzOydeqM+ldm9FVOsf8rVQ0dXu7cSpvhjNZjYhftbxqKGOilY0mciPt0VvN2um
+         q73Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796254495; x=1796859295;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-        b=rP36f8MIpJZYf5qoXBujVxhzOvgtx98w06ojIRDTf6Io+77B7NkbZ67q0d1WDxGvGh
-         gdgBreN4POBcsMZFt/X1M3lRbpyJJwkOfqm8vvHGUwoFRlPyRrwCfEza1QZEUCcx875H
-         amVcKAcINry9+Xl7sb5uDL2g1sYAgsNOCWd82cTzgxNIKZjPveLD3Z/sSgapbDlbNol2
-         IXJiemL6HMx4chwMqBcx531oohXcAaFvW7OGHEbERB3pk2w/rN4b8gqn5xdk/iiOBfn9
-         N6HZkzkJMZzDBZle/WlqARTtk0HgT+LV8A/8M7DdWYfVQffXzyHzy6YqfLG2bwjfBrof
-         TJHQ==
-X-Forwarded-Encrypted: i=1; AL+hErGspjIjq5PL22/lG4PE2EUU5JLfsbSGZ4+H6Mg9v3V1biOLiZRHsJzHZD3J7gUIUW9z69ND+8MW2U4NlU/UKA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/KLEu336TKa/qaTdBeDkEPkAwQNopuq6PsuYjop2of6+PwZmay
-	xPyBhdWq5vgtSQFsWf+kkdnYco5hm1o5bZm/FZpghZ7QQ32STvrD0Y2XeXZhAxOjXTlsCEa6ex3
-	Ty24NMtFMNhP9bvIdp0is2N55xPsrIgkC6YsE
-X-Gm-Gg: AZFdTZfidwrTXse/majBqBAnhQj7j9Ma8zhmUEvA8QmbZHxbHlXJYqw//r62NDRFQg6
-	nmmKYAsOKTOsUjXpy8gPDC8VTG4IHF03YoqwY+ZUyhrsq1EPR5Yrjj14ysPs+VOqKg6XXC4NPiL
-	Th9B/IL4RsqSFVlBvp8tn/AuKbvCyFLLcQppolXjc4Fd8Vzy2wfjscWe941swNt6lzACYTaa71m
-	llgpHd/hcACCzxZBBde+4gluHhOO/91fVrQ04vRQ+XdcbMWDpyZmRfWHh3YPwLQ/IR44th5EwX7
-	B7XH/eedfV1u2hLfU9/+lqZKuk746v+gS4O/XevjGWdRi59Py4FstgnjLM6etotutrf0e6jUzi3
-	+CNyZrafCh9zGgI/a76ZmIJkhDmmuG8bvwj/2yK+kH5ZHFUDueVy/psEION6TjUDFB4vuiGEPI/
-	tlBsk3rz0RLzYO55eTog==
-X-Received: by 2002:a05:6122:1823:b0:5ec:3e18:a8fa with SMTP id
- 71dfb90a1353d-5ee8af737e8mr30541405e0c.20.1796254494861; Wed, 02 Dec 2026
- 15:34:54 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796255594; x=1796860394;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+        b=EdGWj1CupWc9stZrK5vHeNnB4CQxAoCIFN/3IHGEw/Z6csGygjbo9Gw9MEZJD96GsS
+         ou04jniWqEq8T7lmPZf4AFz7xAcrSqq6YyRJfoCTON6VvzSlpKntDtPmfKJ4g29sOL/I
+         Nr82CGp5TziZ/KCQsJ6M861CdzLY3ZM9pAFeht09xiDA9eMGz1xAby+N2LT1FIHXz9KC
+         TULqKCYkzu41xuRH2sUWU+QLQl0DOoBfM/GzGrvt4eUbgcX/Bhdgs899HCy8hTvtCz9h
+         3r0rvevJWQZrhRhXpElpLRfjadaRFQ8vOME6V6nM5dbM7dq+6kXWIvaqI328OZkQ2uFJ
+         lImw==
+X-Gm-Message-State: APuU4Z9IfQqXrQYgR7jetSGgEHTSWnyzMSauYTaszz6XIdqyRKNprLD6
+	yIAld4ggrWId7dyj6JidyilXSJmHJLc7B0Ovs9imKm+TNiubHnjsj0Y5FXF2jVSVXolbKGGD+fm
+	ve1p/bzS9wsDUFenK+t5+ES4GDs5CbHc=
+X-Gm-Gg: AZFdTZeZQYqryqIA/TJc3b/oy3qE6BIB14bqHNAxhHNTGEjzwsPT1W0PEQ4Iga4kXgj
+	VkC+hW/qpD9GvhICehIh0NNFZ5aFcrBTGMMsqFpR7xtmdoojIjDTHcBl2Xo7chrW7iHrC+ylPAw
+	yaNKivvbUC1lFyvUIIdQU+256i2vyy+CPRU+Sb33viHS+SygBqTXyczlWiNzTxLUNULGbGeMSp3
+	ODEduUQ30ygZpNtmU/5s0JYVhP3TqvW/Gq6UDU+o6SYaO29QTCweHqUACDtyTth0nxz6L/EQqpy
+	Hs8hHzq35sx3jbORfZISLKa26ylLSaXkv9CmtAZ4ylNKOK6zgBvoOAAm5wfFF9Rm9Yk0NfLHVOq
+	4aean69hsskGg5BOQ6AU8PGkSP56hbwdhtGtlfNs1Uwch6CJv6gNyqv+vDG/AAWH9Gu39VMo=
+X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id
+ 5b1f17b1804b1-4bb88826c1fmr804706945e9.32.1796255593900; Wed, 02 Dec 2026
+ 15:53:13 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,70 +103,115 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Christopher Griffin <christophergriffin05@gmail.com>
-Date: Wed, 2 Dec 2026 17:34:44 -0600
-X-Gm-Features: Aa3M54qTptSAwpDj1gFVTGiYJr63_iiM3XYmc32XLNglWTnzmm2VBRHdtmN3L9w
-Message-ID: <CAKobHXAUZmEwOqNe8hjt34aXfTrqw4n9xBgYJ46JvgcVVQCZ0A@mail.gmail.com>
-Subject: Re: [PATCH ath-next 0/6] wifi: ath12k: fix MLO capability
- advertisement and peer association
-To: hangtian.zhu@oss.qualcomm.com
-Cc: Jeff Johnson <jjohnson@kernel.org>, Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>, ath12k@lists.infradead.org, 
-	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261014005553.71803-1-nikitash.mariiaw@gmail.com> <20261117133150.817227-1-arend.vanspriel@broadcom.com>
+In-Reply-To: <20261117133150.817227-1-arend.vanspriel@broadcom.com>
+From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Date: Wed, 2 Dec 2026 15:53:02 -0800
+X-Gm-Features: Aa3M54qU-kSut8QIKHqmiKqzO6LooqyVmecYG3WG_F2vrkmqmzu7G_PDT71MWww
+Message-ID: <CAPDEY+XFAJMNRp6fK-ED1w8E826QyhWBrscbG95xbikiPU20oQ@mail.gmail.com>
+Subject: Re: [PATCH] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org, 
+	morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	codemender-patching+linux@google.com
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Hangtian,
+Hi Arend,
 
-I tested the series on QCN9274 as a non-AP MLD across chips, which may
-be useful since the posted tests are on WCN7850.
+Thanks for the feedback!
 
-Setup: an IPQ9574 access point (Arista C-460) with three QCN9274 hw2.0
-cards on PCIe, joined into one hardware group by a WSI ring in the
-device tree, so one wiphy with 2.4, 5 and 6 GHz radios. I applied all
-six patches to the ath12k in OpenWrt's backports 7.2 (Linux 6.18.60).
-Only one hunk did not apply: the wifi7/hw.c hunk of 2/6 for a hw_params
-entry that tree does not have. QCN9274 hw2.0 gets
-mlo_max_simul_links_by_num_radios = true. The station was an MLD on the
-5 GHz and 6 GHz radios (two chips), associated to a third-party Wi-Fi 7
-AP MLD over OWE.
+On Tue, Nov 17, 2026 at 5:31=E2=80=AFAM Arend van Spriel
+<arend.vanspriel@broadcom.com> wrote:
+>
+> On Tue, 13 Oct 2026 17:55:52 -0700, Mariia Nikitash <nikitash.mariiaw@gma=
+il.com> wrote:
+> > From: Bill Wendling <morbo@google.com>
+> >
+> > brcmf_fw_alloc_request() constructs firmware file paths by chaining
+> > strscpy() and multiple strlcat() calls for the module parameter path,
+> > separator, base name, and extension.
+> >
+> > In preparation for removing the deprecated strlcat() API[1], format the
+> > complete firmware path in a single snprintf() call.
+> >
+> > Link: https://github.com/KSPP/linux/issues/370 [1]
+> > Cc: codemender-patching+linux@google.com
+> > Assisted-by: LLM
+>
+> Is this Cc: line necessary? Can you clarify its purpose? No need to clari=
+fy
+> in the commit message. Just an email response will do.
 
-Results:
+I'm shepherding this patch from Bill's larger strlcat() removal series
+[1], and the Cc tag was inherited from his original submission. I'll
+drop it in v2.
 
-- Advertisement. In the Association Request's Basic Multi-Link element,
-the unpatched driver sends MLD Capabilities 0x0000 and no EML
-Capabilities. With the series it sends MLD Capabilities 0x0022 (max
-simultaneous links 2, from the three radios) and EML Capabilities
-0x406b (EMLSR supported). Writing 0 to mlo_max_simultaneous_links
-and eml_capa_present takes effect on the next association: MLD
-Capabilities 0x0020, no EML. The AP lists the station as STR and
-EMLSR capable with the defaults, and as neither with 0/0.
+>
+> The Assisted-by: tag shows this change was produced with an LLM. Please
+> follow the guidelines in Documentation/process/generated-content.rst so
+> it is clear what was tool generated and what tool and/or LLM was used.
 
-- Throughput, iperf3 TCP, 4 streams, 30 s, both links at 160 MHz. In
-the same boot with the same driver, changing only the debugfs values,
-uplink was 2.15 and 2.16 Gbit/s with the defaults (two runs) and
-1.75 Gbit/s with 0/0. The unpatched driver gave 1.83 Gbit/s in an
-earlier boot. Downlink was about the same in all cases: 2.1 to 2.3
-Gbit/s average, about 2.5 Gbit/s steady. The AP split its downlink
-across both links whatever we advertised, so I read the uplink gain
-as coming from 4/6's peer-assoc link counts. With 6 GHz at 320 MHz
-and 5 GHz at 160 MHz: 2.50 Gbit/s up and 2.54 down (2.7 to 2.8
-steady).
+The initial implementation was developed with the assistance of
+Google's CodeMender agent. I added Assisted-by tag in accordance with
+the guidelines at the time of submission. I'll drop the obsolete tag
+and clarify the tooling assistance in the v2 changelog.
 
-- Stability. Module reload over the running driver, six associations,
-eight 30 s runs: no WARN, no oops, no ath12k error.
+>
+> [...]
+>
+> >       for (j =3D 0; j < n_fwnames; j++) {
+> > -             fwreq->items[j].path =3D fwnames[j].path;
+> > -             fwnames[j].path[0] =3D '\0';
+> >               /* check if firmware path is provided by module parameter=
+ */
+> >               if (brcmf_mp_global.firmware_path[0] !=3D '\0') {
+> > -                     strscpy(fwnames[j].path, mp_path,
+> > -                             BRCMF_FW_NAME_LEN);
+> > -
+> > -                     if (end !=3D '/') {
+> > -                             strlcat(fwnames[j].path, "/",
+> > -                                     BRCMF_FW_NAME_LEN);
+> > -                     }
+> > +                     snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%=
+s%s%s",
+> > +                              mp_path, (end =3D=3D '/') ? "" : "/",
+> > +                              mapping_table[i].fw_base,
+> > +                              fwnames[j].extension);
+> > +             } else {
+> > +                     snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%=
+s",
+> > +                              mapping_table[i].fw_base,
+> > +                              fwnames[j].extension);
+> >               }
+> > -             strlcat(fwnames[j].path, mapping_table[i].fw_base,
+> > -                     BRCMF_FW_NAME_LEN);
+> > -             strlcat(fwnames[j].path, fwnames[j].extension,
+> > -                     BRCMF_FW_NAME_LEN);
+> >               fwreq->items[j].path =3D fwnames[j].path;
+> >       }
+>
+> Please address Kees' comment and collapse this into a single snprintf().
+> Note mp_path points to the firmware_path array so it can never be NULL; a=
+n
+> empty mp_path simply prints nothing, so something like the following woul=
+d do:
+>
+>         snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
+>                  (mp_path_len && end !=3D '/') ? "/" : "",
+>                  mapping_table[i].fw_base, fwnames[j].extension);
 
-Side note, not about this series: with the station split over two
-chips, device_dp_stats counts "Frame OOR" on both chips during downlink
-runs (805 to 3,394 per 30 s run with the series; about 12,900 in one
-unpatched run). TCP retransmits follow it. I have not looked further
-yet.
 
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+Thanks, Kees and Arend! I'll consolidate the two snprintf() as
+suggested while preserving the empty firmware path behavior.
 
-Tested-by: Christopher Griffin <christophergriffin05@gmail.com>
 
-The test runs and this report were done with Claude, an AI coding
-assistant, on my hardware.
+>
+> Regards,
+> Arend
 
-Thanks,
-Christopher
+
+Best,
+Mariia
+[1] https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
