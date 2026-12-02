@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796240775;
-	b=xlI1ZABQOqfl0M6X8iL0PT+asDqg36VEqBSpEUktr3aiwjXZv/PsyydRS7P7mLqxyoGN
-	 B4haLRNWzkeJce32M3vCPZ+wtLa5ZYeZ1Cwb2MseDE6HYP8M+rlwp9kYPW9x9qEjWAmVT
-	 PHRmvwDuV5tTvDEKraQD1vy5xcEO6pl34pp2wNqW8f+rlwi94QZWTfEL1uRis3L0vI7o4
-	 Z0fFdMf59OYv37TLSGjLymp4nqAjJ1oJVvAHoibyWv5gsUx+QjQHSVyJOp1LFdFk0o8ff
-	 2omgd0fV4iaYsbiiDPYkXPbbysLocO46gsb5IIL7WeTzqSLKn4E82l2Bccmth6o0O3Q==
+	b=yKsTIQ3ybQdKsnMDW6qa5S81YSVgDw3o3QLEf3Aku2xU1xsd9FbqrwNeLvt8kPRBeuA6
+	 tvyKEAFhDluv3CejVsgWXEWcU/7UDb1rOugxyD1vkKv0bfrtW7KvfnN9/0KX3fxC2ZkJg
+	 73NZlc9jIHwKaHAsxxUolijMrZSoZJF/QcGX/IALLMtSZDLHA+8DhQQTCpXTXIVi8Khu6
+	 aMN1nAlhK4IJrpaFKAbIrEFqvoEZ+APi94gE+trPRbU7nCLy2QLYT/WpU4ydjQHJ+Uj81
+	 kTDPodBnt5Z/XJ0dLEsdboV9R6HixYxQNKvNdyxMz/hBhzfXm2VSzQ6/fjJyYMHGwTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796240775;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,61 +13,61 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=dKvDPwAHM4p+2eoj6b3Fr+sUOfBtZ3UgJXxAiwzAoxY=;
-	b=1hR2bKBpAbnzY/E1AA6t8R/sBe+xlfbn5DW4POSLMkTCT624A2R3MBY0h+7Zm+QjKDqX
-	 L6dN7S6Elc9wQKI7YUvjmr8HHIKkU7ReQv226IZzD89b1lV8T0hoVX8T1QWZw1AiRZPti
-	 LoQ4mSigu3qHwtmaS3BrdvYYqv7f4dZv9lNYGPvePlypXS8q1cIonaM4gV2Sh7/laIxb4
-	 emmUKRGKvfS4z7YMEN69PKgjdiiIO2Sw3WrKXf+vlMIztdHqhSGz97nIlIY7y3fCOOjfy
-	 UpswJv4X/04nRgnftPEr/v+URH8TdwTC023FO2Zl2RbtOyXpgjuh6QdIG8b25HMXuQg==
+	bh=Gcsy+5WHFq6rhpsJhzLZ/5VJMqp3eqaw4f4uZJoc3hY=;
+	b=OpKZtvf08Ae7u3dj1ym3oDpjHgyNfa9PvGg3LGqHi499QRgOJNAxtcim4/8lmPuFlh5t
+	 E3ZzKj1DVORLNiuegfxeZPSGm7R/wZFBP2lRXxvCU3cUgLjbQXbevndjzJdYckYK+gL88
+	 keNs6seO90P9RMIhWZJZJ3e+LszL1rfKw3KCr4eS1Mlq12Fk80wRZ30gocdCCOxcRh4bz
+	 ulNiu2/CaOMmzYfl0MKes5uCUAncFHybwlwEu+5Q0ohu9ZB3RIu8t9/iADqrFX7CWlpuJ
+	 hPaRpb4NG45qDRZj/p4xUC7Q0usoWhlPEm5FY+jDSy4jEDqeEH+QusiSi4q1UWDewCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FhlvpEBB;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WKpKCKcX;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6C60606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7CB6606A336
 	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 19:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6C60606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7CB6606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FhlvpEBB
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WKpKCKcX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796240775; x=1827776775;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=dKvDPwAHM4p+2eoj6b3Fr+sUOfBtZ3UgJXxAiwzAoxY=;
-  b=FhlvpEBBTQQuOFac/VsYBVLx4ZERT2neD4k9PRvy1SOA0dev2nBR5sqM
-   KHnEuaVAoOfOMNyPz2nhY7rrxTU3D3FDlkz4lm25izVHgSsB7E/aVKsq9
-   OpesxjJ5U2Nmdu5sTz+3B/HvOVJReYJq+17zXWv0EmpoPGVkUNqPdqRcn
-   5Tti98K3DWpb78xmp3AEt0uP4R1VmYCv2dVKJkTVqX+NAiRlcHuKN9GkP
-   TajytIgv/QevF4I2YNiODmhyz+fNhW1PcIC81ZTfUQwIHV7jSXyjnAqz4
-   Bf0AIkfLqUEy74WVc3XeC/WWR6YivEi+Mk0woHAFbs7hkuOqwVA3E1pJ8
-   g==;
-X-CSE-ConnectionGUID: LZz8BQeXRJmtdzSukFysPA==
-X-CSE-MsgGUID: PMcruTvAQJSmWS/RqN2hEA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182855"
+  bh=Gcsy+5WHFq6rhpsJhzLZ/5VJMqp3eqaw4f4uZJoc3hY=;
+  b=WKpKCKcXvCdv87RVa4RhYYUd7C1PKmGhe86wPztR14LGBscKUs9cj/8f
+   R1hZ483a4axYjOAV1ULGUH0mrxVg8fGSu1Hbswa0jsjPIoIfhNmp+7AdN
+   8IFLxgLnXgsJOLKLvDub+9FWupilJoX95/w/Kbu5RtITD4QRLDVMy23dc
+   l0+a/aYA/UfkFuixpeZFgY4JLUCkQq95iyYvugeHsorFtx16mXetc7iko
+   4rZPEECHC55Xqn29Pohcm+Amump+SZ2oCXE9JozDPkIWyEDQfJtQoLQnP
+   oOfeE4NxpTtef8QPXwROd1Lkjbah/saDJ52eJplrw76hBDe1s1ZWDB9CT
+   Q==;
+X-CSE-ConnectionGUID: t5qUNytKSh2nnRveuIdOQQ==
+X-CSE-MsgGUID: ED4ZZD1URbqbKQY96SAdCA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182861"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5182855"
+   d="scan'208";a="5182861"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:05 -0800
-X-CSE-ConnectionGUID: ltewklpvQFWTWaivHoHIsw==
-X-CSE-MsgGUID: eYO1OCM/QKSKJPJIR4jxuw==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:08 -0800
+X-CSE-ConnectionGUID: Tbp+TVMUSpq46wZo2UBmwQ==
+X-CSE-MsgGUID: JewVX/TlSE2pvSK+X92QRw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13396205"
+   d="scan'208";a="13396212"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:05 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:07 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Subject: [PATCH v3 iwlwifi-next 05/15] wifi: iwlwifi: mld: support CIGTK rekey in D3
-Date: Wed,  2 Dec 2026 21:13:39 +0200
-Message-Id: <20261202211131.03e7895a7e48.I7b2e6f0a5d4c3e91b8f47a0c2d6e5f38a1c90b47@changeid>
+	Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Subject: [PATCH v3 iwlwifi-next 07/15] wifi: iwlwifi: move UEFI GUID lock status to transport
+Date: Wed,  2 Dec 2026 21:13:41 +0200
+Message-Id: <20261202211131.d61744f5d2ea.Ie3c053dcd6655e5a95b611f0423919ef0b5ab91b@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
 References: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
@@ -83,326 +83,354 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-Send the cipher of the CIGTK to the firmware upon suspend, and upon
-resume, update the CIGTK the firmware may have received while the
-host was asleep, for both the active link and the other links.
+Currently, it is initialized by the opmode, but now we will need this
+information before the opmode even starts, when selecting the fseq image.
+Store it in struct trans rather than in struct iwl_fw_runtime.
 
-Unlike the IGTK and the BIGTK, the CIGTK uses a data cipher and its
-key indices are 0 and 1, which overlap with the GTK indices. Rely on
-IEEE80211_KEY_FLAG_CIP to tell those apart in the key iterations.
+Resolve the BIOS GUID lock status while allocating the transport layer,
+so it is cached once at probe time and available before an opmode and its
+firmware runtime are created. This removes the need to query it whenever
+an opmode starts.
 
-Break when we find a match for the cigtk and rely on the firmware
-reporting the valid keys first. Since keyidx == 0 is valid for a
-cigtk, we must be sure that we don't override the Rx seq with the
-data from a dummy entry coming from the firmware.
+Update the UEFI, ACPI, and regulatory helpers to operate directly on
+struct iwl_trans. Firmware-runtime users access the cached status
+through their transport pointer. Remove the per-opmode GUID lock status
+queries.
 
-Assisted-by: LLM
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mld/d3.c   | 150 +++++++++++-------
- .../net/wireless/intel/iwlwifi/mld/mac80211.c |   3 +-
- 2 files changed, 90 insertions(+), 63 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/fw/acpi.c  | 14 ++++++-------
+ drivers/net/wireless/intel/iwlwifi/fw/acpi.h  |  4 ++--
+ drivers/net/wireless/intel/iwlwifi/fw/init.c  |  2 --
+ .../wireless/intel/iwlwifi/fw/regulatory.c    | 18 +++++++++--------
+ .../wireless/intel/iwlwifi/fw/regulatory.h    |  2 +-
+ .../net/wireless/intel/iwlwifi/fw/runtime.h   |  4 ----
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.c  | 20 +++++++++----------
+ drivers/net/wireless/intel/iwlwifi/fw/uefi.h  |  4 ++--
+ .../net/wireless/intel/iwlwifi/iwl-trans.c    |  2 ++
+ .../net/wireless/intel/iwlwifi/iwl-trans.h    |  4 ++++
+ .../wireless/intel/iwlwifi/mld/regulatory.c   |  2 --
+ drivers/net/wireless/intel/iwlwifi/mvm/fw.c   |  2 --
+ 12 files changed, 38 insertions(+), 40 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/d3.c b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
-index c2c75db40749..53b3aba3e37e 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/d3.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/d3.c
-@@ -58,6 +58,7 @@ struct iwl_mld_suspend_key_iter_data {
- 	__le32 gtk_cipher;
- 	__le32 igtk_cipher;
- 	__le32 bigtk_cipher;
-+	__le32 cigtk_cipher;
- };
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
+index 7b11316a3062..a1184da82b11 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
+@@ -1266,23 +1266,23 @@ int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt)
+ }
+ IWL_EXPORT_SYMBOL(iwl_acpi_get_phy_filters);
  
- struct iwl_mld_wake_pkt_iter_data {
-@@ -66,6 +67,15 @@ struct iwl_mld_wake_pkt_iter_data {
- 	u32 icvlen;
- };
+-void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
++void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
+ {
+ 	union acpi_object *wifi_pkg, *data;
+ 	int tbl_rev;
  
-+/* CIP is set both on a CIGTK and on a pairwise key that protects control
-+ * frames in addition to data
-+ */
-+static bool iwl_mld_is_cigtk(const struct ieee80211_key_conf *key)
-+{
-+	return !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE) &&
-+	       key->flags & IEEE80211_KEY_FLAG_CIP;
-+}
-+
- static void
- iwl_mld_wake_pkt_key_iter(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 			  struct ieee80211_sta *sta,
-@@ -75,7 +85,7 @@ iwl_mld_wake_pkt_key_iter(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 	struct iwl_mld_wake_pkt_iter_data *data = _data;
- 
- 	/* ignore anything that is not a PTK / GTK */
--	if (key->keyidx > 3)
-+	if (key->keyidx > 3 || iwl_mld_is_cigtk(key))
+-	data = iwl_acpi_get_object(fwrt->dev, ACPI_GLAI_METHOD);
++	data = iwl_acpi_get_object(trans->dev, ACPI_GLAI_METHOD);
+ 	if (IS_ERR(data))
  		return;
- 	if (is_group_key != data->multicast)
- 		return;
-@@ -123,6 +133,7 @@ struct iwl_mld_wowlan_mlo_key {
-  * @gtk: data of the last two used gtk's by the FW upon resume
-  * @igtk: data of the last used igtk by the FW upon resume
-  * @bigtk: data of the last two used gtk's by the FW upon resume
-+ * @cigtk: data of the last two used cigtk's by the FW upon resume
-  * @ptk: last seq numbers per tid passed by the FW,
-  *	holds both in tkip and aes formats
-  * @num_mlo_keys: number of &struct iwl_mld_wowlan_mlo_key structs
-@@ -141,6 +152,7 @@ struct iwl_mld_wowlan_status {
- 	struct iwl_mld_mcast_key_data gtk[WOWLAN_GTK_KEYS_NUM];
- 	struct iwl_mld_mcast_key_data igtk;
- 	struct iwl_mld_mcast_key_data bigtk[WOWLAN_BIGTK_KEYS_NUM];
-+	struct iwl_mld_mcast_key_data cigtk[WOWLAN_CIGTK_KEYS_NUM];
- 	struct {
- 		struct ieee80211_key_seq aes_seq[IWL_MAX_TID_COUNT];
- 		struct ieee80211_key_seq tkip_seq[IWL_MAX_TID_COUNT];
-@@ -413,70 +425,42 @@ iwl_mld_convert_mcast_ipn(struct iwl_mld_mcast_key_data *key_status,
+ 
+-	wifi_pkg = iwl_acpi_get_wifi_pkg(fwrt->dev, data,
++	wifi_pkg = iwl_acpi_get_wifi_pkg(trans->dev, data,
+ 					 ACPI_GLAI_WIFI_DATA_SIZE,
+ 					 &tbl_rev);
+ 	if (IS_ERR(wifi_pkg))
+ 		goto out_free;
+ 
+ 	if (tbl_rev != 0) {
+-		IWL_DEBUG_RADIO(fwrt, "Invalid GLAI revision: %d\n", tbl_rev);
++		IWL_DEBUG_RADIO(trans, "Invalid GLAI revision: %d\n", tbl_rev);
+ 		goto out_free;
  	}
+ 
+@@ -1291,12 +1291,12 @@ void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
+ 	    UEFI_CNV_GUID_TEST_MODE)
+ 		goto out_free;
+ 
+-	fwrt->uefi_tables_lock_status =
++	trans->uefi_tables_lock_status =
+ 		wifi_pkg->package.elements[1].integer.value;
+ 
+-	IWL_DEBUG_RADIO(fwrt,
++	IWL_DEBUG_RADIO(trans,
+ 			"Loaded UEFI WIFI GUID lock status: %d from ACPI\n",
+-			fwrt->uefi_tables_lock_status);
++			trans->uefi_tables_lock_status);
+ out_free:
+ 	kfree(data);
+ }
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/acpi.h b/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
+index b722beae2f00..c7c474555868 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.h
+@@ -190,7 +190,7 @@ int iwl_acpi_get_ppag_table(struct iwl_fw_runtime *fwrt);
+ 
+ int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt);
+ 
+-void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt);
++void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans);
+ 
+ int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
+ 		     enum iwl_dsm_funcs func, u32 *value);
+@@ -266,7 +266,7 @@ static inline int iwl_acpi_get_phy_filters(struct iwl_fw_runtime *fwrt)
+ 	return -ENOENT;
  }
  
-+/* Convert the IGTK/BIGTK/CIGTK material of the notification, they all use the
-+ * same format and only differ in the base key index.
-+ */
- static void
--iwl_mld_convert_igtk_resume_data(struct iwl_mld_wowlan_status *wowlan_status,
--				 const struct iwl_wowlan_igtk_status *igtk)
--{
--	if (!igtk->key_status)
--		return;
--
--	BUILD_BUG_ON(sizeof(wowlan_status->igtk.key) < sizeof(igtk->key));
--
--	wowlan_status->igtk.len = igtk->key_len;
--	wowlan_status->igtk.flags = igtk->key_flags;
--	wowlan_status->igtk.id =
--		u32_get_bits(igtk->key_flags,
--			     IWL_WOWLAN_IGTK_BIGTK_IDX_MASK) +
--		WOWLAN_IGTK_MIN_INDEX;
--
--	if (igtk->key_status == IWL_WOWLAN_STATUS_NEW_KEY)
--		memcpy(wowlan_status->igtk.key, igtk->key, sizeof(igtk->key));
--	else
--		/* If the key status is WOWLAN_STATUS_OLD_KEY, it indicates
--		 * that no key material is present. Set the key length to 0
--		 * as an indication.
--		 */
--		wowlan_status->igtk.len = 0;
--
--	iwl_mld_convert_mcast_ipn(&wowlan_status->igtk, igtk);
--}
--
--static void
--iwl_mld_convert_bigtk_resume_data(struct iwl_mld_wowlan_status *wowlan_status,
--				  const struct iwl_wowlan_igtk_status *bigtk)
-+iwl_mld_convert_mcast_keys_resume_data(struct iwl_mld_mcast_key_data *key_data,
-+				       const struct iwl_wowlan_igtk_status *keys,
-+				       int num_keys, u8 min_key_idx)
+-static inline void iwl_acpi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
++static inline void iwl_acpi_get_guid_lock_status(struct iwl_trans *trans)
  {
- 	int status_idx = 0;
- 
--	BUILD_BUG_ON(ARRAY_SIZE(wowlan_status->bigtk) < WOWLAN_BIGTK_KEYS_NUM);
--
--	for (int notif_idx = 0; notif_idx < WOWLAN_BIGTK_KEYS_NUM;
--	     notif_idx++) {
--		if (!bigtk[notif_idx].key_status)
-+	for (int notif_idx = 0; notif_idx < num_keys; notif_idx++) {
-+		if (!keys[notif_idx].key_status)
- 			continue;
- 
--		wowlan_status->bigtk[status_idx].len = bigtk[notif_idx].key_len;
--		wowlan_status->bigtk[status_idx].flags =
--			bigtk[notif_idx].key_flags;
--		wowlan_status->bigtk[status_idx].id =
--			u32_get_bits(bigtk[notif_idx].key_flags,
-+		key_data[status_idx].len = keys[notif_idx].key_len;
-+		key_data[status_idx].flags = keys[notif_idx].key_flags;
-+		key_data[status_idx].id =
-+			u32_get_bits(keys[notif_idx].key_flags,
- 				     IWL_WOWLAN_IGTK_BIGTK_IDX_MASK)
--			+ WOWLAN_BIGTK_MIN_INDEX;
--
--		BUILD_BUG_ON(sizeof(wowlan_status->bigtk[status_idx].key) <
--			     sizeof(bigtk[notif_idx].key));
--		if (bigtk[notif_idx].key_status == IWL_WOWLAN_STATUS_NEW_KEY)
--			memcpy(wowlan_status->bigtk[status_idx].key,
--			       bigtk[notif_idx].key,
--			       sizeof(bigtk[notif_idx].key));
-+			+ min_key_idx;
-+
-+		BUILD_BUG_ON(sizeof(key_data[status_idx].key) <
-+			     sizeof(keys[notif_idx].key));
-+		if (keys[notif_idx].key_status == IWL_WOWLAN_STATUS_NEW_KEY)
-+			memcpy(key_data[status_idx].key,
-+			       keys[notif_idx].key,
-+			       sizeof(keys[notif_idx].key));
- 		else
- 			/* If the key status is WOWLAN_STATUS_OLD_KEY, it
- 			 * indicates that no key material is present. Set the
- 			 * key length to 0 as an indication.
- 			 */
--			wowlan_status->bigtk[status_idx].len = 0;
-+			key_data[status_idx].len = 0;
- 
--		iwl_mld_convert_mcast_ipn(&wowlan_status->bigtk[status_idx],
--					  &bigtk[notif_idx]);
-+		iwl_mld_convert_mcast_ipn(&key_data[status_idx],
-+					  &keys[notif_idx]);
- 		status_idx++;
- 	}
  }
-@@ -766,8 +750,21 @@ iwl_mld_handle_wowlan_info_notif(struct iwl_mld *mld,
- 		iwl_mld_convert_ptk_resume_seq(mld, wowlan_status,
- 					       &notif->gtk[0].sc);
- 	/* only one igtk is passed by FW */
--	iwl_mld_convert_igtk_resume_data(wowlan_status, &notif->igtk[0]);
--	iwl_mld_convert_bigtk_resume_data(wowlan_status, notif->bigtk);
-+	iwl_mld_convert_mcast_keys_resume_data(&wowlan_status->igtk,
-+					       notif->igtk, 1,
-+					       WOWLAN_IGTK_MIN_INDEX);
-+
-+	BUILD_BUG_ON(ARRAY_SIZE(wowlan_status->bigtk) < WOWLAN_BIGTK_KEYS_NUM);
-+	iwl_mld_convert_mcast_keys_resume_data(wowlan_status->bigtk,
-+					       notif->bigtk,
-+					       WOWLAN_BIGTK_KEYS_NUM,
-+					       WOWLAN_BIGTK_MIN_INDEX);
-+
-+	/* CIGTK key indices start at 0 */
-+	BUILD_BUG_ON(ARRAY_SIZE(wowlan_status->cigtk) < WOWLAN_CIGTK_KEYS_NUM);
-+	iwl_mld_convert_mcast_keys_resume_data(wowlan_status->cigtk,
-+					       notif->cigtk,
-+					       WOWLAN_CIGTK_KEYS_NUM, 0);
  
- 	wowlan_status->replay_ctr = le64_to_cpu(notif->replay_ctr);
- 	wowlan_status->pattern_number = le16_to_cpu(notif->pattern_number);
-@@ -987,6 +984,12 @@ static void
- iwl_mld_update_mcast_rx_seq(struct ieee80211_key_conf *key,
- 			    struct iwl_mld_mcast_key_data *key_data)
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/init.c b/drivers/net/wireless/intel/iwlwifi/fw/init.c
+index f62c6a69f0dc..4eaf3c951d23 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/init.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/init.c
+@@ -33,8 +33,6 @@ void iwl_fw_runtime_init(struct iwl_fw_runtime *fwrt, struct iwl_trans *trans,
+ 	fwrt->sanitize_ops = sanitize_ops;
+ 	fwrt->sanitize_ctx = sanitize_ctx;
+ 	fwrt->ops_ctx = ops_ctx;
+-	/* default until the connectivity GUID lock status is resolved */
+-	fwrt->uefi_tables_lock_status = UEFI_CNV_GUID_UNKNOWN;
+ 	for (i = 0; i < IWL_FW_RUNTIME_DUMP_WK_NUM; i++) {
+ 		fwrt->dump.wks[i].idx = i;
+ 		INIT_DELAYED_WORK(&fwrt->dump.wks[i].wk, iwl_fw_error_dump_wk);
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+index b6707312c188..01f24db2216b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+@@ -477,7 +477,7 @@ IWL_EXPORT_SYMBOL(iwl_rfi_is_enabled_in_bios);
+ 
+ /**
+  * iwl_bios_get_guid_lock_status - resolve connectivity variables lock status
+- * @fwrt: the firmware runtime context
++ * @trans: the transport context
+  *
+  * Determine the root-of-trust for the connectivity UEFI variables. The UEFI
+  * GUID Lock Indicator (GLUI) is preferred: if it attests the tables as locked
+@@ -485,16 +485,18 @@ IWL_EXPORT_SYMBOL(iwl_rfi_is_enabled_in_bios);
+  * reports unlocked) the ACPI GUID Lock Indicator is consulted and can override
+  * the GLUI result.
+  *
+- * This only caches the result in &fwrt->uefi_tables_lock_status
++ * This only caches the result in &trans->uefi_tables_lock_status
+  * (see &enum iwl_uefi_cnv_guid_status).
+  */
+-void iwl_bios_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
++void iwl_bios_get_guid_lock_status(struct iwl_trans *trans)
  {
-+	if (iwl_mld_is_cigtk(key)) {
-+		ieee80211_set_key_rx_seq(key, 0,
-+					 &key_data->igtk_bigtk.cmac_gmac_seq);
-+		return;
-+	}
+-	iwl_uefi_get_guid_lock_status(fwrt);
+-	if (fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_LOCKED ||
+-	    fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_TEST_MODE)
++	/* default until the GUID lock status is resolved */
++	trans->uefi_tables_lock_status = UEFI_CNV_GUID_UNKNOWN;
 +
- 	switch (key->cipher) {
- 	case WLAN_CIPHER_SUITE_CCMP:
- 	case WLAN_CIPHER_SUITE_GCMP:
-@@ -1056,6 +1059,19 @@ iwl_mld_resume_keys_iter(struct ieee80211_hw *hw,
- 						    RSC_NOTIF,
- 						    IWL_FW_CMD_VER_UNKNOWN);
- 
-+	if (iwl_mld_is_cigtk(key)) {
-+		for (int i = 0; i < ARRAY_SIZE(wowlan_status->cigtk); i++) {
-+			struct iwl_mld_mcast_key_data *cigtk =
-+				&wowlan_status->cigtk[i];
-+
-+			if (cigtk->id == key->keyidx) {
-+				iwl_mld_update_mcast_rx_seq(key, cigtk);
-+				break;
-+			}
-+		}
-+		return;
-+	}
-+
- 	/* If RSC_NOTIF is not supported */
- 	if (rsc_notif_ver == IWL_FW_CMD_VER_UNKNOWN &&
- 	    key->keyidx >= 0 && key->keyidx <= 3) {
-@@ -1097,7 +1113,7 @@ iwl_mld_rsc_update_key_iter(struct ieee80211_hw *hw,
- 	struct iwl_mld_rsc_resume_iter_data *data = _data;
- 	struct ieee80211_key_seq seq;
- 
--	if (key->keyidx > 3)
-+	if (key->keyidx > 3 || iwl_mld_is_cigtk(key))
++	iwl_uefi_get_guid_lock_status(trans);
++	if (trans->uefi_tables_lock_status == UEFI_CNV_GUID_LOCKED ||
++	    trans->uefi_tables_lock_status == UEFI_CNV_GUID_TEST_MODE)
  		return;
  
- 	if (key->flags & IEEE80211_KEY_FLAG_PAIRWISE) {
-@@ -1190,7 +1206,8 @@ static void
- iwl_mld_add_mcast_rekey(struct ieee80211_vif *vif,
- 			struct iwl_mld *mld,
- 			struct iwl_mld_mcast_key_data *key_data,
--			struct ieee80211_bss_conf *link_conf)
-+			struct ieee80211_bss_conf *link_conf,
-+			bool cigtk)
- {
- 	struct ieee80211_key_conf *key_config;
- 	int link_id = vif->active_links ? __ffs(vif->active_links) : -1;
-@@ -1200,7 +1217,7 @@ iwl_mld_add_mcast_rekey(struct ieee80211_vif *vif,
- 
- 	key_config = ieee80211_gtk_rekey_add(vif, key_data->id, key_data->key,
- 					     sizeof(key_data->key), link_id,
--					     false);
-+					     cigtk);
- 	if (IS_ERR(key_config))
- 		return;
- 
-@@ -1243,13 +1260,18 @@ iwl_mld_add_all_rekeys(struct iwl_mld *mld,
- 
- 	for (i = 0; i < ARRAY_SIZE(wowlan_status->gtk); i++)
- 		iwl_mld_add_mcast_rekey(vif, mld, &wowlan_status->gtk[i],
--					link_conf);
-+					link_conf, false);
- 
--	iwl_mld_add_mcast_rekey(vif, mld, &wowlan_status->igtk, link_conf);
-+	iwl_mld_add_mcast_rekey(vif, mld, &wowlan_status->igtk, link_conf,
-+				false);
- 
- 	for (i = 0; i < ARRAY_SIZE(wowlan_status->bigtk); i++)
- 		iwl_mld_add_mcast_rekey(vif, mld, &wowlan_status->bigtk[i],
--					link_conf);
-+					link_conf, false);
-+
-+	for (i = 0; i < ARRAY_SIZE(wowlan_status->cigtk); i++)
-+		iwl_mld_add_mcast_rekey(vif, mld, &wowlan_status->cigtk[i],
-+					link_conf, true);
+-	iwl_acpi_get_guid_lock_status(fwrt);
++	iwl_acpi_get_guid_lock_status(trans);
  }
+-IWL_EXPORT_SYMBOL(iwl_bios_get_guid_lock_status);
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
+index e32e107812b1..98fcb66f459e 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
+@@ -265,7 +265,7 @@ bool iwl_puncturing_is_allowed_in_bios(u32 puncturing, u16 mcc);
  
- static void iwl_mld_mlo_rekey(struct iwl_mld *mld,
-@@ -1283,7 +1305,8 @@ static void iwl_mld_mlo_rekey(struct iwl_mld *mld,
+ int iwl_bios_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value);
+ int iwl_bios_get_phy_filters(struct iwl_fw_runtime *fwrt);
+-void iwl_bios_get_guid_lock_status(struct iwl_fw_runtime *fwrt);
++void iwl_bios_get_guid_lock_status(struct iwl_trans *trans);
  
- 		key = ieee80211_gtk_rekey_add(vif, mlo_key->idx, mlo_key->key,
- 					      sizeof(mlo_key->key), link_id,
--					      false);
-+					      mlo_key->type ==
-+					      WOWLAN_MLO_GTK_KEY_TYPE_CIGTK);
+ static inline void iwl_bios_setup_step(struct iwl_trans *trans,
+ 				       struct iwl_fw_runtime *fwrt)
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/runtime.h b/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
+index 33ce06f1a60a..6a9e783e38ba 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
+@@ -108,9 +108,6 @@ struct iwl_txf_iter_data {
+  * @dump: debug dump data
+  * @ap_type_cmd: AP type tables (for enablement on 6 GHz)
+  * @ap_type_cmd_valid: if &ap_type_cmd is valid
+- * @uefi_tables_lock_status: the status of the WIFI GUID UEFI variables lock,
+- *	see &enum iwl_uefi_cnv_guid_status.
+- *	Trust the UEFI variables if locked or in test mode.
+  * @sar_profiles: sar profiles as read from WRDS/EWRD BIOS tables
+  * @sar_standalone_profiles: standalone sar profiles as read from
+  *	WSSS/EWSS BIOS tables (for Wi-Fi HB/UHB without concurrent BT)
+@@ -229,7 +226,6 @@ struct iwl_fw_runtime {
+ 	bool sgom_enabled;
+ 	struct iwl_mcc_allowed_ap_type_cmd ap_type_cmd;
+ 	bool ap_type_cmd_valid;
+-	u8 uefi_tables_lock_status;
+ 	struct iwl_phy_specific_cfg phy_filters;
+ 	enum bios_source dsm_source;
+ 	u8 dsm_revision;
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
+index a654ab29ee42..6f08e3b19efc 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.c
+@@ -146,13 +146,13 @@ iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
+ 	u32 attributes = 0;
+ 	void *var;
  
- 		if (IS_ERR(key))
- 			continue;
-@@ -1838,6 +1861,10 @@ iwl_mld_suspend_key_data_iter(struct ieee80211_hw *hw,
- 			data->have_rsc = true;
- 			return;
- 		}
-+		if (iwl_mld_is_cigtk(key)) {
-+			data->cigtk_cipher = cipher;
-+			return;
-+		}
- 		/* We're iterating from old to new, there're 4 possible
- 		 * gtk ids, and only the last two keys matter
- 		 */
-@@ -1913,6 +1940,7 @@ iwl_mld_send_kek_kck_cmd(struct iwl_mld *mld,
- 	kek_kck_cmd.gtk_cipher = data.gtk_cipher;
- 	kek_kck_cmd.igtk_cipher = data.igtk_cipher;
- 	kek_kck_cmd.bigtk_cipher = data.bigtk_cipher;
-+	kek_kck_cmd.cigtk_cipher = data.cigtk_cipher;
+-	if (fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
++	if (fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNLOCKED)
+ 		return ERR_PTR(-EINVAL);
  
- 	IWL_DEBUG_WOWLAN(mld, "setting akm %d\n",
- 			 rekey_data->akm);
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-index 728863d818fd..df1179b4c881 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-@@ -311,8 +311,7 @@ static bool iwl_mld_is_cip_supported(struct iwl_mld *mld)
- 		return false;
+ 	/* In x86 either GLUI or GLAI should exist */
+ 	if ((IS_ENABLED(CONFIG_X86) || IS_ENABLED(CONFIG_X86_64) ||
+ 	     IS_ENABLED(CONFIG_X86_32)) &&
+-	    fwrt->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
++	    fwrt->trans->uefi_tables_lock_status == UEFI_CNV_GUID_UNKNOWN)
+ 		return ERR_PTR(-EINVAL);
+ 
+ 	var = iwl_uefi_get_variable_guid(fwrt->trans,
+@@ -163,7 +163,7 @@ iwl_uefi_get_verified_variable_guid(struct iwl_fw_runtime *fwrt,
+ 	if (IS_ERR(var))
+ 		return var;
+ 
+-	if (fwrt->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
++	if (fwrt->trans->uefi_tables_lock_status != UEFI_CNV_GUID_UNKNOWN)
+ 		goto out;
  
  	/*
--	 * There is no D3 rekey support for the CIGTK,
--	 * this can be enabled once the firmware fully supports the feature.
-+	 * D3 rekey support for the CIGTK wasn't tested yet.
- 	 */
- 	return false;
+@@ -1292,10 +1292,10 @@ int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
+ 	return 0;
  }
+ 
+-void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
++void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans)
+ {
+ 	struct uefi_cnv_var_glui *data __free(kfree) =
+-		iwl_uefi_get_variable_guid(fwrt->trans,
++		iwl_uefi_get_variable_guid(trans,
+ 					   &IWL_EFI_GLUI_GUID,
+ 					   IWL_UEFI_GLUI_NAME, "GLUI",
+ 					   sizeof(*data), NULL, NULL);
+@@ -1304,20 +1304,20 @@ void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
+ 		return;
+ 
+ 	if (data->revision != IWL_UEFI_GLUI_REVISION) {
+-		IWL_DEBUG_RADIO(fwrt, "Unsupported UEFI GLUI revision:%d\n",
++		IWL_DEBUG_RADIO(trans, "Unsupported UEFI GLUI revision:%d\n",
+ 				data->revision);
+ 		return;
+ 	}
+ 
+ 	/* UEFI_CNV_GUID_TEST_MODE is the max value the BIOS can report */
+ 	if (data->guid_lock_status > UEFI_CNV_GUID_TEST_MODE) {
+-		IWL_DEBUG_RADIO(fwrt, "Invalid UEFI GUID lock status:%d\n",
++		IWL_DEBUG_RADIO(trans, "Invalid UEFI GUID lock status:%d\n",
+ 				data->guid_lock_status);
+ 		return;
+ 	}
+ 
+-	fwrt->uefi_tables_lock_status = data->guid_lock_status;
++	trans->uefi_tables_lock_status = data->guid_lock_status;
+ 
+-	IWL_DEBUG_RADIO(fwrt, "Loaded UEFI WIFI GUID lock status: %d\n",
+-			fwrt->uefi_tables_lock_status);
++	IWL_DEBUG_RADIO(trans, "Loaded UEFI WIFI GUID lock status: %d\n",
++			trans->uefi_tables_lock_status);
+ }
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/uefi.h b/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
+index f4f7a447e528..df5782862fef 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/uefi.h
+@@ -360,7 +360,7 @@ void iwl_uefi_get_uneb_table(struct iwl_trans *trans,
+ int iwl_uefi_get_puncturing(struct iwl_fw_runtime *fwrt);
+ int iwl_uefi_get_dsbr(struct iwl_fw_runtime *fwrt, u32 *value);
+ int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt);
+-void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt);
++void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans);
+ #else /* CONFIG_EFI */
+ static inline void *iwl_uefi_get_pnvm(struct iwl_trans *trans, size_t *len)
+ {
+@@ -489,7 +489,7 @@ static inline int iwl_uefi_get_phy_filters(struct iwl_fw_runtime *fwrt)
+ 	return -ENOENT;
+ }
+ 
+-static inline void iwl_uefi_get_guid_lock_status(struct iwl_fw_runtime *fwrt)
++static inline void iwl_uefi_get_guid_lock_status(struct iwl_trans *trans)
+ {
+ }
+ #endif /* CONFIG_EFI */
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
+index 6ddf4945ed1c..e75d3a6cf5a6 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
+@@ -14,6 +14,7 @@
+ #include "iwl-prph.h"
+ #include <linux/dmapool.h>
+ #include "fw/api/commands.h"
++#include "fw/regulatory.h"
+ 
+ struct iwl_trans_dev_restart_data {
+ 	struct list_head list;
+@@ -287,6 +288,7 @@ struct iwl_trans *iwl_trans_alloc(unsigned int priv_size,
+ #endif
+ 
+ 	trans->dev = dev;
++	iwl_bios_get_guid_lock_status(trans);
+ 
+ 	INIT_DELAYED_WORK(&trans->restart.wk, iwl_trans_restart_wk);
+ 
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.h b/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
+index a07dd492beb5..c65d9f012d15 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
+@@ -770,6 +770,9 @@ struct iwl_trans_ops;
+  *	worker that should be scheduled (with appropriate reason)
+  * @do_top_reset: indication to the (PCIe) transport/context-info
+  *	to do the TOP reset
++ * @uefi_tables_lock_status: the status of the WIFI GUID UEFI variables lock,
++ *	see &enum iwl_uefi_cnv_guid_status.
++ *	Trust the UEFI variables if locked or in test mode.
+  */
+ struct iwl_trans {
+ 	bool csme_own;
+@@ -811,6 +814,7 @@ struct iwl_trans {
+ 
+ 	u8 request_top_reset:1,
+ 	   do_top_reset:1;
++	u8 uefi_tables_lock_status;
+ 
+ 	/* pointer to trans specific struct */
+ 	/*Ensure that this pointer will always be aligned to sizeof pointer */
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
+index 8a20d7622329..e9d7a23fda3c 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
+@@ -36,8 +36,6 @@ void iwl_mld_get_bios_tables(struct iwl_mld *mld)
+ {
+ 	int ret;
+ 
+-	iwl_bios_get_guid_lock_status(&mld->fwrt);
+-
+ 	ret = iwl_bios_get_ppag_table(&mld->fwrt);
+ 	if (ret < 0) {
+ 		IWL_DEBUG_RADIO(mld,
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
+index ae109e3ea141..bad54d17d27d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
+@@ -1576,8 +1576,6 @@ void iwl_mvm_get_bios_tables(struct iwl_mvm *mvm)
+ {
+ 	int ret;
+ 
+-	iwl_bios_get_guid_lock_status(&mvm->fwrt);
+-
+ 	/* read PPAG table */
+ 	ret = iwl_bios_get_ppag_table(&mvm->fwrt);
+ 	if (ret < 0) {
 -- 
 2.34.1
 
