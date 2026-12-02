@@ -1,75 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240774;
-	b=uNx3DoMQsF3xmFm/TcRNR8Rdk+jez76PljiqhpQpnW6C5N9gRQ+Rqk1vu+z/t28wB1X0
-	 8pZOvRkqvUvEK/l9LehHNcATPDZAB8I3RjuahfMeLXsM8LRl4NROaAUpogR834oBfSajP
-	 4YCt2JEakk5UDt9ofXm/TcFb0mbz/VFXAlZmmzg9zp0Vc3bDdIuHBvhR1238QRWYjJgZR
-	 vT2Y0Gifm5yI0BaYovDX88PJOxC6UjxI8vVZ3oc+100f/PFMPy4AbSNbPN1kuZR5/fhw8
-	 MFWl6L/etftCoP/RRFvNNFyyNHBMlsh0vcUFwkptFfvnMIpDPYhRJu3Uu5NvH4zwOxw==
+	t=1796243279;
+	b=oUXX5t9VXe1qeSeWFHiXeEm3wYp9Jaou2Smg/nEilOhClEyhRzgf5n4fOoII+thI7tMe
+	 mhs3YwMjWkYg37zxCgdRvKLZ7FX24kbJ8nwP8BhdupiFkzo5cDj9JuFWdXd35wY+W3ZcM
+	 FfuYOmj/ptTmz4bE5kxxWXlQ5r2i0CkpZX46DNolqwnoCahRT1t1wsYpPZrJwFPbbDt8U
+	 U/i/bKHLHOCy6mR00MSKa88xkE9qdWMlmOCg9dQxaa73v239Q5ssFfUTfMqrDPne/K6id
+	 lki4xqw4NVGnNi0N6Kg0YnahGrOau7/ApFE7Ida6/2HZ76SUBse1rVr35jfmRlU+LKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240774;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=I1m7dNSrNNk2kme/WHHO3IvZebKqVRPslhlVkWW7pyc=;
-	b=arCc7GlRhjNXH/ZybO5knYmgXhdDcK/tVGsxjxDLJ1BT2JvzSkwveh+itMCFQui5BjXj
-	 pi2OdGd7Bg7WcIBs++QLtMRVdkTXyQw140rFaXUbHARhLS81xdCYwBrRUM6TMR64D7OXQ
-	 6+LopDp6ORhcWDturjhcHcgdud3iWUeLrp+oomQlW4QmP0flHs8HzXwhjkvCH00w0/ZAL
-	 tYts7u+fSRJZX0YdtVNSELIPLsJ8tcahcVv9Qr7IenPHKHsxqgYtvaiWUO4PGaNT0bZyQ
-	 1RIKn38NDZyCFVOkp7ciuOEjSADhO8dTkgzYJpQ81EEqy0rQ2Q9udaKo6wWWJaH/Xeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796243279;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
+	 MIME-Version:Content-Disposition:X-Virus-Scanned;
+	bh=32yT4wtzsprxLQXz11QXJnLMsUIw6Mch+kKw2Ka2kMo=;
+	b=5dnS44g6Sob6/KbhwjiBN5of9KYZvDy/zU+XNbLxIaAVq+nEvB1g3d6hXDrROE54dqL+
+	 oIo+luh2uMYqArLjHwhSBYOyo1F+QHOcuqSb17tHTvcdoz2g0KxsT3OENFToxXMw01UhR
+	 9bsuZJAzs2Q6ZRL9aWhe+6NxhCBqmL+UD8DKNWHNQ641bk+4bRPsEgzlp3aBFGZDbtma4
+	 pczniyyr3v6Wr0hWhyTXJ25x60lnnUtvxzin15lNqIL7Vh7QBm/Pljrr1obIE6t9fc6HZ
+	 RuOlpAIT3MfowbnpeCyCzw1jsXSPLF8Z62pV0+lKP0310Kav1OFPUaI3js2a4WCfdLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EIKNzMCL;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=hTBXezWm;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04758606A334
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 19:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04758606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6053E606A6A9;
+	Wed,  2 Dec 2026 20:27:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6053E606A6A9
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EIKNzMCL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796240775; x=1827776775;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=I1m7dNSrNNk2kme/WHHO3IvZebKqVRPslhlVkWW7pyc=;
-  b=EIKNzMCLu1fdpbnIoeY2ee2mZ9p104tOcuWvNaL2vwwCilqW42bgFR2R
-   xvY6zDiXnSxIWQTu+RcDQlZHeQYLdQFVc2WdUOmcBw00EbrXp6wgZodRF
-   fqGtirUF3+iY66zTuOPta1jFWAZcVan7au9TodzC/odfamFVzIxF04y0q
-   NWQGLdpdzCeox+BKU3I7/vTXMmFJ5O+L9hIG+YPdfDuqZWgcpIfmqMVhT
-   Jcxg6N4PO7Cb8byCRMVvSF0nNNgWUvs/d/YhYR9LHUPRLUxdn4WinM0vS
-   dogGK9oaLbz6PELJHTMuRlCaotBgKb/7QgXJiDTCdRcwkhArUesqOdzVY
-   A==;
-X-CSE-ConnectionGUID: 3Zojsc7TRuyvxpEzyKGtSg==
-X-CSE-MsgGUID: BvYpEqh9RnqQjFmoV7V2ww==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182858"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5182858"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:06 -0800
-X-CSE-ConnectionGUID: ifWT8bzyTCiyaKrUriOg7Q==
-X-CSE-MsgGUID: hnj063xOSCSOvYq8IlwI6Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13396208"
-Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:06 -0800
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-To: miriam.rachel.korenblit@intel.com
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH v3 iwlwifi-next 06/15] wifi: iwlwifi: rename IWL_MAX_CMD_TBS_PER_TFD
-Date: Wed,  2 Dec 2026 21:13:40 +0200
-Message-Id: <20261202211131.76cd8af60c49.Ia703dcfca36eee4699ac4ea70787c104976e2207@changeid>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
-References: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
+	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=hTBXezWm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
+	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=32yT4wtzsprxLQXz11QXJnLMsUIw6Mch+kKw2Ka2kMo=; b=hTBXez
+	WmLOcDY+XxSomEFUVGs+bWnCIVfysPjr/6WUyjizeE++W91tCBKkjt6wjRyqr9fbCgwG0MMweNquk
+	U7u/XkQ3Q6q6HsDvU1bEEwW61KbfRuGecdXuVfBv7BrCkhGHT4SHY26D9EO28zLsiPwSDZqsdKY85
+	1uEywJr+VdSQtwHSIN5TUFGYsj/B2aabotyGlHyH7x4yVABQIDrXYm+9NQhjxx5xkyvQ7pRnDfCbA
+	8MBcjVsx4PQ6dPC997KhCtpFqwwpMSccsFDTPmXzgWH6oeYE6q9QrIzb2PMeEficvDG2yphZs1JC+
+	6/dL6UuW3AgttXXn9xepTM+Bqs/A==;
+Received: from sslproxy05.your-server.de ([78.46.172.2])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xYqvf-000BpC-0D;
+	Wed, 02 Dec 2026 21:27:51 +0100
+Received: from [192.168.0.34] (helo=mail.your-server.de)
+	by sslproxy05.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xYqve-0009IA-23;
+	Wed, 02 Dec 2026 21:27:50 +0100
+Date: Wed, 02 Dec 2026 21:27:50 +0100
+Message-ID: <20261202212750.Horde.Y9AXbHEnXePXJuB4_DIASOE@mail.your-server.de>
+From: martin@rfdeck.de
+To: Luka Gejak <luka.gejak@linux.dev>
+Cc: Ahmet Zeren <niko3x@proton.me>, Ping-Ke Shih <pkshih@realtek.com>,
+ linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
+ and NO_ACK of injected frames
+References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
+ <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me>
+ <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev>
+ <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
+ <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
+ <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
+ <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
+ <179621860550.102138.11851901145907170904.rtw88-v3-monitor-followup@linux.dev>
+ <20261202200421.Horde.qgST9rORkW577-FQM0YuRZU@mail.your-server.de>
+In-Reply-To: <20261202200421.Horde.qgST9rORkW577-FQM0YuRZU@mail.your-server.de>
+User-Agent: Horde Application Framework 5
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,165 +85,35 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Israel (74) Limited
-Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+X-Virus-Scanned: Clear (ClamAV 1.4.6/28199/Wed Dec  2 07:27:10 2026)
 
-This is not really representing TBs per TFD (which is 20 and not 2),
-this is just the API that the transport provides.
+martin@rfdeck.de wrote:
+> rtw_ips_pwr_up() does call rtw_set_channel() after rtw_core_start(), so
+> doing the same in rtw_ops_start() looks like the simplest fix. I'll try
+> that on both adapters and report back.
 
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
----
- .../wireless/intel/iwlwifi/iwl-devtrace-iwlwifi.h    |  4 ++--
- drivers/net/wireless/intel/iwlwifi/iwl-trans.h       | 11 +++++------
- drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c    | 10 +++++-----
- drivers/net/wireless/intel/iwlwifi/pcie/tx.c         | 12 ++++++------
- 4 files changed, 18 insertions(+), 19 deletions(-)
+That fixes it. With only this change in rtw88_core (stock 7.0.0-43
+otherwise):
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-devtrace-iwlwifi.h b/drivers/net/wireless/intel/iwlwifi/iwl-devtrace-iwlwifi.h
-index ead72c3d33bd..1743490ad2e6 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-devtrace-iwlwifi.h
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-devtrace-iwlwifi.h
-@@ -4,7 +4,7 @@
-  * Copyright(c) 2009 - 2014 Intel Corporation. All rights reserved.
-  * Copyright(c) 2015 Intel Mobile Communications GmbH
-  * Copyright(c) 2016 - 2017 Intel Deutschland GmbH
-- * Copyright(c) 2018, 2023-2024  Intel Corporation
-+ * Copyright(c) 2018, 2023-2024, 2026  Intel Corporation
-  *****************************************************************************/
- 
- #if !defined(__IWLWIFI_DEVICE_TRACE_IWLWIFI) || defined(TRACE_HEADER_MULTI_READ)
-@@ -35,7 +35,7 @@ TRACE_EVENT(iwlwifi_dev_hcmd,
- 		__entry->flags = cmd->flags;
- 		memcpy(__get_dynamic_array(hcmd), hdr, offset);
- 
--		for (i = 0; i < IWL_MAX_CMD_TBS_PER_TFD; i++) {
-+		for (i = 0; i < IWL_MAX_CMD_CHUNKS_PER_HCMD; i++) {
- 			if (!cmd->len[i])
- 				continue;
- 			memcpy((u8 *)__get_dynamic_array(hcmd) + offset,
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.h b/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
-index 7a358daab584..a07dd492beb5 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.h
-@@ -166,10 +166,9 @@ struct iwl_device_tx_cmd {
- 	(TFD_MAX_PAYLOAD_SIZE - sizeof(struct iwl_cmd_header_wide))
- 
- /*
-- * number of transfer buffers (fragments) per transmit frame descriptor;
-- * this is just the driver's idea, the hardware supports 20
-+ * number of transfer buffers (fragments) per hcmd;
-  */
--#define IWL_MAX_CMD_TBS_PER_TFD	2
-+#define IWL_MAX_CMD_CHUNKS_PER_HCMD	2
- 
- /**
-  * enum iwl_hcmd_dataflag - flag for each one of the chunks of the command
-@@ -215,15 +214,15 @@ enum iwl_error_event_table_status {
-  *	version and group as well
-  */
- struct iwl_host_cmd {
--	const void *data[IWL_MAX_CMD_TBS_PER_TFD];
-+	const void *data[IWL_MAX_CMD_CHUNKS_PER_HCMD];
- 	struct iwl_rx_packet *resp_pkt;
- 	unsigned long _rx_page_addr;
- 	u32 _rx_page_order;
- 
- 	u32 flags;
- 	u32 id;
--	u16 len[IWL_MAX_CMD_TBS_PER_TFD];
--	u8 dataflags[IWL_MAX_CMD_TBS_PER_TFD];
-+	u16 len[IWL_MAX_CMD_CHUNKS_PER_HCMD];
-+	u8 dataflags[IWL_MAX_CMD_CHUNKS_PER_HCMD];
- };
- 
- static inline void iwl_free_resp(struct iwl_host_cmd *cmd)
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c b/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
-index b235a4539d7c..3dcb62a67e2f 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/tx-gen2.c
-@@ -1210,8 +1210,8 @@ int iwl_pcie_gen2_enqueue_hcmd(struct iwl_trans *trans,
- 	u16 copy_size, cmd_size, tb0_size;
- 	bool had_nocopy = false;
- 	u8 group_id = iwl_cmd_groupid(cmd->id);
--	const u8 *cmddata[IWL_MAX_CMD_TBS_PER_TFD];
--	u16 cmdlen[IWL_MAX_CMD_TBS_PER_TFD];
-+	const u8 *cmddata[IWL_MAX_CMD_CHUNKS_PER_HCMD];
-+	u16 cmdlen[IWL_MAX_CMD_CHUNKS_PER_HCMD];
- 	struct iwl_tfh_tfd *tfd;
- 	unsigned long flags;
- 
-@@ -1221,7 +1221,7 @@ int iwl_pcie_gen2_enqueue_hcmd(struct iwl_trans *trans,
- 	copy_size = sizeof(struct iwl_cmd_header_wide);
- 	cmd_size = sizeof(struct iwl_cmd_header_wide);
- 
--	for (i = 0; i < IWL_MAX_CMD_TBS_PER_TFD; i++) {
-+	for (i = 0; i < IWL_MAX_CMD_CHUNKS_PER_HCMD; i++) {
- 		cmddata[i] = cmd->data[i];
- 		cmdlen[i] = cmd->len[i];
- 
-@@ -1325,7 +1325,7 @@ int iwl_pcie_gen2_enqueue_hcmd(struct iwl_trans *trans,
- 	copy_size = sizeof(struct iwl_cmd_header_wide);
- 
- 	/* and copy the data that needs to be copied */
--	for (i = 0; i < IWL_MAX_CMD_TBS_PER_TFD; i++) {
-+	for (i = 0; i < IWL_MAX_CMD_CHUNKS_PER_HCMD; i++) {
- 		int copy;
- 
- 		if (!cmd->len[i])
-@@ -1390,7 +1390,7 @@ int iwl_pcie_gen2_enqueue_hcmd(struct iwl_trans *trans,
- 	}
- 
- 	/* map the remaining (adjusted) nocopy/dup fragments */
--	for (i = 0; i < IWL_MAX_CMD_TBS_PER_TFD; i++) {
-+	for (i = 0; i < IWL_MAX_CMD_CHUNKS_PER_HCMD; i++) {
- 		void *data = (void *)(uintptr_t)cmddata[i];
- 
- 		if (!cmdlen[i])
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/tx.c
-index 0c29fb6b9ca7..ad9b80ed7214 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/tx.c
-@@ -1370,8 +1370,8 @@ int iwl_pcie_enqueue_hcmd(struct iwl_trans *trans,
- 	u8 group_id = iwl_cmd_groupid(cmd->id);
- 	int i, ret;
- 	u32 cmd_pos;
--	const u8 *cmddata[IWL_MAX_CMD_TBS_PER_TFD];
--	u16 cmdlen[IWL_MAX_CMD_TBS_PER_TFD];
-+	const u8 *cmddata[IWL_MAX_CMD_CHUNKS_PER_HCMD];
-+	u16 cmdlen[IWL_MAX_CMD_CHUNKS_PER_HCMD];
- 	unsigned long flags;
- 
- 	if (WARN(!trans->conf.wide_cmd_header &&
-@@ -1388,9 +1388,9 @@ int iwl_pcie_enqueue_hcmd(struct iwl_trans *trans,
- 	}
- 
- 	/* need one for the header if the first is NOCOPY */
--	BUILD_BUG_ON(IWL_MAX_CMD_TBS_PER_TFD > IWL_NUM_OF_TBS - 1);
-+	BUILD_BUG_ON(IWL_MAX_CMD_CHUNKS_PER_HCMD > IWL_NUM_OF_TBS - 1);
- 
--	for (i = 0; i < IWL_MAX_CMD_TBS_PER_TFD; i++) {
-+	for (i = 0; i < IWL_MAX_CMD_CHUNKS_PER_HCMD; i++) {
- 		cmddata[i] = cmd->data[i];
- 		cmdlen[i] = cmd->len[i];
- 
-@@ -1505,7 +1505,7 @@ int iwl_pcie_enqueue_hcmd(struct iwl_trans *trans,
- 	}
- 
- 	/* and copy the data that needs to be copied */
--	for (i = 0; i < IWL_MAX_CMD_TBS_PER_TFD; i++) {
-+	for (i = 0; i < IWL_MAX_CMD_CHUNKS_PER_HCMD; i++) {
- 		int copy;
- 
- 		if (!cmd->len[i])
-@@ -1574,7 +1574,7 @@ int iwl_pcie_enqueue_hcmd(struct iwl_trans *trans,
- 	}
- 
- 	/* map the remaining (adjusted) nocopy/dup fragments */
--	for (i = 0; i < IWL_MAX_CMD_TBS_PER_TFD; i++) {
-+	for (i = 0; i < IWL_MAX_CMD_CHUNKS_PER_HCMD; i++) {
- 		void *data = (void *)(uintptr_t)cmddata[i];
- 
- 		if (!cmdlen[i])
--- 
-2.34.1
+	mutex_lock(&rtwdev->mutex);
+	ret = rtw_core_start(rtwdev);
++	if (!ret && hw->conf.chandef.chan)
++		rtw_set_channel(rtwdev);
+	mutex_unlock(&rtwdev->mutex);
+
+the second setup on the same frequency now works on both adapters:
+the RTL8814AU receives (1125 beacons in 30 s, 0 without the change)
+and both inject again (50 of 50 frames at the receiver, 0 before). A
+second setup on 5200 behaves the same. The drv_config masks are
+unchanged, still without 0x40 after the second start, so the fix
+comes from the call in rtw_ops_start(). The RFE pinmux, REG_CCK_CHECK
+and REG_LED_CFG values after the second setup now match the first. No
+warnings in dmesg.
+
+Ping-Ke, would you take a patch like this for rtw88, or would you
+rather handle it in mac80211's ieee80211_hw_conf_init()? I can send
+it as a proper patch if that helps.
+
+Martin
 
