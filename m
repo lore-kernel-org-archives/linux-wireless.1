@@ -1,124 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796205318;
-	b=YThsXIujvSaqxmxDt4VdJV6JwG4dN2CEqcfSqudr2SYPv2BpPjZDrL5zxjq/EB4zq22N
-	 2LmB1M93R2FJDwKlX8zX+rmzUmxx97FKeRnMxxAo65J4+hl/mjjbzd3DqEWQlWcTigqtu
-	 DfRkNsnhaof0zf+3u9JWKtiInpSj77KAR0mW1AN2ulAfyqbP9A8NokSq1LyDNjOx0y+Oi
-	 BwrIYwhs8IuRYkrSqOfbEXKj+P3IaQqaXYXzTC8pq+PSTgCP2lfVAOvDbcTqKKf/UWdPo
-	 BsD7owoGjUILmG1OTLgCSZrKRQnjFFwKvtk4J14Etond4YfLm+zyxyDWWEZimPb2TUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205318;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=HxhmJbf1QbF2AqNkZFyAtYBbWOBoJ977XsurPJXIli8=;
-	b=ACQu3nJ/Hilhw9zFfCt16xt+a6REZj78MFXKrQM8VhK+GD6w2FpzITA0TwWeAkdJwzry
-	 C9SaAeu6H/ENvCim1uyTsO8gvIsQFvxrnOSmxDsZRFF1tsa8DiwgAMeug4XdZhrXFz227
-	 jJeCVDAZBtGNhf5Ac4I7i1dBNRfEDI5+etXCJSMSUJXg28LEOoWv5QNgiZrd57mbJLtgF
-	 3lDxqy+jefzJcWbQ58NNtcn76GJK4z2bD12HgyiRsEhZ3NaD8ZFH1/5niwIgrChmESvA+
-	 Rkui4N+XT6PvhFHD/3ihgV6lMc9EysUc/86u8M1sz1ToSB8qCmf4LeCG1E6IHQJ4ymA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GjOHveFT;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iOsMBfR+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796205530;
+	b=KNDJOQFcIgaX/sFh3kogSzrgxtcadu9c78bf4z9cRaJwbonGwLsQGPA8yynQIV8oCZSf
+	 mx1yHmd/SY7ByZYYAnNlx9a4JrlD1XijdlP2Pa9hCstbfk89jt0UaPgKXZjZQlrMzY0FE
+	 /En7e5XMJKfwDq5s4jMns588yY8B3WDwPoM9WcaSnAgmj0lwvnMBHaH7peUtfenkKoE6z
+	 5xH/M0UHUnc1h7MQWkgS8DtBnLqmYkefwnBPpuuBvpCqW4o3uznlIn1BHUMLeCUygAifJ
+	 Q4nLssvChiZlUqE2NIXY7NiC6UKmPEs79kLRZJgN8244zUBPvvVi451zcK/tV6U9TsA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205530;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=OLXxhcMEv0GINViVjldjB1qZ8V3flr0WldGvU6QvuMs=;
+	b=ECOyWMNRh2OM22LO6FkHXUxpDbeWxTWHLws3/J2OHUU68pzw37mtwxuQB180BwFyIrgH
+	 ixjZ7HLj67RYtK0HaSPXNYDNm98hp++mRliHDUVFxw3uNmkO5lJAqd/lciOkzDiZ6taRB
+	 AFiiiC4qrtF1hnfUhMQzhhNmuNHufzl7qldyj4rdSMEVCS0yEK8xnVqFqf8lrUwc5AWp0
+	 TyZ6YnLci1y5nJCqhAPpjIRIh1pNZrmG6QbQ8DYU1sxbFP2BZua9PHAj3ePGIr7BrkJgg
+	 qYz0jag/+u0Nz4JPuEfB5NUnByNR421ZuPIC6cYDaQ/KrYWznwWQh2meYoNaHGcPivQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBRN5jIW;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CF1606A323
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 09:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44CF1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A05606A322
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 09:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A05606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GjOHveFT;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iOsMBfR+
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p5po2201517
-	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 09:55:17 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	HxhmJbf1QbF2AqNkZFyAtYBbWOBoJ977XsurPJXIli8=; b=GjOHveFTZGNd8YL4
-	wRR1mAkT4rjTa4xMDPBfKSMgcg63ootrpDpEhLOwsPIxUd6UJppFLwB91oktcZ7z
-	/P1s293c78MMV2SyWuu7TSymYFQp39yjMSAM766xJ43AYd1w6q+Os9COw1l2P3vW
-	LuKvXmOM74CfK2r9CeAUguGf/PC1RXpQYq3zvgN0QCI1DvBMBVV0UTw+p8Re9fsx
-	ZaVeD9Uj7gn4z57CRgtAeZV6jC0Y9riWnYqYpkJZarji0qIllLqbnkYu+HgseO+h
-	wfBcBTnNgpT38qYwFf1UsudophbNvw9pvMhHiBY/f82czTnnXtHg7uiRgVUCGHtQ
-	ZR2Xuw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja7v3j6mc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 09:55:17 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f26dd2165so3112489785a.3
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 01:55:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796205316; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gP4W6RDOzZp5SiweV+vqZNGRDQwpbfvm5x9Zv7IGJz+PZvHbWP25mJEU2iCkNejrjh
-         TlS6OYqY0sRIq1D/UOx+usqS2gzcyardLqpsu4Khn4Ndhrn41N9ipoRpECQvGFjLLizP
-         I6b5ufXSrRL8+0AW1IVnULTVa40l+gPOi5wd6NbRL0kZnPodnTUkJNRQ1xpDspRd7gyr
-         JU4tCccPo2o4ro0RUhIVvV4TdCRIfabE5kJHwQAvslwZr+Ta0b537V9vLQ0zs7croIOW
-         yCh2006XGB51cKUUyNpaYXrEneIFEo4EDiHV5Ton0fETYDnCGaXll28kv9cyLIU0Y9VQ
-         7WOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HxhmJbf1QbF2AqNkZFyAtYBbWOBoJ977XsurPJXIli8=;
-        fh=zRpm1Qv7DjZ+Hh4NFysQhaDC/C64FXTUVW2XBukiQpo=;
-        b=n441argjKl8pmxsvJFone0IWJMa08Rquo9vKFn7PARtXvnEE9DrhTJ2g2gI0pJhoEV
-         0e4UeYwF8khNRxz3eDQfEFr0JYWh4URa2fkliec7FrzQP047pqB0XxqcvXLPVsgwr998
-         EpylpErCHMPtyhWfQOOlqICDt3ScgnPe6AQfbcOS0oaQrOMsepyoL9ZBxbJ/DQXkeQN8
-         5j6KRD3QW+8Z72hN+mElxg1/NpW64fhWLvyEWLR1e42WUC11rr0nSEXGdhnJRsUwJPRu
-         feuGi5jKUkXSoK+ac+OYHliNtwnhWfi1MmCRbfPxTKTNesPJLKvDY1HCN/jeiZ0jbWjR
-         Wtnw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CBRN5jIW
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38692f62b22so2429431eec.0
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 01:58:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796205316; x=1796810116; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HxhmJbf1QbF2AqNkZFyAtYBbWOBoJ977XsurPJXIli8=;
-        b=iOsMBfR+4xSVtdFW5JvEJm8/7Q/G1tX9pjwVEjBBIdCxvZBm1+8vFgNeYn4lCcF9pk
-         aKcUq1dO/sKH00EzxDgm9XeR1hH6c6ducHmJ5HL9Kd0uq1P6XmiAvTrAvnknpV2hvElN
-         nYWZKcy9yFGnXatfobh3JJKsJovPMDJmEkSm/w9EDTD9gPQPcb3V2mVklCkwZGsI90sm
-         KdVNjPtRUUwv7KAbvgXRWwT4ZgsWARbNFZT0Y+7/9O+fayobGG4HVJmz1svi9AjPnkvU
-         +YHnbmLf0O72k2I397jYgF11dvDEzdmQgWoWLXIRbymzCPFN+nnCvM38LyJA7FWaF39l
-         NHkg==
+        d=gmail.com; s=20260707; t=1796205529; x=1796810329; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OLXxhcMEv0GINViVjldjB1qZ8V3flr0WldGvU6QvuMs=;
+        b=CBRN5jIWN+lCzJo7M08sYdTZBbGsgLi6vfUba2ybYCXltkEZScXXWdguULdUzx91x6
+         O2PvZ305JZhGIqbUVRXnF+rlLbXNsGKsWmG1x/CPMRyM0G0B172IZ7HKDK0ZsLZ1LwXi
+         5gAInEn/ZEsgCnvcFVugXYzgHJFfVGgCALa1R0lYjeN2/FUygZA0J7MQ+QMxzMwJAOr/
+         6Z8a2/todgn8oIUhkr4rts9hpjLeeTeVDFkB3untTbocg2z1WAna5Rmsh+qHsXDtfulw
+         /rrLPNIhjdXXX53NomsAwn6t76+2Fcb6tscPnPax/D5DLrBXfQJK1jrzyerjl4RSciAI
+         HzXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205316; x=1796810116;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HxhmJbf1QbF2AqNkZFyAtYBbWOBoJ977XsurPJXIli8=;
-        b=D99tX7lQrg5xTsDUuuwLljaCJo3yYxVUgmAo6NSWjJWLBT1uAZ3HmSE3Hs/TxzrDr5
-         jggnaZ3pdUibqLBphMdcp+2UNXCEnKeAtAtknxn5T0iVj4XPIqc05HRhYPgTdp6U24WN
-         Bg4eX3KcWowoUqBX3VNyad4fJdPtatd0ZYQvwyxPYgT8PP/cdVxRnFWQx/mrquWK8ytz
-         /d4GW0hVjVQ5ezll1MY+OHs5UOL+Pn+j4ezfcoWDYw2zxOvER8atKhGw1bLG9u3GIlQi
-         FJOpQQmSRISxEhQKyNi5xTX+H6pfgdH3fNiO/j/ADQuwDojQvMQEqLebBkgCTBAFq+w1
-         0P7Q==
-X-Forwarded-Encrypted: i=1; AL+hErFxXll+l+yjZbU8WT0vVZWuJElYY6ntNSz1ZXDA/Y9kSBCPIvEZM9uLJhtxk54vr5X/Wc5BGYaAMm2GWT/DCA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/19O9kmN+4oLxIN+ksHFjpfP19pOsfxjE//fgKweoNSlWGmk3S
-	4+j7RkgXOwUAMXdkFckILQvy5DbulHyz/MCEEJPMeA9OXu6MPq1X4lGzvix6IHXmVxvfhZpeRTs
-	0Bae8iFuvDMtEyB/0yFFh8mYg5Ub2fm852QM9a6+JJzQejJjhZAEOcvx2FF6OJom4DFnkBxxHwS
-	bHSOcwRzGI13CDYTME3NwoE/rlWX3/0JXRpKZL7iWu4ibY
-X-Gm-Gg: AZFdTZeaWGtrc6qN4F2VICiRe4qDw27s3npAMOd2lmJkgQGosFOAWSdYS5zabmyU+nH
-	CG4u1fK4kcY0w7qPjupgn7LiCcNo85u+VTX5bk+TTUBKmaQkRTXUedl1pkMUbkBJPI0ZXnHBIfP
-	kt8jL0FKqDF/Nqc5Aq2be1aci72/u35l+bcU4m3wClMh2urHmoedyDIMJED5z5XnpytGXi1jvu1
-	2LzqUVdqYVM6t2gbvkFMDfeL9Fz3tN2duE39DF4ng8Z8JE66PSmC4pmkHStx32lMwnwyw0aQ/A=
-X-Received: by 2002:a05:620a:1301:b0:949:70c1:12fa with SMTP id af79cd13be357-949bab48b78mr7191484985a.72.1796205316396;
-        Wed, 02 Dec 2026 01:55:16 -0800 (PST)
-X-Received: by 2002:a05:620a:1301:b0:949:70c1:12fa with SMTP id
- af79cd13be357-949bab48b78mr7191482685a.72.1796205315926; Wed, 02 Dec 2026
- 01:55:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796205529; x=1796810329;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OLXxhcMEv0GINViVjldjB1qZ8V3flr0WldGvU6QvuMs=;
+        b=xjWM9lPree5Xbj7njd/Z4qZswM9npNHod4aTAb8uxI6a1w+RSX6iRg6VLJS4EVwudK
+         Ofr7hfVQZgieYEZCo4+y4waAU5tSAImjQneiXwKqX1yuhsLWH5zqvIgIItjQlO/SV80j
+         mSDTRgAz50S/2aGAls03kUmshQKdRUxhmCHcRnmlqkyyPdqb9ZL3viz1aDW10zqmVdXi
+         lEZQ9Bu8JFLKshtxgKfJ0Se9J2+dn4uXJrId5Sj4FZZ74lqfWDRSjcF4cgHCazX9J0YZ
+         ataHMFqKMuBCHrVPwUjJRRWvdsNZGzr6s1BS+VpY01d1VGc9gLwBI28B/EVlNQJGcpN2
+         dlYg==
+X-Gm-Message-State: APuU4Z9AUSukAGxXMn7ShryIx3NRg8uK/lvElYV2x8+B2PkaIDvLPXpq
+	DWaLXpvHHMPXUFC+s/+qUk8SNI+IJQIbSkNlVwkbBdk4VttEjIiRqPVU
+X-Gm-Gg: AZFdTZcvNKIuZXpuuku5tUbwVslaoDwOZh4OGBMPIkLsemoMztQDS0sZtpaqYansrF5
+	e+NEhSo3O+2ZPejIeAoq/mJULqhnK67aNuuCA/0hqs0Ip2Z62Ok0Rpz8aZi51jawlbhx2TnL6l6
+	gQTqU97Y82Ahqj4fjebLEgsiTwzNexQi7LvHrHGDFY7qjN1VCh1ECbBshmgAE0iVc/8bBVa2fSm
+	f9tpvsoxl1Ta33a7ePT7/L140wUQJjZwGUzmB1awwSyp6VV2goFZ/7Kpy7oIv9r4FSqCIfSZYjF
+	7JzheFPZivR5ZDojh/OtlxLXiZR3zp6EOwBRkHMtCClx8rVXb0GiWDkjlFxPAcPZjLMrBz66muj
+	GZ6HYCEMzsXtAQsEK1MZNv4sLeD3QAwmZbr1jFOOXK2S+9Fqt75guaqet0u2bMwRBYKU8SfiCW8
+	ptR6AE5gubqTG9Za/t+Pj+Sy/h4tylLAqxyaoXnwg37qNtgph/qx6q864kPnCGqV4THMeRnTq0f
+	B058sRfVli5+W/USgQmwPIC7T+nv1S9cQbHFNBfrsy+6x5WMpKoSibZ5t0idkixNcJbQZ2oE3jk
+	nf6lQ///n3/dsToUdsAIfTKMW2L1yuI1iJ2qMGiva+XcBKkucbtGUKHdKFQA5RmKa0qGFM+24zC
+	6BMufPjzAtK4sHsdk9dDg7TqhqKw=
+X-Received: by 2002:a05:693c:8957:10b0:386:b089:3520 with SMTP id 5a478bee46e88-386b0893ad4mr30841190eec.19.1796205528939;
+        Wed, 02 Dec 2026 01:58:48 -0800 (PST)
+Received: from acemagic-m1.lan ([2401:7400:c804:b668:5050:6cee:f7d0:2faf])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385c6830815sm106006673eec.20.2026.12.02.01.58.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:58:48 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Ho Jie Feng <hjf3108@gmail.com>
+Subject: [PATCH rtw-next v6 0/7] wifi: rtw88: extend 88xxA support
+Date: Wed,  2 Dec 2026 17:58:23 +0800
+Message-ID: <20261202095833.1645785-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -128,174 +95,81 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com> <20261201-recovery-v4-v5-4-f980968eec16@oss.qualcomm.com>
-In-Reply-To: <20261201-recovery-v4-v5-4-f980968eec16@oss.qualcomm.com>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 10:55:05 +0100
-X-Gm-Features: Aa3M54ox2Xhr667xuwFl09e0x1CbHrZYsIGpQP6L4GsYMx8PoVP70rswNKWxYLA
-Message-ID: <CAFEp6-0a7OZqynvqFJHb7mFWJLFr+-p5vX3ecJO325EqEpmF_A@mail.gmail.com>
-Subject: Re: [PATCH ath-next v5 04/12] wifi: ath10k: wake blocked waiters when
- entering WEDGED state
-To: Kang Yang <kang.yang@oss.qualcomm.com>
-Cc: Jeff Johnson <jjohnson@kernel.org>,
-        Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-        Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-        linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=WJ7qzXsR c=1 sm=1 tr=0 ts=6b0feb05 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8 a=a4m5kgtdxY4tjFFkCegA:9
- a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-GUID: CgumEP8BM17g38HWCRbP36aY7pMHYKot
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX63KYkLpfvx1q
- zMssWPzRNYyvI8B9obqwvCz4aM2jAqn2vvPCuF+JJ+9G0AUB2IhgE53qHSmQF7vRkIKrXTSX8VW
- QapPpQ2AHxxgL0crNsOqXZhuxrVfJiA=
-X-Proofpoint-ORIG-GUID: CgumEP8BM17g38HWCRbP36aY7pMHYKot
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX4rsj6jn3TyYI
- lf1jkJ6Y6qWlV0LifYzQWxyUzm+I7GKhK6k1mX0zbyOee9c7JKy+O4exf3ExqV3Yi1YL+HYdBKd
- cG4zT2GgOFCayQbuFCPOS/BblVonfGJCVpJyV1Rc6orFl4opIzTyNsc6nke1oRjQf8xZ0D2BiA3
- Z7SU0pRFt8scKTdknlQRx1k6zzwjH2O5PTALgzCsNM7XqD+baWFYGjd4AYtIqSxVJCUHLdr/T/l
- MnKfpSrVoW8yQoxEh6zUduSnjeGyXRakG4Sf+JWtrchM+dDpxUrP2z6Cl9BFS22XBgGWwYbS42R
- uloa2Qg3rbWjbUp0bu+SWfdwV5Tpqc9gAXHy7+0RvbNJsRC2fGx8oy4HG3CXgoZuBOdCUG/UpDb
- r6GyXBBaL29o+DCHJulFPFLVZsqhgRKOxQA6Kpb3ISo0Oi8sHKetAccyvZ7NTEOYIMkTZXSdTcx
- b+e2I3ZZtXyOBQ2mMbw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 priorityscore=1501 bulkscore=0 malwarescore=0 adultscore=0
- spamscore=0 phishscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020039
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 7:09=E2=80=AFAM Kang Yang <kang.yang@oss.qualcomm.co=
-m> wrote:
->
-> Commit c256a94d1b1b ("wifi: ath10k: shutdown driver when
-> hardware is unreliable") added a fail-count based transition
-> to ATH10K_STATE_WEDGED after repeated recovery failures.
->
-> When recovery starts, ath10k_core_restart() sets
-> ATH10K_FLAG_CRASH_FLUSH and wakes waiters already blocked at
-> the time the failure is detected. However, additional waits
-> may be created later while the recovery attempt is still in
-> progress.
->
-> If recovery ultimately fails and the device transitions to
-> ATH10K_STATE_WEDGED, those later waiters continue sleeping
-> until their individual timeouts expire even though no further
-> progress is possible.
->
-> On suspend/resume, these extra wait timeouts consume watchdog
-> budget. Crash logs show cases where one or two such timeouts
-> are enough to cause the suspend watchdog to fire before the
-> driver finishes shutting down.
->
-> Apply the same CRASH_FLUSH, queue-stop and waiter wakeup
-> handling when entering ATH10K_STATE_WEDGED so blocked callers
-> fail immediately once the driver gives up.
->
-> Tested-on: QCA6174 hw3.2 PCI WLAN.RM.4.4.1-00288-QCARMSWPZ-1
-> Tested-on: QCA6174 hw3.2 SDIO WLAN.RMH.4.4.1-00189
->
-> Fixes: c256a94d1b1b ("wifi: ath10k: shutdown driver when hardware is unre=
-liable")
-> Signed-off-by: Kang Yang <kang.yang@oss.qualcomm.com>
+This series enables HT STBC transmission, VHT SU beamformed reception
+and carrier-frequency-offset correction on supported 88xxA devices.
 
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Tested on RTL8812AU:
+TX went from 136.0 to 144.2.
+RX went from 215.5 to 249.2.
 
-> ---
->  drivers/net/wireless/ath/ath10k/core.c | 43 +++++++++++++++++++++++-----=
-------
->  1 file changed, 29 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireles=
-s/ath/ath10k/core.c
-> index b617066df652..e907ca1aed3e 100644
-> --- a/drivers/net/wireless/ath/ath10k/core.c
-> +++ b/drivers/net/wireless/ath/ath10k/core.c
-> @@ -2533,6 +2533,32 @@ static int ath10k_init_hw_params(struct ath10k *ar=
-)
->         return 0;
->  }
->
-> +static void ath10k_core_wake_all_waiters(struct ath10k *ar)
-> +{
-> +       complete(&ar->scan.started);
-> +       complete(&ar->scan.completed);
-> +       complete(&ar->scan.on_channel);
-> +       complete(&ar->offchan_tx_completed);
-> +       complete(&ar->install_key_done);
-> +       complete(&ar->vdev_setup_done);
-> +       complete(&ar->vdev_delete_done);
-> +       complete(&ar->thermal.wmi_sync);
-> +       complete(&ar->bss_survey_done);
-> +       wake_up(&ar->htt.empty_tx_wq);
-> +       wake_up(&ar->wmi.tx_credits_wq);
-> +       wake_up(&ar->peer_mapping_wq);
-> +}
-> +
-> +static void ath10k_core_enter_wedged(struct ath10k *ar)
-> +{
-> +       ar->state =3D ATH10K_STATE_WEDGED;
-> +
-> +       set_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
-> +
-> +       ieee80211_stop_queues(ar->hw);
-> +       ath10k_core_wake_all_waiters(ar);
-> +}
-> +
->  static void ath10k_core_recovery_check_work(struct work_struct *work)
->  {
->         struct ath10k *ar =3D container_of(work, struct ath10k,
-> @@ -2547,7 +2573,7 @@ static void ath10k_core_recovery_check_work(struct =
-work_struct *work)
->
->         ath10k_err(ar, "recovery did not complete in %u ms, will shutdown=
- driver!\n",
->                    jiffies_to_msecs(ATH10K_RECOVERY_TIMEOUT_HZ));
-> -       ar->state =3D ATH10K_STATE_WEDGED;
-> +       ath10k_core_enter_wedged(ar);
->  }
->
->  void ath10k_core_start_recovery(struct ath10k *ar)
-> @@ -2608,18 +2634,7 @@ static void ath10k_core_restart(struct work_struct=
- *work)
->
->         ieee80211_stop_queues(ar->hw);
->         ath10k_drain_tx(ar);
-> -       complete(&ar->scan.started);
-> -       complete(&ar->scan.completed);
-> -       complete(&ar->scan.on_channel);
-> -       complete(&ar->offchan_tx_completed);
-> -       complete(&ar->install_key_done);
-> -       complete(&ar->vdev_setup_done);
-> -       complete(&ar->vdev_delete_done);
-> -       complete(&ar->thermal.wmi_sync);
-> -       complete(&ar->bss_survey_done);
-> -       wake_up(&ar->htt.empty_tx_wq);
-> -       wake_up(&ar->wmi.tx_credits_wq);
-> -       wake_up(&ar->peer_mapping_wq);
-> +       ath10k_core_wake_all_waiters(ar);
->
->         /* TODO: We can have one instance of cancelling coverage_class_wo=
-rk by
->          * moving it to ath10k_halt(), so that both stop() and restart() =
-would
-> @@ -2650,7 +2665,7 @@ static void ath10k_core_restart(struct work_struct =
-*work)
->                 /* hw restart might be requested from multiple places */
->                 break;
->         case ATH10K_STATE_RESTARTED:
-> -               ar->state =3D ATH10K_STATE_WEDGED;
-> +               ath10k_core_enter_wedged(ar);
->                 fallthrough;
->         case ATH10K_STATE_WEDGED:
->                 ath10k_warn(ar, "device is wedged, will not restart\n");
->
-> --
-> 2.34.1
->
+Changelog v6:
+- Add Acked-by from Ping-Ke
+- Fix reverse xmas order in beamformee commit
+- Remove casting in cfo commit
+- Describe what bit 31 means in the AMPDU commit
+- Link to v5: https://lore.kernel.org/linux-wireless/20261127180034.1058591-1-hjf3108@gmail.com/
+
+Changelog v5:
+- Rebase on latest rtw-next
+- Beamformee caps: drop the support_bf check, so support_bf can
+  still be enabled at runtime
+- Expand the commit messages
+- Link to v4: https://lore.kernel.org/linux-wireless/20261115114336.1739863-1-hjf3108@gmail.com/
+
+Changelog v4:
+- Restore "wifi: rtw88: correctly expose beamformee capabilities"
+- Add a patch to skip the dynamic CSI rate on chips without a
+  cfg_csi_rate op.
+- Describe magic numbers
+- Link to v3: https://lore.kernel.org/linux-wireless/20261112173246.3201729-1-hjf3108@gmail.com/
+
+Changelog v3:
+- Remove EDCCA commits since it causes problems in some situations
+- Beamformee: gate on spatial streams instead of the RX antennas,
+  in case an antenna is disabled
+- Beamformee: writes RTL8814A use rtw_write32_mask() instead of
+  an unaligned 16-bit write
+- Beamformee: drop the chip ID from the debug message, style fixes
+- CFO: add RTW_XCAP_MASK to phy.h
+- CFO: use 0x20 as the RTL8814A crystal cap when the efuse is empty,
+  following the vendor driver
+- CFO: add comment on why min(...,2) is needed for rtl8814
+- A-MPDU: set BIT(31) of REG_AMPDU_MAX_LENGTH, like the vendor driver
+- A-MPDU: limit RTL8821A with IEEE80211_VHT_MAX_AMPDU_64K
+- Link to v2: https://lore.kernel.org/linux-wireless/20261031070950.425176-1-hjf3108@gmail.com/
+
+Changelog v2:
+- Split correcting beamform caps into its own commit
+- Adjust EDCCA threshold on scan to avoid high latency
+- Link to v1: https://lore.kernel.org/linux-wireless/20261029055212.84711-1-hjf3108@gmail.com/
+
+Ho Jie Feng (7):
+  wifi: rtw88: 8812a, 8814a: enable STBC for HT transmissions
+  wifi: rtw88: skip the dynamic CSI rate without a cfg_csi_rate op
+  wifi: rtw88: correctly expose beamformee capabilities
+  wifi: rtw88: 88xxa: receive VHT SU beamformed transmissions
+  wifi: rtw88: prepare frequency-offset correction for more chips
+  wifi: rtw88: 88xxa: correct carrier-frequency offset
+  wifi: rtw88: 8812a, 8821a: respect peer A-MPDU size limits
+
+ drivers/net/wireless/realtek/rtw88/bf.h       |   7 +
+ drivers/net/wireless/realtek/rtw88/main.c     |  17 ++-
+ drivers/net/wireless/realtek/rtw88/phy.c      | 109 +++++++++++++++-
+ drivers/net/wireless/realtek/rtw88/phy.h      |   8 ++
+ drivers/net/wireless/realtek/rtw88/reg.h      |   2 +
+ drivers/net/wireless/realtek/rtw88/rtw8812a.c |  16 ++-
+ drivers/net/wireless/realtek/rtw88/rtw8814a.c |  75 ++++++++++-
+ drivers/net/wireless/realtek/rtw88/rtw8821a.c |  15 ++-
+ drivers/net/wireless/realtek/rtw88/rtw8822c.c | 100 +--------------
+ drivers/net/wireless/realtek/rtw88/rtw8822c.h |   3 -
+ drivers/net/wireless/realtek/rtw88/rtw88xxa.c | 120 ++++++++++++++++--
+ drivers/net/wireless/realtek/rtw88/rtw88xxa.h |   3 +
+ 12 files changed, 352 insertions(+), 123 deletions(-)
+
+
+base-commit: f496c65cc2870f2342ff37736dd31d0748588c72
+-- 
+2.53.0
+
