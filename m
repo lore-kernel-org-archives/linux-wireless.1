@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207333;
-	b=NT6BauEGhzM8GF0EB2CS+fNOfQ/QrfwAJ1uPMS5t3Axm+vEi9gYn1EJzkLNo4fKPQSr7
-	 nVTCPbSZC/xssRS0cV5ctGeRNbHTbBW1Pxj1e/k106JOuChXMwAQiFJDbUxPa/UIuw1HB
-	 6bEPnccg366OQ4aez5vgU0QwekE1leYD8OSzxmETSm117Erirnd7KWO9GbyvXqIbZ+Y8T
-	 gxR7KqPcKNmCTqhAzmNx3RIPFbS857Id9vqRW+dUSKPv/cFbAe6w6y3yJXcXlQdasSP+f
-	 WOzpxZakFE6jYwybMlRI8V5jn1maGKTjA9U2rgKpojmbjcU4t2iKDBmqdbfR4HQy2fA==
+	t=1796207335;
+	b=KXELZr3t4w0jpntHItM2+KiLBjvUd0J+NIQfii0QmvwjCCjf7ruTqysDApgPSThhOBY0
+	 128opbpv7+NCEdVXcbxUB8NcofnX/mHLRo33/Rirda56J7YA7Uo7BI+G3ORXEI1CihwJI
+	 FCZreZwyTiFmZRJQ3lAORwv58OSZ92B7M4LIqBDASJWBR4XYx6vYd3mnWSPHZl47o2Ggh
+	 qRQY6HKb23FIPdUDrZQKm8293bqiPIGJ+VF11MZ+K07di9/FN+94iOmWdZDJ5WjtqIaks
+	 s/3Uch1CLvSSWCcS+8DdD8yMzCBPo742tPGCufo8IdbgKR/sH4LpHyxMS3hF1wMIbDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207335;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
@@ -16,96 +16,97 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=VnYh72yARC7XQQYoR5/UE/5vJH3NClhcWH3nqizIU3A=;
-	b=q3cwgLIHM8Fe78yqOV6Lqzo2VaB1FcYA+NwuEJQaGLe+M+DWYWu8M1KWA6XxOmyJYE5M
-	 6AngnlrNExajR9quORoQSFJjR4h239f2CPka6qVRKv0UnMK98482WAzD3pLL6KRIaV+PL
-	 NQraiQWxt1yFFFQ16t+L/haQgaFTOxyZkON+vZvWc9Df6+jgONINVxWqmBiZpFDm523MB
-	 lHd5WrsNb7PnmZaAruXEBRmKfJCA8P9ZUWwCVFMKoZU3gj51RyX3WICikpYpix5gbCbQ3
-	 TOWSemdsGxFMj/DRByXeFJNqigfkgqSf33k6EVquUW67/OX+/JhooOAFIw0n/Quk1SA==
+	bh=UzE+3gs9b8nRTTD257uc3/mId1hoPyK1Cju52YaCq14=;
+	b=jERqDOq8eHf5jOeBx+EK/CcWkc40nfar+srKFh2OiZSQ9meTXyPgmVRN5XE1/DZTm6fM
+	 qd6xyBLm9wZZIRdgFD1tVA+nVeAXLzF3q9qmNsToa/AmkFFHKfviLKnbR1GBL/GSyu9/8
+	 M+X1H4Twih1WZhVg3SAMF2DvMMz/ZDGZ5YoxvZwP34vK1cEEszaBDY1hvhF5lGV8YAQjA
+	 o9VzliCWaR0rqhEB6QVcoIQ2JsxamCrrP1mQb+KOaKBWQhuCmgMLl4P74sm8nfsJlv3SM
+	 XBGP13O0b7iiRgTjiXAuxhEfdHoRLB2o8idrinofkaFknB/JiHZc/EMkSu1p6KnZhwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NwNcxlil;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dsYtw1qz;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J1fAfl3r;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CVP8zjVg;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A846C606A338
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:28:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A846C606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358D0606A327
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:28:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358D0606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NwNcxlil;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dsYtw1qz
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=J1fAfl3r;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CVP8zjVg
 Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p4O23576202
-	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 10:28:52 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p35s3576186
+	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 10:28:54 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VnYh72yARC7XQQYoR5/UE/5vJH3NClhcWH3nqizIU3A=; b=NwNcxlil7Tolc9FI
-	QO6JhQQzPmhDuMbvG7CtTRA8Pwexkao2UPiHtSpv4wjIoHw43aMkTaJlvJgHsuOk
-	FM9xAdAqF0gSGcAvdjq4u0SR4ko+Ja7Nos80Im4jwGQdm+f8QRKRMMUcBdSSLy2i
-	hgwqoZB5o0sGYpdW9+PdAyZLIotjNdmNK/hvVOdUAC5DicWj2DlxNJilMgbe4pdt
-	pxLp6wTVxdmn83UtpBgxTwxs22pJ7UZrGuDU3OdiywanNAl7rkwK2w6STcM6Gqjv
-	3ilYdYhPRAlbX2mH9XvFLdG2LNqqfrKmG7MDejPnPSWSEZXDnSFxMjDxyP/clHyk
-	Os/pNg==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj3fa0-1
+	UzE+3gs9b8nRTTD257uc3/mId1hoPyK1Cju52YaCq14=; b=J1fAfl3rPaJPyeU/
+	gxS+nroCOX3NO80Z3Alzal3jI2l2hBd55nm1nLxA3xBRoJNGcy9TAo7regzcWcXj
+	duKsVprGD/i+H8soZX2B0H13etndWhDtt4UVy/umvfDj4rA3LSdqzZvmd3J4F3xt
+	YRICMmQ+wxm6/GHyZZmrxDHunh64n4pyUNRZExKE2jmxiw4eyC28cqJyMk1wxCOt
+	d9GCp2aXVmAb6MLb/hdbweN5at3rt/z/gIsB8MKWC1iwKkZmObtf/IcsVx1XpGZU
+	ixe7qfP5q6j7BBRvolW9mwuPXZgDDgAM3yO+1Nf8cfXFBZ0mKa+RhkEcocKib3Pb
+	XCUJNA==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3aj3fa5-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 10:28:51 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8bb1a7b0e52so8650236b3a.1
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:28:51 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 10:28:54 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b55745994eso3348236a91.0
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:28:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796207331; x=1796812131; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796207334; x=1796812134; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VnYh72yARC7XQQYoR5/UE/5vJH3NClhcWH3nqizIU3A=;
-        b=dsYtw1qzVtWDR/k9ElnBaSXSOh8i/npHYgqQG/xtRCMa4NcfDsxBtvB4ZkZDPtIWjM
-         w0j08CcRITPF40j6GmDk9gHrMZ57kikGLpzVjUI6Yio/2SXzbh8EfI6adXVLIaWqvE6y
-         nxjtnhdp6/nLHmy7Oibh2yumBZ7REjjzPAxSyeaOgAVoM3KzJEF/y0cvz4OnrcE+HZcW
-         sIDKZ4m9GzkaL4zFrQEXXQ51nDBy+ziSQtF+y118sWVUkOoMgIuWe9SrnbRQ+xZrZ/nU
-         VMMFsTcajDdYFdDv0Gpx9eC5UJxBLamRwynN6zeL3RG9xH6Q26/CfMpmSpwo5Um/B8H9
-         1hug==
+        bh=UzE+3gs9b8nRTTD257uc3/mId1hoPyK1Cju52YaCq14=;
+        b=CVP8zjVgoaMoeNyhV+JZ7j8lfJ/vJFzOjJ9fmMZCiPbV4DF9q3EHVbYxx7YLf6+Lnn
+         skL/hGbqbFps6aJkD3VlJqek9CKuAkHE5ZTWmaW/jEzrxOVSGsz0H+CiPLmgNvoWfV6G
+         4lkUS6CxpJXf1eiEJ2xMAEyn3n8bfwp7LMYCgqoaBjHcuhX6aBX3bbQX+hXwXedkKIek
+         rA+PhDz69fMC7liglx2q2P0tXIUXBpr/zzUqxy7CxXHDfgjxd+NT3d2UngyfF8UZjqHD
+         eBS0Jhitv7826nT2J7xwvc0IVRLgKZIRBCrZK9/emftWgOPkdc71eJSVf5WITjGk7m5x
+         Mpnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207331; x=1796812131;
+        d=1e100.net; s=20260707; t=1796207334; x=1796812134;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=VnYh72yARC7XQQYoR5/UE/5vJH3NClhcWH3nqizIU3A=;
-        b=PvbmfB36nppgWFBJY9/5hEg+gAT2Ezw9zb4B05lIx/HNN0vsGJ15Mpy/aacgP+nCbu
-         POystmub6sKYxFXUFbNIpr0v+TWdpDccXKO958vT0zacovlRtPpPFmGa6X5unTDPl4t+
-         mqm3fF66iTPv4q6ZbWkgKVVhO/EO/QhD2MFUt/AxFW5JOna3OEuLWEWJ5PG/ieYoB5Lt
-         K/GSivG5vRttE3RDxaqs5h/N8erTqpjvbQB/mDuE5MXakgNUcACvGSuHPrxawbHirzQz
-         CiIOlEr3xeuka2dwtIFLtfR4ZFow86qCAmuVjS8YfZcCwg5yGAEVlZWdQPaZAMVWO1sp
-         Z7kw==
-X-Gm-Message-State: APuU4Z+Gugy6SkVmO6rH0wL5QGTrkxgJS5HMS3jXuAc/tnKIcqccjD7l
-	9sNXRQBseXMz7KHc0TC7QOoQnUrCiL1yzTeIUpLEQ/QCWILSgwuyFTDBndeyZDHa0zdM9dBfSmG
-	XlE+cgEo/2JOMdnM8Gt6bIVi4vw/AcNifUdGu8+CtLDGGQ9Ah9OLPg9DTydPNAcUUooOY
-X-Gm-Gg: AZFdTZc85X2HtVsE1BSjNjT8lC5lwB/IerOR3XBW2qQqq9xRLfkn1894eSKIZDWtoAz
-	R9kar76cow7r9Ti5HPrNGEGaKmNBgdQ6Fy6qPWZp699u1aJLyT2zCCBmVIAZ3If/c3aQKxLOBQz
-	QZ9HwzrTKbFrSr9kFMRPLiRePLrmN2Z3c6qi9DJ2hfTdZHTqH2/PVwhHnf57ZjVH6t3/iSG8v0g
-	MyjrGL9wOS0UwLQhXhTcGJQm2n10yPZK1TESesgn1rgBD6YaXXQwzwTo3dVeQMsvofEzpGPpNwO
-	s0TKt1f3JPAkvW8bHBfCiqbE9nn+U7cof3h66u/G1zpo2sklKLKYO0g0D4LI/bDLdXr5Isc4GCr
-	nPl8GBmmbchwf2wxJUEoFQUxapcxUVuIGU0so0GdKDQCn/3PG6eqKcORBtXFhMLoXg7IMQpedsf
-	5LNVVaIcPeEa/H1Kbix9nDAOVLrCM9mye6p6fVfJ+Xr7qei3c8r2MS6jZmPkZw+CYGvbSmRZI=
-X-Received: by 2002:a05:6a20:4324:b0:3e2:3392:53e7 with SMTP id adf61e73a8af0-40146120271mr48901825637.0.1796207331068;
-        Wed, 02 Dec 2026 02:28:51 -0800 (PST)
-X-Received: by 2002:a05:6a20:4324:b0:3e2:3392:53e7 with SMTP id adf61e73a8af0-40146120271mr48901804637.0.1796207330598;
-        Wed, 02 Dec 2026 02:28:50 -0800 (PST)
+        bh=UzE+3gs9b8nRTTD257uc3/mId1hoPyK1Cju52YaCq14=;
+        b=Tz8HC4xDJPgXY79uU9F2bg4BhoGG3NT5DnjmFWHyk94UAyN0CZnPXIDhjx2M/W9lZk
+         n6SnrjdkYrv3782NCeBL69UGLe6Von49P8jqyp1RrXCqEIJt4Uz01ZxmrX9qjzdsO7j3
+         ocbJEpt8Kc1gYkA43u8upxzXajR9/EpXaZ5eMFer0tFu73nRF5sPWEqxcaP+YfkmM76E
+         DWOUlBVpknvoJWIkYCktvq0BfWs1t4ArM54dLP9M4cOLr3IYSuElOL/gkZGF6AyiFKJ2
+         JBsL6QRikwZNKslXHLrZ77SP8aQErQVACvwhNsKBv/jPM42UJDXGdolmmv0Kry/WV1yE
+         r8Yg==
+X-Gm-Message-State: APuU4Z9w9xPQWEHWjhakTwzfuZ27yYaCawp+H6pzLo4uSmy3NxldhU8r
+	ASsDfzLBWrwZjP6Tj5BNm0kHDJmJ3NAO7k/tjoyXFj0J6G6H/7M+gFMWcKc/D6yMFpix215MNbE
+	ZjqNe6BZRb2wESIKpktce/lremKpXy6bxGlmPz7/4BrdkdvVvXgF5T0bDMKglCpV9V4Ed1ZdMHK
+	6U
+X-Gm-Gg: AZFdTZe+SBk2a7Cgs3XFtFeuCTY4ppK51T/4SW4y8x+eIR1IM51WeKLasT50STWls4d
+	c6BcHuO41DlD+hMPk0dZ+pRR7jDDaJYm5sQkBZiDH4b/VGi7M7snIsJ6pYcZ6fWbU0054aVvvKT
+	VdOh3/VqQ9jRqGYLDbZSAmtsSKxFA1LY9y3Kq5AtzBFf5FvUUVoHpLQqJ3fDg/d2oHuU7CCOFoL
+	Oa4lXnjBqeajpbYRIMqYBMgPIWlJDgYg9h0eutQpo9zJhTAmlJQ4Kltvezg/pB/jr93EbU5r510
+	4jbl9MoycqW5CGhOLc+OuB5aBp4cpnqklfJ2QPcOdYqZN8i0F2MglMZXHohZeNZSAGZJ9EgDGoJ
+	tpM1d2llmXTeWv4s0M1V1iO2irLrCuuku7BoNLD1XNyOnDjp8fCt2GCzdMqFbdy0RNxEf5iT/Gu
+	veK1h5UIzhTJsDqvAgz7P9uQysm8796UFG5MYP5RFOIkZ1MSH7uprjmfq/8u3knqs9roW/pps=
+X-Received: by 2002:a17:90a:fb14:b0:3b5:7d1d:8844 with SMTP id 98e67ed59e1d1-3b57d1d8f68mr6180608a91.5.1796207333472;
+        Wed, 02 Dec 2026 02:28:53 -0800 (PST)
+X-Received: by 2002:a17:90a:fb14:b0:3b5:7d1d:8844 with SMTP id 98e67ed59e1d1-3b57d1d8f68mr6180596a91.5.1796207332890;
+        Wed, 02 Dec 2026 02:28:52 -0800 (PST)
 Received: from hu-pooventh-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d026d6fsm21699027a12.19.2026.12.02.02.28.48
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d026d6fsm21699027a12.19.2026.12.02.02.28.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:28:50 -0800 (PST)
+        Wed, 02 Dec 2026 02:28:52 -0800 (PST)
 From: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 15:58:03 +0530
-Subject: [PATCH wireless-next v5 08/19] wifi: nl80211/cfg80211: pack ST
- dynamic context along with frame
+Date: Wed, 02 Dec 2026 15:58:04 +0530
+Subject: [PATCH wireless-next v5 09/19] wifi: nl80211/cfg80211: add support
+ for ST context programming
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -117,32 +118,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-smd-v5-8-1b020be65c7c@oss.qualcomm.com>
+Message-Id: <20261202-smd-v5-9-1b020be65c7c@oss.qualcomm.com>
 References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
 In-Reply-To: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
         pooventhiran.g@oss.qualcomm.com
 X-Mailer: b4 0.14.3
-X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0ff2e3 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Authority-Analysis: v=2.4 cv=Y7xtIReN c=1 sm=1 tr=0 ts=6b0ff2e6 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=vjvB7QJ96f-jR8mT8NUA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-GUID: r2oq05ON9nbAMhS6u3_Tx8zzx95wjl6g
-X-Proofpoint-ORIG-GUID: r2oq05ON9nbAMhS6u3_Tx8zzx95wjl6g
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX5ArGbECT8pUQ
- J1gQzr9jm1MFPFpMTAO/ADbFgKV476cu1ZcVOIhpY457kBt22QWMUfzyoF5bxzy7RZenCKh8mGi
- uA+km4Gfcq5pOOnd3vJMsUbVRrSD2f8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX8Ceghm5iJlSg
- mtN1H/q6z1n1GGNgx/6MyXQiN6y1XFnLTnJ1MhnYD3+NhuTJDLosKxYvuofiG6p2Q8948AkYzZu
- RHInQVf46nrIz2c6KGrleghZqWBLx1K3nwjg9UHem56vv/KE0h0deLJ6dmD7Yq8DGQPfjm39Slq
- NldOg+uDtXmu6pInExmN7igPGarwAJbZP8wU8yUggMZsIQ/kaB81IIb47Dk4Gl9TPVLhhp4pvxz
- 5TC1cHX6ovtkhdTi2lk+vcmxfT7ptC/UxKsIzUQzL6z1r0oGvocMTEo37KI0CnfusKV9Z/LW1pp
- pbrnOfYwZCcYdNlhzIE7QwKfCiNVKWCfqlXqAVXDW7LlbrXpsdImXBQRzhnQ4u7esTu8Gwdt/re
- 6Mstq7WVEeNortmuBLRwCcukicHYWxsfCTm1iyr4LtziwYnOQzf9+REaQ7+kLn33Njnc5wF4TMx
- Ab5QLgRL0NpNznVr+hg==
+ a=EUspDBNiAAAA:8 a=_Z7glQiJnUmudaO9CU4A:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-GUID: 2r-REQ-lQ3wEOMSfASb8H9gq7tif6gD8
+X-Proofpoint-ORIG-GUID: 2r-REQ-lQ3wEOMSfASb8H9gq7tif6gD8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX9xm6JIFsyjeY
+ zH7CUgUzW7ZAMtFLoxq+h8yw6e19VsbBXJl9NYt2SMN5+8vRrsPPT9Ogr8RvWQppmauppOUIy/P
+ c/pfcnesLRuypKk83R6vkQQTTvhgAv4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX08vvb7qi/+BK
+ 84zu/LyiGk9Il2bilY0hUqdR8k+t1u0cimDoltSFcO72VWoEfr+Pt2XCnWTPPK7WMOvx7/FH7bL
+ Egi/MzndTM7SOtghVNmflmgo4E5w2dQCrHYSMJkxm7FBbRXGG82pyMoJToJuJKoeRriQbpLHqhO
+ CCe3fV9Q1uAP6b3ZQfQ8SR6NDsSsPzkGFjtAv7dMue5HHJSiaSUlwtZU42HeKz8sJK1xvV4kjE1
+ YDRy6I6XmBLdvRDItTotVVVl7x8nG3dL3oybUaq8+8DIknXLqkrOAzSDZ4ZVtoWU3AEfVZOwozC
+ Cicg40uFkYLt4TKBZeoFptyT9o5X9zoCZlyNa/MiYS6TCT02w+XnmbUYIzlkK6COfKU6JkiquYy
+ GRRGhWu08RRaPkNCLOVKTb9A9XN/EF4AXSQcKD6ZKfkKXXsZE629rrIfoWAP+Bc7OM+1KMziIGz
+ PXES9zli14WSxNvn0sg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
@@ -152,275 +153,466 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020041
 
-While packing the received management frame in nl80211_send_mgmt() to
-send to userspace, nest the ST dynamic context along with the frame
-message. This shall be used by userspace to transport the context to the
-target AP MLD for programming the dynamic state of the STA session for
-seamless roaming as part of ST.
+On the target AP MLD to which the STA will be transitioning, the dynamic
+context collected and sent by the current AP MLD needs to be programmed
+on the TX and RX queues to enable seamless transition and reception.
 
-Suggested-by: Jouni Malinen <jouni.malinen@oss.qualcomm.com>
-Co-developed-by: Aditya Sathish <asathish@qti.qualcomm.com>
-Signed-off-by: Aditya Sathish <asathish@qti.qualcomm.com>
+Such data include Sequence Number (SN), Packet Number (PN), BlockAck
+sessions, and any driver-specific data.
+
+Add nl80211 support to handle NL80211_CMD_SET_ST_CTX, parse the ST
+context attributes, and invoke the cfg80211 operation on the target AP
+MLD.
+
 Signed-off-by: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
 ---
- include/net/cfg80211.h |  13 ++++
- net/wireless/nl80211.c | 191 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 2 files changed, 203 insertions(+), 1 deletion(-)
+ include/net/cfg80211.h  |   7 ++
+ net/wireless/nl80211.c  | 323 ++++++++++++++++++++++++++++++++++++++++++++++++
+ net/wireless/rdev-ops.h |  14 +++
+ net/wireless/trace.h    |  34 +++++
+ 4 files changed, 378 insertions(+)
 
 diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 8df01cc53274..ade029268548 100644
+index ade029268548..5269719c8d15 100644
 --- a/include/net/cfg80211.h
 +++ b/include/net/cfg80211.h
-@@ -4926,6 +4926,17 @@ struct mgmt_frame_regs {
- 	u32 global_mcast_stypes, interface_mcast_stypes;
- };
- 
-+/**
-+ * struct cfg80211_smd_transition_info - SMD Transition info
+@@ -5407,6 +5407,10 @@ struct cfg80211_smd_transition_info {
+  * @execute_st: Execute a previously prepared SMD transition
+  * @abandon_st: Abandon a prepared SMD transition to the given AP MLD.
+  *	If @local_only is true don't send the ST abandon action frame.
 + *
-+ * @ctx: Dynamic context to be transferred as part of ST
-+ * @type: Type of ST indication
-+ */
-+struct cfg80211_smd_transition_info {
-+	struct ieee80211_st_ctx *ctx;
-+	enum nl80211_st_ctx_type type;
-+};
-+
- /**
-  * struct cfg80211_ops - backend description for wireless configuration
-  *
-@@ -9740,6 +9751,7 @@ void cfg80211_conn_failed(struct net_device *dev, const u8 *mac_addr,
-  * @rx_tstamp: Hardware timestamp of frame RX in nanoseconds
-  * @ack_tstamp: Hardware timestamp of ack TX in nanoseconds
-  * @no_sta: set if no station is known for the frame (relevant for MLD)
-+ * @st_info: SMD Transition data
++ * @set_st_ctx: Set ST context data for the non-AP MLD. @st_info->ctx is freed
++ *	immediately after this call returns; drivers must copy @st_info->ctx
++ *	if asynchronous processing is required.
   */
- struct cfg80211_rx_info {
- 	int freq;
-@@ -9752,6 +9764,7 @@ struct cfg80211_rx_info {
- 	u64 rx_tstamp;
- 	u64 ack_tstamp;
- 	bool no_sta;
-+	struct cfg80211_smd_transition_info st_info;
+ struct cfg80211_ops {
+ 	int	(*suspend)(struct wiphy *wiphy, struct cfg80211_wowlan *wow);
+@@ -5811,6 +5815,9 @@ struct cfg80211_ops {
+ 			      struct cfg80211_st_exec_request *req);
+ 	int	(*abandon_st)(struct wiphy *wiphy, struct net_device *dev,
+ 			      const u8 *ap_mld_addr, bool local_only);
++	int	(*set_st_ctx)(struct wiphy *wiphy, struct wireless_dev *wdev,
++			      const u8 *addr,
++			      struct cfg80211_smd_transition_info *st_info);
  };
  
- /**
+ /*
 diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 3e51ce0155d3..bf81d67f42ac 100644
+index bf81d67f42ac..f76198cc0e84 100644
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -20234,6 +20234,191 @@ static int nl80211_abandon_st(struct sk_buff *skb, struct genl_info *info)
- 			       info->attrs[NL80211_ATTR_LOCAL_STATE_CHANGE]);
+@@ -20419,6 +20419,286 @@ static int nl80211_put_st_ctx(struct sk_buff *msg,
+ 	return -ENOBUFS;
  }
  
-+static int
-+nl80211_put_st_ctx_ba_params(struct sk_buff *msg, unsigned long tid_bmap,
-+			     const struct ieee80211_st_ctx_ba *ba_tids,
-+			     bool dl)
++static int nl80211_parse_st_ctx_ba_params(struct nlattr *tb,
++					  struct ieee80211_st_ctx_ba *ba_tids,
++					  u8 *valid_tid_bmap)
 +{
-+	struct nlattr *ctx_ba;
-+	u8 tid;
++	struct nlattr *ba_attr;
++	int n_tids = 0;
++	int rem;
 +
-+	ctx_ba = nla_nest_start(msg, NL80211_ST_CTX_INFO_ATTR_BA_PARAMS);
-+	if (!ctx_ba)
-+		return -ENOBUFS;
++	nla_for_each_nested(ba_attr, tb, rem) {
++		struct nlattr *ba_tb[NL80211_ST_CTX_BA_ATTR_MAX + 1];
++		struct ieee80211_st_ctx_ba *ba;
++		int tid = nla_type(ba_attr) - 1;
 +
-+	for_each_set_bit(tid, &tid_bmap, IEEE80211_ST_CTX_NUM_TIDS) {
-+		const struct ieee80211_st_ctx_ba *ba = &ba_tids[tid];
-+		struct nlattr *tid_ba = nla_nest_start(msg, tid + 1);
++		if (tid < 0 || tid >= IEEE80211_ST_CTX_NUM_TIDS)
++			return -EINVAL;
 +
-+		if (!tid_ba)
-+			goto nla_fail;
++		nla_parse_nested(ba_tb, NL80211_ST_CTX_BA_ATTR_MAX,
++				 ba_attr, NULL, NULL);
 +
-+		if (nla_put_u16(msg, NL80211_ST_CTX_BA_ATTR_BUFF_SIZE,
-+				ba->buffer_size) ||
-+		    nla_put_u8(msg, NL80211_ST_CTX_BA_ATTR_POLICY,
-+			       ba->ba_policy) ||
-+		    (ba->amsdu_supported &&
-+		     nla_put_flag(msg,
-+				  NL80211_ST_CTX_BA_ATTR_AMSDU_SUPPORT)) ||
-+		    nla_put_u16(msg, NL80211_ST_CTX_BA_ATTR_TIMEOUT,
-+				ba->timeout) ||
-+		    (ba->ext_no_frag &&
-+		     nla_put_flag(msg, NL80211_ST_CTX_BA_ATTR_EXT_NO_FRAG)) ||
-+		    nla_put_u8(msg, NL80211_ST_CTX_BA_ATTR_EXT_FRAG_LEVEL,
-+			       ba->extfrag_level) ||
-+		    (dl && nla_put_u16(msg, NL80211_ST_CTX_BA_ATTR_WINSTARTO,
-+				       ba->winstarto))) {
-+			nla_nest_cancel(msg, tid_ba);
-+			goto nla_fail;
-+		}
++		ba = &ba_tids[tid];
 +
-+		nla_nest_end(msg, tid_ba);
++		if (ba_tb[NL80211_ST_CTX_BA_ATTR_BUFF_SIZE])
++			ba->buffer_size =
++				nla_get_u16(ba_tb[NL80211_ST_CTX_BA_ATTR_BUFF_SIZE]);
++
++		if (ba_tb[NL80211_ST_CTX_BA_ATTR_POLICY])
++			ba->ba_policy =
++				nla_get_u8(ba_tb[NL80211_ST_CTX_BA_ATTR_POLICY]);
++
++		ba->amsdu_supported =
++			nla_get_flag(ba_tb[NL80211_ST_CTX_BA_ATTR_AMSDU_SUPPORT]);
++
++		if (ba_tb[NL80211_ST_CTX_BA_ATTR_TIMEOUT])
++			ba->timeout =
++				nla_get_u16(ba_tb[NL80211_ST_CTX_BA_ATTR_TIMEOUT]);
++
++		ba->ext_no_frag =
++			nla_get_flag(ba_tb[NL80211_ST_CTX_BA_ATTR_EXT_NO_FRAG]);
++
++		if (ba_tb[NL80211_ST_CTX_BA_ATTR_EXT_FRAG_LEVEL])
++			ba->extfrag_level =
++				nla_get_u8(ba_tb[NL80211_ST_CTX_BA_ATTR_EXT_FRAG_LEVEL]);
++
++		if (ba_tb[NL80211_ST_CTX_BA_ATTR_WINSTARTO])
++			ba->winstarto =
++				nla_get_u16(ba_tb[NL80211_ST_CTX_BA_ATTR_WINSTARTO]);
++
++		*valid_tid_bmap |= BIT(tid);
++		n_tids++;
 +	}
 +
-+	nla_nest_end(msg, ctx_ba);
-+	return 0;
++	if (!n_tids)
++		return -EINVAL;
 +
-+nla_fail:
-+	return -ENOBUFS;
++	return 0;
 +}
 +
-+static int nl80211_put_st_ctx(struct sk_buff *msg,
-+			      struct cfg80211_smd_transition_info *st_info)
++static int nl80211_parse_st_ctx(struct genl_info *info,
++				struct cfg80211_smd_transition_info *st_info)
 +{
-+	unsigned long dl_tid_bmap, ul_tid_bmap;
-+	const struct ieee80211_st_ctx *ctx;
-+	struct nlattr *st_ctx, *dl, *ul;
++	struct nlattr *ctx_tb[NL80211_ST_CTX_INFO_ATTR_MAX + 1];
++	struct nlattr *tb[NL80211_ST_CTX_ATTR_MAX + 1];
++	struct ieee80211_st_ctx *ctx;
++	struct nlattr *ba_attr;
 +
-+	/* ST Type */
-+	if (nla_put_u8(msg, NL80211_ATTR_ST_CTX_TYPE, st_info->type))
-+		goto nla_fail;
++	st_info->ctx = NULL;
 +
-+	st_ctx = nla_nest_start(msg, NL80211_ATTR_ST_CTX);
-+	if (!st_ctx)
-+		goto nla_fail;
++	ctx = kzalloc_obj(*ctx);
++	if (!ctx)
++		return -ENOMEM;
 +
-+	ctx = st_info->ctx;
++	nla_parse_nested(tb, NL80211_ST_CTX_ATTR_MAX,
++			 info->attrs[NL80211_ATTR_ST_CTX], NULL, NULL);
 +
-+	/* Build DL context */
-+	dl_tid_bmap = ctx->dl.valid_tid_bmap;
++	ctx->no_dl_sn_transfer = 1;
++	ctx->no_ul_sn_transfer = 1;
 +
-+	dl = nla_nest_start(msg, NL80211_ST_CTX_ATTR_DL);
-+	if (!dl)
-+		goto nla_fail;
++	/* DL Context */
++	if (tb[NL80211_ST_CTX_ATTR_DL]) {
++		nla_parse_nested(ctx_tb, NL80211_ST_CTX_INFO_ATTR_MAX,
++				 tb[NL80211_ST_CTX_ATTR_DL], NULL, NULL);
 +
-+	if (!ctx->no_dl_sn_transfer) {
-+		struct nlattr *dl_sn =
-+			nla_nest_start(msg, NL80211_ST_CTX_INFO_ATTR_SN);
-+		u8 tid;
++		if (ctx_tb[NL80211_ST_CTX_INFO_ATTR_SN]) {
++			struct nlattr *sn_attr;
++			int n_tids = 0;
++			int rem, tid;
 +
-+		if (!dl_sn)
-+			goto nla_fail;
++			nla_for_each_nested(sn_attr,
++					    ctx_tb[NL80211_ST_CTX_INFO_ATTR_SN],
++					    rem) {
++				struct nlattr *per_tid[NL80211_ST_CTX_INFO_ATTR_MAX + 1];
++				struct nlattr *sn;
 +
-+		for_each_set_bit(tid, &dl_tid_bmap,
-+				 IEEE80211_ST_CTX_NUM_TIDS) {
-+			struct nlattr *tid_sn = nla_nest_start(msg, tid + 1);
++				tid = nla_type(sn_attr) - 1;
++				if (tid < 0 ||
++				    tid >= IEEE80211_ST_CTX_NUM_TIDS) {
++					GENL_SET_ERR_MSG(info,
++							 "invalid DL SN tid");
++					goto err_free_ctx;
++				}
 +
-+			if (!tid_sn ||
-+			    nla_put_u16(msg, NL80211_ST_CTX_INFO_ATTR_SN_PER_TID,
-+					ctx->dl.sn[tid]))
-+				goto nla_fail;
++				nla_parse_nested(per_tid,
++						 NL80211_ST_CTX_INFO_ATTR_MAX,
++						 sn_attr, NULL, NULL);
 +
-+			nla_nest_end(msg, tid_sn);
++				sn = per_tid[NL80211_ST_CTX_INFO_ATTR_SN_PER_TID];
++				if (!sn) {
++					GENL_SET_ERR_MSG(info,
++							 "no DL SN for tid");
++					goto err_free_ctx;
++				}
++
++				ctx->dl.sn[tid] = nla_get_u16(sn);
++				ctx->dl.valid_tid_bmap |= BIT(tid);
++				n_tids++;
++			}
++
++			if (!n_tids) {
++				GENL_SET_ERR_MSG(info, "empty DL SN nesting");
++				goto err_free_ctx;
++			}
++
++			ctx->no_dl_sn_transfer = 0;
 +		}
-+		nla_nest_end(msg, dl_sn);
-+	}
 +
-+	if (ctx->pn_valid &&
-+	    nla_put(msg, NL80211_ST_CTX_INFO_ATTR_DL_PN,
-+		    IEEE80211_CCMP_PN_LEN, ctx->dl.pn))
-+		goto nla_fail;
-+
-+	if (ctx->ba_params_valid &&
-+	    nl80211_put_st_ctx_ba_params(msg, dl_tid_bmap, ctx->dl.ba, true))
-+		goto nla_fail;
-+
-+	if (!ctx->no_dl_sn_transfer && ctx->mgmt_tid_valid &&
-+	    nla_put_u16(msg, NL80211_ST_CTX_INFO_ATTR_MGMT_SN, ctx->dl.mgmt_sn))
-+		goto nla_fail;
-+
-+	nla_nest_end(msg, dl);
-+
-+	/* Build UL context */
-+	ul_tid_bmap = ctx->ul.valid_tid_bmap;
-+
-+	ul = nla_nest_start(msg, NL80211_ST_CTX_ATTR_UL);
-+	if (!ul)
-+		goto nla_fail;
-+
-+	if (!ctx->no_ul_sn_transfer) {
-+		struct nlattr *ul_sn =
-+			nla_nest_start(msg, NL80211_ST_CTX_INFO_ATTR_SN);
-+		u8 tid;
-+
-+		if (!ul_sn)
-+			goto nla_fail;
-+
-+		for_each_set_bit(tid, &ul_tid_bmap,
-+				 IEEE80211_ST_CTX_NUM_TIDS) {
-+			struct nlattr *tid_sn = nla_nest_start(msg, tid + 1);
-+
-+			if (!tid_sn ||
-+			    nla_put_u16(msg, NL80211_ST_CTX_INFO_ATTR_SN_PER_TID,
-+					ctx->ul.sn[tid]))
-+				goto nla_fail;
-+
-+			nla_nest_end(msg, tid_sn);
++		if (ctx_tb[NL80211_ST_CTX_INFO_ATTR_DL_PN]) {
++			memcpy(ctx->dl.pn,
++			       nla_data(ctx_tb[NL80211_ST_CTX_INFO_ATTR_DL_PN]),
++			       nla_len(ctx_tb[NL80211_ST_CTX_INFO_ATTR_DL_PN]));
++			ctx->pn_valid = 1;
 +		}
-+		nla_nest_end(msg, ul_sn);
-+	}
 +
-+	if (ctx->pn_valid) {
-+		struct nlattr *ul_pn =
-+			nla_nest_start(msg, NL80211_ST_CTX_INFO_ATTR_UL_PN);
-+		u8 tid;
-+
-+		if (!ul_pn)
-+			goto nla_fail;
-+
-+		for_each_set_bit(tid, &ul_tid_bmap,
-+				 IEEE80211_ST_CTX_NUM_TIDS) {
-+			struct nlattr *tid_pn = nla_nest_start(msg, tid + 1);
-+
-+			if (!tid_pn ||
-+			    nla_put(msg, NL80211_ST_CTX_INFO_ATTR_UL_PN_PER_TID,
-+				    IEEE80211_CCMP_PN_LEN, ctx->ul.pn[tid]))
-+				goto nla_fail;
-+			nla_nest_end(msg, tid_pn);
++		ba_attr = ctx_tb[NL80211_ST_CTX_INFO_ATTR_BA_PARAMS];
++		if (ba_attr) {
++			if (nl80211_parse_st_ctx_ba_params(ba_attr,
++							   ctx->dl.ba,
++							   &ctx->dl.valid_tid_bmap)) {
++				GENL_SET_ERR_MSG(info,
++						 "failed to parse DL BlockAck params");
++				goto err_free_ctx;
++			}
++			ctx->ba_params_valid = 1;
 +		}
-+		nla_nest_end(msg, ul_pn);
++
++		if (ctx_tb[NL80211_ST_CTX_INFO_ATTR_MGMT_SN]) {
++			ctx->dl.mgmt_sn =
++				nla_get_u16(ctx_tb[NL80211_ST_CTX_INFO_ATTR_MGMT_SN]);
++			ctx->mgmt_tid_valid = 1;
++			ctx->no_dl_sn_transfer = 0;
++		}
 +	}
 +
-+	if (ctx->ba_params_valid &&
-+	    nl80211_put_st_ctx_ba_params(msg, ul_tid_bmap, ctx->ul.ba, false))
-+		goto nla_fail;
++	/* UL Context */
++	if (tb[NL80211_ST_CTX_ATTR_UL]) {
++		nla_parse_nested(ctx_tb, NL80211_ST_CTX_INFO_ATTR_MAX,
++				 tb[NL80211_ST_CTX_ATTR_UL], NULL, NULL);
 +
-+	if (ctx->mgmt_tid_valid) {
-+		if (!ctx->no_ul_sn_transfer &&
-+		    nla_put_u16(msg, NL80211_ST_CTX_INFO_ATTR_MGMT_SN,
-+				ctx->ul.mgmt_sn))
-+			goto nla_fail;
++		if (ctx_tb[NL80211_ST_CTX_INFO_ATTR_SN]) {
++			struct nlattr *sn_attr;
++			int n_tids = 0;
++			int rem, tid;
 +
-+		if (ctx->pn_valid &&
-+		    nla_put(msg, NL80211_ST_CTX_INFO_ATTR_UL_MGMT_PN,
-+			    IEEE80211_CCMP_PN_LEN, ctx->ul.mgmt_pn))
-+			goto nla_fail;
++			nla_for_each_nested(sn_attr,
++					    ctx_tb[NL80211_ST_CTX_INFO_ATTR_SN],
++					    rem) {
++				struct nlattr *per_tid[NL80211_ST_CTX_INFO_ATTR_MAX + 1];
++				struct nlattr *sn;
++
++				tid = nla_type(sn_attr) - 1;
++				if (tid < 0 ||
++				    tid >= IEEE80211_ST_CTX_NUM_TIDS) {
++					GENL_SET_ERR_MSG(info,
++							 "invalid UL SN tid");
++					goto err_free_ctx;
++				}
++
++				nla_parse_nested(per_tid,
++						 NL80211_ST_CTX_INFO_ATTR_MAX,
++						 sn_attr, NULL, NULL);
++
++				sn = per_tid[NL80211_ST_CTX_INFO_ATTR_SN_PER_TID];
++				if (!sn) {
++					GENL_SET_ERR_MSG(info,
++							 "no UL SN for tid");
++					goto err_free_ctx;
++				}
++
++				ctx->ul.sn[tid] = nla_get_u16(sn);
++				ctx->ul.valid_tid_bmap |= BIT(tid);
++				n_tids++;
++			}
++
++			if (!n_tids) {
++				GENL_SET_ERR_MSG(info, "empty UL SN nesting");
++				goto err_free_ctx;
++			}
++
++			ctx->no_ul_sn_transfer = 0;
++		}
++
++		if (ctx_tb[NL80211_ST_CTX_INFO_ATTR_UL_PN]) {
++			struct nlattr *pn_attr;
++			int n_tids = 0;
++			int rem, tid;
++
++			nla_for_each_nested(pn_attr,
++					    ctx_tb[NL80211_ST_CTX_INFO_ATTR_UL_PN],
++					    rem) {
++				struct nlattr *per_tid[NL80211_ST_CTX_INFO_ATTR_MAX + 1];
++				struct nlattr *pn;
++
++				tid = nla_type(pn_attr) - 1;
++				if (tid < 0 ||
++				    tid >= IEEE80211_ST_CTX_NUM_TIDS) {
++					GENL_SET_ERR_MSG(info,
++							 "invalid UL PN tid");
++					goto err_free_ctx;
++				}
++
++				nla_parse_nested(per_tid,
++						 NL80211_ST_CTX_INFO_ATTR_MAX,
++						 pn_attr, NULL, NULL);
++
++				pn = per_tid[NL80211_ST_CTX_INFO_ATTR_UL_PN_PER_TID];
++				if (!pn) {
++					GENL_SET_ERR_MSG(info,
++							 "no UL PN for tid");
++					goto err_free_ctx;
++				}
++
++				memcpy(ctx->ul.pn[tid], pn, nla_len(pn));
++				n_tids++;
++			}
++
++			if (!n_tids) {
++				GENL_SET_ERR_MSG(info, "empty UL PN nesting");
++				goto err_free_ctx;
++			}
++
++			ctx->pn_valid = 1;
++		}
++
++		ba_attr = ctx_tb[NL80211_ST_CTX_INFO_ATTR_BA_PARAMS];
++		if (ba_attr) {
++			if (nl80211_parse_st_ctx_ba_params(ba_attr,
++							   ctx->ul.ba,
++							   &ctx->ul.valid_tid_bmap)) {
++				GENL_SET_ERR_MSG(info,
++						 "failed to parse UL BlockAck params");
++				goto err_free_ctx;
++			}
++			ctx->ba_params_valid = 1;
++		}
++
++		if (ctx_tb[NL80211_ST_CTX_INFO_ATTR_MGMT_SN]) {
++			ctx->ul.mgmt_sn =
++				nla_get_u16(ctx_tb[NL80211_ST_CTX_INFO_ATTR_MGMT_SN]);
++			ctx->mgmt_tid_valid = 1;
++			ctx->no_ul_sn_transfer = 0;
++		}
++
++		if (ctx_tb[NL80211_ST_CTX_INFO_ATTR_UL_MGMT_PN]) {
++			memcpy(ctx->ul.mgmt_pn,
++			       nla_data(ctx_tb[NL80211_ST_CTX_INFO_ATTR_UL_MGMT_PN]),
++			       IEEE80211_CCMP_PN_LEN);
++			ctx->mgmt_tid_valid = 1;
++			ctx->pn_valid = 1;
++		}
 +	}
 +
-+	nla_nest_end(msg, ul);
-+
-+	nla_nest_end(msg, st_ctx);
++	st_info->type = nla_get_u8(info->attrs[NL80211_ATTR_ST_CTX_TYPE]);
++	st_info->ctx = ctx;
 +
 +	return 0;
 +
-+nla_fail:
-+	return -ENOBUFS;
++err_free_ctx:
++	kfree(ctx);
++	return -EINVAL;
 +}
 +
  #define NL80211_FLAG_NEED_WIPHY		0x01
  #define NL80211_FLAG_NEED_NETDEV	0x02
  #define NL80211_FLAG_NEED_RTNL		0x04
-@@ -23157,7 +23342,7 @@ int nl80211_send_mgmt(struct cfg80211_registered_device *rdev,
- 	struct sk_buff *msg;
- 	void *hdr;
+@@ -20850,6 +21130,42 @@ static int nl80211_set_sar_specs(struct sk_buff *skb, struct genl_info *info)
+ 	return err;
+ }
  
--	msg = nlmsg_new(100 + info->len, gfp);
-+	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, gfp);
- 	if (!msg)
- 		return -ENOMEM;
- 
-@@ -23193,6 +23378,10 @@ int nl80211_send_mgmt(struct cfg80211_registered_device *rdev,
- 	     nla_put_flag(msg, NL80211_ATTR_FRAME_NO_STA)))
- 		goto nla_put_failure;
- 
-+	if (info->st_info.ctx &&
-+	    nl80211_put_st_ctx(msg, &info->st_info))
-+		goto nla_put_failure;
++static int nl80211_set_st_ctx(struct sk_buff *skb, struct genl_info *info)
++{
++	struct cfg80211_registered_device *rdev = info->user_ptr[0];
++	struct cfg80211_smd_transition_info st_info = {};
++	struct net_device *dev = info->user_ptr[1];
++	struct wireless_dev *wdev = dev->ieee80211_ptr;
++	const u8 *addr;
++	int err;
 +
- 	genlmsg_end(msg, hdr);
++	if (!rdev->ops->set_st_ctx)
++		return -EOPNOTSUPP;
++
++	if (wdev->iftype != NL80211_IFTYPE_AP &&
++	    wdev->iftype != NL80211_IFTYPE_AP_VLAN)
++		return -EINVAL;
++
++	if (!info->attrs[NL80211_ATTR_MLD_ADDR] ||
++	    !info->attrs[NL80211_ATTR_ST_CTX] ||
++	    !info->attrs[NL80211_ATTR_ST_CTX_TYPE]) {
++		GENL_SET_ERR_MSG(info, "required attributes are missing");
++		return -EINVAL;
++	}
++
++	addr = nla_data(info->attrs[NL80211_ATTR_MLD_ADDR]);
++
++	err = nl80211_parse_st_ctx(info, &st_info);
++	if (err)
++		return err;
++
++	/* drivers must copy @ctx for any deferred processing */
++	err = rdev_set_st_ctx(rdev, wdev, addr, &st_info);
++
++	kfree(st_info.ctx);
++	return err;
++}
++
+ #define SELECTOR(__sel, name, value) \
+ 	((__sel) == (value)) ? NL80211_IFL_SEL_##name :
+ int __missing_selector(void);
+@@ -21785,6 +22101,13 @@ static const struct genl_small_ops nl80211_small_ops[] = {
+ 		.flags = GENL_UNS_ADMIN_PERM,
+ 		.internal_flags = IFLAGS(NL80211_FLAG_NEED_NETDEV_UP),
+ 	},
++	{
++		.cmd = NL80211_CMD_SET_ST_CTX,
++		.doit = nl80211_set_st_ctx,
++		.flags = GENL_UNS_ADMIN_PERM,
++		.internal_flags = IFLAGS(NL80211_FLAG_NEED_NETDEV_UP |
++					 NL80211_FLAG_CLEAR_SKB),
++	},
+ };
  
- 	return genlmsg_unicast(wiphy_net(&rdev->wiphy), msg, nlportid);
+ static struct genl_family nl80211_fam __ro_after_init = {
+diff --git a/net/wireless/rdev-ops.h b/net/wireless/rdev-ops.h
+index 44a4255bbc03..824b606479db 100644
+--- a/net/wireless/rdev-ops.h
++++ b/net/wireless/rdev-ops.h
+@@ -1755,4 +1755,18 @@ static inline int rdev_abandon_st(struct cfg80211_registered_device *rdev,
+ 	return ret;
+ }
+ 
++static inline int rdev_set_st_ctx(struct cfg80211_registered_device *rdev,
++				  struct wireless_dev *wdev, const u8 *addr,
++				  struct cfg80211_smd_transition_info *st_info)
++{
++	int ret = -EOPNOTSUPP;
++
++	trace_rdev_set_st_ctx(&rdev->wiphy, wdev, addr, st_info);
++	if (rdev->ops->set_st_ctx)
++		ret = rdev->ops->set_st_ctx(&rdev->wiphy, wdev, addr, st_info);
++	trace_rdev_return_int(&rdev->wiphy, ret);
++
++	return ret;
++}
++
+ #endif /* __CFG80211_RDEV_OPS */
+diff --git a/net/wireless/trace.h b/net/wireless/trace.h
+index b0ff3cc4176d..7806a2edb26f 100644
+--- a/net/wireless/trace.h
++++ b/net/wireless/trace.h
+@@ -4702,6 +4702,40 @@ DEFINE_EVENT(cfg80211_st_evt, cfg80211_st_abandoned,
+ 		 struct cfg80211_bss **links),
+ 	TP_ARGS(netdev, links)
+ );
++
++TRACE_EVENT(rdev_set_st_ctx,
++	TP_PROTO(struct wiphy *wiphy, struct wireless_dev *wdev, const u8 *addr,
++		 struct cfg80211_smd_transition_info *st_info),
++
++	TP_ARGS(wiphy, wdev, addr, st_info),
++
++	TP_STRUCT__entry(
++		WIPHY_ENTRY
++		WDEV_ENTRY
++		MAC_ENTRY(sta_addr)
++		__field(u8, st_type)
++		__field(u8, dl_tid_bitmap)
++		__field(u8, ul_tid_bitmap)
++	),
++
++	TP_fast_assign(
++		struct ieee80211_st_ctx *ctx = st_info->ctx;
++
++		WIPHY_ASSIGN;
++		WDEV_ASSIGN;
++		MAC_ASSIGN(sta_addr, addr);
++		__entry->st_type = st_info->type;
++		__entry->dl_tid_bitmap = ctx->dl.valid_tid_bmap;
++		__entry->ul_tid_bitmap = ctx->ul.valid_tid_bmap;
++	),
++
++	TP_printk(WIPHY_PR_FMT  ", " WDEV_PR_FMT
++		  ", sta=%pM, ST type=%u DL TIDs: 0x%x, UL TIDs: 0x%x",
++		  WIPHY_PR_ARG, WDEV_PR_ARG, __entry->sta_addr,
++		  __entry->st_type,
++		  __entry->dl_tid_bitmap, __entry->ul_tid_bitmap
++	)
++);
+ #endif /* !__RDEV_OPS_TRACE || TRACE_HEADER_MULTI_READ */
+ 
+ #undef TRACE_INCLUDE_PATH
 
 -- 
 2.34.1
