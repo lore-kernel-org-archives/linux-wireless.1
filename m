@@ -1,74 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207703;
-	b=l2hawtzkFz89dytfhpRgLy9LO1l0HwMlDk2jSZZWxFcq721a5jsLpi5Ofhc713Jo+TLy
-	 BN2yf/VRvQ9tAt/sa7iICyuK5V00xCEj2zKCLRQA9bd0jOY4yCBAHKJg4FgPmFDZZj4Ps
-	 pLuwvc/wEH/7WiDExgLEbxRBM48gRn3i+ALEZsH3Ua9T8TxxNXHVyamjdtF3zIhKi37KG
-	 Pn6iAgo+yIx9QOhvNVd0i0S30lnP6VyNPaBQbVxFPOCoolssFqYJfmQw4Jxh6s2NCEHq3
-	 75utDDBwzCG4I6hOP2NcRj5LUMvmUCfgYaRjmxr3oZaRkwkAoA3wltUwmDPI9PGP15g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207703;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=hKVYPb7VKgFBKhqjikv9I8k1SBZ0DSN8FD6JIJR4t3g=;
-	b=XKH3eTndW6xlsyw0jUmdk/lE2oxtKQLdsJ1pHB+moliU33yIrJJ0eMMtVnOHP1FMUdZ9
-	 F+bXc44IXMHF8ddJ9EwBAMqk2eYwIoYICqRBlNUReFV/sQxQuu7/AJ3uSblVIKTqEaZYP
-	 SvFp7PrV6PWBziIL47bNnbwq6fwcjQkJJY5+Ig+9z1xciP0sqzLa3SoVPxPDAGKBOoyOt
-	 f5bigc2YbiT/Hvwy5UiMZg3Q2sSpJD0NuLXwLsg1U5/FZsv6IUIBoN8+aoT1T47hy2bjJ
-	 AzF3wEUtmgMOw4U19j6sFJANvq50G0w7e3sY18t8J8/1rPycruvKFPQzPtcQ5cP2ptg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jDXt58LM;
-	arc=none smtp.remote-ip=188.68.63.102
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.40
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796208115;
+	b=5muuJlIUk/kp7pzywQCSE5llpya9w19Cbq9mEIlXl5J2lvMteuLsphQ+jTahfhX8HXFB
+	 k6PEnDHVzljx9FegPtrZhS7sQgacCMX/1uBgXW7i7w+RFq7dh0avJTt+u7YiCScyKsU/g
+	 FhhMMKtRQ1maQeuvDmOI7J66h3wLsPPfhdGCclhRD9dqMllVY3TF7lyyyN1+Z6vo0bj0y
+	 t0OIWsvvIj+PItOhSJijjporlWX1XjqK3zAQEnEyTx3927KvKv94cMPognaRkwC8MYUG7
+	 q1uD6+uQ/Wnq+3FeeyPhDW3+aGPJDWoRNhfM7hBn1jeNqUz2CigTsLWCbSYsSvk7b8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208115;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-OriginalArrivalTime:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:Content-Type:
+	 X-MS-Office365-Filtering-Correlation-Id:X-SET-LOWER-SCL-SCANNER:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=a4b8ztE9dYU0+QJOtiDgGlypG4ceAuHBoRxzz/NL6SU=;
+	b=JRJXhyiyZ1tdnPv0qYAq/aN7VXnyxzeYJkjHFc4YITg4XtJMoaoTaKSCg4OX86oEnfKU
+	 NMoyZlHltQQS2441BSDG3hzwYo6NweLZPofel9cynPu0oBIGb1rWBCl1kHhzDLQ0IFpA4
+	 z5nF0UTDs6484Vqn4qbFAVD+lo8TaZ7QsHkEgs6CYvuM92SGpxGL2pjq3ag7vdgamhDfr
+	 befWGLwtnk0JQVjeqFWyEWtawp1spsYbUZ7HhEEpjaMhHBQS02us6viGp6uHVKhNtsxR5
+	 ftqwnZIyiqbu37PsNh8KhNqU3Qrsk9b1DMHTwbj+A3BsJF7AxIKAOnVlHrThujB9ijg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=leica-geosystems.com;
+	spf=fail smtp.mailfrom=leica-geosystems.com;
+	dkim=pass header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=n2Xo2J0O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.40
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013040.outbound.protection.outlook.com [52.101.72.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975FC606A32C
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975FC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68955606A32E;
+	Wed,  2 Dec 2026 10:41:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68955606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=leica-geosystems.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=leica-geosystems.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jDXt58LM
-Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jfYzf4zdrz6L4Y;
-	Wed,  2 Dec 2026 11:34:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796207694;
-	bh=E39+9HGTyQCdqmNjJI+imnGib+p1wrVhw+CJWWOEpII=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jDXt58LM716tYDzE958wdoj15i7+564EZE2Znbro617095VNoitj+AT/kA/MN+6c4
-	 JK/emUjS4eXiuRWRmEUe7R3emrBGQShRIwbPJweXTJ87sVJODZbwqgjTiJkxRj8YZR
-	 I6iFx7gZXzaT+CL5uw1aKKddhTr2Ju4M0SwdJOpd/Iorvjftgd1onuCS9ISnDkJt/x
-	 qjghUv4edW1ZyPVdkEAFrJhJvKmafkZ1jL22OrwIBl9jY5q5T6BxFI8WaFncVJd5Qp
-	 SnjDAp0xCJtc7IHmGKsOxnf6+libiJkQddaM8pSbFKZaXw5FrD33iqF98/b8vwhprT
-	 jwi+8vATQO8mg==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jfYzf4C2qz4xpj;
-	Wed,  2 Dec 2026 11:34:54 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jfYzb1xtdz8vLJ;
-	Wed,  2 Dec 2026 11:34:51 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3F1045F9D2;
-	Wed,  2 Dec 2026 11:34:33 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
-Date: Wed, 2 Dec 2026 11:34:32 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=leica-geosystems.com header.i=@leica-geosystems.com header.a=rsa-sha256 header.s=selector1 header.b=n2Xo2J0O
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=TUxPt+25sE1+KbSl/KEnONfiOvBt9o4WyPptTFzKCRC42bebCmfmPTlb1kktaDsd5WmnpWb0ERoeay9InD/qXb8/ANVLUSJxr2zLBoWPLbQFyK5mSV/+wRqRd8n4jIxKcHdTJLShZNOOZtVzkBG84wwjbduT3IHz5Vm2XJPFctU8VTuCJsaz5o3u0fwjS3Vq82yd2rATSK5zhYk9P7vDJ5ANxlAu8nIJvDn2lPtX7hYF4+ldN/Z89pXf/6qVNAbwZksFJdN0rJvK0Dgv+ccGvBkjWD4q0NcDR57YgesCC47DVJT0ZDSMAQO1AZwzt9kP+MiyoRlTFF1N1bUAfHYa1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=a4b8ztE9dYU0+QJOtiDgGlypG4ceAuHBoRxzz/NL6SU=;
+ b=oqS8ogBjr9ZqHJTFpyPXH9d5vZ6MgLjVrGQsKP8zcZ1GY3+FUVC+ThlIRTw7sMwyfMLLpC0cZTCJ6W+iX+hl8k0MT8QAniiVqL77wbNDux4aycN61OMrH8zpiC+ejhjgo6b7hmP038i8xfrNQSGAVDVp+N4a+HnijvDrVkzRuv5+FPk2XoI0pcjmHNNmAA/4tvHuMyVx3IpkEKaVhzFKw1gfpiPv6eAbC64CpgNJEhDMCgeiw1r25eF6/nN6iFUsS8MrcP92pBZF79KXAvXbGDrhzLqQtDlcYBghO6DoG3enZAUEL7FfkoaU3p5ExM5XnLxBNUgI0OYBzhA7BO6/LQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 193.8.40.99) smtp.rcpttodomain=vger.kernel.org
+ smtp.mailfrom=leica-geosystems.com; dmarc=pass (p=reject sp=reject pct=100)
+ action=none header.from=leica-geosystems.com; dkim=none (message not signed);
+ arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=leica-geosystems.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=a4b8ztE9dYU0+QJOtiDgGlypG4ceAuHBoRxzz/NL6SU=;
+ b=n2Xo2J0OErcBgnOEfo1CJAlptf0cIhUDg8kEoJLzYVUUyuxeeSWAG5szf38eFFeGmJDaxpdWjH93pk9+SgOtSeMonhWuQ2wUIaTxuziLE68+zXS/W9RNewUrPT8EyNe+FSp1iS5uhQ/Z19JNogJQZJu4AeIavbJtHaGws7z/26k=
+Received: from DUZP191CA0042.EURP191.PROD.OUTLOOK.COM (2603:10a6:10:4f8::6) by
+ PA6PR06MB10533.eurprd06.prod.outlook.com (2603:10a6:102:51a::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 10:41:46 +0000
+Received: from DU2PEPF00028D09.eurprd03.prod.outlook.com
+ (2603:10a6:10:4f8:cafe::7) by DUZP191CA0042.outlook.office365.com
+ (2603:10a6:10:4f8::6) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 10:41:46 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 193.8.40.99) smtp.mailfrom=leica-geosystems.com; dkim=none (message not
+ signed) header.d=none;dmarc=pass action=none
+ header.from=leica-geosystems.com;
+Received-SPF: Pass (protection.outlook.com: domain of leica-geosystems.com
+ designates 193.8.40.99 as permitted sender) receiver=protection.outlook.com;
+ client-ip=193.8.40.99; helo=hexagon.com; pr=C
+Received: from hexagon.com (193.8.40.99) by
+ DU2PEPF00028D09.mail.protection.outlook.com (10.167.242.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.662.3 via Frontend Transport; Wed, 2 Dec 2026 10:41:46 +0000
+Received: from aherlnxbspsrv01.lgs-net.com ([10.61.228.61]) by hexagon.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Wed, 2 Dec 2026 11:41:46 +0100
+From: Jie Gu <jie.gu@leica-geosystems.com>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Catalin Popescu <catalin.popescu@leica-geosystems.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jie Gu <jie.gu@leica-geosystems.com>
+Subject: [PATCH v2] rfkill: gpio: initialize GPIOs according to default-blocked
+Date: Wed,  2 Dec 2026 10:41:43 +0000
+Message-ID: <20261202104143.2801921-1-jie.gu@leica-geosystems.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -78,116 +108,105 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
- linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-To: Cristian <cristianpacheco@protonmail.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Cc: "linux-mediatek@lists.infradead.org"
- <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>, "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>,
- "cristianpacheco@fastmail.com" <cristianpacheco@fastmail.com>
-References: 
- <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179620767375.838540.13207874751641022316@mxe9fb.netcup.net>
-X-NC-CID: zkSrVe02pJr0vz0m+P77ZKKg+RKjVUESr/G4JKQfKyiAMDO6grk=
+Content-Transfer-Encoding: 8bit
+X-OriginalArrivalTime: 02 Dec 2026 10:41:46.0291 (UTC) FILETIME=[BA6CF830:01DD8249]
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D09:EE_|PA6PR06MB10533:EE_
+Content-Type: text/plain
+X-MS-Office365-Filtering-Correlation-Id: 6e85123b-7aba-41f7-869a-08df5060dd22
+X-SET-LOWER-SCL-SCANNER: YES
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|61400799027|36860700016|23010399003|42112799006|82310400026|376014|261102123227099003|260925021911599003|56012099006|10067099003|260925022911599003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261028144727099003|261021121427099003|261026140227099003|5023799004|260925021311599003|261009223027099003|11063799006|18002099003|16102099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	nM9u74tOJ/KwHhrt1w77oMyc4a8Ynfaog6f3jIzVtyc7wWwkgCat8MqDsXr0+3YqpwDTG7YDHa9NosTrYJVW8KsMx2qk7DpwuDwclEYQAYGMmPurOHPu1fU1ROLVWRVz6eYn09sVLOLCjAXDiZuf+uWQPcgKJVtd1D0hZoJWazwb/Wl+ZAvpUpSwgO4/7ieOgwMxSuj6n3xSyAmQUOB/jmZxqhFYhlbrWlk8Uba/6oNLP1N+dpPPB5tBHTP2FZ2BBED2NYMWOY+wNCcTVNGRot3YppsKd8XcwyeGqQUhFw/8z0yp+LQMaFN/SoSwOhwd/X2qQmcThJPG8TAcg3rzr+nTgzhShYBfXwuPTnXRjH4eqgxf3R8Z6W+2s9R5YpAAP09PzE5Vd/YvR6HfetjXmAymKIaXMC2d+PjgAbE02JOfKiG6M5YKOOr4fPiIzzMF57guCASsiaUpcXoLsWA3J5zbS6idDxTa7ONC90MFITHrW9X6KRYgO2T+9z6cUokRNsW28dNDkvnhlWmOqZhWRmbcSAup3UqsLEoolfJvhQrU0yQDor2M0gQnb2K+S4MjVTIFaIifRSGTDSx/rDnmTXZCHnfMR8RwYqT7nPhhPU+rz31eCFOQmCYBMlYmCPsE0mewDuguI0ERJAevS83QeFdEZ1VHg9Cvp+V8M/EsDFM=
+X-Forefront-Antispam-Report:
+	CIP:193.8.40.99;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:hexagon.com;PTR:ahersrvdom51.leica-geosystems.com;CAT:NONE;SFS:(13230040)(61400799027)(36860700016)(23010399003)(42112799006)(82310400026)(376014)(261102123227099003)(260925021911599003)(56012099006)(10067099003)(260925022911599003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261021121427099003)(261026140227099003)(5023799004)(260925021311599003)(261009223027099003)(11063799006)(18002099003)(16102099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	FQGXwjUV/DbIRhvAYZEpABRdVq44wkkVYahHKjDjhxS2rk/vVCWIAN4E6jtRQ4vqS3iOw3riJfaxgzuWhAc/eSiwjTa8QlrrIAMMKqle3kDUjz2hJMbyY3uyEMILRa4DXTq0tHFzolz7V2UtdZ2gguzf2LoTaztxSxAGVIXKx33ozvh8SP8muRTEg84LHZmtYJISnLDd6p7qZYrwqtmTz0n6VggZgTD+2N2XFQFaDbLMWNGpI/BkUKKiq4DG7GXCxpw17vdtu+hTRigXFf11xj4OGRBXfw8kzp+IiVYeiDeF3dvNovj8x2huPs92Md4LWINDv3RyNA7tu7lMkm0qXm3LYNpToMJPDHYAJ+h0SFtylflJuAt2+KbqvBs/KmRfP6bRlK6YPWuEJHtCc7XgbZHH/F7KpS/5Y+vubmgu5emChP7tc65TwIQi4dMZwDcv
+X-OriginatorOrg: leica-geosystems.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:41:46.5566
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6e85123b-7aba-41f7-869a-08df5060dd22
+X-MS-Exchange-CrossTenant-Id: 1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1b16ab3e-b8f6-4fe3-9f3e-2db7fe549f6a;Ip=[193.8.40.99];Helo=[hexagon.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DU2PEPF00028D09.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR06MB10533
 
-On 12/1/26 04:09, Cristian wrote:>
-> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
-> MT7925 can no longer transmit reliably: on 6 GHz it associates and
-> completes the 4-way handshake but never gets an IP (almost every TX frame
-> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
-> heavy retries. Downgrading only the firmware fixes it on the same
-> kernels. The same new firmware works fine with the 6.18 LTS driver.
+When default-blocked is present, rfkill_gpio_probe() initializes the
+software state to blocked but configures the GPIOs to the unblocked
+level.
 
-Thx for the report. In case there is no reply here soon, please report
-and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
-for a revert while  describing the problem, as this from what I should
-not happen, as explained in
-Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+rfkill_init_sw_state() does not invoke the set_block callback and marks
+the state as persistent, so registration does not normally synchronize
+the GPIOs. The radio can therefore remain enabled while rfkill reports
+it as blocked, until userspace toggles the state.
 
-Ciao, Thorsten
-> Hardware / software
-> -------------------
->   Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
->   Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
->              [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
->   Driver:    mt7925e
->   Distro:    Arch Linux
->   Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
->   Regdomain: MX (6 GHz LPI, 12 dBm)
->   AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
->              WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
->              (WiFi 6E and WiFi 7) work fine on the same APs.
-> 
-> Firmware versions (as reported by the driver)
-> ---------------------------------------------
->   linux-firmware 20261019 (good):
->     HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
->     WM Firmware Version: ____000000, Build Time: 20260813113118
->   linux-firmware 20261124 (bad):
->     HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
->     WM Firmware Version: ____000000, Build Time: 20261016233029
-> 
->   Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
->          mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
-> 
-> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
-> -----------------------------------------------------------
->   kernel           firmware   result
->   7.3.5-arch1-1    20261019   OK
->   7.3.5-arch1-1    20261124   BROKEN
->   7.3.6-arch1-2    20261019   OK
->   7.3.6-arch1-2    20261124   BROKEN
->   6.18.65 (LTS)    20261124   OK
-> 
-> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
->   signal: -44 dBm
->   tx packets: 21   tx retries: 210   tx failed: 15
->   tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
->   NetworkManager stuck in "getting IP configuration".
->   Packet capture on wlan0: DHCP Discover/Request frames are sent,
->   zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
-> 
-> Broken case, 5 GHz (control, 5785 MHz):
->   Association and DHCP succeed, but TX is degraded:
->   7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
->          rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
->          tx packets 53 / tx retries 305 / tx failed 7
->   7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
->          tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
-> 
-> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
->   tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
->   tx failed: 0, ping to gateway 0% loss, ~3 ms
-> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
->   tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
->   tx packets 45 / tx retries 29 / tx failed 0
-> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
->   tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
-> 
-> Since the receive side works and only TX is affected, and since the
-> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
-> this looks like an incompatibility between the 20261124 firmware and the
-> mt7925 driver in recent mainline (possibly TX power / rate control,
-> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
-> 
-> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
-> packet captures are available on request.
-> 
-> #regzbot introduced: linux-firmware 20261019..20261124
-> 
-> Thanks,
-> Cristian Pacheco
+Initialize both GPIOs using !blocked, matching the existing set_block
+callback and the initial software state. Preserve the existing behavior
+when default-blocked is absent.
+
+Fixes: 2882bf7dd4f5 ("net: rfkill: gpio: allow booting in blocked state")
+Signed-off-by: Jie Gu <jie.gu@leica-geosystems.com>
+---
+Changes in v2:
+- Use the author's full name.
+- Add the Fixes tag.
+- Add testing details. No code changes.
+
+Tested on our product board running 6.16.12:
+- With default-blocked, verified that the radio remains disabled
+  after boot and rfkill reports it as soft-blocked.
+- Verified that unblocking and blocking toggles the radio correctly.
+- Without default-blocked, verified unchanged boot behavior.
+
+v1: https://lore.kernel.org/all/20261117032059.3946777-1-jie.gu@leica-geosystems.com/
+ net/rfkill/rfkill-gpio.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/net/rfkill/rfkill-gpio.c b/net/rfkill/rfkill-gpio.c
+index 20cb432dfb85..0951554046df 100644
+--- a/net/rfkill/rfkill-gpio.c
++++ b/net/rfkill/rfkill-gpio.c
+@@ -97,6 +97,7 @@ static int rfkill_gpio_probe(struct platform_device *pdev)
+ 	const char *name_property;
+ 	const char *type_property;
+ 	struct gpio_desc *gpio;
++	bool blocked;
+ 	int ret;
+ 
+ 	if (dmi_check_system(rfkill_gpio_deny_table))
+@@ -147,11 +148,13 @@ static int rfkill_gpio_probe(struct platform_device *pdev)
+ 		return -EINVAL;
+ 	}
+ 
+-	ret = gpiod_direction_output(rfkill->reset_gpio, true);
++	blocked = device_property_present(&pdev->dev, "default-blocked");
++
++	ret = gpiod_direction_output(rfkill->reset_gpio, !blocked);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = gpiod_direction_output(rfkill->shutdown_gpio, true);
++	ret = gpiod_direction_output(rfkill->shutdown_gpio, !blocked);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -161,7 +164,7 @@ static int rfkill_gpio_probe(struct platform_device *pdev)
+ 	if (!rfkill->rfkill_dev)
+ 		return -ENOMEM;
+ 
+-	if (device_property_present(&pdev->dev, "default-blocked"))
++	if (blocked)
+ 		rfkill_init_sw_state(rfkill->rfkill_dev, true);
+ 
+ 	ret = rfkill_register(rfkill->rfkill_dev);
+-- 
+2.43.0
 
