@@ -1,79 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176096;
-	b=h3U4EAdAePOOzXCtSUBH0Ve+4aB0m5l4yY6HcPCKg1ZBFfHDcirGplh03ARO/qEhMlm+
-	 dHt+/60yN/mTCU5EmhyxLszYS6Bycl28Lwh8nXwnUHztoZuKGTyg22vBiidhjREAY199s
-	 sbqBu0XYX6uDQ8cIr8q27et+IPa2o6HKqgeQ4tWW8iwcugjnYvvGqCXrkFlDjGqnjpKdz
-	 y6866T/5nqEIQQCwXQiZy4K++emDBC9G66yTh6n4yHCbgzL4FrIKnkcnxI/Wvf5WQtk6O
-	 zNdqpHWs9PUhdv9RFmMJnPR2Fg/CszkJ7de16Jx2jVod8vxfPw0EgnAVP9uPXwv8DNg==
+	t=1796176409;
+	b=x8i9Nu7jw6jH1jsU1t5ynHJX7ACeOuNUM2Firti+KeXZ0KJw7xzlHM+nsUX6zfTwl+rQ
+	 GPizIB45Y8th4MFmDJp5HSZz2OaUCUNazAjzW08BcG0pPq9vZRwhXshQguxC5CFpNCeFA
+	 nZbS+12A59DNFz4Q5fI2hOKRaTWnJ5RtWa9ZRCy3mdL6vltkhMli9RNGQD7O7SB622wYW
+	 cdCRlk5thVPL9aumnx6d8oG1l+F+P0z63jV/m/r/Hm+jFCnBdjETF/usrBnbvr7cJTCeO
+	 kChgELlVnUtOI995JDBreX1pOpQqMic8HkhXGrrL1INusYrwyaoz7DR97KsApDmmRfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176096;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=PuGd9Y2sQ73sI5gcDPBCn4diCZsxI3CDmSNxtXnRG7U=;
-	b=euEhj5h9pcFsn5Nr2a5E212AKdCGyA8tUJFiMOn0vg4J+HNeeEK6Za03POi4NHEsXT+5
-	 wj/7zSLBB6oOn45HLEPkwQOW8iILSdrjorA3VgHFmpUZOvs8WhPiU74EaDkmpqB0rMzeP
-	 BkYwHE55VfjeogITQ3enrOswAopDZ0X7vG9lkaBWGcCJLGRrtOy2f4aW3SHYK/RfaEwRp
-	 tZTZ/93jZ5NVYNE6OHzhSNnuZoahwlUc64yhC6BUMVrpw/x0ODw8lSaghN+ylmBxdwKiK
-	 Vp0cV7AHKVBeLancuosgBxlqVsC4KBC3NXp7komqvUXYjqEfWOLibUL2jzhrPcJnjLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176409;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
+	b=DK2mLS/+HDh0CPSdXtLSOFObAy63CldWFoDlGjMuIMKXnn5PgXCVcdYjj3SNKuElRcBM
+	 nVrYazwEQ33PvW+MkUEnZed68aXQ46O1CJ/9n9f8zDDN69Vq/pHfwQmbaFmQdHSakUlP5
+	 xpF+7wmmlTKaN9zBGHDd8kIFGOeNHMaffyXoZlCIGTxo4yZmJ7lJ+1USYMmiZsqq6dX0m
+	 1ktEWETzaV5ycRnODxgqcY6HZ70Hg6++6IqVBc0DxRgKq1/+g5hUI/XSdcAi/A69JHRNg
+	 KZpQSb+A9Hk2z1u3gy+jL6wjGLJXtG4SuCKM0XofIHCSPHZ23V6Vb85JCR6Fbk0OHsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FFunBfut;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hT8dED6J;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="QhRdC//A";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3F15606A31A
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 01:48:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3F15606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E8B606A32C
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 01:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3E8B606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FFunBfut
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B21mBbX5543211, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796176091; bh=PuGd9Y2sQ73sI5gcDPBCn4diCZsxI3CDmSNxtXnRG7U=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=FFunBfutkHrm0yJlIQmfx/D6SeJIZosmwvUWf3P7rsbyIxsh9PmzgNCn87cQppBx3
-	 90sgwvSFAxsYiBZOqxEyrJBGsZP4agQvGJigHLctE6Oo58YPt1RcHGgS07Xgfc8LAZ
-	 bunXSaxi0WUj1vh2sseXLBKBfetDgB97IjcN0qOaZI7nCFl8r7qbc8K9b6q4F+8nSm
-	 1TlNsxoQP+dwaR0URmz2lRUNQ1LFL0lqKOXGFM0KddWKBJUWKDrNycK1tCpADNNTSq
-	 n9m6kyIrgzGvVsIIzFTP8cpixXekhoeQPzPKj+yh2cXK5DFliQ/DmozhQElxKzB1VB
-	 WEW2KNjWAY8Sw==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B21mBbX5543211
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 2 Dec 2026 09:48:11 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 09:48:11 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 09:48:11 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Wed, 2 Dec 2026 09:48:11 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Artem Dinaburg <artem@trailofbits.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: RE: [PATCH] wifi: rtw89: usb: cancel TX URBs on probe failure
-Thread-Topic: [PATCH] wifi: rtw89: usb: cancel TX URBs on probe failure
-Thread-Index: AQHdgdH54FklFnFSdkWw3Vot6FtntrdI+ckQ
-Date: Wed, 2 Dec 2026 01:48:11 +0000
-Message-ID: <9515171c935b4f3989a9b693e953c328@realtek.com>
-References: <20261201202421.32470.11331.01-rtw89-usb-probe-tx-anchor-patch@trailofbits.com>
-In-Reply-To: <20261201202421.32470.11331.01-rtw89-usb-probe-tx-anchor-patch@trailofbits.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hT8dED6J;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QhRdC//A
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B1NWKaB2858731
+	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 01:53:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=; b=hT8dED6JjSWp9gdP
+	N+VlX+5DrXYYqWSAZMDFaDNC7ms0tYW4Gxf5DuFUmnje14NCarLKUbAjgblRT0lt
+	lz9koYRNy5v0SmTLpekt6CqjRwHkUVVFWGba/LXu49C1zGVDerR1xSI6u6HyKOyS
+	WIixq36EEmTHfU71am8Ur0kQkECayIuj+H/p95xocHShVCL0fD3OVWpKgnQmqtuA
+	iovzil0epndMcxebhcKhIiGP3xazgUG9tv/EQq9IVlspeRvX/tTASdCiV065lKt0
+	Dn44S2tTc1vz9qI/dpapY3+i0HQlY7ReMYd0tRuq1rguxl3xCCgCqouDGFrcN0xO
+	i2Rx7g==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9h4v9-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 01:53:26 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so9858026a12.3
+        for <linux-wireless@vger.kernel.org>; Tue, 01 Dec 2026 17:53:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796176406; x=1796781206; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
+        b=QhRdC//AUuSPo4szn499iyWl9GyV+wRuiQiuTZgYYviLKJ66potimJwPNejrc6wXpg
+         T5FJYHXytmG0JM9Lt9zHcECHE72tWRneFSsOV52jWrMlJsSZfAKplw8kOokvI8aOZlZm
+         oy3XmcKF09/fiL18rrnt6APLJVH7OV0EixiftDlmPpWLCWZyGKHQWmu8Kz7xDLw7z/jK
+         wPkhKDuEtRd2Le84chNdQ0Y46IUvw/RXYi4XbISVOTHedOC4xXkCKCdO86IOZpToXm8c
+         m0wtcSFb7gLurl2oikUsZMVc6jB6NRiTitrEFa02Re0CFIf5CYm+ZvrxkNj8fg4Mqo3I
+         lngw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796176406; x=1796781206;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YVJxS2NjS/sJQDpuA/OVXi7NtlZNmFYG8Rf+7Ovup3k=;
+        b=0GQBMpxzDJBrI9RGqjfUCibIuPW/XITzzqWX7Qa7TnIBFE9I9Fg2SJcLekASW42kdr
+         7846thvAQAUQLWUe8uvMov9uNM9uJOQKmZZx1zpEFrAjRDOABSlhzoHlTEEw+CdfSDLK
+         Y+qNXlKsbgtNY+0WxgiZuvD2wgVL2nd7vc/giCVZ6NfPtTf3JRr2NUv1k+F1StbwL7aL
+         DGhvXCcH63/Nzdl56ZDsFb35WdcTfz7eldecg7tg1h0XGMk+c1rk5LqPpdCZlnLeyrfj
+         TMOP4N2Khg7ZgrRqnUeJgZaaCUsuviEkmyl8t4GBcx4yIaHYp3TDmqg40FWpTVyJ9evZ
+         2w9g==
+X-Gm-Message-State: APuU4Z+GLcHqU3zth1nsQD7oq2ZFgUpZOxM7M8BGASg0bCFatzBnlrVO
+	XRMOaG52Gblpm1thRg+7XZwSoopEK+faCziL8awPOtSSo1q+LEBrxkY+S9P1v/8Sov4qC0xSKs8
+	qQcKyOsMm3PeWvweBp7qCXfqzfyjqQxhv8bWhlGvLZzFSxih+qtqYzvPL4YbCKbOXSkocKQ==
+X-Gm-Gg: AZFdTZdkzM9m9EciwEUZeOS+QnDFLUYxDcRmC0X+Sh25joCpESCkG4WEWqYaWx5s+AA
+	qx64BSfVnZrKN6pOzChxhNjsE6xq5Sb2KxAU3Vsj13BnW1877up3dfxs+z5lGe8JjvF0JpXVDcf
+	Y+X7ZPs26aLDdjCHbL4OeVSqRxTKp3XJe9uDctAYrG/VNRoixQwj6hhLH9c4AZyNJJ0Rm6iJM0i
+	FRriDe4IMMzIPy226u+rWIgl6OIgWeLyXG/uTcdXWWWsOsaH+musctrjTTbfVYL8elwFoIt4Gsd
+	sxIw4Uthh9xMQeEG8dAF//u1fnJ0V8Yg2+gvTjH5tZRIl7Xlh/37kUPDBKpMREt+r9TeHFwKs2y
+	awNfBu1dEQ4hi9VDYOnJ7iUwY4CbrCsSZ3RVAdRY1l/6Zbev0CjiavCaJ0PJDaON+aIX5wxJQKk
+	iWOpFpW03F6hVaGDCO/8Ek5xA65VRZCuEis88T/WycIew=
+X-Received: by 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43466985637.22.1796176405667;
+        Tue, 01 Dec 2026 17:53:25 -0800 (PST)
+X-Received: by 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43466953637.22.1796176405006;
+        Tue, 01 Dec 2026 17:53:25 -0800 (PST)
+Received: from [10.133.33.61] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c8707792e8sm21236618b3a.7.2026.12.01.17.53.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 17:53:24 -0800 (PST)
+Message-ID: <833718a6-b964-45a2-9e69-acf98bd24de6@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 09:53:19 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,16 +113,199 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-next v4 00/14] wifi: ath12k: add initial Wi-Fi 8
+ support for QCN9575
+To: Madhavan Ganesan <madhavan.ganesan@oss.qualcomm.com>,
+        Johannes Berg <johannes@sipsolutions.net>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Jeff Johnson <jjohnson@kernel.org>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>
+Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
+        ath12k@lists.infradead.org, linux-kernel@vger.kernel.org,
+        llvm@lists.linux.dev
+References: <20261124-wifi8_qcn9575_bringup-v4-0-1f5b87ece6a3@oss.qualcomm.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261124-wifi8_qcn9575_bringup-v4-0-1f5b87ece6a3@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: EyCxuVybCZoADl4m0vhIjeVqk5weEVlg
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAwNyBTYWx0ZWRfX1IDBNKqnzpoB
+ d1d8IvT67aJIxVEKI4wM+LAe0JYrCoidfnikUqM9nZaGwwP9LPVxDdrcC4mgigFcF8L0W9lOoTr
+ JGOfS0+cUidn1LrqM7/MM2GQ04Kj0M0=
+X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0f7a16 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=stkexhm8AAAA:8 a=VwQbUJbxAAAA:8
+ a=1XWaLZrsAAAA:8 a=JfrnYn6hAAAA:8 a=BwtDmdOm_RcmM6cCN5sA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22 a=FO4_E8m0qiDe52t0p3_H:22 a=pIW3pCRaVxJDc-hWtpF8:22
+ a=1CNFftbPRP8L7MoqJWF3:22
+X-Proofpoint-ORIG-GUID: EyCxuVybCZoADl4m0vhIjeVqk5weEVlg
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAwNyBTYWx0ZWRfXwVzNKZZkDgVC
+ 1wFrKOd/31LSx6k1LVVdYEsORROZDcHBPfq+1usFijxGqt5RWAPkYhf/GNVc5aofOo+8CbX3tSb
+ bof9l+sR8Chx2XLBStPKRLILRIJwx/ZU1fXgQ0v0m5gxzld99N+1M7qF6NEXqRgKbZGz0bdSZ4l
+ z7ANfh1zK2PeFyqPvfIfj0RZp0wTMkZ64PlRsEKXyjGmw+a8QcbjIynqQkr0Hru6lZNs83RJebX
+ qME+PWBAGEYsM/a8UOaf4HbhODKXSxPvpTbgnlCA+KbmF8NQ84gTE9bDiO2VrLRGhCLxTUO/N2V
+ lCFRrr0QMXjZUYF8eFRASMNroFggEg2BkYoqxJKelY+cQIfItLIQfpBDTQQIoZEA0hXoSnLQ2bT
+ ONVhqE9GxBSUQZhLakBAXtUwWr6XCk0KlPzRmKhvlzv/pvQW8A8yfmiiOm8n4U1cd+H9FFhMorV
+ 7T7JInw7EX8Lpk0Rm1Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_05,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
+ malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020007
 
-Artem Dinaburg <artem@trailofbits.com> wrote:
-> Chip information setup can leave firmware TX URBs pending when USB probe
-> fails. The error path then frees the USB private state while those URBs
-> still reference its TX anchor.
->=20
-> Cancel pending TX URBs before core teardown, as the disconnect path does.
 
-At probe path, there is no transmitting data. How could a TX URBs in flight=
-?
-Can you point out which point causes KASAN report?
 
+On 11/25/2026 12:43 AM, Madhavan Ganesan wrote:
+> QCN9575 is a Wi-Fi 8 (802.11bn) PCIe target that represents a new
+> hardware family distinct from the existing Wi-Fi 7 devices (QCN9274,
+> IPQ5424). It supports 2.4 GHz, 5 GHz, and 6 GHz bands across upto two
+> radios.
+> 
+> This series adds the initial bring-up scaffolding needed to register
+> QCN9575 with the ath12k driver. No protocol-level 802.11bn features are
+> enabled yet; the goal is to establish a functional base with the new
+> ATH12K_DEVICE_FAMILY_WIFI8 family tag and a dedicated wifi8/ subdirectory
+> that follow-up series can build on.
+> 
+> Patch 1 moves the PCI window register constants from pci.c into
+> per-device structures, so Wi-Fi 7 and Wi-Fi 8 can each define
+> independent window layouts instead of sharing one fixed set of
+> constants.
+> 
+> Patches 2 and 3 extend the shared QMI layer: a larger WLAN config
+> message to describe the CE and service pipe count QCN9575 requires,
+> and support for downloading an extended firmware binary.
+> 
+> Patches 4 through 12 introduce the wifi8/ subdirectory with its own
+> Makefile, followed by the hardware scaffolding: hw_params, HAL
+> register table, HAL ops and descriptors, unified firmware image
+> support, MHI channel/event config, CE and service pipe map, WMI
+> resource config, and hw ops.
+> 
+> The final two patches integrate QCN9575 into the driver: a mac80211
+> ops skeleton is added and hooked in, and the series closes with the
+> Wi-Fi 8 PCI driver scaffolding. QCN9575's device ID is intentionally
+> left out of the PCI id table in this series, so the module builds and
+> links cleanly but no physical device can match and probe; the id
+> table entry lands in the follow-up CP/DP series once the device is
+> actually functional.
+> 
+> Each patch compiles and links cleanly on its own; where follow-up
+> patches fill in callbacks, stubs are used to keep the tree
+> bisect-safe.
+> 
+> This series has been boot-validated on internal firmware version
+> WLAN.WBO.1.0-01410-QCAHKSWPL_SILICONZ-1 together with the remaining
+> Wi-Fi 8 enablement patches (CP, DP setup, MAC datapath) that complete
+> device bring-up; those patches will be posted as a follow-up series.
+> 
+> In addition, each ath12k driver patch contains Tested-on: tags for
+> existing platforms where it was verified that there are no
+> regressions.
+> 
+> ---
+> Changes in v4:
+> - Dropped patch "dt-bindings: net: wireless: add ath12k wifi device
+>   QCN9575" per Krzysztof's review comment.
+> - Link to v3: https://patch.msgid.link/20261118-wifi8_qcn9575_bringup-v3-0-9875d2a3953f@oss.qualcomm.com
+> 
+> Changes in v3:
+> - Replaced u32_replace_bits() with a plain AND/OR in "refactor PCI window selection to per-device layout" to fix a build failure.
+> - Link to v2: https://patch.msgid.link/20261118-wifi8_qcn9575_bringup-v2-0-d81a3046290e@oss.qualcomm.com
+> 
+> Changes in v2:
+> - Addressed sashiko's review comments in patch "refactor PCI window selection to per-device layout"
+> - Link to v1: https://patch.msgid.link/20261112-wifi8_qcn9575_bringup-v1-0-3f30fbc2bb69@oss.qualcomm.com
+> 
+> To: Johannes Berg <johannes@sipsolutions.net>
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Jeff Johnson <jjohnson@kernel.org>
+> To: Nathan Chancellor <nathan@kernel.org>
+> To: Nick Desaulniers <ndesaulniers@google.com>
+> To: Bill Wendling <morbo@google.com>
+> To: Justin Stitt <justinstitt@google.com>
+> Cc: linux-wireless@vger.kernel.org
+> Cc: devicetree@vger.kernel.org
+> Cc: ath12k@lists.infradead.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: llvm@lists.linux.dev
+>  
+> ---
+> Madhavan Ganesan (14):
+>       wifi: ath12k: refactor PCI window selection to per-device layout
+>       wifi: ath12k: add extended QMI WLAN cfg for CE and service pipes
+>       wifi: ath12k: add QMI support for extended firmware binary download
+>       wifi: ath12k: add Wi-Fi 8 directory and base module scaffolding
+>       wifi: ath12k: add initial Wi-Fi 8 hw params and init helper for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 HAL register table and hal init hook for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 HAL ops and descriptor definitions for QCN9575
+>       wifi: ath12k: add unified firmware image support for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 MHI config for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 CE config and service pipe map for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 WMI init for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 hw ops for QCN9575
+>       wifi: ath12k: add and hook Wi-Fi 8 mac80211 ops skeleton for QCN9575
+>       wifi: ath12k: add Wi-Fi 8 PCI driver scaffolding for QCN9575
+>  
+>  drivers/net/wireless/ath/ath12k/Makefile           |   1 +
+>  drivers/net/wireless/ath/ath12k/ahb.h              |   6 +
+>  drivers/net/wireless/ath/ath12k/core.h             |   4 +
+>  drivers/net/wireless/ath/ath12k/fw.c               |   8 +
+>  drivers/net/wireless/ath/ath12k/fw.h               |   1 +
+>  drivers/net/wireless/ath/ath12k/hal.h              |  10 +
+>  drivers/net/wireless/ath/ath12k/htc.c              |  18 +-
+>  drivers/net/wireless/ath/ath12k/htc.h              |   8 +
+>  drivers/net/wireless/ath/ath12k/hw.h               |   5 +
+>  drivers/net/wireless/ath/ath12k/mhi.c              |   4 +-
+>  drivers/net/wireless/ath/ath12k/pci.c              |  46 +-
+>  drivers/net/wireless/ath/ath12k/pci.h              |  11 +-
+>  drivers/net/wireless/ath/ath12k/pcic.c             |  27 +-
+>  drivers/net/wireless/ath/ath12k/qmi.c              | 484 ++++++++++++++++++++-
+>  drivers/net/wireless/ath/ath12k/qmi.h              |  73 +++-
+>  drivers/net/wireless/ath/ath12k/wifi7/ahb.c        |   6 +
+>  drivers/net/wireless/ath/ath12k/wifi7/hal.h        |   9 -
+>  drivers/net/wireless/ath/ath12k/wifi7/hw.c         |  14 +
+>  drivers/net/wireless/ath/ath12k/wifi7/pci.c        |   4 +
+>  drivers/net/wireless/ath/ath12k/wifi7/pci.h        |   8 +
+>  drivers/net/wireless/ath/ath12k/wifi8/Makefile     |  10 +
+>  drivers/net/wireless/ath/ath12k/wifi8/ce.c         | 404 +++++++++++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/ce.h         |  13 +
+>  drivers/net/wireless/ath/ath12k/wifi8/core.c       |  31 ++
+>  drivers/net/wireless/ath/ath12k/wifi8/hal.c        | 434 ++++++++++++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/hal.h        | 171 ++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/hal_desc.h   |  88 ++++
+>  .../net/wireless/ath/ath12k/wifi8/hal_qcn9575.c    | 124 ++++++
+>  .../net/wireless/ath/ath12k/wifi8/hal_qcn9575.h    |  15 +
+>  drivers/net/wireless/ath/ath12k/wifi8/hw.c         | 250 +++++++++++
+>  drivers/net/wireless/ath/ath12k/wifi8/hw.h         |  14 +
+>  drivers/net/wireless/ath/ath12k/wifi8/mhi.c        |  70 +++
+>  drivers/net/wireless/ath/ath12k/wifi8/mhi.h        |  10 +
+>  drivers/net/wireless/ath/ath12k/wifi8/pci.c        | 105 +++++
+>  drivers/net/wireless/ath/ath12k/wifi8/pci.h        |  11 +
+>  drivers/net/wireless/ath/ath12k/wifi8/wmi.c        |  57 +++
+>  drivers/net/wireless/ath/ath12k/wifi8/wmi.h        |  13 +
+>  37 files changed, 2510 insertions(+), 57 deletions(-)
+> ---
+> base-commit: 03b7c601b6e314115015a57061f5b377afe13190
+> change-id: 20261112-wifi8_qcn9575_bringup-a76e76a1361e
+> 
+> 
+
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
