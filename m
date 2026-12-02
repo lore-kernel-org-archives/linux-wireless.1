@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240773;
-	b=sxBQauudBfqY+eCzGx4BEkFkQ6c2Jqb1YSd7vI3ojtSgGQ2FZe2DB81L58wTEenWUPFb
-	 WxDsnaobRMq4Kj53VsHBuvjn0gkRC6WFSO+arK+L7BGzDs1wYrNJ+Vtnuhk9H8iY6E25R
-	 Bs+ZtJTY88zRgwVyl9VeFMwERmber4GmRfoFNCclnYw6T6BiEisi/XNj2DjVmPA95VjqY
-	 Nc2k5ENUAX/1OjX5/LWUgOUTM0+jb9f7/H/ni9AcPlugb5MpyUcLxwJ5qImkZy800qDD1
-	 gmFhEzb4hZ+miysLWv2Wns8JFQz8S96R2jH47NtDC6hyKrGbsrxzNtWJIfdAqqLwyGw==
+	t=1796240774;
+	b=msmEr08bKI2YOaY8Va3yaLYik0wlF7ik79evobGC0pW5r3bT8caQEwDbF7NgkTPW57Ao
+	 ZCJ9Nut2AQPcVNBBsEDkVvdE+S8Frohl5pEdvlPZP56mQwr/Bj3nERa1ZKPmdFW1DIWDJ
+	 Rvg2Gq/XW2tos0bqz6Cj/hm21+hyHUwWCusRDoQkVUP1M4+KvZz9nXylDgWl4mpZ/HPjn
+	 b8+Ft+pR03FFrQIuYcvjpNvA5lxDfEFmIdGwYz6ZcX3Yd05BCBVG3axgutHgFxgAAvf8j
+	 cAXWQsMccRVqnh8OwHuhvqPk1M+5Av2BebJY08KxijWmZUwQCd1ECzeBRwIRT2FopHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240774;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=PF77GFZZQLgW8SSIuGTEHPXjSiEdeZ1lsERACIemzjM=;
-	b=VGqtq43KeUDDUILkdLtaUuF2q4ZA1d6n2C7OEa/KmTvv9RtUU2ZzGe3EVX7tqqPax03M
-	 Iv9jNnp8mNSR17GsPGnVbERbJUj9NYFyzuYxTGd/vydQMrn94yOZCDzXmBf22XTmtj1yU
-	 B23669yyfxGYbYtIHkkEagN0auSBJ8Q09/8soEDizneRhC74L4Kv/SqFda5QKvrt4CvhN
-	 9YxS1ORll63hRaBmwkmEbjqEqCLfYdjMuCkqPmbCR+L5OdWKPGLysitcCnwETxME1JLyG
-	 kj5Y6Wbqnd/i2xp4rb7uQh8cCZTHVZBu7n572BAduR/NPNO6h7q+QS3DStMpmNswexw==
+	bh=mFbarUnT5Cth2Pm+/avfUF8Tapw+bzryQe20C1rCbTA=;
+	b=hgcz/v6GunAxYPyc2ERsAnNaNpGHLiIGL0ueiaVZZWApWR1KMiHM6Z/a1FlcXV0J4vAU
+	 svqOhlqkrzAH/Wi3xStWcduPpf9MQOoTg17Beb73zE051blyLQUYl1j9OAoGbFrkD0Pxv
+	 8TyryX3Qpsp9TwgHzvIH4S4BY8DEzCf0mi72TyNUfBhnRTBKYwaL+BkHmNNiMIThTss1a
+	 1XVio9CL53krBD/xt3Pe6m42OdmdQCXDOddlFh6U/XPt+VGXKIJS5O7oXIu+LBrZBm03q
+	 7gINvAq2NzNZu+UjwnK+CetbB318cnbDlGzRypP5choQ4E4t7X/5Nj+XyqeqkORM8qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=huxuatLh;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmJqrtE7;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E440B606A322
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 19:46:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E440B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A21F606A32C
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 19:46:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A21F606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=huxuatLh
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mmJqrtE7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796240774; x=1827776774;
+  t=1796240775; x=1827776775;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=PF77GFZZQLgW8SSIuGTEHPXjSiEdeZ1lsERACIemzjM=;
-  b=huxuatLhFyfFU6EkQOTmWWbBVBWfM5v+MO07HZT+505iS2bpRbkq0rmq
-   ZEZfRpTwCqOnezbyJ0Jf767PLLVU9wkPATpPTvuYtwu0hJmBoXVIqf2mF
-   623LzsiursBdSkBsQUyo832DCnvUGIYFk3PllYDREmTObadWT4cIp8T13
-   FRq5qPssYUuinrbqr5+F5fb4EvwM7yuu92QbgLm423ExKfPiKbqywR43U
-   bcmnLJRc2C0u1h1Upunn33ETEX3SEdPIpN76Zh0hcsgZIfFP/NsgAqA5e
-   sxyFiQsUrweborqfgkC1Rs5VN2q0dyf9XqUqmjZjS3ULqWwLTkj2dKtYh
+  bh=mFbarUnT5Cth2Pm+/avfUF8Tapw+bzryQe20C1rCbTA=;
+  b=mmJqrtE7Nl0I+uI0zPdBo+Sx+MJpSJAH8M4LexXjvAitM7TgLu7ugFtw
+   AsAlzv6GKOdwYudXFLUamFZn9UFv9kEaXVL7oMjGuqZ/wF6icAUfPmWpl
+   L0zODyEMsYhbhOk2rVhTkTjRhzz7Qz11yp1HyeIZwUqabiipJ20gOZcgL
+   crDyX6QhEzrmxvOb9ppicS5NY24dQ/Rg/rOUlWrVKdNNvxKEYIf9eXuAf
+   sUgIV9Btw7fjnUT3qk1jW+nW63MWQb/Q+xdVHTr4XUeLFbPE4X9pOKXbL
+   t6nNxGMBUaoH7l6azLYbMdo4JtYXpa+rBX3DJXHaDrJX68d4ElGtr80hf
    Q==;
-X-CSE-ConnectionGUID: zFnynVbeTI63+GUw/OjKhQ==
-X-CSE-MsgGUID: +7WV6onrQJeHplyg3SkzPA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182846"
+X-CSE-ConnectionGUID: PYLjU8xBQ3O8b4IZXUOgTQ==
+X-CSE-MsgGUID: 1+BqZe8URCWHGOkYE/d00Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5182848"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5182846"
+   d="scan'208";a="5182848"
 Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:11:59 -0800
-X-CSE-ConnectionGUID: lsnCDM/oQcuF8LMcwNQLMg==
-X-CSE-MsgGUID: 2/AeFYKiSG289sjjOZFiOg==
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:01 -0800
+X-CSE-ConnectionGUID: 0D2gwsTBSWm9szjL/fs40A==
+X-CSE-MsgGUID: zewQRWOnQaCuuXNFljZ8bA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13396178"
+   d="scan'208";a="13396181"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:11:59 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:12:00 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
 	Benjamin Berg <benjamin.berg@intel.com>
-Subject: [PATCH v3 iwlwifi-next 01/15] wifi: iwlwifi: mld: handle CIP key installation
-Date: Wed,  2 Dec 2026 21:13:35 +0200
-Message-Id: <20261202211131.29627ac6d98f.If45c315ae6b9e1b221c2dc042ef29f9c42a34108@changeid>
+Subject: [PATCH v3 iwlwifi-next 02/15] wifi: iwlwifi: mld: enable Control Integrity Protocol support
+Date: Wed,  2 Dec 2026 21:13:36 +0200
+Message-Id: <20261202211131.db006108421a.Iefa46c4cd4ae5256f496ad4454898fb9f76da260@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
 References: <20261202191349.1163340-1-miriam.rachel.korenblit@intel.com>
@@ -85,81 +85,76 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Berg <benjamin.berg@intel.com>
 
-The CIGTK and pairwise key needs to be installed with the corresponding
-flag when CIP is in use. Add the logic to set the correct flags and
-install the CIGTK in station mode.
-
-For AP mode, ignore the CIGTK installation. The firmware will never
-generate frames that would need to be encrypted.
+On new enough hardware, the feature can be enabled. However, it is not
+yet fully supported so hide it behind a debug configuration. Also add an
+option to tell the firmware to use UHR trigger frames (which can be
+protected) instead of RTS for the initial Control frames (IFS).
 
 Signed-off-by: Benjamin Berg <benjamin.berg@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- .../net/wireless/intel/iwlwifi/fw/api/datapath.h  |  2 ++
- drivers/net/wireless/intel/iwlwifi/mld/key.c      |  3 +++
- drivers/net/wireless/intel/iwlwifi/mld/mac80211.c | 15 +++++++++++++++
- 3 files changed, 20 insertions(+)
+ .../net/wireless/intel/iwlwifi/mld/mac80211.c   | 17 +++++++++++++++++
+ drivers/net/wireless/intel/iwlwifi/mld/sta.c    | 12 ++++++++++++
+ 2 files changed, 29 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h b/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h
-index eddf13325df9..78c991719c28 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/api/datapath.h
-@@ -676,6 +676,7 @@ struct iwl_scd_queue_cfg_cmd {
-  * @IWL_SEC_KEY_FLAG_MFP: MFP is in used for this key
-  * @IWL_SEC_KEY_FLAG_MCAST_KEY: this is a multicast key
-  * @IWL_SEC_KEY_FLAG_SPP_AMSDU: SPP A-MSDU should be used
-+ * @IWL_SEC_KEY_FLAG_CTRL_FRAME: key is used for CIP
-  * @IWL_SEC_KEY_FLAG_ASSOC_ENC: use this key for (Re)Assoc Req/Resp encryption
-  */
- enum iwl_sec_key_flags {
-@@ -689,6 +690,7 @@ enum iwl_sec_key_flags {
- 	IWL_SEC_KEY_FLAG_MFP		= 0x20,
- 	IWL_SEC_KEY_FLAG_MCAST_KEY	= 0x40,
- 	IWL_SEC_KEY_FLAG_SPP_AMSDU	= 0x80,
-+	IWL_SEC_KEY_FLAG_CTRL_FRAME	= 0x100,
- 	IWL_SEC_KEY_FLAG_ASSOC_ENC	= 0x200,
- };
- 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/key.c b/drivers/net/wireless/intel/iwlwifi/mld/key.c
-index f2c87f830ba3..74b483783de8 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/key.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/key.c
-@@ -19,6 +19,9 @@ static u32 iwl_mld_get_key_flags(struct iwl_mld *mld,
- 	if (!pairwise)
- 		flags |= IWL_SEC_KEY_FLAG_MCAST_KEY;
- 
-+	if (key->flags & IEEE80211_KEY_FLAG_CIP)
-+		flags |= IWL_SEC_KEY_FLAG_CTRL_FRAME;
-+
- 	switch (key->cipher) {
- 	case WLAN_CIPHER_SUITE_TKIP:
- 		flags |= IWL_SEC_KEY_FLAG_CIPHER_TKIP;
 diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-index 898e376e2979..a7530e01f8c0 100644
+index a7530e01f8c0..821cd2d2a73b 100644
 --- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
 +++ b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-@@ -2211,6 +2211,21 @@ static int iwl_mld_set_key_add(struct iwl_mld *mld,
- 	/* Will be set to 0 if added successfully */
- 	key->hw_key_idx = STA_KEY_IDX_INVALID;
+@@ -304,6 +304,18 @@ static void iwl_mld_hw_set_nan(struct iwl_mld *mld)
+ 	hw->wiphy->nan_capa.phy.he = mld->nvm_data->nan_phy_capa.he;
+ }
  
-+	/*
-+	 * In AP mode (i.e. when there is no STA and the key is used for TX),
-+	 * simply do not install CIGTK but claim we did. Currently the FW will
-+	 * never generate frames that would be protected with the CIGTK, so the
-+	 * key does not need to be installed. However, these keys require HW
-+	 * crypto so we must return success to mac80211.
-+	 *
-+	 * Note that if we start to install it, we will also need to update the
-+	 * bcast/mcast stations to set the correct CIP MIC delays when stations
-+	 * join/leave.
-+	 */
-+	if (!sta && !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE) &&
-+	    (key->flags & IEEE80211_KEY_FLAG_CIP))
-+		return 0;
++static bool iwl_mld_is_cip_supported(struct iwl_mld *mld)
++{
++	if (CSR_HW_RFID_TYPE(mld->trans->info.hw_rf_id) != IWL_CFG_RF_TYPE_PE)
++		return false;
 +
- 	switch (key->cipher) {
- 	case WLAN_CIPHER_SUITE_WEP40:
- 	case WLAN_CIPHER_SUITE_WEP104:
++	/*
++	 * There is no D3 rekey support for the CIGTK,
++	 * this can be enabled once the firmware fully supports the feature.
++	 */
++	return false;
++}
++
+ static void iwl_mac_hw_set_wiphy(struct iwl_mld *mld)
+ {
+ 	struct ieee80211_hw *hw = mld->hw;
+@@ -432,6 +444,11 @@ static void iwl_mac_hw_set_wiphy(struct iwl_mld *mld)
+ 	mld->ext_capab[0].ext_mld_capa_and_ops =
+ 		IEEE80211_UHR_ML_EXT_MLD_CAPA_ML_PM;
+ 
++	if (iwl_mld_is_cip_supported(mld)) {
++		/* The hardware does not need any delays */
++		mld->ext_capab[0].cip_supported = true;
++		mld->ext_capab[0].cip_capabilities = 0;
++	}
+ }
+ 
+ static void iwl_mac_hw_set_misc(struct iwl_mld *mld)
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/sta.c b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+index 6122a7dab811..cfdf7c1baaaf 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/sta.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+@@ -509,6 +509,18 @@ int iwl_mld_add_modify_sta_cmd(struct iwl_mld *mld,
+ 	if (sta->mfp || mld_sta->sta_state < IEEE80211_STA_AUTHORIZED)
+ 		cmd.mfp = cpu_to_le32(1);
+ 
++	if (sta->cip) {
++		/* Always add padding when soliciting protected frames */
++		cmd.mic_prep_pad_delay =
++			u8_get_bits(link_sta->cip_cap,
++				    IEEE80211_CIP_CAP_MIC_PADDING);
++
++		/* But skip adding it inside our own protected frames */
++		if (!(link_sta->cip_cap &
++		      IEEE80211_CIP_CAP_PROTECTED_CTRL_FRAME_ONLY))
++			cmd.mic_compute_pad_delay = cmd.mic_prep_pad_delay;
++	}
++
+ 	switch (link_sta->rx_nss) {
+ 	case 1:
+ 		cmd.mimo = cpu_to_le32(0);
 -- 
 2.34.1
 
