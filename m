@@ -1,95 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232344;
-	b=bb7pl+eGNxBwgiXZ+DnUa/s0TsYbytUTC288B8Z5MI6FG/vLXCRIecPTpyrtKy0sZ9cz
-	 vP1g/kYHISpuRj30EqcqH+vAmJAyf+WZgDizpy9mlppHNSZQLHKXZ2pJC+tOkazC4Hf3j
-	 T/0DscmrxJ+2uTArlpVKbx212iGm9R5YkhHEr1Kk0uc5AnNP6c7YPwuFc662r18osrsAU
-	 VXf0L0T+edDahMB7cN2GZnrPi4OLrKwM+FkQQ3QqA2lBL31xzmYAvgxPKIBT2Hd/1SF0B
-	 LfKB+ERAJ8hojMyivgY9sWWHGtV6YPm+R7AND90CkGiJvfI+g3t1+kwde15lduxztrQ==
+	t=1796232989;
+	b=LSxTnqitgwW7iU9i1m4cGh1vqwgi02ljRkP2b3tXj7ruxQM+BpXdjLVvH3yQjDbK13qu
+	 hRrwyGhFb5MLMa1KCVe32wD2g98NFErI7lN01FdtIGsrLP4rV6B/mamh31wEy0nQoy0np
+	 cmFXaKjWzBQdn5HKkZUTeQFKv2lDZYpb5G2nwg7k3dUVb3fdRrj0w1WMGOPHSKB8cnybZ
+	 WKFjYIW3d6NL2xU7cLgvnWrvLLej95sZ1PGCfGoK4FMrFibJiZEFsKV6lOHtZmlw3e2Af
+	 m2W9aCt545m9B4z454loe9QiWTHjmBembde5OImoHcd1reK1Qrdgps6aGbst6u8kV1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232344;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=T2Qc5mrMtSdQ0Amfgw9fbBKt/N9GDXfXuu9xWOma2Ts=;
-	b=RmX13rmWhZZtaKbapR69jh5kItHs+qXxOlp/rjXplCDlpYbKSIyCf5NSJ9/rdj8Zdx/w
-	 d9auFn+PIcZNM7twgTBVm39AiiX63qPFyHGavvVfRLofBGWldIFve1O1NYkFxZZcCxRab
-	 Xgp+yjx1o+jU14YAO5RJEkziHZDflkIyOSN5SmOmDP3vIcSGe1W/Yib9nYqE11igAAk1D
-	 lt1LIcQfvc3rJZwyJG09ebtui9uSAcg9YE5cFVWNoAS+LVnNNY++J4DdEZplvuY1zE+Fx
-	 vWFTOaQ+1hCO8KoImTK+h1V+JffLBEpZIG9GAwF1dq6D+ZSPUyMI+zlasuf//4lJLVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232989;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=6SHExthSGA3HacWSLKw4NIy27bzW5FgOF+lk8rIUuxE=;
+	b=aR9D+bJ+WBNdYhKZJ4Jvo/Z3M9wzBztNJXDQaP8MocwHJhNQWVfobloOchkDjKWPmVlc
+	 eaJ6BBqkDDn7kFdflbm9MGjujyyEm9VZSlSq1IIGQrwNIMa1HsdNHqOBfNS/IzmZ5jmkF
+	 t0gV2iyT+KrMAZdk1yETu8RVu92a4uy+FQEdVx01RLXPwY2Pv9fJFZvr6MNqGJrAv0FBn
+	 d9wbo1ALjuJ9FopC2778HU7eAOOnVYpC8iKlD8VcwARh4WbqEEu3QMl4yju6g8zXnNjdn
+	 /aW5CS3VpDz4022kTT+XobAvwgYjv1saF3tZD/Q4wQ1hXGmhfRHlDO00mUm55nPXloA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ac/7TwQJ";
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pMzTo8eQ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZrOvI67l;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2376606A31A
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 17:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2376606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BA1A606A322
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 17:36:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BA1A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ac/7TwQJ
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f045b921caso77003805ad.3
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 09:25:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pMzTo8eQ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZrOvI67l
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2HaOYd951040
+	for <linux-wireless@vger.kernel.org>; Wed, 2 Dec 2026 17:36:27 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	6SHExthSGA3HacWSLKw4NIy27bzW5FgOF+lk8rIUuxE=; b=pMzTo8eQFJJEHCFf
+	qfX+zelSIm9hVJpVxaovmct8ZQvk1qe5vHlt7VuHkZeUb8TYfWT6jZdEW4yz4V4/
+	caqx2Kxk9H+laEAs+Xja9yDhiaBqzlM7WreWzf9ek/twT74evmTt3IRgSODLZXW7
+	eb2snDQxXEqL3G5RGJUhIA2jTPr/M3G4SzQmdBQPKQJbX5O8tNDLim/gssUChSV1
+	BKFqAzLRFZVLjV4yr13OIb6CGgZLSxYLwBsN7rr/wGjXdz7xsBJO+0oRpA7Dhm2u
+	vng5Ie4zV8zw9eOxQ4uD1GeYom+E1dyxS12YA9Al8ionPzDQzYHfK6/RT3alc8bt
+	HUFszg==
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jamyp8vrd-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 17:36:27 +0000 (GMT)
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b5b37993ecso8779776c88.0
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 09:36:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232343; x=1796837143; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796232986; x=1796837786; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=T2Qc5mrMtSdQ0Amfgw9fbBKt/N9GDXfXuu9xWOma2Ts=;
-        b=ac/7TwQJFRBlZ2zZO7g/tELE1hZD4vimPFGbED7s/+QVUDQ4NgNVsEIHMRtI6WkOn2
-         EF5wXZtRoeb2+39BS2jwGwDxw2dAuCAEyIrLqmBUVeJ2eWl3cxjaXS0wmieEh5GG1Y90
-         D3qGTdLuEMIynQO/G9xQKRmpMtL4VB9O9iaP6I/rLFl90wNtr+Cb3qJHu4QeCBx12WQF
-         W+c8au3t1DHEsNcoESPKpvue1ACoKLfGXiaHOixqAF8xhHaIQzrz4XI06RQJhfZZIS3p
-         bLUfnI77DHq02TMXO7douKIfkt6EIDoK5Tkk/bGBsM2HQTkrZMvRiE4z9SPYkJAQhmZr
-         LOlA==
+        bh=6SHExthSGA3HacWSLKw4NIy27bzW5FgOF+lk8rIUuxE=;
+        b=ZrOvI67lK0GKOEE0UcNSz4xbmrgmjndc7wO2ypCk7LDOezy+zx7JjxyLQsONfW+Gis
+         O0gdx0MvgIDEl3uzB7F/aq6uipuX1ZzrOcxB4/7onr8abk8XD7lQl1PpXi3Vlx8uHyFO
+         JlFr6jDnoX/uM4s9lvHuWCX+uX4L+kUB119C6fu1/DoozdW4bPcpSdsazQ47/1OafkQG
+         Gynt/j/sXFDlkED/lpqXdFq1bEgdkDvVmAOxyfeSAxUSi5a6F5ERkGIfdZp51ixq+7e/
+         6C6HkKM/mwoGIyhVoeJn3vDQHHpaJh3hHeF4iAV5HRSpmJcncJjLorvNjZc1iQLnUtBf
+         p7mA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232343; x=1796837143;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=T2Qc5mrMtSdQ0Amfgw9fbBKt/N9GDXfXuu9xWOma2Ts=;
-        b=F8ThBx+1CkvViJDfDYAMniSVS78ysyGlpJ43PFmQ7GETy70IEQb9Rlx8Jm/S3wIY4Q
-         DY3ty6bIOfrApgjiZ7zJcW075KkFxKxu6QsmTP2wJ+oZsGpSXnfGX196+9G2GSFXbKM6
-         7heWIrMcJJ+MWQO8bsrdBsQ/xdn/nxmRkW8eB+mFIxx06QbUQFYTDKAnM3DnJIzi+Ci8
-         iZcMYwpLmMPT9Nf7f2mGXCXKnbuxyIMKQQ7whny/C6faNpU45BbfjMteZZPROTTmE+dr
-         3pRrLkYMmyz14tlrKfCxildaK5VLyB/oqMsNMyoUaVERgJYT2fhlP/8KHdZzXk3IMQs1
-         Wu2g==
-X-Gm-Message-State: APuU4Z/eAoNo7odV0vEXlN5KOQYzYSYK6dIGJiabkGMusQur0ozXyLcI
-	091vvKSmX8iUO7SVii+ZoWFSs4wA/DvCGgwoDJUvRpFLGulqqUxWu1P5
-X-Gm-Gg: AZFdTZcHTxWY78JP5nfX/guLv6Y01t5iJXwAoEEayjqul2agQjuLM9VfwJne424lZdj
-	ctX+K/jb6gtQVWTA7T47c8ATZ0rkoXnUwviUyYn1+5CtIvEnY7AZTduJM9UCBGz03XYxmWRr7S6
-	c+Tee5/nLWmZAjkzWnUwl+ObZbCM0IEJK+D19+RMt4Fc3H9FedL8LPh5+agzi47rPFwXcz7wwZq
-	cEH8PDFKa3iF2c1XOq+Lruo37rK4KOKIqsovzVOS/FNAjSWuIktyzuG+WPO/TSqYeiquKmLNXd+
-	ezbSl3kWIPzdHJYOWlsvx63nDFEKrR5Z4H6pjzOKnBy1z0VTGHS4wKwBc3a7oq9nqedbe3s7Lan
-	bU3h3r4qeaBCAkan0N9XTs9O9oj5144h7vh9V7wWxbP7uQ2Vi+hCp5vu4fbjdOBPhW+2XfuPeJV
-	y0FcXMKKjKaWAl2wtLhJrNzwKQleTbBmHBYZfIVPAXdWKmibZC4sLTheq4JVBOs+YkNVwq8ZHIF
-	DRocF8Tr/bR/vpEJVJ+HDR7sfo71Sj+cU36lo6f2StuxfTTl7ORcmhgMuq3xeEAZrabWg8TGrQo
-	lNDFnjHLqRtljoI6k3e4im4QvZgWW1oN2kxMaTQxXgpGLIwUMSuvL/5KDWKzNmKZQv4ZViveZ66
-	JjefxJkdqsk0UD9u1KAFSSg==
-X-Received: by 2002:a17:903:b4b:b0:2e5:4604:c375 with SMTP id d9443c01a7336-2f03f1b6f40mr418274515ad.48.1796232343104;
-        Wed, 02 Dec 2026 09:25:43 -0800 (PST)
-Received: from acemagic-m1 ([2401:7400:c804:b668:2cb0:9e6f:8e7d:c2f1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b58fce71sm153199695ad.45.2026.12.02.09.25.41
+        d=1e100.net; s=20260707; t=1796232986; x=1796837786;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6SHExthSGA3HacWSLKw4NIy27bzW5FgOF+lk8rIUuxE=;
+        b=sdIyAj/pdNTVCE+6XJ7QQ6ssPP1zmHaZGHrYBAZ7M0eVrJfXrxJqnjeErnNyfux2rP
+         4FTcFsDvavC3qLsepwGFFqdjF2AOGKb6TA2g5DR+hVWso8qZNWRNVQYFJ661xdBcNUSO
+         y3eyi5fLkeId7ynBpOsdwWzGYuRWgIEn5iVIDsy6A3B079rlDtqSs5ULY2G/YouUKtp7
+         9pQ+B5oMWQdtQHO7FM1gM4QFaOVGBoEiLxKWIjUxpJZERl8n60Rfb0GOg347Hc6Lacg7
+         3psYywiKD+DnHc1YEoyE1jVWMceofwAQrZEkn5Ij25NFyakOBKqLhtmz8PRyJSNVZQ8A
+         D25A==
+X-Gm-Message-State: APuU4Z9n2S6AxncXe1/W6L4x3m/ht7kIDzb9+eN29IuiXIsnag3NmvUa
+	7jzjMPhutb8DG7C1soE1n1xCPYF59vszUEsGeYg0aM94Kx/tvG+p1BMWD+9QUsh26+oEnZxFV8x
+	i7F/HlBkrA5hPHcY3Fisip0U/HVYAWVDE80ZmRGgZ1I84x/VippL8vHNXZeH4KNmvfqhrvA==
+X-Gm-Gg: AZFdTZf99eD9xHtnSx3uxAG3GwNXeaATBuBDKenaSo7Fd4TqlImGav5DsU3WuQj4Q1X
+	JVZWaDam6VXex+xs5xFPjcYJYIHbd9nOcar/eUCpA16xyJ1ClfmKkbskUmR2EYxv3F/FnhkblFq
+	w3vQdQYnO3J+bk+/vvKiPw7O++g/E0LjEnr92OsFDbSipIU6Za5FcHEHEaaXJ+XpCd6Ib40tH4w
+	E90fKB1oCxyUGQilm6p7WAeI1/fhZSDgdKnGDJ6Ij1aeD6GRnj/4k1gOMZyuUiQbbKgn731hVbX
+	yD/KbYIbQRWMlrVd7sjuSBh3BIxPn0LqL0NFZbKzxW4Esl/8+G1WUjvPEch6acYHzpWkE1ewC0E
+	pI1IhC5DlInEK1mXbRMcC7v0hEORHhNguz2zzaPbTEWd0Jjy+DpWXI8ZI1c8x303TM6e1r1+NJc
+	x9d5sKO5ckcLf8TcVver24j6wtijdh
+X-Received: by 2002:a05:701a:844d:10b0:1b5:888a:a1ab with SMTP id a92af1059eb24-1b5888aa35bmr26658974c88.15.1796232986301;
+        Wed, 02 Dec 2026 09:36:26 -0800 (PST)
+X-Received: by 2002:a05:701a:844d:10b0:1b5:888a:a1ab with SMTP id a92af1059eb24-1b5888aa35bmr26658944c88.15.1796232985652;
+        Wed, 02 Dec 2026 09:36:25 -0800 (PST)
+Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55681301asm94714471c88.8.2026.12.02.09.36.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:25:42 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH rtw-next v7 7/7] wifi: rtw88: 8812a, 8821a: respect peer A-MPDU size limits
-Date: Thu,  3 Dec 2026 01:24:59 +0800
-Message-ID: <20261202172503.1699801-8-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202172503.1699801-1-hjf3108@gmail.com>
-References: <20261202172503.1699801-1-hjf3108@gmail.com>
+        Wed, 02 Dec 2026 09:36:25 -0800 (PST)
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+To: Jeff Johnson <jjohnson@kernel.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Orel Fichman <orelmz@gmail.com>
+Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
+        "Claude Opus 5.5" <noreply@anthropic.com>
+In-Reply-To: <20261128-ath10k-txbf-disassoc-v1-1-c714edd639a3@gmail.com>
+References: <20261128-ath10k-txbf-disassoc-v1-1-c714edd639a3@gmail.com>
+Subject: Re: [PATCH] wifi: ath10k: reset TXBF before taking the vdev down
+ on disassoc
+Message-Id: <179623298491.1950269.3945819933686078961.b4-ty@b4>
+Date: Wed, 02 Dec 2026 09:36:24 -0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,93 +123,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfXw7wJPuC+CeoA
+ c3mNhSeLdwxT7hz3EknuK5p9dA7L1R8d2Czw22+OeQGthtwNA4WLtPfIc9QxqTMHHJjKWuR0UXR
+ dghAOqy9NNHLc1oTXOyB0Y+4qIsfHjw=
+X-Proofpoint-GUID: tX9Pnmnba0xloa0-6sElz_P6KsTn2zwm
+X-Authority-Analysis: v=2.4 cv=U/8Hnuru c=1 sm=1 tr=0 ts=6b10571b cx=c_pps
+ a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=3F7I4GfNYABlCc5iZtsA:9 a=QEXdDO2ut3YA:10
+ a=vBUdepa8ALXHeOFLBtFW:22
+X-Proofpoint-ORIG-GUID: tX9Pnmnba0xloa0-6sElz_P6KsTn2zwm
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA3MCBTYWx0ZWRfX10F2GkzmNc+l
+ tPSJ1HQojKdFPVarC5Fe1KWvSbClBhnLd5V2oMbbSo8GHdF1gIud2NYkwpnK1woAYVZT5iRFZqO
+ NhI0tuMhtXgtAlXqy0T+G4CVS8zY2/eJkrfE/8aZiNsB5v/r/+iXtZop6UnUTpfjt9Ejp7Nv/g7
+ zc4mXaPdHDbRDJ/XlJ38jy0CNUntYxiWXZqLWSVj9IA7JjKoOPbMC/mHo0igyAZD8tE2nTRVXS0
+ SAAWxlVcolTFLaj+sVrS2gLqyihnVGkgm+iZI9PFedIENFxZvA9HvxkaZGm6HI7t96+JwipjJTk
+ Ptq/BWZJiR3aiUrS20IF6j4rGEhdB8PDQuGQJ1JFvU7SGO4a7ezB8nuNUf5BpIh/JOBtR6a5DNC
+ SAxtaoUwr/pcoD7HK4pulsTkpivMyPZ0ZK2GPxJC5e2gKRrx0+x3JKvJ3fuYYMvu0jFLEAdR+zE
+ r+U6m8yXDe2Gl/JXbZA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-02_05,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 priorityscore=1501 adultscore=0 spamscore=0 phishscore=0
+ clxscore=1015 malwarescore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020070
 
-Previously, these chips had no set_ampdu_factor callback, so
-rtw_set_ampdu_factor() returned before programming the peer's
-limit.
 
-Describe what bit 31 means for the AMPDU length register, with
-the information given by Ping-Ke.
+On Sat, 28 Nov 2026 22:30:35 +0200, Orel Fichman wrote:
+> On WCN3990 with firmware WLAN.HL.1.0.1 (SDM630, Nokia 6.1), every
+> disconnect crashes the WLAN firmware, which takes the modem down with
+> it:
+> 
+>   qcom-q6v5-mss 4080000.remoteproc: fatal error received: err_qdi.c:459:EX:wlan_process:1:WLAN RT:3082:PC=b00c9af4
+> 
+> ath10k_bss_disassoc() resets the TXBF vdev param after
+> ath10k_wmi_vdev_down(), and this firmware does not cope with TXBF being
+> changed on a vdev that is down. Reset it first and only then bring the
+> vdev down. A failed reset no longer skips the rest of the teardown.
+> 
+> [...]
 
-Honor the peer-advertised receive limit for transmitted A-MPDUs.
+Applied, thanks!
 
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
----
- drivers/net/wireless/realtek/rtw88/reg.h      |  1 +
- drivers/net/wireless/realtek/rtw88/rtw8812a.c | 10 +++++++++-
- drivers/net/wireless/realtek/rtw88/rtw8821a.c | 10 +++++++++-
- 3 files changed, 19 insertions(+), 2 deletions(-)
+[1/1] wifi: ath10k: reset TXBF before taking the vdev down on disassoc
+      commit: 0517d60096eef290c65fa60a71bbdabd0fdc4e1c
 
-diff --git a/drivers/net/wireless/realtek/rtw88/reg.h b/drivers/net/wireless/realtek/rtw88/reg.h
-index afb6d762a2..34c1bff932 100644
---- a/drivers/net/wireless/realtek/rtw88/reg.h
-+++ b/drivers/net/wireless/realtek/rtw88/reg.h
-@@ -425,6 +425,7 @@
- #define REG_BCNQ1_BDNY_V1	0x0456
- #define REG_AMPDU_MAX_TIME	0x0456
- #define REG_AMPDU_MAX_LENGTH	0x0458
-+#define BIT_EN_SINGLE_AMPDU_QOS_8812 BIT(31)
- #define REG_WMAC_LBK_BF_HD	0x045D
- #define REG_TX_HANG_CTRL	0x045E
- #define BIT_EN_GNT_BT_AWAKE	BIT(3)
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8812a.c b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-index c8008cf43d..b7a07ff84a 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-@@ -78,6 +78,14 @@ static void rtw8812a_cfg_ldo25(struct rtw_dev *rtwdev, bool enable)
- {
- }
- 
-+static void rtw8812a_set_ampdu_factor(struct rtw_dev *rtwdev, u8 factor)
-+{
-+	factor = min_t(u8, factor, IEEE80211_VHT_MAX_AMPDU_128K);
-+
-+	rtw_write32(rtwdev, REG_AMPDU_MAX_LENGTH,
-+		    ((8192 << factor) - 1) | BIT_EN_SINGLE_AMPDU_QOS_8812);
-+}
-+
- static void rtw8812a_do_lck(struct rtw_dev *rtwdev)
- {
- 	u32 cont_tx, lc_cal, i;
-@@ -926,7 +934,7 @@ static const struct rtw_chip_ops rtw8812a_ops = {
- 	.set_tx_power_index	= rtw88xxa_set_tx_power_index,
- 	.cfg_ldo25		= rtw8812a_cfg_ldo25,
- 	.efuse_grant		= rtw88xxa_efuse_grant,
--	.set_ampdu_factor	= NULL,
-+	.set_ampdu_factor	= rtw8812a_set_ampdu_factor,
- 	.false_alarm_statistics	= rtw88xxa_false_alarm_statistics,
- 	.phy_calibration	= rtw8812a_phy_calibration,
- 	.cck_pd_set		= rtw_phy_cck_pd_set,
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821a.c b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-index 17d3677ca4..33500bc7ed 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-@@ -49,6 +49,14 @@ static void rtw8821a_cfg_ldo25(struct rtw_dev *rtwdev, bool enable)
- {
- }
- 
-+static void rtw8821a_set_ampdu_factor(struct rtw_dev *rtwdev, u8 factor)
-+{
-+	factor = min_t(u8, factor, IEEE80211_VHT_MAX_AMPDU_64K);
-+
-+	rtw_write32(rtwdev, REG_AMPDU_MAX_LENGTH,
-+		    ((8192 << factor) - 1) | BIT_EN_SINGLE_AMPDU_QOS_8812);
-+}
-+
- #define CAL_NUM_8821A 3
- #define MACBB_REG_NUM_8821A 8
- #define AFE_REG_NUM_8821A 4
-@@ -872,7 +880,7 @@ static const struct rtw_chip_ops rtw8821a_ops = {
- 	.set_tx_power_index	= rtw88xxa_set_tx_power_index,
- 	.cfg_ldo25		= rtw8821a_cfg_ldo25,
- 	.efuse_grant		= rtw88xxa_efuse_grant,
--	.set_ampdu_factor	= NULL,
-+	.set_ampdu_factor	= rtw8821a_set_ampdu_factor,
- 	.false_alarm_statistics	= rtw88xxa_false_alarm_statistics,
- 	.phy_calibration	= rtw8821a_phy_calibration,
- 	.cck_pd_set		= rtw_phy_cck_pd_set,
+Best regards,
 -- 
-2.53.0
+Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
