@@ -1,104 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207683;
-	b=n9ItTp+8ud+lLnsy05diAcavoPCoqGWYC3QETcdfDHMTwB0kmd343xSdq7DGqR4IlW3/
-	 7esNQ7M6MteCZqCGzJ95NmWD05B4K2P4qb2VIP1BeA0WKxhJj3RNlZ4quXHPPiM3Un1SU
-	 +Amosz5pBQPolzieaz0yTwNzbqfD38J2ZtX0p/p2DYrXoBAFo5GneC/qcXE0iYtvpYBvH
-	 waM3O9NTce+pjIcNGENwBOexhaPw16et/dgaBERfwlfr63O3jiAngZEZt+GkdT6EkmAEJ
-	 1/O/rbVL3G+31kORpinhuXpMYe3DkbqMY7brUgXRYTUt9mmGnJv9UvVmf+G133Fa0Aw==
+	t=1796207703;
+	b=l2hawtzkFz89dytfhpRgLy9LO1l0HwMlDk2jSZZWxFcq721a5jsLpi5Ofhc713Jo+TLy
+	 BN2yf/VRvQ9tAt/sa7iICyuK5V00xCEj2zKCLRQA9bd0jOY4yCBAHKJg4FgPmFDZZj4Ps
+	 pLuwvc/wEH/7WiDExgLEbxRBM48gRn3i+ALEZsH3Ua9T8TxxNXHVyamjdtF3zIhKi37KG
+	 Pn6iAgo+yIx9QOhvNVd0i0S30lnP6VyNPaBQbVxFPOCoolssFqYJfmQw4Jxh6s2NCEHq3
+	 75utDDBwzCG4I6hOP2NcRj5LUMvmUCfgYaRjmxr3oZaRkwkAoA3wltUwmDPI9PGP15g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207683;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mbURze32XbvHz6UmsEQnBURhgBJzNW7JBFXuBcQARQs=;
-	b=RsyFAmi2GPuvKh6ak8cVC/X5TL+Pxt5s3AgZhBEslFNbLfV3rKTplL2fET8B2Gm/KCY+
-	 y5qeSg6bIF+lJjO01xybfwco8Aas11/rUx1nMdKJ8++NW2wgP0+ZmMbHx1QIQTgzBHhqp
-	 rNN1mtv3e42EZqgPNkb73UCAYbxsvgL4vhKeqRxDDA9WBiJh0W40N4Vgr2yGHTwaV+P7U
-	 kJF/jOa91pi0uNHqjR8DvDjDjTMTCFfsfRu4m+hzqZNOQcINGXysRkyHY8HKchW6rr9Pa
-	 HXx41V6RASbaQAOuBGk6VkAx11gYIv+rz9OImXvyMisY1okfgXbhPkaD/zarVyQVJtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207703;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=hKVYPb7VKgFBKhqjikv9I8k1SBZ0DSN8FD6JIJR4t3g=;
+	b=XKH3eTndW6xlsyw0jUmdk/lE2oxtKQLdsJ1pHB+moliU33yIrJJ0eMMtVnOHP1FMUdZ9
+	 F+bXc44IXMHF8ddJ9EwBAMqk2eYwIoYICqRBlNUReFV/sQxQuu7/AJ3uSblVIKTqEaZYP
+	 SvFp7PrV6PWBziIL47bNnbwq6fwcjQkJJY5+Ig+9z1xciP0sqzLa3SoVPxPDAGKBOoyOt
+	 f5bigc2YbiT/Hvwy5UiMZg3Q2sSpJD0NuLXwLsg1U5/FZsv6IUIBoN8+aoT1T47hy2bjJ
+	 AzF3wEUtmgMOw4U19j6sFJANvq50G0w7e3sY18t8J8/1rPycruvKFPQzPtcQ5cP2ptg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=aheymans.xyz;
-	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XRmXTyuD;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jDXt58LM;
+	arc=none smtp.remote-ip=188.68.63.102
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B213E60A5BE8
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B213E60A5BE8
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 975FC606A32C
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 10:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 975FC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XRmXTyuD
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-491971ac844so11204556f8f.2
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 02:34:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207681; x=1796812481; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mbURze32XbvHz6UmsEQnBURhgBJzNW7JBFXuBcQARQs=;
-        b=XRmXTyuDpoDK86V6QeKNjFcBdcWEU+/+Ve3LKNgjrtLSQWOqhhrkwYrFZSnv6vHZEJ
-         ql66r65jDreNKIjyNrAxAUUfMF5grLtO2q1VRhAMkPfPjbzlNYdzkZVdUZEaxjCmZzTw
-         T35nld5ywxJZDr5sVVfGfKXCc2Gzu2ZJQ0dVBIswvgyqXQAPA1DaOCDaND0ShfQyY9mz
-         AP+cqJAh33Lw8hQRFqM4LCEVr9rVvx0y4VQNS6somiku92Cr9v+dU3yKNwi3+7R4EnHp
-         iZaHXMYcDJsIk1reGuX5MHqgvxRXpdWPtH3NHLVbkW0pc7gjFBfl7KSAlldiOQqk6Uv7
-         /5pA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207681; x=1796812481;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mbURze32XbvHz6UmsEQnBURhgBJzNW7JBFXuBcQARQs=;
-        b=KkFa+s3Z4q+k0d3HSJOJysl9mJmytnla39p6xLohrVVkM6Nij0splLNMJrIh3+Eh5W
-         7l0zLXybgT/XgUtxDo6NtTWktTRR8I8E2koRjBJEia8kL04v62DlaItzl/uC8mqjK3CN
-         DLoxiNYyQjlfs+suifQNvWvXLUcbNa5/bAC6iaYUUiWLP3NvRUNgiGq8IjrLpj+A/2tp
-         wQ/YFtZCe4l1PqhBJSfmLDLiCz0PZb8ECaihRqkOyKoqYFxS+r4lu4iDf8KuH7xVo47X
-         fpGsEVN+wy41giGP5bwTututpjWBEgXPoei2a9rBInZ7tTUjZgFgkTjKMYIxU21It/xu
-         fNGw==
-X-Gm-Message-State: APuU4Z8afQ18QYSOm62acN13cbyVaFvjKkPaYxCYI1Q6/JuFjzZXBnyz
-	8vPE3c1BWNbFgGZumT4H8RT4Mn9/7YkUxWU23CFuh4tELW88Pwx6VQuCn0Dbzb2Cyu0O4o2K10Z
-	Ipxr3alk=
-X-Gm-Gg: AZFdTZfpYqX6HgLEbwQb2vezJFf55L8e4a1hfEKadEg9HZS0ZR1DnmTrtiEhBKMBXPS
-	IvK+oBPqdd1w0eWSj1lNxcngkRg4TJqwXsvj5vkbX8fFvzET1iDZL88MXj/9B0fTYGSPsoe9A42
-	j72g0qMy7JYJstNJvs9az2XAVI9FLjnMdinKJ8+5RcUGuFdGHMmrfyFh7MaXz/DnSVJMz3GtnXw
-	DcH5UYCtu6hGl2LqBHElwZkTsOvPv5FU7SJyxplWp+aNLl1iR2CtIWkVljNB0gL6Yn6OEv01S5L
-	uicozSfyOX/XPP+7EZWedCbTN9Cnyvi4dOu536S8UFd2D02D2XOl4/6TqkXzY4jqN89xDigUgO2
-	rZBGNW3pGC3Wp3g/pQJk5G1L2L5GJnqt3DUflJCe1uOw5RzwwTUGhiluqyQOe7WR5xapOgq1XTs
-	+6CHSTbKxvMnvU7YTSqt/A0BxmFrwhzG4MsYAlD7Us56qjZaOd4ovk+bQyYwKzFJkoxY1hEpD6d
-	2bajkh7hhCwljraJanvmvVnVoHO7E5XDmfjwnN5fGnQXk0srdf1kQHBGkx2VHO8dxdoJwg0zPfJ
-	SJOtWue6oeuvUA+ng67o6s8ZqRE+78AomNBUYK13gBaLhiL/5d4FjiHMytTcTcUK5IPzxfAi1m2
-	Lh++uSfn2yhJwaGJwp1GCq+p+leIIMgRhjOmm4VnFRWaRqNshD5PtFw6rkC3KrcUzHQqP+C+0v4
-	1SH7aRp8vw5+Z5qmmw5oboLFVopB9K8113tn0Og7J0U2GG3XbN+68D3exaeeLafDmoiA==
-X-Received: by 2002:a05:6000:2507:b0:4b7:66fb:b092 with SMTP id ffacd0b85a97d-4b766fbb479mr57631304f8f.48.1796207681042;
-        Wed, 02 Dec 2026 02:34:41 -0800 (PST)
-Received: from localhost (2a02-1810-b422-d400-cd2f-cdf9-6b2a-3429.ip6.access.telenet.be. [2a02:1810:b422:d400:cd2f:cdf9:6b2a:3429])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm63682947f8f.19.2026.12.02.02.34.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:40 -0800 (PST)
-From: Arthur Heymans <arthur@aheymans.xyz>
-To: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>,
-	linux-mmc@vger.kernel.org,
-	Solomon Peachy <pizza@shaftnet.org>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Arthur Heymans <arthur@aheymans.xyz>
-Subject: [PATCH wireless-next v3 12/12] MAINTAINERS: add myself for the cw1200 driver
-Date: Wed,  2 Dec 2026 11:34:31 +0100
-Message-ID: <20261202103431.3727508-13-arthur@aheymans.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202103431.3727508-1-arthur@aheymans.xyz>
-References: <20261202103431.3727508-1-arthur@aheymans.xyz>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=jDXt58LM
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jfYzf4zdrz6L4Y;
+	Wed,  2 Dec 2026 11:34:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1796207694;
+	bh=E39+9HGTyQCdqmNjJI+imnGib+p1wrVhw+CJWWOEpII=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=jDXt58LM716tYDzE958wdoj15i7+564EZE2Znbro617095VNoitj+AT/kA/MN+6c4
+	 JK/emUjS4eXiuRWRmEUe7R3emrBGQShRIwbPJweXTJ87sVJODZbwqgjTiJkxRj8YZR
+	 I6iFx7gZXzaT+CL5uw1aKKddhTr2Ju4M0SwdJOpd/Iorvjftgd1onuCS9ISnDkJt/x
+	 qjghUv4edW1ZyPVdkEAFrJhJvKmafkZ1jL22OrwIBl9jY5q5T6BxFI8WaFncVJd5Qp
+	 SnjDAp0xCJtc7IHmGKsOxnf6+libiJkQddaM8pSbFKZaXw5FrD33iqF98/b8vwhprT
+	 jwi+8vATQO8mg==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jfYzf4C2qz4xpj;
+	Wed,  2 Dec 2026 11:34:54 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.898
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jfYzb1xtdz8vLJ;
+	Wed,  2 Dec 2026 11:34:51 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 3F1045F9D2;
+	Wed,  2 Dec 2026 11:34:33 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+Date: Wed, 2 Dec 2026 11:34:32 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -108,31 +78,116 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+ linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+To: Cristian <cristianpacheco@protonmail.com>,
+ "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Cc: "linux-mediatek@lists.infradead.org"
+ <linux-mediatek@lists.infradead.org>,
+ "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "nbd@nbd.name" <nbd@nbd.name>, "lorenzo@kernel.org" <lorenzo@kernel.org>,
+ "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
+ "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
+ "sean.wang@mediatek.com" <sean.wang@mediatek.com>,
+ "cristianpacheco@fastmail.com" <cristianpacheco@fastmail.com>
+References: 
+ <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179620767375.838540.13207874751641022316@mxe9fb.netcup.net>
+X-NC-CID: zkSrVe02pJr0vz0m+P77ZKKg+RKjVUESr/G4JKQfKyiAMDO6grk=
 
-The driver has been orphaned. I am adding XR819 support to it and can
-look after fixes, so take it over as Odd Fixes.
+On 12/1/26 04:09, Cristian wrote:>
+> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+> MT7925 can no longer transmit reliably: on 6 GHz it associates and
+> completes the 4-way handshake but never gets an IP (almost every TX frame
+> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+> heavy retries. Downgrading only the firmware fixes it on the same
+> kernels. The same new firmware works fine with the 6.18 LTS driver.
 
-Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
----
- MAINTAINERS | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thx for the report. In case there is no reply here soon, please report
+and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+for a revert while  describing the problem, as this from what I should
+not happen, as explained in
+Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 6e7b5f6beba4..3ee6e717bfc2 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -7209,8 +7209,9 @@ S:	Maintained
- F:	Documentation/process/cve.rst
- 
- CW1200 WLAN driver
--S:	Orphan
-+M:	Arthur Heymans <arthur@aheymans.xyz>
- L:	linux-wireless@vger.kernel.org
-+S:	Odd Fixes
- F:	Documentation/devicetree/bindings/net/wireless/xradio,xr819.yaml
- F:	drivers/net/wireless/st/
- F:	include/linux/platform_data/net-cw1200.h
--- 
-2.56.1
+Ciao, Thorsten
+> Hardware / software
+> -------------------
+>   Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
+>   Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+>              [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+>   Driver:    mt7925e
+>   Distro:    Arch Linux
+>   Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+>   Regdomain: MX (6 GHz LPI, 12 dBm)
+>   AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
+>              WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+>              (WiFi 6E and WiFi 7) work fine on the same APs.
+> 
+> Firmware versions (as reported by the driver)
+> ---------------------------------------------
+>   linux-firmware 20261019 (good):
+>     HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+>     WM Firmware Version: ____000000, Build Time: 20260813113118
+>   linux-firmware 20261124 (bad):
+>     HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+>     WM Firmware Version: ____000000, Build Time: 20261016233029
+> 
+>   Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+>          mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+> 
+> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+> -----------------------------------------------------------
+>   kernel           firmware   result
+>   7.3.5-arch1-1    20261019   OK
+>   7.3.5-arch1-1    20261124   BROKEN
+>   7.3.6-arch1-2    20261019   OK
+>   7.3.6-arch1-2    20261124   BROKEN
+>   6.18.65 (LTS)    20261124   OK
+> 
+> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+>   signal: -44 dBm
+>   tx packets: 21   tx retries: 210   tx failed: 15
+>   tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+>   NetworkManager stuck in "getting IP configuration".
+>   Packet capture on wlan0: DHCP Discover/Request frames are sent,
+>   zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+> 
+> Broken case, 5 GHz (control, 5785 MHz):
+>   Association and DHCP succeed, but TX is degraded:
+>   7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+>          rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+>          tx packets 53 / tx retries 305 / tx failed 7
+>   7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+>          tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+> 
+> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+>   tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+>   tx failed: 0, ping to gateway 0% loss, ~3 ms
+> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+>   tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+>   tx packets 45 / tx retries 29 / tx failed 0
+> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+>   tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+> 
+> Since the receive side works and only TX is affected, and since the
+> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
+> this looks like an incompatibility between the 20261124 firmware and the
+> mt7925 driver in recent mainline (possibly TX power / rate control,
+> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+> 
+> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+> packet captures are available on request.
+> 
+> #regzbot introduced: linux-firmware 20261019..20261124
+> 
+> Thanks,
+> Cristian Pacheco
 
