@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796197957;
-	b=1GnbKLCjk6PAt39MolB6iRlY00/6qd/QJfNG1Ufx5tR3hFew00gYUDo4tyvrXVEmZS/y
-	 OkcIzRnjQKYn6V3BBtn1vayEyLrVl1isKNsFSG+dtlvb1Mi63dtQOSpQlaK4PdqDdhhTz
-	 s3P41TJrHrLxLPRc6kN+eVFf1li1F6NUIYq6FYxwI4vJSdXrQT/T2U3p3tOngxqcj0vyM
-	 xT2kUjsl5/Wsj3jHw7VtZBoW8IWhpwCSUL3wPs9DwQj2yNA6eZDgdM6I4nI7n6InSR/Gn
-	 6RJd2QCRX32JvHQntiIUk4nCR/nlRYKlzN6fpU6SG42npq962SmD8EMKBnFyVyoG4hw==
+	b=MhGw1MRRYLvmbrQ9pgpA+pBj+94pRRKhff2uCvz6ZqpGNPa00R66yXzLH244LcwH6zzu
+	 mwgYQ9DZED0ZJCSacUWO1ycAaYfU6Emo2r2Qa1/FXDCE7EGhMvKF9sOeqJdd5DHBVA122
+	 lVtcej9fo6cPpjJUWkRvx85pf+tCsU+gGGYGlgnmoNd3UfaH5OGjhE3bRvP8C8L2lqY/F
+	 jJbbCkWi6+H1vKElRoWyFCbIp12u/um2UO/TdWxhMb0MeNx6lOQsz2MICpFGnhGyLjYU9
+	 jCUwbZ7AtdUqj4DK2vxnGOSjblX8XL6Yag0INIkqCQIHGiZfheFfaZAdGLAgd3pxhfg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796197957;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S3FDPTOkHKE3XfALIoiajEH3iOcqGalKGK6ZwJ2lj98=;
-	b=pgpRl5o+4vUvRuBqlUeXfy/WRZha9abEq6bk/4meAnzSNDgKLqxoilTn5A3TRrIoFj4E
-	 TSyqKRK0jt2GTOHLb7CegyIEMcxjliqHPAyYQtUPFBIJs+TxtFTcdhxw0bZVsFNsAMxfl
-	 STM2c92Gr/Glp/ugzK3QtpfqUH+eHHBdB7liZMoP+0G5V/o0OKfUqumjDLYSPrE15YFIA
-	 zgifo4AZq9zRhqZZBOsFWO5ZcCN3DFHtYq/RJAsZik+2gK0KJuxcCImJ0ddwkaJCalti2
-	 x6rh6+DAgE80TGisRokOnUwOs4qTaTEyhcTqaU/yVvJ+qip5dWi6uDnEpxe4UNn9Ucg==
+	bh=ZnnTSFzy0+A4LtYEWrzFrrL6/lFRb9VELbxPzQ/lTDw=;
+	b=wIF/SXF/GzdRkcj3rugpJ6hZq/zctVMd1oPR9DTB2uudx8MKJ9PC01dCb1fn79zqrv2+
+	 GN4GaEHQlO7LDasI2yG4+bY8Nbe+AdrP7hkxJaJk/jH3IwHmbqxwmHcBiZN8kGKT7x2X0
+	 lzMMhEnO8t8CGScHQTYZc/rIG2UUVaRfNg4sVgJrKU+bqqfIVf8KDwviGqmGXO0uANj5o
+	 PbHzCuJP76ZZwcrMRHjFslZvPQ1Hd1InkmcWvMcsZOFEFZziVKV7kbX9tIsqjEt8h5au5
+	 dgx8y54e8ge/j4UmbucBDsznSbNQTAmQwGHnOFNToR37pPAdEnJV+L2qVvejESxfhoA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1lxL3Ai;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5ad86bb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E330606A331
-	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 07:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF07606A333
+	for <linux-wireless@vger.kernel.org>; Wed,  2 Dec 2026 07:52:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1lxL3Ai
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J5ad86bb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796197956;
-	b=atPVMyx1SRzrWkzI9d/MaYcIbtQluV6WKGkKHJ+LFcARksZ04Y3V8habZbKZKjW0XKao
-	 rGv+A0WLM0PA+N1yXLR4hXelVc88ljRWZzPMkZt8ZrwnoawBWNkqWRvNpibPPK6iLATXL
-	 Fw6Jy0AiyfTgQdBTKzTRgZM0yrJeZ1/EcELifLMb4pA/LRyk3hoYjJE6aNlhtAwr0QCjh
-	 hGIKyTnvoaWVnFDZ8XHmiV9tUN+cXHtMPIH3LIZmyNDhTzJXOMT4aFsnuX8XpH8n88uve
-	 N3Mo2YDyVgcDcUjOm4zhGsvNMyuwk10TE1pWAyYP4d42CsD0loNp4xbax4KiHY18Qtg==
+	b=XD9pCu9sDUOaGInnx89JyrKcwfbr6sQUvVpwuDOootAi5rOIAVUaNVivBxcShlk8fbTv
+	 CxUcMlevoFuNHjWd9iKx0j/Qye2zIbu8lHVZK2tPmZjzNnOcpM9kyspHlWFusftDBI4ID
+	 KMIWlM97k1kjVjWKYU8eu5yv0xWutqXGJGyBJOqPXPAo/yZUvQQsh/abLvMT2buLEjs7+
+	 pyAxbaCf6tPpGCaTJJ/ttT55RvfcW+aHcJJSPvFYqUNWaXDy8fMinG16X7oFZcetB8f5z
+	 NtpEo5GIjqi8HjajDlwwUupXn8lUlMJ8OO1cZPLK2a9rpNAUIHleukmKOwoe0/dPaLA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796197956;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=S3FDPTOkHKE3XfALIoiajEH3iOcqGalKGK6ZwJ2lj98=;
-	b=OHuwII4xILXi/EHkswCZxOR1Lu7yjGrk7rflSW7PaaNUWeLJd+AfCaQudrHltrWNYfPz
-	 +Hmq1vTWwcAzstQwVkPUIUOAaseUuPwgh/FxOfdwlm8007kGVoZaNUGD3kpJWJqbNGaL9
-	 raohDeZDU8hgfFVbw92RFtFuBLx+jiR+vB+0iPIUQZX1/8ykP2ys3CoU04JZd724l31+u
-	 U9aP1PHEBcq/eTXVnwNZ9spYPeAB8KzhUMmWLGf7t9HxfJabwzVKApdXkLRjTbuaU+MIH
-	 HW2YgNry3SllaNV7J8Uge1m0pbliCAg85dIeE7qyznN4MYpan17sJcQ3sqtJ53yqYTQ==
+	bh=ZnnTSFzy0+A4LtYEWrzFrrL6/lFRb9VELbxPzQ/lTDw=;
+	b=vALWso3brMoR1eL2upaMz+7Cly4053l0PEhyobLU+SqbPail3v1Afs/byXZ4ykxdJIVj
+	 LY4js7irJOV7R5PzL6xPUeojhrMraamtsnmaQfNBMlMKB4+9I55T7fXzVc+rUnl9l0vvx
+	 A6e6j2NnnfhVowwrVVDiBD122KOx9+qsKfIzAF3kQ6GvgMNSWsDNbfD/8hxlpJV8Aw98y
+	 I2yOGx+PWWpb8LpsqhQpHNXwisjJycu0dKZvMdSNPp640u4lz+YiZjLgyCx0yjzKLbeKC
+	 s/iY0568H4KGY+N2WwZFi9c5b3kYWEl4nZDuQ7nmSUgoCLtUlAGFP59yDi312mrTeGA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C9D7D1F00924;
-	Wed,  2 Dec 2026 07:52:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 23E521F0092B;
+	Wed,  2 Dec 2026 07:52:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796197956;
-	bh=S3FDPTOkHKE3XfALIoiajEH3iOcqGalKGK6ZwJ2lj98=;
+	bh=ZnnTSFzy0+A4LtYEWrzFrrL6/lFRb9VELbxPzQ/lTDw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E1lxL3Ai2crc5kOPOeLch+PmcQpUw30xAklS0HfEoV1+Q1jhrqEs2kGRzhGz4PPXI
-	 I2Bkq448i/dWjyIQjFs069iVLM1EGSikzGX1EwvTwRudibKUtNalY4DXM/wDH3EZog
-	 02yiXr6IsquGOSN1cs5YpHuWxtwtjtkXIDXyUn0NS733ruAltHMaNIYfkGATdS03Hf
-	 vzD0bbUO3t0678FeiHB1io/1O42RFN4lsT4mVrQ4rh+LP32ATsRcoaSMz51SYOgxbN
-	 VD+3vpBQqrPNls9+VCOnK6QUziNavaoLBwUncvCHUm8mceAuO50rp49mRCko1gybCH
-	 d6bm37FaSl54Q==
+	b=J5ad86bbbFEPquX0u3/W2SReS61VwU0mHCzjPJUAgvMDf62X+EirvaSyO30Z5VXcs
+	 A+1Dg17dnhdCssoFipLbbmpSdjR7EamjPi+gQXr/yYm/eEjCP/SX28x3ZUGcQ7PP/H
+	 Xh/EdjZE7wD3jtkv40gN0je59eM8WGYiykCmd6tr3qmlarJ0v0uqhr8NDlTB5fZ09N
+	 uKUi+UAYMCbvmPCk9dVAdi5pV1/tkcBkyLLxFrW5+BzI/kuo+gC2oxLisirYrqxkGf
+	 cixA8bhyppSEUQ4Il5brWzkAdaXc9FpGZrYlWEWQdxRey/eUNWOCZ8d+jBvVu3aFwk
+	 kDjq1hcd+a0Mw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 57E494F2E4;
+	by lkml.kernel.org (Postfix) with ESMTP id 9EA0A4F2EF;
 	Wed,  2 Dec 2026 07:52:35 +0000 (UTC)
 From: Zichao-xu via B4 Relay <devnull+xvzichao2333.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 16:52:34 +0900
-Subject: [PATCH RFC 1/3] wifi: mt76: limit non-AQL frames queued for a
- sleeping station
+Date: Wed, 02 Dec 2026 16:52:36 +0900
+Subject: [PATCH RFC 3/3] wifi: mt76: mt7996: wake a link that an MLO peer
+ left with frames queued
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-rfc-v1-1-eff86f0bf9e6@gmail.com>
+Message-Id: <20261202-rfc-v1-3-eff86f0bf9e6@gmail.com>
 References: <20261202-rfc-v1-0-eff86f0bf9e6@gmail.com>
 In-Reply-To: <20261202-rfc-v1-0-eff86f0bf9e6@gmail.com>
 To: linux-wireless@vger.kernel.org
@@ -93,11 +93,11 @@ Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
  Sean Wang <sean.wang@mediatek.com>, linux-mediatek@lists.infradead.org, 
  Zichao-xu <xvzichao2333@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796197954; l=1996;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796197954; l=4539;
  i=xvzichao2333@gmail.com; s=20261202; h=from:subject:message-id;
- bh=wApTSm7XSBtPKgsqjtlDgTbl70TEEgBQlqEJYDE8iI8=;
- b=7A0VZbL9HDkoikV0MBYT0nc4XQEkoXH/0TbLBy09zag6TzMh+BD+augP9cSpQ8gNzMiy6CtRk
- 6eu13cSvw+oC658au4MiKJK5JB9mpt9NBrZ/UmyzVvYdFFDlPG8uZB6
+ bh=RwMZ4SEVls7VG19lSjz06TMco9rax7pcoizv1pblfYE=;
+ b=HC3+t8yicaBmrOKnBUU4/A/AdKjogSCAQHMgGE9NzeU8VEry+Ssj0nj/JLnQKOI6Edhm4I4jf
+ AOyFykvwQJGBkRpctC+1pwFXJu7LiqAyXBTmLlSzdWVnbaFlZWhtiG/
 X-Developer-Key: i=xvzichao2333@gmail.com; a=ed25519;
  pk=4y2PCqVVaZTmU/wzky/gd6WColWnjFznkFN8fXd+GMI=
 X-Endpoint-Received: by B4 Relay for xvzichao2333@gmail.com/20261202 with
@@ -108,54 +108,125 @@ Content-Transfer-Encoding: 7bit
 
 From: Zichao-xu <xvzichao2333@gmail.com>
 
-Frames without an airtime estimate, such as those of an MLO station, get
-past the AQL check in mt76_txq_send_burst() while the station is in power
-save. They stay in the firmware until the station wakes up and count
-against MT_MAX_NON_AQL_PKT meanwhile. That limit is shared by all links of
-an MLO station, so frames parked on a link the station dozes on can use it
-up and stop TX to the station on its other links as well.
+An MLO peer that moves to another link can leave frames in the LMAC queue
+of the link it left, and the firmware holds them for as long as it
+considers the peer dozing there. They count against the non-AQL limit
+shared by all links of the peer, so the peer stops being served on every
+link, including the one it is active on.
 
-Only queue up to MT_MAX_PS_NON_AQL_PKT (4) such frames while the station
-is in power save.
+Seen on MT7996 with the previous patch applied: the peer was active on
+5 GHz (unicast RX 70 ms before) and all of its TXQs pointed at the 5 GHz
+wcid, but 36 frames were left in the AC3 PLE queue of its 2.4 GHz wcid
+(head fid unchanged over 2 s, no RX on 2.4 GHz for 25 s). 37 non-AQL
+frames were pending, so nothing was sent to the peer on 5 GHz either, and
+the backlog in mac80211 grew until the station was disconnected.
+
+From mac_work, look for MLO peer links that are in PS while the peer was
+recently active on another link and at least MT_MAX_NON_AQL_PKT / 2
+non-AQL frames are pending, and send STA_REC_PS_LEAVE for such a link, at
+most once per second per link, so that the firmware sends or drops the
+frames held there. mt7996_mcu_ps_leave() is already used to work around a
+missed PS exit of 4-address peers.
 
 Signed-off-by: Zichao-xu <xvzichao2333@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt76.h | 1 +
- drivers/net/wireless/mediatek/mt76/tx.c   | 9 +++++++++
- 2 files changed, 10 insertions(+)
+ drivers/net/wireless/mediatek/mt76/mt7996/mac.c    | 63 ++++++++++++++++++++++
+ drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h |  1 +
+ 2 files changed, 64 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
-index 21a04b8..455f0f1 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76.h
-@@ -30,6 +30,7 @@
- #define MT_SKB_HEAD_LEN		256
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+index d046fed..cad6430 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
+@@ -3179,6 +3179,68 @@ void mt7996_mac_sta_rc_work(struct work_struct *work)
+ 	mutex_unlock(&dev->mt76.mutex);
+ }
  
- #define MT_MAX_NON_AQL_PKT	16
-+#define MT_MAX_PS_NON_AQL_PKT	4
- #define MT_TXQ_FREE_THR		32
++/*
++ * An MLO peer that moves to another link can leave frames in the LMAC queue
++ * of the link it left, and the firmware holds them for as long as it
++ * considers the peer dozing there. They count against the non-AQL limit
++ * shared by all links of the peer, so the peer stops being served on every
++ * link. Ask the firmware to wake the left link, so those frames are sent or
++ * fail.
++ */
++static void
++mt7996_mac_mlo_ps_leave_check(struct mt7996_phy *phy)
++{
++	struct mt7996_dev *dev = phy->dev;
++	int i;
++
++	lockdep_assert_held(&dev->mt76.mutex);
++
++	for (i = 0; i < mt7996_wtbl_size(dev); i++) {
++		struct mt7996_sta_link *msta_link;
++		struct mt7996_vif_link *link;
++		struct ieee80211_sta *sta;
++		struct mt7996_sta *msta;
++		struct mt76_wcid *wcid;
++		u8 link_id, rx_id;
++
++		wcid = mt76_dereference(dev->mt76.wcid[i], &dev->mt76);
++		if (!wcid || wcid->phy_idx != phy->mt76->band_idx ||
++		    !test_bit(MT_WCID_FLAG_PS, &wcid->flags))
++			continue;
++
++		sta = wcid_to_sta(wcid);
++		if (!sta || !sta->mlo)
++			continue;
++
++		msta_link = container_of(wcid, struct mt7996_sta_link, wcid);
++		msta = msta_link->sta;
++		link_id = wcid->link_id;
++		if (!msta || !msta->vif ||
++		    link_id >= IEEE80211_MLD_MAX_NUM_LINKS)
++			continue;
++
++		rx_id = mt7996_sta_active_link(msta);
++		if (rx_id == IEEE80211_LINK_UNSPECIFIED || rx_id == link_id)
++			continue;
++
++		if (atomic_read(&mt76_wcid_primary(wcid)->non_aql_packets) <
++		    MT_MAX_NON_AQL_PKT / 2)
++			continue;
++
++		if (time_before(jiffies, msta->ps_leave_jiffies[link_id] + HZ))
++			continue;
++
++		link = (struct mt7996_vif_link *)
++			mt76_dereference(msta->vif->mt76.link[link_id],
++					 &dev->mt76);
++		if (!link)
++			continue;
++
++		msta->ps_leave_jiffies[link_id] = jiffies;
++		mt7996_mcu_ps_leave(dev, link, msta_link);
++	}
++}
++
+ void mt7996_mac_work(struct work_struct *work)
+ {
+ 	struct mt7996_phy *phy;
+@@ -3191,6 +3253,7 @@ void mt7996_mac_work(struct work_struct *work)
+ 	mutex_lock(&mphy->dev->mutex);
  
- #define MT76_TOKEN_FREE_THR	64
-diff --git a/drivers/net/wireless/mediatek/mt76/tx.c b/drivers/net/wireless/mediatek/mt76/tx.c
-index bd5ad68..7446cdb 100644
---- a/drivers/net/wireless/mediatek/mt76/tx.c
-+++ b/drivers/net/wireless/mediatek/mt76/tx.c
-@@ -550,6 +550,15 @@ mt76_txq_send_burst(struct mt76_phy *phy, struct mt76_queue *q,
- 			return 0;
- 		if (ieee80211_txq_aql_pending(phy->hw, txq))
- 			return 0;
-+		/*
-+		 * Frames without an airtime estimate (e.g. those of an MLO
-+		 * peer) get past the AQL check above. They stay in the
-+		 * firmware until the peer wakes up and count against the
-+		 * non-AQL limit of the peer meanwhile, so only park a few.
-+		 */
-+		if (atomic_read(&mt76_wcid_primary(wcid)->non_aql_packets) >=
-+		    MT_MAX_PS_NON_AQL_PKT)
-+			return 0;
- 	}
+ 	mt76_update_survey(mphy);
++	mt7996_mac_mlo_ps_leave_check(phy);
+ 	if (++mphy->mac_work_count == 5) {
+ 		mphy->mac_work_count = 0;
  
- 	if (atomic_read(&mt76_wcid_primary(wcid)->non_aql_packets) >=
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
+index e7d8c3c..48fa58d 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h
+@@ -329,6 +329,7 @@ struct mt7996_sta {
+ 	/* link and time of the last unicast frame received from the peer */
+ 	u8 last_rx_link;
+ 	unsigned long last_rx_jiffies;
++	unsigned long ps_leave_jiffies[IEEE80211_MLD_MAX_NUM_LINKS];
+ 	u8 conn_state;
+ 	u16 peer_mld_links;
+ 	u16 fw_mld_idx;
 
 -- 
 Git-157)
