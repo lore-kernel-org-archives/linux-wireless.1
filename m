@@ -1,75 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290573;
-	b=k8Z+IsZSfAx+dBJSH2aBpvJ9arT/3Y0p11HGauv2THtjpE1vmRIvRVeTM8xk+wnNzZDD
-	 6yzP5qgaHjdEyGMmUTB9Dgrg7SGwL8xqG1zOPS8H02f7Eyx4Ofim/LSuON1q2xVIaMgb+
-	 HNcvhODj0rYkT7y1Ogfgx3b56o2ICVqt8uC7EHzhZDW6plcEHyCY5IXVxpbyOca9yNXSH
-	 NOpAXQaQm/s5fVkit1kyCVrVu7BlYQG1UgS4tlQ4JM/p/oZfu1HMqUSFCcoYmW5mQDRnK
-	 fkYTuKb1rblO5wdwPThFAZFchHlBWRDWsqwM8eMQz98ZBzSmpnF3pquT+eKLYqtoVig==
+	t=1796290724;
+	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
+	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
+	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
+	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
+	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290573;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UKRlu6ThMTGus+9snDhP+vF5QpcygL6voOCD3fVSjiw=;
-	b=Rth85vXYNUM2QktzNKNbQFTkn7G1qq+fsyK+/F6Us2w/bW502JLYZyOdN1Csj6WfqLVA
-	 10B8+Q4GSsYk8T/rdz4Rz3AgTFTE4m910ppIg1RDU0tm2NHB9GvUM1Lydb8x6BzrjTL4C
-	 WxVAF4AjVy+ifk46M9OGtUQOHj5K7gt2b+0RDUVblCcHvO+GycEXrdjjlykVue/8sH9f6
-	 WlsddTbzq/CKjDuolJ34SASUsIdQVkSy9RwiVvNXfxq5lNODxNpJvf8EJX5wxpAsgVVNr
-	 H1tweLSby2ACGnPslts2nXSZS+0odhPTDGw6ozYvOaxwPmiO5G1GyMl+L4nOVtp9dsg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
+	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
+	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
+	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
+	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XKvEloG2;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D686A606A32F
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 09:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D686A606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
+	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XKvEloG2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796290573; x=1827826573;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UKRlu6ThMTGus+9snDhP+vF5QpcygL6voOCD3fVSjiw=;
-  b=XKvEloG2E3VxdImCqFWT8Xz6SBz5nrKXjFolculEMiWQAjHBPKPdcUje
-   JKbQNy2wWB3K0F8e1OaMgqXRExh+/2KtYoxpKpXyCNt3QoWYP9iPo0SZM
-   jvDAl+AI7f3ZYM4VAwQNMtW4PTvNV0aQMmu8K5URcITH4haWUElSa/jHj
-   yrvgme/DxW1lwAe90uohKr7x9dt3Ya32BsNK95XY2VO+EozsB9u68siyd
-   lo+RxO1CJcE2KvfW7JJaTq46oHyyNK9/+JMihb184CHLO2kAWQTTRfVKL
-   ZqDNfHoYZE0Q7bS+bpjyr1aPSLiJHgX0Pj1DCT+49YeEAO84F16vAtx0m
-   A==;
-X-CSE-ConnectionGUID: kmtl9WAeQsW/jOTDzpB2lw==
-X-CSE-MsgGUID: 1SBw7MqdTYOaTOSOSYcfXw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5131974"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5131974"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:35:54 -0800
-X-CSE-ConnectionGUID: uKhvoYyPQV2kPZ6nU2F3SQ==
-X-CSE-MsgGUID: lnSYyP9NS7eASxvJeRECiw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13796007"
-Received: from weis0041.iil.intel.com ([10.12.217.187])
-  by orviesa007.jf.intel.com with ESMTP; 03 Dec 2026 01:35:53 -0800
-From: Ilan Peer <ilan.peer@intel.com>
-To: linux-wireless@vger.kernel.org
-Cc: Ilan Peer <ilan.peer@intel.com>
-Subject: [PATCH 2/2] wifi: mac80211: support EPP peer indication in FT authentication
-Date: Thu,  3 Dec 2026 11:34:08 +0200
-Message-ID: <20261203093408.1545010-2-ilan.peer@intel.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261203093408.1545010-1-ilan.peer@intel.com>
-References: <20261203093408.1545010-1-ilan.peer@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
+	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290724;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
+	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
+	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
+	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
+	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
+	 eqbJ3yfTBGulQ==
+Date: Thu, 3 Dec 2026 11:38:39 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
+ level
+Message-ID: <20261203093839.GO31440@unreal>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+ <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
+ <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,51 +103,91 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 
-Mark the AP station as an EPP peer when requested. This is needed
-in FT authentication in case the following reassociation is encrypted.
+On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
+> On 24/11/26 20:43, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Attestation needs to hold devices before driver probing and DMA setup.
+> > Authorization on individual buses does not provide a common policy that
+> > drivers and infrastructure can use.
+> > 
+> > Introduce a shared admission policy and operating trust level. Keep the
+> > accepted level fixed for the device's lifetime because unbind or failed
+> > setup does not necessarily undo hardware configuration. Retain active trust
+> > through teardown so cleanup uses the same assumptions as setup. Preserve
+> > existing behavior when no trust boot options are supplied.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> 
+> 
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-Signed-off-by: Ilan Peer <ilan.peer@intel.com>
----
- net/mac80211/ieee80211_i.h | 1 +
- net/mac80211/mlme.c        | 4 +++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Thanks
 
-diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
-index a74b1e711733..5a4eecfaef20 100644
---- a/net/mac80211/ieee80211_i.h
-+++ b/net/mac80211/ieee80211_i.h
-@@ -451,6 +451,7 @@ struct ieee80211_mgd_auth_data {
- 	bool done, waiting;
- 	bool peer_confirmed;
- 	bool timeout_started;
-+	bool epp_peer;
- 	int link_id;
- 
- 	u8 ap_addr[ETH_ALEN] __aligned(2);
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index 4ea214e25056..d1055d7375ca 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -10237,7 +10237,8 @@ static int ieee80211_prep_connection(struct ieee80211_sub_if_data *sdata,
- 
- 		if (ifmgd->auth_data &&
- 		    (ifmgd->auth_data->algorithm == WLAN_AUTH_EPPKE ||
--		     ifmgd->auth_data->algorithm == WLAN_AUTH_IEEE8021X))
-+		     ifmgd->auth_data->algorithm == WLAN_AUTH_IEEE8021X ||
-+		     ifmgd->auth_data->epp_peer))
- 			new_sta->sta.epp_peer = true;
- 
- 		new_sta->sta.mlo = mlo;
-@@ -10578,6 +10579,7 @@ int ieee80211_mgd_auth(struct ieee80211_sub_if_data *sdata,
- 				      req->supported_selectors_len);
- 
- 	auth_data->algorithm = auth_alg;
-+	auth_data->epp_peer = req->epp_peer;
- 
- 	/* try to authenticate/probe */
- 
--- 
-2.55.0
+<...>
 
+> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
+> > +/**
+> > + * enum device_trust_state - Device trust authorization and commitment
+> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
+> > + *	policy changes are enabled, any policy can be selected. Selecting
+> > + *	blocked enters %DEVICE_TRUST_WAITING.
+> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
+> > + *	authorization requires adversarial or unrestricted and enters
+> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
+> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
+> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
+> > + *	been committed.
+> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
+> > + *	driver setup. Both remain fixed through setup failure and unbind.
+> 
+> 
+> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
+
+I don't think so. This is internal state required by the trust_state logic
+and its corresponding KUnit tests.
+
+<...>
+
+> > +/**
+> > + * device_is_adversarial - Test whether a device is operated as an adversary
+> > + * @dev: device to inspect
+> > + *
+> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
+> > + */
+> > +bool device_is_adversarial(const struct device *dev)
+> > +{
+> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
+> > +}
+> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
+> 
+> Can be static inline.
+
+This function is used later in the patch "iommu: Use device trust for
+DMA restrictions".
+
+> 
+> > +
+> > +static const char * const device_trust_policy_names[] = {
+> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
+> 
+> This "default" is a bus-specific default? 
+
+Yes. default means “don’t override” - each device keeps whatever its bus decides.
+
+> I'd probably call it "bus":
+> 
+> device_trust.default=bus
+
+Sure, let's change.
+
+> 
+> 
+> Seeing device_trust.default=default makes my brain explode :) Thanks,
+
+Thanks
