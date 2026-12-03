@@ -1,59 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328872;
-	b=wrwT7YgQWP1sdytSd7kt2/8zn6ANtiDual7Flg4Br5dDoj91zR/QYiNNOjjmEQaWqQfX
-	 +EXrm3TzxhqfPt0fhRtyOtmPh+hHnsijzxDwqfywYOWxYVnuGHIuwQ9A1V7ChU/kyrv92
-	 knPvtgI5L7lk6+9nSKIuMqf20jQ90hSe+aXRUKbfH7XS2ll0FRQ3/o8HgdagtCGn70jIo
-	 slpvHWFyQNqBHv44D5JMtQYc68+6ylRjBHcltl/vvbnm9DCQVe7MkT7F7iHU5VLQDWFTA
-	 6XlmalQ5E4tTwpa4Njk/I644IUL9UwujVAebcvWe1wY4M/Hs5tIMJbf5vcbYT5UeKGg==
+	t=1796329584;
+	b=Fqj12ILPt8KYi+kCsn1X2BgirdcmssclILQuChRahlhkyQTXiksa305ywXDqX8QAJ6NX
+	 Gib19r7kcisWrvilxpyVNj00g7ElOsfQ/X1eyk/wV4YeVBAYbwi3/+m9PLI5f1M/yNw6T
+	 nU4XEbDYW6DvMNVbnK2DW2fPokoAU3ugZ4l3Jkdj9WaU96tcP91Zonn/iygqemzhiyvHz
+	 g+uLFDt2ZSqykYpGTjNBmEaENnBOkqDrRB8KcOTT6+oVE5nIy2oj7M+EoORjCYLMdxojm
+	 6L/90ZJWzJ1FEtWjWVLrqSy9SSlzZmIl7goMcblIW6XCW9Cyask29qt3cQwmqRToO7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328872;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=JOUnbBZK3u1fZP0ct1pDE4rtzt0LjtR3MfMnyuyhnMw=;
-	b=sDp4KXE5FdwhY90gCN9L5yTWxq8AkadZZnm9hH+YZ+I47E7vLPqFyBEWgM1Dckwx7Ex4
-	 Sj4umRnCoeQQHMpPxZq03j4YGC997joUR/DwDx1UQoAkXkQ+x246Q62P/Y71O0itDL5oC
-	 Uy3NVUnZbt7TXPFw87YupFWG5OrwQnyWwA3gfHbquUDpOIX32TsvIAFamnAnvu6LepRjO
-	 vk5Rh81q6TqqhIlANGYAGf4Z/CrvnAuMnkZaM65hZf2a5E4ibkyXJbKronKN0mACe6Bl9
-	 6OCUSHTLA7/my0u8XSvF+ugMUcN+s69qNARZsn2bcF4O0d1hmS+7LtSv0VXYurWEfCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329584;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Organization:
+	 Content-Transfer-Encoding;
+	bh=rP+vofP/JMzFE7fztC6d1Mgy766cXhqF5uWIZ3TWELc=;
+	b=ikOleNXTav01NMtL2s4wQc7lVFz7V3GrUXZRIWoRPgqRiyBre6nptO2V/bTwmBt3lFOT
+	 9UNKHexu8Mo5F/njUlgO8rfVbyBl0+5gYQ2Px4jXOUEWWp9uF0ROE7fap2KLkEsr3Xlry
+	 Oj6Su1QXTuFdm/3u1FDA+1JmCkJvuuiiaKDEnusLzULTBzhBHZeHBxOe16l06fUnHNbZE
+	 3lfASW9E2F8w9x+66JsAB7J+ofwqFmO59s97MUgYcKNOXhwf/yhMl4IV60LGnCVXpIKfV
+	 L1FZILz4RErUXt/VKPX+HYg+QXGQla72w250Wf4Qjmi04tXkdW5sM67WgRBzULlVh7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qHQydAjQ;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jqh9U703;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90591606A33D
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:14:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90591606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7297606A681
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:26:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7297606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=qHQydAjQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796328870;
-	bh=/yVE2hzBASQ01hBKp+sWgctjpoM08LpnPUILlvepA9o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=qHQydAjQnDpl4fdDIIl5AdjZCpbw7MOnQOW/ZsyCkyNbhX5GC68r17Ct+L9pwBpYe
-	 IMTCpC7o/nxX7a7ziEYvF58WJicICwAuxq5ndtlVZxH3dIRlCVd8+uPlWIwWHnqWtM
-	 fm71az2mi+qQKYnj2wiVYagDz0Wefy3oIt9d6if4G7LI/ScYrD+0O5U1vZl4LitikN
-	 zmevVGNsm1gRdyWj3cAwmaTtjrxcL/YlFp6LpA3qpZXyBeutmagGk2PwENYrz6Z3cT
-	 kol1FJydx7jkzanmii9VNofnQHVG9ou+01eZu4OM9EGbJAfSQw4PoR9e7lADwSJnsw
-	 LeIBvsp+amd7g==
-Received: from [192.168.50.159] (unknown [100.64.1.183])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbeckett)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9F53417E1311;
-	Thu, 03 Dec 2026 21:14:29 +0100 (CET)
-From: Robert Beckett <bob.beckett@collabora.com>
-Date: Thu, 03 Dec 2026 20:14:10 +0000
-Subject: [PATCH rtw-next 3/3] wifi: rtw88: add a module parameter to leave
- crypto to mac80211
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jqh9U703
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796329584; x=1827865584;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=rP+vofP/JMzFE7fztC6d1Mgy766cXhqF5uWIZ3TWELc=;
+  b=jqh9U7039rHB2fqP5vxZ8aOuf+SGB8vSEyZt6aZ5J+0X2gUKQrpOesRK
+   yjC0n86iH9XWvcCq0cSmlpu/WiFTfm6D11JNugics3vCjJCWAPLr1HDbk
+   vT/abjKmzDf6XHrxFeSYelyXUziSq0rvms/7VJg/0BpT0z/UOB+p6XPI+
+   3Gr4OdrO1XQQScnVMpqcIXjHyQVhYTZsEr9znQWa9N+T7bGqSf4MrsH+E
+   ypbPcfoXNv4GVSYFwVm3nY7OLXZrMYOX9D9Nc82ycaZYT8m2U1nRp7kcl
+   Ag1reJR4onviNWng6/lmjVlDfoyPa8T99HJb+w5kQQMrGmBbqMMcAC/tv
+   g==;
+X-CSE-ConnectionGUID: ythG++TNT6mfcUyJ43sXug==
+X-CSE-MsgGUID: +MtApDSVSVC7zoMGV3ZPHQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5160141"
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="5160141"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:26:23 -0800
+X-CSE-ConnectionGUID: d4JjO05zSHSdsEF+XlM0Zg==
+X-CSE-MsgGUID: akiG5Qg8SB6bnNdqTPRfGA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
+   d="scan'208";a="15554582"
+Received: from weis0040.iil.intel.com ([10.12.217.108])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 12:26:22 -0800
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+To: miriam.rachel.korenblit@intel.com
+Cc: linux-wireless@vger.kernel.org
+Subject: [PATCH iwlwifi-next 00/15] wifi: iwlwifi: updates - 2026-12-03
+Date: Thu,  3 Dec 2026 22:27:59 +0200
+Message-Id: <20261203202814.2625864-1-miriam.rachel.korenblit@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -63,94 +77,75 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-bob-rtw-next-pn-guard-v1-3-49f5fb2b7473@collabora.com>
-References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com>
-In-Reply-To: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Luka Gejak <luka.gejak@linux.dev>, Po-Hao Huang <phhuang@realtek.com>, 
- Bitterblue Smith <rtl8821cerfe2@gmail.com>, matthew.leach@collabora.com, 
- kernel@collabora.com, linux-wireless@vger.kernel.org, 
- Robert Beckett <bob.beckett@collabora.com>
-X-Mailer: b4 0.14.3
+Organization: Intel Israel (74) Limited
+Content-Transfer-Encoding: 8bit
 
-rtw88 offloads all CCMP decryption and trusts the device's verdict.
-The RTL8822CE has been seen to report frames whose MIC failed as decrypted
-without error (non-first MPDUs of long A-MPDUs, a few percent of them when
-the MIC fails), and to deliver frames with a corrupted CCMP header as
-hardware-decrypted. The previous patches keep such frames from poisoning
-the replay counter, but a frame with a plausible PN and a corrupted
-payload would still be passed up as valid.
+Hi,
+The ususal features, fixes and cleanups from our internal tree.
 
-Add rtw88_core.sw_crypto. With it set, rtw88 refuses new keys, so mac80211
-does all encryption and decryption in software and checks every frame's
-MIC itself, independent of the device's verdict. Like iwlwifi's swcrypto
-and ath9k's nohwcrypt it is off by default; it applies to keys installed
-after it is changed, i.e. from the next connection.
-
-On a Steam Deck LCD (RTL8822CE, VHT80 2SS) throughput was unchanged
-(about 600-750 Mbit/s either way); CPU use rose by about 4 points of the
-8 threads' total (~0.3 of one core, in softirq) at ~600 Mbit/s.
-
-Signed-off-by: Robert Beckett <bob.beckett@collabora.com>
+Thanks,
+Miri
 ---
- drivers/net/wireless/realtek/rtw88/mac80211.c | 4 ++++
- drivers/net/wireless/realtek/rtw88/main.c     | 4 ++++
- drivers/net/wireless/realtek/rtw88/main.h     | 1 +
- 3 files changed, 9 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index 496184ed216c..cd3377400f39 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -583,6 +583,10 @@ static int rtw_ops_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 
- 	rtw_rx_pn_guard_set_key(rtwdev, cmd, vif, sta, key);
- 
-+	/* keys installed while sw_crypto was set are never in the CAM */
-+	if (cmd == SET_KEY && READ_ONCE(rtw_sw_crypto))
-+		return -EOPNOTSUPP;
-+
- 	switch (key->cipher) {
- 	case WLAN_CIPHER_SUITE_WEP40:
- 		hw_key_type = RTW_CAM_WEP40;
-diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
-index 9f080fac55ad..05c7e2df5a84 100644
---- a/drivers/net/wireless/realtek/rtw88/main.c
-+++ b/drivers/net/wireless/realtek/rtw88/main.c
-@@ -34,14 +34,18 @@ EXPORT_SYMBOL(rtw_debug_mask);
-  * there is a tough reason to maintain rtw_edcca_enabled by device.
-  */
- bool rtw_edcca_enabled = true;
-+bool rtw_sw_crypto;
- 
- module_param_named(disable_lps_deep, rtw_disable_lps_deep_mode, bool, 0644);
- module_param_named(support_bf, rtw_bf_support, bool, 0644);
- module_param_named(debug_mask, rtw_debug_mask, uint, 0644);
-+module_param_named(sw_crypto, rtw_sw_crypto, bool, 0644);
- 
- MODULE_PARM_DESC(disable_lps_deep, "Set Y to disable Deep PS");
- MODULE_PARM_DESC(support_bf, "Set Y to enable beamformee support");
- MODULE_PARM_DESC(debug_mask, "Debugging mask");
-+MODULE_PARM_DESC(sw_crypto,
-+		 "Set Y to leave encryption and decryption to mac80211 (applies to keys installed afterwards)");
- 
- static struct ieee80211_channel rtw_channeltable_2g[] = {
- 	{.center_freq = 2412, .hw_value = 1,},
-diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
-index f05bed08f913..5f86a8dc88c8 100644
---- a/drivers/net/wireless/realtek/rtw88/main.h
-+++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -44,6 +44,7 @@ extern bool rtw_bf_support;
- extern bool rtw_disable_lps_deep_mode;
- extern unsigned int rtw_debug_mask;
- extern bool rtw_edcca_enabled;
-+extern bool rtw_sw_crypto;
- extern const struct ieee80211_ops rtw_ops;
- 
- #define RTW_MAX_CHANNEL_NUM_2G 14
+Johannes Berg (6):
+  wifi: iwlwifi: load external FSEQ if present/needed
+  wifi: iwlwifi: mld: enable context analysis
+  wifi: iwlwifi: mvm: enable context analysis
+  wifi: iwlwifi: dvm: enable context analysis
+  wifi: iwlwifi: mei: enable context analysis
+  wifi: iwlwifi: enable 2x LDPC TX support
+
+Miri Korenblit (7):
+  wifi: iwlwifi: mld: remove unused variables
+  wifi: iwlwifi: let the op_mode send the TXQ allocation command
+  wifi: iwlwifi: ctx-info: align structure layout to the FW
+  wifi: iwlwifi: give each op mode its own configure_rxq()
+  wifi: iwlwifi: dbg: apply the debug config only when the FW isn't
+    running
+  wifi: iwlwifi: mld: validate the iwl_wowlan_info_notif
+  wifi: iwlwifi: pcie: don't send commands with irq off
+
+Pagadala Yesu Anjaneyulu (1):
+  wifi: iwlwifi: support mandatory external FSEQ images for SCP2
+    platforms
+
+Shahar Tzarfati (1):
+  wifi: iwlwifi: mld: return standard errno from iwl_mld_tx_mpdu()
+
+ .../net/wireless/intel/iwlwifi/dvm/Makefile   |   2 +
+ drivers/net/wireless/intel/iwlwifi/dvm/agn.h  |   5 +-
+ .../intel/iwlwifi/fw/api/ctxt-info-v2.h       |   8 +-
+ drivers/net/wireless/intel/iwlwifi/fw/file.h  |  12 +-
+ drivers/net/wireless/intel/iwlwifi/fw/img.h   |   5 +
+ drivers/net/wireless/intel/iwlwifi/fw/init.c  |  62 -----
+ .../net/wireless/intel/iwlwifi/fw/runtime.h   |   1 -
+ .../net/wireless/intel/iwlwifi/iwl-dbg-tlv.c  |  14 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-drv.c  | 232 ++++++++++++++++++
+ .../wireless/intel/iwlwifi/iwl-nvm-parse.c    |   6 +-
+ .../net/wireless/intel/iwlwifi/iwl-trans.c    |  15 +-
+ .../net/wireless/intel/iwlwifi/iwl-trans.h    |  67 ++++-
+ .../net/wireless/intel/iwlwifi/mei/Makefile   |   2 +
+ drivers/net/wireless/intel/iwlwifi/mei/main.c |   8 +-
+ .../net/wireless/intel/iwlwifi/mld/Makefile   |   2 +
+ drivers/net/wireless/intel/iwlwifi/mld/d3.c   |  93 +++++++
+ drivers/net/wireless/intel/iwlwifi/mld/fw.c   |  56 ++++-
+ .../net/wireless/intel/iwlwifi/mld/iface.c    |   8 +-
+ drivers/net/wireless/intel/iwlwifi/mld/mld.c  |  13 +-
+ drivers/net/wireless/intel/iwlwifi/mld/sta.c  |  12 +-
+ drivers/net/wireless/intel/iwlwifi/mld/tx.c   |  93 +++++--
+ drivers/net/wireless/intel/iwlwifi/mld/tx.h   |   2 +
+ .../net/wireless/intel/iwlwifi/mvm/Makefile   |   2 +
+ drivers/net/wireless/intel/iwlwifi/mvm/d3.c   |   3 +
+ drivers/net/wireless/intel/iwlwifi/mvm/fw.c   |  59 ++++-
+ drivers/net/wireless/intel/iwlwifi/mvm/ops.c  |  23 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/sta.c  |  88 ++++++-
+ .../wireless/intel/iwlwifi/mvm/time-event.c   |   1 +
+ .../intel/iwlwifi/pcie/ctxt-info-v2.c         |  75 +++++-
+ .../wireless/intel/iwlwifi/pcie/internal.h    |  19 +-
+ .../net/wireless/intel/iwlwifi/pcie/tx-gen2.c | 119 +++------
+ drivers/net/wireless/intel/iwlwifi/pcie/tx.c  |   7 +-
+ 32 files changed, 877 insertions(+), 237 deletions(-)
 
 -- 
-2.55.0
+2.34.1
 
