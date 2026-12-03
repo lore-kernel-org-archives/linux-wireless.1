@@ -1,87 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796287550;
-	b=hQXy5iRAI8vNRvSzkmLkcm4027SuhZymVPhb6nyyv2j6jJOK1qx7ssU6UVehCgW0i4D1
-	 bq4+BiUInU8D2ZdvXUD9bUiGfVE4wYCFGRA10y0VlXQrE4uzxlKNZL3HP275eNoleWVOs
-	 zBTWOZMbHFrZcByNvRkb62Py2+uPj8I6HK9SRwf5kpkq0/BYJStqI1/JljEob1LoRXRp2
-	 /JVBiE1z7Qg6wwBkEqK1lFJX4lWwOZu7pL61F2NPAMMUtUsjy+uJXxHOPab+E6Ma5UjQa
-	 HKAjEsT4hTWTps9lgW4YBQfvatY8pmGQXqnynvUHiBZbVLnUKjhJ654HqGXntd07zvg==
+	t=1796287625;
+	b=MJSgXTD0Lggq+eE/coCVQpcrwTLRcRIA1Nqn9OdV+bHZ/F2iVveJyjNpU8GboCJ7CRRZ
+	 u2on3BEB0jyOqJSyBhhyFVypqCOoza8MNnZLMU7R6LGKXNoR24uPvceD4dKsstaboQC0Z
+	 feID5tuqjVuw2F6qR/uXbCuLTD+R4sx9HQiUNGbCQ3g5jijwMAgc0ioZjTVtV408qd5XP
+	 LBTSU48AYIgl4OMOcvwYBwWQF7JTFgD2Xfdpsu3qH8vfuTQzjeXLPGqiegUzM7RNgZ/eq
+	 cRU+k45Bjv8TCuRFZJHtqWDjf9PszIqT9vYBU+3Otoriw9Hg6zaLQzQPu/IPYXmmqgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796287550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=xg3QQVHK6UM6dQBRRd+QWlj/1Zy6aDg+f0ShvJtliRA=;
-	b=VhP6uuv5kRM2+R6J/Pe5B4oirf5T8znYUbYAWa6/idIkxi3PLkH3rVS5JvyrQu96mVEa
-	 ay87MjWFILOCxGrWGD/glSdXExCyjkt8WjxzYX4hUD8Da6I/xbeuu4obAPT5wuFOsqLpv
-	 fqSH7X4KRN73xR520Lp2iLupkiATuHnLPzGS9zPFy2JCULpbpF9TvAG38mW6hV7npwGaV
-	 q9c7O32QYWpzIz5JhRd+NZypwdHsJBa9buEVxLjlakzViOeHztDSw1g+C8sfx+yt9M9eE
-	 Dwpf6uu0tvdWAIPOVWBz8zePpqiA77u38Un6c3v9l+FKKlqj7gcuDM/WeLD+gX34i6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287625;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=5OUJQkjw0Z6rO0LLQno6GDCYdIzu/6c3zr36U2t9VVE=;
+	b=132PHr69YVbtq6i7NssLSL9SUngdP+iSKK5AVTxBU4Q9HQlO/wx4vVMEdpUwVJwKfaT3
+	 Yqc8TUVGmWsne97yeqMSbxR4STyzVuWUSND7fe7je8lp6ec9y+8SaaLLliHHk3wpo3CCo
+	 CKfugYIpoIzEmePM+cj4p8tcC0Jq1LCZswbfmn0OSTy1IE6UdpnsW7ysurs1XS551Faf3
+	 Mi8GE1nzx3ePRYoEN9fJM+/1mrZ7ocTphdW357ZHMAEIa3h2Cqc9Fle7h/PIntPkNoyw6
+	 j8XgseGQ+LtkzrJ1eJcqEfMOA8iADqrdGPU6wgCxzg2NBexMIYT0H2Ulih3OP6nAODQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPaaQDZ+;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b="P+2xz/ig";
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEAA606A322
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 08:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEAA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491BA606A32C;
+	Thu,  3 Dec 2026 08:47:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 491BA606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPaaQDZ+
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-387486ad5abso233878eec.0
-        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 00:45:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796287549; x=1796892349; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xg3QQVHK6UM6dQBRRd+QWlj/1Zy6aDg+f0ShvJtliRA=;
-        b=xPaaQDZ+XcTNpnCpl6mNOKPu0Pz84Ph9yRhzy7vTeAdDaIGVDKwMv86AUwDMNNgAn0
-         phUwoPBHTUXCHBqWaSKISgVq7eism/L3dkPxDP9BoE1b+Zvrx9KfrxsRXeehx28CrsDA
-         wTcxFeTz9KwZf5ncMhlCZ3fjaKlhfW4mkRmOR3J57ZfHiV9bZTzLwYU/QyRvu33LXtzf
-         nqcjZLSNaXVv4weDx9g2zXLF5S4kJe0zh4SgbELKN/pcaG7BKZFvNJjhCTuTVhasHsgd
-         BHglGtyjtLIJeOK3pLHZZoVtT2tnA0VDGAVpV4WjonFL7TFMwigI6KU22wOJIkf2TPfj
-         Kt2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796287549; x=1796892349;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xg3QQVHK6UM6dQBRRd+QWlj/1Zy6aDg+f0ShvJtliRA=;
-        b=MAD5ajrVT2t8FHHOjNqHo2Xs5ujXsJ7YQugdyyJ2wTRP381xtjApHqcVdzftKqTWIA
-         katBEwuh+TQmbFd6ZRKw5o2j0GlGSPqqu2Ob0MpnaQUmWEyiwjHdFWnJnLaB4tXreyo1
-         uNWhFoy4Uk5Zp+geZsC3DHZDbGbnke0l2Bgi1HfRKTQ6lPZoA0Dk7MLn6qyoYZMkR1PK
-         cNdRnPAzZWLK0miQxtkeGGWo5RODt8Yol++4GGaPM2dY6RBsOUgZsTIUihVrDynNerX/
-         zROfgybdDXI/Qu3OENSbWAb1THybnuL5j3ouHkhlT4zLkWmuUVD7o6OAyCcNP2gTM/PQ
-         GxiA==
-X-Gm-Message-State: APuU4Z/A1LDBTJN9bzN8BHaGano9ZK2TmTrZAvqYdeJbjDujfmSy14wo
-	BiopuyT0pjU6KxiYvtySxRUHB1cEkjDmcopwVvXQ6Mbs+/FRrxYDkHo5ryxCGA==
-X-Gm-Gg: AZFdTZfefsCQMfrJTGOu/CFMUdLLvwhMEaPzTf7sEQcHljwlJzW+uEmH84i90XaNj/r
-	9/b49RIDXhLXmcBRVfh0nyFS9Og+93gggPd58UV2dTZQ5xMx3s8mIntyC3E6CIvnEzMi+xfFVGK
-	iNvWs+5z6WS8Tx5Y5CaOEqkBinJheHn6fs3HQTKkqva+/PROyMIu5w/yobsoP9xMcRUiTl/nv3v
-	SoL1GRNT/BNuIfGIs0JnSRpqjM46yAWia+UgfAbovIPe+kOoR85tRJL7OPXniAdVCkI5QlOCIrf
-	iZJQUtK06zol+TY2og+lXGvsz5aZfmijUo1uqGm8DjFAwVcYXCoukn16MW/qjrI78vrAZIUMMwc
-	Pqd0P6deETV8/Bv0yRsufrWKHQwH6ilWP2zHNFrWVpZg+pATn8uyIfjNBrTrCSg+xDsLnMgR6VZ
-	Ub4VpH5lCx+6yDfTzPKIlISh+24KU1SdK7EYpwuN7p1DwRQRuWxHbu8Nsfxu8NtZuhYe3MbkOJ2
-	tHdmjhkgSsm9Hv4klUrffre4uLPn+wAV9rr5S5MCa61tuq2ucphsNuieioN76vkcK4fZXk+VIRk
-	OTtd9/UWV5U/yyGocqqk4bp5S3zR1ESvELDikdN7luWM39Ub8ZFB/g==
-X-Received: by 2002:a05:7301:6093:b0:387:4726:abb3 with SMTP id 5a478bee46e88-3874726b09amr756057eec.29.1796287548534;
-        Thu, 03 Dec 2026 00:45:48 -0800 (PST)
-Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm139349513eec.26.2026.12.03.00.45.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:45:48 -0800 (PST)
-From: Maoyi Xie <maoyixie.tju@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH wireless] wifi: mac80211: don't pass monitor-only frames to the RX handlers
-Date: Thu,  3 Dec 2026 16:45:44 +0800
-Message-Id: <20261203084544.1180238-1-maoyixie.tju@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=P+2xz/ig
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References;
+	bh=5OUJQkjw0Z6rO0LLQno6GDCYdIzu/6c3zr36U2t9VVE=; b=P+2xz/ig/z1qnRw75ScOMiVw9s
+	qNucmkovsu3uW504HL5i4h9mIXAT2CKx4cDpxGgx22H0P8zzxLgQTBayiPPoT0lJnNJ0ZG4mi0ZwG
+	y56VBwFy563ca2UfbeG16KXNOZQcTe/8lqvr3UEdCeaeYG+hhF0y/TRzk2VmZUY7FTwNUENjxU7Il
+	xxo0+maLQYqVE0W8kea4h1ZoWhEA49nkhv6fKJ8h9CZJYPkDdhpjLJkHf15TR/22BCM/c/iFTQNct
+	yh715s8uJpssAwCqKPg5rG6Jh7y09+j6xKUU2aPhzh9vFdvlcXnL0GXNM0oUbj0Ib63Wu4kRecenW
+	fcVpwTXA==;
+Received: from sslproxy06.your-server.de ([78.46.172.3])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xZ2Sz-000Bp1-2x;
+	Thu, 03 Dec 2026 09:47:01 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy06.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xZ2Sz-000KnP-1b;
+	Thu, 03 Dec 2026 09:47:01 +0100
+From: Martin <martin@rfdeck.de>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-kernel@vger.kernel.org,
+	Martin <martin@rfdeck.de>
+Subject: [PATCH rtw-next v2] wifi: rtw88: restore channel when leaving idle in monitor mode
+Date: Thu,  3 Dec 2026 09:46:44 +0100
+Message-ID: <20261203084644.39269-1-martin@rfdeck.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,49 +77,54 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28200/Thu Dec  3 07:26:44 2026)
 
-should_drop_frame() marks frames that only monitor interfaces should
-see. With two or more monitors on the channel, ieee80211_rx_monitor()
-gives them a copy and returns the original skb to the RX handlers.
-It also returns the original skb when monitors exist but none is on the
-frame's channel.
+After a monitor interface is set up a second time on the same channel
+(down, monitor, up, same frequency), the chip no longer works on that
+channel. On 5 GHz the RTL8814AU neither receives nor transmits, and
+the RTL8812AU does not transmit. Setting up the interface on a
+different channel works.
 
-Frames with a bad FCS or with RX_FLAG_ONLY_MONITOR then get normal RX
-processing. mt76, for example, sets RX_FLAG_ONLY_MONITOR on frames that
-fail its PN or MIC check. These frames also carry RX_FLAG_DECRYPTED and
-RX_FLAG_IV_STRIPPED, so the RX handlers accept them as decrypted.
+Tested with RTL8814AU and RTL8812AU (USB).
 
-Free the original skb in these cases, as is done without a monitor.
-
-Noticed during an LLM-assisted code review. Reproduced in a userspace
-harness. Not tested on hardware.
-
-Fixes: 127f60bfa98f ("mac80211: rewrite monitor mode delivery logic")
-Fixes: f92e0cf19ae0 ("wifi: mac80211: filter on monitor interfaces based on configured channel")
-Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+Closes: https://lore.kernel.org/linux-wireless/20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de/
+Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Martin <martin@rfdeck.de>
 ---
-I used an LLM to help write the harness and this patch.
+v2:
+- Shorten the commit message and name the tested adapters (Ping-Ke)
+- Drop the code comment (Ping-Ke)
 
- net/mac80211/rx.c | 5 +++++
- 1 file changed, 5 insertions(+)
+v1: https://lore.kernel.org/linux-wireless/20261203080413.37311-1-martin@rfdeck.de/
 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index a2356cd17691..650024af4cb6 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -959,6 +959,11 @@ ieee80211_rx_monitor(struct ieee80211_local *local, struct sk_buff *origskb,
- 	if (!origskb)
- 		return NULL;
+Same check as in rtw89 commit e07c9af7bbc8 ("wifi: rtw89: restore
+channel when leaving idle on non-chanctx devices").
+
+AI tool use (Documentation/process/generated-content.rst): the
+analysis, the patch and the changelog were written with help from
+Claude Code, from the register dumps and mac80211 traces of my tests
+and the discussion on the list. I reviewed and tested the change.
+
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index b14d7fffb98..0e4970d6595 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -86,6 +86,12 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
  
-+	if (only_monitor) {
-+		dev_kfree_skb(origskb);
-+		return NULL;
-+	}
+ 	rtw_leave_lps_deep(rtwdev);
+ 
++	if (changed & IEEE80211_CONF_CHANGE_IDLE &&
++	    changed & IEEE80211_CONF_CHANGE_MONITOR &&
++	    !(hw->conf.flags & IEEE80211_CONF_IDLE) &&
++	    hw->conf.flags & IEEE80211_CONF_MONITOR)
++		changed |= IEEE80211_CONF_CHANGE_CHANNEL;
 +
- 	return ieee80211_clean_skb(origskb, present_fcs_len, rtap_space);
- }
- 
+ 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+ 	    !(hw->conf.flags & IEEE80211_CONF_IDLE)) {
+ 		ret = rtw_leave_ips(rtwdev);
 -- 
-2.34.1
+2.43.0
 
