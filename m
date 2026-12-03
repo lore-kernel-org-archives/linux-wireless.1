@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796313409;
-	b=pU5q61TNXl0mCo76ZCiIPbpyycWmxDg1q4vUuWO3kfY6eRGJDGJagPz3nKHJFEC+qIVZ
-	 6qxkDUzbBLGYgm+1ZBUN3oJ9bkK8jQDPQAwH7iEcOpKrsFLGr9lYYkNe+0h/OfmSofFgU
-	 G8lY1FVvyTGd/Qgr4D62LgnLVQjdNK+aGu5FcRzur1jOZeWHXtQ3Ofwesw1Cb0CfK0Z1U
-	 sq1RdKCNgB0I8Fl46mNc/T8bY89vYp/STn2Sdu4etQ985BBGQUMKPS2hcaY3traw9L5by
-	 1pEiTDbyOi9465STTjgAVq235pMTuXY8scDXLB9cfkWOjzwb63yl5S3DumcNX5R+SdQ==
+	t=1796313512;
+	b=tN1mFgSQDMYcutenlMlO8VduVpLGzhF3pyNmV6pF79XSOmUj6QI9pgkL3aH7vyN1foIg
+	 FrIQnkpIlLqeTdXphLTq+3Gye0DVSz5pQuP1gUyuCiM5rww17FAdqujezIw/Nx2EZcAoS
+	 8W70qb6Y3vMjlibkl6RQH6g7GyHbO+ZfcKpG7w3iny+Rx1Ftrptivl0KxLufWM1WpERP9
+	 rVvsnY+e99uZPWEVWxv1AtOx3wTAcuADwO8GubP0+qQq2uB5+uh11aZTihbUldcnmy068
+	 vCgvj1MVV8t7TFkgBfsz5vF23WUHtXd2E0+PskFHf26kN2pZzsxzYK5xNHR8Ti/u77g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313512;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=nbYFnQ1CwTluVhg2EC7C2OC4/FBiGNBo6A2FSBQc7EU=;
-	b=CSwfRD2HclKCeC7mKQ5gFplqytUe6IJ0+Zg0cRuk5CDepSqRYa5yv5iGjmPyBJuouFar
-	 lAqsTcViJZmWDMUF1uAtsAJAINv0ZdbmLrrPzXICK1FI/fGXgwED45xiW1tpVxrBlH3oR
-	 dPf3YzmzUr2FL71HblBrOICN/l9b2zZy69la6KgQ27uzZBuWYOj46nTvqJnCplSvC33+3
-	 HCh/uGdnaVve/gjF+y40n8t0YTDfriBu7kEqeDjCgBIRLKRsjbYGnnsptK62qFaWpUwmW
-	 UyBTezPqqfy4Amy+/vh/74DwfRC++TPgUcgyQGErFSfbr8EaHUeLbevm7Hj8DMmEhyg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=mALTFo4gUR+P62xOCcWWjIpixMmnxe/IFQYfUgQtigc=;
+	b=Jdfjfp0BOGAWHnbHtQcGNiSj0rn4g4tOf8hT0h+PvvRKo5Tc6ahON9sK0IWNs+5mZl/D
+	 E5GfoMHs527Ii3kHgpKL55ZMt0Ob7ORhDN1gAvT7Q7ygPWmJVuzVYSlF3VE0jolgtqrYZ
+	 TeNWfWpKI7KUou//xiIOwLYwag4ra6Sg9ihyhhNJ0YyxkhjvB5uzvLCCtUmiI6pPqwiLr
+	 ZmOG15xvXQDpA1dLTwCz3sNRCzmlCPWLt5vFGaCH3c9w/AL0jrRwbsoB5bQReviJFA+1a
+	 LDkGYNa4C5+Uj8XICKDvK3pFjIleF7VlWB598Bg5iqQiXFc3wTlO/A/a/8CFS2EZVKg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHPSN8xL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
-Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUeSgYS3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.41
+Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0928A606A322
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 15:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0928A606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC88606A322
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 15:58:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CC88606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NHPSN8xL
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-4d37b7b345cso3236914fac.0
-        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 07:56:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796313408; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kUeSgYS3
+Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-862bb0a189aso6345a34.1
+        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 07:58:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796313511; cv=none;
         d=google.com; s=arc-20260327;
-        b=VFSFSaBpfGVVIZi/5HNHelJJFys1ycQGGFWCqPcSzy41Qrrh7mutimFn47TCpFA4gO
-         9E16l0K02LTsbN3kAWx9+6HbgJeUWPUWvjlmPXvZ10+e+hwotjgUwidqlUsXK1nrYK6K
-         B0+yc5oKN52WXKh11++rLZWrBVleSAWuOp839/Up7lYfuWsF7aPRb1KZyO9/OBsRw/BI
-         zYQC5KRUaWahOMeC8ifwmaj5WlAyprTyQDMVOmXfSQ+o9ClxXyeRyfmYQsAqiA6h+gcB
-         5+JfUtz2WO7ShQt7yV1m2Fr8YjCU8wEEMdY3duSvqVS43gg+etWW/7osTDpQa83QYoO1
-         p5Gw==
+        b=NSFAemKMZh2DfC9i83QMi8HlWMbyDMJYq0qCe/XOCKjQODBt7bpYM9hPw8JEEY6//e
+         hWHyJ5a22D7Q49XPrZh6u6uArqXS624VPzzm7C4PHg95nYbDWxnFPK9KnZEWZomUeif8
+         l1r/47dvdu/zkF/FlIDPGF2ReL4ZNQdZUTG3CS6Gsyuhs7MmG9dRRo8/KiauXDb8xqgj
+         kCuBPibiZhb1stWSlVQBWw4wbgV+9WreF1+awDYawcQ6YsQ8gKPLmRmNYCM3VAICttSU
+         PhS34AJXryFssLSG3qAhETzq44w9w0kqcx8rnMovpXkY7e0rHVISKiLa4+/gkIA0IQsd
+         q7lg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=nbYFnQ1CwTluVhg2EC7C2OC4/FBiGNBo6A2FSBQc7EU=;
-        fh=SpUTogZWMoxk5GHu5/dV2Nw1xNlbjNoIJPM/0bctFUk=;
-        b=IqZWf/f4Vm+fLi+BA4r/qdhUu9d80ofx8dbuRV+vyO9KfXMew23KuPb3JllAPikmuv
-         eofbYcMAeGcURNeR+lIm0Kk8YmFcRi6tIp3iKemdc6kaSFjK1Bhl/KhX8RjTltblQNQo
-         NU/EFOIL8iQup652fXeAieQkxTG29p69qbtv07em0qzunYsCSxI969AgufYqk3Ym9kLb
-         5L0MqTbxiHUF33dS6M5Ttkq2OFbq0wjVFs/J3HPOQvs+Dqj+d1ifH4lgaaRyGfgLNKcE
-         gxNG5aMEU6gaxluhUYu0IqxO+oZZ9kd2GDZly+rAse4PNhYhhMvdPve9Kwp+1hBKHhmb
-         zhOA==;
+        bh=mALTFo4gUR+P62xOCcWWjIpixMmnxe/IFQYfUgQtigc=;
+        fh=g4qIvl6/31HtnerxyVK37f4FNVcorEF6JuBH5wiMpis=;
+        b=OcLS6boVbeatc7XlsEsTQU8/RlpmTbnuN4iGdc7yJdAOXBCKR/ya2/8ZNjINBcKu0P
+         XYY7sqjZ0NoPE4eflx2iUYRqGE//i4ThioOVP+QUwJKihOjJ963e1e7frqnF+mpT0sXY
+         bw7nMk752YolhU5zBEYlD1bCTCS784UprCQd7gV/dJhWtW2fHrSs3wt+157jM1bKa4X1
+         ryi3kv0F2SbDNOLHfKw6rMsySGHedetFpStqM/Vw5vHQDqbQrMxOA8bTm7o5y1XTzNCo
+         /WdlQMtu8OZGS+AifIf1lM68UVpg1Ul1kLjZ4me2r3Ch2Lg2ap2n5/dLvxiiUXIDMKuH
+         1TnA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796313408; x=1796918208; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796313511; x=1796918311; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nbYFnQ1CwTluVhg2EC7C2OC4/FBiGNBo6A2FSBQc7EU=;
-        b=NHPSN8xL1upqHBkJtCgbP4ISU8+bVB9MVlu4JIk8vKl3jJ6R54xN660iJuBooxuFUH
-         poC/sYxri0XeOmWZZYVPIECcr7MxBGuwWvpZsh8LMItx3luTeqSN1Rudq7rKZC9e3wGN
-         puF7Q6b5+lDzGbLBC+zT5OoDV2DJsmLjzW0YiWMwCC+op/V3Ymc46CG6eFP4B3iPGDqG
-         wSiBC0Kt/jqj355wM3swKKWNBdZs6454qIDIkEkzr26Is3DMNIZKfI19UFiGaJYwEHwU
-         t/XpSrCZkQ3GWwJDKCzPb6VuVOS9NRWG/D5Y1haLpWwuftLCjSRHA9gNk9q/738eIIWv
-         3YQg==
+        bh=mALTFo4gUR+P62xOCcWWjIpixMmnxe/IFQYfUgQtigc=;
+        b=kUeSgYS30fcuZpwuYt4/452pxc/Y/W4f66Vv+j+i6Waa4c+Z3pYKoy2GtWNWldq+0L
+         H8+VOpkTYSgvAMANhRFHF+StzWEJmS2ph6VClazA326+Tg8cuVW8z9o9fHFu7zF/w3Vn
+         JeGW3EQEfvD35ZsaA0SdMHj+W8oAdOrXQey2Ib9Xm+8xzRS1MPDZkfkz7vmZNfbhoaul
+         eLcL08bjUCZKOSoDwssZoQprjvoKs1GQ6E6fY4+5QN65YY/xCFOF/ZKqXGCXY7qn0QGM
+         rmQ2uhN8b4uEgtO+LMEyRiO85ecC+L10h7Bv4946cFjPUgZxcNCMGgPG1v3sRxaxt3sa
+         M5Xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313408; x=1796918208;
+        d=1e100.net; s=20260707; t=1796313511; x=1796918311;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=nbYFnQ1CwTluVhg2EC7C2OC4/FBiGNBo6A2FSBQc7EU=;
-        b=pgYXfIWnyGdZhaFBoYDR7/6JqNIo6RFepTr6R5nJgU2tVuwOZoBMIyqcZjEUnaCY1w
-         PYs6+D5pTQlqUwlU8FLUg+WUmBVwckobpqjDvkTH8ZqUg3qmVs5UWHv6G3XgdWXmCPsa
-         7ihK+DU9x3/As49axz4tWzfAmtPP8FaoBEKxS5HoAnVpFj4NkYkXubjRhlK5E3PuLLMs
-         NSPLeCd/G0YtAbh4HnaOVOOVbRrFO3sMf1hGfc2v1GFEr3+wUOa3Hcc2J6Xl0cr1so68
-         zGB9FupiuESIS16rsBsKEo1BMlVVlp4UjxvoHVEkvrHX3Xq1HbuFsAcVofTSwzKvwKTW
-         A1XQ==
-X-Forwarded-Encrypted: i=1; AL+hErFcGP/Mf6f5VZfzi1uO7EFtCuit5pKYu1tRd4rAmM36rjVJwYW3sh13A2wxKS8ufXdBxe9+N1A4ALzG6zYSiA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Yp/QFshpDb90U+RJb43rywpOijV86Hs6TEpRY8n1K+cSkWDef
-	D4ZD+5i7eT1nEeqqrdDsds+gM2ZcNxjod8xKeDhyCLyLpxq/UjAP/Y8IslWoBrTgpneiPQQeKKG
-	/OU2IwUm9ouXTUtAfVVrEzj4oNQ2aTn4=
-X-Gm-Gg: AZFdTZdbLGxDKjOneZR3lUO6atOF8YMvHRGrLGtit8LdExYSN8Dey9OBzT2sx4SQWQo
-	31o3dOwd6AzSb5I3NB1p3hgaEUZ0jOZwH9Mlv4QqrziF/TOvfSrob4BjdrO+laKW1puxIjIzKz9
-	cALB/PzYk4dT6n5wUSMjP0FfiXRK38zvWbC0scsuT7kHnL/HVi5C2RuYr+leJ3fZdfXndyrfuvm
-	++l02IZ2zJ0GsChpI2gApiQzNlZB8cKnRb2UKJqXcW/xhRyMMbr292qfrt2ud8Iub3R4kULFiO3
-	axOMmkUxZpWrb1rhCBZ1zb+HDNpnQBAUY/hdC9ANEPjHr1akxH+aCxbJkBpOylHqfRsmGj8U9VD
-	2SMM2o/p4SVjwMvEBaVDPsRbe6ITa/GI6te5+EaAaFn6rrlGiUKxXQEVPiKWeCoM5UAl9C6i+nY
-	wqAV2jgsQRzGDicsfRf6uTkiJhnTA5eTaqnt2v74EAm7fvXo+U1qMG
-X-Received: by 2002:a05:6870:1764:b0:485:d31b:775b with SMTP id
- 586e51a60fabf-4bc835713c1mr39158218fac.25.1796313407836; Thu, 03 Dec 2026
- 07:56:47 -0800 (PST)
+        bh=mALTFo4gUR+P62xOCcWWjIpixMmnxe/IFQYfUgQtigc=;
+        b=GVlvnZT/j1k1ZkcChO6mzCD3OKeegarqMKyyKEOMCjyTET/ePvSEEQSecCMtGyJK+8
+         TS6iVhruvFAgF/FViwyowZGbslkcVeoBL+dMO52YigNxmFOvPuLDJTsMraxhBp6AaftI
+         +NDqhIgiVPJINRYEr2njMkIIrDcO+MFzB8ha7PYlB8zAJuVxN2svzms/LuPPYSs4J8bt
+         melAp4VaYb6Y0L4JN+cjoaYMMma3rVTj6NA/bfXCis59hqlS8BIWOGJAEw75/LT0Afc2
+         P9kCGqchM9nAPEAPADvjsyAvtKZvvx2D1IQm9/S1H3xS8aRolhVzXTgvmexFKz8sraBh
+         qHeQ==
+X-Gm-Message-State: APuU4Z9bi4tgO83DcWe/ZxN68QYZyBxmdOoEfgJ4mLgjt37o7f7b1lCF
+	fmGhD3ysSGoyt6Qa/WMiKmCaDuKVGnwZpim+Q1E7UnGBC34Z0G/UukbHGzDplAzfkjpwlCLGPB0
+	OG/ulQ3VUvAwPOVZcgvzXy2yRRklCe+U=
+X-Gm-Gg: AZFdTZdu+vJzzY0V3bjZFbP/fGETURxalNGg5B5mEcIARlzCv5CXUOV2//N9OMOy3NK
+	wxShAPBoVykM9fJDCXecwbPY3SdK0vJgm6fGVEExH+Q+8XYyoG4K+wdUNymYlPgOWT/J2WwtfIh
+	E/arKN8tce5R9uAksfsoxnd0zkvqo8mfALIICYRynS46vEZ29/QUWKhBggMy6mAQDXfu9KO6Szt
+	To0FmS31GHXj6mR6oWqM6eHzhipWceouQ/JsCWII7G5V6BJqlNbReHxVHX3DmzZdHeEr8szcAMi
+	gfxTPBV2lD55F36U9JE5MBDq22H26UX2uqb6lhp0Ir1PK3JYhZwh1o6BxJLGYRPR054X6u6zsF9
+	AgRMB8aK+vbbFR7NT6lR3iussR/3C9bYiQpMTPWQ94Ar3kjkFyVGNYleNGmDUljyfNDWfwJ6gAG
+	vCGr8OxkvzPT4Iwc+MnN2KLeFT7cwuV9c=
+X-Received: by 2002:a05:6820:a288:10b0:71a:e6e4:5554 with SMTP id
+ 006d021491bc7-71b3921234dmr27053776eaf.12.1796313511448; Thu, 03 Dec 2026
+ 07:58:31 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,72 +103,29 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203050057.1768294-1-hjf3108@gmail.com> <20261203153322.41139-1-luka.gejak@linux.dev>
-In-Reply-To: <20261203153322.41139-1-luka.gejak@linux.dev>
+References: <20261203050057.1768294-1-hjf3108@gmail.com>
+In-Reply-To: <20261203050057.1768294-1-hjf3108@gmail.com>
 From: Jie Feng <hjf3108@gmail.com>
-Date: Thu, 3 Dec 2026 23:56:11 +0800
-X-Gm-Features: Aa3M54rRfr4EOBsrbUQ5fCN7e_JFXvvAjHPX-d9RGjRG_2QrFFsDiQvs2HhIIYM
-Message-ID: <CABOQOSWYc5Qx3w8Urzn16OCe0E0QioY31t0Z0FizU6j2aoNj+A@mail.gmail.com>
+Date: Thu, 3 Dec 2026 23:57:55 +0800
+X-Gm-Features: Aa3M54oRmVdyh_7PuN6CFEpQVMKu-1BG_ReWCae_YMVIozSIVUFZEEt2h3Qz0Qk
+Message-ID: <CABOQOSVPiWs=zzrcKhb05xjFBz48Vdx6chgAY8n7vw3O+FqA0A@mail.gmail.com>
 Subject: Re: [PATCH RFT] wifi: rtw88: usb: use a threaded NAPI and GRO for RX
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: pkshih@realtek.com, linux-wireless@vger.kernel.org
+To: pkshih@realtek.com
+Cc: linux-wireless@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hi Luka,
+On Thu, 3 Dec 2026 at 13:01, Ho Jie Feng <hjf3108@gmail.com> wrote:
+>
+> Process the RX URBs in a threaded NAPI poll, so that the receive
+> path can take advantage of GRO.
+>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+> ---
+> RFT because the RTL8812AU I have does not enumerate over USB3, so the
+> full impact of this patch could not be tested.
+Noticed this is a bit sparse on what to test.
 
-On Thu, 3 Dec 2026 at 23:33, Luka Gejak <luka.gejak@linux.dev> wrote:
->
-> Hi Jie Feng,
->
-> Thanks for posting this. Two comments below.
->
-> On December 3, 2026 1:00:56 PM GMT+08:00, Ho Jie Feng
-> <hjf3108@gmail.com> wrote:
->
-> [ ... ]
->
-> > +     while (done < budget) {
-> >               rx_skb = skb_dequeue(&rtwusb->rx_queue);
-> >               if (!rx_skb)
-> >                       break;
-> >
-> > +             done++;
->
-> As far as I can see, done counts completed URBs. With USB RX aggregation
-> enabled, the inner loop can pass several packets to mac80211 for each
-> increment, so one poll can process more packets than its budget allows.
->
-> Could the poll count packets here and resume a partially processed URB
-> on the next call?
-Yeah this is a known bug. However, making it count packets here will
-make the patch more complicated, so I used this instead.
-This patch is mainly to let people test the RX speed with and without GRO.
-
-> [ ... ]
->
-> >                               rtw_rx_stats(rtwdev, pkt_stat.vif, skb);
-> >                               memcpy(skb->cb, &rx_status, sizeof(rx_status));
-> > -                             ieee80211_rx_irqsafe(rtwdev->hw, skb);
-> > +                             ieee80211_rx_napi(rtwdev->hw, NULL, skb, napi);
->
-> I think this can change the order of RX and TX status in AP mode.
-> rtw_tx_report_tx_status() still queues the status for a power save poll
-> response through ieee80211_tx_status_irqsafe(). Before this change, a
-> later RX frame went behind that status in the same mac80211 queue.
->
-> The next power save poll can now reach ieee80211_sta_pspoll() with that
-> status still pending. If WLAN_STA_SP is still set, mac80211 ignores the
-> poll. Could we preserve that ordering when moving RX to NAPI?
-That would be a bigger change, possibly to move both TX and RX status
-handling into the napi thread and put both in a queue.
-
-Another problem with GRO is that it can reduce speed for forwarding,
-such as the common case in AP mode. Possibly fraglist GRO can help
-here.
-https://lore.kernel.org/all/20240423094117.93206-1-nbd@nbd.name/
-
-> Best regards,
-> Luka Gejak
-
-Best regards,
-Jie Feng
+For testers: test the receive speed of these network adapters when
+connected to USB3, because the top speed is higher than what USB2 can
+provide.
+Also check if CPU usage decreased due to GRO when receiving.
