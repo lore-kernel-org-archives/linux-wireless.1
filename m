@@ -1,95 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316273;
-	b=AKbNw+JW9/cM+F1uFoK+6G7ImQ6A86A9WhBTZbQ+aUxt+cBq+DW3eLxbapFSfPEdAlHW
-	 6/da7zTfOir0hn8GT3NsWpwvebB9+KF8bsizyz6foBNDE6c7AJjb8ORB+r69IdOaEYqCS
-	 5RBw8JSUC06KeaPIBShWNw5L9loVsXH9xl34maVKyz5xD3tAQy+3NVADZdWdLQEUtoRZu
-	 7yMK2/Nfd9zVl1rehQKXA5iT7WdJs6FGzVhV85Ca2Dg9rJ5YQVikxA9tuBbHkUl05f5ln
-	 lkuI5g10hoba/mE/fUgFYCnUonH/6rBaxccpsEmzYQ+jKA2ehuhOVf+UDveDNDQVO4A==
+	t=1796316510;
+	b=wF9dr3d/ehs26Q5i4XkxETyt+YbdYBnReRlBkvggrsJqyYmSwnnFnD13fbgOutij1hKX
+	 Wp0dLFL8Rk9mQs/fMKMu6v5ifgMYM2cojSRXmLJ0N1irZ4HY8dQFn0bZqZzCy0+VGP4mw
+	 FpRFwGNPHajNPooNQlzTb8ZvPaUrdDk15viAaa4ZhTwQYrT1uzmy5+UcIPxDDvv6QJxz8
+	 6TFIoUtWwfSBaqkXCGde9c6BaMcxKFA0zJ96ua8Fta94fIvoZwDQRZuQ7BkDrwk6HB3S6
+	 OrluqvzlJV+D/x1X61eC23A1tdod8ZLbowp73oHoWwVuWnEs4qybm+FRHkJsA5NA8IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316510;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wS9UrGEp/uGklhKpzgrREbbGiXpVWHoF+0b6sw/E4oQ=;
-	b=rxVF2Mkg/LfroVMwjquaxKJ7MJL0LSHHZr8ujUFsWWIOsN2ffjXwz91W0CNiooQU4/aW
-	 DqaB4IUDeZ9GC0nG/979qOi4w3PEmVw2Rbt++0OH38nCgdLqw5KZu4oUcqWPo9lc5/AQy
-	 6bLQkfmfZj/ZUb+IL1bxsF4zOCIJ6fq3IXRFQqtYEkjNyNMKtcFdCcTiluDlpheTjB6K8
-	 yjVCq+G4n9e5NZ1SCxWejr3w0m5Br3Ryge6Uv6n3QbRShC2ZrMcYeVA9ESgPCYerI/EQI
-	 vjTOnoiJGcOLjk/E5Cljqi6MogxWNdDib4Dyiw5AEjmftizjzXVpPTvDmVi5fTJRj7Q==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=sSQcgMPTEe3WfEeu1+Nll2CFvX/WCLIkdZStI/FNg/0=;
+	b=35imi9CWd5CiJnYi8q974cP7Et9hev6vazv58t34fK+iKr0SILmJgBdBHFgcdOrbDvIC
+	 xL59PgTM9w7z62o/b9lOwj0wqQYFw8ImUL7iELNBrxqxjPUpGd1K/pM7ZrKLF/JcEFcFq
+	 iM/iIty0bikYb2B71gHOw6tzoiFhdfhU+p8KZep1TTh0JMHRMc/1iY++Jkf20I7IgZAFo
+	 QB4jOiBTIGBco6JaOmrmlanZb16jkmKCjJ2KMyX1QJzFirtzBlY1loDrASsV98/5TI7sl
+	 8by4ny+ux2pCxPAPAQZ30cWPr060ICGJBVumu6n0jwyxjGIHa9V5duXzhZgn8g3ob5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QTPmFEVy;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jUubPhZ;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C414606A330
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 16:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C414606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBA9606A32D
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 16:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBA9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QTPmFEVy
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3ae1da332bcso13785a91.2
-        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 08:44:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jUubPhZ
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso175661145e9.1
+        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 08:48:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796316273; x=1796921073; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wS9UrGEp/uGklhKpzgrREbbGiXpVWHoF+0b6sw/E4oQ=;
-        b=QTPmFEVy4nQqs6F4tuWsYU6tqLw9rnFMIAsrSTXy3A3wWDtz8wAXDb3FLhtIKL/bUu
-         0FgUs6j+2hAoOOncKVyuga9HGXYPD7bVehMf7wZh+LLA1dFJAeUyiknIRGJ4/lOsBIGU
-         w9fkiVtdNVzyffdpcvQ2F6CWZu5+JUO9s1XjFJow3aPnfiiAjfrbnYsZ+W9DFmdh0kmG
-         jrlMrRp6dwkJUeYdkfesXb1ODVWmU+sB/G71qppQPvNJxqA/Y5FMa4bc2zRrNXnwlSvs
-         OGZ3avH1TJtJFtsPaW+IR7o5wW9OA51yRJqxmRpfz+FW0Udxbf22yOAJAKRQGDm2o+z8
-         i99Q==
+        d=gmail.com; s=20260707; t=1796316508; x=1796921308; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=sSQcgMPTEe3WfEeu1+Nll2CFvX/WCLIkdZStI/FNg/0=;
+        b=0jUubPhZ2qLpSJzCZkHb0MD29C1sZj/zHsr21O4jO5XGhZkQfZcGfRti9KfAsoZgBS
+         oR/o+l83fg4CD+y0i9tt2diuJFG/+jFV+5q4Y3j5ml+/vK3QUvfhMtKMQYIgmH0MT/1j
+         KDUhZg82MhURJ0KM9bTe6MV7gKOg0VgqGV/B4xqwdWeqqxD7Dhfa8dyaR+l67b66kZmh
+         ZHdrrlyt69k4kyaXYZXtE5Gtz0U6Yw2tgxiXcIMu1i9vP9G3sFHKbIvdjy375ihQJtVc
+         ox6GXGnbFb6b//m0CgpksttqlHDwP8zkHHb2+w57Xh/ooDDgUzvG20gfSi852RWnfA6u
+         uSVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796316273; x=1796921073;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wS9UrGEp/uGklhKpzgrREbbGiXpVWHoF+0b6sw/E4oQ=;
-        b=VrogJntfrN+W8Ght7wm/i3cGD0akXMa3PeO7VUU9LtvY1xI7SNfLKsaIlv3/gruxcy
-         gbBjvRZYU/3CYW5XrMhr8u1B7XdkRwPVl7DpMZSD8xy6TZ46G3EVBXeUMRBiH7O6I4bS
-         Rr4U+FfCMYhF4RGWKeu/2K35WVZc1FTD67A69joFWLhY8g9eyAE2MGv5WijoQZ64chbI
-         a40oxcTncPU/9vEojP/OLYG3ejDTCpAm6fBssZMhOz9lQxrcPk7c7zzY+mFQE1rmt9j1
-         BoUK4SAKi7JuF8Ls7z4tBWMgutyqRFiZRMA8P3nxsP6QW0FBoSBkZ+fKfsefEM9v98km
-         VhVg==
-X-Forwarded-Encrypted: i=1; AL+hErGR5V5J4ldZClDJd1CywRn/pgOhEW/RKci36Ojv/N4vC2Bn4bflhNQuivBQjBsfhbKrE3aVF28fHmOURF0+JQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9M5aD7h0pA3Tf7htpbz2ll+cFYEzzqtrUGpqBP202A/uRzWPBg
-	c7vtODrzZ2T545/A5DFyraJHhe/x3XiqbSdSoo/ZLkze0bGwybF4cP+H
-X-Gm-Gg: AZFdTZcWIJAytw2GwIBFCXLJ7Hp4+4v7ifIZ6anLoYQgww/noGMc5QyJehpO5KOWgkJ
-	DEmdyLdMHvKCUoCrHz/CCG2IhstTYPRfPqaCp95AuX41ek8GBFj2HuJTjhkJ6kB5jVR8tus0p+y
-	r6xNp9rTcnw+Sg05qxq3P6usD4DRbbH4mijy8/WeZciArNqOXJkAtuP05FpCtDYJtxeMlmTLJOJ
-	30dYbBlfQn1JXRpOUsei6jcaqylMYKo4jx4LvdVVuLCQVuJ1H/Bdk01s0PmeG3Y0a6x0IHnI7sL
-	iiU0fvJIc4YGY2081aNtcjTGqpM6eP3Jf/bB/v+oxJ+EcYnFlDsWcDdNpPY9MABeytwl8Wu7FtL
-	4DQVZ+hhQ4d6SaFKZ46iLksJaQYkpC7N4+tAcRuuNAxqILmbLOyjD9HFXlaylnUWZKBJpeAGziE
-	d9vP2MwhsuPPAlRvj0hfmLQc6H2g0FnLXti/W1Re3vEMlWw7np73o0lUvCltN4iBSXeVKuWy2CB
-	nI0jV7oY2w/Fl4LSSQX8yS2B4cFEtJrNFy8Q/12vwYxAAaiVh3irR/+XSzxRQ6F+bEtc5bf4eWg
-	s64MjZFoFkv3zLg4LDyceV/TOWukpjxm38eZVbNRbhqyEQwrNw==
-X-Received: by 2002:a17:90b:4483:b0:3ac:bc3d:6fe8 with SMTP id 98e67ed59e1d1-3b41c92f8f9mr42669228a91.34.1796316272616;
-        Thu, 03 Dec 2026 08:44:32 -0800 (PST)
-Received: from G7XWH7K1F3 ([139.177.225.224])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9c004sm5077089a91.17.2026.12.03.08.44.29
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 03 Dec 2026 08:44:32 -0800 (PST)
-From: Zhao Li <enderaoelyther@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Hemanth Selam <hemanth.selam@gmail.com>,
-	Morning Star <alexbestoso@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH rtw-next 0/3] wifi: rtlwifi: don't mark unencrypted frames as decrypted
-Date: Fri,  4 Dec 2026 00:44:11 +0800
-Message-ID: <20261203164411.66521-1-enderaoelyther@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <f42a652dc4f64f72a5026bf709be74b3@realtek.com>
-References: <20261121163547.37019-1-enderaoelyther@gmail.com> <9125d3868f9e463f8639f3449cc7db2e@realtek.com> <f42a652dc4f64f72a5026bf709be74b3@realtek.com>
+        d=1e100.net; s=20260707; t=1796316508; x=1796921308;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=sSQcgMPTEe3WfEeu1+Nll2CFvX/WCLIkdZStI/FNg/0=;
+        b=Fqw+2GqYaTyFpm+8LWAhIvDvkFXucwDkfVgU1EJ4BPmywqN1ssS0lI0X7FwRjhF+KQ
+         mLoLta8FQ5dz4nH0remAcazyg7zSWfMY05YzMkLXwoSHvgmEGTzq/crch2U6I/CMmdyC
+         ILlaum6vc65b2Ei8ik8h8Muse1KefW0d5yxMZevKCQlVkWEM6dP7NPE1mwYUCPWid4V+
+         kCNg1x7GXmIEBb9BwdD7Wn6Nyv2Wo7+XDKNHTOi59tfW4loCZn17ZBtmOHdxKqYMavFv
+         r7Py5jMY9PSnWTw46SsYDi9kYi0MOno5N+EqfRvPIWUqhosBRW/QB9SjdoOiUdvV1W6V
+         3i9g==
+X-Forwarded-Encrypted: i=1; AL+hErGlyxlzIHACTAe8K5HM41Y+TZHMb74aRVULgCBglenXj+FOhHZlh90Ss+hCR8TOLm/4fQ4m3/Mq2n2wWYShZA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NYWgCr62pot2LOUw/kN00vJoZ6md4tED7/oIcKa29MSF3y6ya
+	++ifPt9mLWy2RZtGn5RZ/uIwcW5YQbDAKKqMvpover05IqyWvBSLLbJ2
+X-Gm-Gg: AZFdTZe+RAoEUL60HwJ7GQMmx94aekhVhh6sVEKPiPG4HCSiLUwc1Wupf7isanTvmeR
+	ZMTGpEEGWEb7T4ng+MrYSOx6cwt1o1MAttjj8ZYtneW90U+GsFGLkCBudNYcWky4d7xVgNJ6RFY
+	c/splrY7+CsA/w4rbWfGllq7EgGX6N7kSh9Y7rY+ChNYSbmUqjtL83hSJPw7k8f23ocaFOKIFyt
+	bMa5hcuTA9IFKIucE2D4UhwhaPpbez3xz3jvH7DaBX8dENyZcD5Yfkn2PWuvrH8E+ldDxCxvs9j
+	wXMIHd7OwVGiUk8qx/YHbjYxEJZh0Pf1kWBDzdY6RLWs7PBHJjFsCs7pjA9biXYTQ4Of8b+dHSM
+	v3a7nE4D8Rl8g7M1eUKfxb1YFFU5kTmhRebD2WqEwh4Ni1LMDJbuEMqog60XA2Y+emdWUxpvjlz
+	C4yL9qS/VDEyAR3YIiehqmm8vSGImKLI2dz9vpH4+TZ/PPOitaVy7ZxbSLQsLfyrK1ToV6A7SVo
+	KqXrrVu0eMDRQmy6pofx82cOWpW+12j8aDJwNV3ZCmVPagI6KwlScQ7f8rcGyBh3onKcDYMzkVa
+	F/SoQEe9hChoItkRuO5bXnzay7fhbVxSjrUXWopC0NP+Zpp0zCkJ
+X-Received: by 2002:a05:600c:638f:b0:4aa:2339:a375 with SMTP id 5b1f17b1804b1-4bb8880607cmr856512715e9.13.1796316507584;
+        Thu, 03 Dec 2026 08:48:27 -0800 (PST)
+Received: from localhost ([94.53.77.213])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005543esm98594315e9.5.2026.12.03.08.48.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:48:27 -0800 (PST)
+From: Catalin Iacob <iacobcatalin@gmail.com>
+Date: Thu, 03 Dec 2026 18:53:41 +0200
+Subject: [PATCH REGRESSION] wifi: mac80211: also accept RX frames reported
+ on channel center frequency
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,34 +92,123 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMTQrCMBAG0KuEb92BJi2t5iriIk1m6ihUmfgHp
+ XcXdfk2b0VlU66IboXxU6teF0TnG4d8SsvMpAXRIbRh8KHt6KWiNBmnS5qZRurJsqfSD9LtZM9
+ lFDQON2PR9+89HP+uj+nM+f7NsG0fmrqx5nkAAAA=
+X-Change-ID: 20261203-wifi-breakage-7-4-rc1-d46f38f9ed7f
+To: Johannes Berg <johannes@sipsolutions.net>, 
+ Benjamin Berg <benjamin.berg@intel.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, 
+ regressions@lists.linux.dev, Catalin Iacob <iacobcatalin@gmail.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4185;
+ i=iacobcatalin@gmail.com; h=from:subject:message-id;
+ bh=DX7+oxrE+QGecxFRXmX51DXVR5Sp38sXclXnnsWtQvY=;
+ b=owGbwMvMwCX261qtXAKXKjvjabUkhmzBeXM0fFe/kZw179UT1SrR8niXL699gkvidvsLlvxVt
+ ErV3z+jo5SFQYyLQVZMkeXFuettG/acCbiXZNcCM4eVCWQIAxenAEyk+xYjw9QegRPzTPXXpObP
+ VV1yO+jE2mbjAqekx8s8k48tm2x5eD3D/9RTGzY8uHtih/GL9afPPvpjfXzt6RmLgrdZ3BB7Oz1
+ OYwEPAA==
+X-Developer-Key: i=iacobcatalin@gmail.com; a=openpgp;
+ fpr=F609BFABD84EB5C9DDDC37EDE89C6A3571CD0E33
 
-Hi Ping-Ke,
+Commit 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
+intentionally made mac80211 more strict by checking the RX frame's
+frequency when determining the link. However, it did not account for
+drivers reporting the center frequency of the configured channel rather
+than the primary channel frequency. Relax the check to also accept
+configured channel center frequencies, including both centers for
+80+80MHz channels.
 
-On Mon, Nov 23, 2026 at 05:47:27AM +0000, Ping-Ke Shih wrote:
-> Looking into patch 1/3, I'm not sure the sw dec part:
->
-> 	/* hw will set stats->decrypted true, if it finds the
-> 	 * frame is open data frame or mgmt frame.
-> 	 * So hw will not decryption robust management frame
-> 	 * for IEEE80211w but still set status->decrypted
-> 	 * true, so here we should set it back to undecrypted
-> 	 * for IEEE80211w frame, and mac80211 sw will help
-> 	 * to decrypt it
-> 	 */
->
-> I think a real hardware is needed to check the status.
+Fixes: 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
+Signed-off-by: Catalin Iacob <iacobcatalin@gmail.com>
+---
+Since 7.4-rc1 my wireless card doesn't work at all on a 5GHz access
+point, not even ping to the default gateway. This is perfectly
+reproducible at every boot since rc1, I just did not get the chance to
+debug and report it so far. lspci identifies the card as:
 
-Thanks for confirming the rtl8192d behavior and for the review across
-patches 1/3 and 3/3.
+ c0:00.0 Network controller: Realtek Semiconductor Co., Ltd. RTL8922AE 802.11be PCIe Wireless Network Ad
 
-I am ordering RTL8192CE, RTL8192SE, and RTL8192CU hardware to test how
-each chip reports SWDEC and decryption status on both unprotected and
-protected data and management frames. Once I have verified the actual
-descriptor behavior on hardware, I will follow up on your questions in
-patch 1/3 and send a v4 that restores the hardware comment, trims the
-commit messages, aligns the header pointer style, and unifies the
-RX_FLAG_DECRYPTED helper if the hardware behavior matches across chips.
+From code analysis I expect more drivers could be broken the same way
+though it's dependent on channel frequencies which I guess explains why
+this one is rare enough that it wasn't reported yet based on what I see
+in the wireless tree and on lore.
 
-Thanks,
-Zhao
+I bisected the issue to 6d531b9af16e ("wifi: mac80211: rework RX packet
+handling")
+
+I don't know the code at all but, with some LLM help, I poked around,
+added some debug prints and this one added to ieee80211_rx_valid_freq
+when it would return falso best shows what's happening:
+
+ pr_warn_ratelimited("wifihangdebug: mac80211: rejecting RX frame on %s: fc=%04x reported frequency %d MHz, expected primary %d MHz (channel %d), width %d MHz, center_freq1 %d MHz, center_freq2 %d MHz\n",
+                     link->sdata->name, le16_to_cpu(hdr->frame_control),
+                     freq, conf->def.chan->center_freq,
+                     conf->def.chan->hw_value,
+                     nl80211_chan_width_to_mhz(conf->def.width),
+                     conf->def.center_freq1, conf->def.center_freq2);
+prints:
+
+ wifihangdebug: mac80211: rejecting RX frame on wlp192s0: fc=4208 reported frequency 5210 MHz, expected primary 5180 MHz (channel 36), width 80 MHz, center_freq1 5210 MHz, center_freq2 0 MHz
+
+See the patch for what appears to me as a correct fix: drivers can
+report both frequencies so both need to be accepted. In my tests this
+works and fixes wifi for my card. But take the code and expecially the
+commit message with grains of salt, I don't know the area to trust that
+it's a proper fix explained with correct terminology.
+
+#regzbot introduced: 6d531b9af16e
+---
+ net/mac80211/rx.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index f8cfd04c0c6c..2d8c160d84b0 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -5346,6 +5346,14 @@ static void __ieee80211_rx_handle_8023(struct ieee80211_hw *hw,
+ 	dev_kfree_skb(skb);
+ }
+ 
++static bool ieee80211_rx_freq_matches_chan(int freq,
++					   struct ieee80211_chanctx_conf *conf)
++{
++	return freq == conf->def.chan->center_freq ||
++	       freq == conf->def.center_freq1 ||
++	       (conf->def.center_freq2 && freq == conf->def.center_freq2);
++}
++
+ static bool ieee80211_rx_valid_freq(int freq, struct ieee80211_link_data *link)
+ {
+ 	struct ieee80211_chanctx_conf *conf;
+@@ -5358,7 +5366,7 @@ static bool ieee80211_rx_valid_freq(int freq, struct ieee80211_link_data *link)
+ 	if (!conf || !conf->def.chan)
+ 		return false;
+ 
+-	return freq == conf->def.chan->center_freq;
++	return ieee80211_rx_freq_matches_chan(freq, conf);
+ }
+ 
+ static struct ieee80211_link_data *
+@@ -5374,7 +5382,7 @@ ieee80211_link_from_freq(struct ieee80211_sub_if_data *sdata, int freq)
+ 			if (!conf || !conf->def.chan)
+ 				continue;
+ 
+-			if (freq == conf->def.chan->center_freq)
++			if (ieee80211_rx_freq_matches_chan(freq, conf))
+ 				return link;
+ 		}
+ 
+
+---
+base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+change-id: 20261203-wifi-breakage-7-4-rc1-d46f38f9ed7f
+
+Best regards,
+--  
+Catalin Iacob <iacobcatalin@gmail.com>
+
