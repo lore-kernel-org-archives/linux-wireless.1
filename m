@@ -1,74 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327645;
-	b=zRCn31zsTAdSWj1EsQRiACpg3UMXyCkLfnvbLJRZ10JGpd/ZEL4YL9VTJn6KPjhiZOcv
-	 m4aKeSgqhnLUlV3WA7SYZbYO+gPHKxURI1ixBXbN0yT0CYvCaLL7JEiR+P9JS76jtw1rk
-	 pVriLKMOku+hsF59XdKMcyvBAa56FDuTKPp9aqt3JlAj5DgRItI2giV1pSSbyU7ShN1bz
-	 Lu/+V0OXyryjrxwt854nU3lEIcocTqBBlgq+afcHZB+BP4egI7Aa+EJ93ibR1kkyLfYqr
-	 Cd2duc24ryO3VzbtEl1t6Bh15JHkjbC7UB253oD7P34FbD9trJH8U1aKepHojejT39Q==
+	t=1796328341;
+	b=C4vOVl7LCoUL54f0vITHSDTVSp3vmGst/0wJQjAO05+0NQwdBPHtdmg8lZ0/3nxZgWeE
+	 +4usHtoYEcT074JFu7DLIOHiPLTwOEFZe/mf40PQ4FQFSzRNzV+knvRtYGOoLVT8fP5l7
+	 fzCPxo82WTL27Kszo75jfedngufzcfT727eTawMUFOO0/l7R9omQst1uE1X8X2YJyarVr
+	 zseMtzlxRIDEBNFKmLLmT407O73y19bN8sArQQDkXPf0kgwxlZ7ar8piNROfTjxml+L+i
+	 CHfi8HUZyyaOf0fO+3poZiYFknv4w9sVFaC2f6L8OjpXd9U/jAC4KAS64fepYj786cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327645;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Organization:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328341;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5FpnpxsrPgoXYKVNS2LgxeTtOaOvHzlr92SePnGjeis=;
-	b=J7TPWL3/aDZ8Hu/3V+WqTguv/5rH7XxEeGFpDqioC2RCSRmkmAhnSMRRYvCshrF+kXA/
-	 sI7zHYK5CjEsVI4XZZLB0Ey1IQBYgEhhLrU6K1JgLHpQMX86W1Xw7hYYXOKiShoojN7DS
-	 y+S2CeInSAihCy1thhyJKz4gjFYQPgAqRAYWIO5X6jtBsmNY24nl4LSTFvGGyeyDWE1Bn
-	 94YUQJfu1vE7+HoKnmHY6F2yP+ukZKq3VJEi7oh+8GJx0qluxYwxnw+sqXT0j4d4K5vQZ
-	 hV3k+a4rf4l0bfIB7YZTnZf7q8xAHqty3931RLWjaHHnQmzYpMpTctFTj8rsMxSaDpw==
+	bh=wxprzd8F0EKwjMcKUVHiLuy9MNzLGw+zPAQpncJyn80=;
+	b=v+NdNeC1yzPlc8bVc9HdgchOnZHd8i+Ri0sCnsXbuzVrIzM3QhmKp+1mtQxt5a4cur36
+	 wdLODfCgxMpGVufKlGsBtrLY8kDDCkzih5/TqqpUQ2gaW/yPjXvFB5XKTOJhh3ckmeycJ
+	 b2X2VaIEOrr41Vusax7fdPhRoBi6LfDdSev02w6A3u6SaC1S42ylqWMMvQP1xC0IYyzZU
+	 FyuAQF9QY0OTDTsf8hWcWu3sf5W0m7M7jD5noxuZIoHKcTEX2mF3j92tkUI7cIahv2NH1
+	 okf4L1P3bSbXPME1UmJbf//Wc0yFPkPIRZqagfMhFoNcfOxebEXUr+vciRfo/IbYgjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DarPGWKO;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Fo7Iwel8;
+	arc=none smtp.remote-ip=95.215.58.99
+Received: from mta1.migadu.com (out-99.mta1.migadu.com [95.215.58.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90640606A32C
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 19:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90640606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62292606A333
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:05:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62292606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DarPGWKO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796327645; x=1827863645;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=5FpnpxsrPgoXYKVNS2LgxeTtOaOvHzlr92SePnGjeis=;
-  b=DarPGWKODHN6oT1eO3v+lRNuLx2IRyKZ+7TMzWe8yDA87xCe4T6ww5PZ
-   f7F7eEa6ho7vZ5i+fKkGExDX7byMvRKhjAZqUyVzjUbd/5JSv2M18d2TI
-   cm7HGcheA1NxqM3FVctuYvwlm6NRkFssVOZ2apr6YPvmrapLXG3holw8X
-   j1d7442u/a2lH7Pnt+Fd+IQkTJL5m/CvQs2Bn+dU/sobmkcvTX5jP4yb5
-   +m75KM8LMxlx9sBgrEE/9XnHGJPL1KydJaN1Eb+kHDpEnYCuG1p46aKOI
-   sAhho3Mbp/L/da1A34r4MVaZWgzU0OXX3P7XG2E76u65h+N/uXP+z1pVo
-   w==;
-X-CSE-ConnectionGUID: PK/KsIifSVWjSysLMU37qA==
-X-CSE-MsgGUID: adKSyvczTsKSaSurRF3rEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5308307"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5308307"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 11:53:54 -0800
-X-CSE-ConnectionGUID: QKF+7w9mTjOq4qlNfSClsg==
-X-CSE-MsgGUID: ivdXOINYS6iVaNM1wKfvDg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14085687"
-Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 11:53:53 -0800
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-To: johannes.berg@intel.com
-Cc: linux-wireless@vger.kernel.org,
-	Benjamin Berg <benjamin.berg@intel.com>
-Subject: [PATCH wireless-next] wifi: radiotap: add field for information about observed energy
-Date: Thu,  3 Dec 2026 21:55:45 +0200
-Message-Id: <20261203215535.9884b69617d1.Id8d5f0036705f42e496984c269956088bd85e067@changeid>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Fo7Iwel8
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wxprzd8F0EKwjMcKUVHiLuy9MNzLGw+zPAQpncJyn80=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796328338; v=1; x=1796933138;
+ b=Fo7Iwel8/ptIr1XGsmdaULKxxGmilAChQd+JWDyRI6gFxS9d4k9NiyhcJCAyKLuvPb0oFmTj
+ F4CiBNn9fSf2PMIDt2rvb5hodk6UzL13eG9INN6eUc9a4QK5zB5pQLZKK40THSaS0lJY/k0TXy/
+ 3YXkKreLYddQi91i7nHBCOTo=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 88ac3cab647e7d9c;
+	Thu, 03 Dec 2026 20:05:37 +0000
+X-Mizu-Trace-ID: 88ac3cab647e7d9c
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 03 Dec 2026 21:05:32 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Mehmet Fide <mehmet.fide@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
+CC: Bitterblue Smith <rtl8821cerfe2@gmail.com>, linux-wireless@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mehmet.fide@screeningeagle.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_v17_2/3=5D_wifi=3A_rt?=
+ =?US-ASCII?Q?w88=3A_support_channel_switch_in_AP_mode?=
+In-Reply-To: <20261203184700.3636262-3-mehmet.fide@gmail.com>
+References: <20261203184700.3636262-1-mehmet.fide@gmail.com> <20261203184700.3636262-3-mehmet.fide@gmail.com>
+Message-ID: <00DE6122-F299-41E4-ABC3-3C2989A2584D@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -78,61 +66,67 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Israel (74) Limited
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Berg <benjamin.berg@intel.com>
+Hi Mehmet,
 
-This can be used to report some information about frames that are
-duplicated across multiple channels. The reported information may just
-be an estimate based on the energy observed on each subchannel. An
-example of such duplication are RTS frames that are sent using a legacy
-rate but are duplicated into multiple subchannels for compatibility.
+Thank you for your patience and persistence across 17 version.
 
-Signed-off-by: Benjamin Berg <benjamin.berg@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
----
- include/net/ieee80211_radiotap.h | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+On December 3, 2026 7:46:59 PM GMT+01:00, Mehmet Fide
+<mehmet.fide@gmail.com> wrote:
+>From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+>
+>The driver does not set WIPHY_FLAG_HAS_CHANNEL_SWITCH, so hostapd's
+>CHAN_SWITCH is refused and an rtw88 AP can only change its channel by
+>restarting.
+>
+>The firmware repeats the beacon of the first reserved page, so the
+>driver has to step the countdown. Set the flag, and when
+>BSS_CHANGED_BEACON brings a beacon with CSA, start a delayed work that
+>advances the count with ieee80211_beacon_update_cntdwn() and downloads
+>the page once per beacon interval. It calls ieee80211_csa_finish() one
+>interval after the count of 1 was downloaded, and repeats a failed
+>download with the same count. IBSS uses the same page and work.
+>
+>The countdown stops when the AP stops, the interface is removed,
+>beaconing is disabled, on WoWLAN suspend and in rtw_core_stop(). It
+>starts again when beaconing is enabled and when a hardware restart
+>replays the beacon. The CSA state and work are under the driver mutex,
+>and only the stop paths clear csa.vif.
+>
+>During a countdown the page beacon is fetched with
+>ieee80211_beacon_get_template(), which leaves the count alone, so any
+>other download carries the current count. The TIM update, the PG backup
+>and the download on association are left to the next step. An AP that
+>stops with a station interface left downloads the page once more.
+>Scans are refused, as they would take the AP off its channel.
+>
+>A channel change outside a scan and outside an off-channel period,
+>while an AP is up or a station is associated, runs the calibration that
+>start_ap and the association run. This also covers a count of 0 or 1,
+>which mac80211 finalizes without a countdown, and a station that
+>follows the switch of its AP. On the RTL8822C the calibration includes
+>the GAPK and the DPK, which take about 0.2 s over PCIe and up to 1.7 s
+>over USB. mac80211 replaces the beacon only after the channel change,
+>so until then the firmware repeats the beacon with the count of 1 on
+>the new channel. A switch is refused while a second interface is up:
+>that interface keeps the shared channel, and mac80211 would stop the AP
+>at the end of the countdown.
+>
+>Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+>---
+>
 
-diff --git a/include/net/ieee80211_radiotap.h b/include/net/ieee80211_radiotap.h
-index 782c3dcd8b52..1881ebf8c713 100644
---- a/include/net/ieee80211_radiotap.h
-+++ b/include/net/ieee80211_radiotap.h
-@@ -96,6 +96,7 @@ enum ieee80211_radiotap_presence {
- 	IEEE80211_RADIOTAP_S1G = 32,
- 	IEEE80211_RADIOTAP_EHT_USIG = 33,
- 	IEEE80211_RADIOTAP_EHT = 34,
-+	IEEE80211_RADIOTAP_OBSERVED_ENERGY = 35,
- 	IEEE80211_RADIOTAP_UHR_ELR = 37,
- 	IEEE80211_RADIOTAP_UHR = 38,
- };
-@@ -651,6 +652,25 @@ enum ieee80211_radiotap_uhr_usig_elr {
- 	IEEE80211_RADIOTAP_UHR_USIG2_ELR_B20_B25_TAIL		= 0xfc000000,
- };
- 
-+/* for IEEE80211_RADIOTAP_OBSERVED_ENERGY */
-+enum ieee80211_radiotap_observed_energy_known {
-+	IEEE80211_RADIOTAP_OBSERVED_ENERGY_KNOWN_BW		= 0x0001,
-+};
-+
-+/**
-+ * struct ieee80211_radiotap_observed_energy - Observed Energy (type 35)
-+ * see www.radiotap.org/fields/observed%20energy.html for details.
-+ *
-+ * @known: Bitmap indicating which information is present
-+ * @bw: The bandwidth in MHz sufficient to contain all subchannels where energy
-+ *	likely belonging to the same transmission was observed. This may
-+ *	indicate that the transmission was duplicated on multiple channels.
-+ */
-+struct ieee80211_radiotap_observed_energy {
-+	__le16 known;
-+	__le16 bw;
-+} __packed;
-+
- /*
-  * ieee80211_radiotap_uhr_elr - content of UHR-ELR TLV (type 37)
-  * see https://www.radiotap.org/fields/UHR-ELR for details
--- 
-2.34.1
+One nit: this commit message is rather extensive, and could be shortened
+significantly. I don't have a strong preference for long or short commit
+messages so I will leave to Ping-Ke to decide whether it needs to be
+shortened or if he will take it as is.
 
+Either way, the code looks good to me,
+
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+
+Best regards,
+Luka Gejak
