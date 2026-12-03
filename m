@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290290;
-	b=awCOQrOM37adYkQ/fSm9yW2UKY54Yaz+YDOn9+xqdtv2pp5eUf6vSu9k83D0cPUNHO2R
-	 n1hJBa9CNT75Xxwx+3aks+Q7X9CfsjVXN4GcmnBw4vU0SGvCwzRxhaOmMTFPSBYXbIKVd
-	 b3AZhP/GL+fs1v9hb4Z3G6PpUJHyinFz628km8DbZze4UGZ/YNg+o3BC/K5I1pzCm/xEW
-	 eh0MyMlnGe5XWuYT4Wbr9Qkn69/t+aEsPEmyYIwOIxr/C5IrdGRC0gn2ua5qWNq4akduW
-	 xWOxBwrv1/6xcTJnA2tDr77bAH8xO6B8HO1h97ERYJPV0YOC40ogYqVAoheo5v9FDdg==
+	t=1796290572;
+	b=iLtGHoZdNK2scxxlGBqgKLgeUaL+ZhdDGlE4ed8kxsxQD1Pz2QTHHoZYQorm/StQP/aP
+	 9TVzTLloUQKNbNlbZ2G0u7pjkt4rT/PiffJDolXxYd8aSmuz6Eu5Kd3+At6MzDltcD/D6
+	 jUgujgAHbdr3gtz9bQRw6gXUXYoDssGbLc/mfsVDw4/z8bS5g0Jl4P+IwG/wbugPvVudC
+	 oqGg3VFZJZJqpznsCYjuseyhOh+nZRbRDW2ilIZTu/+MA+d7Wl+9x1H6U5Oicmy0Abl+w
+	 lwN7YMdBrxs6K9P6Zo6ls6+qSwLclQeJofFs2cLyx2LNTbW8SX6fYwx+bjeT/lXmplg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290290;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NjeTsvSGWzQ4qVZjpggcbI87QJO7F+WEod/9cS1ZO00=;
-	b=eUMAl2APYa5TYHsCTpbrnctmyF6ja+nugXYuxmaH7LVZjwLuI6u8/k9KkjGpAqVD4Rb3
-	 zg61jkeRd+rvg1x/F3Z3Fgs3MphN8fOaDNCVAlWHXGYjQokbvuZE/sWtdTEXfhUbs1XWg
-	 QWMeApfefl1fnAqXDpg6GmM6+MmHonKiPxzhGSKGcv9KsNnRL2J3h8f7OblaRmWqJ5ZOT
-	 sSRgNE+q1BdQVId+nKmQ9GuN77Lp6o+K0o4X9zHBaIoi6c9xJW4NiEXPiOpX8WV5LLkS7
-	 vUWiAbufjrpSZpyuWOxJ1QmyenSgIOV6Lif+AKxUaILyb/VYkiHzZeCruNez/Vuce/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290572;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MupG+xm9D793PNZZcVHAFun+ZjF7icvpkW1w6WSGooU=;
+	b=pU1DstFliqQtPLrqevDR7BY1KVw9nZIi2eq/Av5XFKBqxA2V7QYzixic3wmKImKNVmuq
+	 A7+seZehwXcIPp0h7coiziNVxVMdsJMtM0sg/nYjt31V1XoayNy6u2txKbJ8pzDrpm/Hd
+	 4QB3+TkmRSaTDFPdWBVW42PF+9Qn97ZrneonVrxW0xabZIpokidAK/+Ypv4IdZ1Fz5On7
+	 Fa1ewIO0uad8fFm/dGGDEhwFTYUPe69VaPPdEpdAeM5oWKMWSluQsR/Kx/RV5Qc4MZ7kY
+	 P3oRs/0eXctN0w0AkrU90KfxrgLm1EyDkeCzvB+U5Lb330pg8cbwzc6TE5n9ZjW4Fig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wHhuL+eP;
-	arc=none smtp.remote-ip=95.215.58.167
-Received: from mta1.migadu.com (out-167.mta1.migadu.com [95.215.58.167])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="M7Dkg0/P";
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FF0606A32D
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 09:31:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FF0606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7BD606A32C
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 09:36:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B7BD606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wHhuL+eP
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3vXzNyS/QMH20hNytgpddNYCOQtVd4tl4ioArw1q6QA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796290288; v=1; x=1796895088;
- b=wHhuL+ePuB0+xVget4AC1iqwLOKVWGnX9lrcCYUhKa4vZiUL1VbRrdM0zIr2Va+G+SjQyHKI
- AcTMbDEmGsO4LNlOa2WIF3txv7MuCHOZJPmhp945PL2XeVaH7fjF0skhT6nqY6gi8Qm0+kqhCOS
- jrdH+MAGlH8LXRZJq5eP5L+M=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 390c2b1b9e6cb8f5;
-	Thu, 03 Dec 2026 09:31:27 +0000
-X-Mizu-Trace-ID: 390c2b1b9e6cb8f5
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 03 Dec 2026 10:31:26 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: martin@rfdeck.de
-CC: pkshih@realtek.com, rtl8821cerfe2@gmail.com, linux-wireless@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_wifi=3A_rtw88=3A_usb=3A_no_TX_on_5_GHz_after_setting?=
- =?US-ASCII?Q?_up_a_monitor_interface_again_on_the_same_frequency?=
-In-Reply-To: <20261203081831.Horde.F65-ziX-SUQdZucUPml6WNf@mail.your-server.de>
-References: <20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de> <20261201205613.Horde.pRuXRuI7Dvp2KV59MQlefRO@mail.your-server.de> <179622265572.165282.15430457657292015392.rtw88-monitor-reopen@linux.dev> <20261203081831.Horde.F65-ziX-SUQdZucUPml6WNf@mail.your-server.de>
-Message-ID: <11467D23-6368-43B2-B059-83BF17D00E27@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M7Dkg0/P
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796290571; x=1827826571;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=MupG+xm9D793PNZZcVHAFun+ZjF7icvpkW1w6WSGooU=;
+  b=M7Dkg0/PeA1NzGsn4YzasMLFyeF35o535OLI+Tp7AbIiPHObXFPVoC+n
+   On4tqIWA+nV16Ak+4awdOIqPBtKqAzhYWpbb4oP/TyStMnuNX7DQoXQoO
+   CwscI4HPNPFPIrNtHSQWjRo0iQkHSxqn0ecz67bYsyXE26q8ECrb6nWia
+   6ukRaTozAE/ql3GhzQ+w5zQNZngLR/jM59V3UUDKeGuqrvetLRLPx3OlY
+   WsP96n/UsgTo92KhQvHsDbvR936D/WcSK0kZANi+p8dWV4oiAn3H9hdru
+   MpubPrATitSBm0gDXDMixdb4tJOF6BOpYlItrt97JhAfbbWmBe5YPuy7s
+   Q==;
+X-CSE-ConnectionGUID: e/QBN6SpSxqsxXOOpRalJg==
+X-CSE-MsgGUID: kTOIYcidQgWpfK4avexQlQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5131973"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5131973"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:35:53 -0800
+X-CSE-ConnectionGUID: J5B6asKARQOfUGC2XSpXww==
+X-CSE-MsgGUID: yvAD9D8UTK2QfNEgkPdd7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13796000"
+Received: from weis0041.iil.intel.com ([10.12.217.187])
+  by orviesa007.jf.intel.com with ESMTP; 03 Dec 2026 01:35:52 -0800
+From: Ilan Peer <ilan.peer@intel.com>
+To: linux-wireless@vger.kernel.org
+Cc: Ilan Peer <ilan.peer@intel.com>
+Subject: [PATCH 1/2] wifi: cfg80211: allow auth data and EPP peer with FT authentication
+Date: Thu,  3 Dec 2026 11:34:07 +0200
+Message-ID: <20261203093408.1545010-1-ilan.peer@intel.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,45 +76,109 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On December 3, 2026 8:18:31 AM GMT+01:00, martin@rfdeck.de wrote:
->Luka Gejak <luka.gejak@linux.dev> wrote:
->> Could you try adding this at the end of the local->emulate_chanctx block
->> in ieee80211_hw_conf_init()?
->> 
->> 	changed |= IEEE80211_CONF_CHANGE_CHANNEL;
->> 
->> This restored the channel update in mac80211_hwsim. With stock rtw88,
->> could you check TX on both adapters and beacon RX on the RTL8814AU
->> after the second setup at 5180 MHz and 80 MHz width, before retuning?
->
->Hi Luka,
->
->That works. With your change in mac80211 and stock rtw88 (Ubuntu
->7.0.0-43), the first drv_config after the second drv_start now has a
->mask of 0xffffffdd instead of 0xffffff9d, so CHANNEL is set. After the
->second setup on 5180 MHz at 80 MHz width, before any retuning:
->- The RTL8814AU receives 1113 beacons in 30 s (1157 on the first
->  setup, 0 without the change).
->- The RTL8814AU and the RTL8812AU both inject 50 of 50 frames.
->- The RTL8814AU register values match the first setup.
->
->A second setup on 5200 MHz behaves the same. No new messages in dmesg,
->and the other wireless drivers on the box (mt7921u, iwlwifi, ath9k_htc
->and the other rtw88 chips) work normally with the modified mac80211.
->
->Ping-Ke pointed to the rtw89 fix for non-chanctx devices
->(e07c9af7bbc8). The same check in rtw_ops_config() also fixes it with
->stock mac80211; details are in the v3 thread. So the fix can go into
->either rtw88 or mac80211. I leave it to you and Ping-Ke which one you
->prefer.
->
+Allow NL80211_ATTR_AUTH_DATA with FT authentication. The first FT
+message with the PQC AKM carries the PQC Parameter element, which is an
+Extended Length element and is therefore rejected in NL80211_ATTR_IE.
 
-Ping-Ke said he prefers the change to be in rtw88, so just let me know
-whether you prefer for you or me to send it. I'm ok with either.
+In addition, allow NL80211_ATTR_EPP_PEER with FT authentication to
+indicate that the reassociation following it is encrypted. This
+requires the driver to support NL80211_EXT_FEATURE_ASSOC_FRAME_ENCRYPTION.
 
-Best regards,
-Luka Gejak
+Signed-off-by: Ilan Peer <ilan.peer@intel.com>
+---
+ include/net/cfg80211.h       |  3 +++
+ include/uapi/linux/nl80211.h | 15 +++++++++------
+ net/wireless/nl80211.c       | 14 +++++++++++++-
+ 3 files changed, 25 insertions(+), 7 deletions(-)
+
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index c166f97dcf81..7ab99507724a 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -3347,6 +3347,8 @@ static inline const u8 *ieee80211_bss_get_ie(struct cfg80211_bss *bss, u8 id)
+  *	given an MLD address) by the driver
+  * @ap_mld_addr: AP MLD address in case of authentication request with
+  *	an AP MLD, valid iff @link_id >= 0
++ * @epp_peer: the AP is an EPP peer and the (re)association following the
++ *	FT authentication is encrypted
+  */
+ struct cfg80211_auth_request {
+ 	struct cfg80211_bss *bss;
+@@ -3362,6 +3364,7 @@ struct cfg80211_auth_request {
+ 	size_t auth_data_len;
+ 	s8 link_id;
+ 	const u8 *ap_mld_addr;
++	bool epp_peer;
+ };
+ 
+ /**
+diff --git a/include/uapi/linux/nl80211.h b/include/uapi/linux/nl80211.h
+index 439a08654274..5373a1422883 100644
+--- a/include/uapi/linux/nl80211.h
++++ b/include/uapi/linux/nl80211.h
+@@ -2460,11 +2460,12 @@ enum nl80211_commands {
+  *	excluding the Authentication algorithm number, i.e., starting at the
+  *	Authentication transaction sequence number field. It is used with
+  *	authentication algorithms that need special fields to be added into
+- *	the frames (SAE and FILS). Currently, only the SAE cases use the
+- *	initial two fields (Authentication transaction sequence number and
+- *	Status code). However, those fields are included in the attribute data
+- *	for all authentication algorithms to keep the attribute definition
+- *	consistent.
++ *	the frames (SAE and FILS) or that carry Extended Length elements
++ *	(e.g., the PQC Parameter element with FT). Currently, only the SAE
++ *	cases use the initial two fields (Authentication transaction sequence
++ *	number and Status code). However, those fields are included in the
++ *	attribute data for all authentication algorithms to keep the attribute
++ *	definition consistent.
+  *
+  * @NL80211_ATTR_VHT_CAPABILITY: VHT Capability information element (from
+  *	association request when used with NL80211_CMD_NEW_STATION)
+@@ -3201,7 +3202,9 @@ enum nl80211_commands {
+  *	the 1 MHz primary subchannel within that 2 MHz primary.
+  *
+  * @NL80211_ATTR_EPP_PEER: A flag attribute to indicate if the peer is an EPP
+- *	STA. Used with %NL80211_CMD_NEW_STA and %NL80211_CMD_ADD_LINK_STA
++ *	STA. Used with %NL80211_CMD_NEW_STA and %NL80211_CMD_ADD_LINK_STA. Also
++ *	used with %NL80211_CMD_AUTHENTICATE for FT authentication to indicate
++ *	that the following reassociation is encrypted.
+  *
+  * @NL80211_ATTR_UHR_CAPABILITY: UHR Capability information element (from
+  *	association request when used with NL80211_CMD_NEW_STATION). Can be set
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index 8a5c9dd9d0db..7912624728fd 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -13414,7 +13414,8 @@ static int nl80211_authenticate(struct sk_buff *skb, struct genl_info *info)
+ 		    auth_type != NL80211_AUTHTYPE_FILS_SK_PFS &&
+ 		    auth_type != NL80211_AUTHTYPE_FILS_PK &&
+ 		    auth_type != NL80211_AUTHTYPE_EPPKE &&
+-		    auth_type != NL80211_AUTHTYPE_IEEE8021X)
++		    auth_type != NL80211_AUTHTYPE_IEEE8021X &&
++		    auth_type != NL80211_AUTHTYPE_FT)
+ 			return -EINVAL;
+ 		req.auth_data = nla_data(info->attrs[NL80211_ATTR_AUTH_DATA]);
+ 		req.auth_data_len = nla_len(info->attrs[NL80211_ATTR_AUTH_DATA]);
+@@ -13429,6 +13430,17 @@ static int nl80211_authenticate(struct sk_buff *skb, struct genl_info *info)
+ 	if (local_state_change)
+ 		return 0;
+ 
++	if (info->attrs[NL80211_ATTR_EPP_PEER]) {
++		if (auth_type != NL80211_AUTHTYPE_FT)
++			return -EINVAL;
++
++		if (!wiphy_ext_feature_isset(&rdev->wiphy,
++					     NL80211_EXT_FEATURE_ASSOC_FRAME_ENCRYPTION))
++			return -EOPNOTSUPP;
++
++		req.epp_peer = true;
++	}
++
+ 	req.auth_type = auth_type;
+ 	req.key = key.p.key;
+ 	req.key_len = key.p.key_len;
+-- 
+2.55.0
+
