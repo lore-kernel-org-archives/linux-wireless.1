@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796328374;
-	b=imFWpTapCU1I8S5d3VmonvUyRIxqylzTJzOqvs3Hg8b3D/DS4k8op3D4KOCYpXM+Rshk
-	 cT3UFimDGkfDLm+SgK4tEe8AXnWgebgtbDJJr0dHm+qgG125ViZxOGIDgBdGvn+H4fTw9
-	 ABJBmuzpyEq6ZXiXJ0y8IZwGhmKS/Ot8vPnn8Y0cw+Ba/EKyDs8A5WOQ87cGnUZ/l1xEQ
-	 9La9u2sva4hqSKDHH08Hyln+fE+fgOHnHeVC/GweR1o+CoENnpFEZt8AawFzcpzJT7VGs
-	 8HHXN358g6fqOvOLvndt7qE48UaovUPaH7Gwa6cJWFWbaqSt7HqEszS7OUtcjlaFOhw==
+	t=1796328414;
+	b=CvZ/NPxpGY2AFrElWj8FXcGOgqJ66Tlx6ao9c3IcTMQpiDxHoVV/2uM4YmwxKJnLUpv1
+	 0GX4E4/n8mm7kuRoQXVmxGzh3GQirUnIOho1jJy+/txySuurLTqrG3Li+6T8ioxz6W5K+
+	 npBqvcDrRnNQr6Lck3IuHSvLQAfI0mWG69IcMkamj9qeFtb2ZVas19aCQLmr6R8u46YXh
+	 A/6aRUXVWe/ZgPWzYG075UfRvLxZes++3mScHk2yMKaIfvVZa7HYQZ+5mpSv6kcTWYzzU
+	 bR4HAdIYVzj5nKvuct+GQBq62KF26PvMp63kqlZnSxY6iDXES5Kad/fb+fvlXfkvjmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796328414;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
 	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=2xNTl2b9LPo0/V0Nk+UcUCrznrNVTHImWmignsBLtW0=;
-	b=gQOcQb6KBRp7LmwJCdOy3Os7qdKlusH2CI+N9SBaSEKUtFnIIkAQRFTF1XBaLPOP8klH
-	 d5qYjFgI5Hx44DOAQkuYw5dF7sc1A1Yrs6hT8n54buuzbaoGYr+VTsjgvJqX+XVbjIDnT
-	 EQqOs1263SeE3AktVvMKVo6bbYoqxP5pcd//1AFUEeorxVxT8a4clWQd5YPtP1WUo15YM
-	 tLY+eGTi8v80aiIsvZd1ivRKff7vlq+8KieR1+F21cESDIziHgpbCNvX9UzMYUu0z5LvN
-	 +qpNbl5RI3zebhF5f+v1qbWmKqPwQLRe8rrsvUqTzR4gMrH7t9EYi1lRtzDEwjlzFDQ==
+	bh=jASWrw+3zpzjUJjSwk81a0OjCgdHaZ4bu42A2K7X5n0=;
+	b=JB+/DNSI2CQRafxTRB/UCPNBQbiErKwKvlDKXtHzPdUVNpXBM6ynkxQgeaKwjf4oWbjB
+	 2KSCeQhBmbFi0Yi4M9iJzuDRfcUuKroZKG7J/A6s2ZLhaTxfn7QnuhFavVCmjXMyXoPgr
+	 NWfweg00M5DpGNEeh617No4KMoutZoDZ6vghzAkKzvqf0Da/RolwyDgBanX+t19vdrwGX
+	 0Dd/21LJexis7XL5bp+Vf0BVmqY5/lXWWUjdPtyfB4jbo2xQKYP45nhGCJ4/u5xgHYiBQ
+	 xhyMayb47Xv+Z+ZzZbq8/guNQdjsaenETLO62Rv+CbH7w+WUBq26LaSeuJixiS4z7AQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J1LqvpR1;
-	arc=none smtp.remote-ip=95.215.58.112
-Received: from mta1.migadu.com (out-112.mta1.migadu.com [95.215.58.112])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="o2jM/rvv";
+	arc=none smtp.remote-ip=95.215.58.119
+Received: from mta1.migadu.com (out-119.mta1.migadu.com [95.215.58.119])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E504606A682
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E504606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A4FC606A32C
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A4FC606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=J1LqvpR1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o2jM/rvv
 X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2xNTl2b9LPo0/V0Nk+UcUCrznrNVTHImWmignsBLtW0=;
+DKIM-Signature: a=rsa-sha256; bh=jASWrw+3zpzjUJjSwk81a0OjCgdHaZ4bu42A2K7X5n0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796328371; v=1; x=1796933171;
- b=J1LqvpR1hJTGS3f+H1ixzSaKN2wXkZ+2Q84lsZOPE+lYSO8OSHxuvGDwhR4p2ny29O/uUT32
- P8Sp9ycgNh20vVSZfcuV32uVz0opUUbgkkIUTWJALkwChomTK+u7+hs4VWkBPRj1kRzH7FdPpkT
- T5qyghmYvgHppyHPTkp8Sw9g=
+ t=1796328412; v=1; x=1796933212;
+ b=o2jM/rvvQk1VtR9VTYa0RckCvNN97J0UTbxA6KJ7J3j+M9ISz2e/IcJuDbra058pwt7bmBaE
+ Eywb5aGRlwTbsrreAys/nWM60h17dIf8d/gOxOXMc7D+3mapM3OvXDa9vHEkp47KoQDdkUy5hqh
+ 9kRjKKkLNqD1ONFbPg/fgQVA=
 X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 87bfbff25ff99e2c;
-	Thu, 03 Dec 2026 20:06:11 +0000
-X-Mizu-Trace-ID: 87bfbff25ff99e2c
+Received: by smtp.migadu.com with ESMTPS id 16fdde940fcd21b6;
+	Thu, 03 Dec 2026 20:06:52 +0000
+X-Mizu-Trace-ID: 16fdde940fcd21b6
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 03 Dec 2026 21:06:10 +0100
+Date: Thu, 03 Dec 2026 21:06:47 +0100
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Mehmet Fide <mehmet.fide@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
 CC: Bitterblue Smith <rtl8821cerfe2@gmail.com>, linux-wireless@vger.kernel.org,
  linux-kernel@vger.kernel.org, mehmet.fide@screeningeagle.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_v17_2/3=5D_wifi=3A_rt?=
- =?US-ASCII?Q?w88=3A_support_channel_switch_in_AP_mode?=
-In-Reply-To: <20261203184700.3636262-3-mehmet.fide@gmail.com>
-References: <20261203184700.3636262-1-mehmet.fide@gmail.com> <20261203184700.3636262-3-mehmet.fide@gmail.com>
-Message-ID: <07D60311-5CE4-44D8-B666-84F247A91547@linux.dev>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_v17_3/3=5D_wifi=3A_rtw88=3A_?=
+ =?US-ASCII?Q?time_the_countdown_downloads_from_the_TBTT?=
+In-Reply-To: <20261203184700.3636262-4-mehmet.fide@gmail.com>
+References: <20261203184700.3636262-1-mehmet.fide@gmail.com> <20261203184700.3636262-4-mehmet.fide@gmail.com>
+Message-ID: <F95ADE6F-178C-436F-ACB2-B3BDDF51AA9F@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -70,52 +70,42 @@ Content-Type: text/plain;
  charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On December 3, 2026 7:46:59 PM GMT+01:00, Mehmet Fide
+On December 3, 2026 7:47:00 PM GMT+01:00, Mehmet Fide
 <mehmet.fide@gmail.com> wrote:
 >From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 >
->The driver does not set WIPHY_FLAG_HAS_CHANNEL_SWITCH, so hostapd's
->CHAN_SWITCH is refused and an rtw88 AP can only change its channel by
->restarting.
+>The countdown steps run one beacon interval apart with no relation to
+>the TBTT, and a download close to a TBTT keeps beacons off the air. On
+>an RTL8821CU and an RTL8822CU a TBTT during the download sent no beacon
+>or the old one. On an RTL8822CE a TBTT up to about 100 us before the
+>download also kept the next beacon out, so with a count of 2 no CSA
+>beacon went out.
 >
->The firmware repeats the beacon of the first reserved page, so the
->driver has to step the countdown. Set the flag, and when
->BSS_CHANGED_BEACON brings a beacon with CSA, start a delayed work that
->advances the count with ieee80211_beacon_update_cntdwn() and downloads
->the page once per beacon interval. It calls ieee80211_csa_finish() one
->interval after the count of 1 was downloaded, and repeats a failed
->download with the same count. IBSS uses the same page and work.
+>Read the TSF and queue each step min(10 ms, interval / 4), but at least
+>5 ms, after the first TBTT that is at least min(10 ms, interval / 4)
+>away. A step that runs less than 5 ms after a TBTT, or less than that
+>margin before one, waits until after the TBTT. The first count is now
+>downloaded by the work too, not when mac80211 changes the beacon, so
+>the first CSA beacon carries the count after the first step, as with
+>drivers that fetch every beacon with ieee80211_beacon_get(). The replay
+>after a hardware restart still downloads at once.
 >
->The countdown stops when the AP stops, the interface is removed,
->beaconing is disabled, on WoWLAN suspend and in rtw_core_stop(). It
->starts again when beaconing is enabled and when a hardware restart
->replays the beacon. The CSA state and work are under the driver mutex,
->and only the stop paths clear csa.vif.
+>A late download delays the switch by a beacon interval instead of
+>taking a count off the air; stations that took the switch time from an
+>earlier count then switch up to that interval before the AP. At short
+>intervals a USB download, 6 to 17 ms, can run past the next TBTT, and
+>the USB chips then send a count more than once.
 >
->During a countdown the page beacon is fetched with
->ieee80211_beacon_get_template(), which leaves the count alone, so any
->other download carries the current count. The TIM update, the PG backup
->and the download on association are left to the next step. An AP that
->stops with a station interface left downloads the page once more.
->Scans are refused, as they would take the AP off its channel.
->
->A channel change outside a scan and outside an off-channel period,
->while an AP is up or a station is associated, runs the calibration that
->start_ap and the association run. This also covers a count of 0 or 1,
->which mac80211 finalizes without a countdown, and a station that
->follows the switch of its AP. On the RTL8822C the calibration includes
->the GAPK and the DPK, which take about 0.2 s over PCIe and up to 1.7 s
->over USB. mac80211 replaces the beacon only after the channel change,
->so until then the firmware repeats the beacon with the count of 1 on
->the new channel. A switch is refused while a second interface is up:
->that interface keeps the shared channel, and mac80211 would stop the AP
->at the end of the countdown.
+>The USB chips raise no TBTT interrupt, hence the TSF read. The beaconing
+>interface is always on port 0: rtw_core_port_switch() moves an AP
+>there, and an IBSS runs alone.
 >
 >Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+>Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 >---
 >
 
-Same nit as for patch 1.
+Looks good to me,
 
 Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
 
