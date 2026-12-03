@@ -1,13 +1,13 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796281813;
-	b=KflKIXt7WNa0J20+CddBsah8mfP/TyhHt4oOk2dHPFKW4rQze8MN3NWqAar6AqoJRMF+
-	 wtrFVj4oxV8GHZd52AANmLuxGW5V/K6duJOZAqjZ5c8mO2sBQdPXRqhsfjZ3mdLG/Kep2
-	 SVL7Ha1PqNw1zAybX2jTywu399kijZ57yzI3pOQZejPVfiuTJMmQGME3/1VuRHUvt+CcS
-	 I/b58UFQ3TYtBGd0Sf2z0A60gIPHm1tXUeCwaf0n43KfEwiBiRAMoRwLo2rQaT3nGcPru
-	 O3MysCJC70d4Xz2SvqZK8SQd5vjzOO5KW252u1FQcsQmzQvjIW8B5Y3okbXPW9Yfw4g==
+	t=1796281814;
+	b=ADnibMGpQS1HzkVb7DJBLtmm8GjKRt18hOpha0fFtmK5MwlZO1sHsPpEd32Ka2KrVJ1j
+	 tW0qrzex7QIsDPo/UDmRCJ2l+dB670JZD651JAxes250KsjE3+A1UPI2JX6yNVuzr2mmR
+	 uSAUTriN3oNTvCrqD5/59+erfa8XUDZlyUzRHW/XjhsySBIh3I4/L4sNN75cRYO2u/bjX
+	 pk0M/g29tIlbO/t1I00HRCDclrDZK/c48oVihJ4tDx2b+/NZn9lihe8VRc6wwR12j4i3d
+	 KvVTPXUOL23fRmm9sPK1oguLrzgoi/WC0nfYWnNZuGZBE1AyVYhoJOdAICEmruMsDgA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281814;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
 	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
 	 Received:Received:Received:Received:Received:From:To:CC:Subject:Date:
@@ -29,106 +29,106 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=zdd0RwUKJB6Gtxj//pgzhPKEosvtszxFhZ66K2fusT0=;
-	b=T+VHgGL9eGnKtt7SzLod/yB4UZhkZwhVSDS5a6CCGkbIQnhQfqqJ8cZY2iF3ieHBEDfi
-	 8e8auS0+GjAeJm7G7yvckYvP2FeREfxbmnDxLzf9wAd+42wtgV+PAl149JRmExGEuAVar
-	 xzni+bDM9mn4Q3XexmsunECDU89O5MgIpSyb4u6j325MI+T0fYRg0wK/BVqGYKbDyPnEK
-	 i0w7Td/DXcqB4GDVFc1YjvlX3Iy5u6EYiuyHZWzET+gubQ1GxsAews866Pu94EDmxy8rw
-	 JJYn+dplE0KyrqimmyTEQIQWyAGZHdRvmnWqIMCCzQsfceLVIcPTo+SG1KBjNq2WIGg==
+	bh=bwcpWHEesKLPZ1um7n7ltd/tGZDD6NiFdMmxZ9P7RQs=;
+	b=ur9yiq0nzuxO/d8tQncZlqUxAgxPKEd0nKHLlFp5rIDBmC1gJGIGQ3nyY6JJkzEzsIuX
+	 VwMvLSrQi5iOoMlRt28IbDAedIQDOoronhUyvyfK+dMaXtghM6Z/rDNjbhqRImibr591T
+	 CKgzwIj49Q6q9WIWy3yCyqJo32loZ70hywIFG3h98TWIF1Izki8fr7c9qOZEPmB0AsIuD
+	 sCw6tNmPDibHLT+MSb7TffyEwCK7Y7FNjygLfn6PSIW038ijbA59BLZBZjrV0Ls+gGb7l
+	 gTHYJeNGfaerPwGJvzI9RyikeBgKffyOwX5Fm1A9zifMoTRM0cwJNeYVGt/ME+n2yCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ti.com;
 	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Hzj5Z1os;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=QDRwCCqh;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=YwotpAt0;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=etQQoxWw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
 Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45CE1606A32F;
-	Thu,  3 Dec 2026 07:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45CE1606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294A5606A33C;
+	Thu,  3 Dec 2026 07:10:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 294A5606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=Hzj5Z1os;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=QDRwCCqh
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=YwotpAt0;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=etQQoxWw
 Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36jt43639501;
-	Thu, 3 Dec 2026 01:10:03 -0600
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B36jrdk639310;
+	Thu, 3 Dec 2026 01:10:04 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=zdd0RwUKJB6Gtxj//pgzhPKEosvtszxFhZ66K2fus
-	T0=; b=Hzj5Z1osKbaobWvYLEsH9hur5wgpXi+Lf+/LUP38bCFf4tytNMh0bPgH1
-	f7sMU7dd5Vlmu97PeSx3R3voiITAow/x6mgMS//lGzWtQibycrrSGmIGclz3I73/
-	YOeo25IZ2H4JLNtjzf2ELGLqJ4N1u/g0ufIGKe5mnxWpS1p1ujCYXKa0SMb6K5EO
-	QX4xJwyDNdXvXAZx/KN/o5BADiSzC33P+OiDBCMbGksadfxNLdp1GaMcJsw7IKAH
-	5+F3KxYd+DDBesKvmPNRVYlB5uguqOeJC5NvNANBlGbePY5RcLTKFLqywjptm8Of
-	a4kyexI2PmDYMh04rf9BrpQA1S97A==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011008.outbound.protection.outlook.com [52.101.57.8])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jay941a2q-1
+	proofpoint-05-2026; bh=bwcpWHEesKLPZ1um7n7ltd/tGZDD6NiFdMmxZ9P7R
+	Qs=; b=YwotpAt0fHkWgg6pZLtMhzNsIg6x32rCp3puK1Wdxd0iw4cxrTp/3aohK
+	4Bpw/iUSlczxMQQ7x5Ja40MTMutp++gKwf808VmrbFTYK9rFq8igDgyzGXEymfiI
+	BtE2TtYd61YHJMivu96KvHY72EjGDv84zH+rtUVh2jsFZFRfBMvLSC749d6VCRK4
+	GDBGAGs3Rxfmei4JMhs2EomYmmeOHsb7fG4G+Y6MU+yDcfN09xDxk/WNQTQW7EIn
+	CbjFXqlVlxohnBKR/9DGBJN/GxHyb1gEXG0xkvtQPFqFaNTICW6eYTOX5onSOzuU
+	YTPqpIoFzTaq1G8BXw5DygkylP9iA==
+Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11010068.outbound.protection.outlook.com [52.101.193.68])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jay941a33-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 01:10:03 -0600 (CST)
+	Thu, 03 Dec 2026 01:10:04 -0600 (CST)
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vGwbo69ga6z3JqGrCoAxDC4gAgYnmkyxU5k0zau/ZOJXO9xPvGnlo4rxMJqe62xLFJ/V7vcTseqzvKS2UxcQdBr2U56GktGtNeFP71DVwqd0ORh+awdJSF+s52ghCB0lLrslGEPkmPR6ThFF/uw8FYl+yv7DP3oly11JBS3B1VkeHVNyDpLo1pQRa7BZA5nMnJOmOtwq/8egJ/oCKFPPpwXuVcyW6I5Uae4n74wISCaDr7ETaSREFB/WqKmiEg1BoEnYlqwMFYpi+WBnldL7gwLqOyMM3nJ9HBDxDK31w8LVPWRQpvL3xcVQlhL2RnLbbFJLv5qo6QnvlPYytRA0mw==
+ b=ujt9FYEWUFLfQPsHgZEUjaRWKi0HFy0uKzS+WfBvhfFOwUTqQclmvGrCbNPXdtClV8kJ7liJZfIRgSq7u0BpCUSVvgmoGZMYvJAJ87AvpMcs9sg7tHDUtgHUfmJqFNb2JHPz4zHBeL3o1JFwQsAHkQrMaVl50zHFL1l7vK1ELI3joKX0bqeRF/MAbQeOFOWQLj2thdSLcPesLf+C2BDM0ATF0NawXRGobIatGG++dolRaV0CuYYyrYM3i02iMw4+kW7a1vOL4A8V1qO9EImpsCsUjbifo+EQ+Z8TtoMOIgQTJpAESBuo1plkAU5QEa3+k88LHEHFxPELxfLxzengiw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zdd0RwUKJB6Gtxj//pgzhPKEosvtszxFhZ66K2fusT0=;
- b=GPoiSiKwgqPAGmp8uCP5CQbskiKUqOy/AVszWIbMfD9L6ms1VrOiw7Uyee1OUmoU3cZY+BYlr0QTDonNm3a+B0qZOpqu34Hg/EmZRBP7mhCqmYgUL29xZg2NRO2p6NLgL6zHwZ4+zuzQsBnkh4K5JM/78Nm4VE8Fw8f0zWiAKA1gaAzJGsbJSHIR0k7txsqk8I3w3E/5c/WCPRZon+/gKJoz8uiTdPeDsvfqMo4SChfoLSeTxENvkWajpWuGwrdmKHowlRoX//OBhq2rqE9TS/p3WJUigtPYPXOF5uxexnyDguLlSMYBqzwWAa0ToOgjKT871kDRS7YxQ7iJS9g+fA==
+ bh=bwcpWHEesKLPZ1um7n7ltd/tGZDD6NiFdMmxZ9P7RQs=;
+ b=dWkjsejvGZjvC8b9hg1T+Mkwue/+BkQljoVZWTVLh8WxZAQPKRhQ53UatFo41arDu9YTYPxgxY5RWAnvnSA0tgIwd8C/WfS0W39CUmOy9gz/lms5EEwuFHzKsWc+sDvClK7XoF/eOJ6XFcJm8G1e5mlV19CnsiBMyUYj0hpjn4P3qgaKLWHE/3kVgGMQB81068g9eeu0jSznGHgfe8Etaohu46813Hf2sSj5whOkUC79ciUaI0Dsd7T+Rdw3EZw4Y2zALedoYlHgzScJyhdRhYzIXBvwn3IiXrJvbBl1vmWobHUfa6dm6geTWQJ5cMCxtvF4VbvH1g3mBFOssmR02g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.21.195) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
+ 198.47.21.194) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=ti.com;
  dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zdd0RwUKJB6Gtxj//pgzhPKEosvtszxFhZ66K2fusT0=;
- b=QDRwCCqhB3CECM2QPGKQY6wCukvJJn/rhcAqU7DlcJbo/Mea29aD9qjjf09eWXnVzWYTbZfsauDY8N21CK0jJ7HeQYB+kpMDnd+Mgav4Yx2iL9H5R7t3eerYBDm5Fjp+DSfpQgUAIXbvGUGel+WFmfOsxcyvhM6FbUjozjAO1lQ=
-Received: from PH8P221CA0014.NAMP221.PROD.OUTLOOK.COM (2603:10b6:510:2d8::32)
- by FT1PR10MB442158.namprd10.prod.outlook.com (2603:10b6:170:1e::11) with
+ bh=bwcpWHEesKLPZ1um7n7ltd/tGZDD6NiFdMmxZ9P7RQs=;
+ b=etQQoxWwW975ZTuZ+WxsUH00Wyyl+l4UtjtNlj2gRiqk8AVbgnZ74r9Pqx1U8GBwZ/eQRUMvDV3OzIs/pDCz3EpLaAZeA8EDe5dTW0UVIJMLmjW4BqotHV1+dmtNya/aG3GsLpUT0vowg/eJP1vru630vOCvcF9ios0M64BTYMQ=
+Received: from SJ0PR03CA0179.namprd03.prod.outlook.com (2603:10b6:a03:338::34)
+ by CH0PR10MB7409.namprd10.prod.outlook.com (2603:10b6:610:183::11) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 07:09:59 +0000
-Received: from CY4PEPF000392D9.namprd03.prod.outlook.com
- (2603:10b6:510:2d8:cafe::41) by PH8P221CA0014.outlook.office365.com
- (2603:10b6:510:2d8::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 07:09:59 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 07:09:58 +0000
+Received: from SJ1PEPF0000231F.namprd03.prod.outlook.com
+ (2603:10b6:a03:338:cafe::9e) by SJ0PR03CA0179.outlook.office365.com
+ (2603:10b6:a03:338::34) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.592.10 via Frontend Transport; Thu, 3
+ Dec 2026 07:09:57 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.21.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ is 198.47.21.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=ti.com;
 Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.21.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.21.195; helo=flwvzet201.ext.ti.com; pr=C
-Received: from flwvzet201.ext.ti.com (198.47.21.195) by
- CY4PEPF000392D9.mail.protection.outlook.com (10.167.247.119) with Microsoft
+ 198.47.21.194 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
+Received: from flwvzet200.ext.ti.com (198.47.21.194) by
+ SJ1PEPF0000231F.mail.protection.outlook.com (10.167.242.235) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:09:57 +0000
-Received: from DFLE210.ent.ti.com (10.64.6.68) by flwvzet201.ext.ti.com
- (10.248.192.32) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:09:56 +0000
+Received: from DFLE214.ent.ti.com (10.64.6.72) by flwvzet200.ext.ti.com
+ (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 01:09:22 -0600
-Received: from DFLE213.ent.ti.com (10.64.6.71) by DFLE210.ent.ti.com
- (10.64.6.68) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 01:09:16 -0600
+Received: from DFLE200.ent.ti.com (10.64.6.58) by DFLE214.ent.ti.com
+ (10.64.6.72) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Thu, 3 Dec
- 2026 01:09:21 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE213.ent.ti.com
- (10.64.6.71) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 01:09:16 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE200.ent.ti.com
+ (10.64.6.58) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Thu, 3 Dec 2026 01:09:21 -0600
+ Transport; Thu, 3 Dec 2026 01:09:16 -0600
 Received: from uda1263461.dhcp.ti.com (uda1263461.dhcp.ti.com [10.24.51.245])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3797Wb3069243;
-	Thu, 3 Dec 2026 01:09:19 -0600
+	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B3797WZ3069243;
+	Thu, 3 Dec 2026 01:09:13 -0600
 From: Ramesh Ramalingam <r-ramalingam@ti.com>
 To: <johannes@sipsolutions.net>, <robh@kernel.org>, <krzk+dt@kernel.org>,
         <conor+dt@kernel.org>, <r-ramalingam@ti.com>
 CC: <linux-wireless@vger.kernel.org>, <devicetree@vger.kernel.org>,
         <linux-kernel@vger.kernel.org>
-Subject: [PATCH v6 04/17] wifi: cc33xx: Add sdio.c, io.c, io.h
-Date: Thu, 3 Dec 2026 12:38:53 +0530
-Message-ID: <20261203070906.1294171-5-r-ramalingam@ti.com>
+Subject: [PATCH v6 02/17] wifi: cc33xx: Add cc33xx.h, cc33xx_i.h
+Date: Thu, 3 Dec 2026 12:38:51 +0530
+Message-ID: <20261203070906.1294171-3-r-ramalingam@ti.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203070906.1294171-1-r-ramalingam@ti.com>
 References: <20261203070906.1294171-1-r-ramalingam@ti.com>
@@ -145,762 +145,944 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY4PEPF000392D9:EE_|FT1PR10MB442158:EE_
-X-MS-Office365-Filtering-Correlation-Id: a3c93f19-12e3-4b8e-f949-08df510c704e
+X-MS-TrafficTypeDiagnostic: SJ1PEPF0000231F:EE_|CH0PR10MB7409:EE_
+X-MS-Office365-Filtering-Correlation-Id: c9ccb953-6cfc-46c0-a53f-08df510c6fb3
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|1800799024|376014|23010399003|82310400026|10067099003|56012099006|5023799004|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261009223027099003|261022115727099003|261102123227099003|261026140227099003|261026130827099003|261026121527099003|261026135527099003|261028144727099003|18002099003|22082099003|6133799003|13003099007|3023799007;
+	BCL:0;ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261022105027099003|261021123027099003|261021121427099003|261022113327099003|261022075727099003|261009223027099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|18002099003|22082099003|6133799003|13003099007|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	HzOodkq5youLYWsRLQ1dqiob4V4fi9e/dZg8uhf8lXQ6pYybCaFvIK/GQ2JuYRB4fdi3VHwFA9rQ5yEo7Hh8gcIY+Kmn2pdxd9bNtWpCPgaKixKeGQj5yCvhznIQWHPmTKmYWgonlOVIuzWHId/io3zxODTdcG6TG28zwvxQnntMzCOuAAHFeNMpdmSGX3/axETmrchNlopiKu2njbWI/ySABFyzWwtKuK9AfZM88ZeKL+ojeCYqRVBAdDbmNh0PV0/oKYv+Vt9Tseywbfk98agF+Ihgx5TktGdkVhZFK0g2wexnE6wGnKftJZxI/YYJ2K1Sg9bqczVLgi4U6ObQB9W/SHMaWq0d9/DLXm/3ufQDedYJpJDHSXLPuF933oLX1ele2s+TuZ0GqKMoDUxErA/04gXzaitdr0DF3aA9Cgj4RTqj2kwtoBcOZjywQSoZIUB3v1ZnaAhhF8h3KwQnwPHmksEBkTdGYD5367X7fGh4AG374C/na/7rPAN8N8y7uzO97uEFf558jufTl/xe8OeI8mWnxBQ/fUT4ZZr8GvrJ7XIh3kLPCfsC2Ci2vgpxrCkRBDn9P7ufDXcDInRO28X4FYIgeSnohSKXkmlQQ2+BB3yoIz65p+UkWSkngWkQ291GS9rHjujb0NjEZL5sNA==
+	yJRL7t1GOMa0keVfO3sfJZ9U+1uOh4mOBkkvuKhyffTesJLMXy2RilL60wk8kgZHBlfyeqwMHR5Gyc94T/YKCqkqhiL+st4W3QU1g45EPFUUAs/AgLiKGzLJEVRqmWKowJ1KKttNyq2sXXt01ouEu5VQg4cbOe4Asg/49w88/Ml4w0fiNi2JfM5M0oocF19DpexXp1XuPtqL1Ov8Pv5q8byD26wSC8utlhTpVGzGF5kpB3AZmnnf6NRkoBdfrz8kg/Z8IOxopgoH/Hffw7ByGoQv/wl0oCBaYJToRNCNpsCnhhzKF3pM5xmljkr6KIdSlg5olkIY0w6MQYmjX3mANt16nCbqn/WQExE6fgDu+1Xq5xqKoj1m16ttwdwngMuscYUkcTqBhu4D50cT5SKoQaiqca+p03KD9neAr6DVu97+Sigzikyp154n34zggRH2Ubqu2t1T4zsaOaVsr6oePUyvzYjNgwKdF6/ARR9UG58kw2jdch6YC/xV9oiH51JS1Gy0dCOpH0DQwt2UJQW5rSlNdFxzFSxxO2m1CefOItgvQ594u8HngTsuqq0cCZLk+o+K0ENd336NcXBf8Pu6ehVXTnhcV7glBc00xzkvzHU+7jt4JaezkBI0eugAqe7A1qyAHNLwM2pVN11ZkLyk4w==
 X-Forefront-Antispam-Report:
-	CIP:198.47.21.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet201.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(376014)(23010399003)(82310400026)(10067099003)(56012099006)(5023799004)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261009223027099003)(261022115727099003)(261102123227099003)(261026140227099003)(261026130827099003)(261026121527099003)(261026135527099003)(261028144727099003)(18002099003)(22082099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
+	CIP:198.47.21.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:flwvzet200.ext.ti.com;PTR:ErrorRetry;CAT:NONE;SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261022105027099003)(261021123027099003)(261021121427099003)(261022113327099003)(261022075727099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(18002099003)(22082099003)(6133799003)(13003099007)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	40pIxORJvYxF+J5XstfohW6CjERx6LMencsB8wnwh1RMJya73cw+HUKWOOGMrxJJzhg6zPpzJ0qmlI5YVoKwj/t/nK7cuNX4mFHxaa8IBX3tXpQ/L9eZ//lgkoMuuYA6XLS9YlpG2V/gduQ+ddte89yMG7N7+HDngKUMBtbG+7/wIrfaOEx/z4xYeLU5oPoUlbnTZ5od0PZSwQEvnX36Yw76neK+Zq1f9LKMtrJ3UAG75JZAS/cXywEmNnOR3cW+1KVay/M55jo9lKPj2YNDWIWfFxAMfKl4BXspbMzWfob7RPUUTD1BijnvuPYQPTR7oKoI92RCsaN2kX/4gSwyeN7+A4VWmnOuulyTtI7kufXyoRrFzmA+ydM0e3XIAPiJKsrdCeh921uypUdlwwJeMT0IA9dEqMbXqmB/CeuvI4bcrzb+vDMtmX6RXYQSAPa9
+	7wk6gnjf2b8215uF/JALSNdCpyWEBT8unQpba7nR+gayYQ8BCfHEAjSkQjJCo8SPJ3qcve2rOKfPi2v/KbQUtcGDN4l04ZtrAQC4G6dNPvCql2vj8QhZN5gDgbcd5zvFRpJ/xmiC7aBfU+NDOeBRTPEcJnz28qBHjjVWLY8xKV30R1qBz1CWzalNUxIUeHkwtQF55XWJuZYC8NY4ceI67UwtL2X1Pay2oirLJpCeJgDmJa5RglkFA7LfJ9JVE/fE0lKucfDp4J6M9rcJiPF1h+L+vXxNAoJXc6jQwKzRh9/taofjvX3vAC8ChnUMSBI3D3NFAPebqLBYs3Hn1DXxsruOb2f+CHZS/tMujQO3BvZRJfNpzNL7ZX1waXkU50FqozysOCNyAMx4zB8GUPcb9Ebfi1T9j6JDRKGm7PLHoThkspenHKBwNmd/4sidkcMC
 X-Exchange-RoutingPolicyChecked:
-	lUMq2uIdKiEi6Afe17++Vq6ojYj6/TBaRkRvZZaabyiDgKmcbHNHYvKl6nwv3Sw5sT9H+rhVskpaoOQmz2iKJBVO+nW9iGiMLQRJd1gB5/XH/ix5bgGZofPDz6KzNGKDoRofvm/XozNnD2cC0wVift7jn5mOWO/WmZ/pWh9piB4tXt+hL7SVKOmIfwVpB3mYHH4LsSHoVXJBzdu3fh8YoC6AJTbhAfijYQKQKAyNUw1VvvK26MFjg/xeTW3e4KVoI+Sg17knkWRSNUF6oV5qDyT58b7mOYI54aRe/Oz6qhbkivR+3BMOGt4WNCwLiy6yEhiDsTZeLIBmVgbeLcQRbg==
+	T3sfE5Ah1qXOR7z5SXMT5ciLX6MgBRS0AkdfMRHC5sGv8idcNOh6XjZdOTLUHSRsMPqhLawuncAyagLpSRDE9R+5HV3XBnwS4r03YvTK9Q84SYeXNPz2nk5uVcazD1mufNhJyVF3KUFQ37n1elMYpi58opqoJqiVTK6Gj5pTzlTCdFcxlp8rt3FWlaeNHsRn2+ysc9jrlIeY/0HqeTm4y9Ahs6UFcYXJRR7fPXg+ZmH9TIjt/wtYPx0z9I/AEHF75OkG0kUl4E4nQy33yZtevIiVJMt0LaqqSMk2WCapIiGfMG8vyL/6AsvDnsCme7MJWKGHnwpRRjVBWmAqO9X6PQ==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:09:57.4644
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:09:56.4173
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a3c93f19-12e3-4b8e-f949-08df510c704e
+X-MS-Exchange-CrossTenant-Network-Message-Id: c9ccb953-6cfc-46c0-a53f-08df510c6fb3
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.195];Helo=[flwvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.21.194];Helo=[flwvzet200.ext.ti.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY4PEPF000392D9.namprd03.prod.outlook.com
+	SJ1PEPF0000231F.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR10MB442158
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX2EdzhXoqAXxN
- sV4NYL7WpFNlD0GMeh5jWU9I//oT8FI9beTTBhDeCViV2ox7kjQMpF8QEZDhPBK7Q6fk2meQ0ea
- UbsNEKRRLhG5QVWQJnhqa7hJfMsysLU=
-X-Proofpoint-ORIG-GUID: mVaS7sNAGlF0SBY4yo14p5q2LW6IOLez
-X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b1115cb cx=c_pps
- a=zYHeo5UF1QI7fA+G+QDVSw==:117 a=tJyPKKxUohctrY4NYmUjkA==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR10MB7409
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX/gO40dHikYe2
+ V05R3kF7o3ZqACzBpVuULy7nsUj0RIKip2kS5zde4/BIDU/LvcUweCtnhYhQdWpjhErRHwAZJVQ
+ bcGQh+yrF1tdNymhBZcdAs0P2qSYDMQ=
+X-Proofpoint-ORIG-GUID: OqhMwxr876JztRqGqy4a-g7Cy5F_icNl
+X-Authority-Analysis: v=2.4 cv=XNil2ghE c=1 sm=1 tr=0 ts=6b1115cc cx=c_pps
+ a=k/S6D1Pxv1bk3xTbD0KMJg==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22
- a=sozttTNsAAAA:8 a=yUT7fHZRDuk53ipfzLEA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX13IQY9RrDF98
- oJmwuxwY6nuESMcGvr3IMvLos52BCMdQVmaJCZOKmgRuywc03BdCn7nXe0mI4p/nDjO14xOz8fi
- rrqwKQf+Q7w9JMCNsjKrU5LWzkpRws70Ogz+f8c68g2bWZYoV4enHgy8WCSoMB8EJ/Izx53nrbM
- kugbceCV6YIlYRN6ELH/TJ/JdanbYc81wayUKvl9P+Gw6o+ggK+So5I/g8kUZJtrTrigXdm6piQ
- nZ10WYJ1eQdIufW8ik6AYOJQ70uueWu0yRVzee/fzNjxVT9WEZQeuHJAqycKrv4VrwalwRxDfCL
- jOPHKsaK4s0iYBkG8L0FMweeRq3a/Z1xFwTVUfWyQecPeI9JHmqjx2G/ZpYClhKupSexdbJ//Y/
- CAuajpG1t/GWWqf8oLKs7QC9RXE6G5ZCnDJbYw5Bho9rwvqZAFC4Gw0aHlYEo4H1deRlfQiJw6s
- ET8Wqpyd1MnRYx3/7tg==
-X-Proofpoint-GUID: mVaS7sNAGlF0SBY4yo14p5q2LW6IOLez
+ a=sozttTNsAAAA:8 a=48qVBM6FZTT0BwihnkkA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyOCBTYWx0ZWRfX06RRU+2RFMjf
+ zUG5vWoqDPkHpDMyr6xrOOnqAWe3uVnYI/6GkVjQOHkvwBPrmAC6WsFb41PQsWPq+x/D6IgJ91X
+ UQnB7Tx9JDKCQjMMVSffXWr8vyWLnlPUEwmmZZZMzBa58PpL+bVGwrzIDgcmvj7Cbscti+LxPcE
+ FzoUUGGSVJ34Bu4RZDmBHlgERX/zBowQjxGJaZye8guiYqhLy7vfjW9alZlMtaATL7Nwa0ShIJx
+ 2zDFOBdFOoJeyO5RiKqyd88G1Ch6LKOp2h2hKMWVTUy3Ta7CZU7l/AYMHZiZFJeLRTZE0oiFagl
+ 57UBi5l8A27x9ZRjCJo6ylbKPlCbXrzNihE83Dzn5G/ZKaGQSpGkwxPqvsRejCJq3mAcdyBhMYO
+ qLl+pJ9noQLVF+f9AGySZo1cgnP/UT7H2ZdShrjaPADOm3BVOfQPNvK38BrpgP78RPPIbly2OXc
+ YRlRrD1dhSkv/DEeLUg==
+X-Proofpoint-GUID: OqhMwxr876JztRqGqy4a-g7Cy5F_icNl
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_02,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  bulkscore=0 phishscore=0 lowpriorityscore=0 priorityscore=1501 malwarescore=0
- impostorscore=0 adultscore=0 clxscore=1011 spamscore=0 suspectscore=0
+ impostorscore=0 adultscore=0 clxscore=1015 spamscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030028
 
 From: Michael Nemanov <michael.nemanov@ti.com>
 
-sdio.c implements SDIO transport functions. These are bound into
-struct cc33xx_if_operations and accessed via io.h in order to abstract
-multiple transport interfaces such as SPI in the future.
-The CC33xx driver supports the SDIO in-band IRQ option so the IRQ from
-the device received here as well.
-Unlike wl1xxx products, there is no longer mapping between
-HW and SDIO / SPI address space of any kind.
-There are only 3 valid addresses for control, data and status
-transactions each with a predefined structure.
+These are header files with definitions common to the entire driver.
 
 Signed-off-by: Michael Nemanov <michael.nemanov@ti.com>
 Signed-off-by: Ramesh Ramalingam <r-ramalingam@ti.com>
 ---
- drivers/net/wireless/ti/cc33xx/io.c   | 122 ++++++
- drivers/net/wireless/ti/cc33xx/io.h   |  25 ++
- drivers/net/wireless/ti/cc33xx/sdio.c | 515 ++++++++++++++++++++++++++
- 3 files changed, 662 insertions(+)
- create mode 100644 drivers/net/wireless/ti/cc33xx/io.c
- create mode 100644 drivers/net/wireless/ti/cc33xx/io.h
- create mode 100644 drivers/net/wireless/ti/cc33xx/sdio.c
+ drivers/net/wireless/ti/cc33xx/cc33xx.h   | 445 ++++++++++++++++++++++
+ drivers/net/wireless/ti/cc33xx/cc33xx_i.h | 415 ++++++++++++++++++++
+ 2 files changed, 860 insertions(+)
+ create mode 100644 drivers/net/wireless/ti/cc33xx/cc33xx.h
+ create mode 100644 drivers/net/wireless/ti/cc33xx/cc33xx_i.h
 
-diff --git a/drivers/net/wireless/ti/cc33xx/io.c b/drivers/net/wireless/ti/cc33xx/io.c
+diff --git a/drivers/net/wireless/ti/cc33xx/cc33xx.h b/drivers/net/wireless/ti/cc33xx/cc33xx.h
 new file mode 100644
-index 000000000000..c79148b0e97c
+index 000000000000..0ace1b1f557d
 --- /dev/null
-+++ b/drivers/net/wireless/ti/cc33xx/io.c
-@@ -0,0 +1,122 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
-+ */
-+
-+#include "cc33xx.h"
-+#include "debug.h"
-+#include "io.h"
-+#include "tx.h"
-+
-+bool cc33xx_set_block_size(struct cc33xx *cc)
-+{
-+	if (cc->if_ops->set_block_size) {
-+		cc->if_ops->set_block_size(cc->dev, CC33XX_BUS_BLOCK_SIZE);
-+		cc33xx_debug(cc->dev, DEBUG_CC33XX,
-+			     "Set BLKsize to %d\n", CC33XX_BUS_BLOCK_SIZE);
-+		return true;
-+	}
-+
-+	cc33xx_debug(cc->dev, DEBUG_CC33XX, "Could not set BLKsize\n");
-+	return false;
-+}
-+
-+void cc33xx_disable_interrupts_nosync(struct cc33xx *cc)
-+{
-+	cc->if_ops->disable_irq(cc->dev);
-+}
-+
-+void cc33xx_enable_interrupts(struct cc33xx *cc)
-+{
-+	cc->if_ops->enable_irq(cc->dev);
-+
-+	cc33xx_irq(cc);
-+}
-+
-+void cc33xx_io_reset(struct cc33xx *cc)
-+{
-+	if (cc->if_ops->reset)
-+		cc->if_ops->reset(cc->dev);
-+}
-+
-+void cc33xx_io_init(struct cc33xx *cc)
-+{
-+	if (cc->if_ops->init)
-+		cc->if_ops->init(cc->dev);
-+}
-+
-+/* Raw target IO, address is not translated */
-+int __must_check cc33xx_raw_write(struct cc33xx *cc, int addr,
-+				  void *buf, size_t len, bool fixed)
-+{
-+	int ret;
-+
-+	if (test_bit(CC33XX_FLAG_IO_FAILED, &cc->flags) ||
-+	    WARN_ON((test_bit(CC33XX_FLAG_IN_ELP, &cc->flags) &&
-+		     addr != CC33XX_HW_ACCESS_ELP_CTRL_REG)))
-+		return -EIO;
-+
-+	ret = cc->if_ops->write(cc->dev, addr, buf, len, fixed);
-+	if (ret && cc->state != CC33XX_STATE_OFF)
-+		set_bit(CC33XX_FLAG_IO_FAILED, &cc->flags);
-+
-+	return ret;
-+}
-+
-+int __must_check cc33xx_raw_read(struct cc33xx *cc, int addr,
-+				 void *buf, size_t len, bool fixed)
-+{
-+	int ret;
-+
-+	if (test_bit(CC33XX_FLAG_IO_FAILED, &cc->flags) ||
-+	    WARN_ON((test_bit(CC33XX_FLAG_IN_ELP, &cc->flags) &&
-+		     addr != CC33XX_HW_ACCESS_ELP_CTRL_REG)))
-+		return -EIO;
-+
-+	ret = cc->if_ops->read(cc->dev, addr, buf, len, fixed);
-+	if (ret && cc->state != CC33XX_STATE_OFF)
-+		set_bit(CC33XX_FLAG_IO_FAILED, &cc->flags);
-+
-+	return ret;
-+}
-+
-+void claim_core_status_lock(struct cc33xx *cc)
-+{
-+	/* When accessing core-status data (read or write) the transport lock
-+	 * should be held.
-+	 */
-+	cc->if_ops->interface_claim(cc->dev);
-+}
-+
-+void release_core_status_lock(struct cc33xx *cc)
-+{
-+	/* After accessing core-status data (read or write) the transport lock
-+	 * should be released.
-+	 */
-+	cc->if_ops->interface_release(cc->dev);
-+}
-+
-+void cc33xx_power_off(struct cc33xx *cc)
-+{
-+	int ret = 0;
-+
-+	if (!test_bit(CC33XX_FLAG_GPIO_POWER, &cc->flags))
-+		return;
-+
-+	if (cc->if_ops->power)
-+		ret = cc->if_ops->power(cc->dev, false);
-+	if (!ret)
-+		clear_bit(CC33XX_FLAG_GPIO_POWER, &cc->flags);
-+}
-+
-+int cc33xx_power_on(struct cc33xx *cc)
-+{
-+	int ret = 0;
-+
-+	if (cc->if_ops->power)
-+		ret = cc->if_ops->power(cc->dev, true);
-+	if (ret == 0)
-+		set_bit(CC33XX_FLAG_GPIO_POWER, &cc->flags);
-+
-+	return ret;
-+}
-diff --git a/drivers/net/wireless/ti/cc33xx/io.h b/drivers/net/wireless/ti/cc33xx/io.h
-new file mode 100644
-index 000000000000..35f6d4b483a6
---- /dev/null
-+++ b/drivers/net/wireless/ti/cc33xx/io.h
-@@ -0,0 +1,25 @@
++++ b/drivers/net/wireless/ti/cc33xx/cc33xx.h
+@@ -0,0 +1,445 @@
 +/* SPDX-License-Identifier: GPL-2.0-only
 + *
 + * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
 + */
 +
-+#ifndef __IO_H__
-+#define __IO_H__
++#ifndef __CC33XX_H__
++#define __CC33XX_H__
 +
-+struct cc33xx;
++#include "cc33xx_i.h"
++#include "rx.h"
 +
-+void cc33xx_disable_interrupts_nosync(struct cc33xx *cc);
-+void cc33xx_enable_interrupts(struct cc33xx *cc);
-+void cc33xx_io_reset(struct cc33xx *cc);
-+void cc33xx_io_init(struct cc33xx *cc);
-+int __must_check cc33xx_raw_read(struct cc33xx *cc, int addr,
-+				 void *buf, size_t len, bool fixed);
-+int __must_check cc33xx_raw_write(struct cc33xx *cc, int addr,
-+				  void *buf, size_t len, bool fixed);
-+void claim_core_status_lock(struct cc33xx *cc);
-+void release_core_status_lock(struct cc33xx *cc);
-+void cc33xx_power_off(struct cc33xx *cc);
-+int cc33xx_power_on(struct cc33xx *cc);
-+bool cc33xx_set_block_size(struct cc33xx *cc);
++/* The maximum number of Tx descriptors in all chip families */
++#define CC33XX_MAX_TX_DESCRIPTORS 32
 +
-+#endif /* __IO_H__ */
-diff --git a/drivers/net/wireless/ti/cc33xx/sdio.c b/drivers/net/wireless/ti/cc33xx/sdio.c
++#define CC33XX_CMD_MAX_SIZE          (896)
++#define CC33XX_INI_PARAM_COMMAND_SIZE (16UL)
++#define CC33XX_INI_CMD_MAX_SIZE      (CC33X_CONF_SIZE + CC33XX_INI_PARAM_COMMAND_SIZE + sizeof(int))
++
++#define CC33XX_CMD_BUFFER_SIZE ((CC33XX_INI_CMD_MAX_SIZE > CC33XX_CMD_MAX_SIZE)\
++				? CC33XX_INI_CMD_MAX_SIZE : CC33XX_CMD_MAX_SIZE)
++
++#define CC33XX_NUM_MAC_ADDRESSES 3
++
++#define CC33XX_AGGR_BUFFER_SIZE		(8 * PAGE_SIZE)
++
++#define CC33XX_NUM_TX_DESCRIPTORS 32
++#define CC33XX_NUM_RX_DESCRIPTORS 32
++
++#define CC33XX_RX_BA_MAX_SESSIONS 13
++
++#define CC33XX_MAX_AP_STATIONS 16
++
++struct partial_rx_frame;
++struct core_status;
++
++struct cc33xx_stats {
++	/* raw stats dump from FW. Covers power mgmt stats  */
++	void *fw_stats;
++	unsigned long fw_stats_update;
++	unsigned int retry_count;
++	unsigned int excessive_retries;
++};
++
++struct cc33xx_ant_diversity {
++	u8 diversity_enable;
++	s8 rssi_threshold;
++	u8 default_antenna;
++	u8 padding;
++};
++
++struct cc33xx_fw_versions {
++	u16 major_version;
++	u16 minor_version;
++	u16 api_version;
++	u16 build_version;
++	u8 phy_version[6];
++};
++
++struct cc33xx {
++	bool initialized;
++	struct ieee80211_hw *hw;
++	bool mac80211_registered;
++
++	struct device *dev;
++	struct platform_device *pdev;
++
++	const struct cc33xx_if_operations *if_ops;
++
++	int wakeirq;
++
++	/* Protects parts of Rx, Tx and IRQ handling.
++	 * All functions postfixed with "_locked"
++	 * assume this lock is held by caller.
++	 */
++	struct mutex mutex;
++	/*
++	 * Protects parts of cmd send function.
++	 */
++	struct mutex cmd_lock;
++
++	/* Used independently from above mutex to protect short critical sections.
++	 * Though many of these sections may theoretically execute in parallel, a
++	 * single lock will be used for simplicity.
++	 */
++	spinlock_t cc_lock;
++
++	enum cc33xx_state state;
++	bool plt;
++	enum plt_mode plt_mode;
++	u8 plt_role_id;
++	u8 fem_manuf;
++	u8 last_vif_count;
++
++	struct core_status *core_status;
++	u8 last_fw_rls_idx;
++	u8 command_result[CC33XX_CMD_MAX_SIZE];
++	u16 result_length;
++	struct partial_rx_frame partial_rx;
++
++	unsigned long flags;
++
++	struct cc33xx_fw_download *fw_download;
++
++	struct mac_address addresses[CC33XX_NUM_MAC_ADDRESSES];
++
++	unsigned long links_map[BITS_TO_LONGS(CC33XX_MAX_LINKS)];
++	unsigned long roles_map[BITS_TO_LONGS(CC33XX_MAX_ROLES)];
++	unsigned long roc_map[BITS_TO_LONGS(CC33XX_MAX_ROLES)];
++	unsigned long rate_policies_map[BITS_TO_LONGS(CC33XX_MAX_RATE_POLICIES)];
++
++	u8 session_ids[CC33XX_MAX_LINKS];
++
++	struct list_head wlvif_list;
++
++	u8 sta_count;
++	u8 ap_count;
++
++	struct cc33xx_acx_mem_map *target_mem_map;
++
++	/* Accounting for allocated / available TX blocks on HW */
++	u32 tx_blocks_available;
++	u32 tx_allocated_blocks;
++
++	/* Accounting for allocated / available Tx packets in HW */
++	u32 tx_allocated_pkts[NUM_TX_QUEUES];
++
++	/* Frames scheduled for transmission, not handled yet */
++	unsigned long queue_stop_reasons[NUM_TX_QUEUES * CC33XX_NUM_MAC_ADDRESSES];
++
++	/* Frames received, not handled yet by mac80211 */
++	struct sk_buff_head deferred_rx_queue;
++
++	/* Frames sent, not returned yet to mac80211 */
++	struct sk_buff_head deferred_tx_queue;
++
++	struct work_struct tx_work;
++	struct workqueue_struct *freezable_wq;
++
++	/*freezable wq for netstack_work*/
++	struct workqueue_struct *freezable_netstack_wq;
++
++	/* Pending TX frames */
++	unsigned long tx_frames_map[BITS_TO_LONGS(CC33XX_MAX_TX_DESCRIPTORS)];
++	struct sk_buff *tx_frames[CC33XX_MAX_TX_DESCRIPTORS];
++	int tx_frames_cnt;
++
++	/* FW Rx counter */
++	u32 rx_counter;
++
++	/* Intermediate buffer, used for packet aggregation */
++	u8 *aggr_buf;
++	u32 aggr_buf_size;
++	size_t max_transaction_len;
++
++	/* Network stack work  */
++	struct work_struct netstack_work;
++
++	/* Hardware recovery work */
++	struct work_struct recovery_work;
++
++	struct work_struct irq_deferred_work;
++
++	/* Lock-less list for deferred event handling */
++	struct llist_head event_list;
++	/* The mbox event mask */
++	u32 event_mask;
++	/* events to unmask only when ap interface is up */
++	u32 ap_event_mask;
++
++	/* vif for which the scan is running */
++	struct cc33xx_vif *scan_wlvif;
++	struct cc33xx_scan scan;
++	struct wiphy_delayed_work scan_complete_work;
++
++	struct ieee80211_vif *roc_vif;
++	struct wiphy_delayed_work roc_complete_work;
++
++	struct cc33xx_vif *sched_vif;
++
++	struct cc33xx_stats stats;
++
++	/* Current chipset configuration */
++	struct cc33xx_conf_file conf;
++
++	bool enable_11a;
++
++	/* bands supported by this instance of cc33xx */
++	struct ieee80211_supported_band bands[CC33XX_NUM_BANDS];
++
++	/* wowlan trigger was configured during suspend.
++	 * (currently, only "ANY" and "PATTERN" trigger is supported)
++	 */
++
++	bool keep_device_power;
++
++	/* AP-mode - links indexed by HLID. The global and broadcast links
++	 * are always active.
++	 */
++	struct cc33xx_link links[CC33XX_MAX_LINKS];
++
++	/* number of currently active links */
++	int active_link_count;
++
++	/* Quirks of specific hardware revisions */
++	unsigned int quirks;
++
++	/* number of currently active RX BA sessions */
++	int ba_rx_session_count;
++
++	/* AP-mode - number of currently connected stations */
++	int active_sta_count;
++
++	/* HW HT (11n) capabilities */
++	struct ieee80211_sta_ht_cap ht_cap[CC33XX_NUM_BANDS];
++
++	/* RX Data filter rule state - enabled/disabled */
++	/* used in CONFIG PM AND W8 Code */
++	unsigned long rx_filter_enabled[BITS_TO_LONGS(CC33XX_MAX_RX_FILTERS)];
++
++	/* sleep auth value currently configured to FW */
++	int sleep_auth;
++
++	/*ble_enable value - 1=enabled, 0=disabled. */
++	int ble_enable;
++
++	/* parameters for joining a TWT agreement */
++	int min_wake_duration_usec;
++	int min_wake_interval_mantissa;
++	int min_wake_interval_exponent;
++	int max_wake_interval_mantissa;
++	int max_wake_interval_exponent;
++
++	/* the number of allocated MAC addresses in this chip */
++	int num_mac_addr;
++
++	/* sta role index - if 0 - wlan0 primary station interface,
++	 * if 1 - wlan2 - secondary station interface
++	 */
++	u8 sta_role_idx;
++
++	u16 max_cmd_size;
++
++	struct completion command_complete;
++	struct completion peer_remove_complete;
++
++	/* dynamic fw traces */
++	u32 dynamic_fw_traces;
++
++	/* buffer for sending commands to FW */
++	u8 cmd_buf[CC33XX_CMD_BUFFER_SIZE];
++
++	/* number of keys requiring extra spare mem-blocks */
++	int extra_spare_key_count;
++
++	u8 efuse_mac_address[ETH_ALEN];
++
++	u32 fuse_rom_structure_version;
++	u32 device_part_number;
++	u32 pg_version;
++	u8 disable_5g;
++	u8 disable_6g;
++
++	struct cc33xx_fw_versions fw_ver;
++
++	u8 antenna_selection;
++
++	/* burst mode cfg */
++	u8 burst_disable;
++
++	struct cc33xx_ant_diversity diversity;
++};
++
++void cc33xx_update_inconn_sta(struct cc33xx *cc, struct cc33xx_vif *wlvif,
++			      struct cc33xx_station *wl_sta, bool in_conn);
++
++void cc33xx_irq(void *cookie);
++
++/* Quirks */
++
++/* wl127x and SPI don't support SDIO block size alignment */
++#define CC33XX_QUIRK_TX_BLOCKSIZE_ALIGN		BIT(2)
++
++/* means aggregated Rx packets are aligned to a SDIO block */
++#define CC33XX_QUIRK_RX_BLOCKSIZE_ALIGN		BIT(3)
++
++/* pad only the last frame in the aggregate buffer */
++#define CC33XX_QUIRK_TX_PAD_LAST_FRAME		BIT(7)
++
++/* extra header space is required for TKIP */
++#define CC33XX_QUIRK_TKIP_HEADER_SPACE		BIT(8)
++
++/* Some firmwares not support sched scans while connected */
++#define CC33XX_QUIRK_NO_SCHED_SCAN_WHILE_CONN	BIT(9)
++
++/* separate probe response templates for one-shot and sched scans */
++#define CC33XX_QUIRK_DUAL_PROBE_TMPL		BIT(10)
++
++/* The FW only support a zero session id for AP */
++#define CC33XX_QUIRK_AP_ZERO_SESSION_ID		BIT(12)
++
++#define CC33XX_HW_ACCESS_ELP_CTRL_REG		0x1FFFC
++
++enum CC33XX_FRAME_FORMAT {
++	CC33XX_B_SHORT = 0,
++	CC33XX_B_LONG,
++	CC33XX_LEGACY_OFDM,
++	CC33XX_HT_MF,
++	CC33XX_HT_GF,
++	CC33XX_HE_SU,
++	CC33XX_HE_MU,
++	CC33XX_HE_SU_ER,
++	CC33XX_HE_TB,
++	CC33XX_HE_TB_NDP_FB,
++	CC33XX_VHT
++};
++
++/* CC33xx HW Common Definitions */
++
++#define CC33XX_HOST_SYNC_PATTERN	0x5C5C5C5C
++#define CC33XX_DEVICE_SYNC_PATTERN	0xABCDDCBA
++#define CC33XX_NAB_DATA_ADDR		0x0000BFF0
++#define CC33XX_NAB_CONTROL_ADDR	0x0000BFF8
++#define CC33XX_NAB_STATUS_ADDR		0x0000BFFC
++
++#define CC33XX_NAB_SEND_CMD			0x940d
++#define CC33XX_NAB_SEND_FLAGS			0x08
++#define CC33XX_INTERNAL_DESC_SIZE	200
++#define CC33XX_NAB_EXTRA_BYTES			4
++
++#define CC33XX_TX_RESULT_QUEUE_SIZE  108
++
++struct control_info_descriptor {
++	__le16 type_and_length;
++};
++
++enum control_message_type {
++	CTRL_MSG_NONE = 0,
++	CTRL_MSG_EVENT = 1,
++	CTRL_MSG_COMMND_COMPLETE = 2
++};
++
++struct core_fw_status {
++	u8	tx_result_queue_index;
++	u8	reserved1[3];
++	u8	tx_result_queue[CC33XX_TX_RESULT_QUEUE_SIZE];
++
++	/* A bitmap (where each bit represents a single HLID)
++	 * to indicate PS/Active mode of the link
++	 */
++	__le32	link_ps_bitmap;
++
++	/* A bitmap (where each bit represents a single HLID)
++	 * to indicate if the station is in Fast mode
++	 */
++	__le32	link_fast_bitmap;
++
++	/* A bitmap (where each bit represents a single HLID)
++	 * to indicate if a links is suspended/about to be suspended
++	 */
++	__le32	link_suspend_bitmap;
++
++	/* packet threshold for an "almost empty" AC,
++	 * for Tx schedulng purposes
++	 */
++	u8      tx_flow_control_ac_threshold;
++
++	/* number of packets to queue up for a link in PS */
++	u8      tx_ps_threshold;
++
++	/* number of packet to queue up for a suspended link */
++	u8      tx_suspend_threshold;
++
++	/* Should have less than this number of packets in queue of a slow
++	 * link to qualify as high priority link
++	 */
++	u8      tx_slow_link_prio_threshold;
++
++	/* Should have less than this number of packets in queue of a fast
++	 * link to qualify as high priority link
++	 */
++	u8      tx_fast_link_prio_threshold;
++
++	/* Should have less than this number of packets in queue of a slow
++	 * link before we stop queuing up packets for it.
++	 */
++	u8      tx_slow_stop_threshold;
++
++	/* Should have less than this number of packets in queue of a fast
++	 * link before we stop queuing up packets for it.
++	 */
++	u8      tx_fast_stop_threshold;
++
++	u8      reserved2;
++	/* Additional information can be added here */
++} __packed;
++
++struct core_status {
++	__le32 block_pad[28];
++	__le32 host_interrupt_status;
++	__le32 rx_status;
++	struct core_fw_status fw_info;
++	__le32 tsf;
++} __packed;
++
++struct nab_header {
++	__le32 sync_pattern;
++	__le16 opcode;
++	__le16 len;
++} __packed;
++
++/* rx_status lower bytes hold the rx byte count */
++#define RX_BYTE_COUNT_MASK 0xFFFF
++
++#define HINT_NEW_TX_RESULT			0x1
++#define HINT_COMMAND_COMPLETE			0x2
++#define HINT_ROM_LOADER_INIT_COMPLETE		0x8
++#define HINT_SECOND_LOADER_INIT_COMPLETE	0x10
++#define HINT_FW_WAKEUP_COMPLETE			0x20
++#define HINT_FW_INIT_COMPLETE			0x40
++#define HINT_GENERAL_ERROR			0x80000000
++
++#define BOOT_TIME_INTERRUPTS (\
++	HINT_ROM_LOADER_INIT_COMPLETE    | \
++	HINT_SECOND_LOADER_INIT_COMPLETE | \
++	HINT_FW_WAKEUP_COMPLETE | \
++	HINT_FW_INIT_COMPLETE)
++
++struct nab_tx_header {
++	__le32 sync;
++	__le16 opcode;
++	__le16 len;
++	__le16 desc_length;
++	u8     sd;
++	u8     flags;
++} __packed;
++
++struct nab_rx_header {
++	__le32 cnys;
++	__le16 opcode;
++	__le16 len;
++	__le32 rx_desc;
++	__le32 reserved;
++} __packed;
++
++#endif /* __CC33XX_H__ */
+diff --git a/drivers/net/wireless/ti/cc33xx/cc33xx_i.h b/drivers/net/wireless/ti/cc33xx/cc33xx_i.h
 new file mode 100644
-index 000000000000..5edbe1ebc7a8
+index 000000000000..c0d739713c2a
 --- /dev/null
-+++ b/drivers/net/wireless/ti/cc33xx/sdio.c
-@@ -0,0 +1,515 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
++++ b/drivers/net/wireless/ti/cc33xx/cc33xx_i.h
+@@ -0,0 +1,415 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
 + * Copyright (C) 2022-2026 Texas Instruments Incorporated - https://www.ti.com/
 + */
 +
-+#include <linux/mmc/sdio_func.h>
-+#include <linux/mmc/host.h>
-+#include <linux/gpio.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/of_irq.h>
++#ifndef __CC33XX_I_H__
++#define __CC33XX_I_H__
 +
-+#include "cc33xx.h"
-+#include "io.h"
++#include <net/mac80211.h>
++#include <linux/platform_device.h>
 +
-+#ifndef SDIO_VENDOR_ID_TI
-+#define SDIO_VENDOR_ID_TI		0x0097
-+#endif
++#include "conf.h"
 +
-+#define SDIO_DEVICE_ID_CC33XX_NO_EFUSE	0x4076
-+#define SDIO_DEVICE_ID_TI_CC33XX	0x4077
-+
-+struct cc33xx_sdio_glue {
-+	struct device *dev;
-+	struct platform_device *core;
++struct cc33xx_family_data {
++	const char *name;
++	const char *cfg_name;	/* cfg file */
 +};
 +
-+static void cc33xx_sdio_claim(struct device *child)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
++#define CC33XX_TX_SECURITY_LO16(s) ((u16)((s) & 0xffff))
++#define CC33XX_TX_SECURITY_HI32(s) ((u32)(((s) >> 16) & 0xffffffff))
++#define CC33XX_TX_SQN_POST_RECOVERY_PADDING 0xff
 +
-+	sdio_claim_host(func);
-+}
++#define CC33XX_BUSY_WORD_LEN (sizeof(u32))
 +
-+static void cc33xx_sdio_release(struct device *child)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
++#define CC33XX_DEFAULT_BEACON_INT  100
 +
-+	sdio_release_host(func);
-+}
++#define CC33XX_MAX_ROLES           4
++#define CC33XX_INVALID_ROLE_ID     0xff
++#define CC33XX_INVALID_LINK_ID     0xff
 +
-+static void cc33xx_sdio_set_block_size(struct device *child,
-+				       unsigned int blksz)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
++#define CC33XX_MAX_LINKS 21
 +
-+	sdio_claim_host(func);
-+	sdio_set_block_size(func, blksz);
-+	sdio_release_host(func);
-+}
++/* the driver supports the 2.4Ghz and 5Ghz bands */
++#define CC33XX_NUM_BANDS           2
 +
-+static int __must_check cc33xx_sdio_raw_read(struct device *child, int addr,
-+					     void *buf, size_t len, bool fixed)
-+{
-+	int ret;
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
++#define CC33XX_MAX_RATE_POLICIES 16
 +
-+	sdio_claim_host(func);
++/* Defined by FW as 0. Will not be freed or allocated. */
++#define CC33XX_SYSTEM_HLID         0
 +
-+	if (unlikely(addr == CC33XX_HW_ACCESS_ELP_CTRL_REG)) {
-+		((u8 *)buf)[0] = sdio_f0_readb(func, addr, &ret);
-+		dev_dbg(child->parent, "sdio read 52 addr 0x%x, byte 0x%02x\n",
-+			addr, ((u8 *)buf)[0]);
-+	} else {
-+		if (fixed)
-+			ret = sdio_readsb(func, buf, addr, len);
-+		else
-+			ret = sdio_memcpy_fromio(func, buf, addr, len);
++#define CC33XX_AP_BSS_INDEX        0
 +
-+		dev_dbg(child->parent, "sdio read 53 addr 0x%x, %zu bytes\n",
-+			addr, len);
-+	}
-+
-+	sdio_release_host(func);
-+
-+	if (ret)
-+		dev_err(child->parent, "sdio read failed (%d)\n", ret);
-+
-+	return ret;
-+}
-+
-+static int __must_check cc33xx_sdio_raw_write(struct device *child, int addr,
-+					      void *buf, size_t len, bool fixed)
-+{
-+	int ret;
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
-+
-+	sdio_claim_host(func);
-+
-+	if (unlikely(addr == CC33XX_HW_ACCESS_ELP_CTRL_REG)) {
-+		sdio_f0_writeb(func, ((u8 *)buf)[0], addr, &ret);
-+	} else {
-+		if (fixed)
-+			ret = sdio_writesb(func, addr, buf, len);
-+		else
-+			ret = sdio_memcpy_toio(func, addr, buf, len);
-+	}
-+
-+	sdio_release_host(func);
-+
-+	if (ret)
-+		dev_err(child->parent, "sdio write failed (%d)\n", ret);
-+
-+	return ret;
-+}
-+
-+static int cc33xx_sdio_power_on(struct cc33xx_sdio_glue *glue)
-+{
-+	int ret;
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
-+	struct mmc_card *card = func->card;
-+
-+	ret = pm_runtime_get_sync(&card->dev);
-+	if (ret < 0) {
-+		pm_runtime_put_noidle(&card->dev);
-+		dev_err(glue->dev, "%s: failed to get_sync(%d)\n",
-+			__func__, ret);
-+
-+		return ret;
-+	}
-+
-+	sdio_claim_host(func);
-+	ret = sdio_enable_func(func);
-+	sdio_release_host(func);
-+
-+	return ret;
-+}
-+
-+static int cc33xx_sdio_power_off(struct cc33xx_sdio_glue *glue)
-+{
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
-+	struct mmc_card *card = func->card;
-+
-+	sdio_claim_host(func);
-+	sdio_disable_func(func);
-+	sdio_release_host(func);
-+
-+	/* Let runtime PM know the card is powered off */
-+	pm_runtime_put(&card->dev);
-+	return 0;
-+}
-+
-+static int cc33xx_sdio_set_power(struct device *child, bool enable)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+
-+	if (enable)
-+		return cc33xx_sdio_power_on(glue);
-+	else
-+		return cc33xx_sdio_power_off(glue);
-+}
-+
-+/**
-+ *	inband_irq_handler - Called from the MMC subsystem when the
-+ *	function's IRQ is signaled.
-+ *	@func: an SDIO function of the card
-+ *
-+ *	Note that the host is already claimed when handler is invoked.
-+ */
-+static void inband_irq_handler(struct sdio_func *func)
-+{
-+	struct cc33xx_sdio_glue *glue = sdio_get_drvdata(func);
-+	struct platform_device *pdev = glue->core;
-+	struct cc33xx_platdev_data *pdev_data = dev_get_platdata(&pdev->dev);
-+
-+	if (WARN_ON(!pdev_data->irq_handler))
-+		return;
-+
-+	pdev_data->irq_handler(pdev);
-+}
-+
-+static void cc33xx_enable_async_interrupt(struct sdio_func *func)
-+{
-+	u8 reg_val;
-+	const int CCCR_REG_16_ADDR = 0x16;
-+	const int ENABLE_ASYNC_IRQ_BIT = BIT(1);
-+
-+	reg_val = sdio_f0_readb(func, CCCR_REG_16_ADDR, NULL);
-+	reg_val |= ENABLE_ASYNC_IRQ_BIT;
-+	sdio_f0_writeb(func, reg_val, CCCR_REG_16_ADDR, NULL);
-+}
-+
-+static void cc33xx_sdio_enable_irq(struct device *child)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
-+
-+	sdio_claim_host(func);
-+	cc33xx_enable_async_interrupt(func);
-+	sdio_claim_irq(func, inband_irq_handler);
-+	sdio_release_host(func);
-+}
-+
-+static void cc33xx_sdio_disable_irq(struct device *child)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct sdio_func *func = dev_to_sdio_func(glue->dev);
-+
-+	sdio_claim_host(func);
-+	sdio_release_irq(func);
-+	sdio_release_host(func);
-+}
-+
-+static void cc33xx_enable_line_irq(struct device *child)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct platform_device *pdev = glue->core;
-+	struct cc33xx_platdev_data *pdev_data = dev_get_platdata(&pdev->dev);
-+
-+	enable_irq(pdev_data->gpio_irq_num);
-+}
-+
-+static void cc33xx_disable_line_irq(struct device *child)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct platform_device *pdev = glue->core;
-+	struct cc33xx_platdev_data *pdev_data = dev_get_platdata(&pdev->dev);
-+
-+	disable_irq_nosync(pdev_data->gpio_irq_num);
-+}
-+
-+static void cc33xx_set_irq_handler(struct device *child, void *handler)
-+{
-+	struct cc33xx_sdio_glue *glue = dev_get_drvdata(child->parent);
-+	struct platform_device *pdev = glue->core;
-+	struct cc33xx_platdev_data *pdev_data = dev_get_platdata(&pdev->dev);
-+
-+	pdev_data->irq_handler = handler;
-+}
-+
-+static const struct cc33xx_if_operations sdio_ops_gpio_irq = {
-+	.interface_claim	= cc33xx_sdio_claim,
-+	.interface_release	= cc33xx_sdio_release,
-+	.read			= cc33xx_sdio_raw_read,
-+	.write			= cc33xx_sdio_raw_write,
-+	.power			= cc33xx_sdio_set_power,
-+	.set_block_size	= cc33xx_sdio_set_block_size,
-+	.set_irq_handler	= cc33xx_set_irq_handler,
-+	.disable_irq		= cc33xx_disable_line_irq,
-+	.enable_irq		= cc33xx_enable_line_irq,
++enum cc33xx_state {
++	CC33XX_STATE_OFF,
++	CC33XX_STATE_RESTARTING,
++	CC33XX_STATE_ON,
 +};
 +
-+static const struct cc33xx_if_operations sdio_ops_inband_irq = {
-+	.interface_claim	= cc33xx_sdio_claim,
-+	.interface_release	= cc33xx_sdio_release,
-+	.read			= cc33xx_sdio_raw_read,
-+	.write			= cc33xx_sdio_raw_write,
-+	.power			= cc33xx_sdio_set_power,
-+	.set_block_size	= cc33xx_sdio_set_block_size,
-+	.set_irq_handler	= cc33xx_set_irq_handler,
-+	.disable_irq		= cc33xx_sdio_disable_irq,
-+	.enable_irq		= cc33xx_sdio_enable_irq,
++struct cc33xx;
++
++#define NUM_TX_QUEUES              4
++
++#define CC33XX_MAX_CHANNELS 64
++struct cc33xx_scan {
++	struct cfg80211_scan_request *req;
++	bool failed;
++	u8 state;
++	u8 ssid[IEEE80211_MAX_SSID_LEN + 1];
++	size_t ssid_len;
 +};
 +
-+static const struct cc33xx_family_data cc33xx_data = {
-+	.name = "cc33xx",
-+	.cfg_name = "ti-connectivity/cc33xx-conf.bin",
++struct cc33xx_if_operations {
++	void (*interface_claim)(struct device *child);
++	void (*interface_release)(struct device *child);
++	int __must_check (*read)(struct device *child, int addr, void *buf,
++				 size_t len, bool fixed);
++	int __must_check (*write)(struct device *child, int addr, void *buf,
++				  size_t len, bool fixed);
++	void (*reset)(struct device *child);
++	void (*init)(struct device *child);
++	int (*power)(struct device *child, bool enable);
++	void (*set_block_size)(struct device *child, unsigned int blksz);
++	size_t (*get_max_transaction_len)(struct device *child);
++	void (*set_irq_handler)(struct device *child, void *irq_handler);
++	void (*enable_irq)(struct device *child);
++	void (*disable_irq)(struct device *child);
 +};
 +
-+static const struct of_device_id cc33xx_sdio_of_match_table[] = {
-+	{ .compatible = "ti,cc3300", .data = &cc33xx_data },
-+	{ }
++struct cc33xx_platdev_data {
++	const struct cc33xx_if_operations *if_ops;
++	const struct cc33xx_family_data *family;
++	void (*irq_handler)(struct platform_device *pdev);
++	int  gpio_irq_num;
++
++	bool ref_clock_xtal;	/* specify whether the clock is XTAL or not */
++	bool pwr_in_suspend;
 +};
 +
-+static int cc33xx_probe_of(struct device *dev, int *irq, int *wakeirq,
-+			   struct cc33xx_platdev_data *pdev_data)
-+{
-+	struct device_node *np = dev->of_node;
-+	const struct of_device_id *of_id;
++#define MAX_NUM_KEYS 14
++#define MAX_KEY_SIZE 32
 +
-+	of_id = of_match_node(cc33xx_sdio_of_match_table, np);
-+	if (!of_id)
-+		return -ENODEV;
++struct cc33xx_ap_key {
++	u8 id;
++	u8 key_type;
++	u8 key_size;
++	u8 key[MAX_KEY_SIZE];
++	u8 hlid;
++	u32 tx_seq_32;
++	u16 tx_seq_16;
++};
 +
-+	pdev_data->family = of_id->data;
++enum cc33xx_flags {
++	CC33XX_FLAG_GPIO_POWER,
++	CC33XX_FLAG_TX_PENDING,
++	CC33XX_FLAG_TX_STOPPED,
++	CC33XX_FLAG_IN_ELP,
++	CC33XX_FLAG_FW_TX_BUSY,
++	CC33XX_FLAG_SUSPENDED,
++	CC33XX_FLAG_PENDING_WORK,
++	CC33XX_FLAG_SOFT_GEMINI,
++	CC33XX_FLAG_DRIVER_REMOVED,
++	CC33XX_FLAG_RECOVERY_IN_PROGRESS,
++	CC33XX_FLAG_VIF_CHANGE_IN_PROGRESS,
++	CC33XX_FLAG_IO_FAILED,
++	CC33XX_FLAG_REINIT_TX_WDOG,
++};
 +
-+	*irq = irq_of_parse_and_map(np, 0);
++enum cc33xx_vif_flags {
++	WLVIF_FLAG_INITIALIZED,
++	WLVIF_FLAG_STA_ASSOCIATED,
++	WLVIF_FLAG_STA_AUTHORIZED,
++	WLVIF_FLAG_AP_STARTED,
++	WLVIF_FLAG_IN_PS,
++	WLVIF_FLAG_STA_STATE_SENT,
++	WLVIF_FLAG_PSPOLL_FAILURE,
++	WLVIF_FLAG_CS_PROGRESS,
++	WLVIF_FLAG_AP_PROBE_RESP_SET,
++	WLVIF_FLAG_IN_USE,
++	WLVIF_FLAG_ACTIVE,
++	WLVIF_FLAG_BEACON_DISABLED,
++};
 +
-+	*wakeirq = irq_of_parse_and_map(np, 1);
++struct cc33xx_vif;
 +
-+	return 0;
-+}
++struct cc33xx_link {
++	/* TX pending packets */
++	struct sk_buff_head tx_pending;
 +
-+static irqreturn_t gpio_irq_hard_handler(int irq, void *cookie)
-+{
-+	return IRQ_WAKE_THREAD;
-+}
++	/* accounting for allocated / freed packets in FW */
++	u8 allocated_pkts;
++	u8 prev_freed_pkts;
 +
-+static irqreturn_t gpio_irq_thread_handler(int irq, void *cookie)
-+{
-+	struct sdio_func *func = cookie;
-+	struct cc33xx_sdio_glue *glue = sdio_get_drvdata(func);
-+	struct platform_device *pdev = glue->core;
-+	struct cc33xx_platdev_data *pdev_data = dev_get_platdata(&pdev->dev);
++	u8 addr[ETH_ALEN];
 +
-+	if (WARN_ON(!pdev_data->irq_handler))
-+		return IRQ_HANDLED;
++	/* bitmap of TIDs where RX BA sessions are active for this link */
++	u8 ba_bitmap;
 +
-+	pdev_data->irq_handler(pdev);
++	/* the last fw rate index we used for this link */
++	u8 fw_rate_idx;
 +
-+	return IRQ_HANDLED;
-+}
++	/* the last fw rate [Mbps] we used for this link */
++	u8 fw_rate_mbps;
 +
-+static int sdio_cc33xx_probe(struct sdio_func *func,
-+			     const struct sdio_device_id *id)
-+{
-+	struct cc33xx_platdev_data *pdev_data;
-+	struct cc33xx_sdio_glue *glue;
-+	struct resource res[1];
-+	mmc_pm_flag_t mmcflags;
-+	int ret = -ENOMEM;
-+	int gpio_irq, wakeirq, irq_flags;
++	/* The wlvif this link belongs to. Might be null for global links */
++	struct cc33xx_vif *wlvif;
 +
-+	/* We are only able to handle the wlan function */
-+	if (func->num != 0x02)
-+		return -ENODEV;
-+
-+	pdev_data = devm_kzalloc_obj(&func->dev, *pdev_data);
-+	if (!pdev_data)
-+		return -ENOMEM;
-+
-+	glue = devm_kzalloc_obj(&func->dev, *glue);
-+	if (!glue)
-+		return -ENOMEM;
-+
-+	glue->dev = &func->dev;
-+
-+	/* Grab access to FN0 for ELP reg. */
-+	func->card->quirks |= MMC_QUIRK_LENIENT_FN0;
-+
-+	/* Use block mode for transferring over one block size of data */
-+	func->card->quirks |= MMC_QUIRK_BLKSZ_FOR_BYTE_MODE;
-+
-+	ret = cc33xx_probe_of(&func->dev, &gpio_irq, &wakeirq, pdev_data);
-+	if (ret)
-+		return ret;
-+
-+	/* if sdio can keep power while host is suspended, enable wow */
-+	mmcflags = sdio_get_host_pm_caps(func);
-+
-+	sdio_set_drvdata(func, glue);
-+
-+	/* Tell PM core that we don't need the card to be powered now */
-+	pm_runtime_put_noidle(&func->dev);
-+
-+	glue->core = platform_device_alloc("cc33xx", PLATFORM_DEVID_AUTO);
-+	if (!glue->core) {
-+		dev_err(glue->dev, "can't allocate platform_device\n");
-+		return -ENOMEM;
-+	}
-+
-+	glue->core->dev.parent = &func->dev;
-+
-+	if (gpio_irq) {
-+		irq_flags = irqd_get_trigger_type(irq_get_irq_data(gpio_irq));
-+
-+		irq_set_status_flags(gpio_irq, IRQ_NOAUTOEN);
-+
-+		if (irq_flags & (IRQF_TRIGGER_HIGH | IRQF_TRIGGER_LOW))
-+			irq_flags |= IRQF_ONESHOT;
-+
-+		ret = request_threaded_irq(gpio_irq, gpio_irq_hard_handler,
-+					   gpio_irq_thread_handler,
-+					   irq_flags, glue->core->name, func);
-+		if (ret) {
-+			dev_err(glue->dev, "can't register GPIO IRQ handler\n");
-+			goto out_dev_put;
-+		}
-+
-+		pdev_data->gpio_irq_num = gpio_irq;
-+
-+		if ((mmcflags & MMC_PM_KEEP_POWER) &&
-+		    (enable_irq_wake(gpio_irq) == 0))
-+			pdev_data->pwr_in_suspend = true;
-+
-+		pdev_data->if_ops = &sdio_ops_gpio_irq;
-+	} else {
-+		pdev_data->if_ops = &sdio_ops_inband_irq;
-+	}
-+
-+	if (wakeirq > 0) {
-+		res[0].start = wakeirq;
-+		res[0].flags = IORESOURCE_IRQ |
-+			irqd_get_trigger_type(irq_get_irq_data(wakeirq));
-+		res[0].name = "wakeirq";
-+
-+		ret = platform_device_add_resources(glue->core, res, 1);
-+		if (ret) {
-+			dev_err(glue->dev, "can't add resources\n");
-+			goto out_dev_put;
-+		}
-+	}
-+
-+	ret = platform_device_add_data(glue->core, pdev_data,
-+				       sizeof(*pdev_data));
-+	if (ret) {
-+		dev_err(glue->dev, "can't add platform data\n");
-+		goto out_dev_put;
-+	}
-+
-+	ret = platform_device_add(glue->core);
-+	if (ret) {
-+		dev_err(glue->dev, "can't add platform device\n");
-+		goto out_dev_put;
-+	}
-+	return 0;
-+
-+out_dev_put:
-+	platform_device_put(glue->core);
-+
-+	if (pdev_data->gpio_irq_num)
-+		free_irq(pdev_data->gpio_irq_num, func);
-+
-+	return ret;
-+}
-+
-+static void sdio_cc33xx_remove(struct sdio_func *func)
-+{
-+	struct cc33xx_sdio_glue *glue = sdio_get_drvdata(func);
-+	struct platform_device *pdev = glue->core;
-+	struct cc33xx_platdev_data *pdev_data = dev_get_platdata(&pdev->dev);
-+
-+	int gpio_irq_num = pdev_data->gpio_irq_num;
-+	bool pwr_in_suspend = pdev_data->pwr_in_suspend;
-+
-+	/* Undo decrement done above in sdio_cc33xx_probe */
-+	pm_runtime_get_noresume(&func->dev);
-+
-+	/* Do not use pdev_data after this point */
-+	platform_device_unregister(glue->core);
-+
-+	if (gpio_irq_num) {
-+		free_irq(gpio_irq_num, func);
-+		if (pwr_in_suspend)
-+			disable_irq_wake(gpio_irq_num);
-+	} else {
-+		sdio_claim_host(func);
-+		sdio_release_irq(func);
-+		sdio_release_host(func);
-+	}
-+}
-+
-+static int __maybe_unused cc33xx_suspend(struct device *dev)
-+{
-+	/* Tell MMC/SDIO core it's OK to power down the card
-+	 * (if it isn't already), but not to remove it completely
++	/* total freed FW packets on the link - used for tracking the
++	 * AES/TKIP PN across recoveries. Re-initialized each time
++	 * from the cc33xx_station structure.
 +	 */
-+	struct sdio_func *func = dev_to_sdio_func(dev);
-+	struct cc33xx_sdio_glue *glue = sdio_get_drvdata(func);
-+	struct cc33xx *cc = platform_get_drvdata(glue->core);
-+	mmc_pm_flag_t sdio_flags;
-+	int ret = 0;
++	u64 total_freed_pkts;
++};
 +
-+	if (!cc) {
-+		dev_err(dev, "no cc33xx module was probed\n");
-+		return -EINVAL;
-+	}
++#define CC33XX_MAX_RX_FILTERS 5
++#define CC33XX_RX_FILTER_MAX_FIELDS 8
++#define CC33XX_RX_FILTER_FLAG_IP_HEADER           0
++#define CC33XX_RX_FILTER_FLAG_ETHERNET_HEADER     BIT(1)
 +
-+	dev_dbg(dev, "cc33xx suspend. keep_device_power: %d\n",
-+		cc->keep_device_power);
++#define RX_FILTER_MAX_FIELDS_SIZE 95
++#define RX_FILTER_FIELD_OVERHEAD				\
++	(sizeof(struct cc33xx_rx_filter_field) - sizeof(u8 *))
++#define RX_FILTER_MAX_PATTERN_SIZE			\
++	(RX_FILTER_MAX_FIELDS_SIZE - RX_FILTER_FIELD_OVERHEAD)
 +
-+	if (cc->keep_device_power) {
-+		sdio_flags = sdio_get_host_pm_caps(func);
++struct ieee80211_header {
++	__le16 frame_ctl;
++	__le16 duration_id;
++	u8 da[ETH_ALEN];
++	u8 sa[ETH_ALEN];
++	u8 bssid[ETH_ALEN];
++	__le16 seq_ctl;
++	u8 payload[];
++} __packed;
 +
-+		if (!(sdio_flags & MMC_PM_KEEP_POWER)) {
-+			dev_err(dev, "can't keep power while host is suspended\n");
-+			return -EINVAL;
-+		}
++enum rx_filter_action {
++	FILTER_DROP = 0,
++	FILTER_SIGNAL = 1,
++	FILTER_FW_HANDLE = 2
++};
 +
-+		/* keep power while host suspended */
-+		ret = sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
-+		if (ret) {
-+			dev_err(dev, "error while trying to keep power\n");
-+			return ret;
-+		}
-+	}
++enum plt_mode {
++	PLT_OFF = 0,
++	PLT_ON = 1,
++	PLT_FEM_DETECT = 2,
++	PLT_CHIP_AWAKE = 3
++};
 +
-+	return ret;
-+}
++struct cc33xx_rx_filter_field {
++	__le16 offset;
++	u8 len;
++	u8 flags;
++	u8 *pattern;
++} __packed;
 +
-+static int __maybe_unused cc33xx_resume(struct device *dev)
++struct cc33xx_rx_filter {
++	u8 action;
++	int num_fields;
++	struct cc33xx_rx_filter_field fields[CC33XX_RX_FILTER_MAX_FIELDS];
++};
++
++struct cc33xx_station {
++	u8 hlid;
++	bool in_connection;
++
++	/* total freed FW packets on the link to the STA - used for tracking the
++	 * AES/TKIP PN across recoveries. Re-initialized each time from the
++	 * cc33xx_station structure.
++	 * Used in both AP and STA mode.
++	 */
++	u64 total_freed_pkts;
++};
++
++struct cc33xx_vif {
++	struct cc33xx *cc;
++	struct list_head list;
++	unsigned long flags;
++	u8 bss_type;
++	u8 p2p; /* we are using p2p role */
++	u8 role_id;
++
++	/* sta specific */
++	u8 dev_role_id;
++	u8 dev_hlid;
++
++	union {
++		struct {
++			u8 hlid;
++
++			u8 basic_rate_idx;
++			u8 ap_rate_idx;
++			u8 p2p_rate_idx;
++
++			bool qos;
++			/* channel type we started the STA role with */
++			enum nl80211_channel_type role_chan_type;
++		} sta;
++		struct {
++			u8 global_hlid;
++			u8 bcast_hlid;
++
++			/* HLIDs bitmap of associated stations */
++			unsigned long sta_hlid_map[BITS_TO_LONGS(CC33XX_MAX_LINKS)];
++
++			/* recoreded keys - set here before AP startup */
++			struct cc33xx_ap_key *recorded_keys[MAX_NUM_KEYS];
++
++			u8 mgmt_rate_idx;
++			u8 bcast_rate_idx;
++			u8 ucast_rate_idx[CONF_TX_MAX_AC_COUNT];
++		} ap;
++	};
++
++	unsigned long links_map[BITS_TO_LONGS(CC33XX_MAX_LINKS)];
++
++	u8 ssid[IEEE80211_MAX_SSID_LEN + 1];
++	u8 ssid_len;
++
++	/* The current band */
++	enum nl80211_band band;
++	int channel;
++	enum nl80211_channel_type channel_type;
++
++	u32 bitrate_masks[CC33XX_NUM_BANDS];
++	u32 basic_rate_set;
++
++	/* currently configured rate set:
++	 *	bits  0-15 - 802.11abg rates
++	 *	bits 16-23 - 802.11n   MCS index mask
++	 * support only 1 stream, thus only 8 bits for the MCS rates (0-7).
++	 */
++	u32 basic_rate;
++	u32 rate_set;
++
++	/* probe-req template for the current AP */
++	struct sk_buff *probereq;
++
++	/* Beaconing interval (needed for ad-hoc) */
++	u32 beacon_int;
++
++	/* Default key (for WEP) */
++	u32 default_key;
++
++	/* Our association ID */
++	u16 aid;
++
++	/* retry counter for PSM entries */
++	u8 psm_entry_retry;
++
++	/* in dBm */
++	int power_level;
++
++	int rssi_thold;
++	int last_rssi_event;
++
++	/* save the current encryption type for auto-arp config */
++	u8 encryption_type;
++
++	/* RX BA constraint value */
++	bool ba_support;
++	bool ba_allowed;
++
++	bool wmm_enabled;
++
++	struct wiphy_delayed_work channel_switch_work;
++	struct wiphy_delayed_work connection_loss_work;
++
++	/* number of in connection stations */
++	int inconn_count;
++
++	/* This vif's queues are mapped to mac80211 HW queues as:
++	 * VO - hw_queue_base
++	 * VI - hw_queue_base + 1
++	 * BE - hw_queue_base + 2
++	 * BK - hw_queue_base + 3
++	 */
++	int hw_queue_base;
++
++	struct wiphy_delayed_work roc_timeout_work;
++
++	/* total freed FW packets on the link.
++	 * For STA this holds the PN of the link to the AP.
++	 * For AP this holds the PN of the broadcast link.
++	 */
++	u64 total_freed_pkts;
++
++	/* for MBSSID: this BSS is a nontransmitted BSS profile
++	 * Relevant for STA role
++	 */
++	bool nontransmitted;
++
++	/* for MBSSID: update transmitter BSSID */
++	u8 transmitter_bssid[ETH_ALEN];
++
++	/* for MBSSID: BSSID index */
++	u8 bssid_index;
++
++	/* for MBSSID: BSSID indicator */
++	u8 bssid_indicator;
++
++	/* for STA: if connection established and has HE support*/
++	u8 sta_has_he;
++
++	/* This struct must be last!
++	 * data that has to be saved acrossed reconfigs (e.g. recovery)
++	 * should be declared in this struct.
++	 */
++	u8 persistent[];
++};
++
++static inline struct cc33xx_vif *cc33xx_vif_to_data(struct ieee80211_vif *vif)
 +{
-+	return 0;
++	return (struct cc33xx_vif *)vif->drv_priv;
 +}
 +
-+static DEFINE_SIMPLE_DEV_PM_OPS(cc33xx_sdio_pm_ops, cc33xx_suspend, cc33xx_resume);
++static inline
++struct ieee80211_vif *cc33xx_wlvif_to_vif(struct cc33xx_vif *wlvif)
++{
++	return container_of((void *)wlvif, struct ieee80211_vif, drv_priv);
++}
 +
-+static const struct sdio_device_id cc33xx_devices[] = {
-+	{ SDIO_DEVICE(SDIO_VENDOR_ID_TI, SDIO_DEVICE_ID_TI_CC33XX) },
-+	{ SDIO_DEVICE(SDIO_VENDOR_ID_TI, SDIO_DEVICE_ID_CC33XX_NO_EFUSE) },
-+	{}
-+};
++static inline bool cc33xx_is_p2p_mgmt(struct cc33xx_vif *wlvif)
++{
++	return cc33xx_wlvif_to_vif(wlvif)->type == NL80211_IFTYPE_P2P_DEVICE;
++}
 +
-+MODULE_DEVICE_TABLE(sdio, cc33xx_devices);
++#define cc33xx_for_each_wlvif(cc, wlvif) \
++		list_for_each_entry(wlvif, &(cc)->wlvif_list, list)
 +
-+static struct sdio_driver cc33xx_sdio_driver = {
-+	.name		= "cc33xx_sdio",
-+	.id_table	= cc33xx_devices,
-+	.probe		= sdio_cc33xx_probe,
-+	.remove		= sdio_cc33xx_remove,
-+	.drv = {
-+		.pm = pm_sleep_ptr(&cc33xx_sdio_pm_ops),
-+	},
-+};
++#define cc33xx_for_each_wlvif_continue(cc, wlvif) \
++		list_for_each_entry_continue(wlvif, &(cc)->wlvif_list, list)
 +
-+module_sdio_driver(cc33xx_sdio_driver);
++#define cc33xx_for_each_wlvif_bss_type(cc, wlvif, _bss_type)	\
++		cc33xx_for_each_wlvif((cc), (wlvif))		\
++			if ((wlvif)->bss_type == (_bss_type))
 +
-+MODULE_LICENSE("GPL");
-+MODULE_DESCRIPTION("SDIO transport for Texas Instruments CC33xx WLAN driver");
-+MODULE_AUTHOR("Michael Nemanov <michael.nemanov@ti.com>");
-+MODULE_AUTHOR("Sabeeh Khan <sabeeh-khan@ti.com>");
++#define cc33xx_for_each_wlvif_sta(cc, wlvif)	\
++		cc33xx_for_each_wlvif_bss_type(cc, wlvif, BSS_TYPE_STA_BSS)
++
++#define cc33xx_for_each_wlvif_ap(cc, wlvif)	\
++		cc33xx_for_each_wlvif_bss_type(cc, wlvif, BSS_TYPE_AP_BSS)
++
++int cc33xx_plt_start(struct cc33xx *cc, const enum plt_mode plt_mode);
++int cc33xx_plt_stop(struct cc33xx *cc);
++void cc33xx_queue_recovery_work(struct cc33xx *cc);
++void cc33xx_flush_deferred_work(struct cc33xx *cc);
++
++#define CC33XX_MAX_TXPWR 21 /* maximum power limit is 21dBm */
++#define CC33XX_MIN_TXPWR -10 /* minimum power limit is -10dBm */
++
++#define CC33XX_TX_QUEUE_LOW_WATERMARK  32
++#define CC33XX_TX_QUEUE_HIGH_WATERMARK 256
++
++#define CC33XX_RX_QUEUE_MAX_LEN 256
++
++/* cc33xx needs a 200ms sleep after power on, and a 20ms sleep before power
++ * on in case is has been shut down shortly before
++ */
++#define CC33XX_PRE_POWER_ON_SLEEP 20 /* in milliseconds */
++#define CC33XX_POWER_ON_SLEEP 200 /* in milliseconds */
++
++/* Macros to handle cc33xx.sta_rate_set */
++#define HW_HT_RATES_OFFSET	16
++#define HW_MIMO_RATES_OFFSET	24
++
++#endif /* __CC33XX_I_H__ */
 -- 
 2.34.1
 
