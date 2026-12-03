@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310998;
-	b=r+caKY62Nn7r7YeDPhH9Fpa8NXxNZHcTCDUziBH0oldtsFxPQJa2vZQ0IHWsOjLWznUY
-	 xY2KHLA61RB3+pfoedFQls16Artp52p3/JKFDBlUa9+u8hxHxslAdtVcDF6yjr+C7dc5A
-	 uWMUpwtmejUjKE/yQbHuePnrVze1eyiEmEfOATfophCSpxLYiNRuggvMi9K0MVN+6lPwJ
-	 zLtx4MFesuJUHA7zCDGdRXR8gwxwNxMQZWSquzBPR5W3lk4+RR2F+JUSbj3MYfZFoA30M
-	 qaXhu0eL6whoqnernUM+ex6ZHQSUxRiorOgNn7O85cvRbMaMbOV8nA4SWCXwdNS9UrA==
+	t=1796311001;
+	b=N+4JlBnqh0TPpmwFUeplpmnwsyT0FEpcBhdcQI/FhLO29Eg2/JROnR5MaXYcwhDgbdDQ
+	 JRa8iYd8UM/96w74yVY7tFdm7GDQiEcAmEKX+I4lP0kIc3gPppRFoA/coPFionbfN4IS7
+	 izVv/3shzrQfa91k4mydYy+Q1oUw6Aek4r0q2FYS67vuQoOkLVaG+5qDURx7mE+G+y0pQ
+	 7HIF4Kq6UjuqMXLiJbkdjwWDiLh0LZumoEGIbnLVGmQC/DqCbwb6DWycL/DwHMyrFo2oE
+	 ZknBefkInjeWy2G6I4JHOp89Tf0NNZIsu6X1jD/HWuLukdJvL3w785o2MWdn6pB0qIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311001;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6hLBHkS/6CPb9zhpSRytybUFLQHJRXHkuDAM+7/x4HA=;
-	b=phz2v4fmcF5e4aGkijzQDUlC4Lb3HO8+aHW5TfFGl7FLcohvcB9rx4fs1dAdUkdM/OVk
-	 r2sLmE9UW2WNsLK4xJJVOsfl6BbW8xwr9LgzTOPq8ymXozQtmox2w3vy1u5qw/J/62mEU
-	 +MnuKEA5u/inI3qzHOoCkrp5Bp5zgenJyY04yJdfEDctqsTb4dC7n2kcMx/nCxBRLPXgI
-	 czdLTEjYEl5fcAVgIblY4NYuecErU7b9n+AP2Ms1ShPOlrrRIH46HQXTYxK/J/Xn9WR0W
-	 07yNeHb8rl7O0EZHb9QQZAZTbAi1DaLI6upf8qkhDf8yJdcEgNErf9ZpfPt8Pdw4TdQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lVp0L7UN2u46SBJZE4tVYGxrltBW2NDkZV7FEO4cRuE=;
+	b=ChLzo0CmUwgdCYHzF7vg6xG1RL5K/sv/wOWQQWT2rErrq3HTxrbnbYihCyn8roDtV1Pt
+	 K5fXA6GI4ZPsz2JHEdsQz0aWULXrSLgkGyStVAuKAlve0iRn6fLujQU5MdKZEZrU2qTgo
+	 z8diVlJ7BHOUV9YsC8vox7DNyG87ujlf396BPv5tetY+1tlVaUnD1V6ZVY8C36ark/C+Y
+	 J8+bTN329bzVF52I48tbPj7fE4HfDqKMPedh37uZMXG4X+LWVkVYpN321ZnSpuy9WIJwl
+	 Ly1O0lCBHNEkuZfEAqsu4QUH2cHl+Xj/SX07NCxY7lwix3EKIiP93TIxB29XnEixtwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=getfabric.com;
 	spf=pass smtp.mailfrom=getfabric.com;
-	dkim=pass header.d=getfabric.com header.i=@getfabric.com header.a=rsa-sha256 header.s=google header.b=JnRWRNBi;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=getfabric.com header.i=@getfabric.com header.a=rsa-sha256 header.s=google header.b=Ip5Iv79b;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2A7606A32D
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 15:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE2A7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF1A606A32C
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 15:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BF1A606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=getfabric.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=getfabric.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=getfabric.com header.i=@getfabric.com header.a=rsa-sha256 header.s=google header.b=JnRWRNBi
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so13307632f8f.0
-        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 07:16:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=getfabric.com header.i=@getfabric.com header.a=rsa-sha256 header.s=google header.b=Ip5Iv79b
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so147392215e9.3
+        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 07:16:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=getfabric.com; s=google; t=1796310996; x=1796915796; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6hLBHkS/6CPb9zhpSRytybUFLQHJRXHkuDAM+7/x4HA=;
-        b=JnRWRNBiQTgSJPypqSQfb+byinV9a36iKC+JxqbXLb65PSbHvx5Ih5/o6JFH4Fi3m6
-         nuMH3WOO2+U+8U2XgBASTZj88xFQvrjIHh8SOEN1dUXuo3ddMu2TVTRQdpSLQsK3A0LR
-         wIs3Ul0liFJh9axu6agydfBIM/9gUp9JJQtXNb5iU4MrCmACHbObFCQZLSIHTf/WzENd
-         Cjkq0SEPpusD6CV04ELCH9h7NUT5wLqy1DvAfWBzTe0GFSab1BiLjQjHsaAeCi2kF2UD
-         bu6QO1r8R0Ae2lRHXz/88XVqe6f7dk8XqTugjrYrxGUuVJGx2mGzVku2oGTl5z8ihHFp
-         di4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310996; x=1796915796;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=getfabric.com; s=google; t=1796311000; x=1796915800; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6hLBHkS/6CPb9zhpSRytybUFLQHJRXHkuDAM+7/x4HA=;
-        b=bAsGIhjLWntYHrlAX9QunrAVujGJfGRAKuVx3oFX9dCCZmgsABeG9yjQa1J11dDGCQ
-         sUGxBJGnGQrtcdkOzcXCppmtEjwhyePMmeWX1PnH9iDYUtomrsRsVUSb8VV9KmD/c6+Z
-         DbT/vzAPayPOsK26AWyAhC7RsAsWQilHnSja3p787Ql8B8ZAyVL8NYdrBOQmBdLOCP/F
-         xn/iAed2CaiwDbxIgsU6KyhZL67YEEv8xsoecK7yOMfvwJNTZHnEv2NKmyvFJsxH0WmV
-         gbOjWQar2EgDVijLbypPEH/ExU8S52eWjv+i/noct/qlh9DKIzxwrP4klP4GPN71+My/
-         YvcQ==
-X-Gm-Message-State: APuU4Z9TliyHlD+upJ8pUSeuAe56vbEshQ7L3IUhMxasRhww6KTDf1MJ
-	TbjgU+PEZ0ZyygHOwbi/JAbdvoN385iMTdoJeUsn2bCW+QF6yFx5UzNANjbN8Sc+QXqAdyInDdJ
-	wmRyZAR8=
-X-Gm-Gg: AZFdTZeBNP3sUaOGek23vg3SVHaYv6/hbhmyKze986A5Z5HfRewC6Ef/sLB6MH9pfDW
-	sWANofMh5/YJrMv9+HqtNwLvOEM66ZUm1FBrs8J8MZ+shi80uuMkiFZVVhoaONTV1d9pkdW+M94
-	QZh6+FVN/TGvOnhrnreDrG4VMJKWCde4IDXzJmSQDQxOTwqyVFTPLCq7Z42SR3altLFimhBzcjE
-	CZKpvcqNQ/OvM2YuMvQ70msBrrFU5yzPa7S9JUVH5P0VWyN2oeLEvtbk+3ndQkuuTYEy7TwAlgg
-	cAMlYLCnmgFsOrBYOz14Dy9cEIrWGxMT/0SKa8mqq5KHvOW+vgTIG3KuTvbFRwEi3lU5L4nbfSu
-	bUK1UgBrVWRGfuePK5xVorG4DACheIh5e38jQHOnL5+RkUGGGO+R+VfajZw/H4t4X16jMl6ko1u
-	ZKkAGja8s7beP70yQmOwB0ksUC7U2shiIV5BlrxVsxk56RVXoVhlHp68Qm3zuTEjhWjhu5JhJ+r
-	nXTWv9/u3YqpSGW2HDS0+UwwB8mZDZlcOC223wjdZn2QCGx2I4RzTzwtlV+VthyCMVzELJQF2W2
-	Lg4k4xqE5/1ooVoqkxW5N+jeKroC6uVFYYUzfbKXbUEujbw2vruqiXL060UmNlGqW9qj5Yp8Vgu
-	9ml4T/vZKRZR2/iAVrQNC/ZvbWcleIFVL5cN7c8P7G4c6RVtX
-X-Received: by 2002:a05:600c:4e87:b0:4bb:e561:dda2 with SMTP id 5b1f17b1804b1-4bbe561de52mr33823785e9.23.1796310996126;
-        Thu, 03 Dec 2026 07:16:36 -0800 (PST)
+        bh=lVp0L7UN2u46SBJZE4tVYGxrltBW2NDkZV7FEO4cRuE=;
+        b=Ip5Iv79b4aeOwFYwomnwUK0tl+HXssoi//pbtNG5EAG8gmm7nscGiO3qA9ggcNtx4H
+         P2ca6sWRgL6VhM2EwjbM4T7TQ/Nl6P/bVQIgw4v2b6xdkbjQQ+KHGYb0/YfgwfBKq3d4
+         LSTQBQjJRuMmQzujjTjtFo86n5zCL1Cjq6JyJAYHSD9ZN7ipr7UobgnmpGyMnW42I2hu
+         gmZMG1QmLCH/2KISISy8j7Kh2AvngOqJusSLRxQaxnLJz2Ituw+9tnN089bl7Two8gbl
+         LB/d4nijupT1BaTcOrDAzJRpC4aKZl+3otShXWhtU7palcjpBq5xWidy2BPums2UpXdF
+         HIoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796311000; x=1796915800;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lVp0L7UN2u46SBJZE4tVYGxrltBW2NDkZV7FEO4cRuE=;
+        b=YptY7iKXSEVxugRnsaedPjzeTCBVMIJUJoo6wGaVqHas3XkYec0KxEHH7xILM2+Vzf
+         +8ncf0s6eDDe5Z8fan01a3eqAxwHT/D5zYUA5jiUjGc3b0Agyk1bUlc2D7Hvb7wQxEGF
+         9sJJxNis+BIYQ0vsqQkUszxANwfREEfC4W6edhx070gulvNv89aaAHpmBcZPomjqvv/r
+         xwWw1QZTBJoMDyH6oF79xaaIPF4tZFii9WHyEGOjhELiJN2MkBJoFWGc4/Groz0BTJH5
+         6mvdCDnt0fmgXNQhO4ND5FwtqNYbsCZjDdDOFr2z5exU1nhrL/0QLWA5h3B9oqDZFz74
+         TP+Q==
+X-Gm-Message-State: APuU4Z+NfTJnUSPICd+Koo+53ffhJocT8hdyi9EpYaz0OJFpr35Hpqfc
+	4Qn1hR/mwy5HCSyxAyLwM78tMU2Pt8iVzVGrFzuQmMjdo9GVbV7NO+g3F2Pcb1IRa9GNfMpdPBt
+	UQkGE/aY=
+X-Gm-Gg: AZFdTZep8gQVfMEa3KYh89PmDK3SrIZfHdXOTjQ7G+zdp+RRDpAXaO8wHQ4/a225Q5M
+	W/44wJgbxWe3TSh1n2qgcn0gLy0w3njVLdEl+NJkDN0t9G4DQ6Q24P7vAvGWYtCrrJSq+Cf08kB
+	maeA+uh3W+wVTp42T0TOdMAuXIx8tTDZLnKvVlvOG9knKG1B3mH0TynpPg020R74MdwQ8VnmXY5
+	2IkTzh/UYg6fWBKmNJTKfJUpg7b29BGTj9c4nu+Fk8sZamxEGRLI74vukr0pzeIToQhH7e6Km78
+	tsLEvctGcYN++n1A51Sbw1Hm9yKEpnBF9x2cVb7nBqUo7Z3QJ55WefRPIl5rYlZDKIfNpB7bASk
+	UhD2apTjnD5/0Qzmui95ByNyVGsEzzy1ZnYIrz/bSNnzO1R9sUuo8hF6+0dt0qQ5xiVYVpIxAQk
+	BgGi1es69fb7sNKfgu2oBB9mi01g/UUtH55YUHva+4TzP7gpGhNi+8+aHZGEe4z95i3kcrnVt9v
+	Fr2GZhZgo64XYvLvYt44feapjB7U8V0DEzDA90QT28Q7fil27n1PO3dUg3OxZYmNIL6lN7KlbJg
+	wTmU2YMifHa7UpZ8ABTQIvxIU/A2JkzA/YbOKpSkurqbu+qWCAV6nIYUZhAo8HcOxzw2WAA2fcq
+	tvOXuXUxUrhTp9wJIy4WYdOT1BQYNnCF7loUcE4/uvbLYWOgd
+X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bbdb7730b9mr91714365e9.22.1796310999793;
+        Thu, 03 Dec 2026 07:16:39 -0800 (PST)
 Received: from LeavOa-P3591.cs-robotics.com (bzq-219-36-178.isdn.bezeqint.net. [62.219.36.178])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0070470sm85145125e9.14.2026.12.03.07.16.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0070470sm85145125e9.14.2026.12.03.07.16.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:16:35 -0800 (PST)
+        Thu, 03 Dec 2026 07:16:39 -0800 (PST)
 From: Leav Oz-Ari <leav.oz-ari@getfabric.com>
 To: linux-wireless@vger.kernel.org
 Cc: Johannes Berg <johannes@sipsolutions.net>,
 	Leav Oz-Ari <leav.oz-ari@getfabric.com>
-Subject: [PATCH wireless-next v2 0/2] wifi: wlcore: fix junk station signal on wl18xx after association
-Date: Thu,  3 Dec 2026 17:16:02 +0200
-Message-ID: <20261203151604.52088-1-leav.oz-ari@getfabric.com>
+Subject: [PATCH wireless-next v2 1/2] wifi: wlcore: don't report -128 dBm for frames without RSSI
+Date: Thu,  3 Dec 2026 17:16:03 +0200
+Message-ID: <20261203151604.52088-2-leav.oz-ari@getfabric.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203151604.52088-1-leav.oz-ari@getfabric.com>
+References: <20261203151604.52088-1-leav.oz-ari@getfabric.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -96,72 +100,42 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On wl18xx, the station signal after association comes from a FW beacon
-RSSI average. Before the first beacon it reads 0 dBm or about -128 dBm.
-It then restarts at about +125 dBm and takes 20-30 beacons to converge
-on the real signal.
+Some RX descriptors from the FW have an RSSI level of 0.
+wl1271_rx_status() always sets the sign bit, so these frames are
+reported as -128 dBm and end up in the station's last signal, its
+signal average, and BSS entries built from received frames. Before the
+commit below they were reported as 0 dBm.
 
-Best guess explanation: these are zero and the two limits of the
-signed 8-bit field (-128 and +127), so they look like initial values
-and not measurements. The FW is closed, so this is not confirmed.
+Set RX_FLAG_NO_SIGNAL_VAL for them instead.
 
-wpa_supplicant's bgscan picks its scan interval from one signal_poll
-right after connecting, so a wrong first reading selects the wrong
-interval.
+Found while testing the following commit, which makes mac80211 report
+the last RX signal right after association: on WL1807MOD
+(FW 8.9.1.0.2), signal_poll returned -128 in 10 of 14 reconnects
+without this patch, and in none with it.
 
-A reading that is too high on a link below the bgscan threshold selects
-the long interval. The FW RSSI trigger corrects this after ~8-35
-beacons (121 of 121 reconnects). A reading that is too low on a link
-above the threshold selects the short interval, and nothing corrects it
-until bgscan's own back-off (seen in 4 of 80 reconnects that scan
-before connecting). For example, with bgscan="simple:5:-60:500" on a
--50 dBm link, a first reading of -128 dBm gives a 5 s interval instead
-of 500 s.
+An AI assistant (Claude) helped analyse the code and draft this patch.
 
-Patch 2 ignores the FW average for 30 beacon intervals after
-association, so mac80211 falls back to the last RX signal. Patch 1 is
-a prerequisite: some frames carry no RSSI level and are reported as
--128 dBm, which the fallback would expose.
+Fixes: 5d6af28a2d24 ("wlcore: add antenna diversity reading")
+Signed-off-by: Leav Oz-Ari <leav.oz-ari@getfabric.com>
+---
+ drivers/net/wireless/ti/wlcore/rx.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Tested on WL1807MOD, FW 8.9.1.0.2 (two units, two APs, 100 and 300 TU),
-polling the signal every ~120 ms after association. "Junk" means more
-than 5 dB off the settled value:
-
-  stock:         junk in 35 of 35 reconnects
-  both patches:  junk in  0 of 20 (10 at 100 TU, 10 at 300 TU)
-
-Testing was on 5.15 with the patches backported; on wireless-next they
-are build-tested only. Raw data and scripts are available on request.
-We are rolling this out to a few hundred devices with the same module
-and firmware, and I'll report back if anything turns up.
-
-Patch 1 sets RX_FLAG_NO_SIGNAL_VAL without checking the frame type,
-while its kerneldoc says the flag is valid only for data frames. In
-testing, only QoS data frames arrived without an RSSI level, so in
-practice it is only set on data frames. I can add an explicit data
-frame check if you prefer.
-
-I used an AI assistant (Claude) extensively: to read the driver and
-mac80211 code, write the test scripts, and draft the patches and
-messages. I have reviewed every line and can answer for it.
-
-Changes since v1:
- - Corrected the bgscan motivation in this letter and in the commit
-   message of patch 2. v1 said a wrong first reading lasts for the
-   whole connection; further testing showed the FW RSSI trigger
-   corrects the too-high case. No code change.
-
-v1: https://lore.kernel.org/linux-wireless/20261129120231.255314-1-leav.oz-ari@getfabric.com/
-
-Leav Oz-Ari (2):
-  wifi: wlcore: don't report -128 dBm for frames without RSSI
-  wifi: wlcore: don't report the FW RSSI average right after association
-
- drivers/net/wireless/ti/wlcore/main.c     | 14 ++++++++++++++
- drivers/net/wireless/ti/wlcore/rx.c       |  4 ++++
- drivers/net/wireless/ti/wlcore/wlcore_i.h |  3 +++
- 3 files changed, 21 insertions(+)
-
+diff --git a/drivers/net/wireless/ti/wlcore/rx.c b/drivers/net/wireless/ti/wlcore/rx.c
+index 4d6f5a047..95c7c00b5 100644
+--- a/drivers/net/wireless/ti/wlcore/rx.c
++++ b/drivers/net/wireless/ti/wlcore/rx.c
+@@ -69,6 +69,10 @@ static void wl1271_rx_status(struct wl1271 *wl,
+ 	status->signal = ((desc->rssi & RSSI_LEVEL_BITMASK) | BIT(7));
+ 	status->antenna = ((desc->rssi & ANT_DIVERSITY_BITMASK) >> 7);
+ 
++	/* some frames carry no RSSI; don't report them as -128 dBm */
++	if (!(desc->rssi & RSSI_LEVEL_BITMASK))
++		status->flag |= RX_FLAG_NO_SIGNAL_VAL;
++
+ 	/*
+ 	 * FIXME: In wl1251, the SNR should be divided by two.  In wl1271 we
+ 	 * need to divide by two for now, but TI has been discussing about
 -- 
 2.53.0
 
