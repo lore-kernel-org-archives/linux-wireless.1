@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285078;
-	b=CmRX05L8eq0pmudL6jXEERL7W1HAJHo74P8HNllaZCL7e02P/reVk3R0d7+frnRDxgd9
-	 hmG6iFsE4eMEJG5Il2up3H7736FcJCNBmX0bjYEUc8NpA2NRJyleLUhAC6SXDmUx8g2kq
-	 +E6ZJzBn/PAAyDmz+SePv1NPBjNeu6iObB5VfBk36BDwtHpFYMiJ8MOmaaY5Cn/iP0Wa2
-	 Jmv/znBGRK9HXDeVCJzW+DymGS3Qe6wC8CEyvUzAeDzy3y0TUzjEVFbZ+gCEOZyX9/Ou/
-	 7oHzGScdyfaG3i+smTxpxneKRWzKIg65IdB5KuAK1zqmlcFMG0ZLXdQq4flMndARVQQ==
+	t=1796286652;
+	b=owEwJvfhMFvLW458Kevce5tlqKYZZZSZHegniBDFXmiwdJ5VO8G4Y2aG8SAiB7W2uVe1
+	 diVVSm7imPn6trFva6sxRlwm27AxxBIptwuwhaW50cI9NW03ZOWa4yeSI5KS8v3ggjvRc
+	 8r1ZnsJz4RmEfA+acqc3mSkWKcDIsH/O1xtKXwhxSR0Wi66cvH7gdVyp9gwMcxYr+jbag
+	 963bo0cbfEpi3tZcWloPfV1pQ0n/iNNpQ7ktekr71agSqyDWmE73eMiN2imOd0A47d9HT
+	 WcsHMNoEB+dZYshFZmFwCNyoPiDBmsimnt2Cu16y+8XbOVO0/5Uvbh/S1GzdNYx52cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285078;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Virus-Scanned;
-	bh=GRnJ9qiFhx469SOWeVDoQSwMU0nH2VdU3CLaZRtZgEk=;
-	b=00KEjI7IqaksYrvZITTqrw3zSQ6Y0yOGXhRVu+uMtoKf0cI6cCLX/o15CULfZnTT5EDw
-	 u94zlRqB5FLp8t7+Mccj8gxPg2OLpEbt3R3QXYoWCKCCLFjlH5IADoxWxUxcxKdynwHNa
-	 c8CwOf53AyOJn5a06xRFWAA74iRws0Ria08Vpve8nQRn/qNdNT94RA7POA0faAOOeDYm8
-	 t6F0ty2YJ+6crgJStnY1HGlI7AHO4rPiPzr7teOE5YlgZRjfte+DeZaMgiyg9AK41+rn4
-	 yHO8xX5w//D8hLxMINj35kG/+9B2g570RqXe1649WmSwTjDytG5gW7su+6I6F6qMAtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286652;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=HALYesOR4VuD9MM43h4ndgdNahm4MoZ0A46D88LKyDY=;
+	b=P7zjWvbz+4LyL6qUhZzc8ejujhLyaMWW4U1u/EpnUjJ5MnxIgKPT7KQule6QKE7IrBXB
+	 wPN8WJshMBIB5MwgFieXm8qcCmbOxRomx6GM3PviRmBGwSyftpCbMiS+bwCAyRVNbH3LN
+	 06XgYOJ338E4wqediS9eKYhn3+X9KT6FnA3sEir5688z1kxPGxBbT2yTZCAnn3aUXGkiP
+	 0PmydNo/09ckuz80Ahv8djDGsyYyF9hm6dpFq/IOyNB9q5g/ADs1tGZilU5+npRULOZGB
+	 k0aPFnfvlbAByGqjWFFbRJGm5vgfznf+OuqCmkNxx0YTHM7sxlKe0egvt3TDloThYVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=PcoW6B6U;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=TXxInWj8;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB60C606A32C;
-	Thu,  3 Dec 2026 08:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB60C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EC7606A322;
+	Thu,  3 Dec 2026 08:30:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67EC7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=PcoW6B6U
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References;
-	bh=GRnJ9qiFhx469SOWeVDoQSwMU0nH2VdU3CLaZRtZgEk=; b=PcoW6B6U4hpngxCImrI+QS/P57
-	9DMZpwTkpnYAH1WNgRlCu5oFudzp0YNuItMsahwFMP30BwP+x4362vcKvhdPDiX2WYQyFVlL5H7t5
-	tlU3mkNZEHBDCskePGuKyWJdmjlPPOmMKLBcOF0iSQFMBBSjT2qo0WZZw5rCwrCylsr8v9JNyp0qy
-	S18kFAsZCnB527/hr9fETtW9jg+2JxyLX7kyT/ohoHQKc7BFQu6LnhVyq5Zg//ROeeNVAcbykC+gy
-	3nVUOv1n+NBoduWfNf74+7F5hZQKiWWziXT58W4BYEUiJX58qKOldS3AJwKQczIdiow32UQd2LpVF
-	VgWLMdUA==;
-Received: from sslproxy08.your-server.de ([78.47.166.52])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xZ1nv-0004DG-1B;
-	Thu, 03 Dec 2026 09:04:35 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy08.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xZ1nu-000G1S-37;
-	Thu, 03 Dec 2026 09:04:35 +0100
-From: Martin <martin@rfdeck.de>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luka Gejak <luka.gejak@linux.dev>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	Martin <martin@rfdeck.de>
-Subject: [PATCH rtw-next] wifi: rtw88: restore channel when leaving idle in monitor mode
-Date: Thu,  3 Dec 2026 09:04:13 +0100
-Message-ID: <20261203080413.37311-1-martin@rfdeck.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=TXxInWj8
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B38UBgnC1766849, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796286611; bh=HALYesOR4VuD9MM43h4ndgdNahm4MoZ0A46D88LKyDY=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=TXxInWj80yEJw0Srqo0JMLTFNFcQRE3dzDh7l7KAGEx07TvS6GJcr3tlmI5eEfrIM
+	 Y0E3TtehQxrICT+T49YFOaVeX5SYbFO6sdzNUcddXUqeeuD9SKSuodEsLBlFswBV7C
+	 fVVVofF7C0kNy7NlVVEPkNfGTeU0/XzVqREpOnDzapnwBFacWrixtZPxCXKORZta8W
+	 ME2rkzZaQ9k52tZ7b3TlpXeJ0T6MEUrCGEtCG4rI7zcXjmjZR7X+UWm6er+ZUPNXZg
+	 IMB17um3ldB1/Ucvej54g8rHHMDrIuiUpbtNyA9aWH0okyWGvFrcO/8lWPzxI0miQE
+	 VE3Qpv2BJiuYw==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B38UBgnC1766849
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 3 Dec 2026 16:30:11 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 16:30:11 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Thu, 3 Dec 2026 16:30:11 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Martin <martin@rfdeck.de>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "Luka
+ Gejak" <luka.gejak@linux.dev>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH rtw-next] wifi: rtw88: restore channel when leaving idle
+ in monitor mode
+Thread-Topic: [PATCH rtw-next] wifi: rtw88: restore channel when leaving idle
+ in monitor mode
+Thread-Index: AQHdgvz44UQwHbyonk2u4q3izYdlJ7dK933w
+Date: Thu, 3 Dec 2026 08:30:10 +0000
+Message-ID: <1f0c7ac6270c49d9b6c2da9ec9dbee22@realtek.com>
+References: <20261203080413.37311-1-martin@rfdeck.de>
+In-Reply-To: <20261203080413.37311-1-martin@rfdeck.de>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -76,77 +83,102 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28199/Wed Dec  2 07:27:10 2026)
 
-After a monitor interface is set up a second time on the same channel
-(down, monitor, up, same frequency), the chip no longer works on that
-channel. On 5 GHz the RTL8814AU neither receives nor transmits, and
-the RTL8812AU does not transmit. Setting up the interface on a
-different channel works.
+Martin <martin@rfdeck.de> wrote:
+> After a monitor interface is set up a second time on the same channel
+> (down, monitor, up, same frequency), the chip no longer works on that
+> channel. On 5 GHz the RTL8814AU neither receives nor transmits, and
+> the RTL8812AU does not transmit. Setting up the interface on a
+> different channel works.
 
-Stopping the last interface powers the chip off, but mac80211 keeps
-the chandef. When the interface comes up again on the same channel,
-ieee80211_hw_conf_init() does not set IEEE80211_CONF_CHANGE_CHANNEL,
-so rtw_ops_config() does not call rtw_set_channel() after the chip
-was powered on. The RF and baseband settings stay at their init
-values; on the RTL8814AU the RFE pinmux keeps the value from the
-baseband init table.
+I think this is enough.
 
-Like rtw89 commit e07c9af7bbc8 ("wifi: rtw89: restore channel when
-leaving idle on non-chanctx devices"), set
-IEEE80211_CONF_CHANGE_CHANNEL when a monitor interface leaves idle, so
-the channel is programmed again. rtw88 does not use the chanctx
-callbacks, so no check for that is needed.
+>=20
+> Stopping the last interface powers the chip off, but mac80211 keeps
+> the chandef. When the interface comes up again on the same channel,
+> ieee80211_hw_conf_init() does not set IEEE80211_CONF_CHANGE_CHANNEL,
+> so rtw_ops_config() does not call rtw_set_channel() after the chip
+> was powered on. The RF and baseband settings stay at their init
+> values; on the RTL8814AU the RFE pinmux keeps the value from the
+> baseband init table.
 
-Closes: https://lore.kernel.org/linux-wireless/20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de/
-Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Martin <martin@rfdeck.de>
----
-Tested with an RTL8814AU and an RTL8812AU (USB) on Ubuntu 7.0.0-43,
-with the same hunk applied to its rtw88 (stock mac80211). After the
-second setup on 5180 MHz at 80 MHz width, the RTL8814AU receives as
-many beacons as after the first setup (none without the change), and
-both adapters inject again (50 of 50 frames at a second receiver).
-The same holds for a second setup on 5200 MHz, for deleting and
-re-adding the monitor interface, for down/up without changing the
-interface type, and for restarting Kismet. No warnings in dmesg. The
-patch applies to rtw-next as is; I did not build rtw-next itself.
+No need to describe your trace. I think the Closes link gives much
+things already.
 
-Luka Gejak traced the problem to ieee80211_hw_conf_init(). Calling
-rtw_set_channel() in rtw_ops_start() and setting
-IEEE80211_CONF_CHANGE_CHANNEL in ieee80211_hw_conf_init() fix it too;
-this version follows rtw89, as Ping-Ke preferred.
+>=20
+> Like rtw89 commit e07c9af7bbc8 ("wifi: rtw89: restore channel when
+> leaving idle on non-chanctx devices"), set
+> IEEE80211_CONF_CHANGE_CHANNEL when a monitor interface leaves idle, so
+> the channel is programmed again. rtw88 does not use the chanctx
+> callbacks, so no check for that is needed.
 
-AI tool use (Documentation/process/generated-content.rst): the
-analysis, the patch and the changelog were written with help from
-Claude Code, from the register dumps and mac80211 traces of my tests
-and the discussion on the list. I reviewed and tested the change.
+Just put this after "---".=20
 
- drivers/net/wireless/realtek/rtw88/mac80211.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+But actually, I guess Closes link has this too.=20
 
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index b14d7fffb98..97ec7609a23 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -86,6 +86,16 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
- 
- 	rtw_leave_lps_deep(rtwdev);
- 
-+	/* The chip was powered off while mac80211 kept the chandef, so a
-+	 * monitor interface that comes up again on the same channel does
-+	 * not get IEEE80211_CONF_CHANGE_CHANNEL. Program the channel anyway.
-+	 */
-+	if (changed & IEEE80211_CONF_CHANGE_IDLE &&
-+	    changed & IEEE80211_CONF_CHANGE_MONITOR &&
-+	    !(hw->conf.flags & IEEE80211_CONF_IDLE) &&
-+	    hw->conf.flags & IEEE80211_CONF_MONITOR)
-+		changed |= IEEE80211_CONF_CHANGE_CHANNEL;
-+
- 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
- 	    !(hw->conf.flags & IEEE80211_CONF_IDLE)) {
- 		ret = rtw_leave_ips(rtwdev);
--- 
-2.43.0
+>=20
+> Closes:
+> https://lore.kernel.org/linux-wireless/20261201205032.Horde.Z7ChCCtVnG0Km=
+e7KFHo6v7B@mail.your-serv
+> er.de/
+> Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
+> Signed-off-by: Martin <martin@rfdeck.de>
+> ---
+> Tested with an RTL8814AU and an RTL8812AU (USB)=20
+
+It is worth to put the tested adapters in commit message.=20
+
+> on Ubuntu 7.0.0-43,
+> with the same hunk applied to its rtw88 (stock mac80211). After the
+> second setup on 5180 MHz at 80 MHz width, the RTL8814AU receives as
+> many beacons as after the first setup (none without the change), and
+> both adapters inject again (50 of 50 frames at a second receiver).
+> The same holds for a second setup on 5200 MHz, for deleting and
+> re-adding the monitor interface, for down/up without changing the
+> interface type, and for restarting Kismet. No warnings in dmesg. The
+> patch applies to rtw-next as is; I did not build rtw-next itself.
+>=20
+> Luka Gejak traced the problem to ieee80211_hw_conf_init(). Calling
+> rtw_set_channel() in rtw_ops_start() and setting
+> IEEE80211_CONF_CHANGE_CHANNEL in ieee80211_hw_conf_init() fix it too;
+> this version follows rtw89, as Ping-Ke preferred.
+>=20
+> AI tool use (Documentation/process/generated-content.rst): the
+> analysis, the patch and the changelog were written with help from
+> Claude Code, from the register dumps and mac80211 traces of my tests
+> and the discussion on the list. I reviewed and tested the change.
+>=20
+>  drivers/net/wireless/realtek/rtw88/mac80211.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>=20
+> diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c
+> b/drivers/net/wireless/realtek/rtw88/mac80211.c
+> index b14d7fffb98..97ec7609a23 100644
+> --- a/drivers/net/wireless/realtek/rtw88/mac80211.c
+> +++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+> @@ -86,6 +86,16 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int=
+ radio_idx, u32 changed)
+>=20
+>         rtw_leave_lps_deep(rtwdev);
+>=20
+> +       /* The chip was powered off while mac80211 kept the chandef, so a
+> +        * monitor interface that comes up again on the same channel does
+> +        * not get IEEE80211_CONF_CHANGE_CHANNEL. Program the channel any=
+way.
+> +        */
+
+No need this comment.=20
+
+> +       if (changed & IEEE80211_CONF_CHANGE_IDLE &&
+> +           changed & IEEE80211_CONF_CHANGE_MONITOR &&
+> +           !(hw->conf.flags & IEEE80211_CONF_IDLE) &&
+> +           hw->conf.flags & IEEE80211_CONF_MONITOR)
+> +               changed |=3D IEEE80211_CONF_CHANGE_CHANNEL;
+> +
+>         if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+>             !(hw->conf.flags & IEEE80211_CONF_IDLE)) {
+>                 ret =3D rtw_leave_ips(rtwdev);
+> --
+> 2.43.0
+>=20
 
