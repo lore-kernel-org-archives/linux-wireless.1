@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290724;
-	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
-	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
-	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
-	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
-	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
+	t=1796290992;
+	b=w01B/SJR7oNw8NavuOpJh954M9sj0L/AmAvLR15bOYKJGharJnkptCUjxn71b5BCz28i
+	 Kug8PYTRj54g73BG6TmaX9x0tv3/ngmCm82a/nSc4mrsw2eqigJVsla9rKeloeZLNo2lv
+	 bxOUXt7NBy6cJhtkmoUMfdEU5YRC4p8OtY+P3zQJIuUrX+uw70+2vrZORyfsdSpkbVC3y
+	 LIDwwcq2P2YQn3M/cN15xNjAhfzxCZJmqDcgfmyxqaaOKAzOpKi0+VaaFQHX6+2bzYMMh
+	 1rWVNajaHAW19Iqv1SGyT/bFpeFsySqGmXRRXOf9SYPt0rRKyEZhKnQjp5+SKYXRFbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
-	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
-	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
-	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
-	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290992;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mgcKfJqlG24enutU38n0Tgi0hY8yEXwuUEA9QQCQvY8=;
+	b=x6qmn+Ry7jes1U1soZ/rlFbMvX5rxYoj7RDl2tXEdlptRaCyaXLt3qaZOuVmsGVutELg
+	 YNxNz8xWsmrZ7c2vhn6UP+FdarUkvJLWF2HTunb51UelTwNksMCKrDDlO3fRGz6a3rJJu
+	 msVuPDlbrB/RuyXr8aoaS0gWmtwP2bUkFzmSp7KtBThWoZUIWT/D3atuq+ypd4zv6qmo+
+	 1nhnlsD1tFqg613FDFIFakKiXUpRgcrEuYw9WXaRKskmgkZz6NByfT7zG/R5KX2iBeF2h
+	 UP7OvTNSajn8i+hNb3BTyRrpBcEP3b5102MeTQ9ZcWYLTyr6NIMNsY6TiqXxTHZxo+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aE9PV5eK;
+	arc=none smtp.remote-ip=91.218.175.119
+Received: from mta0.migadu.com (out-119.mta0.migadu.com [91.218.175.119])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
-	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9720606A322
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 09:43:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9720606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
-	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796290724;
-	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
-	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
-	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
-	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
-	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
-	 eqbJ3yfTBGulQ==
-Date: Thu, 3 Dec 2026 11:38:39 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
- level
-Message-ID: <20261203093839.GO31440@unreal>
-References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
- <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
- <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aE9PV5eK
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=mgcKfJqlG24enutU38n0Tgi0hY8yEXwuUEA9QQCQvY8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796290989; v=1; x=1796895789;
+ b=aE9PV5eKeQasUoSf6B7uH9OJIiG0KQ7BF3O3X5+vzbtmJjf63pZjRgrU8sISY/I5bTr9b9Z7
+ 5X3N8EphfD63e3D8LNIAaIRsb+TZ3AJBLXbX5NARRqie9OD7ZjcifqVrKCSqFZ+SLAzGP28KNmT
+ qaeXXRRGjtqqIi5RUeCrdThM=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 7aeac6c128fcb1e7;
+	Thu, 03 Dec 2026 09:43:09 +0000
+X-Mizu-Trace-ID: 7aeac6c128fcb1e7
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 03 Dec 2026 10:43:02 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Martin <martin@rfdeck.de>, Ping-Ke Shih <pkshih@realtek.com>
+CC: linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+ linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_v2=5D_wifi=3A_rtw88=3A_restor?=
+ =?US-ASCII?Q?e_channel_when_leaving_idle_in_monitor_mode?=
+In-Reply-To: <20261203084644.39269-1-martin@rfdeck.de>
+References: <20261203084644.39269-1-martin@rfdeck.de>
+Message-ID: <138D1072-3D72-4850-9220-79BA3600B039@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,91 +66,27 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 
-On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
-> On 24/11/26 20:43, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > Attestation needs to hold devices before driver probing and DMA setup.
-> > Authorization on individual buses does not provide a common policy that
-> > drivers and infrastructure can use.
-> > 
-> > Introduce a shared admission policy and operating trust level. Keep the
-> > accepted level fixed for the device's lifetime because unbind or failed
-> > setup does not necessarily undo hardware configuration. Retain active trust
-> > through teardown so cleanup uses the same assumptions as setup. Preserve
-> > existing behavior when no trust boot options are supplied.
-> > 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> 
-> 
-> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+On December 3, 2026 9:46:44 AM GMT+01:00, Martin <martin@rfdeck.de> wrote:
+>After a monitor interface is set up a second time on the same channel
+>(down, monitor, up, same frequency), the chip no longer works on that
+>channel. On 5 GHz the RTL8814AU neither receives nor transmits, and
+>the RTL8812AU does not transmit. Setting up the interface on a
+>different channel works.
+>
+>Tested with RTL8814AU and RTL8812AU (USB).
+>
+>Closes: https://lore.kernel.org/linux-wireless/20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de/
+>Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
+>Signed-off-by: Martin <martin@rfdeck.de>
+>---
 
-Thanks
+With the corrected SOB line,
 
-<...>
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
 
-> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
-> > +/**
-> > + * enum device_trust_state - Device trust authorization and commitment
-> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
-> > + *	policy changes are enabled, any policy can be selected. Selecting
-> > + *	blocked enters %DEVICE_TRUST_WAITING.
-> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
-> > + *	authorization requires adversarial or unrestricted and enters
-> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
-> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
-> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
-> > + *	been committed.
-> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
-> > + *	driver setup. Both remain fixed through setup failure and unbind.
-> 
-> 
-> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
-
-I don't think so. This is internal state required by the trust_state logic
-and its corresponding KUnit tests.
-
-<...>
-
-> > +/**
-> > + * device_is_adversarial - Test whether a device is operated as an adversary
-> > + * @dev: device to inspect
-> > + *
-> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
-> > + */
-> > +bool device_is_adversarial(const struct device *dev)
-> > +{
-> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
-> > +}
-> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
-> 
-> Can be static inline.
-
-This function is used later in the patch "iommu: Use device trust for
-DMA restrictions".
-
-> 
-> > +
-> > +static const char * const device_trust_policy_names[] = {
-> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
-> 
-> This "default" is a bus-specific default? 
-
-Yes. default means “don’t override” - each device keeps whatever its bus decides.
-
-> I'd probably call it "bus":
-> 
-> device_trust.default=bus
-
-Sure, let's change.
-
-> 
-> 
-> Seeing device_trust.default=default makes my brain explode :) Thanks,
-
-Thanks
+Best regards,
+Luka Gejak
