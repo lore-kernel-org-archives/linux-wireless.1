@@ -1,83 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274878;
-	b=HFtLXu8rkqh3b4zkbOVnoQjVdshu+w9CM0fuYRt86UbLg1Z08nWIuJKDvNqe8CyZrQ4V
-	 Mt5OZpzMblF/48tAwEpDQcv6kBNKhXuSNKPVokWkuHimorlDmcKAWTj5OeU2/TN294cc+
-	 QMxsNy+xZrdSOQhFLVt11YRuQhffS2S4ccgQNarc2BKHmOvbhZgh/idsZbh9KLuOAgkex
-	 3Cr+5t7O5ERUBm+gVYb/zh0zDPRICJhqMIuhhSUzcUYBY8lpUiwLjskl2F1+jqNPGtfDu
-	 MeiWXOUBpNSSPDHC6I1ZfDJSXC+YA7idqPtjg/4vnBQ2kD4J4FXiNtr1JxO+Qr5E+2w==
+	t=1796279136;
+	b=bYJP92uclr7E/OgmNBBeLByufv8TJbmsV/fekMI61N2hG9xGT+9kjgfue4/YzNMi6gW8
+	 ozphyzc7uDQQuDIUAWzDUXdnSy6QXIz3dFU624HjwzVqrXxdqcWHP4RKJtG9hU41qAyvN
+	 QRw86P0JFbZcjHm9zHC3eIwx0Yfr5JcwBHTZL+i6vMVUlD8BvnDoYeWvOFfkp5H6slHjH
+	 DJ6RlavpK+nu+4OSjUi9cphCAW4dwhc7Hqpj2nC0DWLAX/ShGErb48qDrlPPIke9MO+j7
+	 uBvGtEUjC/OjBUTbO9u7O3boK1DSWO/pgsTuaFNiXlkcW+TUjDZEzzlsQngUtFhL25g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274878;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ie0kJO282iwS6QtKgnS6q5rZTzB6/suF01laS9XZ7rY=;
-	b=goMB0F6/oVx9F+4Isq71akaJxd71FX46351jfEQ+oeW5N/x99kwFaIe3t+2Mjf95seLE
-	 rYQDsUiGkjqDUxOZQwexhRHeY5QEbCaTdXfb8FvHpXj+nhM7UzrgHhfwGAfqGx1ZkTTJJ
-	 OoxVH8T4jLfWOMn0gKUAUrMbKAqLEbvd2f6d1DvWYMHMOrsPSn3qPRKwTICwv1Y5eMP8m
-	 uruUyBA3w4VUrHJZsIzD9T1qKYPIlWQ9wRv7dJ97akm2ZrA/o0OBvM2+pHrvXbElsdpGE
-	 TvHNFEu5xl5EhtV8SsE+z4aBxRsGnYrOkOyr1mAb15OfUINyLiaptK4h1Q2S/h6f/jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279136;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=nouA55h9jRJGwd4yJ97VxOwa1HbzUKqiA+jvt/dH864=;
+	b=AG7K6dByUEoDG8yyKywqwAbst6FBpywfzfbG+JdIMyKhyNgS3S/gF0yVQ4JjhzBPgY1w
+	 X7AiNbFuL4AbKFJz+gQmZjI6gTkqkWpPYNArHAKTKRFV1IWA9Ed/imDay68SReD1/dmWr
+	 nuN0BlpS9XMPSCQMXCBQBZY5LNPCnaib4Z9GdNlJdrlqq9I/xb1qazh7nWRqtwkzO9kyW
+	 a903uBwI07UrefWqDYHBcXHKNUKHW+P7yu6dURnVSa2hDRD14hGPGtIh2sM94KZTsFhyc
+	 8Mws8U3atdDu3yH/HOp2cDzdrqvbWtGHjE+uxWLlfyUUgbosMmehHyp/n91CxrEzLjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FD8K51Xl;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=BTdhT3Gr;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47140606A322
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 05:14:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47140606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F12606A32C
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 06:25:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9F12606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FD8K51Xl
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B35EWurC1648094, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796274872; bh=ie0kJO282iwS6QtKgnS6q5rZTzB6/suF01laS9XZ7rY=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=FD8K51XlNc90hiZIisOUjLkO64CxuO+tLkj2JMZd1nSbSg6kHgkVdaOP9cflgwj7J
-	 65vvH3pq0cc6hGtNmB05WJ4BYDNOHpznIpccEtMeNDyoOeg7DN0cUcKsNKm//JsLFk
-	 MUOynoe3YWz5gP7+ilKTcUU4ACqh9moXXdrYYQXYDxBd1wzLRCj/t2lp2PPLP/vZ6O
-	 pp7FVoBC0/fAOU3Ft6vELLlHRtUi/zfeOjU43SprUqmOou41wJF1XKkAkp0EnrB9OZ
-	 zppiMQCXRD5pqQNw8kZFv63WTE5oqEH4M0MxE4T3nWJiILxJEifn+67m5qCyR8b4/l
-	 Bfe9j9encIoMw==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B35EWurC1648094
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 13:14:32 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=BTdhT3Gr
+X-UUID: 51b83a56eee211f1a7aecdb2598be72c-20261203
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=nouA55h9jRJGwd4yJ97VxOwa1HbzUKqiA+jvt/dH864=;
+	b=BTdhT3GryBpPBvdC1MPSS0aevlrFyh0HM750w4Ajsca4RtA7FQmIwz6xcphnJ7VCY5MYUgvf/cAP9rRHHIXymgEvjXutTX/MKqM7KjMV7kUIJkL8LKSfDUjP7UBn+ayWlyVin7gG4herkhdt60zFxf/Rd+DsiFFptH+xXnyJcLk=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:081dd997-b5a5-4953-a869-5eb6c48e9cb4,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:d36851b,CLOUDID:79ba651a-ae4c-4a2b-b1c4-72e411efd0c9,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 51b83a56eee211f1a7aecdb2598be72c-20261203
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
+	(envelope-from <mtk10484@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 359606817; Thu, 03 Dec 2026 14:25:22 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 13:14:32 +0800
-Received: from RTKEXHMBS03.realtek.com.tw (10.21.1.53) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 13:14:32 +0800
-Received: from RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01]) by
- RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01%9]) with mapi id
- 15.02.2562.056; Thu, 3 Dec 2026 13:14:32 +0800
-From: Zong-Zhe Yang <kevin_yang@realtek.com>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-CC: Ping-Ke Shih <pkshih@realtek.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>
-Subject: RE: [PATCH rtw-next 2/2] wifi: rtw89: allow AP mode on 6 GHz
-Thread-Topic: [PATCH rtw-next 2/2] wifi: rtw89: allow AP mode on 6 GHz
-Thread-Index: AQHdf/pDYAcGMbvVd0yehgFIRy1gfbdJcZdwgABcR4CAAOAvUA==
-Date: Thu, 3 Dec 2026 05:14:32 +0000
-Message-ID: <f6b5a5193dbb4e08b9bb457b0159aed5@realtek.com>
-References: <20261129120744.88178-1-pepe.schlehofer@gmail.com>
- <20261129120744.88178-3-pepe.schlehofer@gmail.com>
- <ff6c7422b44d4b2eaab4b558c00d5b61@realtek.com>
- <20261202221041.40494-1-pepe.schlehofer@gmail.com>
-In-Reply-To: <20261202221041.40494-1-pepe.schlehofer@gmail.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ 15.2.2562.56; Thu, 3 Dec 2026 14:25:21 +0800
+Received: from mediatek.com (10.233.130.16) by mtkmbs13n1.mediatek.inc
+ (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
+ Transport; Thu, 3 Dec 2026 14:25:21 +0800
+Received: by mediatek.com (Postfix, from userid 10010484)
+	id 51C5320267; Thu,  3 Dec 2026 14:25:21 +0800 (CST)
+From: Anthony Liu <anthony.liu@mediatek.com>
+To: <anthony.liu@mediatek.com>
+CC: <Emery.Hsin@mediatek.com>, <Jb.Tsai@mediatek.com>,
+	<Leon.Yen@mediatek.com>, <Litien.Chang@mediatek.com>,
+	<Quan.Zhou@mediatek.com>, <Ryder.Lee@mediatek.com>, <Sean.Wang@mediatek.com>,
+	<kun.wu@mediatek.com>, <linux-wireless@vger.kernel.org>,
+	<lorenzo@kernel.org>, <nbd@nbd.name>
+Subject: [PATCH v2 2/2] wifi: mt76: add boundary check to array accesses
+Date: Thu, 3 Dec 2026 14:25:18 +0800
+Message-ID: <20261203062518.2110457-1-anthony.liu@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,32 +84,71 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-Sm9zZWYgU2NobGVob2ZlciA8cGVwZS5zY2hsZWhvZmVyQGdtYWlsLmNvbT4gd3JvdGU6DQo+IA0K
-PiA+IENvdWxkIHlvdSByZXVzZSByZWdfNmdoel9wb3dlciBmb3IgQVAgbW9kZSA/DQo+IA0KPiBZ
-ZXMsIHYyIGRyb3BzIGFwX3JlZ19wb3dlci4NCj4gDQo+ID4gR2l2ZW4gdGhhdCBvdXIgcDJwIGhh
-cyBubyBoZSBjYXAsIHdvdWxkIHRoaXMgY2FzZSByZWFsbHkgaGFwcGVuID8NCj4gDQo+IFllcy4g
-V2l0aG91dCB0aGUgY2hlY2ssIHdwYV9zdXBwbGljYW50IHN0YXJ0cyBhIFAyUCBncm91cCBvbiA2
-IEdIeg0KPiAocDJwX2dyb3VwX2FkZCBmcmVxPTU5NzUgaGUgYWxsb3dfNmdoeikgYW5kIHRoZSBH
-TyBiZWFjb25zLiBBIHBob25lDQo+IHRoYXQgam9pbnMgaXQgZ2V0cyBubyBIRSwgdGhlIEdPIHNl
-bmRzIHRvIGl0IGF0IDU0IE1iaXQvcy4gV2l0aCB0aGUNCg0KR290IGl0Lg0KDQo+IGNoZWNrIFNU
-QVJUX0FQIGZhaWxzIHdpdGggLUVPUE5PVFNVUFAsIGFzIGJlZm9yZSB0aGlzIHBhdGNoLiBJIHdv
-dWxkDQo+IGtlZXAgaXQsIGJ1dCBJIGNhbiBkcm9wIGl0IGlmIHlvdSBwcmVmZXIuDQoNCkNvdWxk
-IHlvdSBhZGQgYSBwYXRjaCB0byBtb2RpZnkgcnR3ODlfaW5pdF9oZV9laHRfY2FwIGZpcnN0ID8N
-CkZvciBleGFtcGxlOg0KICAgIFsuLi5dDQogICAgICAgIHUxNiB0eXBlc19tYXNrOw0KDQogICAg
-ICAgIHN3aXRjaCAoaWZ0eXBlKSB7DQogICAgICAgIGNhc2UgTkw4MDIxMV9JRlRZUEVfU1RBVElP
-TjoNCiAgICAgICAgICAgIHR5cGVzX21hc2sgPSBCSVQoTkw4MDIxMV9JRlRZUEVfU1RBVElPTikg
-fA0KICAgICAgICAgICAgICAgICAgICAgICBCSVQoTkw4MDIxMV9JRlRZUEVfUDJQX0NMSUVOVCk7
-DQogICAgICAgICAgICBicmVhazsNCiAgICAgICAgY2FzZSBOTDgwMjExX0lGVFlQRV9BUDoNCiAg
-ICAgICAgICAgIHR5cGVzX21hc2sgPSBCSVQoTkw4MDIxMV9JRlRZUEVfQVApIHwNCiAgICAgICAg
-ICAgICAgICAgICAgICAgQklUKE5MODAyMTFfSUZUWVBFX1AyUF9HTyk7DQogICAgICAgICAgICBi
-cmVhazsNCiAgICAgICAgZGVmYXVsdDoNCiAgICAgICAgICAgIGNvbnRpbnVlOw0KICAgICAgICB9
-DQogICAgWy4uLl0NCiAgICAgICAgaWZ0eXBlX2RhdGFbaWR4XS50eXBlc19tYXNrID0gdHlwZXNf
-bWFzazsNCiAgICBbLi4uXQ0KDQpUaGVuIGFmdGVyIHlvdSB0cnkgR08gb24gNkdIeiBhZ2FpbiBh
-bmQgY29uZmlybSB0aGluZ3MgYXJlIHJlc29sdmVkLA0KeW91IGNhbiBkcm9wIHRoZSBQMlAgY2hl
-Y2sgaW4gdGhpcyBvbmUuDQoNCj4gDQo+ID4gRm9yIEFQIG1vZGUsIGdldCBwb3dlcl90eXBlIGZy
-b20gcnR3ODlfYXBfNmdoel9wb3dlcl90eXBlKCkgaGVyZS4NCj4gPiBBbmQgZGVhbCB3aXRoIGFu
-b3RoZXIgc3ViLWZ1bmN0aW9uIGluIHJ0dzg5X3JlZ182Z2h6X3JlY2FsYygpIGZvciBBUCBtb2Rl
-Lg0KPiA+IFRoZW4sIHJlcGxhY2UgcnR3ODlfYXBfNmdoel9wb3dlcl91cGRhdGUgd2l0aCBydHc4
-OV9yZWdfNmdoel9yZWNhbGMoKS4NCj4gDQo+IE9LLCB2MiBkb2VzIHRoYXQuIEkgd2lsbCBzZW5k
-IGl0IG9uY2UgdGhlIFAyUCBjaGVjayBpcyBzZXR0bGVkLg0KPiANCj4gSm9zZWYNCg==
+Add array boundary check to functions accessing Tx qeueus, MCU
+queues, and ACPI data tables.
+
+Signed-off-by: Anthony Liu <anthony.liu@mediatek.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt76.h            | 6 ++++++
+ drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c | 7 +++++++
+ 2 files changed, 13 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
+index 237057caf35e..49b4de32c418 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76.h
+@@ -1397,6 +1397,9 @@ static inline int mt76_init_tx_queue(struct mt76_phy *phy, int qid, int idx,
+ {
+ 	struct mt76_queue *q;
+ 
++	if (qid < 0 || qid >= ARRAY_SIZE(phy->q_tx))
++		return -EINVAL;
++
+ 	q = mt76_init_queue(phy->dev, qid, idx, n_desc, ring_base, wed, flags);
+ 	if (IS_ERR(q))
+ 		return PTR_ERR(q);
+@@ -1411,6 +1414,9 @@ static inline int mt76_init_mcu_queue(struct mt76_dev *dev, int qid, int idx,
+ {
+ 	struct mt76_queue *q;
+ 
++	if (qid < 0 || qid >= ARRAY_SIZE(dev->q_mcu))
++		return -EINVAL;
++
+ 	q = mt76_init_queue(dev, qid, idx, n_desc, ring_base, NULL, 0);
+ 	if (IS_ERR(q))
+ 		return PTR_ERR(q);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c b/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c
+index d8268ec56f98..459d5c86c095 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_acpi_sar.c
+@@ -432,6 +432,9 @@ mt792x_acpi_get_mtcl_map_v3(int row, int column, struct mt792x_asar_cl_v3 *cl)
+ 	u32 config = 0;
+ 	u8 mode_be = 0;
+ 
++	if (row < 0 || row >= ARRAY_SIZE(cl->clbe))
++		return 0;
++
+ 	mode_be = (cl->mode_be > 0x02) ? 0 : cl->mode_be;
+ 
+ 	if (cl->version > 2 && cl->clbe[row] & BIT(column))
+@@ -446,6 +449,10 @@ mt792x_acpi_get_mtcl_map(int row, int column, struct mt792x_asar_cl *cl)
+ 	u32 config = 0;
+ 	u8 mode_6g, mode_5g9;
+ 
++	if (row < 0 || row >= ARRAY_SIZE(cl->cl6g) ||
++	    row >= ARRAY_SIZE(cl->cl5g9))
++		return 0;
++
+ 	mode_6g = (cl->mode_6g > 0x02) ? 0 : cl->mode_6g;
+ 	mode_5g9 = (cl->mode_5g9 > 0x01) ? 0 : cl->mode_5g9;
+ 
+-- 
+2.45.2
+---
+Change in v2:
+	Fixed compilation error.
+
