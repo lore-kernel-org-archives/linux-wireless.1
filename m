@@ -1,91 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796274077;
-	b=WA9pdeQlPpS4lQxpUXLxn8zp4Gk0iJvohlYW9sunBEquWR2iV0Dbz/4FHNW5byjpe3/F
-	 o+4xamMSi8S3D3vY6CsVu/NyQ+vXM5Zal1bkgbuecXKRDb7v3dAOVUBmQCFVRmHPQpODv
-	 azfqPi1zTHXeLvDwT7QPWMLMVViOLctr8eBgxs9MBulcPRhoTDFjzryyKYCuytD+JdF+m
-	 hmjjUqNGR4xeEBw45wvAtPSpdNy8FHlfxAv4ij2wGN9DguncSanYgctR1gm23iimMp9zO
-	 jSboWp4TX+TZRXCLXC0Hm7wGytTA7Guv4TId5AHiS0Q1kyyAETTk8wZ+thL3LbuS+Qw==
+	t=1796274878;
+	b=HFtLXu8rkqh3b4zkbOVnoQjVdshu+w9CM0fuYRt86UbLg1Z08nWIuJKDvNqe8CyZrQ4V
+	 Mt5OZpzMblF/48tAwEpDQcv6kBNKhXuSNKPVokWkuHimorlDmcKAWTj5OeU2/TN294cc+
+	 QMxsNy+xZrdSOQhFLVt11YRuQhffS2S4ccgQNarc2BKHmOvbhZgh/idsZbh9KLuOAgkex
+	 3Cr+5t7O5ERUBm+gVYb/zh0zDPRICJhqMIuhhSUzcUYBY8lpUiwLjskl2F1+jqNPGtfDu
+	 MeiWXOUBpNSSPDHC6I1ZfDJSXC+YA7idqPtjg/4vnBQ2kD4J4FXiNtr1JxO+Qr5E+2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796274077;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LSulfQMO5uGflE7IQLEi+uWDg3OJIf75mB/Nv+OtM5Y=;
-	b=oD0N/ltHSjlHEJhlETP6cnKm0kuQCi57Mr8itX3zfodhZriU3M4S8NpWNdJrIhLi+/kh
-	 0M3YlQAhalhmWLgLLvNGh/yvxydZTRycOms354sTs03YDrrVLPfuDygJ+3gtbYFjnwaTb
-	 ekhHI+lJL6gbXbp8IPUOvyW3WtAbQo5IP1kB1Cj+XyEQ3R6CRCeq2kGiT3iQztx+oQbLK
-	 p8M2iseSt3377FEu0IoMooA5cYcM3A1dkRk8B50zal0L9aCnscXkRA5W0Rxl1RZ5htOjB
-	 2DTUtHI5mD+4IMfnGn/XpO+nPbqKvSpYM+BeupPP0v7qtpU/QkK1mMhK4SHabS/4PGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796274878;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=ie0kJO282iwS6QtKgnS6q5rZTzB6/suF01laS9XZ7rY=;
+	b=goMB0F6/oVx9F+4Isq71akaJxd71FX46351jfEQ+oeW5N/x99kwFaIe3t+2Mjf95seLE
+	 rYQDsUiGkjqDUxOZQwexhRHeY5QEbCaTdXfb8FvHpXj+nhM7UzrgHhfwGAfqGx1ZkTTJJ
+	 OoxVH8T4jLfWOMn0gKUAUrMbKAqLEbvd2f6d1DvWYMHMOrsPSn3qPRKwTICwv1Y5eMP8m
+	 uruUyBA3w4VUrHJZsIzD9T1qKYPIlWQ9wRv7dJ97akm2ZrA/o0OBvM2+pHrvXbElsdpGE
+	 TvHNFEu5xl5EhtV8SsE+z4aBxRsGnYrOkOyr1mAb15OfUINyLiaptK4h1Q2S/h6f/jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2tSJtKR;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FD8K51Xl;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D32606A322
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 05:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3D32606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47140606A322
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 05:14:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47140606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q2tSJtKR
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so6225117b3a.3
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 21:01:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796274076; x=1796878876; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LSulfQMO5uGflE7IQLEi+uWDg3OJIf75mB/Nv+OtM5Y=;
-        b=Q2tSJtKRF8SFfKnmfUEoe7dleaNz4jhbeuObuqIHDOujCri/UmizFPk59C4BacPED3
-         +qGLOrNmY8xdkJxQc9MNcbu3Rc4jhsXSWyIK8vycQ+LnQQz1Js3tURVuHBp1NtJpWz2m
-         uoLwpfCnvUhIZZCv8E7sD/js2zcoo4ashZi82CtCFl0GBeF4H/Cq/SI41zW/p3fbWocN
-         WGMGg5UeAjdAhH5hBZwI7A+7hMquGjCZAN/9UHcU3jXqAs0bVObR2G/inLy0ZlpnPhrK
-         C1YuVPwIDJcTxPLuVSclI53j49CNNHN5DYsv5Fqr65RbHTxKiFZrvnGqIuk3lvCdhxzV
-         /rNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796274076; x=1796878876;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LSulfQMO5uGflE7IQLEi+uWDg3OJIf75mB/Nv+OtM5Y=;
-        b=d7EyOioI6thnZwVsfhhxBWfRxA7aI/Q4W6C2gm5PGAfVaRD5et2aUKi3q8At8ghIdj
-         7vd7GJtYIpxMgVYGryQTjWNW5s173rms2enYDb4ewLMBfkEspRrvlnwg5pDb3VAEBlj/
-         Oa+x//1blvNedg0sGUBQPKhvxfCE2p/IjHaePoHdQIvZl9TtbQ8zzt3dGYJm8N3dsW/4
-         VAJ1znTxYQ0ybY4vXh60Z9ttp5jQvWB01cv1nqzEFim9KqB2ceEm6o0Kn3eZHTsJYgtw
-         PubkeMfKnVHdSawus2Yy3rX9WZCXJE0VJpG0fWeQOWDLFJdpeKpJhdJCs+aN/9sjMpX+
-         5aGg==
-X-Forwarded-Encrypted: i=1; AL+hErExn17hmH1vqCtKJVp7Ver/qqKXantoxe764RBlplNmt8c4ykG7axbmeCzPsZvBvDCevvUpfbJqnSZaLrB1Qw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+ITkLW4hgvubg/TW2S5VgGev2dQ4wNrHRmaM8ScfIybWdAby1p
-	HoEC5j6hdaF996xCihpOrXQKiF/j3WBAp+JvFxxPBrk/3f52YSfStPl2
-X-Gm-Gg: AZFdTZcX/hwblGQJo56iMfnDGPZoz90UCfoCNBGjwGWhqsj8bN96zjqtjdKn/hxZOD+
-	BRc65IwbpBdfFdfswco9/0bZXPT3YIapVSsI8IxLL9laRByVr3IMLg1vAzWtonFts2xlJMi2KOy
-	6XScbXDb8qZ/68GA1nNT8trs6bgjdcAecQqbTasC3wasujMt7c/c7DDBWM2PQmQM4vGL6hv7Y9R
-	UXReTA/acPqtn3og9RmF19kz6BzbxuB0dSjWCAh5/a8FSE8QnJatQIbBnMMXnoWfn2NJ/O+Gl9A
-	c8Z4u1ZQxeqQDTmuWBF76i/+ilXU0cgsaO7cCtyUggA90Lzqs21oMsUf2B9f8oeuXFDnSTMC4Fh
-	rUVgPiPyhUIVQGq8Lnz4Fpg+7nG5M0ypODKGk1cvfXTXPzo/L9BUmJYeOO7Gya++TXeQkgjXBu6
-	tAeroY3gYYuGwzkz/5RjUcD3MguxLEojcmFwZkAP3h/mF2PbBneY4MvJu8uGPnaSsKpLdzEuwxp
-	dYs8uPTCYtpHTdvVbxSYqNhrSg5s8I9nEIHlf3QZoUvbRdTmIjJuP662o4UraNGmVlnGVyI2H8I
-	GuavqYkzHwUhg3UMBQDsKFOhzwpqdBt0V4nmW7rfmFoUYReeZSBVDhA4/erkvDKTzGN+2b4Bsld
-	gle0mOVuJ2UlH7Dm2K/LI1PmVEKs=
-X-Received: by 2002:a05:6a00:b90:b0:888:4f06:903f with SMTP id d2e1a72fcca58-8c87cb4bb44mr39963547b3a.38.1796274075863;
-        Wed, 02 Dec 2026 21:01:15 -0800 (PST)
-Received: from acemagic-m1.lan ([2401:7400:c804:b668:2cb0:9e6f:8e7d:c2f1])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285ccf4sm22257417b3a.12.2026.12.02.21.01.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 21:01:15 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: pkshih@realtek.com
-Cc: Ho Jie Feng <hjf3108@gmail.com>,
-	linux-wireless@vger.kernel.org
-Subject: [PATCH RFT] wifi: rtw88: usb: use a threaded NAPI and GRO for RX
-Date: Thu,  3 Dec 2026 13:00:56 +0800
-Message-ID: <20261203050057.1768294-1-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FD8K51Xl
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B35EWurC1648094, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796274872; bh=ie0kJO282iwS6QtKgnS6q5rZTzB6/suF01laS9XZ7rY=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=FD8K51XlNc90hiZIisOUjLkO64CxuO+tLkj2JMZd1nSbSg6kHgkVdaOP9cflgwj7J
+	 65vvH3pq0cc6hGtNmB05WJ4BYDNOHpznIpccEtMeNDyoOeg7DN0cUcKsNKm//JsLFk
+	 MUOynoe3YWz5gP7+ilKTcUU4ACqh9moXXdrYYQXYDxBd1wzLRCj/t2lp2PPLP/vZ6O
+	 pp7FVoBC0/fAOU3Ft6vELLlHRtUi/zfeOjU43SprUqmOou41wJF1XKkAkp0EnrB9OZ
+	 zppiMQCXRD5pqQNw8kZFv63WTE5oqEH4M0MxE4T3nWJiILxJEifn+67m5qCyR8b4/l
+	 Bfe9j9encIoMw==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B35EWurC1648094
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 3 Dec 2026 13:14:32 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 13:14:32 +0800
+Received: from RTKEXHMBS03.realtek.com.tw (10.21.1.53) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 13:14:32 +0800
+Received: from RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01]) by
+ RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01%9]) with mapi id
+ 15.02.2562.056; Thu, 3 Dec 2026 13:14:32 +0800
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>
+CC: Ping-Ke Shih <pkshih@realtek.com>, "linux-wireless@vger.kernel.org"
+	<linux-wireless@vger.kernel.org>
+Subject: RE: [PATCH rtw-next 2/2] wifi: rtw89: allow AP mode on 6 GHz
+Thread-Topic: [PATCH rtw-next 2/2] wifi: rtw89: allow AP mode on 6 GHz
+Thread-Index: AQHdf/pDYAcGMbvVd0yehgFIRy1gfbdJcZdwgABcR4CAAOAvUA==
+Date: Thu, 3 Dec 2026 05:14:32 +0000
+Message-ID: <f6b5a5193dbb4e08b9bb457b0159aed5@realtek.com>
+References: <20261129120744.88178-1-pepe.schlehofer@gmail.com>
+ <20261129120744.88178-3-pepe.schlehofer@gmail.com>
+ <ff6c7422b44d4b2eaab4b558c00d5b61@realtek.com>
+ <20261202221041.40494-1-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261202221041.40494-1-pepe.schlehofer@gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -95,145 +87,32 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Process the RX URBs in a threaded NAPI poll, so that the receive
-path can take advantage of GRO.
-
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
----
-RFT because the RTL8812AU I have does not enumerate over USB3, so the
-full impact of this patch could not be tested.
-
- drivers/net/wireless/realtek/rtw88/usb.c | 37 +++++++++++++++++++-----
- drivers/net/wireless/realtek/rtw88/usb.h |  4 ++-
- 2 files changed, 32 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
-index ef2a0686b7..a552ccb7fc 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.c
-+++ b/drivers/net/wireless/realtek/rtw88/usb.c
-@@ -673,9 +673,9 @@ static void rtw_usb_tx_kick_off(struct rtw_dev *rtwdev)
- 	queue_work(rtwusb->txwq, &rtwusb->tx_work);
- }
- 
--static void rtw_usb_rx_handler(struct work_struct *work)
-+static int rtw_usb_napi_poll(struct napi_struct *napi, int budget)
- {
--	struct rtw_usb *rtwusb = container_of(work, struct rtw_usb, rx_work);
-+	struct rtw_usb *rtwusb = container_of(napi, struct rtw_usb, napi);
- 	struct rtw_dev *rtwdev = rtwusb->rtwdev;
- 	struct ieee80211_rx_status rx_status;
- 	struct rtw_rx_pkt_stat pkt_stat;
-@@ -685,14 +685,16 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 	u32 max_skb_len = pkt_desc_sz + PHY_STATUS_SIZE * 8 +
- 			  IEEE80211_MAX_MPDU_LEN_VHT_11454;
- 	u32 pkt_offset, next_pkt, skb_len;
--	int limit, ret;
-+	int done = 0, ret;
- 	u8 *rx_desc;
- 
--	for (limit = 0; limit < 200; limit++) {
-+	while (done < budget) {
- 		rx_skb = skb_dequeue(&rtwusb->rx_queue);
- 		if (!rx_skb)
- 			break;
- 
-+		done++;
-+
- 		if (skb_queue_len(&rtwusb->rx_queue) >= RTW_USB_MAX_RXQ_LEN) {
- 			dev_dbg_ratelimited(rtwdev->dev, "failed to get rx_queue, overflow\n");
- 			dev_kfree_skb_any(rx_skb);
-@@ -749,7 +751,7 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 							       &pkt_stat);
- 				rtw_rx_stats(rtwdev, pkt_stat.vif, skb);
- 				memcpy(skb->cb, &rx_status, sizeof(rx_status));
--				ieee80211_rx_irqsafe(rtwdev->hw, skb);
-+				ieee80211_rx_napi(rtwdev->hw, NULL, skb, napi);
- 			}
- 
- skip_packet:
-@@ -762,6 +764,11 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 		else
- 			skb_queue_tail(&rtwusb->rx_free_queue, rx_skb);
- 	}
-+
-+	if (done < budget)
-+		napi_complete_done(napi, done);
-+
-+	return done;
- }
- 
- static void rtw_usb_read_port_complete(struct urb *urb);
-@@ -840,7 +847,7 @@ static void rtw_usb_read_port_complete(struct urb *urb)
- 		} else {
- 			skb_put(skb, urb->actual_length);
- 			skb_queue_tail(&rtwusb->rx_queue, skb);
--			queue_work(rtwusb->rxwq, &rtwusb->rx_work);
-+			napi_schedule(&rtwusb->napi);
- 		}
- 		rtw_usb_rx_resubmit(rtwusb, rxcb, GFP_ATOMIC);
- 	} else {
-@@ -1062,10 +1069,20 @@ static int rtw_usb_init_rx(struct rtw_dev *rtwdev)
- 		return -ENOMEM;
- 	}
- 
-+	rtwusb->netdev = alloc_netdev_dummy(0);
-+	if (!rtwusb->netdev) {
-+		destroy_workqueue(rtwusb->rxwq);
-+		return -ENOMEM;
-+	}
-+
-+	strscpy(rtwusb->netdev->name, "rtw88-usb-rx");
-+	rtwusb->netdev->threaded = 1;
-+	netif_napi_add(rtwusb->netdev, &rtwusb->napi, rtw_usb_napi_poll);
-+	napi_enable(&rtwusb->napi);
-+
- 	skb_queue_head_init(&rtwusb->rx_queue);
- 	skb_queue_head_init(&rtwusb->rx_free_queue);
- 
--	INIT_WORK(&rtwusb->rx_work, rtw_usb_rx_handler);
- 	INIT_WORK(&rtwusb->rx_urb_work, rtw_usb_rx_resubmit_work);
- 
- 	for (i = 0; i < RTW_USB_RX_SKB_NUM; i++) {
-@@ -1093,6 +1110,10 @@ static void rtw_usb_deinit_rx(struct rtw_dev *rtwdev)
- {
- 	struct rtw_usb *rtwusb = rtw_get_usb_priv(rtwdev);
- 
-+	napi_disable(&rtwusb->napi);
-+	netif_napi_del(&rtwusb->napi);
-+	free_netdev(rtwusb->netdev);
-+
- 	skb_queue_purge(&rtwusb->rx_queue);
- 
- 	destroy_workqueue(rtwusb->rxwq);
-@@ -1456,7 +1477,7 @@ void rtw_usb_disconnect(struct usb_interface *intf)
- 	rtwusb = rtw_get_usb_priv(rtwdev);
- 
- 	rtw_usb_cancel_rx_bufs(rtwusb);
--	cancel_work_sync(&rtwusb->rx_work);
-+	napi_synchronize(&rtwusb->napi);
- 
- 	rtw_unregister_hw(rtwdev, hw);
- 	rtw_usb_deinit_tx(rtwdev);
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.h b/drivers/net/wireless/realtek/rtw88/usb.h
-index 04f835ea28..9a6e205e19 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.h
-+++ b/drivers/net/wireless/realtek/rtw88/usb.h
-@@ -84,8 +84,10 @@ struct rtw_usb {
- 	struct rx_usb_ctrl_block rx_cb[RTW_USB_RXCB_NUM];
- 	struct sk_buff_head rx_queue;
- 	struct sk_buff_head rx_free_queue;
--	struct work_struct rx_work;
- 	struct work_struct rx_urb_work;
-+
-+	struct net_device *netdev;
-+	struct napi_struct napi;
- };
- 
- static inline struct rtw_usb_tx_data *rtw_usb_get_tx_data(struct sk_buff *skb)
-
-base-commit: f496c65cc2870f2342ff37736dd31d0748588c72
--- 
-2.53.0
-
+Sm9zZWYgU2NobGVob2ZlciA8cGVwZS5zY2hsZWhvZmVyQGdtYWlsLmNvbT4gd3JvdGU6DQo+IA0K
+PiA+IENvdWxkIHlvdSByZXVzZSByZWdfNmdoel9wb3dlciBmb3IgQVAgbW9kZSA/DQo+IA0KPiBZ
+ZXMsIHYyIGRyb3BzIGFwX3JlZ19wb3dlci4NCj4gDQo+ID4gR2l2ZW4gdGhhdCBvdXIgcDJwIGhh
+cyBubyBoZSBjYXAsIHdvdWxkIHRoaXMgY2FzZSByZWFsbHkgaGFwcGVuID8NCj4gDQo+IFllcy4g
+V2l0aG91dCB0aGUgY2hlY2ssIHdwYV9zdXBwbGljYW50IHN0YXJ0cyBhIFAyUCBncm91cCBvbiA2
+IEdIeg0KPiAocDJwX2dyb3VwX2FkZCBmcmVxPTU5NzUgaGUgYWxsb3dfNmdoeikgYW5kIHRoZSBH
+TyBiZWFjb25zLiBBIHBob25lDQo+IHRoYXQgam9pbnMgaXQgZ2V0cyBubyBIRSwgdGhlIEdPIHNl
+bmRzIHRvIGl0IGF0IDU0IE1iaXQvcy4gV2l0aCB0aGUNCg0KR290IGl0Lg0KDQo+IGNoZWNrIFNU
+QVJUX0FQIGZhaWxzIHdpdGggLUVPUE5PVFNVUFAsIGFzIGJlZm9yZSB0aGlzIHBhdGNoLiBJIHdv
+dWxkDQo+IGtlZXAgaXQsIGJ1dCBJIGNhbiBkcm9wIGl0IGlmIHlvdSBwcmVmZXIuDQoNCkNvdWxk
+IHlvdSBhZGQgYSBwYXRjaCB0byBtb2RpZnkgcnR3ODlfaW5pdF9oZV9laHRfY2FwIGZpcnN0ID8N
+CkZvciBleGFtcGxlOg0KICAgIFsuLi5dDQogICAgICAgIHUxNiB0eXBlc19tYXNrOw0KDQogICAg
+ICAgIHN3aXRjaCAoaWZ0eXBlKSB7DQogICAgICAgIGNhc2UgTkw4MDIxMV9JRlRZUEVfU1RBVElP
+TjoNCiAgICAgICAgICAgIHR5cGVzX21hc2sgPSBCSVQoTkw4MDIxMV9JRlRZUEVfU1RBVElPTikg
+fA0KICAgICAgICAgICAgICAgICAgICAgICBCSVQoTkw4MDIxMV9JRlRZUEVfUDJQX0NMSUVOVCk7
+DQogICAgICAgICAgICBicmVhazsNCiAgICAgICAgY2FzZSBOTDgwMjExX0lGVFlQRV9BUDoNCiAg
+ICAgICAgICAgIHR5cGVzX21hc2sgPSBCSVQoTkw4MDIxMV9JRlRZUEVfQVApIHwNCiAgICAgICAg
+ICAgICAgICAgICAgICAgQklUKE5MODAyMTFfSUZUWVBFX1AyUF9HTyk7DQogICAgICAgICAgICBi
+cmVhazsNCiAgICAgICAgZGVmYXVsdDoNCiAgICAgICAgICAgIGNvbnRpbnVlOw0KICAgICAgICB9
+DQogICAgWy4uLl0NCiAgICAgICAgaWZ0eXBlX2RhdGFbaWR4XS50eXBlc19tYXNrID0gdHlwZXNf
+bWFzazsNCiAgICBbLi4uXQ0KDQpUaGVuIGFmdGVyIHlvdSB0cnkgR08gb24gNkdIeiBhZ2FpbiBh
+bmQgY29uZmlybSB0aGluZ3MgYXJlIHJlc29sdmVkLA0KeW91IGNhbiBkcm9wIHRoZSBQMlAgY2hl
+Y2sgaW4gdGhpcyBvbmUuDQoNCj4gDQo+ID4gRm9yIEFQIG1vZGUsIGdldCBwb3dlcl90eXBlIGZy
+b20gcnR3ODlfYXBfNmdoel9wb3dlcl90eXBlKCkgaGVyZS4NCj4gPiBBbmQgZGVhbCB3aXRoIGFu
+b3RoZXIgc3ViLWZ1bmN0aW9uIGluIHJ0dzg5X3JlZ182Z2h6X3JlY2FsYygpIGZvciBBUCBtb2Rl
+Lg0KPiA+IFRoZW4sIHJlcGxhY2UgcnR3ODlfYXBfNmdoel9wb3dlcl91cGRhdGUgd2l0aCBydHc4
+OV9yZWdfNmdoel9yZWNhbGMoKS4NCj4gDQo+IE9LLCB2MiBkb2VzIHRoYXQuIEkgd2lsbCBzZW5k
+IGl0IG9uY2UgdGhlIFAyUCBjaGVjayBpcyBzZXR0bGVkLg0KPiANCj4gSm9zZWYNCg==
