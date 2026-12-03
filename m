@@ -1,114 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272652;
-	b=Y9EMA+RXyWzg6/OidWjvuJ33leoBawE8zRtGdVUHY13ySGevTHyOYKkhG/gh0RgamCsO
-	 96A+sH0My4CfLvnguNYu+6HklayHLbU4kJe+e4WnsBbsxxUR6IhN8il7JlJ/iz1++FNvB
-	 gfXGvJv4i0RyqbXpltQYCymSl+n5erS3+S242E4KySAxTSVvlabXNcZkRKM6LVLayB1SD
-	 0XKxkFd3UyD6TU4le8F9P1AZ3e4D840TlCX0+z59uT/EMXEXHnv7OJStLK+cP77O3c9m+
-	 aiz8+R4DU6Xo/Vm6aSBz/4KNSbXFMHvyINomKNL5ndJMoZVIIF0QxjN0elZYqMJAFxg==
+	t=1796272656;
+	b=3ToOzXTo7ZbVz9KtsLi/3qe1jID4KYj/pmefsECxtUmux9kJeetjfpyUfC+MPBAghdNd
+	 XnifdB+dAIIJ4NzfealFstF8h9djA9ecyueMS9TC9Xe6ks4A2sYNH0XOg1zvrKm9r1SrK
+	 wuN4Pl5UCEq2r6X0uWD1Lnq4jRyACAPAtezvbUFwprOGOMYLuSlC7rJVbfjz7KtcKgvWx
+	 2fjHpcDnpopRMsJliCnhEBVcuODFeY2GsjpCgcOCGBqYYD0tDuTjQ0LqgUZxzjitapmY+
+	 tB/ckw39PhS/XA1WSUz4BAEZz13U22xzQeQ2tizB7TAQnCpAzRFs0eRuJ1LKOX2J8hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272656;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=02OU1zG8oYMCqLukJuIg5NVoAY/lrQizELZ6rhKS7a0=;
-	b=nO7TOXlpCurKiMMyux4+uwrbibbOT6WgJO0G4fOKptyFMj+9s7RhE2GyCvv/OydqCmEc
-	 O21BfaLbdAPbp0mqn6qN5/r8zeyaNiavuZTspw+19Nrkv4LBshTb3zfWq9/t6lDxnjAXy
-	 lw0vCRX67HyMAqD/psbvY6lKBAT77SJh0uitQWaLIedU0XkFwX/PtbeIK3xkaq1PM2iuR
-	 5tucDUq8NGhdqBSP3artakHKgZSdT7d1bRs59jix7C/294D1IkbST7Q/P1eNY4vTfzTOa
-	 oewZHpBbved8sePtQY5kUfWU7jHJ1DMlpUHglpoKZQSnTsV7FbCV/D9gu330P7yywLQ==
+	bh=T1Jx35JJsJay7Cy0d/WsJgtMXzxFjPSWeoUTKMPAivY=;
+	b=W1DFMqMJfgv5+xoM/z6+7oyzqxdPgNMAaZog52/90be3fR8HTpsPpAUuzrPCGgmKRxQt
+	 8TZyFozyqqeThYRvjypbEUtw4A9/yBx8gGnisAX043ZLNk33zKzqF5ZoOmhDlQ4OmHrTN
+	 xewaGNpc0lp+2fwEU9HNreeAfeUH7s21/H9WFoBkXEXNGObajEYhOL7ZDUFmAOTjXcAFv
+	 VO7a3hmUeZ8FBDhjXie7AwOS1eMNEi1WI1bqs7qP4JeqRmZgYGuayknZGYucP7h/ipt3o
+	 G+liLCTrWy59csaaM2WkT4yPIVfy7IgfN3ou7ysy/6VHll06uKnfOvpAW4rqOPw+tDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JqLiIRnL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KoQU9NQp;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LBzrtF5S;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QNV+7JdN;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729A7606A322
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 04:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729A7606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82977606A32C
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 04:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82977606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JqLiIRnL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KoQU9NQp
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3367D12090179
-	for <linux-wireless@vger.kernel.org>; Thu, 3 Dec 2026 04:37:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LBzrtF5S;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QNV+7JdN
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B335wnM1713164
+	for <linux-wireless@vger.kernel.org>; Thu, 3 Dec 2026 04:37:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=02OU1zG8oYM
-	CqLukJuIg5NVoAY/lrQizELZ6rhKS7a0=; b=JqLiIRnLmAdjqvYnnjKRnA/Ncdq
-	IQqk0yEV/FCPmCmMXlwA6k6afvgaMrmQ3LMkw+3pYckdqGzKqz1mosOnDAE7qW0R
-	V5sYv5RuY+h/ccGXhRD/Wnz2feraenglK4nvTy/g8Neo8ABMqToKdQBFhdTW3VHj
-	ju6PCEHImRr8P5XGatMJxTYJM+bbX4+MYnt+y28VP7gezdZIgg48O73crDyxKPWd
-	Rs2WKroHSxQ2PrGkHFWfp8jldSHZRiZOEkb7HDHIm2Hx/uH9jsFXDKOMVgyYR9d+
-	G7eZqe9GIX/sA2wWtYRB34j6wZtcRgnrX30Sifivo5VrBJBfD8unf4LUdUg==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a3vae-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=T1Jx35JJsJa
+	y7Cy0d/WsJgtMXzxFjPSWeoUTKMPAivY=; b=LBzrtF5S+pZj5P4CJBi63B6zswE
+	2ldVzJdZ/t/YEvsHpARgLzhZj5dVYgCiJwUXRRUFGJjJyNK08P21l4VGmmmhf0f9
+	waXmjzpTXYjCQgIVv3XeJniDG9YgA46wZbOr5HyClLPVFK3IyFE09+73+mx0y5eF
+	EVA4Xnsb2T6uPuvm+TlUvtiQtw+v7v4LRPvnof1Eb6wZfw67HXGG8kh1AJVY+S0i
+	FACiLuS/2fGWQc6k9zilmbvkfVKNOlhd8R8qZ2h5nPJ7rOve9pnE74g2hcsK898T
+	E7wjxMYt9eKcdVtp/pVVEN32drnBMfNgvBOqV+LEJXVV8ttoeLGlq0ZyOHA==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahbx45sp-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 04:37:31 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386c3309469so12201905eec.0
-        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 20:37:31 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 04:37:34 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so12201955eec.0
+        for <linux-wireless@vger.kernel.org>; Wed, 02 Dec 2026 20:37:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796272651; x=1796877451; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796272654; x=1796877454; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=02OU1zG8oYMCqLukJuIg5NVoAY/lrQizELZ6rhKS7a0=;
-        b=KoQU9NQp3lp/3v4ZhLvb67p6fCObXorLhhQsebMUrUNr61/vE2Mtq8JPPsmP4O4CUn
-         M/7svX5bihJh0OVUzMtAeDePN8moXlYE7O8BWqoc8SxP6eFkZ30Su85XJhnXZcSeAO0z
-         g/i3kJwP2fpP5/DQsLjsMBX4FUMPEjqSUP6TarxzbWTgo7S276hGd20X2lMJc39wSG4B
-         ODKkuy3jUgZpYFBs4wopotfGYOYdUK4xTu4q7/hqMc4ETLgRHMjujRkZ6sKjhhH0Qn4Y
-         Z3/QWqo4qTDBzfu3f0AWlX8n9l1mfVW6h2Jv5BYNpHkYVDv4pf2I4oYWETqFGPfDVS9R
-         mh7A==
+        bh=T1Jx35JJsJay7Cy0d/WsJgtMXzxFjPSWeoUTKMPAivY=;
+        b=QNV+7JdNYHRDLIMs3bXbywLwR+tADsW5eJpeCNFWN5GsIrBKpfZ5AGeesX8hvKXPeR
+         R5t9YJ2Hq79RhWebrghKsClzsO6urCRoASAfOk3XshYUkBASYq3ibVsxGm90jwTCKF8w
+         Z9tvyu27Fh3N5+GS8gHqZIp/03dvauxwy3TKfWiP6huCR6o5ic5wSGZmtiwEh3jjstgR
+         r6L7A8EubVyAD/b+/3YBcRXZzE5fhzikk6wFKnBCiCBV/EYYN0FXRb+D+sSoa6b+CDV2
+         uRSXciXZWgJBUzKoKLk4PFSyiJXSUQO1K27TpWhyoHUoYbbC6sfHWeW2hXHtW69+Y0s0
+         yH0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796272651; x=1796877451;
+        d=1e100.net; s=20260707; t=1796272654; x=1796877454;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=02OU1zG8oYMCqLukJuIg5NVoAY/lrQizELZ6rhKS7a0=;
-        b=PJ5Nrekiq/qyobeKU8xDrOwKyw5uHoB1+uQqGFLpB9SJ9Ba2k6jkCE+q7MX1oHdf1s
-         oNwLLEyh3BmNtWTok7SCmuAOvlqAJQeSMh4+95N8Luf7/f5ZGtyo41kqKbuV0ZKrkifW
-         y805n8/nFilw3Szk/Z9vNj+8agSMeX6mjOotmRnEEqNjGFSd3S2038M8mruauO9uExEA
-         HlI/kq0wQFQeM911jN0a5fOS8eqiuqjJ4kwi1Qn3z74UkWwhd6XQ3jh4TM7KYYFONU3k
-         uSpRdu5oeWSvc5XdHXL4HMQFFrf6DZSWB8xnqXQ+/O8KQFx8T/tJMikc2HyP2ZjBIbvY
-         UMrQ==
-X-Gm-Message-State: APuU4Z+T1S8EUcNfVrjjDH4OKOfWeZ7qxuwMX3CW+2yDKc6qnVIociAg
-	MwQFukgfkLQmUGCQKDtsWl1V5oNiC/stA2ARDGNU6Ko/FpwO684gF2XqyyUsO/H+WxRJObKQwn5
-	yn2LWzFVHtO2k2y29UR/PPsAGSb8Zb+qMBH98b2Z25uvIMfuZ8l0RoQOPP+VzklFUXhFElQ==
-X-Gm-Gg: AZFdTZfIonG4zhhSSqxI/auJeSSOXAkwW0iisdN5RpyNWp9RAJhGb5AVxrg2eUOGKMI
-	7FOQ0wEwP9Q6TJ2zyYU0Fjz+KttPSyYmAsgE561QCaheJAHyu81BTTuT4QG5oZEMUZWAL9AQBKW
-	obkRMrwMgzkeJyxTKNez9vyH7BLO/VRVjoTkFKppECVc0XVPgAxmkw2XzBNhb83aN9+wNlrvZvB
-	8Ri10yWaUiuPlpjjoNe6OE7IloNTaV9Xg75h00f7aWHSLQB4lUHLAma/P5iun4srea0T7stnnWC
-	H/mUJao/6BltXWjS/rZNOhrjD8iX1JRLlFKPF9LvK48FsxRoiuYrISlXCYhRiCmoDj8gBQprZz3
-	tj/auG3clMrrEjklBPtMlC9746xcT7aT8fLMS2gDmEhkV/WKbJEdxCVVV8P7xxskmJitHSzC5jt
-	skjzGh7MY/ZTVW+xSE6eJ9QfoWzWhcTdozYFV1AVYmSlFzoO44iRd9FMeMhrGOf1nOPrQqINx1P
-	vksBKU=
-X-Received: by 2002:a05:7301:78d:b0:385:bc4e:dbbf with SMTP id 5a478bee46e88-385bc4ee6c2mr38972385eec.37.1796272651030;
-        Wed, 02 Dec 2026 20:37:31 -0800 (PST)
-X-Received: by 2002:a05:7301:78d:b0:385:bc4e:dbbf with SMTP id 5a478bee46e88-385bc4ee6c2mr38972367eec.37.1796272650497;
-        Wed, 02 Dec 2026 20:37:30 -0800 (PST)
+        bh=T1Jx35JJsJay7Cy0d/WsJgtMXzxFjPSWeoUTKMPAivY=;
+        b=WusNilYyKOR56oiJRGlsxto/101k25QoinJN6zwRT2nz4/JzwjEpn4iaPrXBpHZo1a
+         guxm8d5F8PtU8isEcpEfdEFO0MpGNdTe74vNurF96lfejWRxa/KC8nHgS16sAz7QgvxO
+         cd8Af1dtk0yWPK3JG8JHvJkxBBOhy1OkhPIzb9vRpbCR3TCWlXeOr3/wf0kaOn3PInUl
+         IWcRpllIfbLwReuBKAoIIKVVjpUR9tr8EeQSlqLrz+FxXupaXm/lI12Gg9mLJwLlW/L6
+         rFM3kxWQ4bcG9kkPk+zoWI5OCLfA1V5nmAw9id2J6pHABhxos50CKlEJ+5dkzLqPDmL+
+         MhDQ==
+X-Gm-Message-State: APuU4Z98VoS9zsEP+KmnG50HJ8ql85UJMsfPa8JTk0g8UHHx9a9Evmen
+	AHjSEgeEdq1bPsilFv8ZfanA7xn2fGncM9VYoJb/TC/lApllqJ8AWEVwwQNkHkMVJ+2277MCbK6
+	730MKdYokINqDvQCFVGYfmOTcCSrn0REJ1JkL/m+uSXJ7QPBlCwCiISH9F7OhK6d/VLESuA==
+X-Gm-Gg: AZFdTZesN6zx/3lXTDAG1u5iZg6lLy9hpMeAJHiUAa8qzqWL6gZp2oQXMIEbZHehbm7
+	7p8A8TJTZeTSNm2Jtv9R86rVjvemWPcsiS4vP4nbaJHqloWk79yw4lDLdPvCnM23LBSErAvjk1g
+	TWyE8JFOW9uBWSPe2iZNQonbjIlK+b9NPT0WUTWyAgTCui09UPo4s22eMV81GwLl08gXvLYKO4A
+	Ou7nDn416lkR3DvAE2XJ8P/sKM9O49cQuiaI/pEYyS8iZFj19WrwIFdhMYy7TqiealgMsrwsvGN
+	sc7N9OV2XsAul12B3hvSi9hPxhNZd/gQVyWOnSSPn036AVPexLe4ZFCPUOG+6s9pVE2iY0kO2+F
+	tvV+gDZhJ6Rp9KnipSoSfJiGpIIB/Nj/ThGVA1uKLnIsZrZnJf+RrembCzW4kKHO1t5YI+X49qU
+	XccV9Jy3ht+mBsofifAsx9AqYz+BQrmzYYa2GEqxPlJZIMV0Og2Y+O8n8P3aCL6S0FHnS1n7BnY
+	nBDkJE=
+X-Received: by 2002:a05:7300:51d3:b0:387:217d:98d with SMTP id 5a478bee46e88-387217d0b6fmr7518711eec.32.1796272653817;
+        Wed, 02 Dec 2026 20:37:33 -0800 (PST)
+X-Received: by 2002:a05:7300:51d3:b0:387:217d:98d with SMTP id 5a478bee46e88-387217d0b6fmr7518688eec.32.1796272653076;
+        Wed, 02 Dec 2026 20:37:33 -0800 (PST)
 Received: from hu-srirrama-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm138718953eec.21.2026.12.02.20.37.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm138718953eec.21.2026.12.02.20.37.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 20:37:30 -0800 (PST)
+        Wed, 02 Dec 2026 20:37:32 -0800 (PST)
 From: Sriram R <sriram.ramachandran@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org,
         Ramya Gnanasekar <ramya.gnanasekar@oss.qualcomm.com>,
         Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Subject: [PATCH ath-next 08/10] wifi: ath12k: Authorize AP self peer and use correct peer auth mode
-Date: Thu,  3 Dec 2026 10:07:03 +0530
-Message-Id: <20261203043705.2936613-9-sriram.ramachandran@oss.qualcomm.com>
+Subject: [PATCH ath-next 09/10] wifi: ath12k: Add WMI peer assoc queue parameter support for Wi-Fi 8
+Date: Thu,  3 Dec 2026 10:07:04 +0530
+Message-Id: <20261203043705.2936613-10-sriram.ramachandran@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
 References: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
@@ -122,43 +122,50 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: bVxf3vyst68j-vLsnmMb8kkd2xxPcAHi
-X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b10f20b cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Authority-Analysis: v=2.4 cv=K5+3jCWI c=1 sm=1 tr=0 ts=6b10f20e cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=rfQJETCESuoOgqpPJrMA:9 a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAxOCBTYWx0ZWRfX2i34yRExs5vM
- kCKad8VfQGvTu4SvRAQnI/00hMAii/YKd5k+PP4TQJLcSxybSo/GGUA4eVf5M+CKRW9XSKG04N3
- 70zsI1Sj/MkSpBZfuYWm4FcHYMJTxpe5KlVBFPlMJwcsw4Lkpw1d7XNjof/A+IaaQGo/ag1VBnn
- 2G14QpjpWZ79XgIHtEJHb+NqXvq17G/D/AV4zW06XxSU3U6iK2p9pIRK9y+c2jthmTeNOUdkKdl
- gn73nTH2fkSprpXLPvIalvJ7nA1UwfPXa5lBcIQzBbYAs/WDAXPkGAISX3BaSAUNpG0+Lc4btMq
- 6KRuURinMUivxXDb24fYFVNS2Pn9W+F+UX4sOFeIpfR8n9ikafnNsNHDCuO0WIsJA3V9KrKVU5j
- +ZquMJIgb+Pmepsret/gRJsufAfjv8PZt7uV5ZxO6N9Jn6Cu2pgnUfjMmbDijcfk3sREeRMwWTi
- v6U3YcriOImTkM7PJDg==
-X-Proofpoint-GUID: bVxf3vyst68j-vLsnmMb8kkd2xxPcAHi
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAxOCBTYWx0ZWRfX0aVv0yHRI69w
- HCrazqGtuHdbtwzJ1rU3obgd1S1JL6l0227TriHDrOdd/Vp1NKvWyeNIKho0DoZQE6ZUMuKKUJp
- J57XMpVMWj/m/aGAWrynJU2zBfDiIeg=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=sEqp7CLeXi014N-kRNgA:9 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-GUID: l3abG1GO2dJCgF9UhMqMYfhA-NVU34qN
+X-Proofpoint-ORIG-GUID: l3abG1GO2dJCgF9UhMqMYfhA-NVU34qN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAxOCBTYWx0ZWRfX/U4B24eli9uB
+ idEwAsV1BkO3r/ElkgndN8gmQN8ro6XCFoQk8I62X76MIKw4d46g9wydySHJXphnS6q8LaiKtFU
+ rfjAM8Na6Sz2+mb/TawjttygW8hK/bs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAxOCBTYWx0ZWRfX5+3fEBZS6fMW
+ c57hlp/WQtzKkZo3w5l7K18VQ+dM54EZEgHu/c6VtL1LNk2fYjdgKW5pcz/nRVSd86kSGyo9iqf
+ deIfbpsLMkpFA/T7EqOoe/cmH+XPXueOB387sZ9tiRuJXcrwUoranZivsA8UUst4py8pqYVS2aF
+ 2fQDU0hId070CEMkWWRuTrLyKkYwrKz2uO8AHfkX+k0H3kaKMPJm2NxugNsPN4LlyeYz3mDyi2F
+ XT/9F4vdyl1f/YhnxpgiKXpFQS05niPz9HhEOS8ytxtJ4MsoiBSJo3Bw2LfZCYSGEDaPKmg7M60
+ /QrKg5Kh7qFqLQfBmaLOxuw3CMpoPlRUFpwXbVBK57YoI1Rdog9RLcoKcd4lwkDzkzAwNQ6sgF9
+ 94gEjfojo/aSIFw+VgivFH6curlPEsTo6MuORjBvbCwT/YOAUBSBrw+bXqzTQWKq8n86pztw5Df
+ D/daQizPN+harUAXxLg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-03_01,2026-12-02_07,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
- phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
+ priorityscore=1501 clxscore=1015 phishscore=0 spamscore=0 impostorscore=0
+ malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030018
 
 From: Ramya Gnanasekar <ramya.gnanasekar@oss.qualcomm.com>
 
-AP vdevs rely on a self peer entry in firmware, but that peer is
-not explicitly authorized. Wi-Fi 8 firmware requires the host to
-explicitly authorize the self peer before traffic can flow.
+In the Wi-Fi 8 architecture, firmware no longer self-allocates
+management frame flow queues. The host driver is responsible
+for allocating these queues and providing their details
+to firmware through new TLVs appended to WMI_PEER_ASSOC_CMDID.
 
-Authorize self peer based on the AP mode during vdev bringup sequence
-and abort vdev-up on authorization failure rather than continuing with
-an unauthorized self peer. This is a no-op in Wi-Fi 7 firmware when
-sent to the self peer.
+Add support for passing the following queue parameters during peer
+association:
+
+  - management MPDUQ parameters containing the queue address and PN
+    counter address
+  - management MSDUQ parameters containing the queue address, link ID
+    and management flow type (one per MLO link)
+  - HOL (Head-of-Line) queue parameters containing the dedicated HOL
+    TID, peer ID, MSDU and MPDU queue types, corresponding queue
+    addresses and PN counter address
 
 Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
@@ -167,97 +174,290 @@ Signed-off-by: Ramya Gnanasekar <ramya.gnanasekar@oss.qualcomm.com>
 Co-developed-by: Sriram R <sriram.ramachandran@oss.qualcomm.com>
 Signed-off-by: Sriram R <sriram.ramachandran@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/core.h |  1 +
- drivers/net/wireless/ath/ath12k/mac.c  | 33 ++++++++++++++++++++++++++
- drivers/net/wireless/ath/ath12k/wmi.h  |  5 ++++
- 3 files changed, 39 insertions(+)
+ drivers/net/wireless/ath/ath12k/wmi.c | 151 +++++++++++++++++++++-----
+ drivers/net/wireless/ath/ath12k/wmi.h |  66 +++++++++++
+ 2 files changed, 190 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index 04faee8ac057..1945eb1415fb 100644
---- a/drivers/net/wireless/ath/ath12k/core.h
-+++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -339,6 +339,7 @@ struct ath12k_link_vif {
- 	int txpower;
- 	bool rsnie_present;
- 	bool wpaie_present;
-+	bool self_peer_authorized;
- 	u8 vdev_stats_id;
- 	u32 punct_bitmap;
- 	u8 link_id;
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index e9d337b54316..c2e6e9601092 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -1897,6 +1897,32 @@ static int ath12k_mac_setup_bcn_tmpl(struct ath12k_link_vif *arvif)
- 	return ret;
- }
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index c07fa37d1c0c..3c160e41c110 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -2319,6 +2319,9 @@ int ath12k_wmi_send_peer_assoc_cmd(struct ath12k *ar,
+ 	struct ath12k_wmi_eht_rate_set_params *eht_mcs;
+ 	struct wmi_peer_assoc_mlo_params *ml_params;
+ 	struct wmi_peer_assoc_mlo_partner_info_params *partner_info;
++	struct wmi_peer_assoc_msduq_params *msduq_params;
++	struct wmi_peer_assoc_mpduq_params *mpduq_params;
++	struct wmi_peer_assoc_holq_params *holq_params;
+ 	struct sk_buff *skb;
+ 	struct wmi_tlv *tlv;
+ 	void *ptr;
+@@ -2346,6 +2349,23 @@ int ath12k_wmi_send_peer_assoc_cmd(struct ath12k *ar,
+ 	else
+ 		len += (2 * TLV_HDR_SIZE);
  
-+static int ath12k_mac_authorize_self_peer(struct ath12k_link_vif *arvif)
-+{
-+	struct ath12k *ar = arvif->ar;
-+	enum wmi_peer_authorize_mode mode;
-+	int ret;
++	/* TTLM placeholder TLV (zero-length; non-MLO has no TTLM entries) */
++	len += TLV_HDR_SIZE;
 +
-+	if (arvif->self_peer_authorized)
-+		return 0;
++	/* Operating mode dummy TLV */
++	len += TLV_HDR_SIZE;
 +
-+	if (arvif->rsnie_present || arvif->wpaie_present)
-+		mode = WMI_PEER_AUTHORIZE_MODE_SECURED;
++	if (arg->flowq_args.enabled)
++		len += TLV_HDR_SIZE + sizeof(*mpduq_params) + TLV_HDR_SIZE +
++		       (arg->flowq_args.num_links * sizeof(*msduq_params));
 +	else
-+		mode = WMI_PEER_AUTHORIZE_MODE_OPEN;
++		len += (2 * TLV_HDR_SIZE);
 +
-+	ret = ath12k_wmi_set_peer_param(ar, arvif->bssid, arvif->vdev_id,
-+					WMI_PEER_AUTHORIZE, mode);
-+	if (ret) {
-+		ath12k_warn(ar->ab, "unable to authorize self peer %pM vdev %d: %d\n",
-+			    arvif->bssid, arvif->vdev_id, ret);
-+		return ret;
++	if (arg->holq_args.enabled)
++		len += TLV_HDR_SIZE + sizeof(*holq_params);
++	else
++		len += TLV_HDR_SIZE;
++
+ 	skb = ath12k_wmi_alloc_skb(wmi->wmi_ab, len);
+ 	if (!skb)
+ 		return -ENOMEM;
+@@ -2548,39 +2568,116 @@ int ath12k_wmi_send_peer_assoc_cmd(struct ath12k *ar,
+ 	tlv->header = ath12k_wmi_tlv_hdr(WMI_TAG_ARRAY_STRUCT, len);
+ 	ptr += TLV_HDR_SIZE;
+ 
+-	if (len == 0)
+-		goto send;
++	if (len) {
++		for (i = 0; i < arg->ml.num_partner_links; i++) {
++			u32 cmd = WMI_TAG_MLO_PARTNER_LINK_PARAMS_PEER_ASSOC;
+ 
+-	for (i = 0; i < arg->ml.num_partner_links; i++) {
+-		u32 cmd = WMI_TAG_MLO_PARTNER_LINK_PARAMS_PEER_ASSOC;
++			partner_info = ptr;
++			partner_info->tlv_header =
++				ath12k_wmi_tlv_cmd_hdr(cmd, sizeof(*partner_info));
++			partner_info->vdev_id =
++				cpu_to_le32(arg->ml.partner_info[i].vdev_id);
++			partner_info->hw_link_id =
++				cpu_to_le32(arg->ml.partner_info[i].hw_link_id);
++			partner_info->flags = cpu_to_le32(ATH12K_WMI_FLAG_MLO_ENABLED);
++
++			if (arg->ml.partner_info[i].assoc_link)
++				partner_info->flags |=
++					cpu_to_le32(ATH12K_WMI_FLAG_MLO_ASSOC_LINK);
++
++			if (arg->ml.partner_info[i].primary_umac)
++				partner_info->flags |=
++					cpu_to_le32(ATH12K_WMI_FLAG_MLO_PRIMARY_UMAC);
++
++			if (arg->ml.partner_info[i].logical_link_idx_valid) {
++				v = cpu_to_le32(ATH12K_WMI_FLAG_MLO_LINK_ID_VALID);
++				partner_info->flags |= v;
++			}
+ 
+-		partner_info = ptr;
+-		partner_info->tlv_header = ath12k_wmi_tlv_cmd_hdr(cmd,
+-								  sizeof(*partner_info));
+-		partner_info->vdev_id = cpu_to_le32(arg->ml.partner_info[i].vdev_id);
+-		partner_info->hw_link_id =
+-			cpu_to_le32(arg->ml.partner_info[i].hw_link_id);
+-		partner_info->flags = cpu_to_le32(ATH12K_WMI_FLAG_MLO_ENABLED);
+-
+-		if (arg->ml.partner_info[i].assoc_link)
+-			partner_info->flags |=
+-				cpu_to_le32(ATH12K_WMI_FLAG_MLO_ASSOC_LINK);
+-
+-		if (arg->ml.partner_info[i].primary_umac)
+-			partner_info->flags |=
+-				cpu_to_le32(ATH12K_WMI_FLAG_MLO_PRIMARY_UMAC);
+-
+-		if (arg->ml.partner_info[i].logical_link_idx_valid) {
+-			v = cpu_to_le32(ATH12K_WMI_FLAG_MLO_LINK_ID_VALID);
+-			partner_info->flags |= v;
++			partner_info->logical_link_idx =
++				cpu_to_le32(arg->ml.partner_info[i].logical_link_idx);
++			ptr += sizeof(*partner_info);
++		}
 +	}
 +
-+	arvif->self_peer_authorized = true;
-+	return 0;
-+}
++	/* TTLM placeholder (zero-length ARRAY_STRUCT; non-MLO has no TTLM entries) */
++	tlv = ptr;
++	tlv->header = ath12k_wmi_tlv_hdr(WMI_TAG_ARRAY_STRUCT, 0);
++	ptr += TLV_HDR_SIZE;
 +
- static void ath12k_control_beaconing(struct ath12k_link_vif *arvif,
- 				     struct ieee80211_bss_conf *info)
- {
-@@ -1914,6 +1940,7 @@ static void ath12k_control_beaconing(struct ath12k_link_vif *arvif,
- 				    arvif->vdev_id, ret);
++	/* Operating mode dummy TLV */
++	tlv = ptr;
++	tlv->header = ath12k_wmi_tlv_hdr(WMI_TAG_ARRAY_STRUCT, 0);
++	ptr += TLV_HDR_SIZE;
++
++	len = arg->flowq_args.enabled ? sizeof(*mpduq_params) : 0;
++	tlv = ptr;
++	tlv->header = ath12k_wmi_tlv_hdr(WMI_TAG_ARRAY_STRUCT, len);
++	ptr += TLV_HDR_SIZE;
++	if (arg->flowq_args.enabled) {
++		mpduq_params = ptr;
++		mpduq_params->tlv_header =
++			ath12k_wmi_tlv_cmd_hdr(WMI_TAG_MGMT_MPDU_FLOWQ_PARAMS, len);
++		mpduq_params->mgmt_mpduq_address =
++			cpu_to_le32(arg->flowq_args.mpduq_args.mgmt_mpduq_address);
++		mpduq_params->pn_addr_39_32 =
++			cpu_to_le32(arg->flowq_args.mpduq_args.pn_addr_39_32);
++		mpduq_params->pn_addr_31_0 =
++			cpu_to_le32(arg->flowq_args.mpduq_args.pn_addr_31_0);
++		ptr += sizeof(*mpduq_params);
++	}
++
++	len = arg->flowq_args.enabled ?
++				(arg->flowq_args.num_links * sizeof(*msduq_params)) : 0;
++	tlv = ptr;
++	tlv->header = ath12k_wmi_tlv_hdr(WMI_TAG_ARRAY_STRUCT, len);
++	ptr += TLV_HDR_SIZE;
++	if (arg->flowq_args.enabled) {
++		for (i = 0; i < arg->flowq_args.num_links; i++) {
++			struct ath12k_wmi_peer_assoc_msduq_arg *msduq;
++			u32 cmd_tag = WMI_TAG_MGMT_MSDU_FLOWQ_PARAMS;
++
++			msduq = &arg->flowq_args.msduq_args[i];
++			msduq_params = ptr;
++			msduq_params->tlv_header =
++				ath12k_wmi_tlv_cmd_hdr(cmd_tag, sizeof(*msduq_params));
++			msduq_params->mgmt_msduq_address =
++				cpu_to_le32(msduq->mgmt_msduq_address);
++			msduq_params->msdu_type =
++				le32_encode_bits(msduq->link_id, WMI_MGMTQ_LINK_ID);
++			msduq_params->msdu_type |=
++				le32_encode_bits(msduq->flow_type, WMI_MGMTQ_MSDU_TYPE);
++			ptr += sizeof(*msduq_params);
+ 		}
++	}
  
- 		arvif->is_up = false;
-+		arvif->self_peer_authorized = false;
- 		return;
+-		partner_info->logical_link_idx =
+-			cpu_to_le32(arg->ml.partner_info[i].logical_link_idx);
+-		ptr += sizeof(*partner_info);
++	len = arg->holq_args.enabled ? sizeof(*holq_params) : 0;
++	tlv = ptr;
++	tlv->header = ath12k_wmi_tlv_hdr(WMI_TAG_ARRAY_STRUCT, len);
++	ptr += TLV_HDR_SIZE;
++	if (arg->holq_args.enabled) {
++		holq_params = ptr;
++		holq_params->tlv_header =
++			ath12k_wmi_tlv_cmd_hdr(WMI_TAG_HOL_MSDU_FLOWQ_PARAMS, len);
++		holq_params->mpduq_msduq_number =
++			le32_encode_bits(arg->holq_args.peer_id, WMI_HOLQ_PEER_ID);
++		holq_params->mpduq_msduq_number |=
++			le32_encode_bits(arg->holq_args.tid, WMI_HOLQ_TID);
++		holq_params->mpduq_msduq_number |=
++			le32_encode_bits(arg->holq_args.mpdu_type, WMI_HOLQ_MPDU_TYPE);
++		holq_params->mpduq_msduq_number |=
++			le32_encode_bits(arg->holq_args.msdu_type, WMI_HOLQ_MSDU_TYPE);
++		holq_params->mpduq_address =
++			cpu_to_le32(arg->holq_args.mpduq_address);
++		holq_params->msduq_address =
++			cpu_to_le32(arg->holq_args.msduq_address);
++		holq_params->pn_addr_39_32 =
++			cpu_to_le32(arg->holq_args.pn_addr_39_32);
++		holq_params->pn_addr_31_0 =
++			cpu_to_le32(arg->holq_args.pn_addr_31_0);
++		ptr += sizeof(*holq_params);
  	}
  
-@@ -1929,6 +1956,12 @@ static void ath12k_control_beaconing(struct ath12k_link_vif *arvif,
- 
- 	ether_addr_copy(arvif->bssid, info->addr);
- 
-+	if (ahvif->vdev_type == WMI_VDEV_TYPE_AP) {
-+		ret = ath12k_mac_authorize_self_peer(arvif);
-+		if (ret)
-+			return;
-+	}
-+
- 	params.vdev_id = arvif->vdev_id;
- 	params.aid = ahvif->aid;
- 	params.bssid = arvif->bssid;
+-send:
+ 	ath12k_dbg(ar->ab, ATH12K_DBG_WMI,
+ 		   "wmi peer assoc vdev id %d assoc id %d peer mac %pM peer_flags %x rate_caps %x peer_caps %x listen_intval %d ht_caps %x max_mpdu %d nss %d phymode %d peer_mpdu_density %d vht_caps %x he cap_info %x he ops %x he cap_info_ext %x he phy %x %x %x peer_bw_rxnss_override %x peer_flags_ext %x eht mac_cap %x %x eht phy_cap %x %x %x peer_eht_ops %x\n",
+ 		   cmd->vdev_id, cmd->peer_associd, arg->peer_mac,
 diff --git a/drivers/net/wireless/ath/ath12k/wmi.h b/drivers/net/wireless/ath/ath12k/wmi.h
-index 5fad7749cd5f..e8c9717ecfbb 100644
+index e8c9717ecfbb..d629db97baf2 100644
 --- a/drivers/net/wireless/ath/ath12k/wmi.h
 +++ b/drivers/net/wireless/ath/ath12k/wmi.h
-@@ -2335,6 +2335,11 @@ enum wmi_peer_param {
- 	WMI_PEER_CHWIDTH_PUNCTURE_20MHZ_BITMAP = 39,
+@@ -2042,6 +2042,9 @@ enum wmi_tlv_tag {
+ 	WMI_TAG_RSSI_DBM_CONVERSION_TEMP_OFFSET_INFO,
+ 	WMI_TAG_HALPHY_CTRL_PATH_CMD_FIXED_PARAM = 0x442,
+ 	WMI_TAG_HALPHY_CTRL_PATH_EVENT_FIXED_PARAM,
++	WMI_TAG_MGMT_MPDU_FLOWQ_PARAMS = 0x514,
++	WMI_TAG_MGMT_MSDU_FLOWQ_PARAMS,
++	WMI_TAG_HOL_MSDU_FLOWQ_PARAMS,
+ 	WMI_TAG_MAC_PHY_CAPABILITIES_EXT2 = 0x526,
+ 	WMI_TAG_PDEV_SET_CUMAC_DEVICE = 0x57A,
+ 	WMI_TAG_PDEV_SET_CUMAC_COMPLETE = 0x57B,
+@@ -2996,6 +2999,36 @@ struct wmi_vdev_create_mlo_params {
+ 	struct ath12k_wmi_mac_addr_params mld_macaddr;
+ } __packed;
+ 
++#define WMI_MGMTQ_LINK_ID	GENMASK(2, 0)
++#define WMI_MGMTQ_MSDU_TYPE	GENMASK(7, 3)
++
++struct wmi_peer_assoc_msduq_params {
++	__le32 tlv_header;
++	__le32 msdu_type;
++	__le32 mgmt_msduq_address;
++} __packed;
++
++struct wmi_peer_assoc_mpduq_params {
++	__le32 tlv_header;
++	__le32 mgmt_mpduq_address;
++	__le32 pn_addr_31_0;
++	__le32 pn_addr_39_32;
++} __packed;
++
++#define WMI_HOLQ_PEER_ID	GENMASK(11, 0)
++#define WMI_HOLQ_TID		GENMASK(16, 12)
++#define WMI_HOLQ_MPDU_TYPE	GENMASK(21, 17)
++#define WMI_HOLQ_MSDU_TYPE	GENMASK(26, 22)
++
++struct wmi_peer_assoc_holq_params {
++	__le32 tlv_header;
++	__le32 mpduq_msduq_number;
++	__le32 mpduq_address;
++	__le32 msduq_address;
++	__le32 pn_addr_31_0;
++	__le32 pn_addr_39_32;
++} __packed;
++
+ #define ATH12K_WMI_FLAG_MLO_ENABLED			BIT(0)
+ #define ATH12K_WMI_FLAG_MLO_ASSOC_LINK			BIT(1)
+ #define ATH12K_WMI_FLAG_MLO_PRIMARY_UMAC		BIT(2)
+@@ -3981,6 +4014,37 @@ struct wmi_rate_set_arg {
+ 	u8 rates[WMI_MAX_SUPPORTED_RATES];
  };
  
-+enum wmi_peer_authorize_mode {
-+	WMI_PEER_AUTHORIZE_MODE_SECURED = 1,
-+	WMI_PEER_AUTHORIZE_MODE_OPEN = 2,
++struct ath12k_wmi_peer_assoc_msduq_arg {
++	u32 link_id;
++	u32 flow_type;
++	u32 mgmt_msduq_address;
 +};
 +
- #define WMI_PEER_PUNCTURE_BITMAP		GENMASK(23, 8)
++struct ath12k_wmi_peer_assoc_mpduq_arg {
++	u32 mgmt_mpduq_address;
++	u32 pn_addr_31_0;
++	u32 pn_addr_39_32;
++};
++
++struct ath12k_wmi_peer_assoc_flowq_arg {
++	bool enabled;
++	u8 num_links;
++	struct ath12k_wmi_peer_assoc_msduq_arg msduq_args[ATH12K_WMI_MLO_MAX_LINKS + 1];
++	struct ath12k_wmi_peer_assoc_mpduq_arg mpduq_args;
++};
++
++struct ath12k_wmi_peer_assoc_holq_arg {
++	bool enabled;
++	u32 peer_id;
++	u32 tid;
++	u32 mpdu_type;
++	u32 msdu_type;
++	u32 mpduq_address;
++	u32 msduq_address;
++	u32 pn_addr_31_0;
++	u32 pn_addr_39_32;
++};
++
+ struct ath12k_wmi_peer_assoc_arg {
+ 	u32 vdev_id;
+ 	u32 peer_new_assoc;
+@@ -4053,6 +4117,8 @@ struct ath12k_wmi_peer_assoc_arg {
+ 	bool is_assoc;
+ 	struct peer_assoc_mlo_params ml;
+ 	bool eht_disable_mcs15;
++	struct ath12k_wmi_peer_assoc_flowq_arg flowq_args;
++	struct ath12k_wmi_peer_assoc_holq_arg holq_args;
+ };
  
- enum wmi_slot_time {
+ #define ATH12K_WMI_FLAG_MLO_ENABLED			BIT(0)
 -- 
 2.34.1
 
