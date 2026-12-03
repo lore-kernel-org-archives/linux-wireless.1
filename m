@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796328870;
-	b=bnNxloQRj4EZxAftn7SB9/8sC3RXAh3oHMKstuqaq7r22ksFsjLeaPq665demuAFQQqz
-	 1t5pQnY3+VuyTP9uPSaWqf+ZfCv0GaOvMjAqk21yvRwISDT1MRvd6LOMY5oPrLsAej5VO
-	 2iLAngSM5fcjvrMzEA2CFNJn1CZTHig9rZfAmp6TBNEePi1DxJQ7y+bSMtVFQEoUb7wDt
-	 4y7AvGskdS+p+Gw9fbkNSttNxqUNGxQJ5/cJ8HhZC67BHnWkSe7a7hjVgUt2qsrX5YooL
-	 mp6LLfVMJ4or0TmIpy7iHeOSqaAjDSEofEWBPb52b1GiYo1Uw0PKDUiueGahxIaSYdQ==
+	b=B64lsSrt5HKvcz7VSA0Z2oJzY6p/Db/KIk7EvphVvu4qy5h7vLMEDr4/DHLFwgRmxWzP
+	 6dgqbDBu4iBOO9NizBqoU5V4Wnhx9izT1CiDGIs/NX50190fuTx42eKkgN0TcIMYmIxB8
+	 j7y16RXndRsukrm9lAS3nU+LvPduMjQo7SdPHDABuvEZLQcTHnuamtjNC9CIXA53ckrXO
+	 TVdHNZJH5cQqsyVtDjF6v6IvEdPlV2YPD7CWXm4s6sQx81nAYLWGYq65dCrrmqY+avzuk
+	 /Q+I3bcFBUnvrrRSHS4vPfJ+2VdcoQb5u6TyqU5jcYpe2R6KvIfINAsFPfilHVM1U4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796328870;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=gs+p6telhdF0gjF0BqgKtqIpwKV/vp4Mm0mlx+lmxQU=;
-	b=I+6D6cTqm0OK/I3vWkalO7ynb8SIhoQu/SWRilNAE9ask15lK2u00tAbm5z32gxMNBbc
-	 1mhRuvpE5IzCYebI+wrxweh5W2LOT8jzCTrwZ07sNit/aC/4n/Iu2JHm1gm7eROderxrL
-	 H+0RTdgK6hJO8CBJhDM00NjFAfvughtVMCL3J8JzJshMYGftMZ5tez24GQsxY+zg6qvkD
-	 61P/YDIvsU618V5ar9k/MfLFZvrNVbwkIHAc+5ry89PTd6BfzGCfrf2SDPv2aE3S1rJ9x
-	 xPjZxrABxh8H6EtshDfDt4/c3B1BBVKTTcNCRv/HusYdvCdTDKYVFH0WU0/dCl/EaaA==
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=6a2Puu8IP+mIo8/Ru6bOAM8gTeoicg45uaJuJGpUBTI=;
+	b=QQB+lfYs/hc+oOEATedMX4T4iVkUvLCeA8VGAWRRA+VWMMwCtm0EsZM3CVqDjd1ZJzrP
+	 3K+q/5M0L/iCix1lYCalRrOsixPIt1DMglg54uWDoTDDDbWNgwgYWt4FkHcT+3QsLmtll
+	 yseG8Q+XkgugMLLE+NS9qKBKwZO/7jBWOslZ0BIZXBbhayBdGVdYZOmRwKxQrN1LaQvOW
+	 paROYJs4W8dOGG6D+poAohe+6rR1K5yS3h/VfgRbx4HAxdKX/osWeILE9UMCqfzlElNo5
+	 RavFVNAV3vKOz1hF27ZtBxsyBUyzebrZvlFtI+Bh6clILl5bpu1E7d78ztgVVfRrwGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EjxzADxv;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DA3oBudE;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E861C606A322
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E861C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 614D9606A32C
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 614D9606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EjxzADxv
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DA3oBudE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1796328868;
-	bh=xD0GSjbjfGTT4UM/LJ6QkrBhoGlX4SiED4Krw9N21yE=;
-	h=From:Subject:Date:To:Cc:From;
-	b=EjxzADxvYh5rT2UayyOh0JLyhQkVdj6uTaWyfLHCbMEmRkGkAL1mbrCOnxRLVvF74
-	 vsRi8VqLgFNcxKEflH65JYwTlwzfacDKWt3I22rR7BUMPchYFFqsTuVlbOGo39RZdJ
-	 w3ft1bJdrShE+yaJrHpyzYXtYW89dq2R6QnPRLziDT5hc1qobD/BHClPJpqA6WjmQ0
-	 a2QaJDNYyhtMjqhBlramyLhf7NT5+NR5qGa13/a66Scaypk+eoeynMC+3XiMKLXAgT
-	 jgwZI5ZN797sgh1XQI8bwllUJhSruqii+zIpoTZAbVyzTsvrBGQ4ZAUJY+PnZdqwNd
-	 ce0TqnyVOZrIQ==
+	bh=NylINWC5Tl1aX2MFsFjv47xMHhDu2RuNxC0x1hu2F8I=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=DA3oBudEWSe2fr0ZpsN1rI1X4GFOLfLakJta+bOXYBuNJZTFN3adMDx5b6Rb8Qvfz
+	 wyIBZe1K2IPc2ZQPR6EoNcojakClYuvTrByYrmgLBrINizcwK6ySh81kLnQ5SclpLa
+	 01NXdLlqhLvZWfzXgYiaI1rAgIF9wcVprLq/SMnrd4s7Bdk0/wK6/Wi+VAto0nvRFs
+	 05JJ4yFImEv7WN1Tm1/64n2Tn109kevlXoJ+fG57/Zgy4b39nnRW8sECPHknO8ZYTN
+	 Ie0uTRF62Na89DR6thp7ybu64dX8QPSqDDDwzrmBnlXMGbZVU6CPwqPXYoY7gqu+I2
+	 //+EDvj1yD69g==
 Received: from [192.168.50.159] (unknown [100.64.1.183])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bbeckett)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id E15D517E054F;
-	Thu, 03 Dec 2026 21:14:27 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7811C17E108A;
+	Thu, 03 Dec 2026 21:14:28 +0100 (CET)
 From: Bob Beckett <bob.beckett@collabora.com>
-Subject: [PATCH rtw-next 0/3] wifi: rtw88: keep bogus CCMP PNs from
- stalling the connection
-Date: Thu, 03 Dec 2026 20:14:07 +0000
-Message-Id: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com>
+Date: Thu, 03 Dec 2026 20:14:08 +0000
+Subject: [PATCH rtw-next 1/3] wifi: rtw88: do not trust a claimed
+ decryption
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,62 +65,104 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2MQQrCMBBFr1Jm7WCbYhZeRVzMJNN2UNIyiVoov
- btR0OXjv/82yGIqGc7NBiZPzTqnCt2hgTBRGgU1VgbXOt+5tkeeGa28MMlacEk4PsginrinwBL
- F+wHqdzEZdP12L/DT4VoXpizIRilMn64J3Yvcjn9n399nr+zplAAAAA==
-X-Change-ID: 20261203-bob-rtw-next-pn-guard-5b3acbede66f
+Message-Id: <20261203-bob-rtw-next-pn-guard-v1-1-49f5fb2b7473@collabora.com>
+References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com>
+In-Reply-To: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: Luka Gejak <luka.gejak@linux.dev>, Po-Hao Huang <phhuang@realtek.com>, 
  Bitterblue Smith <rtl8821cerfe2@gmail.com>, matthew.leach@collabora.com, 
  kernel@collabora.com, linux-wireless@vger.kernel.org, 
- Bob Beckett <bob.beckett@collabora.com>
+ Bob Beckett <bob.beckett@collabora.com>, 
+ Robert Beckett <bob.beckett@collabora.com>
 X-Mailer: b4 0.14.3
 
-Steam Deck LCD units (RTL8822CE) on some 5 GHz APs lose connectivity
-during large downloads. The device occasionally hands up a frame as
-hardware-decrypted whose CCMP header carries a bogus PN; mac80211 adopts
-it as the replay counter and drops every genuine frame after it as a
-replay until the next rekey.
+From: Luka Gejak <luka.gejak@linux.dev>
 
-This series keeps such frames away from the replay check. Patch 1 is
-Luka's check [1] that only trusts a claimed decryption for frames that
-passed the CRC and ICV checks and have a well-formed CCMP header. Patch 2
-drops hardware-decrypted frames whose PN jumps implausibly far beyond the
-transmitter's sequence, which catches the remaining case: a well-formed
-header with garbage in the upper PN octets. Patch 3 adds an opt-in
-sw_crypto module parameter for users who would rather have mac80211
-verify every MIC than rely on the device's verdict.
+The RX descriptor says how the CRC and ICV checks on the device's own copy
+of the frame went, not that the bytes in our buffer are that frame.  For a
+frame that is marked decrypted mac80211 reads the PN out of the CCMP header
+and stores it as the key's last PN, rejecting only a lower PN, so a single
+frame with a garbage CCMP header makes every genuine frame after it be
+dropped as a replay.
 
-Tested on a Steam Deck LCD at VHT80 2SS: frames corrupted like those seen
-in the field no longer stall the link, and throughput is unaffected.
+Only claim decryption for a frame that passed the CRC and ICV checks, and
+only for an AES frame whose CCMP or GCMP header is well formed.  Such a
+frame is left to mac80211, which drops it without moving the replay
+counter.  Mark a frame that failed the ICV with RX_FLAG_FAILED_FCS_CRC,
+the way rtw89 does.
 
-See also the original report and RFC discussion [2].
-
-[1] https://lore.kernel.org/r/20261017083313.56113-1-luka.gejak@linux.dev
-[2] https://lore.kernel.org/linux-wireless/20261016191100.1781056-1-bob.beckett@collabora.com/
-
+Reported-by: Bob Beckett <bob.beckett@collabora.com>
+Closes: https://lore.kernel.org/all/20261016191100.1781056-1-bob.beckett@collabora.com/
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+Link: https://lore.kernel.org/r/20261017083313.56113-1-luka.gejak@linux.dev
+Signed-off-by: Robert Beckett <bob.beckett@collabora.com>
 ---
-Luka Gejak (1):
-      wifi: rtw88: do not trust a claimed decryption
+ drivers/net/wireless/realtek/rtw88/rx.c | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-Robert Beckett (2):
-      wifi: rtw88: drop hardware-decrypted frames with an implausible CCMP PN
-      wifi: rtw88: add a module parameter to leave crypto to mac80211
+diff --git a/drivers/net/wireless/realtek/rtw88/rx.c b/drivers/net/wireless/realtek/rtw88/rx.c
+index fde21c840ac0..45ff18fa8c7b 100644
+--- a/drivers/net/wireless/realtek/rtw88/rx.c
++++ b/drivers/net/wireless/realtek/rtw88/rx.c
+@@ -208,7 +208,7 @@ static void rtw_rx_fill_rx_status(struct rtw_dev *rtwdev,
+ 	if (rtw_fw_feature_check(&rtwdev->fw, FW_FEATURE_SCAN_OFFLOAD) &&
+ 	    test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
+ 		rtw_set_rx_freq_by_pktstat(pkt_stat, rx_status);
+-	if (pkt_stat->crc_err)
++	if (pkt_stat->crc_err || pkt_stat->icv_err)
+ 		rx_status->flag |= RX_FLAG_FAILED_FCS_CRC;
+ 	if (pkt_stat->decrypted)
+ 		rx_status->flag |= RX_FLAG_DECRYPTED;
+@@ -264,6 +264,24 @@ static void rtw_rx_fill_rx_status(struct rtw_dev *rtwdev,
+ 	}
+ }
+ 
++static bool rtw_rx_ccmp_hdr_valid(struct rtw_rx_pkt_stat *pkt_stat,
++				  struct ieee80211_hdr *hdr)
++{
++	u32 hdr_len = ieee80211_hdrlen(hdr->frame_control);
++	u8 *iv;
++
++	if (!ieee80211_has_protected(hdr->frame_control))
++		return true;
++
++	if (pkt_stat->pkt_len < hdr_len + IEEE80211_CCMP_HDR_LEN + FCS_LEN)
++		return false;
++
++	iv = (u8 *)hdr + hdr_len;
++
++	/* reserved octet is zero, key ID octet has ExtIV set */
++	return iv[2] == 0 && (iv[3] & BIT(5));
++}
++
+ int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
+ 			 struct rtw_rx_pkt_stat *pkt_stat,
+ 			 struct ieee80211_rx_status *rx_status)
+@@ -285,7 +303,8 @@ int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
+ 	pkt_stat->shift = le32_get_bits(rx_desc->w0, RTW_RX_DESC_W0_SHIFT);
+ 	pkt_stat->phy_status = le32_get_bits(rx_desc->w0, RTW_RX_DESC_W0_PHYST);
+ 	swdec = le32_get_bits(rx_desc->w0, RTW_RX_DESC_W0_SWDEC);
+-	pkt_stat->decrypted = !swdec && enc_type != RX_DESC_ENC_NONE;
++	pkt_stat->decrypted = !swdec && enc_type != RX_DESC_ENC_NONE &&
++			      !pkt_stat->crc_err && !pkt_stat->icv_err;
+ 
+ 	pkt_stat->cam_id = le32_get_bits(rx_desc->w1, RTW_RX_DESC_W1_MACID);
+ 
+@@ -328,6 +347,13 @@ int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
+ 	if (pkt_stat->phy_status)
+ 		rtwdev->chip->ops->query_phy_status(rtwdev, phy_status, pkt_stat);
+ 
++	if (pkt_stat->decrypted && enc_type == RX_DESC_ENC_AES &&
++	    !rtw_rx_ccmp_hdr_valid(pkt_stat, hdr)) {
++		rtw_dbg(rtwdev, RTW_DBG_RX,
++			"AES frame without a usable CCMP header, drop the decryption flag\n");
++		pkt_stat->decrypted = false;
++	}
++
+ 	rtw_rx_fill_rx_status(rtwdev, pkt_stat, hdr, rx_status);
+ 
+ 	return 0;
 
- drivers/net/wireless/realtek/rtw88/mac80211.c |   7 ++
- drivers/net/wireless/realtek/rtw88/main.c     |   5 +
- drivers/net/wireless/realtek/rtw88/main.h     |  31 ++++++
- drivers/net/wireless/realtek/rtw88/pci.c      |   2 +-
- drivers/net/wireless/realtek/rtw88/rx.c       | 153 +++++++++++++++++++++++++-
- drivers/net/wireless/realtek/rtw88/rx.h       |   4 +
- drivers/net/wireless/realtek/rtw88/sdio.c     |   5 +
- drivers/net/wireless/realtek/rtw88/usb.c      |   3 +
- 8 files changed, 207 insertions(+), 3 deletions(-)
----
-base-commit: f496c65cc2870f2342ff37736dd31d0748588c72
-change-id: 20261203-bob-rtw-next-pn-guard-5b3acbede66f
-
-Best regards,
 -- 
-Robert Beckett <bob.beckett@collabora.com>
+2.55.0
 
