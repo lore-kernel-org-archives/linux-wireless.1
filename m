@@ -1,99 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331422;
-	b=2IOhhrQW9966d8hounnR4ThMR8xsI+yS821dt0WQdUYX5qc5PRlBoazl0lAgIai29TjR
-	 mSuidIr6dYA4GwZpvyNjcJQqjXon6gU861eUnEMenkJKwLVDM1hZmGpjL2zTIHiHHVeE5
-	 fJ6v9I1ZvIFS5VSzYzFAP6apBNhA3J28vhK60LSBNCRkOEZSesP9qeJX283wd5qJhYsVb
-	 se33VGZTZPkN1/dFJDQPFP5Mq5pShi8DMs9AAop08gj9JsDTTxq1eqn/E9xthJ4speNZH
-	 kniGymNYihzpM0pbI0C8UcQIsE1bdjk8gpm53mMRdOxebWx31MVqgW1safPV1oPDtCg==
+	t=1796331837;
+	b=a5D+cdn/YyhXdbSDRHFi2CCOIbEE35da6cuOcp2dWI2i/lTw5OoTucgA+nPxsladQHbg
+	 oYIhit/6fAw6vQrIQ16R5lVXk6MHYEwOGMirryvnOH3GL2pB2KV1ES94RgAgtooP40ZO5
+	 yWgSay0GQmd+zjsON+hUgitOE9k5mcXODqSlrpYZkuR9OlHt8kcKsiqHYOLW3GOAmHM5p
+	 9wMuLs7DOzx/FwI/Ky2vKqMo50j8nLWMnTiypC2rSXG9YfXdaf8YAuaBCZjCt0lGbQ/NP
+	 mwoPLPMy0GiofyC5oXOVcQCJ92o+DzL9SXqUxtg6fouWMYKVdmHn9MpfuLqYCjgDlmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331422;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6HA72sDYdQ3MPIJcestVzm09aozjYx1mHwhp/3CIn1M=;
-	b=OphoFt/Qmt38ZfzeXStPRYmFMWwoQ5JV/68grLzQHvxC6WPekCF5aoh2nZsSXFlL4iua
-	 naClQIiBEsPTBXhyxGKYXhqcCPETf7I3neSdNvdbLrchl4gMyPlfaMl5+e8/ZU+YCoo/r
-	 VKo/Gs1JM/94zBYbEmXwtzop8isZVVLgIcYB1n1UDdSUpBZ0w8z0Mi6px6zo078aKlNE8
-	 IhLJXe2b/ERec+qxgovT5qY31W2mkSv91cSq5UJhXXhfvp46mRK6rVWCeiZhFhtuWVVXK
-	 vxnM2S3Ak4X0O+7gFmewF6mpgRk/z93mUc7edvsMAZYyFVjjWbi67CoKu2E3uxPPRZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331837;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VAM/nz+FjXnfkWOgxA/xiWS8tYlgzFVdgh6laAhes5s=;
+	b=xXiQAs56K59+tZMgasQzUSB05NCyXUgg0/vRg5mbrAm0HFLQ3iXnCONJ3ZVFTJmCJtkk
+	 ahnS9vVp5rm6aXD1U1wjk0t5XuCgo5+g+TnsrTPkFlGvIqw+69c1/Dffsk6Xrq5x8A2I0
+	 jc67Tz8FQklW+Si1Jay/5v0SZGDDb9PtY4Ehkh8QQSjlAgHFqXJhYETTA+PeKa/wM6O+I
+	 q7/fNCEd1XVbAm2HCFLk9CZpDhtCUsNmG62LpiY0kLQqaIfL/HPDY8zYyOVLWowX/Qdao
+	 xkXAGTyEX8hj3sZf26wS9GwEchno0hdCEOkES+bI5Eao2nzdp/yaKqV9XX8faPuf+KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vniBMknB;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="g/m/ajm5";
+	arc=none smtp.remote-ip=91.218.175.138
+Received: from mta0.migadu.com (out-138.mta0.migadu.com [91.218.175.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F938606A32C
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 20:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F938606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EFE606A322
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 21:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EFE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vniBMknB
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso2396395e9.1
-        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 12:57:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796331420; x=1796936220; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6HA72sDYdQ3MPIJcestVzm09aozjYx1mHwhp/3CIn1M=;
-        b=vniBMknBukw1mf0O+1KV5nkmO9uIDXKRP4LJZCfL+S3QqHQ//PLCtmff9z3YAAfZab
-         YjMsHpKwvdN3K8RJF6T5xAXYA45hgJauySphP3o6/TnIP2azHGB4Ge3Wk5njwy58Dnf1
-         2tea+znuraSGrEBsvk/AdFOJXRvFjMJ/5SzrfQ5/xAbrLChUr/G7s5Sf3NDyfn7OkloO
-         4bL7QfCCngLPbf7G0acvsIwtQe+vgaj/JJU6TVwqwBypUWV3HE06cr7QEXZJcwI3i0i6
-         hg+LOKz2VON/RCljm3cIW75sAq8mgTAJtlTgadKZPzfXp49wU4Z0k9RYfa0fa8FV+eFB
-         lNrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796331420; x=1796936220;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6HA72sDYdQ3MPIJcestVzm09aozjYx1mHwhp/3CIn1M=;
-        b=sOwLMmwLJHQszYKDS8jca+bs4aqI/hGkfWWN3E5HJ8yVAwXiJvBIWoY41rg0lCkbv+
-         hFElxR89uo8zWJkAUjJQXdS9jhNIp+GWWfqynY14eaDD+Pe+4XHnRBb/7vTHVY0iXHul
-         VNW33WyM2TxPchhh0g8Uyn9zS0h33XCW7cg6p/9i19BrZVzRIcl3avxHNXdo5WfIPtla
-         8+DBZ30SJ/dZnQa6xZTyCpTB/yO7W2wNkTbfgnFvxKJnQtToB+TMrZ7Jhb+cXrdhemy/
-         04ogoSNM2/yQ6mDY/9fK/zo/34BwqGlytmHzsL+/6gaAhoEK9RFc4WMmkCz48i2HMQ4H
-         LrrA==
-X-Forwarded-Encrypted: i=1; AL+hErFBjcvWn+Os5kUJaO8PDdw4NEfKYQRPbCtHZussRkEDtksmPMUza+NAN4QWlxXff6oT1Gt+PA5QG+OcBu8mJQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9v2rGo3d2Oc1TyfbLpiNnAWXSxJ4Qhk546ZzRBS/gpIJeb7b81
-	/einzVBuRQ6gBjdLildPyunri0Y/Dw7lyge/0WvAVQE1YjnJ0hGbjkEg
-X-Gm-Gg: AZFdTZd+oChggUbq32yTUc0aboX58TvUa831cdO+3KTz07tubAOheiQVlEsVbpiECb0
-	nbg+Ss2kQ+gl8S8YaPUx2fyn6Ou7vp8pUNWnLGyIZR18A+kcHeLlJgDfrV3KNdRwH+qFKbLHhRg
-	buPVxgLE6SrtewoWbcT1JNORnvTGq2MU6D9Rsfy4Xh6qhNPHRKVu4IOwj2eRZ3uHGqKypgPojie
-	tQDXMGSo1bHqoyFuxukbAyU1mhpT8FaK0PIFJfWvv/Kn9yCtCBQdJGMMn8PHncGi2ldKheRC8mO
-	NniUBwZPVVNXWxmJ7SWl8jA6sMjdtZ3u+WSQU9MZkXb2zo5xSntdpB+PP8f6CJv8/+Cz/VdIoqY
-	qAHf867Ye5I2WKrlGEvFVmdtl49XB+Y+vUWUNwEkC27Sm6KCHiR9fgI05U4GxEPeuj5Oo4v7rd+
-	gziTHjYpgXBgzqxlBVmnSDo/eG5l4esd22tUsHUbxA0teF0JBxnBA2ha3iNJqiMnmTCKb7Z/qzu
-	HcSM3BXM332FeH7ubyVWs8iSxeJn6qMPotOVm0uDWEc91Qz87njHc0nS7w84P1vcUgGEh0ouPA/
-	wTtk+XGRMPqhV0r9v/kM/SiABrspPg==
-X-Received: by 2002:a05:600c:a087:b0:4bb:60bd:53b2 with SMTP id 5b1f17b1804b1-4bb887fe7bdmr900211585e9.6.1796331420461;
-        Thu, 03 Dec 2026 12:57:00 -0800 (PST)
-Received: from localhost ([94.53.77.213])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2d6aa8sm2948445e9.15.2026.12.03.12.56.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 12:56:59 -0800 (PST)
-Date: Thu, 3 Dec 2026 23:02:05 +0200
-From: Catalin Iacob <iacobcatalin@gmail.com>
-To: "Berg, Benjamin" <benjamin.berg@intel.com>
-Cc: "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "pkshih@realtek.com" <pkshih@realtek.com>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
- reported on channel center frequency
-Message-ID: <axHSkgKqLqbhSANJ@toolbx>
-Mail-Followup-To: "Berg, Benjamin" <benjamin.berg@intel.com>, 
-	"johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "pkshih@realtek.com" <pkshih@realtek.com>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
- <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=g/m/ajm5
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kZLMficXZALCcSXjjBHEriizAQiZLqAdG61FwT+0YiE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796331834; v=1; x=1796936634;
+ b=g/m/ajm5CK1UHfM7OKb6FqiEgoyPjVf+yUOiYiupYbq+pbak7dm/Z9iUA4NXmSBgAtnp2pVV
+ XP2O+eRxxn6f2Jn1+OY0BYG5lfZQLGrfjWNJINoOwCf3MECkSXKx6UOFLCnSorwugTVjbj9z8Pn
+ P2POA4fOHlzdXdsuo1StYfGc=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0ed417c66f06d74a;
+	Thu, 03 Dec 2026 21:03:53 +0000
+X-Mizu-Trace-ID: 0ed417c66f06d74a
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Robert Beckett <bob.beckett@collabora.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Po-Hao Huang <phhuang@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	matthew.leach@collabora.com,
+	kernel@collabora.com,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH rtw-next 2/3] wifi: rtw88: drop hardware-decrypted frames with an implausible CCMP PN
+Date: Thu,  3 Dec 2026 22:03:48 +0100
+Message-ID: <179633181691.103641.17577380604716783416.rtw88-pn-guard-v1-2-reply@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261203-bob-rtw-next-pn-guard-v1-2-49f5fb2b7473@collabora.com>
+References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com> <20261203-bob-rtw-next-pn-guard-v1-2-49f5fb2b7473@collabora.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,34 +72,65 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 05:04:58PM +0000, Berg, Benjamin wrote:
-> So, the field is documented as
-> 
->  * @freq: frequency the radio was tuned to when receiving this frame, in MHz
->  *	This field must be set for management frames, but isn't strictly needed
->  *	for data (other) frames - for those it only affects radiotap reporting.
-> 
-> and I always thought that this was supposed to be the control frequency
-> rather than the channel center frequency.
-> 
-> Would it be possible to change the reporting on the driver side to so
-> that everyone agrees on the same definition?
+Hi Bob,
 
-I looked through the rtw code, it doesn't seem trivial to me because
-part of it comes from hardware, e.g. phy_ppdu->chan_index in
-rtw8922a_fill_freq_with_ppdu and similar code for other Realtek models
-and I don't know how "normalized" what the hardware reports is. I expect
-Ping-Ke Shih will answer around feasibility of doing this for Realtek.
+Thanks for putting this together. Two comments below.
 
-I did not check other drivers, there could be more having similar
-issues.
+On December 3, 2026 8:14:09 PM GMT+00:00, Robert Beckett
+<bob.beckett@collabora.com> wrote:
 
-These reasons are why I judged my patch to be better than auditing and
-changing the drivers but given my lack of expertise it's more a guess
-than something I stand by. Happy with any solution you pick, just please
-fix this before 7.4 final, it's a big regression for the drivers
-affected.
+[ ... ]
+
+> diff --git a/drivers/net/wireless/realtek/rtw88/rx.c b/drivers/net/wireless/realtek/rtw88/rx.c
+> index 45ff18fa8c7b..7fbb110ca1ec 100644
+> --- a/drivers/net/wireless/realtek/rtw88/rx.c
+> +++ b/drivers/net/wireless/realtek/rtw88/rx.c
+> @@ -282,6 +284,124 @@ static bool rtw_rx_ccmp_hdr_valid(struct rtw_rx_pkt_stat *pkt_stat,
+> +void rtw_rx_pn_guard_set_key(struct rtw_dev *rtwdev, enum set_key_cmd cmd,
+> +			     struct ieee80211_vif *vif,
+> +			     struct ieee80211_sta *sta,
+> +			     struct ieee80211_key_conf *key)
+> +{
+> +	int idx = key->flags & IEEE80211_KEY_FLAG_PAIRWISE ?
+> +		  RTW_RX_PN_PAIRWISE : RTW_RX_PN_GROUP;
+> +	struct rtw_rx_pn_seed *seed = &rtwdev->rx_pn_seed[idx];
+
+[ ... ]
+
+> +	if (cmd == SET_KEY) {
+> +		seed->pn = pn;
+> +		ether_addr_copy(seed->ta, sta ? sta->addr : vif->bss_conf.bssid);
+> +	}
+> +	seed->valid = cmd == SET_KEY;
+> +	atomic_inc(&rtwdev->rx_pn_guard_gen);
+
+I think this ends up tracking only the most recent client on an rtw88
+AP. When a second client gets its key, its address goes into the
+pairwise slot, so frames from the first client start skipping the
+guard even though its key is still in the CAM.
+
+There can also be two GTKs in the CAM during a rekey, and both would
+be checked against the same PN. Could we keep the guard state with
+each key?
+
+[ ... ]
+
+> +	for (i = 0; i < RTW_RX_PN_KEYS; i++) {
+> +		pg->pn[i] = rtwdev->rx_pn_seed[i].pn;
+> +		ether_addr_copy(pg->ta[i], rtwdev->rx_pn_seed[i].ta);
+> +		pg->valid[i] = rtwdev->rx_pn_seed[i].valid;
+> +		pg->run_len[i] = 0;
+> +	}
+
+So if I read it right, a GTK rekey during a long download also takes
+the PTK guard back to its starting PN. If the unicast PN has already
+moved more than 2^24 past that point, the next valid frames look like
+jumps, so the guard can drop the first seven even if they all arrive
+in order.
+
+Could we reload just the state for the key that changed?
+
+Best regards,
+Luka Gejak
