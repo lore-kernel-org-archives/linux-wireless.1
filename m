@@ -1,88 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796261654;
-	b=kdND+5xE2UqkzoqjgJ7RCwR1C1NKzn12+zL4xMn6lK6nLefI8OrSid+0bcTgRN8zejxn
-	 NRl7Wu/eTZ8kOjKnGBOZ8y6b7eHuysTzLb/qSrUesp5pl4cKV0nOK02o/+L0T3ALxhIty
-	 lxx4etDupViVNH6LAtwSfeQg0uF7doPEPVB60hhpwuX0FMcLnobC1a01llXRwYwTuIOC/
-	 /l3cgi+p04YdUWOoi+NaqZismdYcgPUmlk0eXQhUwuEJRrJjPlzGCml9S/F5UbgGHJ7jw
-	 aSXbTRdD4KhmPCLnDC4ZXVoInBuAWdPb2W3xDDQwI13wrETbdFuHRHxckFAS7sGywvQ==
+	t=1796266993;
+	b=rT3rlWSJQSSDZEwKO7FHpO4IjLwz8mJBjkgcs8o60m8dZoHZYYjc/r/CijEpzqHOzeM3
+	 oN0tU0TfnMklfTjrwyv0SxIElAckaoPreS8qMY+mYv5s4GkVEwftFFixYfW0110WxPiBh
+	 fAVX+o+GsTFVfo8Ftl07Wi9IN/voHDtahc2Zp/bJFO14YbLQ74Vz/jgMHxEP55E+QAoB5
+	 VqQZwUGGtchtx9u0xp7kbkn/7DHS7a9EPsxwTAp48kTE3WZTyonyd7fz1u0d/1lO+ChNv
+	 w0zjsLHMliJpQ1nKSPI93O7mA7Q0oLoSW39vliSva/zxN5vRY6w/wTNXLWeMz8JFHCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796261654;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=nnTCHt15veS+s0HKj4CWObkitYGSNyDZac7kd+ixkaA=;
-	b=AxdGHdHTt0YSeae3Qe4CFFm+JwkrUXW9BGqN+OsqmkLQkSVomEycYewFzX+uCii52B+b
-	 lj3IofywgeilitR59QP9oqA8Fn9TbmZ6CG3sUk5VlIvA7QeBBQSmQBhCWo4U/tUeefMrV
-	 ebP9udCCGttcZ6a7ilnxRywqd3t/IW+QGNYEFjLwebfqZIalwCBh7P3oRrzNHDamnHHZF
-	 NvAkfWrICfqhfuF2ARuW9uL8JM50f7PsDpa0QrNs7L0nWP2adxKzifHzglS3fEGCoRulI
-	 lG95NT3lcJrAyQGJZDgHEstOdsl4E8FjS/u3SZmpG1fmbatowbxMKrsoR3diOxsgqyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266993;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=iw0T2JfuQq1CUoYmx394J0s4HWrxDCrvPs0cRa9fSJI=;
+	b=iZtSFb5eUnALonV+NpjxHD4Ys0pMVImqURjlPtQU4Qz2ZQlq1qb5ydwn8bVyguQFhB7k
+	 Tbl9SRd/1oszmLN0ejADkZUaN6uaWqaLoxxe4F9/01X2LfXxZXPtXXVD0TgzJKjtvv51f
+	 oacgIn/ujA6afyOqarG8tigDXnJ3KEmEHZ1wO06n8qKfcOHMvuybDLv/HbUOn7JckOr8i
+	 B1ucEowwwmP7tRbudSa45Gc5SqMn+YWIP20/aXTjq2QBOsZaPhlE5ConSE1n3OVVH69Zx
+	 SKsG9EA9dEMWzI5ZTJjF78dwH6EX39HHkOn/VILF2TAe0twpF4x0BYhbnr1OUc5vmcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=gCU9tSuj;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VLLEaA7D;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12620606A322;
-	Thu,  3 Dec 2026 01:34:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12620606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67DAD606A322
+	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 03:03:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67DAD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=gCU9tSuj
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B31XKboC1511148, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796261600; bh=nnTCHt15veS+s0HKj4CWObkitYGSNyDZac7kd+ixkaA=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=gCU9tSujj+bbq3iUqW9Q12lZ2EAJMnnz35mgjC6LhYcXQpP1omWrhNRPbdOWR90Kj
-	 kvlD0vv1/byRtfsGW2WCiw9zGTFHyp76XrxjogoHGgbkrq/BLh1OkosD6Pe/3bz3Dr
-	 WcirX1Stw6npALAuQfeJFNgIHrkunO+8P2H0c5Dq+aOZRzFL+zrf3M9pP9STjJ+Zpl
-	 SDHoKNeeHnz7YqejWS7KYzNb/vAaxW0o5hNInCY6hAz4XKKN8fch+s62vtL8hSSF4a
-	 Uw9rYg4S+fx/qD55dD8WKb0Yw0txJFRILs6T8c0nYpefmVLpynvRsbbFvj6dr6cKjW
-	 z7zahSEblM25Q==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B31XKboC1511148
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 3 Dec 2026 09:33:20 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 3 Dec 2026 09:33:21 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Thu, 3 Dec 2026 09:33:21 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: "martin@rfdeck.de" <martin@rfdeck.de>, Luka Gejak <luka.gejak@linux.dev>
-CC: Ahmet Zeren <niko3x@proton.me>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
- and NO_ACK of injected frames
-Thread-Topic: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
- and NO_ACK of injected frames
-Thread-Index: AQHdgQpyp+vNrmSlLU+aI2zc0McbPLdHKv6AgACZb4CAAAs4AIAANQmAgAAcxYCAARrBAIAAW3qAgAAXVACAANq+IA==
-Date: Thu, 3 Dec 2026 01:33:21 +0000
-Message-ID: <52345f86b4e14594af9ff37d11c748da@realtek.com>
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
- <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me>
- <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev>
- <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
- <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
- <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
- <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
- <179621860550.102138.11851901145907170904.rtw88-v3-monitor-followup@linux.dev>
- <20261202200421.Horde.qgST9rORkW577-FQM0YuRZU@mail.your-server.de>
- <20261202212750.Horde.Y9AXbHEnXePXJuB4_DIASOE@mail.your-server.de>
-In-Reply-To: <20261202212750.Horde.Y9AXbHEnXePXJuB4_DIASOE@mail.your-server.de>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VLLEaA7D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796266992; x=1827802992;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=iw0T2JfuQq1CUoYmx394J0s4HWrxDCrvPs0cRa9fSJI=;
+  b=VLLEaA7DyhpH5xzb5kRNSqCJgUB1BckAoG9HTJDE6kTSnOpU6F1OMbDr
+   acyn3l74MiuOPQl+e9HCLuedvqw4pmojNgMxQHlol7qE+3E7M9aOollsV
+   +mxqgaccmAhsiHxNccGU9mirBH3OBNdYUI7gHivFP/mevnqiOtDp1ZkRo
+   MEJJV5dmGsAx3mP2loUx8o3RKsAET6uEmjYxNiDMmNslKnz94egFwce7S
+   yued1dMXfWxlRZ43y+lvRw4xO7cuvlmiC/MD+9QhtPeNIlegJo86D0VJI
+   KKIqM4VZRzv/fEhwo/+dpO5AgoMK11CbzHwsbqeTn+ZtTNikfVpV2gTiW
+   A==;
+X-CSE-ConnectionGUID: MmaiGR+0Rt2T5g3RM9Ih/Q==
+X-CSE-MsgGUID: Yxv/STMURaOurnXsII+pQw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5256459"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5256459"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 19:03:12 -0800
+X-CSE-ConnectionGUID: Wx7uAaPdSY6O1CQub6Po8g==
+X-CSE-MsgGUID: vyLHZJlASIyYOwtexbi0Cg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13938137"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by fmviesa007.fm.intel.com with ESMTP; 02 Dec 2026 19:03:08 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYx69-00000001gn7-1S4B;
+	Thu, 03 Dec 2026 03:03:05 +0000
+Date: Thu, 3 Dec 2026 11:02:44 +0800
+From: kernel test robot <lkp@intel.com>
+To: Anthony Liu <anthony.liu@mediatek.com>
+Cc: oe-kbuild-all@lists.linux.dev, Emery.Hsin@mediatek.com,
+	Jb.Tsai@mediatek.com, Leon.Yen@mediatek.com,
+	Litien.Chang@mediatek.com, Quan.Zhou@mediatek.com,
+	Ryder.Lee@mediatek.com, Sean.Wang@mediatek.com, kun.wu@mediatek.com,
+	linux-wireless@vger.kernel.org, lorenzo@kernel.org, nbd@nbd.name
+Subject: Re: [PATCH v1 2/2] wifi: mt76: add boundary check to array accesses
+Message-ID: <20261203105244.RBdWyoat-lkp@intel.com>
+References: <20261202081806.1297416-2-anthony.liu@mediatek.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,30 +85,403 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202081806.1297416-2-anthony.liu@mediatek.com>
 
-bWFydGluQHJmZGVjay5kZSA8bWFydGluQHJmZGVjay5kZT4gd3JvdGU6DQo+IG1hcnRpbkByZmRl
-Y2suZGUgd3JvdGU6DQo+ID4gcnR3X2lwc19wd3JfdXAoKSBkb2VzIGNhbGwgcnR3X3NldF9jaGFu
-bmVsKCkgYWZ0ZXIgcnR3X2NvcmVfc3RhcnQoKSwgc28NCj4gPiBkb2luZyB0aGUgc2FtZSBpbiBy
-dHdfb3BzX3N0YXJ0KCkgbG9va3MgbGlrZSB0aGUgc2ltcGxlc3QgZml4LiBJJ2xsIHRyeQ0KPiA+
-IHRoYXQgb24gYm90aCBhZGFwdGVycyBhbmQgcmVwb3J0IGJhY2suDQo+IA0KPiBUaGF0IGZpeGVz
-IGl0LiBXaXRoIG9ubHkgdGhpcyBjaGFuZ2UgaW4gcnR3ODhfY29yZSAoc3RvY2sgNy4wLjAtNDMN
-Cj4gb3RoZXJ3aXNlKToNCj4gDQo+ICAgICAgICAgbXV0ZXhfbG9jaygmcnR3ZGV2LT5tdXRleCk7
-DQo+ICAgICAgICAgcmV0ID0gcnR3X2NvcmVfc3RhcnQocnR3ZGV2KTsNCj4gKyAgICAgICBpZiAo
-IXJldCAmJiBody0+Y29uZi5jaGFuZGVmLmNoYW4pDQo+ICsgICAgICAgICAgICAgICBydHdfc2V0
-X2NoYW5uZWwocnR3ZGV2KTsNCj4gICAgICAgICBtdXRleF91bmxvY2soJnJ0d2Rldi0+bXV0ZXgp
-Ow0KPiANCj4gdGhlIHNlY29uZCBzZXR1cCBvbiB0aGUgc2FtZSBmcmVxdWVuY3kgbm93IHdvcmtz
-IG9uIGJvdGggYWRhcHRlcnM6DQo+IHRoZSBSVEw4ODE0QVUgcmVjZWl2ZXMgKDExMjUgYmVhY29u
-cyBpbiAzMCBzLCAwIHdpdGhvdXQgdGhlIGNoYW5nZSkNCj4gYW5kIGJvdGggaW5qZWN0IGFnYWlu
-ICg1MCBvZiA1MCBmcmFtZXMgYXQgdGhlIHJlY2VpdmVyLCAwIGJlZm9yZSkuIEENCj4gc2Vjb25k
-IHNldHVwIG9uIDUyMDAgYmVoYXZlcyB0aGUgc2FtZS4gVGhlIGRydl9jb25maWcgbWFza3MgYXJl
-DQo+IHVuY2hhbmdlZCwgc3RpbGwgd2l0aG91dCAweDQwIGFmdGVyIHRoZSBzZWNvbmQgc3RhcnQs
-IHNvIHRoZSBmaXgNCj4gY29tZXMgZnJvbSB0aGUgY2FsbCBpbiBydHdfb3BzX3N0YXJ0KCkuIFRo
-ZSBSRkUgcGlubXV4LCBSRUdfQ0NLX0NIRUNLDQo+IGFuZCBSRUdfTEVEX0NGRyB2YWx1ZXMgYWZ0
-ZXIgdGhlIHNlY29uZCBzZXR1cCBub3cgbWF0Y2ggdGhlIGZpcnN0LiBObw0KPiB3YXJuaW5ncyBp
-biBkbWVzZy4NCj4gDQo+IFBpbmctS2UsIHdvdWxkIHlvdSB0YWtlIGEgcGF0Y2ggbGlrZSB0aGlz
-IGZvciBydHc4OCwgb3Igd291bGQgeW91DQo+IHJhdGhlciBoYW5kbGUgaXQgaW4gbWFjODAyMTEn
-cyBpZWVlODAyMTFfaHdfY29uZl9pbml0KCk/IEkgY2FuIHNlbmQNCj4gaXQgYXMgYSBwcm9wZXIg
-cGF0Y2ggaWYgdGhhdCBoZWxwcy4NCg0KV2lsbCBpdCBiZSBzaW1pbGFyIHRvIG5vIGNoYW5jdHgg
-Y2FzZSBvZiBydHc4OSBjb21taXQgYmVsb3c/DQoNCmUwN2M5YWY3YmJjOCAoIndpZmk6IHJ0dzg5
-OiByZXN0b3JlIGNoYW5uZWwgd2hlbiBsZWF2aW5nIGlkbGUgb24gbm9uLWNoYW5jdHggZGV2aWNl
-cyIpDQoNCg0KDQoNCg0K
+Hi Anthony,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on wireless-next/main]
+[also build test ERROR on wireless/main linus/master v7.4-rc5 next-20261202]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Anthony-Liu/wifi-mt76-add-boundary-check-to-array-accesses/20261202-161806
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next.git main
+patch link:    https://lore.kernel.org/r/20261202081806.1297416-2-anthony.liu%40mediatek.com
+patch subject: [PATCH v1 2/2] wifi: mt76: add boundary check to array accesses
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261203/20261203105244.RBdWyoat-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203105244.RBdWyoat-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261203105244.RBdWyoat-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from include/linux/kernel.h:16,
+                    from drivers/net/wireless/mediatek/mt76/mt76.h:9,
+                    from drivers/net/wireless/mediatek/mt76/mmio.c:6:
+   drivers/net/wireless/mediatek/mt76/mt76.h: In function 'mt76_init_tx_queue':
+>> drivers/net/wireless/mediatek/mt76/mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   drivers/net/wireless/mediatek/mt76/mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/array_size.h:5:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   drivers/net/wireless/mediatek/mt76/mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/kernel.h:16,
+                    from drivers/net/wireless/mediatek/mt76/mt76x0/usb.c:6:
+   drivers/net/wireless/mediatek/mt76/mt76x0/../mt76.h: In function 'mt76_init_tx_queue':
+>> drivers/net/wireless/mediatek/mt76/mt76x0/../mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   drivers/net/wireless/mediatek/mt76/mt76x0/../mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/array_size.h:5:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   drivers/net/wireless/mediatek/mt76/mt76x0/../mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/string.h:6,
+                    from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from arch/x86/include/asm/paravirt.h:19,
+                    from arch/x86/include/asm/irqflags.h:100,
+                    from include/linux/irqflags.h:18,
+                    from arch/x86/include/asm/special_insns.h:10,
+                    from arch/x86/include/asm/processor.h:25,
+                    from arch/x86/include/asm/timex.h:5,
+                    from include/linux/timex.h:67,
+                    from include/linux/time32.h:13,
+                    from include/linux/time.h:60,
+                    from include/linux/stat.h:19,
+                    from include/linux/module.h:13,
+                    from drivers/net/wireless/mediatek/mt76/mt76x2/eeprom.c:6:
+   drivers/net/wireless/mediatek/mt76/mt76x2/../mt76.h: In function 'mt76_init_tx_queue':
+>> drivers/net/wireless/mediatek/mt76/mt76x2/../mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   drivers/net/wireless/mediatek/mt76/mt76x2/../mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/build_bug.h:5,
+                    from include/linux/container_of.h:5,
+                    from include/linux/list.h:5,
+                    from include/linux/module.h:12:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   drivers/net/wireless/mediatek/mt76/mt76x2/../mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/string.h:6,
+                    from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from arch/x86/include/asm/paravirt.h:19,
+                    from arch/x86/include/asm/irqflags.h:100,
+                    from include/linux/irqflags.h:18,
+                    from arch/x86/include/asm/special_insns.h:10,
+                    from arch/x86/include/asm/processor.h:25,
+                    from include/linux/sched.h:13,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/devcoredump.h:8,
+                    from drivers/net/wireless/mediatek/mt76/mt7921/mac.c:4:
+   drivers/net/wireless/mediatek/mt76/mt7921/../mt76.h: In function 'mt76_init_tx_queue':
+>> drivers/net/wireless/mediatek/mt76/mt7921/../mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   drivers/net/wireless/mediatek/mt76/mt7921/../mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/dev_printk.h:14:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   drivers/net/wireless/mediatek/mt76/mt7921/../mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/string.h:6,
+                    from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from arch/x86/include/asm/paravirt.h:19,
+                    from arch/x86/include/asm/irqflags.h:100,
+                    from include/linux/irqflags.h:18,
+                    from arch/x86/include/asm/special_insns.h:10,
+                    from arch/x86/include/asm/processor.h:25,
+                    from include/linux/sched.h:13,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/devcoredump.h:8,
+                    from drivers/net/wireless/mediatek/mt76/mt7925/mac.c:4:
+   drivers/net/wireless/mediatek/mt76/mt7925/../mt76.h: In function 'mt76_init_tx_queue':
+>> drivers/net/wireless/mediatek/mt76/mt7925/../mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   drivers/net/wireless/mediatek/mt76/mt7925/../mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/dev_printk.h:14:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   drivers/net/wireless/mediatek/mt76/mt7925/../mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/kernel.h:16,
+                    from wireless/mediatek/mt76/mt76.h:9,
+                    from wireless/mediatek/mt76/mmio.c:6:
+   wireless/mediatek/mt76/mt76.h: In function 'mt76_init_tx_queue':
+   wireless/mediatek/mt76/mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   wireless/mediatek/mt76/mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/array_size.h:5:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   wireless/mediatek/mt76/mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/kernel.h:16,
+                    from wireless/mediatek/mt76/mt76x0/usb.c:6:
+   wireless/mediatek/mt76/mt76x0/../mt76.h: In function 'mt76_init_tx_queue':
+   wireless/mediatek/mt76/mt76x0/../mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   wireless/mediatek/mt76/mt76x0/../mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/array_size.h:5:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   wireless/mediatek/mt76/mt76x0/../mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/string.h:6,
+                    from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from arch/x86/include/asm/paravirt.h:19,
+                    from arch/x86/include/asm/irqflags.h:100,
+                    from include/linux/irqflags.h:18,
+                    from arch/x86/include/asm/special_insns.h:10,
+                    from arch/x86/include/asm/processor.h:25,
+                    from arch/x86/include/asm/timex.h:5,
+                    from include/linux/timex.h:67,
+                    from include/linux/time32.h:13,
+                    from include/linux/time.h:60,
+                    from include/linux/stat.h:19,
+                    from include/linux/module.h:13,
+                    from wireless/mediatek/mt76/mt76x2/eeprom.c:6:
+   wireless/mediatek/mt76/mt76x2/../mt76.h: In function 'mt76_init_tx_queue':
+   wireless/mediatek/mt76/mt76x2/../mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   wireless/mediatek/mt76/mt76x2/../mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/build_bug.h:5,
+                    from include/linux/container_of.h:5,
+                    from include/linux/list.h:5,
+                    from include/linux/module.h:12:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   wireless/mediatek/mt76/mt76x2/../mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+--
+   In file included from include/linux/string.h:6,
+                    from include/linux/bitmap.h:13,
+                    from include/linux/cpumask.h:11,
+                    from arch/x86/include/asm/paravirt.h:19,
+                    from arch/x86/include/asm/irqflags.h:100,
+                    from include/linux/irqflags.h:18,
+                    from arch/x86/include/asm/special_insns.h:10,
+                    from arch/x86/include/asm/processor.h:25,
+                    from include/linux/sched.h:13,
+                    from include/linux/ratelimit.h:6,
+                    from include/linux/dev_printk.h:16,
+                    from include/linux/device.h:15,
+                    from include/linux/devcoredump.h:8,
+                    from wireless/mediatek/mt76/mt7921/mac.c:4:
+   wireless/mediatek/mt76/mt7921/../mt76.h: In function 'mt76_init_tx_queue':
+   wireless/mediatek/mt76/mt7921/../mt76.h:1364:42: error: 'dev' undeclared (first use in this function); did you mean 'cdev'?
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   wireless/mediatek/mt76/mt7921/../mt76.h:1364:42: note: each undeclared identifier is reported only once for each function it appears in
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                                          ^~~
+   include/linux/array_size.h:11:33: note: in definition of macro 'ARRAY_SIZE'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                 ^~~
+   In file included from include/linux/dev_printk.h:14:
+>> include/linux/compiler.h:200:82: error: expression in static assertion is not an integer
+     200 | #define __BUILD_BUG_ON_ZERO_MSG(e, msg, ...) ((int)sizeof(struct {_Static_assert(!(e), msg);}))
+         |                                                                                  ^
+   include/linux/compiler.h:205:33: note: in expansion of macro '__BUILD_BUG_ON_ZERO_MSG'
+     205 | #define __must_be_array(a)      __BUILD_BUG_ON_ZERO_MSG(!__is_array(a), \
+         |                                 ^~~~~~~~~~~~~~~~~~~~~~~
+   include/linux/array_size.h:11:59: note: in expansion of macro '__must_be_array'
+      11 | #define ARRAY_SIZE(arr) (sizeof(arr) / sizeof((arr)[0]) + __must_be_array(arr))
+         |                                                           ^~~~~~~~~~~~~~~
+   wireless/mediatek/mt76/mt7921/../mt76.h:1364:31: note: in expansion of macro 'ARRAY_SIZE'
+    1364 |         if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+         |                               ^~~~~~~~~~
+..
+
+
+vim +1364 drivers/net/wireless/mediatek/mt76/mt76.h
+
+  1344	
+  1345	int mt76_queues_read(struct seq_file *s, void *data);
+  1346	void mt76_seq_puts_array(struct seq_file *file, const char *str,
+  1347				 s8 *val, int len);
+  1348	
+  1349	int mt76_eeprom_init(struct mt76_dev *dev, int len);
+  1350	int mt76_eeprom_override(struct mt76_phy *phy);
+  1351	int mt76_get_of_data_from_mtd(struct mt76_dev *dev, void *eep, int offset, int len);
+  1352	int mt76_get_of_data_from_nvmem(struct mt76_dev *dev, void *eep,
+  1353					const char *cell_name, int len);
+  1354	
+  1355	struct mt76_queue *
+  1356	mt76_init_queue(struct mt76_dev *dev, int qid, int idx, int n_desc,
+  1357			int ring_base, void *wed, u32 flags);
+  1358	static inline int mt76_init_tx_queue(struct mt76_phy *phy, int qid, int idx,
+  1359					     int n_desc, int ring_base, void *wed,
+  1360					     u32 flags)
+  1361	{
+  1362		struct mt76_queue *q;
+  1363	
+> 1364		if (qid < 0 || qid >= ARRAY_SIZE(dev->q_tx))
+  1365			return -EINVAL;
+  1366	
+  1367		q = mt76_init_queue(phy->dev, qid, idx, n_desc, ring_base, wed, flags);
+  1368		if (IS_ERR(q))
+  1369			return PTR_ERR(q);
+  1370	
+  1371		phy->q_tx[qid] = q;
+  1372	
+  1373		return 0;
+  1374	}
+  1375	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
