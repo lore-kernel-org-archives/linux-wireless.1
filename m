@@ -1,74 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796282314;
-	b=ghNRtp8JWbkWkP+e3+Ojymt2W4xQe3uTy1Q6JUuB504smancx1Xppp7Q+etyZl8GL1M9
-	 UpDD+1YtXeN7tsLa3w8+nzq+G+VL3ZelzNXJVk+23IMLkDyvLuTfMZD5B52ybx0NEOmag
-	 hj4lN6JdmUEC3PL0j6cZL8efmvR79l9wJVWCNcQEDhCsOCQ6rkP7FbA4h98QryrBfWgvT
-	 CbWInFhGQQX2BB9Ys/bY98EpzNe2qU3BQVm3aiE3bMpMeZIXpg3xF4bekqCxXmYipPu2I
-	 ftJWZNkPxIdSNbvTaEu1PDuhMFZLCjLtfFN1FOxOzprhaFMUX0hUUGK3FmA69pC1EPQ==
+	t=1796282838;
+	b=l8AU08Ez7HzKlaevB8YzqdonGsuSMPCI/tdNIpdcFiaUrnxIFbnqz6dpWFPW1XQQjhjG
+	 Dj2Px1b8OmLAsaIEAOd1kRTjwQHOstt68lB2Anpezf/b1ZSNM6uBH7fY+rLbpkOCItoAB
+	 q6vxo/Fmpy340yzuQn8MbZE6S5pg5irVV0SL/+h02ulKs3MFh5T1381ljcAHczwtfnP2z
+	 TxrAtOXff5tXJVBOwfGPtbVPzK2vBI7MeLwoi5skxBELWWF+2IeAyTlSTPgrJ9QqDjLgS
+	 nhxUfWYERmf/QoXFq+0N0QreodD/JzeoZgFTc2XUN8Yx5zvHgfpwLDSsZDLMtF8euAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796282314;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=CuLW5aOcjCCq7pWH6rBQxge28RYTNn9QiKQ/Dwr+qMY=;
-	b=rjIP8Fdl7/JK7hseeWiUy4banGMSbwrjPb3p9GxoJT4Lg6aQ+zcElwPok8MBF5Uy5Z/7
-	 5gGiPoFiLz75Cf7TuOV/7Ic7l4ELoYHtSCZV+5nwjBoi3vq5mikoEksWuHdrLIwMK1jvO
-	 usf4Qg/3f3qoviAIZI2bbpoHrPgWTA6vik2g5PNroQNXUei4HxvMk7SIWcMfz33BGexgc
-	 Uy4Ho/4p3FHHvHgQUqAmLLyccIPulMVgVzm3yKXQU3SIVDjuKEVB4sGVqwMgHb1e1qZ04
-	 H9lhGUly/1iq5Iyt6wVILXn12YAfFwG0K7lQwdErT0wSpSo+2pt9Ul2lHb5PtaJdVTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796282838;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=KcTT+wcFXv26stukHNRJ4CYqqOGtPToFmJL2HGHjRGw=;
+	b=XOmp4dPBXZLgyI3AqU9Wafy69hnbr5zbfs3PLMaYQtvEdP9fRVqIjGvjicTQ9a2X9uLi
+	 Yl2dwcdFBzn3OKClbADuRscP7j4bbfC/dN4KUKhNij/42uRFopaiMfV1na3AjedS0uIXu
+	 KA8D+WxLxLWfnDq9t7e3L5cLIcVYsLwcaB9F0wpGBNLGCCTTDaQpv3L5fiWtnfoh61Dht
+	 K87z7qc4hftmUI8XnTsbhgr+2J1NE+R5+oXGowC5lKpL5V+9+29VMzhlCk05cGwj8c81y
+	 D9HBlanldpeutFJBc6Bqp2uRGx177biDHfzDrpSU3MWGjEpcf0FJQgYdCB8jcfcTKkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=LMvgOY1+;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=p1F1UgEm;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B059606A322
-	for <linux-wireless@vger.kernel.org>; Thu,  3 Dec 2026 07:18:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B059606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD72606A322;
+	Thu,  3 Dec 2026 07:27:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD72606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=LMvgOY1+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=CuLW5aOcjCCq7pWH6rBQxge28RYTNn9QiKQ/Dwr+qMY=; b=LMvgOY
-	1+YczLyDPp8FKxkvILTW2Wma+QWkAqdJ22LhXE3yyrk4gq3cXNPLPwMi6Dq6RZwZM+IDPYgBJGwt6
-	hM3zlnCaD0tpmR/HE+NFBI5p0riYkleVFVHOvOz0O2i7GiWMv4bcHgvTHKnBU5yJFK3rZoUaJ9le4
-	46oGYRlj0ZvD+T4N32tt25raIljY/eMHrM4z99U33CJoHCPgABRVYyNS4ocwGJvoOegBsveKH9HQ4
-	Zm9DEwJuyqhqKUqNlv2ZYWms69Pnaf9zEuB5S8RWx5MQJomTK5air4ocbZVpOcoev5Wmzhpz4WK89
-	z7ZcML9A9LqyUwpYCe9aGHdNYo0A==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xZ15M-000Mk3-1R;
-	Thu, 03 Dec 2026 08:18:32 +0100
-Received: from [192.168.0.32] (helo=mail.your-server.de)
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xZ15M-000JAn-0a;
-	Thu, 03 Dec 2026 08:18:32 +0100
-Date: Thu, 03 Dec 2026 08:18:31 +0100
-Message-ID: <20261203081831.Horde.F65-ziX-SUQdZucUPml6WNf@mail.your-server.de>
-From: martin@rfdeck.de
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: pkshih@realtek.com, rtl8821cerfe2@gmail.com,
- linux-wireless@vger.kernel.org
-Subject: Re: wifi: rtw88: usb: no TX on 5 GHz after setting up a monitor
- interface again on the same frequency
-References: <20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de>
- <20261201205613.Horde.pRuXRuI7Dvp2KV59MQlefRO@mail.your-server.de>
- <179622265572.165282.15430457657292015392.rtw88-monitor-reopen@linux.dev>
-In-Reply-To: <179622265572.165282.15430457657292015392.rtw88-monitor-reopen@linux.dev>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=p1F1UgEm
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B37QAEn81738459, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796282770; bh=KcTT+wcFXv26stukHNRJ4CYqqOGtPToFmJL2HGHjRGw=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=p1F1UgEmBcivelrC7tcAMiqpQGcYLe+ToKTUOVzGlUZPXrO60pkAoewidEyK6WE3l
+	 jtf4+cGNXAQbLSEeCSrQhymS7IeDqjIEZhh/7zwRiIWIRYdzvKVIEnka5V/EG/ncSi
+	 uaA3gPR3nMwMy1KuO1TX6/4nsW6renbpivfFi4q8J+J0xJ4rm7yFIPLL+AzFUNHQwA
+	 OIm69xE5t1Vre92Vt2nTqVtm2NjGEB4fc7IUpHPAuUzLG1KoP8C1eWfFSWX0aTYr6w
+	 SUYptQYl23rkgyRRQARRp7dJoQGkHz+5jO2SeBM8l+S1fe8Cdzom7N/BbC3ZG8ZTSK
+	 krERTKTSAABbQ==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B37QAEn81738459
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 3 Dec 2026 15:26:10 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 3 Dec 2026 15:26:10 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Thu, 3 Dec 2026 15:26:10 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: "martin@rfdeck.de" <martin@rfdeck.de>
+CC: Luka Gejak <luka.gejak@linux.dev>, Ahmet Zeren <niko3x@proton.me>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"Bitterblue Smith" <rtl8821cerfe2@gmail.com>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
+ and NO_ACK of injected frames
+Thread-Topic: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
+ and NO_ACK of injected frames
+Thread-Index: AQHdgQpyp+vNrmSlLU+aI2zc0McbPLdHKv6AgACZb4CAAAs4AIAANQmAgAAcxYCAARrBAIAAW3qAgAAXVACAANq+IP//2qqAgACIQsA=
+Date: Thu, 3 Dec 2026 07:26:10 +0000
+Message-ID: <26b6ed40f2b24efa83cfb1c000e68d50@realtek.com>
+References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
+ <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me>
+ <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev>
+ <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
+ <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
+ <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
+ <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
+ <179621860550.102138.11851901145907170904.rtw88-v3-monitor-followup@linux.dev>
+ <20261202200421.Horde.qgST9rORkW577-FQM0YuRZU@mail.your-server.de>
+ <20261202212750.Horde.Y9AXbHEnXePXJuB4_DIASOE@mail.your-server.de>
+ <52345f86b4e14594af9ff37d11c748da@realtek.com>
+ <20261203081707.Horde.kpomd6gVJ8wKf4Kicv7dsLk@mail.your-server.de>
+In-Reply-To: <20261203081707.Horde.kpomd6gVJ8wKf4Kicv7dsLk@mail.your-server.de>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -78,39 +95,11 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28199/Wed Dec  2 07:27:10 2026)
 
-Luka Gejak <luka.gejak@linux.dev> wrote:
-> Could you try adding this at the end of the local->emulate_chanctx block
-> in ieee80211_hw_conf_init()?
->
-> 	changed |= IEEE80211_CONF_CHANGE_CHANNEL;
->
-> This restored the channel update in mac80211_hwsim. With stock rtw88,
-> could you check TX on both adapters and beacon RX on the RTL8814AU
-> after the second setup at 5180 MHz and 80 MHz width, before retuning?
-
-Hi Luka,
-
-That works. With your change in mac80211 and stock rtw88 (Ubuntu
-7.0.0-43), the first drv_config after the second drv_start now has a
-mask of 0xffffffdd instead of 0xffffff9d, so CHANNEL is set. After the
-second setup on 5180 MHz at 80 MHz width, before any retuning:
-- The RTL8814AU receives 1113 beacons in 30 s (1157 on the first
-   setup, 0 without the change).
-- The RTL8814AU and the RTL8812AU both inject 50 of 50 frames.
-- The RTL8814AU register values match the first setup.
-
-A second setup on 5200 MHz behaves the same. No new messages in dmesg,
-and the other wireless drivers on the box (mt7921u, iwlwifi, ath9k_htc
-and the other rtw88 chips) work normally with the modified mac80211.
-
-Ping-Ke pointed to the rtw89 fix for non-chanctx devices
-(e07c9af7bbc8). The same check in rtw_ops_config() also fixes it with
-stock mac80211; details are in the v3 thread. So the fix can go into
-either rtw88 or mac80211. I leave it to you and Ping-Ke which one you
-prefer.
-
-Martin
-
+DQptYXJ0aW5AcmZkZWNrLmRlIDxtYXJ0aW5AcmZkZWNrLmRlPiB3cm90ZToNCj4gU28gdGhlcmUg
+YXJlIHRocmVlIHdvcmtpbmcgb3B0aW9uczogcnR3X3NldF9jaGFubmVsKCkgaW4NCj4gcnR3X29w
+c19zdGFydCgpLCB0aGUgcnR3ODktc3R5bGUgY2hlY2sgaW4gcnR3X29wc19jb25maWcoKSwgb3Ig
+dGhlDQo+IG1hYzgwMjExIGNoYW5nZS4gV2hpY2ggb25lIHdvdWxkIHlvdSBwcmVmZXI/IElmIGl0
+IGlzIG9uZSBvZiB0aGUgcnR3ODgNCj4gb25lcywgSSBjYW4gc2VuZCBhIHByb3BlciBwYXRjaC4N
+Cg0KSSBwcmVmZXIgdGhlIG9wdGlvbiBzaW1pbGFyIHRvIHJ0dzg5LiBJdCdkIGJlIGVhc2llciB0
+byBtZSB0byBtYWludGFpbg0KdGhlc2UgZHJpdmVycy4gDQoNClBpbmctS2UNCg0K
