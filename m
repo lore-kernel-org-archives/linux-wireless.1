@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421534;
-	b=bNhm29iSuhOzC5tRKP4OJKrwTxvZwO2QJTrh1++0At4fN6wxDv1Vm0dyZOYqk/jXuBzy
-	 WtGDMGCeSofKqd8HfaeLaN2ExpP/s9sHbHn2vyQi22Tk8BQ/ZcGtOYUK5kUcyBaLoSMyG
-	 cHmjbZA7RKk7jvtnU3/8VQ8Ctl9k3vZJwR8jeltZYlDZ4D4iI2sF4BQj67ORVrCO2UP00
-	 2Rnhr7EhhdfuFN+2FPG6alW1bxfR+zppSCN+hpzCQBgsau23agCoPp/NSuhWj0TkpD7BI
-	 367/VhEgc6KbVpt8aJzkHF3JyfdHTAYmHBaBMnkiSJB6Rck9TOxtYa1yRARpftM1l4w==
+	t=1796421795;
+	b=xnJPs2zUEDKlJrOyrdm2ChVpnZ1QiVTYTJkyiEcMTYh+aX0WLbkj+dPqz7XqT8ZB7AD5
+	 MDSL08SowFq61SdbjQ6xfFb5s+jbwsoqSzUuU5OOwPXjGK1fCMXX1Nfguud+nkBIm0wpD
+	 COFSJ/bD1nbVjQeyI/iEtUQeFXvZxP12BVV5qe+6V7lgWoi7Jry6MsqJyq3gXN97soiTe
+	 wpxooySIIWQ7U8pjEnwZa+BTy58UrWa4eTqSP7hYXwSMEa1WBiVzSOHKdMv4lVmGEfCz2
+	 OJA+ewqB9IqCQek20ViRS7IZi+d2UCLqUDS71vAYtozSiQB7amVZvXbGBJpN7qw/H+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421534;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421795;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=OJXjILBxlcOgjkCE2PQ9lkV/E6/1WxSueG8FN/aICBk=;
-	b=KB8JZLQQ+CH3iszokpKjJKZWK5Ka6CZFOYhppZONZ7+kw5ywW0cJUfsEYd5wNX82s6f0
-	 L8x7TG5O0eMOT03uQhWXqbk3iXmz9sWXfNLiL+OKfWoiJ/odl3BgTBGKh4TQ/5o8l23dI
-	 X9nkFkWY3u2legj83AmDy5zhLGpK/6aff5s99ldWRDKExVstB6x1e+Ki8jbJMKe/akGMH
-	 OAWJ+UU/6O0MNrOos5Ze1FhBlQw9RYWIkFXMYYcXSlzdTzTa+4/us3xnjJeBnRnGEarSt
-	 yuavhSpx9hf6+cWXsZJKiXOIn0uMpSBJYwC3/FUgMYq9XzWuCV4Kz4xsZ5SIkH8hBEQ==
+	bh=qwdoblgMSZ43ya1yGcwru80+Y03k9bPYT+Nvg9S6c8E=;
+	b=n9MZ/3VspWtO1LvU1x0sZqeb6bK6uS2Qs3ngD0NagZjc7mGKqsABnqzPDsLKtoDon+aP
+	 VYqCbYRi0qhxbhXyZ8y/MPmYMXmL0vm19haYRIjS+1XQDILS3ExrTfk5f3If4lyM4+v7h
+	 Fq4ZdPoTDijvom9DIjkZk+EkbltpaL9u1NkRCHsj79F6EUZjhnvquQeLqhYEdCNjmq4I9
+	 U5CX5eo7hpFK38qoVYbKhtUv03ujXm2RzS7uN5vrBAMC4sSFVZ0+kThSNeUvJaT2Wnla6
+	 vBZEBziAMMMjNG38/PiRQ/l86RBXY8AzsN4y466l7WKW3L0KhDNJ5nVkVrjAGJnbmTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K5JIvgCr;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f4YQ8MbT;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA470606A322
-	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 21:58:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA470606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E08606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 22:03:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39E08606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K5JIvgCr
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so1225365f8f.0
-        for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 13:58:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f4YQ8MbT
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so8753185e9.0
+        for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 14:03:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796421532; x=1797026332; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796421794; x=1797026594; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:subject:from:cc:to
          :content-language:user-agent:mime-version:date:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=OJXjILBxlcOgjkCE2PQ9lkV/E6/1WxSueG8FN/aICBk=;
-        b=K5JIvgCrD8rkWqcT+nwetXxrXhg0CUc18ZEAORSY8TlcqoUtBUIeSTvhyBJFyZfaqa
-         wZQ2gm24tyLiYL2Olkx9o3ivz0QFJ/iVoPJUljeTIDgwQGuQ8mhkjkPqKSmJ2ucjQwqB
-         dkP2P/xj9z7JlYNRgK6iReMsODF/p06nqexEVHuMEnjKjNZQAg4rZKqcNPEQ+gkqNSnB
-         iG9oS0FtIiOT0NOgRsvdGMVu+2ibk9DX5vWP1l+ia5tEslzLdHa0yTcH+W9LrwnlZR05
-         cOkithBdLVtbdX4MR1kheCzGhOdrnHNjTpHfXx4dnWey4+YU0gmes6XZGG4y0Y9EnjKZ
-         N4Dg==
+        bh=qwdoblgMSZ43ya1yGcwru80+Y03k9bPYT+Nvg9S6c8E=;
+        b=f4YQ8MbTJoIYhDK8k3IhpNm5LjHEepqmgDj2EtOOOcHoJBc5zJrRsd0lsw6iwu5QWp
+         3tnE+DLD+m+6nDgBur3An/ztdmppZhceJFtbI1pQq8o/IpVZD8N8Yo1XCWwcQNNwIIwL
+         nm4BDUyZc3d9LCHOPiOLNBRde1Xh4sCI0obJiNy5+Frt6djYt4HJgfS7ht5AJFC0p3/B
+         M8UoY2w2dnA/SrdYoJHU+i5vVPS1c2mBPd72ycSw27JyH6RhUpAS9yQa1P4g81vmp0bf
+         zpWeo6xHZv0s9CTricyQq3A05c1UWAOntw2fHOm0660X1YRqNFNuRbmio/TnETlWk3nT
+         LCIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796421532; x=1797026332;
+        d=1e100.net; s=20260707; t=1796421794; x=1797026594;
         h=content-transfer-encoding:content-type:subject:from:cc:to
          :content-language:user-agent:mime-version:date:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OJXjILBxlcOgjkCE2PQ9lkV/E6/1WxSueG8FN/aICBk=;
-        b=BhM2ORZKF7kRisRvmBZJJrYoqFQZVb2FPfeECTfZVw5G0V8TW5He1mgfSk8g0j3hE4
-         aDRn3Wph4Kk1SUCR6kxVAD+RwL48/U4k3k7nNVW5At4YwWDIFT6wPmIIEBsqafdR6Ciy
-         NYxsPpeAp0TMbRTkT1BsSRkHh3SkM80Gfk8OFQ12e28BJ/Z8w4KjealqmmqoXCts4JAs
-         o+4JyKBllWaU0W6Cu9jR6sSLsWKt79G1HQAPeSbv/TJfVj7/kPNealx2atvc5LUJIpQy
-         s0ClTHssJ+H7Pb+2NdW88fG2RC7uID3cPa/2J7UOI+uvgxPaIfapHlzJ41qppnn72jjr
-         v3Yg==
-X-Gm-Message-State: AB4q+uE45fzzhQrRN1DLHqD8yHQgWKmdOIXvfxovxlooniNYYScDl8Jd
-	sdrRLsoCHlYi2Cxzrubw8nvJERMdbTjZFHWZtW0PXkF31MPFq0wBzHP66wfZ1g==
-X-Gm-Gg: AZFdTZcYJ1tRYdKGIioFbx6O8i0RLa13vSJ8zoC9AQ0YBqUjTD6oEmiMYmlAHuPYfqn
-	kKG7obYPROX5CRAcP9uOQzNYpBxy5h51Duv6KSiBMIns+v7YbNm6X62yGJptTfKMTYaNwf9F9tg
-	9yjcIMZpxrAvk6zvUlMZcAcWFAD9EIERp497y5sSi3xQKh6p2rzrfCQ04JNoBTl3jCfkZQS6zIa
-	3IXdxushEzP16MRSHV0+1zuGg/ymMA2Q2Zqk27Ksi7WtQRH3kFtsPcbO7EPhpyhQ9ELFOlvjXWG
-	WwCr3Urz9ujTyg1/jgQtnHJEI2JO2yhIAqnbWivT10ah/Z8ygvfdtyG9y20lDDvSiUNJrI+sV55
-	2gmnm+AjZ1x9fp16pDwebUCZUi3qL7Pe45w6ybm2fu05oQkJzSaDIndmaJ3H0K9GNn2MSIIskok
-	HbXAY1mi3o0BlK5affykjIZ2Wpg1YziqHUIT7zOkCI928ZgB1aUB074nZ7vVNiZAfx9641K3gbr
-	zAcKuu9HM60nyJprCmfbXfcPJu+D789zHbrAA5yJ4XF7LPbxyzL7JmDc23sy1JH79ksL5FjY9wU
-	l6tIeA9vlKwdqskXlSV4N9//P2+TxrVty9/x
-X-Received: by 2002:a05:6000:45d3:b0:4a7:f82a:7f6d with SMTP id ffacd0b85a97d-4d1e291e120mr4520240f8f.6.1796421532075;
-        Fri, 04 Dec 2026 13:58:52 -0800 (PST)
+        bh=qwdoblgMSZ43ya1yGcwru80+Y03k9bPYT+Nvg9S6c8E=;
+        b=KSvivpOTCW4nb2gxmfwjWferG02IQm4JvGGqbzOnMyNUFbwrp/VDKB8Gy2IJmRmQcx
+         BRRIFxRkWhqj18dtguoV+Tiel4wfUgi0Iv1jENJedZRG1xpWIDBGLyAKdp+LOIW7d4GG
+         z18BOCZ8VujuTpLw3SmQwp3zeVCVLyY40acAmVtb2RSC0wkerW59NkMv4BwY2s3op/B0
+         iSJj7WJ0B7qTEyuon39zPrvSfG5N0gB98Wpq8YCR8aQbE2GHzqdzBIblmnRaHl0Sv0Wm
+         IGOYs2zK/j9Z4saNoeoq5YHLtJFwBM7/RV2JLq/ySK4z7TsRmiZ/BVF4D+5FuHpnOJWQ
+         N6JA==
+X-Gm-Message-State: APuU4Z9QHuC2HzSYbbGyGSgUnZDZOMCrV52bnaVSqUZ1nor4kpA9i61N
+	z5/Hj2Fd56w7UyPabnKiOKdbgFBW1nIBPLUFrn2/QKkeN2jCLY64vk3asCA1AQ==
+X-Gm-Gg: AZFdTZfP26dcfPbdq13i/Lp1uxbBLCOg5j5R1coSgTlHOe9Nbz9jJxVicHZNnKcQVm7
+	9z6wO0clNksRi3Lz7AVfMAdDndi8iBWwY1Zyy7zlNrODIcxOT3zqaIRm1d7R+Bg7vNVKc6Dpmka
+	BNxZ42q6o4BNE1Ye7V9G25yzjeajYhql7kuy6aZw1kBNfNTOCCAb4bJfUvFWFQkG9Zzke1OZBFk
+	m3I+C70cpmmOYrZ8G0u4LE+0Tw+YbPmAKmDW6oihj3jk3QkjV0cY1VbcEJp5gU0+jQkNLl3rs8E
+	vo0qpR0vwFrfspz4R3gyVNzAzZt/d+pqJRNXtReAU6vZ9V99JOGPYO433uABPkAWe8/MXgHw6tV
+	ufF+tEzH9MAaTscNRCzpxzqfJxExDI0t2JtuuHmLOVENnBjloPbadBQRfuOiDxkgoChB+uekIbM
+	9SR4QSSNHLgRITzw4SwjPKjb115dHlxyJ+xPdUX/Q4Qv//oKUoY9xlWC3rARVAUfWqnIRsDSKY7
+	oBmckK2WL1BOo9H0GEisG4aQ1oV5U2iQ2gj0r+V65vd4Cgew775Qi7lgpe0bENJsjNIi2BE7hW3
+	BnlAQbIjyxD0XzZQg3v4JYam6OEFrY4odMK/
+X-Received: by 2002:a05:600c:a02:b0:4bb:76d6:1f5d with SMTP id 5b1f17b1804b1-4bbeb6ec6a7mr64876655e9.2.1796421793668;
+        Fri, 04 Dec 2026 14:03:13 -0800 (PST)
 Received: from [192.168.1.50] ([188.27.124.101])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm7844218f8f.35.2026.12.04.13.58.50
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm199194805e9.14.2026.12.04.14.03.12
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 13:58:50 -0800 (PST)
-Message-ID: <f7775613-a4cf-49cf-9395-5c548d93d9c4@gmail.com>
-Date: Fri, 4 Dec 2026 23:58:49 +0200
+        Fri, 04 Dec 2026 14:03:13 -0800 (PST)
+Message-ID: <7c0b56be-d941-4fc8-b1c5-999d0c254d6e@gmail.com>
+Date: Sat, 5 Dec 2026 00:03:11 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,86 +94,44 @@ Content-Language: en-US
 To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
 Cc: Ping-Ke Shih <pkshih@realtek.com>
 From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: [PATCH rtw-next] wifi: rtw88: Print the logical efuse map for all
- chips
+Subject: [PATCH rtw-next] wifi: rtw88: Iterate stas non-atomically in
+ rtw_wow_fw_media_status()
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Sometimes it's useful to see the raw bytes of the logical efuse map.
+rtw_wow_fw_media_status() calls ieee80211_iterate_stations_atomic() with
+an iterator which accesses hardware registers. This doesn't work
+("Voluntary context switch within RCU read-side critical section!") for
+USB and SDIO because register accesses can sleep.
 
-Some of the chips already have prints for this. Move them to a central
-location in rtw_dump_logical_efuse_map().
+Use the non-atomic rtw_iterate_stas() wrapper instead. It needs
+rtwdev->mutex to be held, which rtw_ops_suspend() and rtw_ops_resume()
+both do.
 
+It must have been forgotten from 78d5bf925f30 ("wifi: rtw88: iterate
+over vif/sta list non-atomically") because no one tested Wowlan with
+USB devices.
+
+Fixes: 78d5bf925f30 ("wifi: rtw88: iterate over vif/sta list non-atomically")
+Cc: stable@vger.kernel.org
 Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/efuse.c    | 7 +++++++
- drivers/net/wireless/realtek/rtw88/rtw8723x.c | 3 ---
- drivers/net/wireless/realtek/rtw88/rtw8814a.c | 4 ----
- drivers/net/wireless/realtek/rtw88/rtw88xxa.c | 4 ----
- 4 files changed, 7 insertions(+), 11 deletions(-)
+ drivers/net/wireless/realtek/rtw88/wow.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/efuse.c b/drivers/net/wireless/realtek/rtw88/efuse.c
-index 15c57203545b..82ed72e10fe6 100644
---- a/drivers/net/wireless/realtek/rtw88/efuse.c
-+++ b/drivers/net/wireless/realtek/rtw88/efuse.c
-@@ -81,6 +81,13 @@ static int rtw_dump_logical_efuse_map(struct rtw_dev *rtwdev, u8 *phy_map,
- 			phy_idx += 2;
- 		}
- 	}
-+
-+	if (rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE)) {
-+		rtw_dbg(rtwdev, RTW_DBG_EFUSE, "EFUSE raw logical map:\n");
-+		print_hex_dump(KERN_INFO, "", DUMP_PREFIX_OFFSET, 16, 1,
-+			       log_map, logical_size, true);
-+	}
-+
- 	return 0;
+diff --git a/drivers/net/wireless/realtek/rtw88/wow.c b/drivers/net/wireless/realtek/rtw88/wow.c
+index 16ddee577efe..9de9144e7e04 100644
+--- a/drivers/net/wireless/realtek/rtw88/wow.c
++++ b/drivers/net/wireless/realtek/rtw88/wow.c
+@@ -468,7 +468,7 @@ static void rtw_wow_fw_media_status(struct rtw_dev *rtwdev, bool connect)
+ 	data.rtwdev = rtwdev;
+ 	data.connect = connect;
+ 
+-	rtw_iterate_stas_atomic(rtwdev, rtw_wow_fw_media_status_iter, &data);
++	rtw_iterate_stas(rtwdev, rtw_wow_fw_media_status_iter, &data);
  }
  
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723x.c b/drivers/net/wireless/realtek/rtw88/rtw8723x.c
-index 5dd306cb058e..b305be1fcebd 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8723x.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8723x.c
-@@ -182,9 +182,6 @@ static void efuse_debug_dump(struct rtw_dev *rtwdev,
- 	if (!rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE))
- 		return;
- 
--	rtw_dbg(rtwdev, RTW_DBG_EFUSE, "EFUSE raw logical map:\n");
--	print_hex_dump(KERN_DEBUG, "", DUMP_PREFIX_OFFSET, 16, 1,
--		       (u8 *)map, sizeof(struct rtw8723x_efuse), false);
- 	rtw_dbg(rtwdev, RTW_DBG_EFUSE, "Parsed rtw8723x EFUSE data:\n");
- 	DBG_EFUSE_VAL(rtwdev, map, rtl_id);
- 	DBG_EFUSE_VAL(rtwdev, map, afe);
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8814a.c b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-index 74c548cb5c1e..8e350580c263 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-@@ -136,10 +136,6 @@ static int rtw8814a_read_efuse(struct rtw_dev *rtwdev, u8 *log_map, u8 *phy_map)
- 	struct rtw8814a_efuse *map;
- 	int i;
- 
--	if (rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE))
--		print_hex_dump(KERN_INFO, "", DUMP_PREFIX_OFFSET, 16, 1,
--			       log_map, rtwdev->chip->log_efuse_size, true);
--
- 	map = (struct rtw8814a_efuse *)log_map;
- 
- 	efuse->usb_mode_switch = u8_get_bits(map->usb_mode, BIT(4));
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-index 69582929f886..2aed9083836b 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-@@ -280,10 +280,6 @@ int rtw88xxa_read_efuse(struct rtw_dev *rtwdev, u8 *log_map, u8 *phy_map)
- 	if (chip->id == RTW_CHIP_TYPE_8812A)
- 		rtwdev->hal.cut_version += 1;
- 
--	if (rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE))
--		print_hex_dump(KERN_INFO, "", DUMP_PREFIX_OFFSET, 16, 1,
--			       log_map, chip->log_efuse_size, true);
--
- 	map = (struct rtw88xxa_efuse *)log_map;
- 
- 	efuse->rf_board_option = map->rf_board_option;
+ static int rtw_wow_config_wow_fw_rsvd_page(struct rtw_dev *rtwdev)
 -- 
 2.56.1
 
