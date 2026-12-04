@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370161;
-	b=Lg3IgoH65glzxNInlxnt8JXSfjbwWOSahzqYTzW1DwQrWZzepAoRukQnjNx/N0REsTzZ
-	 7ki9sLlYlSArNijbhzz3GRsPvaGT9joem/FPALyAfOmcqSzyEm02Iu/wIzii6Sqn5jPWS
-	 wITrvWuYpQPSbJiawvrCs4uIokQKn5OkGHkTzZqN2x7VW7EnzjKWjRLKsn4yQ07EOIJB6
-	 77wp+Lr41NjRLulNvC2PC4QaxVTPVu7JaZ6iJeVnf2uNF2DBg4LXYvM8HuCEQgfUhiEEU
-	 bzu4u8kKlx/S1AS09OdnoULaxn1JexoR7XR7qSgQthP3mF6QD7i7z1KLazaETgiQlbA==
+	t=1796370590;
+	b=MOSxBas6Kdj94OcXDAg1WvnBJZJqLHSTeNBYTUVijvogSpMXjHykmI9ksw+dzFK7gUw/
+	 mmF8xvlEeBhZ2tR21x6fZxKEVMPwt6vnyz+PMIlUjkNbWD3Mso0H77iMV3UDne8Dt0npE
+	 DMaeHuEvas2GAQw2L5tM9k0i2WBAOphGnGfWimAjvovLeCZNVh7TOBq1YuNElWK149SFT
+	 KCioDhuQXpLu9TBaV9lpeh0jI+yuTVxDentdBUbDIKSMYlBayjMdibDTc5XDl4DQcB1c+
+	 GxqvRBZOZnxN5gAkxeAm+TuX+h5ksyaE3j0CmPnTLwJvmsh6KFyEwKA4ZILDwG/uQqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370161;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=it0913WicVtHzBXjvHLKjZx/XXLkjf/lPyA2ZuPkvGQ=;
-	b=QQNjMdQNkUdPY42c/leM8/QSAXG3RpibLCwtBKwGTZdYvJSNEzZAmVV5e8NCfyD3RFVX
-	 2OI0DFXEHlVYplO2Ou3O3WN1VE9jUkBbCbQvbUqH0pPxP/TgLdp9B4D5WZYcpp6hCDrTJ
-	 W7LvF+n1ZrnyUegs7Ei8QFK4ujdfUsgxaww8a8zZzg9pDsk39F3zDCs+IySGhag78AoP/
-	 td6cKlH1gGkO7CIXIofLGMCsYPIPjpPWdvU+4AGQ/a1HnE14vUSO8EtjOvO6BNKx/B6T9
-	 xOtPmlWzI3XAxkYwp+Z1VQy0D4Q3LQ3c7ufOnghxKqfw+BfK2HImq+mOPprMMOToiig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370590;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pzIqGyJmHaE2ZYHEuNoXvmkorkhhHORbK+3D2KWjhUE=;
+	b=IHmuGyVsBMwiA98Ffh27XAYgjtddN2N6UqRa3l1pOcjsSUJW+3yC3c8QJWzjkdGsoXLd
+	 U+NDt4fpeA22p3oRO0p8/j1+wJW3rEgc0OpcVYF3gkIZFFf85XhVVQaTb8CHNRRclJhyi
+	 6PnuGjlD1GtRaQh8nfGPgwl9aCLjWXUVXEEeWxQaOD1FH9XA5E+XH4LP8SiweJky7vfEy
+	 4d4sqqgLzper3rzg44oEeF6tMK3/KGQHZkENzrl4oNSgGaacjHPuyh46BdftzXt1BtDq/
+	 vMrJW178jlTeN2qNI2E9RsDSV0BtDbTkHOCxsMcRKdD1s0EGL3JoagazpXE7QKCQbAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="IpwAYhb/";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQJqiK6x;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F20606A33D
-	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 07:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F20606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B907606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 07:49:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B907606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=IpwAYhb/
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B47gMBH12632254, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796370142; bh=it0913WicVtHzBXjvHLKjZx/XXLkjf/lPyA2ZuPkvGQ=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=IpwAYhb/vuN6Hem3mUhc44hQl98VH72sCnnvsfP8ITK6fID0l/2lKNRLQMuG7/rds
-	 qOxBYPgBbCKApfDD5wwJkHpPfGtAbprJaBGi/oEJ5KdsUBXCDiOUKdcIJwQ4s3nlEn
-	 gWFdCCEz7L0DFqRV9ZAfFuC4h93W4V2J1Z0OfjFn32iA3KREGygjvogtZJ6qEprf68
-	 lc0cMdo3zsVO+2nB0KJSZBFiZqSbeGdwjtCSs9SozjS8nzzATlYHSq1c0Tz2/qUI2s
-	 6huJe3rGp8UTWIz+ajevuWGQQw3vjuu9MKWaMOl61V0F9popRudzHlqzJfZK0lojKq
-	 Cfw2erRHcpgxA==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B47gMBH12632254
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 4 Dec 2026 15:42:22 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 15:42:22 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 15:42:21 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Fri, 4 Dec 2026 15:42:21 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Robert Beckett <bob.beckett@collabora.com>
-CC: Luka Gejak <luka.gejak@linux.dev>, Bernie Huang <phhuang@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>, "matthew.leach@collabora.com"
-	<matthew.leach@collabora.com>, "kernel@collabora.com" <kernel@collabora.com>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: RE: [PATCH rtw-next 3/3] wifi: rtw88: add a module parameter to leave
- crypto to mac80211
-Thread-Topic: [PATCH rtw-next 3/3] wifi: rtw88: add a module parameter to
- leave crypto to mac80211
-Thread-Index: AQHdg2LpmN0bteMhSE6vwmV7jsgFu7dMfhsg
-Date: Fri, 4 Dec 2026 07:42:21 +0000
-Message-ID: <2f87b62e747e4d478511152841f99fb9@realtek.com>
-References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com>
- <20261203-bob-rtw-next-pn-guard-v1-3-49f5fb2b7473@collabora.com>
-In-Reply-To: <20261203-bob-rtw-next-pn-guard-v1-3-49f5fb2b7473@collabora.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQJqiK6x
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f0481b35c9so5022415ad.0
+        for <linux-wireless@vger.kernel.org>; Thu, 03 Dec 2026 23:49:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796370589; x=1796975389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pzIqGyJmHaE2ZYHEuNoXvmkorkhhHORbK+3D2KWjhUE=;
+        b=GQJqiK6x+6WoRlLklzKcHeCflYxdHp9qoyxVzWZpS9YtBK5g7xRu0bv/51ueAa+xdz
+         wfbJ8Ndgyoa2O9RO3REj5lNKIds0dGXLxeCG1EkoPBbCc8OsmNmbd7hdjnii6ID0GDBw
+         0iGu/0oIHEIo5byPIPhLVCyUZL3OcEADEbq8lJkl63kboA2HLPmVl5e8JtahNN85q408
+         9xajgjrEMstIMh/IszZ5I/WsK+CrQKQUSpqwhxTIuGHb+i9g5l1iIHNe9JeUsAGFwSyn
+         Tv4qGkFAfL+Ob7qy6AQ/QSKURFceyppUSLIc1/JV3IgajgS9RyTDGRhy/I86YBGmjFvC
+         QfwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796370589; x=1796975389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pzIqGyJmHaE2ZYHEuNoXvmkorkhhHORbK+3D2KWjhUE=;
+        b=v34L/1XviGxfXx2F2Ua1gMMH9VZNhOf1KMKZ7pi5GCgb7ivbELBVRuIM/TfPpfFi0B
+         BG1DTdwbIX6fROYGR0p982HohPy9f9K2Zkpnv31mxYyKetWYXL+BXa0Jg8b+1bw/3i9G
+         Bs0+ik/PjsOQubUiGlklhihzzpioGXTIxB51Og7ex7ohqB6fVDBENPQKDlQhUPITSGHr
+         jB+wC1af/z1sbilIgqb/MzFC3R8cqSsbiAOCP97VBS14wyLabXOJQVzn6E3ue9jGf6nl
+         EEQxB/wpwtXMj5QLaCSx9N+dFFtvCEqXLr6U4N83oByvGZUdqq5GjmyMY50aO9QgExvM
+         WYHQ==
+X-Gm-Message-State: APuU4Z/uSZa9yEJombN5zovv/u0y7L4rVFk/AMidas3VtIpAl1FTfP5e
+	CZB6E5+XH2DDUHZ3vQEPARtTkkLCBPmzQj9kGpfHrZ3MuOnCSsWxqoUOKObtzA==
+X-Gm-Gg: AZFdTZeTyi/kTMXgv4XO9p8Y2pwMR327xrrNscg3Zf6blxJyrtB2i+uyE9mUVc6dO6H
+	h1tssSqIn70WaXKZ59OIUEQUccvyF97T0wARBulvkUvu0Kb6BNhqZnMgaCgPKYCfIzwV57PCCPe
+	9T+ten3o7KmaWwaw35Nw3qEy9CYE8+fcFg30Ym7+lbPOJorHJOqd1Wi7vjw7YIQyl3wWqnBV7UK
+	x1jmFWK12iMFhl6arkHA8VZkWl/xxAY1i1sMvsKzoLz7C0Ruc+zbbbCgaW+ibFhipQo6CKemsKg
+	tVXQdyLdRpJ8/OnCimmSPGsBuajTR3kOE2zeiIEMjpjHnxx8kQvbn6u290lP//klrwf+5bgV+ww
+	ZjlqlEO1wctv6Bk7aw6NaLBClnpMS6ouJmxii1agJkmnCzJYLyadyPBI3dkWuDk3cbZ/Pp3X4/m
+	d+cTzTSBT4EJmwPWl5Zna9E2xNmzbAu8PjDbEQk4pU0IkSzIGq0dO4hPQAlgvTltZaZLk2TJCJA
+	rUCSGjFg6FV2i1sBdpcfhaWZABFjmC6Frxpc7ZruttW3fxmv7OyQbp8asuXiRTkw1zHtF7iHNvN
+	YQN2RbcXqFH+HnAGJAhc7LUtpZtzpikUX01kfaaKiRMbCezKpM/WFg==
+X-Received: by 2002:a17:902:d2cc:b0:2dd:ad73:c98b with SMTP id d9443c01a7336-2f1ba12c05dmr10770345ad.35.1796370589521;
+        Thu, 03 Dec 2026 23:49:49 -0800 (PST)
+Received: from csl-conti-dell7858.ntu.edu.sg ([155.69.195.57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79412ccsm6994345ad.49.2026.12.03.23.49.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 23:49:49 -0800 (PST)
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org
+Subject: [PATCH rtw-next v3 0/4] wifi: rtw89: check lengths and indices reported by the chip
+Date: Fri,  4 Dec 2026 15:49:40 +0800
+Message-Id: <20261204074944.2942452-1-maoyixie.tju@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -89,9 +91,40 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Um9iZXJ0IEJlY2tldHQgPGJvYi5iZWNrZXR0QGNvbGxhYm9yYS5jb20+IHdyb3RlOg0KPiArbW9k
-dWxlX3BhcmFtX25hbWVkKHN3X2NyeXB0bywgcnR3X3N3X2NyeXB0bywgYm9vbCwgMDY0NCk7DQoN
-ClRoZSBtb2R1bGUgcGFyYW1ldGVyIGlzIGRlcHJlY2F0ZWQgYW5kIGRpc2NvdXJhZ2VkIEFQSS4g
-UGxlYXNlIGF2b2lkIHRoaXMuDQpGb3IgZGVidWcgcHVycG9zZSwgYWRkaW5nIGEgZGVidWdmcyBl
-bnRyeSBtaWdodCBiZSBhIHBvc3NpYmxlIHdheS4NCg0KUGluZy1LZQ0KDQo=
+These patches add checks for two lengths and two indices that the chip
+reports. The patches are independent.
+
+Found with a CodeQL-based static analysis tool that we are developing.
+Each case was reproduced in a userspace harness under AddressSanitizer.
+Not tested on hardware. Compile-tested with W=1 on rtw-next.
+
+I used an LLM to help write the harnesses and these patches.
+
+Changes in v3:
+- 1/4: bound the pkt_size fallback instead of the end of the copy.
+- 3/4: check len in the LPS report handler, as Ping-Ke Shih suggested.
+
+Changes in v2:
+- 1/4, 3/4: check the lengths earlier, as Ping-Ke Shih suggested.
+  3/4 has a new subject.
+- 2/4, 4/4: add Acked-by.
+
+v2: https://lore.kernel.org/linux-wireless/20261202090507.1613331-1-maoyixie.tju@gmail.com/
+v1: https://lore.kernel.org/linux-wireless/20261201090138.3652600-1-maoyixie.tju@gmail.com/
+
+Maoyi Xie (4):
+  wifi: rtw89: pci: reject oversized RX packets
+  wifi: rtw89: pci: validate hardware index of BD ring
+  wifi: rtw89: fw: check C2H event length
+  wifi: rtw89: phy: check cur_idx of TAS power report
+
+ drivers/net/wireless/realtek/rtw89/fw.c  |  3 +++
+ drivers/net/wireless/realtek/rtw89/pci.c | 20 ++++++++++++++++++--
+ drivers/net/wireless/realtek/rtw89/phy.c |  6 ++++++
+ 3 files changed, 27 insertions(+), 2 deletions(-)
+
+-- 
+2.34.1
+
