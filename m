@@ -1,63 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796351268;
-	b=R70h//90cjYFJyix7k91Epmn/4v04dtmYUb0wVv0dGd6q6LDpJk7WtlTkFb8lGpowjqT
-	 9BlcdKvBcA1F8ZuYKCGQ087RP8DVCCAPZijCgfuC2jd7MxxVB/9P89FJvu3HdmebyFQjQ
-	 TILuU+pXSMRPJRpa0HAzTzWFdlS3gdcYhe560/XT2kiQcmbbbPAcfymqHx/pCIxJY87y7
-	 A6Kf5FJUuZKVGRZbBPNNl9Xr4FPn1L6+3WflqXlo2vxFwIWImSi56JVPGj5a7BLpxGRPo
-	 ykKXHG2E5yJ2HAtFkOt07irL6wrlw/PFHjiYKxVWh0nh/A4srRZR3EqOuIDM7Fi8dyw==
+	t=1796351401;
+	b=BKFwNnpPhXjKS1qrSMEjKdxg4RNNNQCqzB3GkeD6CeeDMiPQbtckYNB2DsfZAMlCzoLl
+	 q51NuLhYV7Cj4liYD3mpcu06ZSUI0FoT/8NuDC7e5Xs1zxnCrJc1CZUhBNpFeXL/YhbLM
+	 ZNFils0oYDidi60gwUoXIxZbl7GyO+VkM6qGOo0uNFbMX9frfUQLPVauiIl8MkHWEUN7/
+	 2vOhhg+xYtGY+DrKank8XTj3878bTgVwmSaxpoq95Uo0rAD3+v2PH+eoH1PfDzUyTJ2O2
+	 NVmg8aU8Iaa6y5xLe8qD1+tdac0jS8VlG0VtkCdrcYlPWn7oV9q6rp7sbmWKT0uKGLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796351268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351401;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=a29kNZVz1R+KWZgsR+HtKZit6xd9Wm8hxDu7odJtXr0=;
-	b=AykFfqshHp6OIgY2eETYh4tzpNlVHWcQnUZHz7AmobCHyoAKX8kkfrsyAh3gzt0Ldt36
-	 HHGCxQwBUZBFz6ES5kvZmZKUpZofdGBE7ohH3zbpIxhlwOwamZznFG4RObx6IXc4a51IM
-	 oq7aj51nSSjy5XYBcHJBRb2DdB4oqwg7AXwIPxj3DHXlfmr3pvCJf976fqvzgvZ6KZKn6
-	 8hMRmxfadDvP+cD2ygYfj69U1cBVyS9GUhwgqgbe2WLAxOMNZgBBbFU913C8LmA0q0w/G
-	 G3eQ+NqZZa92inlDYCRScrFhF+++vMNYD55G+A9rOotpHbvrPmEmud2s6S0PSmI9WVg==
+	bh=8Xz9fkTAFqz/7/e5YVV1NEhuYoU7zNPOwiU7K0eXrT8=;
+	b=QlUf6HL+uOrHBs4iMMwZCKfJ1YaRgybJKewv5HDPQVmB+dIgJWlTEj84Mbu+LhdkYtwz
+	 eP0QpKZJp2GOEO+eRA8F8bc5oTLbGYc5+79fR9YBaNoNCvMMtbsJkCP1xdvMsWsMvOOMb
+	 8j+hP3n3IoWWDgnFabcw5rdoaj7foVIACPIcEyHBZbYBninYQSnoArPBoXD+NZyqxcpCX
+	 kaay1epw2nn1+IF6kr6+9XxxWXNqDxVDdKTN4ky29FRm6HdimRHS2aBUXpFDblmREmyDe
+	 OFRH2TMIt3pQMWuLg5qU5tIEH+FPRZ2G6ZkQeOZDoBawROb3bdh/H9Bj/0vg+e605EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NwjIGruw;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ewGjdstn;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A657606A322;
-	Fri,  4 Dec 2026 02:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A657606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB69606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 02:30:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB69606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NwjIGruw
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ewGjdstn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=a2
-	9kNZVz1R+KWZgsR+HtKZit6xd9Wm8hxDu7odJtXr0=; b=NwjIGruwU3YVCgneWj
-	/FIEFP8Vcra1PyQeCM8v8O5ezNoeMCH1X8AJrfooQWsC6pYsbEj20oPAcPFnBGTD
-	0S0Wv0NCfFIGmtI1SAUnrz3DPhvf/y+up89nSB/F05ZLZ55w0SHX4lPenG42f4U0
-	PN79z3+pzmR/YMmekyXrP7CfU=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8X
+	z9fkTAFqz/7/e5YVV1NEhuYoU7zNPOwiU7K0eXrT8=; b=ewGjdstnBz0U9UCJ1q
+	geaeURdF4tkd+7Eo8Y1rBWhMLpC5NbFx1jGIhWfCBCWrghzRdP/aoueQ9JyY2J7B
+	TITqgu3KjksOeiyewAX+oeU9+eslPetmm6Jt4kdHVmoKAtLS+uCkol1hqoRkhOku
+	TBmmSvtYZ2a8jypdtowZZAsaY=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3N8b7JBJrCPjtLw--.47070S2;
-	Fri, 04 Dec 2026 10:27:08 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnr4ebJRJrl_C5MQ--.19672S2;
+	Fri, 04 Dec 2026 10:29:47 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
 	Pengpeng Hou <hppiscas@163.com>
-Subject: [PATCH] wifi: mt76: use IS_REACHABLE(CONFIG_MTD) in mt76_get_of_data_from_mtd()
-Date: Fri,  4 Dec 2026 10:27:05 +0800
-Message-ID: <179635122516.74470.14840558483174822411@163.com>
+Subject: [PATCH] wifi: wext: use IS_ENABLED(CONFIG_CFG80211) in wireless_dev_seq_show()
+Date: Fri,  4 Dec 2026 10:29:44 +0800
+Message-ID: <179635138474.74470.4467800234628338426@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -69,47 +60,46 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3N8b7JBJrCPjtLw--.47070S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF45tFyDJw4kCry5Cr4kJFb_yoW8Ar43pF
-	WSkayUAr4xGr1kZa1kAan7Zay3Can5J34jgF15Gw18u34Fyw1rtF4Fva4UCr1Yqr1UC3Wa
-	yFs8tr9rXF9Yva7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRZ0eDUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7hyncGsSJPyWTAAA3e
+X-CM-TRANSID:_____wDnr4ebJRJrl_C5MQ--.19672S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFyrXF1kZw4rtr1kAw4xJFb_yoW8GFWDpF
+	WFgayqkr1UW3Z8A3yxJFZ7J3s3Ga9xJrya9FZ3Ka48GF1kXr1rtr9IgayUJF9rCFW8A3Wr
+	XF4vq343tFWvv3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUhTm-UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RvOl2sSJZu9sQAA3k
 
-mt76 skips the MTD source for EEPROM data if MTD is modular, including
-when the consuming driver is a module. A board describing its EEPROM in
-an MTD partition then cannot use that lookup path.
+The wireless proc iterator can identify a cfg80211 device through
+ieee80211_ptr when cfg80211 is modular. Its built-in-only guard
+nevertheless omits interfaces without ordinary wireless statistics.
 
-Keep supporting deployed device trees with mediatek,mtd-eeprom. Use
-IS_REACHABLE so built-in mt76 does not call into a module-only MTD
-provider. Leave the other EEPROM sources and their lookup order alone.
+Use IS_ENABLED so such an interface can still be listed with zero
+statistics. No call to the cfg80211 module is needed here.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 17f1de56df05 ("mt76: add common code shared between multiple chipsets")
+Fixes: 3d23e349d807 ("wext: refactor")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 The original patch was prepared with Gemini. Codex assisted with this
 review and revision (Assisted-by: gpt 5).
-Built eeprom.o on x86-64 with GCC 11.4 and W=1 (CONFIG_MT76_CORE=m,
-CONFIG_MTD=m). No runtime or hardware test was performed.
+Built wext-proc.o on x86-64 with GCC 11.4 and W=1 (CONFIG_CFG80211=m,
+CONFIG_WIRELESS_EXT=y). No runtime or hardware test was performed.
 
- drivers/net/wireless/mediatek/mt76/eeprom.c | 2 +-
+ net/wireless/wext-proc.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/eeprom.c b/drivers/net/wireless/mediatek/mt76/eeprom.c
-index 93552f6f7f34043559209a1770bcd9266ae1cf09..63a3d0d6ca948ff2dbe160c498885471023582b9 100644
---- a/drivers/net/wireless/mediatek/mt76/eeprom.c
-+++ b/drivers/net/wireless/mediatek/mt76/eeprom.c
-@@ -37,7 +37,7 @@ static int mt76_get_of_eeprom_data(struct mt76_dev *dev, void *eep, int len)
- 
- int mt76_get_of_data_from_mtd(struct mt76_dev *dev, void *eep, int offset, int len)
- {
--#ifdef CONFIG_MTD
-+#if IS_REACHABLE(CONFIG_MTD)
- 	struct device_node *np = dev->dev->of_node;
- 	struct mtd_info *mtd;
- 	const __be32 *list;
+diff --git a/net/wireless/wext-proc.c b/net/wireless/wext-proc.c
+index be6b2b695bf9e723f0070178b4fd46c041bc5d1e..33aff575ed6b1251512a513bf4f4735005b00ac6 100644
+--- a/net/wireless/wext-proc.c
++++ b/net/wireless/wext-proc.c
+@@ -38,7 +38,7 @@ static void wireless_seq_printf_stats(struct seq_file *seq,
+ 		if (dev->wireless_handlers)
+ 			stats = &nullstats;
+ #endif
+-#ifdef CONFIG_CFG80211
++#if IS_ENABLED(CONFIG_CFG80211)
+ 		if (dev->ieee80211_ptr)
+ 			stats = &nullstats;
+ #endif
 
 base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
