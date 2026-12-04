@@ -1,69 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796370121;
-	b=btm43uNDNEF5EHvmI8HnS5MLPaiDmGSFv+tu+ju4eraBPUM4qe45j+Jgjw2/05FQWhxx
-	 WI97uWPzTrW26A9hC8ybhLObky6jZ6qzsN5tFfdpgBY4NkNK2zPmG8CCQS5JpmONlwSjr
-	 nFEAi91D49Ya7qLdqBcHBq874U2TSE+MBtZ2F5xJW9tNzCzHeiiJ796eFrcmJgJkkmGWi
-	 DwNmif7bY5gXcDq0du/ztj3wQkrZFei4843PVjgKZY6gIUn/3sRJXKiF94FMCRXPy7m7S
-	 JJ6lTz88Nr8lwVRM0zObHM/3cklXnXyXIl2lSKFMWxwHup6opsH8QjM2pT/BvB+cSaw==
+	t=1796370161;
+	b=Lg3IgoH65glzxNInlxnt8JXSfjbwWOSahzqYTzW1DwQrWZzepAoRukQnjNx/N0REsTzZ
+	 7ki9sLlYlSArNijbhzz3GRsPvaGT9joem/FPALyAfOmcqSzyEm02Iu/wIzii6Sqn5jPWS
+	 wITrvWuYpQPSbJiawvrCs4uIokQKn5OkGHkTzZqN2x7VW7EnzjKWjRLKsn4yQ07EOIJB6
+	 77wp+Lr41NjRLulNvC2PC4QaxVTPVu7JaZ6iJeVnf2uNF2DBg4LXYvM8HuCEQgfUhiEEU
+	 bzu4u8kKlx/S1AS09OdnoULaxn1JexoR7XR7qSgQthP3mF6QD7i7z1KLazaETgiQlbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796370121;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=LkXvJHMQTJU/5/DhvBrf1oLUcVKCCUVTPQzjJp7s9zM=;
-	b=qk50LFrxYh8dkhEtzQnvMSNciv81nbsd0ng4F15UcGe0J9ptcy81LePy1PI2/sQ1Ju6z
-	 sT4YXp3/06J+ysxeA8Ycwx03zwaYjt7lIVWQRxfmNG1M98vkTaa1AR/1WQgX0RI/ltTJI
-	 UU94ll+IdmMxB4THuIqfMK5zV9IUVw39AQs9RPoSGnkDskv8xpnFbZXd4XLCeMdOtjxe3
-	 OcXt45YgB+/JNlYchsQ3GmyLqWcmFWXMPy4mbD0M2ZlUD8GMvj7Sib2Piulmwlwk7BpOi
-	 olXkacLQPfhP10glb8JIK2Rdg0zUXo8WYbYcVEiEWhMwEN/ympsC4h/2Uq3kxRaKi9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796370161;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=it0913WicVtHzBXjvHLKjZx/XXLkjf/lPyA2ZuPkvGQ=;
+	b=QQNjMdQNkUdPY42c/leM8/QSAXG3RpibLCwtBKwGTZdYvJSNEzZAmVV5e8NCfyD3RFVX
+	 2OI0DFXEHlVYplO2Ou3O3WN1VE9jUkBbCbQvbUqH0pPxP/TgLdp9B4D5WZYcpp6hCDrTJ
+	 W7LvF+n1ZrnyUegs7Ei8QFK4ujdfUsgxaww8a8zZzg9pDsk39F3zDCs+IySGhag78AoP/
+	 td6cKlH1gGkO7CIXIofLGMCsYPIPjpPWdvU+4AGQ/a1HnE14vUSO8EtjOvO6BNKx/B6T9
+	 xOtPmlWzI3XAxkYwp+Z1VQy0D4Q3LQ3c7ufOnghxKqfw+BfK2HImq+mOPprMMOToiig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=EHKEkPx9;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="IpwAYhb/";
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8F0606A334
-	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 07:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8F0606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F20606A33D
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 07:42:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68F20606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=EHKEkPx9
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jgk320V8Zz8Q4B;
-	Fri,  4 Dec 2026 08:41:50 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796370110;
-	bh=7AaTDVBelfUoNfW8dfpd0C8G5mbBt7TkMrYAfD7FLNo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=EHKEkPx9glRoFQmOeEE528oX02tY1IWbt5i+wm2dtj8YESqf6Th+DsD3IsTvNyAym
-	 2NzJvbIcxI0JaNITA1S0+n8emWxlTOerX/dR+fw+jQhCWy2aobZSe5IDheCwyNSjpZ
-	 YUzOlXoivZMwdasS8AojCYKy4eRNH0n1WDCrODj6GHzgx8r9GclHOtG4ILeLEqUF/D
-	 olCOMr+MTTx19OObM4jnKPZbjIBVfNdiJhRWdCgxB17s7uJDJ8w/Kn1EaNPXZE3xID
-	 o7S+HO1/iCDThtQ3n0F6ucOUHSWzC3m0/84hysPRwEkfXE4uiMqtAkg2BGngaNRefV
-	 hcsm2urvNHjqA==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jgk2g3jY8z4ysc;
-	Fri,  4 Dec 2026 08:41:31 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jgk2f0JNmz8sZw;
-	Fri,  4 Dec 2026 08:41:29 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 1E7335FBAF;
-	Fri,  4 Dec 2026 08:41:29 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
-Date: Fri, 4 Dec 2026 08:40:57 +0100
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=IpwAYhb/
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B47gMBH12632254, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796370142; bh=it0913WicVtHzBXjvHLKjZx/XXLkjf/lPyA2ZuPkvGQ=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=IpwAYhb/vuN6Hem3mUhc44hQl98VH72sCnnvsfP8ITK6fID0l/2lKNRLQMuG7/rds
+	 qOxBYPgBbCKApfDD5wwJkHpPfGtAbprJaBGi/oEJ5KdsUBXCDiOUKdcIJwQ4s3nlEn
+	 gWFdCCEz7L0DFqRV9ZAfFuC4h93W4V2J1Z0OfjFn32iA3KREGygjvogtZJ6qEprf68
+	 lc0cMdo3zsVO+2nB0KJSZBFiZqSbeGdwjtCSs9SozjS8nzzATlYHSq1c0Tz2/qUI2s
+	 6huJe3rGp8UTWIz+ajevuWGQQw3vjuu9MKWaMOl61V0F9popRudzHlqzJfZK0lojKq
+	 Cfw2erRHcpgxA==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B47gMBH12632254
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Fri, 4 Dec 2026 15:42:22 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 15:42:22 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 15:42:21 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Fri, 4 Dec 2026 15:42:21 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Robert Beckett <bob.beckett@collabora.com>
+CC: Luka Gejak <luka.gejak@linux.dev>, Bernie Huang <phhuang@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>, "matthew.leach@collabora.com"
+	<matthew.leach@collabora.com>, "kernel@collabora.com" <kernel@collabora.com>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: RE: [PATCH rtw-next 3/3] wifi: rtw88: add a module parameter to leave
+ crypto to mac80211
+Thread-Topic: [PATCH rtw-next 3/3] wifi: rtw88: add a module parameter to
+ leave crypto to mac80211
+Thread-Index: AQHdg2LpmN0bteMhSE6vwmV7jsgFu7dMfhsg
+Date: Fri, 4 Dec 2026 07:42:21 +0000
+Message-ID: <2f87b62e747e4d478511152841f99fb9@realtek.com>
+References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com>
+ <20261203-bob-rtw-next-pn-guard-v1-3-49f5fb2b7473@collabora.com>
+In-Reply-To: <20261203-bob-rtw-next-pn-guard-v1-3-49f5fb2b7473@collabora.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -73,187 +89,9 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
- linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-To: Mario Limonciello <mario.limonciello@amd.com>
-Cc: "linux-mediatek@lists.infradead.org"
- <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>,
- Cristian Pacheco <cristianpacheco@fastmail.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- Cristian <cristianpacheco@protonmail.com>,
- "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>
-References: 
- <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
- <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
- <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179637008969.850322.8340977726082242921@mxe9fb.netcup.net>
-X-NC-CID: k6RPopgxs0n5frzSw9QlBrM2fce1Qmbm8CgZRQVT1vstMa26D7M=
 
-On 12/2/26 21:46, Cristian Pacheco wrote:
-> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
-> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-> 
-> On 12/2/26 11:34, Thorsten Leemhuis wrote:
->> Thx for the report. In case there is no reply here soon, please report
->> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->> for a revert while describing the problem, as this from what I should
->> not happen, as explained in
->> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
-> 
-> Thanks, Thorsten. Issues appear to be disabled on that project: there
-> is no Issues entry, and /-/issues/new returns 404 even when logged in.
-Ohh, that must have changed recently, as I think the path I outlined
-worked a few months ago for two other reverts (or I'm confused). Anyway,
-no problem, in that case lets get Mario into the loop:
-
-Mario did some of the most recent commits, can tell us what the right
-approach is, or maybe even directly take care of the revert.
-
-Ciao, Thorsten
-
-> Two updates:
-> 
-> 1. Culprit commit in linux-firmware
-> 
->    Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
->    WiFi device"), versions 20260813113015a / 20260813113118, in tag
->    20261019.
-> 
->    First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
->    WiFi device"), versions 20261016232915a / 20261016233029, first
->    shipped in tag 20261124.
-> 
->    The versions match exactly what the driver logs in the good and bad
->    cases.
-> 
-> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
->    20261126113102, merged 2026-12-01, not tagged yet) is still broken.
-> 
->    Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/updates
->    (the driver logged Build Time 20261126112940a / 20261126113102):
-> 
->    6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
->      tx packets 33 / tx retries 196 / tx failed 14
->      tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2 NSS 1)
->      no DHCP lease
->    5 GHz, 5785 MHz, signal -31 dBm:
->      tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
->      tx packets 27 / tx retries 85 / tx failed 0
-> 
->    The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
->    still unusable.
-> 
->    For comparison, same kernel and AP with 3c11e660:
->      6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12 retries / 0 failed
-> 
-> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
-> linux-firmware until a firmware that works with current mainline is
-> available? Alternatively, let me know if there is a driver change for
-> 7.3.x that the new firmware needs. I am happy to test patches or new
-> firmware builds.
-> 
-> Thanks,
-> Cristian Pacheco
-> 
-> 
-> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
->> On 12/1/26 04:09, Cristian wrote:>
->>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
->>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
->>> completes the 4-way handshake but never gets an IP (almost every TX frame
->>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
->>> heavy retries. Downgrading only the firmware fixes it on the same
->>> kernels. The same new firmware works fine with the 6.18 LTS driver.
->>
->> Thx for the report. In case there is no reply here soon, please report
->> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->> for a revert while  describing the problem, as this from what I should
->> not happen, as explained in
->> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>
->> Ciao, Thorsten
->>> Hardware / software
->>> -------------------
->>>   Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W (1.15)
->>>   Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
->>>              [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
->>>   Driver:    mt7925e
->>>   Distro:    Arch Linux
->>>   Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
->>>   Regdomain: MX (6 GHz LPI, 12 dBm)
->>>   AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and ch 85),
->>>              WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
->>>              (WiFi 6E and WiFi 7) work fine on the same APs.
->>>
->>> Firmware versions (as reported by the driver)
->>> ---------------------------------------------
->>>   linux-firmware 20261019 (good):
->>>     HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
->>>     WM Firmware Version: ____000000, Build Time: 20260813113118
->>>   linux-firmware 20261124 (bad):
->>>     HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
->>>     WM Firmware Version: ____000000, Build Time: 20261016233029
->>>
->>>   Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
->>>          mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
->>>
->>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
->>> -----------------------------------------------------------
->>>   kernel           firmware   result
->>>   7.3.5-arch1-1    20261019   OK
->>>   7.3.5-arch1-1    20261124   BROKEN
->>>   7.3.6-arch1-2    20261019   OK
->>>   7.3.6-arch1-2    20261124   BROKEN
->>>   6.18.65 (LTS)    20261124   OK
->>>
->>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
->>>   signal: -44 dBm
->>>   tx packets: 21   tx retries: 210   tx failed: 15
->>>   tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
->>>   NetworkManager stuck in "getting IP configuration".
->>>   Packet capture on wlan0: DHCP Discover/Request frames are sent,
->>>   zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
->>>
->>> Broken case, 5 GHz (control, 5785 MHz):
->>>   Association and DHCP succeed, but TX is degraded:
->>>   7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
->>>          rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
->>>          tx packets 53 / tx retries 305 / tx failed 7
->>>   7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
->>>          tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
->>>
->>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
->>>   tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
->>>   tx failed: 0, ping to gateway 0% loss, ~3 ms
->>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
->>>   tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
->>>   tx packets 45 / tx retries 29 / tx failed 0
->>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
->>>   tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
->>>
->>> Since the receive side works and only TX is affected, and since the
->>> 6.18 driver copes with the new firmware while the 7.3.x driver does not,
->>> this looks like an incompatibility between the 20261124 firmware and the
->>> mt7925 driver in recent mainline (possibly TX power / rate control,
->>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
->>>
->>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
->>> packet captures are available on request.
->>>
->>> #regzbot introduced: linux-firmware 20261019..20261124
->>>
->>> Thanks,
->>> Cristian Pacheco
-
+Um9iZXJ0IEJlY2tldHQgPGJvYi5iZWNrZXR0QGNvbGxhYm9yYS5jb20+IHdyb3RlOg0KPiArbW9k
+dWxlX3BhcmFtX25hbWVkKHN3X2NyeXB0bywgcnR3X3N3X2NyeXB0bywgYm9vbCwgMDY0NCk7DQoN
+ClRoZSBtb2R1bGUgcGFyYW1ldGVyIGlzIGRlcHJlY2F0ZWQgYW5kIGRpc2NvdXJhZ2VkIEFQSS4g
+UGxlYXNlIGF2b2lkIHRoaXMuDQpGb3IgZGVidWcgcHVycG9zZSwgYWRkaW5nIGEgZGVidWdmcyBl
+bnRyeSBtaWdodCBiZSBhIHBvc3NpYmxlIHdheS4NCg0KUGluZy1LZQ0KDQo=
