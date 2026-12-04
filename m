@@ -1,71 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796365357;
-	b=XHCj+yIJ9HsZqqQE2/vuOJDp0umlIE2LdkDJ13r6ZcUPkQk5rfKoeLvcW8w858FBX04o
-	 6xDZgVG44ApqOOpcRMLsKiTKp0mFCZfrYnEFtDov+VtSj5acUl3WzCFWK2MkoPnlX1+V0
-	 3xX1aAua+3PYst8A3cFQ7IHhQLGjI8WM/9iQPTJCXdzuyTah0FojBju4yGjL0pUr2tA75
-	 ZLpxJmCIDI/o3x1jsLwBez6UHlgpocr2wARDvRUDBKnZWQW7+3g823ggWGk2+QYTa2iRv
-	 pKQF5YnbDdRwqLN+2cPSCO7TtftqEfrqO97xwamkyzSEkjFapfs9KiQeZBa8odPAN8Q==
+	t=1796365542;
+	b=seZy72AySqpX+3UX5Ye6ru2g8SZc6TW4pdxd633dceGU761ILwObBZvSp4qBIE/lJVMF
+	 /YrT+L7b6MdUv90l+HJ7DfY9jWqSMqZKsfIPpUA5b31rA27CTmrNXlblqvwbybEmCX6oN
+	 YYolXfKKaLz9a2+S/0lEe/cCy4JaO4h/8XLmvpBvryA42nms5N4ruDzXYo6i3wINTWAnc
+	 uWUpAlEcZKtuSi9G6k/ayM1AjX4UN72S1cn8Ornoeag17vVahb3GrihfN4YYNKpgyorhi
+	 ivj05smWXh3goIdlWTmQRhTP6CcsQau48ym7MepE09rvMT0MhgzV9G68WvMHUEOUGRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796365357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796365542;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
-	 MIME-Version:Content-Type;
-	bh=q0hEIlJV2/2rg95SSUdp4JGJD/CPYw0Wd6hCDf0G018=;
-	b=pRDMoZUlFmXl4cbh7/PRyT4CMXVJ2K5OWCoWfxQLZSTZVFxqvVSjdMsZ56WUtK9Hktw7
-	 82GKpegd4pWO2st7JuFnz9jU5GDZkw4urleq97uxQ1bdygJR/KXL4Q6T8wB504BtQRJqR
-	 cwMkbFdoL4LHXBFOCm505rxdskqNpYyh4qNspI4t8OFxLdtOX3h2d5QLhXfIpwolnwz9p
-	 Yy6QGeVlyjY43jGuJrlaghGGkyCNlGXP4AKiGM4XLo5BEn7cStqwa/X2QxReX6i7vuQDA
-	 sJJDP2aURNiahxID7t8fjJRnSmgaGUoj5vpqSnCIgW2kb9/MofjhRrc0hBaDASwoJdg==
+	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
+	 Message-ID:Date:MIME-Version:Content-Type;
+	bh=RA5CXOSNJtN2RgKlYZQ04RnAw1TFQ2WUnc08EZhgZaY=;
+	b=FwW+rCN9QQ3QTNuZfMzxXzhpdk0/1HETlNiqiO44rFavbub62i+hNPishxGLeLM1Os+p
+	 rkxHQQcg55MI+yODuysq5q3hwz6I3ZQhnARIaoCLuPx2efWbzR4iFtkH+hr0LjVfv6gjN
+	 7hizaejwwhY303ilkuBZ7aytMAQRhjTmL1GQE8RfIIJfVxHDXDvnCftt7MaVXMkt/En1B
+	 jc8JxFkDwvRWhi9HFqhgDu43FKRChMPGxvhHwQZsQAmGTuZ2TJpzWEHURpCWZH2ayHPis
+	 QrsE0k6bso0r4O4Ne18upOEuSxbbYDwzo1wsoJi9WrJodHNSVRX+4iR1u6o4AfJbqLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=OTQwCq4L;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ToZ4Yl8u;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86AB0606A339;
-	Fri,  4 Dec 2026 06:22:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86AB0606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D8E606A322;
+	Fri,  4 Dec 2026 06:25:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46D8E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=OTQwCq4L
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B46M73g82581472, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ToZ4Yl8u
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B46PboL62582976, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796365327; bh=q0hEIlJV2/2rg95SSUdp4JGJD/CPYw0Wd6hCDf0G018=;
+	t=1796365537; bh=RA5CXOSNJtN2RgKlYZQ04RnAw1TFQ2WUnc08EZhgZaY=;
 	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
 	 MIME-Version:Content-Type;
-	b=OTQwCq4LbX3KsMB+tEaK5Uv6oTYk6VHihytFArJqoQxuMyuChsvNNX093CeubRYGG
-	 gtaUzyUlH5rzNkE8LaSV6wCEKyv8gfKzpqZuqz+AEZIgQPFKcSLq2lVfnH9/NluuEk
-	 eo/Bwhth2/QJakbMAV6RtugDiePtm5DGGo29b9+Vjzql9swsP47JBLmXPrZAHAlpqV
-	 z2MXe8eCYRL8AeJFpEzNGW0/4SGyBVay5cnehsY24DzZtgwh/yFF8wgofaN3X2IfkT
-	 cZKZwwWvsYt1fc0R2mCZwo+zDzPpl0r0ESnWtmEG9f3cZTwNuxXXSsUwjrt7XYQj8Y
-	 1xGmpzwvMA/7w==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B46M73g82581472
+	b=ToZ4Yl8u0c7pkJmRGGXemSSSdK245DbA62xoMfIhhEkOnM9P1ihftNbtpf/YSe41B
+	 ojE71klRI2uSQ7vq44s1j0EAVjKqkUsEeQVWZGNoKPFnwO5Iv8o7iyQqLWrIWyxXyl
+	 zP+1I3ltt3YEUZ/lexxv37Y+tiZubtK3OPP/PkuTm1YXfjW0Lazq/pR44TTg1btMeq
+	 KMmuR+wIoiCvmiQuGhaHTCNfdsETk0gAFQGnfPEzgr2xM/1a9VBTg8ZweAS1g1Pq8q
+	 8Jr+xPjbwwjdK6JutX1qfrzLE2nnytjmYxv4W8CeU882UskrrTitQ7e/1YEb/9dKCz
+	 zOpHX6G+/7lFg==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B46PboL62582976
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 4 Dec 2026 14:22:07 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+	Fri, 4 Dec 2026 14:25:37 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 14:22:08 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
- (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
+ 15.2.2562.56; Fri, 4 Dec 2026 14:25:37 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 14:25:37 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
+ (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Fri, 4 Dec 2026 14:22:03 +0800
+ Transport; Fri, 4 Dec 2026 14:25:32 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Martin <martin@rfdeck.de>, Ping-Ke Shih <pkshih@realtek.com>
-CC: <linux-wireless@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>, <linux-kernel@vger.kernel.org>,
-	Martin <martin@rfdeck.de>
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: restore channel when leaving idle in monitor mode
-In-Reply-To: <20261203084644.39269-1-martin@rfdeck.de>
-References: <20261203084644.39269-1-martin@rfdeck.de>
-Message-ID: <58248dca-714a-4350-ba50-cb8d5fa3d341@RTKEXHMBS05.realtek.com.tw>
-Date: Fri, 4 Dec 2026 14:22:03 +0800
+To: Julian Braha <julianbraha@gmail.com>, <pkshih@realtek.com>
+CC: <linux-kernel@vger.kernel.org>, <linux-wireless@vger.kernel.org>, "Julian
+ Braha" <julianbraha@gmail.com>
+Subject: Re: [PATCH] rtlwifi: rtlwifi: remove dead halbtc8822bwifionly.c and header
+In-Reply-To: <20261203182922.2544575-1-julianbraha@gmail.com>
+References: <20261203182922.2544575-1-julianbraha@gmail.com>
+Message-ID: <c12a34e0-f695-40a1-bba8-81176ae5c72f@RTKEXHMBS06.realtek.com.tw>
+Date: Fri, 4 Dec 2026 14:25:32 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -77,26 +80,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Martin <martin@rfdeck.de> wrote:
+Julian Braha <julianbraha@gmail.com> wrote:
 
-> After a monitor interface is set up a second time on the same channel
-> (down, monitor, up, same frequency), the chip no longer works on that
-> channel. On 5 GHz the RTL8814AU neither receives nor transmits, and
-> the RTL8812AU does not transmit. Setting up the interface on a
-> different channel works.
+> halbtc8822bwifionly.c and header halbtc8822bwifionly.h are completely dead
+> code. No Makefile builds the C file and no C file includes the header.
 > 
-> Tested with RTL8814AU and RTL8812AU (USB).
+> It seems these two files have never actually been in use, because they
+> were originally created by commit 94907e8d135b ("rtlwifi: btcoex: Add
+> 8822be btcoex supported files for wifi only") with the intent that the
+> r8822be driver in staging/ would use it for antenna control, once the
+> driver moved out of staging.
 > 
-> Closes: https://lore.kernel.org/linux-wireless/20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de/
-> Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
-> Signed-off-by: Martin <martin@rfdeck.de>
+> However, the staging driver (and staging copies of these files) were later
+> removed completely in commit ef4a0c317373 ("staging: rtlwifi: delete the
+> staging driver") without these two files being removed with it, leaving
+> them as lingering dead code.
+> 
+> Let's remove them.
+> 
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
 > Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-> Signed-off-by: Martin Roessler <martin@rfdeck.de>
 
 1 patch(es) applied to rtw-next branch of rtw.git, thanks.
 
-a8429ce158ef wifi: rtw88: restore channel when leaving idle in monitor mode
+51e4ff5efba0 wifi: rtlwifi: remove dead halbtc8822bwifionly.c and header
 
 ---
 https://github.com/pkshih/rtw.git
