@@ -1,109 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796373183;
-	b=CFhCHeVwNr5os9xXMMjlkiHNcWAUwV0Xssh5l/7vx49c5a8r2rxiy+//4IsYOrfUyqBf
-	 SytAKeiaTarLC8eu9rmFJZcfyvQv68t/0tUe42Hkay1If8oIHy4Dukpc20IqqsXLLKl9G
-	 Qu9IDdqsVLhboR1E2xF6+7EDYO1Q/MLiY9acBxZn64epUiehOd9AMqto7T93PeVQfF53m
-	 XGi14PVtJVfHOH7RW/6VRCTBVEG0KicoHlLEUFuMQXnYFbVyEP8sZ3TcdJQd9GTaHXY2D
-	 5YZET+SvFaVg5ZuVvrhJ09KvuNlGbsKdHlK3ObmdWCaQZob4TNowfOHpU8jvxSt1AYw==
+	t=1796376231;
+	b=oZDier7crLi+EEGbzOSjvRYNArrEldVPDR30rzByHhrWgE5nGMAec3pE+OPwfH4OmkQT
+	 pAVsCn7J3UVVhyswzKjaAPyK0ZHgZWQfn5b0gR1p6wOPmK7/BR4C9eVZQOye1NY51U5CZ
+	 01dJRfz/D0ePRcmlDq+m5mAfQqJ8fFgZb0L8JemktU0UomTb1TASZek0Uk47o2NnAeH+m
+	 aeMTrWPrDKr+3MCz3Ddzq3/lU/Teljhh3+Jp6sUVa/rPSSFPK4crh9nSdttyjt0+q4V3J
+	 rwJXRYXD/zjmcz64jgcOi4B1NhIpOyRmjAGed051I3PCQJrmDKOJHGE3ytQx1B4UkrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796373183;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=lfbRQo8EhYZNoxdiEU/+6p8dZZBtDZMKQm038ZHJEqo=;
-	b=SETCqgQ7IvM25WIEyI0GKUxl5UhrWLrxGKVKxMgqiTWW9Lyh8K6/DO87884sOfXC7qIO
-	 gGhrrTNw+VEYnYUJES5+qUm19LoI9yJ/uZKIbWbLm9qVNdyC3bd6N4XaBoGOqqWTXUutq
-	 w4pdxkJflTGl7NfqWdPM+EAb05cGZr+K5RRWGTYswh3P9WrhGyuYTeIPgjne9pF2GB0Bn
-	 whRGaJrhh68eMGOw9Xt7Y6WZS2KPS6wIEQkqUfK1oCVtHEQnkDDkDQSrSgfWujwpt9TJB
-	 LLeoq2XDvyRmiybGimMoyCihm5kkgF6LXvFDjra/zJ/Z2gXg+2PloDxUD27pNbEOjEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796376231;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HCKyQPfwxdxkaaqcB2mTInFvuPGDKhQODxsdzJFYCO0=;
+	b=rN16j0IMectvZzxlEbz5k3qrqfhQqmZMkXR0tow6FWgL1UhHnqaBD5xvlEwPme8c/cIV
+	 OZZEaw7Kj41+gEAtvTAVbdwWdgDbmbnZ0QRR24/T6DZvts2NeuuUe6/slycLfxx+4Jljm
+	 itWwfN0VaAi0BjcbMz2SNCBp8b3scAhY9x4cJlUvqrycZXpcASqPz0rtHKlb5kApWfhc3
+	 mV9TSBZK2R0c95zyiBJU4tsCSFrF6NMfb6GJUO5Pn7A/0rLExoEZMVmbjTw9TYJ97nHOs
+	 qQSqVVreKpoMk7uLU35xx9SFS1Ezp5iizgCvAW0p4M0fDGTKhdZ3Jds5xapmhLf+B2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RnbUS7vN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GNE+hMDM;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="L2hhi/xV";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BF7606A32D
-	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 08:33:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77BF7606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E290E606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 09:23:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E290E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RnbUS7vN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GNE+hMDM
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B45IFmO3649992
-	for <linux-wireless@vger.kernel.org>; Fri, 4 Dec 2026 08:33:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=lfbRQo8EhYZNoxdiEU/+6p
-	8dZZBtDZMKQm038ZHJEqo=; b=RnbUS7vNte6IRfe3+g4aeVZ2odSHuIBLwYExju
-	zkqt1r42xwjt56zqseju2g3PcqsghysDSG4yFlabyf/IkKnJB20+1GKlc0/W1XO9
-	UxDqxne7/JjNzS8ZPBsGsChRQQZ+Gb0IikHttG4lzxlzAP0fPidtik+n94OI2rt7
-	w8EnRsyOnZSzDKq+ONAGHXY49WqaXijMtf6ZD6T8pZsWtj+D5awVVOm53N7bd7/r
-	tuAXuhJU6SWaL0ZF1uvW2N9StVVTXQjbiR+bOjDw1370w+2hpm14xTZ9bm4AARuB
-	nBvuTAZyvd78WOwStz4arHgCxgaLhcKcQ66Xoul+hc1cSMIA==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7w8kfy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 08:33:01 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3869865a304so2125745eec.0
-        for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 00:33:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L2hhi/xV
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso15272725e9.0
+        for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 01:23:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796373180; x=1796977980; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=lfbRQo8EhYZNoxdiEU/+6p8dZZBtDZMKQm038ZHJEqo=;
-        b=GNE+hMDMaFsyiOxA1tZFbOAHnUfEZwkZQREQ51Z2y/PHMVo/PnO0002rR5C3QbhiCl
-         v2ax45epoqyfX4iPb8pIUH17zo/MYu7eM7dJTDiOaxR7ZbE8ZSzIUeL+MWJHqze+fi0L
-         9UjwPxz+YVhZ45R0LsjkRuzg0xWUmKjkfBc0UbDI5t8RyYbNiAq2fCAcYGnfi6TaP1uH
-         jlEgUM/rvlT1fnScPQRaEkJGcBpOoxFWSVt7+Qa34vetWYo22Z7/Q5fvtDQfwoVT4/6/
-         4MsTu5FadzMVfJo0PUINdgTDR8Ir87QfdFYGEvnuuaAAYNOm4G9gg4X6W1k8JKpEx7W3
-         mGqw==
+        d=gmail.com; s=20260707; t=1796376229; x=1796981029; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HCKyQPfwxdxkaaqcB2mTInFvuPGDKhQODxsdzJFYCO0=;
+        b=L2hhi/xV/mDXe/K7i54p6XppiwoJk5MQdhy5IyTbrP1SGr/S7uX8Yunk3+hTJFlgZg
+         qurUnO1h+Fa2FHTqxbS690+3DP2VaVhm0EngA6LIpmUaB/4MP2mgdsF0uQfuyZ6K0t0Q
+         0v5o22D2yrE+k7GiB2iOgU0AG9+UkatvXbg1Xumyb6jtsuZoraChX5LvrxXRv1fpLVay
+         +1tcwY31sP2nv7QCpXhM/xCW36AdAthWugGR4a0BNtnL6uk4z6dpNz+4XCGzJSBmkGHY
+         xImLsZwsXQBKQ3+TffnO0XShYikAiz31pphn1o5ksMlsAJjkiEotHN8r+AphEg78D3Fz
+         QmwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796373180; x=1796977980;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=lfbRQo8EhYZNoxdiEU/+6p8dZZBtDZMKQm038ZHJEqo=;
-        b=1NSzk95QpDz78n3vyzj2ATCQRCAn0UCoYri5GrFwuVMjLRZByvgg80qeayPJaSz26i
-         xcckUZ6pA6kKZmol6byYU+1ptODBHRTCCfTZcsXOWRS9Q0yYqd3kOxZ+imnFR8GCnpg3
-         eeCOa95R/8ExhY57wvgd8QcPR6+zPtd/OD7EkFRxP8wQEzYBjt0KpRELkc6yxGtZOAGl
-         97Bob0iPqtISZpCLfbchSdPgqMHih2Y2XcDgopnCEK8jGD2AT9BEVEaAWMrq4rEwCEdw
-         J2d/FdfE0Y3wpMSeE4RxUFx9KJUqGDySZQ1FMIiQY2TTYe3fCCj56dMSRSvEla9yfMtu
-         On7Q==
-X-Gm-Message-State: APuU4Z8bP8l4zeu+PTOuRx5gAtpC1KLDLTxsy3J91P6sm4V0uw4+QSQW
-	vx+SoHzy1bh3gWW6IYS1DG2BZZjPha/xzB1INBPajSFBRLNZc1aEAvODK7TIBe0SzUseFr8ErKK
-	9ErmyEgpMnrACT9j07l/vdScme8ZNJnQOP/vBZp7Mvob6n9QGY7+JXIzh9taFVbtwT2j3fPd+i+
-	ztCwy6
-X-Gm-Gg: AZFdTZcbKdqsBZIYLWXiFnaHyQTiwxyHPwquQ+8l/nYaJCyibf+Qe2YRaNn6pbeDHnS
-	ykcL2PXwMPsTbj/LH9B3pzaV5ojM6mN8luoI0oqXUMMA1106LBTyW8UNo4NlbahQ1PfNISoQ8aB
-	kI0cSZ4azBjORS7hjprPfufVgSN1IW6mlRNUlejgM4I7rej3U+SKU1Ss5h2wyqdfvP2UCCwEUm5
-	v17FRlccg315Xp8H0U7glmSuml8Lbl8jfI/40XGPCOp9Rq4L9HLZKcnl0N6GYubmIPCKw+SRIaY
-	vzk2wojOuxUChS0iB7bNnJ4Yq/rqYKJYB9GTpoUf5GCppH4wBW4fEBS4DvNXlPB+bhtK3zi7r85
-	Lj0trBmNE/wod67J2GOX2EBZN4scRYejJiLH8AJP6XhBc4RGyur7R6OiVzBUYhGmEIt0YQiVc9t
-	RTGRmILU4qgY8SXTw=
-X-Received: by 2002:a05:7301:1a83:b0:387:11c7:1ff0 with SMTP id 5a478bee46e88-38752105321mr1379887eec.15.1796373179656;
-        Fri, 04 Dec 2026 00:32:59 -0800 (PST)
-X-Received: by 2002:a05:7301:1a83:b0:387:11c7:1ff0 with SMTP id 5a478bee46e88-38752105321mr1379859eec.15.1796373178756;
-        Fri, 04 Dec 2026 00:32:58 -0800 (PST)
-Received: from hu-vjakkam-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bc9fsm5241919eec.6.2026.12.04.00.32.56
+        d=1e100.net; s=20260707; t=1796376229; x=1796981029;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HCKyQPfwxdxkaaqcB2mTInFvuPGDKhQODxsdzJFYCO0=;
+        b=Urnby7t29GFP9MYM8GXPiANEMIbI32gZJF58EpICx9QW5Kwmd+7fWalms8Co+qR0N0
+         c1vhGl/vnWhFwLsrVKSwSM6kYIYYvi4Oj6Us1Xyc+l54C+ftqg9R9er75BEeRYULTkVy
+         9tusEJ/PD75VKIz/JNiY2o/Xdc8S/xPbJSaPui6p0FiWF40vFqGFMt9QPSNs2OGxE+qY
+         Tggum/rH+IHHqQwhdYwYSjUrMLVKbpcHc0nrmMOewSZ+QgD4j3Nnj1eI+POSdVzcNEkp
+         xuSmP3O4CMFDvtgXYs8QWpu5lcV+OLvTXpBRe1TesYGPI+8QPeG4pbfXuMemaDxaWyJH
+         7Jyg==
+X-Forwarded-Encrypted: i=1; AL+hErGnM+OCeklxSSgBgatqqR7enjpYZ3lljvE8KmlhTjN7wObluJ0TbjyM+iLjsgUQK8g6bdN0E0vP5yuZ4uNPkQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FysXIOWeE8aQZzDH02q0kvgXw6NyGK5byuQWH+otnuGpWoOS+
+	6eKBTc9y6QHTasAd+PjlY0u56arzdcEwb2mbfKXMiRgQJV/YGRut1mhx
+X-Gm-Gg: AZFdTZc8b603nqLsYRwO6ebMJph9qFUWSmiF6x316uEmXnxpQTN0+JZoekJngqH8lwa
+	kOlTNge3UkrZjqsqHEgrjx5b9bW3gXRfZ3BMdphrYjiKe1SYWLJTOXtr+DlfC3qmuNvNmSAQI6t
+	kOOKQjKrMacsbdapPr2pM7dab9wjVcLRQAiuXyvqu4sJWofOoNNwlf5Ve3dSjJcEwXt7XYA/EpN
+	OOz3uTMKqQjkpmQI7l2BcXLbkCCO6B99uN1EGobZ3Nj+WNXZ2fylb+cAEaWRtQ5CnKNFuAKCK3N
+	vH6sO5qMWGTAUlyhkDwZ8FSbZXTxJ9ET/7tAJlFSyWy4KiTn3xbVXdmISkbuGisgEAZOmzvIQId
+	TPGl51Cfa17R20tmIShyjyU+dxYO0Bh6lWxzljowEj9PQd6GeLxtf7dYlJnOM8B/q9pWTScXtG7
+	qn53V/pGl8zrTfuYBiYeOiAIV1vGhfbv4jWXu7p3C+kPNRAiHrOL0yrrZT+Mn7ecDk4dZ+GGIbl
+	V4So/4X/5epDQkdjjwGxztJKT5BzxefYvvDglU/gfNgcjEMQ+5n/SZhq+1VP5CZ2ivUGMSPUKzL
+	QiP5wG932a8DunEKt9XNX8BpnCLZrkFGOWY=
+X-Received: by 2002:a05:600c:628f:b0:4bb:ab2c:67f7 with SMTP id 5b1f17b1804b1-4bbeb88b99dmr26247605e9.8.1796376229195;
+        Fri, 04 Dec 2026 01:23:49 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm143279705e9.10.2026.12.04.01.23.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:32:58 -0800 (PST)
-From: Veerendranath Jakkam <veerendranath.jakkam@oss.qualcomm.com>
-Date: Fri, 04 Dec 2026 14:02:00 +0530
-Subject: [PATCH wireless-next] wifi: cfg80211: add SMD Transition offload
- support for driver-initiated ST
+        Fri, 04 Dec 2026 01:23:48 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH rtw-next v18 0/3] wifi: rtw88: channel switch in AP mode
+Date: Fri,  4 Dec 2026 10:23:44 +0100
+Message-ID: <20261204092347.2233531-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -113,563 +97,254 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-smd-offload-v1-1-57723db3ba95@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAH96EmsC/x3MQQqEMAxA0atI1gZqlFHmKoOL2qYacNqhERXEu
- 1tm+Rb/X6CchRXe1QWZd1FJsaCpK3CLjTOj+GIgQ6+GTIf69ZhCWJP1SGSH1rhu6q2DUvwyBzn
- /tw8cknllVYx8bjDe9wMK47tlbAAAAA==
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Veerendranath Jakkam <veerendranath.jakkam@oss.qualcomm.com>
-X-Mailer: b4 0.12.5-dev-2aabd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDAzMyBTYWx0ZWRfX5Nq6bb48k/Oy
- tsK3827Q9n0qXazgmxb/NxBxtuE6c6FF2Ts8o8OU6Ndr2f6SO7dZ12HyqgiieiVZZg50HjLOk7Q
- Zpam7j63KDfMqVWEzX6Z1PDNwxbOL3yzzVqdvJRoShhYWIfK2TBke44BlJYdrBOp386Hafyaly8
- wk0u0B9IYd+0w0UjI4h1aHbIoZzw/XuKEsO39NI3YmllEngXl+IV+o8KiK5zj2wTWZUDmOqWQSx
- 0dNL/JMiC0d2fTDoIXmY7QEXhh07vvNrZTCxG71+XWeYMUdNKGCXhTWYcIjH3PJYmsGV7PDTRnG
- 3PEVoy9+TJ9YQihCK6/jWCiJ2sniAmCTGkY31q7EoGMiKQiVKQpocw1RKalTRPmkVBE9qLZJ0ir
- OkvCkGw4ENYOwBDDsKDGc5cwOK7cgRDLXmxpj6lB1Pzs1W0cG1N0G+jT8uubZ8AevqBZgii+qJV
- P4wXFXLTFah9IkM7OmQ==
-X-Authority-Analysis: v=2.4 cv=S55MU4sP c=1 sm=1 tr=0 ts=6b127abd cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=M151d8xkOuHGUqMGv50A:9 a=QEXdDO2ut3YA:10
- a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDAzMyBTYWx0ZWRfX7cD6IoL6yJus
- ZgpESrIQYdJk+W7moAaDAPR9vm6dd4GTAhuZbwMBIWT2NdB9efOnB6Gcu9+WDB39cDuO+MQ4xYu
- ZNjie+nWivF7LZAiE+EOJ2TDSgtywN8=
-X-Proofpoint-GUID: hCZShoZG8u2Gm17BYLyy9xV4qw3nWlko
-X-Proofpoint-ORIG-GUID: hCZShoZG8u2Gm17BYLyy9xV4qw3nWlko
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-04_01,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 phishscore=0 malwarescore=0 adultscore=0 priorityscore=1501
- impostorscore=0 bulkscore=0 lowpriorityscore=0 suspectscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040033
+Content-Transfer-Encoding: 8bit
 
-Add support for a driver that can perform an SMD (Seamless Mobility
-Domain) Transition (ST) between AP MLDs of the same SMD entirely on
-its own, e.g. in response to a BTM request.
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Add NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD for drivers to advertise
-this capability to userspace; it requires MLO support. Such a
-transition is a roam the driver performed by itself, so it is reported
-via the existing, generic cfg80211_roamed(), like any other
-driver-initiated roam. Add struct cfg80211_smd_resp_params, embedded
-in cfg80211_roam_info as "smd", with the four ST frames' elements
-(dedicated fields, not reusing req_ie/resp_ie, which remain
-association-only) and, for Per-AP MLD PTK mode, the new PTK's
-KCK/KEK. cfg80211_roamed()'s existing BSS handling covers this case
-unchanged.
+An rtw88 AP cannot change its channel, as the driver does not announce
+channel switch support. Patch 1 drops a second beacon fetch that steps
+the countdown, patch 2 counts a switch down on the firmware's beacon
+page, and patch 3 times the downloads from the TBTT.
 
-For Per-AP MLD PTK mode the driver needs the SMD_KDK (SMD Key
-Derivation Key) to derive the new PTK itself. Add a smd_kdk/smd_kdk_len
-pair to struct key_params and NL80211_KEY_SMD_KDK, so it can be
-configured together with the pairwise key via %NL80211_CMD_NEW_KEY at
-the initial SMD-level association, mirroring NL80211_KEY_LTF_SEED.
+With lockdep, v18 on the RTL8822BU and RTL8822CE switched 60 of 60
+times as AP, and the RTL8822CE refused 3 of 3 switches with a station
+up. A station in LPS calibrates after a switch in 3 to 68 ms instead of
+up to 7.4 s.
 
-Add NL80211_ATTR_SMD_SUPPORT, a flag attribute for
-NL80211_CMD_CONNECT with which userspace indicates that it supports
-SMD-level (re)association to an SMD-ME (SMD Mobility Entity), mapped
-to CONNECT_REQ_SMD_SUPPORT in the connect request flags. Drivers must
-not perform an SMD-level (re)association unless it is set. Since SMD
-requires MLO, reject it unless NL80211_ATTR_MLO_SUPPORT is also given.
+v17 [4] ran on an RTL8821CU, RTL8822BU, RTL8822CU and RTL8822CE with
+lockdep: stations followed 96 of 96 switches, and 240 AP switches gave
+no lockdep report. On the RTL8822CU the calibration after a switch
+keeps the AP silent for up to 1.7 s. Not tested: SDIO, WoWLAN with a
+countdown.
 
-Add nl80211 attributes NL80211_ATTR_PTK_KCK, NL80211_ATTR_PTK_KEK,
-NL80211_ATTR_ST_PREP_REQ_IE, NL80211_ATTR_ST_PREP_RESP_IE,
-NL80211_ATTR_ST_EXEC_REQ_IE and NL80211_ATTR_ST_EXEC_RESP_IE, carried
-in %NL80211_CMD_ROAM for the driver-initiated ST.
+v18:
+- 2/3: check for NL80211_IFTYPE_AP in pre_channel_switch() (Ping-Ke)
+- 2/3: leave LPS before the calibration after a channel change (Sashiko)
+- shorter commit messages (Luka, Ping-Ke)
+- 3/3: Reviewed-by from Luka; his v17 one on 2/3 not carried (LPS line)
+- rebased on rtw-next
 
-Signed-off-by: Veerendranath Jakkam <veerendranath.jakkam@oss.qualcomm.com>
----
- include/net/cfg80211.h       | 65 ++++++++++++++++++++++++++++++++++++++++++
- include/uapi/linux/nl80211.h | 67 ++++++++++++++++++++++++++++++++++++++++++++
- net/wireless/core.c          |  5 ++++
- net/wireless/nl80211.c       | 57 +++++++++++++++++++++++++++++++++++--
- net/wireless/sme.c           | 47 ++++++++++++++++++++++++++++++-
- net/wireless/util.c          | 13 +++++++++
- 6 files changed, 251 insertions(+), 3 deletions(-)
+v17:
+- 2/3: phy_calibration() runs after any channel change outside a scan
+  and outside an off-channel period while an AP is up or a station is
+  associated, so also for a count of 0 or 1, which mac80211 finalizes
+  without a countdown, and on a station that follows the switch of its
+  AP (Luka)
+- 2/3: the switch_calibration op of v16 is gone; that the RTL8812A
+  keeps the AGC tables of the band the AP started on is as in station
+  mode (Ping-Ke)
+- 2/3: the commit message says that the firmware repeats the beacon
+  with the count of 1 on the new channel until mac80211 replaces it
+- rebased on rtw-next, which has [2] and [3] now
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index c166f97dcf81..250a26893f9c 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -832,6 +832,12 @@ struct vif_params {
-  * @mode: key install mode (RX_TX, NO_TX or SET_TX)
-  * @ltf_keyseed: LTF key seed material
-  * @ltf_keyseed_len: length of LTF key seed material
-+ * @smd_kdk: SMD_KDK (SMD Key Derivation Key) material, installed together
-+ *	with the pairwise key (TK) at the initial SMD-level association when
-+ *	%NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD is set and Per-AP MLD PTK
-+ *	mode is used, so the driver can derive a new PTK for a target AP MLD
-+ *	itself during a driver-initiated SMD Transition
-+ * @smd_kdk_len: length of @smd_kdk
-  */
- struct key_params {
- 	const u8 *key;
-@@ -843,6 +849,8 @@ struct key_params {
- 	enum nl80211_key_mode mode;
- 	const u8 *ltf_keyseed;
- 	size_t ltf_keyseed_len;
-+	const u8 *smd_kdk;
-+	size_t smd_kdk_len;
- };
- 
- /**
-@@ -3412,6 +3420,12 @@ struct cfg80211_ml_reconf_req {
-  * @ASSOC_REQ_DISABLE_UHR: Disable UHR
-  * @ASSOC_REQ_CIP: Enable Control Integrity Protocol
-  * @ASSOC_REQ_PROTECTED_TWT: Enable protected TWT
-+ * @CONNECT_REQ_SMD_SUPPORT: Userspace indicates support for SMD-level
-+ *	(re)association to an SMD-ME (SMD Mobility Entity), see
-+ *	%NL80211_ATTR_SMD_SUPPORT. Drivers shall not perform an SMD-level
-+ *	(re)association if this flag is not set. Only applicable for
-+ *	cfg80211_connect() request (connect callback), and only set together
-+ *	with %CONNECT_REQ_MLO_SUPPORT.
-  */
- enum cfg80211_assoc_req_flags {
- 	ASSOC_REQ_DISABLE_HT			= BIT(0),
-@@ -3425,6 +3439,7 @@ enum cfg80211_assoc_req_flags {
- 	ASSOC_REQ_DISABLE_UHR			= BIT(8),
- 	ASSOC_REQ_CIP				= BIT(9),
- 	ASSOC_REQ_PROTECTED_TWT			= BIT(10),
-+	CONNECT_REQ_SMD_SUPPORT			= BIT(11),
- };
- 
- /**
-@@ -4975,6 +4990,11 @@ struct mgmt_frame_regs {
-  *	and on SMD Transition other link IDs are valid for new keys for the
-  *	new AP MLD. The driver must validate all link IDs, even not during
-  *	SMD Transition, if it supports it.
-+ *	If %NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD is set, the driver must
-+ *	likewise validate all link IDs itself. If Per-AP MLD PTK mode is
-+ *	also used, @params->smd_kdk is given together with the pairwise key
-+ *	at the initial SMD-level association, for the driver to derive new
-+ *	PTKs during driver-initiated SMD Transitions.
-  *
-  * @get_key: get information about the key with the given parameters.
-  *	@mac_addr will be %NULL when requesting information for a group
-@@ -9496,6 +9516,44 @@ cfg80211_connect_timeout(struct net_device *dev, const u8 *bssid,
- 			     gfp, timeout_reason);
- }
- 
-+/**
-+ * struct cfg80211_smd_resp_params - driver-initiated SMD Transition data
-+ *
-+ * Only set for a driver-initiated SMD (Seamless Mobility Domain)
-+ * Transition (ST) between AP MLDs of the same SMD, performed entirely by
-+ * the driver (see %NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD); left zeroed
-+ * for an ordinary roam.
-+ *
-+ * @prep_req_ie: ST preparation request elements
-+ * @prep_req_ie_len: length of @prep_req_ie
-+ * @prep_resp_ie: ST preparation response elements
-+ * @prep_resp_ie_len: length of @prep_resp_ie
-+ * @exec_req_ie: ST execution request elements
-+ * @exec_req_ie_len: length of @exec_req_ie
-+ * @exec_resp_ie: ST execution response elements
-+ * @exec_resp_ie_len: length of @exec_resp_ie
-+ * @kck: key confirmation key (KCK) of a new PTK the driver derived for
-+ *	the target AP MLD; only set in Per-AP MLD PTK mode, %NULL otherwise
-+ *	(Per-SMD PTK mode reuses the existing PTK)
-+ * @kck_len: length of @kck
-+ * @kek: key encryption key (KEK) of the new PTK, see @kck
-+ * @kek_len: length of @kek
-+ */
-+struct cfg80211_smd_resp_params {
-+	const u8 *prep_req_ie;
-+	size_t prep_req_ie_len;
-+	const u8 *prep_resp_ie;
-+	size_t prep_resp_ie_len;
-+	const u8 *exec_req_ie;
-+	size_t exec_req_ie_len;
-+	const u8 *exec_resp_ie;
-+	size_t exec_resp_ie_len;
-+	const u8 *kck;
-+	size_t kck_len;
-+	const u8 *kek;
-+	size_t kek_len;
-+};
-+
- /**
-  * struct cfg80211_roam_info - driver initiated roaming information
-  *
-@@ -9504,6 +9562,8 @@ cfg80211_connect_timeout(struct net_device *dev, const u8 *bssid,
-  * @resp_ie: association response IEs (may be %NULL)
-  * @resp_ie_len: assoc response IEs length
-  * @fils: FILS related roaming information.
-+ * @smd: SMD-related data for this roam, see
-+ *	&struct cfg80211_smd_resp_params.
-  * @valid_links: For MLO roaming, BIT mask of the new valid links is set.
-  *	Otherwise zero.
-  * @ap_mld_addr: For MLO roaming, MLD address of the new AP. Otherwise %NULL.
-@@ -9524,6 +9584,7 @@ struct cfg80211_roam_info {
- 	const u8 *resp_ie;
- 	size_t resp_ie_len;
- 	struct cfg80211_fils_resp_params fils;
-+	struct cfg80211_smd_resp_params smd;
- 
- 	const u8 *ap_mld_addr;
- 	u16 valid_links;
-@@ -9552,6 +9613,10 @@ struct cfg80211_roam_info {
-  * rdev->event_work. In case of any failures, the reference is released
-  * either in cfg80211_roamed() or in __cfg80211_romed(), Otherwise, it will be
-  * released while disconnecting from the current bss.
-+ *
-+ * This is also used to report a driver-initiated SMD Transition (ST), see
-+ * %NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD and &struct
-+ * cfg80211_smd_resp_params; fill in @info->smd for that case.
-  */
- void cfg80211_roamed(struct net_device *dev, struct cfg80211_roam_info *info,
- 		     gfp_t gfp);
-diff --git a/include/uapi/linux/nl80211.h b/include/uapi/linux/nl80211.h
-index 439a08654274..936edf0ec125 100644
---- a/include/uapi/linux/nl80211.h
-+++ b/include/uapi/linux/nl80211.h
-@@ -399,6 +399,25 @@
-  *
-  * Any prepared SMD transitions are dropped when disconnecting or executing one
-  * of them.
-+ *
-+ * %NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD indicates that the driver can
-+ * perform an SMD Transition (ST) between AP MLDs of the same SMD entirely
-+ * on its own, e.g. in response to a BTM request recommending another AP
-+ * MLD in the SMD. This is reported, like any other driver-initiated roam,
-+ * via %NL80211_CMD_ROAM, carrying the elements of all four ST frames
-+ * (%NL80211_ATTR_ST_PREP_REQ_IE/%NL80211_ATTR_ST_PREP_RESP_IE and
-+ * %NL80211_ATTR_ST_EXEC_REQ_IE/%NL80211_ATTR_ST_EXEC_RESP_IE) and, in
-+ * Per-AP MLD PTK mode, the new PTK's KCK/KEK
-+ * (%NL80211_ATTR_PTK_KCK/%NL80211_ATTR_PTK_KEK).
-+ *
-+ * For Per-AP MLD PTK mode, the driver needs the SMD_KDK to derive the new
-+ * PTK; it is configured with %NL80211_KEY_SMD_KDK together with the
-+ * pairwise key in %NL80211_CMD_NEW_KEY at the initial SMD-level
-+ * association.
-+ *
-+ * With %NL80211_CMD_CONNECT, userspace indicates that it supports an
-+ * SMD-level (re)association with %NL80211_ATTR_SMD_SUPPORT; without it, the
-+ * driver must not perform an SMD-level (re)association.
-  */
- 
- /**
-@@ -768,6 +787,9 @@
-  *	Following a %NL80211_CMD_ROAM event userspace can issue
-  *	%NL80211_CMD_GET_SCAN in order to obtain the scan information for the
-  *	new BSS the card/driver roamed to.
-+ *	Also used to report a driver-initiated SMD Transition, see
-+ *	%NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD (DOC: SMD Transition) for
-+ *	the attributes carried in that case.
-  * @NL80211_CMD_DISCONNECT: drop a given connection; also used to notify
-  *	userspace that a connection was dropped by the AP or due to other
-  *	reasons, for this the %NL80211_ATTR_DISCONNECTED_BY_AP and
-@@ -3339,6 +3361,26 @@ enum nl80211_commands {
-  * @NL80211_ATTR_ASSOC_PROTECTED_TWT: Enable protected TWT for the association,
-  *	requires protected TWT support (flag attribute)
-  *
-+ * @NL80211_ATTR_PTK_KCK: Key confirmation key (KCK) of a new PTK the
-+ *	driver derived itself for a driver-initiated SMD Transition, for
-+ *	Per-AP MLD PTK mode. Carried in %NL80211_CMD_ROAM, only when
-+ *	%NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD is set.
-+ * @NL80211_ATTR_PTK_KEK: Key encryption key (KEK) of the new PTK, used
-+ *	together with %NL80211_ATTR_PTK_KCK, see there.
-+ * @NL80211_ATTR_ST_PREP_REQ_IE: elements of the SMD Transition (ST)
-+ *	preparation request frame, see %NL80211_ATTR_PTK_KCK.
-+ * @NL80211_ATTR_ST_PREP_RESP_IE: elements of the ST preparation response
-+ *	frame, see %NL80211_ATTR_PTK_KCK.
-+ * @NL80211_ATTR_ST_EXEC_REQ_IE: elements of the ST execution request
-+ *	frame, see %NL80211_ATTR_PTK_KCK.
-+ * @NL80211_ATTR_ST_EXEC_RESP_IE: elements of the ST execution response
-+ *	frame, see %NL80211_ATTR_PTK_KCK.
-+ * @NL80211_ATTR_SMD_SUPPORT: Flag attribute to indicate user space supports
-+ *	SMD-level (re)association to an SMD-ME (SMD Mobility Entity). Used
-+ *	with %NL80211_CMD_CONNECT, together with %NL80211_ATTR_MLO_SUPPORT.
-+ *	If this attribute is not included in %NL80211_CMD_CONNECT, drivers
-+ *	must not perform an SMD-level (re)association.
-+ *
-  * @NUM_NL80211_ATTR: total number of nl80211_attrs available
-  * @NL80211_ATTR_MAX: highest attribute number currently defined
-  * @__NL80211_ATTR_AFTER_LAST: internal use
-@@ -3946,6 +3988,16 @@ enum nl80211_attrs {
- 
- 	NL80211_ATTR_ASSOC_PROTECTED_TWT,
- 
-+	NL80211_ATTR_PTK_KCK,
-+	NL80211_ATTR_PTK_KEK,
-+
-+	NL80211_ATTR_ST_PREP_REQ_IE,
-+	NL80211_ATTR_ST_PREP_RESP_IE,
-+	NL80211_ATTR_ST_EXEC_REQ_IE,
-+	NL80211_ATTR_ST_EXEC_RESP_IE,
-+
-+	NL80211_ATTR_SMD_SUPPORT,
-+
- 	/* add attributes here, update the policy in nl80211.c */
- 
- 	__NL80211_ATTR_AFTER_LAST,
-@@ -6025,6 +6077,13 @@ enum nl80211_key_default_types {
-  *	of peer measurement to ensure peer measurement session is secure.
-  *	Only valid if %NL80211_EXT_FEATURE_SET_KEY_LTF_SEED is set. This
-  *	attribute is restricted to pairwise keys (%NL80211_KEYTYPE_PAIRWISE).
-+ * @NL80211_KEY_SMD_KDK: SMD_KDK (SMD Key Derivation Key) material,
-+ *	configured together with the pairwise key (%NL80211_KEY_DATA) using
-+ *	%NL80211_CMD_NEW_KEY at the initial SMD-level association, when
-+ *	%NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD is set and Per-AP MLD PTK
-+ *	mode is used. The driver uses it to derive new PTKs for
-+ *	driver-initiated SMD Transitions. This attribute is restricted to
-+ *	pairwise keys (%NL80211_KEYTYPE_PAIRWISE).
-  *
-  * @__NL80211_KEY_AFTER_LAST: internal
-  * @NL80211_KEY_MAX: highest key attribute
-@@ -6042,6 +6101,7 @@ enum nl80211_key_attributes {
- 	NL80211_KEY_MODE,
- 	NL80211_KEY_DEFAULT_BEACON,
- 	NL80211_KEY_LTF_SEED,
-+	NL80211_KEY_SMD_KDK,
- 
- 	/* keep last */
- 	__NL80211_KEY_AFTER_LAST,
-@@ -7289,6 +7349,12 @@ enum nl80211_feature_flags {
-  * @NL80211_EXT_FEATURE_UPDATE_BEACON: Driver supports
-  *	%NL80211_CMD_UPDATE_BEACON.
-  *
-+ * @NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD: Driver supports performing
-+ *	an SMD Transition between AP MLDs of the same SMD on its own in
-+ *	station mode, reported via %NL80211_CMD_ROAM, and accepts the
-+ *	SMD_KDK via %NL80211_KEY_SMD_KDK. Only valid for MLO-capable
-+ *	devices. See "SMD Transition" in the documentation above.
-+ *
-  * @NUM_NL80211_EXT_FEATURES: number of extended features.
-  * @MAX_NL80211_EXT_FEATURES: highest extended feature index.
-  */
-@@ -7373,6 +7439,7 @@ enum nl80211_ext_feature_index {
- 	NL80211_EXT_FEATURE_PROBE_AP,
- 	NL80211_EXT_FEATURE_FAST_ROAM_OFFLOAD,
- 	NL80211_EXT_FEATURE_UPDATE_BEACON,
-+	NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD,
- 
- 	/* add new features before the definition below */
- 	NUM_NL80211_EXT_FEATURES,
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index 96cd601cf0e0..bd55a5bb445a 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -1187,6 +1187,11 @@ int wiphy_register(struct wiphy *wiphy)
- 		     !rdev->ops->abandon_st)))
- 		return -EINVAL;
- 
-+	if (WARN_ON(wiphy_ext_feature_isset(wiphy,
-+					    NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD) &&
-+		    !(wiphy->flags & WIPHY_FLAG_SUPPORTS_MLO)))
-+		return -EINVAL;
-+
- 	if (!wiphy->max_num_akm_suites)
- 		wiphy->max_num_akm_suites = NL80211_MAX_NR_AKM_SUITES;
- 	else if (wiphy->max_num_akm_suites < NL80211_MAX_NR_AKM_SUITES ||
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 8a5c9dd9d0db..0f761246e7f9 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -1220,6 +1220,7 @@ static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
- 	[NL80211_ATTR_ASSOC_CIP] = { .type = NLA_FLAG },
- 	[NL80211_ATTR_CIP_CAPABILITIES] = { .type = NLA_U8 },
- 	[NL80211_ATTR_ASSOC_PROTECTED_TWT] = { .type = NLA_FLAG },
-+	[NL80211_ATTR_SMD_SUPPORT] = { .type = NLA_FLAG },
- };
- 
- /* policy for the key attributes */
-@@ -1237,6 +1238,10 @@ static const struct nla_policy nl80211_key_policy[NL80211_KEY_MAX + 1] = {
- 		.type = NLA_BINARY,
- 		.len = WLAN_MAX_SECURE_LTF_KEYSEED_LEN,
- 	},
-+	[NL80211_KEY_SMD_KDK] = {
-+		.type = NLA_BINARY,
-+		.len = PMK_MAX_LEN,
-+	},
- };
- 
- /* policy for the key default flags */
-@@ -1786,6 +1791,11 @@ static int nl80211_parse_key_new(struct genl_info *info, struct nlattr *key,
- 		k->p.ltf_keyseed_len = nla_len(tb[NL80211_KEY_LTF_SEED]);
- 	}
- 
-+	if (tb[NL80211_KEY_SMD_KDK]) {
-+		k->p.smd_kdk = nla_data(tb[NL80211_KEY_SMD_KDK]);
-+		k->p.smd_kdk_len = nla_len(tb[NL80211_KEY_SMD_KDK]);
-+	}
-+
- 	return 0;
- }
- 
-@@ -5486,7 +5496,9 @@ static int nl80211_validate_key_link_id(struct genl_info *info,
- 		}
- 		/* for SMD transition support the driver must check itself */
- 		if (!(wdev->valid_links & BIT(link_id)) &&
--		    !(rdev->wiphy.flags & WIPHY_FLAG_SMD_TRANSITION_CLIENT)) {
-+		    !(rdev->wiphy.flags & WIPHY_FLAG_SMD_TRANSITION_CLIENT) &&
-+		    !wiphy_ext_feature_isset(&rdev->wiphy,
-+					     NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD)) {
- 			GENL_SET_ERR_MSG(info, "invalid link ID for MLO group key");
- 			return -EINVAL;
- 		}
-@@ -14781,6 +14793,16 @@ static int nl80211_connect(struct sk_buff *skb, struct genl_info *info)
- 	if (nla_get_flag(info->attrs[NL80211_ATTR_MLO_SUPPORT]))
- 		connect.flags |= CONNECT_REQ_MLO_SUPPORT;
- 
-+	if (nla_get_flag(info->attrs[NL80211_ATTR_SMD_SUPPORT])) {
-+		if (!(connect.flags & CONNECT_REQ_MLO_SUPPORT)) {
-+			kfree_sensitive(connkeys);
-+			GENL_SET_ERR_MSG(info,
-+					 "SMD support requires MLO support");
-+			return -EINVAL;
-+		}
-+		connect.flags |= CONNECT_REQ_SMD_SUPPORT;
-+	}
-+
- 	err = cfg80211_connect(rdev, dev, &connect, connkeys,
- 			       connect.prev_bssid);
- 	if (err)
-@@ -22238,6 +22260,18 @@ void nl80211_send_roamed(struct cfg80211_registered_device *rdev,
- 	msg = nlmsg_new(100 + info->req_ie_len + info->resp_ie_len +
- 			info->fils.kek_len + info->fils.pmk_len +
- 			(info->fils.pmkid ? WLAN_PMKID_LEN : 0) +
-+			(info->smd.prep_req_ie ?
-+			 nla_total_size(info->smd.prep_req_ie_len) : 0) +
-+			(info->smd.prep_resp_ie ?
-+			 nla_total_size(info->smd.prep_resp_ie_len) : 0) +
-+			(info->smd.exec_req_ie ?
-+			 nla_total_size(info->smd.exec_req_ie_len) : 0) +
-+			(info->smd.exec_resp_ie ?
-+			 nla_total_size(info->smd.exec_resp_ie_len) : 0) +
-+			(info->smd.kck ?
-+			 nla_total_size(info->smd.kck_len) : 0) +
-+			(info->smd.kek ?
-+			 nla_total_size(info->smd.kek_len) : 0) +
- 			link_info_size, gfp);
- 	if (!msg)
- 		return;
-@@ -22266,7 +22300,26 @@ void nl80211_send_roamed(struct cfg80211_registered_device *rdev,
- 	    (info->fils.pmk &&
- 	     nla_put(msg, NL80211_ATTR_PMK, info->fils.pmk_len, info->fils.pmk)) ||
- 	    (info->fils.pmkid &&
--	     nla_put(msg, NL80211_ATTR_PMKID, WLAN_PMKID_LEN, info->fils.pmkid)))
-+	     nla_put(msg, NL80211_ATTR_PMKID, WLAN_PMKID_LEN,
-+		     info->fils.pmkid)) ||
-+	    (info->smd.prep_req_ie &&
-+	     nla_put(msg, NL80211_ATTR_ST_PREP_REQ_IE,
-+		     info->smd.prep_req_ie_len, info->smd.prep_req_ie)) ||
-+	    (info->smd.prep_resp_ie &&
-+	     nla_put(msg, NL80211_ATTR_ST_PREP_RESP_IE,
-+		     info->smd.prep_resp_ie_len, info->smd.prep_resp_ie)) ||
-+	    (info->smd.exec_req_ie &&
-+	     nla_put(msg, NL80211_ATTR_ST_EXEC_REQ_IE,
-+		     info->smd.exec_req_ie_len, info->smd.exec_req_ie)) ||
-+	    (info->smd.exec_resp_ie &&
-+	     nla_put(msg, NL80211_ATTR_ST_EXEC_RESP_IE,
-+		     info->smd.exec_resp_ie_len, info->smd.exec_resp_ie)) ||
-+	    (info->smd.kck &&
-+	     nla_put(msg, NL80211_ATTR_PTK_KCK, info->smd.kck_len,
-+		     info->smd.kck)) ||
-+	    (info->smd.kek &&
-+	     nla_put(msg, NL80211_ATTR_PTK_KEK, info->smd.kek_len,
-+		     info->smd.kek)))
- 		goto nla_put_failure;
- 
- 	if (info->valid_links) {
-diff --git a/net/wireless/sme.c b/net/wireless/sme.c
-index 7a6cbc2e0102..01d18873715a 100644
---- a/net/wireless/sme.c
-+++ b/net/wireless/sme.c
-@@ -1207,7 +1207,10 @@ void cfg80211_roamed(struct net_device *dev, struct cfg80211_roam_info *info,
- 	ev = kzalloc(sizeof(*ev) + info->req_ie_len + info->resp_ie_len +
- 		     info->fils.kek_len + info->fils.pmk_len +
- 		     (info->fils.pmkid ? WLAN_PMKID_LEN : 0) +
--		     (info->ap_mld_addr ? ETH_ALEN : 0) + link_info_size, gfp);
-+		     (info->ap_mld_addr ? ETH_ALEN : 0) + link_info_size +
-+		     info->smd.prep_req_ie_len + info->smd.prep_resp_ie_len +
-+		     info->smd.exec_req_ie_len + info->smd.exec_resp_ie_len +
-+		     info->smd.kck_len + info->smd.kek_len, gfp);
- 	if (!ev)
- 		goto out;
- 
-@@ -1249,6 +1252,48 @@ void cfg80211_roamed(struct net_device *dev, struct cfg80211_roam_info *info,
- 	ev->rm.fils.update_erp_next_seq_num = info->fils.update_erp_next_seq_num;
- 	if (info->fils.update_erp_next_seq_num)
- 		ev->rm.fils.erp_next_seq_num = info->fils.erp_next_seq_num;
-+	if (info->smd.prep_req_ie_len) {
-+		ev->rm.smd.prep_req_ie = next;
-+		ev->rm.smd.prep_req_ie_len = info->smd.prep_req_ie_len;
-+		memcpy((void *)ev->rm.smd.prep_req_ie, info->smd.prep_req_ie,
-+		       info->smd.prep_req_ie_len);
-+		next += info->smd.prep_req_ie_len;
-+	}
-+	if (info->smd.prep_resp_ie_len) {
-+		ev->rm.smd.prep_resp_ie = next;
-+		ev->rm.smd.prep_resp_ie_len = info->smd.prep_resp_ie_len;
-+		memcpy((void *)ev->rm.smd.prep_resp_ie, info->smd.prep_resp_ie,
-+		       info->smd.prep_resp_ie_len);
-+		next += info->smd.prep_resp_ie_len;
-+	}
-+	if (info->smd.exec_req_ie_len) {
-+		ev->rm.smd.exec_req_ie = next;
-+		ev->rm.smd.exec_req_ie_len = info->smd.exec_req_ie_len;
-+		memcpy((void *)ev->rm.smd.exec_req_ie, info->smd.exec_req_ie,
-+		       info->smd.exec_req_ie_len);
-+		next += info->smd.exec_req_ie_len;
-+	}
-+	if (info->smd.exec_resp_ie_len) {
-+		ev->rm.smd.exec_resp_ie = next;
-+		ev->rm.smd.exec_resp_ie_len = info->smd.exec_resp_ie_len;
-+		memcpy((void *)ev->rm.smd.exec_resp_ie, info->smd.exec_resp_ie,
-+		       info->smd.exec_resp_ie_len);
-+		next += info->smd.exec_resp_ie_len;
-+	}
-+	if (info->smd.kck_len) {
-+		ev->rm.smd.kck = next;
-+		ev->rm.smd.kck_len = info->smd.kck_len;
-+		memcpy((void *)ev->rm.smd.kck, info->smd.kck,
-+		       info->smd.kck_len);
-+		next += info->smd.kck_len;
-+	}
-+	if (info->smd.kek_len) {
-+		ev->rm.smd.kek = next;
-+		ev->rm.smd.kek_len = info->smd.kek_len;
-+		memcpy((void *)ev->rm.smd.kek, info->smd.kek,
-+		       info->smd.kek_len);
-+		next += info->smd.kek_len;
-+	}
- 	if (info->ap_mld_addr) {
- 		ev->rm.ap_mld_addr = next;
- 		memcpy((void *)ev->rm.ap_mld_addr, info->ap_mld_addr,
-diff --git a/net/wireless/util.c b/net/wireless/util.c
-index f487c3c72df2..ed1fb4f14bf7 100644
---- a/net/wireless/util.c
-+++ b/net/wireless/util.c
-@@ -584,6 +584,19 @@ int cfg80211_validate_key_settings(struct cfg80211_registered_device *rdev,
- 			return -EINVAL;
- 	}
- 
-+	if (params->smd_kdk) {
-+		if (!wiphy_ext_feature_isset(&rdev->wiphy,
-+					     NL80211_EXT_FEATURE_SMD_TRANSITION_OFFLOAD))
-+			return -EOPNOTSUPP;
-+
-+		/*
-+		 * SMD_KDK is pairwise key material (installed alongside the
-+		 * TK) and must only be used with a pairwise key
-+		 */
-+		if (!pairwise)
-+			return -EINVAL;
-+	}
-+
- 	return 0;
- }
- 
+v16:
+- 2/3: after the retune, the RTL8822B, RTL8821C and RTL8822C run the
+  IQK of the new channel through a switch_calibration op; the RTL8822C
+  without GAPK and DPK, which keep the AP silent for 0.2 s over PCIe
+  and up to 1.7 s over USB (Luka)
+- 2/3: pre_channel_switch() refuses a switch while a second interface
+  is up, as mac80211 would stop the AP at the end of the countdown
+  (Luka)
 
----
-base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
-change-id: 20261204-smd-offload-22a830c4b7ac
+v15:
+- 2/3: the CSA state is in struct rtw_csa (Ping-Ke)
+- 2/3: the countdown no longer starts again after a WoWLAN resume, as
+  WoWLAN covers only a station interface and the restart was never
+  tested (Ping-Ke); it still stops on suspend
+- 3/3: Acked-by from Ping-Ke on v14, only the field names changed
+- rebased on rtw-next
+
+v14:
+- 3/3: the margins scale with the beacon interval, a quarter of it up
+  to 10 ms, instead of skipping intervals of 20 ms and less; no step
+  runs less than 5 ms after a TBTT, past the TBTT hold time. The commit
+  message says that counts repeat at short intervals over USB (Luka)
+- dropped the comments that repeated the commit messages, reworded the
+  commit messages
+- rebased on v4 of [2]
+
+v13:
+- 2/3: beaconing that is enabled again keeps the retry of a failed
+  count download, so an off-channel period after a failed download of
+  the count of 1 no longer completes the switch before that count
+  reached the firmware (Sashiko)
+- 2/3: the declarations of rtw_get_rsvd_page_skb() in reverse xmas tree
+  order
+- rtw_core_check_sta_active(), which rtw_ops_stop_ap() uses for the
+  refresh, no longer misses a station when an allocation fails; sent
+  as the separate fix [3] (Luka, Ping-Ke)
+- rebased on rtw-next (Luka)
+
+v12:
+- 2/3: a failed download of a count is repeated before the next step,
+  and the switch completes only after the count of 1 reached the
+  firmware (Luka). The work steps with the count that
+  ieee80211_beacon_update_cntdwn() returns and no longer calls
+  ieee80211_beacon_cntdwn_is_complete(), which warned when the AP
+  stopped in between (Sashiko)
+- 2/3: the work never clears csa_vif, and rtw_ops_stop_ap() downloads
+  the page again whenever a station interface stays (Luka)
+- 2/3: the countdown stops while beaconing is disabled, for an IBSS
+  that is left or an off-channel period, and starts again when it is
+  enabled with the switch still announced (Sashiko)
+- 2/3: WoWLAN suspend keeps the interface of the countdown and resume
+  starts it again, without iterating the interfaces (Luka)
+- 2/3: a failed download of the replay after a hardware restart is
+  repeated before the next step
+- 3/3: each step reads the TSF after its download and the next one runs
+  10 ms after the first TBTT at least 10 ms away; no step runs less than
+  5 ms after or 10 ms before a TBTT, the one that finishes the switch
+  included. A late step delays the switch instead of taking a count off
+  the air (Luka)
+- 3/3: the commit message says which count the first CSA beacon
+  carries (Sashiko)
+- 1/3: the commit message says why there is no Fixes tag and what
+  mac80211 reports for the double fetch (Sashiko)
+- rebased on patches 1-4 of [2]
+
+v11:
+- 2/3: the channel_switch_beacon op is gone, the BSS_CHANGED_BEACON
+  path starts every countdown (Luka)
+- 2/3: rtw_fw_csa_start() does nothing on a device that is not
+  running
+- 2/3: only the countdown work advances the count. The beacon of the
+  reserved page is fetched as a template while a switch is announced,
+  so the replay after a firmware recovery and the page of the WoWLAN
+  firmware repeat the count that is on the air
+- 2/3: an AP that stops in its countdown downloads the reserved page
+  again if a station interface stays behind; the downloads the
+  countdown held back were lost for it
+- 3/3: the first download shares the branch of a late one, and the
+  comment says what the branch catches (Luka)
+- the beacon interval that stays at 100 TU on the air is fixed by a
+  separate patch (Luka)
+- rebased on rtw-next
+
+v10:
+- 2/3: rtw_core_stop() clears csa_vif and cancels the countdown work
+  again once it has the mutex back, for a switch started while the
+  mutex was dropped (Luka)
+- 3/3: the first count is downloaded by the countdown work, 10 ms
+  after the next TBTT, and no longer when mac80211 changes the beacon.
+  My reply on v9 said v10 only drops the back-off; that is not enough
+  on the RTL8822CE, where a TBTT shortly before the download sends no
+  beacon and the next one stays out too, so a count of 2 went out
+  without a CSA beacon (Luka). The switch completes up to one beacon
+  interval later. Ping-Ke's Acked-by and Luka's Reviewed-by are
+  dropped for the changed code
+- rebased on rtw-next
+
+v9:
+- 2/3: the countdown starts again after a WoWLAN resume that worked,
+  which mac80211 follows with no replay (Luka); Ping-Ke's Acked-by is
+  dropped for the new code
+- 3/3: Acked-by from Ping-Ke on v8, Reviewed-by from Luka
+- an IBSS left during its countdown and joined again kept csa_active;
+  that is mac80211's, fixed by a separate patch [1] (Luka)
+
+v8:
+- 2/3: Acked-by from Ping-Ke
+- 3/3: the TSF read retries once instead of looping, rtw_fw_csa_queue()
+  reads the TSF once also on start, the port 0 comment is gone, empty
+  lines where asked (Ping-Ke)
+
+v7:
+- new patch 3: the countdown downloads are timed from the TSF, 10 ms
+  after each TBTT, so a download that runs late by less than a beacon
+  interval still reaches the firmware before the next beacon; one
+  later than that is followed by its successor at once. Ping-Ke's
+  question on v6: with the absolute due time a late download and its
+  successor could land in one beacon period and leave a count out of
+  the air
+- patch 3 takes a TBTT within the margin before the start as the one
+  that sent the countdown template: a TBTT between the template
+  download and the first TSF read made the stations see one count
+  twice
+- patch 2 keeps csa_vif until the beacon after the switch: a TIM
+  update before it fetched one beacon past count 1 and hit the WARN
+  in ieee80211_beacon_update_cntdwn()
+- rebased on rtw-next
+
+v6:
+- the wiphy work patch of v5 is gone: the countdown work is an
+  ieee80211 delayed work and csa_vif is driver state, both under the
+  driver mutex, so rtw88 takes no wiphy lock anywhere (Ping-Ke)
+- rtw_core_stop() cancels the countdown work and clears csa_vif, which
+  covers the IPS path and the firmware recovery; the wiphy_lock() in
+  the recovery work is gone (Ping-Ke)
+- the BSS_CHANGED_BEACON path says why it starts the countdown, the
+  replay after a hardware restart, and stops it when the beacon comes
+  back without a switch announced (Ping-Ke)
+- the downloads are paced from the first one with an absolute due
+  time. Queued after each download, they drifted by about 10 ms per
+  beacon interval on the ordered mac80211 workqueue; on a count of 50
+  the AP switched half a second after its station had, and the
+  station re-associated
+
+v5:
+- 2/3 is new: update_beacon_work becomes a wiphy work, so that it can
+  look at the channel switch state under the wiphy lock; it checks
+  RTW_FLAG_RUNNING instead of being cancelled in rtw_core_stop(), which
+  runs without the wiphy lock on the IPS path (Ping-Ke); reverted in v6
+- 3/3: rtw_fw_csa_active/start/stop() assert the wiphy lock (Ping-Ke);
+  reverted in v6, they assert the driver mutex
+- 3/3: hw_scan() takes the mutex with guard() (Ping-Ke)
+- 3/3: a comment on the association download names the STA+AP
+  combination it skips the download for (Ping-Ke)
+- the whole set ran on a PROVE_LOCKING kernel without a lockdep report:
+  switches with counts 1 to 100, hostapd stopped and restarted during
+  a countdown, scans during a countdown, a firmware crash during a
+  countdown, three stop/idle/start cycles, IBSS, 50 switches with a
+  station attached, and on the RTL8822CU a station interface
+  associating while the AP interface counted down
+
+v4:
+- 1/2: Reviewed-by from Luka
+- 2/2: the countdown work is back in the device, initialised once,
+  with csa_vif naming the interface; no interface iteration and no
+  lookup through the reserved page any more (Ping-Ke)
+- 2/2: the countdown is cancelled before a firmware recovery restarts
+  the hardware, instead of guarding the work with flags (Ping-Ke)
+- 2/2: the page download on association skips a running countdown,
+  like the TIM update and the PG backup (Luka)
+- 2/2: the scan refusal comes before the scan offload test, so that
+  firmware without scan offload does not fall back to a software scan
+  during a countdown (Luka)
+
+v3:
+- 1/2: the beacon out-pointer is initialised in the caller (Luka)
+- 2/2: the countdown work lives in the interface, remove_interface
+  cancels it unconditionally, the queue wrapper and the comments are
+  gone (Ping-Ke)
+- 2/2: the TIM update and the PG backup on set_key skip the page
+  download while a switch is announced; every beacon fetch advances
+  the countdown (Luka)
+- 2/2: the commit message names the refused hardware scan (Ping-Ke)
+
+v2:
+- 2/2: a hardware scan is refused while a switch is announced
+- the rtw89 mention is gone from the cover
+
+[1] https://lore.kernel.org/linux-wireless/20261025193615.1123718-1-mehmet.fide@gmail.com/
+[2] https://lore.kernel.org/linux-wireless/20261121191528.591334-1-mehmet.fide@gmail.com/
+[3] https://lore.kernel.org/linux-wireless/20261118104738.2020747-1-mehmet.fide@gmail.com/
+[4] https://lore.kernel.org/linux-wireless/20261203184700.3636262-1-mehmet.fide@gmail.com/
+
+Mehmet Fide (3):
+  wifi: rtw88: download the beacon the reserved page was built with
+  wifi: rtw88: support channel switch in AP mode
+  wifi: rtw88: time the countdown downloads from the TBTT
+
+ drivers/net/wireless/realtek/rtw88/fw.c       | 184 ++++++++++++++++--
+ drivers/net/wireless/realtek/rtw88/fw.h       |   5 +
+ drivers/net/wireless/realtek/rtw88/mac80211.c |  63 +++++-
+ drivers/net/wireless/realtek/rtw88/main.c     |   9 +-
+ drivers/net/wireless/realtek/rtw88/main.h     |   8 +
+ drivers/net/wireless/realtek/rtw88/reg.h      |   1 +
+ 6 files changed, 244 insertions(+), 26 deletions(-)
+
+
+base-commit: 502a82be9995bfb157118e62ab920c5633df5eb3
+-- 
+2.56.0
 
