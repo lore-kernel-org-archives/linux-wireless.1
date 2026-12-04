@@ -1,79 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796344179;
-	b=joHmDrwN/a2HBzYOxOfGvUAsVdmHI5SIK34WGwxjbtd46j0ziEjBIPhp5VYfrIa3rp4f
-	 O6Tb1QOw5Lu5F8GajIB4wbfU0Z6MkmZrQdyReyQ/j5G8bv1E8AcG+On4sY7dxCbR6u6Nv
-	 PjVSDS19cq+x4GCylLWNDNxh1Y7LqvkbwLxd2yXe7Ue9HAXolkkTtduJ1MBHVV3D2Eync
-	 Wp+cROHV8Jf/qnzooPUiSOsDwA1L0SkfysOZP4SObJGGvrwpoeGfX5//fdwXbURQzozZs
-	 /Q3isAVJJsVmd5NMTqwyesgofuhxFG118m4UrqQt3n+K4Kshg/Jb14UWzfqrJ2rNytg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344179;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
-	b=Q6MwLuVXICE+4ICk0oPlgW6QOlBK9l5JqNU912E4o1lNdEBE3dEVO9Y6gCDjbwEWV241
-	 tcRWwvVBjael7uhyzSQlKz7dL8jDFEYCDlzVSYysLFzXwn3Q10FjzP5GxKLealW+c0Ejn
-	 I/OSqS3PByztR6y74hc0P/R+BtA88vmIq38Edh76xamLD1QtG1lJjOgOW4J1u/qQbGz97
-	 0CrFNHNgXaAktpTrKC4NLyUVBg/Sud/IvXX6D7gTxt4kQYNwy++AIhp32z7JIm5vrlUR6
-	 72WR7xIhgW52uOTj0BURwWCFmfnrbiXfhqaUjW0BaCyE4JhEuIXo5p05+KbhRZ2TXIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsvB+qLc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD4C7606A322;
-	Fri,  4 Dec 2026 00:29:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lsvB+qLc
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796344178;
-	b=TSx4f9HYY3Zr0IDfiNx+XPXxk6s0+fIVeh4dHXwLj4NKs6+sIi1ldD+dqTM0zPR+ipFP
-	 foGTRBr0Se2bkZRKfZIb86FjVW/TN6EgMOKvcziFSRpAREWjTL2O02g0UulCsTiFYzPvK
-	 1codTXM6MpxMVocumnZ4H2JOwerQwMwZhdhBouhoZdyQ7K8jCpPFr62/A9D9eae/ns31S
-	 5psMknN9mrIsoxOHQbeNr4WMtIs4RAyipyi6Dxn2uyiON7iN033PBAS/8MBp62RjtVRPr
-	 z4/1H46178EVPnCAHtI7C0lbFVHJDsRUGqjRYtlojCn8RM5LB55A1ThqZcAXBHrZiDA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796344178;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
-	b=hiYjQMouL/K3+Yv8WHpl6jODdzMyzB1TvLsbeYhrNIPuuf6+G1pWxIcPCQwPofvIl9v7
-	 hfYiTAdhQZ4G1oD57kfIZYf+x5E8LvCEekFJqD+A954603p2ztL746StE430popGghdHZ
-	 335Oo4nvov65ItqQ2DqAB+owVw+1vmJ4UV2RYFGwq2W7q9cT0ZYhgqE7D04vhf8wt+JRi
-	 +GrChHlZOtgknRYRpxAWE6eYLFDIbt9VGOc4t3C1pS9IBSbtOLO9/nuEZHZg9u2O9VM/u
-	 tHVmeLVC1TX4EwFxI07hFe5THM46EnBlWzAs5A7T+7NTjSVyH67W/+WEwwH1w5vC68A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796344694;
+	b=MnK2vH+2Jjf5KUSmxfKMstHkDL3groi0G/RSlunrbMBCqkDtl9U94N7NK6GFeftA6/Xn
+	 uT9mHNr3FdnCvPS6sGZsZ68KtlTsbrGTcKSiy6ZMrWyWY9BCnfIndtIqTr3y8Zxmgh8vR
+	 EfezBjGCzeF8xuDfOXcE/tA4OYKDvcDeq4fb1u9JJpQ4aachMg00J982tydVG/63E2c3d
+	 DT1F35Ai4nT2g4j5bUkPXLXFXoV+dB45BTIPAMIh9SR05c3pnXtgLUwXCGYkDl9eJSTfv
+	 o9+7Gw8M0jLOfD2sJwfQVghTY8kKG0rN8WHgBwOWTZ7E3AxZbwhMU2aR/xv2vqvOiVw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344694;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=EJZ61RMVGhkkQw/8llnNj8twiHkMqaoPCQ2typdJRd0=;
+	b=h8VVwbBlB7yu58cxnUhlNYq4vpI10rdMhG4lT6CMxcojRqZgNbpglhia3eqPMUvh2okJ
+	 7pnZXqp3Wwxmq2gM89RA05MLGDD7LG7YG98OZo0bomJboQjKeBMmJWrFBgGb1fPlgrWwF
+	 btFftWL2t8IHr4l0gbHWbtaCoJZFufCrS2GUjTr2diDSouXLve2orr9+L+iEOeQl4L+yX
+	 xq6Z2jCsxcDvZxUwZG1Oo6ZAvtFmmM3HqyFA5SYH51xpPWsj4koUGFc5Dl+kWEEWYRrMH
+	 /Sg+PLyd0sLtIOlpucvozrsJ9h8Lavmkj3m4Zh09FIfmh8lUEkFC55ZfiF8yefr0qVQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Kc9fUuEu;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 16F8F1F000C2;
-	Fri,  4 Dec 2026 00:29:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796344178;
-	bh=ia0EerHHsdFvaiFcFx77psRIuKevvoQ8iiq1jTr3t04=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=lsvB+qLc/tYNmeATAp1w02NrJmbRmMHCReNxSBv1GrWa7oF2FRwbfUCoiSLIa1K3D
-	 Mw7T2Go7KXEolHpDQ+UZUt6X8XO25HCPujrtWcx+rZLcPki2Bi/D9dnQoeB0d4FNcx
-	 TKP+TKOsXPVH6Q2GsV7e4poUCdL0GlvFTZr/k6KyHci3KHCMhpaM+CMVeiXbIZnQ81
-	 P+0kMtNuZa2rwe7rYFEWUdewuRMLDppfu/eJCkXsrQ1kAkPSkVziBcrNo36ApxYS23
-	 K5vPmC3hGVV9WzqYze75HAIZHDAvibZUoNk/Vz3XP7tL81Q/dAB6CEReoFcmg1Ka3c
-	 OXIawWcYL8OLg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6B8694135D;
-	Fri,  4 Dec 2026 00:29:37 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 18:29:37 -0600
-Subject: [PATCH ath-next] wifi: ath11k: don't enable uplink OFDMA or
- MU-MIMO on IPQ6018 APs
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF37606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 00:38:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAF37606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Kc9fUuEu
+X-UUID: f8b26b7cef7a11f1a7aecdb2598be72c-20261204
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=EJZ61RMVGhkkQw/8llnNj8twiHkMqaoPCQ2typdJRd0=;
+	b=Kc9fUuEuDT1lz2OqPtNN9tcXMZD5e8NA1i9n67bDKHDP4PmoeEBc35XXIap56SZRRSSPhQYDUoxfcATNNWfwRfwKuQ3ICSoWaeDcoKmkhlphpQ8QrYQJG28IRdmFdH3arPS8myKj8Pnx1uUeTEZwSco5zDq1p6yM+X3ieVwsBL0=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:e3e5c7d3-aa3a-4e9f-8c1a-46b6c2b838bd,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:4ef77cb4-f106-4523-80cb-ca47b553ee4c,B
+	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
+	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
+	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: f8b26b7cef7a11f1a7aecdb2598be72c-20261204
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
+	(envelope-from <eason.lai@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1716381416; Fri, 04 Dec 2026 08:38:06 +0800
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 08:38:06 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Fri, 4 Dec 2026 08:38:06 +0800
+From: Eason Lai <eason.lai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<kun.wu@mediatek.com>, <deren.wu@mediatek.com>, <sean.wang@mediatek.com>,
+	<quan.zhou@mediatek.com>, <ryder.lee@mediatek.com>, <leon.yen@mediatek.com>,
+	<litien.chang@mediatek.com>, <jb.tsai@mediatek.com>, <eason.lai@mediatek.com>
+Subject: [PATCH v1] wifi: mt76: mt7928: fix WTBL airtime counter clear
+Date: Fri, 4 Dec 2026 08:38:04 +0800
+Message-ID: <20261204003804.2864682-1-eason.lai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,159 +81,376 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-ath11k-ipq6018-ap-ul-mu-v1-1-5099c997afd5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHAJEmsC/yWMSQ7CMAwAv1L5jCU7QJXyFcQhtIaaJaRZUKWqf
- yfAcTSaWSBJVElwaBaI8takL1+BNw30o/NXQR0qgyHTsqEtujwy31HD1BJbdAHLA58FqTN7Z5m
- 6nR2g1iHKReff+Qg1Qi9zhtPfpHK+SZ+/Y1jXDyJv89mFAAAA
-X-Change-ID: 20261203-ath11k-ipq6018-ap-ul-mu-0925a810948d
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796344176; l=5587;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=iAmVTuejh0Cf0Kd9Y1h9wGurr4uk+0mXQdThVpghF8c=;
- b=XLJazDgyRK2MhuWbQGSU6+J7IKrHhUAJAozYg3qA9ALAlPxPPyyNkc591X4D4tGzGN0g2ja0H
- 9GIl+NNh6H+CI8Up6pCIUaSg6jCothJuK4cyLMk8oUA4u2yKf1iGy/d
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+MT7928 drops host writes to the WTBLON CRs, so the ADM_COUNT_CLEAR in
+mt7925_mac_wtbl_update() never takes effect. Once an airtime counter
+passes BIT(30), every poll reports ~2^30 us of airtime to mac80211 and
+ieee80211_next_txq() spins on the airtime deficit, dropping throughput
+below 10 Mbps until reconnect.
 
-IPQ6018 firmware WLAN.HK.2.7.0.1-02409, the build in linux-firmware,
-can stop transmitting for 0.6 to 0.9 s, beacons included, after a
-Basic trigger frame that asks a station for an uplink the station
-doesn't send. On an Arista C-200 AP (IPQ6018) on 5 GHz with an Intel
-BE200 client, air captures showed every gap of 250 ms or more in the
-AP's transmissions beginning right after such a trigger to the BE200:
-Basic triggers for 2 spatial streams at HE-MCS 6 that got no answer
-(the same AP's triggers for one stream were answered and never
-followed by a gap). During a gap the AP answered none of the client's
-RTS, BlockAck requests or data frames. Every station of the radio
-loses the time, and a client that keeps hitting it falls from about
-300 to 30-250 Mbit/s. With the radio in VHT mode there were no
-triggers and no gaps.
+On the MT7925 successors, clear the counters with the new
+STA_REC_CLEAR_TX_AIRTIME MCU command from a work, since it sleeps and
+the poll runs in NAPI context. Reset the airtime samples only after the
+clear is done, and treat a counter drop as a clear.
 
-The driver enables uplink OFDMA, and uplink MU-MIMO when the BSS has
-full bandwidth UL MU-MIMO, in WMI_VDEV_PARAM_SET_HEMU_MODE for every
-vdev but a mesh point, and nothing above the driver can turn them
-off. Leave both off for AP vdevs on IPQ6018, so the firmware
-schedules no trigger-based uplink there and stations send with EDCA,
-as with a VHT AP. Station vdevs keep them: they answer triggers, they
-don't send them.
+The WDUCR group switch write is dropped as well, so skip it on MT7928
+and keep MT792x_WTBL_SIZE within group 0 (wcid < 128).
 
-With this change the same AP and client had no triggers and no gaps
-in three downloads, an upload and two idle minutes, against 43 gaps
-in 8 minutes with the unchanged driver, and the radio stayed in HE.
-
-The change and this message were written with Claude, an AI coding
-assistant.
-
-Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.7.0.1-02409-QCAHKSWPL_SILICONZ-1
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Co-developed-by: Sean Wang <sean.wang@mediatek.com>
+Signed-off-by: Sean Wang <sean.wang@mediatek.com>
+Signed-off-by: Eason Lai <eason.lai@mediatek.com>
 ---
-Found on Arista C-200 and W-318 APs (IPQ6018) running OpenWrt with
-Linux 6.18 and ath11k from backports 7.2, where the same change runs
-on the C-200. Tested there with the driver loaded from RAM, the
-unchanged driver first in the same hour, each run captured from a
-second AP's radio in monitor mode:
+ .../wireless/mediatek/mt76/mt76_connac_mcu.h  |  1 +
+ .../net/wireless/mediatek/mt76/mt7925/init.c  |  2 +
+ .../net/wireless/mediatek/mt76/mt7925/mac.c   | 91 ++++++++++++++++---
+ .../net/wireless/mediatek/mt76/mt7925/mac.h   | 18 ++--
+ .../net/wireless/mediatek/mt76/mt7925/main.c  |  6 +-
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 20 ++++
+ .../net/wireless/mediatek/mt76/mt7925/mcu.h   |  6 ++
+ .../wireless/mediatek/mt76/mt7925/mt7925.h    |  4 +
+ .../net/wireless/mediatek/mt76/mt7925/pci.c   |  2 +
+ .../net/wireless/mediatek/mt76/mt7925/usb.c   |  9 +-
+ drivers/net/wireless/mediatek/mt76/mt792x.h   |  6 ++
+ 11 files changed, 135 insertions(+), 30 deletions(-)
 
-- unchanged: 2,315 triggers to the client in 8 minutes (111 of them
-  for 2 streams) and 43 transmit gaps of 250 ms or more, 37 right
-  after a Basic trigger; a 60 s download averaged 148 Mbit/s and an
-  idle client still cost a gap every 25 s;
-- with the change: no triggers and no gap in 6.8 minutes; downloads
-  of 316, 296 and 285 Mbit/s, an upload of 489 Mbit/s (407 before),
-  HE-MCS 9 with 2 streams down.
-
-On ath-next the patch is compile-tested only. It touches the end of
-struct ath11k_hw_params, as does "wifi: ath11k: don't send the probe
-request OUI to IPQ6018" (sent 2026-11-29); each applies without the
-other.
-
-With the same client, an IPQ8074 AP (WLAN.HK.2.9.0.1-02146) sent it about
-3,100 Basic triggers for 2 streams at HE-MCS 9-11 with no gap, and a
-QCN9074 AP on 6 GHz showed no stall either, which is why the flag is
-set for IPQ6018 only.
-
-Questions for Qualcomm: is the stall after an unanswered trigger
-known, and is it fixed in a later IPQ6018 build? A limit on the
-spatial streams a trigger asks for, or a fix in the firmware, would
-cost less than turning uplink OFDMA off; if one comes, the flag can
-go.
----
- drivers/net/wireless/ath/ath11k/core.c |  1 +
- drivers/net/wireless/ath/ath11k/hw.h   |  4 ++++
- drivers/net/wireless/ath/ath11k/mac.c  | 11 ++++++++---
- 3 files changed, 13 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f43..3ffeb2e2ecb31 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -214,6 +214,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 		.cfr_support = false,
- 		.cfr_num_stream_bufs = 0,
- 		.cfr_stream_buf_size = 0,
-+		.ap_ul_mu_broken = true,
- 	},
- 	{
- 		.name = "qca6390 hw2.0",
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 4996536fbd14f..88aabfa748f88 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -231,6 +231,10 @@ struct ath11k_hw_params {
- 	bool cfr_support;
- 	u32 cfr_num_stream_bufs;
- 	u32 cfr_stream_buf_size;
-+	/* the firmware can stop transmitting after an uplink trigger that a
-+	 * station leaves unanswered: no uplink OFDMA or MU-MIMO on an AP
-+	 */
-+	bool ap_ul_mu_broken;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
+index 2ced2a526fb9..df48d84c0923 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
+@@ -870,6 +870,7 @@ enum {
+ 	STA_REC_EML_OP = 0x29,
+ 	STA_REC_HDR_TRANS = 0x2B,
+ 	STA_REC_PS_LEAVE = 0x45,
++	STA_REC_CLEAR_TX_AIRTIME = 0x5A,
+ 	STA_REC_MAX_NUM
  };
  
- struct ath11k_hw_ops {
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 04acd526a3ab9..c7f85030b6601 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -3015,10 +3015,15 @@ static bool ath11k_mac_set_he_txbf_conf(struct ath11k_vif *arvif)
- 	}
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+index b8d629f9bbe5..499be63c038e 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+@@ -323,6 +323,8 @@ int mt7925_register_device(struct mt792x_dev *dev)
  
- 	if (arvif->vif->type != NL80211_IFTYPE_MESH_POINT) {
--		value |= FIELD_PREP(HE_MODE_DL_OFDMA, HE_DL_MUOFDMA_ENABLE) |
--			 FIELD_PREP(HE_MODE_UL_OFDMA, HE_UL_MUOFDMA_ENABLE);
-+		bool ul_mu = arvif->vdev_type != WMI_VDEV_TYPE_AP ||
-+			     !ar->ab->hw_params.ap_ul_mu_broken;
+ 	INIT_WORK(&dev->reset_work, mt7925_mac_reset_work);
+ 	wiphy_work_init(&dev->reset_vif_work, mt7925_mac_reset_vif_work);
++	INIT_WORK(&dev->clear_airtime_work, mt7928_mac_clear_tx_airtime_work);
++	spin_lock_init(&dev->wtbl_update_lock);
+ 	INIT_WORK(&dev->init_work, mt7925_init_work);
+ 	INIT_WORK(&dev->nan_deferred_work, mt7925_nan_deferred_work);
+ 	spin_lock_init(&dev->nan_deferred_lock);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+index 6d5abedcd507..e5fda265b7b5 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+@@ -11,20 +11,80 @@
+ #include "mac.h"
+ #include "mcu.h"
  
--		if (arvif->vif->bss_conf.he_full_ul_mumimo)
-+		value |= FIELD_PREP(HE_MODE_DL_OFDMA, HE_DL_MUOFDMA_ENABLE);
++static bool mt7928_mac_wtbl_update(struct mt792x_dev *dev, int idx, u32 mask)
++{
++	unsigned long flags;
 +
-+		if (ul_mu)
-+			value |= FIELD_PREP(HE_MODE_UL_OFDMA, HE_UL_MUOFDMA_ENABLE);
++	if (WARN_ON_ONCE(idx >= MT792x_WTBL_SIZE ||
++			 mask != MT_WTBL_UPDATE_ADM_COUNT_CLEAR))
++		return false;
 +
-+		if (ul_mu && arvif->vif->bss_conf.he_full_ul_mumimo)
- 			value |= FIELD_PREP(HE_MODE_UL_MUMIMO, HE_UL_MUMIMO_ENABLE);
++	spin_lock_irqsave(&dev->wtbl_update_lock, flags);
++	dev->wtbl_update_mask[idx] |= mask;
++	spin_unlock_irqrestore(&dev->wtbl_update_lock, flags);
++
++	schedule_work(&dev->clear_airtime_work);
++
++	return false;
++}
++
+ bool mt7925_mac_wtbl_update(struct mt792x_dev *dev, int idx, u32 mask)
+ {
+-	u32 wtbl_update;
++	if (is_mt7925(&dev->mt76)) {
++		mt76_rmw(dev, MT7925_WTBL_UPDATE, MT_WTBL_UPDATE_WLAN_IDX,
++			 FIELD_PREP(MT_WTBL_UPDATE_WLAN_IDX, idx) | mask);
  
- 		if (arvif->vif->bss_conf.he_su_beamformee)
-
----
-base-commit: 68963d5cbe90d8d8a1d96b298ac86774267fa89c
-change-id: 20261203-ath11k-ipq6018-ap-ul-mu-0925a810948d
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+-	if (is_mt7928(&dev->mt76))
+-		wtbl_update = MT7928_WTBL_UPDATE;
+-	else
+-		wtbl_update = MT7925_WTBL_UPDATE;
++		return mt76_poll(dev, MT7925_WTBL_UPDATE, MT_WTBL_UPDATE_BUSY,
++				 0, 5000);
++	}
++
++	return mt7928_mac_wtbl_update(dev, idx, mask);
++}
++
++void mt7928_mac_clear_tx_airtime_work(struct work_struct *work)
++{
++	struct mt792x_dev *dev = container_of(work, struct mt792x_dev,
++					      clear_airtime_work);
++	int i;
++
++	mt792x_mutex_acquire(dev);
++	for (i = 0; i < MT792x_WTBL_SIZE; i++) {
++		struct mt792x_link_sta *mlink;
++		struct mt792x_bss_conf *mconf;
++		struct mt76_wcid *wcid;
++		u32 mask;
++
++		spin_lock_irq(&dev->wtbl_update_lock);
++		mask = dev->wtbl_update_mask[i];
++		dev->wtbl_update_mask[i] = 0;
++		spin_unlock_irq(&dev->wtbl_update_lock);
++
++		if (!mask)
++			continue;
++
++		wcid = mt76_dereference(dev->mt76.wcid[i], &dev->mt76);
++		if (!wcid || !wcid->sta)
++			continue;
++
++		mlink = container_of(wcid, struct mt792x_link_sta, wcid);
++		mconf = mt792x_vif_to_link(mlink->sta->vif, wcid->link_id);
++		if (!mconf)
++			continue;
+ 
+-	mt76_rmw(dev, wtbl_update, MT_WTBL_UPDATE_WLAN_IDX,
+-		 FIELD_PREP(MT_WTBL_UPDATE_WLAN_IDX, idx) | mask);
++		if (mt7925_mcu_sta_clear_tx_airtime(dev, mconf, mlink)) {
++			dev_err(dev->mt76.dev,
++				"failed to clear airtime of wtbl idx %d\n", i);
++			continue;
++		}
++
++		memset(mlink->airtime_ac, 0, sizeof(mlink->airtime_ac));
++	}
++	mt792x_mutex_release(dev);
++}
+ 
+-	return mt76_poll(dev, wtbl_update, MT_WTBL_UPDATE_BUSY,
+-			 0, 5000);
++static u32 mt7925_mac_airtime_delta(u32 cur, u32 last)
++{
++	return cur >= last ? cur - last : cur;
+ }
+ 
+ static void mt7925_mac_sta_poll(struct mt792x_dev *dev)
+@@ -75,8 +135,10 @@ static void mt7925_mac_sta_poll(struct mt792x_dev *dev)
+ 			mlink->airtime_ac[i] = mt76_rr(dev, addr);
+ 			mlink->airtime_ac[i + 4] = mt76_rr(dev, addr + 4);
+ 
+-			tx_time[i] = mlink->airtime_ac[i] - tx_last;
+-			rx_time[i] = mlink->airtime_ac[i + 4] - rx_last;
++			tx_time[i] = mt7925_mac_airtime_delta(mlink->airtime_ac[i],
++							      tx_last);
++			rx_time[i] = mt7925_mac_airtime_delta(mlink->airtime_ac[i + 4],
++							      rx_last);
+ 
+ 			if ((tx_last | rx_last) & BIT(30))
+ 				clear = true;
+@@ -84,11 +146,10 @@ static void mt7925_mac_sta_poll(struct mt792x_dev *dev)
+ 			addr += 8;
+ 		}
+ 
+-		if (clear) {
+-			mt7925_mac_wtbl_update(dev, idx,
+-					       MT_WTBL_UPDATE_ADM_COUNT_CLEAR);
++		if (clear &&
++		    mt7925_mac_wtbl_update(dev, idx,
++					   MT_WTBL_UPDATE_ADM_COUNT_CLEAR))
+ 			memset(mlink->airtime_ac, 0, sizeof(mlink->airtime_ac));
+-		}
+ 
+ 		if (!msta || !mlink->wcid.sta)
+ 			continue;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.h b/drivers/net/wireless/mediatek/mt76/mt7925/mac.h
+index 567d072cba02..f13393d132d8 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.h
+@@ -14,15 +14,15 @@
+ 
+ static inline u32 mt7925_mac_wtbl_lmac_addr(struct mt792x_dev *dev, u16 wcid, u8 dw)
+ {
+-	u32 wdu_cr;
+-
+-	if (is_mt7928(&dev->mt76))
+-		wdu_cr = MT7928_WTBLON_TOP_WDUCR;
+-	else
+-		wdu_cr = MT7925_WTBLON_TOP_WDUCR;
+-
+-	mt76_wr(dev, wdu_cr,
+-		FIELD_PREP(MT_WTBLON_TOP_WDUCR_GROUP, (wcid >> 7)));
++	if (is_mt7928(&dev->mt76)) {
++		if (wcid >= 128)
++			dev_err_ratelimited(dev->mt76.dev,
++					    "wtbl idx %u is out of group 0\n",
++					    wcid);
++	} else {
++		mt76_wr(dev, MT7925_WTBLON_TOP_WDUCR,
++			FIELD_PREP(MT_WTBLON_TOP_WDUCR_GROUP, (wcid >> 7)));
++	}
+ 
+ 	return MT_WTBL_LMAC_OFFS(wcid, dw);
+ }
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index 471b18b75162..387e0b898661 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -1429,9 +1429,9 @@ static void mt7925_mac_link_sta_assoc(struct mt76_dev *mdev,
+ 
+ 	ewma_avg_signal_init(&mlink->avg_ack_signal);
+ 
+-	mt7925_mac_wtbl_update(dev, mlink->wcid.idx,
+-			       MT_WTBL_UPDATE_ADM_COUNT_CLEAR);
+-	memset(mlink->airtime_ac, 0, sizeof(mlink->airtime_ac));
++	if (mt7925_mac_wtbl_update(dev, mlink->wcid.idx,
++				   MT_WTBL_UPDATE_ADM_COUNT_CLEAR))
++		memset(mlink->airtime_ac, 0, sizeof(mlink->airtime_ac));
+ 
+ 	mt7925_mcu_sta_update(dev, link_sta, vif, mlink, true,
+ 			      MT76_STA_INFO_STATE_ASSOC, NULL);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+index f01172f01984..74922f41da74 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+@@ -1352,6 +1352,26 @@ int mt7925_mcu_wtbl_update_hdr_trans(struct mt792x_dev *dev,
+ 				     MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
+ }
+ 
++int mt7925_mcu_sta_clear_tx_airtime(struct mt792x_dev *dev,
++				    struct mt792x_bss_conf *mconf,
++				    struct mt792x_link_sta *mlink)
++{
++	struct sk_buff *skb;
++
++	skb = __mt76_connac_mcu_alloc_sta_req(&dev->mt76, &mconf->mt76,
++					      &mlink->wcid,
++					      sizeof(struct sta_req_hdr) +
++					      sizeof(struct sta_rec_clear_tx_airtime));
++	if (IS_ERR(skb))
++		return PTR_ERR(skb);
++
++	mt76_connac_mcu_add_tlv(skb, STA_REC_CLEAR_TX_AIRTIME,
++				sizeof(struct sta_rec_clear_tx_airtime));
++
++	return mt76_mcu_skb_send_msg(&dev->mt76, skb,
++				     MCU_UNI_CMD(STA_REC_UPDATE), true);
++}
++
+ int mt7925_mcu_set_tx(struct mt792x_dev *dev,
+ 		      struct ieee80211_bss_conf *bss_conf)
+ {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+index 7a9005db9c00..fbbe785d151d 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+@@ -476,6 +476,12 @@ struct sta_rec_state_v2 {
+ 	u8 rsv2[2];
+ } __packed;
+ 
++struct sta_rec_clear_tx_airtime {
++	__le16 tag;
++	__le16 len;
++	u8 rsv[4];
++} __packed;
++
+ struct sta_rec_mld {
+ 	__le16 tag;
+ 	__le16 len;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+index 09c2ba580e67..e7133ea56832 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+@@ -327,6 +327,7 @@ int mt7925_mac_init(struct mt792x_dev *dev);
+ int mt7925_mac_sta_add(struct mt76_dev *mdev, struct ieee80211_vif *vif,
+ 		       struct ieee80211_sta *sta);
+ bool mt7925_mac_wtbl_update(struct mt792x_dev *dev, int idx, u32 mask);
++void mt7928_mac_clear_tx_airtime_work(struct work_struct *work);
+ int mt7925_mac_sta_event(struct mt76_dev *mdev, struct ieee80211_vif *vif,
+ 			 struct ieee80211_sta *sta, enum mt76_sta_event ev);
+ void mt7925_mac_sta_remove(struct mt76_dev *mdev, struct ieee80211_vif *vif,
+@@ -433,6 +434,9 @@ int mt7925_mcu_wtbl_update_hdr_trans(struct mt792x_dev *dev,
+ 				     struct ieee80211_vif *vif,
+ 				     struct mt792x_bss_conf *mconf,
+ 				     struct mt792x_link_sta *mlink);
++int mt7925_mcu_sta_clear_tx_airtime(struct mt792x_dev *dev,
++				    struct mt792x_bss_conf *mconf,
++				    struct mt792x_link_sta *mlink);
+ int mt7925_mcu_wf_rf_pin_ctrl(struct mt792x_phy *phy);
+ 
+ int mt7925_testmode_cmd(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
+index e524f9517a75..ab58e272f038 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
+@@ -129,6 +129,7 @@ static void mt7925e_unregister_device(struct mt792x_dev *dev)
+ 	cancel_delayed_work_sync(&dev->mlo_pm_work);
+ 	cancel_work_sync(&pm->wake_work);
+ 	cancel_work_sync(&dev->nan_deferred_work);
++	cancel_work_sync(&dev->clear_airtime_work);
+ 
+ 	mt7925_tx_token_put(dev);
+ 	__mt792x_mcu_drv_pmctrl(dev);
+@@ -828,6 +829,7 @@ static int mt7925_pci_suspend(struct device *device)
+ 	flush_work(&dev->reset_work);
+ 	if (is_mt7928(&dev->mt76))
+ 		cancel_delayed_work_sync(&dev->perf.work);
++	flush_work(&dev->clear_airtime_work);
+ 	cancel_delayed_work_sync(&pm->ps_work);
+ 	cancel_delayed_work_sync(&dev->mlo_pm_work);
+ 	cancel_work_sync(&pm->wake_work);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
+index b1f6ef35fffb..9bd016efcc78 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
+@@ -283,6 +283,7 @@ static int mt7925u_suspend(struct usb_interface *intf, pm_message_t state)
+ 	pm->suspended = true;
+ 	dev->hif_resumed = false;
+ 	flush_work(&dev->reset_work);
++	flush_work(&dev->clear_airtime_work);
+ 	cancel_delayed_work_sync(&dev->mlo_pm_work);
+ 
+ 	mt76_connac_mcu_set_hif_suspend(&dev->mt76, true, false);
+@@ -359,11 +360,13 @@ static void mt7925u_disconnect(struct usb_interface *usb_intf)
+ {
+ 	struct mt792x_dev *dev = usb_get_intfdata(usb_intf);
+ 
+-	/* mt792xu_disconnect() ends in mt76_free_device(), so the work has to
+-	 * go before it rather than after mt76_unregister_device() as on PCI.
++	/* mt792xu_disconnect() ends in mt76_free_device(), so the works have
++	 * to go before it rather than after mt76_unregister_device() as on PCI.
+ 	 */
+-	if (dev)
++	if (dev) {
+ 		cancel_work_sync(&dev->nan_deferred_work);
++		cancel_work_sync(&dev->clear_airtime_work);
++	}
+ 
+ 	mt792xu_disconnect(usb_intf);
+ }
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
+index b6de25eccc43..efaaa10f4dc4 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x.h
++++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
+@@ -16,6 +16,9 @@
+ 
+ #define MT792x_MAX_INTERFACES	4
+ #define MT792x_WTBL_SIZE	20
++#if MT792x_WTBL_SIZE > 128
++#error "MT792x_WTBL_SIZE must not exceed 128"
++#endif
+ #define MT792x_WTBL_RESERVED	(MT792x_WTBL_SIZE - 1)
+ #define MT792x_WTBL_STA		(MT792x_WTBL_RESERVED - MT792x_MAX_INTERFACES)
+ /* Sentinel for a lazily-allocated wcid that has not yet been assigned a slot.
+@@ -415,6 +418,9 @@ struct mt792x_dev {
+ 
+ 	struct work_struct ipv6_ns_work;
+ 	struct delayed_work mlo_pm_work;
++	struct work_struct clear_airtime_work;
++	spinlock_t wtbl_update_lock;
++	u32 wtbl_update_mask[MT792x_WTBL_SIZE];
+ 	/* IPv6 addresses for WoWLAN */
+ 	struct sk_buff_head ipv6_ns_list;
+ 
+-- 
+2.45.2
 
