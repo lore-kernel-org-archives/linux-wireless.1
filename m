@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796398284;
-	b=MH7uO13mk+i4Y5g/sX7brg8tUc8Nm822ad8R8SPifgWcS4AFSzLji/2U8I1/suwBkXq6
-	 Qhmak+jVvXmiE4caYr0i3tQyY1XwrK5xKKr8sOpgZhLvbCh0cJERDLYuDP5nuPo/8ArH2
-	 Xq+BKQhiYD8AX74EEW0PxTXBFLwxhlGgwJKm4rh2l7MGGRN6f6C2IC7CDZJIwAxlEcWa1
-	 7YfRGqZ2Shslx2MLf32aNRcozozhG63ru9dSP1d/0TlyMDrMCNX86ctcVGsbhDmUtcEW0
-	 aak0Y0VZvx+//tgkW8Wb4FYt4I3Ut11WqFYAi2O3iaZtBI5UbStBPCOZwh5Nssb2asQ==
+	t=1796398286;
+	b=N1aKP/ZY/2eD4kJWs/x6x2SE8SHHKxtLKrXOdmFA93zndPVuLK3Q8onNTSMsuzviD2We
+	 TmVJC7bW0IBwXDH3GrGPyAtkCrC1AieFOeGYWAU+oj60Ak6EqNtLKidR/xr+0ba128tOK
+	 orJQn8qF49j0G84u513evZAsh70DgTYdtjZ5NbO6JCMTiBN98d2SX2tbXvc0YIQA5b8xh
+	 Zk/cDc8BVm7JYIvcXCKGtUiP/4CobGgMHZHVgnUW2CHdb/r71XEuIIR+Lw55aeMUq3oV4
+	 FX1zdUu0+Bq6LVzmGwmVNHC1JGCsaYdn6JbkCv3RR4w96q1KNBEXRN3B5Nu93mmoVdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796398284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796398286;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+lwUxLoH/hwSTszc+3DEPLSoYwOWV+Wyg2jstUSHUIA=;
-	b=BeMFdwkeWiHp1cmSgngZQiZcSkhXyWp+HHgzmM6c4pFvyJx6P+yojyZvzm8xcL/KxdI5
-	 74OGhE9jWSHjtdS5YpEyem9+NW8w6I9C/q7SfpV3X9Joeqz9WikKfayWCot3Wt9BhHX3j
-	 +fLiD+Kb5xiweBlshSlhKP8F37dlACeXibVycXUSBeZLoscv38nEjNu9ZZf0C0hzfJKhw
-	 MxL56/lJuPKyHsmhwODcsaqmTCuEvq0MdtPBtpEx6yK7iZCOaaOFf6xrTC9UXnbWDOr8V
-	 tmr1jvja9jLtcsZrHtWqTyZbp5wuSPSsWkNRKYynH4DkdVmKKRQ864RZ2fbdQbwScZQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mdLj6BsE+aYatM8+6OtAi35bRBxIIszD3UlIQIDOGtY=;
+	b=OVQk32b8FTzETEjJo9OgVEetMDt5JXHgK2P6IekNb6QxefuIcu2A1KEPPqphfSkcWnkz
+	 83kYJ9vPmeEEMhxuniSaJxDD1MpZxcpnxpDKGJsu0HHZAh8hru4mTvLjx7Bo8xMx0psh4
+	 wCTXzNQtH1g8GXD6aJBZ4IDHfnq5bEwGwb8je7VmSIojlF9PaSSlvzKO029agt9EKYXFF
+	 3rcIiwNGICXPLxAfA+JD/J3EflESP5V2JFWto3kok5rHAG7XxXwrs2qjEMWhIvGwfruPB
+	 Srl0RGuwntVct1zuoDY2quS0WgNSHhyOG+gUXNCzgYIrf0YzWDRQRiNwBBOfSrcwnOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8ESCDvK;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHpLmZnO;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821A4606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1D1606A337
 	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 15:31:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821A4606A32D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF1D1606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8ESCDvK
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c527613a723so28605066b.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHpLmZnO
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a42b34e930so942299f8f.2
         for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 07:31:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796398283; x=1797003083; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+lwUxLoH/hwSTszc+3DEPLSoYwOWV+Wyg2jstUSHUIA=;
-        b=b8ESCDvKzqycmx8elZsH7WKfOLxjKDVBjIhBDk3X+aSHE8RABKr5ZNiu3/5IauaVhV
-         mvwzW2PcjXViB7/lvHqkpL7GdqksjlXEnPPHS7uzIkRezcWMgvyQ2iSzXXC3Kcdq58cN
-         3j/aQsnWPQ1JluzfRREAf3NQE87oDOLDzx2QvvDG73aWy7eXQwD6oW3eW+kaHDUneZRh
-         bDDcbOuOs/pa0DIJEGmqND/2muc31uNHd+GPSP0GmZDSo/0lBvlJ75e86tWfZrSTiAj1
-         KiM9OelBOPtxU4em5EhSdRw62fyeuycJDjHO2dFnLeevYBLBRrcGowtQf1C1AQfJbINJ
-         Ilzw==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mdLj6BsE+aYatM8+6OtAi35bRBxIIszD3UlIQIDOGtY=;
+        b=dHpLmZnOIfD3RlPrzAmDv1bi94PP3ggURAG1lsTfnrtmVNPCLkd0BDCvwUfZBkr0tj
+         j+lTdGdNXoIMbsoezsajvqgFv/RV5iIslMUXXnms/ZflTso7DQYbv1uRv3eN0eeENqFB
+         SsDBVKSyicVkjSrqs4e6iBrUlsCPz122oZ9uhUOzqYPcLW9fPP45Ih0fOUaxTUSrr9ty
+         8pq+4raiGYL16tnjnEFPZG5814zSU7MMWnEugeQp/r59cJSfhpIparim+ULd5sYr8NpO
+         hlRoSaHpZHxumppoa+Sq39Td1TKw7wuh5+Lzqx1VX1Bcvf6j58bUaT2CUr5duzTApGWl
+         rsLg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796398283; x=1797003083;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+lwUxLoH/hwSTszc+3DEPLSoYwOWV+Wyg2jstUSHUIA=;
-        b=AYsREqQe6PG1KZMeuamVYucgh/g0FosvPhUlJejlBbgufydUizxFlJJg6r5Cf56d+q
-         zipniSb/pcRhA18Ah905bZOO8HHCfnbf9NYAScN9RV1jq95KxbvPx2uCDtKPm0tc4PeQ
-         6eJBuh+AxbW4cYm67B+/b+uL4uVBrwBQOXCniA+bL/+tZjkl2z/Tad9Lfx3AAQV+Sftp
-         PUEaX9rG8BAisNI4HIDYYiDICSJfRiExtxXf+ENeOYIrZkHnb3XkysBxRr7zKFR8VJaI
-         GSXioC06vCgAEL5pIC+hGurmuSxSc23FsMIdPzMFKkIAyhvR0Msb79VyrqkgDgm4+7Bi
-         A40g==
-X-Forwarded-Encrypted: i=1; AL+hErGjlDYfvG9F+gwsulrQJMh7esS+jFOekAppsobEXZcgF6salPk0Spxhbie6xAL0q6iKDgInMYmFPBDb5u34Dg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/UkZzzKW+dJ9Ppcw5oERWmITQSi2oIHuQgnSpE0vdw3EYx/217
-	Y6lp7dphJWKOd842RwgVVdKbbTcRKFxzDtR5kCLl/0uCtWWDEtYUyubo
-X-Gm-Gg: AZFdTZdJ95h9t+YcP0WP/X27yAOxDspCzhL5KgAuzQ7j41541LcD+efkiqvEPCAXor1
-	jB4GQy48dvScP3MmMqDSxlHHFV2PH/Up5oiUrDOSAPuNOlSnqMS7PM1veMSyqErdW8e965/JKDw
-	KVLQQt2MhkhFXJwOwcEr72iNcnzm75wAOj4r1mYjYOPbroBtS6h4B9xwqV8HJ4bVdVGE14ZzGpO
-	xXpf+dQJd1bt1NgibdAy0AJFqCLv6EuRvLxqcPm90Ll3czaG8lmariiiFark+2P08tYPoljUocu
-	Oz6P6da4+Vj4wZHPaX8iomMvrAZz4rOQ36cCCEPcaRIsIBoaAzLwte2QWEzVimVQTqyAi2ksVLW
-	NDKAhOIeIPmB0anYFoao5EL6hgNN3Ge1DAN0JXd1jqShQNJCWOAVe2MpRlmNQiwxRhyN7YQGypb
-	BRmKs6pjwn4qCGuXWBuSPYZtaKTVt7ixCYhFvXxF1TRhp1Jas2vRJijKdGr5RDsBOQjVKbAJlWW
-	ytBvFvXISNasKxJDZKGuooaeOw3rRyveAfjAADOyFoaGzi5F7TMzClwvxOr9VD1W3VBX/QApx8q
-	PH/QZmV4qvWPmJi295y6d+6zyhyZz5owhflmtBGab+NQA5NfLkCDO7F7Po5ugl++NEE0f/3R74K
-	GVgVmQWu2X/p7L+2GAi3Z/sjG6tyB6RuFjmpc8SLGo8lN2oMTJoBxxecFFnZX9hJK6TXuefsC6L
-	LeVKHXHIMM7ftyTB/ECmniSHKF9XX9LNy+rn/bZ1VtSw1dzsJu6oxnfwlxHDlxcIXs3bMPY34JC
-	g==
-X-Received: by 2002:a17:907:9618:b0:c2e:40a0:7978 with SMTP id a640c23a62f3a-c52621da5admr164926766b.9.1796398282610;
-        Fri, 04 Dec 2026 07:31:22 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mdLj6BsE+aYatM8+6OtAi35bRBxIIszD3UlIQIDOGtY=;
+        b=ebKqYEsaUoIHz2a/bIyAaxXpIiGWwREA2eaCwv8+3IGqy2gau1gZN7dpXSEwFgmVsm
+         mPEnV+u5R2RyyqJXiXipCk0LF3BPy1r3MY/cnVjYlhLnF3KnAZ1burqwS3bbE903JPel
+         iAbr21VoD9BJBUL8Xn3UFkjdG/EHfAYhoJTVDv6zjxg9cEMLFk0kp/IbVhPKEQdASi2g
+         gYN6jdw5ZrVbJbitFR7kNdZUS7J+ojFMhe+srFOkOaIWWRkEM4rTH19KuAOOvrD5nuEu
+         gECeJ+w85wrl5nEjtDs2yB2s9xiYX9K5flYba4BgTGE6ZB8K22TQULAoAfNr6X85ntlI
+         wwUQ==
+X-Forwarded-Encrypted: i=1; AL+hErEBPV9d5myCKIZCG6qn5zdgwC6+gtuKnoRGCirAB2yv2LWogtVcac1ay3qX2OsEn7mke3s9x6K7UWZRN8YAug==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHG8H4hasUqnlJqXrzTBeM6wvXB8t8+Z3qzF6nm11nmgG9xYSA0
+	NB30VZotOKWC6de7y9jM3RfevVxpE/G5bIg09m8OC47OkVTS9Ccl/j3H
+X-Gm-Gg: AZFdTZe5Z01DV86hn7q8m55NwDJNv8NseysKKQtkCjhJ74FqDwLBea/c9KPzBIWqJ+c
+	/IYGRPJEN14lBnbMjAL2W669evzfvB+VqFoxOHJ4a4FgD6NaCVdvUYo1kLR9QoGN9pAWAERs7yl
+	iCdI72cFwHbgFxXPCCQwe5AH8/5SMzLNlb4dn0vlgpstZSQIxaA16Enj68qLMd8SyTAeg0beT5h
+	LSOuSTIkEbM2nh8Z5+9NbwK22yYCqvu8PLzAold27r+hDoF11zILURkmBIPOeHMnNS3cOUvXSWq
+	EtVciVNt3GweY2I9SomS6f8JOLJA0TFLuLlOL86tZCXyKlxwX8g3DQ6mcxvDb4T1NBstqHRntMN
+	YnLQNAlSYnIWkU2gA/60KrmGKZwZZYf7UehqkPOXUV2fehcGdPyUhrW+duDIpJ8SxqNyG9jC0Yn
+	3maBqkRBVqcfKyHvepHHO4rp3RB/dfb2YhMkhGB+4dBEvLmmba+sn6T2ZjZN/lmoNTeugm56sJK
+	z5QkHUkD5thGywEPxA+Uq9q4QSvIQTk9uTpNf6Sk7aSsqMM4QS3n7rWjNX3EBaO/ViqhV9a+9tJ
+	2ILjAwi22B20MD83FwTtiKV5fXduQYv9Wpr6NQ90I2Ka/H8ZHmbHokJcWfl1imDiyg0Q/Kneetp
+	S1FppWZ3adMUmI711HakYWs+GMKfXUb/RUweZcZNAt1QaBV2KTnJS4mCQfQtibhT8adAftxNogu
+	z4/d+hJngmTBaF0+hCmImuvtj5ioqkSS9WPC9LA3G3x2BdpgAHF3o=
+X-Received: by 2002:adf:e194:0:b0:4a7:a8f:527a with SMTP id ffacd0b85a97d-4d1e263e9d1mr4689990f8f.7.1796398283198;
+        Fri, 04 Dec 2026 07:31:23 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-5dff-fe31-007f-f85b.ipv6.o2.cz. [2a00:1028:8388:a84e:5dff:fe31:7f:f85b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm5839634f8f.23.2026.12.04.07.31.21
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d172e41d76sm5839634f8f.23.2026.12.04.07.31.22
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
         Fri, 04 Dec 2026 07:31:22 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
 	linux-wireless@vger.kernel.org
-Subject: [PATCH rtw-next v3 0/3] wifi: rtw89: allow AP mode on 6 GHz
-Date: Fri,  4 Dec 2026 16:31:18 +0100
-Message-ID: <20261204153121.55841-1-pepe.schlehofer@gmail.com>
+Subject: [PATCH rtw-next v3 1/3] wifi: rtw89: advertise HE 6 GHz antenna pattern consistency
+Date: Fri,  4 Dec 2026 16:31:19 +0100
+Message-ID: <20261204153121.55841-2-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261204153121.55841-1-pepe.schlehofer@gmail.com>
+References: <20261204153121.55841-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,55 +101,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtw89 currently refuses to start an AP on 6 GHz. This series adds
-support for it. I tested it with a Cudy BE6500 (RTL8922AU) as the
-6 GHz AP on a Turris Omnia running OpenWrt.
+hostapd by default requires the Rx and Tx antenna pattern consistency
+bits in the HE 6 GHz capabilities and refuses to start an AP on 6 GHz
+without them. rtw89 does not set them.
 
-Patch 1 advertises the HE 6 GHz antenna pattern consistency bits that
-hostapd requires by default. Patch 2 gives P2P interfaces the HE and
-EHT capabilities of station and AP. Patch 3 reads the AP's 6 GHz power
-type from the beacon's HE Operation element, since mac80211 does not
-set a power type for AP interfaces. It accepts LPI and VLP at AP start,
-and other power types make the start fail.
+The bits tell a peer that the antenna pattern does not change during the
+association. Set them for station and AP, as mt7915 and mt7996 do on
+6 GHz, but not when antenna diversity or Tx path diversity can switch
+antennas at runtime.
 
-Changes in v3:
-- Patch 3 does the 6 GHz recalc in start_ap right before rfk channel
-  and returns directly when it fails.
-- Patch 3 falls back to the default power type at BSS_CHANGED_BEACON.
-  rtw89_reg_6ghz_recalc() is the same as before the series.
-- Patches 1 and 2 are unchanged.
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ drivers/net/wireless/realtek/rtw89/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-v2: https://lore.kernel.org/linux-wireless/20261203111123.62650-1-pepe.schlehofer@gmail.com/
-v1: https://lore.kernel.org/linux-wireless/20261129120744.88178-1-pepe.schlehofer@gmail.com/
-
-Testing: RTL8922AU with firmware 0.35.80.3, using OpenWrt main's rtw89
-driver (backports from 7.2, plus commit a8cddb62c573 ("wifi: rtw89:
-check return values in rtw89_ops_start_ap()"), commit 154d3668b645
-("wifi: rtw89: set RA init rate level when the station RSSI is known")
-and my two 6 GHz fixes from rtw-next). The series also builds on
-rtw-next (arm64, W=1).
-
-With v3 I reran the AP tests of v2: start with LPI and VLP, a refused
-standard power beacon and a new start after it, power type changes and
-a channel switch on a running 6 GHz AP, and the failed-start unwind and
-the blocked-VLP fallback with a temporary patch. The P2P GO check with
-a phone was done on v2, and patch 2 did not change. The P2P client side
-and the reset when an AP leaves 6 GHz are still not tested.
-
-The two questions from the v1 cover letter are still open: the
-fallback when policy blocks VLP, and whether the Rx bit could stay set
-with Tx path diversity.
-
-Josef Schlehofer (3):
-  wifi: rtw89: advertise HE 6 GHz antenna pattern consistency
-  wifi: rtw89: share HE and EHT capabilities with P2P interfaces
-  wifi: rtw89: allow AP mode on 6 GHz
-
- drivers/net/wireless/realtek/rtw89/core.c     | 12 +++-
- drivers/net/wireless/realtek/rtw89/mac80211.c | 25 +++++--
- drivers/net/wireless/realtek/rtw89/regd.c     | 68 ++++++++++++++++++-
- 3 files changed, 96 insertions(+), 9 deletions(-)
-
+diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
+index b4d72403e0b..2ea4dec5e9e 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.c
++++ b/drivers/net/wireless/realtek/rtw89/core.c
+@@ -6345,6 +6345,9 @@ static void rtw89_init_he_cap(struct rtw89_dev *rtwdev,
+ 					IEEE80211_HE_6GHZ_CAP_MAX_AMPDU_LEN_EXP) |
+ 		       le16_encode_bits(chip->max_vht_mpdu_cap,
+ 					IEEE80211_HE_6GHZ_CAP_MAX_MPDU_LEN);
++		if (!hal->ant_diversity && !hal->tx_path_diversity)
++			capa |= cpu_to_le16(IEEE80211_HE_6GHZ_CAP_RX_ANTPAT_CONS |
++					    IEEE80211_HE_6GHZ_CAP_TX_ANTPAT_CONS);
+ 		iftype_data->he_6ghz_capa.capa = capa;
+ 	}
+ }
 -- 
 2.54.0 (Apple Git-157)
 
