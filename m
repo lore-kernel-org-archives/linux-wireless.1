@@ -1,71 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363815;
-	b=0gzfzTEeXykwFTcjEBh0T/F9k1I4h1UBl9cGtYKWnDO9qQxMWWBp0PYkvVQm5ljFrIVj
-	 H4WHjIf9cZhYuV90E2ui8xznrzYHnELKAfqHKuv7TGkmy1OyJ/pWvrRM60Ffm4koZss7c
-	 RT0nFGHuqOPzj0ZGFKas5Xa2H6aqRiNwLB4gilPiyYhytp8uvEA/m8jaIPKLzwriaZI+l
-	 YDjxJQRwYMVvaYFxApGQCLhDJFtid3hSIrDrbtTE1B4UiKCF7XP+0rQfSS2giegxGOWu7
-	 N6mnK6J+x0SjoVH0b/MAdeZzGFDi5HcWi2TNGha3e8o7EvkIlDb+a7i8yc6mmYzFsRQ==
+	t=1796363896;
+	b=Itn7qBD4izByQhBAZ6lX1iluv0ndG44sG6CPWuvZVXjgD7wO1AezO1f2qUdcDHZcmk3d
+	 wZAHBRWz8lPlD9ZO/gASGQGwvuK7WYKYGXsF8FkZRs8GMFZp5iD1UEsK8a6SNpvacnZY/
+	 eZq3dUsxj8wK1MsKGYZcAfy6rHZHH3f0EVrGbnoBVltvgyzBoeuNqUZAgm8ySjqx6VSrO
+	 IX6aM0tquBZ9ateiH5Dy9ba34Yc3bsAQNLegbb/krPXWZue5/e2zQMUZ41iAS9Nbk1zof
+	 s1f9zc0tNaFIDIERaNBtrJrzvQJq3Mnl5m0RSLiDUyJE93IyWFlE8UBPG7HPybjUh7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363896;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
-	 MIME-Version:Content-Type;
-	bh=XE15tpBhKIT+OcvfC3XFuzCTfHVeU5HTUh67QblJ8r8=;
-	b=i0wEp8JjJStddkoQTvEey8HKjdoVxsNCCKRY+5eIE7qBKgfy89a3gm0SWYhagfsrX9R2
-	 rb/eDOnezK+w+6bUYRxK0wlOdyAsMO40QjPXx/UcwzVYMiM8PoigF28e5x1xgjbpLA+fo
-	 ofio7roaAebf9aZicakTnEN3AMY6gpqGrFITh1zMgNa7xJeLO7CgbQp5cXPV5XAUsAdzS
-	 TXw1b1mR0bwwx390xa6KBx41h6OCszMtffir7okaViX4kAvcgCEJr1PHXqK394xsnVoqf
-	 aUP6m8aDcaxXENxgJK37jtvEcInlhTKMFTbJAPpCgJbu6LzSZ+ETVP7J4zf4qAmVrPg==
+	 Received:From:To:CC:Subject:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Message-ID:Date;
+	bh=iyRkbAjXj9+w8PnlYtduCj5PwTibzkTAyDMLVaxpBms=;
+	b=rmghaVpIVfLA/hdKFe7PEWEpQf+TWP32Jm6LZ11NO46P6PK7BhqeaKs/bdO9IRLUHSho
+	 V7CKHAmK0YxgcjlSKcumWT4mTGstgSN7jWyk5g3iXQ086dLS8q/SuLwR/BzBrplRbgGPm
+	 mWk314GXn3tK4xl/HKSnUxZAETzTgGQWRYw+0qpQNgiBL5jkMJcGjN8IJ0vL3HkjNYgjc
+	 //0S5wxSJ7MvfuN3pKSOzhuso3TbBnjeVOXs+Di/6pHNXOdsFXvJMnetx9NnoTZJW+6NZ
+	 ioL8M1bBIbo42lOGfHFatSaOHAgeAlwFJBjLmud8zBqIk2M8Gw1pLnIgrQunKibMnCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=uyaMhlKu;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=n7aHZH7z;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36FF606A333;
-	Fri,  4 Dec 2026 05:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B36FF606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E085606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 05:58:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E085606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=uyaMhlKu
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B45ujAS32570692, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=n7aHZH7z
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B45wC0h92571643, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796363805; bh=XE15tpBhKIT+OcvfC3XFuzCTfHVeU5HTUh67QblJ8r8=;
-	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
-	 MIME-Version:Content-Type;
-	b=uyaMhlKuz6/f5jUZQcVwlHlvUyfs0+PdB1xRgtmmUMf39nmTYI6g4CHYrtanzbuPg
-	 osTR8lmvY9mRTG2lQ+f3n/uUJ9qNPXMSRce0r5hIG9dNRvzkl8CQX8sCF3gWSqy+am
-	 nT0IeGsaXB6XFmUvqFB9BWJ7ecekW07ZF94sWLjJONQ8xshF/3oAm5ndBLy2/UHX/U
-	 DHqqm5uP6OHghUDiVlLpqFtOHwNNh8muilEekPrGET0yApVMV8O2ScwQHejvP7sbG5
-	 iiTfy5uJwm/hp6MVSJYlNgICh3vvccOHlrBDiv9wqRiZoQiS7nyROW0/I6tg3ZjBBI
-	 eaeohMdl5yPcw==
+	t=1796363892; bh=iyRkbAjXj9+w8PnlYtduCj5PwTibzkTAyDMLVaxpBms=;
+	h=From:To:CC:Subject:In-Reply-To:References:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Message-ID:Date;
+	b=n7aHZH7z7UdJsUkyVKmzu1HZWkeihITwTxD/bWLhs6BPYsm2idJc1/QhS8YT6Snal
+	 7DjxXNIAdCUkZOcmPF0/TyybOFCbTzojvLkTRhbNIttc7CjI9myU6g0+RA0I0xgpwO
+	 0biiuI03dVQOfQmzODwixOhOpPpzJj1+DMnYQ9cgFRymqTD1mhZ6DWhTEPJHajx15P
+	 VZx0/rWHVTkWe1ZN5zmm3RCQa1KVrmwtGuw1EEJ8weiXMtAW9Lw1ngcYbFMzx0cYqw
+	 sIr1dqcuaSIuT+7UEycftBxkjdxtS7bnWpxzfhJhGEN606EmOuKGiA9PH4bytfV4qX
+	 n8LAuDA0JAAsw==
 Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B45ujAS32570692
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B45wC0h92571643
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 4 Dec 2026 13:56:45 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+	Fri, 4 Dec 2026 13:58:12 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
  RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 13:56:44 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
- (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
+ 15.2.2562.56; Fri, 4 Dec 2026 13:58:12 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
+ (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Fri, 4 Dec 2026 13:56:39 +0800
+ Transport; Fri, 4 Dec 2026 13:58:12 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Tanuj Sharma <ertanuj96@gmail.com>, <pkshih@realtek.com>
-CC: <security@kernel.org>, <kvalo@kernel.org>,
-	<linux-wireless@vger.kernel.org>, <stable@vger.kernel.org>,
-	<gregkh@linuxfoundation.org>, Tanuj Sharma <ertanuj96@gmail.com>
-Subject: Re: [PATCH v3] wifi: rtlwifi: fix P2P NoA bounds check using truncated length
-In-Reply-To: <20261201073412.83583-1-ertanuj96@gmail.com>
-References: <4999a75ee6e24db18c019bb6e5fcda6a@realtek.com> <20261201073412.83583-1-ertanuj96@gmail.com>
-Message-ID: <45593de0-f010-48bb-a1ba-381184a7bf86@RTKEXHMBS06.realtek.com.tw>
-Date: Fri, 4 Dec 2026 13:56:39 +0800
+To: =?utf-8?q?Antonio_Mart=C3=ADnez_Ram=C3=ADrez?=
+	<antoniomartinezramirez@gmail.com>, <linux-wireless@vger.kernel.org>
+CC: <pkshih@realtek.com>, <hjf3108@gmail.com>, <hemanth.selam@gmail.com>
+Subject: Re: [PATCH rtw-next v2] wifi: rtlwifi: rtl8192ce: report no signal for frames without PHY status
+In-Reply-To: <20261201094926.19406-1-antoniomartinezramirez@gmail.com>
+References: <20261201094926.19406-1-antoniomartinezramirez@gmail.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,40 +73,23 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: base64
+Message-ID: <e83bbfa6-3a8d-4a19-8590-dac4e477527b@RTKEXHMBS05.realtek.com.tw>
+Date: Fri, 4 Dec 2026 13:58:12 +0800
 
-Tanuj Sharma <ertanuj96@gmail.com> wrote:
-
-> Both rtl_p2p_noa_ie() and rtl_p2p_action_ie() parse P2P sub-elements
-> whose length field is 16 bits (little-endian at bytes 1-2 of each
-> sub-element header). The code reads the full 16-bit value into noa_len:
-> 
->     noa_len = le16_to_cpu(*((__le16 *)&ie[1]));
-> 
-> but the bounds check only uses the low byte:
-> 
->     if (ie + 3 + ie[1] > end)
-> 
-> When the high byte (ie[2]) is non-zero, the bounds check passes with a
-> smaller value than the actual length, allowing the inner NOA descriptor
-> loop to read up to 26 bytes past the validated region. Use noa_len in the
-> bounds check to match the actual length used for parsing.
-> 
-> Additionally, the while loop condition 'ie + 1 < end' only guarantees
-> ie[0] and ie[1] are readable, but the le16_to_cpu read accesses both
-> ie[1] and ie[2]. Change the condition to 'ie + 2 < end' to ensure the
-> full 3-byte sub-element header (attribute ID + 16-bit length) is
-> accessible before reading.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 26634c4b1868 ("rtlwifi Modify existing bits to match vendor version 2013.02.07")
-> Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
-> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-
-1 patch(es) applied to rtw-next branch of rtw.git, thanks.
-
-c60cfffd9c32 wifi: rtlwifi: fix P2P NoA bounds check using truncated length
-
----
-https://github.com/pkshih/rtw.git
-
+PT91dGYtOD9xP0FudG9uaW9fTWFydD1DMz1BRG5lel9SYW09QzM9QURyZXo/PSA8YW50b25pb21h
+cnRpbmV6cmFtaXJlekBnbWFpbC5jb20+IHdyb3RlOgoKPiBXaXRob3V0IFBIWSBzdGF0dXMsIHJ0
+bDkyY2VfcnhfcXVlcnlfZGVzYygpIHNraXBzIHRoZSBQSFkgdHJhbnNsYXRvciBidXQKPiBzdGls
+bCBhc3NpZ25zIHJlY3ZzaWduYWxwb3dlciArIDEwIHRvIHRoZSBSWCBzaWduYWwuIFRoZSBQQ0kg
+UlggbG9vcAo+IHJldXNlcyBzdGF0cyBhbmQgY2xlYXJzIHJ4X3N0YXR1cyBmb3IgZWFjaCBkZXNj
+cmlwdG9yLCBzbyBhIG1pc3NpbmcKPiBtZWFzdXJlbWVudCBjYW4gYmUgcmVwb3J0ZWQgYXMgYSB2
+YWxpZCBzaWduYWwgdmFsdWUgd2l0aAo+IFJYX0ZMQUdfTk9fU0lHTkFMX1ZBTCB1bnNldC4KPiAK
+PiBTZXQgUlhfRkxBR19OT19TSUdOQUxfVkFMIHdoZW4gUEhZIHN0YXR1cyBpcyBhYnNlbnQgYW5k
+IHJldGFpbiB0aGUKPiBoaXN0b3JpY2FsICsxMCBhc3NpZ25tZW50Lgo+IAo+IFNpZ25lZC1vZmYt
+Ynk6IEFudG9uaW8gTWFydMOtbmV6IFJhbcOtcmV6IDxhbnRvbmlvbWFydGluZXpyYW1pcmV6QGdt
+YWlsLmNvbT4KPiBSZXZpZXdlZC1ieTogSG8gSmllIEZlbmcgPGhqZjMxMDhAZ21haWwuY29tPgo+
+IEFja2VkLWJ5OiBQaW5nLUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNvbT4KCjEgcGF0Y2goZXMp
+IGFwcGxpZWQgdG8gcnR3LW5leHQgYnJhbmNoIG9mIHJ0dy5naXQsIHRoYW5rcy4KCmY0MWJmNTZj
+NDE3ZCB3aWZpOiBydGx3aWZpOiBydGw4MTkyY2U6IHJlcG9ydCBubyBzaWduYWwgZm9yIGZyYW1l
+cyB3aXRob3V0IFBIWSBzdGF0dXMKCi0tLQpodHRwczovL2dpdGh1Yi5jb20vcGtzaGloL3J0dy5n
+aXQKCg==
