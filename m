@@ -1,68 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387752;
-	b=qTMQfBk1xqEHfIqWfKUNOIR6YACAcz9ramF5IH8erUrGc+NYSF6KG6QlHXenJMD63vjV
-	 oePbkjiieafyK4yWHWz370nCZ4qw0PmL2uKIiHefbI+iLi3JqjDE0swnR8W8mxzADFXBR
-	 jX6cOGtTRc9gH3tNu6Wqcdvo99J24vje7Ixmsbgmf/rLojLS+ViF10OQnPYaSBnRfdpfk
-	 gBzGxEMj3JrGWwl3WXP9xAPoULHw44Gj/Gf+fBIfMWIyx5FKjRJGyLr5MN2roR0JF+bF/
-	 hKIlB8okcZ8Q8tBWKx3HzBBOhV10pUAcDt0MpgU0WkASbXNHRdRTLk1AU/hYIr6vTSQ==
+	t=1796389642;
+	b=vaK3h5/0QsoLxA9FHnWaWd6ju0R7+tuzsCNGjDV+Wyc7YubjilpTJB7sjT3n2f4MfQrM
+	 M2r8d3RxvJKjS694htlJEDLzD67wg7PU/IoZYZNVhnydCpSrCwblkIx8t8lEWz8baeEAu
+	 4V0yLyS/gbXPZjdn3G3+qTEoCBtxMrMCxooS5RMkPCPiWZifmKVqjhpvCHM4SuSZ2aRab
+	 vT3Xgn5Iw3qpAtI9yFnrVlmLoeu5xYBAh07KlbuTA5NqhJyXDGmMZGge37xQeZiNp7N8I
+	 IGy9yu41fCsELy1dcGctC1jnNp3JKdKnSzrFU8DMaZjf5ayGYGcp4EsQ+EKZVlWsUVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387752;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=QUGEItSBguKQ7lu3wEOfliXO5fqLcCHaQW4TkGmciHI=;
-	b=CN7cooRjyJ005uf2J0moLgsopMp6sLS+BjafxqGZKU3tn+1yaWRspQSBUmWJ06Hui354
-	 RkhhRRfxc0CWPGQRSnqKZaCBMV8xd40H2egBwVUbCec3oDBhRa/Xrxho7UhjDbL9h0qww
-	 fD20mzv/JrcComAz7epwKcHdVndrZ7p2LEeaCBPFSwn4K6f8LB/lfBncNYZRx42FPqlqV
-	 pNvXh23Dv77ah70X8U6IPp87RhFEGxt3h1HWDmsxAUOnB7Vu5r4XkLOE21FyV6LtzgcW/
-	 iVXjG0PgZ/F65moWUm26iHl90oa/yXre0YOkpnDhwpjpmOb8iYA7+kQNmjW3R7MCW2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389642;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=22ZnphVuo1okVRcAUe9zq/bBaNsc0sI8Qrc3EvFB7Y0=;
+	b=ZUqwLYlDbHqVd754F+Y4JUB9tyWFCo0MoOdLuWKATLYZGsHfDbn8h8E8XQJytK0I0rae
+	 MRDhZ9wXL0zYlipkOj6ITABnKoyS069nLFpzgNxSdd1fAewjyKyyx8k1h83hUq9Mz7ebT
+	 C5ZsgbrWPSnUsGZVtZtd8ocef3eLqiSLllfyaW85PBdvrHiMbN4R2fexAt+MppwCS6Cnp
+	 JThgDjS3QSp0nJkTvdl7E18S19/xGLBRBZbZpiuMzGbMFNPfX57ISI1EhD7tXWIkbnr2t
+	 dEYQWJ331CCoW3QsiBPl4E27vDQkoeXu3izVDZeT5nmLz96XtY10hHGssuNghniw5Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=simonwunderlich.de;
-	spf=pass smtp.mailfrom=simonwunderlich.de;
-	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=zaJ9T5TI;
-	arc=none smtp.remote-ip=23.88.38.48
-Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="W7Qpj/ir";
+	arc=none smtp.remote-ip=91.218.175.45
+Received: from mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3605606A32F;
-	Fri,  4 Dec 2026 12:35:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3605606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9920D606A32C
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 13:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9920D606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=zaJ9T5TI
-Received: by mail.simonwunderlich.de (Postfix) id 1DA55FA004;
-	Fri, 04 Dec 2026 13:35:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796387749;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QUGEItSBguKQ7lu3wEOfliXO5fqLcCHaQW4TkGmciHI=;
-	b=zaJ9T5TIVe1J+mrobzfOjb8wUvPaKMbihjQOZhZzI2vNb5omvtaGs5sf4iUEgZ7yBZ3JDB
-	m0Z5AuL26A+9ZP+o3AtdzrMk2Vl0c91fMJFowFhHR8XfpOOZ/OJ3uSfgKqgMDGtoBQ+7Vn
-	4+hKmcn/vUhfxkVnUsNjluVwhhoR29X8ntKERa+qBmDbAZ22MkMAf00xNS1EVUHz5MPrPS
-	JWo1SDyZlUBT1FaDF2Qc4rIKIpdtYfXXB0SW4PA24+0FwhC6he0+RPVDurspgM/IlIoqWQ
-	sH8OMmO7b1my7SaGksRauiYEZcOpVtIW/nYQr32lhYXjMyjWoZ5IwUZjuz8LmA==
-From: Sven Eckelmann <se@simonwunderlich.de>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Benjamin Koerner <bk@simonwunderlich.de>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- sw@simonwunderlich.de, Harshal Gohel <hg@simonwunderlich.de>,
- Benjamin Koerner <bk@simonwunderlich.de>
-Subject:
- Re: [PATCH RFC mt76-next] wifi: mt76: mt7996: support spectrum scan / IQ
- capture
-Date: Fri, 04 Dec 2026 13:35:43 +0100
-Message-ID: <7816043.MhkbZ0Pkbq@ripper>
-In-Reply-To: <20261204-spectrum-scan-v1-1-db13123ecce5@simonwunderlich.de>
-References: <20261204-spectrum-scan-v1-1-db13123ecce5@simonwunderlich.de>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W7Qpj/ir
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=22ZnphVuo1okVRcAUe9zq/bBaNsc0sI8Qrc3EvFB7Y0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796389638; v=1; x=1796994438;
+ b=W7Qpj/irJzqNAbeOxNoNGlQbntFIfIyDObqbNLmvRT9rLSkBUldzzE/mESi4jo5rxMsCLRb3
+ t2i8eMSwMSacXpLfAfR1wE2enh0rV0v9+vEMUhzUmqutSf4Z4CgVqupUnPs0ZiTXMqWpYFTLgmr
+ n6zj5LsrU+dvHITxUdNNa2AQ=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0e368a294fbba4ce;
+	Fri, 04 Dec 2026 13:07:18 +0000
+X-Mizu-Trace-ID: 0e368a294fbba4ce
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -72,69 +56,41 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart3473357.VLH7GnMWUR";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
+Date: Fri, 04 Dec 2026 13:06:47 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Luka Gejak" <luka.gejak@linux.dev>
+Message-ID: <23fe80fd15f3fb0fc37e0acca9d9bc8287001b4f@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH rtw-next v18 2/3] wifi: rtw88: support channel switch in
+ AP mode
+To: "Mehmet Fide" <mehmet.fide@gmail.com>, "Ping-Ke Shih"
+ <pkshih@realtek.com>
+Cc: "Bitterblue Smith" <rtl8821cerfe2@gmail.com>,
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mehmet.fide@screeningeagle.com
+In-Reply-To: <20261204092347.2233531-3-mehmet.fide@gmail.com>
+References: <20261204092347.2233531-1-mehmet.fide@gmail.com>
+ <20261204092347.2233531-3-mehmet.fide@gmail.com>
 
---nextPart3473357.VLH7GnMWUR
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <se@simonwunderlich.de>
-Date: Fri, 04 Dec 2026 13:35:43 +0100
-Message-ID: <7816043.MhkbZ0Pkbq@ripper>
-MIME-Version: 1.0
+December 4, 2026 at 10:23 AM, "Mehmet Fide" <mehmet.fide@gmail.com> wrote=
+:
+>=20
+>=20From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+>=20
+>=20The firmware repeats the beacon of the first reserved page, so the
+> driver has to count a channel switch down itself. Do it in a delayed
+> work that downloads the page once per beacon interval, set
+> WIPHY_FLAG_HAS_CHANNEL_SWITCH, and calibrate after the channel change.
+> An AP refuses a switch while a second interface is up.
+>=20
+>=20Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> ---
+>=20
 
-On Friday, 4 December 2026 11:55:27 CET Benjamin Koerner wrote:
-> +static u16 mt7996_spectrum_gain_db(u8 gain)
-> +{
-> +       const u16 gain_db[] = { 1, 55, 47, 39 };
-> +
-> +       if (gain < ARRAY_SIZE(gain_db))
-> +               return gain_db[gain];
-> +
-> +       return 1;
-> +}
+Looks=20good to me,
 
-This hardware supports more gains. We already discussed that we might to add 
-them too. But here a specific idea from Simon:
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
 
-The gains are most likely hardware specific. And it is a little bit awkward to 
-remember which name belongs to which gain. It might therefore be a good idea 
-to have a read-only file "gains_available" (like the scaling governor) which 
-shows which gains can be selected. And then the user can then write these 
-values to gain file. Either the actual dB value from this list or the alias. 
-But the aliases high/medium/low can of course also be dropped when this would 
-not be appropriate. If it is not one from the list then the write will be 
-rejected with an -EINVAL.
-
-And maybe we disallow "auto" because then the samples are returned with a 
-random gain (which we don't know and don't get reported).
-
-The list could then for example look like this:
-
-55 (high)
-47 (medium)
-39 (low)
-31
-23
-15
-5
-
-Regards,
-	Sven
---nextPart3473357.VLH7GnMWUR
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxKznwAKCRBND3cr0xT1
-y/jyAQDHl8+0wjlK039LFu5b+uaNYSg5ODGtGFDssxmTlMAjSwEAi9S51Qj4gmi7
-IUlOY6TCeNuNy9hu5lVxIMKD7U5+/QM=
-=XuTX
------END PGP SIGNATURE-----
-
---nextPart3473357.VLH7GnMWUR--
-
-
-
+Best regards,
+Luka Gejak
