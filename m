@@ -1,97 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796401733;
-	b=2f36RnCxZNvbNCIZ/KntsyT8CZBAbJnSaDtvHd6N5AX6SwNK2wDJk/cd9hsn4tHqSL5C
-	 2eazUF4wYdmlBlAutmcq1Bgt2BYXWSriDKnxq4oZXqTzoU1C2ufyMxqT0RN3K5OvRX2y9
-	 krJv01ILaBQBwrYbQLDb7yE5N6yCSKKcj/vz/mOFv2NBvWfAVWW2xN6He0F75S3vd4XSu
-	 i8WGvFGaTSg0H/sqpkzeeJ59jfR8Bun+EVqZEgJvPr01XWa5wUXL6bwaX2b0h22Qo+GXN
-	 yiFHmKxXe/GHqjQ7BtuPmxzdso7jRjOwd4u41Y/Q8JxdxZYPLo7RBTmjWckJ7awNphw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796401733;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SXYG9wJfQ0ZzFO7nT2KbMYw+MyvsILmr4lfMAht9Tsk=;
-	b=2+c8TGGngJHoce7C8wHk/X/Gj5dQ01xo+ccjQ/Pl8MWLvC0XMUqKoq8Qj6FKVL4MxXzE
-	 fLMvBa4bpoBR6SOZUqiUUaCd8BV/I/QpYAe2J5NKtT4pjtzM59J5D2nF08+Br8qLO41ch
-	 pyYomnfPyGPc2IzFHFWSIH9BwFv2Hrb8FRbhedrnFNLRSoBr7g8WmSi/OnHqOIhwER127
-	 DcMKjBcx45t3M9plGhrUv6Fa7wvo7cl9s7QBg8AwrEbFR8HWYRiD/71I3MZT2XpLNtJY9
-	 zysnO5r4owc+MPc01xoj/Yrm4ORFuZn2ZedrYim/ulPE/vOSQsTknhmymXtdJDCZnxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	spf=pass smtp.mailfrom=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VyhIqRna;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796403444;
+	b=BltgKIyVpVTCt4u+9z8HSZrH5bMeBC0tL8wiUI9wroKCH7793cdzqJI4/BnR3j0kuEHS
+	 sjbW8DgjWDHfaS3RlLa3G09YCXvcrqHIVGf4AjvBdPnetYxE3ZHIUTrgNuLuxf5wHNXM1
+	 6TjuI2AE28LQIZfH6i1Xu85lzNHHnpLZQ00QSOMph+z9vsB3xqmMDuatX7w673mdG+pvH
+	 b3m3+z/S+otZmYbi02d5vqdsbktc1GeEpwAaWOBKjULAOD5UMY5r1jGRJ6B+VId+wcXFN
+	 gLuGNMRcu77omKphMz2RstemlEThhYv4zldiTBsQN9KcGHe79K/uJvlBlNnH3WPSv1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403444;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=GLENRrhKEtOyWzDUznPyHzycIwM3i/mNwxDoVoM0hbU=;
+	b=5FxQLPkXvX2rDecr9HT90Z6ZIeXerQS8dYxEqIaBXiMfNvit92qm6waNBzEHNdoJ6UlX
+	 jGxpNhifpERaKNVsVD84T3zhqwp8WfuSDQkJSc+diq0XacsYFCa+46jZjn5i6Y9mih9q/
+	 0QArSC+F30hvD6acsaRy+xHtuxEt2fpf3tG8SZniNL1UI7iNox+ELpqV0UDSSEf0xBhQ5
+	 SxcAe9HxeAiUJ14YdttdpeFUi+IKczEIh/ALjqlhjl3rXN0YyKqF1g1m2Ks4VthajAPlQ
+	 5JWQMQO4Ro4BiK6FYAI4Zb91EnzI9zewi6+xoYM67oddcEnEktU93TmtDAJOMe+jB5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TFdcz6Bi;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hMqE0kcl;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A964606A691
-	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 16:28:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A964606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE18606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 16:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AE18606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=VyhIqRna
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b5c0d8a835so12877977b3.2
-        for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 08:28:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796401731; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ARpSF6nqhhs0wjL9MJfTF4nhpULSNzyRA9Eip0FsbDWOtmOU5n1+JPGRfmcvrJq4Eh
-         oQMiiMNCGLChpOM67z5OXd+lQpK+c844WxMQ+nhMKtlT1JxkmkNj9km2NgT1cxhwGJKP
-         8NS/6aCV7AmTqgVLsyNF2aUx74+X3YI+LtfNCfI3ytQlXqSO12mhU2jjZgTbEZu1KSIA
-         55zkTpXCMakdIllFnuR4cUTh2caVDtFScNCVQaklOyxD4qKEq6F2qusHhDaDF0nHcI93
-         FpMq6w3JdSY6At3YVNHw6P+3a+ThhuWVswuKMP1mjF3gQ0R8cl7FQZ82AoClJnaOBT1u
-         BiAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SXYG9wJfQ0ZzFO7nT2KbMYw+MyvsILmr4lfMAht9Tsk=;
-        fh=cKxKtjqwKNttdj1+pi+Owns46z7/akk3rfjGgnS++L8=;
-        b=Ebc4j25icrkSCyYZO+QtjQz+E57qmA+7gjX4rkloIWZT+BCokqkl1OJa4f4SC/sBwI
-         iqlBj2nCYxXYfRh5G3tuJOEbK1ztyRlCMvuyaCxfDV+LxK1+eVhPlINt9Q7BSKKsZvl8
-         a3dM95a5Ig91+03DEqnLvQKA7aSLFWUbcj5a1mwz+D51yamraPEmMvXQPpIwRUDz5u7/
-         8EZtmGO1ODipKP5WO3kBQhI6RhLNipzktT3+sOBdJeqaRiE7unL7g+NEBaYXwCfVhnbF
-         phCYXkQJ7Foq2HcaV4n2hfv4xT8swBXsJUbJbgDU0ypry6ooBuy7PgVTcHyCaKk1irvA
-         BQ3g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TFdcz6Bi;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hMqE0kcl
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B4EQiLg3960517
+	for <linux-wireless@vger.kernel.org>; Fri, 4 Dec 2026 16:57:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=GLENRrhKEtOyWzDUznPyHz
+	ycIwM3i/mNwxDoVoM0hbU=; b=TFdcz6BizPUmDGYav+B+NSVVypWVQVzkSnAhld
+	md7RIctrxvNkgqSi/QTYuyUYv+xnI0A1lnYgQYmMXSH31C06JFQLvsTNtLkd1gFv
+	a9q2kA3t8i5M5tUEtUbTLqrJ5Pim4h5LMRdb7Y91pV9RJ6kGmyl3DyGjyos4DtFQ
+	RDGTwrnRQcocw10kukR/BZubskWJJJQteaY3MYLjKROC0enCy1Ve75C2wTMSrjL8
+	fOK+5cugK/A1fX71EyFQT2YnuBXF0fs3IPMaLI1gkAOM3xICy5hX3WB5up3gfeYl
+	GLdFdrP7eUs+HM2AI9R5fSEpWVPc4najkRpvTdyioGxW63kA==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbq7s26xe-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 16:57:22 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99e93ada888so2015700241.0
+        for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 08:57:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1796401731; x=1797006531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SXYG9wJfQ0ZzFO7nT2KbMYw+MyvsILmr4lfMAht9Tsk=;
-        b=VyhIqRnaLVZMkOaPW0Iw6VS73CGTGA3eHhGSyv0MJhzQq6MXU0JoweBq0YyHnyixu9
-         W8lhgI47TiABNcB+a8TraxLjIV3+LdIS6xVcCUy/wq/ZYXlo+Vp3x3QD69jAUZAku41z
-         XpZT9MO6BLjebk92KvHxJLisujpDaipiZ5qdE=
+        d=oss.qualcomm.com; s=google; t=1796403442; x=1797008242; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=GLENRrhKEtOyWzDUznPyHzycIwM3i/mNwxDoVoM0hbU=;
+        b=hMqE0kclJLLFEBu83c0mWQJ0SYra3DAKS0v5yXApXC41rhEApTpcxqUDR/rZL7AZHs
+         xW1a000kd6jLRPKtHVRq6dA296Jmt0gblBkFc8ym12CXCGlyw/mcK9u6t9EDx3zaQ+zr
+         FAke8T5d476Qn7XunuZP+tSDEjN11v4rpv5aAiRb1jzDbe1NjeeqM34RFkkbmaXEID9f
+         cj0JwppzDVU70CcPfPldAnj4s5oOOMgq9pnOpviyf6guGVoSS4piTaEt27T+N8JeLs4L
+         azur9m6NZBRfUn6qHg6IYpRYwVqF5Ui89/y9wv2QvM+aSGp6Ay0a5V/wVeVCmB4ND4RH
+         4D1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796401731; x=1797006531;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SXYG9wJfQ0ZzFO7nT2KbMYw+MyvsILmr4lfMAht9Tsk=;
-        b=XRbdWBOXl/bFCI7LadE+1PNwr/UGFm+hEaL14bAvsf1Js+Fu0VGabXf7stIj4JMFW+
-         Fo5plEZeIjAyT/g1jXsE6H3FYfsRT5ir1jVKjchRRsXjS4j9Q87a4ovqxOabpkwut7Tm
-         LtQNLpkz4qdcCzPkH9ZRl4bSHztgtWfn3l4f8OdAPanxWf/1QYuKENI8AoiFmn9FNctO
-         dCquv4S7TqmbTzqRM5QGQsCldamExkRJKi53zLDvgEmSu0R3IdT5zysiP3rOTH0Kc5PC
-         GLs3kyqz23K5VSSYYqZirq4gpjSuiejJ0Qrh5UqvNeic76D49IY7bvfc/N+0GZcVYSO/
-         fHcQ==
-X-Forwarded-Encrypted: i=1; AL+hErG62AIZqUxVzkGaSxsVLbs2ET2hZniMdqnOVkrATigCiLxWSm/MEMvSaNWBaU0ueodRUgkVqc8sjS68DE6Cog==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEE0qnqy4FTT9Dvtgrpsia0TL+fiugDkGAaVduERA4VjDCEnJy/
-	sJhZd61zThvPH2WVjwYC7xJu1Okv9tIku3Cpc9gkvrxm63Z4tABJ4kl94YGEjW+nhM9pmRh6+tq
-	jfEAn+X30hbUvC5QEjN8iZtiWuOMANprjLyhO2mNwqg==
-X-Gm-Gg: AZFdTZfXHjz1hTFjq60T4X5eadKrKejGpFNUEoKgRtdAXP7CiMNrCNX7o0dDZooz38H
-	uoySoTCEmrunyjn1ZV1hxHtRgpwjJ+ZZb/AVj60m5GEi+v4/Wq9kDRdkSLXt6lIO8WN8t5ba2LM
-	G7yg0sRnYUbAMtr3ItngmDoE3mHRqUElCswgEXHFMoW0R+youJ9Kryd4bpjtcZ2EbYNgHB0gNcE
-	MBry+CH1cqsEDTQdnyPBwuZU6P7LskYwh+NXOrt9zGMARhyaIDh5y+O3h4sZbOXZTalYqb3rs6N
-	End4k3Ky0pqy7oalbrxvlgqHgSQHwTStgUyZSQCOgBUZ3J6wd9TGJ7Vt8r8+9XNWVytdfolnmKd
-	OHKYZHtx8mvOxci54TWTJZx1L8vJpwRGKyKbcEb5we3u/gfAfJI6AGURT67C+4CEQX5Q=
-X-Received: by 2002:a53:ea8e:0:b0:676:7f47:5e19 with SMTP id
- 956f58d0204a3-67f724721a4mr1021898d50.93.1796401731150; Fri, 04 Dec 2026
- 08:28:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796403442; x=1797008242;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=GLENRrhKEtOyWzDUznPyHzycIwM3i/mNwxDoVoM0hbU=;
+        b=RiPoMGDVwjCIZJ1N54fMhm9cpigQHUSPT7I0Sb13V0S4XRPlUah/4lBGgVOCO/TPmn
+         jKxJlgPnHO30pDH9yMhYSoPpODqm1K1prbz6lq4TWFxVMe7zsHzvdXAfPkdw1kYS7uvX
+         JpHFH8n5eoo9unMEsU1/f5evwT8w6Lnz/kTM3Ekon2CqVN6EY6Fu9RjDB9iO4zxqsseB
+         BnvD+pNkcEWbQB+dWP4dt8teR/V3aeVuyWmIbHQ6MRUhWKyktLhSKNX3OSVsMX3we80E
+         dGP1adFRrUjhxUlurE1KlsZKpgpJU9CrCZcuoFsy3WNvcUiQv8kssiY8ETeFYKhwj5wt
+         eICw==
+X-Forwarded-Encrypted: i=1; AL+hErE1H6uOaZ8Ys7BZ8mk98VIdKPfu/9vh4PgSGYq3qEl7f5Zu/2SFC327r94W3eCwmZvBdGZV/Re8omMsvbGTgA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ae38ryOSGau7OCEBRaLrG0iygaFkJtNEdUJxKWoswaeYyM1QI
+	U9xlCcrZAd+WEAQUZDMCykKf5rZ6WQBdCIikLSojPnwK6X+zFqHfo9K3N9lvRyy79MWMm9J2zN2
+	phemrwAHJdzt+IXbyTs59YfEnBWPxOOXH/jpsQcytCgFmycfnXMnji1Eg161mzCfvZAgHZ3qxnM
+	qVZw==
+X-Gm-Gg: AZFdTZfXbhdT7luLUYBY8JXcBsVXYAitrjxlcGz51Vk8OkOyvHTvIfuxIa5eM0hFf3/
+	vDH49Y+Wwh1biXFmykYVHsdkrPYxuXvcclP/80XIA530lfudiI7sgsKEZRS6q4kpSVFmqElpKvk
+	TqGF/222Y8KbOGQLnjUS2qG4iG6RryMKOLSELS7SAmRdtySNxj5H6258sbr2o5AjdyhcHKfNIxd
+	UIwI0rXexlocLIYx4Lq4YfjImmtMo5O32scGDuF0FXVJfwlbRez/UqYQQUfctgs/Uy97gy1zQwl
+	g6f2A9Zf2TNpmDUnnvgOp27+Al71CZ/vNY1zESEWZW7OaqToK6dGzUFMSsw+W3bLvfJPepNCUkR
+	7L/iBv/ejs9ED+m7sbTbGpMSM16mucTGvCyZx5pJhwkGv9FDkN0f9izEvlOXMI/U=
+X-Received: by 2002:a05:6102:41a3:b0:7d6:a8d7:fd6f with SMTP id ada2fe7eead31-7dad6a1c257mr4698801137.21.1796403442168;
+        Fri, 04 Dec 2026 08:57:22 -0800 (PST)
+X-Received: by 2002:a05:6102:41a3:b0:7d6:a8d7:fd6f with SMTP id ada2fe7eead31-7dad6a1c257mr4698777137.21.1796403441639;
+        Fri, 04 Dec 2026 08:57:21 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm6146952f8f.43.2026.12.04.08.57.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 08:57:20 -0800 (PST)
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Date: Fri, 04 Dec 2026 17:57:08 +0100
+Subject: [PATCH ath-current] wifi: ath12k: reset rx-status flags in
+ ath12k_wifi7_dp_rx_h_mpdu()
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -101,76 +114,113 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120174231.2024897-1-dario.binacchi@amarulasolutions.com> <20261124201357.3497730-1-arend.vanspriel@broadcom.com>
-In-Reply-To: <20261124201357.3497730-1-arend.vanspriel@broadcom.com>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Fri, 4 Dec 2026 17:28:39 +0100
-X-Gm-Features: Aa3M54oXtM4wuAprYPgrBsCBdXsJQ515gDqLYR104_T48XLGi9wSYILp15HepHM
-Message-ID: <CABGWkvo09cN78YmeW7+LVuHEs0rzV3GiWZCyQwug8nrh2p0KFg@mail.gmail.com>
-Subject: Re: [PATCH wireless] wifi: brcmfmac: fix use-after-free of the
- watchdog task_struct
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: michael@amarulasolutions.com, linux-amarula@amarulasolutions.com, 
-	stable@vger.kernel.org, Abdun Nihaal <nihaal@cse.iitm.ac.in>, 
-	Benjamin Drung <benjamin.drung@canonical.com>, Fan Wu <fanwu01@zju.edu.cn>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Matthias Brugger <mbrugger@suse.com>, 
-	Runyu Xiao <runyu.xiao@seu.edu.cn>, brcm80211-dev-list.pdl@broadcom.com, 
-	brcm80211@lists.linux.dev, linux-wireless@vger.kernel.org, 
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-ath12k-fix-rx-status-v1-1-1c6d7dd4c604@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQrDIBAF0KvIX2dAJRT0KqULG8c6FGwZTRFC7
+ h7oO8A70FmFO6I5oPyTLp+GaNxisNXUXkySEQ289Tfn7UppVOffVGSSTuojjb1TLvYZQl45ZMZ
+ i8FUuMv/tHWlU2nZVbgOP87wAYnege3MAAAA=
+X-Change-ID: 20261204-ath12k-fix-rx-status-df0b99d4e9de
+To: Jeff Johnson <jjohnson@kernel.org>,
+        Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+        Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+        Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Cc: Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+        Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+        linux-wireless@vger.kernel.org, ath12k@lists.infradead.org,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA0MDA2NyBTYWx0ZWRfX5oD2LLveHSKQ
+ IyfdAlOF1I/FW1jqMQJMje6B8FO+9TkWYW+vu+6KDYm1cW2WWK0a7d/6GxNPpmdP5LWMTKpE749
+ K8GryP0LdZ/A63U3Ul4f1QJoz/jYRxlKjdIhx6O4vzcmiiihyvnwZn2iUetld8DRb0GQp8BH3Mc
+ zNmjk7bGdcYU4iAm8iw75U+zH5wTE4KdpiRcNSitx21PVCAZbOEkomd0ow9wCqcxVGyP+o/n45s
+ M3ygIuGBJjF8C2+KOWXnjMBKnIOU7ACgObtpmqlBA2ijq5XFisJsjoP2VB4T2CMnccgE8Th7phU
+ uTNaAt2O5CbtAwKlPnhgPXp4C3o+4qAewou07cs9im1xeDZS0BgfV7F/T6oQG6s7mDNORBQK5zO
+ ozgFt9ikraBOjfnEG667fOEbV2th9mL+gBK8jceIJuuX63vZqQosx03lVb6r/q7Z8siaGP8bPp7
+ YpY//1zTaNJr8/yVDlQ==
+X-Proofpoint-ORIG-GUID: 7rVVzZWiBdKInphr8sB7lWkOn2_RzPQ9
+X-Proofpoint-GUID: 7rVVzZWiBdKInphr8sB7lWkOn2_RzPQ9
+X-Authority-Analysis: v=2.4 cv=AOKPfg2Y c=1 sm=1 tr=0 ts=6b12f0f2 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=Jzp5y8E_7IvLzI26OsoA:9 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA0MDA2NyBTYWx0ZWRfX9HkD6cVNy+qB
+ wCh0fZ3swqOl8FFEIzvZ2os4IS5JvaiGVpIxgPeBryueDhjSDR1wxtgnu5pkmN/Jc01lEVf73kG
+ N0p8EVzXDUZ5Rq+ix0BIQxdHatLOXow=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-04_03,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 malwarescore=0 phishscore=0 bulkscore=0
+ suspectscore=0 priorityscore=1501 spamscore=0 adultscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612040067
 
-Hi Johannes,
+ath12k_wifi7_dp_rx_process_received_packets() keeps one
+ieee80211_rx_status for all the MSDUs returned by a REO destination
+ring reap, and ath12k_dp_rx_deliver_msdu() copies it to the skb of each
+of them. ath12k_wifi7_dp_rx_h_mpdu() clears only some of the per-MPDU
+flags before filling the status again, but it also sets
+RX_FLAG_MIC_STRIPPED, RX_FLAG_ICV_STRIPPED and RX_FLAG_PN_VALIDATED,
+and ath12k_dp_rx_h_undecap() sets RX_FLAG_8023. Since none of these are
+cleared, they are inherited by the following MSDUs of the same reap.
 
-On Tue, Nov 24, 2026 at 9:14=E2=80=AFPM Arend van Spriel
-<arend.vanspriel@broadcom.com> wrote:
->
-> On Fri, 20 Nov 2026 18:42:27 +0100, Dario Binacchi <dario.binacchi@amarul=
-asolutions.com> wrote:
-> > The watchdog thread exits as soon as it receives a SIGTERM, also from
-> > userspace, e.g. when init kills all the processes at reboot. If the
-> > driver is removed afterwards, the reference taken right before sending
-> > the signal by commit c623b6358088 ("wifi: brcmfmac: Fix potential
-> > use-after-free issue when stopping watchdog task") comes too late, and
-> > kthread_stop() runs on a task_struct already freed.
->
-> [...]
->
-> > Take the reference before the thread is started and drop it with
-> > kthread_stop_put() when it is stopped.
-> >
-> > Fixes: c623b6358088 ("wifi: brcmfmac: Fix potential use-after-free issu=
-e when stopping watchdog task")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-> > ---
-> >
-> >  .../net/wireless/broadcom/brcm80211/brcmfmac/sdio.c  | 12 +++++++-----
-> >  1 file changed, 7 insertions(+), 5 deletions(-)
->
-> Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+A group-addressed MSDU that follows a decrypted unicast MSDU can then
+reach mac80211 with RX_FLAG_PN_VALIDATED and make it skip the replay
+check of the group key.
 
-Thanks Arend.
+If an MSDU delivered as 802.3 is followed by an EAPOL or decrypted
+group-addressed MSDU, for which ath12k_dp_rx_h_undecap() rebuilds an
+802.11 header, the stale RX_FLAG_8023 makes mac80211 handle it as an
+Ethernet frame: the frame is dropped, or its 802.11 header is parsed as
+an Ethernet header. This can stall 4-way handshakes and group rekeys,
+and lose decrypted broadcast traffic such as ARP, ND and DHCP.
 
-Could this fix be picked up for wireless?
+Clear these flags together with the other per-MPDU flags so that every
+MSDU starts with a clean receive status. RX_FLAG_8023 is set again by
+ath12k_dp_rx_h_undecap() when the frame is actually kept in 802.3
+format.
 
-Thanks and regards,
-Dario
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
->
-> Regards,
-> Arend
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Fixes: c4aa897fe234 ("wifi: ath12k: Handle DP_RX_DECAP_TYPE_8023 type in Rx path")
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+---
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+index a32c804403e8..12a3e6847d59 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+@@ -386,11 +386,11 @@ static int ath12k_wifi7_dp_rx_h_mpdu(struct ath12k_pdev_dp *dp_pdev,
+ 		is_decrypted = rx_info->is_decrypted;
+ 
+ 	/* Clear per-MPDU flags while leaving per-PPDU flags intact */
+-	rx_status->flag &= ~(RX_FLAG_FAILED_FCS_CRC |
+-			     RX_FLAG_MMIC_ERROR |
+-			     RX_FLAG_DECRYPTED |
+-			     RX_FLAG_IV_STRIPPED |
+-			     RX_FLAG_MMIC_STRIPPED);
++	rx_status->flag &= ~(RX_FLAG_FAILED_FCS_CRC | RX_FLAG_MMIC_ERROR |
++			     RX_FLAG_DECRYPTED | RX_FLAG_IV_STRIPPED |
++			     RX_FLAG_MIC_STRIPPED | RX_FLAG_ICV_STRIPPED |
++			     RX_FLAG_MMIC_STRIPPED | RX_FLAG_PN_VALIDATED |
++			     RX_FLAG_8023);
+ 
+ 	if (err_bitmap & HAL_RX_MPDU_ERR_FCS)
+ 		rx_status->flag |= RX_FLAG_FAILED_FCS_CRC;
 
+---
+base-commit: 0ccc0a1ac5af4f7c3398c6130930235839ac4d10
+change-id: 20261204-ath12k-fix-rx-status-df0b99d4e9de
 
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+Best regards,
+-- 
+Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+
