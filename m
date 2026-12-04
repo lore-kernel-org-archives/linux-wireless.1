@@ -1,78 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796345357;
-	b=K8Ope1A4aNzV8iGTRiypFsf1hVdQ4lz71XawDdh8Nqo2Rljfgjx9t9ZO8+iooAnT6y0Z
-	 IJCU2So9Gi1Wt7yGTgNiYe73ZyuBPKKeJNc1JhNhfkk/8DkdBDVjr6zrLF/ZMKD9Ybcm0
-	 gzAzSqwnAlcWPSPUug3YD+EGap7mnbH1+5xWTfzWJG+CcXzkkcyCWurzLk3ejGWVl5UF/
-	 3a4vXtJHfbyyFM15JR+O5ROJ9Qk5muIhcQph9+mRxZYDJ5ZrNMLgCNyoqUhJifCi9bzjo
-	 QMrkJm0Q1Q+WXC0+QSoHJcb+LatSMl9EuGgnuEmr328f95/36ELvnfV2FGDHWuE8J4g==
+	t=1796349942;
+	b=NGSEmghH1UH1l2ylv/hxy7rXEORgfzr4XGaXlOgkkM49FRs+78WZOMiUPdUpgk7PoMAd
+	 kHE3iw6+7+f2nc7NBE2KbumQ8cgGwRoc2P+h/xotqwmV65hpP51elVEC1ulY+ls9kmyie
+	 n6koFC4e8p6FO6+41tpfplQihU2DIl+1hqKdafwizQIB8aCP8dHom1rSczhxulKBN26EL
+	 sFtt/LOg75nWwal6Zk5OachhLFRh4l4nuWzwn2ejkJPNlZM12yZsX5TWZq9Gm5UHdOyJG
+	 3IPi+H4MPvmH3swZ3JfRKm+TMdjnuvyMUDuH8ZvdzylxF8ZyBpsiwYgrqltGUnO6p8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796345357;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=hv739HDeK3F65ot7f8RkIdyXBS8OUHQThj0anYqeGJc=;
-	b=MJhcT8b15eOLCzR3aN4+miAN8HdExDIjxg1nO/0aW4HssuTVOBZwnISKqH+e1qVWwifG
-	 F+Fe9s4XLadXNdJxYht9walJT/UwEUW5TOZCBObnSVpuifToY8REK/cbiPEMyOeFC2gEo
-	 U0U1darFVeCCwKzX4mIrQcGps6sy3CpG4ITrzcYGftKBqQEI3u4LWlYDDnkKHEZ0adwh9
-	 Juez7xaiWs2DBiCuIlfdUw0wNByqY5os2KBVDg7K76EbyuhUNlchYWixWWnsbxOye08uW
-	 rl9cPzYRE3ZGk/OEV8rNwWQI3J7zDQyUo3O4jhxkKrdI29lQ2kkMiHuMO0srzEAYvkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796349942;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=gkZwuCpYW+PKMYh06so2wTN16p/7x5nruDaB9wjIzcc=;
+	b=XDo+okg2N6DCk2vUk+BKVoCQFPkiDHHQdYne4tHRcujXp/sGSQEK2flfFNAcDRu+D7M7
+	 mIotVHznLON083RkDs6Kqlrfsb9Jl00NRhaT0arlvVSGyyvqapMrZkCssPwRkZME93cO9
+	 gbTooqmOpPtckpxnTPeEMIBYMXW0HtMjD9m32UWZA073TVa/+wZVavLLIM3B4SDfsKU5O
+	 9i/02OI4XfRCb4qBJLq2Jt6kej3n+yVHWS4FokGq3UifCa5bv0x/3rR2CpnA9PP4wxAK4
+	 07KqgqSAofSJy7XihOA0i4Y3KhqSzdUSf/EuYfgqQRF/T3Y99puc9BuuIr9ZiFjU8Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Tv9aDSPG;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=justthetip.ca;
+	spf=pass smtp.mailfrom=justthetip.ca;
+	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=iFZZ3+eI;
+	arc=none smtp.remote-ip=95.215.58.45
+Received: from mta1.migadu.com (out-45.mta1.migadu.com [95.215.58.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DDB606A322;
-	Fri,  4 Dec 2026 00:49:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8DDB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68D89606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 02:05:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68D89606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Tv9aDSPG
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B40nBJl92400479, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796345351; bh=hv739HDeK3F65ot7f8RkIdyXBS8OUHQThj0anYqeGJc=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=Tv9aDSPGEIreJ+UKDwm3LUitfmzGfDzVg27dP4h/mHoYd0EUGwfmKGXcMl/lMAQVW
-	 wn97hHe2OZCSLX+zRbQweeXZwGjhPs0p9TFRSlAuKXrGT8EnEL6DmaWNgR07abHa3g
-	 FwQXhMcMp6vKHFndaseTHl6VxZI80Py7MXK6vXPHqoHiU1Zj9fs5m2R41CKVJ1BbHw
-	 wSJ+tZrqmFtDXmkjNHgej+FV22D0GVIkG3xitZCaqRuc2sI4FE6Rnbnc8PgiHOOaVW
-	 q+CzpAb1bgoTL9wUEga43BuEVoNv2agbVXqRmOMIlXvHB5DL44RDLSGshOU2iZjySX
-	 tdvUt4f1qnc9Q==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B40nBJl92400479
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 4 Dec 2026 08:49:11 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 08:49:11 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Fri, 4 Dec 2026 08:49:11 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Julian Braha <julianbraha@gmail.com>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: RE: [PATCH] rtlwifi: rtlwifi: remove dead halbtc8822bwifionly.c and
- header
-Thread-Topic: [PATCH] rtlwifi: rtlwifi: remove dead halbtc8822bwifionly.c and
- header
-Thread-Index: AQHdg1Q8sBmRG/E9Xkqyek9wDxChG7dMC0Vw
-Date: Fri, 4 Dec 2026 00:49:11 +0000
-Message-ID: <5d5f9cebf4164c7ba9cd068e7cb0de59@realtek.com>
-References: <20261203182922.2544575-1-julianbraha@gmail.com>
-In-Reply-To: <20261203182922.2544575-1-julianbraha@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=iFZZ3+eI
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=KlMbsEvqbbJRXypJVvA6gJVcgeqWEAy7elOMDgf3tWc=;
+ c=simple/simple; d=justthetip.ca;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796349939; v=1; x=1796954739;
+ b=iFZZ3+eIB1vq9hZ0j/1n0mOMGryXiaNxs/bQppZDhcwr0EupzW6iPhi+q0PMH65weuwrhaTD
+ 9mvGoYPjkVd0JUxfJJDAgPwAG4DE3lGnycLgbKjLKZuDZol3EqbKbjoD75aw6irTuaMGbYghggk
+ s1YF7jqjEz9UXJ+m31Jf2m8xuwUx3a5XBubbUCrmm76Uvn/mCFdAUhyBYEomlDX2HZ69dyA+dm6
+ RfnEwnnx6rVyg5gqxF568ZKHk1jGWq+JwcV9GSGROPrA8wpG+PU5PA/aRXXY+RcgwPrGh13scih
+ ZjjeuhyZ6x8q0WGjeVpze/2WJ2vHpqUP2xaSzHwYanXMQ==
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3938d0ba9836718d;
+	Fri, 04 Dec 2026 02:05:30 +0000
+X-Mizu-Trace-ID: 3938d0ba9836718d
+X-Migadu-Flow: FLOW_OUT
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>
+Cc: Deren Wu <deren.wu@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	JB Tsai <jb.tsai@mediatek.com>,
+	linux-mediatek@lists.infradead.org,
+	linux-wireless@vger.kernel.org
+Subject: [PATCH wireless 0/2] wifi: mt76: mt7925: fix throughput with firmware 20261126
+Date: Thu,  3 Dec 2026 19:05:16 -0700
+Message-ID: <20261204020518.10166-1-lucid_duck@justthetip.ca>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -82,36 +71,45 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Julian Braha <julian.braha@gmail.com> On Behalf Of Julian Braha wrote:
-> halbtc8822bwifionly.c and header halbtc8822bwifionly.h are completely dea=
-d
-> code. No Makefile builds the C file and no C file includes the header.
+MT7925 firmware 20261126, now in linux-firmware [1], handles block
+ack sessions itself and reports them with a new event the driver
+ignores. Throughput dips every 15 seconds, and download drops.
 
-I'll only keep this paragraph during committing.=20
+Patch 1 stops the driver starting block ack sessions of its own.
+Patch 2 sets up receive reordering from the new event. Firmware
+20260813 and 20261016 never send it, so nothing changes for them.
 
->=20
-> It seems these two files have never actually been in use, because they
-> were originally created by commit 94907e8d135b ("rtlwifi: btcoex: Add
-> 8822be btcoex supported files for wifi only") with the intent that the
-> r8822be driver in staging/ would use it for antenna control, once the
-> driver moved out of staging.
->=20
-> However, the staging driver (and staging copies of these files) were late=
-r
-> removed completely in commit ef4a0c317373 ("staging: rtlwifi: delete the
-> staging driver") without these two files being removed with it, leaving
-> them as lingering dead code.
+Netgear A9000, USB 2, 5 GHz download in Mbit/s:
 
-The actual reason is that years ago we did plan to add RTL8822BE to rtlwifi=
-,
-but finally we gave up and proposed new driver rtw88.=20
+                      20261016    20261126
+  without patches       268         150
+  with patches          274       266, 271
 
->=20
-> Let's remove them.
->=20
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+USB 3, PCIe, 2.4 GHz, 6 GHz and AP mode show the dips too, and the
+patches remove them. With the patches, upload is slow for the first
+few seconds after connecting.
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/commit/?id=15110556531baf9ce28f4f187a4d29d0c3dfa081
 
+Devin Wittmayer (2):
+  wifi: mt76: mt7925: let the firmware handle TX block ack
+  wifi: mt76: mt7925: reorder RX frames for firmware block ack sessions
+
+ .../wireless/mediatek/mt76/mt76_connac_mcu.h  |  1 +
+ .../net/wireless/mediatek/mt76/mt7925/init.c  |  2 +
+ .../net/wireless/mediatek/mt76/mt7925/mac.c   | 10 +-
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 94 +++++++++++++++++++
+ .../net/wireless/mediatek/mt76/mt7925/mcu.h   | 26 +++++
+ .../wireless/mediatek/mt76/mt7925/mt7925.h    |  1 +
+ .../net/wireless/mediatek/mt76/mt7925/pci.c   |  2 +
+ .../net/wireless/mediatek/mt76/mt7925/usb.c   |  5 +-
+ drivers/net/wireless/mediatek/mt76/mt792x.h   |  4 +
+ 9 files changed, 140 insertions(+), 5 deletions(-)
+
+
+base-commit: e9870f87c430214438866c8266e143c940c6a15e
+-- 
+2.56.1
 
