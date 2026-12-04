@@ -1,69 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796363495;
-	b=XdoBdbArckJP0BJxWPMcMc9ppYpdJkDRevHXfyJIytNBkUCdaB6/fKUW/HzItnGlCugR
-	 p0BG887fCVKDrJysCSv7k0+BxkonuSNbrQVLOMk+CHOjPB3gE2/YZhfaHYR6LGdca0PyZ
-	 2iP3/3TO3Ykpfv1E7XIfdhgc58Em4yKvdT+FESrfvVx94OsPoC1Ks0qNWltCdsR1swghw
-	 b0JgMBI6O2Hd5CCt+CucwMbpue5IIsX3rFtJmahoJIk0nez9lHs97tC4jTbYAnHuOLA+O
-	 sYAqoUr7NEa0Wo5b79VlcHrBnsN/YPQOztDJ/xHRc4PqnAjNdJXtrrE6dpnoNCv1lkw==
+	t=1796363738;
+	b=lgi+xHi0yqXzsLzTZz56Cp+vtZAKskRTdt+Vh6rgJL01UjCL9ilxBVQT89y279UbRfM8
+	 u6FjKu0Yj+tnQvSV45mCWfHp1YzGtWu/eGGH/cI4WsqQ8TzPveFB8BxjadPhQh2yY7Kq+
+	 dr+jfErDo/uKZR+t1ru9SZ/3Pj98spBIcUqelI8qG2rAXTAWTNAWfmVK+hrYBo/QZDTHz
+	 57zWzeRSbRj+D9M354jHCqtzeWWij2EKRRlEPf/RjjB4gM61VQ1oGAnKmfHrrPlwTL8rm
+	 ZnaHFxlulW7ILHnEU6A4iFAcQy0l97lbtYjDipKkGPGrIEd8IXlrz2oLLPljQjrEEXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796363495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363738;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
-	 MIME-Version:Content-Type;
-	bh=cHedYrqTTXjSE22dc+U14Mx9CQkRb7WQcOIGmNOwG0o=;
-	b=nv439Ut0xkPeKvYFl+uxN4pNj/R6WUmYqPiLRjNrDtCagNVGrfPBAPfo19RCiqDCnsrK
-	 0O+xtuLOLlgFtHU2/JF2Fh/Dv1D5GVpDvbfCCWX0byD+4uPPrefccByUKRa1CMO6kp4FC
-	 wJGlmG5vZNrqoEuggVFMg/vJ33uh/n9rdmhxvjAbhlFrIYqWpST0dk48TDJ/PbhdFDrF8
-	 To+6V2SCVmN4TpN+2aLMc9KTmrb3QP0lP5FRvIP2I8GF4dc01qgbw9oHUxzqmMg0G6D/1
-	 u3RSv3llpJksCZBt5FgF9xK1+VF8SWl0G++LDwA6NDZdc6qyM8S83aCO0hLwML5NqTg==
+	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
+	 Message-ID:Date:MIME-Version:Content-Type;
+	bh=f5MbJoisU+RQsdsGew+TeeEZKFVGGMYrTQnH/q4gLmI=;
+	b=IRM1YzGScfnkBtJ08kyZYyAwlSJ80J56Z6PZUnaHHTWguDAX58PChD4D6CTRlo/ryyJq
+	 +mquabequjKzNr5huxf3yGnHixLw8VgW1vF8mh82UuaGk1+ecUnt3qI3kzJhws70Ep79g
+	 0hRkMmGTKREj//Ffl29fwEjwnlG0p4EJojhzwKbjqLXn/uuN2RPXZP6pQ3teK7NoC0IKJ
+	 q+aZTXs4r5odiDgSz7gYWj+4EzFchaNt2uhHx8DIZgIQjF3kb6DQPmcFPpdmaeyxLo+Kp
+	 Te2HexhZdSI8HLylk0A7flVhgxYG6Dn9opOPKqMlSyH5Ev+sZVjTnI5ocoMKRCsX2xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ehTjovoT;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lx7vRpS2;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F61606A322
-	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 05:51:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6F61606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B98B9606A322
+	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 05:55:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B98B9606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ehTjovoT
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B45pUFb92568551, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lx7vRpS2
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B45tCNF12570051, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796363490; bh=cHedYrqTTXjSE22dc+U14Mx9CQkRb7WQcOIGmNOwG0o=;
+	t=1796363712; bh=f5MbJoisU+RQsdsGew+TeeEZKFVGGMYrTQnH/q4gLmI=;
 	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
 	 MIME-Version:Content-Type;
-	b=ehTjovoTrRv3eG4zGdT1uhGwbSmXtvAzWw35jxU6rzaexaiGL9xvY0MP3OwwC1Fi3
-	 gdoA3tJWuyJ6xpygG7OcV4Lo8CTDljuRcD5acMTzj2/YhjRgQHC5RVkijpHh1BWaJu
-	 0GtzO3R2sEJght5h6J+hGIAGFN0HQpBKlvj0HduUULmQDvAj2Pf7cVZuq2h7B2Hauo
-	 k4wlXQN/H25rONUZbGDRYME/OEMTNBmPMnFrXqKoS/kKKJlkTq5z8kbXTEO+3BmkuX
-	 RPX/GItoi2OYIr/rCk85TIJJmaSQ/RDEtricl1zz3qH6unJY0eTJrExSy39GjTkUpB
-	 fBW05+3/Fe6Jg==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B45pUFb92568551
+	b=lx7vRpS2bDa60oq2YeCikL6kHovrkgQEi4taFhI+3QWhzOaDMxky5Cm1TN+UxgNqB
+	 RId2NZ+VD7G5I4ABVNacY+rCy/hkf2s0vd2CkLWaNKT4Sfjie3L+ZMKWypRarn/90k
+	 C44uVVFY86DssHDsQ7PdBGh23dI/hU0ymd577jd4niaFAuFHSMFDPx4TZIeTlZFmDL
+	 nL4pTWqRtHjL9F+gL1wL4H9ha8uuuiN3GGX61dJjjU3A2wvSu8EXzJYNrwFBvOhh2w
+	 9tbrzNtelMhbvtkcmCB54hj7YfPUJtIaYEW99Z5XXw/wnCV6BHO6nkwfmWy8hDyJ4d
+	 e7ffFszqb716Q==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B45tCNF12570051
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Fri, 4 Dec 2026 13:51:30 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+	Fri, 4 Dec 2026 13:55:12 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 4 Dec 2026 13:51:30 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
- (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
+ 15.2.2562.56; Fri, 4 Dec 2026 13:55:12 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 4 Dec 2026 13:55:11 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
+ (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Fri, 4 Dec 2026 13:51:30 +0800
+ Transport; Fri, 4 Dec 2026 13:55:06 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Ping-Ke Shih <pkshih@realtek.com>, <linux-wireless@vger.kernel.org>
-CC: <luccazoppi@gmail.com>, <kevin_yang@realtek.com>
-Subject: Re: [PATCH rtw-next] wifi: rtw89: leave PS mode before switching chanctx
-In-Reply-To: <20261130080808.17741-1-pkshih@realtek.com>
-References: <20261130080808.17741-1-pkshih@realtek.com>
-Message-ID: <c7194a77-c523-4af1-9863-c94eec493fa9@RTKEXHMBS05.realtek.com.tw>
-Date: Fri, 4 Dec 2026 13:51:30 +0800
+To: Lucas Zampieri <lcasmz54@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>,
+	<linux-wireless@vger.kernel.org>
+CC: Lucas Zampieri <lcasmz54@gmail.com>, Devin Wittmayer
+	<lucid_duck@justthetip.ca>, =?utf-8?b?TsOtY29sYXMgRi4gUi4g?=
+ =?utf-8?b?QS4gUHJhZG8=?= <nfraprado@collabora.com>
+Subject: Re: [PATCH rtw-next] wifi: rtw89: usb: shorten the RX aggregation hold on RTL8852CU over USB 3
+In-Reply-To: <20261130220752.596129-1-lcasmz54@gmail.com>
+References: <20261130220752.596129-1-lcasmz54@gmail.com>
+Message-ID: <4513976e-168b-45a9-8734-e9dede446c58@RTKEXHMBS06.realtek.com.tw>
+Date: Fri, 4 Dec 2026 13:55:06 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,27 +82,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Ping-Ke Shih <pkshih@realtek.com> wrote:
+Lucas Zampieri <lcasmz54@gmail.com> wrote:
 
-> From: Zong-Zhe Yang <kevin_yang@realtek.com>
+> The RTL8852CU holds received frames for up to a millisecond before
+> handing them to the host. On USB 3 that adds up to a millisecond to
+> every round trip. Commit 83de3a16c7b3 ("wifi: rtw89: usb: shorten the
+> RX aggregation hold on RTL8922AU over USB 3") fixed the same value for
+> the RTL8922AU and notes that it was carried over from the RTL8852CU.
 > 
-> During switching chanctx, driver needs to configure HW settings for
-> the new chanctx. However, if FW runs with PS mode, it will backup/
-> restore HW settings when entering/leaving PS mode. So, there may be
-> a racing. Fix it by leaving PS mode first.
+> Shorten the hold on USB 3 only, as that commit does. USB 2 keeps the
+> long hold.
 > 
-> When the racing happens, the following logs likely show up.
-> 	... read/write rf busy swsi ...
+> Tested with a Valve Steam Frame. Its wireless adapter (28de:2432,
+> RTL8852CU) is on USB 3 as a client of the headset's access point,
+> 6 GHz 160 MHz, power save off:
 > 
-> Reported-by: Lucca Moura <luccazoppi@gmail.com>
-> Closes: https://lore.kernel.org/linux-wireless/CAJC97KF1omvgtJ=jsQpauVhrTdpr_WgiVDxs5eRCby4fU415hA@mail.gmail.com/T/#u
-> Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
-> Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-> Tested-by: Lucca Moura <luccazoppi@gmail.com>
+>                               before   after
+>   round trip, median            3.65    2.60   ms
+>   USB interrupts, UDP 200M      2070    4880   /s
+>   irq+softirq, UDP 200M         15.0    15.9   % of one core
+> 
+> The round trip is the median of 400 pings at 10 ms intervals, repeated
+> with the module swapped between runs. TCP download throughput is
+> unchanged within run-to-run noise, 1.1 to 1.4 Gbit/s with either
+> value, and UDP download at 200 Mbit/s shows no added loss.
+> 
+> Signed-off-by: Lucas Zampieri <lcasmz54@gmail.com>
+> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
 1 patch(es) applied to rtw-next branch of rtw.git, thanks.
 
-97eee380fd73 wifi: rtw89: leave PS mode before switching chanctx
+c1611d868d00 wifi: rtw89: usb: shorten the RX aggregation hold on RTL8852CU over USB 3
 
 ---
 https://github.com/pkshih/rtw.git
