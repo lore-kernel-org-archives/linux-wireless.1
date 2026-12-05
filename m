@@ -1,71 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428757;
-	b=x1H9+2I5zZCeU2z0yHoEKzPxMRPTky6dvtYtJIXsP0jZwgHhKs3g4x+sSeyqXfigS/sT
-	 v8OcjGBlrvUbyN2GKKfMLksO8wHrZv3WWZEO2B07eK+Lm6Mhhw50cMRy160qKvSzy57tV
-	 JNAz4OPsrddBBEgrdhvRKsbUETkm0371CzwhUjBwdZLe90Km0LcaPIVj9JbAO4SBTp3Wy
-	 +y/DUbMuQzW3sBWtmOxOOQHFIeNAMqxfJxYvPeAgVO8nJRw29SWPyWT8+lj0QWjhXTtuz
-	 vlqk9jvydh6OeDW31kqQf4JlSD0vpAFVgI60IbALfHzBAy8rNslq6jy1C568V12Ud1Q==
+	t=1796433040;
+	b=fPuJ7WFyxRq7MoCFMXPH1grVw8T5zS3tmCcC7MoozG2S58WYIlazJs/1gCwIFDyILxAb
+	 L+2TW29eTVyNS5/SzwxEV3IAG3q/V34bpuHL3zPnerMeSmO6sA5nyu7kJEwA/r45SG5QF
+	 hTvoyY77t/sJQ1r1uW+UlUZcIVMb/LI6YkH67HOWfebi/Y1wxrNTOfCp5hxjyQPQYlqDp
+	 Om9sVins0Kra+jdQIhq60Y8hFzAJPbOelyk4KeOyOQnfuwCK/1vXpZ16gOFsc0YR9+lu9
+	 0KdzxjIBaqs9PegFaVcb56SXjAAink3Slkdh4bCA4YH3maO2qTAFlCfahnU6ErYPG7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428757;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mFQWYEaRGcJVzmy5fOhwVhX5UudPx9ugMBysM1xdJs8=;
-	b=l+0Autm903s1RjFX9VERHnka10cnrT2tynnP98xRC3PMPWvf2RqrTJsdaolXXUeXHs9V
-	 dRrSq4YjBKHo2sEgWC5polyC2QuPyUBIjhY9eNHLOHXc8xgeEEiTCFLhU6UfOIM4KhX++
-	 4EbsnzFMFK6SzOkQ5UVwcxoaKvwC4rbCURckT+5jo7FvMFRzWhp1mjzr1e9OZfcUy2o60
-	 CTjtnM5iNzSn9Xkioedxr6LJ2YO/KV3N/fsFzOAJ1veyI3iTwcEJR6rl+QxlKUbB6oTkf
-	 IOr/RYdFBwjRGpU7Rep0x1eR7+gT8JVBAzc8U5gnLFN/EDYSgTNwZGP9o4Bd5puMsaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433040;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=079t/sXHhwtf+Nbw8XU92KGDZU2j/PHhf27kONMG9Tg=;
+	b=besttZRXHiTAHbgJF6ZxWFRv83uoZlkmnqEPh286CEgo1lG18tshOzuq+ugkv32zkLrz
+	 /pQHatlVf7pZDTarc0y8RimrpwvbbmCuitcXJ2a1H/Y4B/Drvv/NYH45Bh8R+ALXzRGRt
+	 ZVcHJvpNHb8uayr8buDbOEi5VYMwQoU7WQVSQ0nghnRyCCIDQpWr/fiOyJUdsX6vjKt92
+	 txf48XFUqF9F0QKguULOwQ37U8Cf8+2J8701MBT1YPKRYaVV3JqaouVS5Q7zc093T5C+/
+	 gqEDzVsyb9QeCe+hXpxmHJhbq5vKFowc398LoDdpxbPv36v6sZP3bkU4iidazT3eeWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=justthetip.ca;
-	spf=pass smtp.mailfrom=justthetip.ca;
-	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=NSd9mBtv;
-	arc=none smtp.remote-ip=91.218.175.182
-Received: from mta0.migadu.com (out-182.mta0.migadu.com [91.218.175.182])
+	dmarc=pass header.from=morsemicro.com;
+	spf=pass smtp.mailfrom=morsemicro.com;
+	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kTbsOlVg;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFFEB606A322
-	for <linux-wireless@vger.kernel.org>; Fri,  4 Dec 2026 23:59:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFFEB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E167606A330
+	for <linux-wireless@vger.kernel.org>; Sat,  5 Dec 2026 01:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E167606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=NSd9mBtv
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jtC39olOd9vGOrHa5rNGscXmm/5c8nDBfVp/5Ma1g4k=;
- c=simple/simple; d=justthetip.ca;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796428754; v=1; x=1797033554;
- b=NSd9mBtvDFZ8XBxrste41MgT6WFLxn9DitvPWR0qSakt+PIfCRJGDORZmNJr5VSlXOtSQEvL
- 7DCyGXkj4KW+fpbzaL5E6KC7aGVlVHzc12jQCf8dHDX0ezRDVNPsB18v0YnpvTpUEVdnDzoqXb0
- lmBGHjWLq6X2a0O8bgLo6HHqt+fIRQqvkkvt2QD6055bu5Vz5Ct+vs7QYc12ZCTmpbrNbj6WUUz
- jsarY/mBfSZaNujcGD9UOO7y56hvYvgQgGqDjPhn0Y0kcFGWyKt957umyQhw1pXCfNiHMrTjZHh
- d0N2O6dV84XAfcGkd4nW6hR2gO93wUtvYlZ1J0dE8Q73g==
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bcc9e79780d00bf3;
-	Fri, 04 Dec 2026 23:59:14 +0000
-X-Mizu-Trace-ID: bcc9e79780d00bf3
-X-Migadu-Flow: FLOW_OUT
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
-To: Zhi-Jun You <hujy652@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Deren Wu <deren.wu@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	JB Tsai <jb.tsai@mediatek.com>,
-	linux-mediatek@lists.infradead.org,
-	linux-wireless@vger.kernel.org
-Subject: Re: [PATCH wireless 1/2] wifi: mt76: mt7925: let the firmware handle TX block ack
-Date: Fri,  4 Dec 2026 16:59:06 -0700
-Message-ID: <20261204235906.40978-1-lucid_duck@justthetip.ca>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179639218196.50044.14470548991559937611.b4-review@b4>
-References: <20261204020518.10166-1-lucid_duck@justthetip.ca> <20261204020518.10166-2-lucid_duck@justthetip.ca> <179639218196.50044.14470548991559937611.b4-review@b4>
+	dkim=pass (2048-bit key) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kTbsOlVg
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8a070781f63so814272b3a.1
+        for <linux-wireless@vger.kernel.org>; Fri, 04 Dec 2026 17:10:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1796433039; x=1797037839; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=079t/sXHhwtf+Nbw8XU92KGDZU2j/PHhf27kONMG9Tg=;
+        b=kTbsOlVgRvYHy1WZ1EgdVxWLrV+Jwdm/Pj6qXrL2ff4kSFE5eBrez0WPf0PAHrXxvU
+         ymk+QU5JbG2ufiK32HmCd4TrdQUhM3z+xFynPnSWmPaxLboobt0KXYk1dvYO+ExgKpJn
+         UdZo8QAr9/jnOUI90daEMeMUs2fKjc7mAW70g/UBX5DgWqAu6o30tN8NAWOvbSaR3jVH
+         /HvAUsfoUmDIUg+ZyYxPWBzCdGgwh+F9yR0JH1z1CIHNSilsr28h/DRfIIUEm5QolsNp
+         pFBGCGPiBwvA/0/Fuw4fxeXTZOGBEXLnYBRuhfyp8ojuow6lMmEh5lP74vOClDjhHj4c
+         fZaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796433039; x=1797037839;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=079t/sXHhwtf+Nbw8XU92KGDZU2j/PHhf27kONMG9Tg=;
+        b=dIoMhdbI0lLiu8AGEsndZIgbvZYOaU6a+jnC4oB75L1odqzFFSZP8umVo4mr7l0ykB
+         oKncGFPkY2zq/rg0A+K+eEvzUlkXipI6GHcudJfER9j1G9DsBcRpJNYR25JsfC/W9CDF
+         hjHiNSzV0Rex3uWPaZq6K1td22/tjKbC3rUzPNoIGGX76MbjSKQGdJ6J4YNqqHEJ58uF
+         KwzM0G3SaldSr6/WmR1G3vew7a1pGtQ0kCa8cRdefQJ6HeE5n9obBujBtU8eNM01tLzG
+         yHYrKvlGDVOaw/YLC7X1nAFX11hcCs7xyMz6a2cNVD1tN70Dx59nqX3J9+P/1M/HMjez
+         KbVA==
+X-Forwarded-Encrypted: i=1; AL+hErFEtyCV+j8QUy6h8U1t2xiav80sJLb9EjN5qMbBZpOzKHJtaspAP9o3mr9MaETEV8ggSqTncQt5KjeI9zuG5A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRdQVymF4dp4CEt3YcGclOvDqN9YA7OHBvnWM+/bAwxZhQgnW/
+	0TyTi2XijX5yHttwcOE6XSxSx/mjkHAcr80Iu/FN+BGcZW0fkjgJvYH2iHtxSPMvC9w=
+X-Gm-Gg: AZFdTZcnMjPDXjPaWTdV1xff/eFUaEeHzNvplNzAlNRXG1A6k3sSyFPt0NaGxSyPy+x
+	KfC+/eJ5bEo+GNte9GQXFWwD/Vd0FStOw5EJ/L0XTxoifFGMvRfv5K6IRJUzSlkLD+tXqrjLPAp
+	wfECLJ7MIiV8WqKw5PhZICFWUGoKEQkwSlssTAvZ2jgKwhRlucoh8tsxr5HGv2v9/GSUXoAvwkV
+	MafSnouoGAdUDMWjVGmwqihSU/W/NQ7mRSljrJ8hYG1vIi6HrpUBX16MsWVbHWPgX2TW91pmhc0
+	QLgSlbiuRFtfZfsdg+wey7C3aS8rOa8bkMt0akAqloLPPx3AOji4TQr3sCx2BqLfixqpVf+EVDx
+	q/6m/4AA9LtD/mesH7Ab/iFuXGWmCL2voIwhwDhzKksASehuq/BAOwzmRZ+zYOTkPqMPgNjhnAi
+	V+xJTFQYdOn6TH0tKrBthc9fr69d9grK6NzMsZ5uazbqaEhzczyh4ynyv+OFBBRiNhNIwQNsYUk
+	yVusVcdoxWO+mNTbaSCJkftPlNAyztNvKmDN5a5LsQkl6nRvkcXb2mawkyce5wkSLWFW5ylZiOP
+	VYFcfu1ecXYg80w/ZNk1hxhSauyEiiAsl2iwG4zwlKrXPzjrR26dpM2tMXa6bB7pHFc=
+X-Received: by 2002:a17:90b:514d:b0:3ab:189b:6981 with SMTP id 98e67ed59e1d1-3b5e0653933mr3214193a91.48.1796433039524;
+        Fri, 04 Dec 2026 17:10:39 -0800 (PST)
+Received: from localhost ([60.227.218.91])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de0f109dbdsm2580086b3a.8.2026.12.04.17.10.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 17:10:39 -0800 (PST)
+Date: Sat, 5 Dec 2026 12:10:35 +1100
+From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+To: Ping-Ke Shih <pkshih@realtek.com>, 
+	"Berg, Benjamin" <benjamin.berg@intel.com>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
+ reported on channel center frequency
+Message-ID: <zsq2bsm3eh6smxuamusv6mpzairu4yyi6asmd6pa7sgc5i6mva@yeyzsziyivlq>
+References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
+ <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
+ <axHSkgKqLqbhSANJ@toolbx>
+ <3c4332c6cffd404e8547f0b7153a2b93@realtek.com>
+ <cthpnf7eytq6mqn74cp3mbokjh3a2mekkgjit6dpxijjx2ffsh@uj575wpaiwns>
+ <axKoZWGo4WU7Nfw2@toolbx>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,41 +102,35 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKoZWGo4WU7Nfw2@toolbx>
 
-On Fri, 04 Dec 2026 21:49:41 +0800, Zhi-Jun You wrote:
->> +	MCU_UNI_EVENT_BA_OFFLOAD = 0x2c,
->
-> How did you figure this out?
+On Fri, Dec 04, 2026 at 01:57:38PM +0200, Catalin Iacob wrote:
+> On Fri, Dec 04, 2026 at 03:08:31PM +1100, Lachlan Hodges wrote:
+> > FWIW if you are going to make this change, please use the KHz helpers
+> > to ensure freq_offset is accounted for (ieee80211_channel_to_khz
+> > and ieee80211_rx_status_to_khz) such as in [1] (that patch is only
+> > in -next so it will probably conflict)
+> > 
+> > lachlan
+> > 
+> > [1] https://lore.kernel.org/linux-wireless/20261028044118.1422069-2-lachlan.hodges@morsemicro.com/
+> 
+> I see thanks. I have a new version locally incorporating those helpers,
+> just tested it and it still works. I'm not posting it yet to not spam
+> with patches while there's an ongoing discussion of whether to change
+> the driver or relax the check.
+> 
+> A question Lachlan: your patch in wireless-next does not change
+> ieee80211_link_from_freq() which still has:
+> if (freq == conf->def.chan->center_freq)
+> without the helpers. Is that intentional or an oversight?
 
-MediaTek's vendor driver defines it and its three reports:
+That is intentional since fundamentally it doesnt make a difference
+so it could just go via -next. Obviously for correctness sake
+we still wanna use the helpers, especially in the future when we add
+support for other regulatory domains, but for now it is not too
+important.
 
-https://github.com/MotorolaMobilityLLC/vendor-mediatek-kernel_modules-connectivity-wlan-core-gen4-mt79xx/blob/7f93dfc5b08f/include/nic_uni_cmd_event.h#L2194
-
-Tracing then showed 20261126 sending it, and 20260813 and 20261016
-never.
-
->> +		dev->fw_ba_offload = true;
->
-> Doesn't look right to set this with every event.
-> Wouldn't this always be true with latest fw? Maybe set this somewhere
-> during init?
-
-With 20261126 it is, and the flag is never cleared, so setting it
-again changes nothing. I keyed it on the event because that is the
-firmware saying it runs block ack, with no version check.
-
-For init there is one candidate. On a Netgear A9000 the capability
-reply differs in one byte between 20260813 and 20261126, the first of
-tag 0x48:
-
-	20260605   0
-	20260813   0
-	20261016   0
-	20261126   1
-
-Two loads of each gave the same reply. I can't find tag 0x48 named
-anywhere. If you or Felix prefer it at init, v2 can read the tag there
-and keep the event as a fallback.
-
-Devin
+lachlan
