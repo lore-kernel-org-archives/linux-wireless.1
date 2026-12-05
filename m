@@ -1,55 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796464507;
-	b=r1MKiGrMt4Kr9tCEGHVrqMBoZU9EZaF2QbTBTsmmS/6smPHOBsV4Z1mKzcyYzmJi2sf4
-	 Vv2GF9WUW0nW0tg28yL5HAEqfnCxWoBvSYb99JTLcDGvLBIfHveSCpgW6NOVpbgtYbK+1
-	 1wIQjmiF2R9RanPjbvcwdmTarMiWIKbRV9O4+wPkXV6lR0MQwDJbK7Dn7SNkgyAmKm/75
-	 FgPqOrZoh1riQjM72N/GLrPGUfkCfQsJSybMGiLMCom4inniYNLrRKctjN6oL0wpAy6GR
-	 Fs8p9BgCio49xu3r9NV6gnCmT6nUG2h2ZfuA2YFm/fOdxoqsUC89Y2Vv9oXen6Ufp1g==
+	t=1796479882;
+	b=V38KXZh/UXpcup0f5uD2s4JvGjJeNMwhZTxkPkbMl9cMfz6NUpm7zWiJ/JWqOLxaZYos
+	 H9pSsi/KUIMHtzSshSTrFsV93jD1x13Dn8muTslXw/uCbaMdqMmnRIVYC/7ndRHv4gE9s
+	 Ay1C2qOeCC9euGCxX5MuIln4IJxuDnKgqglc1Zzi+c66FIhlSwBwykPjzqoCafDJZPUTh
+	 lTg8ivuNSeUYL+uoFpO4/sGBLJCMKFKjupG+CquHqlQtX4jmVO3/A8N/vp5CFywlXw4rj
+	 wVz8baVjnEXcxRaTBz5g36qcL2kfl2cMQyxwnb8OP3/IapzEYyTeXTwy8ZJh7k7UgsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796464507;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GwUeCOb1f7Nr4h5gcMAXF36h+VfLuKGzRj2olnb4qlg=;
-	b=clHMnPb7yOSaYebSgP2CkSp8Jt9YIFyjpRI5eahKZmrAgenEp+Do42zEkaKdyuNhbNMh
-	 DoEPNoqzsTqSDY/F3y9w2jy4+dqQYud/0nflN3mj9g+3md5AhNXVLp7q4KhCRDvZyNLYJ
-	 WC+NM6l+mCT1IBvfu9VrjLPJ3qO3uN1K8CYWZJ86V52X8xSHwStXwBaHgHl3hgvuH3jKY
-	 9HKPPKrPINEvItG4R5JuGHlbkI9ekfv3pR8/T5lwe1RccYm7e8khBEKCodNz4m3BJ4y1N
-	 895JgGdezwDyx2vpQqWJbYAVWSk67O2hCBISBkRfIUAvxIxFNs6v38nRzZF19wwg4Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796479882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=MyvOloj+TnE0tOaWZMlHE2ilAWic6aTuI1PFRRVJmGg=;
+	b=vhpL7TBQShvGym4Z3+5+H/X6v4Gq8vzhLzwi8jX3YDV4wYxVysWnmn6BGes0UUZqbRi5
+	 P1dwMEBKp9x/enTj1SB4RVSqRBDByrF8sQC5NWIxl1/WcUWeeac/Y7GpBTa7FNVO5b9eA
+	 xTSosRlvuallwa1ZLDMF+TmUMnly9DPOej5/CAAtmjX1o38t8yHixxg1Ge0DwcJ634/oe
+	 RMffZBII/e2282BNmfT7D++XoM464w2rVqDL8HYa8ldYug4jw2BDrcV5sJXPgdqx2plF3
+	 5u4NZKDd3zkFf5e60IIHIJlj0eA7Zs1aVdri7g1LKwnrXkGExB7J0zUP/sE/Kygs59g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77A81606A330;
-	Sat,  5 Dec 2026 09:55:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A81606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ud12vOx0;
+	arc=none smtp.remote-ip=74.125.229.135
+Received: from mail-dl2-f7.google.com (mail-dl2-f7.google.com [74.125.229.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A8D606A32F
+	for <linux-wireless@vger.kernel.org>; Sat,  5 Dec 2026 14:11:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A8D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ud12vOx0
+Received: by mail-dl2-f7.google.com with SMTP id a92af1059eb24-13985f8229aso528966c88.1
+        for <linux-wireless@vger.kernel.org>; Sat, 05 Dec 2026 06:11:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=GwUeCOb1f7
-	Nr4h5gcMAXF36h+VfLuKGzRj2olnb4qlg=; b=U+D7kCJ2XH1kvBhUUIVhTzJXVZ
-	C+DvMNYyLxxA/TtRXbE2PIiSaQ4xOPlh6RRxx03xs6thQyTB9ytVUkH0gwjYbna7
-	osCjbsTOKd9B8EgbQUJvGHvaZE+/dqW1DAAQaRMU5QDIhwPCNpi1UQ/4kapPYGc2
-	Ojvs1OsbAndkFAqII=
-Received: from q.localdomain (unknown [113.200.174.40])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2lPpv3xNr2gOTAg--.9331S2;
-	Sat, 05 Dec 2026 17:55:03 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796479881; x=1797084681; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MyvOloj+TnE0tOaWZMlHE2ilAWic6aTuI1PFRRVJmGg=;
+        b=Ud12vOx0AEydsX+ThZ//CdxyWyl+LMSXwT7tD35gl/bthIo7WMtHTvGqVXpqVNYUyT
+         lcaodkIIYJWA/ppRxUFV15K6Bqi5FUOCt89zTnMYxRWVWqnxoI03s1vqofEXD8invptA
+         qx7CBzwZE7l81xKlNr8Ngr5MtM6OQoJlxLf6ljMiTw5CxFTs6THP50FBpFzHhmFgllZi
+         Y7ffM5M1vh6U8hilSNWK4UOaWBPlvbjVpXmsoM9+No9T9l9tV41bnAxx5O8YfIVmf1tt
+         7A3wr04hzpbdrQ6kziPd6I9ZB5nmyC3lSH+ar0spnSlZNGUhhB4MbcT1EYGcbCDybRLy
+         XxwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796479881; x=1797084681;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MyvOloj+TnE0tOaWZMlHE2ilAWic6aTuI1PFRRVJmGg=;
+        b=dwTRN4u541zcmDkibb2LkXdQ5i/bI3b31QAhDRxkotCKNuTgsC59/ceCCiC/uzOIjq
+         zbI0mxqIprzO+ldVKAJUGhlla3ipFJeTWnYeyujTFHEv42owpAgMJUgPGqjkzeUUiOoa
+         6WL5k9l+I8FOjBuJJmTAV5mQGCCSUliy1yPpQAoG3Ws/QznohXqwqi36fniNR/bJC5SN
+         rqHVBtlwOk0yD9iLxLAntYRQSJ614jOL/ybb2BD5kgXlj93Y8E8zJguWE1H2CUbyZAFv
+         ISokL0tnLvC/ZVzmAfgOp2ElwHtdaYra4n9+VnDLcgbtiZOD4RpoYqF+QaKSJXn7AzgE
+         04hA==
+X-Gm-Message-State: AB4q+uHovGKOihUVRlnSubL6/dNGtX9GBOCmnUbWRFCaS83J5aqhbmVf
+	C2Z3PBdGbJNSprTnJWeS20Kc0FGig8FiO4dWWcYth0SikAkkFbS6Ubw5
+X-Gm-Gg: AZFdTZc4hxqQKiHxDxHwGHEAIS6bpAELqYH9/qr4JtoUH9fsbfnIRL1uviZkq+66QCZ
+	QyQrm03J75HGId+Azec6LXr2BQFcgGxRKFpZ0yAt3GahtHCQ+TRLvSz2LMov9Q6wTlYcrcLpT2I
+	BSI21nkM57RcjmwlRNbMXg0sgtJ5w7ZpkbRgCq9zPqIU/V03lcZWVgSfoS+amLzTgvyWRqlEkYY
+	c11lmKaJQ0BJSf2OCktizhPA7G/e3GgD1re88dFL2T2u2iV03q4o3cqbp+G3Vjvn25eZvQKW4j6
+	WipGyrNllJot5I0oSYGJU/LMnDdz6fcSZVm5GgYotKdtDB5Adb6yrm65GXW9pvbzziqgyycutWb
+	u2QQrM5wRDzrGL6QAimH3IUjwvsMo9WXYQRauXAXzqnzLZAeandtM+CzEYn60puegA96WySm2EP
+	hbAfN0f5yg5u889Z8GdF3sd6WSDLmiO8TmQ8xkRMpxHxSNV+s0yLxybIacrIdFU5rJoS9LtptJO
+	FwvRuplvPxy/CMM6hSnB/07DdNP5IGVhsKgVJc3/Fr6SEQMwr84DmXL2oQnpj5qo9yynBiejg4F
+	nFHbVbc1D8LxauBCjBUqDGclgqMxEpFAMVfPbqPNtMDAJ0aOtAuTQ6ES
+X-Received: by 2002:a05:693c:8310:b0:384:b001:4350 with SMTP id 5a478bee46e88-387521cd479mr5354089eec.24.1796479880819;
+        Sat, 05 Dec 2026 06:11:20 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c602sm27624419eec.7.2026.12.05.06.11.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 06:11:20 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] wifi: rtw88: Unregister all hardware state when PCI IRQ setup fails
-Date: Sat,  5 Dec 2026 17:54:54 +0800
-Message-Id: <20261205095454.114293-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Duoming Zhou <duoming@zju.edu.cn>,
+	Pontus Fuchs <pontus.fuchs@gmail.com>
+Subject: [PATCH ath-next] wifi: ar5523: cancel the TX watchdog work outside ar->mutex
+Date: Sat,  5 Dec 2026 14:11:11 +0000
+Message-ID: <20261205141111.3778160-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -60,58 +95,137 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkB2lPpv3xNr2gOTAg--.9331S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWUZrW8try3WF4DWw45Wrg_yoW8XFyrpa
-	15Ca4YkasxKF4j9a1UZay29Fy8Ca97XryUuFy0yw15urnrXFySyr1YvFyDZ3WjyrWqyF4U
-	tFn0yr17Wa90kFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8gBMtUUUUU==
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUSCWsS2c12oQAAsm
 
-rtw_register_hw() registers the LED class device and creates debugfs
-entries as well as registering the mac80211 hardware. If the following
-IRQ request fails, rtw_pci_probe() only calls ieee80211_unregister_hw()
-before freeing the hardware and its private driver state.
+ar5523_stop() takes ar->mutex and calls cancel_work_sync(&ar->tx_wd_work)
+with the mutex held. ar5523_tx_wd_work() starts with
+mutex_lock(&ar->mutex). If the watchdog work has started and waits for
+the mutex when ar5523_stop() reaches cancel_work_sync(), ar5523_stop()
+waits for the work and the work waits for the mutex. The interface does
+not go down, and since ar5523_stop() runs under the RTNL and the wiphy
+mutex, network configuration on the system hangs with it.
 
-The LED remains registered with callbacks that access the freed rtw_dev.
-Use rtw_unregister_hw() to undo the complete registration, including the
-LED and debugfs state, before releasing the allocation.
+tx_wd_timer is re-armed on every submitted frame and every
+WDCMSG_SEND_COMPLETE, and queues the watchdog work when
+AR5523_TX_WD_TIMEOUT (2 s) passes without a completion. ar5523_stop()
+holds the mutex across three synchronous commands that each wait up to
+2 s for the dongle, so the timer can expire inside that window when
+frames are still outstanding at stop time.
 
-Fixes: 4b6652bc6d8d ("wifi: rtw88: Add support for LED blinking")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+lockdep reports the dependency:
+
+  WARNING: possible circular locking dependency detected
+  ...
+  -> #1 (&ar->mutex){+.+.}-{4:4}:
+         mutex_lock_nested+0x44/0x100 kernel/locking/rtmutex_api.c:580
+         ar5523_tx_wd_work+0x39/0x260 drivers/net/wireless/ath/ar5523/ar5523.c:919
+         process_one_work+0xae3/0x1e30 kernel/workqueue.c:3497
+         worker_thread+0x6da/0xf30 kernel/workqueue.c:3661
+         ...
+  -> #0 ((work_completion)(&ar->tx_wd_work)){+.+.}-{0:0}:
+         ...
+         __flush_work+0x556/0xf00 kernel/workqueue.c:4602
+         cancel_work_sync+0xcd/0xf0 kernel/workqueue.c:4795
+         ar5523_stop+0xb4/0x150 drivers/net/wireless/ath/ar5523/ar5523.c:1080
+         drv_stop+0x193/0x470 net/mac80211/driver-ops.c:45
+         ieee80211_do_stop+0x1919/0x29e0 net/mac80211/iface.c:777
+         ieee80211_stop+0x165/0x2f0 net/mac80211/iface.c:871
+         __dev_close_many+0x29b/0x700 net/core/dev.c:1838
+         ...
+
+Release ar->mutex before the works are cancelled, as ar5523_stop()
+already does for stat_work, whose callback takes the mutex as well.
+Nothing after timer_delete_sync() needs the mutex:
+ar5523_rx_refill_work() and the RX URB completion handler do not take
+it, and ar5523_free_rx_bufs() calls ar5523_cancel_rx_bufs() without it
+on disconnect. AR5523_HW_UP is cleared under the mutex before the
+unlock, so the RX completion handler does not queue rx_refill_work
+again and WDCMSG_SEND_COMPLETE no longer re-arms tx_wd_timer.
+
+A watchdog work that already waits for the mutex now gets it after
+WDCMSG_TARGET_STOP. Make ar5523_tx_wd_work() return without resetting
+the dongle when AR5523_HW_UP is clear.
+
+Fixes: b7d572e1871d ("ar5523: Add new driver")
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/pci.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Duoming Zhou sent a fix for the same deadlock in 2022 that dropped the
+mutex for the cancels and took it again; Kalle Valo called that a hack
+and asked for testing with a real device:
+https://lore.kernel.org/all/20220522133055.96405-1-duoming@zju.edu.cn/
+This patch ends the critical section before the cancels instead, like
+the existing cancel of stat_work, and does not take the mutex again.
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 66d2e5f514447b9779d1f58f8fe9a4a647df7850..e6ee32d59c11ced61223d0f26523cf091aaf3bea 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1897,7 +1897,7 @@ int rtw_pci_probe(struct pci_dev *pdev,
+Found by a scan for cancel_work_sync() called while holding a lock that
+the work callback takes.
+
+I have no AR5523 hardware. Tested in QEMU (2 CPUs, mainline 007722b8211f,
+syzbot's upstream config: PREEMPT_RT, lockdep, KASAN) with a test program
+that emulates the dongle with raw-gadget on dummy_hcd. It differs from a
+real dongle in two ways: it answers every command with
+WDCMSG_SEND_COMPLETE, which the driver counts as a completed data frame,
+so tx_nr_pending goes below zero, tx_wd_timer is never deleted and the
+watchdog work runs every 2 s while the interface is up; and it waits
+1.5 s after each LED-off command before it reads the next one, so
+ar5523_stop() holds ar->mutex for about 3 s while the watchdog work is
+queued or running. On real hardware this needs frames still outstanding
+at stop time with the last completion less than 2 s before the cancel.
+
+Without the patch, 4 of 4 instances reported the lockdep splat above (a
+fifth gave no result). The cycle does not depend on PREEMPT_RT: the same
+test on a non-RT 7.4-rc3 kernel gave the splat too, the interface-down
+call stayed blocked for more than 40 s and a hung task report followed.
+With the patch, 4 instances ran the test in a loop for 10 minutes each
+without a lockdep, KASAN or hung task report (a fifth did not boot). In
+runs that keep the console log, each round on each instance also brought
+the interface up again after a down that raced the watchdog, saw the
+watchdog work run again, and unplugged the dongle while the interface was
+up; no report. Without the AR5523_HW_UP check, the watchdog work that had
+waited for the mutex reset the dongle right after ar5523_stop() in 5 of 5
+instances; with it, no reset was logged during ar5523_stop() in 6 of 6
+downs.
+
+Build tested with GCC 8.5.0 and W=1 (drivers/net/wireless/ath/ar5523/
+ar5523.o): no warnings.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ drivers/net/wireless/ath/ar5523/ar5523.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ar5523/ar5523.c b/drivers/net/wireless/ath/ar5523/ar5523.c
+index 66ac396..62fd39c 100644
+--- a/drivers/net/wireless/ath/ar5523/ar5523.c
++++ b/drivers/net/wireless/ath/ar5523/ar5523.c
+@@ -917,12 +917,17 @@ static void ar5523_tx_wd_work(struct work_struct *work)
+ 	 */
  
- 	ret = rtw_pci_request_irq(rtwdev, pdev);
- 	if (ret) {
--		ieee80211_unregister_hw(hw);
-+		rtw_unregister_hw(rtwdev, hw);
- 		goto err_destroy_pci;
- 	}
+ 	mutex_lock(&ar->mutex);
++	/* ar5523_stop() may have stopped the dongle while we waited */
++	if (!test_bit(AR5523_HW_UP, &ar->flags))
++		goto out;
++
+ 	ar5523_err(ar, "TX queue stuck (tot %d pend %d)\n",
+ 		   atomic_read(&ar->tx_nr_total),
+ 		   atomic_read(&ar->tx_nr_pending));
  
+ 	ar5523_err(ar, "Will restart dongle.\n");
+ 	ar5523_cmd_write(ar, WDCMSG_TARGET_RESET, NULL, 0, 0);
++out:
+ 	mutex_unlock(&ar->mutex);
+ }
+ 
+@@ -1077,10 +1082,10 @@ static void ar5523_stop(struct ieee80211_hw *hw, bool suspend)
+ 	ar5523_cmd_write(ar, WDCMSG_TARGET_STOP, NULL, 0, 0);
+ 
+ 	timer_delete_sync(&ar->tx_wd_timer);
++	mutex_unlock(&ar->mutex);
+ 	cancel_work_sync(&ar->tx_wd_work);
+ 	cancel_work_sync(&ar->rx_refill_work);
+ 	ar5523_cancel_rx_bufs(ar);
+-	mutex_unlock(&ar->mutex);
+ }
+ 
+ static int ar5523_set_rts_threshold(struct ieee80211_hw *hw, int radio_idx,
 -- 
-2.34.1
+2.53.0
 
