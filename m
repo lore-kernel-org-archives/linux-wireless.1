@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796499139;
-	b=m0/RHQVn1GM+qjSOpRRNW3hKeJ75mFSQ9M0DnzFv348mqYBOutY7Hqoj5nlRele+POEC
-	 edpUaBjb0HpBtO/AD6CWsDcl9NKagZ3u+pv369vzQRy+7zsdFO9p4K+5189MxOeOrctWJ
-	 5P/YkenUgvfJ9FjiA5Kh3ce6Af3Ld5cMyBAYUkWxctXtcuAM3YR4P3e+MXuhRSnCmDiEB
-	 64/x+cSeltd3ltfwZ3oZpwZjko7Ax1Xzn25sb7WYWHSEHO1FDghMELwHW7q2PZWWSeJ7J
-	 8fARXJbqWG0m67LUtgEltWwGG75Kdzn7t1cLJMnPYHH4ozJCUasSJVC3ArpUH0hxLfw==
+	t=1796499140;
+	b=4iuGRUNI/zqUpu4b0i5wuVp25TLKdbG+flWBnT7jXR+gP/6KPtqJ0OLFc+9aVmAFisSr
+	 6ElM5LrrLZ2ltY1+qtWHuHUiq82f1daEl2NOGeW1MYBKtJ1YgCNDtcAa9hVxz+3IQnGeJ
+	 JSmDJMs4JXKIEFDzUircfuoMzTPdK908mIksxN4YlmKuoiZGpJ/1+ONPS+FtZorXO2tvS
+	 azub4qXenUTW/rnRQdpq12VEpJt78hBLvQTUwXLE2qWwg9SUIUr1pKkVFvaAd0KHei0fW
+	 PG6jaRPA/W9Vx7kb0MsiuxIMKh1uvaqMeLVohlKqyTYRhqKpwhTM3H1Rh8AIx/YyI4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796499139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796499140;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=v+ta3zG3VrmOZQGlc/yFTa1MkvIkRhhX8jME2t3bltc=;
-	b=s2577N5WoZjfiwQwFqM+7ZKloDi6NZ6g+3d8nxYcLTzk+pKRhjs/6FbsN8PlzsZH8YU3
-	 vWU5Xgt3Wv6eqbQSgiRRBQJ+Dq29RiQQ9+9jmPev3WMMjGmGGvmTf3sUgQLyWv43HcYw1
-	 F1/I3mLTDvHUEDfCfw23HSkeT0vM7HxI0exlbXWoC78VoxNJ4ex659twm2+srQGGZyKG3
-	 LE+U9U5SVAWofmWZCBKNWgPNWntaSC5844gl47XCn0+Dz5ld7GXmp64Uejb/ER8999feo
-	 jlOLY453wuRVhTYC+Wbf2D+gEjlrt+9h7EbmAVIIvCsD8pfGn7XaVjHLoGLCdGdckEA==
+	bh=NnbwSDNvZacjofkppG9JmS7Tp6OcUfnKJwiuanMqkyA=;
+	b=TLDvKtC/Sq4Lt7bfnAaYaFPEc6VV/6CRTgacaut96kfg+DpOEizWThwlwKH21AXkLfL2
+	 ujgIXx4/nAGrsudD9PbcUrc9E6ayN5Mxu1iKgJV9b5TXUrERj4wbNdlU0Zd0PqAWPHFsO
+	 r64kbnyGCRsoKmasSGud9bsDhP2/qMA/eD2WJQqUka6wAxg+bibm3quZw2XZGSxwmFnuH
+	 xq/fLSlg7y3wqymF1caUK1F+DIs3rEqZvFSPRBS85F1wH3zqml0BiMrAsaGh4r0htkzqc
+	 R4na0biuY287sCVKeVDhMtcEldznM8iNypV0Htcm2adWyqYXEqy+tJQLlIQRpsb5YIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="giu/phpT";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LE+Q9riZ;
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A95606A333
-	for <linux-wireless@vger.kernel.org>; Sat,  5 Dec 2026 19:32:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A95606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C81606A332
+	for <linux-wireless@vger.kernel.org>; Sat,  5 Dec 2026 19:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C81606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=giu/phpT
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LE+Q9riZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796499139; x=1828035139;
+  t=1796499140; x=1828035140;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=v+ta3zG3VrmOZQGlc/yFTa1MkvIkRhhX8jME2t3bltc=;
-  b=giu/phpTMlLgAiCI0MzEZJ++vXscOf/1J45eK2o1aXRE5xMNPiO/C0he
-   hLXuBahAERSkxsNfwA6OhoI7jSanBQjl342JJDqPvvfOFopMqV83qXw7h
-   8s7Mp8q0hrrrbZB2BkvQHwHfap6G1rIMbUdLuYGJRFzEt8ya1V70RiAKN
-   rJPO8HMeuS0Nfp5S2zHPJNmKsiJy1BSxlbA1SIPDDVa5++4iFniARh8UX
-   Rd0MLGJMvU490KxpU5384OydJcZV3IoWL5fCJi2ybvqqXt/gOyF0zjAXW
-   4RDAFsEBiPVN38enw/0F2au7m+jkQndBQ83JqHAcjD1YHjEqoy5/5/bOH
-   Q==;
-X-CSE-ConnectionGUID: iFjrmZypSqus/S7ePMknNA==
-X-CSE-MsgGUID: M+Dc+LA0SqiJcMLTXqS3kw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5466655"
+  bh=NnbwSDNvZacjofkppG9JmS7Tp6OcUfnKJwiuanMqkyA=;
+  b=LE+Q9riZG8hP9Q5WhvBhYStc+M378A/exuZJHa0SVPpKLVnlwf1ihZa1
+   M8B9V9ZT5z67o0u+bZZYZWy6JuVZ/tKJEHmm11AbIaEOD3MDYxe3mBMRE
+   Ve0EQkwyKV8P5UvUZQhRG1Q8/U6Q2C8de2Ducbbv5zeNUzezpitGx+zww
+   1Gz6LCRp/fRPsU+DmhlYOpfUuSoKhlH1DcykFWTY917oxABqB9tSnZ7+P
+   /vdypzRmAMsEluhmY8BHD3BHiF0F64nZwp6SIq5tjR7v5yeE7XxDLuN7K
+   me07Wo4fRXHbgkkc8v8lYaYpQBvPTbq/SfSsk6N3FCfXMQJQxVV6e1GU7
+   g==;
+X-CSE-ConnectionGUID: 4yI7vsi7RVmlJx6UiXGFQA==
+X-CSE-MsgGUID: Dp8MPFgQTcG4GjwK3Ys0Sw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11987"; a="5466656"
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="5466655"
+   d="scan'208";a="5466656"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 11:32:19 -0800
-X-CSE-ConnectionGUID: JO/NPg6xSCaHdPb5yMYvhA==
-X-CSE-MsgGUID: 9spqUNvxRau0fbysvvSUJQ==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 11:32:20 -0800
+X-CSE-ConnectionGUID: AjtBGe3oSb6GOvxLA+S/GQ==
+X-CSE-MsgGUID: Mji9l5IFQ5yhVRQAK1GQEQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
-   d="scan'208";a="14904030"
+   d="scan'208";a="14904034"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 11:32:17 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 11:32:18 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Subject: [PATCH iwlwifi-next 06/15] wifi: iwlwifi: fw: poll the right LMAC when dumping PHY prph
-Date: Sat,  5 Dec 2026 21:33:52 +0200
-Message-Id: <20261205213217.1b32424e78c5.I1bec426cc548412b03e95ac9f40c488e29d0d776@changeid>
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH iwlwifi-next 07/15] wifi: iwlwifi: mvm: don't take RTNL for NVM/INIT ucode
+Date: Sat,  5 Dec 2026 21:33:53 +0200
+Message-Id: <20261205213217.71f9955efee4.I4e316abf9fedbc2a5278083ad76674fd01f514a4@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261205193401.205252-1-miriam.rachel.korenblit@intel.com>
 References: <20261205193401.205252-1-miriam.rachel.korenblit@intel.com>
@@ -83,74 +83,45 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-When dumping the PHY periphery registers, we check the status register
-before reading the actual value. This status register is duplicated for
-each LMAC. If we use LMAC1's copy of it while reading PHY prph from
-LMAC2 we will get an error value and we won't get the actual data for
-LMAC2.
+The RTNL was only needed here because setting regulatory
+required it in the past. Now it doesn't, so drop the RTNL.
 
-Also make sure we properly check against error values since we also
-need to match for 0xA5A5A5A1 as an error value.
-
-Poll the status register of the LMAC being dumped, and abort the PHY
-dump on any HW error value.
-
-Fixes: 7a7cb2eb5459 ("wifi: iwlwifi: phy periph read - flow modification")
-Assisted-by: LLM
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/fw/dbg.c   | 7 ++++---
- drivers/net/wireless/intel/iwlwifi/iwl-prph.h | 1 -
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mvm/ops.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-index 95103b9fb649..513ad2aa888f 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-@@ -147,6 +147,7 @@ static int iwl_dump_ini_prph_phy_iter_common(struct iwl_fw_runtime *fwrt,
- 	__le32 *val = range->data;
- 	u32 indirect_wr_addr = WMAL_INDRCT_RD_CMD1;
- 	u32 indirect_rd_addr = WMAL_MRSPF_1;
-+	u32 stts_addr = WMAL_MRSPF_STTS;
- 	u32 prph_val;
- 	u32 dphy_state;
- 	u32 dphy_addr;
-@@ -161,6 +162,7 @@ static int iwl_dump_ini_prph_phy_iter_common(struct iwl_fw_runtime *fwrt,
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
+index b81ecc98bcba..c8035023c724 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
+@@ -852,7 +852,6 @@ static int iwl_mvm_start_get_nvm(struct iwl_mvm *mvm)
+ 	}
  
- 	indirect_wr_addr += le32_to_cpu(offset);
- 	indirect_rd_addr += le32_to_cpu(offset);
-+	stts_addr += le32_to_cpu(offset);
+ get_nvm_from_fw:
+-	rtnl_lock();
+ 	wiphy_lock(mvm->hw->wiphy);
+ 	mutex_lock(&mvm->mutex);
  
- 	dphy_addr = (offset) ? WFPM_LMAC2_PS_CTL_RW : WFPM_LMAC1_PS_CTL_RW;
- 	dphy_state = iwl_trans_read_umac_prph_no_grab(fwrt->trans, dphy_addr);
-@@ -182,10 +184,9 @@ static int iwl_dump_ini_prph_phy_iter_common(struct iwl_fw_runtime *fwrt,
- 		    fwrt->trans->info.hw_rf_id != IWL_CFG_RF_TYPE_HR2) {
- 			udelay(2);
- 			prph_stts = iwl_trans_read_prph_no_grab(fwrt->trans,
--								WMAL_MRSPF_STTS);
-+								stts_addr);
+@@ -860,7 +859,6 @@ static int iwl_mvm_start_get_nvm(struct iwl_mvm *mvm)
+ 	if (ret) {
+ 		mutex_unlock(&mvm->mutex);
+ 		wiphy_unlock(mvm->hw->wiphy);
+-		rtnl_unlock();
+ 		return ret;
+ 	}
  
--			/* Abort dump if status is 0xA5A5A5A2 or FIFO1 empty */
--			if (prph_stts == WMAL_TIMEOUT_VAL ||
-+			if (iwl_trans_is_hw_error_value(prph_stts) ||
- 			    !WMAL_MRSPF_STTS_IS_FIFO1_NOT_EMPTY(prph_stts))
- 				break;
- 		}
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-prph.h b/drivers/net/wireless/intel/iwlwifi/iwl-prph.h
-index 50acfe0d4f79..66d23bcbda4d 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-prph.h
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-prph.h
-@@ -523,7 +523,6 @@ enum {
- #define WMAL_MRSPF_STTS 0xADFC24
- #define WMAL_MRSPF_STTS_FIFO1_NOT_EMPTY_POS 15
- #define WMAL_MRSPF_STTS_FIFO1_NOT_EMPTY_MSK 0x8000
--#define WMAL_TIMEOUT_VAL 0xA5A5A5A2
- #define WMAL_MRSPF_STTS_IS_FIFO1_NOT_EMPTY(val) \
- 	(((val) >> (WMAL_MRSPF_STTS_FIFO1_NOT_EMPTY_POS)) & \
- 	 ((WMAL_MRSPF_STTS_FIFO1_NOT_EMPTY_MSK) >> \
+@@ -876,7 +874,6 @@ static int iwl_mvm_start_get_nvm(struct iwl_mvm *mvm)
+ 
+ 	mutex_unlock(&mvm->mutex);
+ 	wiphy_unlock(mvm->hw->wiphy);
+-	rtnl_unlock();
+ 
+ 	if (ret)
+ 		IWL_ERR(mvm, "Failed to run INIT ucode: %d\n", ret);
 -- 
 2.34.1
 
