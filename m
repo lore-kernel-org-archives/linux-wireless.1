@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453666;
-	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
-	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
-	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
-	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
-	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
+	t=1796464507;
+	b=r1MKiGrMt4Kr9tCEGHVrqMBoZU9EZaF2QbTBTsmmS/6smPHOBsV4Z1mKzcyYzmJi2sf4
+	 Vv2GF9WUW0nW0tg28yL5HAEqfnCxWoBvSYb99JTLcDGvLBIfHveSCpgW6NOVpbgtYbK+1
+	 1wIQjmiF2R9RanPjbvcwdmTarMiWIKbRV9O4+wPkXV6lR0MQwDJbK7Dn7SNkgyAmKm/75
+	 FgPqOrZoh1riQjM72N/GLrPGUfkCfQsJSybMGiLMCom4inniYNLrRKctjN6oL0wpAy6GR
+	 Fs8p9BgCio49xu3r9NV6gnCmT6nUG2h2ZfuA2YFm/fOdxoqsUC89Y2Vv9oXen6Ufp1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
-	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
-	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
-	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
-	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464507;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GwUeCOb1f7Nr4h5gcMAXF36h+VfLuKGzRj2olnb4qlg=;
+	b=clHMnPb7yOSaYebSgP2CkSp8Jt9YIFyjpRI5eahKZmrAgenEp+Do42zEkaKdyuNhbNMh
+	 DoEPNoqzsTqSDY/F3y9w2jy4+dqQYud/0nflN3mj9g+3md5AhNXVLp7q4KhCRDvZyNLYJ
+	 WC+NM6l+mCT1IBvfu9VrjLPJ3qO3uN1K8CYWZJ86V52X8xSHwStXwBaHgHl3hgvuH3jKY
+	 9HKPPKrPINEvItG4R5JuGHlbkI9ekfv3pR8/T5lwe1RccYm7e8khBEKCodNz4m3BJ4y1N
+	 895JgGdezwDyx2vpQqWJbYAVWSk67O2hCBISBkRfIUAvxIxFNs6v38nRzZF19wwg4Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
-	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
-	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453665;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
-	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
-	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
-	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
-	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
-	 X1GpKO+1Q1+Qg==
-Date: Sat, 5 Dec 2026 08:54:17 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <20261205065417.GC31440@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77A81606A330;
+	Sat,  5 Dec 2026 09:55:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A81606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=GwUeCOb1f7
+	Nr4h5gcMAXF36h+VfLuKGzRj2olnb4qlg=; b=U+D7kCJ2XH1kvBhUUIVhTzJXVZ
+	C+DvMNYyLxxA/TtRXbE2PIiSaQ4xOPlh6RRxx03xs6thQyTB9ytVUkH0gwjYbna7
+	osCjbsTOKd9B8EgbQUJvGHvaZE+/dqW1DAAQaRMU5QDIhwPCNpi1UQ/4kapPYGc2
+	Ojvs1OsbAndkFAqII=
+Received: from q.localdomain (unknown [113.200.174.40])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkB2lPpv3xNr2gOTAg--.9331S2;
+	Sat, 05 Dec 2026 17:55:03 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] wifi: rtw88: Unregister all hardware state when PCI IRQ setup fails
+Date: Sat,  5 Dec 2026 17:54:54 +0800
+Message-Id: <20261205095454.114293-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,70 +59,59 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
+X-CM-TRANSID:BrQMCkB2lPpv3xNr2gOTAg--.9331S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrWUZrW8try3WF4DWw45Wrg_yoW8XFyrpa
+	15Ca4YkasxKF4j9a1UZay29Fy8Ca97XryUuFy0yw15urnrXFySyr1YvFyDZ3WjyrWqyF4U
+	tFn0yr17Wa90kFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
+	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4fMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8gBMtUUUUU==
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUSCWsS2c12oQAAsm
 
-On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > Device trust policies need to precede driver setup, including manual
-> > attachment, so userspace can authorize devices before they operate.
-> > 
-> > This series introduces device trust policy, authorization, and lifetime
-> > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > will follow in a separate series.
-> > 
-> > The table below tries to summarize the possible kernel command line
-> > options and system behavior after that:
-> 
-> <snip>
-> 
-> As many/most of these patches (or at least the start of the series),
-> deal with USB locking issues, let me go take those patches now, through
-> the USB tree, so that you can build on top of them for later releases.
-> That way we can get this work into 7.5-rc1 and then we can go and argue
-> policy and naming and the like for the rest of the series, and you
-> aren't having to juggle USB stuff around.
-> 
-> Sound good?  I can make you a named/tagged branch for this as well
-> (which I probably should anyway...)
+rtw_register_hw() registers the LED class device and creates debugfs
+entries as well as registering the mac80211 hardware. If the following
+IRQ request fails, rtw_pci_probe() only calls ieee80211_unregister_hw()
+before freeing the hardware and its private driver state.
 
-Sounds good. I'll need a named branch so I can rebase the series and resend it
-before then. We are still at v7.4-rc5, with approximately four weeks until
-v7.5-rc1. I'm sure we'll receive comments by then.
+The LED remains registered with callbacks that access the freed rtw_dev.
+Use rtw_unregister_hw() to undo the complete registration, including the
+LED and debugfs state, before releasing the allocation.
 
-It would be great if you could take patches 1 through 20, excluding patch 19:
-      wifi: mac80211_hwsim: lock device for manual driver binding
-      Bluetooth: btusb: Fix MediaTek ISO claim locking
-      USB: Lock interfaces during manual driver binding
-      USB: serial: Register USB drivers with their owning module
-      USB: Reject claims of DT-disabled interfaces
-      USB: Reject usbfs connect requests for unregistered interfaces
-      USB: Release interface claims according to binding state
-      USB: Reject claims after interface registration failure
-      ALSA: usb-audio: Release interface claims when probe fails
-      USB: Pin modules for unregistered interface claims
-      USB: Add helpers to release unpublished interface claims
-      USB: Unwind interface claims after registration or binding failure
-      PNP: Attach card devices through the driver core
-      cdx: Propagate DMA configuration errors
-      driver core: Report deferred probes through sysfs drivers_probe
-      driver core: Add a compatibility API for manual driver attachment
-      Input: gameport - use the compatibility driver attachment API
-      Input: serio - use the compatibility driver attachment API
-      USB: Drain usbfs when a device is unregistered
+Fixes: 4b6652bc6d8d ("wifi: rtw88: Add support for LED blinking")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/net/wireless/realtek/rtw88/pci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Note that patch 19 is excluded from this list. I’ll need to send it separately
-to trigger netdev CI, as PHY has many corner cases:
-      net: phy: Use the compatibility driver attachment API
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+index 66d2e5f514447b9779d1f58f8fe9a4a647df7850..e6ee32d59c11ced61223d0f26523cf091aaf3bea 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -1897,7 +1897,7 @@ int rtw_pci_probe(struct pci_dev *pdev,
+ 
+ 	ret = rtw_pci_request_irq(rtwdev, pdev);
+ 	if (ret) {
+-		ieee80211_unregister_hw(hw);
++		rtw_unregister_hw(rtwdev, hw);
+ 		goto err_destroy_pci;
+ 	}
+ 
+-- 
+2.34.1
 
-If it helps, I can prepare a proper PR for you.
-
-Thanks a lot.
-
-> 
-> thanks,
-> 
-> greg k-h
