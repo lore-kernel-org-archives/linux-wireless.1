@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796514055;
-	b=o32/bp040RaLtcETxSrq1CxxCtjVISVba9QiMfeKkLOZ2SqSiYQY19lCAxQeSx4J9Xh8
-	 FhfpBT+Sv0sEkYy5cfwxh4Vf44G33OgFUov7RiSGPIxv6yzqr7XnMzswA7mhQp9oJ7WHg
-	 c1ousdj42RRWVtzoiApqA6OJ/PltGY6mJi1Qk1/Hi1PJPhW1zK6xKIlMsVWVZS1IDYMcm
-	 aczvXwb7gl+JTIuqcx3t/x5AkQeTQJa3lqgPylM+6guY5sawrYNephNCYaJnMOUDPb4qy
-	 TAKMcOSi1PIIwsTOII/D2an5t5eDQ/+04kYX56Q8+PCAuh5cuycLCqSNCy/9dxsNwdA==
+	t=1796515053;
+	b=yScR3mE7rHA3l5BWDMNHGdmkwbdap6mC8BQzDOq6bbsZxTqrB6/sgyQsEwLUvy/iVV3y
+	 CGhfAmnujtbY8cZrsOPTah9B0uZTQSLj3ssvyl3u7d3d7pu3V4+0Q89VyuuewqW+rhJP3
+	 TYGfjzQdIo+9NyyHtQr2pRqQj7RdhLl4pqIO4ZzFJx8E236yC42KHkkJZGci/1Bh1aglq
+	 qEMC3TYBlcnvaFGDYXl2E4V21n/JFAnOOvRnAC8G9ovVRzmNr/xsQn5JlaZI0MZAiCgPZ
+	 fTfkrQlx7MJkXkCCsfpaPIlIi43BZCCKf8D0Y2fOO5kRKaq0tFOIYy4VX7B530hvSww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796514055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796515053;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xJ/1B2ACrpr53Fdj+Ht8YQmKY2CjacwteVP6aLALcl0=;
-	b=5pKK0yAKHgqkOR+D5U1VUW8mM9+j+bM3WOmuM3PLo5bRtY5kDIS2PzTv4osjjB32n9jk
-	 uMSvZupGcVakR6dzj4QpH+x+hVW1MOM1vYSkJgIkQf+ilaOCs65h9HVi0AQmcYcUaSs8c
-	 lDLKSJyQzQ1LOJEmb6gXpjZksmq2tZFmSAI2WhNHSMd1Tl8qvVLg3WD2D66O5FEw2hbtM
-	 mGa/wnW2JZYUxel/JdwCOwOKbKNR634i398T1pqh1yAH8SfWGlxd3dqJ3lWZJpwQpT7cL
-	 qxqprP369gMaZY5QU9hdha5Y4osWLQ82C6ojGwXQqPU/PnMFDv71jbYBeYHic981/9A==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nPQMcjwzm1yr464B6GlfSf2eAMnMA0pZTiqsFV+xkXg=;
+	b=V2NFUFUf3S/92kdxICfqGzMCtp5ingV/Zz6J5Ln4L4YghCwL+1wvgv3E50itgaW+xxb/
+	 TFB5EqmrXCjmlypLqxfypt7xcpwmrX3qwo8/hxYfXAcNQ5GxJhyghzcUcDcmih7ACSh7M
+	 c+MzcZPIK1MrmrnKjuWNpdyw+1blpywPqAmXyTiPTj3N+idZ0XCClN7D6v/Hx5zQ0dPcB
+	 enLDhVcXhjQ0wXRYsYT3Z9Q8VYaqA9sHAG9hT5vA3iKsVubg9cZ9ntOv4DXmxyb7Sas83
+	 T+LnlDJglV3pzr8abR7q2//Gq+Zo+2xIYFLqJZZzt3FPsV5JJHERPepMNszv7MFNV+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JhGC4Vhl;
-	arc=none smtp.remote-ip=95.215.58.133
-Received: from mta1.migadu.com (out-133.mta1.migadu.com [95.215.58.133])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iQ7WFqik;
+	arc=none smtp.remote-ip=91.218.175.237
+Received: from mta0.migadu.com (out-237.mta0.migadu.com [91.218.175.237])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2ABD606A31F
-	for <linux-wireless@vger.kernel.org>; Sat,  5 Dec 2026 23:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2ABD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BCB606A31F
+	for <linux-wireless@vger.kernel.org>; Sat,  5 Dec 2026 23:57:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BCB606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JhGC4Vhl
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iQ7WFqik
 X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xJ/1B2ACrpr53Fdj+Ht8YQmKY2CjacwteVP6aLALcl0=;
+DKIM-Signature: a=rsa-sha256; bh=81oNLO6BNeVqm3k/n5HStgKdNTdS4Vntcw2ow7HCUAk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796514051; v=1; x=1797118851;
- b=JhGC4Vhl2FdQyTnJdWQaMdWzKUHeI4wexC6GTjwpRwdXi+beD6A+J0tPh72Wgg8My6n0sccK
- +syl4iu8bGODmZngoxNMoU8PG5BvbE8vCpzpdn5AowtcIsLmrBtRLKvWFHwqiUe7RpMFu/oL5t+
- 5QUViCr0K77dBF9M6d3epHww=
+ t=1796515049; v=1; x=1797119849;
+ b=iQ7WFqikT4XLiE8n2bFKpOHgCG4+eK2pue5TURfRAvmvmjSSRvBP+7wUyW/1g2c+k2UZOqPm
+ cOrxRDrpJuiqT+UK4ZntQ1bzqlv0Kz89JMKruOGSO6p2PKhtEvcZwhOwzs1DE6mekyNkMduLEUd
+ Kdz/+EBZd4BYGIAKvkdClv2g=
 X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c77cf8d3f4b854a2;
-	Sat, 05 Dec 2026 23:40:44 +0000
-X-Mizu-Trace-ID: c77cf8d3f4b854a2
+Received: by smtp.migadu.com with ESMTPS id 3e333329df7f3c18;
+	Sat, 05 Dec 2026 23:57:29 +0000
+X-Mizu-Trace-ID: 3e333329df7f3c18
 X-Migadu-Flow: FLOW_OUT
-Date: Sun, 06 Dec 2026 00:40:40 +0100
 From: Luka Gejak <luka.gejak@linux.dev>
-To: =?ISO-8859-1?Q?Pablo_Mart=EDnez_R=EDos?= <pabloriosmartinez@gmail.com>
-CC: linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
- Ping-Ke Shih <pkshih@realtek.com>
-Subject: =?US-ASCII?Q?Re=3A_rtw88=3A_RTL8822BE_=2810ec=3Ab822=29_n?=
- =?US-ASCII?Q?ever_authenticates_on_5_GHz_with_a_?=
- =?US-ASCII?Q?Huawei_router=3B_poor_2=2E4_GHz_link=3B_?=
- =?US-ASCII?Q?same_hardware_works_fine_on_Windows?=
-In-Reply-To: <CALTviDnyjs+tN8gDRizjDoDdEsQzEBYAEWFO4TVEihGuHSigUQ@mail.gmail.com>
-References: <CALTviDkEWERPrtc51WFB1K3Sn7wLdt6YhB=_Ck4PwBPdLcojBQ@mail.gmail.com> <2c8319def838488cb8a3e4d5dc44f357@realtek.com> <7d68ebe2-d24e-4c07-9b49-7f76551a12bb@gmail.com> <CALTviDn=ypR2HCjVxu7U-5RDRU002YNxCbPqeH7a+5LTNxCNbg@mail.gmail.com> <36da0b32-9f97-4e82-a06e-53dcd42125dd@gmail.com> <CALTviDksF1-AoDXUDpyH0eQLbtrMBJ+DsnSuKGm=3W1E3q_O7w@mail.gmail.com> <8f5486b8-9bcd-4c6c-b0ab-500bb80ebf00@gmail.com> <3E4C2E08-4DB8-4017-954D-C2412CEB171A@linux.dev> <CALTviDnvzt5bCti+0x0bqNBfDwBKRRUog8QtrBgeS9DnnbDu5Q@mail.gmail.com> <E271B0DA-1A99-4BC0-A227-5BDE48C52356@linux.dev> <CALTviD=k51ukkAcOMpFPvo=pM6J0BREa2EJpqVbunHQkAopR_w@mail.gmail.com> <79770308-4769-474A-91D9-018540547533@linux.dev> <CALTviDnyjs+tN8gDRizjDoDdEsQzEBYAEWFO4TVEihGuHSigUQ@mail.gmail.com>
-Message-ID: <2C78E6E2-6B5F-4F4A-B975-78D77E78B3CE@linux.dev>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Kalle Valo <kvalo@kernel.org>,
+	Yan-Hsuan Chuang <yhchuang@realtek.com>,
+	linux-wireless@vger.kernel.org,
+	Luka Gejak <luka.gejak@linux.dev>,
+	=?UTF-8?q?Pablo=20Mart=C3=ADnez=20R=C3=ADos?= <pabloriosmartinez@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtw88: fix coexistence setup for 5 GHz authentication
+Date: Sun,  6 Dec 2026 00:57:16 +0100
+Message-ID: <20261205235716.66066-1-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -68,32 +67,39 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Pablo,
+rtw88 selects the 2.4 GHz coexistence path before authentication even
+on 5 GHz. This can prevent authentication, as seen on an RTL8822BE.
 
-Glad to hear it connects upstairs now. Thanks for testing the patch.
-I'll prepare the same change for rtw-next.
+Select the coexistence notification for the current band.
 
-On December 5, 2026 11:59:06 PM GMT+01:00, Pablo Martínez Ríos
-<pabloriosmartinez@gmail.com> wrote:
+Fixes: 4136214f7c46 ("rtw88: add BT co-existence support")
+Reported-by: Pablo Martínez Ríos <pabloriosmartinez@gmail.com>
+Closes: https://lore.kernel.org/linux-wireless/CALTviDkEWERPrtc51WFB1K3Sn7wLdt6YhB=_Ck4PwBPdLcojBQ@mail.gmail.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
+---
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-[ ... ]
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index 0e4970d65958..69e8cb09b2c5 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -731,7 +731,10 @@ static void rtw_ops_mgd_prepare_tx(struct ieee80211_hw *hw,
+ 
+ 	mutex_lock(&rtwdev->mutex);
+ 	rtw_leave_lps_deep(rtwdev);
+-	rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_START);
++	if (rtwdev->hal.current_band_type == RTW_BAND_5G)
++		rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_5G_START);
++	else
++		rtw_coex_connect_notify(rtwdev, COEX_ASSOCIATE_START);
+ 	rtw_chip_prepare_tx(rtwdev);
+ 	mutex_unlock(&rtwdev->mutex);
+ }
+-- 
+2.56.1
 
-> is rate adaptation known to stay at MCS 0 here, or could the 2.4 GHz
-> coex path with the shared antenna limit TX?
-
-iw shows the last rate the firmware reported. Coexistence can affect
-airtime and retries, however the firmware still picks the rate.
-
-Could you try the same short upload on that 2.4 GHz BSS beside the
-router and upstairs, with Bluetooth and power save settings left as
-they are? An iw station dump during each upload would show whether the
-reported rate rises close to the router. If MCS 0 also shows up on
-the Ubuntu live image you used earlier, would you mind grabbing
-coex_info during the upload as well?
-
-Best regards,
-Luka Gejak
