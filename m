@@ -1,61 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796480053;
-	b=M1asRiCytVeznmFE1zYCjHf0vrMfPQc3j5jclwWYNErKGN1ktpgQfq3/ASCtgSWwng6L
-	 9L7w4z+u1OGqld6p8VQSo7Ll2aStqm5RUhBRRwbJPbi7KA8ggeUG2HNnj643SwBP6612e
-	 wrALheIMT1whzjTPkJ1M5lkxjm95X8JewWobgTxYhYLra3RubcVVRyuSGup62y1gwF1tm
-	 o9TczOWEUPIZ7aFMGM0JLO3Qigqmmhgt/jcNkK3pzPBMqIJZaz0UBMEwZaLAaw57XR/AS
-	 wneyPmswCfLGnxmeKnXCQcOt616//yg5PRsWO0ohm2b8lbyybX1bgAjskIvXYzSiaoA==
+	t=1796484964;
+	b=O30UHWpZF+f/xhXl9v9fuC6epBnw354eUmIv1NZxwBsXkNl/EFwA0lT4CH0Spz2i6aR+
+	 4y6/W8I9kwfZmrvfNLbaQz/v/TvFdvx0fa8ZBCsCZGZMAvTFnSNZpRi//s20Z6dn3q1N3
+	 ibPoDRqKT3PbaMx8pZd3sJaR+UPJ3nzWczUqsd0conk5CyLuomXCPqVasSz6FSG+jvTxQ
+	 lzQJOhnb3lHgAkMay/qC8DROm11MWEp1vmAbR+r6V3C4yUOlLGqO2dkd0t/ker9155AOn
+	 ycLyX3nTL57I4xRbphKU4oF6tOhne/pC99oDF4STAWQOpeCEe/7UlQjmr/C9FtsO+Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796480053;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=cg3ThFwvJxiCRtwMD+dj7pjHhtEUCy9BCJu9IEJuhm4=;
-	b=F2ClnfLNRJLtR3HOWMtBrio9IUCZywrkx4fh2H9R8yDM6w4QB2jVtE5Z+czw5Y3O+o7h
-	 nBRY7cIo1SS8Q77i38CIcTRAl3gp90W8hbFGJdt4Tuipeb0Txd3aMEnSBDlRMNvqn2fzn
-	 cY0+CNgQ0EHKvXR/4lbRAotABoE9A+WR5OnLRmpU/7Z4K04aa//rMh+d4xSJ5jLr+Zior
-	 b0mTmQ/E8XOAphwnZ3k29EcL/RrK8g2b7irvBlIiOF+IRPObImG/xwgedVWMXKwyNA2ce
-	 G/qt3yMcRS/MaRGVQquwPsmEqahqR5H3CbSe+hv9Vt2kutwgg1r/SCXdnKxeqopiUnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796484964;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=EB/s9T+4r9im9ti7z5Cyt5HHy8FW+rKZKo+3n4dhWp8=;
+	b=Cunr+jBtFixv6VprzJWkk9FpXf+SXnPqWSHauAVdvozf+TzxPVoYcRNQnAyHpGUCvoAr
+	 b50HTMAD4bJj9bIqwLHSMvNrS6SFFym4Ig54LKk2jaNkm5O8KgV4wPHOx7Rjs68aiTx6J
+	 aQzBgB7FASnE5UVpAMQreJsdxp28Zz+bLOLQnZfPj7I62nh2ir3WNbH/sodRLyUlTA5/d
+	 4tibHKAkoUgdTX99eqmVWtaf0UFWvkknuLyIFftZb7mmT9RhX9Yi7YZ4UECpRbaQZf6OZ
+	 0NuAz/qbxahGSAQluLJFRKE4una2FsICCciDW5gKav6+K63kjTGD58tZk9TVuSX4EfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=orVTh2ga;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="l5/7/0SJ";
+	arc=none smtp.remote-ip=91.218.175.49
+Received: from mta0.migadu.com (out-49.mta0.migadu.com [91.218.175.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36904606A332;
-	Sat,  5 Dec 2026 14:14:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36904606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2E6606A322
+	for <linux-wireless@vger.kernel.org>; Sat,  5 Dec 2026 15:36:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2E6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=orVTh2ga
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=cg
-	3ThFwvJxiCRtwMD+dj7pjHhtEUCy9BCJu9IEJuhm4=; b=orVTh2gau+lEFjdHVB
-	4zcin3KuHyZol45sd4BjRxBPIL1hGa0SIDEbuxzP0wuG6P5cBBEhZWc5jB7bCTU6
-	LcJltWwCpyAfINWIescVvBJeidf4amh5GLiUJfi6vl1lUgcPOFvMgaiEQLyNPXr/
-	6Ap4zNI9MWdbMACM1m5+rNMsY=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3X2L+GxRr3pwsLw--.47570S2;
-	Sat, 05 Dec 2026 22:13:20 +0800 (CST)
-From: Wanhui Fu <fuwh1120@163.com>
-To: pkshih@realtek.com,
-	sgruszka@redhat.com,
-	yhchuang@realtek.com,
-	briannorris@chromium.org,
-	kvalo@kernel.org
-Cc: linux-wireless@vger.kernel.org,
-	Wanhui Fu <fuwh1120@163.com>,
-	stable@vger.kernel.org,
-	Luka Gejak <luka.gejak@linux.dev>
-Subject: [PATCH rtw-next v2] wifi: rtw88: Free the H2C skb if PCI TX fails
-Date: Sat,  5 Dec 2026 22:13:10 +0800
-Message-Id: <20261205141310.2678619-1-fuwh1120@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=l5/7/0SJ
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EB/s9T+4r9im9ti7z5Cyt5HHy8FW+rKZKo+3n4dhWp8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796484961; v=1; x=1797089761;
+ b=l5/7/0SJIHpd+WqafLhGmDZOgfhv6tgwnhcHDyQOBM+Si5VppGfTV5ppm50Ae2R5mLAYD31c
+ REyiWx0+VqEcUfQzRHmJIObac7jUTYSHU+RRnVOF0yuy2od2Zmz4TSWU8i+CSPKCBDQWApBZq1l
+ Y8RtnWDRHtWYRaXG4569mH+c=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8061893056f9eda0;
+	Sat, 05 Dec 2026 15:36:01 +0000
+X-Mizu-Trace-ID: 8061893056f9eda0
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,47 +56,36 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X2L+GxRr3pwsLw--.47570S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Wr4furyxJFWfCr1xWr1DGFg_yoW8JrWfp3
-	y7Ga4xCF13Ar17Z3W5Ja1SvF1rWas7t3429rna93s5uw1UZr1rKFyYgry2yF1UKrWktF1Y
-	qr4jyr9rGrs7KwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRO_-PUUUUU=
-X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7QDmhmsUHAB1ZAAA3-
+Date: Sat, 05 Dec 2026 15:36:01 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Luka Gejak" <luka.gejak@linux.dev>
+Message-ID: <d0ee3f6a497972905012a2deae76a129e109777c@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH rtw-next] wifi: rtw88: usb: Avoid crash with dynamically
+ added device ID
+To: "Bitterblue Smith" <rtl8821cerfe2@gmail.com>,
+ linux-wireless@vger.kernel.org
+Cc: "Ping-Ke Shih" <pkshih@realtek.com>
+In-Reply-To: <a68a9a20-6d9b-4f0a-affe-f00cb04de00f@gmail.com>
+References: <a68a9a20-6d9b-4f0a-affe-f00cb04de00f@gmail.com>
 
-rtw_tx_write_data_h2c_get() allocates an skb before calling
-rtw_pci_tx_write_data(). If the ring is full or the mapping
-fails, rtw_pci_tx_write_data() returns without queuing the
-skb, causing a memory leak.
+December 4, 2026 at 10:56 PM, "Bitterblue Smith" <rtl8821cerfe2@gmail.com=
+> wrote:
+>=20
+>=20Adding a device ID via sysfs causes a crash when the device is plugge=
+d
+> in, because the driver_info pointer is null.
+>=20
+>=20Pass the appropriate rtw_chip_info pointer to rtw_usb_probe() using
+> a wrapper in each driver instead of storing it in driver_info.
+>=20
+>=20Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+> ---
 
-Free the skb if rtw_pci_tx_write_data() fails.
+Looks good to me,
 
-Found it by self-developed static analysis tool and compile-
-test passed.
-
-Fixes: e3037485c68e ("rtw88: new Realtek 802.11ac driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wanhui Fu <fuwh1120@163.com>
 Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
----
-Changes in v2:
- - Add cc to stable and rtw-next header. Thanks, Luka!
----
- drivers/net/wireless/realtek/rtw88/pci.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 66d2e5f51444..025b9c1502b2 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -906,6 +906,7 @@ static int rtw_pci_write_data_h2c(struct rtw_dev *rtwdev, u8 *buf, u32 size)
- 	ret = rtw_pci_tx_write_data(rtwdev, &pkt_info, skb, RTW_TX_QUEUE_H2C);
- 	if (ret) {
- 		rtw_err(rtwdev, "failed to write h2c data\n");
-+		dev_kfree_skb_any(skb);
- 		return ret;
- 	}
- 
--- 
-2.25.1
-
+Best regards,
+Luka Gejak
