@@ -1,75 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527865;
-	b=5KrvIodTSlp/SSNwjAOpcu7zdOr9Ofuv2S40uUOJwy7gvVGNdZMZftf1Mh6j6E8StbN5
-	 HSV+f6IsqPJdarLfe4yv/PwaBv5vf02p/IQsFEoP0Sm8wcE31xXeHyAzRHNiibuUo7mX0
-	 zkbnyeM6A6GfR+JoTu6nel10Pqzwr6htn86ekTsCm/Durg69wE2HnH2POWmu8hNTUguQX
-	 rQi+1Z/7UEt4UikXkikaQtwaa0FtTLyAGylVJDde+kigzVpLkmVJRVrcaPXPEAg1S2WWL
-	 leNPC/xt5G/qQTA+txL4OtBOXzD/uZjjI3T3qFzSCtycXie17YvhFOfe/aWXdfv8Z1g==
+	t=1796544144;
+	b=V4l5w1LfIBmclvIIGhHaCBIqsu0JiSQSC4mHWlBJEKg91HOJ8+4Ln5tsqUXsFy9Rs+nW
+	 kysN2zNgvVZx/LcxKtGEKjMQM3F2UEAhTWLtVYNTJMhTTa9aj1JN0W7Wh8AcPyOLzfTTu
+	 pF+JUWZP+YkXcsSpRWZW0Aka+8tJfI2i8b4SnNGfelL2XXahcZRjIsktAcSZx4rR53zL7
+	 x4biGiczltO1wqv6DSqHpDxnm68QPwKs5H1VnwnlH40kOpjvmXh1+3v+BslcgC3ism5Ag
+	 TRafhisWuAebzyCb6YFExrZDpVK/bPE0kvOzkQjMc6DU+v0n+PWwozxEplUNlJyUgOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527865;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
-	 Message-ID:Date:MIME-Version:Content-Type;
-	bh=RTsSWI8KIr485riM/wO06D20ueVLY4fO2juYYBtmgWE=;
-	b=i73wC82J/RYiktzdpgA44SXd6U1HUCXCabA7QnPALVWokO8QBTOKXE3f9YQPwoB5GUaP
-	 3awcMm90DrT0WBajMjQflXJzKcDMdTr3fZ3UPK5X5Uv/qJUH5r3UhtW5euhwZP3RTX6hF
-	 XZOrTkYsytMrjLevZQSm6ONaWl+euhp9RiEhVbBgs2c8+UHwQBvRDKP4iQ8nNp5+OPIWv
-	 NC9yjz5VJJrLLu3WGIweHIuECBH9Xau48FKXvAYDxuUvyH9zVE+1zPDbxj3/vAXIuB5CJ
-	 ICtM46gN/i72GPuBExTpmCGWI3S60iI9EWNFJX9GQrKBXDscZf2oQ57nxwL6rLC6sSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796544144;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zxYCJSptGp/WXFvzOtSRTZFZNWjw9S9/clEVirW1JLA=;
+	b=BemEA8tjGk1n9vyebhULgDyDgotNdPFFHCstNH8vKuecXI/7+3reLoeni4/e0FNPhW4d
+	 Kj1uCeu8oKdz67U55hgL+ho2B06zK/DiGvxvwYrbZhhq8isEt0jSTTpUjvryMb238d22v
+	 e37EYzsaWjOBbCCXWvZpAwYXuiceI5kmQu6eBJ2F4KcKJlCqOeOAFFmJ5x+sDq/g8a6WZ
+	 oOoxi+coMGhw47XFfVW50jW8O0ziD87ZhNuMaIqd27ft0AjKAyIqtEnVr1xTedjsDPVhD
+	 V/uh2aHBrbHR0BU2Ej7ZcFSSS7ct5dtHiVU4/jVsPhVSuum4gTI/P6eOH3P4703TmOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=EzXENwIE;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kOxFKJp2;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97B5606A31F;
-	Sun,  6 Dec 2026 03:31:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97B5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30645606A321
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 08:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30645606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=EzXENwIE
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B63UYkR44059186, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796527834; bh=RTsSWI8KIr485riM/wO06D20ueVLY4fO2juYYBtmgWE=;
-	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
-	 MIME-Version:Content-Type;
-	b=EzXENwIEDJ384B+w3w6oh+ubXxtKVKvpoj1oIL9WKighSVhY5ft+vTt57Ksemmu4U
-	 FhvWwhaSUP7cKKUyP3KJCjYonisKE1HbC9Jjvjf5+qmfFB/lBEIf8exoZT8Pva7kRj
-	 /uDuoYDQLGx6aYGmAV5BHzL+A6ERpWSg9tFm0jJsUItCLkEN0YXRD9/9EMeejkPTFq
-	 7QnUYmM2LEZavt/bBU23XwCYXe8D1ECvp8qcutvR99H0eVZHQvODlR8/WPhQ8/Csqb
-	 al1TcbofmgxWZlXMfF7ZpKNDMb7WW46caAIgpKo3I3HkrImO4HxcjEOVqUFlcR8h+k
-	 /3SaY9jn8QyBA==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B63UYkR44059186
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 6 Dec 2026 11:30:34 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 11:30:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 11:30:34 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
- (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Sun, 6 Dec 2026 11:30:29 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Wanhui Fu <fuwh1120@163.com>, <pkshih@realtek.com>, <sgruszka@redhat.com>,
-	<yhchuang@realtek.com>, <briannorris@chromium.org>, <kvalo@kernel.org>
-CC: <linux-wireless@vger.kernel.org>, Wanhui Fu <fuwh1120@163.com>,
-	<stable@vger.kernel.org>, Luka Gejak <luka.gejak@linux.dev>
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: Free the H2C skb if PCI TX fails
-In-Reply-To: <20261205141310.2678619-1-fuwh1120@163.com>
-References: <20261205141310.2678619-1-fuwh1120@163.com>
-Message-ID: <c5275df4-b712-4af3-ab1b-7115938b53ef@RTKEXHMBS06.realtek.com.tw>
-Date: Sun, 6 Dec 2026 11:30:29 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kOxFKJp2
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so14471485e9.2
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 00:02:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796544142; x=1797148942; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zxYCJSptGp/WXFvzOtSRTZFZNWjw9S9/clEVirW1JLA=;
+        b=kOxFKJp25teOcv+x9cSng5056xKJ8D72LwKpuqGl2vfGKANyARmc8qAqc8V7IsXjAi
+         79aRAQrGY9tQJvV1C8/TG7RgroI7QBEjBQtC0TsQ9zKluFCPBVxBYmTjptoEZXfvbMHf
+         CJ4Vc6pavA5ydO+t1O5ufqrhH2uwIoo6vzmWmq3Zr+SAGVXPsuXQwP0dc0mFFbDXaNyF
+         gyVuXPk3k31GCL3Y6ZzHaLqFPDBxINKEszQLMylPrBlJz/3dExkpj8wo3jjTHrBdQ7aZ
+         zTw9wJ6DkjBJ7XxHGUzcHJdfOeysapW0KBrRBedAwPtpyhQla5ikFNM2KEXQm5FSqzhQ
+         rtTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796544142; x=1797148942;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zxYCJSptGp/WXFvzOtSRTZFZNWjw9S9/clEVirW1JLA=;
+        b=QHFFqHJcNff+mfgF+Ni3CDUKGdzaTF7ycieOMIV0zTva8gU4uOqfKU3RBTETKpjSA4
+         aLVuCCHN8Dq/VlDlvpNMOprlXTAwer1hJTXLmi5IeqL1XG40hVEF48toEBgpo1Uakn8F
+         6JagrvJogyFxo8tJySc9re4bWaVxztOG21yn/q6/9mw9y6HMhUXQQ9FyuaVeqsbhiyZY
+         Kn0Dpa4edsD/zfG3hn25Q+NZa8cQtPUGSPoLARzQ0PZNP0NLbKpoKZ6U4qvmWSghVEiS
+         5oVm0ev6kYGLgtdPcPwvZQvEbGoAcKkDqOvd+/dtalKI4p/gc8486TvP7ka8R2eXtk0U
+         Q7sw==
+X-Forwarded-Encrypted: i=1; AL+hErEfISNzBv1uKXre09WOwdoxz973zlX1PmHC+7fhn6yVX0QxHzZqWtHT4HR1zkOnCD6vSVHXNfHd+cVCo32EMg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+bRmTdRG7PNbl8DOBY/XHMqLSwnAr3L+4RvdmfQalzEiuPu6i
+	m0Eb3u5ZFa6RcnAcekVQCiHmCnGI2ZdQNcpklPeFRSdA4JWv6gac7+EH
+X-Gm-Gg: AZFdTZdjQJ489JoD5TVtoUETNe5D+ujmSnAg+19K9hQ5LDk1alXzIx48BkfUKMSUZhA
+	Znwpie9SUSMbgyWPtvYA0E0i6ZEXBtmcjTd8TzZymv9EMMOaTaRUxCjr5Xk2WNt9mOFPMHci+yp
+	0hmsEfnmOMgF7aaKnuvBH2ygorz+dZVV2TGQjN59xWD3fOKUgB0PVivUDh0xz09wBVzb+Bd16UT
+	xGVFzdO15gS5J3nO2ztV2tBxdmzmW56Q6JE2JlEmc8fVtm9rwpJcvVjX6TJLIyWX/0bQJzur3ht
+	/Ggp0UPnsiHQt46Lfm5T4g+U3QMGMzaL7cjWxj3C8x4IAi4kCy1yHK+Jlp6/MA2zfJvRv1O9+vA
+	niChjcimzcJtfyagfQe9f4KKnigIIdW4P8lhZmm/rYrDDD0nqaGbHhy3CKoHK/JPwxg//bGWrfi
+	lEht9cbatawcYJJqmqbUqBqoZmKK+YkagfrSGp+AsrmciVsao9wHMfb+l+kxCV5nNbPaLuxUv5i
+	6zPVq6OqqPhWV/oMjrp2uv6WohUi70I3uIIYyhki2vnG74lEenFndrg7yGNH4ZQxCquE+UwtfUz
+	QRpBD990bKGC9quvZCIYsskDZIwjSnyHrL0dIEqD5JH7lONG0Zs68asFVYgHLUuHmzxLNxMZ2/t
+	qRr/opXHXSiSsgybLZDJB7cfZS6TySlY+w7t/VvGgNVhGdbjbk/TXDyU4SVIxWpNKQRxI2ZUy0F
+	nT0xICA+IEiUxiuPrY6sa8POsmayXVLQQaIMBkNuaS3G2iqd82o5xIqA==
+X-Received: by 2002:a05:600c:1f8d:b0:4bb:f0eb:cfe with SMTP id 5b1f17b1804b1-4bbf0eb0d1cmr96094015e9.29.1796544137754;
+        Sun, 06 Dec 2026 00:02:17 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-2d0b-e46f-9c83-5136.ipv6.o2.cz. [2a00:1028:8388:a84e:2d0b:e46f:9c83:5136])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea2ac245sm167029245e9.13.2026.12.06.00.02.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 06 Dec 2026 00:02:17 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: stable@vger.kernel.org
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-wireless@vger.kernel.org
+Subject: Please apply four rtw88 commits to 6.18.y
+Date: Sun,  6 Dec 2026 09:02:16 +0100
+Message-ID: <20261206080216.41371-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,30 +97,40 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Wanhui Fu <fuwh1120@163.com> wrote:
+Hi,
 
-> rtw_tx_write_data_h2c_get() allocates an skb before calling
-> rtw_pci_tx_write_data(). If the ring is full or the mapping
-> fails, rtw_pci_tx_write_data() returns without queuing the
-> skb, causing a memory leak.
-> 
-> Free the skb if rtw_pci_tx_write_data() fails.
-> 
-> Found it by self-developed static analysis tool and compile-
-> test passed.
-> 
-> Fixes: e3037485c68e ("rtw88: new Realtek 802.11ac driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
-> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+please consider these four commits, in this order, for the 6.18.y stable
+tree:
 
-1 patch(es) applied to rtw-next branch of rtw.git, thanks.
+  bf14367719fa ("wifi: rtw88: validate RX rate to prevent out-of-bound")
+  aa7d92e83811 ("wifi: rtw88: Add more validation for the RX descriptor")
+  658e3c836969 ("wifi: rtw88: coex: Ignore BT info byte 5 from RTL8821A")
+  8adb609f645b ("wifi: rtw88: Add BUFFALO WI-U3-866DHP to the USB ID list")
 
-38484734f73b wifi: rtw88: Free the H2C skb if PCI TX fails
+They are in mainline since 7.1, 7.2, 7.1 and 6.19. The second one
+needs the first to apply. All four apply to v6.18.66 in this order with
+offsets only, and rtw88 builds without a warning (arm64 defconfig with
+every rtw88 driver enabled, W=1). This is build-tested only.
 
----
-https://github.com/pkshih/rtw.git
+Some RTL8821CE cards return bursts of garbage RX data
+(https://bugzilla.kernel.org/show_bug.cgi?id=221286). 6.18.y passes it
+on to mac80211 and to the C2H handler, which gives the "Rate marked as
+a VHT rate but data is invalid" WARN in ieee80211_rx_list(). The NULL
+pointer crash from that report is already fixed in 6.18.53 by
+d5e6f353ce1e. Together the first two commits drop such frames.
 
+The third fixes Bluetooth audio dropouts on RTL8821AU, which 6.18
+supports. The last one adds a device ID.
+
+AUTOSEL picked the first and the third for 7.0-6.18 in April, but they
+did not make it into a release.
+
+I only ask for 6.18.y. RTL8821A support starts with 6.13, and the two RX
+patches would need a real backport for 6.12 and older. I noticed the gap
+because OpenWrt 25.12 takes its wireless drivers from 6.18.y through
+backports.
+
+Thanks,
+Josef
