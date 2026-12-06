@@ -1,96 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560572;
-	b=qdXZl9HtJsb3aj37x3FYRVHdT2Zm1wlZB3J8xUU88DB42iDZmSR7NqJH5w7vF9m/udYO
-	 Tso2Gr8au+cZd3VWqmrrEhmW7ztO73+2V/C93XdNVYvHRZGeaS0M+tDcABtIz8wWMIkk5
-	 SHHsuVw2uxkWI5Vyx1xjquzwGEjesJqe3/NvQqECdfQ7z5A87xWLuTMJY1l+/uRgoooVx
-	 9ZFss0GbzffXsJueFsOCQW18FJ+DTrRb5+BiX9nA41c4ct6hecc/Q0hrMCW/tasKiqqWx
-	 LA2tpE2ptQSfNy1JL8ukUfY7b7zbMzEapQe1zZlfx3iFLogqhoghgXndjxqQ+bmjkkw==
+	t=1796566464;
+	b=DkytQgrLoDrI571B3kuTVYdvMtGpTAZOHlxFBRRQvAGO7xSGO4An/2GKschcMo+Lzy89
+	 g71MMb+Q2mFz4ucmOGzOcag2ngq2n6XbdOncIrQTtdzehSzr2I6yuZAicbBiLyBrEpa/q
+	 SzMN+Tzc8T9frlGSYPt3WhQ/43jwUGblgfdug3Mr+PGCXSl3vbinAPaMZl1YfoR7Gt7cy
+	 5gRUAjtK0f8/q91Il/fst+I0hMLgqLX/SvUk23A0810Ds4AjSm+P+LJHM4QZBW3dHQ/5r
+	 g2s5pMqo53eCju0yVKFgg+lRVQL12JD4MpEfLsTatJDj9Z+Ege8/F3h691SxxqQgnGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	b=VSct8t6K/952srpuGpRnbAFHezXvJzsKvfiqehhjsbi4n0yr/r1Zaf81D73RAzw4HRwl
-	 dEsCMFtQW80wpSdYzpow2pFxi5Xjv6NJSuyTk2pI/qNWhzYXVXjpqaEhaTa6fdpNoEL0J
-	 P6awPunDViichxWHRNNBgwNHCO2arO6kk05Pi7qanJRoLvkmRQBvPaWwc9Y1jVQIOLrRP
-	 ueJU7JOEmbYnIeOWvndXWaHvQ9dOKduG0Qr4xRDmB6gqwYq14IhSd+Nv3xOblk+jOs6c/
-	 frWgmVZ3NeOseUjGVKO8husmiVyW7KabN3nDuaOczqhXS2SDJv30qD7lqW86yCVNLrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796566464;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8OW5zmNR4tGiEMxITHZLs+L6huTIwaX6ZjWkPF1a2fM=;
+	b=LpUOOef6Bf1N+OwHhwHU6UvmgcJVgFR46TOYz4e0tBQQwGFAB3ZmZ0KoDgeT/nPaQqYp
+	 yY0SI5khrr1KBchxfteFZKHKXXa2Hqal29XIRldnd/JfEz8fDQ9k9jLqWV3h1OGMxv1p6
+	 bqN5hURAF6LWamFMqkaVMOgOWpcwkggxKR44VbrNul3MRFxe81QdL9HA66hF6Pg31ih5c
+	 Fe4VDpJ24WKcFBpXtcKga2t0U+Rax/bkljIQf4nSqOptfFPqrtTnWzFVJqOZqU6JXj9zU
+	 ffGUFBv37MQVOHq/Dnvg5lfrE7Kd2/IsUymyryDUrnbO6904ByDPWMWYnzZnTiCuIFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkskzSe3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536B606A33A;
-	Sun,  6 Dec 2026 12:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27FA606A31F;
+	Sun,  6 Dec 2026 14:14:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FCBB1F00A17;
-	Sun,  6 Dec 2026 12:36:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796560572;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=waxDaA0D1n74FNUCl1gBXCrfWuf09t23ckpt75sBaZmy1+EE2Z63qzxSYwLRSybNm
-	 AfU5X0I63z5sE1ai+veby/XzP7ZFHuWds4ljNUWfOISh2CeNRaO2ns7hk1MNgBgWJ0
-	 HSmge/V3zy2eXvHaN1HKHkbk7N41JpL2dmT+Duz4=
-Date: Sun, 6 Dec 2026 21:36:07 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <2026120645-lash-matchbox-0008@gregkh>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
- <20261205065417.GC31440@unreal>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkskzSe3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D82F71F0092B;
+	Sun,  6 Dec 2026 14:14:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796566464;
+	bh=8OW5zmNR4tGiEMxITHZLs+L6huTIwaX6ZjWkPF1a2fM=;
+	h=From:To:Cc:Subject:Date;
+	b=AkskzSe3pxvHjcU4ICL5DoZIoZ6TpQxU/2Up4QSore3Hts4FEOUKa3GAh5ZghOyvl
+	 iY7biMff2v8BsjZFk4PjjMuefAX2cK88khLrGS5YKCYCTH9rO2NELpOHvpIznOFKPl
+	 OTm6/rhKV1NBpHv99uBueRxWLy+mZsQ8g9mwDoXUf7Tk2CnrlBgS1UJ11vLwR1MTDJ
+	 WORnAm9qEBWdxx6gbw7UKeHvup5c+B5a5yJhlrAUeNVGTp2lwdknOx/H1vLZHktn9H
+	 7g60kL40uxQeSddiMp1Wxyv2Qv6C9xyPYCdBsSbhS9Ne0mzJ7FcMTS1gCnrbNK36Rz
+	 yQHRDkUIqekLA==
+From: Sasha Levin <sashal@kernel.org>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH iwlwifi-next] wifi: iwlwifi: mld: annotate iwl_mld_rx_with_sta() as called under RCU
+Date: Sun,  6 Dec 2026 09:14:22 -0500
+Message-ID: <20261206141422.4042246-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,69 +57,41 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205065417.GC31440@unreal>
 
-On Sat, Dec 05, 2026 at 08:54:17AM +0200, Leon Romanovsky wrote:
-> On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> > On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > > Device trust policies need to precede driver setup, including manual
-> > > attachment, so userspace can authorize devices before they operate.
-> > > 
-> > > This series introduces device trust policy, authorization, and lifetime
-> > > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > > will follow in a separate series.
-> > > 
-> > > The table below tries to summarize the possible kernel command line
-> > > options and system behavior after that:
-> > 
-> > <snip>
-> > 
-> > As many/most of these patches (or at least the start of the series),
-> > deal with USB locking issues, let me go take those patches now, through
-> > the USB tree, so that you can build on top of them for later releases.
-> > That way we can get this work into 7.5-rc1 and then we can go and argue
-> > policy and naming and the like for the rest of the series, and you
-> > aren't having to juggle USB stuff around.
-> > 
-> > Sound good?  I can make you a named/tagged branch for this as well
-> > (which I probably should anyway...)
-> 
-> Sounds good. I'll need a named branch so I can rebase the series and resend it
-> before then. We are still at v7.4-rc5, with approximately four weeks until
-> v7.5-rc1. I'm sure we'll receive comments by then.
-> 
-> It would be great if you could take patches 1 through 20, excluding patch 19:
->       wifi: mac80211_hwsim: lock device for manual driver binding
->       Bluetooth: btusb: Fix MediaTek ISO claim locking
->       USB: Lock interfaces during manual driver binding
->       USB: serial: Register USB drivers with their owning module
->       USB: Reject claims of DT-disabled interfaces
->       USB: Reject usbfs connect requests for unregistered interfaces
->       USB: Release interface claims according to binding state
->       USB: Reject claims after interface registration failure
->       ALSA: usb-audio: Release interface claims when probe fails
->       USB: Pin modules for unregistered interface claims
->       USB: Add helpers to release unpublished interface claims
->       USB: Unwind interface claims after registration or binding failure
->       PNP: Attach card devices through the driver core
->       cdx: Propagate DMA configuration errors
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
->       Input: gameport - use the compatibility driver attachment API
->       Input: serio - use the compatibility driver attachment API
->       USB: Drain usbfs when a device is unregistered
-> 
-> Note that patch 19 is excluded from this list. I’ll need to send it separately
-> to trigger netdev CI, as PHY has many corner cases:
->       net: phy: Use the compatibility driver attachment API
-> 
-> If it helps, I can prepare a proper PR for you.
+Commit 96aa5f62691f ("wifi: iwlwifi: mld: enable context analysis")
+turned on context analysis for the mld driver. With CONFIG_WERROR, clang
+23 now fails to build it:
 
-A proper emailed set of patches would be great, saves me from having to
-hack up just the ones to apply here, thanks!
+  drivers/net/wireless/intel/iwlwifi/mld/rx.c:2368:9: error: calling function 'ieee80211_find_sta_by_ifaddr' requires holding __ctx_lock_RCU 'RCU' [-Werror,-Wthread-safety-analysis]
 
-greg k-h
+iwl_mld_rx_with_sta() has one caller, iwl_mld_rx_mpdu(), which calls it
+after rcu_read_lock() and uses the returned link_sta before
+rcu_read_unlock(). Annotate the function with __must_hold_shared(RCU),
+the way mac80211 annotates its RX handlers.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261206004254.7NpcIF6K-lkp@intel.com/
+Fixes: 96aa5f62691f ("wifi: iwlwifi: mld: enable context analysis")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/net/wireless/intel/iwlwifi/mld/rx.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/rx.c b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
+index 0401b19f8b091..1993b5a2b4aeb 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
+@@ -2343,6 +2343,7 @@ iwl_mld_rx_with_sta(struct iwl_mld *mld, struct ieee80211_hdr *hdr,
+ 		    struct sk_buff *skb,
+ 		    const struct iwl_rx_mpdu_desc *mpdu_desc,
+ 		    const struct iwl_rx_packet *pkt, int queue, bool *drop)
++	__must_hold_shared(RCU)
+ {
+ 	struct ieee80211_sta *sta = NULL;
+ 	struct ieee80211_link_sta *link_sta = NULL;
+
+base-commit: 2e38426836d729a3999223fe4c9a9fb0d2f6153b
+-- 
+2.53.0
+
