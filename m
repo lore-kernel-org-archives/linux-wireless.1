@@ -1,79 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796570678;
-	b=Zq00w/QomzFmguT7bzONgQlsgSLEsky90IcVsX5FK3NsHqWJn4qs5bh6bbfT0TB2yUZk
-	 KehgKVhzbQbWfYST58WUJU+InIX0v5ZblSJmiK3ogZo2rHJqjxhQXo3f71MYnMWQIOguJ
-	 tZbe0eDPmFeK2kaxjHDoWoncdxqGVkBYnvXRMDrW8rzblUph2dtOUvzO7RxzOIKuRampo
-	 zXZtW8eX9ufCdAypYz2RNwGuAjV07J6ME1HEAdQWx4vA7GbKiJ7gQOapr5SOidJdLLaOQ
-	 yyETXRdRtLEGy9gvK9tz8KRyHCvV3syilF0mLJDwiuSUdA6T0kVgDOfYcoTzbAlvwTg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570678;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
-	b=0TWhvf9tH8wC/Z4GMKEfh2L9pzowF0YvAzBAgqQgfTNXoDTRI8UKaLLry3CxAAjlGfoo
-	 oPHPiZEqVELSgsl4Kr3iNFeJsj4m1680XjGYbLXk4zCsmWCUtdhN8L5yTFqzaiXIryCvp
-	 OGY31FQqOpNnJgWhG/Ms3Gz/+SUZZ7YFX+5b/CbH6Y5vgO1d0Pit7MKzRaZdcO3j3Q5zU
-	 oq00G7GHok6Z4nDxTIu+k+wf53UfVFqipWpitYlhBzpuQCavydnFl0u7+RXDRr0bSE8uG
-	 4/qzkSO5PkOjG8OjD6mI7ZmPbAnL3iWfnOc6TgC7iZU88uS1zuAxPsVwaPTR8p+cCGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyugGIfE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CE606A31F;
-	Sun,  6 Dec 2026 15:24:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyugGIfE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796570678;
-	b=WZuOVbZxiBACg46Dc0doZsh7mblURyeQ27IyLwDlsz2BlUoU+x+pRqoSA6cIfIP/pYno
-	 whpnFgcZDhW/61UaGX5kq3EOMsO8h3smFErf4TN7y9nJ6p3bWfHKTEOdGZKqSZ2Hq8X90
-	 RaDdClbTkv41SnoqfouZ3SW1ZPrTNXdgevVqqEVm14pOMsvK/ryEtYZoSmN+7lX4mS/jO
-	 dYsVlDAgKk35lWXAMsM28XbSDmth9nZ4M6PYOdgcS+sjMJNn3M6a+nQqbPnIfgYE0c8bZ
-	 Blpta+k5gtwK0RUkJ2kwR+lPPE2rKZvYw+0KWT0Z3nlTSblsbTSSo9Va9VrqZvoF2Uw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796570678;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
-	b=Ke4BMQSbiA5Z0GzROympUw2siPcuUCgY7rcBxg10WPyCSfOuPb0LAJdPKZH1alSAq32b
-	 3I/lgdkWO793YDzY4Y6lrFIdMyEivXQiDHm/DmpxtKpEo04a+ytGhS+3keFg7DZmv9dnV
-	 51EftD8NiSdgwgFsenXZybDfrTGZ/xCcJR/UBkAsWCnBgc33gSLeb5EOC/StNgIGGkyNi
-	 ju3PbE9+ShOSqD815AjTKZjW4yO4FCxh38f+Cr+yBuO743aZYoJNMjRqO4uz/CdchYRh2
-	 aePmHVBgFnrkibDgulzarI85kOZFL8z5/ZMheQ456/msfVl5QpzaPUPwGOX40N3yd3w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796570959;
+	b=094mc3Konjy06hyT4OPFWNV/AbgoS5HrCnI/JZlDBJZ9MptiBQbbmPfghlbhN8SY3MaX
+	 4qllKXgsOfQtYyGcJIAzXbmcglCitgGJEkxgi2+kNZWoYqpiQ6iUay9j1x9YMCZwM+iP5
+	 RqSmhLGAkX27yyEyOFcpvP5djYJufgCRouwr7yI5S/xNBnOIIUNAm+pZShU+52GBNUkvJ
+	 jQOmHn2k4tI3XylbImmlRSW9vNDfZKJShOH5kIpWvsIM1f0Z9KkSl8VUS6bveSy6YoP5e
+	 x9yJ6QYxheLJD2a9EjJu71kz+DNST99DnzOzSJICNBmLav0r2OcZOmhMLjGUHadcezw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570959;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Content-Type:
+	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
+	 X-Mailer;
+	bh=JxpEZlZZD7MMLOZEk+suf9e3445u9+YEybx1+vZePrs=;
+	b=A044ddC54fFWxNLaKJOSDjzkfVF/MNb+adglX7jCtfXuWSr1sz/qtWt67qXKjlLDcg+C
+	 +1Cd0ygu2mwcVzuMrqYTH7yDifmSh++UYNLiP2w45II7ToNvi7EaLZq6wkSxstxeLT8eq
+	 zXPIfD70Dq5tsTtp+HA+t8BPPAZyWQw3Jn0/cxp/eN5GWYrqgJ4JQkY41cUqhkEzMdo/S
+	 hBEWeiTbWdTFcCu96VE4rpw65tOg4Fzbho4R5VoEtewNtzajnp3R9hwimsZnNRh9Tstne
+	 IcIRZ0Sl3XsNzbVOeyDpOoAyoGkW1aTdYdxaMHA0E7sjO2/0rZd5chRPlDQNtE2lgIA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=siZIuEK1;
+	arc=none smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D8B6A1F0093B;
-	Sun,  6 Dec 2026 15:24:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796570678;
-	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=QyugGIfEjEZ9HXXqD2Qx6a2hajz4y8avA/1nVqSRY6L9T7AIxD4ANgcXYrBAglgU3
-	 j4oM2V3AUdD3LEkFVJCQOLlH5l0C6tC2cgqKVQsqXDmTgFAT2yRZJfg8HBCUVQHbqe
-	 vpPWbxyLJBOSTcOuSgiJB8cGptFRyxrEdZR6Jgtv6bx25gSpNHkEcUOBfHzuND/mYw
-	 e68uGsTSI6aJPZOyNsXi+0E597RpiTMenyWX2hFPIIjwV4TbzXMzDZnvpqiZddcVRv
-	 t3Sb17X0bEjXJ33zLOUyEKAP/yPhK1yInss5/q1HFhRLvWwk5I3ZYWjQsIcXIliZrd
-	 lMhliLr6ffHtA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3701A507CA;
-	Sun,  6 Dec 2026 15:24:37 +0000 (UTC)
-From: Ruidong Han via B4 Relay <devnull+rdhan.smu.edu.sg@kernel.org>
-Date: Sun, 06 Dec 2026 23:24:37 +0800
-Subject: [PATCH wireless] wifi: mac80211: fix 32-bit CSA deadline
- calculation
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 199A5606A31F
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 15:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 199A5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=siZIuEK1
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67ea52372f7so2983092d50.1
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 07:29:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796570958; x=1797175758; darn=vger.kernel.org;
+        h=to:cc:date:message-id:subject:mime-version
+         :content-transfer-encoding:content-type:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JxpEZlZZD7MMLOZEk+suf9e3445u9+YEybx1+vZePrs=;
+        b=siZIuEK1Dsh85t5SI+iW8ANfmUVGSc4XHSkB6M2GLRiH7sF/5lg+MJ+fAKA7sOaHP7
+         uaTfKnNtrQFqoD+GMajqLHPaQ8hTxhQ22G99arqsXteTIKktS1/PtRUA+ap0plhC2SlR
+         4aSBG+0l7Xg0PW2pCbt5GeX8a7McBnV3btBj5hUCyquJl0mmaApc5e3+oZORAl1lRSNx
+         qFo13hM3FjHoaeKQD36IN4QCYV8sLuLag9SSiPC4kSK3VGG6soJ7k8XPwO2iwc8uaLFm
+         QjQdkyvS/ot7Wd3rw4Hz2U2sQ0ysOYDVL2WnkWG9s7DSv7UxkPBHja7kr5i4wp/gMEyv
+         96Fg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796570958; x=1797175758;
+        h=to:cc:date:message-id:subject:mime-version
+         :content-transfer-encoding:content-type:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JxpEZlZZD7MMLOZEk+suf9e3445u9+YEybx1+vZePrs=;
+        b=EuI4RjOsJ+yfKkcTYpvv8gtLQHgn5wBqxH7G0Z93gO6Uw8gd8yafDajLfuOrVankVc
+         5a/jjnlLuzObHLZnDpcELSpDcB+w6aCf3W+HKf2EfjjCKuXNxP8eH5f06fsNqPEta9vN
+         8hiqMedip4BeJdku5Kp8ovwN8+sNmsHo3HBTIrmc6GUgSQfdEetgZBPW03l70hVPYHge
+         oMSL3XjUOS/IK4o6SVFh+LA/MZEAOHNNnIghbNXQmFNuQja1LXwxK5768FiY6NlAp1Kf
+         wfuptfrD9CoicCUQw6uIKlC0jO90I5ATnMOsRnmR/dst2/QrhfTFa37ChGt6Kihn3c6+
+         D9eg==
+X-Gm-Message-State: AB4q+uHfdfJxdMVLUdN61H71z/urGHcN9EnkELi3rJM14eo0GYV2g0hU
+	jxew5gpNFeqI590hxCA6O5dGMtrwtGYhiNC7eN3YMM9rgocngG+/j/HQ
+X-Gm-Gg: AZFdTZcO1DxqRhnxIlFaYzYpQeX9t4ipPF/2hBKEG/sJTGlaCXf5t38QHGumwHCmw5N
+	zLUix3nMOJQcsWwsGkR2YT/oP20BJTxvQ0RzqrseKi3VlOtRYBnAZzk4ERKk6BzqeWClSmYhUBT
+	gD3iLIz9Yj5xyRT+WwWzjympQj9K0moZEbYcurYQE9M0DGPNnQgkiEisNz1ojWpafsr08y/jSLv
+	E4Koqus/ZN3Q9Zcn3CpzOLrPCfmyap1do1S1GPanudwt0zSBSbDMbLVFoXb6qUjuLlJa4DeQnPj
+	Lg8E+xlPy1PV5XhknI+DLcHf3oOgP0meptOKJYc9dKpHhVGnICCusGi+dqxgsVNVUG/KzR/O9hr
+	IJYbi91PCkF8FeNDcEQpKeQLnBEDBjvW2BT6/RFf2Zjtv5n70MqxcREJgOPb3Gijaq1HzmMf+zQ
+	lkU4f94vpjaESTafdVX4BOYfE7gDjiWluLgGAsK+ATyWYCHds1k3MMTIOV5KNHTrwd0RwjibLJw
+	zXcFitMdvx5mrVwwLipaksFCPCb9LVls3bgX95mcVrSUnNVcDdAMtUws1R5J4uSJo5OXsuwn9sV
+	/HMcr4A8bxEiCYEIkHveS0clJFgY6UOECocSygIbj5P71jhVGxxE8bgbwCwj1/G1fM7w2mqdgf9
+	NrZTAUAP1osdn
+X-Received: by 2002:a05:690e:140c:b0:67c:744:f66e with SMTP id 956f58d0204a3-67f6ebfadfemr3181770d50.9.1796570957879;
+        Sun, 06 Dec 2026 07:29:17 -0800 (PST)
+Received: from smtpclient.apple ([2600:1700:a136:4000:20d5:e33e:b717:3d00])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0be017fdsm3381476d50.3.2026.12.06.07.29.16
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 06 Dec 2026 07:29:17 -0800 (PST)
+From: Hatem Alamir <hatem.alamir.90@gmail.com>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -82,72 +91,174 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-mac80211-csa-deadline-v1-1-c355824d8c3a@smu.edu.sg>
-X-B4-Tracking: v=1; b=H4sIADR+FWsC/yWMyw7CIBBFf6WZtUQgkbT+inExwNCOaalhfCVN/
- 13Q5bmPs4FQYRI4dxsUerHwmiuYQwdhwjyS4lgZrLbOWO3UgqHX1hgVBFUkjDNnUm6gAftTSto
- lqN97ocSfn/cCby40kwhc/408/Y3Co2nb1qOQ8gVzmFq0Fh45HxfkDPv+BZSfLu6hAAAA
-X-Change-ID: 20261206-mac80211-csa-deadline-69e9a85ff06f
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, Benjamin Berg <benjamin.berg@intel.com>, 
- Miri Korenblit <miriam.rachel.korenblit@intel.com>, stable@vger.kernel.org, 
- Ruidong Han <rdhan@smu.edu.sg>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570676; l=1640;
- i=rdhan@smu.edu.sg; s=20261206; h=from:subject:message-id;
- bh=RsDg4+4Uxoq47ac0XD8HGTRPs5Tb/CYDzP/seccBHpU=;
- b=d8z8nVuUknF0Vb29Fsf1gxQpjbW1rcz7min7K58hKbfus7mSa+jU9VcIe9UIYMfkZnZZ5P2p4
- 4nzF0fL1cvcCWRhne2L1fm4h/kUnKfAWnbJReAp6Pvb4uA/7+9DzPOF
-X-Developer-Key: i=rdhan@smu.edu.sg; a=ed25519;
- pk=fIIMTvwLojwKL077x9p9rc5yWTqMT45WhfJMPkjDiSk=
-X-Endpoint-Received: by B4 Relay for rdhan@smu.edu.sg/20261206 with
- auth_id=1766
-X-Original-From: Ruidong Han <rdhan@smu.edu.sg>
-Reply-To: rdhan@smu.edu.sg
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: ath10k: WCN3990 (HL2.0) firmware asserts in
+ _wlan_mgmt_local_send_by_pmac after monitor vdev up
+Message-Id: <FB65F4B3-E663-4BF8-90B5-4F6731EB8776@gmail.com>
+Date: Sun, 6 Dec 2026 10:29:06 -0500
+Cc: linux-wireless@vger.kernel.org
+To: ath10k@lists.infradead.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-From: Ruidong Han <rdhan@smu.edu.sg>
+Hi,
 
-On 32-bit kernels, ieee80211_tu_to_usec() can wrap in unsigned
-long before us_to_ktime() converts the delay to nanoseconds. The
-resulting deadline can cause mac80211 to switch channels too
-early when it handles the switch in software.
+On a WCN3990 (SDM845) device, putting the interface into monitor mode
+reliably crashes the firmware about 1-2 seconds after ath10k sends
+WMI vdev up for the monitor vdev. Without vdev up the firmware stays
+stable, but no frames are received. I'd appreciate any insight into
+what sequence this firmware expects for a monitor vdev.
 
-Cast the delay to u64 before multiplying by 1024 to avoid the
-32-bit overflow, and calculate the deadline with ktime_add_us().
+This follows up on the August 2024 thread "[question] is it possible
+to enable monitor mode /packet injection on wcn3990":
+https://lists.infradead.org/pipermail/ath10k/2024-August/016000.html
 
-A standalone arithmetic test checked the new conversion on i386
-and x86-64 for every delay from 0 through 16,645,890 TU. Built
-mlme.o with GCC and W=1 on i386, x86-64 and ARMv7.
+Hardware/software
+-----------------
+Device:   OnePlus 6T (fajita), SDM845
+Chip:     wcn3990 hw1.0 target 0x00000008 chip_id 0x00000000
+Firmware: QC_IMAGE_VERSION_STRING=3DWLAN.HL.2.0.c8-00025-QCAHLSWMTPLZ-1
+          qmi fw_version 0x200e0019, build timestamp 2018-09-28 06:17
+          firmware ver 1.0.0.570 api 5, htt-ver 3.56 wmi-op 4 htt-op 3
+Kernel:   Mobian linux-6.12-sdm845 6.12.90-1 (uname -r: 6.12-sdm845)
+          CONFIG_ATH10K_DEBUG=3Dy, debugfs=3Dy
 
-Fixes: fbc1cc697309 ("wifi: mac80211: use wiphy_hrtimer_work for csa.switch_work")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ruidong Han <rdhan@smu.edu.sg>
----
- net/mac80211/mlme.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Reproduction
+------------
+  ip link set wlan0 down
+  iw dev wlan0 set type monitor
+  ip link set wlan0 up
+  iw dev wlan0 set channel 6
 
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index b5efc6ccc..d6389001e 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -3478,7 +3478,7 @@ ieee80211_sta_process_chanswitch(struct ieee80211_link_data *link,
- 	/* we may have to handle timeout for deactivated link in software */
- 	now = ktime_get_boottime();
- 	csa_time_tu = (max_t(int, csa_ie.count, 1) - 1) * link->conf->beacon_int;
--	link->u.mgd.csa.time = now + us_to_ktime(ieee80211_tu_to_usec(csa_time_tu));
-+	link->u.mgd.csa.time = ktime_add_us(now, (u64)csa_time_tu * 1024);
- 
- 	if (ieee80211_vif_link_active(&sdata->vif, link->link_id) &&
- 	    local->ops->channel_switch) {
+(Same result using airmon-ng, with NetworkManager and wpa_supplicant
+stopped.) Normal station mode works fine on the same firmware.
 
----
-base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
-change-id: 20261206-mac80211-csa-deadline-69e9a85ff06f
+Crash
+-----
+The assert is identical on every run:
 
-Best regards,
---  
-Ruidong Han <rdhan@smu.edu.sg>
+  qcom-q6v5-mss 4080000.remoteproc: fatal error received:
+  err_qdi.c:456:EF:wlan_process:1:cmnos_thread.c:3921:Asserted in
+  wlan_mgmt_local_txrx.c:_wlan_mgmt_local_send_by_pmac:409
 
+With remoteproc recovery enabled, ath10k recreates the monitor vdev
+after each restart and the firmware asserts again, so it loops (I saw
+"handling crash #23"). After a recovery, fw_stats reads back with all
+rx counters at zero and tcpdump sees nothing.
 
+Log excerpt (debug_mask=3D0x12, prefix "ath10k_snoc 18800000.wifi:"
+trimmed; from the broadcast-BSSID run below, the unpatched sequence is
+the same plus the txpower lines noted further down):
+
+[  347.390852] mac vdev create 0 (add interface) type 4 subtype 0 =
+bcnmode per-skb
+[  347.390871] wmi tlv vdev create
+[  347.401418] wmi tlv vdev 0 set param 48 value 0x1
+[  347.415654] wmi tlv vdev 0 set param 1 value 0xffffffff
+[  347.416127] mac chanctx add freq 2412 width 0
+[  347.416176] mac vdev 0 start center_freq 2412 phymode 11g
+[  347.416190] wmi tlv vdev start
+[  347.432165] WMI_VDEV_START_RESP_EVENTID
+[  347.432383] wmi tlv vdev up
+[  347.432402] mac vdev 0 cts_protection 0
+[  347.432411] wmi tlv vdev 0 set param 26 value 0x0
+[  347.448796] mac chanctx unassign vdev_id 0
+[  347.448842] wmi tlv vdev down
+[  347.448892] wmi tlv vdev stop
+[  347.453172] WMI_VDEV_STOPPED_EVENTID
+[  347.453293] mac chanctx add freq 2437 width 0
+[  347.453328] mac vdev 0 start center_freq 2437 phymode 11g
+[  347.453342] wmi tlv vdev start
+[  347.464209] WMI_VDEV_START_RESP_EVENTID
+[  347.464519] wmi tlv vdev up
+[  347.464551] mac vdev 0 cts_protection 0
+[  347.464565] wmi tlv vdev 0 set param 26 value 0x0
+[  348.507745] qcom-q6v5-mss 4080000.remoteproc: fatal error received: =
+... (assert above)
+
+The quiet mode command does not appear in this sequence, so this looks
+different from the quiet mode crash discussed in "[PATCH 0/2] ath10k:
+WCN3990 firmware workarounds for WLAN.HL.3.2".
+
+Experiments
+-----------
+1. Unpatched: assert ~0.1-2 s after vdev up, recovery loop.
+
+2. Monitor vdev excluded from ath10k_mac_txpower_recalc(): without it,
+   the monitor vif's bss_conf.txpower of 0 (not INT_MIN) makes the
+   driver log "mac txpower 2g: 0, 5g: 0" and send pdev params 3 and 4
+   as 0. With the change those commands are no longer sent, but the
+   same assert happens. So the zero power limit is not the cause,
+   though skipping monitor vdevs there may still be worth doing.
+
+3. vdev up skipped for monitor vdevs on WCN3990 (in
+   ath10k_mac_op_assign_vif_chanctx, with the matching vdev down in
+   unassign guarded by arvif->is_up): no crash for several minutes,
+   logs clean, but no frames in tcpdump.
+
+4. vdev up sent with an all-zero BSSID instead of vif->addr: same
+   assert.
+
+5. vdev up sent with the broadcast BSSID: same assert.
+
+Diffs for experiments 2 and 5:
+
+diff --git a/mac.c b/mac.c
+index 97e0a75..b82cfa6 100644
+--- a/mac.c
++++ b/mac.c
+@@ -2999,6 +2999,12 @@ static int ath10k_mac_txpower_recalc(struct =
+ath10k *ar)
+                if (arvif->txpower =3D=3D INT_MIN)
+                        continue;
+
++               /* monitor vdevs don't have a meaningful txpower (it =
+stays 0),
++                * and a 0 limit crashes WCN3990 firmware when it =
+transmits
++                * its own management frames */
++               if (arvif->vdev_type =3D=3D WMI_VDEV_TYPE_MONITOR)
++                       continue;
++
+                if (txpower =3D=3D -1)
+                        txpower =3D arvif->txpower;
+                else
+@@ -9001,7 +9007,16 @@ ath10k_mac_op_assign_vif_chanctx(struct =
+ieee80211_hw *hw,
+        }
+
+        if (vif->type =3D=3D NL80211_IFTYPE_MONITOR) {
+-               ret =3D ath10k_wmi_vdev_up(ar, arvif->vdev_id, 0, =
+vif->addr);
++               /* Experiment: WCN3990 firmware asserts in
++                * _wlan_mgmt_local_send_by_pmac when a monitor vdev is
++                * put up with its own address as BSSID.
++                */
++               static const u8 bcast_bssid[ETH_ALEN] =3D {
++                       0xff, 0xff, 0xff, 0xff, 0xff, 0xff
++               };
++               const u8 *bssid =3D QCA_REV_WCN3990(ar) ? bcast_bssid : =
+vif->addr;
++
++               ret =3D ath10k_wmi_vdev_up(ar, arvif->vdev_id, 0, =
+bssid);
+                if (ret) {
+                        ath10k_warn(ar, "failed to up monitor vdev %i: =
+%d\n",
+                                    arvif->vdev_id, ret);
+
+Questions
+---------
+- What does _wlan_mgmt_local_send_by_pmac:409 check in this firmware
+  branch, and what is the firmware trying to transmit on a monitor
+  vdev at that point?
+- Is monitor mode supported by WLAN.HL.2.0 firmware? qcacld-3.0 on
+  Android is reported to support monitor mode on this chip family
+  (con_mode=3D4), which suggests it is, if driven differently. Is there
+  a vdev/pdev parameter or command ordering ath10k should use for a
+  monitor vdev on WCN3990?
+
+I can test patches on this device and collect a firmware dump
+(coredump_mask) or further logs if useful.
+
+Thanks,
+Hatem Alamir=
