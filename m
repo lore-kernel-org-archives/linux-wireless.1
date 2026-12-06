@@ -1,87 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796575463;
-	b=w09aTFJgVB0Boz/hDeXh6WAJqqlYMi1VO8RRUJZXjpezNZRs9kajoTCJZOpt1D/FUNnA
-	 NgiOjBt1st3SQePn3/OvE/KNJ5OUkM5SfarwoRkDGtI7HqjafdnqOF+yta4tP5FiwPNpO
-	 bEQAxnew+3Z7jwz0IXtxhbDI7eKVKlq6o/dQt9JD6ePR/8NoBHqMx4qWGIuajMCWFddic
-	 5eiHSzrJsXWPXGl/9WYCkPawrcoPOOwXLEBqJAcAX0I5iSxWd+TjUaPPbyQBJDhAE/w6U
-	 25lep26zAWlDXVPSSA2YNEXIW/RVYV0/GeE+i7WFKyzyAgYUVdsp7Wck6sFAzoSABfQ==
+	b=QiGT7lAYE1p0ZLArHND/UhCevfnmiiDogHIOWWhczcgYI7flTLfVZfw20hqFYLgVD3nI
+	 v42pCFrauuT8V9puZLTimx7wfU1fAjPKBCJUkpB6z4ItCJW0St0Z1SYqi0UQoaS5jpBQz
+	 yJk/MgPmcmEjLJJjbZsLH3Vu0y7r5VUMakv25PkjCY2Ozx8QVeMlEeEvsjCIwjKGixYch
+	 EXKRG3QMtinyUtq9d6Nm6rVstNfogMuf4FD5RaBuc0uFIwvrCFuTsNS8Nt3XNONCiakPc
+	 l68BD+a6sKArgfSFYlbwNxR3/dS1qHUVGp1+nKs55jGEsECZlnRrdCkP1rPRUm4rAxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796575463;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ANOslX7fxE8eth2zlS5bLMISySMDkO4mMXbhine6qzM=;
-	b=4VzO37o1OVnqt1Ow71s04WQqdR8XYIkaJGnv47enY1w8s1kxr4z01aAWWAat8Ve57xLD
-	 59CZ4C1FBxVovVDTaSqS6WTv4QJSWnPbbcjYb7dZe6vrPtSbuo4opKDa+rp0/95EHBJzG
-	 UpB/i8zgz4I4GD0dART8NzU28avOchs6xq6u5h/qKYsDyjbaCvu6jVyFmgEZmFpKbV97z
-	 36L0itqCbhheBPu4i35WEM7ddGpcfzde4uURGjiInRttiMy3M6y/VAbvcuItfETP+Gg9t
-	 KKNojXGlo/pKq0+863mFQzDIIINHlt+WGuROcGZnXPFd3yKG2KWXyDorbff44XHclAQ==
+	bh=ur5hiocYKXNgKvRH9BeAPMdAnaEn84qEX3ERYDY5Uag=;
+	b=yJIwwI4p+iDcVfAgHuVrJkONGwjg2kWhc34qFARBY7HiWZEApKhDyWN5dAHJUm0NOmk5
+	 VNR7FqIIXTRtuRdXC6NI3cNL0L2Z0RhPjNT0GiMg5am7eSpPIkMteiEgZkPwhwPJYSoBs
+	 AdlHh5g9UqMBkM/1PjmTb92zKrBpT6DEB0LfgjiCqmnGKz08theQs3czzTYldQmkjwwSH
+	 cnR2lqNKx90WZJMo2GLHlHsvK/Ps9l8fRsTo/JffSLsJOXSNOALLvP1FiAVtKdbwwykkh
+	 HDaxX/+F6YpkiBc+LKFl/clMoOWvHWkoP8/IshAs7PBHQ3bvtouh7W0iCYQlezj0wHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ohSuAKce;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=doALoLDS;
 	arc=none smtp.remote-ip=209.85.208.48
 Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BBE606A689
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 16:44:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8BBE606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C3D1606A698
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 16:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C3D1606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ohSuAKce
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso2976158a12.3
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 08:44:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=doALoLDS
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so2780614a12.3
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 08:44:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796575461; x=1797180261; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796575462; x=1797180262; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ANOslX7fxE8eth2zlS5bLMISySMDkO4mMXbhine6qzM=;
-        b=ohSuAKceZs5Pp3Tcn1oCh8iQGqCuocLQFm/BgbZq0xlRBgP9AX7hRm9btj1KFOGtaO
-         arPPZx5ASbSndPyrnXHOHc++uFRso/krDxgTFgMyxCwSlfvBryqHSLEV8+GKCFbMxSIl
-         sbdTNDnCLRPDAbaKMmQpLwo5tF6pDXJrqypj0BvAEvArRQGisVZcYBVeIpQ9Bw62SXcv
-         vVWSDcwU2skg3Sg7lPAXRl+mHgd/GJUetsol8foqo73HMviA45cL/bC/YnabRChLCF4J
-         qpTaBeeccGwix+8uLDnxSpkFn8hFEU169JekfmiUerkAhUtDyo6iCD226lOiLu1FKAlG
-         k0Mw==
+        bh=ur5hiocYKXNgKvRH9BeAPMdAnaEn84qEX3ERYDY5Uag=;
+        b=doALoLDS3kLiG0umoGb6XWVrmwACsY4eNm2Ma8G1HF3LbD2qMnuq/f1ySBoOuExxNE
+         uTQEuZjCEWhxo9siQAkKlgwELnxDjzVGdzGcOyOxKkoeAsgjtr2S1eSwVEek+coXc5Cg
+         rp7srivnbqA93z8J+9R1OblpVfLJ14RMS18+kHpQmE/cl9DT28xfYSDXEKtu0DuEQ4io
+         rJiWwsv6rFox7j5/jFovwbt+1Sk2mpIl2eV7qwx7ysONAXN+SwUoObRcv20THyS8hm1R
+         u4E6BbTzKtuKk7U3UspDlxV1KlnKY2n3CfnyOawe0dXL6tvwgrT/m+Yq0rLt4WWeMFwa
+         JUfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796575461; x=1797180261;
+        d=1e100.net; s=20260707; t=1796575462; x=1797180262;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ANOslX7fxE8eth2zlS5bLMISySMDkO4mMXbhine6qzM=;
-        b=RnUVVnRc9DYgnHPuFyypmTn4a+2Fa0z0OGv/7NF893qBnjr9Y7FIuOe4iXlbxwDK8E
-         BB924Yq0e7G+ezvcCPvJQsJOMRp+Q4N2uY+znICAF2MIZSuKAFHSlClukIum+ymNLRJ3
-         u6m/rdtvXEJU7xEeSsUJl8kCXHqecdfOtzbXlARrRFCftsqLQK6lMozmdcvWlHCj9JIj
-         bp/Ry2BbatrGBNppRCSvtPEU05UcnZnizev11Typ15LwBT4+R0RD+0BIsqwtDkYLafIv
-         B348E25qzMqHnrKM7iXfGQv9l01Vcy8iS84R2tR8vucUCtdYj9EJ8DymO5krLZKEz5S4
-         sKVw==
-X-Gm-Message-State: AB4q+uGxey3xxBAtr/1hQEtw35wBaSKx3YhgyOcnGX8LBQfNCH5l9IVP
-	q+30KCr9jKLtsNwrZuBExlf7uqwv12zNnzJLiAP7nNjHzo2rM8rftIJJoYD+n591ek382ScFOmO
-	FnjDWPpMy
-X-Gm-Gg: AZFdTZdrnxmGS3fqYnppuVjhgCrRb/UBMdFtGPiESJ1dPEE5ELUKFNzo5Fm3hOJGTpo
-	sw9CTU+S7uM5T7W05UiQw6F8rgmtZ8aTkDgyYvT8QyqhFnS61kbs5emYyU/3WJg9/4mxjD5crxA
-	uB3N/Vhvl9ojz5tov1ENqxzQ6Weup/shAx6nwcWvgdRoGvRgYBt2CZzBjBLD2Sd7UZOIlUf9o7D
-	d3ozP7jw5HUfUIvuY7LV39nDcuOqW0ZsQBOLREmEF3i+Yei7oWkgEbbcbcFZiVsiVrDAY7jSAHk
-	oCPJCZB4MFyolutHj0MXpcZZT1z0K12tmIwWAHvgC3PqpK1DTNnr9nzLq3yqCPLim4ildmZezKl
-	+VaXnBYKSSX6pGeA8Si2CbArgNpI1yOb7b0KrobBEKOuOtOSS+FtRYTNgYhVWKkInLSMiA3pka+
-	JbhvRRKTz+pGCkzEM+lu86ukCimEZp53paLAI2qAiM5GAlpgPlQNDwEXAtg//Wpa/xXzIPRMF7v
-	nde+5wYXAhPt5IcKfkE6G49K7JFO9A21widK829dXp6qzQ5NrX2SLBRmucGbpP9/2d4R432ZIfw
-	BWFtbUtqgFOKraaRskq7IJ7BMjq/sxN32mKb/CsCbo4VbytmkD0XSKBP3ue4GnOhFrToBBr1rHp
-	StlNzzWXEki39wVmfLVXV8QbM7bSB504JwFUE9oAICANNwoeQsdDUatew4B2fhlmoIOHZwoM+Oa
-	7rzBbYmvkws4u1kpTp1iG6pwQYu7UstLPiYGg4sdfRTRQzxvaD+6uTaLrG3KGEZGm9M7egyq5Vf
-	M37iQXq2s9aSJYxQESPKq2dhb7SMu+cD5gbiVaryjhJ+dCoE6qHyWH/rVOmvfjTzWzL2nIhZYGT
-	H5bkjQf4X/IosUBYUAN8gcYwNEkUTD0VuZTqpnAJ+XA=
-X-Received: by 2002:a05:6402:1ecb:b0:6b4:2806:b057 with SMTP id 4fb4d7f45d1cf-6bcc22520d8mr4228898a12.35.1796575461011;
+        bh=ur5hiocYKXNgKvRH9BeAPMdAnaEn84qEX3ERYDY5Uag=;
+        b=WqES2jY8+cDGLFBE13CFUPaxk3oo/zSYjBfBHKxw5SNTtOsIpS9UXa7/Xk1QSUufHR
+         Hf4Uf6Oct+Jdw+yZ9bXEVmHHUogN0G71qxgc2KYLpHX2vS0rns/ZzSKg3rJqyuGm+HxE
+         07e0Jg8fP3ipOaA+67VxG2q7ewBKNei5HGPzA6NmUWqAoqNsGVwGM4hAFbqNyW4i7258
+         sDGomwg1rcSm3obbz7DX4JkT7nIgDBiNA5sT0m1kV2+O+U0rgNtAa5kv57OLAC9RebXP
+         Tvor9Oe5e0zN1peVL1c961diCCGKW5no8HOIsgQNAll9iEr00ugCA5rbKIcE15/Y3jdj
+         zRUQ==
+X-Gm-Message-State: AB4q+uHp/aV6eijtR3hmbSX3fDi1NRUsYjQhQpVvE2+EsmpMHl2e4J7k
+	8cwAU1axSDhcmL3blLA22n05Ul/DTFl/yyK9bgftLqVTcqrRPqsK7FHuCxt4XjZXcQ==
+X-Gm-Gg: AZFdTZeowmWQC6qD14pAX29bIJQP42pKFSG3Os9E78ZYevDX4g+BO71oO/CeN66nkqo
+	9N/CJaIyaJWpHZ3o0m4kt97wbKCPNeFGi7s56++2hACNioei2ZZSW2IvovPknF2OoKDTQobD7In
+	Fv8NIzInA15klmRb2iSJAzQA5Bc7kG1N0s0Rprg7KWX40nD7DzIZ/VqRkI/w8ozdSMkBSlIvYyc
+	YDSu/r+B4tMBV9Vh4rSHdYVe/kS/M6Nf8XJhi5hI5YIJCAQ0KtOjwTg8ys0bRX3Er9GZV5x9jRF
+	6hPSmYB5Q6f81lro7VYcaH7f+X0aGXuVRL/tb+y6utfDhinkYcoMF4rxdfG2NnBaXXpzz+cnYs/
+	48vVLbmgnuYRqqjcVCE9Tp6iqnD2pR8Tae02GyYakIYjR3UEd0D8BPugyogVyhOklSRFIYIhPU7
+	fMMHvA0lyHGvszfVtHMZYlS4x8oPVAGLgJnpCS1+GKTgz+/uKIS8V+RwDhjiVCIpGi6WYdfQ5+h
+	oYMKV16gFrE2uIOcbQDfklHfuFVdhpZN3K57GQ7Hw7A5JHZrKY5FulF5w5t6k8EqoiLlLjv56tr
+	JjCeHnhWdjdKzCuLuT4M82YipKHULDPEZ7jv0bc64ic4AsFp4qHjFYLWkA4S2qyX45qFF0U+nbI
+	jAYgoefWfiaDCFURmlyJe6bs6H/MeuCDeX/C/fRO8eNk+BAS5XpSor8gwy9YKAybsDtZma4ap0N
+	Fj9a5nEm5uqY3GJxWYH9aqDQSQ8XtVTyPK8+zPzStxNo6P5TADfzDJfRGyKr8jters6ESPuBMhs
+	zXRjjnkvuzgVKoSzyJpLo19ICoCWvVtYPuxf7pAE66N/HGW3xFkRWqnUG1Ir/bMjeeRUSXZVdr9
+	yopvg9SNCmxp48RFEpurgm9+7SPtUy55VvHklHrP8y/+f6t0e8LbPLA/EMsQNVfF
+X-Received: by 2002:a05:6402:249b:b0:6ba:b20f:60ef with SMTP id 4fb4d7f45d1cf-6bcc1643d34mr4110412a12.14.1796575461919;
         Sun, 06 Dec 2026 08:44:21 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.19
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbff5263sm2708639a12.24.2026.12.06.08.44.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 08:44:19 -0800 (PST)
+        Sun, 06 Dec 2026 08:44:21 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -112,9 +111,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
 	Govindaraj Saminathan <quic_gsamin@quicinc.com>,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>
-Subject: [PATCH ath-next v4 04/14] wifi: ath11k: clear the crypto flags of the receive status for each MSDU
-Date: Sun,  6 Dec 2026 17:44:02 +0100
-Message-ID: <20261206164412.2654357-5-julius@bairaktaris.de>
+Subject: [PATCH ath-next v4 05/14] wifi: ath12k: clear the crypto flags of the receive status for each MSDU
+Date: Sun,  6 Dec 2026 17:44:03 +0100
+Message-ID: <20261206164412.2654357-6-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206164412.2654357-1-julius@bairaktaris.de>
 References: <20261206164412.2654357-1-julius@bairaktaris.de>
@@ -129,49 +128,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k_dp_rx_process_received_packets() keeps one ieee80211_rx_status
-for all MSDUs of a radio that a REO reap returns, and
-ath11k_dp_rx_h_mpdu() fills it for each of them. It clears
-RX_FLAG_DECRYPTED, RX_FLAG_IV_STRIPPED and RX_FLAG_MMIC_STRIPPED of the
-MSDU before, but not the other flags it sets for a decrypted MSDU:
-RX_FLAG_MIC_STRIPPED and RX_FLAG_ICV_STRIPPED for a group-addressed
-one, RX_FLAG_PN_VALIDATED for a unicast one.
+ath12k_wifi7_dp_rx_process_received_packets() keeps one
+ieee80211_rx_status for all MSDUs that a REO reap returns, and
+ath12k_wifi7_dp_rx_h_mpdu() fills it for each of them. As in ath11k, it
+clears RX_FLAG_DECRYPTED, RX_FLAG_IV_STRIPPED and RX_FLAG_MMIC_STRIPPED
+of the MSDU before, but not RX_FLAG_MIC_STRIPPED, RX_FLAG_ICV_STRIPPED
+and RX_FLAG_PN_VALIDATED, which it also sets for a decrypted MSDU.
 
-A decrypted group-addressed MSDU that follows a decrypted unicast MSDU
-of the same radio in one reap would therefore reach mac80211 with
-RX_FLAG_PN_VALIDATED, although the hardware checks the PN of unicast
-frames only. ieee80211_crypto_ccmp_decrypt() and
+ath12k_get_dot11_hdr_from_rx_desc() drops RX_FLAG_PN_VALIDATED from a
+group-addressed MSDU that was decapped to Ethernet, but a decrypted
+group-addressed MSDU in native Wi-Fi decap that follows a decrypted
+unicast MSDU in one reap would reach mac80211 with
+RX_FLAG_PN_VALIDATED, and ieee80211_crypto_ccmp_decrypt() and
 ieee80211_crypto_gcmp_decrypt() then skip the replay check of the
-group key.
-
-On IPQ8074 hw2.0 with WLAN.HK.2.12-01460 this is not reachable: the
-firmware releases group-addressed MSDUs through the REO error path,
-with error code DESC_ADDR_ZERO, and ath11k_dp_rx_wbm_err() gives each
-of them a receive status of its own, so no reap carries the flags of a
-unicast MSDU into a group-addressed one. An ath11k station under
-unicast load received 29011 group-addressed MSDUs there, and none of
-them entered ath11k_dp_rx_h_mpdu() with RX_FLAG_PN_VALIDATED already
-set. If a chip or firmware delivers group-addressed MSDUs through the
-REO destination ring, a radio in range that recorded a group-addressed
-data frame of the network could send it again, without any key, while
-the receiver gets unicast data, and the station or mesh point would
-accept the copy.
+group key. Whether a reap holds such a pair depends, as in ath11k, on
+whether the firmware delivers group-addressed MSDUs through the REO
+destination ring.
 
 Clear the three flags with the other per-MPDU flags.
 
 Found by an LLM review (Claude) of the code.
 
-Fixes: 2167fa606c0f ("ath11k: Add support for RX decapsulation offload")
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_rx.c | 5 ++++-
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 516856c531a98..9f6872f2c8e1b 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -2376,7 +2376,10 @@ static int ath11k_dp_rx_h_mpdu(struct ath11k *ar,
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+index fa591a03ecefb..e373534457496 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+@@ -414,7 +414,10 @@ static int ath12k_wifi7_dp_rx_h_mpdu(struct ath12k_pdev_dp *dp_pdev,
  			     RX_FLAG_MMIC_ERROR |
  			     RX_FLAG_DECRYPTED |
  			     RX_FLAG_IV_STRIPPED |
@@ -181,7 +169,7 @@ index 516856c531a98..9f6872f2c8e1b 100644
 +			     RX_FLAG_ICV_STRIPPED |
 +			     RX_FLAG_PN_VALIDATED);
  
- 	if (err_bitmap & DP_RX_MPDU_ERR_FCS)
+ 	if (err_bitmap & HAL_RX_MPDU_ERR_FCS)
  		rx_status->flag |= RX_FLAG_FAILED_FCS_CRC;
 -- 
 2.53.0
