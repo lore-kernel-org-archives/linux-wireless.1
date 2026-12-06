@@ -1,86 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592882;
-	b=I72W+twDJMTUgk1xfbCkamRqwRzEn0h6WMkezp7ptKPxe82x0hvJeX7xoB8TNVhXRSth
-	 ty9bEriLr9EbZQAwUeKg7cEC4jnRojqskS0qRo2Zw1ReisdqcwvQzdb9uTRL+8SdDy8L+
-	 +enTotVbQG//OIC38W+gu+fQa0VopsZsLbBmOcAGGKkO70Lor1EObBUc9brviDAeBxgkY
-	 tH5Rp+po68J03e/0a6EumWQqqTtGVvpmeE6PX9Me4S50UKTQYlTM/g7VpX288verVnmxE
-	 1FIzSTOSqE4SowiMPW+bcbSiN+SZqmAQHxuk79j3S2wyth84n/Qw5NJiVXn10wQRwsQ==
+	t=1796592884;
+	b=uai1ipKpEUAEZVGQFvWBLoMLFeGSTd2x0QaTJOJrU+k3a8z+i2CxRGDEyP1v/LqtPRCK
+	 gcisVrwf5YcZuX7UKcshbERIN7oEPT2PqEFgHfmJc1+WAPJ9cvCj5cylJJDOd65Y7FHEx
+	 9NuorKavLSmN4t68v7+7EWFUY4M94IS0udR7cBHqECIFps9z0O8MUWBEENdJIbwAa/vBu
+	 NeH9/vKS00HuZyMsbXDtXmZFFauVC2QX9YYtq3escqFLWU8x14epb6Lfp8v2dQRD7Muxq
+	 ftZk9XpEEgNrPhnAfuFdZaCjFkDmSAMF42LVM2TubZOPqfqAtwsjZV85pzPR0/VDo9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796592884;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bycj/7DI0EHGw54agw7aWAqjMmeBMk+cg+O+tziEeKA=;
-	b=syb72yNNnRaPTm41Vrzp/HomygbpJv57KPuB+1bmpXYrnUGShP3DU9Aq+pobga1w6Yxo
-	 23PmmxaMT/GbUPY0WvTBE+kTa5upD2ohRA+g4Z+rnneJRFXoK1SGOAk3rjXuelLXhWSJ9
-	 gyC1MXKcELue427m0uYzL9MxQeonSVXPuuM4X9zSZbAAH+COulVBC12J/HR7v5ZOl0MH5
-	 Zce698eaRIS4d2XdGFRK1tpTH2oj6sv2r+N8g0mBpGxNm6HaVoPRGQhv/r+v5IUBks5cT
-	 cer3fHQ3al6weG+S3k/MlwHHEIxqEVsxVEWDCJdeGXaobwNRCj4PEFF+d4+kc3Q8BXQ==
+	bh=Q8yKDSjJ8m2pV/fW+d8zSLitGjfxQUAePENZQV8Blig=;
+	b=3KcvLd6UraDwCVhVcOKxR7p8xhvguiK80CIBGCnFxnoyMXy4wTIeNMFUlr8SD+mjHmfR
+	 Gh8G7UqrIRCYJp/umsCnJ9TC/8n/Mwjnd0csxCTF4wNb+a+gY5Xw1AeglLsEMTHL3eWkC
+	 wO2xfZaW6/os5rp4OWGC7VggZE7fcVQTIIAvO9C+5X6ynJYPJRKDDvy1LaqGZTGgI6uUS
+	 LiKjO31VIXufjDGksgLvuQ1cUMFF45UyOHkN3sgTjtRCHnh8l7qw5WYOFdqVsh5vhgHOq
+	 d0RLttdWLEaTndhixDDyRcEf6VSx72u5kGEc6xA/xq13sM5I0U6DqjPRI0FtE13wLjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nLAAxmoK;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZNizIwuu;
 	arc=none smtp.remote-ip=209.85.208.49
 Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AAB8606A339
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 21:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AAB8606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D10606A334
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 21:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D10606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=nLAAxmoK
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so3278469a12.3
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 13:34:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZNizIwuu
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso3383958a12.3
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 13:34:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796592881; x=1797197681; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796592882; x=1797197682; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bycj/7DI0EHGw54agw7aWAqjMmeBMk+cg+O+tziEeKA=;
-        b=nLAAxmoKqZJ+ZxlUe8cbXvw32ytF4JERM7zPQKMk22FA+ZEAHG05jcYRRiloxWvWrd
-         OZpr2opIMZwV8eU6e/ZawmCmecDFx7fddPH+hhmychYDwmRVNeSH7fxNiyxRTuIcVY0y
-         5uB6eeTW0M+aeGAhZb4MzjVRzrG33ib3tXB/BQw12EzgskH7+P4pCIQZyforAMx6AL4u
-         P24t1qoM5qR6042mrczb0vcc9goMa/QL7GqxO50LrmvAJJwF6F+9d8oBpQoiSHDO08B8
-         jAyY8kIwfzgCWwiHVs4moX9VXQ9lSL4+EZSQFeyNhkWuJ07bUohcfhnoNzYeO7UaYt2H
-         +lew==
+        bh=Q8yKDSjJ8m2pV/fW+d8zSLitGjfxQUAePENZQV8Blig=;
+        b=ZNizIwuujX/6BkRETQvDEosPw/RRPUG7YrtWzhVoQ/gjFAzTPfbvhLxNWr/Oqvrt3x
+         vKzaOhcTxCb7ZTL8cqdZ3SbqR/R5csSM73/MZscTpB+GpO4PhMZKi/ki0IZ0XEUj+OzG
+         I+cByGQLZM7mirBUvYymIkLUkL1xl78uY/vvvcPueoVG3u3koVPju953Hu2qSpRN72bf
+         QHHIi456CCJh8cu1Aw33FeMlEq0jy2PeR9b46RVqcyfQgebVZFKfJaPtggbP+zgTRv8G
+         cGLY4Y09lHq9CYt76D4EI0YuXkZ23DN4Cif3p33Mb8awWJ1LFQsJCMuOfYXsyev3FVzs
+         WJjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796592881; x=1797197681;
+        d=1e100.net; s=20260707; t=1796592882; x=1797197682;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bycj/7DI0EHGw54agw7aWAqjMmeBMk+cg+O+tziEeKA=;
-        b=ShOyVFp0Z5Ransx7+3Tzu7Oy6sfxAOh43Ib8YW/NBhfuTg0BAk7kkk5B0gP0fJ5nuP
-         4lNm62x91wRnnc0ohL57LpjXrIBNRicLQ0uEheNSvJQVb+SddjFYgrxOCEPBcFvQxu3m
-         jSGMZyc3njzBcQNkSPLv2PHQ9V3m8ipbpbxiiKU4pshKWuwV1/LuPtttBJ3vetg7UIpe
-         BdrzMj/+FYpknV4qoqrrrK6tEY2F5F6Tc1sxvYB+Wp/+FMmrC5hoINGmjhQO80guyxff
-         59XDUAGlc1A91oX4C+bSkG61QgSVAIuwdIjJNWfwX/Y0DY//hgzBr4BOJVDyZaJFvsPQ
-         Evrw==
-X-Gm-Message-State: AB4q+uFlk1ok1CreNyTYem1JMiRVlnHKz7avqo/bp6nSycBCw/9JR9zu
-	60QZxF61KNfA/qHCY02th2Cbj/d7EcoAv1ExAY4B27R8GNCtzMypouFDeQY5+FPQLg==
-X-Gm-Gg: AZFdTZc1qigMs/B87v8CTZ5tkmfaILFDeYaRevIy4x8v1WaUbl0xZlIRg4pWPPUYtSJ
-	3tcc7nZ0xFQNDV341PfuhEigw+Lv9pzUyuxNJPI8fhe1vWcKagHu/i7zpp32EskRLFJZPdMnQsH
-	8qaFNHYFjlx+WA+7auhgkPfatHyOh2YDaMx/VDztfPkkx61qC/UAI+4hNcm2QUv2fdo6zGYnYXh
-	V0ipyaALn38N5AhRS2odz7FD3OowUlt1clU51pbnjWAH/YsLT7567P/GFENnNebdudPJZBuz42R
-	YZbm/iuNwb7CqX7m3OzazcY9Ahxb8LwFfvoYmEHItPVMjIFy+m7sbNGECspLcBRIfDBZ4CWsYxA
-	dn8FXD38U5A54OjZroXPva/Im8IX0tRr0/XzlxYKI1NnDaKTB7cbwgXJtOHll9ol7xAXNvIJs4S
-	WrmkTkcbPK36V1nRE9HoTyjdnSJooaOnTqL3R5xvm6jjw0hTuBtCbXaPwWYf5LW+w/ex0pdDu+d
-	wt98/mjsu0/GnoB9At4harQi7MelHvgsUxOWSMU+N6z8wOi7YCmc4TmPTazittLKf0khnFdVSqD
-	VQL06vaULiXyn7PGItydnRJ5lFGA7VBwqjiDVAGRYb/xRB6ezUIaP+qS7Tsz3UDIHTMcXRo+IYa
-	h0upJv17EOFvTg9JLLkyWB5zhA/U5VTtYoIRs45Y4X8AIUKHf1SqNlNJPWI5sh1EBvsi4gtK1F4
-	p4TUVrt2hNaewSCHUkIuEpkSFe93RNR+CSNOuUvOz1/EJXGk8YcQspmm9Fum0239VJ/VJEQM7A6
-	GDo4I3UKWiHoSwGFaPk9cis8vGG/n6ciH1PMXmUNBbbpfWa0axuOfRitKl0zMNkwrftsDSuCQLm
-	tWj7ZUh4hOw/XiBHdzzKTJJKPm8jf6bAMTX9IPsePak=
-X-Received: by 2002:a05:6402:1cc9:b0:6ac:bd53:d29a with SMTP id 4fb4d7f45d1cf-6bcc0bf908fmr4292758a12.3.1796592879917;
-        Sun, 06 Dec 2026 13:34:39 -0800 (PST)
+        bh=Q8yKDSjJ8m2pV/fW+d8zSLitGjfxQUAePENZQV8Blig=;
+        b=ma25HXtnNwn6YiLxjh5Kbv5dV1il2yC69Xu+XOqTQAHZyU7OuLdpaVsfqH/94OMYze
+         q4CV1/HeTfVno0hdc7PZHBfFw1+OYl9xx0AwsmDA7TtO9b2YzlLo0G7YRxb+awyFbciL
+         gwqsn7I+UzeV0HXlnrY29HEvrpSY3xJqj+KGRyCyuveT/EjT9JCdBLK6jAdXopaUXwAI
+         rqU7ySPTJX4hTPfbmT/UnzsGYUn6gOrqlUvnr0EJblnGLiEggrOMH+fHNnyGc+A6yx6R
+         8WQbG+tIA6Dx0z7JZx8s+68362y0LwNEjJS4MVjxbpILjk4btHLjeuoYRnqE5FEYb46g
+         fkSg==
+X-Gm-Message-State: AB4q+uHy0wQWe0CRVOQR/U7fNzCctfUG78hkjDtczPl2M40fh6jCykFf
+	p+VaT45uWbZ2yYRno765RdEov26XbntOttz8VglW2cjMrj2JBdhDwsmIN4MtNNTKvA==
+X-Gm-Gg: AZFdTZfAWVSrzBHtRX2KR0iLxyPj7DYu4bELFWSpA1tFqaJtyrip8TRTCAlYNxpxs0n
+	1SYKe8c0jbgXWcwx0vf4FLHtl83SnssxRyRAdvWkwAXUNxEmGYdzNMuS+8BiJdWLFwmtWV080nB
+	y2LLh3f2lw1UldVXFKLcPYwI3JRfkEo9s093via10G9sRYkui3c2kAFS8xWTirmisR/jVU2C13J
+	Z7Fx8HzVJw7V8MaAQFqgRp3GekMHjjwLCa+bY2uZmpbbRSlPc1iVm1bRPdMVb7OCexuyxyLAUbZ
+	ymk1zKt+torTenRDn0crGEAQnDygo5qDvN2kfBD8FYeRuPSoLbLEFuZjvPeXKaO5vIdSUCUL/wQ
+	fAFojCr7TMdSw9Fqn0YTtikwXsYHubv9TtafI2vULnDJ5cXAzyB0OSv8rkkSoX75cXgfyBoXF+h
+	XluNQt2d/ia5ZtWeF7CvByNM2IVwg/6KQtkOX9rRnS/H2cmlvvCLSuPGVoEbiNZT5hZBGSrzh1B
+	0OA9X7vQ0LZu53/Y8wiqkhmiCKJgUP35+4DUGfupQYO1yUxpOKwRAUKIIb1cvRkF+8Ow91lqAO4
+	zaan6w87GxBdbxRxU/vFhvNfLwzXZS8unj9gN92JzMY73Mq0T93oUDWcsXB8Wg+KqVLlRyE2KBm
+	NT/bTcHh7K9hnnOhKnVvBvef+p1xQuhsxth/2G7F+1TKuvsS3fDlsp2oekBhVECkRvs4DN5wBVR
+	ZkLhAdm8L4FtTN3sEMMJWfWuL+S6ZYL12m1r4xa1uvliaGKr0TfZ45TUsav9E0PKjfMA6ief0XT
+	4XF6e9uy8D5aJPhhOV9Ib8qljCWCvEOxZgFXax1ilKAh3AZ1nBY4YvvCJ+SzU6GgCnUHqzw+jFC
+	HUZVD2XoZqEKUY0oTjIuJO2gHaF/ruF5wAVyHiXZDn4=
+X-Received: by 2002:a05:6402:4515:b0:6b6:f5b0:88b3 with SMTP id 4fb4d7f45d1cf-6bcc04e3f0amr4779883a12.3.1796592882130;
+        Sun, 06 Dec 2026 13:34:42 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.38
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbeb41a9sm2862046a12.5.2026.12.06.13.34.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:34:39 -0800 (PST)
+        Sun, 06 Dec 2026 13:34:40 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -92,9 +92,9 @@ Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v3 4/8] wifi: mac80211: need the band only for a legacy rate in the AQL estimate
-Date: Sun,  6 Dec 2026 22:34:29 +0100
-Message-ID: <20261206213433.2093409-5-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v3 5/8] wifi: mac80211: advertise TSO and SG for encap offloaded frames
+Date: Sun,  6 Dec 2026 22:34:30 +0100
+Message-ID: <20261206213433.2093409-6-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206213433.2093409-1-julius@bairaktaris.de>
 References: <20261206213433.2093409-1-julius@bairaktaris.de>
@@ -109,130 +109,311 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ieee80211_fill_rate_info() rejects every rate when the wiphy has no sband
-for the band it is given, although only a legacy rate is looked up in the
-bitrate table of the band. HT, VHT, HE and EHT durations come from the MCS
-tables alone.
+A driver whose hardware segments TCP frames and takes frames with
+fragments on its 802.3 encap path cannot say so. hw->netdev_features
+applies to every netdev of the hw, so a feature set there also reaches
+the frames that go out through the 802.11 path.
 
-ieee80211_calc_expected_tx_airtime() takes the band from the channel
-context of vif->bss_conf, which an MLD vif does not have, and uses band 0
-(2.4 GHz) then. On a wiphy without 2.4 GHz the last_rate_info of the
-station is rejected whatever its encoding, and AQL charges each frame
-4 us unless last_rate holds a valid rate. On a wiphy with 2.4 GHz a
-legacy last_rate index is looked up in the 2.4 GHz table, where it names
-a different rate than in the 5 or 6 GHz table it came from.
+Add hw->encap_netdev_features and hw->encap_gso_max_segs. When the hw
+supports encap offload, mac80211 sets the features on each netdev it
+creates, and ieee80211_8023_xmit() passes them to
+ieee80211_tx_skb_fixup(), so a GSO frame reaches the driver whole.
+ieee80211_tx_skb_fixup() segments a frame only when netif_needs_gso()
+says so, as validate_xmit_skb() does, instead of walking the GSO
+callbacks for every GSO frame. A frame the features accept went out
+whole before too, as skb_gso_segment() returned NULL for it; it now
+also goes through the linearize and checksum steps, as in the core.
 
-Check the band only for a legacy rate. Pass NUM_NL80211_BANDS when the
-vif has no channel context, and look a legacy bitrate up in each band
-then: its duration depends only on the bitrate and on whether it is CCK,
-and cfg80211 marks a bitrate as CCK in every band that has it. A legacy
-last_rate index cannot be resolved without its band, so that fallback
-gives no estimate then.
+Whether a netdev sends with encap offload changes with its type, 4addr
+mode, fragmentation threshold and monitor interfaces, and mac80211
+switches its netdev ops when it does. The ops of the 802.11 and monitor
+paths get an ndo_features_check that drops the encap features, so the
+stack segments, linearizes and resolves the checksum first.
 
-Fixes: 8ed37e791960 ("mac80211: use rate provided via status->rate on ieee80211_tx_status_ext for AQL")
+AQL charges a frame by tx_time_est, which ieee80211_info_set_tx_time_est()
+caps at 4095 us. A whole GSO frame to a slow station, or to one whose
+rate mac80211 does not know yet, would be charged less than its
+airtime. Segment such a frame in software instead; the segments keep
+scatter-gather. The check uses the rate of the station when the frame
+is queued. A GSO frame without a station, a group addressed one with
+IEEE80211_OFFLOAD_ENCAP_MCAST, is charged at the lowest basic rate and
+is always segmented.
+
+The tx statistics count a TCP GSO frame as gso_segs packets, with the
+headers of every segment in its length. Other segmentation offloads are
+rejected in encap_netdev_features, as the counters do not know them.
+
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v3:
-- New. Found by the hosted Sashiko review of v2, on v2 4/7: on an
-  MLD vif ieee80211_8023_gso_fits() and the AQL charge used band 0.
+- Segment in ieee80211_tx_skb_fixup() only when netif_needs_gso() says
+  so. Found by the hosted Sashiko review of v2.
+- Pass NUM_NL80211_BANDS to the AQL check when the vif has no channel
+  context, as patch 4 makes the AQL charge do.
+- With AQL, segment a GSO frame that has no station (group addressed,
+  IEEE80211_OFFLOAD_ENCAP_MCAST): AQL charges it once at the lowest
+  basic rate, capped at 4092 us. Found by an LLM review (Claude).
+- Accept only TCP segmentation offload in encap_netdev_features; the tx
+  counters know no other GSO type. Found by an LLM review (Claude).
 
- net/mac80211/airtime.c | 52 +++++++++++++++++++++++++++++++++---------
- 1 file changed, 41 insertions(+), 11 deletions(-)
+v2:
+- Take the encap features away per frame in ndo_features_check of the
+  non-encap ops, instead of setting them by interface type when the
+  netdev is created. v1 left them on a netdev changed to mesh point,
+  whose fast path then warned in skb_checksum_help(), and never set
+  them on P2P netdevs. Found by the hosted Sashiko review of v1.
+- The AQL fallback clears only the GSO bits and keeps SG. Found by the
+  hosted Sashiko review of v1.
+- Segment a GSO frame for a station with no usable rate, which AQL
+  charges as 4 us. Found by an LLM review (Claude).
+- Say in the kernel-doc that an encap_gso_max_segs of 0 keeps the
+  default of the netdev. Found by an LLM review (Claude).
 
-diff --git a/net/mac80211/airtime.c b/net/mac80211/airtime.c
-index d3b911fb711af..579e77f49e9d8 100644
---- a/net/mac80211/airtime.c
-+++ b/net/mac80211/airtime.c
-@@ -622,15 +622,34 @@ u32 ieee80211_calc_rx_airtime(struct ieee80211_hw *hw,
+ include/net/mac80211.h | 17 ++++++++++
+ net/mac80211/iface.c   | 28 ++++++++++++++++
+ net/mac80211/main.c    |  8 ++++-
+ net/mac80211/tx.c      | 73 ++++++++++++++++++++++++++++++++++++++++--
+ 4 files changed, 122 insertions(+), 4 deletions(-)
+
+diff --git a/include/net/mac80211.h b/include/net/mac80211.h
+index ba16096fea3a6..32c1e68e33d7d 100644
+--- a/include/net/mac80211.h
++++ b/include/net/mac80211.h
+@@ -3271,6 +3271,21 @@ enum ieee80211_hw_flags {
+  * @netdev_features: netdev features to be set in each netdev created
+  *	from this HW. Note that not all features are usable with mac80211,
+  *	other features will be rejected during HW registration.
++ * @encap_netdev_features: netdev features, in addition to @netdev_features,
++ *	set in each netdev created from this HW when it supports 802.3
++ *	encapsulation offload, for the frames that are sent with it (see
++ *	%IEEE80211_OFFLOAD_ENCAP_ENABLED). A driver sets scatter-gather and
++ *	TCP segmentation offload (%NETIF_F_ALL_TSO) here when the hardware
++ *	takes such frames whole; other segmentation offloads are rejected
++ *	during HW registration. mac80211 hands a driver a frame with these
++ *	features only with %IEEE80211_TX_CTL_HW_80211_ENCAP, and segments or
++ *	linearizes it in software on every other path. With AQL it also
++ *	segments a GSO frame that has no station, and one for a station when
++ *	the airtime estimate of the whole frame is more than AQL can account
++ *	to one frame. Such a frame starts with its 802.3 header.
++ * @encap_gso_max_segs: the most segments of a GSO frame the driver takes
++ *	whole, when @encap_netdev_features has a segmentation offload; 0
++ *	keeps the default limit of the netdev.
+  *
+  * @uapsd_queues: This bitmap is included in (re)association frame to indicate
+  *	for each access category if it is uAPSD trigger-enabled and delivery-
+@@ -3330,6 +3345,8 @@ struct ieee80211_hw {
+ 		s16 accuracy;
+ 	} radiotap_timestamp;
+ 	netdev_features_t netdev_features;
++	netdev_features_t encap_netdev_features;
++	u16 encap_gso_max_segs;
+ 	u8 uapsd_queues;
+ 	u8 uapsd_max_sp_len;
+ 	u8 max_nan_de_entries;
+diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
+index b6ed6541bc42a..85c96da3391c2 100644
+--- a/net/mac80211/iface.c
++++ b/net/mac80211/iface.c
+@@ -13,6 +13,7 @@
+ #include <linux/slab.h>
+ #include <linux/kernel.h>
+ #include <linux/if_arp.h>
++#include <linux/if_vlan.h>
+ #include <linux/netdevice.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/kcov.h>
+@@ -960,11 +961,28 @@ static int ieee80211_netdev_setup_tc(struct net_device *dev,
+ 	return drv_net_setup_tc(local, sdata, dev, type, type_data);
  }
- EXPORT_SYMBOL_GPL(ieee80211_calc_rx_airtime);
  
--static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
--				     struct ieee80211_rx_status *stat, u8 band,
--				     struct rate_info *ri)
-+static bool ieee80211_fill_legacy_rate(struct ieee80211_hw *hw,
-+				       struct ieee80211_rx_status *stat,
-+				       u8 band, u16 bitrate)
- {
- 	struct ieee80211_supported_band *sband = hw->wiphy->bands[band];
- 	int i;
- 
--	if (!ri || !sband)
--	    return false;
-+	if (!sband)
-+		return false;
++/* For the netdev ops that send without the 802.3 encap offload: the frame
++ * is built into an 802.11 frame here, which cannot take what only the encap
++ * offload path takes, so the stack segments or linearizes it first.
++ */
++static netdev_features_t
++ieee80211_netdev_features_check(struct sk_buff *skb, struct net_device *dev,
++				netdev_features_t features)
++{
++	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
++	struct ieee80211_hw *hw = &sdata->local->hw;
 +
-+	for (i = 0; i < sband->n_bitrates; i++) {
-+		if (bitrate != sband->bitrates[i].bitrate)
-+			continue;
++	features &= ~(hw->encap_netdev_features & ~hw->netdev_features);
 +
-+		stat->band = band;
-+		stat->rate_idx = i;
-+		return true;
-+	}
-+
-+	return false;
++	return vlan_features_check(skb, features);
 +}
 +
-+static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
-+				     struct ieee80211_rx_status *stat, u8 band,
-+				     struct rate_info *ri)
-+{
-+	if (!ri)
-+		return false;
+ static const struct net_device_ops ieee80211_dataif_ops = {
+ 	.ndo_open		= ieee80211_open,
+ 	.ndo_stop		= ieee80211_stop,
+ 	.ndo_uninit		= ieee80211_uninit,
+ 	.ndo_start_xmit		= ieee80211_subif_start_xmit,
++	.ndo_features_check	= ieee80211_netdev_features_check,
+ 	.ndo_set_rx_mode	= ieee80211_set_multicast_list,
+ 	.ndo_set_mac_address 	= ieee80211_change_mac,
+ 	.ndo_setup_tc		= ieee80211_netdev_setup_tc,
+@@ -1003,6 +1021,7 @@ static const struct net_device_ops ieee80211_monitorif_ops = {
+ 	.ndo_stop		= ieee80211_stop,
+ 	.ndo_uninit		= ieee80211_uninit,
+ 	.ndo_start_xmit		= ieee80211_monitor_start_xmit,
++	.ndo_features_check	= ieee80211_netdev_features_check,
+ 	.ndo_set_rx_mode	= ieee80211_set_multicast_list,
+ 	.ndo_set_mac_address 	= ieee80211_change_mac,
+ 	.ndo_select_queue	= ieee80211_monitor_select_queue,
+@@ -2407,6 +2426,15 @@ int ieee80211_if_add(struct ieee80211_local *local, const char *name,
+ 			sdata->u.mgd.use_4addr = params->use_4addr;
  
- 	/*
- 	 * ieee80211_get_rate_duration() only handles these widths. Drivers
-@@ -678,13 +697,20 @@ static bool ieee80211_fill_rate_info(struct ieee80211_hw *hw,
- 	if (stat->encoding != RX_ENC_LEGACY)
- 		return true;
+ 		ndev->features |= local->hw.netdev_features;
++		/* ieee80211_netdev_features_check() takes the encap features
++		 * away from every frame sent without the encap offload
++		 */
++		if (ieee80211_hw_check(&local->hw, SUPPORTS_TX_ENCAP_OFFLOAD)) {
++			ndev->features |= local->hw.encap_netdev_features;
++			if (local->hw.encap_gso_max_segs)
++				netif_set_tso_max_segs(ndev,
++						       local->hw.encap_gso_max_segs);
++		}
+ 		ndev->priv_flags |= IFF_LIVE_ADDR_CHANGE;
+ 		ndev->hw_features |= ndev->features &
+ 					MAC80211_SUPPORTED_FEATURES_TX;
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index e03c2dbf4fb84..054ceb00b3e37 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -1243,7 +1243,13 @@ int ieee80211_register_hw(struct ieee80211_hw *hw)
+ 	}
  
--	stat->rate_idx = 0;
--	for (i = 0; i < sband->n_bitrates; i++) {
--		if (ri->legacy != sband->bitrates[i].bitrate)
-+	if (band < NUM_NL80211_BANDS)
-+		return ieee80211_fill_legacy_rate(hw, stat, band, ri->legacy);
+ 	/* Only HW csum features are currently compatible with mac80211 */
+-	if (WARN_ON(hw->netdev_features & ~MAC80211_SUPPORTED_FEATURES))
++	if (WARN_ON((hw->netdev_features | hw->encap_netdev_features) &
++		    ~MAC80211_SUPPORTED_FEATURES))
++		return -EINVAL;
 +
-+	/*
-+	 * The band is not known (an MLD vif). The duration of a legacy rate
-+	 * depends only on its bitrate and on whether it is CCK, and cfg80211
-+	 * marks a bitrate as CCK (mandatory B) in every band that has it.
-+	 */
-+	for (band = 0; band < NUM_NL80211_BANDS; band++) {
-+		if (band == NL80211_BAND_60GHZ || band == NL80211_BAND_S1GHZ)
- 			continue;
++	/* the tx counters of the encap path know TCP segmentation only */
++	if (WARN_ON(hw->encap_netdev_features & NETIF_F_GSO_MASK &
++		    ~NETIF_F_ALL_TSO))
+ 		return -EINVAL;
  
--		stat->rate_idx = i;
--		return true;
-+		if (ieee80211_fill_legacy_rate(hw, stat, band, ri->legacy))
-+			return true;
- 	}
+ 	if (hw->max_report_rates == 0)
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index cb9ecac25a9cf..af15cb49e679d 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -14,6 +14,7 @@
+ #include <linux/slab.h>
+ #include <linux/skbuff.h>
+ #include <linux/if_vlan.h>
++#include <linux/tcp.h>
+ #include <linux/etherdevice.h>
+ #include <linux/bitmap.h>
+ #include <linux/rcupdate.h>
+@@ -3767,7 +3768,7 @@ ieee80211_sdata_netdev_features(struct ieee80211_sub_if_data *sdata)
+ static struct sk_buff *
+ ieee80211_tx_skb_fixup(struct sk_buff *skb, netdev_features_t features)
+ {
+-	if (skb_is_gso(skb)) {
++	if (netif_needs_gso(skb, features)) {
+ 		struct sk_buff *segs;
  
- 	return false;
-@@ -727,6 +753,9 @@ static int ieee80211_fill_rx_status(struct ieee80211_rx_status *stat,
- 	} else if (rate->flags & IEEE80211_TX_RC_MCS) {
- 		stat->encoding = RX_ENC_HT;
- 	} else {
-+		/* a legacy rate index means nothing without its band */
-+		if (band >= NUM_NL80211_BANDS)
-+			return -1;
- 		stat->encoding = RX_ENC_LEGACY;
- 	}
+ 		segs = skb_gso_segment(skb, features);
+@@ -4797,6 +4798,53 @@ static bool ieee80211_tx_8023(struct ieee80211_sub_if_data *sdata,
+ 	return ret;
+ }
  
-@@ -827,11 +856,12 @@ u32 ieee80211_calc_expected_tx_airtime(struct ieee80211_hw *hw,
- 	int rateidx;
- 	bool cck, short_pream;
- 	u32 basic_rates;
--	u8 band = 0;
++/* A frame's airtime estimate has 10 bits, in units of 4 us. A GSO frame whose
++ * estimate would not fit, or that has no estimate because the rate of the
++ * station is not known, is charged less than it takes, so it is segmented in
++ * software instead.
++ */
++#define IEEE80211_TX_GSO_AIRTIME_MAX	4092
++
++static bool ieee80211_8023_gso_fits(struct ieee80211_sub_if_data *sdata,
++				    struct sta_info *sta, struct sk_buff *skb,
++				    u16 queue)
++{
++	struct ieee80211_local *local = sdata->local;
++	struct ieee80211_chanctx_conf *conf;
++	u32 airtime;
 +	u8 band = NUM_NL80211_BANDS;
- 	u16 rate;
++
++	if (!wiphy_ext_feature_isset(local->hw.wiphy, NL80211_EXT_FEATURE_AQL))
++		return true;
++
++	/* a frame without a station (group addressed, with
++	 * IEEE80211_OFFLOAD_ENCAP_MCAST) is charged at the lowest basic rate;
++	 * segment it, so that AQL charges each segment
++	 */
++	if (!sta)
++		return false;
++
++	/* AQL charges the vif of the AP, as ieee80211_tx_dequeue() does */
++	if (sdata->vif.type == NL80211_IFTYPE_AP_VLAN)
++		sdata = container_of(sdata->bss, struct ieee80211_sub_if_data,
++				     u.ap);
++
++	/* the estimate of ieee80211_calc_expected_tx_airtime(), which charges
++	 * 4 us when it has no rate to estimate with
++	 */
++	conf = rcu_dereference(sdata->vif.bss_conf.chanctx_conf);
++	if (conf)
++		band = conf->def.chan->band;
++
++	airtime = ieee80211_rate_expected_tx_airtime(&local->hw,
++						     &sta->deflink.tx_stats.last_rate,
++						     &sta->deflink.tx_stats.last_rate_info,
++						     band, queue != IEEE80211_AC_VO,
++						     skb->len + 38);
++
++	return airtime && airtime / 1024 <= IEEE80211_TX_GSO_AIRTIME_MAX;
++}
++
+ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
+ 				struct net_device *dev, struct sta_info *sta,
+ 				struct ieee80211_key *key, struct sk_buff *skb)
+@@ -4807,6 +4855,7 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
+ 	struct tid_ampdu_tx *tid_tx = NULL;
+ 	struct sk_buff *seg, *next;
+ 	unsigned int skbs = 0, len = 0;
++	netdev_features_t features;
+ 	u16 queue;
+ 	u8 tid;
  
- 	len += 38; /* Ethernet header length */
+@@ -4835,7 +4884,12 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
+ 			tid_tx->last_tx = jiffies;
+ 	}
  
-+	/* an MLD vif has no channel context here, the band is not known */
- 	conf = rcu_dereference(vif->bss_conf.chanctx_conf);
- 	if (conf)
- 		band = conf->def.chan->band;
+-	skb = ieee80211_tx_skb_fixup(skb, ieee80211_sdata_netdev_features(sdata));
++	features = ieee80211_sdata_netdev_features(sdata) |
++		   local->hw.encap_netdev_features;
++	if (skb_is_gso(skb) && !ieee80211_8023_gso_fits(sdata, sta, skb, queue))
++		features &= ~NETIF_F_GSO_MASK;
++
++	skb = ieee80211_tx_skb_fixup(skb, features);
+ 	if (!skb)
+ 		return;
+ 
+@@ -4865,8 +4919,21 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
+ 		info->control.hw_key = &key->conf;
+ 
+ 	skb_list_walk_safe(skb, seg, next) {
+-		skbs++;
++		unsigned int segs = 1;
++
+ 		len += seg->len;
++		/* a GSO frame is one frame of the queues and of the airtime
++		 * estimate, and as many packets of the counters as it has
++		 * segments
++		 */
++		if (skb_is_gso(seg) &&
++		    (skb_shinfo(seg)->gso_type &
++		     (SKB_GSO_TCPV4 | SKB_GSO_TCPV6))) {
++			segs = max_t(unsigned int, skb_shinfo(seg)->gso_segs, 1);
++			len += (segs - 1) * (skb_transport_offset(seg) +
++					     tcp_hdrlen(seg));
++		}
++		skbs += segs;
+ 		if (seg != skb)
+ 			memcpy(IEEE80211_SKB_CB(seg), info, sizeof(*info));
+ 	}
 -- 
 2.53.0
 
