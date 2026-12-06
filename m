@@ -1,63 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551478;
-	b=bHaXV02EVl6+T91Zt0nX6F6gOMoXv7Xcn7y5PP+ka9UBFWKuab23v8WS2R7mZdZHoBIP
-	 RzYOPE/tprhUbCOgCJ4ObS0sl+/iWx+K5V2+3m9uWvcHjYTnWepzn4tiSX6kwa/7jg9Q4
-	 7TZ5c6f82/0JPa67GiPbibQiva6dJskvLlWhIxlbhHP6mbBNlmVQ87TqEbX/JcSQTusn5
-	 8gZGOuv5qFS2gzPzSBbvVP++I4rZ5g/vn82/WYJH3UXr0aFcCnjMaQkDaGMPLKRW7/+So
-	 G8a5Q95Rj2wlB97kkQDkOqXNdZClVdniMmxn7PRoOKI6zOllYFCDqe49KN1zD4dxDow==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551478;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iWD/iwU2SHYPygj7AvIN7dWPzHsLJl/JeFMg2M4ULHY=;
-	b=ilFHWrIUGH3zDW7FzINnIZ75cIdtToT6iE0xDA8Ua3MUqDlhmXj4A5GkDwP/Jdrt9hJO
-	 IHvHLyc6r3teNl3WUe4pUJ47Csle99Bjkuk1m++QyEJgfkIdoQx9zVTFXJWmgPiJ7lBS4
-	 F+ayVphbPOrHoyG2v49C+TcoIP8ag9o3n+43UUoT/RM7IhXnzxuKKLd7TCrOsOCmvDg5v
-	 tPWGx/o/iIjsnYFA6URYYo+x6H/4icCcpA21XCh2QVkcNbvarU89RFYS1DDAUS3yBJfEF
-	 h209hZ94SHW8ME1SGxVpoLQ2Gmy0r5qXkOsLTNCMTJBMnbzJl2vubF2c/q5+syMFVIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Oy6wYrVp;
-	arc=none smtp.remote-ip=95.215.58.101
-Received: from mta1.migadu.com (out-101.mta1.migadu.com [95.215.58.101])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796552145;
+	b=wzyhZA5xyIPIoPTJDEj0CD1R4qoTa2brjQigvF6VzZ/vcHMBm1Wv1QU4R+OZ4cRMsalS
+	 zB9x+vI3Ou6TxcKeDu6iQL/iSALNanYyTJvaV7LtDoohxQ9l9pIsDaLHBF08aAl25yzxO
+	 zTXfZGdNcxGMYMvHVPevYDVrvFig2+ts9WWSpfh77Hc/Y0iXz//yciaiU9puK+qJ7P9u1
+	 I8NbSVOiHpOJAHIZk855rVHerAmM21e89w4ytQDx/OnfsGWmGq2iTIjH/fSO+C1Uz0Woo
+	 xBpLH3ncZb5u+/1kbGFvRmOz6uWR5AinqRfBD/RX8klNrHkHZorf7xvwzvTlNjbuKiw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796552145;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yhe2oGolcgNmdjyKqpSt+wIItJD362lpAVtmDKLseNs=;
+	b=oN3jNXghx4FvRVzIIa3Irf4S4I3bya6AmXnZYAeT20cex7jQHUtxwgpY+k7o6h4XhAdN
+	 nzoJ3mfzLx10uxpIP5YGJRpfGtdW4bOhbNUvuCQ+nxbXZcG6n7asJzRk0DJYocwSUDans
+	 t8T6j2MfxvQxjd+Ipznu3Uf+qAhRmu+peS2el/mwBOY89Wm0aBADm+GmUJ2hkgrB76Bkl
+	 0weue5Tbkc12pKAgTeTc7LyyOWMbchnu6PxOepKHUpeYo8tHlb6ezBe/8jkCbB6wTPdjd
+	 rp1mMcNIlW1RjeJsMt6BOl17pifJbpX43cuUgTt3jj7GbdyXsVwXQInEqUl9Gme7RXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QERvbkUG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12598606A31F
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 10:15:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QERvbkUG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796552144;
+	b=rFKcp+89OKRmMgd2G2wLBYI9RgboCrWFD2/hcDC7bob8Ga6UJtfhNK9+zlX0wE7kkhtr
+	 J+xYSV4f5VeEkUAXszhfm6FV8tNs0WZPET0+AyIJGiXWuE7AHj1m6qvyeMLg7fLfJrZ1D
+	 vOmWJqRB1rA8DmIXFhwCukGSuNvHJJWRbBIcEqiY49BsmTvua/P0bbd6uTTD+gzPQRBJw
+	 1tLNCBmBMaEt9rYmi0KG6lWjmvQxf6aN8Y6LFdSTRkce2K1fXzEOg9PZK2MdbNryRITJ+
+	 g/NBVHUkn/rVMgzNvVVdzpw6EMWFuB8lJ4tE/tGvvwhEDDUQdpe3DobyxRZ2MpcBJQA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796552144;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Yhe2oGolcgNmdjyKqpSt+wIItJD362lpAVtmDKLseNs=;
+	b=Z8IYU+XLAZTaRxdtHtz80LJDaLkqaKinAYcuplCOXnAO/bPqBRrphspB5AbRQRiV2fs2
+	 l5sd69NJh0XkM7PKyxHxK32lqDbrKoRctCUe9RzK5tMzS74m6uqLgM0ZLxWPEilifHMDt
+	 gG1+5ilSq+YVYZ5Fvnr7NO7U7Hb5gyifbsr4epxpVsyo52CDJskCWoxdkY1ztd0OEd9bu
+	 zzHteO2lJshRnjDrlH2AWLxQ8wsGtwZpwAcuZVxRGPVODFoBVqGYJ6PxsH0djaW11mbsJ
+	 TGUI6fzfxodZdPHW6+/tEUARgyrgDOXsH+nNF8wgQLqoMjGByoa9WvP/mGWYP+qm+KQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B43B606A31F
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 10:04:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B43B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Oy6wYrVp
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3XEnHauaeVC/HSpdKQ++wZP90tqFkASQmp9nHvDvncU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796551475; v=1; x=1797156275;
- b=Oy6wYrVpTwgeAwgSVVcHF7hyo3LzlqSP2Fsp3t7TvhKnYjPPQSF82FbftQ9/s4DUUWZFp32U
- aHIZiGrDRJdnHWC59C/gfegf/t0VaM0pYTzX9l2vK6Zsdd8LFitSOBhBBqEZQN1Mq5DGU42IgqU
- +W1W6LtQKx0w1CSRFv3vF1t8=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e4871e3c03d42ea6;
-	Sun, 06 Dec 2026 10:04:35 +0000
-X-Mizu-Trace-ID: e4871e3c03d42ea6
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Ping-Ke Shih <pkshih@realtek.com>,
-	Augusto Carneiro <gutoohk@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-Date: Sun,  6 Dec 2026 11:04:30 +0100
-Message-ID: <179655146360.146859.3058429763273768275@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <2d97d45420c745268ecf7cfa9e5134f0@realtek.com>
-References: <20261204233611.3062683-1-gutoohk@gmail.com> <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev> <2d97d45420c745268ecf7cfa9e5134f0@realtek.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 23B761F0092B;
+	Sun,  6 Dec 2026 10:15:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796552144;
+	bh=Yhe2oGolcgNmdjyKqpSt+wIItJD362lpAVtmDKLseNs=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=QERvbkUGVuzf1xv0zMiLo2sF9MNR1l4I8Hq8wps2DydlI2sN7WUm6xDs+jkq2hmNq
+	 XJEafTGqxXdeCW4dcXZfk5T2HIPWOlL93QsG0d5Tss7t6TpQb84+VzJ83RDaJVUYds
+	 eiVd4d5IudSucg8iA0+5W/ZaEFvTDPltMwwgWS9FSebGQucQ4b/v4gwK3kOa6eAO8B
+	 NCvruMQgFaHPp3ckQ1mVQqwTapGITZy4wUuUOhWO0tlUQ0o3NJKVVlvtSxM1GHCmq2
+	 WFx4XnnZD7RcABKwSP2BCrxl7e92BJw7iR6jax4qPSqLg7C0s/iTMIJU/LS1ZMexqx
+	 rCI0zQd1Be+bA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 751E7506EF;
+	Sun,  6 Dec 2026 10:15:43 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Sun, 06 Dec 2026 18:15:43 +0800
+Subject: [PATCH rtw-next] wifi: rtlwifi: pci: reject oversized RX packets
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -67,31 +82,99 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261206-rtlwifi-pci-rx-len-v1-1-b42986e5ba4f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAM41FWsC/22MwQrCMBBEf6Xs2YUm0qL+inhI1q1dKbFsUhso/
+ XcTvXqcmTdvg8gqHOHSbKD8liivUII5NECjCw9GuZcMtrW9sW2PmqZVBsGZBDXjxAHPRyL2xnU
+ n7qAcZ+VB8ld6BU0rBs4Jbr8lLv7JlKqzst5FRq8u0FirP/ZKwL5/AFOofIGqAAAA
+X-Change-ID: 20261206-rtlwifi-pci-rx-len-93cceb1a58e5
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org, 
+ Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>, 
+ Maoyi Xie <maoyixie.tju@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796552142; l=2464;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=6+P3a+tQVTot2qBq29AG63O7+IQ10lZdMGk9W0b7Yjs=;
+ b=ZlkPospIbEeIwbjJk1XiEINXylalur5340DW1ynndwYku4+ZJguSZ+eaGkuTYA4d0v1AUFvXC
+ OEyfo/sWTf4ANeHmJl26giMZAlF0Ex0bDnWnRyEX7cGFIs3g1TLDjFG
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Ping-Ke,
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-On December 6, 2026 2:36:34 AM GMT+00:00, Ping-Ke Shih
-<pkshih@realtek.com> wrote:
+The RX path checks the packet length against the skb tailroom, not
+against the smaller DMA buffer. A corrupted descriptor then hands
+mac80211 up to about 7 KB that the device did not write.
 
-> I don't lean to list SKU or not, but the same product with different SKU
-> might be existing the same problem. For normal users, I guess they don't
-> have data to know about this.
+Drop the packet when it does not fit in the DMA buffer.
 
-I agree a SKU match could miss other affected machines. The product
-name appears on 881C [1] as well as on 881B, where Fedora has a report
-of a deep LPS exit timeout [2].
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under AddressSanitizer. Not tested on
+hardware.
 
-Augusto, could you check the board name on your laptop?
+Fixes: 0c8173385e54 ("rtl8192ce: Add new driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
+Signed-off-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+---
+I used an LLM to help write the harness and this patch.
+---
+ drivers/net/wireless/realtek/rtlwifi/pci.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-	cat /sys/class/dmi/id/board_name
+diff --git a/drivers/net/wireless/realtek/rtlwifi/pci.c b/drivers/net/wireless/realtek/rtlwifi/pci.c
+index d3b79d0d3eb6..4c29d9596c15 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/pci.c
++++ b/drivers/net/wireless/realtek/rtlwifi/pci.c
+@@ -681,6 +681,7 @@ static void _rtl_pci_rx_interrupt(struct ieee80211_hw *hw)
+ 	/*RX NORMAL PKT */
+ 	while (count--) {
+ 		struct ieee80211_hdr *hdr;
++		u32 reserve;
+ 		__le16 fc;
+ 		u16 len;
+ 		/*rx buffer descriptor */
+@@ -736,18 +737,17 @@ static void _rtl_pci_rx_interrupt(struct ieee80211_hw *hw)
+ 		len = rtlpriv->cfg->ops->get_desc(hw, (u8 *)pdesc, false,
+ 						  HW_DESC_RXPKT_LEN);
+ 
+-		if (skb->end - skb->tail > len) {
++		reserve = stats.rx_drvinfo_size + stats.rx_bufshift;
++		if (rtlpriv->use_new_trx_flow)
++			reserve += 24;
++
++		if (likely(reserve + len <= rtlpci->rxbuffersize)) {
+ 			skb_put(skb, len);
+-			if (rtlpriv->use_new_trx_flow)
+-				skb_reserve(skb, stats.rx_drvinfo_size +
+-					    stats.rx_bufshift + 24);
+-			else
+-				skb_reserve(skb, stats.rx_drvinfo_size +
+-					    stats.rx_bufshift);
++			skb_reserve(skb, reserve);
+ 		} else {
+ 			rtl_dbg(rtlpriv, COMP_ERR, DBG_WARNING,
+-				"skb->end - skb->tail = %d, len is %d\n",
+-				skb->end - skb->tail, len);
++				"oversized RX packet: %u, buffer size %u\n",
++				reserve + len, rtlpci->rxbuffersize);
+ 			dev_kfree_skb_any(skb);
+ 			goto new_trx_end;
+ 		}
 
-If yours is also 881B, I think we can add DMI_BOARD_NAME to the product
-match and cover other SKUs using that board.
-
-[1] https://browser.geekbench.com/v6/cpu/2934971
-[2] https://retrace.fedoraproject.org/faf/reports/1296215/
+---
+base-commit: 38484734f73b27cf991170262ca447c6feed27fd
+change-id: 20261206-rtlwifi-pci-rx-len-93cceb1a58e5
 
 Best regards,
-Luka Gejak
+-- 
+Maoyi Xie <maoyixie.tju@gmail.com>
+
+
