@@ -1,115 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796517663;
-	b=hdX4vyK6Cgxx20EhuDBglAl2wLf2Q3/AA9Luk+Voq3l0AIh6OJJWb5+CoIj0bYZpYcxv
-	 n5vzHmiHSlSMDLAtmk+W+BV/jt7GJQI8yjhjd9PZs4aHsYLU45Kc1C2YMXF008e2ybnZQ
-	 VAuMzTD36DkHFE/ydgG9PyJGkdakVcMKja0LjKKSt9dWPD+JAfcVQTieZim5IkIa/KRaY
-	 /bpR5dbQ1tU07NwX2Q7lF4wwXeEzlz1ZU2LLIiYurIvRK5G89hp2EjQ/BD6w7M1dAnpSN
-	 1njkqF2KY/R6YecqpjzpnACl2uEqs0tmLpediXHw7UZuathXB2dCXLvGG4FHLJJtJ2Q==
+	t=1796520489;
+	b=REXf8TV1hTM9ek7EaNVHlPWDnoEHKeUW6qYPpdhpjWkbbFv1/N50eCanovWldnzCoYO7
+	 tsLJDQTq6eGTElk33dGsgGsAg3juVQwAZUguGHvT47eRbFM+W9iOZszRGZAX41g+3/f5e
+	 feWx2s0vDVvTfZ16wuVmhIgK4zf2rKrXxAeNMtDWWAU7tD3oJH0XdKlnNWs5OffKVhAgX
+	 MIU9jLSPcZwcDDubCcmC2trORlsaeDuZr3dxYEi3FXalAGKoSJKqyW9yNUdSso9tOru3s
+	 GeyqJYSbQIW54667WTYoyYVqCYlDER3bn/gttrC4kY0ys2vKT+VGLWtUWvg0h9SVXRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796517663;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FvdimukNYHSxh03IvYj4DZGP+Npu1xDum+AE7tB1/HE=;
-	b=dvBo5XZ5M1d0t/uLqKHjnTubkkWwyg4PYxnT0zl6uzVUeRE03FCHII4cSqejreZ8D7Xn
-	 wRFH6YmLvKf6hVhKJ7Ax1xk/Dn5t23zmkmj5EpB7TKY+t5VeDWvhDKUD7n+XUwBUPHNkx
-	 4CzxsHah6vAOu8Y0QyrY7XWLfxAbNQ592yQsrRroHE3hU2BpS55oIdHYK9HxfiuCE5hMP
-	 yRwWLLUbMSSEiHQuDrwKz9c39diIewL2NDzfm4KCym0GyBRMydaXcMlcFlOe+pFhYyRLP
-	 mpI/CMYBQvldlsrrA2dP8Im90vi1Ik8V8Phitnlxw7zb9zETM+tTXji1WOXC4XTBmJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796520489;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:From:
+	 Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=rMMqU5guywOW1o3yJaScq56VFMmC1Vq7N96dNrUNZpc=;
+	b=uT/V9xCaJOdgHbbVmBGKwQxZV8YnCPZIQypV20F7hs4Xb4JJN358ZJ+BXX0j2Mvq6c62
+	 eafawgAqfnucZQv9IzBNeUdbXToUkQ85H3B48+rM3RfAy4gvKoQwBZ+BYM2aKu8bzjWcf
+	 PNzuzLwHmhy++EcH/v7SLIhd/dd88t5TN/5dsvxosFh1Vdv5bHQSJBhd/YlZsrKPsDXJV
+	 u5NKxWtU+A3T6MDXNIKQQGB/FcN2nREK+UOkiYCIctrn1k+dh7KaDw7aSGtbuHCTMG5Tb
+	 0AZq4UNtK10lW/w9Y+npekZvr6wuAfY+gmFV4/1I4yB4ve+V582NXDlmEEPOvVkcJDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fwBVdF0R;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dmarc=fail header.from=uriah.dev;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.208.177
+Received: from mail-lj1-f177.google.com (mail-lj1-f177.google.com [209.85.208.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D1FA606A335
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 00:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D1FA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fwBVdF0R
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c51373ae637so125108566b.3
-        for <linux-wireless@vger.kernel.org>; Sat, 05 Dec 2026 16:41:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796517662; x=1797122462; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FvdimukNYHSxh03IvYj4DZGP+Npu1xDum+AE7tB1/HE=;
-        b=fwBVdF0RRmmRHa1uAnM110Wzg7UihFjkqT/QKCCivuxG+YDe2NE3xW8+RNXbUUgm5U
-         TuaBjmyzl7aMbf/i33u7rZZ2CWHqlnBt74Rdyt1FK2AMBqB+KkZ+FbT38ZS7okIYBOo9
-         Y2MMQCNmke22LyURMCM44/yicIKoUNS9BGXHFJrD0xaxeqIQZ/1VSB0kLfHLVakSScyg
-         wX1Ay86mPuXDH4oi4b3vcQfpvT5n91d7v7qQWZ2vQu5puOj+YzB4nnDUNJ8yCGW0scTZ
-         vWzq7iPqX7Sqd7bNByPt0NZ+J9hTCgj5CRMXDWECzVLN3fzdwbK3VDNOewpgr4hk4wPA
-         8H/A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A2A606A31F
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 01:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A2A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=uriah.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b0081e51c5so14996951fa.0
+        for <linux-wireless@vger.kernel.org>; Sat, 05 Dec 2026 17:28:08 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796517662; x=1797122462;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FvdimukNYHSxh03IvYj4DZGP+Npu1xDum+AE7tB1/HE=;
-        b=eX3lO3ovnTpDbo5AxZFw8pheeA/V7OS/lAw7VJEpObRxIGy5kuO2psl8gpza7V6Euf
-         cQOAJxJIe5TOIfkyoSN9cApl6JlOV3gkCY4Q6axC8KJZrALLYmOBe2ZqXXLdI8B84wK0
-         l6lfJEWW7oCvmcuspFcIcJF9wt5jxw5rrWr7upIRLBmI9v4BUJM3FysaZhuhH6mDy6r4
-         WsAvIMkRpZ4WL7yf7TXE+iWYJzybRw1lPsshgKt8va7E4c6dIoaTPVNCCMnBeN5pWJEK
-         WHa8yX9yIS1WvR8I9FoGHlhBLUOOUu/Gq0fTnb1s9VQG9Awhr/9WSN+4cXQFVG1QXkvv
-         LkBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbCe14cik0C6609VI+PUlPPYeRZpbccwFKe7EuTSWEOK77NzIPGyVpFi/XLKS3iD6F/6ur2i7e2HZTKLdD5A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTIFuK7qqXsEvvAe8RJxXKpDGwOxZrq7gpH2qGsvttbLcWu2W/
-	1lenJPdL4i/IT8LE/OwmO+EgWrEpYxAJpruMjmOOStGYVg+mJOL9+3BCVSqiQ91Q7g==
-X-Gm-Gg: AZFdTZftJwO7WQm2MxShCI10vItKWPjJWH3mWocBFrU6pA1t8emRttHGRAzJM2xFITw
-	HKWAnFmPoQt5qpF1jSBOuv2x6NIwb7y4BTfcgN776H6FwKhQ3GpMmEhCduSCTAxgf/iSmvl8VNX
-	z3BpzjH8BWpAJU75yQ38nTidlWay7J0lKxAjSEmJqMdVa1IqsTM+feB7jUzcdf5fGkhEoE3Xees
-	HT7mNcCZvJQEO1N4T7tBfVr3qMe9OmRvu+iN+klrT9brXLnq5riz/YdrheLr4Nk7OYq6uRKQl/w
-	GG0FqtMG0S+wkmd3veAlTgBGehbObtR3aQ+Gb+QwpbjnyaIrGNKiZU6Kr0mzTOzsmEQNBFNAidr
-	6v1/D+7j/0hlkJTw8J7qdZYSrZjzpC0kJio+os783DVo/Q76KOGokPzAsGyigRMEMC6hSQENeaQ
-	NLVVaFkwpQoBSBcIfSSqFUq4rkvObgw35GLecQOLoF58sswulv9FIIeNZSmm1cz7f7K0QOvfZZw
-	203UTKdVxbkJgzaAvq5gh8tyrYu3WBeLFpyptz5D3aw8JtMZvT0zGO8xR+3ZDQ8v2smSgtiuQmW
-	6sjII8EOxDy/OxNd/K6/kpXmJmhQ/kiSXaqGypcbxf1SmCTpitLpemHV6goPDEf4HTn9/vAXhN6
-	8mF0feiqBriufbWOK+DcqFSlRfhgzfQpiZIjuYgDQqPPgPXX0EJlSI7g9rc3s7V+u0C/XyMA2VD
-	UBS9lEbBuaW4HniP6TuGzsX1ALh/D5fShlzhdoH5nAZk/SYeXkVwk1KPhcYbX3lsHrF3C2rSKCR
-	7R9yRGDh1CxSTmTaj+P5SpDT50VD67j1ttQ8sxZUAuCCe4nWnF2WNpYTsBe0YE2eRX3STk8RkDt
-	9l2cqSnuJg==
-X-Received: by 2002:a17:906:4789:b0:c51:4ffa:d934 with SMTP id a640c23a62f3a-c5261b3b04bmr377997766b.2.1796517661871;
-        Sat, 05 Dec 2026 16:41:01 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.60.78])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b825csm290229066b.43.2026.12.05.16.40.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 16:41:00 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: jjohnson@kernel.org
-Cc: ath11k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	fmaurer@disroot.org,
-	baochen.qiang@oss.qualcomm.com,
-	vasanthakumar.thiagarajan@oss.qualcomm.com,
-	rameshkumar.sundaram@oss.qualcomm.com,
-	praneesh.p@oss.qualcomm.com,
-	kvalo@kernel.org,
-	usama.anjum@arm.com,
-	john@phrozen.org,
-	sriram.ramachandran@oss.qualcomm.com,
-	miaoqing.pan@oss.qualcomm.com,
-	karthikeyan.periyasamy@oss.qualcomm.com,
-	rosenp@gmail.com,
-	yaojiale02@163.com,
-	quic_mpubbise@quicinc.com,
-	quic_pradeepc@quicinc.com,
-	quic_murugana@quicinc.com,
-	quic_msinada@quicinc.com
-Subject: Re: [PATCH ath-next v3 00/13] wifi: ath11k: firmware crash recovery fixes
-Date: Sun,  6 Dec 2026 01:40:57 +0100
-Message-ID: <20261206004057.427994-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261121230731.1206043-1-julius@bairaktaris.de>
-References: <20261121230731.1206043-1-julius@bairaktaris.de>
+        d=1e100.net; s=20260707; t=1796520487; x=1797125287;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rMMqU5guywOW1o3yJaScq56VFMmC1Vq7N96dNrUNZpc=;
+        b=XHrXkOtuWlGwzFmE5gAHkg1VtapWBBuJE5aslaU1eP9cMHLT10aG8vqK1rGQrWv5Et
+         /IUznqOiUXmrjgURI6P/XTfmdbi6xTglItYE2n7wR3Sqq4ihXtON/i29cG1HaQ6KehQQ
+         dsRgkwWsAd4YK/nKMk/zR5NunG9YrxzhiXykMvkul3665XDKX12D3DvUzn3Kc+P/HRap
+         270LKALyctQ1rLPyDv05hMABHxuZ9btuCqOLzz9/YA4pjtMRqoTOwbtSma8CIM9cHkMa
+         G9UggOeTQkjLkhwos/XrDiw+kACMbp19voAppv1hwi6AutMaaFvJwCdieqkQCDvXDuMj
+         imQg==
+X-Gm-Message-State: AB4q+uEoBef8OauEZpo4pZ9Tq00/Pc6o9TQqs1TqQ1lM8OJ+9mzCdcbY
+	45prNEzhoAz2PKZENB7o0hJcTYcg2TcquCDEbGWiqX/0dsknqiGvDj8/B0fNNhGW6e8=
+X-Gm-Gg: AZFdTZc2TqQrQdSeKeRGzijj6ioXYhUlbwh2Et9FLdEFDmFvDy8BKDShbP7iSe5M/mJ
+	lQ0G/UscTTtX3PPw6t44lTZqUMOYdeL91Ch0zP8cF2ji7SX6xGoC+7CLsAfvWN+DFYnybuyKHRD
+	1VXpV1gunUzPhfIUE1abm1vN2ZsRz+dqetTyVTo4Y/JtAtlcpxT5e3ttWjj6/XLexxhBCya2zm5
+	HTx+XnqbnfDzOOI1dTHhIsi9ny/+LJdTzxURJhCTiSDCXMemQWmS2sQeCcvddJ2kAnh7tprnn3s
+	EANDQBbsZidM4dUliUFMy/8m44oC1r3KA4IFQiKx4bjmbhvRvLEgSeg2QpMaaLU0hYtyBfF+f1/
+	DJgHA5ZzfJeBskwHSJUgm7tRdDKQ60Wd+7ffHKdtivhPWVjqznEsnWZ88mlwcc8b1+fx2g/BY/m
+	CmwMlrUJG5AI6MCHFotbOTpyMeUCuV6+jC8rXmnZBj0+snI6QhowLMp+nUKy7UfaSAXPZOqiRHb
+	J30rp1pPvwvDQZRU4cILMa+0Q1x+VH0Zi7M1qtUCpxghzkb2yLiyOy3mAcslcny6yNb/gaZeFSV
+	ZgI5uy+MwX1hI2SkSZltUBjxpcYzHacbN1AGs0fQ6N61SKbmqdM12uD5z0WFhualzEHs3aODl92
+	fkLErItRqJufnmzMckURze7d5Tv1ghhXuE8YRrNjy+XWUjaojh9ps4GprhmBvwg==
+X-Received: by 2002:a05:651c:41c6:b0:3ac:8a38:130e with SMTP id 38308e7fff4ca-3b0044807fbmr15908721fa.21.1796520487147;
+        Sat, 05 Dec 2026 17:28:07 -0800 (PST)
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com. [209.85.208.182])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b004d14a61sm21329321fa.8.2026.12.05.17.28.06
+        for <linux-wireless@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Dec 2026 17:28:06 -0800 (PST)
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so18950151fa.1
+        for <linux-wireless@vger.kernel.org>; Sat, 05 Dec 2026 17:28:06 -0800 (PST)
+X-Received: by 2002:a05:6512:448b:b0:5c3:9801:1b6e with SMTP id
+ 2adb3069b0e04-5c398011e06mr137299e87.15.1796520486206; Sat, 05 Dec 2026
+ 17:28:06 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -119,15 +78,80 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Uriah Welcome <uriah@uriah.dev>
+Date: Sat, 5 Dec 2026 20:27:54 -0500
+X-Gmail-Original-Message-ID: <CANZnm+4zJA7WHgkOXF=xgde4PXPvVE5LaEHnt6qNsvbiQM6-=g@mail.gmail.com>
+X-Gm-Features: Aa3M54rQj-t6twz5CnJeAojRh9CrUhv_nSm0n1qK_pqYliTWR0sb17mp5l7rQVY
+Message-ID: <CANZnm+4zJA7WHgkOXF=xgde4PXPvVE5LaEHnt6qNsvbiQM6-=g@mail.gmail.com>
+Subject: Re: [PATCH v2] wifi: ath12k: restore country code during resume
+To: ath12k@lists.infradead.org
+Cc: linux-wireless@vger.kernel.org
+Content-Type: multipart/mixed; boundary="0000000000006998580661ed05da"
 
-On Sat, Nov 21, 2026, Julius Bairaktaris wrote:
-> Firmware crash recovery on IPQ8074 resets a waitqueue under a sleeping
-> WMI sender (1/13), frees radios and ring memory still in use when it
-> fails (2/13, 3/13), sends on rings it has not rebuilt yet (4/13), and
-> lets cfg80211 commands crash the restarting firmware again (5/13).
+--0000000000006998580661ed05da
+Content-Type: text/plain; charset="UTF-8"
 
-Jeff, the series still applies to ath-next 68963d5cbe90. Is anything
-missing before it can be taken?
+I apologize if this is duplicated to some, resending to the lists
+since I forgot to set my client to plain text.
 
-Julius
+Hi Max,
+
+I ran into this same issue on my Surface Laptop (WCN7850 hw2.0) and
+Omarchy, Neon tracked it down to a one liner which is attached.
+
+The patch cuts the connect/reconnect time to ~7s with the stock
+configuration, but you can switch NetworkManager's backend from
+wpa_supplicant to iwd and get sub second reconnects.
+- https://github.com/omacom/omarchy-pkgs/issues/3502
+
+--0000000000006998580661ed05da
+Content-Type: text/x-patch; charset="US-ASCII"; 
+	name="0681-wifi-ath12k-set-cmd-scan-priority.patch"
+Content-Disposition: attachment; 
+	filename="0681-wifi-ath12k-set-cmd-scan-priority.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mxb55xjx0>
+X-Attachment-Id: f_mxb55xjx0
+
+RnJvbSAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBVcmlhaCBXZWxjb21lIDx1cmlhaEB1cmlhaC5kZXY+CkRhdGU6
+IEZyaSwgMjcgTm92IDIwMjYgMjE6MTQ6MDAgLTA1MDAKU3ViamVjdDogW1BBVENIXSB3aWZpOiBh
+dGgxMms6IHNldCBjbWQtPnNjYW5fcHJpb3JpdHkgaW4gYXRoMTJrX3dtaV9zZW5kX3NjYW5fc3Rh
+cnRfY21kKCkKCkNvbW1pdCA1OTFkZTQxZDcwMDggKCJ3aWZpOiBhdGgxMms6IGFkZCAxMWQgc2Nh
+biBvZmZsb2FkIHN1cHBvcnQiKQp1cGRhdGVkIGFyZy0+c2Nhbl9wcmlvcml0eSBpbiBhdGgxMmtf
+d21pX3NlbmRfc2Nhbl9zdGFydF9jbWQoKSBzbyB0aGF0Cmhvc3QgaGFyZHdhcmUgc2NhbnMgdXNl
+IFdNSV9TQ0FOX1BSSU9SSVRZX01FRElVTSB3aGVuIDExZCBzY2FuIGlzCnJ1bm5pbmcsIHByZXZl
+bnRpbmcgdGhlIGZpcm13YXJlJ3MgTUVESVVNLXByaW9yaXR5IDExZCBzY2FuIGZyb20KcHJlZW1w
+dGluZyBvciBjYW5jZWxpbmcgdGhlIGhvc3Qgc2Nhbi4KCkhvd2V2ZXIsIHRoYXQgY29tbWl0IGFj
+Y2lkZW50YWxseSByZW1vdmVkIHRoZSBhc3NpZ25tZW50IHRvCmNtZC0+c2Nhbl9wcmlvcml0eS4g
+QmVjYXVzZSBhdGgxMmtfd21pX2FsbG9jX3NrYigpIHplcm8taW5pdGlhbGl6ZXMgdGhlCldNSSBj
+b21tYW5kIGJ1ZmZlciwgY21kLT5zY2FuX3ByaW9yaXR5IGlzIGFsd2F5cyBzZW50IGFzIDAKKFdN
+SV9TQ0FOX1BSSU9SSVRZX1ZFUllfTE9XKS4KCkFzIGEgcmVzdWx0LCB3aGVuIGF0aDEya19tYWNf
+aW5pdGlhdGVfaHdfc2NhbigpIHRyaWdnZXJzIGEgaG9zdCBzY2FuIGFuZAppbW1lZGlhdGVseSBj
+YWxscyBhdGgxMmtfbWFjXzExZF9zY2FuX3N0YXJ0KCksIHRoZSBmaXJtd2FyZSdzIDExZCBzY2Fu
+CnByZWVtcHRzIHRoZSBob3N0IHNjYW4gYW5kIGRlbGF5cyBldmVuIHNpbmdsZS1jaGFubmVsIHF1
+aWNrIHNjYW5zIChzdWNoCmFzIGl3ZCdzIGF1dG9jb25uZWN0X3F1aWNrKSBieSB+NyBzZWNvbmRz
+IG9uIGJvb3QsIHJlc3VtZSwgYW5kIGFmdGVyCmRpc2Nvbm5lY3QuCgpSZXN0b3JlIHRoZSBhc3Np
+Z25tZW50IG9mIGNtZC0+c2Nhbl9wcmlvcml0eSBmcm9tIGFyZy0+c2Nhbl9wcmlvcml0eS4KCldp
+dGggdGhpcyBmaXggb24gV0NONzg1MCBodzIuMCBQQ0kgKE1pY3Jvc29mdCBTdXJmYWNlIExhcHRv
+cCA3LApmaXJtd2FyZSBXTEFOLkhNVC4xLjEuYzctMDAxMDgtUUNBSE1UU1dQTF9WMS4wX1YyLjBf
+U0lMSUNPTlpfVVBTVFJFQU0tMywKaXdkIDMuMTIpLCBwb3N0LXJlc3VtZSBhdXRvY29ubmVjdF9x
+dWljayBzY2FuIHRpbWUgZHJvcHMgZnJvbSB+Ny41OCBzIHRvCn4wLjQyIHMgYW5kIFBNIHN1c3Bl
+bmQgZXhpdCB0byBXaS1GaSBjb25uZWN0ZWQgZHJvcHMgZnJvbSB+Ny45NCBzIHRvCn4wLjcwIHMu
+CgpGaXhlczogNTkxZGU0MWQ3MDA4ICgid2lmaTogYXRoMTJrOiBhZGQgMTFkIHNjYW4gb2ZmbG9h
+ZCBzdXBwb3J0IikKVGVzdGVkLW9uOiBXQ043ODUwIGh3Mi4wIFBDSSBXTEFOLkhNVC4xLjEuYzct
+MDAxMDgtUUNBSE1UU1dQTF9WMS4wX1YyLjBfU0lMSUNPTlpfVVBTVFJFQU0tMwpTaWduZWQtb2Zm
+LWJ5OiBVcmlhaCBXZWxjb21lIDx1cmlhaEB1cmlhaC5kZXY+Ci0tLQogZHJpdmVycy9uZXQvd2ly
+ZWxlc3MvYXRoL2F0aDEyay93bWkuYyB8IDEgKwogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9u
+KCspCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvYXRoL2F0aDEyay93bWkuYyBi
+L2RyaXZlcnMvbmV0L3dpcmVsZXNzL2F0aC9hdGgxMmsvd21pLmMKaW5kZXggYjA2MTBjZTdkLi41
+Yzc5YjhlMzMgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL2F0aC9hdGgxMmsvd21p
+LmMKKysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvYXRoL2F0aDEyay93bWkuYwpAQCAtMjcwNCw2
+ICsyNzA0LDcgQEAgaW50IGF0aDEya193bWlfc2VuZF9zY2FuX3N0YXJ0X2NtZChzdHJ1Y3QgYXRo
+MTJrICphciwKIAkJYXJnLT5zY2FuX3ByaW9yaXR5ID0gV01JX1NDQU5fUFJJT1JJVFlfTUVESVVN
+OwogCWVsc2UKIAkJYXJnLT5zY2FuX3ByaW9yaXR5ID0gV01JX1NDQU5fUFJJT1JJVFlfTE9XOwor
+CWNtZC0+c2Nhbl9wcmlvcml0eSA9IGNwdV90b19sZTMyKGFyZy0+c2Nhbl9wcmlvcml0eSk7CiAJ
+Y21kLT5ub3RpZnlfc2Nhbl9ldmVudHMgPSBjcHVfdG9fbGUzMihhcmctPm5vdGlmeV9zY2FuX2V2
+ZW50cyk7CiAKIAlhdGgxMmtfd21pX2NvcHlfc2Nhbl9ldmVudF9jbnRybF9mbGFncyhjbWQsIGFy
+Zyk7Ci0tIAoyLjQ3LjAK
+--0000000000006998580661ed05da--
