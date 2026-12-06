@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598291;
-	b=oaNBo9d329bcy9XOwjDYoM8rreJNM2rk7KsX5E1aEoyvRyQ7QFpqsqXfOehHnWUbk5Bz
-	 VKyXhW2iL+HaSljCAjxpAFRJKk0wUuoRfmJJ/eqOV5OX+o97h0lQUnu2njM+a+9yB3+c1
-	 xA7dIKhLItzrjH93GMd9beA37wFY6RT91J9upI8gQDBBsS8BcpWBiq8a212BuA5rZ3Efi
-	 FquYOpP7cyJRlK4KgOPotV2WtI2UOS74uYxUohXQZ4aCysRaoWbJFNM8KUQcZ/dntZ9rg
-	 m+GOLEbxlRWAVar+jgkiYHia6ILcxo/COfToV5izjsoUmLpkc+ZC3mjZzcwCZPRZE1A==
+	t=1796598294;
+	b=v1ktkIUlJlZ9obmUoS1qplq53LovKB0HedAbHHkEOWY2fa1nTaBsb4P7llvMMNJEikYZ
+	 L9MzxPDQZH5ImgFgia+191NUKR7lt6TyDEzzkDtyYm7DgCiwinux0LtQlTbtxsWESTsLr
+	 zK/IJrOKNG1jHWJvEO8v2VUD8RI586IMKSot+BQdQwPDsh6osUI8v+vRUhclBhsZ5KbKC
+	 yMhWueLVbuhW85C+LwOJmk7HUcG44EOLQaXcEkGawYIWVjIo/lCDsL0cOuTMiWF6lVb3e
+	 4fkmpir1G4SDu5YgBKiTmaxYLhBENn84NRoCM4EClSb5kiV7HlcFd/kxcCic1aGzl7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598294;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c58G3jusOdIfM4fAj2kJJvM8jn2HgQymQ2LPRcHM/HE=;
-	b=fIoYXJj52WN1C6Tcj+APYuizoq2fQ/zYYtjp6IyFKCdmDh781726Eod3UtsE3uQW+4Zw
-	 VDg+zwQUOIxCCeLu80hNW7rS9a8T1u250KQ7G2jkWdWu6bkqDsj7dM8JjNA39TG33vVjH
-	 X+2oJJUeydv+qrIoTI02G2QI19MtPKkOI3zDFrwo1ykz9LYaNZJaSAZBrZdr1sc7FvbhL
-	 pNXj/TAGYkp3xOLsxjAHqRqcnI3oQ4QwVGNFelQfN50PCedfbf5dQpnyWqNt2jiuuWAIm
-	 3s+cxhFDKj1gm3PHdW3T3uR9LgFoEyvrglN/0u4Ce9fSnPyJU6Ap/wV6aWjiipA6o0Q==
+	bh=q/kWK7Lm6dQ4+EYP/3vCTclabsf8GzlPUbeJAM7j5W0=;
+	b=IQLre9YGoZJEJMrGf8dYBoOz6QW6CZYyz4kHH6Q+uHkssxzcUY++hG2AZ6wnGqoz3A7r
+	 zOsh2Tdi4o+r/d//aOmpR+N+hRXyTDEPitG+KgNCLwSSOnQA6ladWs9EjxcBdlTovfLfN
+	 F3tmi1dFLP70bVGJREfzTULjJB3uOTgdKsePcGD/W7dTUg7deswyMEQFeqvaGLGpBhl/Q
+	 BqMsFT62cBR4Pvr81syIqIQdm5jmg000ab74IhmLtTju1pvsIbWjn2zCZ6OmTUgGJUVPR
+	 wUn9dxYAdIaN07TO1ugtM0b3X89R4A0y2NXMdtiDd3yn2a8Lqc8DsQP6NwCfeHeYyMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=J6uwfiAB;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=gMmdOMgq;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1803460A380D
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 23:04:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1803460A380D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B2060A381E
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 23:04:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B2060A381E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=J6uwfiAB
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c553fbacdfbso104567166b.3
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 15:04:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=gMmdOMgq
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5545be0390so150879866b.2
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 15:04:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796598289; x=1797203089; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598292; x=1797203092; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=c58G3jusOdIfM4fAj2kJJvM8jn2HgQymQ2LPRcHM/HE=;
-        b=J6uwfiABW6wMQAbkCoynITlsjUfcNAoToFI4xQqwJ5xncK+VJgY5OWu0bXwzPaG3di
-         ts6bx1eaGJK1Xidspebtnsv9y3/9sMomhCLuUpv/2TaePo++NUAkxkZbNL1i80tFCxLp
-         tiD2GOK8OrdGbbNlNfhDAOngJMVWD2IQWNPuxWmYkhOeaIpOSnya4Rw8UOqVsQOi/2Pg
-         NigXqItmxouKCWHPqvDYjRX3VCjWVQmhayXok5CD4bRb0kh4LoWXW1tU31AjXBrDvJWF
-         1jd1tZK03hatuNeSY8zf4Pkoz1C1eUSS8fVT4dBL7keVjix/f1vEhgXpBFvA0dsKyVxz
-         pObg==
+        bh=q/kWK7Lm6dQ4+EYP/3vCTclabsf8GzlPUbeJAM7j5W0=;
+        b=gMmdOMgqvdT4T3iFygTyE/u+HHdt0ROYhN6I/lVnXMxCNMyMC8YDG1RDxlKMtdIA7x
+         1+TwS+sFn5mJOFPbdQgTJnPWGe4amLYtQnbuCpDVDB/AuniK6BZ82eAi7BraUUlruBZd
+         uWzlo7LWEX3ElUCQ1rZ3nObJVmg8BQNJim3f4uQdqNIIFA9sdIub8AvW3XeWVQD49OMR
+         ZoRBHlOE5BzmDASxMAI/BX0JWho6N2bFow9646NBmlBelGsr2Yxznp82omMxr4kENqY+
+         et1h/4gCadrfB5kJKVp+HAi724WcKaA6mlfc2YHapcn5Lhokm+oTFcKmlY1gAD85eyjL
+         5wgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598289; x=1797203089;
+        d=1e100.net; s=20260707; t=1796598292; x=1797203092;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=c58G3jusOdIfM4fAj2kJJvM8jn2HgQymQ2LPRcHM/HE=;
-        b=pgoleRUxzl1gwMNgUYsaiNwlzq6K8m1jXId5KtB3cHxKDw3iw8MOl/GUFWlIh/8VJy
-         4DBopFw7xGnwcVPugKc++9pFL+3RTTBi7KqiZBVo+RoRRX904PYjh0+e3GJbjzWgH4Qt
-         nTLNNw0b7UZ2gQhBw7oSPbNpeAu9+Aw36yphrlEsSX4ow3/W5j8Z2Nnod9+Z5ZLKuvjN
-         dYW96klw36U5S4551F6wfQrj6WK0M4OT8ZhuQ0SJYKLAG5Hd3jpZ4E4nKxhX6bwOaL36
-         Z3qwjf127n1WfJvLdOaNbVvUKGST3NcyFg2/df/AAJh1OdIyfYNX01qjCTxaeK/Yzupd
-         XJFQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7SAfAUDm0PValtCL9oKbbeAWZpD8TvmfAnXW8trHEa9rBCaz6rOcy5C3HA28/ZsYMIm+xkxe7S0FgyU6mlg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Oig+saATwxSltL9ZExWtiQHFz6MGMni1jCA3nAwrd4/h3zhr9
-	K4lWUJJS7QZI7HnFfOTVkJKM9a4LsWZ1fN3uClKDgTHKP1JhHqBrtu6zQ91x3iNbKA==
-X-Gm-Gg: AZFdTZcXn5gaGCc2V/Fk9jbxm7SrpMXjhQ8KZGvHmIUq5SvS2lYuj+yw1EalBDpRkwb
-	d83KalxROZvFdVcoscjGFQaBNqaF9j5yEve4uWBWrb0EnSas651mP/9EWFNCTYt3W8WZqfl+Udq
-	ObUbEdwP8wGkXKFv3EJWTi0ct1eZ2CVmbnN85b7i/SGvouhG9Rp36GeygSsH8anIdqQoT/yBcyb
-	4DMYjSiEbau+er6cZp4ui+5Y2XC/O8fQi0JHNumucTiGQ760i3H2Ne3PlAM3D40BMHSdhncCwvc
-	65dxWjqQ0yg7PkES6HaFSAHmVOiDrKpBpVapFpCkzJHaM1alXiqXputfd57IxaP56PqWcjt0yOs
-	ePt9amA/IG+AnRQ7IRr4gQywV8gFnBY4sRXt408GYFzw+DyHMe4DhJQhq3L3PJU0NdeutdqVowR
-	0O6Sb9znHHs0H5z46IQA9J+Ax06Q1r7KKUqVtlskJfdOQOvdgfzIszIbaaDEgkToomUMa9tH3xN
-	wcfuih9G7lK9lMNqeDLVOTSWKMU0SKBD5364aBN4WVV9hvyQobOd6JUYTnUAYJ7sK482btpp9nI
-	McnSrZbQPQcW378u4sgLICjyXRG0VKy9SVnhkfsXkHjBGT4R59ICknTt2/05fEF9tHMMy+L1eBo
-	CVnmmek7wgPcyqpyU8nUgXZU/08ARg/4Nd8P3wru0zDclUsLuEo8U0GBS22QZm9xOVAJeJcej3+
-	NA3Vjr9hZamp5B7ZGBCWqYcQJP01VPHNv822IiZuy91/d1ntSoFQGQuLY26hp9dxBxAtaaJyXOL
-	SeOyDNyIG/k7I/TBtmsbVn5SQa5PEllArMQ8ZE1TUpLy5CmO1SZ3dH0zQK/aY3TNJSUbCMjTzwI
-	11w3gK9ie1hmbLZ+yJCWloBMlQ7pZsdWs9yfGB1XwdM=
-X-Received: by 2002:a17:907:d16:b0:c55:4b52:5116 with SMTP id a640c23a62f3a-c554b526915mr175187766b.26.1796598289434;
-        Sun, 06 Dec 2026 15:04:49 -0800 (PST)
+        bh=q/kWK7Lm6dQ4+EYP/3vCTclabsf8GzlPUbeJAM7j5W0=;
+        b=Pb2iEjmWWYXLHQ1lB65ipEs4/LyE0RjqgzEz0ZmxJcWerKqwo2ZY4TYckeDPdUSM8R
+         UYa4/C59zUBTtL5EI7NPd59NEL1EdaOpSINJQ5bZ0E1PQ5K8owmplqvP6Mytr7gEfh7l
+         thzfQc/brgMQ9QPZ7G4zfl0UDczJR63L7SK8/fQCtyufCrSNLWoO4GezktNBAWltsW+c
+         TL6TefP5Fcej+B0QG2H35ol6FP16cPd1MlM6h1aNP9sdoWVnovs2gyExUh7Z8+ZFQXgg
+         vat8L3FV7mFvHizQnGZI1eHM6pQ0S8tjsb4ya/uAANe2dz1OoQhbzreIUUcuRVRumCFd
+         EuKg==
+X-Forwarded-Encrypted: i=1; AL+hErE2eLjqnA1oaXUee6889kfY60hxSkdQYkwgJSeQElmi+8hGZYfuMm1OGdpJJLdT+7+hPD++kXTpXair+sti7w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z97gUjXfm0u8tOVnHM39Kc9ktdOmn/q7LBqZJRbj6+bnnA+tciz
+	6GDID+Kw0udgnGrHNAosel7ad+7T4u89mqsgLY32QEI8Z139CeW6kW0XXZmFcWsWFw==
+X-Gm-Gg: AZFdTZfOaD/ZGQgd9HQYPm0Iq4rUdvfZIxC2FIpETDI4CcxYg3wsNdCn5YcSZSu1/BM
+	DGUg9UU7psiIR/Lz7vXvTi/TjaxASk7GHI3zYzTrc5tCPh8S++ImwuC86FX8dV9f5JUbOGz5yeW
+	6e4ZFqeINxWrCW7jJ0SVkqjEDG/A41x+kTSoQJP3JDiIiWMNegTi4lMUhSVWxhNOAHipMB0HM9g
+	X3bKiDJ1aw+0NyFiXuPUihZzajiFiXp6DjwrSM3pWxBg7Yahwzdc8BkKi2sts5eTGxw+XnMXGbM
+	I6Cu3U3h74HbcqLxgBSp4MOiML7xWf3+syuQ9bapkLxnz05xwM1k1wQ14elUCi74VLM3jIKpWch
+	pz/16dJeL0tBMpy5lRH3DK7oK4wty7/bQE6mK/RI9f1bK8e3zTHskvbPTTLMxN7ApY/Aj460iBb
+	LGQOarodBIdwJNbdYGn010aYR6/HZi0OsfDj4Q6UdEZjgqh6MIVqEzl3vYgROE5F664VXNTJT76
+	dwtTQBGZMHeSQMi0sYu3oGYY4Y/l5GA9GC4lkTngUuLp6x5ElauDRx07t35dShSVFyrmt7K5AIR
+	FZnqOAj8hjEVVhRO12c8IIAN+EILT+u0Gzkzyllb0TPuSW6dh7Q1M+FibcvIPokQV+QjBxrnJ8b
+	nBxpLXjpSS71sA3kwK7rLFOBmEqvKPwoxXWwFICLcz1KkijQLBY+UEPO1lpt3lOhBeFgqSUiUrV
+	a049jSTA/nOYm94P22+Ae9xusNUD3CR1znsMAodiAWkdYwLekugT6x/ipkpUMRgjtTzzxn5k/KM
+	lyRPGug9GhibazrxjCski/19yFYFpzv2HR7BnFkLzqsB7ygX6ngtz4mqmP0Ud1zITyVmBRQTT1W
+	5bwWVXg93FzXjHvZdr5nqdDgksAjPwX2cpxCRNwD50w=
+X-Received: by 2002:a17:907:1b06:b0:c50:5275:fb97 with SMTP id a640c23a62f3a-c5262521247mr540395566b.47.1796598291852;
+        Sun, 06 Dec 2026 15:04:51 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm379513966b.3.2026.12.06.15.04.47
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm379513966b.3.2026.12.06.15.04.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:04:48 -0800 (PST)
+        Sun, 06 Dec 2026 15:04:50 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -113,9 +113,9 @@ Cc: ath11k@lists.infradead.org,
 	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
 	Bhagavathi Perumal S <quic_bperumal@quicinc.com>,
 	Ramya Gnanasekar <quic_rgnanase@quicinc.com>
-Subject: [PATCH ath-next 07/13] wifi: ath11k: do not fail a station state change down the list
-Date: Mon,  7 Dec 2026 00:04:30 +0100
-Message-ID: <20261206230436.620621-8-julius@bairaktaris.de>
+Subject: [PATCH ath-next 08/13] wifi: ath11k: restart a radio whose firmware crashes during its restart
+Date: Mon,  7 Dec 2026 00:04:31 +0100
+Message-ID: <20261206230436.620621-9-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206230436.620621-1-julius@bairaktaris.de>
 References: <20261206230436.620621-1-julius@bairaktaris.de>
@@ -130,74 +130,334 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac80211 moves a station down its states whatever the driver returns,
-and it warns when the driver fails such a change ("Driver is not allowed
-to fail if the sta_state is transitioning down the list", and
-WARN_ON_ONCE() in __sta_info_destroy_part2()). ath11k_mac_op_sta_state()
-returns the error of the peer delete for NONE to NOTEXIST and of the
-disassociation for ASSOC to AUTH. These fail whenever the firmware does
-not answer, for example with -ESHUTDOWN from the WMI layer while the
-firmware is down for a recovery, or after the WMI timeouts of a crashed
-firmware that is not being recovered, so a station that leaves then
-triggers the warnings.
+ath11k restarts mac80211 for a firmware crash once the firmware is back:
+ath11k_core_post_reconfigure_recovery() moves each radio that is on to
+ATH11K_STATE_RESTARTING and calls ieee80211_restart_hw(), and
+ath11k_mac_op_start() moves it on to ATH11K_STATE_RESTARTED. If the
+firmware crashes again while mac80211 reconfigures the radio, the QMI
+SERVER_EXIT handler only sets ATH11K_FLAG_CRASH_FLUSH, and mac80211 is
+not told. Its reconfiguration goes on against the dead firmware:
+station state changes fail and ieee80211_reconfig_stations() warns, a
+failing ->start() or ->add_interface() makes mac80211 shut all
+interfaces down, and ath11k_mac_op_reconfig_complete() reports the
+radio recovered and wakes its queues. When the firmware is back,
+post_reconfigure_recovery() restarts the radio only if that
+reconfiguration has ended by then; a radio still in
+ATH11K_STATE_RESTARTED is marked wedged and never restarted.
 
-Both branches tear down the host's state for the station whatever the
-firmware returns, except for two early returns. On a vdev_start_delay
-device, ath11k_mac_station_remove() returns before it frees the rx tid
-queues, deletes the peer and frees the station's stats when the early
-vdev stop fails; mac80211 frees the station all the same, so these
-leak. ath11k_station_disassoc() returns before it clears the peer's
-keys when the RTS/CTS protection update fails. Log both failures and
-go on, and return 0 for a change down the list; the warnings still say
-what the firmware failed.
+Request another restart for a radio in ATH11K_STATE_RESTARTED when the
+firmware goes down, before CRASH_FLUSH makes its calls fail. mac80211
+runs it once the running reconfiguration has ended; that the running one
+ends without the warnings and without shutting the interfaces down on a
+failing ->start() or ->add_interface() takes the mac80211 patch "wifi:
+mac80211: let a restart supersede a running reconfig". The new restart
+may start while the firmware is still down, so ath11k_mac_op_start()
+waits for post_reconfigure_recovery(), which now completes
+driver_recovery for all waiters, and halts the radio that the
+superseded restart may have set up again. driver_recovery starts out
+completed, so a restart that no crash precedes, such as the one after a
+failed WoW resume, does not wait. A restart whose firmware
+crashes during ath11k_mac_op_start() requests the next one itself. The
+superseded restart ends with the radio in ATH11K_STATE_RESTARTING, not
+on, and post_reconfigure_recovery() no longer marks such a radio
+wedged. ar->restart_again records the request; it and the changes of
+state to and from ATH11K_STATE_RESTARTED are under data_lock, which
+orders them against the SERVER_EXIT handler, as it does not take
+conf_mutex. reconfig_complete() reads ar->restart_again and moves the
+radio on or back to restarting in one data_lock section, so a crash
+either finds the radio on or has its restart request seen there.
 
 Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/mac.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/net/wireless/ath/ath11k/core.c | 57 ++++++++++++++++-
+ drivers/net/wireless/ath/ath11k/core.h |  7 ++
+ drivers/net/wireless/ath/ath11k/mac.c  | 88 ++++++++++++++++++++++++--
+ drivers/net/wireless/ath/ath11k/qmi.c  |  4 ++
+ 4 files changed, 150 insertions(+), 6 deletions(-)
 
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index 4db58d0db62fa..03ac3cb098301 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -2415,6 +2415,45 @@ static void ath11k_update_11d(struct work_struct *work)
+ 	}
+ }
+ 
++/**
++ * ath11k_core_restart_reconfiguring() - restart the radios that mac80211 is
++ * restarting when the firmware goes down
++ * @ab: device
++ *
++ * Called on a firmware crash before anything fails because of it. A radio in
++ * ATH11K_STATE_RESTARTED is being reconfigured by mac80211 for an earlier
++ * crash, against the firmware that is now gone. Request another restart for
++ * it, which supersedes the running one and starts once the firmware is back.
++ */
++void ath11k_core_restart_reconfiguring(struct ath11k_base *ab)
++{
++	struct ath11k *ar;
++	bool restart;
++	int i;
++
++	/* ath11k_mac_op_start() tests it after it moved to RESTARTED */
++	reinit_completion(&ab->driver_recovery);
++
++	for (i = 0; i < ab->num_radios; i++) {
++		ar = ab->pdevs[i].ar;
++		if (!ar)
++			continue;
++
++		spin_lock_bh(&ar->data_lock);
++		restart = ar->state == ATH11K_STATE_RESTARTED &&
++			  !ar->restart_again;
++		if (restart)
++			ar->restart_again = true;
++		spin_unlock_bh(&ar->data_lock);
++
++		if (restart) {
++			ath11k_warn(ab, "firmware crashed while radio %d was restarting\n",
++				    i);
++			ieee80211_restart_hw(ar->hw);
++		}
++	}
++}
++
+ void ath11k_core_pre_reconfigure_recovery(struct ath11k_base *ab)
+ {
+ 	struct ath11k *ar;
+@@ -2494,7 +2533,18 @@ static int ath11k_core_post_reconfigure_recovery(struct ath11k_base *ab)
+ 			restarting++;
+ 			break;
+ 		case ATH11K_STATE_RESTARTED:
+-			ar->state = ATH11K_STATE_WEDGED;
++			/*
++			 * A restart superseded by another one has not ended
++			 * yet; the next one restarts the radio.
++			 */
++			spin_lock_bh(&ar->data_lock);
++			if (!ar->restart_again)
++				ar->state = ATH11K_STATE_WEDGED;
++			spin_unlock_bh(&ar->data_lock);
++			if (ar->state == ATH11K_STATE_RESTARTED) {
++				restarting++;
++				break;
++			}
+ 			fallthrough;
+ 		case ATH11K_STATE_WEDGED:
+ 			ath11k_warn(ab,
+@@ -2508,7 +2558,8 @@ static int ath11k_core_post_reconfigure_recovery(struct ath11k_base *ab)
+ 
+ 		mutex_unlock(&ar->conf_mutex);
+ 	}
+-	complete(&ab->driver_recovery);
++	/* every radio waiting in ath11k_mac_op_start() goes on */
++	complete_all(&ab->driver_recovery);
+ 
+ 	return restarting;
+ }
+@@ -2779,6 +2830,8 @@ struct ath11k_base *ath11k_core_alloc(struct device *dev, size_t priv_size,
+ 		return NULL;
+ 
+ 	init_completion(&ab->driver_recovery);
++	/* no firmware recovery is pending until the first SERVER_EXIT */
++	complete_all(&ab->driver_recovery);
+ 
+ 	ab->workqueue = create_singlethread_workqueue("ath11k_wq");
+ 	if (!ab->workqueue)
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index e90458c78a32a..369b01a3dc876 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -668,6 +668,12 @@ struct ath11k {
+ 	u8 mac_addr[ETH_ALEN];
+ 	struct ath11k_he ar_he;
+ 	enum ath11k_state state;
++	/*
++	 * The firmware crashed during the mac80211 restart of this radio and
++	 * another restart was requested; protected by data_lock with the
++	 * changes of state to and from ATH11K_STATE_RESTARTED.
++	 */
++	bool restart_again;
+ 	bool supports_6ghz;
+ 	struct {
+ 		struct completion started;
+@@ -1284,6 +1290,7 @@ void ath11k_core_free_bdf(struct ath11k_base *ab, struct ath11k_board_data *bd);
+ int ath11k_core_check_dt(struct ath11k_base *ath11k);
+ int ath11k_core_check_smbios(struct ath11k_base *ab);
+ void ath11k_core_halt(struct ath11k *ar);
++void ath11k_core_restart_reconfiguring(struct ath11k_base *ab);
+ void ath11k_core_reset_done(struct ath11k_base *ab);
+ int ath11k_core_resume_early(struct ath11k_base *ab);
+ int ath11k_core_resume(struct ath11k_base *ab);
 diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index aecdae6db2451..e68389552e7e2 100644
+index e68389552e7e2..676962fa978c3 100644
 --- a/drivers/net/wireless/ath/ath11k/mac.c
 +++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -4981,7 +4981,8 @@ static int ath11k_station_disassoc(struct ath11k *ar,
- 		arvif->num_legacy_stations--;
- 		ret = ath11k_recalc_rtscts_prot(arvif);
- 		if (ret)
--			return ret;
-+			ath11k_warn(ar->ab, "failed to recalculate rts/cts prot for vdev %i: %d\n",
-+				    arvif->vdev_id, ret);
+@@ -6622,11 +6622,32 @@ static void ath11k_mac_wait_reconfigure(struct ath11k_base *ab)
+ 				    ATH11K_RECONFIGURE_TIMEOUT_HZ);
+ }
+ 
++/*
++ * A crash recovery restarts mac80211 once the firmware is back, but a radio
++ * whose restart was superseded by a crash is restarted while the firmware is
++ * still down. Wait for ath11k_core_post_reconfigure_recovery() before this
++ * restart talks to the firmware. Returns false if it does not come.
++ */
++static bool ath11k_mac_wait_fw_recovery(struct ath11k *ar)
++{
++	struct ath11k_base *ab = ar->ab;
++	enum ath11k_state state = READ_ONCE(ar->state);
++
++	if (ab->is_reset ||
++	    (state != ATH11K_STATE_RESTARTING &&
++	     state != ATH11K_STATE_RESTARTED))
++		return true;
++
++	return wait_for_completion_timeout(&ab->driver_recovery,
++					   ATH11K_RECONFIGURE_TIMEOUT_HZ);
++}
++
+ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
+ {
+ 	struct ath11k *ar = hw->priv;
+ 	struct ath11k_base *ab = ar->ab;
+ 	struct ath11k_pdev *pdev = ar->pdev;
++	bool fw_back, restart = false;
+ 	int ret;
+ 
+ 	if (ath11k_ftm_mode) {
+@@ -6635,17 +6656,43 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
  	}
  
- 	ret = ath11k_clear_peer_keys(arvif, sta->addr);
-@@ -9909,10 +9910,8 @@ static int ath11k_mac_station_remove(struct ath11k *ar,
- 	    arvif->is_started &&
- 	    arvif->vdev_type != WMI_VDEV_TYPE_AP) {
- 		ret = ath11k_mac_stop_vdev_early(ar->hw, vif);
--		if (ret) {
-+		if (ret)
- 			ath11k_warn(ab, "failed to do early vdev stop: %d\n", ret);
--			return ret;
--		}
- 	}
+ 	ath11k_mac_drain_tx(ar);
++	fw_back = ath11k_mac_wait_fw_recovery(ar);
+ 	mutex_lock(&ar->conf_mutex);
  
- 	ath11k_dp_peer_cleanup(ar, arvif->vdev_id, sta->addr);
-@@ -10066,6 +10065,14 @@ static int ath11k_mac_op_sta_state(struct ieee80211_hw *hw,
- 				    sta->addr);
- 	}
+ 	switch (ar->state) {
+ 	case ATH11K_STATE_OFF:
+ 		ar->state = ATH11K_STATE_ON;
++		ar->restart_again = false;
+ 		break;
++	case ATH11K_STATE_RESTARTED:
++		/* ended by the restart that superseded it */
++		if (WARN_ON(!ar->restart_again)) {
++			ret = -EINVAL;
++			goto err;
++		}
++		fallthrough;
+ 	case ATH11K_STATE_RESTARTING:
++		/* the superseded restart may have set up the radio again */
++		if (ar->restart_again)
++			ath11k_core_halt(ar);
++
++		spin_lock_bh(&ar->data_lock);
++		ar->restart_again = false;
+ 		ar->state = ATH11K_STATE_RESTARTED;
++		spin_unlock_bh(&ar->data_lock);
++
+ 		ath11k_mac_wait_reconfigure(ab);
++
++		/*
++		 * A crash after the wait that found the radio RESTARTING has
++		 * not requested a restart for it.
++		 */
++		restart = fw_back && !ab->is_reset;
++		if (restart && !completion_done(&ab->driver_recovery)) {
++			ret = -ESHUTDOWN;
++			goto err;
++		}
+ 		break;
+-	case ATH11K_STATE_RESTARTED:
+ 	case ATH11K_STATE_WEDGED:
+ 	case ATH11K_STATE_ON:
+ 	case ATH11K_STATE_FTM:
+@@ -6750,9 +6797,27 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
+ 	return 0;
  
+ err:
+-	ar->state = ATH11K_STATE_OFF;
 +	/*
-+	 * mac80211 moves the station down whatever is returned, and warns
-+	 * if the driver fails such a change. The host side is torn down above
-+	 * in any case, and the warning says what the firmware failed.
++	 * A restart that fails because the firmware crashed again restarts
++	 * once more, superseding this one.
 +	 */
-+	if (new_state < old_state)
-+		ret = 0;
++	restart = restart && !completion_done(&ab->driver_recovery);
++
++	spin_lock_bh(&ar->data_lock);
++	if (restart) {
++		restart = !ar->restart_again;
++		ar->restart_again = true;
++		ar->state = ATH11K_STATE_RESTARTING;
++	} else {
++		ar->state = ATH11K_STATE_OFF;
++	}
++	spin_unlock_bh(&ar->data_lock);
 +
  	mutex_unlock(&ar->conf_mutex);
+ 
++	if (restart)
++		ieee80211_restart_hw(hw);
++
  	return ret;
  }
+ 
+@@ -6772,7 +6837,9 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
+ 			   ret);
+ 
+ 	clear_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
++	spin_lock_bh(&ar->data_lock);
+ 	ar->state = ATH11K_STATE_OFF;
++	spin_unlock_bh(&ar->data_lock);
+ 	mutex_unlock(&ar->conf_mutex);
+ 
+ 	cancel_delayed_work_sync(&ar->scan.timeout);
+@@ -9262,16 +9329,29 @@ ath11k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+ 	struct ath11k_base *ab = ar->ab;
+ 	int recovery_count;
+ 	struct ath11k_vif *arvif;
++	bool recovered;
+ 
+ 	if (reconfig_type != IEEE80211_RECONFIG_TYPE_RESTART)
+ 		return;
+ 
+ 	mutex_lock(&ar->conf_mutex);
+ 
+-	if (ar->state == ATH11K_STATE_RESTARTED) {
++	/*
++	 * If the firmware crashed during this restart and the restart that
++	 * supersedes it has been requested, the radio is not back yet.
++	 * Decided in one section with the move to on, so that a crash cannot
++	 * request that restart for a radio this sets on.
++	 */
++	spin_lock_bh(&ar->data_lock);
++	recovered = ar->state == ATH11K_STATE_RESTARTED && !ar->restart_again;
++	if (ar->state == ATH11K_STATE_RESTARTED)
++		ar->state = recovered ? ATH11K_STATE_ON :
++					ATH11K_STATE_RESTARTING;
++	spin_unlock_bh(&ar->data_lock);
++
++	if (recovered) {
+ 		ath11k_warn(ar->ab, "pdev %d successfully recovered\n",
+ 			    ar->pdev->pdev_id);
+-		ar->state = ATH11K_STATE_ON;
+ 		ieee80211_wake_queues(ar->hw);
+ 
+ 		if (ar->ab->hw_params.current_cc_support &&
+diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
+index 7dc07339b9579..602fc867c11ca 100644
+--- a/drivers/net/wireless/ath/ath11k/qmi.c
++++ b/drivers/net/wireless/ath/ath11k/qmi.c
+@@ -3231,6 +3231,10 @@ static void ath11k_qmi_driver_event_work(struct work_struct *work)
+ 				set_bit(ATH11K_FLAG_QMI_FAIL, &ab->dev_flags);
+ 			break;
+ 		case ATH11K_QMI_EVENT_SERVER_EXIT:
++			/* before the driver calls of a restart fail on it */
++			if (!ab->is_reset)
++				ath11k_core_restart_reconfiguring(ab);
++
+ 			set_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+ 			set_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+ 
 -- 
 2.53.0
 
