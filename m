@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796598300;
-	b=r3BIjz3CUVieM2YxOJ/kxIwWfoH0d7jNRl8YTayURqkXBt8xmcBnYuUr66kg2hvVC1gn
-	 nBPedk7CpID4KLSqwo5ynC0cN6wdNPPz2dnqFlr7H4IDu3ZY7HIJSBVecHKxhTnn1km+u
-	 t6RwE1wOLMcEO9wZsSiudmSgQq/SsvQXs2oychU1Q2lMVHNx6EiwLoyIeD6n+OtfpCL2Q
-	 j57QllKpFFfeODRpEX54QH+sx/MK7ouSctCDNgJwrBHTIWIK8TuEQXrwV5WXt/ivole1E
-	 jTNAkfKKchxfjS/u9ruIHpHgWTmVuLxndnOJtSIsAt8Qlkuvrx7dA5LH9xjxl7wthXw==
+	t=1796598302;
+	b=lhxCZyV/8HKpaUVjdr67ii3GWQSqum+PpKU06ifiG/nc9rpgXC25pWqdnqBxiv8TgmT5
+	 Bt3TX0ocWVW38N8BsC+8Xu6DLm7RiWK1ft4baoTw15eGrIVHWvNfB9JgkHZBAYMJagAiF
+	 rgFUIaDiWIzHuBrDQ4Id0TgOMjnpjRci1AHRGZXqXMIQD3aXDfRe7SQaxP7QJF6O7eOxo
+	 u0SR2C+Xlxk2Yaq3W6DosJIJjStssiF7Lzgg8od3+5qpEtI5DERw3/ZLFFjBbNwFUiMtP
+	 /gjA1ND3hj4sSCTHeH3RJBQRiPMj6M108OVu5NgRFCvV53rkPiX7vR9B0q6k4AZeIkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796598300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598302;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=G+QmDNYO/WW1bOoArnuv6wwynqtHF1RDZGCLYuh1WE4=;
-	b=3UKL3CoWguh2FeO8YE9vsxNn0SEiC9YpGaaodIeCJzfl+UT8aSShc6nCGSwJV3a0wg1J
-	 zGHbN6op1iUwgGIzfNFdxyBsQJ7KRMnbNrOfd8H8o5EPvmpxk+2yASjzL2XclyyzL4xjx
-	 zpif9pV0m+WKXrlJ+c85fZPpkFO8SpxPPGnJWPgvnKRplHVihAAPSfVid3jdmtKClHW6U
-	 ks4LAt4jmWFQC8ahdtbesIYWtNOuDdIfLsqurPW+ufb/ZqJyYNIQ72SOCO5dmEDsNUaGU
-	 I/JlQIVB9yeTael/rENby/O5wUt4dhZeLZKdaxFFl0HDjIKGRUgZcSoWFq2hQbXw2qg==
+	bh=tk4e4hwD3H0F2kNZ01iQ/W/CK9tehdGNvSz7HF9jfzY=;
+	b=IDIiol41OawMcurafsH/scVP2MFtWtByO2BhdrnDAqz1mY5FkiDuegKXmfkFU83iCyrr
+	 EyskFaBjvVCyy4S6E/JIolWh/mZ3fIXkDm+MmK255UHFvsSx4WBNTPa7+o621AYv0EsJ+
+	 DC+k8IdSH2/M8BLjCNgj0FfV3jY1LIj/uEjub3sbnIx4hm/2vG72jJ35L3D6tLDDCeDOe
+	 V2vo0Qve3Qy/Pciyjbfb1HqYP1PFbsp7+Z5nRah0jW59SXtSED9BAUW1KJJwtNBBW4Ewt
+	 F0A7JmoLx1wKuDeFWVduU6ctvLfM5VmS5ogMZk0Aq8AbUrQylpk+E8c283jFb9OlaWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OzegokZZ;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=APrlMmgR;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B745360A260F
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 23:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B745360A260F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B91606A69A
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 23:05:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26B91606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OzegokZZ
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c516a574bffso426508166b.3
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 15:04:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=APrlMmgR
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5552e47aaaso65675266b.0
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 15:05:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796598298; x=1797203098; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796598300; x=1797203100; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G+QmDNYO/WW1bOoArnuv6wwynqtHF1RDZGCLYuh1WE4=;
-        b=OzegokZZOezUY464lPdO9WDUiLAOCU8jQrD3HK6ac2Hr9a3twUo3cLy9rirxmJU23d
-         dGOgj4s28+kgi+l3RD6Rz8JnhQPWORQZUnXKV8WUNunXB9FzOVQU8Hmc9o98zJ8tJ6If
-         e6VA5CIZF4zTF+uTLu7L524g29iYVEtXkwFzyuRLyYzpwToSU35ue3aNEWm0SIR5LT/+
-         eDlHVyDuMvaIaiQRroe9G+hSLLKkNFKcEmV3vAhYoRsq2zl8mfELkLAzlhw3LFabta1U
-         7eFACuj2dY2NTCPqzV2Yz0atwTO5AfCnsoojGyXTyWoVVXfhTjelJcAk01XCIrzvMfWN
-         hW7Q==
+        bh=tk4e4hwD3H0F2kNZ01iQ/W/CK9tehdGNvSz7HF9jfzY=;
+        b=APrlMmgRm525wI5zQ29V/f4CzDVAfi4ZvQCnJd/6UF4Byp1qUES6uMDk4/BIVde1xC
+         4NumaLBnVFwLPZwWaqMvrkWmY+MpeIJfDde8ksl1jriiNQrKisQkmgdcZZmhAxtWFkz2
+         ft5tK4GKmrtdDwaXJoZ+Ue6OVPCscNuyEaQc/vbL2gyxRtV4zw/Xr9wyP9m/m53Mh+zC
+         94bdgsSekFek/HJP4mOJHSGfnjx+gf7+DDSHdJS06q0Wm9nr7ESwxNOfn8XKmdNaBfNW
+         EbBweP1QJAyrAts+CM8k+3QJfmdp5LUVqv+G1f9moaLx+EklsKKeivOk+QGdC2r6nuQ6
+         4kYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796598298; x=1797203098;
+        d=1e100.net; s=20260707; t=1796598300; x=1797203100;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G+QmDNYO/WW1bOoArnuv6wwynqtHF1RDZGCLYuh1WE4=;
-        b=LuHhWDF9PDNMchT+NR/R/2UFRqoUXmvt2w2gFroaGQVwfx7C26MrU5GkKXJpQWJfLU
-         HNiWA6EulZy7syU/TaNY1DtPPjivyy0HzSAdsjRD4xdSN3fIHfQpB2uqin3JjeRTDqE7
-         K6jRFRFHfn1yBdKjdO+9zTiqx5qoENoe/mV8W3ugB4XR3bZ0/YVo22AcbKhMNXaF5fM+
-         vTkm6QkkA58mc1cCZ81eAZAfSAknhUe5Ri7lxiNLywZmFghdk7vf8mEv/ljRUX9rV0vN
-         P+XiFdj5jFNq3dUfAk8wIHI2qCJRG+oSbCr0nLPr43rWuG63tZi6BU/8jd/prFJGCU+C
-         wGZw==
-X-Forwarded-Encrypted: i=1; AL+hErFsRkMyjko4u2H5lr5Z/wj+NzcO0HawCHDm92KFic8f38OHiR1+TV3I9L8zL90Yvi7/mPVK5ROBwJ2DWA9dWA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LZAnC1S3Uma5WNblTmKZOCfowSHPqehR3CeZyP7Vrs5VCl+7a
-	1qX7E744Xlcy9BKuCbEuPiIfGvUi2eK4nqbstcsTlTt1VpBrjObhJZGm8KcjXtc5vw==
-X-Gm-Gg: AZFdTZd4Mxntb2gOtCEqiSOrlLWWpj4bDW1T7N5TlPjeazI1cf6Nb3UCsymMApAFYuz
-	zEcw8zE9pMw6ZJYjximEZvNnIHEmawnC1lg3GgO11G/zEnH+u6J0B40g3P8aSZOvxAfcro5PVoj
-	nVHLRh6xtHfutNqRipPUu6NvFZxs4Su0/nTvvC43aluoxaxEZmZOIdHfA+2pSg/GKybpe49psRP
-	ZIJkXlLEXIhJN9hbxdB90dspPUP6KLkb6TT6oFWYVRGpuBTx5XxFQlQ5NUSWUPxdxuQUDWRhIWQ
-	PAS/3Edc7eAtJbUCXMYMcYy+/qNV27AndaNqclfFgPv2Pva0AVlbFfsFiSLYueo1O66B8TBV9/2
-	pzOuZNcVrKeJboI2Fa23r8S9BkoLeqjw/2fCsNOOU06YKbmqxOvb3Sq3rgwEg3rpD+5Ezuufo8f
-	tHl406xkv03/0sn7LQbYkoMkhpTgrdefhCRw6FVq/J7UdHssaAND6q+81KhOhVe8sF2vJW6wAaA
-	tgxJ7CnufMbYFk2shxSv86nLeGXycbWg4yrL8CQUqdv7wB9HSQssNU8c7hrQZq7m8kp/JI9abjt
-	NcAvZPa5d6Q+euqHV4hIrwLu0LKGJv4K8KgTDd8uWD7UH4Vts0ZAoPF7xvyZkp2gF+YW8Djp7r/
-	J3LSkISI979gfmIwiEAhEkbMHRtZ5MWeed1DZ1w8FWFhS5O590f3byKgfVhKA8O/LJ7SBm5Go8U
-	Hy0D5+DUO96HM3Wk9uY9hoNAXmVAWjhc3h/hqPBqDwAXG4kIIpmvN3ja3danZXCxNcffnaMBcRT
-	Cbj0b36XC3EYlpHedBx4lQkm1I3QiGEeiUVktRA3BcyjdkYsdDOt+LQjnnSSS0JEXd9Xzh4LPI6
-	jwoiXJeX0StEX92R8ClCYm/LNU+X2PcTwdF2473ZmZM=
-X-Received: by 2002:a17:907:3f0a:b0:c42:3a77:80e5 with SMTP id a640c23a62f3a-c526246ad25mr537399266b.29.1796598298107;
-        Sun, 06 Dec 2026 15:04:58 -0800 (PST)
+        bh=tk4e4hwD3H0F2kNZ01iQ/W/CK9tehdGNvSz7HF9jfzY=;
+        b=sES5yShny5b4ybNisLHzTKfDAxs7e7lgOQT3xelCveNeRm6G0Ypble3c0At5hsfggB
+         fYXyMMOIgcMOTlzmhA0gFUIlJczEU+fozonRqKmzQ9dtBLmM7PaYs9Kdc9w+Ca1ndD7G
+         kzzfv56FObNwlD4PcNTSfqSLTNYswkJeqMBk0/MEVzGoTMyFoUya7VaNbVam+JdvOH9N
+         iGkYgcAfUjhSSnQLvzD5tntC3hJxpfwBCb5xI+whGKogQIkf/9+ItcOM1eHX7uhbWb7A
+         +YTTbTJa7BaaplA7sHcXkftpPIIHqAxuDv/DAmXNh0aJ3gCVtx2FhF1D4ErUwtk0pFtm
+         eIbQ==
+X-Forwarded-Encrypted: i=1; AL+hErHGe2ZwAmpCSwzpgSMSbaNgeJft8va74PnnLOdIvJ5BD6Rndq4zGGxhGAhOr8w2bP9pYvuU0EyjSKfRvoFm6A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iEvisggwh3Xg+F3yRT5UlO/hTD0MbmSQ4Ekef4P8jHKdMehP/
+	pUrbwP+3IB/CfhAzE8g6pbSOJc6YG0d26XAdGm6NAD91IEeetp2OD4+jy4/klgvszA==
+X-Gm-Gg: AZFdTZdZDRiSEUWUUWu/j1quX75+1/+ipzyYpYgrkf7WsHAgzUjXmvdDEzJO94g26Kh
+	loKoknysChjYGj/2hEyMA7PHX26ffWqF6WTGNS/6iEbC1ZNUevXcwrs3xjvVae1Kq/iVii6HMd6
+	og29LZIBXY5QGfFk4iU8XPKZVzsvryLt5jI4UCgHpZcPFfdGUORcGct6HTLANo8p1JdtmnR506H
+	oueAsZZLZwxOF7Dr9KYkV237h1iHhZN1P574Xx3XCYi5q3quo9/vG/BnQ/dYHyPDi5kCHPVbHZ+
+	jJCDNsdTAF3Ezsb/HrG2KZk0bf9QkMPTk8JS0wBHlrjuBmuDdIMDVHgoD2hBjcUTnwpQ32I7w6w
+	JBMb9sI+XMNVWod8SXaTVySGan+g5iFZN17uoVKaBHkxxH1b8a7XBn0qh3PjZqqztC0pfGW86TF
+	TyFer2mtvIp+5DwRq2yMl8x4uvpgU85nuLiTtZrboZMerI3OgvjvPvnFJiM54cxUNYrR2hNR6Ds
+	QnJBUQKcf4jGGTkLpwyq7P0Wy4c4YcPBLN6RpLhbS8W/Pe4fdl5fhlBgqfRtb1wRu20HChkyry1
+	2rqZuAokOIQevRTx3IWVeOQh64pxWU66IRyHaTaa51hHzQmxuqh8+dHoyeLg5QaqQRDKYbuYVAz
+	YxUI4Pt7u6Y0btPyeEE8RW/LdChX6Zii4KiyofPM9MY4zzNKK2Suyk18l0DcLEwIVdlOaDLeM6Q
+	sFqIlHTAlULyFekcubKdekoJzG1tRi4zKzQFrgr0q7jLLWhMF587xBL3/R6lJ/d1FEbgXcSHQ4a
+	G125JG23aHR5MxsHx+OshNz5b6iaIMjMx2Ei1HJPWMWPgoBLTMrmyzf1ICtIZaHUoNvlTxf2m2d
+	zjHgWAbiNCDAnHuAJVvBbm/U0x6HdiFGKzFP0vn6Isy6tYWANyCH2KUeyj5JRTdK
+X-Received: by 2002:a17:907:3e1a:b0:c43:ae92:9ad with SMTP id a640c23a62f3a-c52621ca5ccmr477228166b.17.1796598300496;
+        Sun, 06 Dec 2026 15:05:00 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm379513966b.3.2026.12.06.15.04.57
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b75fdsm379513966b.3.2026.12.06.15.04.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 15:04:57 -0800 (PST)
+        Sun, 06 Dec 2026 15:04:59 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -113,9 +113,9 @@ Cc: ath11k@lists.infradead.org,
 	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
 	Bhagavathi Perumal S <quic_bperumal@quicinc.com>,
 	Ramya Gnanasekar <quic_rgnanase@quicinc.com>
-Subject: [PATCH ath-next 12/13] wifi: ath12k: do not skip the reset for a crash during a restart
-Date: Mon,  7 Dec 2026 00:04:35 +0100
-Message-ID: <20261206230436.620621-13-julius@bairaktaris.de>
+Subject: [PATCH ath-next 13/13] wifi: ath12k: end a reset when the radios it restarted are back
+Date: Mon,  7 Dec 2026 00:04:36 +0100
+Message-ID: <20261206230436.620621-14-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261206230436.620621-1-julius@bairaktaris.de>
 References: <20261206230436.620621-1-julius@bairaktaris.de>
@@ -130,183 +130,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath12k recovers from a firmware crash in ath12k_core_reset(): it halts
-the radios, power cycles the device and, once the firmware is back,
-ath12k_core_restart() asks mac80211 to restart every hw. The reset ends
-in ath12k_mac_op_reconfig_complete(), which marks the hw on, reports
-its radios recovered and, after the last one, decrements reset_count
-and completes reset_complete.
+ath12k_mac_op_reconfig_complete() ends a reset started by
+ath12k_core_reset() once recovery_count reaches ab->num_radios. But
+ath12k_core_post_reconfigure_recovery() halts only the hw that are
+started, and mac80211 does not call ->reconfig_complete() for a hw
+that is not open: the radios of a hw that is down never report a
+restart, so the reset never ends. That is the case for every reset of a
+device whose radios are each in a hw of their own, without MLO, while
+one of those hw is down, and for any device whose hw are all down.
+is_reset then stays set and ATH12K_FLAG_RESET_FW_READY stays set.
+Every later crash is taken for a crash during that reset's restart and
+counts as a failed recovery, and after ATH12K_RESET_MAX_FAIL_COUNT_FINAL
+of them no reset runs at all until the driver is reloaded.
 
-If the firmware crashes again while mac80211 reconfigures the hw,
-the new reset finds reset_count above one and waits up to 20 s for
-reset_complete, as for a second report of the crash already being
-handled. The running reconfiguration goes on against the crashed
-firmware, with WMI commands failing under ATH12K_FLAG_CRASH_FLUSH,
-and ends in reconfig_complete(), which reports the radios recovered
-and completes reset_complete. The new reset then skips itself: the
-firmware stays crashed and nothing recovers it. If the reconfiguration
-fails instead, the new reset runs only after the 20 s timeout, and
-reset_count stays one too high from then on, so every later reset
-waits 20 s as well.
-
-A crash reported after the firmware of the previous reset is back is
-a new crash. ath12k_core_restart() records that the firmware is back
-in ATH12K_FLAG_RESET_FW_READY. A reset that finds the flag set ends
-the previous reset in its place, counted as a failed recovery so that
-the limits on consecutive failures still apply, and runs as soon as
-the restart work that set the flag has finished; reconfig_complete()
-ends the reset only if it clears the flag itself, so exactly one of
-them ends it. A restart during which the firmware crashed leaves its
-hw on, as a hw that runs when the firmware crashes, without reporting
-it recovered or ending the reset. mac80211 holds the wiphy lock across
-the reconfiguration and the reset takes it before it halts the radios,
-so the reset then halts the hw and has it restarted like any running
-hw. A reset that waited skips itself only if the firmware has not
-crashed again since the previous reset brought it back. A reset zeroes
-recovery_count only once ath12k_core_post_reconfigure_recovery() has
-taken the wiphy lock of each hw, so a reconfig_complete() of the
-restart it replaces, still running, does not count toward it.
+Count the radios of the device in the hw whose mac80211 restart reports
+back, those that ath12k_core_post_reconfigure_recovery() halts or finds
+restarting, and end the reset when that many have completed. When there
+are none, end the reset from the restart work once the firmware is
+back, as for a device that is not registered.
 
 Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/core.c | 44 ++++++++++++++++++++++----
+ drivers/net/wireless/ath/ath12k/core.c | 22 +++++++++++++++++-----
  drivers/net/wireless/ath/ath12k/core.h |  2 ++
- drivers/net/wireless/ath/ath12k/mac.c  | 16 +++++++++-
- 3 files changed, 54 insertions(+), 8 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c  |  2 +-
+ 3 files changed, 20 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index f29935b2253a1..0a7abd8d97cc9 100644
+index 0a7abd8d97cc9..81abf6dadb135 100644
 --- a/drivers/net/wireless/ath/ath12k/core.c
 +++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -1717,8 +1717,12 @@ static void ath12k_core_restart(struct work_struct *work)
+@@ -1627,12 +1627,13 @@ static void ath12k_update_11d(struct work_struct *work)
+ 	}
+ }
+ 
+-static void ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
++/* Returns the number of radios of @ab whose mac80211 restart reports back */
++static int ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
+ {
+ 	struct ath12k_hw_group *ag = ab->ag;
+ 	struct ath12k_hw *ah;
+ 	struct ath12k *ar;
+-	int i, j;
++	int i, j, restarting = 0;
+ 
+ 	for (i = 0; i < ag->num_hw; i++) {
+ 		ah = ath12k_ag_to_ah(ag, i);
+@@ -1672,11 +1673,20 @@ static void ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
+ 			break;
+ 		}
+ 
++		if (ah->state == ATH12K_HW_STATE_RESTARTING) {
++			for_each_ar(ah, ar, j) {
++				if (ar->ab == ab)
++					restarting++;
++			}
++		}
++
+ 		mutex_unlock(&ah->hw_mutex);
+ 		wiphy_unlock(ah->hw->wiphy);
+ 	}
+ 
+ 	complete(&ab->driver_recovery);
++
++	return restarting;
+ }
+ 
+ /**
+@@ -1685,7 +1695,7 @@ static void ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
+  *
+  * Called once every radio of @ab that the reset restarted has reported
+  * its mac80211 restart complete, or by the restart work when the device
+- * is not registered.
++ * is not registered or the reset restarted none.
+  */
+ void ath12k_core_reset_done(struct ath12k_base *ab)
+ {
+@@ -1717,7 +1727,9 @@ static void ath12k_core_restart(struct work_struct *work)
  	}
  
  	if (ab->is_reset) {
--		if (!test_bit(ATH12K_FLAG_REGISTERED, &ab->dev_flags))
-+		if (!test_bit(ATH12K_FLAG_REGISTERED, &ab->dev_flags)) {
+-		if (!test_bit(ATH12K_FLAG_REGISTERED, &ab->dev_flags)) {
++		/* No radio reports back to end a reset that restarted none */
++		if (!test_bit(ATH12K_FLAG_REGISTERED, &ab->dev_flags) ||
++		    !ab->reset_radios) {
  			ath12k_core_reset_done(ab);
-+		} else {
-+			/* the reset ends once mac80211 has restarted the radios */
-+			set_bit(ATH12K_FLAG_RESET_FW_READY, &ab->dev_flags);
-+		}
- 
- 		mutex_lock(&ag->mutex);
- 
-@@ -1765,7 +1769,21 @@ static void ath12k_core_reset(struct work_struct *work)
- 
- 	reset_count = atomic_inc_return(&ab->reset_count);
- 
--	if (reset_count > 1) {
-+	if (reset_count > 1 &&
-+	    test_and_clear_bit(ATH12K_FLAG_RESET_FW_READY, &ab->dev_flags)) {
-+		/*
-+		 * The firmware that the previous reset brought back crashed
-+		 * while mac80211 restarted the radios. That reset is over and
-+		 * failed; this one replaces it once the restart work that
-+		 * brought the firmware back has finished.
-+		 */
-+		ath12k_warn(ab, "firmware crashed again during recovery\n");
-+		flush_work(&ab->restart_work);
-+		atomic_dec(&ab->reset_count);
-+
-+		ab->reset_fail_timeout = jiffies + ATH12K_RESET_FAIL_TIMEOUT_HZ;
-+		fail_cont_count = atomic_inc_return(&ab->fail_cont_count);
-+	} else if (reset_count > 1) {
- 		/* Sometimes it happened another reset worker before the previous one
- 		 * completed, then the second reset worker will destroy the previous one,
- 		 * thus below is to avoid that.
-@@ -1775,26 +1793,38 @@ static void ath12k_core_reset(struct work_struct *work)
- 		reinit_completion(&ab->reset_complete);
- 		time_left = wait_for_completion_timeout(&ab->reset_complete,
- 							ATH12K_RESET_TIMEOUT_HZ);
--		if (time_left) {
-+		/*
-+		 * The previous reset ended. It covered this crash unless the
-+		 * firmware it brought back has crashed again since.
-+		 */
-+		if (time_left &&
-+		    !test_bit(ATH12K_FLAG_CRASH_FLUSH, &ab->dev_flags)) {
- 			ath12k_dbg(ab, ATH12K_DBG_BOOT, "to skip reset\n");
- 			atomic_dec(&ab->reset_count);
- 			return;
- 		}
- 
--		ab->reset_fail_timeout = jiffies + ATH12K_RESET_FAIL_TIMEOUT_HZ;
--		/* Record the continuous recovery fail count when recovery failed*/
--		fail_cont_count = atomic_inc_return(&ab->fail_cont_count);
-+		if (!time_left) {
-+			ab->reset_fail_timeout = jiffies + ATH12K_RESET_FAIL_TIMEOUT_HZ;
-+			/* Record the continuous recovery fail count when recovery failed*/
-+			fail_cont_count = atomic_inc_return(&ab->fail_cont_count);
-+		}
- 	}
- 
- 	ath12k_dbg(ab, ATH12K_DBG_BOOT, "reset starting\n");
- 
- 	ab->is_reset = true;
--	atomic_set(&ab->recovery_count, 0);
- 
+ 		} else {
+ 			/* the reset ends once mac80211 has restarted the radios */
+@@ -1818,7 +1830,7 @@ static void ath12k_core_reset(struct work_struct *work)
  	ath12k_coredump_collect(ab);
  	ath12k_core_pre_reconfigure_recovery(ab);
  
- 	ath12k_core_post_reconfigure_recovery(ab);
-+	/*
-+	 * Only now: post_reconfigure_recovery() took the wiphy lock of each
-+	 * hw, so a hw still finishing the restart of a replaced reset has
-+	 * counted already.
-+	 */
-+	atomic_set(&ab->recovery_count, 0);
- 
- 	ath12k_dbg(ab, ATH12K_DBG_BOOT, "waiting recovery start...\n");
- 
+-	ath12k_core_post_reconfigure_recovery(ab);
++	ab->reset_radios = ath12k_core_post_reconfigure_recovery(ab);
+ 	/*
+ 	 * Only now: post_reconfigure_recovery() took the wiphy lock of each
+ 	 * hw, so a hw still finishing the restart of a replaced reset has
 diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index f52f50edbeb2a..5a996636f4d9f 100644
+index 5a996636f4d9f..a121a6a55d30d 100644
 --- a/drivers/net/wireless/ath/ath12k/core.h
 +++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -289,6 +289,8 @@ enum ath12k_dev_flags {
- 	ATH12K_FLAG_FTM_SEGMENTED,
- 	ATH12K_FLAG_FIXED_MEM_REGION,
- 	ATH12K_FLAG_MULTI_MSI_VECTORS,
-+	/* the firmware of the reset in progress is back */
-+	ATH12K_FLAG_RESET_FW_READY,
- };
- 
- struct ath12k_tx_conf {
+@@ -1075,6 +1075,8 @@ struct ath12k_base {
+ 	struct work_struct reset_work;
+ 	atomic_t reset_count;
+ 	atomic_t recovery_count;
++	/* radios of this device restarted by the current ath12k_core_reset() */
++	int reset_radios;
+ 	bool is_reset;
+ 	struct completion reset_complete;
+ 	/* continuous recovery fail count */
 diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index cbd9a770a335f..e804f60187af8 100644
+index e804f60187af8..e296cbdbc9935 100644
 --- a/drivers/net/wireless/ath/ath12k/mac.c
 +++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -13626,6 +13626,18 @@ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
- 	ah->state = ATH12K_HW_STATE_ON;
- 	ieee80211_wake_queues(hw);
- 
-+	/*
-+	 * The firmware crashed again during this restart. The hardware is up
-+	 * like a running one, and the reset queued for the crash restarts it.
-+	 */
-+	for_each_ar(ah, ar, i) {
-+		if (test_bit(ATH12K_FLAG_CRASH_FLUSH, &ar->ab->dev_flags)) {
-+			ath12k_warn(ar->ab, "firmware crashed while pdev %d was restarting\n",
-+				    ar->pdev->pdev_id);
-+			return;
-+		}
-+	}
-+
- 	for_each_ar(ah, ar, i) {
- 		ab = ar->ab;
- 
-@@ -13650,7 +13662,9 @@ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+@@ -13662,7 +13662,7 @@ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
  			/* When there are multiple radios in an SOC,
  			 * the recovery has to be done for each radio
  			 */
--			if (recovery_count == ab->num_radios)
-+			if (recovery_count == ab->num_radios &&
-+			    test_and_clear_bit(ATH12K_FLAG_RESET_FW_READY,
-+					       &ab->dev_flags))
+-			if (recovery_count == ab->num_radios &&
++			if (recovery_count == ab->reset_radios &&
+ 			    test_and_clear_bit(ATH12K_FLAG_RESET_FW_READY,
+ 					       &ab->dev_flags))
  				ath12k_core_reset_done(ab);
- 		}
- 
 -- 
 2.53.0
 
