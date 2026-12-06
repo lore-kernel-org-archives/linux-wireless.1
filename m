@@ -1,82 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524605;
-	b=0Ph9znYWNx76pQesvdjckl059QauMHjrSiZbeStRxI2Mu6EpiOjVZiR9nIcOsEKv6i6g
-	 hG07yv2wNolTeGYsKYocJOPqTgsKwYxlxn9qQ6CaGnZ7+vmLkX6DZuSbdru04vaK6fBNX
-	 DcZOOOPZkxwu858RpYBe0khdIkgRx3UnB93lrhyVMemQgrGoW8NedJ7W2+zQ8mTA9oWo4
-	 wg2r6Jyl1GCyDKKhCV1vuIDDxTUi5ZNZZNVGBPGy7RyTBvvCCcs3dE7/hnr1blO/Zp8EY
-	 zdQALtDeYC5oLDF/wR2OmUMCdgdIl5VgC/pbDKhojkOT/dh62PtihCWIXJWgiNByCvQ==
+	t=1796525601;
+	b=E1u63xFNHNKQKc7c4A2attTTW2nThMdDC5E21DgA1Jt5y1CzeAe69YC+p3hIJbVv7UIC
+	 yv4ByuZXiyGrv9bBYxaf5Wlgr3jGqxCoK/S4XCRQ5NmgCBHdl7QzYpTRmx8YuzfE8B4iW
+	 nsXHFcAkA6RNOLccPrlb4oFWiE9Yr5pjapx6ONNE2KqfYKmpbtQTDWiBghiWdZWanujUh
+	 3JlqtgYi7Dz+MV3abksEsgWfd+eu//r5e9Khnos39B1O62oVMCN66aHkEhxFP8mdFz1Ar
+	 DJPW+Qu3P8rZNZtfyTafRcY3MPDyMs7GKn45m2RMwDpHkXBgxd9+68joF8b3uc6JA5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524605;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525601;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
 	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=fo/RO3dNhG3mNOeOeFaBw/6Ljw2bEhKGqq6JeUIr8Lw=;
-	b=Ysf3IHzNZI/JUtnW+VSZKctWTed+nde4d0fcO+YOqsEEW+8r0hHs52R68WDJSneZpQy/
-	 Zc55DZz5r9vB7s8RZY2nhnSXVxcUKKnUT5wHo1e70awUBgCo303wrB/shcQDkXCpc4lgm
-	 BAjFpz6C/TSIwjKTAtLdpgcj+J4tMHEfeyAqGvPz/XtY6UglG/1XSyMLNSuBHL4Lpann0
-	 t1OSlwGijIFBEvcfT1RslMJ7WDV1ZWUnWEMXfm9RZqg4KZs1lW6KiPbLQLsdIk6BZYxw0
-	 EpGXMY2UguiJIjAE3FGoYSh0cLfDs8PSy8m9v0ylN7EZYQXzBjkRfqysS0htn91XFMA==
+	bh=pJhw8y2Xw8LfzAX8NLAKEG1hQTSjFyMzHnlTm1o9i6k=;
+	b=dfQ3L3bMDy9vaIi2zeHuItp7eqAxlYJWXUCMEYQ3Su3kgve+4tolpLQupaPKsUmYCSTy
+	 e7NH6awBuGm2yuUmwBpE2hLCI2SpbMf0nXXdSLvgtDfGlB3w1wDtaVLKCxI5/c5jnTy+f
+	 Pm8m7Q4oPZv4/1bSwQCgWFLz4+1UylhL3vjf7q/QBJFevAKi+l1PQU11U8rP7XJrIhzpu
+	 SbwOTELSDkGdg147V9pcQPEMkNky0I0HRpa8n/j6x7SDm8snHL6rEwOU3S4GV+CVCPXr+
+	 maFkhJhueKuDWxlFPb2XvZNJR/CGhpbWd1c2j4174KelwEFyqrDc2xjvhl9tm5oqweQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VBl1hsjZ;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=tDEa7xk7;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E2606A31F;
-	Sun,  6 Dec 2026 02:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F19E2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F005606A31F;
+	Sun,  6 Dec 2026 02:53:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F005606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VBl1hsjZ
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B62aY3H14044070, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=tDEa7xk7
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B62qgthF4049654, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796524594; bh=fo/RO3dNhG3mNOeOeFaBw/6Ljw2bEhKGqq6JeUIr8Lw=;
+	t=1796525562; bh=pJhw8y2Xw8LfzAX8NLAKEG1hQTSjFyMzHnlTm1o9i6k=;
 	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=VBl1hsjZAA22+/PZ/txBE8Y+0BHXvLBKyTN/BhMh553l6NuQomGftdEB/pOEXZQab
-	 ued36Ufa9DDi/ReHUSTbWfvg6rOC/IcHRbPc6sQnFVjNcCtl7afnOPs9I2e6TJ6KTl
-	 rZlRRB5w++sj/rbxRFeTtYNPbS9tjU2fXY/WiQLf7z3SlKTc1OWSihy19VHoA1094o
-	 44CJ9lUNYW952wuALSN7j/sRcf4noTuCIU6W9WHTqVvlLFnde77pdT6Yb70zvoO+2p
-	 2NiDALAewYSuc1YHNEaNOAtFQybjUqUyP6933z92pouuSCwDt1fNtksIc02swCFPWc
-	 F1sWIDbCE7D3g==
+	b=tDEa7xk79OAitqsITAdfd856/g9SEw220M4ztvRJ2kPcCRPisU1E7hPvxWwpiD/bo
+	 mNtt5J8WJA4adYiQCqi8g2MZYNZYTXsauBjxOakE+XJ9ymVG9ie6vvExq22C9cQZ3j
+	 jgD7BZkHQEvAx5MDY9RAOipcABzvH7XlRXbq5IUB8G9B8dZBTmJiH1Lbk7l0DA1ORA
+	 tfrr6cltABQsNdawR6hFhayTMqLfufi4KJq4A7+JJmBqDxuo1kF5Ywn54RR+BI0I1O
+	 QM93h7NZOOjct0KH2JfNkI3NNjP7jIV0B5CM7ZT0znvQ08oavq99G5Jx4n4/NsrxeV
+	 AKcGsMojV9Qqw==
 Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B62aY3H14044070
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B62qgthF4049654
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 6 Dec 2026 10:36:34 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+	Sun, 6 Dec 2026 10:52:42 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
  RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 10:36:34 +0800
+ 15.2.2562.56; Sun, 6 Dec 2026 10:52:43 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 10:36:34 +0800
+ 15.2.2562.56; Sun, 6 Dec 2026 10:52:42 +0800
 Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
  RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Sun, 6 Dec 2026 10:36:34 +0800
+ 15.02.2562.056; Sun, 6 Dec 2026 10:52:42 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Luka Gejak <luka.gejak@linux.dev>, Augusto Carneiro <gutoohk@gmail.com>
+To: Wanhui Fu <fuwh1120@163.com>, "sgruszka@redhat.com" <sgruszka@redhat.com>,
+	"yhchuang@realtek.com" <yhchuang@realtek.com>, "briannorris@chromium.org"
+	<briannorris@chromium.org>, "kvalo@kernel.org" <kvalo@kernel.org>
 CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Augusto
- Carneiro" <gutoohk@gmail.com>
-Subject: RE: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-Thread-Topic: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-Thread-Index: AQHdhEhQKQYgFP6fL0WV8iJxKJXoLbdOHSOAgAEutXA=
-Date: Sun, 6 Dec 2026 02:36:34 +0000
-Message-ID: <2d97d45420c745268ecf7cfa9e5134f0@realtek.com>
-References: <20261204233611.3062683-1-gutoohk@gmail.com>
- <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
-In-Reply-To: <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
+	"stable@vger.kernel.org" <stable@vger.kernel.org>, Luka Gejak
+	<luka.gejak@linux.dev>
+Subject: RE: [PATCH rtw-next v2] wifi: rtw88: Free the H2C skb if PCI TX fails
+Thread-Topic: [PATCH rtw-next v2] wifi: rtw88: Free the H2C skb if PCI TX
+ fails
+Thread-Index: AQHdhMLeVdrL96GiJ0KY1rFDuQtI1LdPT9Jg
+Date: Sun, 6 Dec 2026 02:52:42 +0000
+Message-ID: <244bb0ab3a1a47499f0c88d02735978c@realtek.com>
+References: <20261205141310.2678619-1-fuwh1120@163.com>
+In-Reply-To: <20261205141310.2678619-1-fuwh1120@163.com>
 Accept-Language: en-US, zh-TW
 Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,28 +89,30 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-THVrYSBHZWphayA8bHVrYS5nZWpha0BsaW51eC5kZXY+IHdyb3RlOg0KPiBIaSBBdWd1c3RvLA0K
-PiANCj4gVGhhbmtzIGZvciBsb29raW5nIGludG8gdGhpcy4gVHdvIGNvbW1lbnRzIGJlbG93Lg0K
-PiANCj4gT24gRGVjZW1iZXIgNCwgMjAyNiA4OjM2OjExIFBNIEdNVC0wMzowMCwgQXVndXN0byBD
-YXJuZWlybw0KPiA8Z3V0b29oa0BnbWFpbC5jb20+IHdyb3RlOg0KPiANCj4gWyAuLi4gXQ0KPiAN
-Cj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OC9wY2ku
-YyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODgvcGNpLmMNCj4gPiBpbmRleCBk
-NjEyYTZiM2EuLjVlMGVmMGVkZiAxMDA2NDQNCj4gPiAtLS0gYS9kcml2ZXJzL25ldC93aXJlbGVz
-cy9yZWFsdGVrL3J0dzg4L3BjaS5jDQo+ID4gKysrIGIvZHJpdmVycy9uZXQvd2lyZWxlc3MvcmVh
-bHRlay9ydHc4OC9wY2kuYw0KPiA+IEBAIC0xODEwLDYgKzE4MTAsMTYgQEAgc3RhdGljIGNvbnN0
-IHN0cnVjdCBkbWlfc3lzdGVtX2lkIHJ0d19wY2lfcXVpcmtzW10gPSB7DQo+IA0KPiBbIC4uLiBd
-DQo+IA0KPiA+ICsgICAgIHsNCj4gPiArICAgICAgICAgICAgIC5jYWxsYmFjayA9IHJ0d19wY2lf
-ZGlzYWJsZV9jYXBzLA0KPiA+ICsgICAgICAgICAgICAgLmlkZW50ID0gIkhQIExhcHRvcCAxNy1i
-eTR4eHgiLA0KPiA+ICsgICAgICAgICAgICAgLm1hdGNoZXMgPSB7DQo+ID4gKyAgICAgICAgICAg
-ICAgICAgICAgIERNSV9NQVRDSChETUlfU1lTX1ZFTkRPUiwgIkhQIiksDQo+ID4gKyAgICAgICAg
-ICAgICAgICAgICAgIERNSV9NQVRDSChETUlfUFJPRFVDVF9OQU1FLCAiSFAgTGFwdG9wIDE3LWJ5
-NHh4eCIpLA0KPiA+ICsgICAgICAgICAgICAgfSwNCj4gDQo+IEFzIGZhciBhcyBJIGNhbiBzZWUs
-IHRoaXMgbWF0Y2hlcyBhbnkgU0tVIHRoYXQgdXNlcyB0aGlzIERNSSBwcm9kdWN0DQo+IG5hbWUu
-IFRoZSBjb21tb24gUENJIHByb2JlIHNldHMgYm90aCBvcHRpb25zIGZvciBhbnkgcnR3ODggUENJ
-IGNhcmQgaXQNCj4gZmluZHMgb24gYSBtYXRjaGluZyBsYXB0b3AuIENvdWxkIHdlIHN0YXJ0IHdp
-dGggdGhlIHRlc3RlZCBTS1UsIGFzIHRoZQ0KPiBQM1M5NUVBI0FDQiBlbnRyeSBkb2VzLCBhbmQg
-d2lkZW4gaXQgaWYgb3RoZXIgU0tVcyBuZWVkIGl0IHRvbz8NCg0KSSBkb24ndCBsZWFuIHRvIGxp
-c3QgU0tVIG9yIG5vdCwgYnV0IHRoZSBzYW1lIHByb2R1Y3Qgd2l0aCBkaWZmZXJlbnQgU0tVDQpt
-aWdodCBiZSBleGlzdGluZyB0aGUgc2FtZSBwcm9ibGVtLiBGb3Igbm9ybWFsIHVzZXJzLCBJIGd1
-ZXNzIHRoZXkgZG9uJ3QNCmhhdmUgZGF0YSB0byBrbm93IGFib3V0IHRoaXMuDQoNClBpbmctS2UN
-Cg0KDQo=
+Wanhui Fu <fuwh1120@163.com> wrote:
+> rtw_tx_write_data_h2c_get() allocates an skb before calling
+> rtw_pci_tx_write_data(). If the ring is full or the mapping
+> fails, rtw_pci_tx_write_data() returns without queuing the
+> skb, causing a memory leak.
+>=20
+> Free the skb if rtw_pci_tx_write_data() fails.
+>=20
+> Found it by self-developed static analysis tool and compile-
+> test passed.
+>=20
+> Fixes: e3037485c68e ("rtw88: new Realtek 802.11ac driver")
+
+Should be=20
+
+Fixes: aaab5d0e6737 ("rtw88: kick off TX packets once for higher efficiency=
+")
+
+No need to resend because of this.
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+
+
