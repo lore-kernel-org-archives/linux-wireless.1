@@ -1,74 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796572411;
-	b=oBgQRvQrqXY/CxZmOakO1XaV7SKwHXpyfGUG/nQ9Tu4TJD/In2JQS7ZpgmErycXGavYv
-	 kxZROa6x3E74QupAdKx+aGuy/OrdySwfwB46lVhv+JKGfR5AlhwxYpRkNvQGVt+Arz/N1
-	 wVySpD3AVGosqgRUZCYG66rSqdSaOZs9ZrEOTHZ11C/ooDBvfY+IusUdHZXxOrQhF11Nc
-	 LwXbRFNeHOUQbKAu6GAEdNuHjwJd2c6tkTiUZRcLNibrUeCgn5ZAA5gqlH4kR06TYqsBL
-	 LL9RvpAxlK19IsjCMvDrqW7l3cgT6ecsGT5MkUHuoBSQG4OQR75STnY9YX+3H3XmKow==
+	t=1796572412;
+	b=EossyeVKCPyy4Vx4Af6bnBlF3zE8FPlnmUVydZ+YB3CPtuhaRT/ACFYiBlUyGlMBhHW5
+	 2/RpDbpxPUyCOUAy+l22gvRlYMFGxdSBHZl8hYLil5irgMLAsdR2p7WPreM+Hf0xFZdCQ
+	 LSHAJ0TXDNhzPnxEb5FyOU0x0R6qAozMQzLeCsZeYW60Zp12WCcNUwx7Dn1SJUBjNw6m0
+	 BiwJWrsFO0Q2IVR+nSEm/4cJyZZWSGxELeO8LgR3Qc0ObSQkZHAWbfYPb3xPkLJJt6oFf
+	 9wC5/yHWyjz+n34bzy70o5thq1sT3IPIXLxvAFwZJApBtVYzhumBp18RYUuGphBE4og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796572411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796572412;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=LdBGiHuHwvTJ4nqYcKB03u6HgwBEENjtOZni9ek2zHQ=;
-	b=dhDkYH3HSSy8JzZRr1BM2BNAGF32peoLhRc3XmdttaHIslQ/2Z/HgfmRTeOke6wYWExK
-	 cUkr0MuI3E3NtnwBhx2AtHaUMal44HjW2uPQx6T4ksOq0H+hehE5UqervJ6CwSBW5GXBr
-	 JbDdmWzhdgSVvUVQa557V9RG/FUV8/nm2an4EhS0VDiRoyIVGsXpgwmAJXNvuY11r2us+
-	 Tjutba4z5Vbgi2DI1nj+D5KUIVtBkF8awP1hGokpc1tqkaIDj661IG6cHsrT9VsoCh3y/
-	 yKD4GnHzoRBKVEZyMH50KJen47hw3ZSIPzkQDvu0pbEy066YfH8YxZXpLR3D13JIlvA==
+	bh=3ZoRebfmrKwOILoXMesxfA0jKCBKruFkd6fAf8Tc79k=;
+	b=SBxMRT7PT2bUHE4tNQo2gi2nVQ3xIRn4biLsNkaCQHu1pyGj8FIegt85aDRci5Afl/2X
+	 PnqylQ6mbBrD40q8BSbNghhizu/dQ0YuJrFW+gB9ZqSYXANImdKvrPK/m0KhoBBlkeyN4
+	 2Lr3yYAERLjfGjjAtUCJ4eZ2pugy3v9xg/vIht6MdbU+PdGiH1qsZnpPel60LjvdaUfze
+	 vSyV53XQNQpmr6SJR+NHqsGUh72r0lU/xItbqOP7fHosrRfgLgrJTP91a/gqSoXNdy3Gz
+	 yNBsFS8xGx8NKW6UN8niOnzkst7lFvOjIqhX/IGvszlo2+7+uST28HYkrVLh6/MnMxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="h/JkXO4u";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T7dGaXMX;
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9B61606A322
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 15:53:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9B61606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA49A606A33A
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 15:53:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA49A606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h/JkXO4u
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T7dGaXMX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796572410; x=1828108410;
+  t=1796572411; x=1828108411;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=LdBGiHuHwvTJ4nqYcKB03u6HgwBEENjtOZni9ek2zHQ=;
-  b=h/JkXO4ugfGq5PKF/e1YumzvoDnNWBwpDN5B4X3B8v8HXpQdKlqyCJ88
-   G8kDq+rsmhCsPpAJRh7t+2Q84cLggz9fchx/gnD2qoJGZAe+0l+KPnona
-   61FLvm4r6TqiGyuLRrQo6fXZYRobsz6wraXaykKbaYvUhTpoR6enw9Xsx
-   0o/3xob+OVGhj0lksj3U4rFM966SK9w9+l5opj4slKLDH3BqOkOIIiG9S
-   cQB88HzzZ+2yPBSZGyjybp26fKKYTG+BwSmJFVzEh2tVAgNer5uwKopXe
-   9lQ4xbAm+dDqd8e4Er7r+05Jk5ncstX9H1hFjyGC+AXCwjY2MESEkD6md
+  bh=3ZoRebfmrKwOILoXMesxfA0jKCBKruFkd6fAf8Tc79k=;
+  b=T7dGaXMXzGZdc7847kBPhQTOXEj7FT4LGUwYDu8cCDths598GpQzz3Zb
+   scdIOe7GiXt9ZQ0eN2zM+UY5VkzQpOAJJ58k3JEA9M7ntG6L7YAqgV2VK
+   0CVSZuMSTaaqMjAJJgR/T3J4rzo0abaQ2uQnbRIa0EOEKxQWtY4WRaYl5
+   SMwzZKqLgsgl3u0WY/2joTt5A+VHFowndwg6HMOc3KYfFA31KUpZt2jlc
+   3Y71QMkAjV0JS73GvhBTB03uF/sJGjdkJh+z+QN6VWbUylrQ1TJgq+5mM
+   LvA90IgOCYu5ah8Wh3N8DB5SgFu0bxQM0AMZ3cJs6Azst8/bM8iF3nJVy
    A==;
-X-CSE-ConnectionGUID: D9pvXqOdTXaYiETed3x8ww==
-X-CSE-MsgGUID: rtaFvMn6Rsa/e1dJ7NHCDg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5503057"
+X-CSE-ConnectionGUID: vJ8p2emlQz2YwOCznoocFw==
+X-CSE-MsgGUID: KAQienHlS9ypeT1SWQcHfg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5503058"
 X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="5503057"
+   d="scan'208";a="5503058"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 07:53:30 -0800
-X-CSE-ConnectionGUID: gxhXd//2RLyQaV0NHmC0wQ==
-X-CSE-MsgGUID: YMLCWAKHSE6uaZj6MZiesw==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 07:53:31 -0800
+X-CSE-ConnectionGUID: yls67LM1QqypfbzHtEJfiA==
+X-CSE-MsgGUID: DbFHRbohQKqEzqGGk/3BQQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,82,1794902400"; 
-   d="scan'208";a="16140288"
+   d="scan'208";a="16140292"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 07:53:29 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 07:53:30 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
-Cc: linux-wireless@vger.kernel.org,
-	Benjamin Berg <benjamin.berg@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH iwlwifi-next 02/15] wifi: iwlwifi: mvm/mld: use 2K RBs when split RB mode is enabled
-Date: Sun,  6 Dec 2026 17:55:05 +0200
-Message-Id: <20261206175328.f35ecd539b06.I8637a9ad61eff6e0d2c2f03040d4936000c2e2de@changeid>
+Cc: linux-wireless@vger.kernel.org
+Subject: [PATCH iwlwifi-next 03/15] wifi: iwlwifi: stop supporting cores 102 to 106
+Date: Sun,  6 Dec 2026 17:55:06 +0200
+Message-Id: <20261206175328.449a7a8709fc.I00ddf11b187f8cc459e01997cf950b0e90d2aa8a@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261206155518.1095676-1-miriam.rachel.korenblit@intel.com>
 References: <20261206155518.1095676-1-miriam.rachel.korenblit@intel.com>
@@ -84,78 +82,57 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Berg <benjamin.berg@intel.com>
-
-With split RB mode the RB size no longer limits the frame size, so there
-is no reason to keep the RBs large: pick the smallest ones to cut the
-memory used by the RX pool.
-
-In case the device is not trusted, override the size to be a full page
-to avoid the overhead of requiring a bounce buffer.
+BZ, DR and SC no longer need to accept core102 to core106 firmware.
+Raise the minimum supported firmware core from 102 to 107 so
+these families only match supported core107 and newer images.
 
 Assisted-by: LLM
-Signed-off-by: Benjamin Berg <benjamin.berg@intel.com>
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mld/mld.c    | 7 +++++++
- drivers/net/wireless/intel/iwlwifi/mvm/ops.c    | 6 ++++++
- drivers/net/wireless/intel/iwlwifi/pcie/trans.c | 7 +++++++
- 3 files changed, 20 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/cfg/bz.c | 2 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/dr.c | 2 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/sc.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mld.c b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-index 0be947337038..25ed773bc127 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mld.c
-@@ -374,6 +374,13 @@ iwl_mld_configure_trans(struct iwl_op_mode *op_mode)
- 		trans->conf.ext_32khz_clock_valid = !!eckv_value;
+diff --git a/drivers/net/wireless/intel/iwlwifi/cfg/bz.c b/drivers/net/wireless/intel/iwlwifi/cfg/bz.c
+index f6e0f0c8a82e..a03345088474 100644
+--- a/drivers/net/wireless/intel/iwlwifi/cfg/bz.c
++++ b/drivers/net/wireless/intel/iwlwifi/cfg/bz.c
+@@ -13,7 +13,7 @@
+ #define IWL_BZ_UCODE_CORE_MAX	109
  
- 	trans->conf.rx_buf_size = iwl_amsdu_size_to_rxb_size();
-+
-+	if (trans->info.rx_split_rb &&
-+	    iwl_fw_lookup_cmd_ver(mld->fw, WIDE_ID(DATA_PATH_GROUP,
-+						   RFH_QUEUE_CONFIG_CMD),
-+				  1) >= 3)
-+		trans->conf.rx_buf_size = IWL_AMSDU_2K;
-+
- 	trans->conf.command_groups = iwl_mld_groups;
- 	trans->conf.command_groups_size = ARRAY_SIZE(iwl_mld_groups);
- 	trans->conf.fw_reset_handshake = true;
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
-index 25e8c0524855..de6f2de9899c 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/ops.c
-@@ -1393,6 +1393,12 @@ iwl_op_mode_mvm_start(struct iwl_trans *trans, const struct iwl_rf_cfg *cfg,
+ /* Lowest firmware core release supported */
+-#define IWL_BZ_UCODE_CORE_MIN	102
++#define IWL_BZ_UCODE_CORE_MIN	107
  
- 	trans->conf.rx_buf_size = iwl_amsdu_size_to_rxb_size();
+ #define IWL_GL_B_FM_B_FW_PRE		"iwlwifi-gl-b0-fm-b0"
+ #define IWL_GL_C_FM_C_FW_PRE		"iwlwifi-gl-c0-fm-c0"
+diff --git a/drivers/net/wireless/intel/iwlwifi/cfg/dr.c b/drivers/net/wireless/intel/iwlwifi/cfg/dr.c
+index f62a0bf29754..b46d3f60bf86 100644
+--- a/drivers/net/wireless/intel/iwlwifi/cfg/dr.c
++++ b/drivers/net/wireless/intel/iwlwifi/cfg/dr.c
+@@ -12,7 +12,7 @@
+ #define IWL_DR_UCODE_CORE_MAX	109
  
-+	if (trans->info.rx_split_rb &&
-+	    iwl_fw_lookup_cmd_ver(mvm->fw, WIDE_ID(DATA_PATH_GROUP,
-+						   RFH_QUEUE_CONFIG_CMD),
-+				  1) >= 3)
-+		trans->conf.rx_buf_size = IWL_AMSDU_2K;
-+
- 	trans->conf.wide_cmd_header = true;
+ /* Lowest firmware core release supported */
+-#define IWL_DR_UCODE_CORE_MIN	102
++#define IWL_DR_UCODE_CORE_MIN	107
  
- 	trans->conf.command_groups = iwl_mvm_groups;
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/trans.c b/drivers/net/wireless/intel/iwlwifi/pcie/trans.c
-index 283ef8db705c..7dd7c4818665 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/trans.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/trans.c
-@@ -1939,6 +1939,13 @@ void iwl_trans_pcie_op_mode_enter(struct iwl_trans *trans)
- 	/* free all first - we might be reconfigured for a different size */
- 	iwl_pcie_free_rbs_pool(trans);
+ #define IWL_DR_A_PE_A_FW_PRE		"iwlwifi-dr-a0-pe-a0"
  
-+	/* a sub-page sized RB would have to be bounced */
-+	if (trans->conf.rx_buf_size == IWL_AMSDU_2K &&
-+	    trans_pcie->pci_dev->untrusted) {
-+		IWL_DEBUG_INFO(trans, "untrusted device, using 4k RBs\n");
-+		trans->conf.rx_buf_size = IWL_AMSDU_4K;
-+	}
-+
- 	trans_pcie->rx_page_order =
- 		iwl_trans_get_rb_size_order(trans->conf.rx_buf_size);
- 	trans_pcie->rx_buf_bytes =
+diff --git a/drivers/net/wireless/intel/iwlwifi/cfg/sc.c b/drivers/net/wireless/intel/iwlwifi/cfg/sc.c
+index 220b0d181f42..4b09dc6c5eb1 100644
+--- a/drivers/net/wireless/intel/iwlwifi/cfg/sc.c
++++ b/drivers/net/wireless/intel/iwlwifi/cfg/sc.c
+@@ -13,7 +13,7 @@
+ #define IWL_SC_UCODE_CORE_MAX	109
+ 
+ /* Lowest firmware core release supported */
+-#define IWL_SC_UCODE_CORE_MIN	102
++#define IWL_SC_UCODE_CORE_MIN	107
+ 
+ #define IWL_SC_A_FM_B_FW_PRE		"iwlwifi-sc-a0-fm-b0"
+ #define IWL_SC_A_FM_C_FW_PRE		"iwlwifi-sc-a0-fm-c0"
 -- 
 2.34.1
 
