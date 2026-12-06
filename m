@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796570294;
-	b=ig1TV/wSt2mr/MW8MuvOs7/NUiDqiBlIHtXJP8JF5aqlzjzB8VOLM64aMHT2LUC3Plca
-	 5GB0/LLCbqVG77LqjKLSiJOpFf7pykbg5ZXgEBGtAStMMXnFozvRszrHs3+Zk/7auhfYa
-	 Cu6AClouLFWPVe4U75lmDqW9dKdbN94DBTgHkZ5k+2kyEjQVp48L+sLoFyhFBBGqy0GsW
-	 nDT96QRGDRcCiNJz1FKM9tNNtY8jkL8uBz0feofPlqt4+4vQZd1jx+Vyfms7kSMXsEfEt
-	 WkWnO0mcRIGKo33UkjBZO3/oXNGmhuIF1ZvGBA4jkXocz3vkItrAL3BQVgwwXESKJNg==
+	t=1796570678;
+	b=Zq00w/QomzFmguT7bzONgQlsgSLEsky90IcVsX5FK3NsHqWJn4qs5bh6bbfT0TB2yUZk
+	 KehgKVhzbQbWfYST58WUJU+InIX0v5ZblSJmiK3ogZo2rHJqjxhQXo3f71MYnMWQIOguJ
+	 tZbe0eDPmFeK2kaxjHDoWoncdxqGVkBYnvXRMDrW8rzblUph2dtOUvzO7RxzOIKuRampo
+	 zXZtW8eX9ufCdAypYz2RNwGuAjV07J6ME1HEAdQWx4vA7GbKiJ7gQOapr5SOidJdLLaOQ
+	 yyETXRdRtLEGy9gvK9tz8KRyHCvV3syilF0mLJDwiuSUdA6T0kVgDOfYcoTzbAlvwTg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796570294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796570678;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+Sd9ym6T6P2wVC4a0Q571Opd+erOZcRpF9hzePvR0po=;
-	b=siSoQKgP/UcTJhL6qCkz3vgLqJ+sQTFSQj0SLEyKpxQ9NRertAq8vZ6pWZTMxuwJQPGo
-	 ll67TIz7gtnkCP5bbEfPaIml94EWBGa02YYJWBMZUXO7EPw5aewF5fUIUxRPE6n4eywas
-	 0RpZ4TVbOeu4BQOFvRhaltnzqA0Nndyf0r1nXGPwGguQcH4nEguw7+ByvN7J4nX5ifgJi
-	 EyJmUOpp2TdHn3P087GiBMLC3kMvNQJi1f5YlNKD/xRQONvW3A3CmKJbeKQwrIvYZpX5t
-	 w/FBUQTdwFfCbpQY+6bvRy7M5uP4WzPpsAAKeBFOzj9S2m736Ihzs9i8DN0iNsKhVXg==
+	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
+	b=0TWhvf9tH8wC/Z4GMKEfh2L9pzowF0YvAzBAgqQgfTNXoDTRI8UKaLLry3CxAAjlGfoo
+	 oPHPiZEqVELSgsl4Kr3iNFeJsj4m1680XjGYbLXk4zCsmWCUtdhN8L5yTFqzaiXIryCvp
+	 OGY31FQqOpNnJgWhG/Ms3Gz/+SUZZ7YFX+5b/CbH6Y5vgO1d0Pit7MKzRaZdcO3j3Q5zU
+	 oq00G7GHok6Z4nDxTIu+k+wf53UfVFqipWpitYlhBzpuQCavydnFl0u7+RXDRr0bSE8uG
+	 4/qzkSO5PkOjG8OjD6mI7ZmPbAnL3iWfnOc6TgC7iZU88uS1zuAxPsVwaPTR8p+cCGQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmCtVk9q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyugGIfE;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEBAD606A321;
-	Sun,  6 Dec 2026 15:18:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7CE606A31F;
+	Sun,  6 Dec 2026 15:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WmCtVk9q
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QyugGIfE
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796570294;
-	b=tKLe1ra4l/58ZtMvFyBAzEjJUyZzPxe8sBSmJV9vO9+5lck4ezUz8OkogvTY1JfgZ03Q
-	 sz8mmXLNPWDnfzHp+kHY0bbOxX/0RzMgBX//RG7Ehmi4ndT2IygSaqWf2CehmMJp0z2D0
-	 GQepPyHNeWtwMZnXlKtc9AJd4doj1nIX8KZ+cgH9CmNSuWleDBHe1iBXsn9kYVTQqYw0E
-	 iZLqqfcirwDUrp90fioo+/FopKO12IB6lQ60wScBlxAwH7U/+iOdAftV/4Jsqza+WDs3j
-	 iPToQNGoptueEKaC4xQypwTjThtwuekGc+qdp6WIq5wYlhLPsKCacorBeYXXRM5ZTeg==
+	t=1796570678;
+	b=WZuOVbZxiBACg46Dc0doZsh7mblURyeQ27IyLwDlsz2BlUoU+x+pRqoSA6cIfIP/pYno
+	 whpnFgcZDhW/61UaGX5kq3EOMsO8h3smFErf4TN7y9nJ6p3bWfHKTEOdGZKqSZ2Hq8X90
+	 RaDdClbTkv41SnoqfouZ3SW1ZPrTNXdgevVqqEVm14pOMsvK/ryEtYZoSmN+7lX4mS/jO
+	 dYsVlDAgKk35lWXAMsM28XbSDmth9nZ4M6PYOdgcS+sjMJNn3M6a+nQqbPnIfgYE0c8bZ
+	 Blpta+k5gtwK0RUkJ2kwR+lPPE2rKZvYw+0KWT0Z3nlTSblsbTSSo9Va9VrqZvoF2Uw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796570294;
+	c=relaxed/relaxed; t=1796570678;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+Sd9ym6T6P2wVC4a0Q571Opd+erOZcRpF9hzePvR0po=;
-	b=iVO2eZK8qLZpxMs/fcZ5EHRWO2gm9FWTMLHZg5lOvpctGfd6OCxKM5tw6dzq7zGfejnR
-	 B0xtWitbbSmkIX+0VpYxgVdf3Qz18BfnJ1yt2GiEY4DmznLZb7e3YL+54ePsGzcwFDDzi
-	 zF9uykZqi+r7MnJ4JAeRfkfKotdcRyCaBp20BPc9bVBTT6ffzAf6P623kj1CKEDO4fkn8
-	 ackJKl/PqrHTE3S+mQkbVdO6B15NijDA5ACUIja6AzTfEZucBJFRqkbvfeWo9tzpDH4Hj
-	 gjXTQ/4J5apQbzRGbpJerJb+P/knJIFsRX9cQwi1QQ25hOBllDGMMelg5dvUHYSEWPQ==
+	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
+	b=Ke4BMQSbiA5Z0GzROympUw2siPcuUCgY7rcBxg10WPyCSfOuPb0LAJdPKZH1alSAq32b
+	 3I/lgdkWO793YDzY4Y6lrFIdMyEivXQiDHm/DmpxtKpEo04a+ytGhS+3keFg7DZmv9dnV
+	 51EftD8NiSdgwgFsenXZybDfrTGZ/xCcJR/UBkAsWCnBgc33gSLeb5EOC/StNgIGGkyNi
+	 ju3PbE9+ShOSqD815AjTKZjW4yO4FCxh38f+Cr+yBuO743aZYoJNMjRqO4uz/CdchYRh2
+	 aePmHVBgFnrkibDgulzarI85kOZFL8z5/ZMheQ456/msfVl5QpzaPUPwGOX40N3yd3w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 003AF1F0093B;
-	Sun,  6 Dec 2026 15:18:13 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D8B6A1F0093B;
+	Sun,  6 Dec 2026 15:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796570294;
-	bh=+Sd9ym6T6P2wVC4a0Q571Opd+erOZcRpF9hzePvR0po=;
+	s=k20260515; t=1796570678;
+	bh=xTLgsWK+xTSDd9KuYT6hxzhtorYjkXXDSQBf2EXZHpI=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WmCtVk9q8bcH2J8ZH5na1WHz2css65uNdQDMsgbjr34a9hRzXMwBUShn2uChy6QaQ
-	 oNFLgYy+AMBxSXF9Y3jlD4SZ9HyhgldBe/SgmGD47lQF2mRI6gE+HYhKXuTEFk+h7T
-	 dt2h9Qv3bOobHxKlhk6oMeC2Qxc5SRgMPsw5nmJbqVdtooMfJhD3g9Mwox2MUF+h7N
-	 cZeK+GagkRTSN48b1KQa48r/p3gIrNEzZtoDvNxO/iA9SwcTlWyGppsUuGnhN1vs/m
-	 CnW1dRejTfFYTihr8k/r47EYRzD0fIKghHxQbyOsJkRaT7dfhBl6qJKpzilDM3UqzU
-	 u5tm0iobcmpcA==
+	b=QyugGIfEjEZ9HXXqD2Qx6a2hajz4y8avA/1nVqSRY6L9T7AIxD4ANgcXYrBAglgU3
+	 j4oM2V3AUdD3LEkFVJCQOLlH5l0C6tC2cgqKVQsqXDmTgFAT2yRZJfg8HBCUVQHbqe
+	 vpPWbxyLJBOSTcOuSgiJB8cGptFRyxrEdZR6Jgtv6bx25gSpNHkEcUOBfHzuND/mYw
+	 e68uGsTSI6aJPZOyNsXi+0E597RpiTMenyWX2hFPIIjwV4TbzXMzDZnvpqiZddcVRv
+	 t3Sb17X0bEjXJ33zLOUyEKAP/yPhK1yInss5/q1HFhRLvWwk5I3ZYWjQsIcXIliZrd
+	 lMhliLr6ffHtA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6ABB8507CA;
-	Sun,  6 Dec 2026 15:18:13 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3701A507CA;
+	Sun,  6 Dec 2026 15:24:37 +0000 (UTC)
 From: Ruidong Han via B4 Relay <devnull+rdhan.smu.edu.sg@kernel.org>
-Date: Sun, 06 Dec 2026 23:18:13 +0800
-Subject: [PATCH 6.1.y] wifi: brcmfmac: shut down the coexistence timer on
- detach
+Date: Sun, 06 Dec 2026 23:24:37 +0800
+Subject: [PATCH wireless] wifi: mac80211: fix 32-bit CSA deadline
+ calculation
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,22 +84,21 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261206-brcmfmac-6-1-v1-1-f56ad0e483f0@smu.edu.sg>
-X-B4-Tracking: v=1; b=H4sIALR8FWsC/yWMQQ6CMBQFr0Le2t/QVhr0KsYFLR/9JqBplUBI7
- 07V5UwysyFxFE44Vxsiz5LkORXQhwrh3k03JukLw9TGaVM78jGMw9gFcqSpsb49Nf3RtNaiJK/
- Igyy/3QVOabXi+tfp4x8c3t8Vct4BGqGruHcAAAA=
-X-Change-ID: 20261206-brcmfmac-6-1-53b895d42833
-To: stable@vger.kernel.org
-Cc: linux-wireless@vger.kernel.org, brcm80211-dev-list.pdl@broadcom.com, 
- SHA-cyfmac-dev-list@infineon.com, aspriel@gmail.com, 
- franky.lin@broadcom.com, hante.meuleman@broadcom.com, duoming@zju.edu.cn, 
- rob_garcia@163.com, Ruidong Han <rdhan@smu.edu.sg>
+Message-Id: <20261206-mac80211-csa-deadline-v1-1-c355824d8c3a@smu.edu.sg>
+X-B4-Tracking: v=1; b=H4sIADR+FWsC/yWMyw7CIBBFf6WZtUQgkbT+inExwNCOaalhfCVN/
+ 13Q5bmPs4FQYRI4dxsUerHwmiuYQwdhwjyS4lgZrLbOWO3UgqHX1hgVBFUkjDNnUm6gAftTSto
+ lqN97ocSfn/cCby40kwhc/408/Y3Co2nb1qOQ8gVzmFq0Fh45HxfkDPv+BZSfLu6hAAAA
+X-Change-ID: 20261206-mac80211-csa-deadline-69e9a85ff06f
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, Benjamin Berg <benjamin.berg@intel.com>, 
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>, stable@vger.kernel.org, 
+ Ruidong Han <rdhan@smu.edu.sg>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570292; l=2124;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796570676; l=1640;
  i=rdhan@smu.edu.sg; s=20261206; h=from:subject:message-id;
- bh=5vL9vkI2z8k5VkndCm0Orb+dv7fGcxVyWHXdSMwVp4I=;
- b=G14MY+YZhVsaWIDwXnBng2kmjXixTtNi2Cl7kh5wQmCmFbgQseY4nrJ+P/26ai1xoPwv/h5oq
- glYUFRV0H++C/oCoQ1+i1K2l1+VfFQnV+xkwtP6l4VeEbwSXuMvQYjT
+ bh=RsDg4+4Uxoq47ac0XD8HGTRPs5Tb/CYDzP/seccBHpU=;
+ b=d8z8nVuUknF0Vb29Fsf1gxQpjbW1rcz7min7K58hKbfus7mSa+jU9VcIe9UIYMfkZnZZ5P2p4
+ 4nzF0fL1cvcCWRhne2L1fm4h/kUnKfAWnbJReAp6Pvb4uA/7+9DzPOF
 X-Developer-Key: i=rdhan@smu.edu.sg; a=ed25519;
  pk=fIIMTvwLojwKL077x9p9rc5yWTqMT45WhfJMPkjDiSk=
 X-Endpoint-Received: by B4 Relay for rdhan@smu.edu.sg/20261206 with
@@ -110,53 +109,42 @@ Content-Transfer-Encoding: 7bit
 
 From: Ruidong Han <rdhan@smu.edu.sg>
 
-[ Upstream commit 9cb83d4be0b9b697eae93d321e0da999f9cdfcfc ]
+On 32-bit kernels, ieee80211_tu_to_usec() can wrap in unsigned
+long before us_to_ktime() converts the delay to nanoseconds. The
+resulting deadline can cause mac80211 to switch channels too
+early when it handles the switch in software.
 
-This patch targets linux-6.1.y. The detach path in v6.6.164 and
-v6.12.121 already uses timer_shutdown_sync().
+Cast the delay to u64 before multiplying by 1024 to avoid the
+32-bit overflow, and calculate the deadline with ktime_add_us().
 
-The 6.1.y backport made timer deletion unconditional in
-brcmf_btcoex_detach(), but kept del_timer_sync(). This waits for the
-timer callback to finish but does not prevent a concurrently running
-brcmf_btcoex_handler() worker from rearming the timer with mod_timer()
-before cancel_work_sync() returns, leaving the timer pending after
-kfree(cfg->btcoex) and causing a use-after-free. Clearing timer_on
-does not prevent the worker from calling mod_timer().
+A standalone arithmetic test checked the new conversion on i386
+and x86-64 for every delay from 0 through 16,645,890 TU. Built
+mlme.o with GCC and W=1 on i386, x86-64 and ARMv7.
 
-Use timer_shutdown_sync() before cancel_work_sync(), matching the
-upstream teardown. The timer shutdown API has been available in 6.1.y
-since commit 59b82a2e0c168 ("timers: Provide timer_shutdown[_sync]()").
-
-The difference was identified by comparing the upstream and 6.1.y
-implementations.
-
-Build-tested before and after the change on v6.1.194 with W=1:
-x86-64 (GCC 13, built-in brcmfmac), arm64 (Clang 18, brcmfmac.o), and
-i386 (GCC 13, btcoex.o and timer.o).
-
-Fixes: ae58f70bde04 ("wifi: brcmfmac: fix use-after-free when rescheduling brcmf_btcoex_info work")
+Fixes: fbc1cc697309 ("wifi: mac80211: use wiphy_hrtimer_work for csa.switch_work")
+Cc: stable@vger.kernel.org
 Signed-off-by: Ruidong Han <rdhan@smu.edu.sg>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c | 2 +-
+ net/mac80211/mlme.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c
-index f46e40900..8a3141693 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/btcoex.c
-@@ -392,7 +392,7 @@ void brcmf_btcoex_detach(struct brcmf_cfg80211_info *cfg)
- 	if (!cfg->btcoex)
- 		return;
+diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
+index b5efc6ccc..d6389001e 100644
+--- a/net/mac80211/mlme.c
++++ b/net/mac80211/mlme.c
+@@ -3478,7 +3478,7 @@ ieee80211_sta_process_chanswitch(struct ieee80211_link_data *link,
+ 	/* we may have to handle timeout for deactivated link in software */
+ 	now = ktime_get_boottime();
+ 	csa_time_tu = (max_t(int, csa_ie.count, 1) - 1) * link->conf->beacon_int;
+-	link->u.mgd.csa.time = now + us_to_ktime(ieee80211_tu_to_usec(csa_time_tu));
++	link->u.mgd.csa.time = ktime_add_us(now, (u64)csa_time_tu * 1024);
  
--	del_timer_sync(&cfg->btcoex->timer);
-+	timer_shutdown_sync(&cfg->btcoex->timer);
- 	cfg->btcoex->timer_on = false;
- 
- 	cancel_work_sync(&cfg->btcoex->work);
+ 	if (ieee80211_vif_link_active(&sdata->vif, link->link_id) &&
+ 	    local->ops->channel_switch) {
 
 ---
-base-commit: 4560fa720c48d7341a248bbd0d722db71ba6b421
-change-id: 20261206-brcmfmac-6-1-53b895d42833
+base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
+change-id: 20261206-mac80211-csa-deadline-69e9a85ff06f
 
 Best regards,
 --  
