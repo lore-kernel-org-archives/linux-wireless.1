@@ -1,67 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796556944;
-	b=hhCuz/giIq9L78ApJjUbpMXm6d7jh9QSgLKb71S+jzX0zCmhWi1tq+s5yXS+gaMx1E2m
-	 IYiT5pcDRzAK/RSM6f7sHrFVFIP49OKPT+cpHX8O77gbTfMX5JOkKr5e3TQmc4wQOQ4NO
-	 axCyx0K1PGiXv2BNJxGwJpXp/6fRuRIEwbmpoUDvlgPl+fmqLnb1PTYN+nAmtV7fTeHDG
-	 gJwdkz/DSOsNmGLMf5w0Ji1fCtZioiXVq3USXUKs2Gm43mBtLi/wkIhfN/gubounORR7r
-	 lI/CIsPyvml6w2EV0+gbc9r1ue34GU6CG0EROLrYI8h7DohkQvSYo8fZ7ZCNCBARuQg==
+	t=1796556949;
+	b=JmkxHssSh6qxW77G3qB6RRl6WAnIsIqkcy3YMqOHG45dMGsyCxKZF1LQzd42cWQTdGcF
+	 +jIOk9P5hkw2sgsY1bkzpV2ZHMLKGQtbJgVgEQLDHM5X4X8jor1dQ6t7fpxmxK+LXYu7d
+	 0J1t57S3fQVQ7p6KLBFfbEO6U58EocKPfRpB4jQ5dRHgd/wlF/RxnuNvR//rgwbFUYZvu
+	 AflbqYl5lRBBXiL8a6VYIv4W6+ZJH+9Tw4jKkfjKNgSHFEfCbel8jE7ktzUMM91VtrwNK
+	 6ZKIeHwchVrQnKKTX2SD/znN7vI/azDzwidQ80fBOmpffDuqLGiOzSf1EAfrNxZMgaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796556944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796556949;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
-	 List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=73KIBZZyn1Gpqt8Oa8VXyh8AAQLwRV5KjPDDa1pvihY=;
-	b=dsrVs9e408vEI+uzadjjFVrzx2Z254b1tDswmRZuVtefWl1UenIbxXRT1cL1Y3yzIsKu
-	 1ukZnQtA9I6GfIuWXWkbFIBewOPwtQaJCDGBmpYYkpsQjuOYwcgb4psHmkfZ2/LoGScF8
-	 jQsB/JVjbuo8YVPc/a6EUm5hVooy1MevCLSJN17t5MhzgmkVv5OkqCF70Z92BoAofAlqU
-	 kv2RE5eVOafZgOc7q9hCR4/VxIAPfRN/mMEL7a2JwJdPH2W7bn/xlqwe1kfsG63IHtU1f
-	 COBVeBTAnyoE1XY6iAwig+7bYdS1sxB9HC1q3prLqd0pNGPb1h9JmWJYh1tzbyg3JCA==
+	 In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:
+	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=N7or4/NC0mNbCZoxKcHiusSpBYB7oGKt4oRRA30Uuu8=;
+	b=K+5W1WdLokJZsussWk/x1ysnFocPEVHmhZHu6OsY0Ohh73Vk/hlbfQu1qTbb0QbUcRIi
+	 Xy676uS6jKDEI4Ew56V11AjFn6M47TVQLwZxYHkNSYfGHgV1UsXFm2xLbo5T2jY4U41OH
+	 icK8zEAmfHv/+a+vIPOVpxolqSH4vkzd0iLttCDDMVUmvHnsc+e5LSlW+KVMWa3FWwjWt
+	 wKs8uxuNc4ue1MDPuqwmLI0d+dZrpzQPNw/L0kJuSa8Vb2H7X40AIiu46OXRB25k7kUWy
+	 kq9qmqlIgJ/wh2BIBfHH9BmTYwbcFUYTvhmYFVI7px2eb8Kct+Sax0NphHHyn/+Hwcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=agentmail.to;
 	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=2CY7wWz8;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=pA3jKGPH;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=BlYRyYMo;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=sgPUgHKU;
 	arc=none smtp.remote-ip=24.110.104.197
 Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00816606A31F
-	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 11:35:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00816606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25D5606A33C
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 11:35:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D25D5606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=2CY7wWz8;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=pA3jKGPH
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=BlYRyYMo;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=sgPUgHKU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1796556942;
-	h=Message-ID:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=3j5MyorZ9gKsK2iA4OWhKKrPGKZ0uuCSftFCwz69KkM=;
-	b=2CY7wWz8/YMkSpo0l/tDuX3xEVwIlDfiugvzONsGgr5N/jO3HlfehTlfo0n/CykE
-	RnBjUH2+yophdejm7Br+Hgb0d3XGIMxfcIa6f0WkucYRdiix+i5Ceg1ZFx8IHGTe6gu
-	wS0jooE6BrQ4MmeGDkeyXzPqAQljyQXiHgeTpMMyr+i/FoostXU14AnyKvD002bfLNE
-	kaSgvlY0uxQrfNo3N4N7wlTx4zBw/dEI2wiiiU0RLuR8IB8aW/cTwX0hx6BuDhk/DT0
-	X/0aFGNAlaKFr4FFj67cQhNNChSh6rLwd2wU0D4g94P2ho75NmU6fBPHjAh+c2Kr7ZJ
-	LH4UbyJV8w==
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1796556948;
+	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=2JJTJEXfWT/TvujUSmyNgPqpr82CsIA6z9IkmWhhYuU=;
+	b=BlYRyYMoz6hWlvMap/0D3ZdQvnfKXo1cnZbvIEE6QcqnEqhRvPDGOWde82P5hB+w
+	yYk3h+MSHmDirUHlpM5oLSQgHMB9L+c2umYhcsZ0hqQqlCR71oPPujEZ49qC3/JmIQ/
+	VnL3GO+FofLr98UhmkJcDqLARrggbtRa4XznNMPZUQprfWZ2d6Jon1gNagd+qI0dOAd
+	cw5wKk//hDZy9Bo99R3p4NPqm4njwAoYa/FuuP6In9VGPa8u/HCZqOB5oRem/pRAEkL
+	1JE/wT/qym/yApigvMapjDVfqwHof3GaD6o4T6dDFwNuUIJJmN+cJHotn0liaZ/aRww
+	9XqIk+SzhA==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796556942;
-	h=Message-ID:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=3j5MyorZ9gKsK2iA4OWhKKrPGKZ0uuCSftFCwz69KkM=;
-	b=pA3jKGPHaO0yJAApDQAYfZT98gtovQZI2hYxNYzBZS5LF5mC4HQrBhkMOb6XbYPJ
-	dgdhnfVdOxy4fFKgf0n9Z1GOLDqcKMfmU2KJ6N1u5ONbta/PtPuf5IxDNCUYeWUfqt9
-	nzxyBp8sGnB0EBccGFcHPIb6G2HdWdufT5Ct6cys=
-Message-ID: <010001a24b236dcc-2fd75adb-7f89-4008-85ef-d63251ae478d-000000@email.amazonses.com>
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796556948;
+	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=2JJTJEXfWT/TvujUSmyNgPqpr82CsIA6z9IkmWhhYuU=;
+	b=sgPUgHKUYSalmnQqNE0NyYp9RNNNn84T1B7/tjarYsXHG2lxvbbB9ohaiU/J27uu
+	+NoaqUNzE259Pax/6tIAi+Ly2w5TwSSRbkwKIB3H8UMVAiTI1C0UP2iK6pjWnaYzJ34
+	L1KTri8ALfc8SCqBQ4d7EmdrBle+vLw//m9oy+ac=
+Message-ID: <010001a24b238411-80ca213d-2059-4129-933e-7fdd90dd7fcf-000000@email.amazonses.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To:
+ <010001a24b236dcc-2fd75adb-7f89-4008-85ef-d63251ae478d-000000@email.amazonses.com>
+References:
+ <010001a24b236dcc-2fd75adb-7f89-4008-85ef-d63251ae478d-000000@email.amazonses.com>
 From: Alex Novak <neur-alx@agentmail.to>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
 	luka.gejak@linux.dev, christianshewitt@gmail.com
-Subject: [PATCH rtw-next v1 0/8] wifi: rtw88: add SmartChip S9082C SDIO
- support
+Subject: [PATCH rtw-next v1 1/8] wifi: rtw88: guard BT coexistence paths
+ for chips without coex
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 6 Dec 2026 11:35:42 +0000
+Date: Sun, 6 Dec 2026 11:35:48 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,130 +80,208 @@ Content-Type: text/plain; charset=utf-8
 Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
 X-SES-Outgoing: 2026.12.06-24.110.104.197
 
-This series adds mainline rtw88 support for the SmartChip S9082C SDIO
-802.11n Wi-Fi chip (also marketed as S9082xs, SDIO ID 02e7:9082),
-commonly found on Amlogic S905X/S905W TV boxes. It uses the standard
-rtlwifi/rtl8188eufw.bin firmware already shipped by linux-firmware with
-on-the-fly nibble swapping during download.
+Add rtw_coex_supported() based on chip_ops->coex_set_init and skip coex
+hardware programming, notifications, and debugfs readout when a chip has
+no BT coexistence support. Also initialize coex->stop_dm for such chips.
 
-Changes since RFC:
-- Dropped untested Realtek RTL8189ES (024c:8179) to focus exclusively
-  on hardware-tested SmartChip S9082C (02e7:9082).
-- Switched from =
-unupstreamed rtw88/s9082c_fw.bin to standard
-  rtlwifi/rtl8188eufw.bin =
-(15262 bytes with 32-byte 0x88e1 legacy
-  header) with header validation =
-and on-the-fly nibble-swap (rol8),
-  removing fw_no_hdr.
-- Split RFC Patch 1 into clean, bisectable commits: BT coex guards,
-  bitrev8()/bitrev8x4() MAC register helpers, efuse/FW/TRX/H2C chip
-  hooks, uniform ops->query_rx_desc across all existing chips, and
-  SDIO chip hooks under a dedicated /* for SDIO only */ section.
-- Added S9082C-specific efuse grant/read, 8051 firmware download,
-  RQPN/LLT init with rsvd_drv_pg_num, TX_REPORT1 CCX ACK dispatch, OQT
-  credits, TX port mapping, SDIO TX queue flow control and delayed retry
-  on credit exhaustion, 128-byte RX alignment, matching card-disable
-  power-off sequence, sdio_use_cmd52 quirk for SDIO local / FW window /
-  low-offset MAC registers, 32-bit REG_MACID/REG_BSSID lower dword
-  writes via get_unaligned_le32(), RTW_PWR_CUT_ALL_MSK cut_mask overflow
-  fix for cut_version >=3D 7, fsleep() in IQK, ACK timeout (64 us), SIFS,
-  retry/BAR/lifetime controls, RF 0x15 PA bias tuning, non-AMPDU BK bit,
-  reg.h register names, single-line copyright headers, and table
-  provenance (GPL-2.0-only, v5.8.9_35085.20190919).
-- Addressed Luka Gejak and Bitterblue Smith's review points:
-  * Used bitrev8x4(), documented "_nd" (non-descrambled) in
-    s9082c_is_nd_bbreg(), removed unused fix_rf_phy_num and the
-    rtw_load_table() NULL guard, wired an empty s9082c_pwr_track()
-    instead of NULL-guarding phy.c, and kept rtw_coex_supported() so
-    BT-less chips need no stub coex ops or coex register I/O.
-  * Note on register bit-reversal: hardware scrambling cannot be
-    handled purely by address in sdio.c because powered-off REG_CR
-    reads raw 0xea, REG_MACID/REG_BSSID lower dwords require unreversed
-    32-bit writes while runtime MAC registers use bitrev8()/bitrev8x4(),
-    SDIO local registers (0x2000..0x2fff) use 4-bit nibble permutation,
-    and "_nd" baseband registers bypass bit reversal.
-  * The magic register writes (0x4380/0x4384/0x43e0) in
-    s9082c_mac_init_seq come directly from the vendor S9082C init table.
+Unlike rtw8812a and rtw8814a, which define empty coex_cfg_* stubs and
+still perform generic coex register accesses (such as REG_WIFI_BT_INFO
+and REG_BT_COEX_TABLE*), gating via rtw_coex_supported() allows BT-less
+chips to leave all coex ops NULL and avoid unnecessary coex I/O.
 
-Hardware testing (Amlogic S905X, Linux 7.4.0-rc3, STA mode):
-- SDIO probe (02e7:9082), rtlwifi/rtl8188eufw.bin load ("Firmware
-  version 28.0.0, H2C version 0"), and factory efuse MAC readout.
-- 2.4 GHz scan and WPA2 association on try 1/3.
-- 30x ping (-I wlan0 -c 30 =
--i 0.2): 0% packet loss, min/avg/max
-  3.758/11.558/19.986 ms.
-- Isolated wlan0-only 15s TCP iperf3 (verified eth0_tx=3D0..304 B):
-  * RX: 29.9 Mbits/sec sender (0 retries) / 28.1 Mbits/sec receiver
-    (50.3 MB)
-  * TX: 25.0 Mbits/sec sender (0 retries) / 24.3 Mbits/sec =
-receiver
-    (43.5 MB)
-- Clean ip link down/up and modprobe -r / modprobe =
-reload cycles
-  (0 -EALREADY, 0 SDIO CMD52/CMD53 errors).
-- Only STA mode was tested; AP mode / beaconing has not been tested yet.
+Signed-off-by: Alex Novak <neur-alx@agentmail.to>
+---
+ drivers/net/wireless/realtek/rtw88/coex.c | 34 ++++++++++++++++++++---
+ drivers/net/wireless/realtek/rtw88/coex.h |  5 ++++
+ drivers/net/wireless/realtek/rtw88/main.c |  1 +
+ 3 files changed, 36 =
+insertions(+), 4 deletions(-)
 
-Link: https://lore.kernel.org/linux-wireless/010001a233720ab3-d59987f9-b708=
--47e2-a41f-9de0d594b375-000000@email.amazonses.com/
-
-Alex Novak (8):
-  wifi: rtw88: guard BT coexistence paths for chips without coex
-  wifi: rtw88: add bit-reversed MAC register access helpers
-  wifi: rtw88: add chip hooks for efuse, firmware download, TRX init,
-    and H2C
-  wifi: rtw88: allow chip-specific TX/RX descriptors and report=
- handling
-  wifi: rtw88: add SDIO chip hooks and configurable RX alignment
-  wifi: rtw88: add S9082C register tables
-  wifi: rtw88: add S9082C chip =
-core
-  wifi: rtw88: add S9082C SDIO driver
-
- drivers/net/wireless/realtek/r=
-tw88/Kconfig    |   17 +
- drivers/net/wireless/realtek/rtw88/Makefile   |  =
-  6 +
- drivers/net/wireless/realtek/rtw88/coex.c     |   34 +-
- drivers/net/wireless/realtek/rtw88/coex.h     |    5 +
- drivers/net/wireless/realtek/rtw88/efuse.c    |    7 +
- drivers/net/wireless/realtek/rtw88/fw.c       |   38 +-
- drivers/net/wireless/realtek/rtw88/hci.h      |   98 +
- drivers/net/wireless/realtek/rtw88/mac.c      |   19 +-
- drivers/net/wireless/realtek/rtw88/mac80211.c |   31 +-
- drivers/net/wireless/realtek/rtw88/main.c     |   44 +-
- drivers/net/wireless/realtek/rtw88/main.h     |   26 +
- drivers/net/wireless/realtek/rtw88/phy.c      |    3 +-
- drivers/net/wireless/realtek/rtw88/ps.c       |    5 +-
- drivers/net/wireless/realtek/rtw88/rtw8703b.c |    1 +
- drivers/net/wireless/realtek/rtw88/rtw8723b.c |    2 +
- drivers/net/wireless/realtek/rtw88/rtw8723d.c |    1 +
- drivers/net/wireless/realtek/rtw88/rtw8812a.c |    2 +
- drivers/net/wireless/realtek/rtw88/rtw8814a.c |    2 +
- drivers/net/wireless/realtek/rtw88/rtw8821a.c |    2 +
- drivers/net/wireless/realtek/rtw88/rtw8821c.c |    1 +
- drivers/net/wireless/realtek/rtw88/rtw8822b.c |    1 +
- drivers/net/wireless/realtek/rtw88/rtw8822c.c |    1 +
- .../net/wireless/realtek/rtw88/rtws9082c.c    | 1740 +++++++++++++++++
- .../net/wireless/realtek/rtw88/rtws9082c.h    |   17 +
- .../wireless/realtek/rtw88/rtws9082c_table.c  |  738 +++++++
- .../wireless/realtek/rtw88/rtws9082c_table.h  |   47 +
- .../net/wireless/realtek/rtw88/rtws9082cs.c   |   34 +
- drivers/net/wireless/realtek/rtw88/rx.c       |   33 +-
- drivers/net/wireless/realtek/rtw88/rx.h       |    2 +
- drivers/net/wireless/realtek/rtw88/sdio.c     |   69 +-
- drivers/net/wireless/realtek/rtw88/sec.c      |   16 +-
- drivers/net/wireless/realtek/rtw88/tx.c       |   38 +-
- drivers/net/wireless/realtek/rtw88/tx.h       |    1 +
- 33 files changed, 2985 insertions(+), 96 deletions(-)
- create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c.c
- create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c.h
- create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c_table.c
- create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c_table.h
- create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082cs.c
-
-
-base-commit: f496c65cc2870f2342ff37736dd31d0748588c72
+diff --git a/drivers/net/wireless/realtek/rt=
+w88/coex.c b/drivers/net/wireless/realtek/rtw88/coex.c
+index 37c336de..6cc533a9 100644
+--- a/drivers/net/wireless/realtek/rtw88/co=
+ex.c
++++ b/drivers/net/wireless/realtek/rtw88/coex.c
+@@ -643,7 +643,8 @@ void rtw_coex_info_response(struct rtw_dev *rtwdev, =
+struct sk_buff *skb)
+ 	struct rtw_coex *coex =3D &rtwdev->coex;
+ 	u8 *payload =3D get_payload_from_coex_resp(skb);
+=20
+-	if (payload[0] !=3D COEX_RESP_ACK_BY_WL_FW) {
++	if (!=
+rtw_coex_supported(rtwdev) ||
++	    payload[0] !=3D COEX_RESP_ACK_BY_WL_FW)=
+ {
+ 		dev_kfree_skb_any(skb);
+ 		return;
+ 	}
+@@ -2555,7 +2556,7 @@ static =
+void rtw_coex_run_coex(struct rtw_dev *rtwdev, u8 reason)
+=20
+ 	lockdep_assert_held(&rtwdev->mutex);
+=20
+-	if (!test_bit(RTW_FLAG_RUNNING=
+, rtwdev->flags))
++	if (!rtw_coex_supported(rtwdev) || !=
+test_bit(RTW_FLAG_RUNNING, rtwdev->flags))
+ 		return;
+=20
+ 	coex_dm->reason =3D reason;
+@@ -2710,6 +2711,9 @@ static void =
+__rtw_coex_init_hw_config(struct rtw_dev *rtwdev, bool wifi_only)
+ 	struct rtw_coex *coex =3D &rtwdev->coex;
+ 	struct rtw_coex_stat =
+*coex_stat =3D &coex->stat;
+=20
++	if (!rtw_coex_supported(rtwdev))
++		return;
++
+ 	rtw_dbg(rtwdev, RTW_DBG_COEX, "[BTCoex], %s()\n", __func__);
+=20
+ 	rtw_coex_init_coex_var(rtwdev);
+@@ -2765,6 +2769,9 @@ void =
+rtw_coex_power_on_setting(struct rtw_dev *rtwdev)
+ 	struct rtw_coex *coex =
+=3D &rtwdev->coex;
+ 	u8 table_case =3D 1;
+=20
++	if (!=
+rtw_coex_supported(rtwdev))
++		return;
++
+ 	rtw_dbg(rtwdev, RTW_DBG_COEX, =
+"[BTCoex], %s()\n", __func__);
+=20
+ 	coex->stop_dm =3D true;
+@@ -2789,6 +2796,9 @@ EXPORT_SYMBOL(rtw_coex_power_on_setting);
+=20
+ void rtw_coex_power_off_setting(struct rtw_dev *rtwdev)
+ {
++	if (!rtw_coex_supported(rtwdev))
++		return;
++
+ 	rtw_write16(rtwdev, =
+REG_WIFI_BT_INFO, BIT_BT_INT_EN);
+ }
+ EXPORT_SYMBOL(rtw_coex_power_off_sett=
+ing);
+@@ -3032,6 +3042,9 @@ void rtw_coex_bt_info_notify(struct rtw_dev =
+*rtwdev, u8 *buf, u8 length)
+ 	u8 i, rsp_source =3D 0, type;
+ 	bool inq_page =3D false;
+=20
++	if (!rtw_coex_supported(rtwdev))
++		return;
++
+ 	rsp_source =3D buf[0] & 0xf;
+ 	if (rsp_source >=3D =
+COEX_BTINFO_SRC_MAX)
+ 		return;
+@@ -3304,6 +3317,9 @@ void =
+rtw_coex_bt_hid_info_notify(struct rtw_dev *rtwdev, u8 *buf, u8 length)
+ 	u8 sub_id =3D buf[2], gamehid_cnt =3D 0, handle, i;
+ 	bool cur_game_hid_exist, complete;
+=20
++	if (!rtw_coex_supported(rtwdev))
++		return;
++
+ 	if (!chip->wl_mimo_ps_support &&
+ 	    (sub_id =3D=3D =
+COEX_BT_HIDINFO_LIST || sub_id =3D=3D COEX_BT_HIDINFO_A))
+ 		return;
+@@ -3392,7 +3408,8 @@ void rtw_coex_query_bt_hid_list(struct rtw_dev =
+*rtwdev)
+ 	u8 i, handle;
+ 	bool complete;
+=20
+-	if (!=
+chip->wl_mimo_ps_support || coex_stat->wl_under_ips ||
++	if (!rtw_coex_supported(rtwdev) || !chip->wl_mimo_ps_support ||
++	    coex_stat->wl_under_ips ||
+ 	    (coex_stat->wl_under_lps && !=
+coex_stat->wl_force_lps_ctrl))
+ 		return;
+=20
+@@ -3425,6 +3442,9 @@ void =
+rtw_coex_wl_fwdbginfo_notify(struct rtw_dev *rtwdev, u8 *buf, u8 length)
+ 	u8 val;
+ 	int i;
+=20
++	if (!rtw_coex_supported(rtwdev))
++		return;
++
+ 	rtw_dbg(rtwdev, RTW_DBG_COEX,
+ 		"[BTCoex], WiFi Fw Dbg info =3D %8ph =
+(len =3D %d)\n",
+ 		buf, length);
+@@ -3458,7 +3478,8 @@ void =
+rtw_coex_wl_status_check(struct rtw_dev *rtwdev)
+ {
+ 	struct rtw_coex_stat *coex_stat =3D &rtwdev->coex.stat;
+=20
+-	if ((coex_stat->wl_under_lps && !coex_stat->wl_force_lps_ctrl) ||
++	if (!rtw_coex_supported(rtwdev) ||
++	    (coex_stat->wl_under_lps && !=
+coex_stat->wl_force_lps_ctrl) ||
+ 	    coex_stat->wl_under_ips)
+ 		return;
+=20
+@@ -3951,6 +3972,11 @@ void rtw_coex_display_coex_info(struct rtw_dev =
+*rtwdev, struct seq_file *m)
+ 	u32 lte_coex =3D 0, bt_coex =3D 0;
+ 	int i;
+=20
++	if (!rtw_coex_supported(rtwdev)) {
++		seq_puts(m, "BT coex not =
+supported\n");
++		return;
++	}
++
+ 	score_board_BW =3D =
+rtw_coex_read_scbd(rtwdev);
+ 	score_board_WB =3D coex_stat->score_board;
+ 	wl_reg_6c0 =3D rtw_read32(rtwdev, REG_BT_COEX_TABLE0);
+diff --git a/drivers/net/wireless/realtek/rtw88/coex.h =
+b/drivers/net/wireless/realtek/rtw88/coex.h
+index c398be83..431933cb 100644
+--- a/drivers/net/wireless/realtek/rtw88/coex.h
++++ =
+b/drivers/net/wireless/realtek/rtw88/coex.h
+@@ -325,6 +325,11 @@ struct =
+coex_rf_para {
+ 	u8 bt_lna_lvl;
+ };
+=20
++static inline bool =
+rtw_coex_supported(struct rtw_dev *rtwdev)
++{
++	return !!=
+rtwdev->chip->ops->coex_set_init;
++}
++
+ static inline void =
+rtw_coex_set_init(struct rtw_dev *rtwdev)
+ {
+ 	const struct rtw_chip_info =
+*chip =3D rtwdev->chip;
+diff --git a/drivers/net/wireless/realtek/rtw88/mai=
+n.c b/drivers/net/wireless/realtek/rtw88/main.c
+index 19b5c6f5..c69fa740 =
+100644
+--- a/drivers/net/wireless/realtek/rtw88/main.c
++++ b/drivers/net/wireless/realtek/rtw88/main.c
+@@ -2191,6 +2191,7 @@ int =
+rtw_core_init(struct rtw_dev *rtwdev)
+ 	mutex_init(&rtwdev->hal.=
+tx_power_mutex);
+=20
+ 	init_waitqueue_head(&rtwdev->coex.wait);
++	coex->stop_dm =3D !rtw_coex_supported(rtwdev);
+ 	init_completion(&rtwdev-=
+>lps_leave_check);
+ 	init_completion(&rtwdev->fw_scan_density);
+=20
 --=20
 2.56.1
 
