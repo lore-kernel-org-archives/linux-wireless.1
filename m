@@ -1,80 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796525875;
-	b=iKE4IXxHcGjSoGdzHryPsjD92iEPpvTLh9Vfn3CwgDLlAk7VfIM4u+9ew9VC33UNuLzK
-	 gkX1gcLBtj7fWDc5aOYsRD8TIYMlTthmfKDGVM1bhWCppmRYxspkTKKrJwWb2W+UkXjk3
-	 qrmLJc9ev2PJbGt99sluplJSJ6oRwuQovpM3TJFSXuzrj1i82pUaejB0rAX7X2kvV4K1d
-	 3JazP+fX8L0+n+YhL1TqWHnB2/PywBWomQQOe3ERrila30YNLtIVSTscH4GQMDsrz9NhY
-	 Xu2AIEXSD+LiCyQI1+KV59jo3Sa2dhPxZifNgejxXD/4pAeCB1xXlDWF9ET8JIGQvuA==
+	t=1796526311;
+	b=WNkHjcD8wvWW4UsrBwnAu1UWf6dVaKRhhlrCdk8l2MyPKwsINJsUt13DyvvpnVUV0zZ6
+	 DcBp2Cjysn4zd4fcvIIGYvtkWOeO0a5ayb68juHF7kSBJMgSlvHNKn8UDuOVfSRpmVC+n
+	 /0dei8MvHOyJdcrDEcY/sUrstdp5low3HHEYnAqV2aHEvsUMisuyFREAOGKn5rxXYN3Lt
+	 N6QsAsCrW1IGmlgmkGacPGx07LQOmw5z/UIkKmCvxC0fFK9Lop2SSsebZU8DuQpuyMT2P
+	 CeYJWUFIGFG15ZC5Lxe0cfb+agdw78OH60t2BhwJg9Vos21hed6qJ2qR0ihu5n1OgSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796525875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796526311;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=UuMUApkdJ89h07cEEmfGyNwz04X14+zBQl9SkidGN5E=;
-	b=08/jLOZwg4HxeJM9GPtRpAmTfnZ1Q5K/KVNf3s7jg/2DlhrjOJfmP/dEAc2ips+Djzzc
-	 VG2rSovbC36meK8Ibh+/AywyLp7K+cyKHSj+GzI/TGp8dVMXYVDrPhJeSD+yqo6KxJ80J
-	 Bc1bp68lUnCZMiV8jJBYWdad9WTAXXzFVnDqd1ee0MZOY0N7O/6dUN8zbktemk/RzuCR9
-	 bG4xUrtVx+I8idm9TV0k+5sIfhAV9OAYvn7Kguy0/srsoXaI8qpBI1GE0SNlggX0O/6F6
-	 u4KzYbhwc4IIaOOtfuyEeYy8nSBFPYEowF/y6q7YD2j49fx7BMTQWb9E4t+q81YuKVw==
+	 Received:Received:From:To:CC:Subject:In-Reply-To:References:
+	 Message-ID:Date:MIME-Version:Content-Type;
+	bh=f4ZJZ860XM+X77OwKGmuZ//095Wi4OPHU55w2usd2vM=;
+	b=Uh6ekXCLLkD8x/HUs4iMdzrX6hK/or3cf4ZTDjJS69fwGbmFne8pxMJoWzl8/ENZGPBz
+	 +4Nct7v9B/CcLpNOWjoHw3/IVhX8DW3eJIdA0n75ULvBeqIOaf21rydPpc+p/sF7jIxde
+	 86g+gEyZ6l6sDtjoTiXXM6GvjFVWIO5c3nbjSueV7BXSjbB79T/OqdWzTVVU9S1D1SySr
+	 4nloTRjp1oZpO5Iu8XyAolnDHAK19zcP0iyqyeXJmSxiXvDBGWr4vHyBYxYisidVR1kN9
+	 FUSQvwe+bMifaDu8Da5O7cD/UX849E6C2LXIUUsSr2t53WHJ3v4MzXvmBZkZJ3nBmxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=nu8eq0Fe;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=jtg55mrD;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81146606A31F;
-	Sun,  6 Dec 2026 02:57:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81146606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15A4606A31F
+	for <linux-wireless@vger.kernel.org>; Sun,  6 Dec 2026 03:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15A4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=nu8eq0Fe
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B62vgUQ34050686, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=jtg55mrD
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B6356OH04053453, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796525862; bh=UuMUApkdJ89h07cEEmfGyNwz04X14+zBQl9SkidGN5E=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=nu8eq0Fe7KZ302BlwHHgQoG3rfYDZN3+RjxAxMSOLQw0h5E33zTXQwIyD5U//zKwB
-	 9o1QjxxxRy6AF+jBM9aQravgUoWnHApTdns+qyGkeBmmJql0YSmcnC9mm37Y5G6HeE
-	 2Cx9uG7e+ElTxl+Yk4ZHRP4xdgRpusbfTSxlLgX6CO4/TBvazx8RjgyJvLoCKRm1va
-	 01/VPoVqx5OibwgILN+0knFsavtv1Bqq9yWbRicupwbERSMCTAdYuh4CvBSkcakOJi
-	 Y0otmxYo0+5Hzfy/bBQ83xh0zD0l3L1BMAaA+P1MOLBNCXI6mggmOs+yA4lwUgkGjf
-	 85UWgSYCn6zxQ==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B62vgUQ34050686
+	t=1796526306; bh=f4ZJZ860XM+X77OwKGmuZ//095Wi4OPHU55w2usd2vM=;
+	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
+	 MIME-Version:Content-Type;
+	b=jtg55mrD3TdIVXbpaWbmuZCV1697nstZj1Ab/mDtFm7ej/gR7sY3scZMIREKqhoch
+	 wbHjbZ5+B0IUcF+dfdxipHETvhhZyjeddee5YRYFkcTrVu4Fg5ZSXQ3vzVXeOyiF5o
+	 khHD44MZKCcuzDv2dZ2iIT65Uq0BU/pdYTwYZSWOwN8Lcx71YDe9DUZQUvRXGOmVn9
+	 R4AU3qQpC4wN5hv0dPZdS2uuzuucpoN9Mfop1UNdAC6/M4Ahos8glz16GqJB61wulV
+	 icAtZECpR+v1ddPFFhl3G15NHi7f6Y9D4O5FtOip0JMKNSFZ9g3nuY6TRBIM/G1JAe
+	 B2Rfnu7aUKO7w==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B6356OH04053453
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 6 Dec 2026 10:57:42 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+	Sun, 6 Dec 2026 11:05:06 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 6 Dec 2026 10:57:42 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Sun, 6 Dec 2026 10:57:42 +0800
+ 15.2.2562.56; Sun, 6 Dec 2026 11:05:06 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sun, 6 Dec 2026 11:05:06 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
+ (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
+ Transport; Sun, 6 Dec 2026 11:05:06 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Luka Gejak <luka.gejak@linux.dev>
-CC: Kalle Valo <kvalo@kernel.org>, Yan-Hsuan Chuang <yhchuang@realtek.com>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	=?utf-8?B?UGFibG8gTWFydMOtbmV6IFLDrW9z?= <pabloriosmartinez@gmail.com>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH rtw-next] wifi: rtw88: fix coexistence setup for 5 GHz
- authentication
-Thread-Topic: [PATCH rtw-next] wifi: rtw88: fix coexistence setup for 5 GHz
- authentication
-Thread-Index: AQHdhRRn/B/UUC+Obkq4RXKSkrkJp7dPUEyQ
-Date: Sun, 6 Dec 2026 02:57:42 +0000
-Message-ID: <a373bc703fcf4ffab74861176117cd4e@realtek.com>
-References: <20261205235716.66066-1-luka.gejak@linux.dev>
-In-Reply-To: <20261205235716.66066-1-luka.gejak@linux.dev>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+To: Maoyi Xie <maoyixie.tju@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
+CC: <linux-wireless@vger.kernel.org>
+Subject: Re: [PATCH rtw-next v3 1/4] wifi: rtw89: pci: reject oversized RX packets
+In-Reply-To: <20261204074944.2942452-2-maoyixie.tju@gmail.com>
+References: <20261204074944.2942452-1-maoyixie.tju@gmail.com> <20261204074944.2942452-2-maoyixie.tju@gmail.com>
+Message-ID: <8bd34556-26ef-4b8b-a253-b400ee8fefe5@RTKEXHMBS06.realtek.com.tw>
+Date: Sun, 6 Dec 2026 11:05:06 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,16 +77,36 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 
-THVrYSBHZWphayA8bHVrYS5nZWpha0BsaW51eC5kZXY+IHdyb3RlOg0KPiBAQCAtNzMxLDcgKzcz
-MSwxMCBAQCBzdGF0aWMgdm9pZCBydHdfb3BzX21nZF9wcmVwYXJlX3R4KHN0cnVjdCBpZWVlODAy
-MTFfaHcgKmh3LA0KPiANCj4gICAgICAgICBtdXRleF9sb2NrKCZydHdkZXYtPm11dGV4KTsNCj4g
-ICAgICAgICBydHdfbGVhdmVfbHBzX2RlZXAocnR3ZGV2KTsNCj4gLSAgICAgICBydHdfY29leF9j
-b25uZWN0X25vdGlmeShydHdkZXYsIENPRVhfQVNTT0NJQVRFX1NUQVJUKTsNCj4gKyAgICAgICBp
-ZiAocnR3ZGV2LT5oYWwuY3VycmVudF9iYW5kX3R5cGUgPT0gUlRXX0JBTkRfNUcpDQo+ICsgICAg
-ICAgICAgICAgICBydHdfY29leF9jb25uZWN0X25vdGlmeShydHdkZXYsIENPRVhfQVNTT0NJQVRF
-XzVHX1NUQVJUKTsNCj4gKyAgICAgICBlbHNlDQo+ICsgICAgICAgICAgICAgICBydHdfY29leF9j
-b25uZWN0X25vdGlmeShydHdkZXYsIENPRVhfQVNTT0NJQVRFX1NUQVJUKTsNCg0KRm9yIHRoZSBG
-SU5JU0ggY2FzZSwgc2hvdWxkIGl0IGFkZCBDT0VYX0FTU09DSUFURV81R19GSU5JU0g/DQoNCj4g
-ICAgICAgICBydHdfY2hpcF9wcmVwYXJlX3R4KHJ0d2Rldik7DQo+ICAgICAgICAgbXV0ZXhfdW5s
-b2NrKCZydHdkZXYtPm11dGV4KTsNCj4gIH0NCj4gLS0NCj4gMi41Ni4xDQoNCg==
+Maoyi Xie <maoyixie.tju@gmail.com> wrote:
+
+> rtw89_skb_put_rx_data() and rtw89_pci_release_tx_skbs() take the data
+> length of an RX buffer from the 14-bit write size that the chip reports.
+> Nothing checks it against RTW89_PCI_RX_BUF_SIZE. A larger value makes
+> them read up to about 5 KB past the buffer.
+> 
+> Check the write size in
+> rtw89_pci_sync_skb_for_device_and_validate_rx_info(). A write size
+> below the data offset makes copy_len wrap, and a single segment then
+> copies desc_info->pkt_size bytes. Use that fallback only when it fits
+> in the buffer.
+> 
+> Found with a CodeQL-based static analysis tool. Reproduced in a
+> userspace harness under AddressSanitizer. Not tested on hardware.
+> 
+> Fixes: e3ec7017f6a2 ("rtw89: add Realtek 802.11ax driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
+> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+
+4 patch(es) applied to rtw-next branch of rtw.git, thanks.
+
+889630e2196b wifi: rtw89: pci: reject oversized RX packets
+697f31d8ed9e wifi: rtw89: pci: validate hardware index of BD ring
+1797ba652033 wifi: rtw89: fw: check C2H event length
+9d02643d769a wifi: rtw89: phy: check cur_idx of TAS power report
+
+---
+https://github.com/pkshih/rtw.git
+
