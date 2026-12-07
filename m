@@ -1,103 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672879;
-	b=SF5R50RKBDNxw0UPl3XjFsRaG9ba+YZ777CMCfPdXNF3yMsHAK/4oQzZESoCapyRd8Lc
-	 LHTJFez7rkgvmu2kNZAV/joD8OzxUTrHJgp1e4HyHe33Gzgr+wVw7qjXsRGBFfEJQZ8EA
-	 x7rBvjpxTvtyVYBq39IzF8yKypGK5iQu1dU/gFU1+Eg37n2D3E8T12oBXedNuKNrfEawz
-	 z5iFYXDtsEyU19rGVo1MGmUxIagYSTdwqhHK9mO2GYz2WxileBC4D2Gh9KdEe4bqJdPdw
-	 yYo8cHNVNNFTbKBSXTSkKyhtAeF6idpwsK6r3H+uNHzyxAKGiQlozMtW4ESuxtTfvyw==
+	t=1796672958;
+	b=MUbT/TlP+MLqq0iQ88QDUrPGJjeypUeOSkvH9hkV4F69zYCrmL+/Q2pymarII0TP14oE
+	 7sjGEL/2fTYbaZHidxMqYG931clW9/uEoNNKAVMLpk9vW5Z4C8xPlG4QPC6NAfdkV9xj/
+	 hia1yWsua/gbhHVDs5YKjxrUJzZsT5cmd5THB0B8sWRO84w+sbP3jjDpH7I54yLNlwRnk
+	 EyzanGer61waoVfqVh4CeMHqZUmXL3z2Kh2YpXlxtyUGaGz04D+Ex5v/PH3FC9+0IkKdZ
+	 UjuUxoKQHhI7+JL3JrggTPawMfreBxTZ0Vp4tWIm1O7LTeQggL6qMlwvZkLw2cS5a+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672958;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
-	b=bYwKr2vFkTY8makWGj0FozkpK658Ggf5/rtnOKD9JuZLuf1ZyZxNLBeRjsZGs+9UtjYZ
-	 GGiJ408FLUSf4z5FnlohJ5swAzTSmSmpvznYK03LyItscB2mxjG0KJv4PWbTwwFMwaDBm
-	 Hq4a5MybcW733OKAQlf1s3Nq8/PKBm1KRn8olOtJGHYG3vjjYnzXGqHr9mdk3IwDqAouT
-	 lTqPO56KqGRwQxoYlB966JEyLQMWEynUEHlQDUH5ZPUy7cM4T7uodeCb41Scq5GRl/jkU
-	 WhwW7mb4IkFNJtl3SzDq8kfR9A52N3QOV/NE36LSELx/uTL3qw7APwN+d4Cmi6wC8nA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=73ZsxSf5Gm5Eg9mxgdlplWT4RvdMp3ZytZE2lZVT7Cs=;
+	b=Ob6ldxcizn4O75YJg9aK9CvHIYSFRYzcvVMjjxgLE/q00DLgCRMjYQSozjdLoecGGe20
+	 LxTZN8BgF1dHpPPsDIx7xlLAqLhRHaK/2RyyYNSSMiIAf3a/KZtIKbqjHk/H3wxBGI/Fr
+	 T8IMcG/pCRSfc8PJfXdIi0Q54m8XGpfDUUEjalkV1g2RDlktdBcyx8CFMPOfabzx1IqMh
+	 Ja3mbgIdupi/s947JIR1tMZjOY5+fcMKsjDeDf84lAjO9YvcAQ/Z3J/7yC8YTojmbUdf9
+	 Np7VrmYtgWSiP2F2ZpmY4kFfcoF7Rorp0VSwq//R9HpAgZWr3eZjUxpN4QrnTxw/pUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5kHJpSO;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ty5oQb1n;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA5B606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA5B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0206A606A31C
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0206A606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5kHJpSO
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a9be758734so3055173f8f.1
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 11:47:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ty5oQb1n
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38692f62b22so7713014eec.0
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 11:49:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796672877; x=1797277677; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
-        b=i5kHJpSO0OkLz5lgIKN89mW/LvNO+Z127h3pQv5q1hbeUmMxwjiiO2jYlgVevnrcGX
-         rI8XOTdh6/Eznp5hgVAORb9p0gaUO3po0GcK+2NqxdmU+5RSa0G8W58kgo52sloREQw9
-         V/CtuzA7u/MyFW3bdi8df+Pdy3doNuQj/fA5An4QWMus3jfHokeBUL78wJYo0sqwJdxq
-         oPAAXJrt+y+vlODFu63FeEa++qRVGaRunzr1QMY+SmsKhNRyMdxm0P93BKiU2GUmZvmG
-         xxO10iZ9V2X0HABy0gMQCsw0nGK5AdGObICio1WDGH4YW04+MV1XPzRxM6RiyEMBMdZp
-         W5vw==
+        d=gmail.com; s=20260707; t=1796672957; x=1797277757; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=73ZsxSf5Gm5Eg9mxgdlplWT4RvdMp3ZytZE2lZVT7Cs=;
+        b=ty5oQb1nSoduqNXMwVvKgksy5FhNt9kiE4PiR/5rJYYXrV60soEppaIlzzJh4kTwvB
+         yBbDF2Uelb/VOQ6zF9rvipdaDBYrHSgdmSJizfnxhdfMgzEGUqFLOGBSJChppQXgvP3G
+         CEgkHeIMhz699xbkA52Y/p96xmjFsuH2CKHA23bV4AlM/6zTJGfDau6LpDTV8WkingEB
+         ZlIMb1NwtqjyCRgdu3iy7OpRrp4fpnQt7cV0r7X6U/RnbPJspn/lqPOMsbMEBaRKuIrd
+         GY/JKcSDpVyhKbCiAeXNZC8v4EKbLm27pKe2KqFdhjonPeKPtCjWQOuwXLzLEcOXrvhi
+         E54Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796672877; x=1797277677;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
-        b=jaIzm0IdOOBlFw+6jbfWOlwK/WNBLuWd96asuo1d7P/tM8yhKCtJ4zAQ8fbbpjacVh
-         +IRiqw8/+qNGvzE8JJAhcyv3guvvUpJvr4gix7U3ZxPR1YTRVOWG7EndiyGhkYw6+edP
-         ey7pctbjkyUhM9FyRslwRKMMv5k79+fcXnmAIescFaMevGnVV5k+8WUfYIJ/3tLHHDDZ
-         +/USRa+mxbKj5jA4iLYE9AETg2Sd4oJb7vItFeuKIQLXnTiaROYB/kNYMZEnsrr5VJHG
-         tskbGZZfGOv76xMGd87kUTY0/OlTCwFm+muEE0PqQZtVnTlOA+ErM1fBZXrN/iNNfz/c
-         R37w==
-X-Forwarded-Encrypted: i=1; AL+hErHgj2XXcu5J5wP+nm+pFQmMzjJ9K3UE5IdZ89ySY7pcIJZoVsuQIcopZ2NY3/VufWtp90CKptmLtA6qzYGK1Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQ7o6BlBmiTuvXeBc0Iuz42n0QFuCOFG6ZesKd7MV3m3IClla0
-	wP+QtpulVDDMDZRi/akNSKu1ErHYP2Lz9fdQsSSqRpPBqYnUvS7t/ibtLY4y3IZFmvQ=
-X-Gm-Gg: AZFdTZcfTuv/rMfelAflR4BRXXOI1zAd6joCecOrFSOYasK3TTlK+/VQwn4rhHPC+Mw
-	I4m+WwNWJa5JuTJWBwNOz7lPfSGlsI/XKPT32fN3NAt7NYej6XMqcRqtHeYQcN+PEwftwf+Grg4
-	0f7iqNcs875n/V1g/gDHeXuvQDxsnzXX1s3vG8Pi1cm9uFmdOsyUiijIbBSE6GRxGpBUyR1Z1x9
-	BqaDTsjO8oHPjwBRgs3feYBO9YXm9dxpTPRk9xfiGusOsM5O+UbLy5s7agFr0ebYesyqfT45Iwz
-	WpBfTs3gPn1698hYQVWIXI7gsFro6GwgWRkpwcIChhI+jQqHpvKyXaA4PtNRVTjgBvrX4FMmdoz
-	WolnXCfPDuxlFBJOfcZvttwd3WNp5fICSp+AZowkn3ph85VkDn/XQMpdr+z38o/zYfuDoKGZzU3
-	w82uKQPzpzfuTU+ccisoAfKcN0sN7rIJYzVuWmhwxhrEM3LWAhW26tH+TJzb8hX0kde7ED5rEtV
-	yiquBEx9+Ilg0bWEZGXNnmQv1ac4M3XBjhyWRqEBQXarEGxzE/fCd39QFUG0HjEia7u4UFDi586
-	eyT+yGa2dWa3mRhRRufz1aGFRLwcF7e3QIcInSBaiZaeQbcMhMg=
-X-Received: by 2002:a05:6000:2310:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4d1ea1d5f3amr24336337f8f.33.1796672877199;
-        Mon, 07 Dec 2026 11:47:57 -0800 (PST)
-Received: from localhost ([94.53.77.213])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm32968116f8f.9.2026.12.07.11.47.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:47:56 -0800 (PST)
-Date: Mon, 7 Dec 2026 21:53:18 +0200
-From: Catalin Iacob <iacobcatalin@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: "Berg, Benjamin" <benjamin.berg@intel.com>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
- reported on channel center frequency
-Message-ID: <axcLSo-CXfALstC1@toolbx>
-Mail-Followup-To: Ping-Ke Shih <pkshih@realtek.com>, 
-	"Berg, Benjamin" <benjamin.berg@intel.com>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
- <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
- <axHSkgKqLqbhSANJ@toolbx>
- <3c4332c6cffd404e8547f0b7153a2b93@realtek.com>
- <e618dce9c12c58ed3540cf22ec6b921f24d93557.camel@intel.com>
- <56cea3c7ecbf443893b4ba40d0afd6c9@realtek.com>
+        d=1e100.net; s=20260707; t=1796672957; x=1797277757;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=73ZsxSf5Gm5Eg9mxgdlplWT4RvdMp3ZytZE2lZVT7Cs=;
+        b=hO5lm4FQB5pDINIDvR8iYSXQwmCdRLgEZdDw4Ghfg4plxuTyhN10bvT/p9zhOkAxUz
+         UtF3hzqUKyV1UDzyPww6dTuWTxyY05SSy6ucGMi5h7o6+cySCL4EgmzYIDlxKOy1+K42
+         2AgO89coUEhAGJ6vt84i2hBenlK5Q0zO0kpo2OTY4qmQqdtSYmDZaRgeTgDHOb2s/qN/
+         bFFhG+OzI1cdfc2Fepsv3Qk8J+MSprYsTC29Fg1LsI7Abf8L6ilZTTfu85U6ZuBjz5gB
+         fEw5zJSdg2tZ5BIkmTb9pvlO1/qJXQPZ83DTSbTnNP5gL3pficVZZlToesaRz4ar/AF0
+         69sg==
+X-Forwarded-Encrypted: i=1; AL+hErFygGSyRVzgo868AZyFaKoJ/kWDGrZfg5no4kYFhE6ApotnTPqIkB60I3V0BJ4ylgy3nuVbUMK0CeoEpcvkaw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHzcgAO0wBJjsEYX3iFlw9nXQZ4nnteW9AbGq2lFqnx8vy58bkA
+	PzvVONC1VrS8ZQYkEbkVYTJALNIDx6kAHvHw8ntiR/Sb69kzUuRRTo369f2VbP0P
+X-Gm-Gg: AZFdTZfbuAPGHCWbAxlely+vSP7g4cKfYyOgjilQSBKBe3n7kKeSrq35qXj5I7iwK2X
+	5N/0EYhftu4omqq+0vWbPjYxLx51x1kfB4nGH22rtYPQsLu8iE+ycVliIzgeDwag3ytkQjGZbr3
+	eAhPm4ISKOFcEeQYGixTH2rJuacSeCOXIrt4SeIUauW2IykfxEOd3t6mqxOUnU5QeJ+uwcLZs2z
+	bllnn5oX6MvlDNksuahJQJUlE1i0xPMjuEpGHM6nVcben0M2SRlJPKU/xRx0wVKBu50Q68plUS0
+	qMDZ1UpVwPJUZb3zmyzU+9e9GnfeY5uAeJ5Ij/81f5sqag97b79g2cUyrjRjmpldZE9pX9F99if
+	g9qJTwnrGoD2AHOX1yTCo9nxJbJhKVFzHRyTaPUGDAs1CnoTi25MMGGz4HEmnyH5nKNQ0N67Yd4
+	KzyatOqrvcQ5FPMfexPbT2keW87DHYeT3oHpWC5mBwmmm8lo5ua8xSrfE8rVX7rVDRVFhnmo0OX
+	xqA/86kZcXgYInFEOltqJJ7Zk7adbYwhBL+aNxjf5wHgNhuM8eE1dUdLuJnjSaCoMNTB2XodbcS
+	VqPysIPsHwP0IwsT+ILkqYaAQYml6p9lh4kx6k4gvtlLmmuSzA==
+X-Received: by 2002:a05:693c:60c6:b0:385:774:fb23 with SMTP id 5a478bee46e88-38752169a4fmr11664092eec.6.1796672957002;
+        Mon, 07 Dec 2026 11:49:17 -0800 (PST)
+Received: from Mac.lan ([2409:40d2:10e5:5fa9:c8f6:b74a:12ee:e81d])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875220c35asm46561908eec.22.2026.12.07.11.49.14
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 11:49:16 -0800 (PST)
+From: Tanuj Sharma <ertanuj96@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: Kalle Valo <kvalo@kernel.org>,
+	linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] wifi: ath9k: fix out-of-bounds read in ath9k_hif_usb_rx_stream()
+Date: Tue,  8 Dec 2026 01:19:10 +0530
+Message-ID: <20261207194911.67934-1-ertanuj96@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <87v755sznc.fsf@toke.dk>
+References: <87v755sznc.fsf@toke.dk>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -107,42 +99,51 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <56cea3c7ecbf443893b4ba40d0afd6c9@realtek.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 07, 2026 at 07:17:31AM +0000, Ping-Ke Shih wrote:
-> Berg, Benjamin <benjamin.berg@intel.com> wrote:
-> > One would be to just not report the information for data frames. The
-> > link_sta will be set and mac80211 just double checks that the
-> > information is consistent.
-> > 
-> > The other could be to simply rewrite it in the driver. That should be
-> > pretty easy to do, at least if we know that the frame was not received
-> > during some off-channel operation.
-> 
-> Thanks for the hints, which I sent following a patch [1]. 
-> 
-> The rtw89 should report frequency of primary channel for all chips,
-> and we are preparing new firmware to eliminate the gap. 
-> 
-> Catalin, could you give it a test?
-> 
-> [1] https://lore.kernel.org/linux-wireless/20261207071006.45778-1-pkshih@realtek.com/T/#u
+In ath9k_hif_usb_rx_stream(), when reassembling a fragmented USB
+transfer, the code copies rx_remain_len bytes from the new skb into
+remain_skb without first verifying that the new skb actually contains
+that many bytes.
 
-Tested it on top of the same wireless tree commit as my patches were
-against, with my patches not included of course. It works.
+If a short USB transfer arrives, the memcpy reads beyond the end of
+skb->data, causing a slab out-of-bounds read.
 
-Thanks all for the quick turnaround time. Sorry for reporting it late in
-the cycle.
+Add a bounds check to verify skb->len covers the expected
+rx_remain_len before copying. If the new frame is too short, discard
+the stale remain_skb and account the drop in the RX stats.
 
-> > 
-> > That said, one could relax the check.
-> 
-> Not sure if other drivers have similar problems... 
+Fixes: fb9987d0f748 ("ath9k_htc: Support for AR9271 chipset.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
+---
+Changes in v2:
+- Added RX_STAT_INC(hif_dev, skb_dropped) to the error path to
+  account for the dropped frame in the RX statistics, as requested
+  by Toke Høiland-Jørgensen.
 
-For the maintainers, would be nice to get one of the patches in before
-7.4 final. I guess the localized driver change makes more sense, maybe
-paired with something in the log when the mac80211 check kicks in to
-help with future reports if similar issues exist in other drivers.
+ drivers/net/wireless/ath/ath9k/hif_usb.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
+diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
+index 7d2f292e20c5..3f1c57453055 100644
+--- a/drivers/net/wireless/ath/ath9k/hif_usb.c
++++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
+@@ -568,6 +568,14 @@ static void ath9k_hif_usb_rx_stream(struct hif_device_usb *hif_dev,
+ 		if (remain_skb) {
+ 			ptr = (u8 *) remain_skb->data;
+
++			if (skb->len < rx_remain_len) {
++				dev_kfree_skb_any(remain_skb);
++				hif_dev->remain_skb = NULL;
++				hif_dev->rx_remain_len = 0;
++				RX_STAT_INC(hif_dev, skb_dropped);
++				spin_unlock(&hif_dev->rx_lock);
++				return;
++			}
+ 			index = rx_remain_len;
+ 			rx_remain_len -= hif_dev->rx_pad_len;
+ 			ptr += rx_pkt_len;
+--
+2.53.0
