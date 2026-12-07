@@ -1,86 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796651791;
-	b=qnCXyvfrB/JLNmv4MYIHNzDfJx/PQRYrWQsX5q35dnqO3GotvUA/GL73IpcNKm08m/6x
-	 snyPLto3Q0Y3s8fn88726NPWQp4JvbPh0j9eK9cUHPewGuIV+7RSeMO0NMiJVBzjGvnpB
-	 q9LOhMGcNUttYOl7bX1rH5PvieE0eVAoS8bmks8TXROYSXp58bG+Gg4FD4OYxsNt2nFmN
-	 ll/UdvpOpNscrGwpDKfcaiNJsiB+AcAFLQgXvck7KziLSGftMUpZomM5c7lEDROu0/j/x
-	 rY4K6uOJdwSuTn1BV+rF4d9w3HK8Q3Q43eeWhRbNfmv9AEi1FidmbMN+LpjZ2jtxifA==
+	t=1796652599;
+	b=un0Rk0RIvIhNieNIlLBlGTyHQvdILN/gZP5R9hSdZc3H0zEuhvVxyNI9nchjNg5fG3EA
+	 LIK3uSAV3SVNP6HrwBcP5zAHqPSTjHqTAtgpIh/Mm9beme9uaT57znkNSxuCJjUjW16Yj
+	 66NH3Z4Xn8AdGwKjOrafYx0ZHxL+EjdpCQvDk8iSznj7spyDSp1b6Sl+E8fP+MzaquyNB
+	 S9OpS2QtQdWkwnHeTxiNF73Ly9o/82ySucgq38wDbNfjJEPUiatO+EJyUOR1g7VoqycPb
+	 3JNPbrnTPiz2qZNzLV43m9pUdFkaZbgoEfIw78P9Fg4Co6m9VYxN4tyWkqKUluDMUMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796651791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796652599;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
-	 Date:Message-ID;
-	bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
-	b=UfRYKHpQjfHYpxdOqMIGVjiz/cufBU6EG0ysJpotGnuQbSkDohgOgKEkyKJE4rSsTvQU
-	 3mar+C+NFfUoplIjSqNfBqe7ilCNmAnvCo0HMn8En2+OB7tbtPQl2O9kqo6dw1gPxRqB/
-	 Nh7uambeYsMUZH07GJ+S3qZLN7ed25YRSzp+nXm3rn3Y9n4qPemRXDKK5T6vd9ZUuV0rj
-	 YCufOqsr0VfuSHeLoWTUjokxkD41/19f+OU9CADRkVcQv0/gnQAxJrvx6m7zR/kiLxJnP
-	 70O6Qxg435diSzVRSI/y32kWGHrisN0z/0WXPx74a06qXS3DjMGwSjyO1Fu5MX2eVrA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1pDwZjyVxlzFzv0Kb27SbNXIh8RIYNu9ucjoi7pQtbc=;
+	b=RbiN1VM5loF/epno8F4Qt6MxxOSWzYdK3NydPEzQ1VRPg4ujOtlNxlxvLDYQu3N+Xw21
+	 2Hwo3766HHh6A0bsxLFf9apzU1LUoFEjTREiOh5Fr+lRAA3dPXRqOo00LitKM2bTUfqX7
+	 UCoHKr7cc57pNhuhUzSeNLzAPTzWjFTw4CYunCcQSC9ORZDr8lriGh6lDE7FdABbvYiVS
+	 R/8o+XDf/+FYmqK/Di1g+l+9DsbZxo07Xl0XcQFtrKv9fWvhZ+/5aqvT4CmMBpAaUmLGH
+	 mo86Ee3M/P5Uw0vLZoTl8Mx5Tw1NNe5VouuLjALB0CkwjKlPVrvtX+LK3GSp9hwuh6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJQzw7NH;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaHexnVH;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682F8606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 13:56:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 682F8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAF9606A681
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 14:09:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEAF9606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJQzw7NH
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f045b921caso22896435ad.3
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 05:56:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EaHexnVH
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so2112977f8f.1
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 06:09:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796651791; x=1797256591; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796652597; x=1797257397; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
-        b=gJQzw7NH3GTsU1mi6XgE5xXIuPbj/PxTUo9kSRDKLgjppN6FcXR6RjZgMtF/Wte09v
-         ydAwec6Rv44UTBFfzBpFdQF5KDzmBKr9ct7ZEysciz1aFUjyiIQ4FCgChNBgv7Wpdcpu
-         X+V+/a5QMXr2nkm8oFOhYv+9H7jUhKkSJ0RikTLDpd8agdacJe2VjNn3YoUVSxWxVdrY
-         NuXY0oeeAv/n6k4fGvZPctdfMzoioQ9SSx6D7tQ5TNXTlXbg00zNdzz0rSexl+z2ZiDD
-         8LRDz36HSoLW6RKs2zQXQ7sgMVYt8NfbrQcG7b/oI4qzsvuQCoXe2Bf5ehASuoYXcsZ+
-         ohSw==
+        bh=1pDwZjyVxlzFzv0Kb27SbNXIh8RIYNu9ucjoi7pQtbc=;
+        b=EaHexnVHu+33A8xkO0ULA9H0GiwCVFZNPH+eZud70MHbEsWqhbuI/RW0DABIUcqZo/
+         am2rMlF+CU2d2M4EuoH5RvmW+gFKB0kVRmHgeqSMkc5nIQNJZLfCDbcptSH4Gowr7I4U
+         HVKP5k/xtDESO0WgOerdnaTYhYRfrLazzi95W14ETmrubY0ys7N1H6giT6Uk3WTvTqeR
+         26VpkT5iluE4PLWgnaKkc3SueLumayiDKxBVCC2EYs2QMvIFsNnIy5s55U/Io5WxowsQ
+         SfmD1Cinep1EOMS/Cev4ZjuUcFnJ80M3RRSHvSGsDyvGJ1NbH0h5zfP0BuzhTnWStFON
+         +IFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796651791; x=1797256591;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+        d=1e100.net; s=20260707; t=1796652597; x=1797257397;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
-        b=hEJYjfVATSe1711c2+UnvsPdE3refsJK+ksfJxUo33wLkBOzNGjT+GXSa5T3JksMWr
-         OkQ5BMQtRORI5rFAnQ6Dxyg3uvLZb6l38xzaHeWrRm5NoX158USJNXPpdktCggUlZ97X
-         UypFgFJbABBqFrTUkK0xBBkOO4Gqy9vFk8UVFcNxbGw+tBDnr6WQpyG4RHU5eZIqimQr
-         N0P6r1RWZOmIOJDYuOpEkf/lzBMIH96AMLuySXLBg5BGkQ8JkwYEAzXUoRVzLnqGSMBy
-         d/g3xVeY2WHZmdXakHUf4aQcPWoE1ZuMLlUiolwNdZRCTGxlrY7QRAOYWRprK/scra1u
-         VlCA==
-X-Gm-Message-State: AB4q+uG9DZIxaeLvvhWeTwdbMG6BgUKdW8wCmzRxlqAnagTDCMW3j6/i
-	3yt7F97GLwezFUjKZAjdan4O+zxOerVGbdWW0hr8APbVcoy8qWwNUgv+/sJoLIBx
-X-Gm-Gg: AZFdTZfnP1aY1zVBdUnjBOsue+LuTDbCFK/wlVBf8CbNYPkk8zmyqGEuTfuo46jFhW8
-	ov/DY7+LVJUUUf5UfIM8o6+6ESTXoqIwZGMvguZM/iHB+oG6GMazm5vE9MkKPqikETjgb6DTLbJ
-	nTJM7KtSFH/SQO9mXYJ3eQ3GV1HijidFS0vl9Rkhd+jahY0XkdJeydcbOFaofpf+QQWfNUIK/VT
-	Ud8jjci7rbyhqaaMINZBfRa2+fcRcM1nh/NmULrR9+qGIWoR91A8+HNVDCn24XRudrYW8nqsSwG
-	e2IGY/w4HMySYPQyl4LbtswyV9Sg+xOiRiOnc+NZOHau2BA/11mx8hiWB07T/INAXs/EVBy2lS9
-	zXGbBbXZtV5PORneObzkhuznrjX8wtnab0yEHibxMCURoK698VJ9HPJ5Ckq7AWfN43GuWtL+dXX
-	No4j4H8ar0CSpR8gMdIH06AFJyGeYoEfsH++XDpmfjg8EhRkkRKYh5R2LONEhEQnHD8T1ygHmdU
-	bRgGz4hevRLHEbOrlK6N3moLJjNtgkMnE50jJiKcl5E60ZQpZhPbeT9YtaXOUslkspJCFA0Nva5
-	hTIXJx2SRq7itsNfZcQVUvg0GyzriMF8lR8YJEi7xQ==
-X-Received: by 2002:a17:903:41cc:b0:2ed:fdb:b37a with SMTP id d9443c01a7336-2f1b9e65cc5mr108812935ad.4.1796651790491;
-        Mon, 07 Dec 2026 05:56:30 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0f1sm51797255ad.30.2026.12.07.05.56.28
+        bh=1pDwZjyVxlzFzv0Kb27SbNXIh8RIYNu9ucjoi7pQtbc=;
+        b=Edk2Y3rTtpHJ8v1FgIAK3BPSjTnfe4tOBK9I33Cpkyc8fhM/Q0TslA+MIxM2aPpp/X
+         5HkakXIxVyVJB8lcTcpKlv7xJ6RgWpuPhXY1lR7UAU0nA+LLHu8GciO9Px7gR6YkTt5r
+         N6UYUTt8kXzdf19NhIQHxSHb01I1sGkcHPW3pm70gJLDJqEnJZHwKt050XoZIF+pxOqL
+         A7SNRaWUtD8F3WHSRryoRf4hR3KcpPn3KQTUyu8474Q+K/zA5pFkEF+vBuIm2sirKjch
+         I0EehwcPy2mUcG28CXfcffZsKVhyN9z+sQkZCN4RPnjGBAyPhPwRm6sJfGqAyJMNqDvk
+         jPvw==
+X-Forwarded-Encrypted: i=1; AL+hErEfB/L+jm8gR79aH4c/54botFga11ZKueupRoGP3tQhnDyP9H6f5oSgIEqTSolVnOFzqm925GQWtusZvmLJQw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0sb630x+i58vcNYGUdPiBJNJaWTTPYifhrWUhI8CIGy3FCmuj
+	XHZpYIjWZZ/NYuaJtbOzXcnX5gd8GZNVH25FyEbz3a3LHEVJqPcuMB19
+X-Gm-Gg: AZFdTZel8tIevWE6K18GmeB6+J0rqDDWH7Sxk5EgpcskoFCy5nEdb9P6YxVcwuq6BWT
+	i8g04u36BV46HfnCiDDp3NujN5xhwBbJCwCNxQVZ/mzxQG6pDcVT5XsqeLojBjai4nWMTULaOAt
+	S1i/4u/UMCAbCzkloCmewipWsII348Gu9iW+eHmQzhAXug8C3xEEWp68R5bkCfexeC9V629mmwK
+	ASp1cDBm1C7SilkRyFOMro8bKY13iB7YLmouxI44bMNGDaOWHO/lSke3ogNAH1ndpG5ot839AK+
+	IJCAyirw50qBQhJeBBSlCNsRpJPUl/bfiWxl64+65CWY53/q3r/QgUEu2iBeEccV2YKj4eJxlff
+	g/GSwSXKX15fE5VZr0L2XwkjPT0UGxrF3SXrM2aA65gt0RnFSdK+2CpjWrVtNWz2jvtEbwGfid/
+	Knbg0vMO6iWrmxMuLT6In7nzaf/iOLGfDFVrLhOwvckEkUl3MsWLDv5bTrR32MeYH0obsEtq7Jf
+	ph0gAMzBH7u9va1vF5xBjnPPKJjkJxOUWBptCNr5ikL7q3Wc22mQ2vye8GAEiZCD1dcQdfMPZ9y
+	2hjcIeiWcgHup1JrBn+xArQkqb5L1sBfSuY=
+X-Received: by 2002:a05:6000:29c6:b0:4bc:38c7:aad6 with SMTP id ffacd0b85a97d-4d1e9c15164mr16099356f8f.36.1796652597108;
+        Mon, 07 Dec 2026 06:09:57 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fc7sm26865163f8f.57.2026.12.07.06.09.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:56:30 -0800 (PST)
-Subject: [PATCH RESEND] wifi: mwifiex: Fix leaks in mwifiex_add_virtual_intf()
- error paths
-From: Alex Guo <alexguo1023@gmail.com>
-To: briannorris@chromium.org, francesco@dolcini.it
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 07 Dec 2026 13:56:17 +0000
-Message-ID: <179665177777.1160286.4794545314522921409@gmail.com>
+        Mon, 07 Dec 2026 06:09:56 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Dmitry Antipov <dmantipov@yandex.ru>
+Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Kalle Valo <kvalo@kernel.org>,
+	Navid Emamdoost <navid.emamdoost@gmail.com>,
+	Qiujun Huang <hqjagain@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
+Date: Mon,  7 Dec 2026 15:09:55 +0100
+Message-ID: <20261207140955.3570885-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <db330161-a4cc-49a6-8bac-9ffbb2203219@yandex.ru>
+References: 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -89,54 +102,15 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-mwifiex_add_virtual_intf() calls mwifiex_init_priv_params(), which
-allocates priv->hist_data for station and AP interfaces. The buffer is
-freed only in mwifiex_del_virtual_intf(), which does not run when
-adding the interface fails, so every error exit after
-mwifiex_init_priv_params() leaks it. In addition, the err_sta_init and
-err_set_bss_mode labels sit below free_netdev(), so a failure of the
-SET_BSS_MODE command or of mwifiex_sta_init_cmd() also leaks the
-net_device allocated by alloc_netdev_mqs().
+Tested on an AR9271 with WMI commands sent to the bulk TX pipe, as a
+device can request in its connect response: hif_usb_send_tx() drops
+them without sending or freeing, and kmemleak reports the skbs from
+ath9k_wmi_cmd(). With your change both are gone, and the real device
+(AP, station, power save, CSA, scan, unbind) behaves as before.
 
-The leaks are easy to hit: dev_alloc_name() fails with -ENFILE when
-the requested interface name is already in use, e.g.
-"iw phy phy0 interface add eth0 type managed" while eth0 exists, and
-each attempt leaks another histogram buffer because the next add
-overwrites priv->hist_data. Firmware command failures additionally leak
-the whole net_device.
+Tested-by: Mehmet Fide <mehmet.fide@gmail.com>
 
-Move the err_sta_init and err_set_bss_mode labels above free_netdev()
-and free priv->hist_data in the common unwind path, so that it is
-released on all error exits after it was allocated.
-
-Fixes: cbf6e05527a7 ("mwifiex: add rx histogram statistics support")
-Fixes: 7311ea850079 ("mwifiex: fix AP start problem for newly added interface")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
-
- drivers/net/wireless/marvell/mwifiex/cfg80211.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index a30fd0c936e1..64f43c35e0c3 100644
---- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-+++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -3207,10 +3207,12 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
- 	priv->dfs_cac_workqueue = NULL;
- err_alloc_cac:
- err_alloc_name:
--	free_netdev(dev);
--	priv->netdev = NULL;
- err_sta_init:
- err_set_bss_mode:
-+	free_netdev(dev);
-+	priv->netdev = NULL;
-+	kfree(priv->hist_data);
-+	priv->hist_data = NULL;
- err_alloc_netdev:
- 	memset(&priv->wdev, 0, sizeof(priv->wdev));
- 	priv->wdev.iftype = NL80211_IFTYPE_UNSPECIFIED;
--- 
-2.43.0
-
+Mehmet
