@@ -1,100 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796683648;
-	b=uUZtgcCXtN1RX5dFkeGA7ft4mZyWmwYig9UmiCQblUD5IEawEw2VJ3yX1Jes9HLeR+G4
-	 li18G10d9IuFlLdrrCjLbCfwJof7Afljea9WvWLrsb9+ZfEObsaxRzlJRj9lIPJYbdKCx
-	 ePWMHOZhqSrouGEZR3eucVMWsTP7ZNu3JS+HmpkgqVsP5fB8q8dnRcJSaQx7dTK6h+boF
-	 CIGcX3xYjh85MVjloTqmmVfD68ju0OnE9T3apE7yQTilDNwlzljH5vA6dS3CMHVxis2N4
-	 hhPVmYim5coE6AqGhP6syMc9xxYCyCfp7EXkSnATWewf6cMMjDud+AhnoscnsB+BjfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796683648;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796683737;
+	b=YF6HTjtNqrlJ6dowQVm+jL+PWtqVh547/jFxDNCQ41GszaCsLdob3Ii7uw1LixEaFSto
+	 KKZfXhFm/yQtDWZxG3HXRzlSHcfVOfTPBrVgVED8eUtMGLjkjxAtbQQZFbwCyZssqF69H
+	 l1trov24i7XAVSnVtb+KmONiGj7eCWGoFIY7wKOyXDS9zN1LqvYDwje4+y4+C5FeOuaig
+	 jMyGslWLqHvkd15HYO/NLGGfZzADd8CNZDluXnof4Ya346dDJS3c+Y+9pkBXkN7cgE7zS
+	 qhYSN7VU2/TU9z2enXmHGbAlffFW9doC8e0np99JjSytu0dTl9wwKmg5A/+3tRm86Zg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
-	b=TqUnSGEGsV5fZqOhuvyZ/7PR2pnyaACjniYnV45bUQGodcHSXPWU0UV0bNqnA/gxrQMr
-	 kKVC3aZOzdpt5H260R/0zTHcQGzl6pDcHxzcxEtZRDgn+SkswsEkxJ6UQqbR9wVDqQWIT
-	 5ZHjB4M0enDib7nssa8zNMCwzgN2qXp6gs2biZDobYrlTi0SjC6h1uzZ3AOcrGtvYSdfX
-	 Vzoz4IIY01zk438KBhEmt17Lpceug0wN/pSiqzdgP+sRg+VaSd+jk1Q00kWzKYmWNL/4n
-	 OjF5xkOZJHy6hjRMuKDfCAGyOqivAFKhb+boRihD/CZ8f4Ggqorl2oFqSvZ46QjfwtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=m6Hr+uCK1NfGsHHF5yBorOaPU39I+z8v64S2L5bxuCE=;
+	b=08jDDdJZWHwErfyhA06Q8JzjXPdQpeyqj3c4gumCg9YnEktQcV85/xAEzFClbZSMY5a5
+	 ZmLjckiOhOjDE7lc0zLo+3OMI31BIbTCNoCvUsB+QQgOm0N3zyfcal5BM73RM3sOwr1JO
+	 nwTTq0lsHtyvdRCkYuPOcNdE69kklGdqp3zLU3ZXzfNb4XL9Zh0bcR4z83bdisFL4wiQD
+	 EyluOQiucKW3uPlcF7rescfmIlE6oDvfNlVXQaLjeoJK0LqG65+6yCmzD0fyQP4+M7HMe
+	 mIewqOcnlxK8Fvmn4atgUivgU9WjZYI3HQPsMjpW1fTBbGE7tVKFVt6iOenFSR+HrgA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C8GExhpu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k4Ur2LLo;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39AA3606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 22:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39AA3606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96040606A686
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 22:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96040606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C8GExhpu
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so5518352a12.2
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 14:47:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796683647; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bJqxfkwu5CvqKgz80pwu1RtlU9zFAvJSdLfCtjODmz+5rP4GsY2gjGzB2sjz4y2UeW
-         ANRckDGeozenewztJOW1nRV5ezxBWiYHGB4WCU0Yw3YXk2VhSB4sMnUvSPvl92mcQoO7
-         FAM62BfGA6C52q155XddmChUsiF1o7nd6sudjYAAbMtj3k/D/REZt+Ki2Ja1d5Ijuo4B
-         BLT0Wy3y69Q/ji8Do0wl5DkuNovuu/i96k+Y9JOZiNIGu/dDvf6MWDLwMNX1nteZmvZL
-         WZfgk3gQ9ZDQsdrX3Z6Fx8MBKbPIYZwS/0S4Nh5UZ3RPUgHlogcpy5ui1EErlSW5vSaG
-         wu4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
-        fh=wrz9pmuQDIaLgcrwptE/0kCOfqnRxO/0KgGDmDgM1kk=;
-        b=BabT+6PmtPcGP1MoXeG2SVutA16sLDu4Q7s/sCaIXdkLVqJwthD4cPo9rsgd7i65oz
-         v/LggNo/42SORut/kymx6ykCubY6+q1PoT+P2+84+CttFnAx6uhfmGKa8K3fKPnyY5Pu
-         aIpR5bK9gKf9a3H2hl7QJG9GSsgUm900yGgY494i5kazkcvpBT/Y3rcDXWQwgS/do8dr
-         aL/pDZuNMywhyN883S+EiXqOAbwDrmqrIefwS46E1YLzdrPGmEBIutx+0cMR16fKDUGv
-         OZ9kLwrtI6LqpMplXO06NOJbDDdVuLlvxJE7YvIM1Az5s2FqCrsu7JxY0F26tz/WilSa
-         WcAQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k4Ur2LLo
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b59dfe466bso4597858c88.1
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 14:48:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796683647; x=1797288447; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
-        b=C8GExhpuzGNuuN3jsUmRmzr8V0UiN7J9FXMDodwGyctiRX9oEamGEV8lu88GBx7MLW
-         6lZwpEYfBpGV5exAf2Di5Uw+ycfwalr2Pb/l2HngrV7A/dt0vWAmucp3od24jHpOx0ts
-         oYbpoEsa1U/YsUPbklFYPDqhgmD1CMQP1SRypzw0pxZdhz/30GOrPSCHBujHE3uUOCPi
-         To3JhmNvD/6EV0g61Fh+9vke7Xr7UvPdb4FxoZUP5AG0906IXba0kHbdFmeYQ9jzsCtS
-         yXS2qAYm8bPB3jGSYUmVEiYYuq416WLh/+/vLdPfk0JOPUFsbcTfmVaxShhnJ8tkzvYZ
-         YSMQ==
+        d=gmail.com; s=20260707; t=1796683737; x=1797288537; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=m6Hr+uCK1NfGsHHF5yBorOaPU39I+z8v64S2L5bxuCE=;
+        b=k4Ur2LLoAVETd4hnj8Z+14UeNGcuWBoU5tMhkx9MqTYc+gPUtP+paAayVFibxZR1Y8
+         pQenIUL/UyW8GZnTz25S6MFKh0ph37zwOgoMoah6YWN0z995rkdfLDLOg1rfClSd0KZv
+         GxCTyJhxWk/EacSvem0ZK+EoA9d1wkxrRUCkI2jIeabIkqeKIONmm9vaNlKXD2VwoANy
+         jX5gZgK1yu4Xba113QLvXLBcoeZMhopNnsx6QAmnJ6KtYz9bmjbKVbGQzgcBL3+rUKoP
+         GiiLtBGOgNrlwGiNEbk50Dd6GmvuwMmY9uWclZdUs2kIqTbnPkykjbir+LMMolFatWe6
+         dmMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796683647; x=1797288447;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
-        b=cpnH/KSlkaHfDFlYdxMj4KkvcLw4/iMlxsoKY6z/oRM/WEo9hIdDZTQ3BebVlpxsCd
-         GapUSZt2TNp8p89VXKjJ5C9y5F7v0j943pUjv/eynXrXtt2FZElYPnl/YSGUpXRhUwxx
-         XrfVsJHktlIBFo8x8BvZq8pSR+/kIVnjNXCYNpMfjfbCUqFG1STPPyxd0d/fA3DhX2sJ
-         8DJ8Y8kswon1REvFbzojilnlERNinQ8DRjQP6kgRzrIDXXyiys4C0G+yOhgCog67J+uV
-         wU/odWJcfoOvuuXaGIAaQikJf/oh/0UHC5/uQPm81crBwDQtPpL7fE80r3Zmb6zsVGyk
-         R8GQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDY2+CqmD+zBoevylsE5AWCna/XTnhF1tanf8fGWLvYv1rs21PioNF9ZwoTWbBLPbuvfSl1eNmZowVSOLd3A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+3VVyrbmk1vNDRdlu1J/4o82QFj3n2UDDeWtqUTBwgDPVFB0n
-	yDn8smVYsmIEUlk4wPCfYixr0XfczLo5/WXE+qfhJXY+8bAGFVYRaDIE0gBK/YGpgZKCGEQMNaL
-	vEfbDAiBabhWmD9jNTl8dryoIkO1CDMM=
-X-Gm-Gg: AZFdTZfgae6CF1LJwmbVJu04QIrUVJk38FNEt+7VcMZp3Ngz2a5o13YLTv0VdLSiD0t
-	qFEiP2yl2g29LULfjNIL9PeFiLWvAAZt+378ruwy/riKXkmnR6IZ8dGq2wF20LwD5iAoqt3kT3d
-	PqgsTjML2q0YpNd11DmRfstBh6dnl0dWbJhZw4jgem10ldKRR0b8/tlWRZLwdgHXrc8UdPiuwfp
-	f49D5QkVoMcgxW2kHHczWBfyCiR6B7AQTdIKY6Ps8WbuVn/xpDjiHLH+4LVPSwIdFerHIRzvNND
-	YjcNJbNGa9cImwnqljVZztl5A+ceRo4Azd93p//ZuHgObw9iKvg/B8UaaAq0p4h8ZvMjaVJ2+sc
-	bl2PRxvj0wteLY7f6y+IH+dqfY83xMUs7D5ajYf8z0q9b2nsEFw==
-X-Received: by 2002:a05:6402:c9e5:b0:6ba:1f45:324b with SMTP id
- 4fb4d7f45d1cf-6bcc1f45817mr5495704a12.40.1796683646516; Mon, 07 Dec 2026
- 14:47:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796683737; x=1797288537;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=m6Hr+uCK1NfGsHHF5yBorOaPU39I+z8v64S2L5bxuCE=;
+        b=QF7hF8qA2Ylw5ZtAWBiniadJ5f4OHk4o3xWyRbLiLuQT+WmW84FBWqJiBQXmVz8+ey
+         J6mOMVoqH/dSAfteQB0e26GB6bIDSeLZEG5Nw1O8sBriObo0jjSqC6+uEpd/mtTAFJzP
+         maGtWhqeVMRqbvSiu6BqDNJoogO65RrC7MahEpvKTfq/+EcSeYXaDgVdHYgJp5V+GG4T
+         DP7wd4FufUeeep9Mx2gg+CGuror+U+jNM51qhd9rXnFezXKEH9/xneFtjmERbA+3nrwG
+         5VLyfIl7/PtUgugr65omraBwipkV4/Ww3f410QUa58oiaxPsjgoql4K3NcrDe02lnbCe
+         P3JA==
+X-Forwarded-Encrypted: i=1; AL+hErHduycjEqEc8eck1/TjPZ/Wf9uyFR96j0UazT6lpXC2WuqLhT1/TPc6EwKKKjznxFi3TWevguCSTQxgXowFEg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z85YMiXWfkY0gk2kqRJxYYanihDmBidx3aMfh0f3GvmQRhoBBOt
+	AEnxjIj3aWmywmMbmJChoYJuYGgY+r8vHRvkSrTn7FrrkP8ZDDZGHOOI
+X-Gm-Gg: AZFdTZc6MN4cgek8ZRa4/fJSoOaLRSLMUYXZqAaGb9oUNbOQU7zObKJy9Hr02sVOUIM
+	p82tDvrReP62YQpP21BbdPwZIMQlRasA0nilHgBY+IAlReCP33C0lC2be1ibfkAFQm/n0YfPHSX
+	XnnlIAPqViiex2QV8+CN8o6Wk0yKLTl8luMnOuEG7HCixqd5x+Q+mSCboyizMQXO6jy4Xai/HJ1
+	qbdEJYWaxZnqMXn1cTRIksRDgivzOcspdsBSlKEdVW0+v/U+gV4VCQsxrJmnbYhjuCySQpP1TS+
+	fiu02vLQNQEj0hXzEGPPZ4teVVh4I1/XACQWwcVI+LGhJvr28fcnkNwtxftu8UYFaVdpLMxHD7X
+	RHT8/iHic2NMWd4wJcC0/eBrRkh3kB5EiEpAVSEFP+vwN6yW4MF8w/lm5nyy/br0jL9T2MRDSY3
+	yPHNnqoUMr96QFmUnlh2O6iLHriBnTRHTuCNCPVyhfdkegjDqHxRsmdHlksvK3bRq3bWQ2i3klQ
+	nobQsEaC53kjBFCfmQq+a1+GHInuIh+9YsF5VVK/StwGTBgHziLjlsNaep3nnSx7ebM9SchnXDd
+	ZwA3eZK7rrA7zygCK4ulyg==
+X-Received: by 2002:a05:7022:6ba0:b0:143:297c:276c with SMTP id a92af1059eb24-1b5d7112baamr17453467c88.33.1796683736485;
+        Mon, 07 Dec 2026 14:48:56 -0800 (PST)
+Received: from localhost.localdomain ([2804:7f0:bf03:902d::31f])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d64706d3sm37904033c88.13.2026.12.07.14.48.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 14:48:55 -0800 (PST)
+From: Augusto Carneiro <gutoohk@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Augusto Carneiro <gutoohk@gmail.com>
+Subject: [PATCH v2] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
+Date: Mon,  7 Dec 2026 19:47:55 -0300
+Message-ID: <20261207224755.76296-1-gutoohk@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,77 +96,70 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204233611.3062683-1-gutoohk@gmail.com> <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
- <2d97d45420c745268ecf7cfa9e5134f0@realtek.com> <179655146360.146859.3058429763273768275@linux.dev>
-In-Reply-To: <179655146360.146859.3058429763273768275@linux.dev>
-From: Augusto Carneiro <gutoohk@gmail.com>
-Date: Mon, 7 Dec 2026 19:47:14 -0300
-X-Gm-Features: Aa3M54rMWHlc6J_bg2vabg6f_dkQbTRTcSDeYVyhwNEkkLbC-Evf4lJT8iiVK6g
-Message-ID: <CAJU9-AodOEGp+h36ZfO0=qkd8Q8wH4GLUy7EgnMTG4J-+RyjKA@mail.gmail.com>
-Subject: Re: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Luka, Ping-Ke,
+On the HP Laptop 17-by4xxx (board 881B) with an RTL8821CE, the firmware
+repeatedly fails to leave deep LPS, logging the following every 2-4
+seconds:
 
-Thanks for the reviews.
+  rtw88_8821ce 0000:01:00.0: firmware failed to leave lps state
 
-On Sun, Dec 6, 2026 at 7:04 AM Luka Gejak <luka.gejak@linux.dev> wrote:
-> Augusto, could you check the board name on your laptop?
->
->         cat /sys/class/dmi/id/board_name
+Each failure can briefly stall traffic, which hurts real-time traffic
+such as video calls. On the affected machine about 19,000 of these
+messages were logged in 24 hours, with good signal (-37 dBm on 5 GHz).
 
-It's 881B as well.
+Setting rtw88_core.disable_lps_deep=y alone makes the errors stop;
+disabling ASPM is not needed. Add a DMI quirk that disables deep LPS on
+this model, matching on the board name as well so that other SKUs on
+the same board are covered.
 
-On the ASPM question, I compared on 7.2.11 without the quirk:
-
- - default settings: about 288 "failed to leave lps state" messages
-   per hour (about 19,000 in 24 hours)
- - only rtw88_core.disable_lps_deep=3Dy, ASPM left enabled: none in
+Tested on an HP Laptop 17-by4xxx (SKU 568B7UA#ABA, board 881B,
+RTL8821CE, firmware 24.11.0) running 7.2.11:
+ - default settings: about 288 messages per hour
+ - stock driver with rtw88_core.disable_lps_deep=y: no messages in
    60 minutes of active use
+ - this patch with no module options: disable_lps_deep reads Y and
+   disable_aspm reads N after probe, and no messages in 20 minutes
 
-I was on a video call for most of that hour. I didn't hear the
-dropouts I had before, but I did still hear some minor audio
-artifacts. They got worse when I switched window manager workspaces,
-so they look CPU/scheduling related rather than Wi-Fi related.
+The problem was diagnosed and this patch prepared with the help of an
+AI coding assistant (Claude Code with Claude Opus 5.5); the submitter
+reviewed and tested it.
 
-So the ASPM bit doesn't seem needed. I'll send a v2 that disables only
-deep LPS and also matches DMI_BOARD_NAME "881B".
+Signed-off-by: Augusto Carneiro <gutoohk@gmail.com>
+---
 
-Best regards,
-Augusto
+Notes:
+    v2:
+     - Disable only deep LPS; drop the ASPM quirk, which testing showed is
+       not needed (Luka Gejak)
+     - Also match DMI_BOARD_NAME "881B" (Luka Gejak, Ping-Ke Shih)
+    
+    v1: https://lore.kernel.org/linux-wireless/20261204233611.3062683-1-gutoohk@gmail.com/
 
+ drivers/net/wireless/realtek/rtw88/pci.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-On Sun, Dec 6, 2026 at 7:04=E2=80=AFAM Luka Gejak <luka.gejak@linux.dev> wr=
-ote:
->
-> Hi Ping-Ke,
->
-> On December 6, 2026 2:36:34 AM GMT+00:00, Ping-Ke Shih
-> <pkshih@realtek.com> wrote:
->
-> > I don't lean to list SKU or not, but the same product with different SK=
-U
-> > might be existing the same problem. For normal users, I guess they don'=
-t
-> > have data to know about this.
->
-> I agree a SKU match could miss other affected machines. The product
-> name appears on 881C [1] as well as on 881B, where Fedora has a report
-> of a deep LPS exit timeout [2].
->
-> Augusto, could you check the board name on your laptop?
->
->         cat /sys/class/dmi/id/board_name
->
-> If yours is also 881B, I think we can add DMI_BOARD_NAME to the product
-> match and cover other SKUs using that board.
->
-> [1] https://browser.geekbench.com/v6/cpu/2934971
-> [2] https://retrace.fedoraproject.org/faf/reports/1296215/
->
-> Best regards,
-> Luka Gejak
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+index d612a6b3a..4eba5f5fb 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -1810,6 +1810,16 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
+ 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
+ 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
+ 	},
++	{
++		.callback = rtw_pci_disable_caps,
++		.ident = "HP Laptop 17-by4xxx",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP Laptop 17-by4xxx"),
++			DMI_MATCH(DMI_BOARD_NAME, "881B"),
++		},
++		.driver_data = (void *)BIT(QUIRK_DIS_CAP_LPS_DEEP),
++	},
+ 	{
+ 		.callback = rtw_pci_disable_caps,
+ 		.ident = "ASUS TUF Gaming A15 FA506II",
+-- 
+2.56.0
+
