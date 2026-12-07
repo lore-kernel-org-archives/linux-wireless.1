@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796628483;
-	b=utSkiK1IO2YNmhArgdPkWGSHABh44O+aE8568AVpvumM+NPVWH9t03VBAd0fXmJE9V3M
-	 HsqPuUy3GsClxvJpOOSQvW8dqs4wSMVV5SzZV0uDbz4N1lTR71EcuT9J69YgYP3t524zT
-	 UGh8Yt3cW3Oc7JpVN3yZaqIEaID6hQXUr6bmTbvsHLOoenTd7qK226XVL7lY8GUrQZB6+
-	 eVetTzPOafCME7cG1nPLZULOjhukKl/oeU8nqlaQ+LG9Yc9+MEA7AolpIYErRd4W4T6DQ
-	 ICqmA++XLRtFp2Ja5/4EwMNjk6nOoBNQQVPRF41EmdmlxS9htOThAVa/W2Idhac2jsQ==
+	t=1796628485;
+	b=tXjlpZmQimznJI0VcT9m+Sx+TbAzsjrkgIrtlDeDHylDnD/AFy9L6Sz/MG4Z29QWHA8B
+	 Xq6/OMc+WffTm8EENNQCcnOYc0cymvC4M0XJAxszr6SAO1LBm6NkiDwMj0QBBQPyGKaOH
+	 YaQ7EK2BPFjXUd+xuhrSUtM+HT7tdAtzDq42jn3C6P9Nq7f8/4lR1TQ/YzZJ5Js4pZXhl
+	 cHBBupJ8MQ0AlvyY9SxQCfgtCgzGwtjVpFWPta44dtumQXwnqJFht4pwqckF9bPJFgOny
+	 DW4mjs5/klsi9GpwFoBW0keYQwv4gvHdYm3+dY2QJLof1Am3uLaQBrJHtEQoyIVI5FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796628483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796628485;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xgZ3qm8pC5qxo/+LnaPJrKmxUuc3f6KwenENUEYTFFE=;
-	b=yKVnffa30eDrvI7MTd4TAqBhBkK4domekLAO7eR9i8pIWjT+5rOedU4aJCfsCXm+4uTm
-	 Gu0oA5/JfPCJICx9Nf1qwHiq2p+sX4hSh+6xujGIJp8DNJIHSL2sZSdHYnnr0GnIQXRUY
-	 HfHJXi9UpikNw5IJrAQXL1xdlLXHLreWUdY9cZz5iUoumsSaiFQK3xpk8Sz5DOsX6z0Ci
-	 Me3YgbbkLj8GuUwZtUtpmi/FoGfgA+I6yJZaz87Us+Ww5fxeZEKRwcBD1O9TU+v7DIcKx
-	 h1WtEGYAVtonN/SXEBpw27JR00ti/f30ktsmWhZlWVy5u81qjChHH3Etv+ZCCOv+WtA==
+	bh=l2MxiZ7J7sAA9fLOrz0qi1p27FTjJTz+zcuVzujoePo=;
+	b=LpP8fSBAE4XzzshEEw+hWxc5U2reVhPZPPp1AZWKfvrQPcXPZhs4ee2gzX3cy1cN7fI9
+	 aV+yJQUnPKenL3Bzwhy6gsI6M1iTpB+aDDUhhIJXY3uYSwvSsVfsHDPa0VSRqwQNnyvTD
+	 c3OIlnn0Zbe0AriFC1xklAGmo7FJf2eRBXXt+taJJPTbBFTV2J60Q3hmGibtfiM8lU7tZ
+	 8fE7qAcs2H6xkStD0EmaJKbQAPQsasFBUUP4Mzx0C+FwLyjHr5QU8hNRHsWyY+n2ujalZ
+	 xF4FAgXKvJuTf/UrVaHatZyqcwK2iQbJTKlMisbKWzmIgODFKnILrrEaxooOuMWixug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PV4xB8+k;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=P7bjQytN;
+	arc=none smtp.remote-ip=209.85.218.51
+Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773DB606A693
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 07:28:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 773DB606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622EB606A699
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 07:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622EB606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PV4xB8+k
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c5336a723adso233195466b.2
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 23:28:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=P7bjQytN
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c516a192844so399473066b.1
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 23:28:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796628482; x=1797233282; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796628484; x=1797233284; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xgZ3qm8pC5qxo/+LnaPJrKmxUuc3f6KwenENUEYTFFE=;
-        b=PV4xB8+kf8mbyZpSPhc6tCPqs44O8q1jU7PkwS74wn9KFXyb8WiCS5IqK7ONGXUYZS
-         UMilOqoozsgzOukvOpnCpWEW/DaKx+OmQFcxLxZ/zSoZ01+zdJ2O2bKeWvwgWuLulW4J
-         W9UQFKX8LbV3pB2n8U7eIgs0JF4aNx16xMiihRfBr0RttpQyt+jiINRkN0UmkQfEKaFU
-         GibpsVRAyRGTPTiwIxzbgW633xKu0QfIr/FxJFytYOuocxy9jjTJiGzIKKh+San4/Xos
-         VduLkCbvyax7FMQDuFhurbf8LO5CO88Cwdqsbvj8Kek6GNDyq0ZwQnumYYDYf3xaQVQj
-         PHSQ==
+        bh=l2MxiZ7J7sAA9fLOrz0qi1p27FTjJTz+zcuVzujoePo=;
+        b=P7bjQytNzssLOb5sBpeUpMhkoWJdN2Rmghji+hYTB8R18/z9lomG+d7FJYYIPTWfE4
+         b/YyG/yt5S7CmBFlju+V4fqfVUqQZDWDXu7oOmoNv3TG7YtI2NjN1Gohw0bv6EjmyMXx
+         K8Bkcl8XDYWNwaEnzz7NX9/JM2hDMhY0zxRdyqZ1fUOzE3vMzRdZfjxk3hpcfa43ktY0
+         SipAu1vSRJs0ADsLTA8oga2bge310wZjj4UTivLmm0xzunQdXYXHz5ksZCI8G5iagBmW
+         7pJfc3dvkbyRY4XsnDYuwBm1XPCH7hr3+nGkAuWdU/cPy2r5VrmG3JSP2aRhWmxoAWWS
+         eFXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796628482; x=1797233282;
+        d=1e100.net; s=20260707; t=1796628484; x=1797233284;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xgZ3qm8pC5qxo/+LnaPJrKmxUuc3f6KwenENUEYTFFE=;
-        b=zkN4iZim0Exob43E/HTWm+qIgMP6bd0khAhWgzSGe6blNhltSOpRXQ41x+VDweSvua
-         roaTKFbDsax6ZPEp80stPshH7GlPeQwY1R3F0iDofkm9DcsmoyT8Zsze5ofo3ypKHOAE
-         FdJqY6GvIBNYfidq4UnH1PzBD+Qh9wRuPagQ2btHkpisX8JIEdMr4DS3qW4jzcwogFd7
-         8ZyszULHdqhaypoFmTo7hKuYbEq5Wb2CmgGcaa6xkWe7yR8WDtQYkLK2DB85qfmYje3u
-         KBZocHmrWGi34UHXekuXA6leTs4ZM0A7n+LnoYgL4xdLKgTH9tdC7TeiEEghgpxqozUp
-         7oPw==
-X-Forwarded-Encrypted: i=1; AL+hErFoQhCAaRS6EIU41O8meCvQV08IzhsdfBhZJ2dS6oioXk1duezPAEyBWr6v+P4chhSaDllWkUZLUivpjEsQ2g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9VWua7TU/u6dlZ3vvG2dkVoR2xXKc87B8axoAwR7XEfrGkuEki
-	M+eAdS7KoF11G1gQeYGQ5uhTDMfBRcBLkBGfWlEqCyseOwneg8u+7mOYVFSmWe/KGA==
-X-Gm-Gg: AZFdTZdlwBTGphsOruEol2PpK4TKuDOvzKs3w3OQBm4YKOxDlWGZ/CStSDvz12ngRis
-	CZln8Ox1cBRq4/2IsilrstxCpQjcgu49iK3GSxamddc/jfleVvYwizxc5fSVh4+0+zC8l8HdorS
-	0C3vcdfvnpSqragT32vmavw6E07Z+uGBtMDp2I9a/lfBwIehJzQdNMYyCBM1k0QAvTxnKALE2WY
-	8NWWjPOxiOCpJgM41gfQAfDUciXatwrkQT5BXYgPxWTA6ARYk1zbE2NhEtEOTlPyCPtpPoU0n/5
-	CbBBVJKYJDmvOiGh85PwirbHBe4fLyMeoHAmDeK/mPnZpN0VL4wRmbR7GyAaSUUj7HNLzUXYkGJ
-	zvxWdN7CxamfePxMI6V5a+z1fXO/tnwlMuQq6WsU8ojtSUljl/Hqq2MEdNm9VTfIFlkVR+ey/1x
-	4a3kMgmsdtJP6STf1b0BS8HYXSLwO8ggB8paWQ9oTI3iQqkdNeIhi6wrN0JkLA3OSiVe4+TRLvX
-	2DGsDotL35VhaK3vlXUFXlERjCXiRDDCrmeQBeJCRYfFiSVPwRMAGK+HDajPoG8GOYrCj/CaOKf
-	nKfW5kynWtkS92qwK4ma3ng+iqZnoEWnUiCSqCeGj422WEmukwpWdyJeUF+l7IlWdEWJBzHGh2e
-	ycgnsw3Zcik5cy6gwf8LzhivZML4K14wUlAuBBVCfYSkdukx85RQVYTnfkiJkciI+CsCmlmu1SV
-	NCb5vuCasebgvMYr1UXiTybR6lsgx9aCNGbi0vzETWPSqFhR21whaNXnHQEqbAXUDHMx1AB2kN3
-	Y58vjEr8B6+Sbo4pmJhUdsXqFZRCDMl4qKn3lj2N3HpoieQenG8oAkAIcGn3gbohTL52ljpkelc
-	JQU+lsua80TsKPDThjQOi4vDMmwnlHUtqP8DQ67LaE0=
-X-Received: by 2002:a17:907:73c2:b0:c52:1b7a:5e5a with SMTP id a640c23a62f3a-c5261ecb316mr549913866b.5.1796628481948;
-        Sun, 06 Dec 2026 23:28:01 -0800 (PST)
+        bh=l2MxiZ7J7sAA9fLOrz0qi1p27FTjJTz+zcuVzujoePo=;
+        b=Ev++5E/PXFxVKyMaGpvA6P1sG5bdk/2GQHkLTG/pbLisL9qiLi5QfGPqu1rNdOOtXF
+         qHqHEy6sSl3XeEUlwCjm+T26tZgp9hv8kGURqk0Gfa1VG7g8PkdDFERRu/3mv3uYwsoU
+         djbyd3+XHH8Q6LuYyjHa/amIxv+L+VvtqnyKZMPdQjLw57l808HBGfhT/vBC8fAmVKEv
+         ReSD1B4WDWHra5+N/+HIpHpID9253PBg79Kq0fkXoRysPUSXk5fp18dbEjrAqcKy8gwP
+         HacbV/0r/tbCHpw9VmkQJE1O5T5pFslaq61fp5EmAALctuwRQK0tNgu1gpitYglMT5ed
+         lSkw==
+X-Forwarded-Encrypted: i=1; AL+hErE+WOy8J9u/VDS1dI7dMzJf8EbqeZyaihPBTz83nXibg56hhMft1HWnm3V9a50LiGsTh6TsEKo8aQ7dnyJkpg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AeQ24uPpWJp1kzkmVOUuuCOHQOepQ6Mt1wlDMRACZQFmL+nQT
+	cyJ4syUijYr1eFGsTGKcet0PWK5NSEPbzU3phBoxFkAuDC3DOj4OMFhSBC4uElkaIA==
+X-Gm-Gg: AZFdTZf3J0YzYttuG8/SXp4AcRlkA61AyoAaxDbnZVWaELhRvhRPfDBkwqvjgn+/f0b
+	oRKSusbJouTvDpK1h78Q2meX6hcT1Jo2B4Igyj1W2PKODitQ2bhdDcZFPKEYv7Tu7X7mVEax5E8
+	tIjlivk1PWX85ldxACcHxSG5S3MFnSc4Si4GOAfu0rwdnaB/Gq1WfBUCAIpJH63UJM05r6sGZPZ
+	K4e4pEl8v43G+dHirT9IVJh586kpCUmIKbp58Qw/TU3WMZpPNwc6H5yBQMb8FPwOFe9kuFP4gDU
+	qXexeC0reh4irnrWSayAlVFW+WlsA56UpIErqMvtrmttbl0LSRR8r043GMa4tfSeaoYThU7K+Qv
+	xyvbD2szU3ZplsUlyV9sMCIDpGdMM25Ixh6igaM75rIEg2BcwiL7CLuoq6OnJYwplN8Nqipnj4t
+	4hlH5vEZlbpGP/iU7cqpyOGaQVauzh7ZImPoSD8760sG7X7Ls7NNEo2CpMixaDtpJt146HB5ZbE
+	bw2cpIgYb7mjdWb1KB3sC/txcGFnNJKs4n1ROk6QgsKClexihyru0NjIK5rOuwD/MyRPQCiSSC7
+	mTFmb0NFGb+KBWOfogNZyV2QKtlAixISKseEz2JSB1xpBlMzpf33CnIjlxMHcLYah/TXehXGLGY
+	t2sL4O7TTTnjtpANuYZi1nzuXF7Rf3L9i7RZQ8aqHbf/mse8zzlY/ef7rSwRpeD0RIHmH/yYx/s
+	NXzdHUM6eKMrXI+n4tJf/oKbuztSpWJtkWIL28ddDm7O2RmKXJeOfbTQahS5CHyYulr+/TzyJ9G
+	7pl7ciLNzap+4Ddf3lp7f23Jbgm1nxQuWQnDRFmVYDgFw7osVFox9bymehPzPrAdYr9T5LmeHIn
+	NFU0/yUhUVztShTWu/GWp5asfhSlqBcWBOeN/jjILV8=
+X-Received: by 2002:a17:907:7ba2:b0:c55:4ffb:cd97 with SMTP id a640c23a62f3a-c554ffbd2bdmr166515666b.20.1796628483884;
+        Sun, 06 Dec 2026 23:28:03 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff0c6.dip0.t-ipconnect.de. [84.175.240.198])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b92b1sm400830366b.6.2026.12.06.23.28.00
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b2b92b1sm400830366b.6.2026.12.06.23.28.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 23:28:01 -0800 (PST)
+        Sun, 06 Dec 2026 23:28:03 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -94,9 +94,9 @@ Cc: ath11k@lists.infradead.org,
 	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
 	Mark Ruvald Pedersen <wabsie@gmail.com>,
 	Rosen Penev <rosenp@gmail.com>
-Subject: [PATCH ath-next v2 05/10] wifi: ath11k: sync a cached ring's new entries once per head read
-Date: Mon,  7 Dec 2026 08:27:46 +0100
-Message-ID: <20261207072751.1536114-6-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 06/10] wifi: ath11k: prefetch the buffers of the REO entries ahead of their reap
+Date: Mon,  7 Dec 2026 08:27:47 +0100
+Message-ID: <20261207072751.1536114-7-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207072751.1536114-1-julius@bairaktaris.de>
 References: <20261207072751.1536114-1-julius@bairaktaris.de>
@@ -111,173 +111,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The REO destination and TX completion rings are cacheable on the chips
-with alloc_cacheable_memory (IPQ8074, IPQ6018, QCN9074, IPQ5018). The CPU
-takes each entry from the device with a dma_sync_single_for_cpu() of its
-32 bytes when the entry before it is handed out, and prefetches it then.
-That is a call into the DMA layer and a cache invalidation with its
-barrier for every frame received and every frame completed, and a
-prefetch issued a few dozen instructions before the load: in a profile
-of bridged downlink at 900 Mbit/s (IPQ8074, one run) the instruction
-after the first load of a completion entry in
-ath11k_dp_tx_completion_handler() takes 0.70 % of all samples.
+The REO reap loads, for each frame, the buffer table entry its cookie
+names, then the sk_buff the entry holds, and after the reap the
+processing of the frame loads the descriptor TLVs and headers the device
+wrote. Each is a cache miss, taken one after the other: the table entry
+and the sk_buff were written when the buffer was posted and are cold when
+the frame comes back, and the frame's lines were just invalidated. In a
+profile of bridged uplink at 900 Mbit/s (IPQ8074, one run) the
+instruction after the table load in ath11k_dp_process_rx() takes 0.72 %
+of all samples, the ones after the first sk_buff loads in
+ath11k_dp_rx_unmap_buf() 2.26 %, after the attention load in
+ath11k_dp_rx_h_attn_mpdu_err() 1.10 %, after the source address load in
+ath11k_dp_rx_h_mpdu() 1.01 % and after the load of the data pointer in
+ath11k_dp_rx_process_msdu() 1.05 %.
 
-Invalidate the entries where they become the CPU's, when a read of the
-head pointer moves cached_hp: the whole range from the old head to the
-new one, in one call or two where it wraps, in access_begin and in
-ath11k_hal_srng_dst_num_free(), the two places that move it. An entry is
-read only below cached_hp, so each is invalidated once after the device
-wrote it, and a line the CPU loaded earlier, by a prefetch or
-speculatively, is discarded before its entries are read: the guarantee
-the per-entry sync gave. The range is clamped to the ring. Prefetch the
-entries two cache lines ahead, which may run past the head: such a line
-is discarded again when the head exposes it.
-
-ath11k_hal_srng_dst_num_free() now reads the head with READ_ONCE() and
-orders the entry reads after it with dma_rmb(), as access_begin does.
-Rings in coherent memory are not touched.
+On a cached REO ring the entries ahead and their cookies are already in
+the cache, so start these loads early: as each entry is reaped, prefetch
+the table entry of the one after the next and the four lines of the next
+one's sk_buff, whose table entry the entry before prefetched; once a
+frame is handed to the CPU, prefetch the first three lines of its
+descriptor and the first two lines of the frame behind it.
+ath11k_hal_srng_dst_peek_ahead() returns an entry below the head pointer
+read last. The table is read for an address only, without its lock: a
+buffer the table no longer holds costs a prefetch to nothing. Rings in
+coherent memory, where each entry read is a read from uncached memory,
+are left as they are.
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v2: no change.
+v2: rebased, no change.
 
- drivers/net/wireless/ath/ath11k/hal.c | 86 ++++++++++++++++++---------
- 1 file changed, 57 insertions(+), 29 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 93 +++++++++++++++++++++++++
+ drivers/net/wireless/ath/ath11k/hal.c   | 27 +++++++
+ drivers/net/wireless/ath/ath11k/hal.h   |  1 +
+ 3 files changed, 121 insertions(+)
 
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index c15f1580bd8ea..06d6bfe15f784 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -3000,6 +3000,92 @@ static void ath11k_dp_rx_process_received_packets(struct ath11k_base *ab,
+ 	}
+ }
+ 
++/*
++ * The refill buffer table entry a REO entry names, or NULL for a cookie that
++ * names none.
++ */
++static struct sk_buff **
++ath11k_dp_rx_reo_buf_slot(struct ath11k_base *ab,
++			  const struct hal_reo_dest_ring *desc)
++{
++	u32 cookie = FIELD_GET(BUFFER_ADDR_INFO1_SW_COOKIE,
++			       desc->buf_addr_info.info1);
++	u32 buf_id = FIELD_GET(DP_RXDMA_BUF_COOKIE_BUF_ID, cookie);
++	u32 mac_id = FIELD_GET(DP_RXDMA_BUF_COOKIE_PDEV_ID, cookie);
++	struct dp_rxdma_ring *rx_ring;
++	struct ath11k *ar;
++
++	if (!buf_id || mac_id >= ab->num_radios)
++		return NULL;
++
++	ar = ab->pdevs[mac_id].ar;
++	if (!ar)
++		return NULL;
++
++	rx_ring = &ar->dp.rx_refill_buf_ring;
++	if (buf_id >= rx_ring->num_ids)
++		return NULL;
++
++	return &rx_ring->bufs[buf_id];
++}
++
++/*
++ * Starts the loads of the reap of the next REO entries, which are cold by
++ * the time the frames come back: the buffer table entry of the entry after
++ * the next one, and the sk_buff of the next one, whose table entry the reap
++ * before prefetched. Only an address is read from the table, without its
++ * lock: a buffer it no longer holds costs a prefetch to nothing.
++ */
++static void ath11k_dp_rx_reo_prefetch(struct ath11k_base *ab,
++				      struct hal_srng *srng)
++{
++	struct sk_buff **slot;
++	struct sk_buff *skb;
++	void *desc;
++
++	desc = ath11k_hal_srng_dst_peek_ahead(srng, 1);
++	if (desc) {
++		slot = ath11k_dp_rx_reo_buf_slot(ab, desc);
++		if (slot)
++			prefetch(slot);
++	}
++
++	desc = ath11k_hal_srng_dst_peek_ahead(srng, 0);
++	if (!desc)
++		return;
++
++	slot = ath11k_dp_rx_reo_buf_slot(ab, desc);
++	if (!slot)
++		return;
++
++	skb = READ_ONCE(*slot);
++	if (skb) {
++		prefetchw(skb);
++		prefetchw((u8 *)skb + L1_CACHE_BYTES);
++		prefetchw((u8 *)skb + 2 * L1_CACHE_BYTES);
++		prefetchw((u8 *)skb + 3 * L1_CACHE_BYTES);
++	}
++}
++
++/*
++ * Starts the loads of the descriptor TLVs and the headers of a frame the
++ * device has handed back, which its processing reads once the reap is done:
++ * the first three lines of the descriptor, where its end, attention and start
++ * TLVs begin, and the first two lines past it. A line past what the device
++ * wrote is not read.
++ */
++static void ath11k_dp_rx_prefetch_frame(struct ath11k_base *ab,
++					struct sk_buff *msdu)
++{
++	u8 *data = msdu->data, *hdr = data + ab->hw_params.hal_desc_sz;
++
++	prefetch(data);
++	prefetch(data + L1_CACHE_BYTES);
++	prefetch(data + 2 * L1_CACHE_BYTES);
++	prefetch(hdr);
++	prefetch(hdr + L1_CACHE_BYTES);
++}
++
+ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
+ 			 struct napi_struct *napi, int budget)
+ {
+@@ -3017,12 +3103,14 @@ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
+ 	struct hal_reo_dest_ring *desc;
+ 	enum hal_reo_dest_ring_push_reason push_reason;
+ 	u32 cookie;
++	bool cached;
+ 	int i;
+ 
+ 	for (i = 0; i < MAX_RADIOS; i++)
+ 		__skb_queue_head_init(&msdu_list[i]);
+ 
+ 	srng = &ab->hal.srng_list[dp->reo_dst_ring[ring_id].ring_id];
++	cached = srng->flags & HAL_SRNG_FLAGS_CACHED;
+ 
+ 	spin_lock_bh(&srng->lock);
+ 
+@@ -3032,6 +3120,9 @@ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
+ 	while (likely(desc =
+ 	      (struct hal_reo_dest_ring *)ath11k_hal_srng_dst_get_next_entry(ab,
+ 									     srng))) {
++		if (cached)
++			ath11k_dp_rx_reo_prefetch(ab, srng);
++
+ 		cookie = FIELD_GET(BUFFER_ADDR_INFO1_SW_COOKIE,
+ 				   desc->buf_addr_info.info1);
+ 		buf_id = FIELD_GET(DP_RXDMA_BUF_COOKIE_BUF_ID,
+@@ -3063,6 +3154,8 @@ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
+ 
+ 		rxcb = ATH11K_SKB_RXCB(msdu);
+ 		ath11k_dp_rx_unmap_buf(ab, msdu);
++		if (cached)
++			ath11k_dp_rx_prefetch_frame(ab, msdu);
+ 
+ 		num_buffs_reaped[mac_id]++;
+ 
 diff --git a/drivers/net/wireless/ath/ath11k/hal.c b/drivers/net/wireless/ath/ath11k/hal.c
-index 98bd9e3f0aae9..e5c35647a1367 100644
+index e5c35647a1367..fffecc077eacc 100644
 --- a/drivers/net/wireless/ath/ath11k/hal.c
 +++ b/drivers/net/wireless/ath/ath11k/hal.c
-@@ -627,34 +627,54 @@ u32 *ath11k_hal_srng_dst_peek(struct ath11k_base *ab, struct hal_srng *srng)
+@@ -627,6 +627,33 @@ u32 *ath11k_hal_srng_dst_peek(struct ath11k_base *ab, struct hal_srng *srng)
  	return NULL;
  }
  
--static u32 *ath11k_hal_srng_dst_peek_with_dma(struct ath11k_base *ab,
--					      struct hal_srng *srng, dma_addr_t *paddr)
-+/*
-+ * Hands the CPU the entries of a cached destination ring from word @from up
-+ * to word @to, which the head pointer the caller just read shows the device
-+ * has written. Every entry the ring hands out passes through here once, after
-+ * the head pointer that exposed it was read, so a line of the ring that the
-+ * CPU loaded before, by a prefetch or speculatively, is discarded before it is
-+ * read. The range is clamped to the ring, whatever the head pointer holds.
++/**
++ * ath11k_hal_srng_dst_peek_ahead() - an entry of a destination ring past the next
++ * @srng: the ring, whose lock the caller holds
++ * @n: how many entries past the one ath11k_hal_srng_dst_get_next_entry()
++ *	returns next
++ *
++ * Return: the entry, or NULL when the head pointer read last does not
++ * reach it.
 + */
-+static void ath11k_hal_srng_dst_sync(struct ath11k_base *ab,
-+				     struct hal_srng *srng, u32 from, u32 to)
- {
--	lockdep_assert_held(&srng->lock);
-+	u32 size = srng->ring_size;
- 
--	if (srng->u.dst_ring.tp != srng->u.dst_ring.cached_hp) {
--		*paddr = srng->ring_base_paddr +
--			  sizeof(*srng->ring_base_vaddr) * srng->u.dst_ring.tp;
--		return srng->ring_base_vaddr + srng->u.dst_ring.tp;
--	}
-+	if (!(srng->flags & HAL_SRNG_FLAGS_CACHED) || from >= size)
-+		return;
- 
--	return NULL;
-+	to = min(to, size);
-+	if (to < from) {
-+		dma_sync_single_for_cpu(ab->dev, srng->ring_base_paddr +
-+					from * sizeof(u32),
-+					(size - from) * sizeof(u32),
-+					DMA_FROM_DEVICE);
-+		from = 0;
-+	}
-+	if (to > from)
-+		dma_sync_single_for_cpu(ab->dev, srng->ring_base_paddr +
-+					from * sizeof(u32),
-+					(to - from) * sizeof(u32),
-+					DMA_FROM_DEVICE);
- }
- 
--static void ath11k_hal_srng_prefetch_desc(struct ath11k_base *ab,
--					  struct hal_srng *srng)
-+/*
-+ * Starts the load of the entries @lines cache lines past word @tp of a cached
-+ * ring. A line past the head pointer is discarded again by
-+ * ath11k_hal_srng_dst_sync() before its entries are read.
-+ */
-+static void ath11k_hal_srng_dst_prefetch(struct hal_srng *srng, u32 tp,
-+					 u32 lines)
- {
--	dma_addr_t desc_paddr;
--	u32 *desc;
-+	u32 ahead = tp + lines * L1_CACHE_BYTES / sizeof(u32);
- 
--	/* prefetch only if desc is available */
--	desc = ath11k_hal_srng_dst_peek_with_dma(ab, srng, &desc_paddr);
--	if (likely(desc)) {
--		dma_sync_single_for_cpu(ab->dev, desc_paddr,
--					(srng->entry_size * sizeof(u32)),
--					DMA_FROM_DEVICE);
--		prefetch(desc);
--	}
-+	if (!(srng->flags & HAL_SRNG_FLAGS_CACHED))
-+		return;
++u32 *ath11k_hal_srng_dst_peek_ahead(struct hal_srng *srng, u32 n)
++{
++	u32 tp = srng->u.dst_ring.tp, hp = srng->u.dst_ring.cached_hp;
++	u32 avail, off = n * srng->entry_size;
 +
-+	if (ahead >= srng->ring_size)
-+		ahead -= srng->ring_size;
-+	if (ahead < srng->ring_size)
-+		prefetch(srng->ring_base_vaddr + ahead);
- }
- 
++	lockdep_assert_held(&srng->lock);
++
++	avail = hp >= tp ? hp - tp : srng->ring_size - tp + hp;
++	if (off >= avail)
++		return NULL;
++
++	tp += off;
++	if (tp >= srng->ring_size)
++		tp -= srng->ring_size;
++
++	return srng->ring_base_vaddr + tp;
++}
++
+ /*
+  * Hands the CPU the entries of a cached destination ring from word @from up
+  * to word @to, which the head pointer the caller just read shows the device
+diff --git a/drivers/net/wireless/ath/ath11k/hal.h b/drivers/net/wireless/ath/ath11k/hal.h
+index 82603a389bb92..45ac2391abd8a 100644
+--- a/drivers/net/wireless/ath/ath11k/hal.h
++++ b/drivers/net/wireless/ath/ath11k/hal.h
+@@ -944,6 +944,7 @@ void ath11k_hal_srng_get_params(struct ath11k_base *ab, struct hal_srng *srng,
  u32 *ath11k_hal_srng_dst_get_next_entry(struct ath11k_base *ab,
-@@ -675,9 +695,7 @@ u32 *ath11k_hal_srng_dst_get_next_entry(struct ath11k_base *ab,
- 	if (srng->u.dst_ring.tp == srng->ring_size)
- 		srng->u.dst_ring.tp = 0;
- 
--	/* Try to prefetch the next descriptor in the ring */
--	if (srng->flags & HAL_SRNG_FLAGS_CACHED)
--		ath11k_hal_srng_prefetch_desc(ab, srng);
-+	ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 2);
- 
- 	return desc;
- }
-@@ -692,8 +710,15 @@ int ath11k_hal_srng_dst_num_free(struct ath11k_base *ab, struct hal_srng *srng,
- 	tp = srng->u.dst_ring.tp;
- 
- 	if (sync_hw_ptr) {
--		hp = *srng->u.dst_ring.hp_addr;
--		srng->u.dst_ring.cached_hp = hp;
-+		hp = READ_ONCE(*srng->u.dst_ring.hp_addr);
-+		if (hp != srng->u.dst_ring.cached_hp) {
-+			u32 old = srng->u.dst_ring.cached_hp;
-+
-+			srng->u.dst_ring.cached_hp = hp;
-+			/* the entries are read after the head pointer */
-+			dma_rmb();
-+			ath11k_hal_srng_dst_sync(ab, srng, old, hp);
-+		}
- 	} else {
- 		hp = srng->u.dst_ring.cached_hp;
- 	}
-@@ -835,16 +860,19 @@ void ath11k_hal_srng_access_begin(struct ath11k_base *ab, struct hal_srng *srng)
- 		hp = READ_ONCE(*srng->u.dst_ring.hp_addr);
- 
- 		if (hp != srng->u.dst_ring.cached_hp) {
-+			u32 old = srng->u.dst_ring.cached_hp;
-+
- 			srng->u.dst_ring.cached_hp = hp;
- 			/* Make sure descriptor is read after the head
- 			 * pointer.
- 			 */
- 			dma_rmb();
-+			ath11k_hal_srng_dst_sync(ab, srng, old, hp);
- 		}
- 
--		/* Try to prefetch the next descriptor in the ring */
--		if (srng->flags & HAL_SRNG_FLAGS_CACHED)
--			ath11k_hal_srng_prefetch_desc(ab, srng);
-+		ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 0);
-+		ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 1);
-+		ath11k_hal_srng_dst_prefetch(srng, srng->u.dst_ring.tp, 2);
- 	}
- }
- 
+ 					struct hal_srng *srng);
+ u32 *ath11k_hal_srng_dst_peek(struct ath11k_base *ab, struct hal_srng *srng);
++u32 *ath11k_hal_srng_dst_peek_ahead(struct hal_srng *srng, u32 n);
+ int ath11k_hal_srng_dst_num_free(struct ath11k_base *ab, struct hal_srng *srng,
+ 				 bool sync_hw_ptr);
+ u32 *ath11k_hal_srng_src_peek(struct ath11k_base *ab, struct hal_srng *srng);
 -- 
 2.53.0
 
