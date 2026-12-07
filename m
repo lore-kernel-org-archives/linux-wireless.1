@@ -1,131 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650646;
-	b=w8AbQHhLlOXTrXJLwpZ3EtMJ6brcx7jhXmsyt9veuSdf4ciO214FdbpiBkhsZrXvC95G
-	 NDhXEPdKjTZAdzBGmqRbKEw76Ll0vgmKr3A0KKbJC6iS+MnIKtlkazcdEwtDwdVQkglYM
-	 PD1UKSMUUzioRNpHi4/QVpdYjWb7uHklOr2Xkg8EC6Mf69kaKMgFhOqseIIN0krKUs8pl
-	 VpjPLt1+vuyDzlyliPJlRbiI6EI5pc0bqrMwsRLrrGbUTcf26nq+vhEprXfapZynQBv9P
-	 igkGJZcZa7y6jtbqLXRLMx5tvFKEwZH075D84/vlTjpY1utToD2/IPHC0Yk+uIMfW/g==
+	t=1796651791;
+	b=qnCXyvfrB/JLNmv4MYIHNzDfJx/PQRYrWQsX5q35dnqO3GotvUA/GL73IpcNKm08m/6x
+	 snyPLto3Q0Y3s8fn88726NPWQp4JvbPh0j9eK9cUHPewGuIV+7RSeMO0NMiJVBzjGvnpB
+	 q9LOhMGcNUttYOl7bX1rH5PvieE0eVAoS8bmks8TXROYSXp58bG+Gg4FD4OYxsNt2nFmN
+	 ll/UdvpOpNscrGwpDKfcaiNJsiB+AcAFLQgXvck7KziLSGftMUpZomM5c7lEDROu0/j/x
+	 rY4K6uOJdwSuTn1BV+rF4d9w3HK8Q3Q43eeWhRbNfmv9AEi1FidmbMN+LpjZ2jtxifA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796651791;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-	b=oe/3H6/cGDZ8w5DdNg2PyxYtQq7ToxIHgcKJMt/sVkXPs2T9BSRE/vE9U5pJQPDVKJPz
-	 J2+1LG9GiyekGRpCDcOySHgvXn3Kd9kfaqs4CDsk3G79ziJopLZ6nhGaBPFjBYuG/hT+S
-	 bt4y74K8haL6r852f6JFiYv7HoiNVNhW78HXQMuFKZ+4bhEny7BtROHJjzurCWMVActLV
-	 bM5BFwVY5l7jln699gJWhPq5mck88vLmJ1BT1aMH2q5rY/ncOX/CQP73t1EgOMj2jsOYJ
-	 6iZh0CG7p7hPFmOKhvhu69ze1W6eb28kJx2WLyoKXoQstzC5PLwp9jMDXWpbgzyzGsg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Subject:From:To:Cc:
+	 Date:Message-ID;
+	bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
+	b=UfRYKHpQjfHYpxdOqMIGVjiz/cufBU6EG0ysJpotGnuQbSkDohgOgKEkyKJE4rSsTvQU
+	 3mar+C+NFfUoplIjSqNfBqe7ilCNmAnvCo0HMn8En2+OB7tbtPQl2O9kqo6dw1gPxRqB/
+	 Nh7uambeYsMUZH07GJ+S3qZLN7ed25YRSzp+nXm3rn3Y9n4qPemRXDKK5T6vd9ZUuV0rj
+	 YCufOqsr0VfuSHeLoWTUjokxkD41/19f+OU9CADRkVcQv0/gnQAxJrvx6m7zR/kiLxJnP
+	 70O6Qxg435diSzVRSI/y32kWGHrisN0z/0WXPx74a06qXS3DjMGwSjyO1Fu5MX2eVrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
-	arc=none smtp.remote-ip=209.85.219.45
-Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJQzw7NH;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87062606A332
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87062606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682F8606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 13:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 682F8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
-Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921d59aa5d2so25644736d6.0
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJQzw7NH
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f045b921caso22896435ad.3
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 05:56:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
-         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
-         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
-         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
-         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
-         YYmw==
+        d=gmail.com; s=20260707; t=1796651791; x=1797256591; darn=vger.kernel.org;
+        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
+        b=gJQzw7NH3GTsU1mi6XgE5xXIuPbj/PxTUo9kSRDKLgjppN6FcXR6RjZgMtF/Wte09v
+         ydAwec6Rv44UTBFfzBpFdQF5KDzmBKr9ct7ZEysciz1aFUjyiIQ4FCgChNBgv7Wpdcpu
+         X+V+/a5QMXr2nkm8oFOhYv+9H7jUhKkSJ0RikTLDpd8agdacJe2VjNn3YoUVSxWxVdrY
+         NuXY0oeeAv/n6k4fGvZPctdfMzoioQ9SSx6D7tQ5TNXTlXbg00zNdzz0rSexl+z2ZiDD
+         8LRDz36HSoLW6RKs2zQXQ7sgMVYt8NfbrQcG7b/oI4qzsvuQCoXe2Bf5ehASuoYXcsZ+
+         ohSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=gFtPqjmv3KWMhCW7wgLZvLvxrVQnpjcLErdqlZY8wnqbpYApeffdBReM//miXW1bVq
-         CkX2RRFtUmeysMKw1hZWsB0ZdAbAdiboKNZUG55G46n3NvlpO2pCyDaD3NDtbLZKq/eA
-         QP7SwFrXEIaVGT9fJZSKwhDhbD6ZN914A7T4dvymi9A8OoyvtFofE/9YIdc1IqRmKxaS
-         l3VdHPG+k32sj8CeFLwSQqhUvJkpEA3Wy9ORvnqCNwdw/gXkjkK6QYMaiZcmY0QfjQh1
-         jRlMcl8AOB64DHJ6wsi7D+F2Q08jSmI9mZtbE3Ll2JOOoYjywU55wpWLFg1BVv+F7FZt
-         sV4w==
-X-Forwarded-Encrypted: i=1; AL+hErEMl2gNmm3iq3AVM4nBNkIjWVUJI93XZgthHFdi8aXd/YnhqLlMNqeDPlkmq18faw4MruwkDSKG4pZ5+gnxCg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFB5lRulrVPKvSHFudh2KfBBwLE/FucOczLyk22F0z1O5dIlwoY
-	3sFwrscmf1xBlM8wnioPONgD0ngBgy/1l/ynHdvVPVD7KPMSYkP5yPzgROhgxPDElVE=
-X-Gm-Gg: AZFdTZcqe9tnikE7W+5xXs3zpTEJMpVUe6BWPLAZngaeajCwCHpvZWd3zBcLoBx/O8w
-	suf8sjb/A/hlFnAAAJ9Cl67Mq4l3rbf5CIOAhuTaoGfL3AnhzVLvWLskFRgP2/dcDw+i4QOfkRJ
-	g/4w+kAn6OKByaNkczQjstNZRr+DMO5fk99KnQUiM8AyINBkW0xuSLZx2vVd851K4/4aACPMcMv
-	4i0fBlq2PQWJT8pKkRO/pnEiVlHZCe8Aylq3vNvYBJO6y4wf7j7T6R+OViY8PTOx+KWqersuZSP
-	ysdDA3kHX1FFqk4OmFVHbiMmChPaFbs/B15aobPODoEVNHzWaqV/Y6zVIIiYVNSt/bCrJIt2sm5
-	PydR8xMhE7rIBb+tV1P3L1s65vS8P0+QLFycHo0c6SNPOUN8WYRcqRL4SFc5IbPitE23E7Adauy
-	bMHzU+hslmWwBIemDTIEyy/YWVfVqr8cLcTob5yGoSd4vgl7CEShcC3/Kd4qNoN4BCeCQJguoQA
-	sNAXtvSp+cSSI0kOSz3xOdfs+cDF+wK09ncssd50dUmw/tE9kIawCWBUwZuKuNqucRNNee95dyL
-	A29Z0+J1xOxQvvVHbBXczcjUgU7HA2cE+RqyPaWQTwdZfYJkwpNNl9cjqi2cOGQpN4GKfBZg37v
-	wxRAoEb3SBtzdGMSVfWDY5Tc3R68pIdQ=
-X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
-        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
+        d=1e100.net; s=20260707; t=1796651791; x=1797256591;
+        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2oD7tWS20iiOE1c0sIT8FK8v6EjyQTHHNx890WV6Zrc=;
+        b=hEJYjfVATSe1711c2+UnvsPdE3refsJK+ksfJxUo33wLkBOzNGjT+GXSa5T3JksMWr
+         OkQ5BMQtRORI5rFAnQ6Dxyg3uvLZb6l38xzaHeWrRm5NoX158USJNXPpdktCggUlZ97X
+         UypFgFJbABBqFrTUkK0xBBkOO4Gqy9vFk8UVFcNxbGw+tBDnr6WQpyG4RHU5eZIqimQr
+         N0P6r1RWZOmIOJDYuOpEkf/lzBMIH96AMLuySXLBg5BGkQ8JkwYEAzXUoRVzLnqGSMBy
+         d/g3xVeY2WHZmdXakHUf4aQcPWoE1ZuMLlUiolwNdZRCTGxlrY7QRAOYWRprK/scra1u
+         VlCA==
+X-Gm-Message-State: AB4q+uG9DZIxaeLvvhWeTwdbMG6BgUKdW8wCmzRxlqAnagTDCMW3j6/i
+	3yt7F97GLwezFUjKZAjdan4O+zxOerVGbdWW0hr8APbVcoy8qWwNUgv+/sJoLIBx
+X-Gm-Gg: AZFdTZfnP1aY1zVBdUnjBOsue+LuTDbCFK/wlVBf8CbNYPkk8zmyqGEuTfuo46jFhW8
+	ov/DY7+LVJUUUf5UfIM8o6+6ESTXoqIwZGMvguZM/iHB+oG6GMazm5vE9MkKPqikETjgb6DTLbJ
+	nTJM7KtSFH/SQO9mXYJ3eQ3GV1HijidFS0vl9Rkhd+jahY0XkdJeydcbOFaofpf+QQWfNUIK/VT
+	Ud8jjci7rbyhqaaMINZBfRa2+fcRcM1nh/NmULrR9+qGIWoR91A8+HNVDCn24XRudrYW8nqsSwG
+	e2IGY/w4HMySYPQyl4LbtswyV9Sg+xOiRiOnc+NZOHau2BA/11mx8hiWB07T/INAXs/EVBy2lS9
+	zXGbBbXZtV5PORneObzkhuznrjX8wtnab0yEHibxMCURoK698VJ9HPJ5Ckq7AWfN43GuWtL+dXX
+	No4j4H8ar0CSpR8gMdIH06AFJyGeYoEfsH++XDpmfjg8EhRkkRKYh5R2LONEhEQnHD8T1ygHmdU
+	bRgGz4hevRLHEbOrlK6N3moLJjNtgkMnE50jJiKcl5E60ZQpZhPbeT9YtaXOUslkspJCFA0Nva5
+	hTIXJx2SRq7itsNfZcQVUvg0GyzriMF8lR8YJEi7xQ==
+X-Received: by 2002:a17:903:41cc:b0:2ed:fdb:b37a with SMTP id d9443c01a7336-2f1b9e65cc5mr108812935ad.4.1796651790491;
+        Mon, 07 Dec 2026 05:56:30 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b791c0f1sm51797255ad.30.2026.12.07.05.56.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaYuC-0000000HZtm-0vp5;
-	Mon, 07 Dec 2026 09:37:24 -0400
-Date: Mon, 7 Dec 2026 09:37:24 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
- through sysfs
-Message-ID: <20261207133724.GM1074888@ziepe.ca>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
- <yq5a33s9pogf.fsf@kernel.org>
+        Mon, 07 Dec 2026 05:56:30 -0800 (PST)
+Subject: [PATCH RESEND] wifi: mwifiex: Fix leaks in mwifiex_add_virtual_intf()
+ error paths
+From: Alex Guo <alexguo1023@gmail.com>
+To: briannorris@chromium.org, francesco@dolcini.it
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 07 Dec 2026 13:56:17 +0000
+Message-ID: <179665177777.1160286.4794545314522921409@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -134,48 +89,54 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
 
-On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
-> Leon Romanovsky <leon@kernel.org> writes:
-> 
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> 
->  [ ... 249 lines skipped ... ] 
-> 
-> > +static ssize_t trust_policy_store(struct device *dev,
-> > +				  const struct device_attribute *attr,
-> > +				  const char *buf, size_t count)
-> > +{
-> > +	int policy, ret;
-> > +
-> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> > +	if (policy < 0)
-> > +		return policy;
-> > +
-> > +	ret = device_trust_set_policy(dev, policy);
-> > +
-> > +	return ret ? ret : count;
-> > +}
-> > +static DEVICE_ATTR_RW(trust_policy);
-> > +
-> 
-> Should we have a bus-level callback here? For example, for a PCI device
-> in a confidential-computing guest, the callback could reject a
-> transition to the fully trusted state unless the device has been
-> accepted through TDISP and is in the TDISP_RUN state.
+mwifiex_add_virtual_intf() calls mwifiex_init_priv_params(), which
+allocates priv->hist_data for station and AP interfaces. The buffer is
+freed only in mwifiex_del_virtual_intf(), which does not run when
+adding the interface fails, so every error exit after
+mwifiex_init_priv_params() leaks it. In addition, the err_sta_init and
+err_set_bss_mode labels sit below free_netdev(), so a failure of the
+SET_BSS_MODE command or of mwifiex_sta_init_cmd() also leaks the
+net_device allocated by alloc_netdev_mqs().
 
-Why?
+The leaks are easy to hit: dev_alloc_name() fails with -ENFILE when
+the requested interface name is already in use, e.g.
+"iw phy phy0 interface add eth0 type managed" while eth0 exists, and
+each attempt leaks another histogram buffer because the next add
+overwrites priv->hist_data. Firmware command failures additionally leak
+the whole net_device.
 
-It is a weird choice, but there is no technical reason to prevent a
-user from selecting that configuration.
+Move the err_sta_init and err_set_bss_mode labels above free_netdev()
+and free priv->hist_data in the common unwind path, so that it is
+released on all error exits after it was allocated.
 
-Realistically there won't often be a difference between adversarial
-and full in a CC VM unless there is special driver support. There is
-rarely a vIOMMU in a CC VM, and we already have forced swiotlb
-protections.
+Fixes: cbf6e05527a7 ("mwifiex: add rx histogram statistics support")
+Fixes: 7311ea850079 ("mwifiex: fix AP start problem for newly added interface")
+Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+---
 
-Jason
+ drivers/net/wireless/marvell/mwifiex/cfg80211.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+index a30fd0c936e1..64f43c35e0c3 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
++++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+@@ -3207,10 +3207,12 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
+ 	priv->dfs_cac_workqueue = NULL;
+ err_alloc_cac:
+ err_alloc_name:
+-	free_netdev(dev);
+-	priv->netdev = NULL;
+ err_sta_init:
+ err_set_bss_mode:
++	free_netdev(dev);
++	priv->netdev = NULL;
++	kfree(priv->hist_data);
++	priv->hist_data = NULL;
+ err_alloc_netdev:
+ 	memset(&priv->wdev, 0, sizeof(priv->wdev));
+ 	priv->wdev.iftype = NL80211_IFTYPE_UNSPECIFIED;
+-- 
+2.43.0
+
