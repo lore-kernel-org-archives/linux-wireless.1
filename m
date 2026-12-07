@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796665287;
-	b=xUI9i5NoHoYz1tgyRi/VThvDAs3vw/nisLy2PfOVOx7ab2/3dSoBy+ckFLai02LiRRhn
-	 N8PYyC6g5GZtWWOe2VVMLI7d9Vldl+ev9/N5Cxnb14V7JUplruB28LNETO2CCigT517A2
-	 qnnHfVkyfNeLaWSUQvLbntaKyAYwEUX2nnVi9/hpPhp43ceuXJfGgHhKHs9/wKcsxQ2uB
-	 W4uaIkSB9/p5kFXVZsv08uoaVMW8nqOrgYllVQXPb/m37YgYomSqcOyr3xP8U6ns+LZto
-	 +P1ha8T9So3kVyBqz1RCWgPbd5q+Zwvbw35vKR96rwrXlSZtzfBhWvgsPRcmW0BxAWw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796665287;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hvf0+AXnlXvIkmzyUiQTReUIYtjd47J5aBsyh8MFTDQ=;
-	b=w+1yaXaoTXHT5V1pYYEC5/jK2u6R6h2fu9TdN6g960UaI1Nhos1JvJKqOF/KT+xffn6A
-	 3ofmb3TCb9xd6ixt8YYpUkeT0h9m6wu/bG8g12CTqXAN6ZkzUvaIGeaOeKj4GoF3/PWfV
-	 lB9y52pVkd8ViG7ZvbnSsS2fXA7B9Rmqrd2/FJM4WzubRPHkMPhtKOL3cZFxIZ8QI0VHa
-	 YnpLZDE4hYVbdTA/c0sCPZs6FOlJzh021ByboSKcCT34qR+b9CJw/eP5A+UuCnHOC/110
-	 wgRtuPDv4fGOsqTy7yny66Es/Rqjd6/6WE+74PilKjRzlXwPT6MSUS4narW4jX4+pUg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuenE5na;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60695606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 17:41:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuenE5na
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796665287;
-	b=Wca+JuHAdZ3i+iP/NW9hjzAuAlYFmsMO084SaBXMaIECqQZs58wDN4f7VBKQ5NPeUBbV
-	 Y8hx1PzP8nVaGME0SpksiW/TgrhQTNgToGkOpOGDTBaHWKa5UIrnrnayKCfXvOQmbNl3o
-	 QSNnMDBHxNCAdOOB8ftsNuyF74mSeKNjJ9wvl/02wiM7UYL3Fr+uJo5h2gaUDhq2Uj4QM
-	 njjmkmJEwJiXazSo5DepaAHQz3BWURD2M7EyVFbUwOfnIWUUc7A3cVScVnSRdMR3t8Ge6
-	 /AlZAHyLyMgSDKrtTNSPBxffM5WEuiE8IPaD2QZgUxMLAI0Rdu6Uj4o6i1iajegMhEw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796665287;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hvf0+AXnlXvIkmzyUiQTReUIYtjd47J5aBsyh8MFTDQ=;
-	b=ss2dkIzL1daKmR7dqBeXXvFa84/3VkNgoAZ2g2Ob36PCwCaYKquZQ8qfc+huMSZqhpVT
-	 0pZO0zAnDZ2D/4INplOJgaFERSuC2X4uvuEMwOQPtZfzoCEIkOSRzJTI6Nc3cEzxa8T83
-	 gmPPkEhgPQbLuLZTy+lF1QOKR7WLNemMGdNkTJeGbeINVKPlh/xLPnDDKWcta/q6GcWNT
-	 noVXoPiRyx4cNBD5PoVMk5rQ3DcfmMa2jhI+gpqXyZKlZLTJQTuyI0k9S6gT+9rR9X/iy
-	 RuUJ7E7bcYuB86TMgZopY+y5tS+np2by0gzG9jjCMu6AWKFdpQh7QwmwuW88vptBtbg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796666615;
+	b=Go3OdAPQcEj/6375vSLFG+tqXEz3T1NE19/KX39t6ObIVKS2377umyc5JAr+K0WhonCT
+	 jkvK23QsWMDER7i3xPPSRinHKiHy5p/eh0wmchUFOeNEmAeYFBVuksznvZU9/3u665gUh
+	 bWMgjF3/8zoCancFQ47u8jwAL+Hc/58vMNxeCF1sD1/YaQ5okBMeputXk3y0hNWgsY52E
+	 Z8+jeDn2dWj8vNMmPe3wqrnIt0TbJqWWKPvTaYY9191vV4yMEUq7tVPL4YabxjHne3kew
+	 eRU9PjOLIVS802dYbNyzJFqkpQwpWA6ZQdby3Y8sOqy454SKpSm1354Bx0vmFziD1UQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796666615;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
+	bh=cUiOqg5tQng9hNcvoLNwMlUk5WLPKUYM8OWgb6jawG0=;
+	b=SWGyoIhc8BWUa6k6oVhfCF5n6NOJtEgcbc1VndvbjGr9C1H7hcsF0KdjxhKxo4gDOwh0
+	 DXa0H4Eh7d4OsChT2Vq53DHYI7qXIOsiZoxnghZSTP9CWurqg5FYnUCtM1voovpTWg0r7
+	 UbidyMiIZymuP3m7tlCXs4BYRhqjNEtgYyHPOYZ/JJK9DDf6U3+frbA5QhRHCdZpuK4XH
+	 Atv48eMtOvY6wzQ9nxvuZfeEEtH1er3SXya736p9SaEbrE4FYhFEMElvdl50QZlzRg/ON
+	 CK3czxLGrTbPbzK0269KaxfcpPVXcp0tbdRtUzMJaYQmjtv1r86vfoQEvWpfpkVh9VQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Ny+UP1wl;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AE0101F00A06;
-	Mon,  7 Dec 2026 17:41:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796665287;
-	bh=Hvf0+AXnlXvIkmzyUiQTReUIYtjd47J5aBsyh8MFTDQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=LuenE5naFzwP3rYjD/NU/9hb8oIebcU1EnxO9sfpvBwMzWGzs990X+Dl/lmBK+eMs
-	 MzmL28w2lGKGybVbAzCYotrMIQrZ6gEbi026cDBMGlitCGoNTTi367+7tIHqOFni9W
-	 68p/8J9/ns0CFWzeqZniFB1LuSedrH8262Q/PMsQ1eienjw3EZdIsk3tnOJqTMqc8c
-	 tOSrPkivfcyyxEBvCW0mFbcEvtoUJ2/BM6XXYdG+EoXKzylJw4+Py8UhrSzJhRfPHU
-	 87aFCGZjadw3Wa0GPn7pDruCUaXylB27pGBES3hc0biwZkzK6HDC5cTRcUR+IpwgY2
-	 lelAEhQirtAbw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0C96650E52;
-	Mon,  7 Dec 2026 17:41:26 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 11:41:26 -0600
-Subject: [PATCH ath-next] wifi: ath12k: decode the 320 MHz bandwidth of the
- HTT PPDU user rate
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9BC606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 18:03:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Ny+UP1wl
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so23716785e9.3
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 10:03:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796666614; x=1797271414; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cUiOqg5tQng9hNcvoLNwMlUk5WLPKUYM8OWgb6jawG0=;
+        b=Ny+UP1wlQojSf875Y2dmnz8mQhRSqgptNLttAd3z8QkjCLQy2Cyx9RDwlXsDIjIxcm
+         hFRcovHp/Es8Lv9kiBk4V3HY4tzYP3jMlY5VP3ezr/aMpUiikHGK7UITEYpjUKKvBLXx
+         1AKYOsPJ5Fd7AyA5uSIk4xTovEtulLHhRKl1zMUqsOBEF69xrfnpfRvr1hRt1sdZSeM9
+         ZgVbL7CL80KHYQ0t4TpIfjNcN/Dp3xx7pKQBKSfQdklWlMJqt3BJumsbzZdrCPBpSxdS
+         aqqf5AVd6fJaAefCbJjjSQhcldFJf91JxQIT9nBlxbnP7rd99SObs8JPp8gJ/dKMsEfg
+         ytJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796666614; x=1797271414;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cUiOqg5tQng9hNcvoLNwMlUk5WLPKUYM8OWgb6jawG0=;
+        b=wMeJrArnccXbtKSfmn94j0fBX9dL+b+mJygyI3A+5gW+9xpxT1/pf261j9d44+QDrQ
+         L/2Kz6O5YQNGrRir28Qcx6i8WVvLaI9AxrBRr6dFPLxgY621xiGy/lIf+JFyIDwD9jJz
+         1yEklMUt88juoDBLgsm+akgvu1DBz8uoZv+MshM9QMaFFIahyx9PK/cQG9rqTGt9D5Bf
+         8wtRv5ugInoCoKRkfR5EMAlikCe/rO2S6C7cx8mQxglrMRwkFHEr8+XFmlpKPMlPMYh8
+         N2CFNCGM2TJ3kdxUT+RbEgaFtmI767wrUKPrTf2QV0KtajqmZXu9sTPjoe+qJshybvC/
+         E9Gw==
+X-Gm-Message-State: APuU4Z+vi0VAtOeQsjhtBsqJ4WzmOkzYYkvGX0G48MoA6ZizVAv++W1i
+	6Ts/+XFd++z0M+UVwXVhBqQS7HMmwZR+mFhHuckcGMyyp6UAHCbqjcA6FV9sPcNk5Pc=
+X-Gm-Gg: AZFdTZcMfT+eZ6+JQDFRRk8iddmmqB45lw7IXDVJfXAC3p8qqSL/1uRKSyBiLa/EgF4
+	5ywfGXW7rkogJTKkYqRiLZD1D1bQrBJuSiaFJVu0Bim6BVxkQb7YZcJxsHpmVDjAKFKdTqGfk3p
+	CKSeib8mu55fzACv0TU8eH7NsIHVxx/yNnOFNrDN/8vHdCVQjYtMQ1VX1dH2pckn2QH9zqu3fwk
+	IH7BbIOjay312W1+reHdrRFr+mU1rZcjNXBkzWZv/cmFSdpTn0H/C7A7tXENOxn2YCRclT39ytp
+	1ET9Ay+S2ScOvoo8bLAwREY+did1DQj+d27PaSNqGHrjwvJXqcc7pR518LEeypzkt18RwDE3lDP
+	+DzJ+dkyB/n9VQjk7uMWFsyK5Zcs2Z9ZDLbRwap4T2DJN9tESKGr2v3GMmVRJavjzCYizahSqml
+	4XYwbHdvsM/ZCElixhiJL+e+DpUVaQrMsjZVoZtn7Z+b6SL5yHwG/ZMmV2ZAJvYgTgOEOoGdpam
+	miIJZyhKjvQ1DUTJ/gdIH6CmR/7VJsu46aFRu3nvWMrQGYsYhQ/llrZQc6+Aje3eghBPzy7xfxi
+	7KhJa6WK5uVAPBcdXFr2obzZncs+flmk1YQIZ61+NnXzKX5APswKlgeRzguKjU0s+L7MZ/Fm4No
+	P
+X-Received: by 2002:a05:600c:a55:b0:4ba:7e6:53d6 with SMTP id 5b1f17b1804b1-4bbeb91331emr229077565e9.33.1796666613749;
+        Mon, 07 Dec 2026 10:03:33 -0800 (PST)
+Received: from localhost (ip-005-146-085-079.um05.pools.vodafone-ip.de. [5.146.85.79])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bc06bf5256sm6221085e9.12.2026.12.07.10.03.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 10:03:33 -0800 (PST)
+From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Cc: linux-wireless@vger.kernel.org
+Subject: [PATCH] wifi: iwlwifi: don't include <linux/mod_devicetable.h>
+Date: Mon,  7 Dec 2026 19:03:22 +0100
+Message-ID: <20261207180325.1273226-2-u.kleine-koenig@baylibre.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,140 +94,47 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-ath12k-320mhz-user-rate-bw-v1-1-3fb9108d93db@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMXvFmsC/yWMQQrCMBAAv1L27EKyahW/Ij2kyWpWMUqS2tLSv
- 7vqcRhmFiichQucmgUyv6XIMynYTQM+unRllKAMZKi1ZCy6Gi3dcUvmEWccNMfsKmM/4j6QD46
- 4PRx3oINX5otMv/kZtMPEU4Xub8rQ39jX7xvW9QM0SbHTiAAAAA==
-X-Change-ID: 20261201-ath12k-320mhz-user-rate-bw-5d2cda2e6784
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Sarika Sharma <sarika.sharma@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796665285; l=4579;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=CBnQLOtuwBzgrsmBYGJXjSpGZKVQO0sRMu0F9HPAr/I=;
- b=Iw1ghNWfBXRHkDitTvUseFNiajTZhcZkHd9LsVIjQpyUgJrP9ubXFU0kL6CzHGHjhpoFj9AXs
- nigNJGGsRWNA+ljffofX5DfuoyCvhpMy1PCVxtWzAm1E/AkSV7cr19u
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2244; i=u.kleine-koenig@baylibre.com; h=from:subject; bh=YEU5tDYB6ZPeYr0xtnPHepBflj1B9LJzU9nzyv/IU1A=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrFvTuhRU2ddM2IMwFOPuPNBcQnmPidgyPEv3Nv XF3iZrhDcyJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCaxb07gAKCRCPgPtYfRL+ TsBFCACi+rg7CHjxnAZYsuHEHmch2+HCjsJ/WTN4goNzwNPLgC45VgOIvoR9NJmMtls0AbG3X28 gHCAlvxAmaiVpctKR5714JSoTuyusywh+8OufryGNU5943EfRnkbBYbxHYGTbFi14QS4ah09OEv DAzJo406floS7q8ZzBW9CMyP8kw8Qfze/XXypgZqvw+De/hUf2+Fj9flzlvz28Ep0EOOstnSKPM ay3+F9hOumjApxSfhjerJ6byXuLsbRIsZHMaGu7C1aTeH9dH0wB5VazuJKtbcDE2noK9ybNCO18 E8GWVEbaFm7kILm/m9QD3nHZIPl8jJz2RiXBibeF+Bnb/a96
+X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
+Content-Transfer-Encoding: 8bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+From the various *_device_id struct provided by
+<linux/mod_devicetable.h> the files below
+drivers/net/wireless/intel/iwlwifi only a small subset is used:
 
-ath12k_update_per_peer_tx_stats() turns the bandwidth field of the HTT
-PPDU user rate into enum ath12k_supported_bw by subtracting 2. The
-field holds the firmware's enum HTT_PPDU_STATS_BW, where that works
-from 20 MHz (2) to 160 MHz (5), but 320 MHz is 8. The result, 6, is
-not an ath12k bandwidth, and ath12k_mac_bw_to_mac80211_bw() turns it
-into RATE_INFO_BW_20.
+	$ git grep -ohE "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxiliary_device_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_id|css_device_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_device_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_device_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_device_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_device_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_device_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_device_id|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_device_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>" drivers/net/wireless/intel/iwlwifi | sort -u
+	dmi_system_id
+	mei_cl_device_id
+	pci_device_id
 
-The TX completion path also writes the peer's TX rate, from a
-bandwidth code of its own that it decodes correctly. So the TX bitrate
-iw shows for a 320 MHz EHT station switches between the right value
-and the 20 MHz rate of the same MCS, such as "286.7 MBit/s EHT-MCS 11
-EHT-NSS 2" on a 320 MHz link.
+The two files using dmi_system_id include <linux/dmi.h> and the single
+file using mei_cl_device_id includes <linux/mei_cl_bus.h>. So it's
+enough to replace <linux/mod_devicetable.h> by <linux/device-id/pci.h>.
 
-Add the two codes that follow HTT_PPDU_STATS_BANDWIDTH_DYN in the
-firmware interface, DYN_PATTERNS (7) and 320MHZ (8), and map the field
-with a switch. Codes with no ath12k bandwidth give 20 MHz.
+This change brings us one step closer to the goal of removing
+<linux/mod_devicetable.h>.
 
-The change, this message and the test were written with Claude, an AI
-coding assistant.
-
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-
-Fixes: ebde0514b4f4 ("wifi: ath12k: add EHT support for TX rate")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
-Found on an Arista C-460 (IPQ9574 with QCN9274 hw2.0) running OpenWrt,
-with a Wi-Fi 7 client at 320 MHz on 6 GHz. A debug print in both paths
-showed, for the same traffic, a bandwidth field of 8 in the HTT user
-rate and a bandwidth code of 4 (ATH12K_BW_320) in the TX completion
-status.
+ drivers/net/wireless/intel/iwlwifi/iwl-config.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested on that board with Linux 6.18 and ath12k from backports 7.2,
-carrying the same change. With downlink traffic the station dump then
-showed only 320 MHz EHT rates for data frames (3843.1 MBit/s at
-EHT-MCS 9 NSS 2, 3459.3 at MCS 8). The code in ath-next is the same
-there; on ath-next the patch is compile-tested only.
-
-The values 7 and 8 are the ones in Qualcomm's htt_ppdu_stats.h. One
-change in behaviour: HTT_PPDU_STATS_BANDWIDTH_DYN (6) used to come out
-as ATH12K_BW_320 through the subtraction and now gives 20 MHz. I don't
-know when the firmware reports DYN in a user rate.
----
- drivers/net/wireless/ath/ath12k/dp_htt.c | 22 +++++++++++++++++++++-
- drivers/net/wireless/ath/ath12k/dp_htt.h |  2 ++
- 2 files changed, 23 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath12k/dp_htt.c b/drivers/net/wireless/ath/ath12k/dp_htt.c
-index 25c1f915defde..70f0aea4937bf 100644
---- a/drivers/net/wireless/ath/ath12k/dp_htt.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_htt.c
-@@ -183,6 +183,26 @@ int ath12k_dp_htt_tlv_iter(struct ath12k_base *ab, const void *ptr, size_t len,
- 	return 0;
- }
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-config.h b/drivers/net/wireless/intel/iwlwifi/iwl-config.h
+index 3ac7f000ede4..45f9e1f42110 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-config.h
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-config.h
+@@ -12,7 +12,7 @@
+ #include <linux/ieee80211.h>
+ #include <linux/nl80211.h>
+ #include <linux/module.h>
+-#include <linux/mod_devicetable.h>
++#include <linux/device-id/pci.h>
+ #include "iwl-csr.h"
+ #include "iwl-drv.h"
  
-+/* The user rate carries the bandwidth as enum HTT_PPDU_STATS_BW, whose
-+ * 320 MHz code does not follow on from the 160 MHz one.
-+ */
-+static enum ath12k_supported_bw ath12k_htt_usr_rate_bw(__le32 rate_flags)
-+{
-+	switch (HTT_USR_RATE_BW(rate_flags)) {
-+	case HTT_PPDU_STATS_BANDWIDTH_40MHZ:
-+		return ATH12K_BW_40;
-+	case HTT_PPDU_STATS_BANDWIDTH_80MHZ:
-+		return ATH12K_BW_80;
-+	case HTT_PPDU_STATS_BANDWIDTH_160MHZ:
-+		return ATH12K_BW_160;
-+	case HTT_PPDU_STATS_BANDWIDTH_320MHZ:
-+		return ATH12K_BW_320;
-+	case HTT_PPDU_STATS_BANDWIDTH_20MHZ:
-+	default:
-+		return ATH12K_BW_20;
-+	}
-+}
-+
- static void
- ath12k_update_per_peer_tx_stats(struct ath12k_pdev_dp *dp_pdev,
- 				struct htt_ppdu_stats *ppdu_stats, u8 user)
-@@ -233,7 +253,7 @@ ath12k_update_per_peer_tx_stats(struct ath12k_pdev_dp *dp_pdev,
- 
- 	user_rate = &usr_stats->rate;
- 	flags = HTT_USR_RATE_PREAMBLE(user_rate->rate_flags);
--	bw = HTT_USR_RATE_BW(user_rate->rate_flags) - 2;
-+	bw = ath12k_htt_usr_rate_bw(user_rate->rate_flags);
- 	nss = HTT_USR_RATE_NSS(user_rate->rate_flags) + 1;
- 	mcs = HTT_USR_RATE_MCS(user_rate->rate_flags);
- 	sgi = HTT_USR_RATE_GI(user_rate->rate_flags);
-diff --git a/drivers/net/wireless/ath/ath12k/dp_htt.h b/drivers/net/wireless/ath/ath12k/dp_htt.h
-index 1d192bde0c29c..79c6f12b51094 100644
---- a/drivers/net/wireless/ath/ath12k/dp_htt.h
-+++ b/drivers/net/wireless/ath/ath12k/dp_htt.h
-@@ -1116,6 +1116,8 @@ enum HTT_PPDU_STATS_BW {
- 	HTT_PPDU_STATS_BANDWIDTH_80MHZ  = 4,
- 	HTT_PPDU_STATS_BANDWIDTH_160MHZ = 5, /* includes 80+80 */
- 	HTT_PPDU_STATS_BANDWIDTH_DYN    = 6,
-+	HTT_PPDU_STATS_BANDWIDTH_DYN_PATTERNS = 7,
-+	HTT_PPDU_STATS_BANDWIDTH_320MHZ = 8,
- };
- 
- #define HTT_PPDU_STATS_CMN_FLAGS_FRAME_TYPE_M	GENMASK(7, 0)
 
----
-base-commit: 5a8133e555325daad4cb4638887a5dc55e9e7ed8
-change-id: 20261201-ath12k-320mhz-user-rate-bw-5d2cda2e6784
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+-- 
+2.56.0.rc1
 
