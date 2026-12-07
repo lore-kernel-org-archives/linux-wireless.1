@@ -1,54 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796672383;
-	b=G+QpEg6emSp6ZnoILwV1r9CrVVIKEjOs/ylB7gKUNnX/YYsHe/+VwuUtyFEyGuj02EST
-	 /b2c5tcAHkhmeD9AYGoBQ286qA9/OaIt6DWrMIKSB9KrLWl9gV89gEIexEK+aNE/2Pohj
-	 456M38+Z9WuGjpjoAmVEuhcyuj5TWUw2/IGeBR5uiVwTk+yAs8qtPCyuvY+zpyHT95Mh6
-	 c6w3ucuZdtoIN8GktdNcyLK/nBwhtlGQ+t2dbaxFtcnrhB9KNgziQ2Fb0OXTIkS5E2nau
-	 9H1rml6+qyxqKokTTpHkiDtx1mPYQh8EEtx29HjAe58pcS6DTvMeDCmhX0sH/tFaxGQ==
+	t=1796672879;
+	b=SF5R50RKBDNxw0UPl3XjFsRaG9ba+YZ777CMCfPdXNF3yMsHAK/4oQzZESoCapyRd8Lc
+	 LHTJFez7rkgvmu2kNZAV/joD8OzxUTrHJgp1e4HyHe33Gzgr+wVw7qjXsRGBFfEJQZ8EA
+	 x7rBvjpxTvtyVYBq39IzF8yKypGK5iQu1dU/gFU1+Eg37n2D3E8T12oBXedNuKNrfEawz
+	 z5iFYXDtsEyU19rGVo1MGmUxIagYSTdwqhHK9mO2GYz2WxileBC4D2Gh9KdEe4bqJdPdw
+	 yYo8cHNVNNFTbKBSXTSkKyhtAeF6idpwsK6r3H+uNHzyxAKGiQlozMtW4ESuxtTfvyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796672383;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:
-	 X-Clacks-Overhead:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dS6TFju3er8n94sqELrMpAjqrq+rvmaCHDazJdnOP8M=;
-	b=p04IqAbt5AKTWX7qFVFHQGd2Zj7bdt1OTuTYatFdZzj98kK4RT8FR901PKF+h8/t8eLZ
-	 hExJ1x46x9W9L9dn8rau9VomUglAjImhwBtQrgBe6zblsufRdrmr+ghAeuABHlJ2Ssntr
-	 k0tuej0yQ7x3a5/yGV12KWj7/1jbEIB07QNpu4eb2nxYJ0IEZBL0Q92DcpOKYsk09rwRO
-	 ICsexBz//W8RGYO0QR4q5twjGanhSLFJd+ihpeJyhHlTJGVVUWN70RqWdP8ikBjYI5leQ
-	 AFDai7qMcyqe6x22NVxoTtyVV0MP+KxFbvcVn5c3mpwo0x1djQeY60z07ivlud+4cfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672879;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
+	b=bYwKr2vFkTY8makWGj0FozkpK658Ggf5/rtnOKD9JuZLuf1ZyZxNLBeRjsZGs+9UtjYZ
+	 GGiJ408FLUSf4z5FnlohJ5swAzTSmSmpvznYK03LyItscB2mxjG0KJv4PWbTwwFMwaDBm
+	 Hq4a5MybcW733OKAQlf1s3Nq8/PKBm1KRn8olOtJGHYG3vjjYnzXGqHr9mdk3IwDqAouT
+	 lTqPO56KqGRwQxoYlB966JEyLQMWEynUEHlQDUH5ZPUy7cM4T7uodeCb41Scq5GRl/jkU
+	 WhwW7mb4IkFNJtl3SzDq8kfR9A52N3QOV/NE36LSELx/uTL3qw7APwN+d4Cmi6wC8nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toke.dk;
-	spf=pass smtp.mailfrom=toke.dk;
-	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=aH3ZvfuW;
-	arc=none smtp.remote-ip=45.145.95.4
-Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5kHJpSO;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CEF606A31C
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:39:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58CEF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA5B606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAA5B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=aH3ZvfuW
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1796672380; bh=gFdQadpj4tDNGwlmtZ6Dw6LttjqARyrBb1jc5lk+YJc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=aH3ZvfuWk1acCdovu85SkeFFgacTJoJceFN6qVmKWL78d1+3fvAJ6LMLFboay9T53
-	 0rYRY0RjDzYMYSW0FH1Qz5RJYv8oDb1wic3vg+ampwQo1fPJpetGsyiqQq/bIAf3R2
-	 ywACwz3jpzkypHcl5bYgb8m24fIgaFK4GQHgry3q+ZSL7b5irFqtaZhjnpxtySOA5a
-	 S3HO2rXUmnVcIcjgwBV1BkfHJTNEkN+PUQePxWw9VnH9c4LWfaxVqe0x+Q/ZwTI6cS
-	 963DN/d0+7P01IQJrSzxkfHesVaV0n3w9+GmM56Cpgq/X+L1c2Yb/zWZBG+RjCD5em
-	 h21LNCqyEg9yA==
-From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org
-Subject: pull-request: ath9k fixes
-Date: Mon, 07 Dec 2026 20:39:39 +0100
-X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <87ld60ubgk.fsf@toke.dk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i5kHJpSO
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a9be758734so3055173f8f.1
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 11:47:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796672877; x=1797277677; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
+        b=i5kHJpSO0OkLz5lgIKN89mW/LvNO+Z127h3pQv5q1hbeUmMxwjiiO2jYlgVevnrcGX
+         rI8XOTdh6/Eznp5hgVAORb9p0gaUO3po0GcK+2NqxdmU+5RSa0G8W58kgo52sloREQw9
+         V/CtuzA7u/MyFW3bdi8df+Pdy3doNuQj/fA5An4QWMus3jfHokeBUL78wJYo0sqwJdxq
+         oPAAXJrt+y+vlODFu63FeEa++qRVGaRunzr1QMY+SmsKhNRyMdxm0P93BKiU2GUmZvmG
+         xxO10iZ9V2X0HABy0gMQCsw0nGK5AdGObICio1WDGH4YW04+MV1XPzRxM6RiyEMBMdZp
+         W5vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796672877; x=1797277677;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=R9Z2oSu+unHcEOWECKqMlbu2VHivhX7vHUXo5v14S1Y=;
+        b=jaIzm0IdOOBlFw+6jbfWOlwK/WNBLuWd96asuo1d7P/tM8yhKCtJ4zAQ8fbbpjacVh
+         +IRiqw8/+qNGvzE8JJAhcyv3guvvUpJvr4gix7U3ZxPR1YTRVOWG7EndiyGhkYw6+edP
+         ey7pctbjkyUhM9FyRslwRKMMv5k79+fcXnmAIescFaMevGnVV5k+8WUfYIJ/3tLHHDDZ
+         +/USRa+mxbKj5jA4iLYE9AETg2Sd4oJb7vItFeuKIQLXnTiaROYB/kNYMZEnsrr5VJHG
+         tskbGZZfGOv76xMGd87kUTY0/OlTCwFm+muEE0PqQZtVnTlOA+ErM1fBZXrN/iNNfz/c
+         R37w==
+X-Forwarded-Encrypted: i=1; AL+hErHgj2XXcu5J5wP+nm+pFQmMzjJ9K3UE5IdZ89ySY7pcIJZoVsuQIcopZ2NY3/VufWtp90CKptmLtA6qzYGK1Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQ7o6BlBmiTuvXeBc0Iuz42n0QFuCOFG6ZesKd7MV3m3IClla0
+	wP+QtpulVDDMDZRi/akNSKu1ErHYP2Lz9fdQsSSqRpPBqYnUvS7t/ibtLY4y3IZFmvQ=
+X-Gm-Gg: AZFdTZcfTuv/rMfelAflR4BRXXOI1zAd6joCecOrFSOYasK3TTlK+/VQwn4rhHPC+Mw
+	I4m+WwNWJa5JuTJWBwNOz7lPfSGlsI/XKPT32fN3NAt7NYej6XMqcRqtHeYQcN+PEwftwf+Grg4
+	0f7iqNcs875n/V1g/gDHeXuvQDxsnzXX1s3vG8Pi1cm9uFmdOsyUiijIbBSE6GRxGpBUyR1Z1x9
+	BqaDTsjO8oHPjwBRgs3feYBO9YXm9dxpTPRk9xfiGusOsM5O+UbLy5s7agFr0ebYesyqfT45Iwz
+	WpBfTs3gPn1698hYQVWIXI7gsFro6GwgWRkpwcIChhI+jQqHpvKyXaA4PtNRVTjgBvrX4FMmdoz
+	WolnXCfPDuxlFBJOfcZvttwd3WNp5fICSp+AZowkn3ph85VkDn/XQMpdr+z38o/zYfuDoKGZzU3
+	w82uKQPzpzfuTU+ccisoAfKcN0sN7rIJYzVuWmhwxhrEM3LWAhW26tH+TJzb8hX0kde7ED5rEtV
+	yiquBEx9+Ilg0bWEZGXNnmQv1ac4M3XBjhyWRqEBQXarEGxzE/fCd39QFUG0HjEia7u4UFDi586
+	eyT+yGa2dWa3mRhRRufz1aGFRLwcF7e3QIcInSBaiZaeQbcMhMg=
+X-Received: by 2002:a05:6000:2310:b0:4a9:4dfa:c150 with SMTP id ffacd0b85a97d-4d1ea1d5f3amr24336337f8f.33.1796672877199;
+        Mon, 07 Dec 2026 11:47:57 -0800 (PST)
+Received: from localhost ([94.53.77.213])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad3a5sm32968116f8f.9.2026.12.07.11.47.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 11:47:56 -0800 (PST)
+Date: Mon, 7 Dec 2026 21:53:18 +0200
+From: Catalin Iacob <iacobcatalin@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: "Berg, Benjamin" <benjamin.berg@intel.com>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+Subject: Re: [PATCH REGRESSION] wifi: mac80211: also accept RX frames
+ reported on channel center frequency
+Message-ID: <axcLSo-CXfALstC1@toolbx>
+Mail-Followup-To: Ping-Ke Shih <pkshih@realtek.com>, 
+	"Berg, Benjamin" <benjamin.berg@intel.com>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "johannes@sipsolutions.net" <johannes@sipsolutions.net>, 
+	"regressions@lists.linux.dev" <regressions@lists.linux.dev>
+References: <20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com>
+ <20fe63dbc68274d02d05c229989f0aa6a2c72b34.camel@intel.com>
+ <axHSkgKqLqbhSANJ@toolbx>
+ <3c4332c6cffd404e8547f0b7153a2b93@realtek.com>
+ <e618dce9c12c58ed3540cf22ec6b921f24d93557.camel@intel.com>
+ <56cea3c7ecbf443893b4ba40d0afd6c9@realtek.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,74 +107,42 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <56cea3c7ecbf443893b4ba40d0afd6c9@realtek.com>
 
-Hi Johannes
+On Mon, Dec 07, 2026 at 07:17:31AM +0000, Ping-Ke Shih wrote:
+> Berg, Benjamin <benjamin.berg@intel.com> wrote:
+> > One would be to just not report the information for data frames. The
+> > link_sta will be set and mac80211 just double checks that the
+> > information is consistent.
+> > 
+> > The other could be to simply rewrite it in the driver. That should be
+> > pretty easy to do, at least if we know that the frame was not received
+> > during some off-channel operation.
+> 
+> Thanks for the hints, which I sent following a patch [1]. 
+> 
+> The rtw89 should report frequency of primary channel for all chips,
+> and we are preparing new firmware to eliminate the gap. 
+> 
+> Catalin, could you give it a test?
+> 
+> [1] https://lore.kernel.org/linux-wireless/20261207071006.45778-1-pkshih@realtek.com/T/#u
 
-Please pull these ath9k fixes for the wireless tree.
+Tested it on top of the same wireless tree commit as my patches were
+against, with my patches not included of course. It works.
 
-Thanks!
+Thanks all for the quick turnaround time. Sorry for reporting it late in
+the cycle.
 
--Toke
+> > 
+> > That said, one could relax the check.
+> 
+> Not sure if other drivers have similar problems... 
 
+For the maintainers, would be nice to get one of the patches in before
+7.4 final. I guess the localized driver change makes more sense, maybe
+paired with something in the log when the mac80211 check kicks in to
+help with future reports if similar issues exist in other drivers.
 
-The following changes since commit 763b13f622e2758726e8e3ecaef819db8fa0430a:
-
-  wifi: ath9k: uninline ar9003_paprd_create_curve() helpers (2026-11-16 13:=
-33:08 +0100)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/toke/ath9k-pending.git ta=
-gs/ath9k-pending/2026-12-07
-
-for you to fetch changes up to 2a37d6b7cd539aac9ffc25a201a1031d1e17e003:
-
-  wifi: ath9k: don't check CSA completion on station interfaces (2026-12-02=
- 14:52:50 +0100)
-
-----------------------------------------------------------------
-Pending ath9k changes for the wireless tree, 2026-12-07
-
-A bunch of smallish fixes for various corner cases in both ath9k and ath9k_=
-htc.
-They all seem to be fixing bugs that appear in unusual configurations: mixed
-sta/AP configurations, clients that don't support HT, reloading of the driv=
-er,
-congestion at the USB link, initialisation failure.
-
-Signed-off-by: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
-
-----------------------------------------------------------------
-Dominik Engelhardt (1):
-      wifi: ath9k: let mac80211 handle filtered non-aggregated frames
-
-Gaston Guevara (1):
-      wifi: ath9k: don't check CSA completion on station interfaces
-
-Mehmet Fide (4):
-      wifi: ath9k_htc: clear csa_vif when a switch is aborted
-      wifi: ath9k_htc: count a frame as queued before it is sent
-      wifi: ath9k_htc: do not fetch the beacon of a finished countdown
-      wifi: ath9k_htc: free an unsent frame with ieee80211_free_txskb()
-
-Miko=C5=82aj Pisula (1):
-      wifi: ath9k_htc: fix use-after-free of tx cleanup timer after failed =
-start
-
-Rosen Penev (1):
-      wifi: ath9k: don't re-request the LED GPIO in ath9k_stop()
-
- drivers/net/wireless/ath/ath9k/beacon.c         |  4 ++++
- drivers/net/wireless/ath/ath9k/gpio.c           |  2 --
- drivers/net/wireless/ath/ath9k/htc.h            |  3 +--
- drivers/net/wireless/ath/ath9k/htc_drv_beacon.c | 36 ++++++++++++++++++---=
----------------
- drivers/net/wireless/ath/ath9k/htc_drv_main.c   | 26 +++++----------------=
------
- drivers/net/wireless/ath/ath9k/htc_drv_txrx.c   |  9 ++++++++-
- drivers/net/wireless/ath/ath9k/init.c           |  5 +++++
- drivers/net/wireless/ath/ath9k/main.c           |  4 +---
- drivers/net/wireless/ath/ath9k/xmit.c           |  6 ++++--
- 9 files changed, 46 insertions(+), 49 deletions(-)=20
