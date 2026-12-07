@@ -1,73 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673072;
-	b=ds5EnQGBx9o4tcyuWJhe/JycmxaucB/m/4Kc8yGZ6sqffHS0HmoT71J2PXUZG0cg94X9
-	 aake7UQjGHfQkqn+gtSZKYZqdh3duY0u38RNwkDZ6Ba0AlKLQqCn6hruHaalOAvuvP0ZH
-	 Tl70rlsg0pSBMmooabHrf5CesN7TKSLC21jaU6pVpi0v7KIyvg+lmxil+/QXDZGTLDjwU
-	 4q2xoCgNshNpNLHi1G5UlULj5JGuxn/IDyy9bgQVmDSWBJXY5iOIDMDHMKu/97nNIgxb2
-	 hX8WV2G0q8rpYnHE12ujnQbzbFTNKs16O1wxzdd/tG/G1W3XVcie0ggyXngGwQzmqXQ==
+	t=1796673071;
+	b=v9dUoM42yFV6QtKiyltDe8vDE6QVslkXYsK8aY6I8qWJf/UMOKak0IiCMLoEDNOpiOCQ
+	 TmEhK4stIc1YE9+yz1fX8HyVBkzjs89b3H2uGYEmAuXPY5E8RQhv2G2zt7zFd6fOWdGs6
+	 PT4P8ehCXlg/fx7j45d1RU0kVO9RaKxwSuTHvIA//ZrzOTi0j17NPkxtTebReHmpLaAAk
+	 /rjuO6MyV+NwTkg9dB9LgBJ1dQEypVLqHJCb+VSm/hirBVAcu5WUYkKxKdibjS4qT9Z2u
+	 OP7rx5LRZ6mp0UfCqDFrLfXDWEPvG2wvLqf8sN8PH66ty0iDtaR9iww3sc7qpEGW/iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673071;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=gtr9N/sQLyfc3YRj9o4cTOi2aAbJ5IrG0OUoUuJZsZU=;
-	b=RrG+LlqaBSafrYWTq9iHT4IMbAURfEpf5qdgwWDvVYVXTQdaAicJK2yhUsJVpeL74o6+
-	 qS6FcF+QD4wApmeCUSjrCPHezwcZuwrE3wvtiOOqBtuXuysGdLJopM41C0ZgNn3Wey/IM
-	 JppaeoOhCUmmuFCFhBoY/wgudsiFodIpGYIpJKMwQlVuNTFsQf6M0RDBgmbqsijkNv6OW
-	 4H/6nN2WDs37lLC5S/A7ecXMH6DnWIMl2vQcv4QbiDsV3vhnKE9eXgfhSv/+khJOaSrun
-	 WDc5ujcVeRukDSDsz4pJ2Vmop70kDjwAaOKga2S341zP1/hCKaK0t/3yhETLZbXZ4hw==
+	bh=5RlFMD5kG097PJdaY0I+NzOtcxh0ZDTL/EC8feHba64=;
+	b=lrIvFTc15ZQzEK0zlWprlt0GxILtZ14I44f6mFPpN52ecG+i3H5ae63wrQdLdz0+8PTK
+	 du6oYQrjmD0MpSzW6Qt5+58VwvWmO6W3HQ5wo0CP0aDhDFMVT+zZqYjMqpKGErd6vi/ZB
+	 OoAWeIETPq5gejqkU1BCUVOej5lUjch5vfS3O/ToXeVhEJT9K604ku3L4mhGzDPBcD14n
+	 q00QiJVc0sCLennnXpDuZZGYYWFC4c06YS3OXQVb0X/wiJJeuEvfK47WBNRDqzgnmQmxf
+	 Mc1i7x29HV/yN6zj6XJiXclAssO1JrJNs4zIfy7bOYpDDanPG6fYQQXzfU4ROqRLI2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GQwl4DEw;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N4kiSCa3;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3532606A696
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3532606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1195606A338
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:51:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1195606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GQwl4DEw
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N4kiSCa3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796673071; x=1828209071;
+  t=1796673070; x=1828209070;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=gtr9N/sQLyfc3YRj9o4cTOi2aAbJ5IrG0OUoUuJZsZU=;
-  b=GQwl4DEw/ltUlq0yF9AjC+8EhhupK9C2Fe3shxTE0Akhe6HgdmYulSxX
-   fMYuPAPAFO6yEQE3klHcguoUR2RcahTl8K0UGIo4zCKvmt4vT47TlzS1E
-   +bQNKxkMgHPl1NLfb7rR9vAI4RmqV6USC1/NiehVH2VB3q6+3g4flNZj5
-   0TOXJ89M4RGaVqIxmjRCUuxsWFswGTGa55L/u/Afr8OxIRi3Ri/eXuI8D
-   K6LRY2UNfNnTmwZmjD3dcpfoz3y/Hn2TjKWMcqJBmtd1rfsVcL4Ku4dPD
-   sKtcZOjuB4w/ozlWyd3h14dn7fM1LqjT7n7emyZDmiOe93fMKu/BkdAgx
-   w==;
-X-CSE-ConnectionGUID: eNzpVtwbRCuMs24wKQKQ+g==
-X-CSE-MsgGUID: 6PAdrmKNSJ6PLUsQ9Cernw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5605488"
+  bh=5RlFMD5kG097PJdaY0I+NzOtcxh0ZDTL/EC8feHba64=;
+  b=N4kiSCa3CuDhkzfMKPMBGk6rhdRZypauexfrT+1blqqXMokWc2Fc/Tp1
+   Jopc4kVjfKV4uuQNqai2xnaW8FC4PzjfImxZ5b8Jm0pB3/qoGthZzpavg
+   vJdWnon4580lM0WWw1XLKlxINWG0l9vNxdVIB+1SvjkmKy/K4JzAQhicp
+   SBBF/H41tLiwd1dW3b6Z3lEbOmL7HYJVsvckOwZkQnX5AesYFJB5o7NyB
+   1Ymg69Cb59ql4fvISNGPrDWbw5XMgPE5y+BLmMx2av4SVCithjvHTcPRZ
+   aiSXZ2C++uPPRxu2e/bRdy2rs1EeNy6IVUbn6CP3srS664/1mAwIAQWUC
+   Q==;
+X-CSE-ConnectionGUID: eIvDyKbnR7mC/bcfN1/yMA==
+X-CSE-MsgGUID: 3QHl8PY+QzeaK/qW/q4g0A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5605485"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5605488"
+   d="scan'208";a="5605485"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
   by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:51:09 -0800
-X-CSE-ConnectionGUID: mujJ+vZDT9Orus+JxATEWA==
-X-CSE-MsgGUID: FkdLIlKHRI2mrllmd/W3YQ==
+X-CSE-ConnectionGUID: 4xDlC64VROe1dxiIG/BZ0A==
+X-CSE-MsgGUID: +0KOhj9LTPeeHDl+kXvdpA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="6240252"
+   d="scan'208";a="6240243"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:50:01 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:49:57 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
-	Benjamin Berg <benjamin.berg@intel.com>
-Subject: [PATCH iwlwifi-next 14/15] wifi: iwlwifi: mld: report UHR user information without data
-Date: Mon,  7 Dec 2026 21:51:32 +0200
-Message-Id: <20261207214940.6a8fb5a14537.I704a32bff04d67c483cee38d1094cd9574ec4317@changeid>
+	Johannes Berg <johannes.berg@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Subject: [PATCH iwlwifi-next 11/15] wifi: iwlwifi: mld: fix 2 MHz narrow RU checks
+Date: Mon,  7 Dec 2026 21:51:29 +0200
+Message-Id: <20261207214940.04d71fc7c00d.I55106600c5785a8492bd24c24af10d3aeea7b83f@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207195133.2286294-1-miriam.rachel.korenblit@intel.com>
 References: <20261207195133.2286294-1-miriam.rachel.korenblit@intel.com>
@@ -83,123 +84,202 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Berg <benjamin.berg@intel.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-The user information can be exported even when no data was received. The
-hardware will set the CRC OK bit in that case, and the 2x LDPC
-information can be retrieved directly from the phy notification.
+The check is in the wrong place: it's applied for all
+active links even of a TDLS station when that's added,
+which makes no sense at all. It also doesn't even need
+to be done per station, we can just iterate the vif
+links instead, and then it should be applied when a
+link is newly activated. Fix these issues.
 
-Continue reporting user information for trigger based frames in case
-data was captured. While the information does not technically exist on
-the air, it is known from the trigger and was used to RX the frame.
-
-Signed-off-by: Benjamin Berg <benjamin.berg@intel.com>
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mld/rx.c | 52 +++++++++++++++++----
- 1 file changed, 43 insertions(+), 9 deletions(-)
+ .../net/wireless/intel/iwlwifi/mld/mac80211.c | 140 +++++++++---------
+ 1 file changed, 70 insertions(+), 70 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/rx.c b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-index 254da222a3c1..646637e7bd1e 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-@@ -1770,7 +1770,8 @@ static void iwl_mld_decode_uhr_non_tb(struct iwl_mld_rx_phy_data *phy_data,
- 						   OFDM_RX_FRAME_UHR_STA_RU),
- 				     true);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
+index d09088c3f950..8f4d2c2cede3 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
+@@ -1135,6 +1135,70 @@ static bool iwl_mld_can_activate_link(struct iwl_mld *mld,
+ 	return link_sta && link_sta->in_fw;
+ }
  
--	if (!phy_data->with_data)
-+	if (!le32_get_bits(phy_data->ntfy->sigs.uhr.b2,
-+			   OFDM_RX_FRAME_UHR_USER_FIELD_CRC_OK))
- 		return;
- 
- 	uhr->user[0].known |= cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_KNOWN_STA_ID);
-@@ -1857,6 +1858,7 @@ static void iwl_mld_decode_uhr_phy_data(struct iwl_mld_rx_phy_data *phy_data,
- 	u32 rate_n_flags = phy_data->rate_n_flags;
- 	u32 he_type = rate_n_flags & RATE_MCS_HE_TYPE_MSK;
- 	struct ieee80211_radiotap_uhr *uhr;
-+	bool has_user_info;
- 	size_t uhr_len;
- 
- 	if (he_type == RATE_MCS_HE_TYPE_UHR_ELR) {
-@@ -1864,8 +1866,13 @@ static void iwl_mld_decode_uhr_phy_data(struct iwl_mld_rx_phy_data *phy_data,
- 		return;
++static void iwl_mld_check_he_obss_narrow_bw_ru_iter(struct wiphy *wiphy,
++						    struct cfg80211_bss *bss,
++						    void *_data)
++{
++	bool *tolerated = _data;
++	const struct cfg80211_bss_ies *ies;
++	const struct element *elem;
++
++	rcu_read_lock();
++	ies = rcu_dereference(bss->ies);
++	elem = cfg80211_find_elem(WLAN_EID_EXT_CAPABILITY, ies->data,
++				  ies->len);
++
++	if (!elem || elem->datalen < 11 ||
++	    !(elem->data[10] &
++	      WLAN_EXT_CAPA10_OBSS_NARROW_BW_RU_TOLERANCE_SUPPORT)) {
++		*tolerated = false;
++	}
++	rcu_read_unlock();
++}
++
++static void
++iwl_mld_check_he_obss_narrow_bw_ru(struct iwl_mld *mld,
++				   struct ieee80211_bss_conf *link_conf)
++{
++	struct iwl_mld_link *mld_link =
++		iwl_mld_link_from_mac80211(link_conf);
++	bool tolerated = true;
++
++	if (WARN_ON(!mld_link))
++		return;
++
++	if (WARN_ON_ONCE(!link_conf->chanreq.oper.chan))
++		return;
++
++	if (!(link_conf->chanreq.oper.chan->flags & IEEE80211_CHAN_RADAR))
++		tolerated = true;
++	else
++		cfg80211_bss_iter(mld->wiphy, &link_conf->chanreq.oper,
++				  iwl_mld_check_he_obss_narrow_bw_ru_iter,
++				  &tolerated);
++
++	if (mld_link->he_ru_2mhz_block == !tolerated)
++		return;
++
++	/* If there is at least one AP on radar channel that cannot
++	 * tolerate 26-tone RU UL OFDMA transmissions using HE TB PPDU.
++	 */
++	mld_link->he_ru_2mhz_block = !tolerated;
++
++	iwl_mld_change_link_in_fw(mld, link_conf,
++				  LINK_CONTEXT_MODIFY_HE_PARAMS);
++}
++
++static void iwl_mld_link_set_2mhz_block(struct iwl_mld *mld,
++					struct ieee80211_vif *vif)
++{
++	struct ieee80211_bss_conf *link_conf;
++	unsigned int link_id;
++
++	for_each_vif_active_link(vif, link_conf, link_id)
++		iwl_mld_check_he_obss_narrow_bw_ru(mld, link_conf);
++}
++
+ static
+ int iwl_mld_assign_vif_chanctx(struct ieee80211_hw *hw,
+ 			       struct ieee80211_vif *vif,
+@@ -1229,8 +1293,10 @@ int iwl_mld_assign_vif_chanctx(struct ieee80211_hw *hw,
+ 			goto err;
  	}
  
--	/* space for one user_info if we captured data */
--	uhr_len = struct_size(uhr, user, (phy_data->with_data ? 1 : 0));
-+	/* space for one user_info if valid or data was captured */
-+	has_user_info =
-+		(he_type != RATE_MCS_HE_TYPE_TRIG) &&
-+		le32_get_bits(phy_data->ntfy->sigs.uhr.b2,
-+			      OFDM_RX_FRAME_UHR_USER_FIELD_CRC_OK);
-+	uhr_len = struct_size(uhr, user,
-+			      (phy_data->with_data || has_user_info ? 1 : 0));
+-	if (vif->type == NL80211_IFTYPE_STATION)
++	if (vif->type == NL80211_IFTYPE_STATION) {
+ 		iwl_mld_send_ap_tx_power_constraint_cmd(mld, vif, link);
++		iwl_mld_check_he_obss_narrow_bw_ru(mld, link);
++	}
  
- 	uhr = iwl_mld_radiotap_put_tlv(skb, IEEE80211_RADIOTAP_UHR, uhr_len);
+ 	if (vif->type == NL80211_IFTYPE_MONITOR) {
+ 		ret = iwl_mld_add_mon_sta(mld, vif, link);
+@@ -1457,6 +1523,9 @@ void iwl_mld_mac80211_vif_cfg_changed(struct ieee80211_hw *hw,
+ 		return;
  
-@@ -1874,14 +1881,17 @@ static void iwl_mld_decode_uhr_phy_data(struct iwl_mld_rx_phy_data *phy_data,
- 						      RATE_MCS_HE_GI_LTF_MSK),
- 					 IEEE80211_RADIOTAP_UHR_DATA0_GI_LTF_SIZE);
- 
--	if (phy_data->with_data) {
-+	if (has_user_info) {
- 		uhr->user[0].known |=
- 			cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_KNOWN_MCS |
- 				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_NSS |
- 				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_BF |
- 				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_2X_LDPC |
--				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_CODING |
--				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_USER_CAPTURED);
-+				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_CODING);
+ 	if (changes & BSS_CHANGED_ASSOC) {
++		if (vif->cfg.assoc)
++			iwl_mld_link_set_2mhz_block(mld, vif);
 +
-+		if (phy_data->with_data)
-+			uhr->user[0].known |=
-+				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_KNOWN_USER_CAPTURED);
+ 		ret = iwl_mld_mac_fw_action(mld, vif, FW_CTXT_ACTION_MODIFY);
+ 		if (ret)
+ 			IWL_ERR(mld, "failed to update context\n");
+@@ -1704,72 +1773,6 @@ int iwl_mld_tdls_sta_count(struct iwl_mld *mld)
+ 	return count;
+ }
  
- 		uhr->user[0].info |=
- 			le32_encode_bits(u32_get_bits(rate_n_flags,
-@@ -1892,14 +1902,38 @@ static void iwl_mld_decode_uhr_phy_data(struct iwl_mld_rx_phy_data *phy_data,
- 						      RATE_MCS_NSS_MSK),
- 					 IEEE80211_RADIOTAP_UHR_USER_INFO_NSS);
+-static void iwl_mld_check_he_obss_narrow_bw_ru_iter(struct wiphy *wiphy,
+-						    struct cfg80211_bss *bss,
+-						    void *_data)
+-{
+-	bool *tolerated = _data;
+-	const struct cfg80211_bss_ies *ies;
+-	const struct element *elem;
+-
+-	rcu_read_lock();
+-	ies = rcu_dereference(bss->ies);
+-	elem = cfg80211_find_elem(WLAN_EID_EXT_CAPABILITY, ies->data,
+-				  ies->len);
+-
+-	if (!elem || elem->datalen < 11 ||
+-	    !(elem->data[10] &
+-	      WLAN_EXT_CAPA10_OBSS_NARROW_BW_RU_TOLERANCE_SUPPORT)) {
+-		*tolerated = false;
+-	}
+-	rcu_read_unlock();
+-}
+-
+-static void
+-iwl_mld_check_he_obss_narrow_bw_ru(struct iwl_mld *mld,
+-				   struct iwl_mld_link *mld_link,
+-				   struct ieee80211_bss_conf *link_conf)
+-{
+-	bool tolerated = true;
+-
+-	if (WARN_ON_ONCE(!link_conf->chanreq.oper.chan))
+-		return;
+-
+-	if (!(link_conf->chanreq.oper.chan->flags & IEEE80211_CHAN_RADAR)) {
+-		mld_link->he_ru_2mhz_block = false;
+-		return;
+-	}
+-
+-	cfg80211_bss_iter(mld->wiphy, &link_conf->chanreq.oper,
+-			  iwl_mld_check_he_obss_narrow_bw_ru_iter, &tolerated);
+-
+-	/* If there is at least one AP on radar channel that cannot
+-	 * tolerate 26-tone RU UL OFDMA transmissions using HE TB PPDU.
+-	 */
+-	mld_link->he_ru_2mhz_block = !tolerated;
+-}
+-
+-static void iwl_mld_link_set_2mhz_block(struct iwl_mld *mld,
+-					struct ieee80211_vif *vif,
+-					struct ieee80211_sta *sta)
+-{
+-	struct ieee80211_link_sta *link_sta;
+-	unsigned int link_id;
+-
+-	for_each_sta_active_link(sta, link_sta, link_id) {
+-		struct ieee80211_bss_conf *link_conf = link_sta->link_conf;
+-		struct iwl_mld_link *mld_link =
+-			iwl_mld_link_from_mac80211(link_conf);
+-
+-		if (WARN_ON(!mld_link))
+-			continue;
+-
+-		if (link_sta->he_cap.has_he)
+-			iwl_mld_check_he_obss_narrow_bw_ru(mld, mld_link,
+-							   link_conf);
+-	}
+-}
+-
+ static int iwl_mld_move_sta_state_up(struct iwl_mld *mld,
+ 				     struct ieee80211_vif *vif,
+ 				     struct ieee80211_sta *sta,
+@@ -1832,9 +1835,6 @@ static int iwl_mld_move_sta_state_up(struct iwl_mld *mld,
+ 		   new_state == IEEE80211_STA_ASSOC) {
+ 		ret = iwl_mld_update_all_link_stations(mld, sta);
  
--		if (phy_data->phy_info & IWL_RX_MPDU_PHY_2X_LDPC)
--			uhr->user[0].info |=
--				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_2X_LDPC);
-+		uhr->user[0].info |=
-+			LE32_DEC_ENC(phy_data->ntfy->sigs.uhr.b2,
-+				     OFDM_RX_FRAME_UHR_2XLDPC,
-+				     IEEE80211_RADIOTAP_UHR_USER_INFO_2X_LDPC);
- 
- 		if (rate_n_flags & RATE_MCS_BF_MSK)
- 			uhr->user[0].info |=
- 				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_BF);
- 
-+		if (rate_n_flags & RATE_MCS_LDPC_MSK)
-+			uhr->user[0].info |=
-+				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_CODING);
-+	} else if (phy_data->with_data) {
-+		/*
-+		 * This will be a TB based frame, which we are sniffing based
-+		 * on the trigger information.
-+		 */
-+		uhr->user[0].known |=
-+			cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_KNOWN_MCS |
-+				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_2X_LDPC |
-+				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_CODING |
-+				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_USER_CAPTURED);
-+
-+		uhr->user[0].info |=
-+			le32_encode_bits(u32_get_bits(rate_n_flags,
-+						      RATE_MCS_CODE_MSK),
-+					 IEEE80211_RADIOTAP_UHR_USER_INFO_MCS);
-+
-+		if (phy_data->phy_info & IWL_RX_MPDU_PHY_2X_LDPC)
-+			uhr->user[0].info |=
-+				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_2X_LDPC);
-+
- 		if (rate_n_flags & RATE_MCS_LDPC_MSK)
- 			uhr->user[0].info |=
- 				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_CODING);
+-		if (vif->type == NL80211_IFTYPE_STATION)
+-			iwl_mld_link_set_2mhz_block(mld, vif, sta);
+-
+ 		if (sta->tdls) {
+ 			/*
+ 			 * update MAC since wifi generation flags may change,
 -- 
 2.34.1
 
