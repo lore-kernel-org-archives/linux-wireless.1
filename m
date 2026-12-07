@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677915;
-	b=a78RGQIk9KMhIKuoK2/cHpudqPPMWestt9G6z6Z1fGyYkwXh8kk4zRRJ4OWiB6EEBVgV
-	 47rG3kmA2elbdVuZiTMsWyxcqmAn7VzoeSnqi1jBqtx0f21CVlkPL2KJckt0uJxEhD25k
-	 qTIaxfk+3HaPIMBsjQ2+1sUKNZjeEeNMuXRJF+GmNIFIr/krl14PmDt/jqE9/qau/Jfi3
-	 VBwMdQLkUzpp0TRZ+vFf6XogJ8lG0Yb6LFhIlSQ1sJdx4zM4PZ9obrBbQONHwqIB9IzZQ
-	 ti0e3FDXupaURyjp82G9oJwPJs1qnBerOzXIjcmYWaFBXCf3UIDhxNrZuHo3j8oXcLg==
+	t=1796677947;
+	b=ELEzQZNW/vk+1BoXF2aOSfCyE81Glccx0UtxjQBegRSyWV/zBEuN3cA6Q3Zjo1DQZ/bx
+	 WZePGsAYvKaSsGQ1BArPexRBCDLRYM1KA3Mk9KE0nOKGJdcE5ShndAwINqGTHv/xRp6Nm
+	 h54lTVLZ5UkBv8gjIhJ3myKumZCzPMiZlMKDHNz0j3849u9IRnt39KiDTiiqEuAka/m+j
+	 UY/we74lE7ebesqItK03BhjtwErX+iah6oTu2FKBecPurLRz4f3Sph6ROyvEir5vAdI8p
+	 x14x9VatXeX2GXjIJdXCD1iELlwhNbNHX92INMM/32BelWeOyGdW+dOLUmMCXIT0i1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796677947;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/jEKGgQdLAD/zO0osoRwIcpIgJEJkNlWDFl9Sm+KPDE=;
-	b=WnjSJqtG5H9HJMy+IHfIULO/dx8SoYYS8X8ogLxKfL15p9U1keZC0XB0zfhSgbR4h5oV
-	 gXNUh8so5zPGAdS8fCtdu8eRzV7diGpDkURQLP89mPJMmz/b97GrHav23ox55WHwGqr0y
-	 dFFv4iHSe31W+RTisCXB63cX0xRUNLNtD7OnXhghgweChI0bVmAfqQqD4hUtzOgd3N6EQ
-	 PD7qoomUufxO2jztblQU4QLaBfOmFAoOaPY52gagIa1VFR3coLub03XoaIqlzTrs/BE0C
-	 G5T0EJL7qktEnhTumcfPq0CeqLL5b2Md2DHX+99nJs8suBRtmElHOYJwMpymLVB1jOA==
+	bh=mtYdlpolmFkCMMz3Q+epBNyqQXsCNEjb+57wdm7ZqtM=;
+	b=XZUezQY1/jjsIU6gfSiqpuWOuvGb9lB7GCHaOOEItcXdjcBGEoAR8DkJ1kj7JBJ9nas5
+	 wqFdKwEpxcUatD4KlPtZuur3PCxVcZZfTNP5aU7G4Y2ZLOxKPyeizEzNonkZ76/hea109
+	 ysoHOlKZD4gRkEvmffjCnH2a91z2JENDjDxsJXdyR/ji2DbRZgtIWEbjnOWlx1ktQljzu
+	 BVMeA/0B1PuZNdSoo3ayIlSasjurcnFkVNlZhgHtI4W4dTjG9hv3YraCsSdE1PSqB4/vb
+	 46dq4QK6TfFYiOFO7G9YCVeFhzMHEtHRsJ0CD04FsY+oS2sFIxzkPoaew87aFixvnqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8HOBviy;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tqE+/9bR";
 	arc=none smtp.remote-ip=209.85.128.42
 Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E8F606A31C
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 21:11:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E8F606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF147606A31C
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 21:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF147606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8HOBviy
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so38119205e9.2
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 13:11:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tqE+/9bR
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso34014245e9.3
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 13:12:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677914; x=1797282714; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796677945; x=1797282745; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :references:cc:to:from:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/jEKGgQdLAD/zO0osoRwIcpIgJEJkNlWDFl9Sm+KPDE=;
-        b=g8HOBviy3hORkLA6HM+BsR/QGX3uNE0/Vehp/+ceG+Y43aus86INAzmWoJpRAOAORp
-         vx6NqMWhSCa5M2NeZbpBKHQLHNF5xEMdhoGQ4V0rhhk/yy5lxlfZvqWYlIG2l2yjlgLv
-         oRun/M+sqaMDvI0H7WYQOM6RPCRu4rAqo75tzkvbktghRQRCUgZeZlUhwbJYJO+zvdmX
-         XD2qGu2yK6pVHg+DY60xlydm4J9Y9DCohpxbf6eIBUhk/iHFLKRBtIIj/g50Y/TAFvOu
-         xIBbKlTRN+QqxMYcyJtM2xi+W+YtsHPBg9nCK6kr/fp3n9HnCAH8RaXnQy9DLYps0lVa
-         429A==
+        bh=mtYdlpolmFkCMMz3Q+epBNyqQXsCNEjb+57wdm7ZqtM=;
+        b=tqE+/9bR0dRbZa5IK3Eil5agkOeCZiWSW8OqBzKMoC5LCh7xMAlDYsPiPZde7EPa6e
+         CF1gz8udcQTtxbk4BgDvCAYI7fA3DbikBETAxYGbfoyLDw0NVSjX2ZZnhm8lnYC5E3jm
+         Z4qMG78k5HEBFyyVGQK4h1hmXBgBxrk8OMqt4P/jLi6WGEZgRLKffbr4Zip3lmp0HBfl
+         kqQnGomkdJeBFQNP1Bj9UDu3bbjxCuW6GjlOFn4/mk+GkVc+EYxM2zfO2s2VzwGBCtUO
+         pLxYpuoXcOViybBGlkJ4WCyxJVWhzyGqL9IdDAQDpmtczXfaVK/M/swSivZO2urbFuXk
+         UL8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677914; x=1797282714;
+        d=1e100.net; s=20260707; t=1796677945; x=1797282745;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :references:cc:to:from:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/jEKGgQdLAD/zO0osoRwIcpIgJEJkNlWDFl9Sm+KPDE=;
-        b=ne7Tj6NIU89kpknrGAZ4qn9ivZxAEVzhFm+Ka/jT28sLAgfA6DJ5l2KpPHYHJfXX5N
-         MwagCVWk6x7bHLDrMxncCw4zC3Z7xnUxKpEk5onB/FgnhHr2IYcumtpOe/+GvPZrwEYz
-         hjzQbag9BQfHO2PN15fJ6og0VBxHcZ+1aFSziPN47updROjx9iH78QBk5dGxCZi93jdR
-         0j/I2p/0V5kS3QRxwP7aZ5DAyOKSOfbDehTUA97AcLW7R66S+lz+Wv6eahi847zdqHRf
-         yFLKgTSm+rAkDVlM6QGRUhJlR7cOQoUoyBDLCCBjfHrh/rnCUcAdLR4VewKS9KRkxEs3
-         gNEQ==
-X-Gm-Message-State: APuU4Z9wggL/fs16gGjDNbfvZnEs0sfVcox6RG+dlOEoo71bHOtGIeo3
-	+b2QWaLjMgsR34rUHQJEg+vzdB2+TGpknA6m9JVUHpkmuoGSVAKLPuvQAiXCRA==
-X-Gm-Gg: AZFdTZeXQo845aNsOoIwd3dCx6K9vT7drgzd2RkdDRYcIoA1KUbTYHn59ATJpI77YGA
-	r/SjKSPsUJXhBkvFePktqf7nVRpc3Ft0mFBQD3Q6dz2HRfO8dFAVoIULrUFFaXawvGace0/luh0
-	r6QswVFhgTXIAeakq9b6C6gpe3Rxv0nBnMY5U/3/aSruyYohPXYnzY2te+nL7p1upZkLp41kQC+
-	UJBQn7j/MvVam2nL3pRqEgGzVUu1Yr/Em4913DTafov7aODgCS8xYBWaIx+XvKOc9lwkpCBNRv2
-	2Jt1Ns19+bWkKRbyRuwXCWBOwk0hVnEeDV6AfuT577WLcVrEH9LI3jSqhbhewCabgcQg3sdDQ/2
-	SMjV07X6QIPPsNmkwBlS9023jrcVxViaJZ/4+e3L6Y+bKYi9RrFs2bPTIvic3MMxP1SsPuWHdvs
-	kFutgLqxlwgd+uyLE08LdUCVh0uQ/EZP6BH4E+f49S24IqsX37PI4TqUouNnKA91xBaF0OQX2lv
-	UlbP1xcjuzYvyZIS1EqXZEPJFjyd7qa4PCNugJSe6uYKbY+e3JiBD8oGSXtVeHaagJHtggNXTMB
-	wdgRTpJKwTmfIe7EPnWL2CIKhZFOSueWGrdr/w==
-X-Received: by 2002:a05:600c:a02:b0:4bb:76d6:1f5d with SMTP id 5b1f17b1804b1-4bbeb6ec6a7mr242904245e9.2.1796677913737;
-        Mon, 07 Dec 2026 13:11:53 -0800 (PST)
+        bh=mtYdlpolmFkCMMz3Q+epBNyqQXsCNEjb+57wdm7ZqtM=;
+        b=FiMwra+pUKYiBo7Mf6mn0eanxJxS0pMtt8cOyEbUijYF/+a2+YInk08yTWxX3Iu55t
+         onFQEYfVWGUZKGwqyos9xv0607DovhoSWDhceIhkUE0/yOpaO9WjdwU57BWxOXzMrrAL
+         7FlpEuMPM3W3vSYH3BW7v9RoVetsUe1iCSnvOU6GBeLDrt+ECT+DKfbNHMmpye84EXrm
+         VMSTf7G8vKE/eBohdUfLKiOshwSGg9NN1qaniM/4iii4CYskozGuvZCGLgYi6GONOWfK
+         UTV+/81UAnyvool+fm7UnLwaKbtS5Lfl64yBPeIk6iB6YCD7RBZUe6dNAWWSgrKx61td
+         MQVg==
+X-Gm-Message-State: APuU4Z+UUhngDXV0Ipriv1/FEzwMZMjdJ21Xh0WH8MRRZe1yTS1GW7sP
+	eFclmEoeOlNuPArnyEY/RCHC0Qi4N41KMP+t0Ulv9J92S7d00Wpalbx1FHKTgQ==
+X-Gm-Gg: AZFdTZc8BHD6/6bKMiZC5kmscMeyRoeCqtXsZGYuW9wqRWcuNSlJ7jogZMQLRa1bf2c
+	f0uRk3FHxpkdnzruy9P6gc4tFs5zq21Fx4cgLGnD3afnQO7dHmKIshVjgV+Nl7124Z6EQZwGtIu
+	/EQhqpBXBMcA3mT3piQDiD6fiD5EMymyofSEgNlRrtPu1QwwBPTVwv+28g8jRhcwqmZEUf1JYJG
+	NSIz8HReryXEFBwmpWcdXk4QlCXxVi0VB1RHz5oIZ4kA55LCKZQxhdEAwFjjVFnLDp24Pl9UePL
+	uKiZgocoMbUFWtcU97qiLKWES30afEy4PG5bkZySc0ePomfW5lJiIUbqmYbcvw+icsl/kvINxt1
+	GXLgss8eGveegbVarO6wChQKbvtWU9idZusexRTAZIq+NfH1KXGYAkPTq//GfldwOI8w3quyzyY
+	FKlOaYotHCfqyam7xtPMF/KK4dPxg3Rp0UEsU4Kypx2IzMvTEGPkLK0LVSYiw2e3OwH97KQ6Moz
+	dIvWv0Kigb+2Fvuk6Rx8n3oYhD+8Gi9RoXPCvfGQfvRkuhgnKpBZwAVB3QRrx/RpnBIajgDjdWR
+	OjHz8N3E3xiKTKOATh2fPY6wSivLQ0yfWtRLQQ==
+X-Received: by 2002:a05:600c:8b4c:b0:4a1:df52:3e36 with SMTP id 5b1f17b1804b1-4bbeb8cf4eemr241854605e9.27.1796677945009;
+        Mon, 07 Dec 2026 13:12:25 -0800 (PST)
 Received: from [192.168.1.50] ([188.27.124.101])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc078a2affsm3863355e9.0.2026.12.07.13.11.53
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30215sm17188105e9.6.2026.12.07.13.12.24
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:11:53 -0800 (PST)
-Message-ID: <2c61839c-daf3-4108-91fc-9517ca737f8d@gmail.com>
-Date: Mon, 7 Dec 2026 23:11:52 +0200
+        Mon, 07 Dec 2026 13:12:24 -0800 (PST)
+Message-ID: <7ee3bd99-ddf0-4d6e-927d-af03b03c8289@gmail.com>
+Date: Mon, 7 Dec 2026 23:12:23 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,7 +90,7 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH rtw-next 4/5] wifi: rtw88: 8821a: Add Wowlan stub and related
+Subject: [PATCH rtw-next 5/5] wifi: rtw88: 8812a: Add Wowlan stub and related
  settings
 From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
@@ -108,19 +108,19 @@ pattern matching triggers.
 
 Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/rtw8821a.c | 15 +++++++++++++++
+ drivers/net/wireless/realtek/rtw88/rtw8812a.c | 15 +++++++++++++++
  1 file changed, 15 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821a.c b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-index 33500bc7ed5f..a5720e83fa8c 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-@@ -958,6 +958,15 @@ static const struct rtw_rfe_def rtw8821a_rfe_defs[] = {
- 		.pwr_track_tbl	= &rtw8821a_rtw_pwr_track_tbl, },
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8812a.c b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
+index b7a07ff84a6f..9f275d8d09ec 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8812a.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
+@@ -1022,6 +1022,15 @@ static const struct rtw_rfe_def rtw8812a_rfe_defs[] = {
+ 		.pwr_track_tbl	= &rtw8812a_rtw_pwr_track_rfe3_tbl, },
  };
  
 +#ifdef CONFIG_PM
-+static const struct wiphy_wowlan_support rtw_wowlan_stub_8821a = {
++static const struct wiphy_wowlan_support rtw_wowlan_stub_8812a = {
 +	.flags = WIPHY_WOWLAN_MAGIC_PKT | WIPHY_WOWLAN_DISCONNECT,
 +	.n_patterns = RTW_MAX_PATTERN_NUM,
 +	.pattern_max_len = RTW_MAX_PATTERN_SIZE,
@@ -128,29 +128,29 @@ index 33500bc7ed5f..a5720e83fa8c 100644
 +};
 +#endif
 +
- /* TODO */
- /* rssi in percentage % (dbm = % - 100) */
- static const u8 wl_rssi_step_8821a[] = {101, 45, 101, 40};
-@@ -1200,6 +1209,11 @@ const struct rtw_chip_info rtw8821a_hw_spec = {
+ static const u8 wl_rssi_step_8812a[] = {101, 45, 101, 40};
+ static const u8 bt_rssi_step_8812a[] = {101, 101, 101, 101};
+ 
+@@ -1096,6 +1105,11 @@ const struct rtw_chip_info rtw8812a_hw_spec = {
  	.iqk_threshold = 8,
  	.bfer_su_max_num = 2,
  	.ampdu_density = IEEE80211_HT_MPDU_DENSITY_16,
 +#ifdef CONFIG_PM
-+	.wow_fw_name = "rtw88/rtw8821a_wow_fw.bin",
-+	.wowlan_stub = &rtw_wowlan_stub_8821a,
++	.wow_fw_name = "rtw88/rtw8812a_wow_fw.bin",
++	.wowlan_stub = &rtw_wowlan_stub_8812a,
 +	.max_sched_scan_ssids = 4,
 +#endif
  	.max_scan_ie_len = IEEE80211_MAX_DATA_LEN,
  
- 	.coex_para_ver = 20190509, /* glcoex_ver_date_8821a_1ant */
-@@ -1236,6 +1250,7 @@ const struct rtw_chip_info rtw8821a_hw_spec = {
- EXPORT_SYMBOL(rtw8821a_hw_spec);
+ 	.coex_para_ver = 0, /* no coex code in 8812au driver */
+@@ -1131,6 +1145,7 @@ const struct rtw_chip_info rtw8812a_hw_spec = {
+ EXPORT_SYMBOL(rtw8812a_hw_spec);
  
- MODULE_FIRMWARE("rtw88/rtw8821a_fw.bin");
-+MODULE_FIRMWARE("rtw88/rtw8821a_wow_fw.bin");
+ MODULE_FIRMWARE("rtw88/rtw8812a_fw.bin");
++MODULE_FIRMWARE("rtw88/rtw8812a_wow_fw.bin");
  
  MODULE_AUTHOR("Realtek Corporation");
- MODULE_DESCRIPTION("Realtek 802.11ac wireless 8821a/8811a driver");
+ MODULE_DESCRIPTION("Realtek 802.11ac wireless 8812a driver");
 -- 
 2.56.1
 
