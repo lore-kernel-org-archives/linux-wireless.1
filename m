@@ -1,90 +1,143 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796635927;
-	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
-	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
-	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
-	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
-	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
-	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
-	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
-	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
-	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796637312;
+	b=wgjms2VB+K16herUZk7Ng9Y4G8mjShggNgKnXBGGVAKuXoFMvFNixNaB6SjYwwrBmuFM
+	 sU2N2Jb9EiKo9hSV6smSeNo3N7lots6nUPrNcZ7sq9XWzHsfUeo4OG0aE7B8trxbGZ3Sv
+	 FCtaS2Y6bJCAm4sWX95aj4tU/6/b4OhbpLtrDvqVDR5jGrgmyOi8vJ8C7sAfp7iY73hPO
+	 ZlUo9qVcMHJOBYYnqpphWCEZhSYraO8b7GekGsCA2tkZCu0a2s5+UnmEd+/aiAAsISlDa
+	 zZasE5CG83g1TFRBewdDJHSVqZlge73bYzznnOPRiXbcohd3IYLb1xh68FCJ8H5Y72w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796637312;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hTyQ1jtgrRYHkjP9Q3Xyr8ZbXScuui3+oqPx1BFXi9s=;
+	b=lf0JuYSCVAMOYbuld/YzkTbNi85T84Os+ra1naTdD4dMyEVUFNbflSMwUI33ZzKaxaQs
+	 7PBvvpphaYMQJesvqrsW0vnn8vWRt+elDdlmtunIM4KOgtqHAgHAqMmoW1wIX/3j41W0x
+	 AEXQxFTQ+rSSvvviomJDAGYS5kC5Ln7Jysj7yoIgdePMfmjqkDnR/6DNRU1azoHMeSJo1
+	 1K+p1QIw/HFAx7H5OGIi9mF0truJ6fd2gmvfmDVBom1hw/AJtQB+W21OuwWQXfsB/jg3x
+	 lRe7ryohzv+Nvf4dFV0+mxQRbNivPw9U22xNYaFg/2meCbX78mfUvV8iTc3Kf1B5pnQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mit.edu;
+	spf=pass smtp.mailfrom=mit.edu;
+	dkim=pass header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=selector2 header.b=LOLQYe9J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.124
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11022124.outbound.protection.outlook.com [52.101.53.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
-	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE1E606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 09:55:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE1E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
-	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635926;
-	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
-	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
-	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
-	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
-	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
-	 nV7EIgUNxN8fg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
-In-Reply-To: <20261116144103.GU11319@unreal>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
- <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
- <20261116144103.GU11319@unreal>
-Date: Mon, 07 Dec 2026 15:01:52 +0530
-Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=mit.edu header.i=@mit.edu header.a=rsa-sha256 header.s=selector2 header.b=LOLQYe9J
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CZLpS8pMvhQxYWs7PJWrHEWxS+GWSlHQBiaLk84TT8mGPqO39LzmamTSU1qGYTFd/Ev0k2DIhV6MMDET0W+oRm103EClnxwEWRdmU7pZ3AT+5/WufikEeHw8ePyfBKjz2qzpfReXzHBc37VyvnVIhGQd6Ld50jUKFV0P2M/0GThP/a8cd0OrsdXLI/shfN+yELDZ6/DQV+EbafPUt6KcWP2HsCwhK3g3gOdP9QfvPPIyBgTmaT/SN/mtRMtDNmkJ8ukjP40DT/4UhlNyErAkiJVXr4AI/SnPb8G+ugcs+tHTB6V2WkIfFN7yG6zL2RscX1klhnhl8wchfZL3plQyOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hTyQ1jtgrRYHkjP9Q3Xyr8ZbXScuui3+oqPx1BFXi9s=;
+ b=OxA6OSIovzrzyJabmHwCGqfGtoMbyT1ae2Ifrl/vDn6c3ka2wnRCUaMD2DBYvBQx3wUpjOhzD34GxBj0bW0mRSMzAQdUuYohGhtqdmzJLqPDlDqbmhmbQAV8LQMeS1H52p7ygPaLAPj7q0P2jM2P18K3EzBhsQuZEkOFo3J2s1PgNuWCZxP/WhQfRrO8soOeYh1Jp8nPMXzp4nVbDIOsk4xGfU1mRlD64l/mpdMAD34TrkRH3y9qCejmYBwM+4oulvNRbGNykVIPi9qPJxVCw95IHA42PT90wdgwlYTfzl0hr6qbxtMKf1YNYR6QnuVSENrGGnx45KrLf69MxYbJ3Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mit.edu; dmarc=pass action=none header.from=mit.edu; dkim=pass
+ header.d=mit.edu; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mit.edu; s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hTyQ1jtgrRYHkjP9Q3Xyr8ZbXScuui3+oqPx1BFXi9s=;
+ b=LOLQYe9Jh9R3+igDeBto23dJUE44sI2l5vpOs33SKXXXREcP3Bg3CkPWZhdbz74N7kc/dkKHVHhy3Sid0ACD7Zq28IJX3Z7HbcTS+dksf3lOkx4CYQ0ETI3khifp0FA2lDAzZj0YA74eHV115BMM4aDvskTwA3mRdBXkQJPZCCE=
+Received: from DSWPR01MB999764.prod.exchangelabs.com (2603:10b6:8:3c8::10) by
+ BL3PR01MB6898.prod.exchangelabs.com (2603:10b6:208:355::11) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.9; Mon, 7 Dec 2026 09:55:09 +0000
+Received: from DSWPR01MB999764.prod.exchangelabs.com
+ ([fe80::dfc6:61ad:11bf:c31d]) by DSWPR01MB999764.prod.exchangelabs.com
+ ([fe80::dfc6:61ad:11bf:c31d%2]) with mapi id 15.21.0709.005; Mon, 7 Dec 2026
+ 09:55:09 +0000
+From: Anders Kaseorg <andersk@mit.edu>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder
+ Lee <ryder.lee@mediatek.com>
+CC: Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
+	<sean.wang@mediatek.com>, "linux-wireless@vger.kernel.org"
+	<linux-wireless@vger.kernel.org>
+Subject: Re: [BUG] wifi: mt76: mt7925: ADDBA SSN lags the hardware sequence
+ number
+Thread-Topic: [BUG] wifi: mt76: mt7925: ADDBA SSN lags the hardware sequence
+ number
+Thread-Index: AQHdZUO2sk4+H8DrqUWVdOCZi5gbYLdRlwD8
+Date: Mon, 7 Dec 2026 09:55:09 +0000
+Message-ID:
+ <DSWPR01MB999764F42E8692A5E54C54BEBFB4572@DSWPR01MB999764.prod.exchangelabs.com>
+References: <3d6796cc-6f45-4bc0-80a3-ceb7af8a3767@mit.edu>
+In-Reply-To: <3d6796cc-6f45-4bc0-80a3-ceb7af8a3767@mit.edu>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=mit.edu;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DSWPR01MB999764:EE_|BL3PR01MB6898:EE_
+x-ms-office365-filtering-correlation-id: 69d89d00-6190-4ee5-5bbf-08df54482e2f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|786006|11063799006|261009223027099003|18002099003|22082099003|56012099006|261026121527099003|261022075727099003|10067099003|38070700021;
+x-microsoft-antispam-message-info:
+ Gq/Dtdbfc8Y997dakFRP83hxV0viIYvdVy1nUlMMp1B1XSRH5SBUEiJh75wdgpbp7bA4ONpOUR0akqlkPV/VPS9qktYOTuZ3RpyTlBuo2i3Ec7GCs5PUbs8sTwf3u7oRNV3PXfjpaII8ytYTtrlc3gwjNqcjZAxl3t+PatyeEjB8sy6HeA0j/dr1Ha1JMNhwrK3gPNk5ph6rBIr4XNWi6BTBltcYCLuFFi7geiHRwFQtDomKZIBsVveeB2KFrOQLj4IvI2H6V1uU4efrjPbVaJSiFWGNKoaH9jJyjNwCCe+HhR8bke59mgrmtGxdSDQcospEG3s/3Ech1a+ow4XrK4POPmCo9+j1LF9s6pXT/GpkBAVtnJ/c3zeFLJdZ8Zk1V201vr+o+npQ1oiQQGxzBuYSu2JjQUCpTwZ0YkOArTozAHyu2WqQrubBAsUMeDXxWf6ipJiET0HHhUbwd/cWvHlfuT6PAvTEOYgomP53q2fl0hz5WhSTXpmJPa3HZe4bFiMix2lD6qF2jr+OtbtpZCHZ5mgLP4tlz3gLwlMdqFoxXc8NwLadL/PrMCJ3VRiAvzrpPYRpAVGygHEvJ0b7m7rholss9o4w0S4WtD3FEFYp6cex62mbTx3e5Twv+yBQNOUHAx1l6wkzzA2cSwvq/6iPoN6p6rwVvyqsoNIeHYU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSWPR01MB999764.prod.exchangelabs.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(786006)(11063799006)(261009223027099003)(18002099003)(22082099003)(56012099006)(261026121527099003)(261022075727099003)(10067099003)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?Windows-1252?Q?im72nxzG/uMvib65L4H3/8lOzpYNtn9FyNgVPmOCwp66lpYmTHuxcdxs?=
+ =?Windows-1252?Q?7T895FFbjVM/E/aIXpeGSPxwRdjE2ehm6uecr6ZTDyppNdBeMCd4bEMR?=
+ =?Windows-1252?Q?E3YBRK0OSjRzTsoa3nUCzHZHS5rrABss77QYqYjyAQV3PEs+hUIjMc8/?=
+ =?Windows-1252?Q?GGiVpKA7HLoR2NfRDsLRjfs5KFzMdNzNFIKV6/dhAyQabHkPaUhFst4E?=
+ =?Windows-1252?Q?d2yigud+YSI4qSy/dca3k8kTtZyRdmw2eDfPLzmBvrX6RxEP+AIsLo8F?=
+ =?Windows-1252?Q?q5LbFc1Lb3vq5HLbdzK6KlOq6Ip3YFrisi5tzrmmVo9ksKAnly5zrn6+?=
+ =?Windows-1252?Q?LZF2f8s6iFsgx+XGou0ZGkrA+T66N4DWg9cHt+LiE+VJEfl5gfvjEkzn?=
+ =?Windows-1252?Q?WRqkVu+gC3kLil0sgj6WXcFomKNa2NMQ+Et2x6Rfm1b3oB7J117Qk5RV?=
+ =?Windows-1252?Q?SIZgNu2epzw8i1LWqDWkPKGg4ru6zRv3ZEo2hGJsSqBP4NyoudlVDgPh?=
+ =?Windows-1252?Q?DXj5rWPKscKtVsbQy/ZNoMmewP76v1npirQbFx8qflzyhAJOS+3HAv4K?=
+ =?Windows-1252?Q?yxPae6DMiSNKAAGm2bS+6p0SxrdxzrCMdS/suAyd9QnDtjLS1m/KU/Kg?=
+ =?Windows-1252?Q?2DMQk4aFTRAgjCPYet/bbotB/1YpuRc5p3v8d98OWajwysbXvN4SZTlB?=
+ =?Windows-1252?Q?8dwhLsvgoSYtGpBQgriv/yCgjN5ewddfk5oXQJOXs32buTTVatJfLVwe?=
+ =?Windows-1252?Q?pCVc50aLVYyCs9NmhNkxo5O0eF9cFnJkoyMtCYxLvKShz81HvqKEHR7N?=
+ =?Windows-1252?Q?XU3nHAK/jKojQI+k7jU5F9vjEIuPGYfJ9GxcGI2lvmUy56mytoihhK+F?=
+ =?Windows-1252?Q?sYHaYU6Qnk0YRfziAfDI8W3D3bRT8IlikfCpvUf/E+fsUWYGxsr5Xe8T?=
+ =?Windows-1252?Q?3xlhkszPMqR0eDS2umrLAJT645VMrVdTP8HG6f16XR0lSWjLV404NTxp?=
+ =?Windows-1252?Q?3s2djPpINUJeSl0NekPpIm5lPh1z6WJ7eXYkog8fXJbsmGYxekKadDqS?=
+ =?Windows-1252?Q?q5+wNjGInUWjvZf/ZxpSrMlygVMlrfgZRBhPp7d3NlH4pH82H9hlNI7J?=
+ =?Windows-1252?Q?ZRqGVLBoACRWXTfcr1PWD6lfpWn98UA1mHErkhQDaUWfzNy6DL3gcRft?=
+ =?Windows-1252?Q?h8wFVXTS6VAdnYECpHSm/eSpbKuoJMpk28g2Y7a0MUcLFSS+AYrDaj8X?=
+ =?Windows-1252?Q?3snFX0xdKzKnXEBcVhOXnqNdfC9sDhZtLtWbsVRZAGz70JvEsDa5D9Sg?=
+ =?Windows-1252?Q?aopg90J72sk0QSB2EfGmhz2vsGenJYfkyw8AzGIiJmgDtLPBlVahhiGi?=
+ =?Windows-1252?Q?FkzEkeydE19cw4ptOgN/WM+11vBnGH6G4sspM0kr2HNVzduEkD1WjAYw?=
+ =?Windows-1252?Q?MRJgk+hgWJ/kkl2Pa2VXzZ9gpqtaytwSZ1+25MqrorY1GICpLKL49K8E?=
+ =?Windows-1252?Q?YBJLbIwTa/m+/AV1xyDj90W+f0nlR6tC3engPv5DBSNLXiVFvsZQ7JVP?=
+ =?Windows-1252?Q?2BIxC1XUQXDIpAtY1cTDlGt9OBdWs3QrCDgLuM0zEe72yvwM/hKrqhDc?=
+ =?Windows-1252?Q?6Ynff81O7y4StRu+qKVcHE4UOfJ9NHmRkjAaRu1WD97qf8mpTLVue1Ac?=
+ =?Windows-1252?Q?M/cormFSf+7qmnrPaWE+4uJR181ZIdM0E/AUxpXUSMI91A81+SXyJkwv?=
+ =?Windows-1252?Q?zZkSootp8FbHpfctC0bswbSD9CpFHKL6FldlAWaHYUibwpx/3nA2P/fc?=
+ =?Windows-1252?Q?dUOthZMHB1vudOKqPNOq0a2ePj+aAEA9ofKHYQGTXlnMFDjl?=
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,66 +147,25 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-OriginatorOrg: mit.edu
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DSWPR01MB999764.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 69d89d00-6190-4ee5-5bbf-08df54482e2f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 09:55:09.8559
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 64afd9ba-0ecf-4acf-bc36-935f6235ba8b
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: e3Sc/lKQrylbR7eBR4Ac4nL3slfgXiE2v4aWpedtHtKzJ59UR3vNx+kqTqdxUjrs
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR01MB6898
 
-Leon Romanovsky <leon@kernel.org> writes:
-
-> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
->> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
->> > > +static inline bool
->> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
->> > > +{
->> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
->> > > +
->> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
->> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
->> > > +}
->> > > +
->> > 
->> > Could you clarify how this series will work alongside device acceptance
->> > and private-memory access?
->> > 
->> > In particular, what should callers of device_cc_accepted() use under
->> > this model?
->> 
->> Who is calling device_cc_accepted? I thought we were keeping that
->> internal to the DMA PI?
->> 
->> > My understanding is that trust describes the operating
->> > policy, not TDISP acceptance or DMA access to private memory.
->> 
->> Right.
->> 
->> > Therefore,
->> > neither FULL nor ADVERSARY alone indicates whether a device can access
->> > private memory?
->> 
->> Right.
->> 
->> Once you turn on TDISP you effectively activate DMA, just like turning
->> on the IOMMU.
->> 
->> Userspace then gets to choose how the rest of the system behavess. You
->> can still run a strict viommu with an adversarial driver even if you
->> enabled TDISP and can DMA to all memory.
->> 
->> I don't know if many people would choose that combination, but it is
->> there.
->> 
->> > You also mention that once a trust level other than DISABLED is set, it
->> > cannot be changed during the device's lifetime. If a device initially
->> > operates in ADVERSARY mode and later attestation justifies FULL
->> > operation, is that transition intentionally unsupported for the existing
->> > device object? As documented, unbind/rebind and reset preserve the
->> > committed level.
->> 
->> I think it should only be for the duration of a bound driver?
->
-> For now, I decided to disallow state changes because the IOMMU may outlive the
-> bound device. Unbinding does not fully reset the device, so we must quiesce it
-> to ensure complete security.
->
-
-Can we allow this when the guest has no IOMMU and uses dma-direct instead?
-
--aneesh
+Follow-up: with firmware 20261126 and Devin Wittmayer=92s series [1] (backp=
+orted to 7.3.7), the stall is gone, because the firmware now sends the ADDB=
+A itself. With 20261126 but without that series, mac80211=92s own sessions =
+bring it back every ~15 s. mt7925 still doesn=92t set params->ssn, which ma=
+tters for older firmware.=0A=
+=0A=
+[1] https://lore.kernel.org/linux-wireless/20261204020518.10166-1-lucid_duc=
+k@justthetip.ca/=0A=
+=0A=
+Anders=0A=
