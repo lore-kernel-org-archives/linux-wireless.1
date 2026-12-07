@@ -1,85 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680264;
-	b=trT78sFy+94Y301z8+4q2qMKn/kHoaB2fYqsk9KtOuolSMaQSR9HldIQ7mYs3z6PfJTi
-	 i1m1IHyfsdsgNHdMEa0wcaht3L/9PxTA5IBa6TnAh/Xq3FyaVB3ti/4da42mSyODX4UoU
-	 Y7mHExr/gRwj9j/JdYIafRPNxoOSy/Pi1uskO28LxWHlWZm08BERG9g3MfwVMdfDXHXsL
-	 910vJcvkWw+eceOgqsjsUCPX8DlHKlMYVfOpxPgy9dBUsn4vScJER/kAmPCf50tKod1Zn
-	 /fQa95bpvjN1hLmY74DQkI/3ntmMRlciFXkMS4npKJ7/Nk4cqo0yG14cKJ+eB4bFx+Q==
+	t=1796681253;
+	b=xdvXnsOVeDxyiijFkcaGelsUP8VLHn185UOIpQUSI1LbGJInLs3GxnlM/quFDvSsstlM
+	 8wqaF/zc1Vh7t579doMOV0EPEMrKJPIx9ngotQbGLfg5hoI/GFM28nVO9E6WFVta0jcRY
+	 d2fOtpvlu8RVRsRm9Sss4pxOmXu32CZM7oJENCTT/WPi7GU+/aYHYM3yoBJ6GoSZajZ3G
+	 6taYJrgvcNtY9q/8lTx8f4FEW1g4s6Fb4GdESbq76FJ91GYeiLIKoccFrRJN0zeEuwmaM
+	 Cf6pLUF/1ypr28nzKM/BXgxn1YTijiOTx1HQGnAgEqNr6KiC4rBeTxokCUPJSIIAfkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680264;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=z/E6h5KKmX1KM9VIFYKnsxSeCgGBNzOBXsWlKZB7q4c=;
-	b=bJV3hFP+vq0v+qFfct7v2eNNqRXAsS0J6I6/0iRDjZgiLYcUYU7HIpnubWHtWvZtXA/q
-	 0q1LIhn+8kJvOyCCsO9nzf2vMqcLHlXPOySXtDP+tjzZX6TiIAYJNm6h1cOGdfaoiD8RL
-	 cPte4Q35tvWJwNdW6XwTzw895Gu83OK9cgUmUehUddQPhdzEyyKuXJXWl6yMBHb+BUrXR
-	 iVN3YgAC2zi+ohvUoK/vU141+Vb9gYmOp0i+XbY0SqsqzDycQ8NSHI9Xla8IDEAQDlynT
-	 ToAkPQ1/Dk4IXa++ZnBqwNBM1mviAwEs3mjPQbMtrBiQ6ondxlYkSPdDEm+KRmVGpDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796681253;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Content-Language:To:From:Subject:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=b6yzsP/XATROjHS4xA85gzK1QQf8IA9yReFfaUqGs5k=;
+	b=0SBGpcRQQpPmDdh1zxqYVcYmxzzu/BFJbDI2oTWzFTsiemD9i0t83hWfBtAMjuLa0nKa
+	 eMceHKRQV5DHBzPbhAtjj1nFvShSN4sc47r3PBN6tt3O85RNM3If4NXcb8OHp+Qn2fAmy
+	 A6iJqTpqLY7qRSSIgyfwpNw71hLDdgU6Qw/Ex7PVDe/bwodfOaqcqZ6H/Db+7fQQEWKdU
+	 g8Ep8vFJN6Dv7CitPqnk/KyyhnZyDUiWHm2JcNhwXKaRcI19NM6UytpQH3PLGXreV+n5s
+	 /lWm3rPoQTb+ORo0fQuwcW5zWgKgVxfIfLtZV9ziBdvoqbZ8S/SUQLUOntVoaSjAg4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FAbP3V2g;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=mayo.roettger@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nOm7mSko;
+	arc=none smtp.remote-ip=212.227.15.19
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B32606A31C
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 21:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4B32606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1421606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 22:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1421606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FAbP3V2g
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so26151035e9.1
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 13:51:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796680262; x=1797285062; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z/E6h5KKmX1KM9VIFYKnsxSeCgGBNzOBXsWlKZB7q4c=;
-        b=FAbP3V2gFmZq0VDn9kwiR3VMz7HQp0r+HG0H5TLX4H6LqAWQ2Ihy+wngrwYlAzodoP
-         gLaKiRdLn2mYMjXQ6VkYkeo2OBIkhMqQGmIjU/09L8iYxUhtf0/qcGPNczTv1VcpN/Yx
-         D6TLDqFCyvfd3GAB9de8cXl7Ti9d1wV6j+Lhvy5TOdRErpnBbsfDAJontnj5vTobYaV6
-         jD6J80ks1UWJLgVAtnukkePiYpfkQXLeNSH+i/dU/dZjOYS8oldosLIDr3HW0zQYlNRP
-         /9JjjVkBR7h8f4wyPWaudbpAGAXCEK7Egsn/9REqN8+mnUKV2Ai2oXC5+uMsd/j8zfTS
-         MCGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680262; x=1797285062;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z/E6h5KKmX1KM9VIFYKnsxSeCgGBNzOBXsWlKZB7q4c=;
-        b=ePlVK+y2Tt9RK0D7LIEX/8XMOYrENV+QamHZmfQOJwX8FAr2/WjVyKtMZjQVzmwplD
-         CL+O50QRmf4vyHHTw7utNqPL34y6QEkkGWKB9aa2vQXdOBg3bKYwDxFjG62/toeEML8c
-         SJXnSdx4R6GRR4LZ7d9L+0L/9+1S+Bovpp6NC6mTO5/uMY35XfpfTM7OZX5yr/rr3mkT
-         UnQrPHDPO5ec0un8xKg41+hPV7HJrQ0RncV2nYv15IPnmSYQ04RW5lpR3Rhuf70UvoXn
-         aMrF3L8QP6I+69j00XTBsuTucZ5KSsbbJ+FPgA+M40qF3xTDT0ZQobTslxjxVWGVYxBa
-         i8ng==
-X-Gm-Message-State: APuU4Z9+/Wm0+FtknSXd8xHDewpcEiXji262pAw9JaEfOO3Zp4D08MNd
-	Uvly4F+px8gzwC87YAgA6Pc0/xA/mJRMBIR4HNEHLHM08HwOnnSx6snRp6tjow==
-X-Gm-Gg: AZFdTZcSZCWOxKfD6bnxPL0DZsf0MabbON0hGFyXgSz5W23eZH6vXltbULJS0T8jqTw
-	JdSwIuQ6gpCjYJuwDEF8UZlPYoBFiqcs8Ycz7tkDgNe9d1iL/6mnHXSvu0SUBPkZMiy3uPbS1XC
-	Q0SJZHXQ+21XzvElfTiTVNVv++h4PnG97/db2ui4x2WWW6l/kY4i+GsGpQQbz07splcKp87Noog
-	1YbRyKv34CcdRQ9NsgxMD9RbOObJDTJA8z2ew8o4cLGFFY/XyMdev9kWy/rFAJlFHtg/35fUB72
-	nCXnj0A/FZafdH4SAbkQEk8y9jKwIAJhIyhdZT5jTsqmYSRM9pAHNrpPX5v7gpZvP6/JvqDrocB
-	zkRmJk27alv7oR6QelDMSWjM6NY1dAA1xdtKNt8OHf5Iez6TXvlSOx9PRkinhfU03iffaiSgNox
-	AgyZ5AhLwyOl++BL4AB/7lqgWIq3SuM81oMWxyMWzgmI2Zse5KIOPsyngqvQs9uS+Jq8a8LlLYt
-	iOikZ4ttln08C4tRZJPGbPlaJKS60xkZqXJgfgNEs535aCI6NypsSKTYhydhqN0OIUwmldhTQxs
-	QgSlRUyjMemJG0leadrGr2CYUGVsz+peWPgS
-X-Received: by 2002:a05:600c:4746:b0:4bb:d24b:91da with SMTP id 5b1f17b1804b1-4bbeb8f8a2emr242279855e9.33.1796680262068;
-        Mon, 07 Dec 2026 13:51:02 -0800 (PST)
-Received: from [192.168.1.50] ([188.27.124.101])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c12652sm18562475e9.5.2026.12.07.13.51.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:51:01 -0800 (PST)
-Message-ID: <a7e88cc7-5bea-4889-88a2-7b866a794f6b@gmail.com>
-Date: Mon, 7 Dec 2026 23:51:00 +0200
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=mayo.roettger@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=nOm7mSko
+DKIM2-Signature:  i=1; m=1; t=1796681249;
+ mf=PG1heW8ucm9ldHRnZXJAZ214LmRlPg==;
+ rt=PGxpbnV4LXdpcmVsZXNzQHZnZXIua2VybmVsLm9yZz4=;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:NCIP65F/UpwZQmj1PIRZ4nb8+HG1
+   Fei86O1kVaH9OXIvdECieZnYMH4SakhNWkqR9MztSElqyGwfynViPujrbhz7/CTMYhOq89gKNq8
+   ziHe6GydSKWgtNiZUwR6l6RYRs9WhyFKk9KItQC226t1ynnZqNk7QnxiOftuv6KxE8fpxhoRrWf
+   Q55IlJ6myLvDoKf5Q3Li1uxByW5p63R5AaDk1yDp3S5Db4nI+fMPN0tKjpo7cVQ3lJI2zTZBfc9
+   WZp1FAdUTl+TiYVMwc73HKUSgiyLIbWNV2dp/ozLSWu5mPqMuv6CdnDD5K6zo0QXfrzVLcmn8e+
+   PLyJE4SMJikZXw==;
+Message-Instance:  m=1;
+ h=sha256:
+   yo976hiJxF2otT1EqX/q2vA3fwdtKJK3i835omaqDVk=:
+   b6yzsP/XATROjHS4xA85gzK1QQf8IA9yReFfaUqGs5k=,
+  sha512:
+   OXthMprO15XmrCjVZuiKMSSa1f0TrULGXjnmEaXDnH6ekCHdS4rzsR555u71zvEhFWHCiFG54aHqD8EL3PIRyA==:
+   KSW+VCxoZrD/4vudU3UiHejtz59LlqqcTfWpX1eSpbTUigqKNd3OGhXopEjlGNl35YCO/XednYpozCYdUdfo7g==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1796681249; x=1797286049; i=mayo.roettger@gmx.de;
+	bh=b6yzsP/XATROjHS4xA85gzK1QQf8IA9yReFfaUqGs5k=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=nOm7mSko9JIqp/5NtFzcX7tfA3Tym+rhWsaq0psMpH0M2qdwiYoLgZM9mkLIsHal
+	 FgSOnorKd4xXVRHaxvjhW7FXyaCjtSotQSTjSUJmczJK84frOmMP7AkIBV+o1P8Lf
+	 9XpASNAvwAXmUtA+rVeDA8uVoovZa21507N1adXp1RQv9tz5t1mZOl6mhOVn90GI+
+	 vFcpf8m50DWja9jOnmhXYX1U96Kdq7VLVULxVpwpvdg3DdrEo3TWZVq3WeQiIeIFy
+	 XZjXCb0QX4LgmPn2UBAAkzehqN1ajPrBWgeQ/xLZDUWXhezLfpjJ7QJBJacY/XYL9
+	 Kup5KMhWRa5DbgWXnw==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1Mnpns-1yG31n3I2E-00fO6y for
+ <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 23:07:29 +0100
+Message-ID: <bc905c5f-b7e3-470a-b89d-e983619acd1c@gmx.de>
+Date: Mon, 7 Dec 2026 23:07:29 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,169 +80,152 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH rtw-next v2 5/5] wifi: rtw88: pci: Handle more RX interrupts
- for RTL8821AE
-From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Cc: Ping-Ke Shih <pkshih@realtek.com>
-References: <a3e4d1f4-5376-4cd2-b000-06cd9b91c9a7@gmail.com>
-Content-Language: en-US
-In-Reply-To: <a3e4d1f4-5376-4cd2-b000-06cd9b91c9a7@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Language: en-US, de-DE
+To: linux-wireless@vger.kernel.org
+From: =?UTF-8?Q?Mayo_R=C3=B6ttger?= <mayo.roettger@gmx.de>
+Subject: [Regression] brcmfmac: BCM43602 (MacBookPro11,4) fails with DMAR "PTE
+ Read access is not set" in 7.0.0-48
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:VkzmGOrY/6Rp3jxRm+/6j+HTF8SC5Uy8b3TmZ1jHUJhkWKMu6hY
+ Is7lCzZlNpZJjgYTjxUB8X9bf1Qi1VKzGSg0UUo2kdAPNl+adKzve9NB4Ilj8//Hr/H+FkQ
+ gyD2Cai1LBczSinNEj7km4uJh8S+8STSB7SoPGXX/x+oGMoYAX23H/Sy1ohCT0ZHrGf6hmb
+ 9Q8FgktApB7hfjRqrIJjA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:sGW+BAd5Rjc=;7pI9XoB9GhfhQv+aiTQPnMlfw7S
+ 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
 
-RTL8821AE can raise IMR_RDU (RX descriptor unavailable) and IMR_RXFOVW
-(RX FIFO overflow). If they are not handled, RX stops. Based on the
-vendor driver and rtlwifi, the way to handle these is the same as the
-normal IMR_ROK, so do that.
+Hi,
 
-Move irq_mask from struct rtw_pci to struct rtw_pci_gen in order to
-enable these new interrupts only for RTL8821AE and RTL8812AE.
+(Please keep me in CC on replies, as I am not subscribed for the list.)
 
-Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
----
-Perhaps moving irq_mask is not necessary. The RTL8822CE, RTL8822BE,
-RTL8821CE, RTL8723DE, and RTL8814AE vendor drivers enable these
-interrupts, so maybe they can be enabled for all the chips.
+After upgrading the kernel from 7.0.0-44-generic to 7.0.0-48-generic on=20
+a MacBook Pro Mid 2015 (MacBookPro11,4, Broadcom BCM43602 [14e4:43ba],=20
+subsystem [106b:0152]), internal Wi-Fi stops working immediately after boo=
+t.
 
-v2:
- - No change.
----
- drivers/net/wireless/realtek/rtw88/pci.c     | 41 +++++++++-----------
- drivers/net/wireless/realtek/rtw88/pci.h     |  3 +-
- drivers/net/wireless/realtek/rtw88/pci_old.c |  7 ++++
- 3 files changed, 28 insertions(+), 23 deletions(-)
+In 7.0.0-48-generic, dmesg shows Intel IOMMU (DMAR) read faults followed=
+=20
+by firmware command timeouts:
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 9e022cff2e83..6fa4c90e1712 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -375,20 +375,6 @@ static int rtw_pci_init(struct rtw_dev *rtwdev)
- 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
- 	int ret = 0;
- 
--	rtwpci->irq_mask[0] = IMR_HIGHDOK |
--			      IMR_MGNTDOK |
--			      IMR_BKDOK |
--			      IMR_BEDOK |
--			      IMR_VIDOK |
--			      IMR_VODOK |
--			      IMR_ROK |
--			      IMR_BCNDMAINT_E |
--			      IMR_C2HCMD |
--			      0;
--	rtwpci->irq_mask[1] = IMR_TXFOVW |
--			      0;
--	rtwpci->irq_mask[3] = IMR_H2CDOK |
--			      0;
- 	spin_lock_init(&rtwpci->irq_lock);
- 	spin_lock_init(&rtwpci->hwirq_lock);
- 	ret = rtw_pci_init_trx_ring(rtwdev);
-@@ -484,15 +470,17 @@ static void rtw_pci_reset_trx_ring(struct rtw_dev *rtwdev)
- static void rtw_pci_enable_interrupt(struct rtw_dev *rtwdev,
- 				     struct rtw_pci *rtwpci, bool exclude_rx)
- {
-+	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
-+	u32 imr0_unmask = exclude_rx ? IMR_ROK | IMR_RDU : 0;
-+	u32 imr1_unmask = exclude_rx ? IMR_RXFOVW : 0;
- 	unsigned long flags;
--	u32 imr0_unmask = exclude_rx ? IMR_ROK : 0;
- 
- 	spin_lock_irqsave(&rtwpci->hwirq_lock, flags);
- 
--	rtw_write32(rtwdev, RTK_PCI_HIMR0, rtwpci->irq_mask[0] & ~imr0_unmask);
--	rtw_write32(rtwdev, RTK_PCI_HIMR1, rtwpci->irq_mask[1]);
-+	rtw_write32(rtwdev, RTK_PCI_HIMR0, pci_gen->irq_mask[0] & ~imr0_unmask);
-+	rtw_write32(rtwdev, RTK_PCI_HIMR1, pci_gen->irq_mask[1] & ~imr1_unmask);
- 	if (rtw_chip_wcpu_3081(rtwdev))
--		rtw_write32(rtwdev, RTK_PCI_HIMR3, rtwpci->irq_mask[3]);
-+		rtw_write32(rtwdev, RTK_PCI_HIMR3, pci_gen->irq_mask[3]);
- 
- 	rtwpci->irq_enabled = true;
- 
-@@ -1171,6 +1159,7 @@ static u32 rtw_pci_rx_napi(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci,
- static void rtw_pci_irq_recognized(struct rtw_dev *rtwdev,
- 				   struct rtw_pci *rtwpci, u32 *irq_status)
- {
-+	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&rtwpci->hwirq_lock, flags);
-@@ -1181,9 +1170,9 @@ static void rtw_pci_irq_recognized(struct rtw_dev *rtwdev,
- 		irq_status[3] = rtw_read32(rtwdev, RTK_PCI_HISR3);
- 	else
- 		irq_status[3] = 0;
--	irq_status[0] &= rtwpci->irq_mask[0];
--	irq_status[1] &= rtwpci->irq_mask[1];
--	irq_status[3] &= rtwpci->irq_mask[3];
-+	irq_status[0] &= pci_gen->irq_mask[0];
-+	irq_status[1] &= pci_gen->irq_mask[1];
-+	irq_status[3] &= pci_gen->irq_mask[3];
- 	rtw_write32(rtwdev, RTK_PCI_HISR0, irq_status[0]);
- 	rtw_write32(rtwdev, RTK_PCI_HISR1, irq_status[1]);
- 	if (rtw_chip_wcpu_3081(rtwdev))
-@@ -1235,7 +1224,8 @@ static irqreturn_t rtw_pci_interrupt_threadfn(int irq, void *dev)
- 		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_VI);
- 	if (irq_status[3] & IMR_H2CDOK)
- 		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_H2C);
--	if (irq_status[0] & IMR_ROK) {
-+	if (irq_status[0] & (IMR_ROK | IMR_RDU) ||
-+	    irq_status[1] & IMR_RXFOVW) {
- 		rtw_pci_rx_isr(rtwdev);
- 		rx = true;
- 	}
-@@ -2044,6 +2034,13 @@ const struct rtw_pci_gen rtw_pci_gen_new = {
- 	.rx_napi = rtw_pci_rx_napi,
- 	.dbi_read8 = rtw_dbi_read8,
- 	.dbi_write8 = rtw_dbi_write8,
-+
-+	.irq_mask = { IMR_HIGHDOK | IMR_MGNTDOK | IMR_BKDOK |
-+		      IMR_BEDOK | IMR_VIDOK | IMR_VODOK | IMR_ROK |
-+		      IMR_BCNDMAINT_E | IMR_C2HCMD,
-+		      IMR_TXFOVW,
-+		      0,
-+		      IMR_H2CDOK, }
- };
- EXPORT_SYMBOL(rtw_pci_gen_new);
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.h b/drivers/net/wireless/realtek/rtw88/pci.h
-index b0216ab7a134..9eaf8bb5dd72 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.h
-+++ b/drivers/net/wireless/realtek/rtw88/pci.h
-@@ -230,6 +230,8 @@ struct rtw_pci_gen {
- 		       u8 hw_queue, u32 limit);
- 	int (*dbi_read8)(struct rtw_dev *rtwdev, u16 addr, u8 *value);
- 	void (*dbi_write8)(struct rtw_dev *rtwdev, u16 addr, u8 data);
-+
-+	u32 irq_mask[4];
- };
- 
- struct rtw_pci {
-@@ -240,7 +242,6 @@ struct rtw_pci {
- 	spinlock_t hwirq_lock;
- 	/* Used for PCI TX ring/queueing, and enable INT. */
- 	spinlock_t irq_lock;
--	u32 irq_mask[4];
- 	bool irq_enabled;
- 	bool running;
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci_old.c b/drivers/net/wireless/realtek/rtw88/pci_old.c
-index dbf6ebbd506f..6a64d34f1284 100644
---- a/drivers/net/wireless/realtek/rtw88/pci_old.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci_old.c
-@@ -557,5 +557,12 @@ const struct rtw_pci_gen rtw_pci_gen_old = {
- 	.rx_napi = rtw_pci_old_rx_napi,
- 	.dbi_read8 = rtw_pci_old_dbi_read8,
- 	.dbi_write8 = rtw_pci_old_dbi_write8,
-+
-+	.irq_mask = { IMR_HIGHDOK | IMR_MGNTDOK | IMR_BKDOK |
-+		      IMR_BEDOK | IMR_VIDOK | IMR_VODOK | IMR_ROK |
-+		      IMR_BCNDMAINT_E | IMR_C2HCMD | IMR_RDU,
-+		      IMR_TXFOVW | IMR_RXFOVW,
-+		      0,
-+		      0, }
- };
- EXPORT_SYMBOL(rtw_pci_gen_old);
--- 
-2.56.1
+DMAR: [DMA Read NO_PASID] Request device [03:00.0] fault addr 0xfff83000=
+=20
+[fault reason 0x06] PTE Read access is not set
+DMAR: [DMA Read NO_PASID] Request device [03:00.0] fault addr 0xfff80000=
+=20
+[fault reason 0x06] PTE Read access is not set
+ieee80211 phy0: brcmf_msgbuf_query_dcmd: Timeout on response for query=20
+command
 
+Looking at the changelog between 7.0.0-44.44 and 7.0.0-48.48, this is=20
+likely caused by the commit:
+"wifi: brcmfmac: Set DMA direction for msgbuf packet IDs"
+
+Workarounds confirmed:
+1. Booting into 7.0.0-44-generic works without issues.
+2. Booting 7.0.0-48-generic with kernel parameter "iommu=3Dpt" resolves=20
+the issue completely.
+
+Let me know if you need any further logs or testing.
+
+Best regards, Mayo R=C3=B6ttger
