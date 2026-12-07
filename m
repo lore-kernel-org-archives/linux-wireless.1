@@ -1,80 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609165;
-	b=MGol7fZWXxDTlUn6FHZvSDX2CJ7fLoCAtO6PvYIHeunK8Rq+exIIBfc1g8n6bVnZ5YXW
-	 b63If06++EoxiMED2zhhPovOg6EB0V2/yNuF/XiGAz4nPC9Wqb+TExu7f+fUROzkWTnj8
-	 bjsGef1q9cSzDz8AWiUEvvdSfm8409X+Ch7D5m+m5hXiZvW07nuJ/Aava6Lk3Sjn7IMOR
-	 /drF4ig8lSVbOY5x3IkqQxGMKrmCF07u1qTe6t3QrwhMtgFtcRpOYbfABDGKH39HIV8ho
-	 aglCSEniE6DFmiADelumNJpYvStQBmGZjxVEccGr4YPnTPs28sJi9vFGgoqGsbTLU/g==
+	t=1796609448;
+	b=WSuKbvjuBftj9tVAJzis+9IGcYbd72pgs4ZDLw+W7BU1C8T+YTG34RVXYXErxVsFkDBS
+	 mlhCIEpNZC2MAUggkksMLJs2TbXSrtTKvoGoS8/rvGecpbS1HrWejHDIHvSNf45y5HHW0
+	 Xhg14kBM1xxROeGCbS6yAt7YtWmElbuPuZ1BTF0i2MoJaVS8curDrs0gagyIv4WUyUQSM
+	 7iyMoi/jqcJQwJW/1e1HbV8C2ccxwU0+ByWdEs4hVdy5w2ywEleViBZ4uQ/w3Ud3BB2Db
+	 UWW1QL57MXAWD0pwgqF8NsJPh8GhT8FhUkzEx27ikl9MIDjMYIeL0w5Rbgle6TyTFKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609165;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=7WJ0Dy0Xhc7BfoiRNW1trSirn5OTN76Gtv2xULu1Wx8=;
-	b=cstYAtrnl8KlaPLoVl6XbokO7XlynUB9arbkjtXounzlnMyqgfJgXYP64jlfLTEWVxSn
-	 AzTEQFPY2nbE8CXylLGUs0n/KRnHSQPX2QjRbKbg4jxA+LYiow8Lt64fQxyig6WAYr3j9
-	 ID8Mem/iu4sD37Cs5iZ7ITTqFeWulSgTSNBum05bNY5mWaeUvoZPXusQ5yUwABcxXhCYC
-	 rBxj46vWuErt+H3LBiAuVWvigH4oxXli9Qd7rW5ugf88S+xb4QawYIF/5yX+qOwrCQm25
-	 TooGQd9Vr5JpE85oDA78Bfm6V4mvXQfnFkAKoDrhOcpE2AWfbzpWeZjKa9lJg2eRreA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796609448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=O3ovqnHd0F5GqQbL6uhQxlch1GaqvLN/BpcG++jWt5k=;
+	b=eTHu3tp/n71GOpzJOFN9BBACGamLO585jwXW0G9JrTQEg+QnUhy9x03mWeSppzdzAGNm
+	 GXUf38zpdiFbyzggpYVKvQYjZYXe/Xs2y9YrMh0Pf4WC5ePsDmfoTDnZ8DXji+iLsq57l
+	 fdQf7XYTmTsbGvEn6E8gSgGpNNdI6AzSnV8h42eNqokemdq8hkBjsUvnSPGWtJ24lMqcV
+	 cf3mhgKrcPWfJCZsKxIWKMOOtukPnrWNMCwDFAAYYILfcksr8Od0FdiQxMw40CWayZZ6y
+	 a3AnCazAfRlzD/it4gyDkJ4+6Do5OTlQ/Jsf2jqBrse6B7n1R5uX6iYXhw/R79w9X/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=jfZ0wg10;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=morsemicro.com;
+	spf=pass smtp.mailfrom=morsemicro.com;
+	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hWhgKLwP;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51198606A321
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 02:06:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51198606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BD7B606A31F
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 02:10:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BD7B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=jfZ0wg10
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B725p0qA553841, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796609151; bh=7WJ0Dy0Xhc7BfoiRNW1trSirn5OTN76Gtv2xULu1Wx8=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=jfZ0wg10E2HsVTFtRk0dpY18V8MVCwOwPEovipwNU0zgcOcFepweUEBSLTza19XdP
-	 sv48duT0kg8saPqG9bgcKtb5caFEF+03E0NVjFr8Avf+utrxUVmBFq3gA/U3mgDBia
-	 GG7eStOLlmkMNsGpKufAJENeYlUVo9sb5qqlvRoj8CAj0qI83LOgJUYEs/7W+3fJtW
-	 eWL8SvLlvpgrGJjasox0UZ393Q0Oh2+lARjkGFCMvzLLwTucJEDwOjWt61+QJnITud
-	 BUr6KMTk6mrBSWNpmVxNv/9CcB7Ota7KCcAtmDVveOYJZSSmQL42IoFwoEXsH5UIoq
-	 GKEIfjdhllmGg==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B725p0qA553841
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 7 Dec 2026 10:05:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 10:05:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Mon, 7 Dec 2026 10:05:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
- 15.02.2562.056; Mon, 7 Dec 2026 10:05:51 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: "maoyixie.tju@gmail.com" <maoyixie.tju@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, Praveen
- Kakkolangara <praveen.kakkolangara@aumovio.com>
-Subject: RE: [PATCH rtw-next] wifi: rtlwifi: pci: reject oversized RX packets
-Thread-Topic: [PATCH rtw-next] wifi: rtlwifi: pci: reject oversized RX packets
-Thread-Index: AQHdhWrEfNwRf5PAx0KiCPrIqPVp0LdQ1APg
-Date: Mon, 7 Dec 2026 02:05:51 +0000
-Message-ID: <6bcc050fc42d48a59430c38f43d5b017@realtek.com>
-References: <20261206-rtlwifi-pci-rx-len-v1-1-b42986e5ba4f@gmail.com>
-In-Reply-To: <20261206-rtlwifi-pci-rx-len-v1-1-b42986e5ba4f@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hWhgKLwP
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a070781f63so1201512b3a.1
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 18:10:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1796609447; x=1797214247; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=O3ovqnHd0F5GqQbL6uhQxlch1GaqvLN/BpcG++jWt5k=;
+        b=hWhgKLwPaSS5cOfvRwJ+94OGTGsnUFsTMoHe2y5mMmg7bD4GFm9/+2fZKpgKfrZBwz
+         JAPRWVECuCBDR/7M4wH4HdNtgB0EuK0zCCjerIvly36VSTbDUMjJvABSD5HrR70P7/in
+         0QWxjVjawPZCW8dK1kK8dZldcuoO52M2CZZMvyMk632xi5NsvZ+Lq40MF7ybKzVBCIo9
+         etciY1R/RmovcFS2QTjGEDXipXIfj+YIHdvZVBjCBOQ+zo2Jbo36RG6jV8v9Fg6SSULP
+         2rIo2VG/k0n7hKACbk47X8o4sWHi0WBrwuucpZSHbuwtlb1PpBZdulyfrJ9kdIL6rH9l
+         w05A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796609447; x=1797214247;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=O3ovqnHd0F5GqQbL6uhQxlch1GaqvLN/BpcG++jWt5k=;
+        b=C8YFze9Ztt/hp4yf2kQro7oSUhkypzuGd+wMJeVEOCEEnwUEpHSJAuv807Lpgl/lOd
+         7k0wlX4v77vPmIvytt5Fk2oOA/a3BNC4IHoFiPDht8JOcIVsxlBTXFVR05INRst7Js8Q
+         2Uk2yhX9XvrmFUsIhSg5ne3L4535KFxvbSPn9cc18jhjGc1Q4LwPgC70es7fKp8pfqhP
+         q05tpa6v5dxgE9GlyQbIAqEI/jY3ELB5WZCxhnbwnh0wHzIlG0c00sx3TdbXmOy7jeJF
+         t+Qim/mMVWPyASwziWO1ASOlDF7UZ1J0wT3HSGoqQ7VT8OCNRcASExyDoVSsU7AwpmS2
+         eYng==
+X-Gm-Message-State: AB4q+uFUW3XroBvntfpfPzBEDpbiSLm6bJ3so+I1sxVZEZZ5QT8+oQ0P
+	YsaBJlgzEIE7/7wDjemUNL4vJ/nf/jH/TByKWT26Rue9FTWWhuSbXBQV9lkLBDiJESo5T6kWzzP
+	b+siH
+X-Gm-Gg: AZFdTZf/xZko3ZUY6gl7vbWAyp8IxeT5KgECEP//WlRqkixpSgv/FaKKBnCvTIczNI/
+	l9dGgzRbbuups4zKRtCg2PmHxP83nuBy4a7fHF76hO6E3/3P0JNxAH211IUMpZg0RdTmgcdw8r3
+	Wb1wrr1Sa3BDKScy7TNiQP+tIrW+/iCPj8g292HR7imRHr5lyudcVoWfFCGhlHZBl3X/UYJlwKo
+	x8XIX5GA2L2hQCmPR/MwQFJm2DbWbmsnqK2xWPUtSDwhlo+OanaWl7Z6G7Q2/uarGh4xubOLqER
+	Xhzce/cxPK77FbUorwuSNYI+ARDBnCd5LsM6ktCiPCz7kqFRyxGwiDX43yI7maULGWmFh3O+crN
+	jkGRxEhRJpr+yTZGgs0xHhwpwQPe5ymbW5dTFuhHZ4ngJyLIk+QC2HmokOWSfRmRYUGqjHGyJZf
+	8tUQCJT+Cwb1NYD+jewv+4IGENh65xyKkTF+vabBeaeMlKnHEi/d5gtEc/980qUQTisDE67CSzc
+	8AzpHTJwYVqn5j4V0rgi78i7sjGPNdpofw38Lz24qzythtMB0mRXFtAjSyPmtrcczOeKerRRhs4
+	/x4gqh92oQk2jlsiHpImeeV1+T3OsU1e4tL9BNQ7+QoQSrxsOsTIwQ1cueDTkTBjnk4dbJQqSOB
+	OLBBlOKkAKiU4o3DZ8gWKnDoNgg==
+X-Received: by 2002:a17:90b:248e:b0:3b3:b61f:52a0 with SMTP id 98e67ed59e1d1-3b5e061cd12mr5797660a91.22.1796609446575;
+        Sun, 06 Dec 2026 18:10:46 -0800 (PST)
+Received: from localhost (60-242-93-14.static.tpgi.com.au. [60.242.93.14])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddabfda4sm14636067a91.0.2026.12.06.18.10.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 18:10:46 -0800 (PST)
+Date: Mon, 7 Dec 2026 13:10:42 +1100
+From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+To: John de la Garza <john@jjdev.com>
+Cc: linux-wireless@vger.kernel.org
+Subject: Re: [PATCH wireless-next] wifi: zd1211rw: add led module param
+Message-ID: <7unooezzqsjygxj2up3k5mbwje53s246yf6lquttavpbt4ssyd@ewpjg4yu5s6p>
+References: <20261207003914.68815-1-john@jjdev.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,20 +96,16 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207003914.68815-1-john@jjdev.com>
 
-TWFveWkgWGllIHZpYSBCNCBSZWxheSA8ZGV2bnVsbCttYW95aXhpZS50anUuZ21haWwuY29tQGtl
-cm5lbC5vcmc+IHdyb3RlOg0KPiBGcm9tOiBNYW95aSBYaWUgPG1hb3lpeGllLnRqdUBnbWFpbC5j
-b20+DQo+IA0KPiBUaGUgUlggcGF0aCBjaGVja3MgdGhlIHBhY2tldCBsZW5ndGggYWdhaW5zdCB0
-aGUgc2tiIHRhaWxyb29tLCBub3QNCj4gYWdhaW5zdCB0aGUgc21hbGxlciBETUEgYnVmZmVyLiBB
-IGNvcnJ1cHRlZCBkZXNjcmlwdG9yIHRoZW4gaGFuZHMNCj4gbWFjODAyMTEgdXAgdG8gYWJvdXQg
-NyBLQiB0aGF0IHRoZSBkZXZpY2UgZGlkIG5vdCB3cml0ZS4NCj4gDQo+IERyb3AgdGhlIHBhY2tl
-dCB3aGVuIGl0IGRvZXMgbm90IGZpdCBpbiB0aGUgRE1BIGJ1ZmZlci4NCj4gDQo+IEZvdW5kIHdp
-dGggYSBDb2RlUUwtYmFzZWQgc3RhdGljIGFuYWx5c2lzIHRvb2wgdGhhdCB3ZSBhcmUgZGV2ZWxv
-cGluZy4NCj4gUmVwcm9kdWNlZCBpbiBhIHVzZXJzcGFjZSBoYXJuZXNzIHVuZGVyIEFkZHJlc3NT
-YW5pdGl6ZXIuIE5vdCB0ZXN0ZWQgb24NCj4gaGFyZHdhcmUuDQo+IA0KPiBGaXhlczogMGM4MTcz
-Mzg1ZTU0ICgicnRsODE5MmNlOiBBZGQgbmV3IGRyaXZlciIpDQo+IENjOiBzdGFibGVAdmdlci5r
-ZXJuZWwub3JnDQo+IENvLWRldmVsb3BlZC1ieTogUHJhdmVlbiBLYWtrb2xhbmdhcmEgPHByYXZl
-ZW4ua2Fra29sYW5nYXJhQGF1bW92aW8uY29tPg0KPiBTaWduZWQtb2ZmLWJ5OiBQcmF2ZWVuIEth
-a2tvbGFuZ2FyYSA8cHJhdmVlbi5rYWtrb2xhbmdhcmFAYXVtb3Zpby5jb20+DQo+IFNpZ25lZC1v
-ZmYtYnk6IE1hb3lpIFhpZSA8bWFveWl4aWUudGp1QGdtYWlsLmNvbT4NCg0KQWNrZWQtYnk6IFBp
-bmctS2UgU2hpaCA8cGtzaGloQHJlYWx0ZWsuY29tPg0KDQoNCg==
+Hi,
+
+On Sun, Dec 06, 2026 at 04:39:14PM -0800, John de la Garza wrote:
+> The usb stick has a bright blue LED.  It is nice to have an option to
+> turn it off.  Setting led to 0 disables the light.
+
+FWIW new module parameters aren't accepted anymore.
+
+lachlan
