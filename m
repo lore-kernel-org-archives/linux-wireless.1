@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=89.117.60.245
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603995;
-	b=rnZgXc3oqWBwjrruoddiu+13iwgfAWrc+xkXdkAkM49Ox5PgA2NRGZHZwK7K8LCH4lUk
-	 7rb84Hwb/0sfS3ckNCRHzwbNOKPGZJ137CwFkpDcC/PDdQnUhxNh0FR7TZvh8GXgcTzVV
-	 S6siDj2BNI4vlyDd3sFdNr5WGx8XjOcCCJVLdyPP28AwgBZ5wEYa80gSSKgL1J3mfZb+5
-	 dHj9b6/6zWOutBe2l1lRnR+rzXCPJ5TfLtZ7WeJTLjV0q5smJOv88RIHSvWCKNm3w+IP3
-	 FBHRXOtZZvp1mEFJmL2d8XxNo0H2YbxddA9Gl9aRgRAmBuaaEGoz42oDU5PaS/4mygw==
+	t=1796605542;
+	b=n4IpuTnvRf5a7sNTlG0K3dnPU2V0Wa2pl9LCOcb34sZT9JL/309kB1QD61h00C/hj2Ng
+	 EK9s2VzUqQBXG+cnLQnofx3ki4ayJeQMoj+r0V6fdgM+7ehCjxTV2FoYZQ0sPAoY6AMm4
+	 PaupdppsE9wMrR2uCsZxIZyIyG9ab16fQzk2fakjSqbygNGw1TNZDFq2NG6574dHL+0kl
+	 kjvZLM0+JFJuk64Tp5nKObsLqJTFIONlO+ifKQGhCuiBo+FRno/TU12kUIK0rK4ZWjFZC
+	 xzyHm0wwQsdsC0BULQ/iD06WTt12EEcPJy16ov9R9ix32JIP8nl4LfKdbFocVGiYEAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603995;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4c3/vT9jqnv6+JrrtNq8RBaEH47VJrAYTUd7jtJKfDQ=;
-	b=ZcsA4OYkvhX5QuSeYgHjRA9PJuDyCGcOYgODp/JIp6GKb0sSFOs9VUy89XmNTRyx8yOl
-	 RGmm5uRVcKjQG6YTw9QrBgPtzAw2VxISM6ubBIGvQkopskebLV7mGQLdCGSBVKL5pqUVK
-	 GqLyCvQVcH0guVTgaAco6jGMHGnrQ/xKG6VLzcSqda8yXrzBmsFLKIb/MWDv2JpTtK/nL
-	 qfilCQb5Tm4o14+xfIA+m6Xe+sufh2M+4wOlS5TlKvMRQwcPmbwHPO8O/J+eSFP5Ho5zX
-	 6VI5OqR1IRFjYE+m3zTIGMRj2ASrTBLF21Moq0IblO2lmedulhtyFyUBuaOGiviymYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796605542;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Date:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Last-TLS-Session-Version;
+	bh=TjO6ssmVfvFBP2bcrH7w+ElESelhoMzsq49YyJnQujQ=;
+	b=FTZ4lEBouKlHIEH50Qw3IQcAElj2OxHUI/44pB53tCNaOLDCaNjYdMHfUNOqw2D8hT0j
+	 OJTCEOVUPTjx1qjZLJlTDa6I+zqMYqdMRV/vCpVSpg7C+CW0zXhlGYhCm4QyuiO7lzrHj
+	 m73xpPAgyU3e6BfggOv4Fpv/vD6gAcWJPmmpuDhhG8mXUMfcr7FGS/EJIZEPpGtLla+Ri
+	 Mmj0A02E99OH+i/e7rRHNK7hvsx0KReHy1VbXXlLaqvgdPm+EJ8LgNJenYfsKUrWIIkkR
+	 NnLsYlwPtVejkeyDoc1AwaxMw47CmH5mk+tipUIs69vpXCLQGYCEXHRWFsWW9liow0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jjdev.com;
-	spf=none smtp.mailfrom=jjdev.com;
-	dkim=pass header.d=jjdev-com.20260707.gappssmtp.com header.i=@jjdev-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="CutC9Z/1";
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=speedmail.ch;
+	spf=pass smtp.mailfrom=speedmail.ch;
+	dkim=pass header.d=speedmail.ch header.i=@speedmail.ch header.a=rsa-sha256 header.s=dkim header.b="t/jQZpIX";
+	arc=none smtp.remote-ip=89.117.60.245
+Received: from mail.speedmail.ch (mail.speedmail.ch [89.117.60.245])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E2D606A31F
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 00:39:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18E2D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jjdev.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=jjdev.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88198606A31F
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 01:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88198606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=speedmail.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=speedmail.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=jjdev-com.20260707.gappssmtp.com header.i=@jjdev-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CutC9Z/1
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-15ea896ddc8so3583947c88.0
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 16:39:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jjdev-com.20260707.gappssmtp.com; s=20260707; t=1796603994; x=1797208794; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4c3/vT9jqnv6+JrrtNq8RBaEH47VJrAYTUd7jtJKfDQ=;
-        b=CutC9Z/1z8cxGIe7zZ2wred1EZumI2TDJsszCiFnbU9mOOsuWYtcaDf9ZeqHizV23x
-         vPbrgJVuGzv7U5r0RW2ag2atKysssztuy/1dCcawZRZmzH4507N86g21svmvyVSpdkrU
-         8ypmkpPx7zh5zqc2X0gqsIoqEcDc90ing2WDm24Tk1mfcyjncOuViz+ljLbegh1PX0l8
-         nVnvnpXF8oJWPFuSg1ZmN0uICULiMCjCXnm/C7XKdi1tTUakFW/dBWbpcJqO+optwC9u
-         O+EeZby9IZVMVAInwxwr48QEyC9z9Z1Wv1pYD14UipJlUkgQMH5uy/zrnWs4eXeS88Mg
-         fIRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796603994; x=1797208794;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4c3/vT9jqnv6+JrrtNq8RBaEH47VJrAYTUd7jtJKfDQ=;
-        b=RHNjwy96wtHi7fVGxe+z+VCc0RiOTdemL4xXpxefinJL+7jrDuayjJsiefyyeRWY4H
-         fGQl2pvj3U81tzlVmUlhWHldSmWTki8K3bJFfrEOUUIsTeIIqkvWfPurw+YEn8XsRM4W
-         eg9MLzQPJP29I6ZYRYobLtrh/uktcZiLxB2FPfiB3pfBS1dwFfsx8+LPRvPr82qNvQcr
-         wBOrBNdQp6APzWlmBmZEFsYoQjqRhEVubY1u0TWpslREnJa2CjBVu4XLf1mDdAHSbYV/
-         spmpLISk95Ae+EwsU0n3dSgRhEWeaRyIIqMlbiHgBnjU9BQOBHWiPP9vpjAl9kALMUr9
-         +sig==
-X-Gm-Message-State: APuU4Z/MBIxDaDDMhBdf7isNdQIOuo7uayvBjVh/SJM5ny8/MmL2hC8E
-	5jReUPTaLMwEfb6LoESYSlPvRkowR40naRWlftT0EXGPQ+emcQjLxOhWt+gbYMb0GPNdcznoqZQ
-	3Xl9psY8F
-X-Gm-Gg: AZFdTZcMrFqiUEToEZ5GnvGxFRWWptsmqccvdK1GTUtcBP9GHpNRiaN5owHCnZ6kpUZ
-	7YKghIIU6+GitMnRUDhCUk3b4vj133d0SsWwlGfpipLDcUdI/LSsqRN0D9hFNr3BEJCwSbEvZZe
-	tvSnFRNXrSN7HZWLngKimFCSYgyYvcP2kfgkWi306TM+sbfioM+p3S4O//fDm9wMqY1eBH2Rk2w
-	fNheSJ3qaWjDWKLuSDbTj8p1i8hXOhrNpWIf4Uebq6pzgXOLBTTJsqIo9u5OeEI909K7isgh8WE
-	6u65PFfLjUGzBT9pKIrJ19tHnDiYp5SRMaRyCFSkMV104ICCuWEr+gBxJ724GJWy+HVcT2CYB7r
-	lTf25BeR95AWMWp8GP0CgJVsz7pn0TDg2iZq+nx46qvCpWLSBVp8sJ6bMO8PSHwM4SNZKzUL83Z
-	qu74TKrdjDmP67eS8FhfkVdYyKTHGfbLUPk3O6OOuC53bvnqMf4Ks5bCfuCkdWumzgj/3sE23re
-	9b8o0vzowg7OSm5Nnhr4aXlp9nb8F9KygQ/C+u5TZaIdtVNrrjRZjI9dELvrGXAl/EcOqXKGzMb
-	JrdgWy1XJH7JFreSUh0httAsnfHMJNeh/9pI/Gyo1XWPRaGm6Zj2BEP2KwisfjO4MfZgZnyn7kf
-	L9mkYm8CIhC4yfu1vretc4C5V
-X-Received: by 2002:a05:701a:ca04:b0:1b3:a05f:892d with SMTP id a92af1059eb24-1b5d711e318mr8720716c88.40.1796603994055;
-        Sun, 06 Dec 2026 16:39:54 -0800 (PST)
-Received: from jjbox.local.ftr ([47.154.8.102])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d643dbd2sm30283346c88.6.2026.12.06.16.39.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 16:39:53 -0800 (PST)
-From: John de la Garza <john@jjdev.com>
-To: linux-wireless@vger.kernel.org
-Cc: John de la Garza <john@jjdev.com>
-Subject: [PATCH wireless-next] wifi: zd1211rw: add led module param
-Date: Sun,  6 Dec 2026 16:39:14 -0800
-Message-ID: <20261207003914.68815-1-john@jjdev.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=speedmail.ch header.i=@speedmail.ch header.a=rsa-sha256 header.s=dkim header.b=t/jQZpIX
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 42C19403BA;
+	Mon, 07 Dec 2026 02:05:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=speedmail.ch;
+	s=dkim; t=1796605533; h=from:subject:date:message-id:to:mime-version:content-type:
+	 content-transfer-encoding; bh=TjO6ssmVfvFBP2bcrH7w+ElESelhoMzsq49YyJnQujQ=;
+	b=t/jQZpIXPqXShDLikZaD1UmAUCb4y7MOqvjR6PtsbPZSM2Qp1RcYjQWcnEb1apht2RpvBD
+	k7MmQudDIyDhf8OXPN9ABSsSI0XKQjJmdbTbtd9nnWF7XemtbBdmpGycXksOBouRBCLt/j
+	3XrM7ekKV4IJlPYa8Ka6JjWG03MoDr2SmCEHF1JqpMhx/ExCcPiIpWaQYHCrPyHuTt6C1A
+	QF7I4I6KGwqoNdWtkCvH8xwukps3NaSP2Fz92DmmRzDgrw11zlBlg3hgvCc74ZrB73wNrC
+	D6w6PdHuaffGJhoh1Tsv1c+m4bQFnhU2FadUAl26wJnOGDw4kLMnRnBXoZcNbQ==
+Message-ID: <92291c266ad4cba3a597cdad798912754597c268.camel@speedmail.ch>
+Subject: [BUG] b43: N-PHY on 5 GHz keeps the 20 us slot time from the
+ initvals
+From: Patrick Kormann <pkormann@speedmail.ch>
+To: linux-wireless@vger.kernel.org, b43-dev@lists.infradead.org
+Date: Mon, 07 Dec 2026 02:05:42 +0100
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,49 +61,54 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-The usb stick has a bright blue LED.  It is nice to have an option to
-turn it off.  Setting led to 0 disables the light.
 
-Signed-off-by: John de la Garza <john@jjdev.com>
----
- drivers/net/wireless/zydas/zd1211rw/zd_chip.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Hello,
 
-diff --git a/drivers/net/wireless/zydas/zd1211rw/zd_chip.c b/drivers/net/wireless/zydas/zd1211rw/zd_chip.c
-index 3bb51dc8d035..8933bf21d133 100644
---- a/drivers/net/wireless/zydas/zd1211rw/zd_chip.c
-+++ b/drivers/net/wireless/zydas/zd1211rw/zd_chip.c
-@@ -12,6 +12,7 @@
- 
- #include <linux/kernel.h>
- #include <linux/errno.h>
-+#include <linux/moduleparam.h>
- #include <linux/slab.h>
- 
- #include "zd_def.h"
-@@ -19,6 +20,10 @@
- #include "zd_mac.h"
- #include "zd_rf.h"
- 
-+static bool led = true;
-+module_param(led, bool, 0444);
-+MODULE_PARM_DESC(led, "enable led control on some systems (default 1 on)");
-+
- void zd_chip_init(struct zd_chip *chip,
- 	         struct ieee80211_hw *hw,
- 		 struct usb_interface *intf)
-@@ -1313,6 +1318,9 @@ int zd_chip_control_leds(struct zd_chip *chip, enum led_status status)
- 	};
- 	u16 other_led;
- 
-+	if (!led)
-+		status = ZD_LED_OFF;
-+
- 	mutex_lock(&chip->mutex);
- 	r = zd_ioread16v_locked(chip, v, (const zd_addr_t *)a, ARRAY_SIZE(a));
- 	if (r)
--- 
-2.56.1
+I think b43 has a slot time bug on N-PHY cards on 5 GHz. I found it
+while
+fixing the same bug in the FreeBSD bwn driver, which shares b43's
+design.
+I have not tested it on Linux, so please treat it as a pointer, not as
+a
+verified Linux bug.
 
+b43_set_slot_time() in drivers/net/wireless/broadcom/b43/main.c returns
+early on 5 GHz:
+
+    if (b43_current_band(dev->wl) =3D=3D NL80211_BAND_5GHZ)
+            return;
+    b43_write16(dev, B43_MMIO_IFSSLOT, 510 + slot_time);
+
+For N-PHY, b43 loads the same initvals for both bands (n0bsinitvals16).
+On a BCM43224 (N-PHY rev 6, radio 2056, core rev 23, firmware 666.2),
+those initvals leave the IFS slot register (0x684) at 0x212, i.e.
+510 + 20 us: the long 2.4 GHz slot. Nothing else in b43 writes it, so
+on
+5 GHz the card would back off with 20 us slots instead of 9 us.
+
+brcmsmac (brcms_b_update_slot_timing()) programs the register on both
+bands.
+
+In FreeBSD's bwn, setting 510 + 9 on 5 GHz (and shm 0x0010 =3D 9) roughly
+doubled TCP throughput in both directions on a busy 5 GHz channel
+(about 5 -> 10 Mbit/s with everything else unchanged).
+
+The FreeBSD fix, for reference:
+https://github.com/sirdir1972/freebsd-bwn-bcm43224-11n-fixes
+
+Possible fix for b43 (untested on Linux): for 5 GHz, write 510 + 9
+instead of returning, for example:
+
+    if (b43_current_band(dev->wl) =3D=3D NL80211_BAND_5GHZ)
+            slot_time =3D 9;
+    b43_write16(dev, B43_MMIO_IFSSLOT, 510 + slot_time);
+
+I can test a patch on FreeBSD hardware only, but I'm happy to answer
+questions. The analysis was done with the help of an AI coding
+assistant;
+the register values above were measured on the real card.
+
+Regards,
+Patrick
