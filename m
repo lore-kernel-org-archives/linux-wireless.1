@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796630430;
-	b=M4zxjUJ+XUKC06SsRW0f0WnSn9ER2TP5yzuaWM2+6uAYGI+/eTSqOfz0QHDCQ/ig0daQ
-	 gaDkN0udGE1ERvBxdIdcdItnpcRxVU/LKdmpGHNnHiNTcDXzzwfPOkEhTw+E5I2Q+wKr6
-	 ptBTzL8E9DL9nIeKHXx9gqCfnIHLN+zeDAnZuLymNSe91m7s08ft8BJ5PaACqfdhhw0kj
-	 pYJVkW32d50Ef+k6Lf08G+1znoj5/ilIki3J0C08zF+a/FB9RQK+MIDSPC+ID1poLgcwf
-	 ckEq1iYUiwf9eGbSBg6Fbf9D3jojF7+5D7osGfsVoux3Tu7lgc+FmK8qJHiBfv6EVlA==
+	t=1796630463;
+	b=de4d6K4qr6Kt/LRSuiH4caNLUwCQOprxPxQlN9JP2VfFM9s++v6+4tSOiNr7RN2Sld1v
+	 9ydnkJ05hoNKy5WtJXlS3U1Vls5bbNQyddWNc/sUcGYXdUNZL7b1Up0yoGCwlYNduOuJu
+	 C8qXNgEwrMY66wRqvR1sV9b2U7g8hIixBTcsIlLKjFZ6ecuywcJJBuY4/BFo2wC0JTtbe
+	 538wTKXBUw0zc4t8dr59CfXUt40T08JrGJE/kxSpYKUR3ChsT14O8vRkcTg+kUv7oDTFM
+	 LBrugzBjTZxf3PqoLJML9ezWxeADv8hj+Z0YVB/QxbnzaQKr0SkRdhmVbQHU/YLvBRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630430;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=qWLff2mK0bmx6WkDJoCao5hJhBRnZ1quk7MuWHCVvg8=;
-	b=w+Z2CEpY3VqvkCvYBc+v669ZqEvngtM6omGum90+yPaViTpgQMijCVpM6brnK9m8kRHv
-	 zzPERIvptlOW1hS3QP3C76VtN+FXbkkT/wijhEKhqPIqlpc4mu89FNSIjbf/95qgJidQs
-	 ouEltEgR/3zFoOpSOpI2I0w8Fu08H+g9iiie77Va9x0l7eZFAnKwEMH0nIWmySlfEvT6d
-	 O3qZt5fOtJDvI+gW/AMlk4fro5jVAi/Yvdgga+OHujTD/fgihTUb9VYYvKnQl35QFpT0W
-	 Fy5ghbJIY+lIK4OHs1163lwH90hY54KJo1m4buKYKW+ZK9a5tokuD/9c1nZq5wsOB5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630463;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	b=PVvPeVrzbEHJa8IYRnbvUm+N4IvRbKadReYCwTrPAWcVg+kp3Ef95+EB7d84HIEogPTp
+	 g7YfG+uTjkoLSGwyMtTfX0cp5CIDhK76kqin0A267Fq8ek5JdHPu3amRLXa/kylFBD33P
+	 rd0SFp7x+vxtrIO3ePL99WX2luduiXJL2Sr5qVDl8JkPJ5jzaDUQOEqY8sVpRLNzZf0g4
+	 ZaMJFAJdKhblzXhP5aks5h8hc9xVZWcNvt31YLHuPt7WV8Gup//I7iI8n9c8U/RxoKb7W
+	 LpO+ZIrOtAREnX8CJBQOUgzyEgBDnrkNuZnVYpvUxOwecRAZkj2/le+f7BlqHaAbODA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=pVwIZ8X1;
-	arc=none smtp.remote-ip=212.77.101.10
-Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC670606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 08:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC670606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F52606A31F;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=pVwIZ8X1
-Received: (wp-smtpd smtp.wp.pl 26539 invoked from network); 7 Dec 2026 09:00:14 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796630414; bh=qWLff2mK0bmx6WkDJoCao5hJhBRnZ1quk7MuWHCVvg8=;
-          h=From:To:Cc:Subject;
-          b=pVwIZ8X1wvJBYqa2E1EN6MDwj7+x+EkZCZJV26LSe8ynaYpHk+2MScs967fV21BmC
-           1FJeoOcK9ydLbatkq/t6czoqNir7wNaZxb+Y/Lh0IGMrqXyfJg0G9D7MTba3EEYLkk
-           09O8Rq+s0c+zIB9UjY3VR/cEQtw1swn/owkVhKpy7y0vn+odQuAjOVHaNV5daq+QDf
-           NiZl6eyYtI4uVE+Y495uerlA4rVJa7gKLvgsQ2jWyvFoTl0pP5q50rqEtCqngS0Dh1
-           GqludrV68FBEd54Gu/3nKotH4NhLAyw778uZXnqnyf7dkePOtIV0BiRngaMgDcUHpp
-           dWBFCxlYi5vEw==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <luob87709@gmail.com>; 7 Dec 2026 09:00:14 +0100
-Date: Mon, 7 Dec 2026 09:00:13 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: luob87709@gmail.com
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless v3 2/2] wifi: rt2x00: prevent TX_STA_FIFO URB
- resubmission on error and teardown
-Message-ID: <axZnjS9WbQ_JSZM_@wp.pl>
-References: <20261204060647.476-1-luob87709@gmail.com>
- <20261204060647.476-3-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ok+luNUE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9861A1F0093B;
+	Mon,  7 Dec 2026 08:01:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796630462;
+	bh=jZhZFCATpEQ57zw/BZv5yQnPw6NU27Hn/DO2vmK6ebA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ok+luNUEomW8lOuco+y1sISrNXOhO89JKjSQX4kkKj0bQ9w1rhRQaTiiaHavw50uw
+	 /GlEVKvDgYl+EgRLkEo2LJRUJI4rJQix+RXV5Y8fnNxiUGj6elmjY48Lh/4hlPlRJp
+	 hBdFgs1v3Y+xm/+wB571LabkfH+fm5OOkflWYC3gP5S211c1Mqkw3O/CBR3QzdCvOA
+	 IpyDrJBd9X9wpvYWj74lzh5gLMXVSnTnEdvYGGnhuhO3q6Gnp/C9AN40KRKWfEbj1H
+	 dcjxP1HSgoTSyD7ukw3HXJTiW/Qm2Cuv2yaAPWGzHVGjx7szWaN3WNCaAEEcbYCayI
+	 NFM50S2hjwvLw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xaTec-00000007AqC-09U0;
+	Mon, 07 Dec 2026 09:00:58 +0100
+Date: Mon, 7 Dec 2026 09:00:58 +0100
+From: Johan Hovold <johan@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
+ claims
+Message-ID: <axZnukR7a9XCpXm5@hovoldconsulting.com>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -68,164 +108,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204060647.476-3-luob87709@gmail.com>
-X-WP-MailID: 4b1393c251bb39f16ea82eee2c675d47
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 000000A [sWNE]                               
+In-Reply-To: <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
 
-On Fri, Dec 04, 2026 at 02:06:49PM +0800, Bin Luo via B4 Relay wrote:
-> From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
+> 
+> A successful CDC-ACM control probe can claim its data interface before
+> registration. If data registration fails, cleanup can race with module
+> unload when no tty is open:
+> 
+> Thread A (cleanup)                            Thread B (unload)
+> 
+> usb_driver_release_refused_claim(data)
 
-First of all, before posting please cleanup AI generated text to
-something that is readable.
+This function is not added until later in this series so this
+commit message does not make much sense as it stands.
 
-> Two TX_STA_FIFO polling issues remain on URB failure or if a TX queue
-> fails to drain before rt2x00usb_uninitialize():
+>  usb_unbind_interface(data)
+>   acm_disconnect(data)
+>    usb_driver_release_interface(control)
+>     device_release_driver(control)
+>      device_release_driver_internal()
+>       __device_release_driver()
+>        klist_remove() [last bound interface]
+>                                               delete_module()
+>                                                acm_exit()
+>                                                 usb_deregister()
+>                                                  driver_unregister()
+>                                                   bus_remove_driver()
+>                                                    driver_detach()
+>                                                     [empty list]
+>                                                free_module()
+>    [resumes in freed acm_disconnect()]
+>    tty_port_put()
 > 
-> 1. In rt2800usb_tx_sta_fifo_read_completed(), a non-zero urb_status (such
->    as -ENOENT from usb_kill_anchored_urbs() or a bus error on disconnect)
->    jumps to stop_reading: and runs the rt2800_txstatus_pending() race
->    recheck meant for normal completion.  When TX status is still pending,
->    it sets TX_STATUS_READING again and returns true to resubmit the
->    failed URB; if usb_submit_urb() then fails (e.g. -EPERM while killing
->    anchored URBs), TX_STATUS_READING stays stuck set.
+> The empty list lets unload skip the USB device lock and free the module
+> before the callback returns. Hold a module reference through registration
+> or cleanup, preparing for the cleanup added next.
 > 
-> 2. In rt2x00usb_uninitialize(), usb_kill_anchored_urbs() runs before
->    hrtimer_cancel(&rt2x00dev->txstatus_timer) and cancel_work_sync() on
->    txdone_work, allowing txstatus_timer to fire after anchored URBs were
->    killed and submit a fresh async TX_STA_FIFO URB.
+> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 
-FWICT all this is not true, because either rt2800_txstatus_pending(rt2x00dev)
-is false or we get error from USB layer (or device itself after disabling
-TX/RX).
-
-At this point, I would only consider the patches as valid/needed, if I get
-reproducer for the problem. I understand race conditions could be not 
-easy reproducible, but I guess you can ask AI for places where artificial
-delays can be put to trigger the issue.
-
-Regards
-Stanislaw
-
-> Clear TX_STATUS_READING and return false directly when urb_status is
-> non-zero, guard TX_STA_FIFO timer/URB rearming with
-> DEVICE_STATE_INITIALIZED, and cancel txstatus_timer before
-> usb_kill_anchored_urbs() as well as after draining txdone_work.
-> 
-> Fixes: f421111b5e69 ("rt2x00: rt2800usb: rework txstatus code")
-> Fixes: 6232c17438ed ("rt2x00: avoid introducing a USB dependency in the rt2x00lib module")
-> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
-> ---
-> Changes in v3:
-> - Resend cleanly via b4 web relay (v2 was line-wrapped by Gmail);
->   no code changes from v2.
-> 
-> Changes in v2:
-> - Split into a separate patch with its own description per Stanislaw
->   Gruszka's request.
-> - Clear TX_STATUS_READING and return false directly when urb_status != 0
->   in rt2800usb_tx_sta_fifo_read_completed() instead of jumping into the
->   stop_reading: race-window recheck.
-> 
-> Validation:
-> - scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
-> - W=1 KASAN+LOCKDEP build of rt2800usb.o and rt2x00usb.o:
->   0 warnings, 0 errors
-> - QEMU KVM (v7.4-rc4, KASAN+LOCKDEP) tested both standalone (when Queue 0
->   fails to flush) and together with patch 1/2 across sysfs unbind and
->   physical USB disconnect: 0 killed-URB resubmissions, 0 warnings,
->   0 KASAN, 0 Lockdep.
-> 
->  drivers/net/wireless/ralink/rt2x00/rt2800usb.c | 16 ++++++++++++----
->  drivers/net/wireless/ralink/rt2x00/rt2x00usb.c |  8 +++++++-
->  2 files changed, 19 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> index 15de3db..0327785 100644
-> --- a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> +++ b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
-> @@ -99,8 +99,8 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
->  	if (urb_status) {
->  		rt2x00_warn(rt2x00dev, "TX status read failed %d\n",
->  			    urb_status);
-> -
-> -		goto stop_reading;
-> +		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
-> +		return false;
->  	}
->  
->  	valid = rt2x00_get_field32(tx_status, TX_STA_FIFO_VALID);
-> @@ -118,7 +118,8 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
->  	if (rt2800_txstatus_timeout(rt2x00dev))
->  		queue_work(rt2x00dev->workqueue, &rt2x00dev->txdone_work);
->  
-> -	if (rt2800_txstatus_pending(rt2x00dev)) {
-> +	if (rt2800_txstatus_pending(rt2x00dev) &&
-> +	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
->  		/* Read register after 1 ms */
->  		hrtimer_start(&rt2x00dev->txstatus_timer,
->  			      TXSTATUS_READ_INTERVAL,
-> @@ -126,7 +127,6 @@ static bool rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
->  		return false;
->  	}
->  
-> -stop_reading:
->  	clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
->  	/*
->  	 * There is small race window above, between txstatus pending check and
-> @@ -134,6 +134,7 @@ stop_reading:
->  	 * here again if status reading is needed.
->  	 */
->  	if (rt2800_txstatus_pending(rt2x00dev) &&
-> +	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags) &&
->  	    !test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
->  		return true;
->  	else
-> @@ -142,6 +143,8 @@ stop_reading:
->  
->  static void rt2800usb_async_read_tx_status(struct rt2x00_dev *rt2x00dev)
->  {
-> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags))
-> +		return;
->  
->  	if (test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
->  		return;
-> @@ -164,6 +167,11 @@ static enum hrtimer_restart rt2800usb_tx_sta_fifo_timeout(struct hrtimer *timer)
->  	struct rt2x00_dev *rt2x00dev =
->  	    container_of(timer, struct rt2x00_dev, txstatus_timer);
->  
-> +	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
-> +		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
-> +		return HRTIMER_NORESTART;
-> +	}
-> +
->  	rt2x00usb_register_read_async(rt2x00dev, TX_STA_FIFO,
->  				      rt2800usb_tx_sta_fifo_read_completed);
->  
-> diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> index c9fbc37..8d77cd5 100644
-> --- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> +++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-> @@ -745,10 +745,16 @@ void rt2x00usb_uninitialize(struct rt2x00_dev *rt2x00dev)
->  {
->  	struct data_queue *queue;
->  
-> -	usb_kill_anchored_urbs(rt2x00dev->anchor);
-> +	/*
-> +	 * Cancel txstatus_timer before killing anchored TX_STA_FIFO URBs so
-> +	 * the timer cannot submit new URBs afterwards, then cancel again
-> +	 * after draining txdone_work in case an earlier callback rearmed it.
-> +	 */
->  	hrtimer_cancel(&rt2x00dev->txstatus_timer);
-> +	usb_kill_anchored_urbs(rt2x00dev->anchor);
->  	cancel_work_sync(&rt2x00dev->rxdone_work);
->  	cancel_work_sync(&rt2x00dev->txdone_work);
-> +	hrtimer_cancel(&rt2x00dev->txstatus_timer);
->  
->  	queue_for_each(rt2x00dev, queue)
->  		rt2x00usb_free_entries(queue);
-> -- 
-> 2.43.0
-> 
-> 
-> 
+Johan
