@@ -1,95 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796630740;
-	b=Yx3HQvvHN7QNizRe8kDDlyMtm8NgCJ61dXCqxBjea/XB/6QlbtThhLsQD6CxSOMRvIsG
-	 syFiovE5opa4HMUm77btyskJCtSGjjKTi6hsONuLuuJdcHFOdVx7Njkosga2CBm433QFt
-	 XEyjidWxPG1zlnexlfSuVuKgT0Q53S1jaFox7gvEV+DhkGJwIsOrjRy1bTOkw4KCiHXRC
-	 fnDsSb5bqPaa8PzX/bzjC9Btuak1WJFMk4/w6QRsHrlBZTU+W06NoOY9mBItQG4EYcgZ5
-	 W9TLpp8wI3tChuuifEIxryLPRUf/by5M88n5r8Ms3u2Fu2pBBAAKRcZqrDAgIFH7bEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796630740;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796630857;
+	b=P7vd9sBLBbeFPtWK+IL+fS/5+JODMQq3ObvgQkEMvT/ydMIwBLBuCosFIUR9Sy+eWyyq
+	 +TYm+GxOl0Byg86hRg5jIIVUi+V2Pd7GWxlFrz4XYGsdvVxT871vWfi+UaZ76Eax9WGDv
+	 6O5yQlc1/sY4YD1W1ZSQlh9jvBOrUuEejreOmKyMAT/aFRaUv5Dkx8tA/xhzFFjxgBMcK
+	 ZYb0mSRzvjsW39T+i1Y1tkITc5w13ZEXbMlFDmrOn0j8GPSpFHxwmg9QuJ+eMpkcyD+Nm
+	 mLWGkqDAtLtTJToyxDrOi3u0B0BUgKJBRQWKoe4biS43SbzYbKbu1TKqrg1wIHRLWhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796630857;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=PJZfO/DatwbIkwBddDQ7GmBEwJM/IBf2AvYALd1RPJQ=;
-	b=ryM1Qt27brMByGWDoqzVh35DtAYl5/QUNJkJhe4PIIXoEM+gusG+1LsUBDTL2X+4iedp
-	 UCO+5VKswDnNOcGTKL8zsB2c5dHIvHDeYCuMny8izOIbB+IT+bCJVQ5nfQiuyqBGk9u8J
-	 uu5oLbXmmBZ31QK5Wn6bG8PfLQlIJw3lSedt0NYlM5Kh8S7DYUwcGPFklSn5yCbEj+Tt3
-	 40paYPfykV9aDosgc1StyahrMO8+oSqChdLO+sTyK/rP6CdoO9ChdJG/hpDJxJ1wtBgUV
-	 BT6orDOcWG0wYfZ4fuPjDmu6i0rEpL7V7pZGHgM63nNu0ROrfipnBCdL8UBc0xX3FAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QPaQqQ74shodJQrWmMKPzgmUSogdrkG3GYfkKQmBTLk=;
+	b=LQ/G8ojm2CI8fy4W7rsft0R6AAljDC9AS2khbbEXkk4YbUxE0KWKiVsK1I6/Zf7Cvt4H
+	 xSqGDRYq8f2wuHhhYaRlcQ/6/WBwHKnbupDexYi+rwkhtmLqQQK1Mr3HKMkbH5r5wet4O
+	 lt6G4opb3mGREMxVg8dqc5760AkiR3x3I4AogKY+j2EtiyGbdP23Z7JEuzIsbnMKr1Vos
+	 Tk2HAhkSaATROyA7nCBBUrCCSIMTqfMcVz+ftnJ6GBfaxu1F5a53vYEz0YtUm54WifGsp
+	 u8eB2oFKFJr/ioE/fC5fdjp8syYdFhLYt+QBrOpg3gwf4C0NQ/A7M4iRRMDWS5xckrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3HyAn5M;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.49
-Received: from mail-vs1-f49.google.com (mail-vs1-f49.google.com [209.85.217.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgFMx0HN;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 960CF606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 08:05:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 960CF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AE09606A321
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 08:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AE09606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X3HyAn5M
-Received: by mail-vs1-f49.google.com with SMTP id ada2fe7eead31-7cc91ddf447so912142137.2
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 00:05:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796630738; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QAVO8CDxHwJA6lhYSnQ2fAwcUNZsUIaFoHHbtKugCn3ftHwDZc1cdB4UbOFSWfKH/A
-         GfD6DdUWya1pjEkRmIgkPyRxsn28Cb5QHpA1Xg1N4RxZYqBjzupfRSlOwv85+UQGOi7q
-         jLEM30szPUFFgfMFfyuUN/SPZC1TWJRVAVwblHdskfdz4r2VhIFVFDMxKO55BRgFzVQx
-         nxIJiiTmRFULjsOt0LQHxkpy4FPQ4tdYqsvuyKzgBhcjvrBIisSMNIk6GH0SdY9yUvKV
-         ig7XIuqIbH3yKUDerTtfb+/GywHQLd7L5QhrcgCDQWUEuv8HLrPY/XPcLq1Sl3LZivBu
-         qO4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=PJZfO/DatwbIkwBddDQ7GmBEwJM/IBf2AvYALd1RPJQ=;
-        fh=hYLqwXhlzhZ/F+57foUaN9gOwER9wDdCz0ZuPpyV6uA=;
-        b=PYuZ6XuVvNo5WdnpmGbSWvikL+9KUY6dzpbohZz1pOheAe7hzCd9QfijAAJAqak46e
-         qJM1spfGNAJKoDKfm2Jien/NjSh9RAbYtcMrlGwYqugi42AnqtY7B9YXKsNrlT8KnMQl
-         luAdXBd/vXaKvo6zQUQqDjtt3cXBuzK0ZC3Qr8Ek9Ol5q/1tZciy7jXS8aI/umyMefIF
-         4R9oh2Pza7Oj4lay+z/ZZq4Dx5rBpNuw0PtCQ1L+YVgDAG0KVmCqsTPSLjatXQA+o/LF
-         tzU243Qt8rk+zHPWJyrUgN/PGBSWBjcYYdwdRC1HhUuiVTtj1HksvJQp9hFgxmMnX6A6
-         d0WQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZgFMx0HN
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so1904236a91.1
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 00:07:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796630738; x=1797235538; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PJZfO/DatwbIkwBddDQ7GmBEwJM/IBf2AvYALd1RPJQ=;
-        b=X3HyAn5MEysrRSjH6B4IrodfUuKAvMhJK6OI5H/Dwahbzp7GRLuMLpL8ig0TQILFts
-         BaP1qu+eDe5xTUMuWWCDacw0Nl9NZaPDHMYmm+2jIL/GlSsyIEQ6nv1LWjGOvt9A8iD3
-         KwKQvOmLV5uXPwQ/oQQX+THL0cpR7COLWpJTjoqvK/w+1B96FdsI28bgJ/o9DojirDFQ
-         kf2P6nMmVZGF8vckxHywt5fDV8Q/qm/PiNjaQGj1ot/co/3lNMU/uCKUZfqiRabYE/7j
-         kt/IH05YBmzT5tX99ba3tA97MtikrFSbLAVM//gTHWcRr+k9h73fT7KwVsRXqVTb2fH/
-         4LvA==
+        d=gmail.com; s=20260707; t=1796630856; x=1797235656; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QPaQqQ74shodJQrWmMKPzgmUSogdrkG3GYfkKQmBTLk=;
+        b=ZgFMx0HN0vAKiL4sbc5HMxvFKt78fzl6JAmeI4zU+330JCv6pDvC9jbJY190+Phc9e
+         qSQXcimixUMYjiwhqb6JY4Dc+Y9Ij6V3Wn+J/1+tSJsF4WOE/cjjylE3fomUuHvO+sWh
+         s86a/jYCb7bR/++oxG/GOumPWQgXk14j0ueqO6xq1DMD93/SK7joN59m0szNsAuNfxQU
+         S52FA008BG4bt5b8WuxLYTMUF/4jmgFIUxtJ6aAEfnZXOHSppYALMeaW482KaKArgKdy
+         52gMnbBYO7GXV7lQjh4TiQg0WeSB3xuLfX04URGcotmYTOofm3aPeVuL1rLheT3E2Fbm
+         Uhow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796630738; x=1797235538;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=PJZfO/DatwbIkwBddDQ7GmBEwJM/IBf2AvYALd1RPJQ=;
-        b=yMRZu1ARjZKkGfI91fOPy2NIYUn+tC/5mSwD4thVed2DSgDKtpkW9goBCc/lIJJUyW
-         FtmVsoIDjTKyZ1o8dTHjvZavt/um+tmFtFheUlpElrH3iXH6GQ9IuENUsO8mGnXHAlux
-         zvz73CZbZnUzZbKVMJHNUPE9Go7WHBmWepIFD0HuBP0hetkWv1Z2ruwTVDTOJoTFnIoy
-         2ZO3EpxJYTM73YKAqzGi8YUSCL0p1ra4h7TfmicirO2Nux7yoS9SwiZLG4mQfanixQpN
-         WBXqYQJ5S1ccRU6nr4gJb5ntYwe56htG2SRZvpeBVvJMcDr1yJNMem4Vs001HxrFWcjI
-         MLUw==
-X-Gm-Message-State: AB4q+uFyVGjWn2XVpPU8AzN7spEbwkGTpNUQL8moGpRAVJsoc6fA6UE4
-	j9jehKAuSAMH/lodQzmUwOwWp5fdZeRdGarZPKAmF7irI9ZuHNA45N54HbBRjmdXc4SeK/MQ94m
-	jTuDkOjutsjqTV9Ri5FB8Ge6Z/7QxnY5VQ3kc
-X-Gm-Gg: AZFdTZfBOPJeTf8brTlUMrZGlHyL3cJWIbLQvYt/v8hpdSuOv5K+RpyrDQNsEcnI/W1
-	qQX853n4xq+kKmaMnlOStdA8un31+L3ATlIOAUk43XkK7xHKtsRG/kDsw7GazKQ3G12mL8Q+CBJ
-	MSo839ypksFWg/6oOepDmhyHPSmF+N7Tuxq9Gz8M4QCmUSbHRAk2zctEToBLsQfcPZJ4zttC0dZ
-	stQx3psLJee4y55uaxUu+pYSiuBkgXWuo8OrwXygl4BDQKNYA3BZSVMWJL5uIslpa26TADG6K8K
-	JGNr/dQpry1vmznY9ng93nwh2A3aT1rh+jvlRjpxk5DoLNIQQYYjjsTtecpldv8wVSZAyyPYvdC
-	b54a3d+/ysb/rjFb8KqntGVatTiKxaYvXDr2Z8yc=
-X-Received: by 2002:a05:6102:3713:b0:7db:28b6:e59d with SMTP id
- ada2fe7eead31-7db28b6ec7fmr73121137.18.1796630738427; Mon, 07 Dec 2026
- 00:05:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796630856; x=1797235656;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QPaQqQ74shodJQrWmMKPzgmUSogdrkG3GYfkKQmBTLk=;
+        b=n4h/nVBla2QdL1Jvw/VcF3ExSly/PBfHGz7znDRKR6LM9+Il1AzCf4o0Xh+p8BPdCD
+         ar7s2V6ncR6+gf9Zl024lzkV3MHVQ5N5BIl8HhAkVODoCxOeMromZ21GoG/ymMUy7IAd
+         5N5rWHI++CtSFBkK3+BpiMLl0pJT/gAub1ZrVm4ndNuQrd7geDhAo5kHv4j/ujCmIjaB
+         08wdKvJl7lLonJ065vpQc7On8O2Vn+m1KnZ0w6+RK2g31BVYxgdZuo0Cjw2f2cSgAsFR
+         n2gFpf7Tw2DVspfGtSCydqVi+YuJNDu/ufcmJOkrPHnzAfy1oCZZT8pycQ4kCMD8q12R
+         xM4A==
+X-Forwarded-Encrypted: i=1; AL+hErEeKx0D93IaVPdIqvzIWnb1Z4OPqRwGxfxQgMYlHDMiR2TsmNr9XeGOfB+HWPLOJjg42On8hhyLhRbmuMmYCQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRWKo7RDJqnJTOnhsReLjuTfx1BrLAcaXbw+p3bvJ0Vb2W7oI0
+	GTOjG3riqKtb/S/KFfJMS3LKLu04ACeYyibNMNbjQwKdKLlWVhtd7Bll
+X-Gm-Gg: AZFdTZexh11hXCJVY9CmXFPIigNkyNEEcfDXKecny0BQ49Yc40dxXwzb41NGLwEaVw2
+	wLuBQ9EDQ76pIDOIX2iYloJzNmYESlzU9/wrm2XRerJivKnVJTsOE/71GcQe7EUBejo8OubHOLJ
+	eVZuduY35U7+RZDceCuNntGk8pUsVfX/IRgFnk9m6Q69F3pCckOBguQpX2WW3dx0ic2DY4JftrM
+	ovdm2wu9/etvL2MTZ2GLPfsnS9tZT1hUp3OyhoUqV1Ucg0fNPZIZToi4JQLQ0c1cg0v9oFYuf2H
+	DYb0NlpNBa3aR32Pei3mCQcMNJiC4wBpzGsjqsnKG4BUkn39Y1IuPtyQnhWehDZ2NMBGBHR889J
+	FQeK1TuNetdXlm+K5J7moyjjtnd5ge9GWp4lUZacilzvYmTkDcuukpr8MkE2GXk0q1zdSxSlw6p
+	8PfdLyrwPLorTsxbl8v3EnNXcP6BXwGeNuWd0ifeYKBw5zdHRwdVUwWOzqj05xgyelbNijVAuE7
+	DwGV7FoKQv5y+gZ7pzWa4Cz3C+GPjPIvBIeR6YV7uLMTGhZtMsebNckf/0jUzu7r7C8B4TlXNm5
+	zqHq8XucYVTw3TWFKlf7l6STcp34A0Y0/bs4GrW5H9cSq+dnXyU31g==
+X-Received: by 2002:a17:90b:3c42:b0:3b4:f507:1f38 with SMTP id 98e67ed59e1d1-3b5cb638dc8mr8931705a91.6.1796630856383;
+        Mon, 07 Dec 2026 00:07:36 -0800 (PST)
+Received: from dell (pdf8686c5.kngwnt01.ap.so-net.ne.jp. [223.134.134.197])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e0cc88c543sm1865055b3a.39.2026.12.07.00.07.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 00:07:35 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Brian Norris <briannorris@chromium.org>
+Cc: Francesco Dolcini <francesco@dolcini.it>,
+	linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mwifiex: fix skb double-free on TDLS frame error
+Date: Mon,  7 Dec 2026 16:07:30 +0800
+Message-ID: <20261207080730.3314967-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,182 +95,174 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?5L2V5pys5Y2O?= <a2321117678@gmail.com>
-Date: Mon, 7 Dec 2026 16:05:27 +0800
-X-Gm-Features: Aa3M54r3pr3lsq5HA7RFDZtFuHIcCaLe9fJ3xx2r1PkRvrgvpdpjW_hQU5F6PtA
-Message-ID: <CAD2ExEhy9u1w=igS3=YrJw=xof0C8tcx9AVR9HRNQJbS+0a3TA@mail.gmail.com>
-Subject: [BUG] wifi: rtlwifi: suspected USB register DMA cache-line corruption
- on ARMv7
-To: linux-wireless@vger.kernel.org
-Cc: Ping-Ke Shih <pkshih@realtek.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Both mwifiex_send_tdls_data_frame() and mwifiex_send_tdls_action_frame()
+allocate a sole sk_buff reference and pass it to
+mwifiex_prep_tdls_encap_data() or mwifiex_construct_tdls_action_frame(),
+calling dev_kfree_skb_any(skb) if the helper returns non-zero.
 
-I am reporting suspected cache-line sharing corruption in rtlwifi USB
-register transfers on a non-coherent ARMv7 platform. An instrumented
-unmodified-driver control run reproduced stale register values and loss
-of gateway connectivity. A small experimental change using an independent
-allocation for each control transfer did not reproduce the corruption in
-a longer, otherwise matching scan test.
+However, the IE-construction failure branches in
+mwifiex_prep_tdls_encap_data() and mwifiex_construct_tdls_action_frame()
+also call dev_kfree_skb_any(skb) before returning non-zero, while the
+default switch branch returns -EINVAL without freeing skb. On paths
+such as WLAN_TDLS_SETUP_CONFIRM for a peer without an existing entry in
+priv->sta_list, mwifiex_prep_tdls_encap_data() frees skb and returns -1,
+causing mwifiex_send_tdls_data_frame() to free the already-freed skb a
+second time:
 
-Environment
------------
-- OneCloud, Amlogic Meson8b (S805), ARMv7 SMP.
-- RTL8192CU USB adapter, ID 0bda:8178, rtl8192cu + rtl_usb + rtlwifi.
-- DWC2 host, host_dma=1, dma_desc_enable=0; 64-byte kernel DMA alignment.
-- Armbian Debian 13, 6.12.28-current-meson.
-- Firmware: rtlwifi/rtl8192cufw_TMSC.bin.
-- USB Wi-Fi is the affected link; an independent wired link remained up.
+  BUG: KASAN: slab-use-after-free in sk_skb_reason_drop
+  Read of size 4
+  Call Trace:
+   sk_skb_reason_drop
+   dev_kfree_skb_any_reason
+   mwifiex_send_tdls_data_frame
 
-The hardware tests used the distribution's existing kernel, not a current
-vanilla kernel. I have NOT run mainline on this machine. Source inspection
-on 2026-12-07 found the same relevant buffer handling in:
-- torvalds/linux 292ac9b693fa0ccb541abb54c60a8507507ce364 (7.4-rc6)
-- pkshih/rtw rtw branch 2dcd468aff400f859d8e520e41814e7fd35e35aa
-- pkshih/rtw rtw-next branch 38484734f73b27cf991170262ca447c6feed27fd
+Remove the redundant dev_kfree_skb_any(skb) calls from
+mwifiex_prep_tdls_encap_data() and mwifiex_construct_tdls_action_frame()
+so that skb ownership consistently stays with the callers on all error
+paths.
 
-Code path and hypothesis
-------------------------
-_usb_read_sync() and _usb_write_sync() select adjacent __le32 slots from
-rtlpriv->usb_data. usb_lock protects the index increment, but does not
-isolate the cache line while usb_control_msg() owns a slot for DMA.
-Concurrent CPU writes to another slot may dirty the same cache line.
-A stale cache-line writeback can then overwrite incoming DMA data on a
-non-coherent platform, even though USB reports a full successful transfer.
-
-Strong trace example, with addresses anonymized
-----------------------------------------------
-Both buffer B and B+4 below lie in the same 64-byte cache line. Times are
-relative to a previous CPU write to B; they come from the monotonic kernel
-trace clock. All register transfers shown are four bytes.
-
- T+0.000000 CPU write reg 0x848: buffer B <- 0x2b2b2b2b
- T+0.308969 task A begins USB IN reg 0xa2c, buffer B
- T+0.309043 task B CPU write reg 0x86c: buffer B+4 <- 0x2f2f2f2f
- T+0.309104 task A USB IN completes: status=4, value at B=0x2b2b2b2b
- T+0.309107 task A consumes reg 0xa2c value 0x2b2b2b2b
- T+0.309111 task A writes 0x2b2b6b2b back to reg 0xa2c
-
-The read value is exactly the earlier unrelated register payload left in
-that slot. A separate example returned 0x2f7302 from reg 0xa2c, matching the
-same slot's previous write to reg 0x500. An earlier natural incident also
-showed stale values from three different unrelated registers.
-
-0xa2c is RCCK0_FALSEALARMREPORT. The false-alarm maintenance path performs
-read/modify/write on it; the suspicious read values propagate back to the
-device. I have not established that corruption of this register alone
-explains every observed outage, and there is no independent USB bus trace.
-
-Test method and results
------------------------
-I built A (unmodified v6.12.28 usb.c) and B (experimental isolation change)
-against the same configured headers, using the same compiler and running
-kernel. Module vermagic matched. Sizes and named field offsets of 745
-shared struct/union layouts matched the running kernel/module BTF.
-Only rtl_usb and its rtl8192cu consumer were reloaded between variants.
-No whole-kernel upgrade or reboot was performed.
-
-A separate wired management connection stayed available. Automatic driver
-recovery was paused for each test so it could not mask failures, then
-restored afterward. Each scan was requested through wpa_cli; gateway
-connectivity and association were sampled during the subsequent 15-second
-window. Three consecutive failed pings stopped the test.
-
-                                      A                B
- Accepted scan requests              11               24
- Duration                             181.99 s         414.54 s
- Gateway samples / failures           84 / 3           192 / 0
- Unique sampled USB control returns   19,211           39,957
- Sampled reads of reg 0xa2c            330              612
- Concurrent CPU writes to the same
-   DMA cache line, within 50 ms        69               0
- Buffer address modulo 64             4-byte slots     always 0
- Strong unrelated stale payloads      observed         not observed
-
-A lost gateway connectivity immediately after the final scan. Association
-and IP remained present; RX callbacks continued. This was not a total halt
-of USB receive callbacks. B's 0xa2c reads stayed in the observed
-0xd38000 / 0xd3c000 / 0xd30000 maintenance cycle.
-
-A and B were tested once, in that order. Ring-buffer tails are samples,
-not a full bus capture. Seven of eight B capture attempts succeeded; one
-attempt collided with a periodic setup lock and yielded no new snapshot.
-It was excluded/deduplicated in the analysis. Register probes reported
-zero missed events; generic USB return probes missed a small number.
-The successful B test and short post-test monitoring are not long-term
-stability evidence.
-
-Experimental mitigation
------------------------
-The experimental diff below changes only
-_usbctrl_vendorreq_sync(): copy pdata into a fresh kmemdup(GFP_KERNEL)
-buffer, use it for synchronous USB control transfers, copy reads back
-after the transfer, then kfree it. Request/retry policy remains unchanged.
-This isolates the DMA buffer without holding a spinlock over a sleeping
-USB call. Allocation failure is logged and returns without submitting.
-This is a diagnostic mitigation, not a final upstream submission; it
-leaves the existing CPU slot pool in place and adds per-call allocation.
-
-Kprobes recorded control begin/end, the DMA-buffer value after completion,
-and the caller's final consumed value / CPU write value. Reading the IN
-buffer before the USB completion was deliberately avoided. The probe
-instruction offsets were verified separately for each exact module hash.
-No kernel pointers, network identity, credentials or packet contents are
-included in this report.
-
-Does this diagnosis fit the rtlwifi USB buffer requirements, and what
-upstream implementation would you prefer: a per-transfer allocation at
-the control helper or removing the shared slot pool from the I/O callers?
-I can provide additional sanitized trace excerpts and the diagnostic
-method if useful.
-
-Thank you.
-
-The following diff is the experimental change tested against v6.12.28.
-
+Fixes: b23bce296568 ("mwifiex: add tdls_mgmt handler support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
---- a/drivers/net/wireless/realtek/rtlwifi/usb.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/usb.c
-@@ -29,10 +29,20 @@
-    u16 value, void *pdata, u16 len)
- {
-  unsigned int pipe;
-+ void *buffer;
-  int status;
-  int vendorreq_times = 0;
-  static int count;
+Compiled drivers/net/wireless/marvell/mwifiex/tdls.o with W=1 on x86_64
+(0 warnings, 0 errors) and verified on v7.4-rc5 in an x86_64 KASAN QEMU
+guest via mwifiex_send_tdls_data_frame() with WLAN_TDLS_SETUP_CONFIRM:
+before this fix, KASAN reports slab-use-after-free / double-free in
+sk_skb_reason_drop() via mwifiex_send_tdls_data_frame(); after this fix,
+10/10 iterations unwind cleanly with -1 return and 0 KASAN, BUG, or
+WARNING diagnostics.
 
-+ /* Pool slots may share a cache line with concurrent CPU accesses.
-+ * Use an independent allocation for the complete DMA ownership period.
-+ */
-+ buffer = kmemdup(pdata, len, GFP_KERNEL);
-+ if (!buffer) {
-+ dev_err_ratelimited(&udev->dev, "USB control buffer allocation failed\n");
-+ return;
-+ }
-+
-  if (reqtype == REALTEK_USB_VENQT_READ)
-  pipe = usb_rcvctrlpipe(udev, 0); /* read_in */
-  else
-@@ -41,7 +51,7 @@
-  do {
-  status = usb_control_msg(udev, pipe, REALTEK_USB_VENQT_CMD_REQ,
-  reqtype, value, REALTEK_USB_VENQT_CMD_IDX,
-- pdata, len, 1000);
-+ buffer, len, 1000);
-  if (status < 0) {
-  /* firmware download is checksumed, don't retry */
-  if ((value >= FW_8192C_START_ADDRESS &&
-@@ -52,6 +62,10 @@
-  }
-  } while (++vendorreq_times < MAX_USBCTRL_VENDORREQ_TIMES);
+ drivers/net/wireless/marvell/mwifiex/tdls.c | 48 ++++++---------------
+ 1 file changed, 12 insertions(+), 36 deletions(-)
 
-+ if (reqtype == REALTEK_USB_VENQT_READ)
-+ memcpy(pdata, buffer, len);
-+ kfree(buffer);
-+
-  if (status < 0 && count++ < 4)
-  dev_err(&udev->dev, "reg 0x%x, usbctrl_vendorreq TimeOut!
-status:0x%x value=0x%x reqtype=0x%x\n",
-        value, status, *(u32 *)pdata, reqtype);
+diff --git a/drivers/net/wireless/marvell/mwifiex/tdls.c b/drivers/net/wireless/marvell/mwifiex/tdls.c
+index c71ffe839..41b140e4c 100644
+--- a/drivers/net/wireless/marvell/mwifiex/tdls.c
++++ b/drivers/net/wireless/marvell/mwifiex/tdls.c
+@@ -488,10 +488,8 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		tf->u.setup_req.dialog_token = dialog_token;
+ 		tf->u.setup_req.capability = cpu_to_le16(capab);
+ 		ret = mwifiex_tdls_append_rates_ie(priv, skb);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		pos = skb_put(skb, sizeof(struct ieee80211_ht_cap) + 2);
+ 		*pos++ = WLAN_EID_HT_CAPABILITY;
+@@ -499,17 +497,13 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		ht_cap = (void *)pos;
+ 		radio = mwifiex_band_to_radio_type(priv->curr_bss_params.band);
+ 		ret = mwifiex_fill_cap_info(priv, radio, ht_cap);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_capab(priv, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			mwifiex_tdls_add_aid(priv, skb);
+ 		}
+ 
+@@ -528,10 +522,8 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		tf->u.setup_resp.dialog_token = dialog_token;
+ 		tf->u.setup_resp.capability = cpu_to_le16(capab);
+ 		ret = mwifiex_tdls_append_rates_ie(priv, skb);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		pos = skb_put(skb, sizeof(struct ieee80211_ht_cap) + 2);
+ 		*pos++ = WLAN_EID_HT_CAPABILITY;
+@@ -539,17 +531,13 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		ht_cap = (void *)pos;
+ 		radio = mwifiex_band_to_radio_type(priv->curr_bss_params.band);
+ 		ret = mwifiex_fill_cap_info(priv, radio, ht_cap);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_capab(priv, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			mwifiex_tdls_add_aid(priv, skb);
+ 		}
+ 
+@@ -570,21 +558,15 @@ static int mwifiex_prep_tdls_encap_data(struct mwifiex_private *priv,
+ 		mwifiex_tdls_add_wmm_param_ie(priv, skb);
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_oper(priv, peer, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			ret = mwifiex_tdls_add_ht_oper(priv, peer, 1, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 		} else {
+ 			ret = mwifiex_tdls_add_ht_oper(priv, peer, 0, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 		}
+ 		break;
+ 
+@@ -767,10 +749,8 @@ mwifiex_construct_tdls_action_frame(struct mwifiex_private *priv,
+ 		eth_broadcast_addr(pos);
+ 
+ 		ret = mwifiex_tdls_append_rates_ie(priv, skb);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		pos = skb_put(skb, sizeof(struct ieee80211_ht_cap) + 2);
+ 		*pos++ = WLAN_EID_HT_CAPABILITY;
+@@ -778,17 +758,13 @@ mwifiex_construct_tdls_action_frame(struct mwifiex_private *priv,
+ 		ht_cap = (void *)pos;
+ 		radio = mwifiex_band_to_radio_type(priv->curr_bss_params.band);
+ 		ret = mwifiex_fill_cap_info(priv, radio, ht_cap);
+-		if (ret) {
+-			dev_kfree_skb_any(skb);
++		if (ret)
+ 			return ret;
+-		}
+ 
+ 		if (priv->adapter->is_hw_11ac_capable) {
+ 			ret = mwifiex_tdls_add_vht_capab(priv, skb);
+-			if (ret) {
+-				dev_kfree_skb_any(skb);
++			if (ret)
+ 				return ret;
+-			}
+ 			mwifiex_tdls_add_aid(priv, skb);
+ 		}
+ 
+
+-- 
+2.53.0
