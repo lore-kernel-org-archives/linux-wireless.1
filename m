@@ -1,107 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612553;
-	b=SyiqEDnxDS0duLoeEA2VM/wDJ3R/rrA533cFsPEmo/kITrcEJcYegCEjx1hPXTsR3/0p
-	 CRnaNXtDP78Xdo4HO4kaIBsMZU5hRuaRyNnqhxbgkU396pIvoo4OaO9GUUBMBlpXiZhRU
-	 8tkw1H63HAp+a4W0yfiyq97KlJFKGGvBXVyF7MtroX82/JKsVLVLti8BXK0EYxMtacEj8
-	 R4v9ccobPoJw8JWrrDe9XUCbPGp3XK4HrjjkTTilQ+mr9JCNCNc880J/xnDzKl5pPy9d2
-	 u9P9K+KovSvQkRPA7cErm4rYCm2c1SFVCndlpwmV9FjKbbtslUCx77jjB89KnHZTe8Q==
+	t=1796618082;
+	b=T9thJGAKCLtFuboteiPpg+n+jlhtdCBCDCkpH80cJVrsQrQEer3pkPrMtHpWTPv0gTN/
+	 2U3Xg1TWeEePJAiQ3HA/AkSGNrXTMFpufARUtnC+HAi1QKaXQjaiKzY1d1Jpw5SSW4qm8
+	 0QEkxvU3NuBcIwBbyCBc4y7R7ANJpLwlkqeENQ/nsbzMa5b6GNwpk1dziFgyP99CkuQxT
+	 WoMEqSFXsDxHaYS+JTPlDNAteBf+lcRbgGNFagZL60Bna6kCOCXOZnjOXwwsE22ANHHpL
+	 aYt8Arv1iW9lOoM1H7kEW38nzbAgK/erN6dkq3YXnTHYHFznryf3gnFy7EfcvtAX8Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618082;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HPeJfaOrNMp03txUMgdWGY0jG9HPRAzHMxfNHbLW/mc=;
-	b=0eOipjTWlXEFl04dza6uj05mM3qs7DqdyI8SwSAqm5K1TUsta9bdfEyj1v9Ixdv+7HB6
-	 7PFK5Pt7wIgNaUY9Zedf9BLRPK5LII8JrMAjKsw4h06E44tCAd+umIpGzRapah/ocBdzn
-	 QKCuX2TnG0EJt126K/rm2hPZH39lEm/01GAijc+XBMrBJeAELGykB7azlCxrhqK2pjHu4
-	 f2BBZRlEhtwEkL9Lqxalo2ftYgI8u+VWyWu6IuJZRImgxGIVKhBRbvRP6zRM2IZXGWezI
-	 6EtRTn6LfJHuq3c9k4km17bwM/MuI2o28iwM+TGIylTCseo/6uW8iEJxI6UP499FgaA==
+	bh=I84gSYaalPYsjur2BRFZEDzUsnHAuDKIC5veq+BKDWg=;
+	b=BxR0UQM/uroUeDXFG0iJGo4FEqitsckaLGoskBmuPdkhnpdwuKGZl8qzZvTUSEjxAc5Z
+	 7mATx7CA4vKZ1ghrcJch/DxFhgIMk9Db5cjNyZ/yVolvFRhF/6w4GbmHd7RT/Kwj2NPg2
+	 AQ994jy8w9/x6qHG51S+nzTejt/Wn3vvqGDRZupfM4CNrbN/IX2CpCQNDf/g5dyzeR1Ux
+	 LYKCpLQim64zIVNyhyw6yzMn2kG/0AZ0wevpvppZ76tSGDhI84FI4n5imwg9zuzUnPe8g
+	 dUAjY508Tso7Nv6pJP4gaIj7ofmgQefjfr8G+yrN7GbGAdSQoV55Vo17hrVqdFA4HHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ihzgRECR;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gkylp8jV;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E124606A6AA
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 03:02:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E124606A6AA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AB2606A684
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 04:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AB2606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ihzgRECR
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so229408366b.1
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 19:02:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gkylp8jV
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8e0fb8ca55aso348800b3a.3
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 20:34:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796612552; x=1797217352; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HPeJfaOrNMp03txUMgdWGY0jG9HPRAzHMxfNHbLW/mc=;
-        b=ihzgRECRXmPA5a58lv2Rmr5OOUnYiMbZVGe5sMK8U5y5DWZDk77A4o5hU5Su8YCj/d
-         Of785RhccKyHdIf99KjuZE7XFruQpKEG3os9MpNLZhMnBNxB4ApNCN65Zd7Xm/OC2mIO
-         1DqUBWcC+sngaP8tPGaCy50gZ8G8RGMXN/2QGKNpFGwkSxCtGoCVcs2AEEPY/dQyavuu
-         J7fsmCWYB+AnmfQzRW+dkqhWdMeue3ONt11pHIfS09jssv8EooLPJ4fLNnZVRi/X5F5F
-         djYMe9O/h96qp2ZojFtMRSiEOF2vPYB9Xc5lNx/F4AV4xLuV2h8ee7rb9jgvozNBrM2R
-         FVtA==
+        d=gmail.com; s=20260707; t=1796618081; x=1797222881; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=I84gSYaalPYsjur2BRFZEDzUsnHAuDKIC5veq+BKDWg=;
+        b=Gkylp8jVjXlo7Ex+74QHseorZfNeY/nndh7DBv4ON9ULpMIsrRP4CraPl6XzFR6cPW
+         w2B5D7OBCl7EryxcO3aUtwb+G/7BJrbAZ8FKkNGCHKr4/HdAMkLtTvuwxXvQXSbQl1l8
+         Mj4KCruQjlbBNdBMzo2HDRzjpII0rqy1P7F8agwX8nucIJ9wSbx4PW0h5cXtxIT9XwBO
+         IcFix1jV4+vF/0N9U/sf1fwUjQrKzdqy1CujKmyt0L4bOPso9RAO9YmhfPW7WqONm5vJ
+         RrgXZnUIOnpaG+FN8+Rqn+vT+Mlg3PIAdAgNlm/ATqGHEQNM+tNw5hMQOzv4AyVfv7EW
+         EhXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612552; x=1797217352;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HPeJfaOrNMp03txUMgdWGY0jG9HPRAzHMxfNHbLW/mc=;
-        b=b+yLF3lvY6xu60QEbuOHnyL9atQKF7EimyOWcxix77ErfwmvZAhVT4exJljkHvId8v
-         PBlDymQ2KoSsqbaLfuftBujtnXn6losZ9ZiOLwFTagAeQT5vusxOgeQqYHMUSydJiEva
-         68z4juo9X9mQMsRY8lI2e0qw2ykwFo3M25OMh6qTdNgHlRZVLy0NNMuzF7CtjUkuB8cu
-         v50lAN4qZmc4yauW03lH3gZdxP04w95H31dq+iSNHnt6z0vrtmDVC3PN+SWkqSw2gN9/
-         RQs7YCIwcq3NAUWntzqXbpNsSi4Igw5bgxAmQuBo1v7srJkBOWT6AWHlcHpqkiYisRew
-         0/Pw==
-X-Gm-Message-State: APuU4Z/aDdp7nfmxytg4wC41M9oeEShKC/4GxYhc934AmdqqjUFHC7hI
-	/KmXnp1cIE9SbAcB39SGCY8xGsGNwKlvoNJ5M/zZLra11dJbAzeOw/Fj0EZM0GCiTQ==
-X-Gm-Gg: AZFdTZcCROzbLIilJPtGFNtmixx99q/D7hIlEzsgAtChedjVPtKHWm4WOFT4YeTp+OJ
-	kKnJX5QMEm5DrhoxMTx2Jabten0BMufzZDG7PxhRm38NKr2RQqXgdM8msoZ0a+cYGo8CqHTy4HV
-	GjkTj3dtsYoW6WWd+Db/QM6KAWX4FTIARwch9UB6qPpxI9lRY97vnlssRnMh3dsZrgF4WB+gNIO
-	UVV9XQaWbiCLHYh9ifQFYIFkQsUEtYvOv0+YxfZt7OSweyMGh9TPUeLPxsVp0LWm+Q4rfLmOo4i
-	6L94yH5gRu3Jk7E9ty4Ej1ko+ltVqwbzKWKC1IMOPGBIUPik+KnD+GrdX658GMrDz2278uBW3az
-	TQrWmGBaXS1WSLbCn7WTnYnAuw3YEXbTdiBRmf+QI84sY/ZDlgOQ7+c8ieD/i/p7ogs1M8mXYoi
-	YZyHTI5NlLV05V/Q+D3f1NgvDBg2hvrSXzhHpW7HKVqynS4MR69Wod/edytW9ng/latg5MJnqiB
-	r+rxuiS4qnNNdk9kS0q4fbvn8rcqu4Xc7RB3vxDovmvHo/ySZZxRxknK/3lq2Xulyz0AT5UBpU3
-	F0n9+mwDZWNWtEU3daeALIXiZzzOK+u76/kzU1NTShSvQC7IPBk0XGtKWdJsy36AnwHOPLazU0t
-	OIyqNlRQHOPvy7xtqepxMnb5HOk132+pDNrySIQzXSSs31jz0ArQ8oyAuZKcsfdXm0mPiKMYV8x
-	j98wLCQ+4qBJWKP880bndVElCpfJyGNUCYfXvN5hoBk2gx+IlZnIb4aCqSafNsVk5A25bnszZX9
-	FhLVMfJTEo0sHl00D9n9PLv1GVEhyTgeEpky0ofQ9co/mLyjwfJf5CkV3/0ZTtnxGKRkhk7AcEP
-	UVsYUNW1zM4=
-X-Received: by 2002:a17:907:d16:b0:c55:4633:c219 with SMTP id a640c23a62f3a-c554633c38bmr260777566b.25.1796612552109;
-        Sun, 06 Dec 2026 19:02:32 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64bf15sm386684666b.75.2026.12.06.19.02.30
+        d=1e100.net; s=20260707; t=1796618081; x=1797222881;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I84gSYaalPYsjur2BRFZEDzUsnHAuDKIC5veq+BKDWg=;
+        b=Ffbv42KiiKSXvnhKIyKTssQYeAWDPkcYupQ3XeitONtXCpuolrpKxu0IR/Ro7O6t5/
+         5Wu9hu56WRO2pf5yc0c61xWAguQ/J0oP8W5oM0CADk7GxYqUgAVHh3Xi2bTwbCVNVH2W
+         YdL/5Bde16RwEUCkxMLhm9Hn/sPEmliue3WgMLy3kIX64EypoLxIJRvN32NEl2G3VLQB
+         abyOt0BfrfkZT28Zxe4NkxZHfyvUtKwkabBBV9/ULXKqF3s0xxDZZwbXloh0lHWpUokA
+         jSwaZH7DRY9LOL8qvD47ZsfcsyAZAJEfCV8FxRnu+j8KdDSjiiPFTomEYQU/+FB504V8
+         DG3g==
+X-Forwarded-Encrypted: i=1; AL+hErHKkLIKh06HHa1ioEYcnU95fPHnTXg9qOTceG3rNiojVYmN7WGj3V5T/tRvajBvJuzYZs6Xlo7TiikrwoNZaw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYLzqvffiQb0BKxjcG3rsXkYe0xMjvr9RydWWGXAGMjQ3bcGq2
+	5CCiEF5QP+zRru5lQDAPs7sYDQ1AbjhsAjXi9+HdzqWLTJ+kqYpq9ZqS
+X-Gm-Gg: AZFdTZcK4U6C3OPzsrLU8//Q8Ud1Fu+uhSk/Ydzm1Cp34FmEVi2nr+hD2biw4W68B66
+	uOx42Wj5JbJNwgZsAm5IUflK/uGhpEboWB11nmqD/DSp/0Sg/JbBf0661GakFkHWtFCE6KfRMND
+	clgfXYSCXAx0D7LjLAvqn8Fm2uLiMqu37sZZ5kmsqW/AoFU/MWBWFXcSo3TGjs1Wp3D4JneO+lT
+	Pf5QccDFChJRWGDflWvinGYuIeL/0xsxvFidVf42aI6Xa+8zSNjYwKERIs5tqmqtW8x550hJ9cw
+	3e82fMrh7NyT9ULH/XF3fDzkRyRyVYCOeLEyuv2txEVq9RlBFh0Lj5GHXg2XJ5xdacC4WRRXIFi
+	s8RMAXERrUU9h/PC7NgSdQByUQs7Zd3pzEznqjroPDVgowqcq4Cr8DN7WheVzGTgO6ztKbB8z/U
+	k9YemCSflx9EDDJxANiV5DaXvmGgZP+vAU+uk8+SVBswGrlj5J9EHAEPGQoMpz/JFshynt2sBmk
+	68s7eGn16u/Xnvk0ff/32vKCYTn+I+accqobT4kgwemXqbQkK+57Na5RLuaOkR/mCGh63DsikZy
+	UVU40X38ld4vatee612vcRQ1uvW1twcJ2xpsYv+j9DFFY9BWuT/Uy6fDpOOzvvtDphMblqiw+8C
+	Bvq8CGrKqq+4QUR94oD5PEQ==
+X-Received: by 2002:a17:90b:554e:b0:3ac:b867:81df with SMTP id 98e67ed59e1d1-3b5e0697a1bmr7992089a91.39.1796618081325;
+        Sun, 06 Dec 2026 20:34:41 -0800 (PST)
+Received: from acemagic-m1 ([2401:7400:c804:b668:ce01:b5a4:a3b5:5241])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d9c004sm20294227a91.17.2026.12.06.20.34.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:02:31 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Jose Ignacio Tornos Martinez <jtornosm@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Felix Fietkau <nbd@nbd.name>,
-	rameshkumar.sundaram@oss.qualcomm.com,
-	vasanthakumar.thiagarajan@oss.qualcomm.com,
-	miaoqing.pan@oss.qualcomm.com,
-	mr.nuke.me@gmail.com,
-	rosenp@gmail.com,
-	yaojiale02@163.com
-Subject: [PATCH ath-next v3 9/9] wifi: ath11k: count the segments of a TX batch without an atomic
-Date: Mon,  7 Dec 2026 04:02:13 +0100
-Message-ID: <20261207030213.849855-10-julius@bairaktaris.de>
+        Sun, 06 Dec 2026 20:34:40 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: pkshih@realtek.com
+Cc: Ho Jie Feng <hjf3108@gmail.com>,
+	Jes Sorensen <Jes.Sorensen@gmail.com>,
+	linux-wireless@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtl8xxxu: Advertise RX STBC
+Date: Mon,  7 Dec 2026 12:33:11 +0800
+Message-ID: <20261207043311.618844-1-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207030213.849855-1-julius@bairaktaris.de>
-References: <20261207030213.849855-1-julius@bairaktaris.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -113,102 +98,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A batch the TCL segments from extension descriptors holds one reference of
-its skb per segment, taken with refcount_add() when it is sent, and each
-segment's completion drops one with skb_unref() in
-ath11k_dp_tx_buf_put_id(). That is an atomic on the skb's reference count
-line, which nothing else of the completion reads: in a profile of routed
-downlink at 900 Mbit/s (IPQ8074, one run) the instruction after it takes
-0.44 % of all samples.
+The vendor drivers support RX STBC for all the chips.
 
-Count the outstanding segments in the frame's control block instead, whose
-line the completion of the segment reads anyway. The send sets the count
-before the first descriptor is on the ring, with the frame held only by
-the driver (its reference count is 1 there), and every release of an id of
-the batch decrements it: the completion handler and the firmware release
-paths under the id lock, and the teardown, which runs alone. The send's
-failure path gives its ids back before any count exists, as it gave them
-back before any reference was taken. The release that takes the count to
-zero returns the frame, as skb_unref() did for the last reference, so the
-frames of a batch complete and are freed in the same order as before.
+Add support for RX STBC for rtl8xxxu.
 
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
+Tested on RTL8188FU
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
-v3: no change.
+ drivers/net/wireless/realtek/rtl8xxxu/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-v2: no change.
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+index f923983bd44f..988df39ebb4d 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+@@ -8108,7 +8108,8 @@ static int rtl8xxxu_probe(struct usb_interface *interface,
+ 	sband->ht_cap.ht_supported = true;
+ 	sband->ht_cap.ampdu_factor = IEEE80211_HT_MAX_AMPDU_64K;
+ 	sband->ht_cap.ampdu_density = IEEE80211_HT_MPDU_DENSITY_16;
+-	sband->ht_cap.cap = IEEE80211_HT_CAP_SGI_20;
++	sband->ht_cap.cap = IEEE80211_HT_CAP_SGI_20 |
++			    (1 << IEEE80211_HT_CAP_RX_STBC_SHIFT);
+ 
+ 	if (priv->hw_feature.max_bw >= 40) {
+ 		sband->ht_cap.cap |= IEEE80211_HT_CAP_SGI_40;
 
- drivers/net/wireless/ath/ath11k/core.h  |  5 +++++
- drivers/net/wireless/ath/ath11k/dp_tx.c | 17 +++++++++++------
- 2 files changed, 16 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index cd59f79f698d5..20fec1cff4436 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -130,6 +130,11 @@ struct ath11k_skb_cb {
- 	 */
- 	u8 tso_try;
- 	u8 tso_bad;
-+	/*
-+	 * Of a batch whose segments are counted here instead of in the skb's
-+	 * reference count: the segments whose completion is still to come
-+	 */
-+	u8 tso_left;
- } __packed;
- 
- struct ath11k_skb_rxcb {
-diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
-index 614ca9389299e..4fe01d1e6227b 100644
---- a/drivers/net/wireless/ath/ath11k/dp_tx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
-@@ -245,7 +245,7 @@ struct sk_buff *ath11k_dp_tx_buf_put_id(struct ath11k_base *ab,
- 		ath11k_dp_tx_tso_unmap(ab->dev, map);
- 		tx_ring->ext_free[tx_ring->ext_num_free++] = id;
- 
--		if (!skb_unref(skb)) {
-+		if (--ATH11K_SKB_CB(skb)->tso_left) {
- 			*more = true;
- 			return NULL;
- 		}
-@@ -701,9 +701,9 @@ static void ath11k_dp_tx_ext_unpad(struct sk_buff *skb, unsigned int len,
-  * its segments, and the payload in the fragments. A TCP batch has one
-  * descriptor for each of its segments, which also gives the segment's IP
-  * length, IP ID, TCP sequence number and flags for the TCL to write into the
-- * headers; every segment holds a reference on the batch, and the completion
-- * of the last one reports the batch to mac80211. A frame with fragments has
-- * one descriptor, and is a batch of one segment.
-+ * headers; every segment holds a share of the batch's segment count, and the
-+ * completion of the last one reports the batch to mac80211. A frame with
-+ * fragments has one descriptor, and is a batch of one segment.
-  *
-  * Returns -EAGAIN, with the frame untouched, for one the TCL cannot take
-  * whole. The ids, extension descriptors and ring entries of all segments are
-@@ -892,7 +892,12 @@ static int ath11k_dp_tx_ext(struct ath11k *ar, struct ath11k_vif *arvif,
- 	skb_cb->ar = ar;
- 	skb_cb->tso_try = 0;
- 	skb_cb->tso_bad = 0;
--	refcount_add(n - 1, &skb->users);
-+	/*
-+	 * Each segment's completion gives back one share of the frame,
-+	 * counted in the control block under the id lock every release of an
-+	 * id holds.
-+	 */
-+	skb_cb->tso_left = n;
- 
- 	ti.encap_type = HAL_TCL_ENCAP_TYPE_ETHERNET;
- 	ti.meta_data_flags = arvif->tcl_metadata;
-@@ -961,7 +966,7 @@ static int ath11k_dp_tx_ext(struct ath11k *ar, struct ath11k_vif *arvif,
- 		ath11k_dp_tx_ext_unpad(skb, hdr_len, pad);
- 	spin_lock_bh(&tx_ring->tx_idr_lock);
- 	for (j = n; j--;) {
--		/* no reference was taken yet: release the id only */
-+		/* no segment was counted yet: release the id only */
- 		tx_ring->bufs[ids[j]] = NULL;
- 		tx_ring->ext_free[tx_ring->ext_num_free++] = ids[j];
- 	}
+base-commit: 38484734f73b27cf991170262ca447c6feed27fd
 -- 
 2.53.0
 
