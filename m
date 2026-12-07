@@ -1,60 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649738;
-	b=f4trGyH/I97UTTEZTrULT52nMe19JQQ7cQXftWyWd8IMVwTfrC3uI5Q302MfQ0Mqg+J2
-	 WL9FBbtgHQWdND9ZQovX76S14mUPYRoyjJSU92GufZmJ/KgcwlKoOaDcZhjZZ5E+pOnVP
-	 YRGrx2NndQ+v9w+sAe4gMOQxwwcuvpkpZjh1JRWmronh/PAmR2qZmpiYEnCDwj8IeR9BN
-	 pA3sPYNtN0RFm6HGv367PBF748OWdAAguqxPhuHpKzDMHSDZO+r5yYd4lkOa34Qq+F+Be
-	 Cz16JOFNuQwMU8RdJBoknjPEu8gl1gXnF+65wdJ5aVhvhXZuzPDGdXfuCerZCjbbNsg==
+	t=1796650646;
+	b=w8AbQHhLlOXTrXJLwpZ3EtMJ6brcx7jhXmsyt9veuSdf4ciO214FdbpiBkhsZrXvC95G
+	 NDhXEPdKjTZAdzBGmqRbKEw76Ll0vgmKr3A0KKbJC6iS+MnIKtlkazcdEwtDwdVQkglYM
+	 PD1UKSMUUzioRNpHi4/QVpdYjWb7uHklOr2Xkg8EC6Mf69kaKMgFhOqseIIN0krKUs8pl
+	 VpjPLt1+vuyDzlyliPJlRbiI6EI5pc0bqrMwsRLrrGbUTcf26nq+vhEprXfapZynQBv9P
+	 igkGJZcZa7y6jtbqLXRLMx5tvFKEwZH075D84/vlTjpY1utToD2/IPHC0Yk+uIMfW/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649738;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4DKWg0N06dIhmRBkqpYuy4DR36pVKoueiuJbWMjLWSY=;
-	b=mBJcy2yUKPr8LD7TDP0wcoeSczMx5+DAWuuSaTXcyyI6uzkTVmECplObnqM1ZSS4cY7o
-	 uwjXC2fB99t7ZxlrKmeDtQCAnFH28iBhiwYuGLPpGVrq0KxLD/V5tVji2yI4zx0OVdRbA
-	 aEbOoxCl3+MnIB+BCkfuG1TwvaW/bBTRgI4VJxtt0LgNjFtEC+3UGect9ltLs/4WUbdje
-	 fOe95LL6EvLa/LO+jdksPF5yBTGp9DnFUHSG+qLTHBmWweXMQwbny9uWr1FYF6NCOuXIQ
-	 KnNvjcG3Qxyq+Ea0U0J7LE/Gu5XVfFF+Mbl1C1O5vLKkY6fRCzxhmCR6MG1FAd9kW9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
+	b=oe/3H6/cGDZ8w5DdNg2PyxYtQq7ToxIHgcKJMt/sVkXPs2T9BSRE/vE9U5pJQPDVKJPz
+	 J2+1LG9GiyekGRpCDcOySHgvXn3Kd9kfaqs4CDsk3G79ziJopLZ6nhGaBPFjBYuG/hT+S
+	 bt4y74K8haL6r852f6JFiYv7HoiNVNhW78HXQMuFKZ+4bhEny7BtROHJjzurCWMVActLV
+	 bM5BFwVY5l7jln699gJWhPq5mck88vLmJ1BT1aMH2q5rY/ncOX/CQP73t1EgOMj2jsOYJ
+	 6iZh0CG7p7hPFmOKhvhu69ze1W6eb28kJx2WLyoKXoQstzC5PLwp9jMDXWpbgzyzGsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jaeyeong.cc;
-	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=hZBwWObS;
-	arc=none smtp.remote-ip=109.224.244.117
-Received: from mail-244117.protonmail.ch (mail-244117.protonmail.ch [109.224.244.117])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69CC5606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 13:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69CC5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87062606A332
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87062606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=hZBwWObS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1796649735; x=1796908935;
-	bh=4DKWg0N06dIhmRBkqpYuy4DR36pVKoueiuJbWMjLWSY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=hZBwWObS3I2z68jcctpA19ixWMDGcJEvRfp6Fw1lB3OLcLKePhVCuCzIdYuzgCoA0
-	 cHZnTwVRgUI8J70S2nDnc+fHL0ymwOEEqCqvBWlt4eCCnrnpugamQsQHcPLvLm1PYl
-	 BGxF5C/1nCLsaxzcIis3ZO4xUiXsc+u94UEtwIoAW25eI4OiI6qd3fYU1EEbvCbnQj
-	 5lupkGOe4VJkfiROeGAQco3WVyv0rFFJIDnmY9ebzt+hUmI8Gn9ULpU9P30NmjBr8K
-	 xqLVMeNFGbd/aYUvAVHkGnAQPHl/wLQ820MBsd5pt/DBk7YlSNQkU0jymIOrq8TNsR
-	 7jhqedbhRjJIg==
-Date: Mon, 07 Dec 2026 13:22:11 +0000
-To: Brian Norris <briannorris@chromium.org>
-From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org
-Subject: [PATCH 2/2] wifi: mwifiex: wait for rgpower host command responses
-Message-ID: <179664972810.59020.5605499179443890399@jaeyeong.cc>
-In-Reply-To: <179664971614.59020.5220160240705717905@jaeyeong.cc>
-References: <179664971614.59020.5220160240705717905@jaeyeong.cc>
-Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: df9ced6bdac171c7b267f7e6c4bf8e319025525c
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-921d59aa5d2so25644736d6.0
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
+        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
+         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
+         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
+         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
+         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
+         YYmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
+        b=gFtPqjmv3KWMhCW7wgLZvLvxrVQnpjcLErdqlZY8wnqbpYApeffdBReM//miXW1bVq
+         CkX2RRFtUmeysMKw1hZWsB0ZdAbAdiboKNZUG55G46n3NvlpO2pCyDaD3NDtbLZKq/eA
+         QP7SwFrXEIaVGT9fJZSKwhDhbD6ZN914A7T4dvymi9A8OoyvtFofE/9YIdc1IqRmKxaS
+         l3VdHPG+k32sj8CeFLwSQqhUvJkpEA3Wy9ORvnqCNwdw/gXkjkK6QYMaiZcmY0QfjQh1
+         jRlMcl8AOB64DHJ6wsi7D+F2Q08jSmI9mZtbE3Ll2JOOoYjywU55wpWLFg1BVv+F7FZt
+         sV4w==
+X-Forwarded-Encrypted: i=1; AL+hErEMl2gNmm3iq3AVM4nBNkIjWVUJI93XZgthHFdi8aXd/YnhqLlMNqeDPlkmq18faw4MruwkDSKG4pZ5+gnxCg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFB5lRulrVPKvSHFudh2KfBBwLE/FucOczLyk22F0z1O5dIlwoY
+	3sFwrscmf1xBlM8wnioPONgD0ngBgy/1l/ynHdvVPVD7KPMSYkP5yPzgROhgxPDElVE=
+X-Gm-Gg: AZFdTZcqe9tnikE7W+5xXs3zpTEJMpVUe6BWPLAZngaeajCwCHpvZWd3zBcLoBx/O8w
+	suf8sjb/A/hlFnAAAJ9Cl67Mq4l3rbf5CIOAhuTaoGfL3AnhzVLvWLskFRgP2/dcDw+i4QOfkRJ
+	g/4w+kAn6OKByaNkczQjstNZRr+DMO5fk99KnQUiM8AyINBkW0xuSLZx2vVd851K4/4aACPMcMv
+	4i0fBlq2PQWJT8pKkRO/pnEiVlHZCe8Aylq3vNvYBJO6y4wf7j7T6R+OViY8PTOx+KWqersuZSP
+	ysdDA3kHX1FFqk4OmFVHbiMmChPaFbs/B15aobPODoEVNHzWaqV/Y6zVIIiYVNSt/bCrJIt2sm5
+	PydR8xMhE7rIBb+tV1P3L1s65vS8P0+QLFycHo0c6SNPOUN8WYRcqRL4SFc5IbPitE23E7Adauy
+	bMHzU+hslmWwBIemDTIEyy/YWVfVqr8cLcTob5yGoSd4vgl7CEShcC3/Kd4qNoN4BCeCQJguoQA
+	sNAXtvSp+cSSI0kOSz3xOdfs+cDF+wK09ncssd50dUmw/tE9kIawCWBUwZuKuNqucRNNee95dyL
+	A29Z0+J1xOxQvvVHbBXczcjUgU7HA2cE+RqyPaWQTwdZfYJkwpNNl9cjqi2cOGQpN4GKfBZg37v
+	wxRAoEb3SBtzdGMSVfWDY5Tc3R68pIdQ=
+X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
+        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xaYuC-0000000HZtm-0vp5;
+	Mon, 07 Dec 2026 09:37:24 -0400
+Date: Mon, 7 Dec 2026 09:37:24 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Leon Romanovsky <leon@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
+ through sysfs
+Message-ID: <20261207133724.GM1074888@ziepe.ca>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
+ <yq5a33s9pogf.fsf@kernel.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,40 +135,47 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
 
-mwifiex_send_rgpower_table() queues each raw host command
-asynchronously, then immediately clears and reuses the same hostcmd
-buffer.  The buffer is also freed when the function returns while
-cmd_node->data_buf still points to it.  A firmware response can therefore
-write up to 2048 bytes into freed memory.
+On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
+> Leon Romanovsky <leon@kernel.org> writes:
+> 
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> 
+>  [ ... 249 lines skipped ... ] 
+> 
+> > +static ssize_t trust_policy_store(struct device *dev,
+> > +				  const struct device_attribute *attr,
+> > +				  const char *buf, size_t count)
+> > +{
+> > +	int policy, ret;
+> > +
+> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
+> > +	if (policy < 0)
+> > +		return policy;
+> > +
+> > +	ret = device_trust_set_policy(dev, policy);
+> > +
+> > +	return ret ? ret : count;
+> > +}
+> > +static DEVICE_ATTR_RW(trust_policy);
+> > +
+> 
+> Should we have a bus-level callback here? For example, for a PCI device
+> in a confidential-computing guest, the callback could reject a
+> transition to the fully trusted state unless the device has been
+> accepted through TDISP and is in the TDISP_RUN state.
 
-Send each command synchronously so its response has completed before the
-buffer is reused or released.
+Why?
 
-Fixes: 7b6f16a25806 ("wifi: mwifiex: add rgpower table loading support")
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
----
- drivers/net/wireless/marvell/mwifiex/sta_cmd.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+It is a weird choice, but there is no technical reason to prevent a
+user from selecting that configuration.
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/sta_cmd.c b/drivers/net/w=
-ireless/marvell/mwifiex/sta_cmd.c
-index 071f7cb305e1b..9846a7bef16eb 100644
---- a/drivers/net/wireless/marvell/mwifiex/sta_cmd.c
-+++ b/drivers/net/wireless/marvell/mwifiex/sta_cmd.c
-@@ -1538,7 +1538,7 @@ int mwifiex_send_rgpower_table(struct mwifiex_private=
- *priv, const u8 *data,
-=20
- =09=09if (*pos =3D=3D '}' && start_raw) {
- =09=09=09hostcmd->len =3D get_unaligned_le16(&hostcmd->cmd[2]);
--=09=09=09ret =3D mwifiex_send_cmd(priv, 0, 0, 0, hostcmd, false);
-+=09=09=09ret =3D mwifiex_send_cmd(priv, 0, 0, 0, hostcmd, true);
- =09=09=09if (ret) {
- =09=09=09=09mwifiex_dbg(adapter, ERROR,
- =09=09=09=09=09    "%s: failed to send hostcmd %d\n",
---=20
-2.43.0
+Realistically there won't often be a difference between adversarial
+and full in a CC VM unless there is special driver support. There is
+rarely a vIOMMU in a CC VM, and we already have forced swiotlb
+protections.
 
-
+Jason
