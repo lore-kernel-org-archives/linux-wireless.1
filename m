@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796673055;
-	b=F1+9wQsw651ER/iNlWzB7vjZ/huWoEEKFZH1pQdPb83shp2+rindo+QAaIrHLzc2Yt5e
-	 nMQSUQnKPAO2KIVyYFdg8/fOzH8hVbTtR+skhWztkOFANuhQNxB6CUzlr7AjkD5gF8/GI
-	 /r5bovln00NzEmEIqUymmsFP9MSpVRYVQOsOUJvV+jNjzTvDF9AvqwLjK8Q72/Zqj3X+i
-	 UfogOsjCvsLL9MbCviQgux2jpSL9ec3D24tmaxxaJRvsOBE9geAMIrJ/INsm1WdxkOOP0
-	 DVk3l8cxJTRdNofz8S+qDW4Cc+DmCbsLsft6znz+EAsfz8Yxg5W3l4lwtqkS8u22iAg==
+	b=VhhX7U6fSBvEUhKMs9Awnt7EB5iNj88VNLyW+jAvuxMXgUzkOPhLHVqeRE/bV1Bojqsh
+	 CDbyRLvOD/H8fcDFYoNs57+eEP4DDef4fvU5W/vv+QinVw8vC1F7LaPk+sraSkHh5J7el
+	 SwxmPeJUMm2HVa82MD7o/g2N31DVotiF+uNJR9/CiT34fyy/efQTsZbANkKDNZLQL1zhZ
+	 n40ADtjzhgkEu7tDCxoOSvyXlGl1cB8pxdKTrQPOZfbi6zrx5qwB3WPdoSwKQzIAKKa5L
+	 hzBq8CuwGWm/t32GDPxE/EcFxrdtMVZVehVrDlTXS3Yyg1RNOZ8vNqJY2LRPSYMfP6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796673055;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,60 +13,60 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=8wnZ8qOxkeD4aG5FPlfZdX/x3PAoD7Ezt2Ma9fbaYKA=;
-	b=5RuHBi9cV+SRiyl3GqF5IbjS98QAYnEjNRmHEnvsYiMOMnZF8UbdntE5E38+8zvsUlKR
-	 J6bB0korNvOjZjYdRvW4bW9iUVGNmhQsaXY5cRvwxOXaX0RSJ+Zhw8t6hF1kT881/gjuJ
-	 bntwOWwwxZu31nOd0Qx3s6+W7MHD/6Y0L2JXPoUMlJlhfvKcLWTS9nj/Ch5vyYoMc0T0V
-	 ziyO76iEMJDEfXXJAixGiluuyKkeVsZ5wv9/3bUhz7hnDtnkzrC0owKs16VO2ie53xlrx
-	 gzl9g6G9sr1OcX/+nP/EU/s8NsYE4JEC3a/XxmM+JX8SrixGzeHul9z+PhsPGTmvkxA==
+	bh=yKoNJ95ZLkmUQ140E+As7Hx3YtK6LRBI+TdiCgf4+ZI=;
+	b=LKe0l4Rz/kfYlgRr6Dtdle4Yhi6V+LwETcZEnkM9EptQb6lRMLJiy4pHRRfoaFqcB6Ig
+	 zffXSUnbflEmuMLxb23UJLxSSfSOH7SIOrtcruJAHpLWFntYjkFHuD3cr3JTUaSL7mGhL
+	 XQ9IQOMoUiJIIQ29Aj/T0BnCQ96yELMLRTK/B+/0Js16eo7jD2aIvL6fI6joi9K/RLuHp
+	 j+TyKt7S9o1ZD8ozMvbzFKArTYOp7E+5SfzPWK9jGOq4z8yfXGHOxeOyEVQrb3+ExX5AV
+	 dmR9RaRnmWSqNSwKVIuE8IG5x9B2jGjbOuyDtdBryEGvHxI3ECweZpQxNMEdQew2koQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bKKpPig8;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PXqLLU9q;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97002606A338
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:50:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97002606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FB4606A33A
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FB4606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bKKpPig8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PXqLLU9q
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796673055; x=1828209055;
+  t=1796673056; x=1828209056;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=8wnZ8qOxkeD4aG5FPlfZdX/x3PAoD7Ezt2Ma9fbaYKA=;
-  b=bKKpPig832vF4Kyy0WcJbDN6lA3aos9hddl3mKz25crTZJVvVCHJwTdh
-   2QDynyY14fgeMeaP/u8LzuM2HKiTsHkG4XNUgHNeJkKblx9pxjkkQI8WZ
-   33K/JQykzQDKbi5PAPABfWdI5+zuERxguwVg3jMYywcXQAwIDgZVBZyin
-   PaooPUv7vWAEh/RaeIoTYBxkfLsZocCQVHfAyqivYLBpskjLVweY35kOO
-   DyVmiA2cqCJGKUsPUjb4NfD42lrpsczI5Qf/TOuXSb3+8ZAQIHMxi1r55
-   slODRgljDx+69zBChbAVtiGao12FHxUIyXNL/O2FpJyjAhUzGwuTMb9PI
-   Q==;
-X-CSE-ConnectionGUID: bYCCUbmiTJ+5bXNCNGcqaA==
-X-CSE-MsgGUID: Ic87288dQXehacWmd3Cjeg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5605464"
+  bh=yKoNJ95ZLkmUQ140E+As7Hx3YtK6LRBI+TdiCgf4+ZI=;
+  b=PXqLLU9qFPh12eEpfZsf9NP49IF2fd0smy3BdLd/dMoaC4nIQi0PKIPJ
+   AsDclJkAr+jl4my4Lz6eue8bWn36NxOmkEpVD/I/rLzu0fBYtO+gsAdMI
+   K/qyzWgtWEsq2x0GbJaoxvaRULzG54RueNA46dfmISJLw6nQX2hsrkWGB
+   EWDwzpjtnAsfnGLHUOgneomDDsGx75I4O+/X6WVocwUuY5J6x53I3l2As
+   /9BLLrZ+5ccg61olTlaxYyuBK/sbkkR1+8vN7lfW+7QOE0d7HfJGE1tfN
+   77DqxrsO4m+Oxk163XTxnF2kxgM72mfj2B/VX+VC2hSqiVSjZv94Rje9c
+   g==;
+X-CSE-ConnectionGUID: rzb36m1XTbGhO6Oug18uiw==
+X-CSE-MsgGUID: 0CYMEmpvTYKdHkqpkt4IJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5605466"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5605464"
+   d="scan'208";a="5605466"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
   by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:50:54 -0800
-X-CSE-ConnectionGUID: tntuc/aQQb2cBu85o9G69w==
-X-CSE-MsgGUID: dJ6QSInuRfWbVaKCy3rXVA==
+X-CSE-ConnectionGUID: 30fyWiXJTQ6ZhdKbQj8UVA==
+X-CSE-MsgGUID: W3mulCMZRXqAxJdR4yKEhg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="6240217"
+   d="scan'208";a="6240221"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:49:44 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:49:46 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH iwlwifi-next 02/15] wifi: iwlwifi: mld: stop supporting LARI_CONFIG_CHANGE versions 12 and 13
-Date: Mon,  7 Dec 2026 21:51:20 +0200
-Message-Id: <20261207214940.050c5bf93d88.I4505f8c0b3794d33d11a2b01e436772b741a36fd@changeid>
+Subject: [PATCH iwlwifi-next 04/15] wifi: iwlwifi: mld: stop supporting STATISTICS_OPER_NOTIF version 3
+Date: Mon,  7 Dec 2026 21:51:22 +0200
+Message-Id: <20261207214940.1749a1a4aab0.Icfa788b235e0763c55c6ad60a391f67f9dc4a699@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207195133.2286294-1-miriam.rachel.korenblit@intel.com>
 References: <20261207195133.2286294-1-miriam.rachel.korenblit@intel.com>
@@ -83,101 +83,90 @@ Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
 The oldest firmware core supported by devices that use the iwlmld op
-mode is now core107, which uses versions 14 and 15 of
-LARI_CONFIG_CHANGE.
-No supported firmware uses versions 12 or 13 anymore, so remove them.
-All remaining versions accept raw DSM values, so the masking of the DSM
-values is no longer needed either.
+mode is now core107, which uses version 4 of STATISTICS_OPER_NOTIF.
+No supported firmware uses version 3 anymore, so remove it.
 
 Assisted-by: LLM
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- .../wireless/intel/iwlwifi/mld/regulatory.c   | 40 +++----------------
- 1 file changed, 6 insertions(+), 34 deletions(-)
+ .../net/wireless/intel/iwlwifi/mld/notif.c    |  1 -
+ .../net/wireless/intel/iwlwifi/mld/stats.c    | 33 +++----------------
+ 2 files changed, 4 insertions(+), 30 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
-index b01b2dd2edb4..470d0298d064 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
-@@ -20,12 +20,6 @@ static ssize_t iwl_mld_get_lari_config_cmd_size(u8 cmd_ver)
- 	case 14:
- 		return offsetof(struct iwl_lari_config_change_cmd,
- 				oem_supported_dsm_bitmap);
--	case 13:
--		return offsetof(struct iwl_lari_config_change_cmd,
--				oem_uhb_allow_extension_bitmap);
--	case 12:
--		return offsetof(struct iwl_lari_config_change_cmd,
--				oem_11bn_allow_bitmap);
- 	default:
- 		WARN(true, "unsupported version: %d", cmd_ver);
- 		return -EINVAL;
-@@ -339,14 +333,7 @@ void iwl_mld_configure_lari(struct iwl_mld *mld)
- 	};
- 	u8 cmd_ver = iwl_fw_lookup_cmd_ver(mld->fw,
- 					   WIDE_ID(REGULATORY_AND_NVM_GROUP,
--						   LARI_CONFIG_CHANGE), 12);
--	/*
--	 * For LARI_CONFIG_CHANGE command version 13 and above, firmware accepts
--	 * raw DSM values by default and this TLV is no longer needed.
--	 */
--	bool has_raw_dsm_capa = cmd_ver >= 13 ||
--		fw_has_capa(&fwrt->fw->ucode_capa,
--			    IWL_UCODE_TLV_CAPA_FW_ACCEPTS_RAW_DSM_TABLE);
-+						   LARI_CONFIG_CHANGE), 0);
- 	ssize_t cmd_len = iwl_mld_get_lari_config_cmd_size(cmd_ver);
- 	int ret;
- 	u32 value;
-@@ -355,44 +342,29 @@ void iwl_mld_configure_lari(struct iwl_mld *mld)
- 		return;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/notif.c b/drivers/net/wireless/intel/iwlwifi/mld/notif.c
+index 74043bfd867e..4647525f13b8 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/notif.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/notif.c
+@@ -329,7 +329,6 @@ CMD_VERSIONS(probe_resp_data_notif,
+ CMD_VERSIONS(datapath_monitor_notif,
+ 	     CMD_VER_ENTRY(1, iwl_datapath_monitor_notif))
+ CMD_VERSIONS(stats_oper_notif,
+-	     CMD_VER_ENTRY(3, iwl_system_statistics_notif_oper_v3)
+ 	     CMD_VER_ENTRY(4, iwl_system_statistics_notif_oper_v4)
+ 	     CMD_VER_ENTRY(5, iwl_system_statistics_notif_oper))
+ CMD_VERSIONS(stats_oper_part1_notif,
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/stats.c b/drivers/net/wireless/intel/iwlwifi/mld/stats.c
+index 3b6cd4f382f6..47fefcc37ccc 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/stats.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/stats.c
+@@ -44,18 +44,14 @@ iwl_mld_fill_stats_from_oper_notif(struct iwl_mld *mld,
+ 	struct ieee80211_link_sta *link_sta;
+ 	struct iwl_mld_link_sta *mld_link_sta;
+ 	u8 notif_ver = iwl_fw_lookup_notif_ver(mld->fw, STATISTICS_GROUP,
+-					       STATISTICS_OPER_NOTIF, 3);
++					       STATISTICS_OPER_NOTIF, 0);
  
- 	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_11AX_ENABLEMENT, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_11AX_ALLOW_BITMAP;
-+	if (!ret)
- 		cmd.oem_11ax_allow_bitmap = cpu_to_le32(value);
--	}
+ 	if (notif_ver >= 5) {
+ 		const struct iwl_system_statistics_notif_oper *notif =
+ 			(void *)&pkt->data;
+ 		per_sta = &notif->per_sta[fw_sta_id];
+-	} else if (notif_ver == 4) {
+-		const struct iwl_system_statistics_notif_oper_v4 *notif =
+-			(void *)&pkt->data;
+-		per_sta = &notif->per_sta[fw_sta_id];
+ 	} else {
+-		const struct iwl_system_statistics_notif_oper_v3 *notif =
++		const struct iwl_system_statistics_notif_oper_v4 *notif =
+ 			(void *)&pkt->data;
+ 		per_sta = &notif->per_sta[fw_sta_id];
+ 	}
+@@ -587,34 +583,13 @@ void iwl_mld_handle_stats_oper_notif(struct iwl_mld *mld,
+ 	const struct iwl_system_statistics_notif_oper *notif =
+ 		(void *)&pkt->data;
+ 	u8 notif_ver = iwl_fw_lookup_notif_ver(mld->fw, STATISTICS_GROUP,
+-					       STATISTICS_OPER_NOTIF, 3);
++					       STATISTICS_OPER_NOTIF, 0);
  
- 	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_UNII4_CHAN, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_UNII4_ALLOW_BITMAP;
-+	if (!ret)
- 		cmd.oem_unii4_allow_bitmap = cpu_to_le32(value);
--	}
+ 	BUILD_BUG_ON(ARRAY_SIZE(notif->per_sta) != IWL_STATION_COUNT_MAX);
+ 	BUILD_BUG_ON(ARRAY_SIZE(notif->per_link) <
+ 		     ARRAY_SIZE(mld->fw_id_to_bss_conf));
  
- 	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ACTIVATE_CHANNEL, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= CHAN_STATE_ACTIVE_BITMAP_CMD_V12;
-+	if (!ret)
- 		cmd.chan_state_active_bitmap = cpu_to_le32(value);
--	}
- 
- 	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_6E, &value);
- 	if (!ret)
- 		cmd.oem_uhb_allow_bitmap = cpu_to_le32(value);
- 
- 	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_FORCE_DISABLE_CHANNELS, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_FORCE_DISABLE_CHANNELS_ALLOWED_BITMAP;
-+	if (!ret)
- 		cmd.force_disable_channels_bitmap = cpu_to_le32(value);
--	}
- 
- 	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENERGY_DETECTION_THRESHOLD,
- 			       &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_EDT_ALLOWED_BITMAP;
-+	if (!ret)
- 		cmd.edt_bitmap = cpu_to_le32(value);
--	}
- 
- 	ret = iwl_bios_get_wbem(fwrt, &value);
- 	if (!ret) {
+-	if (notif_ver == 3) {
+-		const struct iwl_system_statistics_notif_oper_v3 *stats =
+-			(void *)&pkt->data;
+-		_notif = kzalloc_obj(*_notif);
+-
+-		if (!_notif)
+-			return;
+-
+-		_notif->time_stamp = stats->time_stamp;
+-		for (int i = 0; i < ARRAY_SIZE(_notif->per_link); i++)
+-			_notif->per_link[i] = stats->per_link[i];
+-
+-		BUILD_BUG_ON(sizeof(_notif->per_phy[0]) <
+-			     sizeof(stats->per_phy[0]));
+-		for (int i = 0; i < ARRAY_SIZE(_notif->per_phy); i++)
+-			memcpy(&_notif->per_phy[i], &stats->per_phy[i],
+-			       sizeof(stats->per_phy[i]));
+-		for (int i = 0; i < ARRAY_SIZE(_notif->per_sta); i++)
+-			_notif->per_sta[i] = stats->per_sta[i];
+-
+-		notif = _notif;
+-	} else if (notif_ver == 4) {
++	if (notif_ver == 4) {
+ 		const struct iwl_system_statistics_notif_oper_v4 *stats =
+ 			(void *)&pkt->data;
+ 		_notif = kzalloc_obj(*_notif);
 -- 
 2.34.1
 
