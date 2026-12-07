@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677947;
-	b=ELEzQZNW/vk+1BoXF2aOSfCyE81Glccx0UtxjQBegRSyWV/zBEuN3cA6Q3Zjo1DQZ/bx
-	 WZePGsAYvKaSsGQ1BArPexRBCDLRYM1KA3Mk9KE0nOKGJdcE5ShndAwINqGTHv/xRp6Nm
-	 h54lTVLZ5UkBv8gjIhJ3myKumZCzPMiZlMKDHNz0j3849u9IRnt39KiDTiiqEuAka/m+j
-	 UY/we74lE7ebesqItK03BhjtwErX+iah6oTu2FKBecPurLRz4f3Sph6ROyvEir5vAdI8p
-	 x14x9VatXeX2GXjIJdXCD1iELlwhNbNHX92INMM/32BelWeOyGdW+dOLUmMCXIT0i1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677947;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=mtYdlpolmFkCMMz3Q+epBNyqQXsCNEjb+57wdm7ZqtM=;
-	b=XZUezQY1/jjsIU6gfSiqpuWOuvGb9lB7GCHaOOEItcXdjcBGEoAR8DkJ1kj7JBJ9nas5
-	 wqFdKwEpxcUatD4KlPtZuur3PCxVcZZfTNP5aU7G4Y2ZLOxKPyeizEzNonkZ76/hea109
-	 ysoHOlKZD4gRkEvmffjCnH2a91z2JENDjDxsJXdyR/ji2DbRZgtIWEbjnOWlx1ktQljzu
-	 BVMeA/0B1PuZNdSoo3ayIlSasjurcnFkVNlZhgHtI4W4dTjG9hv3YraCsSdE1PSqB4/vb
-	 46dq4QK6TfFYiOFO7G9YCVeFhzMHEtHRsJ0CD04FsY+oS2sFIxzkPoaew87aFixvnqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tqE+/9bR";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796679358;
+	b=0s7Wwy4UBzQ59BGw1lp3BBU0fcq9zEh50coLDxmGeDqZTGksXsD8RyUOT+WlxeSAhJIY
+	 59K6DCDGm24mZdZXDahxwCUTNYcVbEQJsplUsgCNXqTvE5rpT5odIhZeyzKt6IDtaqSs8
+	 yr43uN26ErddaprsW71u0mxWF+7wHuGTdcDdyCHpIGMjVYtgQF1NaCN8S+ZpZT2VPdb1I
+	 wLkdhOgpqQkCNLam+hi1Ss02fBXEtTwmZ34/Kfx16+slhOKn4nn1cPB7G01mAw2mwnWf5
+	 L3egoieBBPx+Ox5s9bPol5HyekgxcSJEzelNTvCVkxihzQfcz+ZBNr6mK8jZqU40FyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796679358;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KExj83nOWEuE++8aFTGlk4hEvqGuyPEeIl8F0BYp2O4=;
+	b=JLH8Qnnd9J4DBmN/J/ReXXrt+26VrsHQl4OHx0NKlFYrOEEG6EpN1aEuO8NMDjRVRX+Q
+	 7DKWMj83HVKeU9mAG+mi0UYIbb1uCl2CkGZyhjnhsx5/jemTmMkaHRJYfUt2s5PWOHhW/
+	 N58XON3BknCanOaLDClq/05eQiSnMkX1evgScvl0PkeaRAtBkd7eCudUQmVoiX8iPJz+z
+	 /LjzoZ3CHqY+QcRwJ0mIHAvvK3Zp1+2gov3wzjLa9mU9f9VykgMp54kO1GBhdi5hsHdWM
+	 lcXZTC6NTw7GfWrWpUOKkzWteyECPFXjFQFuDGKNoYQQYtjN8diBVHJJPnAOFoSGp+Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnbO7Krj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F09606A31D;
+	Mon,  7 Dec 2026 21:35:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnbO7Krj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796679358;
+	b=Gnz18pE6dMihz8F26RAvtke280VYkgDFh6OkwA44nX0rCZ6+xMB06hRdPFTSGZXC3ph2
+	 rhAI/F5uMKm70SuZcZvKsDFwa5cmhTVzp1z1Rgp8GDPcUqgCt7/rJHqQNZRat2uXXAucS
+	 nHCUQJW5TlcBhxjzz04zs9iE1ZWZOJd3Qitw4Zhh2DMuw950/bhqOmHVLd8gGNM7bVWc7
+	 +mqgcrYY/WTW9QPNyeRgqJ3fI3LvNhC7XDqZwMkzUiESXNbLA1G27TQZ1eLE3D6Ql9BMf
+	 st2t5GBC7QTzLCMCkrn3VcY4WeN3wFNn1HKDcELjLkAYhydwfM54Vrs6Yu3yJyunhuQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796679358;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KExj83nOWEuE++8aFTGlk4hEvqGuyPEeIl8F0BYp2O4=;
+	b=ubv0sck3WFUvarJANrJpErgNZ9Rhjm+aeRdxN34KTff1EHTLKDIEygXAL5o7GXQybYzs
+	 1qLZZJVT8wmUpcGTA68g43raiHQwzM+Qep4kmR6L8eJcXok+m0WUy8NMELiXFR5qWSMgu
+	 zREQmt3XXsmWePF8xVnhC76URtKPfuB4oSWN9LIMqfMedTrJZGaPKe+6XqHHYLpgqppVi
+	 eRYon9mv05vSB1vqJoOvmKkX9CHFGXM5hutz89buh/zkBBGP8jj0pI7zGA26qjIGntNVL
+	 UVXS5yep3xfWG/K8ohgQjtGpPDEh+sevujXG1cHxFuyeQvXI3acTE0LEf4STuFcFGLw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF147606A31C
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 21:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF147606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tqE+/9bR
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso34014245e9.3
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 13:12:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796677945; x=1797282745; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mtYdlpolmFkCMMz3Q+epBNyqQXsCNEjb+57wdm7ZqtM=;
-        b=tqE+/9bR0dRbZa5IK3Eil5agkOeCZiWSW8OqBzKMoC5LCh7xMAlDYsPiPZde7EPa6e
-         CF1gz8udcQTtxbk4BgDvCAYI7fA3DbikBETAxYGbfoyLDw0NVSjX2ZZnhm8lnYC5E3jm
-         Z4qMG78k5HEBFyyVGQK4h1hmXBgBxrk8OMqt4P/jLi6WGEZgRLKffbr4Zip3lmp0HBfl
-         kqQnGomkdJeBFQNP1Bj9UDu3bbjxCuW6GjlOFn4/mk+GkVc+EYxM2zfO2s2VzwGBCtUO
-         pLxYpuoXcOViybBGlkJ4WCyxJVWhzyGqL9IdDAQDpmtczXfaVK/M/swSivZO2urbFuXk
-         UL8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796677945; x=1797282745;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:from:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mtYdlpolmFkCMMz3Q+epBNyqQXsCNEjb+57wdm7ZqtM=;
-        b=FiMwra+pUKYiBo7Mf6mn0eanxJxS0pMtt8cOyEbUijYF/+a2+YInk08yTWxX3Iu55t
-         onFQEYfVWGUZKGwqyos9xv0607DovhoSWDhceIhkUE0/yOpaO9WjdwU57BWxOXzMrrAL
-         7FlpEuMPM3W3vSYH3BW7v9RoVetsUe1iCSnvOU6GBeLDrt+ECT+DKfbNHMmpye84EXrm
-         VMSTf7G8vKE/eBohdUfLKiOshwSGg9NN1qaniM/4iii4CYskozGuvZCGLgYi6GONOWfK
-         UTV+/81UAnyvool+fm7UnLwaKbtS5Lfl64yBPeIk6iB6YCD7RBZUe6dNAWWSgrKx61td
-         MQVg==
-X-Gm-Message-State: APuU4Z+UUhngDXV0Ipriv1/FEzwMZMjdJ21Xh0WH8MRRZe1yTS1GW7sP
-	eFclmEoeOlNuPArnyEY/RCHC0Qi4N41KMP+t0Ulv9J92S7d00Wpalbx1FHKTgQ==
-X-Gm-Gg: AZFdTZc8BHD6/6bKMiZC5kmscMeyRoeCqtXsZGYuW9wqRWcuNSlJ7jogZMQLRa1bf2c
-	f0uRk3FHxpkdnzruy9P6gc4tFs5zq21Fx4cgLGnD3afnQO7dHmKIshVjgV+Nl7124Z6EQZwGtIu
-	/EQhqpBXBMcA3mT3piQDiD6fiD5EMymyofSEgNlRrtPu1QwwBPTVwv+28g8jRhcwqmZEUf1JYJG
-	NSIz8HReryXEFBwmpWcdXk4QlCXxVi0VB1RHz5oIZ4kA55LCKZQxhdEAwFjjVFnLDp24Pl9UePL
-	uKiZgocoMbUFWtcU97qiLKWES30afEy4PG5bkZySc0ePomfW5lJiIUbqmYbcvw+icsl/kvINxt1
-	GXLgss8eGveegbVarO6wChQKbvtWU9idZusexRTAZIq+NfH1KXGYAkPTq//GfldwOI8w3quyzyY
-	FKlOaYotHCfqyam7xtPMF/KK4dPxg3Rp0UEsU4Kypx2IzMvTEGPkLK0LVSYiw2e3OwH97KQ6Moz
-	dIvWv0Kigb+2Fvuk6Rx8n3oYhD+8Gi9RoXPCvfGQfvRkuhgnKpBZwAVB3QRrx/RpnBIajgDjdWR
-	OjHz8N3E3xiKTKOATh2fPY6wSivLQ0yfWtRLQQ==
-X-Received: by 2002:a05:600c:8b4c:b0:4a1:df52:3e36 with SMTP id 5b1f17b1804b1-4bbeb8cf4eemr241854605e9.27.1796677945009;
-        Mon, 07 Dec 2026 13:12:25 -0800 (PST)
-Received: from [192.168.1.50] ([188.27.124.101])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06c30215sm17188105e9.6.2026.12.07.13.12.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:12:24 -0800 (PST)
-Message-ID: <7ee3bd99-ddf0-4d6e-927d-af03b03c8289@gmail.com>
-Date: Mon, 7 Dec 2026 23:12:23 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id 48C6E1F0093B;
+	Mon,  7 Dec 2026 21:35:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796679358;
+	bh=KExj83nOWEuE++8aFTGlk4hEvqGuyPEeIl8F0BYp2O4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DnbO7KrjXEQtXrxYDAy3aE3Q8RJUBMuviFPlJoi830slfh5ZmA4HXy7v5VxL+N6AG
+	 7IjEyRU7pS14JeZNaeiwv8DNybz53L4fYEatT7VmZY2/UygDNRG+t5VAQZJ96ElwZY
+	 RnceYmwVNj55/O8q3ryu/8wPtUQeG/VaDuf67+3vaDZLbnBHSkECabrbj1FU2mBxy/
+	 qDHYXQPGEcURQBm307hFy44LW06h6A6/5fJCIaVA7TWkCTS6VUmtMtSL2TuMBWq/dB
+	 hcoiqRi2BIPzwIeJef5mlHp5zC+PPYgDQ2QTbEYQb6oYY8b9dzq9SAIGYZPNFjileL
+	 ROOofh8NRFZCQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A0BFA50F28;
+	Mon,  7 Dec 2026 21:35:56 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Mon, 07 Dec 2026 15:35:56 -0600
+Subject: [PATCH ath-next] wifi: ath12k: hold a freed REO queue buffer for a
+ few seconds
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -89,68 +83,363 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: [PATCH rtw-next 5/5] wifi: rtw88: 8812a: Add Wowlan stub and related
- settings
-From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Cc: Ping-Ke Shih <pkshih@realtek.com>
-References: <e2f3fcf0-3d0b-4544-ab8f-8c4be9cabeb1@gmail.com>
-Content-Language: en-US
-In-Reply-To: <e2f3fcf0-3d0b-4544-ab8f-8c4be9cabeb1@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261207-b235-reoq-v1-1-464bd0e2ff6a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIALsmF2sC/yWMzQ6CMBAGX4V8ZzdZWqmRVzEe+NnCeijSVkNCe
+ HerHiczmR1JokpCW+2I8takSyhQnyoMcxcmIR0Lw7BxteEz9cY2FGVZ6WLZjZ6d9XxF6Z9RvG6
+ /1w1dninIlnH/m/TqHzLk7wrH8QHI1W+9dwAAAA==
+X-Change-ID: 20261204-b235-reoq-7306df063f09
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796679356; l=13218;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=aeZFWaPMBenYZJpcNNUsfiCb5GzAVPm3HcsDH0TxuJw=;
+ b=VBuWmy57nvW3PfOK2Z4d+BAH++6Atf5MSB7BEbN6HWjEMrs41v68KEEWmIb+R75HI8yg/n06h
+ Gf4pZcPf2zyDTiD7CGfwkU67e8NtxuS3aGwtXrvRbzbd7ay7D5wIGRN
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
 Content-Transfer-Encoding: 7bit
 
-This exposes Wowlan support to userspace.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-For now, support magic packet, disconnection/deauthentication, and
-pattern matching triggers.
+When a peer goes away, ath12k flushes each rx TID's queue descriptor
+out of the REO cache and frees the buffer from the flush status
+callback. On a QCN9224 AP (IPQ9574, 6 GHz) with a client that leaves
+and joins again every 8 to 13 seconds under TCP load, slab poisoning
+reports a freed kmalloc-2k object overwritten with 768 bytes (offsets
+0x100 to 0x3ff, the extension descriptors) of a REO queue descriptor,
+up to 1.4 seconds after the buffer was freed, about once every 26
+client cycles. Without poisoning the same writes surface as freelist
+corruption and an Oops in whatever allocated the object next (a packet
+socket, an iperf3 skb). The FLUSH_CACHE status was SUCCESS every time,
+and a second flush of the tail of the buffer is rejected by the
+hardware (status 2 for every QoS TID).
 
-Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Do not hand the buffer back in the status callback. Put it on a list
+and free it from a delayed work five seconds later; the list is drained
+when the REO command lists are cleaned up. The hold time is empirical:
+why the hardware writes after a successful flush is not known.
+
+While there, make the callback honour the status. It printed a warning
+and freed the buffer anyway; free only on SUCCESS or DRAIN, otherwise
+queue the flush again, and after a few failed tries keep the buffer.
+
+dp_peer->reoq_bufs[tid] also kept the address of the freed buffer,
+because only the rx_tid copy was cleared, so a later
+ath12k_wifi7_dp_rx_assign_reoq() could hand it to the hardware again.
+Clear it when the TID delete is queued, and when the update element of
+ath12k_dp_rx_peer_tid_setup() cannot be allocated.
+
+With slub_debug=FZPU on an Arista C-460, the unchanged driver reported
+poison after 9 minutes of this test. With this change 166 client
+cycles (65 minutes) ran with no report, Oops or warning.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9224 hw2.0 PCI WLAN.WBE.1.6-01243
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/rtw8812a.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+Found on an Arista C-460 AP (IPQ9574, three QCN9224) running OpenWrt
+with Linux 6.18 and ath12k from backports 7.2, where the same change
+runs. On ath-next it applies with line offsets and is compile-tested
+only.
 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8812a.c b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-index b7a07ff84a6f..9f275d8d09ec 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-@@ -1022,6 +1022,15 @@ static const struct rtw_rfe_def rtw8812a_rfe_defs[] = {
- 		.pwr_track_tbl	= &rtw8812a_rtw_pwr_track_rfe3_tbl, },
+Test: RAM boot with slub_debug=FZPU, a 6 GHz AP, one client removed by
+hostapd every 8 to 13 seconds and rejoining, iperf3 in both directions
+through the AP (about 25 s per cycle):
+
+- unchanged driver: "Poison overwritten" after 9 minutes, then about
+  once every 26 cycles, always a freed kmalloc-2k object written at
+  offsets 0x100 to 0x3ff, up to 1.4 s after the free; the flush status
+  was SUCCESS. Without slub debugging the same writes ended in Oopses
+  in unrelated allocators;
+- with the five second hold alone: no report in 117 cycles;
+- with this patch: no report, Oops or warning in 166 cycles (65 min).
+
+Not understood: why the hardware writes into the descriptor after a
+successful flush. Offsets 0x100 to 0x3ff lie in the extension
+descriptors of the queue. A flush of the tail (offset 0x400, length
+1 KB) is rejected with status 2 on every QoS TID, so it is not a way
+to cover them. The hold time is empirical.
+
+Questions for Qualcomm: is there a flush flag or sequence that also
+covers the extension descriptors of a queue with a block ack window
+above 256 (0x600 bytes in total)? Is the write-back after a confirmed
+flush known?
+---
+ drivers/net/wireless/ath/ath12k/dp.c          |   3 +
+ drivers/net/wireless/ath/ath12k/dp.h          |   4 +
+ drivers/net/wireless/ath/ath12k/dp_rx.c       | 115 ++++++++++++++++++++++++--
+ drivers/net/wireless/ath/ath12k/dp_rx.h       |  13 +++
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c |   8 ++
+ 5 files changed, 138 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
+index d49576d29da9a..09fa9c140d2dd 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.c
++++ b/drivers/net/wireless/ath/ath12k/dp.c
+@@ -1536,6 +1536,9 @@ static int ath12k_dp_setup(struct ath12k_base *ab)
+ 	INIT_LIST_HEAD(&dp->reo_cmd_update_rx_queue_list);
+ 	spin_lock_init(&dp->reo_cmd_lock);
+ 	spin_lock_init(&dp->reo_rxq_flush_lock);
++	INIT_LIST_HEAD(&dp->reo_free_list);
++	spin_lock_init(&dp->reo_free_lock);
++	INIT_DELAYED_WORK(&dp->reo_free_work, ath12k_dp_rx_reoq_free_work);
+ 
+ 	spin_lock_init(&dp->dp_lock);
+ 	INIT_LIST_HEAD(&dp->peers);
+diff --git a/drivers/net/wireless/ath/ath12k/dp.h b/drivers/net/wireless/ath/ath12k/dp.h
+index 82724b87733a8..0024c588d393b 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.h
++++ b/drivers/net/wireless/ath/ath12k/dp.h
+@@ -480,6 +480,10 @@ struct ath12k_dp {
+ 	 * - reo_cmd_list
+ 	 */
+ 	spinlock_t reo_cmd_lock;
++	struct list_head reo_free_list;
++	/* protects access to reo_free_list */
++	spinlock_t reo_free_lock;
++	struct delayed_work reo_free_work;
+ 	struct ath12k_hp_update_timer reo_cmd_timer;
+ 	struct ath12k_hp_update_timer tx_ring_timer[DP_TCL_NUM_RING_MAX];
+ 	struct ath12k_spt_info *spt_info;
+diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.c b/drivers/net/wireless/ath/ath12k/dp_rx.c
+index 52838ade1b1d5..bb4262d8b837d 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/dp_rx.c
+@@ -360,6 +360,7 @@ void ath12k_dp_init_rx_tid_rxq(struct ath12k_dp_rx_tid_rxq *rx_tid_rxq,
+ {
+ 	rx_tid_rxq->tid = rx_tid->tid;
+ 	rx_tid_rxq->active = active;
++	rx_tid_rxq->flush_tries = 0;
+ 	rx_tid_rxq->qbuf = rx_tid->qbuf;
+ }
+ EXPORT_SYMBOL(ath12k_dp_init_rx_tid_rxq);
+@@ -375,12 +376,82 @@ static void ath12k_dp_rx_tid_cleanup(struct ath12k_base *ab,
+ 	}
+ }
+ 
++/* Free the REO queue buffers that were held back after their flush. */
++void ath12k_dp_rx_reoq_free_work(struct work_struct *work)
++{
++	struct ath12k_dp *dp = container_of(to_delayed_work(work),
++					    struct ath12k_dp, reo_free_work);
++	struct ath12k_dp_rx_reoq_grave *g, *tmp;
++	unsigned long hold = msecs_to_jiffies(ATH12K_DP_RX_REO_BUF_HOLD_MS);
++	LIST_HEAD(ripe);
++
++	spin_lock_bh(&dp->reo_free_lock);
++	list_for_each_entry_safe(g, tmp, &dp->reo_free_list, list) {
++		if (time_before(jiffies, g->ts + hold))
++			break;
++		list_move_tail(&g->list, &ripe);
++	}
++	if (!list_empty(&dp->reo_free_list)) {
++		g = list_first_entry(&dp->reo_free_list, typeof(*g), list);
++		schedule_delayed_work(&dp->reo_free_work,
++				      max_t(long, 1, g->ts + hold - jiffies));
++	}
++	spin_unlock_bh(&dp->reo_free_lock);
++
++	list_for_each_entry_safe(g, tmp, &ripe, list) {
++		list_del(&g->list);
++		ath12k_dp_rx_tid_cleanup(dp->ab, &g->qbuf);
++		kfree(g);
++	}
++}
++
++/* The hardware reported the flush of this queue as done, but it was seen
++ * writing into the descriptor after the driver freed it (up to a second
++ * later), corrupting whatever had been allocated in its place. Keep the
++ * buffer a few seconds before it goes back to the allocator.
++ */
++static void ath12k_dp_rx_reoq_release(struct ath12k_dp *dp,
++				      struct ath12k_reoq_buf *qbuf)
++{
++	struct ath12k_dp_rx_reoq_grave *g;
++
++	if (!qbuf->vaddr)
++		return;
++
++	g = kzalloc_obj(*g, GFP_ATOMIC);
++	if (!g) {
++		ath12k_dp_rx_tid_cleanup(dp->ab, qbuf);
++		return;
++	}
++
++	g->ts = jiffies;
++	g->qbuf = *qbuf;
++	qbuf->vaddr = NULL;
++
++	spin_lock_bh(&dp->reo_free_lock);
++	list_add_tail(&g->list, &dp->reo_free_list);
++	if (!delayed_work_pending(&dp->reo_free_work))
++		schedule_delayed_work(&dp->reo_free_work,
++				      msecs_to_jiffies(ATH12K_DP_RX_REO_BUF_HOLD_MS));
++	spin_unlock_bh(&dp->reo_free_lock);
++}
++
+ void ath12k_dp_rx_reo_cmd_list_cleanup(struct ath12k_base *ab)
+ {
+ 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
+ 	struct ath12k_dp_rx_reo_cmd *cmd, *tmp;
+ 	struct ath12k_dp_rx_reo_cache_flush_elem *cmd_cache, *tmp_cache;
+ 	struct dp_reo_update_rx_queue_elem *cmd_queue, *tmp_queue;
++	struct ath12k_dp_rx_reoq_grave *grave, *tmp_grave;
++
++	cancel_delayed_work_sync(&dp->reo_free_work);
++	spin_lock_bh(&dp->reo_free_lock);
++	list_for_each_entry_safe(grave, tmp_grave, &dp->reo_free_list, list) {
++		list_del(&grave->list);
++		ath12k_dp_rx_tid_cleanup(ab, &grave->qbuf);
++		kfree(grave);
++	}
++	spin_unlock_bh(&dp->reo_free_lock);
+ 
+ 	spin_lock_bh(&dp->reo_rxq_flush_lock);
+ 	list_for_each_entry_safe(cmd_queue, tmp_queue, &dp->reo_cmd_update_rx_queue_list,
+@@ -411,12 +482,43 @@ void ath12k_dp_reo_cmd_free(struct ath12k_dp *dp, void *ctx,
+ 			    enum hal_reo_cmd_status status)
+ {
+ 	struct ath12k_dp_rx_tid_rxq *rx_tid = ctx;
++	struct ath12k_dp_rx_reo_cache_flush_elem *elem;
+ 
+-	if (status != HAL_REO_CMD_SUCCESS)
+-		ath12k_warn(dp->ab, "failed to flush rx tid hw desc, tid %d status %d\n",
+-			    rx_tid->tid, status);
++	/* DRAIN: the command ring was drained (reset), nothing is cached any more. */
++	if (status == HAL_REO_CMD_SUCCESS || status == HAL_REO_CMD_DRAIN) {
++		ath12k_dp_rx_reoq_release(dp, &rx_tid->qbuf);
++		return;
++	}
++
++	ath12k_warn(dp->ab, "failed to flush rx tid hw desc, tid %d status %d\n",
++		    rx_tid->tid, status);
++
++	/* The hardware did not confirm the flush, so it may still hold dirty
++	 * lines of this queue descriptor in its cache and write them back after
++	 * the memory is reused. Never free the buffer here: queue another flush
++	 * and, if that keeps failing or cannot be queued, keep the buffer.
++	 */
++	if (rx_tid->flush_tries >= ATH12K_DP_RX_REO_FLUSH_MAX_TRIES)
++		goto keep;
++
++	elem = kzalloc_obj(*elem, GFP_ATOMIC);
++	if (!elem)
++		goto keep;
++
++	elem->ts = jiffies;
++	memcpy(&elem->data, rx_tid, sizeof(*rx_tid));
++	elem->data.flush_tries++;
++
++	spin_lock_bh(&dp->reo_rxq_flush_lock);
++	list_add_tail(&elem->list, &dp->reo_cmd_cache_flush_list);
++	dp->reo_cmd_cache_flush_count++;
++	spin_unlock_bh(&dp->reo_rxq_flush_lock);
++
++	return;
+ 
+-	ath12k_dp_rx_tid_cleanup(dp->ab, &rx_tid->qbuf);
++keep:
++	ath12k_warn(dp->ab, "keeping rx tid %d hw desc, the flush was not confirmed\n",
++		    rx_tid->tid);
+ }
+ EXPORT_SYMBOL(ath12k_dp_reo_cmd_free);
+ 
+@@ -511,7 +613,7 @@ void ath12k_dp_rx_tid_del_func(struct ath12k_dp *dp, void *ctx,
+ 
+ 	return;
+ free_desc:
+-	ath12k_dp_rx_tid_cleanup(ab, &rx_tid->qbuf);
++	ath12k_dp_rx_reoq_release(dp, &rx_tid->qbuf);
+ }
+ EXPORT_SYMBOL(ath12k_dp_rx_tid_del_func);
+ 
+@@ -684,6 +786,9 @@ int ath12k_dp_rx_peer_tid_setup(struct ath12k *ar, const u8 *peer_mac, int vdev_
+ 	if (ret) {
+ 		ath12k_warn(ab, "failed to alloc update_rxq_list for rx tid %u\n", tid);
+ 		ath12k_dp_rx_tid_cleanup(ab, &rx_tid->qbuf);
++		peer->rx_tid_active_bitmask &= ~(1 << tid);
++		memset(&peer->dp_peer->reoq_bufs[tid], 0,
++		       sizeof(peer->dp_peer->reoq_bufs[tid]));
+ 		spin_unlock_bh(&dp->dp_lock);
+ 		return ret;
+ 	}
+diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.h b/drivers/net/wireless/ath/ath12k/dp_rx.h
+index a78efa1d95699..05452309d3a66 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_rx.h
++++ b/drivers/net/wireless/ath/ath12k/dp_rx.h
+@@ -38,6 +38,16 @@ struct ath12k_dp_rx_tid {
+ struct ath12k_dp_rx_tid_rxq {
+ 	u8 tid;
+ 	bool active;
++	u8 flush_tries;
++	struct ath12k_reoq_buf qbuf;
++};
++
++/* A REO queue buffer whose flush the hardware confirmed, kept until the
++ * hardware is surely done with it.
++ */
++struct ath12k_dp_rx_reoq_grave {
++	struct list_head list;
++	unsigned long ts;
+ 	struct ath12k_reoq_buf qbuf;
  };
  
-+#ifdef CONFIG_PM
-+static const struct wiphy_wowlan_support rtw_wowlan_stub_8812a = {
-+	.flags = WIPHY_WOWLAN_MAGIC_PKT | WIPHY_WOWLAN_DISCONNECT,
-+	.n_patterns = RTW_MAX_PATTERN_NUM,
-+	.pattern_max_len = RTW_MAX_PATTERN_SIZE,
-+	.pattern_min_len = 1,
-+};
-+#endif
+@@ -67,6 +77,8 @@ struct ath12k_dp_rx_reo_cmd {
+ 
+ #define ATH12K_DP_RX_REO_DESC_FREE_THRES  64
+ #define ATH12K_DP_RX_REO_DESC_FREE_TIMEOUT_MS 1000
++#define ATH12K_DP_RX_REO_FLUSH_MAX_TRIES 4
++#define ATH12K_DP_RX_REO_BUF_HOLD_MS 5000
+ 
+ enum ath12k_dp_rx_decap_type {
+ 	DP_RX_DECAP_TYPE_RAW,
+@@ -258,6 +270,7 @@ void ath12k_dp_rx_h_ppdu(struct ath12k_pdev_dp *dp_pdev,
+ 			 struct hal_rx_desc_data *rx_info);
+ struct sk_buff *ath12k_dp_rx_get_msdu_last_buf(struct sk_buff_head *msdu_list,
+ 					       struct sk_buff *first);
++void ath12k_dp_rx_reoq_free_work(struct work_struct *work);
+ void ath12k_dp_reo_cmd_free(struct ath12k_dp *dp, void *ctx,
+ 			    enum hal_reo_cmd_status status);
+ void ath12k_dp_rx_tid_del_func(struct ath12k_dp *dp, void *ctx,
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+index 473887ed4bb1c..6903ea988ad53 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
+@@ -127,6 +127,14 @@ void ath12k_wifi7_dp_rx_peer_tid_delete(struct ath12k_base *ab,
+ 
+ 	ath12k_dp_mark_tid_as_inactive(dp, peer->peer_id, tid);
+ 	ath12k_dp_rx_process_reo_cmd_update_rx_queue_list(dp);
 +
- static const u8 wl_rssi_step_8812a[] = {101, 45, 101, 40};
- static const u8 bt_rssi_step_8812a[] = {101, 101, 101, 101};
++	/* The buffer now belongs to the delete and flush chain, which frees
++	 * it through its own copies. Forget the dp_peer's pointer, or a later
++	 * ath12k_wifi7_dp_rx_assign_reoq() would reuse the freed buffer.
++	 */
++	if (peer->dp_peer)
++		memset(&peer->dp_peer->reoq_bufs[tid], 0,
++		       sizeof(peer->dp_peer->reoq_bufs[tid]));
+ }
  
-@@ -1096,6 +1105,11 @@ const struct rtw_chip_info rtw8812a_hw_spec = {
- 	.iqk_threshold = 8,
- 	.bfer_su_max_num = 2,
- 	.ampdu_density = IEEE80211_HT_MPDU_DENSITY_16,
-+#ifdef CONFIG_PM
-+	.wow_fw_name = "rtw88/rtw8812a_wow_fw.bin",
-+	.wowlan_stub = &rtw_wowlan_stub_8812a,
-+	.max_sched_scan_ssids = 4,
-+#endif
- 	.max_scan_ie_len = IEEE80211_MAX_DATA_LEN,
- 
- 	.coex_para_ver = 0, /* no coex code in 8812au driver */
-@@ -1131,6 +1145,7 @@ const struct rtw_chip_info rtw8812a_hw_spec = {
- EXPORT_SYMBOL(rtw8812a_hw_spec);
- 
- MODULE_FIRMWARE("rtw88/rtw8812a_fw.bin");
-+MODULE_FIRMWARE("rtw88/rtw8812a_wow_fw.bin");
- 
- MODULE_AUTHOR("Realtek Corporation");
- MODULE_DESCRIPTION("Realtek 802.11ac wireless 8812a driver");
--- 
-2.56.1
+ int ath12k_wifi7_dp_rx_link_desc_return(struct ath12k_dp *dp,
+
+---
+base-commit: 5a8133e555325daad4cb4638887a5dc55e9e7ed8
+change-id: 20261204-b235-reoq-7306df063f09
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
