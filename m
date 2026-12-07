@@ -1,100 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796653797;
-	b=dRPC8xQUWaUlZMqyvxWVc7L/qSDgV5qqohTGvOW0A93fEyWHtqwVYUXvmNYDWtIzm1OD
-	 zsIcBWPRriWOusEtOVfgOoYcRr5LHyCf0/FtLIw9OxDoTJt6gvn0uEmvbeqvBSpf2fc9l
-	 klaiErF5xjUcgEViG+KnENnvjEkuLeBToOeSNl5Jg1810bnLeEKT5w0iruOnkSLM0lR8n
-	 Kp49D1JyYduVVHWXYKqbUHF+pGJ8yqWlb8Vd181IfAF5LA3sgqZ4nXc9lCLE4Is6+YbRg
-	 kgQ2YqSfr+F8GBMxu5DNHXpJKVHtOX9m4dH1GOtCc9DjxZ8YTk9z0KbdxpCZ798wa+A==
+	t=1796654167;
+	b=ojciF3KJVxmQxi2xb1eqLzo2rjbvLtzReY0IuvLJb7F3+mvT0LYYFfGTYyEqvofkyni+
+	 JHZ7to9L6xCcJ86m0zeZ3hWeqQDAH5ja9WouA7tBkQosEBus+kghdPRJXaEkx29wtE7cP
+	 VMAZkjuD1GLCK1QYUzYjXRYhV9+vVftywYnjaKYq4dDL9LCFGpXSjh9OSyFS3NaYgXw/D
+	 QCz0w+xloRRx1WMp1dKIRuPxoZZksCHir5RvknuJdDDNvEm2fTmcpZB3vN2DCHnLg4qk0
+	 CpPnHWZ5GHDCm+zFx/4Uo088NS+hVGabs5eb2PtBoe+vmvRY5ATpPBe8zH6axrsTMMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654167;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LPFBTEJ945nD06AVt/DOJYzvEMi8Nz3oOR71jp61uPQ=;
-	b=V+Z/ezqcZJ9b7o4GKomT4VEmU5lmtW5P4ZBAnYvBkEpS58+VhDLbRQZCoHQVyer0sx0r
-	 66o222/Zl12JDBmV5AlG95wNL/dR28BXmqBKPW2y6oqs7UAdQr7DlI3d4hT+ibw0W/wjR
-	 LOkI4U7ikRWFaDciE1GtrE+prpmdNYStyCxL8JCIPLXybwu4xoGIku4wwyqbcrGKHgkRa
-	 BzkWXYf3mFsi1/daVZbOnuPhc1Mf9Iekg/5haRT8flRkf6z+G+DmNEko/LrZm3p4YwEtQ
-	 lSQh8eOR5D2zFOaROCv9GtYinAHwIDFFDx+1Bk5Xg/eGVNAUucW5SVHLE1Rc7NOLskQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BK0OgBqE3Sy7rqopfvqWnYXxvkPNSc+VSLbaUdGpYuE=;
+	b=vzqpL8MszUc0kKUwuZw64xTO16DF72BvIur3UKgKsBTfwwvXl/wxS/be4oCDwrG8L8Hb
+	 2NLXHRP+Zeso/kcX49+ik3sE+2/snAv7YH9RoOJvN50n5U3s2Jiph2AaPWKc2rn2Maiw4
+	 4xzRN0pdeNJHtkDQkVapEH+lPRwK1SmzAIv+k5WrVC+/+V2FEErx3WcEdN9M3vFaiwJzz
+	 XKb5jT2n4cN0urN4gsTJWs3o3rSCnvyeizq1XIOEkgj1oopQB4vr4Gd8vZ9Zq9L+9H/Qn
+	 WO9sCMvRHutI/xrtEyr5G9lyYuddIoEI6VHk0LvTw3pGMmGNudcPylM3FWfAJN/rfmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bv7pe/xc";
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OF75Kyyz;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5BF606A31F
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 14:29:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F5BF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4461606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 14:36:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4461606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bv7pe/xc
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so23174215e9.1
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 06:29:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OF75Kyyz
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2efddf749e5so20246415ad.1
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 06:36:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796653796; x=1797258596; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LPFBTEJ945nD06AVt/DOJYzvEMi8Nz3oOR71jp61uPQ=;
-        b=bv7pe/xcjXGjPhdWcDo0yR2Ow0ADScwiiw6KRbPI7J11J9LUt+TY/AKPXX3tI2usMg
-         hU87uHbCdkLFa8Myt2BfTgoqjl/aHO+lEPcmlIsbJ4Ie8jwN+R8dajpx5blMnI8LPMwv
-         6T9bBPkIk4rZsRYjtyIXjYg7fKqSiyp2o9A73Ay3J3gKUhUQPSlqGKWEXiYMxjpwNN3C
-         2PFOFVhd4fKf2p8LQ9khSF9eiuzOAq6rVzyw1A/kW8iJOp20Es+fCQEI97AVFsjDyYCO
-         xt5BBTpiBcyBgrVpFLeGU2nPSENSMQabVR4z2FefDFbUtcEpIFE/2m/uaEtSJzlPWLKZ
-         dHgA==
+        d=gmail.com; s=20260707; t=1796654166; x=1797258966; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BK0OgBqE3Sy7rqopfvqWnYXxvkPNSc+VSLbaUdGpYuE=;
+        b=OF75Kyyzzby2yTaNHVaJlQudK3YWLtVNqjf5n1VURRBJ7M+pGcy9pIIWUQQ5AwVKWN
+         2yvLjW8QIotpqo0zB9pmOO6hwsbob9bj23a0t3jjrQvzAaxrOPuD6Dn8hMoFgimGzYn4
+         ZSHTtU496h/KmDU1UK1mUo+fpjdu8eHTqyrdooxYgn6ydXhNLqpkW/hkcdejn1+rlCe/
+         1VYhorJiCSy7vaDA+amuCFbzmvFEqyX0F/0ldunp5UUYYatA3cso0ZtDAXlmOZM3LFyE
+         LrKYvyMeGGohoWYY/FfJHH2LV1rTfGxL63u9ylYrXTU0qFNN7/dZv2F7IujigmJT/1L0
+         GP+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653796; x=1797258596;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LPFBTEJ945nD06AVt/DOJYzvEMi8Nz3oOR71jp61uPQ=;
-        b=CNea3I+doRou7BsyS/Cpw75Gz1he023tAk7iynNkBVfE2mFnfX6JHr7AcvFCTps0Ro
-         Wp1ijDi+i6Hfa8+VCYT6IvZ/QegPUKOyr5hyFFy/AQKLDRYjsmCeUtCHJqmrtq4wL0bq
-         Pe+rruI36750RQ79FZ+cXReB/ZFuxzPoZMURNw4u1RjVzMsQ4SkO6BiCfdd0pnPHMXwT
-         ZQOl53IM4Ry8ZOSw/Y9DrHU3z/SvzENv4FGkPwd+Nhgw6RCa0foJbZAdpM2s3C6IpGDm
-         brwzyeubkxY7qPzZo8cnTleVZsFh9TjDahL2tGmJiv8Lpicfo7lrKIvXYFszyeHaODho
-         1XQg==
-X-Forwarded-Encrypted: i=1; AL+hErFH+Z1n0cE99sVBoJbRiRXTc+p0He2JeRB8x31t9ZYtQa6e4yvZOFcebXmuRdqyBRGW8o12tdj0o9Me+sF1bw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ppnNAQppc6vwD/HNcAjTelabCp8LlM281ieT/qlQbsPjS2UIs
-	xvasS4S0xeSoFLfwaHUDb3X/KPZl6IfwZnpat5d8ozfJNZYjS1Qfy5Vy
-X-Gm-Gg: AZFdTZffpQ6O4AhpAjGnHP/H13DnjEo+Qgc39MM6bvFohxnk1WstIb5KIbSCL4Lv5Ob
-	tC9P3nBSaEjNCpgNHONapCtLUIVP0mqNsK8JCNKQgBODKCmq7Y303hImbb+SzLcmIo8x3Lz8IAU
-	x6CUOT9A2kOgWXbB55XRDSAYdNHXulKwT0hwG0mwQyC1Nes0Ui4obC4N2BHTvJ/i+xHku3xQd7t
-	eHdwuEn9+uXtDSIfUAYLPe0Y2X1LhXKEYlxwNfygqN5TIPw09rOJAZK4F3GAwjSrivSbvZTw73q
-	bqvyDxkWa9OkfdKcdiUYK14nOiUPFvgAfjiaqp08qk8btB4avTi8nYUOg4yWRHY7CEcW6QpbU6f
-	/pw+EO+nbS5KU+ljveRjtGSqyAy4fHFLFYW8AiUVIHz1vmSOlLvf2ppFEKUVollPr7YSuXSwLjd
-	yOE1onDYxQ6UHpqeMbN0BUL/dgPIbWjhD/80XOz8dPF7oqjmmP+wfNLCCf/9VEjx1An38QrZUOx
-	/yDwsQ5U4JJ2K1LSHZLpH71bLmEzhl3tbZik3kPL5Ryg4lYd9eS02BqaQ/3PmBOOUOCYcNf+Wti
-	DnYJ7qWGUK9uoNO13PfpYHTreinsgAyfwY4=
-X-Received: by 2002:a05:600c:8b10:b0:4a3:5a98:c279 with SMTP id 5b1f17b1804b1-4bbeb8bd9famr223219785e9.8.1796653795673;
-        Mon, 07 Dec 2026 06:29:55 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00daf7fsm428537995e9.13.2026.12.07.06.29.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 06:29:55 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Cc: Dmitry Antipov <dmantipov@yandex.ru>,
-	Kalle Valo <kvalo@kernel.org>,
-	Navid Emamdoost <navid.emamdoost@gmail.com>,
-	Qiujun Huang <hqjagain@gmail.com>,
+        d=1e100.net; s=20260707; t=1796654166; x=1797258966;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BK0OgBqE3Sy7rqopfvqWnYXxvkPNSc+VSLbaUdGpYuE=;
+        b=aoMIinvRbAyjaIKn6PCJmevjIxvkffZZH8fuk1PkBwhdt5PZ53C/R+mXrOTs8MbZsY
+         eeVJxvyjtCOZISs54v/6VVdc99YD/eG9B9jcW5UdLOgpy4FjJWPwT8iVDj1abjENLyL5
+         jwjxcZ2b1Z44d0VuOYHQIaurmUKQLO9I3jqHvL4jAtxYdhAkofK2zvU7BEPLGHraRY53
+         POVUVVUuobFzax4vcQdnsVd43UCh5rW6yg6bew5VTpUx4bgH8QLzfBKGZgyTVnxsL8an
+         qmbI6pZ1e5MSwwoxxpddeF9xtz3fS1JY6LDLEcOQ4Z5xP74pcLszuUwUmJREbvsV2NQ1
+         rBLw==
+X-Forwarded-Encrypted: i=1; AL+hErHVGvb2giAPJQzNCPMSdzcQXxcG1qo1Js+VSwHrjOlxhdfTSn04aCeAqGmUWzDPzSKf46lExwVPNOcqDJpOCw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8eeGdtDjfYwKwomAta5GqIX7i7TIDsdiAQzU44ZIT6b8jr1YiJ
+	4PS0j3bosGTXwrLEfiHruU6Mb+5OeHZkGQsE7hXsFn4po0d9Bi5XW0Kr
+X-Gm-Gg: AZFdTZdDN0AL+n/A0vYFm9oU6dBaJLveFHv3YudkEaAXORQXJbvVmsuY4Cy7eHi4gt7
+	eFpirtWAArxd473gaDWp21OwjE8GssXAxabm5Fjq/GZ9Wjem9upGMoQchyERsuAiHfQS8dzFfU2
+	9G9aYcGiOXBzK7QnnjO23rafiWX2BqjH498vEP0qI4VKTXdElcSHbBIj7FyZyoGkx3DU2CXYqYH
+	Ua7GcI6N0ZtIwTHQgZ7x1+GzXhjilOVyn429p5/ZaqAO84wtqxI4KrsRHG1l/2hPJTdYWMqSSQ3
+	tD2BzRbuBbsT00y52JiavE5QK6XX/Rijxwc9Ls2UHgX6bhgLVuGieq0iV/JVO1p7m9DTXp7iuak
+	Bzgo71yBrAvfhxHtiK7qYkQu4AzwL4fzH2c+0rpcehcHECe7kSQnKO7YjsVyv/K5NxutqD3M1+z
+	RwZzau/VOAb3kD7Ujb7n8muDNkhlcMRJoWrcYDnu6hCOVDqUwwY3JmPMQlzCxaDvU+CCqcJ3SHn
+	nDUOMb1rlVoiAAcPgkxEBiSHzpfsKrdN6IdHk91PTgX8XJQ5K7ZFvjva3+NaaS7SppQGdv1SWqg
+	KGOmVQkZdzyUU9zeRws4dKj3+YyT7iHTU4TjpSTdxhVBYfedrg==
+X-Received: by 2002:a17:902:db06:b0:2f0:d98e:b8cd with SMTP id d9443c01a7336-2f1ba24e707mr79236835ad.7.1796654165983;
+        Mon, 07 Dec 2026 06:36:05 -0800 (PST)
+Received: from G7XWH7K1F3 ([139.177.225.241])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f3ec89f21fsm6450155ad.71.2026.12.07.06.36.02
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 07 Dec 2026 06:36:05 -0800 (PST)
+From: Zhao Li <enderaoelyther@gmail.com>
+To: stable@vger.kernel.org
+Cc: Greg KH <gregkh@linuxfoundation.org>,
+	Johannes Berg <johannes@sipsolutions.net>,
 	linux-wireless@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
-Date: Mon,  7 Dec 2026 15:29:54 +0100
-Message-ID: <20261207142954.3575931-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <871p7tuqc9.fsf@toke.dk>
-References: 
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.1.y v2] wifi: mac80211: fix use-after-free when MLO link setup is rolled back
+Date: Mon,  7 Dec 2026 22:35:44 +0800
+Message-ID: <20261207143544.51890-1-enderaoelyther@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,15 +96,68 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Toke Høiland-Jørgensen <toke@toke.dk> writes:
+commit a155ef2ef79531c139244289c5b8f15c05d16a0e upstream.
 
-> So this was the second patch, right? In which case, please resend as a
-> proper patch.
+Rolling back an MLO link addition can free link containers while RCU
+readers still hold pointers to them. ieee80211_vif_update_links()
+publishes new links before checking for duplicate addresses and calling
+drv_change_vif_links(). If either fails, it restores the old pointers
+and frees the new containers without waiting for readers.
 
-Yes, the ATH9K_HTC_NONE check from Dmitry's reply, not the first one.
-So a new proper patch is required.
+During a non-MLO to MLO transition, the published link 0 replaces the
+deflink, so existing link 0 users can acquire the new container. Readers
+such as ieee80211_csa_finish() and
+ieee80211_obss_color_collision_notify() can also queue work embedded in
+the link. If they queue after ieee80211_link_stop() cancels that work,
+it remains queued when the container is freed.
 
-Mehmet
+Wait for RCU readers after restoring the old pointers and before
+stopping the new links, so their work is queued before it is cancelled.
+
+Fixes: d3e2439b0f33 ("wifi: mac80211: fix link manipulation")
+Cc: stable@vger.kernel.org # 7.2.x
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261026152654.80697-1-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[Zhao: Backport to 6.1.y, which lacks the later per-link rollback
+cleanup added by commit 952c02b33f56 ("wifi: mac80211: tear down new
+links on vif update error path"). Wait after restoring the old pointers
+and before freeing the new links. On this branch, the CSA and OBSS
+completion paths queue work on deflink.]
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+---
+Changes in v2:
+- Restore the upstream commit message and complete sign-off chain.
+- Record the 6.1.y adaptation in a bracketed backport note.
+
+V1: https://lore.kernel.org/r/20261207053141.53959-1-enderaoelyther@gmail.com
+Review: https://lore.kernel.org/r/2026120713-half-relax-e473@gregkh
+
+Validated with W=1, sparse, smatch and instrumented hwsim/KASAN; both
+runtime arms used the same test-only beacon-reader hold.
+
+AI assistance was used.
+
+ net/mac80211/link.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/net/mac80211/link.c b/net/mac80211/link.c
+index abca9d627cfc..1bac539608c6 100644
+--- a/net/mac80211/link.c
++++ b/net/mac80211/link.c
+@@ -257,6 +257,8 @@ static int ieee80211_vif_update_links(struct ieee80211_sub_if_data *sdata,
+ 		memcpy(sdata->link, old_data, sizeof(old_data));
+ 		memcpy(sdata->vif.link_conf, old, sizeof(old));
+ 		ieee80211_set_vif_links_bitmaps(sdata, old_links);
++		/* drain readers before freeing the newly published links */
++		synchronize_rcu();
+ 		/* and free (only) the newly allocated links */
+ 		memset(to_free, 0, sizeof(links));
+ 		goto free;
+
+base-commit: 1ca1436ccc68275d0b43b6a730b3940fcc46b7c2
+-- 
+2.56.1
+
