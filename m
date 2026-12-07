@@ -1,86 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682869;
-	b=U59wNA76ULtc0jDS0/x7rLO+rjqu4ZWHha74BLHrhOujadV0yzAib59I9dC9c5EMHvqL
-	 qwrwocl0UlQ44K3K7/hc0IQUTzyM1TNCRZPJj9Snd0RiBr7zKxyYEMI7ui9mB9Yc60gsR
-	 AG7wWN+Vo739G0KnYS6mP3gWnXP6Wbbgo96OUm78cHuMgLIjJ4BYiz7MOWi1eLB84EEvh
-	 HU3dgm7C4dgJd4t3fNnUoWlsh/UzfP30OWGCpOYJBTpVB0UTCigsDESmHICi/V2mx+djG
-	 RlL4ZJ7pma8SlYblrin7UimpcoYXF2/83vsQDg4TRkHlqrtW/Gq4WBDidm6FAatu3Qg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682869;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796683648;
+	b=uUZtgcCXtN1RX5dFkeGA7ft4mZyWmwYig9UmiCQblUD5IEawEw2VJ3yX1Jes9HLeR+G4
+	 li18G10d9IuFlLdrrCjLbCfwJof7Afljea9WvWLrsb9+ZfEObsaxRzlJRj9lIPJYbdKCx
+	 ePWMHOZhqSrouGEZR3eucVMWsTP7ZNu3JS+HmpkgqVsP5fB8q8dnRcJSaQx7dTK6h+boF
+	 CIGcX3xYjh85MVjloTqmmVfD68ju0OnE9T3apE7yQTilDNwlzljH5vA6dS3CMHVxis2N4
+	 hhPVmYim5coE6AqGhP6syMc9xxYCyCfp7EXkSnATWewf6cMMjDud+AhnoscnsB+BjfQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683648;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FJ7mNqKvauALe50XkHBHqsG5arTiGyUVp63QbwMaBvQ=;
-	b=va0sw36h5bBU0mdteTOyYZWiE8oPAQaZFNJKlZGwU0vVox1fli9Ok8aFePGVg1FqmpTd
-	 SQqbMpcDuPU9O87QEpO4aEUgXHr//Mx8fWnBWbawdmpcFqdZwmYx1verGdcUo0wsg/eYT
-	 QcSabRnqoF+3kAGk7J8gyxqBUmOdqGj9ChoxeT6sbiz3qpic+U+ylnQgSYKF1oGBeiBlJ
-	 +5sPUl649i4TShHXF/MuueGdC8VBVAX7eEbMQZojV7yUGx2k/CE44DdxHantGLf14C7tr
-	 CKIdNQIo9Flt+VH13X5h2jM6FwBke4C/eMG0retqwtz86H/nvZiiFeTT/RbO8Vzs0eA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+	b=TqUnSGEGsV5fZqOhuvyZ/7PR2pnyaACjniYnV45bUQGodcHSXPWU0UV0bNqnA/gxrQMr
+	 kKVC3aZOzdpt5H260R/0zTHcQGzl6pDcHxzcxEtZRDgn+SkswsEkxJ6UQqbR9wVDqQWIT
+	 5ZHjB4M0enDib7nssa8zNMCwzgN2qXp6gs2biZDobYrlTi0SjC6h1uzZ3AOcrGtvYSdfX
+	 Vzoz4IIY01zk438KBhEmt17Lpceug0wN/pSiqzdgP+sRg+VaSd+jk1Q00kWzKYmWNL/4n
+	 OjF5xkOZJHy6hjRMuKDfCAGyOqivAFKhb+boRihD/CZ8f4Ggqorl2oFqSvZ46QjfwtA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVyUzN9t;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C8GExhpu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D030606A32D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 22:34:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D030606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39AA3606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 22:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39AA3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RVyUzN9t
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso22292625e9.0
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 14:34:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C8GExhpu
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so5518352a12.2
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 14:47:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796683647; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bJqxfkwu5CvqKgz80pwu1RtlU9zFAvJSdLfCtjODmz+5rP4GsY2gjGzB2sjz4y2UeW
+         ANRckDGeozenewztJOW1nRV5ezxBWiYHGB4WCU0Yw3YXk2VhSB4sMnUvSPvl92mcQoO7
+         FAM62BfGA6C52q155XddmChUsiF1o7nd6sudjYAAbMtj3k/D/REZt+Ki2Ja1d5Ijuo4B
+         BLT0Wy3y69Q/ji8Do0wl5DkuNovuu/i96k+Y9JOZiNIGu/dDvf6MWDLwMNX1nteZmvZL
+         WZfgk3gQ9ZDQsdrX3Z6Fx8MBKbPIYZwS/0S4Nh5UZ3RPUgHlogcpy5ui1EErlSW5vSaG
+         wu4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+        fh=wrz9pmuQDIaLgcrwptE/0kCOfqnRxO/0KgGDmDgM1kk=;
+        b=BabT+6PmtPcGP1MoXeG2SVutA16sLDu4Q7s/sCaIXdkLVqJwthD4cPo9rsgd7i65oz
+         v/LggNo/42SORut/kymx6ykCubY6+q1PoT+P2+84+CttFnAx6uhfmGKa8K3fKPnyY5Pu
+         aIpR5bK9gKf9a3H2hl7QJG9GSsgUm900yGgY494i5kazkcvpBT/Y3rcDXWQwgS/do8dr
+         aL/pDZuNMywhyN883S+EiXqOAbwDrmqrIefwS46E1YLzdrPGmEBIutx+0cMR16fKDUGv
+         OZ9kLwrtI6LqpMplXO06NOJbDDdVuLlvxJE7YvIM1Az5s2FqCrsu7JxY0F26tz/WilSa
+         WcAQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796682867; x=1797287667; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FJ7mNqKvauALe50XkHBHqsG5arTiGyUVp63QbwMaBvQ=;
-        b=RVyUzN9toBquPlbe742poCfRLc8EwLDWxQmjVVY5xqM4UQs5pMsqf10HxIL82ILkp7
-         qlaFUGXMk7HEM3y02a44cl96DgZHKTWKp2O8qFL84saZCzGDtWFOOa5O6xxUoKJqwrSU
-         LFm7CY8V1YYwFQ8JpuZbXohroRvT3iA9l1kmFHjYi3hbuQxWT2K4dPXic/0qvB8yz/9d
-         4txxyqA+UvKPnQnsdnlqpgcy1HTYgyMFreFZuDCleTC6GmETvSC4P/tb7bgHxDEMoZQH
-         dyYaqt0Qb1fk9YrXlAbJseO+xaFLdgav3171X5+cKqMBCyQ327WCHecWuBdGfRmCx5LW
-         +NtA==
+        d=gmail.com; s=20260707; t=1796683647; x=1797288447; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+        b=C8GExhpuzGNuuN3jsUmRmzr8V0UiN7J9FXMDodwGyctiRX9oEamGEV8lu88GBx7MLW
+         6lZwpEYfBpGV5exAf2Di5Uw+ycfwalr2Pb/l2HngrV7A/dt0vWAmucp3od24jHpOx0ts
+         oYbpoEsa1U/YsUPbklFYPDqhgmD1CMQP1SRypzw0pxZdhz/30GOrPSCHBujHE3uUOCPi
+         To3JhmNvD/6EV0g61Fh+9vke7Xr7UvPdb4FxoZUP5AG0906IXba0kHbdFmeYQ9jzsCtS
+         yXS2qAYm8bPB3jGSYUmVEiYYuq416WLh/+/vLdPfk0JOPUFsbcTfmVaxShhnJ8tkzvYZ
+         YSMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796682867; x=1797287667;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FJ7mNqKvauALe50XkHBHqsG5arTiGyUVp63QbwMaBvQ=;
-        b=KXqBubCSkWGWbAq+Gw2pONZdc9nlyhmydwQ2bPZzREFM/ahHCYxpjAVI9S5zXDR4dV
-         XREiT3EDnMBAToJdkQUXQYmO+s6NZQp/F05vlH+Ae56gVz8Z4zu+tiUKK3O+4ZXxFRax
-         j+ND5ewzGfebqG1RODKmmfCLyzmuK/i445bxbZu0/zZJhPGgcswV87qavtakABbtLcE1
-         BteTcWlsytSsnbq0kbeisPm6Z1vMloJSIiizi12EN8ZRN1WJj5GLINybQCDMlDQ400hn
-         VpRkIm78FC4ZtCTpt7cZWVr+B4vzq8Wv1Brupk0yYvZxOsjRvSaNa54ftHDHb+v4D6jE
-         c6WA==
-X-Gm-Message-State: APuU4Z97NTtz1vGAmYt+uPJ1ncLsJqYeCJHRXU+quYibLkTVXO+r+FH9
-	OGDr+tx6MvbKUo0DHNMIOxHrAAgOEWsbB2KpnBOO+KUaJW6m1tsIfXeq
-X-Gm-Gg: AZFdTZcnpX6qQVDbKv4yaeSr+YmrOCq76VhJPOZuIFM08Jih82QutFkEodrm1GYpOaG
-	v5ptXBo03s6ALvzXC4AD13xe5swKLBpM7erXujfB+fIWpId7H/XXO7Pa9rs0WPI3G3mmePnZBvW
-	jh9snlmByiWpN9ZKsu08vPxv6I5wpkbNDvie25O8lOufxOV4SQZkTKBNbpV6YKPBmSO4mswLAxz
-	GPP+B3wysUFkbGEYKHFmLQVR8ESyKQhluOXSClzYmxfrB23HhHgv0AhJg4zNgLI6Ly3rFKMP3Qg
-	utwl8ZoQx6BZ3ubtt/zpIAcerEPgRs5Cv5MURy+Bb9h1PG56+VOpZaiJioB0fPQhouSfM6xmAN1
-	PartlfSFl8s1e7ps1m98UBPDdj/5EeguiRH9I2wEUQJ0vnxp9d0FRnsx2zdvgzLNw6awOEAz5J6
-	oyzEo7ewDzSwAYX9MIAXdeIvsmG4RciCJMLnsj+ctLZ7BD5Gq0+kEd1LC+MmZAzvhq/W6DBAf39
-	vzrW1l/FfDw4cAcvAMojzd4XjwMEAw0ZlTtMFvUEDH0+wicNEtLbIKC9ou0NHfig8naKfyMPZB5
-	nhsgnzQxNeiCr57fYOK2yakQRVhlUBUnTpB53A==
-X-Received: by 2002:a05:600c:3144:b0:4bb:5c92:ce22 with SMTP id 5b1f17b1804b1-4bbeb84ccdbmr245305325e9.8.1796682867482;
-        Mon, 07 Dec 2026 14:34:27 -0800 (PST)
-Received: from [192.168.1.50] ([188.27.124.101])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17426825csm25377640f8f.46.2026.12.07.14.34.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 14:34:27 -0800 (PST)
-Message-ID: <7eedd874-27d4-4448-9a0f-4fc9938884b1@gmail.com>
-Date: Tue, 8 Dec 2026 00:34:25 +0200
+        d=1e100.net; s=20260707; t=1796683647; x=1797288447;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TNElWZ5JV55ETP4XGi9OvWuW4XlmVh57C9UmTKDQbtQ=;
+        b=cpnH/KSlkaHfDFlYdxMj4KkvcLw4/iMlxsoKY6z/oRM/WEo9hIdDZTQ3BebVlpxsCd
+         GapUSZt2TNp8p89VXKjJ5C9y5F7v0j943pUjv/eynXrXtt2FZElYPnl/YSGUpXRhUwxx
+         XrfVsJHktlIBFo8x8BvZq8pSR+/kIVnjNXCYNpMfjfbCUqFG1STPPyxd0d/fA3DhX2sJ
+         8DJ8Y8kswon1REvFbzojilnlERNinQ8DRjQP6kgRzrIDXXyiys4C0G+yOhgCog67J+uV
+         wU/odWJcfoOvuuXaGIAaQikJf/oh/0UHC5/uQPm81crBwDQtPpL7fE80r3Zmb6zsVGyk
+         R8GQ==
+X-Forwarded-Encrypted: i=1; AL+hErEDY2+CqmD+zBoevylsE5AWCna/XTnhF1tanf8fGWLvYv1rs21PioNF9ZwoTWbBLPbuvfSl1eNmZowVSOLd3A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+3VVyrbmk1vNDRdlu1J/4o82QFj3n2UDDeWtqUTBwgDPVFB0n
+	yDn8smVYsmIEUlk4wPCfYixr0XfczLo5/WXE+qfhJXY+8bAGFVYRaDIE0gBK/YGpgZKCGEQMNaL
+	vEfbDAiBabhWmD9jNTl8dryoIkO1CDMM=
+X-Gm-Gg: AZFdTZfgae6CF1LJwmbVJu04QIrUVJk38FNEt+7VcMZp3Ngz2a5o13YLTv0VdLSiD0t
+	qFEiP2yl2g29LULfjNIL9PeFiLWvAAZt+378ruwy/riKXkmnR6IZ8dGq2wF20LwD5iAoqt3kT3d
+	PqgsTjML2q0YpNd11DmRfstBh6dnl0dWbJhZw4jgem10ldKRR0b8/tlWRZLwdgHXrc8UdPiuwfp
+	f49D5QkVoMcgxW2kHHczWBfyCiR6B7AQTdIKY6Ps8WbuVn/xpDjiHLH+4LVPSwIdFerHIRzvNND
+	YjcNJbNGa9cImwnqljVZztl5A+ceRo4Azd93p//ZuHgObw9iKvg/B8UaaAq0p4h8ZvMjaVJ2+sc
+	bl2PRxvj0wteLY7f6y+IH+dqfY83xMUs7D5ajYf8z0q9b2nsEFw==
+X-Received: by 2002:a05:6402:c9e5:b0:6ba:1f45:324b with SMTP id
+ 4fb4d7f45d1cf-6bcc1f45817mr5495704a12.40.1796683646516; Mon, 07 Dec 2026
+ 14:47:26 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,165 +104,77 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rtw-next v1 0/8] wifi: rtw88: add SmartChip S9082C SDIO
- support
-To: Alex Novak <neur-alx@agentmail.to>, pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org, luka.gejak@linux.dev,
- christianshewitt@gmail.com
-References: <010001a24b236dcc-2fd75adb-7f89-4008-85ef-d63251ae478d-000000@email.amazonses.com>
-Content-Language: en-US
-From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-In-Reply-To: <010001a24b236dcc-2fd75adb-7f89-4008-85ef-d63251ae478d-000000@email.amazonses.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <20261204233611.3062683-1-gutoohk@gmail.com> <6f97860c1e1a57321cd647caeb4c08c69b481763@linux.dev>
+ <2d97d45420c745268ecf7cfa9e5134f0@realtek.com> <179655146360.146859.3058429763273768275@linux.dev>
+In-Reply-To: <179655146360.146859.3058429763273768275@linux.dev>
+From: Augusto Carneiro <gutoohk@gmail.com>
+Date: Mon, 7 Dec 2026 19:47:14 -0300
+X-Gm-Features: Aa3M54rMWHlc6J_bg2vabg6f_dkQbTRTcSDeYVyhwNEkkLbC-Evf4lJT8iiVK6g
+Message-ID: <CAJU9-AodOEGp+h36ZfO0=qkd8Q8wH4GLUy7EgnMTG4J-+RyjKA@mail.gmail.com>
+Subject: Re: [PATCH] wifi: rtw88: pci: add quirk for HP Laptop 17-by4xxx
+To: Luka Gejak <luka.gejak@linux.dev>
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 06/12/2026 13:35, Alex Novak wrote:
-> This series adds mainline rtw88 support for the SmartChip S9082C SDIO
-> 802.11n Wi-Fi chip (also marketed as S9082xs, SDIO ID 02e7:9082),
-> commonly found on Amlogic S905X/S905W TV boxes. It uses the standard
-> rtlwifi/rtl8188eufw.bin firmware already shipped by linux-firmware with
-> on-the-fly nibble swapping during download.
-> 
-> Changes since RFC:
-> - Dropped untested Realtek RTL8189ES (024c:8179) to focus exclusively
->   on hardware-tested SmartChip S9082C (02e7:9082).
-> - Switched from unupstreamed rtw88/s9082c_fw.bin to standard
->   rtlwifi/rtl8188eufw.bin (15262 bytes with 32-byte 0x88e1 legacy
->   header) with header validation and on-the-fly nibble-swap (rol8),
->   removing fw_no_hdr.
+Hi Luka, Ping-Ke,
 
-Nice that it works with the normal firmware.
+Thanks for the reviews.
 
-> - Split RFC Patch 1 into clean, bisectable commits: BT coex guards,
->   bitrev8()/bitrev8x4() MAC register helpers, efuse/FW/TRX/H2C chip
->   hooks, uniform ops->query_rx_desc across all existing chips, and
->   SDIO chip hooks under a dedicated /* for SDIO only */ section.
-> - Added S9082C-specific efuse grant/read, 8051 firmware download,
->   RQPN/LLT init with rsvd_drv_pg_num, TX_REPORT1 CCX ACK dispatch, OQT
->   credits, TX port mapping, SDIO TX queue flow control and delayed retry
->   on credit exhaustion, 128-byte RX alignment, matching card-disable
->   power-off sequence, sdio_use_cmd52 quirk for SDIO local / FW window /
->   low-offset MAC registers, 32-bit REG_MACID/REG_BSSID lower dword
->   writes via get_unaligned_le32(), RTW_PWR_CUT_ALL_MSK cut_mask overflow
->   fix for cut_version >= 7, fsleep() in IQK, ACK timeout (64 us), SIFS,
->   retry/BAR/lifetime controls, RF 0x15 PA bias tuning, non-AMPDU BK bit,
->   reg.h register names, single-line copyright headers, and table
->   provenance (GPL-2.0-only, v5.8.9_35085.20190919).
-> - Addressed Luka Gejak and Bitterblue Smith's review points:
->   * Used bitrev8x4(), documented "_nd" (non-descrambled) in
+On Sun, Dec 6, 2026 at 7:04 AM Luka Gejak <luka.gejak@linux.dev> wrote:
+> Augusto, could you check the board name on your laptop?
+>
+>         cat /sys/class/dmi/id/board_name
 
-So... is it scrambled? Or not scrambled?
+It's 881B as well.
 
-Looking at the code (and scratching my head):
+On the ASPM question, I compared on 7.2.11 without the quirk:
 
-	orig = rtw_read32(rtwdev, addr);
-	if (!s9082c_is_nd_bbreg(addr))
-		orig = bitrev8x4(orig);
+ - default settings: about 288 "failed to leave lps state" messages
+   per hour (about 19,000 in 24 hours)
+ - only rtw88_core.disable_lps_deep=3Dy, ASPM left enabled: none in
+   60 minutes of active use
 
-"if not is non-descrambled"
+I was on a video call for most of that hour. I didn't hear the
+dropouts I had before, but I did still hear some minor audio
+artifacts. They got worse when I switched window manager workspaces,
+so they look CPU/scheduling related rather than Wi-Fi related.
 
-It takes me way too long to figure out what this means. Maybe avoid
-double negatives and use a simpler name, like "needs_bitrev". Then
-you can write code like:
+So the ASPM bit doesn't seem needed. I'll send a v2 that disables only
+deep LPS and also matches DMI_BOARD_NAME "881B".
 
-	if (needs_bitrev())
-		do_bitrev();
+Best regards,
+Augusto
 
->     s9082c_is_nd_bbreg(), removed unused fix_rf_phy_num and the
->     rtw_load_table() NULL guard, wired an empty s9082c_pwr_track()
->     instead of NULL-guarding phy.c, and kept rtw_coex_supported() so
->     BT-less chips need no stub coex ops or coex register I/O.
 
-Adding the empty functions would be preferable.
-
->   * Note on register bit-reversal: hardware scrambling cannot be
->     handled purely by address in sdio.c because powered-off REG_CR
-
-Yes, it can.
-
->     reads raw 0xea, REG_MACID/REG_BSSID lower dwords require unreversed
->     32-bit writes while runtime MAC registers use bitrev8()/bitrev8x4(),
-
-REG_MACID and REG_BSSID don't work with 8 bit writes?
-
->     SDIO local registers (0x2000..0x2fff) use 4-bit nibble permutation,
->     and "_nd" baseband registers bypass bit reversal.
-
-You can do all that plus the efuse physical map inversion in the register
-read/write functions in sdio.c.
-
->   * The magic register writes (0x4380/0x4384/0x43e0) in
->     s9082c_mac_init_seq come directly from the vendor S9082C init table.
-> 
-> Hardware testing (Amlogic S905X, Linux 7.4.0-rc3, STA mode):
-> - SDIO probe (02e7:9082), rtlwifi/rtl8188eufw.bin load ("Firmware
->   version 28.0.0, H2C version 0"), and factory efuse MAC readout.
-> - 2.4 GHz scan and WPA2 association on try 1/3.
-> - 30x ping (-I wlan0 -c 30 -i 0.2): 0% packet loss, min/avg/max
->   3.758/11.558/19.986 ms.
-> - Isolated wlan0-only 15s TCP iperf3 (verified eth0_tx=0..304 B):
->   * RX: 29.9 Mbits/sec sender (0 retries) / 28.1 Mbits/sec receiver
->     (50.3 MB)
->   * TX: 25.0 Mbits/sec sender (0 retries) / 24.3 Mbits/sec receiver
->     (43.5 MB)
-> - Clean ip link down/up and modprobe -r / modprobe reload cycles
->   (0 -EALREADY, 0 SDIO CMD52/CMD53 errors).
-> - Only STA mode was tested; AP mode / beaconing has not been tested yet.
-> 
-> Link: https://lore.kernel.org/linux-wireless/010001a233720ab3-d59987f9-b708-47e2-a41f-9de0d594b375-000000@email.amazonses.com/
-> 
-> Alex Novak (8):
->   wifi: rtw88: guard BT coexistence paths for chips without coex
->   wifi: rtw88: add bit-reversed MAC register access helpers
->   wifi: rtw88: add chip hooks for efuse, firmware download, TRX init,
->     and H2C
->   wifi: rtw88: allow chip-specific TX/RX descriptors and report handling
->   wifi: rtw88: add SDIO chip hooks and configurable RX alignment
->   wifi: rtw88: add S9082C register tables
->   wifi: rtw88: add S9082C chip core
->   wifi: rtw88: add S9082C SDIO driver
-> 
->  drivers/net/wireless/realtek/rtw88/Kconfig    |   17 +
->  drivers/net/wireless/realtek/rtw88/Makefile   |    6 +
->  drivers/net/wireless/realtek/rtw88/coex.c     |   34 +-
->  drivers/net/wireless/realtek/rtw88/coex.h     |    5 +
->  drivers/net/wireless/realtek/rtw88/efuse.c    |    7 +
->  drivers/net/wireless/realtek/rtw88/fw.c       |   38 +-
->  drivers/net/wireless/realtek/rtw88/hci.h      |   98 +
->  drivers/net/wireless/realtek/rtw88/mac.c      |   19 +-
->  drivers/net/wireless/realtek/rtw88/mac80211.c |   31 +-
->  drivers/net/wireless/realtek/rtw88/main.c     |   44 +-
->  drivers/net/wireless/realtek/rtw88/main.h     |   26 +
->  drivers/net/wireless/realtek/rtw88/phy.c      |    3 +-
->  drivers/net/wireless/realtek/rtw88/ps.c       |    5 +-
->  drivers/net/wireless/realtek/rtw88/rtw8703b.c |    1 +
->  drivers/net/wireless/realtek/rtw88/rtw8723b.c |    2 +
->  drivers/net/wireless/realtek/rtw88/rtw8723d.c |    1 +
->  drivers/net/wireless/realtek/rtw88/rtw8812a.c |    2 +
->  drivers/net/wireless/realtek/rtw88/rtw8814a.c |    2 +
->  drivers/net/wireless/realtek/rtw88/rtw8821a.c |    2 +
->  drivers/net/wireless/realtek/rtw88/rtw8821c.c |    1 +
->  drivers/net/wireless/realtek/rtw88/rtw8822b.c |    1 +
->  drivers/net/wireless/realtek/rtw88/rtw8822c.c |    1 +
->  .../net/wireless/realtek/rtw88/rtws9082c.c    | 1740 +++++++++++++++++
->  .../net/wireless/realtek/rtw88/rtws9082c.h    |   17 +
->  .../wireless/realtek/rtw88/rtws9082c_table.c  |  738 +++++++
->  .../wireless/realtek/rtw88/rtws9082c_table.h  |   47 +
->  .../net/wireless/realtek/rtw88/rtws9082cs.c   |   34 +
->  drivers/net/wireless/realtek/rtw88/rx.c       |   33 +-
->  drivers/net/wireless/realtek/rtw88/rx.h       |    2 +
->  drivers/net/wireless/realtek/rtw88/sdio.c     |   69 +-
->  drivers/net/wireless/realtek/rtw88/sec.c      |   16 +-
->  drivers/net/wireless/realtek/rtw88/tx.c       |   38 +-
->  drivers/net/wireless/realtek/rtw88/tx.h       |    1 +
->  33 files changed, 2985 insertions(+), 96 deletions(-)
->  create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c.c
->  create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c.h
->  create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c_table.c
->  create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082c_table.h
->  create mode 100644 drivers/net/wireless/realtek/rtw88/rtws9082cs.c
-> 
-> 
-> base-commit: f496c65cc2870f2342ff37736dd31d0748588c72
-
+On Sun, Dec 6, 2026 at 7:04=E2=80=AFAM Luka Gejak <luka.gejak@linux.dev> wr=
+ote:
+>
+> Hi Ping-Ke,
+>
+> On December 6, 2026 2:36:34 AM GMT+00:00, Ping-Ke Shih
+> <pkshih@realtek.com> wrote:
+>
+> > I don't lean to list SKU or not, but the same product with different SK=
+U
+> > might be existing the same problem. For normal users, I guess they don'=
+t
+> > have data to know about this.
+>
+> I agree a SKU match could miss other affected machines. The product
+> name appears on 881C [1] as well as on 881B, where Fedora has a report
+> of a deep LPS exit timeout [2].
+>
+> Augusto, could you check the board name on your laptop?
+>
+>         cat /sys/class/dmi/id/board_name
+>
+> If yours is also 881B, I think we can add DMI_BOARD_NAME to the product
+> match and cover other SKUs using that board.
+>
+> [1] https://browser.geekbench.com/v6/cpu/2934971
+> [2] https://retrace.fedoraproject.org/faf/reports/1296215/
+>
+> Best regards,
+> Luka Gejak
