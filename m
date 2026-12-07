@@ -1,110 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796609955;
-	b=NeTwKXbZpIYkl55cuXVPnhSKeHkkkDYL1lfCXfrh+iSEHVvk1WcPxONZ3ECH/Xy6Y9gp
-	 EGfUFXhz0ByrsYQpEAdFgLfGKTrt7he5osM5lk+HJMkViOQ93VUC5nf3VlAvRtP0nFwgd
-	 lpuyy+KZ3iThdup7l3FqWxSdDAUQt4kzPMpXRNJfuzm4GMAJs5uGmNY0BoFr5G+QA9Nmo
-	 qAW1X5SrpJLUpOUjIj2U86f/xgVCx1s2jOa5hbcqcWkzhJcYT02mGtLBvN0OdAtHyuC0Z
-	 nKs9a0pTL8C2Bh0E+7SVG1NUVZ1NAhRbOBco4nuwK8keQOrYlfjVkHCs1/bko7yh3vQ==
+	t=1796612536;
+	b=M2vyaYaUU4cP/ntS32Sd+BrMFmzLlhz4OymJM2sDctNKWoVnFWsBvHd+6bD2VHzB7k+v
+	 ISrVc1MJfrxgEaoSBx2SNQBdq7G7SOhqWDiZyDhGWiIKHXeUrNPlo8CRhVKWQCVrUCNLP
+	 F5Boe/vhp2n4Dy5zGxFzcv86WwsdKBV2xqGDo2CJXgze09Q9f/+7dV45zKLnIKixZDY8q
+	 ZJX4N/JAyRCXo4U0l2QMGoljoScZGRq/fWP4Ba3z4oZB4nlsA8LTq4RN7pxK7+rOITzjW
+	 irwX/9fRaGNatyK2mo8bxKs5QTXAYKLXyrosqMP+pejYPbEuFU48pBuE/0N5abkK1vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796609955;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=//NX2cZflsm61RoDqt6Ht24OJSPP5jnhpyex6eYQD60=;
-	b=kYntiwRAGRAJMCIafN4TPhf/VJezUdjNc/vmJFM/+y+9t19ntEAoVTAoO0i1vYPNNzel
-	 qKbyMAcGB5TLbxCBvWpqV0bTlO0v1tPaOOupjMwLbs6IM2BrcE/Z9+KtfRHQZRmz+XNSf
-	 od21lbm6UZmg04NAhdpmWVUQqgm0VhM3PXOGIEPZAGXPhiz8upeNMfBGlzhjRFw7Vht6l
-	 HYxJI1BOyQDhOsxEYXxUJH7xtot4XH3EZX/7q/WVFvfe1sfBctUOC5isuM/Eh+Yf01Bj+
-	 pwYZSAQ9U6UsfSEIywtmKLeIGeFLYpvs2eZtCNxkDyuT9RCbU59flfnJducxW8XiEiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612536;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=W/AruWAD0A12HXb1BxXUJeME5dAW95w//NfiqQVgAeM=;
+	b=3gZo+nAjpzoIeTgjlv8MY2zKm1Se2tkpyI7XbgAXjUfyG/PmyNtAgOT5mbBys/+RhoJN
+	 Wgijko2UiWU7358xOzkH3FFQ133ytw4FDyx8HLO5HgKoxGLAN6fGC+s060AaDiGgBZtZY
+	 iKeCNijZalDEB8qdpSpcrhrrd53GP7Tc/VNJO5j8ikBzOXz2a0AUC7/U3Pm3sT2WJP1P9
+	 4x7IajeghKlq6D4Jyv6mLsCLgrQykmYJV9zkA2aqo90Ix/yH6l75wG/eABjJ4WNxplCTw
+	 HhDFbTPQHbL7NQm/oMZYxlf43pi4z7TqWR0ZvInBuvTQIngQIApMxv+psH28EIL4aEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U877WUQB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iWH+nPF1;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IYoSyme7;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93D1606A31F
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 02:19:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A93D1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82950606A31F
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 03:02:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82950606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U877WUQB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iWH+nPF1
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B706kQw1441546
-	for <linux-wireless@vger.kernel.org>; Mon, 7 Dec 2026 02:19:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	//NX2cZflsm61RoDqt6Ht24OJSPP5jnhpyex6eYQD60=; b=U877WUQBZiKRsx2z
-	qCkxv38wAz1Ft0YA0rz9rDKaImomeCihCLTHjqH+WwH5LsnvyCgoQ+nWXTw4IL6e
-	GXG4ljVn1jikUJ3aF8Q6jjcTG6mTvp/DMw9iCpHHaJ/vBb2Sxz9+rK6ttr9mi7Ie
-	17qWMjHThgkwLIbeSMrJiS56RfRDJbrmxoABEXjEGklkX3zbAc5F9THrnIn7gFBI
-	w7zF2bKUUe8qFEJ/pV69bUpMLcwYBbHleSguOXqfHoJb3jVFj1HtHpxDF7CvhrdQ
-	iwkN2XpExo+wABz0q8SxUZdGD4Ruc5VtFBb1yGMV7iTFSEp8xbtsl8Y41pGS1P2Q
-	vQvz6A==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbjs54gt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 02:19:13 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so4453479a91.1
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 18:19:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IYoSyme7
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c516a192844so379200766b.1
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 19:02:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796609953; x=1797214753; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=//NX2cZflsm61RoDqt6Ht24OJSPP5jnhpyex6eYQD60=;
-        b=iWH+nPF14IcJ2K8Ht0nA+NsTFcrpJQ2F/4mwaIodSAVQVGuZqEtitmWFtUBZh6R+Hv
-         BTB9BT5W5Wlm3JWg7jQaezv00dLeylhdMWDROkwKPU8dmtwZ33LWvd78P+w9JOSIp/jD
-         fvqo5/LM+NtvxwmwJ/iKUAU+LL+J+3SaWs6twmLE2WomzueLCZST9MSuT/T+6SZ6RvM4
-         z5PdfsRIi50Mn8a/wNaDiq2AtrrMwiIFfftDQmImZt4uSz7gX+eRy7Vni0gv5LYOLBbA
-         1W096P74bqr5xWup7NSXI8Jk/1bg98x1DjM37zR49NL3AkGiLWL/bKHOBWVNfEqvsCjl
-         UG5g==
+        d=bairaktaris.de; s=google; t=1796612535; x=1797217335; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W/AruWAD0A12HXb1BxXUJeME5dAW95w//NfiqQVgAeM=;
+        b=IYoSyme7ZC11hQyJ80kIkye9obDU07g4eLMnjxTorLrDLxvKf+RU+0tdCBQJi9TSs1
+         rB6IbaonGK/pFB1x7DjfuTz51bZUdB9hDFIwdfp1FcK/Lrz3+Iqhe6t8ZN0V5ekK60v7
+         tlFbTB6fw30O32Lc3e/TnqiDcCF4sL811nLuDmleCZjF1ZBDcYvfuRq8xTc5WNlE9JSS
+         Ar3ds7qXEegMgNrzqzMZ6LIEtQJOEjAorEl8yTRLBB9glMVhnu7C3GYyjzUbwKlQMHr9
+         TT8Nuditj1zdOSYiQTWr1yyue6mZo+2zqQu9neniv/IuC9awTbDpnAXAqRDntJ36Zq11
+         XTvw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796609953; x=1797214753;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1796612535; x=1797217335;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=//NX2cZflsm61RoDqt6Ht24OJSPP5jnhpyex6eYQD60=;
-        b=PLs58hwmQR2wz9OhCa16RqfObl2T3B9cEjpEVx6Xd9nDEDglXU0vIX+oh4LlQ2Lgzi
-         OFAcr+5tBnbfS2GxsmTkCbgziFz8iIvzpZ9tNjr9JqMQWaMjoLdrInfiI83/tBSX7tGd
-         KWuWyAcCUQe7FLNRR+HtBi/AoDBZIaJqYuSkiqMcWtVv8cCDm8H6BgUCuASEWQAtcsTS
-         W/d00g8Du2qmUgJ26oAINvys1NXac6eNiM6DMSKx5HIb34hbF/+JfF7SfIxRlgTEtBLP
-         LKCYD4dHgauQPu3Kqh+3fOnDjBFl+exAnIkMtDkCD5y59y5fbNqXpUhB4hIxk31VS+zu
-         JpZw==
-X-Forwarded-Encrypted: i=1; AL+hErHN6qYsf1fsa0EZwXMHWvFW8oL4RZ+gAMCQ9oBklRI4EpW2+S8hGoACh2aV39ae098F0C/fscqdPPQ+sL+Sow==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0rNMg4nNY0mEpUb1txVO78w11h8cSe3kz1M4nOUju/QL3O3IS
-	PqMHyTKZRBStMXZr+al3OAIAr4bLWvydKIKhDi8bmavOraoGpshEhCj1NhnSvCcN5TlMijLUzRe
-	zw9pL4ebT5vzeS6Hx/R0Krw3TYowJIrD7v9QB4YO5cGI4uMFdXKG6jrykgsMDgEjjhixGLw==
-X-Gm-Gg: AZFdTZcqcybz5Ic5UrjQ/aMW5atMgaxlPeA2fKdRm2IeQWKwD7Dn5pL7mvTm+vpeN5W
-	8Du44+QrD0uqkU7Q5VxXqdhouLICR/3PmAtlj8IjRe8y4CId1dnLRTYBtrfNJ9c7fKRDkNbL0X6
-	Ow8SqAPtkYPMoeLVmWq1PyQSSbv6866u/fC8NmwGG6UO9JRrPQF2zAwilioOZBcdL3xVvU6HFma
-	rkOPo4fIKjV8Y5xIAoDUxCIOlMwSDtqQF28xhaLd0KYq7KwglM0biwiABa1QpKzRywy99ZuZApo
-	NQNeGTyp24KjqSko4Q/PVBolnprFCgnpPdugaE/BcPM5lS7EjJbDn/Xt+vbUw1ADTU6yK1cvEVe
-	+0FdF99y4NGBJ8gAE7LrJEQQvvaGq6XlBzfTZQTO0Bg+b4BpJl30Lt3py3B5/gjohf0t7XzRcu3
-	YjmEY=
-X-Received: by 2002:a17:90b:248f:b0:3b5:35eb:5e9d with SMTP id 98e67ed59e1d1-3b5e053b55amr6024538a91.3.1796609952942;
-        Sun, 06 Dec 2026 18:19:12 -0800 (PST)
-X-Received: by 2002:a17:90b:248f:b0:3b5:35eb:5e9d with SMTP id 98e67ed59e1d1-3b5e053b55amr6024524a91.3.1796609952518;
-        Sun, 06 Dec 2026 18:19:12 -0800 (PST)
-Received: from [10.239.104.253] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c73287eesm19914534a91.0.2026.12.06.18.19.10
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 06 Dec 2026 18:19:12 -0800 (PST)
-Message-ID: <214a4738-6420-4133-8c68-c1dfcdbb82c2@oss.qualcomm.com>
-Date: Mon, 7 Dec 2026 10:19:07 +0800
+        bh=W/AruWAD0A12HXb1BxXUJeME5dAW95w//NfiqQVgAeM=;
+        b=Ehu67MZDYJZ/Gk2EAMg35JWS7QrC1DVpHImyiFFUDiWms/1RLsoe3XA4AGCyJHkEZN
+         WjZg0qJvo29io+c4NpSdQdVb3hRFiCiweoF3B+GP2O8yG2lgPQN0r4yLWB8mWCZTi8sI
+         XPmjk2qG6wp7506+X29iQn1DrurWDImPQPwb6e/cVuxiw1UVLkuVX7CfnLAc/x2lkbL5
+         lSv5Dr6aIVFn2bFtfgwdwu/ySBdR7/DWFV6rw4cpBxKT6zUJ1hQb+LmvrpTm7xeFsCLR
+         +62rgZy3hzOw/iNocVNf+EUuoIdQP0v93sk837jlMS4ClxQO/PN0j2Q9oNy9GG3zewDu
+         4JJA==
+X-Gm-Message-State: APuU4Z8dcIG9FEuV91zSafSXsTI6OuNmDCZQXywWn9Z4r0TMtD35jAy4
+	vaKhmf3GWQOLgY7N1EBU5kZR/LpQpw2vHYKF7DncSKQRWBZYuqHhnbCO5LUpxip6yw==
+X-Gm-Gg: AZFdTZcVzlVY4fYE3YcZuo60be6OGGXQhmLV3f42CS+87zMgeXW8pNnrQ307xckAwd9
+	aEumo+IMyUm6rkx8p2YsyuQebBLN3mvdGWMllOp3TwH68Aldilgz21yLGuXVBExu1ZtsT4G+8ZO
+	XV5fDhXbUyKfRIPqXmhZZX5HSYWOQ3Jciy1QdVC4YJqdTkzBntmrrc3bwVuyE/tRgJ9SBJ+ZxhA
+	4PA/MltLueHCJBcVUfVrG36qqEFioSdO81axFwavUrFxdlw7vX5yb5MsflrBmxSixy08bFDyh/l
+	fcWHd4YKXIXG2XzI6jAYSRR8/C4PluE+d765xpP6znqpx+IPadjCMW4ZilP4Zrel/0PvBu497nD
+	HadlkqxoroCLIF2QDWLK3Butr6/MeFdL9/MkmiukYGw77gUPXafkIGwymtYAOtwZ9ugK4BVyyeg
+	EU5tV920HXwmRLeHMDfLpltdF5NYY7y5O9uL4n4FbJxl1px+YXljBPEHD+MQrfzwfv5wKF79kDV
+	k4UqUYsKxZb5lhN1i/jnvfzsnD6kDLbccLQAtVmW+/81c7v5jDA1zeTFcAmlccLz1W9MQrELguq
+	z5Sn9l19dH1XmpuaGeaTnfdDmTl1EHSufUIbLFGw/PrIwBz9dWbIpIpal57nos6R4SX7rgvCPh+
+	GdO+I9qRKRbwEMy7eNYkdy7JAGIbRB6wekrx6n7ZFgCCYvg0JXnjgRwz3+z8xyAZvVMYuQKcYEc
+	QmfzfsawwtWVO6TY/ZPlEmMlJZBX40sB2Rsr5gb9HXXNyhDVPe4KoKlKdGWXswIVcIjWQ/KaKHG
+	MZvLxjZRe5YLKfHiaCvqpaBm80WDsHI87KryRW8d0l/4jEnneGZRuLTyxSGGdxJy8C1PqnaMZ91
+	1qGzj5z1tbA=
+X-Received: by 2002:a17:906:9f87:b0:c2d:c247:5400 with SMTP id a640c23a62f3a-c52624bf6aemr543365266b.27.1796612534980;
+        Sun, 06 Dec 2026 19:02:14 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64bf15sm386684666b.75.2026.12.06.19.02.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 19:02:13 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Jose Ignacio Tornos Martinez <jtornosm@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Felix Fietkau <nbd@nbd.name>,
+	rameshkumar.sundaram@oss.qualcomm.com,
+	vasanthakumar.thiagarajan@oss.qualcomm.com,
+	miaoqing.pan@oss.qualcomm.com,
+	mr.nuke.me@gmail.com,
+	rosenp@gmail.com,
+	yaojiale02@163.com
+Subject: [PATCH ath-next v3 0/9] wifi: ath11k: hardware TSO and scatter-gather with Ethernet encapsulation
+Date: Mon,  7 Dec 2026 04:02:04 +0100
+Message-ID: <20261207030213.849855-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -114,84 +107,150 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-current] wifi: ath12k: fix DP used for WBM error
- buffer refill
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-        Jeff Johnson <jjohnson@kernel.org>, Kalle Valo <kvalo@kernel.org>
-Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-        linux-wireless@vger.kernel.org, ath12k@lists.infradead.org
-References: <20261017-ath12k_wifi7_dp_rx_process_wbm_err-fix-dp-replenish-v1-1-21eff2270080@oss.qualcomm.com>
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Content-Language: en-US
-In-Reply-To: <20261017-ath12k_wifi7_dp_rx_process_wbm_err-fix-dp-replenish-v1-1-21eff2270080@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAwNCBTYWx0ZWRfX/MOtnMn/0so8
- usgU9F00Pdgvr5ScHgTikuFFEMNlXxkCDSGztOQFXeaqMTSXhmSN7lfdUoPOcaRvjJqmHzwiDjg
- vWkeH2voWmQEv8bgYKvckf6SzUf44Is+U7ZoHtmhqEELru2u13cKhRfMwFeyaXz052t6mcgOQXX
- nrzFjJynNh5QKshs0QkTt4k0O+H9MbsQOLCV2KC9j5CvXPfGPa+xtJye9wZ7Txq2Ja/LWyjb39D
- YPWUY/qbuLWos0cflJbLLaHY47XaOXypY+26bXch6+wkGpyXF8O1iAPEBl8GAn6dORs0gvK/0oc
- lFH8Jm2kQ4pvXtYRgdXkKCbwfjrsXDp0CyQukgCiFuj9otiyxAV5dGkcs+0xauPMy0pQGGu8Jx8
- TLe1DXnB8y9piVTc77wy2surxwbU6g0f4TkkFnfuLSjDaiQrSyOoMBxkHBLv5gWM6yBnY7EKq3c
- q+LPI41DdbwecexycBQ==
-X-Authority-Analysis: v=2.4 cv=OqzaWC/t c=1 sm=1 tr=0 ts=6b1617a1 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=2NkOiLrFIAxAN-kG7esA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAwNCBTYWx0ZWRfXwW5wBGnfKupJ
- H21eLQ7Igqpt413gklZk/8Q66giW/k6+VcYhkb7GqExupiltlZ4frlviQCnmdI3jWYbpDqLpQmC
- tWlO8oS9T87HzzzQjsKvPUxHDfFJOrw=
-X-Proofpoint-ORIG-GUID: DKV2HbI2hKBUsbhB5C5pzH0wE2hRNtsl
-X-Proofpoint-GUID: DKV2HbI2hKBUsbhB5C5pzH0wE2hRNtsl
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-06_07,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
- spamscore=0 clxscore=1015 bulkscore=0 phishscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070004
+Content-Transfer-Encoding: 8bit
+
+With TSO from this series, a TCP download from an IPQ8074 AP to one
+HE160 station takes 15 % of the four CPU cores instead of 21 % (routed)
+to 32 % (bridged), at the same throughput of about 930 Mbit/s.
+
+With Ethernet encap, the TCL of IPQ8074 can send a TCP batch from MSDU
+extension descriptors: one descriptor per segment lists the shared
+headers and the segment's payload, and the TCL writes the IP length, IP
+ID, TCP sequence number, flags and checksums into each segment. This
+series uses that for TSO and scatter-gather.
+
+Patches 1 to 4 rework the TX path the series builds on: completions
+freed and their peers looked up once per run, the TCL ring taken once
+per dequeue run, TXQs pushed from BH work after the receive poll, and
+the TX buffer ids kept in a table. Patch 5 sends TCP batches and frames
+with fragments from extension descriptors, patch 6 offers SG, TSO and
+TSO6 through the mac80211 encap features, and patch 7 takes batches of
+up to 64 segments, as GRO builds them on a forwarding path. Patches 8
+and 9 take work out of each segment's completion.
+
+Only IPQ8074 sets hw_params.tx_tso, the chip this ran on; Qualcomm's
+open-source WLAN host driver on CodeLinaro uses one layout of this
+descriptor for the whole hardware generation, and each further chip
+needs its own run before its flag is set. TSO and SG take effect only in
+Ethernet mode, frame_mode=2.
+
+On a Xiaomi AX3600 (IPQ8074, four Cortex-A53, 5 GHz HE160) running
+OpenWrt's 7.3 kernel with wireless backports that carry this series,
+its prerequisites and further datapath changes of mine, frame_mode=2, one
+HE160 station with 4 TCP streams, TSO and SG switched off and on with
+ethtool on the AP's netdev, 3 runs per cell, arms interleaved, means:
+
+                        Mbit/s      % of four cores   busiest core %
+                       off   on       off    on        off    on
+  routed down, IPv4    937   942      21.4   15.6      38.7   27.9
+  routed down, IPv6    933   922      21.1   15.3      38.1   24.9
+  bridged down, IPv4   938   926      32.1   14.7      50.5   26.8
+  bridged down, IPv6   930   921      29.8   14.7      60.0   23.4
+  routed up, IPv4      885   883      19.8   21.4      30.4   26.7
+  routed up, IPv6      879   887      20.9   20.5      31.0   29.7
+  bridged up, IPv4     879   881      21.7   23.0      33.6   31.5
+  bridged up, IPv6     873   868      22.7   22.4      30.6   33.2
+
+The CPU share is the time idle-priority loops, one per core, lose
+against an idle reference. In every run with TSO on the counter of
+batches segmented by the TCL rose, and with it off it stayed flat. In
+the upload cells the AP sends only ACKs; they are the control and stay
+within the run-to-run spread.
+
+Latency under a routed 8-stream download at 943-947 Mbit/s, a 10 ms
+UDP probe across the Wi-Fi hop, rise over idle (3 runs each): median
+0.6 ms with and without TSO, p99 2.8 and 2.9 ms. p99.9 was 5.2 and
+5.8 ms in two runs with TSO and 48.8 ms in the third, which had one
+episode of failed transmissions at a lower rate; without TSO it was
+5.2 to 13.1 ms.
+
+This depends on Jose Ignacio Tornos Martinez's TX flow control series
+[1], patches 1-3, on v7 of my airtime queue limits series [2], and on
+v3 of my mac80211 series [3], whose patch 5 adds the encap features
+patch 6 sets; base-commit and prerequisites below.
+
+I used Claude (Anthropic) to help write these patches.
+
+Changes in v3:
+ - rebased onto ath-next 68963d5cbe90 and mac80211 v3 [3]; no code
+   change. mac80211 v3 accepts only TCP segmentation offloads in the
+   encap features, segments a GSO frame without a station under AQL
+   (ath11k sets no IEEE80211_OFFLOAD_ENCAP_MCAST, so none reaches it),
+   and segments a frame only when netif_needs_gso() says so.
+ - cover: TSO and SG on and off with ethtool on the AP's netdev,
+   3 runs per cell
+ - v2: https://lore.kernel.org/all/20261129003035.214349-1-julius@bairaktaris.de/
+
+Changes in v2:
+ - rebased onto ath-next 18d0bedbb5f0, airtime queue limits v7 [2] and
+   mac80211 v2; v1 sat on a mac80211 patch that returned the airtime
+   of a freed encap frame, which is withdrawn, and patch 2 of [2] does
+   that in the driver instead
+ - patch 5: the frames it drops (a batch that cannot be segmented in
+   software, a software segment ath11k_dp_tx() refuses, a frame with
+   fragments that cannot be made linear) go back to mac80211 through
+   ath11k_dp_tx_drop() with their station, as the other dropped encap
+   frames do with [2]; ieee80211_free_txskb() kept their airtime
+   charge with the station. Found while rebasing onto [2].
+ - patch 6: commit message: mac80211 v2 sets the encap features on every
+   netdev and takes them away from frames sent without encap, and the
+   AQL segmentation applies because [2] enables AQL
+ - patches 4 and 5: commit message paragraphs moved above the trailers
+ - v1: https://lore.kernel.org/all/20261122181213.1016590-1-julius@bairaktaris.de/
+
+[1] https://lore.kernel.org/all/20261021060725.242681-1-jtornosm@redhat.com/
+[2] https://lore.kernel.org/all/20261128234039.2255455-1-julius@bairaktaris.de/
+[3] https://lore.kernel.org/all/20261206213433.2093409-1-julius@bairaktaris.de/
+
+Julius Bairaktaris (9):
+  wifi: ath11k: batch TX completion frees and peer lookups
+  wifi: ath11k: fill the TCL ring once per dequeue run
+  wifi: ath11k: push TXQs from BH work
+  wifi: ath11k: replace the TX buffer IDR with a table
+  wifi: ath11k: let the TCL segment TCP batches
+  wifi: ath11k: offer scatter-gather and TSO with Ethernet encap
+  wifi: ath11k: take TCP batches as long as GRO builds them
+  wifi: ath11k: give an extension descriptor the number of its buffer id
+  wifi: ath11k: count the segments of a TX batch without an atomic
+
+ drivers/net/wireless/ath/ath11k/core.c     |   1 +
+ drivers/net/wireless/ath/ath11k/core.h     |  22 +
+ drivers/net/wireless/ath/ath11k/debugfs.c  |   7 +
+ drivers/net/wireless/ath/ath11k/dp.c       |  30 +-
+ drivers/net/wireless/ath/ath11k/dp.h       |  54 +-
+ drivers/net/wireless/ath/ath11k/dp_tx.c    | 981 +++++++++++++++++++--
+ drivers/net/wireless/ath/ath11k/dp_tx.h    |  16 +-
+ drivers/net/wireless/ath/ath11k/hal_desc.h |  46 +
+ drivers/net/wireless/ath/ath11k/hw.h       |   1 +
+ drivers/net/wireless/ath/ath11k/mac.c      | 157 +++-
+ 10 files changed, 1167 insertions(+), 148 deletions(-)
 
 
+base-commit: 68963d5cbe90d8d8a1d96b298ac86774267fa89c
+prerequisite-message-id: <20261021060725.242681-1-jtornosm@redhat.com>
+prerequisite-message-id: <20261128234039.2255455-1-julius@bairaktaris.de>
+prerequisite-message-id: <20261206213433.2093409-1-julius@bairaktaris.de>
+prerequisite-patch-id: ff44eb6f1d673e75bc013e3ffc870d7d30252c17
+prerequisite-patch-id: 2cde5e2a788f79e4b8c858a60ec11cd120b1b97e
+prerequisite-patch-id: c86d3c9047c851f45b5d46398850c9d810d82258
+prerequisite-patch-id: c3c9a2d5971c3e294bbef307df3befb0ff6678fd
+prerequisite-patch-id: 46edfde76690d68785bc79ce81641524dcfffb4b
+prerequisite-patch-id: 013f4003b682991301e1f6e4c381b30ba7ef38c7
+prerequisite-patch-id: a3d4787acbb5c0739313b5f098bfb19add947ba7
+prerequisite-patch-id: 0118167889d6928ea3b7922b59cd92c629d8ee1a
+prerequisite-patch-id: f04db5549c465332f7abd795b0b3ed0984ca3444
+prerequisite-patch-id: e4fd4524faccfc5c605a649903acb239d6b0a1dd
+prerequisite-patch-id: 46dda0c1aa2552cbd23ab02fc8478d76bc8c8e99
+prerequisite-patch-id: 2119096a59fa9de3cb57d63d6175874715068121
+prerequisite-patch-id: 9532ca6465e7ec842bfb9e1e515acfa1cc49e860
+prerequisite-patch-id: 0be0cf33cd3fa94f694f568603c1c59a433add1b
+prerequisite-patch-id: fdbf9387c4946c9c2ebcf955674e07650fcd2291
+prerequisite-patch-id: 827f1fc874ddd87e0d3bd762edfad197dadf1789
+prerequisite-patch-id: e311dba3c3c6fcebf476270766af12752e88cb40
+prerequisite-patch-id: 12dc7502adbe30b731f86554bc3d6ae2d7093e70
+prerequisite-patch-id: 66bc7e41834694d916ce81abb35483d65edb7005
+prerequisite-patch-id: fbf304f07f5939251fd931109bdc54f3990e12d5
+prerequisite-patch-id: 74e497d16ff6eb7011fae616dc937b6bf8ee1687
+-- 
+2.53.0
 
-On 10/17/2026 5:36 PM, Lorenzo Bianconi wrote:
-> ath12k_wifi7_dp_rx_process_wbm_err() replenishes RX buffers belonging to a
-> partner device, but passes the current device's DP object while using the
-> partner device's refill ring. This can map replacement buffers with the
-> wrong DMA device and access the wrong RX descriptor state in multi-device
-> setups. Use the partner device's DP object consistently when replenishing
-> its RX buffers.
-> 
-> Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
-> 
-> Fixes: 1d18b197bc4b ("wifi: ath12k: add partner device buffer support in receive data path")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-> ---
->  drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-> index 95d87dd67872..c3e4ec0ac281 100644
-> --- a/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-> +++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c
-> @@ -2052,7 +2052,7 @@ int ath12k_wifi7_dp_rx_process_wbm_err(struct ath12k_dp *dp,
->  		partner_dp = ath12k_dp_hw_grp_to_dp(dp_hw_grp, device_id);
->  		rx_ring = &partner_dp->rx_refill_buf_ring;
->  
-> -		ath12k_dp_rx_bufs_replenish(dp, rx_ring,
-> +		ath12k_dp_rx_bufs_replenish(partner_dp, rx_ring,
->  					    &rx_desc_used_list[device_id],
->  					    num_buffs_reaped[device_id]);
->  	}
-> 
-> ---
-> base-commit: 08a3f02fea636e97a7422d1512f76dacdb5b0887
-> change-id: 20261017-ath12k_wifi7_dp_rx_process_wbm_err-fix-dp-replenish-2c7ec293f37e
-> 
-> Best regards,
-
-Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
