@@ -1,89 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796626687;
-	b=Y5MyyGvhkhu35wkR91tL54VYMLIUl0W7KpQmjqHv04x2Rl8vgzi13Tvsej2mQlcfxblP
-	 KIEefbL8xjVj7od96NhKy3J2jb+MMjuVa0XCy4Cc7fqHp/GL69c7mJTC2eYLDbfarmkz8
-	 a+/D/uVaHjkhBMvz4lgCzOajgvJmZdIjbgJWD4d68F94tb9wVhOb30xNuoqSuohejr6Cd
-	 Rc75syQlzoCRO7CjKiW9Ev5T+UIDZu3JRAHHoLgwVbNc3zFynWV8bgoW6iB3520jsmC/p
-	 W1bc8xgapeMI1res8y7Yt7bGZeInoIwFMpdiH/eUF3SHEG/1r+bR1OedJjY6W6YIMiQ==
+	t=1796627441;
+	b=p2Ku+JY8I9pZpq9QHdDmQYdMxEYL/sY5BFc3O4O5lUIbU5vnS1GAidQmYa2rFC0nrTCm
+	 yFCCiQM6Yqzm9e+OwD0VwXN+VuC0x64pUkrDCvvzh8JJo3lsXEsM0yBuNRWrjslURjLGt
+	 gGWbSJ3vo8IxUcKXTggZPv60NQsB0HRtEMb4zD2xAjReAm2oLpECqkNSu3tqcl/o8cRwK
+	 K11bzPZarlMQcEVZdyjfN71/H3b4pyGTrABdZETrxqkn3fFVNzzheyPpwUWR3aFq15i7A
+	 k+qH8fWtEYaCPcYhJMuanb6xgUD8iJEZH04soQxIrPDum/ARY1nHSRVNUCoaLis0Z2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796626687;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=T4X/dnLhcyzhXYRVeKUV/vSezc71VlfUYf4qbSqylw4=;
-	b=Y5HJWHcxETXlFjVHqiLkxTZjdCKAy0QXd0oT1P0D6StW18qO2ykPaGZEOqZ7448ZObNh
-	 UkU5b4jaLqcmdtBl6d6dsmVkXlUxdFexaoAny91SBmn92D+pHxEQzD19LfS5vLCz/QKbx
-	 T2lpCec1mQNx43l7QQcWdSGhSu0cywlFc8TQODYL5q77jTJ28d6idbKoyNwPVFzGQZqej
-	 eC/6Lw8uhw0rQmBMNlYOwMt1cVXUBEM6zfovylpf9wbLIlg/htu50gJG2zFfsevttChG9
-	 BA3mq77zSDmHSYRf6T/FqQXt8i9w7e1lL2YaZ2L2ggJtDUaWwMXx7G45f0TeUQKWQyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627441;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=pkRLw8RzfZF33nudsbozF8RPdWoRZpKkU7R7ypCgjT8=;
+	b=GUcrLq8gIK+u35aIdz4OnsPftDDw/QujjsHsfe03s9RGzUAmNEaaFcTNQEt34X787jgi
+	 YCBWNEH3mKxHbGbVjbl0PllXC7RY9HzaWh+zW2xJcwTrycZM0nd7e5Bhzu1kAJlw0cLZ7
+	 T8DKY17VaziI2PqmtTtPlyEGV8Rw1/Ahm1fYwPhCOrhdJVfyakM0ajdcxf0ouWakZbHoN
+	 VdpYKzxnNcNq3gLG3MqjTKN7NitP3m/LVfQXUTS08jqVBnSvMMHRK8nLMCuu8PDJnho2L
+	 95n1qS3wE3wPFRq3T5xtABPFehqKNS5Ss53b0wvRkiGz+uW+Gqjdf1eTxiiEJJ8wSaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey4+pN4p;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=aUEIlO90;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA311606A31D;
-	Mon,  7 Dec 2026 06:58:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B439606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 07:10:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B439606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ey4+pN4p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CC11F0093B;
-	Mon,  7 Dec 2026 06:57:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796626687;
-	bh=T4X/dnLhcyzhXYRVeKUV/vSezc71VlfUYf4qbSqylw4=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Ey4+pN4pWiP/VNcsJQCxiDMV1fTDHfv4gatZTCkhxeO/bNZfwPPcWOjUXcremKi7v
-	 k+hd4d1wUUxa3mjbDJO5F/gf720tFa9vtE16Qmlw4WJF2jMFU/DIsppGX/tWbyaYGy
-	 0zUp9YkQ2390vxVuFRpJAxho8XTqINbXFJEFEYJ01BEfbJG0NGcvcaIzfLGjgGcsxV
-	 uEpxugvKAv3Usz92OkUtOre7Q8kBP246Y4y/ZlHfEMZ3NNAONDhEsb8wU3wbDV3No1
-	 vLV6jjYGIlAUVcx8XLkJZ1Xb774Ow/Z3e8+ayp3S9wg+UcayOeUVWBIMix+78NZX8J
-	 da6LFZoJPNwFg==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Leon Romanovsky <leon@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
-Cc: linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
- through sysfs
-In-Reply-To: <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
-Date: Mon, 07 Dec 2026 12:27:52 +0530
-Message-ID: <yq5a33s9pogf.fsf@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=aUEIlO90
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B77AZjgC709804, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796627436; bh=pkRLw8RzfZF33nudsbozF8RPdWoRZpKkU7R7ypCgjT8=;
+	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	b=aUEIlO90TmBca5fm71B09sDEgwPmcW2zrF6b89HffdSZ/bxXfkDNEUg7bj9kSyL8D
+	 Xv+3d6CXrbCMxcHZd3Lq1qfzi6itwXKHllNd5LS2Q9dpIi74WzJmzDbonOUdrDphux
+	 FCGoGTRnyb/J05XQEJIvNuF8Y+Tlu3qwkcxcBzxp9TDaiwzPZ4ePO0CJ6RziVxGhXn
+	 7XprTtWzLtNnSM0A3foY1lkOoTkYpVnQmBgw3yhYlLWz8yisYtSQusYjSBR4qwvdfF
+	 bKnRY2U9l2dmu6H+hQFODDry/tf/Xk2+yClYjv4txiDIKnM9uTI4Em7Hj6XwE7OnCt
+	 oMazrXk7q6Uuw==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B77AZjgC709804
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 7 Dec 2026 15:10:35 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 15:10:36 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 7 Dec 2026 15:10:36 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
+ (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
+ Transport; Mon, 7 Dec 2026 15:10:36 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: <linux-wireless@vger.kernel.org>
+CC: <iacobcatalin@gmail.com>
+Subject: [PATCH rtw] wifi: rtw89: correct reported RX freq to prevent dropping by mac80211
+Date: Mon, 7 Dec 2026 15:10:06 +0800
+Message-ID: <20261207071006.45778-1-pkshih@realtek.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,34 +76,149 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 
-Leon Romanovsky <leon@kernel.org> writes:
+The commit 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
+validates rx_status->freq as frequency of primary channel, or RX packets
+are dropped. However, the firmware of RTL8922A and RTL8922D report center
+channel instead of primary channel once firmware enter power save mode.
 
-> From: Leon Romanovsky <leonro@nvidia.com>
+The firmware will change to report primary channel as other chips do, but
+we need a workaround to correct the frequency before that. Save the
+code (encoded channel index) of primary and center channels, and recover
+to the code of primary channel if center channel is reported. More, for
+the MCC case, we can't simply recover it, so leave frequency to 0 and
+let mac80211 to check the information.
 
- [ ... 249 lines skipped ... ] 
+Fixes: 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
+Reported-by: Catalin Iacob <iacobcatalin@gmail.com>
+Closes: https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+---
+ drivers/net/wireless/realtek/rtw89/core.h     |  6 ++++++
+ drivers/net/wireless/realtek/rtw89/rtw8922a.c | 14 +++++++++++++-
+ drivers/net/wireless/realtek/rtw89/rtw8922d.c | 14 +++++++++++++-
+ 3 files changed, 32 insertions(+), 2 deletions(-)
 
-> +static ssize_t trust_policy_store(struct device *dev,
-> +				  const struct device_attribute *attr,
-> +				  const char *buf, size_t count)
-> +{
-> +	int policy, ret;
-> +
-> +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> +	if (policy < 0)
-> +		return policy;
-> +
-> +	ret = device_trust_set_policy(dev, policy);
-> +
-> +	return ret ? ret : count;
-> +}
-> +static DEVICE_ATTR_RW(trust_policy);
-> +
+diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
+index 0d893b992a4a..f567954ce29c 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.h
++++ b/drivers/net/wireless/realtek/rtw89/core.h
+@@ -6468,6 +6468,11 @@ struct rtw89_chanctx {
+ 	struct rtw89_chanctx_cfg *cfg;
+ };
+ 
++struct rtw89_chan_idx_code {
++	u8 center_ch;
++	u8 primary_ch;
++};
++
+ struct rtw89_edcca_bak {
+ 	u8 a;
+ 	u8 p;
+@@ -7779,6 +7784,7 @@ struct rtw89_dev {
+ 		struct rtw89_tx_stat_info tx_stat;
+ 		struct rtw89_diag_bb diag;
+ 		struct rtw89_phy_path_diff path_diff;
++		struct rtw89_chan_idx_code chan_idx_code;
+ 	} bbs[RTW89_PHY_NUM];
+ 
+ 	struct wiphy_delayed_work track_work;
+diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922a.c b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
+index e48300287697..580155429c24 100644
+--- a/drivers/net/wireless/realtek/rtw89/rtw8922a.c
++++ b/drivers/net/wireless/realtek/rtw89/rtw8922a.c
+@@ -1491,6 +1491,8 @@ static void rtw8922a_ctrl_ch(struct rtw89_dev *rtwdev,
+ 			     const struct rtw89_chan *chan,
+ 			     enum rtw89_phy_idx phy_idx)
+ {
++	struct rtw89_bb_ctx *bb = rtw89_get_bb_ctx(rtwdev, phy_idx);
++	struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
+ 	static const u32 band_sel[2] = {0x4160, 0x4560};
+ 	u16 central_freq = chan->freq;
+ 	u8 central_ch = chan->channel;
+@@ -1521,7 +1523,10 @@ static void rtw8922a_ctrl_ch(struct rtw89_dev *rtwdev,
+ 	if (band == RTW89_BAND_2G)
+ 		rtw8922a_set_cck_parameters(rtwdev, central_ch, phy_idx);
+ 
+-	chan_idx = rtw89_encode_chan_idx(rtwdev, chan->primary_channel, band);
++	code->center_ch = rtw89_encode_chan_idx(rtwdev, chan->channel, band);
++	code->primary_ch = rtw89_encode_chan_idx(rtwdev, chan->primary_channel, band);
++
++	chan_idx = code->primary_ch;
+ 	rtw89_phy_write32_idx(rtwdev, R_MAC_PIN_SEL, B_CH_IDX_SEG0, chan_idx, phy_idx);
+ }
+ 
+@@ -3020,6 +3025,8 @@ static void rtw8922a_fill_freq_with_ppdu(struct rtw89_dev *rtwdev,
+ 					 struct rtw89_rx_phy_ppdu *phy_ppdu,
+ 					 struct ieee80211_rx_status *status)
+ {
++	struct rtw89_bb_ctx *bb = rtw89_get_bb_ctx(rtwdev, phy_ppdu->phy_idx);
++	struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
+ 	u8 chan_idx = phy_ppdu->chan_idx;
+ 	enum nl80211_band band;
+ 	u8 ch;
+@@ -3027,6 +3034,11 @@ static void rtw8922a_fill_freq_with_ppdu(struct rtw89_dev *rtwdev,
+ 	if (chan_idx == 0)
+ 		return;
+ 
++	if (chan_idx == code->center_ch)
++		chan_idx = code->primary_ch;
++	else if (rtw89_get_entity_mode(rtwdev) == RTW89_ENTITY_MODE_MCC)
++		return;
++
+ 	rtw89_decode_chan_idx(rtwdev, chan_idx, &ch, &band);
+ 	status->freq = ieee80211_channel_to_frequency(ch, band);
+ 	status->band = band;
+diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
+index bdf9bcf2cf22..ca180e9bf286 100644
+--- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
++++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
+@@ -1912,6 +1912,8 @@ static void rtw8922d_ctrl_ch(struct rtw89_dev *rtwdev,
+ 			     const struct rtw89_chan *chan,
+ 			     enum rtw89_phy_idx phy_idx)
+ {
++	struct rtw89_bb_ctx *bb = rtw89_get_bb_ctx(rtwdev, phy_idx);
++	struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
+ 	u16 central_freq = chan->freq;
+ 	u8 band = chan->band_type;
+ 	u8 chan_idx;
+@@ -1923,7 +1925,10 @@ static void rtw8922d_ctrl_ch(struct rtw89_dev *rtwdev,
+ 
+ 	rtw8922d_ctrl_ch_core(rtwdev, chan, phy_idx);
+ 
+-	chan_idx = rtw89_encode_chan_idx(rtwdev, chan->primary_channel, band);
++	code->center_ch = rtw89_encode_chan_idx(rtwdev, chan->channel, band);
++	code->primary_ch = rtw89_encode_chan_idx(rtwdev, chan->primary_channel, band);
++
++	chan_idx = code->primary_ch;
+ 	rtw89_phy_write32_idx(rtwdev, R_MAC_PIN_SEL_BE4, B_CH_IDX_SEG0, chan_idx, phy_idx);
+ 
+ 	rtw8922d_set_gain(rtwdev, chan, RF_PATH_A, phy_idx);
+@@ -3560,6 +3565,8 @@ static void rtw8922d_fill_freq_with_ppdu(struct rtw89_dev *rtwdev,
+ 					 struct rtw89_rx_phy_ppdu *phy_ppdu,
+ 					 struct ieee80211_rx_status *status)
+ {
++	struct rtw89_bb_ctx *bb = rtw89_get_bb_ctx(rtwdev, phy_ppdu->phy_idx);
++	struct rtw89_chan_idx_code *encoded = &bb->chan_idx_code;
+ 	u8 chan_idx = phy_ppdu->chan_idx;
+ 	enum nl80211_band band;
+ 	u8 ch;
+@@ -3567,6 +3574,11 @@ static void rtw8922d_fill_freq_with_ppdu(struct rtw89_dev *rtwdev,
+ 	if (chan_idx == 0)
+ 		return;
+ 
++	if (chan_idx == encoded->center_ch)
++		chan_idx = encoded->primary_ch;
++	else if (rtw89_get_entity_mode(rtwdev) == RTW89_ENTITY_MODE_MCC)
++		return;
++
+ 	rtw89_decode_chan_idx(rtwdev, chan_idx, &ch, &band);
+ 	status->freq = ieee80211_channel_to_frequency(ch, band);
+ 	status->band = band;
 
-Should we have a bus-level callback here? For example, for a PCI device
-in a confidential-computing guest, the callback could reject a
-transition to the fully trusted state unless the device has been
-accepted through TDISP and is in the TDISP_RUN state.
+base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
+-- 
+2.53.0
 
--aneesh
