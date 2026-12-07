@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796659233;
-	b=yFv8PKzXjlkefEbumNAq2J1dzGdfwtZeT2D7FYhRcJ8+QmNVlGwJimHIy/sTvZNHhkxj
-	 3RJ+0yPnptDK9fvZ0Ahg6HriWLwuAYqZSgHFaDJw57grmOwkgmscKOOV01FiA6yNAS6Nz
-	 5hJ7UntOFdbFNHQKepIE8eR62bL2D+GzHbhtFov1Jf4qPANiI9EF0MIOmb09SNnT3UjJ4
-	 wFpHSF9r8VWYT6ueVRfy3u5zeAoLI+yJseKXRgoz7N4mIi1Q1QuPfwsN2zpphSiVDpaqV
-	 st/9rrXy0ejv6vXLBN9ZgUJFfSabwBGpsCZfP13udtOjLrVHay6G9w7ZW4S7F2Tx/6g==
+	t=1796662038;
+	b=RYNu/XxAfSwNAC9lXLm+Cs7vbtcvuT3nCw6rBDXnPpNtKKK2aDXnADeui8LtfX52gSYm
+	 tsa8Wqtr1d3CUo5GLqqI2WqrID3MEdRX9dJva3BzHFMgRx2FvMjf6LgnCdFKKRk68Gqls
+	 YWgy4C/Ajhrz9rCOyu7iDNg5/YuQWixAiYRkHQZtU76FzSYIopS6ZonD/PtwWKaRrYoGX
+	 JRC5KyleWwLJZh6cH0VUJ3pGZA5ftPnzJRcLM4NlKdSmRTXAs2Y5S1imS68QOEP5GptgT
+	 RKuxnGzDS+noZFTf2kUc3JVBv2TCcUIsUsRkTqR+g/FAeslkXPKn1OtwYnlbcH8gqmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796659233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Date:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=f+tlVvW0k7yu/gxEM38gzljNvoVC6TwsjQBGvPkw6BI=;
-	b=fJxl3yjZ8384Fes2ANpwcX+JFbh0Q7gYH7UjjzZjKbFsxnKtXeXfQcA5GdIsNZsb1grT
-	 qRcwKgiHH5j5e2z08/eSH6d1thg4FfePf++NaGae+W8RhGMSHbpqyaC2ewf93P+jdQmTp
-	 +OkkwKUuFfA1h0YkD98r8cob5yZuSDLSwMsPCocA4BgPWO6g28RWJuDerRC8AQ+ii83zB
-	 3HUvHIymyk1qzWGnsMV9Tk1HaM2yVUt7jFPUfkww19nba6S0ZZRaZcBCJbWQhBbm2CRs+
-	 JqT8zDOAX2Sl7rN4IibpEdF3ifHhO3b6dSuph8qcLKTng62p2J9lle4K/uOLrF9jzfA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Content-Language:To:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Jbw64D5vZ7n3fBC5HgQJE4p9xTGgQYk+K84L2+Xq98Y=;
+	b=Kooghz0MAptexsb4cohkC90Z/zvdin3hgUXN11u81JLBIauVqppEH7cvUev4z0qiLfTT
+	 wwsxpJ0s/gmyzYAl85EUOlmvEc1JjFAzPuk3agoyi2E2wr2msRFeeR0SCESskBXIvmHZ4
+	 HgUIbgqsMEi4m7F1gpJx/okzez6jesYcRShhUKcEdGROS490/rj9A1tFrED9lTeouxUph
+	 rU8Ea1lhvvVK+zuBG4zhyQ1XRwblXaQwZLYgj/Jk0FctMPZkhJJyE4c+gWifHroLWTd6U
+	 GAy4OtmT8MHvYCIO8OeLRivoKW9wRSeYrHXGsdh+acaz07Py/WlFx6r9bGy2EdHu0Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=fTegver5;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XnRLJRQh;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8B2606A683
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 16:00:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD8B2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8FB606A31D
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 16:47:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8FB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=fTegver5
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so1583718a91.0
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 08:00:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XnRLJRQh
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso30214195e9.1
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 08:47:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1796659231; x=1797264031; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :message-id:date:cc:to:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=f+tlVvW0k7yu/gxEM38gzljNvoVC6TwsjQBGvPkw6BI=;
-        b=fTegver52oxauyiXQ6XZdpbeaZvGDcjBew9EUcipD3gwFtstJ0CeBzB8bdKLfOYFp5
-         6radqLkTnOml881nCC6jbUOfEr9Z8t5cYkqCeLtsH21Tw75jlIH4k9uJZ/dCwi+yrHk0
-         1hIGt7clEsAq4udZ5xkYx9Susp2+SR60DUcgI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796659231; x=1797264031;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :message-id:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gmail.com; s=20260707; t=1796662036; x=1797266836; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=f+tlVvW0k7yu/gxEM38gzljNvoVC6TwsjQBGvPkw6BI=;
-        b=HK5A3fyBytRUf97geQTljDz6c7H70nS6pjZSA08itpuPRbsEPEMyKp8DCGScyFXIKk
-         pspX0tNojv/4DIX/hGjAapNe6RaWB4Mq/JFy9w4m/+IIIFZi/m8SEzvxCHfE9IUYhW8a
-         6UHkSV5nRwtb8YcM3XKoKehKve2C/wKBNynAUxZ1EOjm8vI4IBE08AvQl+udyZyIRFej
-         4oBz7JdrlnFz1qJvzFNS1W1Gh7C0AstElPWGcyzZfLNg3I869Z9HJD+bjqr9Qy5tf7lL
-         CHKAlyssW7aUWFTw5ohjU23M39FCLCztxgd5UgrB+jZLtaUIXXYmxmSIwLjGSC3IrjRb
-         7seQ==
-X-Gm-Message-State: AB4q+uHmUEX9Yrx0DWTvTbO92Wq82nciRPPJinmAD+SNdgXjhxpd37dH
-	ZfXiCUDpHaNU5x6hAOYeBjQI4dwmtfmgAwPgUtcvruz1UmMAyY+6oVP2wtBbBtRNPD4=
-X-Gm-Gg: AZFdTZeGRhLf0p57yfShceN5QYF/wlXBILqJJPlQH8969gIN/wPheZbqkVAWl8ZNPVe
-	Ph8O1adHvy1A3zX4jQlaREZpUdiHxiU0EmbDgOHD2K15sonHnUXNd3hYLAbyDRVeUQa3Mfjc6v3
-	/XLRXvDlrB4D7YTjcgWL/lcxnGVcqr+03lGM1b8HmvO5xVgxiiXa0yUJon2XxUTG/jWboaBuqwR
-	2gyCv07N5r2iTg2yoH04C4Wm68TfgVWStqbxu6vJFfze7Jl2Pt/MYlzYC5Qurvaa+jodzm5hkXl
-	2VJgUx7jT8GI2hnBbvOzhNiFbK1CJqdkaCpEhZtOsB8pGQHpttKR7AlVxk4ISxZLs1r4/SogN/G
-	unkain+Z0cSj00uxms1soli58Vvsy4DYYq0+0CpG+k9ZOBb1UE8R+iOYS/fb0GyB7NaOVqN5MEU
-	5089c+OMlZs0XgK405OD36yZ5C0eTe4SUloXLBcEYtxW4hR9i5K2skbdEvLw2Po04013Oa47Z+O
-	BqDSu8tddteOcmpo07tJsEvbfauIl3LLyqfgLhm3DUIy/ie4acDSqO8oXx5uPYZ+TYsyqE=
-X-Received: by 2002:a17:90b:50:b0:3b3:ba43:54bf with SMTP id 98e67ed59e1d1-3b5e060527bmr9514786a91.27.1796659230894;
-        Mon, 07 Dec 2026 08:00:30 -0800 (PST)
-Received: from localhost (c-71-236-167-169.hsd1.or.comcast.net. [71.236.167.169])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e298b5518esm1477331b3a.5.2026.12.07.08.00.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 08:00:30 -0800 (PST)
-From: Linus Torvalds <torvalds@linux-foundation.org>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless <linux-wireless@vger.kernel.org>, ath10k@lists.infradead.org
-Date: Mon, 7 Dec 2026 08:00:27 -0800
-Message-ID: <gmail-patch-mxdgikns.j83zarqvktvr@linux-foundation.org>
-Subject: [PATCH] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
+        bh=Jbw64D5vZ7n3fBC5HgQJE4p9xTGgQYk+K84L2+Xq98Y=;
+        b=XnRLJRQhzYCxhMWwGA7cf4ajhkeWD+AGVbgrnyLrgNq7KEPOQmpTNXHoUiDM9i0/h7
+         ivz+cOeIq9xjOe1qAXiNznURM7ipO0TRaWbX5He4rp6rthsilTsoi7OAADEhtcsT/wRU
+         VaIAUHIPNJEycqtLS6SD7HcAiV6F3RQ7TWnHNX8b5fIZJcQeJFBzg2YyqoJYK/QBkpwx
+         xDkC0IsOooJ6PSImejUdWYEQIlQPmwUk3bdD8a9dXL+EMUKlPmfp60ZFtU5ZnE5NtinI
+         ysptoX07rJcQ0tNwSCmzwiai5rm63XKJOp8HyAmpr5sz0OhObAZZNsjehFmcd9GJZWtT
+         QOBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796662036; x=1797266836;
+        h=content-transfer-encoding:content-type:subject:from:cc:to
+         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Jbw64D5vZ7n3fBC5HgQJE4p9xTGgQYk+K84L2+Xq98Y=;
+        b=uGIOW0RN3JBsoItg4HM+CcCVCSF0g0i4YrfHD9W9TcJLGO5cRHZFDWUeAahmQrJDyU
+         +gs7QIM5c20pvhuG3slm1Szp4fUGWOssKe14JbTyGY8pgGcTKaXa9kGlnAyH4rJV3NH2
+         86oNVMooABJlUgYvplAb81XAxsJpTvZn6aqGgELoV5gAPe0qynGy1GShGE/EuphJcvfn
+         Y9S/zXfU66QIMAo0lniV4VWGHhTwYg/iL5fSMdcaXjpMGlb7x5Cw1ZV9yoncXAHbJgYq
+         wXUhnK7e2Lv5fsryv+ytwYKppFHLn32sg/GmLCwwTrcQ46obQJ7sdJAq+iZzHlsRi0jt
+         5F0w==
+X-Gm-Message-State: APuU4Z9wAQcVUbo58yGdN72r4NElmUZQFaTdO95A30ZVrGx8wGzsgG7s
+	zGiZSC0Y61OmYRrm4URhlrzVrsSsRrE1unO68uKg3TeZOVyJb05GwoN2sad4GA==
+X-Gm-Gg: AZFdTZcKFFTZmKbglo127d+ofRW9ngZaH79JRrTIYq/NzYBh7AGdZH/PrdsYhS4l+rq
+	L4h6j2D+W2aWiz03VdYW8j5EL10V28anBwrsBAH0ZkrvMgTi1TSj20r64z6ZT2EDN4D/pyFIEXQ
+	s4cAL1fNR/LaXdZRV1Z6Ia6RR/lJQOg2xDv5GmpCRchsiBRFUaUmIBWymnS4y5sO0/ZW8Xv94RS
+	YVctopFMBVQbARvUs/bh/LbE1CK1WK326tm65a0xtD6lGI6Yw+H14t3MPpU1/+JmDm1SfzZAxEv
+	fbTvgD/FLIdvvhMIgGzyiaoF4Gsf0oLZYSNof/TNc7v4C98Tj/u+V1Ag19e9ipmQSogrcE+729c
+	apdyGpBdMhzY4fjBdWbEoInWbKKOd6YS39pk8kZtJALwp9EZb4MtAhXSl9UiG1xjPEsdGkzPsxT
+	9DTvi496dn8OoBAFzNHzkeGM1hHsKRhZSIvMLW4g1YsxaI4yqp+oXUjhr+BWwn4gYpcuibdjEt0
+	cLBw1LjtH2Uw8HBW5CYjj+zHnxtOeDvBGCxmadYMyQT0qxowNEW3/CpeEmt+qoa2ctBJs2FMrqZ
+	MIkBPmRBzV/3+VmwAjo1tm7tYy/lz9Sz1RlMrQ==
+X-Received: by 2002:a05:600c:628b:b0:4a1:811c:8078 with SMTP id 5b1f17b1804b1-4bbeb8e110amr225287915e9.26.1796662036399;
+        Mon, 07 Dec 2026 08:47:16 -0800 (PST)
+Received: from [192.168.1.50] ([188.27.124.101])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bae488sm1439915e9.4.2026.12.07.08.47.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 08:47:15 -0800 (PST)
+Message-ID: <d53b0340-23ad-4085-981e-cc9c86105223@gmail.com>
+Date: Mon, 7 Dec 2026 18:47:14 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -88,76 +89,94 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Content-Language: en-US
+To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Cc: Ping-Ke Shih <pkshih@realtek.com>
+From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Subject: [PATCH rtw-next v2] wifi: rtw88: Print the logical efuse map for all
+ chips
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Tue, 17 Nov 2026 08:23:51 -0800
-Subject: [PATCH] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
+Sometimes it's useful to see the raw bytes of the logical efuse map.
 
-I suspect all the ath10 cases should set this flag (or the test for it
-in ath10k_reconfig_complete() should just be deleted), but this is the
-only hardware I can actually test.
+Some of the chips already have prints for this. Move them to a central
+location in rtw_dump_logical_efuse_map().
 
-I've been running this on my old Dell XPS 13 for most of a month now,
-and for the first time in the years I've had this laptop, the wireless
-no longer needs a manual restart every once in a while when the firmware
-goes tits up.
-
-What apparently happens is that the firmware restart resets a wifi mac
-sequence number, and as a result the AP will no longer talk to the
-machine because the sequence number has jumped to the past.  End result:
-everything _looks_ fine after the firmware restart, but no actual
-traffic goes through.
-
-[ See also commits 2c3fc50591ff ("ath10k: Trigger sta disconnect on
-  hardware restart") and 75bd32f5ce94 ("wifi: ath10k: Trigger STA
-  disconnect after reconfig complete on hardware restart").
-
-  I'm just parroting that first commit message, I don't actually know
-  anything about how the ath10 hardware restart works or how the AP
-  sequence numbers affect the time of day.
-
-  Somebody who knows the driver better should decide if this whole
-  restart should be made unconditional for all ath10 versions or whether
-  the list of entries that set the restart flag should be extended, or
-  whether it really is just a couple of special cases ... ]
-
-Cc: Jeff Johnson <jjohnson@kernel.org>
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
+Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 ---
+v2:
+ - Print the hex dump with KERN_DEBUG.
+---
+ drivers/net/wireless/realtek/rtw88/efuse.c    | 7 +++++++
+ drivers/net/wireless/realtek/rtw88/rtw8723x.c | 3 ---
+ drivers/net/wireless/realtek/rtw88/rtw8814a.c | 4 ----
+ drivers/net/wireless/realtek/rtw88/rtw88xxa.c | 4 ----
+ 4 files changed, 7 insertions(+), 11 deletions(-)
 
-Note: I've now committed this directly after running it on my laptop
-for the last three+ weeks, because it really does make a very
-noticeable difference - even if it migth take a day or two for the
-firmware problem to trigger.
-
-I'm Cc'ing Jeff and the lists mainly because of that whole "Somebody
-who knows the driver better ..." issue: I do suspect that this whole
-restart shouldn't be conditional at all, because I see nothing that
-makes me believe this is limited to the particular chip my XPS 13
-happens to have. 
-
-But I don't know the driver, and this particular case is the only
-one I can actually test, so ...
-
-Comments?
-
- drivers/net/wireless/ath/ath10k/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index 7c2939cbde5f..286eeaa0854c 100644
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -388,7 +388,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
- 		.tx_stats_over_pktlog = false,
- 		.supports_peer_stats_info = true,
- 		.dynamic_sar_support = true,
--		.hw_restart_disconnect = false,
-+		.hw_restart_disconnect = true,
- 		.use_fw_tx_credits = true,
- 		.delay_unmap_buffer = false,
- 		.mcast_frame_registration = true,
+diff --git a/drivers/net/wireless/realtek/rtw88/efuse.c b/drivers/net/wireless/realtek/rtw88/efuse.c
+index 15c57203545b..b447f1e6e0ce 100644
+--- a/drivers/net/wireless/realtek/rtw88/efuse.c
++++ b/drivers/net/wireless/realtek/rtw88/efuse.c
+@@ -81,6 +81,13 @@ static int rtw_dump_logical_efuse_map(struct rtw_dev *rtwdev, u8 *phy_map,
+ 			phy_idx += 2;
+ 		}
+ 	}
++
++	if (rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE)) {
++		rtw_dbg(rtwdev, RTW_DBG_EFUSE, "EFUSE raw logical map:\n");
++		print_hex_dump(KERN_DEBUG, "", DUMP_PREFIX_OFFSET, 16, 1,
++			       log_map, logical_size, true);
++	}
++
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723x.c b/drivers/net/wireless/realtek/rtw88/rtw8723x.c
+index 5dd306cb058e..b305be1fcebd 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8723x.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8723x.c
+@@ -182,9 +182,6 @@ static void efuse_debug_dump(struct rtw_dev *rtwdev,
+ 	if (!rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE))
+ 		return;
+ 
+-	rtw_dbg(rtwdev, RTW_DBG_EFUSE, "EFUSE raw logical map:\n");
+-	print_hex_dump(KERN_DEBUG, "", DUMP_PREFIX_OFFSET, 16, 1,
+-		       (u8 *)map, sizeof(struct rtw8723x_efuse), false);
+ 	rtw_dbg(rtwdev, RTW_DBG_EFUSE, "Parsed rtw8723x EFUSE data:\n");
+ 	DBG_EFUSE_VAL(rtwdev, map, rtl_id);
+ 	DBG_EFUSE_VAL(rtwdev, map, afe);
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8814a.c b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
+index 74c548cb5c1e..8e350580c263 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8814a.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
+@@ -136,10 +136,6 @@ static int rtw8814a_read_efuse(struct rtw_dev *rtwdev, u8 *log_map, u8 *phy_map)
+ 	struct rtw8814a_efuse *map;
+ 	int i;
+ 
+-	if (rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE))
+-		print_hex_dump(KERN_INFO, "", DUMP_PREFIX_OFFSET, 16, 1,
+-			       log_map, rtwdev->chip->log_efuse_size, true);
+-
+ 	map = (struct rtw8814a_efuse *)log_map;
+ 
+ 	efuse->usb_mode_switch = u8_get_bits(map->usb_mode, BIT(4));
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
+index 69582929f886..2aed9083836b 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
+@@ -280,10 +280,6 @@ int rtw88xxa_read_efuse(struct rtw_dev *rtwdev, u8 *log_map, u8 *phy_map)
+ 	if (chip->id == RTW_CHIP_TYPE_8812A)
+ 		rtwdev->hal.cut_version += 1;
+ 
+-	if (rtw_dbg_is_enabled(rtwdev, RTW_DBG_EFUSE))
+-		print_hex_dump(KERN_INFO, "", DUMP_PREFIX_OFFSET, 16, 1,
+-			       log_map, chip->log_efuse_size, true);
+-
+ 	map = (struct rtw88xxa_efuse *)log_map;
+ 
+ 	efuse->rf_board_option = map->rf_board_option;
 -- 
-2.56.0.313.g975a75ca90
+2.56.1
+
