@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796673071;
-	b=mVUk8I1wqCmdocGuWasXWsd2+OzqcebFZF9ITm0niOWvVAlOha27fK+rFuyrwhk+cOGi
-	 2ZrZu2f9om4LNIYg1NXP3x1iixaVK84K5+7l+Y/FS9/Gw8IOKwvpxoNNQ0Bz9Jv3pEUYM
-	 p/SYKwhffaykVtFC5Mvs4KQ9DOnguNTslcKWLEd3sDbVLTlNhmZ8hBe12RGOm/3hQ10lt
-	 bbhqZT/XH5OBjg7cb/JTMrRvFZFC+kyOfjQJCa2XtN3bkji4AgjyOlVKQupAfs5Db1cP8
-	 HM7SBGMbPj0/9ru5pb9rklNHoSWWN3BLPUC1YeDMnPPaX/B/JA5yphW+oEdgV2In3Eg==
+	t=1796673072;
+	b=Te1huL6hqia4CgpK7BmE3aMaUUYpLP4tGSmHxoj0eJ7d3fRn4BU4yeh6g3ZQBnpml29R
+	 ZjZRDKfYr8wd3Ue0SPY2dD8psNySZi55Dq6NCQRGSOH1IHrMoPz3vhAwr8/ajzNMI/6VL
+	 oCbEJMGtmIi9ijk1m6TbaY1Rs3BfgFQbkENSCP7oqU3LbfK7mORwqJFeVarCa3Ml9dskU
+	 unfrpTO0rAH5CujMnHLA7DaP7G/r3dGCac2gkojoZQuPe7kxHFCQ5s5DTH+oOcHM6m3fe
+	 Uo4LbPwkrFInJhyMzTfQUsu0MObe6xccdDN0yq4bCam7uDHOQd9C7+kqhQVie3x6gjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796673071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796673072;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=ElKSQua+y7Ps4PHZY/2T+dZw3qN9AJf6nc0dhVEcLhI=;
-	b=28n5n9WRuYBTYNMB5b5l1n5CdOCiNFjbOkyqlQ817x2REkEjxaMisLQ91knBa8d+OZdO
-	 tHFFFmCChA88qn7xtnE7BignQcPYdr4bzdprO4FH6tSLUdhrNPPhDO0ylPxrelN0hT85a
-	 INvrLGEbMVlygaCWE4Njm9rqxsfpQm7UkxM8IS26K+J8wadRJkKHIlr4e0mZVlT8S0J7F
-	 HMwPNJRwbGqCnRB/fY+I6mi9hpk1/HNV92csdc1e8jSCvWj1PMMXfPkEEXqz/brEDELtD
-	 kHVS4e1OV1GzkZXO7i4p+IWvrbVkzzZ58Z3oSxjuzuc4c3PgSXc/zR2KwXMy/0MsuSw==
+	bh=wlIqGk9StPeCDOuWdT21EOhMAj5AXMn11d1BcuWwfOg=;
+	b=br2fMgkGS+2gP4QN3UyJ37bLSvS0ifng+8YxCl9dtq5drr5ZsF+KNo18C18d0khsFGpf
+	 F39/W8coNXXHmnouGpin98Z8dmrLWlQrMQ9nTGGW3Wo2kvGVaHRPU1lhvRUOJCmV2/wyl
+	 OxuYNs60GFDmY9XpnfiM8D9IP7e9Xcn/9PlISgvL8yTmpAEmhe6V/cVTb/U8s+oxbi8MB
+	 f3kmkiY9s7iTeLAaxjV8BfmPfTPs2Bjon1xBiNJvYBBJzuMWXYf/WWg9ke/ZlXUssoceg
+	 uyzmGH+JJV54NEDK7p2WZvvgKLrDQHBEIwO4YtRn+5lIG/GeJqNJBvxyEnXT4VuBnzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i74dWZMd;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aJoE1TfX;
 	arc=none smtp.remote-ip=192.198.163.18
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B18606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E717606A695
 	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 19:51:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11B18606A68D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E717606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i74dWZMd
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aJoE1TfX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
   t=1796673071; x=1828209071;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=ElKSQua+y7Ps4PHZY/2T+dZw3qN9AJf6nc0dhVEcLhI=;
-  b=i74dWZMd37xF3E7YncOvaqW6dDfkEJIMuLZ8sE8bPPf8bqqVQwYj4rFs
-   pOh3Ec7oTMoyGgyoLGcbrSDgbcyvIjmdUlPABXXzXR4Y1LvFVKB4OPgU1
-   KOQd/J9LgCWwQQtqBPU5s9NAAt28V0plb/ZHex2SacTmYoEanDyrVMvrx
-   NuFSTOSPK3Lzvw2W3MipH58EDyVq4HlucpAD9sA0vJilUwkqnYBNjAQk2
-   waB5WAWHkl2BRb335RDo0WjOZd12enjqZLs5gvup8dR+KwkDYEFQA/GrF
-   NQnZw3AyIUKYjgtu8YleMA6RYasnoiPp36PYBnINyg1LfR5WQXEwqcxmt
-   g==;
-X-CSE-ConnectionGUID: mFjG40K4S6aYLUkSGeqjEw==
-X-CSE-MsgGUID: DFzL7U5oRAGY1tlO+rnETA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5605486"
+  bh=wlIqGk9StPeCDOuWdT21EOhMAj5AXMn11d1BcuWwfOg=;
+  b=aJoE1TfX0JZwjZoptYseQxhXPAShHMwJZrSZvdd5fxnTyqvtuJDx6B/G
+   HREuPJkRpDiC4ppCBt8jnyxbWnVyUBfYtOlhh6IRyahzom+tl1U5JqMZW
+   fD3ua9ft+KMh5dYec96WJ/qHmpRYe3fgwds7d559ykBZGJHUXxAOqho3S
+   ebYn2RcOAuFRTKcKND+4tTXymWRne5l+UCpnhBKx4Iz0uHVp/QUndVcpV
+   XJqBv8uUe/i3Fj5oalo9zBxbw6xmV4tGEcehxN3Pkli6LJ00CqoBO7Qmk
+   u9MetwCKqK21scyoFxBlf1lXKRBsvWjm25nh+N9tb6H216HThr5xcs4Q5
+   w==;
+X-CSE-ConnectionGUID: m4EaLDcHSWe0GQcd9spN1A==
+X-CSE-MsgGUID: lL9ekCDrTC6n2L255W5eNQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5605489"
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="5605486"
+   d="scan'208";a="5605489"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
   by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:51:09 -0800
-X-CSE-ConnectionGUID: l2hPdchKQ8aS2RB8RWxYOg==
-X-CSE-MsgGUID: ZXKOrI4HRUCAxZVw+lJqeA==
+X-CSE-ConnectionGUID: agw5D8XQT/mxkLQLlSgoGw==
+X-CSE-MsgGUID: 6sjSDP0xRmanFJXL9hwL1A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,84,1794902400"; 
-   d="scan'208";a="6240246"
+   d="scan'208";a="6240254"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:49:58 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 11:50:03 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
 	Benjamin Berg <benjamin.berg@intel.com>
-Subject: [PATCH iwlwifi-next 12/15] wifi: iwlwifi: mld: keep sniffer configuration over HW restarts
-Date: Mon,  7 Dec 2026 21:51:30 +0200
-Message-Id: <20261207214940.e5496949d7ad.Idbd3713c68fea18ee4d134ed17e597e9d789f814@changeid>
+Subject: [PATCH iwlwifi-next 15/15] wifi: iwlwifi: mld: handle MU-MIMO UHR user info format
+Date: Mon,  7 Dec 2026 21:51:33 +0200
+Message-Id: <20261207214940.6d5546ae16f0.I3070b73fa8ec352d010802d424c0ad0af8a61abf@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261207195133.2286294-1-miriam.rachel.korenblit@intel.com>
 References: <20261207195133.2286294-1-miriam.rachel.korenblit@intel.com>
@@ -85,195 +85,76 @@ Content-Transfer-Encoding: 8bit
 
 From: Benjamin Berg <benjamin.berg@intel.com>
 
-Should a HW restart happen, then it is useful for the sniffer
-configuration to be persisted. As such, do not zero the whole
-structure and also reconfigure the AID and BSSID when monitor
-mode is configured.
+In UHR, MU-MIMO and SU-MIMO frames have a different format. Use the
+firmware bit on how the user information was decoded, and change the
+information that is included in that case.
 
-Refactor the code and data structures to make this cleaner.
+More specifically, the NSS and BF fields are not defined for MU-MIMO
+while the Spatial Configuration field can be included.
 
 Signed-off-by: Benjamin Berg <benjamin.berg@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- .../net/wireless/intel/iwlwifi/mld/mac80211.c | 51 +++++++++++++--
- drivers/net/wireless/intel/iwlwifi/mld/mld.h  | 65 +++++++++++--------
- 2 files changed, 84 insertions(+), 32 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/rx.c | 33 ++++++++++++++-------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-index 8f4d2c2cede3..3f458f919c2a 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-@@ -1199,6 +1199,52 @@ static void iwl_mld_link_set_2mhz_block(struct iwl_mld *mld,
- 		iwl_mld_check_he_obss_narrow_bw_ru(mld, link_conf);
- }
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/rx.c b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
+index 646637e7bd1e..f8116689b7c7 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
+@@ -1884,8 +1884,6 @@ static void iwl_mld_decode_uhr_phy_data(struct iwl_mld_rx_phy_data *phy_data,
+ 	if (has_user_info) {
+ 		uhr->user[0].known |=
+ 			cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_KNOWN_MCS |
+-				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_NSS |
+-				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_BF |
+ 				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_2X_LDPC |
+ 				    IEEE80211_RADIOTAP_UHR_USER_KNOWN_CODING);
  
-+#ifdef CONFIG_IWLWIFI_DEBUGFS
-+static void iwl_mld_reconfig_sniffer(struct iwl_mld *mld)
-+{
-+	struct iwl_he_monitor_cmd he_mon_cmd = {};
-+	int ret;
+@@ -1897,20 +1895,35 @@ static void iwl_mld_decode_uhr_phy_data(struct iwl_mld_rx_phy_data *phy_data,
+ 			le32_encode_bits(u32_get_bits(rate_n_flags,
+ 						      RATE_MCS_CODE_MSK),
+ 					 IEEE80211_RADIOTAP_UHR_USER_INFO_MCS);
+-		uhr->user[0].info |=
+-			le32_encode_bits(u32_get_bits(rate_n_flags,
+-						      RATE_MCS_NSS_MSK),
+-					 IEEE80211_RADIOTAP_UHR_USER_INFO_NSS);
 +
-+	if (!mld->monitor.cur_aid &&
-+	    is_zero_ether_addr(mld->monitor.cur_bssid))
-+		return;
++		if (le32_get_bits(phy_data->ntfy->sigs.uhr.b2,
++				  OFDM_RX_FRAME_UHR_IS_MU_MIMO_USER_FIELD)) {
++			uhr->user[0].known |=
++				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_KNOWN_SPATIAL_CONFIG);
 +
-+	he_mon_cmd.aid = mld->monitor.cur_aid;
-+	memcpy(he_mon_cmd.bssid, mld->monitor.cur_bssid, ETH_ALEN);
++			uhr->user[0].info |=
++				LE32_DEC_ENC(phy_data->ntfy->sigs.uhr.b2,
++					     OFDM_RX_FRAME_UHR_SPATIAL_CONFIG,
++					     IEEE80211_RADIOTAP_UHR_USER_INFO_SPATIAL_CONFIG);
++		} else {
++			uhr->user[0].known |=
++				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_KNOWN_NSS |
++					    IEEE80211_RADIOTAP_UHR_USER_KNOWN_BF);
 +
-+	ret = iwl_mld_send_cmd_pdu(mld,
-+				   WIDE_ID(DATA_PATH_GROUP,
-+					   HE_AIR_SNIFFER_CONFIG_CMD),
-+				   &he_mon_cmd);
-+	if (ret)
-+		IWL_ERR(mld, "failed to reconfigure sniffer (%d)\n", ret);
-+}
-+#else
-+static void iwl_mld_reconfig_sniffer(struct iwl_mld *mld)
-+{
-+}
-+#endif
-+
-+static int iwl_mld_setup_monitor_link(struct iwl_mld *mld,
-+				     struct ieee80211_vif *vif,
-+				     struct ieee80211_bss_conf *link)
-+{
-+	int ret;
-+
-+	ret = iwl_mld_add_mon_sta(mld, vif, link);
-+	if (ret)
-+		return ret;
-+
-+	mld->monitor.p80 =
-+		iwl_mld_chandef_get_primary_80(&vif->bss_conf.chanreq.oper);
-+
-+	/* the FW needs the monitor link to be activated for this */
-+	if (mld->fw_status.in_hw_restart)
-+		iwl_mld_reconfig_sniffer(mld);
-+
-+	return 0;
-+}
-+
- static
- int iwl_mld_assign_vif_chanctx(struct ieee80211_hw *hw,
- 			       struct ieee80211_vif *vif,
-@@ -1299,12 +1345,9 @@ int iwl_mld_assign_vif_chanctx(struct ieee80211_hw *hw,
- 	}
++			uhr->user[0].info |=
++				le32_encode_bits(u32_get_bits(rate_n_flags,
++							      RATE_MCS_NSS_MSK),
++						 IEEE80211_RADIOTAP_UHR_USER_INFO_NSS);
++			if (rate_n_flags & RATE_MCS_BF_MSK)
++				uhr->user[0].info |=
++					cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_BF);
++		}
  
- 	if (vif->type == NL80211_IFTYPE_MONITOR) {
--		ret = iwl_mld_add_mon_sta(mld, vif, link);
-+		ret = iwl_mld_setup_monitor_link(mld, vif, link);
- 		if (ret)
- 			goto deactivate_link;
+ 		uhr->user[0].info |=
+ 			LE32_DEC_ENC(phy_data->ntfy->sigs.uhr.b2,
+ 				     OFDM_RX_FRAME_UHR_2XLDPC,
+ 				     IEEE80211_RADIOTAP_UHR_USER_INFO_2X_LDPC);
+ 
+-		if (rate_n_flags & RATE_MCS_BF_MSK)
+-			uhr->user[0].info |=
+-				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_BF);
 -
--		mld->monitor.p80 =
--			iwl_mld_chandef_get_primary_80(&vif->bss_conf.chanreq.oper);
- 	}
- 
- 	return 0;
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mld.h b/drivers/net/wireless/intel/iwlwifi/mld/mld.h
-index b50f97d336a5..4ada4c5f8c43 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mld.h
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mld.h
-@@ -100,6 +100,40 @@
- 
- #define IWL_MLD_MAX_ADDRESSES		5
- 
-+/**
-+ * struct iwl_mld_monitor - monitor related data
-+ *
-+ * @on: does a monitor vif exist (singleton hence bool)
-+ * @ampdu_ref: the id of the A-MPDU for sniffer
-+ * @ampdu_toggle: the state of the previous packet to track A-MPDU
-+ * @p80: primary channel position relative to he whole bandwidth, in
-+ *	steps of 80 MHz
-+ * @phy: PHY data information
-+ * @phy.data: PHY data (&struct iwl_rx_phy_air_sniffer_ntfy) received
-+ * @phy.valid: PHY data is valid (was received)
-+ * @phy.used: PHY data was used by an RX
-+ * @cur_aid: current association id tracked by the sniffer
-+ * @cur_bssid: current bssid tracked by the sniffer
-+ * @ptp_time: set the Rx mactime using the device's PTP clock time
-+ */
-+struct iwl_mld_monitor {
-+	struct_group(zeroed_on_hw_restart,
-+		bool on;
-+		u32 ampdu_ref;
-+		bool ampdu_toggle;
-+		u8 p80;
-+		struct {
-+			struct iwl_rx_phy_air_sniffer_ntfy data;
-+			u8 valid:1, used:1;
-+		} phy;
-+	);
-+#ifdef CONFIG_IWLWIFI_DEBUGFS
-+	__le16 cur_aid;
-+	u8 cur_bssid[ETH_ALEN];
-+	bool ptp_time;
-+#endif
-+};
-+
- /**
-  * struct iwl_mld - MLD op mode
-  *
-@@ -112,19 +146,7 @@
-  * @used_phy_ids: a bitmap of the phy IDs used. If a bit is set, it means
-  *	that the index of this bit is already used as a PHY id.
-  * @num_igtks: the number if iGTKs that were sent to the FW.
-- * @monitor: monitor related data
-- * @monitor.on: does a monitor vif exist (singleton hence bool)
-- * @monitor.ampdu_ref: the id of the A-MPDU for sniffer
-- * @monitor.ampdu_toggle: the state of the previous packet to track A-MPDU
-- * @monitor.cur_aid: current association id tracked by the sniffer
-- * @monitor.cur_bssid: current bssid tracked by the sniffer
-- * @monitor.ptp_time: set the Rx mactime using the device's PTP clock time
-- * @monitor.p80: primary channel position relative to he whole bandwidth, in
-- *	steps of 80 MHz
-- * @monitor.phy: PHY data information
-- * @monitor.phy.data: PHY data (&struct iwl_rx_phy_air_sniffer_ntfy) received
-- * @monitor.phy.valid: PHY data is valid (was received)
-- * @monitor.phy.used: PHY data was used by an RX
-+ * @monitor: monitor related data (&struct iwl_mld_monitor)
-  * @fw_id_to_link_sta: maps a fw id of a sta to the corresponding
-  *	ieee80211_link_sta. This is not cleaned up on restart since we want to
-  *	preserve the fw sta ids during a restart (for SN/PN restoring).
-@@ -210,21 +232,6 @@ struct iwl_mld {
- 		struct ieee80211_txq __rcu *fw_id_to_txq[IWL_MAX_TVQM_QUEUES];
- 		u8 used_phy_ids: NUM_PHY_CTX;
- 		u8 num_igtks;
--		struct {
--			bool on;
--			u32 ampdu_ref;
--			bool ampdu_toggle;
--			u8 p80;
--			struct {
--				struct iwl_rx_phy_air_sniffer_ntfy data;
--				u8 valid:1, used:1;
--			} phy;
--#ifdef CONFIG_IWLWIFI_DEBUGFS
--			__le16 cur_aid;
--			u8 cur_bssid[ETH_ALEN];
--			bool ptp_time;
--#endif
--		} monitor;
- #ifdef CONFIG_PM_SLEEP
- 		bool netdetect;
- #endif /* CONFIG_PM_SLEEP */
-@@ -232,6 +239,7 @@ struct iwl_mld {
- 		bool bt_is_active;
- 		struct ieee80211_vif *nan_device_vif;
- 	);
-+	struct iwl_mld_monitor monitor;
- 	struct ieee80211_link_sta __rcu *fw_id_to_link_sta[IWL_STATION_COUNT_MAX];
- 	/* And here fields that survive a fw restart */
- 	struct device *dev;
-@@ -326,6 +334,7 @@ iwl_cleanup_mld(struct iwl_mld *mld)
- {
- 	CLEANUP_STRUCT(mld);
- 	CLEANUP_STRUCT(&mld->scan);
-+	CLEANUP_STRUCT(&mld->monitor);
- 
- #ifdef CONFIG_PM_SLEEP
- 	mld->fw_status.in_d3 = false;
+ 		if (rate_n_flags & RATE_MCS_LDPC_MSK)
+ 			uhr->user[0].info |=
+ 				cpu_to_le32(IEEE80211_RADIOTAP_UHR_USER_INFO_CODING);
 -- 
 2.34.1
 
