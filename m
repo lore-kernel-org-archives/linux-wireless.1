@@ -1,80 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635526;
-	b=UAYI8AofCJTcuJUmiI32q+7yjBg79PsNthyxqM49lxezPMJJa9//GSymqQH5kB0fMeUE
-	 Jhi5mYGBalpcpMpLQrZtgRPit1NSvu/FfB/3uGbK+XcEvZveOqSE3jWAb/cL6SnztfnY7
-	 2s4XfEWdElPsMATR+cKJOZWUlG8madkjjRtQxxgh7cxt9/OKzkqxh6yzy6wdnjZ5Ze+/k
-	 koKzBRuF4tw7mWc0KQkgzASs07rDtz5vQjrXYrInLP8z0FX/4ramChjqNRcWsCWzMhWc0
-	 E7B1ni9J+7/ho73sJckdwXGNYZ7xjKTjoTGY8s671J8gB1z4c4jAStjOYAa1m+5u+XA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635526;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=CScVpnHssHjScHPZct4sKtrr2uDA16mPJopYbahRmaY=;
-	b=qcJ3Sl7Fkd7sIKG2IYs4teyo+YYU/RiVM/KIVOL4cTE8C26wULMuBVHaVGuhPOWg4op4
-	 AeGeeCziLeSW6n60n/WEjneO7PUTUP9QDSK8In1+K18GDw19SMB8UnYMfI+GIc3cu4r4G
-	 iWg1yTZInDMYSqhjzJIj3YQNp1tGIyKTen/js7qFt0A046WITzwlBVCjvNmjxwDub3XNd
-	 CAUA9kk4OpatkDYT4dWZ8FEmX0eETi+OJrd0G7s6RN5BZBUwQnbKbNwGsK2jltwQ903+r
-	 6PsWd5rVV19Hf0p+IpFMbjgkmZ9T8KpXAjPDuavLkqfD4SmBkt2T0ne6naZnMnn0XuQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TB5MXy/D";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796635927;
+	b=MKmGgDG3PlO4Rsuu6Yi9CQFM30ajC9tMGavYwnw5BJ8mIK4ysxrHai1T7jpWIqbaCRa1
+	 rTCB45f8QggtKgzFkuAsdPROVyjiupI7p5B2FYbQmayLiWYmM2B5DVbTfghU+NZGAKA8Y
+	 fJBfeu8RTgPHCI3p1L1+LfshKt3L40QuxCOXOBwF9ImhXd0tcd75SrZDR7UMwDooOk66P
+	 owVMF6HU6AWOrO7QiSOZMvfcK8QleoKHbvmemWOiHrbeEPcHnAvH88jR4TRTLe3S3CRlU
+	 5F0bfqtivgSZZxQBD6n4nMgf7hl7OP2mBxjmZ41i7jBef/JVCK28Ilf/FVu4qMlHhSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635927;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	b=XhuUgQBZEiP2bNRy63Rj8/qDW2vCp0MmBxAwfrbE42xsEs7JTLxS3peUtgNdBawoduC6
+	 ePVsQw2X9IHuhrFBpt1llSPVzDpjr1zfcZlFVJS8+ZZPHJ4EeVOUOORB+XiYQ2cbPPsEH
+	 eMo13Maspo2IpWZxaF4cKjQEX+PN2NQvUC23v2Jdj5ggZrFf7uN1qx4Xp1CZDEE4nRYC+
+	 8D7Jv/8GHTnvx+dms1O/S5aG4Tk7ZjBFLqLZTE+cWG00FAfneBdAbpr96EmXaV2uFY1nq
+	 GeZr47yRRDItVYxIWOjU4/RikS2KYU1BrbKgwDbtaNqHlr6BQsxBzi9bPXW357q8yKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2E11606A337
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 09:25:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52144606A338;
+	Mon,  7 Dec 2026 09:32:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TB5MXy/D
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796635526;
-	b=1yeKLEEWcY8puDJ9N0+vsNqrcZwH5PRXYtVT0UnVKGt0mgsCnrzFzq0BAzKXzWp8Ye0b
-	 CABsAcW6jmI5tkxH1Y+xLTKwUALheCOCo7LQ4XwfHL09oH/hUDyUobaklwY7f7nqkQnnt
-	 RKkA9qSqciSrOjM99PmFukF6yWvSPCsocs1jT5H8ga7uCAiGowrWOqYj8DPE/l/Am8J4n
-	 VZq5ni58yAH0rNo8fJuITxbdrXjWmoIiTgkoAWw8oRr0OvtkIDXZ3FRiFrytOzmijYtLq
-	 gZGefF4gg4Ko88tqS2NNv6/Hl9cVzJWHhkSvAmRdehvMQeb75UmSx0iMjV6ZxfOTSfA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796635526;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=CScVpnHssHjScHPZct4sKtrr2uDA16mPJopYbahRmaY=;
-	b=tu9lfCb4W7m0zCmqGwGb6BR3d0naXW24iU5Ph829MVlNp4tbCb0uhd+9/yRCrB9iZSQ5
-	 DE+ISs2IDPh/P/w0h+dOJ93jDzoFncqyCVEFe8zVl7tFYpRdWjV8innZR7ZcwS+VxE/xx
-	 T1/oXGrHyaWYw8YFfm1o57iad7fwHMRozEtJn44f5e0Pa+BlxZgl4qVAuFF+zGxeCGQMd
-	 AqTCzSp2VDKYtIfk7M/fG7GPPklN7Hmjckp47tzfLqxaTk5S7o8qv9aY900Bk6hQNh7/U
-	 1svGeAkXFd8Enedr1qmUCI2myESZz4Nnp3kCRirnjNRzNEgyGWCu39OlEsJYtU2Ko8Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C271F1F00936;
-	Mon,  7 Dec 2026 09:25:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fJdStcyh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35DD31F00A18;
+	Mon,  7 Dec 2026 09:31:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635526;
-	bh=CScVpnHssHjScHPZct4sKtrr2uDA16mPJopYbahRmaY=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=TB5MXy/DSG6IQudCP6M83/4kne4xI3dgbtCTdPMNbjRjKtO1U9JBINwcfLbAWu8MC
-	 kDOL3h1pjcxIofaGTbVv5RxpNMVDXjgDUQJPGsc9ErIjSFTK/rhgESWSUq6pm8zFsT
-	 O99rHj0+QjiU6mvdnXht+1JGoSdBWjvPs1EkDiWc0czYFpTlXc6Vry9JxDUVXOE2Ke
-	 Yo97IgeW4oCPk5J7HZtxetrNmdDVb7cuZ4wDG0pNFuEGfdmHxuZ9MvfOxLqEXyzr7+
-	 qS2Dq8Gaf6q1rfdy35QNn2B4zvYos7UaSbVoXO47CpKDbtzOnQiApqHwOyruc4f2w4
-	 T9F3lRcPJewMQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5262250BFC;
-	Mon,  7 Dec 2026 09:25:25 +0000 (UTC)
-From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Subject: [PATCH wireless 0/4] wifi: nxpwifi: check lengths reported by the
- firmware
-Date: Mon, 07 Dec 2026 17:25:24 +0800
-Message-Id: <20261207-nxpwifi-fw-lengths-v1-0-9204d8bafbe5@gmail.com>
+	s=k20260515; t=1796635926;
+	bh=6gKGtZWXuP+eiZVR+VCejUKY9zb2N7pZUw1BfnkIHio=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=fJdStcyh27e7q1A2ePItNKDMZ5uqIJi6YDhcapvcdbiCIDD8iOr4NebhXRRBm505e
+	 j0k4+Vw03oC33x/oGQBVAQoBcA4xsWXe+dPbTbXtg1SWkXAK8ymY0pNzdYNfLwSodS
+	 cEIkWSeoMjugIM2WD5vM324G5fndRnIdjKCYBm0cV0wSuPxCpGYzaEb5TijqwO9Vnq
+	 q+xLD0Z3fs7QUCNmzbY6T7PdS5qMUY1DTw/tn16GN0aROVGxAshbq+qLu0ia5uKDln
+	 SIWAX++YdnK+Ny8gl1zvywFqIHU40T+wE2uKqZII2r9cOoraASNpTNJDG9RrS1GkY4
+	 nV7EIgUNxN8fg==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Leon Romanovsky <leon@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev
+Subject: Re: [PATCH 17/17] PCI: Replace untrusted state with device trust
+In-Reply-To: <20261116144103.GU11319@unreal>
+References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
+ <20261105-device-trust-core-v1-17-1e536825b4eb@nvidia.com>
+ <yq5amrr8yldi.fsf@kernel.org> <20261116132046.GI2532299@ziepe.ca>
+ <20261116144103.GU11319@unreal>
+Date: Mon, 07 Dec 2026 15:01:52 +0530
+Message-ID: <yq5a33s9cu7r.fsf@kernel.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,56 +94,66 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIR7FmsC/22MwQ6CMBBEf4Xs2U0Kkhr9FeOhLVu6hlTSBUtC+
- HdbvXqcmTdvB6HEJHBrdkj0ZuFXLKE9NeCCiSMhDyVDpzrddkpj3ObMntFnnCiOSxAczn1/Vfr
- iHBGU45zI8/aV3iFzoolE4PFbZLVPckt1VtYaIbTJRBdq9cdeCTiODwCxVlCqAAAA
-X-Change-ID: 20261206-nxpwifi-fw-lengths-d3449067ccee
-To: Jeff Chen <jeff.chen_1@nxp.com>
-Cc: linux-wireless@vger.kernel.org, 
- Francesco Dolcini <francesco@dolcini.it>, 
- Maoyi Xie <maoyixie.tju@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796635524; l=1189;
- i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=m6ClqxmKPatvz6qx8o+Xn5GkYNLKIKWYWi+K3Wdey5A=;
- b=N1cXt0971+kcdOeFyx6J6AGS8331VTEU59bFuMj6Ogb2y5x/hbn2FN7TLj2tjvCxnhHvpbMWJ
- usf4YbZBMfsAkGtlu/4g5PPnLfQGMNWO94Co1WsyEKg+L4YZ87lPOMf
-X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
- pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
-X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
- auth_id=1755
-X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
-Reply-To: maoyixie.tju@gmail.com
+Content-Type: text/plain
 
-These patches add length checks to five command response handlers
-and to the BSS start event handler of nxpwifi. Patch 1 follows the
-mwifiex fix fbcdcc450c47. Patch 3 follows the mwifiex fix 3687d7d48070.
+Leon Romanovsky <leon@kernel.org> writes:
 
-Found with a CodeQL-based static analysis tool that we are developing.
-Each case was reproduced in a userspace harness under AddressSanitizer.
-Not tested on hardware. Compile-tested with W=1.
+> On Mon, Nov 16, 2026 at 09:20:46AM -0400, Jason Gunthorpe wrote:
+>> On Mon, Nov 16, 2026 at 06:38:25PM +0530, Aneesh Kumar K.V wrote:
+>> > > +static inline bool
+>> > > +pci_dev_default_is_restricted(const struct pci_dev *pdev)
+>> > > +{
+>> > > +	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
+>> > > +
+>> > > +	return policy == DEVICE_TRUST_POLICY_DISABLED ||
+>> > > +	       policy == DEVICE_TRUST_POLICY_ADVERSARY;
+>> > > +}
+>> > > +
+>> > 
+>> > Could you clarify how this series will work alongside device acceptance
+>> > and private-memory access?
+>> > 
+>> > In particular, what should callers of device_cc_accepted() use under
+>> > this model?
+>> 
+>> Who is calling device_cc_accepted? I thought we were keeping that
+>> internal to the DMA PI?
+>> 
+>> > My understanding is that trust describes the operating
+>> > policy, not TDISP acceptance or DMA access to private memory.
+>> 
+>> Right.
+>> 
+>> > Therefore,
+>> > neither FULL nor ADVERSARY alone indicates whether a device can access
+>> > private memory?
+>> 
+>> Right.
+>> 
+>> Once you turn on TDISP you effectively activate DMA, just like turning
+>> on the IOMMU.
+>> 
+>> Userspace then gets to choose how the rest of the system behavess. You
+>> can still run a strict viommu with an adversarial driver even if you
+>> enabled TDISP and can DMA to all memory.
+>> 
+>> I don't know if many people would choose that combination, but it is
+>> there.
+>> 
+>> > You also mention that once a trust level other than DISABLED is set, it
+>> > cannot be changed during the device's lifetime. If a device initially
+>> > operates in ADVERSARY mode and later attestation justifies FULL
+>> > operation, is that transition intentionally unsupported for the existing
+>> > device object? As documented, unbind/rebind and reset preserve the
+>> > committed level.
+>> 
+>> I think it should only be for the duration of a bound driver?
+>
+> For now, I decided to disallow state changes because the IOMMU may outlive the
+> bound device. Unbinding does not fully reset the device, so we must quiesce it
+> to ensure complete security.
+>
 
-I used an LLM to help write the harnesses and these patches.
+Can we allow this when the guest has no IOMMU and uses dma-direct instead?
 
----
-Maoyi Xie (4):
-      wifi: nxpwifi: validate GET_HW_SPEC TLV lengths before parsing
-      wifi: nxpwifi: handle command responses shorter than the fixed part
-      wifi: nxpwifi: validate scan response extents
-      wifi: nxpwifi: check the vendor TLV length in the BSS start event
-
- drivers/net/wireless/nxp/nxpwifi/scan.c      | 21 +++++++++++++++------
- drivers/net/wireless/nxp/nxpwifi/sta_cmd.c   | 18 +++++++++++++++---
- drivers/net/wireless/nxp/nxpwifi/uap_event.c |  3 +++
- 3 files changed, 33 insertions(+), 9 deletions(-)
----
-base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
-change-id: 20261206-nxpwifi-fw-lengths-d3449067ccee
-
-Best regards,
--- 
-Maoyi Xie <maoyixie.tju@gmail.com>
-
-
+-aneesh
