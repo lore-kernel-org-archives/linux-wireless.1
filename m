@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796680023;
-	b=1wQaisHA/Cx16O6xcDwVRQEEtZvo9Ht8dMfgZ6DVaFLMs8EMPOJ040jubHrhT9k9PV36
-	 ZEEpY8StcVwh7EY8yZraJVRPJjwNBCm76keCJAq130Cz7YPEC1XW00Bv1rjrZgd7R6mYe
-	 0RS7meMDvx+zNb02OsndHgOBjQFng1BXK1nam3++LE7+vbTX952pESpoAmLwIHUgB6zC1
-	 wf2FnlXhYE9KJAnpT4y4FIU8s1qbMEkddECTWSPBe8on9UmgTiNJ4xsH8CX4IrSU/cV5m
-	 nSnS7UeJ3rieI9UFmaS6wXKb7Qvzg2KQBTlib49oqvw6DvrjRaFE9FdPWnI8YUo9OQg==
+	t=1796680086;
+	b=5NXQZtTr+Zoy4QomFeU8RglGIZCJtk/G6Akji7jrR/Ll+HZJpB1g/jDiZxSyaOcGgKsK
+	 gwgjLDk81fXoviKimBsQow7dnG/vkpGofPOFcKcX1Mfuj3Wk7KSxmwMHA2L4prNDVE/XO
+	 XQctDCioc4K2i6DmJiYZB5EBZmVueSaUncjG97AFt8aeE90VgfqO6XBuURESoPyfPfSOv
+	 NSzblpFCjCaFazszp6CFkMOzyJzvNfusgJZsN54Lhk27+7novUQhHjbWAMcVi9s0hvGz6
+	 +azLX1+L07dYASlY298//kh3Q7BDYwM7KcXlehkgT5eNzekOqRHL24VhM2BQ6uIAaWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796680023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796680086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Zo1dHmHtBtsMHSI54F/+7Q2WBxbbD76ZM40iw+gosDY=;
-	b=clIyhctkYzmpGjI+X6QsYW+OIgDFX7CCsCOJQMgvE+xScCSlTCtwuXs4885bIKxUUz0+
-	 DPfPTkT2bn+jXktjYVAkwxINt1uaHXWF1Zb68Y11acJCEHFMQLo5ZazuJMAH+gOutvJBd
-	 gBSxnFiJrewGF7wmqDysmQFXtCpfWS3YWW1+DrUFc7qcqVe0M8li5JkHdyoaoAxPfpd4Q
-	 o8+5vCogSLrOsgiIJ6umc+VM1aydtfGpKQjdB6jo8Nz8G706KWJsYc0f4A/A2uN59Shg7
-	 8pPjKCncnQXg8z49Kh04eqxTFyyC5y/lS16fdx7LyKmhlfb5/iZ6QqB60lWObDhJVNQ==
+	bh=tL9nQ1r6xsrYdhjfyy+35ddcS6YivgU5uM5BZVikIdg=;
+	b=UFEUE8g67aVyT91YyZMw/WzjEDmyugcI577k2nPzgfPW/GxJLumCX3kx+nNq//RX5BJQ
+	 OJAHnEyRib46x0P4bTZoMDGhlzGkDQ+31/pvHIKiPcv2mixicCS6u2p3e6NQnC6M3niZC
+	 ypU2vCNHjAmKvp28SOzb4672D2q1mBuyt0T3F/oeZyluiLEeBFNHf6GaxQuVuyL6zvcdO
+	 L0dprZVNExExt+svNAOkhSjzJRGqmdKPUnsHdsJWpFLRzTzXMhtPLSpMsa7yl1dUZHJ8x
+	 J/FAhxbLb+H4Tfv6R5kzcw8UTg22LYl0yL18uvxRM03j2l6MkklI0AHVfnWCcoBcuIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8utlPRv;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+IXMqTN;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC0A606A6AF
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 21:47:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC0A606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94879606A335
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 21:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94879606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8utlPRv
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4b79502c27aso37531575e9.1
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 13:47:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W+IXMqTN
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so26129575e9.1
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 13:48:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796680020; x=1797284820; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796680084; x=1797284884; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :references:cc:to:from:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Zo1dHmHtBtsMHSI54F/+7Q2WBxbbD76ZM40iw+gosDY=;
-        b=w8utlPRvMXB2U0EdQAtXXN6byG7h/CO3G0UlCHCKZ26G3CCIe2+3G0iKHgXSU6JXsx
-         eN7Wy97z3OxF1eqlL7XcjkkZCwLHYKQeFSGlRnJCImusTuUzLurgXVPmpeN0chuOp5Bf
-         InitCWPwsZONDXAYvn2+dxfSf8DzKNQ7RPOULUgR8MWqb1bmLllHbhzmuoNuzqPbN9ZM
-         lawQRTAPM01QGEVPypYrNA294XiSUWG0Ff7w3DC6mF/m7CWjKl0f3avLwEmGoAH1ZNLD
-         kQDobzxsC6c+0VYF3Eqpz7J0JMSIg2dkh7J56grlYfMGLE6GbFfiFXJi+xZ2+LD8r0F2
-         fTQw==
+        bh=tL9nQ1r6xsrYdhjfyy+35ddcS6YivgU5uM5BZVikIdg=;
+        b=W+IXMqTNrvrvfhA8+u6wEGw56NdafiYkN9J+rmoQ3cUxVZgKCyx9la5vF5qD4r1U9J
+         A8DPJbOJYdTGaDJPRhGJBZTmv+1hsTyKmABBqJPSViJIEA0R5jAVfQYtf2kprv7/7dCk
+         xnyUGW9rdyWulyd9xy0oSsIrSuJ3aS6MRxAKGml1X332DasRnrdKhkhPQs0A0/B1plLy
+         agI0fpvqZAWPz6j/4MZZ3WbFQ3+4ylmM0CHJ43TRy+GtXZ/j0fKEtIDrzS2fC4p4uJyF
+         goJlwoEaSbyQiIUnzVscVdKKLBgcd+Lq+/aSkFqGaIPcxeDM9ee0K1cjMABi9//TLvQn
+         /0ow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796680020; x=1797284820;
+        d=1e100.net; s=20260707; t=1796680084; x=1797284884;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :references:cc:to:from:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Zo1dHmHtBtsMHSI54F/+7Q2WBxbbD76ZM40iw+gosDY=;
-        b=wAUm/20T4B8P9KsXhSIA7LP9xZg1qgsHJxTfSRvZxqoB3kXEPhhCjCBLh9FuZQgXoz
-         yKtMJNWa6+/a/utiaK7Pezyk4M5IbkK/YRyCEPyNK/myOkzexVrnFVf1LSFjEmI/C3JH
-         FPort6+XiYH1K6ASSfXbPaSawbGUbg+1UUDCrA/YXFdjZ4WPERFL4/HKUkrg7cuNBXow
-         3O5zlSpt+Yd8luZT/AEeAfY+o3zSI4OdZKUOCJSKPW+n92/p0a389fL8/CRcr2iZWGi0
-         s3mlvREoruCsZsTRgGh8pyYX+wwcpVilS6fvo/Km/p+5G2zFq+8ueel3LJ/9Mupajuyi
-         wUmA==
-X-Gm-Message-State: APuU4Z+yn9mqSfbuBqbr3vNhRrCzNumHCszcfQsvifuN1ZiLOwUE8SxX
-	r8xqxl9Rv7xuYBwrxIgElHlO9DOsWVhtQ+TX2okvCNzAwl9A0nESga5ucsKa+g==
-X-Gm-Gg: AZFdTZePZwRVfIwxdkKGe+IzXUShyRhkvoRlpHXKSrF7OEkJY5AFwB6oFWO0BewfhBk
-	gVx2Eq9qbxnRB6dy88UH+VUnYauPSkpO0LZF45n/cisJv6KXGMyxtWr23grs9scHGIYjAvsG42y
-	o/EQsigFZTwLwof8senWb5u2UxU9jHS14kodiaUPt1nvn3/17jksDSoydR6VoaluE68EQ0xL+c/
-	8uk+PpZitgihhVk4M232Ve80CiMDybxVlSbW+i8sF/gZkWHsg9W1fJKrl7WUshUApqSZ4vIqIRc
-	9dCQTMdU5+vYh5EikurmTVtYMp2tkl/s6plkgQ3zIPGQ2I+tkTSFbmgZOinM0Nbc7Cw47GPbEKR
-	BhXOjPxy7Ld3m8E/fh7LNXEq/XT8rBVIY9qd3Ovj3ZcJULGl6+DLbLehayoNaF+m+ayF9h1DEz7
-	sKv7kN4hwOVz0YksXRmKkRPxLxEqy23ESCaCBl8tdv6xyVU4uvpSuJwnHvA1nSuvNwgWH+dDXvL
-	dpn+/KvB62hWiiDf1O80iHrpGGF9CpoB6n7sT/uM2DsmTTPmW7kqxP2FbmeJaRM88LjphX81gj4
-	X7Ac0EktI3So36tbWBwgm+zo2NXOU+30voHgOg==
-X-Received: by 2002:a05:600c:46d1:b0:4a1:e6a9:4086 with SMTP id 5b1f17b1804b1-4bc089de4f9mr759855e9.0.1796680020126;
-        Mon, 07 Dec 2026 13:47:00 -0800 (PST)
+        bh=tL9nQ1r6xsrYdhjfyy+35ddcS6YivgU5uM5BZVikIdg=;
+        b=lFo284yShGGubhdRePYTvXH18+TFW7qheoPLXqhjJ+EHurzb9bUGOSIaTU7v8XZtXY
+         Of3oSgZDEqHxfIJUYVrb4aa4iKf3hxtOv/16TkK+MW1vzBc7Gx/eDsC5KFBPPXyirQl5
+         0RRsd7KXvfsNxf+4XdI459k36W7dHCQgETJXJHsHuZ3LEDIXT5KJLFRGgXamy1NTnvIy
+         yCTbRZEZz+u8PiIB8xfydlsDo+Wn+USxeaE1QvOsk1lDJwfmRtx5EjIg/5R2SEbRSLVe
+         pQp+PCo1lApWqCgjDwaGtA7KDqewQ/QBiGWb5tF2UvJIvt1EUqFYcHxT0G52EH7DXjHS
+         cEug==
+X-Gm-Message-State: APuU4Z8a535W+DAOFTFN7C0ZyqN/D7yAr3rFJDQ4hhMl7c5xSSmcBJU5
+	/E65eHGDRJUyLMNMuI1Tn1t9Vs7UrruI2HIozlWisq/SwHinq/S3CR5qBAXdcQ==
+X-Gm-Gg: AZFdTZcfe8VC+ftiOQPd7SYtUc4Mqa4FCGMdAO4XKCuejKjMw8rFJWoSOnqkN6wIDVT
+	xabY/jDkOFuzWt+bm34TFmE+MNlLJoOXanoC2ZWMNuRS2tDBC4e0w/gbLOj81UmIcrJFVl0xVRS
+	4R+7Kkfe9GpOWNb2A4vgp9rIRyIcgryP/VVtfM8zaDkqGsRsAah88ZsgXMlOrzpE0U/aLhOBkkW
+	bz6PQV44olNHbeuOCXF4z2BmDF1tvwwu4YE6pn+CZYdNH5ftVrCRNGN7rUq1B3KVkTacdhoRpk5
+	HH2mVbsibSHSSh5NOStq0otogHkX+f9ZwVw0MG7wHg6V06mbVvgJ3TYOS2odI/Q9z8wBTqaBfyH
+	NlFhHWk+UUAchFNRwX4cUg9DvjIEcnNk/z6Pxw3j2C8SsLGG3nI+SQePUwLZ1jYzrNlECCURbID
+	ofer2CwmZmSmxl/1ehDO9g+guYimMhc0QyVINzCCwy3KxNX7DThnD4ZVWJgX2Zd+XgjgrNbmMFo
+	/Z/DSjVk6fjwQUCyypSY3WbPyXmn8DUhhUgvA5U7atGx/U+w+y7PymeRWaNSGsFNPCyzwUaK7n+
+	25OEM3V9uDjJQAcmeIe0a06amSy/T+Mbw/1v
+X-Received: by 2002:a05:600c:1f91:b0:4bb:6c5e:b006 with SMTP id 5b1f17b1804b1-4bbeb6ee0bamr256762745e9.3.1796680083978;
+        Mon, 07 Dec 2026 13:48:03 -0800 (PST)
 Received: from [192.168.1.50] ([188.27.124.101])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d174fe6fc7sm29159364f8f.57.2026.12.07.13.46.58
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06b4de3asm18565145e9.0.2026.12.07.13.48.02
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 13:46:58 -0800 (PST)
-Message-ID: <d0bd7d5c-7bec-4900-870c-d913cd2dbbe1@gmail.com>
-Date: Mon, 7 Dec 2026 23:46:57 +0200
+        Mon, 07 Dec 2026 13:48:02 -0800 (PST)
+Message-ID: <b5533abc-7288-4c98-817b-303c700f7779@gmail.com>
+Date: Mon, 7 Dec 2026 23:48:01 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,8 +90,8 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH rtw-next v2 2/5] wifi: rtw88: Pass TX descriptor to
- rtw_tx_fill_tx_desc()
+Subject: [PATCH rtw-next v2 3/5] wifi: rtw88: pci: Introduce struct
+ rtw_pci_gen
 From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
 Cc: Ping-Ke Shih <pkshih@realtek.com>
@@ -101,358 +101,624 @@ In-Reply-To: <a3e4d1f4-5376-4cd2-b000-06cd9b91c9a7@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-The current code assumes the TX descriptor is in the same buffer as
-the 802.11 frame, but that's not true for the RTL8821AE. It uses an
-older design which keeps the TX descriptor in the TX ring.
+Move a few functions into a new struct rtw_pci_gen in order to add
+support for RTL8821AE and RTL8812AE. That is an older generation of
+chips which handle the PCI communications differently.
 
-In order to support the RTL8821AE (PCIe) give rtw_tx_fill_tx_desc() a
-pointer to struct rtw_tx_desc instead of struct sk_buff.
-
-Also pass the TX descriptor to rtw_tx_fill_txdesc_checksum() as
-pointer to struct rtw_tx_desc instead of u8.
+In rtw_pci_init_rx_ring() initialise all members of rx_ring->r before
+the loop because the other generation's reset_rx_desc function will
+need the ring length.
 
 Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 ---
 v2:
- - No change.
+ - Add reset_trx_ring member to struct rtw_pci_gen
+ - Make pci_info pointer const
+ - Don't add empty line in __rtw_pci_flush_queues()
+ - Add second paragraph to the commit message
+ - Delete clkreq_set and aspm_set from struct rtw_pci_get. Add
+   dbi_read8 and dbi_write8 instead and use the existing
+   rtw_pci_aspm_set() and rtw_pci_clkreq_set() functions.
 ---
- drivers/net/wireless/realtek/rtw88/fw.c       |  4 ++--
- drivers/net/wireless/realtek/rtw88/main.h     |  3 ++-
- drivers/net/wireless/realtek/rtw88/pci.c      |  4 ++--
- drivers/net/wireless/realtek/rtw88/rtw8723b.c |  2 +-
- drivers/net/wireless/realtek/rtw88/rtw8723x.c |  2 +-
- drivers/net/wireless/realtek/rtw88/rtw8723x.h |  4 ++--
- drivers/net/wireless/realtek/rtw88/rtw8812a.c |  2 +-
- drivers/net/wireless/realtek/rtw88/rtw8814a.c |  2 +-
- drivers/net/wireless/realtek/rtw88/rtw8821a.c |  2 +-
- drivers/net/wireless/realtek/rtw88/rtw8821c.c |  2 +-
- drivers/net/wireless/realtek/rtw88/rtw8822b.c |  2 +-
- drivers/net/wireless/realtek/rtw88/rtw8822c.c |  2 +-
- drivers/net/wireless/realtek/rtw88/sdio.c     |  4 ++--
- drivers/net/wireless/realtek/rtw88/tx.c       |  4 ++--
- drivers/net/wireless/realtek/rtw88/tx.h       | 10 +++++-----
- drivers/net/wireless/realtek/rtw88/usb.c      | 17 +++++++++--------
- 16 files changed, 34 insertions(+), 32 deletions(-)
+ drivers/net/wireless/realtek/rtw88/pci.c      | 132 ++++++++++++------
+ drivers/net/wireless/realtek/rtw88/pci.h      |  36 +++++
+ .../net/wireless/realtek/rtw88/rtw8723de.c    |   7 +-
+ .../net/wireless/realtek/rtw88/rtw8814ae.c    |   7 +-
+ .../net/wireless/realtek/rtw88/rtw8821ce.c    |   9 +-
+ .../net/wireless/realtek/rtw88/rtw8822be.c    |   7 +-
+ .../net/wireless/realtek/rtw88/rtw8822ce.c    |   9 +-
+ 7 files changed, 159 insertions(+), 48 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
-index f13c68e622e7..616ac15f46a2 100644
---- a/drivers/net/wireless/realtek/rtw88/fw.c
-+++ b/drivers/net/wireless/realtek/rtw88/fw.c
-@@ -1311,12 +1311,12 @@ static void rtw_fill_rsvd_page_desc(struct rtw_dev *rtwdev, struct sk_buff *skb,
- {
- 	struct rtw_tx_pkt_info pkt_info = {0};
- 	const struct rtw_chip_info *chip = rtwdev->chip;
--	u8 *pkt_desc;
-+	struct rtw_tx_desc *pkt_desc;
- 
- 	rtw_tx_rsvd_page_pkt_info_update(rtwdev, &pkt_info, skb, type);
- 	pkt_desc = skb_push(skb, chip->tx_pkt_desc_sz);
- 	memset(pkt_desc, 0, chip->tx_pkt_desc_sz);
--	rtw_tx_fill_tx_desc(rtwdev, &pkt_info, skb);
-+	rtw_tx_fill_tx_desc(rtwdev, &pkt_info, pkt_desc);
- }
- 
- static inline u8 rtw_len_to_page(unsigned int len, u16 page_size)
-diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
-index f10733ddfd76..bd97224a67e5 100644
---- a/drivers/net/wireless/realtek/rtw88/main.h
-+++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -51,6 +51,7 @@ extern const struct ieee80211_ops rtw_ops;
- 
- struct rtw_dev;
- struct rtw_debugfs;
-+struct rtw_tx_desc;
- 
- enum rtw_hci_type {
- 	RTW_HCI_TYPE_PCIE,
-@@ -915,7 +916,7 @@ struct rtw_chip_ops {
- 	/* for USB/SDIO only */
- 	void (*fill_txdesc_checksum)(struct rtw_dev *rtwdev,
- 				     struct rtw_tx_pkt_info *pkt_info,
--				     u8 *txdesc);
-+				     struct rtw_tx_desc *txdesc);
- 
- 	/* for coex */
- 	void (*coex_set_init)(struct rtw_dev *rtwdev);
 diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index f030cf0ab55f..8da1b4f7964b 100644
+index 8da1b4f7964b..b081f379e9c0 100644
 --- a/drivers/net/wireless/realtek/rtw88/pci.c
 +++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -832,7 +832,7 @@ static int rtw_pci_tx_write_data(struct rtw_dev *rtwdev,
- 	u32 tx_buf_desc_sz = chip->tx_buf_desc_sz;
- 	u32 size;
- 	u32 psb_len;
--	u8 *pkt_desc;
-+	struct rtw_tx_desc *pkt_desc;
- 	struct rtw_pci_tx_buffer_desc *buf_desc;
- 
- 	ring = &rtwpci->tx_rings[queue];
-@@ -847,7 +847,7 @@ static int rtw_pci_tx_write_data(struct rtw_dev *rtwdev,
- 	pkt_desc = skb_push(skb, chip->tx_pkt_desc_sz);
- 	memset(pkt_desc, 0, tx_pkt_desc_sz);
- 	pkt_info->qsel = rtw_pci_get_tx_qsel(skb, queue);
--	rtw_tx_fill_tx_desc(rtwdev, pkt_info, skb);
-+	rtw_tx_fill_tx_desc(rtwdev, pkt_info, pkt_desc);
- 	dma = dma_map_single(&rtwpci->pdev->dev, skb->data, skb->len,
- 			     DMA_TO_DEVICE);
- 	if (dma_mapping_error(&rtwpci->pdev->dev, dma))
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723b.c b/drivers/net/wireless/realtek/rtw88/rtw8723b.c
-index 19bb9fd7417b..3a34f2dd8a82 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8723b.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8723b.c
-@@ -2336,7 +2336,7 @@ static void rtw8723b_cfg_ldo25(struct rtw_dev *rtwdev, bool enable)
- 
- static void rtw8723b_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
--					  u8 *txdesc)
-+					  struct rtw_tx_desc *txdesc)
+@@ -254,6 +254,8 @@ static int rtw_pci_init_rx_ring(struct rtw_dev *rtwdev,
+ 				struct rtw_pci_rx_ring *rx_ring,
+ 				u8 desc_size, u32 len)
  {
- 	/* Unlike the shared 8723x helper, the checksum is not inverted here. */
- 	fill_txdesc_checksum_common(txdesc, 16);
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723x.c b/drivers/net/wireless/realtek/rtw88/rtw8723x.c
-index b305be1fcebd..5a7bf7959761 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8723x.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8723x.c
-@@ -678,7 +678,7 @@ void __rtw8723x_pwrtrack_set_xtal(struct rtw_dev *rtwdev, u8 therm_path,
- static
- void __rtw8723x_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 				     struct rtw_tx_pkt_info *pkt_info,
--				     u8 *txdesc)
-+				     struct rtw_tx_desc *txdesc)
- {
- 	size_t words = 32 / 2; /* calculate the first 32 bytes (16 words) */
- 	__le16 chksum = 0;
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723x.h b/drivers/net/wireless/realtek/rtw88/rtw8723x.h
-index a8d42ea9a4f1..b7bd63bc1e09 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8723x.h
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8723x.h
-@@ -154,7 +154,7 @@ struct rtw8723x_common {
- 	void (*coex_cfg_init)(struct rtw_dev *rtwdev);
- 	void (*fill_txdesc_checksum)(struct rtw_dev *rtwdev,
- 				     struct rtw_tx_pkt_info *pkt_info,
--				     u8 *txdesc);
-+				     struct rtw_tx_desc *txdesc);
- 	void (*debug_txpwr_limit)(struct rtw_dev *rtwdev,
- 				  struct rtw_txpwr_idx *table,
- 				  int tx_path_count);
-@@ -511,7 +511,7 @@ static inline void rtw8723x_coex_cfg_init(struct rtw_dev *rtwdev)
- static inline
- void rtw8723x_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 				   struct rtw_tx_pkt_info *pkt_info,
--				   u8 *txdesc)
-+				   struct rtw_tx_desc *txdesc)
- {
- 	rtw8723x_common.fill_txdesc_checksum(rtwdev, pkt_info, txdesc);
- }
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8812a.c b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-index 9f275d8d09ec..2ae60cfd99ad 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8812a.c
-@@ -894,7 +894,7 @@ static void rtw8812a_led_set(struct led_classdev *led,
++	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	struct pci_dev *pdev = to_pci_dev(rtwdev->dev);
+ 	struct sk_buff *skb = NULL;
+ 	dma_addr_t dma;
+@@ -269,6 +271,11 @@ static int rtw_pci_init_rx_ring(struct rtw_dev *rtwdev,
+ 		return -ENOMEM;
+ 	}
+ 	rx_ring->r.head = head;
++	rx_ring->r.dma = dma;
++	rx_ring->r.len = len;
++	rx_ring->r.desc_size = desc_size;
++	rx_ring->r.wp = 0;
++	rx_ring->r.rp = 0;
  
- static void rtw8812a_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
--					  u8 *txdesc)
-+					  struct rtw_tx_desc *txdesc)
+ 	for (i = 0; i < len; i++) {
+ 		skb = dev_alloc_skb(buf_sz);
+@@ -280,7 +287,7 @@ static int rtw_pci_init_rx_ring(struct rtw_dev *rtwdev,
+ 
+ 		memset(skb->data, 0, buf_sz);
+ 		rx_ring->buf[i] = skb;
+-		ret = rtw_pci_reset_rx_desc(rtwdev, skb, rx_ring, i, desc_size);
++		ret = pci_gen->reset_rx_desc(rtwdev, skb, rx_ring, i, desc_size);
+ 		if (ret) {
+ 			allocated = i;
+ 			dev_kfree_skb_any(skb);
+@@ -288,12 +295,6 @@ static int rtw_pci_init_rx_ring(struct rtw_dev *rtwdev,
+ 		}
+ 	}
+ 
+-	rx_ring->r.dma = dma;
+-	rx_ring->r.len = len;
+-	rx_ring->r.desc_size = desc_size;
+-	rx_ring->r.wp = 0;
+-	rx_ring->r.rp = 0;
+-
+ 	return 0;
+ 
+ err_out:
+@@ -318,6 +319,7 @@ static int rtw_pci_init_rx_ring(struct rtw_dev *rtwdev,
+ static int rtw_pci_init_trx_ring(struct rtw_dev *rtwdev)
  {
- 	fill_txdesc_checksum_common(txdesc, 16);
- }
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8814a.c b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-index 8e350580c263..f0ea2c34189a 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8814a.c
-@@ -2094,7 +2094,7 @@ static void rtw8814a_cfo_track(struct rtw_dev *rtwdev)
- 
- static void rtw8814a_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
--					  u8 *txdesc)
-+					  struct rtw_tx_desc *txdesc)
- {
- 	size_t words = 32 / 2; /* calculate the first 32 bytes (16 words) */
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821a.c b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-index a5720e83fa8c..16f3aaa97723 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
-@@ -741,7 +741,7 @@ static void rtw8821a_led_set(struct led_classdev *led,
- 
- static void rtw8821a_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
--					  u8 *txdesc)
-+					  struct rtw_tx_desc *txdesc)
- {
- 	fill_txdesc_checksum_common(txdesc, 16);
- }
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821c.c b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-index 83ac6b732e80..e1e44adbf75e 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-@@ -1230,7 +1230,7 @@ static void rtw8821c_led_set(struct led_classdev *led,
- 
- static void rtw8821c_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
--					  u8 *txdesc)
-+					  struct rtw_tx_desc *txdesc)
- {
- 	fill_txdesc_checksum_common(txdesc, 16);
- }
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822b.c b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-index cb05891c1627..7c178ed63f45 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-@@ -1599,7 +1599,7 @@ static void rtw8822b_led_set(struct led_classdev *led,
- 
- static void rtw8822b_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
--					  u8 *txdesc)
-+					  struct rtw_tx_desc *txdesc)
- {
- 	size_t words = 32 / 2; /* calculate the first 32 bytes (16 words) */
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.c b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-index a224a30bbea3..cd2b29c6ad39 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-@@ -4475,7 +4475,7 @@ static void rtw8822c_led_set(struct led_classdev *led,
- 
- static void rtw8822c_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					  struct rtw_tx_pkt_info *pkt_info,
--					  u8 *txdesc)
-+					  struct rtw_tx_desc *txdesc)
- {
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	struct rtw_pci_tx_ring *tx_ring;
+ 	struct rtw_pci_rx_ring *rx_ring;
  	const struct rtw_chip_info *chip = rtwdev->chip;
- 	size_t words;
-diff --git a/drivers/net/wireless/realtek/rtw88/sdio.c b/drivers/net/wireless/realtek/rtw88/sdio.c
-index b1a04e8f2a1f..9d7ead61f0ae 100644
---- a/drivers/net/wireless/realtek/rtw88/sdio.c
-+++ b/drivers/net/wireless/realtek/rtw88/sdio.c
-@@ -1232,8 +1232,8 @@ static void rtw_sdio_tx_skb_prepare(struct rtw_dev *rtwdev,
- {
- 	const struct rtw_chip_info *chip = rtwdev->chip;
- 	unsigned long data_addr, aligned_addr;
-+	struct rtw_tx_desc *pkt_desc;
- 	size_t offset;
--	u8 *pkt_desc;
- 
- 	pkt_desc = skb_push(skb, chip->tx_pkt_desc_sz);
- 
-@@ -1259,7 +1259,7 @@ static void rtw_sdio_tx_skb_prepare(struct rtw_dev *rtwdev,
- 
- 	pkt_info->qsel = rtw_sdio_get_tx_qsel(rtwdev, skb, queue);
- 
--	rtw_tx_fill_tx_desc(rtwdev, pkt_info, skb);
-+	rtw_tx_fill_tx_desc(rtwdev, pkt_info, pkt_desc);
- 	rtw_tx_fill_txdesc_checksum(rtwdev, pkt_info, pkt_desc);
+@@ -331,7 +333,7 @@ static int rtw_pci_init_trx_ring(struct rtw_dev *rtwdev)
+ 	for (i = 0; i < RTK_MAX_TX_QUEUE_NUM; i++) {
+ 		tx_ring = &rtwpci->tx_rings[i];
+ 		len = max_num_of_tx_queue(i);
+-		ret = rtw_pci_init_tx_ring(rtwdev, tx_ring, tx_desc_size, len);
++		ret = pci_gen->init_tx_ring(rtwdev, tx_ring, tx_desc_size, len);
+ 		if (ret)
+ 			goto out;
+ 	}
+@@ -527,7 +529,7 @@ static void rtw_pci_dma_reset(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci)
+ 	rtwpci->rx_tag = 0;
  }
  
-diff --git a/drivers/net/wireless/realtek/rtw88/tx.c b/drivers/net/wireless/realtek/rtw88/tx.c
-index b2d800535d0e..b4170979c25d 100644
---- a/drivers/net/wireless/realtek/rtw88/tx.c
-+++ b/drivers/net/wireless/realtek/rtw88/tx.c
-@@ -35,9 +35,9 @@ void rtw_tx_stats(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
+-static int rtw_pci_setup(struct rtw_dev *rtwdev)
++static int rtw_pci_reset(struct rtw_dev *rtwdev)
+ {
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
+ 
+@@ -537,12 +539,21 @@ static int rtw_pci_setup(struct rtw_dev *rtwdev)
+ 	return 0;
  }
  
- void rtw_tx_fill_tx_desc(struct rtw_dev *rtwdev,
--			 struct rtw_tx_pkt_info *pkt_info, struct sk_buff *skb)
-+			 struct rtw_tx_pkt_info *pkt_info,
-+			 struct rtw_tx_desc *tx_desc)
++static int rtw_pci_setup(struct rtw_dev *rtwdev)
++{
++	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
++
++	return pci_gen->reset(rtwdev);
++}
++
+ static void rtw_pci_dma_release(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci)
  {
--	struct rtw_tx_desc *tx_desc = (struct rtw_tx_desc *)skb->data;
- 	bool more_data = false;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	struct rtw_pci_tx_ring *tx_ring;
+ 	enum rtw_tx_queue_type queue;
  
- 	if (pkt_info->qsel == TX_DESC_QSEL_HIGH)
-diff --git a/drivers/net/wireless/realtek/rtw88/tx.h b/drivers/net/wireless/realtek/rtw88/tx.h
-index f5f14d2610a7..2ed509c4f782 100644
---- a/drivers/net/wireless/realtek/rtw88/tx.h
-+++ b/drivers/net/wireless/realtek/rtw88/tx.h
-@@ -100,7 +100,8 @@ void rtw_tx_pkt_info_update(struct rtw_dev *rtwdev,
- 			    struct ieee80211_sta *sta,
- 			    struct sk_buff *skb);
- void rtw_tx_fill_tx_desc(struct rtw_dev *rtwdev,
--			 struct rtw_tx_pkt_info *pkt_info, struct sk_buff *skb);
-+			 struct rtw_tx_pkt_info *pkt_info,
-+			 struct rtw_tx_desc *tx_desc);
- void rtw_tx_report_purge(struct rtw_dev *rtwdev);
- void rtw_tx_report_enqueue(struct rtw_dev *rtwdev, struct sk_buff *skb, u8 sn);
- void rtw_tx_report_handle(struct rtw_dev *rtwdev, struct sk_buff *skb, int src);
-@@ -122,11 +123,10 @@ enum rtw_tx_queue_type rtw_tx_queue_mapping(struct sk_buff *skb);
- bool rtw_tx_bmc_use_hiq(struct rtw_dev *rtwdev, struct sk_buff *skb);
- 
- static inline
--void fill_txdesc_checksum_common(u8 *txdesc, size_t words)
-+void fill_txdesc_checksum_common(struct rtw_tx_desc *tx_desc, size_t words)
- {
- 	__le16 chksum = 0;
--	__le16 *data = (__le16 *)(txdesc);
--	struct rtw_tx_desc *tx_desc = (struct rtw_tx_desc *)txdesc;
-+	__le16 *data = (__le16 *)(tx_desc);
- 
- 	le32p_replace_bits(&tx_desc->w7, 0, RTW_TX_DESC_W7_TXDESC_CHECKSUM);
- 
-@@ -139,7 +139,7 @@ void fill_txdesc_checksum_common(u8 *txdesc, size_t words)
- 
- static inline void rtw_tx_fill_txdesc_checksum(struct rtw_dev *rtwdev,
- 					       struct rtw_tx_pkt_info *pkt_info,
--					       u8 *txdesc)
-+					       struct rtw_tx_desc *txdesc)
- {
- 	const struct rtw_chip_info *chip = rtwdev->chip;
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
-index 47d2f6805f77..87f01161ebbf 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.c
-+++ b/drivers/net/wireless/realtek/rtw88/usb.c
-@@ -36,7 +36,7 @@ static void rtw_usb_fill_tx_checksum(struct rtw_usb *rtwusb,
- 
- 	le32p_replace_bits(&tx_desc->w7, agg_num, RTW_TX_DESC_W7_DMA_TXAGG_NUM);
- 	pkt_info.pkt_offset = le32_get_bits(tx_desc->w1, RTW_TX_DESC_W1_PKT_OFFSET);
--	rtw_tx_fill_txdesc_checksum(rtwdev, &pkt_info, skb->data);
-+	rtw_tx_fill_txdesc_checksum(rtwdev, &pkt_info, tx_desc);
+-	rtw_pci_reset_trx_ring(rtwdev);
++	pci_gen->reset_trx_ring(rtwdev);
+ 	for (queue = 0; queue < RTK_MAX_TX_QUEUE_NUM; queue++) {
+ 		tx_ring = &rtwpci->tx_rings[queue];
+ 		rtw_pci_free_tx_ring_skbs(rtwdev, tx_ring);
+@@ -731,7 +742,7 @@ static u32 __pci_get_hw_tx_ring_rp(struct rtw_dev *rtwdev, u8 pci_q)
+ 	return FIELD_GET(TRX_BD_IDX_MASK, bd_idx);
  }
  
- static void rtw_usb_reg_sec(struct rtw_dev *rtwdev, u32 addr, __le32 *data)
-@@ -562,6 +562,7 @@ static int rtw_usb_write_data(struct rtw_dev *rtwdev,
- 			      u8 *buf, bool sync)
+-static void __pci_flush_queue(struct rtw_dev *rtwdev, u8 pci_q, bool drop)
++static void rtw_pci_flush_queue(struct rtw_dev *rtwdev, u8 pci_q, bool drop)
  {
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
+ 	struct rtw_pci_tx_ring *ring = &rtwpci->tx_rings[pci_q];
+@@ -759,6 +770,8 @@ static void __pci_flush_queue(struct rtw_dev *rtwdev, u8 pci_q, bool drop)
+ static void __rtw_pci_flush_queues(struct rtw_dev *rtwdev, u32 pci_queues,
+ 				   bool drop)
+ {
++	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	u8 q;
+ 
+ 	for (q = 0; q < RTK_MAX_TX_QUEUE_NUM; q++) {
+@@ -768,7 +781,7 @@ static void __rtw_pci_flush_queues(struct rtw_dev *rtwdev, u32 pci_queues,
+ 			continue;
+ 
+ 		if (pci_queues & BIT(q))
+-			__pci_flush_queue(rtwdev, q, drop);
++			pci_gen->flush_queue(rtwdev, q, drop);
+ 	}
+ }
+ 
+@@ -811,11 +824,12 @@ static void rtw_pci_tx_kick_off_queue(struct rtw_dev *rtwdev,
+ static void rtw_pci_tx_kick_off(struct rtw_dev *rtwdev)
+ {
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	enum rtw_tx_queue_type queue;
+ 
+ 	for (queue = 0; queue < RTK_MAX_TX_QUEUE_NUM; queue++)
+ 		if (test_and_clear_bit(queue, rtwpci->tx_queued))
+-			rtw_pci_tx_kick_off_queue(rtwdev, queue);
++			pci_gen->tx_kick_off_queue(rtwdev, queue);
+ }
+ 
+ static int rtw_pci_tx_write_data(struct rtw_dev *rtwdev,
+@@ -888,28 +902,32 @@ static int rtw_pci_tx_write_data(struct rtw_dev *rtwdev,
+ 	return 0;
+ }
+ 
++static void rtw_pci_kick_beacon_queue(struct rtw_dev *rtwdev)
++{
++	rtw_write8_set(rtwdev, RTK_PCI_TXBD_BCN_WORK, BIT_PCI_BCNQ_FLAG);
++}
++
+ static int rtw_pci_write_data_rsvd_page(struct rtw_dev *rtwdev, u8 *buf,
+ 					u32 size)
+ {
+-	struct sk_buff *skb;
++	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	struct rtw_tx_pkt_info pkt_info = {0};
+-	u8 reg_bcn_work;
++	struct sk_buff *skb;
+ 	int ret;
+ 
+ 	skb = rtw_tx_write_data_rsvd_page_get(rtwdev, &pkt_info, buf, size);
+ 	if (!skb)
+ 		return -ENOMEM;
+ 
+-	ret = rtw_pci_tx_write_data(rtwdev, &pkt_info, skb, RTW_TX_QUEUE_BCN);
++	ret = pci_gen->tx_write_data(rtwdev, &pkt_info, skb, RTW_TX_QUEUE_BCN);
+ 	if (ret) {
+ 		rtw_err(rtwdev, "failed to write rsvd page data\n");
+ 		return ret;
+ 	}
+ 
+ 	/* reserved pages go through beacon queue */
+-	reg_bcn_work = rtw_read8(rtwdev, RTK_PCI_TXBD_BCN_WORK);
+-	reg_bcn_work |= BIT_PCI_BCNQ_FLAG;
+-	rtw_write8(rtwdev, RTK_PCI_TXBD_BCN_WORK, reg_bcn_work);
++	pci_gen->kick_beacon_queue(rtwdev);
+ 
+ 	return 0;
+ }
+@@ -942,10 +960,11 @@ static int rtw_pci_tx_write(struct rtw_dev *rtwdev,
+ {
+ 	enum rtw_tx_queue_type queue = rtw_tx_queue_mapping(skb);
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	struct rtw_pci_tx_ring *ring;
+ 	int ret;
+ 
+-	ret = rtw_pci_tx_write_data(rtwdev, pkt_info, skb, queue);
++	ret = pci_gen->tx_write_data(rtwdev, pkt_info, skb, queue);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -1196,6 +1215,7 @@ static irqreturn_t rtw_pci_interrupt_threadfn(int irq, void *dev)
+ {
+ 	struct rtw_dev *rtwdev = dev;
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	u32 irq_status[4];
+ 	bool rx = false;
+ 
+@@ -1203,19 +1223,19 @@ static irqreturn_t rtw_pci_interrupt_threadfn(int irq, void *dev)
+ 	rtw_pci_irq_recognized(rtwdev, rtwpci, irq_status);
+ 
+ 	if (irq_status[0] & IMR_MGNTDOK)
+-		rtw_pci_tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_MGMT);
++		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_MGMT);
+ 	if (irq_status[0] & IMR_HIGHDOK)
+-		rtw_pci_tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_HI0);
++		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_HI0);
+ 	if (irq_status[0] & IMR_BEDOK)
+-		rtw_pci_tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_BE);
++		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_BE);
+ 	if (irq_status[0] & IMR_BKDOK)
+-		rtw_pci_tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_BK);
++		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_BK);
+ 	if (irq_status[0] & IMR_VODOK)
+-		rtw_pci_tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_VO);
++		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_VO);
+ 	if (irq_status[0] & IMR_VIDOK)
+-		rtw_pci_tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_VI);
++		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_VI);
+ 	if (irq_status[3] & IMR_H2CDOK)
+-		rtw_pci_tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_H2C);
++		pci_gen->tx_isr(rtwdev, rtwpci, RTW_TX_QUEUE_H2C);
+ 	if (irq_status[0] & IMR_ROK) {
+ 		rtw_pci_rx_isr(rtwdev);
+ 		rx = true;
+@@ -1343,13 +1363,15 @@ static void rtw_mdio_write(struct rtw_dev *rtwdev, u8 addr, u16 data, bool g1)
+ 
+ static void rtw_pci_clkreq_set(struct rtw_dev *rtwdev, bool enable)
+ {
++	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	u8 value;
+ 	int ret;
+ 
+ 	if (rtw_pci_disable_aspm)
+ 		return;
+ 
+-	ret = rtw_dbi_read8(rtwdev, RTK_PCIE_LINK_CFG, &value);
++	ret = pci_gen->dbi_read8(rtwdev, RTK_PCIE_LINK_CFG, &value);
+ 	if (ret) {
+ 		rtw_err(rtwdev, "failed to read CLKREQ_L1, ret=%d", ret);
+ 		return;
+@@ -1360,15 +1382,17 @@ static void rtw_pci_clkreq_set(struct rtw_dev *rtwdev, bool enable)
+ 	else
+ 		value &= ~BIT_CLKREQ_SW_EN;
+ 
+-	rtw_dbi_write8(rtwdev, RTK_PCIE_LINK_CFG, value);
++	pci_gen->dbi_write8(rtwdev, RTK_PCIE_LINK_CFG, value);
+ }
+ 
+ static void rtw_pci_clkreq_pad_low(struct rtw_dev *rtwdev, bool enable)
+ {
++	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	u8 value;
+ 	int ret;
+ 
+-	ret = rtw_dbi_read8(rtwdev, RTK_PCIE_LINK_CFG, &value);
++	ret = pci_gen->dbi_read8(rtwdev, RTK_PCIE_LINK_CFG, &value);
+ 	if (ret) {
+ 		rtw_err(rtwdev, "failed to read CLKREQ_L1, ret=%d", ret);
+ 		return;
+@@ -1379,18 +1403,20 @@ static void rtw_pci_clkreq_pad_low(struct rtw_dev *rtwdev, bool enable)
+ 	else
+ 		value |= BIT_CLKREQ_N_PAD;
+ 
+-	rtw_dbi_write8(rtwdev, RTK_PCIE_LINK_CFG, value);
++	pci_gen->dbi_write8(rtwdev, RTK_PCIE_LINK_CFG, value);
+ }
+ 
+ static void rtw_pci_aspm_set(struct rtw_dev *rtwdev, bool enable)
+ {
++	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	u8 value;
+ 	int ret;
+ 
+ 	if (rtw_pci_disable_aspm)
+ 		return;
+ 
+-	ret = rtw_dbi_read8(rtwdev, RTK_PCIE_LINK_CFG, &value);
++	ret = pci_gen->dbi_read8(rtwdev, RTK_PCIE_LINK_CFG, &value);
+ 	if (ret) {
+ 		rtw_err(rtwdev, "failed to read ASPM, ret=%d", ret);
+ 		return;
+@@ -1401,7 +1427,7 @@ static void rtw_pci_aspm_set(struct rtw_dev *rtwdev, bool enable)
+ 	else
+ 		value &= ~BIT_L1_SW_EN;
+ 
+-	rtw_dbi_write8(rtwdev, RTK_PCIE_LINK_CFG, value);
++	pci_gen->dbi_write8(rtwdev, RTK_PCIE_LINK_CFG, value);
+ }
+ 
+ static void rtw_pci_link_ps(struct rtw_dev *rtwdev, bool enter)
+@@ -1428,8 +1454,9 @@ static void rtw_pci_link_ps(struct rtw_dev *rtwdev, bool enter)
+ 
+ static void rtw_pci_link_cfg(struct rtw_dev *rtwdev)
+ {
+-	const struct rtw_chip_info *chip = rtwdev->chip;
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
++	const struct rtw_chip_info *chip = rtwdev->chip;
+ 	struct pci_dev *pdev = rtwpci->pdev;
+ 	u16 link_ctrl;
+ 	int ret;
+@@ -1438,7 +1465,7 @@ static void rtw_pci_link_cfg(struct rtw_dev *rtwdev)
+ 	 * to add clock delay to cover the REFCLK timing gap.
+ 	 */
+ 	if (chip->id == RTW_CHIP_TYPE_8822C)
+-		rtw_dbi_write8(rtwdev, RTK_PCIE_CLKDLY_CTRL, 0);
++		pci_gen->dbi_write8(rtwdev, RTK_PCIE_CLKDLY_CTRL, 0);
+ 
+ 	/* Though there is standard PCIE configuration space to set the
+ 	 * link control register, but by Realtek's design, driver should
+@@ -1486,6 +1513,7 @@ static void rtw_pci_interface_cfg(struct rtw_dev *rtwdev)
+ static void rtw_pci_phy_cfg(struct rtw_dev *rtwdev)
+ {
+ 	struct rtw_pci *rtwpci = (struct rtw_pci *)rtwdev->priv;
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
  	const struct rtw_chip_info *chip = rtwdev->chip;
-+	struct rtw_tx_desc *pkt_desc;
- 	struct sk_buff *skb;
- 	unsigned int size;
- 	u8 qsel;
-@@ -576,10 +577,10 @@ static int rtw_usb_write_data(struct rtw_dev *rtwdev,
+ 	struct rtw_efuse *efuse = &rtwdev->efuse;
+ 	struct pci_dev *pdev = rtwpci->pdev;
+@@ -1509,7 +1537,7 @@ static void rtw_pci_phy_cfg(struct rtw_dev *rtwdev)
+ 		if (para->ip_sel == RTW_IP_SEL_PHY)
+ 			rtw_mdio_write(rtwdev, offset, value, true);
+ 		else
+-			rtw_dbi_write8(rtwdev, offset, value);
++			pci_gen->dbi_write8(rtwdev, offset, value);
+ 	}
  
- 	skb_reserve(skb, chip->tx_pkt_desc_sz);
- 	skb_put_data(skb, buf, size);
--	skb_push(skb, chip->tx_pkt_desc_sz);
--	memset(skb->data, 0, chip->tx_pkt_desc_sz);
--	rtw_tx_fill_tx_desc(rtwdev, pkt_info, skb);
--	rtw_tx_fill_txdesc_checksum(rtwdev, pkt_info, skb->data);
-+	pkt_desc = skb_push(skb, chip->tx_pkt_desc_sz);
-+	memset(pkt_desc, 0, chip->tx_pkt_desc_sz);
-+	rtw_tx_fill_tx_desc(rtwdev, pkt_info, pkt_desc);
-+	rtw_tx_fill_txdesc_checksum(rtwdev, pkt_info, pkt_desc);
+ 	for (i = 0; i < chip->intf_table->n_gen2_para; i++) {
+@@ -1523,7 +1551,7 @@ static void rtw_pci_phy_cfg(struct rtw_dev *rtwdev)
+ 		if (para->ip_sel == RTW_IP_SEL_PHY)
+ 			rtw_mdio_write(rtwdev, offset, value, false);
+ 		else
+-			rtw_dbi_write8(rtwdev, offset, value);
++			pci_gen->dbi_write8(rtwdev, offset, value);
+ 	}
  
- 	if (sync)
- 		ret = rtw_usb_write_port_sync(rtwdev, qsel, skb);
-@@ -648,15 +649,15 @@ static int rtw_usb_tx_write(struct rtw_dev *rtwdev,
- 	struct rtw_usb *rtwusb = rtw_get_usb_priv(rtwdev);
- 	const struct rtw_chip_info *chip = rtwdev->chip;
- 	struct rtw_usb_tx_data *tx_data;
--	u8 *pkt_desc;
-+	struct rtw_tx_desc *pkt_desc;
- 	int ep;
+ 	rtw_pci_link_cfg(rtwdev);
+@@ -1686,6 +1714,7 @@ static int rtw_pci_napi_poll(struct napi_struct *napi, int budget)
+ 	struct rtw_pci *rtwpci = container_of(napi, struct rtw_pci, napi);
+ 	struct rtw_dev *rtwdev = container_of((void *)rtwpci, struct rtw_dev,
+ 					      priv);
++	const struct rtw_pci_gen *pci_gen = rtwpci->gen;
+ 	int work_done = 0;
  
- 	pkt_info->qsel = rtw_usb_tx_queue_mapping_to_qsel(rtwdev, skb);
- 	pkt_desc = skb_push(skb, chip->tx_pkt_desc_sz);
- 	memset(pkt_desc, 0, chip->tx_pkt_desc_sz);
- 	ep = qsel_to_ep(rtwusb, pkt_info->qsel);
--	rtw_tx_fill_tx_desc(rtwdev, pkt_info, skb);
--	rtw_tx_fill_txdesc_checksum(rtwdev, pkt_info, skb->data);
-+	rtw_tx_fill_tx_desc(rtwdev, pkt_info, pkt_desc);
-+	rtw_tx_fill_txdesc_checksum(rtwdev, pkt_info, pkt_desc);
- 	tx_data = rtw_usb_get_tx_data(skb);
- 	tx_data->sn = pkt_info->sn;
- 	tx_data->drv_frame = false;
+ 	if (rtwpci->rx_no_aspm)
+@@ -1694,8 +1723,9 @@ static int rtw_pci_napi_poll(struct napi_struct *napi, int budget)
+ 	while (work_done < budget) {
+ 		u32 work_done_once;
+ 
+-		work_done_once = rtw_pci_rx_napi(rtwdev, rtwpci, RTW_RX_QUEUE_MPDU,
+-						 budget - work_done);
++		work_done_once = pci_gen->rx_napi(rtwdev, rtwpci,
++						  RTW_RX_QUEUE_MPDU,
++						  budget - work_done);
+ 		if (work_done_once == 0)
+ 			break;
+ 		work_done += work_done_once;
+@@ -1711,7 +1741,7 @@ static int rtw_pci_napi_poll(struct napi_struct *napi, int budget)
+ 		 * not be processed immediately. Check whether dma ring is
+ 		 * empty and perform napi_schedule accordingly.
+ 		 */
+-		if (rtw_pci_get_hw_rx_ring_nr(rtwdev, rtwpci))
++		if (pci_gen->get_hw_rx_ring_nr(rtwdev, rtwpci))
+ 			napi_schedule(napi);
+ 	}
+ 	if (rtwpci->rx_no_aspm)
+@@ -1858,6 +1888,7 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
+ int rtw_pci_probe(struct pci_dev *pdev,
+ 		  const struct pci_device_id *id)
+ {
++	const struct rtw_pci_info *pci_info = (const struct rtw_pci_info *)id->driver_data;
+ 	struct pci_dev *bridge = pci_upstream_bridge(pdev);
+ 	struct ieee80211_hw *hw;
+ 	struct rtw_dev *rtwdev;
+@@ -1875,13 +1906,15 @@ int rtw_pci_probe(struct pci_dev *pdev,
+ 	rtwdev = hw->priv;
+ 	rtwdev->hw = hw;
+ 	rtwdev->dev = &pdev->dev;
+-	rtwdev->chip = (struct rtw_chip_info *)id->driver_data;
++	rtwdev->chip = pci_info->chip_info;
+ 	rtwdev->hci.ops = &rtw_pci_ops;
+ 	rtwdev->hci.type = RTW_HCI_TYPE_PCIE;
+ 
+ 	rtwpci = (struct rtw_pci *)rtwdev->priv;
+ 	atomic_set(&rtwpci->link_usage, 1);
+ 
++	rtwpci->gen = pci_info->pci_gen;
++
+ 	dmi_check_system(rtw_pci_quirks);
+ 
+ 	ret = rtw_core_init(rtwdev);
+@@ -1998,6 +2031,23 @@ void rtw_pci_shutdown(struct pci_dev *pdev)
+ }
+ EXPORT_SYMBOL(rtw_pci_shutdown);
+ 
++const struct rtw_pci_gen rtw_pci_gen_new = {
++	.init_tx_ring = rtw_pci_init_tx_ring,
++	.reset_rx_desc = rtw_pci_reset_rx_desc,
++	.reset_trx_ring = rtw_pci_reset_trx_ring,
++	.reset = rtw_pci_reset,
++	.flush_queue = rtw_pci_flush_queue,
++	.tx_kick_off_queue = rtw_pci_tx_kick_off_queue,
++	.tx_write_data = rtw_pci_tx_write_data,
++	.kick_beacon_queue = rtw_pci_kick_beacon_queue,
++	.tx_isr = rtw_pci_tx_isr,
++	.get_hw_rx_ring_nr = rtw_pci_get_hw_rx_ring_nr,
++	.rx_napi = rtw_pci_rx_napi,
++	.dbi_read8 = rtw_dbi_read8,
++	.dbi_write8 = rtw_dbi_write8,
++};
++EXPORT_SYMBOL(rtw_pci_gen_new);
++
+ MODULE_AUTHOR("Realtek Corporation");
+ MODULE_DESCRIPTION("Realtek PCI 802.11ac wireless driver");
+ MODULE_LICENSE("Dual BSD/GPL");
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.h b/drivers/net/wireless/realtek/rtw88/pci.h
+index 8ffdea11378f..f957e8ff9515 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.h
++++ b/drivers/net/wireless/realtek/rtw88/pci.h
+@@ -203,8 +203,38 @@ struct rtw_pci_rx_ring {
+ 
+ #define RX_TAG_MAX	8192
+ 
++struct rtw_pci;
++
++struct rtw_pci_gen {
++	int (*init_tx_ring)(struct rtw_dev *rtwdev,
++			    struct rtw_pci_tx_ring *tx_ring,
++			    u8 desc_size, u32 len);
++	int (*reset_rx_desc)(struct rtw_dev *rtwdev, struct sk_buff *skb,
++			     struct rtw_pci_rx_ring *rx_ring, u32 idx,
++			     u32 desc_sz);
++	void (*reset_trx_ring)(struct rtw_dev *rtwdev);
++	int (*reset)(struct rtw_dev *rtwdev);
++	void (*flush_queue)(struct rtw_dev *rtwdev, u8 pci_q, bool drop);
++	void (*tx_kick_off_queue)(struct rtw_dev *rtwdev,
++				  enum rtw_tx_queue_type queue);
++	int (*tx_write_data)(struct rtw_dev *rtwdev,
++			     struct rtw_tx_pkt_info *pkt_info,
++			     struct sk_buff *skb,
++			     enum rtw_tx_queue_type queue);
++	void (*kick_beacon_queue)(struct rtw_dev *rtwdev);
++	void (*tx_isr)(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci,
++		       u8 hw_queue);
++	int (*get_hw_rx_ring_nr)(struct rtw_dev *rtwdev,
++				 struct rtw_pci *rtwpci);
++	u32 (*rx_napi)(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci,
++		       u8 hw_queue, u32 limit);
++	int (*dbi_read8)(struct rtw_dev *rtwdev, u16 addr, u8 *value);
++	void (*dbi_write8)(struct rtw_dev *rtwdev, u16 addr, u8 data);
++};
++
+ struct rtw_pci {
+ 	struct pci_dev *pdev;
++	const struct rtw_pci_gen *gen;
+ 
+ 	/* Used for PCI interrupt. */
+ 	spinlock_t hwirq_lock;
+@@ -230,8 +260,14 @@ struct rtw_pci {
+ 	void __iomem *mmap;
+ };
+ 
++struct rtw_pci_info {
++	const struct rtw_chip_info *chip_info;
++	const struct rtw_pci_gen *pci_gen;
++};
++
+ extern const struct dev_pm_ops rtw_pm_ops;
+ extern const struct pci_error_handlers rtw_pci_err_handler;
++extern const struct rtw_pci_gen rtw_pci_gen_new;
+ 
+ int rtw_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id);
+ void rtw_pci_remove(struct pci_dev *pdev);
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723de.c b/drivers/net/wireless/realtek/rtw88/rtw8723de.c
+index c6d0c88e5d81..894b6639ac98 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8723de.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8723de.c
+@@ -7,10 +7,15 @@
+ #include "pci.h"
+ #include "rtw8723d.h"
+ 
++static const struct rtw_pci_info rtw_8723de_pci_info = {
++	.chip_info = &rtw8723d_hw_spec,
++	.pci_gen = &rtw_pci_gen_new,
++};
++
+ static const struct pci_device_id rtw_8723de_id_table[] = {
+ 	{
+ 		PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0xD723),
+-		.driver_data = (kernel_ulong_t)&rtw8723d_hw_spec
++		.driver_data = (kernel_ulong_t)&rtw_8723de_pci_info
+ 	},
+ 	{}
+ };
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8814ae.c b/drivers/net/wireless/realtek/rtw88/rtw8814ae.c
+index c7436f1c8d40..bfcf4c073a39 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8814ae.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8814ae.c
+@@ -7,10 +7,15 @@
+ #include "pci.h"
+ #include "rtw8814a.h"
+ 
++static const struct rtw_pci_info rtw_8814ae_pci_info = {
++	.chip_info = &rtw8814a_hw_spec,
++	.pci_gen = &rtw_pci_gen_new,
++};
++
+ static const struct pci_device_id rtw_8814ae_id_table[] = {
+ 	{
+ 		PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0x8813),
+-		.driver_data = (kernel_ulong_t)&rtw8814a_hw_spec
++		.driver_data = (kernel_ulong_t)&rtw_8814ae_pci_info
+ 	},
+ 	{}
+ };
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821ce.c b/drivers/net/wireless/realtek/rtw88/rtw8821ce.c
+index 52a19cb17daa..b696a83eeb33 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8821ce.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8821ce.c
+@@ -7,14 +7,19 @@
+ #include "pci.h"
+ #include "rtw8821c.h"
+ 
++static const struct rtw_pci_info rtw_8821ce_pci_info = {
++	.chip_info = &rtw8821c_hw_spec,
++	.pci_gen = &rtw_pci_gen_new,
++};
++
+ static const struct pci_device_id rtw_8821ce_id_table[] = {
+ 	{
+ 		PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0xB821),
+-		.driver_data = (kernel_ulong_t)&rtw8821c_hw_spec
++		.driver_data = (kernel_ulong_t)&rtw_8821ce_pci_info
+ 	},
+ 	{
+ 		PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0xC821),
+-		.driver_data = (kernel_ulong_t)&rtw8821c_hw_spec
++		.driver_data = (kernel_ulong_t)&rtw_8821ce_pci_info
+ 	},
+ 	{}
+ };
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822be.c b/drivers/net/wireless/realtek/rtw88/rtw8822be.c
+index dda597d73219..b6ff59820bc5 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822be.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822be.c
+@@ -7,10 +7,15 @@
+ #include "pci.h"
+ #include "rtw8822b.h"
+ 
++static const struct rtw_pci_info rtw_8822be_pci_info = {
++	.chip_info = &rtw8822b_hw_spec,
++	.pci_gen = &rtw_pci_gen_new,
++};
++
+ static const struct pci_device_id rtw_8822be_id_table[] = {
+ 	{
+ 		PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0xB822),
+-		.driver_data = (kernel_ulong_t)&rtw8822b_hw_spec
++		.driver_data = (kernel_ulong_t)&rtw_8822be_pci_info
+ 	},
+ 	{}
+ };
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822ce.c b/drivers/net/wireless/realtek/rtw88/rtw8822ce.c
+index 7ae95415c224..96ec95582bc8 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822ce.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822ce.c
+@@ -7,14 +7,19 @@
+ #include "pci.h"
+ #include "rtw8822c.h"
+ 
++static const struct rtw_pci_info rtw_8822ce_pci_info = {
++	.chip_info = &rtw8822c_hw_spec,
++	.pci_gen = &rtw_pci_gen_new,
++};
++
+ static const struct pci_device_id rtw_8822ce_id_table[] = {
+ 	{
+ 		PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0xC822),
+-		.driver_data = (kernel_ulong_t)&rtw8822c_hw_spec
++		.driver_data = (kernel_ulong_t)&rtw_8822ce_pci_info
+ 	},
+ 	{
+ 		PCI_DEVICE(PCI_VENDOR_ID_REALTEK, 0xC82F),
+-		.driver_data = (kernel_ulong_t)&rtw8822c_hw_spec
++		.driver_data = (kernel_ulong_t)&rtw_8822ce_pci_info
+ 	},
+ 	{}
+ };
 -- 
 2.56.1
 
