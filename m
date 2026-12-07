@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796635526;
-	b=Ayep1P+2ocUmYqGIZflZQog4oa5cnFKU/MqcVfuYj37vZEW7aZgULHw+y2Zmg6Zh9R3a
-	 /mBOkHHyO5hvRSyDO5L8xCRzz3kAJG9vEbJpNcbhtuQb3PxEAIw6QctIg3w+KEE6X0T1a
-	 eeTyCMxRZU0MiSte/df4jmWH79sfFgFaSEUZSapEDZBxs9ae8m6a04bhU4mgtBmzIenqw
-	 sziRokKTUeTaB+4GiMNdfETLQ6/6iB7Dc+9mScSuOkxeqWQZOd10+OQ1zoAaXIWRoVr3E
-	 wX3DuCk2Ua3ptZCzKM0bu/2j7ZFRxW9fzyY69Ckki5v1p42wb4qeLaCw7awYtjAxgng==
+	t=1796635527;
+	b=L9VvoivHGQJHmr7GdbXp6F7T5xN2s+SMI0OmeEsAuu5W/vpj2q594ehwtqhCCpGidmbU
+	 0Gp4bFNFCMYYDG8vf+RTnrMgJHcDnvGcUXrGcVQCFo+iGMr/axWlqIaE/VzydMKFh1WbX
+	 +b0kMnQLMZilOAr7i8fcd+IN7g3p43ozvOk40/akbriVeVyPPrHoYITKj+wgAigcs63jh
+	 tQCtWwOetoPPoCP5tlSuvaFWnkj+CSrC7eM+O2oDCbAR7MrP59EHusHPKHHHNWyx0NLFd
+	 lurNNBJ52gRJH/zmTkXXG7jjhWWmJJbM23SvVok7itHoItIneNuTQj+rikhoPzsgzQg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796635526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796635527;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YYdlmav1YV8zFu0eDprAFB7xj/ejNN+rHUXmVp9beX8=;
-	b=ARKmwTYvsUfrvtdpogCeY6TC1KhomZWm8Pbf3vn0RdE3NqlRyGFt5slAfUAg2GKTAELj
-	 zX61T+ujgprqVi+xRgkbfRN6mI8yIn09+MveCdk/eo+znxBUZ+vl/5k11+elE3JMOwciu
-	 lTddSx3Qlk43i4WgFMgajksUXJyDk8AtXqRYitd5CyIo1qCCXDXrNKoRcZY264ItRttdt
-	 OTDeMUyWnoPh/2wtpMmGfTxyOej44Um/+sDZT/vW6nik2cbEi/+DcvTPYphSwZZXm2jfn
-	 r4ZJ+ndCb+ksGUW3bc9s+P+TeFl1UPLM3E9FfbKf9f4Kpj8XPdVWKtOjFJ5bpHrwxQQ==
+	bh=bVfVMEaqJTiK9mZfi7NSFE8hRyq8nGX8qlF58NM+dvE=;
+	b=qRj4oWSCS1VMj4vtJvEkYF6/l2DquPadZKnGomjG0/YruqFWUeXc/2nyekXqhhsnf8Tf
+	 N5N0UoqbaeBBuI6ibSoYATOdEmfTV+rO1wMGBQT7F6KTGDwxB9yu0gUkebo4qLN0nY2dq
+	 TGvK2LxUPRxSg37lRjVPfbWy7zKZukGCWt5jLLdFMqa9ixg1Gu2SMhYqY+Fqss69WFhyd
+	 wTsUXjPBlDjlg44Tbz6R9+2z728k6cyzb1gbRpkfoC8HuCrtAHwFkysttMZim1Xunw4j/
+	 ksqMA+RFoIBn7Mc4lTM18SZ5WwFIneB5OTHehRKiGbocwtvrgOwGGZCrbiptzFnXbRQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3aZnL+I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nls41eKK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DF7606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E355B606A33B
 	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 09:25:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F3aZnL+I
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nls41eKK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796635526;
-	b=UMcz0vaVxO4V3zzcOPHVavqLzZUM6urwWDNxykC0S2gnORCiHOwlLNFhCTAKV6/ylhR7
-	 +5GFSozPADKEFNMqs02nTZ4MI3g8rmlCmmOW9LtPfd0uSKqlXa8cP/WCY4rPhFG3ngdom
-	 4p46KVum9OKKhR51cDSirEcMIMXZX6jTy0HVXzuJIMM0KDByeMhSEhnSdXscAZNX+Dmk8
-	 FSuVu1qFzhbVzBQ0cVcggEZ/VhBbeSVd4MOoYMItRKsiyjhEdI5+wKr/t/wsEd5qSpVFT
-	 FV921QTf5hgi2CFyfl6LFq11wIozqRHGCbHe5UQtQ6PXT9CPM0Y9Ny8U30tyny1Gymg==
+	b=zlHl+4H8xTNmZoIxVsUQM+K31JqrClIlbjne5qmDoCwIq0RIBxVs84Y8mclnvb8rYRVx
+	 dOJrYQlALJHVPXxfyry7+WXtvhZ3iTkdI1X/5tKo4B69CALsLyMZxcapQwE0CdSLAdtze
+	 GZKPkl7BdUJ/EmzuYbMliS1SB4rxeaD0bkFjg9OfAA0PdWAVv3ReggznuqkvHWAQtFQ3z
+	 pWuddytPQbu9rmPHzD02AoR+HJAQzqsLTCM73RTUSbaYZ9o/vyCMWfpoq6A9n4gbrY935
+	 Z0sVj3lO0P0JoJrAE54bCUxkO4NFVwigV9DbAZVutqcRiETB8JYTQ2PKkiqdIeLiTyQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796635526;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YYdlmav1YV8zFu0eDprAFB7xj/ejNN+rHUXmVp9beX8=;
-	b=CQvdWrrHZnMRa+i03z31ZIk9fmYdkJAwXqpyWyAj5rhdxUe4jh7kCKoQj4IknZ7g9nJm
-	 v/7Tl/u/by2jSemRFWenbdmEsnYvaDktJF/7Sfx0S9A4AaivFxPTvGbNJX2I73JUc/mWb
-	 DLSXvNS3p6nU+Ar1I5q/GECQUhF5cKXOGIRqJQng/yKUirwP+1NKQrytdlJNyEbQQgqM4
-	 s+xdRXQ+FyKebi30HpEh6N8hdXxgdhLSp02zCh0sedNNQ6dFOcZQNKhDY2NwPDtZJD8R8
-	 k27e60vzUHjmXVlYRPE7jIN7zOT+yyGiNP3g+JPoxxAlzi492Pno0x5DMfX7Ue3KD+A==
+	bh=bVfVMEaqJTiK9mZfi7NSFE8hRyq8nGX8qlF58NM+dvE=;
+	b=gic38IWxegVFXuZuRI+7XzsvXi3Yu57qc1bz5Nfv4utrFzR8Hfc2QIv90aIQnTRNGMF+
+	 pVNS8faNti0QQwJ5hf5meM99ITTCkOJwzdhlDMA/r8WTTu7ccTbCgHwuLSRQB8Gi3z+fN
+	 0LmHTNUae7wk1TgQABvh526+QdiDGTToHZi7Tm1uekOENm2dvfPnNio+XJ/T+fw0m9YKi
+	 nE0Co6Ixc92WhNSZocrhqcGsqqi4JL14226fzZurfD42SBl/UT1XTPhL4TP29FCSulVTR
+	 gO0b0+YpF+ujqrwTkc36pgeSwBRvy4hmlmvf68YRv/lJ3TBRVPHo+ntd91ENZcCjTxA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 00A4B1F00A07;
+	by smtp.kernel.org (Postfix) with ESMTPS id 2BD3C1F00A17;
 	Mon,  7 Dec 2026 09:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796635526;
-	bh=YYdlmav1YV8zFu0eDprAFB7xj/ejNN+rHUXmVp9beX8=;
+	bh=bVfVMEaqJTiK9mZfi7NSFE8hRyq8nGX8qlF58NM+dvE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F3aZnL+IUjwRxeU8NmQi84Yh82vOmEM3r7hXle5D8Wr9U+SYhYY6BVmMi3qpznFOz
-	 B6ueWhJXAbHBzZrgTy1dfuu4TjVJPzkrOe+II5CphOpICaBIoDOSrIDTyZAJAn2VQ+
-	 H7TSilgvvPDTPVUKNPXr4o4t4X4cq0hq9qmK+J1X14vb2IhafIf6yvakkCZv/Zk1sc
-	 vxMgq9b+Sv2aayrV9L+KveD09ZyVIgvw0piAqMJ+3E4LRngo/YudbrIbtiKzcUNHzn
-	 r0XtH2YjxqvwksFOVmjDYO2UJizbZyPMw4fGOA4vxCxZYr6hayDFk7/RCaRTnxC2SS
-	 A26cgxTjIvpDg==
+	b=Nls41eKK6DDSZayf3d+4dxhOJoDVdy4pMbgqKi+oXfMKcapDJsQ9SYrwYGN0epWKP
+	 2bLVUIWuoNrm1leMZgUaxfaBlPIjdRrprF6p7aZFdPZac1KrA9q2l36RGXS7gHvGOB
+	 ODypxdhjjzOejURvUamzwhQSdapCf+V8k7fMTukQSBw8pjWwCyJqO8qGKG9bwlxQ0b
+	 ikI9KmXzZDYuNSNeHBmDvGfMXQL6xcpjf/XFBV3ATq1OfCtPExHZ+rrqdEZyfIHtQV
+	 zWkgGqBRdtlxL5+2X8k1OeIQBo66+Zr+foTmaPM/4rVoDBUaDDzhMQd7SBpWZsepZg
+	 WxewYD2SuWVOw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 801D650BFA;
+	by lkml.kernel.org (Postfix) with ESMTP id AB6C450C00;
 	Mon,  7 Dec 2026 09:25:25 +0000 (UTC)
 From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 17:25:25 +0800
-Subject: [PATCH wireless 1/4] wifi: nxpwifi: validate GET_HW_SPEC TLV
- lengths before parsing
+Date: Mon, 07 Dec 2026 17:25:26 +0800
+Subject: [PATCH wireless 2/4] wifi: nxpwifi: handle command responses
+ shorter than the fixed part
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-nxpwifi-fw-lengths-v1-1-9204d8bafbe5@gmail.com>
+Message-Id: <20261207-nxpwifi-fw-lengths-v1-2-9204d8bafbe5@gmail.com>
 References: <20261207-nxpwifi-fw-lengths-v1-0-9204d8bafbe5@gmail.com>
 In-Reply-To: <20261207-nxpwifi-fw-lengths-v1-0-9204d8bafbe5@gmail.com>
 To: Jeff Chen <jeff.chen_1@nxp.com>
@@ -92,11 +92,11 @@ Cc: linux-wireless@vger.kernel.org,
  Francesco Dolcini <francesco@dolcini.it>, 
  Maoyi Xie <maoyixie.tju@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796635524; l=2286;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796635524; l=3098;
  i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=y2A5ULS77nGlOVKouYEaicYO7k1atpWO+m03Rbaucw8=;
- b=o5+GWJbC2n/BlVTeu3aF7n0fxnuLwLg2z9oOwhMSGHqimbQ0xuaramEPZOdedD4EqFfUYH1Ay
- eh7cQe+fMLUDhxs3zVawBOv5ocQX2sLEU+XJSOcQaCwSLorhD8TaDJY
+ bh=ShjiDCmjcHcilXYjvp0RPygMxLzQDkWyuuBx/C6wYgg=;
+ b=rRODMaAwrdvV5Kht3z3uW/kFfCBZJw5Fjeg3HR1kJM5dULtE22YCFYyZHBNtKxFv0PRtWuJJy
+ rkxOUU4/GEbAzuEKtHTzd3dys09tBVNFdyNGUHJZgi/yeNSJMFgD4Lk
 X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
  pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
 X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
@@ -107,14 +107,15 @@ Content-Transfer-Encoding: 7bit
 
 From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-nxpwifi_ret_sta_get_hw_spec() does not check that a GET_HW_SPEC TLV
-fits in the bytes left. A TLV that is too long makes left_len negative.
-The loop compares left_len with a size_t, so the walk then reads past
-the response until it faults. A response size below S_DS_GEN wraps
-resp_size in a u16 and also sends the walk past the response.
+nxpwifi_ret_802_11_scan_ext(), nxpwifi_ret_sta_tx_rate_cfg() and
+nxpwifi_ret_sta_chan_region_cfg() subtract the fixed part from
+resp->size in a u16. A shorter response wraps the TLV budget to about
+64 KB. The walk then reads past a command buffer of at most 4 KB. The
+size check in nxpwifi_process_cmdresp() does not catch this.
 
-Compute the TLV space without the wrap and stop at a TLV that does not
-fit.
+Reject such a response in the rate and region handlers, as
+nxpwifi_ret_11ax_cfg() does. In the scan handler, skip the walk so the
+scan still completes.
 
 Found with a CodeQL-based static analysis tool. Reproduced in a
 userspace harness under AddressSanitizer. Not tested on hardware.
@@ -125,42 +126,59 @@ Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
 I used an LLM to help write the harness and this patch.
 ---
- drivers/net/wireless/nxp/nxpwifi/sta_cmd.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/scan.c    | 7 +++++--
+ drivers/net/wireless/nxp/nxpwifi/sta_cmd.c | 6 ++++++
+ 2 files changed, 11 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
+index 877cb0c64beb..d68fe4c5a32f 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/scan.c
++++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
+@@ -2376,7 +2376,7 @@ int nxpwifi_ret_802_11_scan_ext(struct nxpwifi_private *priv,
+ 	struct host_cmd_ds_802_11_scan_ext *ext_scan_resp;
+ 	struct nxpwifi_ie_types_header *tlv;
+ 	struct nxpwifi_ietypes_chanstats *tlv_stat;
+-	u16 buf_left, type, len;
++	u16 resp_size, buf_left, type, len;
+ 
+ 	struct host_cmd_ds_command *cmd_ptr;
+ 	struct cmd_ctrl_node *cmd_node;
+@@ -2387,7 +2387,10 @@ int nxpwifi_ret_802_11_scan_ext(struct nxpwifi_private *priv,
+ 	ext_scan_resp = &resp->params.ext_scan;
+ 
+ 	tlv = (void *)ext_scan_resp->tlv_buffer;
+-	buf_left = le16_to_cpu(resp->size) - (sizeof(*ext_scan_resp) + S_DS_GEN);
++	resp_size = le16_to_cpu(resp->size);
++	buf_left = 0;
++	if (resp_size > sizeof(*ext_scan_resp) + S_DS_GEN)
++		buf_left = resp_size - (sizeof(*ext_scan_resp) + S_DS_GEN);
+ 
+ 	while (buf_left >= sizeof(struct nxpwifi_ie_types_header)) {
+ 		type = le16_to_cpu(tlv->type);
 diff --git a/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c b/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c
-index 56c2d99722d8..09f9e3b2570d 100644
+index 09f9e3b2570d..051f7c599892 100644
 --- a/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c
 +++ b/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c
-@@ -51,6 +51,7 @@ nxpwifi_ret_sta_get_hw_spec(struct nxpwifi_private *priv,
- 	struct hw_spec_secure_boot_uuid *sb_uuid;
- 	u16 resp_size, api_id;
- 	int i, left_len, parsed_len = 0;
-+	int tlv_len;
+@@ -2019,6 +2019,9 @@ nxpwifi_ret_sta_tx_rate_cfg(struct nxpwifi_private *priv,
+ 	u16 tlv, tlv_buf_len, tlv_buf_left;
+ 	u8 *tlv_buf;
  
- 	adapter->fw_cap_info = le32_to_cpu(hw_spec->fw_cap_info);
- 
-@@ -89,12 +90,17 @@ nxpwifi_ret_sta_get_hw_spec(struct nxpwifi_private *priv,
- 		adapter->is_hw_11ac_capable = false;
- 	}
- 
--	resp_size = le16_to_cpu(resp->size) - S_DS_GEN;
--	if (resp_size > sizeof(struct host_cmd_ds_get_hw_spec)) {
-+	resp_size = le16_to_cpu(resp->size);
-+	if (resp_size > S_DS_GEN + sizeof(struct host_cmd_ds_get_hw_spec)) {
- 		/* we have variable HW SPEC information */
--		left_len = resp_size - sizeof(struct host_cmd_ds_get_hw_spec);
-+		left_len = resp_size - S_DS_GEN -
-+			   sizeof(struct host_cmd_ds_get_hw_spec);
- 		while (left_len > sizeof(struct nxpwifi_ie_types_header)) {
- 			tlv = (void *)&hw_spec->tlv + parsed_len;
-+			tlv_len = sizeof(*tlv) + le16_to_cpu(tlv->len);
-+			if (tlv_len > left_len)
-+				break;
++	if (le16_to_cpu(resp->size) < S_DS_GEN + sizeof(*rate_cfg))
++		return -EINVAL;
 +
- 			switch (le16_to_cpu(tlv->type)) {
- 			case TLV_TYPE_API_REV:
- 				api_rev = (struct hw_spec_api_rev *)tlv;
+ 	tlv_buf = ((u8 *)rate_cfg) + sizeof(struct host_cmd_ds_tx_rate_cfg);
+ 	tlv_buf_left = le16_to_cpu(resp->size) - S_DS_GEN - sizeof(*rate_cfg);
+ 
+@@ -2928,6 +2931,9 @@ nxpwifi_ret_sta_chan_region_cfg(struct nxpwifi_private *priv,
+ 	if (action != HOST_ACT_GEN_GET)
+ 		return 0;
+ 
++	if (le16_to_cpu(resp->size) < S_DS_GEN + sizeof(*reg))
++		return -EINVAL;
++
+ 	tlv_buf = (u8 *)reg + sizeof(*reg);
+ 	tlv_buf_left = le16_to_cpu(resp->size) - S_DS_GEN - sizeof(*reg);
+ 
 
 -- 
 2.34.1
