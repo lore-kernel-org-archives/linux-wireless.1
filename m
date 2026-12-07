@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796632919;
-	b=RJN/rk4wW9Np9CMrQa/yRsEL41FAddp1a/+L4+2I8W8IVqfYiweosmNuGRlMrRNw9SIQ
-	 cHlgjQ/t67pR+IhYqKe0cVPxLyj3GY8ggkVisiqmEQvBN95PQxSXlo+4F46gzh7MYLoil
-	 +/0/1ReDmSldcNVVPAmwLw67FI4D+6k2+Y3kRlck2IB0N/9qwp/fvj5aI3lgPcleNX+8x
-	 pLpRQnk2yzHVHi+gkWgePdwqVYmkdFZtP4c1K5zIpPRQGBh+u2M0zQhSLksgMTxuuNIpm
-	 lQhZKsQzMvFFcbzgFNb5v3VNLw5nxze3+iropwzvPy83njFlzQaEisx16mPLmOhqs3Q==
+	t=1796633660;
+	b=DHdTcGZID+ni8HjwVLUUZRh54cHWkJU17tPNO2Yez2kCd8mrEhfSkwxWm9Z7CzSbzlGH
+	 bNOSQ64n6i3oOs56b3/NBc2pHTbnDOH3XObkFkMpkqQLvT+zohkkbywGtJTww4/TeCtOg
+	 lPJo3UHXbz5MNMe4QgZxLh+UQ0xZDtmmLH2fHe0S+TYF1TfD71w94pi0r5ssWZp6vjmyq
+	 oJR4/OwjXiyhsS3lIqd9zMXUbBMqpclTot/lxjWl6xlXzNxxrvWjY7mCl+UO3DbXyZaZ4
+	 E51MXkS1xXqg99Z1nbhyrzlR+BKGdeK1mILY06EZwCEY9suN9toyKWHGaoMZw+IjTSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632919;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer;
-	bh=8e7//YmuW8b3+AZG2LDJ5ZOqdreFoDrTvfGXuRWheI4=;
-	b=xMVbLQvHG6bXrHOsLxyQd6jlZqpdkTLUkGDDcqJAlzKeBjUIW99qJ1UP8ib2f5ai+Rqz
-	 OgiiXu11X7yv17DQrWMJkoTCMaFihfVU6cUmF1HJH+qw++LdPxwcLNSQKk9x5LcMe9xCz
-	 N6YahvhphQ/kMRKbIFlc/C4Foau05ckGYIWbNIQKDPM50oqwaUAF6v15Y76RnWBDVsfY6
-	 BF2otABFD25itVAGMLYHYJE/hKPQWT2zAH+12ROnqCYz/za3fle9tOfPpuOD13rWIqjoA
-	 mSmy+5qT/UDqH41SuDMY5TA9HiZRJyDd8uOSDuSB5kC2HmaaJ7YxD2kx5ZyE5X4rOSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796633660;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4o2gG6tOCkFK8wTCZc/FuqsY1+i9Chbjf4A7z4at+GM=;
+	b=0KVGwHJUUgt2RVAX8brlOkmPsCw584wXEGvl/5w6kAy6yxW9mF7U7//Ig97knz9g2Pfy
+	 ZclryI1JbKIVGOp8KzpnjWazI6w+IJ8K1TpSj5HaAHNBVJApj3cSYXcnnGT+Hi2qPZKdd
+	 UB0Of3dqTjh7JS78du3FSAd3A5YtmQyozavVtujYrnYM1vSgw+mTR/D+UpxOZ8f4Cn35b
+	 yu1kdODIVqybQiDcJvkv/Ado4kiToH/UFOTiIJYlz/62rylg7zcd+IWfG9etZgs52CDE4
+	 0rnUDwnv9nhCbx0XCSME84IhBBuWUQpGgN1akc1czdW1diF18oD9FCzsVlAqEbutGBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef7yxr5s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=YP7n5ZTt;
+	arc=none smtp.remote-ip=51.250.124.101
+Received: from forward105a.mail.yandex.net (forward105a.mail.yandex.net [51.250.124.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 508E2606A31D
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 08:41:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF87E606A31F;
+	Mon,  7 Dec 2026 08:54:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF87E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ef7yxr5s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65A131F00936;
-	Mon,  7 Dec 2026 08:41:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796632918;
-	bh=8e7//YmuW8b3+AZG2LDJ5ZOqdreFoDrTvfGXuRWheI4=;
-	h=From:Date:Subject:To:Cc;
-	b=ef7yxr5sd5jx96Ixv9czbq2/MzFB4MW9prRjVkzuMeTX0Wj+fNwlrNAQiiULuCgoW
-	 P+0zxORzyCYT1L+cJURe0lKilAOUVauxwH6MIVlluBzTdwXVXXRwlYilosY5k3Ckeb
-	 EO7ZOH1/H955x6731C9eirJuxRHn0/pDGNM1KiC3B7KEESNfmGf9LBQXHtrhJUOL01
-	 TiouDvctCGOqyItDoMXsM6Vg6P2cwp4cA2n5jtVslS2MurIVkCUyohO5IkwbuUHEB1
-	 OBHIszT9Q14KLr8r+8ZPWYx/aEP7EaaPMZgIQ6fwIklAHKefNzFaR/BtIJmTxZ9vxj
-	 h/EtnX9uFaFnw==
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-Date: Mon, 07 Dec 2026 09:41:46 +0100
-Subject: [PATCH] wifi: mt76: fix rcu_replace_pointer() usage in
- mt76_npu_deinit()
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=YP7n5ZTt
+Received: from mail-nwsmtp-smtp-production-main-82 (mail-nwsmtp-smtp-production-main-82.yp-c.yandex.net)
+	by forward105a.mail.yandex.net (postfix) with ESMTPS id C67E71482EF;
+	Mon, 07 Dec 2026 11:54:09 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-82 with ESMTPSA id 7sLi2asYFKo0-y9RfrQLJ;
+	Mon, 07 Dec 2026 11:54:09 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1796633649; bh=4o2gG6tOCkFK8wTCZc/FuqsY1+i9Chbjf4A7z4at+GM=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=YP7n5ZTtxAG8X8ZDCDUnWwokBtG3TgqvMKOEE1adY/Ns0VWPLCd5bvgpo8o1MD62X
+	 yLUQmCvj/CvIZM9rR6D3YBWLz5+yDteulXKnQdwZ4xCcvBDpq3+ABja9VE85KxuJT7
+	 ATLHMIjtIhQV3SlEuvlXYVNv3wz+Rn6DBbMkgf0o=
+Authentication-Results: mail-nwsmtp-smtp-production-main-82; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Kalle Valo <kvalo@kernel.org>
+Cc: Navid Emamdoost <navid.emamdoost@gmail.com>,
+	Qiujun Huang <hqjagain@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	lvc-project@linuxtesting.org,
+	Dmitry Antipov <dmantipov@yandex.ru>,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
+Date: Mon,  7 Dec 2026 11:53:38 +0300
+Message-ID: <20261207085338.217146-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -53,80 +68,92 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-mt76-npu-sparse-fix-v1-1-78f204b6d8c1@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqDMBAF0KsMf+1AHNpocxXpQtKxnYVpyNgii
- Hcv9B3gHXBtpo5EB5p+ze1dkKjvCPk1l6eyPZAIEiT2EgZetyFyqR/2OjdXXmznW5YcLjJGvUZ
- 0hNp0sf2/Tvfz/AEwkOtQZQAAAA==
-X-Change-ID: 20261207-mt76-npu-sparse-fix-9c2c04286e56
-To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
- Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-wireless@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, kernel test robot <lkp@intel.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 8bit
 
-rcu_replace_pointer() declares its local temporary with typeof(ptr), so
-passing an untyped NULL makes that temporary a void *, while
-rcu_dereference_protected() returns a struct airoha_npu * or a
-struct airoha_ppe_dev *. This results in the following sparse warnings:
+Local fuzzing of 6.12.118 has reported the following memory leak:
 
-  npu.c:514:15: sparse: incorrect type in initializer
-     (different base types)
-     expected void *__tmp
-     got struct airoha_npu *
-  npu.c:519:19: sparse: incorrect type in initializer
-     (different base types)
-     expected void *__tmp
-     got struct airoha_ppe_dev *
+unreferenced object 0xffff8880163a5140 (size 240):
+  comm "kworker/0:3", pid 4966, jiffies 4294959280
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+  backtrace (crc 83462835):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:43 [inline]
+    slab_post_alloc_hook mm/slub.c:4186 [inline]
+    slab_alloc_node mm/slub.c:4231 [inline]
+    kmem_cache_alloc_node_noprof+0x184/0x2d0 mm/slub.c:4283
+    __alloc_skb+0x10f/0x470 net/core/skbuff.c:671
+    alloc_skb include/linux/skbuff.h:1356 [inline]
+    ath9k_wmi_cmd+0xb8/0x580 drivers/net/wireless/ath/ath9k/wmi.c:326
+    ath9k_regread+0x7c/0xc0 drivers/net/wireless/ath/ath9k/htc_drv_init.c:242
+    ath9k_hw_read_revisions drivers/net/wireless/ath/ath9k/hw.c:287 [inline]
+    __ath9k_hw_init drivers/net/wireless/ath/ath9k/hw.c:572 [inline]
+    ath9k_hw_init+0x4b4/0x21d0 drivers/net/wireless/ath/ath9k/hw.c:700
+    ath9k_init_priv drivers/net/wireless/ath/ath9k/htc_drv_init.c:662 [inline]
+    ath9k_init_device+0x74f/0x1bc0 drivers/net/wireless/ath/ath9k/htc_drv_init.c:839
+    ath9k_htc_probe_device+0x1d0/0x280 drivers/net/wireless/ath/ath9k/htc_drv_init.c:963
+    ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
+    ath9k_hif_usb_firmware_cb+0x20b/0x4a0 drivers/net/wireless/ath/ath9k/hif_usb.c:1265
+    request_firmware_work_func+0xd9/0x2f0 drivers/base/firmware_loader/main.c:1208
+    process_one_work kernel/workqueue.c:3266 [inline]
+    process_scheduled_works+0x83f/0x1110 kernel/workqueue.c:3347
+    worker_thread+0x994/0xd90 kernel/workqueue.c:3428
+    kthread+0x292/0x330 kernel/kthread.c:389
+    ret_from_fork+0x4b/0x80 arch/x86/kernel/process.c:152
+    ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:244
 
-Initialize the local pointers to NULL and pass them to
-rcu_replace_pointer(), so the temporary is inferred with the correct
-pointer type.
+This leak was originally fixed in commit 728c1e2a05e4 ("ath9k: release
+allocated buffer if timed out") but (probably unintentionally) reverted
+in commit ced21a4c726b ("ath9k: Fix use-after-free Read in
+htc_connect_service"). So restore call to kfree_skb() on WMI timeout
+and adjust ath9k_wmi_cmd() control flow to simplify error handling.
 
-Fixes: 7fb554b1b623 ("wifi: mt76: Introduce the NPU generic layer")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261205065756.MAVmJQWB-lkp@intel.com/
-Signed-off-by: Lorenzo Bianconi <lorenzo@kernel.org>
+Fixes: ced21a4c726b ("ath9k: Fix use-after-free Read in htc_connect_service")
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+Cc: stable@vger.kernel.org
 ---
- drivers/net/wireless/mediatek/mt76/npu.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/wireless/ath/ath9k/wmi.c | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/npu.c b/drivers/net/wireless/mediatek/mt76/npu.c
-index c4c7c0af6321..91f22b2bc441 100644
---- a/drivers/net/wireless/mediatek/mt76/npu.c
-+++ b/drivers/net/wireless/mediatek/mt76/npu.c
-@@ -506,17 +506,17 @@ EXPORT_SYMBOL_GPL(mt76_npu_init);
+diff --git a/drivers/net/wireless/ath/ath9k/wmi.c b/drivers/net/wireless/ath/ath9k/wmi.c
+index 520bb2347dfc..1410272c17f1 100644
+--- a/drivers/net/wireless/ath/ath9k/wmi.c
++++ b/drivers/net/wireless/ath/ath9k/wmi.c
+@@ -345,8 +345,10 @@ int ath9k_wmi_cmd(struct wmi *wmi, enum wmi_cmd_id cmd_id,
+ 	}
  
- void mt76_npu_deinit(struct mt76_dev *dev)
- {
--	struct airoha_ppe_dev *ppe_dev;
--	struct airoha_npu *npu;
-+	struct airoha_ppe_dev *ppe_dev = NULL;
-+	struct airoha_npu *npu = NULL;
+ 	ret = ath9k_wmi_cmd_issue(wmi, skb, cmd_id, cmd_len, rsp_buf, rsp_len);
+-	if (ret)
++	if (ret) {
++		ath_dbg(common, WMI, "WMI failure for: %s\n", wmi_cmd_to_name(cmd_id));
+ 		goto out;
++	}
  
- 	mutex_lock(&dev->mutex);
- 
--	npu = rcu_replace_pointer(dev->mmio.npu, NULL,
-+	npu = rcu_replace_pointer(dev->mmio.npu, npu,
- 				  lockdep_is_held(&dev->mutex));
- 	if (npu)
- 		airoha_npu_put(npu);
- 
--	ppe_dev = rcu_replace_pointer(dev->mmio.ppe_dev, NULL,
-+	ppe_dev = rcu_replace_pointer(dev->mmio.ppe_dev, ppe_dev,
- 				      lockdep_is_held(&dev->mutex));
- 	if (ppe_dev)
- 		airoha_ppe_put_dev(ppe_dev);
-
----
-base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
-change-id: 20261207-mt76-npu-sparse-fix-9c2c04286e56
-
-Best regards,
+ 	time_left = wait_for_completion_timeout(&wmi->cmd_wait, timeout);
+ 	if (!time_left) {
+@@ -355,18 +357,12 @@ int ath9k_wmi_cmd(struct wmi *wmi, enum wmi_cmd_id cmd_id,
+ 		spin_lock_irqsave(&wmi->wmi_lock, flags);
+ 		wmi->last_seq_id = 0;
+ 		spin_unlock_irqrestore(&wmi->wmi_lock, flags);
+-		mutex_unlock(&wmi->op_mutex);
+-		return -ETIMEDOUT;
++		ret = -ETIMEDOUT;
++		goto out;
+ 	}
+-
+-	mutex_unlock(&wmi->op_mutex);
+-
+-	return 0;
+-
+ out:
+-	ath_dbg(common, WMI, "WMI failure for: %s\n", wmi_cmd_to_name(cmd_id));
+ 	mutex_unlock(&wmi->op_mutex);
+-	kfree_skb(skb);
+-
++	if (ret)
++		kfree_skb(skb);
+ 	return ret;
+ }
 -- 
-Lorenzo Bianconi <lorenzo@kernel.org>
+2.56.1
 
