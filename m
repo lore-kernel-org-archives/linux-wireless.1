@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796635527;
-	b=tTn0B7baWNXiWXwlvMJlBywO32uIjbSdv4HBxeoNEmdhb/YjonH2OV1/bDOucFjhD97p
-	 LwKC7VA2A5BWobpMUJjg7mpFFyRU6S4J51AYRUh1ITYtUCbt+adFRR3/jZdJRFUbJViwF
-	 FHEQ10U0S+2mPRQJav13ju6HA8C2igX97x3tM5/3e7Mna5jnNGsc6oSHwsLlW8BDjYZii
-	 J68/MoMV654O5ZkKty9tyaeirhr5dyzLKPuLGslYx7OnOReanC9ngqSGEBmgCkJhUhpmk
-	 5p0fM+wU3XMg0NtGk8/WTUqijdOeSiBmJlFBdzM9ghn8EPD5n9AGK7nLfoohq2gq/OA==
+	b=SXg2aT/es4HkD2Tj2lLxuK9KJW5Fv8N5TiGzCPs4hAj/Mh3lyNKAX9f2f2pfq4cAdbFy
+	 +S9eEDqytZt3HLusV8p72utHD4k1hD9fFMj9VMSPuBd7LvgZqNpUATMQoglcxsSggjKj0
+	 BaVlxit2kqlNVzs034oThY+575CwxbQNYiG3Z6lcdZvDLBi9aCMd18rhh9C6dat605bWb
+	 mDDFmN4+Ms5hxlsr6LFFnBScDTvcNdlgWYEhM31mPaOGF0hAsLPeq5MvHtUuMsfjZvFwE
+	 ItyfjVr2ox5atjMnEK/SUPSPPj3mOKfkCRLt9Tf5VZugVmuBcliubdenOqHbNrPJ2SA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796635527;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hCWm60eE0BrXKJ5Kwhh7UOGcxnBdGwovsav7ZLP7/kI=;
-	b=Tq8JGDbtXPmOsoKuMmbQ+AKMYnJzTrnC6FUFxFoegNNDQ3KpHXom43nALnW6jrWMy2hI
-	 JwAkU8zJitZN0zU2gbpoFvYU1QP0SM1xN1ZsAxTm1Q+TaWMTIgvVIt/ufvtjRl7gMzS7m
-	 SbTuYf4XMWu2ny4IpOSpgA31UTpLvIBD8n/6spxmED9snIAE32I4+RJjiV8uGE9dtWVBt
-	 z0pNYeNxA6qDRlgzccPu8qt8hNUM4viTfQxWEw4N2DIgsEGknLw8NKeyKPCOoL4TVzL74
-	 RgJPPTLFlNILTQ4So2OpmwARz9TrqatuZUv+Lu/X9g62SvaN4MSNGIvQQaY8kpRQsOA==
+	bh=2Htlpl/90TqerssLKKxtjSJtFVKgG17LSWk5J0qr1hw=;
+	b=pKK0g8SLlYBOXYSXHuhJtzoUToBxuZtNvgtlvGRO3L0n4l4NM+g7Fay6mENpsUlZrXS0
+	 1Fuj9aSTIe5jMozMMy/C7GY2wEM/KXvhusKKDOHfGcbT+sdy6b+x1h/uE8RqNEjF35GP8
+	 Pd0r7gfYkVSEx3WeZNUe1rujunL2GeaeN3VJehv2tBl0sJoMp/DFa5mXNb1Bfl1iX291+
+	 0iqiGL4ToJtDLfpvaqL91IPDXE9z2iwsXSXkG6axQyzu0qIMiAZ+2qblTGad5zp7RAQF1
+	 l55EsUHizXNBJWm3lpKe6KH9i3k9eH3IlTkM3UQqqYFt8PWyFWvJFyDOusMrxtCTeJw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1rtqSv5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J05RtgHM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182F6606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E86606A6A6
 	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 09:25:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e1rtqSv5
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J05RtgHM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796635527;
-	b=jlWADef+7wjudbAadeLr3LSfpNPKJDbo1uQbTbgpfbUcubOif7XuH0sHRZsWXG5yh0tY
-	 mPlkVNc6bAVBVbgve+tv/wDqmeB5V9UvvP9D99UUMDZENQ03sfqOqOSs6sR+5yB6GqgNR
-	 5i3mutSqI+i1rk33wke6Dm75nCt4Ue/iO8yHaBlrIf92yNLDV7J+2bg3RcnFXd2Oe9HQV
-	 aoKERd322liCEOG9pW3Cw9gSvUksVRH3/VTNXbFTcowcD/XpdBFP+3XH0x1R7UUrLVqcs
-	 aQhabP/yESHBs8QlPr7fEuIsKy7cxMB19o9mE4oKuVQoP3IjKfRByjVn7LVWfFLEPaQ==
+	b=QvS2WK7IbaHqIEGKQvay2/EehNj8nM7zqmQGuC+219mcAcsTHBm5s72tK0rtHqqiMJx4
+	 vbym5DT3SgDvE/amCeVM21mPwiMfA0t4cWy5BKZYOrvE/Up3jYGLL5d3xe9Yqa7rscdgV
+	 rGv8nxoX8h2mv9rIWekQC0Q1E8oSR5j58kAw5QY9xT8pHYCBk7EDMh3a+Cw6J3WGS9HvD
+	 HQGd2Az+xKYncpionJaFCQaT37qMO86HIa9qBPfeJNITmMK15XdxxXUaz4bTJlli5G6Kq
+	 ZnBCNg+9FiHQb2pSl0ClmO5kKUOXUOm6ElBKOi2nAMh0ETKDnJBsv9UkXy/cRsLrIAg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796635527;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=hCWm60eE0BrXKJ5Kwhh7UOGcxnBdGwovsav7ZLP7/kI=;
-	b=h1cdB6W7P8/Ccm0AMRFAfojLon9WDytMwyhv2T18ke9LjK4pmAwYI11wKhkQPfOga9mW
-	 ettGsJkXshpVfKsfhVp6PLoIgz/NstyE8mElqD8Cu5td0zIdR1x9wzYJJlOvePjR9ekdA
-	 r+NgKlodRfmz44xBpg7iFMhXIF6OxXQV8LFNoJKhZvptWux5w7hm4gOMosdbQWPWW6ijW
-	 n/ZwpTHtiS5HvuGgHxiCjftvWyz9gtrMEFVJ55YTRABiaEbB6rXC+p1FOaWEiXj9EwoKh
-	 9axe0yHxrDKj34beOAmme6ntO97GHxOGMvdlddQ2u6M1nPutc4dWuo/tnkgoueWZ2Mw==
+	bh=2Htlpl/90TqerssLKKxtjSJtFVKgG17LSWk5J0qr1hw=;
+	b=zzm6BagoftAq4JjBt4FDZqUk2DBjSFWbOwkwt2uRomhM8uVaFr2F80gK/L/ToXUf9M5u
+	 +InJYGfn7EmSqyai7cMUaw+CNizsQEE3Ap+qFrzdGlkC63Fj0s+KjE9pHSJ9WHEKki59K
+	 XNjXoCawogqgZEZhR5n1sQYhpXwVsTCloVjFLS9ntSkeq6BOfo38mfexy62aEZFRjJ3ji
+	 RGWuUtQMD0sG7FsXsBg1j1ScjLtfH4zoWGQcVR2ztz623z47X4Ac/AKN/Hot8sBliGDc7
+	 zNA0cpxiBx9hUod5sZ0GPfbhyLcXdX+eh0YGMy2Vp1/M3U6CizUTVxHFCBuQ2qKafCA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 568C91F00A13;
+	by smtp.kernel.org (Postfix) with ESMTPS id 81E961F00A18;
 	Mon,  7 Dec 2026 09:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796635526;
-	bh=hCWm60eE0BrXKJ5Kwhh7UOGcxnBdGwovsav7ZLP7/kI=;
+	s=k20260515; t=1796635527;
+	bh=2Htlpl/90TqerssLKKxtjSJtFVKgG17LSWk5J0qr1hw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=e1rtqSv5OjgIrS4jZ5pAwRQpN9W9plfNgqhB8bf4EFfyjyA7BVww55lUqyJdPBJnx
-	 rcHI3XDDAMhvG9xl5C3JOf3hp0G8bmsbpQ5N/WhaqyDGRRZ3NfNBaRvm6FpmGDq5BE
-	 OeiMDNcxgtXPT2patoveZxPNDiL8Ja7UCaxRyPT3R1ZAgVYqlrWDaVXhF6whh635HL
-	 eC6DFJbvzJVJ9it+9nJPrRJ1uwMGciRZB9VhpKjVoHj//AMQ+Hzd3iXEdmPsnMxj6I
-	 doUhX821+ePxZHrj7OPeNU2Yw62dFPmDruYNKTu3Ne1B0Joh8YAcjm+rxaX6QY1ZfU
-	 o+8Jk/H0Kz6mw==
+	b=J05RtgHMxQR41XUlIgf5y1Oid8yyV+BopzEqj6KGJxflXhAEDVxqdHbHocqGtlqsg
+	 +k4x0TvxrloS9f1hi6rpSisZU7reCPnXU5t4tQS8Vb9JvwoV0aAPRJWYmiQqTIJuce
+	 lAqca8OI8X3ngLX7oeJVXvdKCl8YAlINB2eJrvkEcTnmJne4gtICBHxEQ5yHdFkg8b
+	 szEEg0GpiZI8Jr3L1sYCAZiW5P8hiLBvHR/Zvx/gVZBgei9kkPbfrxbvXA1tZJ5u8l
+	 81lAZEjYr7HgStZc0s751pDOIO+Q9UGRc7lX1Ad3qBt4gRqNP3wmAHFgYNVpI47ivV
+	 1zXCJbOtoI2Sg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D775850C04;
-	Mon,  7 Dec 2026 09:25:25 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0E7E250C08;
+	Mon,  7 Dec 2026 09:25:26 +0000 (UTC)
 From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Mon, 07 Dec 2026 17:25:27 +0800
-Subject: [PATCH wireless 3/4] wifi: nxpwifi: validate scan response extents
+Date: Mon, 07 Dec 2026 17:25:28 +0800
+Subject: [PATCH wireless 4/4] wifi: nxpwifi: check the vendor TLV length in
+ the BSS start event
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261207-nxpwifi-fw-lengths-v1-3-9204d8bafbe5@gmail.com>
+Message-Id: <20261207-nxpwifi-fw-lengths-v1-4-9204d8bafbe5@gmail.com>
 References: <20261207-nxpwifi-fw-lengths-v1-0-9204d8bafbe5@gmail.com>
 In-Reply-To: <20261207-nxpwifi-fw-lengths-v1-0-9204d8bafbe5@gmail.com>
 To: Jeff Chen <jeff.chen_1@nxp.com>
@@ -91,11 +92,11 @@ Cc: linux-wireless@vger.kernel.org,
  Francesco Dolcini <francesco@dolcini.it>, 
  Maoyi Xie <maoyixie.tju@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796635524; l=2539;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796635524; l=1471;
  i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=4noGsRlXGyUC27RTNHlCvymjThEbIYoEdEScSQCFZNI=;
- b=7U169J3W6qUbVhbwcOa8iROpshf8H7Mp33qRt+LHgynp/YxFAfxtKURirbOjIsJSSKu6LreWZ
- +029UAHmUqEA7AgroBl0hque9VR5XIestbf7fn0Zmcdvx0zXWGRJlEx
+ bh=wByrfbtVjGb5XySpf7HpO7RVRW/NU1q0MpMC3cxM57U=;
+ b=ZM54T4ohg1Vnb7HxVjKO6O2YsOS2WpyM0PuCyfjUGnnQjp0oMih5XshgTW2HOFMh9QNcCvDKF
+ gWVBczGDwRQBSIjr2d4EiIUZV3DsuhQqvFLpqvqRDe8wUDqTBEBgo3s
 X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
  pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
 X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
@@ -106,66 +107,41 @@ Content-Transfer-Encoding: 7bit
 
 From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-nxpwifi_ret_802_11_scan() subtracts the firmware's bss_descript_size
-from resp->size to get the size of the TLV area. Nothing checks that
-the BSS data fits in the response. A larger value wraps tlv_buf_size,
-so nxpwifi_find_tlv() and the BSS parser read past the response. For
-BG_SCAN_QUERY the old size also ignores the 4-byte report_condition.
+nxpwifi_check_uap_capabilities() reads every vendor specific TLV of
+the BSS start event as a WMM parameter element without checking
+tlv_len. For a TLV shorter than 24 bytes,
+nxpwifi_wmm_setup_queue_priorities() reads the AC records from the
+bytes that follow the TLV, up to 24 bytes past the end of the event.
+The TX queue priorities then come from these bytes.
 
-Reject a response that is too short for its fixed part or its BSS
-data. Compute the TLV size from the real offset of the BSS data.
+Skip vendor specific TLVs shorter than the 24-byte WMM parameter
+element.
 
 Found with a CodeQL-based static analysis tool. Reproduced in a
 userspace harness under AddressSanitizer. Not tested on hardware.
 
 Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
-Cc: stable@vger.kernel.org
 Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
 I used an LLM to help write the harness and this patch.
 ---
- drivers/net/wireless/nxp/nxpwifi/scan.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/uap_event.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
-index d68fe4c5a32f..2055a586aca2 100644
---- a/drivers/net/wireless/nxp/nxpwifi/scan.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
-@@ -1950,6 +1950,7 @@ int nxpwifi_ret_802_11_scan(struct nxpwifi_private *priv,
- 	u32 bytes_left;
- 	u32 idx;
- 	u32 tlv_buf_size;
-+	u32 fixed_size;
- 	const struct nxpwifi_ie_types_chan_band_list_param_set *chan_band_tlv;
- 	const struct chan_band_param_set *chan_band;
- 	u8 is_bgscan_resp;
-@@ -1982,6 +1983,14 @@ int nxpwifi_ret_802_11_scan(struct nxpwifi_private *priv,
- 		    bytes_left);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/uap_event.c b/drivers/net/wireless/nxp/nxpwifi/uap_event.c
+index 20b7b53db236..97dfd21dac11 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/uap_event.c
++++ b/drivers/net/wireless/nxp/nxpwifi/uap_event.c
+@@ -203,6 +203,9 @@ nxpwifi_check_uap_capabilities(struct nxpwifi_private *priv,
+ 			break;
  
- 	scan_resp_size = le16_to_cpu(resp->size);
-+	fixed_size = scan_rsp->bss_desc_and_tlv_buffer - (u8 *)resp;
-+	if (scan_resp_size < fixed_size ||
-+	    bytes_left > scan_resp_size - fixed_size) {
-+		nxpwifi_dbg(adapter, ERROR,
-+			    "SCAN_RESP: BSS data exceeds response\n");
-+		ret = -EINVAL;
-+		goto check_next_scan;
-+	}
- 
- 	nxpwifi_dbg(adapter, INFO,
- 		    "info: SCAN_RESP: returned %d APs before parsing\n",
-@@ -1993,10 +2002,7 @@ int nxpwifi_ret_802_11_scan(struct nxpwifi_private *priv,
- 	 * TLV buffer size = scan_resp_size minus the fixed fields, BSS
- 	 * description data, and the command response header (S_DS_GEN).
- 	 */
--	tlv_buf_size = scan_resp_size - (bytes_left
--					 + sizeof(scan_rsp->bss_descript_size)
--					 + sizeof(scan_rsp->number_of_sets)
--					 + S_DS_GEN);
-+	tlv_buf_size = scan_resp_size - fixed_size - bytes_left;
- 
- 	tlv_data = (scan_rsp->bss_desc_and_tlv_buffer +
- 					  bytes_left);
+ 		case WLAN_EID_VENDOR_SPECIFIC:
++			if (tlv_len + 2 < sizeof(struct ieee80211_wmm_param_ie))
++				break;
++
+ 			/*
+ 			 * Point the regular IEEE element 2 bytes into the NXP element
+ 			 * and setup the IEEE element type and length byte fields
 
 -- 
 2.34.1
