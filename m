@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612539;
-	b=OG3yWgUnvWNTm3EyCqQsvaQBCy5fHyMpaDeSVjovsfFu6AQ6LEUYOeoVCk0IBr462vy8
-	 YEW/8TwICC1bSiyopTOKHRHfKqrUq+CnoNMTV3pNGnRtNOCMpa0qXRuf/QOkX2xlEcr1t
-	 KxqGX8H9mjqyIecrOcOe7QtOChv+v0olSR2kE8pVtrQnA7yHlrQyykhhNfa7XV/PL1wSc
-	 JAiqJsuUsZ4941ze87nNd0KgXJQQXCO6wNSarwo+nRcmEwmQ53vrTCUiTRQZM/tDPIzwU
-	 8lJolHqDOJleG6rz31kCLwSDxB9Zg1JScyTkmkY7x/F0CSe4jGEo1USuYx+tI/BNKgg==
+	t=1796612541;
+	b=zPM9qO6egrHCGadaj5xcrsHWyDwzOBhRN0yB23oU+qZOTZ5ZM7vDTBuU0/2Ynb3XHbLc
+	 s4PcfD65/L8Pj7jPca61PRBwMVcq1gJpzmTD3QKoI4ONIQ/qWEUu16hDUvLLQ8dBXNgQO
+	 7WzQWPvj5D1TIuapHen5jC8UNLMvwr8emm7ullNacdIafae3F1VlTw0nzdHveBTRpmnSy
+	 IqUI3O+EvUtfnrJkdJuKrReAGu4+Nhz5e25GZJ+fJXfN89Wqgo+g71IU3KTaG6LobGnG/
+	 gFGs58P0D/IfyNIPqK7se0DWcyNcOFBM54lHZDE/UlovQeoC7tdpemW1NLnlKKydcdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612539;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612541;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=D0T6M+sj+nj2qXHK+lRT8zjUp2Dye3WE9tsHVr4o3t0=;
-	b=CFibHArQkT8k4S0qVqz+YLwSwmrqDjrD04FXAK3lLOjtuds1zV5tAYxlEFZQyfDGMUHa
-	 p1LxGoHAKp4zKPAr/RhxggRM2OLadKRIsJkThAnl+Mx+zrQZt3Qo1xORf+tRDd5OekhrH
-	 O8ad0UMMLYJFbsTmillHh/vAVLMXb4PrsENiDS2zhMdQj6Gba8Lb1Ddr9Ih6jCMse5MYO
-	 qj8QGcVSRdfQN1hXNqCvLjGBif0JNruUJxWPFBJDlLGqZZUiE4ADkjKq4uZxFtf90V2vX
-	 l64M3mK+fpUt36XUNjJuC54Oy9CRVcPnpEBPhi2KOu3Mg2X+i4F1golDEFrh3gVU/jw==
+	bh=bTsPzpmNAfgP4wjyjLzVTmu6JDBa7y0GVHJ+CIBmZKw=;
+	b=CK2XNfvOjzgrgsDQEUTry/JNGyv+ynMDVOya7spGp3RD4SeJzxP6SiUgDFcKHbWomw9E
+	 Ftlzc/7dvz+3zoDQRx59evWCZlMt1+TvmHl2W/MuJq7DOJxKmFZDzrtbSz0GdfysxNasV
+	 CcsaSe3kdpGU9gx9M9uijFsQvoHwS6Qu27NigVsqxKTvEoSAZrxHrdgvqM5ZxmqgTJ3AC
+	 XNHuykiMZPYuIHjhmQ4hY41uLDkZRZtmQVBnPNaLYFZMs0H3KlHjBQ6nJlwEoFqCryzoU
+	 Ez7/UzzGKJFVoBD3Iy+PRSHtWaUmgrBBm2Gq2r7nuSKswXOpuew8lW4xvk8OevfuEgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=FJrVhp4v;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OIWslQ4y;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B563A606A32F
-	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 03:02:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B563A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDFAF606A332
+	for <linux-wireless@vger.kernel.org>; Mon,  7 Dec 2026 03:02:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDFAF606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=FJrVhp4v
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c553fbacdfbso116752166b.3
-        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 19:02:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OIWslQ4y
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c52640e8b95so358305966b.1
+        for <linux-wireless@vger.kernel.org>; Sun, 06 Dec 2026 19:02:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796612537; x=1797217337; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1796612539; x=1797217339; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D0T6M+sj+nj2qXHK+lRT8zjUp2Dye3WE9tsHVr4o3t0=;
-        b=FJrVhp4vtoXWYD4OGOuct5j1lNH+9XRStd5/11CW6Vd+EnosgOgD5iLfhmdNNFFlzr
-         6+W1Qm3rXi74ttWejcUv8kHGw3OgWI58oPfYh5yozu8XDKY+JV53Z4bM6UYicwyk2OBn
-         go6/DpeRkSpyg6SAdNaAxaXJMV4AGA5fSpZ2xARVyBNKzxXxyLmGz87+ezW6wIii7RUT
-         qhWQg1YGRysJenmB4/guegzVa4aaClZpdqDoOaA4mD7xarv/PzZwlCnxM8BB4Oqn4twn
-         XDxYTwLZaT1sBdz7O+fhd+WlitZUEV2+0adlLY35NGUacbDw0kP53xzEmLS/0fAi0brB
-         zVng==
+        bh=bTsPzpmNAfgP4wjyjLzVTmu6JDBa7y0GVHJ+CIBmZKw=;
+        b=OIWslQ4yL0TmNFjgVtmDAjTEktZMKlkBMYDWm+1faCddMqkEuEjM1OMbYITZWvhRv8
+         Pkl4juozZij6oaemWkp24QD/8uU8ctZRBGawQS4iuMXoxe75taN13HydzB5h1nJQKnAj
+         S5l2uSICm29YIhGpHC3UsQZ3tS2vVLpZMkVt3bJ/MGEgKGr/C4FMMbGnLoZ8ke68LsxR
+         Hx3t5whvsH3VWo/mJPesLv7RCwr5kHqjexm16yK79QXTMXwwTnlxwTcKRpiB5+b7YvOO
+         JARStVyJHYh6prxI8m8EZY8Pudrl0Ffz6W7/QgbiY6PLyAjuzjr+memVb+HG5JtmZl3I
+         nxkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612537; x=1797217337;
+        d=1e100.net; s=20260707; t=1796612539; x=1797217339;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D0T6M+sj+nj2qXHK+lRT8zjUp2Dye3WE9tsHVr4o3t0=;
-        b=TK/vEkxX8XnpWVJAqJpH6/H6RHAH8jWbZ0PbtwjK2j1uHLNdAS0EQ82v4G0pJ8ZmKC
-         hb6gsLvTNlmnCrdfiP2JgXh/qqTA6tuNiKeFTcAP+h63WK+0GVrAnifU6kWmyq4xfX7b
-         ndgbTSHpETLvDlDHL+gpAahtvC8DXPe1PlqsG9t8Zb22b9Kw+TjuUv6MNHUY1viembXH
-         +mrYpFd9njjj8lWdwAsTcrb1NiIeFjk9iCP0TGou8cBqt0EdqO7LeeVP3T5eptLhAWWx
-         MQshIgio4zNaQy9c4BRykrSgXHqPu95A6qI4Otaqu0po9f/mPudhv1DIYXlwykbjXnD+
-         BeJw==
-X-Gm-Message-State: APuU4Z+qdNf6CGzXg2bU8elGQ4NIPwthsiKDvHtA3A6ciIFl63ihiFOz
-	3vZlDsQmsJh2+d0mzltlr9to5jydnwL63NDyx5KSKucxoxsD2gKVc1ckulk1F8M4AQ==
-X-Gm-Gg: AZFdTZdFTuTAIfhrdzm2py0CP+1YlVCJIpxKmy+DShSbknuIjZRg2uTP9gG/b/LssJn
-	1Gd17Mi8eykwTP0cdl5pshpQQD+47IkfQy+oaLyOJfLcL+Gem0mbTS0npFzaSEyG+F6VeTQCmIq
-	KD3bCTrVhBgxRdlHazutkSbBa5h9EmaII34erCEst2R7B3LATlqZZfPLYVVPwOO6BgLA1alwrP2
-	YStzIqEW98eqFQv59voG3f0WMxXx8DurupfiaGy54g7tCvq9XWWVT++cUvrYX4qYfcGjfFNc5XE
-	QWGB+fAlBWN9OXNTAAIMZBY1DLwlk02jRvwGfF4Asb30TEoUu42ntnlsGuo48OxJLrfnkw+O2bS
-	UGIsoNtSrrJ+TNjJlO7xFd+vfABrbahly54Ofv/N8nKYuuw7V2gaJ0FDw5u7H4e3pjQ9MbHjSGw
-	sgMalxBsf+eaS0tW7peWAuzQNVpszqIg2Hz3ipx8sQPaZB9s5nUGGfQmn6bgr6f4jH/EgM3JXLj
-	N8qGXFn6UcYz8LknerMMXqVNLjMQ+R9rhUfzVDxXyosbFMP0wAyVLfUpUOKvUSgJJbLoe+sR+wy
-	WE/kgu4f4a88SQPj11jqsYWbTtGJ0U145Agi+1A0PeTxAN2tD2E19Vwh59UaqrC8ReroQyQEodQ
-	JEUi2nV3uHvExghlz0LcLxXCkhzGJcxg/h4ErWDni8oC22oz/TYxdGUDAmDdjdlA2JhGRaT1A01
-	CAj06StHyDf59in+zLmCpo7nQBltypXAMlygUp4grgNmqG4cmb5WB25a+ytSUY2YSkd+3kZvEGN
-	wTW+ttgPmfDNnfblfJkSOuP96s6wjQmGH7qcYcTrj6PbGyL6v/eQJj+0GR0g13m2u6XmjAMqZbo
-	FeYc4QnHWsQ=
-X-Received: by 2002:a17:907:3f9a:b0:c52:5646:aea2 with SMTP id a640c23a62f3a-c5261a3b3d3mr478210666b.7.1796612537206;
-        Sun, 06 Dec 2026 19:02:17 -0800 (PST)
+        bh=bTsPzpmNAfgP4wjyjLzVTmu6JDBa7y0GVHJ+CIBmZKw=;
+        b=LEIKKtHfr7/626+AInemP/A/QY32QTdZu9CrHqkCcElNYUpa4LXYLd8FvNV4HJLT1A
+         NMlYPXy+TM/JuzXBzof3ussy5qN3kmlepFAhYTVLrW4HyYRF8fy4fg0eu5xoLsiEO++u
+         501hYi790LOzSc0V2/kEbaAP5SSgyF2eX4Zffq8q40rE0rOdiCZibENxRGH6jYEn2gM8
+         PEML+dl3sidvdzdkBh/WOQW9friiRUSlI1czL2XVTW6KsxSNjqajz18pCTW7Zpzge1Nw
+         +7xyGWiZfoAwLEUL4NQk66nmSDYYdd4gf9N+sIQVdhQTD95iqBJHm+yGVB9bW14tDxAF
+         twVA==
+X-Gm-Message-State: APuU4Z/Axl6MInjYKQ0rXQqZHlz76TER2VuviztCtbU4JYlv4t4y6sss
+	poJyR6R4v++rh31YbTZDafyuahxfIANLl0UG5rcPeGSlTP5naXhDm3zGDjK4wdq+1D0er1+oYnE
+	ByymsZB73
+X-Gm-Gg: AZFdTZcdoHi0+E/7sz+vHNzC69JkKvOXjEBbelP2Q/jld+mHmnzVr0O/Cnb3lJ8KxdE
+	zpb7Hf6p5+Pap4JVyMDM7ko2b2myQKWuc1cA/ddoQDij0Hx+DF291DvQt9rakK78o0v9P08Htsc
+	R0AE3ilxXo9HCZlxyh7L3GI0Ogg8r0RPoqXiN4CfGEROLa9RdLtN8W6TCaXDxvdGH7pxcwalIjW
+	6/PxH6+PTfhQwzNZw1JE9tgRVWAdsYkX4dEEoRiPZarH4H40wMavZCB2ANnMAiRR9DlPMJpclMy
+	QAGLr3X6zhj5zpfAWnCnbqWut0vXkYikCrlzgra6YX9Y9y9d6qn+TFYLkLFjinj5faSM2HSFfFn
+	5YcbWNwi8vc43TDJdCchMCdE2xBeoe6WiWxlPDciRE0n9g8kG0ahgefPSoykYTLYpmk5l0dTZQN
+	XlksvWjIvGpf5xqIZ4wmpA5Mj7GAN9N0kE2gkj0V2nEvFLM8qLHI4UHOmloqPOfcvu2S1W5rjGu
+	c/7nguejlm/HfGSlJma5AeTqK0DoMm4SqJJqJ9mcHEVT0FNKiBLca9ecjQ8UaqvEuf2yp43iKgo
+	gmAm9/3aRwFD6HWmVwm03XkVoa7uvB6SOBXvgZchgIkfwwVu59qJbs2KEv54znUQ6N6uefoq1IJ
+	HvFuXOuqJo/yv0NTnBhShk0vLBiuo6SI/UbTHw8TjKJ7+ltQiJeWeZcjtJPPoBqkUcQaTMWWU3P
+	IgIykBtCYqxuOziJkKzv5KDP6lPZXhYmqGMsYlWvb/tAay8auuBuA1oMxo8VZR/pqQJSdFtmKr5
+	yxypX/YsZ3IuZX0yO4HmzTBoisHTmwVfJMA6aPD+4SI0OhGnEJNQN+aOZrjBIWaK4hMOiGLTqp6
+	M8MLLap79E1RqWA/5N2bPV7NngJl0Ks7
+X-Received: by 2002:a17:907:2d0e:b0:c55:5ddb:d245 with SMTP id a640c23a62f3a-c555ddbd540mr105234066b.39.1796612539457;
+        Sun, 06 Dec 2026 19:02:19 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.220.22])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64bf15sm386684666b.75.2026.12.06.19.02.15
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b64bf15sm386684666b.75.2026.12.06.19.02.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:02:16 -0800 (PST)
+        Sun, 06 Dec 2026 19:02:18 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -96,9 +97,9 @@ Cc: linux-wireless@vger.kernel.org,
 	mr.nuke.me@gmail.com,
 	rosenp@gmail.com,
 	yaojiale02@163.com
-Subject: [PATCH ath-next v3 1/9] wifi: ath11k: batch TX completion frees and peer lookups
-Date: Mon,  7 Dec 2026 04:02:05 +0100
-Message-ID: <20261207030213.849855-2-julius@bairaktaris.de>
+Subject: [PATCH ath-next v3 2/9] wifi: ath11k: fill the TCL ring once per dequeue run
+Date: Mon,  7 Dec 2026 04:02:06 +0100
+Message-ID: <20261207030213.849855-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207030213.849855-1-julius@bairaktaris.de>
 References: <20261207030213.849855-1-julius@bairaktaris.de>
@@ -113,12 +114,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TX completion handler takes base_lock and searches the peer list for
-every frame, although consecutive completions mostly belong to one peer,
-and it frees each buffer on its own. Carry the peer's station and TX rate
-across one completion run and look them up again only when the peer ID
-changes. Collect the completed buffers on the status free list and free
-them with napi_consume_skb() at the end of the run.
+Each frame a TXQ hands over took the TCL ring lock twice, read the
+hardware tail pointer three times and wrote the head pointer once. Take
+the ring once for the whole dequeue run instead: read the free count at
+the start, queue the frames on that ring and write the head pointer after
+the last one. ath11k_dp_tx() takes the ring the caller holds and does not
+fall back to another ring while it is held.
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
 
@@ -126,118 +127,225 @@ Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
 v3: no change.
 
-v2: rebased onto airtime queue limits v7, whose patch 2 returns a frame
-whose peer is not found through ath11k_dp_tx_drop(); that call stays, now
-after the cached lookup.
+v2: no change.
 
- drivers/net/wireless/ath/ath11k/dp_tx.c | 49 ++++++++++++++++++-------
- 1 file changed, 35 insertions(+), 14 deletions(-)
+ drivers/net/wireless/ath/ath11k/dp_tx.c | 37 ++++++++++----
+ drivers/net/wireless/ath/ath11k/dp_tx.h |  2 +-
+ drivers/net/wireless/ath/ath11k/mac.c   | 68 ++++++++++++++++---------
+ 3 files changed, 72 insertions(+), 35 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
-index fc3e3cb8f8b29..96e6b9eb5b2d4 100644
+index 96e6b9eb5b2d4..9e753a0f0f35b 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_tx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
-@@ -701,9 +701,21 @@ void ath11k_dp_tx_update_txcompl(struct ath11k *ar, struct hal_tx_status *ts)
- 	spin_unlock_bh(&ab->base_lock);
+@@ -108,8 +108,13 @@ bool ath11k_dp_tx_idr_has_room(struct dp_tx_ring *tx_ring)
+ 	return atomic_read(&tx_ring->num_txbuf) < DP_TX_IDR_SIZE - 1;
  }
  
 +/*
-+ * State carried across one completion run: consecutive frames mostly belong
-+ * to one peer, and the statuses hand their buffers back to be freed in bulk.
++ * A caller that passes @held_ring holds that TCL ring's lock with an access
++ * open, and ends the access itself once it has queued its last frame; the frame
++ * goes on that ring or not at all.
 + */
-+struct ath11k_dp_tx_compl {
-+	struct list_head free;
-+	struct ieee80211_sta *sta;
-+	struct rate_info rate;
-+	u16 peer_id;
-+};
-+
- static void ath11k_dp_tx_complete_msdu(struct ath11k *ar,
- 				       struct sk_buff *msdu,
--				       struct hal_tx_status *ts)
-+				       struct hal_tx_status *ts,
-+				       struct ath11k_dp_tx_compl *c)
+ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
+-		 struct ath11k_sta *arsta, struct sk_buff *skb)
++		 struct ath11k_sta *arsta, struct sk_buff *skb, int held_ring)
  {
- 	struct ieee80211_tx_status status = {};
- 	struct ieee80211_rate_status status_rate = {};
-@@ -711,8 +723,6 @@ static void ath11k_dp_tx_complete_msdu(struct ath11k *ar,
- 	struct ieee80211_tx_info *info;
- 	struct ath11k_skb_cb *skb_cb;
- 	struct ath11k_peer *peer;
--	struct ath11k_sta *arsta;
--	struct rate_info rate;
- 	struct ieee80211_vif *vif;
- 	u8 sta_addr[ETH_ALEN];
- 	u8 flags;
-@@ -787,31 +797,35 @@ static void ath11k_dp_tx_complete_msdu(struct ath11k *ar,
- 		ath11k_dp_tx_cache_peer_stats(ar, msdu, ts);
- 	}
+ 	struct ath11k_base *ab = ar->ab;
+ 	struct ath11k_dp *dp = &ab->dp;
+@@ -137,7 +142,10 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
  
--	spin_lock_bh(&ab->base_lock);
--	peer = ath11k_peer_find_by_id(ab, ts->peer_id);
--	if (!peer || !peer->sta) {
-+	if (!c->sta || c->peer_id != ts->peer_id) {
-+		spin_lock_bh(&ab->base_lock);
-+		peer = ath11k_peer_find_by_id(ab, ts->peer_id);
-+		c->sta = peer ? peer->sta : NULL;
-+		c->peer_id = ts->peer_id;
-+		if (c->sta)
-+			c->rate = ath11k_sta_to_arsta(c->sta)->last_txrate;
-+		spin_unlock_bh(&ab->base_lock);
-+	}
-+
-+	if (!c->sta) {
- 		ath11k_dbg(ab, ATH11K_DBG_DATA,
- 			   "dp_tx: failed to find the peer with peer_id %d\n",
- 			    ts->peer_id);
--		spin_unlock_bh(&ab->base_lock);
- 		ath11k_dp_tx_drop(ar, ath11k_dp_tx_find_sta(vif, flags, sta_addr),
- 				  msdu);
- 		return;
- 	}
--	arsta = ath11k_sta_to_arsta(peer->sta);
--	status.sta = peer->sta;
-+	status.sta = c->sta;
- 	status.skb = msdu;
- 	status.info = info;
--	rate = arsta->last_txrate;
-+	status.free_list = &c->free;
+ 	pool_id = skb_get_queue_mapping(skb) & (ATH11K_HW_MAX_QUEUES - 1);
  
--	status_rate.rate_idx = rate;
-+	status_rate.rate_idx = c->rate;
- 	status_rate.try_count = 1;
+-	ring_selector = ab->hw_params.hw_ops->get_ring_selector(skb_get_queue_mapping(skb));
++	if (held_ring >= 0)
++		ring_selector = held_ring;
++	else
++		ring_selector = ab->hw_params.hw_ops->get_ring_selector(skb_get_queue_mapping(skb));
  
- 	status.rates = &status_rate;
- 	status.n_rates = 1;
+ tcl_ring_sel:
+ 	tcl_ring_retry = false;
+@@ -157,7 +165,7 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
+ 	spin_unlock_bh(&tx_ring->tx_idr_lock);
  
--	spin_unlock_bh(&ab->base_lock);
+ 	if (unlikely(ret < 0)) {
+-		if (ring_map == (BIT(num_tx_rings) - 1) ||
++		if (held_ring >= 0 || ring_map == (BIT(num_tx_rings) - 1) ||
+ 		    !ab->hw_params.tcl_ring_retry) {
+ 			atomic_inc(&ab->soc_stats.tx_err.misc_fail);
+ 			return -ENOSPC;
+@@ -256,11 +264,17 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
+ 	hal_ring_id = tx_ring->tcl_data_ring.ring_id;
+ 	tcl_ring = &ab->hal.srng_list[hal_ring_id];
+ 
+-	spin_lock_bh(&tcl_ring->lock);
 -
- 	ieee80211_tx_status_ext(ar->hw, &status);
+-	ath11k_hal_srng_access_begin(ab, tcl_ring);
++	if (held_ring < 0) {
++		spin_lock_bh(&tcl_ring->lock);
++		ath11k_hal_srng_access_begin(ab, tcl_ring);
++	}
+ 
+ 	hal_tcl_desc = (void *)ath11k_hal_srng_src_get_next_entry(ab, tcl_ring);
++	if (unlikely(!hal_tcl_desc && held_ring >= 0)) {
++		ab->soc_stats.tx_err.desc_na[ti.ring_id]++;
++		ret = -ENOSPC;
++		goto fail_unmap_dma;
++	}
+ 	if (unlikely(!hal_tcl_desc)) {
+ 		/* NOTE: It is highly unlikely we'll be running out of tcl_ring
+ 		 * desc because the desc is directly enqueued onto hw queue.
+@@ -287,11 +301,12 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
+ 	ath11k_hal_tx_cmd_desc_setup(ab, hal_tcl_desc +
+ 					 sizeof(struct hal_tlv_hdr), &ti);
+ 
+-	ath11k_hal_srng_access_end(ab, tcl_ring);
+-
+-	ath11k_dp_shadow_start_timer(ab, tcl_ring, &dp->tx_ring_timer[ti.ring_id]);
+-
+-	spin_unlock_bh(&tcl_ring->lock);
++	if (held_ring < 0) {
++		ath11k_hal_srng_access_end(ab, tcl_ring);
++		ath11k_dp_shadow_start_timer(ab, tcl_ring,
++					     &dp->tx_ring_timer[ti.ring_id]);
++		spin_unlock_bh(&tcl_ring->lock);
++	}
+ 
+ 	ath11k_dbg_dump(ab, ATH11K_DBG_DP_TX, NULL, "dp tx msdu: ",
+ 			skb->data, skb->len);
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.h b/drivers/net/wireless/ath/ath11k/dp_tx.h
+index 9d2cb2a2a1e16..35ec4e45af36d 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.h
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.h
+@@ -20,7 +20,7 @@ struct ath11k_dp_htt_wbm_tx_status {
+ void ath11k_dp_tx_update_txcompl(struct ath11k *ar, struct hal_tx_status *ts);
+ int ath11k_dp_tx_htt_h2t_ver_req_msg(struct ath11k_base *ab);
+ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
+-		 struct ath11k_sta *arsta, struct sk_buff *skb);
++		 struct ath11k_sta *arsta, struct sk_buff *skb, int held_ring);
+ bool ath11k_dp_tx_idr_has_room(struct dp_tx_ring *tx_ring);
+ int ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id,
+ 				    int budget);
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index e82efca9ac8d7..a908d6afaecc1 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -6521,7 +6521,7 @@ static int ath11k_mac_mgmt_tx(struct ath11k *ar, struct sk_buff *skb,
+ 
+ static int ath11k_mac_tx(struct ieee80211_hw *hw,
+ 			 struct ieee80211_tx_control *control,
+-			 struct sk_buff *skb)
++			 struct sk_buff *skb, int held_ring)
+ {
+ 	struct ath11k_skb_cb *skb_cb = ATH11K_SKB_CB(skb);
+ 	struct ath11k *ar = hw->priv;
+@@ -6562,7 +6562,7 @@ static int ath11k_mac_tx(struct ieee80211_hw *hw,
+ 		skb_cb->flags |= ATH11K_SKB_STA;
+ 	}
+ 
+-	ret = ath11k_dp_tx(ar, arvif, arsta, skb);
++	ret = ath11k_dp_tx(ar, arvif, arsta, skb, held_ring);
+ 	if (unlikely(ret)) {
+ 		ath11k_warn(ar->ab, "failed to transmit frame %d\n", ret);
+ 		ath11k_dp_tx_drop(ar, control->sta, skb);
+@@ -6575,7 +6575,7 @@ static void ath11k_mac_op_tx(struct ieee80211_hw *hw,
+ 			     struct ieee80211_tx_control *control,
+ 			     struct sk_buff *skb)
+ {
+-	ath11k_mac_tx(hw, control, skb);
++	ath11k_mac_tx(hw, control, skb, -1);
  }
  
-@@ -856,6 +870,8 @@ int ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id,
- 	struct sk_buff *msdu;
- 	struct hal_tx_status ts = {};
- 	struct dp_tx_ring *tx_ring = &dp->tx_ring[ring_id];
-+	struct ath11k_dp_tx_compl c = { .free = LIST_HEAD_INIT(c.free) };
-+	struct sk_buff *tmp;
- 	unsigned long push = 0;
- 	int done = 0;
- 	u32 *desc;
-@@ -929,7 +945,12 @@ int ath11k_dp_tx_completion_handler(struct ath11k_base *ab, int ring_id,
- 		if (atomic_dec_and_test(&ar->dp.num_tx_pending))
- 			wake_up(&ar->dp.tx_empty_waitq);
+ void ath11k_mac_drain_tx(struct ath11k *ar)
+@@ -10121,7 +10121,7 @@ static int ath11k_mac_tx_push_txq(struct ath11k *ar, struct ieee80211_txq *txq)
+ 	struct hal_srng *tcl_ring;
+ 	struct sk_buff *skb;
+ 	u32 ring_selector;
+-	int num_free;
++	int num_free, avail;
+ 	int ret;
+ 	u8 ring_id;
  
--		ath11k_dp_tx_complete_msdu(ar, msdu, &ts);
-+		ath11k_dp_tx_complete_msdu(ar, msdu, &ts, &c);
-+	}
+@@ -10135,38 +10135,60 @@ static int ath11k_mac_tx_push_txq(struct ath11k *ar, struct ieee80211_txq *txq)
+ 	 * TCL ring or MSDU idr ends the whole round before a frame is taken
+ 	 * from the queue, and so does a frame the hardware refuses anyway,
+ 	 * as long as a frame in flight will restart it.
++	 *
++	 * The run holds the TCL ring for its whole length: the free count is
++	 * read once and the head pointer written once, after the last frame,
++	 * rather than per frame. The head pointer is a device register, which
++	 * is not written while the firmware restarts or when no frame was
++	 * added.
+ 	 */
+-	while (1) {
++again:
++	if (unlikely(test_bit(ATH11K_FLAG_CRASH_FLUSH, &ar->ab->dev_flags)))
++		return -ESHUTDOWN;
 +
-+	list_for_each_entry_safe(msdu, tmp, &c.free, list) {
-+		skb_list_del_init(msdu);
-+		napi_consume_skb(msdu, budget);
++	spin_lock_bh(&tx_ring->wake_tx_lock);
++	spin_lock_bh(&tcl_ring->lock);
++	ath11k_hal_srng_access_begin(ar->ab, tcl_ring);
++	num_free = ath11k_hal_srng_src_num_free(ar->ab, tcl_ring, false);
++	avail = num_free;
++
++	ret = 0;
++	while (num_free) {
+ 		if (unlikely(test_bit(ATH11K_FLAG_CRASH_FLUSH,
+ 				      &ar->ab->dev_flags)))
+ 			break;
+ 
+-		spin_lock_bh(&tx_ring->wake_tx_lock);
+-
+-		spin_lock_bh(&tcl_ring->lock);
+-		num_free = ath11k_hal_srng_src_num_free(ar->ab, tcl_ring, true);
+-		spin_unlock_bh(&tcl_ring->lock);
+-
+-		if (num_free == 0 || !ath11k_dp_tx_idr_has_room(tx_ring)) {
+-			spin_unlock_bh(&tx_ring->wake_tx_lock);
+-			if (ath11k_mac_mark_txq_starved(ar, txq->ac))
+-				return -ENOSPC;
+-			continue;
++		if (!ath11k_dp_tx_idr_has_room(tx_ring)) {
++			ret = -ENOSPC;
++			break;
+ 		}
+ 
+ 		skb = ieee80211_tx_dequeue(hw, txq);
+-		if (!skb) {
+-			spin_unlock_bh(&tx_ring->wake_tx_lock);
++		if (!skb)
+ 			break;
+-		}
+ 
+-		ret = ath11k_mac_tx(hw, &control, skb);
++		ret = ath11k_mac_tx(hw, &control, skb, ring_id);
++		if (unlikely(ret == -ENOSPC || ret == -ENOMEM))
++			break;
++		ret = 0;
++		num_free--;
++	}
+ 
+-		spin_unlock_bh(&tx_ring->wake_tx_lock);
++	if (num_free != avail &&
++	    likely(!test_bit(ATH11K_FLAG_CRASH_FLUSH, &ar->ab->dev_flags))) {
++		ath11k_hal_srng_access_end(ar->ab, tcl_ring);
++		ath11k_dp_shadow_start_timer(ar->ab, tcl_ring,
++					     &ar->ab->dp.tx_ring_timer[ring_id]);
++	}
++	spin_unlock_bh(&tcl_ring->lock);
++	spin_unlock_bh(&tx_ring->wake_tx_lock);
+ 
+-		if (unlikely(ret == -ENOSPC || ret == -ENOMEM) &&
+-		    ath11k_mac_mark_txq_starved(ar, txq->ac))
++	if (!num_free)
++		ret = -ENOSPC;
++	if (unlikely(ret == -ENOSPC || ret == -ENOMEM)) {
++		if (ath11k_mac_mark_txq_starved(ar, txq->ac))
+ 			return ret;
++		goto again;
  	}
  
- 	/* A completion returns the airtime the frame was charged, which is
+ 	return 0;
 -- 
 2.53.0
 
