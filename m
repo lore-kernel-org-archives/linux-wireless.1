@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745326;
-	b=kjaGKTscbqQjb0eY2hZ4yTPdoJVP+wd289Kg8Ia+bl84JaAi8DgZWuN+e7TPIgqqcTno
-	 EKOQs7gO/9OdwXZp1sYAH0mzc8PjpisE89cc0TX7nNYBVtDCa/DODCIkX36ACA7luqpwc
-	 6gVfgpX4fFp46CD/QR11EwRmdA37VjP0idPPRh7mGtiCO3D/01siXWecnJJWV5MR/yt4O
-	 LHYKCfJrKQe+v6/Nj1dDMY7btMhfDBqMHS35KmFUfpxh4hEpQ3ow9RHgCj1zN6ZfcxrWq
-	 OhgVQnawyBLE0phkrExElVDg6yyfNUunF92Dp14WWxu1vYmUX4HlTG2H8F6PZH52yNA==
+	t=1796745327;
+	b=fJgZqXl23GkmhzuO60JGlUi550gl8L9O+TE6WWDqszq9ea8vJryBr07rwNInyoBEB1Db
+	 6vU0Wi5T+ZSrElONhjdEcjutGpYADJoO9T1fuonbNATZatgqtwO8SGa8iZYfFR5fsH1KA
+	 3F+dK48FYDKzN2Fknj3cu5P4bmzsV9cLxfdPtvTX8YyDNzTsi2+jCMY++IZ19eWmpiEWA
+	 3RBAo8Zzc6EKG1dsHCuYexHzLfbR5QzKEiXyK3zBoXg72CgCwqKtZZrM2ESv75SNnPs+D
+	 Qaix32BXrS8CIcB8vFVwpIh9491ZluAJGOvVsnFfaWJZicFDZGYPxo7T9TtWApDUiyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745327;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=8/0BdzaiMiMXJpNJ1woRgw/zLDtdeSppCfaOm7T2NEo=;
-	b=VwbFAqyW1WBNCIR04KS7vIBlPWj1kjkMBcUf10j/KYeLM6yFIm5Kl7UNBPkqD9rwRkpq
-	 N5pieOnIQllYzUAPdCR4N6YNHGvCrkijl6uR/wonv7HNwTgDiXIQNybZCqkymerEjMUy4
-	 3Rcf/cTFzztespOi3fwbJ8UQAaNBPSXrZ25LEuWFy6RNYUaXAS7yfX4NsNa5RZOv1qu0Z
-	 2DQJRZcf8zwjClt6AcfD2PpOgbZKxhrCfFD4qhv3TigGMWiVS6ENLg/eUpNiBs6rGYNE0
-	 CD1zlmG/Go0PoTc/BJI0lMG7cgqLT8bJM4f4l6e1yLtD55mAHeLge2kIiW3h6BHofxw==
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=2ZN7Bm3B2nOPPk0nQNBcM0tN+mNNgvfUCgOzta0Nxqs=;
+	b=zJJMy7HcMJmeqvS93eAqdM0kQK3upEDjtRqkC3aaPxOzusEolSo54rZ+9ZxE22KB4xcU
+	 3rvq8Wg2/nLOQppFxeRXyg0XRa5rcTSvJm7I0p7Wyd6AjJGaTYVCQyEHlfzw7yBRHf+Ki
+	 EgJ0LbsUFqpcOhmwTodBj4+ML+WrnkmeHNmkNEBQabWxWbfZ/C4wjxJmfTIx6MfzHIFUc
+	 rcZeTM/5lj8pjLU3j0EZQQapAVqoXIcln0azkby1sZ0+BOKNeNtbuYrNS8UdfBXHpWduv
+	 DDtUgcvp5rDZsJvpEGyR/aVkbE+K93Mt5TBnfJJ8NjIzzGJka30v1dyzJrFWefNjbvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2piLxcfQ;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b="tp3hoay/";
 	arc=none smtp.remote-ip=101.71.155.101
 Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BD28606A330;
-	Tue,  8 Dec 2026 15:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BD28606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5AB606A32F;
+	Tue,  8 Dec 2026 15:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D5AB606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=2piLxcfQ
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=tp3hoay/
 Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddedce;
-	Tue, 8 Dec 2026 23:55:21 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddef7b;
+	Tue, 8 Dec 2026 23:55:19 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 2/3] wifi: ath11k: validate ext_hal_reg_caps count against num_phy
-Date: Tue,  8 Dec 2026 23:55:17 +0800
-Message-ID: <20261208155518.34544-3-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 0/3] wifi: ath11k: harden WMI_SERVICE_READY_EXT_EVENTID TLV parsing
+Date: Tue,  8 Dec 2026 23:55:15 +0800
+Message-ID: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,77 +56,43 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2565ddb3f03a1kunm1e5642b0775b
+X-HM-Tid: 0aa2565dd3b603a1kunm1e5642b07753
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGEkYVh5NHk1PH0kfQkkYTFYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHU0YVh1CQ09ITUpIT05IGFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
 	Y+
 DKIM-Signature: a=rsa-sha256;
-	b=2piLxcfQbxYVfhv/fLv4FUujINnaPcZBNhSDuJHZc3N1KMg3GHxXewn/pRvbS6+EFQSpzDL/IUaUxGHNXzy8YN1IsDCtgAdk5gnAyKK8TC+YRzyWH4dNfwnnk9DNsGl7OOD0/2Dqa4GSn41jJJOlUAOTyLpocyb2FMdCD3zOjAM=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=8/0BdzaiMiMXJpNJ1woRgw/zLDtdeSppCfaOm7T2NEo=;
+	b=tp3hoay/tfc4C4X3wzqb8TE0GJnR4BxXrbxmAptTUDdwiBnFw6hj3+UTEI/BGieauiSfwQBp6RrP13cFp6MN1C/gsauREst0pDYC4yaePohUFRyz9rio6GnA3ng8OIXn+f+TnWR5tPqkUIGZO7giwbAOLyXxIjSphbP3xQsVHEk=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=2ZN7Bm3B2nOPPk0nQNBcM0tN+mNNgvfUCgOzta0Nxqs=;
 	h=date:mime-version:subject:message-id:from;
 
-ath11k_wmi_tlv_ext_hal_reg_caps_parse() rejects arrays containing more
-than param.num_phy elements, but ath11k_wmi_tlv_ext_hal_reg_caps() never
-verifies that at least param.num_phy elements were actually present in
-the WMI_TAG_HAL_REG_CAPABILITIES_EXT array before iterating up to
-param.num_phy and indexing wmi_ext_reg_cap[i].
+This series fixes three bounds and NULL-pointer validation bugs in
+WMI_SERVICE_READY_EXT_EVENTID parsing in
+drivers/net/wireless/ath/ath11k/wmi.c:
 
-A malformed WMI_SERVICE_READY_EXT_EVENTID event advertising a larger
-num_phy than the number of TLV elements present causes an out-of-bounds
-read past the skb buffer in ath11k_pull_reg_cap_svc_rdy_ext(). In
-addition, WMI_TAG_HAL_REG_CAPABILITIES_EXT has no minimum length check,
-and ath11k_pull_reg_cap_svc_rdy_ext() truncated the u32 loop index i to
-u8 phy_idx.
+1. Validate hw_mode_id against WMI_HOST_HW_MODE_MAX before indexing
+   ath11k_hw_mode_pri_map[] (and validate TLV payload length), skipping
+   unsupported modes instead of reading out of bounds.
+2. Validate that the number of WMI_TAG_HAL_REG_CAPABILITIES_EXT
+   elements matches param.num_phy (and validate element length and
+   widen phy_idx to u32) before indexing wmi_ext_reg_cap[].
+3. Check wmi_mac_phy_caps for NULL and bound hw_idx and phy_idx against
+   n_hw_mode_caps and n_mac_phy_caps in
+   ath11k_pull_mac_phy_cap_svc_ready_ext(), preventing softirq NULL
+   dereference and out-of-bounds reads on reordered or truncated TLVs.
 
-Validate the element TLV length, reject mismatches between
-n_ext_hal_reg_caps and param.num_phy, and widen phy_idx to u32.
+All three patches are independent fixes suitable for stable backporting.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
- drivers/net/wireless/ath/ath11k/wmi.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Juntao Hu (3):
+  wifi: ath11k: validate hw_mode_id in ath11k_wmi_tlv_hw_mode_caps()
+  wifi: ath11k: validate ext_hal_reg_caps count against num_phy
+  wifi: ath11k: validate wmi_mac_phy_caps and bounds in service ready
+    ext
 
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 7259d81..6695b3f 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -495,7 +495,7 @@ static int
- ath11k_pull_reg_cap_svc_rdy_ext(struct ath11k_pdev_wmi *wmi_handle,
- 				struct wmi_soc_hal_reg_capabilities *reg_caps,
- 				struct wmi_hal_reg_capabilities_ext *wmi_ext_reg_cap,
--				u8 phy_idx,
-+				u32 phy_idx,
- 				struct ath11k_hal_reg_capabilities_ext *param)
- {
- 	struct wmi_hal_reg_capabilities_ext *ext_reg_cap;
-@@ -4840,6 +4840,9 @@ static int ath11k_wmi_tlv_ext_hal_reg_caps_parse(struct ath11k_base *soc,
- 	if (tag != WMI_TAG_HAL_REG_CAPABILITIES_EXT)
- 		return -EPROTO;
- 
-+	if (len < sizeof(struct wmi_hal_reg_capabilities_ext) - sizeof(u32))
-+		return -EPROTO;
-+
- 	if (svc_rdy_ext->n_ext_hal_reg_caps >= svc_rdy_ext->param.num_phy)
- 		return -ENOBUFS;
- 
-@@ -4866,6 +4869,13 @@ static int ath11k_wmi_tlv_ext_hal_reg_caps(struct ath11k_base *soc,
- 		return ret;
- 	}
- 
-+	if (svc_rdy_ext->n_ext_hal_reg_caps != svc_rdy_ext->param.num_phy) {
-+		ath11k_warn(soc, "reg cap count mismatch: got %u, expected %u\n",
-+			    svc_rdy_ext->n_ext_hal_reg_caps,
-+			    svc_rdy_ext->param.num_phy);
-+		return -EPROTO;
-+	}
-+
- 	for (i = 0; i < svc_rdy_ext->param.num_phy; i++) {
- 		ret = ath11k_pull_reg_cap_svc_rdy_ext(wmi_handle,
- 						      svc_rdy_ext->soc_hal_reg_caps,
+ drivers/net/wireless/ath/ath11k/wmi.c | 50 ++++++++++++++++++---------
+ 1 file changed, 33 insertions(+), 17 deletions(-)
+
 -- 
 2.34.1
 
