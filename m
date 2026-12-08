@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745736;
-	b=4AEwJHE5+rsVG7hxwZ8SVzkX31Dd2BXy9Sq6G4grXFbgNooSKRea7McnAYxwSRbrHvcM
-	 1v1wrMQ6GywYlaUwL1Tq7HTsOVzpEvGGRB/rK7wrcE0uYMJ0hKruLHxTs+HXD7ItZyWvD
-	 57bvNt1ASgNJbufd/yWEWcgeTxRUb+MFynVkJBodvJeXJxc1zQvWZnGFk1FAPXmTTU44+
-	 OnveMM8UGi3WA0q75S7QUB43EIK1CSAwSMV3rY+jNThmv6vPVv1PlSIUknS/pXV9jOG11
-	 KEuctaAEzp+yjGG6G9Z+k+c4lRHOQq5vZaxTM94I+lOHBw3rjFDGZQYdPtmwSkntm7g==
+	t=1796745749;
+	b=dpvCCklQKZjpHOS5HlRf2jWd91UIfzg0+5WbijyEuGWOmoNw0pIOj8+TtdY2VVoulOQ7
+	 hVZdvZFaEUVrvOPYxT8dv5vreWJvNgb9BHtrPQenkVKwQl0wXpMHgWuqvfQqcJnN5LFrN
+	 KvpQxxfk7s/QbZmJYeCrqwi0/lC7YG/uF1YeqV5skuXdERYzry61vW3FCb2ObifPiOBPs
+	 kEJ9HB00hpqnSaqPa94aselWTRUnoC1LHyxrypB7CSFvJM0rHwepr0ZfM1FYdkCdu3UK0
+	 ZMwlN6khQRvfGYEKXldYK2YzhQh+ns8sLXbfBwc6I4lR7A0lGIkW2YJ/IPzBUuSXkyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745749;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=GMZkvQvuRm2foY15tai88L8bD05lS7NeKm3V5iYMmUg=;
-	b=AHd/XBphJRspdhRwASczeN+fVKAK6KEmBFNcD9zyjnvK+l/u59bIJMR8KICebyo9xcxs
-	 7WIB6s8PEE+pFZhXIbbdyPOUaZDcRk1aIspUKoSzatm2FpEGXv1hXMilRB8xDh0c0r9Gl
-	 DT5msmnlubXxSZAgl8Ll7ZuV34oZBiBkRp2nkdDNu01ncmCMFClWLpabrygHgI1gHChlH
-	 00dq2l8EuJOt1+fwWnpqb/Pml7xDPAyF4mbYQAT/Rb8qW381DECXfjKB3xxioFv073q1U
-	 I2+UjFmAqCzwN747IRJjdgSEK7EOmLqxEJ+Vw6dnIw/fQh4aC/TPrdc0u+/5SbVtpwA==
+	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
+	b=g3d4JVIFRB7HOWJY9H2/g8Qr8ezO4Q3LMJ/iFwtKI+3OUrrYaHZpsWa6xHKD+X4jyTcm
+	 9GbRCCPjVsysEAUuE6wwrChOzwt92ZzxZdqpj4/XpPamGrQGIoMHww2ugPnSN5LuS1xVd
+	 Y+fp0/hwaE74i52tSfXH1ykK/RDQlfBU88MZt+1s+aMBHCVrbrnuynOuGJEDspSuKLgi8
+	 77LMUme+hXnaCo+43EBcb4oA0GXm/qpIj4DGBOeO0B1f482hqHTFJ58eQsBl1A5yTma6i
+	 LIktnQn9GaZu903ZODuCpAZYktk8V/FmOQ287hbW9uMoF5UtfMWGIBT5JEnrxnjADHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ5wXLhQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbtSUGhV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6597460A2602;
-	Tue,  8 Dec 2026 16:02:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC10606BA9A;
+	Tue,  8 Dec 2026 16:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ5wXLhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3626E1F00A1B;
-	Tue,  8 Dec 2026 16:02:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbtSUGhV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E0E31F00936;
+	Tue,  8 Dec 2026 16:02:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745736;
-	bh=GMZkvQvuRm2foY15tai88L8bD05lS7NeKm3V5iYMmUg=;
+	s=k20260515; t=1796745748;
+	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RJ5wXLhQ015exkxeqvHEPgw9fhH5a+ToibBiudtKzM41TWyAtQuKyya+GpLbmIxCk
-	 lMd8z6TeRirVEM5d4ms7Zdjyn6o0EuqTu+Bdka/I0f9Rd257K9+mchunXO/LE7fuG9
-	 na6pcCP2qiMjz/0bADQJtpBcXmBpW70fdjT2gzwlLqsEPcIiI33kND8xacloNguhhi
-	 FeonGQXi1FqQlw0yRJdpTFjoJAUt3vzXyZfTdwacdlg/AeEhGMctDeCB20SWgswMy7
-	 PtVmn5rFQtACv1feu6Ix6lbrsaka1I8OE1PFxssKwQobwV7fNmZYl3dUq4ghPByxc3
-	 ep5JJordEr1nQ==
+	b=LbtSUGhVWP678bI72VrCPLRdL73cA+FGNUQCO5mr/SRVqFQi+sA7udM5TVYcXgSYF
+	 xjnCePMT/6DRaVeU2jdl0xCLPQrlpQV9i3dctPuQtjddg8NIh9T+6gsOuvp8pQJGJ/
+	 uvy2ZpcymwGvmlYT4h9mttuEjbkKdcjQgyCZIJhOj7C9/OqV5dhZnVPo1mJrfQvUHY
+	 U9NGZyiXEKMe/lIY+K8hFRhUuz41H0FxJ9OGYamiH+6lQcbqzxv17sCu8bOVJ3q6XH
+	 1tFIzc3FYzeIDIKNl0kCP6MpXsOW7JqR4qu6norT3oVf8hrUDkjhZZW+bO7ZtgvBnT
+	 sVp49XdHnLQMw==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH 13/19] PNP: Attach card devices through the driver core
-Date: Tue,  8 Dec 2026 18:01:23 +0200
-Message-ID: <20261208-usb-fixes-v1-13-61674379a6f3@nvidia.com>
+Subject: [PATCH 17/19] Input: gameport - use the compatibility driver attachment API
+Date: Tue,  8 Dec 2026 18:01:27 +0200
+Message-ID: <20261208-usb-fixes-v1-17-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
@@ -97,64 +97,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-pnp_request_card_device() calls the PnP bus probe directly, bypassing
-the driver core's supplier checks and power management setup. If
-device_bind_driver() then fails to create the sysfs links, the device
-remains attached and may stay active, but the caller receives NULL and
-cannot release it.
+Manual gameport binding calls the driver's connect callback without the
+device lock, allowing it to race with generic sysfs probing. Normal
+probing would run CONFIG_DEBUG_TEST_DRIVER_REMOVE under gameport_mutex;
+a disconnect callback that unregisters a child port would then deadlock
+trying to acquire the same mutex.
 
-Use device_driver_attach() for synchronous probing with the driver
-core's setup and error handling. Preserve the card link until binding
-completes, so probe cleanup and CONFIG_DEBUG_TEST_DRIVER_REMOVE cannot
-clear or free a link still owned by the enclosing card probe.
+Use device_driver_attach_unrestricted() to centralize binding and failure
+cleanup without the debug removal cycle. Take the device lock with
+device_trylock() to serialize attachment with generic probing. Return
+-EBUSY on contention because waiting while holding gameport_mutex could
+deadlock with probe cleanup that needs it.
 
-Fixes: bfc7ee207078 ("[PATCH] PNP: handle sysfs errors")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/pnp/card.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/input/gameport/gameport.c | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/pnp/card.c b/drivers/pnp/card.c
-index df5e3d3cbf6c..9aaaa03d5ffa 100644
---- a/drivers/pnp/card.c
-+++ b/drivers/pnp/card.c
-@@ -52,13 +52,17 @@ static const struct pnp_card_device_id *match_card(struct pnp_card_driver *drv,
- 
- static void card_remove(struct pnp_dev *dev)
+diff --git a/drivers/input/gameport/gameport.c b/drivers/input/gameport/gameport.c
+index 9707b155bc94..88b1a3464bf3 100644
+--- a/drivers/input/gameport/gameport.c
++++ b/drivers/input/gameport/gameport.c
+@@ -216,24 +216,12 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
  {
--	dev->card_link = NULL;
-+	if (device_is_bound(&dev->dev))
-+		dev->card_link = NULL;
+ 	int error;
+ 
+-	gameport->dev.driver = &drv->driver;
+-	if (drv->connect(gameport, drv)) {
+-		gameport->dev.driver = NULL;
+-		return -ENODEV;
+-	}
++	if (!device_trylock(&gameport->dev))
++		return -EBUSY;
+ 
+-	error = device_bind_driver(&gameport->dev);
+-	if (error) {
+-		dev_warn(&gameport->dev,
+-			 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
+-			gameport->phys, gameport->name,
+-			drv->description, error);
+-		drv->disconnect(gameport);
+-		gameport->dev.driver = NULL;
+-		return error;
+-	}
+-
+-	return 0;
++	error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
++	device_unlock(&gameport->dev);
++	return error;
  }
  
- static void card_remove_first(struct pnp_dev *dev)
- {
- 	struct pnp_card_driver *drv = to_pnp_card_driver(dev->driver);
- 
-+	/* The card probe still owns its link until this device is bound. */
-+	if (!device_is_bound(&dev->dev))
-+		return;
- 	if (!dev->card || !drv)
- 		return;
- 	if (drv->remove)
-@@ -331,16 +335,12 @@ struct pnp_dev *pnp_request_card_device(struct pnp_card_link *clink,
- 
- found:
- 	dev->card_link = clink;
--	dev->dev.driver = &drv->link.driver;
--	if (pnp_bus_type.probe(&dev->dev))
--		goto err_out;
--	if (device_bind_driver(&dev->dev))
-+	if (device_driver_attach(&drv->link.driver, &dev->dev))
- 		goto err_out;
- 
- 	return dev;
- 
- err_out:
--	dev->dev.driver = NULL;
- 	dev->card_link = NULL;
- 	return NULL;
- }
+ static void gameport_find_driver(struct gameport *gameport)
 
 -- 
 2.56.1
