@@ -1,79 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744531;
-	b=R7fSj5V5EnK/QzwabQm+JHGW/n7RBa9e/wbBr5+kthoS2ar6aTazjY+9BeQyjLiGiJUt
-	 9XZSPM0ZlwE8ln0ilz2/bba0r7e02KU/VJyBPZW5kES0YdKaQ1ULVwPTINzqn7Az78bMA
-	 39gd+OOBtybyqF+Saeh4M9iOnkQsfdpLPZ5oqpxL15Pn06HbK0/UyLoMZaEXDpW0qs/hJ
-	 90cp3qlIH1LDrlwhbN0/QMluTxmB0DDjycgBxt1vyD+u6iKcsAT3uumPanPT5NTzKhrBu
-	 klJgqcthye2lHTEaSFuv1w9sbMAoVBvVA0SqUm0h9NWSNzzJR2Xy8VXV7W6/TiQeuEg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744531;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Uus1dcXViWc7IJq6L8jpXKZZ93kdG2dvff/DNnXc7bM=;
-	b=JkTpkxiNoDX00bkL1monOIdA8PQfYqyEvm3XkoGE6bHCzpg1g7w+Ak8ou5abWAmAlkHD
-	 ya7kpyOaFRqeO8SuavjP2R17CwsJE1rhKPkPikpGClwNQEyy0q3iTdkWvG25ITYdTEpJx
-	 8dMx76P4aK9Pd0hIMZaboyyfqXRic4BBSBPlbXnxL9f1jXzLxtYa9kDwwyrigJ82mFimS
-	 C6hBaykyLMSPDvgQnYx0f8jyP4giFH8DtnjJ57GCeK+dPbDmExO7Mp24P0U9kGhl9llUE
-	 DnA3ll+G9WfTFUcXs78YJyl5ohm1hDdY7i86SAApVoX6NBGwO6DV+iL1v9wrAtl7ubQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n51pi+Qv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71B4606A32D;
-	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n51pi+Qv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796744530;
-	b=pZA6usYVommaUOg9qAyyDU7oWkvdxx5AAW5bLIHjpkOiWi1Gu5c7We8FIn5ts7LCvwr5
-	 Op6UA3h3R/PC1R6bIKEo1qXnrljF5ePekABoNFFTOEbKBi/64Tad6NIyDi1AJREIkYxQX
-	 S2nS9BpHJyMh9fp7kOu8k/w/fnv0qrMvFiw3rrgAZ1sA0ExDjFKckV6NXuVjE28o/XFvG
-	 LsH71TpjgaaIFhL6rHMN1pjb9z3oInPneY/KwkIpzEWVBYjvkCBgg9ObOEVBw0MlHhktj
-	 nOogvZRoFWplG6YwL7gtWtkJSxz9YunGTY2rop8ECG2tOV85PEgbi11vkTxaCty9MHw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796744530;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Uus1dcXViWc7IJq6L8jpXKZZ93kdG2dvff/DNnXc7bM=;
-	b=osXeZ/Hlpo8J6KY7ajgLbrk0pkC6TIYZicsbzugSyRXyrtiuV4D8tmf6inBW1+0FZ70S
-	 g7b2K1MH8M84Mfe9CR+yxDuZvXten0iF7NPcxtpfTLql/trfSkgNe4OJIbcrsSWMamirF
-	 MkR+4oc5xklnb9+jQqdePBalxsBuNV5SXaBACoQd9aInw999Nas9NocTXiivigyarYiym
-	 BhTdBY4irJ45FXpL4nDTIEXkpbtCCKwYKTna+XkkmnIG/YSTK0CeN8zsEb+FpuPYh0QXa
-	 ltvFGOBbAL4c2uaHYcrLxliI8lpcSvgYMT4ZAHNlMpiN2OUJ9NoC4PTv5iN4RfP1jhg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796745326;
+	b=c9E6aiAWFNBrCMZFSPI7ML4+iwZWXWLRrgYzOiOzEQMqrnkZcBXr8AgIQs5guUzqSFfR
+	 zUzdrxo2o+85QYSEZAOxcrKpKqEUPB957R6kp2m2cTbYxt6YAW80rdzvj7kgBtwEABW4O
+	 tSW5DBxfsgUIWGIn25X2bZwTcelPk1H1tgymgm7dM2iAIYp3/f1cAUwwClU2P9gs+dz8F
+	 JqlYQZ5QEfJxhtNOV2eP06UHRXl5USrh2y9vTciAgEUU52zkrKFjrRK+huSJlOH++2h9e
+	 I3mP8DUg+tT6eIWoH/fmS9+K0WftI+YCmkqP2AdRYMuern/m0UJJ282ft3JJzbuS0TQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745326;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=F9BY1FJ93j3T//x1HuPhfRSvKZxbzhDX8fYGcyMhXkE=;
+	b=XH/6eTtcU4HRd5mo16/pNLLchrhlgaIJsqztwO+6jI+dWSojSBi7o1uoCtJVPyblV/ox
+	 osBY/yDkgvIatSzs5TJc5s8FOLWtbkTKoa+5x2ZieFdHRLGBlCQwJLl1eyheabCMujrXS
+	 C1fdZAYPgENMe+jlBu/WdXdxytTEInhriDPHKoZK6t1Bza3FCMRpZjIOmfwKOqRDnjjSM
+	 wt1KZxzBeoP4xKQI5NbuLM1bmJWXpCpyDnM55s2KFRO4W0gxiysGK5lV1rWVxVu/iO3EW
+	 C1G/gRJTcpvVjrekkgmiz0vvsnsvfu14lomTUYPxgwW3NOxvFDi0O4YnFK1CTKg24PQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mail2.sysu.edu.cn;
+	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ujoyJ8wJ;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 276901F00A04;
-	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744530;
-	bh=Uus1dcXViWc7IJq6L8jpXKZZ93kdG2dvff/DNnXc7bM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=n51pi+QvZwyETH/RNieVHJDPNTXiqq97Ga5Gtw0NRJtQWUYplLolwnOvDON2qPMMC
-	 a8wg5xMewjJutmlR2pWnhJ9jqDyaDsF+yZhBEjR5Rs+Pi0T8yt987U+lhtNErko3iP
-	 Mdiv1CK/nbcCaVli6l/xH7OpVDa5RmGBDHXe9fEF1X8n3R6Jrz4G1X1sX6eG0KeqMi
-	 mfxrwzN/yke7kzL7eWyq3+KcTftVgel66zUN9hriZMzmYIko8Mdce6+kI+qDDojXv9
-	 hhVkEZZ8sEQ5P41I3smPzfKYmS18kU5rBNMEwd6UAZpYIIsKGv1Zr85r/e7ZhcC7kG
-	 EFpYiA+fgxrZQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A839C513AC;
-	Tue,  8 Dec 2026 15:42:09 +0000 (UTC)
-From: Sebastian LUCAS via B4 Relay <devnull+gomme600.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 16:41:28 +0100
-Subject: [PATCH wireless-next 1/7] wifi: mwifiex: support WPA3-Enterprise
- (WPA-EAP-SHA256) in AP mode
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80923606A31D;
+	Tue,  8 Dec 2026 15:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80923606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=ujoyJ8wJ
+Received: from localhost.localdomain (unknown [121.15.210.154])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddf003;
+	Tue, 8 Dec 2026 23:55:22 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath11k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 3/3] wifi: ath11k: validate wmi_mac_phy_caps and bounds in service ready ext
+Date: Tue,  8 Dec 2026 23:55:18 +0800
+Message-ID: <20261208155518.34544-4-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
+References: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,62 +57,107 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-mwifiex-host-mlme-fixes-v1-1-ed6d16639549@gmail.com>
-References: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
-In-Reply-To: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
-To: Brian Norris <briannorris@chromium.org>, 
- Francesco Dolcini <francesco@dolcini.it>
-Cc: David Lin <yu-hao.lin@nxp.com>, linux-wireless@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sebastian LUCAS <sebastian.lucas@actia.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744525; l=1332;
- i=gomme600@gmail.com; s=b4web; h=from:subject:message-id;
- bh=1RncIpCG9DpMdnW4FsZhPwDO4MzrNQJjbHE7dRSSsZ4=;
- b=hVZRrnvliP/ePzLNPuSGFJ5muWq4iO+X1GhpT3ad6sULWXIGqMaBK6kcwCLRyDScPgfXEkjMu
- MtBBT4N1+PVBqQJK6NWAThn6aLvqnjp8+6au5O+sUU3EqeP6L+VUdIH
-X-Developer-Key: i=gomme600@gmail.com; a=ed25519;
- pk=/HiazxZc9wDoTxBDZT9YkSdrk6MXUAFD28cKiEMk0Po=
-X-Endpoint-Received: by B4 Relay for gomme600@gmail.com/b4web with
- auth_id=1801
-X-Original-From: Sebastian LUCAS <gomme600@gmail.com>
-Reply-To: gomme600@gmail.com
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2565ddebf03a1kunm1e5642b07760
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUwaVkxDQ08dHUtCHUwdSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
+	Y+
+DKIM-Signature: a=rsa-sha256;
+	b=ujoyJ8wJwB/LTvDsx8cwVpTFnhY029XRpt+diqUwP2ZxyHkawQN6mrrkDwtbQavCgGO+f+B5EAQhIhzSZygkvGycBJutOToX36reMCJfXxEjkdQYy3Jjybsbb410MTaiVFNrMqFuRD7uqbE1GB0eGZR563CJRx6cyT14JsY45Eg=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=F9BY1FJ93j3T//x1HuPhfRSvKZxbzhDX8fYGcyMhXkE=;
+	h=date:mime-version:subject:message-id:from;
 
-From: Sebastian LUCAS <sebastian.lucas@actia.fr>
+ath11k_wmi_tlv_svc_rdy_ext_parse() processes TLVs in arrival order. If
+WMI_TAG_SOC_HAL_REG_CAPABILITIES arrives before the
+WMI_TAG_MAC_PHY_CAPABILITIES array (or when that array is omitted),
+svc_rdy_ext->mac_phy_caps is still NULL when
+ath11k_pull_mac_phy_cap_svc_ready_ext() is invoked. Because
+ath11k_pull_mac_phy_cap_svc_ready_ext() does not check wmi_mac_phy_caps
+for NULL, it immediately dereferences mac_phy_caps->pdev_id and panics
+the kernel in softirq context.
 
-mwifiex_set_secure_params() ignores WLAN_AKM_SUITE_8021X_SHA256, so
-no key management is configured when hostapd is set up with
-wpa_key_mgmt=WPA-EAP-SHA256 (WPA3-Enterprise only mode), and the AP
-is started without any 802.1X key management.
+In addition, ath11k_pull_mac_phy_cap_svc_ready_ext() iterated up to
+hw_caps->num_hw_modes without bounding by svc->n_hw_mode_caps, and
+indexed wmi_mac_phy_caps + phy_idx without checking phy_idx against
+svc->n_mac_phy_caps.
 
-Handle WLAN_AKM_SUITE_8021X_SHA256 like WLAN_AKM_SUITE_8021X and set
-KEY_MGMT_EAP. The 802.1X authentication and the 4-way handshake are
-handled by hostapd (KEY_MGMT_ON_HOST), so the firmware only needs to
-know that EAP based key management is used.
+Pass svc_rdy_ext directly (matching ath12k), check wmi_mac_phy_caps for
+NULL, bound hw_idx by min(hw_caps->num_hw_modes, svc->n_hw_mode_caps),
+and reject phy_idx >= svc->n_mac_phy_caps.
 
-Tested on SD8887 with hostapd and wpa_supplicant using
-WPA-EAP-SHA256.
-
-Signed-off-by: Sebastian LUCAS <sebastian.lucas@actia.fr>
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/net/wireless/marvell/mwifiex/uap_cmd.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/ath/ath11k/wmi.c | 25 ++++++++++++-------------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/uap_cmd.c b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
-index 1c0ceac6b..3ddcf0fa3 100644
---- a/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
-+++ b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
-@@ -56,6 +56,7 @@ int mwifiex_set_secure_params(struct mwifiex_private *priv,
- 	for (i = 0; i < params->crypto.n_akm_suites; i++) {
- 		switch (params->crypto.akm_suites[i]) {
- 		case WLAN_AKM_SUITE_8021X:
-+		case WLAN_AKM_SUITE_8021X_SHA256:
- 			bss_config->key_mgmt |= KEY_MGMT_EAP;
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 6695b3f..43f2cba 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -366,24 +366,26 @@ static int ath11k_pull_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
+ 
+ static int
+ ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
+-				      struct wmi_soc_mac_phy_hw_mode_caps *hw_caps,
+-				      struct wmi_hw_mode_capabilities *wmi_hw_mode_caps,
+-				      struct wmi_soc_hal_reg_capabilities *hal_reg_caps,
+-				      struct wmi_mac_phy_capabilities *wmi_mac_phy_caps,
++				      struct wmi_tlv_svc_rdy_ext_parse *svc,
+ 				      u8 hw_mode_id, u8 phy_id,
+ 				      struct ath11k_pdev *pdev)
+ {
++	struct wmi_soc_mac_phy_hw_mode_caps *hw_caps = svc->hw_caps;
++	struct wmi_hw_mode_capabilities *wmi_hw_mode_caps = svc->hw_mode_caps;
++	struct wmi_soc_hal_reg_capabilities *hal_reg_caps = svc->soc_hal_reg_caps;
++	struct wmi_mac_phy_capabilities *wmi_mac_phy_caps = svc->mac_phy_caps;
+ 	struct wmi_mac_phy_capabilities *mac_phy_caps;
+ 	struct ath11k_base *ab = wmi_handle->wmi_ab->ab;
+ 	struct ath11k_band_cap *cap_band;
+ 	struct ath11k_pdev_cap *pdev_cap = &pdev->cap;
+-	u32 phy_map;
++	u32 phy_map, num_hw_modes;
+ 	u32 hw_idx, phy_idx = 0;
+ 
+-	if (!hw_caps || !wmi_hw_mode_caps || !hal_reg_caps)
++	if (!hw_caps || !wmi_hw_mode_caps || !hal_reg_caps || !wmi_mac_phy_caps)
+ 		return -EINVAL;
+ 
+-	for (hw_idx = 0; hw_idx < hw_caps->num_hw_modes; hw_idx++) {
++	num_hw_modes = min(hw_caps->num_hw_modes, svc->n_hw_mode_caps);
++	for (hw_idx = 0; hw_idx < num_hw_modes; hw_idx++) {
+ 		if (hw_mode_id == wmi_hw_mode_caps[hw_idx].hw_mode_id)
  			break;
- 		case WLAN_AKM_SUITE_PSK:
-
+ 
+@@ -394,11 +396,11 @@ ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
+ 		}
+ 	}
+ 
+-	if (hw_idx == hw_caps->num_hw_modes)
++	if (hw_idx == num_hw_modes)
+ 		return -EINVAL;
+ 
+ 	phy_idx += phy_id;
+-	if (phy_id >= hal_reg_caps->num_phy)
++	if (phy_id >= hal_reg_caps->num_phy || phy_idx >= svc->n_mac_phy_caps)
+ 		return -EINVAL;
+ 
+ 	mac_phy_caps = wmi_mac_phy_caps + phy_idx;
+@@ -4918,10 +4920,7 @@ static int ath11k_wmi_tlv_ext_soc_hal_reg_caps_parse(struct ath11k_base *soc,
+ 
+ 	while (phy_id_map && soc->num_radios < MAX_RADIOS) {
+ 		ret = ath11k_pull_mac_phy_cap_svc_ready_ext(wmi_handle,
+-							    svc_rdy_ext->hw_caps,
+-							    svc_rdy_ext->hw_mode_caps,
+-							    svc_rdy_ext->soc_hal_reg_caps,
+-							    svc_rdy_ext->mac_phy_caps,
++							    svc_rdy_ext,
+ 							    hw_mode_id, soc->num_radios,
+ 							    &soc->pdevs[pdev_index]);
+ 		if (ret) {
 -- 
-2.39.5
-
+2.34.1
 
