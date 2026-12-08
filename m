@@ -1,88 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703691;
-	b=Pq0Sl4mwzUfMm8liLMEx9kzul+tFAguW0gXhXL/7QfF+h8PA0WpTIjD89G9+XvOmdeNc
-	 XtsQ25Qt9GfXlKfOEFEgP0Z+w/gOQrH3iPP3Gfg+xqr4e5Jq4cPDzOC4e5DCF5jByfz+u
-	 u+A29iKd5ILwjgAwcuCnO+vdK2cOXBCcCZek3GATOBbMTh3Oivl4GZscfCj0jY/A9JjzM
-	 Fx5nVbgttaCRE+1Qi/6DFCUFuP4OGunf1027quyuWPV3Bj2CcvcCE4phwjc12PQbK1+Fn
-	 9KWFDUW5Z1+oVxsG5ydDkw0o0aBmr6XG0s6CF0Ae+DgbLD6jX56aAiXRWTwmvZQhwkQ==
+	t=1796707521;
+	b=yuJs4EllWDPo5pB4h7vg7nPlQ2dUVriQE6JvQAYuO6Ub6C4yrwywaZvg/m4pthp38zpG
+	 zICJMdswhB8plLt3hvAi6T7xkBMc8ijwp+Yezhj6Z+7lnBkhUzrVn6UQ4Uaj8QxtZ9cfw
+	 ZPukZlACKQJ+2vrFU7gpfYnaiXOiaOav5yM9dVTJS7Ouqk9l3qwON3r+iGyi19zmv/xoT
+	 GzFmARsLIGtV8KnTKX5nXuna2DmLIGiFKF5DY/g8I+jIehtIVBeSSlZ60GuIzDdKjmON/
+	 4JFOSNfGcmheWGvAdU89LiqM5pibLnrVP3sVqDfpJkCpVLhPZ6H5aX9T0nxtjQ8NSLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703691;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=RkESIbARzqtCqoUprKLWUsZSMyMrkCEAuabAwZSMSIQ=;
-	b=drkiZl1fILcNLm2LUfHqS2RvNDNEuD/qu1a7b6ynfBQzAD3POZC1H9LHvMu4ZWXpv0ka
-	 sXzWbUeUT67FbF4kP63SOyr6MQHdyWNp4DrQHOU87c4vVLPshVqXMBz/Qr72CoJ9Dk0tV
-	 rIDZU1RfZf2fEyqBeCsoStu35dD8UPXrCXScrIWF28eEZp4lVGl6m1Qds7hnn7MGNLMYs
-	 tLwD/Yy6tIKSJP6SYZi9xmtI4fPhNd0Y3k2YnG72EiCuHuSy8af0pa7LpUEwyYsccjSUt
-	 wh4Spk9C3eBpP+jm2asAXgyScADHQZcqZf66dCtFhzswowzBfWMOh769bARIPwEpnXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796707521;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=;
+	b=b8MR35urSmSYUTzlzdrEUemqJZF20x4YBOo5/wyd5IGUkdLvcQErOXj5Vf23EmHEPaWK
+	 jQv9bSzWjxWhYMqsI6jK5N0PJ161OYI6tsU8sWBp8rxiVYIMkAxLCvWZ0sLJyk56syl1P
+	 0yMo70rFGX3UbQgTd6WY4+rwhm+9b9f3guI/E68QuRWuw4t229jIncneRN9Y8ncEVitAR
+	 tm0L2tAB5N/Q3hsMMd7DVKt8Vh2D8JYBJelveuIBUWysMoskYq3HZbGVfTJRRDVeJ0QrD
+	 TPUXE7/tDTendC5HPo2+g7Xp3I/cc8AgcRaKcR7/bW1YkvhAfeaDE7gLtRk2PuplArg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m54IUAFC;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lT6KizzZ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=esD4fp9B;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7503B606A330
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 04:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7503B606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE68606A32D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 05:25:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE68606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m54IUAFC
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ccca948203aso1983208a12.3
-        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 20:21:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lT6KizzZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=esD4fp9B
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B7NDMMT3117783
+	for <linux-wireless@vger.kernel.org>; Tue, 8 Dec 2026 05:25:20 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=; b=lT6KizzZV/q4HPcD
+	Skd6zX3ZeoIYitCEWd4YL6/4YL2Rvjl1k1AZRUyFfRE/y/UBtlQZfvjhMkCx0qwO
+	2HS7WoxRZF6joev1WVd6qYe+ckSecEmdLcYFAKaVoagVh5clGzXJDCm3uKMOz8Id
+	H/NTxkhv90FrdRAWsDo8PLrBYRO8c3b7U1TxMgVHswIRVx+98UM6fbMlLqaVT/+e
+	gEgUia3ozkAwPO2DJxvBR4EhNQGvEUd4VGolg7qzdkk4t8kVn5m6/rujXVzvPXtr
+	zEo3ZSoQ8/z4bkzyAt22pYl/3r5trfsvB+NUEPcJixFLejYBNeopajbpcGR/3Fw4
+	H/9x7Q==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdw9vuq86-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 05:25:20 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd65070d3feso326460a12.0
+        for <linux-wireless@vger.kernel.org>; Mon, 07 Dec 2026 21:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796703690; x=1797308490; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RkESIbARzqtCqoUprKLWUsZSMyMrkCEAuabAwZSMSIQ=;
-        b=m54IUAFC9Is9RImf1CuSd+DORv1kt5v8LxdRbE/rs/bxtWRD9VK2nRf3l0IDC1C8yb
-         pP1JhRv78Wb3oKQ2eoa8MTj59JFdRApsTWbXS5Kjqf6i2XS2O35ApX8avnYj+p7enOxk
-         DqcInbN5FQmQBWMr4s50W/JOe++Rny5hu3Q9Umlj/zuzkICeHkDZ8hy3f4vLwW8ADRoK
-         8PdQgg1WcHVl19NxNwhYoaH9+FRBOfzW6DBUFSE2RRj8UkjMcNE9TnJay2/diovzjlcX
-         qOPSSkzxM2AEzz4V+/sjSx9oH+pfsVPnrntkqDvaI8yr4B0NGOj9mRlF0ffP83RVoyGU
-         H3Sg==
+        d=oss.qualcomm.com; s=google; t=1796707519; x=1797312319; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=;
+        b=esD4fp9BAid9YM6DtSXkKJxVuol4LuxelpdYkQbjt/POAsa44VwsAiefYlBfkF1M9S
+         /eDFBM24Vh/XQ0JNZIXgOss9nYaCt0EX4wEAgF9mgEcQ8exUCaORDZ2T0jYtOi9iCRnb
+         46f5IEQ4PDM586K+WuGqmZaov54parmnerB7PJXr7kwtRT3bldABTVI9hjTFIYYZ4BNA
+         87Q/CXxplIgnoaONpsN5zC4Na2AbJi53xIIfeVyFxYoFRPcYkHN+FVyGpHfadaPm6VWo
+         Xb1bMt9VdjhhDMASUWhRJgpvwMA4lJ+4/wMDIgB4vTzW8/gA3/00z5fVytvLbteF1fl8
+         JYGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796703690; x=1797308490;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RkESIbARzqtCqoUprKLWUsZSMyMrkCEAuabAwZSMSIQ=;
-        b=RbZFwH0WXmg8BJWoCssINi4KFZOKKe24QWylNeBW1aRajTXOmpAKyxDzD4mWHOmYGO
-         PHY/wAt8v6YRsZg1TxJ8sHYys9wVZolZbSYVWs5k4JF5nabVs3wBVx0sAXEXvpXpFn8R
-         S+B6/9xLifmgjG97DoVPIpDTd94qwH51z4vAwJIbIqsru2Ewo33SgrMCLu68MK2E/x5w
-         /W1iRW8oggg4Sl40Lb0n+vKnBW0sKwGX2SqPdiDQhXwiKhgX63LN00EWi6nYlV53rk98
-         kPJJwPkPpH4ZxxMhSDwHMK5qWrfmmtxvk1Gy8dI7HyQaa9rwcS/DVAHT6cgCelErMqL/
-         VtfA==
-X-Forwarded-Encrypted: i=1; AL+hErHCfGPQs30fO8S4BNRamQNUgVIYgGBE/0geyaC2QqxMfFffx8O5bkU0K/UBQx/sV/MOqXac3HeS6opB4p70MQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyhC2QKPZHGFPxcB3foVSrgI+qwNcwkI3zYEUYB8aq9nZDVVAK
-	Ch5xNPbP+tsB5F+8goDY6oAuQpAkG7l6Vi2WoHbcV/bCumjkTxU3oT59z5/AF2Km
-X-Gm-Gg: AZFdTZd/2QwhS/1JIL0UzFcYh0VlnlWBqQihPHlDh+DSvzsMq5t8T/IHo2sRH4lLWD5
-	C38PKaRK/H0FZMqgIUoKaUq07U2ycwhe2PWIgewnxW0tfRLZUtn6MPjetyLB8kCxRhLY8LgxQVZ
-	ufvZOI57J0D8cfVHpr0XPpoTlG6ySpz3w9E34n6zV6Iuis0Nu5lzoZSReeQi38d+cPpm7tsOKpw
-	xaJEQxlrWlBaatPvQ0elRZYMgh8VY+CGN7OxR3XxIfxaPAve7UbqgTzW0Plp23na+KRUHMxUYNg
-	tUNW2YovkfuvqZTtEnBiESZFm9Gb8rzjiqa+ABaJ0oQCouSxLKmzVQvzQzNcX6KzftAdmpSZDVr
-	tSOCb1rkPaAiURzcptPR3ePcDu3RyH7nf72kxKYQpFXIQkXSLSr3Idm7HqfKvdxHuzOwK+3d7RJ
-	Hm0gIXBdze7vZQQSHUApbcQn7jvyvYr6ywA/S69c6S7akgHEdCU0cE3y8hJEQNMotjJGZTRcNvB
-	l0rI4g4PKwl4PzG4v2WSSOazCcM3KNzSb1MZNvg4qfiPrJKuIIPVUdbCbu/AVCzf6ow0Z/n4IYS
-	GONspAOIPOMYAfXtupZ6WjRNRe/2to232I+IZn/s
-X-Received: by 2002:a17:90b:35c1:b0:3b5:a3:4425 with SMTP id 98e67ed59e1d1-3b5e067eb26mr10582075a91.42.1796703689701;
-        Mon, 07 Dec 2026 20:21:29 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84f26daf8sm746608a91.0.2026.12.07.20.21.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 20:21:29 -0800 (PST)
-Subject: [PATCH v2] wifi: rtw89: coex: map DB_MCC to 25G_MCC when BT is bound
- to 2.4GHz
-From: Alex Guo <alexguo1023@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: DeanKu <ku920601@realtek.com>, linux-wireless@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 08 Dec 2026 04:21:23 +0000
-Message-ID: <179670368396.1336138.9806700343789773348@gmail.com>
+        d=1e100.net; s=20260707; t=1796707519; x=1797312319;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SFvoj6vlrH+Nv60mzSgZtlkIPzO555r/02zEvfrYeoI=;
+        b=Frx+U61+N39GRZIJkB7fsaxt48k42HEm3JsNSZvILlM4F8ULXP5EyVyCRGat1CPn6S
+         5Q1AEhKCZ0lh4/pzuaWYcrxw2qPMDurlJfhfsVvhiK3kxIGNxJMaLv4GFCQvKDXsBWIi
+         rZ9XhmyCY/wcLpZTX4ZTcoyrXw5yVNFIY7CuYW/Gct+ghWSBJaC3goBG5h1pnUlCdvuM
+         2ak0/J0B7kIph3IaC1l/ECQkyDFSazfpV1QQKwK3qToFpn3wddfWFCc//PvDDXEZ/ULu
+         iJBO53mtOTEcPFSO+Z1c1FWBzV4Qc6q0g7lq80CFH+jvrjUTCc4uqSfjetFem8MQvsfS
+         cggw==
+X-Forwarded-Encrypted: i=1; AL+hErEC/nHD2kbav2xi5n8713rpw2m63aaE4p3yZBktdF8F5Gz1WB87TJaZ2wX628R9W4dNGYMzuJ3p6aE/Yw8/bg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3c1i9ofg76rMQrqWZV6PmD3iMfT+kGkIsREgMh41MsFkdpbpy
+	Q6xCeXLJ2FEGrBfbaF/QCD/ZUJuA5oTnfzGeqJFKc08K7SN8/webBFOMlGPlTy5LIqgUY7tFYRY
+	Coi3U5mnIDPvp+IsQcngaq8KacHYE1rW9Ep6XkA6BvCLmUIh0EA//xulyUVUOBscfxaXyZA==
+X-Gm-Gg: AZFdTZew/09aV/FPv9KFpQMqif5YztUiYJqaTdIAkk+uQdOwrRk/Qy13ge9ibcBMU56
+	USMvOlb21KgYVG4YlRpq4/kvUrkKUCIwNSgGImT4YY4xsFAqQWs8+TdrghSmgJ4TatSVG2w/PzK
+	nogcNSlbZ5/HlH0Dih47zSRiS8oIT3D4g7Qef6gEtnMSSPtwdKM7VqdwoOoEMGtZkIegCnCMHDm
+	s1X/4FZZguH78Gc4Mhx5MhTcUlNV6/LI4Q0oV/uPOZDGkS5qqTuH0DSNP7vBf6fk559/nSbLTA/
+	pYzu0RG35ggFZDO1Zjx5oS1TjzuZ+brXzEI2WFA9789VlNChKpracZ0uK8EckTHP6NqEFx0SCWi
+	tQJwgkWM8CIQLBLOVGGVH4v3vZ4ySlxwlEF+y0x6A79e9WOnDrubnY3UZ2gDhmiJ/+I/+PbFmhP
+	/8+gLvDXyR/Yi/3pYX7o6f/4UtKZYJ6gF4fd29j4tmW40=
+X-Received: by 2002:a17:90a:c884:b0:3b4:a6ab:b846 with SMTP id 98e67ed59e1d1-3b84bd48e28mr990708a91.17.1796707519150;
+        Mon, 07 Dec 2026 21:25:19 -0800 (PST)
+X-Received: by 2002:a17:90a:c884:b0:3b4:a6ab:b846 with SMTP id 98e67ed59e1d1-3b84bd48e28mr990683a91.17.1796707518633;
+        Mon, 07 Dec 2026 21:25:18 -0800 (PST)
+Received: from [10.133.33.83] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b84bdc7fd9sm2223710a91.12.2026.12.07.21.25.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 21:25:18 -0800 (PST)
+Message-ID: <07cc5096-4639-4986-8b29-de1a4378b2ef@oss.qualcomm.com>
+Date: Tue, 8 Dec 2026 13:25:11 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -91,58 +113,162 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] wifi: ath11k: don't free HAL SRNG memory when crash
+ recovery fails
+To: Yunseong Kim <yunseong.kim@est.tech>, Jeff Johnson <jjohnson@kernel.org>,
+        Muhammad Usama Anjum <usama.anjum@arm.com>,
+        Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+        Karthikeyan Periyasamy <quic_periyasa@quicinc.com>,
+        Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+        Shashidhar Lakkavalli <slakkavalli@datto.com>,
+        Kalle Valo <kvalo@kernel.org>
+Cc: Jeroen Trappers <jeroen.trappers@gmail.com>,
+        mike Seo <mikeseohyungjin@gmail.com>, 1152007@bugs.debian.org,
+        stable@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+        Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+        John Crispin <john@phrozen.org>,
+        Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+        Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+        linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
+        linux-kernel@vger.kernel.org
+References: <20261102-ath11k-oom-v1-0-f3c391bd63f3@est.tech>
+ <20261102-ath11k-oom-v1-1-f3c391bd63f3@est.tech>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261102-ath11k-oom-v1-1-f3c391bd63f3@est.tech>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=bd7+w+PB c=1 sm=1 tr=0 ts=6b1794c0 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=xNf9USuDAAAA:8 a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8 a=sGRgD_mMNB22w7k0RnYA:9
+ a=0bXxn9q0MV6snEgNplNhOjQmxlI=:19 a=QEXdDO2ut3YA:10 a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDAyMSBTYWx0ZWRfX9r2FsOf4PlVG
+ P9P/r1DlHcAeMZkM0VIf3QR8v24KuPvawNqfnT/aTUjT09mzwioBeaA5tc8V1x6WUAoi4WXpLwe
+ 3E92p6FsDf1Z3pFLuam37kbxBpaOPsyoHbGPZOUTnkufmzBNpt6wqbAEfKVAaF/apdC75Ur4vSV
+ eHR1imjSoRMrdccWOWieVr2iV8sglT2rikmtNy1qxaaKxkUvpqHfgB1Ed19wgpLmr1C51tf9am5
+ fl9KMogY+8bhPjlQd56mwT2D+eUHu14A0yD4ELlkybwmk/QN4cIBtg3Vq/XrTIRv0W1Ey7ueD1U
+ +xuTTP9+yzmTExP5pvVcYWiN0lDWHZApiY89aFeFWOiPIoQXt/qHQuF42LFWofr46MxUao1aZUU
+ AXBakfy2aVV4RNabtObrWLHbVPJLJUIxNDF2fUqEi4IBPgkRnaaTNInJQ2z+Swro4cZGUWSNIFr
+ aehWJIatHFttBP8DNQg==
+X-Proofpoint-GUID: iILwwaFaB6cIJJouUDUXQQeZ-6hEUBx3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDAyMSBTYWx0ZWRfX5uDo2Ayv58vi
+ UWsvTHjCjm3RyhBg17ZsWXH0jUjygS2PvkuXxRX6Do4CDCwd0yA7fs/uxuHehQ/TLzW3qfaQsTD
+ 479mStHvFS+IteJ0kMY24ArdCY7l9Us=
+X-Proofpoint-ORIG-GUID: iILwwaFaB6cIJJouUDUXQQeZ-6hEUBx3
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-07_04,2026-12-07_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 phishscore=0 lowpriorityscore=0
+ impostorscore=0 bulkscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612080021
 
-_run_coex() translates the Wi-Fi link mode (btc_wl_link_mode_v1) into
-the old v0 link mode that selects the coex action. The branch taken when
-the BT RF band binding (dm.tdd_bind.rf_band) is BIT(RTW89_BAND_2G)
-handles STA, AP, GO, GC, SCC and SB_MCC, but not BTC_WLINK_DB_MCC, which
-falls through to BTC_WLINK_V0_OTHER.
 
-The binding is decided by the bands BT is active on, so it can be
-2.4GHz only while Wi-Fi does dual-band MCC:
 
-- With two non-MLD roles on one HW band whose channels are on 2.4GHz and
-  5GHz (RTW89_MR_CTX2_2GHZ_5GHZ), _update_wl_link_mode() sets
-  link_mode[hw_band] to BTC_WLINK_DB_MCC.
+On 11/2/2026 7:59 PM, Yunseong Kim wrote:
+> During system suspend/resume (such as s2idle), the device can go through
+> the crash recovery path (ath11k_core_restart() ->
+> ath11k_core_reconfigure_on_crash()). In this path, ath11k_dp_alloc()
+> requests a 1 MiB order-8 allocation for tx_status. Because the PM core
+> restricts allocations to GFP_NOIO during suspend/resume (via
+> pm_restrict_gfp_mask()), direct reclaim cannot perform I/O and direct
+> memory compaction is disabled. If memory is fragmented, reclaim fails to
+> form an order-8 contiguous block, and the 1 MiB allocation fails with
+> -ENOMEM.
+> 
+> When firmware crash recovery fails due to this allocation failure (or any
+> other failure during ath11k_core_qmi_firmware_ready()),
 
-- If BT only has 2.4GHz links, _set_bind_info() gets b5g_score == 0, so
-  it sets rf_band to BIT(BTC_BT_B2G) and takes wl_link_mode from
-  link_mode[RTW89_MAC_0], which is BTC_WLINK_DB_MCC.
+actually it is not 'firmware crash', so how about just saying 'when
+ath11k_core_qmi_firmware_ready() fails ...' ?
 
-Map BTC_WLINK_DB_MCC to BTC_WLINK_V0_25G_MCC, as the no-binding branch
-of the same function and _sync_wl_link_mode_v0() already do.
+> ath11k_core_reconfigure_on_crash() takes the error exit path and calls
+> ath11k_hal_srng_deinit().
+> 
+> This is fatal for two reasons:
+> 1. HAL SRNG memory is allocated at driver probe and freed at driver
+>    remove. Freeing it during crash recovery leaves CE and DP rings
+>    (which were already set up again, e.g. by ath11k_ce_init_pipes())
+>    with dangling pointers into unmapped DMA coherent memory (hal->rdp).
+> 2. ATH11K_FLAG_CRASH_FLUSH was cleared before the reconfiguration
+>    attempt and was not set again on failure. Consequently, when the PM
+>    framework subsequently resumes subordinate devices (e.g. wiphy via
+>    wiphy_resume() -> drv_start() -> ath11k_mac_op_start()),
+>    ath11k_ce_send() does not bail out. It attempts to access the CE3
+>    source ring and calls ath11k_hal_srng_access_begin(), which dereferences
+>    srng->u.src_ring.tp_addr (pointing to the freed rdp buffer). Under an
+>    IOMMU this triggers an unhandled page fault in interrupt context,
+>    panicking the kernel.
+> 
+> Fix this by preserving the HAL SRNG memory across failed crash recovery
+> and setting ATH11K_FLAG_CRASH_FLUSH so that all subsequent CE, WMI, and
+> DP send operations immediately bail out with -ESHUTDOWN.
+> 
+> Reported-by: Jeroen Trappers <jeroen.trappers@gmail.com>
+> Closes: https://bugs.debian.org/1152007
+> Fixes: 32be3ca4cf78 ("wifi: ath11k: HAL SRNG: don't deinitialize and re-initialize again")
+> Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+> Cc: Jeroen Trappers <jeroen.trappers@gmail.com>
+> Cc: 1152007@bugs.debian.org
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yunseong Kim <yunseong.kim@est.tech>
+> ---
+>  drivers/net/wireless/ath/ath11k/core.c | 20 ++++++++++++++------
+>  1 file changed, 14 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+> index 766ae27306f43..b859b26f31114 100644
+> --- a/drivers/net/wireless/ath/ath11k/core.c
+> +++ b/drivers/net/wireless/ath/ath11k/core.c
+> @@ -2349,16 +2349,24 @@ static int ath11k_core_reconfigure_on_crash(struct ath11k_base *ab)
+>  	clear_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+>  
+>  	ret = ath11k_core_qmi_firmware_ready(ab);
+> -	if (ret)
+> -		goto err_hal_srng_deinit;
+> +	if (ret) {
+> +		/* The firmware has been stopped and the data path is gone,
 
-Fixes: af7f59e8e876 ("wifi: rtw89: coex: Add Wi-Fi role info version 10")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+ath driver now follows networking block comment style: the first line only has a '/*', the
+actual comment starts from the second line:
 
-    Changes in v2:
-    - Explain how a 2.4GHz-only BT binding meets BTC_WLINK_DB_MCC
-      (Ping-Ke Shih).
-    - Send with a proper mail tool; v1 had its whitespace damaged by my mail
-      client.
-    - v1: https://lore.kernel.org/r/CAAi4Z-fnUn4d-XgiRNw7r1V-pz9k6t6n4_LwhH2CewLaPUHf4A@mail.gmail.com
-    
-    If BTC_WLINK_V0_OTHER is the intended policy for this combination,
-    please drop the patch.
+	/*
+	 * comment starts from here
+	 */
 
- drivers/net/wireless/realtek/rtw89/coex.c | 3 +++
- 1 file changed, 3 insertions(+)
+> +		 * but mac80211 may still call into the driver (e.g. drv_start
+> +		 * from the wiphy resume). Treat the device as crashed so that
+> +		 * WMI, CE and DP TX bail out until a later recovery succeeds.
+> +		 *
+> +		 * Do not free the HAL SRNG memory here: it is allocated at
+> +		 * probe and freed at remove, and rings that were already set
+> +		 * up again (e.g. by ath11k_ce_init_pipes()) still point into
+> +		 * it.
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index 61e8b601ca34..f41476686199 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -9277,6 +9277,9 @@ void _run_coex(struct rtw89_dev *rtwdev, enum btc_reason_and_action reason)
- 		case BTC_WLINK_SB_MCC:
- 			mode_v0 = BTC_WLINK_V0_2G_MCC;
- 			break;
-+		case BTC_WLINK_DB_MCC:
-+			mode_v0 = BTC_WLINK_V0_25G_MCC;
-+			break;
- 		default:
- 			mode_v0 = BTC_WLINK_V0_OTHER;
- 			break;
--- 
-2.43.0
+the 'Do not free the HAL SRNG memory' reads odd since there is no HAL SRNG memory
+allocation in this function. It makes sense in the patch context but not quite in the
+code. Should we remove the second paragraph?
+
+> +		 */
+> +		set_bit(ATH11K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+> +		return ret;
+> +	}
+>  
+>  	clear_bit(ATH11K_FLAG_RECOVERY, &ab->dev_flags);
+>  
+>  	return 0;
+> -
+> -err_hal_srng_deinit:
+> -	ath11k_hal_srng_deinit(ab);
+> -	return ret;
+>  }
+>  
+>  void ath11k_core_halt(struct ath11k *ar)
+> 
 
