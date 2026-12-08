@@ -1,98 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796729774;
-	b=hf0Ca5hVfLnDYXcIZJD+U0Q95GBTdg8OEIILzCL9ByauW8t8sDECU7QDepndPf/A4lWK
-	 aPkFx2FImpQrPJyDr6bIc5dlsctLYSBr0VfBC/kWxNmqwIGvN2EdYS/SnQucgNXvOF8Ro
-	 fGBpTphBLhJhmaerI6l1o/o+FotGMNer5SfIauRFj5wXfTHOpiAuTKanfXgC0NZxBPTaG
-	 a3+z2GyArNdTYR3Fm0MVoTxmKtIi4LE4xWEc5sMfHBJa7xhYtVAB8YQ0jnf6ugLDTj34o
-	 uYeYSk1OUjZMWsq3yC3iemJH3haYbuqq5K64qBOC15ZUxD1YB3gITDpwWQipiDMy14A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796729774;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Kfrl8ewCtxf+5M72ZUmZk/SWoyWDZ9kEOpEZRUEoqSg=;
-	b=H2tyIl9WC4WZ3NZ//bqVIBcvokJWOyJV0XkMTFcZAC6By1ZmX38csKaaTutZKd6eQoKr
-	 ozTlGJoM3aCIZAOw6CEL4bSZQVGhJRG45zczrYF0zx+oNhMVmdu6VHoAu+YQ+LoVecQT7
-	 nY0P4iwJI0fqsaHplQvcgNTXFe10sAf6kzlVCZZzV4yQ+jLx5UAh1mNbff3Fptt0prID4
-	 t8W9xo9zrwFycvAfvVzX8p/eXH5EtwCM/NmQDgY0pPbHOZ0sA0zP4xkKgMXTBz+SB67Qt
-	 XTPM2l7XrWraO/eN+aYhHJembQg4rzNNmm3MKFopmVoN0q6Ir7UqLg/9EjAnmZsT7DQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iiitd.ac.in;
-	spf=pass smtp.mailfrom=iiitd.ac.in;
-	dkim=pass header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=UKF9l3In;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1DEB606A32D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 11:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1DEB606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iiitd.ac.in
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iiitd.ac.in header.i=@iiitd.ac.in header.a=rsa-sha256 header.s=google header.b=UKF9l3In
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so5445439a12.2
-        for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 03:36:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796729771; cv=none;
-        d=google.com; s=arc-20260327;
-        b=QJzNj2qTGA2nNg2V93iAcVPQk+26FCoC90ytIF2ewaoEgpRJdKTr+/WfK1Ucdm3zLF
-         anZ8hiDh1UuVEkVSE2OGQaEwkqCDzZIwWkFNdnm8xoWwBK5xkFtt9eLoS6SI0L/5QeA8
-         jthdqeEqEVBa/HFYU5A8FJAPV1GwGpzkaSONCsCGv4PQYvPCMIEeHcaen4oWQyd4LmA5
-         pywj9qTr+MDWhCwN4AmA7F2XkwZFIlfHUOJRJrQoq3dbSrNidU4s2rFMNSq2BQmmkCWG
-         jp7T0eQ5wg+FX+fAEgxLwpEMNZH5y0ZpwsTNm+zUTBrrYTV8EfXygWTT+uuCxKdP7rQ8
-         XQ1w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Kfrl8ewCtxf+5M72ZUmZk/SWoyWDZ9kEOpEZRUEoqSg=;
-        fh=1zqxzWOFqAYbPYwmW8U4hZcTD7Jav3g/Wc90JMY+M5M=;
-        b=cIU1B27v76iwXySN7HgN8kDM4Z/pXxxmUHW4pc1B1gDO+Zj/Sp3C4Dgl7hcNL6ahyv
-         y4jBBTPLzlnVqbNj161ZXKNY+0oPG2QlDpFrCcuvVDkeamnODiAJUu1pjP/ZKbl1YKwN
-         +PbCUwUbQmLWx4b7ODGCO3q7aS4XktL37a8xCCbFBh2DdR59x2OhkugkYUs4dMsnrxlI
-         E53snLuaMaVcDR0piS3si+tkx7b82pxAY5cYXOnzpirM1I4BKrCALFn2r3/7f2mU/It0
-         OCiCaxiV2+LcVGtsBAccMQ/B/oRFt0ZVt/O7TYN3hR2/WpwYuiEsSO309T64eGD+SkAp
-         tX3A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=iiitd.ac.in; s=google; t=1796729771; x=1797334571; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Kfrl8ewCtxf+5M72ZUmZk/SWoyWDZ9kEOpEZRUEoqSg=;
-        b=UKF9l3In61neycl30OioquRDtCMDPgtkmpLtWLQvMGSE/xTkyPgF4UaoCTwtFjBhOy
-         arCrjuOFIq9+ktiyR+9u8UiC9co71iB2tXdiZjrIkctbZGbiUiJ37L+EA+4GEmTysOdw
-         eHeB1a28j0U+/o0iVpB5kMP7hseYekedi6bYY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796729771; x=1797334571;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kfrl8ewCtxf+5M72ZUmZk/SWoyWDZ9kEOpEZRUEoqSg=;
-        b=F0lZdFBaFQHRjufYqoCnFGawD6DQCDFKBIEJSFtK/+ZHq8hxpqx9AOca7+hyKs7clo
-         CiqXC0QbM+GvGrirSIR8sfB7Gvi0lm8HD4YiepYA92YXOcft6QKH8MTO+6naggtUvR1K
-         ByAaNr8/6rP4QobDH/3omKbTVnyIpmWXw8mS9rZKkDqAfE9/fR9vOjX2o6h8dc915Dxl
-         Lic6VhQ/FHa5fcX2/oe/MZNwYKNnNVEfZucN9hUXA35AKYaNdgV+IDk0tX0R7h/oluh3
-         dfXWpYu7YCPPBIqXMiZFw0Mh7vmv/7UTvOa4TLDhIDFK7EN3jkTfirSSr0IpizckYLMl
-         1ZOA==
-X-Forwarded-Encrypted: i=1; AL+hErF0QXL7Ci5Q/cjeNXyE2ZyV8vDD1Hh/tVc0k8RYURuPbPsqmt2oET5DmZKArx0ICPJCO8xNoJEK4Pe0HDDerQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+U5P7G1qLujo758K/yjSyMlL1Vjbt8xvSywZKd8/9RUqV5s2W
-	h5yan+VCtaSB1YgjWVbDWKVPZqA49j9aHA6D+dbYh3up0WD1bLkJmTIaNcUt7TqZyUEQKe6Cidf
-	Rpc9P4s1SQ6WqSrykUNdVGX9zvDRUJekAqzNQqFgTxQ==
-X-Gm-Gg: AZFdTZftZk+vOxVrJeFKaJXq3keA05xxn8UfEsBSTD4QYgcqadZC2rSYlUeVMD7BgHV
-	f7ajWcPmoCfiI6ygCIn7C05SK53k1b823dR4FjJpZN0COvebyFQtVSDs4XSuYSRzfgeN7BrpFcD
-	Mi8eFFEvO1TVCwHei2wTcUzb0O/h7h1JpsvAOGEsgVWgVGPaH6hVLmeo9aC3Indu7qmr5TOT7Hs
-	h+n5sqmJ9oOfp9lio7JCskmjw0zKMmW5pP3OXy3JKaehtNDhvDS4uiTBkcTTHIC5JFV4BraIKAx
-	ivj7Spql5XiE1nJpuu+miEQ8MzDSjhlmEjlyU08MBnMhKtxW0GReE2efJN4OAi4JU+3z2+YKCjA
-	SSLZciPDWCqQ1GwJRRcgB5vNmWSMWq1RtVrt2DN8keerTqcApYzpqeNmvdzM3k0TRqY1AdaaxFN
-	Y6cMQcT8QBJboFBaKFtvE8cHuo2NZj5ySQeUGxIBbf/UoEhPhwX4Difjo=
-X-Received: by 2002:a05:6402:5106:b0:6b7:b872:27c0 with SMTP id
- 4fb4d7f45d1cf-6bcc226318bmr8831263a12.44.1796729771349; Tue, 08 Dec 2026
- 03:36:11 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.228.1.57
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796731387;
+	b=UufLkzujZr/Wlcz2N18Y5Q/o4Vy9vyTBgfK8eamOHctYBepN9b6dRn83XD91gLkdK5ww
+	 90ul8aZx6WQEDktiXjqDNcCxe5plvtM8xlJmkpimfCoLRi5Dwj8uF62lSAxHVs4icyrzw
+	 +Bn5JzDYlCj3aEhPFGsfMxk+cIOoQp77Zi91kgTTF6A0bdnqO9fWy2gudCe466fqpXGVC
+	 fqx7UoSIYlPfj5DBXehR34RUYUjFkUIklKS/r1S7KvUAQIFcVnlwvbig+PKmw6lY5MCPR
+	 /ZMs3cr/laIrlIsXlHV+TfMnI5NvYCE1MOI8M2sLzleUDdu5FQLTcdSVIYNaFpwvY/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796731387;
+	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=WPBemdiyQH2oHqxAV8rewA3PUQzMP7V/77IAT8Hso7k=;
+	b=hwDCeVFJ4fIE5YY8igHk258rPXNSOqQBAeWgDVar6Vp9Dk3761rCmdE2wXPQ8CQn1LsR
+	 uw9/SDS3Xe4pDo7GFVbxdCN+DDAjVHDhr482wBkPdyJFG+8CUAhjjB7lBdn66UQm5E6yA
+	 TaNdn4L6wXFH+eOwRYi9Xwln6lcMAI6qolw0j5xHF/3YW0UGHFTajFkRONsDLJOuwyxGl
+	 JxHKbHhbLi7cKBVS1OTxXgPGUus1xn6SPnblDiGj16f30hr4MHt6MVdG2uRLBNiO+bT5O
+	 ZcgS8qMMMJ8YWcKzhT5FcAegn0CS+coJX6pq+zQ6ouJNQVWsdSMgOvOD7E00QALeTJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kernel.crashing.org;
+	spf=pass smtp.mailfrom=kernel.crashing.org;
+	arc=none smtp.remote-ip=63.228.1.57
+Received: from gate.crashing.org (gate.crashing.org [63.228.1.57])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D457C606A31D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 12:03:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D457C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kernel.crashing.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.crashing.org
+Received: from [IPv6:::1] (localhost [127.0.0.1])
+	by gate.crashing.org (8.18.1/8.18.1/Debian-2) with ESMTP id 6B8C2t753562790;
+	Tue, 8 Dec 2026 06:02:56 -0600
+Message-ID: <a7140bf0c0a8ed8e3b7f8c1d0a50bc416a8b762d.camel@kernel.crashing.org>
+Subject: [PATCH] wifi: mac80211: keep the SNAP header of AARP and IPX on
+ fast-rx
+From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org
+Date: Tue, 08 Dec 2026 23:02:55 +1100
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~26.04 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,249 +48,111 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129171732.1877563-1-piyus@iiitd.ac.in> <179605927904.3146.1761227326662245564@kernel.org>
- <CADq=QSyGSevkyxVBEz39X1nf3JQc02V5DaqXMma6sshCSri2Zw@mail.gmail.com>
-In-Reply-To: <CADq=QSyGSevkyxVBEz39X1nf3JQc02V5DaqXMma6sshCSri2Zw@mail.gmail.com>
-From: Piyus Kedia <piyus@iiitd.ac.in>
-Date: Tue, 8 Dec 2026 17:06:00 +0530
-X-Gm-Features: Aa3M54onEWFL1x-JU2_5sD31KLA5abQZ3xF6ACqBuv3R1eT0_zjCWzyFwlqyjKE
-Message-ID: <CADq=QSyiZxOzaDrwCSwCibvF7UgEov6ZQtXdBJrZd-md3dSb-w@mail.gmail.com>
-Subject: Re: [PATCH wireless v3] wifi: mac80211: mesh: avoid duplicating RSN
- IE after vendor IEs
-To: netdev-bot+sashiko@kernel.org
-Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai, 
-	stable@vger.kernel.org, kuba@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Posted in a wrong thread. Extremely sorry about this.
+A data frame on 802.11 always starts with an LLC header, and the
+receiver has to work out which Ethernet frame it came from. RFC 1042
+carries an Ethernet II frame behind the SNAP header AA-AA-03 00-00-00
+plus its EtherType. But an 802.3 frame that already carries LLC/SNAP
+with OUI 00-00-00 looks exactly the same on the air. IEEE 802.1H settles
+this with its Selective Translation Table, which lists AARP (0x80F3) and
+IPX (0x8137): an Ethernet II frame of those types is sent behind the
+bridge-tunnel header (00-00-F8) instead, so an RFC 1042 header with one
+of those types means an 802.3 frame, to be delivered with its LLC/SNAP
+header unchanged. AppleTalk Phase 2 (EtherTalk) sends AARP exactly this
+way.
 
-On Tue, Dec 8, 2026 at 5:02=E2=80=AFPM Piyus Kedia <piyus@iiitd.ac.in> wrot=
-e:
->
-> Sorry, we somehow missed this email.
->
-> > Do the two helpers still use the same boundary when the split position
-> > is 256 or more?
->
-> No.  The u8 offset in mesh_add_vendor_ies() wraps and the RSN IE is
-> copied twice even without a vendor element, as you describe.  With
-> your 511-byte layout v2 still writes past the beacon here, and so does
-> the reproducer from our original report, which takes the same route.
->
-> > Could the u8 truncation itself be removed instead?
->
-> Yes.  v3 makes ifmsh->ie_len and the lengths in both helpers size_t
-> and drops the clamp, so it no longer depends on the separately posted
-> "wifi: mac80211: store the mesh IE blob's length without truncating
-> it":
->
-> https://lore.kernel.org/all/20261208112510.4039322-1-piyus@iiitd.ac.in/
->
-> Best,
-> Piyus
->
-> On Mon, Nov 30, 2026 at 10:51=E2=80=AFPM <netdev-bot+sashiko@kernel.org> =
-wrote:
-> >
-> > Thank you for your contribution! Sashiko AI review found 2 potential
-> > issue(s) to consider.
-> >
-> > Critical: 0 =C2=B7 High: 1 =C2=B7 Medium: 0 (1) =C2=B7 Low: 1
-> >
-> > If you believe none of the issues are legitimate, please reply to each
-> > issue of Medium severity or higher and explain why the AI is wrong.
-> > If any of them are legitimate and you plan to respin, please let patchw=
-ork
-> > know by including "pw-bot: cr" as a separate line at the end of your re=
-ply
-> > (one such reply per series is enough).
-> >
-> > - [High] The fix is incomplete.
-> > - [Low] The Signed-off-by chain does not show what role Kapil Vaswani
-> >   played.
-> >
-> > Pre-existing issues:
-> > - [Medium] The uAPI policy and the internal field width disagree.
-> >
-> > --
-> >
-> > wifi: mac80211: mesh: avoid duplicating RSN IE after vendor IEs
-> >
-> > This patch limits the RSN element search in mesh_add_rsn_ie() to the pa=
-rt
-> > of the mesh IE blob before the first vendor IE. The goal is that
-> > mesh_add_vendor_ies() and mesh_add_rsn_ie() no longer both emit the sam=
-e
-> > RSN IE. The split offset is also clamped to ifmsh->ie_len, because a
-> > truncated u8 ie_len can end in the middle of an element.
-> >
-> > Link: https://lore.kernel.org/all/20261125043805.883952-1-piyus@iiitd.a=
-c.in/
-> >
-> > > Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> > > Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-> >
-> > [Severity: Low]
-> > This isn't a bug, but the From: author is Piyus Kedia, the first
-> > Signed-off-by is Kapil Vaswani's, and there is no Co-developed-by: tag.
-> >
-> > Documentation/process/submitting-patches.rst says co-authors get a
-> > Co-developed-by: tag, followed right away by their Signed-off-by:. It a=
-lso
-> > says the SOB order should follow the patch's history.
-> >
-> > Is a Co-developed-by: tag missing here, or should the SOB order change?
-> >
-> > > diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
-> > > index 8f88141253758..3e1a3273801be 100644
-> > > --- a/net/mac80211/mesh.c
-> > > +++ b/net/mac80211/mesh.c
-> > > @@ -377,14 +377,27 @@ int mesh_add_vendor_ies(struct ieee80211_sub_if=
-_data *sdata,
-> > >  int mesh_add_rsn_ie(struct ieee80211_sub_if_data *sdata, struct sk_b=
-uff *skb)
-> > >  {
-> > >       struct ieee80211_if_mesh *ifmsh =3D &sdata->u.mesh;
-> > > +     size_t prefix;
-> > >       u8 len =3D 0;
-> > >       const u8 *data;
-> > >
-> > >       if (!ifmsh->ie || !ifmsh->ie_len)
-> > >               return 0;
-> > >
-> > > +     /*
-> > > +      * Only search before the first vendor IE: mesh_add_vendor_ies(=
-)
-> > > +      * copies everything from that point onward verbatim, so an RSN=
- IE
-> > > +      * after a vendor IE would otherwise be emitted twice and overr=
-un
-> > > +      * the beacon allocation.
-> > > +      *
-> > > +      * Clamp to ifmsh->ie_len because ieee80211_ie_split_vendor() c=
-an
-> > > +      * overshoot if a truncated ifmsh->ie_len ends mid-element.
-> > > +      */
-> >
-> > [Severity: Medium]
-> > This is a pre-existing issue, but the truncation this comment mentions
-> > seems to come from a mismatch between the uAPI policy and the field wid=
-th.
-> >
-> > mesh_setup_params_policy in net/wireless/nl80211.c accepts up to
-> > IEEE80211_MAX_DATA_LEN (2304) bytes:
-> >
-> >         [NL80211_MESH_SETUP_IE] =3D
-> >                 NLA_POLICY_VALIDATE_FN(NLA_BINARY, validate_ie_attr,
-> >                                        IEEE80211_MAX_DATA_LEN),
-> >
-> > copy_mesh_setup() in net/mac80211/cfg.c kmemdup()s the whole buffer. It
-> > then stores the size_t length in the u8 ifmsh->ie_len without a range
-> > check:
-> >
-> >         ifmsh->ie_len =3D setup->ie_len;
-> >         ifmsh->ie =3D new_ie;
-> >
-> > So any IE blob of 256 bytes or more is cut down modulo 256 without any
-> > error, and the cut can land inside an element.
-> >
-> > Would beacons and peering frames then carry a partial or malformed
-> > element? When the length is an exact multiple of 256, would they carry =
-no
-> > IEs at all?
-> >
-> > > +     prefix =3D ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, =
-0);
-> > > +     prefix =3D min_t(size_t, prefix, ifmsh->ie_len);
-> > > +
-> > >       /* find RSN IE */
-> > > -     data =3D cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, ifmsh->ie_le=
-n);
-> > > +     data =3D cfg80211_find_ie(WLAN_EID_RSN, ifmsh->ie, prefix);
-> >
-> > [Severity: High]
-> > Is the clamp enough to keep the two helpers' ranges disjoint? The clamp
-> > exists only here. mesh_add_vendor_ies() still stores the same split res=
-ult
-> > in a u8:
-> >
-> > net/mac80211/mesh.c:mesh_add_vendor_ies() {
-> >         u8 offset, len;
-> >         ...
-> >         /* fast-forward to vendor IEs */
-> >         offset =3D ieee80211_ie_split_vendor(ifmsh->ie, ifmsh->ie_len, =
-0);
-> >
-> >         if (offset < ifmsh->ie_len) {
-> >                 len =3D ifmsh->ie_len - offset;
-> >                 data =3D ifmsh->ie + offset;
-> >         ...
-> > }
-> >
-> > Suppose ieee80211_ie_split_vendor() overshoots to 256 or more. Here,
-> > prefix becomes ifmsh->ie_len. In mesh_add_vendor_ies(), offset wraps
-> > modulo 256 instead, so it can pass the offset < ifmsh->ie_len check.
-> >
-> > As an example, take a well-formed 511-byte NL80211_MESH_SETUP_IE with
-> > three elements:
-> >
-> > - an RSN element with 252 bytes of data at offset 0
-> > - an element with 0 bytes of data at offset 254
-> > - an element with 253 bytes of data at offset 256
-> >
-> > The call chain then goes like this:
-> >
-> > copy_mesh_setup()
-> >     ifmsh->ie_len =3D 511 & 0xff =3D 255 (full 511-byte buffer kept)
-> >
-> > ieee80211_ie_split_vendor(ie, 255, 0)
-> >     walks 0 -> 254 -> 256, returns 256
-> >
-> > mesh_add_rsn_ie()
-> >     prefix =3D min(256, 255) =3D 255
-> >     finds the 254-byte RSN at offset 0 and emits it
-> >
-> > mesh_add_vendor_ies()
-> >     offset =3D (u8)256 =3D 0
-> >     0 < 255, so all 255 bytes are copied again, RSN included
-> >
-> > That is 509 bytes of IEs. ieee80211_mesh_build_beacon() reserves only o=
-ne
-> > ifmsh->ie_len in tail_len to cover both helpers.
-> >
-> > The skb_tailroom() checks look at the scratch skb, not at the beacon_da=
-ta
-> > allocation. If unused optional IEs (HT/VHT/HE/EHT) leave slack there,
-> > those checks pass, and the final copy writes past beacon_data:
-> >
-> > ieee80211_mesh_build_beacon()
-> >         bcn->tail_len =3D skb->len;
-> >         memcpy(bcn->tail, skb->data, bcn->tail_len);
-> >
-> > Can this still overflow beacon_data the same way as the KASAN report in
-> > the commit message? mesh_plink_frame_tx() uses the same two helpers. Wo=
-uld
-> > it also still emit a duplicate RSN IE in peering frames?
-> >
-> > The commit message and the new comment both say the two helpers cover
-> > disjoint ranges:
-> >
-> >   Restrict mesh_add_rsn_ie() to the prefix before the first vendor IE s=
-o
-> >   the two helpers cover disjoint ranges
-> >
-> > That doesn't seem to hold for this input. Any of these might close the
-> > gap:
-> >
-> > - compute the offset in mesh_add_vendor_ies() the same way (size_t with
-> >   the same clamp, or a shared helper)
-> > - reject setup->ie_len above 255 in copy_mesh_setup()
-> > - widen ifmsh->ie_len
-> >
-> > Would one of them make sense?
-> >
-> > --
-> > Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/pat=
-chset/20261129171732.1877563-1-piyus%40iiitd.ac.in
+The slow path follows that rule: ieee80211_get_8023_tunnel_proto()
+keeps the header for these two types. The fast-rx path doesn't. It
+strips the RFC 1042 header from every frame and delivers an Ethernet II
+frame, AARP and IPX included. Its comment takes such a frame to be an
+Ethernet II frame from a sender that should have used the bridge-tunnel
+header, and sees little point in discarding it, but under 802.1H it is
+an 802.3 frame with LLC/SNAP.
+
+So the same frame from the same station comes out in two different
+forms depending on the path it takes. Linux's AppleTalk stack only
+receives AARP behind its SNAP header (register_snap_client()), as Phase
+2 specifies, so a wired node behind the AP drops the replies of a
+wireless one and keeps asking for its address.
+
+Which path a frame takes depends on the driver, and can change during an
+association. mt76, for one, sets RX_FLAG_DUP_VALIDATED, which fast-rx
+requires, only on unicast QoS data frames of a TID with an RX BlockAck
+session, whether or not the frame came in an A-MPDU. Drivers with RX
+decap offload avoid the bug while their hardware translates the header,
+as long as the hardware keeps the header for these types (the mt7996
+does), but with decap offload off mac80211 translates every frame.
+
+Reproduced on an mt7622 AP running OpenWrt 24.10.5, unchanged: with a
+monitor interface up on the radio when the AP interface came up, which
+turns decap offload off there, and an RX BlockAck session on TID 0, the
+station's AARP reached the bridge as Ethernet II, while its DDP, behind
+Apple's own OUI, stayed 802.3 with LLC/SNAP. A netatalk node on the
+wired side ignored the station's AARP responses, so it could not reach
+the station's new address. The same on an mt7996 AP (OpenWrt 25.12.6,
+mac80211 from backports 6.18.55) with decap offload turned off by a
+local change. With this patch, on both, the same frames reach the
+bridge as 802.3 with LLC/SNAP, and the node answers.
+
+Send AARP and IPX to the slow path, as is already done for TDLS and the
+control port protocol.
+
+Fixes: 49ddf8e6e234 ("mac80211: add fast-rx path")
+Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+---
+
+Hi Johannes !
+
+Now the above is Claude prose :-) I got half lost in the jargon when
+debugging this. Long story short, I've been fiddling with old macs for fun,
+and among other things have been designing a little HW device that bridges
+old school "LocalTalk" (the original appletalk on serial port) to wifi/ethe=
+rtalk
+using a Pi Pico.
+
+Once in a blue moon, AARP packets stopped flowing to my netatalk server.
+I eventually found out that they were incorrectly turned into Ethernet II
+frames by the AP. It looks like a (different) issue occasionally causes thi=
+s
+filogic box to not use HW offload, thus exposing the underlying mac80211 bu=
+g.
+
+Now for the sake of people who like playing with old things and plugging
+them into new things, it would be nice to have this fixed :-) I've validate=
+d
+the fix with my little box and two different routers (both using mt76 as th=
+at's
+all I have, but quite different chipsets, see claude blurb above).
+
+If this goes in, I'll try to get it into OpenWrt next.
+
+Cheers,
+Ben.
+
+ net/mac80211/rx.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index f8cfd04..d6cb3d0 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -5132,11 +5132,12 @@ static bool ieee80211_invoke_fast_rx(struct ieee802=
+11_rx_data *rx,
+ 			return false;
+=20
+ 		/* Don't handle these here since they require special code.
+-		 * Accept AARP and IPX even though they should come with a
+-		 * bridge-tunnel header - but if we get them this way then
+-		 * there's little point in discarding them.
++		 * AARP and IPX behind an RFC 1042 header are 802.3 frames
++		 * with LLC/SNAP (IEEE 802.1H): the slow path keeps the header.
+ 		 */
+ 		if (unlikely(payload->proto =3D=3D cpu_to_be16(ETH_P_TDLS) ||
++			     payload->proto =3D=3D cpu_to_be16(ETH_P_AARP) ||
++			     payload->proto =3D=3D cpu_to_be16(ETH_P_IPX) ||
+ 			     payload->proto =3D=3D fast_rx->control_port_protocol))
+ 			return false;
+ 	}
+--=20
+2.56.1
+
