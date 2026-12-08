@@ -1,45 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796741330;
-	b=qFl5p0FDv0Td/ChvwN+6hGlRhvOxKPbdasRn7H40nS1aPITEPvufSVh9YRt+yB1wOgaE
-	 iZvDeBXPjTOu4jqJoD3dPhcgaa/dhZ070Gy3IIk9N5ycDqLcSkHJK4f6loprr//xXaebB
-	 w7uenh/qd+1q0ISPYmflf2EAbd0sdtcDKiAXpcAHAnvS4O1A8qi3uTk4xso6r3F5iLHHm
-	 cxM3PRmsmw+CBnHAhR2i1oAM23EwScH8yUATbxOGqASdOebhFlXIY/O0oyIbFhiwCPwtn
-	 tVE412aj73DbSN37rjnt6iU/J0esue0dw7sMMfNgMOU75Ov+iWHrfBZvptLPrZtrt1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796741330;
-	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
-	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
-	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=6FGfVuIjc5fipSSVSYll4jPi8h6kPeTYnEtXoTTzRh0=;
-	b=NN9t1hefLHYSOlJpGcTZumXeBhnfuTHEqBH4ghTPyDJAL2no72XNyg0sXG2EiCmmN1/B
-	 d8f3Z23CZpl0v1qImYkl3pdUN6VTXI4vE3CTQsmzvrVGdUgbBuHrd8xe7VizQ663I/+tW
-	 AuBWmEMVzoKZ8ZRjy8XxOTZ7ZBtsR4I2haQ8rkMSPnAfsqdRXmIcx4jqCP+1DOX4XVVeD
-	 JkgsZdjUIxm+WkBXTdys81eFpQtiqiPTlMVD1uvUfqNwD2k7sKzeVrmzB2SsDUhqnGyMq
-	 TLd3KRJXoV3feH8DYGucx2hRxhDcVXAfy07lRQVk5fJfoWXutTRNay0qeOICYIqcsgQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A9KnNNVx;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796744531;
+	b=JF2BsCE9P2DlNnJheQlZnmv07kCd+luhVK2FH4fDTb3pk0hbY/nzN5l0l2Amm0jlaeJ+
+	 K+K3gWJcKkkYvatLKKVUTiUAAnopMjsLwRGu3DBEhfU3+x3Nt9ZdVQBIa84B1jaUSFnmS
+	 /Odyy0qWAh6GrT8Cw86olqtSEaX6F/qhB7FHCCxzIUcJBAT2eq7gr8mkaphFPceHmc0BV
+	 i6cuq/jjbG44BucaqOmS7uWTuCQ8nxxUnAkgXhxpVrIA2L4uWONk/BamyhxtGLp1N9kWe
+	 aksZvQ+BJSrTiI3IYQBEJ0vBnszxEPyXEp/lOSNH5wEqodan6pudUPIgdtwFAGo13RA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744531;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=DIQufSbFN58RlwBXKpudZB2MrXnGMzpB8CBI/NKtKaM=;
+	b=SLZKTt2i2iMin8pHMH4vhqL38hwgfFrryQbPJNFkq/z4b1cyE31e7On099s6Lt4YhD6W
+	 B8A2EZdqJimDE68XloVMLbC0f2BJ+HritTBPUI1LdpEro0m15YzJWl7nfJqAZAa4JyNZO
+	 RIL5nTLdXMvL1WZVktrintK6PtB2xHB6BUt8Fho8m5t9u2wh+Q2S5g7hjkdJvGCpKMGb3
+	 Dbvr3jm3WiZtSQIWL6TvA3yoPIXgk0o0aq3WZAIbdDsE6/g0F6sJ+xzSGR1QVX3BWhUIe
+	 QoiMR6kfYB3r2diATa3MELBjMYlDhUxWdCWhWXv2UWxYq4efpEnZ5kcQJ/fE0NDQYow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7J1iXF3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F533606A334;
+	Tue,  8 Dec 2026 15:42:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7J1iXF3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796744530;
+	b=ecwgX7SD0qBaLJOc+ULRUk32FOtQAnOuMoyoC2+Dja1GZnJdEJkkUUkTLrrlEO7yxoCO
+	 4GhHPnD+MTDKPHfMDGnudIJKmue5XkrkKloB/CbwF8w/30gnfXV49heGxalwLwfVN/+Gu
+	 OuPRwRCt7mXfBO1mT/KQz0ZQGQOW08XeYZ5rk8BSn4pNjrmNHWKdpb7VzATad2UZuWJlw
+	 OKOCzw2agtw0t+pEQKJo7U+1zFtgiig5oqb3aDDdXCXSoZvl9tVRxt+MHiA+vSVez1Jqg
+	 mYFq5LykA2mj3gyZkQC7AB3cmBIXhiBw0CHMMZTA57J/CXn+fduRLli7kn1q9nuFicA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796744530;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DIQufSbFN58RlwBXKpudZB2MrXnGMzpB8CBI/NKtKaM=;
+	b=pqidKSwWXaZsF4bVlSBgNMHbG5JqRlJBeqzIJR0NPQwIsuvsh4y5ArdkrmlJlEr+3jNM
+	 5bozJ9blnpzCNDaZD+yHnaYT5XquqSIia94DBE2vPpGg76kfi5/IzlWBe2P4eJDRPJRIE
+	 v0Ziyqy4XIYxyHczrArnjcdGdkYChMKD8jtgFAEzTHfd/u7OHc1n4OjMnLbUeN1xPkE3m
+	 /ZuxzvsE8V4krtP3L8aSL04uVSQkG2hgu1xbqUIqCbjsjHOM9Sb+84KwtGw9/ZYzgvSAx
+	 kiGovDRqu1wnPtoEAXDnO9vfoPaiCfcBUDllpE9/uwUCOSi3ThQ+9H1L6sfoHkijB6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC26606A32F;
-	Tue,  8 Dec 2026 14:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC26606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A9KnNNVx
-Received: from smtpclient.apple (unknown [124.126.141.224])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702cbe15d;
-	Tue, 8 Dec 2026 22:48:45 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	by smtp.kernel.org (Postfix) with ESMTPS id 519B31F00A06;
+	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744530;
+	bh=DIQufSbFN58RlwBXKpudZB2MrXnGMzpB8CBI/NKtKaM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Q7J1iXF3o2XZ93+wigpYmk+6fmARDdltnjkG1YUdWjFXdLNlHKshP+hV6UEXqPlJE
+	 gck4dW4MIwbkqp16DosRISCa4PnslP25COAT7dph0D2tUP91+1NFkHtS0LR1erxcYA
+	 WL270ULJTfmMIZi5lYoaNIXhwDvOeyGVtZqSsQlARQ/TWhEUVvE/LIVgmQ9uHwCglm
+	 o3h31lFqWfushzjXTIKc6NWPW2N24rdCSlfG4YQY6/dp4t14sA6cyL202uL45Bi/0L
+	 MaZ7n9WMuMTsL0hrhuOsrAT8sQU8ZcY1f6Yg5yj/oAo42hNRlFudXNYhb4FQpZPa1k
+	 0Q/OloDwC1Mtw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D31C7513BB;
+	Tue,  8 Dec 2026 15:42:09 +0000 (UTC)
+From: Sebastian LUCAS via B4 Relay <devnull+gomme600.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 16:41:29 +0100
+Subject: [PATCH wireless-next 2/7] wifi: mwifiex: fix P2P GO management
+ frame registration with host MLME
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -48,158 +82,71 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH wireless] wifi: brcmfmac: attach P2P before wiphy_register()
-Message-Id: <11597277-F0D7-4A75-92F0-6C4867FE4DAE@stu.pku.edu.cn>
-Date: Tue, 8 Dec 2026 22:48:34 +0800
-Cc: linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: Arend van Spriel <arend.vanspriel@broadcom.com>,
- linux-wireless@vger.kernel.org,
- brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25620e10603a1kunm487d85c44c22
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx9DVhpKGkgaHkIeSEMeGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZS1VLVUtVS1
-	kG
-DKIM-Signature: a=rsa-sha256;
-	b=A9KnNNVxFKGXH2intifczBGTPizMaMqyDTZVSgE5Savvjn6kAZ39AUE5dgAh6g/9bDpLytummkyY6t1i4tJKjiuNFy4xBneWVnGJixD19tOhbBID0BNbBzzQGVferFIvciun8Ddm3sikWKubeh3O/Sc27ud4DYaJvn9e3L2lXCg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=6FGfVuIjc5fipSSVSYll4jPi8h6kPeTYnEtXoTTzRh0=;
-	h=date:mime-version:subject:message-id:from;
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261208-mwifiex-host-mlme-fixes-v1-2-ed6d16639549@gmail.com>
+References: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
+In-Reply-To: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
+To: Brian Norris <briannorris@chromium.org>, 
+ Francesco Dolcini <francesco@dolcini.it>
+Cc: David Lin <yu-hao.lin@nxp.com>, linux-wireless@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Sebastian LUCAS <sebastian.lucas@actia.fr>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744525; l=1775;
+ i=gomme600@gmail.com; s=b4web; h=from:subject:message-id;
+ bh=hYQYLmeofUrdjLJLaUisIv2eiUTwtYvFS7ESYLfKUGs=;
+ b=LZzxoAoTkITbvwMR2YONdYYBVyPmd7aJ8RFhGrgXLor9yBBCOyYOmA6CVQqd/Mf8wzimO8vVt
+ vFg3l5fuO2FDwDWD5+a1+d16Tc9Rri4u348PQTunaf2kaz+sesoe8Y7
+X-Developer-Key: i=gomme600@gmail.com; a=ed25519;
+ pk=/HiazxZc9wDoTxBDZT9YkSdrk6MXUAFD28cKiEMk0Po=
+X-Endpoint-Received: by B4 Relay for gomme600@gmail.com/b4web with
+ auth_id=1801
+X-Original-From: Sebastian LUCAS <gomme600@gmail.com>
+Reply-To: gomme600@gmail.com
 
-brcmf_cfg80211_attach() registers the wiphy before it attaches P2P:
-wiphy_register() is at :8613 and brcmf_p2p_attach() at :8643 of
-drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c (master
-292ac9b693fa), and the attach call is the only place that sets p2p->cfg
-=3D cfg (drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2531).
-wiphy_register() adds the wiphy device and lists the wiphy on
-cfg80211_rdev_list (net/wireless/core.c:1229, :1237) and releases rtnl
-before it returns, so nl80211 requests reach the driver's ops in
-between.
+From: Sebastian LUCAS <sebastian.lucas@actia.fr>
 
-Once wiphy_register() has returned, an NL80211_CMD_NEW_INTERFACE request
-for NL80211_IFTYPE_P2P_DEVICE reaches brcmf_cfg80211_add_iface() (:978,
-dispatched for P2P_DEVICE at :1010) with cfg->p2p still zeroed: the cfg
-struct comes from kzalloc (:8546) and nothing writes p2p->cfg before the
-attach call.  The window between the two calls contains the firmware
-round trips of brcmf_setup_wiphybands() (:8619) and
-brcmf_fweh_activate_events() (:8637), so it is milliseconds to seconds
-wide.  The request then runs brcmf_p2p_add_vif()
-(drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2282, dispatched
-at :2309), and brcmf_p2p_create_p2pdev() reads p2p->cfg->pub
-(drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2175) with
-p2p->cfg =3D=3D NULL.
+When host MLME is enabled, mwifiex builds its own copy of the
+management frame stypes and extends the AP rx mask with the AUTH,
+ASSOC_REQ, DEAUTH, etc. subtypes so that hostapd/wpa_supplicant can
+handle them. The P2P GO entry is left with the original, reduced mask.
 
-Trace from a v7.3 KASAN test kernel with an unmodified brcmfmac module.
-The request was issued from a kernel thread in the test stub that takes
-rtnl and the wiphy mutex like nl80211 does, while the attach thread was
-held for 2 s on a firmware command right after wiphy_register() by the
-stub's delayed firmware response:
+A P2P group owner is an AP from the MLME point of view: when
+wpa_supplicant brings up the GO it registers for AUTH frames, which
+cfg80211 rejects because the subtype is not advertised for
+NL80211_IFTYPE_P2P_GO. Group formation then fails.
 
- BUG: KASAN: null-ptr-deref in =
-brcmf_p2p_create_p2pdev.constprop.0+0xdc/0x760 [brcmfmac]
- Read of size 8 at addr 00000000000004d8 by task b51trig/77
- CPU: 1 UID: 0 PID: 77 Comm: b51trig Tainted: G           O        7.3.0 =
-#1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  brcmf_p2p_create_p2pdev.constprop.0+0xdc/0x760 [brcmfmac]
-  brcmf_p2p_add_vif+0x23c/0x570 [brcmfmac]
-  brcmf_cfg80211_add_iface+0x49a/0xec0 [brcmfmac]
-  trigger_fn+0x196/0x1c0 [b51stub]
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 00000000000004d8
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Use the AP management frame registrations for P2P GO as well.
 
-0x4d8 is the offset of pub in struct brcmf_cfg80211_info: the read is
-p2p->cfg->pub with p2p->cfg =3D=3D NULL.  On a kernel without KASAN the =
-same
-read faults in brcmf_p2p_create_p2pdev() and the calling task is killed
-by the Oops.
-
-Move brcmf_p2p_attach() in front of wiphy_register(), so that P2P is set
-up before the driver's ops become reachable through nl80211.  Because
-P2P is now attached at that point, the three failure paths after
-wiphy_register() (wiphy_register() itself, brcmf_setup_wiphybands() and
-brcmf_fweh_activate_events()) get a brcmf_p2p_detach() call, and a
-failure of brcmf_p2p_attach() goes to priv_out, since the wiphy is not
-registered yet.
-
-Fixes: 9f440b7bc786 ("brcmfmac: add peer-to-peer group discovery =
-support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Fixes: 9588469d0697 ("wifi: mwifiex: add host mlme for AP mode")
+Signed-off-by: Sebastian LUCAS <sebastian.lucas@actia.fr>
 ---
- drivers/net/wireless/broadcom/...cmfmac/cfg80211.c | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ drivers/net/wireless/marvell/mwifiex/cfg80211.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-brcmfmac module built out of tree from an unmodified v7.3 source (the
-test kernel has no CONFIG_BRCMFMAC) and a fake brcmf_bus test stub: an
-nl80211-equivalent add_virtual_intf() request for a P2P_DEVICE, issued
-while the attach thread was held for 2 s right after wiphy_register() by
-the stub, produced the report above in 3/3 runs; with this patch
-applied, no report in 1/1 run and the request completed normally with
-brcmf_attach() returning 0; the negative-control module was built from
-an earlier copy of this patch whose only difference is one explanatory
-comment.  checkpatch --strict is clean.  The order in
-brcmf_cfg80211_attach() is the same on master 292ac9b693fa, where the
-patch applies.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c =
-b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 872c48806d09..b0bd3829fe1f 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -8412,15 +8412,23 @@ struct brcmf_cfg80211_info
- 	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_DUMP_OBSS))
- 		ops->dump_survey =3D brcmf_cfg80211_dump_survey;
-=20
-+	err =3D brcmf_p2p_attach(cfg, p2pdev_forced);
-+	if (err) {
-+		bphy_err(drvr, "P2P initialisation failed (%d)\n", err);
-+		goto priv_out;
-+	}
+diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+index a30fd0c93..19bc7ec45 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
++++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+@@ -4763,6 +4763,15 @@ int mwifiex_register_cfg80211(struct mwifiex_adapter *adapter)
+ 			BIT(IEEE80211_STYPE_AUTH >> 4) |
+ 			BIT(IEEE80211_STYPE_DEAUTH >> 4) |
+ 			BIT(IEEE80211_STYPE_ACTION >> 4);
 +
- 	err =3D wiphy_register(wiphy);
- 	if (err < 0) {
- 		bphy_err(drvr, "Could not register wiphy device (%d)\n", =
-err);
-+		brcmf_p2p_detach(&cfg->p2p);
- 		goto priv_out;
- 	}
-=20
- 	err =3D brcmf_setup_wiphybands(cfg);
- 	if (err) {
- 		bphy_err(drvr, "Setting wiphy bands failed (%d)\n", =
-err);
-+		brcmf_p2p_detach(&cfg->p2p);
- 		goto wiphy_unreg_out;
- 	}
-=20
-@@ -8439,14 +8447,10 @@ struct brcmf_cfg80211_info
- 	err =3D brcmf_fweh_activate_events(ifp);
- 	if (err) {
- 		bphy_err(drvr, "FWEH activation failed (%d)\n", err);
-+		brcmf_p2p_detach(&cfg->p2p);
- 		goto wiphy_unreg_out;
- 	}
-=20
--	err =3D brcmf_p2p_attach(cfg, p2pdev_forced);
--	if (err) {
--		bphy_err(drvr, "P2P initialisation failed (%d)\n", err);
--		goto wiphy_unreg_out;
--	}
- 	err =3D brcmf_btcoex_attach(cfg);
- 	if (err) {
- 		bphy_err(drvr, "BT-coex initialisation failed (%d)\n", =
-err);
++		/* A P2P group owner is an AP, so it needs the exact same
++		 * management frame registrations. Without this, cfg80211
++		 * rejects the AUTH frame registration done by user space
++		 * when it brings up a P2P GO and group formation fails.
++		 */
++		adapter->mwifiex_mgmt_stypes[NL80211_IFTYPE_P2P_GO] =
++			adapter->mwifiex_mgmt_stypes[NL80211_IFTYPE_AP];
++
+ 		wiphy->mgmt_stypes = adapter->mwifiex_mgmt_stypes;
+ 	} else {
+ 		wiphy->mgmt_stypes = mwifiex_mgmt_stypes;
+
+-- 
+2.39.5
+
 
