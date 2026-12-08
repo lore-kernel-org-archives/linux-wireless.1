@@ -1,44 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.228.1.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796731387;
-	b=UufLkzujZr/Wlcz2N18Y5Q/o4Vy9vyTBgfK8eamOHctYBepN9b6dRn83XD91gLkdK5ww
-	 90ul8aZx6WQEDktiXjqDNcCxe5plvtM8xlJmkpimfCoLRi5Dwj8uF62lSAxHVs4icyrzw
-	 +Bn5JzDYlCj3aEhPFGsfMxk+cIOoQp77Zi91kgTTF6A0bdnqO9fWy2gudCe466fqpXGVC
-	 fqx7UoSIYlPfj5DBXehR34RUYUjFkUIklKS/r1S7KvUAQIFcVnlwvbig+PKmw6lY5MCPR
-	 /ZMs3cr/laIrlIsXlHV+TfMnI5NvYCE1MOI8M2sLzleUDdu5FQLTcdSVIYNaFpwvY/g==
+	t=1796732204;
+	b=KWEjogb41M/w5UgHfv76XxW4HWw9oef/+QhCpCtcezIHvLjkvuD9kEFpHtCE7pBw732I
+	 SzJ1ncG2j+28OUHu/4NrMcHgiMVXwvhB1p/VzBOyINDGmJ+zl78DQl1ko/+yh0iM6F2So
+	 6JQ3y9D7+7oUsqer00VN7L+HLH0TTvlBJXfBr3CcZKW+O077D9ZTfpUwDvFjvQ8meuC2s
+	 fT5uhGZ1DPE0dY5ge4MwrGc5bjYzW63SsNCNKNfee8oGELAmH/Lid1d3bi6es1H9ITYLB
+	 LTM75fl9T1LJw8idqsx5WYDqrmLFnn0IcCRLmURZTiyGO66b04uZF5LWG23M5F3/LZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796731387;
-	h=DMARC-Filter:Received:Message-ID:Subject:From:To:Cc:Date:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=WPBemdiyQH2oHqxAV8rewA3PUQzMP7V/77IAT8Hso7k=;
-	b=hwDCeVFJ4fIE5YY8igHk258rPXNSOqQBAeWgDVar6Vp9Dk3761rCmdE2wXPQ8CQn1LsR
-	 uw9/SDS3Xe4pDo7GFVbxdCN+DDAjVHDhr482wBkPdyJFG+8CUAhjjB7lBdn66UQm5E6yA
-	 TaNdn4L6wXFH+eOwRYi9Xwln6lcMAI6qolw0j5xHF/3YW0UGHFTajFkRONsDLJOuwyxGl
-	 JxHKbHhbLi7cKBVS1OTxXgPGUus1xn6SPnblDiGj16f30hr4MHt6MVdG2uRLBNiO+bT5O
-	 ZcgS8qMMMJ8YWcKzhT5FcAegn0CS+coJX6pq+zQ6ouJNQVWsdSMgOvOD7E00QALeTJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732204;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=1hkxSXum5GjEQcIV9UnoFVlN6/2qfFIv+1pOXvasad8=;
+	b=THQJNrjjCdpngyUibH/NvCtGsurKNazHp5YHlGiUaBqWhiK8hF+1nCdR0LeiaSXMz/3G
+	 Yw4H4TLyPVVV0CoPl/oT516veCWA7bhCXc+7pLHMMROi1BbTLZAFdwsEaT35Q4DHqRQH+
+	 oaeXwRzsb5iyo2aYDF1BRoE+1nviEs9PKgr3tGoJ59DNIDUgpteGrH7IZWSWN13/UfJdb
+	 rlY2P1tCeQFBgopqugK5cxCvq1JKWE8E6LHYJyR0Zqpw6tzAdBxUuMKjYbSQ6USUQfRUR
+	 A5iJ4KQ/XEP4glasNHQIrllu+oy2zFjLUZHc2RdPrjcQhkmI22TwbYWqycdcLN1W8Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kernel.crashing.org;
-	spf=pass smtp.mailfrom=kernel.crashing.org;
-	arc=none smtp.remote-ip=63.228.1.57
-Received: from gate.crashing.org (gate.crashing.org [63.228.1.57])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D457C606A31D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 12:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D457C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kernel.crashing.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.crashing.org
-Received: from [IPv6:::1] (localhost [127.0.0.1])
-	by gate.crashing.org (8.18.1/8.18.1/Debian-2) with ESMTP id 6B8C2t753562790;
-	Tue, 8 Dec 2026 06:02:56 -0600
-Message-ID: <a7140bf0c0a8ed8e3b7f8c1d0a50bc416a8b762d.camel@kernel.crashing.org>
-Subject: [PATCH] wifi: mac80211: keep the SNAP header of AARP and IPX on
- fast-rx
-From: Benjamin Herrenschmidt <benh@kernel.crashing.org>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org
-Date: Tue, 08 Dec 2026 23:02:55 +1100
-Content-Type: text/plain; charset="UTF-8"
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=COPw3n7C;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770F2606A31D;
+	Tue,  8 Dec 2026 12:16:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 770F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=COPw3n7C
+Received: from smtpclient.apple (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7029c5e4c;
+	Tue, 8 Dec 2026 20:16:37 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
 Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.0-0ubuntu1~ppa1~26.04 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -47,112 +48,136 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH wireless] rfkill: register global LED trigger before misc
+ device
+Message-Id: <2A66FE98-8AED-4B78-AF49-C3E1DC4ACFBB@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 20:16:26 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Johannes Berg <johannes@sipsolutions.net>,
+ linux-wireless@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa255959a3503a1kunm8e7c8ba61641ba
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGU5CVhlMHhpCQkwaTkwYS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=COPw3n7CrKo/uscumw15xhUwb10oKE4NVcbvgHoM2ccejzPjH/uvHqPxLcNfKFkey/4sf+Esmdsbv33v4fGUHipUkpUwje3/xO14RfYzS1+by8nb2ZhClH1px2dRwCGuc5lYluLeuj8enmZ4CGhoVb7PaIb48i/Dz8yP8q+3+0k=; c=relaxed/relaxed; s=default; d=stu.pku.edu.cn; v=1;
+	bh=1hkxSXum5GjEQcIV9UnoFVlN6/2qfFIv+1pOXvasad8=;
+	h=date:mime-version:subject:message-id:from;
 
-A data frame on 802.11 always starts with an LLC header, and the
-receiver has to work out which Ethernet frame it came from. RFC 1042
-carries an Ethernet II frame behind the SNAP header AA-AA-03 00-00-00
-plus its EtherType. But an 802.3 frame that already carries LLC/SNAP
-with OUI 00-00-00 looks exactly the same on the air. IEEE 802.1H settles
-this with its Selective Translation Table, which lists AARP (0x80F3) and
-IPX (0x8137): an Ethernet II frame of those types is sent behind the
-bridge-tunnel header (00-00-F8) instead, so an RFC 1042 header with one
-of those types means an 802.3 frame, to be delivered with its LLC/SNAP
-header unchanged. AppleTalk Phase 2 (EtherTalk) sends AARP exactly this
-way.
+rfkill_init() publishes /dev/rfkill before it initialises the global LED
+trigger work: misc_register(&rfkill_miscdev) is at
+net/rfkill/core.c:1432, and the call to
+rfkill_global_led_trigger_register() at :1436, whose first action is
+INIT_WORK(&rfkill_global_led_trigger_work, ...) (:208), only runs after
+that (master 292ac9b693fa).  With CONFIG_RFKILL_LEDS=3Dy this code is
+compiled in (guard at :122), and rfkill_global_led_trigger_work is a
+static zero-initialised work_struct (:178) that nothing else
+initialises.
 
-The slow path follows that rule: ieee80211_get_8023_tunnel_proto()
-keeps the header for these two types. The fast-rx path doesn't. It
-strips the RFC 1042 header from every frame and delivers an Ethernet II
-frame, AARP and IPX included. Its comment takes such a frame to be an
-Ethernet II frame from a sender that should have used the bridge-tunnel
-header, and sees little point in discarding it, but under 802.1H it is
-an 802.3 frame with LLC/SNAP.
+rfkill_register() does not depend on rfkill_init() being complete: it
+takes only rfkill_global_mutex (:1087), which rfkill_init() never holds,
+and it calls rfkill_global_led_trigger_event() (:1131), i.e.
+schedule_work(&rfkill_global_led_trigger_work) (:201), on its way out.
+Inside the window this queues the uninitialised work item: its list head
+is still zeroed, so __queue_work() hits
+WARN_ON(!list_empty(&work->entry)).
 
-So the same frame from the same station comes out in two different
-forms depending on the path it takes. Linux's AppleTalk stack only
-receives AARP behind its SNAP header (register_snap_client()), as Phase
-2 specifies, so a wired node behind the AP drops the replies of a
-wireless one and keeps asking for its address.
+Trace from a v7.3 test kernel with KASAN, lockdep and DEBUG_OBJECTS,
+running the rfkill code as an out-of-tree module built from the
+unmodified net/rfkill source and renamed to rfkillb35 (module, device
+and trigger names only; the stock kernel has CONFIG_RFKILL=3Dy built =
+in).
+A test module registered an rfkill device from a kernel thread on a
+second CPU while the init thread was held for 6 s right after
+misc_register() by a kretprobe test module:
 
-Which path a frame takes depends on the driver, and can change during an
-association. mt76, for one, sets RX_FLAG_DUP_VALIDATED, which fast-rx
-requires, only on unicast QoS data frames of a TID with an RX BlockAck
-session, whether or not the frame came in an A-MPDU. Drivers with RX
-decap offload avoid the bug while their hardware translates the header,
-as long as the hardware keeps the header for these types (the mt7996
-does), but with decap offload off mac80211 translates every frame.
+ WARNING: kernel/workqueue.c:2432 at __queue_work+0x83f/0x970, CPU#1: =
+b35trigger/78
+ CPU: 1 UID: 0 PID: 78 Comm: b35trigger Tainted: G           O        =
+7.3.0 #1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  queue_work_on+0x7c/0x80
+  rfkillb35_register+0x3db/0x4c0 [rfkillb35]
+  thrfn+0xcb/0x110 [b35trigger]
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  </TASK>
 
-Reproduced on an mt7622 AP running OpenWrt 24.10.5, unchanged: with a
-monitor interface up on the radio when the AP interface came up, which
-turns decap offload off there, and an RX BlockAck session on TID 0, the
-station's AARP reached the bridge as Ethernet II, while its DDP, behind
-Apple's own OUI, stayed 802.3 with LLC/SNAP. A netatalk node on the
-wired side ignored the station's AARP responses, so it could not reach
-the station's new address. The same on an mt7996 AP (OpenWrt 25.12.6,
-mac80211 from backports 6.18.55) with decap offload turned off by a
-local change. With this patch, on both, the same frames reach the
-bridge as 802.3 with LLC/SNAP, and the node answers.
+The WARN_ON behind this warning sits in the common queue path, not
+behind a debug option (kernel/workqueue.c:2527 on master, :2432 in the
+v7.3 source above), so the same warning fires on any kernel.  The event
+is then dropped with the work item left marked pending, so later
+rfkill_global_led_trigger_event() calls do not queue it again either.
 
-Send AARP and IPX to the slow path, as is already done for TDLS and the
-control port protocol.
+Register the global LED trigger before the misc device, so that an
+rfkill_register() racing the init finds an initialised work_struct. The
+error paths unwind in the new order: a rfkill_handler_init() failure now
+also deregisters the misc device, and a misc_register() failure
+unregisters the LED triggers and the class.
 
-Fixes: 49ddf8e6e234 ("mac80211: add fast-rx path")
-Signed-off-by: Benjamin Herrenschmidt <benh@kernel.crashing.org>
+Fixes: 9b8e34e211b1 ("rfkill: Add rfkill-any LED trigger")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
+ net/rfkill/core.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Hi Johannes !
+Tested in a QEMU guest on a v7.3 kernel with KASAN, lockdep and
+DEBUG_OBJECTS, with the rfkill code built as an out-of-tree module from
+the unmodified net/rfkill source, renamed to rfkillb35 (module, device
+and trigger names only; the stock kernel has CONFIG_RFKILL=3Dy built =
+in):
+registering an rfkill device from a kernel thread on a second CPU while
+the init thread was held for 6 s right after misc_register() by a
+kretprobe test module produced the warning above in 3/3 runs, and with
+this patch applied the same test gave no warning in 1/1 run.  checkpatch
+--strict is clean.  The rfkill_init() order is the same on master
+292ac9b693fa, where the patch applies.
 
-Now the above is Claude prose :-) I got half lost in the jargon when
-debugging this. Long story short, I've been fiddling with old macs for fun,
-and among other things have been designing a little HW device that bridges
-old school "LocalTalk" (the original appletalk on serial port) to wifi/ethe=
-rtalk
-using a Pi Pico.
+A reproducer is available privately on request.
 
-Once in a blue moon, AARP packets stopped flowing to my netatalk server.
-I eventually found out that they were incorrectly turned into Ethernet II
-frames by the AP. It looks like a (different) issue occasionally causes thi=
-s
-filogic box to not use HW offload, thus exposing the underlying mac80211 bu=
-g.
-
-Now for the sake of people who like playing with old things and plugging
-them into new things, it would be nice to have this fixed :-) I've validate=
-d
-the fix with my little box and two different routers (both using mt76 as th=
-at's
-all I have, but quite different chipsets, see claude blurb above).
-
-If this goes in, I'll try to get it into OpenWrt next.
-
-Cheers,
-Ben.
-
- net/mac80211/rx.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index f8cfd04..d6cb3d0 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -5132,11 +5132,12 @@ static bool ieee80211_invoke_fast_rx(struct ieee802=
-11_rx_data *rx,
- 			return false;
+diff --git a/net/rfkill/core.c b/net/rfkill/core.c
+index 9e143c4bfe6a..fda144b57b50 100644
+--- a/net/rfkill/core.c
++++ b/net/rfkill/core.c
+@@ -1429,14 +1429,14 @@ static int __init rfkill_init(void)
+ 	if (error)
+ 		goto error_class;
 =20
- 		/* Don't handle these here since they require special code.
--		 * Accept AARP and IPX even though they should come with a
--		 * bridge-tunnel header - but if we get them this way then
--		 * there's little point in discarding them.
-+		 * AARP and IPX behind an RFC 1042 header are 802.3 frames
-+		 * with LLC/SNAP (IEEE 802.1H): the slow path keeps the header.
- 		 */
- 		if (unlikely(payload->proto =3D=3D cpu_to_be16(ETH_P_TDLS) ||
-+			     payload->proto =3D=3D cpu_to_be16(ETH_P_AARP) ||
-+			     payload->proto =3D=3D cpu_to_be16(ETH_P_IPX) ||
- 			     payload->proto =3D=3D fast_rx->control_port_protocol))
- 			return false;
- 	}
---=20
-2.56.1
+-	error =3D misc_register(&rfkill_miscdev);
+-	if (error)
+-		goto error_misc;
+-
+ 	error =3D rfkill_global_led_trigger_register();
+ 	if (error)
+ 		goto error_led_trigger;
+=20
++	error =3D misc_register(&rfkill_miscdev);
++	if (error)
++		goto error_misc;
++
+ #ifdef CONFIG_RFKILL_INPUT
+ 	error =3D rfkill_handler_init();
+ 	if (error)
+@@ -1447,11 +1447,11 @@ static int __init rfkill_init(void)
+=20
+ #ifdef CONFIG_RFKILL_INPUT
+ error_input:
+-	rfkill_global_led_trigger_unregister();
+-#endif
+-error_led_trigger:
+ 	misc_deregister(&rfkill_miscdev);
++#endif
+ error_misc:
++	rfkill_global_led_trigger_unregister();
++error_led_trigger:
+ 	class_unregister(&rfkill_class);
+ error_class:
+ 	return error;
 
