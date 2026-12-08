@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796747152;
-	b=wf3GH2kaBPn0Wi8hC9Sbt5/08XcschtCDpbJBvsy6RO0U4wMCwX5iSrAehYVINbFqAdx
-	 hxCw5vOXhCLh6bVohXWtYllrvU0u1UeHZ2BpdsUEOcUnmZigMukTTyE90yKOuQEeCqfbY
-	 eSxje4vXMa/idd/vJd7Z1T4gBc8PQrNVStj27w2V/XMYGwVGzwin/rVLiU6TC+EYJSLzX
-	 N1RfHwKpx9RERf6zwWiiwb0Q800KG2YM3drztyXJfCNFnpWyCPdfYKmaxGqAkHosb3AbC
-	 xsHZjhO0GuCtP3/PBkqDdaQOHqmClUHtJiBGNmS8fJErtYzxPdHQHnm6ck2PokElMuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747152;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i+AgClVlDyPMbR/mRKsD5Y9i1dWtbFMJoOlYTLCzYGk=;
-	b=olhPrAsDEpTbOOdRjJL6BvGtlj9CKRCF6GN8zluEHaaYcv4N7+c1QT+6rjPiQ8NQK4KR
-	 xmntZSHtYAfknzvdJ9X6qNb+j/tg8o73J2YEAXz2kiiOt1WkeV2375ldtU0K4UqZcgmYI
-	 5K2ES5ff7NR7+RzAmVKfqr/mEzagh8yqz5H/9vlWdqrIb59wV4aXKRlirxg1C2Bu3N0bB
-	 16+2GB8vZFaJ3iZUBygreuvL5hAAODnLYxnR5NXYdEbo6Ij6mLfi891I7qY++qryGLwqH
-	 50T5hilQFH/tI0/oDCkL93QsJd1IOFC/xIJQnjS48bHnVx6xM6bPqHt2O4GbIXh+Wyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/NsI4mT";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E738A606A32D;
-	Tue,  8 Dec 2026 16:25:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/NsI4mT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796747151;
-	b=bWM/2afm67KPMJrQp+x1T5qUrdBnHuRRmWUb/Gai7riZOSzxSg3qHcUVJ1Fc/Fl+p9WE
-	 0RS89gq8AD6m0lwdwoUInNxFq3E1D21m8OB8CCzxkPgpABqz6VmrRqFUwVocxLeVBh0YR
-	 qJVPaBOp3rxtdd/shfQh0R5xhPDdnkr41ucagFCWpTto0TycOk5p+kv1WKqV3avCbOyOF
-	 8brmZSX2oQhNOfo10FtWDadjbCNl2JTEogwSGLr5Soy9VKTYJYT+HHgu/ki8INPtDQxWC
-	 wXEi6jvW8q7i3LIQkoWqvz3k7RgFEXCE/2WCqMKXSIbnBTsfhlghr5Ou6SEgxYN2ocQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796747151;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i+AgClVlDyPMbR/mRKsD5Y9i1dWtbFMJoOlYTLCzYGk=;
-	b=u0eiw+/gWrzY/iZsjV+oBYfMACGy0Yoa9V+f/W0BW9Qm8Za7tUcf966Bmbk030KP0n9f
-	 Os+pgKuJjqyiVCVpHHthAmzcMYsIzYdY8IakFWu0HD7yulYPg0DJDL7G18WMZWJLD1eBK
-	 P416aTOkNzFvqNg83A9g06cp8rJely0rvbi0qYFDwF/xF5lBS+0O7Y3BkftkrPcGxjqsk
-	 9ooqHX9d2Tekj8+SKKY9AxxnkYHHf0iHo8wJ3V6mACVtfUig/FEV6LO6Z2hc2ExnMG+FD
-	 fBROTQDjziRUlnH/yTon3MbzEOnWA6Dm8NcDHYWebKIkyUMngxv7oxPIOtTbpVO/zMw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796747842;
+	b=s1dLSw9m2jkpbxv17CA/enFnpkhNiYczGqE+noy/9ggNymG+/V1XTb32TNLqgSe4Y7+X
+	 W2m4Al/tYYX7TokELGk7qR710tbEoKpyIAHERiuGEQ/wCDRMnOZOMB4vlMbCMENCMS81x
+	 mkVDNe+qln6rusxkrYBhxabzeadRnDlU551gXEKdPOWgUdTS3+s0S9VY+3LkvP/QnohHx
+	 7F+2YkPp9uleCvP74QVqx7H9HaOvisYdi2hHnR3uAwBfiTM2pPh6FCnz1WLKCvCbOPzs7
+	 PjnfdA2e7kbrKyI2adi5ltHXft2Jxmuy4eDL9DlnYZXOK8eJYgBgg+9csrhcD3Oqwlw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796747842;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Y2E7DXYG/km0zoU1L04DJb3p7/6ACLAulLYHADzwC98=;
+	b=i2gIjhAq/Pspauye9RGtcPzhlSv01B6m4A0EtSWlrahDOYBTVqA/9cNl+c/rTl+JqK3L
+	 jYYPxHzKKNwzsYyWpWTP7ZLyZp5OztIWuqedliUZOUwMb/NDqGXQ4Asy4+elPpNt80bBd
+	 vaeloXFEU8U20PUExXtg59rvkt4mj3bw7z0undbj7OqbbB0aK9g5ycafxBw+HlGrBKCa7
+	 MhgxwskCmRkatP6MivWkSsFtVglLe30Im+vMPDmobZM8IhAVDW3Ha4pvawvlpav5GjPeT
+	 pohhDyL9prowHHCbSb2KIxm13sWzCTJ9nq6deM/N9ozieo81BCrYiQDcttcljl2NbMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLN1dFPA;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 47A641F00936;
-	Tue,  8 Dec 2026 16:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747151;
-	bh=i+AgClVlDyPMbR/mRKsD5Y9i1dWtbFMJoOlYTLCzYGk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=k/NsI4mTcnZE7oqwWdeVEEeJ+nMTutgscYQDp74vARaT6mLiy33iWNMCKB5pDRBu7
-	 p+vYmz6jx/KvJqTTAYIGMsd5jXXBCd+J8GKWQRncQOfgtLfMs6ehDqTKxR3iPDLU0o
-	 qVkI7XSu+ZJuTTOMS+qXU7mRcMkLNo8JyfSPLBmg5VNxJfQVq077gnhcmU8sNyUGM1
-	 H+sME3i5tfgKFYjvek7jd0inQQkqVxNyi0aiCXdQl21JND364IMTbl3dLxtBpFkLuW
-	 vz6iiaHj5zgAT1C6Ab3lVIWjAokB5uXsK8qQSGZoE4IeL7QqmMyob5CDwoq7vDrBVd
-	 sGn/0l5CsIbOA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BA5B751407;
-	Tue,  8 Dec 2026 16:25:50 +0000 (UTC)
-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1_via_B4_Relay?= <devnull+sariorkunemin.gmail.com@kernel.org>
-Date: Tue, 08 Dec 2026 19:25:50 +0300
-Subject: [PATCH wireless v2] wifi: mac80211: check for a NULL link in the
- MLD data RX station loop
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53F8606A32F
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 16:37:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C53F8606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLN1dFPA
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so41091311fa.1
+        for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 08:37:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796747840; x=1797352640; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y2E7DXYG/km0zoU1L04DJb3p7/6ACLAulLYHADzwC98=;
+        b=yLN1dFPAKWwGu4zBbWwrV7BBrG4hmsY/cHJL+aIzMnlbPh6FsGojnvAUCEITCfD+J9
+         iYXcSWd5oWubS53kbRYbT01tPjpfsbcHWzWHy9Q2rMYM5L7pt6jkNc31eqatK6ft7rqO
+         Q8Fta6x9fYKPqm24A0qvNG+qJuMwZJH6U9w1dt4cMs91kF9Irt+DDRrfsXke/dTO/3Rw
+         TPotg8F0Eylz3AE/vBpcdnXGpHWAdO9IRF6ytMv4HZqh6pvfyfAf4nX77zcEKGeg7xBL
+         Bn7NNv1k/FvO2EQjQEeUpNb7FZLINhXBgEZgcqJFJQhNPzcbFY6a3P+R7VND8SePyOse
+         8a3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796747840; x=1797352640;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y2E7DXYG/km0zoU1L04DJb3p7/6ACLAulLYHADzwC98=;
+        b=SjEtC/hazV4TW8p9ZhYjFwLJEypV96kSyNXeTKZON7kf6FuRYcmtAQeL6Gnrgb3Cgv
+         EaY7/fpZE65KN4Oyb5JZ4wYOCE9yUgpxOGeqj1kSeoULszWgJV3tNXCBWpeKkSuVvByb
+         DyzMzsKqoEY3iFFxSfOmtu/5yClxy/DNBKXv/Ih+VFZfpgEcc2dsGKuY0njXE42r3EtD
+         WI3HLx3S5oFMKAzLO6gmsFXPYfTMAcavlTK6J5vXgy4IU6CPlKS/eUwLhM7sHuKhAR1e
+         x682btV05ufHS9zAFEyPRA+J2755F+LH9yrF6QwAkHDJ76ae7/kDRLsjaYDQTo37qRDi
+         NxoQ==
+X-Forwarded-Encrypted: i=1; AL+hErHk82BOz4mYqegCb/ZmTsRk1tXBTqWdRahVFIP2VCjLrgdozU/+ZBYibc252FNDOv8oI10+qXwop+nkJhI0qw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uESwTzf1eNe4snpJdEjbKBu1/fZ5I7GQL8duRDMZ7ni2rx2s4Hl
+	oViJkeOv1gNKi6zXlopsiJU0vUkgXo10cRaEu8Onc6Oj4V8CbPe2N+8T
+X-Gm-Gg: AZFdTZdi6VF5eAA6qWVr+Z7ePP31ietwU9n2hnKhCS8ADyXWwOzxeV0E4s9iw/MBtt9
+	Lu1fuCfslLPd+Feasko/8rcHc4RZaNTBsBTASd+ZMyWPbvjtDMjWaDiQqSzpy+Md3dRenZqyCza
+	SWzq23mo32qNKFL5vMaVkGVb9JwchyS1TZm/Y2RQgbiYNuxS3ER9DmDf5zQmbu0cooC+oNLcl3Q
+	HF90+kJw9EN3kVgfKcZMKJkkV73L4jlMCOTL08R1C4tuDKSYWDD1EEV40GIpwQmcpImvE9c0Zvv
+	lFWEJe7/vysTAgTw3J4AW93KlFIRH3qGImAvsv7+Ss5FTRi5GQY8BwK/re9h08BnwWwL+F/vAGa
+	svdrZA77QosCTtFjix8Ei4xWdVepQOhWKdIfuBycooh/GGz0tfSaraGYp7fnfCW4gyCuu6cPv/c
+	Zc5OkBxriuVEBF0BAqA8d/Vz11mWMyEIsRdoI/8oydOocHjvn4v+JpqTsx4iOxE2wO3aRE188D2
+	CEKUIlPfyn7AY2UGsbRMfWdbiyXgYKbr+kycaQBK+E3OcWHgRPhsq/QZEKzgWDxLGVLK8GR+d0v
+	WlalLuJGkYKLQe3ErPZPtxaF+dEi3MoN/P4c7bfhY0s25ju4AMc=
+X-Received: by 2002:a05:6512:631c:b0:5c3:a223:7c14 with SMTP id 2adb3069b0e04-5c3a2238072mr1119977e87.37.1796747839710;
+        Tue, 08 Dec 2026 08:37:19 -0800 (PST)
+Received: from tach01.nordicsemi.no ([2401:4900:1cb1:854b:e39e:e734:26a6:954b])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45964c3sm14947e87.29.2026.12.08.08.37.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:37:19 -0800 (PST)
+From: Chaitanya Tata <chaitanya.mgit@gmail.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Jeff Johnson <jjohnson@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	ath10k@lists.infradead.org,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
+Date: Tue,  8 Dec 2026 22:07:09 +0530
+Message-ID: <20261208163709.645211-1-chaitanya.mgit@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <gmail-patch-mxdgikns.j83zarqvktvr@linux-foundation.org>
+References: <gmail-patch-mxdgikns.j83zarqvktvr@linux-foundation.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,81 +99,82 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261208-mac80211-mld-null-link-v2-1-8ccc2f1ab54c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOQQ6CMBREr0L+2m/ahhh05T0Mi7b8wte2mBZQQ
- 7i7gAdwOZl5MzNDpsSU4VLMkGjizH1chToUYDsdW0JuVg1KqJOUosSgbSWUlBh8g3H0Hj3HB1b
- K2dJUxjVOwgo/Ezl+78U3eHEiTzlD/XPyaO5kh613y3achz599g+T3Il/c5NEiaW1Zy2EMUbra
- xs0+6PtA9TLsnwBdWm+btgAAAA=
-X-Change-ID: 20261104-mac80211-mld-null-link-82fc4b8bfdf1
-To: Johannes Berg <johannes@sipsolutions.net>, 
- Benjamin Berg <benjamin.berg@intel.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796747150; l=1802;
- i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=ICQHEi3dEhNU01cnCB5Soeo2Ggp/JiLbYrcgiUawNh8=;
- b=FSnwHqeB8WvcEjO8E+vu5L5uC4kvyUsa+OrQe0SsHX01p/nV+Vs2eIdSiDKRiaXL5/mHB1a7G
- r0FBV3vk6EuDwLHP0xDfe/RpexnJ4QdTX0nRSEI4X01Bp254jTLZNUW
-X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
- pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
-X-Endpoint-Received: by B4 Relay for sariorkunemin@gmail.com/20261103 with
- auth_id=1408
-X-Original-From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Reply-To: sariorkunemin@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Orkun Emin Sarı <sariorkunemin@gmail.com>
+On Mon, Dec 07, 2026 at 08:00:27AM -0800, Linus Torvalds wrote:
+> What apparently happens is that the firmware restart resets a wifi mac
+> sequence number, and as a result the AP will no longer talk to the
+> machine because the sequence number has jumped to the past.  End result:
+> everything _looks_ fine after the firmware restart, but no actual
+> traffic goes through.
 
-Since commit 6d531b9af16e ("wifi: mac80211: rework RX packet
-handling"), the MLD link station loop in __ieee80211_rx_handle_packet()
-passes rcu_dereference(sdata->link[link_sta->link_id]) to
-ieee80211_rx_valid_freq(), which dereferences link->sdata.
+I'm not the driver owner, but I looked at the AP side of "jumped to the
+past", since that decides how special the special cases are.
 
-ieee80211_vif_update_links() clears sdata->link[] for a removed link
-before the link station is taken out of the hash table. A frame from
-that link's address in between finds a link station with a NULL link.
+No ath10k hardware involved: two mac80211_hwsim radios (hostapd AP,
+wpa_supplicant STA, WPA2-CCMP, HT) and a userspace medium that rewrites
+the STA's data frames the way a restarted firmware would, with a 500 pps
+UDP uplink on TID 0:
 
-Skip such link stations, as the management frame path already does.
+  restart loses (last TID 0 SN = s)       AP drops
+  --------------------------------------  ----------------------------
+  SN, block-ack, s = 0..2046              SN 0..s, then recovers
+  SN, block-ack, s = 2047..4095           nothing
+  SN, no block-ack session                nothing
+  SN, then ADDBA, old dialog token        SN 0..s, as above
+  SN, then ADDBA, new dialog token        only frames before the ADDBA
+  CCMP PN                                 everything, as replays, until
+                                          the PN passes the old one
+  SN and PN, then reconnect               traffic back ~0.7s after it
 
-Found with AI-assisted code review (Claude Code).
+The SN case is the mac80211 reorder buffer: the window head is s + 1,
+and a frame more than 2048 behind it is "out of date" and freed in
+ieee80211_sta_manage_reorder_buf(). Duplicate detection alone wouldn't
+drop it. So it is bounded to 2047 frames and only happens about half
+the time, which may be why it was hard to pin down. It doesn't feel
+bounded under TCP, though: with a restart after s = 1500, a backed-off
+TCP upload put 47 frames on TID 0 in the next 43 seconds, against the
+1501 needed.
 
-Fixes: 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
-Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
----
-Regression in v7.4-rc1 only; released kernels are not affected. Still
-present in v7.4-rc6 and wireless/main. No reproducer was run; build-tested
-with W=1.
----
-Changes in v2:
-- Shorter commit message.
-- Use my real name.
-- Link to v1: https://patch.msgid.link/20261104-mac80211-mld-null-link-v1-1-4cc9a00bbbaa@gmail.com
----
- net/mac80211/rx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[...]
+> I do suspect that this whole
+> restart shouldn't be conditional at all, because I see nothing that
+> makes me believe this is limited to the particular chip my XPS 13
+> happens to have.
 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index ecee9348c7..038bca60a7 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -5469,7 +5469,7 @@ static void __ieee80211_rx_handle_packet(struct ieee80211_hw *hw,
- 			sdata =	sta->sdata;
- 			link = rcu_dereference(sdata->link[link_sta->link_id]);
- 
--			if (!ieee80211_rx_valid_freq(status->freq, link))
-+			if (!link || !ieee80211_rx_valid_freq(status->freq, link))
- 				continue;
- 
- 			if (rx_data_pending) {
+Agreed, and two things point the same way:
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261104-mac80211-mld-null-link-82fc4b8bfdf1
+ - If the restarted firmware renegotiates block-ack (ath10k sets
+   TX_AMPDU_SETUP_IN_HW), mac80211 on the AP only resets the window
+   when the dialog token differs from the existing session; a matching
+   token is treated as an update (agg-rx.c). A firmware whose token
+   counter also starts over would most likely reuse token 1.
 
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+ - ath10k leaves data-frame CCMP PN generation to the firmware (only
+   IEEE80211_KEY_FLAG_GENERATE_IV_MGMT is set), and both install-key
+   paths, WMI and WMI-TLV, send key_tsc_counter as zero. If any ath10k
+   firmware restarts its TX PN, the AP drops everything as replays
+   until the PN passes the old one, i.e. until reconnect or rekey on
+   any long-lived association. I can't tell from outside whether
+   QCA6174 firmware keeps its PN. Someone with the hardware could
+   check the AP's replay counter (keys/*/replays in debugfs on a
+   mac80211 AP) after "echo hard > .../ath10k/simulate_fw_crash".
 
+Neither depends on the chip. For comparison, ath12k disconnects STA
+vdevs unconditionally on restart (the comment there cites the PN
+mismatch), ath11k does it when support_fw_mac_sequence is set, and
+iwlwifi only when restoring its firmware state fails. In ath10k the
+list got WCN3990 in 2c3fc50591ff, which also has QCA6174 hw3.2 in its
+Tested-on lines, and nothing else until now.
 
+> Comments?
+
+Scripts and per-run data, if anyone wants to poke at it:
+https://github.com/dotstar-systems/wifi-fw-restart-repro
+
+If Jeff agrees, I'm happy to send the follow-up you suggested: delete
+the hw_restart_disconnect test in ath10k_reconfig_complete() (and the
+hw_params flag), so every ath10k STA vdev reconnects after a restart.
+
+Thanks,
+Chaitanya
