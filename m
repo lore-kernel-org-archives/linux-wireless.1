@@ -1,65 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796719599;
-	b=Ut8Odq+2zOkiNzZtdyJigJ+blyNqJEsbPd/Hrfqlhnn05/fbc1BjCS6GulATuO8x4rpN
-	 JriaBMhBB98NoTr/PDpiaeCeRoexfg+vu+xnxq0zVCGqz7NKAIy4E/e5ek2w2r4YMC03f
-	 1O4Q7lGASvgfR8SKx2kL7l+1TDhvb6OwbSmRKTwKHkKwTbwJGbBKlmfHfvefEAkWn+zJH
-	 kWb8u07T8y/tGu9KqsuR7ceiaJLXqcGrLtvh7CqzX9ybFJCFSYNSNzD0b2vykFTsnIAyq
-	 PLkC2Ug8oFy0djXfhM1kFKQYk+6I/Z4AHGS+2mNJ58faxfeHSFfZTNXHPSdwCb9aNwA==
+	t=1796721119;
+	b=xSi6RwvSGpW1vnXTfnjlAkyOah+wgfkw7GSxBx7YHTEHWkArCijqRmamwqIO0WL7KQTa
+	 vfbkCDMfv61PmqmaprYBKCYYZsoQSyN2BjeB0mIHzUSb/vhRQX8NoGcDso4Fget9DwD8h
+	 ZfT/p4HRUBEQD8UmJp2jIjlYtP4zezO7mNS+9jfb8F3FK7H05fPz3v15BrHwZTREoN/XU
+	 t+/2u/9dRJFj+OK4GfUmoXf2LCLuFtsgjsyF17+fGx/nNFU/V86AcrgPSh4eOODZO6jRJ
+	 JDK5o1k9fr7O1MYFRtQBRmN/C62SxrCdPS376ZdOo0IN3zB97Nu25PQtd6G8XVyItZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796719599;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721119;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=tT+ViavMzX8cpVYhQTSKasch3fnAaDnwTlgproADUiE=;
-	b=g3GQL2kVfyJehFPBeQmTV9hKcAFwZZdWOdRzTmUxXaQwFe4I64AcgHiCWoHqGOVGFwgd
-	 1/W91vvb534UgxAeeAnQo+A5NUj8sz3ZVVQrJOdl2BPFPkqvdwwddCJ6OpAUZwdul7I5O
-	 f52kD7ZKv+ysILUerRUmWkrfqchVh+JdXJD/ANGWfE0PRAQrSXZqjRKIaumqdCNGUEXf0
-	 Ja12DqsUA5zD/Pm3ydZLQlCLUumKPFoj5yO6e5CEW3nMIGDQ50QpgOkuJzPDxbUFlSlgO
-	 kVdK555j91baD7YDWq5kXDQyieYy3/79pFSMJD76oEJrQtLNIj/3hsQ9GTRu9UcvRdA==
+	bh=pPUloJxm6n2uNi6DVhtVbzOLtnnZ4BS0sBr6tzBcFXk=;
+	b=aQQfKAYHgQUOQGTlx31R9Er6AVndTWOmJFoOJ89x02Eo4JzKh/LAnszUIaAin2V/tgBV
+	 u0N57p2rFwckJUkDkWq1U8V6NkUYET/Pi4w4vxCy8URRaBdOQ1WmGjKYYVizjpfjg4Cj4
+	 rtnNFunGuSuNU+cjTUL8Q0Jecv1n9/ya8JXDMGsCWLbdxn/0iaibfm9ad+SReQ3H8Vh3B
+	 jk9id9O4zDh8tBBkcR+DospxLW4xVWgcaXE6cVv1vP/OyBKKjlB3Ma63PXIEz5L9U7YrE
+	 +sC/9YDCk3X2r5KDSeRwDFc5qEy3MMOiaC908nBGtECsZxY6Yy1EQJYBmOUJCc5PctA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=wLpxetse;
-	arc=none smtp.remote-ip=93.77.172.69
-Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
+	dmarc=pass header.from=honcharov.dev;
+	spf=pass smtp.mailfrom=honcharov.dev;
+	dkim=pass header.d=honcharov.dev header.i=@honcharov.dev header.a=rsa-sha256 header.s=protonmail header.b=Dugdyjrf;
+	arc=none smtp.remote-ip=185.70.43.23
+Received: from mail-4323.protonmail.ch (mail-4323.protonmail.ch [185.70.43.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B5E606A31D;
-	Tue,  8 Dec 2026 08:46:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B5E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E6D4606A31D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 09:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E6D4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=honcharov.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=honcharov.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=wLpxetse
-Received: from mail-nwsmtp-smtp-production-main-83 (mail-nwsmtp-smtp-production-main-83.yp-c.yandex.net)
-	by forward105e.mail.yandex.net (postfix) with ESMTPS id C5420C23E0;
-	Tue, 08 Dec 2026 11:46:33 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-83 with ESMTPSA id VkM8Xi6cUW20-bEnQcGXf;
-	Tue, 08 Dec 2026 11:46:33 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1796719593; bh=tT+ViavMzX8cpVYhQTSKasch3fnAaDnwTlgproADUiE=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=wLpxetseWrYHDHiA2qxTKK7LugQZqh57mUmYgUmKzl6Zue3bpofsTZqXyldvXPTNi
-	 NS3lnBPnRpQAr9kWhZ+w2NOTvz47ntXK/fDuL3airU4evp3S1TpM5uA1js69C2xLq7
-	 kY9ZOvwTnN7OfRiXWZViAFhf2/WIWuSalW4apcTY=
-Authentication-Results: mail-nwsmtp-smtp-production-main-83; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Mehmet Fide <mehmet.fide@gmail.com>,
-	Kalle Valo <kvalo@kernel.org>
-Cc: Navid Emamdoost <navid.emamdoost@gmail.com>,
-	Qiujun Huang <hqjagain@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	Dmitry Antipov <dmantipov@yandex.ru>,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: ath9k: fix skb leak in ath9k_wmi_cmd()
-Date: Tue,  8 Dec 2026 11:46:22 +0300
-Message-ID: <20261208084622.192714-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=honcharov.dev header.i=@honcharov.dev header.a=rsa-sha256 header.s=protonmail header.b=Dugdyjrf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=honcharov.dev;
+	s=protonmail; t=1796721114; x=1796980314;
+	bh=pPUloJxm6n2uNi6DVhtVbzOLtnnZ4BS0sBr6tzBcFXk=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=DugdyjrfRkyMeXfiCnrpwFK5uQlCjn0Lle15GxG6RG/nrkZPVOKFQPB7PBV/Qqe1I
+	 IAwCRForkZWQmCUNiMAKYpAbZTb0ndtf47CdQnrcZj0ux3+8LZRe0yzRBMeVZ/GUGn
+	 neIY6Pv/xXb7HobOxBYXSVzSeCCqy/RoDjq84FJS2rdA93XAHDenmtxeT/ipOfi+LY
+	 c7GTaTAYAgBZxKdoP5ePRdFOkRoT1GwzZ72rqSciyZc1B4kC7NZmwgZw3dSenLwvac
+	 T8Cm8Uy5XV6J9pTsSTt53rrR1pXkBaekapES4z/JeARZR4/wW/H3ttev9GPlw2rQNO
+	 kmD5oCTrHJ3MA==
+Date: Tue, 08 Dec 2026 09:11:50 +0000
+To: "uriah@uriah.dev" <uriah@uriah.dev>
+From: Max Honcharov <max@honcharov.dev>
+Cc: "ath12k@lists.infradead.org" <ath12k@lists.infradead.org>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "jjohnson@kernel.org" <jjohnson@kernel.org>, "baochen.qiang@oss.qualcomm.com" <baochen.qiang@oss.qualcomm.com>
+Subject: Re: [PATCH v2] wifi: ath12k: restore country code during resume
+Message-ID: <lkyW9pbFNIaU1F2vm1NipCoffJCNe6-3XWPsVdAIMpZIOinBpbK4W4kYU31_feNHZyrpPOU7jad1kSy31QXLr8BNkh9pZl9RlAfpFQDRksI=@honcharov.dev>
+Feedback-ID: 225888959:user:proton
+X-Pm-Message-ID: 6aa0128d73407176094d9e091bb9c625ab5e1f69
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -69,82 +61,53 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Local fuzzing of 6.12.118 has reported the following memory leak:
+Hi Uriah,
 
-unreferenced object 0xffff8880163a5140 (size 240):
-  comm "kworker/0:3", pid 4966, jiffies 4294959280
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
-  backtrace (crc 83462835):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:43 [inline]
-    slab_post_alloc_hook mm/slub.c:4186 [inline]
-    slab_alloc_node mm/slub.c:4231 [inline]
-    kmem_cache_alloc_node_noprof+0x184/0x2d0 mm/slub.c:4283
-    __alloc_skb+0x10f/0x470 net/core/skbuff.c:671
-    alloc_skb include/linux/skbuff.h:1356 [inline]
-    ath9k_wmi_cmd+0xb8/0x580 drivers/net/wireless/ath/ath9k/wmi.c:326
-    ath9k_regread+0x7c/0xc0 drivers/net/wireless/ath/ath9k/htc_drv_init.c:242
-    ath9k_hw_read_revisions drivers/net/wireless/ath/ath9k/hw.c:287 [inline]
-    __ath9k_hw_init drivers/net/wireless/ath/ath9k/hw.c:572 [inline]
-    ath9k_hw_init+0x4b4/0x21d0 drivers/net/wireless/ath/ath9k/hw.c:700
-    ath9k_init_priv drivers/net/wireless/ath/ath9k/htc_drv_init.c:662 [inline]
-    ath9k_init_device+0x74f/0x1bc0 drivers/net/wireless/ath/ath9k/htc_drv_init.c:839
-    ath9k_htc_probe_device+0x1d0/0x280 drivers/net/wireless/ath/ath9k/htc_drv_init.c:963
-    ath9k_htc_hw_init+0x32/0x70 drivers/net/wireless/ath/ath9k/htc_hst.c:532
-    ath9k_hif_usb_firmware_cb+0x20b/0x4a0 drivers/net/wireless/ath/ath9k/hif_usb.c:1265
-    request_firmware_work_func+0xd9/0x2f0 drivers/base/firmware_loader/main.c:1208
-    process_one_work kernel/workqueue.c:3266 [inline]
-    process_scheduled_works+0x83f/0x1110 kernel/workqueue.c:3347
-    worker_thread+0x994/0xd90 kernel/workqueue.c:3428
-    kthread+0x292/0x330 kernel/kthread.c:389
-    ret_from_fork+0x4b/0x80 arch/x86/kernel/process.c:152
-    ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:244
+This is a reply to your mail with the scan_priority patch:
+https://lore.kernel.org/ath12k/CANZnm+4zJA7WHgkOXF=3Dxgde4PXPvVE5LaEHnt6qNs=
+vbiQM6-=3Dg@mail.gmail.com/
 
-Initially this leak was claimed to be fixed in commit 728c1e2a05e4
-("ath9k: release allocated buffer if timed out"), but later it was
-reverted in commit ced21a4c726b ("ath9k: Fix use-after-free Read
-in htc_connect_service"). Actual problem arises when WMI commands
-are sent to the bulk TX pipe as requested by the device in its
-connect response, and hif_usb_send_tx() drops them without sending
-or freeing. So adjust the latter to handle this case with -ENODEV,
-thus enforcing ath9k_wmi_cmd() to reclaim skb in question.
+I am not the Max from the earlier mail in this thread. I have the same
+problem on a different laptop. Thank you for the scan_priority patch.
+I tested it on an x86 laptop and it fixes the delay here too.
 
-Tested-by: Mehmet Fide <mehmet.fide@gmail.com>
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
-Cc: stable@vger.kernel.org
----
- drivers/net/wireless/ath/ath9k/hif_usb.c | 2 ++
- drivers/net/wireless/ath/ath9k/htc.h     | 1 +
- 2 files changed, 3 insertions(+)
+Hardware: Lenovo ThinkPad T14s Gen 6 (AMD Ryzen AI 7 PRO 360),
+WCN7850 hw2.0 PCI (17cb:1107), wpa_supplicant 2.12.1,
+NetworkManager 1.58.1.
+Kernel: Fedora 7.3.7-300.fc45 and 7.3.8-300.fc45. I rebuilt ath12k from
+the v7.3.7 and v7.3.8 sources with only your one-line change.
 
-diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
-index 7d2f292e20c5..a40ae8144dce 100644
---- a/drivers/net/wireless/ath/ath9k/hif_usb.c
-+++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
-@@ -394,6 +394,8 @@ static int hif_usb_send_tx(struct hif_device_usb *hif_dev, struct sk_buff *skb)
- 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
- 
- 	tx_ctl = HTC_SKB_CB(skb);
-+	if (unlikely(tx_ctl->type == ATH9K_HTC_NONE))
-+		return -ENODEV;
- 
- 	/* Mgmt/Beacon frames don't use the TX buffer pool */
- 	if ((tx_ctl->type == ATH9K_HTC_MGMT) ||
-diff --git a/drivers/net/wireless/ath/ath9k/htc.h b/drivers/net/wireless/ath/ath9k/htc.h
-index 59e0b3cf7f0f..dddaf9c76a86 100644
---- a/drivers/net/wireless/ath/ath9k/htc.h
-+++ b/drivers/net/wireless/ath/ath9k/htc.h
-@@ -60,6 +60,7 @@ enum htc_opmode {
- 	HTC_M_WDS	= 2
- };
- 
-+#define ATH9K_HTC_NONE   0
- #define ATH9K_HTC_AMPDU  1
- #define ATH9K_HTC_NORMAL 2
- #define ATH9K_HTC_BEACON 3
--- 
-2.56.1
+To separate the driver delay from the full scan of wpa_supplicant, a
+small helper aborts the first full scan after resume and requests a scan
+of one frequency (5180 MHz) through the wpa_supplicant D-Bus interface.
 
+Duration of that one-frequency scan after s2idle resume:
+
+  stock ath12k:    7.4 s
+  patched ath12k:  0.26 s
+
+Time from "PM: suspend exit" to NetworkManager CONNECTED_GLOBAL:
+
+  stock ath12k, full scan:             16.2 s
+  stock ath12k, one-frequency scan:     8.1 s
+  patched ath12k, one-frequency scan:   1.06 s
+
+With the patch, resume from hibernation takes 0.99 s and a cold boot
+takes 1.16 s from "interface available" to CONNECTED_GLOBAL. Each number
+is one measurement.
+
+Tested-by: Max Honcharov <max@honcharov.dev>
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SIL=
+ICONZ_UPSTREAM-3
+
+The patch is an attachment in a reply to a different thread, so
+patchwork and the maintainers probably do not see it. Could you send it
+as a separate [PATCH] mail with git send-email to the ath12k list, with
+Jeff Johnson in Cc? If you do not have time for that, I can resend it
+with your authorship and Signed-off-by, and add mine below.
+
+Best regards,
+Max
