@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734296;
-	b=cRc5VwKk0Ddq4YbZ6q7JwysR8aWcREFysSbSdOPDXgA3TgTOnKf/wwrEAXLl9FVT7xcx
-	 AlHfk3vqIYj30lMZtDACVaPU8YnoDuLN5Mccf9XTSK0TgJpq6nTdR0ealZxgCwSx7JTOz
-	 LKLuXQxL61b9XzJMgUdAd9HinmilmBXJiUq1mX9LhDODWpbP05Yq0qH5TDx+rQ6Gxu408
-	 WhlV4wncCmOoneOQxqykJZ6UmR4vYX9XsN3mggXk+MCzZua6SPNFXc5S3j9W09rgW3OL7
-	 hv/+v1xroYDrxWQDMaJMMz+5+EN0aFzEv1rqEb56tDX8Jmp4g8cLurvqyB7luf31zcQ==
+	t=1796734648;
+	b=gBwXK6Kdef+fUY7OV7pM8uFd7FRtGFR8qyFwhGL7jsNVPuxV2SegYTypR/9vfdGgch6U
+	 xSp3JFWgiwT1sKLP945JLWi6vmopQmon/MdQ/EtSm3vHEhz/JhJl+cNQmlYRBALDoZrmP
+	 kPRSVurEpgXHbyC7Jh060occXmgAfgyxinqzn6kv4yS4/L1qwDWp+vVrxF5kbjqCX3VZ9
+	 d5bY8//cU+V4OWvYenBwEj2zlFuhVrERzvFLcyTIcqpmo60r6YPXX3z+8pCDnzQLhh1tF
+	 g5i/9nbmBG8zVgycwQcq/nTecKoxksKF39Xj72HDxsV7uTTUfamS1pR983Dk6QuT2RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734296;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=HRConLJ9Hbokt2GlVH6kUlUSZr6rKCtzgMBaLr5mN/M=;
-	b=xfRXup2m5NmW+sIrUZyS2Esn+XSNyvmj6SUkD5m3S5wZBy+P8QROtnQJCevp81cka/62
-	 n86lC0DE3HkOKtnX39Hlag1NF7W10IoUDB2iiphcgVnATZsgfWG1t6xgxqK0UU3BB2R5/
-	 f0Wccvgd54yV9RClC/DrY4ZoEm9/2eq5IdA0z/qMBKiJxmXpcI0eROsID892TodWST970
-	 RrrIL024cxHuzOx+HYkOGpWQ006FDCZx3M7iss6sG10JYrSnJIVg0SQFY2F6QR/FMInoM
-	 8LY0hYmjoPkBjrdfz0lIaG18roEAA8ely16TAHeBHM1Lpc7KWOKZdeknVutrBd6fdvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734648;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=r4hAMbXjoAKULNuIUjSVz5UlttlSFoYrqiXMyE9GbHc=;
+	b=3LRxWraycC/95Rf+ixUtwSbaE94d96Bup+y6W136FtOLjvl1tzLRGrrvE8poYGhgBvih
+	 GFCOnQ5lcN3I461mwFW8AhdyZIIpWg1TqbYRv3vPk3GtADGkaaZu2dOoO8azW5k7FxP6W
+	 PDiWyok62x1nur7B8WXNT7yDNkUV8amoQZrThfG4roPiLxjAiVSM3nIn32t8/yD7n/Odd
+	 fPMmZEa5CMBX8wiKHNEi//ffCIeQKT5GCrG2ys1FQxQmb8/xRKmKBEOTyVRMzQ30aIwK+
+	 kzBBygsoNhWaW173i5qSFZg24A1JZiRPgbSSalM825JiyBkABJZOZMWfjjfV0MV4G9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=uriah.dev;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QBjTVkJb;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D33606A31D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 12:51:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D33606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=uriah.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF7DF606A31D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 12:57:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF7DF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8629c7cc36eso2701221a34.3
-        for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 04:51:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734294; x=1797339094;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QBjTVkJb
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-48e47347279so3254738f8f.1
+        for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 04:57:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796734646; x=1797339446; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HRConLJ9Hbokt2GlVH6kUlUSZr6rKCtzgMBaLr5mN/M=;
-        b=NAQftdiOfIaWmYKxC+Ay4uA1z8IDd9MeE5pQiwD4wLaBZ3wYxjYPou148m+3G6ET2x
-         Y+bF3HTG8xQlHX2QQxl4O8rbkXEEZ7Z4cOrrtnBZfIpHQJpVPQ6yGj+Y7JuUqATwR6Jz
-         /DgZqqNZYEltzCtesVBgXkJELlDJQ2G68hr1mVglhE6JMtru7K+zeOjVyzyK2ZQyd2QN
-         1WxgNobQwgAPw/ts0muwCw2ZuSUyGFs0Y1wtIDk+ZfOqNsqilSbexuU2WTjstbheUkna
-         qTdrzUW14jGbrSamD6ayPPuD8LuNkwGVEKqMKxG+IHpFYUdY245hfDyVh7/dm1mi1k76
-         OfEA==
-X-Forwarded-Encrypted: i=1; AL+hErHLes+khvt6X0DB4CriPuG8S4fDSDi7nuOeGWFljHEXbQqZMjPiU+NHoBf9KkRajIRHn+zHSWLLsxTgLMwmYw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+eXI8AFdsuY/bS5Rq5EZNqhSMejeDajHb8D0dXd2jf/kC7Q//x
-	qU0A1ZiZVXyMFeVcmW0T7KDb85ahsOy2McBO1MbKu1SzlwKJRGNDf47N
-X-Gm-Gg: AZFdTZcsQwqygFc3PwHZ20C5PS/jPFmdVHpHa42vS2KQ2I+Skr2ATBPRVEw/zqevlz2
-	DuVwDCqHzZfq0HmRPrB5ml1xD8T53DlzFdnCPnLcnAuTxeDAFDHIThSCqyizULxLMrD6x2g9cRf
-	KlvU/XtZArfPQYjfuUj0b8Ttxr9wBQhHBB2t2G6oKolU2SNyr1yhm/l0UpvUVKylD20dsepQEFC
-	ok9k9OqRrWO/M4Ae+A01zfKdUhMVuanRKJqgQVcUhChb0LkhkSmhtLKkKJT3YSIVkT0bnH6wN3d
-	wWbJqqQ2YJgotAtanOg90RY6pw8xU+AHR5gT+rEeFn9dZEIgeVgxrWEpKTsdekcBPFGQdTUeik9
-	kHtNgAjASw79gBJJBLxzuH7TiS+MGqKhHE4yhFZm9XfUei06y0CV7rQKfcdrcrQFq3feOa3GwVD
-	O1tm6r4wIp2RN8OAAaAUaq5TUzY5N91keZJZapC0j68yDzhLAU+9sJ87uuYXrIiLGiYLp313QJO
-	AHxC37vKdL94xTwadWemJjbqIWe7cmB8lkifE4BA75ch6s3iPqVGXwG+HId5iCK0LlxQRXFeg7T
-	P/K2guWJUBGB7ApuIVslqlmU79u67cp+mBoPdxxtE0PKCUQjmT+FwvJjKt74lpytsjisFweVdEy
-	3KNJb619IKKsJncxNWqoTZZh/L3Jy034OaOP6LuGP+o51VKTYlgz0g1WmC3FXWTPM0w==
-X-Received: by 2002:a05:6830:4422:b0:863:161f:266b with SMTP id 46e09a7af769-863f89cfb05mr13572174a34.6.1796734294661;
-        Tue, 08 Dec 2026 04:51:34 -0800 (PST)
-Received: from pliny.home.devrandom.net ([2600:6c4a:6b00:2a30:3b38:38d7:e028:75b3])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fbe50sm12858155a34.12.2026.12.08.04.51.32
+        bh=r4hAMbXjoAKULNuIUjSVz5UlttlSFoYrqiXMyE9GbHc=;
+        b=QBjTVkJbDwF0r3Hr6ubVvodVioIG3quQtkOF50BoHB0wYh6f0SeS0VLv2xHEfQMNw/
+         s3VWg0sKJnpAvv3UvSe/EpdtyoA6FH/6a9j6KZImA3049yDpjV9t4235Isy68xn/mNnG
+         j6ZIUsx7erOtKbzl3VpALe0+zELq3YMlmlyRcy7nJ9ldXtV5RyNFe58SbnIOg73WOBWr
+         YGxrwFlrQUkQhfQn8CT889QPTK883Yjmk2PqYERQJH8z8t6+WDmS/Sm8H2BJyYUf+7Z5
+         aHFzCozMWTEiO+SlwBsHGePPFgVCD/wW8f7A72YJHTGoDWNsThxEWD4b+KKJc36e57t/
+         xt+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796734646; x=1797339446;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=r4hAMbXjoAKULNuIUjSVz5UlttlSFoYrqiXMyE9GbHc=;
+        b=qQxKCE/LxK59jJ1wrbm7oGXcVPnM2meBfwT7pfIdz18AOirxzmaVL8vx7i8kdAyUMB
+         jxyjC7uBxYzbvU5PoKiG89xZMqAFdsELR9Sl0nrnAruWmkziW4bCelUZQLccml3kx/0Y
+         N1y5GnuvJTUV2kZkezj2DG/ZLOcHikWj7uOLCLGAeyjrSzd8rUPdshP71QkONQG4bvih
+         mCpqLDqYod21fjA2hiedWTLdWAuoDYkN+rAGBJAT9PIm2Fg8b4U9aJEJ6HybOsZ6PEyV
+         n86icwnJazeCmoGzHbDUXkas6mPqqhbG5CWCR7/QOBtdSEszSR0bSP7udNJqcneVGKSN
+         KC2Q==
+X-Forwarded-Encrypted: i=1; AL+hErHZolUpBTEGwNs8/P4L1ieznHdmPZnjy7PvYr7iTnPreXcrf/PpUNmV1PqKdW8DIpVYHIoa4Lra12uSt/4EHw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Qnos800nr0NP/dHIs2bAZGrx9LJerYl/x2l4+MMbH38q8RoFc
+	UzWqSjKdeARes3AwUFUtFAuT8akOZJyu55Z0I0qA3Wfku3Px/XLgzeq3
+X-Gm-Gg: AZFdTZceUTAAhlnyQEKI0iSs2W57vrvcG2cRmQ5pGJVRI8Ij8pCcGczFzCEcXDokxj5
+	CUQ2eGl+SkSv10e9H0G0GwecHJ0yOjLLOEMSdSIhK1fN1nuLdxDQAlueX2kdUMH0AQSJBIyqYJc
+	IAuIxoYgYblFOp3gyqngN0VDxiagjAlBvdOr0M9ILzeYYUihzmVXZmuA8Q5ki9uFChiy57R57pM
+	16r5I5HQ6ErTzwoZiflPhjo1yfB4anpmk0PnXYYH9Ety6YHBU6qbbVQi/aD8EpF8fBH3lZTiQvH
+	MIvuy0P/5ZRL1WdpPgiCVVWk3Lu2c7isuD60eQq7l4wmJ/wWbNEjH9GiWAXoGlsdoU3ue+Nhv28
+	zLHAkmHmu+BEtwzuRoDLzDWXTvJxifTTC6ufqbtMlNV2TAxreGUfdaWXUewTz4ZSB5fqcibqU00
+	VkB/MsUVYvKDf141WeQVi4RbEEubUTytF43kL0FyouWM3a5hrIySPb/ephAHO/wR0x6qYZ+k/uH
+	r2bLL2dbqAs2LAQorqS3U33xAhS+bGYYqkOqwT+UgG4UkAUAVhD/y4sMBYk5pW27eCB2yhQLkM+
+	gya2OwzrLmycQhKslT0nHPO/Tu8MA5u94/M=
+X-Received: by 2002:a05:600c:3b90:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bbeb8ef5d4mr274495035e9.24.1796734646059;
+        Tue, 08 Dec 2026 04:57:26 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0900e903sm73986545e9.1.2026.12.08.04.57.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:51:33 -0800 (PST)
-From: Uriah Welcome <uriah@uriah.dev>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: ath12k@lists.infradead.org,
+        Tue, 08 Dec 2026 04:57:25 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
+	Martin Kaistra <martin.kaistra@linutronix.de>,
+	Kalle Valo <kvalo@kernel.org>,
+	Taehee Yoo <ap420073@gmail.com>,
+	Andrea Merello <andrea.merello@gmail.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	=?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>,
+	Shreyansh Khajanchi <hi@shreyan.sh>,
 	linux-wireless@vger.kernel.org,
-	Max Honcharov <max@honcharov.dev>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Uriah Welcome <uriah@uriah.dev>
-Subject: [PATCH] wifi: ath12k: set cmd->scan_priority in ath12k_wmi_send_scan_start_cmd()
-Date: Tue,  8 Dec 2026 07:51:30 -0500
-Message-ID: <20261208125130.274961-1-uriah@uriah.dev>
-X-Mailer: git-send-email 2.56.1
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH rtw-next v2 2/2] wifi: rtl8xxxu: append the FCS to received frames
+Date: Tue,  8 Dec 2026 13:57:24 +0100
+Message-ID: <20261208125724.1559200-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261204062750.3882079-1-mehmet.fide@gmail.com>
+References: <20261202105800.2584278-1-mehmet.fide@gmail.com> <20261202105800.2584278-3-mehmet.fide@gmail.com> <4788c46f2ab44f57b52275ddd06c4d83@realtek.com> <20261204062750.3882079-1-mehmet.fide@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -85,49 +107,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 591de41d7008 ("wifi: ath12k: add 11d scan offload support")
-updated arg->scan_priority in ath12k_wmi_send_scan_start_cmd() so that
-host hardware scans use WMI_SCAN_PRIORITY_MEDIUM when 11d scan is
-running, preventing the firmware's MEDIUM-priority 11d scan from
-preempting or canceling the host scan.
+Hi Ping-Ke,
 
-However, that commit accidentally removed the assignment to
-cmd->scan_priority. Because ath12k_wmi_alloc_skb() zero-initializes the
-WMI command buffer, cmd->scan_priority is always sent as 0
-(WMI_SCAN_PRIORITY_VERY_LOW).
+Tested on an RTL8192EU (TL-WN823N, 2357:0109) and an RTL8723BU
+(EW-7611ULB, 7392:a611), rtw-next with 1/2, with and without this patch:
 
-As a result, when ath12k_mac_initiate_hw_scan() triggers a host scan and
-immediately calls ath12k_mac_11d_scan_start(), the firmware's 11d scan
-preempts the host scan and delays even single-channel quick scans (such
-as iwd's autoconnect_quick) by ~7 seconds on boot, resume, and after
-disconnect.
+- monitor: with the patch all 600 frames per chip carry a correct FCS,
+  without it none carries one
+- station, WPA2, 190 connects (8723BU), 30 (8192EU): no ARP frame
+  shorter than 42 bytes either way. The 8723BU loses one ping in 5
+  connects with the patch and 1 without; in each the AP's retries of
+  that frame were never acknowledged on the air
+- AP, WPA2, one client: ping 200/200 and TCP throughput the same with
+  and without the patch
+- no warnings with lockdep and kmemleak on
 
-Restore the assignment of cmd->scan_priority from arg->scan_priority.
-
-With this fix on WCN7850 hw2.0 PCI (Microsoft Surface Laptop 7,
-firmware WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3,
-iwd 3.12), post-resume autoconnect_quick scan time drops from ~7.58 s to
-~0.42 s and PM suspend exit to Wi-Fi connected drops from ~7.94 s to
-~0.70 s.
-
-Fixes: 591de41d7008 ("wifi: ath12k: add 11d scan offload support")
-Tested-by: Uriah Welcome <uriah@uriah.dev>
-Signed-off-by: Uriah Welcome <uriah@uriah.dev>
----
- drivers/net/wireless/ath/ath12k/wmi.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index b0610ce7d..5c79b8e33 100644
---- a/drivers/net/wireless/ath/ath12k/wmi.c
-+++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -2704,6 +2704,7 @@ int ath12k_wmi_send_scan_start_cmd(struct ath12k *ar,
- 		arg->scan_priority = WMI_SCAN_PRIORITY_MEDIUM;
- 	else
- 		arg->scan_priority = WMI_SCAN_PRIORITY_LOW;
-+	cmd->scan_priority = cpu_to_le32(arg->scan_priority);
- 	cmd->notify_scan_events = cpu_to_le32(arg->notify_scan_events);
- 
- 	ath12k_wmi_copy_scan_event_cntrl_flags(cmd, arg);
--- 
-2.47.0
+Best regards,
+Mehmet
