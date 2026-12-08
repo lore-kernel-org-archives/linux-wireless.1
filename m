@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796722596;
-	b=ywvoH7rdpmLiwiSbb7jS+ceG418xqxo39gu9er2Jp//U67gEUVp+qPTRDvebHM4fkdFt
-	 S4YaBhLl1+SFyEAVg/oHIl5cC9Xqfk+xfN7BtLsBmn4XSmndLUBWfSlKvi9zyDhGRGlbR
-	 9sAY/NC52cWKcgE/z0S1ryZgh7Rr9ahQSrd7pxGlEDrPhoKDwUIoSiEWu834j2v6HLnVL
-	 oYXXBsiGGC1pXpfXyYyE/38fOJLzj7JOPUVAFohaZraHzqTJpzrYh48/ZoRxCggNvlE/1
-	 JDrcg8SL9KssVR2QOlfZyArMbsYz42ZJO7PQeTdWErBLZsmnRjidsN8y55U9EiJpr+w==
+	t=1796722597;
+	b=MUgM54OfxFpLwHAPUoPzc2Z845KQokM/CEP2Ie1JPQK0Y+YMWfV1OsJxPC8GzQ3YTUaS
+	 dx+k9JpShEteCnQCJvQuzH/AUqH1Kjh8EE5WsdSbh4OxIZpUUoLnaUcMVseZX7ZA03JGJ
+	 HsdprR3DZ7TnvdwKSI4hOuYZHau+j9Yi41ALXGwvHOl+6lIohvSuj1e59Ce6bUImwCYnT
+	 XtfkMcRC5FJ9m3lcTlNd+fTCpOo4lwNnCYb9MMkDPi/+CxjJs7F8XbJY01+QcnZLqC6dX
+	 hr3trUxhTKEQge8qRlq25UTxeLxSOZUBWWxBastPgVHiNQd+eitxfYUJNBs3KCQhwpQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796722596;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ZW5LLeO+tjZv21tE6AGZtgWZ3p3alVXNLW/CIoha4iM=;
-	b=XhXu6AVhTE5iKEYoK+QsQlP8mW0jfghDkouEmVeBnXF673qhRPExjJginagnyGvI/fri
-	 aIurFAjhrVVw8X6hvADRvveb+cnHEhBEkS+Y50q7bvQJ0MTeSlxKpEpuPDmkB7ADJmpoj
-	 bEQ46q8Ga2N28sTmSJEuC6nL+T0cLrARTT+dRnBMEQaHupu00Sbd1EnjfzqfgcVywhmZh
-	 0S5/qZDKifmj2/24xGyVAtVD8EZPue56NcCn2TSoIz0in+2/qcaIns7lKn/TUGBxTKPWp
-	 o7PNO6qjsjUb4146lEO5Dl3Q41pHXWJtFCcVs4npIm3puFQqqhf8VnS9llYuEzQ+RKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796722597;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q+w0WAyDeMskZb081pBzFOhZ4B2pVNyvJOH9AdvSjzI=;
+	b=CGfuCdf5R4PFg5K8yIqCIuKrC0BFGfcHQsQCxADXiqfjohkGvKHBUaoEQVY2mHq4nAqD
+	 0yeuyIaiSIPrTulQPiuES18ZmJCyj9ksxGyqeIokWLFXS86tH6zQbh6cgqGNDxhHXGeTu
+	 79VGBfHh0Q5rxOJz0CV/Y03FWXQrNXLyg2afhpE7MGhJUjsyw4xkOXGU6xl3fx/oQoTza
+	 Ad+QXAVOlsMl/efwKbW/AJKXLyYcQF3+f76G+4HLoh/loXJfX+75hr3fsabf57sZOJMc7
+	 3awHg6ntY35xZDUMQ13fzCAD3/1mxZGyZH/WoPGtUX4siyMy0KEm0J+XEd1HregAdkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koDRysCz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtDbQwIP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E04F606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 107B4606A338;
 	Tue,  8 Dec 2026 09:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koDRysCz
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtDbQwIP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796722595;
-	b=D8Q4PipenuhbMeH6UbmoqsiDyVOi4ts8hqWjKjdHCPyt2NxMLMdEvg+8e9lZUbJRchBj
-	 h72l8T39auN5f57BTBwmlh635OdUFn0akSRdMA9v7u70h7Y+uuCe6oIa0nxToMDCcnrrA
-	 unHsSWTXyHGkC4dELS7pBcZYChEf0Y4ZBZZFN0hP1DXwTcqMqof1MXizYYolK/IFCcJun
-	 RLscdxET+Rn8Ey8Hq9TXtG7NqGcdVlLBExSuO/kPp51aXZxUCYMMIBiCuesHHCJoV4THS
-	 p90bXB5TYDgOXQpHOK32ccZoWASuXE5LHRQF8NKU8sceJk7N7ReTWEBAOXSDAqFgaxA==
+	t=1796722596;
+	b=majnH4WzZJQZG5JqHV/+v1WVJpdUp2lF2awiw/W3O31/C0cydXtaLRc65/Pe9ey6l+EF
+	 5ALTmnF6SWUwgUgEnkllxvKTLBuc1034E+2o4nSK8kUGK7CqS4YX1Iw2+0HLWs4TxQX05
+	 FpPeoV3xNolxmpOtsGP54GHGOQcrTdVVypDw7V4c+Az0bV33L6M6g0N7UHr2FSXunUWBo
+	 lzswQJF7/OdZkyIOeWCQWapvArF5YFgQrsbOWHxnLpMQZ8DSF4nR4sOOaZ4HN5ecVdQ45
+	 d/mm8rvjzKl0Ah29wjU9jK0htL1sw31uVUUxFAUlPUvVECS+qDwSLfMdJZPRmFjEsuA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796722595;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ZW5LLeO+tjZv21tE6AGZtgWZ3p3alVXNLW/CIoha4iM=;
-	b=I122vcKdi5y3PMYftjHwOXejSO8XaUesPvx16gZ2AUJRASNHpxJlpBl6wFUdjQvekyeH
-	 oEVl3aclcfczkfKsZPfaLtcgrsbEt2nHMiHEJZknlOBOsYxValDb1VS1tUHpr/Q9WfasW
-	 6sliF/CkhdTJ1UsYXzvG5+g3WsYpqFhEW48+kC1TrvD+0qR06+QrtmbTw54+V+LVEBbe7
-	 z+DLkhB3lCB+dlX23Plj0m3q5V1iBmg9E5EdMPzHmWi32qGXXR5DkEK5HgaisSnTUqsS0
-	 38+D0XNo0dlOQZLqKYTDBxyOe3FOY/+uCLzSG250ssQNBDX4ncIE0jvqEUjP9N//Cmw==
+	c=relaxed/relaxed; t=1796722596;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Q+w0WAyDeMskZb081pBzFOhZ4B2pVNyvJOH9AdvSjzI=;
+	b=vibU/3HpIvrDj5NsCIV3BN4cI0+62Lbwhroo6i1Bya7KzAFBxmTf1VwvMzpqEcURZmfx
+	 Je9QHUbsLJ1W6iFvoCD732b63FIAR+AIyLjl77E0n2G+PDH7T/M6Krb1huf7dySFKEymS
+	 US7TH9+EVfLUcH2/MDIW1SRcnoGkGryMhylO13bD3hlqBW1Md77XUgwzAHX85eOhlOey2
+	 Mp5+mF9TXtBByDKk9BNckMy+yDByp32PmPKi56T7RL1kTerR85X7xj8VxTjx4NijqUjOq
+	 oBe130eogRfgYUksBTNfxeLFFyffV/5ZGq4bhO/RrqJbC7FjP2k9kHrUq3cJKcSWZcA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6ACCB1F00936;
-	Tue,  8 Dec 2026 09:36:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 094DB1F00A06;
+	Tue,  8 Dec 2026 09:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796722595;
-	bh=ZW5LLeO+tjZv21tE6AGZtgWZ3p3alVXNLW/CIoha4iM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=koDRysCz6oF6K/UTomg2FbH0L+nbzQs0eykhC4dqaSYGHO6NycPecqoxWnGOV7p/e
-	 eX9ZknL9pObnSOQFh9HXX+BPeBDXh2efc1Pij+pxsY2wP53/a0nKRzyUJq8EOWpJmX
-	 p6z2jQOT9HOp6EnonCVj7jvF6GNuEm7T+6Iu31TCPGjWr+nUaGFtVExEoqiPx6SMka
-	 OrDOEKF4BdXXdldJiZniPvP0xzE+vxFH7u9dg/QfTEpshZk5sMPuOChre5F+V0qhuJ
-	 Spz3uXSe1V33VBHRf7lfsc/mEjlXySTm68u72PNeOC0E37X4D70oMxb7Bl4memz8ho
-	 E75sYvrT3iAug==
+	s=k20260515; t=1796722596;
+	bh=Q+w0WAyDeMskZb081pBzFOhZ4B2pVNyvJOH9AdvSjzI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OtDbQwIPagaVZLUvY3/mNnlt7D7mAw0GKe6bg0Ktw9ngx1PSHBIfj9ZJFi98DBxr/
+	 LeiS8s0GoRHAU2ncF++RqxV14x6ivcJO0ckiXILoa4qkjWLXoK4NZzvs9J/PX8Ib+8
+	 ZqfHumPp5RcmJr06ocXtXzAblfCosV7RTKFcaDJyx1+7eJv0yzfZRRpcIFhCzpu79x
+	 LRftcqLUxne3dSowy0dVurTsXf76HPXFkUy8bV0QTWGOXcusRyyDqXxsnQQ4VrEaqh
+	 HN6ijZQMg05q3HG+xK9W980nK+ZPsE8MYESpM0VyrkJHFuAkXB4DAgpIMaMz4BDmFU
+	 8q9pGol6n5lOw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DD09651259;
-	Tue,  8 Dec 2026 09:36:34 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8935251255;
+	Tue,  8 Dec 2026 09:36:35 +0000 (UTC)
 From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Subject: [PATCH wireless-next 0/2] wifi: mt7601u: add Access Point (AP)
- mode support
-Date: Tue, 08 Dec 2026 17:36:30 +0800
-Message-Id: <20261208-mt7601u-ap-mode-v1-0-75b40b6d04c3@proton.me>
+Date: Tue, 08 Dec 2026 17:36:31 +0800
+Subject: [PATCH wireless-next 1/2] wifi: mt7601u: write MT_BEACON_TIME_CFG
+ on TSF enable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -85,70 +84,61 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMzQrCMBAGX6Xs2YWkQv15FfGQJl90xaYlm2qh9
- N2NehyGmZUUWaB0blbKeInKmCrYXUP+7tINLKEytabtbGuOPJRDZ+zMbuJhDGBv987FU+x9CFS
- rKSPK8jte6C0ZT6hywlLo+tc69w/48r3Stn0A/ruMRIIAAAA=
-X-Change-ID: 20261208-mt7601u-ap-mode-c13aaf9fbcdd
+Message-Id: <20261208-mt7601u-ap-mode-v1-1-75b40b6d04c3@proton.me>
+References: <20261208-mt7601u-ap-mode-v1-0-75b40b6d04c3@proton.me>
+In-Reply-To: <20261208-mt7601u-ap-mode-v1-0-75b40b6d04c3@proton.me>
 To: Jakub Kicinski <kuba@kernel.org>
 Cc: Johannes Berg <johannes@sipsolutions.net>, 
  linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Veltos-Core <veltoscore@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796722594; l=1936;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796722594; l=1287;
  i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
- bh=bgWTPZjYSOQLE5eBLEAZ0xJKXdvKuaFbuNjZFsFaVrw=;
- b=PHRua2Iby/szTaszNPnC0nZmDkO1+Oi05F6PHGKmU1po9Sf2IW6x6ARicC9xqTrsV+PvYVTv7
- GJfzxYdibxcAox0PRVCciEgqMjFYTTVLsf6zVV8hv9YpGwrqnD0TCYm
+ bh=adZkflqv4urMCg2gGHJf7rbjgsSNQLOtU0UCEfkEod0=;
+ b=VMBoP/emq6USID0GAYbEAPWkaMmXp05LBzCfvfJXO/Hsc+G8Wm6WEXWwBVLKoGbWuKvTluS07
+ AJTjoTHs3bpAbGDLpqn3p9q84+5MJKvIRIwYdHLKWwY1OA92OFTfPoc
 X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
  pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
 X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
  auth_id=1796
 X-Original-From: Veltos-Core <veltoscore@proton.me>
 Reply-To: veltoscore@proton.me
+Content-Transfer-Encoding: 7bit
 
-This series enables native single-interface mac80211 Access Point (AP)
-mode support for MediaTek/Ralink MT7601U USB Wi-Fi adapters.
+From: Veltos-Core <veltoscore@proton.me>
 
-Patch 1/2 fixes a long-standing bug in mt7601u_mac_config_tsf(), where
-the computed MT_BEACON_TIME_CFG register value was never written back
-to hardware when enabling the TSF timer, and selects STA sync mode
-(SYNC_MODE = 1) for the existing STA path.
+When enabling the TSF timer in mt7601u_mac_config_tsf(), the updated
+MT_BEACON_TIME_CFG value is computed in a local variable and never
+written back to hardware.
 
-Patch 2/2 implements single-VIF AP mode:
-- Exposes BIT(NL80211_IFTYPE_AP) in wiphy->interface_modes.
-- Configures free-running AP TSF sync mode (SYNC_MODE = 3) and hardware
-  beacon TX in MT_BEACON_TIME_CFG.
-- Builds struct mt76_txwi and uploads 4-byte-aligned beacons to
-  MT_BEACON_BASE SRAM while suppressing redundant USB writes when the
-  beacon payload has not changed.
-- Periodically refreshes TIM beacons and drains bounded buffered
-  broadcast/multicast frames only while AP stations are associated,
-  with race-free work teardown and SRAM TXWI cleanup on disable.
+Write the configured value to MT_BEACON_TIME_CFG and select STA
+infrastructure sync mode (SYNC_MODE = 1) rather than free-running
+AP mode (SYNC_MODE = 3) for the existing STA path.
 
-Tested on:
-- Hardware: 148f:7601 (ASIC 76010001, MAC 76010500, firmware mt7601u.bin)
-- Kernel: Linux 7.2 (x86_64), compiled cleanly with W=1
-- Userspace: hostapd (WPA2-PSK AES-CCMP) + dnsmasq
-- Clients: simultaneous Android and iOS clients under sustained traffic
-
+Fixes: c869f77d6abb ("add mt7601u driver")
 Signed-off-by: Veltos-Core <veltoscore@proton.me>
 ---
-Veltos-Core (2):
-      wifi: mt7601u: write MT_BEACON_TIME_CFG on TSF enable
-      wifi: mt7601u: add Access Point (AP) mode support
+ drivers/net/wireless/mediatek/mt7601u/mac.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- drivers/net/wireless/mediatek/mt7601u/init.c    |   4 +-
- drivers/net/wireless/mediatek/mt7601u/mac.c     | 162 +++++++++++++++++++++++-
- drivers/net/wireless/mediatek/mt7601u/main.c    |  78 +++++++++++-
- drivers/net/wireless/mediatek/mt7601u/mt7601u.h |  17 ++-
- 4 files changed, 250 insertions(+), 11 deletions(-)
----
-base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
-change-id: 20261208-mt7601u-ap-mode-c13aaf9fbcdd
+diff --git a/drivers/net/wireless/mediatek/mt7601u/mac.c b/drivers/net/wireless/mediatek/mt7601u/mac.c
+index ca9cf628e..e88980024 100644
+--- a/drivers/net/wireless/mediatek/mt7601u/mac.c
++++ b/drivers/net/wireless/mediatek/mt7601u/mac.c
+@@ -280,8 +280,10 @@ void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
+ 	val &= ~MT_BEACON_TIME_CFG_INTVAL;
+ 	val |= FIELD_PREP(MT_BEACON_TIME_CFG_INTVAL, interval << 4) |
+ 		MT_BEACON_TIME_CFG_TIMER_EN |
+-		MT_BEACON_TIME_CFG_SYNC_MODE |
++		FIELD_PREP(MT_BEACON_TIME_CFG_SYNC_MODE, 1) |
+ 		MT_BEACON_TIME_CFG_TBTT_EN;
++
++	mt7601u_wr(dev, MT_BEACON_TIME_CFG, val);
+ }
+ 
+ static void mt7601u_check_mac_err(struct mt7601u_dev *dev)
 
-Best regards,
---  
-Veltos-Core <veltoscore@proton.me>
+-- 
+2.56.0
 
 
