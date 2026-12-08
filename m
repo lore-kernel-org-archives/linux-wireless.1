@@ -1,76 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716043;
-	b=5Lwp7USDA/N/fD8idJfMgaLw8VdjDGVHTk2/1Pk4fWn2+otZQWGRuqVk9Qte8Nc2uW6f
-	 FBxLhwNb9ATOtci4ia5vrHs5rOAXaGttWQzxJCtBK3JYTL2nI4w4w+QLngqlaIBwSSUBB
-	 goIpurNrz+E+AgGUdS52XaPIhkTwXmW5l9JFz4hOax+KoO/lyWYvhq9R2IdyUncS5sTsu
-	 jD391DcFGF8nG1u8tUlXB8EEHK3HF8hlH/SFCjs/ePT71s5fe15XxcK9LIAqqkFiLtZGw
-	 GNjkHQuJ/pB01wD/JQ2vhCjFJlcTyyu9+bCpNfpf9UjgwpvYqDboUFHlkkO3iWGeS5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716043;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=BGWlRZojr1xr1+3WFMhKqpW5MtrAzwlEADdaVTrCUEc=;
-	b=YwnmDrJlKm9spsN+wpq5edl47XUE09jd6TMH5xZnJB3GXjNRum3c+Sl8i9ZJ7ltjZ4cU
-	 vBRkXDEHiX7By+t40B+Otj/+uCbSOxTVBJKdxlqFi7RoeISek3ZCPFW0+SxVgSWuzXtrJ
-	 eZblljA526gt2jnD0ZQFTEuaXUOWHf75Z81aK2eHLvnMdPZ8z9nvAOWhOY4OexBoc1AvC
-	 vBIjVCSWatJFoNOcJzIBsVw3Nh+YbdtvVCP5ITX2uePGdEveIYLZiT9CKJN5N13wx2VdM
-	 wdSIkZ15KHxeR5UbnlALwvrhUrK5GlyqKIjS6ltJJqU02kKwIlmiWCMT9ymtReaR4yg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lgtV+Q26;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796716304;
+	b=tnZQ0vNbrmDlMeyWuB0PpjuZAL1E5BXkO0iMLjwg0+c7xgrVaYCop+7F3O84Vn329o9X
+	 7D+U/JGTK/pKrnyp5DoHkVOb9nD10KZu4UfTIa3LVOJe1KlLcAb6RFbaCk1WYQIlZutF0
+	 aVvgtra7dcff3YPqsccM2a4n2zMRaTH/ARDA9W+N1oJNbgjNHq1vdkVQ8xh08Rsyj1IhT
+	 gg3XMelpDhxaE2B/RE/u9fxnFUuuAMJct1KmWGvvdVSjQsHFKW05TBISjLLgEzuGTa0ii
+	 V18do1wc2kYSBkam4Jr1YaCBbaxPGjJIIgqHuu8ki3xQB2Wk8fP2N3AgpSWPcHk9v+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716304;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S75vTm+vl/GI4pIg1pfzq5IWRWiMW+iMHhlg0uIEc3A=;
+	b=ORb+iAfrcp/Jl5ocfx/aHrxrTlL77u30OYGn4V3+tt6piycSvw2gkd6A5VbWm5xfquB8
+	 A0tUTay7fMP/H1NHinxqmPocfY5mAMIg6/nLkTMK8C5L3ZN+zefoqxrLbqqoO9fqAwsoU
+	 Ged2ZF2aJHu6N3Y9TPrunUN+qQEjFJdUTR7kv/MJIXQxnolg26BIiuSdoz0qB5meYiXN6
+	 hjXFaaqhf5f8DV2yZuIJ2v5A1EPOtP3QkaNz1A1bloNKKzD9OOhTtUA28fgGupqDgP/ct
+	 3+KUvP1+WF4CLS6TsY7zPiP+iwbysuQQ088RKrpl0fvZ7z3NIuFJkKz2vdigOJE8ogw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB1JK+Em;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71D7606A335
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 07:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71D7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABDA606A32F
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 07:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lgtV+Q26
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796716043; x=1828252043;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=BFZY0/pH/VqPAN4xMjXubwpG4Kx5OFt5FUqSLUjZvfY=;
-  b=lgtV+Q26Ft9oWaNzIK/N/zaeYVlWwl838BvPTMWCeyv1EBsBekoFNoIC
-   NAId6W7WRU4A/R8elWA9xi4WM5ZglCFpBC/mWPyQ40HObdjg9kj3/JmSs
-   ilTj4K1afDacEZJrigncOsuOZQH/rhz0/vwYwE7ZnauzGexdYeG9yw3dL
-   7D7fO7uyVl3scEdPeHiC0c30uySfWL9wxwR6fiYeOdqBy6/b8onQxxvuI
-   vUIvcblHdpo1jlTomqmVR3C5TZxvZfoQCNb/3ORZs/YDlsu/qCrrF+U2P
-   yk/9bKx6/XVw/t7V+n5R8fq0RL7crEHkdaVPecg4gTTz0xhntJ16HwAIu
-   A==;
-X-CSE-ConnectionGUID: 4lPEV11bQKGrBu8+BfNL/Q==
-X-CSE-MsgGUID: 8nRt4j9gRkKfmGq3AfNK/g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="232295"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="232295"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:22 -0800
-X-CSE-ConnectionGUID: OFYFvD2TTm23djzIOhyLaQ==
-X-CSE-MsgGUID: elSNsio8Ssy/hMfu8J9xkw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14716276"
-Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:22 -0800
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-To: miriam.rachel.korenblit@intel.com
-Cc: linux-wireless@vger.kernel.org,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Subject: [PATCH iwlwifi-next 15/15] wifi: iwlwifi: mvm: validate FW TX queue ids before reclaim
-Date: Tue,  8 Dec 2026 09:48:52 +0200
-Message-Id: <20261208094658.a7773070a56f.I4ac50999b8b88f409099af003093ed21db2af3a9@changeid>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261208074852.2769512-1-miriam.rachel.korenblit@intel.com>
-References: <20261208074852.2769512-1-miriam.rachel.korenblit@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZB1JK+Em
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796716303;
+	b=tf6nW4MMP4AFsl2CsYewKbmlYK+3ujjT9yrJJ86SptmFv54x1BOrNuWmiUHkRguNAG9X
+	 pylkwFYX/tuuOMhOwH5W6tLdSm2u0d0XK34W3iaIiZFyvjQQTjpfSWvNZ+uzd9ZI6YBF4
+	 VGlBY4bpV/2CmJ+vw/no5Ln8isGyjy51KYZ2/r/WYBDR6GF3zlxhnTu8SOVHKO9VfVzU7
+	 gqqtj/j648pFavIcVM/woSQWXL8jnGJioD8nrbCMkVfjnmnB72QeFrAhBe++xDTr429Sk
+	 xL8sko3dIFU3qiV7y40YyoJ9bgRLwTyww3UZ/rF1x7zdcgQXc1IkBVGMe18oJN6qlWg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796716303;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S75vTm+vl/GI4pIg1pfzq5IWRWiMW+iMHhlg0uIEc3A=;
+	b=HfXRlhkUnLJLk2XHHwO5mqC9zR+BDZGPqrVZ+WMVRQkbTY3yNemYEgnfv+2awCPGpS2f
+	 mJmNNSFbjAWJJRdqpTg2DKCSsTDRlhhWzpvEs7XCIuNCOxpaE5PAvx7J7YFfnmCAdOafe
+	 oKg2n8mWBBYom5rgqCXJf4udOo86/dO2yI+E7IzjcEZEWfU0BhJqUgQBP5UubIMfvqsy2
+	 MgpiNjwAygnGq9pXPUzywrlQWCiV9PyYYhtcqQecAQcgc3utZfdF6iiOOzAnmXPVM0cbO
+	 9mwxpnbj+RNoB1gbTSWGGCUCt4AKWJuoqY3CZv9Ad4JInX6UQmsd7BSdH890wgKJkEA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 50B1F1F00936;
+	Tue,  8 Dec 2026 07:51:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796716303;
+	bh=S75vTm+vl/GI4pIg1pfzq5IWRWiMW+iMHhlg0uIEc3A=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZB1JK+EmLMFDCROnoRABxlZRS9qng+yH5ll9SERkdlHH2P9PrwFZgTCwx2SSQ05Wt
+	 Gdi7MNA/9qOmTQsucBxTzM94z+JPu+re/rCuChy4IkbyWtnYvmrQ1Rc5/zdocUFYzn
+	 pqbUVUitTRT4khYGPp/Nz9ZurLcD8EVwhc2Dyk2klOWxGQlTmqyCIiCNqW0n1oHUHM
+	 gbwpFBhlN4HVsWz7SaN0Pfk2Tw4k+JYDwFxuLRJ1hDvT63d+L7MTJKQQmR81PzbMeo
+	 Ka9j186oLGXzKITqc1/eSXsnTZeSqjEHKmvSzLmip2ageFJvSw2cmAwFx+ZdZSHsWV
+	 n7pdmfk4onXYQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C5B23501B3;
+	Tue,  8 Dec 2026 07:51:42 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Date: Tue, 08 Dec 2026 15:51:42 +0800
+Subject: [PATCH rtw-next] wifi: rtw88: sdio: reject RX requests larger than
+ the RX FIFO
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,57 +83,85 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Israel (74) Limited
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-rtw88-sdio-rx-len-v1-1-dcaca0b3067a@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAA23F2sC/22MwQ6CMBBEf4Xs2U2gBUF/xXhoyyprTDG7VZsQ/
+ t2iV48z8+YtoCRMCsdqAaEXK8+xhGZXQZhcvBLyWDKY2uwbU/co6T0MqCPPKBnvFNHbPriutZ0
+ 9tFB+D6EL56/zBAXHSDnB+bfo098opE25sd4poRcXw7RVf+QFgHX9ALRGUnWoAAAA
+X-Change-ID: 20261207-rtw88-sdio-rx-len-b37ca5435394
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org, Maoyi Xie <maoyixie.tju@gmail.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796716301; l=1962;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=v3uAAXe68Jctjc8LT1JeMZgNcaA+Bj26UURtQ+3DYaE=;
+ b=CdxLS8LLl3TZzItGhGulS0zgwyRSdmnpcVGHQQ3WIEPGsdjSY7Dbidf+KAgp5wgnIw3y5HJ05
+ q4Sv+cmFWL1DcyAS4rffcz2Xb9thZMyKb9ImkmWATjf3UkIpjkYS0aL
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-The TX response (on TVQM devices), the BA notifications and the flush
-response carry a 16-bit TX queue id that is passed as is to the
-transport reclaim, where it indexes the TX queue array of
-IWL_MAX_TVQM_QUEUES entries. A bogus queue id coming from the
-firmware leads to an out-of-bounds read of a queue pointer which is
-then locked and used to free TX entries, corrupting kernel memory.
+A failed 32-bit read of REG_SDIO_RX0_REQ_LEN returns 0xffffffff. This
+length wraps to 0 when aligned. The RX path then parses stale bytes of
+an empty skb as RX descriptors and can read up to about 11 KB past it.
 
-Check the queue id against the size of the TX queue array before
-reclaiming, as the mld op mode already does.
+On a card without multi-block support, a reported length such as
+0xffffffc0 wraps in the skb allocation instead. The read from the card
+then writes past the small skb.
 
-Fixes: 12db294c7872 ("iwlwifi: mvm: support new TX response for TVQM")
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Reject a request larger than the RX FIFO. A valid request should fit
+in the FIFO.
+
+Found with a CodeQL-based static analysis tool that we are developing.
+Reproduced in a userspace harness under AddressSanitizer. Not tested on
+hardware.
+
+Fixes: 65371a3f14e7 ("wifi: rtw88: sdio: Add HCI implementation for SDIO based chipsets")
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mvm/tx.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+This adds one check per RX request, not per packet. Would that be fine
+here?
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-index ae2ed1ff2709..89dc3306b781 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-@@ -1577,8 +1577,12 @@ static void iwl_mvm_rx_tx_cmd_single(struct iwl_mvm *mvm,
+I used an LLM to help write the harness and this patch.
+---
+ drivers/net/wireless/realtek/rtw88/sdio.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/sdio.c b/drivers/net/wireless/realtek/rtw88/sdio.c
+index 82d7de41b172..a25780f7a510 100644
+--- a/drivers/net/wireless/realtek/rtw88/sdio.c
++++ b/drivers/net/wireless/realtek/rtw88/sdio.c
+@@ -1416,6 +1416,13 @@ static int rtw_sdio_rxfifo_recv(struct rtw_dev *rtwdev, u32 rx_len)
+ 	u8 *rx_desc;
+ 	int ret;
  
- 	__skb_queue_head_init(&skbs);
- 
--	if (iwl_mvm_has_new_tx_api(mvm))
-+	if (iwl_mvm_has_new_tx_api(mvm)) {
- 		txq_id = le16_to_cpu(tx_resp->tx_queue);
-+		if (IWL_FW_CHECK(mvm, txq_id >= ARRAY_SIZE(mvm->tvqm_info),
-+				 "Invalid txq id %d\n", txq_id))
-+			return;
++	if (unlikely(rx_len > chip->rxff_size)) {
++		rtw_dbg(rtwdev, RTW_DBG_SDIO,
++			"oversized RX request: %u, RX FIFO size %u\n",
++			rx_len, chip->rxff_size);
++		return -EINVAL;
 +	}
- 
- 	seq_ctl = le16_to_cpu(tx_resp->seq_ctl);
- 
-@@ -1949,6 +1953,10 @@ static void iwl_mvm_tx_reclaim(struct iwl_mvm *mvm, int sta_id, int tid,
- 		      "sta_id %d tid %d", sta_id, tid))
- 		return;
- 
-+	if (IWL_FW_CHECK(mvm, txq >= ARRAY_SIZE(mvm->tvqm_info),
-+			 "Invalid txq id %d\n", txq))
-+		return;
 +
- 	rcu_read_lock();
+ 	bufsz = sdio_align_size(rtwsdio->sdio_func, rx_len);
  
- 	sta = rcu_dereference(mvm->fw_id_to_mac_id[sta_id]);
+ 	skb = dev_alloc_skb(bufsz);
+
+---
+base-commit: 38484734f73b27cf991170262ca447c6feed27fd
+change-id: 20261207-rtw88-sdio-rx-len-b37ca5435394
+
+Best regards,
 -- 
-2.34.1
+Maoyi Xie <maoyixie.tju@gmail.com>
+
 
