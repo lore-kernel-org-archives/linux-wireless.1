@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796744531;
-	b=yGCXF4aHpMnjn1zG7CryTFhdmTRVzd+sJRq9/oZ5JaEaisRa1ifFHUBptjqmVj+uW0PA
-	 7wh4lxj7x/nPShOOPpMvOJOMDg5lMSd2OHRPm9Bg0cEq+WLoI46rERDFVPHD8GLZtDC0Y
-	 6s4BPFLaS/eMZWDLbpBo7polDv0lONv+BFoQmPLUg37fs0NlxEzQLHPXmL5i9Z16QG7mi
-	 oaod+OxGRSA1Flcn/xia7b6rnU/bqLDF2CbHZygyVfeBY8WUEeAYeNVLTZO7yu2gT8LEh
-	 RiXRMWtONhv+qjrY4xrPmaEaretdkPh7wUeY+e3sxFyN6A26oHWCC2qa8Z6E8kYfpBw==
+	b=e/dbBSnpR6WGYZgNq4rgkEUYEjjiJWDYig/l3ccPowpLbJmsnBr/YJZ2dnCGz1a+Ndp+
+	 gB1/M5DrFsjvoLSj7K/AadsE+V4hfUL4Y0I1FxdoLl9hJAMAGQtzYhAxOaplSR2XuBS00
+	 v7dt5w7bUIy5T6KCi48l6acYWWk1F2Bw7yMGJrbpIT0flFoyIg46ZhMBhnb7L/R7XMwct
+	 GrnjafY54t6AZrOhsr6oEhoc87edHgSCNC4bsuNKV8Pa/W1BIFEGar5IZqCTchCUUnfHs
+	 GXDyNW9xojR9VI9BfnbgSA6ro/mYaF0GRe7YVQzy//eZF1GOszbmR/NjtTIYQEZbdkA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796744531;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=iIp4K9yiygAFglhmLfvKd/T3h6sHNpYZWI2bPQf+EHw=;
-	b=cV93yJsM6wZF9YnIsg6+Y7AGA7f+wFhKMl1ILljxzYg32NS56XYc20k3jK3xTsuRJJB9
-	 Bhi5g3DoSc1iCOjlFPOVYh+vX68scYsGyaPiz+E5tM5TsZZXjrtACF2sFgrZaDwZELsGE
-	 7LGaqvBQx1PUycupbjws4QaiO86akShICcE5ZcA7YO1Ba/MAzp3xGy05aMi0f92Gx+8XQ
-	 Sc62WEvpuwkcEKbt5K/8mFL7qmo1fXZ3Dtvsbv0++lNHesOK+bieYcs956QarLf8btbTY
-	 ffX6KvJ85q/Sp/v7a85lu79HMXMrXPD09UI8SdCGhIJAYF5TWjxVGGbRhq+10PEIwoQ==
+	bh=Fsllnip9lG2RYoh/zSUYt8GgKRJnrDFw4W9CLKkIqG0=;
+	b=jVuCfLr0wUVO+k1JbPMB2s/YsAoD8Fp43XpPB7wrR6GBrJ0GS9+5/pWWNcPzNOjjUhb4
+	 1uCHFn0fOXmDf3xbnACiesLnq38LdAaerR1Yf6YnmgKK7kmO2TqWRR99gdNq1qoTk9+Fv
+	 F4FJQk6iBxR6O0s8XaY4Jc8KRFTCZCnUpXwwErZebari+KrhWV4LsF3piaJhhwZferj0x
+	 jzT2n2jOOcnyhD75VltG3vGmdYQ+cLhBHr2DaTF9H1jUn01+0WEnxVDqjFQRc3LcZr0u4
+	 wU/fb8OshrZnnq/WqxEO6I7tevTR+5R7NAsmjHzYKPyZvInEtMWkFkeVSnk1+Tg54Kg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+HHoDWM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUptwZoP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D05606A333;
-	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0AC606A31D;
+	Tue,  8 Dec 2026 15:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+HHoDWM
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUptwZoP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796744530;
-	b=ekEktMXN/EiWOoQ7rNZWWBGTTTf5UalxWT88lsK+UraP22XKbeFv4LbwNsAObMTWDST1
-	 RSTHtMhT81WMN3iNpOCaxmo7YbuHd+yFy9JYcKQAgiFUucf6Qp99ZZdht976/bFo/s2MD
-	 tM6X0LEsr2MVzkBx9tdKiJpKG2Ujpo9xPOyhuniCGVBB6Cj0KjQer11vQl4E3VnLlzJAg
-	 XL7AIsHQ18Y3XLLUSDFY5rk5u/0DrTw+C95YIbO6DZ1PeWIh9MGSB1tfOVSmLu39UCM3r
-	 SxG186pRfHd25ybNpZQEG5h9etY2JCJsfUGUiHJTPJoq+vAKbvVvTvb5GqdhljLH/XA==
+	t=1796744531;
+	b=Vlr7qrmf0QnFCObi7dQBr6TD6driOU3IBnCAhxcFBIL20mD9H4YY+AnPVAM9QmXv5d9a
+	 ViySftGQZWbfzEizVmVwG91nZuVJA4g1/iGO+i/5XFnAfMBHjvtqxGKWciYJTRAOhyfgQ
+	 bZZ87QGJ0/PwxGgbmlB4q61+T15r2Cf2J5S6GdaCUh8e9dgrzsfU2yCroKeZ8eAjtNcyU
+	 JHiFxFGL10qC6vM/YRDvTr8zU9lEVRguG7VfSDX0KznbJJ92Am0xA7xxlRcP/qNBXeb/Y
+	 +QLnuSgXc6UBkMluh8BjdpNGePgkCSqy3MJBK0X2bz5hEpSJZ1KRI67v3wfYxzibZwA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796744530;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	c=relaxed/relaxed; t=1796744531;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=iIp4K9yiygAFglhmLfvKd/T3h6sHNpYZWI2bPQf+EHw=;
-	b=ZKd9Ly4GttIaSNlYM2oBpO3uONalY/P+VLVGZggdgNLHYjAJ3OxKBEKFKc1hiv8n73H7
-	 vJzE138R5qgBfSQSEJfo28rhK3oKezjdMHQX0u3gkJKzKGv1+wt+pHRzMjNWc1BUNORpt
-	 pEdRN++daQarGHSVUBGL9toH58cRbeC7lSioin65vhuCm5zhPMh3Ufh+dRgbh7A7KyqVc
-	 CuoToZYcdlcGrMJkg/EoNYSZjl47DtlPJRqmf80PG8ErtrIokLR8OmqM/j2n1Ta9++3fC
-	 aRR/zPl6MFGQOkhsu0ES9zsFTYUuBZQrNAs4dceXO6LzdLouQfcHwidIGO+6XKcmc9A==
+	bh=Fsllnip9lG2RYoh/zSUYt8GgKRJnrDFw4W9CLKkIqG0=;
+	b=pA+E0N/iKFWhvKtvROY4Nh8wGytYs4BXofDNvvsmxAW/QU/eUByobUgxRgmUEmAo62JM
+	 ZD+Uu11HV2rjeM+iHHuxudg+mJ54mka41um5nR4T6iUNke+WWxMQ56ugVDEnBudiG4wJY
+	 hs2Y4E1kAIFfTCRWtFhHoMtV5FPHv33FAyT0xUPfsxy2DzeMbbNzbxCavIwxFC1gK78Ef
+	 FeJtCamEhuOMZjVphSJ66VlB8v3lJKxDjaQO9wVZc2vjUbE4y21mjP7VnlBk0FaRQroo7
+	 UaUvLyuJ+hz9do5IOIv2wlT1SEeTGJRYVHrZfKAWECtBP4diI1ADbWz47ueFUm6I2rA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 05B241F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D2231F00A10;
 	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796744530;
-	bh=iIp4K9yiygAFglhmLfvKd/T3h6sHNpYZWI2bPQf+EHw=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=g+HHoDWM6ZFir1w6yy6dGKLbQg98ESzD7ljlRs8l1MOBEA82rgWWM58An90oBT68N
-	 rKwa7loVr/o5qyJ169RrhNGHFVROqsriHDZztmYYCFZ/5iAE1L5lRwWy5vDrobvJw1
-	 XaDgxDkvKugU/K1z/RUCdfpptaF8wB3sM++AwFgeotKfALUZhatVWSN50gqm3Wgl2b
-	 N/e+Pz607n0t2Yu4pep77pxjBXsrWL6UypGg6z5Gp6LirwFfBP+13xsNsh83Bj/okg
-	 VU/RbzM+7a6u8u0uEl3M20lZDCJpF68KyjY+s+xUC597N0GnBPK9+5I5hYVTWLVV5X
-	 2nx1yZ9ZVZ4+A==
+	s=k20260515; t=1796744531;
+	bh=Fsllnip9lG2RYoh/zSUYt8GgKRJnrDFw4W9CLKkIqG0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FUptwZoPtQkpM+LSMMgQm0v0KjCI6pca74QMvaqCUKwCEplkpk5JR+FQXisIxQpvk
+	 LlvLssg3KT18DFwcoi4SX1AS7B5SLGi5ov0X1Yv6V2wNcL2eLslhNVCVPOUIPx83MG
+	 303RM6FuFEsPinI0czHJhhvjqwAE15zUWUaylVsEnvnh4Js1Uh/3QWrwOFWI9ssCnM
+	 IvHNfOMm2/NdHxkyTUyWfaF2fIkVOhxN/4ggX13CcfnamGpeirVGgjQtbnzZ0dqWyk
+	 wybYVExG6mGOQyrOUglF+1ga27fVZ6gvfvs3PGKgemrScxIZcpNnCU9boA5KVwDKvC
+	 h4R00fcNbZe6Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 79FD0513B7;
-	Tue,  8 Dec 2026 15:42:09 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0952D513BF;
+	Tue,  8 Dec 2026 15:42:10 +0000 (UTC)
 From: Sebastian LUCAS via B4 Relay <devnull+gomme600.gmail.com@kernel.org>
-Subject: [PATCH wireless-next 0/7] wifi: mwifiex: host MLME fixes, WPA3
- support on SD8887
-Date: Tue, 08 Dec 2026 16:41:27 +0100
-Message-Id: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
+Date: Tue, 08 Dec 2026 16:41:30 +0100
+Subject: [PATCH wireless-next 3/7] wifi: mwifiex: use the requested reason
+ code when deauthenticating a station
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -86,20 +85,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACclGGsC/yWMwQrCMBAFf6Xs2YU0B0n9FfEQ46tdaVLJRhso/
- XejHodhZiNFFiiduo0y3qKypAb9oaMw+XQHy60xWWOPvTWO4yqjoPK0aOE4R/AoFcowfrBh8M7
- BUaufGT/R4jOtkjFDlRNqoctf6+v6QCjfO+37BxsVhL+KAAAA
-X-Change-ID: 20261208-mwifiex-host-mlme-fixes-e0a92c9a88e8
+Message-Id: <20261208-mwifiex-host-mlme-fixes-v1-3-ed6d16639549@gmail.com>
+References: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
+In-Reply-To: <20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com>
 To: Brian Norris <briannorris@chromium.org>, 
  Francesco Dolcini <francesco@dolcini.it>
 Cc: David Lin <yu-hao.lin@nxp.com>, linux-wireless@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Sebastian LUCAS <sebastian.lucas@actia.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744525; l=2493;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796744525; l=3590;
  i=gomme600@gmail.com; s=b4web; h=from:subject:message-id;
- bh=UopA4fZ4IOZRoasQ4Uli/r5/bJgMzzrqMaNMRq7nJTI=;
- b=Ap2eTa2qTlyeUcgQuvcbH99Fc5woE/AbnOAllvRHRvhMLEsiLsn+48OKTg4DM8hoM4ILEbU1/
- jytsEdw6J3QCqOM98FvrKbYCdUtW3hNeUN4C00gMTWfnujhWYVvC5Po
+ bh=vNq+6BsUzdBoGtMVMA+7EgIDSV/vRTNztcQKaJmsFdE=;
+ b=7biV39tJQj5jvrDjGQ1AW2m7j/+6WpuPZjAke++uZ4t1JKpZAM2sV7b6Wbylvr2c1TZavi5+u
+ AYpBbx8yQOhCe186F/1Hz4rXAFm9gij2UYjZGEPHJulPWUzKcgdi78o
 X-Developer-Key: i=gomme600@gmail.com; a=ed25519;
  pk=/HiazxZc9wDoTxBDZT9YkSdrk6MXUAFD28cKiEMk0Po=
 X-Endpoint-Received: by B4 Relay for gomme600@gmail.com/b4web with
@@ -107,61 +105,92 @@ X-Endpoint-Received: by B4 Relay for gomme600@gmail.com/b4web with
 X-Original-From: Sebastian LUCAS <gomme600@gmail.com>
 Reply-To: gomme600@gmail.com
 
-Hi,
+From: Sebastian LUCAS <sebastian.lucas@actia.fr>
 
-Here are the mwifiex fixes we needed to get WPA3 (Personal and
-Enterprise, STA and AP) and P2P working on an SD8887 board with host
-MLME:
+mwifiex_cfg80211_del_station() only passes the station MAC address to
+HostCmd_CMD_UAP_STA_DEAUTH, and mwifiex_cmd_uap_sta_deauth() always
+sends WLAN_REASON_DEAUTH_LEAVING. The reason code requested by user
+space (e.g. hostapd disconnecting a station after an EAP failure or
+an inactivity timeout) is lost.
 
-- Patch 1: support WPA-EAP-SHA256 (WPA3-Enterprise) in AP mode.
-- Patches 2-3: fix P2P GO mgmt frame registration and pass the
-  requested deauth reason code to firmware.
-- Patches 4-5: fix device removal / iface work races and queuing on
-  workqueues being destroyed during teardown.
-- Patch 6: defer host MLME STA rx frames to the host MLME workqueue
-  (avoiding 12s cmd timeouts) and report AP-initiated disconnects as
-  deauth frames.
-- Patch 7: enable host MLME and disable ext_scan on SD8887 (ext_scan
-  can hang the firmware alongside host MLME).
-
-Tested on a v6.6 kernel with host MLME backported (SD8887 firmware
-W15.68.19.p75), and rebased / build-tested on wireless-next.
-
-Patches 2 and 6 carry Fixes: tags; happy to send them separately to
-wireless if you prefer.
-
-Thanks,
-Sebastian
+Pass a struct host_cmd_ds_sta_deauth to the command preparation so that
+params->reason_code is propagated to the firmware. Keep
+WLAN_REASON_DEAUTH_LEAVING when no reason code is given.
 
 Signed-off-by: Sebastian LUCAS <sebastian.lucas@actia.fr>
 ---
-Sebastian LUCAS (7):
-      wifi: mwifiex: support WPA3-Enterprise (WPA-EAP-SHA256) in AP mode
-      wifi: mwifiex: fix P2P GO management frame registration with host MLME
-      wifi: mwifiex: use the requested reason code when deauthenticating a station
-      wifi: mwifiex: fix races between device removal and the iface work
-      wifi: mwifiex: don't queue work on workqueues being destroyed
-      wifi: mwifiex: fix host MLME STA disconnect handling
-      wifi: mwifiex: enable host MLME and disable ext_scan on SD8887
+ drivers/net/wireless/marvell/mwifiex/cfg80211.c | 12 +++++++-----
+ drivers/net/wireless/marvell/mwifiex/uap_cmd.c  | 11 ++++++-----
+ 2 files changed, 13 insertions(+), 10 deletions(-)
 
- drivers/net/wireless/marvell/mwifiex/cfg80211.c  |  24 +++--
- drivers/net/wireless/marvell/mwifiex/cmdevt.c    |   4 +-
- drivers/net/wireless/marvell/mwifiex/init.c      |   3 +-
- drivers/net/wireless/marvell/mwifiex/main.c      | 106 ++++++++++++++++-------
- drivers/net/wireless/marvell/mwifiex/main.h      |   4 +-
- drivers/net/wireless/marvell/mwifiex/pcie.c      |  15 +++-
- drivers/net/wireless/marvell/mwifiex/scan.c      |   2 +-
- drivers/net/wireless/marvell/mwifiex/sdio.c      |  19 ++--
- drivers/net/wireless/marvell/mwifiex/sta_event.c |  15 +---
- drivers/net/wireless/marvell/mwifiex/uap_cmd.c   |  12 +--
- drivers/net/wireless/marvell/mwifiex/util.c      |  33 +++++--
- 11 files changed, 159 insertions(+), 78 deletions(-)
----
-base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
-change-id: 20261208-mwifiex-host-mlme-fixes-e0a92c9a88e8
+diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+index 19bc7ec45..0eaa92f6b 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
++++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+@@ -1910,7 +1910,7 @@ mwifiex_cfg80211_del_station(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 	struct mwifiex_private *priv =
+ 		mwifiex_netdev_get_priv(wdev->netdev);
+ 	struct mwifiex_sta_node *sta_node;
+-	u8 deauth_mac[ETH_ALEN];
++	struct host_cmd_ds_sta_deauth deauth;
+ 
+ 	if (!priv->bss_started && priv->wdev.links[0].cac_started) {
+ 		mwifiex_dbg(priv->adapter, INFO, "%s: abort CAC!\n", __func__);
+@@ -1926,18 +1926,20 @@ mwifiex_cfg80211_del_station(struct wiphy *wiphy, struct wireless_dev *wdev,
+ 	mwifiex_dbg(priv->adapter, INFO, "%s: mac address %pM\n",
+ 		    __func__, params->mac);
+ 
+-	eth_zero_addr(deauth_mac);
++	memset(&deauth, 0, sizeof(deauth));
+ 
+ 	spin_lock_bh(&priv->sta_list_spinlock);
+ 	sta_node = mwifiex_get_sta_entry(priv, params->mac);
+ 	if (sta_node)
+-		ether_addr_copy(deauth_mac, params->mac);
++		ether_addr_copy(deauth.mac, params->mac);
+ 	spin_unlock_bh(&priv->sta_list_spinlock);
+ 
+-	if (is_valid_ether_addr(deauth_mac)) {
++	if (is_valid_ether_addr(deauth.mac)) {
++		deauth.reason = cpu_to_le16(params->reason_code ?:
++					    WLAN_REASON_DEAUTH_LEAVING);
+ 		if (mwifiex_send_cmd(priv, HostCmd_CMD_UAP_STA_DEAUTH,
+ 				     HostCmd_ACT_GEN_SET, 0,
+-				     deauth_mac, true))
++				     &deauth, true))
+ 			return -1;
+ 	}
+ 
+diff --git a/drivers/net/wireless/marvell/mwifiex/uap_cmd.c b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
+index 3ddcf0fa3..1bca4c8e5 100644
+--- a/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
++++ b/drivers/net/wireless/marvell/mwifiex/uap_cmd.c
+@@ -769,17 +769,18 @@ static void mwifiex_cmd_uap_bss_start(struct mwifiex_private *priv,
+ 	cmd->size = cpu_to_le16(size);
+ }
+ 
+-/* This function prepares AP specific deauth command with mac supplied in
+- * function parameter.
++/* This function prepares AP specific deauth command with the mac address
++ * and reason code supplied in function parameter.
+  */
+ static int mwifiex_cmd_uap_sta_deauth(struct mwifiex_private *priv,
+-				      struct host_cmd_ds_command *cmd, u8 *mac)
++				      struct host_cmd_ds_command *cmd,
++				      struct host_cmd_ds_sta_deauth *param)
+ {
+ 	struct host_cmd_ds_sta_deauth *sta_deauth = &cmd->params.sta_deauth;
+ 
+ 	cmd->command = cpu_to_le16(HostCmd_CMD_UAP_STA_DEAUTH);
+-	memcpy(sta_deauth->mac, mac, ETH_ALEN);
+-	sta_deauth->reason = cpu_to_le16(WLAN_REASON_DEAUTH_LEAVING);
++	memcpy(sta_deauth->mac, param->mac, ETH_ALEN);
++	sta_deauth->reason = param->reason;
+ 
+ 	cmd->size = cpu_to_le16(sizeof(struct host_cmd_ds_sta_deauth) +
+ 				S_DS_GEN);
 
-Best regards,
---  
-Sebastian LUCAS <gomme600@gmail.com>
+-- 
+2.39.5
 
 
