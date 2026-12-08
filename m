@@ -1,121 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734935;
-	b=s/ip9SX1JlkS2DpKYAGCtE/Uuw4mZaK6d5t7SMBnPFaWnCGI6CihB/PqeU2FcKLnB8fI
-	 qKO5J6GtbO9/7XYVvNJ9Jey82bR46xcDzVYIeEvQLxieFWd8OKT0O8f9XblcB19q5Yqmt
-	 lHxIj9FNE+E1MzZGqyZETpz8LfVCph+x1G/i3hQZzEhWhKOECL0LjUIMdZpYA5hJ9ISWk
-	 /NkEmVmaexEunHFZODE3XWcjaVFYdk+arJoEhm+/IUlO3Ew/+MKgYRbxqykmPDy1lNX8Z
-	 RQnu0xbElMjdiZKCigXp0EaACNUl/3MnkTxjbRARyLRRJgf6gsVDdvFl7GSP2ZxHpnw==
+	t=1796741330;
+	b=qFl5p0FDv0Td/ChvwN+6hGlRhvOxKPbdasRn7H40nS1aPITEPvufSVh9YRt+yB1wOgaE
+	 iZvDeBXPjTOu4jqJoD3dPhcgaa/dhZ070Gy3IIk9N5ycDqLcSkHJK4f6loprr//xXaebB
+	 w7uenh/qd+1q0ISPYmflf2EAbd0sdtcDKiAXpcAHAnvS4O1A8qi3uTk4xso6r3F5iLHHm
+	 cxM3PRmsmw+CBnHAhR2i1oAM23EwScH8yUATbxOGqASdOebhFlXIY/O0oyIbFhiwCPwtn
+	 tVE412aj73DbSN37rjnt6iU/J0esue0dw7sMMfNgMOU75Ov+iWHrfBZvptLPrZtrt1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734935;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=70hhnCubwkbTRbyG4W8i7Cy2lEv7NQlof5gPsisOjfY=;
-	b=3vqERAjIFPJ+DayFG6kUVQGIk6tMXRRkkRz4P3t1VJIC61VmnzDKx70J0SNKTLzZl8RG
-	 o2z7dyd5IiXZduAGqGVW72alQf4nTMoUvSoGbVfxOnenTUgN+3zdnvZlgKw7BaR0FUGjc
-	 SF9eJrpZVIgpdY88rFiyvZVFZ1ugJzS0axfgi9B9ihp5IZ+T0uj87EnFk+EZIHbj1bcaT
-	 aQjI2kW7ZyL4M8LmcKB8fK6AQg4xHq4JANTB0AQM16t6cVskGIXbI15zA9MHCFs+JCoi+
-	 urxVB/XVyaO9L+pRd2sN9f1J3FUQpsUpZZ/OKpo9PX4ZRa1fHszVJRqQirbm07Kl7ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741330;
+	h=DMARC-Filter:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer:X-HM-Tid:
+	 X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=6FGfVuIjc5fipSSVSYll4jPi8h6kPeTYnEtXoTTzRh0=;
+	b=NN9t1hefLHYSOlJpGcTZumXeBhnfuTHEqBH4ghTPyDJAL2no72XNyg0sXG2EiCmmN1/B
+	 d8f3Z23CZpl0v1qImYkl3pdUN6VTXI4vE3CTQsmzvrVGdUgbBuHrd8xe7VizQ663I/+tW
+	 AuBWmEMVzoKZ8ZRjy8XxOTZ7ZBtsR4I2haQ8rkMSPnAfsqdRXmIcx4jqCP+1DOX4XVVeD
+	 JkgsZdjUIxm+WkBXTdys81eFpQtiqiPTlMVD1uvUfqNwD2k7sKzeVrmzB2SsDUhqnGyMq
+	 TLd3KRJXoV3feH8DYGucx2hRxhDcVXAfy07lRQVk5fJfoWXutTRNay0qeOICYIqcsgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sillymoo.dev;
-	spf=pass smtp.mailfrom=sillymoo.dev;
-	dkim=pass header.d=sillymoo.dev header.i=@sillymoo.dev header.a=rsa-sha256 header.s=fm1 header.b=gMISRrHq;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="r/XZ8U5C";
-	arc=none smtp.remote-ip=103.168.172.143
-Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A9KnNNVx;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D41606A31D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 13:02:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D41606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sillymoo.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sillymoo.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDC26606A32F;
+	Tue,  8 Dec 2026 14:48:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDC26606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sillymoo.dev header.i=@sillymoo.dev header.a=rsa-sha256 header.s=fm1 header.b=gMISRrHq;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=r/XZ8U5C
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailflow.phl.internal (Postfix) with ESMTP id B03F1138030C
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 08:02:13 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 08:02:13 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sillymoo.dev; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1796734933; x=1796742133; bh=70
-	hhnCubwkbTRbyG4W8i7Cy2lEv7NQlof5gPsisOjfY=; b=gMISRrHq5nFCnANcHg
-	0m+XDjThp20htXKAZh6zmPyU+aKxDzVWyPcXTjc0+tNUx1YWIkLjHE9VEUvWNmcb
-	Au9MCFd371PUX5r6kEEdu8EEoqv0wUPRzG2WyLII1eDbmZgbO4rDgz5DVjqWZN4p
-	8cRwx3G7FFmeiKeZ1PfCfGZuzfIqLXO3/KPC786bN6p54FTplHeiSD6FvO8rxEDF
-	Jei0IkOtHqYBQm+p4PUTsD8PT7V2se+YAb+w5J+rMYCSxKHRC6OcYASXheUL9Efq
-	qVfZ5ykM4elDgzTkxqhjRgwOKI9uciFE59imOGgVlU27EDPFfu0PPlgS9Uz1vbNR
-	ZFUQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1796734933; x=1796742133; bh=70hhnCubwkbTRbyG4W8i7Cy2lEv7
-	NQlof5gPsisOjfY=; b=r/XZ8U5CCGZ4QIkT/wOWqrYg77L4wcezQ/ByFHVEvRZ/
-	QOKHtxbxwncN0z2qbai3ZQYLlUc1Y3YaLA0SHYDR29Z5FgyAcKQHe05Ccf7/fWTP
-	TJQ7bB8YiZXjwI1lbL9RxM3MHRBV4CZllud+iadKmrDVETO1lU6osF9edalIG+4W
-	+OorsZuoaNz/kk5laH0SQAU8hnAnwWUdQsZlXERNmtirp4rEIBnawTD6pfjFYMRb
-	dx9x0bHmWNDYELvgGN6hohzSm3j9+i3e3D5uC2gmuzFtYONjcODJ6N8KkR5tYDTY
-	xqY/8XUnWwhi1/QxGU9FKOqqOWc8HoKvJfTwZCxnFw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sillymoo.dev a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796734933; d=sillymoo.dev;
-	mf=PG1vb0BzaWxseW1vby5kZXY+;
-	rt=PGxpbnV4LXdpcmVsZXNzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm1:rsa-sha256:UMoKwqzpD2dx/PUcjuJR6wLtaH8KIzDFr/PCGfu7bPWR7h6
-	UmbDDPiWEtvSPZ/fOlzGIoXvO1MPKKxIQpHUM9FDtdgMbyITF0BHOgvi3Uf0t+Ao
-	RnoMQJevP6tlE8IUSPqWIXFtAf3AWKRlHC8vpBlJYokfcgrfWJWV4O+vFbj5WWUA
-	/utrYRiFXXWlI4RoDYexzvgcY/msH2AjLXmUZXMD/Fejd9LHt9YY6nr10AdJL+h4
-	2pn0J06+RfG9EAkUfSpWkBhOURpTWIgtWRSgEfxHDlPSxV9BMH0JsTRq2yYy9Ndo
-	FnfGFA9lBLwdgoMKt1YwfaLWqFlZ4HCzevX05sQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:yhzVskoPAS6GQNoWJCBP32ytlxsPQUEFX+D9t33g2eA=:vJqGQ0ylwZ9TXCtKaGZlBxXAHXg/iR3gjekxmR9RYDM=;
-X-ME-Sender: <xms:1P8Xa9F3cI5A-evHva6LafsKKBSmD5DuqF6G48EVhMCspNGQlk5YLA>
-    <xme:1P8Xa3R_wXHDh5cotUxlTxxbAJ-BDr8_FkdYnulQ6fEifeMz5FaYtUPiUaLMPJn2N
-    -g6EN8ayfKB4S-ecjdp7_5549IpLBwYWudDmbiL9VHCw9CH2i739U7e>
-X-ME-Received: <xmr:1P8XazasVeClFkVepZz2NqG8pK6KejVBmlhmVcJ9UZVDswyhmqOEOgJBEIezv8p0oY5Phe95oSRzJuTeYTxMdp44hwK34ZlliFD3KOJ99AJD8QAbCLnTsxbKLA8>
-X-ME-Proxy-Cause: dmFkZTFFCYjWrCnXbHbaFGFYqsvhQVG9CwldWPgLA6HM+dCZznxr45mG86fP5R72wyIpX/
-    6LldR019F0zYdlo0NN9pfi+tetv1NMP3y7c9hszukq3aohA9JRJrV6TRbYLJ6xmIhlpkKN
-    w9Xd55ZFoj+sIxLSWUVxIW5BGH1tF0kAoO5Jw7BRCkWdTWXVBKVP2r6gNY7dvuN9rl4kYm
-    D6/yrr0DQK0KDZITqm7y51M+1PfcZLrQXjMfQJM0TAV2z3EM66O+hABxOJ42HU+PgGUO0O
-    VDkypbaK0G+go1kumMrKbkcFF5fU6DHM9G02N83M3GKtgWq0nk2tKFjLDfxQsntOIaGjEv
-    aP9edr6zyIRHYuugustYgC9TSQOl7QE8DwE57XyfuBWIwW6Um1ueg7j9W3x1hxnQXKYYpB
-    Wl1Vi7zXMlyXeHjS5p2udAjJMyZSoB4m3xpeC0AHyFD2WZST6gimDwoCu3Rcx3Ow3FDemJ
-    pniUOmHRISzNlIiysQn/184rmjh4YCVn074hAF/FcQi9DwXVN2n8v5aGYQHrKezHcyBprq
-    fotMwL1qPieq7lpYvnVTqxwCxNnYWJq6o4Gf4wFMmk2XWCEqHOrvMl3nD4IGsagv894q+w
-    ib+/f+yCF0yCt7mGq+WpY1KnI+0fklPg7ZgR0O9Nji2sPsEAE60HLqMJ4a0Q
-X-ME-Proxy: <xmx:1P8Xay2NnCSbvRBCkzI24rKvKcI377Oiwf1MNHlsuzptxW7bImHSsQ>
-    <xmx:1P8Xa2qGATKLYhqN0AtaFFwFUXRUBPIkaCIyKiWLqgay7px3g8O0NA>
-    <xmx:1P8XaxNe7fa8AtUdYAzOu4sf9tk-B33bOWrK1XJbFtiDimbQStuJqg>
-    <xmx:1P8Xa_pYwAzIiAXNfFoX_CMGn70iLpAYQshs33PuToYA99PJbYRZqg>
-    <xmx:1f8XaykLnUkXxFX_FrNnjz1M-PRNgPR3ecSQ_dUqnCGg4A2UNH_OloCP>
-Feedback-ID: i2f4e4b51:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 8 Dec 2026 08:02:11 -0500 (EST)
-From: James Beesley <moo@sillymoo.dev>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	James Beesley <moo@sillymoo.dev>
-Subject: [PATCH mt76] wifi: mt76: mt7921: redo regd update after cfg80211 applied the regdomain
-Date: Tue, 08 Dec 2026 13:02:10 -0000
-Message-ID: <179673493050.53312.9186737474846655472@sillymoo.dev>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A9KnNNVx
+Received: from smtpclient.apple (unknown [124.126.141.224])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 702cbe15d;
+	Tue, 8 Dec 2026 22:48:45 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -124,138 +48,158 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: python-smtplib
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: [PATCH wireless] wifi: brcmfmac: attach P2P before wiphy_register()
+Message-Id: <11597277-F0D7-4A75-92F0-6C4867FE4DAE@stu.pku.edu.cn>
+Date: Tue, 8 Dec 2026 22:48:34 +0800
+Cc: linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+To: Arend van Spriel <arend.vanspriel@broadcom.com>,
+ linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+X-HM-Tid: 0aa25620e10603a1kunm487d85c44c22
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSx9DVhpKGkgaHkIeSEMeGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSU9VSklNVUpPSlVJSU9ZV1kWGg8SFR0UWUFZS1VLVUtVS1
+	kG
+DKIM-Signature: a=rsa-sha256;
+	b=A9KnNNVxFKGXH2intifczBGTPizMaMqyDTZVSgE5Savvjn6kAZ39AUE5dgAh6g/9bDpLytummkyY6t1i4tJKjiuNFy4xBneWVnGJixD19tOhbBID0BNbBzzQGVferFIvciun8Ddm3sikWKubeh3O/Sc27ud4DYaJvn9e3L2lXCg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=6FGfVuIjc5fipSSVSYll4jPi8h6kPeTYnEtXoTTzRh0=;
+	h=date:mime-version:subject:message-id:from;
 
-mt7921_regd_update() sends the CLC, the channel domain and the rate
-power table to the firmware and only then passes the regdomain to
-regulatory_set_wiphy_regd(), which is asynchronous. The rate power
-table is therefore built from the channel state of the previous
-regdomain. On the first update after the wiphy was registered every
-enabled channel still has max_reg_power set to 0, so an all-zero table
-is sent. Re-sending the channel domain and rate table on interface
-start was observed not to change the table read back from the
-firmware; only a later regulatory change did. The low power was
-observed as the txpower_sku debugfs "user" row reading 0 on all bands,
-and as APs with a minimum RSSI ignoring authentication frames.
+brcmf_cfg80211_attach() registers the wiphy before it attaches P2P:
+wiphy_register() is at :8613 and brcmf_p2p_attach() at :8643 of
+drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c (master
+292ac9b693fa), and the attach call is the only place that sets p2p->cfg
+=3D cfg (drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2531).
+wiphy_register() adds the wiphy device and lists the wiphy on
+cfg80211_rdev_list (net/wireless/core.c:1229, :1237) and releases rtnl
+before it returns, so nl80211 requests reach the driver's ops in
+between.
 
-Set WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER so that cfg80211 calls the
-regulatory notifier with NL80211_REGDOM_SET_BY_DRIVER once it has
-applied a regdomain passed to regulatory_set_wiphy_regd(), and redo the
-firmware update from there with the valid channel state. That
-invocation comes from reg_process_self_managed_hint(), with RTNL and
-the wiphy mutex held. The new branch never sets a regdomain, so there
-is no recursion. It is skipped when the notified country is not the one
-requested last, which covers the world regdomain fallback and a newer
-request still pending, and when the device is in reset. The update is
-replayed on resume if the notification arrives while suspended on PCIe.
+Once wiphy_register() has returned, an NL80211_CMD_NEW_INTERFACE request
+for NL80211_IFTYPE_P2P_DEVICE reaches brcmf_cfg80211_add_iface() (:978,
+dispatched for P2P_DEVICE at :1010) with cfg->p2p still zeroed: the cfg
+struct comes from kzalloc (:8546) and nothing writes p2p->cfg before the
+attach call.  The window between the two calls contains the firmware
+round trips of brcmf_setup_wiphybands() (:8619) and
+brcmf_fweh_activate_events() (:8637), so it is milliseconds to seconds
+wide.  The request then runs brcmf_p2p_add_vif()
+(drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2282, dispatched
+at :2309), and brcmf_p2p_create_p2pdev() reads p2p->cfg->pub
+(drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c:2175) with
+p2p->cfg =3D=3D NULL.
 
-The update that mt7921_regd_update() sends before the regdomain is
-applied is kept, so that the firmware is also updated when the
-notification is skipped (device in reset, SDIO suspend).
+Trace from a v7.3 KASAN test kernel with an unmodified brcmfmac module.
+The request was issued from a kernel thread in the test stub that takes
+rtnl and the wiphy mutex like nl80211 does, while the attach thread was
+held for 2 s on a firmware command right after wiphy_register() by the
+stub's delayed firmware response:
 
-The flag is set at registration, where it is not yet known whether the
-firmware provides a CLC regdomain database. It only has an effect for
-wiphys with REGULATORY_WIPHY_SELF_MANAGED, and the notifier branch is
-gated on MT7921_REGD_SUPPORTED().
+ BUG: KASAN: null-ptr-deref in =
+brcmf_p2p_create_p2pdev.constprop.0+0xdc/0x760 [brcmfmac]
+ Read of size 8 at addr 00000000000004d8 by task b51trig/77
+ CPU: 1 UID: 0 PID: 77 Comm: b51trig Tainted: G           O        7.3.0 =
+#1 PREEMPT(lazy)
+ Call Trace:
+  <TASK>
+  brcmf_p2p_create_p2pdev.constprop.0+0xdc/0x760 [brcmfmac]
+  brcmf_p2p_add_vif+0x23c/0x570 [brcmfmac]
+  brcmf_cfg80211_add_iface+0x49a/0xec0 [brcmfmac]
+  trigger_fn+0x196/0x1c0 [b51stub]
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  ret_from_fork_asm+0x1a/0x30
+  </TASK>
+ BUG: kernel NULL pointer dereference, address: 00000000000004d8
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
 
-mt7921_regd_channel_update() now runs after cfg80211 applied the
-regdomain, so the DISABLED flags it sets are no longer overwritten. On
-the test device (country GB) the "iw phy" channel list was identical
-before and after.
+0x4d8 is the offset of pub in struct brcmf_cfg80211_info: the read is
+p2p->cfg->pub with p2p->cfg =3D=3D NULL.  On a kernel without KASAN the =
+same
+read faults in brcmf_p2p_create_p2pdev() and the calling task is killed
+by the Oops.
 
-Affects CLC capable PCIe and SDIO devices. USB is not affected, as CLC
-regdomain support is disabled there.
+Move brcmf_p2p_attach() in front of wiphy_register(), so that P2P is set
+up before the driver's ops become reachable through nl80211.  Because
+P2P is now attached at that point, the three failure paths after
+wiphy_register() (wiphy_register() itself, brcmf_setup_wiphybands() and
+brcmf_fweh_activate_events()) get a brcmf_p2p_detach() call, and a
+failure of brcmf_p2p_attach() goes to priv_out, since the wiphy is not
+registered yet.
 
-Tested on an MT7922 PCIe (14c3:0616) with a regulatory domain set by
-the user before the module was loaded, with later regulatory changes,
-and with suspend and resume.
-
-Fixes: 9b80bd9cab40 ("wifi: mt76: mt7921: add regulatory wiphy self manager support")
-Signed-off-by: James Beesley <moo@sillymoo.dev>
+Fixes: 9f440b7bc786 ("brcmfmac: add peer-to-peer group discovery =
+support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
-Found on a Lenovo Legion Go (MT7922, 14c3:0616) running SteamOS 3.10.1,
-kernel 7.3.1 (Valve neptune-73), which carries 9b80bd9cab40. The mt7921
-regd code in current mainline is the same and this patch applies to it
-unchanged, but I have only been able to run it as out-of-tree modules
-built against that 7.3.1 kernel.
+ drivers/net/wireless/broadcom/...cmfmac/cfg80211.c | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-How it shows up: after boot or a module reload the device cannot
-authenticate to 6 GHz APs that enforce a minimum RSSI ("send auth ...
-try 1/3" to "3/3" with no reply), and
-/sys/kernel/debug/ieee80211/phyX/mt76/txpower_sku reads 0 in the "user"
-row on every band. "ip link set down/up" and "iw set txpower" do not
-change it; "iw reg set US" followed by "iw reg set GB" does. kprobes at
-module load showed mt76_connac_get_ch_power() returning 0 for all 63
-enabled channels during the regd update, and 44 in later calls from
-__mt7921_start().
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
+brcmfmac module built out of tree from an unmodified v7.3 source (the
+test kernel has no CONFIG_BRCMFMAC) and a fake brcmf_bus test stub: an
+nl80211-equivalent add_virtual_intf() request for a P2P_DEVICE, issued
+while the attach thread was held for 2 s right after wiphy_register() by
+the stub, produced the report above in 3/3 runs; with this patch
+applied, no report in 1/1 run and the request completed normally with
+brcmf_attach() returning 0; the negative-control module was built from
+an earlier copy of this patch whose only difference is one explanatory
+comment.  checkpatch --strict is clean.  The order in
+brcmf_cfg80211_attach() is the same on master 292ac9b693fa, where the
+patch applies.
 
-Not tested: a cold boot with no regulatory domain set, the scan
-triggered automatic country path, chip reset, SDIO devices, and a
-kernel with lockdep enabled (the kernel I can run has PROVE_LOCKING
-off), so I would appreciate a careful look at the locking.
+A reproducer is available privately on request.
 
-The update sent before the regdomain is applied is kept on purpose, so
-each change is sent twice. I can send a version that drops the first
-send if that is preferred.
-
-Unrelated to this patch, but seen while reading the code: the CLC does
-not appear to be sent to the firmware again after a chip reset.
-
-Disclosure: this patch was developed with the help of an AI coding
-assistant (Claude). I have reviewed it and tested it on my own
-hardware as described above.
-
-GitHub: https://github.com/beaglemoo
-
- drivers/net/wireless/mediatek/mt76/mt7921/init.c |  1 +
- drivers/net/wireless/mediatek/mt76/mt7921/regd.c | 25 +++++++++++++++++++++++++
- 2 files changed, 26 insertions(+)
-
---- a/drivers/net/wireless/mediatek/mt76/mt7921/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
-@@ -229,6 +229,7 @@
- 		return ret;
- 
- 	hw->wiphy->reg_notifier = mt7921_regd_notifier;
-+	hw->wiphy->flags |= WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER;
- 	dev->mphy.sband_2g.sband.ht_cap.cap |=
- 			IEEE80211_HT_CAP_LDPC_CODING |
- 			IEEE80211_HT_CAP_MAX_AMSDU;
---- a/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
-@@ -138,6 +138,31 @@
- 	struct mt76_connac_pm *pm = &dev->pm;
- 	struct mt76_dev *mdev = &dev->mt76;
- 
-+	/* cfg80211 has applied the regdomain passed to
-+	 * regulatory_set_wiphy_regd(), so the channel state is valid now.
-+	 * Redo the firmware update, unless the regdomain is not the one
-+	 * requested last (world fallback, or a newer request is pending).
-+	 */
-+	if (req->initiator == NL80211_REGDOM_SET_BY_DRIVER &&
-+	    MT7921_REGD_SUPPORTED(&dev->phy)) {
-+		if (memcmp(req->alpha2, mdev->alpha2, 2) ||
-+		    dev->hw_full_reset ||
-+		    !test_bit(MT76_STATE_MCU_RUNNING, &dev->mphy.state))
-+			return;
-+
-+		/* only the PCIe resume path sends the update */
-+		if (pm->suspended) {
-+			if (mt76_is_mmio(mdev))
-+				dev->regd_change = true;
-+			return;
-+		}
-+
-+		dev->regd_change = true;
-+		mt7921_mcu_regd_update(dev, mdev->alpha2, ENVIRON_ANY);
-+
-+		return;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c =
+b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 872c48806d09..b0bd3829fe1f 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -8412,15 +8412,23 @@ struct brcmf_cfg80211_info
+ 	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_DUMP_OBSS))
+ 		ops->dump_survey =3D brcmf_cfg80211_dump_survey;
+=20
++	err =3D brcmf_p2p_attach(cfg, p2pdev_forced);
++	if (err) {
++		bphy_err(drvr, "P2P initialisation failed (%d)\n", err);
++		goto priv_out;
 +	}
 +
- 	if (req->initiator == NL80211_REGDOM_SET_BY_USER &&
- 	    !dev->regd_user)
- 		dev->regd_user = true;
+ 	err =3D wiphy_register(wiphy);
+ 	if (err < 0) {
+ 		bphy_err(drvr, "Could not register wiphy device (%d)\n", =
+err);
++		brcmf_p2p_detach(&cfg->p2p);
+ 		goto priv_out;
+ 	}
+=20
+ 	err =3D brcmf_setup_wiphybands(cfg);
+ 	if (err) {
+ 		bphy_err(drvr, "Setting wiphy bands failed (%d)\n", =
+err);
++		brcmf_p2p_detach(&cfg->p2p);
+ 		goto wiphy_unreg_out;
+ 	}
+=20
+@@ -8439,14 +8447,10 @@ struct brcmf_cfg80211_info
+ 	err =3D brcmf_fweh_activate_events(ifp);
+ 	if (err) {
+ 		bphy_err(drvr, "FWEH activation failed (%d)\n", err);
++		brcmf_p2p_detach(&cfg->p2p);
+ 		goto wiphy_unreg_out;
+ 	}
+=20
+-	err =3D brcmf_p2p_attach(cfg, p2pdev_forced);
+-	if (err) {
+-		bphy_err(drvr, "P2P initialisation failed (%d)\n", err);
+-		goto wiphy_unreg_out;
+-	}
+ 	err =3D brcmf_btcoex_attach(cfg);
+ 	if (err) {
+ 		bphy_err(drvr, "BT-coex initialisation failed (%d)\n", =
+err);
 
