@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716029;
-	b=TB+ashFYyab0erxPg31YCkcuxx1YUe5qT1oZWZyRpVzRxsBDVWMzWR1vwD3b6j+3yjFe
-	 ebkpm8m69fWvBxW2r2kEG1Ycp9Ov/JHh16oQP3ELDQpU1GhefhIt6jDpCpzOPtd+UE3We
-	 st/kXQOFbQZicEtcFO50ttQo+TnbefjOeaGDraiSX9oNj+zyPPLQN96gopm7N/Ci1Vh4g
-	 gEqx1KqHAJXyh69xKGbxNN2eq+7HErCTsRmVPupFiCV+LcnAHyn8b+1qMK41g265G6Xgt
-	 NqCJ6CXhR/+Uidnv83jgeSz75FKVC39wYe2MUPLCq04Tr+NsVWmrn6iCWNMRhWN/LpQ==
+	t=1796716030;
+	b=n4uG6/6mer7MSvcPYMd8oVN73wTFa0/qh/TGy17naNnWkz4EuDqaLD6yNRE71Jr7UWUW
+	 Ux+/+IGY/Xrwpp2guUzlR+VqLytw/zrH2xQ+a/owLYUYEBWo9bobLuQD917+TTRod+j/X
+	 bttnEbZSGDEiCA1CnAKLecm5i4APmI/3a4Uae6v2qUFiyThivbRBf/qCyjLRp8iF/2/Dp
+	 ZfdM1c3ztyJLnq0Fu7y9TzbfrTOz52GBYRx0OBLWw9FlYSRPdR8oV9Zv2Tfbr5tE9Us2a
+	 +YzoDiKvg8XS1YSoFa5sDKI28DRswSWBPSoXUMKEvUBG3IS2RBh/vjOVhPrFbgTRbJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716030;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=io9zrR/kAlHVZ64yMnzcWA8RvYUKqEsnks8evx9PmuE=;
-	b=spAhuVABjSgi96n+KWy9ssvpCyO8DohKKH/cj+QPVCsHvK4JW0E2eg7U2rxa7IP05tXn
-	 fcMy6+SDXUuC6YOLRcZcaRaQrXgGilgMe2/UzTtov039EjXgZ/sqe+xi8H1IESHpdhPMs
-	 Kz7+wTDDp6B7WM/vPC54WX3P+kndh/DkzorIzP6hgOGxIDgPu2oh4ogHoHD5Rux0DLl/r
-	 9RAkJqcrtoL9rwYaPZGZt8zQ6OWaRJ59UQO/X/zFk8YqXZR8HidtwIgLNm7QJfBj/iyWh
-	 Wgxrp1ZuzfHLS4IE6o5OrlQ3+g+FQfFKw9ciTOWI011TlnNZEEqVXWFc+c8mXD0RO5A==
+	bh=AWxee1Vy2GxvfDxKjOOPiZrWMiqeNkYZmq8MfNFBnAw=;
+	b=a7wxXgn/KBN87mMpJNChqCT43BnIiHWWTOCl5yPjU7gBLFkarjeOdraRC9xWpEbepJt/
+	 mLpDl1S2bLlCJhAvDPS2KHwnnDBdNbcoLJoJbr7nAGLYKjnVqsp+X5D0SiqblMKewbNJY
+	 TUQTz250fqpNBmAdG1RpBHA7vi/pJFGKyqjCBUCx1yNWeNjjdQITTmtyDZLJkbq4sEBkC
+	 T2mnvwOgT1j2Oa+QeF+W3HYHohmAU0gWrHJe4ACSsVUOehkibCMKS84P1cpswsMAahON3
+	 KgBKQxe/dahmPA9rDAMWmZ+vrPwYjI+BCJi5Lko/OS3wnLu6CKiXmqp3qXLm/Yx7Ufg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hOdp5aR8;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="cV1j5n/s";
 	arc=none smtp.remote-ip=192.198.163.5
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97589606A333
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 07:47:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97589606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15934606A335
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 07:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15934606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hOdp5aR8
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cV1j5n/s
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796716028; x=1828252028;
+  t=1796716030; x=1828252030;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=5cj3Wa8GBsQR2vCOriMICTVx7mEJfCWLzU2hOMA4pbU=;
-  b=hOdp5aR86k/Sh9NN8CBngAUDAr4sBdP4iLbiFwZcJoDEYL3g84OSR1Vn
-   LJ2ZvLfiko1d+oVoXFKLtRry2w72uYhvXwI2bCXaEDKN2ZVesLPD35FaZ
-   VGqqyH+hsmF7iWBc01VxF3uGQpgnE93wH7Ga9A+7TmxVHnEXC0vsRwNos
-   mIZEznpoGQZvlA3yEl7KQE+TtxiWGo0n8KHDPl4j7fZvLP8y9WBmqc1Yy
-   uXGxlfJFE0bFRRjL8Y/cuw/ZdHi6De+RM4oUFXSaT6b4OSBE8yOvIkyQw
-   3Nxu8mu82h3DPx4jiL1D/3nzmYUxxiBri6CYlamr5jIKsPyqZbdpwWGJP
-   A==;
-X-CSE-ConnectionGUID: PIF+kYVvTYamhIg3PKbbRQ==
-X-CSE-MsgGUID: XRa6jrymSCCPrEociGhMfw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="232283"
+  bh=NpbAd2u2sXANRQBSeh40/q08A7yvAoRpxVgEp80qUA8=;
+  b=cV1j5n/s4xcNi0tB6pRfINGFcmC5a3BQBUwdKI2GtBYBrNlhF/xGKA1v
+   ZAYqAACDvrpRkBenmKx3VHy4JCwnyv7awIPp094WcyYiIaPGlvFT04v61
+   8GAl34fHFO0bAp5O5HoJ8GWF6hJPMqn94xuTxdO265IkKB9h+eZj5l5gC
+   6lCIraz/oOg8EkRlzk8nucYIl6Jh9ACn9gvSldX3Q96avNIHMiW+QPgLZ
+   AadD+8J60Msdmg4YVe5pImiaDi+h5q4ew2cFv0kVWkr+tiDlxz9MuYyHD
+   ERQjnsq7ShiZviBC7LrtTUuziC177qZj6xBBsuAmMRTx6MXv0AwueH7oP
+   w==;
+X-CSE-ConnectionGUID: j1lZ7CxETjOXSQ4VULWOng==
+X-CSE-MsgGUID: Bdj4wXykSB2pQFtVzSjUoA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="232284"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="232283"
+   d="scan'208";a="232284"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:08 -0800
-X-CSE-ConnectionGUID: E8ZrTf39Ql+gTCE3YpB3jg==
-X-CSE-MsgGUID: vPnGi6rYSH667g69KhMOqA==
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:10 -0800
+X-CSE-ConnectionGUID: L4m+5vCvTuCxDkZhrwmB2A==
+X-CSE-MsgGUID: TEbo0AHPRVqVe58bURQj5w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14716234"
+   d="scan'208";a="14716237"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:07 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:09 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
 	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Subject: [PATCH iwlwifi-next 05/15] wifi: iwlwifi: validate BAID in per-MPDU RX paths
-Date: Tue,  8 Dec 2026 09:48:42 +0200
-Message-Id: <20261208094658.939e8cc4765d.I81caf2abaaf7eb0944ed2abc9a8a8bb6aa714cfc@changeid>
+Subject: [PATCH iwlwifi-next 06/15] wifi: iwlwifi: mvm: clear vif_id_to_mac on AP/IBSS interface removal
+Date: Tue,  8 Dec 2026 09:48:43 +0200
+Message-Id: <20261208094658.8e23f39127b8.I36764d6538e008cd7b7ff11c30b401ab7ca4c647@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208074852.2769512-1-miriam.rachel.korenblit@intel.com>
 References: <20261208074852.2769512-1-miriam.rachel.korenblit@intel.com>
@@ -85,64 +85,38 @@ Content-Transfer-Encoding: 8bit
 
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-The BAID in the RX MPDU descriptor is a 7-bit firmware-provided value,
-while baid_map/fw_id_to_ba hold only IWL_MAX_BAID entries. Only the
-invalid-BAID marker was checked, so an out-of-range BAID made the MVM
-reorder and last-RX update paths, and the MLD last-RX timestamp update,
-read past the array and dereference a bogus pointer.
+iwl_mvm_mac_add_interface() sets the vif in vif_id_to_mac[] for all
+interface types, but iwl_mvm_mac_remove_interface() didn't set it to
+NULL for AP and ADHOC interfaces, jumping straight to the out label.
 
-Reject out-of-range BAIDs before indexing, like the other BAID users.
+The slot was left pointing to the vif after mac80211 freed it. A
+firmware notification carrying that mac_id, such as the probe response
+data notification, then dereferenced and wrote to freed memory.
+
+Clear the slot for AP and ADHOC interfaces as well.
 
 Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mld/rx.c   |  4 ++++
- drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c | 10 ++++++++++
- 2 files changed, 14 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/rx.c b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-index f8116689b7c7..50710acda22d 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/rx.c
-@@ -2382,6 +2382,10 @@ static void iwl_mld_update_last_rx_timestamp(struct iwl_mld *mld, u8 baid)
- 	unsigned long timeout;
- 	struct iwl_mld_baid_data *ba_data;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
+index 0f7f03b03037..cb54528fc2c4 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
+@@ -1863,8 +1863,10 @@ static void iwl_mvm_mac_remove_interface(struct ieee80211_hw *hw,
+ 	 * interface is be handled as part of the stop_ap flow.
+ 	 */
+ 	if (vif->type == NL80211_IFTYPE_AP ||
+-	    vif->type == NL80211_IFTYPE_ADHOC)
++	    vif->type == NL80211_IFTYPE_ADHOC) {
++		RCU_INIT_POINTER(mvm->vif_id_to_mac[mvmvif->id], NULL);
+ 		goto out;
++	}
  
-+	if (IWL_FW_CHECK(mld, baid >= ARRAY_SIZE(mld->fw_id_to_ba),
-+			 "Got out-of-range BAID %u\n", baid))
-+		return;
-+
- 	ba_data = rcu_dereference(mld->fw_id_to_ba[baid]);
- 	if (!ba_data) {
- 		IWL_DEBUG_HT(mld, "BAID %d not found in map\n", baid);
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-index d0a92c2e1f92..7bdbca3e9f40 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/rxmq.c
-@@ -816,6 +816,11 @@ static bool iwl_mvm_reorder(struct iwl_mvm *mvm,
- 	if (baid == IWL_RX_REORDER_DATA_INVALID_BAID)
- 		return false;
+ 	iwl_mvm_power_update_mac(mvm);
  
-+	if (IWL_FW_CHECK(mvm, baid >= ARRAY_SIZE(mvm->baid_map),
-+			 "Got out-of-range BAID %u in reorder_data=0x%x\n",
-+			 baid, reorder))
-+		return false;
-+
- 	/* no sta yet */
- 	if (WARN_ONCE(IS_ERR_OR_NULL(sta),
- 		      "Got valid BAID without a valid station assigned\n"))
-@@ -939,6 +944,11 @@ static void iwl_mvm_agg_rx_received(struct iwl_mvm *mvm,
- 	unsigned long timeout;
- 	struct iwl_mvm_baid_data *data;
- 
-+	if (IWL_FW_CHECK(mvm, baid >= ARRAY_SIZE(mvm->baid_map),
-+			 "Got out-of-range BAID %u in reorder_data=0x%x\n",
-+			 baid, reorder_data))
-+		return;
-+
- 	rcu_read_lock();
- 
- 	data = rcu_dereference(mvm->baid_map[baid]);
 -- 
 2.34.1
 
