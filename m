@@ -1,53 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745326;
-	b=iWG2u7P5z/UxQzymtfCTL4eZa2mF1b1LJtFZaGN80n92rcu4GlTC0GYzc8G9LTe+1bss
-	 OyF4YJvO1rbWXntzdBxA+z8tk+t2LqFFRnZFkDZb2n3bk6C0b2dGNjd+g2FWQpB2a1xfa
-	 hCpRK4x7O4pClFSDfRmrUOO0DWFWXrzozy631yfylnykGHkM4xV9qkZWNmVuBSr4YF0AL
-	 wPB7s8xgp0KjQatdpr/Cf1+XUVkpDy+mLb5+/Wu1Il0ZCI4BtDw8PcD68mgFdj3wNH1Rz
-	 e7oFJabu7ZRtFD0wHLksvc82wtba4oussU8NpxiSt50W5J8OyrB7xOIEwU2d5rpnBwA==
+	t=1796745698;
+	b=azZ6ICTSEp4Oh4R2trlWomMQHeByRKvdOap+LZ+qe2aCmW88o1lwU6D4lG4rQSq2qfhh
+	 RgkFHTe0PjgO9RIl3HwQIJSa/XvTf/MUz3XBoclScOhJOxjRFCvPf6zNiCZK8a9tuuRcJ
+	 GR5ISjSVqsDsiECfILlGUvYPgiJZnsZQjAUFX4MdEzXowhIBRaNdMarK0VFafyxv2z8uA
+	 f93OcPYiBeaBee8MF8IQa32cmHqadYXlfiz2qjScn8mdiwF7jgxz5tWi7i+s0bHKbSkV1
+	 voTHBxItzF6NJVo5nC5EyUudfiGLkPJZDzh2HZrtFqO8nSEjvn5feaK1+hWnPKjyWkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745326;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=iexIZycL8QWQTunHTawgGzZzw50MmE9npPghdC1QyLQ=;
-	b=l6/tqtEsxdnBZoFOpVR0RgCxHY4RY1PQW+Up2+EzSJ6jeJ8IgnALbAAAjNjxhD+cfF5U
-	 FSoMG9f4hzB2GKS0qzgPyxPHTMgRa/jxMUEKsScudyNuzkntQjdVh6getaqI9/z7umfjL
-	 TYvxm0FH6uxQbz1LdBUD4neSJEGFQr2onOyYXRxrt1sIrFpt6619Pjd8o0lbYKKXVdylZ
-	 UKL2xeSvPLgLu1NL9T7Fy0kKSBBhRmG47Zrh/kkz4VHwKmu4Xeb72u1cZxeEfHHtDyaaX
-	 k1wQwTB1HdrNlW92/Yy13YDtRELct0BFVAAmfxhwmc2VvUj7aLnRUjVxMisYF8KfcoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745698;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
+	b=yuFZKfG+Y/sELN8sBI0SRVd06m2un9mVneKjAjByHsAUVyWzhqwzMRutSj3oEgP9oRPc
+	 ze/smi4ZfWaC5UE5kMQPVaMlad72qZU5T0oeaAzfcplupDCi3rPzhGNxFidMFLGexxxFU
+	 NMOwP+XqCmtzhfrtGXzOE1KtBfyDCpBEZxiKcaBN0sXoD7HCUkgXTh9m/kILPuqm8ddtQ
+	 g1IjHYnrNe8kEpezE0H32kkPSHft5MXJPhfqYHWW3KF7qgyyH0h68Fb1WVdpP8TD9Itx5
+	 mplXt/XnzVEd/QkFXffC9yG5IYYgK2qIu0df6QLoWv4KI7UnbbGgzPOV2PnA+nu9oZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=EMRfDOM9;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E6D606A32D;
-	Tue,  8 Dec 2026 15:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E6D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056CB606A31D;
+	Tue,  8 Dec 2026 16:01:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=EMRfDOM9
-Received: from localhost.localdomain (unknown [121.15.210.154])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 702ddc712;
-	Tue, 8 Dec 2026 23:55:20 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: ath11k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48101F0092B;
+	Tue,  8 Dec 2026 16:01:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745697;
+	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
+	h=From:To:Cc:Subject:Date;
+	b=kGDQ82tOfOU8RKTZskhAGvpWnBuiJCURCR9N7Z6GpzW7+/kdbIoza/PoV/aiPf0BQ
+	 3Z1sK8KKCit3D6KV4IRCmHspTLflml6ccNWYkgcCsvHWTS/SFJm3yBxUxB8YTUAmC1
+	 hSVZClbgBT6eAxQAT0/RMUhgZNsL6dbESPuYXiqHi6fUH2uukESEsQh3vBv8i9fSeC
+	 aDn8forWAmzhvUItQ4X/md7KYrJ1NbDC8B/40vG7ESWsdnS9J2F/HkFimc4V3kQshn
+	 bgR5zBeDalIeQzlcibebnxK+hJRlgs/bsEK1rNISFaS5rpmPv1ZphZCt6F9FzNvWCE
+	 L+gcQuBrtIG5A==
+From: Leon Romanovsky <leon@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 1/3] wifi: ath11k: validate hw_mode_id in ath11k_wmi_tlv_hw_mode_caps()
-Date: Tue,  8 Dec 2026 23:55:16 +0800
-Message-ID: <20261208155518.34544-2-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
-References: <20261208155518.34544-1-hujt25@mail2.sysu.edu.cn>
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 00/19] USB and other fixes from device trust series
+Date: Tue,  8 Dec 2026 18:01:10 +0200
+Message-ID: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -57,79 +90,107 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261208-usb-fixes-a47f5a040967
+X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2565dd77e03a1kunm1e5642b07759
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQx9IVkxMSEkYSh0eGEpJSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSUpVSk5VSUpLVUpOT1lXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=EMRfDOM9z7m++by1aJmv3VMex+yZ3U3MCq7zDp0B/WOAkfYdC4n92Pxjf67aWlm7lyc7CJCpihCJC0iAtYB+gXVadiYq6O1So4aPHO7kLaGWlrCEF5htMti1weCPdfROucJrSK8sd9SVF5bNj65xWGG1hKs3Uua1DCvi/QfXc+w=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=iexIZycL8QWQTunHTawgGzZzw50MmE9npPghdC1QyLQ=;
-	h=date:mime-version:subject:message-id:from;
 
-In ath11k_wmi_tlv_hw_mode_caps(), the firmware-supplied u32 hw_mode_id
-from WMI_TAG_HW_MODE_CAPABILITIES is used directly to index the static
-ath11k_hw_mode_pri_map[] array (which has WMI_HOST_HW_MODE_MAX + 1
-entries) without bounds validation. A malformed or malicious
-WMI_SERVICE_READY_EXT_EVENTID event with hw_mode_id >=
-WMI_HOST_HW_MODE_MAX triggers an out-of-bounds read in softirq context
-and can panic the kernel. In addition, WMI_TAG_HW_MODE_CAPABILITIES has
-no minimum length policy, so a truncated TLV can cause an out-of-bounds
-read via container_of().
+This is subset of the fixes collected and two changes
+during development of driver trust functionality in
+driver core [1].
 
-Validate the TLV payload length in ath11k_wmi_tlv_hw_mode_caps_parse()
-and skip entries with hw_mode_id >= WMI_HOST_HW_MODE_MAX in
-ath11k_wmi_tlv_hw_mode_caps() so unsupported future hardware modes do
-not break valid ones while out-of-bounds indexing is prevented.
+Thanks
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+[1] https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
+
+Cc: linux-wireless@vger.kernel.org
+Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Cc: linux-bluetooth@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@suse.de>
+Cc: linux-sound@vger.kernel.org
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: driver-core@lists.linux.dev
+Cc: linux-input@vger.kernel.org
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Marcel Holtmann <marcel@holtmann.org>
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+To: Chris Lu <chris.lu@mediatek.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Johan Hovold <johan@kernel.org>
+To: Mans Rullgard <mans@mansr.com>
+To: Dan Williams <djbw@kernel.org>
+To: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+To: Alexander Duyck <alexander.h.duyck@linux.intel.com>
+To: Bart Van Assche <bvanassche@acm.org>
+To: Lukas Wunner <lukas@wunner.de>
+To: Alan Stern <stern@rowland.harvard.edu>
+To: Jaroslav Kysela <perex@perex.cz>
+To: Takashi Iwai <tiwai@suse.com>
+To: Cornelia Huck <cornelia.huck@de.ibm.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Andrew Morton <akpm@osdl.org>
+To: Jeff Garzik <jeff@garzik.org>
+To: Nipun Gupta <nipun.gupta@amd.com>
+To: Nikhil Agarwal <nikhil.agarwal@amd.com>
+To: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/net/wireless/ath/ath11k/wmi.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Leon Romanovsky (19):
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 08fd679..7259d81 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -4740,6 +4740,9 @@ static int ath11k_wmi_tlv_hw_mode_caps_parse(struct ath11k_base *soc,
- 	if (tag != WMI_TAG_HW_MODE_CAPABILITIES)
- 		return -EPROTO;
- 
-+	if (len < sizeof(*hw_mode_cap) - sizeof(hw_mode_cap->tlv_header))
-+		return -EPROTO;
-+
- 	if (svc_rdy_ext->n_hw_mode_caps >= svc_rdy_ext->param.num_hw_modes)
- 		return -ENOBUFS;
- 
-@@ -4776,9 +4779,14 @@ static int ath11k_wmi_tlv_hw_mode_caps(struct ath11k_base *soc,
- 		return ret;
- 	}
- 
--	i = 0;
--	while (i < svc_rdy_ext->n_hw_mode_caps) {
-+	for (i = 0; i < svc_rdy_ext->n_hw_mode_caps; i++) {
- 		hw_mode_caps = &svc_rdy_ext->hw_mode_caps[i];
-+		if (hw_mode_caps->hw_mode_id >= WMI_HOST_HW_MODE_MAX) {
-+			ath11k_dbg(soc, ATH11K_DBG_WMI,
-+				   "skipping unsupported hw_mode_id %u\n",
-+				   hw_mode_caps->hw_mode_id);
-+			continue;
-+		}
- 		mode = hw_mode_caps->hw_mode_id;
- 		pref = soc->wmi_ab.preferred_hw_mode;
- 
-@@ -4786,7 +4794,6 @@ static int ath11k_wmi_tlv_hw_mode_caps(struct ath11k_base *soc,
- 			svc_rdy_ext->pref_hw_mode_caps = *hw_mode_caps;
- 			soc->wmi_ab.preferred_hw_mode = mode;
- 		}
--		i++;
- 	}
- 
- 	ath11k_dbg(soc, ATH11K_DBG_WMI, "preferred_hw_mode:%d\n",
--- 
-2.34.1
+ Documentation/ABI/testing/sysfs-bus-drivers-probe  |  14 +++
+ MAINTAINERS                                        |   1 +
+ drivers/base/base.h                                |   3 +
+ drivers/base/bus.c                                 |   9 +-
+ drivers/base/core.c                                |  32 ++++--
+ drivers/base/dd.c                                  | 117 ++++++++++++++++++---
+ drivers/bluetooth/btusb_main.c                     |  55 ++++++----
+ drivers/cdx/cdx.c                                  |   2 +-
+ drivers/input/gameport/gameport.c                  |  22 +---
+ drivers/input/serio/serio.c                        |  29 ++---
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c |   2 +
+ drivers/pnp/card.c                                 |  12 +--
+ drivers/usb/core/devio.c                           |  12 ++-
+ drivers/usb/core/driver.c                          |  98 +++++++++++++----
+ drivers/usb/core/hub.c                             |   3 +
+ drivers/usb/core/message.c                         |  57 +++++++++-
+ drivers/usb/core/usb.h                             |   5 +
+ drivers/usb/serial/usb-serial.c                    |   4 +-
+ include/linux/device.h                             |   2 +
+ include/linux/usb.h                                |   2 +
+ include/linux/usb/serial.h                         |   4 +-
+ sound/usb/card.c                                   |   7 ++
+ 22 files changed, 379 insertions(+), 113 deletions(-)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git linus
+change-id: 20261208-usb-fixes-a47f5a040967
+
+Best regards,
+--  
+Leon Romanovsky <leonro@nvidia.com>
 
