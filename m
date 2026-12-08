@@ -1,50 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756263;
-	b=l0NdB5IWb5U7qYB4uA4fed1nlhE7sVDVxcU4QxQO1atWMDs/L08kGfK0K3Q2MCR8K+Os
-	 BRDTWmhAfIY57QVs6ByuKq4OA12k5PXoGb6QvHXb64sDK3uM7OpD/s5phfHNjAye9BbXH
-	 pqV+xkdtIeYUitOqM1Gto4md4yI2xAGu7yjVVr582SzTBAlav3l0l1/EPeATwB6FGMFOa
-	 fsl3WRA6bw9O/y+usZnsx8aQwc3cxywjmcH+cVj0lQ2y/zdBHxrPZkQLR8bdNDGAsBQxt
-	 U2DrC5+ntXSfidzRatCh1y82Pr+vsGe/4rskcqf9jR5o7lk6OdHWRBkEpdBlvpVRGZw==
+	t=1796757144;
+	b=3qvwxuRTCIeJzgfaYTCBvbbQv+3xH6x2+6h47GWDOjUSZJ+mqaMFMYumY+uc2Vnk8yTh
+	 1ZUSsO78SHGokUGpzl4PyEk3Vrv1Val2opzQe1MVfQVaG64oXSCSvvzj/zh5mS3NWx+rX
+	 CGtsOf4tJ6VBDarl+7BFL7LhnPhwf0B66QEzL/CSbzQdoQWtj9QZ/amDg14IGkDJ2zX/i
+	 CWexCIQnUTkMtssrQJC9JWXr7wevMQgg2cNLm9S61CfSskmbCN89Y2+e+zT/cNlZJ/cAR
+	 C92wkTYOGmjLucNySM47GwE074KWPXylOz6R3ZyJjIi1PfkQDIrNUcJMU6vF6L0Joaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756263;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-Stat-Signature:X-Spam-Status:X-Session-Marker:
-	 X-Session-ID:X-HE-Tag:X-HE-Meta;
-	bh=fWzBmxF37Wpt8iZ3QK2SYYUJVX3d+YZc4Ve0ojHpC34=;
-	b=EoLPS1t4VfCnkheongo/PsKKgohdIDKtvjc+lYlBa5nkGC2mlTQOC0qY2oNs9jmvHlTT
-	 HZkZKeInk6m8W8/sUBy3x4YARQgQsLpkC0nq5U8P/K5I8Uj1CONMbwuWilZR8GmLhkJU4
-	 651SgkvKivXHN/OYWZDKMLEOIDHOyQleMTk0YR+3gjnTs0CYwS50U2RCZMzxaQRCXcdM0
-	 LKixBWBUK3CS0qep/2r5TjFxg8YFPEzelux3YiTg9KoTzHhIXvTowMBJbyl1msXXCqBMs
-	 V33J6HfEC+BCeCJulZkqFnbap/wHieFVyuNJw+w/+ROgkd8FJsSpbGjG+hLyLXOjEKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796757144;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=OtZwOlvr8NxqnrEVTHWz0fbKxr8Qy4ljZo91HsbNsh8=;
+	b=v+H7SqCZPzv2d+nvRi60kuI4KC0UdGcTvRRO+wSeRRsTOLXa2gdw27PYlJCyl+gSVP0b
+	 vfedNXaVwcBXnNwf5aw8pXWlnEm3PJPStwOyGX8YEy99eka3riNUs451f3jtPpkOO3A6g
+	 a+AoPw1Y08D5CCXNEpESXKjwmzT+9TJ2mW1oTFMqH1WPAqQjJ/9oKQL888pOybhASGrkb
+	 PA2jNyD0kTudL3lTEDTH/SAkn4kjTSDW55JhuzS78YFm3bGGz9tBmUKe9YRpLYebh/Wgj
+	 8zdCKGcltMWVhDgXeBs70tEwWxNz1Tvyr/k3QfDE/gHu2+5p9CGn1t5rcm7P3K7BawA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=joshschmelzle.com;
-	spf=pass smtp.mailfrom=joshschmelzle.com;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DjoBcO7I;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B4FB606A31D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 18:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B4FB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=joshschmelzle.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=joshschmelzle.com
-Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay09.hostedemail.com (Postfix) with ESMTP id 14B75801F6;
-	Tue,  8 Dec 2026 18:57:41 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: josh@joshschmelzle.com) by omf05.hostedemail.com (Postfix) with ESMTPA id 9CB522000E;
-	Tue,  8 Dec 2026 18:57:39 +0000 (UTC)
-From: Josh Schmelzle <josh@joshschmelzle.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Felix Fietkau <nbd@nbd.name>,
-	Josh Schmelzle <josh@joshschmelzle.com>
-Subject: [PATCH wireless] wifi: mac80211: clear the chanreq when the interface type changes
-Date: Tue,  8 Dec 2026 13:56:46 -0500
-Message-ID: <20261208185646.3674775-1-josh@joshschmelzle.com>
-X-Mailer: git-send-email 2.47.3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2E4606A31D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 19:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DjoBcO7I
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796757142;
+	bh=9v0QvyCJ7YygynF3jwu1+UcO67CxtLWI7ZHYmNVYOVk=;
+	h=From:Subject:Date:To:Cc:From;
+	b=DjoBcO7IbOvuVoqeI7WsnN2glMVglzh32cLrDYCtUbgBi/YR8h3CFrFjsMnhl/ZTa
+	 d0UTHwZ+jNxWPnAk1+RjixQk6eB6h4vsobYNX9SfiR/2Jo5XGXVNpw47Sz9C5ri9cK
+	 8O1Nv2O9D2gOK94Nb+zwmtS09nHcob9FMsZ9irKzYhXyoWzKurYA81xTO7fO82JbcE
+	 Od1ceJJOdYlDsqhhHkJy3LF1NsW+mOT04KvVDprXZFl6jT0+/6Hhq/7emfNfxXHBbN
+	 Rn+kwvz3ootj77Necipjd7ERSTS0PK9BKRT58aUPKTYhq0Vb6nVUH1G0f+QUczDbs3
+	 4eVVbH6d5BjAg==
+Received: from [192.168.50.159] (unknown [100.64.1.183])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbeckett)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0248A17E0BDC;
+	Tue, 08 Dec 2026 20:12:21 +0100 (CET)
+From: Bob Beckett <bob.beckett@collabora.com>
+Subject: [PATCH rtw-next v2 0/3] wifi: rtw88: keep bogus CCMP PNs from
+ stalling the connection
+Date: Tue, 08 Dec 2026 19:12:07 +0000
+Message-Id: <20261208-bob-rtw-next-pn-guard-v2-0-8bf529dfa26f@collabora.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -54,74 +64,84 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Server: rspamout04
-X-Rspamd-Queue-Id: 9CB522000E
-X-Stat-Signature: ftn5yw8ofeiw7uutwn9bb7czibocbnd3
-X-Session-Marker: 6A6F7368406A6F73687363686D656C7A6C652E636F6D
-X-Session-ID: U2FsdGVkX1+2FliRlRPA/Eyd0utqqIys2uaXWfyhLpA=
-X-HE-Tag: 1796756259-412790
-X-HE-Meta: U2FsdGVkX1+Co+5vfERWKtHoG7OG945RFzykNNTo3hxPT7OpVzgOlpgxCD3BYVdJ+FEj1FGQ00eSMGSJPkV4KSlzaz5aCSxnm4vng5wN9AiCKOmIVzmat6Ky+N6b73/aNfuIQLEu3e7Eph22J5IO5fc6BQyZTcJtEvNFhXTN02aUpZnli3sWE1/hLnpYZjxw8V0u6PXvt06ycRhLu8zs+UMpWocJZkiF2h9h9CYlaybMfCGWyX3mEoQQWi21uC1buoqRMjHeKN1r0LhgIoQLy2HNFrpdU4zTjSYX8SQIV2zZmqsPusI5dyu2n6Bgt1kVOs3nuGIbA7/T6pfXMIRh1o7gT/5rQdtmLloJx0u54SsRqexfVZSwTG+6BkxG5dYo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WOyw6CMBBFf8XM2lEoD6Mr/8Ow6JRBGrElU0QM4
+ d+tJLp1eTNnzr0zBBbLAU6bGYRHG6x3MajtBkyr3ZXR1jGDSlSZqiRD8oQyPNHxNGDv8PrQUmN
+ BmTbENZdlA/G3F27stHov8MWhihfSgZFEO9N+vMK6G/i2/zERaW0YvLzWTWO6Kv7UjykmmB+bo
+ iFFh/yQnY3vOk1e9M74O1TLsrwByZGuAusAAAA=
+X-Change-ID: 20261203-bob-rtw-next-pn-guard-5b3acbede66f
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>, Po-Hao Huang <phhuang@realtek.com>, 
+ Bitterblue Smith <rtl8821cerfe2@gmail.com>, matthew.leach@collabora.com, 
+ kernel@collabora.com, linux-wireless@vger.kernel.org, 
+ Bob Beckett <bob.beckett@collabora.com>
+X-Mailer: b4 0.14.3
 
-ieee80211_setup_sdata() clears the type-dependent unions on a type
-change, but keeps vif.bss_conf.chanreq. A station, AP, mesh, IBSS or
-OCB interface that becomes a monitor keeps the old operating channel
-there. Without NO_VIRTUAL_MONITOR, setting the monitor channel never
-overwrites the old value, because the channel goes on the virtual
-monitor sdata. ieee80211_rx_monitor() then drops every frame that is
-not on the old channel:
+Steam Deck LCD units (RTL8822CE) on some 5 GHz APs lose connectivity
+during large downloads. The device occasionally hands up a frame as
+hardware-decrypted whose CCMP header carries a bogus PN; mac80211 adopts
+it as the replay counter and drops every genuine frame after it as a
+replay until the next rekey.
 
-  iw dev wlan0 connect <ssid> 5180
-  iw dev wlan0 disconnect
-  ip link set wlan0 down
-  iw dev wlan0 set type monitor
-  ip link set wlan0 up
-  iw dev wlan0 set freq 2437
-  tcpdump -i wlan0    # 0 frames
+This series keeps such frames away from the replay check. Patch 1 is
+Luka's check [1] that only trusts a claimed decryption for frames that
+passed the CRC and ICV checks and have a well-formed CCMP header. Patch 2
+drops hardware-decrypted frames whose PN jumps implausibly far beyond the
+transmitter's sequence, which catches the remaining case: a well-formed
+header with garbage in the upper PN octets. Patch 3 adds an opt-in,
+load-time sw_crypto module parameter for users who would rather have
+mac80211 verify every MIC than rely on the device's verdict.
 
-Clear the chanreq in ieee80211_setup_sdata().
+Tested on a Steam Deck LCD at VHT80 2SS: frames corrupted like those seen
+in the field no longer stall the link, and throughput is unaffected.
 
-Fixes: f92e0cf19ae0 ("wifi: mac80211: filter on monitor interfaces based on configured channel")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josh Schmelzle <josh@joshschmelzle.com>
+See also the original report and RFC discussion [2].
+
+[1] https://lore.kernel.org/r/20261017083313.56113-1-luka.gejak@linux.dev
+[2] https://lore.kernel.org/linux-wireless/20261016191100.1781056-1-bob.beckett@collabora.com/
+[3] https://lore.kernel.org/r/179633181691.103641.17577380604716783416.rtw88-pn-guard-v1-2-reply@linux.dev
+[4] https://lore.kernel.org/r/179633181691.103641.4031921917735493662.rtw88-pn-guard-v1-3-reply@linux.dev
+[5] https://lore.kernel.org/r/2f87b62e747e4d478511152841f99fb9@realtek.com
+
 ---
-Tested on 7.4-rc6. Frames on 2437 MHz in 8 s after the steps above,
-two runs each:
+Changes in v2:
+- Patch 1: name the CCMP header octets instead of indexing them by number
+- Patch 2: keep the guard state per key, in the security CAM entry the key
+  occupies, instead of one pairwise and one group state. An rtw88 AP now
+  guards every client, two GTKs present during a rekey are tracked
+  separately, and installing one key no longer resets another key's state
+  (Luka) [3]
+- Patch 3: make sw_crypto read-only after load, as in rtlwifi, iwlwifi and
+  ath9k, so hardware and software keys are never mixed (Luka) [4]
+- Patch 3: kept as a module parameter rather than a debugfs entry, as
+  debugfs is often unavailable on the systems that need it (Ping-Ke) [5]
+- Rebased on current rtw-next
+- Link to v1: https://lore.kernel.org/r/20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com
 
-                  without      with
-  mt7921u         0, 0         969, 971
-  mt76x2u         0, 0         1936, 1792
-  BE200 (card 1)  0, 0         1035, 1010
-  BE200 (card 2)  0, 0         1499, 1867
-  ath12k          2169, 2511   2123, 2592
+---
+Luka Gejak (1):
+      wifi: rtw88: do not trust a claimed decryption
 
-Also seen with mt7921u and mt76x2u on 6.13, 7.1, 7.3 and 7.4, and
-with mt7921e and iwlwifi (BE200) on 7.1 and 7.4. ath12k sets
-NO_VIRTUAL_MONITOR and is not affected.
+Robert Beckett (2):
+      wifi: rtw88: drop hardware-decrypted frames with an implausible CCMP PN
+      wifi: rtw88: add a module parameter to leave crypto to mac80211
 
-commit 6d8a03e39262 ("wifi: mac80211: keep the monitor chanreq empty
-without a channel") in wireless does not cover this case, because the
-interface goes down as a station, not as a monitor. With that commit,
-mt7921u and mt76x2u still got 0 frames.
+ drivers/net/wireless/realtek/rtw88/mac80211.c |   6 +
+ drivers/net/wireless/realtek/rtw88/main.c     |   4 +
+ drivers/net/wireless/realtek/rtw88/main.h     |  15 +++
+ drivers/net/wireless/realtek/rtw88/pci.c      |   2 +-
+ drivers/net/wireless/realtek/rtw88/rx.c       | 172 +++++++++++++++++++++++++-
+ drivers/net/wireless/realtek/rtw88/rx.h       |   4 +
+ drivers/net/wireless/realtek/rtw88/sdio.c     |   5 +
+ drivers/net/wireless/realtek/rtw88/sec.c      |   3 +
+ drivers/net/wireless/realtek/rtw88/usb.c      |   3 +
+ 9 files changed, 211 insertions(+), 3 deletions(-)
+---
+base-commit: 38484734f73b27cf991170262ca447c6feed27fd
+change-id: 20261203-bob-rtw-next-pn-guard-5b3acbede66f
 
- net/mac80211/iface.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/mac80211/iface.c b/net/mac80211/iface.c
-index 588f26611a10..694467b27fce 100644
---- a/net/mac80211/iface.c
-+++ b/net/mac80211/iface.c
-@@ -1969,6 +1969,8 @@ static void ieee80211_setup_sdata(struct ieee80211_sub_if_data *sdata,
- 	sdata->control_port_no_preauth = false;
- 	sdata->vif.cfg.idle = true;
- 	sdata->vif.bss_conf.txpower = INT_MIN; /* unset */
-+	memset(&sdata->vif.bss_conf.chanreq, 0,
-+	       sizeof(sdata->vif.bss_conf.chanreq));
- 
- 	sdata->noack_map = 0;
- 
-
-base-commit: 2dcd468aff400f859d8e520e41814e7fd35e35aa
+Best regards,
 -- 
-2.47.3
+Robert Beckett <bob.beckett@collabora.com>
 
