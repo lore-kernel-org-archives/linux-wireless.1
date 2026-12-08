@@ -1,73 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752331;
-	b=EKClmvEIUKNpsvjuzu0EvDqjY3aiqTDwRFEucYn0Pm9H44zooViS5AGEwDxD9Es2XjBl
-	 0HWZQ8dQXQCwhmMqs5tS3qmpVY4TcVJFG7ljvysu0dfDK64n/76TsJRQlIhpFy2xI7ni5
-	 sAKDSIlhZck4nNKADPp5w5X37PNFbPk18Bop1kahWlhfJBHAWC/KKCy6+NmDdYOaLCiRV
-	 F/HtecRM2laF3Bd4IGWmvwONTi9b+MhU6+kDlnnLiXZUh6VmsGes86SmzilYhwWYe6PH5
-	 frhFfFtTDt+lap2iVhAQsvniHNRS/RyqlUA+ZsAlt4FF56DrzxHh9sAh1akPnkCGRtg==
+	t=1796752482;
+	b=4UfQP1LZq/03APXTjIZ/zzyshVFyMjmQxO5Vki0qxTBPo2bSw2lE5sfxl1KghoOAl3d9
+	 7Tj8obobMddmdrj1YVZlemXqfLtTVt8OsXw3TjgdR06MdmBznuJAgJoaD5CbcxBqMk7WM
+	 RaEhlEut0ExwwSLSWYJvhPK5agZz/Tb/RDB55kw12BatpWaRVzLxSH5RKEx+0M+tYU98v
+	 dSpOrWuk7y7ALXaUc9WqpWRsoF4r5o/vqkbflKj8SE79ouzs+WXfnT3qf9n3MIpF515N5
+	 AUzqxjzK/x++/0i8qAgXJU/kjSPMarlcW0p+oO4Wzt5n2g7d8ViFG8P4pjXuY8cwVaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752331;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=7M5KUpn0TqzeacM290sLtAmJxDBa8pBtW13hVQqDopE=;
-	b=hri3JUAQ2J0RHgJ3fsPeZnAFw19ORu9jRgGeMfkJJI8Mg4wYILkZKOaLfzSwtyGf0dQt
-	 pmI6ak85B29EBgd4EZE+ssBbkFJDikccQW0440fK+G2+TOd8Kfyn0u7PI7CjrWvRznV8o
-	 RcaUtaSQC/jgnoErc1DM0NAmDOno2Epb5qk/RVmjUg+nyTIJ4ipyTWFBR0CP2mUiSnaGf
-	 TslaR+5Cx3GHMjYeW6b2RK2T9TD5e1TYxOIZHK3UIlYK8YApIGCsXggK5aZ6bT69uH8lf
-	 IkLKjYlaOU3PCAJlbf1yVxoRejmW9oeDkkZ+GFJ5AK7O8vb2AVmsBjE5M8N8f9xUAzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752482;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5cLtMVGjEkVYzvsluBPVCV9CF2LH15KKdohlT8A9Es4=;
+	b=p4+fwrwxZrsXd6t7rctofbZ4vEkLqOGdce8lVA/Ux5eZXr+pDvSjJapDfOv916IKnZ9w
+	 YXt48orjyBhjtohWO21R48LANwJohw6fLXE+bwwxwzW8R3rHZE7RjHt1pGEkov6tRXQ4j
+	 Ns2+b8sQOSOTUYXSKh50vjNBw6hiyvAvJnMpoMC1evekLtmRWxFL9Xod6s3Vtf1Z1ORcn
+	 3s7SoAiG6D9nnElcpuK6Ag/fEU9sBXoT2K73VuiOVOOr7j6p0vw0hJ4g25KtrDjv1x+nE
+	 5+E+SC3FGunml8flPK/Ma1vvOfuQYYYVtAB+j7ChQt86u5B1G5ki+LsBuqmdBqyH0Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHAdDToY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mtWKlM+q;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3973606A33C;
-	Tue,  8 Dec 2026 17:52:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6434C606A31D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 17:54:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6434C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHAdDToY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52BF1F00A07;
-	Tue,  8 Dec 2026 17:52:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796752331;
-	bh=7M5KUpn0TqzeacM290sLtAmJxDBa8pBtW13hVQqDopE=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=VHAdDToY3uXHEYYjFfzqwTZLu92fCd44N8mUSiB/g+1spslI1D6vBYMzr6oQdodp0
-	 qQmiEf5yMR3qmHDJG4Qna/xMkjhnjzZOXESvRvBQrIp/PDYW5IE/CmkkY3dWAEht2r
-	 Lllcx9/jDDQ0L8Cqe/fUn+4nDVSlOV5shViCVWSRAko0hxRdb6U96cWL6qA4Kazl/E
-	 Es+z3sekRSdr1xK2tACye+2V3cf8xZCq5H7gOEHH5BYkGVdjvUSCId/LMNLSZ4Kgbd
-	 w6QCsjR5GVHEPF6Nz99xzhxju1/0FX+01hYIuAhZkrvsuncalifom/rmkVaVOo+atL
-	 qhW4H0xdx7Wyw==
-Received: from stl-compute-05.internal (stl-compute-05.internal [10.204.2.69])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 454CD780043;
-	Tue,  8 Dec 2026 12:52:10 -0500 (EST)
-Received: from stl-imap-11 ([10.204.2.102])
-  by stl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 12:52:10 -0500
-X-ME-Sender: <xms:yUMYawNXZznu9Ft77UAvcua9A13enN5OI8rC5MopZk_P9MRdRaxDNQ>
-    <xme:yUMYaxySf_UuZbBeKdRTfZWOKchp7rH5WoqgVwr9hm9jA8vlOFg2ZHPacWJqIlsXA
-    neR-DKcYYvMSnDw6hWV2SgoZZ4U7V1oR67IVLMForQD1Xw8RcAs0hFm>
-X-ME-Proxy-Cause: dmFkZTG4Ue134wv4l5ltwuTO3b6An0lt/1f7/FpgWoGHoOjA7hS7GDe5Co4zc4NkYvEK2C
-    Ma4/UaUcmPWFzGylBR68xiLpdlpljlB3YFEQGCOzk6LLXhquQoIs/mHlWouNNaZ5AoSFNH
-    bUkoUMa83n0M3B44ieF44gDc0oHtNpTYyzkXOeNZhkqFZvJBxpy65kAjODH02hF5MBtWq9
-    c73Rdz081/J6iABPs+DR3AqbmdbErFUIQslKTj5WO7x/RtwDnYX3fFFVip+ye+VYG2ROpi
-    d6n1pRhG7l0F7AgwMdz0mvgfjZgxPN7A9FQOxz0L3D2ZFr3EYxefkePadi4B/BLKNhMjcV
-    pWNJ3J4SdZR5nBJ3Z0Gjir2sWPPARjMDwGvofBjNNJc77er+C+nUoeV8PKAlb4XS8x7aeP
-    2f2CwDyGqkFoNRGxDyuhf7eeDj76vlxzvFNTBiztSqJAII+WB71eheTNy5r6sDB0l/DzSG
-    3ayNsNbQZAqccZdcFy7fdHTrxd3vgR9m/U0bDij+OSXf/m/8sPIowKzupkPYxvJ55drg3R
-    IWGF0hrcgSUMxN6Ima1X4kjZhPKQsfNNAvHym1XQul4xHrtURjCzxfkeNP1bru7QnO4A7q
-    SF0n2BIjfbZpv5nl2AGU154JIKgk/Apa7cjiBMrQwY49ANWdHxXIgLZLW4Lg
-X-ME-Proxy: <xmx:ykMYa5uAVufduJrLGjpYM3HFMcmhiMTfsgWPZzS5FXJHoBMJAyLs-Q>
-    <xmx:ykMYa03OZfgRzR_ysDmfSi9ljOLfJeZIcR0Dy-2HzhgjHW2cj_jrjw>
-    <xmx:ykMYa3VfEgNU01zO8oN1AHNNJ2I3vD4mP1NXaKrtw0N-nY-u8cee5Q>
-    <xmx:ykMYa6sl3M1wyt3_xVlSjJqrnmkDsuHED6vBLOAMGOhnCoGD-lVP4g>
-    <xmx:ykMYayzwEMnBv53AcnhoDxU02x5GqDycLBZLSIXf88hjznjLzH8E1xWc>
-Feedback-ID: i927946fb:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id E067419C0073; Tue,  8 Dec 2026 12:52:09 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mtWKlM+q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796752479;
+	bh=5cLtMVGjEkVYzvsluBPVCV9CF2LH15KKdohlT8A9Es4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=mtWKlM+q6y6xkXSPx8uKxGsVXUHYFvEr6cMqTTx9m7POxQOIgbjg1auLZoen49olo
+	 uOTWvWw6T0E38kvJIxnTTv4kMJx/OfulSFWKL6cqcaxXDYK2aAOa/eqnjaqZyE1Nxl
+	 uShzCHqFBWKpjmdwpALVgCGMB/SQBNM/yhZF0rsn3/1KLBunSTVlkB7oRq8OXUmOjj
+	 FoPxeDDdnnn2QockYHpV4S05v6MuzX3eADB2E5Mb6bqjhNM3CxD+Kxac2X4GYUIpQc
+	 5svsbOEjdAiYhIxlQNPrIOSgPD+dumiMmVhcg2qbASA9PpL0oBQVfDODW5QipGjpgE
+	 5aq/Z4NqQ9p3w==
+Received: from hermes-devbox.localdomain (unknown [100.64.1.183])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbeckett)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 0B7E417E005A;
+	Tue, 08 Dec 2026 18:54:38 +0100 (CET)
+From: Bob Beckett <bob.beckett@collabora.com>
+To: Luka Gejak <luka.gejak@linux.dev>
+Cc: Bob Beckett <bob.beckett@collabora.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
+	Po-Hao Huang <phhuang@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	matthew.leach@collabora.com,
+	kernel@collabora.com,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH rtw-next 2/3] wifi: rtw88: drop hardware-decrypted frames with an implausible CCMP PN
+Date: Tue,  8 Dec 2026 17:54:14 +0000
+Message-ID: <20261208175418.1256749-1-bob.beckett@collabora.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <179633181691.103641.17577380604716783416.rtw88-pn-guard-v1-2-reply@linux.dev>
+References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com> <20261203-bob-rtw-next-pn-guard-v1-2-49f5fb2b7473@collabora.com> <179633181691.103641.17577380604716783416.rtw88-pn-guard-v1-2-reply@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -77,58 +74,23 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 18:51:49 +0100
-From: "Leon Romanovsky" <leon@kernel.org>
-To: "Johan Hovold" <johan@kernel.org>
-Cc: "Johannes Berg" <johannes@sipsolutions.net>,
- "Marcel Holtmann" <marcel@holtmann.org>,
- "Luiz Augusto von Dentz" <luiz.dentz@gmail.com>,
- "Chris Lu" <chris.lu@mediatek.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Mans Rullgard" <mans@mansr.com>, "Dan Williams" <djbw@kernel.org>,
- "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
- "Alexander Duyck" <alexander.h.duyck@linux.intel.com>,
- "Bart Van Assche" <bvanassche@acm.org>, "Lukas Wunner" <lukas@wunner.de>,
- "Alan Stern" <stern@rowland.harvard.edu>, "Jaroslav Kysela" <perex@perex.cz>,
- "Takashi Iwai" <tiwai@suse.com>, "Cornelia Huck" <cornelia.huck@de.ibm.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, "Andrew Morton" <akpm@osdl.org>,
- "Jeff Garzik" <jeff@garzik.org>, "Nipun Gupta" <nipun.gupta@amd.com>,
- "Nikhil Agarwal" <nikhil.agarwal@amd.com>,
- "Pieter Jansen van Vuuren" <pieter.jansen-van-vuuren@amd.com>,
- "Danilo Krummrich" <dakr@kernel.org>,
- "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
- linux-wireless@vger.kernel.org,
- "Luiz Augusto von Dentz" <luiz.von.dentz@intel.com>,
- linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
- "Greg Kroah-Hartman" <gregkh@suse.de>, linux-sound@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
- driver-core@lists.linux.dev, linux-input@vger.kernel.org,
- "Takashi Iwai" <tiwai@suse.de>
-Message-Id: <7a825840-393a-45aa-92bd-6545560046ec@app.fastmail.com>
-In-Reply-To: <axgr98eF__O2vcL5@hovoldconsulting.com>
-References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
- <axgr98eF__O2vcL5@hovoldconsulting.com>
-Subject: Re: [PATCH 00/19] USB and other fixes from device trust series
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Hi Luka,
 
-
-On Tue, Dec 8, 2026, at 17:10, Johan Hovold wrote:
-> On Tue, Dec 08, 2026 at 06:01:10PM +0200, Leon Romanovsky wrote:
->> This is subset of the fixes collected and two changes
->> during development of driver trust functionality in
->> driver core [1].
+On Thu, Dec 03, 2026 at 10:03:48PM +0100, Luka Gejak wrote:
+> I think this ends up tracking only the most recent client on an rtw88
+> AP. When a second client gets its key, its address goes into the
+> pairwise slot, so frames from the first client start skipping the
+> guard even though its key is still in the CAM.
 >
-> You seem to just have ignored my feedback on v5:
->
-> 	https://lore.kernel.org/all/axZnukR7a9XCpXm5@hovoldconsulting.com/
-> 	https://lore.kernel.org/all/axZqQY8bMV_-exyY@hovoldconsulting.com/
->
-> Please address that.
+> There can also be two GTKs in the CAM during a rekey, and both would
+> be checked against the same PN. Could we keep the guard state with
+> each key?
 
-I'm traveling now and missed that.
+Agreed, thanks. In v2 the guard keeps its state per key, in the CAM entry
+the key occupies: seeded when the key is written and cleared with the
+entry, so a key change only resets its own state. Group frames find their
+key by the CCMP key ID, pairwise frames by the transmitter address.
 
->
-> Johan
+Bob
