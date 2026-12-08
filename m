@@ -1,47 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796749680;
-	b=VfF4jSuPDGVRqV3Z2JBaYkoRjS4nCe5iViZb5o019Au26PqGa+EfYSORkFcPxsF8st9N
-	 941Q7lOZlv2zi71Pza+vIzXHKLS+On319OlzmC62uePeJqDV4fA49fGuZJuBWmot+mfoo
-	 vwsajuVrNwmuyz/okGEVwiZzzkHzN/kTMI///3OPWu5dEwr5yk8IoTTpmvIIJvPNdWyXT
-	 rTspVAKINRqXbTkwph9RiJ2CdHUihdRiWDXdZ7yfDo/56UcRTaWw9pfX6A5cJSbMcQaLS
-	 LLC733EJdCN6h0bT+nGVW7EYprYzN4K144FY5pUm84rEURfkhT368dQfXoxQE1/y0IA==
+	t=1796750042;
+	b=3ljCKa+02CxS1tO7WxjlJDnnBCzhOECMUrMHrvxYiwSLWxBY76gkDN0ai8HyKXWI45wj
+	 FFJYozAU1NqGQwLORiWNJrdA0jZwF22TX7LVR5qIBX0UNvvxz5yiS6/hyOnFrelDnBp5e
+	 Kfc6H5Ihi6STEitPB/thA9HBTkMkNvQpK/JfIZO1O0oCdNBkx7TyeanqVq21KvgggqNej
+	 PVSuGKjYY1tGx6WThJu/QVaA/04eb4xq34UADZE/ELsXOqK3dXQvtz/LDpEJ5dKJOOYwi
+	 OJA+QdeR95+JOFksEGGBFrIFt94CpZk+dojLJomO4u9n0bU7ij0y+kigxDEOUUek8Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796749680;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KISssyyealj0juZ2kQxFETjkhMlBXGaKMU3p1fZMkOw=;
-	b=O257xsTOOKLX126c5esiElJpa9lO7xXpeH80UUxKqweMxEwFGQHLvipIp4klcgB2qPGm
-	 fGSgghguE/o9MqdkZCdIzEIV0shHtq7EinIxXkqiMOOmHuKzl/gleXG0I4xDHqW5VVkj2
-	 4RiLm+VPYfRO907RvqsWt0acSFDlIXwYz/dXRMczz7Ls61TmD6QO6km7g5oTHEib+9DLP
-	 1aB/M0MllO2Cr/PE+7z9MxmtCFMTzycEJBTaGK0Ndkx1/LdlBbCK5EyMKDdQb6GjWWjY0
-	 YlqS1JvrXlsFHBs4aJxfO4kMGpgECydBTQLYlM3bBZ3gwSg6RpmyQ9w+Z0lPCDpW4JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796750042;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=H4tyjD1RIKDNI4kDJ0uniETQf3pZsV6F0sPU7tgCCXA=;
+	b=e1v5W41KkxZrTAUkqgr5qIEvusHFElmP/Am+IxMIroe0hnyb887/OS5ijna3JrbLXehz
+	 KWichVJGDpLqy8Yx9nXtrFWmzaXAIQ00/f0ySyXIf8TwsuDYs915nQANbiy4kA1qAG1DP
+	 gHBdT6Rr7he5iOhjf7OSmWZnMLmfOuPdVfcY7f+XlQuPwudx2MA8oIZoyDrvXm5KPli6d
+	 SKDVjIt9Z+RN9QqrsD7ix44eqYFGHikHC3RQ0mqJm/L91GPF9R42qbbgZCaQGovyRby/d
+	 JPYK7ULN1PjTmkUIfddj31TFVLE+bDYFB3EiBltRMuRjBnyY46XXEC0j9elGNJAuuRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz8uGjnR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=yTSOwXRq;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6AF606A32D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 17:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978D5606A684;
+	Tue,  8 Dec 2026 17:14:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 978D5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cz8uGjnR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125EC1F0092B;
-	Tue,  8 Dec 2026 17:08:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796749680;
-	bh=KISssyyealj0juZ2kQxFETjkhMlBXGaKMU3p1fZMkOw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=cz8uGjnRnlA90zeZEInFhtVQR7WD+aO55ALoFsWXDniE7fC0z1w6JUPlxe0wL9B03
-	 feRzifHWymqXLBgyxEt8c4fNBFQpuIRje8TqbPGgB3rBNGx1MtqccRWWT5zYr5QHo3
-	 93jOoM9lHLdFZzuuN0eYMLKoAhFHxcqgf9fvEdBdvZpFcV6XM8kv0c02P4fAGJaKQM
-	 7hdyKFZk2yFVzWS0EC3yDvM5juv/i3MSdCk3B6kY9Rq2X+ynBxUzG/GpVw9kL2yKtY
-	 W7ls0A5Y+ShG13u7w3XMFd05fhcYSoTMzhJ5cqgFlLH9TyVMaNW7OsPLWoHD0uMq9Y
-	 GSPKShNCSOedw==
-Message-ID: <73bb26c1-dca1-491b-b53c-caa005f9bb71@kernel.org>
-Date: Tue, 8 Dec 2026 09:07:59 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=yTSOwXRq
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 2C740534030F;
+	Tue, 08 Dec 2026 18:13:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1796750033;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=H4tyjD1RIKDNI4kDJ0uniETQf3pZsV6F0sPU7tgCCXA=;
+	b=yTSOwXRqzLXHKuAOzko/9hGC+Seh9fJcNWX2vSUqBQbNZk9GJFc2/apjPdgD6dKfHv78mB
+	CxTkoqAJlZckNrizSl4/6QRpX7plCUhwmkInYkhMhUGE/RM8Xe4i94yUFTLRXQ38QdO+ys
+	zSWyHVBSYsdufbIstSTu9iBrXOTvFhY=
+Message-ID: <07b8af3b-53f5-4ad1-a9c8-f87ae90ac188@ixit.cz>
+Date: Tue, 8 Dec 2026 18:13:52 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -52,57 +61,96 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
-To: Chaitanya Tata <chaitanya.mgit@gmail.com>,
- Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Jeff Johnson <jjohnson@kernel.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>, ath10k@lists.infradead.org,
- linux-wireless@vger.kernel.org, Felix Fietkau <nbd@nbd.name>
-References: <gmail-patch-mxdgikns.j83zarqvktvr@linux-foundation.org>
- <20261208163709.645211-1-chaitanya.mgit@gmail.com>
-From: Jeff Johnson <jjohnson@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261208163709.645211-1-chaitanya.mgit@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH ath-next 1/3] wifi: ath10k: set the PMF peer flag on
+ WCN3990
+To: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Conn O'Griofa <connogriofa@gmail.com>, Jeff Johnson
+ <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
+ ath10k@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Fabricio Akio <fabricioakio@gmail.com>,
+ Aleksei Kharlamov <aleksei.kharlamov@gmx.de>
+References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
+ <20261016-ath10k-series-v1-send-v1-1-c847697b3558@nagashi.ma>
+ <CAFEp6-2xY_gM=FRUp3R30TZ-NgT=-eYnyz_BPE0vxEenv+202w@mail.gmail.com>
+ <CACB3TCKq--tdL6j+uGR_dxGdy-gHxQhY8p0h6xxqi_4Fd3VEOQ@mail.gmail.com>
+ <c45bdcae-63da-4552-9e35-59ec6a71621a@gmail.com>
+ <CAFEp6-36Fc15uDWSR=v+xCMhERbkhggZOBoEFTF7pAcRLz_vFw@mail.gmail.com>
+ <CACB3TC+NVYPbNKeOu9aAnRaCUTTon4PAO+kp_QbLqL6qd37aeA@mail.gmail.com>
+ <CAFEp6-0AJ3uGn0pR7y7+PLhjf6AMYb2aBvPpq9J3QFRk9XJv1Q@mail.gmail.com>
+ <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
+ 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
+ lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
+ 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
+ dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
+ F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
+ NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
+ 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
+ AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
+ k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
+ ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
+ AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
+ AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
+ afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
+ loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
+ jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
+ ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
+ VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
+ W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
+ zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
+ QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
+ UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
+ zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
+ 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
+ IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
+ jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
+ FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
+ aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
+ NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
+ AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
+ hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
+ rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
+ qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
+ 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
+ 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
+ 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
+ NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
+ GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
+ yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
+ zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
+ fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
+ ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
+In-Reply-To: <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/8/2026 8:37 AM, Chaitanya Tata wrote:
-> On Mon, Dec 07, 2026 at 08:00:27AM -0800, Linus Torvalds wrote:
->> What apparently happens is that the firmware restart resets a wifi mac
->> sequence number, and as a result the AP will no longer talk to the
->> machine because the sequence number has jumped to the past.  End result:
->> everything _looks_ fine after the firmware restart, but no actual
->> traffic goes through.
-
-[most of the reply omitted]
-
->  - ath10k leaves data-frame CCMP PN generation to the firmware (only
->    IEEE80211_KEY_FLAG_GENERATE_IV_MGMT is set), and both install-key
->    paths, WMI and WMI-TLV, send key_tsc_counter as zero. If any ath10k
->    firmware restarts its TX PN, the AP drops everything as replays
->    until the PN passes the old one, i.e. until reconnect or rekey on
->    any long-lived association. I can't tell from outside whether
->    QCA6174 firmware keeps its PN. Someone with the hardware could
->    check the AP's replay counter (keys/*/replays in debugfs on a
->    mac80211 AP) after "echo hard > .../ath10k/simulate_fw_crash".
+On 03/11/2026 17:44, Nagashima, Shunsuke wrote:
+> Hi Loic,
 > 
-> Neither depends on the chip. For comparison, ath12k disconnects STA
-> vdevs unconditionally on restart (the comment there cites the PN
-> mismatch), ath11k does it when support_fw_mac_sequence is set, and
-> iwlwifi only when restoring its firmware state fails. In ath10k the
-> list got WCN3990 in 2c3fc50591ff, which also has QCA6174 hw3.2 in its
-> Tested-on lines, and nothing else until now.
+> On Tue, Nov 3, 2026 at 2:46 PM Loic Poulain wrote:
+>> If Linux-firmware ships 01387, someone will need to confirm that the
+>> MFP capability addition works with that specific firmware version. For
+>> QCM2290, I can probably test it myself and provide a Tested-by tag if
+>> you can describe the expected testing procedure.
+>>
+>> Yes, to Jeff.
 > 
+> Thanks. Then I'll start with the qcm2290 file only, and leave the
+> shared 01387 file until someone can test it on a db845c or an axolotl.
+> Note that qrb4210/firmware-5.bin is a link to the qcm2290 file, so the
+> change covers both.
 
-The PN reset is indeed the issue here. I'm not sure why the nerd knob wasn't
-set for that hardware version.
+Your patchset is applied on sdm845-next [1], in meantime I tested Pixel 3, SHIFT 
+6MQ, OnePlus 6 / 6T. I guess we can assume it's safe to enable across the sdm845 
+grade HW.
 
-> If Jeff agrees, I'm happy to send the follow-up you suggested: delete
-> the hw_restart_disconnect test in ath10k_reconfig_complete() (and the
-> hw_params flag), so every ath10k STA vdev reconnects after a restart.
-The Qualcomm team responsible for mobile connectivity concurs that this is the
-best approach, so I welcome your patch. The router functionality is mainly
-supported by OpenWrt, so cc'ed Felix to see if there are problems with this
-approach from their side.
+David
 
-/jeff
+
+[1] https://codeberg.org/sdm845/linux
+
+[...]
