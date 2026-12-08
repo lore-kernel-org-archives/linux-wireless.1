@@ -1,118 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751783;
-	b=LEpupWrcvdWPZ1k8fUzDvUV5Nm7cjDFpvX4JTjKAP2SAZJkmfjLvSpq7FO4HGds+LI1V
-	 3OY8ywLCvbU/RwmSHU5jPuQ99iEyiOjw6X70qkuXQGfkpLysQMSYnJU5GxEZ+L2uzCF/m
-	 ceBP7ZumBw7m69mmQmT7KhUgweeNqnn9FfytqetW1qo1E8qZWtDroGmGtAz67QR4EI56C
-	 5UwPk8qm724nmkpjmt7AG094ExcdOO07Qe/KtfGEu9Stn1Cfm/2OHiwR9iqepAlFubxcs
-	 /s7ZBs0rOt9e1O1BHneIfbjO81CdoZALnN2BgXmattKFdUUTeoThIeZYLFLNxTHkD4Q==
+	t=1796752331;
+	b=EKClmvEIUKNpsvjuzu0EvDqjY3aiqTDwRFEucYn0Pm9H44zooViS5AGEwDxD9Es2XjBl
+	 0HWZQ8dQXQCwhmMqs5tS3qmpVY4TcVJFG7ljvysu0dfDK64n/76TsJRQlIhpFy2xI7ni5
+	 sAKDSIlhZck4nNKADPp5w5X37PNFbPk18Bop1kahWlhfJBHAWC/KKCy6+NmDdYOaLCiRV
+	 F/HtecRM2laF3Bd4IGWmvwONTi9b+MhU6+kDlnnLiXZUh6VmsGes86SmzilYhwWYe6PH5
+	 frhFfFtTDt+lap2iVhAQsvniHNRS/RyqlUA+ZsAlt4FF56DrzxHh9sAh1akPnkCGRtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751783;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:In-Reply-To:References:
-	 Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=vhIX0EB8/8Bj1yvvE2ZhuZ2AKoCn++MKnv3HcW9t4LU=;
-	b=D/CLF9GBSI4/GCGwsqQGlWCH9//plfGrArh7uhMG8V40BPDlW5rJyyRLBYxIOQy6bhmj
-	 tJrUUuOl3vONVxiXBhIBMmFRoKVnugD5zw6P5G2k/qlIQ92alf+BjaBM69bxNO4zWjbcR
-	 CcN8ewpDwCLtWyImwEwYiWxvoD2rEUnLdwQcr+PFw2dX0GjhQzNyXkKMbOK0z564rH4vm
-	 JpOOWyzORu1phbo63DcOrUohWy/ijHYSg/FMtvbzh6Eh/O6Upbj4i/ob46uD2UCWCMkw8
-	 gxmqrd66e36qfGG3saBJxS7Ha05wnQaO+re4yaH8gtfk0YD/mFQdY0vEBO+c6UrESkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752331;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=7M5KUpn0TqzeacM290sLtAmJxDBa8pBtW13hVQqDopE=;
+	b=hri3JUAQ2J0RHgJ3fsPeZnAFw19ORu9jRgGeMfkJJI8Mg4wYILkZKOaLfzSwtyGf0dQt
+	 pmI6ak85B29EBgd4EZE+ssBbkFJDikccQW0440fK+G2+TOd8Kfyn0u7PI7CjrWvRznV8o
+	 RcaUtaSQC/jgnoErc1DM0NAmDOno2Epb5qk/RVmjUg+nyTIJ4ipyTWFBR0CP2mUiSnaGf
+	 TslaR+5Cx3GHMjYeW6b2RK2T9TD5e1TYxOIZHK3UIlYK8YApIGCsXggK5aZ6bT69uH8lf
+	 IkLKjYlaOU3PCAJlbf1yVxoRejmW9oeDkkZ+GFJ5AK7O8vb2AVmsBjE5M8N8f9xUAzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JyBxOeb4;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dNQpLBt7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHAdDToY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A3D7606A31D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 17:43:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A3D7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3973606A33C;
+	Tue,  8 Dec 2026 17:52:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JyBxOeb4;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dNQpLBt7
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8HLOFN3394467
-	for <linux-wireless@vger.kernel.org>; Tue, 8 Dec 2026 17:43:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	vhIX0EB8/8Bj1yvvE2ZhuZ2AKoCn++MKnv3HcW9t4LU=; b=JyBxOeb4m1JwyCTl
-	IONrl6m9/+ep3u2yAVzZ1f+2gQXu6RG6cpuFQO+eDkoOgXdfuAzXydo9KLMCN8T3
-	CvpkGfXWrD5JuKkWLlRqh0V+kCjIlhRV6bMxGa/luRe9w8ZiQFXbgyL8fV3TUb23
-	nkCoDCXvJxVbdAFHvNEXLZ5opWiiEhhzv+SPuqyc2HSOjXpa+3RG8TY9XiiSAqPf
-	OFZTHmsD6YDFmbPIWQFuBZKBYFiz96+W3cgcPy0a6It63XU5bokhSurkLxrNRkVm
-	6QJ3/mpqEOwE4+OniHePOAY1jftwkET5mvv5Bu8+YyJTlBOZjHDraGnG9WS6m+kT
-	MRXiwQ==
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4je4hcve93-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 17:43:01 +0000 (GMT)
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71aca016fdcso3139eaf.0
-        for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 09:43:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796751781; x=1797356581; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vhIX0EB8/8Bj1yvvE2ZhuZ2AKoCn++MKnv3HcW9t4LU=;
-        b=dNQpLBt7ixYztmhZ/0OHPy5NijdY2iTXXph8GvuWJmpr05aBeKNvz4PjAO7b7o7KnV
-         uToGx76UguFMW03ncv1N/D3/c1DLjvRbFzCQzO2qvoSLuf1xXg9ruZ/Ay0J1U83AQkXQ
-         jbX/NA4kSUv4ltTRuL6FTpjwLUh+5NPXXAXQoQaTp2L8qGA2QezxXEOBBDrwyFN2PX6V
-         siRmXbVMP3MRkqRp/hz81lvGQneViztVL0Gb2V48upfsx+qwvssq9Ne+l2Dj+apNVMoL
-         iZoRfZHO9FAsIimsoU5/DrR29z5vKk9GERuOvmaTvKHDvzxPjY/Y63IP1ztzlvXVB2D+
-         6uAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751781; x=1797356581;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vhIX0EB8/8Bj1yvvE2ZhuZ2AKoCn++MKnv3HcW9t4LU=;
-        b=St8f+T8RcApreY6wYUhiwa1eXeqdDGNDVLs1vvhyLxVWd86aTWdVi9Efvce7EswoM/
-         CF6cq8AN1qOHRQ9O+mYDRaPjP/o9lwW6IB6hq16r9iBMZQFh1BIETXBWJscF9qxgchZj
-         4AeSV11aXkMHYWW1aJeabZn45JY9f/LdG7EH19dC2wQKnzmdxmEB1r08HuLrUW8PiVtW
-         vplkfRKKkdHlTBzJ+36bghy0qV7i0MU6ioCMa34pppqpn5AUII13h9N6KwDOHmhH3UbX
-         VKsy5u6W+IcjTwGQ0X0mF4mAbRnUeHPn9YqehIGjm8GTVKvTCKJI6fbc3YoednOVIufT
-         JUXA==
-X-Gm-Message-State: APuU4Z9u6gnCDDS6enu61z9uwbkvaQTaZ5xuiwUUy6Z2YImrYaHUtKrS
-	ACnqdyTMN6NyOzfwNZemt8Z28JbB6AWNICUBBwwLCQ7n9ELAZD5YCaeWbzFmPyoM5AyuipEoXOG
-	ldlg3jGZIU/IcdcobfXEVIPghXBAUV5CqDhXnJSi3YBLDkswVkDgLzehNQ1E8nUt1q8ei8g==
-X-Gm-Gg: AZFdTZeyz3F28W9rzw3DQfRDk7fHO1HUhcsCPVFUs0J7xCcEUTNkW7u5gxRMXN8P6AD
-	mHHdm06SX63tYBq19PeBuIdGtsAIuJN78u9cZBaK8v+O0h6pN+VhNkahsPEaDNvXMB7DY6NlVAd
-	fK37ZUtrUra7LF5MYwlMt+qtyvgZN04/ey8X6tjMX0euzS4NCuUuIGV1annTcJBvwROjoGIyjPy
-	Hv69iGfs7aBlm7k8PBolXgkUQ8qUM/gBrcKNoBzIOpTQcOD7kXIyHRggwq94pglUnkobLeeO6D7
-	tCSQ8D49RGsi6OZ5GBZfY6i6cLygvpOeEKmaA2koSreq8u5CkLefyligUqRKiINJZraPbjQ0ZVs
-	W7kF9RHxGWnket4o+A4XtCr5h4nbk0MZ9lmTjUP8VRNG2WlAWm44lFcH1xLqUeQsnTejWRq/hYP
-	atIDrW73taCGYSWObhzVx9Ij2777tM
-X-Received: by 2002:a05:6820:1518:b0:71a:f583:67c7 with SMTP id 006d021491bc7-71c299fb1b3mr284449eaf.38.1796751781194;
-        Tue, 08 Dec 2026 09:43:01 -0800 (PST)
-X-Received: by 2002:a05:6820:1518:b0:71a:f583:67c7 with SMTP id 006d021491bc7-71c299fb1b3mr284428eaf.38.1796751780598;
-        Tue, 08 Dec 2026 09:43:00 -0800 (PST)
-Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f8331ff6sm14699522a34.22.2026.12.08.09.42.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 09:43:00 -0800 (PST)
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-To: ath12k@lists.infradead.org,
-        Maharaja Kennadyrajan <maharaja.kennadyrajan@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org,
-        Nagarajan Maran <nagarajan.maran@oss.qualcomm.com>
-In-Reply-To: <20261021173318.1935569-1-maharaja.kennadyrajan@oss.qualcomm.com>
-References: <20261021173318.1935569-1-maharaja.kennadyrajan@oss.qualcomm.com>
-Subject: Re: [PATCH ath-next] wifi: ath12k: move arsta grouping from
- rhashtable to per-radio hashtable
-Message-Id: <179675177962.323735.433383612255342118.b4-ty@b4>
-Date: Tue, 08 Dec 2026 09:42:59 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VHAdDToY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52BF1F00A07;
+	Tue,  8 Dec 2026 17:52:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796752331;
+	bh=7M5KUpn0TqzeacM290sLtAmJxDBa8pBtW13hVQqDopE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=VHAdDToY3uXHEYYjFfzqwTZLu92fCd44N8mUSiB/g+1spslI1D6vBYMzr6oQdodp0
+	 qQmiEf5yMR3qmHDJG4Qna/xMkjhnjzZOXESvRvBQrIp/PDYW5IE/CmkkY3dWAEht2r
+	 Lllcx9/jDDQ0L8Cqe/fUn+4nDVSlOV5shViCVWSRAko0hxRdb6U96cWL6qA4Kazl/E
+	 Es+z3sekRSdr1xK2tACye+2V3cf8xZCq5H7gOEHH5BYkGVdjvUSCId/LMNLSZ4Kgbd
+	 w6QCsjR5GVHEPF6Nz99xzhxju1/0FX+01hYIuAhZkrvsuncalifom/rmkVaVOo+atL
+	 qhW4H0xdx7Wyw==
+Received: from stl-compute-05.internal (stl-compute-05.internal [10.204.2.69])
+	by mailfauth.stl.internal (Postfix) with ESMTP id 454CD780043;
+	Tue,  8 Dec 2026 12:52:10 -0500 (EST)
+Received: from stl-imap-11 ([10.204.2.102])
+  by stl-compute-05.internal (MEProxy); Tue, 08 Dec 2026 12:52:10 -0500
+X-ME-Sender: <xms:yUMYawNXZznu9Ft77UAvcua9A13enN5OI8rC5MopZk_P9MRdRaxDNQ>
+    <xme:yUMYaxySf_UuZbBeKdRTfZWOKchp7rH5WoqgVwr9hm9jA8vlOFg2ZHPacWJqIlsXA
+    neR-DKcYYvMSnDw6hWV2SgoZZ4U7V1oR67IVLMForQD1Xw8RcAs0hFm>
+X-ME-Proxy-Cause: dmFkZTG4Ue134wv4l5ltwuTO3b6An0lt/1f7/FpgWoGHoOjA7hS7GDe5Co4zc4NkYvEK2C
+    Ma4/UaUcmPWFzGylBR68xiLpdlpljlB3YFEQGCOzk6LLXhquQoIs/mHlWouNNaZ5AoSFNH
+    bUkoUMa83n0M3B44ieF44gDc0oHtNpTYyzkXOeNZhkqFZvJBxpy65kAjODH02hF5MBtWq9
+    c73Rdz081/J6iABPs+DR3AqbmdbErFUIQslKTj5WO7x/RtwDnYX3fFFVip+ye+VYG2ROpi
+    d6n1pRhG7l0F7AgwMdz0mvgfjZgxPN7A9FQOxz0L3D2ZFr3EYxefkePadi4B/BLKNhMjcV
+    pWNJ3J4SdZR5nBJ3Z0Gjir2sWPPARjMDwGvofBjNNJc77er+C+nUoeV8PKAlb4XS8x7aeP
+    2f2CwDyGqkFoNRGxDyuhf7eeDj76vlxzvFNTBiztSqJAII+WB71eheTNy5r6sDB0l/DzSG
+    3ayNsNbQZAqccZdcFy7fdHTrxd3vgR9m/U0bDij+OSXf/m/8sPIowKzupkPYxvJ55drg3R
+    IWGF0hrcgSUMxN6Ima1X4kjZhPKQsfNNAvHym1XQul4xHrtURjCzxfkeNP1bru7QnO4A7q
+    SF0n2BIjfbZpv5nl2AGU154JIKgk/Apa7cjiBMrQwY49ANWdHxXIgLZLW4Lg
+X-ME-Proxy: <xmx:ykMYa5uAVufduJrLGjpYM3HFMcmhiMTfsgWPZzS5FXJHoBMJAyLs-Q>
+    <xmx:ykMYa03OZfgRzR_ysDmfSi9ljOLfJeZIcR0Dy-2HzhgjHW2cj_jrjw>
+    <xmx:ykMYa3VfEgNU01zO8oN1AHNNJ2I3vD4mP1NXaKrtw0N-nY-u8cee5Q>
+    <xmx:ykMYa6sl3M1wyt3_xVlSjJqrnmkDsuHED6vBLOAMGOhnCoGD-lVP4g>
+    <xmx:ykMYayzwEMnBv53AcnhoDxU02x5GqDycLBZLSIXf88hjznjLzH8E1xWc>
+Feedback-ID: i927946fb:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id E067419C0073; Tue,  8 Dec 2026 12:52:09 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -122,59 +77,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Date: Tue, 08 Dec 2026 18:51:49 +0100
+From: "Leon Romanovsky" <leon@kernel.org>
+To: "Johan Hovold" <johan@kernel.org>
+Cc: "Johannes Berg" <johannes@sipsolutions.net>,
+ "Marcel Holtmann" <marcel@holtmann.org>,
+ "Luiz Augusto von Dentz" <luiz.dentz@gmail.com>,
+ "Chris Lu" <chris.lu@mediatek.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Mans Rullgard" <mans@mansr.com>, "Dan Williams" <djbw@kernel.org>,
+ "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+ "Alexander Duyck" <alexander.h.duyck@linux.intel.com>,
+ "Bart Van Assche" <bvanassche@acm.org>, "Lukas Wunner" <lukas@wunner.de>,
+ "Alan Stern" <stern@rowland.harvard.edu>, "Jaroslav Kysela" <perex@perex.cz>,
+ "Takashi Iwai" <tiwai@suse.com>, "Cornelia Huck" <cornelia.huck@de.ibm.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, "Andrew Morton" <akpm@osdl.org>,
+ "Jeff Garzik" <jeff@garzik.org>, "Nipun Gupta" <nipun.gupta@amd.com>,
+ "Nikhil Agarwal" <nikhil.agarwal@amd.com>,
+ "Pieter Jansen van Vuuren" <pieter.jansen-van-vuuren@amd.com>,
+ "Danilo Krummrich" <dakr@kernel.org>,
+ "Dmitry Torokhov" <dmitry.torokhov@gmail.com>,
+ linux-wireless@vger.kernel.org,
+ "Luiz Augusto von Dentz" <luiz.von.dentz@intel.com>,
+ linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+ "Greg Kroah-Hartman" <gregkh@suse.de>, linux-sound@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+ "Takashi Iwai" <tiwai@suse.de>
+Message-Id: <7a825840-393a-45aa-92bd-6545560046ec@app.fastmail.com>
+In-Reply-To: <axgr98eF__O2vcL5@hovoldconsulting.com>
+References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+ <axgr98eF__O2vcL5@hovoldconsulting.com>
+Subject: Re: [PATCH 00/19] USB and other fixes from device trust series
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Authority-Analysis: v=2.4 cv=VeFir1p9 c=1 sm=1 tr=0 ts=6b1841a6 cx=c_pps
- a=V4L7fE8DliODT/OoDI2WOg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=az_fyQQ7KOxavkKFrYEA:9 a=QEXdDO2ut3YA:10
- a=WZGXeFmKUf7gPmL3hEjn:22
-X-Proofpoint-ORIG-GUID: SoYsfhQcFocbSMFwOm0DdZ2mWMz7Ny_8
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA2MyBTYWx0ZWRfX4bXvznuONZIW
- TcXs01dUF0mKX9jQn7CSUc7RqBXuepR4R0uML/Oqh3oHfSDZ4HWgJpFrg/Kn4qwtjaPijROESQV
- ACtjXPDCzL0/ontmQF+XGSYqh2LjTAZhO3LrQJp3+cJLbPgdkfA/YGWBYkIwTdh6CwTy/+LcN1U
- k6qxwS2V/lGNcdMAbTwnhs1nZg1wqqlGf9Y42ZN/wLsT3w2aHZCmkbZ+oyib6IerkGAQoYSrUCU
- 3ilnBX4VcxrtZpR/CnMOObwkuuVLMuajouVPPgj0UyOcTIB7qouGJ10Gh0EPFlKo1Dij5GgpCXY
- 0kyER0erDNi6lfNn01+SGhgeQYxejS94GpQlnwazUVCCEzREJ6sjdryJf0IhhEPVVGjcKCqUMH+
- M3ft4xwZ+hWjgJ4h+B2m0P4Y5b9K0yXBn7ORbxi1+d3szVuXcotCO61vsumIP0bKtk9tz4OL50M
- WG1xwXuFY3ps4IOaRZg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA2MyBTYWx0ZWRfX3mYv1lcKHwfG
- fb9Bxb9VcZkNftpYO9mDXs0nkJRWjo8gcTniLHtesmpIfJPEyGvHtzDY6EeKhlgLFLejH0jOAs1
- wIKElngv8GWcywDIBuQW2z7lJVVnCoI=
-X-Proofpoint-GUID: SoYsfhQcFocbSMFwOm0DdZ2mWMz7Ny_8
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-08_02,2026-12-08_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 impostorscore=0 suspectscore=0 malwarescore=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 priorityscore=1501 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080063
 
 
-On Wed, 21 Oct 2026 23:03:18 +0530, Maharaja Kennadyrajan wrote:
-> The link-station lookup table is a single rhashtable at the ath12k_base
-> level, keyed only by station address. Rhashtable does not allow duplicate
-> keys, so the same address cannot be represented on two radios at once;
-> a roam or split-PHY overlap where an address briefly exists on more than
-> one radio is instead handled by deleting the previous radio's entry
-> before inserting the new one. Because the table is keyed only by address
-> and shared device-wide, a lookup also cannot be scoped to a specific
-> radio: during that overlap window, or due to stale remnants, the single
-> entry present for an address can belong to a different radio than the
-> one being looked up, silently attaching the wrong radio's data to the
-> wrong arsta.
-> 
-> [...]
 
-Applied, thanks!
+On Tue, Dec 8, 2026, at 17:10, Johan Hovold wrote:
+> On Tue, Dec 08, 2026 at 06:01:10PM +0200, Leon Romanovsky wrote:
+>> This is subset of the fixes collected and two changes
+>> during development of driver trust functionality in
+>> driver core [1].
+>
+> You seem to just have ignored my feedback on v5:
+>
+> 	https://lore.kernel.org/all/axZnukR7a9XCpXm5@hovoldconsulting.com/
+> 	https://lore.kernel.org/all/axZqQY8bMV_-exyY@hovoldconsulting.com/
+>
+> Please address that.
 
-[1/1] wifi: ath12k: move arsta grouping from rhashtable to per-radio hashtable
-      commit: bf1480c024abf750bde07adc1dcd7da2b5431628
+I'm traveling now and missed that.
 
-Best regards,
--- 
-Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-
+>
+> Johan
