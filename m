@@ -1,96 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.143
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734781;
-	b=U6uNd7yfnA03FL6MoSZcpGATbj3zQNdxVYwwLOfGN/NhCMH0xTlJcniG1EM7md9XtTjm
-	 B3Z/fpkKqbwMT95ewBYZkvfCiuKz5264JvQZfr8gYupZAxWBrAVQmcNH03gKostZncu8F
-	 0lBWxl33ZPisvu8nYLYCBestdvLVy92KVHZyzlFykDdKTrFOP18ljRG+GvBbRoe4iJ0La
-	 r6Xcx3Ke+8L+SzEVWwca6eY/SR6oSY1wQ2X1tXB/k/8uwWh60k5cS+VWSxTGgPXj4CIGH
-	 vFMA1bobfqNDpZEaZ2iXxnGYQyO9GtK2crf8ZqWY1u7zx1RbWHOJ0odLXwe118TmZWw==
+	t=1796734935;
+	b=s/ip9SX1JlkS2DpKYAGCtE/Uuw4mZaK6d5t7SMBnPFaWnCGI6CihB/PqeU2FcKLnB8fI
+	 qKO5J6GtbO9/7XYVvNJ9Jey82bR46xcDzVYIeEvQLxieFWd8OKT0O8f9XblcB19q5Yqmt
+	 lHxIj9FNE+E1MzZGqyZETpz8LfVCph+x1G/i3hQZzEhWhKOECL0LjUIMdZpYA5hJ9ISWk
+	 /NkEmVmaexEunHFZODE3XWcjaVFYdk+arJoEhm+/IUlO3Ew/+MKgYRbxqykmPDy1lNX8Z
+	 RQnu0xbElMjdiZKCigXp0EaACNUl/3MnkTxjbRARyLRRJgf6gsVDdvFl7GSP2ZxHpnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734781;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cLWa2QKNLG+6Gt7bJ9U7tf/xejzEAyNVeJdGTjbQcZg=;
-	b=gtksyCaMlA8oINT/ETi7A7aen/GEtT1Ztk7I2lKUcOfyilnnnkxC3kdzHB3AmCEUFIRb
-	 rI7E0dXxgCw9CCisvSgFkdpqEH8RqlZtpz1SXOwteStDEDxDwYmNsUxOYbQCh1qS1KBnl
-	 slVBeidjpRNEvJSbCoIb+q39CpV4HCsa2hxiD9oHjrxcrebIF7aWTAveGlmrcZo9z1cJP
-	 nXYIME9MYPZJ5bUi/Gu8BEWQ9qHl8tOX+QEqXJ8CG4TuLaMkVvjsLxjyTW+Py2xX8sQzo
-	 2B/CFC8dMADPNLzYlIgVgCM3/ukGPwgkd3jyK/UFzyJxdhx0q4eV2DfKbzCVuV1m0QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734935;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=70hhnCubwkbTRbyG4W8i7Cy2lEv7NQlof5gPsisOjfY=;
+	b=3vqERAjIFPJ+DayFG6kUVQGIk6tMXRRkkRz4P3t1VJIC61VmnzDKx70J0SNKTLzZl8RG
+	 o2z7dyd5IiXZduAGqGVW72alQf4nTMoUvSoGbVfxOnenTUgN+3zdnvZlgKw7BaR0FUGjc
+	 SF9eJrpZVIgpdY88rFiyvZVFZ1ugJzS0axfgi9B9ihp5IZ+T0uj87EnFk+EZIHbj1bcaT
+	 aQjI2kW7ZyL4M8LmcKB8fK6AQg4xHq4JANTB0AQM16t6cVskGIXbI15zA9MHCFs+JCoi+
+	 urxVB/XVyaO9L+pRd2sN9f1J3FUQpsUpZZ/OKpo9PX4ZRa1fHszVJRqQirbm07Kl7ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nsX56PL5;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=sillymoo.dev;
+	spf=pass smtp.mailfrom=sillymoo.dev;
+	dkim=pass header.d=sillymoo.dev header.i=@sillymoo.dev header.a=rsa-sha256 header.s=fm1 header.b=gMISRrHq;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="r/XZ8U5C";
+	arc=none smtp.remote-ip=103.168.172.143
+Received: from flow-a8-smtp.messagingengine.com (flow-a8-smtp.messagingengine.com [103.168.172.143])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40C91606A32D
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 12:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40C91606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D41606A31D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 13:02:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sillymoo.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sillymoo.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nsX56PL5
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-385d8a00598so6245506eec.1
-        for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 04:59:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796734780; x=1797339580; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cLWa2QKNLG+6Gt7bJ9U7tf/xejzEAyNVeJdGTjbQcZg=;
-        b=nsX56PL51hYyDnpqMUv34Qy0xLGSHP5oLT81v9RtsctHA+7PDWr4vflfuyurF6F6By
-         ShGDlmfFB7sTlqIJqaM1WBDWmRBmOggw4l9nyTYxb0zdaY9NK6WghuoT4gPKAr1UMVii
-         9QgU7TP9cmTSWKy4KEyISDyrLxD6yRPymnuLToToGshGqoxt7Zxz+dGNdfKdzPd2MSPe
-         m6H869bfoFqAAtQnYXwxBelb+jvjBDoMvuPi1KhwPNb2yoDbh7LvCv6HYfDgy9dewqqH
-         Kc0Ct8N1svC79vaXzwTBsU0TiZrP3+h7O7k1IFkv6X0KIt2m49Oag20MdO7fRWEsiH3g
-         3GzA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734780; x=1797339580;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cLWa2QKNLG+6Gt7bJ9U7tf/xejzEAyNVeJdGTjbQcZg=;
-        b=Lsf4dPkG6BpgD0UuaHiasTs1eGmc20AaTZgxTC9Y6q2/BkHKSVvNsUt47PNjnEu2Ea
-         siwm6mIrnr6CRutzCG5Y6YqqCIpC5vuc5oCy55q1whKlX6UQcGNyXVOoznI4J//52ODm
-         fUqDdp2yOA3DLKBgeee9QV1GOImAo2ctsGlF5r6iEKGK7+3ExR4Q0kWnHHNcVyNuOgmp
-         EehRnuXcuhHhjj95tlrbOXL+x+IZR6KS599DZ9BGl1Vq6ME0bh0s3E7NXurGLlHT43pW
-         WmriilsZT7ADspi4vptM9C7NRZcQAxTP1wEKHg9MSovIH2RIKHgphQJErATsxpI0JM6w
-         frRg==
-X-Forwarded-Encrypted: i=1; AL+hErGig8rauL57YwyJePkamxbnSdYEwyvGsw+YZrKA7Ocybrkva2oB+fJggOYWSb8U8tWY8vGcaWG3A0pFkpHkRg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUOFHatnDS7z7k1Xnc0rtjcgl2Eon6EveTpWSv5V6yXXOECsWu
-	k4z88cZn+HXnvriwJVemt3a8iarIZ3DghmTsSC+X0baek0jBV3mq0VbV
-X-Gm-Gg: AZFdTZdEX5YBpFWeKwVfzYt9p5xm8IyHz9yZMFjiX2BQM0ewfpItWdoCa4wjuDLkcat
-	Ef76BtkP0Ho4ZxSxOUE57yw/sVnMHTcprsKBe9fkF4GNv4Ttfz5hQFcWtHKuyr7W8aosgfFoVde
-	OdvM21qPWagBbgaFawwX+UQ0Fpvjld39yHpJ0QmHudqawQDx+lLTwhGg4VgxqDzqbIeIA8Eaeid
-	LW0gUsibLQlIIS5uqF5l/Rt5av/yV9u7fZpQhAV9sUVxgv7MkWYm+/0VPMrsSVZi0Dh2AG8qEVU
-	q7y/qGJFPtGN/xq9yWijIbqe2mtB5QmELghz5F+zu+b4iiR/24vA/G2+nH/d3mX4c/c3eBpBXHV
-	mGRbhqkkb+bkscbBSjDw7oyKC+IfylER8qoOuSIhRO3cqWjQ5CVAxecT6cK1ZXqneOukV6Yzbn1
-	ujvCpQQjc/kOFhUCvu7JiUVyfkLqmYsau05lYUAIiXeKzr7GxuPQmhbHS3eM0qFVHMyZ0rc9Uyv
-	CmkkI4N/GB1Xs+4cKw5u0MxpTUkKWC8mpOi8rsKv+1Fk8JjJzPWwf6/vx9LlM17oNEFAws/Fkgb
-	coW3iX2CJ6jX/tmGU4PQyIW+YU4CIfDRsL0jN42TYNaqckW2VVXfswgDQrUqxOv6u86svMuJkNE
-	=
-X-Received: by 2002:a05:693c:87d1:10b0:389:a992:beeb with SMTP id 5a478bee46e88-389a992c168mr2934217eec.14.1796734780296;
-        Tue, 08 Dec 2026 04:59:40 -0800 (PST)
-Received: from LAPTOP-450UDG4J ([223.185.130.218])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752211137sm56691352eec.23.2026.12.08.04.59.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:59:39 -0800 (PST)
-From: Yogesh Gaur <yogeshgaur.83@gmail.com>
-To: arend.vanspriel@broadcom.com,
-	linux-wireless@vger.kernel.org
-Cc: johannes@sipsolutions.net,
-	brcm80211@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	brcm80211-dev-list.pdl@broadcom.com,
-	Yogesh Gaur <yogeshgaur.83@gmail.com>
-Subject: [PATCH wireless] wifi: brcmsmac: fix shift-out-of-bounds in
- wlc_phy_compute_dB()
-Date: Tue,  8 Dec 2026 18:29:30 +0530
-Message-ID: <20261208125930.2171-1-yogeshgaur.83@gmail.com>
-X-Mailer: git-send-email 2.55.0.windows.5
+	dkim=pass (2048-bit key, unprotected) header.d=sillymoo.dev header.i=@sillymoo.dev header.a=rsa-sha256 header.s=fm1 header.b=gMISRrHq;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=r/XZ8U5C
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.phl.internal (Postfix) with ESMTP id B03F1138030C
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 08:02:13 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Tue, 08 Dec 2026 08:02:13 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sillymoo.dev; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796734933; x=1796742133; bh=70
+	hhnCubwkbTRbyG4W8i7Cy2lEv7NQlof5gPsisOjfY=; b=gMISRrHq5nFCnANcHg
+	0m+XDjThp20htXKAZh6zmPyU+aKxDzVWyPcXTjc0+tNUx1YWIkLjHE9VEUvWNmcb
+	Au9MCFd371PUX5r6kEEdu8EEoqv0wUPRzG2WyLII1eDbmZgbO4rDgz5DVjqWZN4p
+	8cRwx3G7FFmeiKeZ1PfCfGZuzfIqLXO3/KPC786bN6p54FTplHeiSD6FvO8rxEDF
+	Jei0IkOtHqYBQm+p4PUTsD8PT7V2se+YAb+w5J+rMYCSxKHRC6OcYASXheUL9Efq
+	qVfZ5ykM4elDgzTkxqhjRgwOKI9uciFE59imOGgVlU27EDPFfu0PPlgS9Uz1vbNR
+	ZFUQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1796734933; x=1796742133; bh=70hhnCubwkbTRbyG4W8i7Cy2lEv7
+	NQlof5gPsisOjfY=; b=r/XZ8U5CCGZ4QIkT/wOWqrYg77L4wcezQ/ByFHVEvRZ/
+	QOKHtxbxwncN0z2qbai3ZQYLlUc1Y3YaLA0SHYDR29Z5FgyAcKQHe05Ccf7/fWTP
+	TJQ7bB8YiZXjwI1lbL9RxM3MHRBV4CZllud+iadKmrDVETO1lU6osF9edalIG+4W
+	+OorsZuoaNz/kk5laH0SQAU8hnAnwWUdQsZlXERNmtirp4rEIBnawTD6pfjFYMRb
+	dx9x0bHmWNDYELvgGN6hohzSm3j9+i3e3D5uC2gmuzFtYONjcODJ6N8KkR5tYDTY
+	xqY/8XUnWwhi1/QxGU9FKOqqOWc8HoKvJfTwZCxnFw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sillymoo.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796734933; d=sillymoo.dev;
+	mf=PG1vb0BzaWxseW1vby5kZXY+;
+	rt=PGxpbnV4LXdpcmVsZXNzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:UMoKwqzpD2dx/PUcjuJR6wLtaH8KIzDFr/PCGfu7bPWR7h6
+	UmbDDPiWEtvSPZ/fOlzGIoXvO1MPKKxIQpHUM9FDtdgMbyITF0BHOgvi3Uf0t+Ao
+	RnoMQJevP6tlE8IUSPqWIXFtAf3AWKRlHC8vpBlJYokfcgrfWJWV4O+vFbj5WWUA
+	/utrYRiFXXWlI4RoDYexzvgcY/msH2AjLXmUZXMD/Fejd9LHt9YY6nr10AdJL+h4
+	2pn0J06+RfG9EAkUfSpWkBhOURpTWIgtWRSgEfxHDlPSxV9BMH0JsTRq2yYy9Ndo
+	FnfGFA9lBLwdgoMKt1YwfaLWqFlZ4HCzevX05sQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:yhzVskoPAS6GQNoWJCBP32ytlxsPQUEFX+D9t33g2eA=:vJqGQ0ylwZ9TXCtKaGZlBxXAHXg/iR3gjekxmR9RYDM=;
+X-ME-Sender: <xms:1P8Xa9F3cI5A-evHva6LafsKKBSmD5DuqF6G48EVhMCspNGQlk5YLA>
+    <xme:1P8Xa3R_wXHDh5cotUxlTxxbAJ-BDr8_FkdYnulQ6fEifeMz5FaYtUPiUaLMPJn2N
+    -g6EN8ayfKB4S-ecjdp7_5549IpLBwYWudDmbiL9VHCw9CH2i739U7e>
+X-ME-Received: <xmr:1P8XazasVeClFkVepZz2NqG8pK6KejVBmlhmVcJ9UZVDswyhmqOEOgJBEIezv8p0oY5Phe95oSRzJuTeYTxMdp44hwK34ZlliFD3KOJ99AJD8QAbCLnTsxbKLA8>
+X-ME-Proxy-Cause: dmFkZTFFCYjWrCnXbHbaFGFYqsvhQVG9CwldWPgLA6HM+dCZznxr45mG86fP5R72wyIpX/
+    6LldR019F0zYdlo0NN9pfi+tetv1NMP3y7c9hszukq3aohA9JRJrV6TRbYLJ6xmIhlpkKN
+    w9Xd55ZFoj+sIxLSWUVxIW5BGH1tF0kAoO5Jw7BRCkWdTWXVBKVP2r6gNY7dvuN9rl4kYm
+    D6/yrr0DQK0KDZITqm7y51M+1PfcZLrQXjMfQJM0TAV2z3EM66O+hABxOJ42HU+PgGUO0O
+    VDkypbaK0G+go1kumMrKbkcFF5fU6DHM9G02N83M3GKtgWq0nk2tKFjLDfxQsntOIaGjEv
+    aP9edr6zyIRHYuugustYgC9TSQOl7QE8DwE57XyfuBWIwW6Um1ueg7j9W3x1hxnQXKYYpB
+    Wl1Vi7zXMlyXeHjS5p2udAjJMyZSoB4m3xpeC0AHyFD2WZST6gimDwoCu3Rcx3Ow3FDemJ
+    pniUOmHRISzNlIiysQn/184rmjh4YCVn074hAF/FcQi9DwXVN2n8v5aGYQHrKezHcyBprq
+    fotMwL1qPieq7lpYvnVTqxwCxNnYWJq6o4Gf4wFMmk2XWCEqHOrvMl3nD4IGsagv894q+w
+    ib+/f+yCF0yCt7mGq+WpY1KnI+0fklPg7ZgR0O9Nji2sPsEAE60HLqMJ4a0Q
+X-ME-Proxy: <xmx:1P8Xay2NnCSbvRBCkzI24rKvKcI377Oiwf1MNHlsuzptxW7bImHSsQ>
+    <xmx:1P8Xa2qGATKLYhqN0AtaFFwFUXRUBPIkaCIyKiWLqgay7px3g8O0NA>
+    <xmx:1P8XaxNe7fa8AtUdYAzOu4sf9tk-B33bOWrK1XJbFtiDimbQStuJqg>
+    <xmx:1P8Xa_pYwAzIiAXNfFoX_CMGn70iLpAYQshs33PuToYA99PJbYRZqg>
+    <xmx:1f8XaykLnUkXxFX_FrNnjz1M-PRNgPR3ecSQ_dUqnCGg4A2UNH_OloCP>
+Feedback-ID: i2f4e4b51:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 8 Dec 2026 08:02:11 -0500 (EST)
+From: James Beesley <moo@sillymoo.dev>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	James Beesley <moo@sillymoo.dev>
+Subject: [PATCH mt76] wifi: mt76: mt7921: redo regd update after cfg80211 applied the regdomain
+Date: Tue, 08 Dec 2026 13:02:10 -0000
+Message-ID: <179673493050.53312.9186737474846655472@sillymoo.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,44 +125,137 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: python-smtplib
 
-wlc_phy_compute_dB() reads the second most significant bit as=0D
-tmp >> (--msb - 1). When the sampled power is 1, fls() returns 1 and the=0D
-shift exponent becomes -1:=0D
-=0D
-  UBSAN: shift-out-of-bounds in /build/linux-t3H3uO/linux-6.8.0/drivers/net=
-/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c:2512:27=0D
-  shift exponent -1 is negative=0D
-=0D
-Decrement msb first and read the second bit only when there is one. The=0D
-dB result is unchanged.=0D
-=0D
-Fixes: 5b435de0d786 ("net: wireless: add brcm80211 drivers")=0D
-Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2175538=0D
-Assisted-by: LLM=0D
-Signed-off-by: Yogesh Gaur <yogeshgaur.83@gmail.com>=0D
----=0D
- .../net/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c    | 4 +++-=0D
- 1 file changed, 3 insertions(+), 1 deletion(-)=0D
-=0D
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c=
- b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c=0D
-index 7eae73ef7e94..2f57b2c37f29 100644=0D
---- a/drivers/net/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c=0D
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c=0D
-@@ -2193,7 +2193,9 @@ void wlc_phy_compute_dB(u32 *cmplx_pwr, s8 *p_cmplx_p=
-wr_dB, u8 core)=0D
- 		tmp =3D cmplx_pwr[i];=0D
- 		msb =3D fls(tmp);=0D
- 		if (msb)=0D
--			secondmsb =3D (u8) ((tmp >> (--msb - 1)) & 1);=0D
-+			msb--;=0D
-+		if (msb)=0D
-+			secondmsb =3D (u8) ((tmp >> (msb - 1)) & 1);=0D
- 		p_cmplx_pwr_dB[i] =3D (s8) (3 * msb + 2 * secondmsb);=0D
- 	}=0D
- }=0D
--- =0D
-2.53.0=0D
-=0D
+mt7921_regd_update() sends the CLC, the channel domain and the rate
+power table to the firmware and only then passes the regdomain to
+regulatory_set_wiphy_regd(), which is asynchronous. The rate power
+table is therefore built from the channel state of the previous
+regdomain. On the first update after the wiphy was registered every
+enabled channel still has max_reg_power set to 0, so an all-zero table
+is sent. Re-sending the channel domain and rate table on interface
+start was observed not to change the table read back from the
+firmware; only a later regulatory change did. The low power was
+observed as the txpower_sku debugfs "user" row reading 0 on all bands,
+and as APs with a minimum RSSI ignoring authentication frames.
+
+Set WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER so that cfg80211 calls the
+regulatory notifier with NL80211_REGDOM_SET_BY_DRIVER once it has
+applied a regdomain passed to regulatory_set_wiphy_regd(), and redo the
+firmware update from there with the valid channel state. That
+invocation comes from reg_process_self_managed_hint(), with RTNL and
+the wiphy mutex held. The new branch never sets a regdomain, so there
+is no recursion. It is skipped when the notified country is not the one
+requested last, which covers the world regdomain fallback and a newer
+request still pending, and when the device is in reset. The update is
+replayed on resume if the notification arrives while suspended on PCIe.
+
+The update that mt7921_regd_update() sends before the regdomain is
+applied is kept, so that the firmware is also updated when the
+notification is skipped (device in reset, SDIO suspend).
+
+The flag is set at registration, where it is not yet known whether the
+firmware provides a CLC regdomain database. It only has an effect for
+wiphys with REGULATORY_WIPHY_SELF_MANAGED, and the notifier branch is
+gated on MT7921_REGD_SUPPORTED().
+
+mt7921_regd_channel_update() now runs after cfg80211 applied the
+regdomain, so the DISABLED flags it sets are no longer overwritten. On
+the test device (country GB) the "iw phy" channel list was identical
+before and after.
+
+Affects CLC capable PCIe and SDIO devices. USB is not affected, as CLC
+regdomain support is disabled there.
+
+Tested on an MT7922 PCIe (14c3:0616) with a regulatory domain set by
+the user before the module was loaded, with later regulatory changes,
+and with suspend and resume.
+
+Fixes: 9b80bd9cab40 ("wifi: mt76: mt7921: add regulatory wiphy self manager support")
+Signed-off-by: James Beesley <moo@sillymoo.dev>
+---
+Found on a Lenovo Legion Go (MT7922, 14c3:0616) running SteamOS 3.10.1,
+kernel 7.3.1 (Valve neptune-73), which carries 9b80bd9cab40. The mt7921
+regd code in current mainline is the same and this patch applies to it
+unchanged, but I have only been able to run it as out-of-tree modules
+built against that 7.3.1 kernel.
+
+How it shows up: after boot or a module reload the device cannot
+authenticate to 6 GHz APs that enforce a minimum RSSI ("send auth ...
+try 1/3" to "3/3" with no reply), and
+/sys/kernel/debug/ieee80211/phyX/mt76/txpower_sku reads 0 in the "user"
+row on every band. "ip link set down/up" and "iw set txpower" do not
+change it; "iw reg set US" followed by "iw reg set GB" does. kprobes at
+module load showed mt76_connac_get_ch_power() returning 0 for all 63
+enabled channels during the regd update, and 44 in later calls from
+__mt7921_start().
+
+Not tested: a cold boot with no regulatory domain set, the scan
+triggered automatic country path, chip reset, SDIO devices, and a
+kernel with lockdep enabled (the kernel I can run has PROVE_LOCKING
+off), so I would appreciate a careful look at the locking.
+
+The update sent before the regdomain is applied is kept on purpose, so
+each change is sent twice. I can send a version that drops the first
+send if that is preferred.
+
+Unrelated to this patch, but seen while reading the code: the CLC does
+not appear to be sent to the firmware again after a chip reset.
+
+Disclosure: this patch was developed with the help of an AI coding
+assistant (Claude). I have reviewed it and tested it on my own
+hardware as described above.
+
+GitHub: https://github.com/beaglemoo
+
+ drivers/net/wireless/mediatek/mt76/mt7921/init.c |  1 +
+ drivers/net/wireless/mediatek/mt76/mt7921/regd.c | 25 +++++++++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/init.c
+@@ -229,6 +229,7 @@
+ 		return ret;
+ 
+ 	hw->wiphy->reg_notifier = mt7921_regd_notifier;
++	hw->wiphy->flags |= WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER;
+ 	dev->mphy.sband_2g.sband.ht_cap.cap |=
+ 			IEEE80211_HT_CAP_LDPC_CODING |
+ 			IEEE80211_HT_CAP_MAX_AMSDU;
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
+@@ -138,6 +138,31 @@
+ 	struct mt76_connac_pm *pm = &dev->pm;
+ 	struct mt76_dev *mdev = &dev->mt76;
+ 
++	/* cfg80211 has applied the regdomain passed to
++	 * regulatory_set_wiphy_regd(), so the channel state is valid now.
++	 * Redo the firmware update, unless the regdomain is not the one
++	 * requested last (world fallback, or a newer request is pending).
++	 */
++	if (req->initiator == NL80211_REGDOM_SET_BY_DRIVER &&
++	    MT7921_REGD_SUPPORTED(&dev->phy)) {
++		if (memcmp(req->alpha2, mdev->alpha2, 2) ||
++		    dev->hw_full_reset ||
++		    !test_bit(MT76_STATE_MCU_RUNNING, &dev->mphy.state))
++			return;
++
++		/* only the PCIe resume path sends the update */
++		if (pm->suspended) {
++			if (mt76_is_mmio(mdev))
++				dev->regd_change = true;
++			return;
++		}
++
++		dev->regd_change = true;
++		mt7921_mcu_regd_update(dev, mdev->alpha2, ENVIRON_ANY);
++
++		return;
++	}
++
+ 	if (req->initiator == NL80211_REGDOM_SET_BY_USER &&
+ 	    !dev->regd_user)
+ 		dev->regd_user = true;
+
