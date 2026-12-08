@@ -1,73 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796716037;
-	b=gLRGFTnRZ5GvYoR74vBJM+jQ6uO55IxiCJCJke+3SlK4YnTjgXHs3yPimHCrA9R/JScI
-	 X4Pz0XuHb+60xVssWzngwX+Bk7PYq+NShi9EXFA0qGk3fXxt0zr2EqpcKG4zcGnolxgTM
-	 rk+2QInHsiXWBjZsaW6pb/BrBZ67PV61cCsXe8aR3nsnJJIfwgNllZ9W4gfzKV+5i4BUm
-	 tszwvcZN2yZgM/CIPrrmRxs3oqhLM99WSALamPvHQeDYuYrO3xXaAoWVG6Wj99QB0zgsD
-	 HqttrGDskCAzDhBTlcfZeZuBEwaO/ovtG+BtVFg2ynsYlRGi0DW13fN2rS9fnJUFBuw==
+	t=1796716039;
+	b=HTRyjDLXdYxQiidhypoGlIUeIppbLB/oBIvYLiVx8nQVU44dfYHGqARtxnnNjXdrSqT4
+	 a9xA5/8OfDrPtgMhco0bxV7jOPvWtGmmKdVMWBtLp/dIzW93P8byGsSM93084mnR7QSQm
+	 uU0w3YXFZWedV2QWO924IWR2ghEp8P2h7Hz2fWQ/MQj6pu8xdOcjGg8GQD1B5yIbpg8hr
+	 elBHVpD9sUxqyq3TQL42FYXwYf6sjaJ12qX59v7xcY1wSxnH+95tTtLrzri1T11CRXvyT
+	 CCVme1itWFrBAbVMQFBOL1A8fBAqgoSnU7+cjNCgVmXkH/dXgCPrvAKBO5L7ah7c9VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796716037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796716039;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=yrfQmzrESNvRuleLsLPnncJeWXcOZVXZV+qxW+4flkU=;
-	b=0nZDcWTo8PQuka2GKWDc7gha90gEp/3nAGnMsbfgF+ces+fLpVRpzvE4DelIB893rhz+
-	 MZ4/q4qpUzMHHIL8ahtiMpzRMo4y7uef1bo2pjxtU+jYUx6UDuoxrNKKDBjibeVkOuc82
-	 vYSGL0zCGvc8jc9G+ntJahRqfW6dTpOuRNNbP6pMEiyaGn1zywuNDMdP+LdRndkgs1R8m
-	 x8XZqzslPRI57oythhmhGx4rsrNqQlRlUSHZ18hTZPrHp6Nsegq/tWhKKd3QV3RxW6CsL
-	 czd/MUP2QMslqJEci1jRfOd4afZ1rvRfSNznCtK9h78C8lrfYShLB9M2aS+wEhC5JFg==
+	bh=jpRCk2s0e3J8hFRNlMH+HLao3/AmWmFCE9vl83jnJHc=;
+	b=rlj/T9Bh5CVpW35L3aBEQxyCpD5j1IyM+0LiKqhf3UWeptpg3O8VEib8DRLdG5F5en8o
+	 AVDPd2Ey4mCyeyF7xgtRLX71UKkO6tuv1BEDnH7TahwohcDN0lxOpCoVBQSh0g19sxYCh
+	 rGJobREydV2xkARHBt03dX4pb0JntxQFTmCl4d77gynTuWG/8QXJaQkxDnVgEFJrwyqi6
+	 yN1bijJ/cSPZWdG5m6H2PJeSd1YnxgL5spvqfEiBSvS1IsdVoecPtWwIOBvdRlk4sGBQ8
+	 qLEKPF3OuT89xko/iGo+POPBmHgVph+FzQsBrsxUayNakAGvT9fvykalP1i0FkSMCfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IDzizCXP;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RikhwUqQ;
 	arc=none smtp.remote-ip=192.198.163.5
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677F1606A338
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 07:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 677F1606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA4C606A333
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 07:47:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA4C606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IDzizCXP
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=RikhwUqQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796716037; x=1828252037;
+  t=1796716038; x=1828252038;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=0vRnjWGXVZZc1jxjrF3+wZ2c6kjaVMIHaQC+tM36lYk=;
-  b=IDzizCXPg5xQZIe5JkqLZIHuvUAjbEZOJeOv4CyPTSghpbiJ3/OHPz3m
-   qCVUTBvZcy4RTmKDOzelvReqMPZsbc4uwOreJKyQnrTjVhQ9qyNK39Tj9
-   YtVxDbhc2PAiDdCZVflzKn27Y8O6uSY1BGN4C7HXn7yjUnEMHL5tIQW7Q
-   EGdc6Hzd/uMswutjZMQc7omrN3IiO/9lwbqBHXFeoq5YvRgST3XrAwYO4
-   6Ok7qL1M6tw2p78XaDy8YpI8H2U9KKmkFKjYlEClWOusaOF58NQcB5kRC
-   80BNj0H1Rexd0OsPxyJmGtQjuSAPTP/ErTuoTFs57daJRUtr8AnnyAqiG
-   A==;
-X-CSE-ConnectionGUID: PW9iazm3QSGWXLc1YU/sJg==
-X-CSE-MsgGUID: mWHNDs9NSdOsrhwe7yhaiw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="232291"
+  bh=laZjh91yNFC7CYvIVrrWHhk173sWjXAAmYfm2olBJcQ=;
+  b=RikhwUqQGN7jqzeLT8xFMzNaLJxWxS5p9mCkF8WE0tmHe4Ia3XEikDGC
+   hjrhgPMvxUWXBM8hJRMXsGry9r1HNr2GEXdB8LiW+suh9ZV2R4p/pWYRG
+   yPgTXlGWDS27xBI6/ej9IrFJEFemFFYvs6bxsvlHPcWRwV687IxUwq6y9
+   qFPcWe05fhR/rW5YFDmrmPXYc1/XDtuownEY5/w1+KzWX1X0M3UnM+cNM
+   xsS7EAKhtiQ2Fcdpxfn0/HFnDB0bV6O6azQrJRq8cP5I55OTJYeDYZ7nD
+   cHmidX8nQTLp9q+wW4mCGQjDH7JNmKtTMHDoIrzUpRLhDOXB16ZkRZ160
+   w==;
+X-CSE-ConnectionGUID: pDqP7aXbQEy1ddMAlwXjuw==
+X-CSE-MsgGUID: c8AlSOiaS4mj9H/tX8442A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="232292"
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="232291"
+   d="scan'208";a="232292"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:17 -0800
-X-CSE-ConnectionGUID: 6FEo/KUjSvim994LtaK3Eg==
-X-CSE-MsgGUID: kYCsm4fzSViFHV+XJf+xMw==
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:18 -0800
+X-CSE-ConnectionGUID: DPuIdES0RZifL1vhD3pTWg==
+X-CSE-MsgGUID: 91yY3lOjQoSo4WjyyLjWRA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14716258"
+   d="scan'208";a="14716261"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:16 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 23:47:18 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
-Cc: linux-wireless@vger.kernel.org,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Subject: [PATCH iwlwifi-next 11/15] wifi: iwlwifi: mvm: clear vif_id_to_mac on add_interface failure
-Date: Tue,  8 Dec 2026 09:48:48 +0200
-Message-Id: <20261208094658.d9c9bfdf9272.If231648a3cda862f66cd64c4d253596529fd1865@changeid>
+Cc: linux-wireless@vger.kernel.org
+Subject: [PATCH iwlwifi-next 12/15] wifi: iwlwifi: bump core version for BZ/SC/DR to 110
+Date: Tue,  8 Dec 2026 09:48:49 +0200
+Message-Id: <20261208094658.6769a1e1c153.I5b4a06db6b6a5c22f4617164b79032868df51924@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261208074852.2769512-1-miriam.rachel.korenblit@intel.com>
 References: <20261208074852.2769512-1-miriam.rachel.korenblit@intel.com>
@@ -83,85 +82,54 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Start supporting Core 110 FW on these devices.
 
-When add_interface fails after publishing the vif in vif_id_to_mac[],
-mac80211 does not call remove_interface, so the slot keeps pointing
-at a vif that is freed later. A firmware notification referencing that
-id then dereferences freed memory.
-
-Clear the slot on the failure paths in both the MVM and MVM-MLD flows.
-
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c     | 10 ++++++++--
- drivers/net/wireless/intel/iwlwifi/mvm/mld-mac80211.c |  5 ++++-
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/cfg/bz.c | 2 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/dr.c | 2 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/sc.c | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-index cb54528fc2c4..ab2071311594 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c
-@@ -1721,7 +1721,7 @@ static int iwl_mvm_mac_add_interface(struct ieee80211_hw *hw,
- 	/* Allocate resources for the MAC context, and add it to the fw  */
- 	ret = iwl_mvm_mac_ctxt_init(mvm, vif);
- 	if (ret)
--		goto out;
-+		goto out_unlock;
+diff --git a/drivers/net/wireless/intel/iwlwifi/cfg/bz.c b/drivers/net/wireless/intel/iwlwifi/cfg/bz.c
+index a03345088474..e3f699ff02a5 100644
+--- a/drivers/net/wireless/intel/iwlwifi/cfg/bz.c
++++ b/drivers/net/wireless/intel/iwlwifi/cfg/bz.c
+@@ -10,7 +10,7 @@
+ #include "fw/api/txq.h"
  
- 	rcu_assign_pointer(mvm->vif_id_to_mac[mvmvif->id], vif);
+ /* Highest firmware core release supported */
+-#define IWL_BZ_UCODE_CORE_MAX	109
++#define IWL_BZ_UCODE_CORE_MAX	110
  
-@@ -1748,7 +1748,7 @@ static int iwl_mvm_mac_add_interface(struct ieee80211_hw *hw,
+ /* Lowest firmware core release supported */
+ #define IWL_BZ_UCODE_CORE_MIN	107
+diff --git a/drivers/net/wireless/intel/iwlwifi/cfg/dr.c b/drivers/net/wireless/intel/iwlwifi/cfg/dr.c
+index b46d3f60bf86..e0ff3b003456 100644
+--- a/drivers/net/wireless/intel/iwlwifi/cfg/dr.c
++++ b/drivers/net/wireless/intel/iwlwifi/cfg/dr.c
+@@ -9,7 +9,7 @@
+ #include "fw/api/txq.h"
  
- 	ret = iwl_mvm_mac_ctxt_add(mvm, vif);
- 	if (ret)
--		goto out_unlock;
-+		goto out_clear_vif;
+ /* Highest firmware core release supported */
+-#define IWL_DR_UCODE_CORE_MAX	109
++#define IWL_DR_UCODE_CORE_MAX	110
  
- 	ret = iwl_mvm_power_update_mac(mvm);
- 	if (ret)
-@@ -1793,11 +1793,17 @@ static int iwl_mvm_mac_add_interface(struct ieee80211_hw *hw,
- 		     vif->type == NL80211_IFTYPE_ADHOC))
- 		ret = iwl_mvm_alloc_bcast_mcast_sta(mvm, vif);
+ /* Lowest firmware core release supported */
+ #define IWL_DR_UCODE_CORE_MIN	107
+diff --git a/drivers/net/wireless/intel/iwlwifi/cfg/sc.c b/drivers/net/wireless/intel/iwlwifi/cfg/sc.c
+index 4b09dc6c5eb1..30b905a0115a 100644
+--- a/drivers/net/wireless/intel/iwlwifi/cfg/sc.c
++++ b/drivers/net/wireless/intel/iwlwifi/cfg/sc.c
+@@ -10,7 +10,7 @@
+ #include "fw/api/txq.h"
  
-+	if (ret)
-+		goto out_clear_vif;
-+
- 	goto out_unlock;
+ /* Highest firmware core release supported */
+-#define IWL_SC_UCODE_CORE_MAX	109
++#define IWL_SC_UCODE_CORE_MAX	110
  
-  out_remove_mac:
- 	mvmvif->deflink.phy_ctxt = NULL;
- 	iwl_mvm_mac_ctxt_remove(mvm, vif);
-+ out_clear_vif:
-+	/* mac80211 won't call remove_interface if add_interface fails */
-+	RCU_INIT_POINTER(mvm->vif_id_to_mac[mvmvif->id], NULL);
-  out_unlock:
- 	mutex_unlock(&mvm->mutex);
- 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/mld-mac80211.c b/drivers/net/wireless/intel/iwlwifi/mvm/mld-mac80211.c
-index 5d1815528ac0..7ddbeb62883e 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/mld-mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/mld-mac80211.c
-@@ -46,7 +46,7 @@ static int iwl_mvm_mld_mac_add_interface(struct ieee80211_hw *hw,
- 
- 	ret = iwl_mvm_mld_mac_ctxt_add(mvm, vif);
- 	if (ret)
--		return ret;
-+		goto out_clear_vif;
- 
- 	/* beacon filtering */
- 	ret = iwl_mvm_disable_beacon_filter(mvm, vif);
-@@ -106,6 +106,9 @@ static int iwl_mvm_mld_mac_add_interface(struct ieee80211_hw *hw,
-  out_remove_mac:
- 	mvmvif->link[0] = NULL;
- 	iwl_mvm_mld_mac_ctxt_remove(mvm, vif);
-+ out_clear_vif:
-+	/* mac80211 won't call remove_interface if add_interface fails */
-+	RCU_INIT_POINTER(mvm->vif_id_to_mac[mvmvif->id], NULL);
- 	return ret;
- }
- 
+ /* Lowest firmware core release supported */
+ #define IWL_SC_UCODE_CORE_MIN	107
 -- 
 2.34.1
 
