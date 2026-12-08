@@ -1,118 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796765651;
-	b=nH8op+pcGBw3eYcaoBclbqQR4ryJmpDI+2wY0Py5RJPgivyLUVXUMQGf1y59oQAtTiuR
-	 7jJzYGUhcddDHHuNcZhMbWPuDLesZpZfDsdsRCfvr1r6odPSOm9JM7zf77cN0fuEWyRsa
-	 KZ4OK2pYoP1Qks5B5YbRASYte6SQFuqoGbNXI+6DVg1iKtPYy2AImY3Kgz+KVeco8+B1k
-	 5NAGHB8RbjjeOMtgoRl5b7W+m1akEr4DSEfXxHeSctXQSQIeUJF+8euGFZVAyvAqf0rkO
-	 Ksqq/ZFxbi5uLki233/OJ6Q9Stl858IfmRgwc+bT8Tz83ZnK4aImtKkTQyS5XCCzfMg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796765651;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:X-CLAM-Verdict:X-CLAM-Score:X-CLAM-Description:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:Content-Type:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4keQXP1NBMvPvGmEfHNi4G7akOa2sl24N2fE+QXNT50=;
-	b=z7hoLGrvcSbhcm7/sy5kT/5Gf9DZ+oyZMCdcY0OfnACfht7uWch1m2ve/riZUhtdTm0B
-	 KQ+jqH784opZnImfFbEXkWGk0ZLRj9zav28iKWrWP+YJU+5lK6odDY/l7ZAB8uaQpCCmB
-	 daE3OUa/hVlsHQuN5nIOD92NLIptMgJYaRQCCOXLxEjWa2EzsmUtF90upjhz2jf4svFPo
-	 IRG5U3biInEDJaBQlOcxnXA4UNU5HO2RrrS1NP31pJY+HW3H79rotfQlNzBZlqHfyo48i
-	 zTofDfyts+FZlOZ6PrPXaUEUdgkw5ExUrIDqbD1//czE/vzSc0zOUfyyFsjpTxxxrUw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=philips.com;
-	spf=pass smtp.mailfrom=bbl.ms.philips.com;
-	dkim=pass header.d=philips.com header.i=@philips.com header.a=rsa-sha256 header.s=selector1 header.b=PGaIMkbz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.7
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013007.outbound.protection.outlook.com [40.107.162.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796766222;
+	b=LF7h2m4YvxezqvnfcqsIUecIRP7gT2MwBvbFTPa4XodbZ/71rcRFOBnvVIF6kjPr6mrn
+	 PtUO/ohZA9jrqOt4EptDs7qDZa41qh4YfHkx9yKHewsJC+1nt8U4JNlWzwOmh8oR7srkI
+	 lOHWd+yYLyDd56Fe63KSO2RzdxXkgXPH8GdS6OFnIWJjIBdUglRgl9igDF5RJ8bsaprkH
+	 P5oVPLl3LuElCvSZSOA383lOOKufYmIntCsqiG4fOt/nNJ7CXMvjV72jsS4OJZlhRkmCr
+	 29nwByVvciN1k26/MnlBuu2XU6aIR5LAqWSLhHUfvJ+YEqZxBh4+1bJNsl/FMYCR7ow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796766222;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=;
+	b=J4Rf+lN6925fZG6VppIi+qK6fVJJ+8ehmQTkvMYuWGY002zj0nH89xOHTJkHhCykc6Uo
+	 Ff2iNk9EblvYgkEGTYrZkHLZM/DiS+rRF5v/Mvvzn4ecxq3ynPSETmeaVb3qg8ozeKndm
+	 rbOgiV0cp7OX8CjFR6gRkX0rML3fqU/Z53PRLO0v4kG40HLQfNDVgocHHxUw52LC+bMof
+	 luXHkRzoCfXEZ9sUkgdZdeMpkJJpcP4y7jsIGOh0KEyv+8BxhaFPLfypVHpzyrb8E0Jrf
+	 2xdq7LfqDT5PRHyllKGamUxfqfAvxw+OV0d+BmO9lPbj3UB/4AeHk5lomM+rl1Naccw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NFzwXK7t;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nob0FPyb;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E480E606A32F
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 21:34:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E480E606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=philips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bbl.ms.philips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28C31606A31D
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 21:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28C31606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=philips.com header.i=@philips.com header.a=rsa-sha256 header.s=selector1 header.b=PGaIMkbz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=m72AxTt5nxtw+9GlRGXQFEUFq+2zgnlubv0I8AXe6M0sE9gghqkfodIOJ9YwVrrcrRxaoUUFZ/TOOlxbsJ+I5uUNeEBEnJ/qh3CEfHndZFpyqVKULsgyaqfif+ZIOY6Qls1eQAobM2PSyueYfctT4jytVOv78/mfEAlwKiOt2oX++eRtops+ZwIymecfFfY7+LR056bmEv/OyvRPkiTwCGA7SERrwfTW7p/ksKhrRczeWV38wbXj0dDZA9i937PADjuiVrzR59CQMVANmtAS2LZoAaGygdrErTvDq1NpRne372s/cMeDpCGBPUm1LLGGjZbqcvvv7nSEDjqTy7i5HA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4keQXP1NBMvPvGmEfHNi4G7akOa2sl24N2fE+QXNT50=;
- b=QvWziqsTpzX47t7iaqIItxnYw8uCXcVU4Ut5WAVVPQgczltzQEIHgeqDIAOip04TwB8vmWHia+iHbJrT4so34tZBWvtpGjBXDJ0jYh+mZSTVUucZ8xQOSQT3AxiDDehneth+v1dnDpaM0Us+ckL9Cn6fNUbx8i59tZGCz3jTeOE7GL61Pd1Zhak1CfoXGSWywpdnujRnGoKCF6tk75yZuzdyELjxfQ0IoDmIuswykeAVvNrNDNXmL+EnzEghDD/D2M3Ih7BMiEsCSmevKm58kRn1dBiOz6rX0jZkYnUx5uSQMhcTh4ww+43s8ubVf2UKPJbML75XT8qArnnQGLLLAw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 3.248.88.141) smtp.rcpttodomain=vger.kernel.org
- smtp.mailfrom=bbl.ms.philips.com; dmarc=pass (p=reject sp=reject pct=100)
- action=none header.from=philips.com; dkim=none (message not signed); arc=none
- (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=philips.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4keQXP1NBMvPvGmEfHNi4G7akOa2sl24N2fE+QXNT50=;
- b=PGaIMkbzngx7GgcAnq81Hr+0MD/+rS3v4tBOZ5Aiun9wzw5aRfNrxIAQ5hvvnCSi0RGHWUScSWNXSUvOfgilfrEF4x1mmVMUblVN+aXOIofQBUqLtZdxOitylhMX36HVpCvFGtiadq61rp442sNnV8PYts3ooFwn2kA0Okq3EiQ=
-Received: from AM0PR02CA0114.eurprd02.prod.outlook.com (2603:10a6:20b:28c::11)
- by PA1PR10MB9491.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:557::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Tue, 8 Dec 2026
- 21:34:07 +0000
-Received: from CPH1EPF0000051E.eurprd04.prod.outlook.com
- (2603:10a6:20b:28c:cafe::15) by AM0PR02CA0114.outlook.office365.com
- (2603:10a6:20b:28c::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
- Dec 2026 21:34:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 3.248.88.141) smtp.mailfrom=bbl.ms.philips.com; dkim=none (message not
- signed) header.d=none;dmarc=pass action=none header.from=philips.com;
-Received-SPF: Pass (protection.outlook.com: domain of bbl.ms.philips.com
- designates 3.248.88.141 as permitted sender) receiver=protection.outlook.com;
- client-ip=3.248.88.141; helo=ext-eur1.smtp.philips.com; pr=C
-Received: from ext-eur1.smtp.philips.com (3.248.88.141) by
- CPH1EPF0000051E.mail.protection.outlook.com (10.167.241.233) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 21:34:07 +0000
-Received: from smtprelay-eur1.philips.com ([130.138.84.184])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 256/256 bits)
-	(Client did not present a certificate)
-	by ext-eur1.smtp.philips.com with ESMTPS
-	id aoXKx8sWif0UDb2p5x6WAe; Tue, 08 Dec 2026 22:34:07 +0100
-Received: from mail.bbl.ms.philips.com ([130.143.87.230])
-	by smtprelay-eur1.philips.com with ESMTP
-	id b2p4xpDuObtn9b2p4xioeq; Tue, 08 Dec 2026 22:34:07 +0100
-X-CLAM-Verdict: legit
-X-CLAM-Score: ??
-X-CLAM-Description: ??
-Received: from bbl2xvg1.bbl.ms.philips.com (bbl2xvg1.bbl.ms.philips.com [130.143.220.100])
-	by mail.bbl.ms.philips.com (Postfix) with ESMTP id D13551800B5;
-	Tue,  8 Dec 2026 22:34:06 +0100 (CET)
-Received: by bbl2xvg1.bbl.ms.philips.com (Postfix, from userid 2884)
-	id CEFEFFE0207; Tue,  8 Dec 2026 22:34:06 +0100 (CET)
-From: Vishal Gupta <vishal.gupta_1@philips.com>
-To: linux-wireless@vger.kernel.org,
-	jeff.chen_1@nxp.com
-Cc: francesco@dolcini.it,
-	johannes@sipsolutions.net,
-	kees+treewide@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vishal Gupta <vishal.gupta_1@philips.com>
-Subject: [PATCH 1/1] wifi: nxpwifi: fix dangling RSNX IE pointer in saved beacon
-Date: Tue,  8 Dec 2026 22:34:05 +0100
-Message-ID: <20261208213405.3621116-1-vishal.gupta_1@philips.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NFzwXK7t;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Nob0FPyb
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B8KkCRl026523
+	for <linux-wireless@vger.kernel.org>; Tue, 8 Dec 2026 21:43:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=; b=NFzwXK7tS1DeUd/Q
+	9rq67TXIxym46m155w2auMuzgmLgA5i2wsuMfnc7Tqorv8T66gfyV8NX8E3ox2Wb
+	TX3NtTBylXtfRASHLqGqjm9lNB6R0Ca4OgvDahb8gmj68gXXF35yAszBHDpFYZkj
+	XVd5hPTRwH71zoq+B8OQWb8HOe3wUwVHwdXR7PtqO7EMU+bcEn8SNCqrQ6KIDVx0
+	mkNBPAcwbykraW+SyHVQ48y0ad5DHsVtatJge0ErbQuxcVWq7mfv6bVty0E8TVvD
+	wTWsnhOrSyZgRXN7LtiGVHtnoRvBtKNGL2mJgxXjap7dGxEj6NfBNTvdsPy1gdl7
+	9Gmxkg==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerer8bn7-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 21:43:41 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38355b03cb8so207797eec.0
+        for <linux-wireless@vger.kernel.org>; Tue, 08 Dec 2026 13:43:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796766220; x=1797371020; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=;
+        b=Nob0FPybxTOcIbBx4jhUjldEkizZ9+uKfdlUX2dXF0q5L5r7JzMtONWIVqt/LojZLl
+         KdVshgx1NjdLhutq59XI7cYDsv+Cfz5QYledo96hGyiv394C9GTvoRnWc+cHVv/rfxQC
+         McXmL9kjz2Ah4c8scWv5RqGLeQsvABPzNJQ7FyfZhkwchZ2mJ0Kq2elKyaHX784NXmya
+         vnPeHoof9vK0BHiczFblzmSIG9dFrfsDmSwp3QxOECX6mnHMu9tqNXqqGCAvoxrhL4Fw
+         y+MjYPpCDXFNziidvusnyMYj0om+euEeZseq2/XBZK2xvX8YSixgZMWyrMQB3Q+rY3Ky
+         8K/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796766220; x=1797371020;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YoZJovOzroiQoGHkYTQ+ODtixhP149qHI2Hii81nbmI=;
+        b=YvAJibcSASCsrXBwQM3iiEjQM1ZuLLhLNLuYR/wcQ5KlZPnLDQpuihQEBbuWSpvGlC
+         96GGG8/UDaUHV1Dgn9pRdSgVDy5hJPgzGieDPThcC4cwJWp0f9VAT/8oKQRoCKJ2qkN9
+         JKyF4NkpvI1R+G3LAR+8LDPbK9zKXIOOA6xjfFGL60MMXPPniH6VXiZL1GOHqZj4b0zm
+         JDBH1zIfcs9d0QxF5hBUcEZyfc3iFU7Bu1lI7fnwKk9SJbaB+S8dJ4SLDT07LKvxEaOY
+         GqNt5m6t+e5TM336wJRTlEHLRqwQWLUQMvREaDX4D0ce0sC56grJtusEHFYvpXEs04Mc
+         YNXw==
+X-Gm-Message-State: AB4q+uFLv35tUTBNJ2C6DmRDIDBoH2vcBNVP/6ufbfuETYCw+0PC2vO+
+	kw4S5cZ+Qpibu4v+P/Em9GGkb6Vb47CyvhLqII3qtEHZpANcGXI+ozVwXWccjncIPu3Fz9ONeyx
+	4yUQAC/GZ3pcYOdeVCutdcRqvOy/t78Si2BnFs/00zFiA/w8YkdVMgXrKHU4lrOgoQnFiLxL9J+
+	Fszw==
+X-Gm-Gg: AZFdTZfmHhEv/S/eBEOFzakM1j4ZKnBHkC7WJAph5q9kUJGqgbIDnV09kO5Nj6DlICG
+	T5iGH6AWoZ6qOMuNUl0rTSsu9wNQjqeQOrq4cAokrFbsIO/EljMePrG2eKz32B0w4a+pHYOQvsS
+	QjADfpjXlfb9eOE/tVHpD12WDDP8fzk0Ipuf7GPkXnI5Fd/dprQx1JF/q31AleRHuvfA+1Q0Hai
+	BrbnSJfq+QTOU1RgzNhGqHiRGYCWNM5YPphD+HTrK6ge+wadJ+n6GXp8SB5zgffKPsmsM75S3u8
+	0pTUGiygq4OqRY8qYOlgg1cG1ELW52sjHNasY2p10GnI0ixYocLauxGfZC+xwBDMQ8vh5HYWHI+
+	xSWdpAGH+pR48Nx2Z2kTHXyWa9D4BreXVLXrj74kFGNPDpf7j+65xuNtggLaRA8QNuZQLerbKlb
+	kSA4soodN8vViC0H3bJlX+hh7xvSI=
+X-Received: by 2002:a05:7300:7f26:b0:381:d92e:ecab with SMTP id 5a478bee46e88-389bc32a39fmr639463eec.11.1796766220353;
+        Tue, 08 Dec 2026 13:43:40 -0800 (PST)
+X-Received: by 2002:a05:7300:7f26:b0:381:d92e:ecab with SMTP id 5a478bee46e88-389bc32a39fmr639444eec.11.1796766219613;
+        Tue, 08 Dec 2026 13:43:39 -0800 (PST)
+Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef9b84bsm621688eec.19.2026.12.08.13.43.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 13:43:39 -0800 (PST)
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+To: ath12k@lists.infradead.org,
+        Sriram R <sriram.ramachandran@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org
+In-Reply-To: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
+References: <20261203043705.2936613-1-sriram.ramachandran@oss.qualcomm.com>
+Subject: Re: [PATCH ath-next 00/10] wifi: ath12k: Prepare ath12k driver for
+ Wi-Fi 8 Control path Changes
+Message-Id: <179676621881.749989.6780852072470587948.b4-ty@b4>
+Date: Tue, 08 Dec 2026 13:43:38 -0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -122,68 +122,76 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CPH1EPF0000051E:EE_|PA1PR10MB9491:EE_
-Content-Type: text/plain
-X-MS-Office365-Filtering-Correlation-Id: 06caa70a-576e-4d61-dc33-08df5572fd40
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|376014|1800799024|82310400026|23010399003|18002099003|10067099003|56012099006|261021121427099003|261102123227099003|261009223027099003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	+AsF1xpTa/a42jThSl8o2GrRDe69Vp40kR0cIz4ZEmHLS4fCvdB9paNS8ryv4JXXuC06glEzjQabfuZoB6XpVUBV+tCJj8g4AX9u4gAdCr70C03j8QpifI3GU5ItHG8+aXyG4uAvxWzUA/xZt2WKMuljqjMc+Gf3FPC98MRDSjW40jZES2ye5O1600grhPBYkZiXM99LIjcswG4WoeoZKWquAPMlxvb/rrlrBX5vYjTjQVP+CtEwS0Ec7dxXIG/n2RyjU88JMrOaY94sT/yxoCRGRfl8+4q5TsmCTGzVawsEXdlkjkhlrZiVRqVHLUntbbqL2WPrusRza9xln9zKhMSZyibK0R18VEXUJejwu4NUq03d9HAcyOqdAgU8qMdYdxvvv4QBBLS6mFB0z5v2jrGcKkJsoMYlL5QBjzRgSpRF90TbbGUzkS/ShuUnCwSlRCppiWL21lILie7e271sLVoMet0FBXL/j3PubvFKBIV+fUYP294xxJ/Yv4iyWCtB5JcUlZVjWCxZfK9IpHMmiBLTlOOlMywGmn3PqDoHCz+yXrmZYAZaQFPey9KhVRPd27HdmqgTsNQ03Ys0AvJ2H0nr8ijOWu1WBHX5peyVfxUCu7OmqmvRz98Sajbu0oDIw2ASOya1mUiSC7qszA30uDR482+uTEPbFOqKCHaDSnQ74OPnldvTp1qB9ay+BWBgTYjcSxrbkFWALEfkVNEYuQ==
-X-Forefront-Antispam-Report:
-	CIP:3.248.88.141;CTRY:IE;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ext-eur1.smtp.philips.com;PTR:ext-eur1.smtp.philips.com;CAT:NONE;SFS:(13230040)(36860700016)(376014)(1800799024)(82310400026)(23010399003)(18002099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	gdrevO8G5PDQtYbvbXfztfX2l7MUR3O6Nvf9xY8ag03j2FOdZMn2ZXKM2hfrgQ+lfTB2/Sfm/0zYZjZH1feKTdCBo9S7mJsNk2cHyqKa7GBXa7zfDz/CJacAaBkQkzXaAdXnroxxO8l2a61J0gb3zoh50XNC4k+zYdthedoiTow+bvWk90IqSyeKrYkZZiLAZ3s21iXLD7vrcSWDXnH5QW1nLnxYxjdmoOTnzBdkXrSvf534xf83vN7GLF8CHhYB4ENbzLpjBX4qbEwgQ61Jv/xAWMemHUmQV4DViHOF7iKfPkjxGCuJPQf0GM12gU0SJAExCxVYqLztfAlD+Pj5WnYhFCxnIU4JCTAjgi5cPcFPfPsyV261VkT9/IYJhwMI0UpnAU08Cv5xR3+o1yUv7xdMKuVW2nRmEaHNUvEeZpopZ7TcaWqQgaieW5DaLda8
-X-OriginatorOrg: philips.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 21:34:07.2430
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06caa70a-576e-4d61-dc33-08df5572fd40
-X-MS-Exchange-CrossTenant-Id: 1a407a2d-7675-4d17-8692-b3ac285306e4
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=1a407a2d-7675-4d17-8692-b3ac285306e4;Ip=[3.248.88.141];Helo=[ext-eur1.smtp.philips.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CPH1EPF0000051E.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB9491
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA4MDA3OSBTYWx0ZWRfXwfyrR8P/nUhP
+ fqAfMfoR0Wpe/JPYnmTRtEed17RJG2MjaDioEUYcGauS0A6E9Hzgmkzmb9qykPeey5PGsPdVJKm
+ zMRNX+Kbrqt1awhcVw9IxFPy6X6wOEfxjzhBEhtdKQe7gYdQJpJ5b2Nz+MAV0T9jmjSVt76corr
+ mWAIvnKYLLKbxgNNGEhOEIbFMPMzZWYDT0aIWbMZrhke731PzeIQuk3eA7uIuw4kmkV51u3dl5j
+ qTLjNzT28y45It/4tEB6yeRjXA3C/Ye12GZqGrirWkkkkI1dFaNWcec8hMXwf+qTZB98x5hZSkD
+ vwXvgk8VfjgpEhm9gbH2PmLPKm7ZSRfpm66UE7yL/nznEjEpQiu4pW809qPOwu0xFpWTwXzhXBb
+ qNy07ge/YK/ygdFwEqjZsvxj+0cFZcjrbrGr9byBLlMfESxvfAmn1fZIqJ/6quG0ZlqrrTak6nw
+ htoOC3dIwJRTgLJuExg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA4MDA3OSBTYWx0ZWRfXyl4RJHazD/xS
+ UUV8GFiRvSyscvzlzmQK0WZ2N+vlD8+Ih0aFYgEnR647DP+TlS+uZZHYbWA9zDd2oaSubc2LBHr
+ t00HNeva1jkG0KrNGQJ8eFD/rSgwbTU=
+X-Proofpoint-ORIG-GUID: 1TvKDT_lom0JLC07jc6tQJ6DCXeRgMNR
+X-Authority-Analysis: v=2.4 cv=Nt1E4MdJ c=1 sm=1 tr=0 ts=6b187a0d cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=8ALOglzgGjfX4VkgXEUA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-GUID: 1TvKDT_lom0JLC07jc6tQJ6DCXeRgMNR
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-08_04,2026-12-08_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0 adultscore=0
+ spamscore=0 clxscore=1015 bulkscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612080079
 
-nxpwifi_save_curr_bcn() copies the beacon IEs into priv->curr_bcn_buf and
-then rebases each bcn_*_ie pointer of the current BSS descriptor onto the
-new buffer using the saved offsets. bcn_rsnx_ie is never rebased, so it
-keeps pointing into the temporary beacon buffer allocated by
-nxpwifi_fill_new_bss_desc(), which the caller frees afterwards.
 
-When the RSNX element is present, later users such as the SAE handling in
-nxpwifi_cmd_802_11_associate() dereference bss_desc->bcn_rsnx_ie and read
-freed memory.
+On Thu, 03 Dec 2026 10:06:55 +0530, Sriram R wrote:
+> This series introduces the Wi-Fi 8 (QCN9575) control path peer management
+> and association support in the ath12k driver. Wi-Fi 8 firmware introduces
+> several architectural changes compared to Wi-Fi 7 that require corresponding
+> driver updates:
+> 
+>  - Peer lifecycle management is now architecture-specific: Wi-Fi 8 requires
+>    its own peer create/delete path while Wi-Fi 7 continues to use the
+>    existing common path. Peer operations are routed through arch callbacks
+>    so each generation can provide its own implementation without modifying
+>    the shared path.
+> 
+> [...]
 
-Rebase bcn_rsnx_ie using rsnx_offset like the other IE pointers.
+Applied, thanks!
 
-Signed-off-by: Vishal Gupta <vishal.gupta_1@philips.com>
----
- drivers/net/wireless/nxp/nxpwifi/scan.c | 5 +++++
- 1 file changed, 5 insertions(+)
+[01/10] wifi: ath12k: Refactor peer handling for Wi-Fi 8
+        commit: 851367049c8999d427b9a3e19c15d462470e90ff
+[02/10] wifi: ath12k: update peer index translation and ML peer ID allocation
+        commit: 08ac8cc31e81a619baf2af0865022c01ad69362f
+[03/10] wifi: ath12k: Add peer create confirmation event support
+        commit: a3d8387ee3d8121ad36151812876f269b6e1000a
+[04/10] wifi: ath12k: Introduce ml_ready flag for ML peer ID registration tracking
+        commit: 8b80ebff7c1f93e4347f2c2990c429f7193ba563
+[05/10] wifi: ath12k: Prepare WMI to pass peer id and STA id for Wi-Fi 8
+        commit: da4c38079b9ab0456d8e4d8aff9f56d045324829
+[06/10] wifi: ath12k: Add CUMAC device configuration command support
+        commit: d38f1af852dc3a6d1be18e94c81b0b6ba5d1c57d
+[07/10] wifi: ath12k: Refactor NSS handling to support firmware-advertised capabilities
+        commit: e6bed4f7c5062d722a61e444ce213fbccf1534c1
+[08/10] wifi: ath12k: Authorize AP self peer and use correct peer auth mode
+        commit: 8f27da143f120b11e193e9a1cb26651f33d15ea1
+[09/10] wifi: ath12k: Add WMI peer assoc queue parameter support for Wi-Fi 8
+        commit: 40a7ff2846a8b0fd835f98537428633503bc9358
+[10/10] wifi: ath12k: Add dp peer assoc arch ops and mac integration
+        commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/scan.c b/drivers/net/wireless/nxp/nxpwifi/scan.c
-index e1f7438fceb1a..dca2dba49a00e 100644
---- a/drivers/net/wireless/nxp/nxpwifi/scan.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/scan.c
-@@ -2703,6 +2703,11 @@ nxpwifi_save_curr_bcn(struct nxpwifi_private *priv)
- 			(struct element *)(curr_bss->beacon_buf +
- 					   curr_bss->rsn_offset);
- 
-+	if (curr_bss->bcn_rsnx_ie)
-+		curr_bss->bcn_rsnx_ie =
-+			(struct element *)(curr_bss->beacon_buf +
-+					   curr_bss->rsnx_offset);
-+
- 	if (curr_bss->bcn_ht_cap)
- 		curr_bss->bcn_ht_cap = (struct ieee80211_ht_cap *)
- 			(curr_bss->beacon_buf +
+Best regards,
 -- 
-2.43.0
+Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 
