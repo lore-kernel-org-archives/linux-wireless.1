@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796752482;
-	b=hUo25w69rTbC++6gMHNeNbmcd6IAsVIBabE9EhFznlcb9bDPX18b5BD0DCaFp2QRbjqH
-	 uttHhvxO6IFLEDaecWGBd0AVKl0891ipZPlHOknJPGUrIlo5ueNGajC2MV21t+1/J7oZy
-	 UZfBHyHFx8vie+lva/HQ0yPjb+0QmKJhEBjJMyJiWA4oDo2O1GnU7CYNM1lcBDIbd99PL
-	 a1PikBauSUQZpT6bcUiyC98OHsLEDBBCvHth4xPT/IwchjGYAZe7u/csnX3Bd1PE9wcTg
-	 lS1gl4j1MKvmp/OaJ40RN91WEw9L4qMhAoJCn5SpuQHNRLGOCzE0GO/NsTkVODMrPBw==
+	t=1796752483;
+	b=5JzBWxYRElwKOYS228dvlNKxrw6BP86gb+etNqzptWrIyqqUPydFIa8Z1RFVoIne6kyn
+	 nvcr78vP7FDuCGaIbP5f1N8UXqZqOBdA4J7VUQDTsoc2yAnFXi5tz0+GKp0i0/5djEeyS
+	 HiLmca/NJQ+zQZFcJsM4XUQ+T5VWBgAZmCUep/KJLM4Q7GL3O9tY16DssgdY2vvna606I
+	 3uVGjo4YX++H8aNUqBq83o0azoZGcOjURQAJVvqbkG+PbaQaVBW3mMnYn0jy/DeTeipQ0
+	 vaEsueVCGvD5et7SsyRIhxESJfdUlpL2fvr3Ce3rR0Q385YQe3XDwM9iat+g7XI29tQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796752482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796752483;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=psVG0YTDRBwiXvobpU62Vc1L+EQpCl5A4tGZJX+1UGY=;
-	b=EB8yV/whf2He2l8NlT810r2+xZDL1CVop3ni/4ZtEl+0v4cJERAHTK52pF4bGr9tTL8r
-	 2C66ybHsLfAQD2C2NLXO5ykurCM7yKI8AJIX7HgznJlRWiSbYLxqDcuUF7CLar0zr3JX9
-	 eLB4JxASMowbnwQPa6vjC+xBR4bAefgFO7DdbttUNH3Y9UDbcSwYcmzyTYV3CqraDrTrs
-	 pMwNx/y94jVQ6Gscjtf0TTOb2GVI4ZOZ1cmnNwuVh3YKa/MIab5ilgjOfeckDg9tRranz
-	 nYE7Siy99bX+4Hr3E0C97Y2Rxx5CUWmQHh4SJnMcWh8oWh5wCpl2IEtV4vRiH0mz5nw==
+	bh=LWb8VNfXnLsSydZnF9ciHsU8PHEBipWdx5F404WNBiE=;
+	b=G8aum0fnRCIlbQ0CgAlYRJ1hqVRPt4wgR79MRLK4WDMf+EYUYkW8hKTyJnnr9CZYD0nq
+	 FqOK/4/V0M/Va82RK23wFFfuGeWoSdJTNHI9nl8GquU/mCgXi6RME6A3LzWuuVlxroQyV
+	 soL8mC2Wb03OhMb/bk0rMt30p7whQAI+5fhPa92qBsDRhh7vYv81d9GKeD0xkv3vMSG7m
+	 0CzAGGwz5yEzKu+aVvAtbkD6gppUTeAhkxqc/5oQsY9rzIpos0xFIRlibwNN6cQTRkek7
+	 GmJkPDsN32tTe/ZfF69gZAkMp8yMqjFckOHQ/vHJtewxr/UW2NF7tfahXtkLdBGubtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tja8Bc5N;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WG5+tVoM;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC052606A330
-	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 17:54:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC052606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784CE606A339
+	for <linux-wireless@vger.kernel.org>; Tue,  8 Dec 2026 17:54:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 784CE606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tja8Bc5N
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=WG5+tVoM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
 	s=mail; t=1796752480;
-	bh=psVG0YTDRBwiXvobpU62Vc1L+EQpCl5A4tGZJX+1UGY=;
+	bh=LWb8VNfXnLsSydZnF9ciHsU8PHEBipWdx5F404WNBiE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Tja8Bc5NztDWg6cV1UN5nzukoHYHiCkEWtRbNQc9kWRU95UZWnksbpxvt/5CQAB+B
-	 GCk77pUB1+HD7UpsbOY+V3pRqdwFiygmTIz+S4TUC2OHYbVNXFeRe0Tuiyfgb69f/7
-	 ERKt07M6iTvwbMzTfonlHJZCHuvMY6xQynkNYBXiBfpY3r8unCL98SUctMCthIfS4X
-	 a9ZLAWI3ponkIQv22AleEwklo1k4HzPoJagj57R2FjylsT6hjZ77RI3dWZhEHLvO9s
-	 VONvyDTOR+iStPpWXMUy/N63UFWlQVANIO5MPIB6QturOWrVVNhR79zFd8sjBfZayT
-	 +n3zUlLMpWPBg==
+	b=WG5+tVoMxZyI0kbL5B7NW1PZa8J3o/ctpWiECkIBkaIFsAxh41dVmpD61e2dT4f0Q
+	 NPuP0WgZiNJkObYVzV03AVwm/ad/EgCa8C1yWra5ftsU5xu9bDbiqm8Yiif22VIsTu
+	 degr2Jzbe+p2xm3VyGOry7iBJEwygDml9XwELp0Zg6I6OX0FewkPGpsSPmCqn/3TyZ
+	 +AH9ypyDdc0z7lqMygyJgfiou2aNsAgeiVAjQJup29qZ7VcQ1u3V9/GYoMCBylmCTC
+	 NxarJW3iPEm9l8FEhEOCiK8sKaLf64O3fkzqIJKWhWlFYTc1+i7figjwHP02L0M0y+
+	 5MnSL02WKD33g==
 Received: from hermes-devbox.localdomain (unknown [100.64.1.183])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: bbeckett)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id BB40F17E0945;
-	Tue, 08 Dec 2026 18:54:39 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 73F9F17E11E0;
+	Tue, 08 Dec 2026 18:54:40 +0100 (CET)
 From: Bob Beckett <bob.beckett@collabora.com>
-To: Luka Gejak <luka.gejak@linux.dev>
+To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: Bob Beckett <bob.beckett@collabora.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	Po-Hao Huang <phhuang@realtek.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Bernie Huang <phhuang@realtek.com>,
 	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	matthew.leach@collabora.com,
-	kernel@collabora.com,
-	linux-wireless@vger.kernel.org
+	"matthew.leach@collabora.com" <matthew.leach@collabora.com>,
+	"kernel@collabora.com" <kernel@collabora.com>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
 Subject: Re: [PATCH rtw-next 3/3] wifi: rtw88: add a module parameter to leave crypto to mac80211
-Date: Tue,  8 Dec 2026 17:54:15 +0000
-Message-ID: <20261208175418.1256749-2-bob.beckett@collabora.com>
+Date: Tue,  8 Dec 2026 17:54:16 +0000
+Message-ID: <20261208175418.1256749-3-bob.beckett@collabora.com>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <179633181691.103641.4031921917735493662.rtw88-pn-guard-v1-3-reply@linux.dev>
-References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com> <20261203-bob-rtw-next-pn-guard-v1-3-49f5fb2b7473@collabora.com> <179633181691.103641.4031921917735493662.rtw88-pn-guard-v1-3-reply@linux.dev>
+In-Reply-To: <2f87b62e747e4d478511152841f99fb9@realtek.com>
+References: <20261203-bob-rtw-next-pn-guard-v1-0-49f5fb2b7473@collabora.com> <20261203-bob-rtw-next-pn-guard-v1-3-49f5fb2b7473@collabora.com> <2f87b62e747e4d478511152841f99fb9@realtek.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -76,17 +76,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Luka,
+Hi Ping-Ke,
 
-On Thu, Dec 03, 2026 at 10:03:49PM +0100, Luka Gejak wrote:
-> If I turn this on during a download, a GTK rekey can move multicast
-> to software while the download still uses hardware crypto. Turning
-> it off again can leave keys in software, since ieee80211_key_replace()
-> skips the upload when the old key at that index was in software.
+On Fri, Dec 04, 2026 at 07:42:21AM +0000, Ping-Ke Shih wrote:
+> Robert Beckett <bob.beckett@collabora.com> wrote:
+> > +module_param_named(sw_crypto, rtw_sw_crypto, bool, 0644);
 >
-> Could we make sw_crypto read only after load, like swcrypto in
-> iwlwifi and nohwcrypt in ath9k?
+> The module parameter is deprecated and discouraged API. Please avoid this.
+> For debug purpose, adding a debugfs entry might be a possible way.
 
-Agreed, thanks. It's 0444 in v2.
+Thanks for looking. I understand the general preference, but I'd like to
+make the case for keeping this one as a module parameter.
+
+It isn't meant as a debug knob. It is a workaround for users whose
+device gets the MIC verdict wrong. With a deliberately wrong key
+installed, the RTL8822CE still reported a few percent of the MPDUs deep
+into long A-MPDUs (from about the 3rd-7th MPDU on) as decrypted without
+error. Patches 1 and 2 keep such frames from poisoning the replay
+counter, but they can only judge the CCMP header: a frame with a
+plausible PN and a corrupted payload is still passed up as valid. Having
+mac80211 check every MIC closes that, at about a third of a core at
+600 Mbit/s on the Deck, with no throughput loss.
+
+The users who need it would set it in modprobe.d, and many distributions
+build without debugfs or don't mount it, so a debugfs entry would not be
+available to most of them. There is also precedent in Realtek's own
+drivers: rtlwifi has swenc in rtl8188ee, rtl8192ce, rtl8192cu and
+others, and iwlwifi (swcrypto), ath5k/ath9k (nohwcrypt), b43, p54 and
+rt2x00 have the same switch.
+
+In v2 it is read-only after load (0444), as Luka asked, so it is the
+same as rtlwifi's swenc. If you'd still rather not take it, I can drop
+patch 3 and resend the first two on their own.
 
 Bob
