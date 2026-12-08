@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.248.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796732956;
-	b=ZOZrQnAl89vHKHw4CZzKxWJNfIrpmlenJFmT8/6uJX+yRYmLJUYgpqOc/MQRWI/IOcnA
-	 9YbqYsrCwyAIP2wPbmF6odFZCwq+d4Jy3GpiEiqojPwxL0E/4ZCT4XZ06/SL13+TWqzFe
-	 6nFU088opQ/xpjnsPPSY4I+69VdHOfbz9MQlAigwo5EGoxhwARJFMBoV4jMjHhxQuACU0
-	 Ko3yy7h8tROXYlaY5S95IvL2/z3Pq8SW8Vle7GxB+ivTbQoLUovshjtlfbj6e5hzC2GQ8
-	 FItrptiz0UmLUie29uHUktt6cjZiDxs4rlY517DlWWlauZwAEuL+t75WR1Ow7+XkHDA==
+	t=1796732957;
+	b=FqjjWhIISg018QYaixKx0XCA2ge++4z/+mv61He+s3iohiuwl2QPxnV/dHWmMX/rxmSe
+	 NDfP+9LIBQvAQPpuPNrtWfjKXyHpNZbfQRFLaMN+TvmYjoYplDSKxlTB5ZsUIULzw/KzZ
+	 C+zbV7U3foPoFZ/qcmmgzXs8o6/mDWzCnKWcqMz67bhQAAJ9QE8mnUevFYQG4pzu7lu1V
+	 Gbs5VhikOosDE3w9TStIcGGRm+EWr3PPuKqQiU8bU4J6CMhTtO+0U5BMtgzSaT+epD6iV
+	 xCJwG3EYuVQDO+Z+IE5oByeEKtXnph/tV9xeasjIN0TUXGBXy65zRD83F/6rTB26/iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796732956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796732957;
 	h=DMARC-Filter:From:DKIM-Signature:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+fmhgKtJYiOSfgLMluX4skyyN0HGCGaeo571fqyRmVc=;
-	b=ZuQAxWZaNd83N0z06APVTJ9+NzNzGGDpWM5bSjv5bCUv1L0h7Cnkc0rDCw1Fvzy4IB6y
-	 eZO8B9yVvZ2rvQBzgRD9JJCulgb48dCCzndyHoryA42RKNhwh7xpfYXAc0i6VZp3I13zi
-	 qpzM3ebdSXK+5txnLxaFZC7Qx220AMPii3lPgfjvLKbBPdYoGvuy4q85e+BJcfYBDSFpm
-	 IdrU91pguhadqmDv3/i/toqNNojyXKKUC27iwFWjJknrwMfza5OjY3sC+4ZORP9+q4aLj
-	 IBs6HJOww6AkxGNje8LTAcJjJIQ2A+ZlsJwGqlkhJuGYm5cbPHw6hENNZ6FhTvFc9Sw==
+	bh=jzhSXaV1Y/4Zh4TpvB/BpzOybutkWplmzZBl3gAOcRE=;
+	b=0PCZnECCoLVlUrpJcbhTdlV+32ryupLoZ/0qPJM+/LmsbymhoA+GRIwlNoxwIfJdRFST
+	 vnnkDVG2reVpo+Tsc9qxSsHf5VAhazToi2w53Wb6SiyknYQoCDS2TdU9rWm/IsIcxBV0F
+	 lSQeKtQB6m9ufY0G3aaTJGIqGaPj8dKhHfcVExsJKaVRDWwiI1OR1S/S2eIBbTX8i0rKQ
+	 S3jgPqrwrsrJXdRHs4NWIjhBskIB6/oKk1+0dXdQgFFTvG4JaZwUcpIjraJnxPEZPlfmz
+	 lTs1u71C7Q+OH+kdc+eX7jmfQ1izlr/aZ64X7z6+aMmBhuYyBAfvUE6adY9iH4NR9Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=deq.rocks;
 	spf=none smtp.mailfrom=deq.rocks;
-	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=hbb7oVXe;
+	dkim=pass header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=pJqXq03W;
 	arc=none smtp.remote-ip=91.216.248.212
 Received: from bulk0.mail-out.lima-city.de (bulk0.mail-out.lima-city.de [91.216.248.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D272606A333;
-	Tue,  8 Dec 2026 12:29:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D272606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318E1606A32F;
+	Tue,  8 Dec 2026 12:29:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 318E1606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=deq.rocks
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=hbb7oVXe
+	dkim=pass (2048-bit key) header.d=deq.rocks header.i=@deq.rocks header.a=rsa-sha256 header.s=securedbylima-20251205 header.b=pJqXq03W
 From: Andre Eikmeyer <dev@deq.rocks>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=deq.rocks;
-	s=securedbylima-20251205; t=1796732947;
-	bh=z3Ay40i+9xisfEN1+4G11LTEPYWtDnKSHe8pSobjMI0=;
+	s=securedbylima-20251205; t=1796732954;
+	bh=++C5/HS95JG4etSZ4J5bZoXt+xosDf/FkWaUALYdkNM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=hbb7oVXe/x+ZkYndHiL5DcvKGwzQNldL40zzH/yDrtNkiIYyN9Njf2Ixeg+ij2qAO
-	 8/MB9Ka+TVdz1Ui7Rd8/effJLj4/IfGQ0+e6fPptoi6h6Q+bvg05si4QrI2byO3VtI
-	 SvGUkRG4HSqSvAaqBHyUu3+9/lOwrJP6mIKAo485SFFoutUu3QGfF+XxCgDGgZZ0Zs
-	 1v+fl6rszwEGAAHfaJ7I8DdN03Qdb0WU1myroPPMiBczUaorH89IaTFxySecZTeWX4
-	 cJdBvoeDrjUdXuaSL4NrcZnFGVIDdohZXsxmkHWnBCw9gZC9LwNCMcf58fZ+kAxoAi
-	 hmkqoOTPEcHOw==
+	b=pJqXq03WMUwo3CCzxtK2KqJ9opHKUc9G76Vvkr6Qj7RNrB45mSxNdErkFOn+AN8mI
+	 f1tkBCtQ9fRHks4Tv91rJwV3ZGvHWAdPYCKott7EAEJLH1tOZAIvRYTxWuJ8wq6JmV
+	 xsSwFTve8ZgM8TEU16HETfUxy/YxjN+Ej0NDo+zvndDpnSSJDJW8/KU3iqcHlDeU9E
+	 ttt/hCvuDJkvVmv3dnpcfhDiYiZlLGn5D4rByrS8kB/gRmJTnzbIGjHlpShWFBMwVO
+	 0fQUcCKLlDPWD/BtsarBU/ur6pkEED8B2sd5yXaBRnivE8MzBOKrXyzymkZ1LCuklB
+	 bVmSCEYRdM4qw==
 To: arend.vanspriel@broadcom.com
 Cc: linux-wireless@vger.kernel.org,
 	brcm80211@lists.linux.dev,
@@ -55,9 +55,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Aditya Garg <aditya.garg@linux.dev>,
 	Andre Eikmeyer <dev@deq.rocks>,
 	Yossef Osman <Yossef.Osman@proton.me>
-Subject: [PATCH wireless-next v4 2/6] wifi: brcmfmac: detect AWDL support of the firmware
-Date: Tue,  8 Dec 2026 13:28:58 +0100
-Message-ID: <20261208122902.176043-3-dev@deq.rocks>
+Subject: [PATCH wireless-next v4 6/6] wifi: brcmfmac: pass AWDL frames and role changes to user space
+Date: Tue,  8 Dec 2026 13:29:02 +0100
+Message-ID: <20261208122902.176043-7-dev@deq.rocks>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208122902.176043-1-dev@deq.rocks>
 References: <20261208122902.176043-1-dev@deq.rocks>
@@ -72,112 +72,354 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Apple firmware of the BCM4364 and BCM4377 runs Apple Wireless
-Direct Link (AWDL) itself and announces it with "awdl" in its
-capabilities. Add the feature flag for it.
+User space runs the AWDL election and peer discovery from the AWDL
+action frames of other devices. The firmware reports them on the AWDL
+interface with ACTION_FRAME_RX and AWDL_EVENT, behind a header of
+version 1 (16 bytes) or 2 (24 bytes), and its AWDL role with AWDL_ROLE.
 
-An AWDL interface is created with interface_create version 3 and
-interface type 2. The host gives the MAC address, the interface index
-and the BSSID, which the flags 0x2, 0x8 and 0x10 select. Add the
-definitions for the interface type and the two new flags.
+AWDL_AW, AWDL_ROLE, AWDL_EVENT, AWDL_STATS and SDB_STATE are event codes
+of the Apple firmware. Add them as abstract event codes, mapped and
+registered by the WCC vendor module like the CYW module does for its
+events.
 
-The BCM4350 firmware 7.35.180.133 lists "awdl" as well and answers
-every interface_create, including the version query, with
-BCME_UNSUPPORTED. Keep the flag only when the firmware reports
-interface_create version 3.
+Pass the AWDL action frames and role changes to user space as the
+vendor events AWDL_FRAME and AWDL_ROLE.
 
 Tested-by: Yossef Osman <Yossef.Osman@proton.me>
 Tested-by: Aditya Garg <aditya.garg@linux.dev>
 Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 Signed-off-by: Andre Eikmeyer <dev@deq.rocks>
 ---
- .../broadcom/brcm80211/brcmfmac/feature.c     | 26 +++++++++++++++++++
- .../broadcom/brcm80211/brcmfmac/feature.h     |  3 ++-
- .../broadcom/brcm80211/brcmfmac/fwil_types.h  |  3 +++
- 3 files changed, 31 insertions(+), 1 deletion(-)
+ .../broadcom/brcm80211/brcmfmac/awdl.c        | 110 +++++++++++++++++-
+ .../broadcom/brcm80211/brcmfmac/awdl.h        |   3 +
+ .../broadcom/brcm80211/brcmfmac/fweh.c        |   8 +-
+ .../broadcom/brcm80211/brcmfmac/fweh.h        |   7 +-
+ .../broadcom/brcm80211/brcmfmac/vendor.c      |   8 ++
+ .../broadcom/brcm80211/brcmfmac/vendor.h      |  12 ++
+ .../broadcom/brcm80211/brcmfmac/wcc/core.c    |  39 +++++++
+ 7 files changed, 177 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
-index f81bd4d9e38..52595488d47 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.c
-@@ -49,6 +49,7 @@ static const struct brcmf_feat_fwcap brcmf_fwcap_map[] = {
- 	{ BRCMF_FEAT_SAE_EXT, "sae_ext" },
- 	{ BRCMF_FEAT_FBT, "fbt" },
- 	{ BRCMF_FEAT_OKC, "okc" },
-+	{ BRCMF_FEAT_AWDL, "awdl" },
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
+index b630703451c..ac808b5bab6 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.c
+@@ -739,17 +739,113 @@ static void brcmf_awdl_settle_work(struct wiphy *wiphy,
+ 		       sizeof(dwell_off));
+ }
+ 
++/*
++ * ACTION_FRAME_RX and AWDL_EVENT put a header in front of a received frame.
++ * Its first 16 bits, high byte first, are the version: 1 is struct
++ * brcmf_rx_mgmt_data with 16 bytes, 2 has 24 bytes.
++ */
++#define BRCMF_AWDL_RX_HDR_V1_LEN	16
++#define BRCMF_AWDL_RX_HDR_V2_LEN	24
++
++/* AWDL action frame: vendor specific category, Apple OUI, type AWDL */
++static const u8 brcmf_awdl_af[] = { 0x7f, 0x00, 0x17, 0xf2, 0x08 };
++
++static struct sk_buff *brcmf_awdl_event_alloc(struct brcmf_pub *drvr,
++					      int event, int len)
++{
++	struct brcmf_if *pri = brcmf_get_ifp(drvr, 0);
++
++	return cfg80211_vendor_event_alloc(drvr->wiphy,
++					   pri && pri->vif ? &pri->vif->wdev :
++							     NULL,
++					   len, event, GFP_KERNEL);
++}
++
++/**
++ * brcmf_awdl_fweh_event() - pass a firmware event of the AWDL interface on.
++ *
++ * @ifp: interface of the event.
++ * @e: event message.
++ * @data: event data.
++ *
++ * Called from the firmware event worker for the events of the AWDL
++ * interface, which do not go to the cfg80211 handlers. Received AWDL action
++ * frames and role changes become vendor events, other events are dropped.
++ * AWDL_EVENT carries an AWDL action frame with some of its status values.
++ * Return: 0 or a negative error code.
++ */
++int brcmf_awdl_fweh_event(struct brcmf_if *ifp,
++			  const struct brcmf_event_msg *e, void *data)
++{
++	struct brcmf_pub *drvr = ifp->drvr;
++	struct sk_buff *skb;
++	u32 hdr;
++
++	if (!ifp->awdl)
++		return 0;
++
++	switch (e->event_code) {
++	case BRCMF_E_ACTION_FRAME_RX:
++	case BRCMF_E_AWDL_EVENT:
++		break;
++	case BRCMF_E_AWDL_ROLE:
++		skb = brcmf_awdl_event_alloc(drvr, BRCMF_VNDR_EVTS_AWDL_ROLE,
++					     NLMSG_DEFAULT_SIZE);
++		if (!skb) {
++			bphy_err(drvr, "AWDL role event dropped\n");
++			return -ENOMEM;
++		}
++		if (nla_put_u32(skb, BRCMF_AWDL_ATTR_ROLE, e->status)) {
++			bphy_err(drvr, "AWDL role event too large\n");
++			kfree_skb(skb);
++			return -EMSGSIZE;
++		}
++		cfg80211_vendor_event(skb, GFP_KERNEL);
++		return 0;
++	default:
++		return 0;
++	}
++
++	if (e->datalen < 2)
++		return 0;
++	switch (get_unaligned_be16(data)) {
++	case 1:
++		hdr = BRCMF_AWDL_RX_HDR_V1_LEN;
++		break;
++	case 2:
++		hdr = BRCMF_AWDL_RX_HDR_V2_LEN;
++		break;
++	default:
++		return 0;
++	}
++	if (e->datalen < hdr + sizeof(brcmf_awdl_af) ||
++	    memcmp((u8 *)data + hdr, brcmf_awdl_af, sizeof(brcmf_awdl_af)))
++		return 0;
++
++	skb = brcmf_awdl_event_alloc(drvr, BRCMF_VNDR_EVTS_AWDL_FRAME,
++				     e->datalen);
++	if (!skb) {
++		bphy_err(drvr, "AWDL frame from %pM dropped\n", e->addr);
++		return -ENOMEM;
++	}
++	if (nla_put(skb, BRCMF_AWDL_ATTR_ADDR, ETH_ALEN, e->addr) ||
++	    nla_put(skb, BRCMF_AWDL_ATTR_FRAME, e->datalen - hdr,
++		    (u8 *)data + hdr)) {
++		bphy_err(drvr, "AWDL frame from %pM too large\n", e->addr);
++		kfree_skb(skb);
++		return -EMSGSIZE;
++	}
++	cfg80211_vendor_event(skb, GFP_KERNEL);
++	return 0;
++}
++BRCMF_EXPORT_SYMBOL_GPL(brcmf_awdl_fweh_event);
++
+ static void brcmf_awdl_send_result(struct brcmf_pub *drvr, int event,
+ 				   int status, struct net_device *ndev)
+ {
+-	struct brcmf_if *pri = brcmf_get_ifp(drvr, 0);
+ 	struct sk_buff *skb;
+ 
+-	skb = cfg80211_vendor_event_alloc(drvr->wiphy,
+-					  pri && pri->vif ? &pri->vif->wdev :
+-							    NULL,
+-					  NLMSG_DEFAULT_SIZE, event,
+-					  GFP_KERNEL);
++	skb = brcmf_awdl_event_alloc(drvr, event, NLMSG_DEFAULT_SIZE);
+ 	if (!skb)
+ 		return;
+ 	if (nla_put_s32(skb, BRCMF_AWDL_ATTR_STATUS, status) ||
+@@ -870,6 +966,8 @@ const struct nla_policy brcmf_awdl_vndr_policy[BRCMF_AWDL_ATTR_MAX + 1] = {
+ 	[BRCMF_AWDL_ATTR_IFINDEX] = { .type = NLA_REJECT },
+ 	[BRCMF_AWDL_ATTR_PEER_IES] = { .type = NLA_BINARY,
+ 				       .len = BRCMF_AWDL_PEER_IES_MAX },
++	[BRCMF_AWDL_ATTR_FRAME] = { .type = NLA_REJECT },
++	[BRCMF_AWDL_ATTR_ROLE] = { .type = NLA_REJECT },
  };
  
- #ifdef DEBUG
-@@ -391,6 +392,29 @@ static int brcmf_feat_fwcap_debugfs_read(struct seq_file *seq, void *data)
+ /* The device of a vendor command and its parsed attributes */
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
+index 9906916c33e..879ff611b68 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/awdl.h
+@@ -18,6 +18,7 @@ struct brcmf_pub;
+ struct brcmf_if;
+ struct net_device;
+ struct sk_buff;
++struct brcmf_event_msg;
+ 
+ enum brcmf_awdl_op {
+ 	BRCMF_AWDL_OP_NONE,
+@@ -99,6 +100,8 @@ int brcmf_awdl_add(struct brcmf_pub *drvr, const u8 *mac,
+ 		   struct net_device **ndev);
+ int brcmf_awdl_del(struct brcmf_pub *drvr);
+ void brcmf_awdl_suspend(struct brcmf_pub *drvr);
++int brcmf_awdl_fweh_event(struct brcmf_if *ifp,
++			  const struct brcmf_event_msg *e, void *data);
+ bool brcmf_awdl_if_added(struct brcmf_pub *drvr, struct brcmf_if *ifp);
+ bool brcmf_awdl_if_removed(struct brcmf_pub *drvr, struct brcmf_if *ifp);
+ int brcmf_awdl_encap(struct brcmf_if *ifp, struct sk_buff *skb);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.c
+index 297590cebbd..6cfe2cf1e22 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.c
+@@ -326,11 +326,13 @@ static void brcmf_fweh_event_worker(struct work_struct *work)
+ 			ifp = drvr->iflist[0];
+ 		else
+ 			ifp = drvr->iflist[emsg.bsscfgidx];
+-		/* The AWDL interface has no vif, its events are not for
+-		 * the cfg80211 handlers
++		/* The AWDL interface has no vif, its events go to user
++		 * space and not to the cfg80211 handlers
+ 		 */
+-		if (ifp && ifp->awdl)
++		if (ifp && ifp->awdl) {
++			brcmf_awdl_fweh_event(ifp, &emsg, event->data);
+ 			goto event_free;
++		}
+ 
+ 		err = brcmf_fweh_call_event_handler(drvr, ifp, event->code,
+ 						    &emsg, event->data);
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h
+index 53c4b58e632..2faa4215e9a 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fweh.h
+@@ -98,7 +98,12 @@ struct brcmf_cfg80211_info;
+ 	BRCMF_ABSTRACT_ENUM_DEF(EXT_AUTH_REQ, 0) \
+ 	BRCMF_ABSTRACT_ENUM_DEF(EXT_AUTH_FRAME_RX, 1) \
+ 	BRCMF_ABSTRACT_ENUM_DEF(MGMT_FRAME_TXSTATUS, 2) \
+-	BRCMF_ABSTRACT_ENUM_DEF(MGMT_FRAME_OFFCHAN_DONE, 3)
++	BRCMF_ABSTRACT_ENUM_DEF(MGMT_FRAME_OFFCHAN_DONE, 3) \
++	BRCMF_ABSTRACT_ENUM_DEF(AWDL_AW, 4) \
++	BRCMF_ABSTRACT_ENUM_DEF(AWDL_ROLE, 5) \
++	BRCMF_ABSTRACT_ENUM_DEF(AWDL_EVENT, 6) \
++	BRCMF_ABSTRACT_ENUM_DEF(AWDL_STATS, 7) \
++	BRCMF_ABSTRACT_ENUM_DEF(SDB_STATE, 8)
+ 
+ #define BRCMF_ENUM_DEF(id, val) \
+ 	BRCMF_E_##id = (val),
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.c
+index 34215aa4fe7..c4a8b68e520 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.c
+@@ -197,4 +197,12 @@ const struct nl80211_vendor_cmd_info brcmf_vendor_events[] = {
+ 		.vendor_id = BROADCOM_OUI,
+ 		.subcmd = BRCMF_VNDR_EVTS_AWDL_STOPPED
+ 	},
++	[BRCMF_VNDR_EVTS_AWDL_FRAME] = {
++		.vendor_id = BROADCOM_OUI,
++		.subcmd = BRCMF_VNDR_EVTS_AWDL_FRAME
++	},
++	[BRCMF_VNDR_EVTS_AWDL_ROLE] = {
++		.vendor_id = BROADCOM_OUI,
++		.subcmd = BRCMF_VNDR_EVTS_AWDL_ROLE
++	},
+ };
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.h
+index 4b372e0c7fe..989232fc64e 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.h
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/vendor.h
+@@ -62,6 +62,11 @@ enum brcmf_vndr_cmds {
+  *	system sleep the status is 0 or the error of the removal. When the
+  *	firmware removed the interface on its own it is -%ENOLINK, sent once
+  *	the interface is gone on the host.
++ * @BRCMF_VNDR_EVTS_AWDL_FRAME: AWDL action frame received from
++ *	%BRCMF_AWDL_ATTR_ADDR, the frame body from the category on in
++ *	%BRCMF_AWDL_ATTR_FRAME.
++ * @BRCMF_VNDR_EVTS_AWDL_ROLE: the firmware changed its AWDL role to
++ *	%BRCMF_AWDL_ATTR_ROLE.
+  * @BRCMF_VNDR_EVTS_LAST: number of vendor events.
+  *
+  * The value of an event is its index in the vendor events and its vendor
+@@ -71,6 +76,8 @@ enum brcmf_vndr_evts {
+ 	BRCMF_VNDR_EVTS_UNSPEC,
+ 	BRCMF_VNDR_EVTS_AWDL_STARTED,
+ 	BRCMF_VNDR_EVTS_AWDL_STOPPED,
++	BRCMF_VNDR_EVTS_AWDL_FRAME,
++	BRCMF_VNDR_EVTS_AWDL_ROLE,
+ 	BRCMF_VNDR_EVTS_LAST
+ };
+ 
+@@ -90,6 +97,9 @@ enum brcmf_vndr_evts {
+  * @BRCMF_AWDL_ATTR_IFINDEX: interface index of the AWDL interface (u32).
+  * @BRCMF_AWDL_ATTR_PEER_IES: HT and VHT capabilities elements of a peer,
+  *	built from the AWDL TLVs it sends, as macOS passes them.
++ * @BRCMF_AWDL_ATTR_FRAME: received action frame body.
++ * @BRCMF_AWDL_ATTR_ROLE: AWDL role of the firmware (u32), 0 slave, 1 master
++ *	not taking part in the election, 2 master.
+  * @__BRCMF_AWDL_ATTR_AFTER_LAST: internal use.
+  * @BRCMF_AWDL_ATTR_MAX: highest attribute.
+  */
+@@ -105,6 +115,8 @@ enum brcmf_awdl_attrs {
+ 	BRCMF_AWDL_ATTR_STATUS,
+ 	BRCMF_AWDL_ATTR_IFINDEX,
+ 	BRCMF_AWDL_ATTR_PEER_IES,
++	BRCMF_AWDL_ATTR_FRAME,
++	BRCMF_AWDL_ATTR_ROLE,
+ 
+ 	__BRCMF_AWDL_ATTR_AFTER_LAST,
+ 	BRCMF_AWDL_ATTR_MAX = __BRCMF_AWDL_ATTR_AFTER_LAST - 1
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/core.c
+index e14b5530f72..0a14f318f14 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/core.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/wcc/core.c
+@@ -8,11 +8,30 @@
+ #include <bus.h>
+ #include <fwvid.h>
+ #include <cfg80211.h>
++#include <feature.h>
++#include <fweh.h>
+ 
+ #include "vops.h"
+ 
++/* Firmware events of the Apple firmware for its AWDL interface */
++#define BRCMF_WCC_E_AWDL_AW		96
++#define BRCMF_WCC_E_AWDL_ROLE		97
++#define BRCMF_WCC_E_AWDL_EVENT		98
++#define BRCMF_WCC_E_AWDL_STATS		150
++#define BRCMF_WCC_E_SDB_STATE		152
+ #define BRCMF_WCC_E_LAST		213
+ 
++static const struct brcmf_fweh_event_map brcmf_wcc_event_map = {
++	.items = {
++		{ BRCMF_E_AWDL_AW, BRCMF_WCC_E_AWDL_AW },
++		{ BRCMF_E_AWDL_ROLE, BRCMF_WCC_E_AWDL_ROLE },
++		{ BRCMF_E_AWDL_EVENT, BRCMF_WCC_E_AWDL_EVENT },
++		{ BRCMF_E_AWDL_STATS, BRCMF_WCC_E_AWDL_STATS },
++		{ BRCMF_E_SDB_STATE, BRCMF_WCC_E_SDB_STATE },
++	},
++	.n_items = 5
++};
++
+ static int brcmf_wcc_set_sae_pwd(struct brcmf_if *ifp,
+ 				 struct cfg80211_crypto_settings *crypto)
+ {
+@@ -29,11 +48,31 @@ static int brcmf_wcc_alloc_fweh_info(struct brcmf_pub *drvr)
+ 		return -ENOMEM;
+ 
+ 	fweh->num_event_codes = BRCMF_WCC_E_LAST;
++	fweh->event_map = &brcmf_wcc_event_map;
+ 	drvr->fweh = fweh;
  	return 0;
  }
  
-+/**
-+ * brcmf_feat_awdl_check() - keep AWDL only with interface_create version 3.
-+ *
-+ * @ifp: interface to query.
-+ *
-+ * The AWDL interface is created with interface_create version 3. The
-+ * BCM4350 firmware 7.35.180.133 lists "awdl" but answers every
-+ * interface_create with BCME_UNSUPPORTED.
++/*
++ * The AWDL interface reports these events, they go to user space. The
++ * firmware runs AWDL with all of them enabled in the event mask.
 + */
-+static void brcmf_feat_awdl_check(struct brcmf_if *ifp)
++static void brcmf_wcc_register_event_handlers(struct brcmf_pub *drvr)
 +{
-+	u32 ver = 0;
-+	s32 err;
++	static const enum brcmf_fweh_event_code events[] = {
++		BRCMF_E_AWDL_AW, BRCMF_E_AWDL_ROLE, BRCMF_E_AWDL_EVENT,
++		BRCMF_E_AWDL_STATS, BRCMF_E_SDB_STATE,
++	};
++	int i;
 +
-+	err = brcmf_fil_bsscfg_int_query(ifp, "interface_create", &ver);
-+	if (!err && ver == WL_INTERFACE_CREATE_VER_3)
++	if (!(drvr->feat_flags & BIT(BRCMF_FEAT_AWDL)))
 +		return;
-+
-+	brcmf_dbg(INFO, "disabling AWDL, interface_create version %u (%d)\n",
-+		  ver, err);
-+	ifp->drvr->feat_flags &= ~BIT(BRCMF_FEAT_AWDL);
++	for (i = 0; i < ARRAY_SIZE(events); i++)
++		brcmf_fweh_register(drvr, events[i], brcmf_awdl_fweh_event);
 +}
 +
- void brcmf_feat_attach(struct brcmf_pub *drvr)
- {
- 	struct brcmf_if *ifp = brcmf_get_ifp(drvr, 0);
-@@ -400,6 +424,8 @@ void brcmf_feat_attach(struct brcmf_pub *drvr)
- 	s32 err;
- 
- 	brcmf_feat_firmware_capabilities(ifp);
-+	if (brcmf_feat_is_enabled(ifp, BRCMF_FEAT_AWDL))
-+		brcmf_feat_awdl_check(ifp);
- 	memset(&gscan_cfg, 0, sizeof(gscan_cfg));
- 	if (drvr->bus_if->chip != BRCM_CC_43430_CHIP_ID &&
- 	    drvr->bus_if->chip != BRCM_CC_4345_CHIP_ID &&
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h
-index 45a05642bbe..8574731418f 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/feature.h
-@@ -63,7 +63,8 @@
- 	BRCMF_FEAT_DEF(EVENT_MSGS_EXT) \
- 	BRCMF_FEAT_DEF(SAE_EXT) \
- 	BRCMF_FEAT_DEF(FBT) \
--	BRCMF_FEAT_DEF(OKC)
-+	BRCMF_FEAT_DEF(OKC) \
-+	BRCMF_FEAT_DEF(AWDL)
- 
- /*
-  * Quirks:
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-index 973598d4336..b87222b2bdd 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-@@ -1383,9 +1383,12 @@ struct brcmf_eventmsgs_ext_le {
- 
- #define WL_INTERFACE_MAC_DONT_USE	0x0
- #define WL_INTERFACE_MAC_USE		0x2
-+#define WL_INTERFACE_IF_INDEX_USE	0x8
-+#define WL_INTERFACE_BSSID_USE		0x10
- 
- #define WL_INTERFACE_CREATE_STA		0x0
- #define WL_INTERFACE_CREATE_AP		0x1
-+#define WL_INTERFACE_CREATE_AWDL	0x2
- 
- struct wl_interface_create_v1 {
- 	u16	ver;			/* structure version */
+ const struct brcmf_fwvid_ops brcmf_wcc_ops = {
+ 	.set_sae_password = brcmf_wcc_set_sae_pwd,
+ 	.alloc_fweh_info = brcmf_wcc_alloc_fweh_info,
++	.register_event_handlers = brcmf_wcc_register_event_handlers,
+ };
 -- 
 2.56.1
 
