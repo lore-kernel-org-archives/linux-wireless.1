@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796823312;
-	b=BNW8GHmSW8Z60ckSehu0RQmq3JNwO9EQ9yhOziT5e7SWWhx1hBeC4ZDaJTBLPtWII4tF
-	 kArKeXubSyesVPUyd4LGh0zbA8fajhu7vCZ7ul0jRD7Yzm3NNusVMcaYtgswLr0b10bPV
-	 dTza66wrWV+Ia4HZBEJfOB2kLiWqzKAfg3rLwLFGElK7N/ThHzcOM0fMoE1z1jIeDnuyt
-	 Jtf9yRlgiqV21PMk2u/TQcK9+YpeCssY6o035DUlEloYFkk2pMN4wDsXV3JhA6dWC82ec
-	 Qalov8HK2LREi0geKNDbna+bmQvZyeRF8AmtSSKLkLbsGJjqTGw8gi5CZNHYuSUDNLg==
+	t=1796823309;
+	b=X8AfdXCV7lk3xi/pd+N7JzZJPOzVUVnIV1qGeURvGbAfRr/P3n7zDM2lw9yWeHcHNLCB
+	 cbREvpyRpItfZt5U9rBbXuFvXzzxHB7NhQY7N6GAkZ4jpdzZAcXJ9xT3fTx6L9GPynylt
+	 FCu19fw40zqFajK9aVRCUY53ZYl7zVK5wPlrbUdTiVSrBD+R7QfK9EJnvO1nx1vfuNT1S
+	 EESJqP/dnkupqKRbaS0fzhhzN1FOJAxfYlZ6/mIlcARBhWGLB0uXghLPueq3aS5aUyogR
+	 qa+MFAtIJVIwZZGtp3Ero5J11hNx+5RYSlz7W2Yx4vaOYzOnFgjYge0bg55WHmoY0dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823309;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=h4gQ9dSTdBZeFoKA6rNGs5cYXv3hqY484TS6kaw09fw=;
-	b=P/P4v2r1ten1dFAd7sgo9tqQd9OYRkMQruohhWucGRI7IvnmNXjGasnQXmC9ck41W1tp
-	 XFURj8LzapBMPX+GeHWczu3BMxX+YT21KG6GI3m8K2+p844CvjPHplM14fxckUK1UN0jy
-	 tWS9v093SPubqoNiI8vRmUF6ohle9hPxp+cQz6m66Dr5hYPLybsy94lk+1RzXSFMJMqKe
-	 7cB1/4cLR5jYNZD9uM6hy1yrkfEC6pyr16HuyqPD17+ZOpMp8bBh1hrRViloVbaitkQyF
-	 3S75XiUExDU7iaajOU5yqCFBwysrRfX8J/WnaiLyw0AQUqBTU1LxmTDL8JKEsMTCVzw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=ayv1vEDkBJRjxzUv1MwLs+WMZLqKAiBJ63ZTvtZUAVQ=;
+	b=AHlG8vlYiebGhOzlAcVlWnUFjHBm0LmNxVC1HeVIPopQkBRu0xBeLh2HHgzColsWGN+i
+	 sCWrkhZ7+fH4UXg6netXyE/Yd7ikGJEINWrEFte5oGaMQgWyrt2y1mp6vSabIdO+rKw3r
+	 7zQLVKO7SeudeNJ8GnlM0fpsqfP/o6iSjhaLiUY7MuBg4LP1cCQDEHN91OrNKKjPlMwgJ
+	 /XPhmXNDvogHvXOdOmjGuWKf0cZaiZLvdQ9qw01DurdhnYgi9HXIN5KflT2umMXTxSB11
+	 oTGPC1oPG6U4Fshv3NMBxG7rGAuBD1UNI7fRE2eEgoAZSMYUlN6ZNfzKmhaOJEJNL2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yoxcu.de;
 	spf=pass smtp.mailfrom=yoxcu.de;
-	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=uIlh0rlX;
+	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b="Q4S/wATy";
 	arc=none smtp.remote-ip=194.36.144.171
 Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9B8606A68C;
-	Wed,  9 Dec 2026 13:35:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E9B8606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A070E606A31D;
+	Wed,  9 Dec 2026 13:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A070E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=uIlh0rlX
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 714E41D87B5A;
-	Wed, 09 Dec 2026 14:35:09 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=Q4S/wATy
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 54F0A1D87B3F;
+	Wed, 09 Dec 2026 14:34:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
-	t=1796823309; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=h4gQ9dSTdBZeFoKA6rNGs5cYXv3hqY484TS6kaw09fw=;
-	b=uIlh0rlX0hGQVmfk6v00ai3YazhrOzsIQ6EOvPRqZKEC16RGD7lQ+O+gzcHd5R33Zq1KBD
-	gTCwWcc7ZCfhHicp5FyNn36i9qkikvIS9T7NGVCqhfu93NDYCwQJsWTpNW3FAwI0cW6SV0
-	H3fcg+7XCDAquoNZAAtOUXalGABhQdUP8CQHGLiocnRUEwkKlZ25E/JCJfJneqJzw2B3JD
-	edUPGa+0RIt43OveQ+F0Nbp6pXdIGOEib9rQwKMftHBBScBhNMWBnzyqbG4Lwp592ih7V4
-	1NP1hAG7PPueyFyyxhLQcheoty6ZrdT7xAEFPv4Urvxn14QXct4VhGME9wLTzQ==
+	t=1796823300; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=ayv1vEDkBJRjxzUv1MwLs+WMZLqKAiBJ63ZTvtZUAVQ=;
+	b=Q4S/wATyWrWSmrHYTQHeSK4QZXEElV4zdNS4pAKLh107mvvFJQbd+5jZoK5OKVgowv2xPa
+	hoO9Qesv1gd8gHQuLy+4r1StYNXyBO1RyaTh9uJw0vvQVe2ftmmTbxGGH8HAr78TAMM+yx
+	Ecm0HzqSiVKRk7bb0eE01zyeaOzTEJFat7YA58CaNJ1WuOeJr7pPZAyseP239iE65t0/8i
+	zteu0+z1iGh4J9pbZQbVHyyu/2zhn9z38Kdqiv7yhw+GnRK+LQKeMUcgSC0Vhs5BABWB2O
+	HRv/nVT9t4XfRHVCDonpGHc7ZV/4oFz4h3o3vFfe0m9hrhdG9LxsJyIO+HGh6A==
 From: Michael Auer <mick@yoxcu.de>
 To: Jeff Johnson <jjohnson@kernel.org>,
 	Loic Poulain <loic.poulain@oss.qualcomm.com>
@@ -51,12 +50,10 @@ Cc: linux-wireless@vger.kernel.org,
 	ath10k@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Michael Auer <mick@yoxcu.de>
-Subject: [PATCH v3 3/3] wifi: ath10k: report WoW wakeups to the PM core
-Date: Wed,  9 Dec 2026 14:34:48 +0100
-Message-ID: <20261209133448.1144601-4-mick@yoxcu.de>
+Subject: [PATCH v3 0/3] wifi: ath10k: Fix WoW wakeups on WCN3990
+Date: Wed,  9 Dec 2026 14:34:45 +0100
+Message-ID: <20261209133448.1144601-1-mick@yoxcu.de>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261209133448.1144601-1-mick@yoxcu.de>
-References: <20261209133448.1144601-1-mick@yoxcu.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -69,65 +66,59 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-ath10k does not report a WoW wakeup to the PM core, so the wakeup
-source of the device never counts it, and user space cannot tell a
-network wakeup from other resumes. Plasma's powerdevil, for example,
-checks the wakeup_count of each wakeup source after resume. It keeps
-the display off after a network wakeup and turns it on otherwise.
+With WoWLAN enabled, WCN3990 firmware wakes the host on action frames
+right after every WoW entry, so the system hardly stays suspended. And
+when the firmware does wake the host for a real reason, user space
+cannot see that it was a network wakeup.
 
-Call pm_wakeup_event() when the firmware reports a wake reason other
-than WOW_REASON_UNSPECIFIED, which it uses when the host resumed for
-another reason. iwlwifi does the same since commit 06ae2ad413d2
-("iwlwifi: mvm: report wakeup for wowlan").
+Patch 1 adds the missing wake reasons, so the debug log names the
+action frame wakeups. Patch 2 sets the action frame wakeup filter that
+Qualcomm's own host drivers set. Patch 3 reports WoW wakeups to the PM
+core.
 
-Report it before completing wow.wakeup_completed. Once the resume path
-continues, the system resume can finish and stop counting wakeup
-events before the report.
+All are in daily use on a OnePlus 6 (sdm845) since late September,
+with an sdm845-mainline 7.1-rc1 based kernel. On ath-next they were
+only build tested (W=1). I could not test QCA6174 or QCA9377.
+qcacld-2.0, the vendor driver for QCA6174, sends the same command, so
+I expect their firmware to know it.
 
-On a OnePlus 6 the wakeup source of the WLAN device now counts WoW
-wakeups, and powerdevil keeps the display off for them.
+Tool use: the analysis, the code and the commit messages were
+written with an LLM coding assistant (Claude Code). I reviewed all
+of it and tested it on my phone as described above.
 
-Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
+Changes in v3 (review by Loic Poulain):
+- Patch 1: new. The wake reasons and the reason number in the debug
+  message, split out of the filter patch (v2 1/2).
+- Patch 2: build the category map and the spectrum management ignore
+  bitmap from the WLAN_CATEGORY_* and WLAN_ACTION_SPCT_* values in
+  include/linux/ieee80211.h. The values are unchanged (checked at
+  build time), so I did not test again on the phone.
+- Patch 3: unchanged (v2 2/2).
 
-Signed-off-by: Michael Auer <mick@yoxcu.de>
----
-v3: unchanged
-v2: report the wakeup before complete(), also on the parse error path
+Changes in v2:
+- Patch 3 (then 2/2): report the wakeup before completing
+  wow.wakeup_completed, so the system resume cannot finish before the
+  report (found by the sashiko review of v1). Tested again on the
+  OnePlus 6.
 
- drivers/net/wireless/ath/ath10k/wmi.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+v2: https://lore.kernel.org/linux-wireless/20261121140135.709615-1-mick@yoxcu.de/
+v1: https://lore.kernel.org/linux-wireless/20261120202652.344435-1-mick@yoxcu.de/
 
-diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless/ath/ath10k/wmi.c
-index eca6bb189577..e12fdd5aabc8 100644
---- a/drivers/net/wireless/ath/ath10k/wmi.c
-+++ b/drivers/net/wireless/ath/ath10k/wmi.c
-@@ -4665,16 +4665,23 @@ void ath10k_wmi_event_wow_wakeup_host(struct ath10k *ar, struct sk_buff *skb)
- 	struct wmi_wow_ev_arg ev = {};
- 	int ret;
- 
--	complete(&ar->wow.wakeup_completed);
--
- 	ret = ath10k_wmi_pull_wow_event(ar, skb, &ev);
- 	if (ret) {
- 		ath10k_warn(ar, "failed to parse wow wakeup event: %d\n", ret);
--		return;
-+		goto out;
- 	}
- 
- 	ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %d %s\n",
- 		   ev.wake_reason, wow_reason(ev.wake_reason));
-+
-+	/* UNSPECIFIED: the host resumed for another reason. Report before
-+	 * the completion, so the system resume cannot finish first.
-+	 */
-+	if (ev.wake_reason != WOW_REASON_UNSPECIFIED)
-+		pm_wakeup_event(ar->dev, 0);
-+
-+out:
-+	complete(&ar->wow.wakeup_completed);
- }
- 
- void ath10k_wmi_event_dcs_interference(struct ath10k *ar, struct sk_buff *skb)
+Michael Auer (3):
+  wifi: ath10k: add WoW wake reasons 28 to 38
+  wifi: ath10k: configure the WoW action frame wakeup filter
+  wifi: ath10k: report WoW wakeups to the PM core
+
+ drivers/net/wireless/ath/ath10k/wmi-ops.h | 19 +++++++++
+ drivers/net/wireless/ath/ath10k/wmi-tlv.c | 47 +++++++++++++++++++++++
+ drivers/net/wireless/ath/ath10k/wmi-tlv.h | 41 ++++++++++++++++++++
+ drivers/net/wireless/ath/ath10k/wmi.c     | 17 +++++---
+ drivers/net/wireless/ath/ath10k/wmi.h     | 23 +++++++++++
+ drivers/net/wireless/ath/ath10k/wow.c     | 10 +++++
+ 6 files changed, 152 insertions(+), 5 deletions(-)
+
+
+base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
 -- 
 2.43.0
 
