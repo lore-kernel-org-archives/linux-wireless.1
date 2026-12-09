@@ -1,105 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844312;
-	b=N4Bw+IoqaZHNzPMZYVmnGjET/eluIszzYmthLgD695tCACEwRQGUQVU5LjFQW5JnWmSY
-	 j8Nm/5Ms80oCpYJ3crf4fsv4s0bSdHFhRK+EQyJatseL4Eh2T/TP1D2rt0kINr+LNnrQq
-	 snLeqxSGIIcipTxuzEXLQ/8iTKD3I7/ZngVuqhBFWtvjimfrcNw0cRboVB/E0/u7m0sbu
-	 gLpHHAxNFiHi3ht67ocFo3UB8DJTLI+pskxD3+xk+ozbb8CSbfTDxsE8B/3CbZtZw0SHb
-	 i+wWG5KbQD6o5QSP+64oeaJhU3SQIc/tKfeJTYXwXQLaWi9NdFjC63aVwFn9AY0DeNg==
+	t=1796844322;
+	b=F3ZoMGMTafLwgCMAYaZ2vysmkHo2uruBM2MMX4qtb2QEdc1FSqldVTQbv+TrTlPZa1sv
+	 YWdg/qALWeC2HXhE54F59YwlLrLgK76kiKqtQhgxyCBK0gcVpbnnx0gGpgL+x5YOapFT4
+	 0Hyj3i/54cB9RKd9OsU8vLP3XHc9MmReFVovUVAcwqRSBBXdPV4NIj++mNymMz1oUMGrx
+	 Zl/R/xbAmDoZZpY9Uxl2GaGzRjDePbLW20GeSnWTAWdstVTjuCMgaYUQU1bQe7LYBMkHC
+	 gjQPwkjzDGRd13TB7EaM+2ShuXpdVOwww7E+2QFdRmrM6HsMYQiNcZJj16axStryMCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844312;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844322;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
-	b=S4WzqL4DbfWNViCyLzysSyEBpdy37muz7K7oeyt/XXYGk7uA4M5aJ4xvc3wmdhlmtiuk
-	 HneT/tZsEf6OKgE6RSIxcKheA1NPWe6/lIS9KnGl41/t8oFdrm8ZjwfDYz8Z2QetCI1bW
-	 VgrEAHWGwyP7JDB/2Og0woD4UHXIcURv0Bx1bWKLWUnkOFgr2yN6fw60Dsb5g1QBihY+q
-	 xynC20dfOC80guQkLutn0fd55YCtS9tS6AkGNoVcZLywjpVc2EbUykVJYW6qJqcdbGKHE
-	 ZjXYa8nSnJhQjSz8mAsgIN9ZmOuEUbHStufY03Spz63izERynU5sy+magWfMCKCzWaA==
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=RL9ykVM85/xp8v6sFJcy89c8U84qQx/CCW8YQHnvcBQ=;
+	b=OLkt8LGEWee5EQm/IgWCpCbBobwr3xcbp+2KT7EUCB0LsegqT/Km9p7eNhBvvbML/lvz
+	 wlK1FBJtzoWkUoqjUs0IVuhqefqudpMFatLzsSDOqh5gdMzNoK5eGR9ENkRCvEXS4lpd4
+	 X1pNetZeMf1HEZyiNxbIksVy7hXqvsXRquq4twPsbrHpdJnn6jCL2ROOa69MT8AGJKd7l
+	 6YVk4b30EfFBMwSDdIQGDmyJhHfPKuQLYm4MTabqXGnaIH4I0FJ06J9mpQZCKFxNT67+e
+	 +Q6QgdQCwMRVepIlQFR5wx4CEnzzfkKzCR0w6lfaZtZV7n1VwvkvOmsYsnnRT+i7Wkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ff0JHgYs;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E28iNLvX;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iNJVaI5d;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TDxmcuyq;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223F2606A32A
-	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 19:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 223F2606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF5FC606A31A
+	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 19:25:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF5FC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ff0JHgYs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E28iNLvX
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9H9V3Q3135496
-	for <linux-wireless@vger.kernel.org>; Wed, 9 Dec 2026 19:25:11 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iNJVaI5d;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TDxmcuyq
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9FsmGh724975
+	for <linux-wireless@vger.kernel.org>; Wed, 9 Dec 2026 19:25:20 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y
-	35nbdR78=; b=Ff0JHgYsB1ptGU0n0IGPTttIt2R64k8hpsPHLOBsSoJkAmWV+qs
-	iEfbse1jwri2Lpq8Pqg7I38/OaEPTEiex07IJGXqTnIh9WHvOFDY/TXIJlHLWm8a
-	g9QAD5iEtz0xBFqCA3fxLUitDeEwXG/b288G+m2IFBVnpfmKQMYv61GQpphhhd1F
-	BqWMBbHQXSMFYXoUM0YZXFCqlb6omZpeTGBn+WqGIn6VcCD1Zlk3IAIaHbmySdC1
-	NPX3xE/P6cb2T0o4Ekjx6aL9hhA/QRs7EzXO5bWBfeiWjOujvrUb8swRj8l+WjnX
-	AKpkM+YVodfcTMS/0CMJRRU9+aQtOCqkiag==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb520p76-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=RL9ykVM85/x
+	p8v6sFJcy89c8U84qQx/CCW8YQHnvcBQ=; b=iNJVaI5dwrg874I9g0X1fGaVZPJ
+	edDtKGa2iQC3xoG/USuinATy6g0t+eSiM8jOC84rubPstRkiwJ7Y9B9p91Gpa2W2
+	Se8lK1xdPogdqEyWBWFKlFBgdzW+9pWpzvlqyjqv5mOAmSu0Azvnf3qEekep3R+H
+	vASttRZokf3hBgz6g1dxl1oNa5lWvpj9pUNcKQahvt/VVq7SPEGKDM+UWslnLnun
+	TXZviL5dyJGnkcr/FZFDL3hCBhR8IMYKKsCmQCa0PB34DlSs0PnndP7NuT2a725C
+	4YNq6KY0faCMg60xwHK9g36EGrb9P3goFImA/jDakpiwfmYcHSCc7TcSMJQ==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf591a8um-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 19:25:10 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e2baaf7599so1589032b3a.2
-        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 11:25:10 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 19:25:20 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b59530b9beso1183675a91.3
+        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 11:25:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796844310; x=1797449110; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
-        b=E28iNLvX/4xSzqtyqdy0mhtjp+kOEILISa5bz4a/677BO3ywvuKb+n8TFX0l340Y5G
-         mAL2RKosgeT6ZGpC5r/4NZQTzW9apcQ33vQdRgxDCZbw32lEZ5EDntdH6R9AbQYNu+97
-         1kQz0CmmOSkjdwOTcpUVNkSv+NCV8VgfNVmay9x1p1D1ErwyVyGX1KqO9s2V+otyfWOU
-         X9uP7USb7x+9crIuwzorXNmZiC8OOlNpT3dbMhjRALibWQBGwh0otBcV/JCP5yH8++to
-         /kkK7Txl7HG+gxy/nwtVfrk/KJ69/pm3AE1TOOHqhKgIy6UO0MCx0B9yXRLY2F0/v+ql
-         h4bA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796844310; x=1797449110;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796844319; x=1797449119; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
-        b=Pt1TAkAtAWj4MQV44kC559LYMH0/lFgM8pXX6dSLOMUfnK/nC9/GEmQGHCevgYR2V7
-         OhYgvXSx9xS2hC7wgXyeHfvYIUKOvBQnhMvK5+JbXwWho6F9Nel5xtuiBhYfU3qDXjJr
-         U2YbRcdUdKjmfRD1njIKWSK5xJXA6wSG51pdbBgZn2oX2aYP4sosZmXMeANrufBTTkrD
-         YuLSDyxetKlIb9oW9NqheAl/DCwGlTTiWOQN2UFpDmkYoj0yja3ZCerIfrqS5t/hiv2x
-         CBJn2K8Ej5OZr7pQzoOFHpzlll5hdb490p1tkZyVmRIVdowzTjbWSpCJ3Jx7JprdmCrg
-         T3ow==
-X-Forwarded-Encrypted: i=1; AL+hErGi2+UDnACjjFMzGzrZF+zZjL/WgTJ/PX6VHXsUgspAaIvFuffsVenRZJjMC8N7m2+d+WbnoK/uhudQnhvz8A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPZHw21XxAXlb3ToBsF7qevYT9fAu4voVnI6eaohTIw9uHe/Rd
-	80btqkNOpm3OSvw6rqlZMVeWuGB3BM+v9JO5OwsegACmEssI8VLY46kQgwF79y4XB66sFgU/Nif
-	NCmhBT8Rkmka2NflNNf24NA8PWmJk6DS6NXGhb+yC7oxGhnL9UaRPaAg/x1N0WCujOp4MAw==
-X-Gm-Gg: AZFdTZeG6SCRoDqmEaLYHP9voQOEhzHjkHWsgkcYooh3cEopqm+fbAYoggCCxHN9zdA
-	WOxJOhRFaAaLpZFo+weHOLv7xbDz3X24CGBJfjE95yXqsev6ZH1kRBmEmQH1LD1ufMhE2IrE31o
-	qTlcidUOCGom7cIitdyqUnfeaW9qyZudnyfMGlVazcObW1823CkvmI9qR1qIiIKvloJANZJ9bAC
-	MqgutmlrzBGKStrhEXuTbNe+vDJk7+F08D7ofedycIb1b2nf2EiOEAPe4lFg9ZwUBOtnhYfogkM
-	eEroEDTRedZLNS56uMVaJJ9q6JP9WJ3xIXw50Ucvchtg4L7yrUluCd3oD5xfnnYsHLG4JrMdoJA
-	YolIiqK/dFl89BG1pYvTD/tl0s7LXh75XZfuwaIVV4DAoJT6U+i1PEvKzNfgfneT593l7Mv1Rfs
-	Fq
-X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925206a91.25.1796844309444;
-        Wed, 09 Dec 2026 11:25:09 -0800 (PST)
-X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925165a91.25.1796844308823;
-        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+        bh=RL9ykVM85/xp8v6sFJcy89c8U84qQx/CCW8YQHnvcBQ=;
+        b=TDxmcuyq7zWpibRuvnHYbBN+C3JHlJ46zwz4BJiIL6HaysZurOXQlE+ScHOvu4SvNO
+         JHRT9ttjaSmRXkqhcLenjqQi0wNS/OkYji1PeV5YD3CuQwzcPL7A18/s834LTTNk0fZn
+         PvGG4GdRpVGVYKnhNxsIR8SYoAvmtgLjlmiSGgLTFCszL47IMlUJkLF3H1RQmLDCPskD
+         tUPolQweFw1EJOUz28KoOrzDyKboP9WeC5j/BKpcON2/k9+MDvojkdHIqkhYuhZpTyqk
+         /TyTU6d021kAwQQSsm5Qa1QbAKmMGHVm4US6dlGT3d5NsrBOfBn2eZcXxFeFAsRBwqEJ
+         IYxA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796844319; x=1797449119;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RL9ykVM85/xp8v6sFJcy89c8U84qQx/CCW8YQHnvcBQ=;
+        b=ObWDln7XEm4rsYaFHan2xMw1C5QFfxkYVL3iu4qVSZe3miMVMTnITQ0YAtNJIXGPUr
+         e6wybc1L8KGL+x3oHwmDdEGwcxK0hcjJurBSpr57wc8ATea4e29j8SgVCUfjsy6jtSxK
+         6KIOM8QO43N6t5TB0aWHWoAXZ8kectcaLzZK2caHsoYDVtn+Pd/xK5cOv3V8cHGYODYb
+         n84ZS/H6WXETEROEMGAA/KX5tDmbKRV8PeoYHainvkiWHvCzURANp691hbD1tz4sSVmj
+         6UxGQTkPMBu4s5usEOge7gi70FxBEEypV4FS2r0hIsaqk2IN0RfLHmZLobP55FbB+8kQ
+         z6Bw==
+X-Forwarded-Encrypted: i=1; AL+hErGsxCmgIjzwlHaG+10EGsEx9qokaqEEzDbdH3HFOCoT4y0KZRjy5NBnt+VcOD1or6jbV5ihjVdT4kD5uGwNKQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcx30IOzroYoYcUmcMnHNpKnQmEE+C74oH1dywpmdJ7QrkLPM5
+	5xJ4mSAmpY+eKr8oCjrgXW/4bPR2KLCi1zyNdIWTu8ltH8uoeLsEpPddX0mbr2Z8qqEMYisKg1J
+	K94Y+PXle+Zsyky6PuUbT2baDFESbd9n4bYiInAvjSJOFyLF8+/1AVfr8M4ADhBdp7puPew==
+X-Gm-Gg: AZFdTZdhEwZP9rk7YDtaYLhI/EX3FuV3ymf7DZ68QL9oVNSqFNuJP4BCxVH+bkcNv20
+	NZ7Cq5nksdjvD30gPYB92p56u6IJuhfoPbExxU5eROwdIWb16KzBnFqeGvav0XSEaDoINTR5DiQ
+	fk0nt6GOCYmZNNz4lUr/7UYEPFAnOCwWe6j64wPPa5DSrNXrhZ7OeAWxFg30iQNhIYMY9hmUcud
+	fofCsNuVbVaaSEXJaFJB8bIQbHaiHhg1cz+4nIqb42gJNutebAGz4yiW0G2Sau142IOkE6PO8ml
+	/jyIsMZlCJWFHQUI3Aa5p/kkg4lmhYwMutuIoR2RygGtsiuzDjDbVSl5FtiuCxtU8EU+6E22F+B
+	AGMDleNPsjkmdOsN/mbXZchfMNXVgawfRm+jSZzY5jj4c1Eeiux93lJ18hQZYfYDO/L2Ih6/gM1
+	7+
+X-Received: by 2002:a17:90b:2ec4:b0:3ac:c005:cf07 with SMTP id 98e67ed59e1d1-3b86f35a6afmr3561743a91.42.1796844319392;
+        Wed, 09 Dec 2026 11:25:19 -0800 (PST)
+X-Received: by 2002:a17:90b:2ec4:b0:3ac:c005:cf07 with SMTP id 98e67ed59e1d1-3b86f35a6afmr3561720a91.42.1796844318829;
+        Wed, 09 Dec 2026 11:25:18 -0800 (PST)
 Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.24.59
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.25.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+        Wed, 09 Dec 2026 11:25:18 -0800 (PST)
 From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
         Bjorn Andersson <andersson@kernel.org>,
@@ -125,11 +126,14 @@ Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
         freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
         netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
         ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Subject: [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
-Date: Thu, 10 Dec 2026 00:54:42 +0530
-Message-ID: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+        Alex Elder <elder@riscstar.com>
+Subject: [PATCH v4 1/9] firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated context
+Date: Thu, 10 Dec 2026 00:54:43 +0530
+Message-ID: <20261209192451.2978605-2-mukesh.ojha@oss.qualcomm.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -140,96 +144,133 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Dq7m_2RtslghTftXXuja3pvejlAr0Ddb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX3Bfps03tmpEF
- JYSHYo6ACQ54N6RW7+EHo6QwXUgUQv+Cp0v86XDkpMJ4ryXBeraUUH7FZbzpr+qmR/rtSdPvNLm
- WPk/tvQLoaKybvROi5g9oe0DRoIoTH2HmlUSMWh+JkV+vXs3laxTlmNlWqJK2Z5nUfkELaQVkDU
- CBYsieYn7AZNYCLVg7K9+GFwlH/mG6VQWeOHZo2d4Oy22RONKWhSRD/pk6jL5jtTIbnIyNkq1pf
- VS096EQrIMmASkJKvZJp2Z9RGEuZbHe1B1pjiRu4eGt1cs99iaDbnWvZZy4dnfpOblmL2YpNnTx
- KW1k2jvjll3rxoSKoux2lwSIC5nzcY2W8r8BpCS4UZEn7Vm6twD/tCCidKpCXYIV3oQOzcrOkYc
- q3RbrU/xIcLyfmilxf9KrnnR1VA5apl0VELGp1Xf9+UP291V0Im3KtTt3reUwXiBgFLdqJJqLXF
- 8qC79ZUFSv+OCO6qRew==
-X-Proofpoint-ORIG-GUID: Dq7m_2RtslghTftXXuja3pvejlAr0Ddb
-X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b19ab16 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-GUID: m96FTa109ZO5H3uevtTtIKxvCTRNmFY9
+X-Proofpoint-ORIG-GUID: m96FTa109ZO5H3uevtTtIKxvCTRNmFY9
+X-Authority-Analysis: v=2.4 cv=B4MsQ+tM c=1 sm=1 tr=0 ts=6b19ab20 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=HLFs0uR_R7ZgEvxmAyIA:9 a=OpyuDcXvxspvyRM73sMx:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX8yYKs5Wh2eDt
- CevdCmONMvCNA4KavvTHcfwiSV2IgFxjB95SxNjeT8ozGoNlQkHD6pAQeoBllDKechu+0tR941V
- DHva3NHzY06uqsDJa/A9udCyEzbGeAg=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=ee_2aqc6AAAA:8
+ a=EUspDBNiAAAA:8 a=A8JJMgtFIkyHT4jqAlUA:9 a=uKXjsCUrEbL0IQVhDsJ9:22
+ a=VOpmJXOdbJOWo2YY3GeN:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX03eBixolvyyY
+ DBtRDq7uuTRnCmO7FF/RXq/26jjlBpJYU5LmiS7BYYMHOYjbdrEztgxXFScw5DtwhMNi6ZdnwdC
+ slqtxx5ePrO9ptZf0ZCq+NIZCaiu8kk=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX+Xa7S2t7kJt7
+ abM15SzZmS4uc9dnbwqVsByCit8+wNcHY7+gvkyYyIEj7lTW9nYtpSl34WQQy4tVBcnzHktCcNY
+ EABBvWzBBJGVsNIBLYz8MV7wWkRv2pkjNSDknZysKNdCicuIOb9xX9I+nzOIkF8g59abusRkUqs
+ 8NKNjjhQQMRd4OIFaq4L4SpkfB+zghJ1uxwvW8wJrioq2xqpd23fizXJ9jmgURXGB+puC7sQbB4
+ Xyb62gXNJE3C/FKuoCH7d9RlLzW4Y63XLtO4alcY/WYTMcskGohZzammyaxMBO5/v+uCA6eHJ5C
+ qPGnbpdAB/FDd58w/CdkfMQx5UlE7cvponr/EA0+pD3U4rayEnAikhVfArgrXf360t2gIhOW2e3
+ CGB4lTzrG9sZfCniVwI60zmJkdibCaTKJ/nXIGSUE2zFF3JcCeROHwglAHBVqxvi4MolOifDKZT
+ P2qHqdz9n2+xBMszXzw==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
- clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ bulkscore=0 suspectscore=0 phishscore=0 adultscore=0 impostorscore=0
+ spamscore=0 lowpriorityscore=0 malwarescore=0 clxscore=1015
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612090073
 
-In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
-public function, migrate every user to the new PAS context-aware API
-qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
+devm_qcom_pas_context_alloc() allocates and initializes a struct
+qcom_pas_context using devres.  Several callers, however, either live
+entirely on the stack (short-lived helper functions) or embed the
+context in a larger structure that is already managed by other means.
+Forcing those callers through the devm allocation path is wasteful and,
+in the case of functions called on every power cycle, causes a devres
+entry to accumulate on every invocation.
 
-This series migrates every remaining caller of the deprecated APIs
-(qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
-removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
+Add qcom_pas_context_init() that initializes a caller-supplied struct
+qcom_pas_context in place using memset + field assignment, with no
+allocation at all.  Rework devm_qcom_pas_context_alloc() to delegate
+to qcom_pas_context_init() after the kzalloc, so both helpers share
+the same initialization logic.
 
-Requesting the Ack from subsystem owners to get this series merge
-through Bjorn's tree.
+Update the kernel-doc for qcom_mdt_pas_load() to reflect that the PAS
+context may now be initialized by either qcom_pas_context_init() or
+devm_qcom_pas_context_alloc().
 
-Changes in v4:
- - Addressed Sasiko comments and added new R-b tags.
- -  Link to v3: https://lore.kernel.org/lkml/20261116162148.2864501-1-mukesh.ojha@oss.qualcomm.com/
+Signed-off-by: Alex Elder <elder@riscstar.com>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+---
+ drivers/firmware/qcom/qcom_pas.c       | 26 ++++++++++++++++++++++----
+ drivers/soc/qcom/mdt_loader.c          |  4 ++--
+ include/linux/firmware/qcom/qcom_pas.h |  2 ++
+ 3 files changed, 26 insertions(+), 6 deletions(-)
 
-Changes in v3:
- - Added Acked by tag.
- - Fixed build warning.
- - Link to v2: https://lore.kernel.org/lkml/20261113185009.157893-1-mukesh.ojha@oss.qualcomm.com/
-
-Changes in v2:
- - Addressed Sasiko comments.
- - Addressed Alex comment and added 1/9 as new patch in this
-   series and use the  API to other patches.
- - Commit description change.
- - Link to v1: https://lore.kernel.org/lkml/20260925155737.4161358-1-mukesh.ojha@oss.qualcomm.com/
-
-Mukesh Ojha (9):
-  firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated
-    context
-  remoteproc: qcom_wcnss: migrate to qcom_mdt_pas_load() and
-    qcom_pas_prepare_and_auth_reset()
-  drm/msm/adreno: migrate zap shader loading to qcom_mdt_pas_load() and
-    qcom_pas_prepare_and_auth_reset()
-  media: iris: migrate firmware loading to qcom_mdt_pas_load() and
-    qcom_pas_prepare_and_auth_reset()
-  media: venus: migrate firmware loading to qcom_mdt_pas_load() and
-    qcom_pas_prepare_and_auth_reset()
-  net: ipa: migrate firmware loading to qcom_mdt_pas_load() and
-    qcom_pas_prepare_and_auth_reset()
-  wifi: ath12k: migrate firmware loading to qcom_mdt_pas_load() and
-    qcom_pas_prepare_and_auth_reset()
-  soc: qcom: mdt_loader: remove qcom_mdt_load()
-  firmware: qcom: pas: remove qcom_pas_auth_and_reset()
-
- drivers/firmware/qcom/qcom_pas.c              | 42 +++++++------
- drivers/firmware/qcom/qcom_pas.h              |  3 -
- drivers/firmware/qcom/qcom_pas_tee.c          |  6 --
- drivers/firmware/qcom/qcom_scm.c              |  7 +--
- drivers/gpu/drm/msm/adreno/adreno_gpu.c       | 22 ++-----
- drivers/media/platform/qcom/iris/iris_core.h  |  3 +
- .../media/platform/qcom/iris/iris_firmware.c  |  9 +--
- drivers/media/platform/qcom/venus/core.h      |  2 +
- drivers/media/platform/qcom/venus/firmware.c  | 29 ++++-----
- drivers/net/ipa/ipa_main.c                    | 23 +++----
- drivers/net/wireless/ath/ath12k/ahb.c         | 23 ++++---
- drivers/remoteproc/qcom_wcnss.c               | 12 ++--
- drivers/soc/qcom/mdt_loader.c                 | 63 +++++++------------
- include/linux/firmware/qcom/qcom_pas.h        |  3 +-
- include/linux/soc/qcom/mdt_loader.h           | 12 ----
- 15 files changed, 109 insertions(+), 150 deletions(-)
-
+diff --git a/drivers/firmware/qcom/qcom_pas.c b/drivers/firmware/qcom/qcom_pas.c
+index 567b8e64ffd6..7fb3eae7cedd 100644
+--- a/drivers/firmware/qcom/qcom_pas.c
++++ b/drivers/firmware/qcom/qcom_pas.c
+@@ -14,6 +14,27 @@
+ 
+ static struct qcom_pas_ops *ops_ptr;
+ 
++/**
++ * qcom_pas_context_init() - Initialize a peripheral authentication service
++ *			     context for a given peripheral
++ *
++ * @ctx:	  Caller-provided PAS context to initialize
++ * @dev:	  PAS firmware device
++ * @pas_id:	  peripheral authentication service id
++ * @mem_phys:	  Subsystem reserve memory start address
++ * @mem_size:	  Subsystem reserve memory size
++ */
++void qcom_pas_context_init(struct qcom_pas_context *ctx, struct device *dev,
++			   u32 pas_id, phys_addr_t mem_phys, size_t mem_size)
++{
++	memset(ctx, 0, sizeof(*ctx));
++	ctx->dev = dev;
++	ctx->pas_id = pas_id;
++	ctx->mem_phys = mem_phys;
++	ctx->mem_size = mem_size;
++}
++EXPORT_SYMBOL_GPL(qcom_pas_context_init);
++
+ /**
+  * devm_qcom_pas_context_alloc() - Allocate peripheral authentication service
+  *				   context for a given peripheral
+@@ -39,10 +60,7 @@ struct qcom_pas_context *devm_qcom_pas_context_alloc(struct device *dev,
+ 	if (!ctx)
+ 		return ERR_PTR(-ENOMEM);
+ 
+-	ctx->dev = dev;
+-	ctx->pas_id = pas_id;
+-	ctx->mem_phys = mem_phys;
+-	ctx->mem_size = mem_size;
++	qcom_pas_context_init(ctx, dev, pas_id, mem_phys, mem_size);
+ 
+ 	return ctx;
+ }
+diff --git a/drivers/soc/qcom/mdt_loader.c b/drivers/soc/qcom/mdt_loader.c
+index 0d55e9e0af3f..c6ec67e1da09 100644
+--- a/drivers/soc/qcom/mdt_loader.c
++++ b/drivers/soc/qcom/mdt_loader.c
+@@ -476,8 +476,8 @@ EXPORT_SYMBOL_GPL(qcom_mdt_load);
+  * firmware segments (e.g., .bXX files). Authentication of the segments done
+  * by a separate call.
+  *
+- * The PAS context must be initialized using devm_qcom_pas_context_alloc()
+- * prior to invoking this function.
++ * The PAS context must be initialized using qcom_pas_context_init() or
++ * devm_qcom_pas_context_alloc() prior to invoking this function.
+  *
+  * @ctx:        Pointer to the PAS (Peripheral Authentication Service) context
+  * @fw:         Firmware object representing the .mdt file
+diff --git a/include/linux/firmware/qcom/qcom_pas.h b/include/linux/firmware/qcom/qcom_pas.h
+index 6a5a3860f174..d80aa2b43def 100644
+--- a/include/linux/firmware/qcom/qcom_pas.h
++++ b/include/linux/firmware/qcom/qcom_pas.h
+@@ -36,6 +36,8 @@ static inline void __iomem *qcom_pas_ctx_map(struct qcom_pas_context *ctx)
+ }
+ 
+ bool qcom_pas_is_available(void);
++void qcom_pas_context_init(struct qcom_pas_context *ctx, struct device *dev,
++			   u32 pas_id, phys_addr_t mem_phys, size_t mem_size);
+ struct qcom_pas_context *devm_qcom_pas_context_alloc(struct device *dev,
+ 						     u32 pas_id,
+ 						     phys_addr_t mem_phys,
 -- 
 2.56.1
 
