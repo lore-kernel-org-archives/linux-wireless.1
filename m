@@ -1,100 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796842852;
-	b=IGPxeWwZQUdG3OUBrizEf/gWXuOKY50UUEQbeYZAFEVqSubQB4TjKm7bmXw0r3CTJQQV
-	 pH4lCg9SK6urga5GWY/G7GriT2SrAUd4Ti4NlOhANOu5Dxxthj6DHMD0LvIa73lllVTTD
-	 EYzf8cLb5u8KgAFOKhWqRlhQRzwh2CtFusmxA5BCzuY/c98La704d1nUJfWXm821aSXrY
-	 znVbxwMHGh6Q+++V04jkv4z4u1GyHwRlWh9NRwAhdApY9L9sdWAlIzlwu77t0rIcj+0Mg
-	 CRGBra2kpNhk8rMQ0GnQNS+uTkk17D+ErbMOt1F/W7rz2T3wayfyxQ+yuDLv8kGBK/g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796842852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
-	b=1ySBTirWoZ8Jlg+fZB6TKaNiyN/VboaAL5zE0VDjSAlLsnWhbYiC/MmGW0TYI+HIont+
-	 /eK3Xvah7xpsCDguUqsmdiUU+Q0wRwJccBSxIRtveQArEG8uJQyzTH3EoGLY4xANTynmB
-	 ALi7mi+BEHO+kjZENe3SuP67+oQW8smFygV9/qaNG3BsfmnYRN9KM/vfQ2eM/L5P2Kmjg
-	 hZrsiiG5mW/rAl2t7klbwwsVWsIeVpwoJ1SClDaalaHUAIjPpbyyf/JJxE5xTbFKTpn9p
-	 usV/bJC1lsYWEcidViXx6RpVe0xmoYyxq6UjUxr6xyyecCCwWRerJ25ZGapYvq7lzkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtt2sT+L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796844312;
+	b=N4Bw+IoqaZHNzPMZYVmnGjET/eluIszzYmthLgD695tCACEwRQGUQVU5LjFQW5JnWmSY
+	 j8Nm/5Ms80oCpYJ3crf4fsv4s0bSdHFhRK+EQyJatseL4Eh2T/TP1D2rt0kINr+LNnrQq
+	 snLeqxSGIIcipTxuzEXLQ/8iTKD3I7/ZngVuqhBFWtvjimfrcNw0cRboVB/E0/u7m0sbu
+	 gLpHHAxNFiHi3ht67ocFo3UB8DJTLI+pskxD3+xk+ozbb8CSbfTDxsE8B/3CbZtZw0SHb
+	 i+wWG5KbQD6o5QSP+64oeaJhU3SQIc/tKfeJTYXwXQLaWi9NdFjC63aVwFn9AY0DeNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796844312;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+	b=S4WzqL4DbfWNViCyLzysSyEBpdy37muz7K7oeyt/XXYGk7uA4M5aJ4xvc3wmdhlmtiuk
+	 HneT/tZsEf6OKgE6RSIxcKheA1NPWe6/lIS9KnGl41/t8oFdrm8ZjwfDYz8Z2QetCI1bW
+	 VgrEAHWGwyP7JDB/2Og0woD4UHXIcURv0Bx1bWKLWUnkOFgr2yN6fw60Dsb5g1QBihY+q
+	 xynC20dfOC80guQkLutn0fd55YCtS9tS6AkGNoVcZLywjpVc2EbUykVJYW6qJqcdbGKHE
+	 ZjXYa8nSnJhQjSz8mAsgIN9ZmOuEUbHStufY03Spz63izERynU5sy+magWfMCKCzWaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ff0JHgYs;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E28iNLvX;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C4F606A68A
-	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 19:00:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31C4F606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223F2606A32A
+	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 19:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 223F2606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtt2sT+L
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4dd5cb4f6so9884507b3.2
-        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 11:00:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796842851; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jWYjIqsQiW3xTNrwnPE0KKEE3xLGEq83xPxyI0yy+moq5mEo65JlWQ7Yz32JIiZ5eA
-         B/ZnsMzrHltcGuFeX6jCKEFmPv6nYmYxvpUsq1+CNgN5VkAkSTose1K4hnFAWofCYAOd
-         z6z4cFMm8aW2Q0+r/2RWiSitjNEz60N/Zfhxu6xdhpKY09gOL/4TlFdtCbW9sWdMYsS1
-         Lx04bZ9yNHWkMRHYaKvdT8pca5HqgueZNXLBxyofm1l6PKZXS1nsPbcOv+RGN7Q1Puu7
-         ZJhGoKIOkHQNdIUzaFm3bN60I5XzC5r3COfNEu12vSLXc0w9IzHin9y7CJ403vXCj2Zv
-         u3cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
-        fh=JH60kyZith9fkNC23CvAhPpN0nl1Gm+4XzuVYV+c46I=;
-        b=ACVV3MWhReXfCDnL5dXyi6GkQcX66OMpVSpGQje0xusGyB3B9JlZI4kFPXIl/3tM0d
-         FL+p+3RDJxKrPxD7Mppb+2pmRQX0syUSa2CvOw24ULCYiYb74FgpPE/2SjLky3SR7EP8
-         24pUvgbVw/u1zX2dC3yLzKpbO2wCqgZxn60Q5Jm2NfDza9IYS2e6nvmQYEhNqBKxzaB2
-         Fk4fZG+CjGq6XCRetb3OY8PbOSCLAtQ33kjeYmcIYziQv5htVqli8xMD4szy718kVW8v
-         xBJ6v19I+Odomw7q/2soCRYCoQUE4g5uTf33sn/mGFITpun/S/Nj8hVT8XS+gjLV5xuP
-         w+eg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ff0JHgYs;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E28iNLvX
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9H9V3Q3135496
+	for <linux-wireless@vger.kernel.org>; Wed, 9 Dec 2026 19:25:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y
+	35nbdR78=; b=Ff0JHgYsB1ptGU0n0IGPTttIt2R64k8hpsPHLOBsSoJkAmWV+qs
+	iEfbse1jwri2Lpq8Pqg7I38/OaEPTEiex07IJGXqTnIh9WHvOFDY/TXIJlHLWm8a
+	g9QAD5iEtz0xBFqCA3fxLUitDeEwXG/b288G+m2IFBVnpfmKQMYv61GQpphhhd1F
+	BqWMBbHQXSMFYXoUM0YZXFCqlb6omZpeTGBn+WqGIn6VcCD1Zlk3IAIaHbmySdC1
+	NPX3xE/P6cb2T0o4Ekjx6aL9hhA/QRs7EzXO5bWBfeiWjOujvrUb8swRj8l+WjnX
+	AKpkM+YVodfcTMS/0CMJRRU9+aQtOCqkiag==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfb520p76-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 19:25:10 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e2baaf7599so1589032b3a.2
+        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 11:25:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796842851; x=1797447651; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
-        b=vtt2sT+LKo+5JErq5KDI62o9UySqbdyEKE2VsdWInE5X/OTcZC/bWZXgfea1sCOwQy
-         +4Qo4hjsnLev8JtqBz8W3kVSW/zcMxjqHJvSn+euj27jJnVI2+KDroj4cv+YdJ7HDkz/
-         7gafP/82KoIyA90qi+pBHPRjpUdgh+izoJOeAkkeMuI6ZnElCirfWExIFM+e4Y9C3FCJ
-         FjAiOI6gH9RSJHPDIThCiMFnYoe6XyY/T4F8TF91eA9Uku1GeUVrfPqkK2Cwgo09auGW
-         7IblFGtJCofRkpBvNIBKGRl69FBhidhXyTzPKl1Ysl2rGko9fTwlr8vdLlTGz7DBCklQ
-         GhfA==
+        d=oss.qualcomm.com; s=google; t=1796844310; x=1797449110; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+        b=E28iNLvX/4xSzqtyqdy0mhtjp+kOEILISa5bz4a/677BO3ywvuKb+n8TFX0l340Y5G
+         mAL2RKosgeT6ZGpC5r/4NZQTzW9apcQ33vQdRgxDCZbw32lEZ5EDntdH6R9AbQYNu+97
+         1kQz0CmmOSkjdwOTcpUVNkSv+NCV8VgfNVmay9x1p1D1ErwyVyGX1KqO9s2V+otyfWOU
+         X9uP7USb7x+9crIuwzorXNmZiC8OOlNpT3dbMhjRALibWQBGwh0otBcV/JCP5yH8++to
+         /kkK7Txl7HG+gxy/nwtVfrk/KJ69/pm3AE1TOOHqhKgIy6UO0MCx0B9yXRLY2F0/v+ql
+         h4bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796842851; x=1797447651;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nlIlubv19BvZi3xjdLTNy6WNhk9KP/Nup1/TNRLjKCY=;
-        b=EQ3FxNWnwBHtXNv75sXrLcCmMGRQVISAEmjonLtu1bMQNX/bTeSM4aS/ZAwuVpLTq8
-         /ibitmXfo/dabef9w2fJ4SsiyAXLnqzWTWib3QftJAbh0wjbm7OzAbFnteWzYlSNQjvO
-         q/ZUU2UXjiGndz9oRv6NOLZIPvkvcfxYeIsDKi+JzVjRAsCvp4HQ6nsxjuvaXEjLLJBG
-         5ZxBu8xZkpa0wBzsWyhtSUOv4pu/y2OdCnKzJ38mloUbHe57qsupGs65SYENHOttN9No
-         v4DGFjDuS22RNOzFVWHa5kIIcecIoDIW2xD7ZKxcCWwkwgVBnDc18+VkKp79ETSlf/Ys
-         EAPA==
-X-Forwarded-Encrypted: i=1; AL+hErGWOmLvNU6OG3vJpXSgWcycsqVMO4aaoKb8/8G3KDU1V68wksv6KS/GeLxwhVV2YY+JF4q1enRnbXpGSHFpBQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8m3FKS994H/ULV8HM532Sx0sDwC9JqAR9GBmxwZR0qcBb1PYsE
-	249jMZG4O/m/DVmihk7yr70QdQI8bZGBNzAap21OhnEcc3s5awqIuaqc64iaGNa9zgjcLlx4qAX
-	ZjJtyzfN/OXiTwBt6+V4Cg5i2V3vzcTA=
-X-Gm-Gg: AZFdTZfME0eVod1WUEKH1zb4MY7Kbp7T3UdLj20VroWKDGKQp+srqd4XOVC/VA+U+n0
-	ymRG155oCEeppOgVng78CO5Kr3nfFsFr1aIgfCwgHXjkfa3/oVOljiNAP/IHvBpCoefQEtA16Ob
-	ax3J2dKpTMgf3lzoS1ZS7YT5tQiYdJEon/PeC2rJ3udz2szd4tdcG7v9AyFDdMRScXrU1+ygmBL
-	YOdCLfsNsjElcw0G7yQOhxepnrWZPSqOTwHlWBLST7+CfDjfM/bn1sJUxUsiLtIG5TnGeehJ6pq
-	lIJiQviCEAYsh+sJ1F5jmrhDP4I4+h6phtL41XkxEPyOuIOm5hIzfB7bI4/lvlBthL5Cx/y/87P
-	+6nVuMgLuS8u88T2MSaCcjMJIZdAOSx95HyEkdLc=
-X-Received: by 2002:a05:690c:7001:b0:8b5:6e9:2182 with SMTP id
- 00721157ae682-8b735bb8ccbmr20957887b3.58.1796842850995; Wed, 09 Dec 2026
- 11:00:50 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796844310; x=1797449110;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FMTMtdgg9boP7EJ3u4v4vOV0Q8qPIv0721y35nbdR78=;
+        b=Pt1TAkAtAWj4MQV44kC559LYMH0/lFgM8pXX6dSLOMUfnK/nC9/GEmQGHCevgYR2V7
+         OhYgvXSx9xS2hC7wgXyeHfvYIUKOvBQnhMvK5+JbXwWho6F9Nel5xtuiBhYfU3qDXjJr
+         U2YbRcdUdKjmfRD1njIKWSK5xJXA6wSG51pdbBgZn2oX2aYP4sosZmXMeANrufBTTkrD
+         YuLSDyxetKlIb9oW9NqheAl/DCwGlTTiWOQN2UFpDmkYoj0yja3ZCerIfrqS5t/hiv2x
+         CBJn2K8Ej5OZr7pQzoOFHpzlll5hdb490p1tkZyVmRIVdowzTjbWSpCJ3Jx7JprdmCrg
+         T3ow==
+X-Forwarded-Encrypted: i=1; AL+hErGi2+UDnACjjFMzGzrZF+zZjL/WgTJ/PX6VHXsUgspAaIvFuffsVenRZJjMC8N7m2+d+WbnoK/uhudQnhvz8A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHPZHw21XxAXlb3ToBsF7qevYT9fAu4voVnI6eaohTIw9uHe/Rd
+	80btqkNOpm3OSvw6rqlZMVeWuGB3BM+v9JO5OwsegACmEssI8VLY46kQgwF79y4XB66sFgU/Nif
+	NCmhBT8Rkmka2NflNNf24NA8PWmJk6DS6NXGhb+yC7oxGhnL9UaRPaAg/x1N0WCujOp4MAw==
+X-Gm-Gg: AZFdTZeG6SCRoDqmEaLYHP9voQOEhzHjkHWsgkcYooh3cEopqm+fbAYoggCCxHN9zdA
+	WOxJOhRFaAaLpZFo+weHOLv7xbDz3X24CGBJfjE95yXqsev6ZH1kRBmEmQH1LD1ufMhE2IrE31o
+	qTlcidUOCGom7cIitdyqUnfeaW9qyZudnyfMGlVazcObW1823CkvmI9qR1qIiIKvloJANZJ9bAC
+	MqgutmlrzBGKStrhEXuTbNe+vDJk7+F08D7ofedycIb1b2nf2EiOEAPe4lFg9ZwUBOtnhYfogkM
+	eEroEDTRedZLNS56uMVaJJ9q6JP9WJ3xIXw50Ucvchtg4L7yrUluCd3oD5xfnnYsHLG4JrMdoJA
+	YolIiqK/dFl89BG1pYvTD/tl0s7LXh75XZfuwaIVV4DAoJT6U+i1PEvKzNfgfneT593l7Mv1Rfs
+	Fq
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925206a91.25.1796844309444;
+        Wed, 09 Dec 2026 11:25:09 -0800 (PST)
+X-Received: by 2002:a17:90b:6cf:b0:3b7:e56e:49b3 with SMTP id 98e67ed59e1d1-3b86f504d87mr3925165a91.25.1796844308823;
+        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+Received: from hu-mojha-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d40b83esm483569a91.11.2026.12.09.11.24.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 11:25:08 -0800 (PST)
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
+        Simona Vetter <simona@ffwll.ch>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        "Bryan O'Donoghue" <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Jeff Johnson <jjohnson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
+        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
+        netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+        ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org,
+        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Subject: [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
+Date: Thu, 10 Dec 2026 00:54:42 +0530
+Message-ID: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,99 +139,97 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207073351.774514-1-luka.gejak@linux.dev> <867332f3-5605-41d0-b9b7-fd2da00357f5@RTKEXHMBS06.realtek.com.tw>
-In-Reply-To: <867332f3-5605-41d0-b9b7-fd2da00357f5@RTKEXHMBS06.realtek.com.tw>
-From: =?UTF-8?B?UGFibG8gTWFydMOtbmV6IFLDrW9z?= <pabloriosmartinez@gmail.com>
-Date: Wed, 9 Dec 2026 19:00:39 +0100
-X-Gm-Features: Aa3M54rhI4qAhMeZgrJJE42f6F9vmb2Qv3B_kIDLRjYxt-WcBjFKu7uJbbS8EkM
-Message-ID: <CALTviDkHCR6ZP9XfD2prjMPo5uZ1=BRPXY3he83fcVVj5OnDaw@mail.gmail.com>
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: fix coexistence setup for 5 GHz authentication
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Luka Gejak <luka.gejak@linux.dev>, Kalle Valo <kvalo@kernel.org>, 
-	Yan-Hsuan Chuang <yhchuang@realtek.com>, linux-wireless@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: Dq7m_2RtslghTftXXuja3pvejlAr0Ddb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX3Bfps03tmpEF
+ JYSHYo6ACQ54N6RW7+EHo6QwXUgUQv+Cp0v86XDkpMJ4ryXBeraUUH7FZbzpr+qmR/rtSdPvNLm
+ WPk/tvQLoaKybvROi5g9oe0DRoIoTH2HmlUSMWh+JkV+vXs3laxTlmNlWqJK2Z5nUfkELaQVkDU
+ CBYsieYn7AZNYCLVg7K9+GFwlH/mG6VQWeOHZo2d4Oy22RONKWhSRD/pk6jL5jtTIbnIyNkq1pf
+ VS096EQrIMmASkJKvZJp2Z9RGEuZbHe1B1pjiRu4eGt1cs99iaDbnWvZZy4dnfpOblmL2YpNnTx
+ KW1k2jvjll3rxoSKoux2lwSIC5nzcY2W8r8BpCS4UZEn7Vm6twD/tCCidKpCXYIV3oQOzcrOkYc
+ q3RbrU/xIcLyfmilxf9KrnnR1VA5apl0VELGp1Xf9+UP291V0Im3KtTt3reUwXiBgFLdqJJqLXF
+ 8qC79ZUFSv+OCO6qRew==
+X-Proofpoint-ORIG-GUID: Dq7m_2RtslghTftXXuja3pvejlAr0Ddb
+X-Authority-Analysis: v=2.4 cv=GZSCDgXL c=1 sm=1 tr=0 ts=6b19ab16 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=HLFs0uR_R7ZgEvxmAyIA:9 a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA3MyBTYWx0ZWRfX8yYKs5Wh2eDt
+ CevdCmONMvCNA4KavvTHcfwiSV2IgFxjB95SxNjeT8ozGoNlQkHD6pAQeoBllDKechu+0tR941V
+ DHva3NHzY06uqsDJa/A9udCyEzbGeAg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 malwarescore=0 spamscore=0
+ clxscore=1015 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612090073
 
-Hi Luka, Ping-Ke
+In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
+public function, migrate every user to the new PAS context-aware API
+qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
 
-Here are the 2.4 GHz uploads Luka asked for. Ubuntu 26.10 live,
-7.3.0-9-generic, stock modules, Bluetooth and power save left as they
-are (iw says "Power save: on"). Order: upstairs, then next to the router,
-then upstairs again (the live system clock jumped back about an hour
-between phases, so ignore the absolute times in my log).
+This series migrates every remaining caller of the deprecated APIs
+(qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
+removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
 
-Method: 15 s upload on the 2.4 GHz BSS (a TLS POST to
-speed.cloudflare.com/__up from python; if TCP fails it falls back to a
-UDP flood to the gateway), while logging "iw station dump" once per
-second. Throughput =3D delta of /sys/class/net/wlo1/statistics/tx_bytes
-over the run. coex_info was dumped twice per phase (t=3D5 s and t=3D13 s).
+Requesting the Ack from subsystem owners to get this series merge
+through Bjorn's tree.
 
-UPSTAIRS #1: signal -66 to -95 dBm (changing second by second); tx
-bitrate "6.5 MBit/s MCS 0" in 14 of 15 samples ("1.0 MBit/s" once); rx
-mostly 6.5 MCS 0; tx failed 1. Upload: the TLS handshake timed out, 0.08
-MB in 18.5 s (0.03 Mbit/s). iw station dump at t=3D9: signal avg -76,
-beacon signal avg -91 dBm, expected throughput 5.7 Mbps.
+Changes in v4:
+ - Addressed Sasiko comments and added new R-b tags.
+ -  Link to v3: https://lore.kernel.org/lkml/20261116162148.2864501-1-mukesh.ojha@oss.qualcomm.com/
 
-NEXT TO THE ROUTER: signal -32 to -54 dBm; tx bitrate "78.0 MBit/s MCS
-12" in 11 samples, "104.0 MCS 13" in 3, "117.0 MCS 14" in 1; rx
-VHT-MCS 5-8 NSS 2 (104-156 Mbit/s); tx failed 0. Upload: 98.4 MB in 15.9
-s =3D 49.6 Mbit/s on the interface. iw station dump at t=3D9: expected
-throughput 68 Mbps. coex_info: "TP {Tx,Rx} =3D {38,0}" and "{53,0} Mbps".
+Changes in v3:
+ - Added Acked by tag.
+ - Fixed build warning.
+ - Link to v2: https://lore.kernel.org/lkml/20261113185009.157893-1-mukesh.ojha@oss.qualcomm.com/
 
-UPSTAIRS #2: signal -67 to -90 dBm; tx bitrate 6.5 MCS 0 in 9 samples,
-1.0 in 5, 13.0 MCS 8 in 1; tx failed 0. Upload: TCP write timed out, UDP
-fallback, 0.39 MB in 20.1 s (0.15 Mbit/s).
+Changes in v2:
+ - Addressed Sasiko comments.
+ - Addressed Alex comment and added 1/9 as new patch in this
+   series and use the  API to other patches.
+ - Commit description change.
+ - Link to v1: https://lore.kernel.org/lkml/20260925155737.4161358-1-mukesh.ojha@oss.qualcomm.com/
 
-So the rate the firmware reports does rise next to the router (MCS 12-14)
-and stays at MCS 0 / 1 Mbit/s upstairs. For comparison, a browser speed
-test from the same spot on Windows gave 15.8 / 21.3 / 21.6 Mbit/s down
-and 5.4 / 5.8 / 6.2 up on this 2.4 GHz BSS.
+Mukesh Ojha (9):
+  firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated
+    context
+  remoteproc: qcom_wcnss: migrate to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  drm/msm/adreno: migrate zap shader loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  media: iris: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  media: venus: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  net: ipa: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  wifi: ath12k: migrate firmware loading to qcom_mdt_pas_load() and
+    qcom_pas_prepare_and_auth_reset()
+  soc: qcom: mdt_loader: remove qcom_mdt_load()
+  firmware: qcom: pas: remove qcom_pas_auth_and_reset()
 
-coex_info upstairs (all 4 dumps): Coex Mode 2G1PORT, "TDMA =3D 61 3a 03 11
-10 (case-7)" with "Table 11(11)" at t=3D5 s, and "TDMA =3D 61 30 03 11 11
-(case-3)" with "Table 10(10)" at t=3D13 s; reason "WLSTATUS" (once
-"LPS"); "BT status =3D non-conn", Hi-Pri/Lo-Pri TX/RX 0/0, GNT_WL/GNT_BT =
-=3D
-1/0; "[Tx Rate] =3D MCS0" and RSSI about -88 dBm. Next to the router:
-"TDMA =3D 00 00 00 00 00 (case-0)", "Table 0(0)", [Tx Rate] MCS12/MCS13,
-RSSI -52/-59 dBm. Also in all dumps: "Mech/ RFE =3D Shared/ 5", "WL FW =3D
-30.20", "BT Rpt =3D 0x00000000 (Mismatch)".
+ drivers/firmware/qcom/qcom_pas.c              | 42 +++++++------
+ drivers/firmware/qcom/qcom_pas.h              |  3 -
+ drivers/firmware/qcom/qcom_pas_tee.c          |  6 --
+ drivers/firmware/qcom/qcom_scm.c              |  7 +--
+ drivers/gpu/drm/msm/adreno/adreno_gpu.c       | 22 ++-----
+ drivers/media/platform/qcom/iris/iris_core.h  |  3 +
+ .../media/platform/qcom/iris/iris_firmware.c  |  9 +--
+ drivers/media/platform/qcom/venus/core.h      |  2 +
+ drivers/media/platform/qcom/venus/firmware.c  | 29 ++++-----
+ drivers/net/ipa/ipa_main.c                    | 23 +++----
+ drivers/net/wireless/ath/ath12k/ahb.c         | 23 ++++---
+ drivers/remoteproc/qcom_wcnss.c               | 12 ++--
+ drivers/soc/qcom/mdt_loader.c                 | 63 +++++++------------
+ include/linux/firmware/qcom/qcom_pas.h        |  3 +-
+ include/linux/soc/qcom/mdt_loader.h           | 12 ----
+ 15 files changed, 109 insertions(+), 150 deletions(-)
 
-I do not know if the TDMA slots upstairs are a cause or just a reaction
-to the low RSSI. If you think it is useful, I can repeat the upstairs
-upload with coex_enable=3D0 (Secure Boot off) on this kernel; just tell
-me. The full log is available if you want it.
+-- 
+2.56.1
 
-Thanks,
-Pablo
-
-El mi=C3=A9, 9 dic 2026 a las 8:23, Ping-Ke Shih (<pkshih@realtek.com>) esc=
-ribi=C3=B3:
->
-> Luka Gejak <luka.gejak@linux.dev> wrote:
->
-> > rtw88 selects the 2.4 GHz coexistence path before authentication even
-> > on 5 GHz. This can prevent authentication, as seen on an RTL8822BE.
-> >
-> > Select the start notification for the current band. On completion,
-> > COEX_ASSOCIATE_FINISH clears the connection flags and runs coexistence
-> > with COEX_RSN_2GCONFINISH. That reason uses the current band, so the
-> > finish path already selects 5 GHz coexistence on 5 GHz.
-> >
-> > Fixes: 4136214f7c46 ("rtw88: add BT co-existence support")
-> > Reported-by: Pablo Mart=C3=ADnez R=C3=ADos <pabloriosmartinez@gmail.com=
->
-> > Closes: https://lore.kernel.org/linux-wireless/CALTviDkEWERPrtc51WFB1K3=
-Sn7wLdt6YhB=3D_Ck4PwBPdLcojBQ@mail.gmail.com/
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
-> > Acked-by: Ping-Ke Shih <pkshih@realtek.com>
->
-> 1 patch(es) applied to rtw-next branch of rtw.git, thanks.
->
-> 37ef90f47728 wifi: rtw88: fix coexistence setup for 5 GHz authentication
->
-> ---
-> https://github.com/pkshih/rtw.git
->
