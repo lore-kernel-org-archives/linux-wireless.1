@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808809;
-	b=340A+XACJCPbdIZnD9QLod4avJEaqMSS6xDA9aftcqZ05mT+5ArTinpS0PoAju8gbSZt
-	 LyphfFOzPyt5aBvRfABbB4DBAMhDf3tT0jClqg1R5FKjM/Q/621F0bvS/zwot2yi7GApx
-	 9YG53C7cj+80XID4m3Gt4HZirx9sBJDBzouhVqttN0Lk9s+RNixmcJMwSkpg+OEAmvR8v
-	 9F8SCoZyAFtpEh0oGwLPcXZrJGth0HRtCzXxlIGLDdJAvUnOLVvRVFY4CVrUCCqMqt7G8
-	 AqM21r3daqxbnVVzjGN6tMBBBMBx88sV2f0Gn40dU/+y2yX2z8Wd8dwsG9VsY+5K06Q==
+	t=1796810365;
+	b=QKijF0B7D66toVxMNlwEZWBQA96te56lFpD3rx4mN7mHEV0W1lpMNiLsoV/F4udyVfuu
+	 H4GkI+UIfCXaiKeOU5zsk2llZX2KcyOvffmm3MsSj4B5nokTMByR39xfiXw0on5wuoZHS
+	 P5Um/tK2EkripQNylMNDMUZKe7TsyznuF2ANbOAm9hXo6oAue1DHF1PZpkp0b4vNPUlRH
+	 8JrQaifVgyqIa3RrMFwj5/x8R2kegz42oj7Za3AsjDT8pgzkod8WMpafY8g15VrleKdzf
+	 r00TvX+zCXw3LPRapR/TycuHuQynTn5XGOYfD/IhR6GWyrMAmA5qzdgT1r+5S+9wKKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808809;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=lepG5VK2OeKuw1zQcdxiDuLnII5DO40iIM7BSn9lJUo=;
-	b=iNij1FPXb7PuX3lbQx+sKIHCiWOs7e7Ud1dwLC15fLge10thdo9mVmITlkv1r2rTPRqQ
-	 uCxwhptRynaWePyV+4FFzpF+wezBJz3YwzB1HQqWfzLxVZOBkcqSnt2rxmYN5pThHx9Mx
-	 Q749Lw1oj3p2qEqBzTD7GaVyea3rknTQEauv4nHlIoyv1QUytEhT/nWRDMT3FQia3k+M3
-	 AndUvWxyQF01bLx/xGzcJK10rF+Zef/iMpKC+iN4mS7pzPb8WJglD/JU1834g+tBjaawV
-	 1yDS54MKHoLPAeAuu36TWgwpYw3WP8fBYPCaDi9fDU2NftGJGdrQGsYTjNhzTVCmECg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810365;
+	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=Jzk6uWOI3ckulXMdR0DxUAtsYUtKHh8BATtif1VQBKE=;
+	b=cuy8IKU5l8cdOPN9QKEGfeKGfMNWlAQRAbrFH5QWAYAoeWtOQPGfE19SgSXzlQuCzZzC
+	 dV3EZvMIM7Z7hyhoflt4Sdb7mqOLXgfzc4WTPWk0QCMmijFJZx+SGUVybwWoFr9LkIEhg
+	 Vu//5M8SRXm5R9uQqbcFjGiqOdozfQEfRk22r4k7o6SporXIRppQq6IT8fxjeGtoXJey+
+	 qWAP8j4lilWtjr3hnrayf1kAx8FZnxUi/4cQcjvZF3Jpup6QLNJ8Ma+Abqe8R2IHtu2XI
+	 h5FZ7axYAklUHySOFub5vLwuMXeOBUVNIu2CbUOiZga1IiCN185jCHaJDISNaVEpgDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rc1AWq1z;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=mslogicmx.net;
+	spf=pass smtp.mailfrom=amazonses.com;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=b3lxfQJw;
+	arc=none smtp.remote-ip=54.240.8.53
+Received: from a8-53.smtp-out.amazonses.com (a8-53.smtp-out.amazonses.com [54.240.8.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA3F606A31D
-	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 09:33:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA3F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C9E4606A31D
+	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 09:59:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C9E4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=rc1AWq1z
-X-UUID: 9420e6baf3b311f1b9cf3d4034dccee2-20261209
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=lepG5VK2OeKuw1zQcdxiDuLnII5DO40iIM7BSn9lJUo=;
-	b=rc1AWq1zwfXcc31w8ISBJdyDFix4ugpJHyGn1PppzVwb1DomWh8t19swhwRpWN3M9BuouF7iloQw5E2oJkFFrS821TW4PrE1GED1qlS6KqQ+aIZS1TmZbZHkjQVYrTDNAn8r2Wf/o5hebtQZF+nG9pJE8tGaZxOnCrCKzuezDVU=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:12b6db71-a6a1-4c4d-98e1-fc1793ecd612,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:92622d64-7e64-4e67-a26d-1a92a2376b47,B
-	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
-	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 9420e6baf3b311f1b9cf3d4034dccee2-20261209
-Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
-	(envelope-from <eason.lai@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2082345159; Wed, 09 Dec 2026 17:33:23 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 17:33:21 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 9 Dec 2026 17:33:22 +0800
-From: Eason Lai <eason.lai@mediatek.com>
-To: <nbd@nbd.name>, <lorenzo@kernel.org>
-CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<kun.wu@mediatek.com>, <deren.wu@mediatek.com>, <sean.wang@mediatek.com>,
-	<quan.zhou@mediatek.com>, <ryder.lee@mediatek.com>, <leon.yen@mediatek.com>,
-	<litien.chang@mediatek.com>, <jb.tsai@mediatek.com>, <eason.lai@mediatek.com>
-Subject: [PATCH v1] wifi: mac80211: end advertised TTLM when its expected duration elapses
-Date: Wed, 9 Dec 2026 17:33:20 +0800
-Message-ID: <20261209093320.981960-1-eason.lai@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=b3lxfQJw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796810364;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=Jzk6uWOI3ckulXMdR0DxUAtsYUtKHh8BATtif1VQBKE=;
+	b=b3lxfQJwL+phjQpeRPdQEvlhtLJE4CdANqWNUvCaaEZufbwXxnicZd3MEJifOMXI
+	h9+BDi4fDk615cGB7Wd5imMwA0LKNrQdt3+1Rbl8C5GEvI9vYu+qba1aTmZz2X3Q8kY
+	5PhJHeHmJcWGUtkMhlrXfsZ1O5Nmjy7vDyV3oj/Q=
+From: Customer Billing <support@mslogicmx.net>
+To: linux-wireless@vger.kernel.org
+Subject: =?UTF-8?Q?About_your_AWS_account_(?=
+ =?UTF-8?Q?suspension_12_December)=E2=80=8B=E2=80=8B?=
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -81,120 +53,22 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010001a25a3e5650-481310fe-5265-4ab6-a274-7e45f855a98a-000000@email.amazonses.com>
+Date: Wed, 9 Dec 2026 09:59:24 +0000
+Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
+X-SES-Outgoing: 2026.12.09-54.240.8.53
 
-From: "eason.lai" <eason.lai@mediatek.com>
+Hello,
 
-Per Wi-Fi 7 (IEEE 802.11be), an advertised TTLM takes effect at the
-Mapping Switch Time and lasts for the Expected Duration, after which the
-default mapping applies again.
+We need to let you know that your AWS account will be suspended on 12 Decem=
+ber 2026 because a recent payment did not go through.
 
-Add a timer that ends the advertised TTLM at switch time plus expected
- duration and restores the default mapping if beacons missing.
+Please sign in to your AWS console to settle the balance:
 
-Tested on an MTK STA against an AP sending advertised TTLM (1000 ms
-switch time, 5000 ms expected duration): the default mapping is
-restored in every round, including when no beacon without the TTLM
-element is delivered.
+https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
+l.html?ref=3Dbilling&utm_medium=3Daccount-notice
 
-Signed-off-by: eason.lai <eason.lai@mediatek.com>
----
- net/mac80211/ieee80211_i.h |  4 ++++
- net/mac80211/mlme.c        | 44 ++++++++++++++++++++++++++++++++++++++
- 2 files changed, 48 insertions(+)
-
-diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
-index a74b1e711733..abb203f5e8c6 100644
---- a/net/mac80211/ieee80211_i.h
-+++ b/net/mac80211/ieee80211_i.h
-@@ -640,6 +640,10 @@ struct ieee80211_if_managed {
- 
- 	/* TID-to-link mapping support */
- 	struct wiphy_hrtimer_work ttlm_work;
-+	/* ends an advertised TTLM at switch time + expected duration, in case
-+	 * the beacon announcing the default mapping is never received
-+	 */
-+	struct wiphy_hrtimer_work ttlm_end_work;
- 	struct ieee80211_adv_ttlm_info ttlm_info;
- 	struct wiphy_work teardown_ttlm_work;
- 
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index 4ea214e25056..b03bc61938fa 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -4630,6 +4630,7 @@ void ieee80211_mgd_reset_ap_state(struct ieee80211_sub_if_data *sdata)
- 
- 	memset(&ifmgd->ttlm_info, 0, sizeof(ifmgd->ttlm_info));
- 	wiphy_hrtimer_work_cancel(wiphy, &ifmgd->ttlm_work);
-+	wiphy_hrtimer_work_cancel(wiphy, &ifmgd->ttlm_end_work);
- 
- 	memset(&sdata->vif.neg_ttlm, 0, sizeof(sdata->vif.neg_ttlm));
- 	wiphy_delayed_work_cancel(wiphy, &ifmgd->neg_ttlm_timeout_work);
-@@ -8071,6 +8072,45 @@ static void ieee80211_tid_to_link_map_work(struct wiphy *wiphy,
- 
- 	sdata->u.mgd.ttlm_info.active = true;
- 	sdata->u.mgd.ttlm_info.switch_time = 0;
-+
-+	/* The mapping ends at switch time + expected duration. This work runs
-+	 * IEEE80211_ADV_TTLM_SAFETY_BUFFER before the switch time, so add that
-+	 * back, plus the same again as slack: ending late is harmless (a beacon
-+	 * without the element still ends it earlier), ending early would leave
-+	 * the AP's mapping and ours out of sync.
-+	 */
-+	if (sdata->u.mgd.ttlm_info.duration) {
-+		u64 usec = ieee80211_tu_to_usec(sdata->u.mgd.ttlm_info.duration) +
-+			   2 * IEEE80211_ADV_TTLM_SAFETY_BUFFER;
-+
-+		wiphy_hrtimer_work_queue(sdata->local->hw.wiphy,
-+					 &sdata->u.mgd.ttlm_end_work,
-+					 us_to_ktime(usec));
-+	}
-+}
-+
-+/* Expected duration of the advertised TTLM elapsed: go back to the default
-+ * mapping (all TIDs on all setup links), as for a beacon without a TTLM
-+ * element. Needed because the beacons may not reach us, e.g. while the
-+ * firmware filters them.
-+ */
-+static void ieee80211_adv_ttlm_end_work(struct wiphy *wiphy,
-+					struct wiphy_work *work)
-+{
-+	struct ieee80211_sub_if_data *sdata =
-+		container_of(work, struct ieee80211_sub_if_data,
-+			     u.mgd.ttlm_end_work.work);
-+
-+	if (!sdata->u.mgd.ttlm_info.active)
-+		return;
-+
-+	sdata_info(sdata, "advertised TTLM expired, restoring default mapping\n");
-+	memset(&sdata->u.mgd.ttlm_info, 0, sizeof(sdata->u.mgd.ttlm_info));
-+	if (ieee80211_vif_set_links(sdata, sdata->vif.valid_links, 0)) {
-+		sdata_info(sdata, "Failed setting valid/dormant links\n");
-+		return;
-+	}
-+	ieee80211_vif_cfg_change_notify(sdata, BSS_CHANGED_MLD_VALID_LINKS);
- }
- 
- static bool ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
-@@ -8091,6 +8131,8 @@ static bool ieee80211_process_adv_ttlm(struct ieee80211_sub_if_data *sdata,
- 			wiphy_hrtimer_work_cancel(sdata->local->hw.wiphy,
- 						  &sdata->u.mgd.ttlm_work);
- 		} else if (sdata->u.mgd.ttlm_info.active) {
-+			wiphy_hrtimer_work_cancel(sdata->local->hw.wiphy,
-+						  &sdata->u.mgd.ttlm_end_work);
- 			/* if no TID-to-link element, set to default mapping in
- 			 * which all TIDs are mapped to all setup links
- 			 */
-@@ -10082,6 +10124,8 @@ void ieee80211_sta_setup_sdata(struct ieee80211_sub_if_data *sdata)
- 				ieee80211_sta_handle_tspec_ac_params_wk);
- 	wiphy_hrtimer_work_init(&ifmgd->ttlm_work,
- 				ieee80211_tid_to_link_map_work);
-+	wiphy_hrtimer_work_init(&ifmgd->ttlm_end_work,
-+				ieee80211_adv_ttlm_end_work);
- 	wiphy_delayed_work_init(&ifmgd->neg_ttlm_timeout_work,
- 				ieee80211_neg_ttlm_timeout_work);
- 	wiphy_work_init(&ifmgd->teardown_ttlm_work,
--- 
-2.45.2
-
+Kind regards,
+Customer Billing Team=E2=80=8B=E2=80=8C
