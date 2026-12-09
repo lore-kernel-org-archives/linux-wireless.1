@@ -1,52 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.75.67
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826763;
-	b=htsRakFfrAKfZxTePM+Cca08BuPDGGYuosx2knYZAGYhRg7StW1Nv4YmGfouYAaTrR0u
-	 L7Z7qI7Y131zkjHpdwpkNopcdF5PTbJ70PkHh48i8gx09epUAbzraz8Z2ai3GLBnPXair
-	 03SSdZ7+AfcO3TXfI29/J4APLyVwJpeVDsEvgFOzhRwhkV4kirNUhKc3CL04ZrBvumP28
-	 UAqORMNGWtFFn0cSNoo4WpCXxePuTAb81gGlF5+gA40Vxyck6ioKjgzCrT0SbI+pdGqHQ
-	 q790AoPZZ7QA1ADb005kW4nKR64Y/YRjHFCZwsT7u1LNodwtHttnrlh2Tsv1lCuWskQ==
+	t=1796830103;
+	b=dnzbcwd2DBmKAEGDme3BvnFRJ/XjHheE6KoYhrnPq2HFvgrgshMkJjywlqNElJfzqddv
+	 xboLnV8U7GiFTJfnP5Ca+vVrSEDYpiN9CGCvZIq0itTiETYnb1yJkrBbGRSGU4LQTkdzD
+	 lDFTJNXOFTHPuCn+1neLXSUXXmGiyTVBTVwiDEXb25hB7UcCrrKymbuRCr39t+Ccss225
+	 zR0Bf2CclalpjIJ70NguQKWvfwIMWsy4YxychkmkcGGHt5E8BD5lap+fwC2CeVyECbeND
+	 VK34C7XX+4DD+c44u+Ur0LYFgxHxkvRAP3AO5S3qwiudt/lZoauRXfGyB10IfTQlgJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826763;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Info-Out:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=Aq6OMHAz+WQo6tl7o3OdwqONnrUp0G/jARwBI6h2vrw=;
-	b=jJQfsq5T9BYZJ06y0FL25F6TVfxmszKTms3WN4XHv3MXzmhXIKsclep4qqOhA1J5XsL0
-	 Urxb1m59EgLRZVyfBVRv/yNaZNw7DH4XA6DJBV0ciT+1uLCxA+KG4jBKQZQTRWZNFmZ6A
-	 5mOSTigK5blfHG/jFoZ/y9sQYqh9K8dyepSLu3657R2SKrugLKLdr4kGeRA3pVRcz+EMD
-	 TdT+T8OCEtKsMYobEf1gLLWktD6JAbKr+Sk9IqnH3WJJBjwJWNWBGfaz7HgG3uhbDnPqV
-	 hrGX8B2xlNAg+XHKZfvHpoJu340Hm53KY21xyvo6ElvnfmuVxSBc5Uiq1zNMjgF3pVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mdLj6BsE+aYatM8+6OtAi35bRBxIIszD3UlIQIDOGtY=;
+	b=XkqQSgegizc0hmZisicHGOVP6NuxvpAHIIBIgR9fDhV1wDEq51BAueabLvIl9F8Zfn5p
+	 MBmTuHqJ+Aq//cQkkneA3dhogAoiKqnieRRmqNmQStsNYUjCs+7eayjsW4RmYZoNZuPXt
+	 ez17l20wQWzESNiUXDzBZa3VDNUKjwh7ES+tX6fvGNVHF3F1CcRuilefiOjshMpgmZLGU
+	 7+j96YBmuk2n4KwCiBw5GMRmepODnrCsS6tYjLB7123Wn5Fc5D8NRQpqw+Kg/09Sa3Bq+
+	 40/yXUIE3m5QVjSOHekLCYWryhYYiYorMTJGE0kJK8wZr8f5nnGtlXDv5zO09WvVtHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tawheed.cc;
-	spf=pass smtp.mailfrom=tawheed.cc;
-	dkim=pass header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=chhWHsRR;
-	arc=none smtp.remote-ip=57.103.75.67
-Received: from outbound.ms.icloud.com (ms-2006a-snip4-4.eps.apple.com [57.103.75.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9E7acz6;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BFC606A32D
-	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 14:32:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2BFC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tawheed.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tawheed.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48BEB606A335
+	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 15:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48BEB606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tawheed.cc header.i=@tawheed.cc header.a=rsa-sha256 header.s=sig1 header.b=chhWHsRR
-Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-3a-60-percent-4 (Postfix) with ESMTPS id 53F881800700;
-	Wed, 09 Dec 2026 14:32:40 +0000 (UTC)
-X-ICL-RepId: 01a25b38-83f7-7961-b792-b59e687a68bb
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tawheed.cc; s=sig1; t=1796826762; x=1828362762; bh=Aq6OMHAz+WQo6tl7o3OdwqONnrUp0G/jARwBI6h2vrw=; h=Message-ID:Date:MIME-Version:From:Subject:To:Content-Type:x-icloud-hme; b=chhWHsRR7uJEHsVc1zG2GChqjGop5tUQVeVnBJIpzmOjHnyj7KPocLcDgZjaERUwQotgb31wJJbyGU3vmZmvAYJMXn1dSy/Wf1P2JmkVTvByJHWZ5pWu3tho+n66KSd638FXH9b5Pb3W7nuSsSnr2ghVMseKlJ1zuTinhKLEtlmxcTPYkcyH2m5hs6OAQRBdkrNge5VVAvDgViJ6C2BSrIuTh/KOVgF6f2pcX13zmq9yPuUmTG1sQHB4aZqk8ZeGNnBO0vw7NK306TfVY0tVCSA2ZzerdpdaacJOM+KQoVFJE15iIRApDRewcIUkADCs5PYZ/YxIB3aaGPAN2pRYMQ==
-mail-alias-created-date: 1711150425226
-Received: from [10.0.0.97] (unknown [17.156.208.39])
-	by p00-icloudmta-asmtp-us-west-3a-60-percent-4 (Postfix) with ESMTPSA id 10F891800198;
-	Wed, 09 Dec 2026 14:32:38 +0000 (UTC)
-Message-ID: <4450f60d-c8a8-482c-bb4b-7713bd70c0c2@tawheed.cc>
-Date: Wed, 9 Dec 2026 09:32:37 -0500
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I9E7acz6
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-492f0a1b685so964205f8f.0
+        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 07:28:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796830101; x=1797434901; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mdLj6BsE+aYatM8+6OtAi35bRBxIIszD3UlIQIDOGtY=;
+        b=I9E7acz6bY9FD09GD7Kx2kVZCqxO8iNXJBeav21uAKiG3mTl7e2rwQHMCFZzvXn65T
+         Zb6OoLNBBkc8NxBdjVaXf2JtqHo1Vc9Aiw8rnQg/QYR68wtGaAbfeMb5rOhBxaNwBcH8
+         qQhNNKl0R9xh3TOiEOKtmiCvDIiaIa44ztvAZyVq8w/XPp5tL5xhlzXOPXteUIsL+px2
+         9DdVwWFjnWkJJyAzGH2mIUZpPZa5gueTrVQJrMozTLjXlBfnhYsxZTYPRsZCmwKwebZG
+         RGdl/f5uOkbFjVmMNBB232Lf/tzbUT9jnJOFZ1lMppjIr0t44fAB6eCWPuGJEYu4BjQN
+         ZqKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796830101; x=1797434901;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mdLj6BsE+aYatM8+6OtAi35bRBxIIszD3UlIQIDOGtY=;
+        b=szg0g3wKs10VeB8I62WDkzjMPCjso8M2cG2UYqvrzKe0R3VnQi03T/grK3GNiphUgE
+         /rDO2P7nwqEiO54qolZdA0aAWEBH+IchFJUhdfJCSCgoBQvWaLz3UyvrIc1wJgibWBhx
+         /cDm84zny1Ut0VOyh2zsimBtAEu3pkwh5pyXDDZ1kU+AgSZpDQQXKhutpV8M4WsrLtZn
+         8Vrl3vJcLoLYZaL4WmlpCVV95w1f8Y7p9fDwUTnvw3fIKEhA0Q7zWruALjtJj0YI/Yo7
+         maJ2z8yPIsBU6tf/gin0G5wlp0YU5tS84fcFIJ3A2sO+2NQa9VqhFlz8Y9KOfN8qhPPN
+         hcBQ==
+X-Forwarded-Encrypted: i=1; AL+hErEt98TiAjpWC9384EtagzUGTPyx8EquEm+uj41Jz+OP5VfSSB42WjqVj5TP/2UJzl14XCkS2safxzgfl7mGHw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYTXze6WVqZ5KloOto4Xj+t+rYRRwMmQgs1v52Kb76y3Qe1okH
+	vErtdaCva8Zsm0tdL1lSPekQWcP3ynHu1IpofMMfwvjWYekanRsIa8fj
+X-Gm-Gg: AZFdTZeZ9gBwgk0QtIJfNVJ07OAoCnh+/ZG4T1v4sYVNhUJEY12pGc/VdYGEGHWUsgx
+	QL+VW/qn5JcBajGySWZ2Ne99Z8bIZwj5wXK1ATysNnoRC8/VcZAAaAoU4eQe+/rGvVk6HlT3fHz
+	ilJqewg7WNkTUgHGVwQwbbIL5vijBx+myd2Ex+JvpYa0IEAk8t5OaGgJqRqRnNMzIgu14psvkiH
+	FHMN3SxemAYeVybisA3eYCnDJsWn56Vmg99VA1SwhIJ0PBvqbPYSc1B3XoJvKukG+ZYq5a6Trm6
+	i6BgHEMH344p2Axv23NSgjZivR3yw0wmKJKtmOZjTmL9hR5pg2f1HdGeeSuFbBnf0gTyHpwoyJA
+	Z0na4/7KatL4tJC2l/DYieHfAydjuHnbe0pBqDi7D3Sxvhur5NawBgYYO5599r9BxlLVbd5EP0h
+	5Z11k1d2mlccst/PUr8u3Kl805qnF4iTeVV432tdCBhUL2WphRLD14zoTXc6jHni09cwbBXtm+I
+	X/eonrKHeD3sfuldGxpYTgf7GKe0GuaL2xEFugQrnOyG9tnuo2NSKEURD2f/tVKRV9P2z8ngtWw
+	WXt5uO6ad/Oqe9boJsc6qSB21pwcg5McjoD7+tLQX8SnoAHrbG0E7F8d02ummxHjv/2bNoH3sHX
+	ntLYbJagA8p8p4hsHIPbK5Oqvv7dlee2caO8coyMEOUmFEw==
+X-Received: by 2002:a5d:5947:0:b0:48d:ff71:dd87 with SMTP id ffacd0b85a97d-4e04adeb2e4mr4121944f8f.17.1796830100605;
+        Wed, 09 Dec 2026 07:28:20 -0800 (PST)
+Received: from localhost.localdomain ([196.150.128.42])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be58casm7143686f8f.17.2026.12.09.07.28.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 07:28:20 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Zong-Zhe Yang <kevin_yang@realtek.com>,
+	linux-wireless@vger.kernel.org
+Subject: [PATCH rtw-next v4 1/3] wifi: rtw89: advertise HE 6 GHz antenna pattern consistency
+Date: Wed,  9 Dec 2026 17:28:10 +0200
+Message-ID: <20261209152812.61713-2-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261209152812.61713-1-pepe.schlehofer@gmail.com>
+References: <20261209152812.61713-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -56,116 +98,36 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Tawheed Makhdoomi <_@tawheed.cc>
-Subject: Re: [PATCH ath-next 1/3] wifi: ath10k: set the PMF peer flag on
- WCN3990
-To: "Nagashima, Shunsuke" <shunsuke@nagashi.ma>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Conn O'Griofa <connogriofa@gmail.com>, Jeff Johnson <jjohnson@kernel.org>,
- David Heidelberg <david@ixit.cz>, Fabricio Akio <fabricioakio@gmail.com>,
- linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261016-ath10k-series-v1-send-v1-0-c847697b3558@nagashi.ma>
- <20261016-ath10k-series-v1-send-v1-1-c847697b3558@nagashi.ma>
- <CAFEp6-2xY_gM=FRUp3R30TZ-NgT=-eYnyz_BPE0vxEenv+202w@mail.gmail.com>
- <CACB3TCKq--tdL6j+uGR_dxGdy-gHxQhY8p0h6xxqi_4Fd3VEOQ@mail.gmail.com>
- <c45bdcae-63da-4552-9e35-59ec6a71621a@gmail.com>
- <CAFEp6-36Fc15uDWSR=v+xCMhERbkhggZOBoEFTF7pAcRLz_vFw@mail.gmail.com>
- <CACB3TC+NVYPbNKeOu9aAnRaCUTTon4PAO+kp_QbLqL6qd37aeA@mail.gmail.com>
- <CAFEp6-0AJ3uGn0pR7y7+PLhjf6AMYb2aBvPpq9J3QFRk9XJv1Q@mail.gmail.com>
- <CACB3TCKw=BCtRpJQ6N=moO+qpVu-Zd+J8LfV6S8pX1JiKS5+7w@mail.gmail.com>
- <20261113205533.3021-1-_@tawheed.cc>
- <CACB3TCLn+S9G77Vj03KzVw48rrFh77R5fTACaaZGhav+Y-zmDg@mail.gmail.com>
-Content-Language: en-US
-In-Reply-To: <CACB3TCLn+S9G77Vj03KzVw48rrFh77R5fTACaaZGhav+Y-zmDg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: mtkm-QcdNnl5UisSSUlsuYHHEOO9zEhP
-X-Authority-Info-Out: v=2.4 cv=OMyyTiaB c=1 sm=1 tr=0 ts=6b196688
- cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
- a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10
- a=1oJP67jkp3AA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=fajnDIswKVxD1YtQT70F:22 a=M9Sav1zvfn_GK7Wt-FcF:22 a=NgfRCG-l0BRthvRCMbIA:9
- a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: mtkm-QcdNnl5UisSSUlsuYHHEOO9zEhP
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX2chEBU9UNxlt
- ttDMr5+eWwlHPi8d1WWJbbt7+egTR1s7SnNAY/47g8uMxfMHGr+i64ZF05Bxm1381ZalHGDvtSk
- sigxakNIL6k27wxOxJ8QErWlz/1r8Y+ZP0JqK4zSuke/X0MCN3EeXqgLlRGU4vejDjAFCIaVqiE
- b+ZGTcFRN6jJEJx2k4FvGJ3XhAz5KuWtaVIanf38T8PbFLrqoD6lS99jJ1HVCRhzrEU26lvHakt
- KeXtZfMSSv1d32hBGssGXnnP0cQvZG1mPNy0SCxqvGCKQNRaSy91DGrKix4xJz7daWOSKlcEXQy
- XR6GygD+eXKQrq5asIZ+e9/yxU8Of3wyreUbHwZQpaJqw7YrHuZ2WwrL8CMhc8=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1NCBTYWx0ZWRfX9+eOyvB27jJn
- jd1XR3ZqlPmIXaBYGpruGWEepCadmLljUbURwDigluQO8NHr6mtJUW545vDuDKZDnpOgkUSpXS4
- jcbfADdWtsxSykAW2N4fYjoS2SVooTo=
-X-JNJ: AAAAAAABop6FW2VZ3RY6szOWODq7TzUMX8Gvuo8M6oWL9/qaK0YMIIvUVSYjjgIBjaC213
- CLDNaoDal9J2gFlrTlCeWsIsQ7OJ2M7dOgrsfJIHc6QrjBVJ0c273GKP3N9Gdtsbi7TgBQ
- xpNPXnyB0JLEldc/c+koBW/x25U4dANTg/6PqsLX9tThQty+Dbg1UD4mvOAmm2yPgK0Ut2
- m57PNs38Acn9iNGwUhvrE3HXwERis/R+NXwyGkr3p0bmAv7BOI/q4OAcmyK4pN4Whk5mWj
- zKGOIut2xerspEVuPWfhzY5xKglZPnA+cjSVBbRB1DVt2yIk7fOBX4WS61JnVvPg49eya7
- 1gyg4RYxyH/2EqPPVC09Y2V5wiH4mj7AE7hAbPvOGInbI3Q/QQSEp3uzZrNxQQunu/Gehv
- TrIXCEVtXnB8Od251V57v32TChTX52FNmAfmtCjaYEOQLc+r4TD+b1Mg6s6Hv0rIbmIMmi
- T5C54mbVjIIrEVxXPiFt6KTm0z11uxP3W6Hn16hDq6A7mTBgZjWQRu/4KQBubbom86ldH5
- YG8JHebbElsmDO4U+PrPci5NyZUIPY8EYzOFnIfAsudaZ44ZsHKv79idgk5mHKxCl9vM6z
- FsIT62KFI4z6IvcH2VXOhaQQEd/QrrWjmrq7tWCKETLn94jc7KYcG+h2de259V52HKl9UV
- ZlW0Tfs4JlaRb+Lj7J76podCWz4CjVphDhfdE5N67rsJzMlqmPoBunFdkfLmXNC6rqyNZv
- zONsbiZXZTH26Q/oGJMUXopsTPlHRjrrS+5ctATGYI9mh+9FmFDMvHFGIPa8+3kwlW8OVc
- DtXFk8jT/rjA4WMpTYGvwvu5zG0JWiqIV+zD88JxfjxEWES9EeCT4X+qpdUDCeTnzrGea1
- g/aGk+Ajw0spMfBRq9VTOBQ5l72+CPcnCx5100oUh7x203XmgYqXIEJgMC8SIonZ35izMT
- q0Ng/BpOWACRxi4wx24PFbjDkeQLSjYLZwas0tfVk3+cHg0eEWnxpePbh69q9K5l48Urbj
- BUbWozQK5ORJ5qkB70KgSRb3vymnBaadQYxZw6IgjoCQXZpCjZenW0GWsfMMFgfba3rYSR
- G4hXcEDgjcOV8e2JgzYzoeLC3gNQexZHMDupXwu+jWpzonNPsXold79MehQopN5nR8TqWo
- 1ysum6IzitaQwi5vHcS7rgllLVluiT0TQ8Sha1E1yZXuP7HjLsGYqTYobd4RX39hvZZ25k
- gdiWpyY2tGn80Rt1L1sBYdIz2d1uKIkVIWL1pqIz+2FZj4QYh2hpKG6tZ8DCZAWE6VJgrq
- lz+PFwYJgO7LsvYnHgnWI0/A2a6BB0H5qtLBSmUUe1F3+FRKs/cM2p2BsQ3FiLmzqxIw==
+Content-Transfer-Encoding: 8bit
 
-Hi Shunsuke,
+hostapd by default requires the Rx and Tx antenna pattern consistency
+bits in the HE 6 GHz capabilities and refuses to start an AP on 6 GHz
+without them. rtw89 does not set them.
 
-On Wed, Dec 9, 2026 at 6:25 AM Nagashima, Shunsuke wrote:
-> If your edited file already has this md5sum, it is the same file, and
-> your earlier numbers count for it too; then only the remaining steps
-> are needed.
+The bits tell a peer that the antenna pattern does not change during the
+association. Set them for station and AP, as mt7915 and mt7996 do on
+6 GHz, but not when antenna diversity or Tx path diversity can switch
+antennas at runtime.
 
-It does: the file installed here has md5sum
-7218bcced78fedb354472ea6c6510539, so it is the one you would send. I
-ran the remaining steps today on the same laptop (SC8180X,
-WLAN.HL.3.2.0.c8-00428, board b46, kernel 7.4.0-rc2-next-20261109 with
-local patches; ath10k logs "features wowlan,mfp,mgmt-tx-by-reference,
-non-bmi").
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ drivers/net/wireless/realtek/rtw89/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-iperf3, 20 s per direction, to a wired server on the same LAN, two
-runs per AP a few minutes apart:
+diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
+index b4d72403e0b..2ea4dec5e9e 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.c
++++ b/drivers/net/wireless/realtek/rtw89/core.c
+@@ -6345,6 +6345,9 @@ static void rtw89_init_he_cap(struct rtw89_dev *rtwdev,
+ 					IEEE80211_HE_6GHZ_CAP_MAX_AMPDU_LEN_EXP) |
+ 		       le16_encode_bits(chip->max_vht_mpdu_cap,
+ 					IEEE80211_HE_6GHZ_CAP_MAX_MPDU_LEN);
++		if (!hal->ant_diversity && !hal->tx_path_diversity)
++			capa |= cpu_to_le16(IEEE80211_HE_6GHZ_CAP_RX_ANTPAT_CONS |
++					    IEEE80211_HE_6GHZ_CAP_TX_ANTPAT_CONS);
+ 		iftype_data->he_6ghz_capa.capa = capa;
+ 	}
+ }
+-- 
+2.54.0 (Apple Git-157)
 
-  AP                key_mgmt  MFP  up (Mbit/s)  down, -R (Mbit/s)
-  WPA3-SAE + PMF    SAE       yes  124, 96      168, 305
-  WPA2-PSK, no PMF  WPA2-PSK  no   46, 43       68, 79
-
-The WPA2 AP is a mesh node with a wireless backhaul. It topped out at
-about 70 Mbit/s before the change too, so its numbers show that the
-non-PMF case still works, not the radio's limit.
-
-Reconnects: 10 to the WPA3-SAE AP (BSSID pinned; nmcli device
-disconnect, then connection up). All 10 associated with SAE and MFP,
-and the gateway answered ping after each. Time from "connection up" to
-activated, DHCP included: 2.64 to 2.81 s. (The activation before them,
-which moved the laptop over from the other AP, took 10.1 s.)
-
-dmesg: no "firmware crashed", neither during these tests nor in any
-logged boot since mid-November (33 boots, daily use with this file).
-The only ath10k warnings are "chan info: invalid frequency 0 (idx 41
-out of bounds)" during scans; they appear in every boot I have logs
-for and I have not looked into them.
-
-WLAN.HL.2.0-01387: I can't run that here. On SC8180X the wlanmdsp
-image is loaded through the modem, and this machine only has the
-OEM-signed HL.3.2 build. I don't expect the SDM845 image from
-linux-firmware to load on it, so the 01387 result will have to come
-from an SDM845 device.
-
-For ath10k/WCN3990/hw1.0/firmware-5.bin with mfp-support (md5sum
-7218bcced78fedb354472ea6c6510539), on WLAN.HL.3.2.0.c8:
-
-Tested-by: Tawheed Makhdoomi <_@tawheed.cc>
-
-Thanks,
-Tawheed
