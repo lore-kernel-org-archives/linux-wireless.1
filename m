@@ -1,70 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800790;
-	b=a78EAeOD+5qMio5udzfg/zwlJysvsHTUYs9L0gB6aCv2K0KvAaT/hxy7M81gbdZh0EFw
-	 NOPNzX319ZplT41Nqi4tyVvvHG8JnLWabD7CuKNlSTAZFK6CLnSwEBtOHHnqTcAIlnO3U
-	 3O2e7TKD1apdF5Kz5w5G5RwUF6O9Pq6e8pt+tHO4w9r/K40A7nKekoATks2XCYwu+8PUo
-	 zJ4TVL8hUVIYAGO6lZiERivlm2ebFcxwkHCVAHjFRy23F7e8JIk/74NqHXakkLgYvFf4A
-	 Y29G1TIBnb+6BCsCjPEa8nYKwAv0VIeB00bt4wgsexHpySQoRpj98a328CJkdzaWrXg==
+	t=1796800916;
+	b=GU5t4ktIhBsimSEyhstfKmBt8g1mGYYiiq2Jqw4HDI5I6YdQz1IboHo8qnF7PJsQze6w
+	 hCnFuc4ZLE//t8q6iKkqP5YvGmjx2rPWZHXWIeEqafZ8Ccb4w1AtUsD+XeLescmlSu3qU
+	 fwHu11SditS7oJgiYqGO9K3YsSbceowBgbVRf9mvIrfnigPYT0IKMsQZOnJtOBzb+zsEe
+	 xqNSASA2WItlFyMNKNEmslomMOXvBYB8ro77Z9iNrpOiuh0o39KBQSW3W76qKSXyLBtBB
+	 klg21ikRu6zt+AhKFsidg5phdF5iV45281wOlflaTdRPazSH53Ai6fiXWuQR6GS37wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800790;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796800916;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
 	 MIME-Version:Content-Type;
-	bh=lnENK15DCNuemw/RAFhaT3tCprTHnubLS6BZLdY33ic=;
-	b=JMRV93d9BvBAZZ8MLIQnusFsP+BJdhdlDgkkPFzm+mIYEFOoKSwiK38t82jBmcR4TBpF
-	 IC8WMf5M2bc4Q3RK4amXArAgEfqK3N9BVL4r4n692IDNa9j6Jiz0U2oOIcY4VMWzoFBF8
-	 8flLv8QHwHzaRsYMR9VJEj+EnUV6rUPThG3JDlLRoSCiv9kGAAoxsQXsbuQCbqgdecBpb
-	 /Ak3GyLog8NTKjkls8lCG0tffmNqQwdwAAxCMwRBnZKQjyk4J/lVLod6iqZQ94zuFpKpG
-	 932/OonNYbCaVmO4BBw7v/NbryH9SiyzGPimkjFCVltr1Fkq/1MDHSBv1rPYFqGlDkA==
+	bh=XjHjuHu1u1T+nwRWvs/V46Kzyucq5jhkOb3UfUAZObc=;
+	b=o00uAWiDtkG+GiOw5cPs/4jBt7GZxzL/5Ot5oPMDuvHQoduMKBSGppyeU+Zdm7xmnFid
+	 r0/78rtCg+Csp5exLQ/QWAJF/7xlW0Xjz+VVJohBZ7SkY9kZR4ExNVRSvDIChazIjz9J/
+	 PuGv1GF1MSgS5qlmDc4Kgw+YobL/ElsFwLTHk1mD2Yj+CtexbvDo09Aj/cWSKNQAeJjG7
+	 5uwVPTTMdYpzQFcCrKObU2JdIn6y0OvtNZwbRVtZQ/fNrGUKDcTt4O0AA/OsXKiNcI6CI
+	 d40D1XchNk0IQEBfoeomcSr0SpdsidAsPBkeLmyYs0j6QwNwhWF26DI9niMTd6i0bwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=L85rCcz7;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=v0bgZ969;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73B9606A31D
-	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 07:19:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C73B9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86413606A32D
+	for <linux-wireless@vger.kernel.org>; Wed,  9 Dec 2026 07:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86413606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=L85rCcz7
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B97JgTD22559270, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=v0bgZ969
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B97LpefE2560033, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1796800782; bh=lnENK15DCNuemw/RAFhaT3tCprTHnubLS6BZLdY33ic=;
+	t=1796800911; bh=XjHjuHu1u1T+nwRWvs/V46Kzyucq5jhkOb3UfUAZObc=;
 	h=From:To:CC:Subject:In-Reply-To:References:Message-ID:Date:
 	 MIME-Version:Content-Type;
-	b=L85rCcz7xf3w6VLM7qvB+I2jN++CM/EMlylKaiD+czuT6oAsvq44jMC8ZgvM6tJsV
-	 Eck1g4xc8ZikxiqEPRDm1pD/Y9a5JVS0CwqQ+Josf50Uarr4nCXgNewg+2fclYsYhh
-	 oNUb9NfoIhYeiE2Ty1mzcIrXojydK2fZalw/DCGUqAvkk90V5vV8nciT3EGy7hlm6X
-	 KsPP5ozz8S4Iugi7YKnZIyxheMncL49vRX49HrvZhg+l+LX6xXOSGksnl9oYDvHabI
-	 wJx2mByP7EKNHSX+w9Bw1ROZ3D0MQlNmZMrFkoyMiOR+Y0YgQhFhZEIBTZ7dmpwPNN
-	 ozhLlAhJYM/OA==
+	b=v0bgZ969FLeCAr+8xhqu/nLM+2iYqU9txQNnz6g+u86fjgeQhJmp6bsgRt3ZfinVB
+	 t45FtLoloHYSuLUH+X7mz0ztl3hyhYX1PCQ1d8ntLi23e7a4Neh3sbs21v9Kynbn3u
+	 TO+p5vmBuIV6CmEZeXVPrM+WoCZ/ivQ37aRxNNJ/HYZPLVJRzISzkhVt05omKaO4cp
+	 XUL4sIzvBPYgpq7rIZ8nHNR2M+Uq5h/2QVE2pErdIfM4ilBcZRzO/vsjgV+486AQ9v
+	 go5wzxFhcNA+gBU6kV7vrK4HlP3myfuKMWjNXGY+HkME53bF1tBR3k+kI5KFvme5TC
+	 Df2jl81BjPK8w==
 Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B97JgTD22559270
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B97LpefE2560033
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 9 Dec 2026 15:19:42 +0800
+	Wed, 9 Dec 2026 15:21:51 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
  RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 9 Dec 2026 15:19:41 +0800
+ 15.2.2562.56; Wed, 9 Dec 2026 15:21:50 +0800
 Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
  (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56 via Frontend
- Transport; Wed, 9 Dec 2026 15:19:36 +0800
+ Transport; Wed, 9 Dec 2026 15:21:45 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Maoyi Xie <maoyixie.tju@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>
-CC: <linux-wireless@vger.kernel.org>, Praveen Kakkolangara
-	<praveen.kakkolangara@aumovio.com>, Maoyi Xie <maoyixie.tju@gmail.com>
-Subject: Re: [PATCH rtw-next] wifi: rtlwifi: pci: reject oversized RX packets
-In-Reply-To: <20261206-rtlwifi-pci-rx-len-v1-1-b42986e5ba4f@gmail.com>
-References: <20261206-rtlwifi-pci-rx-len-v1-1-b42986e5ba4f@gmail.com>
-Message-ID: <8188261e-4bed-483f-b45b-b97aac6bff4f@RTKEXHMBS06.realtek.com.tw>
-Date: Wed, 9 Dec 2026 15:19:36 +0800
+To: Ho Jie Feng <hjf3108@gmail.com>, <pkshih@realtek.com>
+CC: Ho Jie Feng <hjf3108@gmail.com>, Jes Sorensen <Jes.Sorensen@gmail.com>,
+	<linux-wireless@vger.kernel.org>
+Subject: Re: [PATCH rtw-next] wifi: rtl8xxxu: Advertise RX STBC
+In-Reply-To: <20261207043311.618844-1-hjf3108@gmail.com>
+References: <20261207043311.618844-1-hjf3108@gmail.com>
+Message-ID: <7294560e-aabc-496f-bea1-d40dc01b6ecf@RTKEXHMBS06.realtek.com.tw>
+Date: Wed, 9 Dec 2026 15:21:45 +0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -76,30 +76,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Maoyi Xie <maoyixie.tju@gmail.com> wrote:
+Ho Jie Feng <hjf3108@gmail.com> wrote:
 
-> From: Maoyi Xie <maoyixie.tju@gmail.com>
+> The vendor drivers support RX STBC for all the chips.
 > 
-> The RX path checks the packet length against the skb tailroom, not
-> against the smaller DMA buffer. A corrupted descriptor then hands
-> mac80211 up to about 7 KB that the device did not write.
+> Add support for RX STBC for rtl8xxxu.
 > 
-> Drop the packet when it does not fit in the DMA buffer.
+> Tested on RTL8188FU
 > 
-> Found with a CodeQL-based static analysis tool that we are developing.
-> Reproduced in a userspace harness under AddressSanitizer. Not tested on
-> hardware.
-> 
-> Fixes: 0c8173385e54 ("rtl8192ce: Add new driver")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
-> Signed-off-by: Praveen Kakkolangara <praveen.kakkolangara@aumovio.com>
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-> Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+> Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
 
 1 patch(es) applied to rtw-next branch of rtw.git, thanks.
 
-b0f16fb9c4d9 wifi: rtlwifi: pci: reject oversized RX packets
+c5ba208091d4 wifi: rtl8xxxu: Advertise RX STBC
 
 ---
 https://github.com/pkshih/rtw.git
