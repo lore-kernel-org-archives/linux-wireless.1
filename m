@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796925858;
-	b=1qlCVGPwpacKAzDzsPP/auC7l4DaMMsvYsEPKvF0fHc6JKLKiWVgAzF56HU52uYgr1E5
-	 KQIeeah0NH7PWZ2tmpw+f3ebtGvLW5z+OEZFT4rktHZZlLlp/h8c8szsxVaLqIzGomaQu
-	 Skd9txnXvcOwhXP4bp0YGvihVECqhvOhC+hSloqLU3LbPfITZ2BKQPy3wKwUooeL2PgJd
-	 pO1rx8juTHW0ZqoOYTPegnl8B7qco00I8lTCYFR39IDjLRBuDnQcHqmjmuvxUgnQvW2KK
-	 bb8UDQn4MD8Z8GQvO4mqrwlzjEyUJVtTqtQzhk+vWjI8CnUCl9uCBkR/OB0jeoKYdtg==
+	b=mPf3udkLdAXNFab2ZTmyyqsrSAdR+GLqmHGY/Y14LP8FHKhxi/nHd/komX7+1oaZcKdJ
+	 Ug5iSXCijMZmCktAhNtfdJoEFl3YNh+mxSZUwSDNPEVtWna+LeOlYDZzjZdtf0+6W+IEz
+	 0uzijaSpkXaUEOWNhcMtYsawNdiRAYN91ArxR6MfalRssrBsd8XkSFuk5vNjBxfnVHyER
+	 /jttSEqZs1fz0bnOuNNfVz4q91UhYDiSQnb2pdAj5Qp8tej7f0gBEOQkS5FWvIhEL7eK+
+	 22pzB7Rs2JzYlToVuE+GSna3+xOuWxX5wo9RjuIbrRFDgBB7TB9sG5Uw4nJhbn7e12g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796925858;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/yW4yWIf2GrkMHaYKZihqtizZVrfoQW6HQp9pQmt3LQ=;
-	b=pbQjA6z4b/HYGF40VcHFKutj+PYRpGAmiQV6AQ0gEm3g5O1gMKoHxpSSn6sMQT+EBsiz
-	 yB99bB7GOJxfypFNYYVlUzhYrvkuDoweaY6ZRROQUWajWF+QlCbRVOqXS9ltmiuvHH+ia
-	 jYPBkI3T6WwPObICl35VG8COzPHA8qDChB6u7R0+boH1TluXOJ5ffmGgR52hxfn2D68oA
-	 Fvq6AsXvFqd6RVX9XALyh5gApFsf+ApPMD2Zi9o0XJ+5WpmBXosa/5eBr+VznaO5FJ6tJ
-	 nre2EuYPGIWpjiraDe01suG3QVXuBafz9kiR9IIqYYGCAxYlR9zqQ3D14ceQCwrqNhw==
+	bh=EmbZBGghTL+LcEwEJfvzBjxFaCdyitJfhN4FaQiR9Sg=;
+	b=uwlS0RkcprNRikfy2DCgxKtDib9uxXa+w2FdM5qo0iOGAUVSow5wEoFRJRZ/96WrzV2w
+	 WZNEYkSaGXHO8iCMkqKuOM5jNpj+GJpp66A0lvdtBZvSQLPu2Nx9p9Ca+Fao6qqmbwp3l
+	 rmG+OyQzowZmxkljFgJcMH4jRQBj11Kj19BhPOYy100Rhpd7nYQpGlCHBjmyI8c5HmkqF
+	 /klEjU/FQl6IMsVR5rREn8APXtdmG/ZQN1TQC+9M9b2Wn4F+r7dYA5L8kyYkyqUP/xPja
+	 aDW+AFT0SrWXw5uTg1GLX78bZ94uGDSV+l6DDNrg/oBJ78h8SqOslBSK/eU8oB63j3w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/qgT6QW";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDJRaq97;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFA98606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF3E606A32D
 	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 18:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/qgT6QW
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDJRaq97
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796925858;
-	b=Mb1ez0u6vhFRPteSOj5+254iIJ8ldq21mxcCYEY56mG0xUTGovoys9ADkuuAWNHeEs9h
-	 cmlmVk4icMV1dApt+64DLbUbnSyugk86Cd52XNIM/H/JswGrdlIpeGF4/OWmXPHI9Wc9f
-	 XfFLlr9LfkOpT3s925QORwAqfMldAMMSEfZU5FJSO5ngvZsQuEU/zpcpAVsFyA0jSpRD1
-	 XbTOnIbcfCsgaZlu5oQ+7dx8krUT2+Xy59jtQ/g837HLL/x/QUpqktQduYxlzswuHj+z/
-	 i6szjUQa23f6F/lAYBoWuGC21ep4kAXfFKNosIzwNRUku5vxBTWAfyqZDa5lUppD39w==
+	b=t7MG79XL0KGITRt0M6OWTfvFIxYqtZ3DfevYHFWv4LB1bORlrd8Km2pQStVNhCf/YHmV
+	 CovnNk3akklqiEmWA/NtBFZ+CYG4pWBEVUuszJGNyHZOunFw5c6+NOqV1tG/x5qhgU+j8
+	 HnDbIjgjigrbnIvdCM3xtqVh59PoFmGdEIU8IFNe/Q2NZ5BGH+5M9sMhE/J3dAT34CYgN
+	 aq1EJP6vYpjcI8LdLk5aniHpvOcsZF+zW6Msu7+AOdYm05x9BolsUXGD44cTOCkFK+k29
+	 e3u40iBSg9BiZbgsCE9SendflCv7fMRMpGXX2SUUaOAbxB4fo0dc8KjtERGPEWsqNhg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796925858;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/yW4yWIf2GrkMHaYKZihqtizZVrfoQW6HQp9pQmt3LQ=;
-	b=2+lXEKlc2Hf893aznOiTBohMpARUJ7ugNMdZvTIYQu3J+hgSVn5UPJQv8SnSm11LHBny
-	 Vda4p6gw6Sl5FeufPrWlf7MupJRs42YNigMVKty4vAxiGUDmIiSkYy78BvYzBkQocUmRh
-	 /5J6MWXvZ10osGwOEl2LgEThkCYPCYRHcfrDb4lnhcFUz/rokDAel24JqkXhkiD17RlmZ
-	 WzMEdIfUvwaG2MzUFGYSeMwOzQwN6hoP+jy5MavdC8sHLiwUozFFC1WRi9NIacm2OtzEF
-	 cAKqzoHa2vyISUDcqRdayIFBWABgd8qDHU0IUfWNrPc2K9gaKEyn0CSIb7pnui2MOtQ==
+	bh=EmbZBGghTL+LcEwEJfvzBjxFaCdyitJfhN4FaQiR9Sg=;
+	b=S53bK4K0JopIKnAO78fWgVOLSFkbngB2AtznCtioEn00MAyJIrDxc1Jp7HKczWhPk9j5
+	 JKq1cgDdbGk255vyJ51xBzFYQC4EniDlb4VQcOrKYd7T9DTUBKW0vJ2LqZAZpo+xLsRI0
+	 p+SauPX09TIbBu7scxaG8RK2FnChDYG8GfrGfrF3F6ATYdqhjUl+Ct1T8mNjEMeoTD6BD
+	 GAkl1XwRIHUOBBkG8/SUJTfUbxznPY/BBA/fhNfFQsf8ynJklPgPZDy7tFWshdLpYlT0k
+	 +m2SBQdW6gNlIxu9f4zIHomy9nPgCTLcQGh4lfQpe11bxoEwm2f+YRIcb89QVGhfi+Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B5181F00936;
-	Thu, 10 Dec 2026 18:04:18 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D385A1F00A14;
+	Thu, 10 Dec 2026 18:04:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796925858;
-	bh=/yW4yWIf2GrkMHaYKZihqtizZVrfoQW6HQp9pQmt3LQ=;
+	bh=EmbZBGghTL+LcEwEJfvzBjxFaCdyitJfhN4FaQiR9Sg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H/qgT6QWwB5Rrf2FRa0iT812owUPrl4cBvL0ussXr6OQe0apsHM9xvqTFtuUgIEtN
-	 GOj89rIcVyliWgU8K/3PWovcYa0dJakUebeD+uACBXP/uH1Mw3Aix8cj/dymTsOJ1l
-	 6ZRSrEyYZyKWOp42ZiWYwqJH9Rn/W+hr5aiKxYTqK6WdHgUFRfR/WgDthFcvsCQyge
-	 pJq3PW8hh7SDTQiQxFyBsEfvVhkcyJBrF3huAbpQ9Odg5WSqLxr92ju/bBGQZqr2jy
-	 MDiugmWm1yOA3ATCqftUjPx0zfHFHKJ9JXSmIBEHtzu8VHiS075wy9sRQ0ADI0exPS
-	 u7NDhcyGmcpGw==
+	b=gDJRaq97boAFZ3Uo8DcGKYliBTFpyG12i8FjPGrdaG5j5SkxsjIN9fKdBDzuZW+OA
+	 r+uq7ktFSlPN5RjSqaTfZXvluO9BzVcwnnawHXft4ImNrnlkt+re+cJKXIU0bi/+yh
+	 p8BrME+xeo6vjNxLJhHqXSalE53q9TP3JLJihGXmB7+pqO5VKcrNa+WaOe5diM04Fp
+	 +XlCT8bTx7YQys3xY2EDbynr9PMQDO4xBFJjmVr/piVc2gjl1r7LtPkZym5Pn7zCPu
+	 p5i9Ni+tO1QVjHOk8fh1ZixSgR8gSOt7qHv/PaCdF0NQlkEcAXcalejNUpKLhOoUaY
+	 30l2MUhlO/YLQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 90ABF52250;
+	by lkml.kernel.org (Postfix) with ESMTP id 6493552254;
 	Thu, 10 Dec 2026 18:04:17 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:04:18 -0600
-Subject: [PATCH ath-next 2/2] wifi: ath12k: do not reap the CE rings after
+Date: Thu, 10 Dec 2026 12:04:17 -0600
+Subject: [PATCH ath-next 1/2] wifi: ath12k: do not put a bank profile after
  a failed recovery
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-ath12k-failed-recovery-v1-2-397dbb30dd20@gmail.com>
+Message-Id: <20261210-b4-ath12k-failed-recovery-v1-1-397dbb30dd20@gmail.com>
 References: <20261210-b4-ath12k-failed-recovery-v1-0-397dbb30dd20@gmail.com>
 In-Reply-To: <20261210-b4-ath12k-failed-recovery-v1-0-397dbb30dd20@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
@@ -98,11 +98,11 @@ Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
  ath12k@lists.infradead.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925856; l=3582;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925856; l=3260;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=zFqQGbBI63ILEi8HTGP1IvimTJkeup5err8BZCux+UM=;
- b=qvgswfmz6qhsM73ZFGGuwcvW2Hgwk8/fvGhDTG3rbqdAgtX4VyGkwpWotPuSmbgQSpsuizuUJ
- VHmGpGumYiXBSKLOpjWrLMJdSooPSSGyASRRGRkIweqgI9YdhyeP9ms
+ bh=QDekwhUyxnVsoeHDlp3jlB28XcI/IcBZqGaM20MKClo=;
+ b=VGpm8Mzsf/NzxW5kUp3TqOhvOkbBFK5m1ziYiFRc/u2us8vNrY0FpWxhEf/GFdkB5W/4VTEpz
+ ZutJ+Oq06sSCIlwYpjrN4TODIKB2ZPdi2A4vTZ9LoYfmLtpAWk+BWF8
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
@@ -113,57 +113,50 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Griffin <christophergriffin05@gmail.com>
 
-When a firmware recovery fails, ath12k_core_reconfigure_on_crash()
-frees the HAL memory with ath12k_hal_srng_deinit() and returns the
-error. Nothing sets the CE rings up again after that, so a CE source
-ring keeps the tp_addr that ath12k_hal_srng_setup() gave it, a pointer
-into hal->rdp, and that block is freed.
+A firmware recovery frees the TX bank profiles with the rest of the DP
+state: ath12k_core_reconfigure_on_crash() calls
+ath12k_dp_cmn_device_deinit(), and ath12k_dp_cmn_device_init()
+allocates them again once the new firmware is started. If the recovery
+fails, before that point or after it, where the error path of
+ath12k_core_qmi_firmware_ready() frees them once more,
+dp->bank_profiles stays NULL.
 
-Unloading the driver stops such a device once more.
-ath12k_core_hw_group_cleanup() calls ath12k_core_stop() for every
-device of the group, and ath12k_hif_stop() ends in
-ath12k_ce_cleanup_pipes(), which reaps the completed sends of the
-pipes that run without an interrupt. For that it reads the tail
-pointer of the ring:
+mac80211 is not told of the failure. The interfaces of before the
+crash are still there, with arvif->is_created set, and when one of
+them is removed ath12k_mac_vdev_delete() runs for it. The vdev delete
+command fails, and at its label err_vdev_del the function gives the
+bank profile of the interface back. The kernel reports a read from
+unreadable memory at virtual address 0000000000000004:
 
- Unable to handle kernel paging request at virtual address ffffffc095b45110
- pc : ath12k_hal_srng_access_begin+0x8/0x30 [ath12k]
+ pc : ath12k_dp_tx_put_bank_profile+0x64/0xb4 [ath12k]
+ lr : ath12k_mac_11d_scan_stop+0x3ac/0x500 [ath12k]
  Call trace:
-  ath12k_hal_srng_access_begin+0x8/0x30 [ath12k] (P)
-  ath12k_ce_cleanup_pipes+0xd0/0x104 [ath12k]
-  ath12k_pci_stop+0xe0/0xf8 [ath12k]
-  ath12k_rfkill_work+0x1ac/0x21c [ath12k]
-  ath12k_core_hw_group_cleanup+0x7c/0xbc [ath12k]
-  ath12k_pci_remove+0x6c/0x130 [ath12k]
-  pci_device_remove+0x44/0xbc
-  device_remove+0x4c/0x80
-  __device_release_driver+0x108/0x1b8
-  driver_detach+0xf4/0x15c
-  bus_remove_driver+0x68/0xb8
-  driver_unregister+0x30/0x60
-  pci_unregister_driver+0x20/0xf0
+  ath12k_dp_tx_put_bank_profile+0x64/0xb4 [ath12k] (P)
+  ath12k_mac_11d_scan_stop+0x3ac/0x500 [ath12k]
+  ath12k_mac_op_remove_interface+0x80/0x1cc [ath12k]
+  drv_remove_interface+0xb0/0xc0 [mac80211]
+  ieee80211_del_virtual_monitor+0x6a0/0xb38 [mac80211]
+  ieee80211_stop+0x80/0x140 [mac80211]
+  __dev_close_many+0xc4/0x1e0
+  netif_close_many+0xa8/0x184
+  netif_close+0x3c/0x7c
+  dev_close+0x68/0xa0
+  nl80211_del_interface+0x40/0x84 [cfg80211]
  Kernel panic - not syncing: Oops: Fatal exception in interrupt
 
-The module has no symbols for its static functions here: the fourth
-frame is ath12k_core_stop().
+The modules have no symbols for their static functions here: the
+second frame is the call in ath12k_mac_vdev_delete(), the fifth is
+ieee80211_do_stop().
 
-The page offset 0x110 is 4 * 68, and ring 68 is
-HAL_SRNG_RING_ID_CE4_SRC: the source ring of CE 4, the pipe for HTT
-messages to the target and the first one with CE_ATTR_DIS_INTR. Seen
-on QCN9274 when the driver was unloaded with one card of three in
-that state. The AHB stop function calls ath12k_ce_cleanup_pipes() as
-well.
+That address is num_users of bank 0 in an array at NULL, and the
+decrement is done under spin_lock_bh(), so the fault ends in a panic.
+Seen on QCN9274 when hostapd removed its AP interfaces on an AP with
+two cards whose recoveries had failed 740 and 194 seconds before,
+with "failed to receive wmi unified ready event: -110".
 
-Skip the reap when the HAL memory is not there. The recovery has
-reaped the rings itself while their pointers were good, at its start
-and in the error path of ath12k_core_start() if it got that far, and
-the firmware has been shut down since.
-
-With this change and the previous one the unload went through twice
-on that AP, each time about 80 seconds after the recovery of one card
-had failed: once after hostapd had removed its interfaces, once with
-the interfaces up. Loading the driver again brought all three cards
-up both times.
+Leave the count alone when there are no profiles. With that the same
+removal went through 39 seconds after a failed recovery, and the
+interfaces of the card were gone.
 
 The change and this message were written with Claude, an AI coding
 assistant.
@@ -173,28 +166,26 @@ Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/net/wireless/ath/ath12k/ce.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/net/wireless/ath/ath12k/dp.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/ce.c b/drivers/net/wireless/ath/ath12k/ce.c
-index cc8ed8451a2f1..8e7d03a6a8828 100644
---- a/drivers/net/wireless/ath/ath12k/ce.c
-+++ b/drivers/net/wireless/ath/ath12k/ce.c
-@@ -539,8 +539,12 @@ void ath12k_ce_cleanup_pipes(struct ath12k_base *ab)
- 		pipe = &ab->ce.ce_pipe[pipe_num];
- 		ath12k_ce_rx_pipe_cleanup(pipe);
+diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
+index d49576d29da9a..34a6eeaaaaa49 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.c
++++ b/drivers/net/wireless/ath/ath12k/dp.c
+@@ -391,7 +391,11 @@ static int ath12k_dp_tx_get_bank_profile(struct ath12k_base *ab,
+ void ath12k_dp_tx_put_bank_profile(struct ath12k_dp *dp, u8 bank_id)
+ {
+ 	spin_lock_bh(&dp->tx_bank_lock);
+-	dp->bank_profiles[bank_id].num_users--;
++	/* A firmware recovery frees the profiles. If it fails they stay
++	 * freed, and the interfaces of before the crash are still there.
++	 */
++	if (dp->bank_profiles)
++		dp->bank_profiles[bank_id].num_users--;
+ 	spin_unlock_bh(&dp->tx_bank_lock);
+ }
  
--		/* Cleanup any src CE's which have interrupts disabled */
--		ath12k_ce_poll_send_completed(ab, pipe_num);
-+		/* Cleanup any src CE's which have interrupts disabled. Not
-+		 * after a firmware recovery that failed: it has freed the
-+		 * HAL memory, and the rings still point into it.
-+		 */
-+		if (ab->hal.rdp.vaddr)
-+			ath12k_ce_poll_send_completed(ab, pipe_num);
- 
- 		/* NOTE: Should we also clean up tx buffer in all pipes? */
- 	}
 
 -- 
 2.43.0
