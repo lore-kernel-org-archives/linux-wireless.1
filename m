@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917369;
-	b=lmIY24IJ+pysnya4CQaUBx7vAeqwaNLcJ3lQcilw0pGKe3DYOcQFyOAbqCs/VLIa2cZm
-	 69rI1//ZiHHwNE50AwWwDKzeoEVofW8a4rcufMVA1Kz/WgBq4Tk514p90Z37E8Etd2gqN
-	 2tRl1ZKN10iYjlcqlAhkHlEn51qJR6pmRl1Vyyd854H4iXL0VFTTSw07jwgNvT5Yels9p
-	 NM668l11n+M5ZZXk03+2f3JofZLhZZiMeLAZdjxKwIvVgCkMktdw80BBjpZck0nU0ygt4
-	 VxoIUDytT4vwKMhrIYbK0uYkVWlH1o6J3uCfOaQ8YwSzz9+AAHQwIO1aLNh9GG5atlA==
+	t=1796917371;
+	b=fCYoi/uHDhUsIx3qTID2TpvZ14+IfZvPiHC4ZkDVxcQXqkn9xJwoo1JoLCZM8qhEzkoh
+	 dvFH4vZY9FAEjfABrNED3nYq1FePsjoHH5tPWJj2WPePh6ob3gwXf6cQZnjTNGh7X6a+E
+	 tcDrwevoKYs0o78ZAb7EnzMwu1gO7RFf2EtV/O4qRzDsz2LXhyUGv9JuZoAP8iJUlPDmt
+	 /ujf4mnirDx/wof8U07RVnephFzUEqvRVpej3g61MueTXemG14Xrar46fYERdCTJSGWsN
+	 fhDyWp8N67rk9b+3mPboN7wEwOjF+s4KMIM7JtxMv4Cg/uF1Tn4DlIEMljBzRJKBUBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917369;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917371;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=pjlQK7UajCLZZIJq4dpxt0IKVXrKn5HrGZQXT0p8G5w=;
-	b=w3c0AwDVoquzAJCu1r7paImpCJdYEFen2bydn/k1jdavxHjuxaOFN3H/Noa4GmMBFZe6
-	 /fiqVmA9QiIZepuUP83KRU2fWHZNungsRv9bXcz2Q0myXw5NR5W/h4wyiM3Ijv4HRSTTB
-	 gaXESFa6hvpDrkyVlFClbqH50tp+9nzA8TXrn5qpm9z2D+uGG+QMwXpTIfE1F+Hou4FzD
-	 VRK3MHfKMFBEMPj676rwNlHmwXMp070e8pRQtMeMMRn9SXBwmilGBU/Bef7pp6i1wtkLl
-	 5/BdNrE806hNlErZ8HeEAITwnlWwZfFtYuaLJUznFgqS+2a1S8VdIFINJPufOM9DCpA==
+	bh=lmIV2rF+6QeNgwDNf4U8davrtBRfla6QMa8m3yRhchM=;
+	b=Cp3a9zLabn2q3PMf9yoDAklJ3lyqNV1e8xi81RtJ5D7Z0yZd/O8Qhs7Xg3awH7J616tL
+	 rWjqBBYML6z9Epmp0qoBQelv/NdNIjqr8jCqmDooHcarwiaGTktWbnBOrpd6D7gdRFeGM
+	 Zc72CdFf+Kfcnm/yrzJ7Slgs0FvmPkBylyGrvmj+MuHr6jqAMFqgPbnN5f+W9Uiew/PHm
+	 e2wlkIwb953ssCZ7xkTpV+NAIbnh6TnTulmnuBE/5Pc8WvLqMwqx9pvaP7FDgUzNnI3MQ
+	 8rMSljnfhJ1p7sLAF8NscF7B0N67sLa53x+KcaKOvn0uTP11gIC3ttqyyFZtE2T4hMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AK03Veev;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YPmxMxBx;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5FE606A325
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 15:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C5FE606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85743606A32E
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 15:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85743606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=AK03Veev
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YPmxMxBx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796917369; x=1828453369;
+  t=1796917370; x=1828453370;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=pjlQK7UajCLZZIJq4dpxt0IKVXrKn5HrGZQXT0p8G5w=;
-  b=AK03Veevm40UiwnHK3xYlodVjVq27ElmvqKxBHs1kPCSsc3gtC6AJurc
-   SG6iFXr1Uzfys+ARL1Zn7LyyGju1egFh+EatsIqEkKMzOUrKXyjctoM5Q
-   ThNUGO6Ti08wutOu40fBCTySe11tLHstA6rBbKLjzTGibWPG7i3qkpDyB
-   y9viX2C/7OUWtZVuedxHMVV+pSGaBmw37WLiyHiWEm9rQNnFW+m8ocarT
-   51Zdq/pX15j7veHosXUka+2yjYFr7k7oarhHInw9BMrYfLd+do3fb5nn7
-   Vvt+NC37wICW15LLcaXTa/A/Ycn7zPaIqfJnTZBbaWedfk2i89YNS5L1s
-   A==;
-X-CSE-ConnectionGUID: Bjqj45LLQxC/O8dk8XXUTQ==
-X-CSE-MsgGUID: BYMP42x5RgiZWzwVsJx+zA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5831584"
+  bh=lmIV2rF+6QeNgwDNf4U8davrtBRfla6QMa8m3yRhchM=;
+  b=YPmxMxBxGG8vu2ZfM+ZS02iQ1KnLh8GOg/x2M4CiU6Y4m5oOgE60Cp+X
+   Lm/QmK6IpXS1I56vemNrjzD/J0UPNrqHw1ZCbKAtcdjc9zhnxBpDRlUh4
+   zyrX6bcwNBegmliwEWwfnQhWHVEncSf8XrHrRMzePhVvgnC9f8M5k3Txq
+   9t3IwyzecBs/BnkcQxFkx99eJaOuWvhxII+bNRbbVm4fP2Dz/Ve/dFHwd
+   SPEo8H9uMSqMrWCGhWEXsV0AwHPFaPEZW/2sIVeLYKKxobQz9wcr0lhw+
+   SfYoez+Pd3N9k2Nj/wG0y3cGLKM7MSgqrywLbZ+L2H+4oB8WFoWg64cyw
+   Q==;
+X-CSE-ConnectionGUID: BsGRg2ryQtOX1dPJeaUwPw==
+X-CSE-MsgGUID: w8Y+igevQtKMb4CHIGZuNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5831593"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5831584"
+   d="scan'208";a="5831593"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:49 -0800
-X-CSE-ConnectionGUID: YPbwWc6mTz61ZYQ5dXR7ww==
-X-CSE-MsgGUID: 0kSKVXbwR1ClkzOBnNlb4Q==
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:50 -0800
+X-CSE-ConnectionGUID: KAsnTWBiQBmbawDwoOrpLA==
+X-CSE-MsgGUID: 6rG0JAFtQDC/HrrczNgLqw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="7097472"
+   d="scan'208";a="7097475"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:47 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:49 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
-	nathan errera <nathan.errera@intel.com>
-Subject: [PATCH iwlwifi-next 09/15] wifi: iwlwifi: mld: nan: support Instant Communication
-Date: Thu, 10 Dec 2026 17:44:20 +0200
-Message-Id: <20261210174221.1cd132be5c1c.I072ca950e4400557b046dfece8c35037f767419d@changeid>
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Subject: [PATCH iwlwifi-next 10/15] wifi: iwlwifi: mvm: unpublish BIGTK before D3 rekey frees it
+Date: Thu, 10 Dec 2026 17:44:21 +0200
+Message-Id: <20261210174221.2f615a44251b.Ib824bc59a59b2c1ce77b51a14e8d3bbd65e4a857@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210154426.1262116-1-miriam.rachel.korenblit@intel.com>
 References: <20261210154426.1262116-1-miriam.rachel.korenblit@intel.com>
@@ -83,55 +83,76 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-From: nathan errera <nathan.errera@intel.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-Version 3 of the NAN configuration command adds a flag to enable
-Instant Communication (IC), in which the FW joins a cluster without
-the initial NAN scan, sends discovery beacons regardless of its NAN
-role, and forwards the received NAN beacons to the host.
+When the FW reports a BIGTK rekey on D3 resume for a key index that is
+already installed, ieee80211_gtk_rekey_add() replaces and frees the old
+key. While still in D3 the driver's set_key callback returns early, so
+the DISABLE_KEY for the old key doesn't clear the beacon protection key
+pointer. The pointer is only updated after the rekey returns, so RX of a
+beacon with a failed MIC in that window dereferences the freed key and
+writes to freed memory via ieee80211_key_mic_failure().
 
-Advertise IC support when the FW supports version 3 of the NAN
-configuration command, and set the flag when IC is requested. No RX
-change is needed, as the NAN beacons are delivered as regular frames
-and mac80211 passes them to the NAN interface when IC is enabled.
+Clear the beacon protection key pointer before the rekey so that the
+synchronize_net() done by mac80211 before freeing the old key covers
+any RX reader, and restore it if the rekey fails.
 
-Signed-off-by: nathan errera <nathan.errera@intel.com>
+Fixes: 50dc4270ba60 ("wifi: iwlwifi: mvm: don't remove all keys in mcast rekey")
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mld/mac80211.c | 3 +++
- drivers/net/wireless/intel/iwlwifi/mld/nan.c      | 5 ++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/mvm/d3.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-index 3f458f919c2a..b83f2d464f38 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-@@ -280,6 +280,9 @@ static void iwl_mld_hw_set_nan(struct iwl_mld *mld)
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/d3.c b/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
+index 6524945b55e2..7e583a093544 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
+@@ -1915,10 +1915,12 @@ iwl_mvm_d3_igtk_bigtk_rekey_add(struct iwl_wowlan_status_data *status,
+ 				struct iwl_multicast_key_data *key_data)
+ {
+ 	struct iwl_mvm_vif *mvmvif = iwl_mvm_vif_from_mac80211(vif);
++	struct ieee80211_key_conf *old_bigtk = NULL;
+ 	struct ieee80211_key_conf *key_config;
+ 	struct ieee80211_key_seq seq;
+ 	s8 keyidx = key_data->id;
+ 	bool old_igtk_freed;
++	bool bigtk;
  
- 	hw->wiphy->nan_capa.flags = WIPHY_NAN_FLAGS_CONFIGURABLE_SYNC |
- 				    WIPHY_NAN_FLAGS_USERSPACE_DE;
-+	if (iwl_fw_lookup_cmd_ver(mld->fw, WIDE_ID(MAC_CONF_GROUP, NAN_CFG_CMD),
-+				  0) >= 3)
-+		hw->wiphy->nan_capa.flags |= WIPHY_NAN_FLAGS_INSTANT_COMM;
+ 	if (!key_data->len)
+ 		return true;
+@@ -1927,10 +1929,22 @@ iwl_mvm_d3_igtk_bigtk_rekey_add(struct iwl_wowlan_status_data *status,
+ 	old_igtk_freed = mvmvif->deflink.igtk &&
+ 			 mvmvif->deflink.igtk->keyidx == keyidx;
  
- 	hw->wiphy->nan_capa.op_mode = NAN_OP_MODE_PHY_MODE_VHT |
- 				      NAN_OP_MODE_PHY_MODE_HE |
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/nan.c b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-index 65203c3a7d67..80f576f7d638 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-@@ -163,7 +163,10 @@ static int iwl_mld_nan_config(struct iwl_mld *mld,
- 			cpu_to_le32(IWL_NAN_DISOVERY_BEACON_INTERNVAL_TU);
- 
- 	if (conf->enable_dw_notification)
--		cmd.flags = IWL_NAN_FLAG_DW_END_NOTIF_ENABLED;
-+		cmd.flags |= IWL_NAN_FLAG_DW_END_NOTIF_ENABLED;
++	/* unpublish the BIGTK so RX can't use it once the rekey frees it */
++	bigtk = vif->type == NL80211_IFTYPE_STATION &&
++		(keyidx == 6 || keyidx == 7);
++	if (bigtk) {
++		old_bigtk =
++			rcu_access_pointer(mvmvif->bcn_prot.keys[keyidx - 6]);
++		RCU_INIT_POINTER(mvmvif->bcn_prot.keys[keyidx - 6], NULL);
++	}
 +
-+	if (conf->instant_comm)
-+		cmd.flags |= IWL_NAN_FLAG_INSTANT_COMM_ENABLED;
+ 	key_config = ieee80211_gtk_rekey_add(vif, keyidx, key_data->key,
+ 					     sizeof(key_data->key), -1,
+ 					     false);
+ 	if (IS_ERR(key_config)) {
++		if (bigtk)
++			rcu_assign_pointer(mvmvif->bcn_prot.keys[keyidx - 6],
++					   old_bigtk);
+ 		/* FW may send also the old keys */
+ 		return PTR_ERR(key_config) == -EALREADY;
+ 	}
+@@ -1944,7 +1958,7 @@ iwl_mvm_d3_igtk_bigtk_rekey_add(struct iwl_wowlan_status_data *status,
+ 		mvmvif->deflink.igtk = key_config;
+ 	}
  
- 	/* 2 GHz band must be supported */
- 	cmd.band_config[IWL_NAN_BAND_2GHZ].rssi_close =
+-	if (vif->type == NL80211_IFTYPE_STATION && (keyidx == 6 || keyidx == 7))
++	if (bigtk)
+ 		rcu_assign_pointer(mvmvif->bcn_prot.keys[keyidx - 6],
+ 				   key_config);
+ 
 -- 
 2.34.1
 
