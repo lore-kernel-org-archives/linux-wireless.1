@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917360;
-	b=ZU18y3lDgYkiv0yRW6goaYNP23nr0tFyUZCSXCwoIFgr14Tv8qN3OBduIHaLkOBLsrPO
-	 22YCpKAqNU60deiifBxBlXehd1aUOpPdGOH13oWORJ6wrsKhcKDTgMJZt1cQ8U9MS1IVC
-	 K7E7WiYkqzWI/c8aejr2hJk9DgP56Hk6oP9yKppKBJl3bssbP3MsxaAzvdOHtMBcp9ama
-	 l62MOwaFCFMV91ZRWLUvJh944c5NjHh2L6mmLkTfafVCwHuzbnEMUcY4Qq6e+FRIfjscD
-	 sUBDBUYL8qKY2MLp46+eIbFqItn/U9enpv97FhJfqHhKsCTjJMPaz0FtKdx6VjS9nUA==
+	t=1796917362;
+	b=v6MBXAZMO1rwLBSWYQp0i6JUN35WmtA072IOx36WIODi4sOzZ5PB2YPV+EMuVFkuimdr
+	 21UwrbrcPSu9yjNumq2zgYn7lJ2rpbzTa3FKm5D6OFutRUJYU/fHa8tDJD6hqqvrvUrl+
+	 y04NK2IZNI+Dx/vt0aYz0O136ne4P8gurfWA7QQV5q8ZQdcqM6zoJ94H/KFflfyvAtcqb
+	 KOTef2PFhf2kRLOH0v5cBHhYf/Ubz/y0RJQZkBQn2VgEoWzWHZnZJFcZW26/yndHj6cG1
+	 Gla8UMJD7+K0Xo13xTlsTAbmoc6T9ER3bXZuHJRj0YGMGue1bM5tCcpNzwWO+Htv7cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917362;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Organization:Content-Transfer-Encoding;
-	bh=sbYL0orauZpJW6J4WKwZBtq29QuvnIR77QgsWimB9+8=;
-	b=GF2hXS3Z75lUBg6pp8vEndtGS7ie6P1ppDAtKVwNnpkib9NtaZCzIipACmIoqCP7a0uI
-	 jmcccFHOL9csjS+h1o4dYzV1gfhKVQjGWcv0JuunydoMcRD6U2LUHJCLPa6+H3B3cUFVp
-	 7/DV/GlnjxAdKZVVZgb91KDglc4zbozOncD8Ony6meW04mD8jSS791LeuVZsJ2/s1m6yJ
-	 AZmDghVXybUkveTY0xGfLskahRBIvKVFlJysCjtW1zHZxTHs5ZSsCfwUC24bfiSW37jPq
-	 ln04bHa4E7mGpYPNYevVkrE+dOMK79eknPljkDkJogyoc85dvSQGph/z7C7zbY28hPA==
+	bh=HQ99C63blG7UHkqK5N9WZsqeUVkP3mYfOGIyoEPQsUw=;
+	b=cYHGXkJfrAGdonWgybCBg9bTdw1d6Hc3zCwUsHfFoY9ZHZnTS/GJuWwZvcK/RC3hRmVU
+	 7gexJYx/wmCJo69HpaEc3ObO0rIexx6imxtdItI8liPe6pYaz0c2WURc9/145YYVImcyn
+	 N2RumxBMN6+DkMSm/fMxwiuUH05MXb8bqJ47SRX4OL8Ng61YOKqWhUpaiUMj9VS7PbGqd
+	 B3M/H7tRlH33RKfArgILEjoy+Wycyksnw7kLe5lmDUPzDjWWXe9HEgtun1h8CuPKlKUEF
+	 PfUmx0Vr1oBB2QMlvVboK3u01HQQDGQs1oP/axokJhDA/yrjdcLRNvif890tH8vIh4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EgvqQOP5;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n3Ca6FM+;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C23E606A330
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 15:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C23E606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E54B606A336
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 15:42:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E54B606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EgvqQOP5
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=n3Ca6FM+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796917360; x=1828453360;
+  t=1796917361; x=1828453361;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=sbYL0orauZpJW6J4WKwZBtq29QuvnIR77QgsWimB9+8=;
-  b=EgvqQOP5oey95zkvtRuwMxiWSQeyyNqAFOHVoyoYPX8BIeY51152UGmx
-   wuoiij1yGhbhp3DA3s7UmVWl/o5/138c2Tp+3CvABwVrRXP4ng3gu+Dq2
-   lGPtsctmRu6DMfnJfKjICiiwjAEk240vAKG0J0JYwMIDxCyWeLNj8nNcY
-   sQVQa71w5/8bp0WSXicAYBO1TDC4qXw7UsWBBNQIIY4iyfviZWpJIN5SS
-   QH+9vHS0HnoB/sgIariUmOa1o6jAcPiTqGiLZqzUUDJ6YGlJxeot2+MwD
-   H8NAS5cbbGEp/4w5uRm6xqn36hHM/hZYb4iVld9XsWtZoeVTIC5ikxm0r
-   g==;
-X-CSE-ConnectionGUID: 5Q3q0APmQu+OjgzMSbEH3w==
-X-CSE-MsgGUID: G+8pSEsxTpan8Ev0ycYmEA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5831544"
+  bh=HQ99C63blG7UHkqK5N9WZsqeUVkP3mYfOGIyoEPQsUw=;
+  b=n3Ca6FM+M2jbOPB5mXLXid6TvYMRH4ierAvyd0mQQoxD2SyoVMX474T+
+   pzTTmLU8RMpKPZgOT8fei1QxBYa6hMhyeXLZkJmkoYl3RkB1Xc4/VCca6
+   EPF0Znq8esLhPS8fKpjChMtH5QLNGW8JjUNDkiQ7kysLSANN4Nk1V01lN
+   nBBGO8/ITwvbIQER46RYzENgG0YeFHaW94JDd6KSh16fylzIbb+hr3IF8
+   qdYKQ8ytqOLo6bKlEEVQ2QduOYCMnUuI1HALd18HAQnheCjIfF5z/vJak
+   zgauxyE0dV7s87ldfQSRlS+8Tr/IxJ+bUpiMzs2d4jA8dw4Ey1ha9t2A8
+   w==;
+X-CSE-ConnectionGUID: wyhGX2DMTyW33nN9fTUr0Q==
+X-CSE-MsgGUID: vgMperMMTOOI0WkAU0ktYw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5831548"
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="5831544"
+   d="scan'208";a="5831548"
 Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:40 -0800
-X-CSE-ConnectionGUID: EyOkMJarQGe7YagMFtD+qQ==
-X-CSE-MsgGUID: e1W+tJXTR7mOECwtpP1MrQ==
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:41 -0800
+X-CSE-ConnectionGUID: Z2t3vTohRYKaeFXzOtn0ug==
+X-CSE-MsgGUID: y2b0FmrtQIWAXTbTfuY7NQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,90,1794902400"; 
-   d="scan'208";a="7097451"
+   d="scan'208";a="7097454"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:38 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 07:42:40 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
 Cc: linux-wireless@vger.kernel.org,
 	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Subject: [PATCH iwlwifi-next 03/15] wifi: iwlwifi: mvm: fix IGTK use-after-free on D3 resume
-Date: Thu, 10 Dec 2026 17:44:14 +0200
-Message-Id: <20261210174221.337f68b844f4.I9176b518f8ad5e26d2d661a8c9a961fee601404b@changeid>
+Subject: [PATCH iwlwifi-next 04/15] wifi: iwlwifi: mvm: don't build an empty A-MSDU in TSO
+Date: Thu, 10 Dec 2026 17:44:15 +0200
+Message-Id: <20261210174221.78d830374eb1.I0a03fac8aa66653cdcc1a6cd159030d49da4978d@changeid>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261210154426.1262116-1-miriam.rachel.korenblit@intel.com>
 References: <20261210154426.1262116-1-miriam.rachel.korenblit@intel.com>
@@ -85,51 +85,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-When the FW reports an IGTK rekey for the key index that is already
-installed, mac80211 replaces and frees the old key. As we are still in
-D3, the driver's set_key returns early and mvmvif->deflink.igtk is not
-cleared, so it is dereferenced after being freed when marking the old
-key invalid.
+The maximal A-MSDU length is limited by the TX FIFO size reported by
+the firmware and by the A-MSDU size the TLC reports. If this length is
+smaller than a single subframe, num_subframes is computed as 0 and the
+GSO skb is then segmented with a gso_size of 0, which leads to a
+segmentation explosion.
 
-Only invalidate the old IGTK if it has a different index and thus is
-not freed by the rekey.
+Fall back to segmenting the skb into single MPDUs when not even one
+subframe fits in the allowed A-MSDU length, like the mld op mode does.
 
-Fixes: ac0c6fdc4c56 ("wifi: iwlwifi: mvm: update IGTK in mvmvif upon D3 resume")
+Fixes: 5dd9f6c703e8 ("iwlwifi: mvm: honor the max_amsdu_subframes limit")
 Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mvm/d3.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/mvm/tx.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/d3.c b/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
-index bf2ba9ef1ddc..6524945b55e2 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/d3.c
-@@ -1918,10 +1918,15 @@ iwl_mvm_d3_igtk_bigtk_rekey_add(struct iwl_wowlan_status_data *status,
- 	struct ieee80211_key_conf *key_config;
- 	struct ieee80211_key_seq seq;
- 	s8 keyidx = key_data->id;
-+	bool old_igtk_freed;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
+index 89dc3306b781..e5ee46525756 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
+@@ -962,6 +962,9 @@ static int iwl_mvm_tx_tso(struct iwl_mvm *mvm, struct sk_buff *skb,
+ 	 */
+ 	num_subframes = (max_amsdu_len + pad) / (subf_len + pad);
  
- 	if (!key_data->len)
- 		return true;
- 
-+	/* a same-index key is freed by the rekey, the driver is not notified */
-+	old_igtk_freed = mvmvif->deflink.igtk &&
-+			 mvmvif->deflink.igtk->keyidx == keyidx;
++	if (!num_subframes)
++		return iwl_tx_tso_segment(skb, 1, netdev_flags, mpdus_skb);
 +
- 	key_config = ieee80211_gtk_rekey_add(vif, keyidx, key_data->key,
- 					     sizeof(key_data->key), -1,
- 					     false);
-@@ -1934,7 +1939,7 @@ iwl_mvm_d3_igtk_bigtk_rekey_add(struct iwl_wowlan_status_data *status,
- 	ieee80211_set_key_rx_seq(key_config, 0, &seq);
- 
- 	if (keyidx == 4 || keyidx == 5) {
--		if (mvmvif->deflink.igtk)
-+		if (mvmvif->deflink.igtk && !old_igtk_freed)
- 			mvmvif->deflink.igtk->hw_key_idx = STA_KEY_IDX_INVALID;
- 		mvmvif->deflink.igtk = key_config;
- 	}
+ 	if (sta->max_amsdu_subframes &&
+ 	    num_subframes > sta->max_amsdu_subframes)
+ 		num_subframes = sta->max_amsdu_subframes;
 -- 
 2.34.1
 
