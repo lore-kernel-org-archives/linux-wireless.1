@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796938300;
-	b=WsHXZtTba0g+Trbt8YwaqcSZwJxAqg07HArS11DjZq97r+Pu8z8YiSmYGSdzmQa2ABTT
-	 /0QyFkb8CEV7uWgxhWltDbnITSlv7afzi9p6zDPBviZAASc4TVnHf+AVsndCUDvlcez8/
-	 kPZEChiViF3UfuUh/DQY/N320svd+3oCKYeM1fjPtOt6zrIAgULuv8SW6XAfeF91A3i0o
-	 UeRqjyrcFDRmiWb+PdAjO0d9b5wMcvW6CwloXPVDXe8+Npx833eKzdtqbwyZ1nvjwVqqe
-	 eane5i+/ufzC7cEKh8Tia1Ui1kMiYzreSzcOOim61/EO4d55NDnTMsESVOBY0FshHfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796938300;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dDwBp4mm2/9xOKdZi/Db64w9zgtX9amj+LOD11XTaLE=;
-	b=fBsL/6S08/rtIdIjv5iRT5ZwevAk9dHI7VkhRfHKM223uCtuFcbN7xH5rnGnqjjZgv+0
-	 YJucOX0EcMRilkGT8bTFiCGxJb6ZBN6nGn4Xyb7WDUPrG+duraDa+t1UyDSdsPk7R7E0F
-	 iGX63gklAhH7ZajSLmRJaXj8c2JS72aYvrZphku3tq1N2q2zBXfa+5//k5jfE3nMsXO2C
-	 Sfx2A4f4MJg7vFKVnk+lr/CdD3IX3mcTCCN2GB++eByiDDS1G5A/ElG5jxztHdOV6q7ss
-	 /wTD59BS9Wtk1aIOshdDkbph5h4weOgyT/G4vjEigpcwnL655p1dmlwOgfYNRVTc3ew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fwk08MA8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E818606A32E;
-	Thu, 10 Dec 2026 21:31:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fwk08MA8
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796938300;
-	b=wzziRP//8qFRKSyxYdHEFBbdHCyUaooJhwZIokEYlbVt42NW1AGtUDy2lIC54PIvPE5G
-	 ZepBZKzgad4PaM0YxZO/ob8g6HsIWrBRWN3YLUoDZ4C++og4hMRhc0GW7+t4dAqTYSWXP
-	 dwecw2ix9C/rk6HjIjK2HVlOqZPfBXZNMwOF8JiHhyO/esq4+h+ynV2H6uxZKcni6Rr0N
-	 lZ0SdA93IGi44WqvMinP58QoY1G8OcJ8FYiJFaBt5P1GcC1dBuJ/CDYdU0qD0jeQPMboI
-	 ZkSo/kUyUAk9GpDax0mWzU+dc91D0Y6Bd2GBY/FW5o8htrkf01ku8B7LTVgSmcVzuvA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796938300;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dDwBp4mm2/9xOKdZi/Db64w9zgtX9amj+LOD11XTaLE=;
-	b=IDVAu9jlol7g1znxLtRHIUcOYeIO11j1Dg4gmrODrgo2ZKDAvQFT+6vqaLPhs12wuZdt
-	 nksKdx18Mt2+7fuD3EghI/3c8b+Qm0cFcwODKkOn1jntmFfeUZpuKsQ+ZO99BVkYkO19d
-	 PFIYg53PiZNRvn2oF0gdUkjtDeBCFuW84rvxfMXPXujDW40bBevWaMWmXhKA5coW8QxAp
-	 o/lb9EOaY6hER6l1F4MTYNVm6hmbkKdKEluIAYLuy86pehVAdFLXzofEUQOSNEluC7c01
-	 ElIC2Mwl0vOsZpq40yO8Y14J35fq+TaPFjeTCtyLHymchQWJiMNToRyoAEGGiUWqjjg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796942381;
+	b=YSzFQBC5PV90caoFR8irVH3FagowOZiG/NyxA0BCKtvU4JJZujPrSG2InbILoQ9J+JRU
+	 SFAZOCrxKk9Xh8FsOehl7r9BmKGyEkvQCa8++BGhcSgxDpvBx/pU4mAz7qHXcMw20jR2r
+	 9lBuvYjjj3VdtOsj4R9eWvNzJDi+dMt0p3kQTW8zu3OUk6yVmJXj0csHwzdZEfvBELsOM
+	 D9KkfgCg2X6md2MV6ADU/eIFlHrFVmo7G5ryUSFO+6phxX1s62gm1Q8DKRD1rSXrxpHN+
+	 G4aB+/bnFl66i1egO9XHbzFc1B6ycPtVlDQoXndC9UNWoN7W+ICdKXOtFMIeud2PyPw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942381;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=XEglGIjq1c/Zpjkj6oNUf5dtAjbYgP0PERNqt08O9YI=;
+	b=BfpFF9h5dQmTFtn8fE/vGQ+v0X2ImtVK5yAvHXOq/YrPN9Igs9EkpiDtu6rSV74k34xx
+	 rc5PyRk3EIz0I/6IplT/hdOmz1pDfvAgYTMXafSvKR6Rg77tv0SjyQAE/3EXajqzXEc9t
+	 ObXeBNfg9mt4a78Hfvl9hOa3kGT4o0Ri5UVY4ALvIY3ZaW3qIKVyxaeXgoUdh3/AtcXTG
+	 9FHnDeDVf68UY5qHotJqaH8/Gq1Dj7ctEfkdlQlt7z1z+oKrmF9uhMRiXRCvvYsPwKxSu
+	 q+s/9Vi5AjOk5ojgUJCwsmVjZTGyi5Buz9PPBayojyRyfPUDYPoTj9ODYu5wwss4w7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A22321F00936;
-	Thu, 10 Dec 2026 21:31:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796938300;
-	bh=dDwBp4mm2/9xOKdZi/Db64w9zgtX9amj+LOD11XTaLE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Fwk08MA8OXRRxwjOsIOHMW3qaohGN0Wb3N6KqsJKUkPrEGorlG9UrYFfdpzCNVelc
-	 FVbXHNEn/+KvPAdNZQXk6KxZUGSJbPRFtGrt+47I9myxe+WysPUNQlYmdWQIv4v+qc
-	 aujL9mIO8/70TYuuo7S7ESv/8ojHIC9qiljpdWzbWfBORdv1KmrTanmWF7As4TWFre
-	 ASCLJMGJNLR5JfInsP6KB2ygs7rqtmmr5KyH9/7ax8vJ2/5JtGSu7lgEaNDCeA49Mo
-	 OvCbE9n6EZQo6VsNaDiYm1/kfNjA7CmG+NsQJ/Cv+PIjasDbrp1N7hz2HLsc9jH5/I
-	 /uF1Uwfd5qrGQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 29EC052328;
-	Thu, 10 Dec 2026 21:31:39 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 10 Dec 2026 16:31:39 -0500
-Subject: [PATCH wireless-next 2/2] wifi: mt76: usb: print one line when
- -EPROTO marks the device removed
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E09606A336;
+	Thu, 10 Dec 2026 22:39:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E09606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xblCb-000000007vv-00JO;
+	Thu, 10 Dec 2026 22:39:37 +0000
+Date: Thu, 10 Dec 2026 22:39:34 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Hans de Goede <hansg@kernel.org>,
+	Nikolay Bryskin <nbryskin@gmail.com>, driver-core@lists.linux.dev,
+	linux-bluetooth@vger.kernel.org, linux-wireless@vger.kernel.org
+Subject: [PATCH v5 0/4] device_schedule_reprobe(): core helper and conversions
+Message-ID: <cover.1796941620.git.daniel@makrotopia.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,101 +58,107 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-disp-69ab6138-v1-2-a572347f8b6f@proton.me>
-References: <20261210-b4-disp-69ab6138-v1-0-a572347f8b6f@proton.me>
-In-Reply-To: <20261210-b4-disp-69ab6138-v1-0-a572347f8b6f@proton.me>
-To: Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-kernel@vger.kernel.org, Matthias Brugger <matthias.bgg@gmail.com>, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, linux-wireless@vger.kernel.org, 
- Sean Wang <sean.wang@mediatek.com>, linux-mediatek@lists.infradead.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796938297; l=3354;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=aUNnL8G+NRNtzBFD/k0YiubWyQb1j7QouZn6w1COr4g=;
- b=MjRqVXjRMzOm2nZiTLFfYH6soL3Xgke6cCzW5PP/Fn+6MkaK2kZ0y+zJ46eIsOHi/wS/ZHkWm
- DUzJpVY/03pDBz1Uq74tlBY2AvsfsMrygdpcuJy3q5IftTqB0Y5Xths
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+iwlwifi and hci_h5 re-probe their own device from a work item in module
+text ending in module_put(THIS_MODULE), which a concurrent rmmod can
+race, and nothing ties the re-probe to the binding that asked for it.
+btintel_pcie re-probes synchronously from its own reset work. This
+series adds device_schedule_reprobe() to the driver core and converts
+all three.
 
-__mt76u_vendor_request() sets MT76_REMOVED on -ENODEV or -EPROTO and
-prints nothing. Later vendor requests then fail early, and
-mt792x_reset() no longer queues the reset work. If the device is still
-attached, the driver can be left with no register access and no way
-to run its chip reset. Nothing in the log says why.
+Patch 1 is for driver-core, patch 2 for iwlwifi-next, patches 3 and 4
+for bluetooth-next; the series is based on linux-next, which carries
+all three. Patches 2 to 4 need patch 1 in their tree. Patch 1 has had
+no review from the driver core side since the RFC, and a review or an
+ack of it is what the series is waiting for.
 
-Commit f1b1e133a770 ("wifi: mt76: mt76u_vendor_request: Do not print
-error messages when -EPROTO") made -EPROTO mark the device removed, as
--ENODEV does, to end a flood of lines after an unplug. Print a single
-line per device, so the flood does not come back: only for -EPROTO, and
-only from the request that sets MT76_REMOVED. The line can also show up
-once when a device is unplugged during a vendor request, so it uses
-dev_info(). -ENODEV stays silent: USB core already reports an unplug.
+Tested on an Intel AX101, incl. PROVE_LOCKING and DEBUG_OBJECTS_WORK:
+a re-probe, and an unbind, rmmod, PCI removal, suspend and reboot with
+one pending. The unbind and the removals cancelled it, and it ran after
+resume. The stock iwlwifi code undid the unbind, and rmmod with its
+work held just past module_put() oopsed in lockdep.
 
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Patch 3 has been tested by Hans de Goede in an earlier version of the
+series, patch 4 is still untested for lack of hardware.
+
+Changes since v4 [8]:
+ - rebased onto linux-next
+ - patch 1: need_parent_lock is a device type flag since commit
+   0f554506a3fc ("driver core: fix parent lock use-after-free on USB
+   disconnect"), which v4 does not build against; the refusal of such
+   devices tests the device type
+ - patch 1: Tested-by from Nikolay Bryskin, who ran it under an
+   hci_qca conversion that waits for the helper [9]
+ - patch 1: Assisted-by dropped, following commit 1e035297ffda ("docs:
+   remove Assisted-by references"); tool use is described below
+ - the mxl862xx flash series [6] still waits for this helper, while
+   its fwupd side has been merged and released [10]
+
+Changes since v3 [4]:
+ - patch 1 was reworked as patch 3/6 of the mxl862xx devlink flash
+   series, v13 to v19 [5][6], which netdev has deferred until this
+   lands; its history summarises the changes
+ - patch 1: Hans de Goede's tags dropped [7]; patch 3 keeps his, its
+   code being unchanged, but a re-test would be welcome
+ - patches 2 and 3: Fixes: tags
+ - patches 2 to 4: commit messages updated; rebased onto bluetooth-next
+
+Changes since v2 [3]:
+ - patch 1: use dev_err_probe() for the re-probe error path so a
+   re-probe deferred at resume no longer logs a spurious error; pick up
+   Hans de Goede's Tested-by/Reviewed-by
+ - patch 3: pick up Hans de Goede's Tested-by/Reviewed-by
+ - patch 4: rebased onto bluetooth-next, whose btintel_pcie has four
+   dump workers rather than the single one the v2 mainline snapshot had
+ - base the series on bluetooth-next instead of v7.2-rc7 so the
+   bluetooth patches apply for their maintainers
+
+Changes since the RFC (v1) [1]:
+ - pin the parent device across the deferred work and re-lock it across
+   device_attach() on need_parent_lock buses (found reviewing the
+   mxl862xx posting [2])
+ - schedule the work on system_dfl_wq instead of the deprecated
+   system_unbound_wq
+ - thread the series properly (the RFC's patches were unthreaded)
+ - drop RFC status
+
+[1] https://lore.kernel.org/all/anpxFdwNxk0XwPjQ@makrotopia.org/
+[2] https://lore.kernel.org/all/cover.1786922210.git.daniel@makrotopia.org/
+[3] https://lore.kernel.org/all/cover.1787185594.git.daniel@makrotopia.org/
+[4] https://lore.kernel.org/all/cover.1787281239.git.daniel@makrotopia.org/
+[5] https://lore.kernel.org/all/cover.1788783126.git.daniel@makrotopia.org/
+[6] https://lore.kernel.org/all/cover.1791035885.git.daniel@makrotopia.org/
+[7] https://lore.kernel.org/all/aqlPPyblTK8c6-zZ@makrotopia.org/
+[8] https://lore.kernel.org/all/cover.1792203271.git.daniel@makrotopia.org/
+[9] https://lore.kernel.org/all/20261025212948.11474-1-nbryskin@gmail.com/
+[10] https://github.com/fwupd/fwupd/commit/e50c9e5ab39d31242e664efbbf441fd46d15a0cd
 ---
-Notes:
-    The flood that f1b1e133a770 ended: its commit message reports more than
-    2000 lines in about 5 minutes after one unplug.
-    Tested with one control request made to fail with -EPROTO on an
-    attached device (dummy_hcd module parameter; the request does not reach
-    the model).
-    On an idle running interface, the log gets this line and nothing else:
-    "vendor request req:63 off:d02c: -71, device marked removed". Before,
-    the log has no line.
-    With and without the patch, the model saw no control request after the
-    error, and MCU commands still went out. A chip reset asked for through
-    the debugfs chip_reset file did not run. The interface was still
-    registered 175 s later.
-    With -EPROTO on the bus check (mt792xu_check_bus()) at the start of a
-    chip reset, the log has a line in the same format (off:0200). The
-    existing "USB transport access failed (-71), queueing device reset"
-    follows it. The USB device reset brings the interface back. Before, the
-    same happens without the new line.
-    The line also showed up in the two tests that unplug the device during
-    a probe and during a chip reset (req:01 off:1890 in both). In the
-    plain unplug test of a running adapter, no such line showed up.
-    The change is in the mt76 USB core, so the other mt76 USB drivers
-    print the line too. Those drivers were not run.
----
- drivers/net/wireless/mediatek/mt76/usb.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Tool use: device_schedule_reprobe() was designed and first implemented
+by hand. Its later revisions answer AI review (Sashiko on the mxl862xx
+postings, and local runs of the same prompts). An LLM coding assistant,
+given those findings and the threads of the earlier postings, helped
+reproduce them and drafted the resulting changes to patch 1, the commit
+messages since v4 and the changelogs; for v5 it rebased the series and
+adapted patch 1 to the need_parent_lock move. Every decision and the
+final review are mine, and the runtime tests above were run by hand.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index 26e7f8d7e806..8cfb5f0553a5 100644
---- a/drivers/net/wireless/mediatek/mt76/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -35,9 +35,15 @@ int __mt76u_vendor_request(struct mt76_dev *dev, u8 req, u8 req_type,
- 
- 		ret = usb_control_msg(udev, pipe, req, req_type, val,
- 				      offset, buf, len, MT_VEND_REQ_TOUT_MS);
--		if (ret == -ENODEV || ret == -EPROTO)
--			set_bit(MT76_REMOVED, &dev->phy.state);
--		if (ret >= 0 || ret == -ENODEV || ret == -EPROTO)
-+		if (ret == -ENODEV || ret == -EPROTO) {
-+			if (!test_and_set_bit(MT76_REMOVED, &dev->phy.state) &&
-+			    ret == -EPROTO)
-+				dev_info(dev->dev,
-+					 "vendor request req:%02x off:%04x: %d, device marked removed\n",
-+					 req, offset, ret);
-+			return ret;
-+		}
-+		if (ret >= 0)
- 			return ret;
- 		usleep_range(5000, 10000);
- 	}
+Daniel Golle (4):
+  driver core: add device_schedule_reprobe()
+  wifi: iwlwifi: use device_schedule_reprobe()
+  Bluetooth: hci_h5: use device_schedule_reprobe()
+  Bluetooth: btintel_pcie: use device_schedule_reprobe() after reset
 
+ drivers/base/base.h                           |   4 +
+ drivers/base/dd.c                             | 168 ++++++++++++++++++
+ drivers/bluetooth/btintel_pcie.c              |  47 +++--
+ drivers/bluetooth/hci_h5.c                    |  43 +----
+ .../net/wireless/intel/iwlwifi/iwl-trans.c    |  40 +----
+ include/linux/device.h                        |   2 +
+ 6 files changed, 205 insertions(+), 99 deletions(-)
+
+
+base-commit: 0caf783ff13f7742f816097f9beab830026a5983
 -- 
 2.56.1
-
-
