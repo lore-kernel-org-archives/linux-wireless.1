@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919139;
-	b=vu1oO4xvQ9/DXsl1Jv5kUnmu9j6kGtJwQ4yB5OasxHUKJn+DSaN+Pif4xyiHp08bKlyC
-	 27D70+Z9JVBcbJXfY0i9fBFrnV3MwMgdea3WZhjruhHRIbLnQ71qXHU5T/36ilVi92NQK
-	 15oCsXXTtDdpdFNNIHoPM6BC4noSJ96WntiobY9phQdtGaL2cy/A5SIxZc35h78dqFLNk
-	 SkUWsQvYJPvcjsj+R0pC1eDKd++3H1zPQRpu1anwljmPzDJ4sH1H3tiAXiPGuAKT0EQSs
-	 p5jxp8k4pZXmjp2Rmnt3y/jFW4AjfTU9fCKEX60gnQyUUOOgXCu4cXbqNq3XvQuOSvA==
+	t=1796919140;
+	b=v2mqiJ9UMjw3vpHByIC+DnnDCy0mH5W2MT9a3qPfmoQMrrc9kks2+ir127bCeKyveZnu
+	 UvEptbd9NOLfgOEFUY/YaVV7iufTEgOnJ0PbjEueLsf06SyRgNStUo6PgRL76kKZ/3J3c
+	 1RBfItznqjZmcDvdqPUKsF3Fi5gtazxshJuscRf3TTAEmJSOw/wrbkjxYj2ATNu6NcWh/
+	 /WxVNQ5qAYGl3QkML1nR8X7uQzvuG/NCdi71ML/3nzDyvZMe82yW41HnOp/scrZHUKWuT
+	 YYLYSfcG68JVE8GkDehjL1eTjfCPy8l3HkY7jlqSA+7Gwr49FgzU7NRJnxw/SaBDWJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919139;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919140;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZzHhApbKTwTG1S5bV9foaGUmzd5DUAAZC8/AvN+jI5w=;
-	b=4rQjobvrN1OAIoLZtL4nEhdkBrF1bjMH1tLPVo3GP3eNEHUULFI6GkV0xQMFdFJdNhV/
-	 q/jZqPbCdhP+p7fVQJ8bFNxxQB8L1TWo/rsihO669u6D2UNEoKmp9iAnSgYWa2W+FQzKp
-	 FJraIJlPJSJ/fYfyyIe6ZfwkoJrmPiFYQxshqBICO0Mo+yFm5p8fxX+er0wbVgO3nZOI+
-	 OHz2pJqwUFDN2nkHQXam2gAVGz+EnCzqRN53p0SgNdnyjGC0SHh0n/UaKPQ/3D+6ZpKau
-	 04se+Bjd9+Z1b2EBnkTDqlKflc/suBsHN4Jr2pFJDQEK2pii2UKFl83s7BhqCMgfmHA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dlUnOzXnIoyg22ec6XdFEWkCgjXBw3y+WBe31aTzNkA=;
+	b=LFQlWnlTpQd2mkERrFJ8mVD3rH/idD6ZJlOd25K6Y1hBjwlR9c9lXrXhGzzTTQTpRFTP
+	 7o2sYUY4mCPYT5sqdqr6ZK3d8nYeDpInSnaCnRMSEiiiTWYAjLRT6T2uDrdHfPGmBR0t4
+	 iOiBwFcMRvgI3cosBdd+xzd9c6qosmQGmP4kTrUYTjRlp5Pi3uNvmFhUED7y17KktljiS
+	 oStxaFaIah3SqEnzG6bc1WYN/cBvO/pY4kPFfU087OKU5DYaiVf4q3C26U5+rUzfUZVgY
+	 rWJ6weXXe6BDmMAFh8c1s7u7y2DRBeU4xzJHRk+szNNl7BpN8ofCuXzzXU+bicBqGUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbEqWG80;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtHg8gCg;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161E7606A329
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 16:12:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 161E7606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20494606A339
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 16:12:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20494606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbEqWG80
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so6120195e9.0
-        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 08:12:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xtHg8gCg
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so10931185e9.1
+        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 08:12:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796919137; x=1797523937; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZzHhApbKTwTG1S5bV9foaGUmzd5DUAAZC8/AvN+jI5w=;
-        b=PbEqWG80qiENpny9+7iMi3EOfYGAYiz87qEFsLuH90/I9GJaCgz4g+i3cYYRCJm0IX
-         5abskJPI1SjjzqV5oBzoMu14m/NPKiEGfCIi80sdPQK1YQ1t/Es3C5I3DX2Z+m4tkCKc
-         /Sz3DRz3nsEr8JbYP13wg/fMwfxoRpycRN+NS8/GnUUa5kqhYjgp42j3kh7wuxV7ncfB
-         oeGi3pEkeK6IlBods9sGgWaA6Wm+gvK92VR3s60mR5xZWtM85RJ8obi0HvzrkmSRgHQa
-         Jm23DCzLoHqgaMhEiQkf/1AoGzF0H+xBK/h5qIV7BJQkgDZjX6KXo2BwG4OxieXD6yHY
-         4hLw==
+        d=gmail.com; s=20260707; t=1796919138; x=1797523938; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dlUnOzXnIoyg22ec6XdFEWkCgjXBw3y+WBe31aTzNkA=;
+        b=xtHg8gCgHQk8JS4BlOkAd03snb6zpPRQi1CKcbC1qGHxcM+8JfuF4WsyNN3kOGtIK+
+         m+rrff3RxpXow7pXlX2xK0IVynq/1PgtZN4qV+Hc5oHNrV+TI6ZxC0uuo2OvGf8HO8ry
+         hhxdjELMalt8NPDhD5Mxwjcl79SHUAtAKbzgH7qAL1p9VvZyGqbEUvDpjJ9ZxKCttqW9
+         oUBb46ihXjr+Ru/SwzLNgZdZcd+Zy2it+/cRbEHofSNBJU3WMNI+Fo6Xz590sI015hCD
+         1GRmYObyjD8eRrdUzpsaRg9MpiyW2gcgVe30+2Pyfj7neFzEkVWt7F3OgFoXdhgmf69B
+         gFQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919137; x=1797523937;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZzHhApbKTwTG1S5bV9foaGUmzd5DUAAZC8/AvN+jI5w=;
-        b=H/I5EtYE5v9V/YdlvnFLQaMTxeMVBm8gaLqYijOymeV/Ub/AaSeuDD04qucc+wkg/Q
-         7LxgwY1Gm8ZomGCzApkvEFJT96TwFEsTE6c1AYdZCiamFtsP/INUeG9WiLSKQsU0Aq0q
-         fFFtTiF4Lkxa9cPTP4siDrrvum94KvESS9QBCBjkzaEy76cik7kZ6bVTSrSJbYqOhL7X
-         4JF6l7bHsjgAHOeKooACyq7Rgb8i8/Cf+wI+/KwWdXnmhOjNt+2LeLleZGLEPblfq1QX
-         4DlWML40GvWeZ5WyI7neDWaiW5yECmvbFUIWQexpyR5Nr5RBEB9yG2EKvfK28z4oXD3t
-         FHkA==
-X-Forwarded-Encrypted: i=1; AL+hErEEpvlyM/Enrrv2Jy247PGllsj7BWlhTcSehxylsXMmtMBQrv/X4HDF2moZvxQIObIPi15L+vIY0KA/C2Z+3Q==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9n09eS1ltPFI8ZU/hhexlZxYVHI8xeKfxAXp03PwHB66X35vMX
-	oFh9L9tXrtKct+RFs6LF4GfxKR1QbiZ75bZuT4fAEBvYp3uA1rYMyAon
-X-Gm-Gg: AZFdTZd5qtFMs+udZsvtEANkKcUvZuwIAVcf0am/+zHgKOxYByQvqwdrXFwGx3rFUUQ
-	1+fjP0sXAxgwnNy/f6saGjhMcJaPCRs2l4JXhnmWiU3m3iFEPnPUUQmH7U+/vGpk4SNXpIj2FeM
-	st9zcgmVoSfEQNNisCJsr8FT2z81Xi6LRK/9UziKWlOORVWX/c89w0eb0jZS2l1Im8wLlM6NIOJ
-	MrObSEoJONsQ9i1PDValgevOCbyDMGt+d6NqRnp13ycuMjGFnGZwgpU0TwqhbEEqd9VIQOCLmLi
-	WOnqZWr2iwsDnLtZsiqDqjI1NSHOnwchRWa2d0GttAiu3L4VL2/VoV7j4RJjRE0FhLbjAx+yut8
-	m390RlR/ljiLtmFLruvjlHXfhvhfU8E0jLBbsHLdnmBbce+BDHWuDOQYE6/JCvXerD47keGBNWz
-	hhDZd51SMb9RB1wuQSEZ7k4T0IkkQ4j+/XHrFI0gf9jF2pQghJP6SStNRHQGhS/xFRw/j60NtX3
-	nmUIKQ8sYp9IhBtneq307DB7J/53r9J3iUiDQIsn7zozr8Nz3DT8nBNShFNYk8m1mQOGI2c7O/K
-	KxR7h3rrabpEkp6GUpfBOkn3kGzfcswoYWo=
-X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id 5b1f17b1804b1-4bc0ecc4d19mr110130875e9.4.1796919137400;
-        Thu, 10 Dec 2026 08:12:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796919138; x=1797523938;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dlUnOzXnIoyg22ec6XdFEWkCgjXBw3y+WBe31aTzNkA=;
+        b=ond8MITvoNEsLqmPBKdW1Cy4HmA8lStoXkGtk4c56bGaxU7dC/PEdCLMG93jQtVOAh
+         tmdy+IW3c2h7cKm3a75vUwuBPXEwbw37FnUIsDgjFeXE3mTGvro++3/ZMh6uDbIfXg1O
+         853UXgKrqQb9xVPMEEFNR4B1AAuWWl4Ma+jk1ZfDfYJDyu6yPgvdbB7N4dL08Qw873aP
+         OFHuLEQwmgW+epW9PAXDrOzFANoITuKlafAikdlNugbf4dydP9c6Uqs542zEjDFoUyh9
+         SaMlbWGhNXbA4lS9JbEdkBO+dgjvECNzCnlvn7CS79oxFTvl8WQr+8LDdgR+ZyXLXq6Y
+         HcnQ==
+X-Forwarded-Encrypted: i=1; AL+hErF7zXadRxL6xCRzWtxwWfd9Wt13aIRSRpJdGztB5jMWey2KFEvTYHfZTuLCy9xcvPNVgW14pAwVU0xlRaFb1A==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gVHO9M/hzoVL5S3aPBwjWvs9sRl5Cdto50A9Zm1VeeErj9Wmf
+	XzcPWnVsXi4+Pae5KuXD32XWMhVWOKLHdsNvDVU8TPu1j+TSpnV2uodR
+X-Gm-Gg: AZFdTZddAd0Z9c5iPxqO44/OuUxWZ0kPhmLw0olo37hL32y9tK+J+DwhLA7TNNWO4I+
+	QWDXFWfhza/hJaRLg4JHICs9SemUh5iAZ0rWkQgqKx1BPy+BgzZBHzAfa0sLjB8RZhdNLm/Ugx6
+	AFludtCGOSHWFcfg8Q0i+I3EzVTLdSYL1wQJHNSEjoeGNwR5lUbrrBbHd9qo7IYjVwbVMCIwmih
+	lV1Ebl/ScmvoU0HJLpk1NQEL6WbXesPwXyuGVg7vPLyLWVtmQ33yQ8wf0N/tGcfmRS7r1RGosgv
+	Ucrbg/2xU+VpLkb2gWOiWKmVJn2+lk7kLcoC1I5Aw6DqKxMhxv8X28Huk3OcnLJ25f49LINLLqG
+	TNHRJTVgPzORr8m5PBkyE7pEvgUMf7txhX+cohPTnK0cscdxTdXYzOie2ncyGNBYYcPKS+EjE/L
+	rGC3P3vzfWr1AS8KuYnX2VMdqJlIj25N8ADdYsGR1PeJo8OxIKkyvmuc5Di4B6pdmVvY4w8/cpO
+	/6ieEMMZHS2nmOW+6tbvtCgSTvocFTEB9E2+BGMtFuol+HKUK4FaxYR2zaGCHob0a4BG4Yaogpb
+	qSWctnUrw1dGhzL/BqMY0np7wwongV5+qkCFPnTKlc3NiEIXwMCBTMho
+X-Received: by 2002:a05:600c:8b56:b0:4a2:1960:6fa with SMTP id 5b1f17b1804b1-4bc19d5a3d8mr55146115e9.4.1796919138394;
+        Thu, 10 Dec 2026 08:12:18 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4b7508sm59461645e9.8.2026.12.10.08.12.16
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4b7508sm59461645e9.8.2026.12.10.08.12.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:12:16 -0800 (PST)
+        Thu, 10 Dec 2026 08:12:17 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
@@ -91,9 +90,9 @@ Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
 	Shreyansh Khajanchi <hi@shreyan.sh>,
 	linux-wireless@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH rtw-next v5 1/9] wifi: rtl8xxxu: move dynamic_tx_rpt_timing_counter from ra_info to priv
-Date: Thu, 10 Dec 2026 17:12:06 +0100
-Message-ID: <20261210161214.3325378-2-mehmet.fide@gmail.com>
+Subject: [PATCH rtw-next v5 2/9] wifi: rtl8xxxu: pass the station to the rate and TX descriptor hooks
+Date: Thu, 10 Dec 2026 17:12:07 +0100
+Message-ID: <20261210161214.3325378-3-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210161214.3325378-1-mehmet.fide@gmail.com>
 References: <20261210161214.3325378-1-mehmet.fide@gmail.com>
@@ -106,79 +105,268 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Georg Müller <georgmueller@gmx.net>
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-dynamic_tx_rpt_timing_counter is not per mac_id, but used across all
-mac_ids.
+The 8188e does its rate control in the driver. To keep that state per
+station, in struct rtl8xxxu_sta_info, its update_rate_mask and
+report_rssi need the station rather than its mac id, and its
+fill_txdesc needs the station of the frame. Every caller already has
+the station, so pass it. The other chips look up the mac id from it,
+and their fill_txdesc ignores it.
 
-This is the same as it is handled in other upstream drivers [1][2] which
-support AP mode.
+No functional change.
 
-This is a preparation for having one ra_info per mac_id. It does not
-change anything for station mode.
-
-[1] https://github.com/lwfinger/rtl8188eu/blob/master/hal/Hal8188ERateAdaptive.c#L248
-[2] https://github.com/lwfinger/rtl8188eu/blob/v5.2.2.4/hal8188erateadaptive.c#L285
-
-Signed-off-by: Georg Müller <georgmueller@gmx.net>
 Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 ---
 
 Notes:
-    v5: no change
+    v5: new, so that ra_info can live in struct rtl8xxxu_sta_info
 
- drivers/net/wireless/realtek/rtl8xxxu/8188e.c    | 8 ++++----
- drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ drivers/net/wireless/realtek/rtl8xxxu/8188e.c |  5 ++-
+ drivers/net/wireless/realtek/rtl8xxxu/core.c  | 37 ++++++++++---------
+ .../net/wireless/realtek/rtl8xxxu/rtl8xxxu.h  | 29 ++++++++++-----
+ 3 files changed, 42 insertions(+), 29 deletions(-)
 
 diff --git a/drivers/net/wireless/realtek/rtl8xxxu/8188e.c b/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
-index fea5aec9ced9..d6f50e72d2ce 100644
+index d6f50e72d2ce..13a140f7814c 100644
 --- a/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
 +++ b/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
-@@ -1550,14 +1550,14 @@ static void rtl8188e_rate_decision(struct rtl8xxxu_ra_info *ra)
+@@ -1779,7 +1779,7 @@ static void rtl8188e_arfb_refresh(struct rtl8xxxu_ra_info *ra)
+ static void
+ rtl8188e_update_rate_mask(struct rtl8xxxu_priv *priv,
+ 			  u32 ramask, u8 rateid, int sgi, int txbw_40mhz,
+-			  u8 macid)
++			  struct ieee80211_sta *sta)
+ {
+ 	struct rtl8xxxu_ra_info *ra = &priv->ra_info;
+ 
+@@ -1790,7 +1790,8 @@ rtl8188e_update_rate_mask(struct rtl8xxxu_priv *priv,
+ 	rtl8188e_arfb_refresh(ra);
+ }
+ 
+-static void rtl8188e_ra_set_rssi(struct rtl8xxxu_priv *priv, u8 macid, u8 rssi)
++static void rtl8188e_ra_set_rssi(struct rtl8xxxu_priv *priv,
++				 struct ieee80211_sta *sta, u8 rssi)
+ {
+ 	priv->ra_info.rssi_sta_ra = rssi;
+ }
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+index b332d28119de..d1a7a7046eb7 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+@@ -4544,7 +4544,7 @@ static void rtl8xxxu_sw_scan_complete(struct ieee80211_hw *hw,
+ 
+ void rtl8xxxu_update_rate_mask(struct rtl8xxxu_priv *priv,
+ 			       u32 ramask, u8 rateid, int sgi, int txbw_40mhz,
+-			       u8 macid)
++			       struct ieee80211_sta *sta)
+ {
+ 	struct h2c_cmd h2c;
+ 
+@@ -4564,9 +4564,10 @@ void rtl8xxxu_update_rate_mask(struct rtl8xxxu_priv *priv,
+ }
+ 
+ void rtl8xxxu_gen2_update_rate_mask(struct rtl8xxxu_priv *priv,
+-				    u32 ramask, u8 rateid, int sgi, int txbw_40mhz,
+-				    u8 macid)
++				    u32 ramask, u8 rateid, int sgi,
++				    int txbw_40mhz, struct ieee80211_sta *sta)
+ {
++	u8 macid = rtl8xxxu_get_macid(priv, sta);
+ 	struct h2c_cmd h2c;
+ 	u8 bw;
+ 
+@@ -4635,8 +4636,10 @@ void rtl8xxxu_gen2_report_connect(struct rtl8xxxu_priv *priv,
+ 	rtl8xxxu_gen2_h2c_cmd(priv, &h2c, sizeof(h2c.media_status_rpt));
+ }
+ 
+-void rtl8xxxu_gen1_report_rssi(struct rtl8xxxu_priv *priv, u8 macid, u8 rssi)
++void rtl8xxxu_gen1_report_rssi(struct rtl8xxxu_priv *priv,
++			       struct ieee80211_sta *sta, u8 rssi)
+ {
++	u8 macid = rtl8xxxu_get_macid(priv, sta);
+ 	struct h2c_cmd h2c;
+ 	const int h2c_size = 4;
+ 
+@@ -4649,8 +4652,10 @@ void rtl8xxxu_gen1_report_rssi(struct rtl8xxxu_priv *priv, u8 macid, u8 rssi)
+ 	rtl8xxxu_gen1_h2c_cmd(priv, &h2c, h2c_size);
+ }
+ 
+-void rtl8xxxu_gen2_report_rssi(struct rtl8xxxu_priv *priv, u8 macid, u8 rssi)
++void rtl8xxxu_gen2_report_rssi(struct rtl8xxxu_priv *priv,
++			       struct ieee80211_sta *sta, u8 rssi)
+ {
++	u8 macid = rtl8xxxu_get_macid(priv, sta);
+ 	struct h2c_cmd h2c;
+ 	int h2c_size = sizeof(h2c.rssi_report);
+ 
+@@ -4892,7 +4897,7 @@ rtl8xxxu_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 	struct rtl8xxxu_sta_info *sta_info;
+ 	struct ieee80211_sta *sta;
+ 	struct rtl8xxxu_ra_report *rarpt;
+-	u8 val8, macid;
++	u8 val8;
+ 	u32 val32;
+ 
+ 	rarpt = &priv->ra_report;
+@@ -4916,8 +4921,6 @@ rtl8xxxu_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 				rcu_read_unlock();
+ 				goto error;
+ 			}
+-			macid = rtl8xxxu_get_macid(priv, sta);
+-
+ 			if (sta->deflink.ht_cap.ht_supported)
+ 				dev_info(dev, "%s: HT supported\n", __func__);
+ 			if (sta->deflink.vht_cap.vht_supported)
+@@ -4944,7 +4947,8 @@ rtl8xxxu_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 			rtl8xxxu_update_ra_report(rarpt, highest_rate, sgi, bw);
+ 
+ 			priv->fops->update_rate_mask(priv, ramask, 0, sgi,
+-						     bw == RATE_INFO_BW_40, macid);
++						     bw == RATE_INFO_BW_40,
++						     sta);
+ 
+ 			rtl8xxxu_write8(priv, REG_BCN_MAX_ERR, 0xff);
+ 
+@@ -5383,7 +5387,7 @@ rtl8xxxu_fill_txdesc_v1(struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
+ 			struct ieee80211_tx_info *tx_info,
+ 			struct rtl8xxxu_txdesc32 *tx_desc, bool sgi,
+ 			bool short_preamble, bool ampdu_enable, u32 rts_rate,
+-			u8 macid)
++			u8 macid, struct ieee80211_sta *sta)
+ {
+ 	struct rtl8xxxu_priv *priv = hw->priv;
+ 	struct device *dev = &priv->udev->dev;
+@@ -5477,7 +5481,7 @@ rtl8xxxu_fill_txdesc_v2(struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
+ 			struct ieee80211_tx_info *tx_info,
+ 			struct rtl8xxxu_txdesc32 *tx_desc32, bool sgi,
+ 			bool short_preamble, bool ampdu_enable, u32 rts_rate,
+-			u8 macid)
++			u8 macid, struct ieee80211_sta *sta)
+ {
+ 	struct rtl8xxxu_priv *priv = hw->priv;
+ 	struct device *dev = &priv->udev->dev;
+@@ -5549,7 +5553,7 @@ rtl8xxxu_fill_txdesc_v3(struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
+ 			struct ieee80211_tx_info *tx_info,
+ 			struct rtl8xxxu_txdesc32 *tx_desc, bool sgi,
+ 			bool short_preamble, bool ampdu_enable, u32 rts_rate,
+-			u8 macid)
++			u8 macid, struct ieee80211_sta *sta)
+ {
+ 	struct rtl8xxxu_priv *priv = hw->priv;
+ 	struct device *dev = &priv->udev->dev;
+@@ -5753,7 +5757,7 @@ static void rtl8xxxu_tx(struct ieee80211_hw *hw,
+ 		rts_rate = 0;
+ 
+ 	priv->fops->fill_txdesc(hw, hdr, tx_info, tx_desc, sgi, short_preamble,
+-				ampdu_enable, rts_rate, macid);
++				ampdu_enable, rts_rate, macid, sta);
+ 
+ 	if (rtl8xxxu_tx_report_claim(priv, skb))
+ 		tx_desc->txdw2 |= cpu_to_le32(TXDESC32_ACK_REPORT);
+@@ -7347,7 +7351,6 @@ static void rtl8xxxu_refresh_rate_mask(struct rtl8xxxu_priv *priv,
+ 	u8 txbw_40mhz;
+ 	u8 snr, snr_thresh_high, snr_thresh_low;
+ 	u8 go_up_gap = 5;
+-	u8 macid = rtl8xxxu_get_macid(priv, sta);
+ 
+ 	rssi_level = sta_info->rssi_level;
+ 	snr = rtl8xxxu_signal_to_snr(signal);
+@@ -7465,7 +7468,8 @@ static void rtl8xxxu_refresh_rate_mask(struct rtl8xxxu_priv *priv,
+ 		}
+ 
+ 		sta_info->rssi_level = rssi_level;
+-		priv->fops->update_rate_mask(priv, rate_bitmap, ratr_idx, sgi, txbw_40mhz, macid);
++		priv->fops->update_rate_mask(priv, rate_bitmap, ratr_idx, sgi,
++					     txbw_40mhz, sta);
  	}
+ }
  
- 	if (ra->decision_rate == ra->pre_rate)
--		ra->dynamic_tx_rpt_timing_counter++;
-+		priv->dynamic_tx_rpt_timing_counter++;
- 	else
--		ra->dynamic_tx_rpt_timing_counter = 0;
-+		priv->dynamic_tx_rpt_timing_counter = 0;
+@@ -7563,8 +7567,7 @@ static void rtl8xxxu_ra_iter(void *data, struct ieee80211_sta *sta)
+ 	struct rtl8xxxu_priv *priv = data;
+ 	int signal = -ewma_rssi_read(&sta_info->avg_rssi);
  
--	if (ra->dynamic_tx_rpt_timing_counter >= 4) {
-+	if (priv->dynamic_tx_rpt_timing_counter >= 4) {
- 		/* Rate didn't change 4 times, extend RPT timing */
- 		rtl8188e_set_tx_rpt_timing(ra, INCREASE_TIMING);
--		ra->dynamic_tx_rpt_timing_counter = 0;
-+		priv->dynamic_tx_rpt_timing_counter = 0;
- 	}
+-	priv->fops->report_rssi(priv, rtl8xxxu_get_macid(priv, sta),
+-				rtl8xxxu_signal_to_snr(signal));
++	priv->fops->report_rssi(priv, sta, rtl8xxxu_signal_to_snr(signal));
+ 	rtl8xxxu_refresh_rate_mask(priv, signal, sta, false);
+ }
  
- 	ra->pre_rate = ra->decision_rate;
 diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-index 293cd5dfee84..5e228e505636 100644
+index 5e228e505636..dcfa22b0475c 100644
 --- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
 +++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-@@ -1757,7 +1757,6 @@ struct rtl8xxxu_ra_info {
- 	u16 drop;
- 	u16 rpt_time;
- 	u16 pre_min_rpt_time;
--	u8 dynamic_tx_rpt_timing_counter;
- 	u8 ra_waiting_counter;
- 	u8 ra_pending_counter;
- 	u8 ra_drop_after_down;
-@@ -1926,7 +1925,8 @@ struct rtl8xxxu_priv {
- 	struct rtl8xxxu_btcoex bt_coex;
- 	struct rtl8xxxu_ra_report ra_report;
- 	struct rtl8xxxu_cfo_tracking cfo_tracking;
--	struct rtl8xxxu_ra_info ra_info;
-+	struct rtl8xxxu_ra_info ra_info; /* 8188e specific */
-+	u8 dynamic_tx_rpt_timing_counter; /* 8188e specific */
- 
- 	bool led_registered;
- 	char led_name[32];
+@@ -1995,15 +1995,17 @@ struct rtl8xxxu_fileops {
+ 			      bool ht40);
+ 	void (*update_rate_mask) (struct rtl8xxxu_priv *priv,
+ 				  u32 ramask, u8 rateid, int sgi, int txbw_40mhz,
+-				  u8 macid);
++				  struct ieee80211_sta *sta);
+ 	void (*report_connect) (struct rtl8xxxu_priv *priv,
+ 				u8 macid, u8 role, bool connect);
+-	void (*report_rssi) (struct rtl8xxxu_priv *priv, u8 macid, u8 rssi);
++	void (*report_rssi)(struct rtl8xxxu_priv *priv,
++			    struct ieee80211_sta *sta, u8 rssi);
+ 	void (*fill_txdesc) (struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
+ 			     struct ieee80211_tx_info *tx_info,
+ 			     struct rtl8xxxu_txdesc32 *tx_desc, bool sgi,
+ 			     bool short_preamble, bool ampdu_enable,
+-			     u32 rts_rate, u8 macid);
++			     u32 rts_rate, u8 macid,
++			     struct ieee80211_sta *sta);
+ 	void (*set_crystal_cap) (struct rtl8xxxu_priv *priv, u8 crystal_cap);
+ 	s8 (*cck_rssi) (struct rtl8xxxu_priv *priv, struct rtl8723au_phy_stats *phy_stats);
+ 	int (*led_classdev_brightness_set) (struct led_classdev *led_cdev,
+@@ -2120,15 +2122,19 @@ void rtl8xxxu_gen2_config_channel(struct ieee80211_hw *hw);
+ void rtl8xxxu_gen1_usb_quirks(struct rtl8xxxu_priv *priv);
+ void rtl8xxxu_gen2_usb_quirks(struct rtl8xxxu_priv *priv);
+ void rtl8xxxu_update_rate_mask(struct rtl8xxxu_priv *priv,
+-			       u32 ramask, u8 rateid, int sgi, int txbw_40mhz, u8 macid);
++			       u32 ramask, u8 rateid, int sgi, int txbw_40mhz,
++			       struct ieee80211_sta *sta);
+ void rtl8xxxu_gen2_update_rate_mask(struct rtl8xxxu_priv *priv,
+-				    u32 ramask, u8 rateid, int sgi, int txbw_40mhz, u8 macid);
++				    u32 ramask, u8 rateid, int sgi,
++				    int txbw_40mhz, struct ieee80211_sta *sta);
+ void rtl8xxxu_gen1_report_connect(struct rtl8xxxu_priv *priv,
+ 				  u8 macid, u8 role, bool connect);
+ void rtl8xxxu_gen2_report_connect(struct rtl8xxxu_priv *priv,
+ 				  u8 macid, u8 role, bool connect);
+-void rtl8xxxu_gen1_report_rssi(struct rtl8xxxu_priv *priv, u8 macid, u8 rssi);
+-void rtl8xxxu_gen2_report_rssi(struct rtl8xxxu_priv *priv, u8 macid, u8 rssi);
++void rtl8xxxu_gen1_report_rssi(struct rtl8xxxu_priv *priv,
++			       struct ieee80211_sta *sta, u8 rssi);
++void rtl8xxxu_gen2_report_rssi(struct rtl8xxxu_priv *priv,
++			       struct ieee80211_sta *sta, u8 rssi);
+ void rtl8xxxu_gen1_init_aggregation(struct rtl8xxxu_priv *priv);
+ void rtl8xxxu_gen1_enable_rf(struct rtl8xxxu_priv *priv);
+ void rtl8xxxu_gen1_disable_rf(struct rtl8xxxu_priv *priv);
+@@ -2155,17 +2161,20 @@ void rtl8xxxu_fill_txdesc_v1(struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
+ 			     struct ieee80211_tx_info *tx_info,
+ 			     struct rtl8xxxu_txdesc32 *tx_desc, bool sgi,
+ 			     bool short_preamble, bool ampdu_enable,
+-			     u32 rts_rate, u8 macid);
++			     u32 rts_rate, u8 macid,
++			     struct ieee80211_sta *sta);
+ void rtl8xxxu_fill_txdesc_v2(struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
+ 			     struct ieee80211_tx_info *tx_info,
+ 			     struct rtl8xxxu_txdesc32 *tx_desc32, bool sgi,
+ 			     bool short_preamble, bool ampdu_enable,
+-			     u32 rts_rate, u8 macid);
++			     u32 rts_rate, u8 macid,
++			     struct ieee80211_sta *sta);
+ void rtl8xxxu_fill_txdesc_v3(struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
+ 			     struct ieee80211_tx_info *tx_info,
+ 			     struct rtl8xxxu_txdesc32 *tx_desc32, bool sgi,
+ 			     bool short_preamble, bool ampdu_enable,
+-			     u32 rts_rate, u8 macid);
++			     u32 rts_rate, u8 macid,
++			     struct ieee80211_sta *sta);
+ void rtl8723bu_set_ps_tdma(struct rtl8xxxu_priv *priv,
+ 			   u8 arg1, u8 arg2, u8 arg3, u8 arg4, u8 arg5);
+ void rtl8723bu_phy_init_antenna_selection(struct rtl8xxxu_priv *priv);
 -- 
 2.56.0
 
