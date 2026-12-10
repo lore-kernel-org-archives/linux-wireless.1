@@ -1,112 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796868512;
-	b=eFYJ7BpYEZROAwHIxOMSnlSYQap7iGs7T5utK+HWjX4UV5XsMkq+yMDcHVEdP1dEeMR+
-	 KeZG7wAmIkMsHWOgGkuHF2R6d/zgRokJXyrlGeXQk8avmy8D90t2OqUycb02cNSSKOKtL
-	 XgG8pP6FC/ypS0UXQltG7PLepDK5o9rfdJJ8N87DzUcOk9mCjdR9uDGBgwjC8sNalw4wW
-	 gvryjjMW9YrWNTY7QssI7u0LvQq8oQ1ZGf9UhOeD9hZnTbQdvzuIZiRe+V9pBMaNf122l
-	 LB/lRKeFw0c7KTz5h/6xjt1relXKsj4GVdNae33WLJ4Qz9woc1TOEycL370xpcpkg8w==
+	t=1796869259;
+	b=Y2M7Lb1IdlRgwA7GzSuoVuj6hl8w47B4i6t8a+K+6PC0Ctgb7rPqlA36gnrqhSN8pAgt
+	 6tiSZTEaR2GziNfYkKkhuoU6COK+YtjRj7mOSw6PMlEGzZVywRf1PdC9GpRk+CjkMZFir
+	 fxmzV6MssG7EPVKfWhTSJDCzC74trGp17ZF/xcxDjXXsfSZDM0eSaRX8DU06uELvmZtQa
+	 oyOLUQwakw0/aRIBZLm2OUQM8qtM4HpQSBkXYTzk1gFbWxbB/Lj6i8CZG0eHJbS9zILoS
+	 8MC1s6vC+tXGiQT63WPadi99r44PmP6qYNgDLU0h5ShSK/8sQ3ddMmynipeIF5OU79g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796868512;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=lJlxhE2HuhVsdjlQRyqtcwhFAUZVFvew/KlFJBGG2nY=;
-	b=LWcwQREMqbxN+4ZdlgRCHXretxldh7ZKSg6EGMhL9cjN9U7yQ3NEV7g5vBUx76VBdkku
-	 lolyhw+BFLk9NkEQz/4tbY9mlb2iPz6STzJdAv6Ipvff0MFTTVDKJrcnKxfLT4e1IfQfr
-	 mCK/uE4S3D/d6krBGKmsk9BliAaj9a5SVQx6nKr+hShYABGWBcCzOeJqI6UyZSXsA81Ft
-	 A2j5NLqFiQO7RB0I03tGefpFUz7ieJ6tmhPrFF1Ur+8CxpVfWunhXAiY3FgMisuM8oeEe
-	 /sss65ztNFFn4WhpEUoca6gKMir+A/5iSaRPESC57ZhkwC7VLrC6nmC8gSD3LjdV76A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796869259;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=w9eodRQVcMHQ1z/OWFRgoB59UxJsfN67USD5YVYlI8o=;
+	b=EWjSvdK4vbFsqC6c3/bfNDVzdWEP1FjgZsue1HVSSyG2Tpsm7TMdP9vzQedzXCANXpYS
+	 9ZVFMOLiQ4bZCEy7NlBNvw1CunQYvnkFR2ErkoAUXPqsT0ENP/Anp3YkFW1KnwVtGF4N/
+	 MHww+KP7qzggAVe3RiWKQG0UI5gdekptp0HwiOorAWwmZo4PCA7HzSlGESdXfJs8wwHxb
+	 b1XJxehQFSXkgOwMUGvYbvQL76XXTG+v4IDjqEw7nC/pcNlcrXYakBJ0cvmWvK+mk8gtJ
+	 6S9BzWJR2fHcoSwIP/QXYZdNRLyvZmAFYxWCIx9XyfFXFmQUkjVEJBsUMRSFS6HMH9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E0mlfHWy;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZlegjBmP;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VjnWhpeX;
+	arc=none smtp.remote-ip=203.205.221.239
+Received: from out203-205-221-239.mail.qq.com (out203-205-221-239.mail.qq.com [203.205.221.239])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D29606A325
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 02:08:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D29606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12612606A31A;
+	Thu, 10 Dec 2026 02:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12612606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E0mlfHWy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ZlegjBmP
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9LhTgs724978
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 02:08:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lJlxhE2HuhVsdjlQRyqtcwhFAUZVFvew/KlFJBGG2nY=; b=E0mlfHWyrI+pVCBt
-	729ZdwxreliZDNTjf0boKVv/sCx7/NwpWSj1i/RBhgWKRu3MCHIVXu0MTwx9I370
-	FDgiUXqFXcPG3x8UTNFpAyX1eZIj6o0GmnXgPe83J/1CVuWVYlQhAtt8otvvwojo
-	bkxqJSGb9noWAFNQ3uz5jfCGLSN6nD0WLMKcH0RTdfn0e7mcugI6aL90h42i3nHU
-	80bAlKFq0I9nmunh2d5YY3S54KAi7tEqG/25G7bXhB/8X3dsWSVRDt0tnqCXnNK/
-	qKDoaat8Gw4NqfdYexf4X8P2Rx67aRNkZ/xksm3oHfJsT9GbnRt4j8jDyFTqLrUo
-	lUTHCA==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf591bgev-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 02:08:31 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e119cacab1so154937b3a.0
-        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 18:08:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796868511; x=1797473311; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lJlxhE2HuhVsdjlQRyqtcwhFAUZVFvew/KlFJBGG2nY=;
-        b=ZlegjBmPgxNEclm26/f36QnYAwrj7oIaj9Ma5VcYzJi6t0XKbFp073jGKj2uWrkYO2
-         E8I2jDITJ3JA+stTOtJFU3kEqMGY0Res0tg/nI8Is2FmK+DpOoSWs8cXqeXf42+Blxl0
-         AaBlGHF9ynu6cTHZcK3Hx2z0ShS3uc3Gw/DOSIeGru8h2aAZbALOr255OIRx1hzKz4QL
-         tHQkzU/R+On71PFC8NlwCfO1pbzDh6MJvtibyDYk00i+ihoypMHg44/hWzyNOeTBkE+C
-         N224sSPQNVPXscjM3r85meRpTdqBWrgmTUMJ3d2/zWPOr63He8+R5BaHokgXIULApIcp
-         XHcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796868511; x=1797473311;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lJlxhE2HuhVsdjlQRyqtcwhFAUZVFvew/KlFJBGG2nY=;
-        b=ejopB+P/vCB50cnqILR7hOMQKfbweP3d2MBeW/Iw5UE9Dn1EttxuHrFkAcMqwsWwdU
-         pQGMcLmyfAYl5ySI8wBmP4XTaMdRQNAxtm2J9Y9Cp/i1d85Lva3fr2Ydod7dgYbrSdRK
-         TPtzlVuXmQCrdYZgCxRxhq39tjI7RX9TSB2LYjWsiY+vL1hVchSJ9bUp99UAH5jnbn5c
-         A+4hZNfWX9QiOpR8vpjNFIiXapDk8eNOM/IcUQtUc4AuvSfK3iqNxHuDIf5dPraKWMJR
-         1mIYC/5/ic+oLYih/9tNllK2sfJ5RPm9LzTpNdJi81J+diRv9c7pkWYfsXahLpwSVyWQ
-         gcxw==
-X-Gm-Message-State: AB4q+uFAqSOTea9Nf2+8ixMtMck/JyqY0oSvcnjNpMYQKYRptsmVbpxy
-	cQzABAaTpBdeEIJnEYDXlKYU+ahNtbMxsSmsaNn+pn05FatVvJtn0bpcgkiYRjA7ctfVjlGm4Bj
-	KBRV8KQi70MBda3jwlOBNLJbfVnfJ9M3TSQe1+R/H2w/VZsS0ChwK6EjsCI60QdVyx47/HaEkU8
-	/0Xynh
-X-Gm-Gg: AZFdTZdRy2AMpkDKnzQbZFwKs4yiCA22jDKzMro/34mTXwueKq4Maqtxv+8VrFFnOgr
-	jTovYxkNmZsFq13RtDqAPOllxpRkAti62HMU2l/JI641Wl23utDinzhkjP0oJ2NpdEOP820PW9C
-	eb1lDSNhCU59Cm2/f7OyjlT3yTaL3BKovuoaY0rRvkwIESVFF4TIAleMD3r42deesq+XrNeLP3O
-	y2n63tlrPdTeTGqcfm5Tx2hVoouk1nThGoczDOsco19A3pKD2IvSQt0edDqmIbGiSL+Ck/DrogA
-	tbWTZSB065RmCs6u2XIgTpvqC03bU+wCjxFqmQfPPpSnS8wgZ6BKaDAdvgP6PnO7w3v6OZkowrG
-	oltpkeo1EmYx41uWHaggwyvv8QymB4luD+gINXEQYV3H4rDJi/YcK6NRBIuN+5eTCApwOanlg5D
-	vqmp6XyVJOvqe2honX9NSDvL0iE/c6
-X-Received: by 2002:a05:6a00:2d05:b0:8e1:cbec:c9cd with SMTP id d2e1a72fcca58-8e4ff9d015bmr4450905b3a.42.1796868510281;
-        Wed, 09 Dec 2026 18:08:30 -0800 (PST)
-X-Received: by 2002:a05:6a00:2d05:b0:8e1:cbec:c9cd with SMTP id d2e1a72fcca58-8e4ff9d015bmr4450886b3a.42.1796868509597;
-        Wed, 09 Dec 2026 18:08:29 -0800 (PST)
-Received: from [127.0.1.1] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4f88fcf10sm2752901b3a.4.2026.12.09.18.08.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 18:08:29 -0800 (PST)
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 10:08:18 +0800
-Subject: [PATCH ath-next v2 3/3] wifi: ath11k: apply regd synchronously and
- send channel list directly
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VjnWhpeX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1796869249;
+	bh=w9eodRQVcMHQ1z/OWFRgoB59UxJsfN67USD5YVYlI8o=;
+	h=From:To:Cc:Subject:Date;
+	b=VjnWhpeXrPjtb9mTJ2mPvkCoQsjxuOVmnJZeh4iOPHF7J1FSRK1QW7W4Fbzgqd2LI
+	 vKg2S59i2vaMdp1egU4C6LZAWCkUmAalKVFlsjCoEw36CzD1EE97KWKTg+a8BdReTW
+	 SrXi0X9fG5Bd3nEHz94EgPD5plfTeFfuaYPWOrxI=
+Received: from zhaodongdong ([116.128.244.169])
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 52F12413; Thu, 10 Dec 2026 10:20:47 +0800
+X-QQ-mid: xmsmtpt1796869247tawey08nd
+Message-ID: <tencent_67A8B13B7406B78B42FBD59D47F1C78D9B06@qq.com>
+X-QQ-XMAILINFO: NAOky/E1C/Nc6QK/qOz0ptzu4PvWjvjzA+GJppfq49tGUKDfe89t9hBdrPcOkr
+	 HWjCa6s8YppPT62eZBEDZ3knSSxWSewm8sY0AH6i5MvFLVYGAY6dQwTD/kCQBxc1zGAeYU7gFkx0
+	 Dp7g/4bwXINE18GHej3K1IG/JfK3IbrDeTHGjnbs2PUogZUH9/laSJebM5Cft7RFwTCucwTDwevm
+	 Gh7Nyx+3DymusBNCgNgC+HBRtMWxUdI/pIdnz1gglHis6q0xvbP5+/1iirnQBMaQFOmD3dfoiTnC
+	 cYCQ1YizXDCU+4V1HaBoCCTvt5sex9E/3R5re6cJ2Wt0iUzV/cnuqlKwWK+gev3Emviy+bNRys94
+	 QgNvhKrWQROYCBreo9yjZqQ/pAyIkQQB0Nv3X8F00nsfHEtqQ8hj7hwqNf5KmtXDyMLQuINVW2zO
+	 Cq7ieXpTIBa23T6Xqvu8ab4xwkYHtnILbrsmkzFF1JpwLktToMAfJxh1rdvdD8NZaSQquQ7nc8PR
+	 Ft/MrkZynUIbQ2YQJVRrYSHJUFkYqRbbIiSwMOjRNFtohbdRSm52oTtrDsftVFduj5dSrKVl7U+R
+	 Y9RPjdLA4UgB6CxpAj4K9G2u543+SZvhze+PahFvVKlNAlqjU/GRiJ6m/IDeGEMLyPXkIZXSZ3IB
+	 qeLeTe8va/Dbw+QuLOuRApehZ9r+wany+vjV/48BDrGzktzNXriTGi4xKc3hmbMmWWddDvbneBFZ
+	 wIrw8L2vHzN3Fu3GRsIb7ssxzspjgzOoMzhbfFitv6zzBY/f1PW5ZxqgaYSBzAf/tFZWIc89g9Sy
+	 52Wcov+Jduizeykyc9Zi0UZRE2qImzi9vLLIXt5Sssc6TpnVNOzgSXoq9NVhgFKfVlAZaQMPzQfT
+	 OgP/wCM7MOW0dqhluM9eTBokhIVDUOAd/5P1jKHaw5gH0KQ8y7XJCBWb+OUpuaPP+f5RQaOGedU7
+	 ZG0xYMQSvFj7iCBw4X0GoUM+evgCwWsVjEboLi14AdawdvSFMBkz5ATG6PvQCwze2EmzZiuABd3h
+	 oiq3QNHA==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+From: Zhao Dongdong <winter91@foxmail.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	linux-wireless@vger.kernel.org
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Ilan Peer <ilan.peer@intel.com>,
+	Sara Sharon <sara.sharon@intel.com>,
+	stable@vger.kernel.org,
+	Zhao Dongdong <zhaodongdong@kylinos.cn>
+Subject: [PATCH 0/2] wifi: iwlwifi: fix process-context TX dequeue (netconsole WARN)
+Date: Thu, 10 Dec 2026 10:20:39 +0800
+X-OQ-MSGID: <20261210022041.84107-1-winter91@foxmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -116,504 +81,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-ath11k-sync-regd-v2-3-6b9a4f6cabeb@oss.qualcomm.com>
-References: <20261210-ath11k-sync-regd-v2-0-6b9a4f6cabeb@oss.qualcomm.com>
-In-Reply-To: <20261210-ath11k-sync-regd-v2-0-6b9a4f6cabeb@oss.qualcomm.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
-        Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-GUID: p4GwfE4j3flZ2ZAUBHi63fIXsMQSRuWn
-X-Proofpoint-ORIG-GUID: p4GwfE4j3flZ2ZAUBHi63fIXsMQSRuWn
-X-Authority-Analysis: v=2.4 cv=B4MsQ+tM c=1 sm=1 tr=0 ts=6b1a099f cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=bTdZZHrvK3r1nMDFuMQA:9 a=QEXdDO2ut3YA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDAwOCBTYWx0ZWRfXxguwPjMYkVbc
- MOq1yGMzo+T9f2DoY7dXYKkMilLdyHBM9iEvN/U7F248A3QjntxueJOIjaOovLCFYY2SxdUfWaD
- doJdWpuGo56qsiqBjG1Da3PlnMRgUj0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDAwOCBTYWx0ZWRfX5JETAX/pcpIM
- RnZgdzwzg+iBWu4lASQAkaBM244Cv1Zc66sO/cTxbfH9ukx7bZstu48rd/sMDpjtgqylxYnLMDf
- HOLRZc3XIOjFhbqg2lCwYw+6PyWWvSgNeS3Ylr55Xg4/Ff65d4tsLDnAMB9MgSbUkwkSggXi8jo
- P0kcpgt4KqKH2PpecT1AHmk4+CVNeNbTZPJaStVbnzrT//nvpX5z5yEgi4N2/xLBRXQIE/Unb8F
- JCmakiQoU7rGSe77mGf43CpiU9d1cbZzomMi64n9RIBCuvrNe3q21vMnxPnlHLsa7KNXbZg65Le
- z/MXmjTJJ7pdojIIf9CLI7zzfYi4Ei/UsGFakt3goEu/HBEuhYCI9grGK0G95KG654DTse/RQ66
- cmi0n4hjh9G2mHqMmYJk7naAnv0IcQRbHiRU5u/KdpG3+WjozyOLlcpvCNIsTHoAARuqBXkCU0I
- Wboi4vxO4d9ZJ2uqXwg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 suspectscore=0 phishscore=0 adultscore=0 impostorscore=0
- spamscore=0 lowpriorityscore=0 malwarescore=0 clxscore=1015
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612100008
+Content-Transfer-Encoding: 8bit
 
-When firmware reports new regulatory rules, ath11k today goes through
-four asynchronous steps before firmware gets the matching channel list:
+From: Zhao Dongdong <zhaodongdong@kylinos.cn>
 
-  ath11k_reg_chan_list_event()
-  -> ath11k_regd_update_work() -> regulatory_set_wiphy_regd()
-  -> cfg80211 reg_work -> ath11k_reg_notifier(NL80211_REGDOM_SET_BY_DRIVER)
-  -> ath11k_regd_update_chan_list_work() -> WMI_SCAN_CHAN_LIST_CMDID
+Binding netconsole to an iwlwifi interface makes the first kernel message
+trigger a mac80211 warning:
 
-WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER and the NL80211_REGDOM_SET_BY_DRIVER
-branch in ath11k_reg_notifier() were added by commit 933ab187e679
-("wifi: ath11k: update channel list in reg notifier instead reg worker")
-only to learn when cfg80211 has finished updating the wiphy channels.
-ath11k::channel_update_work was added by commit 02aae8e2f957 ("wifi:
-ath11k: update channel list in worker when wait flag is set") only so
-that the wait for a running 11d scan or hw scan is not done with RTNL
-held. And the asynchronous regulatory_set_wiphy_regd() is used since
-commit f45cb6b29cd3 ("wifi: ath11k: avoid deadlock during regulatory
-update in ath11k_regd_update()") because regulatory_set_wiphy_regd_sync()
-needed RTNL then, which deadlocked with ath11k_mac_op_stop() cancelling
-ath11k::regd_update_work.
+  WARNING: net/mac80211/tx.c:3988 at ieee80211_tx_dequeue+0x10db/0x11d0
+  [mac80211], CPU#3: pr/netcon_ext0/5040
 
-With recent commit 8ccf97e5f67b ("wifi: cfg80211: regulatory: stop using
-RTNL"), cfg80211 no longer uses RTNL for regulatory processing, and
-regulatory_set_wiphy_regd_sync() only needs the wiphy lock. That allows
-ath11k to do all of the above synchronously: in ath11k_reg_set_regd(),
-first wait for a running 11d scan or hw scan without any lock held, then
-take the wiphy lock, apply the regd synchronously and, if the radio is
-started, build and send the channel list from the updated wiphy
-channels. Holding the wiphy lock across all of this keeps cfg80211 from
-changing the channels in between and keeps the radio from being started
-or stopped. If the radio is not started, ath11k_mac_op_start() sends the
-channel list later, as it does today.
+netpoll bypasses the qdisc layer and calls ndo_start_xmit() in the
+context of the printk caller (a process / the nbcon kthread), so the
+mac80211 wake_tx_queue callback runs in process context. Both iwlwifi
+opmodes then call ieee80211_tx_dequeue() synchronously in that context,
+violating the mac80211 contract that softirqs must be disabled for that
+call (enforced by WARN_ON_ONCE(softirq_count() == 0)). The frames are
+still sent, but the splat pollutes the very log stream netconsole is
+collecting.
 
-This removes ath11k::channel_update_work, ath11k::channel_update_queue,
-ath11k_regd_update_chan_list_work(), the wait argument of
-ath11k_reg_update_chan_list(), the NL80211_REGDOM_SET_BY_DRIVER branch
-of ath11k_reg_notifier() and WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER.
+This series switches both dequeue sites to ieee80211_tx_dequeue_ni(),
+the documented process-context variant. local_bh_disable() nests, so
+callers already in softirq context (the normal qdisc transmit path) are
+unaffected. rtw89 already dequeues this way from rtw89_core_txq_push().
 
-ath11k_regd_update_work() now takes the wiphy lock and then
-ath11k::conf_mutex, so ath11k::regd_update_work must no longer be
-cancelled synchronously from ath11k_mac_op_stop(), which runs with the
-wiphy lock held, or from ath11k_core_halt(), which runs with
-ath11k::conf_mutex held. Either would wait for a work that is itself
-waiting for that lock. Stop cancelling it in both places.
+  - mvm: iwl_mvm_mac_itxq_xmit()  (reproduced on hardware)
+  - mld: iwl_mld_tx_from_txq()    (same pattern, fixed for consistency)
 
-This is safe for ath11k_mac_op_stop(): ath11k_reg_set_regd() checks
-ath11k::state under the wiphy lock, and ath11k_mac_op_start() and
-ath11k_mac_op_stop() change it under the same lock, so a work running
-after stop sees ATH11K_STATE_OFF and only applies the regd to the wiphy,
-without sending a channel list to a stopped radio. The next
-ath11k_mac_op_start() sends the channel list built from the updated
-wiphy channels.
+Testing:
+  - Both fixes verified on real hardware with mainline v7.4-rc5 (this
+    tree) as a QEMU guest, the wifi card passed through via VFIO, and
+    netconsole bound to the associated wifi link. A/B with the same guest
+    (unpatched vs patched opmode module):
+      * mvm: Intel Wireless 3165 (fw iwlwifi-7265D-29). Unpatched triggers
+        the WARN (stack iwl_mvm_mac_itxq_xmit -> ieee80211_tx_dequeue via
+        netpoll/nbcon kthread); patched produces no WARN.
+      * mld: Intel BE200 (fw iwlwifi-gl-c0-fm-c0-c109). Unpatched triggers
+        the WARN (stack iwl_mld_tx_from_txq -> ieee80211_tx_dequeue);
+        patched produces no WARN.
+    In all cases netconsole still transmits after the fix.
+  - Build-tested with gcc 10.5, no new warnings; checkpatch clean.
 
-It is also safe for ath11k_core_halt(): during recovery ath11k::state is
-ATH11K_STATE_RESTARTING or ATH11K_STATE_RESTARTED, so a pending work
-sends no channel list. ieee80211_restart_work() holds the wiphy lock for
-the whole reconfiguration, so the work only runs after it, once
-ath11k_mac_op_reconfig_complete() has set ath11k::state back to
-ATH11K_STATE_ON, and then sends the channel list to the recovered
-firmware.
+Tooling: the issue was discovered by a human; the root-cause analysis,
+reproduction, fix and changelogs were prepared with AI assistance.
 
-This also fixes a case where cancelling a pending
-ath11k::regd_update_work in ath11k_mac_op_stop() dropped
-ath11k_base::new_regd[] for good, leaving cfg80211 on the old regd while
-firmware had already switched.
+Zhao Dongdong (2):
+  wifi: iwlwifi: mvm: use ieee80211_tx_dequeue_ni() in itxq_xmit
+  wifi: iwlwifi: mld: use ieee80211_tx_dequeue_ni() in tx_from_txq
 
-Queue ath11k::regd_update_work on system_dfl_long_wq instead of
-ath11k_base::workqueue: the work can now block on the wiphy lock, and
-ath11k_base::workqueue is ordered and also runs
-ath11k_base::restart_work, which ieee80211_restart_work() (holding the
-wiphy lock) waits for through ath11k_mac_wait_reconfigure().
-
-Tested-on: WCN6855 hw2.0 PCI WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
-
-Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
----
- drivers/net/wireless/ath/ath11k/core.c |   2 -
- drivers/net/wireless/ath/ath11k/core.h |   5 +-
- drivers/net/wireless/ath/ath11k/mac.c  |  15 +---
- drivers/net/wireless/ath/ath11k/reg.c  | 159 +++++++++++++++------------------
- drivers/net/wireless/ath/ath11k/reg.h  |   3 +-
- drivers/net/wireless/ath/ath11k/wmi.h  |   1 -
- 6 files changed, 73 insertions(+), 112 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f4..96dd29ae5b19 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -2374,8 +2374,6 @@ void ath11k_core_halt(struct ath11k *ar)
- 	ath11k_mac_scan_finish(ar);
- 	ath11k_mac_peer_cleanup_all(ar);
- 	cancel_delayed_work_sync(&ar->scan.timeout);
--	cancel_work_sync(&ar->channel_update_work);
--	cancel_work_sync(&ar->regd_update_work);
- 	cancel_work_sync(&ab->update_11d_work);
- 
- 	rcu_assign_pointer(ab->pdevs_active[ar->pdev_idx], NULL);
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index a0d725923ef2..ab8baba1e5a1 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -705,7 +705,7 @@ struct ath11k {
- 	struct mutex conf_mutex;
- 	/* protects the radio specific data like debug stats, ppdu_stats_info stats,
- 	 * vdev_stop_status info, scan data, ath11k_sta info, ath11k_vif info,
--	 * channel context data, survey info, test mode data, channel_update_queue.
-+	 * channel context data, survey info, test mode data.
- 	 */
- 	spinlock_t data_lock;
- 
-@@ -763,9 +763,6 @@ struct ath11k {
- 	struct completion bss_survey_done;
- 
- 	struct work_struct regd_update_work;
--	struct work_struct channel_update_work;
--	/* protected with data_lock */
--	struct list_head channel_update_queue;
- 
- 	struct work_struct wmi_mgmt_tx_work;
- 	struct sk_buff_head wmi_mgmt_tx_queue;
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 0ffb4a3b75f6..b639bd9eebf5 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6713,7 +6713,7 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 
- 	/* TODO: Do we need to enable ANI? */
- 
--	ath11k_reg_update_chan_list(ar, false);
-+	ath11k_reg_update_chan_list(ar);
- 
- 	ar->num_started_vdevs = 0;
- 	ar->num_created_vdevs = 0;
-@@ -6762,7 +6762,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- {
- 	struct ath11k *ar = hw->priv;
- 	struct htt_ppdu_stats_info *ppdu_stats, *tmp;
--	struct scan_chan_list_params *params;
- 	int ret;
- 
- 	ath11k_mac_drain_tx(ar);
-@@ -6778,8 +6777,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- 	mutex_unlock(&ar->conf_mutex);
- 
- 	cancel_delayed_work_sync(&ar->scan.timeout);
--	cancel_work_sync(&ar->channel_update_work);
--	cancel_work_sync(&ar->regd_update_work);
- 	cancel_work_sync(&ar->ab->update_11d_work);
- 
- 	if (ar->state_11d == ATH11K_11D_PREPARING) {
-@@ -6794,13 +6791,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- 		kfree(ppdu_stats);
- 	}
- 
--	while ((params = list_first_entry_or_null(&ar->channel_update_queue,
--						  struct scan_chan_list_params,
--						  list))) {
--		list_del(&params->list);
--		kfree(params);
--	}
--
- 	spin_unlock_bh(&ar->data_lock);
- 
- 	rcu_assign_pointer(ar->ab->pdevs_active[ar->pdev_idx], NULL);
-@@ -10414,7 +10404,6 @@ static const struct wiphy_iftype_ext_capab ath11k_iftypes_ext_capa[] = {
- 
- static void __ath11k_mac_unregister(struct ath11k *ar)
- {
--	cancel_work_sync(&ar->channel_update_work);
- 	cancel_work_sync(&ar->regd_update_work);
- 
- 	ieee80211_unregister_hw(ar->hw);
-@@ -10816,8 +10805,6 @@ int ath11k_mac_allocate(struct ath11k_base *ab)
- 		init_completion(&ar->thermal.wmi_sync);
- 
- 		INIT_DELAYED_WORK(&ar->scan.timeout, ath11k_scan_timeout_work);
--		INIT_WORK(&ar->channel_update_work, ath11k_regd_update_chan_list_work);
--		INIT_LIST_HEAD(&ar->channel_update_queue);
- 		INIT_WORK(&ar->regd_update_work, ath11k_regd_update_work);
- 
- 		INIT_WORK(&ar->wmi_mgmt_tx_work, ath11k_mgmt_over_wmi_tx_work);
-diff --git a/drivers/net/wireless/ath/ath11k/reg.c b/drivers/net/wireless/ath/ath11k/reg.c
-index fc1c0b163a25..f22aa78309c2 100644
---- a/drivers/net/wireless/ath/ath11k/reg.c
-+++ b/drivers/net/wireless/ath/ath11k/reg.c
-@@ -3,8 +3,6 @@
-  * Copyright (c) 2018-2019 The Linux Foundation. All rights reserved.
-  * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-  */
--#include <linux/rtnetlink.h>
--
- #include "core.h"
- #include "debug.h"
- 
-@@ -57,19 +55,6 @@ ath11k_reg_notifier(struct wiphy *wiphy, struct regulatory_request *request)
- 	ath11k_dbg(ar->ab, ATH11K_DBG_REG,
- 		   "Regulatory Notification received for %s\n", wiphy_name(wiphy));
- 
--	if (request->initiator == NL80211_REGDOM_SET_BY_DRIVER) {
--		ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--			   "driver initiated regd update\n");
--		if (ar->state != ATH11K_STATE_ON)
--			return;
--
--		ret = ath11k_reg_update_chan_list(ar, true);
--		if (ret)
--			ath11k_warn(ar->ab, "failed to update channel list: %d\n", ret);
--
--		return;
--	}
--
- 	/* Currently supporting only General User Hints. Cell base user
- 	 * hints to be handled later.
- 	 * Hints from other sources like Core, Beacons are not expected for
-@@ -146,7 +131,7 @@ static void ath11k_reg_fill_chan_param(struct channel_param *ch,
- 		ch->psc_channel = true;
- }
- 
--int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
-+int ath11k_reg_update_chan_list(struct ath11k *ar)
- {
- 	struct ieee80211_supported_band **bands;
- 	struct scan_chan_list_params *params;
-@@ -157,8 +142,7 @@ int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
- 	int num_channels = 0;
- 	int i, ret = 0;
- 
--	if (ar->state == ATH11K_STATE_RESTARTING)
--		return 0;
-+	lockdep_assert_wiphy(hw->wiphy);
- 
- 	bands = hw->wiphy->bands;
- 	for (band = 0; band < NUM_NL80211_BANDS; band++) {
-@@ -211,20 +195,40 @@ int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait)
- 		}
- 	}
- 
--	if (wait) {
--		spin_lock_bh(&ar->data_lock);
--		list_add_tail(&params->list, &ar->channel_update_queue);
--		spin_unlock_bh(&ar->data_lock);
-+	ret = ath11k_wmi_send_scan_chan_list_cmd(ar, params);
-+	kfree(params);
- 
--		queue_work(ar->ab->workqueue, &ar->channel_update_work);
-+	return ret;
-+}
- 
--		return 0;
-+static void ath11k_reg_wait_scan_done(struct ath11k *ar)
-+{
-+	int left;
-+
-+	if (ar->state_11d != ATH11K_11D_IDLE) {
-+		left = wait_for_completion_timeout(&ar->completed_11d_scan,
-+						   ATH11K_SCAN_TIMEOUT_HZ);
-+		if (!left) {
-+			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+				   "failed to receive 11d scan complete: timed out\n");
-+			ar->state_11d = ATH11K_11D_IDLE;
-+		}
-+
-+		ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+			   "reg 11d scan wait left time %d\n", left);
- 	}
- 
--	ret = ath11k_wmi_send_scan_chan_list_cmd(ar, params);
--	kfree(params);
-+	if ((ar->scan.state == ATH11K_SCAN_STARTING ||
-+	     ar->scan.state == ATH11K_SCAN_RUNNING)) {
-+		left = wait_for_completion_timeout(&ar->scan.completed,
-+						   ATH11K_SCAN_TIMEOUT_HZ);
-+		if (!left)
-+			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+				   "failed to receive hw scan complete: timed out\n");
- 
--	return ret;
-+		ath11k_dbg(ar->ab, ATH11K_DBG_REG,
-+			   "reg hw scan wait left time %d\n", left);
-+	}
- }
- 
- static struct ieee80211_regdomain *ath11k_reg_dup_regd(struct ath11k *ar)
-@@ -251,26 +255,50 @@ static struct ieee80211_regdomain *ath11k_reg_dup_regd(struct ath11k *ar)
- int ath11k_reg_set_regd(struct ath11k *ar)
- {
- 	struct ieee80211_regdomain *regd;
-+	struct wiphy *wiphy = ar->hw->wiphy;
- 	struct ath11k_base *ab = ar->ab;
- 	int ret;
- 
- 	regd = ath11k_reg_dup_regd(ar);
--	if (!regd) {
--		ret = -ENOMEM;
--		goto err;
--	}
--
--	ret = regulatory_set_wiphy_regd(ar->hw->wiphy, regd);
-+	if (!regd)
-+		return -ENOMEM;
- 
--	kfree(regd);
-+	/*
-+	 * Firmware cancels a running scan when it gets a new channel list,
-+	 * so wait for it to finish before sending the command (see commit
-+	 * 1f682dc9fb37).
-+	 *
-+	 * Besides, the scan state is driven by mac80211 ops, which run with
-+	 * the wiphy lock held, so wait outside to reduce risk.
-+	 */
-+	ath11k_reg_wait_scan_done(ar);
- 
--	if (ret)
--		goto err;
-+	/*
-+	 * Hold the wiphy lock from applying the regd to sending the channel
-+	 * list, so cfg80211 can not change the channels in between and the
-+	 * radio can not be started or stopped. If the radio is not started,
-+	 * ath11k_mac_op_start() can still do the update once the radio is up.
-+	 */
-+	scoped_guard(wiphy, wiphy) {
-+		ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
-+		kfree(regd);
-+		if (ret)
-+			return ret;
-+
-+		mutex_lock(&ar->conf_mutex);
-+		if (ar->state == ATH11K_STATE_ON) {
-+			ret = ath11k_reg_update_chan_list(ar);
-+			if (ret) {
-+				ath11k_warn(ab, "failed to update channel list: %d\n",
-+					    ret);
-+				mutex_unlock(&ar->conf_mutex);
-+				return ret;
-+			}
-+		}
-+		mutex_unlock(&ar->conf_mutex);
-+	}
- 
- 	return 0;
--err:
--	ath11k_warn(ab, "failed to perform regd update : %d\n", ret);
--	return ret;
- }
- 
- static enum nl80211_dfs_regions
-@@ -772,54 +800,6 @@ ath11k_reg_build_regd(struct ath11k_base *ab,
- 	return new_regd;
- }
- 
--void ath11k_regd_update_chan_list_work(struct work_struct *work)
--{
--	struct ath11k *ar = container_of(work, struct ath11k,
--					 channel_update_work);
--	struct scan_chan_list_params *params;
--	struct list_head local_update_list;
--	int left;
--
--	INIT_LIST_HEAD(&local_update_list);
--
--	spin_lock_bh(&ar->data_lock);
--	list_splice_tail_init(&ar->channel_update_queue, &local_update_list);
--	spin_unlock_bh(&ar->data_lock);
--
--	while ((params = list_first_entry_or_null(&local_update_list,
--						  struct scan_chan_list_params,
--						  list))) {
--		if (ar->state_11d != ATH11K_11D_IDLE) {
--			left = wait_for_completion_timeout(&ar->completed_11d_scan,
--							   ATH11K_SCAN_TIMEOUT_HZ);
--			if (!left) {
--				ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--					   "failed to receive 11d scan complete: timed out\n");
--				ar->state_11d = ATH11K_11D_IDLE;
--			}
--
--			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--				   "reg 11d scan wait left time %d\n", left);
--		}
--
--		if ((ar->scan.state == ATH11K_SCAN_STARTING ||
--		     ar->scan.state == ATH11K_SCAN_RUNNING)) {
--			left = wait_for_completion_timeout(&ar->scan.completed,
--							   ATH11K_SCAN_TIMEOUT_HZ);
--			if (!left)
--				ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--					   "failed to receive hw scan complete: timed out\n");
--
--			ath11k_dbg(ar->ab, ATH11K_DBG_REG,
--				   "reg hw scan wait left time %d\n", left);
--		}
--
--		ath11k_wmi_send_scan_chan_list_cmd(ar, params);
--		list_del(&params->list);
--		kfree(params);
--	}
--}
--
- static bool ath11k_reg_is_world_alpha(char *alpha)
- {
- 	if (alpha[0] == '0' && alpha[1] == '0')
-@@ -948,7 +928,7 @@ int ath11k_reg_handle_chan_list(struct ath11k_base *ab,
- 		ar = ab->pdevs[pdev_idx].ar;
- 		kfree(ab->new_regd[pdev_idx]);
- 		ab->new_regd[pdev_idx] = regd;
--		queue_work(ab->workqueue, &ar->regd_update_work);
-+		queue_work(system_dfl_long_wq, &ar->regd_update_work);
- 	} else {
- 		/* This regd would be applied during mac registration and is
- 		 * held constant throughout for regd intersection purpose
-@@ -984,6 +964,8 @@ void ath11k_regd_update_work(struct work_struct *work)
- 
- 	ret = ath11k_reg_set_regd(ar);
- 	if (ret) {
-+		ath11k_warn(ar->ab, "failed to set regd: %d\n", ret);
-+
- 		/* Firmware has already moved to the new regd. We need
- 		 * to maintain channel consistency across FW, Host driver
- 		 * and userspace. Hence as a fallback mechanism we can set
-@@ -996,7 +978,6 @@ void ath11k_regd_update_work(struct work_struct *work)
- void ath11k_reg_init(struct ath11k *ar)
- {
- 	ar->hw->wiphy->regulatory_flags = REGULATORY_WIPHY_SELF_MANAGED;
--	ar->hw->wiphy->flags |= WIPHY_FLAG_NOTIFY_REGDOM_BY_DRIVER;
- 	ar->hw->wiphy->reg_notifier = ath11k_reg_notifier;
- }
- 
-diff --git a/drivers/net/wireless/ath/ath11k/reg.h b/drivers/net/wireless/ath/ath11k/reg.h
-index e3c8d3824130..a057bd7442e0 100644
---- a/drivers/net/wireless/ath/ath11k/reg.h
-+++ b/drivers/net/wireless/ath/ath11k/reg.h
-@@ -33,14 +33,13 @@ void ath11k_reg_init(struct ath11k *ar);
- void ath11k_reg_reset_info(struct cur_regulatory_info *reg_info);
- void ath11k_reg_free(struct ath11k_base *ab);
- void ath11k_regd_update_work(struct work_struct *work);
--void ath11k_regd_update_chan_list_work(struct work_struct *work);
- struct ieee80211_regdomain *
- ath11k_reg_build_regd(struct ath11k_base *ab,
- 		      struct cur_regulatory_info *reg_info, bool intersect,
- 		      enum wmi_vdev_type vdev_type,
- 		      enum ieee80211_ap_reg_power power_type);
- int ath11k_reg_set_regd(struct ath11k *ar);
--int ath11k_reg_update_chan_list(struct ath11k *ar, bool wait);
-+int ath11k_reg_update_chan_list(struct ath11k *ar);
- enum wmi_reg_6ghz_ap_type
- ath11k_reg_ap_pwr_convert(enum ieee80211_ap_reg_power power_type);
- int ath11k_reg_handle_chan_list(struct ath11k_base *ab,
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.h b/drivers/net/wireless/ath/ath11k/wmi.h
-index b2dade0516ac..af89bc83efde 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.h
-+++ b/drivers/net/wireless/ath/ath11k/wmi.h
-@@ -3810,7 +3810,6 @@ struct wmi_stop_scan_cmd {
- };
- 
- struct scan_chan_list_params {
--	struct list_head list;
- 	u32 pdev_id;
- 	u16 nallchans;
- 	struct channel_param ch_param[];
+ drivers/net/wireless/intel/iwlwifi/mld/tx.c       | 2 +-
+ drivers/net/wireless/intel/iwlwifi/mvm/mac80211.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 -- 
-2.25.1
+2.56.0
 
