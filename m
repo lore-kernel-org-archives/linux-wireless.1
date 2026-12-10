@@ -1,63 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796942796;
-	b=EYQyjgrjqbmSYaxybi5E73fSeZ69V6obfW+AyopWa3WNsn9wQoqiyWO9+EZJZ1zHysLL
-	 2xjowiJfN6b7+h5Y1mh9Ku6l0byskSTKV5pzYxm/CbW1+mRp/x7eBbpg4vC6P84uPHvh/
-	 s6+1t0f6HuzPmYvj1pp417FHYe2CbWeLkDgmaGNKKhbiGSkbeCHo2soQHCH2WqeAcCNh/
-	 P59oXlmXqNXZGngV5jmzdNcZIKK743bSH/vCUv2S7o+lBiFw8zyCp/FkYYfXhrVey2k4h
-	 /JtNe9Ap87FXIL/uFjm31Rn9ddaZj8eKckAglDkIaJWOg8oQnL0ZoBFj+Mx2yqyDldg==
+	t=1796942824;
+	b=P6qCAsgdLZM8Uall1s1c3tMjzhe4JriMAmdKV09PPgnxevZ73d1NRmnE+dwhwuPTn51x
+	 ZJnvpxq69reWrH7tkdjKifIXrFofpBOFk1/eY+vo4cgNCUZX8RV5adUXKA+KW1H9/wbeQ
+	 22Dai1jWcn8EGY9whflgC1RRCJArdhb648ER9c087YEJ43NBxlq1pOB2VCSO8zDbLs/ej
+	 MycEvS+1eZOGMUbBSM+rtqGmvUXxwmkLTwdFnMupqW/wqqNq+NZ3O0iy3Hfnoi+JliZrK
+	 Zu5EHHw0NQZLyHfOaoqZC5xsZkfbn0f9dAw9q+zzXjUE1Kvjsc5EfA1rXhMn9eY6D/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796942796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796942824;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
 	 References:Message-ID:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JaoDSd2X91gaTBKifS0+V+ik3ywibEYs5TdUhKpepcQ=;
-	b=U2atyBr2dPMJtNQlVYAedae58GKkvgYGMIL8pBK8O++L2i12/Pyblb8/tVglWLN49Djw
-	 CrePoS/jKmkfaEJY1OqzavKpXtVzP2nut8bowppPz3w++p+BrDXXEkv7uAYpkYaxtGohu
-	 l3Zz95Z8HqXMk+wWQJQv5HrGKkshWkLtO+/q9DDzdYpicDnpWmWnAnnzdiBn5Sb54pdhE
-	 SXiZ9EQHQLQ3PGOh13rK8gGPJv5bcHanXAThYdaZYVh56Gbn1MMhZFfSip7ezQkMHipbf
-	 hCGGA/IClJu0d8zq4R15XPK6QZeqMit8IWHRek9NHhKYTsjARYeVTvB/G6qamYvZR7Q==
+	bh=LSOEw/QP1DlQLX3EvHJDrRIv0m9r21yRBA37kNpzjhs=;
+	b=WievrfB1DUNdcUVQmXit0Vkts9yzmTh3Ff6/aY1mXPrVKHM4hzvaIvrnqlgljOPHSK6C
+	 C6i2DIQHCZ/kUKZXwrmbvp+QIGf/VvWBBZHkR5pmnBXKNuhftqp5D7TbIz6p6vdR5+oIJ
+	 OtHvFxVylOSeBiQV+AHPkAcUAj8017XvTuudgBKfjpPW3gK23z6NDFEscvnWv0eO5Lsme
+	 k6FkTmKpzMiA5Rh1eeh+BlQKdTyFIzxBEZP4SLMrIVJk8g8S5p5XwaxZNLZfv94asjIcj
+	 Eco3A5i8kSNWd+hPbVJnpSgmmTyzvqcHIefz8C6As83S5ntNy5+GDXjDCNO8vJpvlBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FDtaJqzs;
-	arc=none smtp.remote-ip=95.215.58.60
-Received: from mta1.migadu.com (out-60.mta1.migadu.com [95.215.58.60])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fSGuC+7P;
+	arc=none smtp.remote-ip=91.218.175.34
+Received: from mta0.migadu.com (out-34.mta0.migadu.com [91.218.175.34])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B97606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 22:46:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13B97606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D97606A31A
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 22:47:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5D97606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FDtaJqzs
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fSGuC+7P
 X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=l2A/XXwKdJyez9RIWcgqyalJuO7oqmVswlSMCGtedEE=;
+DKIM-Signature: a=rsa-sha256; bh=fGwUs9MKjt4c6pV88CJbbRRK2gOszMu1utpwVUZUI/s=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796942793; v=1; x=1797547593;
- b=FDtaJqzs8Vv+u9MIIzukYxvk1Jx2n2hoSaqn+dC2GwBFrAu6MWoqbDWT53WqCEh7NZNeqlH2
- dp5bawYoFMOGj/Ov/Zc252yJ5hDLkhw/7KlqyxhDva2+mYZkOo4JEfZFqWRihOHrCymPo20Ktsn
- tHVdt1OdrccJDGw+OZ5wo/Xc=
+ t=1796942821; v=1; x=1797547621;
+ b=fSGuC+7PxMZWuHP4DxUb/MXJRCDgqjDWqyqGdAPCZQkhU7adbvym5TjMWlUd/TTjcsGwz5Vg
+ XzZSf/z5xpQwsx3Rehbry4iblHmXlZiEzMniHK84yPR3xLiB4j08jUPDyvDovzRiGiPD21aWxmz
+ Jq/48FLkxdHdnHNR/BPLPkxg=
 X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 597417cd23cfef9d;
-	Thu, 10 Dec 2026 22:46:33 +0000
-X-Mizu-Trace-ID: 597417cd23cfef9d
+Received: by smtp.migadu.com with ESMTPS id 2aa531aa67989040;
+	Thu, 10 Dec 2026 22:47:01 +0000
+X-Mizu-Trace-ID: 2aa531aa67989040
 X-Migadu-Flow: FLOW_OUT
-Date: Thu, 10 Dec 2026 23:46:32 +0100
+Date: Thu, 10 Dec 2026 23:46:56 +0100
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Alex Novak <neur-alx@agentmail.to>, pkshih@realtek.com
 CC: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com,
  christianshewitt@gmail.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_v2_07/10?=
- =?US-ASCII?Q?=5D_wifi=3A_rtw88=3A_sdio=3A_add_chi?=
- =?US-ASCII?Q?p_hooks=2C_central_register_scrambling=2C_and_TX_retry_fixes?=
-In-Reply-To: <010001a25ad9e523-f1dd32f4-8176-4898-bf26-010a92ef69df-000000@email.amazonses.com>
-References: <010001a25ad812a1-5ca8e341-a2cb-41c4-8dda-db5365a5f081-000000@email.amazonses.com> <010001a25ad9e523-f1dd32f4-8176-4898-bf26-010a92ef69df-000000@email.amazonses.com>
-Message-ID: <8D21C4D5-80B1-4A04-92AC-EDF28F6A0C1C@linux.dev>
+Subject: Re: [PATCH rtw-next v2 08/10] wifi: rtw88: add 8189e register tables
+In-Reply-To: <010001a25ad9fa02-69fd32e5-8fba-4eb1-9f60-25fde2a2d962-000000@email.amazonses.com>
+References: <010001a25ad812a1-5ca8e341-a2cb-41c4-8dda-db5365a5f081-000000@email.amazonses.com> <010001a25ad9fa02-69fd32e5-8fba-4eb1-9f60-25fde2a2d962-000000@email.amazonses.com>
+Message-ID: <8641AAE5-F443-4109-9AC2-EB7679431978@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -73,98 +71,20 @@ Content-Transfer-Encoding: 8bit
 
 Hi Alex,
 
-I have six comments on the SDIO changes.
+I had one question about the MAC table.
 
-On December 9, 2026 12:49:19 PM GMT+00:00, Alex Novak
+On December 9, 2026 12:49:24 PM GMT+00:00, Alex Novak
 <neur-alx@agentmail.to> wrote:
 
 [ ... ]
 
-> +     if (rtwdev->chip->ops->sdio_use_cmd52 &&
-> +         rtwdev->chip->ops->sdio_use_cmd52(addr))
-> +             return false;
+> +     { 0x0700, 0x87654321 },
+> +     { 0x0708, 0x87654321 },
 
-So if I read it right, addr has already been mapped to the bus address
-here. In patch 9 the S9082C local registers start at 0x2000, but the
-callback also requires all the bits in REG_SDIO_CMD_ADDR_MSK to be zero.
-That mask includes bit 13, so the local register test can never match.
-
-Once the MAC is powered on, aligned accesses to the interrupt registers
-and the TX page count can then go through CMD53. The S9082C reference
-uses CMD52 for these, including the page count read in
-SdioLocalCmd53Read4Byte().
-
-Could the callback check the mapped local range directly?
-
-[ ... ]
-
-> +static u8 rtw_sdio_nibble_permute(u8 val)
-> +{
-> +     u8 w = ((val & 0x55) << 1) | ((val & 0xaa) >> 1);
-> +
-> +     return ((w & 0x33) << 2) | ((w & 0xcc) >> 2);
-> +}
-
-Maybe use rol8(bitrev8(val), 4) here? Reversing the whole byte and
-then swapping the nibbles leaves each nibble in place with its bits
-reversed. A short comment here would make that easier to follow.
-
-[ ... ]
-
-> +      * covers bytes +1..+3 during aligned 32-bit indirect accesses; 8/16-bit
-
-[ ... ]
-
-> +     switch (off & ~3) {
-> +     case 0x0824:
-> +     case 0x082c:
-> +     case 0x0a20:
-> +     case 0x0a24:
-> +     case 0x0a28:
-
-The test uses alignment and width for both direct and indirect I/O.
-Could the comment say which of those is needed for the bypass? Please
-also use the existing register names in the switch where they match.
-The HSSI parameter and CCK filter registers already have names.
-
-[ ... ]
-
-> +     u32 orig_addr = addr;
->       bool direct, bus_claim;
-
-[ ... ]
-
-> +     u32 rx_align = chip->sdio_rx_align ? : RTW_SDIO_DATA_PTR_ALIGN;
-
-Please keep the longer declarations first. Put orig_addr after the
-bool declaration in the read and write helpers. In
-rtw_sdio_rxfifo_recv(), the size and alignment assignments can go
-after the declarations to keep the pointers together. The retry flag
-in rtw_sdio_tx_handler() should go below the int declaration too.
-
-[ ... ]
-
-> +             txsize = round_up(skb->len, 4);
-> +
-> +             guard(mutex)(&rtwsdio->tx_credit_lock);
-> +
-> +             ret = rtw_sdio_check_free_txpg(rtwdev, queue, txsize);
-
-Why not have the credit check take skb->len directly here? The S9082C
-hook rounds up to 128 byte pages, so rounding to four bytes first
-cannot change the page count.
-
-[ ... ]
-
-> +                             if (ret == -EBUSY || ret == -ENOMEM) {
-> +                                     retry = true;
-> +                                     break;
-> +                             }
-
-I think the comment above the worker should say which errors get a
-delayed retry. The comment now says the other errors are never
-retried, but they can still go through another iteration of the
-inner loop.
+These look like the first four bytes of the second port MAC address
+and BSSID. The station uses the first port, and the common code
+programs its MAC address and BSSID. Does the chip need these preset
+values on the second port, or can the two writes go away?
 
 Best regards,
 Luka Gejak
