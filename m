@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934567;
-	b=YXNm3OFT44HzJToJmcka5MoMEbY+TULbhxfLh7a0tCxAb/NNkC2jJIoG0fxwAKAIbZYx
-	 FnWGqQcqODeYmud0E/OC2G8R5NHhqGtFBskZZNQfSVCKwKbnER8JSdpPIeo8SsHALMg0q
-	 ZoDzuiLigUG5lL7WN4JImx7lzjlsDkEv2iDAIn6d5dYPC2GfC0kIIySj22dU/vcitpzMa
-	 LMlBKoXJ9nj1qMpgLkfzd7zE2hC+/nQGbc1EXLUwF5VlZleNcmcknGa8FbbOAHkhX8gH4
-	 sg1lwV7fOKNBb45vzke82mjSIzIJD/1rcI76W97czV1ymDCSmlobxSAkCB4Jaeem2PQ==
+	t=1796935170;
+	b=1bzz/F4An03mcv8M2UW4AESsqIPZsF0bOo4qyA+RqKkZOlENSNkoTJrD3hUBAj2bA/TM
+	 jUCo323hTAc2v+ZEYxsysq9hnbCcLbQO5A+xAoBOzeWSbIyaHwBPTHRZS4zzIx+uR0JOr
+	 fPuwD2aLpUZ6cs+sYBmatvoZkL3JnYcE2R/aCEzhrGP9usFkBc/zO/lwEwz9TKULrSG7y
+	 WkrnyY9med/VngiaGqjH+UGO1pezL3kNxLpaE4upARA3SXg/F745G2EmxB/FQodkQ30WF
+	 sJGPviyhZgpZaLaxctuCb52qOl8KpZ/b+SulkF68mb113s6bph3l4Ctc1xBlkcgA3Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934567;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9Nhq5zTA/Dfq0apOPuzEq3/a5uxQuMOhSAEVGalwURk=;
-	b=4FSMF6bMPRNx3ITJLfuNAXIJbQcxa0eWGhA3CPdj3uD8sFlJVj7l0buKMXiycmX2PnPp
-	 nO7kfDFZHnbw/eyvkIH9MyTTOzhp6oJpAThOJd/as65B2HGLcp2gbAuE1wZcIu6w5404J
-	 D5ben6fJe2IAlVlNh009mNOp5b+GSnp2k9JdceY1uM2RxU+n3mDDNgXkWfMNp7cZ8c0al
-	 IFcvPlpB8NtSM9fesR+HMTq7OHfSfwcboMs5mQ2iawVof5B9A9uzaJ0HIpFUqdH5NeAq2
-	 vCiS5aoKa9KZqTTjzuXq/18RktNtfgLPF0urT2MPl6MWHgmGV9jBnMxvNjiPx/tdFbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935170;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=cdMlUkm89VTpp60Mts/OOYRenudaZA2X74AWI7NYAJA=;
+	b=Nj2b6gcfiUjjW36vdM4dttipZ1kRYHeZD4ftDzCe87MZ1yXi7SwcjAp3vHgq1XcPtCkR
+	 88etwcuG/cAqmwLjiD3DsSGxhkEreOKmq/iYVCcH1dIbU3fYI5jkwnjtpZeLPTmhBgofL
+	 svHATvSB1m/XNiwxLDGp1y38yF4twe3Z+sULM7iDf+sMbvgTlIme2zkmnUsP21xNDvW2r
+	 9btGMTC5gwmJIE010rUX4Lhk4EI2NrBFUsFwj3XaGORY5yvu1sCrfpdc+4CuUcm7ucJUh
+	 xzQPpzpeqKpY1NJvQ4yEQAetxd5IM722u7wg6TOGt1iXJ6qLiu6omFfLjjEHeGyvkQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GF124FEg;
-	arc=none smtp.remote-ip=91.218.175.253
-Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=yoxcu.de;
+	spf=pass smtp.mailfrom=yoxcu.de;
+	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=Fn7wvtHF;
+	arc=none smtp.remote-ip=194.36.144.171
+Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9013D606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 20:29:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9013D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB36606A31A;
+	Thu, 10 Dec 2026 20:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB36606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GF124FEg
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=eqAJG3KVMsa1dm/21F8HcZAaZ0ZPBspKzJeGssS7PlM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796934564; v=1; x=1797539364;
- b=GF124FEgpSFR2c59fQvL1P+Y6f8SC3isjiXi+/hAlzwcCQPYjUgaTNW5PHCsJXXsLEMGPW9M
- xxw6MlOP7cyUZQ1HjoX6/90vP80eliLNyTYA0MfGOP0gXCLfUS18M0Dz9nTcGgeynPHBhZtNtT3
- sGG1mODkvRoptH2NKMqVBsN4=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6b25343eefb5c113;
-	Thu, 10 Dec 2026 20:29:24 +0000
-X-Mizu-Trace-ID: 6b25343eefb5c113
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Robert Beckett <bob.beckett@collabora.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	Po-Hao Huang <phhuang@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	matthew.leach@collabora.com,
-	kernel@collabora.com,
-	linux-wireless@vger.kernel.org
-Subject: Re: [PATCH rtw-next v2 3/3] wifi: rtw88: add a module parameter to leave crypto to mac80211
-Date: Thu, 10 Dec 2026 21:29:21 +0100
-Message-ID: <179693455027.1116255.12779735394398324859.rtw88-pn-guard-v2-3-reply@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208-bob-rtw-next-pn-guard-v2-3-8bf529dfa26f@collabora.com>
-References: <20261208-bob-rtw-next-pn-guard-v2-0-8bf529dfa26f@collabora.com> <20261208-bob-rtw-next-pn-guard-v2-3-8bf529dfa26f@collabora.com>
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=Fn7wvtHF
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7E8631D87AF9;
+	Thu, 10 Dec 2026 21:39:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
+	t=1796935161; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=cdMlUkm89VTpp60Mts/OOYRenudaZA2X74AWI7NYAJA=;
+	b=Fn7wvtHFSoDO/P8wNSqtenMJg5lcKeCmMeVasWjQKJeDPL0uXuRa3/dF3mY7K5Jf0CYl5s
+	bnxI1t1GEK9zxVv8bOw5CKsfiFozmSf0eATkIfK1xwuUtaK0jSY/KpBMGrXXG+YVNW/YXU
+	BMHQyJSpNZiJRJQy4NYGme9F3j/TzIeknmRh6vN31xM8UDa8qAY8GrWPoHqF00OVcfBmOR
+	pPumxABmB3paGeMNYWrnQPc2lISHgwTkA+zIkJqAw48Rts/XX9NlpH/Lu4JwLyKqZSGCOo
+	OksWoc22hPYC+HWdkj3qzmohcvgnaLe3/npzYj5E2VcQ+oF/csjf/V4iYY8EKg==
+From: Michael Auer <mick@yoxcu.de>
+To: Shunsuke Nagashima <shunsuke@nagashi.ma>
+Cc: Jeff Johnson <jjohnson@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-wireless@vger.kernel.org,
+	ath10k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	David Heidelberg <david@ixit.cz>,
+	James Prestwood <prestwoj@gmail.com>,
+	Conn O'Griofa <connogriofa@gmail.com>,
+	Tawheed Makhdoomi <_@tawheed.cc>,
+	Fabricio Akio <fabricioakio@gmail.com>,
+	Orel Fichman <orelmz@gmail.com>
+Subject: Re: [PATCH ath-next v2 0/2] wifi: ath10k: WCN3990 station fixes for failed connections
+Date: Thu, 10 Dec 2026 21:39:07 +0100
+Message-ID: <20261210203907.1747435-1-mick@yoxcu.de>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
+References: <20261209-ath10k-series-v1-send-v2-0-d46cc978b62e@nagashi.ma>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -72,35 +73,22 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Bob,
+Hi Shunsuke,
 
-Two comments below.
+I tested v2 on a OnePlus 6 (WCN3990, WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1)
+with both patches backported to a 7.1-rc1 based kernel.
 
-On December 8, 2026 7:12:10 PM GMT+00:00, Robert Beckett
-<bob.beckett@collabora.com> wrote:
+A connection attempt aborted before association now logs
+"down (never up)" after the vdev stop, a normal disconnect still takes
+the vdev down in ath10k_bss_disassoc() only, and Wi-Fi reconnects
+normally afterwards. No firmware crash and no failed WMI command.
 
-[ ... ]
+Tested-by: Michael Auer <mick@yoxcu.de> # OnePlus 6 (WCN3990)
 
-> +	/* mac80211 then does all encryption and decryption in software */
-> +	if (rtw_sw_crypto)
-> +		return -EOPNOTSUPP;
+The suspend numbers from my v1 test (modem asleep 77 % after an aborted
+connect instead of 0 %) should hold for v2 too, since the code is the
+same.
 
-As far as I can see, this leaves the firmware without the keys it
-needs for magic packet and payload pattern wake on an encrypted link.
-rtw_wow_fw_security_type() only sees keys uploaded to hardware, and
-the driver still arms both triggers. How would the firmware check the
-encrypted payload once rtw_wow_start() stops the HCI?
-
-[ ... ]
-
-> +module_param_named(sw_crypto, rtw_sw_crypto, bool, 0444);
-
-I see why you want a software crypto fallback for the MIC failures.
-I agree with Ping-Ke about dropping the module parameter. It would
-force software crypto on every rtw88 device on the system. A setting
-per device would let users enable the workaround where they need it.
-https://lore.kernel.org/r/3cc5135f8fb74dc19eb8ae648830516f@realtek.com/
-
-Best regards,
-Luka Gejak
+Michael
