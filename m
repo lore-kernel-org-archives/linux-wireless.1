@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919138;
-	b=d+PmRnsgtpMiF1f9FhmR+w5os7hdAUBPPJsTJgzn5ektDrRsf0K+dzfLfG5qzqNPavCF
-	 Qwp+Ba1cuTmcdXt8CQaQl9ugJZ8pxjw8D88VU7foTFxLBfX0f0G59NNusT/UkYHAkppFw
-	 iNd/LhAg6BgC1oYEw5JYXdGskUmLeelXlCUNDTihE6w+xtJcPnZiX/SmM4WpCm/weHxYt
-	 Y5zSlkESal/oVy12mc+tyUlqcPT2kquOqbMXp8AmNH/ZAdkpsfRQst5fVfvYwZDXkSnLv
-	 7v2ryX/S/bJrNtqSM9LH433ypuJlJAxmelTP1v6TZ/o1ryyknU2nsV47HCfiGe/73zw==
+	t=1796919139;
+	b=vu1oO4xvQ9/DXsl1Jv5kUnmu9j6kGtJwQ4yB5OasxHUKJn+DSaN+Pif4xyiHp08bKlyC
+	 27D70+Z9JVBcbJXfY0i9fBFrnV3MwMgdea3WZhjruhHRIbLnQ71qXHU5T/36ilVi92NQK
+	 15oCsXXTtDdpdFNNIHoPM6BC4noSJ96WntiobY9phQdtGaL2cy/A5SIxZc35h78dqFLNk
+	 SkUWsQvYJPvcjsj+R0pC1eDKd++3H1zPQRpu1anwljmPzDJ4sH1H3tiAXiPGuAKT0EQSs
+	 p5jxp8k4pZXmjp2Rmnt3y/jFW4AjfTU9fCKEX60gnQyUUOOgXCu4cXbqNq3XvQuOSvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919139;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W6nSZhm0sd0oDM+g4z0/H0TgNwDxvSWR2zAaIeIkshg=;
-	b=vUygcLdrF3kL5RsDJzF5EUfZ+tn9Mmc4RE56E4vaR6SRlaxaNzidCFKnZAwCtpqrCF22
-	 SLTicK0An7o3P+6OP1vMn6Lg/j/Dme1w3tGtuNxDYGTIXyxoB954VA+Gr+MsaDMbQqMAX
-	 SMV61FuK5vd7vuo6J+j72Dd2W1/hpBpaGJ/JxJQddQIKyN3VO76PFk4oZP+Tnlv7MvgPa
-	 KmLj8TRKFLv52cULvXO0sRJHA+pJ5vADnpmbohXH/vQ7eTqF0xAoQrqArmQ6BhYApv8TN
-	 Z+6J8sPxgUq8aLf9hZflK0wmkyL3RCj5YOOzergVTrtC9UItzx+23svI5NMurvpVx1A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ZzHhApbKTwTG1S5bV9foaGUmzd5DUAAZC8/AvN+jI5w=;
+	b=4rQjobvrN1OAIoLZtL4nEhdkBrF1bjMH1tLPVo3GP3eNEHUULFI6GkV0xQMFdFJdNhV/
+	 q/jZqPbCdhP+p7fVQJ8bFNxxQB8L1TWo/rsihO669u6D2UNEoKmp9iAnSgYWa2W+FQzKp
+	 FJraIJlPJSJ/fYfyyIe6ZfwkoJrmPiFYQxshqBICO0Mo+yFm5p8fxX+er0wbVgO3nZOI+
+	 OHz2pJqwUFDN2nkHQXam2gAVGz+EnCzqRN53p0SgNdnyjGC0SHh0n/UaKPQ/3D+6ZpKau
+	 04se+Bjd9+Z1b2EBnkTDqlKflc/suBsHN4Jr2pFJDQEK2pii2UKFl83s7BhqCMgfmHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qtn7V54I;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbEqWG80;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3597D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 161E7606A329
 	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 16:12:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3597D606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 161E7606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qtn7V54I
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so1666508f8f.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PbEqWG80
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1cb35093so6120195e9.0
         for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 08:12:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796919137; x=1797523937; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W6nSZhm0sd0oDM+g4z0/H0TgNwDxvSWR2zAaIeIkshg=;
-        b=Qtn7V54Ioi/f3tbGH31KceCK6HeWE4kJt/BGQN/3s/FwsBHHM9ITEfyeDU2G1Nc71n
-         ZIBKXdG43MarKrrAJwcE8Q1ut9l1L/MaEOXBzETrgr9Cmm9b9HNExIMppGbRqkYNS48w
-         9ba5sSNHz9rtnh173XfBdhsSL3SSHJwjSdNXAa5KjwYUwOxy+M9h+Lu202RMEbn6ObwY
-         vFoSxwtTLE/kKYxsKM77m1v3Ca3Zsmttiyl+Hf8R7Z0nmZ6AaautfDDcvZ6OtFirQbGH
-         BhRBnhanwuaz9e3pkXpvc744/2lzD+xiHp/AFDY5ubj17rEGFUKfIh+1mUI//SzPeAKw
-         sukQ==
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZzHhApbKTwTG1S5bV9foaGUmzd5DUAAZC8/AvN+jI5w=;
+        b=PbEqWG80qiENpny9+7iMi3EOfYGAYiz87qEFsLuH90/I9GJaCgz4g+i3cYYRCJm0IX
+         5abskJPI1SjjzqV5oBzoMu14m/NPKiEGfCIi80sdPQK1YQ1t/Es3C5I3DX2Z+m4tkCKc
+         /Sz3DRz3nsEr8JbYP13wg/fMwfxoRpycRN+NS8/GnUUa5kqhYjgp42j3kh7wuxV7ncfB
+         oeGi3pEkeK6IlBods9sGgWaA6Wm+gvK92VR3s60mR5xZWtM85RJ8obi0HvzrkmSRgHQa
+         Jm23DCzLoHqgaMhEiQkf/1AoGzF0H+xBK/h5qIV7BJQkgDZjX6KXo2BwG4OxieXD6yHY
+         4hLw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796919137; x=1797523937;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=W6nSZhm0sd0oDM+g4z0/H0TgNwDxvSWR2zAaIeIkshg=;
-        b=lP7T98Cw0oUWLqZFNHvP3fyRNHPpOvMng0Jh4hGgK7qwJsIowFqmvi66NkXoHHOnb1
-         1wfVHPGKOG6pMifrPLjbUMwPnqSqx0iOyRUy3eQrcpucnSAgNJyjKU/jajzznxVBe40x
-         G6C0vNOwMpSEcE0AiXLbJ5dXH8RHnLQ11okHLoBxN3BnW0NMDvrSkeDJmI1z3gr0+x7b
-         Fy8y6GS/xR6v0Kpx1+e8S36qymUUvgn60ceoN7aqdISZH/7Zd0v001U5mg6uvCPqegcT
-         jO27vp2eZbJyI2lymq210aPT87plWPadDeY175Jsj/4EK/3DSQDGkLKcy9iv8WFq8DHo
-         W84Q==
-X-Forwarded-Encrypted: i=1; AL+hErH/BqVcYM7+6vk+vDa6uETtA8m4CnW8uEx8FSehqIM08xxdfU+//9IiOQimFYAo6vmCMl6yia+kC7TdOmOiUQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6U4zL9HzDuCaYBbj4Xqk7jeTsuOyoXk5tyh6fih/XivSijAVr
-	Y8VgAGtLM6v4FVszEVbIhW7StX4yiywOHtuLORzAFyxt17hYF2FbnsFsiw2SjUMq
-X-Gm-Gg: AZFdTZdhXg6dGJI2+I/l/2rCKV4X0ryw7X4ngQ7U7mko9DRA58sqNjsO0Tn5sLDef4H
-	i88Waxg9ObZrh7v7dKZgPWXT8BkQGva6vJtSpMuyFikhM4HuV+yVi37RCi1JNI+J1qz6S4r/l22
-	IK+xO2NmHBzAVJ648P8gnOn1g9C9ja/B9N2Ud90zEspzbSVJ76Pslpdt3ajdrDNSpOr0FIz2og/
-	3QK5D+LlEkRDbdQtx7akpo7wWtRK2ttm9LM98sdkIXDAKd7UanWypzxqRghsFjts/5HwWRsRJ2n
-	ZkAjKOxIu9vDti3hog+QuS6LyO0feiyuVhP57QAyLjUa8JeEMjEq0xZ2u6jNdjoeGJ8aggPpcrG
-	yt4BJ250sX5Qldw0fJg/ehf7fPcVXRWwx0MkbOQFiPygDR9QfNCkKn5FcWkC9fD5DEnJzLh7JFy
-	Uy0GUSJb8oe8K0Uf1yH5GSXHAklkBBgZ0wjQRGqGLCWFyIhhylsJwlpPaexoj0kDNF0MVAs40XV
-	r+vQyrjCALBfzwOFcbwJYtPf9HfeUfNzSIYDwdnQa2RM0pTfAE6ijBAMC7ZhxLal7WZUYZ9atdJ
-	XaRdYOy+GdImpOaBhj9VkfllbGWfu/zxSmApQvgS4lXJZRO8Sa34xr5V
-X-Received: by 2002:a05:600c:699a:b0:4bc:1c3e:c345 with SMTP id 5b1f17b1804b1-4bc1c5d7632mr46122625e9.22.1796919136388;
-        Thu, 10 Dec 2026 08:12:16 -0800 (PST)
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZzHhApbKTwTG1S5bV9foaGUmzd5DUAAZC8/AvN+jI5w=;
+        b=H/I5EtYE5v9V/YdlvnFLQaMTxeMVBm8gaLqYijOymeV/Ub/AaSeuDD04qucc+wkg/Q
+         7LxgwY1Gm8ZomGCzApkvEFJT96TwFEsTE6c1AYdZCiamFtsP/INUeG9WiLSKQsU0Aq0q
+         fFFtTiF4Lkxa9cPTP4siDrrvum94KvESS9QBCBjkzaEy76cik7kZ6bVTSrSJbYqOhL7X
+         4JF6l7bHsjgAHOeKooACyq7Rgb8i8/Cf+wI+/KwWdXnmhOjNt+2LeLleZGLEPblfq1QX
+         4DlWML40GvWeZ5WyI7neDWaiW5yECmvbFUIWQexpyR5Nr5RBEB9yG2EKvfK28z4oXD3t
+         FHkA==
+X-Forwarded-Encrypted: i=1; AL+hErEEpvlyM/Enrrv2Jy247PGllsj7BWlhTcSehxylsXMmtMBQrv/X4HDF2moZvxQIObIPi15L+vIY0KA/C2Z+3Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9n09eS1ltPFI8ZU/hhexlZxYVHI8xeKfxAXp03PwHB66X35vMX
+	oFh9L9tXrtKct+RFs6LF4GfxKR1QbiZ75bZuT4fAEBvYp3uA1rYMyAon
+X-Gm-Gg: AZFdTZd5qtFMs+udZsvtEANkKcUvZuwIAVcf0am/+zHgKOxYByQvqwdrXFwGx3rFUUQ
+	1+fjP0sXAxgwnNy/f6saGjhMcJaPCRs2l4JXhnmWiU3m3iFEPnPUUQmH7U+/vGpk4SNXpIj2FeM
+	st9zcgmVoSfEQNNisCJsr8FT2z81Xi6LRK/9UziKWlOORVWX/c89w0eb0jZS2l1Im8wLlM6NIOJ
+	MrObSEoJONsQ9i1PDValgevOCbyDMGt+d6NqRnp13ycuMjGFnGZwgpU0TwqhbEEqd9VIQOCLmLi
+	WOnqZWr2iwsDnLtZsiqDqjI1NSHOnwchRWa2d0GttAiu3L4VL2/VoV7j4RJjRE0FhLbjAx+yut8
+	m390RlR/ljiLtmFLruvjlHXfhvhfU8E0jLBbsHLdnmBbce+BDHWuDOQYE6/JCvXerD47keGBNWz
+	hhDZd51SMb9RB1wuQSEZ7k4T0IkkQ4j+/XHrFI0gf9jF2pQghJP6SStNRHQGhS/xFRw/j60NtX3
+	nmUIKQ8sYp9IhBtneq307DB7J/53r9J3iUiDQIsn7zozr8Nz3DT8nBNShFNYk8m1mQOGI2c7O/K
+	KxR7h3rrabpEkp6GUpfBOkn3kGzfcswoYWo=
+X-Received: by 2002:a05:600c:3489:b0:4bb:d8f0:2088 with SMTP id 5b1f17b1804b1-4bc0ecc4d19mr110130875e9.4.1796919137400;
+        Thu, 10 Dec 2026 08:12:17 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4b7508sm59461645e9.8.2026.12.10.08.12.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4b7508sm59461645e9.8.2026.12.10.08.12.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:12:15 -0800 (PST)
+        Thu, 10 Dec 2026 08:12:16 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
@@ -90,10 +91,12 @@ Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
 	Shreyansh Khajanchi <hi@shreyan.sh>,
 	linux-wireless@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH rtw-next v5 0/9] wifi: rtl8xxxu: implement AP mode for 8188EU
-Date: Thu, 10 Dec 2026 17:12:05 +0100
-Message-ID: <20261210161214.3325378-1-mehmet.fide@gmail.com>
+Subject: [PATCH rtw-next v5 1/9] wifi: rtl8xxxu: move dynamic_tx_rpt_timing_counter from ra_info to priv
+Date: Thu, 10 Dec 2026 17:12:06 +0100
+Message-ID: <20261210161214.3325378-2-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261210161214.3325378-1-mehmet.fide@gmail.com>
+References: <20261210161214.3325378-1-mehmet.fide@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -106,85 +109,76 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+From: Georg Müller <georgmueller@gmx.net>
 
-This series makes the RTL8188EU usable as an access point. It carries
-Georg's RFC v4 [1], which he handed over [2], with Shreyansh's patch
-that enables AP mode [3] last, as Ping-Ke asked [4].
+dynamic_tx_rpt_timing_counter is not per mac_id, but used across all
+mac_ids.
 
-Tested on rtw-next with lockdep and kmemleak, with an RTL8188EU
-(7392:b811) as a WPA2 hostapd AP: ten stations pinged at once without
-loss, and none dropped in 30 minutes under TCP load. Patch 2 touches
-every chip: two RTL8192EU and an RTL8723BU behave as without the series.
+This is the same as it is handled in other upstream drivers [1][2] which
+support AP mode.
 
-Known limits: rtl8xxxu has no DIG, so the 8188e keeps its initial gain
-at 0x1e and loses received frames, in station mode too. A DIG for the
-8188e will follow as a separate series. On channel 11 the 8188e loses
-most frames, as a station too and without this series. A station in
-power save misses unicast frames in some runs, as it does with an
-RTL8192EU AP on rtw-next.
+This is a preparation for having one ra_info per mac_id. It does not
+change anything for station mode.
 
-Changes in v5:
-- PATCH instead of RFC; Mehmet took the series over from Georg
-- new 2: pass the station to update_rate_mask, report_rssi and fill_txdesc
-- 3: ra_info per station, own TX report item per station (Ping-Ke [5])
-- 3: group addressed data at 1 Mbit/s instead of the rate of mac id 0
-- 4: one rtl8xxxu_update_max_ra_report(), no mac id range check (Ping-Ke [6])
-- 5: no ra_info fallback for the security CAM index (Ping-Ke [7])
-- new 6: warn about an invalid TX report item 0 only in station mode
-- new 7 and 8: beacon queue and TBTT hold time of the 8188e
-- 9 is Shreyansh's patch instead of Georg's 4/5
-- lines wrapped at 80 columns
+[1] https://github.com/lwfinger/rtl8188eu/blob/master/hal/Hal8188ERateAdaptive.c#L248
+[2] https://github.com/lwfinger/rtl8188eu/blob/v5.2.2.4/hal8188erateadaptive.c#L285
 
-Changes in v4 (Georg):
-- add commit messages and missing Signed-off-by
-- allocate ra_info with devm_kcalloc() on the USB interface in probe
-- limit the TX report items to RTL8188E_MAX_MAC_ID_NUM
-- refuse stations whose mac id has no ra_info entry
-- add patch to set the macid in the TX descriptor; fall back to
-  ra_info[0] when macid is a security CAM index
+Signed-off-by: Georg Müller <georgmueller@gmx.net>
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
 
-Changes in v3 (Georg):
-- fix compile errors caused by testing on machine with older kernel
+Notes:
+    v5: no change
 
-Changes in v2 (Georg):
-- add patch to move dynamic_tx_rpt_timing_counter from ra_info to priv
-- convert ra_info to a dynamic array
-- update max report mac id after station add/remove
+ drivers/net/wireless/realtek/rtl8xxxu/8188e.c    | 8 ++++----
+ drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-[1] https://lore.kernel.org/linux-wireless/20261126105742.1086282-1-georgmueller@gmx.net/
-[2] https://lore.kernel.org/linux-wireless/03be9df5-43e3-48f6-98bb-27d7d7ba2074@gmx.net/
-[3] https://lore.kernel.org/linux-wireless/1381CC32-E73C-483E-8F64-27EDE6AE8E6E@shreyan.sh/
-[4] https://lore.kernel.org/linux-wireless/f8385f6638854ee58f9c7204208be49b@realtek.com/
-[5] https://lore.kernel.org/linux-wireless/f5fd26714d214ba2a5f32dd4b8178c8a@realtek.com/
-[6] https://lore.kernel.org/linux-wireless/1a3d251f7532436d852271707583e155@realtek.com/
-[7] https://lore.kernel.org/linux-wireless/c4de3be293ce44df8ef51a3af2291597@realtek.com/
-
-Georg Müller (4):
-  wifi: rtl8xxxu: move dynamic_tx_rpt_timing_counter from ra_info to
-    priv
-  wifi: rtl8xxxu: handle rate control per station for 8188e
-  wifi: rtl8xxxu: update max report mac id on station add / remove for
-    8188e chips
-  wifi: rtl8xxxu: set macid in TX descriptor for 8188e
-
-Mehmet Fide (4):
-  wifi: rtl8xxxu: pass the station to the rate and TX descriptor hooks
-  wifi: rtl8xxxu: warn about an invalid 8188e TX report only in station
-    mode
-  wifi: rtl8xxxu: keep the 8188e beacon in the queue
-  wifi: rtl8xxxu: use the vendor TBTT hold time on the 8188e
-
-Shreyansh Khajanchi (1):
-  wifi: rtl8xxxu: Enable AP mode for RTL8188EU
-
- drivers/net/wireless/realtek/rtl8xxxu/8188e.c | 170 +++++++++++-------
- drivers/net/wireless/realtek/rtl8xxxu/core.c  |  90 +++++++---
- .../net/wireless/realtek/rtl8xxxu/rtl8xxxu.h  |  35 ++--
- 3 files changed, 188 insertions(+), 107 deletions(-)
-
-
-base-commit: d366bccd01cdf2c712a046a55a75b3227b3ec298
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/8188e.c b/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
+index fea5aec9ced9..d6f50e72d2ce 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
+@@ -1550,14 +1550,14 @@ static void rtl8188e_rate_decision(struct rtl8xxxu_ra_info *ra)
+ 	}
+ 
+ 	if (ra->decision_rate == ra->pre_rate)
+-		ra->dynamic_tx_rpt_timing_counter++;
++		priv->dynamic_tx_rpt_timing_counter++;
+ 	else
+-		ra->dynamic_tx_rpt_timing_counter = 0;
++		priv->dynamic_tx_rpt_timing_counter = 0;
+ 
+-	if (ra->dynamic_tx_rpt_timing_counter >= 4) {
++	if (priv->dynamic_tx_rpt_timing_counter >= 4) {
+ 		/* Rate didn't change 4 times, extend RPT timing */
+ 		rtl8188e_set_tx_rpt_timing(ra, INCREASE_TIMING);
+-		ra->dynamic_tx_rpt_timing_counter = 0;
++		priv->dynamic_tx_rpt_timing_counter = 0;
+ 	}
+ 
+ 	ra->pre_rate = ra->decision_rate;
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+index 293cd5dfee84..5e228e505636 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
++++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+@@ -1757,7 +1757,6 @@ struct rtl8xxxu_ra_info {
+ 	u16 drop;
+ 	u16 rpt_time;
+ 	u16 pre_min_rpt_time;
+-	u8 dynamic_tx_rpt_timing_counter;
+ 	u8 ra_waiting_counter;
+ 	u8 ra_pending_counter;
+ 	u8 ra_drop_after_down;
+@@ -1926,7 +1925,8 @@ struct rtl8xxxu_priv {
+ 	struct rtl8xxxu_btcoex bt_coex;
+ 	struct rtl8xxxu_ra_report ra_report;
+ 	struct rtl8xxxu_cfo_tracking cfo_tracking;
+-	struct rtl8xxxu_ra_info ra_info;
++	struct rtl8xxxu_ra_info ra_info; /* 8188e specific */
++	u8 dynamic_tx_rpt_timing_counter; /* 8188e specific */
+ 
+ 	bool led_registered;
+ 	char led_name[32];
 -- 
 2.56.0
 
