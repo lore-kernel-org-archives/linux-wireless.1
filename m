@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796870158;
-	b=xEyC9qnhM3ysnSFEggCLO2DQ6jBSVE+zOxgxW2nKqScXOlplopVOP4DiLEveSckcullE
-	 8IoeSHjx01MUG1r+V3ELCpgkyk3aScx+TiC2HNJkNS85DELLyDHQUG3f8vZnHy/YHFN0J
-	 fG9JFyS7+BtPhuywmORkB0F8HFAvyKjyXPC80IFCfcBDfxRicUXmvuN7Le8vapJxHkHJt
-	 4kWEGCcd7QLWrQcV28TIOz4VVrOe75TEbi1ciQfpcm5vvFWNFqJDSry0qMjwJnLWmKnTA
-	 9EpF/0JOd3rbG4TAqC16cqbZkkheqrTv7gYV5RHNZr+ttVFMxGM8PezSNIAf1XJ0opg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870158;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=m2FeQ+RuMyvcWLWRdYfFAxyAh1FfbFiSZHTusRoESFU=;
-	b=Wk98rDN+FtCHDcmRwWgbW91P12HiagUuaaeW3TW5LPCf4lwss2UMPY/XuBygchLV9zQk
-	 eGXAvcc+B7nsp8RIvV6gl4OuRw1QzYXLrt8LNE6/5bFo0I4bEBbHeGxRpUbhpbUTqbRKT
-	 rQgeKP7t0MNxKsRaQ/XfrFI46XU9P4B3rY3GzihPzTfpGmZYf899Il9sIFymbQaFg3jGo
-	 fkIoTp2yoONSVX4MTQmRTMhznKcVuWR1n24C838nUEpWl4p5jnE820H4M3qPirDRIVMTA
-	 O4kzIIaoU5G94kpoPaMgsQrxFhH3QJMY/Xbn2tTgVarqyVaaQRtnief73vkwM6beIww==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpwC41ea;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7FF0606A32D;
-	Thu, 10 Dec 2026 02:35:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UpwC41ea
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796870158;
-	b=2QRHEwIfvEp/AZmDuIkYPqnmwSzCU9jJFSKYQPn21JRH/aKBh/IDrvXVxcDIPBqFoX5y
-	 dwIV+stQ+lE4KNtPWKdex8Ze0ZCJCrer1EmPZRB8v1GTh8jEE3lzaw0lpZ4HAVuv57nIC
-	 b923USNIgGAg/0bWH/HGvFR2CiQUTDYRgMgBzABh/lS0LbqIdqBobBaMTaTAWI0GJaw5p
-	 fAEASojYf1VZoUFVJ89AoLlwd9ngbmPlvsvMK6EzW2yiWWRkRfU6hrX3nf+SFK39CSZUe
-	 1470KaD3lriylkaZs/71Mq8i3JHu3GdDRf6ROIZWXcJzrNVhqbgWzZAdo7Vy+ktl5RQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796870158;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=m2FeQ+RuMyvcWLWRdYfFAxyAh1FfbFiSZHTusRoESFU=;
-	b=aqjIZ4tQx9EuO2zfPmD+Qbt6aNLkvJ3XXFggoDQzng4aE5u4CJ+/fA79Vcivnb4hmfOH
-	 181s3N4J6g7V1wiM9COQQ3fiaj9QrtIjamtBkRRY4Jl6tlRPDJPPnlZDaoBmJ0eiHCCCn
-	 LK2b4rgJy3DsIA71L5G8NCiyd0Li0mjIMmoRbWMhfzklKhKsnAxcVS6RaUNAa7BiGMG6H
-	 gElE10sYxAtGYVFryhKAZgtM6TPV29cKiX2rBQz2VxsLFoyb8M1QlPqASRBMaKIZ4OlzG
-	 9NK7QdE6I7yF0UdZL4ED6iAY9fXPY8rwkJ+CyDVf7RdUln75s/Fu7IQ3f0deVg7m8uw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796872539;
+	b=V1J7Tv/7NJ4SdjY9uQfjLTrRWHNoEluta+DIrMLbFdLIpFqd4dsivqsWF1mit28PkfWt
+	 KUQY0nDh4i5YvE1pF10kjhsbDUsR/UoovUSwz3OYHcQ2688yKZbvFR4H1s3ejtjMs1z9c
+	 MCQybti//iW24zsAyl0RHkSDgbUjfStyKWvEwMyqFjVfTWPr6hh3FZP1WjOOPeLJBkj7P
+	 ynaTbNLJhyyPzJu3FtGgiODEQo1mbRxRPbOFS30+O1o9aC9Tf4HDrP9ZtG7VcPUt1BSA8
+	 yBecdLOCKy+sC5LrEUXTS/MlP5TGiZ9KZat0tE4rSyG6HML9dCPtPPfdW/vrkpDn2sA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872539;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=XPG1825whBszr4cQH8cGhzHc0ACpPpLmzdOpoik/WGo=;
+	b=ODdYmrRs5DCdXQ2BbZaGiL0dg9i/emNSuBz1cY/tRT/5Ba1W2pTfqO+YikdyVvwPjY4a
+	 YTS33X3d9goKA++ab2P8zqfnq0SPXmYkP012EBO/pwhha8iklpaXQ9LVJ4YZdUKHlerwU
+	 zfVmDza1e/p498TwWwNKlUtNEop3A77Lke6n5PCUkYD9hZxg3PBcqE6JjFjzQKqtwgegb
+	 6v9MpIf2BJpFOn+bmFE++8oKnP9PeAdeXFuGDxY42i2fri9AwUDJATYOmgDBg+d44eURX
+	 pbyHnTwYeSLm4cyImc7BzB362dRqLbJIv/Z9W1EzfzP1Zc2kXYAAF/FonhqW6KXDPSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lnIYd4Z6;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 02E2E1F00A06;
-	Thu, 10 Dec 2026 02:35:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796870158;
-	bh=m2FeQ+RuMyvcWLWRdYfFAxyAh1FfbFiSZHTusRoESFU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=UpwC41eaDdrozVxjdqTecsBdI+MFr3/WKi8zshbmWWc05A4p7cnwGHTRud3+A+tDJ
-	 pbLlvc1vcLVj3Qq281Tm8YoVoeEp9a0g26nwClD6u9eDg6f8c0S3Uomum/NRA/JM3E
-	 9rRx+C1ri789ga5QDMA95eliI/aDJL0FbmJCKfhSUEVM5BMPmnUA4YZAODZz2Kb/3i
-	 mmtwi1CE9S6aAN+UihwaawLJ1vmTiDIVa3Y5jqRYynYnLVfMzZGlQAz80xvXhD5ngD
-	 XiRUZw9E3ME0EDVfjZHlwUGybZtjP1Y1CtlOch3CFdqW5OFlBh9RpOAJWcXxCQx3UE
-	 iGuaIaeBVc1ng==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 82EFC51D2C;
-	Thu, 10 Dec 2026 02:35:57 +0000 (UTC)
-From: Jaroslav Hejtmanek via B4 Relay <devnull+hejtmanek.jaroslav.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 02:35:58 +0000
-Subject: [PATCH 2/2] wifi: mt76: mt7925: fix endianness and bounds check in
- CLC BE control rules
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5398A606A31A
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 03:15:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5398A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lnIYd4Z6
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BA3FXmH43284609, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796872533; bh=XPG1825whBszr4cQH8cGhzHc0ACpPpLmzdOpoik/WGo=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=lnIYd4Z6h1nh0rgL3HSArNAafjalouRhyiRM8zLInFqI4Vsv9bSDVxPChasEDq1Ot
+	 CFDCklR1We1Nmn52uCqUEJ2bYyrcUZ0fhdOKLoXzEHb8myC2bkKSly0O3suQatV6NA
+	 /OMZ91AfLJSafyC5ZsDw8D4qdxoAu691jaBao5Jt/N5e2lHshEeBp0QguEruurhXVy
+	 CiCZMiCK9T2U0aKrhy/wRa9dng82eGgAzCRvo7rlzZMts1LyTWOBSif/Hy+LOoUYPV
+	 8gQJcHB9LBWI41SK/DQ/0toNryi/9/Dvy7kxzWJ0k2Bq6lFkSYXhE4YiSrqmXGkUe0
+	 /Rmac/AiP7T9A==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BA3FXmH43284609
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 10 Dec 2026 11:15:33 +0800
+Received: from RTKEXHMBS03.realtek.com.tw (10.21.1.53) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 10 Dec 2026 11:15:01 +0800
+Received: from RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01]) by
+ RTKEXHMBS03.realtek.com.tw ([fe80::1920:edfe:5bbf:bb01%9]) with mapi id
+ 15.02.2562.056; Thu, 10 Dec 2026 11:15:01 +0800
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>, Ping-Ke Shih
+	<pkshih@realtek.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: RE: [PATCH rtw-next v4 2/3] wifi: rtw89: share HE and EHT
+ capabilities with P2P interfaces
+Thread-Topic: [PATCH rtw-next v4 2/3] wifi: rtw89: share HE and EHT
+ capabilities with P2P interfaces
+Thread-Index: AQHdh/Hv356wELN2cE6+7bMvWDRp6LdVmTAQ
+Date: Thu, 10 Dec 2026 03:14:59 +0000
+Message-ID: <e19591c932e04ce4bc1c534c28189024@realtek.com>
+References: <20261209152812.61713-1-pepe.schlehofer@gmail.com>
+ <20261209152812.61713-3-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261209152812.61713-3-pepe.schlehofer@gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,100 +83,60 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-mt7925-clc-big-endian-v1-2-a902b472a7e3@gmail.com>
-References: <20261210-mt7925-clc-big-endian-v1-0-a902b472a7e3@gmail.com>
-In-Reply-To: <20261210-mt7925-clc-big-endian-v1-0-a902b472a7e3@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
- stable@vger.kernel.org, Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796870156; l=2651;
- i=hejtmanek.jaroslav@gmail.com; s=20261210; h=from:subject:message-id;
- bh=hczK0PRq/gfF42Q/w4/mnYfXI0GkJYbman1xWupoSik=;
- b=wqD1PcbE+Syij+Z/21m8lKXn6cH9xJYBYKqY+DD3XYb2w6rxxB07tQ7ecjGe4xakpHn6nXjJQ
- M1AC+/xJCiQBrVioy0h3dD5b/0QwAtUJ5w9LzcESAzSLvbl9rbfeQgJ
-X-Developer-Key: i=hejtmanek.jaroslav@gmail.com; a=ed25519;
- pk=p5rgPvgeYNAAuw2frvX16o5zGFzK0FTdr5b0dpzabxs=
-X-Endpoint-Received: by B4 Relay for hejtmanek.jaroslav@gmail.com/20261210
- with auth_id=1819
-X-Original-From: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
-Reply-To: hejtmanek.jaroslav@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
+Josef Schlehofer <pepe.schlehofer@gmail.com> wrote:
+>=20
+> rtw89 registers its HE and EHT capabilities for station and AP
+> interfaces only, so mac80211 finds none for a P2P client or a P2P GO.
+> A station that joins a P2P GO is then handled as a station without HE.
+> A GO on 5 GHz sent to an HE phone at HT rates.
+>=20
+> Let a P2P client use the station capabilities and a P2P GO the AP
+> capabilities.
+>=20
+> Suggested-by: Zong-Zhe Yang <kevin_yang@realtek.com>
+> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+> ---
+>  drivers/net/wireless/realtek/rtw89/core.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/net/wireless/realtek/rtw89/core.c
+> b/drivers/net/wireless/realtek/rtw89/core.c
+> index 2ea4dec5e9e..edd350b8a21 100644
+> --- a/drivers/net/wireless/realtek/rtw89/core.c
+> +++ b/drivers/net/wireless/realtek/rtw89/core.c
+> @@ -6461,9 +6461,16 @@ static int rtw89_init_he_eht_cap(struct rtw89_dev
+> *rtwdev,
+>                 return -ENOMEM;
+>=20
+>         for (iftype =3D 0; iftype < NUM_NL80211_IFTYPES; iftype++) {
+> +               u16 types_mask;
+> +
+>                 switch (iftype) {
+>                 case NL80211_IFTYPE_STATION:
+> +                       types_mask =3D BIT(NL80211_IFTYPE_STATION) |
+> +
+> BIT(NL80211_IFTYPE_P2P_CLIENT);
+> +                       break;
+>                 case NL80211_IFTYPE_AP:
+> +                       types_mask =3D BIT(NL80211_IFTYPE_AP) |
+> +                                    BIT(NL80211_IFTYPE_P2P_GO);
+>                         break;
+>                 default:
+>                         continue;
+> @@ -6474,7 +6481,7 @@ static int rtw89_init_he_eht_cap(struct rtw89_dev
+> *rtwdev,
+>                         break;
+>                 }
+>=20
+> -               iftype_data[idx].types_mask =3D BIT(iftype);
+> +               iftype_data[idx].types_mask =3D types_mask;
+>=20
+>                 rtw89_init_he_cap(rtwdev, band, iftype,
+> &iftype_data[idx]);
+>                 rtw89_init_eht_cap(rtwdev, band, iftype,
+> &iftype_data[idx]);
+> --
+> 2.54.0 (Apple Git-157)
 
-struct mt7925_clc_rule_v2 stores its terminator flag in little-endian byte
-order inside the firmware CLC blob, but declared flag as a native u32 and
-tested it directly with BIT(0) in an unbounded while (1) loop inside
-mt7925_regd_be_ctrl().
-
-On big-endian hosts, a little-endian flag value of 1 (01 00 00 00) is read
-as 0x01000000, so BIT(0) is never set and the loop walks past the end of
-the allocated CLC buffer until an accidental alpha2 match or memory fault.
-
-Annotate struct mt7925_clc_rule_v2::flag as __le32, convert it with
-le32_to_cpu(), and bound the iteration against le32_to_cpu(clc->len) as
-already done in mt7925_regd_query_regdb().
-
-Fixes: f0317215b367 ("wifi: mt76: mt7925: add EHT control support based on the CLC data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
----
- drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h | 2 +-
- drivers/net/wireless/mediatek/mt76/mt7925/regd.c   | 7 ++++---
- 2 files changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-index 030f8e4..9811da8 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-@@ -179,7 +179,7 @@ enum {
- };
- 
- struct mt7925_clc_rule_v2 {
--	u32 flag;
-+	__le32 flag;
- 	u8 alpha2[2];
- 	u8 rsv[10];
- } __packed;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/regd.c b/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
-index 57f1736..4c18f43 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
-@@ -34,7 +34,7 @@ void mt7925_regd_be_ctrl(struct mt792x_dev *dev, u8 *alpha2)
- 	struct mt7925_clc *clc;
- 	bool old = dev->has_eht, new = true;
- 	u32 mtcl_conf = mt792x_acpi_get_mtcl_conf(&dev->phy, alpha2);
--	u8 *pos;
-+	u8 *pos, *last_pos;
- 
- 	if (mtcl_conf != MT792X_ACPI_MTCL_INVALID &&
- 	    (((mtcl_conf >> 4) & 0x3) == 0)) {
-@@ -47,8 +47,9 @@ void mt7925_regd_be_ctrl(struct mt792x_dev *dev, u8 *alpha2)
- 
- 	clc = (struct mt7925_clc *)phy->clc[MT792x_CLC_BE_CTRL];
- 	pos = clc->data;
-+	last_pos = pos + le32_to_cpu(clc->len) - sizeof(*clc);
- 
--	while (1) {
-+	while (pos + sizeof(*rule) <= last_pos) {
- 		rule = (struct mt7925_clc_rule_v2 *)pos;
- 
- 		if (rule->alpha2[0] == alpha2[0] &&
-@@ -58,7 +59,7 @@ void mt7925_regd_be_ctrl(struct mt792x_dev *dev, u8 *alpha2)
- 		}
- 
- 		/* Check the last one */
--		if (rule->flag & BIT(0))
-+		if (le32_to_cpu(rule->flag) & BIT(0))
- 			break;
- 
- 		pos += sizeof(*rule);
-
--- 
-2.56.1
-
-
+Looks good to me.
