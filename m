@@ -1,52 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915326;
-	b=qMwzWLlymKLWwaifEt/t5UCmhiMsSQBae90rzXEQ5bMLsL6LBxClxSfsqXcUrltKdVxo
-	 vIyjo/WHR4Am2N/eSYnaRt3vJobiJq4jwmlwkvwXXLg1D36ksmMsmC3w0uykkm9Cm4sYR
-	 W/ZeUfEiTPtof5cUeS17MjaGtfozD/CJr+rWym13JIBBzVnj2M82REB1F7+/Toe2G26pD
-	 MoqZn0KgCN8wXQ9GOXgpVdBtpf+CDZ7nADbCQV7w8KbDJnUWGbX/2u13qVjl16widaPLJ
-	 71QcWEmiiWI6L+sBqj8nNIJHFHC7mOkM5xxHudoWVRTvSY3QEkul+s+lTOuRAtqiunQ==
+	t=1796915841;
+	b=xGouo3Ozh3z1OuZqxALQgEzzLQJd8w6xCkCVQeSxG/J5PX0EKM/OQqUJtFOpKYc9SpRZ
+	 2oYfDXqZ5iDC69aPpJrtEG7sDQ4fticCTjbfLaMNPw/BjDfd74NoyHYBF+F9uZhqzk1vN
+	 7nEX4eVACYs+fVC55wp6yKOHU/k75pdOHX2DEPTlYzmcoL7N2DcYccdz2jw/DsHXsXxhX
+	 vurpOT8IBbQDBuxNW4SWkOpaCeJ5ouM21kNwPosAM9n1GoEP4TUGACNO1NbbOMwJWMC5j
+	 1nPv2bqBgM1sY9IQd2Td/oRjUb/nx6bYt73fuKdA25hhYyx6a3Z+VLdFaKKzaqqgUXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915326;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
-	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
-	 In-Reply-To:References;
-	bh=zKUlIdSECd6JQq/rZORPVavzHr3U5o/cU1V9xlN+TYw=;
-	b=RMofFlMuiPw1sBOaizbPNlSv4I2N3MoBJHZb9V9G+vpkySQyKe7wvIpRTBcZRJfe2a/5
-	 iUfuK2uO5RmL3t8pAnCBNY7Rr1HMr5HGVOVvCZStIXXT1ebg13eabrPZpx8MT6u8BRCej
-	 weJLSG7W7nSrxzVW0Z8H9fQhsUiBvzXG+1PHsSCezBVKQyhCjiLyC1hjPuOSEAQx5/hmm
-	 crnlo2DcBSuMKSHdht6s/gJvL0eRdTkZUumh68A9ktGLBWwVtKy3SQvojmjqWkG42oQVo
-	 5+ItLJk6mI4qv6CW9GA07gdNhE8nPbNGDvd7fshpMSQc49M9zn3CE6Kak7REzR0bdCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915841;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=GFq8rGGz0tt7VmBahPQuELiiJUylxmP9Zl+6XBDiPzQ=;
+	b=qxb8v8HUoI8TmpGrPbG2teAh2ftG7GI2b8CbM9DMgrQz8pgtSD2O7s5b6oxXzD5Srp2k
+	 XJsduEITB+nkRasoALTI7cCebLEsxavQ48+9jd/G0ZCOQOBiQVasf2pIDT1f3x7V+E2nb
+	 CyQJtfDHfbiU8uWnauRAshU+/EJJncWWHEC6KcpjguLtDqfwE37MFNhvqMaWrtu0ZNEZE
+	 ReUVbsJ4RJvnPMV7SvZqmnDMc1i2T8uxZ73h10PZaEQa45yclBY/H5B99Dgjz+Ksi8+xb
+	 zhDc7b+KGdTAE8fLmrhggvDQB5UhjR8Obr75WWmoAliXw7psFUs8ICkrp5eOAKO076A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="F26LM/0O";
-	arc=none smtp.remote-ip=95.215.58.166
-Received: from mta1.migadu.com (out-166.mta1.migadu.com [95.215.58.166])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=eWZs9bIY;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19CC0606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 15:08:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19CC0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BFE606A31D;
+	Thu, 10 Dec 2026 15:17:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F26LM/0O
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zKUlIdSECd6JQq/rZORPVavzHr3U5o/cU1V9xlN+TYw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796915324; v=1; x=1797520124;
- b=F26LM/0O0ckrmKv3sR9s5Gf47ohPBC1vj5mmKGgwyAxhcK8za+qWBkUtXlVUJoOUdOZovOZF
- b1cav5MUzK1hjisYbu7Qu0BmMQ2ZvppxLQ4eU4WvlIb8IngnAY/phQMuCz5VbOHFYhndGJedvQH
- QD1c7MtHQbBF/INvFE+0vg+Q=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6ae50b4c864df854;
-	Thu, 10 Dec 2026 15:08:43 +0000
-X-Mizu-Trace-ID: 6ae50b4c864df854
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=eWZs9bIY
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7079acaea;
+	Thu, 10 Dec 2026 23:17:16 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: linville@tuxdriver.com
+Cc: hs4233@mail.mn-solutions.de,
+	linux-wireless@vger.kernel.org,
+	libertas-dev@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: libertas: Fix potential stale mesh pointer after registration failure
+Date: Thu, 10 Dec 2026 23:17:15 +0800
+Message-ID: <20261210151715.428784-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -56,35 +55,43 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:08:43 +0000
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-From: "Luka Gejak" <luka.gejak@linux.dev>
-Message-ID: <1ea24a80089b29814aee0440112536ab3bcbe0c4@linux.dev>
-TLS-Required: No
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: Print the logical efuse map for
- all chips
-To: "Bitterblue Smith" <rtl8821cerfe2@gmail.com>,
- linux-wireless@vger.kernel.org
-Cc: "Ping-Ke Shih" <pkshih@realtek.com>
-In-Reply-To: <d53b0340-23ad-4085-981e-cc9c86105223@gmail.com>
-References: <d53b0340-23ad-4085-981e-cc9c86105223@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26087b42c03a1kunm01f781999a556
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHUxPVkNLGk4eSU9OGh5LTlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=eWZs9bIYWiPzGzEVs89c01apKEL8K+NbPfoFItK8pcPuVgnpLt6rQzOm91DX/35rjsaCORDkcveVVBUSAJJT29roVfbhqWDCY5Bws/O3PVJgzvuTxE5uO3BUTsMz83tk1TdBjyowP2oW22wD7ovFt7z8A2PgK2YnXA9Faguy1yw=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=GFq8rGGz0tt7VmBahPQuELiiJUylxmP9Zl+6XBDiPzQ=;
+	h=date:mime-version:subject:message-id:from;
 
-December 7, 2026 at 5:47 PM, "Bitterblue Smith" <rtl8821cerfe2@gmail.com>=
- wrote:
->=20
->=20Sometimes it's useful to see the raw bytes of the logical efuse map.
->=20
->=20Some of the chips already have prints for this. Move them to a centra=
-l
-> location in rtw_dump_logical_efuse_map().
->=20
->=20Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-> ---
+Mesh setup publishes mesh_dev before registering it. If registration
+fails, the error path frees the device without clearing that pointer,
+so subsequent mesh removal can access the freed device.
 
-Looks good to me,
+Clear mesh_dev when unwinding a failed registration.
 
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+This issue was found by our static analysis tool under development.
 
-Best regards,
-Luka Gejak
+Fixes: 78523daa86cf ("[PATCH] libertas: single out mesh code")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/net/wireless/marvell/libertas/mesh.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/net/wireless/marvell/libertas/mesh.c b/drivers/net/wireless/marvell/libertas/mesh.c
+index fced7485d015..f3da149ebcc9 100644
+--- a/drivers/net/wireless/marvell/libertas/mesh.c
++++ b/drivers/net/wireless/marvell/libertas/mesh.c
+@@ -1034,6 +1034,7 @@ static int lbs_add_mesh(struct lbs_private *priv)
+ 	goto done;
+ 
+ err_free_netdev:
++	priv->mesh_dev = NULL;
+ 	free_netdev(mesh_dev);
+ 
+ err_free_wdev:
+
+base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
