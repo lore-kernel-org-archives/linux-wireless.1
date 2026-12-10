@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925852;
-	b=XKQD19ZOVN88LGfjBt3dEVpgpUGl4ZzOe06rD+V2cLqQtRMmAbaCa7inLoY1oRyMXJod
-	 Xk0wAKoq2Zdizn73NqyIjDR6B/QuB4TqFW3O4KMxTPLiqyaflCA70i1AEBABBEijBGJA5
-	 6RgLuPGZ8TXS7iguZEiHoQz7SY67ySTWnv5CeQbZEN0aXrcTvLAAcocLdqfw9JUBVrGk1
-	 VjiKxhdVZtrS5fsI1Hzk0WhO6XFp2fQi8y13REnq4u3Ic6WYv6RP/mtlF9Cup6G2UyDYe
-	 lqEMqaTApwX8eb1FBvLCYgKxmnv90jVgrP1uoD5AG7mALIHgfGs5t23FRFAXWJ3L0fw==
+	t=1796925847;
+	b=DrvqFnya/yK+3pge5Rmxpbcpsalvy63xN4wUcI4PKbajmp7UGKeE/nDxWezEN36nZ7bm
+	 txggqPQjmdChSGO9cJAfl2MDeX53L8l9imq4YCEIkEiLCs8RMhIhnBFFFEuJcOePYZGkT
+	 YTvKyzZWOoDUsJW8ptf6/GEM9zCs1Ol7YL2AuHR3gm7GlQA/y89gTzQEzGJ3oBoZuW+4K
+	 fvAUb+LKgTt6GNma0KkWlOKrAZICOsSa+b/qZlWguvVH8E5LAo/Y5vWqHm39REdM8WKgf
+	 1llnNt/kK2UG1e0uzxTYdChIOJEH8JGlVxDezU0o2FYMLnHRjeuX9MLNmC8ZFAtwpmg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925847;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w/ED2kBKtHUKlg1PcAeqL82RZDWKqXPpOsezjFPQJbA=;
-	b=Ns+WpfvvGw1KpMSymlYJtqf28yIxjTsTvSdo2i7SUsQGeBmjEZ/6bBYP5ABX7ZrbIFDr
-	 9+6flu1W0YYvxtUH1ck7R9Uqgm9QtNvAvio8YCRjmTK8+06KZcSAfQP/e2GG4DggqiN7w
-	 mSv8EWJ9TfwxKWcWoHKCOMjlOQHQ1VtRg9l5uWxqeHiphuS1CwWyvCj2GF0Fiai/Y0IIU
-	 zHeAjG0xy1yJc8abFQ7HoKHMPZIBlMFjU3MWfBjJrDwR+l060yiDNWiC40AGtJdY8J+Ur
-	 4euTOuW7F86/2x3HhoRys6j1BHGCnfP2u+eLxj+L96vN4M/S0KMwrTlEYmrC6C7Ue3A==
+	bh=nvYL1mTnSJJqTTBWnrQ1SXiVP5PeQxjrO5XA8qJqSL4=;
+	b=Y0nKN1P7blP3+KJhwJg04hLktxag/jEtrf2xepNry4lWO0iUuB4BdoNQrfh4rTsINAzX
+	 h4GYVK5EO96LC5mPYFQfGXO0rx19+Y1OMKprABs+TKYNfV/ut1jIMIqFQZnzx48vS9Bfa
+	 HF6MUL3Ci73cuosop7PmKfPRzhGYJkgax4Rj0368PO2DYM77bKFKvmhL4dd2yYbudeOJP
+	 qyLZlZgVEVbJyJPjYpQDlKCk+4y+IAOGT7JgFrLh2XSw6/nNxOZ2gT0bAgNsabfEdpNdQ
+	 QSZi6LEvOA9atMVR8ze8X5I19/pOW8Bsxu9mC2KY3cIJG7svvTS3cCCLd8wgG9g23uA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kt8vvP1v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5WVbgGY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70FB606A334;
-	Thu, 10 Dec 2026 18:04:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8246606A325
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 18:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kt8vvP1v
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T5WVbgGY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925851;
-	b=A1RVukdPw/mCjtNgNMpaqAKOhvjFIivUOvBLoAk7NJgMTtgJdBjh3zHrAoMdPIi+9oy/
-	 /mGMCUf2tAjGxdSsxDMuRVDBc3eaMZpsgSYx4//MW17H3wpfA/VMg5GTzqjY3Md81DUIs
-	 Orv8NSpL49Ccd04cTWyaxK7OunvN4OC0SsrjFDFk0XMCuwjXkI6/qZAB3R8A9ZU2aJ8p5
-	 v2RhTQo5Rb2I6vT2rttCfwaUMpgmTD0ol6xeBpXxVieybo61No8GEcb2WGE0v55PQkzBK
-	 cTfHQ2lrqfqURfQgJ/FYcj4rsbQwD62txGZFHWpD6E3yNhz+B2OPz3C+1LD59cPLL2g==
+	t=1796925846;
+	b=pDU6D8oGwM2VpX0Djq29LO3NfBWAbXKzbe/XarpTF0uh0faX/V3cWboXFhV3XXrxEoYu
+	 HTHqHKHCrxKdHiY1gXUZb1x+hgwp6v1/BliEaSoplSYd8wJjBOQMu/Xl7BQIFAo7FAC4C
+	 CBF3+WnuvPpoUny2Zfo83W71mQSaMuBdHqiXqJ10DEZ5QdKLC3qcvFgC9bJ9sBWQ6gi8p
+	 eAsC1UI6PrhKJaK0gHskk1uplT+YBoy5ZfY9117V0XSfJbWwaeSIlZmLOAJMnqzJ8NjKd
+	 3iftIA2LgGd/6jy37+ie0C7xxctfKBsLZoHQ3HqLTO338HYnqgGkgXlID0PR3PLlfrA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925851;
+	c=relaxed/relaxed; t=1796925846;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=w/ED2kBKtHUKlg1PcAeqL82RZDWKqXPpOsezjFPQJbA=;
-	b=knCvUNApjijNCnobXFojADQN8dlMaB7FQX50zNTbGnGRqCGuBMnddDUum+UwUxZQ9T6p
-	 tYedH/IQV7L49yyMG5mGHvts77A5GbOUnxQfYFI7YYqR+1QMJ57WWIQuSCvp3yg4DXKnX
-	 lLQmREIZnPxVW8KuEioOI8RhgL7iZYBuCy2eJWef6ubSDahyc83eHLKmzqT1Et5dEjwdg
-	 ksT5GRLEb/gC0pjx4LJhqXdooQh73Jfioco5X38rKxiuaz+JTX4ZuOUJtvrtA5lVhy6YC
-	 o2XFVLjyPQ4AtqBLYdF/RyuobLDYttzOF+mb1VWCscvPpAQjjbsVW0kcyHenYk9+V/g==
+	bh=nvYL1mTnSJJqTTBWnrQ1SXiVP5PeQxjrO5XA8qJqSL4=;
+	b=ytnBx0ZYmHGdWsg7aFSCocPonLm0+1xG6nwVlaT5mU80P3HH8MuS5ZVYZxF4LzVwz5FG
+	 XqANYC8Dx6dfbVJwnLlo0HpFeUq8yUdwKd4i1zyJnnMtpglEosXbvMXU9D64jx+uZK6dQ
+	 9EXStMmB8ziJXYEBbPchP5atEpKo+dqABtGu4XwrCXuo28YPYaZ3VfqqgvYwUjbgZMY62
+	 oBrGfc4mf7obakQ8v9Mw+aB9Qk2in7WTSpzufEcw4wGcY6XNZK1cIzf5OZC4/W7B8+z7x
+	 tu4FwfOrEhL5AGrHqMoOFC+E8H5cCxvmSPMadpYniTto8Ho/PWGIhVpL6eE5c5ha7GA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0B76F1F00936;
-	Thu, 10 Dec 2026 18:04:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A0F9F1F00A06;
+	Thu, 10 Dec 2026 18:04:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925851;
-	bh=w/ED2kBKtHUKlg1PcAeqL82RZDWKqXPpOsezjFPQJbA=;
+	s=k20260515; t=1796925846;
+	bh=nvYL1mTnSJJqTTBWnrQ1SXiVP5PeQxjrO5XA8qJqSL4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Kt8vvP1vTJujqttkeeUIr/QZo230P4CIT6gDLcsTDcsErhS8iKEUTrwXN/OwgZZbx
-	 +84w4aGR9+ciAnU0+ESCgETy5fUsMoJugf5DY2hBB8rUtqXDrUx3LQalHDk5ABzpE7
-	 zsQrU2n9880lHmD4gC9Zv14ag00ARbRtnCFhzclR3a39Dcj416pts4HnBNo0Tn2lFx
-	 yT5sm+Taqhb9SoUeroVGPXQNrN/tl4Q+JkgLO8ipgd/u8HEKVcOHL2qFK/lKLeloCG
-	 feR6qKFPO6cHQ9VCWipPoudRGx6L7ocRKAUG0K+qpU8c+uwpcMpdydH5JsqdK+biOd
-	 wEN/1fv3yvcmw==
+	b=T5WVbgGYzpRuzDwqliodhQbhZMoQ2bFHyU9O6NehkayZCIjBrKtQKAWSK7BofyNLE
+	 kuBzRZhrwOwwcd9N0rm8a82TdzFrBC2HK67mz6K9wMYIdg36BTMEW62dLpp0rQWQBm
+	 S9hxgZoo8mQz9zQnWEmHpOZw72QfWqGisGgzzL0XqATPgOlJBsaFrh0+dDignCCq0L
+	 PlywLR2w/ohYaKsB7TUvWE2mUBTsM/RHi8cXwqaTYnysF3NC8BCBhY/uDtIwyWAaTF
+	 RHgTTLy9XdYqEQAxHKpwmXGoiattbd+WrFuzZe+4jOHzL9swTGXn7u4w+bOcRfwDat
+	 55rieV1bmQ5ng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9107852245;
-	Thu, 10 Dec 2026 18:04:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 2C15B52235;
+	Thu, 10 Dec 2026 18:04:05 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:04:10 -0600
-Subject: [PATCH RFC ath-next 1/3] dt-bindings: net: wireless: ath12k: allow
- ieee80211-freq-limit
+Date: Thu, 10 Dec 2026 12:04:05 -0600
+Subject: [PATCH ath-next 1/4] wifi: ath12k: send no WMI command before the
+ firmware is ready
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,24 +84,27 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-ath12k-of-freq-limit-v1-1-c20839fbc8f5@gmail.com>
-References: <20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com>
-In-Reply-To: <20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com>
+Message-Id: <20261210-b4-ath12k-recovery-ce-rings-v1-1-013c29fd2719@gmail.com>
+References: <20261210-b4-ath12k-recovery-ce-rings-v1-0-013c29fd2719@gmail.com>
+In-Reply-To: <20261210-b4-ath12k-recovery-ce-rings-v1-0-013c29fd2719@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
  Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
- devicetree@vger.kernel.org, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ Jose Ignacio Tornos Martinez <jtornosm@redhat.com>, 
+ Runyu Xiao <runyu.xiao@seu.edu.cn>, 
+ P Praneesh <praneesh.p@oss.qualcomm.com>, 
+ Sriram R <sriram.ramachandran@oss.qualcomm.com>, 
+ Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>, 
+ Kalle Valo <kvalo@kernel.org>, linux-wireless@vger.kernel.org, 
+ ath12k@lists.infradead.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925849; l=3091;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925844; l=4807;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=nolxtEHcTWMUFSnHxZayWK2g9p5BewwzB66NjzGnpRI=;
- b=GmY3QYj4K3YEXWRAV1ff+XPlVvZoCm8dVDHQnTviprqUhP6f0JFf8FDAZNa79T4RMt2A1wcq6
- v64fsjZ1HiLDjWCHZZywI+YmcwS2dAYk9vgv5dHLOuQKGbKZHpZAnB2
+ bh=XhUWuEIEUI7o5WWGS1v0CgxhZiOkYhH4YfKET7LDxHY=;
+ b=Od+mC9lQ8qk03wbBfUMgihAs7qsySdOdmk43QzyKxcB7+ZQltzIs5hyBk4QDC4u0MXnBosSWV
+ EpZDotKvi5tDvC+RM6+FB/yNmayIrA8WcFLWMlWPRBw9+BtpqInH6Hb
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
@@ -112,97 +115,117 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Griffin <christophergriffin05@gmail.com>
 
-The ath12k bindings do not reference ieee80211.yaml, so the wifi node
-of an ath12k device cannot carry the common ieee80211-freq-limit
-property. The bindings of ath9k, ath10k, ath11k and mt76 allow it.
+When the firmware crashes, the driver loads it again and sets it up
+in ath12k_core_reconfigure_on_crash(). mac80211 learns of the restart
+only after that, when ath12k_core_restart() calls
+ieee80211_restart_hw(). Until then it keeps calling into the driver,
+and nothing holds back the WMI commands of those calls. On an AP
+hostapd is enough to send some: with bss_load_update_period set it
+reads the channel survey and updates the beacon of each BSS every few
+seconds.
 
-The property is needed where the firmware and the board data of a
-device announce more spectrum than its front end serves. The case at
-hand is an IPQ5332 access point with two QCN9274 cards. One of them is
-wired for 2.4 GHz only, and its board data announces 2.4, 5 and 6 GHz.
+Two failures were seen on QCN9274. In the first the command is sent
+while the HAL memory is freed and allocated again, through the CE
+ring of the WMI pipe, which still points into the freed block:
 
-Reference ieee80211.yaml and allow the property in the three ath12k
-bindings. The next patch makes the driver read it.
+ Unable to handle kernel paging request at virtual address ffffffc08271510c
+ pc : ath12k_hal_srng_access_begin+0x8/0x30 [ath12k]
+ lr : ath12k_ce_send+0x10c/0x300 [ath12k]
+ Call trace:
+  ath12k_hal_srng_access_begin+0x8/0x30 [ath12k] (P)
+  ath12k_htc_send+0x178/0x420 [ath12k]
+  ath12k_wmi_cmd_send+0x2c/0x184 [ath12k]
+  ath12k_wmi_pdev_bss_chan_info_request+0x6c/0x100 [ath12k]
+  ath12k_mac_op_get_survey+0x200/0x264 [ath12k]
+  ieee80211_dump_survey+0x38/0x5c [mac80211]
+  nl80211_dump_survey+0xf0/0x184 [cfg80211]
+ Kernel panic - not syncing: Oops: Fatal exception in interrupt
+
+In the second the rings are valid again, and a beacon update comes
+while ath12k_core_start() brings the new firmware up. A command that
+finds an HTC credit on the WMI endpoint is sent at once, whether the
+firmware has reported ready or not. HTC debug shows it on two cards
+of one AP: one command on the first and two on the second took the
+credits the endpoint had left and went out 18 and 17 ms before the
+"Target ready!" of the HTC handshake, ahead of WMI_INIT_CMDID. The
+next command waited for a credit and failed after three seconds with
+-ESHUTDOWN, so the firmware had crashed again by then. Its ready
+event never came:
+
+ failed to receive wmi unified ready event: -110
+ failed to start core: -110
+ failed to reconfigure driver on crash recovery
+
+Until its ready event the firmware gets one WMI command,
+WMI_INIT_CMDID, from ath12k_core_start() itself. Keep that state in a
+new device flag, ATH12K_FLAG_WMI_READY: set it when the ready event
+arrives and clear it in ath12k_wmi_detach(), which
+ath12k_core_reconfigure_on_crash() calls before it frees the HAL
+memory. While the flag is clear, ath12k_wmi_cmd_send() fails every
+other command with -ESHUTDOWN, the error it already returns for a
+command that fails while ATH12K_FLAG_CRASH_FLUSH is set. mac80211
+configures the interfaces again once the hardware has been restarted.
 
 The change and this message were written with Claude, an AI coding
 assistant.
 
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml  | 5 +++++
- Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml      | 5 +++++
- .../devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml          | 5 +++++
- 3 files changed, 15 insertions(+)
+ drivers/net/wireless/ath/ath12k/core.h |  1 +
+ drivers/net/wireless/ath/ath12k/wmi.c  | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml
-index fa64c8aa56f51..bf4d05ab09fbd 100644
---- a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml
-+++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k-wsi.yaml
-@@ -52,6 +52,8 @@ properties:
-   reg:
-     maxItems: 1
+diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
+index 172a02dd24e1e..94cfcf1868ea9 100644
+--- a/drivers/net/wireless/ath/ath12k/core.h
++++ b/drivers/net/wireless/ath/ath12k/core.h
+@@ -288,6 +288,7 @@ enum ath12k_dev_flags {
+ 	ATH12K_FLAG_FTM_SEGMENTED,
+ 	ATH12K_FLAG_FIXED_MEM_REGION,
+ 	ATH12K_FLAG_MULTI_MSI_VECTORS,
++	ATH12K_FLAG_WMI_READY,
+ };
  
-+  ieee80211-freq-limit: true
+ struct ath12k_tx_conf {
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index 561b76b5b6cc8..d1dd491eeba12 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -436,6 +436,14 @@ int ath12k_wmi_cmd_send(struct ath12k_wmi_pdev *wmi, struct sk_buff *skb,
+ 
+ 	might_sleep();
+ 
++	/* Before its ready event the firmware takes the init command only.
++	 * That holds again while the driver sets the firmware up after a
++	 * firmware crash, when mac80211 does not know of the restart yet.
++	 */
++	if (cmd_id != WMI_INIT_CMDID &&
++	    !test_bit(ATH12K_FLAG_WMI_READY, &wmi_ab->ab->dev_flags))
++		return -ESHUTDOWN;
 +
-   qcom,calibration-variant:
-     $ref: /schemas/types.yaml#/definitions/string
-     description:
-@@ -84,6 +86,9 @@ required:
-   - compatible
-   - reg
+ 	wait_event_timeout(wmi_ab->tx_credits_wq, ({
+ 		ret = ath12k_wmi_cmd_send_nowait(wmi, skb, cmd_id);
  
-+allOf:
-+  - $ref: ieee80211.yaml#
+@@ -7398,6 +7406,7 @@ static int ath12k_ready_event(struct ath12k_base *ab, struct sk_buff *skb)
+ 		return ret;
+ 	}
+ 
++	set_bit(ATH12K_FLAG_WMI_READY, &ab->dev_flags);
+ 	complete(&ab->wmi_ab.unified_ready);
+ 	return 0;
+ }
+@@ -11231,6 +11240,8 @@ void ath12k_wmi_detach(struct ath12k_base *ab)
+ {
+ 	int i;
+ 
++	clear_bit(ATH12K_FLAG_WMI_READY, &ab->dev_flags);
 +
- additionalProperties: false
+ 	/* TODO: Deinit wmi resource specific to SOC as required */
  
- examples:
-diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
-index cf3e1fd99c12d..11f64085c7be5 100644
---- a/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
-+++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath12k.yaml
-@@ -21,6 +21,8 @@ properties:
-   reg:
-     maxItems: 1
- 
-+  ieee80211-freq-limit: true
-+
-   firmware-name:
-     maxItems: 1
-     description:
-@@ -73,6 +75,9 @@ required:
-   - vddpcie0p9-supply
-   - vddpcie1p8-supply
- 
-+allOf:
-+  - $ref: ieee80211.yaml#
-+
- additionalProperties: false
- 
- examples:
-diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml
-index 18cd91e2728cf..3596c69e4172f 100644
---- a/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml
-+++ b/Documentation/devicetree/bindings/net/wireless/qcom,ipq5332-wifi.yaml
-@@ -22,6 +22,8 @@ properties:
-   reg:
-     maxItems: 1
- 
-+  ieee80211-freq-limit: true
-+
-   clocks:
-     items:
-       - description: XO clock used for copy engine
-@@ -210,6 +212,9 @@ required:
-   - qcom,smem-states
-   - qcom,smem-state-names
- 
-+allOf:
-+  - $ref: ieee80211.yaml#
-+
- additionalProperties: false
- 
- examples:
+ 	for (i = 0; i < ab->htc.wmi_ep_count; i++)
 
 -- 
 2.43.0
