@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796902850;
-	b=QMhb8Gmuu2A9YGU42gVJYIgBzIDieD5E7RtGZsw+1qgM92T073fKugALSPFCeBOeqbAe
-	 nnWHbJ3ONrz1FepNdIbhZSNtSO8Spv5dVSRRJ704Bbf9FE+K7gDGRwoikVM/sz3qx4AzL
-	 IqTHZLux46ztQIR1BrGpe8TzvkhS90PUxCJT2qiTVwzSPEPt/MwgnFTqCsHxFSNDBSvTK
-	 euH3KpRm92kUXZf5ugNcCxpoffpZyPKkwr8kTz00Jyx2JDGG0VFhPtB2NOmLwQgux/Jpv
-	 002VJ5LNCBOg6tIeTSdZE16RgDRqry0AV8VsNS0H19ftApIi1cJTFXLPWawEcnFBeIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796902850;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=h9130zXGhLkeoPBkXl+4v+E+Wi88v/iIFjtQpLYyLy0=;
-	b=c/oYJFNo1Ona+XwSLif69ej4U6sLjcZb7sgyDKA57UbpcO2DwrkxH3Eh4gbKC75Fp00Z
-	 Gxd5k8biVrILoKNqUymTAjLfVWlVBwHrD4pteuW6BIU3mOAwMjfcAFI5bKpcsMov4/2Od
-	 mGwdt5ZAGvY+0mrqh87nIVdJilziKL9RjUsUUaexXdGfF7ctKQBnFZmsP2I9raTe8nNwF
-	 PzVMioY39G3aU87K14IT2RBgS2F9R3pJsJRVK6LzpwY4QjRnAyLN3aVzLn18apiZWdpgP
-	 U8HDS6jz0jPRiWmU/VZU3Xa0hdq/1sydOSbrGWsQIfHsTsocUdn2XTaNDqq30bKZfSQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5pKVFAi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
-Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796903151;
+	b=2d+aSQUvrDqUEQ3J4EltYLy8YU2+zb0hvrjRgs5dDvqtNmRxttonDmqxk7b6oDdP6Hbx
+	 NtKPqnF7eHsO0iq67DU43B2wzoxPmzz+K5Wp+Dbq86BXQWINAN/OrKdwGdAQ6erByQr2D
+	 XBYQ4BN6gMZeRCSQ1qaaI9X2H0OnPFoTZKqFYxwZ7wg1H7c+pGwlora8pIbkpgiSFh929
+	 g2LlbpMUujXb265rvjxl/g+waNYyq1stkTYgXojcgBNpwoQiofkAD9QX8tSkXMZUDWHZ6
+	 obKHIG0QcRPwmsORo72kr+iCo+rsDMoNgS08ysKqfCOwCkigzb+pKXTfVGy+brSM2Fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796903151;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
+	b=eu/cPquCBZBS3Xje/jR809WpDTdg8LAAnFvIsAsUaZFmD+zeoxWzZowKCGlia1QqChzq
+	 rxjr7hjXm9812sQCuHV5l3tVWYkFoJADyYyNhESUigMLWihBt+iMhuCQYBMraFl6YAYGD
+	 hJGegibg7Z7EekUg1uKTVsoBGZ2pVKv8H8kgRtCB17MDSiK+PDFvICHc9OedQgICqoVM7
+	 J7UmVMo39Sd1XRyxSkleKNRGrgVdAeuVx/hIM7CJ3ITK4QaZh/Ymss1BpX0h85xife3wm
+	 2N2mTc9cqn4CEguHcttWSJiXuG/QxY32f1rABNniPlqAkQbSrYGfjEfg70f/K5Fx/Ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D1D606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 11:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1D1D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC20E606A31A;
+	Thu, 10 Dec 2026 11:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC20E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S5pKVFAi
-Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db8985419so2448395d50.1
-        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 03:40:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796902849; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MLgYZTxU4PLErdQAwV68tvIes2esAiaJuxe+Y1jW8m2bM7B+F1Ufbqzond7RQa3k2Y
-         SZWWfDc2W8KcIzzkYKveNF5fEANaKkeNPpyYGGLVEtFmh2W4vq5XG8e/cckikLOZhDp3
-         ShdbqP6XQy+Oadtnmdzo5ClrdnHIhAb9F+wLlR0xVMr5o+5o0Hi+9sBzKFb9A09orH5H
-         s3kGRAB88WOWTOGC5oc67iXjydPOuC17UD1LuyBDwiiyrET4gChGSBv/S3ptbEnLPtOV
-         eld/2DAMQPPiz9ngmym8IBAGfsanpGcsD4M49uh8oPDjYEaFYkQoIQ6jOQU2S3LlbJZS
-         WGzw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=h9130zXGhLkeoPBkXl+4v+E+Wi88v/iIFjtQpLYyLy0=;
-        fh=LIy1uXiDTGnavgo6dxiklW+7t64dmkbnygv2w3t0bUk=;
-        b=Jvvuh4/Sm+fKz2JI9/7rCiFpiKpcIo0Cvb+reKxvRT1rvSMJWmEkUDhLXqOEkt8dts
-         AiHosobceWfCmpz0n8xt2OUg4VC+Onh6E6LV1xAO6MyzrNfwwL7LOVUHu+IzCndgaLnn
-         6QpUtDH0/EpCLgdw90tC3GpsGX8EzbO6GA5Hl2RLFRQQ6GT7AYxjNLnmnQ1fHe5SwKVo
-         vbHpYkfdsmAEHwPRnHFum0LrhjtopT/Q6xWrYSdCFNy0dhUBEmRHmJxsHhJYG4Z1q1Ch
-         oABBbneqf/Wjpt2pg6T8zUYAK2zHebG6smWUv00jAGYLAH4zpyjfB8siGbvP0XStVxCk
-         pDqQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=M1+9CnvR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796902849; x=1797507649; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h9130zXGhLkeoPBkXl+4v+E+Wi88v/iIFjtQpLYyLy0=;
-        b=S5pKVFAirKe7mQmlOLAbaWdR11CerJO5k7LQZT/XE25nAMa4MPMB5vFp4kqXG0iP+g
-         SxHy9YTGC5K8MxE28LlWbfj/eharBDDl33Sr/uWl08bWD0JdF+6fr4yfBxy/slrl8Ncf
-         BU6FW1CheUt7twygHIn7OFf3AxFpfvNr3zrWI/xPwGdB9Doe29Tagsz6z74tjOPprISA
-         chNobb6yLaY+bM/MpmkjLddG5b/zWCIO1f6C3AbAXZWcVs70DzImPxIXOpe0hHjvLkYo
-         f4aKoan0yfhOUpR4RlprQrg9dI2e568F9TzKb6ZNFDt8w7XFps4VJPUpGKYlTePFoPfG
-         gFsg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796902849; x=1797507649;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=h9130zXGhLkeoPBkXl+4v+E+Wi88v/iIFjtQpLYyLy0=;
-        b=02sBx45UD6/QyGOHrPTF8E68EAMzK0yN3SZDqWdbrQXWw82AmzJ/hRFgYyC/8kfQ72
-         D+Qk4TYuvSW1YjwZVjzaYk6tnF4b2lyANrnF4TvJlfipjzf0z5YqiqW4PcqdYJK4AWWs
-         nOWp3ZJuQhWyRVs+S+C/vVBXGw6cpd9jKavCaz9TvyPlz2tFh71nc8qtIdx8nYJJc/Vb
-         kAfXcjJfddiCHXeTCvyybgoi7jtQMg2XDgoQeiC8c80BBq6NCWWzdSXPVaEcqQcqe4e7
-         I5n5KNDBOvCwRtU+XdMoT3XWP68ISQzgzByNg2MRZglyA5XJFHNiLum/vEiVenmcGXDm
-         TVag==
-X-Gm-Message-State: APuU4Z+VQVzDRHUZ1I30HI0lKR4PHxkI7m+KuHNJRavsefkghlxQ5fW3
-	eLMM0OHnxtKYRX0RiTOm4e5HsFhMwS4zkozyuR7ySg/INNyuVr9Yp3Olfzf9e0O3CXP/hdWS7ol
-	thOBPEOG1yADVrywp4V1UO/0euiijK18PiSJi
-X-Gm-Gg: AZFdTZeQk129FEwsy59lvrruf7tWdFgCwmeFvSap2Wy+vOdKnvZ/h3uO/Nimb/ruiyU
-	DjCN5k4ODr0p+OTPLYj5+zd8ME/XygrW3GtyigmqAiHW3Hi5tiW+xxw7/etwgUkXF378aFAd0W1
-	Lw56RM/yXxWIa6fPqR+x/kAeNRqyW7gV8g5cxuwMRtT6zt3leH2edgUhdibKse8hOVK/SmVZImR
-	CWU8c0WFDfgiVNCTiE4pB+KFMnQhe2RzGDE+j1oxV1h9ZLX/4N7EtSBYXsupdkSXW3QYBs3iw9d
-	XzS06PLWmZ7Sai2hY2hg8UKic5KN7Uh09FuHuCm3GG26xyWzLpLv4ghCPkWYud6XkZi6tKzBYxn
-	gCRxQFS/8QGXE3+dx0f8WSmhx+C6S/zmqFZ0fBw==
-X-Received: by 2002:a05:690e:43c3:b0:67d:9bce:53b6 with SMTP id
- 956f58d0204a3-6802daef300mr1698833d50.68.1796902848684; Thu, 10 Dec 2026
- 03:40:48 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796903151; x=1828439151;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/Mtw8xbMaX0Nt3X/PVfEFb6xcuVWy06cn3/zgykACzA=;
+  b=M1+9CnvRKNPComc3uLAXcVze4zKdV44dMBepw2TfmuyQeh05jPWUhHTj
+   pp6eL1SXitbqS8WnDNldQM4UPq1247VipiptuzLUW1hI92GVXdH8ml/Ij
+   oF8k5DdOeiKD2Jzfx+Cn65cJZ3z20cicRyqkqwbCT7SMY6ZD7igi+a5D2
+   VnPPFw5LQHVaBw362xNzOtOBWI8AGM0l97GH9hZz0oy10Q9pPSxPBA4p/
+   s8y6G6mhQvmmtbrG4LCjYGPbC4dGtE88n9dWNHq6YJgC4B7eFv8tL9Oyi
+   LoPGUfPY56LuQPJuPZNtqFsQVV9ISZ0iNUxFhVctJjx2kZIh/746v/CHG
+   A==;
+X-CSE-ConnectionGUID: Znv/iT85QnGITrabXGPcWg==
+X-CSE-MsgGUID: GYHS7EY4TrSSEULAeJSQ0g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5816650"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5816650"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 03:45:50 -0800
+X-CSE-ConnectionGUID: QL4BscOsQ0yw8zC/vUhm6Q==
+X-CSE-MsgGUID: lkbCUoGyQJ2rdMhRJkQ+GQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="16173062"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa010.fm.intel.com with ESMTP; 10 Dec 2026 03:45:46 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xbcal-000000005ux-0Txy;
+	Thu, 10 Dec 2026 11:45:43 +0000
+Date: Thu, 10 Dec 2026 19:45:16 +0800
+From: kernel test robot <lkp@intel.com>
+To: Rosen Penev <rosenp@gmail.com>, Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Stanislaw Gruszka <sgruszka@redhat.com>
+Cc: oe-kbuild-all@lists.linux.dev, Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB
+ register access after bus hang
+Message-ID: <20261210193936.i8gcNiK1-lkp@intel.com>
+References: <20261210001619.110708-5-rosenp@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,94 +91,70 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?546L6Ie057+U?= <marka8542@gmail.com>
-Date: Thu, 10 Dec 2026 19:40:37 +0800
-X-Gm-Features: Aa3M54rMhaNtFtakNovKKEdIvjhy7LfZC2Xxb_QqXXpXlc_1YDiouwN15cTO-HE
-Message-ID: <CAFnn3oO=TfR=-SmFO4StsdMOfKA05w4yvogcfkbxh+OiuqAo5A@mail.gmail.com>
-Subject: [Bug Report] RTL8851BE 5GHz Wi-Fi disconnects when Bluetooth headset
- is connected on SteamOS
-To: linux-wireless@vger.kernel.org
-Cc: pkshih@realtek.com, guwolf@guwolf.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210001619.110708-5-rosenp@gmail.com>
 
-Hello Realtek and Linux wireless developers,
+Hi Rosen,
 
-I would like to report a Wi-Fi/Bluetooth coexistence issue with the
-Realtek RTL8851BE wireless adapter running SteamOS.
+kernel test robot noticed the following build errors:
 
-HARDWARE
+[auto build test ERROR on wireless/main]
+[also build test ERROR on linus/master v7.4-rc6]
+[cannot apply to wireless-next/main next-20261209]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Motherboard: ASUS PRIME B550M-K WIFI
-Wireless module: Integrated onboard Realtek RTL8851BE
-Wi-Fi adapter: Realtek RTL8851BE PCIe [10ec:b851]
-Subsystem: AzureWave [1a3b:6110]
-Wi-Fi interface: PCIe
-Bluetooth interface: Internal USB interface (not an external USB dongle)
-Wi-Fi driver: rtw89_8851be
-Bluetooth driver: btusb
-Bluetooth firmware: rtl_bt/rtl8851bu_fw.bin
-Wi-Fi firmware: rtw89/rtw8851b_fw-1.bin
-Wi-Fi firmware version: 0.29.41.5
-Bluetooth headset: Final UX5000
+url:    https://github.com/intel-lab-lkp/linux/commits/Rosen-Penev/wifi-mt76-mt76x02-keep-frames-with-a-bad-FCS-away-from-the-station/20261209-161611
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+patch link:    https://lore.kernel.org/r/20261210001619.110708-5-rosenp%40gmail.com
+patch subject: [PATCH mt76-fixes v1 4/9] wifi: mt76: mt76x02u: stop USB register access after bus hang
+config: x86_64-rhel-9.4-bpf (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261210/20261210193936.i8gcNiK1-lkp@intel.com/reproduce)
 
-SOFTWARE
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261210193936.i8gcNiK1-lkp@intel.com/
 
-OS: SteamOS
-Kernel: 7.2.7-valve2-2-neptune-72
+All errors (new ones prefixed by >>):
 
-PROBLEM DESCRIPTION
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c: In function 'mt76x2u_resume':
+>> drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: error: 'mdev' undeclared (first use in this function); did you mean 'dev'?
+     126 |         mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+         |         ^~~~
+         |         dev
+   drivers/net/wireless/mediatek/mt76/mt76x2/usb.c:126:9: note: each undeclared identifier is reported only once for each function it appears in
 
-When connecting my Bluetooth headset while connected to a 5 GHz Wi-Fi
-network, the Wi-Fi connection becomes unstable and frequently
-disconnects.
 
-The kernel log shows repeated authentication and association failures:
+vim +126 drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
 
-wlan0: authenticated
-wlan0: associating to AP with corrupt beacon and probe response
-wlan0: associate with AP (try 1/3)
-wlan0: associate with AP (try 2/3)
-wlan0: associate with AP (try 3/3)
-wlan0: association with AP timed out
+   112	
+   113	static int __maybe_unused mt76x2u_resume(struct usb_interface *intf)
+   114	{
+   115		struct mt76x02_dev *dev = usb_get_intfdata(intf);
+   116		int err;
+   117	
+   118		err = mt76u_resume_rx(&dev->mt76);
+   119		if (err < 0)
+   120			goto err;
+   121	
+   122		err = mt76x2u_init_hardware(dev);
+   123		if (err < 0)
+   124			goto err;
+   125	
+ > 126		mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
+   127	
+   128		return 0;
+   129	
+   130	err:
+   131		mt76x2u_cleanup(dev);
+   132		return err;
+   133	}
+   134	
 
-This happens when Bluetooth is enabled and the headset is connected.
-
-ADDITIONAL OBSERVATIONS
-
-1. The Wi-Fi connection is stable when Bluetooth is disabled.
-2. Switching to 2.4 GHz Wi-Fi significantly improves stability while
-Bluetooth is connected.
-3. The 2.4 GHz connection has lower throughput (approximately 25 Mbps).
-4. Windows does not exhibit the same Wi-Fi/Bluetooth coexistence
-problem on this hardware.
-5. Both Wi-Fi and Bluetooth are provided by the same onboard wireless
-module on the motherboard. Bluetooth is internally connected through
-the motherboard's USB interface, not through an external USB adapter.
-
-RELATED UPSTREAM FIX
-
-I found the following patch:
-
-685dc94d51ca
-wifi: rtw89: coex: Disable pre-AGC for out-of-band links
-
-The patch description mentions RTL8851BE, 5 GHz Wi-Fi, and 2.4 GHz
-Bluetooth coexistence.
-
-The reported test environment also uses Wi-Fi firmware version
-0.29.41.5, matching my firmware version.
-
-Could you please help clarify:
-
-1. Does this patch address the issue described above?
-2. Is this fix already included in the relevant Linux kernel versions?
-3. Could this fix be backported to the SteamOS kernel 7.2.7?
-4. Is there any additional motherboard-specific coexistence
-configuration required for the ASUS PRIME B550M-K WIFI?
-5. Is there any recommended workaround for RTL8851BE users running SteamOS?
-
-I can provide additional kernel logs and diagnostic information if needed.
-
-Thank you for your time and assistance.
-
-Best regards
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
