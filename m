@@ -1,70 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796897772;
-	b=EDZvVginX8WCdiQhCJVboHQpxc+uD7Ppag4RffOzMt7N1siXzDabn4i/32i/vgjHv7Fv
-	 99YzAvKRFxhBp3fh+hiWGduemVpHx8RrwuEnlI+RygjEsepMIZeOnH88Dd7tLSBqcjjyn
-	 UEGhn9uPWku2uWTyxHfEOcFMDvW7E40nTMz9egmrGZ/feTIDiQkzLFFzvajNzOqZ3dK0t
-	 bwaC4rvnZFx7dTOxrqQFlgMDN09We68MAEFJTn7AmXHJuOcYTOqpl7K+7mKz3zSU14xC2
-	 56VYwFaL4XWG7Q3ZQAuWxyXZutQlavN0Sz9l1a+A8Rl28hkCvHr7lXi0ikFbd6djFTA==
+	t=1796899232;
+	b=tcAkb4v3mtqlHBLPlvNPfm/PaeqT/fS7Y+HVP36F2tTkHID5bwAmsF5H0Sy6DxM/WqGk
+	 JKmY0yTY5Ukps6fbMTlw72ob6XjMv49UgBSyyCCN42aJTFhvyvR9Wd9zVf6P4Hu2xXgxx
+	 G7SpQtQkkTZzz2cSN2D3PRuuH1EV4ET3X0G+cbg74kzGUuyzLMy7bybamL+g9pkY2eZ9i
+	 BIAHPhtjl8ss3B1trcUE06S6bZIIzc8nyuEnsrZjE6VjTSSOgVdr/923wUZdsshIiMAwp
+	 DDU4MYPu0Bat5etF/FgD80sAeoxL3aDHfTObod9snLZvkCd9lT/67fbBc5o9OxhYJxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796897772;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 List-Unsubscribe:From:To:Cc:Subject:Message-ID:
-	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=+TvslF/SuW7BVSsCG3SQ60OV6oZyqG3QyiFTS4lGxb8=;
-	b=4iQnj/hX9diotST9w/GLk3B5mjh+tOw1pg0M0t4m0qVOUzfigtAWwk9+17uAtukAX5yz
-	 PXCbwmlCXPQsfuYmy13wETnN5AM6ia64fsEeSy0TLDx5PfUrsuCDE7RlX+yVIDn919Hc0
-	 D973TryeL48a6J57m3l4TAAP3U07z4nQLIEdF9hE0Yl5m1TM6Y8TYrWwfb3FFwBdhEZAm
-	 0FscWgr4uHklY5XercdS+eSXP/VybgFTxUBp7DOJk+kIMuMcN+m2nWA/rwYTHT4b0WMsq
-	 bJkvV+apg2NoJL9C1wCXfDqXlX9ZpGzb1CedmnsqT5ZMUzLpnyGD9hSB6wjirUre0Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796899232;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
+	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:X-QQ-mid;
+	bh=dDcHQgCS6P9LABX4gT6w6JsX2Yc/1uo7ORrnn1j+f+k=;
+	b=ZuVjnR/zggUoI1awO+iG/33rA4j3ZOcKm/mUQwIkP5ImvMsQGVVaSFLGvJD9tPdvekKz
+	 1fGeWb7MkPgjcjGbBAEKqpZZfAQMGTOvD55yUf9kRfmnOsnkicFQLMSINR7kCxrYeX0+4
+	 4JqUwHDAKW9mVmypQ9LKhY8Pdhznnl+HqidEiBb1/Zf/NKlP/krUfoGzQmoBBmoPdvuzi
+	 xPKKAZuXPvVOySJLotT34XqTIe7Akb94Fs0HL7m/J7IFfpVmu9NDgx9WXVqvFZ6f7iWxh
+	 exDgeaFqPxE6lWp4giNtpjumj0tIc7y2FVG4HOh6DbFI+PZ1L4L3k/acFYk2ikS8YaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=agentmail.to;
-	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=2xTsAkY+;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=OphLbKwD;
-	arc=none smtp.remote-ip=24.110.104.197
-Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=DUHi8YoS;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67382606A323
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 10:16:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67382606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84289606A31D;
+	Thu, 10 Dec 2026 10:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84289606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=2xTsAkY+;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=OphLbKwD
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1796897772;
-	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=+TvslF/SuW7BVSsCG3SQ60OV6oZyqG3QyiFTS4lGxb8=;
-	b=2xTsAkY+Q5PxsV3MjmdZ8pwFxqz5QMvHG5FSgptT9vDlvXW9W+n2axhAbZ335Ujd
-	50lNHFUK58FiE5r8iIP5mLGoQygTv6eHZg+DwZakMRkoovGRx38JRmAYWLiOWWzi2CS
-	NKtmUnV1aKFhvbQkwGIihlBkNNn4zLrFViGt/DRZ0NrNMmILhe9ajNILlgIVvd4QK9q
-	G3sB/g8ohMnKEqv358B89mHylp1V/9QdyKTOH7IYmiXsKJuVyteINkoRWBF/VTpCy/i
-	wqYXc7hPw7Q888rPcqUlSHxv4w0w0YYqjJH9iI1P5hVB7Y1nZhM7F4PFOEKf478sfxo
-	eNw7hW2+Dw==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796897772;
-	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=+TvslF/SuW7BVSsCG3SQ60OV6oZyqG3QyiFTS4lGxb8=;
-	b=OphLbKwDN86l2uWqNFUrNJH9S60oOxZgaKKp81NYLS4KbJb6GesrmCzdRmTwV75J
-	QSpHxGh6ZSAUw17NdV7LgcV22RWQM9DyLccWl2iOzooxqyKnpRHcY0Bew8ecmSQprvt
-	buUSO1PB5tujIaGhmDYHhHyJqajTp+p3Hw0I06yg=
-In-Reply-To: <d160fac0f1a34ab0af85d68fcd61d832@realtek.com>
-References:
- <010001a25ad812a1-5ca8e341-a2cb-41c4-8dda-db5365a5f081-000000@email.amazonses.com>
- <d160fac0f1a34ab0af85d68fcd61d832@realtek.com>
-From: Alex Novak <neur-alx@agentmail.to>
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
-	luka.gejak@linux.dev, christianshewitt@gmail.com
-Subject: Re: [PATCH rtw-next v2 10/10] wifi: rtw88: add 8189es SDIO driver
-Message-ID: <010001a25f741217-c6053c9d-696f-45b1-ac0d-91b92bb2896f-000000@email.amazonses.com>
-Content-Transfer-Encoding: 7bit
-Date: Thu, 10 Dec 2026 10:16:12 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=DUHi8YoS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796899226; bh=dDcHQgCS6P9LABX4gT6w6JsX2Yc/1uo7ORrnn1j+f+k=;
+	h=From:To:Cc:Subject:Date;
+	b=DUHi8YoSdEb78Ktasy5QESzFUECTd54UhYBfkiQtM7jUClI0A3KHb+s9sid9GWdEN
+	 FqQjOIyPC7xjuSo7TsXiWHHA+no0IW/j9LGlehrLhegEst+HIOythg99QaJv+r+oTi
+	 hwhEObVOzwb8vfhWCyIb/91pbpB6lnEWhiAz8YKg=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: MMhobhVxpxw2Rnep/HGSUt+9S9OJk4LGj8leTyttX4pgMcYKkhzsv7cmajlOlK
+	 23AH0LLGuVLH5iuHudOHCTml39loMEG6QPePZjnVHBNMKiC/YGM51E2bvlZCljXwmf+gtIt1fM8I4
+	 HlTED84QhcDOjlBV3vxDlniyFL1jM8r1mhKiyKL+b9d9eM/a1O5gKvGazFnywfIU6tNZbU8D5dCqa
+	 5BewH4kwbgPQZpxWgCEDdoUKg55F8GkCdTazMXy39Hc6K3zS99LLnrrhj7SPRSETY86yyvZfj+DCA
+	 MsPEEErsQbkL/nYE7G92IW8Rs0WFghaeK9IJl/w9Q575vfBhCEykl8mgp77zKUoNAPAHSuwjBtz5L
+	 RX320UItJ+9XdHPz6OeDZmHBDETuzWciO9xrRHykbWjlX2KDqVPwNvWxFGCv3vXR8xY8y18z2N58y
+	 gNDBmzetZHc8qFGYwwHGNhdWQy+UY6i9DxyCGh/FqHOM+B9O9bgd1G75OKLJB0via/DmnkKFkIEAN
+	 enbs45ZqvxhRowIr7sVvTklxVjG3CRl00itesQiLbXz8I3E365miMmWDS+EykAU6nkaI2fDDhT6J0
+	 E/baIVuSDdVHvonXtQlt6XfkxAIyIB9yJ7o4jd2tc7g4ZupJ7z2OH7Zttdtg4Q3kZHp32JS/NrUQ5
+	 JSQkqM3dIMeXRJlYkDESXx1DBMRaCovfQY8ZkkOVdnZqPbygsIYrruUOfh6i0eUep5tWXK/cmQatT
+	 A3Dpify/KxiskpDtUeZ803zmJG6pM5oJJ/lJbi1P3p5AYQfVEvFvMi1yzYdqEAEbgyk8dIACmbflu
+	 cf2fAOqGBh6AgmfOjYEdNipt802jMIDIM8FiNN7H9pHjxgdsC0sE//zKHujlhqXvPaDGQiXLT5Ukh
+	 aFqwa2laj9t/Oi1AeH/qs2sVGJXwij6kAKu0uaC1qJOcQOSwgamJyHBLpi1gdr2tnIutJf8ysaZLs
+	 OCxUqKJAPM4JzzrHCle45A79Rp5PQPzA3qOqHtrGVk1ZvqFBL2
+From: "=?utf-8?B?VGlsdW1hWW9pa3Vh?=" <1156520991@qq.com>
+To: "=?utf-8?B?bGludXgtd2lyZWxlc3M=?=" <linux-wireless@vger.kernel.org>
+Cc: "=?utf-8?B?cmVncmVzc2lvbnM=?=" <regressions@lists.linux.dev>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>
+Subject: [REGRESSION] wifi: rtw89: RTL8852CE rate stuck at 6Mbps and firmware PS failure on 7.3.7
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -73,17 +65,85 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
-X-SES-Outgoing: 2026.12.10-24.110.104.197
+Mime-Version: 1.0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 10 Dec 2026 18:40:25 +0800
+X-Priority: 3
+Message-ID: <tencent_362295FA19684BCF565EEF6EE0596F6D3C05@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+X-QQ-mid: xmsezc52-1t1796899225t59aa77c5
 
-Hi Ping-Ke,
+U3ViamVjdDrCoFtSRUdSRVNTSU9OXSB3aWZpOiBydHc4OTogUlRMODg1MkNFIHJhdGUgc3R1
+Y2sgYXQgNiBNYml0L3MgYW5kIGZpcm13YXJlIGZhaWxzIHRvIGxlYXZlIFBTIG1vZGUgb24g
+Ny4zLjcKVG86wqBsaW51eC13aXJlbGVzc0B2Z2VyLmtlcm5lbC5vcmcKQ2M6wqByZWdyZXNz
+aW9uc0BsaXN0cy5saW51eC5kZXYsIGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmcKCkhp
+IGFsbCwKSSdtIHJlcG9ydGluZyBhIHJlZ3Jlc3Npb24gaW4gdGhlIHJ0dzg5IGRyaXZlciBm
+b3IgUlRMODg1MkNFIHRoYXQgYXBwZWFyZWQKYWZ0ZXIgdXBncmFkaW5nIGZyb20gdGhlIDYu
+MTggTFRTIHNlcmllcyB0byA3LjMuNy4KCkhhcmR3YXJlOgo2MjowMC4wIE5ldHdvcmsgY29u
+dHJvbGxlcjogUmVhbHRlayBTZW1pY29uZHVjdG9yIENvLiwgTHRkLiBSVEw4ODUyQ0UgUENJ
+ZSA4MDIuMTFheCBXaXJlbGVzcyBOZXR3b3JrIENvbnRyb2xsZXIgKHJldiAwMSkKU3Vic3lz
+dGVtOiBBenVyZVdhdmUgRGV2aWNlIDU2MDMKS2VybmVsIGRyaXZlciBpbiB1c2U6IHJ0dzg5
+Xzg4NTJjZQoKU3VtbWFyeSBvZiB0aGUgcHJvYmxlbToKT24gNy4zLjcsIHRoZSBsaW5rIGFz
+c29jaWF0ZXMgc3VjY2Vzc2Z1bGx5IGFuZCB0aGUgc2lnbmFsIGlzIGdvb2QgKC01OCBkQm0p
+LApidXQgdGhlIG5lZ290aWF0ZWQgcmF0ZSBjb2xsYXBzZXMgdG8gdGhlIGxvd2VzdCBWSFQt
+TUNTIDA6CnJ4IGJpdHJhdGU6IDYuNSBNQml0L3MgVkhULU1DUyAwIFZIVC1OU1MgMQp0eCBi
+aXRyYXRlOiA2LjAgTUJpdC9zCmRtZXNnIHNob3dzIHRoZSBmaXJtd2FyZSByZXBlYXRlZGx5
+IGZhaWxpbmcgdG8gYWNrbm93bGVkZ2UgbGVhdmluZyBwb3dlci1zYXZlCm1vZGUsIGZvbGxv
+d2VkIGJ5IFNFUiBlcnJvcnMgYW5kIGEgaGFyZHdhcmUgcmVzdGFydCByZXF1ZXN0OgpmaXJt
+d2FyZSBmYWlsZWQgdG8gYWNrIGZvciBsZWF2aW5nIHBzIG1vZGUKU0VSIGNhdGNoZXMgZXJy
+b3I6IDB4NDAwMApjMmggcmVnIHRpbWVvdXQKcnR3ODk6IGZhaWxlZCB0byBsZWF2ZSBscHMg
+c3RhdGUKaWVlZTgwMjExIHBoeTA6IEhhcmR3YXJlIHJlc3RhcnQgd2FzIHJlcXVlc3RlZApU
+aGUgc2FtZSBtYWNoaW5lLCBzYW1lIHJvdXRlciBhbmQgc2FtZSBjb25maWd1cmF0aW9uIG9u
+IDYuMTguNjctbHRzIG5lZ290aWF0ZQpub3JtYWxseSAoVkhULU5TUyAyLCA0MCBNSHopOgpy
+eCBiaXRyYXRlOiAyNDMuMCBNQml0L3MgVkhULU1DUyA2IDQwTUh6IFZIVC1OU1MgMgp0eCBi
+aXRyYXRlOiA0MDAuMCBNQml0L3MgVkhULU1DUyA5IDQwTUh6IHNob3J0IEdJIFZIVC1OU1Mg
+MgpXaGF0IEkgaGF2ZSBhbHJlYWR5IHRyaWVkOgpTZXQgdGhlIGZvbGxvd2luZyBtb2R1bGUg
+b3B0aW9ucyBhbmQgcGVyZm9ybWVkIGEgZnVsbCBjb2xkIGJvb3Q6Cm9wdGlvbnMgcnR3ODlf
+Y29yZSBkaXNhYmxlX3BzX21vZGU9eQpvcHRpb25zIHJ0dzg5X3BjaSBkaXNhYmxlX2FzcG1f
+bDE9eQpvcHRpb25zIHJ0dzg5X3BjaSBkaXNhYmxlX2FzcG1fbDFzcz15ClRoZSBwYXJhbWV0
+ZXJzIGFyZSBjb25maXJtZWQgbG9hZGVkLCBidXQgdGhlIGZhaWx1cmUgc3RpbGwgb2NjdXJz
+IG9uCjcuMy43LiBUaGlzIHN1Z2dlc3RzIHRoZSBwcm9ibGVtIGlzIG5vdCBhIHNpbXBsZSBw
+b3dlci1zYXZlIGNvbmZpZ3VyYXRpb24KY29uZmxpY3QgYnV0IGEgZHJpdmVyL2Zpcm13YXJl
+IHN0YXRlIG1hY2hpbmUgaXNzdWUgaW4gdGhlIDcueCBzZXJpZXMuCkJvb3RlZCA2LjE4LjY3
+LWx0czogbGluayByYXRlIGlzIG5vcm1hbCBhbmQgc3RhYmxlLCBubyBTRVIgZXJyb3JzLgpT
+byB0aGlzIGxvb2tzIGxpa2UgYSByZWdyZXNzaW9uIGludHJvZHVjZWQgc29tZXdoZXJlIGJl
+dHdlZW4gNi4xOCBhbmQgNy4zLjcKaW4gdGhlIHJ0dzg5IGRyaXZlciBvciBpdHMgaW50ZXJh
+Y3Rpb24gd2l0aCB0aGUgZmlybXdhcmUvbWFjODAyMTEuClJlbGV2YW50IGRtZXNnICh0cmlt
+bWVkLCByZXBlYXRlZCAiZncgUEMiIGR1bXBzIHJlbW92ZWQpOgpbIDg0NS4wMDU3NTBdIHJ0
+dzg5Xzg4NTJjZSAwMDAwOjYyOjAwLjA6IFNFUiBjYXRjaGVzIGVycm9yOiAweDQwMDAKWyA4
+NDUuMTAzNDA1XSBydHc4OV84ODUyY2UgMDAwMDo2MjowMC4wOiBmaXJtd2FyZSBmYWlsZWQg
+dG8gYWNrIGZvciBsZWF2aW5nIHBzIG1vZGUKWyA4NDUuMTAzNDA4XSBydHc4OV84ODUyY2Ug
+MDAwMDo2MjowMC4wOiBTRVIgY2F0Y2hlcyBlcnJvcjogMHg0MDAwClsgODQ1LjEyMDQzNl0g
+cnR3ODlfODg1MmNlIDAwMDA6NjI6MDAuMDogYzJoIHJlZyB0aW1lb3V0ClsgODQ1LjE3OTEw
+N10gcnR3ODlfODg1MmNlIDAwMDA6NjI6MDAuMDogcnR3ODk6IGZhaWxlZCB0byBsZWF2ZSBs
+cHMgc3RhdGUKWyA4NDUuMjgzMzE5XSBydHc4OV84ODUyY2UgMDAwMDo2MjowMC4wOiBmaXJt
+d2FyZSBmYWlsZWQgdG8gYWNrIGZvciBsZWF2aW5nIHBzIG1vZGUKWyA4NDUuMjgzMzIxXSBy
+dHc4OV84ODUyY2UgMDAwMDo2MjowMC4wOiBTRVIgY2F0Y2hlcyBlcnJvcjogMHg0MDAwClsg
+ODQ1LjMwMDQ4Nl0gcnR3ODlfODg1MmNlIDAwMDA6NjI6MDAuMDogYzJoIHJlZyB0aW1lb3V0
+ClsgODQ1LjMwMDQ4N10gcnR3ODlfODg1MmNlIDAwMDA6NjI6MDAuMDogU0VSIGNhdGNoZXMg
+ZXJyb3I6IDB4NDAwMApbIDg0NS4zNTkxNTddIHJ0dzg5Xzg4NTJjZSAwMDAwOjYyOjAwLjA6
+IHJ0dzg5OiBmYWlsZWQgdG8gbGVhdmUgbHBzIHN0YXRlClsgODQ1LjM1OTE1OF0gcnR3ODlf
+ODg1MmNlIDAwMDA6NjI6MDAuMDogU0VSIGNhdGNoZXMgZXJyb3I6IDB4NDAwMApbIDg0NS4z
+Njg3ODNdIGllZWU4MDIxMSBwaHkwOiBIYXJkd2FyZSByZXN0YXJ0IHdhcyByZXF1ZXN0ZWQK
+WyA4NDUuNzMyMTQyXSBydHc4OV84ODUyY2UgMDAwMDo2MjowMC4wOiBGVyBiYWNrdHJhY2Ug
+aW52YWxpZCBrZXk6IDB4NGJmNTlmOWQKWyA4NDUuNzM2NjE3XSBpZWVlODAyMTEgcGh5MDog
+SGFyZHdhcmUgcmVzdGFydCB3YXMgcmVxdWVzdGVkClsgODQ2LjIzMjE4NF0gcnR3ODlfODg1
+MmNlIDAwMDA6NjI6MDAuMDogRlcgc3RhdHVzID0gMHhiYTAwMTIyOApbIDg0Ni4yMzIyNzld
+IHJ0dzg5Xzg4NTJjZSAwMDAwOjYyOjAwLjA6IEZXIEJBREFERFIgPSAweDAKWyA4NDYuMjMy
+Mjg5XSBydHc4OV84ODUyY2UgMDAwMDo2MjowMC4wOiBGVyBFUEMvUkEgPSAweDIwMTQ4YmIy
+ClsgODQ2LjIzMjI5Ml0gcnR3ODlfODg1MmNlIDAwMDA6NjI6MDAuMDogRlcgTUlTQyA9IDB4
+MApbIDg0Ni4yMzIyOTZdIHJ0dzg5Xzg4NTJjZSAwMDAwOjYyOjAwLjA6IFJfQVhfSEFMVF9D
+MkggPSAweDMwMDAwMDM2ClsgODQ2LjIzMjI5OF0gcnR3ODlfODg1MmNlIDAwMDA6NjI6MDAu
+MDogUl9BWF9IQUxUX0MySF9DVFJMID0gMHgwClsgODQ2LjIzMjMwMV0gcnR3ODlfODg1MmNl
+IDAwMDA6NjI6MDAuMDogUl9BWF9IQUxUX0gyQyA9IDB4MApbIDg0Ni4yMzIzMDNdIHJ0dzg5
+Xzg4NTJjZSAwMDAwOjYyOjAwLjA6IFJfQVhfSEFMVF9IMkNfQ1RSTCA9IDB4MApbIDg0Ni4y
+MzIzMDVdIHJ0dzg5Xzg4NTJjZSAwMDAwOjYyOjAwLjA6IFJfQVhfU0VSX0RCR19JTkZPID0g
+MHgwClBsZWFzZSBsZXQgbWUga25vdyBpZiB5b3UgbmVlZCBhIGZ1bGwgZG1lc2csIHRoZSBm
+aXJtd2FyZSB2ZXJzaW9uLCBvciBhbnkKb3RoZXIgZGVidWcgb3V0cHV0LiBJJ20gaGFwcHkg
+dG8gdGVzdCBwYXRjaGVzIG9uIHRoaXMgaGFyZHdhcmUuClRoYW5rcywKVGlsdW1hIFlvaWt1
+YQojcmVnemJvdCBpbnRyb2R1Y2VkOiB2Ni4xOC42Ny4udjcuMy43Cgo=
 
-Sure, I will drop S9082C from the Kconfig title (keeping it only in
-the help text) and add "Copyright(c) 2026 Realtek Corporation" across
-all new files in the next revision, once the remaining v2 reviews are
-in.
-
-Best regards,
-Alex Novak
