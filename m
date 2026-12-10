@@ -1,62 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796919267;
-	b=4xCEJW3TEsUcwYbZuS4uT0ATDvXRbp0KHXgjFvV7RbDhaKJKgfAb5oO/vRwjZFwNTQKg
-	 OFMxkvecNGohVAE38myUytvzde9kJV+OIOwR/u9pcZRCCdpNYvCITV4eLP/GrOCgywEfL
-	 hnbw30r0wSP3bnJGYcvUa62LxKZchD2v6QNd+MyjwEcSV5WPwegmkFvjtDlYu/JQlashI
-	 XTTHZrI9Vk02szkz/jQWUDo8za9+p2DZsWEbdr8rCj7TWTpLuc92+YCR/C24E47s8DPDf
-	 BUaNjrYF2ElzakSIiETbijM4HA+dSqulKLGLHf/Yd4gLe8P3VSwXDqtsl59GAGhRXGA==
+	b=nCQF8cDCTTMQ4vojttysL9cudwJCHCr6uLQwLWZnCR6KcnYv9Q1ESUol158l2iwb7Q7a
+	 QV57ptO2uNX+5OAAyTa5DjibjnSrhFh/pNff6w0bk1yuEykp7AVNDLD24+UExkES/A+K/
+	 BtSeS4U7zfr8nUIWfAVy1xkdMntYB5FEOWMMuaWO7Ln3rRTNPqKPlj12Mdv+sjlqlN2tf
+	 ow6IfTNDn80pBiQmuc/e3GeoJeGXIUjpRoDiELCh1UNQqgI1oygrJ5EPaiobatv+ynGgV
+	 OKJGx3vXcxaumlvRSBHWSUi4o+yHRufWl0vceC4Bs31nIqJYTGXbNe+JEv46qYKGs1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796919267;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=3GPzf/EFTgCOI4wUqlJpMvqSsJVvVDnE3T2hmsCGCGo=;
-	b=kffAl7s3Kc4K7mzdIzd+zNCUmH0bhANGDzOx5gPEapcLdjVy8m2YDPICNg01QU0yA8Z6
-	 EbRTrmA8ObTpu4wp0QXc2ylQFYgRftFB0bZGmgJ0qlJbwERS+2HhYtVm6A2+AG25SaIyp
-	 ZJIU4yyqXomNkq0wMZgnead2Hz/rT/ZghtATVBveW5Cgr18Af2b0V0Me/UToN31tYdyww
-	 OekhxnlD3zTRMczjBu9bJjEW+2JSe5aTfWtQBUJTwdKqIo+Pk5Hp751gKERHSSQoVzqSE
-	 tH8Pzl4ZouSMSHK2N882xK0vo3QeEcx0brAbwit/K+gDeE+6itwqIKnuyF8HN3nD2mw==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Date:Content-Type:
+	 Content-Transfer-Encoding:From:Message-ID:TLS-Required:Subject:To:Cc:
+	 In-Reply-To:References;
+	bh=tAJvN6OR+MYTAriVh8kwnpi0Ej1mUzTv2YDs673NuNk=;
+	b=agCdqKBrw7G111GTvK11bAyA364WafCeX55mHWBCPlhdRhczJsL26jANCtf7WVX6Kb5t
+	 pc6FyFt8ZVB0bDL0FxAQ0urHj/s2sjIr9RNh+3eHK53wIVaa+GTbc89zi9umVKGN892Mk
+	 edoUCzCTSwlNy4b0iBF2CBbvy9RFP5W9KJ0FMIlfaD1UA7k8qSF+rLxGn2Wi4gar4gsgz
+	 G61EjUuEWsA9wmgqJ7CwGaAk1j7he41PEmfDDqsf4s91r7d7H/my9Qt2Unb2wQFTB4x8j
+	 Ql0vve1CB/TmvwLtQKm67wxxRDXsmaIm72ZxLX3eAVPynZe7ZYWtPhruFH2lMLHmkoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TQFAyM3D;
-	arc=none smtp.remote-ip=91.218.175.42
-Received: from mta0.migadu.com (out-42.mta0.migadu.com [91.218.175.42])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vt0CWbaF;
+	arc=none smtp.remote-ip=95.215.58.105
+Received: from mta1.migadu.com (out-105.mta1.migadu.com [95.215.58.105])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C6C606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401AD606A33F
 	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 16:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5C6C606A681
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401AD606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TQFAyM3D
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vt0CWbaF
 X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=W2t2EbelnkEz0mTKsrRZd1kabtOmg32A2JvIzadw6rM=;
+DKIM-Signature: a=rsa-sha256; bh=0Ihvdz6Tw98OYzj5hY+1nDNBiOippiR/j9r+YntgX7U=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796919263; v=1; x=1797524063;
- b=TQFAyM3DT97T1O5GSEuBJ9vMKPhZ0Rx59yhOz2HEv4aoEx5NF6PLhzTEMSp6HNXCogDVLzRM
- wFM3BpK7Wj1pSV6dWsgyCBcuXA5CtUCtTZ1hs4CnfKE/Arjef3cnOXotAWYY59SGoFfncA+CG19
- QXqDV2THglTsBsB5HzEgknOs=
+ t=1796919264; v=1; x=1797524064;
+ b=vt0CWbaFQMMyfHyX8gOJio3usL6E0nevu2Z8tpAE9VP4eumEJNbo5V1+so8M0QYBSHCO+qGI
+ swk8yQDu1Ak5NKF5j9hpjM0Y4YVVM2SNfH6o64i6akE9VRVTDEW7ITzyZYok/36OCE8sS05TQDG
+ Hx+cQADnDfjGDlNw2ATvrHgo=
 X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 439aca2da2898354;
-	Thu, 10 Dec 2026 16:14:23 +0000
-X-Mizu-Trace-ID: 439aca2da2898354
+Received: by smtp.migadu.com with ESMTPS id e74eb5cb6ea8513c;
+	Thu, 10 Dec 2026 16:14:24 +0000
+X-Mizu-Trace-ID: e74eb5cb6ea8513c
 X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: rtl8821cerfe2@gmail.com
-Cc: linux-wireless@vger.kernel.org,
-	pkshih@realtek.com
-Subject: Re: [PATCH rtw-next v2 4/5] wifi: rtw88: pci: Add functions to support older chips
-Date: Thu, 10 Dec 2026 17:14:19 +0100
-Message-ID: <0198757d-3ec6-46a0-abbd-6263d83a752e@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <c84f6b77-f877-4823-ab12-73cde6c34ccc@gmail.com>
-References: <a3e4d1f4-5376-4cd2-b000-06cd9b91c9a7@gmail.com> <c84f6b77-f877-4823-ab12-73cde6c34ccc@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,108 +56,69 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 16:14:23 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+From: "Luka Gejak" <luka.gejak@linux.dev>
+Message-ID: <1a17d2b95c258a5af7f7decb5fe5cf53315f1304@linux.dev>
+TLS-Required: No
+Subject: Re: [PATCH rtw-next 4/5] wifi: rtw88: 8821a: Add Wowlan stub and
+ related settings
+To: "Bitterblue Smith" <rtl8821cerfe2@gmail.com>
+Cc: linux-wireless@vger.kernel.org, "Ping-Ke Shih" <pkshih@realtek.com>
+In-Reply-To: <fba1bd0c-d7d7-44ea-9450-e3c5bb8798a9@gmail.com>
+References: <e2f3fcf0-3d0b-4544-ab8f-8c4be9cabeb1@gmail.com>
+ <2c61839c-daf3-4108-91fc-9517ca737f8d@gmail.com>
+ <179691743228.1004843.17404209534576369047@linux.dev>
+ <fba1bd0c-d7d7-44ea-9450-e3c5bb8798a9@gmail.com>
 
-Hi Bitterblue,
+December 10, 2026 at 4:59 PM, "Bitterblue Smith" <rtl8821cerfe2@gmail.com=
+> wrote:
+>=20
+>=20On 10/12/2026 17:43, Luka Gejak wrote:
+>=20
+>=20>=20
+>=20> Hi Bitterblue,
+> >=20=20
+>=20>  Thanks for adding this. One comment below.
+> >=20=20
+>=20>  On December 7, 2026 11:11:52 PM GMT+02:00, Bitterblue Smith
+> >  <rtl8821cerfe2@gmail.com> wrote:
+> >=20=20
+>=20>  [ ... ]
+> >=20=20
+>=20>=20
+>=20> >=20
+>=20> > diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821a.c b/driv=
+ers/net/wireless/realtek/rtw88/rtw8821a.c
+> > >  index 33500bc7ed5f..a5720e83fa8c 100644
+> > >  --- a/drivers/net/wireless/realtek/rtw88/rtw8821a.c
+> > >  +++ b/drivers/net/wireless/realtek/rtw88/rtw8821a.c
+> > >=20
+>=20>=20=20
+>=20>  [ ... ]
+> >=20=20
+>=20>=20
+>=20> >=20
+>=20> > + .wow_fw_name =3D "rtw88/rtw8821a_wow_fw.bin",
+> > >=20
+>=20>=20=20
+>=20>  As far as I can see, rtw_core_init() requests this firmware on USB=
+ too,
+> >  and rtw88xxa_power_on() fails if it is missing even when the normal
+> >  firmware is there. That affects RTL8821AU and RTL8811AU even with Wo=
+WLAN
+> >  disabled. Patch 5 adds the same dependency for RTL8812AU.
+> >=20=20
+>=20>  Could the firmware be optional for normal WiFi startup, with WoWLA=
+N
+> >  advertised only on buses that support it and when the image is prese=
+nt?
+> >=20
+>=20I don't mind if you make that happen. :)
+>=20
 
-Thanks for working through the v1 feedback. I have four comments on the
-PCI rings.
+Sure,=20I will send a patch once this series goes in.=20
 
-On December 7, 2026 11:49:45 PM GMT+02:00, Bitterblue Smith
-<rtl8821cerfe2@gmail.com> wrote:
-
-[ ... ]
-
-> +	for (queue = 0; queue <= RTW_TX_QUEUE_HI0; queue++) {
-> +		ring = &rtwpci->tx_rings[queue];
-> +
-> +		ring->r.rp = 0;
-> +		ring->r.wp = 0;
-> +		rtw_write32(rtwdev, addr[queue], ring->r.dma);
-> +	}
-
-Stop unmaps queued buffers. If OWN is still set, this reset leaves the
-slot marked busy on the next start. I'd clear the TX descriptors once
-DMA is idle and keep the pointers to the next descriptors.
-
-[ ... ]
-
-> +	for (idx = 0; idx < rx_ring->r.len; idx++) {
-> +		dma = le32_get_bits(rx_desc[idx].w6, RTW_RX_DESC_W6_BUF_ADDR);
-> +
-> +		reset_rx_desc(&rx_desc[idx], dma, idx == rx_ring->r.len - 1);
-> +	}
-
-[ ... ]
-
-> +static void rtw_pci_old_reset_trx_ring(struct rtw_dev *rtwdev)
-> +{
-> +	rtw_pci_old_reset_buf_desc(rtwdev);
-> +
-> +	rtw_pci_old_reset_rx_ring(rtwdev);
-> +}
-
-As far as I can see, rtw_pci_stop() reaches this before
-rtw88xxa_power_off() clears REG_CR. The card can still write RX status
-while the host clears the descriptors. It seems safer to quiesce DMA at
-stop and rebuild the RX ring at setup.
-
-[ ... ]
-
-> +	wp = ring->r.wp;
-
-[ ... ]
-
-> +	memcpy(&tx_desc[wp].w0_9, &tmp_tx_desc, sizeof(tmp_tx_desc));
-
-[ ... ]
-
-> +	spin_lock_bh(&rtwpci->irq_lock);
-> +
-> +	skb_queue_tail(&ring->queue, skb);
-
-An AP can send a PS poll response through rtw_ops_tx() while
-rtw_tx_work() sends data on the same AC. Both can pick the same wp before
-this lock and queue two skbs for one descriptor. I think irq_lock needs
-to cover picking the slot and filling the descriptor too.
-
-[ ... ]
-
-> +static int rtw_pci_old_get_hw_rx_ring_nr(struct rtw_dev *rtwdev,
-> +					 struct rtw_pci *rtwpci)
-> +{
-
-[ ... ]
-
-> +	return 0;
-> +}
-
-[ ... ]
-
-> +	count = min(ring->r.len, limit);
-> +
-> +	while (count--) {
-
-[ ... ]
-
-> +		if (pkt_stat.is_c2h) {
-> +			rtw_fw_c2h_cmd_rx_irqsafe(rtwdev, pkt_offset, new);
-> +		} else {
-
-[ ... ]
-
-> +			rx_done++;
-> +		}
-
-[ ... ]
-
-> +	return rx_done;
-> +}
-
-With a budget of one, rx_napi can consume a C2H event and return zero
-with a frame ready behind it. If the interrupt for both was already
-acknowledged, the frame can wait until the next RX event. Could we count
-all consumed descriptors and check OWN for pending work?
-
-Best regards,
+Best=20regards,
 Luka Gejak
