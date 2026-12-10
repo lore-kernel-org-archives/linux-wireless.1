@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861802;
-	b=1joZ9eAcKl0AgkQv2ICgObmIquK2B5pEYqkSmfcVIhzIEdhLzoHqO8W7i+H5lqWm1iLU
-	 NhMV90OYo53AfKWCy5/FSkf4s9xbf8B2RS5y0ucW8HIjXOgd+roQcyyBFBQqB/UmSghIH
-	 g8LlWatORxXIQjipdtRjUrp1weOvOOrBSdkow4YPAklhWx6+WKI6AGgDHjg+ijJp2C8Lu
-	 Fd+HpWMODW+uyXqY0Dec4GdKMvPe8mZT3pbjO0KggFyDyDBq7oYC08X4qEH4WZH0jX6I3
-	 Sjp5pJCO9h83BiM+i6Ly+3DVRMaAWtijwMuB6UgXeD4dJLzpgvms20bfTDftOZ0w/KA==
+	t=1796861803;
+	b=LTS0y/HkVXe5vCgCFKOuUs0c4Z/+X11xyt6sYKMNuSwRc9B35TK6tSjNbXdkoJi53+sZ
+	 wbbulVoGVxA11LcdxI8VepC5yE4SS2+a+ktGCXjA9vOwr8ACmgjYeHlcPyYCK2GlvbyA+
+	 dsjbLYuEH6lZPS9GKvagljjI3Z9zBVbeYEkcOx7vB/riViEPYpPPfGKVAsbe1kTDS6kDk
+	 MiwH6GU1pYGYu5ORzVgooE7QykowlUmZ0fmCaD63XacZDvlq4qjthJI9RFpbDx126zosa
+	 SsCFU/e7a3KliDZW7MrALpQJiNsHqk3ofaloZP8rmO3WQjLIs/JqyAz5fv/GAgGU7SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861803;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VBAnN6+lbvZqBzlH4PmUInGxbxL8f9rFFKm82tU+9ig=;
-	b=s8fHMVOn8VSXhYLzMOaviOuiJ5F6v86w4iJhfFxF9jRmZvkpIzsme8jf8gAitJmEGTQK
-	 IW5nJcsUuY8ZtZvjhleRo8gsNth4KPReZ2VOghDRC2/zaTTnlLnukEKLuhBlIy9IdY8b3
-	 QAn21Oo/lVB7TPncRqf7S4E6X7Bkgc7YFhNBF+kEwFez2/5sFaC5jvffmyrdGVcZea/jg
-	 d56SULP79okXr+0pKEGHXrmHEdSL01jI16/lmWz9zImdfNmWkJRCLvHp7CjcgzmOmGRai
-	 Qf+xAx7wDA+Ms6vvssrdjrvd2G+txjy/10eFIe8uvpZea1VkEJVP1R/1i/MJfgYIgCg==
+	bh=nMOo+97cyxYYbD0aG9S5Q/yIjR1hc4mnuR5BJvF5ORc=;
+	b=gXMIgW+WiawabsPhXuA3sOcDqJor3zocTQtOMWokbHSvudpajp4StZDoqM3rwLXHLKM/
+	 FfY+5JHMrBk+FP1sHry9aMxaTXWEr5A+cejFFEh9V85qOKxlhXFeFn9gT1GR89PhEzA4y
+	 zzmVVdNpgTfkkXot/AF8lDFRTxN3PNRLUSDrFwjB4XEaWfTqXWM4m5g1LRS97NSSWhrpF
+	 xencQl8ocRiwWZElniRs6dPc4HdNhQF0bjgyo0rCxeUvnwIzv34G7bxP/7PW1vFRxQ1mi
+	 VbPmjVjZqa5VcbT7ZaARMO0Z5BLELd0BqZ4gKHvdCaNCkhLF/eT8k+RRJYosRKpCt4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JSGxXhL/";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6xb8QK3;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A736606A336
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 00:16:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A736606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54069606A681
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 00:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54069606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JSGxXhL/
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-389b2887035so65964eec.1
-        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 16:16:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s6xb8QK3
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3282db206d3so141956eec.0
+        for <linux-wireless@vger.kernel.org>; Wed, 09 Dec 2026 16:16:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796861801; x=1797466601; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796861802; x=1797466602; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VBAnN6+lbvZqBzlH4PmUInGxbxL8f9rFFKm82tU+9ig=;
-        b=JSGxXhL/zXlomTpKd7gTVTIka3ilVJ8v4FqHRBZ+WTcuzq568PGDEnAjFTfP3JQsri
-         g2ykwLIu7XyJI8FUUrv8yzlQlL9yvNhZCupwwxANdSbXsV7EklTOQz2Eg/xl+y8P8kiF
-         bUuvQ8M5xnGSrordnddGE5tHNXTtuH7NyY4yGM42l+7giTsfNrcyHfetoXq4gJs5eGOG
-         iROev1cTiZrAamzVlYyYfc9ncAQveIU37czw4wEAaOE78L/serd/xHz3c6Tfkrv8UMzB
-         iHkF139i3fP6K5bQ8qrbGwx4SCuJrl+X++qNbhm/t4Pv10Vy+LKlW2nJhPC5Uxnk/O4L
-         uuHA==
+        bh=nMOo+97cyxYYbD0aG9S5Q/yIjR1hc4mnuR5BJvF5ORc=;
+        b=s6xb8QK3NlC3eNYhwQBL5ncICQlwGhsFImxExMCjzGdGU98eB6GJTggeXRts3chAi7
+         MkRCx2T/ba7hNAUILrKRlfVZe5RdDkIC3z8cSM2vdgrpeKrbgM937QirFIveuGifdKQi
+         mx7uZo2yGP4Mxs5G8kKuv5C3lEYCwOL0mStlCWLTC/cbtmrvRIOk7jb4dCg9CnWtd7CW
+         B6HHxbmcZIK28eQVQNcxYIkyDHj6HkCNVgIRmk1dUpCVrYpJyS8lmwphInN+PACxSO89
+         hiSA8Q0a9c1Z9lLl8cRkHtzDcL+o+2zt+OpyvVUI8e0WXDagwNrZW8ORuZRJ0WttSniV
+         3I2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796861801; x=1797466601;
+        d=1e100.net; s=20260707; t=1796861802; x=1797466602;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VBAnN6+lbvZqBzlH4PmUInGxbxL8f9rFFKm82tU+9ig=;
-        b=sBllrhOJcCg9JnPbbntf3mrdF6z+gccczEia5svirYkcKPzzmVJYXKyiAhJ+fVaz5y
-         i4eOvAx2dx0YsimHQA2JaBkYXNbl8BCjKf4K5DRXRijzfY19D1C35u365/ZxTISwlOiL
-         r3c2C/sO812QYI75416zWOm2Sr/YWudmmcnZwoD4W6atGkCPYERvQgRP87xLXAE4qdC+
-         bPKYQsfcAzYzCFT83GKwBUOmEqXRp6vqFDBIiuL+64FKc8aC+I+ZgEJf83hpBONeT9Jr
-         coFkTobGEWchygGQqGFhopQ+RAQaTmNZnv1z1bwHoH/uCp3gO39IUizFUg42wAGzl1f3
-         5jLg==
-X-Forwarded-Encrypted: i=1; AL+hErHYqwx59Ct0gSJuYH/umLrpIQoZuQQtg5ps16wSiQgsa4HrTp+oePoPsBHSVj+ZKCqyVatayvXInrXsPtlynw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0JSPJDNXYtkbxq3E5FMjGycr0KFhzEi7yDisqYe0IIiNds8UF
-	icsJlwVi5xeNvbCS+0U7XMcAiWTJOmnwCysZO0C1WfZUHtbE7JSs+HRL
-X-Gm-Gg: AZFdTZcyf0EcOne6DfgEr1LLXVK5n/irOpwbDk6TzWtYydzkpVL6H/QlWOnBrCxZURO
-	Zvr/64qY188eswtQPXrK2s6Fp6zZyP2Fgb4KpsU8GG+4qagBNXZwOH/JUDQeGjjAWOUUqg7FPf2
-	WmlkPG6zmXmZYfRt/WauBCg79f8JEyuQYR8gYGAxV6nJ0wI4pY0yN2P7vahTQNBkkZP+GuB0pcO
-	WjeCZnmFb5Doq+13p8DzRF2LQggZccpATL+Os/KMeCLnZ7k0KUfZ9Qe12eLdBBWaOaH5GyfasSE
-	6RlAAWPWhu3ryRM2zO3xgbDhzGZPokF7eIacFJtLG2wqJ236vaonYn9Tzv+5fP9ln7thso63dHr
-	rVTE9Kq/wYDyWkyK2Hen2HKnpDOFmlflr02DtI7BUFTjI6+mGmoCs5RG+aJaJPS60axxxBcV4h2
-	/2pTFq8Eg9qWQrlUA8/+gVd0RhZrrUulnYBSxcLIsA/D07r/HuD36QrmdqxurfVcfH9wWqGE6x9
-	/DchsW0gLVzQ85RE8oaL63/y+mDeOMm7gZamvBZ/c0kg5oNDQdlMzEtftsU9TAzT2QNs8AXm0Hk
-	GXNUvhsl119f0BVSJYRCtyEf9sfe1Ga60V52fVnenCBS22BM8P71i8Il6Df2e2qgoXh+uvAVEeR
-	fEYeJRgLUcGwMWrXErT7V/KwxKDgyt68Hck8pAGSzU8CozH7zGaQzCzOFiqlLNxHRwErika38jh
-	5OYk1U6JHg8Qo4T9JytTh1NqQ=
-X-Received: by 2002:a05:7300:e9d4:20b0:378:1191:43ca with SMTP id 5a478bee46e88-389bc57608fmr4429475eec.18.1796861800963;
-        Wed, 09 Dec 2026 16:16:40 -0800 (PST)
+        bh=nMOo+97cyxYYbD0aG9S5Q/yIjR1hc4mnuR5BJvF5ORc=;
+        b=tBkhRip34hloq7QVIC3IBpwQeoIipJ8J7P8jGwa42suMgGvAnzuyi/JN7i2QXfYRht
+         xCyvXbDnKgcc3CoxF2fYlSsJKddyHk9ekUCC6rjba3MXEJupKYwxNPjqXd74Pqm05jvS
+         u4wWjk+SzEoHb6CQSypV2PciEGZ6VtQ+93cs2DNBPmHcVEmmb+mG2dBpaM7cQeWHfjrz
+         JFFw2QmZk/or/IvVWw1C25dgbPA5I9+waZy+EOmSNIFk4E+qyCL+YJV1p+o6mkBlKT9G
+         477I+KqGaUtK1fmQdWW5121XhFZNaSSuzJUqLZEA2s37C9OKujtoJL8GYsMX3txEns78
+         xhWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHDCZ2GTeSPW78tlbTPT2U2463dM3/p7+kdGgiVYom129HTYKXlrFv0xuOAQXt4CwLmtoTDdKCXRWfJL1bbkg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEq820EOyInIBx30w0UiqfgCN+qa6mhTHloI+Bs3WnLz3PdSpnY
+	uxHUVlj6qAbt2QIx6/p/zPR+9u/JOneiJAtyf8IgWTib2cXdMv0391me
+X-Gm-Gg: AZFdTZeCCbARkTUG2JFKAS0CzUZQOn+zTYIc1cBPHLlV0CITcXEWnQhcD32cs9uCBIM
+	c6M7n0wAMNlib9AVpCKt3k09JqUG0KNno3Ef0TvM0UvJwAhYtq7z2dk41PFLBCjwdpJIEuOotJb
+	LsbEQzsTQ2E+oxs8yBwuhe7ME5knOg/0aB7AwvluCIHoLKK2gdL53YxYb9C6Qzp47tzUOJqYMMf
+	r+5npAEVorAvHGTuxN8LtB38PcnKjGgWStxiTOx75BOLmE9teGUHlo1Bw/5/Mg7tlDQ7kGQt+7/
+	TmQsITNrQqF1LeCoifJUGtJz42UTyo+W/ISoUYjqYmwwt0iw1FiBDY8HEU2MizhYUm7o7/Pm5z7
+	71C4fOAmOtAGWHkGcpAuQ8Q2pyCs8ntkYS6gyFqW5CMd5/u6QfZY1cWUB4eCbFI/MdIr68xr0M7
+	0jJjivnGOD2buIDkyebm6S7JUPT791mVroHRsIcXeOoBMeNswjHSrdhWE+d4S1x0/Jwdj2T8CWR
+	HUt2oKBL98Y20wArTwoQITkn7Rf2gSHEJkTafsrqB+Ll6xKKjryUQaOFcH8y+Oox/67pegV7YKV
+	0hx5kHD+0b9Mj07FGcT7tajHDyT2LwodXdfJJ0VhgvCy86vhlzc3gF3n29absdIsCtndF0FHMuc
+	wjHob3kSdgvG9qXU38ayKVdtadJ5Ho1qlLaudzuAwM+hgNDJZUWEQ1VsPXk1fqWwBRx9L/jNSJQ
+	3WZY8er5LjXD5V+xgOc1cpHG0=
+X-Received: by 2002:a05:7301:1f0d:b0:386:3817:354e with SMTP id 5a478bee46e88-389bc3199a0mr5676641eec.9.1796861802327;
+        Wed, 09 Dec 2026 16:16:42 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b262sm11117161eec.14.2026.12.09.16.16.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389bef6b262sm11117161eec.14.2026.12.09.16.16.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:16:40 -0800 (PST)
+        Wed, 09 Dec 2026 16:16:41 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -94,9 +94,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v1 1/9] wifi: mt76: mt76x02: keep frames with a bad FCS away from the station
-Date: Wed,  9 Dec 2026 16:16:11 -0800
-Message-ID: <20261210001619.110708-2-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v1 2/9] wifi: mt76: mt76x02: report TKIP MIC failures
+Date: Wed,  9 Dec 2026 16:16:12 -0800
+Message-ID: <20261210001619.110708-3-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210001619.110708-1-rosenp@gmail.com>
 References: <20261210001619.110708-1-rosenp@gmail.com>
@@ -111,66 +111,148 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Frames with a bad FCS are only received while a monitor interface asks
-for them (FIF_FCSFAIL). mt76x02_mac_process_rx() flags them with
-RX_FLAG_FAILED_FCS_CRC, but it still assigns them to the station of
-their WCID and marks them for block ack reordering. mt76 reorders them
-before mac80211 sees the flag, so a sequence number from a corrupted
-frame moves the reorder window and makes the good frames after it look
-old.
+mt76x02_mac_process_rx() ignores the TKIP MIC error bit of the RX
+descriptor, unlike mt7603, mt7615 and later. Report it with
+RX_FLAG_MMIC_ERROR.
 
-Don't look up the station for frames with a bad FCS, and don't mark
-frames without a station for reordering.
+That needs two more changes. The ICV and MIC error bits form a two bit
+cipher error code, and with both set it means that no valid key was
+found, not a MIC failure, so report a MIC failure only when the MIC
+error bit is set alone. And mt76x02_set_key() ignores key removal, so
+the hardware key slots keep the last key programmed into them. When a
+later key with the same index falls back to software crypto (CCMP-256,
+GCMP, a group key in USB AP mode, ...), the hardware still decrypts the
+received frames with the old key. With a stale TKIP group key, the
+broadcast frames of the next network then come in with the MIC error bit
+set, and two of those would start TKIP countermeasures: the client
+disconnects and ignores the AP for 60 seconds, on a network that doesn't
+use TKIP at all. Clear the hardware slot when a key falls back to
+software crypto.
 
-On an MT7612U AP at 5 GHz with an Intel AC 3168 client, adding a monitor
-interface with "flags fcsfail" made the AP lose 3.3% of the pings from
-the client (about 30% at 2.4 GHz with a b43 client). With this, no pings
-are lost. With a b43 client sending 40 Mbit/s of UDP at 2.4 GHz, 0.7 to
-3.3% of the UDP packets were lost, and none with this, while the monitor
-still received about 3000 frames with the bad-FCS flag in every run.
+On an MT7612U client of an RT3070 AP, after a WPA2 network with a TKIP
+group key, no MIC failures are reported on CCMP-256, GCMP and GCMP-256
+networks, and the client mode shared key mode register is cleared when
+the software key is installed. As a client of a b43 AP, no MIC failures
+were reported either, over WPA2 networks with TKIP, TKIP group,
+CCMP-256, GCMP, GCMP-256 and CCMP keys in turn.
 
 Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
 Fixes: 7bc04215a66b ("mt76: add driver code for MT76x2e")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- .../net/wireless/mediatek/mt76/mt76x02_mac.c    | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ .../net/wireless/mediatek/mt76/mt76x02_mac.c  |  7 +++
+ .../net/wireless/mediatek/mt76/mt76x02_util.c | 49 +++++++++++++++++--
+ 2 files changed, 52 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-index 158aa356b710..2a9b51c8e251 100644
+index 2a9b51c8e251..c25c4616f1cb 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-@@ -809,9 +809,17 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
+@@ -809,6 +809,13 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
  		status->flag |= RX_FLAG_IV_STRIPPED;
  	}
  
--	wcid = FIELD_GET(MT_RXWI_CTL_WCID, ctl);
--	sta = mt76x02_rx_get_sta(&dev->mt76, wcid);
--	status->wcid = mt76x02_rx_get_sta_wcid(sta, unicast);
 +	/*
-+	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
-+	 * interfaces. Keep them away from the station and its block ack
-+	 * reordering: a sequence number from a corrupted frame moves the
-+	 * reorder window and makes the good frames after it look old.
++	 * ICVERR and MICERR form a two bit cipher error code, where both bits
++	 * set means that no valid key was found, not a MIC failure.
 +	 */
-+	if (!(rxinfo & MT_RXINFO_CRCERR)) {
-+		wcid = FIELD_GET(MT_RXWI_CTL_WCID, ctl);
-+		sta = mt76x02_rx_get_sta(&dev->mt76, wcid);
-+		status->wcid = mt76x02_rx_get_sta_wcid(sta, unicast);
++	if ((rxinfo & (MT_RXINFO_ICVERR | MT_RXINFO_MICERR)) == MT_RXINFO_MICERR)
++		status->flag |= RX_FLAG_MMIC_ERROR;
++
+ 	/*
+ 	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
+ 	 * interfaces. Keep them away from the station and its block ack
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_util.c b/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
+index e5d9d1bc9415..52dc596343a1 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
+@@ -403,6 +403,41 @@ int mt76x02_ampdu_action(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ }
+ EXPORT_SYMBOL_GPL(mt76x02_ampdu_action);
+ 
++/*
++ * Key removal is ignored (see below), so the hardware slot a key falls back
++ * to software for can still hold an older key with the same index. Clear it,
++ * or the hardware keeps decrypting the frames of the software key with the
++ * stale one and flags them as decryption errors.
++ */
++static void mt76x02_clear_hw_key(struct mt76x02_dev *dev,
++				 struct ieee80211_vif *vif,
++				 struct ieee80211_sta *sta,
++				 struct ieee80211_key_conf *key)
++{
++	struct mt76x02_vif *mvif = (struct mt76x02_vif *)vif->drv_priv;
++	struct mt76x02_sta *msta;
++	struct mt76_wcid *wcid;
++
++	/* management frame protection keys have no hardware slot */
++	if (key->keyidx > 3)
++		return;
++
++	if (sta) {
++		msta = (struct mt76x02_sta *)sta->drv_priv;
++		msta->wcid.hw_key_idx = -1;
++		mt76x02_mac_wcid_set_key(dev, msta->wcid.idx, NULL);
++		return;
 +	}
++
++	/* don't clear a group key that is still in use at another index */
++	wcid = &mvif->group_wcid;
++	if (wcid->hw_key_idx == (u8)-1 || wcid->hw_key_idx == key->keyidx) {
++		wcid->hw_key_idx = -1;
++		mt76x02_mac_wcid_set_key(dev, wcid->idx, NULL);
++	}
++	mt76x02_mac_shared_key_setup(dev, mvif->idx, key->keyidx, NULL);
++}
++
+ int mt76x02_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 		    struct ieee80211_vif *vif, struct ieee80211_sta *sta,
+ 		    struct ieee80211_key_conf *key)
+@@ -422,7 +457,7 @@ int mt76x02_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 	case WLAN_CIPHER_SUITE_CCMP:
+ 		break;
+ 	default:
+-		return -EOPNOTSUPP;
++		goto sw_crypto;
+ 	}
  
- 	len = FIELD_GET(MT_RXWI_CTL_MPDU_LEN, ctl);
- 	pn_len = FIELD_GET(MT_RXINFO_PN_LEN, rxinfo);
-@@ -847,7 +855,8 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
+ 	/*
+@@ -434,7 +469,7 @@ int mt76x02_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 	    (key->cipher == WLAN_CIPHER_SUITE_TKIP ||
+ 	     key->cipher == WLAN_CIPHER_SUITE_CCMP) &&
+ 	    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
+-		return -EOPNOTSUPP;
++		goto sw_crypto;
  
- 	mt76x02_remove_hdr_pad(skb, pad_len);
+ 	/*
+ 	 * In USB AP mode, broadcast/multicast frames are setup in beacon
+@@ -444,11 +479,11 @@ int mt76x02_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 	if (mt76_is_usb(&dev->mt76) &&
+ 	    vif->type == NL80211_IFTYPE_AP &&
+ 	    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
+-		return -EOPNOTSUPP;
++		goto sw_crypto;
  
--	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL))
-+	if ((rxinfo & MT_RXINFO_BA) && !(rxinfo & MT_RXINFO_NULL) &&
-+	    status->wcid)
- 		status->aggr = true;
+ 	/* MT76x0 GTK offloading does not work with more than one VIF */
+ 	if (is_mt76x0(dev) && !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
+-		return -EOPNOTSUPP;
++		goto sw_crypto;
  
- 	if (rxinfo & MT_RXINFO_AMPDU) {
+ 	msta = sta ? (struct mt76x02_sta *)sta->drv_priv : NULL;
+ 	wcid = msta ? &msta->wcid : &mvif->group_wcid;
+@@ -481,6 +516,12 @@ int mt76x02_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 	}
+ 
+ 	return mt76x02_mac_wcid_set_key(dev, msta->wcid.idx, key);
++
++sw_crypto:
++	if (cmd == SET_KEY)
++		mt76x02_clear_hw_key(dev, vif, sta, key);
++
++	return -EOPNOTSUPP;
+ }
+ EXPORT_SYMBOL_GPL(mt76x02_set_key);
+ 
 -- 
 2.56.1
 
