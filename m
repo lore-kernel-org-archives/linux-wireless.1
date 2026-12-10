@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926110;
-	b=bRcPpk5F6bYsTK+qS320PfHkSs6hQwdoaABgy2z6jlkACcQZ8vujAVuq2TO6M+EfI2h0
-	 XZxjXY5PZbI3gHQvsqDIJC5iVqRDmzLiPrQ4fyhVMB4kgkj33p93SvpgAMxoWIa/3Nikj
-	 877EIRX2/krUhDtm3m7iVnwgWivUS+Dt9y8gt/HYdnw0bX8eLaD5tWJZE05Ph/PxM96n/
-	 gJPOxaA1c5JPJhqN/aWxI+1PvsJNyjCaHvrHYIrYlgBGKmP9vE+kD84sL0OcSacd1eyKl
-	 W2Gc+h7TWy/LKhRCbmE6G3+BjdR1G3U1LcdW+N0k+Aw+ml5RINWafAH0sj3tFFIYIWQ==
+	t=1796926151;
+	b=uHlEkWzD4pfakCyP9T15r7VCopN/I69yVCGy4Ny5WcwbwTzLQj30R81+HKdFGkERLaJl
+	 WZXcdnAdG2qfL2zRBiUXmhRkNQByo/QHHqk0IxmDjqSn9pp4Xtjmj/Bj6/sg6j7RV6Qrm
+	 jkqWeDYbqIxRz0lweOYwOUqJpZvEu55UVmb6RA0yqGD1OqGm+yu7RtkVr39fpS5caBYVV
+	 AUnlWv+D+NuuyRR5Oyu4cYL/RiK74Vl0KtuhZ2+k6xd4EY6sOV9/ov1NdBPGY/v1qtKLM
+	 al9PONMrAgIU6wrV220UlUXsztcH2REUjszzf4i+pxhgM9XTjtyHI2zinYqDA6OKeNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796926151;
 	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=7KWiYI/QHnyNr5bJkqVESytSNeuo+gROBJsE1HlGHTo=;
-	b=RGonBWWRK+uoLvwHKdytW8VhZMqMCJxd/8bkNwLXHovCS6kRKgWczGl2XoTf8yDLxRWo
-	 aaqXODTMatED3IX6G9AHgROMCkBiGLfteCw3Vi4KUHmz6XEZ+2fK0Z/3sZxzHcq7ABUJI
-	 /qMHPDZdmb2qfq4p7Oxckrkyid9242PhDz03kzJltZIAGwfgmU9//NoQldoCm233yM+Pb
-	 3yXvk337YWf/Y94fQNPY7EScvX7q42u2z4VEE/KAmnhXdgkN9rJcKNVz+OAK87Sb+0waf
-	 brp2QxF7qTv08/wIUGfP3ORtfcMYub73ySPrxR40l0vuWb1DZrHrCUxPLV2drh7bWrg==
+	bh=G+Z0iHfiJu+MAtFvnISAVnGLgO9+05yJjOFVVFXdshc=;
+	b=zHoIV1Wluo014AI5h8d6jDWyGOMjNp6LV3NuQ0XFpFmPnsv0DI+pxEl1nFFYmU0KMRTj
+	 Cs0Pqb8pI3TDNdhOl5d9KHyyYN0htzq39ouavpWtH+mKf3HCY9AoFLM83GxZD3Di9C4r0
+	 rdY+U81lAJ5K5IEdxQzUJyoBDXmOFkJlFTMRtlSZNUlPZkd3KTYe/ChquCK1cyAzK+DQQ
+	 Xzl0CA0dA4ggv39RFy23estcYvpIhsoTdUPghnnhFbDf4XeCIfqUiQkBNmQxJcwGZ8O4j
+	 QaqKlD2nie8Xgg8Z77QKAM4wQkgYGyF5SlibZmitRkVwA0GPF8cm3wm0ijYMQWAAtxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=E1ICZrBc;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=g9IZsOHX;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F07606A334;
-	Thu, 10 Dec 2026 18:08:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA32606A6B2
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 18:09:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=E1ICZrBc
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=g9IZsOHX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
 	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=7KWiYI/QHnyNr5bJkqVESytSNeuo+gROBJsE1HlGHTo=;
-	t=1796926107; x=1798135707; b=E1ICZrBcCmKwhzmY76FSylk0RbaRNRNQcswau9iICAv4IBC
-	gWQZpZxpx3CkfcvsQPwbY73V3RAet5mKSZ+LjdEC7wR8WmnVy6hNMQKmjuuigoGdB2NIUpj08LuCB
-	FYhReo/gUcChU/4hYx3XkPIdCKfGE/B7oHoI1XD6dtZK4oqEksnNGSnMY9ZMWeI6YL7Y4xjQldYjR
-	GghMGn/eessAZKb2lMhBtnboZXNc5JGFlHBh2JUhaK+MbSpWi9R/wCDeM0o+Hz8kwUn6EFjDo+rTu
-	MMDdItZS3OV6kynFR13aBkx86S3avuRuWW5SYg/WMFubXcr+TW+zTxdOeV1OZopQ==;
+	Resent-Cc:Resent-Message-ID; bh=G+Z0iHfiJu+MAtFvnISAVnGLgO9+05yJjOFVVFXdshc=;
+	t=1796926150; x=1798135750; b=g9IZsOHXtTl9QiahNIOrGzSBaWWQR1rJ5BoPe0NOBMH4cQo
+	IetzJVyGpvyUZ9ccTtlDQR2sCO76aKxxui2F5z66hcuSyvO31vkAcYjKCYIaFm126g+7Cju1BgWqN
+	xyhqoDX0y0nXh7CPWhnnkAm5tc87Vns6iIvc2hROcVRhF28h0/zTzt30jZpVV0Ue3385cAG7uz6BU
+	rGrBCcH9BtBVztA5ezjZedVGtINvLyou+iDmrV58BR78CE0B2ZvvfB9QwiXgj74Vs3XtucKPJfIXw
+	Oas0fCtGSy8hYF+wN1O1wPnID+6cOyPcu9EAePSctsl32h0HBU5OxcpKC+LTT5ag==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xbiZ0-0000000HaQ0-2dCW;
-	Thu, 10 Dec 2026 19:08:19 +0100
-Message-ID: <1b33f902f5759303e5053120ec65df07422731cd.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless] wifi: mac80211: fix 32-bit CSA deadline
- calculation
+	id 1xbiZn-0000000Haqw-0UGM;
+	Thu, 10 Dec 2026 19:09:07 +0100
+Message-ID: <38e25368629d3c4b39f4497bf9db260627648d04.camel@sipsolutions.net>
+Subject: Re: [PATCH] wifi: wext: use IS_ENABLED(CONFIG_CFG80211) in
+ wireless_dev_seq_show()
 From: Johannes Berg <johannes@sipsolutions.net>
-To: rdhan@smu.edu.sg
-Cc: linux-wireless@vger.kernel.org, Benjamin Berg <benjamin.berg@intel.com>,
-  Miri Korenblit <miriam.rachel.korenblit@intel.com>, stable@vger.kernel.org
-Date: Thu, 10 Dec 2026 10:08:13 -0800
-In-Reply-To: <20261206-mac80211-csa-deadline-v1-1-c355824d8c3a@smu.edu.sg>
-References: <20261206-mac80211-csa-deadline-v1-1-c355824d8c3a@smu.edu.sg>
+To: Pengpeng Hou <hppiscas@163.com>
+Cc: linux-wireless@vger.kernel.org
+Date: Thu, 10 Dec 2026 10:09:02 -0800
+In-Reply-To: <179635138474.74470.4467800234628338426@163.com>
+References: <179635138474.74470.4467800234628338426@163.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -71,28 +70,18 @@ Precedence: list
 MIME-Version: 1.0
 X-malware-bazaar: not-scanned
 
-On Sun, 2026-12-06 at 23:24 +0800, Ruidong Han via B4 Relay wrote:
-> From: Ruidong Han <rdhan@smu.edu.sg>
+On Fri, 2026-12-04 at 10:29 +0800, Pengpeng Hou wrote:
+> The wireless proc iterator can identify a cfg80211 device through
+> ieee80211_ptr when cfg80211 is modular. Its built-in-only guard
+> nevertheless omits interfaces without ordinary wireless statistics.
 >=20
-> On 32-bit kernels, ieee80211_tu_to_usec() can wrap in unsigned
-> long before us_to_ktime() converts the delay to nanoseconds. The
-> resulting deadline can cause mac80211 to switch channels too
-> early when it handles the switch in software.
+> Use IS_ENABLED so such an interface can still be listed with zero
+> statistics. No call to the cfg80211 module is needed here.
 >=20
-> Cast the delay to u64 before multiplying by 1024 to avoid the
-> 32-bit overflow, and calculate the deadline with ktime_add_us().
->=20
-> A standalone arithmetic test checked the new conversion on i386
-> and x86-64 for every delay from 0 through 16,645,890 TU. Built
-> mlme.o with GCC and W=3D1 on i386, x86-64 and ARMv7.
->=20
-> Fixes: fbc1cc697309 ("wifi: mac80211: use wiphy_hrtimer_work for csa.swit=
-ch_work")
-> Cc: stable@vger.kernel.org
+> The issue was found by our static-analysis tool and manually reviewed.
 
-This is utterly ridiculous.
-
-I should really make a new rule: I will drop your patch if you add a Cc:
-stable tag because it means you used a stupid LLM to output it.
+It's a good thing if wext is broken. Not taking this.
 
 johannes
+--=20
+pw-bot: reject
