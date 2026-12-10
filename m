@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796919142;
-	b=JwxCbuvWYLkplYeXh9iTYUxZPszsZMFStguVMIntfF6RZomLC/Buoi2kyRaaBZF7KonB
-	 Tf0ZSdrq3xg4ypCV0gpvhKI+1tJq7RhQ4NWEbBFyoIOdrh9xfGswo1dguqdihzPCofxwU
-	 fYbD/9frqRkYGolQBzViic3M9MlVEbSZmB2a+0y4VfM3buT65d9lH+Cam63D6cZUhtrC/
-	 lHzYqYjEYAzvWSf3bz2FdeqVKN3xYrMwCMS8713g+LDjwqE8d51GZqfqxiZSWjAN6wrsE
-	 JU6czsvSHtEqGxPKD427WTJfCRt6F9qXLhbuFqVG0sH7S3EGpgNjB1O9ey+0fOqcoEw==
+	t=1796919143;
+	b=NFPJqNNz9+OiX1Zl9l2EVJ9D6XESUswFUNuT9rrs+pK57RNmisGMm0t0hnKPD1hd2TJy
+	 vQ75WobnP4zqmTesCWc2iH+GPcDzwovNn87NMJYOvdj/l2s++Pb3jUDCkP2sE/l/25LMJ
+	 LZAH8nIF/FsPlJvOUGUeRfoAR8nFlsJPyn9Uu1qNov5cLispRgN3Qclk9axRMFgNJfoiM
+	 WkzYsIlaxbIV1leqjBpRG+vYKbaYak0E3zGRKwlSmlwu49ffQfby85DxmcR+aaiGxr7g4
+	 CM4VF1rtYDdUysTE7muMyN8kEBHYxAbxnuzMppmDGIleAaAUMogsr6FXaCpYhsxJ/1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796919142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796919143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xIABIO3Y6wLA2hfwu8pKpdtZtU1IGpzmjGCS/L3dz5M=;
-	b=SIYQZbt3MjUwNICiqjRb7FEVRSS2meQb1cppsiURgi+oYQcDhcFyV/8eLai4cSt9Inwj
-	 2NIjnC3BCZWUUO4mV6QGafjyvCWR8rhTmHgBcrNPxUSlvuHIgSqKevNfxRoNGTJnz5bo2
-	 rsFuFfY4fkLMrvwtqYRAoaIVatLEV5mLNlwi3ESIoe1/thaCPB6TB0slNtFiQ7I8FCTgM
-	 dTSwrL/ILWD0fzHWJQYotvA6vjB5a5+JyermXsutXViMgicclkGQXEkhD05ukxTi3Fz4/
-	 ITVBRotvohTMr5OaBTODEkN6Y5Dg96flQL+qD+p6wtt4Dwg1HXlaRY9A43nSA5BrFRg==
+	bh=mQ+o0UqNFVr2KUlEdHYwf6BmGc4q9gLVqKW4iAIi9d8=;
+	b=LktmkE/81gXNrNx38Pywt04OTgrbRlorsyZFFyOpp649m4Ck9ko87XoYhyqi8cIMk+fZ
+	 oqlJmrlZT4J6jC0/kR/Oi8xF5TZLRr0HL9jjFJRRbp6JJhpnyu5yRVwWXcse8PzEVOi0w
+	 RCuBtEU43egiPguvaAgrx/7wrI3ELxq0q0Vhtt3AslRvMQzbkaAp9ywkKTvxVSJ7v5PZz
+	 fXU3g3qfE+De0bWwXXHxTG8eQcEx5oD9kb0OpD8VhxaWwgSStVkPZNq4s3N7FReXsbWNg
+	 ghAtlg7D13VtcCYrCDR4LpBc1ekDVhQMZd0m7amzu4JpuEqzfpDGcYEPFGpFqOFsxGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NEfevTYv;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YCV7iau+;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFEAD606A325
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 16:12:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFEAD606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F5D606A32E
+	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 16:12:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F5D606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NEfevTYv
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc1b6e4ef0so8450795e9.3
-        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 08:12:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YCV7iau+
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso16665135e9.2
+        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 08:12:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796919140; x=1797523940; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796919141; x=1797523941; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=xIABIO3Y6wLA2hfwu8pKpdtZtU1IGpzmjGCS/L3dz5M=;
-        b=NEfevTYvNuh7LSSl7bZHJnhAOZ5t+hGIQxUPmo/Jd19KxtwB6mk5+YXDA8OT1sZK/G
-         430GlxXViy8EsPGzxYfyUL2qG6HhcMCdKrfrofMXK2QruDSWU6gkSV21W93tx2eZuqPi
-         9f9XGXeaavBtHwWJTgoiEPMTk9R3vwb+2izvrQBA4yR9QBmR5CVh/68unPocoJL0wn8m
-         YkjLq1MBfYUGOH+NZkGxfmsrSoVkV4NNK4/f5VSWfMvJ6UYQi6Chsqh6KN5JU1OoK+bY
-         /YhNwRodjC2fPU9fZr9/EYnakHh6WlFY+wcaBs6Ai8IHjy5puvartUYGi5+wR67vyTcV
-         Pqrg==
+        bh=mQ+o0UqNFVr2KUlEdHYwf6BmGc4q9gLVqKW4iAIi9d8=;
+        b=YCV7iau+PLpRzQl5EUPdbF1/grVMUyapqbZXWS2uexWCsJBEvzJ3W34VJCo3RplZqY
+         Wed0frC+fpnlfrIvFs4tOiHIYOiF1xWED9hVYH/DDg2GoHT2JOrA2Co9pIYTJqrnGoqv
+         W688ERVagAfdYVhPAjlvlOCUF54fznCR9B1v1xHHjmHF+qgjlLJ7zdpdBM0akJQCBYYJ
+         MuYa3tT4bhjO8rCW4+cQAA2U0jIOVuB+4ROxzP9fJ+zJJvLfF3pm0N6mt7p/YQK86GGC
+         iCqYm7UxUoSdZ/t5TuGXWOIzZRtxdga3fb2UoFULKtJD1TYWVLCtzur6vWv+NnW7doM9
+         1gmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796919140; x=1797523940;
+        d=1e100.net; s=20260707; t=1796919141; x=1797523941;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xIABIO3Y6wLA2hfwu8pKpdtZtU1IGpzmjGCS/L3dz5M=;
-        b=Y/QqaI6C+eYYG5p6CSx07JHdu2qA9/ah1L3s60VffATamUjeyAWvUHJPgS5r21iYkf
-         LlBhNek4N+d+VjuWyrTktRUFwpaXpNFXvMKgyYWS+x+tpwQqMAj334x9vs/0OAtmLDZE
-         DUgQZJ/d51J3sn/0lyqOBZ3svDBOXsqMcSYwDe3/h3YBH0wbezIu6wVN8+2rwN5okj0F
-         19CRnG28WVfhL67iQVwgdKElyq9tmBi26Q6zZPI5g4e7mOeiK54NEgbA3E2qBA1DTsPf
-         giQNjoT9QPOB0pOFVyGgTAwxxwTrhqrkqxe1riIOicnPdIdE2lCtksvEkE4/uuu8E7b2
-         ejzA==
-X-Forwarded-Encrypted: i=1; AL+hErH0tnid3w4kN9Og131kY6pP9rT61n+jFSScPLBW3D7ySJhQyk/gJlu47WoSsx2/Lw3/LAoHWCVn3TMj+zlDbA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8AdUdnE/TYj4hVMwF13YGjgaCTJav/iIFjZ9YITOw7mjC94Fkx
-	XM3X/TwD+6mm770Ul+6LBOHhbE0h+Lk4uptiMTqDqZA+3gyk4hFwHD3n5+NCQV96
-X-Gm-Gg: AZFdTZfxIPbZQeBRP6B25qFVmhxiqTGeWrffjEUpUtvhUirG7G8yqFejKp4NJsVJDnT
-	z2irgPWzlA3W3CoRuUGHQYGG5Axj2Z1zq7RSUmbHQGY18+5Wv0BzGifuN5r9UI+Pc71i7gQaiL7
-	Dn2EbcdjEPay1NJQSsEVTPZT0ea3ZpFU73Awwy03DCnuNkZv2oe+nr3rgaRZcXGkHWFyjSUWp1P
-	tC5S7glZanFPip2GDi76Py3yKQl098PeLgVbY7NTAZ0zCnLGJOPiU99QUPT1ZKIhXrUDnvEHALY
-	yM6A5VjF46bdWHnWiO4NLMwXDhgTWMv/f+szychnSKSDvxwggR2kHWh8YmLgBkGnll63LKLlNH2
-	TWDyAZj64bm26710jRsSEMx19KI0NbgJJS3+OpCfJkAejuoRTFlNQEgm8XG9HaGusM9NlR+3e7y
-	sGYOwTZJbJu9UN5pJhFWC/0cib7RyaBgoBqrbRnHGMVoFeOc5A7g/WfNxFm6C72v1O+cSbq4VyL
-	hcFJXs9Hm8UGUl0Yx/mZ5Jh8ywScTiAJFEVN5lwfQS6iH7fIXHvzOfiEQYjrtPRlOG/AAGKfRmg
-	x6zwexGqKpHtS8wUcmhSB9x2AGOY3K8iWxk=
-X-Received: by 2002:a05:600c:c172:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc1bc5713bmr42190195e9.11.1796919140314;
-        Thu, 10 Dec 2026 08:12:20 -0800 (PST)
+        bh=mQ+o0UqNFVr2KUlEdHYwf6BmGc4q9gLVqKW4iAIi9d8=;
+        b=z0x4dcYdf2C4sVdstAUpnaa2wFZ3j9vpaIpgkgeQZAqRzjOn9gA+BGwAoTLXwTfMu0
+         1flccR40LgQHWFMTpQSofq7JpHPMXkiMi+sl/pPlWqlO0q0D44Htft6sDsfMdZypFqwv
+         d/sJt0wZgj0ZW83oYug4IRCmMOo09IBy8OXaJMrZGHJWwVEH4zfK99igC4iS7hXnXYeH
+         /2Kc73K8Zkgp+Tk4Qr2CV00gollNYCnDnOh6+yAqb4kYHfX6i90VVD/OgwVS1fqkV23D
+         9f+rwNIvm+9yyM3nlgDbyNQy1eP/dGwjaKKPXo6ibnz3WRvzQ1XGrdc82ZvHwEhWKWaF
+         sicQ==
+X-Forwarded-Encrypted: i=1; AL+hErHwr8TLvpNblnpjf6jGJI40FAKQ1vq1OJXsHcw4QpxtOcnBt++xnBVtMhYXn/qyhqyfdmSEXiSeWhdHEvd56g==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8HmOXcVrlpJGlbF6ZIDkrouq+lz0++5flVqOfOgOzzv/gGO1bK
+	c1jsEuWi06kHN++rz7FSUFfe+Im9xC1HxffyjqzbP2BfJspuCzFvNOaxfJ3wzgUi
+X-Gm-Gg: AZFdTZeaSQEh6LjkhuLJcRIPGwY1d/rry9fW4tBVKLkF+dd22JCZ/7jCpeIgCUSU5h0
+	h78yXGBfiRgHCVU4P1uOOokaKqVu7Go0TdoFvo6BiLdwAsmIiVffG0lZOhfgb973DwXYfgOlEUK
+	GrcTwWLqb3a5B4H2CRcnTxa/RarYPHXcnCgZN8inx03DS5U+boiZpqBjZMm9E5b9ZldHVeAppYS
+	9LxdRX4BSxOxrp2GOb/lxovGBCBRsUgKi/p4u9SxdO7gCChEPQaidN5NK5awmMg1wlSh2V4RVxk
+	itVPIk18KjYY1fEi28g3ZR73bELobEPEK6lSK+AK98XL6DW+a5VRP0m02wYG0B+qkIlPbo0zOms
+	199BGphkQyLffkZld4qK5fIOr/FYHktQV5UxU9L7XyWSONIvq7WVS93X++yQP+oLC3NtxKVF/cM
+	xyQKLtKFkPzLaQ58564v5a3uLNqgJHcgDXuwsrc1S6SNo+eAKcIgL4B22ZLmHh7UeQB+FqUTIhc
+	MmTUMO6v1CTTkMMAEuf4hFXnYRcd4DSElaN8z3OwbW/zcysr5RooU3Pzpph9De0Yljycn6R/hL7
+	Hgf5kVfy/41M8KUP3ZnUrFvuoIMPWihZ2Vg=
+X-Received: by 2002:a05:600c:1d8e:b0:4bb:e402:33b9 with SMTP id 5b1f17b1804b1-4bc0ed41079mr128790585e9.12.1796919141274;
+        Thu, 10 Dec 2026 08:12:21 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4b7508sm59461645e9.8.2026.12.10.08.12.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1b4b7508sm59461645e9.8.2026.12.10.08.12.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 08:12:19 -0800 (PST)
+        Thu, 10 Dec 2026 08:12:20 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
@@ -91,9 +91,9 @@ Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
 	Shreyansh Khajanchi <hi@shreyan.sh>,
 	linux-wireless@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH rtw-next v5 4/9] wifi: rtl8xxxu: update max report mac id on station add / remove for 8188e chips
-Date: Thu, 10 Dec 2026 17:12:09 +0100
-Message-ID: <20261210161214.3325378-5-mehmet.fide@gmail.com>
+Subject: [PATCH rtw-next v5 5/9] wifi: rtl8xxxu: set macid in TX descriptor for 8188e
+Date: Thu, 10 Dec 2026 17:12:10 +0100
+Message-ID: <20261210161214.3325378-6-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261210161214.3325378-1-mehmet.fide@gmail.com>
 References: <20261210161214.3325378-1-mehmet.fide@gmail.com>
@@ -111,71 +111,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Georg Müller <georgmueller@gmx.net>
 
-The 8188e only includes the mac ids below the value in
-REG_TX_REPORT_CTRL + 1 in its type 2 TX report, which is used for the
-software rate control. rtl8xxxu_init_device() sets it to 2, which only
-covers the mac ids used in station mode.
+rtl8xxxu_fill_txdesc_v3() does not set the mac id in the TX descriptor,
+so the hardware treats all frames as sent to mac id 0. The vendor driver
+sets it in txdw1.
 
-In AP mode, every connected station gets its own mac id. Set the
-register to the highest acquired mac id + 1 whenever a station is added
-or removed, so the TX report contains the entries of all connected
-stations.
+Set it, so that the TX report attributes the frames to the right
+station and the per mac id rate control works in AP mode.
 
 Signed-off-by: Georg Müller <georgmueller@gmx.net>
-[mehmet: rtl8xxxu_update_max_ra_report() and no mac id range check, as
- ra_info is per station now (Ping-Ke)]
+[mehmet: no ra_info fallback, ra_info comes from the station of the
+ frame now (Ping-Ke)]
 Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 ---
 
 Notes:
-    v5: rtl8xxxu_update_max_ra_report() called from sta_add and
-    sta_remove, no mac id range check (Ping-Ke)
+    v5: no ra_info fallback for the security CAM index, ra_info comes from
+    the station of the frame (Ping-Ke)
 
- drivers/net/wireless/realtek/rtl8xxxu/core.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtl8xxxu/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-index 900c0cd22fe9..74b8a81598fd 100644
+index 74b8a81598fd..06848dfbcbce 100644
 --- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
 +++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-@@ -3902,6 +3902,17 @@ static void rtl8xxxu_release_macid(struct rtl8xxxu_priv *priv, u8 macid)
- 	clear_bit(macid, priv->mac_id_map);
- }
+@@ -5575,6 +5575,8 @@ rtl8xxxu_fill_txdesc_v3(struct ieee80211_hw *hw, struct ieee80211_hdr *hdr,
  
-+static void rtl8xxxu_update_max_ra_report(struct rtl8xxxu_priv *priv)
-+{
-+	u8 macid;
+ 	seq_number = IEEE80211_SEQ_TO_SN(le16_to_cpu(hdr->seq_ctrl));
+ 
++	tx_desc->txdw1 |= cpu_to_le32(macid << TXDESC40_MACID_SHIFT);
 +
-+	if (priv->rtl_chip != RTL8188E)
-+		return;
-+
-+	macid = find_last_bit(priv->mac_id_map, RTL8XXXU_MAX_MAC_ID_NUM);
-+	rtl8xxxu_write8(priv, REG_TX_REPORT_CTRL + 1, macid + 1);
-+}
-+
- static inline u8 rtl8xxxu_get_macid(struct rtl8xxxu_priv *priv,
- 				    struct ieee80211_sta *sta)
- {
-@@ -7760,6 +7771,7 @@ static int rtl8xxxu_sta_add(struct ieee80211_hw *hw,
- 			return -ENOSPC;
- 		}
- 
-+		rtl8xxxu_update_max_ra_report(priv);
- 		rtl8xxxu_refresh_rate_mask(priv, 0, sta, true);
- 		priv->fops->report_connect(priv, sta_info->macid, H2C_MACID_ROLE_STA, true);
- 	} else {
-@@ -7787,8 +7799,10 @@ static int rtl8xxxu_sta_remove(struct ieee80211_hw *hw,
- 	struct rtl8xxxu_priv *priv = hw->priv;
- 
- 	mutex_lock(&priv->sta_mutex);
--	if (vif->type == NL80211_IFTYPE_AP)
-+	if (vif->type == NL80211_IFTYPE_AP) {
- 		rtl8xxxu_release_macid(priv, sta_info->macid);
-+		rtl8xxxu_update_max_ra_report(priv);
-+	}
- 	mutex_unlock(&priv->sta_mutex);
- 
- 	return 0;
+ 	if (ieee80211_is_data(hdr->frame_control)) {
+ 		if (ra) {
+ 			rate = ra->decision_rate;
 -- 
 2.56.0
 
