@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925838;
-	b=lAX0N9Bsqrs74cWdi6qh7WX8UAKlGvkXNqjmlG8POKdzaxU8AagzXM2XMt5k8ud73EvS
-	 X1XmN/dZ1xa5EUxk2vmrnPQtI0BDq8olD2Kfb2bOmJFKnFHv1fRYEf9am4Hq9jWfsfIO3
-	 wuqWLMPWOM2q49cXqnbgGH8JK38oRT3fXRhv9EVhg1FB5b3K0LF1bUpN0pDBaVObYDcIv
-	 XwDJEAKuvko1898wGJEQN/oZGH24eD+33U61v9qY1z4ailJuzlGIFLQDmKYGVrNNJqUR8
-	 9eFlzmUGDcGsV4Xjftq42jDjycwddGp9egKvtltnR7sR0/Bye2vnrGN/aF+xsUCPzVQ==
+	t=1796925841;
+	b=yswiRSjO6+6GTEQTfR47mTB+0mwrZmRn+Km9ezfwyIG+TuV/Z0qxeZX+H1+sYXod9Ijw
+	 IA4hlRsj8je2q4ZdcqKw163767dAenIEhjUFBPgqaK5R3+enBb9mkfg/Q+ClNvqiUt108
+	 KbwpR9/ierYX4eznFaTa7sThajXKlbVfDaUYQSzAhxqRDw6jgafaM47zc9+aW5PeBZezY
+	 2QJMGCL7m+qVuDgGznSF/sODdBvsvcT2VIXGA/9Zz7bU1xgqV0QNBJi5wGRGJkvXrlhyJ
+	 GH21RH+gcJ5crSLwnqhyjOi71ZmgT6IGCd3ud2fvyeFw5cwEbgP9dQtQxpfcYXA1MGw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925841;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
-	b=1NdDUL79iprXUHHRmO9WAdgTixetfUfoAFBPvuC6NdMCjtrEn3ohiaJvOMMWL1gED7D6
-	 XsWrJvm2twTY3227oj1vFrjBUUERAmxUK85kiRdy55k4V38LvC8mC9VOF7ipc2D8P3L0P
-	 JZI4aFU2e1V9kjNm+4nSFVyfEBlUX5IA7NfMhluOV2sdHObiE9uvMTFuuAXqF+az555Du
-	 XGJsZGy6D3wvbqzaP2A5FORVCAqcTN9pw0+OYfFFpTaCFAc36DrDY5zptZWBylm1HbxG+
-	 KaVgD5B0bWrkMBi+fnk9MfOkY4lc0RwyXUxmStkHGEnTXYk6Mo9n2in5mNbRPe0K/4A==
+	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
+	b=nCs6+9svjtfNtJovBooQW/HR4nFLH+7qxyZYJAB+0VWIhA5qNANyP7YKRQTdSv5tQkPd
+	 PbawqiTzLwgcmZQLRr1xzwJCLwZ3lLI4Wh0HaFIjE2xWw5GCS217lu3WtlgoaLTVUuQXC
+	 MkGLYRyGJ4RQjDm+fDJNg5Lt4pVzsS3LR155f1AlwcQfKuEx3r396io/nVF1cBxHpdQ6c
+	 kPaL5OjWdwTf/app6Er76HcGSRkm0OWBGT9XenXmZZKrky6/ixTPrAwB/VAiXvLrybGdK
+	 CnV4xHm5KWzuEZGVOHW4onQcKy/qVAhwlXGz3RS0wH0JqU6jr6MRCKFnQc/S/RJdx/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8BCZMed;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0oan+F6;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2DD606A31D;
-	Thu, 10 Dec 2026 18:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A82606A31A;
+	Thu, 10 Dec 2026 18:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8BCZMed
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D0oan+F6
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925838;
-	b=Y9UFcFuktx1Xu2vVnIud0ozg30RG95zZYMl4pylR/hs7N5LlyMBLffTg3CkzURbre7WL
-	 xX+laQdB4UbkDKM8jpGba9YEltkppSUd/9GpZQc4t3xhrEaGwxhS14e9GTeuGPBNvgLC0
-	 V2evUCh3+LYymiO3wwvu4k2MNcFa3mtmnvxbScLFxn8M4EFE2Ce9fWRQdytzOXvUWHrGV
-	 PJdn0qO9WqtzTNcZb+KixIZiYQmPAN4Hia/VMKTTD6qXzMrB7J4IEYUHg+G4+DC8NfWwa
-	 Yu566XyX/Nv81dXI9SywctHcaemW355E4lOMDXnViOBa1eTUFTBqG89N2IKIe7PU4Wg==
+	t=1796925841;
+	b=WDrEKNDMHlzk3BzVkVmq2AFzgCDLrD3gCRGz/9u6+dUbRbXXXIttRAvCXr9mbZh55RkI
+	 ix4oCRyUg1ue5C3tyRs/M1IgEP79OlN3d6BHB6jbu9FnjAsrt5chzJpufalK5ib1CzvLG
+	 peEcMbM23fNvfyo6cvcnhRPS2WWFL70rVLghbaxyiNPetldP479qQeFx35qy2IemREFZd
+	 moMQko8C7xzcsFQLptE8/z4d/a5ikeAVNcty9tVqHlJaG4TXvwE4uZ56caQuqgr/wpW+J
+	 wDNher3jwjAjevIlDYpZpgjcODjZSqRIiklkKkXJB6XWYcdrLTzcu1SBzE2vLurOo4A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925838;
+	c=relaxed/relaxed; t=1796925841;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To:
 	 Content-Transfer-Encoding;
-	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
-	b=LZcu7cNVD/VsLdDJsQQ5Kj18HLmJuGkorOwdzZsRJtBZTX+y/xuETXIArJgUZiHkO7OT
-	 7qhUZ93CQzf5+KpGzMTJIxKctbuAftq7h70GHdfYRoUjPsKDCHEUKJG0PxI6GDeLrXfk9
-	 BepADaMIaIpMBSFxmM/d/6lybIDP/x1mg5pk4Y9zhln7XakFU0JYPq7F7GavwCWbJW5G7
-	 G3+jbPnLlDB1Mf2qZTBPFuurbSusaTFezP9qwbGuDp2EDW3zlYBsTBRB1Apyu+zZDZ/Pm
-	 K1LASTJYiHj5X9NbPtCk7ywIENU1QuyIdrhMp53RV8sDeMoPTBgkBXPEMuRGWqE8dww==
+	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
+	b=Fm4j8o/PojhfMNumymzHp5AFk9T1Tz902Bp53/IMi1Mot8dAL5g5TCQsggRpR4ukhcV2
+	 eLRHhba1rCy10LYbhVeIxW/ujtieZfPJFS+nMYjZW+AuS0AKx58meEQMR3MBiDbuXxZP0
+	 v8kcLtNadH49g6vFGS17PiMHpotomghll6JtmahXvF58irdWcLkh303d2Cma09ogWihBq
+	 KXkJqogG4i3d1ACcISNELHcWqIGYxWQgQqZer2p7/2advwjVoj9Xpqh8Akafty7FL/WK3
+	 lFZmS6C5gLAHyasYGyhonx0Yf8bQODWmgYt4tOcR1oktAkRRO6AjZyH0BGGCWVHlvww==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79E401F0092B;
-	Thu, 10 Dec 2026 18:03:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D2B3F1F0092B;
+	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925838;
-	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
+	s=k20260515; t=1796925841;
+	bh=9IoghA6EgSXrzD0QzsyJm8Yf3RkIDb5fzBHHrOG5Hfk=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=S8BCZMedn8iv3P69tG9295/O3vt9rnjzsrLOwC3SGOdYiI9LCpxbV1gxMDt4GGk03
-	 hPo5ztXsuEoy9sVF/3x/o/eKioOLLfE7QXShEiLGwQnNgZmryRwkyFhncBpNj/odDf
-	 IHGo0FQmUbDWyyaFgDH9YOIhubCmWeGhJwHoJ7ys7aYmXrTAZzF0V4Y11yK4vI6GfQ
-	 kL3ZG8aMtneDEYrMb4r9UgqsJx+t51cZHBqaVH75udTG63Tu6kfX+cuag5B7noDiHs
-	 mhuppZG4eaql/K4pwpsi9k6Kkeebf+JUt/jwcRHxEKOlknesIXkl7CZyjXFt+o8+fJ
-	 c4KHajOg3hMug==
+	b=D0oan+F64NJ9rAqEyo15KDI5mNQ7jscfq1Yj9zE5+wrPa7eUSjGnxZL1ZFLF09ta5
+	 DOEWsFyrgXTCqLaQKiIURVcjwAnUTidOqBSfwF+E1Ktgmxvf8kdzHzHdLLuTLePG1V
+	 n15NWuM8UXvT/5doBy+K4nT4hrDy4KbbljT62TLSpPBX8eZgGJoaWlSVfnAJVh3FKj
+	 zqhp+b+CTdl4FDftIES93VqP6d8vBEsFNTVMkZBInHrFNTgOmu0/lyiyFVdPC8oLYA
+	 mAYzwNXIgNyFNVayk8xOCkBiw66wWy/Mngc1ZWu2l8FHBiAYyPvERsczzYj/xWnMKD
+	 Zj+4mB1u3cqOQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CD1225220E;
-	Thu, 10 Dec 2026 18:03:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6207D52221;
+	Thu, 10 Dec 2026 18:04:00 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:03:57 -0600
-Subject: [PATCH RESEND] wifi: ath11k: advertise 7935-byte A-MSDUs on 2
- GHz-only radios
+Date: Thu, 10 Dec 2026 12:04:00 -0600
+Subject: [PATCH RESEND] wifi: ath11k: serialize updates of the AHB CE
+ interrupt enable registers
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-ath11k-2ghz-ht-max-amsdu-v1-1-4b64200435ff@gmail.com>
+Message-Id: <20261210-ath11k-ahb-ce-ie-lock-v1-1-d396306c4fdb@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
  linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925836; l=5682;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925840; l=5002;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=8hIKnpZQpjsPT/7yfB+nkqFO+vfH/7WoEsCZ19k/dhU=;
- b=g59kUWukiAyMkQbK7FFLmueqIOX59WUO84fdkkblWyBzaSbaBr3eXDRewHnVhmnjWcm9KSJLY
- jCeRJSk4qOxCSpjci4AIb1hjxjsg9YTQVOhLo73Qaym3jOWnKeV4CYN
+ bh=uKK6uMr30HMHTIJt7JZ0aSEzejquo/Vgy1KxPk7u9lQ=;
+ b=yUH8tVsNyhVlE5eifYyFTFiDuY1xvQegQnMhlxmzAFUYSI+T61wR4WW9gKUSTdBY2DCVkvbD3
+ ihqjwXEOuy/CrznCleonm6cY++naMyVRih2qsMz/p0YpDGkfA94jirP
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
@@ -106,129 +106,123 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Griffin <christophergriffin05@gmail.com>
 
-ath11k_create_ht_cap() sets IEEE80211_HT_CAP_MAX_AMSDU when the pdev's
-VHT capabilities allow an MPDU longer than 3895 bytes. ath11k fills the
-pdev's VHT capabilities from vht_cap_info_5g only, so on a pdev without
-5 GHz they are zero and its 2 GHz band advertises a maximum A-MSDU of
-3839 bytes. The 2 GHz band of a dual-band pdev and every 5 GHz radio
-advertise 7935 bytes with the same MAC.
+ath11k_ahb_ce_irq_enable() and ath11k_ahb_ce_irq_disable() set or clear
+a CE's bits in the CE interrupt enable registers with a read-modify-
+write. All CEs share these registers, and the updates run without a
+lock from each CE's interrupt handler (disable) and tasklet (enable).
 
-The firmware reports VHT capabilities for 2 GHz too, in
-vht_cap_info_2g. On IPQ6018 the 2 GHz pdev reports 0x73997992, a
-maximum MPDU length of 11454 bytes, and the 5 GHz pdev 0x7399f9b2.
+While all CE interrupts are handled on one CPU, this does no harm: a
+handler that runs in the middle of a tasklet's update only clears a
+bit, and the tasklet's write can at worst enable that CE again early.
+Once the CE interrupts are spread over CPUs, by irqbalance or by hand,
+two CPUs can update a register at the same time and one CE's enable
+bit is lost. That CE never interrupts again.
 
-Keep the 2 GHz VHT capabilities with the band's other capabilities, and
-take the max A-MSDU bit from them when the pdev has no VHT capabilities
-of its own. Pdevs with 5 GHz are unchanged.
+On an IPQ8074 AP, moving the CE1 interrupt to another CPU under load
+made WMI commands time out 14 seconds later ("failed to request fw
+stats: -110"). The firmware then asserted in hif_ce.c, and after each
+recovery the same happened again; the third recovery ended in a kernel
+oops.
 
-On IPQ6018 the 2 GHz radio's HT capabilities change from 0x11e7 to
-0x19e7, and hostapd adds [MAX-AMSDU-7935] to its ht_capab. Its beacons,
-read by another AP, advertise a maximum A-MSDU length of 7935 bytes,
-where the 2 GHz-only radio of an IPQ8074 AP without the change
-advertises 3839. Beaconing and channel switches on both radios work as
-before.
+Take a spinlock around the updates.
 
-Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.5.0.1-03982-QCAHKSWPL_SILICONZ-3
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
 
 The change, this message and the test were written with Claude, an AI
 coding assistant.
 
 Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-Found on Arista C-360 (IPQ8074) and W-318 (IPQ6018) APs while comparing
-the capabilities their radios report: every 2 GHz-only radio said
-3839, everything else 7935.
-
-ath12k fills the pdev's VHT capabilities the same way
-(ath12k_pull_mac_phy_cap_svc_ready_ext() reads vht_cap_info_5g only), so a
-2 GHz-only ath12k pdev probably has the same gap. I have no such
-hardware to test it on, so this patch leaves ath12k alone.
+Found on an Arista C-360 (IPQ8074) while spreading interrupts over the
+CPUs for a throughput test. With the change, the same CE1 interrupt
+move ran under two-radio load for several minutes (78k CE1 interrupts
+on CPU3) without a WMI timeout; without it the firmware asserted within
+a minute. irqbalance would hit the same race.
 ---
- drivers/net/wireless/ath/ath11k/core.h |  1 +
- drivers/net/wireless/ath/ath11k/mac.c  | 15 ++++++++++-----
- drivers/net/wireless/ath/ath11k/wmi.c  |  1 +
- 3 files changed, 12 insertions(+), 5 deletions(-)
+ drivers/net/wireless/ath/ath11k/ahb.c | 9 +++++++++
+ drivers/net/wireless/ath/ath11k/ahb.h | 2 ++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index a0d725923ef24..6eca6dc67da16 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -818,6 +818,7 @@ struct ath11k_band_cap {
- 	u32 phy_id;
- 	u32 max_bw_supported;
- 	u32 ht_cap_info;
-+	u32 vht_cap_info;
- 	u32 he_cap_info[2];
- 	u32 he_mcs;
- 	u32 he_cap_phy_info[PSOC_HOST_MAX_PHY_SIZE];
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 1a237adaa37d1..1f405e200b0bc 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -5556,11 +5556,11 @@ static int ath11k_mac_op_conf_tx(struct ieee80211_hw *hw,
+diff --git a/drivers/net/wireless/ath/ath11k/ahb.c b/drivers/net/wireless/ath/ath11k/ahb.c
+index 27d01411b6e9c..6d600c787596a 100644
+--- a/drivers/net/wireless/ath/ath11k/ahb.c
++++ b/drivers/net/wireless/ath/ath11k/ahb.c
+@@ -271,15 +271,18 @@ static void ath11k_ahb_clearbit32(struct ath11k_base *ab, u8 bit, u32 offset)
+ 
+ static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
+ {
++	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+ 	const struct ce_attr *ce_attr;
+ 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
+ 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
++	unsigned long flags;
+ 
+ 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
+ 
+ 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
++	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
+ 	if (ce_attr->src_nentries)
+ 		ath11k_ahb_setbit32(ab, ce_id, ie1_reg_addr);
+ 
+@@ -288,19 +291,23 @@ static void ath11k_ahb_ce_irq_enable(struct ath11k_base *ab, u16 ce_id)
+ 		ath11k_ahb_setbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
+ 				    ie3_reg_addr);
+ 	}
++	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
  }
  
- static struct ieee80211_sta_ht_cap
--ath11k_create_ht_cap(struct ath11k *ar, u32 ar_ht_cap, u32 rate_cap_rx_chainmask)
-+ath11k_create_ht_cap(struct ath11k *ar, u32 ar_ht_cap, u32 ar_vht_cap,
-+		     u32 rate_cap_rx_chainmask)
+ static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
  {
- 	int i;
- 	struct ieee80211_sta_ht_cap ht_cap = {};
--	u32 ar_vht_cap = ar->pdev->cap.vht_cap;
++	struct ath11k_ahb *ab_ahb = ath11k_ahb_priv(ab);
+ 	const struct ce_attr *ce_attr;
+ 	const struct ce_ie_addr *ce_ie_addr = ab->hw_params.ce_ie_addr;
+ 	u32 ie1_reg_addr, ie2_reg_addr, ie3_reg_addr;
++	unsigned long flags;
  
- 	if (!(ar_ht_cap & WMI_HT_CAP_ENABLED))
- 		return ht_cap;
-@@ -5769,7 +5769,7 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
- 	struct ieee80211_supported_band *band;
- 	u32 rate_cap_tx_chainmask;
- 	u32 rate_cap_rx_chainmask;
--	u32 ht_cap;
-+	u32 ht_cap, vht_cap;
+ 	ie1_reg_addr = ce_ie_addr->ie1_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie2_reg_addr = ce_ie_addr->ie2_reg_addr + ATH11K_CE_OFFSET(ab);
+ 	ie3_reg_addr = ce_ie_addr->ie3_reg_addr + ATH11K_CE_OFFSET(ab);
  
- 	rate_cap_tx_chainmask = ar->cfg_tx_chainmask >> cap->tx_chain_mask_shift;
- 	rate_cap_rx_chainmask = ar->cfg_rx_chainmask >> cap->rx_chain_mask_shift;
-@@ -5777,9 +5777,14 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
- 	if (cap->supported_bands & WMI_HOST_WLAN_2G_CAP) {
- 		band = &ar->mac.sbands[NL80211_BAND_2GHZ];
- 		ht_cap = cap->band[NL80211_BAND_2GHZ].ht_cap_info;
-+		/* A pdev without 5 GHz has no VHT capabilities of its own, but
-+		 * the firmware reports them for 2 GHz too: use those for the
-+		 * max A-MSDU length.
-+		 */
-+		vht_cap = cap->vht_cap ?: cap->band[NL80211_BAND_2GHZ].vht_cap_info;
- 		if (ht_cap_info)
- 			*ht_cap_info = ht_cap;
--		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap,
-+		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap, vht_cap,
- 						    rate_cap_rx_chainmask);
+ 	ce_attr = &ab->hw_params.host_ce_config[ce_id];
++	spin_lock_irqsave(&ab_ahb->ce_ie_lock, flags);
+ 	if (ce_attr->src_nentries)
+ 		ath11k_ahb_clearbit32(ab, ce_id, ie1_reg_addr);
+ 
+@@ -309,6 +316,7 @@ static void ath11k_ahb_ce_irq_disable(struct ath11k_base *ab, u16 ce_id)
+ 		ath11k_ahb_clearbit32(ab, ce_id + CE_HOST_IE_3_SHIFT,
+ 				      ie3_reg_addr);
+ 	}
++	spin_unlock_irqrestore(&ab_ahb->ce_ie_lock, flags);
+ }
+ 
+ static void ath11k_ahb_sync_ce_irqs(struct ath11k_base *ab)
+@@ -1183,6 +1191,7 @@ static int ath11k_ahb_probe(struct platform_device *pdev)
  	}
  
-@@ -5790,7 +5795,7 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
- 		ht_cap = cap->band[NL80211_BAND_5GHZ].ht_cap_info;
- 		if (ht_cap_info)
- 			*ht_cap_info = ht_cap;
--		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap,
-+		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap, cap->vht_cap,
- 						    rate_cap_rx_chainmask);
- 		band->vht_cap = ath11k_create_vht_cap(ar, rate_cap_tx_chainmask,
- 						      rate_cap_rx_chainmask);
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 82f85df481cbf..69405d8ca0901 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -454,6 +454,7 @@ ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
- 		cap_band->phy_id = mac_phy_caps->phy_id;
- 		cap_band->max_bw_supported = mac_phy_caps->max_bw_supported_2g;
- 		cap_band->ht_cap_info = mac_phy_caps->ht_cap_info_2g;
-+		cap_band->vht_cap_info = mac_phy_caps->vht_cap_info_2g;
- 		cap_band->he_cap_info[0] = mac_phy_caps->he_cap_info_2g;
- 		cap_band->he_cap_info[1] = mac_phy_caps->he_cap_info_2g_ext;
- 		cap_band->he_mcs = mac_phy_caps->he_supp_mcs_2g;
+ 	ab->hif.ops = hif_ops;
++	spin_lock_init(&ath11k_ahb_priv(ab)->ce_ie_lock);
+ 	ab->pdev = pdev;
+ 	ab->hw_rev = hw_rev;
+ 	ab->fw_mode = ATH11K_FIRMWARE_MODE_NORMAL;
+diff --git a/drivers/net/wireless/ath/ath11k/ahb.h b/drivers/net/wireless/ath/ath11k/ahb.h
+index 8c1eb1e8e6b13..91bd097ccb900 100644
+--- a/drivers/net/wireless/ath/ath11k/ahb.h
++++ b/drivers/net/wireless/ath/ath11k/ahb.h
+@@ -23,6 +23,8 @@ struct ath11k_base;
+ 
+ struct ath11k_ahb {
+ 	struct rproc *tgt_rproc;
++	/* protects the CE interrupt enable registers, shared by all CEs */
++	spinlock_t ce_ie_lock;
+ 	struct {
+ 		struct device *dev;
+ 		struct iommu_domain *iommu_domain;
 
 ---
 base-commit: ad6bdd5f9030dbcf29a67f40ccdb3fa57afecff5
-change-id: 20261107-ath11k-2ghz-ht-max-amsdu-c1f1adaad7ba
+change-id: 20261107-ath11k-ahb-ce-ie-lock-a3fba6270a34
 
 Best regards,
 --
