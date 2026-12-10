@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925567;
-	b=mHUvoXGIjNRaf8emg9i/kk2B2So2aU1/TUGA1oxVLXJwIu3xkAWyPN33LaFSJeM2iEfK
-	 iJwOjyRsw4iz5uQlOfhF8NCaaz243b/Fz9KIyeqVo+F9elR4lJFtvvomhQBDfg1zwUcoS
-	 Qc7kOuSHSLrAHdcVLdnV0YrnCOyubMHjenhB3Uzdtorgp9W/dWuBUjKhxYCEK+y/TjkWs
-	 9N/CmLHqpCCnNmu263K//f1FFio/wKNQLx1ljzXdZpOOzIdvJzqj468PWHi9LNd+8Fube
-	 4+fizGcSATaqC88RQgcrVXuKSZ4pUpTGd3SMheWN45jD16T5cF/uAa/ftxg45QSWGBQ==
+	t=1796925838;
+	b=lAX0N9Bsqrs74cWdi6qh7WX8UAKlGvkXNqjmlG8POKdzaxU8AagzXM2XMt5k8ud73EvS
+	 X1XmN/dZ1xa5EUxk2vmrnPQtI0BDq8olD2Kfb2bOmJFKnFHv1fRYEf9am4Hq9jWfsfIO3
+	 wuqWLMPWOM2q49cXqnbgGH8JK38oRT3fXRhv9EVhg1FB5b3K0LF1bUpN0pDBaVObYDcIv
+	 XwDJEAKuvko1898wGJEQN/oZGH24eD+33U61v9qY1z4ailJuzlGIFLQDmKYGVrNNJqUR8
+	 9eFlzmUGDcGsV4Xjftq42jDjycwddGp9egKvtltnR7sR0/Bye2vnrGN/aF+xsUCPzVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925838;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IAkDbLesri2EPfz5Ub55mssjgiCt9DmNIaFYCqQT6hM=;
-	b=IXGG+YWj3EgH2aHtZrwXaI92yk1Fkj7wfp5PCqj4XLJ9YMhs1sicrp/2bHrSbmvtyFw/
-	 UTXZd5/I9UuysJA20Td1/pdp85nxeBPHhwHb4ILsjlJClxkTZk49OnLNANxcAubQmj1zy
-	 qYPsi+5wSfy8R8Mv7fSr8EXRaB1+gY6CDHU1pHPwV+lKcmek8bwSYb0luYI58nlWBY5Jy
-	 domfK/SB5a154IZ+vvXVJn/XOdeOPSIlqADQYhqEOa3vBYxDv0dFByjDpX+SgKQuo2l0K
-	 EGcg/BjhVbj7pNkgyvwxvkUa2rh10aBX+nE1icrZTTEBbQbxwnHc0RTd+BNVa4q3Yiw==
+	 Content-Type:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
+	b=1NdDUL79iprXUHHRmO9WAdgTixetfUfoAFBPvuC6NdMCjtrEn3ohiaJvOMMWL1gED7D6
+	 XsWrJvm2twTY3227oj1vFrjBUUERAmxUK85kiRdy55k4V38LvC8mC9VOF7ipc2D8P3L0P
+	 JZI4aFU2e1V9kjNm+4nSFVyfEBlUX5IA7NfMhluOV2sdHObiE9uvMTFuuAXqF+az555Du
+	 XGJsZGy6D3wvbqzaP2A5FORVCAqcTN9pw0+OYfFFpTaCFAc36DrDY5zptZWBylm1HbxG+
+	 KaVgD5B0bWrkMBi+fnk9MfOkY4lc0RwyXUxmStkHGEnTXYk6Mo9n2in5mNbRPe0K/4A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV+VDMzE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8BCZMed;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38D060A2630
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 17:59:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A2DD606A31D;
+	Thu, 10 Dec 2026 18:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hV+VDMzE
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8BCZMed
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925566;
-	b=nyz5E0ZB0+N4AZhqBr0BrdGqiP1swRlk2BSVblqiv4NKx9mW9dE5zhDx2o3/JnhSiID9
-	 4PqoXQxGom9OCZ1RmR2I9Enoq9VjpIOKg2/yk1Q8zDY4HZzAZi5QH2hZrrSUpq4nAZ04W
-	 OpQGDkeK6hgatCdXUJkmx6HLQGnCGXifyI3JadAvRRL5tC+K0YNXcCa1D6EFo4DRP/Sk6
-	 Egwa0lCNAVgzPwCrL9kmOnbmxvKNE84klknSDix/PxdYSuSpbOzEYLrJxDA43LMwsMfzQ
-	 SkFCEeVlBPGXsdxsmzK0zf/y2V0ZMNNavqtfR7ZmKZFlXXLELdcB1ZrEEHpryFKuF3g==
+	t=1796925838;
+	b=Y9UFcFuktx1Xu2vVnIud0ozg30RG95zZYMl4pylR/hs7N5LlyMBLffTg3CkzURbre7WL
+	 xX+laQdB4UbkDKM8jpGba9YEltkppSUd/9GpZQc4t3xhrEaGwxhS14e9GTeuGPBNvgLC0
+	 V2evUCh3+LYymiO3wwvu4k2MNcFa3mtmnvxbScLFxn8M4EFE2Ce9fWRQdytzOXvUWHrGV
+	 PJdn0qO9WqtzTNcZb+KixIZiYQmPAN4Hia/VMKTTD6qXzMrB7J4IEYUHg+G4+DC8NfWwa
+	 Yu566XyX/Nv81dXI9SywctHcaemW355E4lOMDXnViOBa1eTUFTBqG89N2IKIe7PU4Wg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925566;
+	c=relaxed/relaxed; t=1796925838;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IAkDbLesri2EPfz5Ub55mssjgiCt9DmNIaFYCqQT6hM=;
-	b=ivH+xVWAJTkezeyDXIW5fF9tCxLBQ2aniHrf6x9ut04V/lXs4XH4RI7rsvgg6xki+HVY
-	 VW4XQhSAev1OrjTg2W/iekGArQn+uMUFkv5GUgtwiH9zldxklVX/MDAjSXDXdWgo24SeN
-	 08sEGohN+T+IV3Yzg6L87mUq2u6DCEt2VXjCzr+qUzt3CP6wZZ2fCbfgVyW3xEZkQQeEU
-	 qcWnytXJWQPPNzcj81g0e1FjZ2wGuF5H9gRRSgn6eObT17qModr9DljiD6o+2XuKtCzvM
-	 9nKJIVh7Pu+gxz4BrqB2RaVpX5mECxMvz27P6dg1c2e4xzEPX0io3pm3ogZkxuJCFIw==
+	 Message-Id:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
+	b=LZcu7cNVD/VsLdDJsQQ5Kj18HLmJuGkorOwdzZsRJtBZTX+y/xuETXIArJgUZiHkO7OT
+	 7qhUZ93CQzf5+KpGzMTJIxKctbuAftq7h70GHdfYRoUjPsKDCHEUKJG0PxI6GDeLrXfk9
+	 BepADaMIaIpMBSFxmM/d/6lybIDP/x1mg5pk4Y9zhln7XakFU0JYPq7F7GavwCWbJW5G7
+	 G3+jbPnLlDB1Mf2qZTBPFuurbSusaTFezP9qwbGuDp2EDW3zlYBsTBRB1Apyu+zZDZ/Pm
+	 K1LASTJYiHj5X9NbPtCk7ywIENU1QuyIdrhMp53RV8sDeMoPTBgkBXPEMuRGWqE8dww==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B2C0A1F00A1A;
-	Thu, 10 Dec 2026 17:59:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 79E401F0092B;
+	Thu, 10 Dec 2026 18:03:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925566;
-	bh=IAkDbLesri2EPfz5Ub55mssjgiCt9DmNIaFYCqQT6hM=;
+	s=k20260515; t=1796925838;
+	bh=dcdfXPuNJhlDZqov/5utUMQEhMxHoFuW+Y1/1D/8IwU=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=hV+VDMzEHH6Ho2mOgh1fXE9BCzsDjgh0RYoQFKVnHVEfmbv6po1qUrcMgOt4gqPo7
-	 XvLSbSN518DiL3gL72YvS5Cb5jpF9j0PVZ3EzgKkXnuYHZ+Qf91+qXMKGvdO+Hjk2N
-	 ecqfDTkx2pI2YwLLs6QbAEkVYjrfbO7OcKPbmfIYTFa+Smu5f4pCEj0NJ2xpVWtjj3
-	 t+YB0wCDOrZVWXF0L0KUXJU48qjNFkQYcY1+19xAG+tFlKr8w5ZXoh+FtlaYNCZ2sJ
-	 CEsDzEfCvcsjo++IC5QVQVvxJXi9toPyiXy87cib4R+34OCWFcgrbOYKi4GMc6j4Oy
-	 afkzYf12k2aTg==
+	b=S8BCZMedn8iv3P69tG9295/O3vt9rnjzsrLOwC3SGOdYiI9LCpxbV1gxMDt4GGk03
+	 hPo5ztXsuEoy9sVF/3x/o/eKioOLLfE7QXShEiLGwQnNgZmryRwkyFhncBpNj/odDf
+	 IHGo0FQmUbDWyyaFgDH9YOIhubCmWeGhJwHoJ7ys7aYmXrTAZzF0V4Y11yK4vI6GfQ
+	 kL3ZG8aMtneDEYrMb4r9UgqsJx+t51cZHBqaVH75udTG63Tu6kfX+cuag5B7noDiHs
+	 mhuppZG4eaql/K4pwpsi9k6Kkeebf+JUt/jwcRHxEKOlknesIXkl7CZyjXFt+o8+fJ
+	 c4KHajOg3hMug==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1413D5220E;
-	Thu, 10 Dec 2026 17:59:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CD1225220E;
+	Thu, 10 Dec 2026 18:03:56 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 11:59:20 -0600
-Subject: [PATCH ath-next] wifi: ath12k: set the country again after a
- firmware recovery
+Date: Thu, 10 Dec 2026 12:03:57 -0600
+Subject: [PATCH RESEND] wifi: ath11k: advertise 7935-byte A-MSDUs on 2
+ GHz-only radios
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,27 +84,18 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-ath12k-recovery-country-v1-1-ffca166da234@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHfoGmsC/yWM0QqDMAxFf0XyvIANMt1+ZezBxjizQTvSKg7x3
- 1e3p8vhcs4GSUwlwbXawGTRpDEUcKcKeOrDQ1CHwkA1nR3VHfoG+zw5eqEJx0XsgxznkI/1F/J
- tOzJ3A5TA22TU9Re/QZEwyJrh/n/S7J/C+WjDvn8BdL3cG4gAAAA=
-X-Change-ID: 20261208-b4-ath12k-recovery-country-cb92b77fcc8d
+Message-Id: <20261210-ath11k-2ghz-ht-max-amsdu-v1-1-4b64200435ff@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
- Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- P Praneesh <praneesh.p@oss.qualcomm.com>, 
- Sriram R <sriram.ramachandran@oss.qualcomm.com>, 
- Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>, 
- Kalle Valo <kvalo@kernel.org>, linux-wireless@vger.kernel.org, 
- ath12k@lists.infradead.org, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925559; l=7542;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925836; l=5682;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=UqjUVPCEK0A38rIvCNbi5b7vjWbIaLNJHfzLmJCD7bI=;
- b=TgtDpS9L1hsEp/LY2A8LYS2nh0+nE6MEzneCnhqft7Q5l41fe1bh1h+GvqI8L2JigzKhQqEz0
- 0Ab9vcHMApAA++jxo5JJwXa8gv8/wAafM/acsAyGgFQ2GZ7rf0OcVM5
+ bh=8hIKnpZQpjsPT/7yfB+nkqFO+vfH/7WoEsCZ19k/dhU=;
+ b=g59kUWukiAyMkQbK7FFLmueqIOX59WUO84fdkkblWyBzaSbaBr3eXDRewHnVhmnjWcm9KSJLY
+ jCeRJSk4qOxCSpjci4AIb1hjxjsg9YTQVOhLo73Qaym3jOWnKeV4CYN
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
@@ -115,166 +106,134 @@ Content-Transfer-Encoding: 7bit
 
 From: Christopher Griffin <christophergriffin05@gmail.com>
 
-After a firmware crash the firmware starts again in its default
-country. ath12k_mac_op_reconfig_complete() sends the country the user
-had set, but only on devices with current_cc_support, which set it
-with WMI_SET_CURRENT_COUNTRY_CMDID: only they store it in ar->alpha2.
-The other devices, QCN9274 among them, set it with
-WMI_SET_INIT_COUNTRY_CMDID and keep nothing, so after a recovery the
-firmware stays in its default country.
+ath11k_create_ht_cap() sets IEEE80211_HT_CAP_MAX_AMSDU when the pdev's
+VHT capabilities allow an MPDU longer than 3895 bytes. ath11k fills the
+pdev's VHT capabilities from vht_cap_info_5g only, so on a pdev without
+5 GHz they are zero and its 2 GHz band advertises a maximum A-MSDU of
+3839 bytes. The 2 GHz band of a dual-band pdev and every 5 GHz radio
+advertise 7935 bytes with the same MAC.
 
-Its regulatory event is not dropped either, because a regd from a user
-request exists (ath12k_reg_validate_reg_info()), and can replace that
-regd on the wiphy. Seen on an AP with two QCN9274 cards that start in
-US and were set to DE: after a forced firmware crash "iw reg get"
-shows the global domain DE and the recovered phy as "country US:
-DFS-FCC", with the US channel list and power limits, while hostapd
-goes on as it was configured for DE.
+The firmware reports VHT capabilities for 2 GHz too, in
+vht_cap_info_2g. On IPQ6018 the 2 GHz pdev reports 0x73997992, a
+maximum MPDU length of 11454 bytes, and the 5 GHz pdev 0x7399f9b2.
 
-Store the requested country for both commands in the regulatory
-notifier, and send it again after a restart with the command that set
-it. The firmware answers with a regulatory event for that country.
-ath12k_regd_update() skips it while ah->regd_updated is set, which it
-can be at that point: from before the crash, or from the update that
-the interface re-add queues with the default regd, when that one runs
-after the state is ON again. So clear the flag before sending, as the
-notifier does. The current_cc_support path is not changed.
+Keep the 2 GHz VHT capabilities with the band's other capabilities, and
+take the max A-MSDU bit from them when the pdev has no VHT capabilities
+of its own. Pdevs with 5 GHz are unchanged.
 
-Commit dcfebfd4c8dc ("wifi: ath12k: store and send country code to
-firmware after recovery") did this for the current_cc_support path.
+On IPQ6018 the 2 GHz radio's HT capabilities change from 0x11e7 to
+0x19e7, and hostapd adds [MAX-AMSDU-7935] to its ht_capab. Its beacons,
+read by another AP, advertise a maximum A-MSDU length of 7935 bytes,
+where the 2 GHz-only radio of an IPQ8074 AP without the change
+advertises 3839. Beaconing and channel switches on both radios work as
+before.
 
-With the change each phy keeps its country through a forced crash of
-its card, with DE set and with US set: its "iw phy" output is the same
-as before, and "iw event" shows one regulatory change per recovery, to
-the country that was set. An AP on channel 13, which the firmware does
-not have in US, comes back on that channel with and without the
-change. Without it the phy then lists the channel as disabled, the
-transmit power reads 20 dBm where 16 dBm is configured, and hostapd
-logs "Failed to set beacon parameters" for its beacon updates.
+Tested-on: IPQ6018 hw1.0 AHB WLAN.HK.2.5.0.1-03982-QCAHKSWPL_SILICONZ-3
 
-The change and this message were written with Claude, an AI coding
-assistant.
+The change, this message and the test were written with Claude, an AI
+coding assistant.
 
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
-Found on an IPQ5332 access point with two QCN9274 hw2.0 cards, one
-for 2.4 GHz and one for 5 GHz and 6 GHz, running OpenWrt with Linux
-6.18 and ath12k from backports 7.2, where the same change runs. On
-ath-next it is compile-tested only (x86_64, W=1).
+Found on Arista C-360 (IPQ8074) and W-318 (IPQ6018) APs while comparing
+the capabilities their radios report: every 2 GHz-only radio said
+3839, everything else 7935.
 
-Tests there, APs up on all three bands, one card at a time crashed
-with "echo assert > simulate_fw_crash":
-
-- unchanged driver, country DE: after its crash the phy of the card is
-  "country US: DFS-FCC" and its channel lines in "iw phy" are those of
-  "iw reg set US". The other card keeps DE until its own crash.
-- with the patch, country DE, one crash per card: the phy stays DE and
-  its "iw phy" output is identical to the one before the crash. "iw
-  event" shows one regulatory change in the recovery, "set to DE by a
-  driver request", when the radio is up again.
-- with the patch, country US, which is the default of this firmware,
-  one crash per card: the same, with one change "set to US".
-- country DE, the 2.4 GHz AP on channel 13, which the firmware does
-  not have in US. Unchanged driver: the AP comes back on channel 13
-  and the firmware reports 97 beacons sent in 10 s (98 before the
-  crash). The phy is US and lists channel 13 as disabled, "iw dev"
-  shows 20 dBm where 16 dBm is configured, and hostapd logs "Failed to
-  set beacon parameters": of the 5652 beacon updates asked of hostapd
-  in a loop through that round, 5023 failed. With the patch: channel
-  13, 97 beacons, the phy DE, 16 dBm, and none of 3628 beacon updates
-  failed.
-
-The US and channel 13 runs used a form of the patch that cleared
-ah->regd_updated before the test of current_cc_support, not in the
-else branch. For these cards that is the same code. The DE run was
-done with both forms.
-
-Not touched:
-
-- A crash while no interface is up. mac80211 does not call
-  reconfig_complete then, and the phy shows the default country, which
-  is what the firmware has, until the country is set again.
-- Between the restart of the interfaces and the regulatory event of
-  the country sent again, the firmware runs with its default country.
-  In the channel 13 test it did not refuse the vdev start in that
-  state. Sending the country before mac80211 restarts the interfaces
-  would close that window; this patch keeps the place that
-  dcfebfd4c8dc chose.
-- The current_cc_support path: no such device here.
-- ath11k has the same two paths (ath11k_reg_notifier() stores the
-  country for current_cc_support only, and
-  ath11k_mac_op_reconfig_complete() sends it for those only). Not
-  tested, not changed.
+ath12k fills the pdev's VHT capabilities the same way
+(ath12k_pull_mac_phy_cap_svc_ready_ext() reads vht_cap_info_5g only), so a
+2 GHz-only ath12k pdev probably has the same gap. I have no such
+hardware to test it on, so this patch leaves ath12k alone.
 ---
- drivers/net/wireless/ath/ath12k/mac.c | 26 ++++++++++++++++++++------
- drivers/net/wireless/ath/ath12k/reg.c |  4 +++-
- 2 files changed, 23 insertions(+), 7 deletions(-)
+ drivers/net/wireless/ath/ath11k/core.h |  1 +
+ drivers/net/wireless/ath/ath11k/mac.c  | 15 ++++++++++-----
+ drivers/net/wireless/ath/ath11k/wmi.c  |  1 +
+ 3 files changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index fc0e30c5162aa..44a336e953012 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -13796,13 +13796,27 @@ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
- 		ath12k_warn(ar->ab, "pdev %d successfully recovered\n",
- 			    ar->pdev->pdev_id);
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index a0d725923ef24..6eca6dc67da16 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -818,6 +818,7 @@ struct ath11k_band_cap {
+ 	u32 phy_id;
+ 	u32 max_bw_supported;
+ 	u32 ht_cap_info;
++	u32 vht_cap_info;
+ 	u32 he_cap_info[2];
+ 	u32 he_mcs;
+ 	u32 he_cap_phy_info[PSOC_HOST_MAX_PHY_SIZE];
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 1a237adaa37d1..1f405e200b0bc 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -5556,11 +5556,11 @@ static int ath11k_mac_op_conf_tx(struct ieee80211_hw *hw,
+ }
  
--		if (ar->ab->hw_params->current_cc_support &&
--		    ar->alpha2[0] != 0 && ar->alpha2[1] != 0) {
--			struct wmi_set_current_country_arg arg = {};
--
--			memcpy(&arg.alpha2, ar->alpha2, 2);
-+		if (ar->alpha2[0] != 0 && ar->alpha2[1] != 0) {
- 			reinit_completion(&ar->regd_update_completed);
--			ath12k_wmi_send_set_current_country_cmd(ar, &arg);
-+
-+			if (ar->ab->hw_params->current_cc_support) {
-+				struct wmi_set_current_country_arg arg = {};
-+
-+				memcpy(&arg.alpha2, ar->alpha2, 2);
-+				ath12k_wmi_send_set_current_country_cmd(ar, &arg);
-+			} else {
-+				struct ath12k_wmi_init_country_arg arg = {};
-+
-+				/* Let the regd of this country replace the
-+				 * one of the default country.
-+				 */
-+				ah->regd_updated = false;
-+
-+				arg.flags = ALPHA_IS_SET;
-+				memcpy(&arg.cc_info.alpha2, ar->alpha2, 2);
-+				arg.cc_info.alpha2[2] = 0;
-+				ath12k_wmi_send_init_country_cmd(ar, &arg);
-+			}
- 		}
+ static struct ieee80211_sta_ht_cap
+-ath11k_create_ht_cap(struct ath11k *ar, u32 ar_ht_cap, u32 rate_cap_rx_chainmask)
++ath11k_create_ht_cap(struct ath11k *ar, u32 ar_ht_cap, u32 ar_vht_cap,
++		     u32 rate_cap_rx_chainmask)
+ {
+ 	int i;
+ 	struct ieee80211_sta_ht_cap ht_cap = {};
+-	u32 ar_vht_cap = ar->pdev->cap.vht_cap;
  
- 		if (ab->is_reset) {
-diff --git a/drivers/net/wireless/ath/ath12k/reg.c b/drivers/net/wireless/ath/ath12k/reg.c
-index ac60515492680..4a1b123e0ed09 100644
---- a/drivers/net/wireless/ath/ath12k/reg.c
-+++ b/drivers/net/wireless/ath/ath12k/reg.c
-@@ -106,9 +106,11 @@ ath12k_reg_notifier(struct wiphy *wiphy, struct regulatory_request *request)
- 	for_each_ar(ah, ar, i) {
- 		reinit_completion(&ar->regd_update_completed);
+ 	if (!(ar_ht_cap & WMI_HT_CAP_ENABLED))
+ 		return ht_cap;
+@@ -5769,7 +5769,7 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
+ 	struct ieee80211_supported_band *band;
+ 	u32 rate_cap_tx_chainmask;
+ 	u32 rate_cap_rx_chainmask;
+-	u32 ht_cap;
++	u32 ht_cap, vht_cap;
  
-+		/* Sent again after a firmware recovery */
-+		memcpy(&ar->alpha2, request->alpha2, 2);
-+
- 		if (ar->ab->hw_params->current_cc_support) {
- 			memcpy(&current_arg.alpha2, request->alpha2, 2);
--			memcpy(&ar->alpha2, &current_arg.alpha2, 2);
- 			ret = ath12k_wmi_send_set_current_country_cmd(ar, &current_arg);
- 			if (ret)
- 				ath12k_warn(ar->ab,
+ 	rate_cap_tx_chainmask = ar->cfg_tx_chainmask >> cap->tx_chain_mask_shift;
+ 	rate_cap_rx_chainmask = ar->cfg_rx_chainmask >> cap->rx_chain_mask_shift;
+@@ -5777,9 +5777,14 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
+ 	if (cap->supported_bands & WMI_HOST_WLAN_2G_CAP) {
+ 		band = &ar->mac.sbands[NL80211_BAND_2GHZ];
+ 		ht_cap = cap->band[NL80211_BAND_2GHZ].ht_cap_info;
++		/* A pdev without 5 GHz has no VHT capabilities of its own, but
++		 * the firmware reports them for 2 GHz too: use those for the
++		 * max A-MSDU length.
++		 */
++		vht_cap = cap->vht_cap ?: cap->band[NL80211_BAND_2GHZ].vht_cap_info;
+ 		if (ht_cap_info)
+ 			*ht_cap_info = ht_cap;
+-		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap,
++		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap, vht_cap,
+ 						    rate_cap_rx_chainmask);
+ 	}
+ 
+@@ -5790,7 +5795,7 @@ static void ath11k_mac_setup_ht_vht_cap(struct ath11k *ar,
+ 		ht_cap = cap->band[NL80211_BAND_5GHZ].ht_cap_info;
+ 		if (ht_cap_info)
+ 			*ht_cap_info = ht_cap;
+-		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap,
++		band->ht_cap = ath11k_create_ht_cap(ar, ht_cap, cap->vht_cap,
+ 						    rate_cap_rx_chainmask);
+ 		band->vht_cap = ath11k_create_vht_cap(ar, rate_cap_tx_chainmask,
+ 						      rate_cap_rx_chainmask);
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 82f85df481cbf..69405d8ca0901 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -454,6 +454,7 @@ ath11k_pull_mac_phy_cap_svc_ready_ext(struct ath11k_pdev_wmi *wmi_handle,
+ 		cap_band->phy_id = mac_phy_caps->phy_id;
+ 		cap_band->max_bw_supported = mac_phy_caps->max_bw_supported_2g;
+ 		cap_band->ht_cap_info = mac_phy_caps->ht_cap_info_2g;
++		cap_band->vht_cap_info = mac_phy_caps->vht_cap_info_2g;
+ 		cap_band->he_cap_info[0] = mac_phy_caps->he_cap_info_2g;
+ 		cap_band->he_cap_info[1] = mac_phy_caps->he_cap_info_2g_ext;
+ 		cap_band->he_mcs = mac_phy_caps->he_supp_mcs_2g;
 
 ---
-base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
-change-id: 20261208-b4-ath12k-recovery-country-cb92b77fcc8d
+base-commit: ad6bdd5f9030dbcf29a67f40ccdb3fa57afecff5
+change-id: 20261107-ath11k-2ghz-ht-max-amsdu-c1f1adaad7ba
 
 Best regards,
---  
+--
+Christopher Griffin <christophergriffin05@gmail.com>
+-- 
 Christopher Griffin <christophergriffin05@gmail.com>
 
 
