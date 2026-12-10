@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925847;
-	b=KBmOPqoNErIBwYza2V4yFo/VKM4l/BQSo6GbI58oY+DCcz7oTj2oKlk8X99uEaxaPhV6
-	 35HM2Ln0miZluwfE3TQNsUrLT2/fVz9NiMelwn1969lRM2TInxaIrxSU5f5IV5bvd471N
-	 2yjFZeYu1Xpc0J49m/laaadX4f+ecHOJvrPNzqwwwQ9wdd3kesNsT0QI5X+7VSBf+fsJy
-	 n2tlYGh7zT9nkTotJ9CV8BzzljQ4MnDo1ki31YRwUoL/DuPDd0LHZpvQ5iYEoPZPrBwDp
-	 P7wv2GiVC7MzU2KdxNrcvEW0gCamfAwrk4Bucu3u542uA9prrozW6o0mEY+K9qrWBdQ==
+	t=1796925851;
+	b=pxrpswglCHXelCMWI1zFeWCEpW3blLZUIS+zEYrMRGe3/0AA9oekeSMjvOvBRIdu6+yi
+	 xhYkwlAHXYPuN3ezZmixzUwSoHbdHI3Z02UOqqMXISZ1B2di699E02wVEoYDieuzumKBZ
+	 qB0PYqIfx9ReFQ/TWyZZNpROSHIdGJAcpRg0RsAnhfp8fzvyPun92jby5Pl/oG2shc0g7
+	 WG5ueBr9NxAEcPnOhs7bsTZLo4VGo2hfNjEXsxEhN1npg74yLCzsuu/qbqhDOOkh0Vq4x
+	 A0u9tcEITDG2rpBx0Z8HbE168VjTyFnk+hZyEpNoSES5CynMfyDymcqrDpPrMOiX3FA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925847;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oXdU3YHfcn1eZjSsIxH+lt6liH45VuBjQFx7M7fWjhw=;
-	b=4rju5nTnw7cTJ4jjXFTpW/OUv3vZTBJNyqOYx9KwEcqJvLo8+szscuFjJmpBVcUrRSlI
-	 XmJsjfp4/RuX8zTYsskGuJI2cbPQ1KTMS7qOTBJWD9RQzYOJ+a/xktVcdbw6wiwbUmuIJ
-	 smBkTvfeDYawM+00+z/lnjV0h8tuNMue5NctAGDrcE7aSZRIZVV75Q2VfyvX35OXqKWk9
-	 3kiNT/LZkjZ272+d/map4jS0JEGnkgVtOVCcXpmjN6dbdDf78/zINOyDtunFj5OzQB+WG
-	 3cAB8kEaPenU29J7BlvMNEz570b59g+WHLjcUk6RE5GOW+T3ZJZNxuER1wxEbau+/Tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925851;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NEcxIGJzD1heZ0J5xAvk7tS4bhl5hEty/Zc2aPxa47g=;
+	b=M/nzX9+DpFm+DwTAUkn2Zh1T4wBUnhfEn3EuU5ERbpclVrCXdWLz5Uvhnjl1leCQftzn
+	 ktb/RpSkv7XAbK1na5XMoeQVcsqf/25NQUJFG/tJ9+Rj6t0yG7x6MeRD2Qb+2j9znyaDS
+	 qqPRfAQrOhCZ0iE02LrQsWFdsoJHAtUqK8MrlYYSOzGBSjV/D/TO1PRhf/9LACC/I24RB
+	 K8Wr4/edEToq9BJGez8Dkg+Uzz4XcZCZFLwtX03ajMwZbNSbnhaUeKwGAixdA61VCv3CV
+	 qPZKkZpTyDfbWKfs7JOf7oWn0LZAJhTde95S5qqq4LbhfAmmqkAcvSNQA7su6ielpFw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUMop6js;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuOThDN3;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DBAE606A686
-	for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 18:04:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA21B606A331;
+	Thu, 10 Dec 2026 18:04:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUMop6js
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XuOThDN3
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796925847;
-	b=yshF/Bv8mVkvB9Nchly0l0KMoXPCE1k4DvKDJQgzprYzJ9TjY/XIQsM/4pvJpsg0L82e
-	 BRcqVA67FWRQCJ1zz05scYAr2Cq3V9W0iMmjHW+JX/So02jELit69j5IVKJsw19ZL8nXz
-	 zakXc9zQoEIFF0dbL2fyucU2pIYlchZ9j7dPsI8Axv+OpGrIlTmTl7v9cWt+b3rgBk28D
-	 700AmI5jt5y0MKcmWPdm51ZpNZqModUeV28DuJDA1NfZqoFvDrtdYTIJVnQX0m+i407o0
-	 z8MH5f4yxtWMfHHk+JGjmGpwAhwU4MqULGim2Q2FwTvMVdLbbSW0o7L15DPhh61ohMQ==
+	t=1796925851;
+	b=YxekW1Sl3Y7wEQ/lK/w1BWjXfG31lUvTyT5LcQ4LG2imUolFhlg4VqPEll2vLfmaHB6u
+	 hkoCtG72Qg+PkJ4BZaOxDhytG+TmdXlUV638F7XYhFCmAnXgoYuXqsKa04GLcQ0LjIKSc
+	 D1hAacSBm2U9VqOfFqtKE+c8p8Jp3We5jxXlZLw1tI3M54DMqZW6giUCk6M9FDFl1YsEH
+	 VIWqJP0hD3HDkjd2iklJQA1XfLN28nFMgmOpy1ip6gx4xww5yjanLqVMdk5G1ygWtl18s
+	 zlRX7+mIqVwkHiMAw4f7ue5gn4ioIKDVEruamqpjY8MjVu0SbU6cw/8WGmXhTCgwCPA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796925847;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oXdU3YHfcn1eZjSsIxH+lt6liH45VuBjQFx7M7fWjhw=;
-	b=JPQZCDJc5dJoSftlebqWyDo8+85ALzMh6VC9e4PUbNBHAmvV6JYhpN9veLyhtMDeahcm
-	 mgJk0J66VFw5DnfEJzs9/DLGAjS/ta+vo/g3ApG97GpBvrSTJC4l+SwX+W7yiufA4lM/3
-	 hDFxQhOEjJo0xXjqKiBRRKuweV7+5g2HBd6XXAXuYAt12dmzgvRSTBZBkPUWyDHCGoic9
-	 8HYAE1BRNVaUxMcNsDeX+VDSvyeP1diQC+wlmbgD0VL/lcJARwzIneVTffK3PiBmTrVTP
-	 rEm2oc2ljt1HLE2j5F0y92CPxv3A3bFGztolyub3xcEl4HkDSG5OQKJq0SQswPg+87Q==
+	c=relaxed/relaxed; t=1796925851;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NEcxIGJzD1heZ0J5xAvk7tS4bhl5hEty/Zc2aPxa47g=;
+	b=S5ORve8+0Qvq8MNELf+jVw31cLvaoaKrQynqHPjouDM5nb02etxHc4uNdZOyyjpnvQoX
+	 mu2W1W4XJdTNeU81AA0sLsVPyECXsq0k73rsWF8YdEcKcpHa+nxaokQcuHoWXgphaK3XP
+	 c0pkXHd80ETK0ixCfiimvIp8Ie+AL8nDnEfCs9QXymzrDzLL7YpIdlz0sGZy1LbsAdUFT
+	 oqysBkWBp9sp0A27MYX8H5LfSE4nj0Yg4wl/ByB2JydCts0/TPhsPnizB1kPl3iccF3oI
+	 CDHMq+yCtgw+FxJsOFMxn9KmB+byvxf+3ioE45RJmA3cBKIauKYPIJRK0ew2feFm8OQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2A1921F00A04;
-	Thu, 10 Dec 2026 18:04:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D27FE1F0092B;
+	Thu, 10 Dec 2026 18:04:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796925847;
-	bh=oXdU3YHfcn1eZjSsIxH+lt6liH45VuBjQFx7M7fWjhw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hUMop6jsel0xlhNGSCo4GFIFNrfa7+YqeeXg29DLP59ukNCgJX+gB+uf1hXsu0zCO
-	 SaryqgK3YtBAGZL/yc/BGtwg1jHmQO+DyUiJ45ucU21k2jDAp6zkIZToV4/Bqc62OB
-	 tD9LDVWnmJpd2cb2l23bMryIrP8nADG57xANNGLFKVFkFMw5T7YeBgvhpnzmyRMd2n
-	 PzcDplzLZaP6I5ARnNqTExe0SZAG1nFGhFlzyyPbzSj4dccstR7LbwtgEQEFkZDofs
-	 ZeITPHVt8SuYBaNxMNxFcbnx/hfMlgYMoCZFvH+mi96qh1THlAdEsOHw4VNxbHFhHX
-	 lSs+HIRI2Dfaw==
+	s=k20260515; t=1796925851;
+	bh=NEcxIGJzD1heZ0J5xAvk7tS4bhl5hEty/Zc2aPxa47g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XuOThDN3FAwfznU5M8ibI8tEvOcH6KA+rU+j8HO8hJoNeN1gwVfvu3z/iqb+83Ik3
+	 2/M96TQ17vJFbCWARNs5toRgqY/UKTeyF08oPg2nZgQzSwX1i5HkH0GIR/Q5jndGbi
+	 RGl2JJXjKgyVN+wkQ5bU8PT0xQWxxwC7a+tySuOsKWBDgzeDjdgu6JzGWf96WmyA7K
+	 7+isfl+xoZvslqcVlIiUF2r4qMYHERdZxxVceVj8+MnPEARL7NKJU4rRyCvIwQcUk4
+	 ZYj5nC9ypEE71+kuoAXkNr9AUOMVaKw8baOsZ3Z6SITlWIdjFrQhYwaOGsrBioPstN
+	 JTRW8IltX9sjg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AAF0152241;
-	Thu, 10 Dec 2026 18:04:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6364352232;
+	Thu, 10 Dec 2026 18:04:10 +0000 (UTC)
 From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 12:04:08 -0600
-Subject: [PATCH ath-next 4/4] wifi: ath12k: check the firmware state again
- after waiting for a reset
+Subject: [PATCH RFC ath-next 0/3] wifi: ath12k: the DT ieee80211-freq-limit
+ property, per device
+Date: Thu, 10 Dec 2026 12:04:09 -0600
+Message-Id: <20261210-b4-ath12k-of-freq-limit-v1-0-c20839fbc8f5@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,110 +85,115 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261210-b4-ath12k-recovery-ce-rings-v1-4-013c29fd2719@gmail.com>
-References: <20261210-b4-ath12k-recovery-ce-rings-v1-0-013c29fd2719@gmail.com>
-In-Reply-To: <20261210-b4-ath12k-recovery-ce-rings-v1-0-013c29fd2719@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJnpGmsC/yWMywrCMBBFf6XM2oFMtEXcCn6AW3HRZiZ2fKSaR
+ CmU/rupLs/lnjNBkqiSYFdNEOWjSYdQgFYVuL4NF0HlwmCNbciaLXYbbHNP9oaDRx/lhXd9aEb
+ HpuaaaN0wQ7GfUbyOv/IJjof9shURg4wZzv9DendXcXnpwzx/AaUPuOSMAAAA
+X-Change-ID: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
 To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
  Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- Jose Ignacio Tornos Martinez <jtornosm@redhat.com>, 
- Runyu Xiao <runyu.xiao@seu.edu.cn>, 
- P Praneesh <praneesh.p@oss.qualcomm.com>, 
- Sriram R <sriram.ramachandran@oss.qualcomm.com>, 
- Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>, 
- Kalle Valo <kvalo@kernel.org>, linux-wireless@vger.kernel.org, 
- ath12k@lists.infradead.org, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ devicetree@vger.kernel.org, 
  Christopher Griffin <christophergriffin05@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925844; l=3248;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796925849; l=4122;
  i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=rugxT9ryFxlKRgrsBqT7x3/NyYXPq6/ixtoF7LaCIDM=;
- b=MbIIKMlunlRilz8lJnQKBsXjF/+M3ael3qjlQzdvkrYdFbx4lj6gvInb5J2e+qXpuVwJ1Ramb
- AFQKNpoiRaoBWr5M3XHIZe1TOGZe24r4WIVywnDrb4+h101VaPObiPb
+ bh=DrHU99min0CA9/1wsB5vKrEhMzBTsdisOlJBsMc9xCQ=;
+ b=RPDrcl8EaOOsH9xXtv9fjeuCPqBga+7lxMWjqbxV0wrdRD10rE5NXibVtT+liL0JuBAlnv19B
+ lP2ZWNdOpexDNsWdouJwo6REhHismKgyFOULse28xpRK4Du8Bc2GZ31
 X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
  pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
 X-Endpoint-Received: by B4 Relay for
  christophergriffin05@gmail.com/20261024 with auth_id=1309
 X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
 Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
+ath9k, ath10k, ath11k and mt76 let the DT node of a device limit it to
+the frequencies its front end serves. ath12k has no such thing, and I
+need it for an IPQ5332 access point with two QCN9274 hw2.0 cards: the
+2.4 GHz card runs as a single MAC, its board data announces 2.4, 5 and
+6 GHz, and a scan that includes 5 GHz channels on it makes the
+firmware (WLAN.WBE.1.6-01243) assert on about every second run.
 
-ath12k_core_reset() does nothing unless
-ATH12K_FLAG_QMI_FW_READY_COMPLETE is set. If another reset is still in
-progress, it then waits up to 20 seconds for that one to complete and
-goes on with its own reset when it does not.
+This is an RFC because the simple form, the call of
+wiphy_read_of_freq_limits() that ath11k has, does not fit ath12k: that
+function reads the node of the wiphy's device and limits every band of
+the wiphy, and an ath12k wiphy can hold the radios of several devices,
+each with a node of its own. The series reads the property per device
+and applies it to the bands and the frequency range of that device's
+radios only.
 
-The recovery it waits for can fail in that time. When
-ath12k_core_qmi_firmware_ready() returns an error to
-ath12k_core_reconfigure_on_crash(), ath12k_qmi_firmware_stop() has
-cleared the flag and ath12k_hal_srng_deinit() frees the HAL memory.
-The waiting worker runs into its timeout, resets the device and powers
-it up. The FW_READY event that follows finds the flag clear and takes
-the path of a first start, which calls
-ath12k_core_qmi_firmware_ready() without ath12k_hal_srng_init(), and
-ath12k_hal_srng_setup() reads hal->srng_config, which is NULL (fault
-address 0x104):
+Patch 1 lets the three ath12k bindings carry the property. Patch 2
+reads it and applies it. Patch 3 leaves a band out of the wiphy when
+no channel of it is usable, which is what a limit to one band does to
+the other two.
 
- pc : ath12k_wifi7_hal_srng_get_ring_id+0x10/0x80 [ath12k_wifi7]
- lr : ath12k_hal_srng_setup+0x5c/0x28c [ath12k]
- Call trace:
-  ath12k_wifi7_hal_srng_get_ring_id+0x10/0x80 [ath12k_wifi7] (P)
-  ath12k_ce_init_pipes+0x5c/0x1b8 [ath12k]
-  ath12k_core_qmi_firmware_ready+0x50/0x784 [ath12k]
-  ath12k_qmi_driver_event_work+0x26c/0x2b8 [ath12k]
-  process_one_work+0x170/0x300
- Kernel panic - not syncing: Oops: Fatal exception
+Questions:
 
-Seen on QCN9274 each time the firmware crashed again while
-ath12k_core_start() was bringing it up after a crash: the second crash
-queues the second reset worker while the flag is still set, and the
-recovery fails a few seconds into its wait. Once the same sequence
-ended in ath12k_ce_send() instead, on the stale ring pointer of the
-first patch: a beacon update came between the FW_READY event and
-ath12k_ce_init_pipes().
+- The parser is in the driver, 40 lines that cfg80211 already has in
+  net/wireless/of.c, because nothing there takes a node or a single
+  band. Would a cfg80211 helper for that be preferred, with ath12k as
+  its first user?
+- ar->freq_range is one range per radio, so a property with two
+  ranges in one radio's spectrum gives the hull of what is left. The
+  channels between are disabled in the band, but a second radio of the
+  wiphy that serves them would not be picked for them. I know of no
+  board like that.
+- ar->supports_6ghz, ah->use_6ghz_regd and what follows from them in
+  ath12k_mac_hw_register() still go by what the firmware announces. On
+  the board above the 2.4 GHz wiphy so keeps the 6 GHz feature flags
+  without a 6 GHz band. Nothing came of it in the tests; say so if it
+  should follow the limit.
 
-Test the flag again after the wait and leave the device alone when it
-is clear, as the function does for a reset that is queued later. The
-radio stays down, like after any other failed recovery.
+Tests, on the IPQ5332 access point with OpenWrt (Linux 6.18, ath12k
+from backports 7.2 with the same two driver changes). On ath-next the
+series is compile-tested only (x86_64, W=1, with and without
+CONFIG_OF).
 
-The change and this message were written with Claude, an AI coding
-assistant.
+- <2400000 2500000> on the 2.4 GHz card, no property on the dual-MAC
+  card. The 2.4 GHz card registers the 2.4 GHz band and no other. The
+  channel lists of the dual-MAC card are those it had without the
+  series. An AP on each of the three radios and 20 scans on each: no
+  firmware assert in 60 scans. "iw reg set" to another country and
+  back, and one forced firmware crash per card: the bands and the
+  disabled channels stay as they were.
+- The same, and <5170000 5330000>, <5925000 7125000> on the dual-MAC
+  card. Its 5 GHz channels 36 to 64 stay enabled, 100 to 177 are
+  disabled, the 6 GHz band is unchanged, and the wiphy reports 5170
+  to 5330 MHz as the frequency range of the 5 GHz radio (5170 to 5835
+  MHz without the property). Again 60 scans without an assert.
 
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+Not tested: a wiphy with the radios of more than one device, which is
+the case the per-device form is for. Both of my boards register one
+wiphy per card.
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+dt_binding_check (dtschema 2026.9) passes for the three bindings, also
+with the property added to their examples, and it reports a value of
+three cells there.
+
 ---
- drivers/net/wireless/ath/ath12k/core.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Christopher Griffin (3):
+      dt-bindings: net: wireless: ath12k: allow ieee80211-freq-limit
+      wifi: ath12k: support the DT ieee80211-freq-limit property
+      wifi: ath12k: do not register a band without a usable channel
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index e4f78a8edf5a0..f74222a03ace3 100644
---- a/drivers/net/wireless/ath/ath12k/core.c
-+++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -1829,6 +1829,17 @@ static void ath12k_core_reset(struct work_struct *work)
- 			return;
- 		}
- 
-+		/* The recovery this worker waited for may have failed in the
-+		 * meantime. Then it has shut the firmware down and freed the
-+		 * HAL memory, and the device cannot be reset from that state.
-+		 */
-+		if (!test_bit(ATH12K_FLAG_QMI_FW_READY_COMPLETE, &ab->dev_flags)) {
-+			ath12k_warn(ab, "ignore reset dev flags 0x%lx\n",
-+				    ab->dev_flags);
-+			atomic_dec(&ab->reset_count);
-+			return;
-+		}
-+
- 		ab->reset_fail_timeout = jiffies + ATH12K_RESET_FAIL_TIMEOUT_HZ;
- 		/* Record the continuous recovery fail count when recovery failed*/
- 		fail_cont_count = atomic_inc_return(&ab->fail_cont_count);
+ .../bindings/net/wireless/qcom,ath12k-wsi.yaml     |  5 ++
+ .../bindings/net/wireless/qcom,ath12k.yaml         |  5 ++
+ .../bindings/net/wireless/qcom,ipq5332-wifi.yaml   |  5 ++
+ drivers/net/wireless/ath/ath12k/core.c             | 48 +++++++++++
+ drivers/net/wireless/ath/ath12k/core.h             |  7 ++
+ drivers/net/wireless/ath/ath12k/mac.c              | 98 ++++++++++++++++++++++
+ 6 files changed, 168 insertions(+)
+---
+base-commit: 3a63af4482e09a10b0084e6b0d974f3767247e61
+change-id: 20261208-b4-ath12k-of-freq-limit-cd05d51136dd
 
--- 
-2.43.0
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
 
 
