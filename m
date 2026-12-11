@@ -1,88 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796986898;
-	b=IYpfjB1JfnYa18ffn0ANXj2lDwuOXZOQR823TC/9+/IP/oGaEqsPhRa9lJZWw9jx5RvI
-	 kwBgRLe6h0A3P7roeXD4HtOQNTAcB4VptRSm9DR1zpe4IokxQknTz0wX17nREesf4wE/u
-	 atMcOJlaZTuXAxdBcG01MGgMmhJB+np05t/HFm1iUyQEd8KQevzU+SK6MIIxpTCqNxqzk
-	 prJ/GInuTw1sTaxD9eHOSIOmzNsuS9/mcD/oa7vhJPR3WLy6UYxWSj8MRLtvH7nhO/+A1
-	 evZAZW2m4XBdCQJNEV49OzrF3e9+y8yr+Jw9pLnbaQ/QpWHbHkY/OeklVIr1P0FD98A==
+	b=sSRAHRYlmoF5YU0DWK2DoonO+Xeep04hhb2E0tdB7mWg+hw5h7qghFtyblO/rJiLSsar
+	 5hreOiahRHESirMKDWDKxuOxBRe4/iX+C2dDEkZLjKkGHIZEk1kTj0rR+UO0YU46HZQtr
+	 YUKOjUe1xVitBDBhVs1SsKHNRhvUAUCwKjaaN8j0WC2BLawERCk2j6HUKYbvT3Ig7ErXn
+	 sLJ5ExyIUtuUCtZpwaigZLAlqz/VaRlwEyMYSjJU3UItg7Sn0wbaVkUBAs7hqVc0Oh7sR
+	 2lgiE68qzizw8WmTZFjp9ObnwIAjSLdy3wv14bEcsCASZa6UTrRdYPWOschImYltodw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796986898;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=FvByEMUQGsYn4QCpDkQrSyoZFA5448I/62GN8tgxrkI=;
-	b=Fg49Ns4/Vsjd1dwyVt5EBU2HhehPnngO4dFpP4P9Dsdfmq/JZnJoGDwwvD7AqegfAjky
-	 VX49x5h/EzadLAdMNw3l8sR4fvt0LCnvGpOm47wRX2PvN1Vv0kpaPFuD16a9rYOL5YtAk
-	 MlzIlP+eFUhXZoY9Qyfy9+TyjG8EwBPPS5jltBCn9cgZVFw6Fg0Rhb3wU2PMQE1XWrYVJ
-	 pAdeRctvxTCGmen+j08lSFyUVMTS0jYjR3y98kBRfGa1t9c6urnbqcduaMjXYvjqm0KBf
-	 Gt6rNydA8co1vxWLf4yCX7JAA9Nl0dH3Of4QGvwHDWsEaJ6uq/MOlOKQdgB3AWsa19w==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Xoi2mTErUT5VaZhCjdphhqfvPr4cfgcIQWdb47MDHCc=;
+	b=t36R23j0ayMgdFXH9n77mFllzgh3a4h8EeFRGG6TDsDO5EpAlnY+miE2CKuc0UmtrOfC
+	 OICXl1UOUBpN0/qdKXV4JXyZkOPxa7x8rYL/BcpxtjZ0aF7bUg9A2bZmbmvU6erIM92Zw
+	 FX5CpEKaayqLIVV6UWueH6RZq/3z34+1ip0O6kC6Tt5EO2tSB2eqfTArZ4dH6swQXqgSJ
+	 Mp4DxTU/uRqVFzRWbwitgOnjw9UHI783t2iVUNQlLuO2zV1ep/oZr/hLtxQ9vvO/nQoYM
+	 oRbz+kmok9XrqeYnQzWasPO7M6VBeeuy4VW29O9juqC/y2nhL1z8Ze2SGK/slrtirPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U0zVcVuk;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adbeFVF9;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0145606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E4B606A330
 	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 11:01:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0145606A325
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E4B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U0zVcVuk
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso460672e87.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adbeFVF9
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8a2518f7cso766883a12.2
         for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 03:01:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1796986896; x=1797591696; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FvByEMUQGsYn4QCpDkQrSyoZFA5448I/62GN8tgxrkI=;
-        b=U0zVcVuknOyRSlg15x3V3UeABo41ItFA1O2tQskJgAvEdexwOYDSlJ1BX+dAsIOm4X
-         0f/TlWTYHo45uPiZcP9gjGVh1nClO+zIAGrc504rdIMQXsBSP1Jof/KgnIVyiVjBLXen
-         urxzwVGMOtVArsVewLbL0cjREJC8A2pke/A+0grmuPtJCWWmFWwenErq9vOkpFQ3SDVH
-         ZMHS5JbRFuKk9dZzwRt1FeR9sHDTFT88lL7zR+marMTG93z2Q+GBPypkqYjkAbGOwVbQ
-         eReZ3lGxXUJCFCiScTJLF+Q9TKJCoiYzB10n6yQhz6GnchMVuhCB1DUbAHCiXJQqnFHV
-         AULg==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xoi2mTErUT5VaZhCjdphhqfvPr4cfgcIQWdb47MDHCc=;
+        b=adbeFVF9oNA7HYmZiCMM7/0pltZ6PRAcLcxDk5o+TvUOFmOBcfZ3I4kPkhVYWV204v
+         7KSkyH8MonWq9uo8n3Oj6EyQrsH7NhIgDC0V+9A5S8HqtArQimT3W2LJVjXNtjurmoT1
+         LN70+ovyXvsWu6+Se/EEjmXRHHVd1TlEfA2pbZGjqz906pYnHaJXxVrbJTv4iJXJlS0+
+         u33hBzaqJ2+jBnIJLOA/lf5jEedvpObjr8uWlEauad0eP3qNM5vjGcSVFS0V8xgXOw0P
+         qOddTSoQVC1BVEv3rVP8nJZmrfsDo/WMFZPnCS9WhZdxt/TOLo+2h1yVXs6vFlsJj4JH
+         4MiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796986896; x=1797591696;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FvByEMUQGsYn4QCpDkQrSyoZFA5448I/62GN8tgxrkI=;
-        b=cfS6Z9dTYujG4Fon7q30bd1KoYrOFvSmeThiXvG64EKYCEocn2w/wkGJrfAUpsFzl7
-         2CLq2LdYnB9sWDtdxSjr8MB0eecOYznTodjgj8O1FzK3bDIQELTlI8/1qsUUPKOcWeGZ
-         za+aGgBYetIcjE/fKd2RlnQk3KVCc/2/iK94r4Mu5Dwrt9HdIhyOcX/J5TKRd8G/AoJN
-         Xs55rM8FtqMJvfHdbuSDeIY4FkIpy2mVlO1OKBCA8o1z+olvYEV2kzrnEeqUDIr1DmVU
-         r6jIVXmzDajx/k89C58UnYws+wdQnH6hRkarKPgzeRGTlAPaGVhA1q/Z0o9Q7Wv79iew
-         nUmw==
-X-Gm-Message-State: AB4q+uEXv/QYCyfEJ1e1YK9drWC3KTlk2B9CcUgaDhQ3wp6Uc5xpuFVw
-	bNMTLNz3MVthElskMnvzbdzK/FdIY8xnbm6tuDoxeaSriZSoWZCPUnbpFR4K5zb8
-X-Gm-Gg: AZFdTZfF9utjRW7YJL4YW2rVfmrVP50fRoR3wA74mU3pVb8dCAlna7mNLjp/2dYAGJB
-	NotvPYB5CaqkY/3SZiaSJFuPfw9Xm8mM0xd/jLB/FVdYIQ39Uu1CXfClERhHlSPSP+jJzGqPlJI
-	MQExQDZ7HarJWHUiUp0cL/CIBNcjvLavjXhabKWiaGy3AYPRMIwrQ2E/oP5ENa3v2HkATajIZbC
-	RO7C9FHQzbrb/hwwMdxriMWv3dJsI5nB3eLLLNXio2c5Jgi1E9voSFvB5umj4SeUGz4BxlxmaGV
-	1oDUzBYNljGm5/a14PLQo4flYdzUQ+LxLtUBiRMy4LgB5hmdw6hihLlc3k4M0JWCAAus4AFWrxI
-	/trhUBLukXrKUo8uabQbywyRSkQA9/DGKqmP0RiI0emrpGKnpl3s2kNvhkUsrjVWrwq4T8/LQ5L
-	6PkhSitZ94yrH84bA0tfkmdE4QnPCFBAX05o3lLA0BSYpUqLwkFBnwT7Ri88+cpfgtNTEx4yNGz
-	DjelIid1UstfuBQ/BS4oBWvODIqZG65n/f+vlSijhjK6pn4pPZ2y4gwueAbRt5NMOHAtjFPG5RN
-	3diJBu4Do+GM7mcBa0wokQu8vWEVGDW/6WVZ+zrPtf4F5k09pa3dmXHnZJpOEt+svg==
-X-Received: by 2002:a05:6512:224b:b0:5c3:17b3:3772 with SMTP id 2adb3069b0e04-5c5055696f7mr530998e87.63.1796986895425;
-        Fri, 11 Dec 2026 03:01:35 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xoi2mTErUT5VaZhCjdphhqfvPr4cfgcIQWdb47MDHCc=;
+        b=hM/4d/tLsPSGH1WH8kteW+OdEivfDB72ytmJHHHeo4F+ZozJuJYhf41jWS1cKdbavo
+         h+LRrXC6xUMQ0yoeN2qtV9c67xd+57NTzvSfBSnsDN1Xg++QLEvfwVsF6x4foQt+4CTZ
+         ZG5bo4MK+p84TfxXuBX2D6esihqpnarRxCJI6NPnvaSdPEj0YiKcQlJ7RQtYCAWO0QRg
+         38GvDVyDCB4zGp+PDz/PzsSJPvbgp0ZBeAVp7D6pLG8XYCD0c2wNp2FlKhjIq6NE6SPG
+         gx8lMRrKyLCU2AxkFtBtVTaEKJAQ+khqDVC/ep7P6sBIljO48ADXmYmQDHd1FZfaKgxX
+         CKaA==
+X-Gm-Message-State: AB4q+uEHk0cI67a0hBiC9IhCtfnWumNxTlroBysOOxbeNpX1TqcMCbUJ
+	tCowLxh3ywK9oRPgOoFN9j83zeyaSchl6uynuaYrT2NnkwDqsOk6aMpA1j37rnH6
+X-Gm-Gg: AZFdTZcEu5WB+/gCzu5dbhqVDVYjTsZAPwRFZys61uXOXtP7568Y01SOk/hGGl5tCMP
+	jTPEgjCEWFKG5lbDprCZ7GYOGPmrlbHjbkpDF/LZe2TMSrTr9Ko8j75cOzAOe0/f1FUDs4yM9Z3
+	M7RusfD0cRwAlq5Ix7W34muLdmAdDlsb60qgKPEsf73RsBQTacDFS1d7UPZ1XDY4D60KtSq6jfr
+	FIwXl8wfmiFSceSf6YCrXvz3a9EX2rm0Vy3mZOm2fohFZjkVWNIYbyLOGGS3hzWgW7VUSPCooTB
+	Vr4hSBLON9p3eYXK9tngpcOFELRrnKHsf1bYrtIiDH3lmkbqDj4YBoZ5pfQ1jJMsYkpnXHNGGkb
+	s3Q3r3rrNxZAvQHRVWX5N2i1uAYE6xAg2kXKEv2BknkwdXyRE5nbCawVrTelQTU7OG9eIUD+Ora
+	5Xs+iIZKi6AaSwrlBIcO7VndjnprWOtPpdgSrnKRrWD9vWbRtotyomi01csAtadU7lp3EsoX2Ii
+	FCplD4E/ZJUZj7J6CSIdl9wwA+RWuq0UddDG5zpS1u58krWr+s5e2PoAGHKwm5jMUfQAe5YZiGy
+	ydyfU5N4SrJzqJO6Xc5mUdNah7xFvtTAbBgcYf8RGvvAQdha4FLt/GsA9/Mv9+eiWA==
+X-Received: by 2002:a05:6402:f06:b0:6b7:b12e:1638 with SMTP id 4fb4d7f45d1cf-6c16ce85d53mr999149a12.37.1796986896135;
+        Fri, 11 Dec 2026 03:01:36 -0800 (PST)
 Received: from zenbook14 ([212.104.185.38])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243ce3esm6371793f8f.39.2026.12.11.03.01.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243ce3esm6371793f8f.39.2026.12.11.03.01.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 03:01:34 -0800 (PST)
+        Fri, 11 Dec 2026 03:01:35 -0800 (PST)
 From: HexTheCode <alopezgarcia380@gmail.com>
 To: Stanislaw Gruszka <stf_xl@wp.pl>
 Cc: linux-wireless@vger.kernel.org,
 	HexTheCode <alopezgarcia380@gmail.com>
-Subject: [PATCH wireless-next 0/3] wifi: rt2x00: fix DMA hang when the MCU sleeps during a transfer
-Date: Fri, 11 Dec 2026 12:01:11 +0100
-Message-ID: <20261211110114.21557-1-alopezgarcia380@gmail.com>
+Subject: [PATCH wireless-next 1/3] wifi: rt2x00: rt2800pci: don't put the MCU to sleep while the DMA is busy
+Date: Fri, 11 Dec 2026 12:01:12 +0100
+Message-ID: <20261211110114.21557-2-alopezgarcia380@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211110114.21557-1-alopezgarcia380@gmail.com>
+References: <20261211110114.21557-1-alopezgarcia380@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,74 +98,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On a RT2790 PCIe card (RT2872 rev 0200, RF 0003, firmware 0.40) with
-power save enabled, video streaming hangs both DMA engines after a few
-minutes. WPDMA_GLO_CFG stays at 0x6f, the link drops, and the device
-can only be recovered by a power cycle: reloading the driver fails with
-"WPDMA TX/RX busy". With power save off the hang does not happen.
+On a RT2790 (RT2872 rev 0200, RF 0003) with power save enabled, bursty
+traffic such as video streaming hangs both DMA engines after a few
+minutes (1.5 to 10 minutes in my tests): WPDMA_GLO_CFG stays at 0x6f
+(TX and RX busy), no more interrupts arrive, received frames pile up in
+the PBF (TXRXQ_PCNT) and mac80211 drops the connection. Reloading the
+driver then fails with "WPDMA TX/RX busy" until the device is power
+cycled (suspend/resume).
 
 Power save is off by default on rt2800pci since commit 93b6bd26b74e
-("rt2x00: Disable powersaving for rt61pci and rt2800pci."). That commit
-was described as a stop-gap: power save was disabled because of failure
-reports on rt61pci, and on rt2800pci because it "most probably will
-show the same problem". NetworkManager enables power save for every
-connection anyway, so users of these cards still hit the problem.
+("rt2x00: Disable powersaving for rt61pci and rt2800pci."), but
+NetworkManager enables it for every connection, so users still get it.
 
-An event trace collected with debug instrumentation shows that the hang
-starts when MCU_SLEEP is written while the TX DMA is busy.
+A trace of the PS transitions and MCU commands, captured with debug
+instrumentation, shows that the hang starts when MCU_SLEEP is written
+while WPDMA_GLO_CFG reports the TX DMA busy (0x67). About 150 ms later
+the RX DMA hangs too. Of 47 sleep requests in one trace, 43 found the
+DMA idle, 3 found it busy when mac80211 asked to sleep but idle a few
+microseconds later when MCU_SLEEP was written, and the only one that
+wrote MCU_SLEEP with the TX DMA busy caused the hang. The same sequence
+was seen in every hang that was traced.
 
-  1/3 stops putting the MCU to sleep while the DMA is busy (the fix)
-  2/3 resets a stuck DMA engine (DMA indexes + PBF) before enabling the
-      radio, so a hardware restart or a module reload recovers the device
-  3/3 lets the DMA watchdog detect a stuck engine that does not flag a
-      coherent error, so the hardware is restarted automatically
+Before writing MCU_SLEEP, wait up to 2 ms for the DMA to go idle and
+for all TX rings to be drained (CTX_IDX == DTX_IDX). If that does not
+happen, stay awake: it only costs some power.
 
-Testing (RT2790, Celeron/GM45 laptop, Ubuntu kernel 7.0.0-48 based on
-7.0.14, out-of-tree build of the rt2x00 modules):
-- Without the series and with power save on, the hang was reproduced
-  several times with video streaming, after 1.5 to 10 minutes.
-- With power save off: no hang in 33 minutes.
-- With this series and power save on: no hang and no warning in 41 and
-  34 minutes of video streaming. The second run used the modules
-  installed with DKMS, after a reboot.
-- The series applies to wireless-next and each patch builds there
-  (rt2x00 directory built out of tree against 7.0 headers). I have not
-  booted a wireless-next kernel.
+Tested with video streaming in Firefox and power save on: no hang in
+37 minutes (with an equivalent debug build; the wait was needed 48
+times out of 2344 sleeps, and the DMA always went idle within 2 ms),
+41 minutes and 34 minutes (this series). The "stay awake" path was
+never taken in these tests.
 
-Not tested: other rt2800pci chips, and rt2800soc (which shares the code
-of 2/3 and 3/3). The detection in 3/3 has not seen a real hang, because
-with 1/3 applied the hang no longer happens. Details are in each patch.
+This patch was developed with the help of an AI coding assistant, see
+the cover letter.
 
-Something I noticed but did not address: with power save on, the device
-seems to sleep through most beacons. When idle it receives about 1.6 of
-10 beacons per second, wpa_supplicant reports CTRL-EVENT-BEACON-LOSS
-about once a second, and the AUTO_WAKEUP interrupt never fires. This
-also happens with the unmodified driver.
+Fixes: a9b3a9f7214b ("rt2x00: Implement support for rt2800pci")
+Signed-off-by: HexTheCode <alopezgarcia380@gmail.com>
+---
+ .../net/wireless/ralink/rt2x00/rt2800pci.c    | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-AI assistance: this series was developed with an AI coding assistant,
-Claude Opus 5.5 (Anthropic), used through Claude Code over several
-interactive debugging sessions. I described the symptom and ran every
-test on my hardware; the assistant wrote the debug instrumentation,
-analysed the logs and traces, proposed the fix and wrote the code and
-the changelogs. I have reviewed the patches and take responsibility
-for them.
-
-HexTheCode (3):
-  wifi: rt2x00: rt2800pci: don't put the MCU to sleep while the DMA is
-    busy
-  wifi: rt2x00: rt2800mmio: reset a stuck DMA engine before enabling the
-    radio
-  wifi: rt2x00: rt2800lib: detect a DMA engine stuck without a coherent
-    error
-
- .../net/wireless/ralink/rt2x00/rt2800lib.c    | 33 +++++++++++++--
- .../net/wireless/ralink/rt2x00/rt2800mmio.c   | 41 +++++++++++++++++++
- .../net/wireless/ralink/rt2x00/rt2800pci.c    | 34 +++++++++++++++
- drivers/net/wireless/ralink/rt2x00/rt2x00.h   |  3 ++
- 4 files changed, 108 insertions(+), 3 deletions(-)
-
-
-base-commit: cf8d283d5db69d013f68d308a08494e48075f6a6
+diff --git a/drivers/net/wireless/ralink/rt2x00/rt2800pci.c b/drivers/net/wireless/ralink/rt2x00/rt2800pci.c
+index 2596b9fcc..9bf4b4023 100644
+--- a/drivers/net/wireless/ralink/rt2x00/rt2800pci.c
++++ b/drivers/net/wireless/ralink/rt2x00/rt2800pci.c
+@@ -21,6 +21,7 @@
+ #include <linux/delay.h>
+ #include <linux/etherdevice.h>
+ #include <linux/init.h>
++#include <linux/iopoll.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
+@@ -214,14 +215,47 @@ static int rt2800pci_enable_radio(struct rt2x00_dev *rt2x00dev)
+ 	return retval;
+ }
+ 
++static bool rt2800pci_dma_idle(struct rt2x00_dev *rt2x00dev)
++{
++	unsigned int i;
++	u32 reg;
++
++	reg = rt2x00mmio_register_read(rt2x00dev, WPDMA_GLO_CFG);
++	if (rt2x00_get_field32(reg, WPDMA_GLO_CFG_TX_DMA_BUSY) ||
++	    rt2x00_get_field32(reg, WPDMA_GLO_CFG_RX_DMA_BUSY))
++		return false;
++
++	for (i = 0; i < 6; i++)
++		if (rt2x00mmio_register_read(rt2x00dev, TX_CTX_IDX(i)) !=
++		    rt2x00mmio_register_read(rt2x00dev, TX_DTX_IDX(i)))
++			return false;
++
++	return true;
++}
++
+ static int rt2800pci_set_state(struct rt2x00_dev *rt2x00dev,
+ 			       enum dev_state state)
+ {
++	bool idle;
++
+ 	if (state == STATE_AWAKE) {
+ 		rt2800_mcu_request(rt2x00dev, MCU_WAKEUP, TOKEN_WAKEUP,
+ 				   0, 0x02);
+ 		rt2800pci_mcu_status(rt2x00dev, TOKEN_WAKEUP);
+ 	} else if (state == STATE_SLEEP) {
++		/*
++		 * If the MCU is put to sleep while the DMA engine is still
++		 * moving a frame, the engine stays busy forever and no frame
++		 * is transmitted or received anymore. Wait for the DMA to go
++		 * idle and for all TX rings to be drained first. If that does
++		 * not happen in time, just stay awake: it only costs power.
++		 */
++		if (read_poll_timeout(rt2800pci_dma_idle, idle, idle, 10, 2000,
++				      false, rt2x00dev)) {
++			rt2x00_dbg(rt2x00dev, "DMA busy, not entering sleep\n");
++			return 0;
++		}
++
+ 		rt2x00mmio_register_write(rt2x00dev, H2M_MAILBOX_STATUS,
+ 					  0xffffffff);
+ 		rt2x00mmio_register_write(rt2x00dev, H2M_MAILBOX_CID,
 -- 
 2.56.1
 
