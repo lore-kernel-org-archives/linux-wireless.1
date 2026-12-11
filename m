@@ -1,93 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017768;
-	b=HKs5nToucV6v2poWasST0Irplmv6C69Y5OCoHM07/LcsZgON2QG4UZoBgrDv69OlOchE
-	 DYbwAcw2FRObTina4E71PPctPOiDplTHphPaTojKsd2+kaj6/7Ej92MwfTMRmJ2trgbPz
-	 EpMLbhVjGpKbpPYteU6l+a/RCdH00PXaPe0be/FmANDk3TAjg+fDzECuwJjPmB8IWqJug
-	 wUmcwf3g6Wk1+kyGlq9eznlrjUXClwL4uGIxtJ4hjgiXofoUlVQsRdOGhPKYwHOvFs8y2
-	 2KWxsKYmNhe8Tx/zjAG7LXPRRp0hjOukmwfQnW+67IK7p3crmWA4+uS7tlaEA/iMvCA==
+	t=1797022283;
+	b=K0SZdXb0dA2dAqVaR1fkjP628GxvpKqZYbtQq/28VOYvsYQh1GoY55J97E8UupDZafwo
+	 NosEeIWYc0d34/yC0Fs2XjmowOeN7sdD13nGm3YORrm2aOdGjJ2Enij5O4NC/K/4xRRiY
+	 kX+9snDh8lJOZue0fyZlGH0zJb6gAyJXvJ8+yv+R8lc+Jg00S0ejAKXExTLghwzFNGrw7
+	 9Sv22Ws5x3jMMWnJKzRqdJlegCIHD3QZI8Wlmh2XaFvKMLfHhQU2Y2wJhZNSmUC+eVp8O
+	 g6Hw5yo2tyxMHqi2pMNigxbx84BY3FMEZENPzdGJ6RcLIqVgwfHqF7Dh764sibGFpVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017768;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=dXpyIEcuYIQIDLbd94A3eCn//StB8AbVfXPhVR5ir9U=;
-	b=LTA76MK5d65ls/s61KQFNtrvsmbon7PQbRsZ7/nUHue+SgCN0mIV01sLGp2ihZVr0Fet
-	 ucoDNc5G+aPzQayoEKo0qaPrZbbPBP20nzEbc0aul4MkbhSqRiEKQweZYhXuy5V082Xdz
-	 x7zV8cRfdRyKLi0GomUWVhb2qxHj9l+F/Dd1NZXgoC9A/i+YxpAk1+NPwwLbQEx/HVh0Z
-	 oTJ+4KtYVxP3LGzbRlGmaw4YqU8eKfYKWVJsaTZ0GpkEM2GpUfFsq8UbhiAPsdz5r8A7p
-	 nSBalrdJzptAMe1HZ2aYIfu6UHY33x3wgBFQx+kl6ClT3AUBG2Dai4AF9zOnHV6w19g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797022283;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=c4m/RLiVf21Scg/qKjF99X+H0+LO//caBc9Dv74qWlc=;
+	b=blQ9o+CiW95FPqv3uRHGrHr2L/AgeINLQ0W34FAX+FTR7R2w/mtIWVe8qMK3rJv0dzMY
+	 NnvjQKurZeNtW4yFVkWlb6U0O+tk5nlYFPDtSILS1UUHjFoii+obsgxNBLNeyIJjvcDJo
+	 Vd4EeFRWLXVYoRagOr3MzYV3LWSQwZ1hWZvTMZX8OyYHNA2OFLe7XbjquHQsYiQMOP7ss
+	 qsvvl/fgMAW6mCeYa957SnA/v2RQdDG3g8f70CXXFDeWtOOLSvYNnGbUFV/YiJdgHvYcu
+	 QMhziafcvey9w45RXaEgc39VHPr55Tiz95N9t8yc1FFW0BRuir4oydHocVXk8XFN5mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8SaYiru;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=narfation.org;
+	spf=pass smtp.mailfrom=narfation.org;
+	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=lobfSS+N;
+	arc=none smtp.remote-ip=213.160.73.56
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8783606A31A
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 19:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8783606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F013C606A31A;
+	Fri, 11 Dec 2026 20:51:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F013C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f8SaYiru
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a358881793so796109f8f.0
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 11:36:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797017766; x=1797622566; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dXpyIEcuYIQIDLbd94A3eCn//StB8AbVfXPhVR5ir9U=;
-        b=f8SaYirumpDuuq72s+wZPX2gj6MlaCG3JtRDp52n745ZBqsTFfJg9ADv9ildwGOeDS
-         KGtAjYZ4Cwyt08QWNHkHbJ/M6EzNfn5X50nCO4lxP5Wpf/2aAA4jZMq3C+juQ0lAMbgL
-         jXlaRSqV2+X+8SiOjt0e8PQqMvIYX82RIFmUM8VhgV1in7tffTqBapc0EuWa9TEQmh8b
-         ZBy15f7fvHMP2BvE3yQI+2BeF8kX3QiIfInhkg0l7R76YgO72UHub5mYls8sgIfYtoy0
-         GGE+EubLjATX2ald+rMafGUhGkHgfaI3m+XfPNlyxI6eS/YrD85hfHMMDDgyXvBJB23H
-         9Rkg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797017766; x=1797622566;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dXpyIEcuYIQIDLbd94A3eCn//StB8AbVfXPhVR5ir9U=;
-        b=DP6QPfhQpaHwJ2+72Q9TxM1aFeUPow69zJeCSfL1DgUomyp2SBq0/KGPCIN0m9S28p
-         d1mvMAb+Y3w2z9YZwwuSrky8EofMggft/OtTIGalCSECgr+5HEl2uLQUDKYZY35gOQ+0
-         RnsIbCUHcqVBTr0my54G8HQ0bP4N3YO+WOBtdET8/LFxTZgCFOWxPWQ+bWz6EJzP5yvl
-         p1Ldiu3tQljSKqQ5ibST8aDdSIidyBvHjUId1TCHYHPJg/NnnPcA1B9zFNNI7FUcPCF7
-         AE8Rt7qi5MFAYVQkl3KlhsPI0xpqviSflHQP1aeQHCl7JQ5YibXDxwobps+ItBUVeV1D
-         IsJQ==
-X-Gm-Message-State: APuU4Z8LHbWy/v50Wm9Vq4jQeuc+AsNtVSzgKv68BuUuwmyhpSoBw2Pg
-	2970HxfaneFnfPwsZZBuCsuCK+SpAHqFEaC6x8IA/1PMjA83BxNTzq/O9GSCAQ==
-X-Gm-Gg: AZFdTZdZ75Bm0LJGyPc3a0N9iG6fCdifqlLgdC30F/Az4dFDTMEtyEVg6hObve1Ojnd
-	0fUtsQifTwnGnWV2Ik8hDlnrmdVZ0XLM9oedKc2FT20D9R2WsaVEhbTx1TVomJw8BJck2TOsOB4
-	0iU4EUucXpLA0S7prRc2FzCfnnBCgfjfgwoy7Bje257R6/VpujGArBbjfApIaxPR+7kqVKaU9MJ
-	UpxKeDc0QUUvUdpFRwhqeYvSkcFVPele0G8yL0/VkYPEimSgZovGLi07yUcTWueTpeFMi/VT0RW
-	cmy+2Uf2Lg/T1sAj/zpufsxw1K8njltgz4/IkiUDU0INS7/lh70Wqaal0jFQxkh5Ti27Kljv3Xb
-	crnzxpo1z9YGlfnpTZaEGS0li83od74N80BQdXQg1/8oFIr5MfO1oRgU5YN1mdp4BTCU53aaiCy
-	25zxmzZGy1z1MaGyh8Y31/hxmWLe54OtHyhrb189UcitjazCCsqKCeltZQzdSFbBuN5dD/NyEYx
-	xSyHgm/C1OvYIQPG2JVN7FSHEVFYT/0uUQgnz4Y90Vll0EqUkRrpjMothl4+e9/f0L83GSXLWBr
-	JqCWjsBZzgxTMUN7oDNrJjuwZOQ+BVUPI4k1ZI09k/L5ZTXhEXA+HTUdnoFgDbfmybJNf5g/rVz
-	N/FcIJuTWrk68lNkWcotss6imorh/Dux9+Q==
-X-Received: by 2002:a05:600c:500d:b0:4bc:21d1:6aed with SMTP id 5b1f17b1804b1-4bc27a2648bmr86161955e9.24.1797017765957;
-        Fri, 11 Dec 2026 11:36:05 -0800 (PST)
-Received: from shift.daheim (p200300d5ff07190050f496fffe46beef.dip0.t-ipconnect.de. [2003:d5:ff07:1900:50f4:96ff:fe46:beef])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a781f4asm69745785e9.6.2026.12.11.11.36.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 11:36:05 -0800 (PST)
-Received: from localhost ([127.0.0.1])
-	by shift.daheim with esmtp (Exim 4.100.3)
-	(envelope-from <chunkeey@gmail.com>)
-	id 1xc6OR-00000000DNG-1Sii;
-	Fri, 11 Dec 2026 20:36:04 +0100
-Message-ID: <5d9ec49c-ed82-4119-9e5f-501662db7b1a@gmail.com>
-Date: Fri, 11 Dec 2026 20:36:04 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=lobfSS+N
+Received: by dvalin.narfation.org (Postfix) id 345601FE13;
+	Fri, 11 Dec 2026 20:51:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797022274;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=c4m/RLiVf21Scg/qKjF99X+H0+LO//caBc9Dv74qWlc=;
+	b=lobfSS+NGLFaWaT5Ef8apLBdTxznlWYSDZw0SOwMDg6lfV4M5KM8UJFYUWR15ZRkqqMr+y
+	2fuJ2bN8gqFgVvLSjW/oZc5KstoCvsRNas8aDcA3UsZx+sjMZJqy6FAERpffu3q6WDOpZt
+	2qDN2xT3obr9SefEQo+eSiwZxL09t8A=
+From: Sven Eckelmann <sven@narfation.org>
+To: Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>
+Cc: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jeff Johnson <jjohnson@kernel.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org,
+ sw@simonwunderlich.de, se@simonwunderlich.de,
+ Benjamin Koerner <bk@simonwunderlich.de>,
+ Harshal Gohel <hg@simonwunderlich.de>
+Subject:
+ Re: [PATCH RFC mt76-next v2 0/2] wifi: mt76: mt7996: spectrum scan / IQ
+ capture support
+Date: Fri, 11 Dec 2026 21:51:10 +0100
+Message-ID: <2085841.yKVeVyVuyW@sven-desktop>
+In-Reply-To: <87bj6rsrtp.fsf@toke.dk>
+References:
+ <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+ <87bj6rsrtp.fsf@toke.dk>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -97,93 +77,278 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] wifi: p54: bound Longbow calibration copies in p54_scan()
-To: Joas Antonio dos Santos <joasantonio108@gmail.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261211125213.14026-1-joasantonio108@gmail.com>
-Content-Language: de-DE
-From: Christian Lamparter <chunkeey@gmail.com>
-In-Reply-To: <20261211125213.14026-1-joasantonio108@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; boundary="nextPart2333672.NgBsaNRSFp";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 
-On 12/11/26 1:52 PM, Joas Antonio dos Santos wrote:
-> On Longbow front ends p54_scan() copies one power-limit entry and one
-> calibration curve entry into the scan command body with
-> 
-> 	memcpy(&body->longbow.power_limits, ..., output_limit->entry_size);
-> 	memcpy(&body->longbow.curve_data, ..., curve_data->entry_size);
-> 
-> Both sizes come from the device EEPROM. A PDR_PRISM_PA_CAL_CURVE_DATA
-> record sets curve_data->entry_size from points_per_channel (up to
-> 2 + 255 * 8 bytes), and the _CUSTOM variants of both records take
-> entry_size directly from the record through p54_convert_db(). Neither
-> size is checked against the scan body, which is only 260 bytes for
-> Longbow (224 bytes from curve_data onward plus 12 trailing). The skb is
-> allocated for that body, so a crafted EEPROM read back from a malicious
-> or broken p54 device makes the copy run past the end of the skb data and
-> corrupt the slab, as soon as the interface is brought up and the first
-> channel is set.
-> 
-> Reject entries that do not fit in the Longbow scan body, the same way a
-> missing calibration entry for the channel is handled. The check keeps
-> the existing copy length, so valid EEPROMs (226-byte curve entries,
-> small power-limit entries) are not affected.
+--nextPart2333672.NgBsaNRSFp
+Content-Type: multipart/mixed; boundary="nextPart2264199.OBFZWjSADL";
+ protected-headers="v1"
+Content-Transfer-Encoding: 7Bit
+From: Sven Eckelmann <sven@narfation.org>
+To: Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>
+Date: Fri, 11 Dec 2026 21:51:10 +0100
+Message-ID: <2085841.yKVeVyVuyW@sven-desktop>
+In-Reply-To: <87bj6rsrtp.fsf@toke.dk>
+MIME-Version: 1.0
 
-How did you get 226? Is this based on p54_scan_body_longbow's
-struct p54_pa_curve_data_sample_longbow curve_data[8]? with the __le16 added
-fro the frequency?
+This is a multi-part message in MIME format.
 
-Anyway, yes I get the idea. But I sense something funny is going on.
+--nextPart2264199.OBFZWjSADL
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Here's why: you see for >longbow< we sort of ship a eeprom in p54spi_eeprom.h
-and there it says  PDR_PRISM_PA_CAL_CURVE_DATA_CUSTOM has >238 bytes< per entry.
-Yes they spill that into the "__le16 unkn[6];" of p54_scan_body_longbow.
-But no, other than what is written in the lmac.h "maybe more power_limits or rate_mask"
-I have not any clues/insights on what these extra values are.
+On Friday, 11 December 2026 17:30:26 CET Toke H=C3=B8iland-J=C3=B8rgensen w=
+rote:
+> Benjamin Koerner <bk@simonwunderlich.de> writes:
+>=20
+> > This patch has been tested on a board using the MT7988A SoC and MT7996
+> > Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
+> > necessary). However, the patch should just work fine in the normal
+> > kernel tree.
+>=20
+> How did you test the affected ath drivers?
 
-so rather than erroring out in p54_scan... Maybe change the eeprom parser to "say no"
-when a bad eeprom tries to sneak in different entry_sizes or payload_length, offset values
-for the longbow curve_data and power_limits than what is shipped inside the p54spi_eeprom.h
-and let the spill happen as before? This will cause less breakage.
+The ath drivers only seem to have naming changes which don't affect the cod=
+e.=20
+Build test should be enough:
 
-Cheers,
-Christian
 
-> 
-> Fixes: 6917f506a03b ("p54: longbow frontend support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
-> ---
->   drivers/net/wireless/intersil/p54/fwio.c | 9 +++++++++
->   1 file changed, 9 insertions(+)
-> 
-> diff --git a/drivers/net/wireless/intersil/p54/fwio.c b/drivers/net/wireless/intersil/p54/fwio.c
-> index f028a7bfa7345..43b3f7e0be3bb 100644
-> --- a/drivers/net/wireless/intersil/p54/fwio.c
-> +++ b/drivers/net/wireless/intersil/p54/fwio.c
-> @@ -475,6 +475,10 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
->   			continue;
->   
->   		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-> +			if (priv->output_limit->entry_size >
-> +			    sizeof(body->longbow))
-> +				goto err;
-> +
->   			memcpy(&body->longbow.power_limits,
->   			       (void *) entry_freq + sizeof(__le16),
->   			       priv->output_limit->entry_size);
-> @@ -505,6 +509,11 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
->   		}
->   
->   		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-> +			if (priv->curve_data->entry_size >
-> +			    sizeof(body->longbow) -
-> +			    offsetof(struct p54_scan_body_longbow, curve_data))
-> +				goto err;
-> +
->   			memcpy(&body->longbow.curve_data,
->   				entry + sizeof(__le16),
->   				priv->curve_data->entry_size);
+$ git clone https://github.com/nbd168/wireless mt76
+$ cd mt76
+$ git checkout -B patch-base 07b9638ec2cb817327f1ef13e1cb1e5e56de743d
+$ make allnoconfig
+$ cat >> .config << "EOF"
+CONFIG_DEBUG_FS=3Dy
+CONFIG_NET=3Dy
+CONFIG_NETDEVICES=3Dy
+CONFIG_WLAN=3Dy
+CONFIG_WLAN_VENDOR_ATH=3Dy
+CONFIG_CFG80211=3Dy
+CONFIG_CFG80211_DEBUGFS=3Dy
+CONFIG_MAC80211=3Dy
+CONFIG_MAC80211_DEBUGFS=3Dy
+CONFIG_RELAY=3Dy
+CONFIG_ATH10K=3Dy
+CONFIG_ATH10K_DEBUGFS=3Dy
+CONFIG_ATH10K_SPECTRAL=3Dy
+CONFIG_ATH11K=3Dy
+CONFIG_ATH11K_DEBUGFS=3Dy
+CONFIG_ATH11K_SPECTRAL=3Dy
+CONFIG_ATH9K=3Dy
+CONFIG_ATH9K_DEBUGFS=3Dy
+CONFIG_ATH9K_COMMON_SPECTRAL=3Dy
+EOF
+$ make olddefconfig
+$ make -j$(nproc)
+$ ./scripts/objdiff record drivers/net/wireless/ath/ath10k/*.o drivers/net/=
+wireless/ath/ath11k/*.o drivers/net/wireless/ath/ath9k/*.o
+$ git checkout -B patch
+$ b4 shazam --single-message 20261211-spectrum-scan-v2-1-7026ec84466e@simon=
+wunderlich.de
+$ make -j$(nproc)
+$ ./scripts/objdiff record drivers/net/wireless/ath/ath10k/*.o drivers/net/=
+wireless/ath/ath11k/*.o drivers/net/wireless/ath/ath9k/*.o
+$ ./scripts/objdiff diff patch-base patch
+# no output - no changes in .text, .data, .rodata, modinfo, ...
+
+
+Since nothing was changed in the resulting binary, there are no behavior=20
+changes. If there would be something (like a swap of type and length in the=
+=20
+struct), then you would see a output like:
+
+$ ./scripts/objdiff diff patch-base patch
+[...]
+@@ -648,7 +648,7 @@
+ :      3d c0 00 00 00          cmp    $0xc0,%eax
+ :      0f 87 6e 03 00 00       ja     be1 <ath10k_spectral_process_fft+0x3=
+f1>
+ :      8b 75 08                mov    0x8(%ebp),%esi
+=2D:      c6 85 d4 fe ff ff 03    movb   $0x3,-0x12c(%ebp)
++:      c6 85 d6 fe ff ff 03    movb   $0x3,-0x12a(%ebp)
+ :      8b 17                   mov    (%edi),%edx
+ :      8b 47 04                mov    0x4(%edi),%eax
+ :      8d 4e 1a                lea    0x1a(%esi),%ecx
+@@ -660,7 +660,7 @@
+ :      0f b6 4b 09             movzbl 0x9(%ebx),%ecx
+ :      0f b7 f6                movzwl %si,%esi
+ :      89 b5 bc fe ff ff       mov    %esi,-0x144(%ebp)
+=2D:      66 89 b5 d5 fe ff ff    mov    %si,-0x12b(%ebp)
++:      66 89 b5 d4 fe ff ff    mov    %si,-0x12c(%ebp)
+ :      80 f9 28                cmp    $0x28,%cl
+ :      0f 84 a9 02 00 00       je     b58 <ath10k_spectral_process_fft+0x3=
+68>
+ :      80 f9 50                cmp    $0x50,%cl
+[...]
+
+
+
+Also something more esoteric (change in modinfo section): "Boots up in fact=
+ory=20
+test mode"  to "Boots up in factory test modf" would be visible:
+
+
+diff -Nurd .objdiff/07b9638ec2cb8/drivers/net/wireless/ath/ath11k/core.dis =
+=2Eobjdiff/4a193df1568d7/drivers/net/wireless/ath/ath11k/core.dis
+=2D-- .objdiff/07b9638ec2cb8/drivers/net/wireless/ath/ath11k/core.dis      =
+ 2026-12-11 21:15:19.378148618 +0100
++++ .objdiff/4a193df1568d7/drivers/net/wireless/ath/ath11k/core.dis       2=
+026-12-11 21:40:35.106739983 +0100
+@@ -3974,7 +3974,7 @@
+ :      74 65                   je     130 <__UNIQUE_ID_modinfo_563+0x3f>
+ :      73 74                   jae    141 <__UNIQUE_ID_modinfo_563+0x50>
+ :      20 6d 6f                and    %ch,0x6f(%ebp)
+=2D:      64 65 00                fs add %ah,%gs:0x74(%ecx)
++:      64 66 00                data16 add %ah,%fs:0x74(%ecx)
+=20
+ 000000d3 <__UNIQUE_ID_modinfo_564>:
+ :      61                      popa
+
+
+
+
+But it would have been nice when the spatch [1] would have been provided as=
+=20
+part of the commit message. Something simple like the attached one can be=20
+applied with
+
+spatch --sp-file spectrum_capture_tlv.cocci --in-place --include-headers \
+  --dir .
+
+
+Together with the actual manual changes, it is creating exactly the commit =
+you=20
+see here.
+
+Regards,
+	Sven
+--nextPart2264199.OBFZWjSADL
+Content-Disposition: attachment; filename="manual-changes.patch"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/x-patch; charset="UTF-8"; name="manual-changes.patch"
+
+From: Sven Eckelmann <sven@narfation.org>
+Date: Fri, 11 Dec 2026 21:24:30 +0100
+Subject: prepare move
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4d56a30eb0e7f03eea4d72fa61e2481df8e06a11..65e7307dff4a361ed7246d52f1612ea38fe961ea 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
+ F:	include/net/cfg80211.h
+ F:	include/net/ieee80211_radiotap.h
+ F:	include/net/iw_handler.h
++F:	include/net/spectrum.h
+ F:	include/net/wext.h
+ F:	include/uapi/linux/nl80211.h
+ N:	include/uapi/linux/nl80211-.*
+@@ -19639,6 +19640,7 @@ X:	include/net/cfg80211.h
+ X:	include/net/ieee80211_radiotap.h
+ X:	include/net/iw_handler.h
+ X:	include/net/mac80211.h
++X:	include/net/spectrum.h
+ X:	include/net/wext.h
+ X:	net/9p/
+ X:	net/batman-adv/
+diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
+index fe187c1fbeb04c2dd1160b4c4f6b8184a7ac18fa..ae3bdb3b47ba7a38fa0f22da4f179ec2390be2ca 100644
+--- a/drivers/net/wireless/ath/spectral_common.h
++++ b/drivers/net/wireless/ath/spectral_common.h
+@@ -14,6 +14,8 @@
+  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  */
+ 
++#include <net/spectrum.h>
++
+ #ifndef SPECTRAL_COMMON_H
+ #define SPECTRAL_COMMON_H
+ 
+@@ -25,27 +27,6 @@
+  */
+ #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
+ 
+-/* FFT sample format given to userspace via debugfs.
+- *
+- * Please keep the type/length at the front position and change
+- * other fields after adding another sample type
+- *
+- * TODO: this might need rework when switching to nl80211-based
+- * interface.
+- */
+-enum ath_fft_sample_type {
+-	ATH_FFT_SAMPLE_HT20 = 1,
+-	ATH_FFT_SAMPLE_HT20_40,
+-	ATH_FFT_SAMPLE_ATH10K,
+-	ATH_FFT_SAMPLE_ATH11K
+-};
+-
+-struct fft_sample_tlv {
+-	u8 type;	/* see ath_fft_sample */
+-	__be16 length;
+-	/* type dependent data follows */
+-} __packed;
+-
+ struct fft_sample_ht20 {
+ 	struct fft_sample_tlv tlv;
+ 
+diff --git a/include/net/spectrum.h b/include/net/spectrum.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ef47d9aa119e7af5651d1b652c0985eae71a2c0
+--- /dev/null
++++ b/include/net/spectrum.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: ISC */
++
++#include <linux/types.h>
++
++/* Spectrum capture format given to userspace via debugfs.
++ *
++ * Please keep the type/length at the front position and change
++ * other fields after adding another sample type
++ *
++ * TODO: this might need rework when switching to nl80211-based
++ * interface.
++ */
++enum spectrum_capture_type {
++	ATH_FFT_SAMPLE_HT20 = 1,
++	ATH_FFT_SAMPLE_HT20_40,
++	ATH_FFT_SAMPLE_ATH10K,
++	ATH_FFT_SAMPLE_ATH11K,
++};
++
++struct spectrum_capture_tlv {
++	u8 type;	/* see spectrum_capture_type */
++	__be16 length;
++	/* type dependent data follows */
++} __packed;
+
+--nextPart2264199.OBFZWjSADL
+Content-Disposition: attachment; filename="spectrum_capture_tlv.cocci"
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="UTF-8"; name="spectrum_capture_tlv.cocci"
+
+@@
+@@
+- struct fft_sample_tlv
++ struct spectrum_capture_tlv
+
+--nextPart2264199.OBFZWjSADL--
+
+--nextPart2333672.NgBsaNRSFp
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxxiPgAKCRBND3cr0xT1
+y1GIAQCLRjDWXGDpIZ0+LMsrjjfgzvxHCyif9d5iTHfpMAqerQEAsACcAKYcLJl1
+/KiSFZzZejD4kSE/xkIT541TRVyLaQI=
+=v4m2
+-----END PGP SIGNATURE-----
+
+--nextPart2333672.NgBsaNRSFp--
+
+
 
