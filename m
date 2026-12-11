@@ -1,91 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993538;
-	b=IOWjG1YlFDkAQBcizgHAu0u6UZkJxY17Bfri4b0B4DjIKGjS5F8SR2d/UiSbXGiP9gIB
-	 5ouuaOm/OXWefwHFtyOWchOel78r/fR68r1w4zTpmKLp6afaClDuO2smljQhgkkbaQdlw
-	 el78lPY1bqzGzbABcLdTVH6RESKBW+D5QUSXKctlmA8c50TH3mJX75WzAw7k+zicMDkge
-	 /BvF4JRMs1NnBVDqy6dWHY2MIS6vrRFaJCPpyf+3/aA/b3doXpsRinTPrwoP4nGFIVdh0
-	 8ze/nekPH9V6dFttUapaVSn0mCJEufB6pMyhw0/ZbQ9KOstmWnlL0osgl+6twkaloEw==
+	t=1796993547;
+	b=t71ro0dwpkraVunJhgIeMdLpEJKvTap5FHNztqRMqJn8N0ZMsqWZbM3BizlzhZHZZuiY
+	 hxAnjvReq1en4od7MvdwwfVnAd3MsL4eh2J/MX+mfATLAMxzQjb2uWH+RNzE+88e/eHRm
+	 6NCQkwh6AkuDmdP9/XuHcVe4T31UuMMOqlo+MvarUuMMKZ7nznwBh11TyEkiwGk63oHSV
+	 ND/NjsHnwwbB1oPTKPZKLWn2HHufUp1IKIS6NNIyBTAlwWbr969/H9luypDPZag3mFQty
+	 1ddLcfAoADM352R9fksJaoy+JoXbqG3B5mkMaswfo7fX8xrjmhPxYOgQT/F+sYgcPlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993547;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
-	b=PxXj9Zf2doe9QVtbaUtRFgA+EOUo9ihM3sDrGbKe1wXsuWWB+ncl8Z4pJ0NzYVLTpkrX
-	 vmjdsRWbhnNsLsqIEq+oVjHWOVDjCJ92+aUAGjqUzEQCVefPLsEOPjz90SsTurS0KQYcb
-	 ssSu4Fo8fSwfE45Eq42p1PUc25Uz+62i/91GqCeV6TYMY+cA0jiqgI+jPk9wpcX1K2Agf
-	 Y1Gyn/mnCcO6unmyYcxglQzTMIvUkurQu95dXy15/58z2hBm8O0QmXL360Owf/J+wf5I5
-	 tRyRw+Y8pAwGFq1X5Sfju8ReoRtMRTbiJujXrGns/MmELa3verVt2UzD8UqizOGs7WA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6ZSelyW/QrGgWCP656XkJkY9ZZTQdwxMriylLASoqYY=;
+	b=sWAf1LeM6r9h077DpZO1e6YLOkkZqPltqFjul9xyIV1+IzyF2hwJ+ir0txBwFDrI7i4v
+	 dhuAywSFf9s5ZYTPGD+Ax0JICRUhZbeginWxieOamgAM1PRJm+ZWToovUz/rdUeXIAtjV
+	 GUTeToorKFcOqvaJrWHQ3fQtwggmVKJJ516hmLpOs68Ut7S2GiX3i5CY6t0u4q+Hts1aK
+	 csCvCl/WKHbnYrhYKVDQ24AtGgqLI7NIgI0XV/j51hQyMaZ0pPn9XzUJni5PGmBxfqCoS
+	 4rAnNVHq9cnMJhO0j2RKN24pAwJNHtXNlF/z6Mw5NAor04zp/7Nqld5CI1AWwWP+XVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKAEOJN5;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nln8OgU+;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A41A606A325
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 12:52:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A41A606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A251606A327
+	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 12:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A251606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CKAEOJN5
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385d8a00598so1194918eec.1
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 04:52:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nln8OgU+
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33fb4680717so1823578eec.1
+        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 04:52:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796993538; x=1797598338; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796993546; x=1797598346; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
-        b=CKAEOJN5GwHrQ9c2zcUsMDLPAJ2N8H0HtpYlv/1ciPGhX6vUvxLl7Z89K6l+Wx1pYa
-         m50O5k+7wh1RNeLfVgHHYn2/tqdp+8re8X8FUlI1y+Q3bsLXivuh70P5P6X01HeD100K
-         71Txkogq9qeXb1ch6lfCPWum94//koPZ79o86L37VjhLr418XjGiGWSAtN3gQF0VNjDc
-         P1sZbcCfV4n/zi3QOXiUKestbqNYve0KPIetWnuP4LewPbCzbv0jnxvhUNfwO4FDEA0G
-         2POYiEBguN6ErenpqBSQI0nHYt2D1F5B7ylMKda65sVEnR6UuOaLsaJmZf4e8YqgYxEn
-         gAMw==
+        bh=6ZSelyW/QrGgWCP656XkJkY9ZZTQdwxMriylLASoqYY=;
+        b=Nln8OgU+A04oFQVKpXP4qlqClrWtxO2M/EDFWxxKFaLIwNUWH+9uDsf+mTgeQrC8Cr
+         ac720NncE0visQuIzS6meRhZe9sgN1nPB3B11iF8p9bjC5tXgxfBmw63LGvyyQvYdRUQ
+         FRQNBDTnNs5Z+KXacdrBfRtCjWy+F8HCIU+F2Yeu68H2YR8YzEHR2ho4ieHoLLvRxIHQ
+         4hnE+HwpKlUusQpOlacvWZXBILNZAVlPNNgJ0ua36v72cLNLbdDAuAOAiVLtTJnhyIea
+         Cg7aLM3YaWkGKoOSXpTuNhXZ2Pw6kjPEZa6/3snIBfugX0M3lTHW3IatyYUGku3Q+sqJ
+         JpUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796993538; x=1797598338;
+        d=1e100.net; s=20260707; t=1796993546; x=1797598346;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aA0T9bFvkpYP8FnjBVFuhMcc0HBFjt4Uv09ysxltu/U=;
-        b=ryPARJyhUOyfuYElKEzbSSVBKbqo+QcyA9bOzy36I+xSlteHfd3ka/C1F2oO2LTTB9
-         GHIErEHpEjCUW3wndoC0mZhyW9dCpUxZRai6bPZ9yh7yip0QKDUcZjOdVT4r4ojrJVuu
-         ryDcLm2FK/opXaWj80GKB+YvvDtPeFLWJfVSuJdaE056MUkQbTJ4pIlPqJI9VBfjOKx+
-         hJyFAK4D91cBcgHj8qKfMX/ihOlLsLvtBvaIacusVSPDGaxB6anV+imhf9TeFGNh2Ywd
-         40dxWBxMXajidDaZpFXWAbkvH40lerEUy7LlNXkQoEpRfJ5aLsALUYMNLOLoGAH0OSGB
-         qsGA==
-X-Forwarded-Encrypted: i=1; AL+hErEuQXtsJ9jVAnP5RINj3OFVKTn2ZEic/d+Q0o/cfread1OkDifE5BAZnbu0Ef+befVV0UVepJL8HT+w5hkmoQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ+at76ljn2W0ErNp079fRsyyH6CtOGoF1dzwh5YpIyQWwSuZL
-	58dX27L1zouomSi9gwwho0iU/UL/YUinmShvfqj2h2XNqUAjHpMBV/4/KTdaNSpbgWs=
-X-Gm-Gg: AZFdTZdt89IXnrtUXZyS2MGhY2yIRLVDkseuA8A2Zob1SuDB1nhHWaCzNtuz+Tdcz+W
-	L1QcRqj+39+S3KjNdcZ+CstTFh02+W0R72UR/bEOkwxTstIfMuqHOKjcDpAz1cC10D+mG53EvUh
-	SsaHnE34vleJIUtQ84ZigjJ9Yf04pTDiRcmJj1EkIUS1E0ecrpCADioCPq0IvVUAcbaHiHgiE64
-	orrvv1ofNvHs/ZSjeRTyyr8oTfi+5txI7XNwYqts2REgyiXR+MEzIH1yquESnQx0jAGgFb0Ugzc
-	u9C8Dc3hWpS/mHHniv1T4lRWckDp+Xdis2cXYZZD0dEyzHYL9AAFzndaaZCkryzC2Nr7Uadggmi
-	0UyDJG7FCfn5RpuT2GrBe+MGjJK0GooSl4S7Ax25/2PBhxnLXGimFZutizUjPHvBeoORYMVIR/+
-	cx5rK1+7+7ThTW+r3vL2PMcul2x/joKmRlhHYR4auLL7ULZQcLJZnFdfhXp3HgMOZ+49njabecD
-	SL48bq8xTI4+V6hJa1mV8Qv67P5j9jwKXqSVBrdO+6E7QgUaqGJpSX1ySKRp/RZTXwfbBIwooQ8
-	ucn25oGNVa9DmB0aGEgIIAS4n5XvokvReYAVprJLle8yW0tcYpde7qf5DrHj4iY8El+LGCdZN0d
-	zNHXAhphY5apUl50aO8XYKYdE1Af/a11hRJpM7PllM6c0
-X-Received: by 2002:a05:693c:41c1:10b0:389:eacf:dc26 with SMTP id 5a478bee46e88-389eacfdd57mr769981eec.36.1796993537336;
-        Fri, 11 Dec 2026 04:52:17 -0800 (PST)
+        bh=6ZSelyW/QrGgWCP656XkJkY9ZZTQdwxMriylLASoqYY=;
+        b=tZwOxs4OuNaV70wM6Y7XCDOp9yOfBkgEPI3AoW18lSP9oUmZG2rX88zUqTJOwvAvq4
+         DasddmeX55/pLgUu/tDXCd98IROZX7Ld/b0Xnr+Av34uBQGEUnR6TTXk+GHjMh7Z9v+r
+         IbUEL6LEbxxZ6gecitnD3/phD9KiiXj1+nx0ijfI+eVs9PXtYVGFOGoiSn9H/Ax9Ef04
+         4OStUu1JN4JNFKBvDKM03h4sUU0xybhgv6cDlT8UsEKsA4tJZUiWClQ2zF3gIeQQmRlq
+         iwLzQOlDeZSmH5Ppn/tGSYYPQMLDbFIbJD/1jqFRO+H7SCXv9A10v3OX9MJ0jy7FE1dQ
+         QOMw==
+X-Gm-Message-State: AB4q+uEEejvTuonjcWqLf2ySAJKcqpaearZfrWv26/cdJ9ZLmbgpy2mP
+	cd29JL0jmQv8TPvFozAz712FzVkw8IO44rRi5rBxhePntxUHKhu+nsHIuCZwXC6MQzc=
+X-Gm-Gg: AZFdTZcfhvipnHKKb+pCOJQzfVV6SyxH4YKZ48PJ+sMpR0GnJGyoAmo020lDX9vbB5r
+	A54ESRZ8IBjRM25R3A5QSMv8rDkX/8dpUNnPeR/PC1KEzm/soBhS0VrjKOqaxvwaCH1XeRl839x
+	WpPXsbNmFrvtuoAobtz+786cxKhgOzfzNgdXOS7jZ5ndeYIHRJd8XL12OW7RClkhpEu43jFeBA0
+	/kOA2YRW+QA+oYh2l0t5Xb+wDrBYzWjlHuTa0VvREgv64/TvoOZ24gQMdZPCGZqcExKfzotn6ws
+	wI0AV2q6AE/Q5aaZPd4/92WXNaBLVi1SbyzL0fd/3tIZRJZefbNUFz4dYYIYWf58RU4JN1cRUvi
+	07AhyakvC8eRC7gC1CuVCRTreElsWyw9HNn6pgPbrmD96Lm9HVr1zCmg/heM6F75A9dAUIIqyZG
+	KKvdRUEpUlo4MFLL2MhX49My+AnqDizGvCJa7ECSPQqAyK5Xv4aLSUeQPQjlU2CE61nboSHTwKS
+	D5iVnbxG9/vbzgkbH7oQphIysHiH6K3sK6juTg5Lj/uxR1KwNqDI9m4a+q8Yspxk7sUDgQKr8xW
+	lDipVjrbIhz9s4Nm/46KKtRs9w9P2UuDug6sK2RNJb30in9cPxuJmEZGq/am0oYEmh6mGLFlrDH
+	kklvtn/PnADCO+J4r/txWDvc=
+X-Received: by 2002:a05:7301:580b:b0:387:4c2a:ecf4 with SMTP id 5a478bee46e88-389e368c136mr2724362eec.41.1796993545411;
+        Fri, 11 Dec 2026 04:52:25 -0800 (PST)
 Received: from localhost.localdomain ([2804:7f0:b101:e75a:68b3:965b:6ae8:f2fd])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77bd117sm7794739eec.26.2026.12.11.04.52.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f760asm5460095eec.29.2026.12.11.04.52.23
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 11 Dec 2026 04:52:17 -0800 (PST)
+        Fri, 11 Dec 2026 04:52:24 -0800 (PST)
 From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: chunkeey@googlemail.com
-Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
-	linux-wireless@vger.kernel.org,
+To: linux-wireless@vger.kernel.org
+Cc: jjohnson@kernel.org,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: p54: bound Longbow calibration copies in p54_scan()
-Date: Fri, 11 Dec 2026 09:52:13 -0300
-Message-Id: <20261211125213.14026-1-joasantonio108@gmail.com>
+Subject: [PATCH] wifi: wil6210: validate TID from extended CID/TID events
+Date: Fri, 11 Dec 2026 09:52:21 -0300
+Message-Id: <20261211125221.14077-1-joasantonio108@gmail.com>
 X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -98,62 +96,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Longbow front ends p54_scan() copies one power-limit entry and one
-calibration curve entry into the scan command body with
+Since firmware with more than 8 stations is supported, ADDBA request and
+DELBA events may carry the CID and TID in separate u8 fields
+(CIDXTID_EXTENDED_CID_TID) instead of the packed 4+4 bit cidxtid. The CID
+is checked against max_assoc_sta, but the TID is used as is to index
+sta->tid_rx[WIL_STA_TID_NUM]:
 
-	memcpy(&body->longbow.power_limits, ..., output_limit->entry_size);
-	memcpy(&body->longbow.curve_data, ..., curve_data->entry_size);
+  wmi_evt_delba():
+	r = sta->tid_rx[tid];
+	sta->tid_rx[tid] = NULL;
+	wil_tid_ampdu_rx_free(wil, r);
 
-Both sizes come from the device EEPROM. A PDR_PRISM_PA_CAL_CURVE_DATA
-record sets curve_data->entry_size from points_per_channel (up to
-2 + 255 * 8 bytes), and the _CUSTOM variants of both records take
-entry_size directly from the record through p54_convert_db(). Neither
-size is checked against the scan body, which is only 260 bytes for
-Longbow (224 bytes from curve_data onward plus 12 trailing). The skb is
-allocated for that body, so a crafted EEPROM read back from a malicious
-or broken p54 device makes the copy run past the end of the skb data and
-corrupt the slab, as soon as the interface is brought up and the first
-channel is set.
+  wil_addba_rx_request():
+	wil_tid_ampdu_rx_free(wil, sta->tid_rx[tid]);
+	sta->tid_rx[tid] = r;
 
-Reject entries that do not fit in the Longbow scan body, the same way a
-missing calibration entry for the channel is handled. The check keeps
-the existing copy length, so valid EEPROMs (226-byte curve entries,
-small power-limit entries) are not affected.
+A TID of 16 or more makes these read a pointer from past the array (into
+the following wil_sta_info fields or the next station), free it, and
+then store NULL or a newly allocated reorder buffer there. A malfunctioning
+or malicious firmware can thus corrupt memory and free an arbitrary
+pointer.
 
-Fixes: 6917f506a03b ("p54: longbow frontend support")
+Reject TIDs outside the tid_rx array in both paths.
+
+Fixes: bf0353a67491 ("wil6210: support up to 20 stations in AP mode")
 Cc: stable@vger.kernel.org
 Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
 ---
- drivers/net/wireless/intersil/p54/fwio.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/wireless/ath/wil6210/rx_reorder.c | 6 ++++++
+ drivers/net/wireless/ath/wil6210/wmi.c        | 5 +++++
+ 2 files changed, 11 insertions(+)
 
-diff --git a/drivers/net/wireless/intersil/p54/fwio.c b/drivers/net/wireless/intersil/p54/fwio.c
-index f028a7bfa7345..43b3f7e0be3bb 100644
---- a/drivers/net/wireless/intersil/p54/fwio.c
-+++ b/drivers/net/wireless/intersil/p54/fwio.c
-@@ -475,6 +475,10 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
- 			continue;
+diff --git a/drivers/net/wireless/ath/wil6210/rx_reorder.c b/drivers/net/wireless/ath/wil6210/rx_reorder.c
+index 5841098ff8f98..963aeb14c975c 100644
+--- a/drivers/net/wireless/ath/wil6210/rx_reorder.c
++++ b/drivers/net/wireless/ath/wil6210/rx_reorder.c
+@@ -329,6 +329,12 @@ __acquires(&sta->tid_rx_lock) __releases(&sta->tid_rx_lock)
+ 		goto out;
+ 	}
  
- 		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-+			if (priv->output_limit->entry_size >
-+			    sizeof(body->longbow))
-+				goto err;
++	if (tid >= WIL_STA_TID_NUM) {
++		wil_err(wil, "BACK: invalid TID %d\n", tid);
++		rc = -EINVAL;
++		goto out;
++	}
 +
- 			memcpy(&body->longbow.power_limits,
- 			       (void *) entry_freq + sizeof(__le16),
- 			       priv->output_limit->entry_size);
-@@ -505,6 +509,11 @@ int p54_scan(struct p54_common *priv, u16 mode, u16 dwell)
- 		}
+ 	sta = &wil->sta[cid];
+ 	if (sta->status != wil_sta_connected) {
+ 		wil_err(wil, "BACK: CID %d not connected\n", cid);
+diff --git a/drivers/net/wireless/ath/wil6210/wmi.c b/drivers/net/wireless/ath/wil6210/wmi.c
+index 479b2418ca340..43c3970787dc1 100644
+--- a/drivers/net/wireless/ath/wil6210/wmi.c
++++ b/drivers/net/wireless/ath/wil6210/wmi.c
+@@ -1335,6 +1335,11 @@ __acquires(&sta->tid_rx_lock) __releases(&sta->tid_rx_lock)
+ 		return;
+ 	}
  
- 		if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW) {
-+			if (priv->curve_data->entry_size >
-+			    sizeof(body->longbow) -
-+			    offsetof(struct p54_scan_body_longbow, curve_data))
-+				goto err;
++	if (tid >= WIL_STA_TID_NUM) {
++		wil_err(wil, "DELBA: Invalid TID %d\n", tid);
++		return;
++	}
 +
- 			memcpy(&body->longbow.curve_data,
- 				entry + sizeof(__le16),
- 				priv->curve_data->entry_size);
+ 	wil_dbg_wmi(wil, "DELBA MID %d CID %d TID %d from %s reason %d\n",
+ 		    vif->mid, cid, tid,
+ 		    evt->from_initiator ? "originator" : "recipient",
 -- 
 2.39.5 (Apple Git-154)
 
