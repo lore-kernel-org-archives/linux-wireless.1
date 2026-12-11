@@ -1,76 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796950020;
-	b=UxiVxHEighNpgj8fSUhZCsclq3VsccVsClL1kLfD2aVdpSKQsY3jPlO/G/IuZLX37NkE
-	 JXFJDYolMwk1K5jbAW+9r6c2gUd9O0sqph9JJG2cZCKFKT1oZSOAQItINI98iT5fp6W5o
-	 atKDasvRG8qHzmw80in98MgNLKQQl/DfxsStYad7weOeZN9q/hrl4pmQ0YE2uD/ztdz3o
-	 U8iW/DJyyEkx4yZLgDOb6KnI+UpaVqbxl1Aus/OIUzD4mLMzvxhcDXcMDYOHMwrm2wNuw
-	 bfOQDQhND5vIR74qMjdT/Vp+xHyskvD8w+pgWpROHr+3iBXn2PyQ7RkTKzghIFrwtog==
+	t=1796951057;
+	b=Qevn39Yw7WsUiEYNCFzdIe49hiwZB54ULxM+XWjdz0/iAcn5AKyjJ8uCq7BEfMgQ+SYX
+	 3n2Hlboqgh51FdFVPWHnS1X3sBNCyHFhZ31SCXm5VopChu80+Lj6UZL8WehysUVeT7bTj
+	 XpPmSiyRJiFumWgFs3FJa16pEPjsmAcsKOB03goRaYu4s2o3jTdTL3qkpScRCDp2KF+It
+	 f0eWUaTMSW0t237oeFbFQGTYCkOUX8BestYRhztdQ0qR3/6Sk4Fl5evmpKTVV8P9AOz37
+	 xBP5McrwuD9Cvdskxo8GUvvgD+svvDU2AdFrOgIxuW78rbmOfwvFa0L5PkVjGJRWKtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796950020;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
-	bh=jD3x36dXTEi8VFhEpf+NKvCQgFl+FpUuIx+0CK2NkGA=;
-	b=yQ6hKFLo5OYTAUbWatrNVoI6xvBO7P7W7pT/EZwdHzVTjveYyEaknBjoczM7Id9qK/wz
-	 g5o5lVZXYNAjpob10AeJ7hGbT+CNpyPIJZh/O6cmVxWyI/K1BvRhLRBKCOM7EUB2geHXK
-	 McqNkpuOnRPXNfJlmj1e31DZIxA7QLQsAfjE6BiBFAaOGdSnzs6vbGMJ4/EWLWGhI6zWw
-	 AcBJzF7ItRlqzOgZhRF+LTtXjNUxixrnIi5ZRlExSdj2qtk8gMK7tUq4SVZ+XssO/yJ9z
-	 OpmYD6PdCdgRIrOKxlbA7lwqpOl4vnWRdkemM8I9wfJAGYExqbCbyzn2VxFN5BMSEBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796951057;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=O4D9aCfp65GsNutIbkOGjto+LynLsoY3IQ/tM+IEDe0=;
+	b=0u1T1DZeB+YNmxDuDfGFWq9HsmJpFbM3MIuaP7UaQU/Iy9hS2d2UdELU2wv1+Z5xoOdl
+	 suayiobwQ0QhhjJdUSj/gD9UYhsJut/PdvVFnkZ6deJAJakkDHXxJJtNlDZS4LTqS7m2D
+	 i+Ym0+2Asa5VPpInyoAycixjm/QJhWqbHdJijv3GtAyG/2NYxNY/NU5A4ZTY+5/Y5iT36
+	 31ULobQj1Vhyd+7E9lnPG76E5OvWEHOtXokSiZz7otW3lDhQHhgvXEfE03wTrCVwQw1rw
+	 a3F3FhjyEZP4O0b8JUuQy2awH8f44jPDtzom2iJXcuK6IOfpvDJFTSD32sGNZ/4qkFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="m/uZoO0R";
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLFq3ueF;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0BC606A325
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 00:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA0BC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700BD606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 01:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=m/uZoO0R
-X-UUID: 5877f410f4fc11f1b9cf3d4034dccee2-20261211
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=jD3x36dXTEi8VFhEpf+NKvCQgFl+FpUuIx+0CK2NkGA=;
-	b=m/uZoO0RBPEy4bpWdRZf/nwacf/yNxUUrLt2Z8RWPbjxlK9v8f6nfNYRi/wCjca0C6a9DE1OkLBpw0U6NrVX9/pRDkJyF2lVRhFK4QxK5UMA3jJUDqjOLHr/S/bw9RS8wVxGrJ1jZc86lY3rTMYDDfrgwgYZN604FST0u2EC2jI=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:7b360c95-9fdf-4fb8-a503-dd21b78f684f,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:26572dd4-0044-43bb-a2c6-bc47c0fbb17f,B
-	ulkID:nil,BulkQuantity:0,SF:102|836|865|888|898,TC:-5,Content:0|15|50|99,E
-	DM:-3,IP:nil,URL:0,File:130,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0
-	,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 5877f410f4fc11f1b9cf3d4034dccee2-20261211
-Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
-	(envelope-from <jb.tsai@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1282170474; Fri, 11 Dec 2026 08:46:47 +0800
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Fri, 11 Dec 2026 08:46:46 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Fri, 11 Dec 2026 08:46:46 +0800
-From: JB Tsai <jb.tsai@mediatek.com>
-To: <nbd@nbd.name>, <lorenzo@kernel.org>
-CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<Sean.Wang@mediatek.com>, <Evan-ym.Li@mediatek.com>, <jb.tsai@mediatek.com>,
-	Evan <evan-ym.li@mediatek.com>, Sean Wang <sean.wang@mediatek.com>
-Subject: [PATCH] wifi: mt76: cancel CSA timer and work on interface removal
-Date: Fri, 11 Dec 2026 08:46:45 +0800
-Message-ID: <20261211004645.2080614-1-jb.tsai@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLFq3ueF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796951056; x=1828487056;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=O4D9aCfp65GsNutIbkOGjto+LynLsoY3IQ/tM+IEDe0=;
+  b=fLFq3ueFXCFnzxW/2oEpBQ1F/d5ZbBbk7LZmOju7ujelf/7LzBuFY2/l
+   VevIldqZ9sitG0eUdlhkgkM6zTnxmAEMYLcT7ePEEmpc7Lk3MKGyvvxEN
+   pxlADZ1Ul21neXhjz+BC3CGZRyRXfqDcCO7x17OuhoLXYzmS8dZ7xVuFQ
+   ouUdAEZH8ymHYvQRyrSh75y2ay+E2QGkG6g0hKLXDeR9xr4xCe+bxrEVn
+   y4Zr9lET2qkFX9H2pJV/XwALSa6hXpyYl0C8zQEj5YFeudtBzmTdCBSnC
+   CtfEByBeMlGhhKCjuKhHOsnfVJUAPA3/RiBNQ7thKdm79WK3i1i16B1D2
+   A==;
+X-CSE-ConnectionGUID: 9HPP9SSvQ2qa/if4WwP71A==
+X-CSE-MsgGUID: AxlvrdcvT+m0to1RS/KI3g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="5975339"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="5975339"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:04:16 -0800
+X-CSE-ConnectionGUID: srpuOm9wQy+yB3I2wGt0Cg==
+X-CSE-MsgGUID: WIbB3QNiQPyVQQysgFOwIg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="15506799"
+Received: from emr-371.sh.intel.com ([10.112.106.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 17:04:15 -0800
+From: Baoli Zhang <baoli.zhang@linux.intel.com>
+To: miriam.rachel.korenblit@intel.com
+Cc: johannes.berg@intel.com,
+	ilan.peer@intel.com,
+	linux-wireless@vger.kernel.org,
+	Baoli Zhang <baoli.zhang@linux.intel.com>
+Subject: [PATCH backport-iwlwifi v2] backports: look for kernel headers in source dir too
+Date: Fri, 11 Dec 2026 09:04:09 +0800
+Message-ID: <20261211010409.3941299-1-baoli.zhang@linux.intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -81,59 +80,88 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
 
-From: Evan <evan-ym.li@mediatek.com>
+Debian splits the kernel headers: /lib/modules/<ver>/build only has
+.config, Module.symvers and the generated headers, include/linux is
+under /lib/modules/<ver>/source. The grep checks in compat/Kconfig
+then can't find the headers and all evaluate to n, so on 7.3 we
+redefine the spinlock_bh guards and fail to build.
 
-Both drivers initialise the per-vif CSA timer and work in add_interface,
-but removal does not drain them. Channel-context unassignment only
-cancels them while csa_active is set, and the callback is disabled for
-firmware without CNM support. A pending timer or queued work can therefore
-outlive removal and access driver private data after mac80211 clears,
-reinitialises or frees it.
+Add KLIB_SRC for these checks. Use the build dir if it has
+include/linux, otherwise its source symlink (O= builds), and only then
+$(KLIB)/source, so that a custom KLIB_BUILD doesn't pick up the headers
+of the running kernel. Warn if no headers are found at all, instead of
+silently disabling the checks.
 
-Synchronously delete the timer before cancelling its work in both
-interface removal paths. Do this before acquiring the device mutex
-because the work also takes it. Keep the existing CSA abort and
-channel-context cleanup for earlier cancellation.
-
-Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
-Fixes: 7900da40e315 ("wifi: mt76: mt7925: introduce CSA support in non-MLO mode")
-Co-developed-by: Sean Wang <sean.wang@mediatek.com>
-Signed-off-by: Evan <evan-ym.li@mediatek.com>
+Fixes: e0449c805011 ("backports: auto-detect spinlock_bh guard()")
+Fixes: e9e903010322 ("[BUGFIX] backports: Auto detect genlmsg_multicast_allns()")
+Fixes: 6bd0558a1593 ("[FROMGIT] netfilter: flowtable: restore ieee80211 forward path")
+Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7925/main.c | 3 +++
- drivers/net/wireless/mediatek/mt76/mt792x_core.c | 3 +++
- 2 files changed, 6 insertions(+)
+v2:
+  - Add the backport-iwlwifi subject prefix; v1 had none and was
+    marked Not Applicable in linux-wireless patchwork
+  - Rebase on current master, no code change
+v1: https://lore.kernel.org/all/20261126004200.626863-1-baoli.zhang@linux.intel.com/
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index 387e0b898661..155c0cfe626b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -536,6 +536,9 @@ mt7925_remove_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 	struct mt792x_bss_conf *mconf;
+ Makefile       | 14 +++++++++++++-
+ compat/Kconfig |  6 +++---
+ 2 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 2b33a80c3..daba7181e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -19,8 +19,13 @@ KLIB_BUILD ?= $(KLIB)/build/
+ KERNEL_CONFIG := $(KLIB_BUILD)/.config
+ KERNEL_MAKEFILE := $(KLIB_BUILD)/Makefile
+ CONFIG_MD5 := $(shell md5sum $(KERNEL_CONFIG) 2>/dev/null | sed 's/\s.*//')
++# Debian splits the headers, its build dir has no include/linux
++KLIB_SRC ?= $(patsubst %/include/linux,%,$(firstword $(wildcard	\
++	$(KLIB_BUILD)/include/linux					\
++	$(KLIB_BUILD)/source/include/linux				\
++	$(KLIB)/source/include/linux)))
  
-+	timer_delete_sync(&mvif->csa_timer);
-+	cancel_work_sync(&mvif->csa_work);
-+
- 	mt792x_mutex_acquire(dev);
+-export KLIB KLIB_BUILD BACKPORT_DIR KMODDIR KMODPATH_ARG
++export KLIB KLIB_BUILD KLIB_SRC BACKPORT_DIR KMODDIR KMODPATH_ARG
  
- 	if (dev->nan_vif == vif)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_core.c b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
-index fc96ea5805c5..87ca1098d9d9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_core.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
-@@ -325,6 +325,9 @@ void mt792x_remove_interface(struct ieee80211_hw *hw,
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 	struct mt792x_bss_conf *mconf;
+ # disable built-in rules for this file
+ .SUFFIXES:
+@@ -60,6 +65,13 @@ mrproper:
+ 	echo "| (that isn't currently running.)"					;\
+ 	echo "\\--"									;\
+ 	false)
++	@test -n "$(KLIB_SRC)" || (							\
++	echo "/--------------"								;\
++	echo "| WARNING: kernel headers (include/linux) not found in"		;\
++	echo "| $(KLIB_BUILD) or its source dir, kernel feature"			;\
++	echo "| detection will not work. Set KLIB_SRC to the kernel"		;\
++	echo "| source tree to fix this."						;\
++	echo "\\--")
+ 	@set -e ; if [ "$$(cat .kernel_config_md5 2>/dev/null)" != "$(CONFIG_MD5)" ]	;\
+ 	then 										\
+ 		echo -n "Generating local configuration database from kernel ..."	;\
+diff --git a/compat/Kconfig b/compat/Kconfig
+index 09663a8bc..e1db4dd71 100644
+--- a/compat/Kconfig
++++ b/compat/Kconfig
+@@ -74,13 +74,13 @@ config BP_MODULES
+ 	for the "modules" directive to control the 'm' state.
  
-+	timer_delete_sync(&mvif->csa_timer);
-+	cancel_work_sync(&mvif->csa_work);
-+
- 	mt792x_mutex_acquire(dev);
+ config KERNEL_HAS_SPINLOCK_BH_GUARD
+-	def_bool $(success,grep -q DEFINE_LOCK_GUARD_1\$(left_paren)spinlock_bh$(comma) $(KLIB_BUILD)/include/linux/spinlock.h)
++	def_bool $(success,grep -q DEFINE_LOCK_GUARD_1\$(left_paren)spinlock_bh$(comma) $(KLIB_SRC)/include/linux/spinlock.h)
  
- 	mconf = mt792x_link_conf_to_mconf(&vif->bss_conf);
+ config KERNEL_HAS_GENLMSG_MULTICAST_ALLNS_GFP
+-	def_bool $(success,grep -A5 'int genlmsg_multicast_allns' $(KLIB_BUILD)/include/net/genetlink.h | grep -q gfp_t)
++	def_bool $(success,grep -A5 'int genlmsg_multicast_allns' $(KLIB_SRC)/include/net/genetlink.h | grep -q gfp_t)
+ 
+ config KERNEL_HAS_DEV_PATH_IEEE80211
+-	def_bool $(success,grep -q DEV_PATH_IEEE80211 $(KLIB_BUILD)/include/linux/netdevice.h)
++	def_bool $(success,grep -q DEV_PATH_IEEE80211 $(KLIB_SRC)/include/linux/netdevice.h)
+ 
+ config BPAUTO_BUILD_NLATTR
+ 	def_bool y
 -- 
-2.45.2
+2.43.0
+
