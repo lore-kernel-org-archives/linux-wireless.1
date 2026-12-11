@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797023594;
-	b=s67G6xwTYLUXeE2w7qJyypu4D17/3aKZPqCQjK/YYRCOaA4hxEVSF1K/h334+rIsGfVV
-	 JNrNjVG/6yOHc6GUgc4W3kgXfm6fpX+xyfJmlkaC7uvXMVvIddwu9F8TkFsym+0CVQ/0o
-	 3QSuww5I0USGyA1BSl3eryEFXqFThIyebjaLNiTlqLx2NRSs6lOQyigyEEJei1FuPvRWV
-	 h7Zi1mSH1Fl2pj+A5ydBUMA5C3+SvHOVxAPn2u33cjFo96m7O8TQ/RHWJ130pA8vzeBQ4
-	 obGkBYOIEl6bzmqSb6ho0i+EohWfiS5Fe+Wxoshrlmf90dCrP7zLz7sYQSHx+zr1e8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:
-	 MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-	b=2VWfxpXacfvgwdiAmS69CNGbRQBUePfnNEHLZfXKGjL2nfX5IeRNlOEwVmFntKvDPo7O
-	 VkfVglVRvOfX3uuUecPsObUMBZBmXf21Uf02XzbXzbKhRioRMunF7XWuMeYKfgW+ur25N
-	 zHIZxfb7HlX3tW14tUKwD7wKarCJaiMEyAVKJ6opEe/PKNPTe04Yi2KrSVKLzJw+giWvB
-	 MHDhaYKQJAQD6xC9lTxnGg155LCF6l1BaknCo8ZA70kcB5CzAl2O0vDCZO6OW2Uo/xBnI
-	 mppNYn0t3kG2BU07y3IzPMd3+YYVMpAiR5z3uV7clhuON79T70AHyDWifSHxcyofSvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p1Ui8rWS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.169
-Received: from mail-qk1-f169.google.com (mail-qk1-f169.google.com [209.85.222.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797025614;
+	b=3lKpa5HUaOagx58ODqgZupO2vLgfLhnRHDJs8rxDlJrnCFJlhQAAW0LBmxthlkrBWObv
+	 hF4sZ2cyw9FaGcUJajv+TiuKEYKSXD0EpOgNfH3uj3YhOZLXX6gc6FyTtPbNyiXmyeegA
+	 usoMndvuGq0O28og9SYitXZ+im7OvXrwRE9JeJ7TQAR3OHSZHWEVw5k2y+QY6HvCaYvnK
+	 8sWxEQe1YjUFIKYOqsFn1Jq84nLx8wnmo6qqmlTUDhKGSQsKXzhtT7DFTY+qb6gi2LF/1
+	 RfdwUoomme4tGx5oMDV5owF7YATk2BlzjEKFTQVxP02ri1/ap4HPuJTLxI+BwemEVlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797025614;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3/YEdmWMP8d97B/yJxSLbMQUZ/7+/RFeBJxrEbN+++w=;
+	b=hH7ErkMiyZGoNAXXpEUVrT9lQJjwqMiZbg4lkCHBDaWiU7v6+94e327x5IOxsK8W+x9c
+	 vufHUWY9Ew79x97q8F0p7VW5I5SVBtdS5919XrgMrWyvIBWAC7sVj3t4F0+joOEa1HQC8
+	 W9tLxTLFS9RTeSyrrI4Jb0yhNO3UhIfPIbx4A+wO1mnaFAXttMYBuq0E8dJQM2eo5kN60
+	 BO6SYuITX/jYI/L7rJbBSlPX1Gi41j7itqkw8q9ou8tR3i0wMi0rIkSnHUh7WoXDwwz2C
+	 EPymoBunQYJU1zdUHw274I+V9YZHr4fufzIrVvddFI/GnU9Anjrjptp1j6Y9B5Jc4Xg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDWUm387;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD73606A329
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 21:13:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDD73606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB85E606A31D;
+	Fri, 11 Dec 2026 21:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p1Ui8rWS
-Received: by mail-qk1-f169.google.com with SMTP id af79cd13be357-9495c633eb5so88393685a.1
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 13:13:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797023593; cv=none;
-        d=google.com; s=arc-20260327;
-        b=huAGOvEDlZ4YhF+M5coX56SOqp7TfToVnrsydj7tUv+qYuaRs410O+EoLR7m9Z2Bkk
-         xOxNbWQ5eQVo+n/AmDuG8zUCPga5Trf6xbw5/314k/NwRszgYx9eFwpCGHnlDqkozbPY
-         V+PwT4zQjtbpL3frqU0MT+rC0pp4GYSgz1iugQo8w54760URbDpTfb3irXwbGm/TQytn
-         HmhefmBprIFbyC8WJzHy6lrcKl4SizIRuemO6e9r95KkYqPBwljCuHLm491gPeIjTVX3
-         9SljVRbmAiYCLRwuIpWkWapLOqyKJKO4oacOJ4eLcktWxABYUNz175X0u5clFo/T1Wou
-         m2kw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-        fh=yyQX+eEV0bxT4hCT9l+IoWE4CDq6oxUqxARlbi7vkOw=;
-        b=sYUTg5ttUfoGazY4g8B6NZRzloBUp+uWpAN8M7SBepn6/SbNsWlDfRrvqWjPofhRwI
-         yp4pJETlU/VDil7b9GEmyuHhgcS9/4K57rldypamYh0rgwsH/LY3hgv+594ADotn/oH/
-         eT49ODt1khMViCXiYi/nUjZBwAfWmUYItTgiv08c5OLCFznykOwCsHooxQDjE9tzS/Lt
-         pVv3aWFA34ghWl/0Xz1wlge+EN5aik8al/H27hEWXizw24pl89BaWECviDCzFVlKrEQK
-         sXTXnHqUC8V/oUi5RVL+8OvmG02Xg/4lvC4P4Wy5sAhVc5qPhig8mOKiDV7az7qqZB/w
-         KkDQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797023593; x=1797628393; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-        b=p1Ui8rWSRXLJ2FUJp1KkUegvFOVSGKTMwAZbDz+JyrtEIVbV4GTNKadsv0ZBli1Oac
-         OiRybGSZT1XcPPs5/OF2+hXzAyjYn+7hwpyJ7Hxj1Zb8MC8GI56P5N2NGvpcGZ+lPbNi
-         C+teIlZx7JcFkHcw3LD0ZfFhRCRDvBoY9+HoP3JDZyKo+X1Ujz1N9sCmlzG2ynacx7Zw
-         tos58Ak5op17S7Lak9SkUrfPgWyi9jJGiYmlD4k8z6xn20NXt3DNDpM0HXI8owV6evP0
-         4GwbkLzAziAkkR2I8oqTUbJz1vKz9aE4CbrgGAYhyHMafuUqnKv0+3R0eX5xz7F2TRLE
-         8zxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797023593; x=1797628393;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=FSmPalPjt09qwJvb1jDkalRS7gdGt16ZQjk5mf3cUB0=;
-        b=bxe6ZeiMBsyVE0j7FXKH0golJUz+8VAxLp6/x3oLHvjR50Yayh1RmLMXQqlC2AkIkb
-         pMIxb/TDJlSNqNf+nj8lt7ruSEmZp/TWrSeNZAbSxdNjZ1snNIpwCRuzWaxQ7KtfNu0S
-         EaBMYydabT/TLXtFHdcp4aW4ZakDBhHF/suMIXdfdASc80SFlGzO/xKuoaX6Z/4kJyjz
-         L+8aO2L85ZQ7t+vZ2kPBoKRRS7Hk0hk5FsB492dZmhoY3SgiByE+UQOYhBfbKk7cF0wI
-         bQ6sIetEeeBy+GI8llJW1Ibm5ijpfQhsv3NymaS+Cf5VRUks4hX+R0IRhUDVVl5wcVwG
-         gZkg==
-X-Gm-Message-State: APuU4Z8JAhFh+JBizJTXdzrMdm8f+hKK9gZsrb76XUazqmNJbv8q5ZoH
-	sxBd+X5PXXgO27gdiDxJp2qc03GTWbn+yrBKrjSo6qVow+XhLRC6ZhhlysMk7dWLLR4wTQrkyzO
-	bknAwSR4+37Y2NwrIGjyzXNvcJ/aOuOahCxSt
-X-Gm-Gg: AZFdTZfb8tytc1mR3ZXQNpCTFXeg/Hr+nQ1xaOGb1f7FzneUnubU8RRmtXQYNaZe1/F
-	+NIdR4+sh3l6cn+BdEH0a5lP22ZoKp0ziic/t/IDK2pCPGSVq/yc9VGJuAfeQ2ZKcCLoBn6CkER
-	m+3gfGOkMRyxaf/lF494VQxzdh3IEZfdUA4R4VVmmPRfCWMpdRymVki71ex25o+kYTL0owNFDyp
-	Nwu98NnQAdnNa7T19j88P5cEegUa1japhYliIUQBWT7eJQ3cF833gTvyiSsfzdyL1ltI9jlieKR
-	t7Vl3AtmB4QwdpulURWczcYHBAuQGBrMqBRvhb4m1Yy4K+oA5BjIDL1C7KqJ3IfuaEYQlA0aoH/
-	I31Rkx7tgNkKdprRV881vgsNMkbrQBs5zw+DWqJXVamiBTmMJg4wQ83sCYDdXW9nBJr/4KkV4KG
-	4LeU1iCsjyHsV7iXueuN6z2EwufgSw3VreqsYSqsmsQfl2BBUR8A==
-X-Received: by 2002:a05:620a:4712:b0:93f:2cf4:e6dd with SMTP id
- af79cd13be357-94ae6eea6dfmr624331785a.51.1797023592487; Fri, 11 Dec 2026
- 13:13:12 -0800 (PST)
-Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 11 Dec 2026 13:13:10 -0800
-Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
- Fri, 11 Dec 2026 15:13:02 -0600
-From: Will Hampson <hampsonw@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QDWUm387
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68F971F01562;
+	Fri, 11 Dec 2026 21:46:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797025613;
+	bh=3/YEdmWMP8d97B/yJxSLbMQUZ/7+/RFeBJxrEbN+++w=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=QDWUm387Pxa6ZYRF4rN/LSzizeOMrkGyE0gg8bd+dT03V3UhZphRBd2hSwYDXbMJM
+	 sDfcNP05KfU2aa9CEHa+F+y+6pgqRKqAialrrfoqpuLY1sf1gBqnWXgmnArHAKJN+4
+	 gauMo1i9QhcedrWx/OFO1JRvwWKHslTn3WhnFmibkG77n77ZoFgSE0/YZZ/ZO7pJmc
+	 fDS7YrkL8XcJYxxUHzzppVUqqCSbKC37QifVeDayjQHU1uPxbq4HWNffzFP4B9i6HH
+	 VQ8jSqzM94agibSgWUrPGk4p/33g3itha3iCo7hbu9qzA+01dlAP4W3fSMx9rIsFGb
+	 eKqNoPOg+H3XA==
+Date: Fri, 11 Dec 2026 15:46:52 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Davide Antonica <davide.antonica@gmail.com>
+Cc: linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	linux-wireless@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>
+Subject: Re: Intel BE200 not enumerated behind AMD 400 series chipset when
+ Extended Tags are enabled
+Message-ID: <20261211214652.GA2058815@bhelgaas>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -106,131 +58,117 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:13:10 -0800
-X-Gm-Features: Aa3M54r9o77CRCuSUba98OlqavsAYooLSOB4xS1GMej7h3IzSlwjrclBLhuRURY
-Message-ID: <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
-Subject: [REGRESSION] wifi: mt76: mt7925: 20 MHz rate power limits set to 0 at
- probe since "add regulatory wiphy self manager support"
-To: linux-wireless@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>, 
-	Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
-	Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHhTD-K3_DABnPULRH4dM_EvGRDdgTCpG1BHQeStkpHr3UQOFA@mail.gmail.com>
 
-Hello,
+[+cc Mario, AMD Root Port/Intel BE200 issue]
 
-I used an AI coding assistant (Claude Code) for much of this work. It
-drove the bisect, wrote the test-only debugfs hook and the test fix,
-read the traces, and drafted this report. Consider this a proof of
-human: there is a real person behind this report, and it is not casually
-auto-generated AI slop. The bisect and root-cause work took about 11
-hours of active work with me in the loop, over two days and many reboots
-of my laptop. I ran every test on my own hardware and checked the
-results. I've been living with this bug since August, and I've tried to
-keep this report to verified facts so it doesn't waste anyone's time.
-I'm happy to answer questions or test patches.
+On Fri, Dec 11, 2026 at 10:56:37AM +0100, Davide Antonica wrote:
+> Hi,
+> 
+> On an ASUS PRIME B450-PLUS, Linux never enumerates the Intel BE200 Wi-Fi
+> function [8086:272b]. Its USB Bluetooth function works, and Wi-Fi works
+> under Windows on the same machine.
+> 
+> Keeping Extended Tags disabled on the chipset path fixes it.
+> 
+> Hardware:
+>   ASUS PRIME B450-PLUS, BIOS 4645 (01/05/2026), Ryzen 7 5700X3D
+> 
+> Topology:
+>   00:01.3 [1022:1483] Root Port
+>    02:00.2 [1022:43c6] 400 Series switch upstream port
+>     03:01.0 [1022:43c7] switch downstream port, link up at 5GT/s x1
+>      05:00.0 BE200 [8086:272b], missing
+> 
+> Firmware leaves Extended Tags disabled on these three bridges. Linux logs
+> "enabling Extended Tags" for each of them before scanning bus 05. The
+> config read of 05:00.0 then returns 0xffffffff, although 03:01.0 reports
+> DLActive+.
+> 
+> I tested 7.2.7 plus a local header fixup on 1022:43c6/43c7. It clears the
+> selected DevCtl bits on the switch ports and their Root Port before the
+> child buses are scanned. Same kernel binary, one boot per setting, powered
+> off in between:
+> 
+>   cleared bits                 DevCtl            05:00.0
+>   none                         0x2910            not found (0xffffffff)
+>   Relaxed Ordering, No Snoop   0x2910 -> 0x2100  not found (0xffffffff)
+>   Extended Tags                0x2910 -> 0x2810  found, Wi-Fi works
+>   all three                    0x2910 -> 0x2000  found, Wi-Fi works
 
-Since Linux 7.3, Wi-Fi on my MT7925 is very slow. Pings to the access
-point average 300 ms to 1.7 s, and tx retries and failures are very
-high. On 7.2.x the same setup averages 8 ms. I bisected the regression
-to:
+Thank you very much for the problem report and the debugging!
 
-  e9f3f1cc133f ("wifi: mt76: mt7925: add regulatory wiphy self manager support")
+> So this looks different from the NoSnoop/Relaxed Ordering issue addressed
+> in "PCI: Disable NoSnoop and Relaxed ordering for Intel wireless BE200":
+> https://lore.kernel.org/all/20260621065451.21650-1-emmanuel.grumbach@intel.com
+> 
+> A quirk keyed on 8086:272b cannot help here, because the device ID is never
+> read. quirk_no_ext_tags() on the chipset switch (1022:43c6) might be an
+> option, but it would disable Extended Tags for the whole host bridge,
+> including the GPU, and I have not tested it. I also don't know whether the
+> switch or the BE200 is at fault, or whether clearing the bit on the Root
+> Port alone would be enough.
 
-Its parent, 9ddb7487aa7, is fast. Loading mt7925_common with
-disable_clc=1 works around the problem. I found no fix in
-v7.3.6..v7.4-rc6.
+Extended Tag Field Enable on the Switch Ports isn't supposed to affect
+forwarding of TLPs across the bridge.  It does affect Requesters, and
+the Root Port is the only Requester in this picture, so maybe
+disabling Extended Tags there would be enough?  
 
-Setup
-- Framework Laptop 13 (AMD Ryzen AI 300), MT7925 PCIe, ASIC revision 79250000
-- Firmware: WM build 20261016233029; patch
-mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
-- chip_cap = 0x132 (REGD_EN and 11D_EN set)
-- Country "US" is set from user space, so regd_user = 1
-- AP on 5 GHz channel 48, 80 MHz
+Maybe you could try the patch below?  If it doesn't work as-is, you
+could try adding the switch port IDs.
 
-Symptom
-In the slow state, debugfs txpower_sku (units of 0.5 dBm) shows 0 for
-every 20 MHz rate:
+> What would be the preferred way to handle this? I can test patches and
+> provide full dmesg and lspci -vv output.
+> 
+> Disclosure: this was done with the help of Claude (Anthropic's AI assistant).
+> It did the log analysis and wrote the local test fixup and this report. I ran
+> the test boots on my own machine.
+> 
+> Thanks,
+> Davide Antonica
 
-  OFDM  : 0 0 0 0 0 0 0 0
-  HT20  : 0 0 0 0 0 0 0 0
-  VHT20 : 0 0 0 0 0 0 0 0 0 0 38 38
-  HE242 : 0 0 0 0 0 0 0 0 0 0 0 0
-  VHT80 : 28 ...   HE996 : 28 ...
-
-In the normal state, those rows are 36 (VHT20/HE242 MCS8-9: 35).
-
-Cause
-With MT7925_REGD_SUPPORTED, the country is first applied during
-wiphy_regulatory_register():
-
-  mt7925_regd_notifier("US")
-    -> mt7925_regd_update()
-      -> mt7925_mcu_regd_update()
-        -> set_clc, set_channel_domain, mt7925_set_tx_sar_pwr()
-      -> regulatory_set_wiphy_regd(US)    (asynchronous; reg_work
-applies it later)
-
-When the power limits are built, cfg80211 has not yet applied any
-regdomain to this self-managed wiphy. So every channel still has
-max_reg_power = 0. I logged this just before the US apply:
-
-  wifi-test: band 0 ch 1   max_reg_power=0 max_power=30
-  wifi-test: band 1 ch 48  max_reg_power=0 max_power=30
-  wifi-test: band 3 ch 149 max_reg_power=0 max_power=30
-
-mt76_connac_get_ch_power() then returns min(2 * 0, 127) = 0.
-mt7925_mcu_rate_txpower_band() sends a limit of 0 for every rate on
-every channel.
-
-The firmware seems to keep the lowest limit it has received. A later
-rate-power update with real values does not raise the table. Only a new
-CLC download resets it.
-
-Before e9f3f1cc133, the notifier ran after cfg80211 had applied the US
-database to the channels, so the same messages carried real limits.
-
-Reproduction in one boot
-All tests used the v7.3.6 mt76 driver built out of tree. I used a
-test-only debugfs hook that calls the driver functions directly. All
-steps ran in one boot, with the driver loaded once:
-
-  step                                     20 MHz rows   ping avg (50 pings)
-  after probe (stock order)                0             1772 ms
-  mt7925_mcu_set_clc(US,0) + rate power    36            9.5 ms
-  all channels max_reg_power=0 + rate power  0           271 ms
-  all channels max_reg_power=22 + rate power 0           322 ms  (stays 0)
-  mt7925_mcu_set_clc(US,0) + rate power    36            9.2 ms
-
-Tested fix
-In the notifier path (wiphy_regulatory_register holds RTNL), I applied
-the regdomain to the wiphy synchronously before the firmware update, in
-mt7925_regd_update():
-
-  wiphy_lock(wiphy);
-  ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
-  wiphy_unlock(wiphy);
-  mt7925_mcu_regd_update(dev, alpha2, ENVIRON_ANY);
-
-With that change, max_reg_power is 22 on every channel when the limits
-are built. The 20 MHz rows are 36 from the start. 300 pings averaged 8.2
-ms with 0% loss and 0 tx failures. No warnings in dmesg.
-
-This was a test change, not a finished patch. It only covers the
-notifier path. The other callers of mt7925_regd_update()
-(mt7925_regd_init during probe, and mt7925_regd_change from scan work)
-do not hold RTNL. A proper fix may belong elsewhere. For example,
-mt7925_mcu_rate_txpower_band() could skip the max_reg_power clamp while
-the regdomain is not yet applied.
-
-Separately, mt7925_regd_update() hardcodes max_eirp = 22 dBm and 6 dBi
-antenna gain for every rule. The firmware rule data may carry the real
-values.
-
-I can test patches on this hardware.
-
-Thanks,
-Will Hampson
-
-#regzbot introduced: e9f3f1cc133f
+diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+index 795d81c7a4de..a3d5b7d36df4 100644
+--- a/arch/x86/pci/fixup.c
++++ b/arch/x86/pci/fixup.c
+@@ -334,6 +334,13 @@ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x0db7, pci_xeon_x2_bifurc_quirk);
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x0db8, pci_xeon_x2_bifurc_quirk);
+ DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_INTEL, 0x0db9, pci_xeon_x2_bifurc_quirk);
+ 
++static void pci_amd_tag_quirk(struct pci_dev *pdev)
++{
++	pdev->devcap &= ~PCI_EXP_DEVCAP_EXT_TAG;
++	pci_info(pdev, "Disabling Extended Tags to work around erratum\n");
++}
++DECLARE_PCI_FIXUP_EARLY(PCI_VENDOR_ID_AMD, 0x1483, pci_amd_tag_quirk);
++
+ /*
+  * Fixup to mark boot BIOS video selected by BIOS before it changes
+  *
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 9a178e0e5f7f..4d619ff55539 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -2280,7 +2280,6 @@ static void pci_configure_mps(struct pci_dev *dev)
+ int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
+ {
+ 	struct pci_host_bridge *host;
+-	u32 cap;
+ 	u16 ctl;
+ 	int ret;
+ 
+@@ -2288,11 +2287,7 @@ int pci_configure_extended_tags(struct pci_dev *dev, void *ign)
+ 	if (!pci_is_pcie(dev) || dev->is_virtfn)
+ 		return 0;
+ 
+-	ret = pcie_capability_read_dword(dev, PCI_EXP_DEVCAP, &cap);
+-	if (ret)
+-		return 0;
+-
+-	if (!(cap & PCI_EXP_DEVCAP_EXT_TAG))
++	if (!(dev->devcap & PCI_EXP_DEVCAP_EXT_TAG))
+ 		return 0;
+ 
+ 	ret = pcie_capability_read_word(dev, PCI_EXP_DEVCTL, &ctl);
