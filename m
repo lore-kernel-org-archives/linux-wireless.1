@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992409;
-	b=qLsSC3LdkLqumHjNIMUKZwJ+bfaXFBPRV6skzCnjBgTD1rQaYMbled6GI5JViiA9Dz5B
-	 ckJuUrvAPAh1Y27BXpgW6sbJkQNG23i/qLGf+/bPOG42MIZub983TXmR2e57CtzCr4hEm
-	 RRX006nLSVOagcXhc1Tunbv+OOZ/QdNoo9xkvU9HJeu80FEvZGzFHHt7OXW2huw84p7VX
-	 yGBg14RoiI+DX5eczYreks0q07MT1OJCJer2S04TVK9h0csq/UIzcbfuTP/5/h5IBpx8A
-	 UFECKT6FHEc4gVDR9+3zAJmucLe7fUTKa+ZVbzmuQ02/aJiKBU8cdfTCrTSeJCREgwg==
+	t=1796993373;
+	b=TTjXBK6/MAoZi73zhocgiRIbDI4vX0wnndbsTbOUeaK9Qkk9+zlbBqwZJjpOcdBiuSxq
+	 zr/CuB0XNUa2Pge6tBQ05HnVgDYt/Z/IsdKn5gQFyC5F5DfyHrsX+Ez6y8dZDVDDjm0DE
+	 4OUydo5O5+bd7fugnkUthvZVPDreWQQP/9/I78+iWRJAJI4gig6Uk6BIjE0oe2rbYEclO
+	 sf6EUz6SSpUmu0Zv1vefGpqHJ0ibMWwzpk1+abptPmWf3S0wJI+zmgXTAYqQHGrIf6bm+
+	 Yr1P2OZOP/arZuA2dBSyMWfWe1GvdpiB8Awu/7D0d9JNLw3e67A2iokJgKNqVTE04SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992409;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=SzJv35HIKH3XWvdvl08MHAsuh745I+PQo6mw+KZJdMc=;
-	b=pKXJMab6yCVaL250NTi6Z1cyyWyghGIKVl+50w9BC7t/ohwiC24aLaoEzh6SOYiw1UhV
-	 vGhbnsH3XtEN1i5ekl8CerXGL6FcOCKmvdureB0LWFTjUkPk8Uq6k6baoHKqCtjlTPxXX
-	 wlGFXS4iIxRGeZvbJj/tNW8s8fFht4QnsrkGV0tJa1AcnVBDl3ov4Ke6fxlYMT+qaeBDV
-	 nf1BL0L9R575UCGlqFvtZsm/kgX21XvE6rPkYXg5ryo5/4zkpLPzbXFWHD8+XKcfALV/Y
-	 zhmMqQydTWuBGu1lfT7n0iBmKndp3/mz2A7Be+5O1F0Qbv6vxqUdTgj/jG8QOf/EzTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993373;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2Dq2/BAuh1/fUNAOOk5mrZehrmatnjlyV1ZQgaaqhmw=;
+	b=O3ihRMsgKPcxug6r4GXOhDTxqpi91BlD1oszh0j0FXtCzV+X/fR5K6mOfuu7kMvvHDQ3
+	 E+nFsTx8liPNHiPSv+skc+TcS+ndKOs89+5xmInp/yBMpRWtUeYb+96Kcg1dPZXGMg5kN
+	 S9P14J6hBHdELWOJPy5EvniPbX0zkvSBl6Eug28pOKDghVZJMj2qPAzfLL7CfQKthMebs
+	 p6ODyEmM770QAuh1Cuk18hD//F5OPozFpFMYuxbMPkQtmcpiulkUTSrHPREzWHwMqVivv
+	 pZGNnxG3O26SjkUrrbcYPcR25KQmKups19S7omNZpr3REtistiI0+OOVRgHeGEgMpDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=IdSJFyjz;
-	arc=none smtp.remote-ip=209.85.214.225
-Received: from mail-pl1-f225.google.com (mail-pl1-f225.google.com [209.85.214.225])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=simonwunderlich.de;
+	spf=pass smtp.mailfrom=simonwunderlich.de;
+	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b="cRass/IQ";
+	arc=none smtp.remote-ip=23.88.38.48
+Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59796606A338
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 12:33:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59796606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5293D606A696;
+	Fri, 11 Dec 2026 12:49:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5293D606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=IdSJFyjz
-Received: by mail-pl1-f225.google.com with SMTP id d9443c01a7336-2f0464dd6b6so5012645ad.1
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 04:33:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796992407; x=1797597207;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SzJv35HIKH3XWvdvl08MHAsuh745I+PQo6mw+KZJdMc=;
-        b=Tg+G96Wkqc03CmgFD0Bm0xZP6wVyw5VtjGglDC64O+Qks6L4Mrkeq8ORsDPyPXo1DG
-         DloyTVwIWZsFIGOzXM2a7j9pedwq1rmY0ouyoi2yaJKiQrWBZWwZAbEVo2xbK9q5O4yO
-         ZD27nIpquER76+cGXNClamN1SF/Un1S2QCXgERe1VlyndiCoMdt8pd0bkPnUcUN+xRi0
-         fdJPHlphcdjXmgVpCpQVM41caCXFcayV8s0asQ53JUxAUQZMeEx9mGwD3mVGHyVVRRQj
-         7LZ11RCoK7sQpFP8OOM3eNCytmnxYC9rSYgRUR3tisVLTIL/7vatEIu3rFmpxO0kLEWz
-         i0IQ==
-X-Gm-Message-State: AB4q+uHdieQQIjTQZLQ1N1Vs8LGJY89V4SzuNQAsWgrDbBI4c3KuvkqK
-	uyFnZaVsQM8yZr9LksdezGCndfB+iTOph6EWpp0gJiVjimQnVAka6Ibd0ZQ+hm5gB1n0qnhuHCF
-	msmhOlXdcKDDdZ+OX/DuT/c6v1WrnjlesrtkL4oIbdtJMJNrHxjVPPT2SeT+W8D49BVWKwrksku
-	Qqr/e+IWu/zX6PNqLm5DTepvsNUpj3AFqHTIFV7ddzSLH7q0OgtV0Sc2C0jz0qK00ORO9MXGUs3
-	/T4SvrMfEZbfRbTauLuwRLAKA==
-X-Gm-Gg: AZFdTZdtZKh1Bxt7C5Lv77DeCyIhdRpLwPxS5Ibzq3efskJY6qCRf0V49u41LHnISXw
-	HGq6R0thofeyjUaqNGkiDiWLN9iXTskpKbryelyag+fmv4Dp7SCNiSOXuqfl9os16wFTbG+J3v0
-	75NsEJlonFkbyfkNpDNuZlu+/4+5lLD8yOjuGwoxk+H0OWuyuBtZmtQj9XkllGBRA3rbEshZsHv
-	49vGn2ckhvxWZZmiMD/Dsa5jgPPRCHu1+u1qq77Vg7o59i2aTLJ0tv9zADBlmkfbkukhWS5MJe/
-	y1nfsEe1xEYsbL3htj2oxuDDRbUd3m9OWXvK4OUiFV1y1c3eC6Dotjq7hv4AeOO6Frz0v7HjRRP
-	wXOzCsthYar75QPZJ8ZvjzNZWXgD1HTgc/tplrCDoYciliL1LkMhScBulrIg3sSGp0k4/Jx19hS
-	cWQqizGzPiysP6dCdR9TZbpAmAQVzN3DBsy7LuA01ru+g+as/FPw==
-X-Received: by 2002:a17:90b:4d05:b0:3ac:8897:7ba5 with SMTP id 98e67ed59e1d1-3b8ba8023ecmr2217057a91.59.1796992407247;
-        Fri, 11 Dec 2026 04:33:27 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8bf2c7183sm1056400a91.1.2026.12.11.04.33.26
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 11 Dec 2026 04:33:27 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3846d5f54c1so906850eec.1
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 04:33:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796992406; x=1797597206; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SzJv35HIKH3XWvdvl08MHAsuh745I+PQo6mw+KZJdMc=;
-        b=IdSJFyjz8SxuBLI8N3Y4RlFPKfl0m+wYEN/xS6RgQd79LLC8C0u2XjenXxTJGqJdXs
-         nb22udAmkw8o82xRW8hciYEENhTeD10OxIJI3s8L4EtjS3q1dmqp1VCa1JDh06RMBnWj
-         xYw4wtjc4uh1+r3xeALAxC0K6L7/ZHm3HRURk=
-X-Received: by 2002:a05:7301:4184:b0:387:43db:4d5 with SMTP id 5a478bee46e88-389e34ca79bmr2670563eec.2.1796992405663;
-        Fri, 11 Dec 2026 04:33:25 -0800 (PST)
-X-Received: by 2002:a05:7301:4184:b0:387:43db:4d5 with SMTP id 5a478bee46e88-389e34ca79bmr2670529eec.2.1796992405010;
-        Fri, 11 Dec 2026 04:33:25 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773db38sm5522551eec.6.2026.12.11.04.33.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:33:24 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Kordian Chmielewski <kudzo51@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v2] wifi: brcmfmac: delete the flowrings of an AP that stops or goes down
-Date: Fri, 11 Dec 2026 13:33:19 +0100
-Message-ID: <20261211123319.1705196-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261116124935.685189-1-kudzo51@gmail.com>
-References: <20261116124935.685189-1-kudzo51@gmail.com>
+	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=cRass/IQ
+Received: by mail.simonwunderlich.de (Postfix) id 5C213FA0B2;
+	Fri, 11 Dec 2026 13:49:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
+	s=09092022; t=1796993364;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=2Dq2/BAuh1/fUNAOOk5mrZehrmatnjlyV1ZQgaaqhmw=;
+	b=cRass/IQ7OgINhFASfFglxl05jpFJG526q7gV5d7G/SxmSiQCwzdPB0ZOiNaEpLYRUcLJ7
+	BL4/FNJR8XK7z+96lx9jRaXAbu/SmbaaG6358hSDHJw+5fbc3CcT9rc8PBiorYUrAHGJ27
+	S7suE5JZpM29JjIpt8oPlt30itHi5oPPIYcQIbT4AsC6St9Jo8IN3Sx2BCWD0fTTDx5r3k
+	XwWDjl/VUCSye8+bupOJuWeRejWVabWKAIGjD9/G35X3z9YyvnDU0Ww1816noGHZUGwuwU
+	CttSVXLpBJk9I+70BWNPF5zkJoDRvdTD5zzwznYCKbBQXdThfdrP7TKmBjb9Rg==
+From: Benjamin Koerner <bk@simonwunderlich.de>
+Date: Fri, 11 Dec 2026 13:49:04 +0100
+Subject: [PATCH RFC mt76-next v2 1/2] wifi: make ath spectrum capture
+ format reusable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -112,48 +60,294 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261211-spectrum-scan-v2-1-7026ec84466e@simonwunderlich.de>
+References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+In-Reply-To: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jeff Johnson <jjohnson@kernel.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>, 
+ Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org, 
+ sw@simonwunderlich.de, se@simonwunderlich.de, 
+ Benjamin Koerner <bk@simonwunderlich.de>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796993345; l=8833;
+ i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
+ bh=hBNdLWOtfqe7WmCPsytt3GO+Kic3msbOPVFu2TYgIAk=;
+ b=SJdhVfXMUgjVFVdFWVmSNnkkqDkl12j1GUjb6LSyMRHMo4nViGTJz6b7ofGp2WWy8o5LMRMsj
+ JhRnC0bjkhhBRGa0r4/vrlVgPmfbm8JUwPRCduZ5tnCrMFwBA0bO3CB
+X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
+ pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
 
-On Mon, 16 Nov 2026 13:49:35 +0100, Kordian Chmielewski <kudzo51@gmail.com> wrote:
-> Do the same, and delete them in brcmf_cfg80211_stop_ap() after
-> BRCMF_C_DOWN: brcmf_flowring_delete_peer() without a peer now deletes
-> every ring of the interface.
->
-> Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
-> Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
-> ---
+To be able to reuse the TLV-based spectrum capture format used for the
+spectral scan feature of ath wifi driver family, move definitions to a
+common header file and replace ath-specific naming.
 
-[...]
+Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
+---
+ MAINTAINERS                                      |  2 ++
+ drivers/net/wireless/ath/ath10k/spectral.c       |  4 +--
+ drivers/net/wireless/ath/ath11k/spectral.c       |  4 +--
+ drivers/net/wireless/ath/ath9k/common-spectral.c | 14 +++++------
+ drivers/net/wireless/ath/ath9k/debug.h           |  2 +-
+ drivers/net/wireless/ath/spectral_common.h       | 31 +++++-------------------
+ include/net/spectrum.h                           | 24 ++++++++++++++++++
+ 7 files changed, 44 insertions(+), 37 deletions(-)
 
->  .../broadcom/brcm80211/brcmfmac/cfg80211.c        | 15 ++++++++++++++-
->  .../broadcom/brcm80211/brcmfmac/flowring.c        |  5 +++--
->  2 files changed, 17 insertions(+), 3 deletions(-)
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 4d56a30eb0e7..65e7307dff4a 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
+ F:	include/net/cfg80211.h
+ F:	include/net/ieee80211_radiotap.h
+ F:	include/net/iw_handler.h
++F:	include/net/spectrum.h
+ F:	include/net/wext.h
+ F:	include/uapi/linux/nl80211.h
+ N:	include/uapi/linux/nl80211-.*
+@@ -19639,6 +19640,7 @@ X:	include/net/cfg80211.h
+ X:	include/net/ieee80211_radiotap.h
+ X:	include/net/iw_handler.h
+ X:	include/net/mac80211.h
++X:	include/net/spectrum.h
+ X:	include/net/wext.h
+ X:	net/9p/
+ X:	net/batman-adv/
+diff --git a/drivers/net/wireless/ath/ath10k/spectral.c b/drivers/net/wireless/ath/ath10k/spectral.c
+index 2240994390ed..5616c9c3d149 100644
+--- a/drivers/net/wireless/ath/ath10k/spectral.c
++++ b/drivers/net/wireless/ath/ath10k/spectral.c
+@@ -9,7 +9,7 @@
+ #include "wmi-ops.h"
+ 
+ static void send_fft_sample(struct ath10k *ar,
+-			    const struct fft_sample_tlv *fft_sample_tlv)
++			    const struct spectrum_capture_tlv *fft_sample_tlv)
+ {
+ 	int length;
+ 
+@@ -82,7 +82,7 @@ int ath10k_spectral_process_fft(struct ath10k *ar,
+ 	reg0 = __le32_to_cpu(fftr->reg0);
+ 	reg1 = __le32_to_cpu(fftr->reg1);
+ 
+-	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + bin_len;
++	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + bin_len;
+ 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH10K;
+ 	fft_sample->tlv.length = __cpu_to_be16(length);
+ 
+diff --git a/drivers/net/wireless/ath/ath11k/spectral.c b/drivers/net/wireless/ath/ath11k/spectral.c
+index 03af39071839..b69a85ee0b36 100644
+--- a/drivers/net/wireless/ath/ath11k/spectral.c
++++ b/drivers/net/wireless/ath/ath11k/spectral.c
+@@ -646,7 +646,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
+ 		return -EINVAL;
+ 	}
+ 
+-	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + num_bins;
++	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + num_bins;
+ 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH11K;
+ 	fft_sample->tlv.length = __cpu_to_be16(length);
+ 
+@@ -686,7 +686,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
+ 
+ 	if (ar->spectral.rfs_scan)
+ 		relay_write(ar->spectral.rfs_scan, fft_sample,
+-			    length + sizeof(struct fft_sample_tlv));
++			    length + sizeof(struct spectrum_capture_tlv));
+ 
+ 	return 0;
+ }
+diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
+index 5c8a6a120cb0..8d273f3cb651 100644
+--- a/drivers/net/wireless/ath/ath9k/common-spectral.c
++++ b/drivers/net/wireless/ath/ath9k/common-spectral.c
+@@ -27,7 +27,7 @@ static s8 fix_rssi_inv_only(u8 rssi_val)
+ }
+ 
+ static void ath_debug_send_fft_sample(struct ath_spec_scan_priv *spec_priv,
+-				      struct fft_sample_tlv *fft_sample_tlv)
++				      struct spectrum_capture_tlv *fft_sample_tlv)
+ {
+ 	int length;
+ 	if (!spec_priv->rfs_chan_spec_scan)
+@@ -138,14 +138,14 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
+ 	struct ath_common *common = ath9k_hw_common(spec_priv->ah);
+ 	struct ath_hw *ah = spec_priv->ah;
+ 	struct ath_ht20_mag_info *mag_info;
+-	struct fft_sample_tlv *tlv;
++	struct spectrum_capture_tlv *tlv;
+ 	int i = 0;
+ 	int ret = 0;
+ 	int dc_pos = SPECTRAL_HT20_NUM_BINS / 2;
+ 	u16 magnitude, tmp_mag, length;
+ 	u8 max_index, bitmap_w, max_exp;
+ 
+-	length = sizeof(fft_sample_20) - sizeof(struct fft_sample_tlv);
++	length = sizeof(fft_sample_20) - sizeof(struct spectrum_capture_tlv);
+ 	fft_sample_20.tlv.type = ATH_FFT_SAMPLE_HT20;
+ 	fft_sample_20.tlv.length = __cpu_to_be16(length);
+ 	fft_sample_20.freq = __cpu_to_be16(freq);
+@@ -225,7 +225,7 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	tlv = (struct fft_sample_tlv *)&fft_sample_20;
++	tlv = (struct spectrum_capture_tlv *)&fft_sample_20;
+ 
+ 	ath_debug_send_fft_sample(spec_priv, tlv);
+ 
+@@ -243,7 +243,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	struct ath_hw *ah = spec_priv->ah;
+ 	struct ath9k_hw_cal_data *caldata = ah->caldata;
+ 	struct ath_ht20_40_mag_info *mag_info;
+-	struct fft_sample_tlv *tlv;
++	struct spectrum_capture_tlv *tlv;
+ 	int dc_pos = SPECTRAL_HT20_40_NUM_BINS / 2;
+ 	int i = 0;
+ 	int ret = 0;
+@@ -259,7 +259,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	else
+ 		ext_nf = ATH_DEFAULT_NOISE_FLOOR;
+ 
+-	length = sizeof(fft_sample_40) - sizeof(struct fft_sample_tlv);
++	length = sizeof(fft_sample_40) - sizeof(struct spectrum_capture_tlv);
+ 	fft_sample_40.tlv.type = ATH_FFT_SAMPLE_HT20_40;
+ 	fft_sample_40.tlv.length = __cpu_to_be16(length);
+ 	fft_sample_40.freq = __cpu_to_be16(freq);
+@@ -402,7 +402,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	tlv = (struct fft_sample_tlv *)&fft_sample_40;
++	tlv = (struct spectrum_capture_tlv *)&fft_sample_40;
+ 
+ 	ath_debug_send_fft_sample(spec_priv, tlv);
+ 
+diff --git a/drivers/net/wireless/ath/ath9k/debug.h b/drivers/net/wireless/ath/ath9k/debug.h
+index 804e2a0a0c20..b7f051a42a6b 100644
+--- a/drivers/net/wireless/ath/ath9k/debug.h
++++ b/drivers/net/wireless/ath/ath9k/debug.h
+@@ -22,7 +22,7 @@
+ 
+ struct ath_txq;
+ struct ath_buf;
+-struct fft_sample_tlv;
++struct spectrum_capture_tlv;
+ 
+ #ifdef CONFIG_ATH9K_DEBUGFS
+ #define TX_STAT_INC(sc, q, c)	 do { (sc)->debug.stats.txstats[q].c++; } while (0)
+diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
+index fe187c1fbeb0..6b66ecf746df 100644
+--- a/drivers/net/wireless/ath/spectral_common.h
++++ b/drivers/net/wireless/ath/spectral_common.h
+@@ -14,6 +14,8 @@
+  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+  */
+ 
++#include <net/spectrum.h>
++
+ #ifndef SPECTRAL_COMMON_H
+ #define SPECTRAL_COMMON_H
+ 
+@@ -25,29 +27,8 @@
+  */
+ #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
+ 
+-/* FFT sample format given to userspace via debugfs.
+- *
+- * Please keep the type/length at the front position and change
+- * other fields after adding another sample type
+- *
+- * TODO: this might need rework when switching to nl80211-based
+- * interface.
+- */
+-enum ath_fft_sample_type {
+-	ATH_FFT_SAMPLE_HT20 = 1,
+-	ATH_FFT_SAMPLE_HT20_40,
+-	ATH_FFT_SAMPLE_ATH10K,
+-	ATH_FFT_SAMPLE_ATH11K
+-};
+-
+-struct fft_sample_tlv {
+-	u8 type;	/* see ath_fft_sample */
+-	__be16 length;
+-	/* type dependent data follows */
+-} __packed;
+-
+ struct fft_sample_ht20 {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 
+ 	u8 max_exp;
+ 
+@@ -65,7 +46,7 @@ struct fft_sample_ht20 {
+ } __packed;
+ 
+ struct fft_sample_ht20_40 {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 
+ 	u8 channel_type;
+ 	__be16 freq;
+@@ -93,7 +74,7 @@ struct fft_sample_ht20_40 {
+ } __packed;
+ 
+ struct fft_sample_ath10k {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 	u8 chan_width_mhz;
+ 	__be16 freq1;
+ 	__be16 freq2;
+@@ -112,7 +93,7 @@ struct fft_sample_ath10k {
+ } __packed;
+ 
+ struct fft_sample_ath11k {
+-	struct fft_sample_tlv tlv;
++	struct spectrum_capture_tlv tlv;
+ 	u8 chan_width_mhz;
+ 	s8 max_index;
+ 	u8 max_exp;
+diff --git a/include/net/spectrum.h b/include/net/spectrum.h
+new file mode 100644
+index 000000000000..0ef47d9aa119
+--- /dev/null
++++ b/include/net/spectrum.h
+@@ -0,0 +1,24 @@
++/* SPDX-License-Identifier: ISC */
++
++#include <linux/types.h>
++
++/* Spectrum capture format given to userspace via debugfs.
++ *
++ * Please keep the type/length at the front position and change
++ * other fields after adding another sample type
++ *
++ * TODO: this might need rework when switching to nl80211-based
++ * interface.
++ */
++enum spectrum_capture_type {
++	ATH_FFT_SAMPLE_HT20 = 1,
++	ATH_FFT_SAMPLE_HT20_40,
++	ATH_FFT_SAMPLE_ATH10K,
++	ATH_FFT_SAMPLE_ATH11K,
++};
++
++struct spectrum_capture_tlv {
++	u8 type;	/* see spectrum_capture_type */
++	__be16 length;
++	/* type dependent data follows */
++} __packed;
 
-[...]
+-- 
+2.47.3
 
-> @@ -5507,6 +5509,10 @@ static int brcmf_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev,
->  		err = brcmf_fil_cmd_int_set(ifp, BRCMF_C_DOWN, 1);
->  		if (err < 0)
->  			bphy_err(drvr, "BRCMF_C_DOWN error %d\n", err);
-> +		/* the BSS goes away, and so do all of its rings: no station
-> +		 * deletes the one for broadcast and multicast frames
-> +		 */
-> +		brcmf_proto_delete_peer(ifp->drvr, ifp->ifidx, NULL);
->  		err = brcmf_fil_cmd_int_set(ifp, BRCMF_C_SET_AP, 0);
->  		if (err < 0)
->  			bphy_err(drvr, "setting AP mode failed %d\n", err);
-
-Keeping the cleanup in stop_ap() makes sense for firmware that may omit
-the E_LINK down event. When firmware does report it, this cleanup can
-overlap with the one in brcmf_notify_connect_status(). Both paths can
-see the same ring in RING_OPEN before either marks it RING_CLOSING and
-submit a delete request for it. If both requests complete successfully,
-the second completion can free the DMA buffer again.
-
-Please make flowring deletion safe when the two paths overlap. Only one
-caller should submit a delete for a given ring, and the ring must remain
-valid while either path inspects it.
-
-Regards,
-Arend
