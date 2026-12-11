@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796993373;
-	b=TTjXBK6/MAoZi73zhocgiRIbDI4vX0wnndbsTbOUeaK9Qkk9+zlbBqwZJjpOcdBiuSxq
-	 zr/CuB0XNUa2Pge6tBQ05HnVgDYt/Z/IsdKn5gQFyC5F5DfyHrsX+Ez6y8dZDVDDjm0DE
-	 4OUydo5O5+bd7fugnkUthvZVPDreWQQP/9/I78+iWRJAJI4gig6Uk6BIjE0oe2rbYEclO
-	 sf6EUz6SSpUmu0Zv1vefGpqHJ0ibMWwzpk1+abptPmWf3S0wJI+zmgXTAYqQHGrIf6bm+
-	 Yr1P2OZOP/arZuA2dBSyMWfWe1GvdpiB8Awu/7D0d9JNLw3e67A2iokJgKNqVTE04SA==
+	t=1796993369;
+	b=YOPA3zq1FoleKz/ti4nXc9cFvxI4WDOQgJhZYEEeidbRWuAXxfRgyX8InjzQrm4PSu2j
+	 Sd/mHe6Bo/B9p5VyagoZkKuS/+c4C2h+7q+CaxSnfQF9B8EC1ay1d96LUMdpBAe58rtIP
+	 fQV+GuL+U9dkWbDufDAKmIsQZXrhLl693xGMh9Hi/zPlzSO9oFodkLCT7Kl7rPvSRQqm8
+	 ixSZnoG8OUhg2L37CeBtR8wrT3yBK9kheRbZ3Xc3yTp+EmODF7qzGa8PK1VtntDjDiHOG
+	 jA9bdO++X0k0Hdy+cqOo6QKfKWnTDiaGL7FYFcDt/Xk9oP48tgVEXlH8ZMruTQXdljg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796993373;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2Dq2/BAuh1/fUNAOOk5mrZehrmatnjlyV1ZQgaaqhmw=;
-	b=O3ihRMsgKPcxug6r4GXOhDTxqpi91BlD1oszh0j0FXtCzV+X/fR5K6mOfuu7kMvvHDQ3
-	 E+nFsTx8liPNHiPSv+skc+TcS+ndKOs89+5xmInp/yBMpRWtUeYb+96Kcg1dPZXGMg5kN
-	 S9P14J6hBHdELWOJPy5EvniPbX0zkvSBl6Eug28pOKDghVZJMj2qPAzfLL7CfQKthMebs
-	 p6ODyEmM770QAuh1Cuk18hD//F5OPozFpFMYuxbMPkQtmcpiulkUTSrHPREzWHwMqVivv
-	 pZGNnxG3O26SjkUrrbcYPcR25KQmKups19S7omNZpr3REtistiI0+OOVRgHeGEgMpDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993369;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=xY36GGi7iTh9uAFFDv0IsBv3lYJC3wPR0VRpIpDtyKk=;
+	b=AEDwkuvCwAvtnGtooG5hLpEe4J/LJq4SZbr2i7afPRJEJVIuSciwYEFsZB9MEw5K1INo
+	 +MmVyCwIOgomXG3r4mxYkjzjMHpxrrweAXLF70RHoKIz6Wv9bhRvCWMSVjqEtuqa9Bd35
+	 xT3KkWnfYDvCV9VylV8ClCmq8XMdN6+Rpge6siVUyvMPf4KlPYh+KYlsnMuyeMY6Gdq8O
+	 afoxqdxDzrdA/tV14QifD0CwbFwIz4HuOx+KdXrtLRix6roofR11aWvXepyXBYUP6MckR
+	 0nMeMITeYLGIkbV49Z78ICkIdRZj79WB2HgSQWaKyg+7S5YaAyDvDnnmfaglFgGjPeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=simonwunderlich.de;
 	spf=pass smtp.mailfrom=simonwunderlich.de;
-	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b="cRass/IQ";
+	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=ijAhIhAP;
 	arc=none smtp.remote-ip=23.88.38.48
 Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5293D606A696;
-	Fri, 11 Dec 2026 12:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5293D606A696
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BE326606A31D;
+	Fri, 11 Dec 2026 12:49:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE326606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=cRass/IQ
-Received: by mail.simonwunderlich.de (Postfix) id 5C213FA0B2;
-	Fri, 11 Dec 2026 13:49:24 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=ijAhIhAP
+Received: by mail.simonwunderlich.de (Postfix) id 8C142FA039;
+	Fri, 11 Dec 2026 13:49:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1796993364;
+	s=09092022; t=1796993360;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2Dq2/BAuh1/fUNAOOk5mrZehrmatnjlyV1ZQgaaqhmw=;
-	b=cRass/IQ7OgINhFASfFglxl05jpFJG526q7gV5d7G/SxmSiQCwzdPB0ZOiNaEpLYRUcLJ7
-	BL4/FNJR8XK7z+96lx9jRaXAbu/SmbaaG6358hSDHJw+5fbc3CcT9rc8PBiorYUrAHGJ27
-	S7suE5JZpM29JjIpt8oPlt30itHi5oPPIYcQIbT4AsC6St9Jo8IN3Sx2BCWD0fTTDx5r3k
-	XwWDjl/VUCSye8+bupOJuWeRejWVabWKAIGjD9/G35X3z9YyvnDU0Ww1816noGHZUGwuwU
-	CttSVXLpBJk9I+70BWNPF5zkJoDRvdTD5zzwznYCKbBQXdThfdrP7TKmBjb9Rg==
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=xY36GGi7iTh9uAFFDv0IsBv3lYJC3wPR0VRpIpDtyKk=;
+	b=ijAhIhAP78wutQlPEWT35kqx0hsU7CWCZUPmwiGSl9E7mFCQWBXtHL/HYWeQ6klSjyQf7G
+	L/510koxXiya/A5nCgYMXSU8Sb+jc8L/djar0Tpf8lYdTiKtb/3y4DctNfDSwzIE1eZMzZ
+	cP8c5WpcDjBJ36F/EECy9Ni5TOJyaaQF2a9CEHEG9Dom2frHjmI1RNwHGxJH/R8P56vinD
+	Ll/fUls4Jjr8kTEidEgsygc5RQnw9a1oBksvIpWFx8igHoswYCtT9hrab+or3GZ6bntuMu
+	7pVDtD6VV+KGgpqOSdYBizet2+S88wOlqPzv4l4+m0se3soVp/xs/K9QvaFX1A==
 From: Benjamin Koerner <bk@simonwunderlich.de>
-Date: Fri, 11 Dec 2026 13:49:04 +0100
-Subject: [PATCH RFC mt76-next v2 1/2] wifi: make ath spectrum capture
- format reusable
+Subject: [PATCH RFC mt76-next v2 0/2] wifi: mt76: mt7996: spectrum scan /
+ IQ capture support
+Date: Fri, 11 Dec 2026 13:49:03 +0100
+Message-Id: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,10 +61,12 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-spectrum-scan-v2-1-7026ec84466e@simonwunderlich.de>
-References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
-In-Reply-To: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAD/xG2sC/12Oyw6CMBBFf4XM2hpaEB8rExM/wK1h0ZZBaqSQD
+ iCG8O+2defy3pl7chYgdAYJTskCDidDprM+iE0CupH2gcxUPoNIRcF5Khj1qAc3toy0tCw/CoE
+ HlaljXYDf9A5rM0feHW7XS9IO+4JZnAcof2ca1dMTAjMMlCRkykmrm1CF91A3hobOfaLWxCMtG
+ og0/zOYOOOsUjzjIkOtcXcm03b2PdoK3cvoZlshlOu6fgEv9NIw6wAAAA==
+X-Change-ID: 20261102-spectrum-scan-4922e8b3b9f6
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
  Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
  Sean Wang <sean.wang@mediatek.com>, 
@@ -78,276 +80,104 @@ Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  ath10k@lists.infradead.org, ath11k@lists.infradead.org, 
  sw@simonwunderlich.de, se@simonwunderlich.de, 
- Benjamin Koerner <bk@simonwunderlich.de>
+ Benjamin Koerner <bk@simonwunderlich.de>, 
+ Harshal Gohel <hg@simonwunderlich.de>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796993345; l=8833;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796993345; l=4036;
  i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
- bh=hBNdLWOtfqe7WmCPsytt3GO+Kic3msbOPVFu2TYgIAk=;
- b=SJdhVfXMUgjVFVdFWVmSNnkkqDkl12j1GUjb6LSyMRHMo4nViGTJz6b7ofGp2WWy8o5LMRMsj
- JhRnC0bjkhhBRGa0r4/vrlVgPmfbm8JUwPRCduZ5tnCrMFwBA0bO3CB
+ bh=7VN8FSuR5Z0yzciL9oHW5v6xMJx8Ii7gSyNTBgys5u8=;
+ b=wBMoN9O7OE2xhKbB8XNveHcVzt1NR5MzvGbBoCj/Hc55I1wgkPsCOqQ54NOnIgFbhtZDhwQn4
+ spr/KAY6HhSAANkwTqKXzdMUyAu5FGo5VFVluf9tqboqKRHvSnKUxNu
 X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
  pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
 
-To be able to reuse the TLV-based spectrum capture format used for the
-spectral scan feature of ath wifi driver family, move definitions to a
-common header file and replace ath-specific naming.
+The firmware for mt7996 wifi chips can capture baseband IQ samples using
+the SPECTRUM UNI command (0x30). The mt7996 driver doesn't make use of
+it yet.
 
-Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
+Similar information is exported by ath wlan driver family through their
+spectral scan feature. Unlike mt7996, the ath firmware doesn't provide
+IQ samples but already the result of an FFT.
+
+The first patch makes the TLV-based format for spectrum capture data
+reusable by moving it to a separate header file.
+
+The second patch then implements the spectrum scan / IQ capture feature
+for mt7996 (reusing the TLV-based format originating from ath). This
+feature is exposed via debugfs.
+
+This patch has been tested on a board using the MT7988A SoC and MT7996
+Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
+necessary). However, the patch should just work fine in the normal
+kernel tree.
+
+The captured data are raw I/Q values. To get actual spectrum data, an
+FFT can be performed in userspace. For that purpose, FFT_eval is updated
+alongside this series' development at
+https://github.com/simonwunderlich/FFT_eval/pull/25.
+
+As this is my first patch submission to the Linux kernel, I am very
+glad for any feedback in order to improve this patch.
+
+Thank you very much!
+
 ---
- MAINTAINERS                                      |  2 ++
- drivers/net/wireless/ath/ath10k/spectral.c       |  4 +--
- drivers/net/wireless/ath/ath11k/spectral.c       |  4 +--
- drivers/net/wireless/ath/ath9k/common-spectral.c | 14 +++++------
- drivers/net/wireless/ath/ath9k/debug.h           |  2 +-
- drivers/net/wireless/ath/spectral_common.h       | 31 +++++-------------------
- include/net/spectrum.h                           | 24 ++++++++++++++++++
- 7 files changed, 44 insertions(+), 37 deletions(-)
+Changes in v2:
+- Share TLV definitions with ath spectral scan.
+- Set gain dB value (according to list of possible dB values) instead of
+  using names `auto`/`high`/`mid`/`low`. Also make `auto` gain
+  inaccessible as there is no way to know the real gain dB value which
+  makes the captured data impossible to accurately evaluate.
+- Allocate buffer for capture header and data. Emit whole capture
+  including header and data using singular relay_write().
+- Fix varous warnings by Sashiko. Notably, don't stop on MT76_RESET
+  which fixes capture randomly stopping while running an iw scan.
+- Link to v1: https://patch.msgid.link/20261204-spectrum-scan-v1-1-db13123ecce5@simonwunderlich.de
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 4d56a30eb0e7..65e7307dff4a 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -123,6 +123,7 @@ F:	include/linux/ieee80211.h
- F:	include/net/cfg80211.h
- F:	include/net/ieee80211_radiotap.h
- F:	include/net/iw_handler.h
-+F:	include/net/spectrum.h
- F:	include/net/wext.h
- F:	include/uapi/linux/nl80211.h
- N:	include/uapi/linux/nl80211-.*
-@@ -19639,6 +19640,7 @@ X:	include/net/cfg80211.h
- X:	include/net/ieee80211_radiotap.h
- X:	include/net/iw_handler.h
- X:	include/net/mac80211.h
-+X:	include/net/spectrum.h
- X:	include/net/wext.h
- X:	net/9p/
- X:	net/batman-adv/
-diff --git a/drivers/net/wireless/ath/ath10k/spectral.c b/drivers/net/wireless/ath/ath10k/spectral.c
-index 2240994390ed..5616c9c3d149 100644
---- a/drivers/net/wireless/ath/ath10k/spectral.c
-+++ b/drivers/net/wireless/ath/ath10k/spectral.c
-@@ -9,7 +9,7 @@
- #include "wmi-ops.h"
- 
- static void send_fft_sample(struct ath10k *ar,
--			    const struct fft_sample_tlv *fft_sample_tlv)
-+			    const struct spectrum_capture_tlv *fft_sample_tlv)
- {
- 	int length;
- 
-@@ -82,7 +82,7 @@ int ath10k_spectral_process_fft(struct ath10k *ar,
- 	reg0 = __le32_to_cpu(fftr->reg0);
- 	reg1 = __le32_to_cpu(fftr->reg1);
- 
--	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + bin_len;
-+	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + bin_len;
- 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH10K;
- 	fft_sample->tlv.length = __cpu_to_be16(length);
- 
-diff --git a/drivers/net/wireless/ath/ath11k/spectral.c b/drivers/net/wireless/ath/ath11k/spectral.c
-index 03af39071839..b69a85ee0b36 100644
---- a/drivers/net/wireless/ath/ath11k/spectral.c
-+++ b/drivers/net/wireless/ath/ath11k/spectral.c
-@@ -646,7 +646,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
- 		return -EINVAL;
- 	}
- 
--	length = sizeof(*fft_sample) - sizeof(struct fft_sample_tlv) + num_bins;
-+	length = sizeof(*fft_sample) - sizeof(struct spectrum_capture_tlv) + num_bins;
- 	fft_sample->tlv.type = ATH_FFT_SAMPLE_ATH11K;
- 	fft_sample->tlv.length = __cpu_to_be16(length);
- 
-@@ -686,7 +686,7 @@ int ath11k_spectral_process_fft(struct ath11k *ar,
- 
- 	if (ar->spectral.rfs_scan)
- 		relay_write(ar->spectral.rfs_scan, fft_sample,
--			    length + sizeof(struct fft_sample_tlv));
-+			    length + sizeof(struct spectrum_capture_tlv));
- 
- 	return 0;
- }
-diff --git a/drivers/net/wireless/ath/ath9k/common-spectral.c b/drivers/net/wireless/ath/ath9k/common-spectral.c
-index 5c8a6a120cb0..8d273f3cb651 100644
---- a/drivers/net/wireless/ath/ath9k/common-spectral.c
-+++ b/drivers/net/wireless/ath/ath9k/common-spectral.c
-@@ -27,7 +27,7 @@ static s8 fix_rssi_inv_only(u8 rssi_val)
- }
- 
- static void ath_debug_send_fft_sample(struct ath_spec_scan_priv *spec_priv,
--				      struct fft_sample_tlv *fft_sample_tlv)
-+				      struct spectrum_capture_tlv *fft_sample_tlv)
- {
- 	int length;
- 	if (!spec_priv->rfs_chan_spec_scan)
-@@ -138,14 +138,14 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
- 	struct ath_common *common = ath9k_hw_common(spec_priv->ah);
- 	struct ath_hw *ah = spec_priv->ah;
- 	struct ath_ht20_mag_info *mag_info;
--	struct fft_sample_tlv *tlv;
-+	struct spectrum_capture_tlv *tlv;
- 	int i = 0;
- 	int ret = 0;
- 	int dc_pos = SPECTRAL_HT20_NUM_BINS / 2;
- 	u16 magnitude, tmp_mag, length;
- 	u8 max_index, bitmap_w, max_exp;
- 
--	length = sizeof(fft_sample_20) - sizeof(struct fft_sample_tlv);
-+	length = sizeof(fft_sample_20) - sizeof(struct spectrum_capture_tlv);
- 	fft_sample_20.tlv.type = ATH_FFT_SAMPLE_HT20;
- 	fft_sample_20.tlv.length = __cpu_to_be16(length);
- 	fft_sample_20.freq = __cpu_to_be16(freq);
-@@ -225,7 +225,7 @@ ath_cmn_process_ht20_fft(struct ath_rx_status *rs,
- 	if (ret < 0)
- 		return ret;
- 
--	tlv = (struct fft_sample_tlv *)&fft_sample_20;
-+	tlv = (struct spectrum_capture_tlv *)&fft_sample_20;
- 
- 	ath_debug_send_fft_sample(spec_priv, tlv);
- 
-@@ -243,7 +243,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
- 	struct ath_hw *ah = spec_priv->ah;
- 	struct ath9k_hw_cal_data *caldata = ah->caldata;
- 	struct ath_ht20_40_mag_info *mag_info;
--	struct fft_sample_tlv *tlv;
-+	struct spectrum_capture_tlv *tlv;
- 	int dc_pos = SPECTRAL_HT20_40_NUM_BINS / 2;
- 	int i = 0;
- 	int ret = 0;
-@@ -259,7 +259,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
- 	else
- 		ext_nf = ATH_DEFAULT_NOISE_FLOOR;
- 
--	length = sizeof(fft_sample_40) - sizeof(struct fft_sample_tlv);
-+	length = sizeof(fft_sample_40) - sizeof(struct spectrum_capture_tlv);
- 	fft_sample_40.tlv.type = ATH_FFT_SAMPLE_HT20_40;
- 	fft_sample_40.tlv.length = __cpu_to_be16(length);
- 	fft_sample_40.freq = __cpu_to_be16(freq);
-@@ -402,7 +402,7 @@ ath_cmn_process_ht20_40_fft(struct ath_rx_status *rs,
- 	if (ret < 0)
- 		return ret;
- 
--	tlv = (struct fft_sample_tlv *)&fft_sample_40;
-+	tlv = (struct spectrum_capture_tlv *)&fft_sample_40;
- 
- 	ath_debug_send_fft_sample(spec_priv, tlv);
- 
-diff --git a/drivers/net/wireless/ath/ath9k/debug.h b/drivers/net/wireless/ath/ath9k/debug.h
-index 804e2a0a0c20..b7f051a42a6b 100644
---- a/drivers/net/wireless/ath/ath9k/debug.h
-+++ b/drivers/net/wireless/ath/ath9k/debug.h
-@@ -22,7 +22,7 @@
- 
- struct ath_txq;
- struct ath_buf;
--struct fft_sample_tlv;
-+struct spectrum_capture_tlv;
- 
- #ifdef CONFIG_ATH9K_DEBUGFS
- #define TX_STAT_INC(sc, q, c)	 do { (sc)->debug.stats.txstats[q].c++; } while (0)
-diff --git a/drivers/net/wireless/ath/spectral_common.h b/drivers/net/wireless/ath/spectral_common.h
-index fe187c1fbeb0..6b66ecf746df 100644
---- a/drivers/net/wireless/ath/spectral_common.h
-+++ b/drivers/net/wireless/ath/spectral_common.h
-@@ -14,6 +14,8 @@
-  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-  */
- 
-+#include <net/spectrum.h>
-+
- #ifndef SPECTRAL_COMMON_H
- #define SPECTRAL_COMMON_H
- 
-@@ -25,29 +27,8 @@
-  */
- #define SPECTRAL_ATH10K_MAX_NUM_BINS		256
- 
--/* FFT sample format given to userspace via debugfs.
-- *
-- * Please keep the type/length at the front position and change
-- * other fields after adding another sample type
-- *
-- * TODO: this might need rework when switching to nl80211-based
-- * interface.
-- */
--enum ath_fft_sample_type {
--	ATH_FFT_SAMPLE_HT20 = 1,
--	ATH_FFT_SAMPLE_HT20_40,
--	ATH_FFT_SAMPLE_ATH10K,
--	ATH_FFT_SAMPLE_ATH11K
--};
--
--struct fft_sample_tlv {
--	u8 type;	/* see ath_fft_sample */
--	__be16 length;
--	/* type dependent data follows */
--} __packed;
--
- struct fft_sample_ht20 {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 
- 	u8 max_exp;
- 
-@@ -65,7 +46,7 @@ struct fft_sample_ht20 {
- } __packed;
- 
- struct fft_sample_ht20_40 {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 
- 	u8 channel_type;
- 	__be16 freq;
-@@ -93,7 +74,7 @@ struct fft_sample_ht20_40 {
- } __packed;
- 
- struct fft_sample_ath10k {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 	u8 chan_width_mhz;
- 	__be16 freq1;
- 	__be16 freq2;
-@@ -112,7 +93,7 @@ struct fft_sample_ath10k {
- } __packed;
- 
- struct fft_sample_ath11k {
--	struct fft_sample_tlv tlv;
-+	struct spectrum_capture_tlv tlv;
- 	u8 chan_width_mhz;
- 	s8 max_index;
- 	u8 max_exp;
-diff --git a/include/net/spectrum.h b/include/net/spectrum.h
-new file mode 100644
-index 000000000000..0ef47d9aa119
---- /dev/null
-+++ b/include/net/spectrum.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: ISC */
-+
-+#include <linux/types.h>
-+
-+/* Spectrum capture format given to userspace via debugfs.
-+ *
-+ * Please keep the type/length at the front position and change
-+ * other fields after adding another sample type
-+ *
-+ * TODO: this might need rework when switching to nl80211-based
-+ * interface.
-+ */
-+enum spectrum_capture_type {
-+	ATH_FFT_SAMPLE_HT20 = 1,
-+	ATH_FFT_SAMPLE_HT20_40,
-+	ATH_FFT_SAMPLE_ATH10K,
-+	ATH_FFT_SAMPLE_ATH11K,
-+};
-+
-+struct spectrum_capture_tlv {
-+	u8 type;	/* see spectrum_capture_type */
-+	__be16 length;
-+	/* type dependent data follows */
-+} __packed;
+To: Jeff Johnson <jjohnson@kernel.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Toke Høiland-Jørgensen <toke@toke.dk>
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Felix Fietkau <nbd@nbd.name>
+To: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Ryder Lee <ryder.lee@mediatek.com>
+To: Shayne Chen <shayne.chen@mediatek.com>
+To: Sean Wang <sean.wang@mediatek.com>
+To: Matthias Brugger <matthias.bgg@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org
+Cc: ath10k@lists.infradead.org
+Cc: ath11k@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
 
--- 
-2.47.3
+---
+Benjamin Koerner (2):
+      wifi: make ath spectrum capture format reusable
+      wifi: mt76: mt7996: implement spectrum scan / IQ capture support
+
+ MAINTAINERS                                        |   2 +
+ drivers/net/wireless/ath/ath10k/spectral.c         |   4 +-
+ drivers/net/wireless/ath/ath11k/spectral.c         |   4 +-
+ drivers/net/wireless/ath/ath9k/common-spectral.c   |  14 +-
+ drivers/net/wireless/ath/ath9k/debug.h             |   2 +-
+ drivers/net/wireless/ath/spectral_common.h         |  31 +-
+ .../net/wireless/mediatek/mt76/mt76_connac_mcu.h   |   2 +
+ drivers/net/wireless/mediatek/mt76/mt7996/Makefile |   2 +-
+ drivers/net/wireless/mediatek/mt76/mt7996/init.c   |   4 +
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c    | 351 +++++++++++
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.h    |  95 +++
+ drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h | 119 ++++
+ .../net/wireless/mediatek/mt76/mt7996/spectrum.c   | 666 +++++++++++++++++++++
+ .../net/wireless/mediatek/mt76/mt7996/spectrum.h   |  76 +++
+ include/net/spectrum.h                             |  25 +
+ 15 files changed, 1359 insertions(+), 38 deletions(-)
+---
+base-commit: 07b9638ec2cb817327f1ef13e1cb1e5e56de743d
+change-id: 20261102-spectrum-scan-4922e8b3b9f6
+
+Best regards,
+--  
+Benjamin Koerner <bk@simonwunderlich.de>
 
