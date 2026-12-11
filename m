@@ -1,75 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003496;
-	b=JG/RkyVZEvQC+uHQIujvcmOmxd4JPZ7RO939So8PI+Ca78fshuPHrP/G7BxKY0bcfZxg
-	 EARngStbCLvUNA/9qYKIsNF2LpV3ZhXPq1Ui606HfXETkQ7Iismr4kYB8U40SkZv/Nwdx
-	 hghSTgI03Chkgy5XRIXoiUFNncLtBSLi4mS4F784uIaIJBmdzDpZn6KmrgK68I1CxLg5o
-	 N7XamrVtiJlFRxKuGJla85pOnOPm6N+iGpAwJNp966H4pYmfa24Q2IMF7GaaATXewj8d6
-	 V+7RTq99rMZQ+rJFgHtN57BB40zriBbF8RSsKOuELPQjFlzSUE2T5xEhsyqrVKi/ScQ==
+	t=1797006636;
+	b=VxP7Qx6V1vKhvN4MwINM1/GVGXYFjIQGA1ItMr8O+fOptTkPr1FNf1KhDfMQuGunldrF
+	 FMt85z3fmSh4OfftxZs5QKS0sjLF2qMqH3gcKAmnrnW9MUl42mQM3ML0w+gOf+NVuF0dM
+	 biAedM8JXm9hITD2ZuvQXgn6skzzImK8oZL7xqKpzHc7SLQS8jlKRyX3qClHwSZ2PfBVu
+	 uvjiAG/Z/tKHTcrYhBFcAc9daY2i7iO0JGbGDfUXlIg/gkOS4DYuvUaDKIs3Uj3JPa5q+
+	 M/9LPNNDS9wGi8giv3loYrakJmUb4FHHz2ohMvkaY4p3VLVBidts0aeLRGNMvE/8wig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003496;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
-	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=;
-	b=rt3aFed0LjemePDB03F+TCt6hGJX2SCQ22zJJkg7TY4rxaV87NhSd7aohqCeD8ZTT3lF
-	 7ljZpXuvhQvabFRfm3D8AzSpJvpn0DHMWI5XRvPx11KD3Ys+7bDbpIC+IbqurO4+wnhZT
-	 USpDrTVWIrZOncZIwMZmaYbOBCBkKTJIG2Pa3hxgTNx6CFIuUy39COyHrvOZYInMzmFEq
-	 XX3Qi2sD/465xgRD1wKVpJAZHhVLi4rXWsvbbgw8PTSkoG57aGb7Hb3GUVXgNn7pXl218
-	 V6iJY5VgcG/S5UMbcoIDWnsPBmczPmkCB7KMnnvTfnLKH5uinuHuNAfa96UB36WZy8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006636;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:X-Clacks-Overhead:Message-ID:MIME-Version:
+	 Content-Type;
+	bh=PrxvDykbv1e5qZrf6vJFCSdEfUTo9zKcyx8qsf1lS4s=;
+	b=Iet9okTz9rHopYaUDf4S++M3oVp2asvebIoR0/lXGoqhIGmy2f4RBNBJFf5H3Dr1fkAD
+	 IcYSosKJ8uBVVF90MDAfn6cYSQMQ42dnkKFPXhXNFLQ35dJv5SqExoqa69xagjpUvj/zw
+	 VN30bFP5zrycyhX2YG74N0q3ZtuLjqEjUpAmIrQYXtFRSMNln1WN9skqbU7sV1dIBEEfc
+	 P+IHQ0lwIWVajr1Sf8SR/RNXtdngvP2jN4/VPpHwcOw1hYSblFR6TXVYKDPQPHFLqxd77
+	 F04hRR/EEaqwipxsL21xDkYgz4fcoreB+ho5wemDydqS7r8Q2IPIFW8hzN+29ZPxopA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=simonwunderlich.de;
-	spf=pass smtp.mailfrom=simonwunderlich.de;
-	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=laFATTgd;
-	arc=none smtp.remote-ip=23.88.38.48
-Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
+	dmarc=pass header.from=toke.dk;
+	spf=pass smtp.mailfrom=toke.dk;
+	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=rR0yqCdT;
+	arc=none smtp.remote-ip=45.145.95.4
+Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0C3606A32D;
-	Fri, 11 Dec 2026 15:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0C3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60E9606A325;
+	Fri, 11 Dec 2026 16:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60E9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=laFATTgd
-Received: by mail.simonwunderlich.de (Postfix) id DB516FA039;
-	Fri, 11 Dec 2026 16:38:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
-	s=09092022; t=1797003492;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=F8qEb/rhZO1tteXq6ccwlE7SRp4qYPkR8nVTwoV0IBM=;
-	b=laFATTgdoqmGkdDAa7tv9XOGv8VkUdWw/FSTrs0mAEmt6JsKoVnxsvBTs4uRkFsJ4LW4Uw
-	bXpY2AeZQ17NadX9faxSkKhl2gjY+BsXm586DJX41PWXR+m6kn875Sot4988SXx6jqp8m/
-	qQ0F5eRhpaZLmyUElJLJ3iGJGGMyTjcvWQbQqcLYboHe3aijxxn7T63IxR52KklPHDXEtD
-	6PM0lhsw2moh6yOFc80Xuzen+PFDTq2wQkVAkfCdggnK5G3yY26wYxMhz6RGg1mUct/UB1
-	ai8bDeew8Jv96We3olcmo2WqmF9b6wJWLg50IZXQUE2rUaIILsesVS/EFA+Xig==
-From: Sven Eckelmann <se@simonwunderlich.de>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Jeff Johnson <jjohnson@kernel.org>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Toke =?UTF-8?B?SMO4aWxhbmQtSsO4cmdlbnNlbg==?= <toke@toke.dk>,
- Johannes Berg <johannes@sipsolutions.net>,
- Benjamin Koerner <bk@simonwunderlich.de>
+	dkim=pass (2048-bit key, unprotected) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=rR0yqCdT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1797006627; bh=PrxvDykbv1e5qZrf6vJFCSdEfUTo9zKcyx8qsf1lS4s=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=rR0yqCdTXNukFG9/HwwqDXCOfXAjUN444dh5aAcAXiArONDNZHyMhjQlLSbFRYoy8
+	 9dEulY+RkSDNp5ZOPYEsmQWl+n7HwToK7B9BlYJ7qZqiq4vtUrnqmaOvaFopqFkVvf
+	 z8kYdAp//ouxjenpeRXCWtzXkC0Yiw6BIXROhwKYX0KGcKiNmvOzPyyLgzvABHrjl0
+	 4AZIfx5Ap5cubyaA00C2zxS1epODminJrzC5aW7zdAVzzFX7uun74mfrGx45ZBUTOk
+	 iJizHIYQPkLWuOPoXrcJWzi87GdcZKKxcDY2RLZMpDvT+GqnPDP5UKWBqsoYAqXEjd
+	 Ymn20KurxjamA==
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
+ <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jeff
+ Johnson <jjohnson@kernel.org>, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  ath10k@lists.infradead.org, ath11k@lists.infradead.org,
- sw@simonwunderlich.de, Harshal Gohel <hg@simonwunderlich.de>,
- Benjamin Koerner <bk@simonwunderlich.de>
-Subject:
- Re: [PATCH RFC mt76-next v2 2/2] wifi: mt76: mt7996: implement spectrum scan
+ sw@simonwunderlich.de, se@simonwunderlich.de, Benjamin Koerner
+ <bk@simonwunderlich.de>, Harshal Gohel <hg@simonwunderlich.de>
+Subject: Re: [PATCH RFC mt76-next v2 0/2] wifi: mt76: mt7996: spectrum scan
  / IQ capture support
-Date: Fri, 11 Dec 2026 16:38:03 +0100
-Message-ID: <12009453.nUPlyArG6x@ripper>
-In-Reply-To: <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
-References:
- <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
- <20261211-spectrum-scan-v2-2-7026ec84466e@simonwunderlich.de>
+In-Reply-To: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+References: <20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de>
+Date: Fri, 11 Dec 2026 17:30:26 +0100
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <87bj6rsrtp.fsf@toke.dk>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,139 +71,15 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart3422832.iZASKD2KPV";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
+Content-Type: text/plain
 
---nextPart3422832.iZASKD2KPV
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Sven Eckelmann <se@simonwunderlich.de>
-Date: Fri, 11 Dec 2026 16:38:03 +0100
-Message-ID: <12009453.nUPlyArG6x@ripper>
-MIME-Version: 1.0
+Benjamin Koerner <bk@simonwunderlich.de> writes:
 
-On Friday, 11 December 2026 13:49:05 CET Benjamin Koerner wrote:
-> +       relay_reset(dev->spectrum.relay);
+> This patch has been tested on a board using the MT7988A SoC and MT7996
+> Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
+> necessary). However, the patch should just work fine in the normal
+> kernel tree.
 
-Sashiko reported again some problems with this:
-https://sashiko.dev/#/patchset/20261211-spectrum-scan-v2-0-7026ec84466e%40simonwunderlich.de
+How did you test the affected ath drivers?
 
-We all know that the relayfs code needs some care. But for now (as discussed 
-with you offline), it could be possible to get the inode lock:
-
-diff --git c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-index f28c0f3431471..fc6f9efe73b5d 100644
---- c/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-+++ w/drivers/net/wireless/mediatek/mt76/mt7996/spectrum.c
-@@ -317,6 +317,25 @@ static void mt7996_spectrum_relay_close(struct mt7996_dev *dev)
- 	dev->spectrum.relay = NULL;
- }
- 
-+static void mt7996_spectrum_relay_reset(struct mt7996_dev *dev)
-+	__must_hold(&dev->spectrum.mutex)
-+{
-+	struct rchan_buf *buf = *per_cpu_ptr(dev->spectrum.relay->buf, 0);
-+	struct inode *inode = d_inode(buf->dentry);
-+
-+	/* read() updates the consumed counters under the inode lock of the
-+	 * buffer file. relay_reset() clears them. Without the lock, a running
-+	 * read() writes its old values back over the reset.
-+	 *
-+	 * The channel is global, so its only buffer is the one of CPU 0. The
-+	 * channel is opened with a file name and relay_open() fails if it
-+	 * cannot create the buffer file. So buf and its dentry always exist.
-+	 */
-+	inode_lock(inode);
-+	relay_reset(dev->spectrum.relay);
-+	inode_unlock(inode);
-+}
-+
- static int mt7996_spectrum_alloc(struct mt7996_dev *dev)
- 	__must_hold(&dev->spectrum.mutex)
- {
-@@ -376,7 +395,7 @@ static int mt7996_spectrum_trigger_set(struct mt7996_dev *dev,
- 	if (ret)
- 		goto out;
- 
--	relay_reset(dev->spectrum.relay);
-+	mt7996_spectrum_relay_reset(dev);
- 
- 	dev->spectrum.trigger = trigger;
- 	dev->spectrum.run.seq = 0;
-
-
-Maybe it would be better to later move this inside the __relay_reset function. 
-But one step at a time - the relayfs fixes can follow later. Having relayfs 
-API changes as part of this PR is just a little bit too much.
-
-
-Just as reference the reader code (which must not run in parallel to a 
-relay_reset):
-
-static ssize_t relay_file_read(struct file *filp,
-			       char __user *buffer,
-			       size_t count,
-			       loff_t *ppos)
-{
-	struct rchan_buf *buf = filp->private_data;
-	size_t read_start, avail;
-	size_t written = 0;
-	int ret;
-
-	if (!count)
-		return 0;
-
-	inode_lock(file_inode(filp));
-	do {
-		void *from;
-
-		if (!relay_file_read_avail(buf))
-			break;
-
-		read_start = relay_file_read_start_pos(buf);
-		avail = relay_file_read_subbuf_avail(read_start, buf);
-		if (!avail)
-			break;
-
-		avail = min(count, avail);
-		from = buf->start + read_start;
-		ret = avail;
-		if (copy_to_user(buffer, from, avail))
-			break;
-
-		buffer += ret;
-		written += ret;
-		count -= ret;
-
-		relay_file_read_consume(buf, read_start, ret);
-		*ppos = relay_file_read_end_pos(buf, read_start, ret);
-	} while (count);
-	inode_unlock(file_inode(filp));
-
-	return written;
-}
-
-
-The reader is not blocking and the code which must be mutual exclusive is 
-completely inside this locked region.
-
-
-Regards,
-	Sven
---nextPart3422832.iZASKD2KPV
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCaxwY2wAKCRBND3cr0xT1
-y0yKAP4lPLAEEAdrDisC1AP06mZ0l8VPZa4ObS9GYTzP6KGliQD/dled6ULknOxE
-7aBeKVQH6mz3tYlNOgQhTKE0sVlVaws=
-=7OdU
------END PGP SIGNATURE-----
-
---nextPart3422832.iZASKD2KPV--
-
-
-
+-Toke
