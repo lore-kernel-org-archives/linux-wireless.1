@@ -1,99 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796983243;
-	b=h6yZvRn7ZSL52+9soxZfYxWP2okLA9UnZilaebgaU7rZLvK15lDWH/ofnLxj37/7qv2x
-	 I9I70UfrCtULywGMxZ557AblLua4YMAbXrzfUPLk6CyLZAI6dhRbFbksWDuxBTbtWLzhL
-	 dqmdDr4eO4dLbvv5/wkgJximSs40JY0Hy1TU5CKWf/MOEPk90DtauqFn4ZeKXJxA6I9/x
-	 m7aR2vYNvAqSzOyexPWrhUWbXIYcXJrZPFh9178d9LTLSnye/22v4XvEkP/wYu+yJ4PGT
-	 tXSQkyGoOMNTv+SIPax+BnekKu2cuGbLMTgYY0jNUS0Q7UH9KQRCc8DwIohmGJ+SEKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983243;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=ocWC24quEeWiWpjTlz3GTdD5wpe7n8S9OylxcVJl6/E=;
-	b=W01f7iAhRQi0zOcVR00Vgi6H5j/wKPOUHtzxH8KysWwgRZPvC1+3GwRDwGDULY1DLrZz
-	 D7lYVTUFuAOfoHK9+TwUYgtN6ZzcXtzN+qaErzd4KZxKlx+d2Tg0GadstWsJgmRSjRqyy
-	 2Xqk0WZqwYrsi0EQYLEdGIsCDKepTQb7MB3cKA5+fOVwH5yMOWFRoI8A4E1YCBpqCuW5q
-	 hpp8MfiXiSCeEBD7YdTUklZUNpKp1g8M3XsIu0WCDa8ZrRElXRsudvsxf/12hbB0rMjuN
-	 xya/acf8Dfe48R8VNCwi/n8fXY5heCF1+KGm+SpuLevfs0QZepNSfbScSE7BEKEKJ9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=REclv5Fu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.51
-Received: from mail-oa1-f51.google.com (mail-oa1-f51.google.com [209.85.160.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796984575;
+	b=VPsJZH9OzXrQ+1cQrEUE/AcK29IZ05INbFNpWmvWO8dlH9PXADrR8P5IZ/JZiFCEyRL6
+	 w33EkPrwuUJgkU4LuR6f9jFnmiUM2bs3oYbNPC8S7AawWdq8jvNfhradQao3BK7gCVY/O
+	 vn4mnhUlt9EcGiU3IqW7P1Q/m8tE5JWcrlT27iVIGDiZv6snSZGkg1ilcNouaqlfoE+vw
+	 KH3Kq9LmANe4SVo+LJNaquqEQ6p3jnrzdtWTNMAWm793GN32AypTsgAoMcDzsvm9Ezc8E
+	 yeyC3ygyRL0x34eZIF/3VlaV5gHxZzFj7TQEE7vnCmSXjT4oInDxVI/Bz7FJTgwAqwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984575;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
+	bh=I817uL6qIvmTKwalMcd/w2XY88SwKaDUbNwn10LornA=;
+	b=QWXMc3oED3urriwD8N8spsIn0b4G2lA+70Grm/yqP03z2vfy9V4zFC4VuUTYMh25JVoZ
+	 /e0Av91MeyDSqsL7rpZdjwGca6fClNdatz7xLRRpmUjr7B7KsLeuz/f9USSOHaNAC38Jb
+	 Bv4O4DY0EsGLV1+LIWxvgk+r/l086Cc9ZregIPMd1o3UZ1hxjR0QBMacPCH7VDaIYdXka
+	 uiaQEWAeThGzug69a8VLr0NzHKIQUgf84wuq1/EY+REU868Al1zUEllg+vR0rEP3Wheua
+	 2O/DlU27zp9FSdZTTOjdiuUywNY6QiTh44lqRoFVS9oir+qJKsCS6qHjTlWHAxYr3ZQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wp.pl;
+	spf=pass smtp.mailfrom=wp.pl;
+	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=GmTUloFO;
+	arc=none smtp.remote-ip=212.77.101.10
+Received: from mx3.wp.pl (mx3.wp.pl [212.77.101.10])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90A1606A681
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 10:00:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E90A1606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE6B606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 10:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FE6B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=REclv5Fu
-Received: by mail-oa1-f51.google.com with SMTP id 586e51a60fabf-48eee44b908so364907fac.1
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 02:00:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796983242; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UU5u50geF5aH5KkgBMbVWJVNvh2pmsOzFktnwAMKF3JAJ+5SChLZtOKOMNZogwFmXq
-         OIsvJQ0Yq9WI/sf3cAwl5eu6oi2n32CJUmwC7kodRoSoM7+wLRE3giffsNPE3/bB1RO5
-         T+PdvmDBZpGZnNThtl8uHGIlZ/Ih1+WhtAf+69ycOIFjFnKAx61tx/z4fEr/0wZdSzxt
-         5CPnqTpsaIhwsCqGGaXmDnu77GiEMpX0PShs6n32IPN9rgdLLRMS8oRB26yYnqYF9ZY7
-         A7PVolbuwx31/205GNbZkfhy0efc1GuW1gEJZScC+/YEdfo+fpLuu2x6D2XwRRjdaUHM
-         Jhig==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ocWC24quEeWiWpjTlz3GTdD5wpe7n8S9OylxcVJl6/E=;
-        fh=BSOt9/g59z4YCndMXdHoCqYnaOCOftIop8Ul3+13f7I=;
-        b=elybSU3AF7Db/kRuD+tNbPN/wZXz8YrPDsp4isBWjL1CPiAhJVL5zbRa/iBjALXr3G
-         O51/WZfTJ+ZgeWZBkQNpwjW54Dv2UvNfTI7bTQdWnyb8+HijEXKvqxP5Mn9AreFzaMz3
-         QwgkwI5MTW4YgLW47lPrPiDXVX3e6vwn3ymgECumndfTkH/VH/8sllqdhduZMXUz06dZ
-         GjKIBskLCQ3iyhzmrPJA1F7YD9nhvA6KMVpNd7dQaws8jdVSHYHibfNsJuQ7oANESO8u
-         ygE278QclvxqAzOekBpTY59NoMSe4EXFGHFTgWtPF1FMVdiaGMtDPU9Nynwu/+PIzu8I
-         V3xg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796983242; x=1797588042; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ocWC24quEeWiWpjTlz3GTdD5wpe7n8S9OylxcVJl6/E=;
-        b=REclv5FuO0TRLvTqI80PxEGkU27bIOGKnXz4yAtMMbmWeTNcQ4mTk8l5yWDQi4MgrW
-         0HpU/Umn73f4apmzEKY1vCgGLCjoo6zhdxkQg9YQxU4Ia8g7tHPFfYzibO/sWoSY47f3
-         NLbjX22WUFdm0LsYaTAKV4RhqmIuGH5a18/9qo7+61jCMVCWMTAgwNdPdqWIQ6Tut/6Q
-         3yJNUu5Q5noPhVSfnIU2chBSlvJwYADZ9VHU+X+hWXgXm3O3QQcsxDP6StLc0oof9UcS
-         zX8/oL8/ctvQdRMPBYuLhu/wDobJTAeg6Ked4Z6qIVJt48tfk2PPlrKhyO5xYT7QFXOJ
-         Vt3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796983242; x=1797588042;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ocWC24quEeWiWpjTlz3GTdD5wpe7n8S9OylxcVJl6/E=;
-        b=RiMc0uAiFTPOzkhC+uihqO/O2bu7f2KCdqsSlfE2o7FV3HONWzO0pi5LjJj2tuSOMU
-         8e1caaz1AvS1SmQMRAKS/YF/CoUju/8vHJ9b17sVrx4zbBwAT2lWTNSewNYHj8m3G3js
-         tWRghVqWZmmHJAJF3q3UxvUKawlofICQ8EsSjdyBoDjkWPg2aWadBOnimMF6YhJQx+To
-         xOrfPZWgYUMteGPhExwaLcudZz2M8vJk4RjtZtYLuf1eM3Y4MpdcxVkapP88tdenv4ZC
-         zikyp6YDLSZEwllpgDEusyvS2YZCkSiTI6PiqWUIN2cyqCKT6FbyuLMU238PjNZ91ZjK
-         VQog==
-X-Gm-Message-State: AB4q+uFzx8B//VctVFX+QLT2xDywcvMCp8eqrifJhll2I4yT++WMl8kM
-	7lzLX3wRmXVV22m5tJba0TeIWhNWcw/brQtEEeq1sMCwU1KE/0NnZZ/9L60vvX02vb1Zf0vm8MO
-	4Oz9OK0wQD0+w4FXEjxxmHul5Kp7sN9s=
-X-Gm-Gg: AZFdTZdwcIjm5H0qdkH33cE6VpLCDKGYARNSZARr93D8uIOR4M2FyEFJM01F0XrlgVM
-	J6aUwr3cOcSUivkJC3DstMBn+YxuFRg+bTn68lKFF/OTtMxYpAM7JlneMGPO2EWZOo0aGb61Uq0
-	2LH3CN52Z60675UtQr1gIg17Ro3DoaBWq56Q6SBA3wCXjldr4TIq2EkKXIYhURkAwc/rhIyWtWP
-	sl3vbyPpGAecXwe8AQCrJyelSWqJZdcZHsqHjD2J4mkCW9VHYq9h2QXZp9hXcBFYGxBXKNXY702
-	xiIgHWRUIvZZt8/O++yOmzOBGwSiYb2h1gX0wOJ5h6v6KODtcyE67mON4N6Q56OKaxhLPYvcTfe
-	A3SsorBY3jBBYBjEOiwyTgS5uQgjX8h3D7DmlSxmf2i1aK+iNM7XKKBORQndMGgNBqsyck/00K9
-	Ro7BC6MNH/oH6bfPfYw/kmDenv3U3zmU57yGtERaS9yXgKPZ8=
-X-Received: by 2002:a05:6870:2f04:b0:49e:5d89:be9a with SMTP id
- 586e51a60fabf-4fac562620fmr1687569fac.58.1796983241854; Fri, 11 Dec 2026
- 02:00:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=GmTUloFO
+Received: (wp-smtpd smtp.wp.pl 4777 invoked from network); 11 Dec 2026 11:22:50 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
+          t=1796984570; bh=I817uL6qIvmTKwalMcd/w2XY88SwKaDUbNwn10LornA=;
+          h=From:To:Cc:Subject;
+          b=GmTUloFOr8ueLSDZ2W6u/Wel39KZoqqKpkynDeYtC/l0zcrWEjlsIGRDXjAdFpwz2
+           8GF720t05Yx7ajaf75rv40J6jIhKhPPaA92VHY51Ebg+CmL4Dj1D1fEJkIjiGYLlfS
+           /EsTVvHSn9gk5ggaV3ITqqoB4sl4bVbDFN7uobXpecGWs7FsMPTpDarvTre/NDkNKc
+           EhcV3gtY++I6sRf22mzMnItDsnlEHZ9j5JL0MyKpZzj5ZtIn23hdd1YxFrh6ybn587
+           fsv6FukrnivD3TJq6jQ1G0zcTI5mUx6lOgRNUjDKQMKBXM/UQiL99/yqUPpp9Kbq+Z
+           So2Effp8c5yyg==
+Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
+          (envelope-sender <stf_xl@wp.pl>)
+          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
+          for <damon.chen@realtek.com>; 11 Dec 2026 11:22:50 +0100
+Date: Fri, 11 Dec 2026 11:22:49 +0100
+From: Stanislaw Gruszka <stf_xl@wp.pl>
+To: Kuan-Chung Chen <damon.chen@realtek.com>
+Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org
+Subject: Re: [PATCH wireless-next] wifi: mac80211: initialize last_seq_ctrl
+ for non-QoS entry
+Message-ID: <axvO-USTfLlP9KD8@wp.pl>
+References: <20261211081905.45576-1-damon.chen@realtek.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,54 +64,47 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <e2f3fcf0-3d0b-4544-ab8f-8c4be9cabeb1@gmail.com>
-In-Reply-To: <e2f3fcf0-3d0b-4544-ab8f-8c4be9cabeb1@gmail.com>
-From: Jie Feng <hjf3108@gmail.com>
-Date: Fri, 11 Dec 2026 02:00:04 -0800
-X-Gm-Features: Aa3M54pLav-1kbhCeN3tFDN4-uhyb6AZQk4UVuLmCbQZao2qldHbsnlQmuI5Oas
-Message-ID: <CABOQOSW=HLPREAH0t73cLvdR=ArG12aMNn_HcdsPMBvYU077SQ@mail.gmail.com>
-Subject: Re: [PATCH rtw-next 0/5] wifi: rtw88: Support Wowlan with RTL8821A/RTL8812A
-To: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, Ping-Ke Shih <pkshih@realtek.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211081905.45576-1-damon.chen@realtek.com>
+X-WP-MailID: 780eeb237eb9e7dc25a888567c0fad46
+X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
+X-WP-SPAM: NO 000000A [gfOE]                               
 
-On Fri, 11 Dec 2026 at 01:27, Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
->
-> So these are mainly to support RTL8821AE and RTL8812AE with the same
-> features as rtlwifi:
->
-> https://lore.kernel.org/linux-wireless/4c0eae7568334475b3b9a57e50f5c912@realtek.com/
->
-> I would like the USB devices to support Wowlan as well, but they run
-> into a problem (not caused by these patches): the laptop freezes after
-> resuming from suspend to RAM. The screen is still black when that
-> happens, so I have no idea what is wrong. After a few seconds the
-> laptop's fan turns on and stays on. Maybe the kernel gets into an
-> infinite loop? I tried no_console_suspend but no useful kernel messages
-> appeared.
-If your laptop has an ethernet port you might be able to use netconsole
-https://docs.kernel.org/networking/netconsole.html
-> The freeze happens ~100% of the time with RTL8822CU, and close to never
-> with RTL8811AU.
->
-> Adding "msleep(500)" at the top of rtw_wow_resume() or enabling
-> RTW_DBG_FW avoids the freeze with RTL8822CU at least some of the time.
->
-> Bitterblue Smith (5):
->   wifi: rtw88: Enable Wowlan only for PCIe devices
->   wifi: rtw88: wow: Add firmware status check for 8051 chips
->   wifi: rtw88: wow: Support pattern matching with 8051 chips
->   wifi: rtw88: 8821a: Add Wowlan stub and related settings
->   wifi: rtw88: 8812a: Add Wowlan stub and related settings
->
->  drivers/net/wireless/realtek/rtw88/main.c     |   6 +-
->  drivers/net/wireless/realtek/rtw88/reg.h      |   7 +
->  drivers/net/wireless/realtek/rtw88/rtw8812a.c |  15 ++
->  drivers/net/wireless/realtek/rtw88/rtw8821a.c |  15 ++
->  drivers/net/wireless/realtek/rtw88/wow.c      | 175 +++++++++++++++++-
->  5 files changed, 213 insertions(+), 5 deletions(-)
->
-> --
-> 2.56.1
->
->
+On Fri, Dec 11, 2026 at 04:19:05PM +0800, Kuan-Chung Chen wrote:
+> last_seq_ctrl has IEEE80211_NUM_TIDS + 1 entries, the last one is used
+> for non-QoS frame, but __sta_info_alloc() only initializes the first
+> IEEE80211_NUM_TIDS entries. As a result, a new station's first non-QoS
+> frame with seq_ctrl 0 and retry bit set is wrongly dropped as a
+> duplicate.
+> 
+> Initialize all entries of last_seq_ctrl in __sta_info_alloc().
+> 
+> Fixes: 9e26297a5645 ("mac80211: simplify RX PN/IV handling")
+> Signed-off-by: Kuan-Chung Chen <damon.chen@realtek.com>
+Reviewed-by: Stanislaw Gruszka <stf_xl@wp.pl>
+
+I would queue this to -wirless as good fix.
+
+Regards
+Stanislaw
+
+> ---
+>  net/mac80211/sta_info.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/net/mac80211/sta_info.c b/net/mac80211/sta_info.c
+> index 5c95ffee257d..bc885899536f 100644
+> --- a/net/mac80211/sta_info.c
+> +++ b/net/mac80211/sta_info.c
+> @@ -738,7 +738,7 @@ __sta_info_alloc(struct ieee80211_sub_if_data *sdata,
+>  		sta->airtime[i].aql_limit_high = local->aql_txq_limit_high[i];
+>  	}
+>  
+> -	for (i = 0; i < IEEE80211_NUM_TIDS; i++)
+> +	for (i = 0; i < IEEE80211_NUM_TIDS + 1; i++)
+>  		sta->last_seq_ctrl[i] = cpu_to_le16(USHRT_MAX);
+>  	for (i = 0; i < NUM_NL80211_BANDS; i++) {
+> -- 
+> 2.34.1
+> 
