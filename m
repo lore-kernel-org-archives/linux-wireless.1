@@ -1,64 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996218;
-	b=KgQfXv7pa9RuBkADbW9B45ybK0gmSkQyEbrynfxKz6YOKdJLNbPdXYHUKZIHrH2HXQD7
-	 Q//A1FU7ICiAL2dfhtU+pZaW80bhycWZ9QlJb/63SNnAu/8Q3huu29XJMmKqaFsd6qF5I
-	 V4/UbVuML4lGqy98B4aj55H4vSBbhzb6XsAH+4X2luOKSYN9Hhq+wro47UEyWJbDX6/PX
-	 iw2oT84cfkJHVH5+GE3RQlB2FTR3U9PlUzYoDsDQ/AexGirpX4RGvDfd1gh8N7aA2YS1V
-	 5ZSdX2UGlINNfponyPBr/VD8fPTDZxCZ4fiF6Rl/fm4fhPaRRfzgebc2flMF7yADLQw==
+	t=1796999191;
+	b=fsdTzqjsB9BBYkVCpHfOuLUKvEct4zHXH8xJnqK/yR2bm5EZROmhvJqJDOY+Jj6zwhIN
+	 EAHMmdNLYvdc8u7C+gSGc5yZy4BpRxIv5Zls2/+zKGXjDO/4zNDkqQB3Ro5Lp4i/209Ul
+	 IG3tO8AE2cOIiPM6i5r5SzU4XUfVMn9DddnsOMAyWr2TiqWn3vhOEObxr9GVDNYorkkMc
+	 Z1CzT+BfNQWm4UqKgbPgEoyP0xB0a6M0tZsfiLWeMvWf6B7KKb1ZU3U37B1kBMpFxQ6uw
+	 0iZJ4DqZwvOFlG9uxttPIfJV8UIpwVT9xbTp2jHAeKqKdVaocPH370kiuTHf9NW2oZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996218;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:
-	 Subject:Mime-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 X-Priority:Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:References:
-	 In-Reply-To:X-QQ-mid;
-	bh=VovGAjh5bckJs3WureR9sHI9KnTzxdNubA1seCqKblA=;
-	b=xiMOeDeguthBKeESk8j+80pHDp9angvnOPj6AZAlicMD6iG6p7z1nGNV5/X6dK13ZXqR
-	 l39XrHsdE2qy0wxKCoOPRbZm3ZKeD/6nC9K3oSl27ETgJC7XG9gppsVwBTR7HhXTvXyUz
-	 xgbViiXOua7nbBzOEQ0V50h8Lcw6Ta34Cx3tQ7QEJ9h/9DBQKn/gvpVDcyxqH2hYTd41C
-	 u2t010vj40FX/IRl6oultEZoLk1ljfjSUnmWngO0zhh3xdscpWHtdGxv654CtvUvyxukt
-	 gfD5E+5myv7kBMulyphjfYlnn0vo+R+GTw8jcC/lWxmBYXzRQ4YUUmpAOwrNR5HfNCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999191;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 Mail-Followup-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=p4gk05i0a2bzsLRhicpG4+A8sT1sIAFCR1QicAF5fj4=;
+	b=oTWCE5TqJcqED/c25kYmY77zfmL/HC7VCFHyqkwGEYDPL4JV55kSB7rh0jZ9xMlZm1fc
+	 ZYD9NdoU6t+hY1IL2v4zGSzI5Xq5R3v83d2sX5XUksJCCfMrwm8kHE02OdhhRFzjYwUZV
+	 9DnSHyQlflbJrbwxyLjcXKB8z0hfQyYLHoigpUhcvNySK1xAV5E6aJWlES6Dv5LF3uudm
+	 lwBNunCpbTrDZQU/ME/FmEZTWl/kwZCUCJ+1tZNBb/mhz7Hl38zKxAPv3UCx3htwFWxys
+	 qpbBaNwpiCUWH+dY0N0ySe+8H9YW0NI8W1VY4/qKxe8f3fq3MK3C/7t4W2LLv6VJsnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KLwgGF9c;
-	arc=none smtp.remote-ip=43.163.128.44
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT3E31nk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B5B606A31A;
-	Fri, 11 Dec 2026 13:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B5B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52622606A680;
+	Fri, 11 Dec 2026 14:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=KLwgGF9c
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796996208; bh=VovGAjh5bckJs3WureR9sHI9KnTzxdNubA1seCqKblA=;
-	h=From:To:Cc:Subject:Date:References:In-Reply-To;
-	b=KLwgGF9cGy9oFOg7PyUkT+fdYgA+MBXGaQKCZO8/44JD6GDpbxAI05HELM8MNZlHl
-	 D6IigNejtzHM8zjo1Lbl+Ri/4xmaHHND5JYmZkBmxe7N++AA9yycxsipRJfEy7kzUT
-	 VZu8w4fU6f5o0k1+GGlPYuSETIAg7XjzGFDSS/is=
-X-QQ-XMRINFO: Nq+8W0+stu50E5ovOQPFe/uTIoY9z4ygxA==
-X-QQ-XMAILINFO: N2nZekq4carkei3JzXm9cKjQjKKuLUqW6DQiKfyFwZ4E3x0A9yvIXAq4TosGax
-	 MwScOFhaW2XRSK+Z/0FL9B59lE5OLRL3tGbap9PvwCcs6Y77p0TzP7ImeiGkYl1NJitwp8TRYcBoo
-	 /pILaEMWw7oqtKixuuPPAlaVlkTe+lTm73TVAcG8IQwMpzg69+rhe1lhmjmG3DtNsOcW3s79efnC0
-	 ZOFVnI1qqGP4czFZJepJtCGqPLTHbVGSkOX6i/SS8ddZpnKh2KtqsZ5m5p+g35wwiMDjhACVDo2RT
-	 9KD+9ovHwsqDuHPRA6I8erO6X+Xstmr7L0TFDsBYoMlM5vxuK+XPOVijOD1AzLhBpp84DGITjBh1c
-	 PFwKf32z2M8x2D2nJRmnGlSEOGx5av9xYOPhkMAX+IgigYc2PklevdbdAKmV8VdCBPtdIn3VFKu/O
-	 kOJDt8KEf2BSLfVTQD/v4hNI9zI1ckeJUYwk+rKb4tAM+cBncNZM5DP8gIrctt3Z9ZljYJ0zPyrrd
-	 jvAjMLCc7GnRmaJhrhgA3MxcBeuW7KnqL/sDKPKSHUi9XxhxxsIZvbYI6oPOBeA7MlYfSra7eGIsK
-	 OP9/NWFcfLY7TBGmlpq36TLfy71Kkrdhg95QMXwbZWV5/AWvIMcqbSe6BT91vZUBw5HGQAvrfMPm2
-	 1MIQq5hGl605REWl3XgLXXlAV/yQHSTswiWnwnfs0QQ11mLkqD1sFXol4fqJcXi+WJcqW/sG+7tn3
-	 XLPjuTL/gj77fLdXYISZAaV7EJmrA6snO7moKgG3ny10nVtOsJNhilp2MAms2bKspQnIyxYRyTBF2
-	 8DZ2M7BuwPshKkj+3FVk4dH9eSYH0W/MRin96nWk6Ym74VFtw5NYatBfMzN4uqZwCDzDtf0dujkNf
-	 hwvm6XDdiY89rHyaIR5NQH97838XEE7il4FGWoJU4L7zPtjzHW6y2V7Y1t8ZQ7Xe/H2y2Wt0E372x
-	 7TzuEZhnoYpA+1nCwp9cvjTlb5mQWnP8QuQTzbDwxB0SwKcOt0WnZORaSqDFsYzQatb/clvB84IVE
-	 0P8s6M7qXTs0tPiSiSNZrW9ydfmKmcznEmSMdcYL35n7HyPX7VjafK7p6pA==
-From: "=?utf-8?B?VGlsdW1hWW9pa3Vh?=" <1156520991@qq.com>
-To: "=?utf-8?B?UGluZy1LZSBTaGlo?=" <pkshih@realtek.com>, "=?utf-8?B?bGludXgtd2lyZWxlc3M=?=" <linux-wireless@vger.kernel.org>
-Cc: "=?utf-8?B?cmVncmVzc2lvbnM=?=" <regressions@lists.linux.dev>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>
-Subject: RE: [REGRESSION] wifi: rtw89: RTL8852CE rate stuck at 6Mbps and firmware PS failure on 7.3.7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kT3E31nk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DAD71F0156E;
+	Fri, 11 Dec 2026 14:26:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796999190;
+	bh=p4gk05i0a2bzsLRhicpG4+A8sT1sIAFCR1QicAF5fj4=;
+	h=Date:From:To:Cc:Subject;
+	b=kT3E31nkY/VLYkqf5+KtSnkrLzsU5PkAndv2X+bFa3cD/Ycn4sPSS2/FV2/b8Twur
+	 aJiPlXPq9adCjjXP54D6RkmpPSujtGyhvweBS7/ON8+u1qnG65qpCJG1MwjNm0sTvM
+	 VEuu0bitqMXox6ax4bQQXSLc06ylPSekulnaT4dVB+aTxJ2a29iMwpcg8Ry/LW0ugu
+	 JuT58r+DQ2WOSFHWdy0edXHzFw7oSaNXq9/4gAZ3BJ47wT26mp4dO/qkSmhXWDiUTf
+	 2+GQinAhCu8JdGQ0hHCjt6YAg2K3zR/q3LxNPLW5VjnW8+b7UUrkTSS1x4vlEg4me9
+	 N8006jTV0EmXg==
+Date: Fri, 11 Dec 2026 14:26:25 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Simona Vetter <simona.vetter@ffwll.ch>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	DRI <dri-devel@lists.freedesktop.org>
+Cc: Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Sumit Semwal <sumits@kernel.org>,
+	Wireless <linux-wireless@vger.kernel.org>
+Subject: linux-next: manual merge of the drm-misc tree with the wireless-next
+ tree
+Message-ID: <axwIEZtd1EsXIPpF@sirena.org.uk>
+Mail-Followup-To: Simona Vetter <simona.vetter@ffwll.ch>,
+	Intel Graphics <intel-gfx@lists.freedesktop.org>,
+	DRI <dri-devel@lists.freedesktop.org>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Sumit Kumar <sumit.kumar@oss.qualcomm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Sumit Semwal <sumits@kernel.org>,
+	Wireless <linux-wireless@vger.kernel.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -67,46 +76,70 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
-Date: Fri, 11 Dec 2026 21:36:46 +0800
-X-Priority: 3
-Message-ID: <tencent_21EF069E25D68E23B8A93580C2F51AE53509@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-References: <tencent_362295FA19684BCF565EEF6EE0596F6D3C05@qq.com>
-	<27e63000d7bd4a3381a3b116268a3cc7@realtek.com>
-In-Reply-To: <27e63000d7bd4a3381a3b116268a3cc7@realtek.com>
-X-QQ-mid: xmsezc52-1t1796996206tcsznfoz7
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3eg5egQkNDb+6Uv+"
+Content-Disposition: inline
 
-U3ViamVjdDrCoFJlOiBbUkVHUkVTU0lPTl0gd2lmaTogcnR3ODk6IFJUTDg4NTJDRSByYXRl
-IHN0dWNrIGF0IDYgTWJpdC9zIGFuZCBmaXJtd2FyZSBmYWlscyB0byBsZWF2ZSBQUyBtb2Rl
-IG9uIDcuMy43CgpIaSBQaW5nLUtlLAoKVGhhbmtzIGZvciB0aGUgcXVpY2sgZGlhZ25vc2lz
-LiBUaGF0IGV4cGxhaW5zIGl0IOKAlCBJJ2xsIHdhaXQgZm9yCnYwLjI3LjEzOC4zIHRvIGxh
-bmQgaW4gbGludXgtZmlybXdhcmUgYW5kIHRoZW4gcmUtdGVzdCBvbiA3LjMuNy4KCkknbGwg
-Zm9sbG93IHVwIG9uIHRoaXMgdGhyZWFkIGlmIEkgc3RpbGwgc2VlIHRoZSBpc3N1ZSBhZnRl
-ciB1cGRhdGluZy4KClRoYW5rcywKVGlsdW1hIFlvaWt1YQoKCgoKCuWOn+Wni+mCruS7tgrl
-j5Hku7bkurrvvJpQaW5nLUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNvbT4K5Y+R5Lu25pe2
-6Ze077yaMjAyNuW5tDEy5pyIMTHml6UgMDg6MjkK5pS25Lu25Lq677yaVGlsdW1hWW9pa3Vh
-IDwxMTU2NTIwOTkxQHFxLmNvbT4sIGxpbnV4LXdpcmVsZXNzIDxsaW51eC13aXJlbGVzc0B2
-Z2VyLmtlcm5lbC5vcmc+CuaKhOmAge+8mnJlZ3Jlc3Npb25zIDxyZWdyZXNzaW9uc0BsaXN0
-cy5saW51eC5kZXY+LCBsaW51eC1rZXJuZWwgPGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v
-cmc+CuS4u+mimO+8mlJFOiBbUkVHUkVTU0lPTl0gd2lmaTogcnR3ODk6IFJUTDg4NTJDRSBy
-YXRlIHN0dWNrIGF0IDZNYnBzIGFuZCBmaXJtd2FyZSBQUyBmYWlsdXJlIG9uIDcuMy43CgoK
-VGlsdW1hWW9pa3VhwqA8MTE1NjUyMDk5MUBxcS5jb20+wqB3cm90ZToKPsKgW8KgODQ1LjAw
-NTc1MF3CoHJ0dzg5Xzg4NTJjZcKgMDAwMDo2MjowMC4wOsKgU0VSwqBjYXRjaGVzwqBlcnJv
-cjrCoDB4NDAwMAo+wqBbwqA4NDUuMTAzNDA1XcKgcnR3ODlfODg1MmNlwqAwMDAwOjYyOjAw
-LjA6wqBmaXJtd2FyZcKgZmFpbGVkwqB0b8KgYWNrwqBmb3LCoGxlYXZpbmfCoHBzwqBtb2Rl
-Cj7CoFvCoDg0NS4xMDM0MDhdwqBydHc4OV84ODUyY2XCoDAwMDA6NjI6MDAuMDrCoFNFUsKg
-Y2F0Y2hlc8KgZXJyb3I6wqAweDQwMDAKPsKgW8KgODQ1LjEyMDQzNl3CoHJ0dzg5Xzg4NTJj
-ZcKgMDAwMDo2MjowMC4wOsKgYzJowqByZWfCoHRpbWVvdXQKPsKgW8KgODQ1LjE3OTEwN13C
-oHJ0dzg5Xzg4NTJjZcKgMDAwMDo2MjowMC4wOsKgcnR3ODk6wqBmYWlsZWTCoHRvwqBsZWF2
-ZcKgbHBzwqBzdGF0ZQoKScKgdGhpbmvCoHRoZcKgY2F1c2XCoGlzwqBmaXJtd2FyZcKgdjAu
-MjcuMTM4LjEuwqBUaGXCoG5ld8KgZmlybXdhcmXCoHYwLjI3LjEzOC4zwqAKaXPCoFsxXS7C
-oEnCoHdpbGzCoHNlbmTCoGl0wqB0b8KgbGludXgtZmlybXdhcmXCoHNvb24uCgpbMV3CoGh0
-dHBzOi8vbG9yZS5rZXJuZWwub3JnL2xpbnV4LXdpcmVsZXNzLzZhZDVhMmNlZWIyODQxMTE4
-MThhZjZjMTY2ZDQ2NGViQHJlYWx0ZWsuY29tLwoKUGluZy1LZQoKCgoKCg==
 
+--3eg5egQkNDb+6Uv+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+Hi all,
+
+Today's linux-next merge of the drm-misc tree got a conflict in:
+
+  .mailmap
+
+between commit:
+
+  fdab2deb2cfa2 ("mailmap: add entry for Sumit Kumar")
+
+=66rom the wireless-next tree and commit:
+
+  f387ae927d9d8 ("mailmap: Update Sumit Semwal's email address")
+
+=66rom the drm-misc tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc .mailmap
+index b66378dc8080b,8695813114cae..0000000000000
+--- a/.mailmap
++++ b/.mailmap
+@@@ -970,8 -915,8 +970,9 @@@ Sudarshan Rajagopalan <quic_sudaraja@qu
+  Sudeep Holla <sudeep.holla@kernel.org> Sudeep KarkadaNagesha <sudeep.kark=
+adanagesha@arm.com>
+  Sudeep Holla <sudeep.holla@kernel.org> <sudeep.holla@arm.com>
+  Sumit Garg <sumit.garg@kernel.org> <sumit.garg@linaro.org>
+ +Sumit Kumar <sumit.kumar@oss.qualcomm.com> <quic_sumk@quicinc.com>
+- Sumit Semwal <sumit.semwal@ti.com>
++ Sumit Semwal <sumits@kernel.org> <sumit.semwal@linaro.org>
++ Sumit Semwal <sumits@kernel.org> <sumit.semwal@ti.com>
+  Surabhi Vishnoi <quic_svishnoi@quicinc.com> <svishnoi@codeaurora.org>
+  Sven Eckelmann <sven@narfation.org> <seckelmann@datto.com>
+  Sven Eckelmann <sven@narfation.org> <sven.eckelmann@gmx.de>
+
+--3eg5egQkNDb+6Uv+
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmscCBAACgkQJNaLcl1U
+h9DokQf/YjIrE96MNJKAslTHN7KCTz4Jm54KRol6aoT8uvbCCcbd9hZdxiweZPKf
+LlKA8AY2/oyhMxdXhfjS9L5lf9QS+HQl+XcqwAXv70JlN0uHvu7/Wi0W5YJ230+G
+CFRThU/uwO2HevODhB6hTSRCSYWTL1vGq0bh5ilFoJ4+aI9L1apQwbArZftjrEYK
+cjHsVYPLZG/P+vYyUe6ACXv3sKsOH3XAsHm+f4x+yjEPhwX4SkBQoAg+VNYBoKVm
+wPSlAadzEC9S0gqXM+P3EmIcSJwPzaNo7/Y3h0W3iK46E4jTCt8whBW8UI3C3/91
+yC4uS4aJJgH5wGty5J2kzveUMM83ww==
+=jyt9
+-----END PGP SIGNATURE-----
+
+--3eg5egQkNDb+6Uv+--
