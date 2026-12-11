@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953817;
-	b=zijAYZt/a34Bf9U4X9vkCRRRbpfbgJw2wjrkufpf1CLkouYutvLNJuxa5uBgF50S+WPX
-	 U/apUSGr9TFzHkAIrcvDXJIOIVsuTkZuHRd7tFK4JEKLGMtGG2lDhl0pg6obfHgqDDmRu
-	 Ya9drzg6Hz+E2Vb0K7066VUS5sJZCr0zJCHP+jRcTZ/nwqhuJuwtLOHsQ2I96RdpuFoxC
-	 Gxj8HEcYE3jYOxoVVSJuLiuuS2Cb8cDOKyumI707ERSclF0jQJJAi654mP2kN17PCjkyC
-	 dwJYJ3h2RR/Fh2+N/2W5U6CbrZ0SqK+ssp/m2ug87MHGR8RCJabECUeoUVEPcy3lwpQ==
+	t=1796953812;
+	b=Fa36I3lNf5uyo3wOFSCrUVdA7/+zfVZEqgHIp9Fi8DTidJuAnbw8v/88yvtYtO7IHLUd
+	 A3fmQHMy5od2l/ptjK/Cbfbz1tTfUKA0Q6CUOm9mwWUYKnkHcl/7p4h30JTLu7q6aKxaU
+	 +AcVbXUWUq81D4CrVq4aiKFukIfKXfLNt5AAfcREHPqvkBf1E0m+L/5O0I0c3BF5uEJLM
+	 z7wpZ9NpFjAoO4YfGfhn2zUCNoMRreiis9tkwZuIHvw0NVWDTK06O6VRQgjIiNioOdvXn
+	 4JSDpsfLr1Pm5a7crW5swofEEtu6BKccUYHwL/bVOOzOV/Oxb2SiI8J5GM+tsj+jJPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953812;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DE1C2mo+NtbKJm9ioteURhteA8nKe+0iyLzhy/BJYiA=;
-	b=RNqamz2n0XyxHYEcOt2TjcapykkL1JreaHdSEoh8Yn6J3milcT0uLgmyh2O5CZc6di8W
-	 Jpe+W4TzEktGKiEtYtSjJVEz7YxmZ2XZ8wuIRLNuG1KbIYq4oc0fi8i+BQJMDS+gnpEm+
-	 +gh2H6YHWpAJRnIZ8F/t/3nsr5X9yLPO0OKKJy8W5pp9w8bPQozAe26wGyBW/tFhyeR7Q
-	 DeTl23quQemvDEGnFwJTKv2OQxKygyeKfCLkrXTMrc4UsTx1SWzffHk9bC+6Lwbq/Xt38
-	 GHlJP0HZUxyl6d76iFOxfmUvH1Y4Y3Gxf2oJvCAuPrZE9ZYCcuyz3FbuWLBpH8GhP5Q==
+	bh=rGdtAUYNrlqAQcuPirVSJ0tEgkvFui7+57Y+1Lsv0Hw=;
+	b=oSm6VpJkuzsBJnGmFZF1XErJxxph5FOY1jK0tPC6qtHcvpW04FTusOiurmsbac+y87aA
+	 aanEwItuvYs4HvkrYn+6k46dXyas4JHSlkY2vsVkrhNluRurmYVP1Ad2GBZopzmVsxTlH
+	 YTn2fLFxY0gmxygEg3sR0seou5CP2VoWUnlALjs5owaBmaprcej7PG557Ysws7qu9MrCr
+	 yOE2dgnyYq3JabQQD0i3ns6HjeC6xz3Zu+k/y6AQ2l0X/lIAE9IcDtMEdGIyfwG8EOmu2
+	 FV7eQfTyvPqHhOqBfDP5iwXy+bt5cPK2aMSFvZFcsNJ/Wd/jnGdNZxFxmbMR2kxgQZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRvXvp3w;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8dJwdJb;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24A62606A327
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 01:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24A62606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C66B606A31D
+	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 01:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C66B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MRvXvp3w
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38431138772so293125eec.1
-        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 17:50:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g8dJwdJb
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38431138772so293017eec.1
+        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 17:50:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953816; x=1797558616; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796953811; x=1797558611; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DE1C2mo+NtbKJm9ioteURhteA8nKe+0iyLzhy/BJYiA=;
-        b=MRvXvp3wHro2dNYVfMlznfMRP0hqSLSfWwvMikcU+/jw60o1yZpM5T9m7OTSOTGYYr
-         3GVt3QRu0pmZpoSP90qMhZcr7f7OtaZPyrz5VINQ9cV1SEJSgshqSxmDYqz/xg44+gAh
-         /aOIrpbSTGC6nVJcx639x3PK9K4jf+XA8PXGcYYZhqSIXCwnqG2MPm4h0dfTy2ciX2Om
-         ilw6SwElJgrg82xbtIYyC/pUNR9uzhhBcbsc0uWV082849QMsiAvt4+AKb3x5LCxiM/o
-         cGDw1qR+gqRilsZKpl4lgi61dnvZHqOPsw+7sgN7jxDU6tCmLQpOgyYUcWgfZO9s0LrJ
-         CIrQ==
+        bh=rGdtAUYNrlqAQcuPirVSJ0tEgkvFui7+57Y+1Lsv0Hw=;
+        b=g8dJwdJbEDFKzsYs049qrLe9C1FYFGXp34y6W22C9s68l6qYSGjNxQXIMSE1rLIUr4
+         zssa96Er/MFjmjKYivPQMiItiTzvzwq04JA+czagzQf0EQ9QFBhhGv3Az0ib+LlLU2lL
+         PoT9TUk8E14945lIiaIZVUuAB//02iVUrLbwZFVqtedW1JJQ8t4208Y7U4OR8HPExDLn
+         ANNQ/ZYud80/gIzrv7NkWBPTjz1whVHynLuxpxT27Ktrm/FuxvD6EJNCtY1dCkgqamAv
+         3RpwqLeZC+erLCzgAn4NySihRNGC6jGqtsVUG3hMZGY69CU2R1nJWfJtgmp0SopAHw02
+         gDIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953816; x=1797558616;
+        d=1e100.net; s=20260707; t=1796953811; x=1797558611;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DE1C2mo+NtbKJm9ioteURhteA8nKe+0iyLzhy/BJYiA=;
-        b=msUzYwCJAd+uss6imB266ydpkw1S4bu87LE28dTO33ehPnhpsm03W+R8+IKaezMihG
-         FSohuG+CN0aagEXZiUOxAfWWW3iFnYtuEOkqQ25/kXpDsL8lTUyTCgGVc1zWiKwf41TO
-         ksYgnJqgpci0HPfCzMWwN4igHIEjr/ShWz1e4i0VyHVdoj5tx/9WqaVCu3GySQRixYW7
-         /4nrw9D8PrmjBIyus6P9dEgh9x8MZMo9eowVv992/FAFT3SLQR+lMpznXY26tzAE+wve
-         uhQVp8hPuBgQ6pVN26p8nvDqoXwuPf3sSst/QekFtTk7L4c66YGy4vIJ7opuu2Cwe7yB
-         5JjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEbn/nUFBbJzHBKpHun45Gj1QzEjlX6gpSvk6PK5PlTRQ+Jqiun+KZo1VseCGXJOyACrIEL7VzkY/s7ZS4pbQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZ5xiPz1k3qkALwmD4vNMg8/ShM3Vojdv3OBWaHd4Yqpnle/6v
-	qYuoAByHfhXD2WmpoXC/ZF/0lnnRblbOtIAhdx+IgoSQBoRDI4pIPcxL
-X-Gm-Gg: AZFdTZc4IAbsf4DLrOoJ+4w46AZPin85e3xR0tU8zcrHitTUlFLbZ3+PuOTygE/K3BM
-	l8lr6kuST2vWw7F6NBBYKfxb8aYPOnoSfMpL2Wnn2cW/WTMoWo/UK96l9V7J04K0IodNqwV3DDB
-	2vcgUecQM3uiDrSLU6e5ckDreWdIIkd5AOmg+KDAGIDVnnFl6OejJ1qNRg4VbhIEoqZAsgmSc/w
-	ayoLMGn80kaiq5gGe9MHTHrAdViFHEWDgcO2JOezS0xA9C5cNmJokGoTWe6CSl3J2Q561j6jF8F
-	ZQlRG7ISNq5zlif+4ZHPiq2olAP0gJrUM+ZleuZ8zBCGSZ77ygGZ3ISG8D1dnTzsXsxZOlIhh81
-	sEhm7ZriLtqF8p16KfoameqC09R0a27TzYXG/SGZIHhV7D1vSdhL45NEuVgP4/4VTO6/hMK+rGs
-	XWXLit66BVcDveaOv7Wwnn0AtvI/UJS1dDTP72Co9EHT0dyUkPgZnzRMX9W155gHBbIX9aayuEq
-	KHtwqN0T9T1eIt238Ach7E/g+6AzGRpjAtf9HTWEcSZXx8wH6nwqHThgJH2dFRRPzv3Z7d+yWD9
-	SCvbrKYojjpF4lPwiAUzzEf77fV8ZP4P2LMv
-X-Received: by 2002:a05:7300:4306:b0:386:319b:fb0f with SMTP id 5a478bee46e88-389e36af8aemr1095704eec.38.1796953816176;
-        Thu, 10 Dec 2026 17:50:16 -0800 (PST)
+        bh=rGdtAUYNrlqAQcuPirVSJ0tEgkvFui7+57Y+1Lsv0Hw=;
+        b=cPhdHiy+0RfiZ6eoj3CsL6j91GqWTJKdKjawxzDvn+zJhk6jXk01CjWHB3bfEy/QpG
+         il6tz1s/rToZfqu6N/km11Zfp9+nOR+XokIOpS7mxst5BFILueg014JleBh1x7legGgu
+         YRSy0uUIduZ6Xt5JyjvAy5fuxLLJGkOQ7W12M8MRUFzxyiLNWXyV4oT7a2exjcLqcNE+
+         dpd9HeqXvrQoYRHNypLCqAlxZvoSG6hRfpnABK2zBi9f0eukkj1Lo0Ea3uuYpiZf186Z
+         pekyA/8HhqYw8zfm2qouyNtDNP4Vmt88tPaLRmeiRTBm26ydQV2uxtWvZ4SlqXMeM5Zg
+         OH8w==
+X-Forwarded-Encrypted: i=1; AL+hErEJP2+GlPDxzbd1UlwaLzUco0vR9AYfytoELOinitxHl/oUo1ubhjKMONn0OS8PBmjOsf/tFkAbFiI8+pwrmA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHlNHVcRyYYtFkU/8qOHyX7fTWIfgA/ZQ3uJROxsgyrdOehUteE
+	3dWa3/WSzbXiv5q8Fp5/m3xtxpD5mvj81w9KOyD1DnEyz39NTOiM6bCkVXMTyw==
+X-Gm-Gg: AZFdTZcWh1nJ84UB+IJnIlYX4y+zmxtHDnjXu9xpmXZA3z7Ft3fwi+4h2Efbrk1DQB6
+	bQHBYGIKnpKPrl8L0ye+B4oL0p1JqkJvvrF5jeG8SbmqkWtPFcf2uXs8Quk7CFCqXS7bmCIcmA6
+	gtkexGJmtzawjiQqnDRzxi3EGDOjKHY5Idp1ChFWoTbZrhgvQRoyuKGyHHNxbWhB/LcHDQCojwo
+	AXYEWRaijh2ZTq7sRx6MKW8CWwOkBi8+fBWy29McaHNAwEreKnSvgkpQfwa7LCe2nCu2v5Ja4HL
+	USIPXjgUo9Sapj4kHQgbdGRmvmuQq4k9+395uswt16EOvpUU0lRJkkweoZGzrZVoI7xSKjVdVpd
+	Fv2FlO77923qX73ZrqotuD1bBrkxHbGtYm4pc+GpE9CJQoI1zaOHi9WS5c11mvlPQTAEMFJNnKW
+	XMPvvA7aYTr8r8gAaUI1M9wSaFWMTJ3FSDYIMnxSpx7icM8K/6wRcSW+nAugXT+mh2z7zzj3Tw6
+	Vs6artg0ectXF5fVjefNkALKiKGY5ssF5cseWiDrzvJgEhYfHw4QnmZITajkDd5PxmcRK3Pb5+C
+	J4wrgDm7eB+qp4eIsxpKKZuDCimEztbZgEoF
+X-Received: by 2002:a05:7300:5346:b0:389:cc12:c59b with SMTP id 5a478bee46e88-389e3652b89mr1153088eec.24.1796953810570;
+        Thu, 10 Dec 2026 17:50:10 -0800 (PST)
 Received: from yyh-VMware20-1.lan ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77f1be4sm389445eec.27.2026.12.10.17.50.13
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77b8d7bsm393213eec.23.2026.12.10.17.50.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:50:15 -0800 (PST)
+        Thu, 10 Dec 2026 17:50:10 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -86,9 +86,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-wireless@vger.kernel.org,
 	linux-mediatek@lists.infradead.org,
 	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: mt76: mt7996: bound short firmware log events before parsing
-Date: Thu, 10 Dec 2026 17:50:11 -0800
-Message-ID: <20261211015011.2959371-1-yyh94306@gmail.com>
+Subject: [PATCH wireless] wifi: mt76: mt7915: validate bandwidth before shift loop in fixed_rate
+Date: Thu, 10 Dec 2026 17:50:05 -0800
+Message-ID: <20261211015005.2959184-1-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -101,71 +101,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt7996_mcu_rx_log_message() only validates sizeof(*rxd) + 4 + sizeof(*tlv)
-for unified firmware log events, then advances four more bytes past the
-TLV header when computing data and len. A truncated event between those
-two lengths yields a negative len passed to %.*s and
-mt7996_debugfs_rx_log(). Likewise, mt7996_debugfs_rx_log() reads a 4-byte
-magic without checking len >= sizeof(u32), and fragmented skbs can leave
-header or log bytes outside the linear area.
+mt7915_sta_fixed_rate_set() parses phy.bw with %hhu and loops
+`for (i = 0; i <= phy.bw; i++)` with a u8 loop counter `i`. Passing 255
+wraps `i` infinitely, and any value above CMD_CBW_160MHZ (3) shifts `gi`
+and `he_ltf` past their valid bit widths.
 
-Linearize the log event skb once with skb_linearize(), validate the full
-4-byte post-TLV offset, and check len < (int)sizeof(u32) before reading
-FW_BIN_LOG_MAGIC.
+Read the complete bandwidth token into a full-line buffer (%99s, so an
+overlong token cannot be split into the next conversion), validate it
+with kstrtouint() against CMD_CBW_160MHZ, and return -EINVAL on invalid
+values while preserving the existing incomplete-input RATE_PARAM_AUTO
+behavior.
 
-Fixes: 98686cd21624 ("wifi: mt76: mt7996: add driver for MediaTek Wi-Fi 7 (802.11be) devices")
+Fixes: 9a93364d6595 ("mt76: mt7915: rework debugfs fixed-rate knob")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c | 2 +-
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.c     | 8 ++++++--
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c b/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c
-index a39ceba..3019726 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/debugfs.c
-@@ -1036,7 +1036,7 @@ void mt7996_debugfs_rx_fw_monitor(struct mt7996_dev *dev, const void *data, int
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c b/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c
+index 14a800b..90a83bd 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/debugfs.c
+@@ -1376,9 +1376,9 @@ static ssize_t mt7915_sta_fixed_rate_set(struct file *file,
+ 	struct mt7915_dev *dev = msta->vif->phy->dev;
+ 	struct ieee80211_vif *vif;
+ 	struct sta_phy phy = {};
+-	char buf[100];
++	char buf[100], bw_str[sizeof(buf)];
+ 	int ret;
+-	u32 field;
++	u32 field, bw;
+ 	u8 i, gi, he_ltf;
  
- bool mt7996_debugfs_rx_log(struct mt7996_dev *dev, const void *data, int len)
- {
--	if (get_unaligned_le32(data) != FW_BIN_LOG_MAGIC)
-+	if (len < (int)sizeof(u32) || get_unaligned_le32(data) != FW_BIN_LOG_MAGIC)
- 		return false;
- 
- 	if (dev->relay_fwlog)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-index 73d107d..a934428 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-@@ -682,21 +682,25 @@ static void
- mt7996_mcu_rx_log_message(struct mt7996_dev *dev, struct sk_buff *skb)
- {
- #define UNI_EVENT_FW_LOG_FORMAT 0
--	struct mt7996_mcu_rxd *rxd = (struct mt7996_mcu_rxd *)skb->data;
-+	struct mt7996_mcu_rxd *rxd;
- 	const char *data, *type;
- 	struct tlv *tlv;
- 	int len;
- 
-+	if (skb_linearize(skb))
-+		return;
-+
- 	if (skb->len < sizeof(*rxd))
- 		return;
- 
-+	rxd = (struct mt7996_mcu_rxd *)skb->data;
- 	if (!(rxd->option & MCU_UNI_CMD_EVENT)) {
- 		data = (char *)&rxd[1];
- 		len = skb->len - sizeof(*rxd);
+ 	if (count >= sizeof(buf))
+@@ -1401,8 +1401,8 @@ static ssize_t mt7915_sta_fixed_rate_set(struct file *file,
+ 	 * stbc - off: 0, on: 1
+ 	 * he_ltf - 1xltf: 0, 2xltf: 1, 4xltf: 2
+ 	 */
+-	if (sscanf(buf, "%hhu %hhu %hhu %hhu %hhu %hhu %hhu %hhu",
+-		   &phy.type, &phy.bw, &phy.nss, &phy.mcs, &gi,
++	if (sscanf(buf, "%hhu %99s %hhu %hhu %hhu %hhu %hhu %hhu",
++		   &phy.type, bw_str, &phy.nss, &phy.mcs, &gi,
+ 		   &phy.ldpc, &phy.stbc, &he_ltf) != 8) {
+ 		dev_warn(dev->mt76.dev,
+ 			 "format: Mode BW NSS MCS (HE)GI LDPC STBC HE_LTF\n");
+@@ -1410,6 +1410,10 @@ static ssize_t mt7915_sta_fixed_rate_set(struct file *file,
  		goto out;
  	}
  
--	if (skb->len < sizeof(*rxd) + 4 + sizeof(*tlv))
-+	if (skb->len < sizeof(*rxd) + 4 + sizeof(*tlv) + 4)
- 		return;
- 
- 	tlv = (struct tlv *)((char *)&rxd[1] + 4);
++	if (kstrtouint(bw_str, 10, &bw) || bw > CMD_CBW_160MHZ)
++		return -EINVAL;
++
++	phy.bw = bw;
+ 	phy.ldpc = (phy.bw || phy.ldpc) * GENMASK(2, 0);
+ 	for (i = 0; i <= phy.bw; i++) {
+ 		phy.sgi |= gi << (i << sta->deflink.he_cap.has_he);
 -- 
 2.43.0
 
