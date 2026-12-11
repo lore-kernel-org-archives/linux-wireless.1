@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953867;
-	b=FRT+I99L3Tqp3BHD+nTMK7E85Yl7Melmatfjs+WE8LiEYTxmAt88Rz6rv1PqlBru4w4m
-	 BfM0rfXHf05mB9tiAnIb24WcJl76X4l9PgKTeOfxCt7VMsVVL0JibLpZyQISv/B5mhxGh
-	 bye4BBEDlYjcL6fdx0jug5zRxnj9VSu1rNHgZ6cJkqhbmtRUfkV9IQpcha6RyYO2JlDUv
-	 B4XlSr2PDqJJ2X+i+mr+KsUW6GU+IBFiFhdODndyVaH5n1R8L3ODf2yTnKd0kHkYQPhGB
-	 TbX9jO45J4lKxw3OjPtMHI7tOJhHnEdnVOaKEJGN3tM3DOYcta/vHaBHXDrLq4Smdrw==
+	t=1796953870;
+	b=oLlQIXO1gEBoYD/Vg77Axk1glKK4qYyBCe81unQR/zcFM8oIU+oSjf1hfjJVlrZd8WV0
+	 WYOjDyUsPNEm0tjUy1q+KNY7UsRvJ3G/NVWC2RnZ+2vUhtnAMBc38Vco2QXF1NmMfgILe
+	 yQ9NIjQk9LG+xF3QkkW6QTeAgy3RZDTRgMzmFTjKAhMo46ksxuT2Op+0xwYR/JtDvDsMm
+	 R3y0DAInc3z/g6J0sgAaAqH45akQfifr0ma9ylM0IGh4LzL189+DohvkAJ1x3rA5xJV73
+	 wbHj6m6Rv65AJB80kYNzHBPOBDZKZxUZ7KE14CWdCc8n8YzpvcihI7I/kMcGKdyOfvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953870;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Q+cs9+v1xCQqwLPeiw+DVe+B0pRRNJinkCMgg3Tlujg=;
-	b=Qo8wih0sfDqZDqU7XVty/KwAaf1+mBg0tL56Fy+11pfzUNJzvwZhlz4+wBUlinQ5kY6m
-	 IT9EpYT936PgnTADm334tWBu1aiVKY9y36+0tIOIwgoNSfmgMgAMGSC+NC9uYH5eIr5Q3
-	 w1eylVBbyZ+N33/s9lzFj/iADJZUtsQUNA+5uFR/Dmv5Upo4HzA8wjKDvEcPq9HU7PGUU
-	 aGamjHt56plGsRDR/Pty1Itvew0B0TZg38q4nhSrdwp2usyZoXBJV18hfTUReng4cyHV0
-	 wCymiK1pYfXCdElnJZ3igUPC0dIV4APnXunm1NZY23D2sL7O4znu6dBvuQ/MpHgy0Ng==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EKSVkRxjFzV+QdADalSPdnrbxxC7IbRevR+UCFk3D88=;
+	b=ECwYRUUnofheOEj2Dt0os+cNCbT/X83A+EN1wQlRooA3sSPhbZ3opdgv7sgJF5P0jq91
+	 q0p+BH4j2+rxAw5ImXx431lcQGH+b8+dzfkK0RUuGRHlO0J0r+wGBj31ZufBijyZW9VwT
+	 bRKTD39WgfO1nIBwlMr6c5n2M1jDmg0Wne+aN6I7S0b3xN6A1uJ4SgErhDT+stwSjkthv
+	 eSqsi7nCoPYyE2OArB57KFi3vvt0PQC/xZagbztrYCuDVAgmtxeE1JbamjJIMNUA3fgrS
+	 wfzNHgJ4aHiR/PzoB6wMEHhq47G2WU9gEr1YthubOtNiYpYwyemKrP3Xg8qSyg4RDbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQfsgzXY;
-	arc=none smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kp6Y5Tf1;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08757606A31A
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 01:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08757606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98D02606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 01:51:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98D02606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sQfsgzXY
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ffcf1681so631134c88.1
-        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 17:51:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kp6Y5Tf1
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38190551625so551055eec.1
+        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 17:51:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953866; x=1797558666; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q+cs9+v1xCQqwLPeiw+DVe+B0pRRNJinkCMgg3Tlujg=;
-        b=sQfsgzXY8XpzHb5WdIdAb6UxhfMNu7lnbpvqzg3PpNPw3MZmeu4oBrXvqkMRyuNT05
-         zxoVRdJmBfYaCqwz9R2wxhDmQwOQYEqcjbq8bd3rGqRvWCowL30IMbImnSVK5wKfjH5w
-         ec0wvWvyCeZu0zRK1LDFwtPLD+XHIaWdVTwI6xLIep151Fr5GD0sTUhLlkIRpL4LpBTK
-         dwCt9DMpOureE1d1IjAxbjSbHU0hMQUtMp8rrBH5bgIVuSplQKKy4N8HuafrCdU40JrL
-         b5C43KeOX5Z2ttvEu8F5IiRw9SufCh83gEhhXmI61HyXnq1YO/p1+wbXHJg4h1NmI870
-         2xMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953866; x=1797558666;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796953869; x=1797558669; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Q+cs9+v1xCQqwLPeiw+DVe+B0pRRNJinkCMgg3Tlujg=;
-        b=gZ7DVcGlFGp2MmUb6BtsP4tkl5a5Cy2wB6iUEp0iS1WIdumrdc1xpDrW+aq0yaJG0t
-         l8QhrOKAXQDTuctm1SL3x/PVYjLNzHaDlFljL7PpO5u92aFGbK4CgvlqTjLfqrDReDVO
-         ReQom3at/eYFd9Afum/j2mfwShbwSfKwPH5Uen4qK7wCVdWwoCJF3+LvSBrMq4KzvLVX
-         CB82JLwZVWllxdTcagJ1chJG2l1MFNSitrouxjA8DklbVPyAApbzF3mgg2cuGHLo/lFW
-         HG9C/qYNokO1vQkq7leqzs51M6QoSgALtLpktutrTYT0f2CDp907w5AaeQu6u907INcU
-         jBZg==
-X-Forwarded-Encrypted: i=1; AL+hErEiM3oeRk3SUrvj4o1IEZ7/D53EzbbNgEaxwqsbyupasbriwsaW2IKWUhP8M5d7lgRM6XUN0p7yi7fB8BbWsg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OLH8QjUMi+XOMvdVw53Y0+E+pR2sYh9khdWkE8mb6yK5sd/bi
-	2RjnUEc9+xGx9SIkTfLSIjy5VLj7k6SFgu8t6ysqE0eGICf4tMrUzVxAOGntGg==
-X-Gm-Gg: AZFdTZdfo/BcMfaD3Ani/5fIiT0K2R59qNJehJbPqYOCjEIIlV6MhPIvc6hnvsHtpii
-	rtiBgsLQxF1ujPmfpO6RGT8zfdKio6vRW0Lrhszaq2XdVVa5ZrhfnQaJeW5lZPjkjl+Kzt4Gpzz
-	PvcyKuSu19NK1/OmdRpFeZnuvJMjBcEC4pU13sp67Z01EAdh4rTCdzhSxWJsATkAxG55Gbo6iLv
-	TSReIgUaBv0ENwm/RfkmnBAjzeo0s0PrpOPINBwGSRdULfHw8QBOR7ctLiDhlYRgElYkiNVZJsw
-	qoxKmpNLEAnByvoW/iOvQaVWTTCSCPRlRuyH57G/yPnpokEn9akf2VyWX9KMuO+Sl2niQNwQvON
-	3WhuOyPeynecsAJUVzALGs47Uh1VP109Z/fVMlVcY6dDAHBAhvmuO8H7oUCA3e+9UB5Y+s0ObEF
-	gtSUFlms9wrv/s5SF7YCRCpJJxuef9Ho6i698ZPXdXydhx5wZIm3EKCROKYJwm9sQX3sywpGWmm
-	qNA4wpqUeTdvMWdjcL8O4Hvxi/11f1ibr6FeVVc4ReY3lBkq6AMXplAo+jT4oYZNzSRsyICiK+N
-	GDx+kLLwF57z+yvAymrH0xXanPeWkCpGxlk7Fw==
-X-Received: by 2002:a05:7023:cca:10b0:1b5:1c22:6fea with SMTP id a92af1059eb24-1b614c20d8fmr1098413c88.0.1796953866167;
-        Thu, 10 Dec 2026 17:51:06 -0800 (PST)
+        bh=EKSVkRxjFzV+QdADalSPdnrbxxC7IbRevR+UCFk3D88=;
+        b=Kp6Y5Tf1dvvuJAbqoK76KpXhUQSavAMI8zM/HsOr0W4vv5Y3EnwRSeF/bBTHIgLNUE
+         OZl5fY1+5St/g93kmFxA5CvlQMLpvrYmZmccD1zfrncFjkS2oNZWZ6F2ggTk2nbWfr+e
+         blOw/bW2b1i3UaEuRcEZszVy38Aj/7n/TySvk2rJzkwKY6rMkyumDxb3jDLH7GGPqyLJ
+         KNWD52eMDDDSRJ89eJZEW/lbCMA3yzwfvaVlK3NydDAZ9Z4535DqOtv0c0ddwWthx78g
+         zx4tqcBF1KeaQSPXqP07CEotocI+JQDMk95N5qCKPWIdd7R1vlwvZQZbzO43KOdceiKR
+         eb1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796953869; x=1797558669;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EKSVkRxjFzV+QdADalSPdnrbxxC7IbRevR+UCFk3D88=;
+        b=BMEGcSbW97DlfOM+hE3y4cB4c5dR3zUeM8XkUsE1ETSfbuWTwkeC9+gJPuaioVRY5g
+         l4FBVH6kxn46csjNzkcis2mR66ZG2gBHYquFQrlJtyQ1UIHi91Ruql4QLsBwhDymOO4r
+         foaD+KA/nCxiDE5i9I9PEuzGckCHkMPKMG2dMGj/yFYuATWqfnh/HOzsU2zV7j+Tj4Ej
+         TdMC+Ss9ZUrUzNyU3NlpgtY9sf/WoiBGi2iJw/2x6/h8285kvOhKOLiYRcGCyjvonipd
+         R1cXVFMuxVGBYh4y343YCndEPBzhvB2EF2wYeKCPWTXnFbUzEvZT/1LRL5ptN0CbMx/P
+         wdsg==
+X-Forwarded-Encrypted: i=1; AL+hErHRLE3av9JXj0cQA68MuwcQHHc9tPcQYGQqfXUM6fijfJ2ZciJ1I2tmwKxCNxaQ1M3uxb9ItbHmAxcw8a0s9g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHy3kkltJr/U2kdT97QnBRxnzxRRBZZnOQEpGS9FrNqmHzarvLH
+	OYpiHlkYHZFOii5xwGUTmxdzNqjtgfYq3WP08FITW+0AcZFgGCppnUJX
+X-Gm-Gg: AZFdTZfvSH4zf0kM2cY6P4qtWcPlH/RdNJ4cC0cM29yGeQMokzVH7eNy5bXMT8AbVTL
+	1B3Z8WfosVVA6cSUlVZTQ2DO2nNuCJy2Dk4gmgGA+OMW7E0KGfGMGEPmDOM0WpX67F+9+i/dST6
+	Ti8UNnMFSIB1Kk33gS64E6bagBPOihUhiy2b1zaWf1Axfld766DUgHiU/ZkiQ4udCv5BpioSdUD
+	KrInMkWJg7fOnCxKeZq0zPpEoAXmerkEQpLeQLlj3VfDfk9E0RYTkyvaetjBWxaVuVN2o/NjN+e
+	Dyz6swf1oSgv5KwwooPDLeJYWZBoMYkPzkXLeIqCTigKUKYzYSoxJuJiP0ryPXQb5hq+s67JTzt
+	Z4UtADwyGLL+43OnfwGJkk7a6vM60jLnjGpx7s+HlKIO6M51Ec7gl7+512P748UtqNYCIG11j1M
+	VpjSty8Xt5gXDMMVw9lyumAPphtyuFjdXGJaoA4A8bks8ZzYiqe0XrQRBIXLQ3e9gQ3a2CZjQwD
+	xrwbi/+OZwTwHR6bdzb5EyNou4kcQv9B4mYzy654LZuuhCR2OAPdaWFe8rchuUSVs590ivAc4F8
+	rV0tW1636DYtVfzA6KC5PXDIFlqX+sO7MZ27
+X-Received: by 2002:a05:7300:7254:b0:387:235e:da0a with SMTP id 5a478bee46e88-389e3683f3cmr1165406eec.22.1796953868644;
+        Thu, 10 Dec 2026 17:51:08 -0800 (PST)
 Received: from yyh-VMware20-1.lan ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c203sm421005c88.13.2026.12.10.17.51.04
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c203sm421005c88.13.2026.12.10.17.51.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:51:05 -0800 (PST)
+        Thu, 10 Dec 2026 17:51:08 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -85,10 +86,12 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	Sean Wang <sean.wang@mediatek.com>,
 	linux-wireless@vger.kernel.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH wireless-next 0/3] wifi: mt76: mt7996: fix per-radio RTS threshold handling
-Date: Thu, 10 Dec 2026 17:50:58 -0800
-Message-ID: <20261211015101.2961031-1-yyh94306@gmail.com>
+Subject: [PATCH wireless-next 1/3] wifi: mt76: mt7996: scope RTS threshold updates by radio_idx
+Date: Thu, 10 Dec 2026 17:50:59 -0800
+Message-ID: <20261211015101.2961031-2-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211015101.2961031-1-yyh94306@gmail.com>
+References: <20261211015101.2961031-1-yyh94306@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,26 +103,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This 3-patch series fixes per-radio RTS threshold handling in mt7996:
+mt7996_set_rts_threshold() ignored its radio_idx parameter and updated
+every radio on the wiphy even when userspace requested a single radio.
 
-1. Scope mt7996_set_rts_threshold() updates by radio_idx instead of
-   applying to all bands.
-2. Encode disabled RTS threshold (U32_MAX) as len_thresh = 0xffffff
-   and pkt_thresh = 0xff in UNI_BAND_CONFIG_RTS_THRESHOLD so hardware
-   programs BNx_WF_AGG_TOP_PCR1 to its disabled state (0x3f7fffff).
-3. Replay each radio's configured rts_threshold in mt7996_run()
-   instead of overwriting it with 0x92b.
+Apply the RTS threshold only to the selected radio when radio_idx >= 0,
+leaving the radio_idx == -1 broadcast path unchanged.
 
-Yanghan Ye (3):
-  wifi: mt76: mt7996: scope RTS threshold updates by radio_idx
-  wifi: mt76: mt7996: encode disabled RTS threshold properly in MCU
-    command
-  wifi: mt76: mt7996: preserve configured RTS threshold on radio start
-
- drivers/net/wireless/mediatek/mt76/mt7996/main.c | 18 +++++++++++++++++-
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.c  |  4 ++--
- 2 files changed, 19 insertions(+), 3 deletions(-)
-
+Fixes: b74947b4f6ff ("wifi: cfg80211/mac80211: Add support to get radio index")
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+---
+ ...s/net/wireless/mediatek/mt76/mt7996/main.c | 3 +++
+ 1 file changed, 3 insertions(+)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+index 3ab9b537..f45d8bb9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+@@ -2280,6 +2280,9 @@ static int mt7996_set_rts_threshold(struct ieee80211_hw *hw, int radio_idx,
+ 	for (i = 0; i < hw->wiphy->n_radio; i++) {
+ 		struct mt7996_phy *phy = dev->radio_phy[i];
+ 
++		if (radio_idx >= 0 && i != radio_idx)
++			continue;
++
+ 		ret = mt7996_mcu_set_rts_thresh(phy, val);
+ 		if (ret)
+ 			break;
 -- 
 2.43.0
 
