@@ -1,82 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796953843;
-	b=xlhv9U50m/YVyPP/HFT0+xrDNN6y4AZ9GO1uJyx0nsMY5occsS8XRCipvpJHykSSG82F
-	 1jCsfbu26A3e0r36cH80/va1V/Q6YDeXwcNIQdGe8K3GstPyle5h6KElFDFlyVnrJXw1X
-	 xKxN55HWFxlkP7Y8iGCIvlH+NrqcfncPaSsE8lgpCOhwcb2xc3HKB1X8xH6Gp7UAm7IpO
-	 iG6VuIDBfagvcMVeLYS4aZhBCvkBOfQ13WwucO+rG7yfrkA1T5LKdV+6Um8t/7mV/spMS
-	 HVDnNeD3clwlsgCQ6sQQCy6Bsh1rW6SRPq66bn3NEC8O4TEAarC+5WsSlc8YtOfyahg==
+	t=1796953848;
+	b=KUgAFR1Vbh9EydQnUROJNgl8B+5VR+xokc4pAGDAgzizEkGg2mAluV4fqs17ABUgJEDE
+	 yCV/ZDARjxWKrQ5v8OswRZ7L9iLINinOssYGemx8CsSifp5RhuWc1U+33h3phWTrvyooi
+	 UCK2AxCtYbnzEymGrqpDaFdd8tPvQ5nbzPTSeczse9Mr90o7chZDvi247GXplFilr716z
+	 RiD42ybAFDpyV7TQZvsI30wkLudtLwqO1mp14uIduufKYhibT7jcNi2gE4UH+6J6r3ki5
+	 0JxfpH0rpjmNg5bImetio8/QUXNSW/oApf3H7ODKb0SYi3kId4vdEbNG5dtIbAsjWDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796953843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953848;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WRmFj6d+MegWc8AoybkvezieAzORFICm5YLCEojafD0=;
-	b=Kz0Xiri/Eg0wHkmZjW5z0lkscqK19TFn9/5ZKT3xXMijhpim5C4Zc9TQsqtoQ3KthWgJ
-	 DvbuZSImXgfV6/Jzfd/6eBWmy4zpWpMH9vb+VkcN1bqnPjipwGTzPA4pECP/fRfjKpXbm
-	 cCKyjN72VweBN4zL+K8TJlVPeE/5HiwCW6zrDfDuSEDmHChOa+a6oty6XQW84yDIlB9jy
-	 w3WNdLi891b9GndEVZZVslYsThsLGpz5YHAOpkXSQOQsKJ7aUaxEEzmEQ3tV9diUtv19V
-	 O8EY5RdqSnGqCx7a/df8/vVh2W7hfRc/mcMByL/zLo8OOTyzdtRqrRr3VVLGkI36vlg==
+	bh=JlOtopgGVaKY8tKnFPL0bX5xuhupv621kFtI6vjvJj4=;
+	b=3vBJA8yrrTHatz9fwPKC+iJ9Wz2UhIEQRbTkXfzLUYYXCrTatuzLcrZmR/5M3fsRpKrp
+	 CkUqKWuY6ZExyTweun7PyADhKTLnZ5rrW4Eq7HzzavIC1FqlbZiny+n5lq8iZeOPvwB3I
+	 /JzwluVaBiXR5S/pqFduUsjnthndzkW1Df6Ip1Tj8YrRE4TdkW2f8JP2V5JWksu071B1c
+	 EGJ4F2dQy+LT2sKVVSTj7tCE7aBfcJgBzoln57+WbPEYFmddOZ6z3cM+KtrnFkTVIFwIg
+	 5UOgf0A9KP1IVdWkDT/ycwuwcxQ9sIQiT9FIo3ovNmdNdWMPGoagk9Uar257jKdZJbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfPbQBu7;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWxzE6Ip;
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957A9606A325
-	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 01:50:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 957A9606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AEBF606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 01:50:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AEBF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfPbQBu7
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-3874cf36e63so574501eec.0
-        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 17:50:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YWxzE6Ip
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5d60183f9so899394c88.1
+        for <linux-wireless@vger.kernel.org>; Thu, 10 Dec 2026 17:50:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796953842; x=1797558642; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796953848; x=1797558648; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WRmFj6d+MegWc8AoybkvezieAzORFICm5YLCEojafD0=;
-        b=ZfPbQBu7V95FDyB1X8zmyJpdskoCa8Iqzu3fJbWLqg1bav4z3rwQDODv9bden23PqL
-         hfee7VgfvLu8hrjcezFA6aBxq+vPsGTmout5PVHA1W36ogKbXjs6w+YXRg71QHI5CWNC
-         PQ/rCJu63ztT9AdiYmmbcHZY5fKCieb9KVtchUBEH+z/MX8xer0sWnAInAdQ7I3dPld3
-         AtwPOfU7KhsM1N4WY/2Vpxswbel3L7PP6eMsLxA5CGvUB2piYZ9MMpx3XQfG3fbCx4YC
-         9SynU6/p7M3yzOwzZZtEo1PYScvPHX9V8ucS0RV4MFGxze0zsW6rhX8Pkku2acD+MDHp
-         kPjw==
+        bh=JlOtopgGVaKY8tKnFPL0bX5xuhupv621kFtI6vjvJj4=;
+        b=YWxzE6IpDHAX50kbcPOzeETUCu+VSzDbiy4LlAxQXyc5Ycy4PFVIjlWqCPcCChEcwK
+         6D4mTRNkmxziCZNTPfgCKRiyp9UL+NDix72UaMjFWb/DzAEZVxS9hd/GcmV8bI5eFipY
+         EDrONDqa1Y5aW/AYy/86jXaez9/AIqwWi8FUvm7Z/ZUUAo81FZ7WTgkuLVdBxdYylv+k
+         GCkbAM1DuSdSRgGp7SzNfZMZ2gE0ZSsoj8YOkpBGRcFJvygPd40B+A09BFsEh5F12p6w
+         DBIRvzAFVKcNnra0xL62aS6uCXm7JKztHUwVASRFZ5irjBGbZuk5JATIII0rD7ZljgSv
+         wpuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796953842; x=1797558642;
+        d=1e100.net; s=20260707; t=1796953848; x=1797558648;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WRmFj6d+MegWc8AoybkvezieAzORFICm5YLCEojafD0=;
-        b=fXP1Q6Z0GZHiuUPcyczHJQB+7mamBnDZdXfRZ7ijbaDkXmf7/qMZDUoGXo6j3rnYin
-         cj/nLSgJIbkQ4ttQv97ZpDz0W5Gqsq+8hqnVMqeNyRenvVL/uJ8fIn7XGusvQn2CJRoh
-         6CERFY6noP/uYCShyv1r8NSVgI/oTqFRCQgxemA5QGtI0m7Jk3YqaoHnzf77yh6+OeOi
-         oizBshstEODIP3JV55WbK15vhZEkMQhGNw+kzSQ+ZR7v6hq1pInEK/g6AvN3uGWom4Q+
-         20a/86BhId28qljv4OAP5nj010dkYv4c97DHQX/uRc0HvoOhft1m5wgxPl/5Kd7+FWBF
-         1hDA==
-X-Forwarded-Encrypted: i=1; AL+hErG+Zf1RZ3LYgqtS38vd4xrbnfilz1EpwtjhmUN8ZuqggWzNLHjekIw570Bkl5e8neVgGeEbKoZyVZi42DyDyA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkt/okazV5svfbekk3jri4nWbCmTfRYdn9hh3sXQ1hN/XXvg03
-	Be0z19bppBhhwJQneYwfpeHYMRhDsar8tDpfetNFBthVmOBcgIvxS18l
-X-Gm-Gg: AZFdTZdD953/3Votx+E2+yjRSNTX+6rZEL089vq1mhimasTkrsfmUYRDoTt4HLGmnqG
-	GtOtxJpZsOB1e7+0NeBOKSuRZFCUiO8FPqbFjY9NHhS/eKhUFClEncM5rWmIhULJTaqi/iGp6EW
-	IhgoPa1X0nZkKRl5zHi80q8AfAAnAVvFCcykebY6wmZT2oFC9co/hdHpoSOKyXJuNzwtUVXoksS
-	sKnhv3Ff2sZazExhAWaQJcxxqwuYaaHDVVys5Cp40QF2NjtcMGpeQClqEFddUSV/oS8XEPdrJ94
-	NByOLncNdy8IypQ05+Ch0tG5skD8XRn+wzg6CmL0NdN2OBg8t6tvdQ5xQcUXe/atTFBSMzDUHV8
-	qiNeqnsNe2DsrP4QVpRqmJnzTpdFtYulCxaW+fyVofaTdpFte4HfYs/Z9lzoDB6hQiT35ex+O6b
-	3kYQvKyk5+Kbn6Yle3MX6FBewLbFo43H2nyAdJDB0sUZ1E56qLcNW/ERI+gcKkcXUzoq7baSFUJ
-	z9WEjcFKyzCfr0LmPxWlo+sP4Q0va88a6In/KkcUVtvSrBlir/38WiuwNn3hsOmKj5xiRR5mJje
-	l886mQARMTerw2iD0+HyubMVoXLrg7mb+EPDXSt4QRdCi9iXIfShUYIiRg==
-X-Received: by 2002:a05:693c:3944:b0:387:4952:474c with SMTP id 5a478bee46e88-389e3642b5cmr1154737eec.21.1796953841587;
-        Thu, 10 Dec 2026 17:50:41 -0800 (PST)
+        bh=JlOtopgGVaKY8tKnFPL0bX5xuhupv621kFtI6vjvJj4=;
+        b=P+hzSqhQZCPuLpozxlEb4/9u4X0t/JhskotH9SI4QlAFXdlvbDbEesKNd+WYBpKnUU
+         T5QNywUDG9Mmu5xycXP2RdI0wMn+o8PmYZfsTt6F6T33VA88/ICcoN0lAEYF1GIsB1Xr
+         YtydLMt+KX2UTAQQKkGm8yp47Dy7jjtJ5vaYBpiUAmguhm9ham93W2YapEWDfma3RJ9o
+         spo6rJ0kDskUz5Zxq2NKhihwRvTgflEDg/7PFZWKPGCto+woxOZECEHon0Lcg7e1TRY5
+         3AvVNTXAxGgUPZgqa6sHMkIxfG7pLTiQ8TsaNDwTxuNXXyaprA2vwj2Fwz8pSzvLzDTR
+         ivzg==
+X-Forwarded-Encrypted: i=1; AL+hErE7g3OjF43zrXBKPL59kqaUnoEbjWNmLNOTJ1fFAYl1NXyQst3krf8sO3zPBMzbCh/Bv9hgtJSOYUqwuZnUNg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxOktk0VEZ6CrG6YeMKimyuZxLX/+296ZaXhQQ27EsMLSjzL+s
+	FcNhziyY/eYiWuFoSv63alkftUWP3n5l/4lsn3VHiLpNLSJReOWKpjwN
+X-Gm-Gg: AZFdTZeMnBT1LbzaODW7kcYRSVPP7Lgjfi4dJfETox51TmyAzhcEc01XL6eljT81uY3
+	QdsmYP0f9Ndg+PEK2dBBnDbqWoVM3cdGDUZeoqp7M/8Io/t5Yi1kLzxWQtR5peY4AgvXVCRajR0
+	M3RRSxJq3MGUw3TG1Ok8uGY8xYscNTbg9ix9bSiUbhXs/iHrfAEz/hTk+bQ9VIXuAiR8KtaeCwB
+	YbJGCYHJtNASydH6CkchRLsRlMyKLeWZ9rqq1UFpjO1GpvFae2SQSwwZ6+KMFCWb//rZOyicHSI
+	/7J769Ix/g+VWLs0hGcLGTss0C6kZ83KjP9uWj4P44G7opD1v+NURd4UvjT3uG3jGuBCAbKt+z8
+	gNoWNGLx4BpWzXc3UlSSnhdWyEe/A3iBFMhMa5tZ+5AMgH8hHRCFCmUQzmv6xauFcbERiZdRnbr
+	rb5N8pW+21DOJ6cavX1XAuZorziD+cCe9RTf5nu6pNqKnI8Js/WAa2ugHCK2y072SJyJU0V1+ec
+	hLaYW2gaxiPwmJFkgNYvnLJcrkDwithqyK+fW16TSyyuaSJt3/2rKh++mAjIfmS1tbOvo8Pa7kI
+	RrUH2a7A4cyO2mf38DJf1FQmpANyZvBTB9OY
+X-Received: by 2002:a05:7300:aca8:b0:387:44ca:2d6 with SMTP id 5a478bee46e88-389e35aa9cfmr1066310eec.8.1796953847449;
+        Thu, 10 Dec 2026 17:50:47 -0800 (PST)
 Received: from yyh-VMware20-1.lan ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e7798af3sm407908eec.21.2026.12.10.17.50.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e77b9345sm429484eec.24.2026.12.10.17.50.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 17:50:41 -0800 (PST)
+        Thu, 10 Dec 2026 17:50:47 -0800 (PST)
 From: Yanghan Ye <yyh94306@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -84,10 +84,11 @@ To: Felix Fietkau <nbd@nbd.name>,
 Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	Sean Wang <sean.wang@mediatek.com>,
 	linux-wireless@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH wireless-next] wifi: mt76: npu: mix NPU flow hash for RPS and gate on NPU RX queues
-Date: Thu, 10 Dec 2026 17:50:36 -0800
-Message-ID: <20261211015036.2960222-1-yyh94306@gmail.com>
+	linux-mediatek@lists.infradead.org,
+	Jihong Min <hurryman2212@gmail.com>
+Subject: [PATCH wireless-next 0/3] wifi: mt76: mt7996: fix EHT 320 MHz beamforming capabilities
+Date: Thu, 10 Dec 2026 17:50:39 -0800
+Message-ID: <20261211015042.2960411-1-yyh94306@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -100,70 +101,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt76_npu_check_ppe() passed the raw 16-bit NPU FOE entry index directly
-to skb_set_hash() with PKT_HASH_TYPE_L4. Because RPS computes
-reciprocal_scale(skb->hash, map->len) using the upper bits of a 32-bit
-hash, any 16-bit value below 0x10000 always maps to the first CPU in
-the configured RPS map. In addition, when the NPU reports the invalid
-sentinel 0xffff, passing it to skb_set_hash() and
-airoha_ppe_dev_check_skb() treats the sentinel as a valid hash and FOE
-entry. Finally, mt7996_mac_fill_rx() called mt76_npu_check_ppe()
-unconditionally for all 802.3 frames even on ordinary non-NPU DMA RX
-queues whose descriptor info word is not an NPU FOE descriptor, which
-would stamp a constant mixed L4 hash onto unrelated traffic and suppress
-software flow hashing.
+This 3-patch series fixes three EHT 320 MHz BF bugs in mt7996:
 
-Only call mt76_npu_check_ppe() for NPU RX queues, return early on the
-0xffff invalid FOE-ID sentinel, mix valid 16-bit FOE IDs with
-jhash_1word() before calling skb_set_hash() so RPS distributes flows
-across CPUs, and keep passing the unmixed hardware FOE ID to
-airoha_ppe_dev_check_skb().
+1. Share the 160 MHz BF nibble calculation to populate the 160 MHz
+   fallback for 320 MHz EHT stations (Jihong Min).
+2. Fix 320 MHz sounding-dimension bit packing (shift by 2, not 1).
+3. Clamp >80 MHz EHT beamformer ncol to nrow so invalid matrices are
+   not requested.
 
-Fixes: 7fb554b1b623 ("wifi: mt76: Introduce the NPU generic layer")
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
----
- mt7996/mac.c | 3 ++-
- npu.c        | 6 +++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+Jihong Min (1):
+  wifi: mt76: mt7996: fill 160 MHz BF fallback for EHT 320
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-index 73e76e07..2bd59537 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-@@ -717,7 +717,8 @@ mt7996_mac_fill_rx(struct mt7996_dev *dev, enum mt76_rxq_id q,
- 		status->flag |= RX_FLAG_8023;
- 		mt7996_wed_check_ppe(dev, &dev->mt76.q_rx[q], msta, skb,
- 				     *info);
--		mt76_npu_check_ppe(&dev->mt76, skb, *info);
-+		if (mt76_queue_is_npu_rx(&dev->mt76.q_rx[q]))
-+			mt76_npu_check_ppe(&dev->mt76, skb, *info);
- 	}
- 
- 	if (rxv && !(status->flag & RX_FLAG_8023)) {
-diff --git a/drivers/net/wireless/mediatek/mt76/npu.c b/drivers/net/wireless/mediatek/mt76/npu.c
-index c5169352..52e91107 100644
---- a/drivers/net/wireless/mediatek/mt76/npu.c
-+++ b/drivers/net/wireless/mediatek/mt76/npu.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2025 AIROHA Inc
-  * Author: Lorenzo Bianconi <lorenzo@kernel.org>
-  */
-+#include <linux/jhash.h>
- #include <linux/kernel.h>
- #include <net/flow_offload.h>
- #include <net/pkt_cls.h>
-@@ -149,7 +150,10 @@ void mt76_npu_check_ppe(struct mt76_dev *dev, struct sk_buff *skb,
- 		goto out;
- 
- 	hash = FIELD_GET(NPU_RX_DMA_FOE_ID_MASK, info);
--	skb_set_hash(skb, hash, PKT_HASH_TYPE_L4);
-+	if (hash == FIELD_MAX(NPU_RX_DMA_FOE_ID_MASK))
-+		goto out;
-+
-+	skb_set_hash(skb, jhash_1word(hash, 0), PKT_HASH_TYPE_L4);
- 
- 	reason = FIELD_GET(NPU_RX_DMA_CRSN_MASK, info);
- 	if (reason == PPE_CPU_REASON_HIT_UNBIND_RATE_REACHED) {
+Yanghan Ye (2):
+  wifi: mt76: mt7996: fix EHT 320 MHz sounding dimension bit packing
+  wifi: mt76: mt7996: clamp >80 MHz EHT BF ncol to nrow
+
+ drivers/net/wireless/mediatek/mt76/mt7996/init.c |  4 ++++
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c  | 25 ++++++++++++++++---------
+ 2 files changed, 20 insertions(+), 9 deletions(-)
+
 -- 
 2.43.0
 
