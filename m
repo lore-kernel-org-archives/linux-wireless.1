@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051341;
-	b=RaDzjUad3ezn8iYRiDgzrHC5kn56Frbn6xa5YOBxpW74jMFWYEgIv2z/sjrYY3JSVoXb
-	 KyHEgXWT1sZckgxLuw+sT5QqcjVtQzJbbAO9OiFG3rLXkq9VzS80FSgUb6NUvqsg1LKI/
-	 H6ImQqpkRaGDYoL+hJ1nel+4o3W4lIcqWm0i4oOppdDhUw4kkNRGl7GORPn9Ty4HX1hCm
-	 TGlFi6Tgt2PwVGlTh+1X8kQF3Xk/Tqib3IR7rylGLENfH0xFQo5Gcn8ClPf3+/nGHpwQV
-	 LxfbA+8IXYKNdugRgnJCohkPq9oTHK0msnuhQDiizuopWOTiPlHpPSz6Fy9g+AurpNw==
+	t=1797051342;
+	b=URxo/tmeL89hz+MVe82QCqMaNEQAChje6bOqspxUB7Vyj/0gUOIUIJBy211l04vNjgia
+	 nMc1EoEN+69+5sPBuwYd5aNiFGyKF4aqlHQA3y9qN8wAJAPdolETLw0mhOiUzM44xj29z
+	 yGko6j40AxVcnNa3UQafDvA5Z1hvKYGDUhsXKWYAD2AIdFXP3WKKwtCK1kzOevwOP0k7n
+	 k8RoRAz561jhqk5eWge5e8nifAvEBGS6tHkbkIg48sPokLEQ8+vW039vlcUGO1nLb/976
+	 yYsdSejj+Q/2S/eHPx1+FlRT01dX6i/QuVREFgBve5piZLeJTe8U4XkViFkHCWuFMYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051342;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eX+XX0H4yV6RLRxRqUcuSZoLs5y0MUNGObvCKDZvIyc=;
-	b=u/GBRK8o7du2LpTD3aomi0FERBBA5otL6+WWVE7N+7J9E4ARek3ysb5wom1IlUx2BYPo
-	 UPrh5wpzgX5VWCN2+jNrxMXnAdV8GFCuJ4BCuG0UFK2kBv423RyaDhZgvIRUQRo28dw2k
-	 F0WVd7+7YRWoL1ulh4aFSxUjwRD+ALJbW6HKX+CT4B4/8+LRsTeM2ansGoHQvQIS26BJ9
-	 b/QJ6MKEGGpMelTtmpMO4QCxNkzHBhcMYbmyZp1mGfXmSkY7NlTyZkxmQ2KCL83zmUqm8
-	 WGksO0yjxuZ/+OlOu8Bi0lywYGw8PMSyk1ob2thYvahiQ/U/KRPZYyRqH6ZzXjD5TmQ==
+	bh=UrHI7YNNvyDaOaRWyodE/ptH+oc7j8656A6Z+TXL8U0=;
+	b=PsRcx9csHcU4l9bryiD5SqtyDs/yToDGRBbpfDqIVOLpMkYFUcMwPcP/ZcXMJCSFu1tb
+	 ljtN0q/QlZDIzMoLbqFTinYUd2I3ElQVAM5K/G//BgeIE4QU8oE0kWlRYw/qaRhYwonDl
+	 EoF3kmwPeWMpL6KCb48zl8CLqNm86DGV2XkRD7th1wmmPwPUyNICAjoeHRRkyu5ROVgU0
+	 U5niIrF6dWCyPtdq8I4l1NWiTZRgasnigVvZvQKYuztQ1BhhZtU1Lu3gC/K+nn1uncXdy
+	 6TWLUQ0oWz0nqlABGP1vzSDQq2fYQVaAQnVt6VsyykdFOnpcf67mM+w/6gJM6lvXPlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBIuAzyF;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKc+xxSA;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D441606A68A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 04:55:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D441606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034C8606A690
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 04:55:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 034C8606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yBIuAzyF
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2efddf749e5so6058025ad.1
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 20:55:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKc+xxSA
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f020d0169eso7883935ad.0
+        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 20:55:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797051340; x=1797656140; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797051341; x=1797656141; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eX+XX0H4yV6RLRxRqUcuSZoLs5y0MUNGObvCKDZvIyc=;
-        b=yBIuAzyFk3HSdVivWO5xMbQwWSWx4zKDUZLIZpWAwor2JTfRs5Zm4AvaEoKZH260Db
-         aGf7lgdii+MYEqbMaw+G5w9HqFJtVvli0Yn9+EnDgdo3UAiZuEQ4aMuuzndR4PINOeZV
-         SdXxxMvGys/LrYzGwtI57v9/XcSb2qyFWe8Kw7PkFjABenQBbBeXps3T5NCgiduBJnj5
-         bTINm30n9p3UjdECoawD4p2NAJQWBIVxtkNwozi44kYLLOfTC+Xgp/yaFDgwG73qVIq7
-         CQOpzFPiOM/WaEbkNHtpcOpRUrhdhwHwxd74YI6BcFpshNEOC46ehSQT6BVw3zrj315g
-         cWvA==
+        bh=UrHI7YNNvyDaOaRWyodE/ptH+oc7j8656A6Z+TXL8U0=;
+        b=NKc+xxSAzdNDS8Unl4wAXlpNN3YFpOFrq2mmew8/hoUAXAnATBY9fKnJ+DgW522Zhd
+         wW4mNkZEWpcz6PZwpdgH2UnCqwL3ZazDc28WvMhbRyRcM5ODDpnv5jADwexbtcfimCdX
+         +Ramkjd558EOjG9YaMclaqkbrd7XsaColHIAPkd0sinBJOxlyRdfRjG4PuIRbOe4b5hP
+         OgxC5BRAWEgBsjiZEWLgSSDiWlGTR1fxsUI14r7JXh0mHtAF13DsqVDw1FR9mqn9ZCJK
+         EwYRklFFGYNaAPRx5kZgAYbMK9nHzf2VDIP1SUNOfA6uZUaEJRSFvA6gzMDbaiPXKHjW
+         9Tbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797051340; x=1797656140;
+        d=1e100.net; s=20260707; t=1797051341; x=1797656141;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eX+XX0H4yV6RLRxRqUcuSZoLs5y0MUNGObvCKDZvIyc=;
-        b=dcHZADvHsvvR4r+iQhGAVR5Tg7P1D9HvhcBhnORI7Xu7VYvtVgTlQ+TA29qoBOUSgW
-         +SltKRIW0pI+cOiyM98U5gSeUi5UI1C2abpTIbNsugkvS79j/MNRqr0qgyeWorr2PxIy
-         VSFOjcTlfUiTDcpRWhDso19TioDj0cgL12cjhxw0fKWhretYWRkBVEopj3WEjKMNzzBK
-         dNQt5rooThKq6taTtvLTIIJBQROsWd4HFqiQ+xCs9hwpcZGAEGZeLg4egDbPfg86uS0y
-         8/9AgxbLTUOG6lf+LGF4IO0PAxlbUYKs2y87shQbNl9ajS50c/d+gAZMbDxyof3sjnlG
-         QusQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyeZvwOHNpQpU7gAKjp1XTSu+H9HXnvqhOMMVMNFUrYBXvkgJCtc4choAJYLuzsTGjVz0XZQ7tCgtCEY073g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5oWzshw/L5s4XWanJTYcuQF78j826mNCW0s0vsmIHxV1awxXb
-	VCjBVRL8dbEDCezTuTXxvV/o+ssRdML4fkrbmhKa0w8J+Hr9WweTZ94n
-X-Gm-Gg: AZFdTZcRuW9r+TtqNNvI9EHRWZcdWGLkMvVjmEqM+2Snt0GWbdyT39SoijbLkryxdEQ
-	Qz8JuvahfFQZcfu7SHfxZU5Zj/Exi8aUTOxPQ89fIlx/6OXLJfqNpplq5wGQsG829ceCzFMKSR1
-	h07vOHbhCP7ZXF3G5ittLbTNzc9kiAMJqqUn8DOuB071radOKGBzQMBmu4qNmmOI00ysXKdxhd2
-	WRk7YP554k53SdvTvEtqDp9eh9w1fWi3yUjqhYHERPpf0xIG4W/E4AFePWsEs9+Z+4V2EggvysU
-	J6YMFQDiekWg9bI18xewQ4NWTTY/pE6h0285bMW7InIK63DWaJOn0AwxKthcJe1poTjBBndGs0p
-	8e0TB5ZWCBuFpttX570Dk551D2CsZJFBcxleYIESk8GRLYf1HN1hJhGOCnTWIib7brafxqdednB
-	NZNbo5Z8o+Mq2YJBojayItr1LJKgCrQu2/Yvtg5KXS2QZnij80MpxDiub71aG+cW94DZLOhojru
-	uCX/z01ddb+g94bz6IoX7K+5ixyBXxFQYmWWmOz2WV/4pCPi6qzDBdkC5ARiclYW2haT4ugKIFo
-	V+RtL0R7MMBLRakE0UtNvghKWkureFaskI53voIr4cWDnaAMoEtCcHbsrl7o0OMGwP/FmMNfKaS
-	DQeypLjOfZDH0wG5D9FjgjFHT+vnQaIdP9vo8tSfs1l0RkDeppNIPAkwsrjuVtRJSfVBBgGd8Ty
-	krYlQqg4DGF9CAW2IX2Z2lQ/Ddh4wSy5Z7NWxqQBT1I3F6l1W33qJoS4CxqJU1b3EXN0GtNhEey
-	rOrEUpD
-X-Received: by 2002:a17:903:120c:b0:2f3:fcc0:24e2 with SMTP id d9443c01a7336-2f49a8cc3aamr9638605ad.9.1797051339772;
-        Fri, 11 Dec 2026 20:55:39 -0800 (PST)
+        bh=UrHI7YNNvyDaOaRWyodE/ptH+oc7j8656A6Z+TXL8U0=;
+        b=r10cqoJPbN+rm3gpBy2j7FxmEeVxT3RPlIwgB4j9KM36+MDHqjEXAmEm22nTrAAIQ5
+         kPAe9JCulnnJvAbyVQFvItBi+3kStu4vZu4LNRMbmLIkNSPi0qQ/yMYcvtNwsl5OtPBY
+         uDoTQIEa6GEaCM6KTuzFnMmKeDXvpFTf2/+BjxjlqmB5dlk/tlPkz961OcTSwFVWSRkK
+         hwZQ6hG2ZqLdpaeNBpgVhrVviOO92JC5N/7kPQrniPnNinIGKlzjn/s369b09+wvsWLm
+         2LAVEWc8a+XcQChesJ3vwreSqSJColC/o7gB+GpAnbYfDUgpSPRyZ0VqpzrCPKu8BtM0
+         eijA==
+X-Forwarded-Encrypted: i=1; AL+hErHSt/FhMD9pUgvPTj+loufz3VdaWCsyYQ2A1qJUnltjFrFIPtqIkuWGwSW8H6nllR1fnNrzLuvyPRSgITicSw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHC/joqDQFBx8aprhE6bQFGbzC5QWaIV+JNUhK1oSnIwHvh/QLH
+	SADK7r+mmXFGKdzNYJDc1yw9MyillmpI/SPqFF2P/cujptNn05YLkD76
+X-Gm-Gg: AZFdTZfsXgfFq9AdzsjkfWRokpaFvLBUXJ/0J3x8v2DWsqC7CksMr8Z3QUhPeN40AHB
+	7J1Yn1PABnQQi9vC9yvYB+MvV/hSYPsp/5bpWaDkZhMo0A+C5hoSIBC7g2Lqoxst6bMIIlFMHyS
+	9sm6cOrQs1AVmr6JfWQhzuV38/bbD3MgLTKz2iVJ6/3IeH7RApJwjPNDC7dj4GBZF0vE49uNgMj
+	BXPHxAj0MB2dCZibg1ZACpdsc2vlDAuwN6izrYisZ1U6S0+MPpZOSeg1Tdcl4kT7X6V0AWU+GE+
+	4pQRtbmoFjUPGvR8lP3O5S1r0BNh+BTUuT2PnIYEyIH0AnxTCl/maioDO4S4n26n04uu/HFEXSX
+	NLiIP/xIimUd2/Hlx8D3duH6kGksyuvZiMWVAWSOZJMzecHPAJKT49qa3c3TPYw0JU+xzZEZt1a
+	sGlG3hUJKV9lNlrZiE79OrralIi+Jous6m1Kqp+m0rX4TtHReGa2PRxOmZpxTpDbVczH9Ug1MYl
+	zgx61nXWDvLOeKJBUpeHEp0ACaUtvNW+Eb7xa0P0eJ/yB/N9xUygLX+vK8bnK0pDvEfF8sFRqqU
+	qrZc44zdlwfM5/mRczomg97STjPT+2vuohKIIIXU9sP30iv6ABJ0M6/vIwaQ0LzBTH9vuaVEmsB
+	bCKTJBtxxM5PJHtJp8XLhxVPgF2boZM/ORWXNA0pB/YuY7rLaLyDonWxNKA5BB2lztVWEIQM5kl
+	UmP0gYZuE4nKSlLeR4IonhOYVO4vU2OzPEnadvrc+i3j4BfxMCav4O5ewir50=
+X-Received: by 2002:a17:903:41c2:b0:2ed:69b:9e76 with SMTP id d9443c01a7336-2f4a92b99f2mr91005ad.28.1797051341161;
+        Fri, 11 Dec 2026 20:55:41 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.38
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:55:39 -0800 (PST)
+        Fri, 11 Dec 2026 20:55:40 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -95,9 +94,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v3 03/10] wifi: mt76: mt76x02: report TKIP MIC failures
-Date: Fri, 11 Dec 2026 20:55:20 -0800
-Message-ID: <20261212045527.1437149-4-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v3 04/10] wifi: mt76: mt76x02u: stop USB register access after bus hang
+Date: Fri, 11 Dec 2026 20:55:21 -0800
+Message-ID: <20261212045527.1437149-5-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212045527.1437149-1-rosenp@gmail.com>
 References: <20261212045527.1437149-1-rosenp@gmail.com>
@@ -112,122 +111,223 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt76x02_mac_process_rx() ignores the TKIP MIC error bit of the RX
-descriptor, unlike mt7603, mt7615 and later. Report it with
-RX_FLAG_MMIC_ERROR.
+When an MT7612U stops answering control requests, mt76x2u keeps issuing
+them. Each register access then fails only after MT_VEND_REQ_MAX_RETRY
+tries of MT_VEND_REQ_TOUT_MS, about 4 seconds, and the driver never
+gives up on the device:
 
-That needs two more changes. The ICV and MIC error bits form a two bit
-cipher error code, and with both set it means that no valid key was
-found, not a MIC failure, so report a MIC failure only when the MIC
-error bit is set alone. And since commit e6db67fa871d ("wifi: mt76:
-ignore key disable commands"), mt76x02_set_key() leaves removed keys in
-the hardware, so that frames still queued with them don't go out
-unencrypted. A station's group key then stays in its shared key slot
-after the station leaves the network, and the hardware keeps decrypting
-the broadcast frames of the next network that use the same key index
-with it, even when the new group key is a software one (CCMP-256, GCMP)
-or sits at another index. With a stale TKIP group key, those frames come
-in with the MIC error bit set, and two of them would start TKIP
-countermeasures: the client disconnects and ignores the AP for 60
-seconds, on a network that doesn't use TKIP at all.
+  mt76x2u 2-5.2:1.0: vendor request req:07 off:1718 failed:-110
+  mt76x2u 2-5.2:1.0: vendor request req:07 off:1798 failed:-110
+  mt76x2u 2-5.2:1.0: vendor request req:07 off:1134 failed:-110
+  [... one every ~4 s for as long as the system stays up]
 
-A station never transmits with a group key other than a WEP key, so
-those can be removed from the hardware without that risk. Clear the
-shared key slot when a station interface's non-WEP group key is removed,
-and clear all shared key slots of an interface when it is removed, so
-that an AP's TKIP group key doesn't stay armed for the next interface
-that gets its index.
+The periodic work keeps the device mutex busy with these accesses, so
+the disconnect that follows blocks in mt76x02_ampdu_action() while it
+holds the wiphy lock:
 
-With the IV stripped, mac80211 relies on the driver for MIC failures and
-skips its own check that drops frames an AP receives with a group key
-index. Any station that knows the group key could then send unicast
-frames with a group key index and a bad MIC to start countermeasures on
-the AP. The RX descriptor carries the key index, so don't report MIC
-failures for unicast frames with a non-zero key index.
+  INFO: task kworker/u129:39:9567 blocked for more than 122 seconds.
+   mt76x02_ampdu_action+0x74/0x1f0 [mt76x02_lib]
+   drv_ampdu_action+0xba/0x180 [mac80211]
+   __ieee80211_stop_rx_ba_session+0xc7/0x1a0 [mac80211]
+   __sta_info_destroy_part1+0x59/0x580 [mac80211]
+   __sta_info_flush+0x134/0x270 [mac80211]
+   ieee80211_set_disassoc+0x801/0x8f0 [mac80211]
+   ieee80211_sta_connection_lost+0x5b/0xe0 [mac80211]
+   cfg80211_wiphy_work+0xce/0x1c0 [cfg80211]
 
-On an MT7612U client of a b43 AP, over WPA2 networks with TKIP, CCMP
-pairwise with a TKIP group key, CCMP-256, GCMP, GCMP-256 and CCMP in
-turn on the same interface, no MIC failures were reported, and pings
-went through both ways (TKIP loses a few percent with this b43 AP, with
-or without this change). The shared key mode register held the TKIP
-group key while associated, was cleared on disconnect, and GTK rekeys
-every 8 seconds caused no loss.
+Every nl80211 request for the wiphy then hangs too (iw, wpa_supplicant,
+NetworkManager), and the desktop locks up until a reboot.
 
-Fixes: 7bc04215a66b ("mt76: add driver code for MT76x2e")
+mt76u already has a way out: when a driver sets usb.ctrl_timeout, the
+first request that times out on every retry marks the bus hung, and
+later requests fail with -EIO at once. Only mt792x sets it so far, since
+commit e137e5fd245c ("wifi: mt76: mt792x: stop USB register access after
+bus hang"). Set it for mt76x2u and mt76x0u too, to a handler that queues
+a USB reset. The reset unbinds the driver and probes the device again,
+or drops it if it is gone.
+
+Like mt792x, the handler also switches the register accesses to ones
+that read 0 and write nothing. A failed control request reads as ~0,
+which sets every status bit: the tx status worker would spin on a tx
+status FIFO that always looks valid, and keep the reset from unbinding
+the driver, and the loops waiting for busy bits to clear would each run
+until they time out. Also fail MCU messages early once the bus is hung:
+they go over bulk endpoints, so they don't pass the check in
+__mt76u_vendor_request(), and each one could otherwise wait up to two
+seconds for its response. The handler is set only after the device is
+registered, so a device that times out during probe still just fails
+the probe instead of being reset in a loop; it is set under
+usb_ctrl_mtx, as control requests can already run then.
+
+Tested on an MT7612U AP sending TCP to a client by making one vendor
+request report -ETIMEDOUT: the device was reset 0.2 seconds later and
+probed again within 1.5 seconds, no iw call took longer than 0.25
+seconds meanwhile, the kworkers stayed idle, and the AP worked again
+afterwards. The real hang did not happen again in 40
+reassociations under load after the adapter was moved to another USB
+port, so this was not tested against a real hang. mt76x0u is not
+tested.
+
+Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
+Fixes: ff69c75ee539 ("mt76x0: usb files")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- .../net/wireless/mediatek/mt76/mt76x02_mac.c  | 15 ++++++++++++
- .../net/wireless/mediatek/mt76/mt76x02_util.c | 24 +++++++++++++++++++
- 2 files changed, 39 insertions(+)
+ .../net/wireless/mediatek/mt76/mt76x0/usb.c   |  2 +
+ .../net/wireless/mediatek/mt76/mt76x02_usb.h  |  1 +
+ .../wireless/mediatek/mt76/mt76x02_usb_core.c | 86 +++++++++++++++++++
+ .../wireless/mediatek/mt76/mt76x02_usb_mcu.c  |  5 ++
+ .../net/wireless/mediatek/mt76/mt76x2/usb.c   |  2 +
+ 5 files changed, 96 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-index 619b9afd160b..de6c7be49ef1 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
-@@ -809,6 +809,21 @@ int mt76x02_mac_process_rx(struct mt76x02_dev *dev, struct sk_buff *skb,
- 		status->flag |= RX_FLAG_IV_STRIPPED;
- 	}
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
+index 2acce121fb14..8b7a5d883551 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x0/usb.c
+@@ -279,6 +279,8 @@ static int mt76x0u_probe(struct usb_interface *usb_intf,
+ 	if (ret < 0)
+ 		goto err;
  
-+	/*
-+	 * ICVERR and MICERR form a two bit cipher error code, where both bits
-+	 * set means that no valid key was found, not a MIC failure.
-+	 *
-+	 * A unicast frame with a non-zero key index was encrypted with a
-+	 * group key, which only the AP sends with, and only to group
-+	 * addresses. With the IV stripped, mac80211 can't drop it like it
-+	 * does when it checks the MIC itself, and would start TKIP
-+	 * countermeasures on the MIC failures that any station knowing the
-+	 * group key could send. Don't report those.
-+	 */
-+	if ((rxinfo & (MT_RXINFO_ICVERR | MT_RXINFO_MICERR)) == MT_RXINFO_MICERR &&
-+	    !(unicast && FIELD_GET(MT_RXWI_CTL_KEY_IDX, ctl)))
-+		status->flag |= RX_FLAG_MMIC_ERROR;
++	mt76x02u_set_ctrl_timeout(mdev);
 +
- 	/*
- 	 * Frames with a bad FCS only come in with FIF_FCSFAIL, for monitor
- 	 * interfaces. Keep them away from the station and its block ack
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_util.c b/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
-index e5d9d1bc9415..42fd7a94a936 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x02_util.c
-@@ -342,6 +342,16 @@ void mt76x02_remove_interface(struct ieee80211_hw *hw,
- {
- 	struct mt76x02_dev *dev = hw->priv;
- 	struct mt76x02_vif *mvif = (struct mt76x02_vif *)vif->drv_priv;
+ 	return 0;
+ 
+ err:
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h b/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h
+index 49ab05c1fe73..df612b38884f 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb.h
+@@ -22,4 +22,5 @@ int mt76x02u_tx_prepare_skb(struct mt76_dev *mdev, void *data,
+ void mt76x02u_tx_complete_skb(struct mt76_dev *mdev, struct mt76_queue_entry *e);
+ void mt76x02u_init_beacon_config(struct mt76x02_dev *dev);
+ void mt76x02u_exit_beacon_config(struct mt76x02_dev *dev);
++void mt76x02u_set_ctrl_timeout(struct mt76_dev *mdev);
+ #endif /* __MT76x02_USB_H */
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
+index 3a28a8cc1338..3a3c5ad5b57d 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_core.c
+@@ -254,6 +254,92 @@ static void mt76x02u_beacon_enable(struct mt76x02_dev *dev, bool en)
+ 		mt76x02u_start_pre_tbtt_timer(dev);
+ }
+ 
++/* Register accesses of a hung device: reads return 0, writes do nothing.
++ * A failed control request reads as ~0, which would set every status bit:
++ * the tx status FIFO would always look valid, and loops waiting for busy
++ * bits to clear would run until they time out.
++ */
++static u32 mt76x02u_bus_hung_rr(struct mt76_dev *mdev, u32 offset)
++{
++	return 0;
++}
++
++static void mt76x02u_bus_hung_wr(struct mt76_dev *mdev, u32 offset, u32 val)
++{
++}
++
++static u32 mt76x02u_bus_hung_rmw(struct mt76_dev *mdev, u32 offset,
++				 u32 mask, u32 val)
++{
++	return 0;
++}
++
++static void mt76x02u_bus_hung_write_copy(struct mt76_dev *mdev, u32 offset,
++					 const void *data, int len)
++{
++}
++
++static void mt76x02u_bus_hung_read_copy(struct mt76_dev *mdev, u32 offset,
++					void *data, int len)
++{
++	memset(data, 0, len);
++}
++
++static int mt76x02u_bus_hung_wr_rp(struct mt76_dev *mdev, u32 base,
++				   const struct mt76_reg_pair *rp, int len)
++{
++	return 0;
++}
++
++static int mt76x02u_bus_hung_rd_rp(struct mt76_dev *mdev, u32 base,
++				   struct mt76_reg_pair *rp, int len)
++{
 +	int i;
 +
-+	/*
-+	 * mt76x02_set_key() leaves removed keys in the hardware. Clear the
-+	 * shared key slots of the interface, or the next interface to get
-+	 * its index keeps decrypting frames with them, even with software
-+	 * crypto, and gets cipher errors for them.
-+	 */
-+	for (i = 0; i < 4; i++)
-+		mt76x02_mac_shared_key_setup(dev, mvif->idx, i, NULL);
- 
- 	dev->mt76.vif_mask &= ~BIT_ULL(mvif->idx);
- 	rcu_assign_pointer(dev->mt76.wcid[mvif->group_wcid.idx], NULL);
-@@ -459,6 +469,20 @@ int mt76x02_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 			wcid->sw_iv = false;
- 		}
- 
-+		/*
-+		 * A station only receives with its group keys, so unlike the
-+		 * other keys, they can be removed without frames going out
-+		 * unencrypted. Do that: a stale key left in its slot keeps
-+		 * decrypting the frames of the next network that use the
-+		 * same key index, which then come in with cipher errors.
-+		 * WEP keys are the exception: a station also transmits with
-+		 * them.
-+		 */
-+		if (!msta && vif->type == NL80211_IFTYPE_STATION &&
-+		    key->cipher != WLAN_CIPHER_SUITE_WEP40 &&
-+		    key->cipher != WLAN_CIPHER_SUITE_WEP104)
-+			mt76x02_mac_shared_key_setup(dev, mvif->idx, idx, NULL);
++	for (i = 0; i < len; i++)
++		rp[i].value = 0;
 +
- 		return 0;
++	return 0;
++}
++
++static const struct mt76_bus_ops mt76x02u_bus_hung_ops = {
++	.rr = mt76x02u_bus_hung_rr,
++	.wr = mt76x02u_bus_hung_wr,
++	.rmw = mt76x02u_bus_hung_rmw,
++	.write_copy = mt76x02u_bus_hung_write_copy,
++	.read_copy = mt76x02u_bus_hung_read_copy,
++	.wr_rp = mt76x02u_bus_hung_wr_rp,
++	.rd_rp = mt76x02u_bus_hung_rd_rp,
++	.type = MT76_BUS_USB,
++};
++
++/* Called with usb_ctrl_mtx held when a control request has timed out on
++ * every retry. mt76u has already set bus_hung, so MCU messages fail at
++ * once; switch the register accesses off too, instead of letting each one
++ * fail after seconds while the driver and wiphy locks are held. Then reset
++ * the device: that unbinds and probes it again, or drops it if it is gone
++ * for good.
++ */
++static void mt76x02u_ctrl_timeout(struct mt76_dev *mdev, int err)
++{
++	WRITE_ONCE(mdev->bus, &mt76x02u_bus_hung_ops);
++
++	dev_warn(mdev->dev, "device stopped responding (%d), resetting it\n",
++		 err);
++	usb_queue_reset_device(to_usb_interface(mdev->dev));
++}
++
++/* Set the handler under usb_ctrl_mtx, which control requests run under: the
++ * device is already registered, so they can run concurrently.
++ */
++void mt76x02u_set_ctrl_timeout(struct mt76_dev *mdev)
++{
++	mutex_lock(&mdev->usb.usb_ctrl_mtx);
++	mdev->usb.ctrl_timeout = mt76x02u_ctrl_timeout;
++	mutex_unlock(&mdev->usb.usb_ctrl_mtx);
++}
++EXPORT_SYMBOL_GPL(mt76x02u_set_ctrl_timeout);
++
+ void mt76x02u_init_beacon_config(struct mt76x02_dev *dev)
+ {
+ 	static const struct mt76x02_beacon_ops beacon_ops = {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
+index 6f931d483bd6..8a729569e99c 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x02_usb_mcu.c
+@@ -79,6 +79,11 @@ __mt76x02u_mcu_send_msg(struct mt76_dev *dev, struct sk_buff *skb,
+ 		goto out;
  	}
  
++	if (atomic_read(&dev->bus_hung)) {
++		ret = -EIO;
++		goto out;
++	}
++
+ 	if (wait_resp) {
+ 		seq = ++dev->mcu.msg_seq & 0xf;
+ 		if (!seq)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+index 3e53b357858c..d92c6f3be983 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb.c
+@@ -102,6 +102,8 @@ static int mt76x2u_probe(struct usb_interface *intf,
+ 	if (err < 0)
+ 		goto err;
+ 
++	mt76x02u_set_ctrl_timeout(mdev);
++
+ 	return 0;
+ 
+ err:
 -- 
 2.56.1
 
