@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797039822;
-	b=cG6JhNNxTumC8m5g0mDEuNMQjbYH9b+PbAqtOz5fG4iEbeNn4F+ZsjbZCXkwAQk7fE/a
-	 7PiyOHY7/p+34Zo2KN0B27Txu6GLoL6z+buqyxQ3LqJYuMhoB/p9iKbDu/fffdFzSinxD
-	 Y2JsuzTYRL7Sp6Ayh93IaqtHX6M4FHYLQgoc2YP9Uzb9gpCxYhF0h535Xg7t7hHdeh4m1
-	 k8kuJPrG1QqYs/33AosZNepYPCPayk3pxwqglo8HIR+sQG1E1BgcC+ExhEGLH980Bfd2r
-	 nR9WZLy3d3FdwSwPqPMWjogRlrAw7xRuDrb52qZpRoo2m/lKK6lGMcbbafVP57RB03A==
+	t=1797040578;
+	b=Qk+9xdrlPARw/UvNLD3ufMtrP8BKsw45aKhViqb+V0h3k8+O+8gaSYk31ATtWYe6XVJB
+	 +PLme6nnGfSRao+hwCSAa2lwAEIjwmthdWeZVg/0tvfR1B26WFkdUGpdaJDo+J3ILHX0q
+	 uQdOPoKyDk8Y053DbWDYQ9cMqTUeYhn6+vYzy+MIO0Y51vB3ywxp9TQmYTtDtPZxTOWxd
+	 0vP1xq2YFKWJtZ0GcQdWO6YmaEDbXzx0Vgx+X/+2k57X16/AzP5N460XslE42ngNEpY3s
+	 TSNgm8QB5/zBWJT8Rjhj4vL7wmkjVOU6DSFuleyDPJRbsnoDgn/BNbQlvlPugcQozPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797039822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797040578;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=tgdWqMPdlqhpEDmI2R4kxGqX4JDjvApAI8wuTPTKpds=;
-	b=JrUUn9WZSnpCKrMX07bmR2ycasJT19xBwrAQD2eImy/+F7MBMmvlb5tmsn2QTL0EpUqW
-	 9aYO/cFsc7NnBe3IBjNpAaG/LKpZ3WAIDQLqJ+GIiWNJ9QfxfdD/HXbb7Sr9hzpAwHmEX
-	 MgNljMA5Mv4mq0WcOI9sNKxnyEAsNC6V9zOS9b9PawE290Sx8iOZwwAzYaukJlFyHCMBQ
-	 OYwp1ctqiVw5GvDQvzrLs7BRsJ4HiAVpRMx4RxRdMXykUPpFORTq9X7fzg/ivo1OmfGyf
-	 LFgycmSFReCTR3wnvGoukrJdzSKizJUlYCpfZRBJP+kun4m7jo9IZF8JACPMfvDZG5A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=68zzalTCEwPtmYdT/agMDeSIn/qvEbfjXKhoLuRUWYg=;
+	b=Sc31aokroGBJedxVmLDHD8Z6FdQesarwrVHXOrzxedzUGIJRvjXIRfl9QeyZxgTXEtCK
+	 C94LN6ost3IBG1iGlglER1gJjnJ8S1p46uEdL5RhvOXpqKDi3gwd1Wq+NTyu0K7WOnB8F
+	 8HW1u5uc5kkwKs16lJK55r7yplkl8lRhEY7lSjUHACN9DOgvWFx8M9D4T+eQqSPeprcKi
+	 J78fM6wzq6trlTMda4mhNs8nxtp7cu9we2ZD7JEfG3m02UjvLJDZ3eCtEoHU6BmPJyC4b
+	 lY6iTOr1az7CahbSXDDJM9BoUbovblWG3hLagbES/cvMeAFSXJaI7KJ0mz9kxoDl3NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqKOlDt3;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="fd8EgFS/";
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A96F606A327
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 01:43:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A96F606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17570606A31A
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 01:56:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17570606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqKOlDt3
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so2706865eec.1
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 17:43:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fd8EgFS/
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e9316550d7so204259b3a.2
+        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 17:56:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797039821; x=1797644621; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797040577; x=1797645377; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tgdWqMPdlqhpEDmI2R4kxGqX4JDjvApAI8wuTPTKpds=;
-        b=nqKOlDt3GiLBHib27JbB03/fbhoXeMr0dg/2P7xfNsXD0y5zHzHlPFwlZ+ac2gcv1D
-         5rbbiC+MqwwfOvQ0v2OblRMjPa5mSUpH6kqkqzT6bO/rZta7JCRnFTXYbb+awUhxLJfM
-         /kJt4xLRxX0rZXxaMjeHPE0H4SqWticT1ux8OBh5wSXp6nhEm/zvG5O0uzkGSOQNngUw
-         E036lD1pLvtVsqL+5CbtaWDRsErqzX07U3aNGQDIYIgoafXg3mMHA+0Y0J0Sv6cQMQJF
-         NjkMRRcFhcmOKRAX6OvHKzo65Jwu5xeE7TIRwxDQVHvPIGnWYsPmxW7s9JOKtZke4H8F
-         MOTg==
+        bh=68zzalTCEwPtmYdT/agMDeSIn/qvEbfjXKhoLuRUWYg=;
+        b=fd8EgFS/C/KFD4kmG0YtBoHCIfbg2AdRRWbtDm0oBVLK1lqr7cPIspYE/tO7hCIfns
+         leJGegRHIW0c9klQJ3bX3Y2GY/3ssdOujz66zZuSddQWYxjOqtYBRnPbMlBH79zfN4b8
+         lrRAvtHYSfuFEIfy76y6b8IBKCV1NxYpu4c2I5KiLf1Ki01R3e9qBrJY3FXZpoN2J+Qi
+         eYWFYIRLm0GGXKjN7nx+0EwAinxNIa5IJtxS8O2UmoDl+1q1MAUzIqC5qbWqdfjFeoqg
+         1MAAcIWB6mzN3TRLlsGrEobbQxGfR8V517UnDnEQuULesAWtlKfGIKdsWC2Npur3jrJ2
+         3njg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797039821; x=1797644621;
+        d=1e100.net; s=20260707; t=1797040577; x=1797645377;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tgdWqMPdlqhpEDmI2R4kxGqX4JDjvApAI8wuTPTKpds=;
-        b=Z/ypCC+B8f0oQmSN4fLovMd0WGaawcoACbBTknGbZi8wEii7qex9XnmO+um+CEuMLx
-         YLHmg9AyC1xGiLWhiLTleheobPaJiUAxdeqSlC4xk5OV0O/zYoMHd3Ao1hYAuxo89BWS
-         60u6wYYOdJV2rzVa2xaCpQ6pPGh2MJh2zjqvI1pmzkhvESnIHdtbnYM5wsQUxxpLfgzm
-         pTd19QzILw7r75tDSC1ya5XBU4Q820prjWoME7ZtNMjkknXlmKV72F8yx5KFcla+T0Qs
-         L9SjUFY3JE1aMWjiyPvHbsSpxxm8zzTJquarlBGSAbHrCF9YFoH+LWWnyRqNrldc20hp
-         eVlg==
-X-Forwarded-Encrypted: i=1; AL+hErGRNHNr+4rjWsol+4b8vQlkrXKIcxChcrbAtSuCV2vzhek0BhgFNpzKXCw2AcscFULf42vIue4YcR4QnvkgpA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFl4BM+sL4PbcKO5sSIhpfmuce7YXt3StISz0ATIsPDWb1NPAr
-	dZc2kWpGLPqZNcVlm0nROKN/yHssPT+uQCLsfaFiSHEYVlY4OYRRdE8w1eJt/A==
-X-Gm-Gg: AZFdTZe8M5eGCEMg4btlcS9+MawJImrdV/ZBn2HIz1faPECtiqRZ1byfCO14whIRq7s
-	IwflBFlsLXxMxUHu43KCqTlBRx+2ZwkzxxssfmOfMBFf2hFjB+qyQoXJFZGTqR93DIO7o6IOKYR
-	4ozJxfLpQuLd2MolXYZTv+UkQ3sPiHpbIPf08A4BzZJ/gZ9RaXb7rHSg8JWYdLs24RcS1zA8IH7
-	rPMkOIUwvzYsa+6FV3aM7cUw+JlQydWlTCBC0dGcLc0rnT1rwfgLn9rV6G+EA29gvd2NoEh/GFp
-	QvjW2qhj/pSoIonzwfM5ALxKxVAicQuDUZWc77ZXAwlKAGtjpc5hKjNXTn4OFQz6tYiwgS4z+6T
-	FSwkqnupzrkU+UEF7G6WXQh3vIILtGYxDEoz/QF6pfJgSdOUGOc+m88BUOHzzxQvEmGJRwxrIps
-	rHF6Qf87+FX4JgSZpHVsWsVbxv/rPbCr0fNVFp7E5BuClOicI9RH8xxGenRXPop/65en8MnShGl
-	zfYcN5Cq+y9IXI9t9+VG1EnNYV4Q7YDU33ZZ38n9JnksSVWqh0Ch+upOES9A4WmVA4le20Dkd6Y
-	3eIYFNBVSx+APOckKuslfPlf9wJiuDWrCRPfjWtWmMhlrVh7dYW/ES7SInsus6c+rELevkUM15M
-	baZyhDddcx+dcfdtgcFDAUJDeX8VdRbP1dpc6d4z/bGJTfE7k/04I4ICJ3QfRkxUbFONz5pPD8o
-	VWnZ9TWJkDE780/Zt0SrJiIn3Te2KLht1NWxldy0tiEaECJcoI5c3l2TxnyVo=
-X-Received: by 2002:a05:7300:231c:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-389f63aaa1amr538966eec.27.1797039821181;
-        Fri, 11 Dec 2026 17:43:41 -0800 (PST)
+        bh=68zzalTCEwPtmYdT/agMDeSIn/qvEbfjXKhoLuRUWYg=;
+        b=G0JSh8YvIm07szzLbIRz8au9pQ+nsKU3rlvukiVX0hlfBC7YWP74nvuS88w+mRV7ti
+         /vsu6WmL3HTwCGanKmDFJVPBfuiCYavVYkhpkc69CUWfP/ZxzwP+QQk/V2lqG/n9B5fx
+         /XQtxxjNbTx5l+19g6O6grw5xVEejG6VAmevLvTeybG9Vz3Zfy10r6pAZmUwuWeSf/Jt
+         7uIOgbU860fxu2cT3oX4gZ+9yhGZWxh2Z844Ej2dSjyIPE1TMWg6gD3IXllROR4tp8k9
+         8mG3gDDeZlavGBfFpc9o923bn6mgJwKbF7tayzZH9mvrQUtnAR92lozlTkVJ2GztSHwu
+         2wOg==
+X-Gm-Message-State: AB4q+uElPiAo4pz5DWPFcEG6MGiGBknddiHrW3hZth36SBRW1ckdlR2u
+	mCWRlxfF//eVhseUd88PCj3QJeZjFrrd+KdZf+S+QkWICCK9DUugWO2w
+X-Gm-Gg: AZFdTZft0b4pyZycA9rXP1cSM0WXYinSSRdetDG0y/BNIFtUqS1gxREOo2OpR6ynE2t
+	O9RRQ2f+mN5Sd6O5UU8iVWEO7ve63YRPGKgyxvTTMIFGFz9rNE/18lUJ2R40vZftlDAJRCIHH66
+	EBBPrs+DRp6V8wIGLVOM8GymzWr5S2UcDUPKmdDs6E7X0+bOjvge9ule6UlnJfvoX4ijoqjqPej
+	2mun1vnnW+0OHSDUXSMlzCjUqzRYSu4c6tplX1Oj/mny9fWAKbNFcvQ0YhhLWPXeSRZ0tx11haa
+	DLnKWIuitsra9Wev7Bki/6nwRTvb/ZQ3wE+gR8FBfkeX+0nuci83wh77pwxUo5gktgbA8PzG6cj
+	cKXfXuEpyPJC9abBJs6ZoZZLFEm3qRjkDYua4Vg4eoB1yqQEoud2OWphHE3YwB+WOZfE+zWDCTU
+	e53zm7gVN2Y9ISPhokqLLD9OKPDk54+u6m/Yk6SBTSXwKCuKrh6ws4LC+Nblpf2mGC5zVXq4l10
+	zALZrkbX8/uH32X/dcbbolPOHTQVSxqDGrsjKQjKL9RNpi7jznSO+DVVd358BLsU0bALA0k/OzV
+	7SG/eDTQKgvwXLTiBiQMGVOJIMa21v7WSIoIZJI48Mtn7U2vliIEXvOjJjfpztlODj4m4uTKGuS
+	20dEbEfHw0vGrYYeBKK+DCpe8CZdCiDHJlYLy2VBaXYvYrR7nsfNmHpciXqF1hNPUGMbnqX2Mc1
+	uJ6n5tdJtyMdCmw3abeMFPlGgU0uIfMhqFkCD+7Ttm93LrSPN5lPgXGPlsgbM=
+X-Received: by 2002:a05:6a00:18a2:b0:8e3:ad00:dc73 with SMTP id d2e1a72fcca58-8e7c525cc6cmr4248424b3a.35.1797040577265;
+        Fri, 11 Dec 2026 17:56:17 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm1441812eec.7.2026.12.11.17.43.40
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e7f19a2308sm2848336b3a.17.2026.12.11.17.56.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 17:43:40 -0800 (PST)
+        Fri, 11 Dec 2026 17:56:16 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Nathan Chancellor <nathan@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-wireless@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: [PATCH ath-next v3] wifi: ath9k: mark static lookup tables as const
-Date: Fri, 11 Dec 2026 17:43:31 -0800
-Message-ID: <20261212014331.730781-1-rosenp@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: linux-wireless@vger.kernel.org,
+	David Bauer <mail@david-bauer.net>
+Subject: [PATCH ath-next] wifi: ath9k: advertise MFP on pre-AR9160 chips
+Date: Fri, 11 Dec 2026 17:56:02 -0800
+Message-ID: <20261212015602.741512-1-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -102,69 +96,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PN9Data in ath9k_build_tx99_skb() and bits_per_symbol in xmit.c are
-fixed lookup tables. PN9Data is only used as the source of a memcpy(),
-and bits_per_symbol is only read by ath_compute_num_delims(),
-ath_pkt_duration() and ath_max_framelen().
+From: David Bauer <mail@david-bauer.net>
 
-Mark both const to document that and have the compiler enforce it: a
-future write through either name now fails to build instead of silently
-changing the tx99 payload or the frame duration calculation.
+MFP_CAPABLE is only set on AR9160 and later, or when hardware crypto is
+disabled with nohwcrypt=1. This leaves AR5416/AR5418 and AR9100 (AR913x)
+without 802.11w support.
 
-No change to the generated code: GCC and clang already notice that
-neither table is written and place them in .rodata (or fold PN9Data into
-immediate stores).
+These chips do not need hardware support for it. ath9k_hw_init_mfp()
+already sets sw_mgmt_crypto_tx and sw_mgmt_crypto_rx for them:
+ath9k_set_key() then sets IEEE80211_KEY_FLAG_SW_MGMT_TX on CCMP keys so
+mac80211 encrypts robust management frames in software, and
+ath9k_cmn_rx_skb_postprocess() clears RX_FLAG_DECRYPTED on received
+management frames so mac80211 decrypts them in software. BIP keys are
+never offloaded to hardware.
 
+Set MFP_CAPABLE unconditionally. This also makes the nohwcrypt check
+redundant.
+
+OpenWrt has carried this change since 2020, including on AR913x SoCs.
+
+Signed-off-by: David Bauer <mail@david-bauer.net>
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
-v3: reword commit message: describe the tables' only users, drop the
-    .rodata/optimisation claim (codegen is unchanged with GCC and clang),
-    fix PN9Data continuation-line indentation.
-v2: mention bits_per_symbol.
- drivers/net/wireless/ath/ath9k/tx99.c | 16 ++++++++--------
- drivers/net/wireless/ath/ath9k/xmit.c |  2 +-
- 2 files changed, 9 insertions(+), 9 deletions(-)
+ drivers/net/wireless/ath/ath9k/init.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/tx99.c b/drivers/net/wireless/ath/ath9k/tx99.c
-index f2144fd39093..4451e03111dc 100644
---- a/drivers/net/wireless/ath/ath9k/tx99.c
-+++ b/drivers/net/wireless/ath/ath9k/tx99.c
-@@ -39,14 +39,14 @@ static void ath9k_tx99_stop(struct ath_softc *sc)
+diff --git a/drivers/net/wireless/ath/ath9k/init.c b/drivers/net/wireless/ath/ath9k/init.c
+index 417c728869ae..9dee8d333d51 100644
+--- a/drivers/net/wireless/ath/ath9k/init.c
++++ b/drivers/net/wireless/ath/ath9k/init.c
+@@ -917,6 +917,7 @@ static void ath9k_set_hw_capab(struct ath_softc *sc, struct ieee80211_hw *hw)
+ 	ieee80211_hw_set(hw, HOST_BROADCAST_PS_BUFFERING);
+ 	ieee80211_hw_set(hw, SUPPORT_FAST_XMIT);
+ 	ieee80211_hw_set(hw, SUPPORTS_CLONED_SKBS);
++	ieee80211_hw_set(hw, MFP_CAPABLE);
  
- static struct sk_buff *ath9k_build_tx99_skb(struct ath_softc *sc)
- {
--	static u8 PN9Data[] = {0xff, 0x87, 0xb8, 0x59, 0xb7, 0xa1, 0xcc, 0x24,
--			       0x57, 0x5e, 0x4b, 0x9c, 0x0e, 0xe9, 0xea, 0x50,
--			       0x2a, 0xbe, 0xb4, 0x1b, 0xb6, 0xb0, 0x5d, 0xf1,
--			       0xe6, 0x9a, 0xe3, 0x45, 0xfd, 0x2c, 0x53, 0x18,
--			       0x0c, 0xca, 0xc9, 0xfb, 0x49, 0x37, 0xe5, 0xa8,
--			       0x51, 0x3b, 0x2f, 0x61, 0xaa, 0x72, 0x18, 0x84,
--			       0x02, 0x23, 0x23, 0xab, 0x63, 0x89, 0x51, 0xb3,
--			       0xe7, 0x8b, 0x72, 0x90, 0x4c, 0xe8, 0xfb, 0xc0};
-+	static const u8 PN9Data[] = {0xff, 0x87, 0xb8, 0x59, 0xb7, 0xa1, 0xcc, 0x24,
-+				     0x57, 0x5e, 0x4b, 0x9c, 0x0e, 0xe9, 0xea, 0x50,
-+				     0x2a, 0xbe, 0xb4, 0x1b, 0xb6, 0xb0, 0x5d, 0xf1,
-+				     0xe6, 0x9a, 0xe3, 0x45, 0xfd, 0x2c, 0x53, 0x18,
-+				     0x0c, 0xca, 0xc9, 0xfb, 0x49, 0x37, 0xe5, 0xa8,
-+				     0x51, 0x3b, 0x2f, 0x61, 0xaa, 0x72, 0x18, 0x84,
-+				     0x02, 0x23, 0x23, 0xab, 0x63, 0x89, 0x51, 0xb3,
-+				     0xe7, 0x8b, 0x72, 0x90, 0x4c, 0xe8, 0xfb, 0xc0};
- 	u32 len = 1200;
- 	struct ieee80211_tx_rate *rate;
- 	struct ieee80211_hw *hw = sc->hw;
-diff --git a/drivers/net/wireless/ath/ath9k/xmit.c b/drivers/net/wireless/ath/ath9k/xmit.c
-index 3413bb4906d4..b644749f01c3 100644
---- a/drivers/net/wireless/ath/ath9k/xmit.c
-+++ b/drivers/net/wireless/ath/ath9k/xmit.c
-@@ -41,7 +41,7 @@
- #define ATH9K_PWRTBL_11NG_HT_SHIFT      12
+ 	if (ath9k_ps_enable)
+ 		ieee80211_hw_set(hw, SUPPORTS_PS);
+@@ -929,9 +930,6 @@ static void ath9k_set_hw_capab(struct ath_softc *sc, struct ieee80211_hw *hw)
+ 				IEEE80211_RADIOTAP_MCS_HAVE_STBC;
+ 	}
  
- 
--static u16 bits_per_symbol[][2] = {
-+static const u16 bits_per_symbol[][2] = {
- 	/* 20MHz 40MHz */
- 	{    26,   54 },     /*  0: BPSK */
- 	{    52,  108 },     /*  1: QPSK 1/2 */
+-	if (AR_SREV_9160_10_OR_LATER(sc->sc_ah) || ath9k_modparam_nohwcrypt)
+-		ieee80211_hw_set(hw, MFP_CAPABLE);
+-
+ 	hw->wiphy->features |= NL80211_FEATURE_ACTIVE_MONITOR |
+ 			       NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE |
+ 			       NL80211_FEATURE_P2P_GO_CTWIN;
 -- 
 2.56.1
 
