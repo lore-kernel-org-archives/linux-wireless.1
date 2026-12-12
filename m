@@ -1,55 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080237;
-	b=Hu3jJIAsnBpz+c0dHUFHkIqZZ+2XFNQmruUyE8531njJRogElvOoLhKeDVf3EK1abiJ8
-	 YZ9f2mDE+MYWDwu57yltEVFXbO5YkoSrKiS2thieJDNTfyE8a71QVGwl+SYsCdL3OUTCC
-	 VwBKGb6aGlLi1j3mQGFVOej/Q9or83VvLqJlqZPjpJeDVtkBRWhlJ/blRxD4/r51dpgTH
-	 E/AA0eEGKZSrZmvNKVWYnkkOtQdKh5U4vmuJQ8eOrzyIE4lIlM8H4yerst7wrZjxI+WMi
-	 4HcB6RRvhQHYd/4kF6lpwL1h9LHp/+qX6IKy9jvTuuxTxp0HheuECH7daXwvpwkTwVg==
+	t=1797086380;
+	b=JoK40G8eaOSi3cHOPoOjBBHHy+F07JxcFTqCXx97pfIrId1DR3IB3rMDOiTqyc+DWAI3
+	 dkCoQzvIIHL02FvVPCkqlzv9bah6IsbicwsPB67g0lXkr9wmAak4Kha5bBhaNogl4rk2P
+	 hR72QPUKYZ4iuWDQFt72J3zIZx7dlSJVapKf3NFUU2lMGynUmpYwf/w0RgkIDuuQsfr0r
+	 ZiB2uJ9RydRLG/s/lURCp2PP5111z/B2WkRmaCXYYFennj+2eAqmKOmF/ximLKgdOb0RT
+	 WAuOwbZOfmZIdNwJTQR+9TGL79jPfP97J7ilqPmr4M+OZ+OEaA/9exC9YgfHNMbMxMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080237;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
-	b=PMsY0BmnHWS+eVC/SnD/ojaZWjYC9T0S6nHDbKgc9mZDNeOTbV57Ryge+TwXisT6ytBf
-	 h8wgvIR+vcw1V5UJPv64hJ4YsY2ad1y3WCS9bUOEvWgm3yE+JWTM2fk+xGsz2eQEqTc2Y
-	 i08koPFz2QXYdVoqU56zX4PoPQi5cP+Q+vhcNr/1itix7Sdpl88MB6A9nYlJ8gPT/tlRP
-	 7xEAfD852T/teIx2WGVhUxygE6beUmLewXcRMlFZYAGK2cIjmEj04JEDMuSX46G8qCJaY
-	 Wl1oU5+W35bBDfRoZ/2I6niY2/67PQdkBKr15fQh0FbqBBK9qGdipV3YOg1eejTaBCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086380;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IF7/6eRttocxWeVslAYXJPZTlc9shScApALzz1ZedHo=;
+	b=hdXuW0A7cFQKscsygF+4QDKrKQhqzicKrPC0VUHxLC+vl4Bvt6x5pkGp4nPPZnfdJyEi
+	 4AnOFI6sFLuA31ocbmJZ5wUIPxFEOtnN4/F+CdWbES66NFN1oNfkF83qPJOz7wY0BYFDr
+	 GddG7gGYDpOAwmLB5EyZWi9g8Tky9fKLOqPO0HQ/9dMhwcelUugRfs5Zt0ccE5rfc/gl6
+	 n6pbaHqXlAoc1IfgITQ1HVabO2Kb4+eV89fmp7rfGai05yHvbBLauVNTJpdkPH3iF0luJ
+	 1/Hz0Ya8C0EbaFXoQcLKA+6qgMNtuPRbzjpnWfTDIvgBSoxcRFdcmS/YCiTSXyL8X7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnWFSGBh;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17948606A31A;
-	Sat, 12 Dec 2026 12:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BCD606A325
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 14:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76BCD606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32ED1F00936;
-	Sat, 12 Dec 2026 12:57:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080236;
-	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KuHjzzNwSlX0kaENBAHe9sRT90gOsgqG9JpiBOv3v8l+N65WcMBW/0ASgbxBN17i+
-	 HuTQM2sz52NdgdaSlJQBh084yObcYHm5N0iLTNE/LT2WY3PzUNr27hkuLPEwjNkzgw
-	 KmqXOhyLU4AmubVtnnmee0i4Pm/Ewt1xgo4AwgCmNFBSTUS9uQvkEcwZdYTa1p9Sv3
-	 iyoEtPnGQAT83OX+/shTGREe6OScvpI4ztAgrLxEkyigCnwVgQOlIp5K/V6oFVgE6s
-	 DlEinW6huwFK06Juv00b9ioXZu0LueLuOlH4iLyeF5A1ITbTV47XUO/y+GG9tY1tDd
-	 xMistjZgx6ODg==
-Date: Sat, 12 Dec 2026 13:57:12 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com
-Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
-References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dnWFSGBh
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so4369897c88.1
+        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 06:39:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797086379; x=1797691179; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IF7/6eRttocxWeVslAYXJPZTlc9shScApALzz1ZedHo=;
+        b=dnWFSGBh8xfHegu/cl2xcKavwqyUxOFao51K9sPYJL4C8IwkajxFFUtPs41bcSLLAN
+         Owt5HgGyJH/ZAivHTtCbQL+HjHNLPYgtDEwFi4m0nBLFU4KGAXtoEBYnGQSi3OAn4TkQ
+         cU1NdpSMK+XhOJRF15A/YvL4vww6g0Jdu3Ze43Sd3C04C+KjIgIeGH5+E4NCNRUBgDfb
+         xU5I5dXPlA5ZJzm5heKFCCEDXRwdj8ttUHP3xQUHmBg3NKPa2bHpDsp+sOvDmcsecBvp
+         DZCiEvFaC/t/ifaHHwCmalhI/Z/MhsTjGoMG+XKvOII/WhH160mFx1B4Yn9rKSTbYEF7
+         hDIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797086379; x=1797691179;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IF7/6eRttocxWeVslAYXJPZTlc9shScApALzz1ZedHo=;
+        b=ug8yoGOMeJIsKbgRP+JnnW0N7kudeWVQDZ9pCigJdWr8hhG8UU0yhFI2/9o8KdwZ4p
+         GDQPQ/9ay+V9KihMt4yuxjLC3gNhYH8fJgZaawItXwtjIIjh6a7B2JPxc+yHdshzOIsl
+         Rh/Qn2gpPK7u1xFbmcYV4uIoapXhslDLFa5OvU4yXZiUFanXZVLoEAdvPZ8Mps8DNRN/
+         8ViQFi1ne4vvaA09DeV6iL7V5vKZbpdTClNlPtNLKgSc0f5Km+01gFwuts4aCQttxTsC
+         yE/kDnQCf+slmtw7pff7huqwKnEns9LZA/1qGAmFu+yro6d/GaWvV5ConZG2ga66nry9
+         CozA==
+X-Forwarded-Encrypted: i=1; AL+hErFf4NS3OBnSqzlF0bI03VrxJXqX3e/Qhl00qtAJcSHhxWX1oMDLy1mFJeHAtws0QkC5ipvtQvM1pkVQz2cAWA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AaBD1h4nzKHS9F0A8eqLHIVmCHyFx0Ugz7ZF65t7vzuHcl9h0
+	sjPB8Dj8w3NeyTPhPyOs1e5aj7+/MCminzdD3Vw1w9wUhGrWsIIOf9Ax
+X-Gm-Gg: AZFdTZcYrXlrM5bsuev9R42TJLEFFTkQ75bown2CaDqZ9F2jrFVSDcoiF7ArTt+/jS1
+	DcahQWi5ueu4b5R3RLP5abBD+aZj5F05xiLJVj5YgZcROUR3zSp28gDEzzFfJN75wMklI2guq8r
+	q0NX1hDWB7xaRJKt01I3n+CeeMVEhLtQvDEAEFUBQ3Psw72wM1OCBjs4H2C+Tsl7aTyYsbD15J6
+	iZ8Opf2P4DxrP9eM67c6Nq3ca6SZjaYXLfzwJkKbCkwNzhM4MU8MHXjIjLOxeNNmARoVF2747aS
+	nCHF75zSIbjXGSavMXK3QkQN0WUqxK7C1KHVUgUYDw01JXNjO8xYGleQclpZUEmMV7q4ehl7Rb0
+	lmUL8ieCulQl3fwx5BkpiYMJnNZWsh5tvR9m0aqyXryRudBLilHhf+cablNMsx4bh5a7781a5t7
+	9Dc+5tVFsuL+daczdpdQHZmvcOkmHz7H08VLhSLHEqTZ94WX1bC9AoqagbNpeYfir20GNAiKMXK
+	98C8Eoyytcc36wOXYBiSflevQcyV8fmG2/GjVfO0B4StoEx0+BJJMvRb1vz8VHPrS+orZIKafW+
+	aJ1vS1JE+ObeB8sFNBmDSy6+O7TiENlokcRm/8f/aX5ZAJUSQ/V/CtaM3b9ol152As0wmHsc0q3
+	I0P87nrIEfJC23AwY8t53CDEd
+X-Received: by 2002:a05:701b:42cb:20b0:1b6:1ed4:a11 with SMTP id a92af1059eb24-1b6252bc761mr746567c88.28.1797086378434;
+        Sat, 12 Dec 2026 06:39:38 -0800 (PST)
+Received: from localhost.localdomain ([2804:7f0:b101:e75a:8c19:41af:a7dc:2265])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6221366c9sm7301275c88.6.2026.12.12.06.39.37
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 12 Dec 2026 06:39:38 -0800 (PST)
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
+To: chunkeey@googlemail.com
+Cc: Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] wifi: p54: only accept the known Longbow calibration layout
+Date: Sat, 12 Dec 2026 11:39:35 -0300
+Message-Id: <20261212143935.59794-1-joasantonio108@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,137 +96,96 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j2n465yrqpfhacqo"
-Content-Disposition: inline
-In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+Content-Transfer-Encoding: 8bit
 
+On Longbow front ends p54_scan() copies one power-limit entry and one
+calibration curve entry into the fixed-size scan body, using the
+entry_size taken from the EEPROM:
 
---j2n465yrqpfhacqo
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com
-Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
-References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+	memcpy(&body->longbow.power_limits, ..., output_limit->entry_size);
+	memcpy(&body->longbow.curve_data, ..., curve_data->entry_size);
 
-Hi Mariia,
+The _CUSTOM variants of both records take entry_size straight from the
+record through p54_convert_db(), and PDR_PRISM_PA_CAL_CURVE_DATA derives
+it from points_per_channel. Nothing ties these sizes to the 260 byte
+Longbow scan body, so an EEPROM read back from a malicious or broken
+device can make the copies run far past the end of the skb and corrupt
+the slab as soon as the interface is brought up and a channel is set.
 
-> Date: 2026-12-11 23:19:10-0800
-> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
->
-> From: Bill Wendling <morbo@google.com>
->=20
-> brcmf_fw_alloc_request() constructs firmware file paths by chaining
-> strscpy() and multiple strlcat() calls for the module parameter path,
-> separator, base name, and extension.
->=20
-> In preparation for removing the deprecated strlcat() API[1], format the
-> complete firmware path in a single snprintf() call.
->=20
-> Link: https://github.com/KSPP/linux/issues/370 [1]
-> Signed-off-by: Bill Wendling <morbo@google.com>
-> Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-> ---
-> Changes in v2:
-> - Consolidate the two snprintf() calls into one, using mp_path_len
->   to preserve the empty firmware path behavior (thanks to Kees
->   and Arend).
-> - Drop the inherited CodeMender Cc and Assisted-by trailers.
->=20
-> v1: https://lore.kernel.org/all/20261014005553.71803-1-nikitash.mariiaw@g=
-mail.com/
->=20
-> I am shepherding this patch from Bill Wendling's original strlcat()
-> removal series:
-> https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
->=20
-> The initial implementation was developed with the assistance of
-> Google's CodeMender agent.
->=20
->  .../broadcom/brcm80211/brcmfmac/firmware.c    | 19 +++----------------
->  1 file changed, 3 insertions(+), 16 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c =
-b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
-> index a2ee7b43aa21..bf2330abe79d 100644
-> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
-> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
-> @@ -850,22 +850,9 @@ brcmf_fw_alloc_request(u32 chip, u32 chiprev,
->  	fwreq->n_items =3D n_fwnames;
-> =20
->  	for (j =3D 0; j < n_fwnames; j++) {
-> -		fwreq->items[j].path =3D fwnames[j].path;
-> -		fwnames[j].path[0] =3D '\0';
-> -		/* check if firmware path is provided by module parameter */
-> -		if (brcmf_mp_global.firmware_path[0] !=3D '\0') {
+The known Longbow EEPROM (p54spi_eeprom.h) uses 26 byte power-limit
+entries and 238 byte curve data entries, without an offset. With those
+the copies land in the scan body plus two bytes that are overwritten by
+the RSSI data put right after it, which is how the firmware has always
+been fed. Rather than changing what p54_scan() sends, reject any other
+layout for Longbow while parsing the EEPROM, so existing devices keep
+working and nothing larger can reach the copies.
 
-What happened to the conditional?  Why is it being removed?
+Suggested-by: Christian Lamparter <chunkeey@googlemail.com>
+Fixes: 6917f506a03b ("p54: longbow frontend support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+---
 
-I see kees mentioned in v1 that it was confusing, but it might be even
-more confusing to remove it silently in a commit about strlcat(3) and
-snprintf(3).  The commit message should say something about it.  How
-about doing that in a preceding commit?
+Notes:
+    Changes in v2:
+    - Validate the Longbow calibration layout in the EEPROM parser instead
+      of failing in p54_scan(), as suggested by Christian. v1 compared the
+      curve entry against 226 bytes and would have rejected the 238 byte
+      entries of the known Longbow EEPROM.
+    - v1: https://lore.kernel.org/all/20261211125213.14026-1-joasantonio108@gmail.com/
+    
+    Found and fixed with the help of an AI assistant; I reviewed the
+    analysis and the fix.
 
+ drivers/net/wireless/intersil/p54/eeprom.c | 28 ++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
 
-Have a lovely day!
-Alex
+diff --git a/drivers/net/wireless/intersil/p54/eeprom.c b/drivers/net/wireless/intersil/p54/eeprom.c
+index 0475222d54fc1..3f97337e7483b 100644
+--- a/drivers/net/wireless/intersil/p54/eeprom.c
++++ b/drivers/net/wireless/intersil/p54/eeprom.c
+@@ -732,6 +732,26 @@ static struct p54_cal_database *p54_convert_db(struct pda_custom_wrapper *src,
+ 	return dst;
+ }
+ 
++/*
++ * p54_scan() copies a whole output limit and curve data entry into the
++ * fixed-size Longbow scan body. Only accept the layout used by the known
++ * Longbow EEPROM (see p54spi_eeprom.h): 26 byte power limit entries and
++ * 238 byte curve data entries, both without an offset.
++ */
++static bool p54_longbow_cal_valid(struct p54_common *priv)
++{
++	const size_t limit_size = sizeof(__le16) +
++		sizeof(struct p54_channel_output_limit_longbow);
++	const size_t curve_size = sizeof(__le16) +
++		sizeof(struct p54_scan_body_longbow) -
++		offsetof(struct p54_scan_body_longbow, curve_data);
++
++	return priv->output_limit->entry_size == limit_size &&
++	       priv->output_limit->offset == 0 &&
++	       priv->curve_data->entry_size == curve_size &&
++	       priv->curve_data->offset == 0;
++}
++
+ int p54_parse_eeprom(struct ieee80211_hw *dev, void *eeprom, int len)
+ {
+ 	struct p54_common *priv = dev->priv;
+@@ -902,6 +922,14 @@ int p54_parse_eeprom(struct ieee80211_hw *dev, void *eeprom, int len)
+ 
+ 	priv->rxhw = synth & PDR_SYNTH_FRONTEND_MASK;
+ 
++	if (priv->rxhw == PDR_SYNTH_FRONTEND_LONGBOW &&
++	    !p54_longbow_cal_valid(priv)) {
++		wiphy_err(dev->wiphy,
++			  "unexpected longbow calibration data layout!\n");
++		err = -EINVAL;
++		goto err;
++	}
++
+ 	err = p54_generate_channel_lists(dev);
+ 	if (err)
+ 		goto err;
+-- 
+2.39.5 (Apple Git-154)
 
-> -			strscpy(fwnames[j].path, mp_path,
-> -				BRCMF_FW_NAME_LEN);
-> -
-> -			if (end !=3D '/') {
-> -				strlcat(fwnames[j].path, "/",
-> -					BRCMF_FW_NAME_LEN);
-> -			}
-> -		}
-> -		strlcat(fwnames[j].path, mapping_table[i].fw_base,
-> -			BRCMF_FW_NAME_LEN);
-> -		strlcat(fwnames[j].path, fwnames[j].extension,
-> -			BRCMF_FW_NAME_LEN);
-> +		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
-> +			 (mp_path_len && end !=3D '/') ? "/" : "",
-> +			 mapping_table[i].fw_base, fwnames[j].extension);
->  		fwreq->items[j].path =3D fwnames[j].path;
->  	}
-> =20
->=20
-> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-> --=20
-> 2.43.0
->=20
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---j2n465yrqpfhacqo
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdRKIACgkQ64mZXMKQ
-wqk4mxAAjRkaRjwMRqFJa4rPdKWCsNer+LLAo273Z8veRMHrjdaioEiDp5grPG7W
-jaT0FFz3FE5+QfSDbvewfiwUAW5cKqoCFX7eiu7GRsM7wPnmAcsR115h3diBiAzu
-bKpTg1aiWK6DqEAjbbipvVdIuhJqPZgPCTPtIWoVwLxJDpHYAxTrkHHCGCrKNXgL
-fIvA4qCR6a9xyXNP3GYyQZEWebYOpgIE1DS+/URz89AZYJVutzTd/5v9m0eXUZeW
-5Ab01j1PJdyLb3zLI+i+CkyDRl9iE0m4wcfVIzIpY0h/GBCixc06JGQ6X1dpz7Qt
-nfmtCSn4NHKhMSleGuSV7k5eqtuqRNXnJrtcJD9cspb6oEn/JMxaBVn5sibJzxRM
-SsKI/D29xvXpuMeokUVqmIVbUQ1ETqnYdUlGHRURsnvTfKgHA3eZhCncPRKbhaEN
-SrQIlX52lcQ04ON0iGO7mOBvUnhL0Tsj0Gn5JyTuDzBxdrG93KFtSSP3lhKeSrGi
-DD4zoOJDSzJ1ToN+rX58HNWNwTTySeCHVAaUvi5U7zsLaKguXDvBld27sXaEkg3y
-dm2IBl+pD4HPFbjfndEAkCCJPDQVllaaAUgJPhjA19n1wBNPITYnuJVWUC1XB66y
-0ibaF0T34iXXztXBLSx6/gTYt8HNp6jp76m0HgsUx7c8e1unuPM=
-=ziAt
------END PGP SIGNATURE-----
-
---j2n465yrqpfhacqo--
