@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072256;
-	b=vUWbHiPCb7RdJ6Cx6Hi2GvwOpm7azj5RS+4ngd+Dc3CulzbocDxiAIRmGFIDdppbdF+2
-	 gFJ7iGl/1A4UKWQT2FQpAGCwchy862QBPE/E6i1MqjLgrnbxHkSen8+CHiftLSRRkAP1l
-	 cWgy40lRTs3QGGxA+QbZuV+8HTfKO8aMUUs8W1Bv83gMvuZJS8Mb5lpD5+YFbjyryLqxs
-	 dDAWAkLmrWwjURAbBiz3r8iTgavAu4MOcB41xRWp9X8EqeenP0ldVHgo8EBJVv6g6GerR
-	 /qvlDXB/Do0gtXJy10qvAYK8zuTvibfC0efw5lVvqDQtDtSB2OF0fElbnQ/Coa87dMA==
+	t=1797072904;
+	b=cGs4cF68dNe7FKVN81xf5k6TiztMzx7L6y9j0eN1Drkgo292O+uyb5leZldwkQ5Idohs
+	 y9JIabGFs253yxrmGukHtlk+SLMwHVCcwVjzIx/Ie5RkC/mi1aKWPpQE7KmS+rLWnURHQ
+	 pwQSvLsdpmhlUfX+GZPGj+5t5dosAd4wx0yjslB9P7VImLaULG8V+FFKDT4oBKW38OhRG
+	 KF4lz6b6DTG0MQKiwVj14w4PgF5YndHb4R0eI7XUHk9hPSZb78UX+4s3Bloz2CKOk8CO4
+	 EJzDEPyPbgqV3Ouv9AHfeWbipvGrXT716YteC6s9q6Ig6fcoN76a+233midw1WLfUVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072256;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=mlWpX54TwOlk86krsY4yGxMENUJQzgOUM0CFd2qg0rE=;
-	b=hP/xdlw+AYonBSWHxg7wGhXoSIKRPixVMbUwm35Apw/f/AbXgI5QL7nTccFjV6KpM+8x
-	 GOWC1rKvr2WV0/tSNu9iD2XHsXruNaGr0OnXFyLotwoH5LegVOqJk9UGnklyYVUTR/oAL
-	 0Djo+l3fhWPuibDr8nisL1HTTwC6h2NMruAOh5hrLhYe75ExrxIaJzlAwqkbTcWHqlwTi
-	 ZeTJtVyW51I0TngD7RHO4cpk09F8UYw6wVoUyx9FcrZf6ociY+hr2sVJkPGpELeg/4blm
-	 Rc/qm5YdXue/8y9hWS31F1+nmFt3PVmkrbVE8G7dI+CpYlvpbZ9uopCQsI1kX6573ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797072904;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=8XufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=;
+	b=Nma3rJwnM31TcAEUzN3zBCRhDqCX31aU4QmcEg1IyFNureaBIz/y08suvpDgHP8ZmRud
+	 v9xoThoQMH7pmZ0b82Wq0+B5Z3mrvZFfROP3K4Ru+XNz+b4CDNvRocT4jpp9gC4i/pc02
+	 UQeP8Oc/ounU9Re80867d3BfEDIEUNhRxfkBR2ulFDvLwFUwjcKeA+JNcl/LL6GQB1ktp
+	 jJTFeE4RsGSkikiLuygkOdklH+AHBQ+PtGaJWQqjxhuC+O/ruTqn78QqUTv4k6Iave02q
+	 M6IH2Rd2w7lxzE8bmfV+RmF6SEouDiahlKfTnJ+kXxMVoeH535KNU04pR1Tb7cnwn8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nbd.name;
-	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b="LL/bO4VI";
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDE1606A327;
-	Sat, 12 Dec 2026 10:44:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDE1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59090606A31D;
+	Sat, 12 Dec 2026 10:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59090606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=LL/bO4VI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
-	s=20160729; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=mlWpX54TwOlk86krsY4yGxMENUJQzgOUM0CFd2qg0rE=; b=LL/bO4VIMNJw0ebcHWTHkcAz6+
-	hugUP/ZBEFyl7Y43Y2vhWW7vf2TM5+rPjfGUVDqtC29igodDDweFaF6f/l57kGqqXTxophIvkIKhS
-	hJrj+jNrPeZk1Cb8wEPnQubHtXm4vuxlQ8c+R+6XXdPWWOLniH99Zb2l/nHi9yCLILTU=;
-Received: from p54a43f01.dip0.t-ipconnect.de ([84.164.63.1] helo=nf.local)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.96)
-	(envelope-from <nbd@nbd.name>)
-	id 1xcKa2-001jCP-1G;
-	Sat, 12 Dec 2026 11:43:54 +0100
-Message-ID: <022782f8-ba17-44cf-af91-40de9c970adb@nbd.name>
-Date: Sat, 12 Dec 2026 11:43:53 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8X
+	ufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=; b=SJMTmVzI2wsoPdjtdn
+	FmSa489Z9WBg5Afo/jRqh0nfyiHUJgPVSgQi5yeuHOBOA/FOn+4yfl+0/iszbtMe
+	7LmMHknR4Mi4d/tr129WTPT0mkQlHB8m+Iivj8FiaY3b8NiFx/lqEq4mBNRB14GY
+	OgysxnaqrWuL6i729659EpGY0=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD399H1Jx1rq9fBNw--.54343S2;
+	Sat, 12 Dec 2026 18:54:46 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Ajay Singh <ajay.kathat@microchip.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: wilc1000: do not leave dangling monitor_dev on registration failure
+Date: Sat, 12 Dec 2026 18:54:45 +0800
+Message-ID: <20261212105445.82947-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,103 +61,80 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] wifi: mt76: mt7603: add MT7603U USB support
-To: llamapersonaltv@gmail.com, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>, Matthias Brugger
- <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-References: <20261127-mt7603u-v1-0-369bee9846f8@gmail.com>
-Content-Language: en-US
-From: Felix Fietkau <nbd@nbd.name>
-Autocrypt: addr=nbd@nbd.name; keydata=
- xsDiBEah5CcRBADIY7pu4LIv3jBlyQ/2u87iIZGe6f0f8pyB4UjzfJNXhJb8JylYYRzIOSxh
- ExKsdLCnJqsG1PY1mqTtoG8sONpwsHr2oJ4itjcGHfn5NJSUGTbtbbxLro13tHkGFCoCr4Z5
- Pv+XRgiANSpYlIigiMbOkide6wbggQK32tC20QxUIwCg4k6dtV/4kwEeiOUfErq00TVqIiEE
- AKcUi4taOuh/PQWx/Ujjl/P1LfJXqLKRPa8PwD4j2yjoc9l+7LptSxJThL9KSu6gtXQjcoR2
- vCK0OeYJhgO4kYMI78h1TSaxmtImEAnjFPYJYVsxrhay92jisYc7z5R/76AaELfF6RCjjGeP
- wdalulG+erWju710Bif7E1yjYVWeA/9Wd1lsOmx6uwwYgNqoFtcAunDaMKi9xVQW18FsUusM
- TdRvTZLBpoUAy+MajAL+R73TwLq3LnKpIcCwftyQXK5pEDKq57OhxJVv1Q8XkA9Dn1SBOjNB
- l25vJDFAT9ntp9THeDD2fv15yk4EKpWhu4H00/YX8KkhFsrtUs69+vZQwc0cRmVsaXggRmll
- dGthdSA8bmJkQG5iZC5uYW1lPsJgBBMRAgAgBQJGoeQnAhsjBgsJCAcDAgQVAggDBBYCAwEC
- HgECF4AACgkQ130UHQKnbvXsvgCgjsAIIOsY7xZ8VcSm7NABpi91yTMAniMMmH7FRenEAYMa
- VrwYTIThkTlQzsFNBEah5FQQCACMIep/hTzgPZ9HbCTKm9xN4bZX0JjrqjFem1Nxf3MBM5vN
- CYGBn8F4sGIzPmLhl4xFeq3k5irVg/YvxSDbQN6NJv8o+tP6zsMeWX2JjtV0P4aDIN1pK2/w
- VxcicArw0VYdv2ZCarccFBgH2a6GjswqlCqVM3gNIMI8ikzenKcso8YErGGiKYeMEZLwHaxE
- Y7mTPuOTrWL8uWWRL5mVjhZEVvDez6em/OYvzBwbkhImrryF29e3Po2cfY2n7EKjjr3/141K
- DHBBdgXlPNfDwROnA5ugjjEBjwkwBQqPpDA7AYPvpHh5vLbZnVGu5CwG7NAsrb2isRmjYoqk
- wu++3117AAMFB/9S0Sj7qFFQcD4laADVsabTpNNpaV4wAgVTRHKV/kC9luItzwDnUcsZUPdQ
- f3MueRJ3jIHU0UmRBG3uQftqbZJj3ikhnfvyLmkCNe+/hXhPu9sGvXyi2D4vszICvc1KL4RD
- aLSrOsROx22eZ26KqcW4ny7+va2FnvjsZgI8h4sDmaLzKczVRIiLITiMpLFEU/VoSv0m1F4B
- FtRgoiyjFzigWG0MsTdAN6FJzGh4mWWGIlE7o5JraNhnTd+yTUIPtw3ym6l8P+gbvfoZida0
- TspgwBWLnXQvP5EDvlZnNaKa/3oBes6z0QdaSOwZCRA3QSLHBwtgUsrT6RxRSweLrcabwkkE
- GBECAAkFAkah5FQCGwwACgkQ130UHQKnbvW2GgCeMncXpbbWNT2AtoAYICrKyX5R3iMAoMhw
- cL98efvrjdstUfTCP2pfetyN
-In-Reply-To: <20261127-mt7603u-v1-0-369bee9846f8@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD399H1Jx1rq9fBNw--.54343S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWfGrykCw47tFWfCFyDJrb_yoW5Gry5pa
+	1UGa4Skry8ur47W3WxXF43Ja4jgw1Iya47uFWfCw1Y9rsxCrWSqr1UGrWjgFy5ZFW5JFyF
+	vFyDJrW8Wa18Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWsjbUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xYpvGsdJ-bf8QAA3R
 
-On 27.11.26 09:35, Murad Dadashev via B4 Relay wrote:
-> This series adds support for MT7603U USB 2.0 dongles (0e8d:7603) to the
-> mt7603 driver. It follows the layout of mt7615/mt7663u: the core code
-> moves into a new mt7603-common module, and the PCIe/SoC glue and the
-> new USB driver become separate modules on top of it.
-> 
-> Patches 1-7 prepare the shared code. Apart from the module split, the
-> changes that affect MT7603E and MT76x8 are:
-> 
-> - patch 4 only passes the TSSI enable flag to the firmware when the
->    eFuse has a TSSI slope. The tested dongle sets the flag without any
->    TSSI calibration, and the firmware stops transmitting in AP mode
->    when TSSI is enabled.
-> - patch 5 adds set_antenna with separate TX and RX masks. The tested
->    dongle loses about half of its two-stream frames on one TX chain;
->    "iw phy phyX set antenna 1 3" keeps both RX chains and uses one TX
->    stream.
-> 
-> Everything else that touches shared code only changes behaviour on
-> non-MMIO buses: register access over USB sleeps, so WTBL updates that
-> run in atomic context are deferred to work items, and PCIe-only setup
-> is skipped.
-> 
-> Patch 8 adds the MT7603 queue mapping to mt76-usb, patch 9 adds the
-> USB driver, and patch 10 adds AP mode, using an hrtimer computed from
-> the TSF instead of the pre-TBTT interrupt to refill the hardware beacon
-> and broadcast queues.
-> 
-> The device works with the existing mt7603_e2.bin firmware.
-> 
-> Tested on a 0e8d:7603 dongle on a Raspberry Pi 4, with the series
-> backported to 6.18:
-> - station mode with WPA2 on 2.4 GHz
-> - AP mode with hostapd and WPA2, about 56 Mbit/s in each direction
->    with a single client at MCS 7
-> 
-> MT7603E and MT76x8 are build tested only, as I do not have that
-> hardware.
-> 
-> Claude Code was used throughout development of this series, for parts
-> of the code and changelogs, and for debugging. I reviewed the patches
-> and tested them on real hardware as described above.
-Please fix the following issues and resubmit:
+wilc_wfi_init_mon_interface() stores the allocated net_device into
+wl->monitor_dev before register_netdevice() runs. When registration
+fails, it calls free_netdev(wl->monitor_dev) without clearing
+wl->monitor_dev, leaving a dangling pointer that subsequent init,
+deinit, or RX paths can dereference or unregister.
 
-- mt76/Makefile must use CONFIG_MT7603_COMMON.
-- The TSSI check reads 0x076, a 5 GHz field. It may also disable TSSI on 
-MT7603E and MT76x8.
-- set_antenna: chainmask must follow tx_ant. mt76 uses it only for the 
-TX power delta.
-- AP power save on USB:
-   - The deferred PS writes are not ordered against TX.
-   - Filtered frames never return to psq, because USB RX always passes 
-MT_RXQ_MAIN.
-- Work items must synchronise with teardown:
-   - pre_tbtt_work uses vif and wcid across sleeping I/O.
-   - rate_list leaks at disconnect.
-- mt7603u_tx_prepare_skb(): release the pktid on the pad error path.
+Initialize the net_device and priv->real_ndev via a local pointer and
+assign wl->monitor_dev only after register_netdevice() succeeds.
 
-Thanks,
+LLM assistance was used for code review.
+Runtime testing was not performed due to lack of the required hardware.
 
-- Felix
+Fixes: 55bd14997867 ("net: wilc1000: clean up resource in error path of init mon interface")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/net/wireless/microchip/wilc1000/mon.c | 22 ++++++++++---------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
+
+diff --git a/drivers/net/wireless/microchip/wilc1000/mon.c b/drivers/net/wireless/microchip/wilc1000/mon.c
+index 9b8c083b4..df95572b3 100644
+--- a/drivers/net/wireless/microchip/wilc1000/mon.c
++++ b/drivers/net/wireless/microchip/wilc1000/mon.c
+@@ -239,28 +239,30 @@ struct net_device *wilc_wfi_init_mon_interface(struct wilc *wl,
+ 					       struct net_device *real_dev)
+ {
+ 	struct wilc_wfi_mon_priv *priv;
++	struct net_device *ndev;
+ 
+ 	/* If monitor interface is already initialized, return it */
+ 	if (wl->monitor_dev)
+ 		return wl->monitor_dev;
+ 
+-	wl->monitor_dev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
+-	if (!wl->monitor_dev)
++	ndev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
++	if (!ndev)
+ 		return NULL;
+ 
+-	wl->monitor_dev->type = ARPHRD_IEEE80211_RADIOTAP;
+-	strscpy(wl->monitor_dev->name, name, IFNAMSIZ);
+-	wl->monitor_dev->netdev_ops = &wilc_wfi_netdev_ops;
+-	wl->monitor_dev->needs_free_netdev = true;
++	ndev->type = ARPHRD_IEEE80211_RADIOTAP;
++	strscpy(ndev->name, name, IFNAMSIZ);
++	ndev->netdev_ops = &wilc_wfi_netdev_ops;
++	ndev->needs_free_netdev = true;
++	priv = netdev_priv(ndev);
++	priv->real_ndev = real_dev;
+ 
+-	if (register_netdevice(wl->monitor_dev)) {
++	if (register_netdevice(ndev)) {
+ 		netdev_err(real_dev, "register_netdevice failed\n");
+-		free_netdev(wl->monitor_dev);
++		free_netdev(ndev);
+ 		return NULL;
+ 	}
+-	priv = netdev_priv(wl->monitor_dev);
+ 
+-	priv->real_ndev = real_dev;
++	wl->monitor_dev = ndev;
+ 
+ 	return wl->monitor_dev;
+ }
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
+
