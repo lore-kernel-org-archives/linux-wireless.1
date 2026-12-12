@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797109065;
-	b=ef7zncEx8GQrXuBelFhkgaFGoRlQpDbnXP1EROph62uAtGEx7KS3oZuBlBqZOD8p2hLq
-	 sBDH2XJlqJdZLyisvjA4XNpKZKZaZAQIiDc5yS+Q5oYKWwJh0q6u1VueVFHpkKgGgih+B
-	 LsAYC1pZyQlbm5L4v/NeArcwZH/nkRINJ8a0UTMy0UpmG3wWg7TyLkkCwAsn1mI87+fYf
-	 s3nezMc2j2F4IaDg5ORgoCD2rAhja8eCztPZxaO8bAV4t6J2p3ZQeL0Pwl0RUGd/4l75q
-	 0T1QJnv8YZu1Ypt1lxRRhHtj9SFkCVT85LES5yoOmRWz3r1jtNBBdBjLPE6YZJrG6pA==
+	t=1797109066;
+	b=Bs+PNe8UochyJbEQ/afzkqwfr0q4Jq1F/soc211ikWnFE+mbQhMGmOzjvegQbV1/v9Xs
+	 QRsf/QqE4FTM/AMocVF31mxiONT0mW9xTVl9XvsyV8t9xlFn2wLRDehrIrVW6NeE45G6D
+	 lz3DqiSjYS7cAbow0z3wydXk0J26OQGGSJ3KocNNwZ/zUy9NqN/6yurZ5QJ+YGR9bEKJh
+	 cAyYg3LMxJ1XmjY5K90ZaZjkMtVS8TiE70eEfueC4fZ6BccCTNb1S7s0mflMQi7ffNDGE
+	 xhlp2oaI46NZneut1DCeePVruEgFMiSG7W074hMRZvhSyqmSQCtxIBAEqysqmePV8qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797109065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797109066;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gWTBUNJiGgIrKg7cDACvcKAEorWgK6uPYn0KYxpmirg=;
-	b=DNC56475/BBX5pnxG3/2zVqlOWaDf28L9HOxZdtzc/l33h1C3M0ozTix55LHqfMBJcsp
-	 3z2BL9Z9pDWBY7unk2VAX4YKKyXKPYgHUEFNRMul2VnACBodezqLlEJCLo30Ftekus90J
-	 +frtrHtRX0s+jiSH2dIzjeLvSC8fFq15VAcxX6AusjmJhx9CG3JKqWeVpkG0K+zLdqHf2
-	 csrK6PdEY161c31ZHAiYSxuH7YLz9qhKQ+1nZs/wbVNIVPYoM+yl9T26vuiRqZp8HcHvs
-	 zXmw1pyBViNu0eXEzwDVDDmHc1RSlKKjAiA/RazbIVP8I8yLJ8MHyqGVY2BQA75ocoA==
+	bh=fB50O+7Fetg1RczB5W/xAb4FgUzsboiIv2m4mhHI45w=;
+	b=pHEGMWkROl2ZpQjam1Lr9hzR9yccuUv2N/lU6pDHaIYaFv3PQ5s5WwwtGTGWiSmuqyPt
+	 V+qKj+HZQxF8BWlvF0rx35F9KzEx7hdPLzJeETHxaGdySKUlQ4PyCTnqYc0ZndAr76fMG
+	 VjULTlkuYEK4iYIo8Z5g63G3IsKMpoywosfnbsZ1OpEpfLWkZ/oEK/GsCn4ABbKp/83FC
+	 6ghNfKFvO2KYyH+f6vbQXo/DkWkvTqq8vNKQYjkTBjPzh+PsUOmA6PaZ9eK0uw22Ow8Cl
+	 2yf3mjq0YIof++p8uooKYDu3ujIywVsSWy1FMxIxBikQ2x3O0Qdxe1/APQl7CAbLtmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nbd.name;
 	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=bOzdFkAl;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=O5eJIPg5;
 	arc=none smtp.remote-ip=46.4.11.11
 Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E92C60A2601
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E21E606A6B4
 	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 20:57:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E92C60A2601
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E21E606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=bOzdFkAl
+	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=O5eJIPg5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
 	s=20160729; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=gWTBUNJiGgIrKg7cDACvcKAEorWgK6uPYn0KYxpmirg=; b=bOzdFkAlaim5p3nNXT2SrxSLZM
-	jnSiHHGGmjylZbSQ9kwDFA1YAwIxgPw2jM0D4v7B/AED367q6z8Lg8VwEpSz/T1JTYHayYJPOT6HX
-	uyupv/66C3ddD0yA0KY/x7QspHKJvfKotEF9HCAIFXkh0DZeBl/PIoR4Z4svevQZmi/I=;
+	bh=fB50O+7Fetg1RczB5W/xAb4FgUzsboiIv2m4mhHI45w=; b=O5eJIPg57vV4qrfsDhEUgaV4S8
+	nWCglMce3N2NXyGRC9yuI6Ns1O4Cp09uy/d23rajzCTfpiVj9vArL4WdODtQp6ukI8CkJhlxS0wXi
+	1SgDvZqzoW3FH3GBPtqFYGJ5n/ZO1fjeuSDZgI/c33uUggpv9jg/6BUJTpMxGfMKMsrE=;
 Received: from p200300cadf12440000000000000005bb.dip0.t-ipconnect.de ([2003:ca:df12:4400::5bb] helo=localhost.localdomain)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <nbd@nbd.name>)
-	id 1xcUA0-0025QI-0i
+	id 1xcUA1-0025QI-30
 	for linux-wireless@vger.kernel.org;
-	Sat, 12 Dec 2026 21:57:40 +0100
+	Sat, 12 Dec 2026 21:57:41 +0100
 From: Felix Fietkau <nbd@nbd.name>
 To: linux-wireless@vger.kernel.org
-Subject: [PATCH mt76-next 02/18] wifi: mt76: mt7925: report each ROC expiry once, abort it under the mutex
-Date: Sat, 12 Dec 2026 21:57:22 +0100
-Message-ID: <20261212205738.3482172-2-nbd@nbd.name>
+Subject: [PATCH mt76-next 12/18] wifi: mt76: keep skipped txqs scheduled while off-channel
+Date: Sat, 12 Dec 2026 21:57:32 +0100
+Message-ID: <20261212205738.3482172-12-nbd@nbd.name>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261212205738.3482172-1-nbd@nbd.name>
 References: <20261212205738.3482172-1-nbd@nbd.name>
@@ -68,220 +68,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt7925_roc_work() clears MT76_STATE_ROC before it takes the mutex to
-abort an expired request. A request sent in that window finds no ROC
-outstanding while the firmware still holds the old token, so it is never
-granted, and the link add of mt7925_change_vif_links() fails after 4 s.
-This happens when mac80211 activates the links of an MLO station right
-after the grant of the previous MLO request.
+mt76_txq_schedule_list() skips a txq from ieee80211_next_txq() while
+the phy is off-channel, and does not return it. The txq stays off the
+mac80211 schedule until a new frame arrives for it, so its frames stay
+queued after the scan. A station loses its traffic for seconds after
+each off-channel scan.
 
-Keep the bit set until the abort under the mutex, and let
-mt7925_set_mlo_roc() reclaim an expired request first, like
-mt7925_set_roc(). Record at the grant which token still owes its expiry
-report, so that the work or the reclaim reports it exactly once.
+Return the txqs of the phy to the schedule when it goes back to its
+operating channel. They cannot be returned when they are skipped: with
+airtime fairness, ieee80211_return_txq() puts a txq with frames back at
+the head of the schedule, and the round ends there before it reaches
+the txqs of the other radios of the wiphy.
 
-Also stop the expiry report for a JOIN or MLO request. mac80211 did not
-start these, and the report would end its next ROC.
-
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
+Fixes: 716cc146d580 ("wifi: mt76: add multi-radio support to tx scheduling")
+Link: https://github.com/openwrt/mt76/issues/1144
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
- .../net/wireless/mediatek/mt76/mt7925/init.c  |  1 +
- .../net/wireless/mediatek/mt76/mt7925/main.c  | 96 ++++++++++++-------
- .../net/wireless/mediatek/mt76/mt7925/mcu.c   |  3 +
- drivers/net/wireless/mediatek/mt76/mt792x.h   |  1 +
- 4 files changed, 67 insertions(+), 34 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mac80211.c |  7 ++++
+ drivers/net/wireless/mediatek/mt76/mt76.h     |  1 +
+ drivers/net/wireless/mediatek/mt76/tx.c       | 41 +++++++++++++++++++
+ 3 files changed, 49 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-index b4089c04a0cb..86ac2635c91f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-@@ -333,6 +333,7 @@ int mt7925_register_device(struct mt792x_dev *dev)
- 	timer_setup(&dev->phy.roc_timer, mt792x_roc_timer, 0);
- 	init_waitqueue_head(&dev->phy.roc_wait);
- 	spin_lock_init(&dev->phy.roc_lock);
-+	dev->phy.roc_expiry_token = -1;
- 
- 	dev->pm.idle_timeout = MT792x_PM_TIMEOUT;
- 	dev->pm.stats.last_wake_event = jiffies;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index 2060d92db6e6..c0e2b4f27ab9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -582,6 +582,7 @@ static bool mt7925_roc_clear(struct mt792x_phy *phy)
- 
- 	spin_lock_bh(&phy->roc_lock);
- 	active = test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state);
-+	phy->roc_expiry_token = -1;
- 	spin_unlock_bh(&phy->roc_lock);
- 
- 	return active;
-@@ -613,32 +614,6 @@ void mt7925_roc_abort_sync(struct mt792x_dev *dev)
- }
- EXPORT_SYMBOL_GPL(mt7925_roc_abort_sync);
- 
--void mt7925_roc_work(struct work_struct *work)
--{
--	struct mt792x_phy *phy;
--	u8 token, bss_idx;
--	bool active;
--
--	phy = (struct mt792x_phy *)container_of(work, struct mt792x_phy,
--						roc_work);
--
--	spin_lock_bh(&phy->roc_lock);
--	token = phy->roc_token_id;
--	bss_idx = phy->roc_bss_idx;
--	active = test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state);
--	spin_unlock_bh(&phy->roc_lock);
--
--	if (!active)
--		return;
--
--	/* Before the abort round trip, so that no mgmt_tx joins the dead ROC */
--	ieee80211_remain_on_channel_expired(phy->mt76->hw);
--
--	mt792x_mutex_acquire(phy->dev);
--	mt7925_roc_abort_all(phy, token, bss_idx);
--	mt792x_mutex_release(phy->dev);
--}
--
- static int mt7925_abort_roc(struct mt792x_phy *phy,
- 			    struct mt792x_bss_conf *mconf)
+diff --git a/drivers/net/wireless/mediatek/mt76/mac80211.c b/drivers/net/wireless/mediatek/mt76/mac80211.c
+index e8847bca711f..bf74e8be128a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mac80211.c
++++ b/drivers/net/wireless/mediatek/mt76/mac80211.c
+@@ -1145,6 +1145,7 @@ EXPORT_SYMBOL_GPL(mt76_phy_chandef_set);
+ int __mt76_set_channel(struct mt76_phy *phy, struct cfg80211_chan_def *chandef,
+ 		       bool offchannel)
  {
-@@ -659,24 +634,73 @@ static int mt7925_abort_roc(struct mt792x_phy *phy,
- /* Callers hold the mutex that mt7925_roc_work() takes, so no cancel_work_sync() */
- static void mt7925_roc_stale_reclaim(struct mt792x_phy *phy)
- {
--	u8 token = phy->roc_token_id;
-+	bool expired, notify = false;
-+	u8 token, bss_idx;
++	bool was_offchannel = phy->offchannel;
+ 	struct mt76_dev *dev = phy->dev;
+ 	int timeout = HZ / 5;
+ 	int ret;
+@@ -1172,6 +1173,12 @@ int __mt76_set_channel(struct mt76_phy *phy, struct cfg80211_chan_def *chandef,
  
--	if (!test_bit(MT76_STATE_ROC, &phy->mt76->state) ||
--	    timer_pending(&phy->roc_timer))
-+	spin_lock_bh(&phy->roc_lock);
-+	token = phy->roc_token_id;
-+	bss_idx = phy->roc_bss_idx;
-+	expired = test_bit(MT76_STATE_ROC, &phy->mt76->state) &&
-+		  !timer_pending(&phy->roc_timer);
-+	if (expired) {
-+		clear_bit(MT76_STATE_ROC, &phy->mt76->state);
-+		notify = phy->roc_expiry_token == token;
-+		phy->roc_expiry_token = -1;
-+	}
-+	spin_unlock_bh(&phy->roc_lock);
+ 	ret = dev->drv->set_channel(phy);
+ 
++	/* The tx worker took the txqs of this phy off the schedule while
++	 * it was off-channel
++	 */
++	if (was_offchannel && !offchannel)
++		mt76_txq_return_all(phy);
 +
-+	if (!expired)
- 		return;
- 
- 	timer_delete_sync(&phy->roc_timer);
- 	cancel_work(&phy->roc_work);
- 
--	if (!mt7925_roc_clear(phy))
--		return;
-+	mt7925_roc_abort_all(phy, token, bss_idx);
- 
--	mt7925_roc_abort_all(phy, token, phy->roc_bss_idx);
--
--	if (phy->roc_notify)
-+	if (notify)
- 		ieee80211_remain_on_channel_expired(phy->mt76->hw);
+ 	clear_bit(MT76_RESET, &phy->state);
+ 	mt76_worker_enable(&dev->tx_worker);
+ 	mt76_worker_schedule(&dev->tx_worker);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
+index b8bdb0ac56ff..2b80de9ba882 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76.h
+@@ -1611,6 +1611,7 @@ void mt76_stop_tx_queues(struct mt76_phy *phy, struct ieee80211_sta *sta,
+ void mt76_tx_check_agg_ssn(struct ieee80211_sta *sta, struct sk_buff *skb);
+ void mt76_txq_schedule(struct mt76_phy *phy, enum mt76_txq_id qid);
+ void mt76_txq_schedule_all(struct mt76_phy *phy);
++void mt76_txq_return_all(struct mt76_phy *phy);
+ void mt76_txq_schedule_pending(struct mt76_phy *phy);
+ void mt76_txq_purge_pending(struct mt76_phy *phy);
+ void mt76_tx_worker_run(struct mt76_dev *dev);
+diff --git a/drivers/net/wireless/mediatek/mt76/tx.c b/drivers/net/wireless/mediatek/mt76/tx.c
+index c448b0036855..04a4de04d573 100644
+--- a/drivers/net/wireless/mediatek/mt76/tx.c
++++ b/drivers/net/wireless/mediatek/mt76/tx.c
+@@ -733,6 +733,47 @@ void mt76_txq_schedule(struct mt76_phy *phy, enum mt76_txq_id qid)
  }
+ EXPORT_SYMBOL_GPL(mt76_txq_schedule);
  
-+void mt7925_roc_work(struct work_struct *work)
++static void
++mt76_txq_return_phy(struct mt76_phy *phy, struct ieee80211_txq *txq)
 +{
-+	struct mt792x_phy *phy;
-+	bool abort = false;
-+	u8 bss_idx = 0;
-+	int token;
++	struct mt76_txq *mtxq;
++	struct mt76_wcid *wcid;
 +
-+	phy = (struct mt792x_phy *)container_of(work, struct mt792x_phy,
-+						roc_work);
++	if (!txq)
++		return;
 +
-+	spin_lock_bh(&phy->roc_lock);
-+	token = phy->roc_expiry_token;
-+	if (token == phy->roc_token_id &&
-+	    test_bit(MT76_STATE_ROC, &phy->mt76->state) &&
-+	    !timer_pending(&phy->roc_timer))
-+		phy->roc_expiry_token = -1;
-+	else
-+		token = -1;
-+	spin_unlock_bh(&phy->roc_lock);
-+
-+	/* Before the abort round trip, so that no mgmt_tx joins the dead ROC */
-+	if (token >= 0)
-+		ieee80211_remain_on_channel_expired(phy->mt76->hw);
-+
-+	mt792x_mutex_acquire(phy->dev);
-+	spin_lock_bh(&phy->roc_lock);
-+	if (token == phy->roc_token_id &&
-+	    test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state)) {
-+		bss_idx = phy->roc_bss_idx;
-+		abort = true;
-+	}
-+	spin_unlock_bh(&phy->roc_lock);
-+
-+	if (abort)
-+		mt7925_roc_abort_all(phy, token, bss_idx);
-+	else
-+		mt7925_roc_stale_reclaim(phy);
-+	mt792x_mutex_release(phy->dev);
++	mtxq = (struct mt76_txq *)txq->drv_priv;
++	wcid = __mt76_wcid_ptr(phy->dev, mtxq->wcid);
++	if (wcid && mt76_dev_phy(phy->dev, wcid->phy_idx) == phy)
++		ieee80211_return_txq(phy->hw, txq, false);
 +}
 +
- static int mt7925_set_roc(struct mt792x_phy *phy,
- 			  struct mt792x_bss_conf *mconf,
- 			  struct ieee80211_channel *chan,
-@@ -697,6 +721,7 @@ static int mt7925_set_roc(struct mt792x_phy *phy,
- 	token = ++phy->roc_token_id;
- 	phy->roc_bss_idx = mconf->mt76.idx;
- 	phy->roc_grant = false;
-+	phy->roc_expiry_token = -1;
- 	phy->roc_notify = type == MT7925_ROC_REQ_ROC;
- 	spin_unlock_bh(&phy->roc_lock);
- 
-@@ -725,6 +750,8 @@ static int mt7925_set_mlo_roc(struct mt792x_phy *phy,
- 	int err;
- 	u8 token;
- 
-+	mt7925_roc_stale_reclaim(phy);
++static void mt76_txq_return_sta(void *data, struct ieee80211_sta *sta)
++{
++	struct mt76_phy *phy = data;
++	int i;
 +
- 	spin_lock_bh(&phy->roc_lock);
- 	if (WARN_ON_ONCE(test_and_set_bit(MT76_STATE_ROC, &phy->mt76->state))) {
- 		spin_unlock_bh(&phy->roc_lock);
-@@ -734,6 +761,7 @@ static int mt7925_set_mlo_roc(struct mt792x_phy *phy,
- 	token = ++phy->roc_token_id;
- 	phy->roc_bss_idx = mconf->mt76.idx;
- 	phy->roc_grant = false;
-+	phy->roc_expiry_token = -1;
- 	phy->roc_notify = false;
- 	spin_unlock_bh(&phy->roc_lock);
- 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index aa88a3137e0e..af2a53e8197f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -429,6 +429,9 @@ static void mt7925_mcu_roc_handle_grant(struct mt792x_dev *dev,
- 	/* timer_pending() signals the grant to the TX path */
- 	mod_timer(&dev->phy.roc_timer,
- 		  jiffies + msecs_to_jiffies(duration));
-+	if (!dev->phy.roc_grant)
-+		dev->phy.roc_expiry_token = dev->phy.roc_notify ?
-+					    grant->tokenid : -1;
- 
- 	if (grant->reqtype == MT7925_ROC_REQ_ROC)
- 		ieee80211_ready_on_channel(hw);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index e378be409d58..45166cda9d9f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -330,6 +330,7 @@ struct mt792x_phy {
- 	u8 roc_token_id;
- 	bool roc_grant;
- 	bool roc_notify; /* mac80211 expects the expiry of this ROC */
-+	int roc_expiry_token; /* mac80211 ROC token still owed its expiry, or -1 */
- 	u8 roc_bss_idx;
- };
- 
++	for (i = 0; i < ARRAY_SIZE(sta->txq); i++)
++		mt76_txq_return_phy(phy, sta->txq[i]);
++}
++
++static void
++mt76_txq_return_vif(void *data, u8 *mac, struct ieee80211_vif *vif)
++{
++	struct mt76_phy *phy = data;
++
++	mt76_txq_return_phy(phy, vif->txq);
++	mt76_txq_return_phy(phy, vif->txq_mgmt);
++}
++
++void mt76_txq_return_all(struct mt76_phy *phy)
++{
++	ieee80211_iterate_stations_atomic(phy->hw, mt76_txq_return_sta, phy);
++	ieee80211_iterate_active_interfaces_atomic(phy->hw,
++						   IEEE80211_IFACE_ITER_NORMAL,
++						   mt76_txq_return_vif, phy);
++}
++
+ static bool
+ mt76_tx_ps_bufferable(struct sk_buff *skb)
+ {
 -- 
 2.47.3
 
