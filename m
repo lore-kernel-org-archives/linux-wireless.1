@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797042931;
-	b=beH1hfJjrACuwf0Qb/zR+l+FbplZabVXpqxk8otvsnPjOW+5jGuYYqHAJE2TFsiO/3XM
-	 Q3BpVeeXtfrPSwbg/fsGbRWFmGuCZxddO9WCePvKuJlyJevHLa1idlAukIRAyZiAUryHp
-	 17f5O9vd6d4gBA8GlNyX3wBrpEoJedU3l1gQ74dLnRgiSY5ACH5tlKgNZLCUpzcu/+XY/
-	 DmYlarXG6Vb9Z9gdykYdFimQQdnKByqlMfO7mjEzZDJ+DVXGbtzgI+4ZuLi/c7wmEAPIV
-	 xUhgVSRRpHe/7qXGkd+l1iXEyUTrCLMBykXxAb7X3oyM4mAwqwzLts4H7P/UsyU9loA==
+	t=1797045602;
+	b=gSceGjQz7sIAbOgc7z9u+1BvD+PJSxvLzPplnPANEXNulfcsWlUaNIEflsB8l1Kq/Ukd
+	 3PQBt877iOH23VBi0wd02++IL/D5nf8l42YpYNLElXzpuH5lMJZI+nEPsaYqGC/jDFBiU
+	 YMjZE0fjc9q6COnkh/vVrToa1sfExxCJKIpkBZ1TsUTwIU1hh9RzbK2PJNom0R8FxV7aR
+	 64C9djZ1gC5gAt1SW+Dvf+5uynyjvenYocZ4bPdj87RIlrEx4YXLEKY9ElgicW2RrPgQm
+	 V5DuSffMd3X4MBrhsVshCdLy+UyYrsChjv6Xn+3NMWC6vxwh+Zi3qr7nneLyQ4uk7ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797042931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797045602;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JqRuu4rZG6YzkJ9WcFXyhXF0TyQwjZb3tQMUmoR6aR8=;
-	b=SK1ddLbzpDMYcZ05gMcZ1mv5N4mQtoRm5hfBiZVBkjpfI3rpNj52syvplNyoR5qpdBey
-	 JjCCccauj81g4ik7Vt+ZCqAOVUQcHxLeXdU2ZlmsiMZ7b0dDMrakoskNUkrYv9y+mxy+d
-	 Tv7o9xCj9l07Vh23Hw2bEDcohs/gb5uoZUe3ldrALcpUoDY6I1ekZ5loEZUONm3X0/hkc
-	 4LHjmpIo3PWYRi1iyBpVCh9yXD1F9Cl/ia0RCj6p63qxg3B/UHnjrcNstCPT6F4sesiMq
-	 wKLDsVQdVD3h8xZTBX70SjnLKeQVH0cmy0F/Yp9aDDkr1qwk17c7XvqKIVn9ts9QfLQ==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=OJY/keB7ekr1hq0IGpV1urEKAs35IFL04zXU3NcAu2Q=;
+	b=LZq2ftMEjgzeLTMwjitW1I0qs8Ok0KGpN6ynHBlXb5NhfUorZVNdzKOCkgm1/Rv7r3Xv
+	 9fd2F6DXEIXlLK7sGHQH9v7cqC3x8VY+xLd/5ORNj3D1OLulyAz+PeShFedcKjCy06kuh
+	 TfmRi5blaSlBbqCNPVRc8xHNL+Udp+4RvYEPxXMVsroikYLjs4wR/b2kNk1PsClEH9J7q
+	 fsFC0v1eBKl6LoJts2tULHeUKpsYIBv8vfpRww+186PAk+yZlViIrpDb5Q+PHly00kN0J
+	 85NKCnrMKaZ2OH+rU55DT/gGjUdakT8apQ/7+hBrlWY68WyOxi88b3MPBINV8w0sMUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VJnAqDHO;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UOUW1vPB;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUnYuEK4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gaz35cpc;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C661606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 02:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C661606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF05D606A31A
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 03:20:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF05D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VJnAqDHO;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UOUW1vPB
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC1STV5502710
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 02:35:30 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OUnYuEK4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gaz35cpc
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC1SQIt163463
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 03:20:01 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=JqRuu4rZG6YzkJ9WcFXyhXF0TyQwjZb3tQM
-	UmoR6aR8=; b=VJnAqDHOhiay2138SQUd8DYRwPFiumyE+yqLVJviWk5LJgOVMiv
-	0y5266uuJqJ+OH/uybrWP9KIKIUTvyn1wP4A+asP3340Ex3D7qoQTJT1uOTozFwQ
-	bwo9g/3sST+2GYWRCYsTgi+5AfP1ZkePktqXxotMP0QxwfzZZdmZK9AOeKI57mlh
-	ipBAROaPGkFhaOXCQ0IYZ7tCP0tYizNJkAMZ+Yu+gCl0LCmlW/jCng7ZGo8CMiZJ
-	IXDKl/XwCBFnjJTtgjpVXptfqE+l5np5fnrpIdNJR0reJaBVdQ1KdSCTGkdlnn7a
-	WJKQ49jjg+WIAnZSACWGe+dDekSac7ZQTyg==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgp099k7c-1
+	:subject:to; s=qcppdkim1; bh=OJY/keB7ekr1hq0IGpV1urEKAs35IFL04zX
+	U3NcAu2Q=; b=OUnYuEK4lflv77RInwfKPC45tn89BCOf4RbUK1AQeGrXvLCOULC
+	DQDQdxAnzrWUZuUXVQ6H1TdvGGip6+QdDlcgn/IobPPCVlAhW13c/HOnwSjfBcqf
+	CwkW6KmqWB+sWD1nbx68K5GgNaKq1CwtkVkW9UQPz+hMPymwfC09AR7Hg40nnIGU
+	Wxhj5bCfchRMhLPlGPs7R4pdodN0Ek9TVs9uJ/nO7zzYc29/3MdyTSSl7ssTYQ72
+	Hw6C/kK5X3S/MCLC7Iay1FOVtlGZBcNI6cVokQDlc1bzbbMcolRLaduFV5/pfMdg
+	ISBUcOQxVi0ToSfji2SAN6PeiSYg+P0N9FA==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgnp4ssgx-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 02:35:30 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f04004edf1so9923245ad.3
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 18:35:30 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 03:20:00 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-387568f8f14so1600752eec.1
+        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 19:20:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797042929; x=1797647729; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797045600; x=1797650400; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JqRuu4rZG6YzkJ9WcFXyhXF0TyQwjZb3tQMUmoR6aR8=;
-        b=UOUW1vPBS1VrCrJtw0Pi/zgWe8P7+V8bJWE62981tVf8sA9Ar+5nyCrypPMjR5Y3bG
-         FV/xw5scvGYxQg6/H+Yq/ImSxImJSse3i3BJXQtZvoJ3ItMJWGKQJJQasTHwcaDpyky4
-         UV11hAh/ohr2UIrpenmPXhmUZbqRMH7lZ3VhpKCgmPbsUvKhEg0ZgmL44vnwLw3K5iR3
-         0KLZumhzu2baQB65kHgCZoDXf+RqcxVd0M/1i0RCR1ZNTQZHSf8vtJveR/7wwLYrZ6+E
-         dc+5ExXTD5ISSVprBkLalm2XsBIJUKUs3FyY0N6OMVr1x/VBZexN+StD8GZ90015z9VQ
-         B9XQ==
+        bh=OJY/keB7ekr1hq0IGpV1urEKAs35IFL04zXU3NcAu2Q=;
+        b=gaz35cpcPzWRQeoS1eGn0bx7k55oZ2KFjimizS6OOMGSjOBbvevfI1SMyXT9ocICQy
+         mV4tEzPfFf/tbrqj3JwJYftAtbfQDj1pW3Q9JkPnH99X7shEnEE1Xaj7yxE7fT1PwCaR
+         iTk7QdCgCwBFS7ymKkYgIdKxpRHCQAq64T0d3k7+N8c9bUWlZSWEj3yY2/kT3k9LpGV7
+         D+p3q+gxof+Kj7NFLmbz9TjEZwkjlUkcZUcVfmBEQRJQY3kCnPJyFCzsrawmGLP0C8dI
+         /RUjQ1GHh2Y5GZfujZrhli90KUWth6v7fyoN+EJbZK6MBQ1QS0WsVX2VFtlj/A6Fm531
+         H9TQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797042929; x=1797647729;
+        d=1e100.net; s=20260707; t=1797045600; x=1797650400;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JqRuu4rZG6YzkJ9WcFXyhXF0TyQwjZb3tQMUmoR6aR8=;
-        b=deUzddXqgsOdJ0SsT9CFE+uH/b0EWIUDDgVzsWlbi8LQSi/+nNORVT3f8czyOgEgFZ
-         zdNhH64G372axvqC6ixFkiZDvUDYWNvodzo/PDZ1kNGYkn12ye2LcdfNVnqDT41HcuV2
-         oU9yAktWxT+aJFyqvDabY00WKD7hDtD5zafDio+MziOXmuTqbDqSoBK5t+sF0yDul3B0
-         3xuJhwJdTV36odmrKVpXHE+XeSbk77268+iIWdwXK3fxb+bbd7SaYx4LWaGXc+l3JypP
-         5nLwXaq2VZaj8767kakvQ5kkaIsxWLIuFTk8LaPImjchC7Fg622YbAtBAV9QlVeF/K3F
-         3+lA==
-X-Gm-Message-State: AB4q+uF772sXqtyRXgd1bt7FCb/mMrnoQtHXjjnSFn8RmAtVFnI7czth
-	yVJ6bT8FBVWpQjprPB4dgXBU9RfjNJ1+wEjjimps9VM0KSxYL9aYOKgPBZPLJrVYyGOzjml3ViO
-	ZbGH0yO0faIqRhRD5HoD8sKW+Va1pP5rpcHUF+DieSNqsNdCF+fUzY4DY9CqvTnaxuFTa/Qxu9W
-	OJHg==
-X-Gm-Gg: AZFdTZfp/2EZUYOqpSSt3JaSdzmuDEMQcsWjXwolKLbGhyBIYU6J69UYBEkGPcRWCTz
-	yEMjyrcQm59B2YQudrM8OPMxOGSV9YtFY4zN+bghR8wG/LwZYsPGm8EgwtiDdDk2OreHh8A/4wx
-	M7iKMSL89neD46jFpSeTrnNbTt1j2WL5XTfantfNZ5ZpytQtgtpcUJPj3EN0bQqGks2ceKCddbO
-	r71HqYoSw9LrVqdNgv8YzesqzKUhdQjPcC5wDAEMu1LhJ+Zrotbf1CCmozNEMiZz7qWqqFbRyv0
-	jq9qibptS/5vRlvkHTOrYxAUOY5rBF+JyZnt1OtCIWLvcY4k9xwfWpolyci628fsT71Ubc0xvyb
-	ZyVPQGXw0i2N8919umMl5BMZ+KsV4tJOVse8vK+BwU7SQ6EP6T+5WMicOpM/4Z8Dmz+LdWgNz+U
-	3jcWL1hmOXdYWf/MlB6aWGyEwE+54vdnWsZPj8jOqkCbM1UoyqlFGzyW/MnYlNzsK7lu8bP5t0o
-	/kwTr5fjEwPel6Ug5FrKA==
-X-Received: by 2002:a17:903:19c6:b0:2ed:630:40ad with SMTP id d9443c01a7336-2f49f519154mr4214375ad.19.1797042929378;
-        Fri, 11 Dec 2026 18:35:29 -0800 (PST)
-X-Received: by 2002:a17:903:19c6:b0:2ed:630:40ad with SMTP id d9443c01a7336-2f49f519154mr4214255ad.19.1797042928921;
-        Fri, 11 Dec 2026 18:35:28 -0800 (PST)
+        bh=OJY/keB7ekr1hq0IGpV1urEKAs35IFL04zXU3NcAu2Q=;
+        b=2Fz7XZOmd71zMeF2ENPqj30zkFdvqBq84hKGssvpXv7mhzrXlCzYY1jZ8xA6aIfZgT
+         I7kS02cpxQzNBF895ixgosYmT5NZjszaKhVPkrjg9HzstgBZvTrh2i5jsAwUA2AxvLJN
+         u4RoeKojNiieK8Iwp9+hfKktcqJ0Xdw409sRF2ZRgMsWXyEOHznQvtvDhOTj5P22UkGy
+         VdnwcSLRKzcjzEY++wwyyoCm++m5hrrSanSlTVm2vPorK65moxY96Wz/q/5vNd0FfTW7
+         lRR2EWlXxWCvicVCkRWli9vCtFlojRVSfqdM2hm4vsaHr6vjikn3XGE9wi7VR3KBbWb4
+         xNtw==
+X-Gm-Message-State: AB4q+uFez7GETpzozxd/5v4cVkK28MLjwPvvVmTZooh0WT9fpN/wkSDq
+	9Nry0g4rjuBWSCW0UJJV9elA2sVBRQRa9jq8jeuRPqEXKnMPU/40X89gzNL1+wvc7s65F3duZC4
+	WUW4DSULNiSyE/g5OGaTbFwy78wFPEn6QbCv8W9JlCSwgp8JfLV0V7qCDdB6YUqjVnC055iliQz
+	8OnQ==
+X-Gm-Gg: AZFdTZfWeleIQwO3FC+tj0CwRABLPSX18T3yIP4NLZhg032fioG7gqOJSZldZRQ8an/
+	Mwh6RG5mYGHS8m0XwPDG+i1xVAIR6Stlk5B5lz0BvPbXmJnP045pZ9Q5Pryu6ILFbApaioRsumN
+	Wfpzcf2my8+kHHXKCBLkHmyL3OGiJdDZur3fa315jXNwmjBhbBTf5j9TzMpnTuGbuBrUA82gHyD
+	rDHaGf9jVV0YDRwZWxCAwYl0EjulmtgjGFGdCUJKnAGw1mYmilZ3EhawP7dV6ntE8pCyb2nO9cw
+	IxCe8GYKvrJR/2jaJN/8fnosXMvuqbvKUwJ/StqUzFS7RWBvThuymFPxjdfPDe1bNQ+WdCqG/dx
+	74fHIU43PLMHLr09ftRdGL1ItbEQ+pJ2dWVUWip6wzpbwEksjVC5TA72DOoPyWDZlBMXDeyI0fV
+	v9gX+TCUGGe0SSidS7ARe9bcv1GaVFxXeeKo0L1cv2XhFHF9TWrivFpMkyvr+p0r8vMjQGOltOb
+	UDDFiNgx25GXkQrkFBy
+X-Received: by 2002:a05:693c:3114:b0:386:ea31:7123 with SMTP id 5a478bee46e88-389e3652d09mr4367184eec.25.1797045599940;
+        Fri, 11 Dec 2026 19:19:59 -0800 (PST)
+X-Received: by 2002:a05:693c:3114:b0:386:ea31:7123 with SMTP id 5a478bee46e88-389e3652d09mr4367163eec.25.1797045599308;
+        Fri, 11 Dec 2026 19:19:59 -0800 (PST)
 Received: from hu-periyasa-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9b045esm29184345ad.69.2026.12.11.18.35.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f76ad6d9sm3066998eec.15.2026.12.11.19.19.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 18:35:28 -0800 (PST)
+        Fri, 11 Dec 2026 19:19:58 -0800 (PST)
 From: Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org,
         Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>
-Subject: [PATCH ath-next] wifi: ath12k: Avoid unnecessary reference of hw object from ath12k radio object
-Date: Sat, 12 Dec 2026 08:05:21 +0530
-Message-Id: <20261212023521.570304-1-karthikeyan.periyasamy@oss.qualcomm.com>
+Subject: [PATCH ath-next] wifi: ath12k: Avoid direct reference with ath12k_ar_to_hw()
+Date: Sat, 12 Dec 2026 08:49:52 +0530
+Message-Id: <20261212031952.597279-1-karthikeyan.periyasamy@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -118,192 +118,211 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: j_RW2iam5RLZ9bnb3YswMVxwiCGmmX5Z
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAwOSBTYWx0ZWRfX2qe4cshUfnab
- uXB2HxpGQaXS1XuxS6GoEJV837oMbbSYBjimyhtYj9iFe0IJi7IDhVuDXB30AhjEURUAx09qp9+
- WNb+3m4adB/7AP0i+mgJWdLg0+SWuWFV/4PoHydP/qePvh7nw2w14M8PK5SxxuCNcMhPErE4obN
- WHDSK/sUohbydEeVpdhPTyTQgM+Pt0LIFTeH7rSeJhG3q0XCOIZl++zglcV0QBNknETYVXX7RxH
- WCh3RZUhr9RQjuTo9v9O7w1x+BqmgyUju8zXOXwWI4tg2kI2XZPPqyegCjUd60C3DOOuBwRG9OA
- yHSl0tg3MI859fkdkRJ2tEOFJ/hy3CYEfCagPMYkz0Xzg/TZlBjKSeop+q8zhYzPvtWKKVij0AA
- Q6Iy8PYn6MRjDtu0alMijjdxtVZ5o3FaMQxH6034BFpTgM6zb5ucGxsPxJg3jx4Tpi+HGl8Rqzv
- /LfmKEHFmhyrdN+00Zw==
-X-Proofpoint-GUID: j_RW2iam5RLZ9bnb3YswMVxwiCGmmX5Z
-X-Authority-Analysis: v=2.4 cv=bsrZl0ai c=1 sm=1 tr=0 ts=6b1cb2f2 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-GUID: rGHRbFVpORvc5ClhyxVwJwPsvUiYZX1U
+X-Authority-Analysis: v=2.4 cv=borZl0ai c=1 sm=1 tr=0 ts=6b1cbd60 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
- a=gav-2vs4RsJB3SQ2oVgA:9 a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAwOSBTYWx0ZWRfXw46nmfpgAa00
- fWZFGLd8yLEtKTWeObkwSZg28OjvjhYHFEAuxO3nOfJisunChLGJ5W7aq70Sd/einmIoOH9xorM
- Utt9H/Mai45FaNUy2i0QhEZxQLypTVs=
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
+ a=M-f3o1XtfdH5ZpcSxd4A:9 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAxMiBTYWx0ZWRfXz9ytrtRJ/mGv
+ rgI0IPjs/lHWvDElRLwq95oJsZErmG2WnyqO7Kheh4zsI33+TBed5QzM7GTUDhG6BFanja1ehwi
+ N6JlUw/WTka9xoonYwYkaWln5r3cyms=
+X-Proofpoint-ORIG-GUID: rGHRbFVpORvc5ClhyxVwJwPsvUiYZX1U
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAxMiBTYWx0ZWRfX6/igHBvjF7Dl
+ 7/YCaoZFKmyXhcwFwVoH9o+Y60Bi8SRF3cNyqYnyfKgY7gQil6itRAtYl05c2CgnH7cfJDn6AQq
+ y5JXUdjef4//KrrswRut4NXpauPLq8X563vZMMG3FBszsho9CT9fQM92nf02n756ojC/41IPI1Z
+ Km0Nn+acff+SbjDgOqmMDJ5Wwne/EZVFvhMHvztA3vhSy0T4eUH05k6GM/6rGnnwc2o9ywd4ufC
+ XmwBm4J/GDoxQsL+snDMjcgPxUt6IPxiDB5IAdOc42inTE2lIfxaqrcbuzWU/ovf7vtfziXJugn
+ Ue9quyBDhAvqCI//K8QTTLUZ2kxErzgYnP7Gn+osR8P1BHdr+G4jphjj7OCCcTZLLp3rxTIp0gY
+ aWP5yFi9XwEL3SkOcNECkc5aR1h68Vp0DZgUzQwCcOYNHf/KQG14dbHEF1jmznegqEVNzqrpz/P
+ Fh68UQRxRcTm9RLxwAg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 clxscore=1015 lowpriorityscore=0 bulkscore=0
- spamscore=0 suspectscore=0 adultscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0
+ priorityscore=1501 phishscore=0 suspectscore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120009
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120012
 
-Currently, the ieee80211_hw object (hw) is accessed through the ath12k
-radio object (ar). Avoid this unnecessary access, as hw is already
-available in this function.
+Currently, the ieee80211_hw object (hw) is accessed with multiple direct
+references from the ath12k radio object (ar). Use the existing
+ath12k_ar_to_hw() helper to avoid these multiple direct references.
 
 Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 
 Signed-off-by: Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/mac.c      | 23 +++++++++++-----------
- drivers/net/wireless/ath/ath12k/wifi7/hw.c |  4 ++--
- drivers/net/wireless/ath/ath12k/wmi.c      |  4 ++--
- 3 files changed, 16 insertions(+), 15 deletions(-)
+ drivers/net/wireless/ath/ath12k/debugfs.c  |  4 ++--
+ drivers/net/wireless/ath/ath12k/dp.c       |  2 +-
+ drivers/net/wireless/ath/ath12k/mac.c      |  9 +++++----
+ drivers/net/wireless/ath/ath12k/testmode.c |  6 +++---
+ drivers/net/wireless/ath/ath12k/thermal.c  | 11 +++++++----
+ drivers/net/wireless/ath/ath12k/wow.c      |  3 ++-
+ 6 files changed, 20 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index fc0e30c5162a..5520079cba5d 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -1189,18 +1189,19 @@ static int ath12k_mac_set_kickout(struct ath12k_link_vif *arvif)
+diff --git a/drivers/net/wireless/ath/ath12k/debugfs.c b/drivers/net/wireless/ath/ath12k/debugfs.c
+index 12791e267d1a..091983e6c094 100644
+--- a/drivers/net/wireless/ath/ath12k/debugfs.c
++++ b/drivers/net/wireless/ath/ath12k/debugfs.c
+@@ -1589,9 +1589,9 @@ void ath12k_debugfs_fw_stats_register(struct ath12k *ar)
  
- void ath12k_mac_peer_cleanup_all(struct ath12k *ar)
+ void ath12k_debugfs_register(struct ath12k *ar)
  {
 +	struct ath12k_hw *ah = ath12k_ar_to_ah(ar);
- 	struct ath12k_dp_link_peer *peer, *tmp;
++	struct ieee80211_hw *hw = ah->hw;
  	struct ath12k_base *ab = ar->ab;
- 	struct ath12k_dp *dp = ath12k_ab_to_dp(ab);
- 	struct ath12k_link_vif *arvif, *tmp_vif;
--	struct ath12k_dp_hw *dp_hw = &ar->ah->dp_hw;
-+	struct ath12k_dp_hw *dp_hw = &ah->dp_hw;
- 	struct ath12k_dp_peer *dp_peer = NULL;
- 	u16 peerid_index;
- 	struct list_head peers;
+-	struct ieee80211_hw *hw = ar->ah->hw;
+-	struct ath12k_hw *ah = ath12k_hw_to_ah(hw);
+ 	struct dentry *ath12k_fs;
+ 	char buf[100] = {};
+ 	char pdev_name[5];
+diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
+index d49576d29da9..930149af79eb 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.c
++++ b/drivers/net/wireless/ath/ath12k/dp.c
+@@ -885,7 +885,7 @@ int ath12k_dp_pdev_alloc(struct ath12k_base *ab)
  
- 	INIT_LIST_HEAD(&peers);
+ 		dp_pdev = &ar->dp;
  
--	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
-+	lockdep_assert_wiphy(ah->hw->wiphy);
- 
- 	spin_lock_bh(&dp->dp_lock);
- 	list_for_each_entry_safe(peer, tmp, &dp->peers, list) {
-@@ -4416,10 +4417,10 @@ static void ath12k_mac_remove_link_interface(struct ieee80211_hw *hw,
- 	struct ath12k *ar = arvif->ar;
- 	int ret;
- 
--	lockdep_assert_wiphy(ah->hw->wiphy);
-+	lockdep_assert_wiphy(hw->wiphy);
- 
- 	cancel_delayed_work_sync(&arvif->connection_loss_work);
--	wiphy_work_cancel(ath12k_ar_to_hw(ar)->wiphy, &arvif->bcn_tx_work);
-+	wiphy_work_cancel(hw->wiphy, &arvif->bcn_tx_work);
- 
- 	ath12k_dbg(ar->ab, ATH12K_DBG_MAC, "mac remove link interface (vdev %d link id %d)",
- 		   arvif->vdev_id, arvif->link_id);
-@@ -5414,7 +5415,7 @@ void __ath12k_mac_scan_finish(struct ath12k *ar)
- 	case ATH12K_SCAN_STARTING:
- 		cancel_delayed_work(&ar->scan.timeout);
- 		complete_all(&ar->scan.completed);
--		wiphy_work_queue(ar->ah->hw->wiphy, &ar->scan.vdev_clean_wk);
-+		wiphy_work_queue(hw->wiphy, &ar->scan.vdev_clean_wk);
- 		break;
- 	}
- }
-@@ -5946,7 +5947,7 @@ static int ath12k_mac_initiate_hw_scan(struct ieee80211_hw *hw,
- 	ath12k_dbg(ar->ab, ATH12K_DBG_MAC, "mac scan started");
- 
- 	/* Add a margin to account for event/command processing */
--	ieee80211_queue_delayed_work(ath12k_ar_to_hw(ar), &ar->scan.timeout,
-+	ieee80211_queue_delayed_work(hw, &ar->scan.timeout,
- 				     msecs_to_jiffies(arg->max_scan_time +
- 						      ATH12K_MAC_SCAN_TIMEOUT_MSECS));
- 
-@@ -9307,7 +9308,7 @@ static int __ath12k_set_antenna(struct ath12k *ar, u32 tx_ant, u32 rx_ant)
- 	struct ath12k_hw *ah = ath12k_ar_to_ah(ar);
- 	int ret;
+-		dp_pdev->hw = ar->ah->hw;
++		dp_pdev->hw = ath12k_ar_to_hw(ar);
+ 		dp_pdev->dp = dp;
+ 		dp_pdev->hw_link_id = ar->hw_link_id;
+ 		dp_pdev->dp_hw = &ar->ah->dp_hw;
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index fc0e30c5162a..f197e2d020d5 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -7294,12 +7294,13 @@ static int ath12k_mac_station_remove(struct ath12k *ar,
+ 				     struct ath12k_link_sta *arsta)
+ {
+ 	struct ieee80211_sta *sta = ath12k_ahsta_to_sta(arsta->ahsta);
++	struct wiphy *wiphy = ath12k_ar_to_hw(ar)->wiphy;
+ 	struct ath12k_vif *ahvif = arvif->ahvif;
+ 	int ret = 0;
  
 -	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
-+	lockdep_assert_wiphy(ah->hw->wiphy);
++	lockdep_assert_wiphy(wiphy);
  
- 	if (ath12k_check_chain_mask(ar, tx_ant, true))
- 		return -EINVAL;
-@@ -9948,7 +9949,7 @@ static int ath12k_mac_start(struct ath12k *ar)
- 	int ret;
+-	wiphy_work_cancel(ar->ah->hw->wiphy, &arsta->update_wk);
++	wiphy_work_cancel(wiphy, &arsta->update_wk);
  
- 	lockdep_assert_held(&ah->hw_mutex);
--	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
-+	lockdep_assert_wiphy(ah->hw->wiphy);
- 
- 	dp_params = &ab->profile_param->dp_params;
- 
-@@ -10210,7 +10211,7 @@ static void ath12k_mac_stop(struct ath12k *ar)
- 	int ret;
- 
- 	lockdep_assert_held(&ah->hw_mutex);
--	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
-+	lockdep_assert_wiphy(ah->hw->wiphy);
- 
- 	ret = ath12k_mac_config_mon_status_default(ar, false);
- 	if (ret && (ret != -EOPNOTSUPP))
-@@ -10220,7 +10221,7 @@ static void ath12k_mac_stop(struct ath12k *ar)
- 	clear_bit(ATH12K_FLAG_CAC_RUNNING, &ar->dev_flags);
- 
- 	cancel_delayed_work_sync(&ar->scan.timeout);
--	wiphy_work_cancel(ath12k_ar_to_hw(ar)->wiphy, &ar->scan.vdev_clean_wk);
-+	wiphy_work_cancel(ah->hw->wiphy, &ar->scan.vdev_clean_wk);
- 	cancel_work_sync(&ar->regd_channel_update_work);
- 	cancel_work_sync(&ar->regd_update_work);
- 	cancel_work_sync(&ar->ab->rfkill_work);
-@@ -12037,7 +12038,7 @@ ath12k_mac_update_active_vif_chan(struct ath12k *ar,
- 	struct ath12k_mac_change_chanctx_arg arg = { .ctx = ctx, .ar = ar };
- 	struct ieee80211_hw *hw = ath12k_ar_to_hw(ar);
- 
--	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
-+	lockdep_assert_wiphy(hw->wiphy);
- 
- 	ieee80211_iterate_active_interfaces_atomic(hw,
- 						   IEEE80211_IFACE_ITER_NORMAL,
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-index 05cdb8e88827..fd8f35780b4a 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
-@@ -1218,7 +1218,7 @@ static void ath12k_wifi7_mac_op_tx(struct ieee80211_hw *hw,
- 		ret = ath12k_wifi7_dp_tx(dp_pdev, arvif, arsta, skb, false, 0, is_mcast);
- 		if (unlikely(ret)) {
- 			ath12k_warn(ar->ab, "failed to transmit frame %d\n", ret);
--			ieee80211_free_txskb(ar->ah->hw, skb);
-+			ieee80211_free_txskb(hw, skb);
- 			return;
- 		}
- 	} else {
-@@ -1345,7 +1345,7 @@ static void ath12k_wifi7_mac_op_tx(struct ieee80211_hw *hw,
- 				dev_kfree_skb_any(msdu_copied);
- 			}
- 		}
--		ieee80211_free_txskb(ar->ah->hw, skb);
-+		ieee80211_free_txskb(hw, skb);
- 	}
+ 	if (ahvif->vdev_type == WMI_VDEV_TYPE_STA) {
+ 		ath12k_bss_disassoc(ar, arvif);
+@@ -12249,7 +12250,7 @@ static void ath12k_mac_get_psd_channel(struct ath12k *ar,
+ 	 * struct ieee80211_channel of it and get the max_reg_power.
+ 	 */
+ 	*center_freq = *start_freq + i * step_freq;
+-	*temp_chan = ieee80211_get_channel(ar->ah->hw->wiphy, *center_freq);
++	*temp_chan = ieee80211_get_channel(ath12k_ar_to_hw(ar)->wiphy, *center_freq);
+ 	*tx_power = (*temp_chan)->max_reg_power;
  }
  
-diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index 561b76b5b6cc..0ca512964b37 100644
---- a/drivers/net/wireless/ath/ath12k/wmi.c
-+++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -8043,7 +8043,7 @@ static void ath12k_chan_info_event(struct ath12k_base *ab, struct sk_buff *skb)
- 		break;
+@@ -12280,7 +12281,7 @@ static void ath12k_mac_get_eirp_power(struct ath12k *ar,
+ 	if (i != 0)
+ 		*center_freq += 10;
+ 
+-	*temp_chan = ieee80211_get_channel(ar->ah->hw->wiphy, *center_freq);
++	*temp_chan = ieee80211_get_channel(ath12k_ar_to_hw(ar)->wiphy, *center_freq);
+ 	*tx_power = (*temp_chan)->max_reg_power;
+ }
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/testmode.c b/drivers/net/wireless/ath/ath12k/testmode.c
+index 05a65970c862..7c4516c1df83 100644
+--- a/drivers/net/wireless/ath/ath12k/testmode.c
++++ b/drivers/net/wireless/ath/ath12k/testmode.c
+@@ -62,7 +62,7 @@ void ath12k_tm_wmi_event_unsegmented(struct ath12k_base *ab, u32 cmd_id,
+ 
+ 	spin_lock_bh(&ar->data_lock);
+ 
+-	nl_skb = cfg80211_testmode_alloc_event_skb(ar->ah->hw->wiphy,
++	nl_skb = cfg80211_testmode_alloc_event_skb(ath12k_ar_to_hw(ar)->wiphy,
+ 						   2 * nla_total_size(sizeof(u32)) +
+ 						   nla_total_size(skb->len),
+ 						   GFP_ATOMIC);
+@@ -151,7 +151,7 @@ void ath12k_tm_process_event(struct ath12k_base *ab, u32 cmd_id,
+ 		   data_pos, ftm_msg->seg_hdr.len);
+ 
+ 	spin_lock_bh(&ar->data_lock);
+-	nl_skb = cfg80211_testmode_alloc_event_skb(ar->ah->hw->wiphy,
++	nl_skb = cfg80211_testmode_alloc_event_skb(ath12k_ar_to_hw(ar)->wiphy,
+ 						   2 * nla_total_size(sizeof(u32)) +
+ 						   nla_total_size(data_pos),
+ 						   GFP_ATOMIC);
+@@ -186,7 +186,7 @@ static int ath12k_tm_cmd_get_version(struct ath12k *ar, struct nlattr *tb[])
+ 		   ATH_TESTMODE_VERSION_MINOR);
+ 
+ 	spin_lock_bh(&ar->data_lock);
+-	skb = cfg80211_testmode_alloc_reply_skb(ar->ah->hw->wiphy,
++	skb = cfg80211_testmode_alloc_reply_skb(ath12k_ar_to_hw(ar)->wiphy,
+ 						2 * nla_total_size(sizeof(u32)));
+ 	spin_unlock_bh(&ar->data_lock);
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/thermal.c b/drivers/net/wireless/ath/ath12k/thermal.c
+index 97fc49c40ac1..5876e7453063 100644
+--- a/drivers/net/wireless/ath/ath12k/thermal.c
++++ b/drivers/net/wireless/ath/ath12k/thermal.c
+@@ -199,6 +199,7 @@ ATTRIBUTE_GROUPS(ath12k_hwmon);
+ 
+ static int ath12k_thermal_setup_radio(struct ath12k_base *ab, int i)
+ {
++	struct wiphy *wiphy;
+ 	char pdev_name[20];
+ 	struct ath12k *ar;
+ 	int ret;
+@@ -221,7 +222,9 @@ static int ath12k_thermal_setup_radio(struct ath12k_base *ab, int i)
+ 	scnprintf(pdev_name, sizeof(pdev_name), "cooling_device%u",
+ 		  ar->hw_link_id);
+ 
+-	ret = sysfs_create_link(&ar->ah->hw->wiphy->dev.kobj,
++	wiphy = ath12k_ar_to_hw(ar)->wiphy;
++
++	ret = sysfs_create_link(&wiphy->dev.kobj,
+ 				&ar->thermal.cdev->device.kobj, pdev_name);
+ 	if (ret) {
+ 		ath12k_err(ab, "failed to create cooling device symlink: %d\n",
+@@ -230,7 +233,7 @@ static int ath12k_thermal_setup_radio(struct ath12k_base *ab, int i)
  	}
  
--	idx = freq_to_idx(ath12k_ar_to_hw(ar), le32_to_cpu(ch_info_ev.freq));
-+	idx = freq_to_idx(ah->hw, le32_to_cpu(ch_info_ev.freq));
- 	if (idx >= ARRAY_SIZE(ah->survey)) {
- 		ath12k_warn(ab, "chan info: invalid frequency %d (idx %d out of bounds)\n",
- 			    ch_info_ev.freq, idx);
-@@ -8126,7 +8126,7 @@ ath12k_pdev_bss_chan_info_event(struct ath12k_base *ab, struct sk_buff *skb)
+ 	ar->thermal.hwmon_dev =
+-		hwmon_device_register_with_groups(&ar->ah->hw->wiphy->dev,
++		hwmon_device_register_with_groups(&wiphy->dev,
+ 						  "ath12k_hwmon", ar,
+ 						  ath12k_hwmon_groups);
+ 	if (IS_ERR(ar->thermal.hwmon_dev)) {
+@@ -244,7 +247,7 @@ static int ath12k_thermal_setup_radio(struct ath12k_base *ab, int i)
+ 	return 0;
  
- 	ah = ath12k_ar_to_ah(ar);
+ remove_sysfs:
+-	sysfs_remove_link(&ar->ah->hw->wiphy->dev.kobj, pdev_name);
++	sysfs_remove_link(&wiphy->dev.kobj, pdev_name);
+ unregister_cdev:
+ 	thermal_cooling_device_unregister(ar->thermal.cdev);
+ 	ar->thermal.cdev = NULL;
+@@ -265,7 +268,7 @@ static void ath12k_thermal_cleanup_radio(struct ath12k_base *ab, int i)
  
--	idx = freq_to_idx(ath12k_ar_to_hw(ar), le32_to_cpu(bss_ch_info_ev.freq));
-+	idx = freq_to_idx(ah->hw, le32_to_cpu(bss_ch_info_ev.freq));
- 	if (idx >= ARRAY_SIZE(ah->survey)) {
- 		ath12k_warn(ab, "bss chan info: invalid frequency %d (idx %d out of bounds)\n",
- 			    bss_ch_info_ev.freq, idx);
+ 	scnprintf(pdev_name, sizeof(pdev_name), "cooling_device%u",
+ 		  ar->hw_link_id);
+-	sysfs_remove_link(&ar->ah->hw->wiphy->dev.kobj, pdev_name);
++	sysfs_remove_link(&ath12k_ar_to_hw(ar)->wiphy->dev.kobj, pdev_name);
+ 
+ 	thermal_cooling_device_unregister(ar->thermal.cdev);
+ 	ar->thermal.cdev = NULL;
+diff --git a/drivers/net/wireless/ath/ath12k/wow.c b/drivers/net/wireless/ath/ath12k/wow.c
+index d8789104d886..afcf1a4862bf 100644
+--- a/drivers/net/wireless/ath/ath12k/wow.c
++++ b/drivers/net/wireless/ath/ath12k/wow.c
+@@ -1040,7 +1040,8 @@ int ath12k_wow_init(struct ath12k *ar)
+ 
+ 	ar->wow.max_num_patterns = ATH12K_WOW_PATTERNS;
+ 	ar->wow.wowlan_support.n_patterns = ar->wow.max_num_patterns;
+-	ar->ah->hw->wiphy->wowlan = &ar->wow.wowlan_support;
++
++	ath12k_ar_to_hw(ar)->wiphy->wowlan = &ar->wow.wowlan_support;
+ 
+ 	device_set_wakeup_capable(ar->ab->dev, true);
+ 
 
 base-commit: 3b39391ba07d70fe9ad7143d6fd42ccc40e95325
 -- 
