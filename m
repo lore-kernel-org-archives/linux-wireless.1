@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797109064;
-	b=gRx73CEQ9fRDoFGlWd4p9FyZ3ZaCiViLRCbeosaTSwtWFEHKW4Qc6bk6psV+stE9Ly0d
-	 XT1efVWsvNWSalz703avKakCSFTpK+0aVh+Jdg3yfrUaxPtn5OKiY/LzfQVWTDxX/2ufV
-	 P4XQZ0+fM16eKgpA6K+a9Je+IuaS9YN/al/+OGIP+MsJzaZc0KbBPQxkejy4xqEcvcv+R
-	 QHyNKzxhDo5WO8bu7P/ICdftOSjALVrao4TEos9k81le3+tTU0n37+MYTcU2rpfJ8nmbd
-	 dTrj1KzwrpidXSWcdLa+AO/fShVEuuxXvFcU22d7cGmCp9e0HR1YVTwutqcn1MTW18g==
+	b=5OpTCOeAriZl+ktxvicqmzfJwf4M5ExNGNHr4K6cyA25U+6jMYo1Ubw5GwHSwcznGLjv
+	 twt6YqPD0oBX+SHWL1MUmEmeuOKoDnkeyoTIlxej7adgWEkeiprVM7Rpz2jYbEuBtpWfO
+	 aXS4o2i1McUIYD9ggb+S3gqquUIDehnCH3aFM/XkCDx9AqW2lBf8i13pgz4grCu8f86Xc
+	 PQGmJ1dJC8XFO9Pg6gKnklWJUZc28yv3WRpF1nRKGN5NW8cFPYYi2aWU75di7TSzy5SDz
+	 4sDlux6ScWVpH+qdfSS4zdkTbyYc4A7WWfg+0yNiUyLyqKLI0kmernqU6F5zo5AekFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797109064;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Im2kPAn6V1gp5rOodRQnVXOyt/awStA6dzXTzcVxVxA=;
-	b=Szm1sb3iXdqifC++Ve52v+6juWPXx7zsDSHE+pYwNL1iGFB4bRTGUJu7DZh58p3qXaNa
-	 hSyO/XpOc0wFRMZnaJa9KrveqOtDLswDOqIyUCm54B2UXA0PZQF1WeVWhmH6X5h+P88zl
-	 FFWOomON/fmODXFhXuT1s5sWxFhJYn3Gs3capc0X7STuJYV4TPNIagSyWDFToAXb4wVFG
-	 JTJLwz/XrSXYLhhnshzoo2N3pxzG1A1Ovps7Sp0C3NPoC27Z79YFsO7f4gmFxhDBr0nPT
-	 IgeABmM323h0L7t4kPEcOtvXwkhLD1AErsXnVTkysLU6AlMasuKCn/qVg22u9Egznjw==
+	bh=R5+P5FZhKuhHfTmXiS3QGtuSRA2axrLhKYimE7vQgwM=;
+	b=Qlo4SKVXjPh7dCPtbQrcrIL1BR0RgEpj+kGDF+M2plOj7S1V2Q6btQCpVvMm5FdJwFnT
+	 Rcl5V4lMbXa0BwjuhnpWnSU0rdOXnPjCcj/QS8GBwXvF5u+9AgY3d3bwLqJvzTrjzGWkv
+	 aJTwsd3cJOJF6CxZS7K9H9ybfRoUnJcudgzuhXX/HoMU/sN3qkTfuJZOSKIFmriAITVQZ
+	 5zs91KBa2uaaQ3xllyFa0Zgd54NvhlGcllh4Yl7M+vh8LcvULDOthGrMY9cj3SqMrZ95u
+	 S6KJR+DGNubB+D0zlh4a7euEZSoFx6CC0b6z4O3Tm1xVUpS1tgXQB+c7PT9YaTUyfWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nbd.name;
 	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=ovvsELYB;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=SZebu5to;
 	arc=none smtp.remote-ip=46.4.11.11
 Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCF1C606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7D2606A693
 	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 20:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCF1C606A690
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7D2606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=ovvsELYB
+	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=SZebu5to
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
 	s=20160729; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
 	Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=Im2kPAn6V1gp5rOodRQnVXOyt/awStA6dzXTzcVxVxA=; b=ovvsELYBHvw42Q+WwnvJHpGpG9
-	VNl7vaPrUO6X9Ry0MxOwaognBQUSEIOx21JhGKsrXUtemN5Th9jXmXXIqALtDBLUYlK6kxKRBORDk
-	h19cMKU2uBpP0evxmHFftOe/4vwPFpXszU+KtPOKY6F5Ow78hDRoa2bDZHIU8nPhTAJQ=;
+	bh=R5+P5FZhKuhHfTmXiS3QGtuSRA2axrLhKYimE7vQgwM=; b=SZebu5toKo1give6Zv1bEi7w3/
+	T2cwAmkRECJGW1rDrlqGgNaqm/tecBzYalQJKEU2ZJVJBvy8GLSw+3Nk3oy2O8SP293lVcnHUtcDQ
+	r5m0dAcMLAhSyawMl03kPBFpqOThAk2THjHuTZS+IMvfCreur453Toqo2S+/K1xM4H9o=;
 Received: from p200300cadf12440000000000000005bb.dip0.t-ipconnect.de ([2003:ca:df12:4400::5bb] helo=localhost.localdomain)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.96)
 	(envelope-from <nbd@nbd.name>)
-	id 1xcUA1-0025QI-2U
+	id 1xcUA0-0025QI-2Q
 	for linux-wireless@vger.kernel.org;
-	Sat, 12 Dec 2026 21:57:41 +0100
+	Sat, 12 Dec 2026 21:57:40 +0100
 From: Felix Fietkau <nbd@nbd.name>
 To: linux-wireless@vger.kernel.org
-Subject: [PATCH mt76-next 11/18] wifi: mt76: mt7996: keep the power save time of an MLD on its deflink
-Date: Sat, 12 Dec 2026 21:57:31 +0100
-Message-ID: <20261212205738.3482172-11-nbd@nbd.name>
+Subject: [PATCH mt76-next 05/18] wifi: mt76: derive a distinct address for bands sharing one MAC
+Date: Sat, 12 Dec 2026 21:57:25 +0100
+Message-ID: <20261212205738.3482172-5-nbd@nbd.name>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261212205738.3482172-1-nbd@nbd.name>
 References: <20261212205738.3482172-1-nbd@nbd.name>
@@ -68,48 +68,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt76 takes the power save time of a station from its primary wcid,
-which is the deflink of an MLD. mt76_sta_ps_transition() sets that time
-for the deflink alone, so an MLD whose deflink dozes counts as dozing
-while another link is awake, and an MLD whose other link dozes last
-counts from the earlier doze of the deflink.
+mt76_eeprom_override() gives each band without a band node the DT
+address of the device, and factory data can repeat the band 0 address
+for the other bands. mt7996 publishes the address of each band in
+wiphy->addresses, so user space gets one address several times and
+assigns it to more than one BSS.
 
-Keep the time of the whole station on the deflink: it starts when the
-last link dozes and is cleared while a link is awake, like the in-flight
-limit of a dozing station.
+Derive a locally administered address for a band whose address another
+band already uses, as mt7996_register_phy() and
+mt7915_register_ext_phy() do when the EEPROM has none. Band 0 keeps its
+address. On mt7615 and mt7915 DBDC boards with a DT address, the second
+wiphy now also gets its own permanent address.
 
+Fixes: 3c004f73d68b ("wifi: mt76: mt7996: expose per-band MAC addresses to cfg80211")
 Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
- drivers/net/wireless/mediatek/mt76/mt7996/mac.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/net/wireless/mediatek/mt76/eeprom.c | 38 +++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-index ae41d573e99e..1b7f4733d119 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mac.c
-@@ -2521,6 +2521,8 @@ mt7996_mac_reset_sta_iter(void *data, struct ieee80211_sta *sta)
- 
- void mt7996_mac_sta_ps_update(struct mt7996_dev *dev, struct mt7996_sta *msta)
- {
-+	struct mt76_wcid *wcid = &msta->deflink.wcid;
-+	unsigned long ps_start = 0;
- 	bool dozing = false;
- 	unsigned int link_id;
- 
-@@ -2538,8 +2540,11 @@ void mt7996_mac_sta_ps_update(struct mt7996_dev *dev, struct mt7996_sta *msta)
- 	}
- 	rcu_read_unlock();
- 
--	mt76_wcid_tx_limit_set(&dev->mt76, &msta->deflink.wcid,
--			       dozing ? MT_PS_TX_LIMIT : 0);
-+	if (dozing)
-+		ps_start = READ_ONCE(wcid->ps_start) ?: jiffies | 1;
-+	WRITE_ONCE(wcid->ps_start, ps_start);
-+
-+	mt76_wcid_tx_limit_set(&dev->mt76, wcid, dozing ? MT_PS_TX_LIMIT : 0);
+diff --git a/drivers/net/wireless/mediatek/mt76/eeprom.c b/drivers/net/wireless/mediatek/mt76/eeprom.c
+index 63a3d0d6ca94..be14c88755c1 100644
+--- a/drivers/net/wireless/mediatek/mt76/eeprom.c
++++ b/drivers/net/wireless/mediatek/mt76/eeprom.c
+@@ -170,6 +170,42 @@ static int mt76_get_of_eeprom(struct mt76_dev *dev, void *eep, int len)
+ 	return mt76_get_of_data_from_nvmem(dev, eep, "eeprom", len);
  }
  
- void mt7996_mac_sta_ps_set(struct mt7996_dev *dev, struct mt76_wcid *wcid,
++static bool
++mt76_macaddr_taken(struct mt76_phy *phy)
++{
++	struct mt76_dev *dev = phy->dev;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(dev->phys); i++) {
++		struct mt76_phy *other = dev->phys[i];
++
++		if (!other || other == phy)
++			continue;
++
++		if (ether_addr_equal(other->macaddr, phy->macaddr))
++			return true;
++	}
++
++	return false;
++}
++
++static void
++mt76_macaddr_deduplicate(struct mt76_phy *phy)
++{
++	int i;
++
++	if (!mt76_macaddr_taken(phy))
++		return;
++
++	phy->macaddr[0] |= 2;
++	phy->macaddr[0] ^= BIT(7);
++	if (phy->band_idx == MT_BAND2)
++		phy->macaddr[0] ^= BIT(6);
++
++	for (i = 0; i < ARRAY_SIZE(phy->dev->phys) && mt76_macaddr_taken(phy); i++)
++		phy->macaddr[5]++;
++}
++
+ int
+ mt76_eeprom_override(struct mt76_phy *phy)
+ {
+@@ -188,6 +224,8 @@ mt76_eeprom_override(struct mt76_phy *phy)
+ 			 phy->macaddr);
+ 	}
+ 
++	mt76_macaddr_deduplicate(phy);
++
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(mt76_eeprom_override);
 -- 
 2.47.3
 
