@@ -1,112 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797038956;
-	b=4Byqn13pfyL+Vk3yTCyfcjY0KoS1byxPkhNr1KUzOGdT9Ma5YaV3EfZ7A+mQNPXAzbTO
-	 UeQRHigGs/lbbhZHehm7gfIkEeq85tYnZ87x0BaZlX7viU1RnEyhrPImzgZG2BFUlKdmH
-	 3cgKZcREFwF6WXxBclOPlRyTPIFCsS9nMLsQq4GwRz8/Fmyuih+WKdsOLMeg/bUXVgtAZ
-	 HpW1B/nXqR/R6X6lcBMJg5eXnlXHjXX8EHHJZ3dZLRNL9lPPbuaj595/NJlXdFBZ6Q4ck
-	 vSoKNNOsdZxu654HQyUMySSZ5nc758FsZ+bqd8pjg2v9NQFJmu0KmIMK1P5D6NYUung==
+	t=1797039822;
+	b=cG6JhNNxTumC8m5g0mDEuNMQjbYH9b+PbAqtOz5fG4iEbeNn4F+ZsjbZCXkwAQk7fE/a
+	 7PiyOHY7/p+34Zo2KN0B27Txu6GLoL6z+buqyxQ3LqJYuMhoB/p9iKbDu/fffdFzSinxD
+	 Y2JsuzTYRL7Sp6Ayh93IaqtHX6M4FHYLQgoc2YP9Uzb9gpCxYhF0h535Xg7t7hHdeh4m1
+	 k8kuJPrG1QqYs/33AosZNepYPCPayk3pxwqglo8HIR+sQG1E1BgcC+ExhEGLH980Bfd2r
+	 nR9WZLy3d3FdwSwPqPMWjogRlrAw7xRuDrb52qZpRoo2m/lKK6lGMcbbafVP57RB03A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797038956;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=AgUivuUxqDpYjO4PF519dK1N4gg1HWd7yMx1wOEGLV8=;
-	b=bMPAyhu/blPG2m0d+1usF1xWb1+vfh1WolbFtIVUtbJt/+Sc2icCg3CrSwgs0qLX5086
-	 7TjJATFYdLztcBOd4BFKiQF2lJHn1PDGre6qucMq9DvNa+AqqExZhGp/NmteceU7pSO8V
-	 /brtKtPXSZp9trqjvsRMqRprVn4Zr/2wap+TwA3ESFOhm2gMc7eLj0DKo2rQD8QJB/Nz3
-	 20Fcw9jT6DyOD3CzgXRFwxeT96dy8/RyxHGOGUSMtkVWatCFe34kM/VkB2tqEvI4naa2P
-	 ywWvJOAP2RXsUOxDMaIk2vkM3GXDnaax0q5IVlevHGpijD03vIenjXAKM49UI5Q0J4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797039822;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tgdWqMPdlqhpEDmI2R4kxGqX4JDjvApAI8wuTPTKpds=;
+	b=JrUUn9WZSnpCKrMX07bmR2ycasJT19xBwrAQD2eImy/+F7MBMmvlb5tmsn2QTL0EpUqW
+	 9aYO/cFsc7NnBe3IBjNpAaG/LKpZ3WAIDQLqJ+GIiWNJ9QfxfdD/HXbb7Sr9hzpAwHmEX
+	 MgNljMA5Mv4mq0WcOI9sNKxnyEAsNC6V9zOS9b9PawE290Sx8iOZwwAzYaukJlFyHCMBQ
+	 OYwp1ctqiVw5GvDQvzrLs7BRsJ4HiAVpRMx4RxRdMXykUPpFORTq9X7fzg/ivo1OmfGyf
+	 LFgycmSFReCTR3wnvGoukrJdzSKizJUlYCpfZRBJP+kun4m7jo9IZF8JACPMfvDZG5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m9gTq0ph;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PB+jY8rD;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqKOlDt3;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68BF9606A325
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 01:29:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68BF9606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A96F606A327
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 01:43:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A96F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=m9gTq0ph;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PB+jY8rD
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BC1STuC3791425
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 01:29:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	AgUivuUxqDpYjO4PF519dK1N4gg1HWd7yMx1wOEGLV8=; b=m9gTq0phQjUgM0r1
-	xwugNjZjCbfvDj9Z49b4V65A/fUtpk8Xz/KyrxA+GDnCiq8FzD573NaAj5uGnAi9
-	S2zcvKVB3MUh+Hm3XCPeZFPrYOxcdguOCXuT+OUU1QWxE05eok6JNoRpCqiOGhQS
-	a0Eu3ijsn9ydCyTYWLxxhf/O/t0LTxBrLS9AU8gr2VSp47RwSaunNwsivN7sOQ4r
-	vFaXS/sh9GbjVRWpj67qhUFUc0JL8Njj9F5K60xdeLmAZkUW5gM3Pb+X4TAEoiLQ
-	FjnaDKuohG5G/o9NUU57qJrP+kOdEv0S2Y0qvLGLasIHdMEj5QiIaT9D9AGZ5bum
-	XaLjuA==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgrngrtcu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 01:29:15 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1857581eec.0
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 17:29:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nqKOlDt3
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-385c497bf94so2706865eec.1
+        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 17:43:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797038955; x=1797643755; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AgUivuUxqDpYjO4PF519dK1N4gg1HWd7yMx1wOEGLV8=;
-        b=PB+jY8rDi+T7Hj3B5tlkpanc8Un5vI53+9GpkNFsPBvbZjqwV2ld3gW1fQZYX/kh9u
-         prXNuB/snJ5IZ1vn4UXvx6PCz7Fa0ANbzw5aOOyhzpHsCzBuyWHm6oEM9NkpmMr4PEDl
-         5cKu48LlLzkuSCxlm2VtPEqvKp28vj3SPM+QGvvXGP4e66RgbSgAXvbxzfzzzu3SZ39E
-         rIAatQY4hI1SEMI82pPQeSCxAT4aFG8HN2slUco/QoFtE+jh9xm/QgQd7mLI7V+rrGdY
-         WeRCMR2qKfkDXtgvBCGloDbB4GWpxEL1OrElxjPGmra3gFYcDEUsf+RwLYQqA/dEg+0f
-         pqWA==
+        d=gmail.com; s=20260707; t=1797039821; x=1797644621; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tgdWqMPdlqhpEDmI2R4kxGqX4JDjvApAI8wuTPTKpds=;
+        b=nqKOlDt3GiLBHib27JbB03/fbhoXeMr0dg/2P7xfNsXD0y5zHzHlPFwlZ+ac2gcv1D
+         5rbbiC+MqwwfOvQ0v2OblRMjPa5mSUpH6kqkqzT6bO/rZta7JCRnFTXYbb+awUhxLJfM
+         /kJt4xLRxX0rZXxaMjeHPE0H4SqWticT1ux8OBh5wSXp6nhEm/zvG5O0uzkGSOQNngUw
+         E036lD1pLvtVsqL+5CbtaWDRsErqzX07U3aNGQDIYIgoafXg3mMHA+0Y0J0Sv6cQMQJF
+         NjkMRRcFhcmOKRAX6OvHKzo65Jwu5xeE7TIRwxDQVHvPIGnWYsPmxW7s9JOKtZke4H8F
+         MOTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797038955; x=1797643755;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797039821; x=1797644621;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AgUivuUxqDpYjO4PF519dK1N4gg1HWd7yMx1wOEGLV8=;
-        b=XUlzGQp0EwUNl4S1Qgf0MGDwMnT2JYRmrd9WF30KgQcRwheNr9PkzUot8j6/qCjy+h
-         ynM9pkWxGpcU0fDKH1IvwDNceZE8fv4krK3qJfzofQY69Dd5FRzNm5P54cT3XUDOMCOx
-         pslGGiCJywf+lWda8MmPtD42idTMgY0YtKBYuYi2N+o9gByocqjeWfN01/twNcoYnnsI
-         fEJ7VKtsc5iq1kRj7bK78XfhCg9OlIMoeigdanXEVCMlIVDmkIS/AOKGMHR6FBMPy2uH
-         fsk4F2kyy6of03qIlaxo5vIoqbYK2bAo29FLibgdBdBylmFxH9pKsXRhoZq9oioW3rWe
-         sRrQ==
-X-Forwarded-Encrypted: i=1; AL+hErFaPTyUp06L6wR3AoGJoJHgVHjuYYhpuxfQxMqOz786na6/HxkTCyIPcXifx9TChW4wGTruQAt/T38jeOjAXg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7sA3Q9FGwJ9iyGktofklONkGQ5c7xU0Muc2bwcuy2BJnTH+If
-	7vKBN/DUgVJqIp8emLUOF7wP8tUmDGdjv80fp5+TIu1Q7dqS1KMGSWce/GegHY1AwqV4ybGiGYp
-	cC1XfDCOSC/TgrkoQcCZvbjges22v/Oei1z7Lvgldlm5upLe2FxQmdgkqHIvcQqzVcVW8zQ==
-X-Gm-Gg: AZFdTZcPSHnKOmiP41ujkfd1xX+BNDSNuBbNrud/CyQ94SWSBgWNB+dqhn1OefZalFy
-	stEiUvHROrHQ8zGu8ZM2lzZ7H/NJHrcWDuYKDLVMkbF3iHUT/7E0nY0oXtEEgoo0ujnSiQZOJ7q
-	I1CWIzu+UpUr/ktuH4+8tZZXWJ+LlPh4iyy4WkSrYBJbS4fd3RxHXcNqr7rYCzVXEfdhDdfbVUf
-	ZJHsGvyAUw0vnLM/2DmfP/pL5hDtxNULdXdsi5NLbB+HqqYzzXFLq/7vDV1mIr+umIuUft4zLwe
-	fiUi33jwrLrCiGd48MPgExU5jdP7iGTGu5X/9piPssPQaiVWNvGu3YHQPid1N5aGYcDfbjc6oxe
-	flxvuSBvEkxZlSXud0VxEN3Hsxl5r6rJWHvxWfa2TmCXlqH8SX18pZKNOJSzRM5n3vyNkGZgGI3
-	ken5Q2jEOfxrKPaOnLb6gcOJdNz7Z3hUe3jtg+ShU=
-X-Received: by 2002:a05:7300:2152:b0:372:14fb:2573 with SMTP id 5a478bee46e88-389f63ef317mr544475eec.20.1797038954802;
-        Fri, 11 Dec 2026 17:29:14 -0800 (PST)
-X-Received: by 2002:a05:7300:2152:b0:372:14fb:2573 with SMTP id 5a478bee46e88-389f63ef317mr544447eec.20.1797038954117;
-        Fri, 11 Dec 2026 17:29:14 -0800 (PST)
-Received: from [192.168.1.20] (39.sub-97-215-59.myvzw.com. [97.215.59.39])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f7aesm1987027eec.6.2026.12.11.17.29.13
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 17:29:13 -0800 (PST)
-Message-ID: <2ee1c53e-2c67-4010-8c0f-d0cd675001d6@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 17:29:12 -0800
+        bh=tgdWqMPdlqhpEDmI2R4kxGqX4JDjvApAI8wuTPTKpds=;
+        b=Z/ypCC+B8f0oQmSN4fLovMd0WGaawcoACbBTknGbZi8wEii7qex9XnmO+um+CEuMLx
+         YLHmg9AyC1xGiLWhiLTleheobPaJiUAxdeqSlC4xk5OV0O/zYoMHd3Ao1hYAuxo89BWS
+         60u6wYYOdJV2rzVa2xaCpQ6pPGh2MJh2zjqvI1pmzkhvESnIHdtbnYM5wsQUxxpLfgzm
+         pTd19QzILw7r75tDSC1ya5XBU4Q820prjWoME7ZtNMjkknXlmKV72F8yx5KFcla+T0Qs
+         L9SjUFY3JE1aMWjiyPvHbsSpxxm8zzTJquarlBGSAbHrCF9YFoH+LWWnyRqNrldc20hp
+         eVlg==
+X-Forwarded-Encrypted: i=1; AL+hErGRNHNr+4rjWsol+4b8vQlkrXKIcxChcrbAtSuCV2vzhek0BhgFNpzKXCw2AcscFULf42vIue4YcR4QnvkgpA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFl4BM+sL4PbcKO5sSIhpfmuce7YXt3StISz0ATIsPDWb1NPAr
+	dZc2kWpGLPqZNcVlm0nROKN/yHssPT+uQCLsfaFiSHEYVlY4OYRRdE8w1eJt/A==
+X-Gm-Gg: AZFdTZe8M5eGCEMg4btlcS9+MawJImrdV/ZBn2HIz1faPECtiqRZ1byfCO14whIRq7s
+	IwflBFlsLXxMxUHu43KCqTlBRx+2ZwkzxxssfmOfMBFf2hFjB+qyQoXJFZGTqR93DIO7o6IOKYR
+	4ozJxfLpQuLd2MolXYZTv+UkQ3sPiHpbIPf08A4BzZJ/gZ9RaXb7rHSg8JWYdLs24RcS1zA8IH7
+	rPMkOIUwvzYsa+6FV3aM7cUw+JlQydWlTCBC0dGcLc0rnT1rwfgLn9rV6G+EA29gvd2NoEh/GFp
+	QvjW2qhj/pSoIonzwfM5ALxKxVAicQuDUZWc77ZXAwlKAGtjpc5hKjNXTn4OFQz6tYiwgS4z+6T
+	FSwkqnupzrkU+UEF7G6WXQh3vIILtGYxDEoz/QF6pfJgSdOUGOc+m88BUOHzzxQvEmGJRwxrIps
+	rHF6Qf87+FX4JgSZpHVsWsVbxv/rPbCr0fNVFp7E5BuClOicI9RH8xxGenRXPop/65en8MnShGl
+	zfYcN5Cq+y9IXI9t9+VG1EnNYV4Q7YDU33ZZ38n9JnksSVWqh0Ch+upOES9A4WmVA4le20Dkd6Y
+	3eIYFNBVSx+APOckKuslfPlf9wJiuDWrCRPfjWtWmMhlrVh7dYW/ES7SInsus6c+rELevkUM15M
+	baZyhDddcx+dcfdtgcFDAUJDeX8VdRbP1dpc6d4z/bGJTfE7k/04I4ICJ3QfRkxUbFONz5pPD8o
+	VWnZ9TWJkDE780/Zt0SrJiIn3Te2KLht1NWxldy0tiEaECJcoI5c3l2TxnyVo=
+X-Received: by 2002:a05:7300:231c:b0:380:d1bd:ed2c with SMTP id 5a478bee46e88-389f63aaa1amr538966eec.27.1797039821181;
+        Fri, 11 Dec 2026 17:43:41 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e34])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6fesm1441812eec.7.2026.12.11.17.43.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 17:43:40 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Nathan Chancellor <nathan@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-wireless@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: [PATCH ath-next v3] wifi: ath9k: mark static lookup tables as const
+Date: Fri, 11 Dec 2026 17:43:31 -0800
+Message-ID: <20261212014331.730781-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -116,136 +100,71 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-current v2] wifi: ath12k: report TX status for
- broadcast and multicast frames
-To: Vitor Soares <ivitro@gmail.com>, Jeff Johnson <jjohnson@kernel.org>
-Cc: Vitor Soares <vitor.soares@toradex.com>, linux-wireless@vger.kernel.org,
-        ath12k@lists.infradead.org,
-        Nithyanantham Paramasivam <nithyanantham.paramasivam@oss.qualcomm.com>,
-        Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-        Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-        stable@vger.kernel.org
-References: <20261126175323.2390231-2-ivitro@gmail.com>
-Content-Language: en-US
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-In-Reply-To: <20261126175323.2390231-2-ivitro@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAwNSBTYWx0ZWRfX673TShO35fSd
- GPpMtoXc7/6DI/X5xCVp4zBppwWf+tKvWNHuyT/3pszRBHVI0XW5DghDi4d1qiA0yAavk36MPzO
- B/1ck6VY4z61kaSMDtVTq01miSU5W7Y=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAwNSBTYWx0ZWRfX7+T+6H7lUrxg
- J0r4N4qf3+PbHohhIJD/Vw7C2NqraKTdrC5elvsJ6/XiPQ9cI2LB7z0rOAhjAo7fSKGdsDCgi2h
- sGHaSxDwdOtPQFUpaYtp5yYVcxjJNQGAF6Z6fyv3sbgi0c9SPB38VsLBqBJBCCHKtcuBVYinVBm
- u3rBc4mBXi2qSP+bMGPdiBZIAtk84j9KPISmDudlF5/qf091CIyLB3y1d6/ohHYSAr7+UN6Hca3
- 5Yk+rEOabqJ6/LjwlcBw+nIhGN6eSQ2kH8vE9j7P3IdJK1idNx0AWvo2r4f0bzPPU2zXqIcWvSi
- bxREHrP1O029YxquBgKCG2CFVchVvIV8PoxxTP795T/jqH7jQYJ3rcCfANodTY6zmwcdFHAp5Cx
- 5/a4p6TivPYa+iYjeJstwVGqFQvWJj+/LMUZKSitlVskqhYCxHWhbcflf17uhCjsUSWz0lHHEaG
- h5Pt8MtSDDRGPKeZ0fQ==
-X-Authority-Analysis: v=2.4 cv=BeFNQbt2 c=1 sm=1 tr=0 ts=6b1ca36b cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=7UwXyAtrHAWG9Tdc5CO1EQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=m8ToADvmAAAA:8 a=5RRWBY4WAAAA:8
- a=PW8u2qXgVoQ20tUWj1QA:9 a=QEXdDO2ut3YA:10 a=scEy_gLbYbu1JhEsrz4S:22
- a=kCrBFHLFDAq2jDEeoMj9:22 a=drtMOSl5Q_Tsf-UZi3mY:22
-X-Proofpoint-ORIG-GUID: DFAd2GrZLmqWiwrfj5TAgslrcRwTEH9J
-X-Proofpoint-GUID: DFAd2GrZLmqWiwrfj5TAgslrcRwTEH9J
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 suspectscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- malwarescore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120005
+Content-Transfer-Encoding: 8bit
 
-On 11/26/2026 9:53 AM, Vitor Soares wrote:
-> From: Vitor Soares <vitor.soares@toradex.com>
-> 
-> In AP mode, once a station is associated, broadcast and multicast frames
-> sent by the AP log:
-> 
->   ath12k_wifi7_pci 0003:01:00.0: dp_tx: failed to find the peer with peer_id 2
-> 
-> These frames complete against the AP's own peer. That peer has no
-> station, and since commit 981050b918fc ("wifi: ath12k: Fix TX status
-> reporting to mac80211 when offload is enabled") a missing station is
-> treated as a missing peer: the frame is dropped and an error is logged.
-> Before that commit, the TX status of these frames was reported without a
-> station.
-> 
-> Report the TX status without a station when the peer has none, and add
-> rate information only when a station is present. Only drop the frame
-> when the peer is not found.
-> 
-> Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
-> 
-> Fixes: 981050b918fc ("wifi: ath12k: Fix TX status reporting to mac80211 when offload is enabled")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
-> ---
-> Changes in v2:
-> - Keep ath12k_err() for the peer-not-found case (Rameshkumar)
-> - Link to v1: https://lore.kernel.org/all/20261116230250.369383-2-ivitro@gmail.com/
-> 
-> This conflicts with c752394249f8 ("wifi: ath12k: store station pointer
-> only in dp_peer") in ath-next; the resolution uses
-> ath12k_dp_link_peer_get_sta(peer) in place of peer->sta.
+PN9Data in ath9k_build_tx99_skb() and bits_per_symbol in xmit.c are
+fixed lookup tables. PN9Data is only used as the source of a memcpy(),
+and bits_per_symbol is only read by ath_compute_num_delims(),
+ath_pkt_duration() and ath_max_framelen().
 
-Since we are late in the 7.4 release cycle (-rc7 coming this weekend) I'm
-taking this through ath-next so it should land in the 7.5 merge window.
+Mark both const to document that and have the compiler enforce it: a
+future write through either name now fails to build instead of silently
+changing the tx99 payload or the frame duration calculation.
 
-Please check my conflict resolution:
-https://git.kernel.org/pub/scm/linux/kernel/git/ath/ath.git/commit/?h=pending&id=7bad7f258eaae4a5b27f30bff3932941dacf38be
+No change to the generated code: GCC and clang already notice that
+neither table is written and place them in .rodata (or fold PN9Data into
+immediate stores).
 
-The stable team should be able to leverage the original patch when
-backporting.
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+---
+v3: reword commit message: describe the tables' only users, drop the
+    .rodata/optimisation claim (codegen is unchanged with GCC and clang),
+    fix PN9Data continuation-line indentation.
+v2: mention bits_per_symbol.
+ drivers/net/wireless/ath/ath9k/tx99.c | 16 ++++++++--------
+ drivers/net/wireless/ath/ath9k/xmit.c |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-> ---
->  drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c | 21 +++++++++++--------
->  1 file changed, 12 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c b/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-> index 41abf1865702..3c2a008ba185 100644
-> --- a/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-> +++ b/drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c
-> @@ -856,7 +856,7 @@ static void ath12k_wifi7_dp_tx_complete_msdu(struct ath12k_pdev_dp *dp_pdev,
->  	ath12k_wifi7_dp_tx_update_txcompl(dp_pdev, ts);
->  
->  	peer = ath12k_dp_link_peer_find_by_peerid(dp_pdev, ts->peer_id);
-> -	if (!peer || !peer->sta) {
-> +	if (!peer) {
->  		ath12k_err(ab,
->  			   "dp_tx: failed to find the peer with peer_id %d\n",
->  			   ts->peer_id);
-> @@ -864,16 +864,19 @@ static void ath12k_wifi7_dp_tx_complete_msdu(struct ath12k_pdev_dp *dp_pdev,
->  		goto exit;
->  	}
->  
-> -	status.sta = peer->sta;
-> -	status.info = info;
-> -	status.skb = msdu;
-> -	rate = peer->last_txrate;
-> +	if (peer->sta) {
-> +		status.sta = peer->sta;
-> +		rate = peer->last_txrate;
->  
-> -	status_rate.rate_idx = rate;
-> -	status_rate.try_count = 1;
-> +		status_rate.rate_idx = rate;
-> +		status_rate.try_count = 1;
->  
-> -	status.rates = &status_rate;
-> -	status.n_rates = 1;
-> +		status.rates = &status_rate;
-> +		status.n_rates = 1;
-> +	}
-> +
-> +	status.info = info;
-> +	status.skb = msdu;
->  	ieee80211_tx_status_ext(ath12k_pdev_dp_to_hw(dp_pdev), &status);
->  
->  exit:
+diff --git a/drivers/net/wireless/ath/ath9k/tx99.c b/drivers/net/wireless/ath/ath9k/tx99.c
+index f2144fd39093..4451e03111dc 100644
+--- a/drivers/net/wireless/ath/ath9k/tx99.c
++++ b/drivers/net/wireless/ath/ath9k/tx99.c
+@@ -39,14 +39,14 @@ static void ath9k_tx99_stop(struct ath_softc *sc)
+ 
+ static struct sk_buff *ath9k_build_tx99_skb(struct ath_softc *sc)
+ {
+-	static u8 PN9Data[] = {0xff, 0x87, 0xb8, 0x59, 0xb7, 0xa1, 0xcc, 0x24,
+-			       0x57, 0x5e, 0x4b, 0x9c, 0x0e, 0xe9, 0xea, 0x50,
+-			       0x2a, 0xbe, 0xb4, 0x1b, 0xb6, 0xb0, 0x5d, 0xf1,
+-			       0xe6, 0x9a, 0xe3, 0x45, 0xfd, 0x2c, 0x53, 0x18,
+-			       0x0c, 0xca, 0xc9, 0xfb, 0x49, 0x37, 0xe5, 0xa8,
+-			       0x51, 0x3b, 0x2f, 0x61, 0xaa, 0x72, 0x18, 0x84,
+-			       0x02, 0x23, 0x23, 0xab, 0x63, 0x89, 0x51, 0xb3,
+-			       0xe7, 0x8b, 0x72, 0x90, 0x4c, 0xe8, 0xfb, 0xc0};
++	static const u8 PN9Data[] = {0xff, 0x87, 0xb8, 0x59, 0xb7, 0xa1, 0xcc, 0x24,
++				     0x57, 0x5e, 0x4b, 0x9c, 0x0e, 0xe9, 0xea, 0x50,
++				     0x2a, 0xbe, 0xb4, 0x1b, 0xb6, 0xb0, 0x5d, 0xf1,
++				     0xe6, 0x9a, 0xe3, 0x45, 0xfd, 0x2c, 0x53, 0x18,
++				     0x0c, 0xca, 0xc9, 0xfb, 0x49, 0x37, 0xe5, 0xa8,
++				     0x51, 0x3b, 0x2f, 0x61, 0xaa, 0x72, 0x18, 0x84,
++				     0x02, 0x23, 0x23, 0xab, 0x63, 0x89, 0x51, 0xb3,
++				     0xe7, 0x8b, 0x72, 0x90, 0x4c, 0xe8, 0xfb, 0xc0};
+ 	u32 len = 1200;
+ 	struct ieee80211_tx_rate *rate;
+ 	struct ieee80211_hw *hw = sc->hw;
+diff --git a/drivers/net/wireless/ath/ath9k/xmit.c b/drivers/net/wireless/ath/ath9k/xmit.c
+index 3413bb4906d4..b644749f01c3 100644
+--- a/drivers/net/wireless/ath/ath9k/xmit.c
++++ b/drivers/net/wireless/ath/ath9k/xmit.c
+@@ -41,7 +41,7 @@
+ #define ATH9K_PWRTBL_11NG_HT_SHIFT      12
+ 
+ 
+-static u16 bits_per_symbol[][2] = {
++static const u16 bits_per_symbol[][2] = {
+ 	/* 20MHz 40MHz */
+ 	{    26,   54 },     /*  0: BPSK */
+ 	{    52,  108 },     /*  1: QPSK 1/2 */
+-- 
+2.56.1
 
