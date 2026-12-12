@@ -1,73 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797101509;
-	b=p/TODSLlMi/6f8bVrBYGqrbD9LNBOHx0f+pFSqNmZNYSqY+7aDBJHujI7Ct5rAmuNvFz
-	 KQqkN6sbC4ykz3tY6t2QLyUvkzEEF8jWBMVBSQ6+gBWJSgLQ+w+xyG03ubj2prJkoQc0C
-	 FGG7v+cXM9r+BLlftcoB74RgFLlGU/lElZYL7zQsSPoHceQ0lM6VT3lcyH+R4ejNUVNyW
-	 k/QQJXvY8QnW/dxfgyoZqJ7190et1jTx5yq0DGLjRz9yaw61f2KulNRiTFGzmvSKLiF8r
-	 IagL10OCmeikpeA6A6ZGj8Ma8yZcUC7zgIi3vEfXqs5ZVbcznB4k3zyWThZvG6mEpfg==
+	t=1797101510;
+	b=JPga74oBpLSSBNMU92Jrw3dz5uY/U9sOWn4XbT585BObUv/m9CAoAX6joxloHcozIwzb
+	 wgZ5fnrDmYLQbc7wXelylD+Lx/cE0W5mUYHdzabhjGBy6zIEsWDzLOH+MDFPB3OxSkgJ8
+	 seB8nttcH5+Xpyac3UIQ/Toa8blPmNkaU8ef9UEsn1dNzPsf1YaHi7IS9sRpDHeAJne8G
+	 jhFpM7lC2gBbcEXNo0M+MAdWpi5thLeeGW92T/WVXEhIFdjxKf4Nt/W7ojBjjqDwuCrnY
+	 DXxR1BtpA0nW6FDvDvkFj8LYGhV1LbfTSBMQe7r8GsmdvwQJ8WsM+C87VGoO273zagw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797101509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797101510;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Organization:
-	 Content-Transfer-Encoding;
-	bh=a8yRUPaX1XZT9WPzAwdEDRt3BF+69lWaFb0x5qjn7CY=;
-	b=VZshLFlbv+SL2jdwoZ47TW4gcILfVsHTt+AlLzPkXkkRa14z7ol8AdQ7PMlOmSvjvFoc
-	 98x+toa4/oX0z7OX74R6cvY28cuBdOaGYlYVuV6z/1YYgEtRuZHgB19FgmqsAqDN1N6xx
-	 xgE2BVfrC5kSOGFDgS5DW5IODMNM3uDes9vHkAdYuoCpmcabvUvpYDneMWK4v9PbxcFnI
-	 stUmzv4HHVD7tNu5ezFJKdFwrKlkAhwSFMP42tnP2/3CUUFBDsER3HqmTDRzP2u8HiX8i
-	 LbJuy+aDFZsuZhtrzzlDVObVe+E1XabQMEt/hbxgVjbarJEst7nlYt/aYJFJWJS4dDQ==
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Organization:Content-Transfer-Encoding;
+	bh=hvfNPMMm+uakXlnnFMHN6kf2XzFWAZShNDZS62cclcw=;
+	b=VVPtSqjBLuGsuO9U4cC58GbJOK3bhAuMm1UjECNMUMcf+O0pXSi2voH8D1sqDTFdr6hQ
+	 CEMy7VVyWDW/Dgg+HgLNiXXjoZk4wPYOV4bv/Jdah+d8vJvDuzObL9YwuO0SylRwudCRV
+	 ZMDQFeBHh8zcEk5KCQrn4oShHllpQz7kM3Zb8i6zCjfVJzc7qCQewh7Oxpbjgi76pMkDV
+	 4cZoIr0FlhuTzYxx9868Xbe/4kw+Q2iuQSSnOaVlCHVn7qyCQQDsHW9C+9IMITyRtiY1+
+	 1XyC6uZZUzMveZ/gdo3orDsCbntVISWmvQv45JKdzduKlSiVjrJ9YiQB7Pe+eB2i/7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SANAywHD;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gXhrFPZS;
 	arc=none smtp.remote-ip=192.198.163.19
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B56606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 18:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38B56606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7F0B606A325
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 18:51:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7F0B606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SANAywHD
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gXhrFPZS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797101509; x=1828637509;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=a8yRUPaX1XZT9WPzAwdEDRt3BF+69lWaFb0x5qjn7CY=;
-  b=SANAywHDHNGCaotR5yuo4eJWG0/JDmJeWzm3z1e/w2ewHuIk0v4PceZ5
-   R4bZtvpjAV5yopR68uX9JQN1iCEaNFw8L0AWQpgj7FY0blQWABZKtPBVd
-   qClHuS9c9jSmJA2VD1pNqhN12zezypFePSYKj7Pq6DPG2UFWVIo/9oBdz
-   lT1SUa/0BuJLRJEWqpGcHY3LqvqhbO0ng3nMzQwEl5mlT+kR1zMUuczvB
-   cm34OojGpuWciZNZFEANLFwbAKlZf/xtzaujFlxzr+0Qsu8j1KzHItjtI
-   SZN3kzRGqk1qLnf3OoD+QXDD80t4+i8tAfwbVlurxcV5lCHwTaEdfOFaV
-   g==;
-X-CSE-ConnectionGUID: 4M06RPpES02t4yzet5mUKg==
-X-CSE-MsgGUID: pQSqvTfNTsuYH3hknTIgrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6155159"
+  t=1797101510; x=1828637510;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=hvfNPMMm+uakXlnnFMHN6kf2XzFWAZShNDZS62cclcw=;
+  b=gXhrFPZSpcFEQjbgaM9X4qRGR1riTLsKSfwjVcCASUQIwMxzsI87bUDM
+   xNmg6EBvbOmH3WG0TxZICCNacakiuB5tJ1U/jLKAPf9RY1VUNSSnLoZHW
+   tkX+t17UCCSuKWbGccdz1skFSJMjLw2OVWpcP5/eb2D2XJLgwDWlu/6nb
+   ZSqT0DOf+8Rqp4VVFvrvU7Ee9gGgyyb0618vJh/K6EorvNRHfP8udovUo
+   66McRlSotWSC1vNmScJ/I6coGIUvOKEhY7xXAdZ5MbyBa2ITVbc6vw4De
+   vtNR875Hl2pslZA661GakKhZXFWXMmdjJmmb5YHvY9o4bR1gEJGOUIjKK
+   Q==;
+X-CSE-ConnectionGUID: aONo+HDwQuGaMbpR4agnrQ==
+X-CSE-MsgGUID: Pw7EAd3IS8ilqvUDm+MLmQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6155165"
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6155159"
+   d="scan'208";a="6155165"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 10:51:48 -0800
-X-CSE-ConnectionGUID: 6BkKqPFHTVS6lhD7D5nhmA==
-X-CSE-MsgGUID: epZORpY8RjWcoQg3+v3bPg==
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 10:51:50 -0800
+X-CSE-ConnectionGUID: /FjyGMqaTyOjc9o+KTYKjA==
+X-CSE-MsgGUID: XBnrlCA0S++oqpwzKdMjGA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16355415"
+   d="scan'208";a="16355432"
 Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 10:51:47 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 10:51:48 -0800
 From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 To: miriam.rachel.korenblit@intel.com
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH iwlwifi-fixes 1/3] wifi: iwlwifi: mld: notify mac80211 when joining a cluster
-Date: Sat, 12 Dec 2026 20:53:36 +0200
-Message-Id: <20261212185338.3295903-1-miriam.rachel.korenblit@intel.com>
+Cc: linux-wireless@vger.kernel.org,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Subject: [PATCH iwlwifi-fixes 2/3] wifi: iwlwifi: mld: fix STA data double free on add failure in restart
+Date: Sat, 12 Dec 2026 20:53:37 +0200
+Message-Id: <20261212205322.ec7f33d839c8.I0e9590488c4dc8ca42e4d960f211f271ce6b4c85@changeid>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212185338.3295903-1-miriam.rachel.korenblit@intel.com>
+References: <20261212185338.3295903-1-miriam.rachel.korenblit@intel.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,52 +83,91 @@ MIME-Version: 1.0
 Organization: Intel Israel (74) Limited
 Content-Transfer-Encoding: 8bit
 
-When we receive a notification from the FW that we joined a cluster, we
-currently notify cfg80211 by call cfg80211_nan_cluster_joined. But we need
-to notify mac80211 as well, otherwise, it will not have the updated
-cluster id and will drop any frame received from this cluster, and will also
-put the wrong value in addr3 of the TXed frames.
-Call mac80211's ieee80211_nan_cluster_joined instead. It will already
-notify cfg80211.
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-Fixes: 43ef5856bdab ("wifi: mac80211: track the id of the NAN cluster we joined")
+During a HW restart, iwl_mld_init_sta() doesn't allocate dup_data and
+mpdu_counters, and the existing buffers are kept for the station that
+mac80211 still holds. However, if adding the station to the firmware
+fails during reconfig (e.g. the firmware crashes again), then
+iwl_mld_add_sta() frees these buffers without clearing the pointers.
+
+mac80211 only warns about this failure in ieee80211_reconfig_stations()
+and keeps the station. When the second firmware error escalates to a
+reprobe, the stations are torn down through the regular removal path
+and the station data is freed again:
+
+ BUG: KASAN: double-free in iwl_mld_destroy_sta+0xd6/0x123 [iwlmld]
+  iwl_mld_destroy_sta
+  iwl_mld_remove_sta
+  iwl_mld_mac80211_sta_state
+  drv_sta_state
+  __sta_info_destroy_part2
+  ...
+  ieee80211_unregister_hw
+  iwl_op_mode_mld_stop
+  ...
+  iwl_trans_reprobe_wk
+ Freed by task 502:
+  kfree
+  iwl_mld_destroy_sta
+  iwl_mld_add_sta
+  iwl_mld_mac80211_sta_state
+  drv_sta_state
+  ieee80211_reconfig_stations
+  ieee80211_reconfig
+  ieee80211_restart_work
+
+Clear the pointers when freeing the station data so it can't be freed
+twice. While at it, allocate the data whenever it isn't there rather
+than relying on the restart flag, so the pointers are never left
+dangling or NULL for a station that is added.
+
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mld/nan.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/sta.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/nan.c b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-index 10df33a238d1..441474c4e354 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/nan.c
-@@ -334,8 +334,6 @@ void iwl_mld_handle_nan_cluster_notif(struct iwl_mld *mld,
- 				      struct iwl_rx_packet *pkt)
- {
- 	struct iwl_nan_cluster_notif *notif = (void *)pkt->data;
--	struct wireless_dev *wdev = mld->nan_device_vif ?
--		ieee80211_vif_to_wdev(mld->nan_device_vif) : NULL;
- 	bool new_cluster = !!(notif->flags &
- 			      IWL_NAN_CLUSTER_NOTIF_FLAG_NEW_CLUSTER);
- 	u8 cluster_id[ETH_ALEN] = {
-@@ -347,14 +345,16 @@ void iwl_mld_handle_nan_cluster_notif(struct iwl_mld *mld,
- 		       "NAN: cluster event: cluster_id=%pM, flags=0x%x\n",
- 		       cluster_id, notif->flags);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/sta.c b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+index 97f013330f06..aaf5bc714b06 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/sta.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+@@ -737,7 +737,9 @@ static void iwl_mld_destroy_sta(struct ieee80211_sta *sta)
+ 	struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
  
--	if (IWL_FW_CHECK(mld, !wdev, "NAN: cluster event without wdev\n"))
-+	if (IWL_FW_CHECK(mld, !mld->nan_device_vif,
-+			 "NAN: cluster event without NAN vif\n"))
- 		return;
- 
- 	if (IWL_FW_CHECK(mld, !ieee80211_vif_nan_started(mld->nan_device_vif),
- 			 "NAN: cluster event without NAN started\n"))
- 		return;
- 
--	cfg80211_nan_cluster_joined(wdev, cluster_id, new_cluster, GFP_KERNEL);
-+	ieee80211_nan_cluster_joined(mld->nan_device_vif, cluster_id,
-+				     new_cluster, GFP_KERNEL);
+ 	kfree(mld_sta->dup_data);
++	mld_sta->dup_data = NULL;
+ 	kfree(mld_sta->mpdu_counters);
++	mld_sta->mpdu_counters = NULL;
  }
  
- bool iwl_mld_cancel_nan_cluster_notif(struct iwl_mld *mld,
+ static int
+@@ -745,8 +747,11 @@ iwl_mld_alloc_dup_data(struct iwl_mld *mld, struct iwl_mld_sta *mld_sta)
+ {
+ 	struct iwl_mld_rxq_dup_data *dup_data;
+ 
+-	if (mld->fw_status.in_hw_restart)
++	/* Kept across restart */
++	if (mld_sta->dup_data) {
++		WARN_ON(!mld->fw_status.in_hw_restart);
+ 		return 0;
++	}
+ 
+ 	dup_data = kzalloc_objs(*dup_data, mld->trans->info.num_rxqs);
+ 	if (!dup_data)
+@@ -774,8 +779,11 @@ static void iwl_mld_alloc_mpdu_counters(struct iwl_mld *mld,
+ 	struct iwl_mld_sta *mld_sta = iwl_mld_sta_from_mac80211(sta);
+ 	struct ieee80211_vif *vif = mld_sta->vif;
+ 
+-	if (mld->fw_status.in_hw_restart)
++	/* Kept across restart */
++	if (mld_sta->mpdu_counters) {
++		WARN_ON(!mld->fw_status.in_hw_restart);
+ 		return;
++	}
+ 
+ 	/* MPDUs are counted only when EMLSR is possible */
+ 	if (ieee80211_vif_type_p2p(vif) != NL80211_IFTYPE_STATION ||
 -- 
 2.34.1
 
