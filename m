@@ -1,88 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797097301;
-	b=omNjiy0AeQWkxKHVRZkFyfH8YHd5W9QayL6Wm2giAXuGm8nyuU6Aqy9Pk/jvzhone84o
-	 hoMmFr45pJHbsXDSyu2LhEwih6FKJypIOeErvYcbiV54k0oINlq+0bL/8MDvszqj0aMWh
-	 +XuibYks4qt0NXUIeYRkKTb558HtmoiTpF2tESHrFEOY0qhxPPoN1fbFxZDuth1rBktmf
-	 +XXMZ18iFulkml243jUk+YjkC1rQweRfuur2jpHm+SSokSretIxfgA+FTyZ1dLqON3pMi
-	 +42ngnb3eckn2OQ+PfPXa433qORhTCAFXBBfqvMzxZ9YCh3zFyZ067q8SrQFdIu1tvQ==
+	t=1797097329;
+	b=SVuiE051IYz76LLnxAMIgtYDsdsCpNmsXrbTZS1eWvAwHrMjMYVZnB04dHlAGXKywvr5
+	 8dFKG8rnrjSGNGjmrjpjZMQAYEs9lsY3LqVnly3mKWIkzZcqMuTC6i2wRCMwPq7ihrF3D
+	 mDpbCM7DFoKxV+F9Ia61lDXbfbyXsKIBM3AxdHilSAg1dpB25uSM3yktvyMnDjWBg6LUk
+	 /e4kcC+py2Cd3uGgY29mY5WOQmHz5DiRKEXLyZ3ZbYngz6q64GYQpp7WPS1tJOTgvAZqg
+	 AoA/92Y/I3SMqpHx4eIH8xTBcsYBsgS3FSYFX535K9c3P2rU0sziNrEquoBnoZ7Lbmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797097301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797097329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=IxfSQYmgdgc6qyrzjjMtcUszX+Aq95eIyfu8vHFrVjM=;
-	b=Ny6RexjxhGx4Tfo43QJIEIAcIhrJcl5D2xogiLFxNdAdCCNvtRVG6P63uaj0UouVDU99
-	 kGeNL+KwW4iDVPD8TH0hfIIcFZLXTLIShDibVUkpvSNwbqCccbWpFz6s40dKxEHBmXHUf
-	 Vatu1Z3kwgkOF7SsaGrCttDR71mPel2xc6M6mQyjfWQIMaS4RjG+MzEl8JGTAsPZPxJZG
-	 u/SIu1n//+pLhv+AiTnJM+3lDiub87u2d8GMU37l0cXwK5SVnTou4o2mc77uhIz0spI9P
-	 SlvuQu0eg3shMTAsxZP+ZRmLHikoTBT27QrYIVK1uJBa0RSkZxj0sJgwV9a1m0wPr9A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=551bEeGOtrl/7ZlIzl56hIRkNYujWgg9bOch+SiPQyM=;
+	b=a29kD4fwlQGTgAbWDJIJkE/631OQ26r3fML+9e01F6GRMyBkhpCpo7R39hyErXtuEX7r
+	 i7JMzyfqM+r9fSVzp5LO2Tivfk4NVrV7eXtf+Qop2Z5MsMtPAMFyhh9Iekak9y7hf61oL
+	 1e1/jnefaqVLMnhQCgE/bFC94uBz5gC31RgmH+BbdA/cq2O80VO5G8RVMoMFVDPUbcl8M
+	 ATmsoC9SnDYFVYn1LFPT9UwZ+VRfR2Z/4uttVIv9HselCHL5/ZgWDJ/FYkeAeqlNnlvOv
+	 Vx9H/Hb3q+4OA0KJ2UtdW5VYJfB4xukZ7FxV7cwpyqMVH3ETelgIDmi4AvW6H0kS4Ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oGxbYqeS;
-	arc=none smtp.remote-ip=74.125.227.8
-Received: from mail-vs2-f8.google.com (mail-vs2-f8.google.com [74.125.227.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kLzkxlZp;
+	arc=none smtp.remote-ip=74.125.227.9
+Received: from mail-vs2-f9.google.com (mail-vs2-f9.google.com [74.125.227.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18115606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 17:41:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18115606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB6DE606A31A
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 17:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB6DE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oGxbYqeS
-Received: by mail-vs2-f8.google.com with SMTP id ada2fe7eead31-773783640d4so350129137.0
-        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 09:41:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kLzkxlZp
+Received: by mail-vs2-f9.google.com with SMTP id ada2fe7eead31-7d2c85c55bcso2030414137.1
+        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 09:42:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797097300; x=1797702100; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797097327; x=1797702127; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IxfSQYmgdgc6qyrzjjMtcUszX+Aq95eIyfu8vHFrVjM=;
-        b=oGxbYqeSn5HBQRd8TrtUJao+rA6mNwsUyqfvzHu2Vc9BVn9Z2hSXnT/SznMTffpEXt
-         jBfY/P3nThdfmK9mYHtBm7YLO6vKH1gdjsY+yVFaD5kXPiMSx/rAAwzjapovPcx2nAmK
-         YPv453r4YzXzEouDkJXdcxZENOwjfmTz9jPNSmhVnytOv1ynldAg5ddG76+KX3WuMa56
-         +22BtRHAHvAXCtILEEzvelfXelDmhZ+ku7QsYgMriUbJ5jJpZckDky7P457/X/y7VlF9
-         hK7NMGxd+eEwFGyWC5UYie8Bn/O9kUq6gd0AHVvVsrbvIy9suG8sob/K6X7oe6FDOz0B
-         0Tlg==
+        bh=551bEeGOtrl/7ZlIzl56hIRkNYujWgg9bOch+SiPQyM=;
+        b=kLzkxlZpt+RZZT5ruojRFc2ZYLMGfAnPmZ/nR7qVSKsY1cHDrt8PizW+j+peHDJGwe
+         odfVMF+vp4tkenS0bIV6rBrctSTm9b9xWIWFTYWlblCWiAenF1acfKOgP747hozCymwP
+         yBJDB4Sc8HJgGMaDkkJTx4J/blqkRdAI805CCTq6Jt0IzgBQjePg6RpgI7BCTugXmEag
+         8eZc4A99MgUUsn11KVAfVxQtt4Ieojo+hzA/zpxpRRVz9tfoNwAg7iRe+AvwzBz8ct58
+         UcrCCbC/Q8StXQprMPHZdAAtsytwo2dWQVtHD7YoHboxCmQsVSJcGhREPuT9gLeyWuot
+         ZylA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797097300; x=1797702100;
+        d=1e100.net; s=20260707; t=1797097327; x=1797702127;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IxfSQYmgdgc6qyrzjjMtcUszX+Aq95eIyfu8vHFrVjM=;
-        b=qVikY1/sTtNEYesyNTgHS+iKm0owowcGd2GZVm/tEqwnswMwk5z4nxQOojzQch6/kx
-         8tFvsE3820AIvpBGt+kLPAlUOOpbMgAvWQ1HdjzimzvRPEFzTSng0Uv/wVPeXvQ11y2w
-         iSADYl3ow07ama8gqs7zg1AqfMbV691KZEr5/GG5/CnnOq5Dewud35EKHbLYVizb0nQn
-         CHZNu4XUTYMMBxVXlx6Q2jId4KCKDwQuajISZdDqLKQBgtAsri3ymE2tU5OsHEXfDM9l
-         5N0WdQCnskhokTyKyemhbZfWdzQEe/Wm338GE5xoowA7PeNy0erhYFcwFo6aSP5XQ9m5
-         6oig==
-X-Gm-Message-State: AB4q+uH3WH8s8TqlfCpaA/z+CkQd7iXxzfEVJhi9b+8SgNs0urvxpo8P
-	N1D7ZfCPT0IZtwA1htHKKwS/XZx/5keA1YtlOs+12sD3/4e+/bVjj3Xe+yKaLLrDDaYRqIJw
-X-Gm-Gg: AZFdTZdyeWRqHqhf+fe/8kqpDlzrEXmtw+06kipIA3zZEQp677rOvmzFIUMMQuvaOA4
-	4LjOn5lxsQEsNucL1fGYam4nXM/LAZWV5gfIKuxY64IMJEfzKdLdyl9bc7n1+TmObyEo8BMEdP0
-	A9/y4qaxbqI7Z0ClZz8Gb4wCd2V2Mj1bkG7vKdBCcGFekZhJ4SdzYWh8LmAnQqQ61OM1VR27JjV
-	/cnSnIvtC/H1wCt8+SV3Rp4OdYYLw4+L0uMA9GKeNtH509UdOl/3B+iz19OAc+TQ4S6dSoiOJFR
-	dhvREAr4RL2vP6TTXLUg4XqI70Apmc7+0WTac8rz4et9BK6kQJMBhuhK90LBwReK0SymzyvuRQ8
-	nJ7nYD8spgPZETWMNPVvtTkAmTdQImJwpC4ouX4cGxMj7OomB+HonRp3XQ3Xr/ybkJ5/LY3u9pJ
-	xpEMPqlAEAfLmD/K57pU867+PvoRsaNVas30MFOOqfgd3OkcXSrNgWgTy2j0W7LL60VM+xqd/OM
-	TWvczmUTzzZGeHTNXYpVdLrsCpy3woKm++IxEtLjBPI8C3eNRjxtizJQFg7uJX4l01hVJEfGDfu
-	lby7zAid8YPyXxeZMaMY8r9lmkuuaAN2ctwrBlYguQ3jruwFW43Fe2OuYi/1S6MMXRg5l3yHMlx
-	CMcBB95qy5w==
-X-Received: by 2002:a05:6102:3f07:b0:7d6:48c4:ed56 with SMTP id ada2fe7eead31-7db88f37f06mr1889465137.6.1797097299918;
-        Sat, 12 Dec 2026 09:41:39 -0800 (PST)
+        bh=551bEeGOtrl/7ZlIzl56hIRkNYujWgg9bOch+SiPQyM=;
+        b=fket84O9VWdXK79jbKnXGiPWGW1de0H8jFAK9npwFMF/Vmp+B9vwhy1z9qtQeXDPh2
+         WUCCvBy4tEAkmwOFXSGe7JnImNcZqYFkZ2UA5M0R5ZBoBZoUr2V9RuMqxLAC/vcq0dCP
+         t2gEwdMJ+JHbfVmoGRVp4gWc+VuVhPi5miPGDYrApi+cg8OfJf9ChKXn9/pvUt1g7ezD
+         9E2uMvklxuTjrIKb3ahhVBubSQb8IDnoaGTzqLccL9gY9qPId0e/3gtX+YYQgbzSNrYo
+         9wP04v/HJzylT22tvdxjgU9VUNBqiZHFTnBLQ2r5fqMf8Wr8hXD3KNviK36oUDli57uE
+         4NKg==
+X-Forwarded-Encrypted: i=1; AL+hErF2dUIsrT2j6lQ7c/LR9nc7tW/PfzTDk+h9lqI2SqgBEkZ2oKffU/8FR0fzgyU/IcBWKAoX8GeO67GnjTkWEg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGlQDiWKC4SDezXzgSJzOPAUGOklX+YJPwC3E2OCVQ0Eb4w4Te
+	ZsSkk7BHnbhE7VnX88tPHyGWXeDIbTFtUipYG+yo7sCj4xuJD0Lpgz/n
+X-Gm-Gg: AZFdTZd7KhRvXT4XIeOGw8ANrCI0UqSMQHmIgqS1zvdtAMGDigUg9uDeP5uz7xhSkI+
+	hMNdQrroab+54ZN7ZffdS0a5hU6nVryxJMbEeylcKnaH8636Xz6UjFuWltefTq3o6yY0LeqYn3U
+	rd+G5AG3LykHcvXLRLVL67u31Y4aJ6o4za1upITBttgYgG2aYIpwqYZTJxIKUkZw1wGtiIkj9g/
+	Ozat4vPzQ/e5A2WoJ5Tg8hVPMkAax8c2YA9fMmSQzYoz4KlMcUFH5u5eRS9ION5uQCYyszcGY16
+	ZbMotnRFlk+PYuIqsNueyqcgz/exMfXdNGXjxkTsj2DVRG1TOQUeBo0Zo1rwqq+gs4XbUJNXfpD
+	Iz4XmL5HV8K2bPpSsNmMUu9Nqq7jjHCScwtgwA8vAHQHO2jilCYLDHNDQpZhfCsVdzmuaudU/ZO
+	Xp5wYj0AYTFM6edeZc7Lou/1MlDdXh0wZ0FmiDyUKNRnUE1oLHOJ32tnz4HDtWYD0NBIaD3JnVU
+	GY1kir70Gip47KeXDeN8v4d50rWMetHL+StsvT7hV5bgZreDX3HHvwEyAMiuX7L6Gt7qfMRALyV
+	6Hq9jfkUDJ936M+E/GMyCXxynPPQhhAAMqEpGNTCNWZfs522LRNSM8UPu3MXL59xpb6FYFZTOBc
+	PHLjA6fhLPw==
+X-Received: by 2002:a05:6102:38ce:b0:7cc:1b19:9258 with SMTP id ada2fe7eead31-7db88b23d54mr1801532137.3.1797097327567;
+        Sat, 12 Dec 2026 09:42:07 -0800 (PST)
 Received: from arch-live ([190.255.250.130])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db917ab65csm321413137.0.2026.12.12.09.41.38
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7db91ad1c20sm261462137.6.2026.12.12.09.42.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 09:41:39 -0800 (PST)
+        Sat, 12 Dec 2026 09:42:06 -0800 (PST)
 From: Fabian Alessandro Amesty Tiniacos <914fabian2023914@gmail.com>
-To: johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org,
+To: nbd@nbd.name,
+	lorenzo@kernel.org,
+	ryder.lee@mediatek.com
+Cc: shayne.chen@mediatek.com,
+	sean.wang@mediatek.com,
+	linux-wireless@vger.kernel.org,
 	Fabian Alessandro Amesty Tiniacos <914fabian2023914@gmail.com>
-Subject: [PATCH] wifi: mac80211: check reserved_chanctx before unreserving on CSA abort
-Date: Sat, 12 Dec 2026 17:41:24 +0000
-Message-ID: <20261212174124.16135-1-914fabian2023914@gmail.com>
+Subject: [PATCH] wifi: mt76: mt7921: disable TX A-MPDU on 2.4 GHz for MT7902
+Date: Sat, 12 Dec 2026 17:41:54 +0000
+Message-ID: <20261212174154.16163-1-914fabian2023914@gmail.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -95,44 +101,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In ieee80211_sta_abort_chanswitch(), ieee80211_link_unreserve_chanctx() operates on link->reserved_chanctx, not link->conf->chanctx_conf. Check link->reserved_chanctx directly before attempting to unreserve it.
+On MediaTek MT7902 (14c3:7902, firmware build 20251212032046a), TX Block Ack on the 2.4 GHz band suffers from severe BA misses (>41% BA miss rate: 6192 ba_miss_count out of 14785 tx_ampdu_cnt), causing TX retries to spike to 394%-608%, rate control to collapse to 1-6 MBit/s, and 28%-42% packet loss.
 
-Additionally, in ieee80211_sta_process_chanswitch(), if channel context reservation fails on an active link that has no reserved_chanctx (e.g. because the reservation was already committed and switch_work or csa_connection_drop_work is pending), return early instead of aborting the channel switch prematurely.
+Testing confirmed this is not caused by power save (608% retries with PS off), A-MSDU in A-MPDU or BA window size (537% retries with amsdu=0 and buf_size=64), TX encap offload (394% retries with SUPPORTS_TX_ENCAP_OFFLOAD disabled), or 802.11ax/HE (404% retries when forcing HT/VHT on 2.4 GHz).
+
+Disable TX A-MPDU aggregation on 2.4 GHz for MT7902 by returning -EOPNOTSUPP in mt7921_ampdu_action() on IEEE80211_AMPDU_TX_START, while keeping 5 GHz TX A-MPDU unaffected.
 
 Signed-off-by: Fabian Alessandro Amesty Tiniacos <914fabian2023914@gmail.com>
 ---
- net/mac80211/mlme.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index 1657346e0..f9a55c028 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -3100,7 +3100,7 @@ ieee80211_sta_abort_chanswitch(struct ieee80211_link_data *link)
- 	if (!local->ops->abort_channel_switch)
- 		return;
- 
--	if (rcu_access_pointer(link->conf->chanctx_conf))
-+	if (link->reserved_chanctx)
- 		ieee80211_link_unreserve_chanctx(link);
- 
- 	ieee80211_vif_unblock_queues_csa(sdata);
-@@ -3305,6 +3305,15 @@ ieee80211_sta_process_chanswitch(struct ieee80211_link_data *link,
- 				 * so we'll get to the check below.
- 				 */
- 			} else if (res) {
-+				/*
-+				 * On an active link without a reserved_chanctx,
-+				 * either the reservation was already committed
-+				 * (waiting for switch_work to set waiting_bcn)
-+				 * or csa_connection_drop_work is pending.
-+				 */
-+				if (rcu_access_pointer(link->conf->chanctx_conf) &&
-+				    !link->reserved_chanctx)
-+					return;
- 				ieee80211_sta_abort_chanswitch(link);
- 				return;
- 			} else {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+index 09574d441..6b37f5e9c 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+@@ -983,6 +983,11 @@ mt7921_ampdu_action(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 		mt7921_mcu_uni_tx_ba(dev, params, false);
+ 		break;
+ 	case IEEE80211_AMPDU_TX_START:
++		if (is_mt7902(&dev->mt76) && dev->mphy.chandef.chan &&
++		    dev->mphy.chandef.chan->band == NL80211_BAND_2GHZ) {
++			ret = -EOPNOTSUPP;
++			break;
++		}
+ 		set_bit(tid, &msta->deflink.wcid.ampdu_state);
+ 		ret = IEEE80211_AMPDU_TX_START_IMMEDIATE;
+ 		break;
 -- 
 2.56.1
 
