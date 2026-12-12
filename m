@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797099525;
-	b=Ivj1v3qBvrn7NcltYn24/c09uKDKJp1c96qr1822HsI7bBy1rQbLuCd8affGUMgrwDc5
-	 ED+ps0oAITPICEBjI5uAdjidkBe7m946bk47XJ9pLkoi+cATbbBjGwyy+KJJIfwoCIG7Z
-	 hsR2nAS71QvswQWJEOyaqeLiu9phm49EbNK3+3hmG/BIs1QwzoFg6aOCKphgK32M5VNo+
-	 ugcU+oa0+pFEBg7tKlW/rmjCzQnu1pmUWV9RA/nHRmuOnIUlg49WFIP3WlDYIkfaKf4Ia
-	 opEjMnLHI9iZYwvrrVBVPSoKQZnps98CWPJ9QTkJLWq9BbGkw7kXIaCG01hbIWLyVOg==
+	t=1797099536;
+	b=0GJOSXGgIroOAexWFDaCXPjNeoB5Wj98gSUopr7glGztnC69wnBmrm4s05oBvqrgV8Bu
+	 q8qXsJYVIgp3N8xut53vdf3bQsouxDbpTViDZP9t4mgEH0pxBfgmPtmncUJv0errqGPIK
+	 pLjYqzvkkB2Rlv1GtEw5P2cAQ4l8JAq8Xby8KhiEeNYUnsT0lNaAG3ZcAl0BdPEOlU6Ec
+	 d0LI7fB7Pk+M7+IxdYAs0Y6J1dW9hz1TLTVhOh9+UevMTHmQm46iOC8ik19/vUxFes9Sj
+	 R5Hi2HWgPduFpqe6qugmPDkIQw3ZoiB3AX6D1OCLdKrWziw6N73ZpERSGGmOTF6Ezuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797099525;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797099536;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HwE/vm/iS3ry8+NUmgQNmZ7/xgZLHn7PhlNtQvOSQZ8=;
-	b=y2ATY5OJGyRiBcaEuNfTBmBOw7Tuzsw28YZlJvjLUpT6obkR1ObLIRc07AslYER0vi8E
-	 lrNK9DdUMbcSRNurT0WFwu4n/GTjck8TY0f58RMjgVsoaqHGfC0VIXlS4TK7/mhgMauTT
-	 Uzj9UTH0SLFnBalGaSSMcdIjJXa3MrpYMNS0Xmd8GPXrdh8FYyLaSQxS9By/u9CU1xi4A
-	 wMM4tSlHga3SExFj0KcTY9GoDTEy74iWiZ5oUj1a/033EPpnRmYzJOsRhjGvRU+QNer2c
-	 feGFlv6Sv5KlM/UXyF8R9KXclfggLwJuB1mZHLwib5ZsJ32FLDAkmMRmAQGPDndgefg==
+	bh=qEh0EnihsyYX9EMQa+zHrCzjBifZEPGjJMbsxJdH/5c=;
+	b=V6S/iIvT5NKGG1jCoNH+yCmUwSl1/EQ2F9VqzL3ZPUgAPL5pcz03ZVipUXvPfDpY2VUE
+	 XW3i7gEJbBf8yjl2+Ttz6TOTMqw/RlG0uD7Jb8GU/GfmVoF9dgqvURLQFHUYYyUwaoQtP
+	 u4oeYmBQ93lidCUd44uOVDMDEJI+a+7yp2yOQ1FInUYGo31ZhnAXHMfHtPpAilAQWdn23
+	 SIcP6vTJt2TvPkCjavMAU3PSA9PfYDkyryz6fTGKXaCHcZ9SBEceHLTsZdc4yNLViPFL2
+	 yTF7pUNWrUZtqt6Y4XtsYa+yZ8DsdULo7gMGLjgINLNNeqPRkz5WcH6joErQUP20PXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=of3Pz9XN;
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4Wul9wE;
+	arc=none smtp.remote-ip=209.85.216.43
+Received: from mail-pj1-f43.google.com (mail-pj1-f43.google.com [209.85.216.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E300606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 18:18:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E300606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB3BE606A325
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 18:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB3BE606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=of3Pz9XN
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8dfd7870927so1209776b3a.1
-        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 10:18:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4Wul9wE
+Received: by mail-pj1-f43.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so1418175a91.3
+        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 10:18:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797099524; x=1797704324; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797099535; x=1797704335; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HwE/vm/iS3ry8+NUmgQNmZ7/xgZLHn7PhlNtQvOSQZ8=;
-        b=of3Pz9XNeJa3CNFNmRBKofEOVEjIkUtGECjTPRg0ky1YPd2zok50a5lNULrAzk/FLs
-         LY7Qkzsu0fGG1IregMf69Zm+wIzJi0d4cP8hEQrGIvINJQcz9II6XkQhfAo1KztgtEIE
-         HIqvXr54KG3iIINCebPE+6TjUON0y9oiY2tlsEU0nxl0ajggpZTBPPhTq1Fa9NaJfjSv
-         1bZU7m2aAWetwjVCh8XcK3pCLOXPvCp45wO579YbrXEf2gKJb+0TTKrc3EGJ6eVH64va
-         tAqMHeP9MXeRTb1SMuuFn1o1HC8x9EIJNVMlx6mW7FTQLW2/Uua9Wl4h7UWKImWoYIvM
-         I3xw==
+        bh=qEh0EnihsyYX9EMQa+zHrCzjBifZEPGjJMbsxJdH/5c=;
+        b=N4Wul9wECas9z9YCVX3Tc+AtiXJ9Nd6F2ijLU6g0A5opbyOtlW2JKM4+molB+c9NDo
+         NFLC91XxnVqpWvVQ3UxFADuqu/XyQoDX0L+VN2OPcxpecwAybPwCS2li2tknGJhONRzC
+         UGiLQtSL8cp8vvpkSn9AItI94/OcK/vVYhTkSogJEp8KW99jbF5rAAZnXh9D096BxSGU
+         uwiwPHgYt+yGTbpuxr5/4fcf+b9S78B0Dsq+7BUXR08ili2WWJhaOqKL+w7L1zL7n6Go
+         oq4+rsQTUyyxrRo3+cJ4qW9JqnkXHMYBPqfmiM2xIUySjP2BauAEUtdrjRdiAT5jFeIp
+         qeSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797099524; x=1797704324;
+        d=1e100.net; s=20260707; t=1797099535; x=1797704335;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HwE/vm/iS3ry8+NUmgQNmZ7/xgZLHn7PhlNtQvOSQZ8=;
-        b=zjbWCMTSeU9z0kpmBEBK//3n7/mB6pboWd0TcJs+IBrrOzdW+c6d82nJxt50WkA+QM
-         XYSYHrpwx3fnNu6OM2eQ58+DWLncSGDW/VmsbDeJLTfZ1JD0DjsAXMU4CQWMA1tdZ7Li
-         3pIbUzadlleEjQPv46PAo6xMT3tXBfYXZaJaHmkUn6Ej934JQ+S6BQHlYOEeJxzWfh3z
-         OART9nxu0I54hleysWWz+GJjlNjdUc8yQA5N3gcUyCzM3NsA3wLTz87UQdYnthafmS8m
-         HfLjnonF3sAS01zkYUfpg9T0926ujhBQO4rus7M5OuHcYuSevGa1G0QVDVOS+cUjwpev
-         9hdQ==
-X-Forwarded-Encrypted: i=1; AL+hErGaJK/937uKTNCBS1sal9jO2G1TvFKggjO7gZumC0l/jeJFEJjuuZZAXhDbJNGl5DeZdi/R0jxmkT8CZyPE2Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4VQYW+5Ydbw0qqn3w8k8ASU2vpTU4kQUPodPDh0oGVyyd/C6c
-	lQ1qx26jL+SbEqK2lmYyI9YSwCiDWFb+wQJP2TrM/KG/AjY057utDHMf
-X-Gm-Gg: AZFdTZci10RsrqZqK/KhDrPFy/sznsQv+z9pYiqfNjftKFtk16CKo1tHi42FKcSj/v+
-	S5tA2DR57cbC/Bw/CJbfyR0mmBI9LgKs/WyAidI19EsT7o7tsDoE1oPgifBuL0ZqQVRCb0Pn7Xq
-	OXx/4u+vyluN0snNHsCvp3EgGe45UQf5PsjAevSnrlL4/DzcazANUC0oXbZuRzdEPxEHZq61z18
-	Mr+YDFeCQQeLCcAvOqRoAwF65mxvEvpSScde3zrw6NgWwk3QU8DaHEXzy/ivp0IX5rtNnRrVtGl
-	udR3yN3Ofh4fnM89DAdL2epTMCfgBQRTTdNmwrpLPll4ggBZfVU3YBr83Cl+0x6xto6XpVpbFkz
-	IyPjfRop1FIBrHEvwFdlxQJklzi8mwDVPOEOaJbzDEQV2TZhtINxqtn0VqyM4wSMda75wztEyKw
-	z7FylJ7aNsTBQ1IzK8xSQyp6ewZVi9oi/EreokKupD8yf8E4+q8z+9DAmKnWWQn+kunCDrTOpJ6
-	9Wnqqu3bKbifpOAwSTpcuVWxtnwxrmVzTCIPZxHQFiMWxSFpArYjUw2bPJ50dPbgO+b4Fzg2nPO
-	mUfTua+WnRsUciAHNd0wjYgglGd3q0yNTgcI7HvyFC9NQ2+/RoRAepLR7lr6NfVrL+AnOd2dwJp
-	j+peTWRu0qvYBW6MoahKdjd4V2E1qIucOv5KKatsIuHQ8QVteIcgo+3Y=
-X-Received: by 2002:a05:6a00:4c1b:b0:8e2:bb9c:e932 with SMTP id d2e1a72fcca58-8e984bdc0f7mr1779977b3a.49.1797099524479;
-        Sat, 12 Dec 2026 10:18:44 -0800 (PST)
+        bh=qEh0EnihsyYX9EMQa+zHrCzjBifZEPGjJMbsxJdH/5c=;
+        b=Hab3PM0nJ5pMzQJvTmm2QISCZYnPGMJJbyvfm0snbh6p5LC2GXQhj6yBL5W0p7WTkS
+         MgtDtBwA9twFTP4Nq4manHlzvhLqqeskE3ErrzZKREAUlW1ba9atHO++uTflpZmu1rk2
+         hNdJkrCoWBn9daMY23jNqwkGvcAeRWF6YfDs0cDFJZo7KvjnX90rkpAe8ip29Q3zNuAE
+         mE5kSN+a9F4hQzxUTlBK5M046XAzOFJ/ul2jS9PpyUG9Gb7GwWaO3Hw3zqyvmQELmiDa
+         OyHtD4Zs14jvBtPt66QYcfSu3ZkN9dwKpsQV3P0DIHWtlW91OvSV/o33DuOjj14kmlPT
+         SIyQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFqQsvxTFCii5EJ/TitqDweU5/TaTzq6cSfYf7FjPKpY1SlOTlj0c+H6ZWAUBB+b6PluwLp4zp1sbKci4wtw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHopSNPFLsFyyJsqFsjgvrY02oM21KXUCmhvIhWIdp73EYqBeuN
+	fg8DZ9xA+ii2IRCBQ68Kevi6/eM5TJjP+E91kLskSIWmUEQ01EXQMnSwGz6TOPqD
+X-Gm-Gg: AZFdTZfUG1vTIJBJnM0uyiDECv3xGTJGfZ5kUiKU70iSP0USvC1bKBPHYyYMKxwSbBS
+	jaDQP5xxpGyqu3XsGYlt5TbKBoj6bXMwYZD2Cys+gGBR4L0m7FfSmCMZxqKzhR1+ZOb62eH7J30
+	LJzaQQb1ucF5vQN91vv6HoC1o/BM3kDBVKO9rJwriLrTOaPf/rNsq3tSMEg89xUbaqyRbK2Xm7n
+	1RVt6W78B1M31AO3drKI/jGH+KW3+ZGS01Ey9C4aXdZ+/v8VbUV/MgwnLcK17HUZv4Ku5F6HwG1
+	uR9FXRmrqfjm+uJ9jCKtV6Kx0z4yL548LPdPps/y9r/g0cJJsyLGlELTUGtitEl9kff3yEAMoCX
+	mtoGvc4wkwbgRARW6XWkxCwqHE2Ll+mlch0LBFcFUN+4axO8F/1szy28OLUtj7UiElQSbSB5HRc
+	5/U7StTszvbm4XdqDU8jS5ebRvWu7Ek3e77RqWDSQ8IV11LBBOTKgz7dgJJDwoC0XVfFQtMfJe0
+	y6QT3XoqrKHQ+lKb2Zm9wuLxgcYfBVwBdfiifkmTtK8uPTcVzb9gAHl+9fks/qlQDn/jtXJ1ZAl
+	fxYXSO/bsNjeqiBgH1k9DWEgpI2MgXKWvpTbFNNX0UbVzwTffCNPUoGWtUKwFhN1qIHET9UImnr
+	HDk9FpdnOKFODE1GW4be1L8ZqHQh+ff0sP0iAu6r93PVbFwaZyDsXUD0=
+X-Received: by 2002:a17:90b:3f0e:b0:3b5:b5f3:5300 with SMTP id 98e67ed59e1d1-3b8e05c038emr1854498a91.17.1797099534989;
+        Sat, 12 Dec 2026 10:18:54 -0800 (PST)
 Received: from localhost.itotolink.net ([42.119.84.11])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448ad748sm501728b3a.18.2026.12.12.10.18.40
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0024c1sm9163524a91.3.2026.12.12.10.18.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 10:18:42 -0800 (PST)
+        Sat, 12 Dec 2026 10:18:54 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: stable@vger.kernel.org
 Cc: johannes@sipsolutions.net,
@@ -85,9 +85,9 @@ Cc: johannes@sipsolutions.net,
 	Yuchao Zhang <ndaugoing@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Lee Seong Hyeon <ihopenre@gmail.com>
-Subject: [PATCH 6.6.y] wifi: mac80211: drop oversized fragments to avoid extra_len overflow
-Date: Sun, 13 Dec 2026 01:18:31 +0700
-Message-ID: <20261212181831.59352-1-ihopenre@gmail.com>
+Subject: [PATCH 6.12.y] wifi: mac80211: drop oversized fragments to avoid extra_len overflow
+Date: Sun, 13 Dec 2026 01:18:44 +0700
+Message-ID: <20261212181845.59384-1-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -154,7 +154,7 @@ Signed-off-by: Yuchao Zhang <ndaugoing@gmail.com>
 Link: https://patch.msgid.link/20260918034004.85078-2-ndaugoing@gmail.com
 [assign a separate drop reason]
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-[ Backport: RX_DROP_U_NO_LINK does not exist in 6.6.y, append RX_DROP_U_DEFRAG_OVERFLOW at the end of the RX_DROP_U list instead. ]
+[ Backport: RX_DROP_U_NO_LINK does not exist in 6.12.y, append RX_DROP_U_DEFRAG_OVERFLOW at the end of the RX_DROP_U list instead. ]
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 ---
@@ -167,22 +167,22 @@ Notes:
  2 files changed, 7 insertions(+)
 
 diff --git a/net/mac80211/drop.h b/net/mac80211/drop.h
-index 725a07a5b61..957865ed82d 100644
+index 59e3ec4dc96..77d18db4a51 100644
 --- a/net/mac80211/drop.h
 +++ b/net/mac80211/drop.h
-@@ -53,6 +53,7 @@ typedef unsigned int __bitwise ieee80211_rx_result;
- 	R(RX_DROP_U_SHORT_CMAC)			\
- 	R(RX_DROP_U_SHORT_CMAC256)		\
- 	R(RX_DROP_U_SHORT_GMAC)			\
+@@ -67,6 +67,7 @@ typedef unsigned int __bitwise ieee80211_rx_result;
+ 	R(RX_DROP_U_UNEXPECTED_VLAN_MCAST)	\
+ 	R(RX_DROP_U_NOT_PORT_CONTROL)		\
+ 	R(RX_DROP_U_UNKNOWN_ACTION_REJECTED)	\
 +	R(RX_DROP_U_DEFRAG_OVERFLOW)		\
  /* this line for the trailing \ - add before this */
  
  /* having two enums allows for checking ieee80211_rx_result use with sparse */
 diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index 9ebbcb54d1c..1d79f57b2b3 100644
+index 415d16ed080..cd40f277eab 100644
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -2352,6 +2352,12 @@ ieee80211_rx_h_defragment(struct ieee80211_rx_data *rx)
+@@ -2379,6 +2379,12 @@ ieee80211_rx_h_defragment(struct ieee80211_rx_data *rx)
  	}
  
  	skb_pull(rx->skb, ieee80211_hdrlen(fc));
