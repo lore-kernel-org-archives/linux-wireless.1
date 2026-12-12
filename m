@@ -1,77 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797104636;
-	b=zYEIFTwb3uZw7hQ30uft5lbGlxpD4kb+/MnJwRXf83snr0X1mTy6l0ageWvMc/rIGCsH
-	 a10h+UiMxWcZsZsFPjQn4axVLaDdghxhvPVDsCDddDioLkCRot1qLNKXYt4N8df6ZRE0N
-	 K/o+dVpYbnBZykbQlEoZh4mnGBiQ8cG/kCBVSCiW6cWj4k9XniFXH8TWTNJn2RCaBc8Y3
-	 aXKjtIfwz4RKpIykXMNSQiGfI23fegAXFqnwfRvGI7INRSzXaQdz7A5zFHoqVRQos16eJ
-	 hgglaVXrGaz7T43GAO0lDxNaQg9lIdhtgtRcc2haqJwB4acRevkoxCnaFtABZi1p4zg==
+	t=1797105731;
+	b=nT8neenGrFlfv4L3G3kPDm0TkQHNEG4qdFgp9ypf0xY/hmFj6sSTkf/VcqES+ulwaTdQ
+	 I62oXPQzzSCm0joIRLXct+qIzfM7Bx0S/ovdVzD0LeoYAM8VkY54ZY1b2e3CYR7YIb+L0
+	 2uSRZTBrwYgrM4K4dsrC9kjHOghnzNSRu8KPzTzcspPmYrlC/KAE4ENAGjv4RVSgWkk2q
+	 QNZdvNWlOc9m/7tCRRAM2vnUYm3wDQDkaGhi/hcrU0/GkSDlUBKXSOAUZ5fQ9+/biJTJ7
+	 7tWHXSmZVsh7Fdx0abrtpLZ7uErzuetngq9ia7w+PTNhsc83tM0llWNEexNAtdyJr2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797104636;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=bz5tRCUdWSIp6FIfsl3aaCzc9x1TqQss1Nqz27YxXJ4=;
-	b=yH/N0gh8nkLMU3LUCi6SC9kNh2linsW1yiZrad/dinxtR3SEUGj4trsVLPH9ckNGm3qs
-	 R1oe3K7yYv+R0uzBw+veXzRHyVDy35l7giY1uDtRrwET62SCiyxgePPfUu71vpUeXslT5
-	 FZqaN+CFbr8f6zQrAtOZr8DCMs0IX6r8lN2hpqroAqPIZefwAk14mRkPmSnPt9//KQfMK
-	 IcnAvjWERAn1bwA+Nghtf167kgCHIPV7k3dCFZMxY6f18iqmBvKppfhxTWtma5Gp6QCMy
-	 8LhgRB0KOU9+d4EUK65d1i9b7OQlN9nAzMo2dxT0R53TNSSMiAfjSNijBouI5ahoScA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797105731;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CbnO+kpG+OphEABq0OlLj0Ld36RX/VvyCCbZbeVtEoQ=;
+	b=dHo8SgVVy/3k8vT3R2xCQU2iZD7LCL6E1ntJMro9r+wHTIb2D3LNNaCBsu6+Pj21xz39
+	 jrhDXg69svxGy3+slo8iWMN+3R4oo1Jw+A7KTrdfECo9MLFtzwmIdDzugg200QP2c44iY
+	 UcBBCEsKf9z17dsYV9he7PtnVWukJXHuSHxGzdPQoGzLZ17FRmblUGxOJvzglvFiucRG/
+	 GzIB5J+cJX8a3dyR9ppUubPiOjKZF9V5uC55A/HSZjOXMNQ3cjgxUWSDBh1bKrIIBRGpC
+	 MlFu6NmUSELVxN53EJk3SXrofAfCihOMovYgsEfHldlnmcWDX9pYNuCOxnlL8o5o5MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jyzoNUcd;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkYtf8Ul;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F30606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 19:43:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F30606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9059E606A31A;
+	Sat, 12 Dec 2026 20:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jyzoNUcd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797104635; x=1828640635;
-  h=date:from:to:cc:subject:message-id;
-  bh=bz5tRCUdWSIp6FIfsl3aaCzc9x1TqQss1Nqz27YxXJ4=;
-  b=jyzoNUcdTDPrQjxBra9tyXc8WCCCNIz0U6RFbXjkBX4dRth5kkhnS1D6
-   tZ9SAgo4FX2R5cZDwUbVQqrpb1rkvCkEJOZo6umweA9NPQJtc/zHMRO33
-   6eMNq+D07nOuRaPXWqvJUOnESbv5rUwh3NfBoPXUV7np0a8xZx9YKOQQj
-   bxyOjxNrIXJBrtjjeN4hVNqCBdU6Erj6PCJpdv9KktfOsw6618iRFjAE+
-   TlFuXjGJi4suitgqZ1B9hRB8ayeNbyxoofXKawUD8k2qY8jKTCFBKqVG6
-   4qiQH9fTeMxitX+jT5y5DP5f7Sgq1s+tnqBtOw7MoP9QtyC49afi136AA
-   Q==;
-X-CSE-ConnectionGUID: Jgv9md4nTH+Qwpaga3bGeA==
-X-CSE-MsgGUID: rjVXe4k/TK+zSdv1akkDzA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11994"; a="6150388"
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="6150388"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 12 Dec 2026 11:43:54 -0800
-X-CSE-ConnectionGUID: 5vFPXrk0SkKRfVRO2mEVKA==
-X-CSE-MsgGUID: RXFJ/eA5QW2AxAUlDVubmQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,96,1794902400"; 
-   d="scan'208";a="16089884"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa004.fm.intel.com with ESMTP; 12 Dec 2026 11:43:52 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xcT0X-00000000DY1-2qoK;
-	Sat, 12 Dec 2026 19:43:49 +0000
-Date: Sun, 13 Dec 2026 03:42:53 +0800
-From: kernel test robot <lkp@intel.com>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
- linux-wireless@vger.kernel.org
-Subject: [wireless-next:main] BUILD SUCCESS
- cf8d283d5db69d013f68d308a08494e48075f6a6
-Message-ID: <20261213034253.95csPg5V-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkYtf8Ul
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE161F00936;
+	Sat, 12 Dec 2026 20:02:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797105731;
+	bh=CbnO+kpG+OphEABq0OlLj0Ld36RX/VvyCCbZbeVtEoQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DkYtf8UlgHO0b0dkxGsKp2YPXPxo3cx0S0aATO66xAzE8of+H0pj1pio4ITNPP9Mh
+	 R+KDTQbwVWaj2Vv+m/rzoGgvz4Ym7KAw9MF+PZ9owSi1jK/VeSq/dytCpQk5I4GX1l
+	 MoV8El4eFOdNZ7wcwCf6PepnXrDO1cidZ+dQ8QeqJ4wGde0RfIjyyO+y0ikJRLQVqq
+	 YpurXXhEEd7bsEhSkwOyXI5mYzTbOvuL1hlcaS48hUP0dnCkgxBEaPdnC8bNjjudMT
+	 nzs3TL+N4Phm2mCRZfEQi5BAmzvVvEjELxupDcMemLl8/29EPs1XCr6EHclDTE7yUz
+	 UD+abTxgFSQ/Q==
+From: Sasha Levin <sashal@kernel.org>
+To: Dickson Wu <dickson.wu@certik.com>
+Cc: Sasha Levin <sashal@kernel.org>,
+	stable@vger.kernel.org,
+	clm@meta.com,
+	chuck.lever@oracle.com,
+	anna.schumaker@hammerspace.com,
+	linux-nfs@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	edumazet@google.com,
+	kuba@kernel.org,
+	jv@jvosburgh.net,
+	andrew+netdev@lunn.ch,
+	netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux1394-devel@lists.sourceforge.net,
+	linux-wpan@vger.kernel.org,
+	devnull+dickson.wu.certik.com@kernel.org
+Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+Date: Sat, 12 Dec 2026 15:01:45 -0500
+Message-ID: <2026-12-12-1-daily-reply-0001@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAFaZ9eq-tVac1AxPRr22gb=xJP3NzWVUDtizgNigMKws1Hh9pw@mail.gmail.com>
+References: <CAFaZ9eq-tVac1AxPRr22gb=xJP3NzWVUDtizgNigMKws1Hh9pw@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,86 +71,20 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next.git main
-branch HEAD: cf8d283d5db69d013f68d308a08494e48075f6a6  Merge tag 'wireless-next-2026-12-03' of https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next
+> Could you drop patch 1 (xprtrdma) from 6.1, please? The bonding
+> patch is fine.
 
-elapsed time: 2949m
+Dropped it from 6.1. The bonding patch stays queued.
 
-configs tested: 66
-configs skipped: 132
+> 6.6.y has had the same combination since 6.6.160.
 
-The following configs have been built successfully.
-More configs may be tested in the coming days.
-
-tested configs:
-arm                     defconfig    clang-24
-arm      randconfig-2000-20261211    clang-19
-arm      randconfig-2001-20261211    clang-17
-arm      randconfig-2002-20261211    gcc-8.5.0
-arm      randconfig-2200-20261211    gcc-8.5.0  smatch
-arm     randconfig-r2104-20261211    gcc-12.5.0 cocci
-arm64                   defconfig    gcc-16.2.0
-arm64    randconfig-2000-20261211    gcc-8.5.0
-arm64    randconfig-2001-20261211    clang-24
-arm64    randconfig-2002-20261211    clang-17
-arm64    randconfig-2003-20261211    gcc-8.5.0
-arm64    randconfig-2004-20261211    clang-19
-arm64    randconfig-2005-20261211    clang-24
-arm64    randconfig-2006-20261211    gcc-12.5.0
-arm64    randconfig-2200-20261211    clang-24   smatch
-arm64   randconfig-r2301-20261211    clang-24   sparse
-i386                    defconfig    clang-22
-i386     randconfig-2000-20261211    clang-22
-i386     randconfig-2001-20261211    gcc-14
-i386     randconfig-2002-20261211    clang-22
-i386     randconfig-2003-20261211    gcc-14
-i386     randconfig-2004-20261211    gcc-14
-i386     randconfig-2005-20261211    clang-22
-i386     randconfig-2006-20261211    clang-22
-i386     randconfig-2007-20261211    clang-22
-i386     randconfig-2008-20261211    clang-22
-i386     randconfig-2009-20261211    gcc-14
-i386     randconfig-2010-20261211    gcc-14
-i386     randconfig-2011-20261211    gcc-14
-i386     randconfig-2012-20261211    gcc-14
-i386     randconfig-2100-20261211    gcc-14     cocci
-i386     randconfig-2101-20261211    clang-22   cocci
-i386     randconfig-2102-20261211    clang-22   cocci
-i386     randconfig-2103-20261211    clang-22   cocci
-i386     randconfig-2104-20261211    gcc-14     cocci
-i386     randconfig-2105-20261211    clang-22   cocci
-i386     randconfig-2200-20261211    clang-22   smatch
-i386     randconfig-2300-20261211    clang-22   sparse
-i386     randconfig-2301-20261211    clang-22   sparse
-i386     randconfig-2302-20261211    gcc-14     sparse
-x86_64                  defconfig    gcc-14
-x86_64   randconfig-2000-20261211    clang-22
-x86_64   randconfig-2001-20261211    gcc-14
-x86_64   randconfig-2002-20261211    clang-22
-x86_64   randconfig-2003-20261211    clang-22
-x86_64   randconfig-2004-20261211    gcc-13
-x86_64   randconfig-2005-20261211    gcc-14
-x86_64   randconfig-2006-20261211    clang-23
-x86_64   randconfig-2007-20261211    clang-23
-x86_64   randconfig-2008-20261211    gcc-14
-x86_64   randconfig-2009-20261211    clang-23
-x86_64   randconfig-2010-20261211    clang-23
-x86_64   randconfig-2011-20261211    gcc-12
-x86_64   randconfig-2100-20261211    gcc-14     cocci
-x86_64   randconfig-2101-20261211    gcc-14     cocci
-x86_64   randconfig-2102-20261211    gcc-14     cocci
-x86_64   randconfig-2103-20261211    clang-22   cocci
-x86_64   randconfig-2104-20261211    gcc-14     cocci
-x86_64   randconfig-2105-20261211    clang-22   cocci
-x86_64   randconfig-2200-20261211    gcc-14     smatch
-x86_64   randconfig-2300-20261211    gcc-14     sparse
-x86_64   randconfig-2301-20261211    clang-22   sparse
-x86_64   randconfig-2302-20261211    gcc-14     sparse
-x86_64  randconfig-r2103-20261211    gcc-14     cocci
-x86_64  randconfig-r2304-20261211    gcc-14     sparse
-x86_64  randconfig-r2305-20261211    gcc-14     sparse
+6.6 also still handles device removal in the CM event handler, since it doesn't
+have 3f4eb9ff9234 ("xprtrdma: Handle device removal outside of the CM event
+handler"), so I've queued a revert of the 6.6 copy for the same reason.
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Sasha
