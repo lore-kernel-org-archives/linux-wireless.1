@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797072904;
-	b=cGs4cF68dNe7FKVN81xf5k6TiztMzx7L6y9j0eN1Drkgo292O+uyb5leZldwkQ5Idohs
-	 y9JIabGFs253yxrmGukHtlk+SLMwHVCcwVjzIx/Ie5RkC/mi1aKWPpQE7KmS+rLWnURHQ
-	 pwQSvLsdpmhlUfX+GZPGj+5t5dosAd4wx0yjslB9P7VImLaULG8V+FFKDT4oBKW38OhRG
-	 KF4lz6b6DTG0MQKiwVj14w4PgF5YndHb4R0eI7XUHk9hPSZb78UX+4s3Bloz2CKOk8CO4
-	 EJzDEPyPbgqV3Ouv9AHfeWbipvGrXT716YteC6s9q6Ig6fcoN76a+233midw1WLfUVA==
+	t=1797080237;
+	b=Hu3jJIAsnBpz+c0dHUFHkIqZZ+2XFNQmruUyE8531njJRogElvOoLhKeDVf3EK1abiJ8
+	 YZ9f2mDE+MYWDwu57yltEVFXbO5YkoSrKiS2thieJDNTfyE8a71QVGwl+SYsCdL3OUTCC
+	 VwBKGb6aGlLi1j3mQGFVOej/Q9or83VvLqJlqZPjpJeDVtkBRWhlJ/blRxD4/r51dpgTH
+	 E/AA0eEGKZSrZmvNKVWYnkkOtQdKh5U4vmuJQ8eOrzyIE4lIlM8H4yerst7wrZjxI+WMi
+	 4HcB6RRvhQHYd/4kF6lpwL1h9LHp/+qX6IKy9jvTuuxTxp0HheuECH7daXwvpwkTwVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797072904;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=8XufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=;
-	b=Nma3rJwnM31TcAEUzN3zBCRhDqCX31aU4QmcEg1IyFNureaBIz/y08suvpDgHP8ZmRud
-	 v9xoThoQMH7pmZ0b82Wq0+B5Z3mrvZFfROP3K4Ru+XNz+b4CDNvRocT4jpp9gC4i/pc02
-	 UQeP8Oc/ounU9Re80867d3BfEDIEUNhRxfkBR2ulFDvLwFUwjcKeA+JNcl/LL6GQB1ktp
-	 jJTFeE4RsGSkikiLuygkOdklH+AHBQ+PtGaJWQqjxhuC+O/ruTqn78QqUTv4k6Iave02q
-	 M6IH2Rd2w7lxzE8bmfV+RmF6SEouDiahlKfTnJ+kXxMVoeH535KNU04pR1Tb7cnwn8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080237;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
+	b=PMsY0BmnHWS+eVC/SnD/ojaZWjYC9T0S6nHDbKgc9mZDNeOTbV57Ryge+TwXisT6ytBf
+	 h8wgvIR+vcw1V5UJPv64hJ4YsY2ad1y3WCS9bUOEvWgm3yE+JWTM2fk+xGsz2eQEqTc2Y
+	 i08koPFz2QXYdVoqU56zX4PoPQi5cP+Q+vhcNr/1itix7Sdpl88MB6A9nYlJ8gPT/tlRP
+	 7xEAfD852T/teIx2WGVhUxygE6beUmLewXcRMlFZYAGK2cIjmEj04JEDMuSX46G8qCJaY
+	 Wl1oU5+W35bBDfRoZ/2I6niY2/67PQdkBKr15fQh0FbqBBK9qGdipV3YOg1eejTaBCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59090606A31D;
-	Sat, 12 Dec 2026 10:55:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59090606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17948606A31A;
+	Sat, 12 Dec 2026 12:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SJMTmVzI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8X
-	ufrNkJedBL5HOgzpX3LeG4t+wXXGQ/5ZsJnxokYkk=; b=SJMTmVzI2wsoPdjtdn
-	FmSa489Z9WBg5Afo/jRqh0nfyiHUJgPVSgQi5yeuHOBOA/FOn+4yfl+0/iszbtMe
-	7LmMHknR4Mi4d/tr129WTPT0mkQlHB8m+Iivj8FiaY3b8NiFx/lqEq4mBNRB14GY
-	OgysxnaqrWuL6i729659EpGY0=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD399H1Jx1rq9fBNw--.54343S2;
-	Sat, 12 Dec 2026 18:54:46 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Ajay Singh <ajay.kathat@microchip.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: wilc1000: do not leave dangling monitor_dev on registration failure
-Date: Sat, 12 Dec 2026 18:54:45 +0800
-Message-ID: <20261212105445.82947-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32ED1F00936;
+	Sat, 12 Dec 2026 12:57:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797080236;
+	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KuHjzzNwSlX0kaENBAHe9sRT90gOsgqG9JpiBOv3v8l+N65WcMBW/0ASgbxBN17i+
+	 HuTQM2sz52NdgdaSlJQBh084yObcYHm5N0iLTNE/LT2WY3PzUNr27hkuLPEwjNkzgw
+	 KmqXOhyLU4AmubVtnnmee0i4Pm/Ewt1xgo4AwgCmNFBSTUS9uQvkEcwZdYTa1p9Sv3
+	 iyoEtPnGQAT83OX+/shTGREe6OScvpI4ztAgrLxEkyigCnwVgQOlIp5K/V6oFVgE6s
+	 DlEinW6huwFK06Juv00b9ioXZu0LueLuOlH4iLyeF5A1ITbTV47XUO/y+GG9tY1tDd
+	 xMistjZgx6ODg==
+Date: Sat, 12 Dec 2026 13:57:12 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com
+Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
+References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,80 +59,137 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD399H1Jx1rq9fBNw--.54343S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWfGrykCw47tFWfCFyDJrb_yoW5Gry5pa
-	1UGa4Skry8ur47W3WxXF43Ja4jgw1Iya47uFWfCw1Y9rsxCrWSqr1UGrWjgFy5ZFW5JFyF
-	vFyDJrW8Wa18Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jWsjbUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xYpvGsdJ-bf8QAA3R
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j2n465yrqpfhacqo"
+Content-Disposition: inline
+In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
 
-wilc_wfi_init_mon_interface() stores the allocated net_device into
-wl->monitor_dev before register_netdevice() runs. When registration
-fails, it calls free_netdev(wl->monitor_dev) without clearing
-wl->monitor_dev, leaving a dangling pointer that subsequent init,
-deinit, or RX paths can dereference or unregister.
 
-Initialize the net_device and priv->real_ndev via a local pointer and
-assign wl->monitor_dev only after register_netdevice() succeeds.
+--j2n465yrqpfhacqo
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com
+Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
+References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
 
-LLM assistance was used for code review.
-Runtime testing was not performed due to lack of the required hardware.
+Hi Mariia,
 
-Fixes: 55bd14997867 ("net: wilc1000: clean up resource in error path of init mon interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
- drivers/net/wireless/microchip/wilc1000/mon.c | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+> Date: 2026-12-11 23:19:10-0800
+> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+>
+> From: Bill Wendling <morbo@google.com>
+>=20
+> brcmf_fw_alloc_request() constructs firmware file paths by chaining
+> strscpy() and multiple strlcat() calls for the module parameter path,
+> separator, base name, and extension.
+>=20
+> In preparation for removing the deprecated strlcat() API[1], format the
+> complete firmware path in a single snprintf() call.
+>=20
+> Link: https://github.com/KSPP/linux/issues/370 [1]
+> Signed-off-by: Bill Wendling <morbo@google.com>
+> Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+> ---
+> Changes in v2:
+> - Consolidate the two snprintf() calls into one, using mp_path_len
+>   to preserve the empty firmware path behavior (thanks to Kees
+>   and Arend).
+> - Drop the inherited CodeMender Cc and Assisted-by trailers.
+>=20
+> v1: https://lore.kernel.org/all/20261014005553.71803-1-nikitash.mariiaw@g=
+mail.com/
+>=20
+> I am shepherding this patch from Bill Wendling's original strlcat()
+> removal series:
+> https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
+>=20
+> The initial implementation was developed with the assistance of
+> Google's CodeMender agent.
+>=20
+>  .../broadcom/brcm80211/brcmfmac/firmware.c    | 19 +++----------------
+>  1 file changed, 3 insertions(+), 16 deletions(-)
+>=20
+> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c =
+b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+> index a2ee7b43aa21..bf2330abe79d 100644
+> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+> @@ -850,22 +850,9 @@ brcmf_fw_alloc_request(u32 chip, u32 chiprev,
+>  	fwreq->n_items =3D n_fwnames;
+> =20
+>  	for (j =3D 0; j < n_fwnames; j++) {
+> -		fwreq->items[j].path =3D fwnames[j].path;
+> -		fwnames[j].path[0] =3D '\0';
+> -		/* check if firmware path is provided by module parameter */
+> -		if (brcmf_mp_global.firmware_path[0] !=3D '\0') {
 
-diff --git a/drivers/net/wireless/microchip/wilc1000/mon.c b/drivers/net/wireless/microchip/wilc1000/mon.c
-index 9b8c083b4..df95572b3 100644
---- a/drivers/net/wireless/microchip/wilc1000/mon.c
-+++ b/drivers/net/wireless/microchip/wilc1000/mon.c
-@@ -239,28 +239,30 @@ struct net_device *wilc_wfi_init_mon_interface(struct wilc *wl,
- 					       struct net_device *real_dev)
- {
- 	struct wilc_wfi_mon_priv *priv;
-+	struct net_device *ndev;
- 
- 	/* If monitor interface is already initialized, return it */
- 	if (wl->monitor_dev)
- 		return wl->monitor_dev;
- 
--	wl->monitor_dev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
--	if (!wl->monitor_dev)
-+	ndev = alloc_etherdev(sizeof(struct wilc_wfi_mon_priv));
-+	if (!ndev)
- 		return NULL;
- 
--	wl->monitor_dev->type = ARPHRD_IEEE80211_RADIOTAP;
--	strscpy(wl->monitor_dev->name, name, IFNAMSIZ);
--	wl->monitor_dev->netdev_ops = &wilc_wfi_netdev_ops;
--	wl->monitor_dev->needs_free_netdev = true;
-+	ndev->type = ARPHRD_IEEE80211_RADIOTAP;
-+	strscpy(ndev->name, name, IFNAMSIZ);
-+	ndev->netdev_ops = &wilc_wfi_netdev_ops;
-+	ndev->needs_free_netdev = true;
-+	priv = netdev_priv(ndev);
-+	priv->real_ndev = real_dev;
- 
--	if (register_netdevice(wl->monitor_dev)) {
-+	if (register_netdevice(ndev)) {
- 		netdev_err(real_dev, "register_netdevice failed\n");
--		free_netdev(wl->monitor_dev);
-+		free_netdev(ndev);
- 		return NULL;
- 	}
--	priv = netdev_priv(wl->monitor_dev);
- 
--	priv->real_ndev = real_dev;
-+	wl->monitor_dev = ndev;
- 
- 	return wl->monitor_dev;
- }
+What happened to the conditional?  Why is it being removed?
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
+I see kees mentioned in v1 that it was confusing, but it might be even
+more confusing to remove it silently in a commit about strlcat(3) and
+snprintf(3).  The commit message should say something about it.  How
+about doing that in a preceding commit?
 
+
+Have a lovely day!
+Alex
+
+> -			strscpy(fwnames[j].path, mp_path,
+> -				BRCMF_FW_NAME_LEN);
+> -
+> -			if (end !=3D '/') {
+> -				strlcat(fwnames[j].path, "/",
+> -					BRCMF_FW_NAME_LEN);
+> -			}
+> -		}
+> -		strlcat(fwnames[j].path, mapping_table[i].fw_base,
+> -			BRCMF_FW_NAME_LEN);
+> -		strlcat(fwnames[j].path, fwnames[j].extension,
+> -			BRCMF_FW_NAME_LEN);
+> +		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
+> +			 (mp_path_len && end !=3D '/') ? "/" : "",
+> +			 mapping_table[i].fw_base, fwnames[j].extension);
+>  		fwreq->items[j].path =3D fwnames[j].path;
+>  	}
+> =20
+>=20
+> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+> --=20
+> 2.43.0
+>=20
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--j2n465yrqpfhacqo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdRKIACgkQ64mZXMKQ
+wqk4mxAAjRkaRjwMRqFJa4rPdKWCsNer+LLAo273Z8veRMHrjdaioEiDp5grPG7W
+jaT0FFz3FE5+QfSDbvewfiwUAW5cKqoCFX7eiu7GRsM7wPnmAcsR115h3diBiAzu
+bKpTg1aiWK6DqEAjbbipvVdIuhJqPZgPCTPtIWoVwLxJDpHYAxTrkHHCGCrKNXgL
+fIvA4qCR6a9xyXNP3GYyQZEWebYOpgIE1DS+/URz89AZYJVutzTd/5v9m0eXUZeW
+5Ab01j1PJdyLb3zLI+i+CkyDRl9iE0m4wcfVIzIpY0h/GBCixc06JGQ6X1dpz7Qt
+nfmtCSn4NHKhMSleGuSV7k5eqtuqRNXnJrtcJD9cspb6oEn/JMxaBVn5sibJzxRM
+SsKI/D29xvXpuMeokUVqmIVbUQ1ETqnYdUlGHRURsnvTfKgHA3eZhCncPRKbhaEN
+SrQIlX52lcQ04ON0iGO7mOBvUnhL0Tsj0Gn5JyTuDzBxdrG93KFtSSP3lhKeSrGi
+DD4zoOJDSzJ1ToN+rX58HNWNwTTySeCHVAaUvi5U7zsLaKguXDvBld27sXaEkg3y
+dm2IBl+pD4HPFbjfndEAkCCJPDQVllaaAUgJPhjA19n1wBNPITYnuJVWUC1XB66y
+0ibaF0T34iXXztXBLSx6/gTYt8HNp6jp76m0HgsUx7c8e1unuPM=
+=ziAt
+-----END PGP SIGNATURE-----
+
+--j2n465yrqpfhacqo--
