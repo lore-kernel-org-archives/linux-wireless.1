@@ -1,92 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797108804;
-	b=2R5n7x1hqAqNGYFj7XQhltZMPzO1jcpNoy7/9739NAjnt5asl0pGemqpYlNxrQGWVkbA
-	 9Edmq9QyqP9U0dRNv1OO47HuKzclwk7F8CB6fa/M/vTeBpBUau14OZo/jgkiZbD2LOpUq
-	 qMtQZONuZpQiD2eEFEaDo3KYjuaZvZFsnqZBNmT25bTeVpGqBcr0b7wrsGWtBsO7b1v0z
-	 qY0NJ6wMxa+VCbrcQgN5IbC4s8uw4w72ximafeAMici1O0mFA62jBd/vnU7tEYFY2pDFA
-	 orF5ViVmgsLuOyDZQSISptNfpyy2Vsb6UkAzFH/8WenFrbiFRTp+D2sRNVRvNLy5ILw==
+	t=1797109062;
+	b=KmOvGP3F2dZr6458nwKtO4MD2CO06ufoIbKtr4Up2Nb1zzFt1KpjvrpXqIdv6Q/akp2c
+	 6npbZjpEnArmry58eVnVzoj9So0B+bNfGwN/7hEWp3tDbKLuABoSL/RIUpGDIvFcRyzgh
+	 I/arPtuXdq9SSVUxvpzXsQpMCzzec+K7dsc6TvmuQW1krwtpU/GNvz2HthY/rI10OlsuL
+	 THxXI2pp8pj5JAA/3WbA3OE19nnsIoKcBLkNiyPjAojpNhUHZeUgsV3ElX/x3NPmsSqY2
+	 B0oogcHwLzK9/Co8gDJMooyG5HWMicUuEM5lEqbxM91zs4z8D4s+MKjf/L2DNjlv/6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797108804;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=U0Cos6mVEkMgB2t7ZifO+AVsShXcJ2a8eBolf3+TWLI=;
-	b=y7wquGeoUWD63nxPm2w8XBdgeWJKMFW/PIhHJPYCID2ulj4zd0IXGAKkbPtmAJnvx+k/
-	 untkOlQAgVncT4SfXaXHj0wEk/rYpXOumrG5dXpRGTm9NtNA81oEAVqJtwxRP9khXisHQ
-	 j/hgBvJqKFrP/EV2uW4T8xtJpKhSIIhFzgjxAnESrM2bkJGacXbhGy39DcJY5WkOr84ul
-	 9nTyVTr4bn03Ct34xSRWRV79jcMbmDtlR5A1ALDRzIOkhUdSU200VGT5ULMi8/SczGicr
-	 OzzHv7v+UKbXwDR4v/tBBCweBNj5yeFfWnb11DQRsIQaDo+uFKzbL7zkwH4vNiPJ+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797109062;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1XV0dPYijJdewOSNkOapkir6E6kB+SL4ejbqdXARQJA=;
+	b=eIuFHg+ZTpviaF2KL3mr0bWR9Yj5XKreIAMmHCIg/0R7z0PAyam2mh0cNXZn5zx6lRBB
+	 bgxc0LRgHSRzmmCvQbNRE1B40Ru4BLnVqR59O4nhLmVK0FohflFLXWPZ8OkAFvty3McEo
+	 pigDZUOkEI5/exJNQCd8/tm3VbOAz1Z/ssHVgscBEHO4t88jsbyQbvxc+4c8g3ABB97wc
+	 UHROu0IQQ7Bc7f53VrbyNsIyZRfCUvRHF4fmUuJnlb+P0XeWgZPDlMR8gfGzbQvqo1HcK
+	 HUgqaKP/N9qYhH2soniwNoK+nIkUbJbtGCof3dY9bByOUqkUbq9Tk6lQcGjAMe99qCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="h2gIEBH/";
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nbd.name;
+	spf=pass smtp.mailfrom=nbd.name;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b="kHba0qE/";
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8261B606A327
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 20:53:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8261B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E5DD606A31A
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 20:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E5DD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h2gIEBH/
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-55eafee7931so3443621cf.3
-        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 12:53:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797108801; x=1797713601; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U0Cos6mVEkMgB2t7ZifO+AVsShXcJ2a8eBolf3+TWLI=;
-        b=h2gIEBH/z8reD92ouQ9kTn6J4cJ4jsUWTLrMh253CxhU2Ze/6Twk2czmUFaX4YJhgm
-         8ho7VQEeFt+BXRxT1HgUn0fEMDx522mmEWr1vVyV8AiTbEhwNiuIiRU+qVcNgTqxRUjv
-         R/dFQD4VY/8dAlCNY5SMHHelEmC/v9ykUym1vU7n1RL/qJdXEG3s07rKI8dZ9IvSArQK
-         FXlvFwIvOMk0YMN24/w8s8U2ceiWf02ZAhzInhbJpE+E4HH5Dfu8OMVRSMC3jlCROXJJ
-         X7w4MYqKY4SJbKcfYllnR1eZB5Tg1wQCCYQXe7STsT044Opl2Or1SlCsXrrInENZN9rw
-         fmoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797108801; x=1797713601;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U0Cos6mVEkMgB2t7ZifO+AVsShXcJ2a8eBolf3+TWLI=;
-        b=YrIGlwA5kJk69ZDxGcV7OPESLsRjzpfvQSm6JVccLHqhBAcqrlVvkM0d7MHfxU5BzL
-         p2Fm7d0HTtg5p0vviWAL+m7K97/T7S2YOS8aA3ilNuShFwIytBdjOu/AIVYvExfBPCVu
-         HaTVH5ejSiDJYTBEpeGMEUVhflXtoCBkR0LB3cbTg/a54Ysx3jQWFKLhMfJOrlX9noWf
-         /Llwyhr8H9zChU+f65WHHfEydxDV8+TM+xsOjKcaxH/sF/Hs4yhCKRSYdHIbIGA9hxEH
-         1Uyq1r6bcLrW8kCSMPd/PdsOcA3VtYDZRDK0IXt3ZZbPdvR95OdlS+cvHuY1AL2XIknd
-         84Iw==
-X-Gm-Message-State: APuU4Z+7JTvkFDdDE81+FNNs39im7q2zra+pluULFh+eVPVn6WuSpdqE
-	EY0sWz0fkVYngnrNk+DvUXqB/AFk3bi2iEEjgdvvkXKyKWwfcK7xPtXPA9fEbduIkes=
-X-Gm-Gg: AZFdTZdPNT5WTiaktmaAMV3yPdDXTi1l8dQxkxOKlQxkjcJbWASHjUUnEWpnFErdimV
-	3MqweDi8HNEDXQDtQ+gXkda2sVm48pMBS48mlOgqjqkDUVkosKstZw7mgegQZ45Am8jshNGGzIZ
-	kTo9Lc0mrEdo+2fU9qwJ3HIMtv3/9GfHfp4MEa8USFTXIcg+CcJAbz6dehI7/BOlzWvNZ7SxPxf
-	5XTP/miktzdddTAp5lh1yQt9WnKaWG7SSLFG5ppseI9byMm+mLLi9bYB3dmUSKbHGCWjJGDEv81
-	a64JY40wcgExwMUqtnV6r/fEkiFhHwBdrmyTYNKgo33fZvbt9uk1yXlGs03crgTZVx+pHPx7DR0
-	NfJZhmjkxUNl5aQCo1l7pQIwFpIl5Zp0IUg15WZoPQVbyqq7yjpBD4t6fJNMwOkra12FHS0pbnC
-	JZW46lihI9WnCHnfpiC90WND/DpybdxwNhpcEDrmLx7GaH9Q/F5kmgD4Wd0CNTv6rlC24dZaIpy
-	60V139E+sT1RBzqKXK6Jyz2z8gfQ1iUqyHEKtRIdWhAVrHkccLHjDcwEHk/MRUpv/f0QJvBE+GW
-	XhBXDArX4DfZqpUZQDFFCNalgYICjI8cfXPaz9pw4B0h7yYqJzV2bOVsfjjkM0Ic+Ysww/lSJUQ
-	9vyBqJGRMYFlry5ZfrNwVNsBWzP7mCIpfWtd51uwp
-X-Received: by 2002:a05:620a:7019:b0:93e:d364:c9fe with SMTP id af79cd13be357-94b0035d66dmr347139085a.40.1797108801283;
-        Sat, 12 Dec 2026 12:53:21 -0800 (PST)
-Received: from fedora-xfce44.tail414ab7.ts.net ([2620:8d:8000:1034:c669:8d51:e1df:e18b])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94b78dc8118sm21823285a.31.2026.12.12.12.53.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 12:53:20 -0800 (PST)
-From: Spencer0187 <sviatoslavsvii@gmail.com>
-X-Google-Original-From: Spencer0187 <Sviatoslavsvii@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=kHba0qE/
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
+	s=20160729; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=1XV0dPYijJdewOSNkOapkir6E6kB+SL4ejbqdXARQJA=; b=kHba0qE/zv3WXg5GcoeXrmPZDE
+	KD4Z65hBtMu6u8ggb2ztBFj2ETiwbTHdkKTDIX1Ip/DA1+k/5jhC8q2SUnO9yegG8dQ6G8dfnFDS2
+	IBJf6VuRfgnQhIKNhmyi+Xi3EPplY4zB8RjD4V2bTkYidwgh0psfIP440N9aETdUR3t4=;
+Received: from p200300cadf12440000000000000005bb.dip0.t-ipconnect.de ([2003:ca:df12:4400::5bb] helo=localhost.localdomain)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <nbd@nbd.name>)
+	id 1xcUA0-0025QI-1H
+	for linux-wireless@vger.kernel.org;
+	Sat, 12 Dec 2026 21:57:40 +0100
+From: Felix Fietkau <nbd@nbd.name>
 To: linux-wireless@vger.kernel.org
-Cc: pkshih@realtek.com,
-	ku920601@realtek.com,
-	regressions@lists.linux.dev
-Subject: [REGRESSION] wifi: rtw89: incorrect MAC register programming after masked IO offload
-Date: Sat, 12 Dec 2026 15:52:44 -0500
-Message-ID: <20261212205245.2691988-1-Sviatoslavsvii@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH mt76-next 03/18] wifi: mt76: mt7925: report the end of a ROC that the driver aborts
+Date: Sat, 12 Dec 2026 21:57:23 +0100
+Message-ID: <20261212205738.3482172-3-nbd@nbd.name>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261212205738.3482172-1-nbd@nbd.name>
+References: <20261212205738.3482172-1-nbd@nbd.name>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -98,109 +68,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+mt7925_roc_abort_sync() and mt7925_abort_roc() end a granted ROC of
+mac80211 in the firmware without ieee80211_remain_on_channel_expired().
+mac80211 has no timer of its own for a hardware ROC, so the ROC stays on
+local->roc_list until the interface goes down: scans are deferred or
+fail with -EBUSY, and no further ROC is granted. Reachable via a
+Deauthentication from the AP during a ROC, and via
+mt7925_mgd_complete_tx().
 
-On RTL8852CU (USB 28de:2432, CV1), several MAC initialization
-settings are programmed incorrectly after commit 6c095c657b31
-("wifi: rtw89: coex: batch PTA init with masked IO offload").
+Report the expiry at each driver abort of a ROC of mac80211, once, like
+the work and the reclaim. A cancel needs no report, since
+ieee80211_cancel_roc() ends the ROC itself.
 
-The masked I/O wrappers position data within the mask before
-dispatch. The raw I/O callbacks consume those positioned bits.
-Firmware offload instead expects field-relative values, as
-indicated by the existing unmasked MAC byte command and the
-vendor driver's bit-8 write with value 1:
+Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
+Fixes: 45064d19fd3a ("wifi: mt76: mt7925: fix a potential association failure upon resuming")
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+---
+ .../net/wireless/mediatek/mt76/mt7925/main.c  | 38 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
 
-https://github.com/morrownr/rtl8852cu-20251113/blob/fcb70aac55585a8e63c72da4e6d24c39d7494307/phl/hal_g6/mac/mac_ax/cmac_tx.c#L489-L505
-
-The culprit adds masked firmware offload callbacks without
-converting positioned data to that convention.
-
-Reproducer: on the affected USB adapter, associate with the AP,
-then read MAC registers using the driver's register-read
-convention (USB vendor IN, request 5, wValue = register address,
-wIndex = 0, length = 4, little-endian value). For example,
-extract bits 21:16 from 0xce20 and bits 22 and 10 individually
-from 0xda24. No register writes or interface claim are needed.
-
-The following results are from three builds of the same private
-rtw89 backport on Fedora 44 (7.3.8-200.fc44.x86_64), firmware
-0.27.138.1. PRE reverses all four files of the culprit commit,
-A has the culprit present, B adds the proposed masked-value fix.
-Diagnostic options were enabled equally. The comparison does not
-constitute a bisection or boot of historical upstream kernels.
-
-  Field                      PRE    A    B    Target
-  RX_MPDU_MAX_LEN             23    0   23      23
-  TX_TIMEOUT_SEL               2    0    2       2
-  TCR_UDF_THSD                 6    0    6       6
-  TXDFIFO_HIGH_MCS_THRE         5    0    7       7
-  TXDFIFO_LOW_MCS_THRE          7    0    7       7
-  WMAC_NAV_UPPER              196   0  196     196
-  WMAC_NAV_UPPER_EN            0    0    1       1
-  SSN_SEL                      1    0    1       1
-  SS_WARM_INIT_FLG             0    0    1       1
-  COEX response priority       1    0    1       1
-  COEX beacon priority         1    0    1       1
-
-Eight previously matching field values become zero with the
-culprit present, one changes from 5 to 0, and two were already
-zero. All eleven selected checks match the requested values
-after the fix. The three control fields are unchanged.
-
-The uncorrected and corrected readbacks also reproduce on
-firmware 0.27.56.14, 0.27.122.0 and 0.27.129.4, with selection
-forced for the older versions. All eight firmware/driver pairs
-associate and exchange five ICMP echo packets.
-
-A further comparison on 0.27.138.1 also checks these fields:
-
-  Register / field           PRE    A    B    Target
-  0xda00[31]                   1    0    1       1
-  0xda00[16]                   1    0    1       1
-  0xc340[5]                    1    0    1       1
-  0xce4b[0]                    1    0    1       1
-  0xc660[5:4]                  1    0    1       1
-  0xc090[7:6]                  2    0    2       2
-  0xccb0[20]                   1    0    1       1
-
-The byte at 0xce4b was read as bit 24 of aligned dword 0xce48.
-The 16-bit and upper-byte examples agree with the initialization
-targets in the driver. All 21 selected fields (18 affected and
-three controls) were read twice per configuration with five pings
-between reads. Each build returned all five pings; field values
-were unchanged between samples. The expanded checks were performed
-only on 0.27.138.1, not the older three firmware versions.
-
-These registers control MAC initialization, including RX length,
-TX thresholds and coexistence priorities, so silently losing
-the requested configuration is a functional programming defect.
-The practical effects of the individual settings are not
-isolated; no throughput, latency, stability or Bluetooth
-arbitration regression is claimed.
-
-A minimal fix for the three masked-write callbacks is prepared.
-It normalizes the value by the lowest set bit of the final
-command mask while preserving raw fallback and empty-mask
-dispatch. An independently compiled callback test under mocked
-register I/O and enqueue found 601,656 modeled mismatches in
-1,256,370 nonempty cases before the fix and none after. Both
-builds pass the forced fallback and direct empty-mask tests.
-This validates the host encoding under the field-relative model,
-not hardware or firmware behavior.
-
-The fix compiles with W=1 against rtw at 2e57a53c00d8 with
-RTL8852CU/CE enabled and separately with all rtw89 PCI/USB
-device variants enabled as modules. I have not booted that
-upstream kernel or run kernel selftests or concurrent Bluetooth
-tests. I intend to send the patch referencing this report.
-
-AI assistance: Codex GPT-6.3 Astra identified the defect during
-a wireless adapter malfunction investigation, drafted the
-experimental correction and performed initial hardware validation.
-ChatGPT GPT-6.2 (Sol) verified upstream source, revised the fix,
-performed additional hardware tests and drafted the submission.
-Independent Astra reviews verified public source, callback
-behavior, live register readbacks and compilation.
-
-#regzbot introduced: 6c095c657b31
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index c0e2b4f27ab9..7603bd309d61 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -576,12 +576,14 @@ static void mt7925_roc_abort_all(struct mt792x_phy *phy, u8 token, u8 bss_idx)
+ 	}
+ }
+ 
+-static bool mt7925_roc_clear(struct mt792x_phy *phy)
++static bool mt7925_roc_clear(struct mt792x_phy *phy, bool *report)
+ {
+ 	bool active;
+ 
+ 	spin_lock_bh(&phy->roc_lock);
+ 	active = test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state);
++	if (report)
++		*report = phy->roc_expiry_token == phy->roc_token_id;
+ 	phy->roc_expiry_token = -1;
+ 	spin_unlock_bh(&phy->roc_lock);
+ 
+@@ -602,8 +604,9 @@ static bool mt7925_roc_granted(struct mt792x_phy *phy)
+ void mt7925_roc_abort_sync(struct mt792x_dev *dev)
+ {
+ 	struct mt792x_phy *phy = &dev->phy;
++	bool report;
+ 
+-	if (!mt7925_roc_clear(phy))
++	if (!mt7925_roc_clear(phy, &report))
+ 		return;
+ 
+ 	timer_delete_sync(&phy->roc_timer);
+@@ -611,23 +614,30 @@ void mt7925_roc_abort_sync(struct mt792x_dev *dev)
+ 	cancel_work(&phy->roc_work);
+ 
+ 	mt7925_roc_abort_all(phy, phy->roc_token_id, phy->roc_bss_idx);
++
++	if (report)
++		ieee80211_remain_on_channel_expired(phy->mt76->hw);
+ }
+ EXPORT_SYMBOL_GPL(mt7925_roc_abort_sync);
+ 
+ static int mt7925_abort_roc(struct mt792x_phy *phy,
+-			    struct mt792x_bss_conf *mconf)
++			    struct mt792x_bss_conf *mconf, bool cancel)
+ {
++	bool report = false;
+ 	int err = 0;
+ 
+ 	timer_delete_sync(&phy->roc_timer);
+ 	cancel_work_sync(&phy->roc_work);
+ 
+ 	mt792x_mutex_acquire(phy->dev);
+-	if (mt7925_roc_clear(phy))
++	if (mt7925_roc_clear(phy, cancel ? NULL : &report))
+ 		err = mt7925_mcu_abort_roc(phy, mconf->mt76.idx,
+ 					   phy->roc_token_id);
+ 	mt792x_mutex_release(phy->dev);
+ 
++	if (report)
++		ieee80211_remain_on_channel_expired(phy->mt76->hw);
++
+ 	return err;
+ }
+ 
+@@ -727,13 +737,13 @@ static int mt7925_set_roc(struct mt792x_phy *phy,
+ 
+ 	err = mt7925_mcu_set_roc(phy, mconf, chan, duration, type, token);
+ 	if (err < 0) {
+-		mt7925_roc_clear(phy);
++		mt7925_roc_clear(phy, NULL);
+ 		goto out;
+ 	}
+ 
+ 	if (!wait_event_timeout(phy->roc_wait,
+ 				mt7925_roc_granted(phy), 4 * HZ)) {
+-		mt7925_roc_clear(phy);
++		mt7925_roc_clear(phy, NULL);
+ 		timer_delete_sync(&phy->roc_timer);
+ 		mt7925_mcu_abort_roc(phy, mconf->mt76.idx, phy->roc_token_id);
+ 		err = -ETIMEDOUT;
+@@ -767,13 +777,13 @@ static int mt7925_set_mlo_roc(struct mt792x_phy *phy,
+ 
+ 	err = mt7925_mcu_set_mlo_roc(phy, mconf, sel_links, 5, token);
+ 	if (err < 0) {
+-		mt7925_roc_clear(phy);
++		mt7925_roc_clear(phy, NULL);
+ 		goto out;
+ 	}
+ 
+ 	if (!wait_event_timeout(phy->roc_wait,
+ 				mt7925_roc_granted(phy), 4 * HZ)) {
+-		mt7925_roc_clear(phy);
++		mt7925_roc_clear(phy, NULL);
+ 		timer_delete_sync(&phy->roc_timer);
+ 		mt7925_mcu_abort_roc(phy, mconf->mt76.idx, phy->roc_token_id);
+ 		err = -ETIMEDOUT;
+@@ -807,7 +817,7 @@ static int mt7925_cancel_remain_on_channel(struct ieee80211_hw *hw,
+ 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
+ 	struct mt792x_phy *phy = mt792x_hw_phy(hw);
+ 
+-	return mt7925_abort_roc(phy, &mvif->bss_conf);
++	return mt7925_abort_roc(phy, &mvif->bss_conf, true);
+ }
+ 
+ static int mt7925_set_link_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+@@ -1451,7 +1461,7 @@ mt7925_mac_set_links(struct mt76_dev *mdev, struct ieee80211_vif *vif)
+ 
+ 	if (band == NL80211_BAND_2GHZ ||
+ 	    (band == NL80211_BAND_5GHZ && secondary_band == NL80211_BAND_6GHZ)) {
+-		mt7925_abort_roc(mvif->phy, &mvif->bss_conf);
++		mt7925_abort_roc(mvif->phy, &mvif->bss_conf, false);
+ 
+ 		mt792x_mutex_acquire(dev);
+ 
+@@ -1513,7 +1523,7 @@ int mt7925_mac_sta_event(struct mt76_dev *mdev, struct ieee80211_vif *vif,
+ 	if (mvif->roc_join_held && !sta->tdls &&
+ 	    (ev == MT76_STA_EVENT_AUTHORIZE || ev == MT76_STA_EVENT_DISASSOC)) {
+ 		mvif->roc_join_held = false;
+-		mt7925_abort_roc(mvif->phy, &mvif->bss_conf);
++		mt7925_abort_roc(mvif->phy, &mvif->bss_conf, false);
+ 	}
+ 
+ 	switch (ev) {
+@@ -2368,7 +2378,7 @@ mt7925_start_ap(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 
+ 	/* The FW asserts if the host never aborts a granted request */
+ 	if (roc_taken)
+-		mt7925_abort_roc(mvif->phy, mconf);
++		mt7925_abort_roc(mvif->phy, mconf, false);
+ 
+ 	return err;
+ }
+@@ -2520,7 +2530,7 @@ static void mt7925_mgd_complete_tx(struct ieee80211_hw *hw,
+ 		return;
+ 	}
+ 
+-	mt7925_abort_roc(mvif->phy, &mvif->bss_conf);
++	mt7925_abort_roc(mvif->phy, &mvif->bss_conf, false);
+ }
+ 
+ static void mt7925_vif_cfg_changed(struct ieee80211_hw *hw,
+@@ -3028,7 +3038,7 @@ void mt7925_csa_work(struct work_struct *work)
+ 	mt792x_mutex_release(dev);
+ 
+ 	if (roc_started)
+-		mt7925_abort_roc(mvif->phy, mconf);
++		mt7925_abort_roc(mvif->phy, mconf, false);
+ 
+ 	ieee80211_chswitch_done(vif, !ret, link_id);
+ }
+-- 
+2.47.3
 
