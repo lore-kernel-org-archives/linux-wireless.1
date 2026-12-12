@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797052953;
-	b=eNQSHGg8H2GwkdYfY2gW+Ie4p7Nyxw/LVHrONcDWoWW3uBhJh0KCEo95YKY6gVOKoA7N
-	 U0+Esr6K+j98CmVVu1/uNQMBatjbSPCFBbvrYVTpRCqnd9FjhSkPybC5tLq8EeAwi499J
-	 IreVKVy2Svp6yVrFX2JCm/DBAtSO6kH0z9u/FhB1RwWkjmRuAlzI9wjr82Uaq1fksNj7w
-	 OHB49CYCS6eDWS4ryf9TW+CySV5+bHUyR874vjzFp3X/COEhreRTzUNW/weRaefdiYeBb
-	 Yxz429xqkyNyaNsKpj9J2TdWS2CWPEEh7fgJwZ8uiMbwf/bFprZzmLg1764sEviSMNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797052953;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h//AwTecSFaOWq1mxqwNqtzjbCleiAXR/kJkzf1uCyY=;
-	b=HWmbZ/mLe2OudXDqJyM3cHZdStDtU2sgtCswDlSRczjJPJdbqM+IZt8Txi8P1maH9qyt
-	 KgIUdQFRhSF4bPuIv3ryJVaE34HA6CJwUZvnWxeqokQERf4/Rq3Qd4VuoXtbHauFcXPfm
-	 XO1KIUMFGt1Or1AEji0UmOU5zfeAQau5RBsBVBwkGtdCH0fZGay3p8hj2UG3WwBD204BF
-	 mKHKo3FqT/tg1jYKFUSPZ+Olundm/6dKu0mTuex4C7A8IfXEhBzGFvHahUQYpwPNPsUnF
-	 XXsdAGEh9dnhfx7x/qcWmfeDRv/Fw9Zsrft1Utz9LIbJg4WrGjByp/+OdPqKwrfc83Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzrv5SJL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1752C606A331;
-	Sat, 12 Dec 2026 05:22:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nzrv5SJL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797052952;
-	b=DL89vTLyFOK32nx+OoyvtI0kjVa3aJXW9j35sk5BMFbmWiACjl9Ibv+RL2EZwqJkuNN/
-	 MzKbVNlCtlPgyACmjJTrzaU6hvnV5gu9Y3hV7MOV4f4KLQPNttIIB2u4aPVAwwKZgWJ+J
-	 vgq8mhdM3iBjI1XDshs8j8HYxOYGBKa2/CO7wk9msZ68xBOlLW5wBRO2/O4TlocEG4m4r
-	 3saiGi/grjzLGB4BD+dJORYvnrACNLypLy/cfpZJYySMkUDIqpYcrNH9yJ3sTAvraRr7M
-	 eOxW0mIwvCPnAh4emsIYA8agdUbcT/qf0TPS2qrCw/2tonyMszo0BcRs7nlMEvEKDhA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797052952;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h//AwTecSFaOWq1mxqwNqtzjbCleiAXR/kJkzf1uCyY=;
-	b=eDMylIo/mBnF6Kk1Z0N9ocfksplNZJs2TzXgMgHO8mysbCD8lVEfFXm1L1sRXjdKX5Yg
-	 4aAcKZ86z5B5697D/5PlP6EQ+sb6XCipsZ1JyhrdoWMsQ5e+N+uBB27Ew8vew4Ca2lQty
-	 ZU5CxtShfboExQAw/2EmigApwQt66l7yrDrqzw54a6EbEGefTGjURe0Yc4Nzsg60BCP+j
-	 epdwKG46yh25+VEq2UlXPu04iquMfIp8QAP3glDvSepn/J08yhL+xhosdp4EWefPxHOWG
-	 93MbPEGnMhgdcCfcK+TojVxh29mqa22g2yzmwcwgjov9ptSJdYrhZqg8RDDymdMWPwg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797059957;
+	b=0aOfNOyF2DKaTf8j/uRdN5zRYTr47891efYYBDn2ilASGeq01b/L7FM1qC4rfeSSaO+Q
+	 CV0bes6RMgK7wy40h3qjnfAX/G0REEB6PfCtupxm0C8RfBARJWx8spqarIZe00tySoGJ5
+	 AcNAWbpwRXV+l7i+ReCaB6gl65yRiGIx1MS25BEyM5lfo8xG2Zq0niwB5DQbqxcHsPz0Y
+	 Vi1ndblII1a9JBXDa8P/KO0LVvLWyIdP0EXzp4F6uT/J2iPBO9fgI8hHMnxf26qQ5NXrD
+	 8zYVNa4kjAAvaYnMcIMb/pgt8x/D7KBKbtE50Od7FiA+/dkYziF5u2Df5wDsxsazODw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059957;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=T3F/9ePDYxzekasCUbDV11bswOkO9xM30CYU0TIgeeQ=;
+	b=AkTgAIzzFrtai7vlCv34j+aKcCra7Incz0gP80Mi2icX2ZlMQRwZpr0B5XpelVyJeUF5
+	 z5ZQQW9lHywL6pb1l9ht+nv3tVLzK0HS/ugxEyS9Vjbj74XkiEWAfOvT7Bl1lU6LVUaL+
+	 aRrzXiDFWpibetJw4FlfomSVAvJfo7umJ9mDdm7sXw/SI6VkdWGJAyHxS3lRaH3Ep0KzK
+	 JBJm8KcVpfxK5H6TbkKb7tdc2wSu59/KOMVqg+0PJCJU0qFrP7C8NOYmB5hdhETULcJGU
+	 wzUcpQjGZS5Jylbfh2HlxPLTI0kwzMKajV4Y4IAwLj8BE9Hw3xa7JEO3x5/bcb+4ryg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZaQxtmrQ;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 184821F01562;
-	Sat, 12 Dec 2026 05:22:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797052952;
-	bh=h//AwTecSFaOWq1mxqwNqtzjbCleiAXR/kJkzf1uCyY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Nzrv5SJL7dGfQAZbzm8tIRroW3jzsRPY4HsINla5+357qGDggv1Oc2gp+ttitYTR6
-	 dXt6D/E1K+wSaB5fLxeCwNp0Q13fNgvNG6f/gYxuCafpn9v9+TYS7xnBF7hpEtkhx7
-	 YHXr6Iapm59I8zbzlyBCGjjGi/pNUmJmF8IhbXuHzHnyr9Hd+wqtxyIdI/t/4MFrkl
-	 LIhSd/iam5EXn9BZ704TUUrU/3nSsyR8luvhv1bIvlEtoa4/2CZnLHosy9quaKAeVY
-	 laahFB3d98n/QK/Kb8nwElNiw35A5irL8rnhj38PNkYxeRjMgfOmoS6uEwRuBsFTyU
-	 2TOu6RlRKxsvg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 93CB252C70;
-	Sat, 12 Dec 2026 05:22:31 +0000 (UTC)
-From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Date: Sat, 12 Dec 2026 13:22:28 +0800
-Subject: [PATCH wireless-next v2 1/2] wifi: mt7601u: write
- MT_BEACON_TIME_CFG on TSF enable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C977606A325
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 07:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C977606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZaQxtmrQ
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so3272401c88.1
+        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 23:19:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797059955; x=1797664755; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T3F/9ePDYxzekasCUbDV11bswOkO9xM30CYU0TIgeeQ=;
+        b=ZaQxtmrQsiTR2VSHL0iIMbgz3jEmTchM3OTmS92dS14uE+hM0QcJwUPrgyFthOByeL
+         4aIDsij59+vtYUV2F58ycSx1LvxZMV77xBdZUfiQ9SS/7ej7BjgG2eWgWfgLCsbApji/
+         QVGBSnm/sKnltP1uZtySrriFmhokU8MylvJzfLvl4o1aeLPfmrqUwT0Lolc+MgKgDIGS
+         nOSYufQQp5wb7AVbcmIKb0mWxFdF6smSKi1/gW3dwsjWq0WNuECb4JvFDTvgAPZdPWhS
+         wifLbRK/poofVYXXB2hLt+iM2QBMzeAZwMiaFaBa+15Pbvep2Km8zCm4AXdK8YDcnzej
+         uouw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797059955; x=1797664755;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T3F/9ePDYxzekasCUbDV11bswOkO9xM30CYU0TIgeeQ=;
+        b=LCk84OkBQ7H3usjZEv7PdKMywA2oMG8mDcvX6Z1X37gxjw7NMEX7B1WCrA3eDQDypc
+         gaY1K5178KM/F8CyERzw66cEXmVrR+Q1mS5NuhDDYPJnt/SGkpnqEw31bx/edgp8g9Q8
+         d44ktSWCUft+pqzCBAWMdNuRHYem6xQtvxaHFcnXM2NTJ1g9BjjS7Ecbw7wx13mN2WCS
+         NDHF/a++VWb4yDq205j5qX/bI5Lk3/h81IhNdDyS3bLgAUVBswChYMlgqCSjDVeJiNAf
+         Aa9/PXg2UGhnKQ6zXZ+NTpDJtL/pANbvGnhbWSoq7xq+7smWixl3PQGmZhJwsU7Ic1rK
+         gznA==
+X-Gm-Message-State: AB4q+uFraUEw4CQFfjeqkLE49n28lxcCwSt+ipT/Rk3m80ceodWTl5no
+	SpmvI5AdGODeuooxNiLcq455PgVUMhTcWLPpcqmrCxRgIUsO2pbbwvCG
+X-Gm-Gg: AZFdTZf/rldimFst0AOtdi8YEycchGBb9auDt1UrmrVTzkkWyLt4nL+mrpblFocB0pE
+	Xe/8YU98q7Aw92urqftlUBTgRkc0hC/129IozQ11O7kL/LRvrzCYRI78MbO3DdqH8JeDsV9V1bS
+	lHolHpx341C4tpPWGE/Xv0tJt8I4sFQyNVDTH1UhLSggbOctWFtkAKDLaZRIvsgPkcGfs3+Of2u
+	2EuAhfWQZFVIivEdvG02oaEtu2PMuPgd1qq02fn23YAyKRekfq1KGtVenGxYgJAsTi0ecHolPGK
+	9WwfCEdrWt1TxYhy1tFga4LlnnNvKyzDWSFQi2u2zi+eRozVsjQQVYzuUVqOrJ50l/WEOAQW97j
+	FZwP8mlF1LS/+DV6qWa48whqcYTtjSMS2aUhlPn/K930+fApdvRmnrqc63X4CWm56FuNGB94XsW
+	u2qd0rUrkYxdNYHIC3M7AEOOQ7M6rtKCv/NGHqBsLqkZ8dbYKyglcO+I/K6peGe0GlRLbKYiRan
+	jwBETrg66i/CpRrJMO+o4TLwXk7hSLQ5EOZJZGEcvdLUiePVwEapZvI1Kr35d9ICY2Jpm+fGoVg
+	sx8/yHocZsg5erwQkfJiRWxo6lEnBtfsHZ9SULXJcT8cFkK8ZheFcNDbSEA=
+X-Received: by 2002:a05:7301:168c:b0:378:1191:43ca with SMTP id 5a478bee46e88-389fc9450f5mr153841eec.18.1797059955169;
+        Fri, 11 Dec 2026 23:19:15 -0800 (PST)
+Received: from homik.search.charter.net ([2603:8002:ad40:56f0:59e7:b804:1a96:efcc])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm4586158eec.3.2026.12.11.23.19.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 23:19:14 -0800 (PST)
+From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+To: arend.vanspriel@broadcom.com
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-hardening@vger.kernel.org,
+	morbo@google.com,
+	kees@kernel.org,
+	justinstitt@google.com,
+	pkshih@realtek.com,
+	Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Subject: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
+Date: Fri, 11 Dec 2026 23:19:10 -0800
+Message-ID: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,65 +99,71 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-mt7601u-ap-mode-v2-1-32e4d22f832b@proton.me>
-References: <20261212-mt7601u-ap-mode-v2-0-32e4d22f832b@proton.me>
-In-Reply-To: <20261212-mt7601u-ap-mode-v2-0-32e4d22f832b@proton.me>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Felix Fietkau <nbd@nbd.name>, Johannes Berg <johannes@sipsolutions.net>, 
- Kalle Valo <kvalo@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Veltos-Core <veltoscore@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797052949; l=1287;
- i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
- bh=bg02VXDFABtu3VrlCqOSLTqYRBHXExiM+L5EkCn8/m0=;
- b=Np1876hAhjDLJqG7vGyLzRr/rPt1CbmYfpOeAA0tHxQsp98h6ZCA9z4dgPQUESEvF0NLtEo03
- ij+3bux1ej+B3FTIZrYcYWXOuS/q+BAu6waSBtyOqhcyAQNwsDylaa0
-X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
- pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
-X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
- auth_id=1796
-X-Original-From: Veltos-Core <veltoscore@proton.me>
-Reply-To: veltoscore@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Veltos-Core <veltoscore@proton.me>
+From: Bill Wendling <morbo@google.com>
 
-When enabling the TSF timer in mt7601u_mac_config_tsf(), the updated
-MT_BEACON_TIME_CFG value is computed in a local variable and never
-written back to hardware.
+brcmf_fw_alloc_request() constructs firmware file paths by chaining
+strscpy() and multiple strlcat() calls for the module parameter path,
+separator, base name, and extension.
 
-Write the configured value to MT_BEACON_TIME_CFG and select STA
-infrastructure sync mode (SYNC_MODE = 1) rather than free-running
-AP mode (SYNC_MODE = 3) for the existing STA path.
+In preparation for removing the deprecated strlcat() API[1], format the
+complete firmware path in a single snprintf() call.
 
-Fixes: c869f77d6abb ("add mt7601u driver")
-Signed-off-by: Veltos-Core <veltoscore@proton.me>
+Link: https://github.com/KSPP/linux/issues/370 [1]
+Signed-off-by: Bill Wendling <morbo@google.com>
+Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt7601u/mac.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Changes in v2:
+- Consolidate the two snprintf() calls into one, using mp_path_len
+  to preserve the empty firmware path behavior (thanks to Kees
+  and Arend).
+- Drop the inherited CodeMender Cc and Assisted-by trailers.
 
-diff --git a/drivers/net/wireless/mediatek/mt7601u/mac.c b/drivers/net/wireless/mediatek/mt7601u/mac.c
-index ca9cf628e..e88980024 100644
---- a/drivers/net/wireless/mediatek/mt7601u/mac.c
-+++ b/drivers/net/wireless/mediatek/mt7601u/mac.c
-@@ -280,8 +280,10 @@ void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
- 	val &= ~MT_BEACON_TIME_CFG_INTVAL;
- 	val |= FIELD_PREP(MT_BEACON_TIME_CFG_INTVAL, interval << 4) |
- 		MT_BEACON_TIME_CFG_TIMER_EN |
--		MT_BEACON_TIME_CFG_SYNC_MODE |
-+		FIELD_PREP(MT_BEACON_TIME_CFG_SYNC_MODE, 1) |
- 		MT_BEACON_TIME_CFG_TBTT_EN;
-+
-+	mt7601u_wr(dev, MT_BEACON_TIME_CFG, val);
- }
+v1: https://lore.kernel.org/all/20261014005553.71803-1-nikitash.mariiaw@gmail.com/
+
+I am shepherding this patch from Bill Wendling's original strlcat()
+removal series:
+https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
+
+The initial implementation was developed with the assistance of
+Google's CodeMender agent.
+
+ .../broadcom/brcm80211/brcmfmac/firmware.c    | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+index a2ee7b43aa21..bf2330abe79d 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+@@ -850,22 +850,9 @@ brcmf_fw_alloc_request(u32 chip, u32 chiprev,
+ 	fwreq->n_items = n_fwnames;
  
- static void mt7601u_check_mac_err(struct mt7601u_dev *dev)
+ 	for (j = 0; j < n_fwnames; j++) {
+-		fwreq->items[j].path = fwnames[j].path;
+-		fwnames[j].path[0] = '\0';
+-		/* check if firmware path is provided by module parameter */
+-		if (brcmf_mp_global.firmware_path[0] != '\0') {
+-			strscpy(fwnames[j].path, mp_path,
+-				BRCMF_FW_NAME_LEN);
+-
+-			if (end != '/') {
+-				strlcat(fwnames[j].path, "/",
+-					BRCMF_FW_NAME_LEN);
+-			}
+-		}
+-		strlcat(fwnames[j].path, mapping_table[i].fw_base,
+-			BRCMF_FW_NAME_LEN);
+-		strlcat(fwnames[j].path, fwnames[j].extension,
+-			BRCMF_FW_NAME_LEN);
++		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
++			 (mp_path_len && end != '/') ? "/" : "",
++			 mapping_table[i].fw_base, fwnames[j].extension);
+ 		fwreq->items[j].path = fwnames[j].path;
+ 	}
+ 
 
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 -- 
-2.56.1
-
+2.43.0
 
