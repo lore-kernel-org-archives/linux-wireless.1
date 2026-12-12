@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.67.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091121;
-	b=a0ZWTdp6RoYGAV2pMwrgusOJqTxwJFNQSURjEtEC3l166QWCeFUnAviHfvniVpVcU5B5
-	 NB2MYxUEY2oAhbfI2GgpcK/HnRWXF5CJ6h9R5oqisZcBcIXPWnDgj21ZxQju0z//hO4ad
-	 j+0tE6QpWo0vk+EeBH3SqeAj/2T8CujRfSoRo3d4JY7Gn03at30C9c+Y0wDN01avpX3CB
-	 X0eX8jlC7olv7VunGchOp7xvHL4NLwZ62ksn2zr9R9czKnlHgK0tSY4m26b0NEOVycbhG
-	 BNUpJQ30jIRjvUh1vF26m+FBECcmz/jcNuqX2yrTQezO0F0+z8f70+FciEo/mq0RRPQ==
+	t=1797092620;
+	b=h2kWxC8qHV8sYYaJy2D5oi2nurEuumgLFFTYuBpvkI8GLcD7yEnJMS5Xu71GTNfw5s4a
+	 vCWHO5frZZ22EvKSP9rNM4QRX6e7g7gbJWyJauGc+DXWVGCV6nxmng4mcynWb8klSb/mf
+	 bbdK95iX4tuvSmhLdyx6LkzwSV/xfWu4Mp9S8hEAphrTdNcCURKrfsJq45CqobsV4AdiB
+	 zhADA52pOJr/JmZuUfZDiNYUnKh6rCSoiCHQNTCbuXXNlrCxll9bAygVPHDqMWZG+8j00
+	 cTPz+VtT6GcwcxhOj54AZHUjKzCdr5SiB8e+ZYv3JLjLOnLJIvrX/86G8v6MaJZ+Vng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091121;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=+eSh3iNyrlbh307a38XiblUx3IGAHurtnP7ATefGhPw=;
-	b=wChBJGS/DolWffBo448LIAM3JSCm0QuMEomgo2H8cSj+7zZx6eFdP/ciOQyPgJBUqVVt
-	 RJ3+19lDIftMLDb8iKhmjHbc2OzFYNkEpx0xcFm3tbTsYgG40KNvvaWJUUGbQ40qWscLu
-	 o2SFtzn/O11duqFbiH0cJDrMs/V2QHx7bAfBAUmayvLEUTUsH39t1iuhSYQcvE7ZE+4NN
-	 2q2kUKHp8qJAluwW8Q/PRq9hARawJ/dA7FCZ082mdU3zJp8CAYjNPMT4F8/YePFYbQJGk
-	 1QSao0AJkdec14j8WPeNaL1bOdOp+cVCAP/BviXfHOjcHcM62ciBEioSY6yY+qn7KYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797092620;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Date:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-JNJ;
+	bh=qF2bvMNNg2yFKpk+1mu1eVxJFdLa9oHlQReuvszC6Fs=;
+	b=jE+mOmOMUvba4pdnxKTWcp+gUUeS/UWW7ObFujhbY/TZTwQJE4F85qtvlMkEjhhuOH7m
+	 m9vPYaOyTWDq/M1ozy+lJAG2jyPX1I4f0KkjfBm1YPtNvVwDDEWlKJbELnns7P8E5cfMV
+	 xMKs9M//mo1bN385fsvFZhnv6+PQ/vydWkb1XKrJ/AnnO+08LlOINCH0e4bI1vWJSDaVI
+	 mmVocNvpVe8RM35t+punAZdo0deujtxAEfWF1OwwvwukYn4f1aoi2qTWCa5IFWXpTKuR/
+	 Wm+H7mJ0Lcv/viFZX+VkFZS7qEDw0DilgJtD5+ttSmeNcibu9+GuQXePDmRZR3pj9gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=RzYtkb9b;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	dmarc=pass header.from=jaumeteruel.com;
+	spf=pass smtp.mailfrom=jaumeteruel.com;
+	dkim=pass header.d=jaumeteruel.com header.i=@jaumeteruel.com header.a=rsa-sha256 header.s=sig1 header.b=NlLyDb3R;
+	arc=none smtp.remote-ip=57.103.67.57
+Received: from outbound.pv.icloud.com (pv-2006d-snip4-4.eps.apple.com [57.103.67.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31CB5606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 15:58:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31CB5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5ECB606A31A
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 16:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5ECB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jaumeteruel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaumeteruel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=RzYtkb9b
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description; bh=+eSh3iNyrlbh307a38XiblUx3IGAHurtnP7ATefGhPw=; b=RzYtk
-	b9bMc/p8xLY+EDa0WDlAlmsksvKFExQZSFnS4Y4LKAJUmCNm+YbPpgpmb8xV5WagySd0k1MuVFR2g
-	7/kUo4SMlNNtLYKXcTTzvdueYFfqhOoaiwgWANGbvNdum3PADgxpAaUCWPix+6liry5w0DPmJZbV7
-	mrliHhDUsBxSlcUxJTw9RI9GXctdnvQipLjlaRbAWXXPVjX/6h/A0pr5WcQm5AArKtDacfQbkrnAm
-	B1WKFMXdEQ4GXdIOniJfEqYdLY7TT4lGkiirf0vv02FQhwjZbnmgrN/LZ55geS5OvX4GK6KR0C4Dg
-	IwuRcKj8Cxx55p2absxdNl4aPTptQ==;
-Received: from sslproxy03.your-server.de ([88.198.220.132])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xcPUW-000M1S-0q;
-	Sat, 12 Dec 2026 16:58:32 +0100
-Received: from [192.168.0.32] (helo=mail.your-server.de)
-	by sslproxy03.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xcPUV-0005HH-3B;
-	Sat, 12 Dec 2026 16:58:31 +0100
-Date: Sat, 12 Dec 2026 16:58:31 +0100
-Message-ID: <20261212165831.Horde.FKoglxajg9ajXfiRPSAkfQk@mail.your-server.de>
-From: martin@rfdeck.de
-To: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Cc: noliox <noliox@proton.me>, linux-wireless@vger.kernel.org,
- pkshih@realtek.com
-Subject: Re: rtw88: RTL8822BU (2357:0138) in USB3 mode: chip rewrites
- REG_LED_CFG bits under load, throughput drops 3-7x
-References: <D04iKGmP_mh7nZPpMULYtCQzmTqJ9dNsOeqAapYYpI9SZvcMUUm0V59DFeN6uz-ubdC5-1zxxyJWxW1shs6uClIvs07N_tQ5vgkRNg8o3Sk=@proton.me>
- <0b2383fe-a9cd-4997-a6f3-1e5530a56fcf@gmail.com>
-In-Reply-To: <0b2383fe-a9cd-4997-a6f3-1e5530a56fcf@gmail.com>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	dkim=pass (2048-bit key, unprotected) header.d=jaumeteruel.com header.i=@jaumeteruel.com header.a=rsa-sha256 header.s=sig1 header.b=NlLyDb3R
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-11 (Postfix) with ESMTPS id 71FFF1800576;
+	Sat, 12 Dec 2026 16:23:31 +0000 (UTC)
+X-ICL-RepId: 01a26b11-14d4-7f10-890f-9748474c1089
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaumeteruel.com; s=sig1; t=1797092614; x=1828628614; bh=qF2bvMNNg2yFKpk+1mu1eVxJFdLa9oHlQReuvszC6Fs=; h=From:To:Subject:Message-ID:MIME-Version:Date:Content-Type:x-icloud-hme; b=NlLyDb3RzoPJetI95+PJqTHVON4d92SRO6SXAxf2r31m4m/r1gem05G4iosxtOUHog5/0nY6gmBtCjOW3qDPEN/xps5tAb5AGNlJFbBT4Lz3MrAdps8AcRTdpFmactsE897rXZbnSQg+U1gxdBIL/hsb4UFf9C/EaoliN5tLmn5KSTdUv9QTbnJH2UFy3IKZvD9Wyuwi++lvWz/AXG9u731fqZWXbVAVgugGtV04C1KECMfIWP6ryZDsKCKVyGpcudUnSKIo76M4uM+v7mm/3C1RiluyIwrxRDrb6dRmrWuHAQRzj/kRCqvI1/2HqXpTHcOdXLQZwxz2YMkGYX0pMQ==
+mail-alias-created-date: 1630005967825
+Received: from [127.0.0.1] (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-100-percent-11 (Postfix) with ESMTPSA id E203F1804803;
+	Sat, 12 Dec 2026 16:23:28 +0000 (UTC)
+From: "Jaume Teruel" <jaume@jaumeteruel.com>
+To: adisveletanlic@proton.me
+Cc: johannes@sipsolutions.net, linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, stable@vger.kernel.org
+Subject: Re: [PATCH wireless] wifi: iwlwifi: mvm: fix self-deadlock in
+ WoWLAN key programming
+Message-ID: <hylki-VTpibSnwJgR9Mdq1Yy@jaumeteruel.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -76,60 +59,82 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28209/Sat Dec 12 07:27:29 2026)
+Date: Sat, 12 Dec 2026 16:23:26 +0000
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDA2NSBTYWx0ZWRfXwGZ8nOLkuUCy
+ kvL6ysEG1DAIWUw3GTgejYiZthaRDFBJU0JFNPcHYOzjBcall9nbKQOGCRxbBEdTjU+RGCNjrjD
+ MnvDgPIzQHxCz8+MWyijWo/tB5EA6dIX0lnfHVZ+XuWIQ+LWNWTYOQkZExVD0yN/9vUqudOm3Ti
+ 8NvuNyb/c6puRoPPHnHfVxJeSSUVTb098c1bkmOuclkl0fgX8BCSyfM75UHdhFIyJBQKFioCp+6
+ vWg5QI8BOBHMctPahifTrUuCBBEej9H6R2wisxWhY3pGPShS4QmErmDLBWecUf9tutH+PtMsW/0
+ g8yT931eXkbGHFPfAtuqHYc0jt7g3HTMNE3jfDTNspKd8JxnE/x8Pg7sEyoOIU=
+X-Proofpoint-ORIG-GUID: mqRZ3_Tod-5n2bDonWrI7cOU1ltwTBD7
+X-Authority-Info-Out: v=2.4 cv=ANlVMUku c=1 sm=1 tr=0 ts=6b1d7504
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22 a=LARLWQ_3gZdgqLtsqUzo:22
+ a=n9WyvEjyoGh_mO5Rr4sA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDA2NSBTYWx0ZWRfX5Cg9rpcUkXWV
+ 7dRLB9PmwBw9FnA1rnbpb8EqlX4DaoRL1FvvJXWxjQSj6IxhuQoNKvYO3f1bidnp/2A6rgljCeg
+ tFvXMLmhOCfwIO4bR25YF4V3FWnss/U=
+X-Proofpoint-GUID: mqRZ3_Tod-5n2bDonWrI7cOU1ltwTBD7
+X-JNJ: AAAAAAABKmokHvjDFEts/dE+QnOFJ0x7lDYoUuLHh6eGwA1PHYpnZaoaODpDrxkyJBVEtZ
+ Pco0nbwTqIWLYWo9FoFWmzepGVABTfo/zT5lErXscpNIqjv/ykwixneaMjrFKP+lkegQ0O
+ uaHAdsYWkNm3lRkU1Kv+iylPj4rwcp7+921fnbna4kohCbFJvQhI2vENBh8Aion3aFczPL
+ qlX/JjSvjUbxvZ5QS/gf4DuyZ09p3PyTa0hUSFA02d/AQNYeh1Ng8DaW9vjuclp1dIUez+
+ aqxPzg3qqVcrmy2B3C3J6UPvM6cizeHd2hGrKPFLG4JnDtevFp5uw6UOlkrSZ/X16lMk2V
+ dkfHH2k9+AZbCdpV8L1Xsjfq1xu40DFf4SVskhLm2I0ln7pMJdW4pMf9gnzPzkPuR+fj0N
+ SBKGgJfoXqWjm6WvT01YdB6OMat/blKci511ehoieM9zQKZiTNu4WiwjVdONa+exeTEcnX
+ GEh1hpvRUHbDY07NkmW0AoYVTAe8FOQeWRQ2ozoalKoD7LN/fvacMwzHSlH4djmRT1mmgv
+ X/Sh/3SwonxPH4s1EWwEVBhoOPGnH7ri3IVWaHlZLZCI2j3H3Lrias9388WvoiqBmRLWPF
+ rI2T5P2Dya1alXdkfrrArvH+ZGnfxzS22VEcpSAgrGe2g8l4V3cJ+Da9sutPXNVzFivFUB
+ zaQfIgOa8mAUsdmFoRONIQgCC27me/PLryCHDbdG4ZEooaumlfJigy7Z3spRYn0MEhBRba
+ ZUiReWLY9SD5AXnhvcj2VE+igXHDboUcpwijhoz4b1YaSdpZ3Qb0rmYMr6o++dIuh+9/vt
+ ceFaws3QE26/vncNqqbrf8/gUT2PNM+rrcb0a93oE17nvvQ5qzo/EsKL1lZILxjC18JWMZ
+ +WzPlwQOkoN4qk6AqT6bfWPJTTvTMI2QKQfjf8bCph8RxdR2NqAffMFousT3NlX1orMyoH
+ 2cvrfsgty7VDDSwBcunq+LSnXHVE8qFs4uBiOm1XTXCWlZsrjUPR2c1yOdByTol9b7hRAK
+ AOlUFwvDKKswK52f237Fu94v8Al3Lc5PBxlldbFECt+z6huWSGBRWgFMH/mxx4BwAd/I4V
+ /V8RBtMsR9Rev7w/s6FXH26avx0iG5f+7oYpwsXEKFdIoqZJkyvj9rX4JlZjeamkaqt322
+ je43vYyAM1GRgloiY3mxKujlSxNdINGHm3qt2KX4AsWUK3T6TvRAO5FKgnbaXUsbp6wkqX
+ M7VhHaB+3RhhRqNLFr8anoMKq0Iz36GjK2O/
 
-On 12/12/2026 01:23, Bitterblue Smith wrote:
-> It's possible the only problem is that register reads sometimes return
-> wrong values, and then the driver writes them back and makes them
-> permanent.
+Hi Adis,
 
-We reproduced the 0x4c state here, on another adapter of the same model,
-and the data fit that.
+I came across your patch while troubleshooting what appears to be the=20
+same WoWLAN issue on my desktop.
 
-Setup: RTL8812BU, TP-Link 2357:0138, rtw88_8822bu, firmware 27.2.0,
-kernel 7.0.0-44 (Ubuntu 24.04 HWE), Intel xHCI, 5000M. Registers were
-read through debugfs read_reg only, never written.
+My setup:
 
-1. Monitor mode, Kismet hopping over 90 channels on 2.4 and 5 GHz (many
-    band switches), 2 x 60 min, 0x4c read every 10 s: only 0x01208282 and
-    0x01288282 (bit 19 toggling). None of bits 31/29/28/26 was ever set.
+- Arch Linux, kernel 7.3.8-zen1-1-zen
+- Intel AC 3168NGW (8086:24fb)
+- Firmware 29.0bd893f3.0 (3168-29.ucode)
+- ASRock B550M-ITX/ac, Ryzen 7 5700X3D
 
-2. Station on a VHT80 AP on channel 36, TCP iperf3 alternating 60 s down
-    and 60 s up, about 280-295 Mbit/s, 0x4c read every 2 s:
-    - After about 4 minutes of load, during an upload, 0x4c went from
-      0x01288282/0x01208282 to 0xb4008182: the same bits 31, 29, 28 and 26
-      as in noliox's report, and byte 1 0x82 -> 0x81, as in his
-      0xb40d8182.
-    - This happened without any scan or band switch; the interface was on
-      channel 36 the whole time.
-    - From then on it never returned to a normal value (about 500 reads
-      over 16 minutes). Bits 19 and 24 kept toggling as before, so the
-      driver still did its read-modify-write on these bytes, but the four
-      bits stayed set.
-    - Throughput did not drop: 274-280 down and 287-295 Mbit/s up, the
-      same as before. No rtw88 or USB messages in the kernel log.
+Enabling WoWLAN (magic packet) consistently causes the system to hang=20
+during suspend, requiring a forced shutdown. With WoWLAN disabled,=20
+suspend and resume work fine.
 
-3. After that:
-    - The next "ip link set up" failed twice with "error beacon valid",
-      "failed to download rsvd page" and "failed to download firmware".
-      0x4c was then 0xb1088182 (bit 26 cleared).
-    - After modprobe -r / modprobe (with "reset SuperSpeed USB device")
-      the interface came up. Bits 31/29/28 were still set; only bit 26
-      is cleared by rtw_mac_pre_system_cfg(). They survived the module
-      reload and the USB reset. We could not power-cycle the adapter.
-    - We saw the firmware download failure only this once and cannot say
-      whether it is related.
-    - With 0xb1008182, monitor mode received normally.
+I've tried both deep and s2idle, disabling Wi-Fi power saving, ASPM and=20
+D3cold, and changing the iwlmvm power scheme, without success.
 
-So with firmware 27.2.0 and kernel 7.0 we see the register change but
-not the throughput drop. A value that is set once and then stays, while
-the bits the driver itself changes keep changing, fits a single wrong
-read written back. Band switching in monitor mode did not trigger it
-here; load in station mode did.
+I also reproduced the hang with pm_test=3Ddevices and pm_async=3D0. The=20
+system gets stuck at:
 
-We can repeat this with more register reads around the change, if that
-helps.
+ieee80211 phy0: PM: calling wiphy_suspend [cfg80211], parent:=20
+0000:05:00.0
 
-Martin
+Magic SysRq shows a blocked cfg80211_wiphy_work task waiting in=20
+__mutex_lock.
+
+Does this look like the same deadlock your patch addresses? Is the=20
+patch still awaiting review?
+
+I'd be happy to test it on my machine, including remote wake-up with=20
+magic packets. Is there a way to apply it to my current Zen kernel=20
+without rebuilding the entire kernel?
+
+Thanks for your work!
+
+Best regards,
+Jaume
 
