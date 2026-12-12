@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797051344;
-	b=QRRhxy93MaTtXEgkgcpxwJs0rVCou5ZSBqwWLjN90rQ7iqPnO+hpOXnTgLeuJKrhtSi6
-	 jjScTDGFTdss3U8knHkkdlj0RhxXcg65B+R8jUEjWlbWspJF/16eAGutte53HxBpdLSLZ
-	 HHCcyFunyMvVmMf26/l3qdELuli/czsEjX6Q+N8Er8VEP0tMJRcPYxVnzdwos79v1o1gV
-	 VvCgUSpZ4dAGShEj2QZUex5IX0rhXIyJohU9cUwXGp/Oism25cE7mdilrFDFUXpAT8Lim
-	 yEOc5VouE4Ouq+Quvr8bGASII0R149UYY4hbaoZQSIiaoS2WCriuVpIeLxEmuRS0QyA==
+	t=1797051350;
+	b=YyZcWEAfPRv7ETpn3ipE7N41SlDLN0+YovBr8PQRb5eYRHn2YX1/0kCedYjLRDZZp4Jt
+	 H45oGMVTQF+0+HlXOWjraU5isC9u+Uifas8yipMaqv3eImgd34jKNp/btCIhebD79k0NG
+	 gPrxhDZiPVYRYhFT79vg48PMQ3nxyukH+/729CsuXaL4BxW94qkpdo08bVwuDjBO8JDil
+	 UmOHUqcTVmYZgLRq2XcGGX1AHQEQYNDaZZjxLMZPKZ7QzNpapKGElvD1ReuFz90nG+wOS
+	 uym8XtIShFRn3NZcdrAJxF7t3GhVcXqW/O1YjTe3cBb89XLXWSgwYGa39XvnVX0zDWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797051344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797051350;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
-	b=gratGK1ZA2gTijf///MxnSVzUqlnRFTYg2cWH2YuhAiw4DkznGeilcSMgZGH8Q23KMM8
-	 8LwvOJCehOc8zvrp5RVtm8wLFgoSTmGNVYVNvfRd0sllwUWHlQWUIZhsAeAZ7GBAQpxUr
-	 3PGS1e5EjlzAcmjSbqwZOSRpAFBglX6K0qAJ5snD/g8o8lgZmfBf+wX8rzvm50AGwU0tW
-	 miy6bjmjorjbo8C+necio0BafgSERE+KvHI6T7Hv/MqKh5vMFyhlrQWgOYhXTGdLgaK97
-	 lMvQe3oSFUshpi+GddW0RPa47H+Cx/lVSulVG6458YA130+CEXCvZ8mDu+rRjAlEBtA==
+	bh=diASjjddd9tt0e9/29PYAcrUOI1u3XMT84OjUpPH3kA=;
+	b=di5oB+6yaF8ohvvotRHg0dvShbnldooIOUgk3OHOCbLvoHz8KGlKv0656dJl34r0LVTU
+	 OCsSUndlAqnEs30+asI68I1D7SOl4nFujDvATS4Y8qz1hPBlNGMkkFMTl3vjye3MXvNKY
+	 vcosQSJAh3KMH/y7JgQNbVwYPeDKTKyzlKm9C0Ub44tOIKNJpMPQ/rDokmG+iB6LUBBq5
+	 T7QjFHzd3XlmR/k1Hf/Ebm5NVn7m3onIBi6QmlORhF2G809WVkdhLEaVqsTFKubXaNep4
+	 wkSRTxeVLDPjgD1+TmS0/wwjXtnsPxEVfHqNbYSRXQf4g3++u8Z9JzF6wGMkHA+OkRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nu54F3qh;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nWXO5ELx;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886DC606A335
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 04:55:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886DC606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0916606A68C
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 04:55:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0916606A68C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nu54F3qh
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f04bea9a93so14370165ad.3
-        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 20:55:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nWXO5ELx
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f03eeda984so9224605ad.2
+        for <linux-wireless@vger.kernel.org>; Fri, 11 Dec 2026 20:55:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797051344; x=1797656144; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797051349; x=1797656149; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
-        b=Nu54F3qhYNlnUgZRB1OR08UqNpSxwU9AB+yvWcU0HBtbbQhuVla8RerNgtbtZm3SPs
-         noUSlXC9fkioBE/H7f9upSxsZg4iUOdPaI1m/qn18OflR97Sfeuk48drfHBLJ4t+Ph0V
-         GuxJFWVxF720dF5HQJSdei+Z2uOUHtJy2OVIN67Ht52gLNlhr2XV7Wrq+5bRhEihlYCU
-         eWs2Bwqgkt51EI6p3FLNcEiQZlOGMCkrS0s9d02ZiIPVc0EIOzaueb1aEYp4nPFuHnvf
-         2l+FRMYgUs9IENU/o6ph1RBMu+03QjNxu68/eZEC/ns0n+AHmI9tgPOcTREBHShzOg26
-         NPsQ==
+        bh=diASjjddd9tt0e9/29PYAcrUOI1u3XMT84OjUpPH3kA=;
+        b=nWXO5ELxiN+VGD3NoFFCimPxkNPnKnV5aFHsIm4JbD0roABVr7BPt6sN1s32hIsxWy
+         Oh/dj+pq8dV9QXhinUQ5A3eHjCWKROOjELm4unuVPX+S0gbTIdmnFWrXDANuZwdw5kmq
+         3IO65GBSjEBVmwwKN0AyHV3mSGn2/i+4kiZYllQbApOOWoKmCBxT3wzpaJSzEAhlHhkr
+         wRRg4noEOr9xmvIE6tca5NgJT4KPDZCY7NcmbWy8dJuYSNPLk1DTqgO0ZpbsMkHTxzBA
+         MohwaePcryYbmSsvvrxNTaWkVdSyBi2C18//LFcyINHR59p/y0yMP04eM1IChPam6c//
+         u/hQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797051344; x=1797656144;
+        d=1e100.net; s=20260707; t=1797051349; x=1797656149;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1/c++dTDoVM/upvX6DXYJu3VxDkZDSvHiXPKEG+1ikg=;
-        b=ByYbN//71+IkLmbYSAcN4sr81zWwMDs7dUBz0mxfoW76cmJYgDpVtZGuivPymI5dIo
-         e/c05Kp0UgVULfx6uX7x6omFOrhyXAhyoYwpHQ6rfvTm3cBEMZVR1adHmTVQq7VoUvuR
-         eqa9Igp8qYimIe7uWsCtJxCQY6Kfo+1hTP6FaI2nHWY59R/RZd4TJrHDis2GVvyjDPvX
-         Bm19VFBhHy0lZglnJJ7LBgIc18cSLObSwZHb0zsIVBB+VRAIEeNjzSksmJsenzSeqcv0
-         9nl6cI14BGE8rGItutwSa9Cxh8ydftGo1hNlksB34ThBf/ecro2fH2zWGfc2ZL20BwaT
-         Dj2w==
-X-Forwarded-Encrypted: i=1; AL+hErHlavNQ3DKqfxl0NxjLgD7xiicCy1TGOmoo6u179o0Pn4td8jU8IrNzbdRn5YuxCUeZwQ79/FlO9DqRgg2QQA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAtoTuhkQ1N95yCKkhBh6oC/56oGnUH/tlI5PAK0NVKA1DJ/gS
-	brnhhtLj53GbVx2kdWU9k7LR4S0Mmv2Z06ZHRnNOGFPNanHeW/erYaiK
-X-Gm-Gg: AZFdTZf+IxrDgzeQHPTTS1yGyDMMnWj0IhyShhQk2SZ+8YrAaVov1vzeaBINkp3tTxD
-	sIYdsB/D2pexswUa5uvOo5X+P6Y4jVShGF9pvrvPr+OkUpslazGDIiEv5cyPrtDqXrL5Da65Y29
-	C7EFElhu4xrUXiDJN1gDLBbDHQMsJwj34i+7zRuIKrBif1n68L0wwGpJguZ7yCUVz+UjTYRk3ln
-	HMw2Rqcpt0m8afpK4M/b4xIsbD23zB9h6Vf6fSlkBRXv5y6Hf5wC3JpluINHeAQOe+vkjcXN9WL
-	+GI7PHV7WzF6iFUDubkysYper6+lIG0eGc4hiGejmBVlddBqAQA1vG/M//wqzuFL6TXBIntfbnL
-	dgMt1oKRa5yYJwLKRDq3pGNKVkUuqNYwdhltkPBugrpYGGwa0A7mH7649df7wJS4qVg0FBwj/Yn
-	co7L4lGLBRDu3ykHW1FjxuZfLGFCEgacgVmsRko/T8BqHNY0VzAT+fdElxQjHjsgi5MNy2RyBON
-	U6BgSGABHMm3c9ixlBUK7TNILKTkdDqu22xh5CgMxumstKt5cnvggS2tup1XzTWV1UbxNbW2jgT
-	z09vXM2b5N9eIC/Ei1JFPFHeHJlNY+Svp7vPEChQ8cT4HeFi+QOVAI/00G1FwyiPqIV03PFwjCT
-	tuFPb00bVE0giHePKXRa/6204wWUaOhGt7DgL+Rbat6ekevzRF8EAdFjEPVBcS6+2G/EqyZCWJU
-	QLbSSBLO4AZO0MIj7LxJDUiahJ/ZqGL01WN61i0SRRpZWicqJLXuFmbqKjKTo=
-X-Received: by 2002:a17:903:18e:b0:2ea:e084:332a with SMTP id d9443c01a7336-2f47ba0da36mr47894035ad.56.1797051343812;
-        Fri, 11 Dec 2026 20:55:43 -0800 (PST)
+        bh=diASjjddd9tt0e9/29PYAcrUOI1u3XMT84OjUpPH3kA=;
+        b=R0UYeeE2RfwTx7G+bm9EDPptcpDQmIESKcLm5KEE6eC5shQZJ2iGLGgnqkgSRYTx32
+         cDoj24irXkXJaPxrYDcUjIbCzIaBorSyBOFr2IIwfnQ20QNazesFtt8l0PyR80mtpOZH
+         +aHgiT8m3rNdfBqzgeASxtH3b9v2vNGtLGlTchM+Ll4Gyp++l1uz3F/sNO0kSnPLKc3q
+         JumKW2kBDVGQHVojj9nQ9TglkEbh3IaTA334C0kkDW2TkbUA9BQatY2GlPOf7GLuDJ8c
+         tEX48BxxXAtutXXWAMm2T775m+zbi7aICsT6yciTdWJqpJV8HHGY9CFOX1NOnTmYOCUJ
+         i8ig==
+X-Forwarded-Encrypted: i=1; AL+hErF3ckxmaNRhM0oBZZuWonst9s//wsfvSRnmURjIR9XpLVGUGxpaPZb2YzLMYhVbmAXKYKcKb+7BnFPAiXIuqQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8Al+js2k7xbPvmUgBkjzDv/wROnEnOe1RJsZHtus5DVs1kyNf
+	Wky0MTahzbF4VgUghRq0jpWaqEynk/wzgEnmFiuB7Me7C+ci0bqSBIBw
+X-Gm-Gg: AZFdTZfcB9hrqdbuU3e5BLDv70q5poMuWqsFVUsv1vR9nIJd0DKXjq9VmzFEqteJQos
+	MRf6ioYUWb+MFdnl5xaTx5fhS4huTGaNkg3aNvJFfqc7aNhC9LKb8B0TrjaxhybV2wuFsmuikJw
+	gsk89H0sNrsFffJWLdNqZHKNCdS4GiNWoJFFanYeQ/RpLvCUYmkM32QiUzGMVOiTuHZduphGBqa
+	48ppp4T3HeFlsEStpOFdSR6yLCURdXmshGSNh8DHRSL9ncA587n8jjUqgoasCn5Ybw8m7MYxwBQ
+	0O4mOz+dfvpnpToGcO7aXRrs/b8PGcfVWC1sTE2LzmJuZwnsIfhXqt20fofLnkXUhvvb0ugRe0K
+	99sEGcw94MnKY7PEEMvOuSkRSbP/nrdm7CsPVl/Lqorz9C6FURnL+zowlqTdHeiss4IWWMUsbBq
+	f0y7lbSTXPd30WSAefcNUj6kBqMp/NCHW5hEcqTPIriGwY80ijXPdW5ZDhWA8WyTzBJunIOPkOC
+	bn5O5q3xv/h2tg3BTt1shM6GWSHWX1nKyZS3Zc66IEl2yuVL2tvBzDLTZbP/qWrA95Pjv3zvqq0
+	R+hLME0Fy8APrNlQvNzUslmNPHbPY9rf+NmjvVzmhPxWDPf9aCs/xhOL9MLF+TYxZy5JpRpczBx
+	vgXWA1/bJrBPApd8EJX96nhsmQbDOY/jkP+ryXZ1TaI7Y7d1VRvueF9CLLfHrJ7tj+miGhlc0pZ
+	uvyJq//OsRENKOpDhY2IVBDPRxYDeGM2yqRyV9YuIBwRTdiIbJ32og7/sWhNE=
+X-Received: by 2002:a17:903:3890:b0:2f4:659:860c with SMTP id d9443c01a7336-2f4a92993f7mr101715ad.12.1797051349189;
+        Fri, 11 Dec 2026 20:55:49 -0800 (PST)
 Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.42
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d9a364dsm31399105ad.49.2026.12.11.20.55.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 20:55:43 -0800 (PST)
+        Fri, 11 Dec 2026 20:55:48 -0800 (PST)
 From: Rosen Penev <rosenp@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
@@ -94,9 +94,9 @@ Cc: Shayne Chen <shayne.chen@mediatek.com>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76-fixes v3 06/10] wifi: mt76: mt76x2u: don't wait for TX pages when draining RX in mac_stop
-Date: Fri, 11 Dec 2026 20:55:23 -0800
-Message-ID: <20261212045527.1437149-7-rosenp@gmail.com>
+Subject: [PATCH mt76-fixes v3 10/10] wifi: mt76: mt76x02: do not send a CCMP PN of 0
+Date: Fri, 11 Dec 2026 20:55:27 -0800
+Message-ID: <20261212045527.1437149-11-rosenp@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212045527.1437149-1-rosenp@gmail.com>
 References: <20261212045527.1437149-1-rosenp@gmail.com>
@@ -111,58 +111,46 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mt76x2u_mac_stop() disables TX and RX and then waits for the RX page
-counts to clear, reading 0x0430, 0x0a30 and 0x0a34 every 50 ms for up to
-200 rounds. It checks every bit of 0x0a30 and 0x0a34, but the TX page
-counts checked just above live there too (0x0a30 bits 7:0, 0x0a34 bits
-31:24 and 15:8, as in the vendor driver). TX is already disabled at this
-point, so TX pages still queued never drain, and the loop then always
-runs to its limit: 10 seconds with the MAC stopped. A reporter's
-MT7612U read 0x0a30 = 0x37 throughout, and stalled for about 14 seconds
-after every off-channel scan, as the channel calibration that follows a
-scan calls mt76x2u_mac_stop().
+mt76x02_mac_wcid_set_key() seeds the WCID's hardware IV with the key's
+tx_pn, which is 0 for a new key. The hardware sends the IV it holds and
+increments it afterwards, so the first frame encrypted in hardware with
+a new key carries PN 0. A PN starts at 1, and a receiver that checks it
+drops PN 0 as a replay: mac80211 counts it as RX_DROP_U_REPLAY. The
+first unicast frame from an MT7612U AP after each association is lost,
+usually an ARP reply or the frame that answers one, and the station
+waits a second for the ARP retry. The software IV path takes
+atomic64_inc_return() and starts at 1 already.
 
-Leave the TX counts out of the RX check. Also poll every 1-2 ms instead
-of every 50 ms: the loop still needs 11 clean reads before it gives up
-waiting, which took at least 550 ms even when nothing was queued, and
-the limit drops to well under a second if a count never clears.
+Seed the hardware with the PN after tx_pn. A restart, which reads the
+hardware IV back into tx_pn first, now skips one PN.
 
-On an MT7612U whose counts clear, mt76x2u_mac_stop() now takes 250-290
-ms instead of 715 ms. That card never left TX pages behind, so the
-masking was not tested against a stuck count.
+Tested with an MT7612U (mt76x2u) AP and a BCM4331 station, WPA2-PSK on
+channel 36: the first ping after association was lost or a second late
+in 8 of 8 reconnects before and answered at once in 6 of 6 after, and
+the AP's first unicast CCMP frame carries PN 1. WPA2, PMF, SAE and PTK
+and GTK rekeys pass with the MT7612U as AP and as station.
 
 Fixes: ee676cd5017c ("mt76: add driver code for MT76x2u based devices")
-Link: https://github.com/openwrt/mt76/issues/1144
+Fixes: 7bc04215a66b ("mt76: add driver code for MT76x2e")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt76x02_mac.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
-index d0cb511ac6a2..740af3a1a834 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76x2/usb_mac.c
-@@ -147,14 +147,16 @@ int mt76x2u_mac_stop(struct mt76x02_dev *dev)
- 		mt76_clear(dev, MT_BBP(CORE, 4), BIT(0));
- 	}
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
+index de6c7be49ef1..63210b4f2f63 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76x02_mac.c
+@@ -123,7 +123,8 @@ int mt76x02_mac_wcid_set_key(struct mt76x02_dev *dev, u8 idx,
+ 		mt76_rmw_field(dev, MT_WCID_ATTR(idx), MT_WCID_ATTR_PAIRWISE,
+ 			       !!(key->flags & IEEE80211_KEY_FLAG_PAIRWISE));
  
--	/* page count on RxQ */
-+	/* page count on RxQ, without the TxQ counts checked above: TX is
-+	 * disabled by now, so TX pages left in the queue never drain.
-+	 */
- 	for (i = 0; i < 200; i++) {
- 		if (!(mt76_rr(dev, 0x0430) & 0x00ff0000) &&
--		    !(mt76_rr(dev, 0x0a30) & 0xffffffff) &&
--		    !(mt76_rr(dev, 0x0a34) & 0xffffffff) &&
-+		    !(mt76_rr(dev, 0x0a30) & 0xffffff00) &&
-+		    !(mt76_rr(dev, 0x0a34) & 0x00ff00ff) &&
- 		    ++count > 10)
- 			break;
--		msleep(50);
-+		usleep_range(1000, 2000);
- 	}
+-		pn = atomic64_read(&key->tx_pn);
++		/* The hardware sends the IV it holds and then increments it */
++		pn = atomic64_read(&key->tx_pn) + 1;
  
- 	if (!mt76_poll(dev, MT_MAC_STATUS, MT_MAC_STATUS_RX, 0, 2000))
+ 		iv_data[3] = key->keyidx << 6;
+ 		if (cipher >= MT76X02_CIPHER_TKIP) {
 -- 
 2.56.1
 
