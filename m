@@ -1,93 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797086376;
-	b=wU2l8R+XKrb5Bh8QWNXAEjBB5VBr0D2DbazyXbTLGtpOCEBMNqQmYD87f1wPQ/lBLl9F
-	 79rkDnPyEza+RrWd+tiRGTUpaOsX+Ra/GwfVwOILmigcWCeBG89Z8ABpMzz+LqdYKg8F7
-	 C5JWpIXAQd1yU8nJTKFZSrG7j4TIuBqEYXTA4Y0B1+fOe9QOg/1h3UMbpsVCWFr11MvQK
-	 dDxBTl+g+eDeVBuETD6Wzmm5ex7O1otF121n94730zjNsw+/sy0kbVhk0G2hwivJikhTY
-	 iXxJgwqQcww9QG6TOnI3Yv+/Rne6mXLpvJA8LAzmCX5Zt8cnUsaeYM/gcoxeWfQTwOA==
+	t=1797087794;
+	b=CxJjfWq1QHqX+GDFH7cweKKAKG2q4rWzKLMCjUwOvF/Qf03AdZJE5S1e67+UZozTINzV
+	 9lM/1ylRgjdA1V4RtewhAnGt+KGWlLVSAWyzgXwByYQtRJiCX7Q3OQ8qFZCbMuAl2Tu9s
+	 jmIfwtnzws2fQ7bsVbmmUR1Nuh34F17lbOmx6z0F+Yw//ihEj7RRcjKWwALRhK33BEGl0
+	 H9vDLXUnbDp8Bkrq/mrkv5TWem7xyEE1zSUEvDzryfZUqj0G7PRCWkVKY2ssBiY3OsY07
+	 Hlic86TMk7RPEn803mtDBw4VKRHDrBfKfOgXbEGtDod8JDesluEJc6KFahjSvoMVdug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797086376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UNxDTis/3Jg6AiOAZBOBSVLU1DbCAfHd0T6g1IszS2Y=;
-	b=jCxOEgd9kc7kkE/9l+Yl2jdP9jXz3Qs6tAkA2eQzhSPccKE2Hi9cPSov4c0dooBp2L6O
-	 4SlWm05h+noKc6dJLwpdOqfiKCO3IByAS7NLf4Hx5sZ2Uk1WaWSGZIjKFpzALkD28JHZK
-	 Tj3fqXSKtR4CzkqdJm/mR5xWh4OnarVNLkQClyg0JcblxrvJ67kcmTER0+8kuM4Nwh3eg
-	 jTZsp6npuLbnjnHz1xh4sv5x+09/SeQq8R57MUJ0Y+p7F0C9qmCQxt9CBGn7Y5b//PNP3
-	 FVay5EWsb9bjSymwct3FXhpZEB12o/8UevmMgSGqYrfNeoI3xQ9K7Y2Ni1IuuDNoKlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087794;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=kPdaS2SmBPpkHXLFZDsUXqPWr3dPxS54EiPvEQrQngQ=;
+	b=fPXYz+hbotnI/qKLwaZGWGC5SzdHX12oZhGWANg+19AI96TRPndGKL4/k67Irl1y21s7
+	 FN8S8ceKmZ1coAHGYR4DKOBagbRZYkDumu0lF+B1NbCn6rtcIqRt6biazSn1RisZQmSJm
+	 0ZBFoPsGB12Xj6/R5m4azu9CzhD9ZCiFh6+MA+FFkTihCA5TUW8Mta+wxXNE4sPo0Q6Zx
+	 tBSM/3ZhpCdpV8x/2WZR/tceqV+SqmgkpvLA9bCMyLqyNqp0eLpAU9co1sF0uTgDAqLkO
+	 duGNoDpINrHoaptnigBgZ5rcSxeJRDEMMy1PhipuL9DViZ3SJpLYjZ2otyTJCK57J9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FjXwoXbU;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OLptHWLS;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21A9606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 14:39:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21A9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5B3606A31A;
+	Sat, 12 Dec 2026 15:03:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F5B3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FjXwoXbU
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3874cf7625cso1961605eec.0
-        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 06:39:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797086375; x=1797691175; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UNxDTis/3Jg6AiOAZBOBSVLU1DbCAfHd0T6g1IszS2Y=;
-        b=FjXwoXbUvV+1sNCKcl9s4XNwe7YvxzPEAS0jgcirEMSEzT5T5nPgdGrDz6E6kfvM8O
-         aHxwsFKeqLiUnMEk2KBtCJ7PNFq29x7pKpySsGAZOTcb0vb/2/AyMBXHFM9YJ00JaFj3
-         p1Te34tKp0SeO3PwCXe3XKZeirDV9UUFrBTHx3yskhNzW1cAjFMNabvaEz9/sJhSulCQ
-         m8JIIUs1aBX00cEb9R+GY8nUek9mSt7Erwiqiw+nTcHmWEoarP3qV0LIkcaNaftz5OAJ
-         JwTaCZoc5p9pWYhUQPiLylMS8BF7q0y8qoz0ajOsnZgEUkK+ZUZVl6lys43UdJOqmQjA
-         SH8Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797086375; x=1797691175;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UNxDTis/3Jg6AiOAZBOBSVLU1DbCAfHd0T6g1IszS2Y=;
-        b=0Ms1llzzhPM9P7eeZv3PVO/rcG5BbkIIWvQT5My1FjmR/QihYxlM8edcf8aUxKe1NW
-         v+tGe8KMFeYIVIqbccn33AqMxYSzQmWIZcDZPT6PCbJLB3AvLniLTikdPNWd4KTsbtY/
-         5DsEuccBMZHL8nRYopeh/mCrUguLzOw6iLOYdcKsgqmArCJ575k0S1r5aBGNKQEBuWTl
-         /RxDdrJA6FWbFTHRwLHeZv8j472S1me9By1M02mSeCT2S+xRUZGnCJX/9lAE91Z1ywbp
-         L2DT1jOkHLOIXcuLejmZAWWIJXrYsoB0pxX+YYjTJKCv7KrwfYPwJ3BFe/KrlGGns6CF
-         Mibg==
-X-Gm-Message-State: AB4q+uFyDAGTSvynUnYfOWvMk6ZvyFoHNDAClDb6K7ovLJU/CQuu4lHn
-	J51tNelxwbYc4vmc/cgiICztbM6093hBIb/o591IJk8ltKZdz7FFDK19
-X-Gm-Gg: AZFdTZcuo1DarTirwXuSyTWLmphSQoyxCjAFRExR1OTa9SVLzlXUlHlUdo3/2yJxiL5
-	XQMG6bZ9oU5RtpCd+7XFiPr+cqh2kv7lPAkp6dJnpSA/cazJB4nunpB4eDrUIL0Zxj7RCnGxl3/
-	h03FvYS57E+3fQf2zz8bsio9ZwS+RlrWMBSEhIJIOqGJa8zQ+7Ct7PS8TSimer+34l0plbO2BIy
-	8q7/pdX+aEhn82Pv+NBRoaIJ65FVWuIeGfkbxH93cdcRwHHezGEn+j5euITC91rWQq0UJqe/f17
-	ZD/2pWnUbK40graIluYPQwAEBGFbfdWOr1SvCriQvVnpxBDq3U/JcrbWbqMvOpgLNl2/dNgs4cB
-	scHEg2+GtBEEO/o+A2MjwcYgnpaVQSv3GsLZlBQ9rhQ3bI0hsxAEsR/f2rn2kesSror4l8+hyff
-	R9RcFUSMmeG9Fp8ewwqDKw2HBUu4DqD3fNOuNhVGA7ZEBIOfmorx6j4lED+VkpTNQH4K7zZgzf8
-	goW6OHKl7G8XMgF9P8qDVUdx8gxHe+O5tOBBJkhTi/QcmNMWWgi4ciLB1zNF7wqqVXGtJa2yeje
-	OJyfoSFziuWHphlIp0k9cjhZXgsL1mT99/KLamsM0LrkWHZQEXYY7oz6KJuQZmGYq8qj/Sw5Vhv
-	+QVXREKrOah29iS2ovTY0lkhJ
-X-Received: by 2002:a05:7300:3b0c:b0:389:cc57:b225 with SMTP id 5a478bee46e88-389fc9222admr1283418eec.10.1797086374696;
-        Sat, 12 Dec 2026 06:39:34 -0800 (PST)
-Received: from localhost.localdomain ([2804:7f0:b101:e75a:8c19:41af:a7dc:2265])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f758f6a2sm7718257eec.9.2026.12.12.06.39.33
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 12 Dec 2026 06:39:34 -0800 (PST)
-From: Joas Antonio dos Santos <joasantonio108@gmail.com>
-To: Christian Lamparter <chunkeey@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] wifi: p54: bound Longbow calibration copies in p54_scan()
-Date: Sat, 12 Dec 2026 11:39:30 -0300
-Message-Id: <20261212143930.59775-1-joasantonio108@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <5d9ec49c-ed82-4119-9e5f-501662db7b1a@gmail.com>
-References: <20261211125213.14026-1-joasantonio108@gmail.com> <5d9ec49c-ed82-4119-9e5f-501662db7b1a@gmail.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=OLptHWLS
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b069369;
+	Sat, 12 Dec 2026 23:03:08 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
+	Dan Callaghan <dan.callaghan@morsemicro.com>,
+	Arien Judge <arien.judge@morsemicro.com>,
+	linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mm81x: init rate control before ieee80211_register_hw()
+Date: Sat, 12 Dec 2026 23:03:05 +0800
+Message-ID: <20261212150306.3841908-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -98,37 +57,78 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ac77c3803a1kunm9740e851120ef5
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU1KVhhLH0lOGkMeQ04YSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	JKVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=OLptHWLSu7vcg5C/eCf/Hc9E0ZSqRaw6xo6bxjQkEsUKpXO0mmFQn1Rb5gRP5N+aQ5nT+D+TaJE8WYR5k/TpoUpEPywOGiNpht2aJfE/QpppbD4KTBDYXBPmyBkxvW6Wjk33prTmqaablo/jLCRRLvVDY0GEctNXJ5IiBwY+Z6k=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=kPdaS2SmBPpkHXLFZDsUXqPWr3dPxS54EiPvEQrQngQ=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Christian,
+mm81x_mac_register() calls ieee80211_register_hw() and only then
+mm81x_rc_init(), which initializes mors->mrc.stas, mors->mrc.lock, the
+work and the timer. ieee80211_register_hw() registers the wiphy and
+creates the default wlan%d interface; once it drops rtnl and the wiphy
+mutex, a station can be added through nl80211 while mors->mrc is still
+zeroed.
 
-On 12/11/26 7:36 PM, Christian Lamparter wrote:
-> How did you get 226? Is this based on p54_scan_body_longbow's
-> struct p54_pa_curve_data_sample_longbow curve_data[8]? with the __le16 added
-> fro the frequency?
+The station transition to ASSOC ends in mm81x_rc_sta_add(), which takes
+the uninitialized spinlock and inserts a node into the uninitialized
+list. lockdep reports a non-static key for the lock, and list_add()
+aborts on the {NULL, NULL} list head: list_add corruption turns into a
+BUG with CONFIG_BUG_ON_DATA_CORRUPTION, a WARN with DEBUG_LIST, and a
+NULL pointer write without either.
 
-Yes, 2 + 8 * 28. That was my mistake: I took the size from the struct
-and missed that the shipped Longbow EEPROM uses 238 byte entries that
-also fill unkn[6]. v1 would have refused that EEPROM, so thanks for
-catching it.
+Call mm81x_rc_init() before ieee80211_register_hw(). The error path of
+ieee80211_register_hw() calls mm81x_mac_unregister(), which calls
+mm81x_rc_deinit(), so the moved initialization is undone there.
 
-> so rather than erroring out in p54_scan... Maybe change the eeprom parser to "say no"
-> when a bad eeprom tries to sneak in different entry_sizes or payload_length, offset values
-> for the longbow curve_data and power_limits than what is shipped inside the p54spi_eeprom.h
-> and let the spill happen as before? This will cause less breakage.
+Fixes: b1906cea00b021acea22460225401d5b27bc7c36 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
 
-Agreed, I'll send a v2 that does that: on Longbow, p54_parse_eeprom()
-only accepts 26 byte power limit entries and 238 byte curve entries
-with no offset, and p54_scan() stays as it is. The payload length is
-already tied to entries * entry_size + offset by p54_convert_db().
+Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 mm81x
+sources built out of tree and a software bus stub around the exported
+mm81x_core_alloc/init/register() entry points. The unmodified
+mm81x_core.ko registers under a 40 s kretprobe window after
+ieee80211_register_hw(), and a kernel thread calls the driver's
+.sta_state inside the window. Unpatched, 3/3 runs report a lockdep
+non-static key followed by kernel BUG at lib/list_debug.c:27
+(list_add corruption) from mm81x_rc_sta_add(). With this patch applied,
+the same in-window call reaches the driver and returns 0 with no
+report. The changed object builds with no new warnings (default and
+W=1) and checkpatch --strict is clean. On master the patch applies with
+offsets; it was not built there.
 
-One thing I noticed while looking at it again: the copies start after
-the __le16 frequency but still use the full entry_size, so with the
-shipped layout they write 24 + 2 and 236 + 2 bytes. The 2 extra bytes
-are the frequency of the next entry (or 2 bytes past the table for
-the last channel) and get overwritten by the RSSI data right after
-the body. With entry_size - sizeof(__le16) both copies would fit
-exactly. I left that alone in v2 to keep the behaviour unchanged, but
-I can send it as a separate patch if you think it is worth it.
+ drivers/net/wireless/morsemicro/mm81x/mac.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Thanks,
-Joas
+diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
+index 0fa80b1..4e0ee47 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/mac.c
++++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
+@@ -2374,6 +2374,8 @@ int mm81x_mac_register(struct mm81x *mors)
+ 	mm81x_mac_hw_scan_init(mors);
+ 	mm81x_mac_stale_tx_status_timer_init(mors);
+ 
++	mm81x_rc_init(mors);
++
+ 	ret = ieee80211_register_hw(hw);
+ 	if (ret) {
+ 		dev_err(mors->dev, "ieee80211_register_hw failed %d", ret);
+@@ -2381,8 +2383,6 @@ int mm81x_mac_register(struct mm81x *mors)
+ 		return ret;
+ 	}
+ 
+-	mm81x_rc_init(mors);
+-
+ 	/*
+ 	 * At this stage, we know bus and pager system interrupts are enabled.
+ 	 * Trigger the receive workqueue to drain any incoming chip-to-host
+-- 
+2.43.0
+
