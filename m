@@ -1,96 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797063318;
-	b=uRTvSgdZ+TYGhQpsvnQGOuIjvnMVkLADjGwJ7BvFfE2Sq3HxWvYVKSGxx35tKLE9HWaB
-	 NmPZRa0zhdbFpVy2gBzn7tolOsYo5/ELgUsjCJ+gaNvT7HnNrX2iK9cEN9HUaPScTmDLP
-	 3GECI/l6/L5RR/utbImVQ1QZ6XDcuWeDJT08TqFuYONfUOiEp0tuxjbQzmKiJj22S5mXC
-	 JU4ba7B66gE8A5DnIIczqnyrLNCxYXqWN5jDt6zXx1k5XsKME+Y0ZlfsMW9MpXDSxgSDV
-	 Rdvei4tir+BVFPOKGNJEkSsX54WZU5sqlJGk/PsiCZ/OnY1+vDRYJLYwDulJ9K1hgfQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063318;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797064184;
+	b=qWjDwbEyXRU0iF/kJRjyDyIleODzNdDXSxF6+eJZMBlBbw4OK1ZQ6D5JSEDHOJj72Ptb
+	 eYMjBfTY/80/Cg9VnAxg/j4mnba9DQOcOhdELLh8ZvMc1t0gngwyyEcxjRnCbf3nzxoV8
+	 7Mw/GzmT6Ur38KUU9XL8cCFdSaeUhRLT6G2bFbggeBX7hbg3Fy3wJzIPu+i/CTBBMnrLI
+	 JL5qHCwemPDOOIhhXpJ5ECy6GXb/CTN/IbeV9dlT4Ndgf1EDeYlqueHA9gqDeLCgyWyMx
+	 gZUFFl3b9xe3reoXM/jDnMOYIjGhNTyLEVl31X2iJXyhEc2JhLAzXmu192QeS76oKPw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064184;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HkZHHTLV/q85h6qlC/ifCT34C4rNLWXXaNvITpnsHJA=;
-	b=B2nNoZQ0OP7RlSCr6e6tATxkYqgaw4bRCm8AjdnvS8L9znw8zCVLImSGvMNtUde+2SRG
-	 n8FBax+zRdg9Gutopr6fyYEBGLxec192sN2zL4SgKJQ1KYfb32lqv9vVMan1G19mZXXeK
-	 DxZA5jSerUoO5qOvIpogBbSdNwYfUTn/bVA6XKYcJLca45BBThc3j6cwQQREiKPkDm+gL
-	 1T8nYApKZUGgbQQpeaZXYsbOKeHobraZD0Stc0lSG2/o++gJg7S/uDZfl1saXozVc9KGR
-	 KUXHeLw4PiCWWUDQ7HZVp7FipVe3pa/AwBRQYWFYQVrTHMqCxKLuwTWyJkLJS65sPPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MNxV41lh;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+	b=RFKy3FjCU0+skgVVr7yJq8IwarSlVXYl++CsdfB9V3s2I0fuH7dfytFnOKy7B9yLYiSy
+	 Nw9aaz8FzOKUXxrJdh45KxGZyj7oRYPoNb9RH6WMgVPOsN9eUlc/3NG5oy4drXBTnnD7O
+	 TFJc4WeXSphE97grk6I+DPfr7cag9mz1jIA/JIo+4au78g73NJ7KZrh+KyOQjtwelWu+6
+	 c+Ix8hOVl7Hmq3XjkkW+7QrCmbJbQWY4uwdOtBjc9wT6WJsYiAVTxro4kDbsqixezH/HG
+	 zffL9fgEbu/fWdn3LWdpOi212c44Gxwc5CKtIruCCafaCQs8N0+OAKDmm/XMOTFGG/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AIwAASbL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CBD606A31D
-	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 08:15:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81CBD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC637606A32D
+	for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 08:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC637606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MNxV41lh
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo1030554f8f.0
-        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 00:15:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=AIwAASbL
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67be9601f31so1439960d50.3
+        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 00:29:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797064183; cv=none;
+        d=google.com; s=arc-20260327;
+        b=C6iwStAEiNG1/3Jeul+cvt3jQGaKFXznDQVpGXrstqgi74dqpqmylfHcSW6cW3HZRs
+         MecPNh+H74SjWJzp+hIsJfYdZgramFyBAC4pWhenunlpZ2eQEnFlFATRBrmmXpDMGj0E
+         HHLq7VhFgb5OJPXIWLbIfwL8RuRAx1zR4vnEz6vh7tfgXY1O0ZWBXS6cYAZmc7KeCNkC
+         JLdJ8P87FYNk+gbcFKaS8frQnjKghsuIumiLzcghQw2cVG1MNnewDVlaPuOI2l1eezOj
+         dAOK9Ro3V57UbbJmg2e7BhkAVv42t8kqCQQFsPAqE0X6woVFY7hugKx8sTzP5u8/DAZ3
+         KopA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+        fh=j8nouhi8q1czMurNA8xtmL+PfVxmVTppLuokqhAtJMg=;
+        b=mfqk2VqVs3B0BLW7/e2K1y9nh21k4PhgWJVIGFrukWNpZh3AKu+BLLdLTUSvp27u5w
+         vaRr/nmXVohLy/eMbXQTd5TQOrtqxug6psemtfS12rUma0lCk5Z+L2pXinghCHrelnHM
+         LC1TRxD5akHWFTjWNPJBrY+PlgYPVEy5maGYBVqynHCp4MdYdPBHZqmBQPcbNKmWpY3W
+         MgfWn5tpr1OOFXCKSJj8J24SS0oAfHbfqqWp+abcoWdSXgDdCH9qLJtex6BZ4hHwz2Ux
+         16AMidBbLzILEJ1xAZDzaTTHyJW89K03ldeEYEsFEdHZnasUlwfy6XgBdT2YXmh+MSwZ
+         cN6g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797063316; x=1797668116; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HkZHHTLV/q85h6qlC/ifCT34C4rNLWXXaNvITpnsHJA=;
-        b=MNxV41lhKMDfgyF5/4XKvaR/ChY/ny63z1GIrb4l1FlZrrYpwr8Y7U5w6iHcweva0r
-         2iy/FwADpNVV2E3f1iIgEosJ6iZ2QF6wWPI1D1jFZTNe6aFcgQA4gfMgplfdZ7wiFQbH
-         7ixlULZTonGa6etOUcLyquDL1QR7Lq6Hi8Ul1vDt71AmC47HhYcoMaZ8TB5KuMlFdqF8
-         obxQo8LBW7stXCX6hjVCyQKPqpAeAw8Gv5FajVGljERN4CSHyJlmkrlN5sKq4XhfK6a6
-         GQ4f9wTSYKUC/IJ/9rRL4Sqquh1xb7QMxPTiX+GPD0gUpXBhDYDIyH34/qa4pgl0HRoY
-         Lp+g==
+        d=certik.com; s=google; t=1797064183; x=1797668983; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+        b=AIwAASbLfUYKzGdZACunTxF+t3O8jXTHp/buSdXV2B2QYNiglUC7NL1/b+ibv9v4tW
+         1l687VZsP3jchzn3cGLLgXLybqTiL4AzJHOMVx107CZUWflgdH69XG+wsIaIdA3PLLsK
+         aOawf99OT4mIJy2dKbhiZyfmqVRjVu4i4AiiE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797063316; x=1797668116;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HkZHHTLV/q85h6qlC/ifCT34C4rNLWXXaNvITpnsHJA=;
-        b=oDpFUpiHFerwMLx9Zfrw3mBbLOAIBvSR3cDwgdrY4IKxDqy0AqXuNYLYwz+EgIIKJC
-         v4cNG6tOeLI+UDA+UGJ2obwMymnsSkEQIK2rTsSV5+jjZIxFTodkTPcbdk2s9vspN4Ww
-         pGCqu7ThljGJOHSleamAgHmuoW1yU+h0ukv9mXKoHeTShXvm5Vqsw6Rf3XIwf4Qv72xp
-         sFlpDhPRzGn57aE8c+k6koteSqE61UnbPYgbv00iecEptnT12lyZjaC0qi+SvePTM+Fy
-         U3jH6daCb2R1r8NnhcK/Rmbem1jXRdDwTa5QMB3lTzXvyA0Gqtndu6e7CaJKPX5Ud9Jv
-         XHiA==
-X-Forwarded-Encrypted: i=1; AL+hErFz8GFV2RaOq1EgdDkW4KoR2AdKjq8xMnPQ2shYn32IBVpIDR2g49ApZHdfp/daBOcEidfGFepigF/LQdmVeQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGb5bd7jSJ4YpqGf8B3qawL0MVPEn9dDStYcYaKZXTAFTukcAcm
-	mPqLOMXw4ayM7epH2yQgnBgPEqec4Coh+wizV+izQDG0jHvKkGtCbg4FV+9zmldQgvH9ib1IDYL
-	+vKy4388=
-X-Gm-Gg: AZFdTZcx99z6+GYgryKwAE6U0EEAtcqRvwcK3lJdWssIngdZT6H8yZCUJ8C4MJrNUps
-	OESR+ohO/MkqL8JFLSO2Kd3lFwYqXHvV2kCC7ORdCRMFN7TcKSGOCn4O6fCDQ3vMYl7Cm4Ep1FG
-	EoT3MLPRQ5kTGUz41ni7PzAis8qqqePbLwPFgBjBEYchfQLi/0MRMja+sbaep+hCkU809bv85pG
-	FhF2TJLy9eVQkWym0nhmW+NkU6TGsKr8IVbKklx7WbfTUJQnYv50cME1DfLjPhHYjIrZ0EPhYle
-	RwfOs1WmSwmfdFIV2kKRF6aJUTxxTAMnp1MeQEHQWOiHwFgrVIOTdEsRr4MiVHh1UNSPv5XUAVY
-	Z5ByaWA1+EpUe25R7k7qVhghmA5WO/YvP50pR8eOPhMm8JH8hdjEFr/Eu8SvvWSwaP9Ty5Htug8
-	GDKPPXZW8jP0pebdBxmV+CjugGIRydXcJzJIUa6nbs6XxXLerKbZtGCmJjGuA4uneTLFtCW8d0m
-	en/T4oa2WdYUaNZvJ7gVmIh417wv99n+RQZ6lmeSN9gP07Jkn7cSeyN/zsEBuBVcixGCB3FFhZ4
-	5EO3gnTrCeWhUxFl7lrQCfsF/HBSfB4+PNNca4xxYp7Q8jgOWSgY1R9i
-X-Received: by 2002:adf:e00c:0:20b0:4e4:7bb0:8ffb with SMTP id ffacd0b85a97d-4e4b5617f27mr2093677f8f.16.1797063315583;
-        Sat, 12 Dec 2026 00:15:15 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e79951sm10986590f8f.21.2026.12.12.00.15.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 00:15:14 -0800 (PST)
-Date: Sat, 12 Dec 2026 09:15:12 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-Cc: dan.callaghan@morsemicro.com, arien.judge@morsemicro.com, 
-	linux-wireless@vger.kernel.org, Sam Chapman <sam.chapman@morsemicro.com>, 
-	regressions@lists.linux.dev
-Subject: [REGRESSION] Re: [PATCH wireless-next 4/7] wifi: mm81x: mmrc: widen
- attempts field to hold firmware retry counts
-Message-ID: <ax0BNP7t3aPwinl-@monoceros>
-References: <20261104012756.510424-1-lachlan.hodges@morsemicro.com>
- <20261104012756.510424-5-lachlan.hodges@morsemicro.com>
+        d=1e100.net; s=20260707; t=1797064183; x=1797668983;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=q1/PXGs1xotorFDAG+iUOl0KiVXm5jxJTNrqiULVfIo=;
+        b=G16+3ToWDfTF8hWCyvEw+WWrT/7ZJy48UZNC9JxaL+rGpmnzyRLFi13OJlECzZTXDR
+         5tNw37CDOIOGvBko7wdwqy/9UatTEM/aQqLMEIJoG5E6+dMJoTQT/WzcFH4FrTvudXIc
+         OTVdUp9Q3zUMyhjvj9mEa3NZc9/JQehdxmPFx0JBMePBhffebranNL2yuzfXlPtvpxGR
+         l1PvYhac1QljVGr6oIO3LdmqObsq5LtT6nNFDOCgkLMeUIHBPXbAt3BG9J6P5rPay+Eh
+         FczGlo3QiXO2Zrt0LoE7G2QRvPp9Ln/YRu+iA84Xrs2X5cS6KtACqs2QLZFI9iTRFg++
+         CLIA==
+X-Forwarded-Encrypted: i=1; AL+hErG/Dr3TOhTnVDTTbFXfDUFclHW/GALuEOjV8QU7H3XbidsFwHpvPs/jNr908t7TuQE+hQo6vsGQtFyOKPgGLQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXtkrczq99crNKfGFNKb96MXXzCHCNYXRh10XN8XmNEjiAXEmP
+	XkKKlyvvxvLdvAftqAGNeowY2K1vRaFUHUI4QIy4nXW8uNCqTKXVQnGur/JWk5cz4CpD4P4Dd1T
+	eOAV/zeWDEW0E5C9h4EDEBlnvVtxykb7RXhhZbVVsLA==
+X-Gm-Gg: AZFdTZeX9xb8PbvEW0zxb7caekVnSOSUSteIPUalIMv6EyYdcKtRIXCC0CfwvyGn8ra
+	2P3KeQYy/ilfqa3+amLRVmDXX5QHm5uKYcxUgKBBRzByhSXrCnpOAXUKDL+daCFMLfm1kdsTCvv
+	QkqWfic3e0IW1sWssfi+tB7aEL+VTQu983Ey5OfwQhhvcb79XOTQ5WnjBSYcNtQX2rCtpBX8ZaY
+	LzlxU0YI4spe/W7mChUTVXpQGYZrKwp3sEyUf4Otz8nmbgwh6Htc1rKh1Ekx+km2h5gF+s8JvNz
+	KEuGjmmv767aJV/ch3d7NbhSZnjPrTl1OtG24sEpYeTIKeymRbv3gVe0VfnXF+BqlHOOJt7v3iM
+	yJ6jEHIr6fTS4gEAqPKVB9PaCBq55DKeMhbljNAcX4NhuO3fEw8OP687aWjRdXCgXRMi0QBDrX+
+	TxByzULIpGAU57PUC4v29h6BakUN3TO2g7AqUDu69rekwpqmc+s0hvRP6HmuXw5LRrTCuudWdTk
+	OuvmdJVViu+CgoTr4MKmBtM9qpqU9ybIkC+
+X-Received: by 2002:a05:690e:d03:b0:679:2a90:d3ad with SMTP id
+ 956f58d0204a3-68067e9e612mr42279d50.102.1797064182705; Sat, 12 Dec 2026
+ 00:29:42 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 12 Dec 2026 02:29:41 -0600
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sat, 12 Dec 2026 02:29:36 -0600
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,114 +106,47 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ay2klvq3nmkebe37"
-Content-Disposition: inline
-In-Reply-To: <20261104012756.510424-5-lachlan.hodges@morsemicro.com>
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Sat, 12 Dec 2026 00:29:13 -0800
+In-Reply-To: <2026-12-11-1-daily-reply-0021@kernel.org>
+References: <20261211-rdma-bond-61-v1-0-8ef750bfa8b9@certik.com> <2026-12-11-1-daily-reply-0021@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Sat, 12 Dec 2026 02:29:41 -0600
+X-Gm-Features: Aa3M54pChsYX7V4WsAh7A8B6eUAFCfX9dGHRQ0QN9i4-M5G86oGC-X-tkNcIWWM
+Message-ID: <CAFaZ9eq-tVac1AxPRr22gb=xJP3NzWVUDtizgNigMKws1Hh9pw@mail.gmail.com>
+Subject: Re: [PATCH 6.1.y 0/2] Two security fixes for 6.1.y
+To: sashal@kernel.org
+Cc: stable@vger.kernel.org, clm@meta.com, chuck.lever@oracle.com, 
+	anna.schumaker@hammerspace.com, linux-nfs@vger.kernel.org, 
+	linux-rdma@vger.kernel.org, edumazet@google.com, kuba@kernel.org, 
+	jv@jvosburgh.net, andrew+netdev@lunn.ch, netdev@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, linux1394-devel@lists.sourceforge.net, 
+	linux-wpan@vger.kernel.org, devnull+dickson.wu.certik.com@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+On Fri, Dec 11, 2026 at 06:56:35PM +0000, Sasha Levin wrote:
+>> 1. xprtrdma: Fix ep kref imbalance on ADDR_CHANGE (CVE-2026-72469)
+>> 2. bonding: prevent potential infinite loop in bond_header_parse()
+>> (CVE-2026-23451).
+>
+> Queued the series for 6.1, thanks.
 
---ay2klvq3nmkebe37
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: [REGRESSION] Re: [PATCH wireless-next 4/7] wifi: mm81x: mmrc: widen
- attempts field to hold firmware retry counts
-MIME-Version: 1.0
+Could you drop patch 1 (xprtrdma) from 6.1, please? The bonding
+patch is fine.
 
-Hello,
+Sashiko flagged it and I've confirmed it in the 6.1.y code. 6.1.y
+still handles RDMA_CM_EVENT_DEVICE_REMOVAL in
+rpcrdma_cm_event_handler(); mainline moved that out with 3f4eb9ff9234
+("xprtrdma: Handle device removal outside of the CM event handler").
+With the backport, ADDR_CHANGE after ESTABLISHED sets
+re_connect_status to -ENODEV and leaves the put to DISCONNECTED. If
+DEVICE_REMOVAL comes first it skips the put, and cma_ib_handler()
+drops the later DISCONNECTED once the id is in RDMA_CM_DEVICE_REMOVAL,
+so the ep leaks and device removal waits forever.
 
-On Wed, Nov 04, 2026 at 12:27:53PM +1100, Lachlan Hodges wrote:
-> From: Sam Chapman <sam.chapman@morsemicro.com>
->=20
-> The firmware reports up to 8 attempts per rate, but struct mmrc_rate's
-> 3-bit attempts field stores 8 as 0, so mmrc_feedback() ends the chain
-> early and drops that rate's attempts and success. Widen the field to 4
-> bits.
->=20
-> Signed-off-by: Sam Chapman <sam.chapman@morsemicro.com>
-> Signed-off-by: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+6.6.y has had the same combination since 6.6.160.
 
-this patch became f8db8817e9579a89282fb6fc6e5f75a4a02c45be in
-next-20261203 and later.
+Sorry for the extra work.
 
-For me this introduces a build regression:
-
-	  CC [M]  drivers/net/wireless/morsemicro/mm81x/rc.o
-	drivers/net/wireless/morsemicro/mm81x/rc.c: In function =E2=80=98mm81x_rc_=
-sta_fill_tx_rates=E2=80=99:
-	drivers/net/wireless/morsemicro/mm81x/rc.c:271:32: error: =E2=80=98rates=
-=E2=80=99 is used uninitialized [-Werror=3Duninitialized]
-	  271 |         struct mmrc_rate_table rates;
-	      |                                ^~~~~
-	drivers/net/wireless/morsemicro/mm81x/rc.c:271:32: note: =E2=80=98rates=E2=
-=80=99 declared here
-	  271 |         struct mmrc_rate_table rates;
-	      |                                ^~~~~
-	drivers/net/wireless/morsemicro/mm81x/rc.c: In function =E2=80=98mm81x_rc_=
-sta_feedback_rates=E2=80=99:
-	drivers/net/wireless/morsemicro/mm81x/rc.c:370:32: error: =E2=80=98rates=
-=E2=80=99 is used uninitialized [-Werror=3Duninitialized]
-	  370 |         struct mmrc_rate_table rates;
-	      |                                ^~~~~
-	drivers/net/wireless/morsemicro/mm81x/rc.c:370:32: note: =E2=80=98rates=E2=
-=80=99 declared here
-	  370 |         struct mmrc_rate_table rates;
-	      |                                ^~~~~
-	cc1: all warnings being treated as errors
-
-with ARCH=3Darm64 and aarch64-linux-gnu-gcc (Debian 16.2.0-3) 16.2.0
-
-#regzbot introduced: f8db8817e9579a89282fb6fc6e5f75a4a02c45be
-
-I didn't try to understand the issue.
-
-Best regards
-Uwe
-
-> ---
->  drivers/net/wireless/morsemicro/mm81x/mmrc.h | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/morsemicro/mm81x/mmrc.h b/drivers/net/w=
-ireless/morsemicro/mm81x/mmrc.h
-> index f4a90a50e4bf..f6106384b1ea 100644
-> --- a/drivers/net/wireless/morsemicro/mm81x/mmrc.h
-> +++ b/drivers/net/wireless/morsemicro/mm81x/mmrc.h
-> @@ -68,7 +68,7 @@ enum mmrc_guard {
->  };
-> =20
->  #define MMRC_RATE_TO_BITFIELD(x) ((x) & 0xF)
-> -#define MMRC_ATTEMPTS_TO_BITFIELD(x) ((x) & 0x7)
-> +#define MMRC_ATTEMPTS_TO_BITFIELD(x) ((x) & 0xF)
->  #define MMRC_GUARD_TO_BITFIELD(x) ((x) & 0x1)
->  #define MMRC_SS_TO_BITFIELD(x) ((x) & 0x3)
->  #define MMRC_BW_TO_BITFIELD(x) ((x) & 0x7)
-> @@ -76,7 +76,7 @@ enum mmrc_guard {
-> =20
->  struct mmrc_rate {
->  	u8 rate : 4;
-> -	u8 attempts : 3;
-> +	u8 attempts : 4;
->  	u8 guard : 1;
->  	u8 ss : 2;
->  	u8 bw : 3;
-> --=20
-> 2.43.0
->=20
-
---ay2klvq3nmkebe37
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsdAowACgkQj4D7WH0S
-/k5nswf/UiyYu8y0xtFwQH0dRD53FBlsHSqPZ0AIUsgcWleOC2axSCiNYyN940b4
-hVHM6TB/uGuVMpo0OkQZZSLWSl8FCyOfY9HG/pjRNWKmwWCIz6XA4Px9/pScB52I
-tkxhS6fZSdjQTo/0IN+JaczXA+dJ7WqRjGgxOMqCPSj6Pm8JpS2xQxvEzUVy756t
-qsC/9iJ1arjebBuxQOu/nN1weI294N5HVEwKxfYEJMej3tJrhae5j0DC8jrPacJ9
-ZYxR4oLCxB8FmxlX2+DOeVOmM2rJ9K5xt6ZbHwowFCzD7tgVQ3YsreR845LsaPwv
-cPezwcq0wJnRUqsn5cPiPZ0weUePGw==
-=5qfT
------END PGP SIGNATURE-----
-
---ay2klvq3nmkebe37--
+Thanks,
+Dickson
