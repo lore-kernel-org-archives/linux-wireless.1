@@ -1,110 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797157576;
-	b=JME1bciks8vRCzIQ0weGTRfGXu9MUQaA/wHcJ7xz1z55nyEwje0Q6UojEGZ4CWMFw8PT
-	 k9gLai1iaBg0y9Xc9t89y43GjpDY0/frxdEb8Deq/LoQ04rxdSnlnXRllcEyykyvM933M
-	 g8MrgosaEl1o1/HINOvZaq9F4y7s7cwEORoZZQJwNjdy0VQimVXS7Y+Y4mjWPqY3LVpzJ
-	 C+uDIKAT+GswxMYa+JnHNc890HZVjOu8Xfr94AV29Sk20zXL2dQvNGnYhd5QcJKjRRx/m
-	 brw5YeyEdhmXlBrFAasR9NqqvJzGo7Kc55lU8amiDypiG01vbKQ0rCDXLJkjDk6bTiQ==
+	t=1797161662;
+	b=frmaL0Fhe9EqOQLIjn0xHc1/SQaq1rI83HfuVom7IA0z72NsBnQV0bABmO0rU1tIlXJA
+	 Kv6gelAVqe53jBxEk+ljGYSCPQqnhqJg76x2RbaGwNTrpGqxHUycrMJgHhWdAKMexC2qK
+	 RVZke+RdGA/GzWzlH3w/xT3bqAgYxEkDATagTANDihhZrnQmfMteT2BhavZrc+u3aMPKa
+	 co2dzVNk+J6KxsJDQEjddvgNcafO1mpOqPMETAp7O+n0a7oOLOQn0RAvmxX5J64z8N12V
+	 fr8ZNgbSqmY7umxc+IoHdgvbhxx/jomHkZ7JvX1pXsVuqkM90b9fvwd80Lw8ufDe7vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797157576;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=X0VaVOpenh4LBbiy4cf9+Elk8pfG3GWlyVKDGyAcnHY=;
-	b=i26iN8+E0gmVRKeGWAo0YqN7vZFAGbCduN9yvBlPD+TlNwICgI2QYw1UvOYZALYff29T
-	 iKd/Xooh1fZgi46AjoSk0/FYWvz40gcu52Z1FhtVloTshPVdQuianZsOh3dDXUwWYdbfY
-	 HVCYAbsfToG8t1IjKKTeYJDoxulvaZ2Ibm5bbTwgvRS6q5MyhJ/B0ivDmRDBqas8jE9SK
-	 3bWTn8CzxMlOapGVeP+oZWEFf8d87+yA06olUKMc7vgV6VcfDEhuYi4eixi9WrEmVbDAL
-	 59DjcfMrBgBsvmRUeTXQ1KcSPwkK5y2oB42dVxu2rtThcXlqjASlEXGt5VKPUIMu5vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797161662;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
+	b=Inp5nio5tHE1WZrkrGhZNZYMyA7wAcUyc80IAXr34GRjpICfKOQrDQnx2OFr3E/ffXE8
+	 Y/sJBGMX8MvlyMymLP3lTsmqBOjZLIQOIlO3X3QxO8FkOxHDoWkALu1NY0YuI4dY9UNbz
+	 UxfFJEAcf9SiR3O6g27SIBt9AkRNyjOdPmeqejd012uqbjMEJcVwODj6QCIjpjuFNNbFF
+	 u44o344g/JYYm6CrpWluRyREVgIiMTW5EjltQ92NUMBm4RFqRj5/PasRLyd3KgJv3D0m6
+	 3dSarMLZLFy0dypAivLaWkodzVgC6shg6XJCdmq2omHvbPH7z5bxBeds704m3tRvRDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q5r6dNTk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="Tmy/hCSV";
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lR4xZk6r;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087FE606A334
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 10:26:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 087FE606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0310606A32E
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 11:34:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0310606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q5r6dNTk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Tmy/hCSV
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaTES2188432
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 10:26:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	X0VaVOpenh4LBbiy4cf9+Elk8pfG3GWlyVKDGyAcnHY=; b=Q5r6dNTk//OhkISk
-	4Sd58OthpCjSDCmfo1aLVBEooncaVNI/pAmcLgoa4lS/lbLIhjzH6ThzptRVfU8h
-	zbcUey5ikmptHyCr/YbKVmTSHD+qt9c1I9TnYBwwb1q+zV/KXQWVh7qE64f/kPEU
-	1uNX9LNMJ5TcWB/9HhfJQl3Q1jdW/w2HrqvD7lD0WCU2kPAW9pf5fkNxEDaJeEog
-	R3Z/CbaLpRg5AAO1xFwG6eRsW3pcpCF5Tje/m2Kk5w+59qVCZnMKtoH+ovRB2YYP
-	gfJddnM8VvvB2M/YVjFMid++LOn4/zkrs3nb1rV6tbXajDw9hQiU9fgGgMg+OqrU
-	TBnGvg==
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgyjq2fa5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 10:26:10 +0000 (GMT)
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b56c696405so3943936c88.1
-        for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 02:26:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lR4xZk6r
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c525b413cceso355255266b.1
+        for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 03:34:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797157568; x=1797762368; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X0VaVOpenh4LBbiy4cf9+Elk8pfG3GWlyVKDGyAcnHY=;
-        b=Tmy/hCSVMIFaZBfbLjMlxsKq2WxGuD71c7ELmWXDPw/I9m8IyQTD++j/k/Q4rQP4GM
-         ZpfOi2RdHUKxMMmV8w0JW1L65M4mf13ncrkHbt9siBktM5jw1R8OVCv4kUxyM2GslXpv
-         e1ac/SuQIUYiLh/3N7oI7E/vXlIniFU3dHm0GKB2dHkQlwpIfTXn2xHuRAh2Dd/so0u3
-         TUScfdz0KkdXrevKGwQxmOkppXCd0c43JjQyDyRQThxlQ3nj1vVxtT+ty5v49gckvnoE
-         B1usqg+ZYwoEAoVd8V8ipcPeozazDwT7cvXMPu/EKsuRq35ZhaaMCY8oJTu8G5MOg0vZ
-         Ycjw==
+        d=gmail.com; s=20260707; t=1797161660; x=1797766460; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
+        b=lR4xZk6rh3H5gVAU5+xtfoEEQy98fo0sX/gjDAW46if4USU0RT3yEhs4E4xGfMsIRx
+         NJPQbPMey8YwMjiZdJkXa6Bx3BP/jCGPakbHgolZv/iquDl3+tELoztOefYXC+CgFJ8/
+         jxD3bIqhOUBGNoq0pdRs7pVkdk7qpN5gOMRE8Dp7i+nMx483Z4mD56A+88jBpZ63qalI
+         bP74d2JFkd7SFFk67LJectksimInZDFCZqRZX1YZC+9qjuMuIUlE5Wr99+T52gFi5c3Q
+         1HhZzRK+Pv4rTIDwl+O91H2w2j/5pxf08L1gbgH1HkHjtquhbhCLj7o8RCFDnQYH7rmL
+         VX8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797157568; x=1797762368;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797161660; x=1797766460;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X0VaVOpenh4LBbiy4cf9+Elk8pfG3GWlyVKDGyAcnHY=;
-        b=wtMTa7ocgibhiYmCyzfaTKbNDs8cTaRS4Hl8lqyXUr6U/t4K9TZfi0sMErl6CJhhfW
-         ksn3JNfLaNDgR+tFA4sa3FLg0QkuVY9wDBlCaAbOecpQv2D+Xk9EqAXf8lsGuZVvQYHZ
-         P4q+E8q9jAsyQtyUMmI4h4E4Z0Jf0UpBisUAFvbtvNWyrC414KfJEwr4wJw/2eHZhFBW
-         ttQv0z2R0qWYrusxnzII7sZ4IcClyQdh99CGb8tWO3HSbad/SMRppnjUa+GZeCY2Kxx9
-         ErbgqSKa53C0Xt5lUSfBDPvwD1yu43rWHEs+99FxBYJyi0YYA8hba/dxRoyreZUfrloH
-         FIVw==
-X-Gm-Message-State: AB4q+uHd7nmKRCnJtcp0CzxNF38LQJ/UU4SAhm321aVvwHDACMla9iFB
-	qWftnPf5+xJhCLh0topbjAgHmGc6XS0cQWYcNoPLnY6BEshqZ+YUOQz9pibLd25w9l7qkStdIm+
-	L5jFKF/A+mKx6SQsENEjwHJ7pv436H6F5FeJu6vz810RmfshQEnHdxo2v8Ln+orfyr/ZXGQ==
-X-Gm-Gg: AZFdTZeITLXnYnxySv1OZc07mhjUG+0TtsYEnx6El94jysfsm/a4voZ2smSlHAyJAk3
-	0hnISw2LtPsDz3BqPFVQ75p0O/wT8R1i9CEGOPL5XnIoPtkkZEhPs0vXUfHkum1PyY1Co9YpHgR
-	zGpFvUipCZgTFwArIM6muHLSnoIAvaLTNRdHnvfv7rQht/q+QF6wgGUVrt3D+Nc2ipGcesS/4u4
-	5CXpGVLrH+Jh7fBbLLbKh3Jq3KxvVsZ7k51Lu/HRdgEdpvOSR+mqWrcYVWJCRq1uXBQrLscmMtE
-	W8XaCfNMMbc74fmRGXHFqUKprHsa4R1vQnKoWK9WSNmbyhQbp8vsW8p6fJq/wrXy2jpmzRPt+/b
-	fCWuQx7mTXbSTRMqILVLaN9x3C/3Q1GEmrmlCanOzQcwttWDPre50gfNSNu/TGzkDAPZzj/EHLk
-	z/ZBPcJIo=
-X-Received: by 2002:a05:7300:7c0d:b0:389:9f31:5600 with SMTP id 5a478bee46e88-389f640099amr5338057eec.38.1797157568264;
-        Sun, 13 Dec 2026 02:26:08 -0800 (PST)
-X-Received: by 2002:a05:7300:7c0d:b0:389:9f31:5600 with SMTP id 5a478bee46e88-389f640099amr5338025eec.38.1797157567801;
-        Sun, 13 Dec 2026 02:26:07 -0800 (PST)
-Received: from [172.17.2.215] ([157.51.133.234])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7729041sm20239173eec.27.2026.12.13.02.26.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 13 Dec 2026 02:26:07 -0800 (PST)
-Message-ID: <fcc1efa8-e080-47e3-b78a-5ac8d86ff923@oss.qualcomm.com>
-Date: Sun, 13 Dec 2026 15:56:04 +0530
+        bh=GErLkXABkW2d9aicota1gXFAnz2H6VRWG31eP4p0lDc=;
+        b=ULUHeftvegdJ4zgzyxe9uc1MVSKpQ1KD878k4nfu62jUqYmfe5QGuLiKHbE8dh1heM
+         GaU9lljr4oIun7NWxR3hKSgns1L5trOAdouBiNvLcZBRgML1EE7BgfawipKEAJN77Y9H
+         t+dM7rlhq2aMu+47nvdph3cXqDPJoF8gUHziujBryuN75L4coofZWMM19GFnEDGkPEWd
+         DUK8o1KFDLNEuJtfdLG5OuAQxXYc/LKMXhIYaIXWy2KGGcMqgMQRiKe9MkQFvBJ1oqh3
+         kAARnw30ZdovlorMsZcmyf/NcepFcY/IGGQ3NfNszpui8ZwV6J1ydLItmfG50eO+4j18
+         SO+g==
+X-Gm-Message-State: AB4q+uEEa32Xd4lBrjJlGBpgacTg0r3npmcaBBILhH3XxHvK0XNRLY9x
+	CuhWl7TIwZ37YzXWbPVifgghotRLupVHSQzq1ouMttjG25LTFbWSOGLNxXSH2y+w
+X-Gm-Gg: AZFdTZeNtZWSbSEnSKu7uiqyJNdA7SnPDIIvxGbLtjfn0UovWS354zEsYe/N9wL80RE
+	G0DyP+lSAWrY3e1zn4Sx/VUk1LCVlJk1Zw5Txzq9thd+3SWyj9/32nqGtiyt/GRET/8QZc4ZGyR
+	hVyrrRXwJhp2R154zst3/bSqij9jsM5MNcVGFvC2dpSLuigQQJVilYRAk+VAoyYMMdR6zGqyrCr
+	2SO68xYEWQcu0c7FPQ/O1Q+59lxnxlnAvxKX0K//hXm9Pbadfb92aaImpSbdp5nGkqqlu7jNmZv
+	EUBHPdU+ee/4kTypKdy+8rnHhSthXeUY8/+BBFnQGKTjY5/0X5OhO1LfrwcfHDleDRJ1uJem0o3
+	Yd5r4cQu/9g/0cyj/xyPtI9osVuRjUAuKpIQTQmt60OcRnHFqbKmYYUM0/bjstJWTP2b8IxYvUS
+	vij7Xm/S2gzhdRgQZqasWYG9PjRFVqIoLv2HhgFge0DdKO21TbW0AcHhWw7Ox/SU6rXWFDBsvVg
+	B16Jzqf0656ETkTdvRWHINr2/Po7ok/Ko0oc4UbJhCbeYEWoQKQs6bSKMLqDKCihWBM71tHylbn
+	FjIJgUV1sII0xpTZypsw+P9WN0JYADZIAzlsRO2ij/pZKZg=
+X-Received: by 2002:a17:907:9494:b0:c55:a19e:e2b8 with SMTP id a640c23a62f3a-c55edd851f6mr235775066b.40.1797161660131;
+        Sun, 13 Dec 2026 03:34:20 -0800 (PST)
+Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601788edfsm58122666b.13.2026.12.13.03.34.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 03:34:19 -0800 (PST)
+From: Wadim Mueller <wafgo01@gmail.com>
+To: linux-wireless@vger.kernel.org,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
+	Johannes Berg <johannes@sipsolutions.net>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	bcm-kernel-feedback-list@broadcom.com,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Wadim Mueller <wafgo01@gmail.com>
+Subject: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622 802.11ax MAC
+Date: Sun, 13 Dec 2026 12:33:35 +0100
+Message-ID: <20261213113411.2139181-1-wafgo01@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -114,85 +109,163 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next v2] wifi: ath12k: protect DP peer key cache with
- RCU
-To: Baochen Qiang <baochen.qiang@oss.qualcomm.com>, ath12k@lists.infradead.org
-Cc: linux-wireless@vger.kernel.org
-References: <20261202055753.339220-1-aishwarya.r@oss.qualcomm.com>
- <c28011c9-f4e2-4ddf-812c-dea5655b2964@oss.qualcomm.com>
-Content-Language: en-US
-From: Aishwarya R <aishwarya.r@oss.qualcomm.com>
-In-Reply-To: <c28011c9-f4e2-4ddf-812c-dea5655b2964@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDA0MCBTYWx0ZWRfX8R8lT9Rutk53
- fsAC+v+ekwhMiiaEzN2V94KMIh6EJ5Gcw8Eckn1rejA6Fl5OrUXoAqWhjjLOTPXYI03YhLxdb6D
- a4VBKAWyQ+7zQS3iQtMH8SaUoHVIddxXo50rEDLITecj8lOco/+vzIngqgWFHyXE7/V30EQ3Oni
- 0PQgG0absP5uIddglnwfYOz8hLPSIBu9I75rl12UHKI1Du/LVe4EVhsDpviBHh53xrpredN/zRc
- wQJY1c/zoNGEE5B6EW/TgjYlN1HVMztsaxVl+/Zr/R3bSztxm4WefgNLVg62J1wpJHB7Muc4Eri
- 098EUAtpGuoXn3UlgwZ3MMwPQMwbhcES4+hJjV6UG+ZxYTM2uRvEuRjb+nsNDquMym7ibFrEDlh
- dIwwsH/fyi9d2naES25BQI8jVNtXNVOpeeZWiD7vxm4KfILNoAlt+AIGvvnZ9wxz2T0q/govxXj
- EAKXYjSJCdIcn83Luwg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDA0MCBTYWx0ZWRfX8k8DVNAr4l8k
- 9vyoID4/Cw5XgM0UsI2Y5WuFpKDCHypd1jgVT/KNpc+bRz54qYUiKOtvEEQrIaYUz+Kgrfm1x7T
- TTywfA232BcssTzEIgpqk/ZC+qIJXdE=
-X-Authority-Analysis: v=2.4 cv=MMz1C8Zl c=1 sm=1 tr=0 ts=6b1e72c2 cx=c_pps
- a=SvEPeNj+VMjHSW//kvnxuw==:117 a=n9P6RhsTCVM7hXfG9CUrzA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=n3_BwfDni315KQiR2KYA:9 a=QEXdDO2ut3YA:10 a=Kq8ClHjjuc5pcCNDwlU0:22
-X-Proofpoint-ORIG-GUID: T8Vo-4heNVvcYMxjJXRCfTNdPRHDeKXM
-X-Proofpoint-GUID: T8Vo-4heNVvcYMxjJXRCfTNdPRHDeKXM
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
- suspectscore=0 spamscore=0 malwarescore=0 adultscore=0 impostorscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612130040
+Content-Transfer-Encoding: 8bit
+
+This RFC adds brcmax, a new SoftMAC driver for the two 802.11ax d11
+cores (rev 130) inside the Broadcom BCM47622 family. I use the BCM6755
+in the ASUS RT-AX56U. Slice 0 is a 2x2 2.4 GHz core, slice 1 a 2x2
+5 GHz core. Both have an ACPHY rev 51 with a 20704 radio and sit on an
+embedded bcma bus. There is no firmware CPU, the host runs the MAC
+like brcmsmac does. The vendor uses the closed wl.ko.
+I wrote the driver from reverse engineering of the vendor wl.ko
+(disassembly) and from register dumps of the running vendor driver on
+the same board. No vendor source code was used.
+
+What works on both slices:
+- AP mode with hardware beacons and station mode (one interface per
+  slice)
+- HT, VHT and HE-SU (AP only) rates with minstrel_ht, 80 MHz on 5 GHz
+- A-MPDU TX, RX block ack, one TX fifo per access category
+- hardware CCMP keys, multicast after the DTIM beacon
+- channel change inside the band
+- hardware TX power control with the mac80211 power limit
+- monitor mode with the signal per frame
+
+Not done: HE and power save as a station, MU-MIMO, OFDMA,
+beamforming, radar detection, scan of the other band (each slice has
+one fixed band).
+
+I tested it on the RT-AX56U against an OpenWrt station (MT7981) with
+WPA2. TCP through the router: 5 GHz HE80 2x2 about 375 Mbit/s up and
+275 Mbit/s down, 2.4 GHz HT20 about 98 / 85 Mbit/s. AP up/down,
+rebind and kmemleak loops are clean.
+
+Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
+microcode and initvals from the vendor wl.ko and the PHY and radio
+init data of the vendor driver (as op lists for a small interpreter,
+not as C tables). The format is described in ucode.c. I build the
+file with my own scripts from the RT-AX56U firmware, but I can not
+share it. Arend, would Broadcom be open to put it into linux-firmware?
+
+Questions for this RFC:
+- Is a new driver below brcm80211/ fine, and the name brcmax?
+- Is it ok to keep the PHY init data in the firmware file?
+
+Structure:
+- 1-3: bcm-pmb power domains for the two WLAN slices
+- 4-5: brcm,bus-axi binding to DT schema, BCM47622 WLAN subsystem
+- 6-13: bcma support for the embedded WLAN bus and d11 rev 130
+- 14-15: DT nodes. They apply on top of my series "ARM: bcmbca: Add
+  BCM47622 and ASUS RT-AX56U" (v4), see the prerequisite IDs below.
+  The other patches also apply to net-next.
+- 16-25: the driver, split by file to make the review easier. It
+  builds with the last patch.
+
+Wadim Mueller (25):
+  pmdomain: bcm: bcm-pmb: Move SoC specific data into a struct
+  dt-bindings: power: brcm,bcm-pmb: Add BCM47622
+  pmdomain: bcm: bcm-pmb: Add BCM47622 WLAN domains
+  dt-bindings: bus: Convert brcm,bus-axi to DT schema
+  dt-bindings: bus: brcm,bus-axi: Add BCM47622 WLAN subsystem
+  bcma: host_soc: Add support for an embedded WLAN bus
+  bcma: Translate core addresses through the bus ranges
+  bcma: scan: Fix core revisions of 128 and above
+  bcma: scan: Skip cores with slave port at address 0
+  bcma: Add BCM63178 chip ID
+  bcma: Reset the second master wrapper
+  bcma: core: Pulse FGC after reset on d11 rev 128 to 132
+  bcma: host_soc: Add BCM47622 WLAN bus
+  ARM: dts: broadcom: bcm47622: Add #address-cells to the GIC
+  ARM: dts: broadcom: bcm47622: Add PMB and WLAN buses
+  wifi: brcmax: add headers for the BCM47622 802.11ax driver
+  wifi: brcmax: add core, firmware and microcode loading
+  wifi: brcmax: add PHY and 20704 radio init
+  wifi: brcmax: add RX calibrations and noise measurement
+  wifi: brcmax: add TX power control
+  wifi: brcmax: add DMA, buffer memory and RX status ring
+  wifi: brcmax: add MAC control, beacons and keys
+  wifi: brcmax: add TX path and rate entries
+  wifi: brcmax: add mac80211 support and debugfs
+  wifi: brcmax: add Kconfig, Makefile and MAINTAINERS entry
+
+ .../devicetree/bindings/bus/brcm,bus-axi.txt  |  53 -
+ .../devicetree/bindings/bus/brcm,bus-axi.yaml | 161 +++
+ .../bindings/power/brcm,bcm-pmb.yaml          |  11 +
+ MAINTAINERS                                   |   7 +
+ arch/arm/boot/dts/broadcom/bcm47622.dtsi      |  38 +
+ .../dts/broadcom/bcm6755-asus-rt-ax56u.dts    |   8 +
+ drivers/bcma/Kconfig                          |   4 +-
+ drivers/bcma/core.c                           |  91 +-
+ drivers/bcma/driver_chipcommon.c              |   7 +-
+ drivers/bcma/driver_chipcommon_pmu.c          |   3 +
+ drivers/bcma/host_soc.c                       |  50 +
+ drivers/bcma/main.c                           |  30 +-
+ drivers/bcma/scan.c                           |  79 +-
+ drivers/net/wireless/broadcom/Makefile        |   1 +
+ .../net/wireless/broadcom/brcm80211/Kconfig   |  14 +
+ .../net/wireless/broadcom/brcm80211/Makefile  |   1 +
+ .../broadcom/brcm80211/brcmax/Makefile        |   6 +
+ .../broadcom/brcm80211/brcmax/beacon.c        | 214 ++++
+ .../wireless/broadcom/brcm80211/brcmax/bmc.c  | 177 ++++
+ .../broadcom/brcm80211/brcmax/brcmax.h        | 441 ++++++++
+ .../wireless/broadcom/brcm80211/brcmax/cal.c  | 705 +++++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/core.c | 233 +++++
+ .../broadcom/brcm80211/brcmax/debugfs.c       | 269 +++++
+ .../wireless/broadcom/brcm80211/brcmax/dma.c  | 219 ++++
+ .../broadcom/brcm80211/brcmax/iqcal.c         | 396 +++++++
+ .../wireless/broadcom/brcm80211/brcmax/key.c  | 122 +++
+ .../wireless/broadcom/brcm80211/brcmax/mac.c  | 390 +++++++
+ .../broadcom/brcm80211/brcmax/mac80211.c      | 737 +++++++++++++
+ .../broadcom/brcm80211/brcmax/noise.c         | 316 ++++++
+ .../wireless/broadcom/brcm80211/brcmax/phy.c  | 176 ++++
+ .../broadcom/brcm80211/brcmax/phy_ac.c        | 321 ++++++
+ .../broadcom/brcm80211/brcmax/radio20704.c    | 636 +++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/rate.c | 552 ++++++++++
+ .../wireless/broadcom/brcm80211/brcmax/regs.h | 222 ++++
+ .../broadcom/brcm80211/brcmax/rxhdr.h         |  54 +
+ .../wireless/broadcom/brcm80211/brcmax/seq.c  | 313 ++++++
+ .../wireless/broadcom/brcm80211/brcmax/shm.c  |  24 +
+ .../wireless/broadcom/brcm80211/brcmax/sts.c  | 199 ++++
+ .../wireless/broadcom/brcm80211/brcmax/tpc.c  | 457 ++++++++
+ .../wireless/broadcom/brcm80211/brcmax/tx.c   | 987 ++++++++++++++++++
+ .../broadcom/brcm80211/brcmax/ucode.c         | 204 ++++
+ drivers/pmdomain/bcm/bcm-pmb.c                | 270 ++++-
+ include/dt-bindings/soc/bcm-pmb.h             |   2 +
+ include/linux/bcma/bcma.h                     |  15 +
+ 44 files changed, 9097 insertions(+), 118 deletions(-)
+ delete mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.txt
+ create mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/Makefile
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/beacon.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/bmc.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/brcmax.h
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/cal.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/core.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/debugfs.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/dma.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/iqcal.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/key.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/mac80211.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/noise.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/phy_ac.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/radio20704.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rate.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/regs.h
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/rxhdr.h
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/seq.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/shm.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/sts.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tpc.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/tx.c
+ create mode 100644 drivers/net/wireless/broadcom/brcm80211/brcmax/ucode.c
 
 
-
-On 12/7/2026 7:47 AM, Baochen Qiang wrote:
-> 
-> 
-> On 12/2/2026 1:57 PM, Aishwarya R wrote:
-> 
->> +void ath12k_mac_op_sta_pre_rcu_remove(struct ieee80211_hw *hw,
->> +				      struct ieee80211_vif *vif,
->> +				      struct ieee80211_sta *sta)
->> +{
->> +	struct ath12k_vif *ahvif = ath12k_vif_to_ahvif(vif);
->> +	struct ath12k_sta *ahsta = ath12k_sta_to_ahsta(sta);
->> +	unsigned long links = ahsta->links_map;
->> +	struct ath12k_link_vif *arvif;
->> +	struct ath12k_link_sta *arsta;
->> +	u8 link_id;
->> +	int ret;
->> +
->> +	lockdep_assert_wiphy(hw->wiphy);
->> +
->> +	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
->> +		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
->> +		arsta = wiphy_dereference(hw->wiphy, ahsta->link[link_id]);
->> +
->> +		if (WARN_ON(!arvif || !arsta || !arvif->ar))
->> +			continue;
->> +
->> +		ret = ath12k_mac_clear_peer_keys(arvif, sta);
->> +		if (ret && ret != -ENOENT)
->> +			ath12k_warn(arvif->ar->ab,
->> +				    "failed to clear peer keys for %pM link %u: %d\n",
->> +				    arsta->addr, link_id, ret);
->> +	}
-> 
-> missed one nit in earlier review: ath12k_mac_clear_peer_keys() now only uses arvif to
-> reach ar->ah->dp_hw and sta to find the dp_peer. That dp_peer is per MLD, so the first
-> iteration already clears every entry and the rest is unnecessary?
-> 
-
-Thanks for pointing this out. will fix this in next revision
+base-commit: 7e987df82b4e02d4c742dfdf4185593cc0536302
+prerequisite-patch-id: fa57f49dce9a06e296351ad8cd6a8276cb335e6f
+prerequisite-patch-id: 778e52b5260b8115cff2ab3ac419b666c9557a61
+prerequisite-patch-id: 8fe12b26c9f4e791154653fe2a8549b65e7944ad
+-- 
+2.56.1
 
