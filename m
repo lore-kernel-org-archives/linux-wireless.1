@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797169929;
-	b=YB9T1rhgRqn7M0nlk8M6vr3PG5oD/RCXh3kngPc1u7cdxGnNG12uJ6wZjod22kqJ14Bv
-	 txHIrAcm1bG96tfJzGPoF+wMx4PAe8Xt2i69C+RY9x/o98A83uhpPRDpqM1OMUGL+HNXP
-	 oqs6HGKSRM4POWqp5lD1jVBN+/oNYx0Xim3SyLViDoHJyQT41J9gLrYqJE4m4HtT7BYtU
-	 yZOi45bzsUdyROp70t0uMaB2mql/FtT7I9YsCZpu69GyaNPNyBmQymvzdA0LlmUBrJJot
-	 qTXum5bv2qSKJ6HyHr+wKFQHaDyMHT0zeLMHr5ZNZrOxac06NfWUgYfyVP6oqmIIaBA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169929;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fYgjyja89u6jQCa+6TBsliPhUQ9p3YT6vD8ShEyoTDM=;
-	b=wQbRQi7o0FDMKd4jON1WvidWg30kR7vZgl3xPJS+m2rYnHZtCe/ek4aD6c6fJsdI7wJr
-	 QjfDcig491y0BxGJtvrxZiweYjEC9sQajo1cKKRbQ6RznVgJkAbFWc3qKuHYEPX3/iEdq
-	 1VqP1yKoZPdA7sGM6W4YL4kbPujoRbSv/g3Kos9OaiOXo8rvP5xleNRgg4cDX9nCZdwRc
-	 ZO6RG5kzrdnOXKtWpspolBR0SmnMHLuVHEn5KisdJoQdV4dHQl35GYgCufdjFVkSwHFdb
-	 X7zsOUIutnRL+YTtaE/kbDoVjQ1EY2r35zRWTUSThdDBYNpi96GAfdrCykYpF1VP48Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nURJBG3t;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0300606A31D;
-	Sun, 13 Dec 2026 13:52:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nURJBG3t
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797169928;
-	b=w4dP4JpVfn5IyD4jYdMKlERjLAlCX68NFs3G0vAEq9JuMdVzqOC6sBQDtnUd7x/b00E3
-	 BDSICkEaj4x1T2wjcb1oJPf8mw/GA+XifkMOvmw19qkAfSWPxyNhpY2YLb/3KW9FUxtp5
-	 ddzvIMFBSayQK0g7KtKHymTFoPgfVRE4oS2iZ94yZ9/W2KJCgUl59m1AtatI1S8BnBdoj
-	 /ZgZaee3c4/uZ8FJTk1BJ60vPyxP1hrxF8i9C4VXWEpVi0tFkIeBK8gt6utM9wEyupJKJ
-	 Z4ig7hIvFgU5XFH0sd4vGmB7MvBcyCSy+pmC9xNBxoqs7hJhIkiXF7f+cqr2UmPfubQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797169928;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fYgjyja89u6jQCa+6TBsliPhUQ9p3YT6vD8ShEyoTDM=;
-	b=zp1rGfTPHOoy8ru5RDRIzyY+9HxHKzxypz0NLo1sXBZJ7QuRl9XpG6Nv16Rn1GFbyW3p
-	 PGakbw0g43RyyFKVdO4k4sGrVR6nDyu0VhIX4YqzvrvdNk2pMacrEkO/tkHPfVNRwQP+N
-	 o35JOWTKJ1R3bcg8/9BVM5Kc1aHprY4ri6EgWFzJVsycef0xHtzgG4gFxKpwuYXU7o9Lm
-	 SgVk0fc6OtWV5r0zV7qBHD87M+S7gNssYnokyB2UgCfY1C/Fg9czPefY8HFrmdp/G44sD
-	 RrOG2HR02oJYsxugegPPQI0KlvlvMcvBsG6b9NXO5wCYo1jkirix6DPYJw37AKci3xA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797171210;
+	b=x8cGB1C+uUrpkcsj7UeCKgs3wVbv5Fl/hYps4gc5rjkLf5DXJtxWeInCMWkBp9jHFOOl
+	 ZCcysvhRyjLOdYg9EOE+PPl/ni2vfvp2RWtJbw35wOkCpONUB89k/TgGzvTZzk/NYCFYO
+	 HIA6tRRMmWyeOfzRnRjwrEGLS7Yl/W+fNf/0Dba5p6mx5K2NGV4Y5MCohOe9ChUv9XjQ0
+	 LBKvR+C2FowJzVE7jKfFS36hWlw/KTsLplKpUmUHJ9zK0wXsPuk5U+iDIjDg90cV4OxHG
+	 PU9f7wUdp8VC7ep86iHdR6QsrHgO1EvoDD3dW5UEb8diTk6wX4P4RO09iVDu+JmwHCA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797171210;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=KYWOu1CvqS+cRO03TkJuBYF5W+B4nsadYlC4JPFpZV4=;
+	b=31QF8XN2hRi5QLJvKuBVcMwjAMzHSItlStdRsxZjbkHBRHAgjaBkCUZh4EEPY0JH2wKZ
+	 7s/mgU7QDy1Clq2eqbBOg1zoIHB8kv7lxG3iHfMSy8tx9sDSeBV34SF4FE9M6zAt5zWLy
+	 VjyByOvW0M2WCtd9YDrg7P5m2R7mftiXahZVFp0LUAFZdDZp/Iu7KjfP4JI8tmxjDvA3/
+	 PVfgdp6X0HXHS6S2aeEpbeP9o4mlTcgH6ng1mF637SqNzTpN8yBGGn6boLNPM3qWqwfeu
+	 +YgOikK9c3EcQJDYgyYtfUGtFlr3lxEd69Rfx4Fyb5orYyPdkaXK4NoI/FFgeGpPDjw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bIhc7RzO;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DFF951F00936;
-	Sun, 13 Dec 2026 13:52:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797169928;
-	bh=fYgjyja89u6jQCa+6TBsliPhUQ9p3YT6vD8ShEyoTDM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nURJBG3txxHNAi0nAL1YkEqePTt8NO9bPAC5ylNqo2PF3OkT5DGF4lQ89EhoJAPUl
-	 EdByUwW6U5MzVQLNoiqkUEQd8DIDzh7SUIhSusUT68ab9ol26zkwRPB2Bv6XwvV24r
-	 8GkP0LOBiztbp6WeMjV/+RkgLHfq+KlC5fRm+4r8W9vp81EatFa1SEJfxdrYjBqc5H
-	 QX0O9YuIGsBcCott/ZlBeOnT6YIDc4rbz0C/vVa5UEAhtgZdPeTugqYO2X7uxw3OIJ
-	 b8SeiwRL4bJIzjeOwJYWgUKbnOT+FnXkHQmIv070YSADjJ3EQ8kkS3gmko2XNDuOIP
-	 ViTG4vi2zUS6A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3DEC8534CF;
-	Sun, 13 Dec 2026 13:52:07 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 13 Dec 2026 08:52:07 -0500
-Subject: [PATCH wireless-next] wifi: mt76: mt792x: tear down the device
- when disconnect cancels the init work
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD48606A31D
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 14:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD48606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bIhc7RzO
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2112663c88.0
+        for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 06:13:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797171209; x=1797776009; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KYWOu1CvqS+cRO03TkJuBYF5W+B4nsadYlC4JPFpZV4=;
+        b=bIhc7RzOcl2NDprI9wtV0Ko1D/oOzugPBsDIp8WUgwzN81pnxy4Pvmjl7vvQDnBZdt
+         nHDZhTzTxfILDHJkoSiM3InwW+0aZAAIbj58zp/4KWJcSYSB8rEV1vxDqdFU4fbW2JeG
+         n0ktMyM8tVDOnBuNc/rFcNumqio5LN3FI+fXB12JzBG2Vuarsbf3WPgYSoiibz3ImdTr
+         iV1VCQ1AIQtJmiRNwD4+oESDt18RCgRP9x9nK0iylwM8X5nGytKwp16+FGe1MV+goyGJ
+         cOZQF/5/7e6WH7/Y9OZlUWPS9kKmHW1/zaMmuRxIbjsxuI273XXGJMImei0W1cP9nPC6
+         wmUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797171209; x=1797776009;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KYWOu1CvqS+cRO03TkJuBYF5W+B4nsadYlC4JPFpZV4=;
+        b=n3HiRgQyHfexItOIPfS8v7+Y7EsCqGWDPei9xaWGThuZE5y/IvNEZh2/H5XJbqrymS
+         o/m46XbMmbXIzTc0NLxh8ZmuC31fDKLpA/H/MkIm3NptYi/QRZwywpVQLk4IJNcn0Hbx
+         mpDbCX9GbNGK7TLVN3cyUc0t83YL+LHSFK6LOU6ElB6W/2dHU2/b5vQMk6IiBAwFkNjM
+         mf2RCzfDEzaA0nUL4E3u5u56imRT11p0NnQfSVfeozy6HAgmeSxu3uWEqZgsrtBKr9fH
+         0BPdbfuOuShrkKVECiB9KHeotxVWQZXllB7giCjwQxctrbRYXF6W0hS+DKgsZ43C+Gm7
+         ejVA==
+X-Gm-Message-State: AB4q+uF9rfqIExDDQqGCHNVJa1G9A+RhzrU58DDNqeckq0zgsR1DQf7e
+	CyfDi0MHuVGAxv3QtGUKqePkUsM5QseHbg1KYcXlw3JTqqrM17vjVHci
+X-Gm-Gg: AZFdTZc6hOgnzai1R9MURKiOq8nFp1cHthL3HDXWjE66HYx6AP53u/7PhlG/ZAnQxNq
+	8wLlA6u/A4eP8uUe4Ekk0kY8djvV+ozN596t+LJCewYuZLHkesbM/3/kMEj/tCrHhKINGY/kVSp
+	jBeXfCdrCDGTHJPvff7xP7c8TgdTskOBdNBd9dcpj6Ke4BfypFVEZqQJoI1h+6VbArDGrQ6/294
+	16fgwzWR3boFSYugtSu2NXey4wFKI39TC3/XHNRUPseV3bDrSXkpvFrpyApTgz8MZyKjQ5DjWiA
+	C68Cpg17aUqEckVvi/0YRrdodhOUL8aTv0sYJhnZyhZM44WPwONDn7qSjsLo7XHKsN4xkbP1UOR
+	WmMGWddErWm5e56fu30mY0vTHCVGMFO/IY1u4JmMtNluDTEqn6wifI/WS8dskd2TmXth8yEsvdF
+	yOp75MYFUfV/5joM1gFCgyUHKHYupIa5J4JkIt1/W5vBE0X3P9zhLy8qf+SmfbDFU+avulctjmP
+	vFZuuf5k8FnT3gm4CYnu38C+ungy6qgFqR8eP7Le3t07y7ITzOeCldE7VDzSr/3y8moIr6PBMuH
+	NhTEjUxwJB/kwEOhlSoDELc3uaAX9JAAK0Z3Rogn32luoFT2PgFGqW2umSgpYmi43/IjIRdacRy
+	/T/CZzz3pKO+pJ/MEzEuQa31f8rE=
+X-Received: by 2002:a05:7300:7496:b0:389:a992:beeb with SMTP id 5a478bee46e88-389fc948884mr4710290eec.14.1797171208666;
+        Sun, 13 Dec 2026 06:13:28 -0800 (PST)
+Received: from CHARIZARD.lan ([152.59.79.53])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm20395146eec.3.2026.12.13.06.13.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 06:13:28 -0800 (PST)
+From: Sahil Bakshi <sahilbakshi2001@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	Sahil Bakshi <sahilbakshi2001@gmail.com>
+Subject: [PATCH] wifi: ath11k: allocate RXDMA monitor buffers lazily
+Date: Sun, 13 Dec 2026 14:11:36 +0000
+Message-ID: <20261213141136.5316-1-sahilbakshi2001@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,141 +94,125 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-disp-265a8e92-v1-1-c1b4b8ad2039@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/z2Nyw7CIBBFf6WZtWOAvhtj/A/jAuigGPsQqJqY/
- rtUG5d3JuecN3hyljw0yRscPay3Qx8H3ySgL7I/E9o2bhBMFFzwFFWGrfUjiiKXFdUiHkrOTG0
- qpQVEbHRk7OurPMLTOrqR99jTK8Dp9/aTupIOi3YFHN2nmA4r1UVCftNNslvL7F+uTCEMyxg+O
- DIsq1KmheGSt/owuiEM/baj/SJW0hPqoetsaJK8VoLlmcmJt3Ca5w8yqvmx+gAAAA==
-X-Change-ID: 20261213-b4-disp-265a8e92-b4710f9f8bc2
-To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: Hao Zhang <hao.zhang@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, Deren Wu <deren.wu@mediatek.com>, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, linux-wireless@vger.kernel.org, 
- Viktor Pashaiev <w.paszajew@gmail.com>, linux-kernel@vger.kernel.org, 
- Quan Zhou <quan.zhou@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169926; l=5151;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=Lsf7H6WN0o+JkwWjleEIAMoP883X+ao0ujqoTlINm1Y=;
- b=D4sToBP/Dvqz5UUhB19JkajSaSXjNcDWvC1iucuYX2+15r7f9q97VBAa6PvY0cQnBEU3eUdZX
- 1JyDlygndaRDLZABkQUjhnIUa0Va6xU+iJg/o7e9krmznGtyYTthFCm
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+When rxdma1_enable is set, ath11k_dp_rxdma_pdev_buf_setup() eagerly
+populates rxdma_mon_buf_ring with DP_RXDMA_MONITOR_BUF_RING_SIZE (4096)
+RX skbs at pdev initialization, pinning host memory even when no monitor
+interface is active.
 
-mt792xu_disconnect() returns early when MT76_STATE_INITIALIZED is clear,
-which means it cancelled the init work before the work ran: an unbind
-or a driver unload right after probe. Probe has already submitted the
-RX URBs, and with soft_unbind the USB core does not kill them while
-the device is attached. The early return leaves them live and leaks the
-device. devres then frees the RX queue entries, so mt76u_complete_rx()
-reads freed memory when the device sends data, and after a module
-unload, the next giveback of those URBs calls into the unloaded module.
+Defer populating rxdma_mon_buf_ring until monitor mode is started via
+ath11k_dp_tx_htt_monitor_mode_ring_config(), before enabling full monitor
+mode or configuring the HTT monitor RX filter. If the ring already holds
+buffers (e.g. monitor stop followed by restart) or monitor mode was
+already active during setup, reuse the existing buffers. Once populated,
+buffers remain in the ring until pdev teardown in
+ath11k_dp_rx_pdev_free() so stopping monitor mode does not race with
+NAPI/DMA or desynchronize the LMAC SRNG pointers.
 
-Drop the early return. mt76_unregister_device() does nothing for a
-device that was not registered, and the rest of the teardown only
-touches what probe set up. The PCIe and SDIO remove paths have no such
-check.
-
-Fixes: 1c71e03afe4b ("mt76: mt7921: move mt7921_init_hw in a dedicated work")
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Signed-off-by: Sahil Bakshi <sahilbakshi2001@gmail.com>
 ---
-This goes on top of "wifi: mt76: mt792x: stop deferred work before a
-USB device is freed":
-https://lore.kernel.org/linux-wireless/20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me/
-It needs 1/5 of that series to apply. It also needs 4/5: the teardown
-that now runs does register I/O, and without 4/5 a control request that
-times out there can queue the USB reset work after it was cancelled.
+Tested on OpenWrt (backports-7.2, Linux 6.18.67) on a 512 MiB dual-radio
+JioRouter AX6000 JIDU6411 (IPQ9574 AHB 2.4 GHz WLAN.HK.2.9.0.1-01890 +
+QCN9074 hw1.0 PCIe 5 GHz fw 0x290b8862, FW memory mode 2):
+- Saves ~36.8 MB idle MemAvailable (161,696 kB -> 198,492 kB) when no
+  monitor interface is active.
+- Verified monitor start -> stop -> restart capture cycles on both
+  radios (including QCN9074 full_monitor_mode) with 0 RXDMA overflows in
+  soc_dp_stats and clean dmesg.
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 31 ++++++++++++++++++++++++-
+ drivers/net/wireless/ath/ath11k/dp_rx.h |  1 +
+ drivers/net/wireless/ath/ath11k/dp_tx.c |  7 ++++++
+ 3 files changed, 38 insertions(+), 1 deletion(-)
 
-Seen on a software model of the MT7921U (raw_gadget on dummy_hcd)
-under KASAN, with the window between probe and the init work forced
-open: a work item that does not sleep holds a CPU's worker pool
-(workqueue.cpu_intensive_thresh_us=0), the driver is loaded by a task
-pinned to that CPU, and the interface is unbound through sysfs as soon
-as the load returns.
-
-  before: the unbind returns in 8 ms and the queues stay up. The first
-          event the device writes gives "BUG: KASAN:
-          slab-use-after-free in mt76u_complete_rx", an 8-byte read
-          of memory freed under devres_release_all(). The series above
-          alone gives the same report.
-  before, the modules then unloaded and the device unplugged: rmmod
-          works, and the unplug gives "Oops: int3" with the instruction
-          pointer one byte past the old address of mt76u_complete_rx(),
-          called from __usb_hcd_giveback_urb(). Freed module text is
-          filled with INT3 here.
-  after:  no report in either case. mt76u_queues_deinit() and
-          mt76_free_device() run once, the device's writes are not
-          picked up, the modules unload, and a second load probes the
-          device and registers wlan0 again.
-
-An unbind after the init work has run takes the full teardown path
-before and after the patch.
-
-I have not seen the window open by itself. A CPU that is busy with
-another work item is not enough: a per-CPU pool starts the pending work
-once the running one has used workqueue.cpu_intensive_thresh_us of CPU
-time. That is 10 ms on the x86 machine I ran this on, and the kernel
-scales it up to 1 s on slower CPUs. What is left is an unbind that
-comes between probe queuing the work and the worker starting it. The
-ways I found to cause that unbind: by root (sysfs, rmmod), by a usbfs
-user with write access to the device node, or by a USB reset of the
-device that happens to come at that moment. By reading, a real unplug
-in that window only leaks: the core kills the URBs first.
-
-mt7925u goes through the same function. It was read, not run.
----
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index a897d9f4807f..4d4933601655 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -523,14 +523,10 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- 	cancel_work_sync(&dev->init_work);
- 	mt76_worker_disable(&dev->mt76.tx_worker);
- 	mt792xu_reset_work_cleanup(dev);
--	if (!test_bit(MT76_STATE_INITIALIZED, &dev->mphy.state)) {
--		set_bit(MT76_MCU_RESET, &dev->mphy.state);
--		wake_up(&dev->mt76.mcu.wait);
--		skb_queue_purge(&dev->mt76.mcu.res_q);
--		set_bit(MT76_REMOVED, &dev->mphy.state);
--		return;
--	}
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b34..3dc2d9a70 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -492,6 +492,34 @@ static int ath11k_dp_rxdma_ring_buf_setup(struct ath11k *ar,
+ 	return 0;
+ }
  
-+	/* Even if the init work did not run, probe has submitted the RX
-+	 * URBs, so the queues have to be torn down.
-+	 */
- 	mt76_unregister_device(&dev->mt76);
++int ath11k_dp_rxdma_mon_buf_ring_setup(struct ath11k *ar)
++{
++	struct dp_rxdma_ring *rx_ring = &ar->dp.rxdma_mon_buf_ring;
++	bool empty;
++	int ret;
++
++	if (!ar->ab->hw_params.rxdma1_enable)
++		return 0;
++
++	spin_lock_bh(&rx_ring->idr_lock);
++	empty = idr_is_empty(&rx_ring->bufs_idr);
++	spin_unlock_bh(&rx_ring->idr_lock);
++
++	if (!empty)
++		return 0;
++
++	ret = ath11k_dp_rxdma_ring_buf_setup(ar, rx_ring,
++					     HAL_RXDMA_MONITOR_BUF);
++	if (ret)
++		return ret;
++
++	spin_lock_bh(&rx_ring->idr_lock);
++	empty = idr_is_empty(&rx_ring->bufs_idr);
++	spin_unlock_bh(&rx_ring->idr_lock);
++
++	return empty ? -ENOMEM : 0;
++}
++
+ static int ath11k_dp_rxdma_pdev_buf_setup(struct ath11k *ar)
+ {
+ 	struct ath11k_pdev_dp *dp = &ar->dp;
+@@ -501,7 +529,8 @@ static int ath11k_dp_rxdma_pdev_buf_setup(struct ath11k *ar)
  
- 	set_bit(MT76_MCU_RESET, &dev->mphy.state);
+ 	ath11k_dp_rxdma_ring_buf_setup(ar, rx_ring, HAL_RXDMA_BUF);
+ 
+-	if (ar->ab->hw_params.rxdma1_enable) {
++	if (ar->ab->hw_params.rxdma1_enable &&
++	    test_bit(ATH11K_FLAG_MONITOR_STARTED, &ar->monitor_flags)) {
+ 		rx_ring = &dp->rxdma_mon_buf_ring;
+ 		ath11k_dp_rxdma_ring_buf_setup(ar, rx_ring, HAL_RXDMA_MONITOR_BUF);
+ 	}
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.h b/drivers/net/wireless/ath/ath11k/dp_rx.h
+index f69d9301e..1f84e40ef 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.h
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.h
+@@ -91,6 +91,7 @@ int ath11k_dp_rx_mon_status_bufs_replenish(struct ath11k_base *ab, int mac_id,
+ 					   enum hal_rx_buf_return_buf_manager mgr);
+ int ath11k_dp_rx_pdev_mon_detach(struct ath11k *ar);
+ int ath11k_dp_rx_pdev_mon_attach(struct ath11k *ar);
++int ath11k_dp_rxdma_mon_buf_ring_setup(struct ath11k *ar);
+ int ath11k_peer_rx_frag_setup(struct ath11k *ar, const u8 *peer_mac, int vdev_id);
+ 
+ int ath11k_dp_rx_pktlog_start(struct ath11k_base *ab);
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
+index cac970c92..757916159 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
+@@ -6,6 +6,7 @@
+ 
+ #include "core.h"
+ #include "dp_tx.h"
++#include "dp_rx.h"
+ #include "debug.h"
+ #include "debugfs_sta.h"
+ #include "hw.h"
+@@ -1191,6 +1192,12 @@ int ath11k_dp_tx_htt_monitor_mode_ring_config(struct ath11k *ar, bool reset)
+ 	struct htt_rx_ring_tlv_filter tlv_filter = {};
+ 	int ret = 0, ring_id = 0, i;
+ 
++	if (!reset && ab->hw_params.rxdma1_enable) {
++		ret = ath11k_dp_rxdma_mon_buf_ring_setup(ar);
++		if (ret)
++			return ret;
++	}
++
+ 	if (ab->hw_params.full_monitor_mode) {
+ 		ret = ath11k_dp_tx_htt_rx_full_mon_setup(ab,
+ 							 dp->mac_id, !reset);
 
----
-base-commit: 59b2054f5e1d7f845a07df1504977a05a0c34e8a
-change-id: 20261213-b4-disp-265a8e92-b4710f9f8bc2
-prerequisite-message-id: <20261210-b4-disp-8f62f040-v1-0-787a36f1a1dc@proton.me>
-prerequisite-patch-id: 808b910b83bb755139b72f309acc5f57eb97002d
-prerequisite-patch-id: 5907f704d8989994d25362e4abf85b32a8e9d946
-prerequisite-patch-id: c7eaabe384a9290d85c7f08338e3b296f47ff65b
-prerequisite-patch-id: e23f09b09a723f527def802347efd7f966e0778e
-prerequisite-patch-id: f6a2a2334e5ba243286bbc63c8f1d2ffc6b385f9
-
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
-
+base-commit: 3b39391ba07d70fe9ad7143d6fd42ccc40e95325
+-- 
+2.53.0
 
