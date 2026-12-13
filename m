@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.96
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797137542;
-	b=KPGy5qhDwFajXv4KAvQH8xzKVCBMdi2ByREhtvl/m435YYUpFBZ2tLaPDriOoGSraZ2c
-	 hPHbsZ2E1jyfIfOgE9Wj/1ASH+95Xta40zgdmvvdUg77ZbC0Gbyr3eL4Bj2LbUmTkYuNS
-	 bAYp2RLDLxiz1scOj/m2gvLaaPvgmQkcGWiRiU/b4kpizB22Y7CBvxGkUFe0Aj+BVLpRB
-	 I94n9Cp2W/dk1OrkTVUGphKu7ledMJVze9yGjDG7G3vkMUZ0MS1UVNi3ScT9bPyTnUcrw
-	 MlnSEqAKgRG7H24aCoJ/h2Y3+2FULtifZOQJwj0S80wjkfR8OxG+3vyyFVj/n3UNhUA==
+	t=1797139166;
+	b=tI9u9v/QuZXzgOU7P8fdAy+W2XQHhPEW0hpoHHhsKp7XVUr0iEYCR+BWtyHjttwF8dNr
+	 MF5sR+SwoAhWc6P3yEYOhBPflf52UpPW9dC54dvJY6FsemXAm+6quRlye4+2C/emQsqrD
+	 lHjowwX76e61/otnxS2f6NKz0OmdYTmYAXL1u8f6XWGo05QAjIfdbDfTUO9odNprpVn4j
+	 9auQq8VGMzd003p5esQBe9QVSYcjtKhLXKgC6GDW2+ALc8fhO6DxjwH96mve481OsCN3b
+	 ow4TARmKenqWixlTtUV/sGfss3GCtFdmkdPujrIu3qa3Ap53NjKQJC4WdfqsnoHighw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137542;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=vjAFGQT+JRcTMTWxzToullVfF+hzT75NoM0KkqJZoGo=;
-	b=5AX5Ib+R6vKm4qymShPqOE/Iw2PZ6298JeKc9WxaQ01Nn/LfvnSOmTHE0nm1FkSRnOTK
-	 FWFzdU8YpBm/iTMKfQ7WzgHChAvMKVU6tdWQwGcnlz2cx434P7v+ndBg9bnsPac7HJqqq
-	 EopFsH42LYvjmrKT7XJV6ekmjnYd1+4tBce8b2jZGHGgH3XzD0/wsHGzAlnoAnNLSDUOL
-	 L4mwKir1Ok2HgIT9nfSvy6HbqPtdbNoqz/xa+GZXXF7I+O6+vK0heQHjxh72ttj7DjTFD
-	 5SfOCzgmUPKK0sCJg5ISPx/pCyIaVDxGBjSHzZTprmozhdBqTu9Vwk0RcGobI8WsJMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797139166;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=2JvTi3EPL29M1TlyZD3kbYJzE3KJ0CqJDbgdir1SEpw=;
+	b=qTjyLI7MYvuf7seoXItoQ50W35HisUpE91z2j5x7lSQ+WX5sZNFp604YRbL9/7b75sTB
+	 equAXwEj/jcCEWh/ovIX/QtKSppER1egV+6NGSRSN0gD3prj/VnUGfCMTUXXArKOihHiy
+	 JCECNLZqN66+0P/ZU4zwRlSUdzaI/eYNYSPCWWYCyxnpTWjWTNG2qBLKUu0/ICRcqntqA
+	 hTsXViN/1B/MHLMKqjuk68//vzLyLNC5LtudGamDVOK2+iUz8r0lKr2kkvdEwAz9vWGGK
+	 zgrJb2TAM0WN9TSdKkFYs7YvD2Z9JIGS5Vp7HrsnP4j702e5+e7SnW3KY/yyC2z4Zqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jaeyeong.cc;
-	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=eXkHr3dv;
-	arc=none smtp.remote-ip=185.70.43.96
-Received: from mail-4396.protonmail.ch (mail-4396.protonmail.ch [185.70.43.96])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=SmLmWqo4;
+	arc=none smtp.remote-ip=220.197.31.6
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B109606A31D
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 04:52:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B109606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4041E606A31D
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 05:19:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4041E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=eXkHr3dv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1797137538; x=1797396738;
-	bh=vjAFGQT+JRcTMTWxzToullVfF+hzT75NoM0KkqJZoGo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=eXkHr3dvi/sRBz54cnMF+53sBL0GP33ozQcTS+YjjdWBY3Rv/qrhjVAVtQqR8/+W7
-	 gPbmgGURE7pSrVHr7yjGm6A5qkxps3kApmMz+4uNEXcuMCn9IINAE50reeotxxwLK8
-	 qsM06oS7fImilneh9NCU0Pkonk7RSCRsF1bThT9dh8Y3mLenlcFtxARr/eYlL5UYbX
-	 h8cf2LOaMtovPoeRe5MFhzwLXBBBDmnAgW4YPYKBv6bqdKZeqdU/Ez4tDUGFGikE3H
-	 +M5z9rIaT8QBnzT8SJ5ofKeNRuZHyuXYU8W1WaKYYikFHQByf6XCFm3cWdWpbqQpvZ
-	 u0l7xFczwufPw==
-Date: Sun, 13 Dec 2026 04:52:12 +0000
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>
-From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
-Subject: [PATCH] wifi: mt76: mt7915: synchronize station removal with polling
-Message-ID: <179713752576.2937128.6699460396531023766@jaeyeong.cc>
-Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: 201d813cece1490ea76f6a17009c9bb98062d2a5
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=SmLmWqo4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=2J
+	vTi3EPL29M1TlyZD3kbYJzE3KJ0CqJDbgdir1SEpw=; b=SmLmWqo4YvGyrlbcry
+	7gHrymAP4wpFbxWhxBcl3JilWsq/j7Ksb2YOooiYK1GsOsX3QKm5FaqcTnB7PpbI
+	OtMAPVS94eQw88+8tWFrjyeQy4EBFJ1OIlRzqM5ROJk/B59V/kGN8Dsywn77FyI/
+	yH7J7tKv7QsSOBDY17Q+BhwXs=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3f_+3Kh5rOcmwEw--.7361S2;
+	Sun, 13 Dec 2026 13:18:48 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Felix Fietkau <nbd@nbd.name>,
+	Lachlan Hodges <lachlan.hodges@morsemicro.com>,
+	Vahagn Vardanian <vahagn@redrays.io>,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH wireless] wifi: mac80211: unshare cloned skb before writing mesh header in fast xmit
+Date: Sun, 13 Dec 2026 13:18:46 +0800
+Message-Id: <20261213051846.2625801-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <CAPpSM+TT6m7SZUKYH7=yLC4uxP7k-zrnDjY6SbOtm2+um0HfPQ@mail.gmail.com>
+References: <20261212080444.1256687-1-pointerliu@126.com> <CAPpSM+TT6m7SZUKYH7=yLC4uxP7k-zrnDjY6SbOtm2+um0HfPQ@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,77 +65,29 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f_+3Kh5rOcmwEw--.7361S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrCF1UGFyxtF4ktry3ZFy5Arb_yoWxWwb_Cw
+	s5tryxGw4kZFWjkFnakFsxWrZI93sF93W3X3yYyry3Jr15urZ3JFZ3Grnaqw4fKayvvF1Y
+	kF15ZrWv9r129jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7xRiCztUUUUUU==
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBqhobomseKrp1RwAA3e
 
-mt7915_mac_sta_poll() moves pending stations from sta_poll_list to a
-private list. It removes each station from the private list before
-dropping sta_poll_lock and continues to access its driver-private data.
+On Sat, Dec 12, 2026 at 09:04:54PM -0700, Xiang Mei wrote:
+> It seems you are not following the NOTE generated by your agent. Please read
+> https://docs.kernel.org/process/submitting-patches.html#
+> Also please understand your patch (including the comment) before you send it.
 
-Station teardown can run after that list deletion. In that case,
-mt7915_mac_sta_remove() sees an empty poll_list and returns, allowing
-mac80211 to free the station while the poller still uses it.
+Hi Xiang,
 
-The synchronize_net() between the mac80211 station removal phases does
-not close this race because the poller can enter its RCU read-side
-critical section after that grace period.
+Sorry for the careless mistake. I missed removing that local reminder
+note and adding my Signed-off-by before sending v1. I will be much more
+careful and double-check every patch thoroughly before sending in the
+future.
 
-Enter the RCU section before detaching the global poll list, and wait for
-pre-existing pollers in mt7915_mac_sta_remove() before returning.
+I have carefully reviewed the code and commit message again, and will
+send a clean v2 shortly.
 
-The issue was found by static analysis.
-
-This race was reproduced as:
-
-  BUG: KASAN: slab-use-after-free in mt7915_mac_sta_poll
-
-Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chips=
-ets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
----
- drivers/net/wireless/mediatek/mt76/mt7915/mac.c  | 4 ++--
- drivers/net/wireless/mediatek/mt76/mt7915/main.c | 3 +++
- 2 files changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/=
-wireless/mediatek/mt76/mt7915/mac.c
-index b3d4abf6a9edd..95c30f1a06ea9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-@@ -102,12 +102,12 @@ static void mt7915_mac_sta_poll(struct mt7915_dev *de=
-v)
- =09LIST_HEAD(sta_poll_list);
- =09int i;
-=20
-+=09rcu_read_lock();
-+
- =09spin_lock_bh(&dev->mt76.sta_poll_lock);
- =09list_splice_init(&dev->mt76.sta_poll_list, &sta_poll_list);
- =09spin_unlock_bh(&dev->mt76.sta_poll_lock);
-=20
--=09rcu_read_lock();
--
- =09while (true) {
- =09=09bool clear =3D false;
- =09=09u32 addr, val;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net=
-/wireless/mediatek/mt76/mt7915/main.c
-index a03d89aabe809..7d5b9bc9d8673 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
-@@ -896,6 +896,9 @@ void mt7915_mac_sta_remove(struct mt76_dev *mdev, struc=
-t ieee80211_vif *vif,
- =09if (!list_empty(&msta->rc_list))
- =09=09list_del_init(&msta->rc_list);
- =09spin_unlock_bh(&mdev->sta_poll_lock);
-+
-+=09/* Wait for a poller that moved the station to its private list. */
-+=09synchronize_rcu();
- }
-=20
- static void mt7915_tx(struct ieee80211_hw *hw,
---=20
-2.43.0
-
+Thanks for pointing this out,
+Zizhen
 
