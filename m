@@ -1,100 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797134705;
-	b=g7aKYAt1dfugRYy32iNJG80lnFt4vRv2KuyIFCP35H8Js6pe2ujiDxCBnp0mO5ovGILK
-	 eSDbuVpjxbjedpT+oGPmEnQMG+Mbj38GodTuigS+0C/Dij5H1gLNFEg99Wp9HsQDtoi6j
-	 lt65O6Cddgmxp5wVjzob1wHSHEh/BDaz7Y0stET5i+Tkh6jregfG0cTCBSCDA+SBjoPpV
-	 4ktFbF8McoxqqwBu5568s3dg/mD4Nr7lhr/kVsci+OXm+GnYEfHdZ0XmIRjUfbpJFws2A
-	 OSJK2RtdTrwasg9i8HgudTk6Ya0r98/Xo2yvDLLMEPP+3Uq/bj2e9mXogRGFLvQVmHw==
+	t=1797137180;
+	b=EHjLz9jyF0urG7H4zaqatMRl8+8p4UFzOY6LAVUJ9avMnNNR7/zsLkkyZSGTFM2RAU2M
+	 YiUfpOQE1Ri1bk1C2nI89ZSFWu0Bm0Yd01BzX0QhFMnaggY39TLyZFPhMrDZKOffqf5Sr
+	 Jnz/uIwGbd5/GpswXFqJDMVGu//ruFhLwW2vHRP/9Adf8KuSADxurN2gp8N4hE6FpFjlL
+	 eLkjlB6fBR2BJg+dxcZP1+JlQj5gEwB1el3AHyJlUB3ChaD/Mgw56peX997mx7hUqioL4
+	 jFnmRL3YcHkvwoa2Jj4tjX5Lt+bdDA1gfl6gxYPefJ/qVXtmysm0qmr9HWcAbMsC0+Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797137180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
-	b=YZifYcgs2oH5v1XUxTg0TFPRRX3c2lQU2lIwc0YSgghdoIiNiTe5G0I7sWC1O1yT9MJ0
-	 97flckbwb2jXLNTc6VWPQ59sYYI4PYOL8c4yvv3FiHSLiSwFX8RCrZvXPll4j4ivGm68J
-	 51ROpyXot4W9OXC1K7e0nidaefR6cJIqnM4JkFnRUV2+GzrkYbjMxIfZREtZR/k7Xx/Vp
-	 q6wxTJJnJhUQnm94C2vy6QtzZrpG6Dp72iljotHxttdiGF8kkv6G6Rrk46gXjefnYavoX
-	 FH0yyrkbRNvP1dQTjh6pxCrQ+ONHzSGNN+TqkfG2z1qurM9Z/045tnqNy3DM83rajyw==
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Content-Type;
+	bh=N7vZEkv244VYK3zqH4EMBVosgIOtW2sr7NUUFW/I8jk=;
+	b=bUM4ZS38+s41PIi8amZ+UI7ESdgYI8lAQu6So7p7OAJa/NCdwnsTRikhmS1a49chsQwf
+	 sH3Fj+TeM7zWpSfphYcvU/RtjDKA4H3LSJKxERhtP7t0LqVjEpBds3P5qELUh221Rmzao
+	 U+XB+LnK23igLcSqpFPzvZZyL+jgXWaNY/qDS0kGdSi4hS6e9NWeZjvu8Tz4Eb+WGQqDl
+	 ahK6mfxJmVqqdCrC97dtc1sleZxRYW9EGTzVIJdGVQibT/liEEsNTd6eycgZI6e2QI/8A
+	 u+5rS3b/F5XMoLAf8Bw8dXS7o6PwmEMASJ50p7qA6cALuPhgsvuZFsyAjjhVyitH2Zw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=asu.edu;
-	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="VdQ0cby/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4jDB8SH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2805B606A31D
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 04:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2805B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0CFF606A327
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 04:46:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0CFF606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=VdQ0cby/
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso1549702a12.2
-        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 20:05:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797134704; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C4jDB8SH
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so2351971a12.1
+        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 20:46:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797137178; cv=none;
         d=google.com; s=arc-20260327;
-        b=QXC54RCWsIIjQJqj69nshgAPcs2Z0xtI9QrM3d/ZJyRxK/hnGJCSCPlQ/XRh6m5z7Y
-         5+a+YpGX3549+ZpZKYMsICtUggu6PclHSFO0BmXQ2aQ/oj2dzjBRUvHbtNI1UehYZh+X
-         KnhBTq/XJ4LtPh5p4az7lRADeWK/iDplWNrNjKx967VbdMNJB5o0iMeM33Lf4+jlWXqJ
-         fWneAzbusfDVdI8PhmIZ4hEBq7DctV4QfD8jFh8wRVVouqe2lCSgam5esv9SdGXT1h8W
-         BIfytPOiTkgTci/4mZWFHBN3M0JwAa17wMh2TEbgrjRB5nFVVPrGVEz0pBMKiKgXSwAl
-         3OOA==
+        b=Qmmylc1zGUW5CKXyaynXGIOLvkRkrjdjPyNPDZQVWled6mZgnbcO9qO0iRPHKvNOFH
+         wKMQDcGy1tegygA1I1GIcWN+6kV3FY34sOU4TYyeKeiFvg/s89BA8qpRGIdWqwSRse6R
+         xppsPq/e2CqHKaAO1PCa6OvccGlHn/3W2E1FFeFafLMgGu0nsbIXiQ+OU7/Kw5OYqWkO
+         GUel/NG2TAgl2Nlmup49yTtdRtPSN5fQ9XXUScvIfmfnKW+Av1YrP4+RPyZoGys70+xJ
+         GMfTZUkf7lmLu3bVBHe63Kbj9kPHRmVIIyD89nxfnhZVlUCSmaoYWLOfG4d5aewpMcVw
+         8B6g==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
-        fh=RPOOVjoBikjNaYQyjP/jzcV/RwEaSf46Ru5LT4KV64s=;
-        b=fJ6BJm5Qf7eXHFuVYtqyd7jQT80ddLpIkNqcpyM+5W99lpfWFDaC8feqnNZJ3SPoxI
-         Emf6ug1MgKFJc9AGs4AFh9eGKwQheoQA2Fr6ftmwhvkDJUrr6ubPl70blB5V2+KQRNUD
-         Zc/Bt0w10ttr2nqIrJcd1B3PFwgfEUXR50iGgyiBkFoCICfdURFhAcRvGHUHcxFu9ajc
-         zcT6XMbnKE5376vvaQ6OrDaZ3DdvLkjn7a9+33fgnqE2rUsUl96sNt0QBxiYI9e/mGTc
-         LqoYt+Brdm0mOGnTjzwncYwtDhYdO2BL6WgpdJupmvrSIOq73VQeFG+4Rd5FU+ybKEg/
-         36EA==;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=N7vZEkv244VYK3zqH4EMBVosgIOtW2sr7NUUFW/I8jk=;
+        fh=4EP/xOaSvANPIb52B/lOhgxpt5uECInboZE1QON7h+8=;
+        b=l6a/0g0vsm9FY+CkU5fs5eJVz+TJ/bjJB4GaZWp+4TADBc+edpUoTgKpqCkNeUHyqG
+         Tn7Y1qHWN4gtWVT0jhL1D2MbU5O4muJNEV6KjT9FixG1AUwjfL0CZjAixbMDD7qkVdRp
+         NkIKucKV0MoDRjHlR+xmRvAp3QCqyfsd+cZTeSM1mbARHZhdSZcT7w/NEvYKmoxLGEfV
+         PuwsubGox9ZdfYFQzLaTnXRkLN0TyxjorE7OueOr3bTfdj7R5bGUk6yfqMgWfh7182zN
+         7/JWRsMlJRlqdGJrH2GgVIUtrOlAwardUGFiRfBa6f3WhVXfy2GPLJPii5Uu1c4i/tr3
+         2YBg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797134704; x=1797739504; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
-        b=VdQ0cby/enzW6h7wrEtV2lNpUfhhmN8/81kaW/K5ZqvHIdVENxPTnkjHEE7RLo6fMf
-         fHCfTsRs133A6NtWJMkASdkqDDU7xSBu4k7alo9cV0yqeGL4+Lb7OvoqsnHw2lzHZpCv
-         HcLEMPUTPYYpf/BMtu237RG37De1et3QuX0OwFhw8G9GX/wsJPbvwxQQNtiw5jJV7Poq
-         xTw+dSaKGQ5r5ToG0u3un9aGFWtGbyHlns3LwrHy4gz5IHNGbojIZ4DXvVws4Ti8CP8v
-         pzOj/hLXpx7rP6dEwmEIHcbNXWuWGuYOPUtmtsT9XKFGk0N3inVqMqWncUdMzxK/lzZt
-         erbQ==
+        d=gmail.com; s=20260707; t=1797137178; x=1797741978; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=N7vZEkv244VYK3zqH4EMBVosgIOtW2sr7NUUFW/I8jk=;
+        b=C4jDB8SH2vTpxfE44fu3x/tK2fwrVztWMMpk6Pb93WGRkEOLq9rL1KCCnMtCAP+PZQ
+         DoavP8gI1nnyg3TFrY7Bs4DcOdeeVMGneZNQ19nRV5cU7lCroHawT8FIv4RiTDHf6ob+
+         GYL+4mr/nr+aC5fLwXR4CjL4yAOxDUiRG5omQqLoqDYtE1QO41a+hZ55XWe4AKBOPi3h
+         BU0mhjXIZFCsWyJdxDsCNee3eTY1ap608HA0eI+qsuwhyfQsL5c23vZjk5CeNJY73CuZ
+         URajmiJ1kAN70MP83ETxVLFSPEGbZmeFni2yCjfES3kynsRdk340nJaed7b7npPzGZ7X
+         QWcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797134704; x=1797739504;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797137178; x=1797741978;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
-        b=mcU6ZN3JLPQ0gUKzAP459BK9lGl2lL3j0OGv28dR57Im/WSPG4zd/l81bb9DEOvLel
-         No3Hg6m5UODGqde9DeS5GoVVC0DJxCk4fdlc2ttTv3Eq7d6OjAt0qQD3HrVx5ng05x6C
-         ayvTgeroZ85YPuH5JnbFBLZHdsha1NyiFcv8onXR4kk9+nlxKPAgTgtmHG3FYHZsGmBC
-         0p13fpTouoqYUfjQcPl1wyq5Gkg9qfwuJYTextY3SWZREtpn4btZW2iliNLWYaWR4a6u
-         FFWHZztbgP8Ze9DjYDQM3CPnioJ+U8YUhJ1Q1pm8Fj26mOmleS80qWXlb7zd5ED3edGL
-         Lcog==
-X-Forwarded-Encrypted: i=1; AL+hErEeMvdsiGEbJJ2RCdHyT7XfqISQauy/HGUsm5M6atuYHHI5uA6wh97ZGRG+p2uCWCJX8MeqyXWommGZZMKMCw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmlREhQ5Vp/SvJs0N7T6lqgRhoT8n0BrUNCQE9IH8MJKGx4U28
-	ZauKYMXhgGMRc2BJDLjgyhdfLd1BaUKZ3C7sUTlvZOJxJpz3wgAucJLgvd4/cycMNIq5Ttd+M4e
-	1lMItfIBgAmotDKOy771FhEZz3ZVZ5lyRYEcXqbze9tNOYIsBNl3FHw==
-X-Gm-Gg: AZFdTZf3KzId41PrBidtDuy8E6YR/n1O+zmZoA6iT6ET60nrgIOMjD/nap3LacaSUAC
-	Ib503qm1YdkrqH0BBxSMLOH7hRh6Yzu4beJUjJ3nB/qMCxK+qA32C8wyo/lyrIdhwVD7n5vBnGl
-	XZZsbpMLMOnD9J65mHYAHhptAgBVN5T8Sr8tvWs4921dv4dtmkfZESiskuzBPyj1ueTshmO49Jh
-	Jpr7Uzj66MpNzv2DmmAx3eTjlgBMq3XBg/hBPnxEQcLVSBUTjRw0Yk/2/pHvw9pnEgyHbRoYCPe
-	OgDXVNz7aTHdlEB9gYDdTSaACeiSjaDWugf2PHKa10oZes9weZzz55jToDpYYK08OA7vhJoA0N6
-	n8LNTtOsYrmlHL6i/P8qnOvReAu/yjNIJyYqoOGxBIAKqBH3NFVXZVydGTNP4dkwIzVQh5g==
-X-Received: by 2002:a17:90b:5303:b0:3b4:1ada:3c89 with SMTP id
- 98e67ed59e1d1-3b8ea01c434mr1779440a91.43.1797134704363; Sat, 12 Dec 2026
- 20:05:04 -0800 (PST)
+        bh=N7vZEkv244VYK3zqH4EMBVosgIOtW2sr7NUUFW/I8jk=;
+        b=L5jGXqCYDtGdIgaarsjWf0k/t178n/Hh0yKCpFsnr6v44beb8vHtxTmHPRKQBuYohI
+         J44OAWj2bsnwcqK0kOHu0Eo5trolecLpGMaUiLiEBte+IoratptCOZppVRlRWdCUsbRg
+         LDs4ZRpll9NmCzOWxBIquZe0v+h/A9zfGxjzkNjkAMJd4ZLs1RTg+kjHPaxAcWiL8xiE
+         btSQyZU5JpExtLVcP8pR03Tr7hhFZan/uo/hz9wdw937vbpcfh5ErZNpbw85UJfi7hG/
+         enntJaw885yjYc0MXkliisKJJXJRd+iF3cidmQUvb7LlIRpz6g/opeKHSsZvMEkpnW3D
+         kXlw==
+X-Forwarded-Encrypted: i=1; AL+hErF+kZp4GbiF4gOJdS0jqvJ2iCSan2Ejw0LYuL0tvBgDMM72cZ6addxYgJlP4br6GuK53gHkTbr2Mops3ygjIA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4HXSVhtcma9OQYkwnCO95kdZtw8cdKfWhmFO4hH5qY7qw8OhH
+	pXj2Gv2mh4DEYr8mEtJJeYK/CV7VZPzHBPrT3nVW1qiMDV1amF2ptQAPhygURev1Uk5H+GZ7hlo
+	b578KSbMGcKZB9MxAqf0f3Ec83PlMlAxbrIQaIqA=
+X-Gm-Gg: AZFdTZet53qQ5maIc+z6TC9McYUM54Fn/Dnu+257ntCbfp5PGJWfBYq8vGl2mukU1Wq
+	6/rf1uVT0pvoa82E3xDfwoJ26cq9YR8T/4DFkSRRIcNGqr0fYJXCeRb0bKce6h9U29jP2UEOTRr
+	CTzWM+1CsiPeKx1TNcCazI0lMRX2Rfyey3Q5vC0D5fyDky2vsSJcwrLhpxfJGCCwFvYVZPBCiUm
+	argkZ+33pQ2ixaiDd5jQKSS+mIj6D8UiEtI53fpuWwuvacaw3SUQ6Ff8kFULbMAA8+NeNf8kGhT
+	+CELmO6lTWO2d0Ai/2TizH3g2D+pVWBhyc61RftOH7z6j5BmJsZitKrhLatS2C0zvbZnTMJ9jsJ
+	VwzMGu8TDFvIYr/0X7DwKWvL3rPscuqL780ZSn3U=
+X-Received: by 2002:a05:6402:518d:b0:6ba:4be1:9698 with SMTP id
+ 4fb4d7f45d1cf-6c36bacfd9emr1538812a12.7.1797137178149; Sat, 12 Dec 2026
+ 20:46:18 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,82 +101,105 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212080444.1256687-1-pointerliu@126.com>
-In-Reply-To: <20261212080444.1256687-1-pointerliu@126.com>
-From: Xiang Mei <xmei5@asu.edu>
-Date: Sat, 12 Dec 2026 21:04:54 -0700
-X-Gm-Features: Aa3M54r_87OQOYNWAKMoxXBS78F2GZw_tFtRieZ5jE6OxWYsLxD3Tu4odACI8MQ
-Message-ID: <CAPpSM+TT6m7SZUKYH7=yLC4uxP7k-zrnDjY6SbOtm2+um0HfPQ@mail.gmail.com>
-Subject: Re: [PATCH wireless] wifi: mac80211: unshare cloned skb before
- writing mesh header in fast xmit
-To: Zizhen Liu <pointerliu@126.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>, Felix Fietkau <nbd@nbd.name>, 
-	Lachlan Hodges <lachlan.hodges@morsemicro.com>, Vahagn Vardanian <vahagn@redrays.io>, 
-	linux-wireless@vger.kernel.org
+From: varun bakshi <bakshi.varun91@gmail.com>
+Date: Sun, 13 Dec 2026 12:46:06 +0800
+X-Gm-Features: Aa3M54rIUjFiaO8ujZ_N9ie-FNunymtO1f4qmIFLiN5Aa84xk77LABKrPcbgRko
+Message-ID: <CAKE0Y7Kui89JH1QVZO5H65xd6Tg3yKYhZgco42C5gitFiEBasg@mail.gmail.com>
+Subject: [REGRESSION] rtw89: RTL8852BE-VT: Bluetooth A2DP link stalls/drops
+ while Wi-Fi is on (v7.2 -> v7.3)
+To: linux-bluetooth@vger.kernel.org, linux-wireless@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 12, 2026 at 1:05=E2=80=AFAM Zizhen Liu <pointerliu@126.com> wro=
-te:
->
-> When encapsulating a frame in ieee80211_mesh_xmit_fast(), the linear
-> Ethernet header and headroom should be private and writable before
-> pushing and writing the 802.11s mesh and RFC 1042 headers.
->
-> Currently, ieee80211_mesh_xmit_fast() only calls skb_share_check(), which
-> leaves skb->head shared when the skb has already been cloned (for example
-> during bridge flooding to sibling ports or AF_PACKET outgoing capture).
-> It then calls skb_push() and memcpy() in place, overwriting the original
-> 12-byte Ethernet destination and source MAC addresses in the shared
-> linear buffer before __ieee80211_xmit_fast() runs ieee80211_skb_resize().
-> As a result, sibling clones forwarded to other bridge ports or delivered
-> to packet taps receive frames whose Ethernet MAC header has been replaced
-> by the 802.11s mesh and LLC/SNAP header bytes.
->
-> Call skb_ensure_writable(skb, ETH_HLEN) after skb_share_check() so shared
-> linear buffers are unshared while preserving zero-copy handling for
-> headerless clones whose header space is already writable.
->
-> Discovered by an LLM-driven Linux kernel vulnerability discovery tool
-> developed for academic research, and verified in QEMU with mac80211_hwsim
-> on mainline v7.4-rc6.
->
-> Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
-> Cc: stable@vger.kernel.org
-> ---
-> NOTE: Add your Signed-off-by: Zizhen Liu <pointerliu@126.com> above the
-> '---' separator and delete these NOTE lines before sending.
+Hi all,
 
-It seems you are not following the NOTE generated by your agent. Please rea=
-d
-https://docs.kernel.org/process/submitting-patches.html#
-Also please understand your patch (including the comment) before you send i=
-t.
+I'm seeing a similar issue to the one discussed in this thread
+https://lore.kernel.org/linux-wireless/beb5ca62ddaf4c77866056ec8c344a36@realtek.com/
 
-Thanks,
-Xiang
->
->  net/mac80211/mesh.c | 5 +++++
->  1 file changed, 5 insertions(+)
->
-> diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
-> index 8f8814125375..01d75b760d81 100644
-> --- a/net/mac80211/mesh.c
-> +++ b/net/mac80211/mesh.c
-> @@ -800,6 +800,11 @@ bool ieee80211_mesh_xmit_fast(struct ieee80211_sub_i=
-f_data *sdata,
->         if (!skb)
->                 return true;
->
-> +       if (skb_ensure_writable(skb, ETH_HLEN)) {
-> +               kfree_skb(skb);
-> +               return true;
-> +       }
-> +
->         skb_set_queue_mapping(skb, ieee80211_select_queue(sdata, sta, skb=
-));
->
->         meshhdr =3D (struct ieee80211s_hdr *)entry->hdr;
-> --
-> 2.43.0
->
+I have measurements from an HP laptop with the same RTL8852BE-VT and
+firmware. I sampled rtw89/btc_info alongside HCI events with a local
+monitor. I've included a redacted excerpt below. I also saw failures
+on 7.2.15, so I can't confirm the 7.2 to 7.3 regression.
+
+With AirPods Pro playing a local file over A2DP AAC and Wi-Fi on 5 GHz
+, all eight ACL transmit slots fill and HCI Number of Completed
+Packets events stop for the headset. In one stall without discovery
+the controller disconnected after 57 s (LMP Response Timeout, 0x22).
+With Wi-Fi off, all 36,104 packets completed over 770 s,. I've also
+seen drops on SBC.
+
+I compared two discovery modes on successive stalls in one AAC run.
+Discovery was off before the first stall. After 300 ms with eight
+packets pending, I requested BlueZ discovery and checked the HCI
+commands and status. Times are relative to each MGMT Start Discovery.
+
+  Stall 1   BR/EDR only   First completion after 10 ms
+  Stall 2   LE only       Scanned for 2 s, no completions for 3 s
+  Same stall, combined    First completion after 25 ms (19 ms after
+                           HCI Inquiry)
+
+All 10,805 packets completed on the original link. This was one
+ordered comparison. Spontaneous recovery remains possible.
+
+In a separate AAC run I sampled the afh_update bit in btc_info 22,997
+times over 1,174 s (median interval 51 ms). The AFH counter advanced
+by 499. Of 75 observed sequences with the bit set, 73 were single
+readings. The two longer sequences coincided with the two stalls.
+
+  Timing                                         Stall 1    Stall 2
+  Last clear vs first outstanding ACL send      -30.8 ms    -1.0 ms
+  First set vs same send                        +20.3 ms   +50.1 ms
+  Span from first to last set sample              463 ms     422 ms
+  First completion after combined request          28 ms      25 ms
+
+In both monitored runs the coex action stayed WL_5G, antenna path FDD,
+and the Wi-Fi scan counter didn't change. USB stayed active with no
+increase in runtime_suspended_time.
+
+  HP OmniBook 5 16-ba1xxx, Omarchy 4.6.1, 7.3.6-17-omarchy
+  Wi-Fi 10ec:b520, subsystem 103c:88e9, rtw89_8852bte, FW 0.29.122.3
+  BT USB 0bda:b86a, btusb/btrtl, rtl8852btu_fw.bin 0x06ebc65f
+  BlueZ 5.88, PipeWire 1.6.12, WirePlumber 0.5.19
+
+Is there a controller counter that distinguishes a pending AFH map
+transition from a stale status report? Which trace would help explain
+why completions resumed just after Classic inquiry?
+
+Selected events from the first AAC comparison (2026-12-12, UTC+8).
+Times in ms from the eighth outstanding packet in each stall.
+Discovery masks 1, 6 and 7 mean Classic, LE and combined.
+
+Stall 1  /  queue full at 2026-12-12T14:22:44.449+08:00
+       306.72  MGMT Start Discovery, mask=1
+       307.09  HCI Inquiry
+       316.84  First packet completion on original link
+       753.78  Fresh media packets completed on original link
+
+Stall 2  /  queue full at 2026-12-12T14:24:33.014+08:00
+       304.67  MGMT Start Discovery, mask=6
+       308.39  HCI LE extended scan enable=1
+      2311.90  HCI LE extended scan enable=0
+      3305.50  MGMT Start Discovery, mask=7
+      3309.43  HCI LE extended scan enable=1
+      3311.54  HCI Inquiry
+      3330.30  First packet completion on original link
+      3702.36  Fresh media packets completed on original link
+      5318.41  HCI LE extended scan enable=0
+
+Selected btc_info fields from the same discovery comparison.
+The offsets use the same time origin as the HCI events above.
+
+  Stall   Offset ms    afh      bt_info.raw_data
+    1     -911.82     1385     49 00 c9 00 04 7f
+    1     +220.32     1386     49 00 d0 00 06 7f
+    1     +317.28     1386     4d 00 ce 00 04 7f
+    2     -590.32     1422     49 00 c6 00 04 7f
+    2     +220.31     1423     49 00 ce 00 06 7f
+    2    +3225.57     1423     01 00 cd 00 06 3f
+    2    +3330.83     1423     01 00 cd 00 06 3f
+    2    +3702.80     1423     4d 00 cd 20 04 7f
+
+I have additional time-aligned btc_info and HCI logs available and can
+provide further redacted excerpts on request
+
+Regards,
+Varun
