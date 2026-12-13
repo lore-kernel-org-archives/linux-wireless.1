@@ -1,90 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797120060;
-	b=lXxPQNWYcg7hQHLWvs1/2X3DKdpkDGNA2kNw2Jkl3wGCb07uR8HMwI06WjSS0h9tUVKg
-	 U2/gZ1/aXvI7RrGLwrxn2lFGYf2V/3AcBegkMx8QPEc4Kc3WFf/8WE4AkmPHwpoo+OeNf
-	 gGuW1Ase2sQ9ajoxt8ahO/LqgcUWNA0qNjjhMLZHxAcWKp0gGsYaYWVbV5u9xSi98Hzl+
-	 phUZ7cmI1pRnWNwA2jYig0g/1ieeW3Mle+yJ448Y64NSLDpYL3QHbrrZhmFKcYyiFSN3R
-	 Rvre/zP11pkdR7+xe3BK85KL28gUVOJwW4ZhgguLFSrSPDWtuublkg8jwQEb22uH3gQ==
+	t=1797121959;
+	b=izXwLGmJeYmtFOGN8WWZKCrn7mMSYyl3tmHoOHAMFczCUoMiCEHWor9xvxOIHNUTJhLX
+	 bfEamdWvz87bJRA5DTZu4wYNk3CnXpkCVbK15cZhbvKXCqZATczpCVkYu2J3ELuxPZY7/
+	 qwBCvIyeoTSj1QCnToJH7VKVzZx9W9/FZ9M6mmiwsKNiCy4tVvOToIQNN7fJHqmtPxyzJ
+	 zwvmtaKMzZXf6UhW8lUp7XsqTVca+et9H/by5s39v310B7hlh+HNQwonNdFDGYbj+U1y7
+	 +Y19cuexGM8NkSxVHha4xMkGRQJgfEVt2zuYrGPbKXsD0r6XmAUx9roJB9TtB16P7eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797120060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=N9CpQORHaH47gt14SqiBxs6PHsobihWxRBlTurbdSGE=;
-	b=cpehsiYZhfGuXSjoCqS9JcHawwRUhisYargtzfvjPnF2Wa1Fjpmm3bw+Bi4JNTUJptM2
-	 L91M5ZLrVuAkfxW1Bobhr82fZt9tOYue6iSpmeqIA+01GAt6BnKcQHGafsg0MyMeMMrWW
-	 wv12+jo3Tp80DhOO9UbD7rs+Gi4pEMsBqjVZ86iuP4Kc2LHU7wxhcM9ySVyYwfgFdKGHd
-	 F10GRzCKCyaEnC7ABl6U39V+eE6MmcVPuuSxbkw4RFegIn7vLFhS2I5E0h6fyoRaHsxyt
-	 ZjLks5XWL+ldesXz7zpmXdAZVX1WHCuUUEm1IsxIjENjwmTYeIH/a5JEK7cBD0o656Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797121959;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=U8Q287ljSeFgJv/72JhLHAhfYY1utF+UScmg9l9JbJI=;
+	b=23ZYjNerdgAkUuIvGrFIPd9QSDRe5vizTUx29BBexCeJ8VQT6chTbEcQ+ZQkFF7ciU5D
+	 ndzTrRpJmMd34lB9L3xvzc5AdUV7ZAAyRfeA+rC/SzjPoQqsf2KKTQRrhzAf5mKAsWlYi
+	 DYyjsAerPyACvpbvr76M/d2RlvaF9MMQqpo3mqxNhrSAzoPOgWOUrflkDWiD3F1jZpPhP
+	 ejDJhvfGGJxS1lqTrtKpIOKnpSVn52LDjePLoO876zQ0YL3Hi80P0Qk52jPSRWzjH16Fe
+	 5gY/s8ZXkdFgTg+DQHLztrObtAmpKGWLaMeY4uC1c3ULW96GX1xJbqHjBHcnYzvl2jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PhrQ4/rM";
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pYc2T95Y;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kvv1RR7y;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA85606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 00:00:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA85606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D66606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 00:32:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D66606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PhrQ4/rM
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c527383d51eso317377366b.0
-        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 16:00:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pYc2T95Y;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Kvv1RR7y
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BCIaE0q3859350
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 00:32:37 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	U8Q287ljSeFgJv/72JhLHAhfYY1utF+UScmg9l9JbJI=; b=pYc2T95YxU6ija4R
+	Z4bHmRZ1TPh4QeCzrl+yZx87gW4T6hkSZ6V7jCP0BlUvzpK6TiNcHVk2StXoNd78
+	shMumgR3dcwcl29Rww9qu6hxpZoOfPcJbXwp1m4YMJ47wmP5yO+8W7nSA+apPzOD
+	wkypElvqfokAQxYrdQzYfifQG+zotU5rZGq87ModT47G+tNEFzb8+P4qJ64HpdSa
+	GJWRoJ8JVUebHYZD30JllZXCGOZuFg4INEP4a4UBYvKCwtPXqSqFDc7Zia0G0aaB
+	2Q77nOYvRX5R56B746/EqdLyv3QeHG2OzodL4yMVxFqIc83yk1ln1kr5lWUwHtWv
+	KALBEQ==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgygd9prs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 00:32:37 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38751f8cc15so3026522eec.1
+        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 16:32:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797120057; x=1797724857; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N9CpQORHaH47gt14SqiBxs6PHsobihWxRBlTurbdSGE=;
-        b=PhrQ4/rMGkYz0OENUAoJORpNQYzDKPlIF/s6ox+hN1TeRxkmCwHQ0L9eb9TppgK5Jd
-         UVRDAUKNK9RRH91KnvZQgazisWOVI2YXozf6Ac+AXx89FefMzVYofbpsVHJb44FIArfV
-         qLQNOPoqXvZzVsVAem3ehbKTm2PpDD2MHcYyTnHPPKeLe7pzmP75dST9kU2irU9i4W2w
-         djNUIuDdAhYm7TWiBpz3W66nxqNn2WfuOXDe4y5awYbLn+eggtUPnnfVH1jAaxXSh/TG
-         15mYzABGNrhntQ5T8RbJBUgYnNAyZGlHvJcs7p3WeChbV6/i6KvvCN0u8kbRo/XZGYi1
-         AYag==
+        d=oss.qualcomm.com; s=google; t=1797121956; x=1797726756; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U8Q287ljSeFgJv/72JhLHAhfYY1utF+UScmg9l9JbJI=;
+        b=Kvv1RR7ycUz1Cg/iriQ1kHf2h09GtBer1RuEKjLtREsX3ZJFki8YVB7HgPHyZMQORp
+         2Sq4yvpXPk+0EhsqQd8kdodbzCZY613/5TJ+8Et4NUhiHifXWF3ECwNzq0YjbEwsO6/s
+         tEZum30A0UldtkY9p7bAejcPSj0WzkKbpYEBt5gvRXjsfKu9MXmwgePGPjuMZI5SQW4P
+         qjH4IhxXJqeb68CEQpUgD26+ZMuStgNfMBMmecSvQSTTdSTByEWz8BIovXYCRnGi0Bm5
+         VF3E884vtZ0nnZjWoRzHjjmBMKLhFUeEx1cVCCf+m1Aa8XNeqtTCrmFsXUoTDQmD62in
+         y1og==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120057; x=1797724857;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N9CpQORHaH47gt14SqiBxs6PHsobihWxRBlTurbdSGE=;
-        b=zAX8tn94+3JmZEO1BunQZhkBrt4+BexKZk9b+MkVXBq3U0tIgLNrJdjdisWwkjAZwL
-         foqcUFc+xJb4IUhRojaPVsBJhcqkuJYt32qiHDRYNSwJa++ff8KkBmgcHKqLgiOUSV0N
-         DbEoGTY5iB2YUHwrhAl4A4BLHpYvAVCBcHyw74lUWhUdthooQjL/5dPJHXNCdKI8eCuS
-         QoYJ2rqsY7LAp4Vb9pb/+LNDEi5yY59tkhjkYHp4nXmM84zrUL56squzhV10Y+VtUi2x
-         MmmW7MB3zO5QviXWyw11Z/0+/R3Nnr866M7feWO//zvAJaBcF2sV5xrka2ZgoBhH1hOk
-         dnDA==
-X-Gm-Message-State: APuU4Z/bMvdRMhqOQ7vzL067u6+1eSNLUvKhtCJNYqyxgJztPCIKbN2L
-	m/uN2yz//e0KOj+XYKWxHzGyFiTfVffe5s02OKFvlhkh5G0YGB9lEOrcDa65sQ==
-X-Gm-Gg: AZFdTZee985h8m6WKF9xrfo5RWk8h1zLc7UaVzVQGZ1OBk46r4maXfhvIP1LG3pFoyi
-	dc7em85PkFDh2kHVzWFW0kBetlhr2I7T2osqqq+TFp7zfEjfT015jZL4bill/Z69VdJ4ovnP5a7
-	3JE5ZQVvPaNWefN6x2Ipr3XnJid9c1wm12HzexAvceCSIKSw52cPNoVpUA//oKOKGATYl9y8qQ9
-	4161w2aSoHgrrmZFIniTCK199EFtGIDSljbJhs5bCAv8/xdHgpT7D0WDO6sjiK3DKdAp824LMm+
-	YA8tHV2tYzZadlJPYqzIVpq3DU+womizKuUnwkeJcxwvp8kV1DPhQvfBBE3LKdbAzbz0+CUTtH9
-	PCYLai8PQSyVdPAAx4FXDK+WHEXVLJP5EmZBTL5ggqq+AbC618dd9IspDywWgqql6GtahsmraFO
-	Rce96MYhou3SBtcoYzYWgaPL6Sn/+BNhaY5FKZgkdfeVgyF5XzFWHJjmosKaekeRIuLvXadtvkT
-	cpkt2MC4XNLGCieI5yCQEQgZMYckFryMxbGBP0UY5CpJBTQ7ybMyafhvBvzL60Df8KycmrgrpN2
-	7hUI1ZIha8dVbmR6cz7izOL1UFpf76hI3kaU2c/tmg+pAChT8jGBdrFF7fpAGgy3Fj8/sy5gGaA
-	qDLAgEg==
-X-Received: by 2002:a17:907:3ea0:b0:c55:4a9e:a88f with SMTP id a640c23a62f3a-c55e936c18cmr223846566b.2.1797120057246;
-        Sat, 12 Dec 2026 16:00:57 -0800 (PST)
-Received: from komputer-matka.localdomain ([37.31.56.142])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5601789382sm6989866b.14.2026.12.12.16.00.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 16:00:55 -0800 (PST)
-From: =?UTF-8?q?Seweryn=20Kwieci=C5=84ski?= <seweryn.kwiec@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH] wifi: mt7601u: preserve key and IV byte order on big-endian hosts
-Date: Sun, 13 Dec 2026 01:00:42 +0100
-Message-ID: <20261213000042.43831-1-seweryn.kwiec@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        d=1e100.net; s=20260707; t=1797121956; x=1797726756;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U8Q287ljSeFgJv/72JhLHAhfYY1utF+UScmg9l9JbJI=;
+        b=Sjoml4WBO63vIfDU9sqWe45hSkVDKVLyRi1DATKvDJiOgoImwo95GrUckaiNytQspt
+         3wQHLyr9Amny4WzAK4nJxDmgHotJuPkOVAj3pX1ba/L6JUXY0SMYmNEaDlWP0QF+dHd4
+         1BoKg0+fPzBuTGlZZgbmy+7mncHduH9MEL426+1Mtb3XEOJh7G5CT8xs/XX5M3Gn1k4g
+         Kt5SuKudZFk70H8y4e1LgJlVdpfiMU1PXrABzsDpoohcBMWSg4C61sksi5SCWOcVd2FG
+         Ko3tAbRFW0Bz4iEVDoJ7X6Eu/swxju4ORjegfviqDr/poNbaHjm8N//Y3XokM4L/bVf7
+         uYoQ==
+X-Gm-Message-State: APuU4Z+5UyWKFqbSOnTzOEf55vXNOySAWAhEU3dL8ZKPlPN2xwWAyMXa
+	dSEdLoGNEvj8JQ8Y9QzSQzYJqWkNilZ5SmEkBwJWLANAeiJhhTeVleNi5Nx2fXfKWwSmDzEs//t
+	HXAmXqQwLO/yvvDURPlsFxlIaR7fHipbVneXuKs3KnBs6E5CCsywpV+OMGshnHIvMLsooOHLCYL
+	hjIA==
+X-Gm-Gg: AZFdTZfGkKuuxXYFei3Oi1ureLj1Sdfcu8mLkTyvl8Prr3Zet9mj7zYpwP12FJI2wxP
+	xrKKWJuqyuzqu0Qq1zeeb9hKM03tatXK4jp/LbJQ7SvL0upNv804ioDye4a7itIEePvJhwGLOyI
+	Tb0AjpklIIv4x2mUNA3ue1MgfHX3micwjv7R/Q5dA4pIwSC1PiTzIK03qZcXTxTPqQWyORoTFx3
+	RVNiFLcgbOu5K5d4cqzNYzH3yiY1cJKV27moPl+nxifvOdUQSVGC1p0sSbWtYBwfyu4HRf9ccTA
+	22qLfWyMUelDPpVn8uq3BuxtAv7PH0UaoW1KNrNF1fe3gMc9NlV0qE53Xj9lz/tddUg/F6nvYjU
+	82FoebhE0pPI+QhPeAvLrpes4LOcV/xzCWVD8UAiMqvtXKVGjwehu0LZp8JY399DNoz4dobXsmA
+	zW1fhmysEzlBeUb+CJmSta2rLobX0JzwjzQY+nPqE=
+X-Received: by 2002:a05:7301:290b:b0:386:a554:1074 with SMTP id 5a478bee46e88-389f63a9669mr3240984eec.25.1797121955814;
+        Sat, 12 Dec 2026 16:32:35 -0800 (PST)
+X-Received: by 2002:a05:7301:290b:b0:386:a554:1074 with SMTP id 5a478bee46e88-389f63a9669mr3240956eec.25.1797121955132;
+        Sat, 12 Dec 2026 16:32:35 -0800 (PST)
+Received: from [192.168.1.20] (39.sub-97-215-59.myvzw.com. [97.215.59.39])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7714a03sm13729961eec.25.2026.12.12.16.32.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 12 Dec 2026 16:32:34 -0800 (PST)
+Message-ID: <825bceb7-f24f-4097-b697-26fd7df7d1e6@oss.qualcomm.com>
+Date: Sat, 12 Dec 2026 16:32:34 -0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,127 +114,105 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] wifi: ath12k: skip hardware rfkill setup on the Xiaomi 13
+ Ultra
+To: zhongyuan026@gmail.com, Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath12k@lists.infradead.org,
+        phone-devel@vger.kernel.org
+References: <20261208-upstream-ishtar-ath12k-v1-1-c884a13a310b@gmail.com>
+From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Content-Language: en-US
+In-Reply-To: <20261208-upstream-ishtar-ath12k-v1-1-c884a13a310b@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEzMDAwMSBTYWx0ZWRfXxm4suK4KtOiz
+ Oi0S97O0ehqgA3HwdbfLCWfpxbcMJ4hA80G8RSDCb5QLFjT2gA9gsEUK6tidoqCjd/16fvUhowb
+ t8VyvVCsTWo1Y76qDf4XW5EnajweT+ZiOLI0h9Ed18jUVUD3zJ0jG6rjrENWEqMr6jQtPYVNq/1
+ A153UmiIJlPb0DoAiBOxW9bi+DUNUsF+RxaBN/nSSwW3gOePADb8RVuKqPg+m5Kx9h9ZAULowHX
+ 53frEIVQpe7rMIPIIyfoALZgmd5UmXWEDyEnklOD2TU5/qizU2TOmDt9ww7tDHjLvOPnQexDTBt
+ W5b9UPHHL5MVVnZrmHcYyT7UC1BGLclj/zabt52ppfNUB+vdzCXxuZKnhkQHdP1Hu/ahlqpLO6W
+ TKxtulpyQf1/teQKbozEjz14ijPyPIEjenDxKmGdNC5Oo1H3WvGQo7qfObxCzaBgRdBJQyJ1yXp
+ CbXrE89uJiAKvWSAkkA==
+X-Proofpoint-ORIG-GUID: ypdTOjZxHUKxK9TMXuv5datwTR-FtRNs
+X-Proofpoint-GUID: ypdTOjZxHUKxK9TMXuv5datwTR-FtRNs
+X-Authority-Analysis: v=2.4 cv=FYCiV5+6 c=1 sm=1 tr=0 ts=6b1de7a5 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=7UwXyAtrHAWG9Tdc5CO1EQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=rYHPdDU4gqV2XzmVaxkA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEzMDAwMSBTYWx0ZWRfX/Qw4Jybtkokb
+ bQLVwIJ69w+GG+ottkjjVCND77t5bxVE3NDokm9ExUt7B/MfwTiR2fNeA24eCZF6SpuZsFFzcSp
+ xWKLD0B79HWZnAt8xC+gizlZ9WUPFbM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 spamscore=0 lowpriorityscore=0 suspectscore=0
+ bulkscore=0 malwarescore=0 phishscore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612130001
 
-On big-endian systems, MT7601U devices can complete WPA2-PSK
-key negotiation but fail to exchange encrypted data frames.
-DHCP requests time out and ARP resolution fails even with a
-static IPv4 address.
+On 12/8/2026 10:46 AM, Zhongyuan Zhang via B4 Relay wrote:
+> From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+> 
+> On the Xiaomi 13 Ultra (SM8550, WCN7850 on PCIe), the WCN7850
+> hardware rfkill input reads as "radio off", as on the Microsoft
+> Surface machines already in the table, so Wi-Fi stays hard-blocked
+> and the interface cannot be brought up:
+> 
+>   phy0: wlan soft=0 hard=1
+> 
+> Add the board to the broken rfkill table.
+> 
+> Tested on the Xiaomi 13 Ultra with next-20261203 and the board device
+> tree: without this change the interface is hard-blocked; with it the
+> block is gone, and the interface scans and connects to an access
+> point.
+> 
+> Assisted-by: Claude:claude-opus-5-5
+> Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
+> ---
+> The board device tree (compatible "xiaomi,ishtar") was applied to the
+> qcom tree by Bjorn (commit d8c28a57051b, "arm64: dts: qcom: Add Xiaomi
+> 13 Ultra"):
+> https://lore.kernel.org/r/20261204-upstream-ishtar-dts-v1-0-b11242304cd1@gmail.com
+> 
+> Tool use (Documentation/process/generated-content.rst): this one-line
+> patch and its description were prepared with an AI coding assistant,
+> Claude (claude-opus-5-5), credited in the Assisted-by: tag, which also
+> ran the test on the phone. I reviewed the patch and take responsibility
+> for it.
 
-mt7601u_wr_copy() passes byte arrays containing key material
-and initialization vectors to mt7601u_burst_write_regs(),
-which interprets them as native u32 values before serializing
-them in little-endian order.
+you are using outdated information since usage of Assisted-by is obsolete
+since commit 1e035297ffda ("docs: remove Assisted-by references")
 
-On big-endian hosts this reverses every four-byte group,
-corrupting both key material and initialization vectors.
+no need to repost for this -- I'll strip all LLM references from the actual
+git commit text when I apply the patch.
 
-Introduce a common MCU burst write helper that distinguishes
-raw byte buffers from native register values. Copy raw bytes
-directly into the skb while preserving little-endian conversion
-for numeric register values and MCU addresses.
-
-This also avoids potentially unaligned u32 accesses when
-processing byte arrays.
-
-Hardware-tested on a big-endian MIPS32r2 Lantiq xRX200 platform
-with an MT7601U USB adapter (148f:7601) using OpenWrt wireless
-backports 6.18.55. The fix restored WPA2-PSK/CCMP connectivity,
-DHCP, ARP and data transfers.
-
-Compile-tested the driver objects on x86_64 and big-endian
-MIPS32r2 with GCC 15.2.0.
-
-OpenAI ChatGPT/Codex assisted with packet capture analysis,
-source code analysis, implementation and commit message
-preparation. I reviewed the changes, built the driver and
-performed the hardware tests.
-
-Fixes: c869f77d6abb ("add mt7601u driver")
-Signed-off-by: Seweryn Kwieciński <seweryn.kwiec@gmail.com>
----
- drivers/net/wireless/mediatek/mt7601u/mcu.c | 34 +++++++++++++++++----
- drivers/net/wireless/mediatek/mt7601u/usb.c |  9 ------
- 2 files changed, 28 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt7601u/mcu.c b/drivers/net/wireless/mediatek/mt7601u/mcu.c
-index bad6ca821..3a0a4c968 100644
---- a/drivers/net/wireless/mediatek/mt7601u/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt7601u/mcu.c
-@@ -236,8 +236,8 @@ int mt7601u_write_reg_pairs(struct mt7601u_dev *dev, u32 base,
- 	return mt7601u_write_reg_pairs(dev, base, data + cnt, n - cnt);
- }
- 
--int mt7601u_burst_write_regs(struct mt7601u_dev *dev, u32 offset,
--			     const u32 *data, int n)
-+static int mt7601u_burst_write(struct mt7601u_dev *dev, u32 offset,
-+			       const void *data, int n, bool raw)
- {
- 	const int max_regs_per_cmd = INBAND_PACKET_MAX_LEN / 4 - 1;
- 	struct sk_buff *skb;
-@@ -254,15 +254,37 @@ int mt7601u_burst_write_regs(struct mt7601u_dev *dev, u32 offset,
- 	skb_reserve(skb, MT_DMA_HDR_LEN);
- 
- 	skb_put_le32(skb, MT_MCU_MEMMAP_WLAN + offset);
--	for (i = 0; i < cnt; i++)
--		skb_put_le32(skb, data[i]);
-+	/* Keys and IVs are byte strings, already in device order. */
-+	if (raw) {
-+		skb_put_data(skb, data, cnt * 4);
-+	} else {
-+		const u32 *regs = data;
-+
-+		for (i = 0; i < cnt; i++)
-+			skb_put_le32(skb, regs[i]);
-+	}
- 
- 	ret = mt7601u_mcu_msg_send(dev, skb, CMD_BURST_WRITE, cnt == n);
- 	if (ret)
- 		return ret;
- 
--	return mt7601u_burst_write_regs(dev, offset + cnt * 4,
--					data + cnt, n - cnt);
-+	return mt7601u_burst_write(dev, offset + cnt * 4,
-+				   (const u8 *)data + cnt * 4, n - cnt, raw);
-+}
-+
-+int mt7601u_burst_write_regs(struct mt7601u_dev *dev, u32 offset,
-+			     const u32 *data, int n)
-+{
-+	return mt7601u_burst_write(dev, offset, data, n, false);
-+}
-+
-+void mt7601u_wr_copy(struct mt7601u_dev *dev, u32 offset,
-+		     const void *data, int len)
-+{
-+	WARN_ONCE(offset & 3, "unaligned write copy off:%08x", offset);
-+	WARN_ONCE(len & 3, "short write copy off:%08x", offset);
-+
-+	mt7601u_burst_write(dev, offset, data, len / 4, true);
- }
- 
- struct mt76_fw_header {
-diff --git a/drivers/net/wireless/mediatek/mt7601u/usb.c b/drivers/net/wireless/mediatek/mt7601u/usb.c
-index 9306870cb..0e8f4c4a3 100644
---- a/drivers/net/wireless/mediatek/mt7601u/usb.c
-+++ b/drivers/net/wireless/mediatek/mt7601u/usb.c
-@@ -210,15 +210,6 @@ u32 mt7601u_rmc(struct mt7601u_dev *dev, u32 offset, u32 mask, u32 val)
- 	return val;
- }
- 
--void mt7601u_wr_copy(struct mt7601u_dev *dev, u32 offset,
--		     const void *data, int len)
--{
--	WARN_ONCE(offset & 3, "unaligned write copy off:%08x", offset);
--	WARN_ONCE(len & 3, "short write copy off:%08x", offset);
--
--	mt7601u_burst_write_regs(dev, offset, data, len / 4);
--}
--
- void mt7601u_addr_wr(struct mt7601u_dev *dev, const u32 offset, const u8 *addr)
- {
- 	mt7601u_wr(dev, offset, get_unaligned_le32(addr));
--- 
-2.53.0
+> ---
+>  drivers/net/wireless/ath/ath12k/core.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+> index 6e0bb1fecc09..bfc0edfc3257 100644
+> --- a/drivers/net/wireless/ath/ath12k/core.c
+> +++ b/drivers/net/wireless/ath/ath12k/core.c
+> @@ -87,6 +87,7 @@ static const struct ath12k_core_broken_rfkill_table {
+>  	{ ATH12K_HW_WCN7850_HW20, "microsoft,denali" },
+>  	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus13" },
+>  	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus15" },
+> +	{ ATH12K_HW_WCN7850_HW20, "xiaomi,ishtar" },
+>  	{ /* Sentinel */ }
+>  };
+>  
+> 
+> ---
+> base-commit: 0b5bb03d26a268f2606e3f574b277a1105136328
+> change-id: 20261204-upstream-ishtar-ath12k-7cd165c6fa95
+> 
+> Best regards,
+> --  
+> Zhongyuan Zhang <zhongyuan026@gmail.com>
 
