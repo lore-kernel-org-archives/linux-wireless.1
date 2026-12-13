@@ -1,71 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797134573;
-	b=d1TcyMzOI0EMxAZgOI0yuiNo3OSMouKnfRV6bITjCgZL+ph9duHIYXJ694htexgN2Gdt
-	 AY+sKFwdGgLZZtktAArKRJk7MrZHOl4VUhNSn26JUkSB5pMz90v/JHYL2GwqqxAt1suuk
-	 bBGNzNSF7n66XDYTA36tQH75LQdHD6QO+1o+zv8rPGHhbQDweIk0XqvOQMu/p/BPKBMl0
-	 FfZoTO01tI/mgjG81jyO2EwQpwkyRLGZqJMuj4C2It9xcjonjTe5KYrkcCKhpZHtP0Zlh
-	 dUKngniIkjPP4SeQW+Z+ep5DDjWGTL69BKxaLz/H3JW28mu76LZifWm5HoC7c361SMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797134573;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=dJmRVmuW1usmvB+Hm1K0fuqkmJCOj0zHOaBbf4VaAZU=;
-	b=zhQiH2IBMGlroJM7r/XXytlBtd/lBRxa6s3E21jOAYdF7VCTQ5gvRdpJJeshbp+zxoxd
-	 fZy1V/eYwvcwxMxn28jRKrVwwwuQA0YI0M63jEH5iE58E4CdeV/anT2eU2XMu0sSw1kll
-	 0Rcnp6Jpzf1s5x0TL81zY0ygSyX5mvPJH+8HpkEOkbKuscf/JgJnCGsICgqHfAWaakBvK
-	 vBBUf/SSEEHey9/cHpy+YXT9UEgwProaeznBHAs3RJ/NOd4wEXeFjKJugeUDl7Ovz5KkE
-	 3hrfZ+WWM6qaimCiDN7N6LnEk0vi4KdwAaiSF4arVR9I4ejefu3HA+ItbapewsuG3HQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="a90UV/30";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797134705;
+	b=g7aKYAt1dfugRYy32iNJG80lnFt4vRv2KuyIFCP35H8Js6pe2ujiDxCBnp0mO5ovGILK
+	 eSDbuVpjxbjedpT+oGPmEnQMG+Mbj38GodTuigS+0C/Dij5H1gLNFEg99Wp9HsQDtoi6j
+	 lt65O6Cddgmxp5wVjzob1wHSHEh/BDaz7Y0stET5i+Tkh6jregfG0cTCBSCDA+SBjoPpV
+	 4ktFbF8McoxqqwBu5568s3dg/mD4Nr7lhr/kVsci+OXm+GnYEfHdZ0XmIRjUfbpJFws2A
+	 OSJK2RtdTrwasg9i8HgudTk6Ya0r98/Xo2yvDLLMEPP+3Uq/bj2e9mXogRGFLvQVmHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797134705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
+	b=YZifYcgs2oH5v1XUxTg0TFPRRX3c2lQU2lIwc0YSgghdoIiNiTe5G0I7sWC1O1yT9MJ0
+	 97flckbwb2jXLNTc6VWPQ59sYYI4PYOL8c4yvv3FiHSLiSwFX8RCrZvXPll4j4ivGm68J
+	 51ROpyXot4W9OXC1K7e0nidaefR6cJIqnM4JkFnRUV2+GzrkYbjMxIfZREtZR/k7Xx/Vp
+	 q6wxTJJnJhUQnm94C2vy6QtzZrpG6Dp72iljotHxttdiGF8kkv6G6Rrk46gXjefnYavoX
+	 FH0yyrkbRNvP1dQTjh6pxCrQ+ONHzSGNN+TqkfG2z1qurM9Z/045tnqNy3DM83rajyw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="VdQ0cby/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D05606A31D
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 04:02:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38D05606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2805B606A31D
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 04:05:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2805B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=a90UV/30
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BD42nx861935654, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797134569; bh=dJmRVmuW1usmvB+Hm1K0fuqkmJCOj0zHOaBbf4VaAZU=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=a90UV/30EuPooam7TlGCFF8dFlsoJpvBdiEzRGCrlVxZs81g/OQB6rzH8P8Aig/Z2
-	 V96ExqFzub4cbze+NE4vQdv07NH+jUHf8vIvWajSqsEAYjCEppn6rtJUi40/UeFYoy
-	 8mXHv5Jwe6FybDFJ4w05YZGK4OqBQeXNNE5/O/5B8r6RlFlJachp1J6SIFekdpEIj4
-	 Mkn3OGGWbEXgcLm1q6wDwZ/VhgxElNIQpwqwJrLdGTnMLFO2TWO4qb0oTIc8DHIt1P
-	 mxxCIjxrmus6/+DSXmilWqDbcemnoe9Bb63RHA8L2Y6JhmYelrLduD7UWvPth2XJPh
-	 hpx8kww7V25tg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BD42nx861935654
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL)
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 12:02:49 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 12:02:45 +0800
-Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 12:02:45 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS04.realtek.com.tw
- (10.21.1.54) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Sun, 13 Dec 2026 12:02:45 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: <linux-wireless@vger.kernel.org>
-Subject: [PATCH rtw-next] wifi: rtw89: 8922au: add 0bda:892a for RTL8922AU
-Date: Sun, 13 Dec 2026 12:01:43 +0800
-Message-ID: <20261213040143.24704-1-pkshih@realtek.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=VdQ0cby/
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso1549702a12.2
+        for <linux-wireless@vger.kernel.org>; Sat, 12 Dec 2026 20:05:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797134704; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QXC54RCWsIIjQJqj69nshgAPcs2Z0xtI9QrM3d/ZJyRxK/hnGJCSCPlQ/XRh6m5z7Y
+         5+a+YpGX3549+ZpZKYMsICtUggu6PclHSFO0BmXQ2aQ/oj2dzjBRUvHbtNI1UehYZh+X
+         KnhBTq/XJ4LtPh5p4az7lRADeWK/iDplWNrNjKx967VbdMNJB5o0iMeM33Lf4+jlWXqJ
+         fWneAzbusfDVdI8PhmIZ4hEBq7DctV4QfD8jFh8wRVVouqe2lCSgam5esv9SdGXT1h8W
+         BIfytPOiTkgTci/4mZWFHBN3M0JwAa17wMh2TEbgrjRB5nFVVPrGVEz0pBMKiKgXSwAl
+         3OOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
+        fh=RPOOVjoBikjNaYQyjP/jzcV/RwEaSf46Ru5LT4KV64s=;
+        b=fJ6BJm5Qf7eXHFuVYtqyd7jQT80ddLpIkNqcpyM+5W99lpfWFDaC8feqnNZJ3SPoxI
+         Emf6ug1MgKFJc9AGs4AFh9eGKwQheoQA2Fr6ftmwhvkDJUrr6ubPl70blB5V2+KQRNUD
+         Zc/Bt0w10ttr2nqIrJcd1B3PFwgfEUXR50iGgyiBkFoCICfdURFhAcRvGHUHcxFu9ajc
+         zcT6XMbnKE5376vvaQ6OrDaZ3DdvLkjn7a9+33fgnqE2rUsUl96sNt0QBxiYI9e/mGTc
+         LqoYt+Brdm0mOGnTjzwncYwtDhYdO2BL6WgpdJupmvrSIOq73VQeFG+4Rd5FU+ybKEg/
+         36EA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1797134704; x=1797739504; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
+        b=VdQ0cby/enzW6h7wrEtV2lNpUfhhmN8/81kaW/K5ZqvHIdVENxPTnkjHEE7RLo6fMf
+         fHCfTsRs133A6NtWJMkASdkqDDU7xSBu4k7alo9cV0yqeGL4+Lb7OvoqsnHw2lzHZpCv
+         HcLEMPUTPYYpf/BMtu237RG37De1et3QuX0OwFhw8G9GX/wsJPbvwxQQNtiw5jJV7Poq
+         xTw+dSaKGQ5r5ToG0u3un9aGFWtGbyHlns3LwrHy4gz5IHNGbojIZ4DXvVws4Ti8CP8v
+         pzOj/hLXpx7rP6dEwmEIHcbNXWuWGuYOPUtmtsT9XKFGk0N3inVqMqWncUdMzxK/lzZt
+         erbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797134704; x=1797739504;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KZSR/rfEJMGuIo+aTt99rfn+Lf1gOyAmUMS46Ufr2qY=;
+        b=mcU6ZN3JLPQ0gUKzAP459BK9lGl2lL3j0OGv28dR57Im/WSPG4zd/l81bb9DEOvLel
+         No3Hg6m5UODGqde9DeS5GoVVC0DJxCk4fdlc2ttTv3Eq7d6OjAt0qQD3HrVx5ng05x6C
+         ayvTgeroZ85YPuH5JnbFBLZHdsha1NyiFcv8onXR4kk9+nlxKPAgTgtmHG3FYHZsGmBC
+         0p13fpTouoqYUfjQcPl1wyq5Gkg9qfwuJYTextY3SWZREtpn4btZW2iliNLWYaWR4a6u
+         FFWHZztbgP8Ze9DjYDQM3CPnioJ+U8YUhJ1Q1pm8Fj26mOmleS80qWXlb7zd5ED3edGL
+         Lcog==
+X-Forwarded-Encrypted: i=1; AL+hErEeMvdsiGEbJJ2RCdHyT7XfqISQauy/HGUsm5M6atuYHHI5uA6wh97ZGRG+p2uCWCJX8MeqyXWommGZZMKMCw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmlREhQ5Vp/SvJs0N7T6lqgRhoT8n0BrUNCQE9IH8MJKGx4U28
+	ZauKYMXhgGMRc2BJDLjgyhdfLd1BaUKZ3C7sUTlvZOJxJpz3wgAucJLgvd4/cycMNIq5Ttd+M4e
+	1lMItfIBgAmotDKOy771FhEZz3ZVZ5lyRYEcXqbze9tNOYIsBNl3FHw==
+X-Gm-Gg: AZFdTZf3KzId41PrBidtDuy8E6YR/n1O+zmZoA6iT6ET60nrgIOMjD/nap3LacaSUAC
+	Ib503qm1YdkrqH0BBxSMLOH7hRh6Yzu4beJUjJ3nB/qMCxK+qA32C8wyo/lyrIdhwVD7n5vBnGl
+	XZZsbpMLMOnD9J65mHYAHhptAgBVN5T8Sr8tvWs4921dv4dtmkfZESiskuzBPyj1ueTshmO49Jh
+	Jpr7Uzj66MpNzv2DmmAx3eTjlgBMq3XBg/hBPnxEQcLVSBUTjRw0Yk/2/pHvw9pnEgyHbRoYCPe
+	OgDXVNz7aTHdlEB9gYDdTSaACeiSjaDWugf2PHKa10oZes9weZzz55jToDpYYK08OA7vhJoA0N6
+	n8LNTtOsYrmlHL6i/P8qnOvReAu/yjNIJyYqoOGxBIAKqBH3NFVXZVydGTNP4dkwIzVQh5g==
+X-Received: by 2002:a17:90b:5303:b0:3b4:1ada:3c89 with SMTP id
+ 98e67ed59e1d1-3b8ea01c434mr1779440a91.43.1797134704363; Sat, 12 Dec 2026
+ 20:05:04 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,32 +104,82 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+References: <20261212080444.1256687-1-pointerliu@126.com>
+In-Reply-To: <20261212080444.1256687-1-pointerliu@126.com>
+From: Xiang Mei <xmei5@asu.edu>
+Date: Sat, 12 Dec 2026 21:04:54 -0700
+X-Gm-Features: Aa3M54r_87OQOYNWAKMoxXBS78F2GZw_tFtRieZ5jE6OxWYsLxD3Tu4odACI8MQ
+Message-ID: <CAPpSM+TT6m7SZUKYH7=yLC4uxP7k-zrnDjY6SbOtm2+um0HfPQ@mail.gmail.com>
+Subject: Re: [PATCH wireless] wifi: mac80211: unshare cloned skb before
+ writing mesh header in fast xmit
+To: Zizhen Liu <pointerliu@126.com>
+Cc: Johannes Berg <johannes@sipsolutions.net>, Felix Fietkau <nbd@nbd.name>, 
+	Lachlan Hodges <lachlan.hodges@morsemicro.com>, Vahagn Vardanian <vahagn@redrays.io>, 
+	linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The USB 3.2 (RTL8922AU-CG) and USB 2.0 (RTL8922AU-VS) part numbers share
-this PID, so this single entry covers both.
+On Sat, Dec 12, 2026 at 1:05=E2=80=AFAM Zizhen Liu <pointerliu@126.com> wro=
+te:
+>
+> When encapsulating a frame in ieee80211_mesh_xmit_fast(), the linear
+> Ethernet header and headroom should be private and writable before
+> pushing and writing the 802.11s mesh and RFC 1042 headers.
+>
+> Currently, ieee80211_mesh_xmit_fast() only calls skb_share_check(), which
+> leaves skb->head shared when the skb has already been cloned (for example
+> during bridge flooding to sibling ports or AF_PACKET outgoing capture).
+> It then calls skb_push() and memcpy() in place, overwriting the original
+> 12-byte Ethernet destination and source MAC addresses in the shared
+> linear buffer before __ieee80211_xmit_fast() runs ieee80211_skb_resize().
+> As a result, sibling clones forwarded to other bridge ports or delivered
+> to packet taps receive frames whose Ethernet MAC header has been replaced
+> by the 802.11s mesh and LLC/SNAP header bytes.
+>
+> Call skb_ensure_writable(skb, ETH_HLEN) after skb_share_check() so shared
+> linear buffers are unshared while preserving zero-copy handling for
+> headerless clones whose header space is already writable.
+>
+> Discovered by an LLM-driven Linux kernel vulnerability discovery tool
+> developed for academic research, and verified in QEMU with mac80211_hwsim
+> on mainline v7.4-rc6.
+>
+> Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
+> Cc: stable@vger.kernel.org
+> ---
+> NOTE: Add your Signed-off-by: Zizhen Liu <pointerliu@126.com> above the
+> '---' separator and delete these NOTE lines before sending.
 
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
----
- drivers/net/wireless/realtek/rtw89/rtw8922au.c | 2 ++
- 1 file changed, 2 insertions(+)
+It seems you are not following the NOTE generated by your agent. Please rea=
+d
+https://docs.kernel.org/process/submitting-patches.html#
+Also please understand your patch (including the comment) before you send i=
+t.
 
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922au.c b/drivers/net/wireless/realtek/rtw89/rtw8922au.c
-index 4a2bc1b2037f..1988c672b44d 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922au.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922au.c
-@@ -58,6 +58,8 @@ static const struct usb_device_id rtw_8922au_id_table[] = {
- 	  .driver_info = (kernel_ulong_t)&rtw89_8922au_info },
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x0bda, 0x8912, 0xff, 0xff, 0xff),
- 	  .driver_info = (kernel_ulong_t)&rtw89_8922au_info },
-+	{ USB_DEVICE_AND_INTERFACE_INFO(0x0bda, 0x892a, 0xff, 0xff, 0xff),
-+	  .driver_info = (kernel_ulong_t)&rtw89_8922au_info },
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x0db0, 0xda0e, 0xff, 0xff, 0xff),
- 	  .driver_info = (kernel_ulong_t)&rtw89_8922au_info },
- 	{ USB_DEVICE_AND_INTERFACE_INFO(0x2001, 0x332b, 0xff, 0xff, 0xff),
-
-base-commit: b866fd20c9077c979a6269594f9cf7f77df09119
--- 
-2.53.0
-
+Thanks,
+Xiang
+>
+>  net/mac80211/mesh.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
+> index 8f8814125375..01d75b760d81 100644
+> --- a/net/mac80211/mesh.c
+> +++ b/net/mac80211/mesh.c
+> @@ -800,6 +800,11 @@ bool ieee80211_mesh_xmit_fast(struct ieee80211_sub_i=
+f_data *sdata,
+>         if (!skb)
+>                 return true;
+>
+> +       if (skb_ensure_writable(skb, ETH_HLEN)) {
+> +               kfree_skb(skb);
+> +               return true;
+> +       }
+> +
+>         skb_set_queue_mapping(skb, ieee80211_select_queue(sdata, sta, skb=
+));
+>
+>         meshhdr =3D (struct ieee80211s_hdr *)entry->hdr;
+> --
+> 2.43.0
+>
