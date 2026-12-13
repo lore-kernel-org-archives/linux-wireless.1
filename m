@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797182776;
-	b=LnedzazjvBIseBlO5JUQk4XfWuX2sbwhUjeH+XXVjaq7fsdOaIj2QaQK15r15zT4CWbY
-	 B/DtexXNM08CYifF7PW568+/LoKxXlQrbhivng7thLnfZ8u/75B/A2EjIipk3CCek27tf
-	 Ldoh2GfsHVLJE5JHB+b8e3Ko/9ZOsWhN+OPTqBA+srgiScIxo653FcKjty5nTVCcaizp0
-	 pD5xBjutB8bKN+gEos8llMea/3zISTy45xY1bNKtkjS/DYYI3tFvryKeae1DFKCNg5LwD
-	 /sjWVJpLaZs+gVbT4IiSkPgojCQDGQtvoIz6c+UjbDKfG8/v67c56S7mnQ/mqzK9s2A==
+	t=1797188406;
+	b=qwupSEvgouEm3isIUijKBQDtetGCmok4rMaYT0KdZEOFleXaj9tJzKEMfL0PhdZMmj9V
+	 2GcyQx7N0CSOSY61G7E6bqhKX+qi5d6o0pjx89LNkeUv8YMOL2aSMMtxhRVqHdUYE2bhu
+	 V01EMO3Hq/kfvABgRHNy5GQAALk2tvj+WXx+gz7btN1xkYqR+NxfTI7vwEtCwUhRgV28x
+	 2hTIX2uRJg0inNei4JJr3uhSLaTpsvjpjNMnk6k+/IjXEKmBFW/bocvoi/BKmOmP9+jy8
+	 y1kY7S7m7CMGUpocCF0OIIpgK24VMLZFTG3eL/O4IWIP0AjjkH0S014F7Cxdc/pKb2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797182776;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=21EvQ2FStKiudP5Yg1/hGrZgsbYm3NtO4dyLEQb+0QE=;
-	b=qU1Ae6Fz0HA0iIK79ai4txnD/MIuDQuJRrLNw56dPp6ZKM4ID5aD4NvK7pIWffM8BkKt
-	 R2CfoYAuhGIrIMyBEiV6lkrwTqco+nS8EqIWj/PcjBwFcMR1egAOB+3mIToVj03Y2OfJI
-	 AoZkafmbyfilbwNIl2nJykckT58yw3W+GuUyqZKoz9wYWST5exNYzGzYo/27Ic3916gA9
-	 VLQ/fsZEM7Ow29nsJ41SmpjStZFGB2j+3uSwFvu6Hw/+nk41mVcZyjm5473gZb5Xa8rYy
-	 nGtRuC32N+Zr5XGSjxxC4R1TE5ysYCpgXZtG9QiLStumj1Zy6yIVOl37zQmKF5G8N9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797188406;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=7+zqRHgF+uladp2VkHjUCjJReJ0y+7CN537CqXJxZ40=;
+	b=qi2s+nMH8/+7H+iPKpfwqo9dAl/mgwASE2BPmxa7J0N8x63VUFbP90XzqCLHFF6XlA85
+	 ip9uC/RleGMCdMPLJZWbneIUvL9ezn8UZhOWFtSe/lmKdjzefBvDkSTduBrkO4p0gUIK8
+	 K8urCupuAqDAM55VOyCb9lOKhuMclgoMPGsjxXDfOGh2h2PdyIbT/V6hMtGoM5uQpl0ad
+	 yN8s8uE04qaytebj/gR4A0nLpPcNYF9QCVRz+ilQoAbsh9xWkpMm+83P4yq3nxDdkCLNi
+	 ytJ5k9G2ahyqtX2VfoMl6b1usXy9DJDUL1jXBMZ0iC6L/aTm4wcCE+hP05SVrSY4s8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPCjD7bl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nbd.name;
+	spf=pass smtp.mailfrom=nbd.name;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=J+j8FTxu;
+	arc=none smtp.remote-ip=46.4.11.11
+Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD37C606A680;
-	Sun, 13 Dec 2026 17:26:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96A4606A31D
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 19:00:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96A4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPCjD7bl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8B1B1F01563;
-	Sun, 13 Dec 2026 17:26:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797182776;
-	bh=21EvQ2FStKiudP5Yg1/hGrZgsbYm3NtO4dyLEQb+0QE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cPCjD7blc8ls+gUEjV2lkedEZ7fx5PwaECmsvWiBpmTBYWfW+KpZJRP8FhDP5Kwmx
-	 +3UY2x6lSQZXAkL2iV0rsebID6pXURbM40xt6cj8CCR8QOPKKzoBGw6KR3GbW6QCwK
-	 ZqlaKCOehH3vPNwhimBkuWDVWT6+Vf9JVx3kPdVai+j23IBmK1ghMhDFvT8bs1zXcz
-	 JXCEUoiJRfqbjh0RuJZN/GU5mL6SPZbLn0CrVTazZYpTJcNsVxTruItQQvtn2HBR77
-	 Rn3xlA4R17vT6/p1ep0MPl+17PIsUiFd4z4KEblM5HcVgBvWPY/v4w0/N3qtELuofu
-	 xCFcZkQs97T+A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
-	linux-wireless@vger.kernel.org,
-	Yuchao Zhang <ndaugoing@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Lee Seong Hyeon <ihopenre@gmail.com>
-Subject: Re: [PATCH 6.6.y] wifi: mac80211: drop oversized fragments to avoid extra_len overflow
-Date: Sun, 13 Dec 2026 12:25:53 -0500
-Message-ID: <2026-12-13-1-daily-reply-0011@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212181831.59352-1-ihopenre@gmail.com>
-References: <20261212181831.59352-1-ihopenre@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=J+j8FTxu
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
+	s=20160729; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=7+zqRHgF+uladp2VkHjUCjJReJ0y+7CN537CqXJxZ40=; b=J+j8FTxuEWMDzU/OyjDJU/1NwH
+	m44Mq8HiLikY9g/NzezlxhokzlguCLEQgTardkjbUtDB8G8DJe/+xfzyElxmL6MBq/e2sZzUHBZWo
+	1yywu4Z6XXtsyXu3ZKfEJf73LPHUfSAeajR4/AEC6eBDVhoWGI2Us6MIjrvxw2jR2N7E=;
+Received: from p54a43f01.dip0.t-ipconnect.de ([84.164.63.1] helo=nf.local)
+	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.96)
+	(envelope-from <nbd@nbd.name>)
+	id 1xconc-0036Rz-2x;
+	Sun, 13 Dec 2026 19:59:56 +0100
+Message-ID: <d7e6e640-d352-4781-987e-45e124d32b29@nbd.name>
+Date: Sun, 13 Dec 2026 19:59:56 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -62,12 +59,63 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] wifi: mt76: cancel CSA timer and work on interface
+ removal
+To: JB Tsai <jb.tsai@mediatek.com>, lorenzo@kernel.org
+Cc: linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org,
+ Sean.Wang@mediatek.com, Evan-ym.Li@mediatek.com
+References: <20261211004645.2080614-1-jb.tsai@mediatek.com>
+Content-Language: en-US
+From: Felix Fietkau <nbd@nbd.name>
+Autocrypt: addr=nbd@nbd.name; keydata=
+ xsDiBEah5CcRBADIY7pu4LIv3jBlyQ/2u87iIZGe6f0f8pyB4UjzfJNXhJb8JylYYRzIOSxh
+ ExKsdLCnJqsG1PY1mqTtoG8sONpwsHr2oJ4itjcGHfn5NJSUGTbtbbxLro13tHkGFCoCr4Z5
+ Pv+XRgiANSpYlIigiMbOkide6wbggQK32tC20QxUIwCg4k6dtV/4kwEeiOUfErq00TVqIiEE
+ AKcUi4taOuh/PQWx/Ujjl/P1LfJXqLKRPa8PwD4j2yjoc9l+7LptSxJThL9KSu6gtXQjcoR2
+ vCK0OeYJhgO4kYMI78h1TSaxmtImEAnjFPYJYVsxrhay92jisYc7z5R/76AaELfF6RCjjGeP
+ wdalulG+erWju710Bif7E1yjYVWeA/9Wd1lsOmx6uwwYgNqoFtcAunDaMKi9xVQW18FsUusM
+ TdRvTZLBpoUAy+MajAL+R73TwLq3LnKpIcCwftyQXK5pEDKq57OhxJVv1Q8XkA9Dn1SBOjNB
+ l25vJDFAT9ntp9THeDD2fv15yk4EKpWhu4H00/YX8KkhFsrtUs69+vZQwc0cRmVsaXggRmll
+ dGthdSA8bmJkQG5iZC5uYW1lPsJgBBMRAgAgBQJGoeQnAhsjBgsJCAcDAgQVAggDBBYCAwEC
+ HgECF4AACgkQ130UHQKnbvXsvgCgjsAIIOsY7xZ8VcSm7NABpi91yTMAniMMmH7FRenEAYMa
+ VrwYTIThkTlQzsFNBEah5FQQCACMIep/hTzgPZ9HbCTKm9xN4bZX0JjrqjFem1Nxf3MBM5vN
+ CYGBn8F4sGIzPmLhl4xFeq3k5irVg/YvxSDbQN6NJv8o+tP6zsMeWX2JjtV0P4aDIN1pK2/w
+ VxcicArw0VYdv2ZCarccFBgH2a6GjswqlCqVM3gNIMI8ikzenKcso8YErGGiKYeMEZLwHaxE
+ Y7mTPuOTrWL8uWWRL5mVjhZEVvDez6em/OYvzBwbkhImrryF29e3Po2cfY2n7EKjjr3/141K
+ DHBBdgXlPNfDwROnA5ugjjEBjwkwBQqPpDA7AYPvpHh5vLbZnVGu5CwG7NAsrb2isRmjYoqk
+ wu++3117AAMFB/9S0Sj7qFFQcD4laADVsabTpNNpaV4wAgVTRHKV/kC9luItzwDnUcsZUPdQ
+ f3MueRJ3jIHU0UmRBG3uQftqbZJj3ikhnfvyLmkCNe+/hXhPu9sGvXyi2D4vszICvc1KL4RD
+ aLSrOsROx22eZ26KqcW4ny7+va2FnvjsZgI8h4sDmaLzKczVRIiLITiMpLFEU/VoSv0m1F4B
+ FtRgoiyjFzigWG0MsTdAN6FJzGh4mWWGIlE7o5JraNhnTd+yTUIPtw3ym6l8P+gbvfoZida0
+ TspgwBWLnXQvP5EDvlZnNaKa/3oBes6z0QdaSOwZCRA3QSLHBwtgUsrT6RxRSweLrcabwkkE
+ GBECAAkFAkah5FQCGwwACgkQ130UHQKnbvW2GgCeMncXpbbWNT2AtoAYICrKyX5R3iMAoMhw
+ cL98efvrjdstUfTCP2pfetyN
+In-Reply-To: <20261211004645.2080614-1-jb.tsai@mediatek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> commit 5e4f3509793b4db2c0835340224743db680e861f upstream.
+On 11.12.26 01:46, JB Tsai wrote:
+> From: Evan <evan-ym.li@mediatek.com>
+> 
+> Both drivers initialise the per-vif CSA timer and work in add_interface,
+> but removal does not drain them. Channel-context unassignment only
+> cancels them while csa_active is set, and the callback is disabled for
+> firmware without CNM support. A pending timer or queued work can therefore
+> outlive removal and access driver private data after mac80211 clears,
+> reinitialises or frees it.
+> 
+> Synchronously delete the timer before cancelling its work in both
+> interface removal paths. Do this before acquiring the device mutex
+> because the work also takes it. Keep the existing CSA abort and
+> channel-context cleanup for earlier cancellation.
+> 
+> Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+> Fixes: 7900da40e315 ("wifi: mt76: mt7925: introduce CSA support in non-MLO mode")
+> Co-developed-by: Sean Wang <sean.wang@mediatek.com>
+> Signed-off-by: Evan <evan-ym.li@mediatek.com>
+This needs Sean's (and your) Signed-off-by as well.
 
-Queued for 6.6, thanks.
-
--- 
 Thanks,
-Sasha
+
+- Felix
