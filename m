@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797188406;
-	b=qwupSEvgouEm3isIUijKBQDtetGCmok4rMaYT0KdZEOFleXaj9tJzKEMfL0PhdZMmj9V
-	 2GcyQx7N0CSOSY61G7E6bqhKX+qi5d6o0pjx89LNkeUv8YMOL2aSMMtxhRVqHdUYE2bhu
-	 V01EMO3Hq/kfvABgRHNy5GQAALk2tvj+WXx+gz7btN1xkYqR+NxfTI7vwEtCwUhRgV28x
-	 2hTIX2uRJg0inNei4JJr3uhSLaTpsvjpjNMnk6k+/IjXEKmBFW/bocvoi/BKmOmP9+jy8
-	 y1kY7S7m7CMGUpocCF0OIIpgK24VMLZFTG3eL/O4IWIP0AjjkH0S014F7Cxdc/pKb2w==
+	t=1797189434;
+	b=czvhV7EMwp4Dl6+TQBORmrCy7MxdBsZMdUmnNn5tEjQxYgLYW2W4oe5EXaMK/hqB/R3S
+	 8kzuJfZKlv6wSx/z9vpKtqtX/WVyIR0iaiVidfqJa6YQkE3gBjesCQ+BYzcTurSK/5Jw3
+	 0qM4nUFCyeILhfd/VKsbAN8KFm8ZNSW3+wxUGxuxYT2jo8Nrm0GjjPOwxjygLYd7BcQ7w
+	 tj2rjqm8tZRqPylNg3uCTRSH30Qw36zLjIw2nzoxlKAIF6zHG85Go1h1kaeOclDMmw2Hg
+	 ULb4Z1odZ+pnSCxJzelfH2Bq+DJkG7dOYqAufQfnJFYiu6Mp2b5S0ex7X/1t1TKAyvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797188406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797189434;
 	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
 	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
 	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=7+zqRHgF+uladp2VkHjUCjJReJ0y+7CN537CqXJxZ40=;
-	b=qi2s+nMH8/+7H+iPKpfwqo9dAl/mgwASE2BPmxa7J0N8x63VUFbP90XzqCLHFF6XlA85
-	 ip9uC/RleGMCdMPLJZWbneIUvL9ezn8UZhOWFtSe/lmKdjzefBvDkSTduBrkO4p0gUIK8
-	 K8urCupuAqDAM55VOyCb9lOKhuMclgoMPGsjxXDfOGh2h2PdyIbT/V6hMtGoM5uQpl0ad
-	 yN8s8uE04qaytebj/gR4A0nLpPcNYF9QCVRz+ilQoAbsh9xWkpMm+83P4yq3nxDdkCLNi
-	 ytJ5k9G2ahyqtX2VfoMl6b1usXy9DJDUL1jXBMZ0iC6L/aTm4wcCE+hP05SVrSY4s8g==
+	bh=S3qHk/ZZN/eKmgAUOBn6xZO+xK0HP7AdhJhzTOCTyqs=;
+	b=PGAPhWAopDcYi2cZQbDPXRXKSnlBfbgR8+Uaq6IuHe8GJ2fkj4FT7moTZVqqRsWvaA4J
+	 Q4cWvks+4SnijilsHI7nK+Cb7+ZsPgQSQ2xX2j6K6QoF9O0lfK4qUb9itY+yuxFgXbQU3
+	 oFU+ee7ZZg4XJt+mcCKbLzlKVjzMkxlTXAPFLZavoPS8BBBGFFLBCB7VGGlEUF0MTWQpU
+	 Z45k8Os3kKgTeK7Y6kiGG1M8y+tAZria6vK6dbTGcVwUy0/95PrxBCadTtjFQ8yqXzmJY
+	 qrAGj09wvjIohfsPkUvB8H3IY1FOYSVPfEGmXchZWLJAiTo6spdxCPYeCSxJeUaxPSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nbd.name;
 	spf=pass smtp.mailfrom=nbd.name;
-	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=J+j8FTxu;
+	dkim=pass header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=U+Y1Cyjt;
 	arc=none smtp.remote-ip=46.4.11.11
 Received: from nbd.name (nbd.name [46.4.11.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96A4606A31D
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 19:00:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96A4606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F76606A31D
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 19:17:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94F76606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nbd.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nbd.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=J+j8FTxu
+	dkim=pass (1024-bit key) header.d=nbd.name header.i=@nbd.name header.a=rsa-sha256 header.s=20160729 header.b=U+Y1Cyjt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nbd.name;
 	s=20160729; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
 	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=7+zqRHgF+uladp2VkHjUCjJReJ0y+7CN537CqXJxZ40=; b=J+j8FTxuEWMDzU/OyjDJU/1NwH
-	m44Mq8HiLikY9g/NzezlxhokzlguCLEQgTardkjbUtDB8G8DJe/+xfzyElxmL6MBq/e2sZzUHBZWo
-	1yywu4Z6XXtsyXu3ZKfEJf73LPHUfSAeajR4/AEC6eBDVhoWGI2Us6MIjrvxw2jR2N7E=;
+	bh=S3qHk/ZZN/eKmgAUOBn6xZO+xK0HP7AdhJhzTOCTyqs=; b=U+Y1CyjtZszvKtIzP0xdppvTUl
+	sByao+DE8t1JX6y7pwHQoF+qP7i2RdCESyqD8OmjCDXVxoor55hw44ntmzUTkMu6Z7ExW0NQdyQmA
+	1LlcM6r61u6RvBFejUSG6pmZ8Eiw6mW9O4QEi6W7hC7vMZ3NMft9Qg5mFBqnAWMCPFgo=;
 Received: from p54a43f01.dip0.t-ipconnect.de ([84.164.63.1] helo=nf.local)
 	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.96)
 	(envelope-from <nbd@nbd.name>)
-	id 1xconc-0036Rz-2x;
-	Sun, 13 Dec 2026 19:59:56 +0100
-Message-ID: <d7e6e640-d352-4781-987e-45e124d32b29@nbd.name>
-Date: Sun, 13 Dec 2026 19:59:56 +0100
+	id 1xcp4I-00381c-13;
+	Sun, 13 Dec 2026 20:17:10 +0100
+Message-ID: <77417384-ad63-4d95-9384-d9d09e38b28c@nbd.name>
+Date: Sun, 13 Dec 2026 20:17:09 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -60,12 +60,14 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] wifi: mt76: cancel CSA timer and work on interface
- removal
-To: JB Tsai <jb.tsai@mediatek.com>, lorenzo@kernel.org
-Cc: linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org,
- Sean.Wang@mediatek.com, Evan-ym.Li@mediatek.com
-References: <20261211004645.2080614-1-jb.tsai@mediatek.com>
+Subject: Re: [PATCH wireless] wifi: mt76: connac3: check headroom before
+ pushing EHT radiotap TLVs
+To: Chris <hoopyfrood42@gmail.com>, linux-wireless@vger.kernel.org
+Cc: lorenzo@kernel.org, ryder.lee@mediatek.com, shayne.chen@mediatek.com,
+ sean.wang@mediatek.com, deren.wu@mediatek.com, mingyen.hsieh@mediatek.com,
+ lucid_duck@justthetip.ca, greearb@candelatech.com
+References: <20261001184529.502048-1-hoopyfrood42@gmail.com>
+ <CAHaeJsTsCP9SEejH=RT=9vu59vqq+iFXaOUYAo75UXpb0U6qTw@mail.gmail.com>
 Content-Language: en-US
 From: Felix Fietkau <nbd@nbd.name>
 Autocrypt: addr=nbd@nbd.name; keydata=
@@ -91,30 +93,37 @@ Autocrypt: addr=nbd@nbd.name; keydata=
  TspgwBWLnXQvP5EDvlZnNaKa/3oBes6z0QdaSOwZCRA3QSLHBwtgUsrT6RxRSweLrcabwkkE
  GBECAAkFAkah5FQCGwwACgkQ130UHQKnbvW2GgCeMncXpbbWNT2AtoAYICrKyX5R3iMAoMhw
  cL98efvrjdstUfTCP2pfetyN
-In-Reply-To: <20261211004645.2080614-1-jb.tsai@mediatek.com>
+In-Reply-To: <CAHaeJsTsCP9SEejH=RT=9vu59vqq+iFXaOUYAo75UXpb0U6qTw@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 11.12.26 01:46, JB Tsai wrote:
-> From: Evan <evan-ym.li@mediatek.com>
+Hi,
+
+On 22.10.26 21:18, Chris wrote:
+> On Thu, Oct 1, 2026 at 2:45 PM Chris Kelly <hoopyfrood42@gmail.com> wrote:
+>>
+>> mt76_connac3_mac_decode_eht_radiotap() pushes the EHT and U-SIG radiotap
+>> TLVs, 64 bytes, in front of the frame without checking that the skb has
+>> room for them.
+>> [...]
 > 
-> Both drivers initialise the per-vif CSA timer and work in add_interface,
-> but removal does not drain them. Channel-context unassignment only
-> cancels them while csa_active is set, and the callback is disabled for
-> firmware without CNM support. A pending timer or queued work can therefore
-> outlive removal and access driver private data after mac80211 clears,
-> reinitialises or frees it.
+> Gentle ping on this one. Felix, is anything needed from my side?
 > 
-> Synchronously delete the timer before cancelling its work in both
-> interface removal paths. Do this before acquiring the device mutex
-> because the work also takes it. Keep the existing CSA abort and
-> channel-context cleanup for earlier cancellation.
-> 
-> Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
-> Fixes: 7900da40e315 ("wifi: mt76: mt7925: introduce CSA support in non-MLO mode")
-> Co-developed-by: Sean Wang <sean.wang@mediatek.com>
-> Signed-off-by: Evan <evan-ym.li@mediatek.com>
-This needs Sean's (and your) Signed-off-by as well.
+> It fixes an skb_under_panic in monitor mode on mt7925u (and on PCIe,
+> per Devin's check). Devin's Tested-by is on the patch, and Ben agreed
+> it is sufficient as the minimal fix for stable.
+The headroom check works only as a proxy for a missing C-RXV. 
+mt7925_mac_fill_rx() passes rxv to the HE and EHT radiotap decoders 
+whenever group 3 is present. The decoders read rxv[4] to rxv[13], and 
+these are C-RXV (group 5) words. Without group 5, they are the start of 
+the frame.
+
+If group 1, 2 or 4 is present, the headroom is large enough. The check 
+then passes and the decoder fills the radiotap fields from frame data. 
+The HE decoder reads the same words, and mt7996_mac_fill_rx() uses the 
+same pattern.
+
+I've queued a fix locally and will send it out soon.
 
 Thanks,
 
