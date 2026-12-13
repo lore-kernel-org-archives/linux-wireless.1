@@ -1,127 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171985;
-	b=fXnWIkhuoSF+8j4DuG4zRWX82IrQrlvZoPPACa7aeESN2BxuId3Goz2Yk0fFJJMsDPac
-	 muGDN7m3TnLB2TcIRe/HxwHzGlqs7wsDONc4DvPPReJYjY4g4SZcjf1na+uFfPfjIVrgJ
-	 kGNi7xjkffq7AGKUICMjfLDHdha9bcZEuj+djtvX9a9Id+k8TKdT1YmAiBHdcs+oTnl+a
-	 uMG+/Q+63aYaaf7SIqLR6r0aervgN7FJ0riWF1V51gZ0+BQvXAcZPDFMskoqYjJ9zWVRF
-	 h5m7h3pwZGfosQLEZaT5wTiCSpwFslh2JlfWBEoyqpdJ9EmVlKlUWMayduBUNPyDQJw==
+	t=1797177571;
+	b=biJQP8GD08w7qHZfNO8eMWd8z455WrtBonYGYj8NUhH5gyg258vi2FH/JW2reinfNn5H
+	 ZSo3VanvgH31qeaokFhSrOLJST1BBhixBzHY7EN/9jJuG5JjeGUQ9Pmkj50b+hqrxWAB8
+	 uBvsM23niyuQlbEmEHn8YWRbfs8fAXPmamUbvb6S3F8EWNIke/s2cH4q+H3M54biymr87
+	 f2oNSm4SrDYoBoJEV5IU5J2TxNVXmWdQSE84w2NbiWs9U+MmoaWUhMyIUj9/tVppsaUGW
+	 rhGQXAYQem7uuse9yJfPFfxisGt/L621yabL3WRr2ym/TctN41YISG75FVthCbODAPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171985;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
-	 X-Spam-Flag;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=2O8YfxEf7ZLoud78dWsLupSaU7mwm1MKe3Bo1ROXYtVgvEYzPxznB1huROO3uUZ5YAd9
-	 VLbGW89JQ+OTBlsmw5z4n+Y88aPA4fLKn+n4195qQF+rBIx70gdqRuRnlVujusUHdfPna
-	 Z2AkF4lysVfzWikLxx2VQd0dpLTc38H7EG+hNl4w902gZPT1bQTztC9aa0WLQPqBWOiUr
-	 WrQZPjG8QYzjmE05uuVD1K/OMXPe3cpA9zVaf+ZSt/llm+CQUjTRowyHEDHfje3VN+koA
-	 E2ZXshgAUPHkzKytE8Kq61XUUX8R0lCRP2MpDBMyD7E+8GuV2NVhddIx2H/f5zYpokg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177571;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=QrsEFkvRaw2DmjgpXM22D913FjUU2wIUfifEsTQYcZo=;
+	b=26DwD7c4df+DrpZf1Oz1LhvD56UGs+zzslkNwBY1buzsKvQNdKAGhaIvlBejwh6Ka5LI
+	 3BEnveLqp3tvvPycOQF6gmkUAYRZoVKZUG/SyMOJd3eIEViwNIohQeIDVXLLJvLUsC4ET
+	 cg++Vh75MN+FIxn0+eM7RgQPLaNvwnrMur/+pe2adNoGDnZOdw0YxkGLwgAq6wSJZWh3q
+	 AUBGmZnqLG2+TMvrkIWOzygOWFTAZ6OvkgldpvwJOsfgJVg2o456fjIaN+VCTHjt90Nyz
+	 RsCFFA2FZuLmPh+QGoLp5XOpRrEj2+e2MIRPtjdc4c2ckwKcPBKjJnURQuIQl1pu1kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="Gg/vOiQ3";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="0F/t3wC3";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="Gg/vOiQ3";
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="0F/t3wC3";
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=mythread.it;
+	spf=pass smtp.mailfrom=mythread.it;
+	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=ihz6u+Y4;
+	arc=none smtp.remote-ip=62.149.158.131
+Received: from smtpcmd04131.aruba.it (smtpcmd04131.aruba.it [62.149.158.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17A03606A31D;
-	Sun, 13 Dec 2026 14:26:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A03606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE6B606A33E
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 15:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE6B606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Gg/vOiQ3;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0F/t3wC3;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Gg/vOiQ3;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=0F/t3wC3
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 3AF041F388;
-	Sun, 13 Dec 2026 14:26:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797171983; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=Gg/vOiQ3PEBYQveUJn1BNWF4VyyAO8aImtFgMdEJ73+8SxFmAolXVsmfK26VmpzzSiE+6A
-	RkXf6yXHbYD+rrB669Xru9bZSv5oj1I47raOI8kWIVYcm1FYCXcT4PMdn8OE7+N3ZCG62v
-	tCvAPhgSlpmAePDkWIuDK6TXh1M7ytE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797171983;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=0F/t3wC3qSK7dTx5g+sDBHA1AfKa2OgFx4VF33UpZgf8kz0BTUW7bJD3PB1ObScpEMOliY
-	6h6i2x29SqzPBWDQ==
-Authentication-Results: smtp-out2.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b="Gg/vOiQ3";
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b="0F/t3wC3"
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797171983; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=Gg/vOiQ3PEBYQveUJn1BNWF4VyyAO8aImtFgMdEJ73+8SxFmAolXVsmfK26VmpzzSiE+6A
-	RkXf6yXHbYD+rrB669Xru9bZSv5oj1I47raOI8kWIVYcm1FYCXcT4PMdn8OE7+N3ZCG62v
-	tCvAPhgSlpmAePDkWIuDK6TXh1M7ytE=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797171983;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SS9OdwlPEYpgm1KXxaYqtHZviTOeVKEwbFNdg3exXTQ=;
-	b=0F/t3wC3qSK7dTx5g+sDBHA1AfKa2OgFx4VF33UpZgf8kz0BTUW7bJD3PB1ObScpEMOliY
-	6h6i2x29SqzPBWDQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 230AC13353;
-	Sun, 13 Dec 2026 14:26:22 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Df81GruqHmumKwAAD6G6ig:T15
-	(envelope-from <fmancera@suse.de>); Sun, 13 Dec 2026 14:26:22 +0000
-From: Fernando Fernandez Mancera <fmancera@suse.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Tiwei Bie <tiwei.btw@antgroup.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Michael Bommarito <michael.bommarito@gmail.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Henry Barreto <me@henrybarreto.dev>,
-	linux-um@lists.infradead.org,
-	linux-wireless@vger.kernel.org
-Subject: [PATCH net-next v5 14/16] net: replace CONFIG_INET with CONFIG_IPV4 guards for inetaddr notifiers
-Date: Sun, 13 Dec 2026 15:24:19 +0100
-Message-ID: <20261213142444.4623-15-fmancera@suse.de>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261213142444.4623-1-fmancera@suse.de>
-References: <20261213142444.4623-1-fmancera@suse.de>
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=ihz6u+Y4
+Received: from fedora ([94.34.125.0])
+	by Aruba SMTP with ESMTPSA
+	id clyqx7zHltleFclyrxNbI6; Sun, 13 Dec 2026 16:59:21 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
+	t=1797177561; bh=QrsEFkvRaw2DmjgpXM22D913FjUU2wIUfifEsTQYcZo=;
+	h=Date:From:To:Subject:MIME-Version:Content-Type;
+	b=ihz6u+Y4CoJViiPUrfL1uszGhgiR9NqgteBZ7HAVKnj4dTisDOBaDrJ8rwF8ZeD4V
+	 UkunJLSx8p8+8OqgkCl1k+KgxGZXs370P2OwDH/0IPek9uGbWg4TpD1+NNGp8b05f3
+	 /JuOXsY/HWbIoHN6twTiB8wRZDqgpRA3Ku7fhcnuGcxLVMUH8Fd4h/YABqFmvHEwCv
+	 h6FgH1glcOS3wq1mgMQeDMTSgmBm2c4qnBu03dFxd1xMSGg9vtsUBqk48MsnfKB7qF
+	 8cu31jCLzXHdCbbtAqP8A3k4OExeuvLZo72D09l+GFF/mVOM9CmnIY87tGK8pyivX0
+	 4joIRcsKYqA/g==
+Date: Sun, 13 Dec 2026 16:59:20 +0100
+From: Alessio Ferri <alessio.ferri@mythread.it>
+To: wafgo01@gmail.com
+Cc: anand.gore@broadcom.com, arend.vanspriel@broadcom.com,
+ bcm-kernel-feedback-list@broadcom.com, brcm80211-dev-list.pdl@broadcom.com,
+ brcm80211@lists.linux.dev, conor+dt@kernel.org, devicetree@vger.kernel.org,
+ florian.fainelli@broadcom.com, johannes@sipsolutions.net,
+ krzk+dt@kernel.org, kursad.oney@broadcom.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-wireless@vger.kernel.org, robh@kernel.org,
+ ulfh@kernel.org, william.zhang@broadcom.com, zajec5@gmail.com
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+Message-ID: <20261213165920.492db17b@fedora>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -131,118 +69,30 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.51 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	MIME_TRACE(0.00)[0:+];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	ARC_NA(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[davemloft.net,kernel.org,redhat.com,suse.de,nod.at,cambridgegreys.com,sipsolutions.net,linux.intel.com,antgroup.com,linux-foundation.org,gmail.com,infradead.org,henrybarreto.dev,lists.infradead.org,vger.kernel.org];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.de:dkim,suse.de:email];
-	TAGGED_RCPT(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.de:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -10.51
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 3AF041F388
-X-Spam-Flag: NO
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfGAI+29Xm49s1I/GLK3KnGp+Ep/KvoyrTu+YgZvmmS6oBnGrI7SbxzY2KgjaqZY+32O0BETsyevPdSp0f5z7iEmiZMXbqihQk/Qi1FFeu7QzUtcmdDC8
+ 8F7UqmhAxaobfQeKGnqWNU3zl9HdTOcZUJJLbS0sqr+VS48tW9o1EpQYN/29qKOfmDep+6k/gkDhaMb7AXCqs9t2Tuj1R/QsTKsncBXC5K5Deix6we2na9VN
+ tQp50PT7WmwB45OXh51a9e07hsXXgpwDp97TAzFWaV6mBzKOZQ1UypXC5y20c0Bu3yEjgYIIbkMKb4qFJazdoR2b+1WPFcxa8YSZoD0ClmVqjaI9uSULt4dA
+ Yq6yTQpj3mS/1vohT6tJBUoL7o1vpQkGgUvpft/Tl8L08pjvC72K75iSVj1Ov47if13AbGDxeNkgQBoMA1CSQ1qf8SzM/BOB4sqo3uCa5c91bjNsBP4yzJBR
+ Jq51/UM2LigmMeZqPmrqpkPyJMCPcZhiBb/X3N0KKZp2sELYErTJywpO9s3vSrdRAMX/mBtDeUuH8AvbiF5fkDjCCfzb6C71Fo6x2I3JjkRrEIBUnzB4HC1r
+ C23/ZFpDdjztqgzPO+tPGOXY7cai7dVcE45ZoaBva+Bs/yE86pmgQyNybdBVfIZXrzGwuI1KYriQWPNzcOJQYhHBDYTPK23CD+J7NWFD7pikDdKZ4bl6UtcZ
+ O7jTgd0OpidPBpYYxVQNg8uyaPAGuvPBNgHFr3J8+m3fYj4bGh7sTAGCPuGQ1OpVNqlyw/4hddxLXB6Ych3rL5BUukOFXIzMDwJv08Dr9lgWKxvjYyOjKMIi
+ koxaFFK5mFXTlppCE+9joqqK07ZU5Pa7EfVdWzzA+gxsacQQx0+u66gLB6q3PI/ZdQfcR4LGtcOK162uMWU=
 
-Historically, the mac80211 subsystem and the UML vector driver used
-CONFIG_INET to guard IPv4-specific address notifiers, assuming that if
-IP networking was enabled, IPv4 was guaranteed to be present. As part of
-the effort to make CONFIG_IPV4 optional, this assumption is no longer
-valid.
+Hi Wadim,
 
-Update the conditional compilation guards around the IPv4 address change
-notifier and its associated registration routines to explicitly check
-for IS_ENABLED(CONFIG_IPV4). This ensures both compile successfully
-without undefined references when building an IPv6-only kernel.
+> Firmware: the driver needs brcm/bcm47622-d11.bin. It holds the
+> microcode and initvals from the vendor wl.ko and the PHY and radio
+> init data of the vendor driver (as op lists for a small interpreter,
+> not as C tables). The format is described in ucode.c. I build the
+> file with my own scripts from the RT-AX56U firmware, but I can not
+> share it. Arend, would Broadcom be open to put it into linux-firmware?
 
-Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
----
- arch/um/drivers/vector_kern.c |  2 +-
- net/mac80211/main.c           | 10 +++++-----
- 2 files changed, 6 insertions(+), 6 deletions(-)
+if you share a mmio trace (or a mmio-like trace) from the proprietary
+wl with me plus your nvram, I can try to generate the proper
+calibration code, so it will actually works on other devices.
+I already did it for many broadcom chips, bcm4352 and bcm4360 too, they
+work perfectly.
 
-diff --git a/arch/um/drivers/vector_kern.c b/arch/um/drivers/vector_kern.c
-index 021f14780b45..32c724ba9640 100644
---- a/arch/um/drivers/vector_kern.c
-+++ b/arch/um/drivers/vector_kern.c
-@@ -1760,7 +1760,7 @@ static struct mc_device vector_mc = {
- 	.remove		= vector_remove,
- };
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- static int vector_inetaddr_event(
- 	struct notifier_block *this,
- 	unsigned long event,
-diff --git a/net/mac80211/main.c b/net/mac80211/main.c
-index e03c2dbf4fb8..5e10ea3c7601 100644
---- a/net/mac80211/main.c
-+++ b/net/mac80211/main.c
-@@ -559,7 +559,7 @@ void ieee80211_restart_hw(struct ieee80211_hw *hw)
- }
- EXPORT_SYMBOL(ieee80211_restart_hw);
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- static int ieee80211_ifa_changed(struct notifier_block *nb,
- 				 unsigned long data, void *arg)
- {
-@@ -1660,7 +1660,7 @@ int ieee80211_register_hw(struct ieee80211_hw *hw)
- 	wiphy_unlock(hw->wiphy);
- 	rtnl_unlock();
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- 	local->ifa_notifier.notifier_call = ieee80211_ifa_changed;
- 	result = register_inetaddr_notifier(&local->ifa_notifier);
- 	if (result)
-@@ -1678,11 +1678,11 @@ int ieee80211_register_hw(struct ieee80211_hw *hw)
- 
- #if IS_ENABLED(CONFIG_IPV6)
-  fail_ifa6:
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- 	unregister_inetaddr_notifier(&local->ifa_notifier);
- #endif
- #endif
--#if defined(CONFIG_INET) || defined(CONFIG_IPV6)
-+#if IS_ENABLED(CONFIG_IPV4)
-  fail_ifa:
- #endif
- 	rtnl_lock();
-@@ -1710,7 +1710,7 @@ void ieee80211_unregister_hw(struct ieee80211_hw *hw)
- 	tasklet_kill(&local->tx_pending_tasklet);
- 	tasklet_kill(&local->tasklet);
- 
--#ifdef CONFIG_INET
-+#if IS_ENABLED(CONFIG_IPV4)
- 	unregister_inetaddr_notifier(&local->ifa_notifier);
- #endif
- #if IS_ENABLED(CONFIG_IPV6)
--- 
-2.56.1
-
+Alessio
