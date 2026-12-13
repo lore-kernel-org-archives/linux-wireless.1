@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797169735;
-	b=KPbiktivea02MrvlJkx50oimyzQGiAjKsOTy5zDH13t14+4CxC8s6ZjARpzPuzhVhh9y
-	 WEPcpdnheWQRPuyl6MKTFKHaaCuye0NL7q6R3PA9u4F5lWPt61P0/guJwi+++CYiB2cgj
-	 fvrHpxhc46YI9Rto/g44tPxjJ4PjwfDUGUQSzyVHq3OgyM2re1Ke+olNBDa9kGwYRLsK7
-	 Z6l1/fPzVq/0HsUQvbRWkGunslWM2YoZjoHlK9Tnlyq4lLwh/wPsw+oxzHyByNfJzLVL2
-	 ggccYzYXbXix8K4jbGdRDknFNp4C4GFWKFDHkznDCNiTXQ6ARRJCX18tnW678m9g0IQ==
+	t=1797169734;
+	b=cllhVK5pL5HrgaFIUZ3BpyLv8vWLWJri2OiQtljvHJ1ZLeN2RRKhcXbJR837y5nDliOk
+	 SbcktlyxI1RpimG0cqK5qZBgF00wOl5rI1BpMzrZqPTqawceht6oNnkIVhrGQLiSFegFT
+	 IfCRgslO/r85NByBu4gA6r/RYCe0UPQmRuYU79JVx/5ty7Nj02DRWcX22iVp4sm3IkbLs
+	 NSl+AMT9uWaATLvlGp6uQDra9zdXeF8H9RjrVSI0HCfNEtO4Rc45yXWbmAlGgKq09Fh/m
+	 0bpzDHkbt8roqzRAY8AwAzkxxA2QX/UuOI7PM9YevxxY2sB1FsnGNW4DPfv82gTjFAw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797169734;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
-	b=jp9dinQ8YI+ynZecppOUZoljC97IKwWR1sYR7pT/ph4VQL/1Ud9FM/R0eybLzdmOBXRK
-	 vFgQVtzRPz7RW5NYFGO7zz/Y7EoaamyXErCcpeNvNRwkAUM65dlrE9q2GMsa1rqQ3KUqH
-	 fPdUxVB3uuRXPr2BorWizO14LYWIAkJaApDSIDSlICFAnxju3FJQJcKk3Ar3mhlDOUfDt
-	 5vl/qF9IrzuWMoHwRLbvYtpqT9oY0M1JeDM2Xr6Wdo8nGQ1kSYVVgWP/pc3jbXqW+d4mT
-	 W10Du67vV6AUtrYVciZDTtw1QFSVSOha3UPIs1K/f6B0Yvf+iJZOLm1qhEP/sVFSzyg==
+	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=;
+	b=xNy9k676DUQh119dZfNgtvzyyeSOsZajjIg27vFMPYZBJGIKpwMIoTkBim3CPzAvvXms
+	 5r3pBTtgdAdHYKqZlRPV+ACebu3rw76nttxpy0bRhmumcRkJOHEug1XOPnInELON3i+P+
+	 jkPCKbAvbDHW1l0yVpN4A0uzZdh/WfoKV64GyYNX82p9OfmoFOlLqLstkZ1H2gPDNyEni
+	 MDuLzF0olhyK032p14ZcFjswBhre8k/pYRDJswKK4wx52O5vhlJXqIc/DcZR+E2hmsvND
+	 5zhQQbzTPjplR5dEGJ1IST3gJh4I5kE6EE1sr+OtF9A9RxPRCn7bg2Wi+zK05eJ3Dwg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwE7LA7i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J55yIkum;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 978FA606A33F;
-	Sun, 13 Dec 2026 13:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2630A606A31D;
+	Sun, 13 Dec 2026 13:48:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MwE7LA7i
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J55yIkum
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797169735;
-	b=tZkhXS9XArMjBehaDI6Xp+3R5TVz8fiWKL18tqLdS7Fa8SPTbcMpjWI3nWCYNCC9vPaO
-	 8zCXwPxRXR5dufRObWIP318qnBrHHgLJDacXobLVUtSmHSPu7Uu5fJYQ/LhO3yiz3fgEJ
-	 12jADOTDjnqXvBjvVvEpFK4vkNyNzawFhmSGgb3LKk1607ZMe5k4rZTk/mJhv8b6ghuJM
-	 zevjT7m/MAC2Hx8KAVuBE2CQrvHE4aV3vyhajoRV864voEnRYsGCk+URpMRDLhlDxMVH4
-	 8fbVQn89WVC5Rybugp005i1kWH3/aDRNechs0vYKYcmxUdQZ4z20fkDpbBviUkdjp9A==
+	t=1797169733;
+	b=aViJ17JroN5qAgP/uBeSgKZB1qBi4TxgVhwS32nL58BLEjdcgr5QmQnMEZs/wurzW4lN
+	 DwnVVA6s7787GtNnFg7uIep1rMAMTpovBrbdHTDnYvz3e3lb2A6pmoNkfkcTRZybMjdxA
+	 c1HjhxnjCUXmInpaQd0TAUWZbY02h5Ohn4v8erz0TVRz3lCNzIJlpr8aLBaiNUJ61VkdG
+	 G3HO+1NTZVMZEEX4c+1XKy1J6yNRRoF4uwlMh4JqU0GmRc19iMs4uysaEjjq8eky0NARr
+	 NNB6FS9n3ySh8VRKBg6dW1eSOLkXW6sqV8bPVW1FwJB5rINaKOzlTESG1DbAXcNYAPQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797169735;
+	c=relaxed/relaxed; t=1797169733;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
-	b=VAb2P6hdWut2rCv6NHziD/GJUDGi/QB7131PfwRhkbTKS2D8HBcV7aX5SZzeyBXW6VZD
-	 BBgiMsAAiUvvxQKzE506HrAfzU8+DXB4a6sXkg5RUA/q5PvqXIR9QmQA0zLTpTHet3bu8
-	 0fDtm+QcSW4o3EquiDY4KcvPSpQ4+wpmABkSaqKcbHwxmN+WgICudCsChnrMPoWugiyA6
-	 VTt+6X+9ocsIjK36122PdkiHWYZ9CxIFOtxTMpNIVF6r+H8Ed8Z3XcnGvBYL7pyLTQcOl
-	 KS0aL7PSiDFex/rFB/h8F4gPvg4gFqfutvFJra8aH8sIePRcJzKhRS8LKRuTeAZ1STw==
+	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=;
+	b=qSo42ME877C3Ff1IfDlQ2bY4+yYc9BeT1EO++Y/jPmcKiuMOqZQME1oe+AH3aqc3lrNR
+	 gaOxYoXumRfn7GvP+DqoGxF055WVoLQXUF5GKfWVkTGs+efq+q1i5poJkoiTUx4jDKni2
+	 vWfT7YWK1PwdTTC6hmnBKOQRlQht246bUKF0Iz/f2+IZqgWCSQAtsnEhdf8pVFkkuppI8
+	 VlZHwoJwpyKAGAG7kN/DYCUXygHLgAzVtjq7wIBFl2o155UQpqrdjcr27uLkTqQQ+52rX
+	 XpI8c/Eme1Wg2OPaVoDHkfApcRUATj56qY28fWweT44z57Twr8uVxncvmL8H198XcPQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 785A01F01563;
+	by smtp.kernel.org (Postfix) with ESMTPS id 49F861F00936;
 	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797169735;
-	bh=XSCoaZJhyNNPNkwDNFoyfEeL9WnAL8PcDpH4SdBUk6A=;
+	s=k20260515; t=1797169733;
+	bh=XlFjyO32TsY8WQSHfeuVkFip31l8Rg4TNLXu8mFyPjs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MwE7LA7itvaYHmoMkzQ7D4auOWrF7EjRoqWKzcrO/Lb1zenNKq+xEJduzF0zcZKPY
-	 hA2ARjBvXQw5pFEMQFoGsmt1RkD215g2e0DzapZbUIoGABNzKlrdFHScoiOsadoVb1
-	 eokCEgCk/m1/2CfDkTM8PxHk8GdpKwIr2/rFR2mohJfD15nNkbomW1/EzMTiXp6x5T
-	 kFIccSht+wwWwV7ll6OynyO0zRw8VoOsGhcsD2qTF5kyNoq4WIdRrkwPVpwBVhboa3
-	 +kjMYo0uTtmXhvCSipcowQkfyjip5R7NevdbfqVpMCE5Ls2g6qgFE1/NZcTjG2K+73
-	 ooopUuVP4gaow==
+	b=J55yIkumzNOvKD0TCSKaelfUuyafrAHkLfc+SAAqhYHzt6xQMOkYT3oZLdDt9TxLk
+	 Qn1AX4idflk2rdItCfYvKn6oSpQYBHaRTLrUMlJQOQ1ceoEeTRpYUN6FnDNb1pLrMV
+	 OgUw28wQliOG2sgscnAoHeV46j9SgeG3NF9zlV3sKQCTCBuEjCLXOy/iWS1ejzJsO2
+	 g/QwQsHR3HvEu2eBwP8n2dl5gFUzM/ikaqn9CSMat8NCBjNyMQX4TwVnv/oySFBbca
+	 ilyB0+CVX211hFiBM2B1mfB5eXCIKirn0XigJ3SSLVBRum90e9zMvoOc8wyi/AaBre
+	 Sb6ct4QL/A9Hw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08E6D534DB;
-	Sun, 13 Dec 2026 13:48:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CCCE9534D3;
+	Sun, 13 Dec 2026 13:48:52 +0000 (UTC)
 From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Sun, 13 Dec 2026 08:48:53 -0500
-Subject: [PATCH wireless 2/6] wifi: mt76: usb: do not lose an RX URB when
- no buffer can be allocated
+Date: Sun, 13 Dec 2026 08:48:52 -0500
+Subject: [PATCH wireless 1/6] wifi: mt76: usb: do not mark the end of an
+ empty RX sg list
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-b4-disp-dc649372-v1-2-3dd14fffb92b@proton.me>
+Message-Id: <20261213-b4-disp-dc649372-v1-1-3dd14fffb92b@proton.me>
 References: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
 In-Reply-To: <20261213-b4-disp-dc649372-v1-0-3dd14fffb92b@proton.me>
 To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
@@ -97,11 +97,11 @@ Cc: Peter Chiu <chui-hao.chiu@mediatek.com>,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=7025;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797169731; l=2251;
  i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=G6SGZSENO7hOezSHmRM/94iHc3IB1YWf+G04jOBEOto=;
- b=Qps8i5zpm1Q5xWOPPzu0b7TEh6Ds6v5DoXGz16dCftDASYpCYwMdWHC+1Rl9euT6WEmx7/UPQ
- L+3DV5X6VpJBBZ2kT7vLZK37Blba/zr2whHSQn3Bw/4WcAgRgs8XGHh
+ bh=eCawb6S1lp5l1kAjqVSSgxHbe2V1IC6kHbQt1PZ0BQI=;
+ b=kkoxa12SQLEoIk0tbBkCTNVQE4k6mnLGWSyPGP330nmsuYP/AwJkRY4o0pMl6ZMA1CcrOxJjx
+ y38oyyNnFa2DpF4za6B8RDoZhkeDrD0NbjCydWy9fi7TE6FlpKMIyH5
 X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
  pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
 X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
@@ -112,207 +112,53 @@ Content-Transfer-Encoding: 7bit
 
 From: Bryam Vargas <hexlabsecurity@proton.me>
 
-mt76u_process_rx_queue() gives the buffers of a completed URB to the
-skb and only then allocates new ones. That allocation is atomic and can
-fail. The loop then ends with the URB off the queue and not submitted
-again, so its slot never completes: the next completion that reaches
-the slot triggers the "rx urb mismatch" warning, and that URB and every
-later one are dropped without being submitted again. RX is dead from
-then on. When the URBs are submitted again, by the chip reset that
-mt7921u and mt7925u run after an MCU timeout or by a resume, the URB
-without a buffer goes out too: the host controller gets a NULL transfer
-buffer, or with scatter-gather the driver reads the frame through NULL.
+mt76u_fill_rx_sg() ends by marking the last entry of the sg list. When
+the first allocation fails, the list is empty: sg_init_marker() is
+called with a count of 0 and, since the count is unsigned, marks entry
+UINT_MAX. On 64-bit that is a write far outside the URB. On 32-bit the
+index wraps to the entry before the list, which is the end of the same
+struct urb. It happens when the RX URBs are allocated at probe and when
+a URB of the main RX queue is refilled.
 
-Allocate the new buffers before the skb is built. With no memory, drop
-the frame and submit the URB again with the buffers it has.
+Skip the marker when the list is empty. The function still returns
+-ENOMEM, and probe then fails with that error.
 
 Fixes: b40b15e1521f ("mt76: add usb support to mt76 layer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
 ---
-Test setup as in the cover letter, with kasan.fault=panic and a hook
-that makes one buffer allocation fail.
+Test setup as in the cover letter. With scatter-gather on and one page
+allocation of the first fill made to fail (fail_page_alloc with a stack
+filter on mt76u_alloc_queues(), then again with a test hook):
 
-Before, without scatter-gather: one entry is left without a buffer and
-127 URBs are in flight. After 127 more completions, "rx urb mismatch"
-is printed once and nothing is delivered any more. The next MCU command
-times out (the model sends its MCU responses on the data endpoint,
-which is what mt792xu_dma_rx_evt_ep4() asks the chip for), the chip
-reset submits the URBs again, and KASAN reports a null-ptr-deref write
-in dummy_timer(), where the host controller copies into the URB's
-buffer.
-Before, with scatter-gather and 1/6: the same up to the reset, and then
-a general protection fault (KASAN: null-ptr-deref) in
-mt76u_process_rx_queue().
+  before: probe ends in a page fault with the instruction pointer in
+          mt76u_refill_rx() (mt76u_fill_rx_sg() is inlined there).
+          With the hook the fault address was checked: it is the KASAN
+          shadow of urb->sg + 0xffffffff * 32
+  after:  probe fails with -ENOMEM and prints nothing else
 
-After: the frame is dropped and no URB is lost. In every case run (no
-scatter-gather, scatter-gather, a burst of 300 frames, the second
-buffer of a two-buffer frame, a failed skb allocation), the frames
-delivered are the frames sent minus the dropped ones, 128 URBs are in
-flight at every reading, there is no "rx urb mismatch", and no page of
-the pool is outstanding after an unbind. Where an MCU command was sent
-(the first three cases), it gets its response.
+Before the patch, the same fault happens at run time, when the first
+buffer of a refill cannot be allocated. Without scatter-gather, the
+function is not used and probe fails with -ENOMEM before and after.
 
-Two things change besides the fix. The old partial refill left a URB
-with a shorter sg list for good; now the list keeps its size, and the
-part of mt76u_fill_rx_sg() that put the cut-off buffers back is no
-longer reached. And the dropped frame can be the response to an MCU
-command, on either RX queue. Measured with the whole series and the
-dropped response on the MCU queue: that command fails with -ETIMEDOUT
-after 3 s, the driver resets the chip, and 128 URBs are in flight on
-both queues again within another 2 s; a second "ip link set up" works
-and frames are delivered.
-
-A dropped frame is not counted or logged; the mmio path does the same
-when napi_build_skb() fails.
-
-A URB that usb_submit_urb() refuses still leaves the queue; that is
-not changed here.
+The 32-bit case is from reading the code; nothing 32-bit was run.
 ---
- drivers/net/wireless/mediatek/mt76/usb.c | 92 ++++++++++++++++++++++++--------
- 1 file changed, 69 insertions(+), 23 deletions(-)
+ drivers/net/wireless/mediatek/mt76/usb.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index 5da342d21a42..670f525be5f2 100644
+index f6464315e374..5da342d21a42 100644
 --- a/drivers/net/wireless/mediatek/mt76/usb.c
 +++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -526,48 +526,100 @@ mt76u_build_rx_skb(struct mt76_dev *dev, void *data,
- 	return skb;
- }
+@@ -361,7 +361,8 @@ mt76u_fill_rx_sg(struct mt76_dev *dev, struct mt76_queue *q, struct urb *urb,
  
-+/* Get the buffers that replace the ones a frame is about to take */
- static int
--mt76u_process_rx_entry(struct mt76_dev *dev, struct urb *urb,
--		       int buf_size)
-+mt76u_rx_get_bufs(struct mt76_queue *q, void **bufs, int nbufs)
-+{
-+	int i, offset;
-+
-+	for (i = 0; i < nbufs; i++) {
-+		bufs[i] = mt76_get_page_pool_buf(q, &offset, q->buf_size);
-+		if (!bufs[i])
-+			goto error;
-+	}
-+
-+	return 0;
-+
-+error:
-+	while (i--)
-+		mt76_put_page_pool_buf(bufs[i], false);
-+
-+	return -ENOMEM;
-+}
-+
-+static void
-+mt76u_rx_set_bufs(struct mt76_queue *q, struct urb *urb, void **bufs,
-+		  int nbufs)
-+{
-+	int i;
-+
-+	if (!urb->num_sgs) {
-+		urb->transfer_buffer = bufs[0];
-+		return;
-+	}
-+
-+	for (i = 0; i < nbufs; i++) {
-+		struct page *page = virt_to_head_page(bufs[i]);
-+
-+		sg_set_page(&urb->sg[i], page, q->buf_size,
-+			    bufs[i] - page_address(page));
-+	}
-+}
-+
-+static void
-+mt76u_process_rx_entry(struct mt76_dev *dev, struct mt76_queue *q,
-+		       struct urb *urb)
- {
- 	u8 *data = urb->num_sgs ? sg_virt(&urb->sg[0]) : urb->transfer_buffer;
- 	int data_len = urb->num_sgs ? urb->sg[0].length : urb->actual_length;
- 	int len, nsgs = 1, head_room, drv_flags = dev->drv->drv_flags;
-+	void *bufs[MT_RX_SG_MAX_SIZE];
-+	int i, rem;
- 	struct sk_buff *skb;
+ 	urb->num_sgs = max_t(int, i, urb->num_sgs);
+ 	urb->transfer_buffer_length = urb->num_sgs * q->buf_size;
+-	sg_init_marker(urb->sg, urb->num_sgs);
++	if (urb->num_sgs)
++		sg_init_marker(urb->sg, urb->num_sgs);
  
- 	if (!test_bit(MT76_STATE_INITIALIZED, &dev->phy.state))
--		return 0;
-+		return;
- 
- 	len = mt76u_get_rx_entry_len(dev, data, urb->actual_length);
- 	if (len < 0)
--		return 0;
-+		return;
- 
- 	head_room = drv_flags & MT_DRV_RX_DMA_HDR ? 0 : MT_DMA_HDR_LEN;
- 	data_len = min_t(int, len, data_len - head_room);
- 
- 	if (len == data_len &&
- 	    dev->drv->rx_check && !dev->drv->rx_check(dev, data, data_len))
--		return 0;
-+		return;
- 
--	skb = mt76u_build_rx_skb(dev, data, data_len, buf_size);
--	if (!skb)
--		return 0;
-+	/* The skb takes the buffers that hold the frame. Get the new ones
-+	 * first: with no memory, drop the frame and keep the URB's buffers.
-+	 */
-+	for (rem = len - data_len; rem > 0 && nsgs < urb->num_sgs; nsgs++)
-+		rem -= min_t(int, rem, urb->sg[nsgs].length);
-+
-+	if (mt76u_rx_get_bufs(q, bufs, nsgs))
-+		return;
-+
-+	skb = mt76u_build_rx_skb(dev, data, data_len, q->buf_size);
-+	if (!skb) {
-+		for (i = 0; i < nsgs; i++)
-+			mt76_put_page_pool_buf(bufs[i], false);
-+		return;
-+	}
- 
- 	len -= data_len;
--	while (len > 0 && nsgs < urb->num_sgs) {
--		data_len = min_t(int, len, urb->sg[nsgs].length);
-+	for (i = 1; i < nsgs; i++) {
-+		data_len = min_t(int, len, urb->sg[i].length);
- 		skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags,
--				sg_page(&urb->sg[nsgs]),
--				urb->sg[nsgs].offset, data_len,
--				buf_size);
-+				sg_page(&urb->sg[i]), urb->sg[i].offset,
-+				data_len, q->buf_size);
- 		len -= data_len;
--		nsgs++;
- 	}
- 
-+	mt76u_rx_set_bufs(q, urb, bufs, nsgs);
-+
- 	skb_mark_for_recycle(skb);
- 	dev->drv->rx_skb(dev, MT_RXQ_MAIN, skb, NULL);
--
--	return nsgs;
- }
- 
- static void mt76u_complete_rx(struct urb *urb)
-@@ -625,19 +677,13 @@ mt76u_process_rx_queue(struct mt76_dev *dev, struct mt76_queue *q)
- {
- 	int qid = q - &dev->q_rx[MT_RXQ_MAIN];
- 	struct urb *urb;
--	int err, count;
- 
- 	while (true) {
- 		urb = mt76u_get_next_rx_entry(q);
- 		if (!urb)
- 			break;
- 
--		count = mt76u_process_rx_entry(dev, urb, q->buf_size);
--		if (count > 0) {
--			err = mt76u_refill_rx(dev, q, urb, count);
--			if (err < 0)
--				break;
--		}
-+		mt76u_process_rx_entry(dev, q, urb);
- 		mt76u_submit_rx_buf(dev, qid, urb);
- 	}
+ 	return i ? : -ENOMEM;
  }
 
 -- 
