@@ -1,85 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178514;
-	b=46WvTApuhkOYB5TPWbuX5o9tJH2tbMiV2iViad4WZAIYRTDsBa2JoYnwugbVb2VsCacn
-	 wEy27PfEn7HdvIZgNvEPXjzlE6Z6MV+1Xq84DpUo1GGqdl1NX0Ov3mFAAxty6UYhjnNAD
-	 SwFY+2rrfwMVPmRDfEy0EMJWrdRXsyUveflJWNOyeTGt9pdEBlxLq2CGbR0S7eM2dgvu4
-	 /bKYA71V0InaiSmD0fGr+wIroRk1g6xk1d0duJuvrXPNEM42z+ohXFz/KtexBNYtJaatD
-	 TlD6+RMssw0mdBADC6nT93YmQnEyVd83pxHPa3RkZzsmBypzfLPOzapdP4duOf5ddYA==
+	t=1797182776;
+	b=LnedzazjvBIseBlO5JUQk4XfWuX2sbwhUjeH+XXVjaq7fsdOaIj2QaQK15r15zT4CWbY
+	 B/DtexXNM08CYifF7PW568+/LoKxXlQrbhivng7thLnfZ8u/75B/A2EjIipk3CCek27tf
+	 Ldoh2GfsHVLJE5JHB+b8e3Ko/9ZOsWhN+OPTqBA+srgiScIxo653FcKjty5nTVCcaizp0
+	 pD5xBjutB8bKN+gEos8llMea/3zISTy45xY1bNKtkjS/DYYI3tFvryKeae1DFKCNg5LwD
+	 /sjWVJpLaZs+gVbT4IiSkPgojCQDGQtvoIz6c+UjbDKfG8/v67c56S7mnQ/mqzK9s2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797182776;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jwgfOoSZZxCv9ttbXRXaATxXXlqDr3ubywD9w7cSp8g=;
-	b=wg9ffD30rG7HjDVsV7OjQmYJXbg45JVG0DklGhCQjJOyt7tcRhjrhjqjoz+0/BVmB7QT
-	 RhGyNXIItUScZs3dtPprwuyVnH4ebx0UPrrnr/3TCbvS48nYy/c41thO98FzHWDtSaZY4
-	 pykLb8WJhJQtG4aDKDUkJVSvvZrPziA3isDGca9OMLok7omBU6ZfwLCSZ/lnDqHhG60Vq
-	 nQYynB7tp8OfnzHDA/RX9L3auM0kNYWE4KK98qKlGBinrzHR/hNBNrQr0/wb0UZX4YszT
-	 iU6ek+s/yo70X2ObJJi6qW9NpHU3KvkOLkGLSHeMRbX5HH2k8hFJgSaGUhIbFBVNrCA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=21EvQ2FStKiudP5Yg1/hGrZgsbYm3NtO4dyLEQb+0QE=;
+	b=qU1Ae6Fz0HA0iIK79ai4txnD/MIuDQuJRrLNw56dPp6ZKM4ID5aD4NvK7pIWffM8BkKt
+	 R2CfoYAuhGIrIMyBEiV6lkrwTqco+nS8EqIWj/PcjBwFcMR1egAOB+3mIToVj03Y2OfJI
+	 AoZkafmbyfilbwNIl2nJykckT58yw3W+GuUyqZKoz9wYWST5exNYzGzYo/27Ic3916gA9
+	 VLQ/fsZEM7Ow29nsJ41SmpjStZFGB2j+3uSwFvu6Hw/+nk41mVcZyjm5473gZb5Xa8rYy
+	 nGtRuC32N+Zr5XGSjxxC4R1TE5ysYCpgXZtG9QiLStumj1Zy6yIVOl37zQmKF5G8N9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd35ZZH5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPCjD7bl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761FB606A33F;
-	Sun, 13 Dec 2026 16:15:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD37C606A680;
+	Sun, 13 Dec 2026 17:26:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd35ZZH5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FB491F01809;
-	Sun, 13 Dec 2026 16:15:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPCjD7bl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8B1B1F01563;
+	Sun, 13 Dec 2026 17:26:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178514;
-	bh=jwgfOoSZZxCv9ttbXRXaATxXXlqDr3ubywD9w7cSp8g=;
+	s=k20260515; t=1797182776;
+	bh=21EvQ2FStKiudP5Yg1/hGrZgsbYm3NtO4dyLEQb+0QE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fd35ZZH5nI2iBjj8qgbYRuHGqsASLvsZaOtb3BmXA5escjuf3co7lwiVjDTstl2Qj
-	 ckiMLRmwAbZq1GnoMrcsN+1orB4pUF4aG9RjxU2ANcOKlRrHpY3VOBAzBsRMxw2X0d
-	 nfWKYrV56B1HSbSsLMdRle6vLLajFoh719H71VRannxXons1SdaK4IkibWxRnTUtJN
-	 4yGmQ+D5ZHrtJRmN2n9Xcph+rdn2QuWxqFJer67BNjw0YDB6n6I0kwJu5RFKX/1cRS
-	 o3BmOwK6GhtvUnEdFCh+xWVTMSNIeYkjGxoo5cOnY18cBYnR58Jl5lnsHrpirzOTR/
-	 4UioHHgwRvD/Q==
-From: Bjorn Andersson <andersson@kernel.org>
-To: Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-	Bryan O'Donoghue <bod@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Alex Elder <elder@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Jeff Johnson <jjohnson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	Sean Paul <sean@poorly.run>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-media@vger.kernel.org,
-	netdev@vger.kernel.org,
+	b=cPCjD7blc8ls+gUEjV2lkedEZ7fx5PwaECmsvWiBpmTBYWfW+KpZJRP8FhDP5Kwmx
+	 +3UY2x6lSQZXAkL2iV0rsebID6pXURbM40xt6cj8CCR8QOPKKzoBGw6KR3GbW6QCwK
+	 ZqlaKCOehH3vPNwhimBkuWDVWT6+Vf9JVx3kPdVai+j23IBmK1ghMhDFvT8bs1zXcz
+	 JXCEUoiJRfqbjh0RuJZN/GU5mL6SPZbLn0CrVTazZYpTJcNsVxTruItQQvtn2HBR77
+	 Rn3xlA4R17vT6/p1ep0MPl+17PIsUiFd4z4KEblM5HcVgBvWPY/v4w0/N3qtELuofu
+	 xCFcZkQs97T+A==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	johannes@sipsolutions.net,
 	linux-wireless@vger.kernel.org,
-	ath12k@lists.infradead.org,
-	linux-remoteproc@vger.kernel.org
-Subject: Re: (subset) [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset()
-Date: Sun, 13 Dec 2026 10:14:45 -0600
-Message-ID: <179717849287.1234987.9934051881040464121.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
-References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
+	Yuchao Zhang <ndaugoing@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Lee Seong Hyeon <ihopenre@gmail.com>
+Subject: Re: [PATCH 6.6.y] wifi: mac80211: drop oversized fragments to avoid extra_len overflow
+Date: Sun, 13 Dec 2026 12:25:53 -0500
+Message-ID: <2026-12-13-1-daily-reply-0011@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261212181831.59352-1-ihopenre@gmail.com>
+References: <20261212181831.59352-1-ihopenre@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -89,26 +62,12 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
+> commit 5e4f3509793b4db2c0835340224743db680e861f upstream.
 
-On Thu, 10 Dec 2026 00:54:42 +0530, Mukesh Ojha wrote:
-> In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
-> public function, migrate every user to the new PAS context-aware API
-> qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
-> 
-> This series migrates every remaining caller of the deprecated APIs
-> (qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
-> removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
-> 
-> [...]
+Queued for 6.6, thanks.
 
-Applied, thanks!
-
-[1/9] firmware: qcom: pas: add qcom_pas_context_init() for pre-allocated context
-      commit: ca0bc77b0b8a8d9714a42c1fb2596ab90392ee76
-
-Best regards,
 -- 
-Bjorn Andersson <andersson@kernel.org>
+Thanks,
+Sasha
