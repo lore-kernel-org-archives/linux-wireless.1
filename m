@@ -1,82 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797127263;
-	b=va0UGdx+58acuijBgmfQdXGmv3zAOJg6jDDWrRKdqjj3vYb4IqAZW+cSq4sa50xEbQBw
-	 qWQxNcx6nozZNSfwIdASCpE/fZHBG8EmxgF1TSauN4yR3h045xd52EloGFdqIpq69RQwi
-	 LpWkoPtyzaz7dDg6AVVAdgLDJVVv/VjIC46JA2JpBti0ZYpUv0aF66GeLALRZwjZrtwY4
-	 8OT6SWRD1u7NZy7xrr9Qf3DFxWkd6JSRoIuOm84tLr4QppnGBa1GrlDJufXFLARls68Cs
-	 16PNr/az/4lGDtYxQhNPPlbnY0EXPcgQvyfSQURCcfovjVtBkI2MvWhYHtg6O1s/Y0A==
+	t=1797128380;
+	b=iwL5HX66lzPLNZBYVxC24xMuNPl4EalbHOOWd0iSHOAjbrobOxF2vdX1Kz4KQpT7jDkF
+	 sYoBhkaC9oV82MX4qT3rlJExmQ176Fv7bbfsMXky8ByzB9MRQ0rVnqu8ZgnequuWhDHEa
+	 IbonfuFGKZBgaTtdYoyDLl0qYeu/0fPT3arQau81Vzo6z0/6y0Pr8z6k2C9b2yJqOODId
+	 JeUsKSPO7xIzPIjsNzkKBBuEiGTjTE+qcQ3WtFc18Mxt7fUr04ldL8QexJ/loCFTUSsua
+	 K82f7pOz5ZLwAttopjsWONzlwWDeb+dIrgg8wdwfhZsNPSo5dqW7NAmzYQqtctdoObw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797127263;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797128380;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
 	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=KwmgSZp8PvM0uFTdj3KWRWKej/0+yYDW/VDCh83nhXo=;
-	b=4iaZVbfZvOgJOR3yx//dY/uv/AyPe8w5YPNL1DaBtNyMXI1VZf2/2egWeA0mMVdHpYgJ
-	 Kwaa17Dua7GINFHDtdVNAUM7keyd1l0f77dRqxGvoxbxPg4dJC+dvNyJCoP0MtSWR1j/8
-	 Z+dVNSjXwXdhhKmjbRlKP8SSsirFSLkLYA6/bzzcSWOCAAuPNr3pqpOHW5zDhE4c7+xHf
-	 SMdhSZuPFqosO3OoXcO9jxIiPZwipkxb96+CmwqtSHlASR6JGtNLp0OsofPEjMyXRezYN
-	 bM3BHz22VLWRrQnMJ8qz4wo85E45PzmNoQwSkhvNrtV//PW7OeJ+yBefNun1z76YwIw==
+	bh=lAN63U9lQ7iZZjHvJfmCw86JHwifQWheLzZ+TRKuer0=;
+	b=P4utCco4uvmwHjwIqcgh+Dbw4atg/HOUKJ1iUhRpPmP3Irsj/HGTMsTV4wwhHECa8xt9
+	 Vap3/80U2wMOLPU7hXPIOWhaNnfeU8jMyY7ojxFUZ7MIO8wn/d1FP8tB11YqAjFen5UU4
+	 3oIV2YuiGmR7c3pMb4mb8+VBZ9+4wqRgBl8i/7Pf2ElKIHeTl+43KM/uxvvSf1kBHI4XQ
+	 A1eZ6tEMOHqzjUNoblu82v2r9bD0fHHdGldiA3wzkwUrq4BitAplfPJ+jZBSbshe38+pO
+	 8X5KaAPkKBs/a2OjxiStsn852gIjfpPq4vQh6VTGkM6b777MiWbu1+4uwKGXo39HZHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=PqeFgF2W;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=EHIjBG8+;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AB4D606A31A;
-	Sun, 13 Dec 2026 02:01:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AB4D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBC0606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 02:19:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBC0606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=PqeFgF2W
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BD20wLG21903442, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=EHIjBG8+
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BD2JXIN01907549, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797127258; bh=KwmgSZp8PvM0uFTdj3KWRWKej/0+yYDW/VDCh83nhXo=;
+	t=1797128373; bh=lAN63U9lQ7iZZjHvJfmCw86JHwifQWheLzZ+TRKuer0=;
 	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=PqeFgF2WMCtBeN3U9saSi3n4uzgjxDxSALTK5wpdCqn/EpW0JGsYfR31oYltS2JCD
-	 1w7TaMxSVePyO+pYxGyjvKLixrdkrxWDtIXW8c29mS2uq5RJb3Xe49QRk1n4ueJtb+
-	 miYmBSIlHdTzVjAjKIe4TyIhCd1c6j9jjQXHEji+SMK8cv49qtoDNxvCMq3Cl3w7in
-	 o+0Pf1ynEv0q9glLkpWbRdgZplCYWoOLlqJxQ4YqPmk3FTE57ujhFTDK8okvPm+jx0
-	 FdYaFLac8Lp9vlduYUbwjWyA7PBcmBzXKDBg+uOkzmh7IBqjOdjOywhj7q+T5ZDp/u
-	 m0JZzsDnL05wg==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BD20wLG21903442
+	b=EHIjBG8+FMeTH50vtPbmticao1FjASveoQDBkaLAyMTfuwrsxKEInOpQN44BnLQZa
+	 zXS/NdbpIwV+/jB45CpxkFWB75otprK8zjgRJK/FcZJQ8IFTnGAPrurhu+qSyWnnnL
+	 41Bf14Jd1tRblOb0Zxr8ewbafGVI/wxEUH6CpwwryJD341RMY9rYUlhPBhfIFFpw4g
+	 pTbzoaGljQe5fKU90lpXV49uPmiOCCZ/jlADE5qWRIRfyuvlPJrO1vJorsGJoAIdpC
+	 hxVNtqcbDbcaBblaRLjADFD2qZnJFFml9FwFqZFI3clsUFEK0rE+MDciUoV0BVgvLC
+	 1R6VOHjy3Z1jw==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BD2JXIN01907549
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 13 Dec 2026 10:00:58 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+	Sun, 13 Dec 2026 10:19:33 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 10:00:58 +0800
+ 15.2.2562.58; Sun, 13 Dec 2026 10:19:33 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 10:00:58 +0800
+ 15.2.2562.58; Sun, 13 Dec 2026 10:19:33 +0800
 Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
  RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Sun, 13 Dec 2026 10:00:58 +0800
+ 15.02.2562.058; Sun, 13 Dec 2026 10:19:33 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Spencer0187 <sviatoslavsvii@gmail.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>
-CC: DeanKu <ku920601@realtek.com>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: RE: [PATCH rtw] wifi: rtw89: fix firmware offload masked write values
-Thread-Topic: [PATCH rtw] wifi: rtw89: fix firmware offload masked write
- values
-Thread-Index: AQHdioTE2I5j+/V1fUO9ctDu1GVnwLdaNOXw
-Date: Sun, 13 Dec 2026 02:00:57 +0000
-Message-ID: <56396b58c766499daa5b03c54ad0fdd5@realtek.com>
-References: <20261212220316.2818674-1-Sviatoslavsvii@gmail.com>
-In-Reply-To: <20261212220316.2818674-1-Sviatoslavsvii@gmail.com>
+To: "maoyixie.tju@gmail.com" <maoyixie.tju@gmail.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "Martin
+ Blumenstingl" <martin.blumenstingl@googlemail.com>
+Subject: RE: [PATCH rtw-next] wifi: rtw88: sdio: reject RX requests larger
+ than the RX FIFO
+Thread-Topic: [PATCH rtw-next] wifi: rtw88: sdio: reject RX requests larger
+ than the RX FIFO
+Thread-Index: AQHdhuj7AOp5qvH//EO/DHWfu9vU2LdaQtYg
+Date: Sun, 13 Dec 2026 02:19:33 +0000
+Message-ID: <0d5da4df1ea441e2b1a4ace62308acb7@realtek.com>
+References: <20261208-rtw88-sdio-rx-len-v1-1-dcaca0b3067a@gmail.com>
+In-Reply-To: <20261208-rtw88-sdio-rx-len-v1-1-dcaca0b3067a@gmail.com>
 Accept-Language: en-US, zh-TW
 Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,83 +87,23 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Spencer0187 <sviatoslavsvii@gmail.com> wrote:
-> During packed MAC initialization on RTL8852CU, the masked I/O
-> callbacks receive data already positioned within the register mask.
-> The raw I/O callbacks consume that representation, but firmware
-> command offload expects field-relative values, consistent with the
-> existing unmasked MAC byte write path.
-
-This is enough for commit message.
-
->=20
-> For example, configuring RX_MPDU_MAX_LEN with mask 0x003f0000 and
-> value 23 queues 0x00170000. The firmware positions the value again,
-> producing zero in the target field.
-
-At most, add this example.
-
-[...]
-
->=20
-> Fixes: 6c095c657b31 ("wifi: rtw89: coex: batch PTA init with masked IO of=
-fload")
-> Closes: https://lore.kernel.org/all/20261212205245.2691988-1-Sviatoslavsv=
-ii@gmail.com/
-> Signed-off-by: Spencer0187 <Sviatoslavsvii@gmail.com>
-
-Please use your real name.
-
-> ---
->  drivers/net/wireless/realtek/rtw89/fw.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
->=20
-> diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wirele=
-ss/realtek/rtw89/fw.c
-> index 21b548c63..baf302572 100644
-> --- a/drivers/net/wireless/realtek/rtw89/fw.c
-> +++ b/drivers/net/wireless/realtek/rtw89/fw.c
-> @@ -13363,6 +13363,10 @@ void rtw89_fw_cmd_ofld_write32(struct rtw89_dev =
-*rtwdev, u32 addr, u32 data)
->                 rtw89_raw_io.write32(rtwdev, addr, data);
->  }
->=20
-> +/*
-> + * Masked MAC offload writes expect values relative to the lowest set bi=
-t
-> + * of the final mask. Keep the original positioned data for raw I/O fall=
-back.
-> + */
->  static void
->  rtw89_fw_cmd_ofld_write8_mask(struct rtw89_dev *rtwdev, u32 addr, u32 ma=
-sk,
->                               u8 data)
-> @@ -13378,6 +13382,9 @@ rtw89_fw_cmd_ofld_write8_mask(struct rtw89_dev *r=
-twdev, u32 addr, u32 mask,
->         };
->         int ret;
->=20
-> +       if (cmd.mask)
-> +               cmd.value >>=3D __ffs(cmd.mask);
-> +
-
-I think the better way is to move shift operations from
-
-   rtw89_write{8,16,32}_mask
-
-to
-
-   rtw89_raw_write{8,16,32}_mask
-
-No need back and forth to shift data in rtw89_fw_cmd_ofld_write{8,16,32}_ma=
-sk.
-
->         ret =3D rtw89_fw_cmd_ofld_enqueue(rtwdev, &cmd);
->         if (ret)
->                 rtw89_raw_io.write8_mask(rtwdev, addr, mask, data);
-
----
-
-pw-bot: cr
-
-
+TWFveWkgWGllIHZpYSBCNCBSZWxheSA8ZGV2bnVsbCttYW95aXhpZS50anUuZ21haWwuY29tQGtl
+cm5lbC5vcmc+IHdyb3RlOg0KPiBGcm9tOiBNYW95aSBYaWUgPG1hb3lpeGllLnRqdUBnbWFpbC5j
+b20+DQo+IA0KPiBBIGZhaWxlZCAzMi1iaXQgcmVhZCBvZiBSRUdfU0RJT19SWDBfUkVRX0xFTiBy
+ZXR1cm5zIDB4ZmZmZmZmZmYuIFRoaXMNCj4gbGVuZ3RoIHdyYXBzIHRvIDAgd2hlbiBhbGlnbmVk
+LiBUaGUgUlggcGF0aCB0aGVuIHBhcnNlcyBzdGFsZSBieXRlcyBvZg0KPiBhbiBlbXB0eSBza2Ig
+YXMgUlggZGVzY3JpcHRvcnMgYW5kIGNhbiByZWFkIHVwIHRvIGFib3V0IDExIEtCIHBhc3QgaXQu
+DQo+IA0KPiBPbiBhIGNhcmQgd2l0aG91dCBtdWx0aS1ibG9jayBzdXBwb3J0LCBhIHJlcG9ydGVk
+IGxlbmd0aCBzdWNoIGFzDQo+IDB4ZmZmZmZmYzAgd3JhcHMgaW4gdGhlIHNrYiBhbGxvY2F0aW9u
+IGluc3RlYWQuIFRoZSByZWFkIGZyb20gdGhlIGNhcmQNCj4gdGhlbiB3cml0ZXMgcGFzdCB0aGUg
+c21hbGwgc2tiLg0KPiANCj4gUmVqZWN0IGEgcmVxdWVzdCBsYXJnZXIgdGhhbiB0aGUgUlggRklG
+Ty4gQSB2YWxpZCByZXF1ZXN0IHNob3VsZCBmaXQNCj4gaW4gdGhlIEZJRk8uDQo+IA0KPiBGb3Vu
+ZCB3aXRoIGEgQ29kZVFMLWJhc2VkIHN0YXRpYyBhbmFseXNpcyB0b29sIHRoYXQgd2UgYXJlIGRl
+dmVsb3BpbmcuDQo+IFJlcHJvZHVjZWQgaW4gYSB1c2Vyc3BhY2UgaGFybmVzcyB1bmRlciBBZGRy
+ZXNzU2FuaXRpemVyLiBOb3QgdGVzdGVkIG9uDQo+IGhhcmR3YXJlLg0KPiANCj4gRml4ZXM6IDY1
+MzcxYTNmMTRlNyAoIndpZmk6IHJ0dzg4OiBzZGlvOiBBZGQgSENJIGltcGxlbWVudGF0aW9uIGZv
+ciBTRElPIGJhc2VkIGNoaXBzZXRzIikNCj4gQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcNCj4g
+Q28tZGV2ZWxvcGVkLWJ5OiBLYWl4dWFuIExpIDxrYWl4dWFuLmxpQG50dS5lZHUuc2c+DQo+IFNp
+Z25lZC1vZmYtYnk6IEthaXh1YW4gTGkgPGthaXh1YW4ubGlAbnR1LmVkdS5zZz4NCj4gU2lnbmVk
+LW9mZi1ieTogTWFveWkgWGllIDxtYW95aXhpZS50anVAZ21haWwuY29tPg0KDQpBY2tlZC1ieTog
+UGluZy1LZSBTaGloIDxwa3NoaWhAcmVhbHRlay5jb20+DQoNCg0K
