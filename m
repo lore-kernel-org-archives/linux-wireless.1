@@ -1,88 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797129136;
-	b=hM2saCAtKfWmU1mwql4Y2Xq3EsyTtZMcCtOl8d/cUfQeNUSCqjudMdOgVf9gsng9066f
-	 uPgtpZFUvw7xMIe11IUlF9k11WjUdHRR6AB8kULzk0s4NllHwB0gwwqi9URxXF3WfQ6Tg
-	 Z/+rc4y5OGAT4wXuTmuNsgqE3Io8cAr5aZt3cEpb/AIzgyYDw7LHPZgs82DGxtdWrIwlJ
-	 DBOnISiXo1TZAZTDEOzr4R3LakP4E2W4Dmdp0D/TzNGsv5EH28nrvGcJU0d/QfBPviCiS
-	 1KoLI6Ka3EPQFgQZnypyw/bPWZqW8a7zvJLhG8otrm6ZUust5yA2EICR9J8Fht7IBJw==
+	t=1797129547;
+	b=UPXnVHbifLZJGKZ4yejJISKpR9QYPUFTTF9Ym6I7h8m512TDUtaz7eKAg9xBvw4UGRuI
+	 EVBNqQvOcPrI6Slulz6unp9CbJ0dbz5xdVLCG0Z4oO7YLBV59I1M2et/I4f2SCEkNt6im
+	 j7ICJkVgfHkNqL1awrehJnP1e2Vu1lvHtOGhntBgUzlmQeH7PrJJUKEEdXnOu7KwF/qrF
+	 Xp4UL6vKKGF6lvJkg+vT7ZGn2NsGBwyACv+u89uJxf/6o3jsSoxYQ8YNIwCuSKeFgCjsQ
+	 aS4wmWnP04bd0xqWuJv9PzsInmOGxS9mptZ8TqEDrlvNzI3zFuAwWILedM3d5MtIaGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797129136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797129547;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
 	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=e2UznQ2JfnFl701oJ+EF3SceR9ql1HsvwEXko5Z23qQ=;
-	b=B5ffPhQB5T+Q3skSKKuQzTwc8YkKR835JofQTyvdvdL/KaZ5EhRsnZmPsdfdGtHo69yq
-	 kYIravXqU9SP7v0EVtAIhBTCdVRN+10qR8yKmSy75oY9Imfg0MlvifY4Ssj8qTrtjjpVd
-	 dS9va6eaat42K+qxD608j192TBEZML+/jNCsLe6E5PI3PD3bh0mAeF4MU/hgnbQC/envq
-	 tIms1Lwck1cpsgDtVF8jBtp7HMuid9RM9XXWt2GSMzPfejgaLZbDocp20/3jOFgyHgjG6
-	 TLp0bsN2HTAkqAMK+1GZ/QTJcr3z76XN6PYXbKqp+9lP6YmC+aqedhRV0FeBI8wYMvw==
+	bh=FCPD/JUNyEoGfuCulyjDb6kxv1qtWLIZTjgzOHXGx7o=;
+	b=gvRAonPGDBO19sm1ZhGh3Ln/NrLeLCYTo4MiVbuuj8qcEAhWCkn+qJHrbAmD44PpZa4Y
+	 23rg2EcRZEYTEtC8gHDF0aIiCgaybHHtepLOIj+gBiIgeBpgSIbLqW5h6DLIjQpRnSU7s
+	 97M42pnlfo1AAmbheEgFGkQR8zK9cuCLG7WDRMkrILCsBhz/Ws0xwNTJ3nGpRSEepIptK
+	 T6LHEwgC974oIlqwr72mhn/3snZSOOVBUgT74jpmv5WoM7GGMriw2cCtNLCpMx1MTOFKw
+	 4fV3eL901nxCRKFBgXFONj9PP6dyn1eX779JeaOK8TTFt1XQOzkO8ZnOz7emeH8WxQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=aoGXuyGV;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=UB+UGUMI;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F5B606A31D
-	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 02:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F5B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D15D606A31D
+	for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 02:39:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D15D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=aoGXuyGV
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BD2VnWaA1910310, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=UB+UGUMI
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BD2ccwnF1911826, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797129109; bh=e2UznQ2JfnFl701oJ+EF3SceR9ql1HsvwEXko5Z23qQ=;
+	t=1797129518; bh=FCPD/JUNyEoGfuCulyjDb6kxv1qtWLIZTjgzOHXGx7o=;
 	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=aoGXuyGVI2lvFasH+I1yuGotVhvtLuGYBFcpe3WpqhKpAJQ+UEGyQr6k+tNAr35M+
-	 k5MXWc7ingtpE3Y3lXEe6dWYpL5TV/fyaT19Poh0ztjIJRRe57Zp/aP6vEyzMVp1xe
-	 gGMWiR3TyNLOLf/COh4pMp9jUlddB+ujDTT1/GUyA9VEVQ+WiqpQt9KSSv+WBnFIwk
-	 cVaRrbY0uWjuQubcfhR13Uv2StxCiIrGnz+cx3jClA2cEHylS4rkOyZoGlS4Ng+jV7
-	 7GdmiYUCButV6c4tdPGUHSvq3o7DHqZ+/zSlCos/8Jo+ck4Bmq+beGMzjbHoiUb3oy
-	 9I4fHD2M0SJ+Q==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BD2VnWaA1910310
+	b=UB+UGUMI4yTm+wlbu/x30/rJD5ho7IFoiMkUPW6fC2zm+mUY0QvQ2t6z4fdYgsHlW
+	 BoeumeRKhJix5CopWae8vK65394S2J91OdBypn7rFwnZlEU4gKIj35hepeNWrKpfp3
+	 ZCIodY+moYwB1RSybNt6DQlDhhMT1Yy/SuBoNBd7ivZNmNj+6FjBX5K4mA8+DFhvgp
+	 Eq7d4GLNpaGVPwYjXnl+wHq4mhVTtVVgBDHqHXi/NkhqXu/dWhpAYob4ccLtVHuPuK
+	 bX8n0mF3U0Pbcm08fsbDJDJZmSiVFJZkxbV+++632sA7ZAdYK8Zj2UyglVbj8ajXgN
+	 EyEyM5ZSqCFrw==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BD2ccwnF1911826
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Sun, 13 Dec 2026 10:31:49 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 10:31:49 +0800
+	Sun, 13 Dec 2026 10:38:38 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Sun, 13 Dec 2026 10:31:49 +0800
+ 15.2.2562.58; Sun, 13 Dec 2026 10:38:38 +0800
 Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
  RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Sun, 13 Dec 2026 10:31:49 +0800
+ 15.02.2562.058; Sun, 13 Dec 2026 10:38:38 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
 To: Mehmet Fide <mehmet.fide@gmail.com>
 CC: Jes Sorensen <Jes.Sorensen@gmail.com>, Martin Kaistra
 	<martin.kaistra@linutronix.de>, Kalle Valo <kvalo@kernel.org>, Taehee Yoo
 	<ap420073@gmail.com>, Andrea Merello <andrea.merello@gmail.com>, "Bitterblue
- Smith" <rtl8821cerfe2@gmail.com>, =?utf-8?B?R2VvcmcgTcO8bGxlcg==?=
+ Smith" <rtl8821cerfe2@gmail.com>, =?iso-8859-1?Q?Georg_M=FCller?=
 	<georgmueller@gmx.net>, Shreyansh Khajanchi <hi@shreyan.sh>,
 	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
 	"mehmet.fide@screeningeagle.com" <mehmet.fide@screeningeagle.com>
-Subject: RE: [PATCH rtw-next v5 1/9] wifi: rtl8xxxu: move
- dynamic_tx_rpt_timing_counter from ra_info to priv
-Thread-Topic: [PATCH rtw-next v5 1/9] wifi: rtl8xxxu: move
- dynamic_tx_rpt_timing_counter from ra_info to priv
-Thread-Index: AQHdiME9wUxSWe7e7USklqNmHWDDrLdaQpfA
-Date: Sun, 13 Dec 2026 02:31:49 +0000
-Message-ID: <ee9e1fa06eb245ef82ed64c5be8bb73a@realtek.com>
+Subject: RE: [PATCH rtw-next v5 2/9] wifi: rtl8xxxu: pass the station to the
+ rate and TX descriptor hooks
+Thread-Topic: [PATCH rtw-next v5 2/9] wifi: rtl8xxxu: pass the station to the
+ rate and TX descriptor hooks
+Thread-Index: AQHdiME9keSobzoprUefL2AyRwVp5rdaQ2qg
+Date: Sun, 13 Dec 2026 02:38:38 +0000
+Message-ID: <19045560fc2a4f39a17140fab15abbfa@realtek.com>
 References: <20261210161214.3325378-1-mehmet.fide@gmail.com>
- <20261210161214.3325378-2-mehmet.fide@gmail.com>
-In-Reply-To: <20261210161214.3325378-2-mehmet.fide@gmail.com>
+ <20261210161214.3325378-3-mehmet.fide@gmail.com>
+In-Reply-To: <20261210161214.3325378-3-mehmet.fide@gmail.com>
 Accept-Language: en-US, zh-TW
 Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,17 +89,105 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-DQpNZWhtZXQgRmlkZSA8bWVobWV0LmZpZGVAZ21haWwuY29tPiB3cm90ZToNCj4gRnJvbTogR2Vv
-cmcgTcO8bGxlciA8Z2VvcmdtdWVsbGVyQGdteC5uZXQ+DQo+IA0KPiBkeW5hbWljX3R4X3JwdF90
-aW1pbmdfY291bnRlciBpcyBub3QgcGVyIG1hY19pZCwgYnV0IHVzZWQgYWNyb3NzIGFsbA0KPiBt
-YWNfaWRzLg0KPiANCj4gVGhpcyBpcyB0aGUgc2FtZSBhcyBpdCBpcyBoYW5kbGVkIGluIG90aGVy
-IHVwc3RyZWFtIGRyaXZlcnMgWzFdWzJdIHdoaWNoDQo+IHN1cHBvcnQgQVAgbW9kZS4NCj4gDQo+
-IFRoaXMgaXMgYSBwcmVwYXJhdGlvbiBmb3IgaGF2aW5nIG9uZSByYV9pbmZvIHBlciBtYWNfaWQu
-IEl0IGRvZXMgbm90DQo+IGNoYW5nZSBhbnl0aGluZyBmb3Igc3RhdGlvbiBtb2RlLg0KPiANCj4g
-WzFdIGh0dHBzOi8vZ2l0aHViLmNvbS9sd2Zpbmdlci9ydGw4MTg4ZXUvYmxvYi9tYXN0ZXIvaGFs
-L0hhbDgxODhFUmF0ZUFkYXB0aXZlLmMjTDI0OA0KPiBbMl0gaHR0cHM6Ly9naXRodWIuY29tL2x3
-ZmluZ2VyL3J0bDgxODhldS9ibG9iL3Y1LjIuMi40L2hhbDgxODhlcmF0ZWFkYXB0aXZlLmMjTDI4
-NQ0KPiANCj4gU2lnbmVkLW9mZi1ieTogR2VvcmcgTcO8bGxlciA8Z2VvcmdtdWVsbGVyQGdteC5u
-ZXQ+DQo+IFNpZ25lZC1vZmYtYnk6IE1laG1ldCBGaWRlIDxtZWhtZXQuZmlkZUBzY3JlZW5pbmdl
-YWdsZS5jb20+DQoNClJldmlld2VkLWJ5OiBQaW5nLUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNv
-bT4NCg0KDQo=
+Mehmet Fide <mehmet.fide@gmail.com> wrote:
+> @@ -1779,7 +1779,7 @@ static void rtl8188e_arfb_refresh(struct rtl8xxxu_r=
+a_info *ra)
+>  static void
+>  rtl8188e_update_rate_mask(struct rtl8xxxu_priv *priv,
+>                           u32 ramask, u8 rateid, int sgi, int txbw_40mhz,
+> -                         u8 macid)
+> +                         struct ieee80211_sta *sta)
+
+Prefer putting sta context ahead as second argument.=20
+
+>  {
+>         struct rtl8xxxu_ra_info *ra =3D &priv->ra_info;
+>=20
+> @@ -1790,7 +1790,8 @@ rtl8188e_update_rate_mask(struct rtl8xxxu_priv *pri=
+v,
+>         rtl8188e_arfb_refresh(ra);
+>  }
+>=20
+
+[...]
+
+> @@ -4544,7 +4544,7 @@ static void rtl8xxxu_sw_scan_complete(struct ieee80=
+211_hw *hw,
+>=20
+>  void rtl8xxxu_update_rate_mask(struct rtl8xxxu_priv *priv,
+>                                u32 ramask, u8 rateid, int sgi, int txbw_4=
+0mhz,
+> -                              u8 macid)
+> +                              struct ieee80211_sta *sta)
+
+ditto.
+
+>  {
+>         struct h2c_cmd h2c;
+>=20
+> @@ -4564,9 +4564,10 @@ void rtl8xxxu_update_rate_mask(struct rtl8xxxu_pri=
+v *priv,
+>  }
+>=20
+>  void rtl8xxxu_gen2_update_rate_mask(struct rtl8xxxu_priv *priv,
+> -                                   u32 ramask, u8 rateid, int sgi, int t=
+xbw_40mhz,
+> -                                   u8 macid)
+> +                                   u32 ramask, u8 rateid, int sgi,
+> +                                   int txbw_40mhz, struct ieee80211_sta =
+*sta)
+
+ditto.
+
+>  {
+> +       u8 macid =3D rtl8xxxu_get_macid(priv, sta);
+>         struct h2c_cmd h2c;
+>         u8 bw;
+>=20
+
+[...]
+
+> @@ -4892,7 +4897,7 @@ rtl8xxxu_bss_info_changed(struct ieee80211_hw *hw, =
+struct ieee80211_vif *vif,
+>         struct rtl8xxxu_sta_info *sta_info;
+>         struct ieee80211_sta *sta;
+>         struct rtl8xxxu_ra_report *rarpt;
+> -       u8 val8, macid;
+> +       u8 val8;
+>         u32 val32;
+
+Reverse X'mas tree when you churn it.
+
+>=20
+>         rarpt =3D &priv->ra_report;
+
+[...]
+
+> @@ -5383,7 +5387,7 @@ rtl8xxxu_fill_txdesc_v1(struct ieee80211_hw *hw, st=
+ruct ieee80211_hdr *hdr,
+>                         struct ieee80211_tx_info *tx_info,
+>                         struct rtl8xxxu_txdesc32 *tx_desc, bool sgi,
+>                         bool short_preamble, bool ampdu_enable, u32 rts_r=
+ate,
+> -                       u8 macid)
+> +                       u8 macid, struct ieee80211_sta *sta)
+>  {
+>         struct rtl8xxxu_priv *priv =3D hw->priv;
+>         struct device *dev =3D &priv->udev->dev;
+> @@ -5477,7 +5481,7 @@ rtl8xxxu_fill_txdesc_v2(struct ieee80211_hw *hw, st=
+ruct ieee80211_hdr *hdr,
+>                         struct ieee80211_tx_info *tx_info,
+>                         struct rtl8xxxu_txdesc32 *tx_desc32, bool sgi,
+>                         bool short_preamble, bool ampdu_enable, u32 rts_r=
+ate,
+> -                       u8 macid)
+> +                       u8 macid, struct ieee80211_sta *sta)
+
+Move sta context to second argument.
+
+>  {
+>         struct rtl8xxxu_priv *priv =3D hw->priv;
+>         struct device *dev =3D &priv->udev->dev;
+
+
+
