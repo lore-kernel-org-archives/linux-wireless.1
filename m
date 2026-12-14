@@ -1,54 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797231034;
-	b=00TTLlHXTW9Wev0Hbw73p2QZ87uB2dwpXZ3NGrcpMhLYInUGSHia4sGl9QNdcXKOenky
-	 Xh0uhlgo57HsJ//F+rWKTTuyt2/AkbMYxH6kgYSMh1n1BEbC+VoInWVWH97r4J+lkl7Zp
-	 BCoEuFgoo2OBZyL6Wtnk0nZzx0PG5mxt4aoQrzOU0qAc3KtvlPzBk8YjVSJuBxanP9sDD
-	 +YdrCvlqJ5uywxlNBHUej+AQDvYLlRtOYAksvbO732aTF9d8oojNfuEQ+vke0R/k8hmsD
-	 PHx57qcO+cF54S+nqNYK8APSDmwbJFfTANv8BEey8VxU++J0JNQx/LsA2CCbGrLYhjQ==
+	t=1797231080;
+	b=Anc74I4x14mwnFMC6AmBOg6Vopx6K9X67ExrO1Qhf/FxRP1IqOXViA6MvN/+9mZuzAyw
+	 kPt0pP21r57Zg7wqPMm8+PbsQ/4v0y+Ew4u2Er5fstBepXWRYjv339sJiXJWQmdWMhXdt
+	 tJHX5pcLuvPEjYQxS0aqk0gvuADNlLjGuNxuQ7stDZ6/0tvYRN74SP18ESf8HoQnMrcFk
+	 CcCqr8c3S4GEh2wxxyP5NekeCCMVDIKNVBZ9wWaUMOWUOoEv0BpKRKIxNrWruw0UNzVhr
+	 ziN+Mjivcn/ujYj9pu/YTmizrAhzTHKYFcku+4yV9K/4cBGfyNqDOryhVjE/2ETkLpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797231034;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=V/tMAzcJmu8K+XGyEXkOO4+y/1X+PPaiqo71LPs1JuQ=;
-	b=YFkeWbG+oW5RjRi8TO2tqlXxkrC4gYKCVie3e/t7UxVBIUgBzE8Qc1U0iKQA7MqsFF9s
-	 0eYQ+fU8nBQe09gEcklpsTNG5zW6s0zQEOUCKUFbNwxM/TjZOLByFTMwDaufsXIm3BO/Q
-	 UbQEmCbjQh+aYD4Pk2YyLJQ3hfua+Mw/RCzy8ylJ7fKiHJwKatYqr9RzNCn1GxsUOh6h4
-	 6mw/QzcDu8hNYiGNdrt80+/p4Jg6l6ewJl7pvhaBX1bOora+CajrUNMzl2sexApSb57o/
-	 Ni3miaIeVsSzXWzZrfes5TsJDVLTPJC8PPFcwafwZRAx24tTUIlqQdxf44qjcDlB4bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797231080;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=jr7xkB0WcQ8oPPW/F9TDf0UXXz4tmaAcmQWj+aHt6bE=;
+	b=coZI2qkpX2F5D9m71XH+IDTeszO+q+4r3sb0jZgd/vqHjR1Gy4FJ5qrLreVCpQ2t7o3K
+	 ord/8DXirvDkuRjT9k3i7RbD9+RsPXRmrD168BxDj45L6691U86CUVq4EKEYspCE/+S4h
+	 ZZ630G4DfUtoiz+aRb6dlCYbpNay+z6ZQ7pIuAhKkkIjZ5MXn/AMJKppzIs3u/trCjzQk
+	 Qrn3Q0+D0hG9DntOnUFcbwvdOdf5zee42yUnfUCTPN9n0c6XR7KtvnWeLf1oeNKDHgD2N
+	 4xx1hv9GSvHVCiOEgaxO6F3LMnaPlrxsWMINuORAYHkYMrLwe6pPrRwJBNeTBNaNz0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw6Hug5F;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Wm0A4waD;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FDE9606A327
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 06:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D9E5606A31D;
+	Mon, 14 Dec 2026 06:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D9E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hw6Hug5F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 648131F01565
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 06:50:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797231033;
-	bh=V/tMAzcJmu8K+XGyEXkOO4+y/1X+PPaiqo71LPs1JuQ=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=Hw6Hug5FRDnJfqLH9fpeRtfW8PX4Ga8/efLFPPQzFsRfII/HIAwPQIUMn7CCFu2wf
-	 /PADGOMVSJKCHVNhW+6c81ciAOVV4WtgMgPQd78FEZPBPjwVQoOlbrW/ZVnVPSvtT2
-	 7vnOhyBU5EzC8l2ABBfvu6kWh1q3fpyJhK3Tn5tyKSaOA+UAgiHXP3WwFspCsiMvXZ
-	 yuC/yPwk8voecrNR8afR4pZn/rnZubqi41zFovTsauAe9abJBFKz8yUD2G1SRydkdZ
-	 LHBbv05hfDNnaM8ZhT6GkbEU0NWdJEzHqVJVnAgmrmMO4fGppjlLfkJfeoiuZeHSI0
-	 GOs83D7KqaNtw==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3b0310a1be0so31156341fa.0
-        for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 22:50:33 -0800 (PST)
-X-Gm-Message-State: AB4q+uGnpNxLyordeAKIJ7JYGE+NEoSgd+UUKy7u6SmKjKEJ3HVodXyS
-	keDdR7kLXcSnjuHreqWjhVprCdWAzitwnkpdTQuA+hREd1NXIEntJz0MVT/7M+M3LPqQmAsNLsr
-	Dl8dBBpp08rYX+EX7XsNJD210TM0Arqs=
-X-Received: by 2002:a05:651c:2114:b0:3b0:1749:a49b with SMTP id
- 38308e7fff4ca-3b4597a2bcamr16257381fa.8.1797231031841; Sun, 13 Dec 2026
- 22:50:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Wm0A4waD
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE6p6Qs92867163, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797231066; bh=jr7xkB0WcQ8oPPW/F9TDf0UXXz4tmaAcmQWj+aHt6bE=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Wm0A4waDMWVyU6bqeh+IEJe4FcNjk3PPHo1DNaf0CdzIMhVHwfHEiFtGvQkhMbdz+
+	 2vSBsZxXUnCv242UwEFAouxl6sZBAor+BPj8GBdKmi7GzP5t7Jyik0rowng8hHQlX7
+	 /PpdWXXlVOMOrlTzSFE9NxwmWv2ZufesTWzj/Ym1R1fmH1nUJNaJt0w01Y0BMy7fdn
+	 D6cB0bcqGuvvPJS43XYdPkOc0whIGV94Y/icmVkBLUdz1byBlpdl31+zFQxEZRfNqt
+	 FUk/+6fxHHysDIZurC6jTi+6btPDYRFkzqPMsXpP/LXDmac8Zc2dP7/LFTFjV6Nm1w
+	 kH6xoXAQaMh7Q==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE6p6Qs92867163
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 14 Dec 2026 14:51:06 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 14:51:06 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 14 Dec 2026 14:51:06 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Mon, 14 Dec 2026 14:51:06 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Yi Lu <cod2643377464@163.com>
+CC: Yi Lu <amatri@whu.edu.cn>, Jing Chen <chenjing@whu.edu.cn>, Cong Wu
+	<cnacwu@whu.edu.cn>, Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH] wifi: rtlwifi: pci: free ring buffers that are not 0xFF
+ aligned
+Thread-Topic: [PATCH] wifi: rtlwifi: pci: free ring buffers that are not 0xFF
+ aligned
+Thread-Index: AQHditYdY3jJygaiOEq/UcAkWayXGLdcGFdw
+Date: Mon, 14 Dec 2026 06:51:06 +0000
+Message-ID: <687407425fe044cebde1fb46b13978c5@realtek.com>
+References: <20261213074634.379-1-cod2643377464@163.com>
+In-Reply-To: <20261213074634.379-1-cod2643377464@163.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,53 +88,38 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <6b360a27f945ce367d27ef477a3174bcebca9d7e.camel@hotmail.com>
-In-Reply-To: <6b360a27f945ce367d27ef477a3174bcebca9d7e.camel@hotmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Mon, 14 Dec 2026 14:50:19 +0800
-X-Gmail-Original-Message-ID: <CAGb2v66NkvwnR0HeAJUc=SWQ5EiEi3+SzDo72y1VVrhgtZLu1g@mail.gmail.com>
-X-Gm-Features: Aa3M54pUKxyzocUNcb08ppjL6JQvz70kKtvIZDekEJcLQl2XoFfpEBYaaq14i4Q
-Message-ID: <CAGb2v66NkvwnR0HeAJUc=SWQ5EiEi3+SzDo72y1VVrhgtZLu1g@mail.gmail.com>
-Subject: Re: wireless-regdb: Update regulatory rules for Pakistan (PK) on 5GHz
-To: Iconium 21 <iconium21@hotmail.com>
-Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, 
-	"wireless-regdb@lists.infradead.org" <wireless-regdb@lists.infradead.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Yi Lu <cod2643377464@163.com> wrote:
+> --- a/drivers/net/wireless/realtek/rtlwifi/pci.c
+> +++ b/drivers/net/wireless/realtek/rtlwifi/pci.c
+> @@ -1174,6 +1174,11 @@ static int _rtl_pci_init_tx_ring(struct ieee80211_=
+hw *hw,
+>                 if (!buffer_desc || (unsigned long)buffer_desc & 0xFF) {
+>                         pr_err("Cannot allocate TX ring (prio =3D %d)\n",
+>                                prio);
+> +                       if (buffer_desc)
+> +                               dma_free_coherent(&rtlpci->pdev->dev,
+> +                                                 sizeof(*buffer_desc) *
+> +                                                 entries, buffer_desc,
+> +                                                 buffer_desc_dma);
+>                         return -ENOMEM;
+>                 }
+>=20
+> @@ -1190,6 +1195,10 @@ static int _rtl_pci_init_tx_ring(struct ieee80211_=
+hw *hw,
+>=20
+>         if (!desc || (unsigned long)desc & 0xFF) {
+>                 pr_err("Cannot allocate TX ring (prio =3D %d)\n", prio);
+> +               if (desc)
+> +                       dma_free_coherent(&rtlpci->pdev->dev,
+> +                                         sizeof(*desc) * entries, desc,
+> +                                         desc_dma);
 
-On Sat, Nov 7, 2026 at 8:34=E2=80=AFPM Iconium 21 <iconium21@hotmail.com> w=
-rote:
->
-> It has come to my attention that wireless-regdb is using references
-> from 2024 for Pakistan (PK), causing huge congestion at the 5GHz band.
-> It has not been updated to the later 2025 framework for SRDs and other
-> IoT devices. Please allow the following ranges for 5GHz WLAN band:
-> 5.150=E2=80=905.350GHz (<=3D200mW)
-> 5.470=E2=80=905.725GHz (<=3D200mW)
-> 5.725=E2=80=905.875GHz (<=3D1000mW)
+If here should free desc, don't you free above buffer_desc too?
 
-But the SRD framework doesn't say it supersedes the WLAN framework. It
-just carried over the frequency and power limit tables from the 2022
-version. And it has a lower power limit for 2.4 GHz compared to the
-WLAN one.
+Can you free all resources by caller's err_free_rings?
 
-Please ask the PTA for reconciliation of the two frameworks. Otherwise we
-don't know which to follow.
+>                 return -ENOMEM;
+>         }
+>=20
 
-And I also suggest asking which DFS region is required.
-
-
-ChenYu
-
-> Source:
-> https://www.pta.gov.pk/assets/media/2025-12-18-Revised-IoT-and-SRD-Framew=
-ork-18-Dec-2025.pdf
-> As pta.gov.pk is often blocked for non-pakistani users, i'm also
-> providing an attachment
->
->
-> --
->  <iconium21@hotmail.com>
