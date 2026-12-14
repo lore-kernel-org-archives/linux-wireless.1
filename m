@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797215666;
-	b=IqYClxDIso0IjLvce/35ZFx5BNBcR7hF0RfMbhZ1DaD7omjMZ2fIBbxjpnKuYQHblz5n
-	 RoKYi7JANUJ4eC5tgpnVPqfLsVqAgzhcfRcg3BeSsZkMGrR58jYOiAbULdJiEm4Ju9ErD
-	 ogWP8kWW3c/KbBj3Gl0klQxOdGzpqGhsMw2YlxA7vS94z32/YIuY8rS/mks5NYIjuu3Z4
-	 eYZ0ay8cBjjkOUvCVEEMQLGYIPQzXDX8Dw1HuCUQL6r5joppJkHdhAEykJ3towFlrw2St
-	 xeEfY3ONcash+xMfxx6tUY0EQlvuYhRgDaez3tTLcdGo4C7lDaOLrRYKxnnfUWTCTiQ==
+	t=1797216852;
+	b=tk2RsiVM0R1TgvvA9w/Dc+yFeIsBXpd1Gm5YLvWcCNpzygddgIQis1f0Vwnzu9x3A+06
+	 BTyeyQuVWHTIToGrxlOLd5Qv0iWzonKsA2EJDYKPa46ioMN8GT6PmH6BV+Cbt2QBAS4Z1
+	 GpAAxJ23n3OG5xEzb0SYgDjzYqKlFxDF/sUtKnK9WnQXVlGvDeIySwbYCS7CCQY81NIzH
+	 TEQ/siwUMjuIB95lDhXXNsUl/4JZ+lHkE2i8fYYmZnDLscHuAIgbFFFIk1TS2vyYZ9PZu
+	 o9DixoJ8nSXJLfxP0FkGWKyg5wXBnxQjLNKLPTa9BHIUViouyNK6yeMJ/1jbrR5Vf3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797215666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797216852;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
-	b=w0SOFqIZNP/Eno+hb4bTsiQaj/6WhM1Oyx5bTKQ7vMBOPcSeA9vG8xt09rRy8QXKis+8
-	 z7ODn6TKHD7XB9SwEqDli0Re0ymJ8PQmE30WZK5ldBaLq11v89AWCZ+1UaBw3c8boz81C
-	 NEL5XqI+S6OdzNRpRcYFvPa69czTj9/5Nu0p50eCxrw76Sh73+95zhSjoH9id2ULmtRD3
-	 rzDO7N5SAw5Ro4PTaEw124LZF2XL2QIFr7cYnFZBiCL/722qAqlIzDcgtdAjH8/o+wn0k
-	 cAGSEZp3EcSGy5xhLdGSlUSSowD/OdTGg896fT09tADLwaZWHEyzTJVzjk9yD6NBtCQ==
+	bh=cYQjae9eMXXqw57xELo1zwHK9+OXTcKSItoidh4Y+wg=;
+	b=VZDjFkaFPrP83nqvRV6Srb/IkjQacP0dHLQ92hbHlx1XbRuP9NT1kKcrizKJ2p+oJa94
+	 IatiV38oqu9NpYaugiVk4uurQuHNn2oodvy9yVKM9rJSM9EmpIn6qs3c+eom+VQ12QkRx
+	 kfvbFcmD+l6CuMmVNXfTkVc+ZTtQ3Oyt8z/f6VNQXdM9kJQgBsk2rk3sURxwKG8FEE7vI
+	 XWB0N1plzKRp+P2l0x9XGVKeWEeQ+5xM8Q+mdcdIHzp0zNaeoS+QuUvbUsO0qyis81KdD
+	 yQXVf956Dyjqz+oXH2AtGFNhCfcoByy909qzpdq1pUFm5XlRVfo4Mwhv1ZC37X+H8ZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnvNXORK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
-Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R2BObPah;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.42
+Received: from mail-oa1-f42.google.com (mail-oa1-f42.google.com [209.85.160.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D6E606A327
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 02:34:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D6E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D29606A31D
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 02:54:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D29606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnvNXORK
-Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4af173320f9so1682827b6e.2
-        for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 18:34:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797215665; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R2BObPah
+Received: by mail-oa1-f42.google.com with SMTP id 586e51a60fabf-48eee44b908so1564394fac.1
+        for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 18:54:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797216850; cv=none;
         d=google.com; s=arc-20260327;
-        b=Mje8vUvFyoAy7goYDbaou8Tj8ayGqAjIWiCn4Vzqf0FpjmsQXgqoISPCSePhvlWJsL
-         5ny7wQhMAFXXkkSw/YnVXQG/wwHVm2GhmaFGReBothTNMGJgnH9kgmt+/0vCZcTXcmlB
-         G1h6hCDkeg52i4PwfLd6URnyIdIiwneaqptvwKbLKUri2Uc0d6l2XUdBSXepnmucJqFQ
-         UKeJJCqMJkpI2mEBDm3je68mhd1dbengYgJQnSvbGNjFaU7MI1Tx0vTSfHCjYNvwFYkc
-         NZkv1U7BrGnViQro7Yb+EklUEZZOzSLCXNdf/i7yBYuBU/cfjs5iCQ8AVKQ6mxJFeZ+M
-         fDrQ==
+        b=hjL3RY80wgl3GCdRt+/pJsQ+A6UAGBAA2qX5I9CuU2r6/2gp7m+oEusGef4swmCKzk
+         IVKVp0XCTvYCBMaYQymvSJi4APghmeRWQLzv5QqvxeeyAKr0QoMApHHqRvN9GowGbdOB
+         /A0N3mRvrzxelpFf2fB/oJI6NTEDsjOp9PHO6uMnT9n1nwVIdXS5IQZPjkPpqkXHd4LU
+         6FArLB2sGrYlj0RKS8nBTbVjTJ+UWS+31m8BYdatwqdt9JYsKtR1fAq5nmllQE71ZvvX
+         NPUiC/KQxXGSHYNGbkU2Ufyorv64mZ3NklvlUYg12YRc4qVWrqpUcYcM7bk1qFQ8yv1C
+         DgvA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
-        fh=Ps23+6j18DGPqHbGvGI0DTvBpeNlVMd4M9cwwuq0DE8=;
-        b=NGl0eNK9GBREhs74WIGsJBbP+Wy4UUhmplSvd9l7n1RMdPLvIjZ9cZYO3Gji2+KHtM
-         nsdcB95S1n1KaX3VA2iRl6MBruqJ6q+VTU7iRXc119YeX0lJI9ugRmY2tLO90uZ5VZgX
-         rIoXvqfweUZsrSdLYOfKDAW+4S7ZUM8mOHVVcmp02wKzLXwlgyJArach0X7mMi578AUL
-         U4JsqqlmrGDtd3F3n6XNrq20ynCKuiv6QUupXroDfj/2b6h5RcRTVw4zqp4FxKshgqVW
-         dusSXfq/o2vC7765IeQEjIv87PBBp7AZ4Za8QWW9SpOkTeCqagVxMeTHVsAeEe3Mt3ri
-         ihSw==;
+        bh=cYQjae9eMXXqw57xELo1zwHK9+OXTcKSItoidh4Y+wg=;
+        fh=YbudtZt6AL89eD/i2VlzU8UutbqlbO0YANM3dxX8qwI=;
+        b=LmGomF4ddO49e0fY2OitHYXTDIsUNiGeoLfH1soVoyoE3Nhe2+e1WR4vHcHrPjG5Sx
+         wkqnnLnj74MKukm73EKS5XpPW0wSbQuvORYCJMgt0dPQRzEld+Ry0nFI+qW1L8iNiELC
+         PbwvbOL/x+9OHd/Tn+TgyD4XnwzmLeRl130xyDjxZCXj/4ZFvifPrJOMHTwLDyaN6TL0
+         ZIETBBglF7pPJM2lfZeX/7OYtXlGH5B1ro1l0wKTofO2VFNZ8hCMOhqZeyfj/NWNaa7c
+         zCjdHwsLbwFfEIAVK8UsbNlw61mlHrlQuuf/pJl0t+YyjVCZRiyAikolCo4+R6YOq7On
+         xg7w==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797215665; x=1797820465; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797216850; x=1797821650; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
-        b=YnvNXORKxoTdGd0aYRkApF+umeYmqBckGZPFijnodem5sK0Q047yb3PWp9EHsFDRDC
-         K5iSJZumiX5g0J4Fix3pgM3Y77D24GSj/LqFRS83Yf2tLo2R69iiCmaoH7/uiEmAPNIz
-         QDPTBrf4GTAa/VXQI7NVTPqeKU9EoPj9tKI1/Xw8iw9iwA36lOEoFAeGw5PWAVdJzuzy
-         BjuMRD+jj7KXgoJxf1nBAv9lKRePFyQoVIVfnzhE9zgduwxg1mUh/UpIpThPCr3wnujB
-         ph6BP37G+DTZKaOHzeJIjQMqy/e39LSg7/EjgHBUa+r1X6LnTubYNOZK6t9A8yApItQi
-         3cIQ==
+        bh=cYQjae9eMXXqw57xELo1zwHK9+OXTcKSItoidh4Y+wg=;
+        b=R2BObPahn5qjQhbV2UJDfWREmJyPp/2DAFvjMU8DgDju+z880ChSohatZnqen+2dLM
+         +ywkEKSYnsrA712wIx18VX4ZoOB9PWRF4aOOgwn9CiStuN+1y0VnJ/iE/iJt8HPGF4a8
+         kEKbnaXtNtTS312guNeFV+s4rNaFcPh5goMqaOlHR8q9BZp7gVyTP4aBxPxoNKXJKfre
+         gvIfeSB571YTJXM9StpHhMg/95EECskFCJAg1cl+ppBqecZqWsYMLw3jbjm1EehBAEg/
+         oYmi2NJEkbJLHvxgjGAe7RdjjSTt6trtqfwsmBgVWKLqGqhgcY8A75KavTAA1qZBVjdg
+         RLcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797215665; x=1797820465;
+        d=1e100.net; s=20260707; t=1797216850; x=1797821650;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
-        b=Z+xmfE9ebCAF87A7KtAKcoeaSjlcP9B/oeiX8tYTl8nwNxVF4rd+d+JO7EL84khjaI
-         D5rLMz/26DP+XHZUQ/mE2PPpVBLLnLQh3wISnDg35gAxyxFPVoRDhLtIeAP+pMgY8+b5
-         aTSM/WKWRHCMIGnASy6zwTaYP2ocqRc0+jSb+DkayZQJ1Wo7dADtt9h670ch2Iif+qUy
-         /BZdTxOC8MZY6mokqt04EfblQUiqY5qdT5UsT/xFrJc/TwT5FmFrCLy9iaF2i4HugfEe
-         kyjXj5WrGsc3t0CSbKHuSSMONB2v8Qc8+dbOvhLqwNZKSUdQzJTElVz51EGBVdLJTagw
-         Bw/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFekTsD0RQSg1C4Oe8/DfG5yRtY+TNcdIXaX3TzkJwTNuOk+n3cVPsbfS3y1n4q2MFez1CmlkeqwW0Bv1hwUQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8DFtY/9u0xSwr07WQQc/9+W/p/1VxjTk92Z5kh/Enm6myIIN7z
-	lwQ0IAyqgrJRvWjKyDUGtU1Hdl2ZVLJtWNfKOFF/8rAKSVRql99DZzw1Qy8ufC/7q2xiTMplXex
-	6UhdkuE6lgRWLAgxNiyjwVMW4/K9AKZw=
-X-Gm-Gg: AZFdTZelnEhx0mk2mytitW1JEQnoP5+waYMdJ1yxBKgXU9rqkCYnQpNA+nZ+gBeOj9u
-	1vMos3GvSX/66ORE841eaQpJuoZ44iD6laf6YzjIn16WnupPMZ7s7Bu5os9QmELyHMk6Fc7dTAa
-	UpkrQwlcDzK4kYObrSPBbvKRlXC7nyF5qECPS+LIwzuyJRyuyx83uDOFcir+JSe0A7jYGgvKolf
-	UPovIC762HEe6ebMGI8u+7kKpvZUmaEjIUin3Nh2fmL2pI026vwDSHV8rzTgjSYoy8ekETj089X
-	uHM2y7YAQCiNa8PCw1u63r0I1kwsnNXVWc/IPr4HG8ZdwqPKECzGrOF4p+mTiOTL0uhGQ0eJr50
-	/ZD4izfqYSk83X3a6BDBRQeKMU4uEiSFPDIFxbdLtV6wwVvRmbtfdLYGkdZQsLw44oriyM5URRU
-	ERA7C5fvSQOVhVBzuNtKcSlNhhoez7X/wFazgt6H7/mcaTDGanIbQ=
-X-Received: by 2002:a05:6808:c23b:b0:56a:cf0b:a5fb with SMTP id
- 5614622812f47-57fedc256e0mr6130355b6e.36.1797215664847; Sun, 13 Dec 2026
- 18:34:24 -0800 (PST)
+        bh=cYQjae9eMXXqw57xELo1zwHK9+OXTcKSItoidh4Y+wg=;
+        b=yQMfLOKC5aQiSkwfS6WKF+5n0LmD0pkzvREHv0NSYlHVvLYrdPcji1cS0bvG0u8Zfp
+         NbLfhH3C7FMGJ3qBTC/7paJoHtHALSdvTWL9PzPqzCPJkbvIPXPKLFsZdAErHnJjmgmW
+         II7qoIl0S3qDCbS01oePkLQazWbMj8aYu8Gvgzab8tDvDofQXVmC1gf9MZS3Xl2nMwSP
+         uyIwOKuzTxa2MsJFyDFj1RdvXmxQVYfqM3vhXtmpyJ5wNMD+ZriQ2RA8MX+pdfvYQ/tF
+         LcsD9nJjiTZ52dfWLX45uI5nkLaXQhrlWNrkkeynSfmY3IyYdYC+A94fPw8Aej5Hr96w
+         Ri/Q==
+X-Forwarded-Encrypted: i=1; AL+hErHijF/V7+F6IuT+mLGbB3mFYDiqUqzsr4UcWrd3twV9y34IZvH5Ll5fAJp6j6CNG2klXnXYROtOfW+REVQA8w==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Q6RQL6kEM5ib4+WQobi2zceDoyjf3c+qeTPy5+T7FkA0lfRKg
+	aVz5pvZCJMlCTPoXJ7k6ZAt076YkxwwaC68vTlOcNhcUJ+9JDl4Y6OHXXweEWrYqE1/CIJpmFO7
+	iW71/yjGAmhP5PhiiQ/sM/cIyBXGAn5o=
+X-Gm-Gg: AZFdTZcsoyanDsHaiXJNO2j/wAgSVrKvgl0ZuGNzXu7f8XI00UEi1MyzIQUuFPLKc91
+	bT5Hdr36woiKIqUAfRbyLxWeInorabt1d/Jxi2BiVzyujPVJuNMQeP/2h/h4WbcwSOHDTu2RbSq
+	Yocb+ETsZmsXXFrWf1f8KSxBFy9tGoVITLzui0ikyUYRJq4on8fp+AjHxVpjCOzdA5g7/kWNhrK
+	7PmHQHysQruS4ynprnDfGm+nzgybcmxU6lzCrA79GgfF31mCN3cFctDLGVRQCiHd3gc2cKqZQfk
+	3TzmXW4qPgDV/OpuLnoZsz8ikvoLEljMTpWgGoDaE3CXxXp0xC/w+N7zjXzfBZin1zEQdfnvH2M
+	15p+tEFOZeD4KqbfsQNQgfcIq9aUbMK40RAn+0XSuBaVmJ5TUGfdHbAFtIIBjIJy7/Jh4BYzrb3
+	4wXe02AKohgdmVdPoU5jjUuSUMN/xe70BiypnJXdGQZ3pcZ7+JJQ==
+X-Received: by 2002:a05:6870:c49:b0:4b5:a459:f607 with SMTP id
+ 586e51a60fabf-4fe248b7b08mr5105939fac.6.1797216849817; Sun, 13 Dec 2026
+ 18:54:09 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,14 +104,13 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it> <20261109-bcma-ac-rev1-v4-2-de1262c18b54@mythread.it>
-In-Reply-To: <20261109-bcma-ac-rev1-v4-2-de1262c18b54@mythread.it>
+References: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it> <20261109-bcma-ac-rev1-v4-5-de1262c18b54@mythread.it>
+In-Reply-To: <20261109-bcma-ac-rev1-v4-5-de1262c18b54@mythread.it>
 From: Jie Feng <hjf3108@gmail.com>
-Date: Sun, 13 Dec 2026 18:33:48 -0800
-X-Gm-Features: Aa3M54qk7Zxl4Ic-06Eh-RUW3XdgsGVazefCgFdlbRLCfYcofIZieGlITecHhvM
-Message-ID: <CABOQOSXH9+x5ut_9JEfAeKPukxDefC_vCH1kSyex8KNW-Q3coA@mail.gmail.com>
-Subject: Re: [PATCH wireless-next v4 02/10] bcma: pmu: init PLL and resources
- on BCM4352/BCM4360
+Date: Sun, 13 Dec 2026 18:53:33 -0800
+X-Gm-Features: Aa3M54pExX9POFby-dYor_zvcd3BaD5A1KGQXru9l3JfHOOPbull_rUGKWEJzj8
+Message-ID: <CABOQOSXwhVRi28SqQnw+kxEu4Fi+d3FEW_+iV=h32eOraGw2Kg@mail.gmail.com>
+Subject: Re: [PATCH wireless-next v4 05/10] bcma: extract SPROM revision 11
 To: Alessio Ferri <alessio.ferri@mythread.it>
 Cc: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
 	Michael Buesch <m@bues.ch>, vit9696 <vit9696@protonmail.com>, ville+git@takio.fi, egc112@msn.com, 
@@ -123,184 +122,457 @@ Hi,
 
 On Sun, 13 Dec 2026 at 16:09, Alessio Ferri <alessio.ferri@mythread.it> wrote:
 >
-> Program the PMU as Broadcom's driver does (hndpmu.c):
+> Add bcma_sprom_extract_r11() and have bcma_sprom_get() route SPROM
+> revision 11 to it instead of bcma_sprom_extract_r8(). Add the struct
+> ssb_sprom fields it fills: per-chain power info and rx gains, FEM
+> configuration, TSSI floor, rpcal, power detector offsets, per-rate
+> power offsets, temperature words and antenna gain in quarter dB.
 >
-> - on chip rev 3 and later, set the BBPLL to a 960.0098 MHz fractional
->   VCO from the 40 MHz crystal, unless the backplane runs on HT already;
-> - set the resource up/down times and, on rev 4 and later, a min
->   resource mask of 0x103;
-> - with chipstatus RSRC_INIT_MODE0 clear, program PLL controls 6 and 14,
->   and on rev 4 and later 7 and 15 with REFCLK enabled in chipcontrol 1;
->   on rev 3 and later, set max_res_mask to 0x1ff.
+> Header fields use the rev 8 masks at their rev 11 offsets. The layout
+> follows bcmsrom_tbl.h and bcmsrom_fmt.h from bcmdhd; offsets checked
+> against SPROM dumps of BCM4352 and BCM4360 boards.
 >
 > Signed-off-by: Alessio Ferri <alessio.ferri@mythread.it>
 > ---
->  drivers/bcma/driver_chipcommon_pmu.c        | 81 +++++++++++++++++++++++++++++
->  include/linux/bcma/bcma_driver_chipcommon.h | 14 +++++
->  2 files changed, 95 insertions(+)
+>  drivers/bcma/sprom.c         | 207 ++++++++++++++++++++++++++++++++++++++++++-
+>  include/linux/ssb/ssb.h      |  71 +++++++++++++++
+>  include/linux/ssb/ssb_regs.h | 103 +++++++++++++++++++++
+>  3 files changed, 380 insertions(+), 1 deletion(-)
 >
-> diff --git a/drivers/bcma/driver_chipcommon_pmu.c b/drivers/bcma/driver_chipcommon_pmu.c
-> index 263ef6fa1..7a226fcd2 100644
-> --- a/drivers/bcma/driver_chipcommon_pmu.c
-> +++ b/drivers/bcma/driver_chipcommon_pmu.c
-> @@ -11,6 +11,7 @@
->
->  #include "bcma_private.h"
->  #include <linux/export.h>
-> +#include <linux/math64.h>
->  #include <linux/bcma/bcma.h>
->
->  u32 bcma_chipco_pll_read(struct bcma_drv_cc *cc, u32 offset)
-> @@ -145,6 +146,78 @@ static void bcma_pmu2_pll_init0(struct bcma_drv_cc *cc, u32 xtalfreq)
->         /* TODO: Do we need to update OTP? */
+> diff --git a/drivers/bcma/sprom.c b/drivers/bcma/sprom.c
+> index e668ad796..339111519 100644
+> --- a/drivers/bcma/sprom.c
+> +++ b/drivers/bcma/sprom.c
+> @@ -474,6 +474,208 @@ static void bcma_sprom_extract_r8(struct bcma_bus *bus, const u16 *sprom)
+>              SSB_SPROM8_TEMPDELTA_HYSTERESIS_SHIFT);
 >  }
 >
-> +static void bcma_pmu_4360_pll_init(struct bcma_drv_cc *cc)
+> +static void bcma_sprom_unpack_rxgains(struct ssb_sprom_rxgains *out,
+> +                                     int chain, u8 packed)
 > +{
-> +       struct bcma_bus *bus = cc->core->bus;
-> +       const u32 xtal_hz = 40000000, vco_hz = 960009800;
-> +       u32 ctl2;
-> +
-> +       if (bus->chipinfo.rev < 3)
-> +               return;
-Add a comment here to indicate if it is either unknown what to do for
-rev < 3, or not required before rev < 3. Similarly for other rev
-checks.
-> +       /* The backplane may be running from the BBPLL. */
-> +       if (bcma_cc_read32(cc, BCMA_CLKCTLST) & BCMA_CLKCTLST_HAVEHT)
-> +               return;
-> +       if (bcma_pmu_get_alp_clock(cc) != xtal_hz) {
-Why not do xtal_hz = bcma_pmu_get_alp_clock? Will non 40 MHz crystal
-require other register changes?
-> +               bcma_warn(bus, "No 40 MHz crystal, BBPLL left as is\n");
-> +               return;
-> +       }
-> +
-> +       ctl2 = (vco_hz / xtal_hz) << BCMA_CC_PMU4360_NDIV_INT_SHIFT |
-> +              BCMA_CC_PMU4360_NDIV_MODE_FRAC << BCMA_CC_PMU4360_NDIV_MODE_SHIFT |
-> +              1 << BCMA_CC_PMU4360_P1DIV_SHIFT;
-> +       bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL2, ctl2);
-> +       bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL3,
-> +                             div_u64((u64)(vco_hz % xtal_hz) << 24, xtal_hz));
-> +       bcma_pmu_set32(cc, BCMA_CC_PMU_CTL, BCMA_CC_PMU_CTL_PLL_UPD);
+> +       out->trelnabyp[chain] = (packed >> 7) & 0x01;
+> +       out->triso[chain]     = (packed >> 3) & 0x0f;
+> +       out->elnagain[chain]  =  packed       & 0x07;
 > +}
 > +
-> +/* Up/down times of resources 0-8 on chip rev 4 and later */
-> +static const u32 bcma_pmu_4360b1_res_updown[] = {
-> +       0x00000001, 0x00000001, 0x00000001, 0x00000001, 0x00860002,
-> +       0x00000000, 0x00020001, 0x00080001, 0x00000000,
+> +static void bcma_sprom_extract_r11(struct bcma_bus *bus, const u16 *sprom)
+> +{
+> +       static const u16 pwr_info_offset[] = {
+> +               SSB_SPROM11_PWR_INFO_CORE0,
+> +               SSB_SPROM11_PWR_INFO_CORE1,
+> +               SSB_SPROM11_PWR_INFO_CORE2,
+> +       };
+> +       u16 v;
+> +       int i, j;
+> +
+> +       BUILD_BUG_ON(ARRAY_SIZE(pwr_info_offset) >
+> +                    ARRAY_SIZE(bus->sprom.core_pwr_info));
+> +
+> +       /* Header: rev-11 offsets, rev-8 masks/shifts. */
+> +       for (i = 0; i < 3; i++) {
+> +               v = sprom[SPOFF(SSB_SPROM11_IL0MAC) + i];
+> +               *(((__be16 *)bus->sprom.il0mac) + i) = cpu_to_be16(v);
+> +       }
+> +
+> +       SPEX(board_rev, SSB_SPROM8_BOARDREV, ~0, 0);
+> +       SPEX(board_type, SSB_SPROM1_SPID, ~0, 0);
+> +       SPEX(boardflags_lo, SSB_SPROM8_BFLLO, ~0, 0);
+> +       SPEX(boardflags_hi, SSB_SPROM8_BFLHI, ~0, 0);
+> +       SPEX(boardflags2_lo, SSB_SPROM8_BFL2LO, ~0, 0);
+> +       SPEX(boardflags2_hi, SSB_SPROM8_BFL2HI, ~0, 0);
+> +       SPEX32(boardflags3, SSB_SPROM11_BFL3, ~0, 0);
+> +
+> +       SPEX(country_code, SSB_SPROM11_CCODE, ~0, 0);
+> +       SPEX(gpio0, SSB_SPROM11_GPIOA, SSB_SPROM8_GPIOA_P0, 0);
+> +       SPEX(gpio1, SSB_SPROM11_GPIOA, SSB_SPROM8_GPIOA_P1,
+> +            SSB_SPROM8_GPIOA_P1_SHIFT);
+> +       SPEX(gpio2, SSB_SPROM11_GPIOB, SSB_SPROM8_GPIOB_P2, 0);
+> +       SPEX(gpio3, SSB_SPROM11_GPIOB, SSB_SPROM8_GPIOB_P3,
+> +            SSB_SPROM8_GPIOB_P3_SHIFT);
+> +       SPEX(ant_available_a, SSB_SPROM11_ANTAVAIL, SSB_SPROM8_ANTAVAIL_A,
+> +            SSB_SPROM8_ANTAVAIL_A_SHIFT);
+> +       SPEX(ant_available_bg, SSB_SPROM11_ANTAVAIL, SSB_SPROM8_ANTAVAIL_BG,
+> +            SSB_SPROM8_ANTAVAIL_BG_SHIFT);
+> +       SPEX(txchain, SSB_SPROM11_TXRXC, SSB_SPROM8_TXRXC_TXCHAIN,
+> +            SSB_SPROM8_TXRXC_TXCHAIN_SHIFT);
+> +       SPEX(rxchain, SSB_SPROM11_TXRXC, SSB_SPROM8_TXRXC_RXCHAIN,
+> +            SSB_SPROM8_TXRXC_RXCHAIN_SHIFT);
+> +       SPEX(antswitch, SSB_SPROM11_TXRXC, SSB_SPROM8_TXRXC_SWITCH,
+> +            SSB_SPROM8_TXRXC_SWITCH_SHIFT);
+> +       SPEX(subband5gver, SSB_SPROM11_SUBBAND5GVER, 0x00ff, 0);
+> +
+> +       SPEX(tssiposslope2g, SSB_SPROM11_FEM_CFG1,
+> +            SSB_SPROM11_FEM_TSSIPOSSLOPE, 0);
+> +       SPEX(epagain2g, SSB_SPROM11_FEM_CFG1, SSB_SPROM11_FEM_EPAGAIN,
+> +            SSB_SPROM11_FEM_EPAGAIN_SHIFT);
+> +       SPEX(pdgain2g, SSB_SPROM11_FEM_CFG1, SSB_SPROM11_FEM_PDGAIN,
+> +            SSB_SPROM11_FEM_PDGAIN_SHIFT);
+> +       SPEX(tworangetssi2g, SSB_SPROM11_FEM_CFG1,
+> +            SSB_SPROM11_FEM_TWORANGETSSI, SSB_SPROM11_FEM_TWORANGETSSI_SHIFT);
+> +       SPEX(papdcap2g, SSB_SPROM11_FEM_CFG1, SSB_SPROM11_FEM_PAPDCAP,
+> +            SSB_SPROM11_FEM_PAPDCAP_SHIFT);
+> +       SPEX(femctrl, SSB_SPROM11_FEM_CFG1, SSB_SPROM11_FEM_CTRL,
+> +            SSB_SPROM11_FEM_CTRL_SHIFT);
+> +       SPEX(tssiposslope5g, SSB_SPROM11_FEM_CFG2,
+> +            SSB_SPROM11_FEM_TSSIPOSSLOPE, 0);
+> +       SPEX(epagain5g, SSB_SPROM11_FEM_CFG2, SSB_SPROM11_FEM_EPAGAIN,
+> +            SSB_SPROM11_FEM_EPAGAIN_SHIFT);
+> +       SPEX(pdgain5g, SSB_SPROM11_FEM_CFG2, SSB_SPROM11_FEM_PDGAIN,
+> +            SSB_SPROM11_FEM_PDGAIN_SHIFT);
+> +       SPEX(tworangetssi5g, SSB_SPROM11_FEM_CFG2,
+> +            SSB_SPROM11_FEM_TWORANGETSSI, SSB_SPROM11_FEM_TWORANGETSSI_SHIFT);
+> +       SPEX(papdcap5g, SSB_SPROM11_FEM_CFG2, SSB_SPROM11_FEM_PAPDCAP,
+> +            SSB_SPROM11_FEM_PAPDCAP_SHIFT);
+> +       SPEX(gainctrlsph, SSB_SPROM11_FEM_CFG2,
+> +            SSB_SPROM11_FEM_GAINCTRLSPH, SSB_SPROM11_FEM_GAINCTRLSPH_SHIFT);
+> +
+> +       SPEX(tssifloor2g, SSB_SPROM11_TSSIFLOOR_2G,
+> +            SSB_SPROM11_TSSIFLOOR_MASK, 0);
+> +       for (i = 0; i < 4; i++)
+> +               SPEX(tssifloor5g[i], SSB_SPROM11_TSSIFLOOR_5GL + i * 2,
+> +                    SSB_SPROM11_TSSIFLOOR_MASK, 0);
+> +
+> +       for (i = 0; i < ARRAY_SIZE(pwr_info_offset); i++) {
+> +               struct ssb_sprom_core_pwr_info *p = &bus->sprom.core_pwr_info[i];
+> +               u16 base = pwr_info_offset[i];
+> +
+> +               p->maxp2ga = sprom[SPOFF(base + SSB_SPROM11_PWR_MAXP2GA)] & 0xff;
+> +
+> +               for (j = 0; j < 3; j++)
+> +                       p->pa2ga[j] = sprom[SPOFF(base + SSB_SPROM11_PWR_PA2GA) + j];
+> +
+> +               v = sprom[SPOFF(base + SSB_SPROM11_PWR_MAXP5GA)];
+> +               p->maxp5ga[0] = v & 0xff;
+> +               p->maxp5ga[1] = (v >> 8) & 0xff;
+> +               v = sprom[SPOFF(base + SSB_SPROM11_PWR_MAXP5GA) + 1];
+> +               p->maxp5ga[2] = v & 0xff;
+> +               p->maxp5ga[3] = (v >> 8) & 0xff;
+> +
+> +               for (j = 0; j < 12; j++)
+> +                       p->pa5ga[j] = sprom[SPOFF(base + SSB_SPROM11_PWR_PA5GA) + j];
+> +
+> +               v = sprom[SPOFF(base + SSB_SPROM11_PWR_RXGAINS0)];
+> +               bcma_sprom_unpack_rxgains(&bus->sprom.rxgains_5gm, i,  v       & 0xff);
+> +               bcma_sprom_unpack_rxgains(&bus->sprom.rxgains_5gh, i, (v >> 8) & 0xff);
+> +               v = sprom[SPOFF(base + SSB_SPROM11_PWR_RXGAINS1)];
+> +               bcma_sprom_unpack_rxgains(&bus->sprom.rxgains_2g,  i,  v       & 0xff);
+> +               bcma_sprom_unpack_rxgains(&bus->sprom.rxgains_5gl, i, (v >> 8) & 0xff);
+> +       }
+> +
+> +       SPEX(rpcal2g,    SSB_SPROM11_RPCAL_2G,  ~0, 0);
+> +       SPEX(rpcal5gb[0], SSB_SPROM11_RPCAL_5GL, ~0, 0);
+> +       SPEX(rpcal5gb[1], SSB_SPROM11_RPCAL_5GM, ~0, 0);
+> +       SPEX(rpcal5gb[2], SSB_SPROM11_RPCAL_5GH, ~0, 0);
+> +       SPEX(rpcal5gb[3], SSB_SPROM11_RPCAL_5GU, ~0, 0);
+> +
+> +       SPEX(pdoffset2g40ma[0], SSB_SPROM11_PDOFFSET2G40M,
+> +            SSB_SPROM11_PDOFFSET2G40M_MA0, SSB_SPROM11_PDOFFSET2G40M_MA0_SHIFT);
+> +       SPEX(pdoffset2g40ma[1], SSB_SPROM11_PDOFFSET2G40M,
+> +            SSB_SPROM11_PDOFFSET2G40M_MA1, SSB_SPROM11_PDOFFSET2G40M_MA1_SHIFT);
+> +       SPEX(pdoffset2g40ma[2], SSB_SPROM11_PDOFFSET2G40M,
+> +            SSB_SPROM11_PDOFFSET2G40M_MA2, SSB_SPROM11_PDOFFSET2G40M_MA2_SHIFT);
+> +       SPEX(pdoffset2g40mvalid, SSB_SPROM11_PDOFFSET2G40M,
+> +            SSB_SPROM11_PDOFFSET2G40M_VALID,
+> +            SSB_SPROM11_PDOFFSET2G40M_VALID_SHIFT);
+> +
+> +       for (i = 0; i < 3; i++) {
+> +               bus->sprom.pdoffset40ma[i] =
+> +                       sprom[SPOFF(SSB_SPROM11_PDOFFSET40MA) + i];
+> +               bus->sprom.pdoffset80ma[i] =
+> +                       sprom[SPOFF(SSB_SPROM11_PDOFFSET80MA) + i];
+> +       }
+> +
+> +       SPEX(cckbw202gpo,           SSB_SPROM11_CCKBW202GPO,           ~0, 0);
+> +       SPEX(cckbw20ul2gpo,         SSB_SPROM11_CCKBW20UL2GPO,         ~0, 0);
+> +       SPEX32(mcsbw202gpo,         SSB_SPROM11_MCSBW202GPO,           ~0, 0);
+> +       SPEX32(mcsbw402gpo,         SSB_SPROM11_MCSBW402GPO,           ~0, 0);
+> +       SPEX(dot11agofdmhrbw202gpo, SSB_SPROM11_DOT11AGOFDMHRBW202GPO, ~0, 0);
+> +       SPEX(ofdmlrbw202gpo,        SSB_SPROM11_OFDMLRBW202GPO,        ~0, 0);
+> +       SPEX32(mcsbw205glpo,        SSB_SPROM11_MCSBW205GLPO,          ~0, 0);
+> +       SPEX32(mcsbw405glpo,        SSB_SPROM11_MCSBW405GLPO,          ~0, 0);
+> +       SPEX32(mcsbw805glpo,        SSB_SPROM11_MCSBW805GLPO,          ~0, 0);
+> +       SPEX32(mcsbw205gmpo,        SSB_SPROM11_MCSBW205GMPO,          ~0, 0);
+> +       SPEX32(mcsbw405gmpo,        SSB_SPROM11_MCSBW405GMPO,          ~0, 0);
+> +       SPEX32(mcsbw805gmpo,        SSB_SPROM11_MCSBW805GMPO,          ~0, 0);
+> +       SPEX32(mcsbw205ghpo,        SSB_SPROM11_MCSBW205GHPO,          ~0, 0);
+> +       SPEX32(mcsbw405ghpo,        SSB_SPROM11_MCSBW405GHPO,          ~0, 0);
+> +       SPEX32(mcsbw805ghpo,        SSB_SPROM11_MCSBW805GHPO,          ~0, 0);
+> +
+> +       SPEX(mcslr5gpo[0],          SSB_SPROM11_MCSLR5GLPO,            ~0, 0);
+> +       SPEX(mcslr5gpo[1],          SSB_SPROM11_MCSLR5GMPO,            ~0, 0);
+> +       SPEX(mcslr5gpo[2],          SSB_SPROM11_MCSLR5GHPO,            ~0, 0);
+> +       SPEX(sb20in40hrpo,          SSB_SPROM11_SB20IN40HRPO,          ~0, 0);
+> +       SPEX(sb20in40lrpo,          SSB_SPROM11_SB20IN40LRPO,          ~0, 0);
+> +       SPEX(sb20in80and160hr5gpo[0], SSB_SPROM11_SB20IN80AND160HR5GLPO, ~0, 0);
+> +       SPEX(sb20in80and160hr5gpo[1], SSB_SPROM11_SB20IN80AND160HR5GMPO, ~0, 0);
+> +       SPEX(sb20in80and160hr5gpo[2], SSB_SPROM11_SB20IN80AND160HR5GHPO, ~0, 0);
+> +       SPEX(sb20in80and160lr5gpo[0], SSB_SPROM11_SB20IN80AND160LR5GLPO, ~0, 0);
+> +       SPEX(sb20in80and160lr5gpo[1], SSB_SPROM11_SB20IN80AND160LR5GMPO, ~0, 0);
+> +       SPEX(sb20in80and160lr5gpo[2], SSB_SPROM11_SB20IN80AND160LR5GHPO, ~0, 0);
+> +       SPEX(sb40and80hr5gpo[0],    SSB_SPROM11_SB40AND80HR5GLPO,      ~0, 0);
+> +       SPEX(sb40and80hr5gpo[1],    SSB_SPROM11_SB40AND80HR5GMPO,      ~0, 0);
+> +       SPEX(sb40and80hr5gpo[2],    SSB_SPROM11_SB40AND80HR5GHPO,      ~0, 0);
+> +       SPEX(sb40and80lr5gpo[0],    SSB_SPROM11_SB40AND80LR5GLPO,      ~0, 0);
+> +       SPEX(sb40and80lr5gpo[1],    SSB_SPROM11_SB40AND80LR5GMPO,      ~0, 0);
+> +       SPEX(sb40and80lr5gpo[2],    SSB_SPROM11_SB40AND80LR5GHPO,      ~0, 0);
+> +       SPEX(dot11agduphrpo,        SSB_SPROM11_DOT11AGDUPHRPO,        ~0, 0);
+> +       SPEX(dot11agduplrpo,        SSB_SPROM11_DOT11AGDUPLRPO,        ~0, 0);
+> +
+> +       SPEX(tempthresh, SSB_SPROM11_THERMAL, SSB_SPROM8_THERMAL_TRESH,
+> +            SSB_SPROM8_THERMAL_TRESH_SHIFT);
+> +       SPEX(tempoffset, SSB_SPROM11_THERMAL, SSB_SPROM8_THERMAL_OFFSET,
+> +            SSB_SPROM8_THERMAL_OFFSET_SHIFT);
+> +       SPEX(rawtempsense, SSB_SPROM11_RAWTS, SSB_SPROM8_RAWTS_RAWTEMP,
+> +            SSB_SPROM8_RAWTS_RAWTEMP_SHIFT);
+> +       SPEX(measpower, SSB_SPROM11_RAWTS, SSB_SPROM8_RAWTS_MEASPOWER,
+> +            SSB_SPROM8_RAWTS_MEASPOWER_SHIFT);
+> +       SPEX(tempsense_slope, SSB_SPROM11_OPT_CORRX,
+> +            SSB_SPROM8_OPT_CORRX_TEMP_SLOPE,
+> +            SSB_SPROM8_OPT_CORRX_TEMP_SLOPE_SHIFT);
+> +       SPEX(tempcorrx, SSB_SPROM11_OPT_CORRX, SSB_SPROM8_OPT_CORRX_TEMPCORRX,
+> +            SSB_SPROM8_OPT_CORRX_TEMPCORRX_SHIFT);
+> +       SPEX(tempsense_option, SSB_SPROM11_OPT_CORRX,
+> +            SSB_SPROM8_OPT_CORRX_TEMP_OPTION,
+> +            SSB_SPROM8_OPT_CORRX_TEMP_OPTION_SHIFT);
+> +       SPEX(phycal_tempdelta, SSB_SPROM11_TEMPDELTA,
+> +            SSB_SPROM8_TEMPDELTA_PHYCAL,
+> +            SSB_SPROM8_TEMPDELTA_PHYCAL_SHIFT);
+> +       SPEX(temps_period, SSB_SPROM11_TEMPDELTA, SSB_SPROM8_TEMPDELTA_PERIOD,
+> +            SSB_SPROM8_TEMPDELTA_PERIOD_SHIFT);
+> +       SPEX(temps_hysteresis, SSB_SPROM11_TEMPDELTA,
+> +            SSB_SPROM8_TEMPDELTA_HYSTERESIS,
+> +            SSB_SPROM8_TEMPDELTA_HYSTERESIS_SHIFT);
+> +
+> +       bus->sprom.antenna_gain_qdb[0] =
+> +               ssb_sprom_antgain_qdb(sprom[SPOFF(SSB_SPROM11_AGBG10)] & 0xff);
+> +       bus->sprom.antenna_gain_qdb[1] =
+> +               ssb_sprom_antgain_qdb(sprom[SPOFF(SSB_SPROM11_AGBG2A0)] >> 8);
+> +}
+> +
+>  /*
+>   * Indicates the presence of external SPROM.
+>   */
+> @@ -640,7 +842,10 @@ int bcma_sprom_get(struct bcma_bus *bus)
+>                 bcma_warn(bus, "Invalid SPROM read from the PCIe card, trying to use fallback SPROM\n");
+>                 err = bcma_fill_sprom_with_fallback(bus, &bus->sprom);
+>         } else {
+> -               bcma_sprom_extract_r8(bus, sprom);
+> +               if (bus->sprom.revision == 11)
+Same thing, if you know or don't know how other revs, say from 9 to
+10, or above 11 works, do note it in a comment
+> +                       bcma_sprom_extract_r11(bus, sprom);
+> +               else
+> +                       bcma_sprom_extract_r8(bus, sprom);
+>                 kfree(sprom);
+>         }
+>
+> diff --git a/include/linux/ssb/ssb.h b/include/linux/ssb/ssb.h
+> index 67cb66f6f..a89bdbf56 100644
+> --- a/include/linux/ssb/ssb.h
+> +++ b/include/linux/ssb/ssb.h
+> @@ -23,6 +23,19 @@ struct ssb_sprom_core_pwr_info {
+>         u8 itssi_2g, itssi_5g;
+>         u8 maxpwr_2g, maxpwr_5gl, maxpwr_5g, maxpwr_5gh;
+>         u16 pa_2g[4], pa_5gl[4], pa_5g[4], pa_5gh[4];
+> +
+> +       /* SROM rev 11 */
+> +       u8 maxp2ga;
+> +       u8 maxp5ga[4];
+> +       u16 pa2ga[3];
+> +       u16 pa5ga[12];
 > +};
 > +
-> +static void bcma_pmu_4360_resources_init(struct bcma_drv_cc *cc,
-> +                                        u32 *min_msk, u32 *max_msk)
+> +/* Rx gain settings of a band, indexed by chain. SROM rev 11. */
+> +struct ssb_sprom_rxgains {
+> +       u8 elnagain[3];
+> +       u8 triso[3];
+> +       u8 trelnabyp[3];
+>  };
+>
+>  struct ssb_sprom {
+> @@ -192,8 +205,66 @@ struct ssb_sprom {
+>         u16 legofdm40duppo;
+>         u8 sar2g;
+>         u8 sar5g;
+> +
+> +       /* SROM rev 11 only. */
+> +       struct ssb_sprom_rxgains rxgains_2g;
+> +       struct ssb_sprom_rxgains rxgains_5gl;
+> +       struct ssb_sprom_rxgains rxgains_5gm;
+> +       struct ssb_sprom_rxgains rxgains_5gh;
+> +       u8 subband5gver;
+> +       /* Antenna gain, quarter dB: [0] agbg0 (2.4 GHz), [1] aga0 (5 GHz). */
+> +       s8 antenna_gain_qdb[2];
+> +       u16 dot11agofdmhrbw202gpo;
+> +       u16 ofdmlrbw202gpo;
+> +       u32 mcsbw805glpo;
+> +       u32 mcsbw805gmpo;
+> +       u32 mcsbw805ghpo;
+> +       /* TX beamforming RX path calibration, 5 GHz in l, m, h, u order. */
+> +       u16 rpcal2g;
+> +       u16 rpcal5gb[4];
+> +       u16 pdoffset40ma[3];
+> +       u16 pdoffset80ma[3];
+> +       u8 pdoffset2g40ma[3];   /* 4 bits, signed */
+> +       u8 pdoffset2g40mvalid;
+> +       /* Per-rate-group power offsets, nibbles; [i] is 5 GHz l/m/h. */
+> +       u16 mcslr5gpo[3];
+> +       u16 sb20in40hrpo;
+> +       u16 sb20in40lrpo;
+> +       u16 sb20in80and160hr5gpo[3];
+> +       u16 sb20in80and160lr5gpo[3];
+> +       u16 sb40and80hr5gpo[3];
+> +       u16 sb40and80lr5gpo[3];
+> +       u16 dot11agduphrpo;
+> +       u16 dot11agduplrpo;
+> +       /* FEM configuration; femctrl selects the FEM control scheme. */
+> +       u8 tssiposslope2g;
+> +       u8 epagain2g;
+> +       u8 pdgain2g;
+> +       u8 tworangetssi2g;
+> +       u8 papdcap2g;
+> +       u8 femctrl;
+> +       u8 tssiposslope5g;
+> +       u8 epagain5g;
+> +       u8 pdgain5g;
+> +       u8 tworangetssi5g;
+> +       u8 papdcap5g;
+> +       u8 gainctrlsph;
+> +       /* TSSI floor, 0x3ff when not programmed. */
+> +       u16 tssifloor2g;
+> +       u16 tssifloor5g[4];
+>  };
+>
+> +/*
+> + * SROM rev 11 antenna gain byte, agbg0 or aga0, in quarter dB: whole dB in
+> + * bits [5:0], signed, and quarter dB in bits [7:6].
+> + */
+> +static inline s8 ssb_sprom_antgain_qdb(u8 raw)
 > +{
-> +       u8 rev = cc->core->bus->chipinfo.rev;
-> +       bool init_mode0 = cc->status & BCMA_CC_CHIPST_4360_RSRC_INIT_MODE0;
-> +       unsigned int i;
+> +       s8 gain = (s8)((raw & 0x3f) << 2) >> 2;
 > +
-> +       if (rev < 4) {
-> +               bcma_pmu_write32(cc, BCMA_CC_PMU_RES_TABSEL, 6);
-> +               bcma_pmu_write32(cc, BCMA_CC_PMU_RES_UPDNTM, 0x00200001);
-bcma_pmu_4360b1_res_updown[6] will be clearer showing that it does not
-diverge from the table.
-> +       } else {
-> +               for (i = 0; i < ARRAY_SIZE(bcma_pmu_4360b1_res_updown); i++) {
-> +                       bcma_pmu_write32(cc, BCMA_CC_PMU_RES_TABSEL, i);
-> +                       bcma_pmu_write32(cc, BCMA_CC_PMU_RES_UPDNTM,
-> +                                        bcma_pmu_4360b1_res_updown[i]);
-> +               }
-> +               *min_msk = 0x103;
-> +               /* The max mask must cover the min mask before it is written. */
-If you can test if swapping the write order of max/min mask in
-bcma_pmu_resources_init still works. Could be cleaner that way.
-> +               bcma_pmu_set32(cc, BCMA_CC_PMU_MAXRES_MSK, *min_msk);
-> +       }
-> +
-> +       if (init_mode0)
-> +               return;
-> +
-> +       if (rev < 4) {
-> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL6, 0x09048562);
-> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL14, 0x09048562);
-> +       } else {
-> +               bcma_chipco_chipctl_maskset(cc, 1, ~0,
-> +                                           BCMA_CHIPCTL1_4360_REFCLK_EN);
-> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL6, 0x080004e2);
-> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL7, 0xe);
-> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL14, 0x080004e2);
-> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL15, 0xe);
-> +       }
-> +       bcma_pmu_set32(cc, BCMA_CC_PMU_CTL, BCMA_CC_PMU_CTL_PLL_UPD);
-> +
-> +       if (rev >= 3)
-> +               *max_msk = 0x1ff;
+> +       return 4 * gain + (raw >> 6);
+return 4 * sign_extend32(raw, 5) + (raw >> 6);
+Also consider using sprom_extract_antgain, seems to do the same thing too.
 > +}
 > +
->  static void bcma_pmu_pll_init(struct bcma_drv_cc *cc)
->  {
->         struct bcma_bus *bus = cc->core->bus;
-> @@ -156,6 +229,10 @@ static void bcma_pmu_pll_init(struct bcma_drv_cc *cc)
->                         xtalfreq = 20000;
->                 bcma_pmu2_pll_init0(cc, xtalfreq);
->                 break;
-> +       case BCMA_CHIP_ID_BCM4352:
-> +       case BCMA_CHIP_ID_BCM4360:
-> +               bcma_pmu_4360_pll_init(cc);
-> +               break;
->         }
->  }
+>  /* Information about the PCB the circuitry is soldered on. */
+>  struct ssb_boardinfo {
+>         u16 vendor;
+> diff --git a/include/linux/ssb/ssb_regs.h b/include/linux/ssb/ssb_regs.h
+> index 210f46494..2546c02c9 100644
+> --- a/include/linux/ssb/ssb_regs.h
+> +++ b/include/linux/ssb/ssb_regs.h
+> @@ -606,6 +606,109 @@
+>  #define SSB_SPROM8_BW40PO              0x0196
+>  #define SSB_SPROM8_BWDUPPO             0x0198
 >
-> @@ -188,6 +265,10 @@ static void bcma_pmu_resources_init(struct bcma_drv_cc *cc)
->                           BCMA_RES_4314_WL_CORE_READY;
->                 max_msk = 0x3FFFFFFF;
->                 break;
-> +       case BCMA_CHIP_ID_BCM4352:
-> +       case BCMA_CHIP_ID_BCM4360:
-> +               bcma_pmu_4360_resources_init(cc, &min_msk, &max_msk);
-> +               break;
->         default:
->                 bcma_debug(bus, "PMU resource config unknown or not needed for device 0x%04X\n",
->                            bus->chipinfo.id);
-> diff --git a/include/linux/bcma/bcma_driver_chipcommon.h b/include/linux/bcma/bcma_driver_chipcommon.h
-> index 0cb6638b5..525155658 100644
-> --- a/include/linux/bcma/bcma_driver_chipcommon.h
-> +++ b/include/linux/bcma/bcma_driver_chipcommon.h
-> @@ -107,6 +107,7 @@
->  #define  BCMA_CC_CHIPST_4706_PCIE1_DISABLE     BIT(5) /* PCIE1 enable strap pin */
->  #define  BCMA_CC_CHIPST_5357_NAND_BOOT         BIT(4) /* NAND boot, valid for CC rev 38 and/or BCM5357 */
->  #define  BCMA_CC_CHIPST_4360_XTAL_40MZ         0x00000001
-> +#define  BCMA_CC_CHIPST_4360_RSRC_INIT_MODE0   0x00000020
->  #define BCMA_CC_JCMD                   0x0030          /* Rev >= 10 only */
->  #define  BCMA_CC_JCMD_START            0x80000000
->  #define  BCMA_CC_JCMD_BUSY             0x80000000
-> @@ -500,6 +501,16 @@
->  #define BCMA_CC_PMU_PLL_CTL3           3
->  #define BCMA_CC_PMU_PLL_CTL4           4
->  #define BCMA_CC_PMU_PLL_CTL5           5
-> +#define BCMA_CC_PMU_PLL_CTL6           6
-> +#define BCMA_CC_PMU_PLL_CTL7           7
-> +#define BCMA_CC_PMU_PLL_CTL14          14
-> +#define BCMA_CC_PMU_PLL_CTL15          15
+> +/* SROM revision 11. Header fields use the SSB_SPROM8 masks and shifts. */
+> +#define SSB_SPROM11_BFL3               0x008C  /* boardflags3, 32 bits */
+> +#define SSB_SPROM11_IL0MAC             0x0090  /* 6 byte MAC address */
+> +#define SSB_SPROM11_CCODE              0x0096  /* 2 byte country code */
+> +#define SSB_SPROM11_GPIOA              0x009A  /* ledbh0 low byte, ledbh1 high */
+> +#define SSB_SPROM11_GPIOB              0x009C  /* ledbh2 low byte, ledbh3 high */
+> +#define SSB_SPROM11_ANTAVAIL           0x00A0
+> +#define SSB_SPROM11_AGBG10             0x00A2  /* agbg0 low byte, agbg1 high */
+> +#define SSB_SPROM11_AGBG2A0            0x00A4  /* agbg2 low byte, aga0 high */
+> +#define SSB_SPROM11_AGA21              0x00A6  /* aga1 low byte, aga2 high */
+> +#define SSB_SPROM11_TXRXC              0x00A8
+> +/* FEM configuration, CFG1 for 2.4 GHz and CFG2 for 5 GHz. */
+> +#define SSB_SPROM11_FEM_CFG1           0x00AA
+> +#define SSB_SPROM11_FEM_CFG2           0x00AC
+> +#define SSB_SPROM11_FEM_TSSIPOSSLOPE   0x0001
+> +#define SSB_SPROM11_FEM_EPAGAIN                0x000E
+> +#define SSB_SPROM11_FEM_EPAGAIN_SHIFT  1
+> +#define SSB_SPROM11_FEM_PDGAIN         0x01F0
+> +#define SSB_SPROM11_FEM_PDGAIN_SHIFT   4
+> +#define SSB_SPROM11_FEM_TWORANGETSSI   0x0200
+> +#define SSB_SPROM11_FEM_TWORANGETSSI_SHIFT     9
+> +#define SSB_SPROM11_FEM_PAPDCAP                0x0400
+> +#define SSB_SPROM11_FEM_PAPDCAP_SHIFT  10
+> +#define SSB_SPROM11_FEM_CTRL           0xF800  /* CFG1: femctrl */
+> +#define SSB_SPROM11_FEM_CTRL_SHIFT     11
+> +#define SSB_SPROM11_FEM_GAINCTRLSPH    0xF800  /* CFG2: gainctrlsph */
+> +#define SSB_SPROM11_FEM_GAINCTRLSPH_SHIFT      11
+> +/* Temperature words, with the SSB_SPROM8 layout. */
+> +#define SSB_SPROM11_THERMAL            0x00AE
+> +#define SSB_SPROM11_RAWTS              0x00B0
+> +#define SSB_SPROM11_OPT_CORRX          0x00B2
+> +#define SSB_SPROM11_TEMPDELTA          0x00B8
+> +/* TSSI floor: 2.4 GHz, then 5 GHz l, m, h, u. */
+> +#define SSB_SPROM11_TSSIFLOOR_2G       0x00BE
+> +#define SSB_SPROM11_TSSIFLOOR_5GL      0x00C0
+> +#define SSB_SPROM11_TSSIFLOOR_MASK     0x03FF
+> +#define SSB_SPROM11_PDOFFSET2G40M      0x00C8  /* 4 bits per chain */
+> +#define  SSB_SPROM11_PDOFFSET2G40M_MA0         0x000F
+> +#define  SSB_SPROM11_PDOFFSET2G40M_MA0_SHIFT   0
+> +#define  SSB_SPROM11_PDOFFSET2G40M_MA1         0x00F0
+> +#define  SSB_SPROM11_PDOFFSET2G40M_MA1_SHIFT   4
+> +#define  SSB_SPROM11_PDOFFSET2G40M_MA2         0x0F00
+> +#define  SSB_SPROM11_PDOFFSET2G40M_MA2_SHIFT   8
+> +#define  SSB_SPROM11_PDOFFSET2G40M_VALID       0x8000
+> +#define  SSB_SPROM11_PDOFFSET2G40M_VALID_SHIFT 15
+> +#define SSB_SPROM11_PDOFFSET40MA       0x00CA  /* 3 x u16, one per chain */
+> +#define SSB_SPROM11_PDOFFSET80MA       0x00D0  /* 3 x u16, one per chain */
+> +#define SSB_SPROM11_SUBBAND5GVER       0x00D6
 > +
-> +/* BCM4360 PLL control 2 */
-> +#define BCMA_CC_PMU4360_P1DIV_SHIFT            0
-> +#define BCMA_CC_PMU4360_NDIV_MODE_SHIFT                4
-> +#define  BCMA_CC_PMU4360_NDIV_MODE_FRAC                3
-> +#define BCMA_CC_PMU4360_NDIV_INT_SHIFT         7
-Consider using GENMASK/FIELD_PREP
->
->  #define BCMA_CC_PMU1_PLL0_PC0_P1DIV_MASK       0x00f00000
->  #define BCMA_CC_PMU1_PLL0_PC0_P1DIV_SHIFT      20
-> @@ -527,6 +538,9 @@
->  #define BCMA_CHIPCTL_4331_BT_SHD0_ON_GPIO4     BIT(16) /* enable bt_shd0 at gpio4 */
->  #define BCMA_CHIPCTL_4331_BT_SHD1_ON_GPIO5     BIT(17) /* enable bt_shd1 at gpio5 */
->
-> +/* BCM4360 ChipControl 1 */
-> +#define BCMA_CHIPCTL1_4360_REFCLK_EN           BIT(11)
+> +/* Per-chain power info blocks, 0x28 bytes apart; SSB_SPROM11_PWR_* are
+> + * offsets within a block.
+> + */
+> +#define SSB_SPROM11_PWR_INFO_CORE0     0x00D8
+> +#define SSB_SPROM11_PWR_INFO_CORE1     0x0100
+> +#define SSB_SPROM11_PWR_INFO_CORE2     0x0128
 > +
->  /* 43224 chip-specific ChipControl register bits */
->  #define BCMA_CCTRL_43224_GPIO_TOGGLE           0x8000          /* gpio[3:0] pins as btcoex or s/w gpio */
->  #define BCMA_CCTRL_43224A0_12MA_LED_DRIVE      0x00F000F0      /* 12 mA drive strength */
+> +#define SSB_SPROM11_PWR_MAXP2GA                0x0000  /* u8 in low byte */
+> +#define SSB_SPROM11_PWR_PA2GA          0x0002  /* 3 x u16 */
+> +#define SSB_SPROM11_PWR_RXGAINS0       0x0008  /* 5gm (lo) / 5gh (hi) */
+> +#define SSB_SPROM11_PWR_RXGAINS1       0x000A  /* 2g  (lo) / 5gl (hi) */
+> +#define SSB_SPROM11_PWR_MAXP5GA                0x000C  /* 2 x u16 -> 4 x u8 */
+> +#define SSB_SPROM11_PWR_PA5GA          0x0010  /* 12 x u16 */
+> +
+> +#define SSB_SPROM11_CCKBW202GPO                0x0150
+> +#define SSB_SPROM11_CCKBW20UL2GPO      0x0152
+> +#define SSB_SPROM11_MCSBW202GPO                0x0154
+> +#define SSB_SPROM11_MCSBW402GPO                0x0158
+> +#define SSB_SPROM11_DOT11AGOFDMHRBW202GPO 0x015C
+> +#define SSB_SPROM11_OFDMLRBW202GPO     0x015E
+> +#define SSB_SPROM11_MCSBW205GLPO       0x0160
+> +#define SSB_SPROM11_MCSBW405GLPO       0x0164
+> +#define SSB_SPROM11_MCSBW805GLPO       0x0168
+> +#define SSB_SPROM11_RPCAL_2G           0x016C
+> +#define SSB_SPROM11_RPCAL_5GL          0x016E
+> +#define SSB_SPROM11_MCSBW205GMPO       0x0170
+> +#define SSB_SPROM11_MCSBW405GMPO       0x0174
+> +#define SSB_SPROM11_MCSBW805GMPO       0x0178
+> +#define SSB_SPROM11_RPCAL_5GM          0x017C
+> +#define SSB_SPROM11_RPCAL_5GH          0x017E
+> +#define SSB_SPROM11_MCSBW205GHPO       0x0180
+> +#define SSB_SPROM11_MCSBW405GHPO       0x0184
+> +#define SSB_SPROM11_MCSBW805GHPO       0x0188
+> +#define SSB_SPROM11_RPCAL_5GU          0x018C
+> +#define SSB_SPROM11_MCSLR5GLPO         0x0190
+> +#define SSB_SPROM11_MCSLR5GMPO         0x0192
+> +#define SSB_SPROM11_MCSLR5GHPO         0x0194
+> +#define SSB_SPROM11_SB20IN40HRPO       0x0196
+> +#define SSB_SPROM11_SB20IN80AND160HR5GLPO 0x0198
+> +#define SSB_SPROM11_SB40AND80HR5GLPO   0x019A
+> +#define SSB_SPROM11_SB20IN80AND160HR5GMPO 0x019C
+> +#define SSB_SPROM11_SB40AND80HR5GMPO   0x019E
+> +#define SSB_SPROM11_SB20IN80AND160HR5GHPO 0x01A0
+> +#define SSB_SPROM11_SB40AND80HR5GHPO   0x01A2
+> +#define SSB_SPROM11_SB20IN40LRPO       0x01A4
+> +#define SSB_SPROM11_SB20IN80AND160LR5GLPO 0x01A6
+> +#define SSB_SPROM11_SB40AND80LR5GLPO   0x01A8
+> +#define SSB_SPROM11_SB20IN80AND160LR5GMPO 0x01AA
+> +#define SSB_SPROM11_SB40AND80LR5GMPO   0x01AC
+> +#define SSB_SPROM11_SB20IN80AND160LR5GHPO 0x01AE
+> +#define SSB_SPROM11_SB40AND80LR5GHPO   0x01B0
+> +#define SSB_SPROM11_DOT11AGDUPHRPO     0x01B2
+> +#define SSB_SPROM11_DOT11AGDUPLRPO     0x01B4
+> +
+>  /* Values for boardflags_lo read from SPROM */
+>  #define SSB_BFL_BTCOEXIST              0x0001  /* implements Bluetooth coexistance */
+>  #define SSB_BFL_PACTRL                 0x0002  /* GPIO 9 controlling the PA */
 >
 > --
 > 2.34.1
