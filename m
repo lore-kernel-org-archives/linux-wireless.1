@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239284;
-	b=YR1vlO0GojDO4lYIJJq9/SqcA6gMngN99K5RPSifhP2R1RpyJpe37qVE1nXFvLFCqZbj
-	 HHZZJGhDRs1fXXSCZNDJC8uXQLxi5Kb9S18TjDBV5fr8u2VqX0zje3lPoJA4ZP0B7tEmQ
-	 SVnLmLdAnrb5xzwUGZn/0emRt8bSjzXNiYmQ/Qrm2ng8jeCPYkCuFlauojNMllNS4HaTS
-	 unGggBJbZrWcabX5D1fFdIACw51fH7fBhnu64bS918FU5sJ0/5tr0niGwUv6a2EhpFE7t
-	 K+pq6JaaD+hpthW8+v7jbPQw6UFzK3rtMxjTlMZcSeCOYPTY9B1Y86FaX0AbAA7XSAw==
+	t=1797239285;
+	b=l2R8TuvxNPd6FtxG8M/erUYGJ1UWWyzYKQxj1o4wDnvtSATL5ehvwJINg91Qku8KQCbv
+	 dzPVZzOgqtRDq+RmE1o79VS2WVy4+HouJsi8DN7B4D0wX+Ez5iiuMn/LrEB1hQZ/WMqqh
+	 33Ms5NxLa287iV6oJVvTMj1Pp7R44fzXQccR7ADesTPbfKFIQBuJqLsH9QurTVKrAKHBY
+	 nmTMjfu+P7iVwJAAr537rjyuPDij7RulJwmM7fzQRoj075zLjkqCS/OCC8Pl4Zm9aRCIa
+	 Nhr/ywPIALDnE3p10B2mje8kGmZh8X3k5l2vmkVYzeCEXNA/U5k6oVhJXGCwyM/6uoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t4dqSDSFbjJKEZFY0SI+4SbJjOFXlr3cteE9J3tmsds=;
-	b=YF86kv3ZgnHAUvPUz9JOoGP2OO3PBpJx+5YLr5FYBkVR32NxHo5EsqTMFZpcyrm1p8aw
-	 Razwc2YajXWIRrNA9t/CclWFDWcVBoqBKXyb97fpolZvarYBYCsrc10wp910C4zskZnKk
-	 BRt1UlJuiXYTM6wJhM5SDnSf78ou33oQwIgjlpCyz/qU56Q/NgrFmcXwG9qaKQNH16xoU
-	 ErRFDbEhT8C8zTFgFe+UbdzxhEKQXDOJtmrZbo6jtFyJ4Wol3GVFKL5NVS6Jjp+KE2OPd
-	 oXUKvHEd9Eq2fjTI1VDfeqAanvtBaema8hsecbxNtIGXJlvLKQC43Go8H/Rg4RhXhnA==
+	bh=hKpJkvM+3YW2CduA+Jt1AGQdLpi9SfLhUWnj7bB1DSo=;
+	b=I9pzYhlxmrLcCbGgorsOTHaTSlRUqT93yv+KLF1AcIUYagyCPohpfwHaOGCYZsO3aONP
+	 n760ByZfOga6fsje+4Cnwjy9eAcGsdAenkaFsiR3KAvyT9CyRWy7d89GLCVHAaVGHXHfM
+	 Ytr51LZSDNDammT70TQCUvgscn8c9VCZ4KDyle7bZA29QzJUo++dwNskMNR5jBjUP+loo
+	 rICA2xVIJnIW6QXZbO00KSPAxQvLGbjqp0buq3YsLR5SXPoWvHjgdBH+mlnDJoVt/CvQ3
+	 3kx3XfyGtNlbONxkeyk9jEnAlmDrJGYWIOmNj0tspj6j0YIgPo8CDHh35Sb/VO1Yeag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gopIrs2H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csdhcfj1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E27B6073960;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA6C5607404B;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gopIrs2H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D50151F02830;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=csdhcfj1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 264101F01567;
 	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239284;
-	bh=t4dqSDSFbjJKEZFY0SI+4SbJjOFXlr3cteE9J3tmsds=;
+	bh=hKpJkvM+3YW2CduA+Jt1AGQdLpi9SfLhUWnj7bB1DSo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gopIrs2HP2kc1YXerFp7CXCMinZoTGprbNj2F6vZP8SIqosz4CzOezOVRGYLYsMC7
-	 5RV4YjUrRQMWw0m+Wp1MO2Vi0lqj3c61idXTNx0JXgRgcHedQyqVyuumzbjckbUKOe
-	 IZWLwbToLRzl0h0CgI5r5YzLTA9yPFolkulF0+FRBViEKoCAWFKRyBL/Y9Kkpt6+bD
-	 8xGPsVPA3jiHLYRoLGGXI3Ak5GLfgCXrR080JVdf5Ie/JEqBRCRPHb8oEXDvnIBTxx
-	 l4bbqwokwPF/faaxGw45g2u1cFbfMzOUJrTnAX50H37tJOVjd3ePeFVaAydjXYr6mJ
-	 OQvxXjAGjZqbw==
+	b=csdhcfj1snnbQg5lIb3nLsFNTBNbOUJ5KKlxe3PbpWHbEWLWWvFWRTfeHt3xMSPLH
+	 TyNl8om3YmWxGh7srd0qE9DA91F86hpfh2BwPga1nQxQy26qEL2ezd79owgpGT8g63
+	 4t/qfn+ycXD5GYrq8KLKqBabei4g4A1MrpO7NtQULHdEWHiCiwo657tdFu+lDvtws/
+	 uQ1GEyUXBZHk9kIWjsk8ZYQCFK/HHqAcX8MSHcLjxPxIbGqOVp+L1kqHXIYO+XYMEu
+	 RbhwumTLef3LHTPp5SG+9XoRSmGDZddd9NCdd5lyTzq6R9KD21CKuxxxps3sCg0Zsh
+	 M5UyNyHyXZTYw==
 Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, linux-wireless@vger.kernel.org, 
-	Christian Lamparter <chunkeey@googlemail.com>, linux-kernel@vger.kernel.org, 
-	"John W . Linville" <linville@tuxdriver.com>
-Subject: Re: [PATCH] wifi: carl9170: init led_work before registering the hw
-Message-ID: <20261214-bizarre-banana-shrimp-5bfeb7@quoll>
-References: <20261212034336.2877805-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, 
+	Stanislav Yakovlev <stas.yakovlev@gmail.com>, linux-wireless@vger.kernel.org
+Subject: Re: [PATCH] wifi: ipw2200: fix divide error when reading cmd_log
+Message-ID: <20261214-xanthic-spaniel-of-realization-b77526@quoll>
+References: <20261212034222.2876911-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,82 +58,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212034336.2877805-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034222.2876911-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 11:43:34 +0800, Yuanfu Xie wrote:
-> carl9170_register() calls ieee80211_register_hw() (main.c:1986) and only
-> then reaches carl9170_led_register(), which initialises ar->led_work
-> (led.c:168). ar comes from ieee80211_alloc_hw(), so until that line
-> led_work is an all-zero delayed_work.
+On Sat, 12 Dec 2026 11:42:21 +0800, Yuanfu Xie wrote:
+> ipw_pci_probe() creates the ipw sysfs attribute group, which includes
+> the read-only cmd_log file, before ipw_up() allocates the command log:
+> sysfs_create_group() is at drivers/net/wireless/intel/ipw2x00/ipw2200.c
+> :11669 and the allocation in ipw_up() is at :11130.  ipw_priv comes
+> from alloc_libipw() and is zeroed, so from the moment cmd_log appears
+> until the assignment at :11136, priv->cmdlog_len is 0.
 > 
-> The two register writes in carl9170_led_init() (main.c:2000) go through
-> carl9170_exec_cmd(), which waits up to HZ for the command completion and
-> sets -ETIMEDOUT if the device does not answer (usb.c:686-688). Any error
-> there takes the err_unreg label (main.c:2002), and carl9170_unregister()
-> -> carl9170_led_unregister() calls cancel_delayed_work_sync(&ar->led_work)
-> (led.c:161) without any setup check. Cancelling a work that was never
-> initialised hits the timer debug check in __timer_delete() and then
-> WARN_ON(!work->func) in __flush_work() (workqueue.c:4614). The same
-> rollback calls carl9170_cancel_worker() (main.c:2047), which reaches the
-> same uninitialised led_work through its own cancel at main.c:435.
+> cmd_log_show() only checks the pointer at :1330 and then uses
+> priv->cmdlog_len as a divisor at :1332 and :1334.  A read of the file
+> that lands after priv->cmdlog has been stored at :11130 but before
+> priv->cmdlog_len is stored at :11136 takes the modulo by zero: the idivl
+> raises #DE in kernel mode and the reading task is killed by the Oops
+> (the trace below came through sendfile and splice).  This needs the
+> cmdlog module parameter to be non-zero, so the window only exists when
+> the driver is loaded with cmdlog=N, and it is only the span of the two
+> adjacent stores, a few instructions of the probe.  The code is identical
+> in v7.4-rc6 and v7.3.8.
 > 
-> On a 7.3 test kernel, a probe that stops at the LED register writes
-> reports these two traces from that rollback. The first one appears only
-> with CONFIG_DEBUG_OBJECTS_TIMERS:
+> Trace from the driver built from the unmodified v7.3 source on a v7.3
+> kernel with KASAN and lockdep, with a kprobe holding ipw_up() between
+> the two stores for 5 s:
 > 
->  ODEBUG: assert_init not available (active state 0) object: ...
->  WARNING: lib/debugobjects.c:629 at debug_print_object+0xd1/0x120, ...
+>  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
+>  RIP: 0010:cmd_log_show+0x88/0x2b0 [ipw2200]
 >  Call Trace:
 >   <TASK>
->   debug_object_assert_init+0x1c2/0x250
->   __timer_delete+0x6d/0x130
->   try_to_grab_pending+0x48/0x3f0
->   __cancel_work+0x7c/0x1a0
->   cancel_delayed_work_sync+0x19/0xa0
->   carl9170_register+0x4b8/0x6a0 [carl9170]
->   carl9170_usb_firmware_step2+0x133/0x1b0 [carl9170]
->   request_firmware_work_func+0xd7/0x200
->   process_one_work+0x59e/0xd00
+>   dev_attr_show+0x3b/0x90
+>   sysfs_kf_seq_show+0x129/0x1b0
+>   seq_read_iter+0x2a3/0x7d0
+>   copy_splice_read+0x2e5/0x590
+>   splice_direct_to_actor+0x198/0x470
+>   do_splice_direct+0xe8/0x160
+>   do_sendfile+0x5a2/0x670
+>   __x64_sys_sendfile64+0x142/0x160
 >   </TASK>
 > 
->  WARNING: kernel/workqueue.c:4409 at __flush_work+0x6be/0x6e0, ...
->  Call Trace:
->   <TASK>
->   ? __pfx___flush_work+0x10/0x10
->   ? __cancel_work+0x119/0x1a0
->   cancel_delayed_work_sync+0x81/0xa0
->   carl9170_register+0x4b8/0x6a0 [carl9170]
->   carl9170_usb_firmware_step2+0x133/0x1b0 [carl9170]
->   request_firmware_work_func+0xd7/0x200
->   process_one_work+0x59e/0xd00
->   </TASK>
+> The two stores are also published without ordering, so on a weakly
+> ordered kernel a reader can observe the pointer before the length even
+> after both assignments have run.
 > 
-> The second warning is not behind any config option; with panic_on_warn
-> set that probe becomes a panic.
+> Store cmdlog_len before publishing cmdlog, and publish the pointer with
+> smp_store_release() so that a reader which sees it also sees the length.
+> Read the pointer with smp_load_acquire() in cmd_log_show().  The
+> allocation result goes to a local variable first, so a failed
+> allocation still returns -ENOMEM and leaves both fields at their zero
+> values; the failure paths are unchanged.
 > 
-> Initialise led_work in carl9170_alloc(), next to stat_work and tx_janitor,
-> and drop the initialisation from carl9170_led_register(). The work
-> function is a static address and ar exists at allocation time, so there
-> is nothing else to reorder; the failure path in carl9170_led_register()
-> stays correct because led_work is then already initialised.
-> 
-> Fixes: fe8ee9ad80b2 ("carl9170: mac80211 glue and command interface")
-> Cc: stable@vger.kernel.org
+> Fixes: f6c5cb7c6f8a ("Added cmdlog in non-debug systems.")
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/wireless/ath/carl9170/carl9170.h | 1 +
->  drivers/net/wireless/ath/carl9170/led.c      | 7 +++++--
->  drivers/net/wireless/ath/carl9170/main.c     | 3 +++
->  3 files changed, 9 insertions(+), 2 deletions(-)
+>  drivers/net/wireless/intel/ipw2x00/ipw2200.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
 > 
-> Tested on a v7.3 kernel built with KASAN and lockdep, with carl9170
-> built from the unmodified v7.3 sources and bound to an emulated AR9170
-> USB device: the probe failed the LED register writes and the rollback
-> reported the two traces above in 3/3 runs.  With this patch applied
-> the same trigger produced no report in 1/1 run.  The patch applies to
-> master b3b75d4f18c4; checkpatch --strict has no ERROR or WARNING apart
-> from the Signed-off-by line, which the author adds.
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> ipw2200 built from the unmodified v7.3 source and bound to the guest's
+> e1000 PCI device via driver_override, loaded with cmdlog=3000.  A test
+> module held ipw_up() at an instruction offset between the two stores for
+> 5 s; a read of /sys/bus/pci/devices/.../cmd_log in that window produced
+> "Oops: divide error" at cmd_log_show+0x88 (idivl on cmdlog_len == 0) in
+> 3/3 runs, with the reading task killed.  With this patch applied the same
+> run did 500+ reads across the held window with no Oops in 1/1 run.  The
+> modified driver builds with no warnings at default and with W=1;
+> checkpatch --strict is clean.  On master b3b75d4f18c4 the patch applies
+> and checkpatch is clean; the driver was not built for master.
+> 
+> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
