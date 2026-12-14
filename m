@@ -1,113 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797240658;
-	b=b+SbzSiEEN2ic67u1wrThIAb3ov55wkcVnkc2YzcEAccdllk6X2j31UMzyuLJPikhkoo
-	 84LZO/BmYLBsR4HCbcXchyvXS8x6IkrPnmTbk4dqQKRENNFZotvdPu6dSovVpex41hrBq
-	 NqKPGxW8XScvbo7tDv1p/sJ2mIXobELz3nyqjFyUYlq7skQ0fYf7WgLw8cXeVsNN7krRt
-	 OYp7HxgR+IRmZtiV9cWLBy9TIJ8ZO1tbjq0uxoH1SsiOeS+uTnOq9PB75Ev0Xg0mvbReT
-	 OiiRyPjFEWHamS4RBCXOr9zMStaKI5rGSxA78g9x1+tBeyZlu78QhK3/DB23pdPzg5w==
+	t=1797242614;
+	b=R0t0W9D3HEk17U4dep5WPhNwKjP31c4nvvsDqK3ral6k1rC/Q1vKrYEQOzqzALdy8cG0
+	 z6LJEjqVQBixokld9kAhh4uHw48t++wehYL6PEsfHSDXm2vTnqHwGt7UTHV+tG43YFs1Q
+	 hzStmeqPwXAMmdujb8rjM/vSmqW/qh4PlRMxNiTe1dxtxm7HAO8y58ergak+xO7otZfE3
+	 BHFtsnR49xrtkXg4C+qprRT6f2Ziqwx5RRdP4PnncaLov72gEGr5eJ9Tb2AvUzbiaTCZN
+	 p/ZWfS2wmen3H7K+sGCJNTw2ne9y5pHF1DQdJnmSbbUM5OGOxaqO45d1ObPLKz+Z31g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797240658;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Q6+by9dZZjl1apFD/9aern4pAnPahpVsQ7f01S42GQ8=;
-	b=P16PpayuGOtwIon//8MezMgl6pDkM1DZAx5fYr1IfK7sb7+1DCLpCqgfLCHUVIJAl8Rk
-	 htO+MocSN84j/QKr/cVgjzk5+YC7A4l5YV025B3dsSUPFehXZ9CghQuXF5uUD52Uw0ne1
-	 Y8Z3Uk3y2g9e4lDy7vw4steH+rYvNSnJ+kWZmNeJK07yR/IXgVnclGZ2gTRbYOuB2+jRQ
-	 H7LjqpHPCQBVvbJHOA0BUB5ToPq0wfev+CjCvoRpDeD0Wl31L7BOIeLY1T1ZG0TRSb2v5
-	 lgX1UxRsfYbaKzfU6HcGTFUO+RuY9PoDSSt8rNJBRiNlVptS/9xzSbutObeWta+Cf0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242614;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
+	bh=AFSjOwvGJUUgaLVME5/9mcHZtT+QQM7vjdHtsGWjAjI=;
+	b=Vnc8z31TCNWVbivvOJOrmjSs8yg33wRsNiySNjoRJBc6D5vYbE+bLdPPoHigRMs2HIxu
+	 rW/zZYQQGb9GjDQzRF+4hsS6n8/X8D+IEiH7q4oI73pJhMqfb4qbcUbuvkD2MKM2KUUT9
+	 5Zu9VVwsL9DeyyYdCAG/Hm4iI9V3NF9/8xmUcorf81ROq0Jclw+RRMkozgt9UZoP6Vq93
+	 64ICAtvcXS18gZgGJNf02JtCwTF879bTiAJf8qo9XtJr3UR6HsL2aFYKmXgqt+ezDJqcL
+	 I6rd5g06yEQiYT9TLsOemyhe1gWCSviEcCxfrAAlKl3wDePaveznBRr4ycBWKkhlt2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hqSWilhK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hxERR8i2;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=en8X6f4v;
+	arc=none smtp.remote-ip=185.244.194.184
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8734606A31D
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 09:30:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8734606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32FA606A32D
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:03:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C32FA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hqSWilhK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hxERR8i2
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE7VAsF115341
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 09:30:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Q6+by9dZZjl1apFD/9aern4pAnPahpVsQ7f01S42GQ8=; b=hqSWilhK58Vl/4+H
-	LrmSRuH9psfHDcXgrDE2aY0nBA6svzySWNN53vweVqRuykR2XCy6aOWNyO8VOMaS
-	PwrpM8sWVZ49r7+wcbNXStgQORBjhmaidBDdfe9qxzqg6WxRyQjG44CTB6YP4aOz
-	Vr9XM4uusmguNErWbB8J6v+5w6yz/WebMIUU5b3vz49xmmJ+ogm6lDtFu59Iv7uF
-	pU1luKnV3B3OZ9OXcJYjMJBBEcuaYFCQSegHufBL7SFoQeQsy2B4+EjGbgjgzvF4
-	ySS+ifqDOo4vejbOmNdJ+91kKV7ZDSIIMGxicK6dyPD8aJikYscV8UpbHwgZ1Q9G
-	n8cQOQ==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vshh7j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 09:30:56 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8df6e0c8d9bso1811523b3a.2
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 01:30:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797240656; x=1797845456; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q6+by9dZZjl1apFD/9aern4pAnPahpVsQ7f01S42GQ8=;
-        b=hxERR8i2/nOlECvVzO5N8cBTbiAdGqXaYAxuMG0w5nhD/iDp1rJ19Y4oAJSqhGsLHY
-         xV/8cmTBxMqsxGCxYvu9WqypHwLJCSu3JWErscAq+V31U7UrN/wq5ntqmO4CeSSnur50
-         Dg/MTuTytEscZP2P48FF1wZMwYafjVeRLRjSV+ktQ3ZcRV/Xe7rDroghWW1zfu+Y7Z70
-         rWlaP/LqlUXa4mzzXDQK2iHNQt2Gu+z58ijMZr8DBfk96ONl8if30JPaHWK8OkLFcQvl
-         MkwVjhf5y6/mOmJUCUvEGKVHnMqQzZgKL4y2TTiPBQCOxsNbhaf1QUbc+SUMlfp3x6y4
-         oZzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797240656; x=1797845456;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q6+by9dZZjl1apFD/9aern4pAnPahpVsQ7f01S42GQ8=;
-        b=bdoHqr1JaVLF0oxrV86z2cBpk6ssFsTpLHKnJrtPbXJPyfy9pCsnt6w8FWJNle8PyT
-         kwuPlK+ehgLFJX4zI1tKajDzjcGGU9vMylbfGspXrh+TDsLQhFrMFBQwJQh1Vr8iRBXO
-         MQklGGH7yR6my9ISVy/h3G/J1oXrcLtY/OnqqES0VUoJkM+o5aT5PEfIlbRlgLI9Nx93
-         DPzsREkqkv44AekPNduKWw4LNJVefo5GESs8x4Ohub8xh2RGfJQ2OLdFV7F/0xfjhD70
-         54Jyd7CSsIl5ksnLb6Z//PRdtH5SS+rEUL8ZUxB/B+7ea96IZxGuBmQLW+d63moBZ2C3
-         7FOw==
-X-Forwarded-Encrypted: i=1; AL+hErH77e2EHPMogy2rHaCsJO0W9rRyHG+KsEplH+I8UK3ySwnz2qENkFFM+Cc9Qzgv5WtZ3CnP9V7tbNUd5sCrMQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfU+IqAFtvrqsKc6SDY5S4eISvXJfBniV6bCMfBTX2jYxv2suY
-	ZYnGdkGBeNWDW3m92p/Sdmmos/aMM5ny/IfFW0lGH7q/oqYRHBBuJj03fcuBIuhVKpx+Lc8NOj0
-	wiwjY1LDdmh6t3S39Gl39I56T2Tcz1+vFp9wc1ylp++jYibjHTaHcerHpP7MASXk14eIsbMIsOo
-	W3YQ==
-X-Gm-Gg: AZFdTZeTSU4P1GioDywt/4Kx56Mf8tDqciKVeUEm2gJ4oVFFzn+8b5wBOPuKdxIXesk
-	4FtfNB0Ax2I5Qgi8i5yovJlAGw8RDah7ceft6wZPwsWa6e8ubaZwPclOo5SPQBsc9NeNcXEPPqr
-	nUIXzNjsJMC0LGSaDzc45LYgrHmKV4aScjUYrbACL9t6JM7mhLoFkgOe8JvZDuNWycNoWJsr2wv
-	DHCn35qvBPIai/uoQpYRZjOOMhK8+8yo42kp13TJhsi3tuhr1Ghg/QY2fFcCZZDJYPKoKRc4U9g
-	cE3oBA03v96mMw5vsYrZeTmw0MFiy16m0aTkYW5P4AtiXHD4PLCuFMwEu56sHlqpmxIC4vvEi/m
-	vMPMoLdaPYfVShj0I0GfoaJjaQDh7UGRblOfpIDtQM6ZnqmiNrghkz91HyTW0CwJTtBdzyhXKiA
-	58Pg==
-X-Received: by 2002:a05:6a00:4615:b0:8e0:3da7:811c with SMTP id d2e1a72fcca58-8e9ea4c8b31mr4024143b3a.11.1797240655585;
-        Mon, 14 Dec 2026 01:30:55 -0800 (PST)
-X-Received: by 2002:a05:6a00:4615:b0:8e0:3da7:811c with SMTP id d2e1a72fcca58-8e9ea4c8b31mr4024117b3a.11.1797240655060;
-        Mon, 14 Dec 2026 01:30:55 -0800 (PST)
-Received: from [10.152.196.198] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea448b2ec5sm3056695b3a.17.2026.12.14.01.30.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 01:30:54 -0800 (PST)
-Message-ID: <bc88616a-046a-4d68-969d-8472c83111b4@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 15:00:51 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=en8X6f4v
+Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jnwjn0xyqz9Bt0;
+	Mon, 14 Dec 2026 11:03:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797242605;
+	bh=vTq6kerd77ykCgmlOKu2WH1yv2k/RqPvvYjOtf6INe8=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=en8X6f4vpixUo0I5bW6TbjGg2UUUWPyOl/phw2JXNbKPlSO6GUD/cKyiYXwoU42u7
+	 ni8x8r+JrTcT81xh3clMg1euMpxbYggUnTiB9zoXFsZoV4UYom6P6Iwq6ig3NFzD98
+	 DNYgPcjxSyC1oVCHm4zCu+pKZjRerigOJrHnmWxcF99MzOuiF85s+yWIKjM2Qb5Cyt
+	 E6S4TjnZZR2Myri91KSV6+SthOMA81tGEXguYZZ1FQdSeIRTUMwutvmd0JkKGKKK6S
+	 VaYirs+2vRz4NJb/Pt1Wvu8k2ZqyCXAtq6iYXx+IiS+CUY2BNb3S4b72wPU1pSkEcl
+	 puDclmIxXu11Q==
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jnwjn0Cn7z80k8;
+	Mon, 14 Dec 2026 11:03:25 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jnwjk66N1z8v55;
+	Mon, 14 Dec 2026 11:03:22 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 30EC65F8B0;
+	Mon, 14 Dec 2026 11:02:36 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <221b48cb-813b-4deb-8f37-e4d59f31ac25@leemhuis.info>
+Date: Mon, 14 Dec 2026 11:02:26 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -118,105 +79,182 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] wifi: ath12k: fix QCN9274 single-band radios ep_count
-To: greearb@candelatech.com, linux-wireless@vger.kernel.org
-Cc: ath12k@lists.infradead.org, Prashant Gupta <pgupta@hindutool.com>
-References: <20261206221724.2333229-1-greearb@candelatech.com>
-Content-Language: en-US
-From: Raj Kumar Bhagat <raj.bhagat@oss.qualcomm.com>
-In-Reply-To: <20261206221724.2333229-1-greearb@candelatech.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [BUG] wifi: mac80211: monitor only receives on stale station
+ channel
+To: Filips R <frfilips@gmail.com>, johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org, nbd@nbd.name
+References: 
+ <CALe-fqjXwDwDmP4aq2WU3wktyOup4bCrj=hiZqDnV9OdmWnddQ@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <CALe-fqjXwDwDmP4aq2WU3wktyOup4bCrj=hiZqDnV9OdmWnddQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX0LHHaE7BJTS0
- 2kyuUBLYKmheMwqgk9+8P+0i55ZPhDerSCpxg5L2lZuraFQFubDr63jvHXcpyWhKDM4O1Ut96DM
- q7kf5SYvV1KuonAE8TFECZai2ZW7FkM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAzNyBTYWx0ZWRfX9BRmxap1eIt/
- 1Fm5x4aDhuSVathmhjsLLd3JUtfr0J7QrOVhUpkDaJ5Q4yYIbusUAa90YDecQ/+Tnb2ddd3BUTH
- 6xZb6QDsl1qWYY+H5+gLlfDMoumsdekALzGoTlkANNX9dHG9kEupWumU0vjlIIbXHYpzmPr0gAI
- bi5AAKXsaOeEF6Jb5eFRvS+mcPmdavmhg3eN2A/oCRecRw83P2GyfQRoHvXYF6pjhwBDq7saDJl
- 4CoG/zxT84xx+SHRegumwrxImJLfgYO+2Nx13qhmQ0gkKgcm92rs8OfSjK+LNbGd6JlaIz1GqUK
- XVhJ/FRyN4JaMXI8wMXQi4LqEQP+/KSqDvMn8d+MbTaY2ynRrO2S9DwbvAD3vkUMkAOa/CBrlI2
- NWn1j3GkoD8kcrE8TmXTab+eO3QXCOHtBMWnInFJyhLAbZkH6/b+xcoMObTeZ2eNU0pec5fSpIZ
- 1JLRS6jipjes6Fk25gA==
-X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1fb750 cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=uYVGJH5IAAAA:8 a=wOsz9bTxAAAA:8 a=HQMb_XyybqLBemiNKPAA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22 a=ZkEWZNUrOYKkpCLSUeX7:22 a=ilsSsJWkNhWPqEnvUjJP:22
-X-Proofpoint-ORIG-GUID: iXqbeLbgldeQYAkSgSrjShQiwOBpf9dn
-X-Proofpoint-GUID: iXqbeLbgldeQYAkSgSrjShQiwOBpf9dn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 spamscore=0 clxscore=1011 malwarescore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140037
+X-PPP-Message-ID: <179724255645.2639487.2772193783121636563@mxe9fb.netcup.net>
+X-NC-CID: r51i8fVAI2QbobQiKJhBEUHqFgit8yR7LrBeGDIf9HvqLvap7TE=
 
-On 07-12-2026 03:47, greearb@candelatech.com wrote:
-> From: Ben Greear <greearb@candelatech.com>
+On 12/13/26 14:40, Filips R wrote:
 > 
-> QCN9274 single-band radios (such as Compex WLTE7000E2/5/6)
-> have only a single endpoint, and radio instance will fail
-> to load if it tries and fails to load the additional endpoints.
-
-We have the single-band QCN9274, we see the below error log, but no
-boot-up failure. The device (with one endpoint) works as expected.
-
-If you also see the err0or log and device works after that, update the
-commit message accordingly.
-
-[   45.618584] ath12k_wifi7_pci 0003:01:00.0: HTC Service WMI MAC1 
-connect request failed: 0x1)
-[   45.618625] ath12k_wifi7_pci 0003:01:00.0: failed to connect to WMI 
-CONTROL service status: -71
-
-
+> After an interface has been used as a station, switching it to monitor
+> mode makes it receive only on the channel it was last associated on.
+> On every other channel rx_packets stays at 0, even though the driver
+> delivers frames. A new monitor interface on the same phy receives fine.
+> Reloading the driver also fixes it because the netdev is recreated.
+> I don't know if enabling monitor mode on previously STA-mode interface
+> is the idiomatic way (rather than creating a new iface) to use the API,
+> but either way I think this is a bug, as the behavior is very confusing.
 > 
-> Limit to single endpoint in this case.
+> I first hit this on an RTL8852BE (rtw89) with 6.18.62, but I remember
+> seeing it on different machines with intel be200 as well. It reproduces
+> with mac80211_hwsim on 6.18.62 and on current mainline (09a36f3815fa,
+> 7.4-rc6), which already includes 6d8a03e39262 ("wifi: mac80211: keep
+> the monitor chanreq empty without a channel").
+
+Not my area of expertise (so take this with a grain of salt, as this
+might be misleading), but FWIW; two more fixes that reference the
+culprit you mentioned have been submitted recently:
+https://lore.kernel.org/all/?q=f92e0cf19*
+
+Have you looked closer at them or even tested those to seem if they
+might address your problem?
+
+Ciao, Thorsten
+
+> Analysis
+> --------
 > 
-> Tested-on: Compex WLTE7000E2/5/6 with QCN9274 chipset, x86-64
-
-The correct format for Tested-on tag is:
-<device> <hw version> <BUS> <FW version used>
-
-Example,
-QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-
-> Signed-off-by: Prashant Gupta <pgupta@hindutool.com>
-> Signed-off-by: Ben Greear <greearb@candelatech.com>
-> ---
->   drivers/net/wireless/ath/ath12k/htc.c | 7 +++++++
->   1 file changed, 7 insertions(+)
+> ieee80211_rx_monitor() skips a monitor sdata whose
+> bss_conf.chanreq.oper.chan does not match the frame frequency:
 > 
-> NOTE:  Prashant did the hard work on this.
-> I do not have any non pcie based qca wifi-7 radios to test on.
+> chandef = &sdata->vif.bss_conf.chanreq.oper;
+> if (chandef->chan &&
+>    chandef->chan->center_freq != status->freq)
+> continue;
 > 
-> diff --git a/drivers/net/wireless/ath/ath12k/htc.c b/drivers/net/wireless/ath/ath12k/htc.c
-> index a9241d290534..e57c1d181382 100644
-> --- a/drivers/net/wireless/ath/ath12k/htc.c
-> +++ b/drivers/net/wireless/ath/ath12k/htc.c
-> @@ -775,6 +775,13 @@ int ath12k_htc_init(struct ath12k_base *ab)
->   		break;
->   	default:
->   		htc->wmi_ep_count = ab->hw_params->max_radios;
-> +		/* QCN9274 single-band radios need to cap to
-> +		 * the fw reported count.
-> +		 */
-> +		if (ab->qmi.num_radios != U8_MAX &&
-> +		    ab->qmi.num_radios >= 1 &&
-> +		    ab->qmi.num_radios < htc->wmi_ep_count)
-> +			htc->wmi_ep_count = ab->qmi.num_radios;
-
-Do we need the last condition check?
-First two condition looks sufficient to me:
-if (ab->qmi.num_radios != U8_MAX &&
-     ab->qmi.num_radios > 0)
-
-
--- 
-Raj Bhagat
+> This filter was added in f92e0cf19ae0 ("wifi: mac80211: filter on
+> monitor interfaces based on configured channel"). The commit message
+> assumes that the field is only set on drivers with NO_VIRTUAL_MONITOR.
+> 
+> However, bss_conf.chanreq keeps the station channel when the interface
+> type changes from managed to monitor. ieee80211_setup_sdata() clears
+> sdata->u and deflink.u but not bss_conf.chanreq, and releasing the
+> channel context does not clear it either. On drivers without
+> NO_VIRTUAL_MONITOR, ieee80211_set_monitor_channel() only updates
+> local->monitor_sdata and local->monitor_chanreq, so the user's monitor
+> sdata keeps the stale channel and the filter drops everything else.
+> 
+> On rtw89 I confirmed with a kprobe on ieee80211_rx_list that the driver
+> passes frames with the correct status->freq while the monitor netdev
+> counts nothing.
+> 
+> 6d8a03e39262 clears chanreq when an ACTIVE or NO_VIRTUAL_MONITOR monitor
+> is stopped and when set_monitor_channel fails, but not on the managed
+> to monitor path above.
+> 
+> ieee80211_reconfig_monitors() (884b6cb34648) also acts on monitors with
+> a set chanreq and no chanctx, so I think it could try to use the stale
+> channel on resume. I have not tested this.
+> 
+> Possible fixes (untested, only as pointers): clear bss_conf.chanreq on
+> interface type change, and/or only apply the RX filter when the monitor
+> sdata actually holds a chanctx. I don't have NO_VIRTUAL_MONITOR hardware
+> to test either approach, so I'm not sending a patch.
+> 
+> Reproducer
+> ----------
+> 
+> Needs mac80211_hwsim, hostapd and iw; run as root. Radios 0 and 1 run
+> open APs on channels 1 and 6. Radio 2 monitors, connects as a station
+> on channel 1, goes back to monitor and is compared to a fresh monitor
+> interface.
+> 
+> Output on 7.4.0-rc6+ (frames counted over 2 seconds per channel):
+> 
+>   before association:  wlan2 ch1=19 ch6=20
+>   station: Connected to 02:00:00:00:00:00 (on wlan2) SSID: hwsim-ch1
+> freq: 2412.0
+>   after association:   wlan2 ch1=19 ch6=0
+>   fresh monitor iface: hwsimmon ch1=20 ch6=19
+>   same radio again:    wlan2 ch6=0
+> 
+> Script:
+> 
+> #!/bin/bash
+> set -u
+> WORK=$(mktemp -d)
+> trap 'pkill -F $WORK/ap0.pid; pkill -F $WORK/ap1.pid; sleep 0.5; rmmod
+> mac80211_hwsim; rm -rf $WORK' EXIT
+> 
+> modprobe mac80211_hwsim radios=3 || exit 1
+> sleep 1
+> ifs=()
+> for n in /sys/class/net/*; do
+>     [ "$(basename "$(readlink -f $n/device/driver 2>/dev/null)")" =
+> mac80211_hwsim ] && ifs+=("$(basename $n)")
+> done
+> [ ${#ifs[@]} -eq 3 ] || { echo "expected 3 hwsim interfaces, got:
+> ${ifs[*]}"; exit 1; }
+> AP0=${ifs[0]} AP1=${ifs[1]} IF=${ifs[2]}
+> PHY=$(cat /sys/class/net/$IF/phy80211/name)
+> 
+> ap() { # iface ssid channel
+>     printf 'interface=%s\nssid=%s\nchannel=%s\nhw_mode=g\nbeacon_int=100\n'
+> $1 $2 $3 > $WORK/$1.conf
+>     hostapd -B -P $WORK/$4.pid $WORK/$1.conf > $WORK/$4.log || { cat
+> $WORK/$4.log; exit 1; }
+> }
+> ap $AP0 hwsim-ch1 1 ap0
+> ap $AP1 hwsim-ch6 6 ap1
+> sleep 2
+> 
+> rx() { cat /sys/class/net/$1/statistics/rx_packets; }
+> count() { # iface chan
+>     iw dev $1 set channel $2
+>     local a; a=$(rx $1); sleep 2; echo $(($(rx $1) - a))
+> }
+> mon() {
+>     ip link set $IF down
+>     iw dev $IF set type monitor
+>     ip link set $IF up
+> }
+> 
+> echo "kernel $(uname -r), test iface $IF ($PHY)"
+> mon
+> echo "before association:  $IF ch1=$(count $IF 1) ch6=$(count $IF 6)"
+> 
+> ip link set $IF down
+> iw dev $IF set type managed
+> ip link set $IF up
+> for try in 1 2 3; do
+>     iw dev $IF connect hwsim-ch1 2412
+>     for t in $(seq 1 40); do iw dev $IF link | grep -q Connected &&
+> break 2; sleep 0.25; done
+> done
+> echo "station: $(iw dev $IF link | grep -E 'Connected|SSID|freq' | tr
+> -s '\t\n' ' ')"
+> iw dev $IF disconnect
+> mon
+> echo "after association:   $IF ch1=$(count $IF 1) ch6=$(count $IF 6)"
+> 
+> iw phy $PHY interface add hwsimmon type monitor
+> ip link set hwsimmon up
+> echo "fresh monitor iface: hwsimmon ch1=$(count hwsimmon 1)
+> ch6=$(count hwsimmon 6)"
+> echo "same radio again:    $IF ch6=$(count $IF 6)"
+> iw dev hwsimmon del
+> 
+> 
+> Workaround: use a separately created monitor interface
+> (iw phy <phy> interface add mon0 type monitor) instead of changing the
+> type of an interface that was used as a station.
+> 
+> This is a regression from f92e0cf19ae0 (v6.13). With the reproducer
+> in qemu, its parent 342afe693ee7 receives ch6=19 after
+> association, and f92e0cf19ae0 itself gives ch6=0.
+> 
+> #regzbot introduced: f92e0cf19ae0
+> 
+> Best regards,
+> Filips
 
