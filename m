@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797285441;
-	b=m9sGMnWUpeJg5mhHGNWL3/HuHc7TLJmI1zmvxLlAdQ45TqhqtO+tml08qQAJ20L2uywk
-	 /qQd7t/gyAUpSUEz1JdH1YqrhPXoag7+EdCjFGKbZEuMkvxFnW0WQEJpu81ju4hPUFLs1
-	 +nLYQ2fmTZbAx/DD2D1cigklY1wEcQ9Ej2JIwQ/MFo6C/X46wxpq3HXvImYscnYqIJxZh
-	 AQORGuo/sDJ6htsQ3m9iCledaQpNjNKEEXs61qKQ7TwOHjfuVGhJpRVUGIOIOt4PjdK0e
-	 35H0pRiXkg+YOR9D8Du36LzEBRLKK7vGuFgDpnKVyZ75kYJEdHvet4/cGLkxQwRrnLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797285441;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=SsaAIdV23SpR3C2QSH4e2gAUVyBbU2XvLkFmD/kpOAg=;
-	b=ceYa3+0W+lhYrdyw0vqgjSjWp+VbI0fZ6WZloWuhkF3Gi6cTiWu9JTuTFuQMqZ5h2rLO
-	 wuv/wu8tWUuzo0ZUAC4/hU7Cw0+WhUIfrOmxuHvwpdQ/+ZZuNDIxFFtfxTjoSWZVOm3zh
-	 pwJEs3TMzc6A+aZ9bFPoaZfLjQHjFNK4zTgQLujsBoJ9nCDZDfixoM/ZLYfvS5CGfPO6O
-	 y1aPxY93ScaFXPM5URFXaLsZC75f1EWifTuKpFxJa7iftSkurASMeWmua0kqUuNar/BCV
-	 UF+SYdFeCdkbL1zOI8bVOwRQfaU9Cj7j+98je+6/ulqUj/5yTAFMZxIF95zmBUCydKQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="SI/7ggno";
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797286290;
+	b=Qj0CVrAblSRRB2STkROlavN+WPrpR4vJS/IXC3H0Lc1Q0vUkqkeh+e75m+qIKHO69D3y
+	 ips5n1ZCnFkbycIDJ8l1cG+cXnQ2qY5/8ub2agloGJgXRwxBncnO2WXBJopSeyQkpOzEs
+	 7DWfPHwVf61jmY9EIcxBIO/IIpdU6F8vnHqsZRcH/91TgceTnmf7UYGXw2gGS49dKPHqH
+	 cCxAasyrjEdRM4OIWhRYx5Uv5rsXPKGb+sHY/6CI9ArnU9dXjuErXNFZbsilFtB5xxv4S
+	 TPyLqV1K3pc07l/VF74iFGhS31Fdwxf9nkC5waVNXedS0qV05ZPlYq3QxyPV5k0w4Qg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797286290;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sYTI3HUEf4n45/dol3xFZ8f34LLcFg0aTJnqPrATk1Q=;
+	b=Y6DUmLhiUy3xfPhjh/shtVnE1Y+MCcAbm5XPS5FGd1jPm1EwDk1A5i1vCymiguq0iQq4
+	 nftUSyGSo8dGlI4JFYxh2SVdrLHrtClaH4pM10eaigq15HhsfNsGQGx6thWqprYdbT3Jd
+	 aC4wkygoxgAYCAsRFcQA8UFOeruwdxIbqyPJ2ndyNmKZLp87PjtDZoOqkCe5Zb2Eik/fX
+	 07uu51tTVGk/t7akrUYOxrnUFK3VjbQu2uiCxACcEPw3w1cashOuMbaMnKM7tXc7MB/80
+	 zo1SawCebWA4Ui8/0PyBvxhCFcQbiR44T6EXjrrxbaUgQn/Cw6w5LIymIxk8PPoOgqg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Spkqj8G5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF8C606A31D;
+	Mon, 14 Dec 2026 22:11:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Spkqj8G5
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797286290;
+	b=hOtVy49aRMruiFEvzoTHoip1dbi2ZAcb8xa4wnecko7ApJ7AwztvakTnDvj6n+iGCd+I
+	 p+LRoTpUQd4c40vLhz1bvL8FdYX6MohKTYCFOvWS+c1NbShWZX8En/L/1W8lCHHZ6ibsO
+	 smYRziAXVN5jUMFYvBMTmz6t97XOZj/qPxJCJ3x3P9ngxm4j99aL799tHNohlaOZAYgu5
+	 QFp7X8uQewY20432+K+XR+ECpvcahRejMonKbGFP2mCoMU6BYcGUQjlj69B4Xs7E4W6Oi
+	 hH9JmUqooH8pLUBygWgkaI4Gwtc3J6l1O5NQmS6prbcBcTAeWyhMCrYwdUw4LOmaJcA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797286290;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=sYTI3HUEf4n45/dol3xFZ8f34LLcFg0aTJnqPrATk1Q=;
+	b=y2qp9EMZQBZm33kSrAr1QF4GYCEvAmhqHjOpAq4WNEc43U6OLSHVQIcsJaMHUFcw6TjZ
+	 /+jktP+B/vHcUiexIcK3PEOhyX6a40C2hpVSc4bdX/onLhjH7STH4+x9OB25EzJNy1t3c
+	 i+KbiFJckH8kZI9yn3aWZ0HmpNOO3EDisNvsGR8uwIYC/nsrohjxXdkOUE36s7wQwqcq/
+	 BMM1YKAbQC8rxFACzORunQCFzlZQSlhmu88CWf0qmDVRUs7GUTxzCKlCybCUmb9fsOOI/
+	 YtwcLfTM8I6BEsXi7OqN1o97JLpe2KBtsIWMaJK4y++pvgnnsWCRQVDkI6GRwOhc8Jw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AD2606A31D
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 21:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25AD2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SI/7ggno
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f3d5b8so94955c88.0
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 13:57:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797285440; x=1797890240; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SsaAIdV23SpR3C2QSH4e2gAUVyBbU2XvLkFmD/kpOAg=;
-        b=SI/7ggno7S6A/EueuQSQG/gsamU8EX86KB4dvJrbOFTTkU116+eEIvE/k8UmfcDvSY
-         kw3L+XTfzJCCFMAK1AEtAhhXBW+/gLEDgZfwYPSI6ssh6pXsr547AogG/hxbizOgYlbM
-         8GbFbvBnYqQVTW0GH01tq0lrp8y9BWI5ELfd515rFEzH4N7y81P7P7CcEBFdLv4syscQ
-         VzTf5Jt3oXdoOfRB5UHI/T6FukkhTxb4MwD2aQEyZ6S39rvbuNehiFj7fspszFjZhhiJ
-         Zw/ExTlP5LRw5RPo1r9jeVZn0pxrBmG6A70mRq2ldDOezqqqs4GWiRhv37x4fqDLfU13
-         zFcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797285440; x=1797890240;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SsaAIdV23SpR3C2QSH4e2gAUVyBbU2XvLkFmD/kpOAg=;
-        b=a+9Sa1gAro6k0t9+UvaDBspMDyZYDBXHsu/xe00ogFkoLLOs71KvpE2JQD5iD/7KOh
-         Wx6XWSrHqe5z1p/mcBFXjYdezmmZPhA/LkcZJJFZU+bXQKNJIYRZUz0fuNPz7CeDD51Z
-         q90Ma1/SnY3ZTLUbNIsHNszrmySW7Sf1XZYMAt8grs2b7dSjUl6+9mnSJYBces6ZTlKH
-         qUvWNajbeSZ4XpfJDrbjdUpUjC2Csldj9JnwCQ3cRqlDStqwO5Ba0LEvsarAAEZagffu
-         huh0QrTYOjX06MU8roMcCrErZhpld8caQDfuPzDYJnWb7xKjYWba6xTL0VUXDOYpcZwS
-         Fskw==
-X-Gm-Message-State: APuU4Z9HpN0YufsN94QQKgZfGoFuFi5ft5aAzU409wg8TEdpRJQW5r/8
-	9LxGpkNxYfJ71X0kDM8B1J067EqrRJQ8Oc97PlK2rzXK8HkC8224fAIy
-X-Gm-Gg: AZFdTZdDwAudH7aCF/85cp2EpUpuJXEXnPcQSWbUmmf2CyuwcuTOIaQ+rY1HTk80m/C
-	+OihfYVG+npmq9UnA3FaHkl15FVsVzkHPBufDWjqcTz8EpH/J8aJKiJ9qEAG+BURlmUnTkLzvuo
-	1qORAUDczbIpFQANs42+eYZk6Kqy96xJipXfPMuofhLx8p8P9ME7UAFEJHmFdysxtXnkiC9hzXU
-	l7XQlx6ZU3xDoFuOxlmrUoDo9s0HUBhUagdzM2RHp0B+v3wBB4aRIh4rwTrDGvOVWwwNIGfN3oK
-	sicZLLjZgBgEDlMtFBrdON2WoaK9Af2ZV1+Ub1imIyAvuOUW7ewjNg2Ky8I/9pTODdHrDO9Q5BY
-	BjbevZJ3qiT/KNdjgntyCsMFYoVvWfsroBl7Sh9z3nCkBNuzerYNZUqrz/GklpMJeiSFGBuwUal
-	A7eCYV778PlwwWCGu6zW/+cnaj54xdURdXXzE5JzkLW18QluTD/EM8Dw1DSa32hNxWTBn74wFll
-	Oexvc27a8oDE0H7ncOg90LMHLIEaQDVYXOU1hrnKGTleP5Og3W5HfPjkeni0YQXqKoKlZHJ4rT0
-	2rjEc71/j4fLQ2+h2CyBHHrGImeHt72nICfoZ5WsfQ44idXKCHbTZ8mjTrcXbLUuDA0N6q5j8/+
-	mwzr9TwzJ8TI=
-X-Received: by 2002:a05:7022:b14f:10b0:1b3:8814:8383 with SMTP id a92af1059eb24-1b621b0e99fmr6278375c88.9.1797285440246;
-        Mon, 14 Dec 2026 13:57:20 -0800 (PST)
-Received: from anbernal-thinkpadp1gen7.redhat.corp ([144.121.20.162])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7755ce247sm7431620c88.12.2026.12.14.13.57.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 13:57:19 -0800 (PST)
-From: Andrew Bernal <andrewlbernal@gmail.com>
-To: johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org,
-	nbd@nbd.name,
-	Andrew Bernal <andrewlbernal@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH wireless] wifi: mac80211: fix data frame check for RX throughput LED trigger
-Date: Mon, 14 Dec 2026 16:56:42 -0500
-Message-ID: <20261214215642.3945477-1-andrewlbernal@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id B1B9C1F01564;
+	Mon, 14 Dec 2026 22:11:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797286290;
+	bh=sYTI3HUEf4n45/dol3xFZ8f34LLcFg0aTJnqPrATk1Q=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Spkqj8G5i6R7XpWMsXOiF2p4PKO4lpJZT/cniPIZ+QrOfhdO8tJFEM7B2hVK9TFfC
+	 SHwOM+STYEojt+mYAFz50LwP+P/llqACzKCPbQFor8mbq+o3wIcCf+4sCBWe8qPvcR
+	 3pHncGIRXQVlHTWxOLgriJxsA/gODLOAOZPSVRgD/bA/n2oRKntqx7b/ytGBvQ6BtL
+	 G7p25dPTL+RhUwqs8t9xkToXVdsANAL3mlf04e9Hu+pKgNDG4k6em+0xPs67iJE30m
+	 MJFeIVE6taO+FmDi4FdcHdDTh4PNkPynpKmIreRm5Y48TkZysAC7gybPjFj8w67Ot2
+	 jrO0jtt3pVPTA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0F13E53D6B;
+	Mon, 14 Dec 2026 22:11:29 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Mon, 14 Dec 2026 16:11:29 -0600
+Subject: [PATCH ath-next] wifi: ath12k: stop every AP vdev before a channel
+ switch starts them
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -95,57 +83,214 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-ath12k-csa-stop-ap-vdevs-v1-1-d33eeffc1eba@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAJBpIGsC/yXMQQrCMBCF4auUWTtgYoziVaSLNJnaUUhDJoZC6
+ d2b6vLn8b4VhDKTwKNbIVNl4Tm2UKcO/OTii5BDa9BnbZVWBgeDrkxKf9CLQylzQpewBqqCNN7
+ s3XpzvYQATUiZRl5++hPaCyMtBfr/It/hTb4cOGzbDsfkY+2JAAAA
+X-Change-ID: 20261214-b4-ath12k-csa-stop-ap-vdevs-ef7686c453dd
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Aditya Kumar Singh <aditya.kumar.singh@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797286288; l=7541;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=Ycbw35GVNd87LkFmjhuyb/chvNELSqnNZIs9zK5sAFM=;
+ b=bUJxSafO0tjGNMh/pExpXB/BcjMltthPJbyfxhhnq1pufoHd349VModeSxwGvnz0DXKbHP4dW
+ yuiNKKtbpUFCASfp29tp+NTrQfJiCRnFiFRDbGRoJNkATbiWa6oyn8y
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Since commit 30f6cf96912b ("mac80211: fix throughput LED trigger"),
-ieee80211_rx_list() takes the 802.11 header pointer from skb->data
-before calling ieee80211_rx_monitor(). This is wrong: drivers may
-prepend radiotap data to the skb (e.g. RX_FLAG_RADIOTAP_HE in mt76),
-and ieee80211_rx_monitor() pulls that data off and may reallocate the
-skb head via pskb_may_pull(). As a result, hdr can point at the
-radiotap header instead of the 802.11 MAC header, or become a
-dangling pointer (use-after-free).
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-With mt76 (e.g. mt7915, mt7921), every HE frame received without
-decap offload has radiotap data in front of the 802.11 header, and
-its first 16 bits always have bit 0x0040 set (the "DCM known" flag
-of ieee80211_radiotap_he.data1, or of ieee80211_radiotap_he_mu.flags1
-for MU PPDUs). ieee80211_is_data_present() requires that bit to be
-clear, so these frames are never added to rx_bytes and the throughput
-LED trigger under-reports RX traffic.
+On a channel switch, ath12k_mac_update_vif_chan() restarts each vdev
+that is up on the new channel (WMI_VDEV_RESTART_REQUEST). With several
+AP vdevs on one QCN9274 radio, the firmware sends no beacon on any of
+them after the switch. Every restart and vdev up succeeds, but the
+beacon counters in fw_stats/beacon_stats stop after the countdown
+beacons and stay there until the radio is stopped and started. Probe
+responses still go out. A radio with a single AP vdev switches fine.
 
-Fetch the 802.11 header pointer from skb->data only after
-ieee80211_rx_monitor() completes, restoring the pre-30f6cf96912b
-ordering.
+Seen with four AP vdevs (no MBSSID) on 2.4 GHz, moved from channel 11
+to 6 by hostapd: after the ten countdown beacons, vdev 0 only counts
+beacon failures and the others make no attempt. In the WMI trace, the
+switch count event for four vdevs is followed by the four restarts,
+with a second switch count event for the three vdevs not restarted yet
+right after the first restart, then the templates and vdev up for all
+four, with no error. Bringing each vdev up right after its own
+restart, instead of after CSA finalize as
+commit 6917e268c433 ("wifi: ath12k: Defer vdev bring-up until CSA
+finalize to avoid stale beacon") does, makes no difference, nor does a
+beacon update.
 
-Fixes: 30f6cf96912b ("mac80211: fix throughput LED trigger")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrew Bernal <andrewlbernal@gmail.com>
+Take every AP vdev that is up down and stop it before any of them
+starts on the new channel, as a fresh start of the radio does. Then
+start them instead of restarting them, and set the HE and EHT
+beamforming modes again, as enabling the beacon does after the first
+start. A vdev that cannot be stopped is restarted as before. MLD links
+keep the restart, as this was not tested with MLO.
+
+With this, on 2.4 GHz (11 to 6 and back, twice) and on 5 GHz (36 to
+149 and back, 40 MHz), all four vdevs kept sending about 98 beacons in
+10 seconds after every switch, a station associated to one of them
+followed each switch and stayed associated, and the second switch
+count event is gone. On 2.4 GHz the four downs and stops take about
+7 ms and the four starts and ups about 125 ms.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- net/mac80211/rx.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Seen on an access point with an IPQ9574 and three QCN9274 radios
+running OpenWrt with Linux 6.18 and ath12k from backports 7.2, which
+has 6917e268c433. On ath-next this is compile-tested only (x86_64,
+W=1).
 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index f8cfd04c0c6c..979930ebe883 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -5645,7 +5645,6 @@ void ieee80211_rx_list(struct ieee80211_hw *hw,
- 	struct ieee80211_rate *rate = NULL;
- 	struct ieee80211_supported_band *sband;
- 	struct ieee80211_rx_status *status = IEEE80211_SKB_RXCB(skb);
--	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+The radios ran four AP vdevs on 2.4 GHz, four on 5 GHz (no MBSSID) and
+one on 6 GHz. After a channel switch made by the access point's
+channel planner, the 2.4 and 5 GHz radios sent no beacons on any of
+their vdevs, while the 6 GHz radio kept beaconing. The test switches
+were made with hostapd's switch_chan, count 10, and read with the
+fw_stats beacon counters every 10 seconds and a WMI trace (debug_mask
+0x12).
+
+With the unchanged driver (the planner's switch) and with a form that
+brought each vdev up right after its own restart (switch_chan from 11
+to 6), the beacons stopped at the switch on all four vdevs. A down and
+up of the radio brought them back.
+
+With the down and stop of every AP vdev first, in an earlier form
+without the AP and MLD condition and without setting the beamforming
+modes again: four vdevs at about 98 beacons in 10 seconds each, before
+and after a switch from 11 to 6 and one from 6 to 11, with no beacon
+failure.
+
+With this exact form, built into the OpenWrt image and installed, a
+station on the access point's QCN9074 scan radio (ath11k) was
+associated to one of the four vdevs of the band under test:
+
+- 2.4 GHz, 20 MHz: 11 to 6 and back, twice.
+- 5 GHz, 40 MHz: 36 to 149 and back.
+
+After every switch all four vdevs sent about 98 beacons in 10 seconds,
+and the station followed the switch (wpa_supplicant
+CTRL-EVENT-CHANNEL-SWITCH) and stayed associated. The trace showed one
+switch count event per switch, then the four downs and stops, then
+the four starts and ups: about 130 ms from the event to the last vdev
+up on 2.4 GHz. One vdev counted one beacon failure at each switch of
+the first 2.4 GHz pair; it also counted three between the tests with
+no switch, and none at the other switches.
+
+Not touched:
+
+- MLD links: there is no MLO setup here, so they keep the in-place
+  restart.
+- Whether the firmware should take several in-place restarts on one
+  radio is for the firmware side to say. The patch only avoids them
+  for AP vdevs.
+---
+ drivers/net/wireless/ath/ath12k/mac.c | 57 ++++++++++++++++++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index fc0e30c5162aa..fe5a8978cbe3b 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -11886,9 +11886,46 @@ ath12k_mac_update_vif_chan(struct ath12k *ar,
+ 	int ret;
+ 	int i;
+ 	bool monitor_vif = false;
++	unsigned long stopped = 0;
  
- 	WARN_ON_ONCE(softirq_count() == 0);
+ 	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
  
-@@ -5789,6 +5788,8 @@ void ieee80211_rx_list(struct ieee80211_hw *hw,
- 	if (!(status->flag & RX_FLAG_8023))
- 		skb = ieee80211_rx_monitor(local, skb, rate);
- 	if (skb) {
-+		struct ieee80211_hdr *hdr = (void *)skb->data;
++	/* Take every AP vdev that is up down and stop it before any of them
++	 * starts on the new channel, as a fresh start of the radio does.
++	 * When several AP vdevs of one radio are restarted in place, QCN9274
++	 * firmware sends no beacon on any of them after the switch. MLD
++	 * links keep the restart, as this was not tested with MLO.
++	 */
++	for (i = 0; i < n_vifs && i < BITS_PER_LONG; i++) {
++		vif = vifs[i].vif;
++		ahvif = ath12k_vif_to_ahvif(vif);
++		if (ahvif->vdev_type != WMI_VDEV_TYPE_AP ||
++		    ieee80211_vif_is_mld(vif))
++			continue;
 +
- 		if ((status->flag & RX_FLAG_8023) ||
- 			ieee80211_is_data_present(hdr->frame_control))
- 			ieee80211_tpt_led_trig_rx(local, skb->len);
--- 
-2.56.1
++		link_id = vifs[i].link_conf->link_id;
++		arvif = wiphy_dereference(ath12k_ar_to_hw(ar)->wiphy,
++					  ahvif->link[link_id]);
++		if (!arvif || !arvif->is_started || !arvif->is_up)
++			continue;
++
++		ret = ath12k_wmi_vdev_down(ar, arvif->vdev_id);
++		if (ret) {
++			ath12k_warn(ab, "failed to down vdev %d: %d\n",
++				    arvif->vdev_id, ret);
++			continue;
++		}
++
++		ret = ath12k_mac_vdev_stop(arvif);
++		if (ret) {
++			ath12k_warn(ab, "failed to stop vdev %d: %d\n",
++				    arvif->vdev_id, ret);
++			continue;
++		}
++
++		stopped |= BIT(i);
++	}
++
+ 	for (i = 0; i < n_vifs; i++) {
+ 		vif = vifs[i].vif;
+ 		ahvif = ath12k_vif_to_ahvif(vif);
+@@ -11921,7 +11958,25 @@ ath12k_mac_update_vif_chan(struct ath12k *ar,
+ 		/* Firmware expect vdev_restart only if vdev is up.
+ 		 * If vdev is down then it expect vdev_stop->vdev_start.
+ 		 */
+-		if (arvif->is_up) {
++		if (i < BITS_PER_LONG && (stopped & BIT(i))) {
++			ret = ath12k_mac_vdev_start(arvif, vifs[i].new_ctx);
++			if (ret) {
++				ath12k_warn(ab, "failed to start vdev %d: %d\n",
++					    arvif->vdev_id, ret);
++				continue;
++			}
++
++			/* as enabling the beacon does after the first start */
++			ret = ath12k_mac_set_he_txbf_conf(arvif);
++			if (ret)
++				ath12k_warn(ab, "failed to set HE TXBF config for vdev %d: %d\n",
++					    arvif->vdev_id, ret);
++
++			ret = ath12k_mac_set_eht_txbf_conf(arvif);
++			if (ret)
++				ath12k_warn(ab, "failed to set EHT TXBF config for vdev %d: %d\n",
++					    arvif->vdev_id, ret);
++		} else if (arvif->is_up) {
+ 			ret = ath12k_mac_vdev_restart(arvif, vifs[i].new_ctx);
+ 			if (ret) {
+ 				ath12k_warn(ab, "failed to restart vdev %d: %d\n",
+
+---
+base-commit: 08b74cea6b1234f1bd23f02424322b2c23ea2bcf
+change-id: 20261214-b4-ath12k-csa-stop-ap-vdevs-ef7686c453dd
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
