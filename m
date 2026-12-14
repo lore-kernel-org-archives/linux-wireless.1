@@ -1,83 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797212791;
-	b=E1B3JnQ4kdQTVsv0sNNsStnwZdCDzAXhIK6PZnWj0wZbgtTySer4CZBliM/ZFFcaonEE
-	 VbZ3Tz4JoPdEZdAqD/zPLLvqeMDmUAsjvwvpfCr3GIWh1oLef4Ts1T2vxMwBN79b8TAXQ
-	 rqa/2QE1OEYRrxxbxaSUzIapA6/ro+UMC+1/HKKctWPY9qD9nBs/GKiCLx/yIQpO4v76b
-	 C7JYKDHSKnk8hmnKylH0/alj+T2c5OqDEpZR55T2Uv9ylu0ZiK3heyFmBIE00hg6Re7Af
-	 yB9lfSkdbEKHEi/r0qZo7FsVQhMoPmrkGE/8EdzAFFnGzqDAnjdC9kvw261DNVRwV4w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797212791;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=er4m4E3F3rvQU/XK0GA5QfoP5oro+0RBBbawzdwfhJM=;
-	b=DE3jLg6XhLyrGyuxrMzCE9VMsSUXT4yfj91dKbVSgM/ZsUFxCuJ8Yfz6nJ5jIk1TTYRt
-	 ZLMoAQlnaWY4rnV+Y+ssTbzOFYsoxr+OOkh81OI0O7KtXnzVlvu5xdA/kG5Pp7Bsx57Sv
-	 V+CkBu/0tQBCflVfQBUrmrmuC5ifwGUP+TJDydgzn5F1P9IRZosg44C1ns+Hn4syVe3X0
-	 cYzjkbaBB7Ex89uQejInBUU4yO4vtjky0iKUJ2Lv4EBq6OhRjUcvCJDNfyBGdPYy+2iQt
-	 3eKFvG+mYRNffYhdYck5pyuIcsii01YGU9VAN3sI3ssP4cZ+M/3rD6n5wZHey3rktag==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QVCDq+05;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797215666;
+	b=IqYClxDIso0IjLvce/35ZFx5BNBcR7hF0RfMbhZ1DaD7omjMZ2fIBbxjpnKuYQHblz5n
+	 RoKYi7JANUJ4eC5tgpnVPqfLsVqAgzhcfRcg3BeSsZkMGrR58jYOiAbULdJiEm4Ju9ErD
+	 ogWP8kWW3c/KbBj3Gl0klQxOdGzpqGhsMw2YlxA7vS94z32/YIuY8rS/mks5NYIjuu3Z4
+	 eYZ0ay8cBjjkOUvCVEEMQLGYIPQzXDX8Dw1HuCUQL6r5joppJkHdhAEykJ3towFlrw2St
+	 xeEfY3ONcash+xMfxx6tUY0EQlvuYhRgDaez3tTLcdGo4C7lDaOLrRYKxnnfUWTCTiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797215666;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
+	b=w0SOFqIZNP/Eno+hb4bTsiQaj/6WhM1Oyx5bTKQ7vMBOPcSeA9vG8xt09rRy8QXKis+8
+	 z7ODn6TKHD7XB9SwEqDli0Re0ymJ8PQmE30WZK5ldBaLq11v89AWCZ+1UaBw3c8boz81C
+	 NEL5XqI+S6OdzNRpRcYFvPa69czTj9/5Nu0p50eCxrw76Sh73+95zhSjoH9id2ULmtRD3
+	 rzDO7N5SAw5Ro4PTaEw124LZF2XL2QIFr7cYnFZBiCL/722qAqlIzDcgtdAjH8/o+wn0k
+	 cAGSEZp3EcSGy5xhLdGSlUSSowD/OdTGg896fT09tADLwaZWHEyzTJVzjk9yD6NBtCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnvNXORK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.177
+Received: from mail-oi1-f177.google.com (mail-oi1-f177.google.com [209.85.167.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F96B606A327;
-	Mon, 14 Dec 2026 01:46:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F96B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04D6E606A327
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 02:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04D6E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=QVCDq+05
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BE1kJxvD2699232, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797212779; bh=er4m4E3F3rvQU/XK0GA5QfoP5oro+0RBBbawzdwfhJM=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=QVCDq+05jTfW3uTEjuz2QQIxBEgGBa53XucT7EOfuzty4PqLHdRITFqT9HLjkoTWL
-	 BcvEUPgXh67ivh5+uzYDC7hSW66jOav+5SSMPUyrebzD6KsU+xTnvHdlBLcuL0lfQR
-	 wUA+yOEsDRPVl7NwhLfUDEz6BCMoAbXRoPymSNY/r1atjAPPGmSjiXRwyP8Zlj4FQb
-	 2RwF/MNxtb6l48+9q4omuWNzaIzD2vRtRxjmIavC6TcHs6JH62t5TP6BlL9dj7xwY9
-	 kNkYlJHG+7kUbvwqtY3VqWDrDAFdF7NFSUXIOkis7Y+mBVQZRo0GbT3ysHbpPWqoe4
-	 /MH+q7EOusEXw==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BE1kJxvD2699232
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 14 Dec 2026 09:46:19 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 09:46:19 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 14 Dec 2026 09:46:19 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 14 Dec 2026 09:46:19 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Sviatoslav Savynskyi <sviatoslavsvii@gmail.com>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-CC: DeanKu <ku920601@realtek.com>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: RE: [PATCH rtw v3] wifi: rtw89: fix firmware offload masked write
- values
-Thread-Topic: [PATCH rtw v3] wifi: rtw89: fix firmware offload masked write
- values
-Thread-Index: AQHdi2mjuTeo+lwDs0ecIzx17ba7hLdbwnIw
-Date: Mon, 14 Dec 2026 01:46:18 +0000
-Message-ID: <843379b898094f739d7b93e06efaa5a2@realtek.com>
-References: <20261214012227.41953-1-sviatoslavsvii@gmail.com>
-In-Reply-To: <20261214012227.41953-1-sviatoslavsvii@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YnvNXORK
+Received: by mail-oi1-f177.google.com with SMTP id 5614622812f47-4af173320f9so1682827b6e.2
+        for <linux-wireless@vger.kernel.org>; Sun, 13 Dec 2026 18:34:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797215665; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Mje8vUvFyoAy7goYDbaou8Tj8ayGqAjIWiCn4Vzqf0FpjmsQXgqoISPCSePhvlWJsL
+         5ny7wQhMAFXXkkSw/YnVXQG/wwHVm2GhmaFGReBothTNMGJgnH9kgmt+/0vCZcTXcmlB
+         G1h6hCDkeg52i4PwfLd6URnyIdIiwneaqptvwKbLKUri2Uc0d6l2XUdBSXepnmucJqFQ
+         UKeJJCqMJkpI2mEBDm3je68mhd1dbengYgJQnSvbGNjFaU7MI1Tx0vTSfHCjYNvwFYkc
+         NZkv1U7BrGnViQro7Yb+EklUEZZOzSLCXNdf/i7yBYuBU/cfjs5iCQ8AVKQ6mxJFeZ+M
+         fDrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
+        fh=Ps23+6j18DGPqHbGvGI0DTvBpeNlVMd4M9cwwuq0DE8=;
+        b=NGl0eNK9GBREhs74WIGsJBbP+Wy4UUhmplSvd9l7n1RMdPLvIjZ9cZYO3Gji2+KHtM
+         nsdcB95S1n1KaX3VA2iRl6MBruqJ6q+VTU7iRXc119YeX0lJI9ugRmY2tLO90uZ5VZgX
+         rIoXvqfweUZsrSdLYOfKDAW+4S7ZUM8mOHVVcmp02wKzLXwlgyJArach0X7mMi578AUL
+         U4JsqqlmrGDtd3F3n6XNrq20ynCKuiv6QUupXroDfj/2b6h5RcRTVw4zqp4FxKshgqVW
+         dusSXfq/o2vC7765IeQEjIv87PBBp7AZ4Za8QWW9SpOkTeCqagVxMeTHVsAeEe3Mt3ri
+         ihSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797215665; x=1797820465; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
+        b=YnvNXORKxoTdGd0aYRkApF+umeYmqBckGZPFijnodem5sK0Q047yb3PWp9EHsFDRDC
+         K5iSJZumiX5g0J4Fix3pgM3Y77D24GSj/LqFRS83Yf2tLo2R69iiCmaoH7/uiEmAPNIz
+         QDPTBrf4GTAa/VXQI7NVTPqeKU9EoPj9tKI1/Xw8iw9iwA36lOEoFAeGw5PWAVdJzuzy
+         BjuMRD+jj7KXgoJxf1nBAv9lKRePFyQoVIVfnzhE9zgduwxg1mUh/UpIpThPCr3wnujB
+         ph6BP37G+DTZKaOHzeJIjQMqy/e39LSg7/EjgHBUa+r1X6LnTubYNOZK6t9A8yApItQi
+         3cIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797215665; x=1797820465;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ybrc6H/tB90961xGuqj2RCoc0HdXxfZ8geQ62w5LKIE=;
+        b=Z+xmfE9ebCAF87A7KtAKcoeaSjlcP9B/oeiX8tYTl8nwNxVF4rd+d+JO7EL84khjaI
+         D5rLMz/26DP+XHZUQ/mE2PPpVBLLnLQh3wISnDg35gAxyxFPVoRDhLtIeAP+pMgY8+b5
+         aTSM/WKWRHCMIGnASy6zwTaYP2ocqRc0+jSb+DkayZQJ1Wo7dADtt9h670ch2Iif+qUy
+         /BZdTxOC8MZY6mokqt04EfblQUiqY5qdT5UsT/xFrJc/TwT5FmFrCLy9iaF2i4HugfEe
+         kyjXj5WrGsc3t0CSbKHuSSMONB2v8Qc8+dbOvhLqwNZKSUdQzJTElVz51EGBVdLJTagw
+         Bw/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFekTsD0RQSg1C4Oe8/DfG5yRtY+TNcdIXaX3TzkJwTNuOk+n3cVPsbfS3y1n4q2MFez1CmlkeqwW0Bv1hwUQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8DFtY/9u0xSwr07WQQc/9+W/p/1VxjTk92Z5kh/Enm6myIIN7z
+	lwQ0IAyqgrJRvWjKyDUGtU1Hdl2ZVLJtWNfKOFF/8rAKSVRql99DZzw1Qy8ufC/7q2xiTMplXex
+	6UhdkuE6lgRWLAgxNiyjwVMW4/K9AKZw=
+X-Gm-Gg: AZFdTZelnEhx0mk2mytitW1JEQnoP5+waYMdJ1yxBKgXU9rqkCYnQpNA+nZ+gBeOj9u
+	1vMos3GvSX/66ORE841eaQpJuoZ44iD6laf6YzjIn16WnupPMZ7s7Bu5os9QmELyHMk6Fc7dTAa
+	UpkrQwlcDzK4kYObrSPBbvKRlXC7nyF5qECPS+LIwzuyJRyuyx83uDOFcir+JSe0A7jYGgvKolf
+	UPovIC762HEe6ebMGI8u+7kKpvZUmaEjIUin3Nh2fmL2pI026vwDSHV8rzTgjSYoy8ekETj089X
+	uHM2y7YAQCiNa8PCw1u63r0I1kwsnNXVWc/IPr4HG8ZdwqPKECzGrOF4p+mTiOTL0uhGQ0eJr50
+	/ZD4izfqYSk83X3a6BDBRQeKMU4uEiSFPDIFxbdLtV6wwVvRmbtfdLYGkdZQsLw44oriyM5URRU
+	ERA7C5fvSQOVhVBzuNtKcSlNhhoez7X/wFazgt6H7/mcaTDGanIbQ=
+X-Received: by 2002:a05:6808:c23b:b0:56a:cf0b:a5fb with SMTP id
+ 5614622812f47-57fedc256e0mr6130355b6e.36.1797215664847; Sun, 13 Dec 2026
+ 18:34:24 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,27 +104,208 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it> <20261109-bcma-ac-rev1-v4-2-de1262c18b54@mythread.it>
+In-Reply-To: <20261109-bcma-ac-rev1-v4-2-de1262c18b54@mythread.it>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Sun, 13 Dec 2026 18:33:48 -0800
+X-Gm-Features: Aa3M54qk7Zxl4Ic-06Eh-RUW3XdgsGVazefCgFdlbRLCfYcofIZieGlITecHhvM
+Message-ID: <CABOQOSXH9+x5ut_9JEfAeKPukxDefC_vCH1kSyex8KNW-Q3coA@mail.gmail.com>
+Subject: Re: [PATCH wireless-next v4 02/10] bcma: pmu: init PLL and resources
+ on BCM4352/BCM4360
+To: Alessio Ferri <alessio.ferri@mythread.it>
+Cc: =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
+	Michael Buesch <m@bues.ch>, vit9696 <vit9696@protonmail.com>, ville+git@takio.fi, egc112@msn.com, 
+	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-mips@vger.kernel.org, b43-dev@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Sviatoslav Savynskyi <sviatoslavsvii@gmail.com> wrote:
-> During packed MAC initialization, the masked I/O wrappers position
-> data within the register mask before dispatch, but firmware offload
-> expects field-relative values.
->=20
-> Move the shift into the raw masked write callbacks and pass the
-> unshifted value to firmware. Convert the offloaded set helpers'
-> bitmasks to field-relative values, including noncontiguous masks.
->=20
-> Codex GPT-6.3 Astra identified the defect. ChatGPT GPT-6.2 implemented
-> the reviewer-suggested revision and ran callback and build tests.
->=20
-> Fixes: 6c095c657b31 ("wifi: rtw89: coex: batch PTA init with masked IO of=
-fload")
-> Closes: https://lore.kernel.org/all/20261212205245.2691988-1-Sviatoslavsv=
-ii@gmail.com/
-> Signed-off-by: Sviatoslav Savynskyi <sviatoslavsvii@gmail.com>
+Hi,
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+On Sun, 13 Dec 2026 at 16:09, Alessio Ferri <alessio.ferri@mythread.it> wrote:
+>
+> Program the PMU as Broadcom's driver does (hndpmu.c):
+>
+> - on chip rev 3 and later, set the BBPLL to a 960.0098 MHz fractional
+>   VCO from the 40 MHz crystal, unless the backplane runs on HT already;
+> - set the resource up/down times and, on rev 4 and later, a min
+>   resource mask of 0x103;
+> - with chipstatus RSRC_INIT_MODE0 clear, program PLL controls 6 and 14,
+>   and on rev 4 and later 7 and 15 with REFCLK enabled in chipcontrol 1;
+>   on rev 3 and later, set max_res_mask to 0x1ff.
+>
+> Signed-off-by: Alessio Ferri <alessio.ferri@mythread.it>
+> ---
+>  drivers/bcma/driver_chipcommon_pmu.c        | 81 +++++++++++++++++++++++++++++
+>  include/linux/bcma/bcma_driver_chipcommon.h | 14 +++++
+>  2 files changed, 95 insertions(+)
+>
+> diff --git a/drivers/bcma/driver_chipcommon_pmu.c b/drivers/bcma/driver_chipcommon_pmu.c
+> index 263ef6fa1..7a226fcd2 100644
+> --- a/drivers/bcma/driver_chipcommon_pmu.c
+> +++ b/drivers/bcma/driver_chipcommon_pmu.c
+> @@ -11,6 +11,7 @@
+>
+>  #include "bcma_private.h"
+>  #include <linux/export.h>
+> +#include <linux/math64.h>
+>  #include <linux/bcma/bcma.h>
+>
+>  u32 bcma_chipco_pll_read(struct bcma_drv_cc *cc, u32 offset)
+> @@ -145,6 +146,78 @@ static void bcma_pmu2_pll_init0(struct bcma_drv_cc *cc, u32 xtalfreq)
+>         /* TODO: Do we need to update OTP? */
+>  }
+>
+> +static void bcma_pmu_4360_pll_init(struct bcma_drv_cc *cc)
+> +{
+> +       struct bcma_bus *bus = cc->core->bus;
+> +       const u32 xtal_hz = 40000000, vco_hz = 960009800;
+> +       u32 ctl2;
+> +
+> +       if (bus->chipinfo.rev < 3)
+> +               return;
+Add a comment here to indicate if it is either unknown what to do for
+rev < 3, or not required before rev < 3. Similarly for other rev
+checks.
+> +       /* The backplane may be running from the BBPLL. */
+> +       if (bcma_cc_read32(cc, BCMA_CLKCTLST) & BCMA_CLKCTLST_HAVEHT)
+> +               return;
+> +       if (bcma_pmu_get_alp_clock(cc) != xtal_hz) {
+Why not do xtal_hz = bcma_pmu_get_alp_clock? Will non 40 MHz crystal
+require other register changes?
+> +               bcma_warn(bus, "No 40 MHz crystal, BBPLL left as is\n");
+> +               return;
+> +       }
+> +
+> +       ctl2 = (vco_hz / xtal_hz) << BCMA_CC_PMU4360_NDIV_INT_SHIFT |
+> +              BCMA_CC_PMU4360_NDIV_MODE_FRAC << BCMA_CC_PMU4360_NDIV_MODE_SHIFT |
+> +              1 << BCMA_CC_PMU4360_P1DIV_SHIFT;
+> +       bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL2, ctl2);
+> +       bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL3,
+> +                             div_u64((u64)(vco_hz % xtal_hz) << 24, xtal_hz));
+> +       bcma_pmu_set32(cc, BCMA_CC_PMU_CTL, BCMA_CC_PMU_CTL_PLL_UPD);
+> +}
+> +
+> +/* Up/down times of resources 0-8 on chip rev 4 and later */
+> +static const u32 bcma_pmu_4360b1_res_updown[] = {
+> +       0x00000001, 0x00000001, 0x00000001, 0x00000001, 0x00860002,
+> +       0x00000000, 0x00020001, 0x00080001, 0x00000000,
+> +};
+> +
+> +static void bcma_pmu_4360_resources_init(struct bcma_drv_cc *cc,
+> +                                        u32 *min_msk, u32 *max_msk)
+> +{
+> +       u8 rev = cc->core->bus->chipinfo.rev;
+> +       bool init_mode0 = cc->status & BCMA_CC_CHIPST_4360_RSRC_INIT_MODE0;
+> +       unsigned int i;
+> +
+> +       if (rev < 4) {
+> +               bcma_pmu_write32(cc, BCMA_CC_PMU_RES_TABSEL, 6);
+> +               bcma_pmu_write32(cc, BCMA_CC_PMU_RES_UPDNTM, 0x00200001);
+bcma_pmu_4360b1_res_updown[6] will be clearer showing that it does not
+diverge from the table.
+> +       } else {
+> +               for (i = 0; i < ARRAY_SIZE(bcma_pmu_4360b1_res_updown); i++) {
+> +                       bcma_pmu_write32(cc, BCMA_CC_PMU_RES_TABSEL, i);
+> +                       bcma_pmu_write32(cc, BCMA_CC_PMU_RES_UPDNTM,
+> +                                        bcma_pmu_4360b1_res_updown[i]);
+> +               }
+> +               *min_msk = 0x103;
+> +               /* The max mask must cover the min mask before it is written. */
+If you can test if swapping the write order of max/min mask in
+bcma_pmu_resources_init still works. Could be cleaner that way.
+> +               bcma_pmu_set32(cc, BCMA_CC_PMU_MAXRES_MSK, *min_msk);
+> +       }
+> +
+> +       if (init_mode0)
+> +               return;
+> +
+> +       if (rev < 4) {
+> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL6, 0x09048562);
+> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL14, 0x09048562);
+> +       } else {
+> +               bcma_chipco_chipctl_maskset(cc, 1, ~0,
+> +                                           BCMA_CHIPCTL1_4360_REFCLK_EN);
+> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL6, 0x080004e2);
+> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL7, 0xe);
+> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL14, 0x080004e2);
+> +               bcma_chipco_pll_write(cc, BCMA_CC_PMU_PLL_CTL15, 0xe);
+> +       }
+> +       bcma_pmu_set32(cc, BCMA_CC_PMU_CTL, BCMA_CC_PMU_CTL_PLL_UPD);
+> +
+> +       if (rev >= 3)
+> +               *max_msk = 0x1ff;
+> +}
+> +
+>  static void bcma_pmu_pll_init(struct bcma_drv_cc *cc)
+>  {
+>         struct bcma_bus *bus = cc->core->bus;
+> @@ -156,6 +229,10 @@ static void bcma_pmu_pll_init(struct bcma_drv_cc *cc)
+>                         xtalfreq = 20000;
+>                 bcma_pmu2_pll_init0(cc, xtalfreq);
+>                 break;
+> +       case BCMA_CHIP_ID_BCM4352:
+> +       case BCMA_CHIP_ID_BCM4360:
+> +               bcma_pmu_4360_pll_init(cc);
+> +               break;
+>         }
+>  }
+>
+> @@ -188,6 +265,10 @@ static void bcma_pmu_resources_init(struct bcma_drv_cc *cc)
+>                           BCMA_RES_4314_WL_CORE_READY;
+>                 max_msk = 0x3FFFFFFF;
+>                 break;
+> +       case BCMA_CHIP_ID_BCM4352:
+> +       case BCMA_CHIP_ID_BCM4360:
+> +               bcma_pmu_4360_resources_init(cc, &min_msk, &max_msk);
+> +               break;
+>         default:
+>                 bcma_debug(bus, "PMU resource config unknown or not needed for device 0x%04X\n",
+>                            bus->chipinfo.id);
+> diff --git a/include/linux/bcma/bcma_driver_chipcommon.h b/include/linux/bcma/bcma_driver_chipcommon.h
+> index 0cb6638b5..525155658 100644
+> --- a/include/linux/bcma/bcma_driver_chipcommon.h
+> +++ b/include/linux/bcma/bcma_driver_chipcommon.h
+> @@ -107,6 +107,7 @@
+>  #define  BCMA_CC_CHIPST_4706_PCIE1_DISABLE     BIT(5) /* PCIE1 enable strap pin */
+>  #define  BCMA_CC_CHIPST_5357_NAND_BOOT         BIT(4) /* NAND boot, valid for CC rev 38 and/or BCM5357 */
+>  #define  BCMA_CC_CHIPST_4360_XTAL_40MZ         0x00000001
+> +#define  BCMA_CC_CHIPST_4360_RSRC_INIT_MODE0   0x00000020
+>  #define BCMA_CC_JCMD                   0x0030          /* Rev >= 10 only */
+>  #define  BCMA_CC_JCMD_START            0x80000000
+>  #define  BCMA_CC_JCMD_BUSY             0x80000000
+> @@ -500,6 +501,16 @@
+>  #define BCMA_CC_PMU_PLL_CTL3           3
+>  #define BCMA_CC_PMU_PLL_CTL4           4
+>  #define BCMA_CC_PMU_PLL_CTL5           5
+> +#define BCMA_CC_PMU_PLL_CTL6           6
+> +#define BCMA_CC_PMU_PLL_CTL7           7
+> +#define BCMA_CC_PMU_PLL_CTL14          14
+> +#define BCMA_CC_PMU_PLL_CTL15          15
+> +
+> +/* BCM4360 PLL control 2 */
+> +#define BCMA_CC_PMU4360_P1DIV_SHIFT            0
+> +#define BCMA_CC_PMU4360_NDIV_MODE_SHIFT                4
+> +#define  BCMA_CC_PMU4360_NDIV_MODE_FRAC                3
+> +#define BCMA_CC_PMU4360_NDIV_INT_SHIFT         7
+Consider using GENMASK/FIELD_PREP
+>
+>  #define BCMA_CC_PMU1_PLL0_PC0_P1DIV_MASK       0x00f00000
+>  #define BCMA_CC_PMU1_PLL0_PC0_P1DIV_SHIFT      20
+> @@ -527,6 +538,9 @@
+>  #define BCMA_CHIPCTL_4331_BT_SHD0_ON_GPIO4     BIT(16) /* enable bt_shd0 at gpio4 */
+>  #define BCMA_CHIPCTL_4331_BT_SHD1_ON_GPIO5     BIT(17) /* enable bt_shd1 at gpio5 */
+>
+> +/* BCM4360 ChipControl 1 */
+> +#define BCMA_CHIPCTL1_4360_REFCLK_EN           BIT(11)
+> +
+>  /* 43224 chip-specific ChipControl register bits */
+>  #define BCMA_CCTRL_43224_GPIO_TOGGLE           0x8000          /* gpio[3:0] pins as btcoex or s/w gpio */
+>  #define BCMA_CCTRL_43224A0_12MA_LED_DRIVE      0x00F000F0      /* 12 mA drive strength */
+>
+> --
+> 2.34.1
+>
+>
 
-
-
-
+Best regards,
+Jie Feng
