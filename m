@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797264318;
-	b=5sb7bvuo0ELHnOaYOC1V+4gi7ESHFYoT7Yq2QdHflVkUqt8s0E3t6ZfFPPKybsMOSj/d
-	 SudgrV/jT2LYeVkerqIMPf2Ml+GvKjenP2n5KEARMDXfOuTSlJiDxpPfLFJryWCQLkfvo
-	 Jba/oASRkYX0ogaXoH2qcaSKI1YcFnwYI+37fOmM8Jh1p7BjVIkfA7YrRkSrVG0GiDGeA
-	 fP/uFNnCRjZ86dqHCs5fwofDZoSrW818U00aCWhEi2i1aJFtjdu7nWr1z9/vBVw7PhxJ2
-	 SELT+EZ6YRIGvCWVHK6F0CYSchbYxxZgc+/OROswoLExLHHlRp+KtP3+KCDfU65W2kQ==
+	t=1797264319;
+	b=IfgrXM6t+gGYYGJBq7NrNEGVgof+x0EQ/TbGHu2oCfgSfaL7XdGjqhkNVZcopSY5m5Yb
+	 k2HGVdn0qFDgFJYsIqe10vbcHFojcwPqEe4lHl8wsbxfa06l0kNzfl66oc8mGns9nO7/j
+	 qoQxCF953AD1Y4OL6G5O+OJdnm1mXAr6db66lHmW6AOSmEVWuY4NoYuTqoikpC0CSCZ4O
+	 mqwnowa2sIV8Qx709XvnsU/364GnxE89tp0qKOb8Z6vBsC/jCP1GSti7f9nQ9/WI+T9Fr
+	 AhdGMVgmwNRJK253U+ZDkm8+tAw1k7RsLHLCQckbf8gMo3YgzHX6Q7OfK9u+cm9MG3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264318;
-	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6/u12aebZqQPkElP3Pi3OJCVXA9ACZi6dfMRB91v+Gg=;
-	b=M3DOeFzz4VBTju1OwmKLICasXixhZ10EP6kMomfYiX0CTj3sJ1xv48uWeS+uh+LPKqo0
-	 W2uMMP8pVf+w2qsCHx2h3dO3H34nNfKta2MJoVT7cdpWpPvCItNvrwFmrf0KW6SEpcbl3
-	 Qyqp3yBSRCMfuQOECXYegqGFsCYuAoAt3oqhMTTAR4udqzPOzq7529VrvshAeTQw7XoR9
-	 KyykrafaagjdoZkvWDV00ZRVGb/Ef8NGNMIw0RigTAPTB9x8XrVTxlX7Bfb/c3cuTBENz
-	 HvOkF4QPOjddYo43v9AoyuPxVE8TFzrAvED43OrTQqUZoDf4BKXTlCx2/v04fTdbkwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797264319;
+	h=DMARC-Filter:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=bc96Yw6JogfqYjTNFIkhzkBu+0RLwq09UJ608VGunbE=;
+	b=IN/mFZXX2uhKK4cOpCoH2526R/zcdxpCEKTvHjvcoWLGvXxT5PMa1I9hyOy5P2UGIED2
+	 kIZ0jN8Q7rY3oc1yVNsU7EfJovdFtGXpFe+i3LlCa21zrwVFDHQc6t0nJ8WZ33IQf6KwG
+	 U9NgRGy48gNimy/1G7l6gq57WqmJzSSD9uG/zsgJb69WnCtYnarR/YmNKcp/2Kgnuljab
+	 t9h9eaj2eOAHvz1px2THh52Et8PpT9qrJjxU642HuHRwuxftlz4gewSWxfUZCHzif5ABF
+	 pjEFHJyHs0+ntde6gKK1bACwDU7BmLGLOaZTJxuxyZooGSkj/zPI60I0boSm9lxsyhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kemnade.info;
 	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=BCNbtlxQ;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=L+pqN0f6;
 	arc=none smtp.remote-ip=178.238.236.174
 Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21031606A329;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20FFC606A327;
 	Mon, 14 Dec 2026 16:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21031606A329
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20FFC606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=BCNbtlxQ
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=L+pqN0f6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=6/u12aebZqQPkElP3Pi3OJCVXA9ACZi6dfMRB91v+Gg=; t=1797264317; x=1798473917; 
-	b=BCNbtlxQ7/LHoJOFwCv+OqSZQeGl0hwZNUR8+0kVdUV5Ac7BypekRbeCxwX/x7tFJF2240jofzU
-	X2Rj/JY1SiNuRQ5zWcS+lvgWQLRKjVQ5G3Ik2is/tWCEPDf/FzehRIy8gPawIt1LQ2FjzMRA82IKq
-	HFy9XvtYUMyGvaUZf5pE/Pp79WXTZtwVJcSqnYjRVyA3g2L4X+qkonJX/JsB6b1Nc92bIzfCESrXx
-	nDImqQBxdXW4xBsioiQK+OE8gbGh1SMhNI9T5x+7pS2YvYDgxcrLHSkZy8g9E0AOA9KovFX2QyUrx
-	qYPkJg1ITGFa3ycNrDhIZloXzPUEhkkm6ilA==;
+	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=bc96Yw6JogfqYjTNFIkhzkBu+0RLwq09UJ608VGunbE=; t=1797264317; x=1798473917; 
+	b=L+pqN0f66yNdnJNiLrzE6+rcvrsJN01ddj3ixAGsB52xQkGMJ8T6J+IBveywhbvOXlu5qlW/OmC
+	wgmyQG1JyCtVbJGFkvvP0H0QNRWRwf1VCm+J0ph3ggstO9S6lrE0BkNYSFBGzikXluRD8T4B9Jqcw
+	AlngJ0bcpa6xdFYX/YDZWAzcj4j+LgotjOE3K2RVj/ouLaTj58cPpUt+DvNAVq+ogBKfSB94h/RZt
+	6HsS6UG+tRBLE0plm3IJOZO7qbr8y5zeDoz8lH9xea24ySmsJPbjPLRvJRt8fHaFrepQZyXOqwq2d
+	kTzBfntR06DFvtv+8ECjEAxBd390A9co3qhg==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 14 Dec 2026 17:04:10 +0100
-Subject: [PATCH RFC 7/7] wifi: rtl8xxxu: add untested SDIO cards
+Subject: [PATCH RFC 0/7] wifi: rtl8xxxu: add SDIO support
+Date: Mon, 14 Dec 2026 17:04:03 +0100
+Message-Id: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -56,83 +57,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-rtl8xxxu-sdio-v1-7-d3c2f1705eb1@kemnade.info>
-References: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
-In-Reply-To: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
+X-B4-Tracking: v=1; b=H4sIAHMTIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MT3aKSHIuKiopS3eKUzHxdY8PUNFMzyzSj5OREJaCegqLUtMwKsHn
+ RSkFuzkqxEMHi0qSs1OQSkElKtbUANboWv3YAAAA=
+X-Change-ID: 20261214-rtl8xxxu-sdio-31ef569f2cca
 To: Jes Sorensen <Jes.Sorensen@gmail.com>
 Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
  hns@goldelico.com, Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2236; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=Ywf1rJSZxsgqaiUnyP3xaIXXqGDEKp4mi4thixAEytE=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrIBOlpH7am5w2ySgduk75XB1kW1twyTLTF2BVj
- boSJ4rxVT6JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCayATpQAKCRCEYUX6QCjc
- 8QAqD/wNhPtjRt7iXG7MCyB/ySxNeJfTR9nMyWB2j/DK5c8TGjQ0Ph1R7etlcz5M2oP3/lEoPcg
- 72Z/4rHobGZ/RjckAH0SSQme+iksH0zW2c76IIxnj+w4m7MR1hbfKuHpIyJ7d63cOpP3hd47skG
- +0K/TiKmX6XwlcSlwdaoUbRN5P+fiae8l/Xq6wZwIOyN77fB2O3zq+8gwx3tx8YPnJTGAYHw3UP
- AMt8f3+1KogSlEH1tTfu69OQwYO15Gjr1etM07bBKKCXcfc80BAaxrYtxe9W4vd6ETRQt+TuaX6
- U2RMin4r9axxznKVX7iveyTCj5/R18Q1RYwsC7WmVg3hKprxze+xdKLbvF7bHwTaz5eMDAQf+/i
- XChWarjOz88goq2BcakmKtnefLV8uq1+2fcmJY66zPw12GmEFGppJ7nLOgD2KsDiGqfzSdG9MyM
- MfrOfe9JpOtMhYGeLT4DH1SybkRZboNI8rjKXoUO53fWbjeqDlTakzTneeY9PAMgNu1Mb5FmiRW
- kS8FjZuhz+NFsz+KxLbVkIoYpHD9wgHtMhnr/d6T4Y2dm6dHdOQBlnmaeQGRs+yB7wT1w9qryl9
- BPjwwCp4GLURyijIKf06I+cz+DmAocBmraRoj3ymYRtkZ4RD9bLjAAUZX9KKx1X5dEE1GvauOXH
- F0BAn6EERmtbdFw==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3084; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=s7D+8Y6Q2ErSVATDSI5M89SOvQOJI9Igk9bgXjTNrRY=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrIBN5dJnUvAdKnqyMywGJ3cILIjpwSp3djVIY2
+ U703TKXpTOJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCayATeQAKCRCEYUX6QCjc
+ 8a9xD/9sUbxMDa2aSWiiaz0v0qnZx71o5ZnZhKNXj/S8e0i6SJmE8XB2UeWGkcoK+LLNMsrSG/E
+ F52Frz8h85xL7BJyQodTLxOtd7XX/HAntQB9TShkabvRQcOpn4PUhU0+xzTszdavlZTk0dt40YB
+ La9+YMgko7jCxlRJpSxjkJYeX9Yj+1+o1bVYrDDg0RNjeWMo3ZHjF9rcC9ewFOM4igmzpqzwrtK
+ bU4P302tJejW3UVUEaidJgfvasBokvUP/a/oNfypoPHHZSRWXJHOxOjMxXeYk0W2RTnBahSGmOJ
+ Wf/L4uoVTkU2Q8mAW3bVSBzilqT48TUQl0wIw5bUqVB/74hL/GwWCjkxGkY3W6aOVFA+dJ0pdCb
+ wReNlMqEpRAXaixjRIIKjI6CLY4pm+ImYKgggBrrkNEC/ZV2iLqpLBjyqf6V71rjxIt4eZasgq+
+ M9BVYfYHhhB3XSZ4Rr3W2lUN7E8FissJ/UHJaA8cSLomnFjORWn+Gdx3fFjHoBvtv29W7rbroj6
+ +Qm2pwSORnvUT9RPBuRmH93V4k0g+IEtvRd2IuexNDWno4AKI9OdjGQlrk3Lga5V22R/C0WWCcA
+ zMQYF1OeQZwMPqRNo92lgU8IAAjf8v69QhksyyzETMzJwc6xTfdxCVRDkcQOtHyyIEbElHsaS/k
+ TsAkDLUKQ5z7Tdg==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 
-There are some cards which might work as well but are not tested.
-Give users a chance to test and report back. IDs taken from
-vendor driver.
-SDIO related quirks might be missing in the driver.
+Most of the code can be reused to support SDIO cards with the same
+chip but having s in the end to indicate SDIO instead of u for USB.
+There are several SDIO chips which are only supported by out-of-tree
+drivers. This driver seems to be the most promising place to add them.
+ 
+As an information source was
+https://github.com/jwrdegoede/rtl8189ES_linux.git
+used. Testing was done with the Kobo Clara HD. containing
+a 8189F. In the the above-mentioned driver it is treated as equal
+to the 8188F. Tested was association with a WPA3 accesspoint and an
+unencrypted access point, iperf in both directions, system upgrade,
+pings with differnt payloads.
+
+A RTL8188EU stick was used for regression testing, Performance
+was comparable.
+
+Regarding firmware: On the Kobo Clara HD the linux-firmware file
+rtlwifi/rtl8188fufw.bin was used. No hint about using different firmware
+on USB vs SDIO variants was found in the above-mentioned source.
+
+Development process:
+Initial implementation was done using ChatGPT under the author's
+supervision, pointing it to the above-mentioned driver, the commits
+reviewed, After that some manual bugfixing and rework was done. Final
+commit messages were written without such assistance.
+
+This is RFC, before any further cleanup I would like to know whether I
+am on the right track and SDIO is generally accepted in this driver.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/net/wireless/realtek/rtl8xxxu/Kconfig | 10 ++++++++++
- drivers/net/wireless/realtek/rtl8xxxu/sdio.c  | 12 ++++++++++++
- 2 files changed, 22 insertions(+)
+Andreas Kemnade (7):
+      wifi: rtl8xxxu: use struct device in non usb specific places
+      wifi: rtl8xxxu: export symbols to be used in bus specific code
+      wifi: rtl8xxxu: separate USB specific parts
+      wifi: rtl8xxxu: limit some USB only quirks
+      wifi: rtl8xxxu: factor in different location for MAC address for SDIO
+      wifi: rtl8xxxu: add SDIO support
+      wifi: rtl8xxxu: add untested SDIO cards
 
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/Kconfig b/drivers/net/wireless/realtek/rtl8xxxu/Kconfig
-index f75fcfd67cfa8..769f52fb85081 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/Kconfig
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/Kconfig
-@@ -56,3 +56,13 @@ config RTL8XXXU_UNTESTED
- 	  author or reported to be working by third parties.
- 
- 	  Please report your results!
-+
-+config RTL8XXXS_UNTESTED
-+	bool "Include support for untested Realtek 8xxx SDIO devices (EXPERIMENTAL)"
-+	depends on RTL8XXXS
-+	help
-+	  This option enables detection of Realtek 8723/8188/8191/8192 SDIO
-+	  USB devices which have not been tested directly by the driver
-+	  author or reported to be working by third parties.
-+
-+	  Please report your results!
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/sdio.c b/drivers/net/wireless/realtek/rtl8xxxu/sdio.c
-index c64531639c49e..0787299fb85cc 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/sdio.c
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/sdio.c
-@@ -1004,6 +1004,18 @@ static void rtl8xxxu_sdio_remove(struct sdio_func *func)
- static const struct sdio_device_id rtl8xxxu_sdio_ids[] = {
- 	{ SDIO_DEVICE(0x024c, 0xf179),
- 	  .driver_data = (kernel_ulong_t)&rtl8188fu_fops },
-+#ifdef CONFIG_RTL8XXXS_UNTESTED
-+	{ SDIO_DEVICE(0x024c, 0xb723),
-+	  .driver_data = (kernel_ulong_t)&rtl8723bu_fops },
-+	{ SDIO_DEVICE(0x024c, 0x8179),
-+	  .driver_data = (kernel_ulong_t)&rtl8188eu_fops },
-+	{ SDIO_DEVICE(0x024c, 0x818B),
-+	  .driver_data = (kernel_ulong_t)&rtl8192eu_fops},
-+	{ SDIO_DEVICE(0x024c, 0x818C),
-+	  .driver_data = (kernel_ulong_t)&rtl8192fu_fops},
-+	{ SDIO_DEVICE(0x024c, 0xF192),
-+	  .driver_data = (kernel_ulong_t)&rtl8192fu_fops},
-+#endif
- 	{ }
- };
- MODULE_DEVICE_TABLE(sdio, rtl8xxxu_sdio_ids);
+ drivers/net/wireless/realtek/rtl8xxxu/8188e.c    |   13 +-
+ drivers/net/wireless/realtek/rtl8xxxu/8188f.c    |   19 +-
+ drivers/net/wireless/realtek/rtl8xxxu/8192c.c    |    2 +-
+ drivers/net/wireless/realtek/rtl8xxxu/8192e.c    |   17 +-
+ drivers/net/wireless/realtek/rtl8xxxu/8192f.c    |   17 +-
+ drivers/net/wireless/realtek/rtl8xxxu/8710b.c    |   19 +-
+ drivers/net/wireless/realtek/rtl8xxxu/8723a.c    |    7 +-
+ drivers/net/wireless/realtek/rtl8xxxu/8723b.c    |    9 +-
+ drivers/net/wireless/realtek/rtl8xxxu/Kconfig    |   37 +-
+ drivers/net/wireless/realtek/rtl8xxxu/Makefile   |   10 +-
+ drivers/net/wireless/realtek/rtl8xxxu/core.c     | 1372 +++-------------------
+ drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h |   41 +-
+ drivers/net/wireless/realtek/rtl8xxxu/sdio.c     | 1033 ++++++++++++++++
+ drivers/net/wireless/realtek/rtl8xxxu/usb.c      | 1175 ++++++++++++++++++
+ 14 files changed, 2516 insertions(+), 1255 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+change-id: 20261214-rtl8xxxu-sdio-31ef569f2cca
 
--- 
-2.47.3
+Best regards,
+--  
+Andreas Kemnade <andreas@kemnade.info>
 
