@@ -1,122 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.23.53.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259768;
-	b=KY+WOpLSaDM4XLR6adfKLhCwc0UX6dX8wWrdN3FvKGQnDT8qX0lDFzXZHNOD18xqa8ee
-	 lMhzeZLKFhelEryA22SeW7078uM/q7NS8RAugxEWSLOof/tjSJA2z7aR4K607vbHq1RV1
-	 bFfg0wkPu5bTqD/UddpF1ULX2Fga6rQporF7O0Q3ZduCXZPhdbdPk1dxv/4heFXoAINPx
-	 afvTSNgfHQrVYii5q98Bz0Mx0a1GnBdI6LNHw11eDVgTbjV5ivvNFzOzbdUivCgEDLn5t
-	 j57VMBWQgTec+fxNVbqvYvQTWjnU209E6z6vxbq7wV7RIUakxYYXr4I9vLfiM6hkltQ==
+	t=1797260260;
+	b=KS6wVHANqr8Z9ucsvMavgtbMc9VM1OZ43w1NCrmtPWlRwbGgFsjkGSp3mRHj/BvpGEM1
+	 71/PBgN17wHOtDw9ONeEn6W4Yd5cVv4Q+E01eROkHz4RqguKTbBWwGzPSUepm0wXRUXYy
+	 ytV2UM4QR4siIqzj1ke+kWxzii/kqVl5o2DzJzxKFyTsB9ptpA4QlVXJI43N6M94U019R
+	 cWY34NKwqa1qdEZBFZ7imnSyAAxayNrET0oYpzjdyAQKqq/OuYVVHpvyucTEU0eStEM4r
+	 CcsT/78j0KRRZj5PFUpMsDu5259xqb4ncWroeAbDioc6R5skkW0uvbk51Tib0vZ2UTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259768;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sUCz/LMzJEZh59laI3Ek6xEI7wrBWHkveBfsUZ2oxjI=;
-	b=RDZeEkjcMT8V8uPNDwQl//aVHb2f0YHt8196SSLx+UqeaDTvjgv4Qjk89Qd2HKfgo5+r
-	 IITiWErdF98iHexPkdmkjOEaXFxlWO1690muW/BXWmL44rx25DzUG+Gf6wzWXswrmLy+v
-	 Yk8YMMUATlmvJSJKcGG0bIlakTzFv70/y+LSfUQps9L7y/fFQb1H5qiW3ZknG6NH64iro
-	 jtygALpfsmGArDVizN88ETotEkwNMMnsRF6wM1V731q0xqFlmyV3SQMBVBz3Q1jNaKrMz
-	 1YIYm2ZtSZUaf1Cf9Qn9PEiqtTzCOiAwwRVPEBJEwDjOUTJKoa+8NXkd8NR9TgErubg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797260260;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:From:Cc:To:Subject:Content-Type:Content-Transfer-Encoding:
+	 X-Report-Abuse-To;
+	bh=d9GdJ1bEdhUHY9tduBH5BjHvx0aeFrI9+cBsKmojJvQ=;
+	b=45UWAW04g7i1PEUYS9UgeHSRUpRfbrtVVch3m8F4UY9i5r9kO+JClUt3pEN0qm2DumTW
+	 8QUtgjZTMFViOYPvxqfX+C1GswmSo1cfLjJPwMrzJRi3yz9Eh2P5tCSOFIzgwstZ4gTkl
+	 mO55AZXeF0d/TLup/PFwCg8kCCQO4EoXjoxbHUWCtlXQXBT/6yp0/k+bjmQUmOGSaJSGy
+	 2hPY0jKKBCCxXaG13CNJY3gYaVT4lANG1TTi3/sPb/+FlY2Rp6sMcQDaHo+k6UmzKNWDe
+	 M2sIJn5eRcjCS5Rapgh5KNBSd/r7hrrvoxoHOxwHZ1HyAh8TS/Fm9DUfVfN7UfPmCSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FWWloCux;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dXOTVfvd;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=pnscripts.com;
+	spf=pass smtp.mailfrom=pnscripts.com;
+	dkim=pass header.d=pnscripts.com header.i=@pnscripts.com header.a=rsa-sha256 header.s=default header.b="ar/HOOcO";
+	arc=none smtp.remote-ip=198.23.53.155
+Received: from supremecenter.com (mail-c2.supremecenter.com [198.23.53.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C9C60712D4
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 14:49:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46C9C60712D4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA2A9606A329
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 14:57:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA2A9606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pnscripts.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pnscripts.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FWWloCux;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dXOTVfvd
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjrXQ3671825
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 14:49:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sUCz/LMzJEZh59laI3Ek6xEI7wrBWHkveBfsUZ2oxjI=; b=FWWloCuxCWAw6+wx
-	nNku2kbbfbcoA2pFLY5xZKv+VK6Pzjc0oBCzPs9fY8vDaKOx54OwpDOghYg16O4W
-	IW1nY1lktgEibM7sNt+UIy90aS2lGYp5H8XzD4hxbU+2do4CrFuUzf9CoNuYD4jW
-	XCuBeBSwRRUIt4aZupUVk1mpXGZlWSxoHf5YhEVA8i1/jtwiPEqQ4ZHLtOiEp+b8
-	zAMtJQS7g/cUhtrHHDk9RJHq8tANQYplSvpqkq4ggHD2JYU4YO9Hsc7YzAJ/z/Q0
-	YO1K7T4udydIQc5/IFVVnmZnKTDK4CEERvYvxVQPgmsXoOsflMkFfF8hyGrxnRmd
-	iNPBOA==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1krtcm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 14:49:27 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b6202bd000so6145928c88.0
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 06:49:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797259766; x=1797864566; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sUCz/LMzJEZh59laI3Ek6xEI7wrBWHkveBfsUZ2oxjI=;
-        b=dXOTVfvdDVeE6b5iEn6CGAD9mvJ+LhVGeFBYz/6fSeV5ZAvaIXI5+/yVseg3w+6X9i
-         jnYSYaacTZCrsKnkkuxrGoxwuBJXCSfAbo1yVj90RynmauWDFqL/FknyOBdRqVuQoDVL
-         7ET7sRwnh+gZq5MDMjS1tlzGHYF5VbcM8TAThFxaWruKiPuNB2ujPrwne1qdbYwjR3cp
-         6zO0uyL0qh8C48Oj7Sj5+y7VnMfBHkoeFXDU9Erw2uNx3oBvFXPz4I9g69ZMvXF4mU5T
-         cN2dbYpc/G8dxPqSEVb/qsyrS9KPJLjSmgQg6qDAg55VlnhriZIG4vs5wl+7WIITJcBJ
-         avyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797259766; x=1797864566;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sUCz/LMzJEZh59laI3Ek6xEI7wrBWHkveBfsUZ2oxjI=;
-        b=LKqQJbYl/bnTiOZnWQXYEiI+xIRSafqLS09+kCMM2mAiPgQU8ycYWmH56MFF65FCg/
-         kpge6c8PVtjJ9cWP+xxW7pYI3Ta95oNtUV3riMC7s+X4zShmMsISAkXg82nsidvLQHLQ
-         xXntRw5pj8eaaIWmGUU6WoZ3bMZy5Pr87InIpNn5CQxjZ08gDCHDniqNg/Bf+XU5wE50
-         10fNmk5EWDpfUnzclmHRiykwkJX+phT91bniyc02OizdsYkcd3Ae487J4AeuG84C6QD+
-         89kYlMPP5ii99hUYXXBJWHppKzGr5kfjXaYV5+hmapnEjALBirJ13Brjt8SHuBoqQBhO
-         oKOA==
-X-Forwarded-Encrypted: i=1; AL+hErGaQ+VuwOmuH7hhBZbJ3EdF/Wfq7fgCg/OpnZ2k9ZYN+CnVC3w7aYD0yNUzgA/eDzYIygwaBdXyFyAgmpBk0A==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/s7eBLcaJshgfh1laaJEdC6hnEahJnbkL17DrdWfThEYDxNYjt
-	l6y5F7MAVglp5yKkY1mnYyIxxN+mtohk6NPMw3/iWUBVky4dzs/aFbj5SdlDg5cucWVmYr3NuJ2
-	uHh77wCTjJ2uozFla9TKplyy5VYyNRmYs5nDv1ZriTPNCjI1KHsOH6+EIuRDp9KR3GPBEbg==
-X-Gm-Gg: AZFdTZfoelYztkkRYoBJngD6yKSMfhLErC2gVYRKuR7Hzn3b583w5tNNTcI0L0hj0Hw
-	3gD2mLLDZgppHYk7OrDeXftY9KXuYEzn1CTzIdLkpDsSd+wbVKx/wgQG7kfVruO9Elpd+Zq7CWK
-	TEJiqxsMN6nVkCo03COJIz5/hmBOXnjXB6v5krEdV6eF7ezNeVBPaLSb2glgdAKn2EK0Hao4e67
-	Kc7Y4Qc9BsUkCjIpGvacKw88+e4yXdFyw7Fdui0MdZudGUkB4YfZ1D3tqEkOEG1B0wJPwUxh4bJ
-	pFRROGFznDus8BVET5btYeYv2Jbrwqum5DQxafzqcVv9xcrcNNfqNWiZQeW/6omqXPO0wFr9jGk
-	UOVKIHyWoJviJmSvnjCfbCA4PiEoDk2gW+/JY+hlMZwhjiW3b2ipat2MUWUjLiW3aNcmdw5onFI
-	1pwkFBwGc9AyE4suOVXIRdG7r13aa6/wKKpbS8/w==
-X-Received: by 2002:a05:7022:b185:10b0:1b6:2f95:597c with SMTP id a92af1059eb24-1b62f955bd2mr3640214c88.21.1797259766169;
-        Mon, 14 Dec 2026 06:49:26 -0800 (PST)
-X-Received: by 2002:a05:7022:b185:10b0:1b6:2f95:597c with SMTP id a92af1059eb24-1b62f955bd2mr3640183c88.21.1797259765508;
-        Mon, 14 Dec 2026 06:49:25 -0800 (PST)
-Received: from hu-jjohnson-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622146e01sm22813952c88.9.2026.12.14.06.49.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:49:24 -0800 (PST)
-From: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-To: Jeff Johnson <jjohnson@kernel.org>, Vitor Soares <ivitro@gmail.com>
-Cc: Vitor Soares <vitor.soares@toradex.com>, linux-wireless@vger.kernel.org,
-        ath12k@lists.infradead.org, linux-kernel@vger.kernel.org,
-        Nithyanantham Paramasivam <nithyanantham.paramasivam@oss.qualcomm.com>,
-        Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-        Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-        stable@vger.kernel.org
-In-Reply-To: <20261126175323.2390231-2-ivitro@gmail.com>
-References: <20261126175323.2390231-2-ivitro@gmail.com>
-Subject: Re: [PATCH ath-current v2] wifi: ath12k: report TX status for
- broadcast and multicast frames
-Message-Id: <179725976356.517218.2068397706152894208.b4-ty@b4>
-Date: Mon, 14 Dec 2026 06:49:23 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=pnscripts.com header.i=@pnscripts.com header.a=rsa-sha256 header.s=default header.b=ar/HOOcO
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=pnscripts.com; s=default; h=Content-Transfer-Encoding:Content-Type:Subject:
+	To:Cc:From:MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=d9GdJ1bEdhUHY9tduBH5BjHvx0aeFrI9+cBsKmojJvQ=; b=ar/HOOcOKkTP3ch2kypGrmyw+g
+	9TlNXPiKlfNdLSuVM5jYOmo2KF5fZU0tyN2OodftrX0Q7VszX5aRsbIJBzFx+p2SwBMmpzwSPXQ88
+	OXvLe+Rc9FgeV+Nawc3OhhHRjdJ5b+/msqu/JJw67BaZu6i8DXvFMng6DNX7qavdB2aU=;
+Received: from [46.232.159.162] (helo=[192.168.0.29])
+	by supremecenter.com with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.96)
+	(envelope-from <office@pnscripts.com>)
+	id 1xd7Ua-00BxHS-23;
+	Mon, 14 Dec 2026 14:57:32 +0000
+Message-ID: <9352ce42-0584-497f-babe-5d52c9c91984@pnscripts.com>
+Date: Mon, 14 Dec 2026 16:57:31 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -126,59 +59,83 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+From: PN Scripts <office@pnscripts.com>
+Cc: linux-wireless@vger.kernel.org
+To: Ping-Ke Shih <pkshih@realtek.com>
+Subject: rtw88: 8821au: USB -110 timeouts under sustained download, then
+ rtwdev->mutex blocks NetworkManager
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA1OCBTYWx0ZWRfXwpIQj8t+qaK8
- vL9CAt26cvdp/66t88oCGEMih57r5mWaK+tyQhR0gZ3lOS7XdoY87/ekU40ONXj1Bm8A0qsW8Mp
- lcv+/KGmhhn+VEVXXsAnrJxWxch+2Duo3cW3U+K+IgXo6O1400VdoM/FllnlAe2gUgSQdyHaZEc
- DT2tLj2LEg1ERIbWElkiNhK3RlzmqeGnORbFuRj7rsLnTQV5E82xIkQ3Je3FLHKNzmOPtn4ly4V
- YQ9RaE6p7XRGppRz7GJ4YXK6hLYEjXpxtdPaHW4rRNj2YE48H/FyR87maNX4MGoPwLqlsGoXzQE
- MMntNKNzXdXyJQHOMj/qF4EYG1+y7kMfuarwygFfo+hCRmyvotN3dCliX0AzcaB5yi6h66nJd9g
- GOaTqOpxbgB+9zRpsb40BlbP5nIpTQyKPKoemxqymQfhBWhcRIc0Y+H+KyAqs0AlHKPItVtMRuq
- KTUl6uvt5N0fXqmx1hQ==
-X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b2001f7 cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=QzkqsynPb1MxUPNJpdAA:9 a=QEXdDO2ut3YA:10
- a=vr4QvYf-bLy2KjpDp97w:22
-X-Proofpoint-GUID: z59i8vvSSNolugWjsKsZufZvals7ZWtx
-X-Proofpoint-ORIG-GUID: z59i8vvSSNolugWjsKsZufZvals7ZWtx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA1OCBTYWx0ZWRfXyA2Ov1FWVI4/
- tdOgIkIS4r9xnIV/Lvn/wBek6hONZbkCAs+C3fAiwFKJA3lNI2IzRfRZDTZ9/JEcYR7aql+2ul0
- YqfD2aRZwJefa469fQIIsRnri5VkXk8=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140058
+X-Report-Abuse-To: This header is automaticly added by supremecenter.com. If you clasify this mail as a spam, please forward the message with all of its headers to abuse@supremecenter.com.
 
+Hello,
 
-On Thu, 26 Nov 2026 17:53:23 +0000, Vitor Soares wrote:
-> In AP mode, once a station is associated, broadcast and multicast frames
-> sent by the AP log:
-> 
->   ath12k_wifi7_pci 0003:01:00.0: dp_tx: failed to find the peer with peer_id 2
-> 
-> These frames complete against the AP's own peer. That peer has no
-> station, and since commit 981050b918fc ("wifi: ath12k: Fix TX status
-> reporting to mac80211 when offload is enabled") a missing station is
-> treated as a missing peer: the frame is dropped and an error is logged.
-> Before that commit, the TX status of these frames was reported without a
-> station.
-> 
-> [...]
+We see a reproducible hang of the in-kernel rtw88_8821au driver under
+sustained full-speed downloads, which then blocks NetworkManager and
+other tasks for minutes. The only way out was to unplug the adapter.
 
-Applied, thanks!
+Hardware and software
+- Adapter: TP-Link Archer T2U Plus, USB ID 2357:0120 (RTL8821AU),
+  USB 2.0 high-speed on Intel xHCI 0000:00:14.0 (Dell OptiPlex 5050)
+- Kernel: Ubuntu 7.0.0-48-generic, firmware 42.4.0
+- Options: rtw88_core disable_lps_deep=Y (confirmed in
+  /sys/module/rtw88_core/parameters), Wi-Fi power save off in
+  NetworkManager
 
-[1/1] wifi: ath12k: report TX status for broadcast and multicast frames
-      commit: 08b74cea6b1234f1bd23f02424322b2c23ea2bcf
+How it happens
+A long HTTPS download at full speed (about 7 MB/s) runs for 5 to 10
+minutes, then:
 
-Best regards,
--- 
-Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+  rtw88_8821au 1-7:1.0: read register 0x4e failed with -110
+  rtw88_8821au 1-7:1.0: read register 0x60 failed with -110
+  rtw88_8821au 1-7:1.0: failed to get tx report from firmware
+  rtw88_8821au 1-7:1.0: write register 0x4e failed with -110
+  rtw88_8821au 1-7:1.0: write register 0x60 failed with -110
 
+The link is lost, and about 3 minutes later hung-task reports follow:
+
+  INFO: task NetworkManager:1443 blocked for more than 122 seconds.
+  INFO: task NetworkManager:1443 is blocked on a mutex likely owned by
+        task kworker/u16:2:49.
+  INFO: task kworker/u16:2:49 blocked for more than 122 seconds.
+  INFO: task kworker/u16:2:49 is blocked on a mutex likely owned by
+        task kworker/u16:3:76.
+
+  kworker/u16:2:49 call trace:
+   __mutex_lock.constprop.0+0x554/0xb10
+   mutex_lock+0x3b/0x50
+   rtw_ops_set_key+0x5a/0x220 [rtw88_core]
+   drv_set_key+0xca/0x200 [mac80211]
+   ieee80211_key_disable_hw_accel+0xa3/0x150 [mac80211]
+   ieee80211_key_replace+0x3eb/0xba0 [mac80211]
+   ieee80211_free_sta_keys+0xab/0x110 [mac80211]
+   __sta_info_destroy_part2+0x4d/0x1f0 [mac80211]
+   __sta_info_flush+0x1c2/0x290 [mac80211]
+   ieee80211_set_disassoc+0x6f4/0x8a0 [mac80211]
+   ieee80211_sta_connection_lost+0x55/0xe0 [mac80211]
+   ieee80211_sta_work+0x6a9/0x720 [mac80211]
+
+So after the USB control transfers start timing out, rtw88 seems to
+hold rtwdev->mutex for a long time (every register access waits for
+its own timeout), and the disconnect path in mac80211 waits for it in
+rtw_ops_set_key, which then blocks NetworkManager.
+
+It happened three times on 2026-12-13 (17:18, 17:50 and 19:19), all on
+the same port; the 17:50 and 19:19 hangs were already with
+disable_lps_deep=Y, so that option alone does not prevent it. After
+moving the adapter to another USB port and limiting downloads to 5
+MB/s, there were no errors for more than 20 hours, so we cannot tell
+yet whether the port or the rate matters.
+
+Questions
+1. Is this a known issue with RTL8821AU on rtw88 USB?
+2. Would it help if the USB path gave up faster (for example, marked
+   the device as gone after several -110 in a row) so the mutex is not
+   held for minutes?
+
+We can test patches on this machine and send full logs.
+
+Thank you,
+PN Scripts
+office@pnscripts.com
