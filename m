@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247425;
-	b=v435QAanFEO6FRDTfiLe/WbZK/aox1lzCYoSejzGs1Bg5G71wGCIP7VIszcu+eWZw6pz
-	 n3yKHMhuVzWVbjP94ZEO2mMxMf83QwCBPN6w0RZgS3V1UKFkJ/JOKFGN2y8PCjJOKCcD+
-	 b+kM1ug0Fd8KiXPQjpL3mtei19G413Ho04cMnL6dQmBhbDMgyQK+NfgjM+DvoQYyULy4M
-	 9dXD2RTIbNmxjcd99tzf2p9T3m6RiLIjh7OAwjB9+veSHTGH4j+8IYxnSSXQWJSL6d/zF
-	 91ptVkUuSreQFQyQBY/ZWV44co+nmPneKuxnY+GnSxM1sgxKOhSwyhrUg9Lz2oYVLvA==
+	t=1797249372;
+	b=sxhV8UG047jXOgNveCmZJOss714yMb/ZyhCHuMyiOsZy2Gg2Vc1jF+3kJMc5ZoNccsRv
+	 WdR9HCgRNuMVSxNZs7jZ2bnVB6M7UU3Ew2jaJaqIn5BaYSQA1fivLUDjRlnh+zuZde2kz
+	 z4zWrO2iaep8rcZrRIJvM0ar+A/YePvpzoCkUz6SvYhJjvTZz7Nvhlv5hqZ2HcOVI0j0W
+	 RLYmFbkaXyA6behUXpwyBwwHmxrUqsxFFFR9/ITJcc1D8rN012yZzd7bdZhUBLG3xoGqW
+	 JQ5lAEbvKjH23TR63RYyyn3inJy/UCZ72ZCIHsGIAlollIL4EC6XLObngb1pzw5QDNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247425;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fFHrhmHIH8mIxt53N6GZGN0zC/7DZLtv+k0asFd8XME=;
-	b=nUyW5gDhtYHM/5/Iwde/nOaCcSzF1Lt4hLD+ld2D/YVs7NQ0pIaHubNUwJDI22aMwzCC
-	 uW5U2PZ/V6GnF47ucb25tJFsarl5XKUfFxI+7lYKPOmRmsNkZhyx7Yv+q2R0HNv7TdAnq
-	 KPwvokCy5HiEiOaB8auJNrFDJC5ZAAa0q3h8Gg+IeWM2s2cgDJNrpl/bFv2b72oE10xox
-	 HZw8s98vO/3wqFVLzr+v/260eN5e2WgAecx5cdvzaZLMfv/3LQgHWc0tN7wFgtwWwC4Zh
-	 0oVu6Elv8SZaa5CHqJrGP59Fy8Ikz5hbJ6aitvGhTKzHA5GGScR35tK4RrbmOg/TCsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797249372;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=tKOD4N4hBqbkLsC7Umd5RQGl1XYYJgJRkO4C7ltxQRE=;
+	b=bM5hTIq6th9aks1CjkqHN+332+iLL1FlkeAI3Q+G4J67LqFpAiSsi1jjobTdhh0ibm1Y
+	 IYE3XRUdZ8MSHFMctDdGpzVChAnYfDLXwFJ7Nnzewb8k+NpqhvBiX8PiW8bFonNZhxA7F
+	 XCvHy52mkcDv3hreTrOz3gfUoC/darvc9IAqQ4zFG2yUKeRr89iy4jrt47fB2I8wMnnT8
+	 m4gaK6FQg2ZDtTasuKzuGyShQ8po+NOZytS+vBXe5gz9di3Z8pjSOcpxiYs30i43Ejy2+
+	 lPH35q6wUhWHGvb3jEmaDMPn88cprdc6MKJV77oBn54hTWQWOWW05b1F/FLDSeey5ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fazEZtVg;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	arc=none smtp.remote-ip=185.70.43.166
+Received: from mail-43166.protonmail.ch (mail-43166.protonmail.ch [185.70.43.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A124606A691
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 11:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A124606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fazEZtVg
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd829e7984so6546285e9.0
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 03:23:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797247422; x=1797852222; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fFHrhmHIH8mIxt53N6GZGN0zC/7DZLtv+k0asFd8XME=;
-        b=fazEZtVggWq1A84DkHUgT2uWmBYVSG58bf+n3gBAe6Dl5ccd8IjcVpSjHit8ljze3C
-         UbEz1ddMnAuSDwuOg0LmoUyoPsQ5IfOH6vWKWzTg3XBD5r23CKkKngC1HtJo3Ae4XX5Y
-         gCZiX8d3U/QLrCFK3l8rozZbWNJjF8DRGOuXx/wI3gYdHzIcKQ7djEGo8SLpdGfdhAfe
-         HQU1deRLY8o/XBzcrzo1f+covfZRR2vkI+pjiLyYgYHW/QxLn57d1buYFbm0F96ZzjW7
-         L81oSjHDk/LD3c/eOhCZ1kRn9TAgIHcC5TNClU0XKHYM88TRfw1kPgAQNEUUfHblN99C
-         D3sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247422; x=1797852222;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fFHrhmHIH8mIxt53N6GZGN0zC/7DZLtv+k0asFd8XME=;
-        b=PhN5byqJkvSZzkKlnowZEMJ+lZUoJ7kbONHl+IlAgWo/b1izEmEeg92FAbMygmwp0C
-         GjxmPNA72uwNlTSzTizixD7dVGTzG6F2OcqaiRWFJXwWZX2pYLmO5aYjcK67tiWSWotD
-         CrrvQAYdSzfuDxlN4f788nOtdrSqOhRvouykICm+S20Eld+dCBSdzMEUMecLjC3deJJj
-         A1NdxU4ZAWVtA4xE6RoisqqkvXRrq/FmXo55G2HIvxTIbQAIZGFiEZ8m49KNwyi3OFGw
-         86M+odqPne3uK1mvWLgI9eFvqzFnSEZbXIgWWf7WYrY8pGVjwbwSvpPTPwX7UltLQ0xG
-         1ohg==
-X-Gm-Message-State: APuU4Z8O33Aqk4drnA5Yl/a8TaLDn9KL3/+wqDy20gPR5qjA2cDYcaC+
-	32DCqbXCmEg67RMJC2SJMsPtNqJurczbYxey+SN/ycFV+ZEYEAN30o8cGH/YEg==
-X-Gm-Gg: AZFdTZdbUvPRz0MkFCxw8znDLc4pTsL3ttOMU5WsoTZ2QOIhhc8hjOxOFr5xcMiSdzP
-	QyR0r4ribme8sAier6SoFcOp8wXyH6/+RQ7//bmhKeKFU7QX9Dxn50pDPobjHTOw3PiI9WAZvHC
-	nL714CLOQYS7Ld8MWcGPqu6+Usxf8S8p3DmtvdQP1vpb7McGi0ZuNUp+EutMnjLgci6BobYYa6g
-	4IJMeDcy7+JFejtSOQhcrqNR7hXf8QxuxGOCRmvHN4WfHPhT4sfcFUNYLGI0xL4GhDRQZ6cmspT
-	b70zrtwYuYAF73V0W10oH1jMt3qeerZVqJwNgX/pCIX335Nq0IAvUDjFM1YUu0EDNz6KbXhvvmQ
-	41NTu7Pm9Bo0pFfUc34O7jWVR7xdRTAjv6a60esYVlzlJ1MpwpSvTCT/CcOOhvaBRM5R5LMdwRu
-	nE1AmHVPE9AYHHxca5D5HZeAMiZoZyKqiIz4xZGP9KaXzw/AaEAO2QMUAwUbuS7Pw0ruAMPsFaO
-	zUM0GaFqP4qKQYsPC1j3TM+SdrS9A12O9jNYziDG9nVHCzwbTi1Eh54agk8m2A339NawyBknFfa
-	kpYjhEzIDXDkiAa2B6XlJfDpHA==
-X-Received: by 2002:a05:600c:3b2a:b0:4bd:84dc:6b3c with SMTP id 5b1f17b1804b1-4bd84dc6bd7mr30729445e9.27.1797247421340;
-        Mon, 14 Dec 2026 03:23:41 -0800 (PST)
-Received: from home-lpt-1 ([89.169.10.167])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bc2a70e0a7sm271004055e9.1.2026.12.14.03.23.40
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 14 Dec 2026 03:23:40 -0800 (PST)
-From: Valeriy Kosikhin <vkosikhin@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: wireless-regdb@lists.infradead.org,
-	Valeriy Kosikhin <vkosikhin@gmail.com>
-Subject: [PATCH] wireless-regdb: Update sources for Russia (RU)
-Date: Mon, 14 Dec 2026 14:23:20 +0300
-Message-ID: <20261214112321.81871-1-vkosikhin@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3504D606A31D
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 11:56:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3504D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=h23h3idxgbhk3ialywqveyg47e.protonmail2; t=1797249367;
+	x=1797508567; bh=tKOD4N4hBqbkLsC7Umd5RQGl1XYYJgJRkO4C7ltxQRE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=CTcxd8gZ/qJdDvV222Y+Zn5Pe7/iEMgeIucnXgTov3h5XNUJJXzgBbEENWfWDzD2k
+	 gUftjODcjMGbs1K8+rAx5kfIiEgp/TWtlOM6y1T/3H5AoBy+97YFmBvAB7lWXaILok
+	 jSLK5TgbuAmVONBdCCzjzAEgb1BgbYMddT+G+mQ4kKsSLt3agNjh0JUqqkNjQ9uljV
+	 QtYjTiqK5IpH8o4y5Wt0JuhX0Y3hsq8KE6R7/spLuWWqEF/KFkUr8MuB966KbNsiwD
+	 EQT9AFrt4lA/4brZrlFNfvquK4yVbZldtwBWwY5ke2oruKHvdnmh/NaHgFm6G0ivI4
+	 KvkEWomLwDAFQ==
+Date: Mon, 14 Dec 2026 11:56:02 +0000
+To: martin@rfdeck.de
+From: noliox <noliox@proton.me>
+Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>, linux-wireless@vger.kernel.org, pkshih@realtek.com
+Subject: Re: rtw88: RTL8822BU (2357:0138) in USB3 mode: chip rewrites REG_LED_CFG bits under load, throughput drops 3-7x
+Message-ID: <tRJtZT3KmHNbT4a2npZzOfsClTR5gqiDRqAUzjenasUrYlXKcfEd2z9hPLXx-s2eu_kZ2rJ-U2Qz5MHhq-NtCXNNSaDXID4rZccZq9acEYM=@proton.me>
+In-Reply-To: <20261212165831.Horde.FKoglxajg9ajXfiRPSAkfQk@mail.your-server.de>
+References: <D04iKGmP_mh7nZPpMULYtCQzmTqJ9dNsOeqAapYYpI9SZvcMUUm0V59DFeN6uz-ubdC5-1zxxyJWxW1shs6uClIvs07N_tQ5vgkRNg8o3Sk=@proton.me> <0b2383fe-a9cd-4997-a6f3-1e5530a56fcf@gmail.com> <20261212165831.Horde.FKoglxajg9ajXfiRPSAkfQk@mail.your-server.de>
+Feedback-ID: 215756000:user:proton
+X-Pm-Message-ID: 2c3460d827edd0df0799e8fed316cd19c9438b7b
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,72 +61,36 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The source currently cited for Russia is not enough to establish the
-regulatory rules. Two additional documents must be taken into account.
-Also, the URL is not a primary source from a government-maintained
-website.
+Hi Martin, Bitterblue,
 
-Provide up-to-date primary sources as original documents along with
-their subsequent amendments. See the linked lore thread for source
-analysis and discussion. Amendments irrelevant to 802.11 are omitted
-from the list.
+Thanks, that is a very useful independent reproduction. Two points from my
+side:
 
-The actual rules are already up to date with Russian law. So, this is a
-comment-only change.
+1. In my setup (firmware 30.20.0, about -70 dBm, a DFS channel) this state
+   comes with a 3-7x throughput drop, and clearing only bits 31/29/28/26
+   from userspace restores it within seconds (8 restores in 5 runs); the LE=
+D
+   bits alone do not. Could you check whether the drop appears with 27.2.0
+   when the signal is weak (around -70 dBm)? That would tell firmware and
+   link margin apart.
 
-Link: https://lore.kernel.org/wireless-regdb/260417060000.ru-analysis@gmail.com/
-Signed-off-by: Valeriy Kosikhin <vkosikhin@gmail.com>
----
- db.txt | 28 ++++++++++++++++++++++++++--
- 1 file changed, 26 insertions(+), 2 deletions(-)
+2. Bit 24 changes between consecutive reads in my usbmon captures, but I se=
+e
+   no host write that sets it to anything other than the value it just read
+   (the driver's read-modify-write writes it back unchanged). So its toggli=
+ng
+   does not show that the driver's RMW is acting on those bytes; it is the
+   chip, or a read, that changes it.
 
-diff --git a/db.txt b/db.txt
-index 1116f4b..90037d1 100644
---- a/db.txt
-+++ b/db.txt
-@@ -1850,13 +1850,37 @@ country RS: DFS-ETSI
- 	# 60 GHz band channels 1-4, ref: Etsi En 302 567
- 	(57000 - 66000 @ 2160), (40)
- 
--# Source: https://docs.cntd.ru/document/1300597464?section=text
-+# Source:
-+# SCRF decision 07-20-03-001 of 07.05.2007, "On the allocation of radio
-+# frequency bands for short-range devices", annex 2 as set out in the annex to
-+# SCRF decision 21-58-05 of 16.06.2021 (2.4, 5 and 57-66 GHz) and amended by
-+# SCRF decisions 22-65-05 of 23.12.2022 (6 GHz) and 23-68-03 of 27.09.2023 (LBT)
-+# https://digital.gov.ru/uploaded/files/prilozhenie-k-resheniyu-gkrch-ot-16-iyunya-2021-g--21-58-05.pdf
-+# https://adm.digital.gov.ru/app/uploads/files/protokol-22-65-gkrch-23-12-22-dlya-sajta.pdf
-+# https://digital.gov.ru/documents/protokol-gkrch-ot-27-09-2023-%E2%84%96-23-68-data-publikaczii-27-09-2023-2
-+#
-+# Ministry of communications and mass media order 124 of 14.09.2010
-+# "On the approval of the rules for the use of radio access equipment. Part I"
-+# (up to 802.11n) as amended by MinComm order 129 of 22.04.2015
-+# (802.11ac, 802.11ad) and MinDigital order 321 of 06.07.2020 (802.11ax)
-+# https://digital.gov.ru/uploaded/files/pr124-10_1.pdf
-+# http://publication.pravo.gov.ru/document/0001201505180039
-+# http://publication.pravo.gov.ru/document/0001202008070002
-+#
-+# Government decree 1800 of 20.10.2021 "On the procedure for the registration of
-+# radio-electronic equipment and high-frequency devices", annex clause 14
-+# as amended by government decree 897 of 01.07.2024
-+# (transmitters up to 200 mW in the 5/6 GHz range are exempt from registration)
-+# http://publication.pravo.gov.ru/document/0001202110220034
-+# http://publication.pravo.gov.ru/document/0001202407010020
- country RU:
- 	(2400 - 2483.5 @ 40), (100mW)
-+	# Band allocation and registration exemptions both permit 200 mW, but
-+	# MinComm order 124 limits 802.11n to 100 mW here, so that applies
- 	(5150 - 5350 @ 160), (100 mW), NO-OUTDOOR
- 	(5650 - 5850 @ 160), (200 mW), NO-OUTDOOR
- 	(5925 - 6425 @ 320), (200 mW), NO-OUTDOOR
--	# 60 GHz band channels 1-4, ref: Changes to NLA 124_Order №129_22042015.pdf
-+	# 60 GHz band channels 1-4
- 	(57000 - 66000 @ 2160), (40), NO-OUTDOOR
- 
- country RW: DFS-FCC
--- 
-2.54.0 (Apple Git-157)
+To separate "a wrong read written back by the LED RMW" from "the chip chang=
+es
+it": I will disable the rtw88 LED trigger, so the driver stops doing the RM=
+W
+on 0x4c, and poll 0x4c and 0x64 read-only at 50 Hz under load. If you can d=
+o
+the same with debugfs read_reg, that would be a good cross-check.
 
+Thanks
