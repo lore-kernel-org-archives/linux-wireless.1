@@ -1,110 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269108;
-	b=mVZwAoEDVOnJ1kO4wVFqpKz2hhVv7GR2fhp3RW1UvV9WTFmanzZF+iJjQ3iPkLjbQXmU
-	 OJMfete2YuYtsObEWTHxkPPPQmUYcaRB5GsS4D8qnzVgACg97CrllyvPOLBBprnCS8fYC
-	 q3vM9fnN7H26sihj9bG4S5QPBHcuko49cNqqvZjdh4lOJNi7n1oqvoUHkpbV2uqH6Aksv
-	 viD/J3M7s9FbuvDS7lQxowfc0T4jzBvWWCv3rhGk+IPDA9AUhcdfP0Ce29gOP3RF08A+8
-	 HG79NrDZ8z0eENjCvTs/W8MmdGACHT192kpwfEuWYI/1ooD+TtNfeBaPd6YGUIkM4oA==
+	t=1797271616;
+	b=0lwTjNYido9rMt6f37E6djEALI87spz0wzGKWH/L7hDJlZg4DVwlRWgWObWEKa1UbHxU
+	 YKTSdl3d5Tlh/bDZHFvrJFPY+yC3GPEvUzGWmQin/6r4hU95F8f8ySf0BB5eS7qRPjRiu
+	 rtZ7nYSXrt+tpSe4nrtjsDyM4dIphrAs5akPK96PIWsR2m5xGDLNzK+XpTM8DAlHZY6hy
+	 NJj/cQGkkAjZetvf41ayW8mIsuDGXSx0LZ5F3jmDyfTmW1IORfyAE/m/pTT6A9ZLJxduT
+	 oDcttZWPdOPXpopV3xwdjbvExe71HIC+5THGltY9tDHeC5uIcUeECqGIspGLYOkW3vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269108;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=IArrnqYxT6apyjFzewDvFWUxseaqHD8GahMbngLXOgU=;
-	b=5iIsn/kyD9K49CLSK7Qz6mLdBFZCPJqLWjwc5KZoduasOQ9qTHMDHJAY+9FuhVxK1NDR
-	 BsoVI/t9Qwb6m6EsyNJLcaZsh2Wc5YcPb68iejQfFYYsbDjP3pAeCiVFEp+5+1MWn0151
-	 M9/wSuIcXYH3RslcAXMs6prn62MZl8JOwBNKNz136rMWnEkwE8bfFJqJuYeW+vLPQo1eg
-	 +SCE+jJ6vCITI8I9scR2xbLih/RppIaohjG1jTcqhEZUXLavm91nney+k6akWJ5VYbSiJ
-	 HBzKtDFDH8uYWtcqRLDbD44q4nAogB/z3PktoO7gD9CR7ImeYC8MbE8sbBd34aZYRUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797271616;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=HFb3TebaxS/L9h/lYcZA0gZAeihr087p4oaZq+3tzss=;
+	b=SVAAhDXLe0P5Xo4520wl7MjTpGxUupE2D45zvypiHYB/b53HcsKCsx4g4djFCtRPK+c7
+	 Z3Yl311UStvepa5f+q6UVoEUDOI3M/0+p7nClgGXHR0z5VEx1Sz+G31ojFmxuIleOuq9E
+	 roYCmQON10oTE9KPYUEyD+Sz2UeGhKqsb/ubcBO0dBiCPgZfN3RWeDhQoqYRH8i8Rug/U
+	 3H3WPVIMU3OPdxqtZ2WvEykdUP85kUk+V4fACL4tpWjb6r7AyKgVUJw2Iz5aroFrqM7SX
+	 rXiZqWcGIcrvdpZGmv3kJLiZFN8H8UjHZQuhXcDo9IZ+RB5/rSNhmkhqY+JnBXp0yuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=COTf5ECX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KtRawRXD;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjQtBEfJ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA324606A32C
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 17:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA324606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF58606A31D
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 18:06:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF58606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=COTf5ECX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KtRawRXD
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEGB1ri1745321
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 17:25:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IArrnqYxT6apyjFzewDvFWUxseaqHD8GahMbngLXOgU=; b=COTf5ECXmOiStK0S
-	P36WEJak7UX4Op+fX1PCpij10HI53/i3UuNFy2Lhc8jAKsF+TExoHvTRrvZz34pe
-	RwzaGMTEUkeu0+zRzZUmCPiM4a2Ptee2CCnTV1a1kpU03a1507JOK06g4GeiR3uV
-	OOv3UdsDQOf8AsymKiPaKZpJYGmH4+Vt9GCa2dUMLe+bRpbpeSJNL05iE/AdOLTo
-	xFjQbEE4IzJEoTZl7CB1Q0XZiXyHuTGF6h4RRHGwhfAP9inHvqA1F1cJW/eHu5Nd
-	R6RZz3LqT4ZWhNjyo/6IXy+t75ucEKN07Lw0f293JYsbUfi3qGWvV7sChct+egY9
-	mFxhzA==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8gshr1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 17:25:06 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so2163242a12.3
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 09:25:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjQtBEfJ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so8656725e9.2
+        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:06:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797269106; x=1797873906; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IArrnqYxT6apyjFzewDvFWUxseaqHD8GahMbngLXOgU=;
-        b=KtRawRXDYLbo09xXG+o1otUeyc8KC2O803b4fqieQ/jZuSPieP0u8xuM4/do6prJMT
-         VcosZ5Rof+ciG3JfG5wGNvfTyWoNCQtJi76ODTMrDWNMcPhqFzX1ediCeHcg0FgAla4A
-         Id/D8D3/HFcUMjqVNLkhNtJ5cgMqoX/P7jDaK0cJ3WYEF/uviOQa3yPgWjnGC/R/7Ap0
-         Y0uoICRgbHI4aMtBPJsoX1tYn3Swuxcm+twRGJPtpR97LZ6ECDZkIbuKG+Xzmo06pFIH
-         5F9RtkZusB8M3ptNZdvuHAbkRLqC7f0EACl5DDf+d3gNa7PXAzcaLCdOp8WhKO9FPFiq
-         bnPQ==
+        d=gmail.com; s=20260707; t=1797271614; x=1797876414; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HFb3TebaxS/L9h/lYcZA0gZAeihr087p4oaZq+3tzss=;
+        b=rjQtBEfJodf+KqdTzjY7iusXPT83Cw8Sup7hAB/J0qhVZ1jWqYmqWpn3++pcLHWfmO
+         7CCSrDoYc0ktVA1p38yV2ldH4IWbUJXCoP39Q53E//n2TUVpdiJCWkjnnjXuFCdlpXay
+         E1TSvULtBZI1lGvlpzB3WOm0gynHKjkbRIJL9VAAcB1su/FzRApNJb5ko5Z8CbKQA+oU
+         Z5A1aOjAWf49zX9Sj8F/KYuUqS2XqjDOb+DnxrWnkuOu/IpTJRvtqpOw+KvuWJCUc+1a
+         pHjukHeptOQk0CADucwbjOPpUUu8GBbrpdBIARF4AtxbHQepW4adqN3/U+FSm9kA+aYF
+         8KJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797269106; x=1797873906;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :from:references:cc:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797271614; x=1797876414;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IArrnqYxT6apyjFzewDvFWUxseaqHD8GahMbngLXOgU=;
-        b=MJA4Q38iI01WOANwriOTHApAyQkZL0TjUCP/nfOxMDRBR8LY0ptLLlkWGBvUj3Xz05
-         eCzuLiaG+X5n+/Cn0QtAR8l5exmyemlGe7pdjAkwv/2wYr4lJlnCN5Tk5dZkwQHrnMgg
-         fT5NN7TPg6QIHpAlZOBnR3xk52iQADkt71XNAHUXtuPAH0O0F4K+KadVn/VBknr2nJAd
-         05ZBV/dhcwYupD4Ay1FMLH2ydVDmAL6QOqkx7cmATQVyLPdga5IJJt9xl/Tg4p+VN4Yw
-         6Bx/B5Z5E2pVc0n54UUzdlWFSWzJllfKGUot+5H39bRLZy3TV/uv7yrGI/dy/3KzYkSC
-         Svyg==
-X-Forwarded-Encrypted: i=1; AL+hErHvSCDfop+0vQU+SxulyKJ8kanDcyByN55zbXKShwLKTNwKe6ho2Ga1TXn9fHRlr8RpS4X0n7tU8asGeQesqA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXpsUkqT94vCJBpqkcVLc9OqRq7Ogmcp5Kj3+NqhlJIqtgbbHN
-	U5FWL0/Lr0jrzQl2Wf72CovY9ruNgJA9b4cIUJKegCZh/sTCQcPyZ8k+5qmubiFaN/UdXTyVSh6
-	PUDQ6qtawAHQdRUXkLL+TMHf0oW3ZTBxaD+yFfkIrMrIuSyHHL2VsGNaGCNUYr8h1a4gsmw==
-X-Gm-Gg: AZFdTZctFBOnBaAySHNue8xE0Z0tmDuMplZcJ6zCHl6bjrS4EiYprQALmXP+D8IV259
-	1DCyWjhwY4R5LgNBlxsx2KiubVOHQJTwzp0nJusXzb0vx32ff8IbMXBoqp1SgAXFmlsJQdS2wii
-	2xtAuhyX9dqn7w2es5H8qpMpL39ogCiCI3SH9vxuC4qIOTGa5updO9BLZS/HKThKYDR0aUbnLMh
-	eCiDgNWGRcvjXEtd9VANPkDik3kERdM/AfWavUV1uB1fVtDuu+AH0boUQL34wwlkEFl26JL/aMY
-	ELXmjeIgpckZVglIEyqNI9fH8yT6H2OnyBAcGM/OCKaKxXqfpWz/Y4hoQabg0EFXrCSOkY7OwP0
-	TrVPAVBQydbziEOFU8wHe3JI3Va5e12VpMX5kR1FnRc886pm7TTK+PW+mp6O+2WgNoueT77E/op
-	HyLVNw/lPWslIe2UJXobzzPeVfd/c=
-X-Received: by 2002:a17:90a:1096:b0:3b8:a67f:995e with SMTP id 98e67ed59e1d1-3b8e9d2c24bmr3898590a91.1.1797269105936;
-        Mon, 14 Dec 2026 09:25:05 -0800 (PST)
-X-Received: by 2002:a17:90a:1096:b0:3b8:a67f:995e with SMTP id 98e67ed59e1d1-3b8e9d2c24bmr3898575a91.1.1797269105329;
-        Mon, 14 Dec 2026 09:25:05 -0800 (PST)
-Received: from [192.168.11.102] ([124.123.81.254])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b92b5ed30csm932270a91.7.2026.12.14.09.25.02
+        bh=HFb3TebaxS/L9h/lYcZA0gZAeihr087p4oaZq+3tzss=;
+        b=fca24hAHjK8mRM1wNP8MHnShgQNMWF580yhWeUeKvioBgtcLmerxPuLGdA0zrpDg9a
+         Eil0Z922IHdS+GjXLKrQtEtpwW6rcRmAvRWM96RRvqeNuA3w5hcLwGA78MfO/R1FZSdv
+         r4fHEgYTFYO1xAb9IScFHCz1dvmCKx5zdqiFPxSTy4PVyk4qb4wVCbNOvHBjAYIGFSoy
+         0Bom2MGTI8Bx/kX89stVxU5jwVhJN8UVfVEIDjyga6srsIiLonHWLFwNifPK1G9RIgZ7
+         DM1e+Lp5ITnGY2GdyDbdV0ZsIk7PR8BV6UTGVrn30H6mxFMBhPTBamOq3NWmuYaYw2oT
+         3niQ==
+X-Gm-Message-State: APuU4Z9kV/j5omfWaRvyqWHYtFQ1yhJYsXbFKumCUokmaaof1xM8x2tC
+	8/y1MSRA+qXO2wk4Tu8sCLADQLL7ze6BPX2Bg67knZVzGPzAwK4RjzpM
+X-Gm-Gg: AZFdTZflRi9DEEtn74IZyZ4sc0SsUYyof3RhpHSwR8isV/nhWFeMFViUP+y8bu6WXG1
+	yxAlmCgfW3EDoHB2nfxFBa4S/w/PcSGMlku+TS0sb1+RipBdXOgO261wmoepsYO1upLVuOt8sLw
+	jwyfDQ17YHJUqXBIX4WTdVsTl1PGQs+x/C/sOh6jsUpEAb0omPi8ckaFooxPYPbCow5Z16wKJxc
+	7CTR2dqt7ZQ2I33TX0j2NeHIhkm4hdHw96CAmurSUapP2UBJjWNzIeGh7rhDBXpf2pfUcYDfsMH
+	BVqFmEIz21NubFAaLQgTR3ZXzZ690fqS/mz26h/jdn2XNCAespRvP96yKUi6YzIzD4qYuDUM3/7
+	WQtzRUewy6vSpojJ09eLuu3FEk1J3wM53CQxF1ZrutqMzXnrME5EEbca13tzyvXWoGU6AtRh3ut
+	xttmwiXYe9XHbA7vBbrRVxw//w3ZnxeSTDocvMtXX93qy/7fW2V6+lwGFjY3kLd7WypV+dsuEXK
+	HKSuEJ8bewGfHyxPLVJv3mXlI+TsA00FVxD7vqWw8TCxEwp5NJa7LDhBWBNhPbIu8qnrM2Lf21s
+	eBKz5dfisFe17PsdClOrWSfc00eKmvmEUk7ojw==
+X-Received: by 2002:a05:600c:638f:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bc3477d97cmr153739585e9.0.1797271613738;
+        Mon, 14 Dec 2026 10:06:53 -0800 (PST)
+Received: from [192.168.1.50] ([81.196.40.230])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8974b7cfsm13898625e9.11.2026.12.14.10.06.52
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 09:25:04 -0800 (PST)
-Message-ID: <15b0928c-aab9-44e8-8c74-88120ad7b388@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 22:54:59 +0530
+        Mon, 14 Dec 2026 10:06:53 -0800 (PST)
+Message-ID: <86fef26c-dc51-4f2a-907d-142e7a7d9754@gmail.com>
+Date: Mon, 14 Dec 2026 20:06:51 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -115,98 +91,89 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] wifi: ath12k: don't count a vdev restart as a started
- vdev
-To: Birk Skyum <birk.skyum@pm.me>, Jeff Johnson <jjohnson@kernel.org>
-Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-        linux-wireless@vger.kernel.org, ath12k@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-References: <20261020213505.31624-1-birk.skyum@pm.me>
-From: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Subject: Re: [PATCH RFC 0/7] wifi: rtl8xxxu: add SDIO support
+To: Andreas Kemnade <andreas@kemnade.info>,
+ Jes Sorensen <Jes.Sorensen@gmail.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ hns@goldelico.com
+References: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
 Content-Language: en-US
-In-Reply-To: <20261020213505.31624-1-birk.skyum@pm.me>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+In-Reply-To: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2OSBTYWx0ZWRfX2DQF5MkjTJx+
- Cvo6Fjma4nE94jnnwCyde/k9zz78WQxMw2E6VXheMzKPIghQxvZbt1QXr4R7CMr9v2rCPp4GOZB
- TN5FwW5UxLt7dIPydTPHJpCGg8R95icDvFtbTteEuNDnhfQtxbOeuN2BkJKgGloWeui3S5Fsjku
- qby0Et0wSNBrTKzGs1pA8475GEWcFJkyvBF8AOBUTPJ8/hDDT+ZFKx55vukJgjeE7zEVBs7gVwK
- ruLRXJSVeUX93uvmROSv5TknH2mJFfYG/kKx4XzTjp4RGDUN8wlrGKh5hXbwgej1T/9IIs2zYZz
- w6h9MkhyeDL2TbqgW5+VnyoZjwxSbFm83hEtm/XIy6GkHCzstDVlRXY81+02gI0Rge+5GTmL+rK
- RsmLY0oeTR69iw2HB/9uB9c6bf7gVT+wZ7Ry6nuxJKQzwt6zGarn/BA4YnSqyLmg28oZbqsOix+
- HlO9DN0cCOMRXzFa3Aw==
-X-Proofpoint-GUID: TvUQsp-oyQEfUk4_n_K9_wGK8ZWc76Vz
-X-Proofpoint-ORIG-GUID: TvUQsp-oyQEfUk4_n_K9_wGK8ZWc76Vz
-X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b202672 cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=WcLwt0pvHDAIUQ3iVSLIEw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=UPJr3-ETp5g8qtFvVwUA:9 a=QEXdDO2ut3YA:10
- a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2OSBTYWx0ZWRfXy/VAXl4nc7d2
- ize4xdkrAqoghUielMpLJ8v82xNlphStIhjuAijxNyAVSJ4vaam/52dgqWOEjB9c1x//PjakHda
- C+sFyef9VAaID4RRLfGfQvh/9LMm+Co=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140069
 
-On 10/21/2026 3:05 AM, Birk Skyum wrote:
-> ath12k_mac_vdev_start_restart() increments ar->num_started_vdevs for a
-> restart as well as for a start. A restart is not paired with a stop, so
-> each one leaves the count one too high until the driver is restarted.
-> ath12k_mac_update_vif_chan() restarts every vdev that is up when its
-> channel context changes, for example when the AP changes the bandwidth
-> of the link.
+On 14/12/2026 18:04, Andreas Kemnade wrote:
+> Most of the code can be reused to support SDIO cards with the same
+> chip but having s in the end to indicate SDIO instead of u for USB.
+> There are several SDIO chips which are only supported by out-of-tree
+> drivers. This driver seems to be the most promising place to add them.
+>  
+> As an information source was
+> https://github.com/jwrdegoede/rtl8189ES_linux.git
+> used. Testing was done with the Kobo Clara HD. containing
+> a 8189F. In the the above-mentioned driver it is treated as equal
+> to the 8188F. Tested was association with a WPA3 accesspoint and an
+> unencrypted access point, iperf in both directions, system upgrade,
+> pings with differnt payloads.
 > 
-> Since commit 18ae7d0cdd76 ("wifi: ath12k: Avoid CPU busy-wait by
-> handling VDEV_STAT and BCN_STAT"), ath12k_wmi_fw_stats_process()
-> completes a WMI_REQUEST_VDEV_STAT request only after as many vdev stats
-> events as there are started vdevs. With the count too high that never
-> happens, so from then on every station statistics request waits the
-> full 3 seconds in ath12k_mac_get_fw_stats(), with the wiphy lock held,
-> and logs "time out while waiting for fw stats done".
+> A RTL8188EU stick was used for regression testing, Performance
+> was comparable.
 > 
-> On a Lenovo Yoga Slim 7x connected to an MLO AP, the timeouts start a
-> few seconds after the AP narrows its 5 GHz link from 160 to 80 MHz and
-> repeat every 3 seconds until the driver is reloaded. While they last,
-> channel switches take minutes to complete, transmits fail in bursts and
-> group rekeys end in a deauthentication.
+> Regarding firmware: On the Kobo Clara HD the linux-firmware file
+> rtlwifi/rtl8188fufw.bin was used. No hint about using different firmware
+> on USB vs SDIO variants was found in the above-mentioned source.
 > 
-> Count only vdev starts, as ath11k does.
+> Development process:
+> Initial implementation was done using ChatGPT under the author's
+> supervision, pointing it to the above-mentioned driver, the commits
+> reviewed, After that some manual bugfixing and rework was done. Final
+> commit messages were written without such assistance.
 > 
-> With this change the Yoga went through the AP's next switch of that
-> link, from channel 128 to channel 36 at 80 MHz, without a single
-> timeout, and the switch completed in under two seconds.
+> This is RFC, before any further cleanup I would like to know whether I
+> am on the right track and SDIO is generally accepted in this driver.
+
+rtw88 is a better driver and RTL8188F is pretty similar to other chips
+it already supports (RTL8703B, RTL8723B).
+
 > 
-> Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
-> 
-> Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-> Signed-off-by: Birk Skyum <birk.skyum@pm.me>
+> Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 > ---
->   drivers/net/wireless/ath/ath12k/mac.c | 3 ++-
->   1 file changed, 2 insertions(+), 1 deletion(-)
+> Andreas Kemnade (7):
+>       wifi: rtl8xxxu: use struct device in non usb specific places
+>       wifi: rtl8xxxu: export symbols to be used in bus specific code
+>       wifi: rtl8xxxu: separate USB specific parts
+>       wifi: rtl8xxxu: limit some USB only quirks
+>       wifi: rtl8xxxu: factor in different location for MAC address for SDIO
+>       wifi: rtl8xxxu: add SDIO support
+>       wifi: rtl8xxxu: add untested SDIO cards
 > 
-> diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-> index 01f8c65..1b46723 100644
-> --- a/drivers/net/wireless/ath/ath12k/mac.c
-> +++ b/drivers/net/wireless/ath/ath12k/mac.c
-> @@ -11472,7 +11472,8 @@ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
->   						   &arvif->reg_tpc_info);
->   	}
->   
-> -	ar->num_started_vdevs++;
-> +	if (!restart)
-> +		ar->num_started_vdevs++;
->   	ath12k_dbg(ab, ATH12K_DBG_MAC,  "vdev %pM started, vdev_id %d\n",
->   		   ahvif->vif->addr, arvif->vdev_id);
->   
-> base-commit: cd026e68fdbf88b9cc522b76c7a9d92c9a41f709
+>  drivers/net/wireless/realtek/rtl8xxxu/8188e.c    |   13 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/8188f.c    |   19 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/8192c.c    |    2 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/8192e.c    |   17 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/8192f.c    |   17 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/8710b.c    |   19 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/8723a.c    |    7 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/8723b.c    |    9 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/Kconfig    |   37 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/Makefile   |   10 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/core.c     | 1372 +++-------------------
+>  drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h |   41 +-
+>  drivers/net/wireless/realtek/rtl8xxxu/sdio.c     | 1033 ++++++++++++++++
+>  drivers/net/wireless/realtek/rtl8xxxu/usb.c      | 1175 ++++++++++++++++++
+>  14 files changed, 2516 insertions(+), 1255 deletions(-)
+> ---
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 
+You should use rtw-next as a base:
 
-Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+https://github.com/pkshih/rtw
+
+> change-id: 20261214-rtl8xxxu-sdio-31ef569f2cca
+> 
+> Best regards,
+> --  
+> Andreas Kemnade <andreas@kemnade.info>
+
