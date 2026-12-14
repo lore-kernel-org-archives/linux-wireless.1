@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797239278;
-	b=vt9+v6/ogAEiFFh6Vk7NybWSxlHoth8YZ5Ul4CXP4ZwO4xJK6TTnZLA9zX/Foe+MSs04
-	 O7dVz4FKMYNhF7ruN9Omvh3PZtQ077gnN6a4rJN1JRDFz5SWGTxRZVi2w+ejKQhcCtv8D
-	 Eyi9NmD6LQySn/HpNXKP9a810oa8Plhrkfk3YI3TZ+M1hkz3pVjTCt6isxu8L24sd+alJ
-	 t23VkyBqyZ2LnEwULk5A/MemzhYIIV//z8eaCDVZZtMEJnUPudFFZgRr9gTEsajX7pqLH
-	 4D01zysHf3ZOkGFXQhzvJKgGSoLyttHwQGwUkK3bCG6nmj0oDimwZiHk5IiacuKVPpg==
+	b=KuzwmQOUZ5IHLGe7o3DV03VdE+GLiWEaeoXrGQbNXkg2RVLHiYbP4CLwQwirC6NecH3U
+	 qpMhoEvRwbjdIyMvZLc7ozXXywWidIuKCSJUPlyUNRibWiAKve3lVx4tPTkylbHeK6C59
+	 9hKVQO7m2k13UZ4UGU6kwQD6ZqQ4/sNPwYQWw1Ol4eyVHsTRM5l6g320ozI+7UkX7sDrO
+	 xruHE5x9Yd8NwpVEaBLXy0u3EoHx8dBeJDtKaQ998vQnIIGHk8eiV0jwK07t/LRTehayy
+	 u5SB46RLmAFfQ4uvI2uxS03OregAsdRUAUQQWB5Sj4w2qwqvgWqSHbdETwbwhhEAXkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797239278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+LYZ0o3JH9k3tzIYUq9qL4xVu2UkcvgAPcO35/zsWKc=;
-	b=3uEL9gYkc3OCtFFkYbS1rwHwTM2YqS8pqa+RxDbF47osFoW6lemm2H3pgRgM5bFt9mPs
-	 qF1FxZnloaCylXovgDWIdX4lsz9Tcbr+GUK8E4eAmcV+scmIlTPrkIjl7LKVcEdhgp2M6
-	 EkVA73GHzKHZzh70rviRZHBRzN3XPJSiVGHkiXBIYLlVnGqm3iOwN5v3+vKwwZjom/PB5
-	 UNScmdZLhKbuMrnj2uDWIbiD17eOaYWrEUVlKTWXDYKgk/yUbegX1fnIUQWyGKQnvGHWp
-	 6xpx1H4EXeE82RX4gm6CmpGNSsMPfFuPnttcrUnFI/n6kd1Y5Ty3OYmy5jOzJ4o88RA==
+	bh=7oBIIcIkg7bO2kzZePP+AU+/WU6cwyQG/Au03WbSK6c=;
+	b=VT6ZNmQ679niGFXLYzLgtxT/OhVoF1Hj/b3K5nYSpyD4OTw+c2X3xLjFpCte3hjgM61O
+	 yeElRcYIdsYcVhZdoKvk2tPMp1kgyUFaX4mpEq0J6LXAXrcrW0MAh1PhAVRfcknXfJ3+G
+	 FvA/3etkdO+S0STS11viiCzVG5p6tawCq0XK9mw2Z00NryF75d5e91VeEg6w2dLsiaDGJ
+	 uwP8cRi82qPstw9koi/SjZZ1Z3fn5yFcehYGwNQVGSbLDrjN5UiZVFcvFajagX5VQXQTg
+	 axfWQz3J6yQQoZ8GFagmmeOV963RvAXjfH2nmPiwR8Ixcm6hM578ggma0FObTiQN9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFPH4yp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4cLoIsY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3631606DD8C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A364E606DD8D;
 	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gcFPH4yp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00F01F01D67;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J4cLoIsY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B28A1F01825;
 	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239278;
-	bh=+LYZ0o3JH9k3tzIYUq9qL4xVu2UkcvgAPcO35/zsWKc=;
+	bh=7oBIIcIkg7bO2kzZePP+AU+/WU6cwyQG/Au03WbSK6c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gcFPH4ypxGErfq0+GvmIzN6IqeLKys2Djh35E6+AIFSN6R+XJYBHD+I/g7xq79Oh/
-	 DATxuZrKCsTrioqemWv4CNPAM+SjdIOnPqUM6YoVLgzte4/XkkAPCP5mFN4ZpAjx/4
-	 hMaumuMJHq381XhF1uPfMNoD7QeToFwTlc5GpCgUHJVbWjLL7MMY/mR9GCn2ZKprY0
-	 mdLloa2BoGyK0NDsYa7uLvQKOhASmY6ZJri24JVZiRZFlAmOnckuLFPGJdWP6mboS0
-	 m0E8nG1O7v37E0+tRwp15fX+HDP09A2P4pEQEYZXQkaNjlZ7/ttjl2Tz5g7dYPwheU
-	 R+Ii/2/yzgJpA==
+	b=J4cLoIsY68lucIbFKkA6uGzcFH9xqEv8UIiwD2kNvBz//bNwT4pcXFCd1JI+3UWLa
+	 546FAEbi/QjrwZ7QnWS5lwTUozDBWqZAyCxy0b6zGrG0VQ/M2xNP4lzg+QW5Ko0xbq
+	 285quiteXiFvKAOmhSJCWSGZQMH2uQhtKH4NI8qoqHdzMKBZQD78vEhUwAiLWFIeGb
+	 vt7UpQPFP38DBgI4z6UWLe4dFmuR76P573NTHkQ/7+pJSubVkSSkyL+3AfKmVUfsYH
+	 fBfdOR7zzQNfSne5kedIq9ucVH6zvQZcRHgLcL4XrzbWfi3YegrLHZ0zvKUoSfduOl
+	 dxZECgADWGM9g==
 Date: Mon, 14 Dec 2026 10:07:55 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Lachlan Hodges <lachlan.hodges@morsemicro.com>, 
-	linux-kernel@vger.kernel.org, Dan Callaghan <dan.callaghan@morsemicro.com>, 
-	Arien Judge <arien.judge@morsemicro.com>, stable@vger.kernel.org, linux-wireless@vger.kernel.org
-Subject: Re: [PATCH] wifi: mm81x: init rate control before
- ieee80211_register_hw()
-Message-ID: <20261214-little-swan-of-freedom-da980c@quoll>
-References: <20261212150306.3841908-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Francesco Dolcini <francesco@dolcini.it>, 
+	Jeff Chen <jeff.chen_1@nxp.com>
+Subject: Re: [PATCH] wifi: nxpwifi: set adapter->wiphy before wiphy_register()
+Message-ID: <20261214-transparent-mosquito-of-merriment-cf19e7@quoll>
+References: <20261212150435.3848481-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -60,48 +59,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212150306.3841908-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212150435.3848481-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 23:03:05 +0800, Yuanfu Xie wrote:
-> mm81x_mac_register() calls ieee80211_register_hw() and only then
-> mm81x_rc_init(), which initializes mors->mrc.stas, mors->mrc.lock, the
-> work and the timer. ieee80211_register_hw() registers the wiphy and
-> creates the default wlan%d interface; once it drops rtnl and the wiphy
-> mutex, a station can be added through nl80211 while mors->mrc is still
-> zeroed.
+On Sat, 12 Dec 2026 23:04:34 +0800, Yuanfu Xie wrote:
+> nxpwifi_register_cfg80211() calls wiphy_register() and only assigns
+> adapter->wiphy afterwards. wiphy_register() publishes the wiphy and drops
+> rtnl_lock() before it returns, so nl80211 commands can reach the driver
+> while adapter->wiphy is still NULL. The driver then runs four synchronous
+> nxpwifi_get_802_11_snmp_mib() commands that sleep waiting for the
+> firmware, and regulatory_hint() when a region code is set; that keeps
+> the window open.
 > 
-> The station transition to ASSOC ends in mm81x_rc_sta_add(), which takes
-> the uninitialized spinlock and inserts a node into the uninitialized
-> list. lockdep reports a non-static key for the lock, and list_add()
-> aborts on the {NULL, NULL} list head: list_add corruption turns into a
-> BUG with CONFIG_BUG_ON_DATA_CORRUPTION, a WARN with DEBUG_LIST, and a
-> NULL pointer write without either.
+> On a 2x2 chip, NL80211_CMD_SET_WIPHY with antenna settings reaches
+> nxpwifi_cfg80211_set_antenna(), which dereferences
+> adapter->wiphy->bands[band] and crashes on the NULL pointer.
 > 
-> Call mm81x_rc_init() before ieee80211_register_hw(). The error path of
-> ieee80211_register_hw() calls mm81x_mac_unregister(), which calls
-> mm81x_rc_deinit(), so the moved initialization is undone there.
+> Assign adapter->wiphy before wiphy_register() so the cfg80211 callbacks
+> always see the wiphy, and clear it again in the error path of a failed
+> wiphy_register().
 > 
-> Fixes: b1906cea00b021acea22460225401d5b27bc7c36 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
+> Fixes: 73b01e57ed3e3d6102c0cbcb21f62086c5429437 ("wifi: nxp: add nxpwifi driver for IW61x")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
 > 
-> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 mm81x
-> sources built out of tree and a software bus stub around the exported
-> mm81x_core_alloc/init/register() entry points. The unmodified
-> mm81x_core.ko registers under a 40 s kretprobe window after
-> ieee80211_register_hw(), and a kernel thread calls the driver's
-> .sta_state inside the window. Unpatched, 3/3 runs report a lockdep
-> non-static key followed by kernel BUG at lib/list_debug.c:27
-> (list_add corruption) from mm81x_rc_sta_add(). With this patch applied,
-> the same in-window call reaches the driver and returns 0 with no
-> report. The changed object builds with no new warnings (default and
-> W=1) and checkpatch --strict is clean. On master the patch applies with
-> offsets; it was not built there.
+> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 nxpwifi
+> sources built out of tree and a fake-transport stub module that runs the
+> firmware handshake and calls the exported nxpwifi_add_card(). The
+> unmodified nxpwifi.ko registers under an 8 s kretprobe window after
+> wiphy_register(), and a userspace NL80211_CMD_SET_WIPHY is sent from the
+> other CPU. Unpatched, 3/3 runs report BUG: KASAN: null-ptr-deref in
+> nxpwifi_cfg80211_set_antenna() (Read of size 8 at 0x1a0) followed by an
+> oops. With this patch applied, the same command is delivered inside the
+> window and completes with no report. The changed object builds with no
+> new warnings (default and W=1) and checkpatch --strict is clean. On
+> master the patch applies with offsets; it was not built there.
 > 
->  drivers/net/wireless/morsemicro/mm81x/mac.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 2 ++
+>  1 file changed, 2 insertions(+)
 > 
 
 You sent multiple independent patches, to multiple independent
