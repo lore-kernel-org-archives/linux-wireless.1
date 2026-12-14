@@ -1,74 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242614;
-	b=R0t0W9D3HEk17U4dep5WPhNwKjP31c4nvvsDqK3ral6k1rC/Q1vKrYEQOzqzALdy8cG0
-	 z6LJEjqVQBixokld9kAhh4uHw48t++wehYL6PEsfHSDXm2vTnqHwGt7UTHV+tG43YFs1Q
-	 hzStmeqPwXAMmdujb8rjM/vSmqW/qh4PlRMxNiTe1dxtxm7HAO8y58ergak+xO7otZfE3
-	 BHFtsnR49xrtkXg4C+qprRT6f2Ziqwx5RRdP4PnncaLov72gEGr5eJ9Tb2AvUzbiaTCZN
-	 p/ZWfS2wmen3H7K+sGCJNTw2ne9y5pHF1DQdJnmSbbUM5OGOxaqO45d1ObPLKz+Z31g==
+	t=1797244786;
+	b=oVApnaXleqzskXUV831uqbqchxaW82UANZSsORowq5OF2X85VqvDrOC+DAChrzTTSqdp
+	 /rTAqYbdLx62hHWtFZ69JzgmzyK972Za2PSNFR2N7I+/J2tRvilpvzCJ0ZVsbCFnDxyCa
+	 Redog56sDqPa9JCR3CvgMJqI019L8tGn6ar4w4eLGktleO18L112Da7sTw+6SSWlYiuE2
+	 /13DmtL5LP3l52sAkjVngbeXd8heF06CcD9WTnZN3CsFoBH0XCKH5pkWQpz31ZX3z+RJG
+	 OONR9pzlEDsZL7Fp3xW+JXfPSVyg0+UjOGFa51kLd+EPHZ5aHi0l2LTZVJuzzqbknZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242614;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-NC-CID;
-	bh=AFSjOwvGJUUgaLVME5/9mcHZtT+QQM7vjdHtsGWjAjI=;
-	b=Vnc8z31TCNWVbivvOJOrmjSs8yg33wRsNiySNjoRJBc6D5vYbE+bLdPPoHigRMs2HIxu
-	 rW/zZYQQGb9GjDQzRF+4hsS6n8/X8D+IEiH7q4oI73pJhMqfb4qbcUbuvkD2MKM2KUUT9
-	 5Zu9VVwsL9DeyyYdCAG/Hm4iI9V3NF9/8xmUcorf81ROq0Jclw+RRMkozgt9UZoP6Vq93
-	 64ICAtvcXS18gZgGJNf02JtCwTF879bTiAJf8qo9XtJr3UR6HsL2aFYKmXgqt+ezDJqcL
-	 I6rd5g06yEQiYT9TLsOemyhe1gWCSviEcCxfrAAlKl3wDePaveznBRr4ycBWKkhlt2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244786;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:
+	 Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=wZS03zDfrtoB0y0GDeG2kTj+BZOvjX7vPpkXEUN/MO8=;
+	b=Z59plPRtTFZhiCWfG22RWyndHihMEeDPN31CeIVFJyQRPSK+yiJo0KZtvGutEyoRr3cs
+	 N+d4p82qNNrtBKGoGxKoRKcqkeRu6k/kG/REP5UfetAEoMzCJYxtPHhhBFstlTbIDX6wx
+	 xmepuJXfty+i8J+HSMDzgv/8YpHIed/+hpsrYuxpmTu4MOV81HvVJ3eCiP44zZgstGvEa
+	 4EPuwNWa/5bofz0elPvbJjD5CXII/z7e48lZYwnzKDDbGPl0FTowDmtClcQzSD2L4RowG
+	 sUnA8/towbQO3cASXxgHbPQ6GVI+u9Q3ssacuXeHB8Rt11OLCuZZ4/EnNN37clrK0wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=leemhuis.info;
 	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=en8X6f4v;
-	arc=none smtp.remote-ip=185.244.194.184
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="XoTXL/W/";
+	arc=none smtp.remote-ip=188.68.63.102
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C32FA606A32D
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C32FA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B39606A31D
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B39606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=en8X6f4v
-Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jnwjn0xyqz9Bt0;
-	Mon, 14 Dec 2026 11:03:25 +0100 (CET)
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=XoTXL/W/
+Received: from mors-relay-2502.netcup.net (localhost [127.0.0.1])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jnxWY3QBZz6Pn9;
+	Mon, 14 Dec 2026 11:39:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797242605;
-	bh=vTq6kerd77ykCgmlOKu2WH1yv2k/RqPvvYjOtf6INe8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=en8X6f4vpixUo0I5bW6TbjGg2UUUWPyOl/phw2JXNbKPlSO6GUD/cKyiYXwoU42u7
-	 ni8x8r+JrTcT81xh3clMg1euMpxbYggUnTiB9zoXFsZoV4UYom6P6Iwq6ig3NFzD98
-	 DNYgPcjxSyC1oVCHm4zCu+pKZjRerigOJrHnmWxcF99MzOuiF85s+yWIKjM2Qb5Cyt
-	 E6S4TjnZZR2Myri91KSV6+SthOMA81tGEXguYZZ1FQdSeIRTUMwutvmd0JkKGKKK6S
-	 VaYirs+2vRz4NJb/Pt1Wvu8k2ZqyCXAtq6iYXx+IiS+CUY2BNb3S4b72wPU1pSkEcl
-	 puDclmIxXu11Q==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jnwjn0Cn7z80k8;
-	Mon, 14 Dec 2026 11:03:25 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.901
-X-Spam-Level: 
+	s=key2; t=1797244777;
+	bh=oux94pP++PsaU+xqeDo8/Y5ERNFYw9ZYiKBjVrACGP0=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:From;
+	b=XoTXL/W/62Gw45XyQdSEn3CllJpwA/Pn+njYZYOhc6SNgPzr3K9+VdHLVCzjFhxAP
+	 rJRMP2Y0woQETZMorLxGtxJZbdEYC0AX4/1OgMLa3ybXIdVSdD+Dffr3VM2f+xjPCI
+	 GTIoHLcWzar6vP12Le0rSf7Y2O6vVFzc0Kq9nqiTif5ml5A95JL7XEHjyAa565RVJd
+	 SOy2PvPaaBQL76k3SGPjrMAOL2BPBbcsfO5SQ30fRESf33g3GDT/7yxSvWXBhbbyEB
+	 utvezON+6puwcVhWQqp26i8MLBUgASk1jWcUBmC7f/zdEutg+Lh/YcUIX2U2Hw0Ipw
+	 okO640UbOudGQ==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-2502.netcup.net (Postfix) with ESMTPS id 4jnxWY2fldz4xxQ;
+	Mon, 14 Dec 2026 11:39:37 +0100 (CET)
 Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jnwjk66N1z8v55;
-	Mon, 14 Dec 2026 11:03:22 +0100 (CET)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jnxWW5cy8z8svW;
+	Mon, 14 Dec 2026 11:39:35 +0100 (CET)
 Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 30EC65F8B0;
-	Mon, 14 Dec 2026 11:02:36 +0100 (CET)
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 12C855F8B0;
+	Mon, 14 Dec 2026 11:39:22 +0100 (CET)
 Authentication-Results: mxe9fb;
         spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
 Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <221b48cb-813b-4deb-8f37-e4d59f31ac25@leemhuis.info>
-Date: Mon, 14 Dec 2026 11:02:26 +0100
+Message-ID: <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info>
+Date: Mon, 14 Dec 2026 11:39:21 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,182 +75,219 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [BUG] wifi: mac80211: monitor only receives on stale station
- channel
-To: Filips R <frfilips@gmail.com>, johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org, nbd@nbd.name
-References: 
- <CALe-fqjXwDwDmP4aq2WU3wktyOup4bCrj=hiZqDnV9OdmWnddQ@mail.gmail.com>
 From: Thorsten Leemhuis <regressions@leemhuis.info>
+Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+ linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: "linux-mediatek@lists.infradead.org"
+ <linux-mediatek@lists.infradead.org>,
+ "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+ "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
+ "nbd@nbd.name" <nbd@nbd.name>,
+ Cristian Pacheco <cristianpacheco@fastmail.com>,
+ "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+ Cristian <cristianpacheco@protonmail.com>,
+ "lorenzo@kernel.org" <lorenzo@kernel.org>,
+ "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
+ "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
+ "sean.wang@mediatek.com" <sean.wang@mediatek.com>
+References: 
+ <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
+ <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+ <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
+ <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
+ <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
 Content-Language: de-DE, en-US
-In-Reply-To: 
- <CALe-fqjXwDwDmP4aq2WU3wktyOup4bCrj=hiZqDnV9OdmWnddQ@mail.gmail.com>
+In-Reply-To: <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179724255645.2639487.2772193783121636563@mxe9fb.netcup.net>
-X-NC-CID: r51i8fVAI2QbobQiKJhBEUHqFgit8yR7LrBeGDIf9HvqLvap7TE=
+Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179724476257.2734061.620820434127272437@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 12C855F8B0
+X-NC-CID: ZR9Uir+67Yg21c7RhkTymOhk1IEU951xyt7diybDqc+U5ZKlIRk=
 
-On 12/13/26 14:40, Filips R wrote:
+On 12/4/26 15:22, Mario Limonciello wrote:
+> On 12/4/26 01:40, Thorsten Leemhuis wrote:
+>> On 12/2/26 21:46, Cristian Pacheco wrote:
+>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
+>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
+>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
+>>>
+>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
+>>>> Thx for the report. In case there is no reply here soon, please report
+>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>> for a revert while describing the problem, as this from what I should
+>>>> not happen, as explained in
+>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>> Thanks, Thorsten. Issues appear to be disabled on that project: there
+>>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
+>> Ohh, that must have changed recently, as I think the path I outlined
+>> worked a few months ago for two other reverts (or I'm confused). Anyway,
+>> no problem, in that case lets get Mario into the loop:
+>>
+>> Mario did some of the most recent commits, can tell us what the right
+>> approach is, or maybe even directly take care of the revert.
 > 
-> After an interface has been used as a station, switching it to monitor
-> mode makes it receive only on the channel it was last associated on.
-> On every other channel rx_packets stays at 0, even though the driver
-> delivers frames. A new monitor interface on the same phy receives fine.
-> Reloading the driver also fixes it because the netdev is recreated.
-> I don't know if enabling monitor mode on previously STA-mode interface
-> is the idiomatic way (rather than creating a new iface) to use the API,
-> but either way I think this is a bug, as the behavior is very confusing.
+> I didn't do any commits.
+
+Well, merges are listed in GitLab as commits, too.
+
+>  I accepted pull requests from the robot from
+> Mediatek requested firmware changes.
 > 
-> I first hit this on an RTL8852BE (rtw89) with 6.18.62, but I remember
-> seeing it on different machines with intel be200 as well. It reproduces
-> with mac80211_hwsim on 6.18.62 and on current mainline (09a36f3815fa,
-> 7.4-rc6), which already includes 6d8a03e39262 ("wifi: mac80211: keep
-> the monitor chanreq empty without a channel").
+> If a revert is needed and Mediatek agrees; send a PR with a revert.
 
-Not my area of expertise (so take this with a grain of salt, as this
-might be misleading), but FWIW; two more fixes that reference the
-culprit you mentioned have been submitted recently:
-https://lore.kernel.org/all/?q=f92e0cf19*
+Well, a week went by and Mediatek afaics didn't even react from what I
+see in this thread and the recent comment from Cristian in the following
+draft with a revert (or am I missing something?):
+https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1448
 
-Have you looked closer at them or even tested those to seem if they
-might address your problem?
+What now? Wait longer? Or revert to enforce our rules?
 
 Ciao, Thorsten
 
-> Analysis
-> --------
+
+>>> Two updates:
+>>>
+>>> 1. Culprit commit in linux-firmware
+>>>
+>>>     Last good: 3c11e660d3a8 ("linux-firmware: update firmware for MT7925
+>>>     WiFi device"), versions 20260813113015a / 20260813113118, in tag
+>>>     20261019.
+>>>
+>>>     First bad: 5a3f625f2e9d ("linux-firmware: update firmware for MT7925
+>>>     WiFi device"), versions 20261016232915a / 20261016233029, first
+>>>     shipped in tag 20261124.
+>>>
+>>>     The versions match exactly what the driver logs in the good and bad
+>>>     cases.
+>>>
+>>> 2. The newer firmware in main (15110556531b, versions 20261126112940a /
+>>>     20261126113102, merged 2026-12-01, not tagged yet) is still broken.
+>>>
+>>>     Tested on 7.3.6-arch1-2 by placing both files in /lib/firmware/
+>>> updates
+>>>     (the driver logged Build Time 20261126112940a / 20261126113102):
+>>>
+>>>     6 GHz, 6375 MHz, 160 MHz, signal -34 dBm:
+>>>       tx packets 33 / tx retries 196 / tx failed 14
+>>>       tx bitrate alternates between 6.0 and 216.1 MBit/s (EHT-MCS 2
+>>> NSS 1)
+>>>       no DHCP lease
+>>>     5 GHz, 5785 MHz, signal -31 dBm:
+>>>       tx bitrate 103.2 MBit/s 40MHz EHT-MCS 4 EHT-NSS 1
+>>>       tx packets 27 / tx retries 85 / tx failed 0
+>>>
+>>>     The 5 GHz rate is slightly better than with 5a3f625f, but 6 GHz is
+>>>     still unusable.
+>>>
+>>>     For comparison, same kernel and AP with 3c11e660:
+>>>       6 GHz: 2882.3 MBit/s 160MHz EHT-MCS 13 NSS 2, 222 tx / 12
+>>> retries / 0 failed
+>>>
+>>> JB, Sean, Ryder, Shayne: could you please revert 5a3f625f in
+>>> linux-firmware until a firmware that works with current mainline is
+>>> available? Alternatively, let me know if there is a driver change for
+>>> 7.3.x that the new firmware needs. I am happy to test patches or new
+>>> firmware builds.
+>>>
+>>> Thanks,
+>>> Cristian Pacheco
+>>>
+>>>
+>>> On Wed, Dec 2, 2026, at 4:34 AM, Thorsten Leemhuis wrote:
+>>>> On 12/1/26 04:09, Cristian wrote:>
+>>>>> After updating linux-firmware (MediaTek) from 20261019 to 20261124, my
+>>>>> MT7925 can no longer transmit reliably: on 6 GHz it associates and
+>>>>> completes the 4-way handshake but never gets an IP (almost every TX
+>>>>> frame
+>>>>> is retried/fails), and on 5 GHz TX rate collapses to MCS0/1 NSS1 with
+>>>>> heavy retries. Downgrading only the firmware fixes it on the same
+>>>>> kernels. The same new firmware works fine with the 6.18 LTS driver.
+>>>>
+>>>> Thx for the report. In case there is no reply here soon, please report
+>>>> and issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
+>>>> for a revert while  describing the problem, as this from what I should
+>>>> not happen, as explained in
+>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
+>>>>
+>>>> Ciao, Thorsten
+>>>>> Hardware / software
+>>>>> -------------------
+>>>>>    Laptop:    Lenovo ThinkPad T16 Gen 4 (21QQCTO1WW), BIOS R2XET35W
+>>>>> (1.15)
+>>>>>    Device:    c2:00.0 MEDIATEK Corp. MT7925 802.11be 160MHz 2x2 PCIe
+>>>>>               [Filogic 360] [14c3:7925], subsystem Lenovo [17aa:e025]
+>>>>>    Driver:    mt7925e
+>>>>>    Distro:    Arch Linux
+>>>>>    Userspace: NetworkManager 1.58.1, wpa_supplicant 2.12
+>>>>>    Regdomain: MX (6 GHz LPI, 12 dBm)
+>>>>>    AP:        Ubiquiti U7 Pro, fw 8.8.14, 6 GHz 160 MHz (ch 37 and
+>>>>> ch 85),
+>>>>>               WPA3-SAE, MLO off, 802.11r off. Other 6 GHz clients
+>>>>>               (WiFi 6E and WiFi 7) work fine on the same APs.
+>>>>>
+>>>>> Firmware versions (as reported by the driver)
+>>>>> ---------------------------------------------
+>>>>>    linux-firmware 20261019 (good):
+>>>>>      HW/SW Version: 0x8a108a10, Build Time: 20260813113015a
+>>>>>      WM Firmware Version: ____000000, Build Time: 20260813113118
+>>>>>    linux-firmware 20261124 (bad):
+>>>>>      HW/SW Version: 0x8a108a10, Build Time: 20261016232915a
+>>>>>      WM Firmware Version: ____000000, Build Time: 20261016233029
+>>>>>
+>>>>>    Files: mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin,
+>>>>>           mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
+>>>>>
+>>>>> Test matrix (6 GHz, same AP, same location, signal -44 dBm)
+>>>>> -----------------------------------------------------------
+>>>>>    kernel           firmware   result
+>>>>>    7.3.5-arch1-1    20261019   OK
+>>>>>    7.3.5-arch1-1    20261124   BROKEN
+>>>>>    7.3.6-arch1-2    20261019   OK
+>>>>>    7.3.6-arch1-2    20261124   BROKEN
+>>>>>    6.18.65 (LTS)    20261124   OK
+>>>>>
+>>>>> Broken case (7.3.6 + fw 20261124), 6 GHz, 6375 MHz, 160 MHz:
+>>>>>    signal: -44 dBm
+>>>>>    tx packets: 21   tx retries: 210   tx failed: 15
+>>>>>    tx bitrate: 6.0 MBit/s   rx bitrate: 6.0 MBit/s
+>>>>>    NetworkManager stuck in "getting IP configuration".
+>>>>>    Packet capture on wlan0: DHCP Discover/Request frames are sent,
+>>>>>    zero DHCP replies and zero incoming ARP. (Same numbers on 7.3.5.)
+>>>>>
+>>>>> Broken case, 5 GHz (control, 5785 MHz):
+>>>>>    Association and DHCP succeed, but TX is degraded:
+>>>>>    7.3.6: tx bitrate 17.2 MBit/s 40MHz EHT-MCS 0 EHT-NSS 1,
+>>>>>           rx bitrate 1080.6 MBit/s 80MHz EHT-MCS 10 EHT-NSS 2,
+>>>>>           tx packets 53 / tx retries 305 / tx failed 7
+>>>>>    7.3.5: tx bitrate 34.4 MBit/s 40MHz EHT-MCS 1 EHT-NSS 1,
+>>>>>           tx packets 45 / tx retries 247 / tx failed 4, RTT up to ~1 s
+>>>>>
+>>>>> Good case (7.3.6 + fw 20261019), 6 GHz, 6135 MHz, 160 MHz:
+>>>>>    tx/rx bitrate: 2401.9 MBit/s 160MHz EHT-MCS 11 EHT-NSS 2
+>>>>>    tx failed: 0, ping to gateway 0% loss, ~3 ms
+>>>>> Good case (7.3.5 + fw 20261019), 6 GHz, 6375 MHz:
+>>>>>    tx bitrate: 2882.3 MBit/s 160MHz EHT-MCS 13 EHT-NSS 2
+>>>>>    tx packets 45 / tx retries 29 / tx failed 0
+>>>>> Good case (6.18.65 LTS + fw 20261124), 6 GHz, 6375 MHz:
+>>>>>    tx bitrate: 2882 MBit/s EHT-MCS 13, tx packets 25 / tx retries 2
+>>>>>
+>>>>> Since the receive side works and only TX is affected, and since the
+>>>>> 6.18 driver copes with the new firmware while the 7.3.x driver does
+>>>>> not,
+>>>>> this looks like an incompatibility between the 20261124 firmware
+>>>>> and the
+>>>>> mt7925 driver in recent mainline (possibly TX power / rate control,
+>>>>> given that 6 GHz LPI at 12 dBm fails completely while 5 GHz degrades).
+>>>>>
+>>>>> Full logs (iw link, station dump, kernel firmware lines) and the DHCP
+>>>>> packet captures are available on request.
+>>>>>
+>>>>> #regzbot introduced: linux-firmware 20261019..20261124
+>>>>>
+>>>>> Thanks,
+>>>>> Cristian Pacheco
+>>
 > 
-> ieee80211_rx_monitor() skips a monitor sdata whose
-> bss_conf.chanreq.oper.chan does not match the frame frequency:
-> 
-> chandef = &sdata->vif.bss_conf.chanreq.oper;
-> if (chandef->chan &&
->    chandef->chan->center_freq != status->freq)
-> continue;
-> 
-> This filter was added in f92e0cf19ae0 ("wifi: mac80211: filter on
-> monitor interfaces based on configured channel"). The commit message
-> assumes that the field is only set on drivers with NO_VIRTUAL_MONITOR.
-> 
-> However, bss_conf.chanreq keeps the station channel when the interface
-> type changes from managed to monitor. ieee80211_setup_sdata() clears
-> sdata->u and deflink.u but not bss_conf.chanreq, and releasing the
-> channel context does not clear it either. On drivers without
-> NO_VIRTUAL_MONITOR, ieee80211_set_monitor_channel() only updates
-> local->monitor_sdata and local->monitor_chanreq, so the user's monitor
-> sdata keeps the stale channel and the filter drops everything else.
-> 
-> On rtw89 I confirmed with a kprobe on ieee80211_rx_list that the driver
-> passes frames with the correct status->freq while the monitor netdev
-> counts nothing.
-> 
-> 6d8a03e39262 clears chanreq when an ACTIVE or NO_VIRTUAL_MONITOR monitor
-> is stopped and when set_monitor_channel fails, but not on the managed
-> to monitor path above.
-> 
-> ieee80211_reconfig_monitors() (884b6cb34648) also acts on monitors with
-> a set chanreq and no chanctx, so I think it could try to use the stale
-> channel on resume. I have not tested this.
-> 
-> Possible fixes (untested, only as pointers): clear bss_conf.chanreq on
-> interface type change, and/or only apply the RX filter when the monitor
-> sdata actually holds a chanctx. I don't have NO_VIRTUAL_MONITOR hardware
-> to test either approach, so I'm not sending a patch.
-> 
-> Reproducer
-> ----------
-> 
-> Needs mac80211_hwsim, hostapd and iw; run as root. Radios 0 and 1 run
-> open APs on channels 1 and 6. Radio 2 monitors, connects as a station
-> on channel 1, goes back to monitor and is compared to a fresh monitor
-> interface.
-> 
-> Output on 7.4.0-rc6+ (frames counted over 2 seconds per channel):
-> 
->   before association:  wlan2 ch1=19 ch6=20
->   station: Connected to 02:00:00:00:00:00 (on wlan2) SSID: hwsim-ch1
-> freq: 2412.0
->   after association:   wlan2 ch1=19 ch6=0
->   fresh monitor iface: hwsimmon ch1=20 ch6=19
->   same radio again:    wlan2 ch6=0
-> 
-> Script:
-> 
-> #!/bin/bash
-> set -u
-> WORK=$(mktemp -d)
-> trap 'pkill -F $WORK/ap0.pid; pkill -F $WORK/ap1.pid; sleep 0.5; rmmod
-> mac80211_hwsim; rm -rf $WORK' EXIT
-> 
-> modprobe mac80211_hwsim radios=3 || exit 1
-> sleep 1
-> ifs=()
-> for n in /sys/class/net/*; do
->     [ "$(basename "$(readlink -f $n/device/driver 2>/dev/null)")" =
-> mac80211_hwsim ] && ifs+=("$(basename $n)")
-> done
-> [ ${#ifs[@]} -eq 3 ] || { echo "expected 3 hwsim interfaces, got:
-> ${ifs[*]}"; exit 1; }
-> AP0=${ifs[0]} AP1=${ifs[1]} IF=${ifs[2]}
-> PHY=$(cat /sys/class/net/$IF/phy80211/name)
-> 
-> ap() { # iface ssid channel
->     printf 'interface=%s\nssid=%s\nchannel=%s\nhw_mode=g\nbeacon_int=100\n'
-> $1 $2 $3 > $WORK/$1.conf
->     hostapd -B -P $WORK/$4.pid $WORK/$1.conf > $WORK/$4.log || { cat
-> $WORK/$4.log; exit 1; }
-> }
-> ap $AP0 hwsim-ch1 1 ap0
-> ap $AP1 hwsim-ch6 6 ap1
-> sleep 2
-> 
-> rx() { cat /sys/class/net/$1/statistics/rx_packets; }
-> count() { # iface chan
->     iw dev $1 set channel $2
->     local a; a=$(rx $1); sleep 2; echo $(($(rx $1) - a))
-> }
-> mon() {
->     ip link set $IF down
->     iw dev $IF set type monitor
->     ip link set $IF up
-> }
-> 
-> echo "kernel $(uname -r), test iface $IF ($PHY)"
-> mon
-> echo "before association:  $IF ch1=$(count $IF 1) ch6=$(count $IF 6)"
-> 
-> ip link set $IF down
-> iw dev $IF set type managed
-> ip link set $IF up
-> for try in 1 2 3; do
->     iw dev $IF connect hwsim-ch1 2412
->     for t in $(seq 1 40); do iw dev $IF link | grep -q Connected &&
-> break 2; sleep 0.25; done
-> done
-> echo "station: $(iw dev $IF link | grep -E 'Connected|SSID|freq' | tr
-> -s '\t\n' ' ')"
-> iw dev $IF disconnect
-> mon
-> echo "after association:   $IF ch1=$(count $IF 1) ch6=$(count $IF 6)"
-> 
-> iw phy $PHY interface add hwsimmon type monitor
-> ip link set hwsimmon up
-> echo "fresh monitor iface: hwsimmon ch1=$(count hwsimmon 1)
-> ch6=$(count hwsimmon 6)"
-> echo "same radio again:    $IF ch6=$(count $IF 6)"
-> iw dev hwsimmon del
-> 
-> 
-> Workaround: use a separately created monitor interface
-> (iw phy <phy> interface add mon0 type monitor) instead of changing the
-> type of an interface that was used as a station.
-> 
-> This is a regression from f92e0cf19ae0 (v6.13). With the reproducer
-> in qemu, its parent 342afe693ee7 receives ch6=19 after
-> association, and f92e0cf19ae0 itself gives ch6=0.
-> 
-> #regzbot introduced: f92e0cf19ae0
-> 
-> Best regards,
-> Filips
 
