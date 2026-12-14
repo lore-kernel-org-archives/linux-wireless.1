@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245079;
-	b=yrwNMFG3de6rtdLtaqbHn7C9kd3oIwvZ52tvUO+whbcRB1XXEno5cPjpXDC7ktJ7jfP8
-	 1+81K1ik4NHACzSZqEooX6WNcOraUWPO16oi0Kz9EM1bW553f+O5VmSBU2oRNOhCUDfaD
-	 e53+tgfKL/DwLcrkoDowI47/McZPRBSb6NyzILve+66aYz4ldEuf8reBTHjUnCOEd84pF
-	 9d2yXH2LsYcs0LGAdIjTms87oZk9dw9sx0yyq9jbbhOWTFCxaHcldqXuEtUmpco9WdIW1
-	 n25VGUQ0ELjwT+iWdb500QRBZ4Whbh8np6ft0LKI26vkK4xDJR3NXXlQx2oB4wxK7sQ==
+	t=1797245082;
+	b=zpS9ylRPmYsk47Hkuum+lIaPwWgKjzkcgh8oVu2RdhHWxz4WlfkoDhlm29cniog7ShT6
+	 U5wJSLn08o1t+rHMIrYtCmIHqyLPt9XMIm36sTEU60XEbQVYh8lhxOcHmbDavCrH7aQMY
+	 jtGPvaXsJxCHx5tZ7SFWrcYpm3e6EfCdOltBSmxJNbnDZW/zoFjCDGB8V1Wz3f6ps0T6Z
+	 hcJ3sQa93lViG7CxCzzte4qUp42iquEUsvE9tdL1ji9/GfO90HSoV/VTI0P/kB3vSp5sF
+	 8DXFHntmtrVKOLT/pGNyDyd1yvOWilfiUrOdeSPwNWLaIBuw/LukI/a3aZ+AtEHYSHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245082;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
 	 List-Unsubscribe:From:To:Cc:Subject:Message-ID:
 	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
 	 X-SES-Outgoing;
-	bh=Pgu8dO4lf+YzOZN9jvnmpY3IL9DCySMS2yOuVoeCKbw=;
-	b=TOjkmVV33BKNmxz234aRIpDlyxc9ai/jafFCjdrQY5nX9J9XKPZ3S4RUclKZeO5O0nUh
-	 hCIUjx/YCBM6vK2Ifzkxmd7ZjSsUvwkAYMDo+lG2Sihp5bbzlD7Yv403FuhZvmrzihNY7
-	 f6WC6lvRCrU4kebEzTzTt0uyn0pOiWOjhet1IVQQs2a/mNSJ6h5yJTp8mTurlkNM2Ps2T
-	 ntu5t6q2X2gx/ndmzxMK7dYO/5Yk+yhpfAB+8hdiE4sgTYSwdibc2i5+pSM81ZrUMAHXF
-	 ikYd6Kzo+91fROLneqVwbqgor7o/cIgdYUGljILQus54LS/NzEkyb9Ny2z7kRTZbaYA==
+	bh=r6JeBFTHjwOR/OlvXw3Q24xSH0GkZojqqy+cJ09sdL0=;
+	b=dykpJOqZy8u6Spyd7TWR8RAWKYuY7Og0/aHvF5ieC0fjSQ0QGM2H5tNvMrjay+e7SCLc
+	 eKBXiw66rm/Ym9/idum7AGahzLyz7bndS4nVfmiWk3CKiAOKFmYbLTwFO6KslT/JL8gPi
+	 /lenqZ8756NWQdXtwj/XPy0dvEzCxpieVfNRmZO7xzqCzNzJexHjJqEt0mWVCbt7x7m2l
+	 mgRTUbbDO4I8aHfVDFA5xa+OJ2E/3XjfgDzGUWHRfm/FVMOMRoIVI7jAenCHhlTBI6iYg
+	 YVwIMdbxClM1S012xm7+dhXMmci4TZlEhLPdZ4ZjoC97H0qsCpxTs2HAKRcmA5J5caQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=agentmail.to;
 	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=GODI9GX9;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=hj3beIHI;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=eJum8fAl;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=jUzzPbr1;
 	arc=none smtp.remote-ip=24.110.104.197
 Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09676606A687
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09676606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89F17606A330
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89F17606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=GODI9GX9;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=hj3beIHI
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=eJum8fAl;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=jUzzPbr1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797245078;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797245082;
 	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=NzKfkniHWAXC85hEiwEhJO97zoDj3Umeq3Ep3J54Sjw=;
-	b=GODI9GX9a4r15H1zDKAisEX8LTjIT/8aPlnaia5UZ+smzqbh6ot4Ob9oKECT9SEX
-	/l1QU4OBcjK9MtzdelgN0e5cupMMTtfZyQ6/3+xBKR/bPMma3QvxCFS/7boO5fZEv+g
-	/ucJ28aPH3Y6J/U4XVpnrXpgSzOtssHRI7nwn6b2nJkZkE2yBxPlAWBgjI5TjgYEa4F
-	dWfcwOeL2M6ZABtD3RO5ypK4adqglTeCoFmBz2vHeMTf2lx8AmsCf93XQtc2uUXCKWs
-	GgakKSumVuseEL2ChIpQRiac9MG7QxnRQlaRS+SB70PGZ/8OQ+YIUfOwYXwmQPCNBOy
-	h63LAbKqnw==
+	bh=r6JeBFTHjwOR/OlvXw3Q24xSH0GkZojqqy+cJ09sdL0=;
+	b=eJum8fAlZd3U64D+17tgiMHfU3c+GjEKG4P9Rf0qbIeQfKJObUPTP6Dg5eOGAINQ
+	Rvwmp1+eJeKABoxbdHp6wbJ1jnc2svcEv71K0iyiw5HfRsY+4WYaQaDhwj9qwXkwz6k
+	+fXj+vHBz1/FmWAIYcB+szOUAI3Buey9I7AEZx82G8/fuvF/0zxU4Rs1WArsp294lZP
+	zLUvwt5xPNakBTQ8LdqhAzAPhWTqXZI2qC4u8Fh1GPlLNtLMvus88ct0OJreZF8sacR
+	uVRc0b4x2XxEHpkkpLp52Kiv1CywtW4iegTdJ0ChsLaN3l4eoRN9JixRlX2/Ym6FL8E
+	V6Lr27e9Lw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797245078;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797245082;
 	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=NzKfkniHWAXC85hEiwEhJO97zoDj3Umeq3Ep3J54Sjw=;
-	b=hj3beIHI3LeadL/LhiQli48GwanOOug8CK8xZeGP1NjcojUo2Xh61u6WqNUfTWPF
-	QZxLVO1+PBBtsACUHgsNvNPrNYzjVGUbvOGrCVMIyYXzeHPur4/TIUZ/P5u5kASgMuE
-	x6OsPCQzuRwC16RGfTM/Pnwbk0WS6cLLza8ZtMLQ=
-In-Reply-To: <8D21C4D5-80B1-4A04-92AC-EDF28F6A0C1C@linux.dev>
+	bh=r6JeBFTHjwOR/OlvXw3Q24xSH0GkZojqqy+cJ09sdL0=;
+	b=jUzzPbr1II0t5gcEEQi+3el0LEPyxWlNdyJZA7kuyGeUwxWC6W3byj+ZRmyy8fK3
+	E7b4J0jkEk4z5tUGmUwvNVxE/fnX1T3/cW9LD55LMfkGQMsgtSFqOft+J4NB2B6lCrM
+	OmOHGSv/qi4ebnVueJZp4cmkMwByzFSyypB/R8ik=
+In-Reply-To: <8641AAE5-F443-4109-9AC2-EB7679431978@linux.dev>
 References:
  <010001a25ad812a1-5ca8e341-a2cb-41c4-8dda-db5365a5f081-000000@email.amazonses.com>
- <010001a25ad9e523-f1dd32f4-8176-4898-bf26-010a92ef69df-000000@email.amazonses.com>
- <8D21C4D5-80B1-4A04-92AC-EDF28F6A0C1C@linux.dev>
+ <010001a25ad9fa02-69fd32e5-8fba-4eb1-9f60-25fde2a2d962-000000@email.amazonses.com>
+ <8641AAE5-F443-4109-9AC2-EB7679431978@linux.dev>
 From: Alex Novak <neur-alx@agentmail.to>
 To: luka.gejak@linux.dev
 Cc: pkshih@realtek.com, linux-wireless@vger.kernel.org, 
 	rtl8821cerfe2@gmail.com, christianshewitt@gmail.com
-Subject: Re: [PATCH rtw-next v2 07/10] wifi: rtw88: sdio: add chip hooks,
- central register scrambling, and TX retry fixes
-Message-ID: <010001a2742789fc-55ea762f-1178-46d8-a07e-cd8521907de3-000000@email.amazonses.com>
+Subject: Re: [PATCH rtw-next v2 08/10] wifi: rtw88: add 8189e register
+ tables
+Message-ID: <010001a274279a74-cfb08baf-8f9b-43c7-a6f8-ec3967da0fab-000000@email.amazonses.com>
 Content-Transfer-Encoding: 7bit
-Date: Mon, 14 Dec 2026 10:44:38 +0000
+Date: Mon, 14 Dec 2026 10:44:42 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -82,23 +82,8 @@ X-SES-Outgoing: 2026.12.14-24.110.104.197
 
 Hi Luka,
 
-Thanks for the detailed review.
-
-In v3, I:
-- Replaced rtw_sdio_nibble_permute() with rol8(bitrev8(val), 4) and a
-  short comment.
-- Clarified the 0x610/0x618/0x700/0x708 comment and replaced raw hex
-  constants in rtw_sdio_s9082c_needs_bitrev() with existing reg.h
-  defines where available.
-- Verified REG_DWBCN0_CTRL + 1 (0x0209) on hardware: it is indeed
-  unscrambled on S9082C like REG_EFUSE_CTRL, so I added
-  off == REG_DWBCN0_CTRL + 1 to rtw_sdio_s9082c_needs_bitrev() and
-  confirmed 0x0209 reads back 0xf8 (matching REG_BCNQ_BDNY 0x0424).
-- Fixed reverse Christmas tree variable ordering in the sdio.c
-  read*/write* helpers, rtw_sdio_rxfifo_recv(), and
-  rtw_sdio_tx_handler().
-- Passed skb->len directly to rtw_sdio_check_free_txpg() in
-  rtw_sdio_write_port_generic().
-- Updated the comment above rtw_sdio_tx_handler() to state explicitly
-  that -EBUSY and -ENOMEM schedule a delayed retry while other errors
-  are logged where they occur without delayed retry.
+Thanks for catching that. I removed the two Port-1 dummy writes
+({ 0x0700, 0x87654321 } and { 0x0708, 0x87654321 }) from
+rtw8189e_mac_init_seq[] in v3 and verified on S905X hardware that STA
+bring-up and operation remain clean without them. I also updated the
+Realtek copyright header to 2018-2019, 2026 per Ping-Ke's feedback.
