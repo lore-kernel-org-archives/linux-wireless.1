@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=z5cQHxTNpi1vBpL3OB3kbKVpuhOFJ2AMaFHmcJU/O63Orq0D/zTkY1zb1tSMXxupRsC3
-	 gTBu9mfkXT3akm+2JhPJjZhDTXzWbtzR5sQHR+ycXZ+SaBtvEtBjLCEnm/SqeYUalOiii
-	 PdFxPugeRl32u/OlonRsurFaWfEgBMgyEQHd3flFAcYYv4ksuzHrQe0msjB3mfWyykTX5
-	 Dvo5P4ZO16hI15OxvaGjpP5AGgNI16JTbJSA+3tgVwIdcelnDSIFQWJUaom/3juJUrq+t
-	 F2K/hScaJ5wC8d0dlpwHW9peMT5eZeHuvUQTb4xPJFH8B6Bo/gSqrJhdLvN1EuPdd3Q==
+	t=1797239283;
+	b=VK4oOwkLRPVS/ena78kBchSrGo8O0MEm+cCpdQ0SJhHnu61NJ3CM50UfAK3JzIZ1Fxow
+	 9Sl5mfgaPPEy61zO1RTAmgTW7SbyFlr4orwk5OR7wZZQgFAaibZI+zOeT/Ola25U7ZjeV
+	 lqAh1UXgdiy2uWT09H6ixPhm+7kjKLzJ2IOfUuDfIGSQa+8awgn2wmwoLHmR5He7dosPu
+	 +lczjGT2CZeFo44LO5uYaNpps211FKFbStLnb09hzCp2iVwweb9T/HyhPS0Vhj+LOZ+Ap
+	 cGt1e/hY4MgmuU6XDnisKoWjSgYlRBWwFipXs3XKSH8E5XwYSBoDYW206/iBdqvAPRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3tg3tUnxYGMxauDkgBCHAoh8vqtLkPPnqOj0Gsc7y6Y=;
-	b=wDgXIASplqQibnOgyUm3xJ6Z0rvtJAWslnEIQQ5u3xY7aSB/d7fzQgL3Ap5gUAdue5dl
-	 4KQGUCuN37UcbCew+ejy+lNgZmZlhiix9slooSDha8hKAiCsyP0h/fbJPKn58ElApNB4i
-	 3sQSbnB7wKRNAZ9VE00nOxR1+5uCb5ccX2nvmOt2VdG+eJDvb194+ZVz/HnTDcFAnOGKM
-	 7YgpCKULY+fF/I7BalJBHoUSK8QC2+xqUnMlmGaP0whd2hZHeCyTm0s8zWbNdH2+20qRN
-	 Kx3Z/lXpYNdHu+6Ix3qjmcABAcmuCFCnf6Rvrag6V1lHk57BwpbVXCJ8D4La6Y0EtEQ==
+	bh=HU+4Jo+OZ0TCI35oIh9ilVc3lB+roQSjKmuN605Osgc=;
+	b=wjOFGhVdQjquDE3pGT8ZehSVPbaai4fOQtxjxB52mO9nbjEYmjxHDget1Zq1tEbm5fyo
+	 DH5UuJWLiVkWwW1GOMC5oqFajTaKiOMJzfkcr6oFBh+gs9xwj77oTGRcP65/Cz8L4kgra
+	 5k62NXBikTnautJjUbMH94w+6rNcjMdrPTBNDcoWTaY6xiJL73XZYAXCE4694cGIjgquN
+	 82Yp7wL1L0YAztaXeVM87Q5TvLduH+/kH3aOnUYxqa5ZjeKR/1cJt1fV3d4EE/9eblIFN
+	 tS/8aVfh4pnFNMnsQ20yi1PkGABzkxxYhMBJUNyAP8YKS2uoawasjOkEmoz1BaU+WYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiaXclPB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR926PVv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390C3606A685;
-	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC9C6072C8E;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MiaXclPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40611F01D68;
-	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR926PVv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846BC1F0180E;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239285;
-	bh=3tg3tUnxYGMxauDkgBCHAoh8vqtLkPPnqOj0Gsc7y6Y=;
+	s=k20260515; t=1797239283;
+	bh=HU+4Jo+OZ0TCI35oIh9ilVc3lB+roQSjKmuN605Osgc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MiaXclPBshNVrERmpfq6/ihGr39c3PI7iG2jyv+jfLppZjMU/6usjLNpSu7u4u2kP
-	 g4YZsHwy981nhef8hjAtSzaeyI6AtipWVXaZUhZYSYpe+JcR/lZPHBwsPIgvkf6R3s
-	 P03cDOPSz2aL/33TBrGfaWnIh0Gaur9hxSUIjq+BOTkl0jB85POPEvyS9Qhtn7jLjs
-	 O2RG3pSAlxM6m+mSnVLyor0CNp+wwgLzAXyib58hssuq+5w6hmx3c1JyhpLAaJxgVT
-	 PRlaYaa0pIJPIkNsayurUPcTuTE3olejugHOndFaJO50wG9wwFbiBhxKHX/MUvGSxF
-	 MOGaZt/uycusw==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=eR926PVvxqpvg9PJCln0MTOoCiwAIcBBx3P3t+hRicmCLQY1es1pSrxGmWHwLDWUy
+	 k+YySgXDqKJNoQ42yk5JpXNBQfmz9G6EWlMxF3kSdxqZ1aNOPmOWPJIOeS9zkS0cP3
+	 Jd7lRVxjyvf6lbPwj8RbT2buhLpIvMCfRz6YFW5P3+GLvtqLmc2nNaT6wxlKyXNGJk
+	 WKIuysdXUILhky+zHbfiffV8qKhwoTZ4htlwpNAhFa4gMJCR2lVs/4JDTIF5TPy0L5
+	 CvmG84FkhPtXXEuXXx8m7lPyphNmrTvU4rvZbR7S26gMcMXTKk9FPjcQF5+fRAN0Yo
+	 6hgXRzWp06m0g==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Francesco Dolcini <francesco@dolcini.it>, stable@vger.kernel.org, 
-	Brian Norris <briannorris@chromium.org>, linux-wireless@vger.kernel.org
-Subject: Re: [PATCH] wifi: mwifiex: init channel stats before wiphy_register
-Message-ID: <20261214-fair-invincible-quokka-522e21@quoll>
-References: <20261211192116.2237520-1-yuanfuxie@stu.pku.edu.cn>
+Cc: "John W. Linville" <linville@tuxdriver.com>, 
+	Kees Cook <kees@kernel.org>, Solomon Peachy <pizza@shaftnet.org>, 
+	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] wifi: cw1200: allocate debug counters before starting BH
+Message-ID: <20261214-meek-quixotic-mosquito-e1bbde@quoll>
+References: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,73 +59,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192116.2237520-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:21:14 +0800, Yuanfu Xie wrote:
-> _mwifiex_fw_dpc() calls mwifiex_register_cfg80211(), which calls
-> wiphy_register(), and only afterwards calls
-> mwifiex_init_channel_scan_gap().  wiphy_register() returns with the
-> wiphy already linked into cfg80211_rdev_list and registered set
-> (net/wireless/core.c:1237, :1258), and with RTNL and the wiphy lock
-> released before it returns, so from that point a user can create an
-> interface on the new wiphy and issue NL80211_CMD_GET_SURVEY.  Line
-> numbers below are from current master.
+On Sat, 12 Dec 2026 15:34:03 +0800, Yuanfu Xie wrote:
+> cw1200_core_probe() starts the BH workqueue at main.c:556, and
+> priv->debug is only allocated much later, in cw1200_debug_init() at
+> :443; cw1200_core_probe() calls cw1200_register_common() at :581.
+> The BH thread runs for that whole span and consumes WSM messages:
+> wsm_handle_rx() hands WSM_MULTI_TX_CONFIRM to wsm_multi_tx_confirm(),
+> which calls cw1200_debug_txed_multi() without any check (wsm.c:393,
+> then debug.h:46).  Unlike the TX and RX data paths, that function has
+> no priv->mode test.  priv comes from ieee80211_alloc_hw() and is
+> zeroed, so priv->debug is NULL and the counter increment writes to
+> offset 0x18, the offset of tx_multi.
 > 
-> mwifiex_init_channel_scan_gap() stores num_in_chan_stats first and
-> allocates chan_stats afterwards (cfg80211.c:4700-4701).  Until the store,
-> dump_survey() answers -ENOENT because the count is still zero.  From the
-> store until the allocation completes, num_in_chan_stats is non-zero while
-> chan_stats is NULL; the allocation is a kzalloc_objs() that may sleep, and
-> if it fails the state lasts until the wiphy is unregistered.
-> mwifiex_cfg80211_dump_survey() only compares the index against
-> num_in_chan_stats and then reads pchan_stats[idx].cca_scan_dur
-> (cfg80211.c:1632-1635), so the read dereferences the NULL pointer at
-> offset 6.  mwifiex_update_chan_statistics() has the same hole in its
-> memcpy() target (scan.c:2515-2537).
+> The window stays open while a WSM command is in flight: the BH RX path
+> releases one TX buffer for a confirm (bh.c:319-321), and WARNs and drops
+> the message when none is accounted for, so a confirm only reaches
+> wsm_multi_tx_confirm() while the probe-time MIB writes at :576 and :579
+> still hold a buffer.
 > 
-> On the reinit path the exposure is wider than the allocation itself:
-> mwifiex_uninit_sw() frees chan_stats without clearing the pointer or
-> num_in_chan_stats (main.c:1493), and mwifiex_reinit_sw() runs
-> _mwifiex_fw_dpc() again.  From the moment the new wiphy is registered
-> until the reallocation finishes, every GET_SURVEY sees the old positive
-> count and the dangling pointer.
+> From an unmodified cw1200_core on a KASAN kernel:
 > 
-> Initialize the channel statistics before registering the wiphy, so a
-> registered wiphy always has chan_stats allocated.  Prepare the failure
-> paths for the new order: a failure in the initialization now jumps to
-> err_init_fw, because the wiphy is not registered yet and
-> wiphy_unregister() must not be called on it (it is NULL on the reinit
-> path); and a failure in mwifiex_register_cfg80211() frees the channel
-> statistics, which are already allocated at that point in the new order.
+>   BUG: KASAN: null-ptr-deref in wsm_handle_rx+0x72c/0x1400 [cw1200_core]
+>   Read of size 4 at addr 0000000000000018 by task kworker/0:1H/59
+>   Workqueue: cw1200_bh cw1200_bh_work [cw1200_core]
+>   Call Trace:
+>     <TASK>
+>     wsm_handle_rx+0x72c/0x1400 [cw1200_core]
+>     cw1200_bh_rx_helper+0x24c/0x330 [cw1200_core]
+>     cw1200_bh.isra.0+0x101a/0x1160 [cw1200_core]
+>     process_one_work+0x59e/0xd00
+>     worker_thread+0x30f/0x5b0
+>     kthread+0x1dc/0x220
+>     ret_from_fork+0x3ca/0x530
+>     </TASK>
 > 
-> Fixes: bf35443314acb43fa8a3f9f8046e14cbe178762b ("mwifiex: channel statistics support for mwifiex")
+> Without KASAN the same write faults at NULL + 0x18 and oopses the BH
+> worker.
+> 
+> Allocate the counters in cw1200_init_common(), before
+> cw1200_register_bh(), so they exist before any callback can run, and
+> release them from cw1200_free_common(). cw1200_debug_init() now only
+> creates the debugfs files, and its allocation failure, whose return
+> value the caller ignored, goes away with the allocation.  The
+> failure path releases wsm_cmd_buf and the other resources already
+> initialized.
+> 
+> Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/wireless/marvell/mwifiex/main.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
+>  drivers/net/wireless/st/cw1200/debug.c |  7 +++----
+>  drivers/net/wireless/st/cw1200/main.c  | 14 ++++++++++++++
+>  2 files changed, 17 insertions(+), 4 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel (c03c1a14507d) with KASAN and
-> lockdep, with the shipped unmodified mwifiex module loaded in
-> manufacturing mode and a test module calling mwifiex_add_card().  A
-> kretprobe on wiphy_register() and a kprobe after the num_in_chan_stats
-> store in mwifiex_init_channel_scan_gap() widened the two windows; a
-> generic netlink program on the other CPU created an interface and issued
-> NL80211_CMD_GET_SURVEY.  On the unmodified module the GET_SURVEY calls in
-> the post-registration window returned -ENOENT safely, and the report came
-> from the later window after the count store:
-> "BUG: KASAN: null-ptr-deref in mwifiex_cfg80211_dump_survey+0xd9" (read
-> of size 2 at address 0x6, offsetof(cca_scan_dur)) in 3 of 3 runs.  With
-> this patch applied initialization completes before registration, so the
-> same program walked GET_SURVEY through the post-registration window and
-> got the allocated array, with no report in 2 of 2 runs.  The module
-> builds with W=1 and by default with no new warnings, and checkpatch
-> --strict is clean.  The order is the same on master b3b75d4f18c4, where
-> the patch applies with git am.
+> Tested on a v7.3 kernel with KASAN and lockdep, cw1200_core built out of
+> tree from unmodified v7.3 sources and probed through a stub hwbus module
+> (the driver itself is not modified).  The stub fabricates a cut-1.0 part
+> (CONFIG register, DPLL readback, AHB CUT-ID) and a firmware download area,
+> and it deliberately never answers the two probe MIB commands at main.c:576
+> and :579, so the probe thread sits in the command wait until
+> WSM_CMD_TIMEOUT (2 s); the WSM_MULTI_TX_CONFIRM frame (0x041E, count 1) is
+> injected 20 ms after the frame leaves the host and the stub pokes the IRQ
+> line: 3/3 runs reported the KASAN null-ptr-deref above in wsm_handle_rx.
+> With this patch applied to the same sources and the same stub: 0/1
+> reports, the stub's read-side marker shows the confirm was consumed, and
+> probe returned 0.  Both builds are warning-free with W=0 and W=1;
+> checkpatch --strict is clean apart from the missing Signed-off-by.  The
+> patch applies cleanly against master b3b75d4f18c4.
 > 
 > A reproducer is available privately on request.
-> 
 > 
 
 You sent multiple independent patches, to multiple independent
