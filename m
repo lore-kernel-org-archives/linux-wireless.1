@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=VK4oOwkLRPVS/ena78kBchSrGo8O0MEm+cCpdQ0SJhHnu61NJ3CM50UfAK3JzIZ1Fxow
-	 9Sl5mfgaPPEy61zO1RTAmgTW7SbyFlr4orwk5OR7wZZQgFAaibZI+zOeT/Ola25U7ZjeV
-	 lqAh1UXgdiy2uWT09H6ixPhm+7kjKLzJ2IOfUuDfIGSQa+8awgn2wmwoLHmR5He7dosPu
-	 +lczjGT2CZeFo44LO5uYaNpps211FKFbStLnb09hzCp2iVwweb9T/HyhPS0Vhj+LOZ+Ap
-	 cGt1e/hY4MgmuU6XDnisKoWjSgYlRBWwFipXs3XKSH8E5XwYSBoDYW206/iBdqvAPRA==
+	t=1797239285;
+	b=NNvplGZwI/Rc9bZpDml0bDylWI7Rjz5imI0hlJcuYEf5uVfc8CYlRTXcF9VK3xE/dHDT
+	 F9Pqg0fnJUUJjSnVxMYl6o95Cs8Enm3//J30t1kXhV15V1o2wDkgPkDPP9UXxWn2UE4A/
+	 LX33gqPTyAYCFPbfsXu/j2tpaBN5w2PInL7d6QJjyB0HaZJJdYEDZAu9/IWGLXD37SPEk
+	 Tcvh155orgQD2fXc5qzaoNkwya/9HbI2bubk8R89TmNDkMoT4cGLcIa/AesXqrfDsztHP
+	 5/lPLYA00qs7ItN68pU+rnGXcrQmMo0glbq3rjWK8GjCq/D6YvZoli1iW3XhRMX+k2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HU+4Jo+OZ0TCI35oIh9ilVc3lB+roQSjKmuN605Osgc=;
-	b=wjOFGhVdQjquDE3pGT8ZehSVPbaai4fOQtxjxB52mO9nbjEYmjxHDget1Zq1tEbm5fyo
-	 DH5UuJWLiVkWwW1GOMC5oqFajTaKiOMJzfkcr6oFBh+gs9xwj77oTGRcP65/Cz8L4kgra
-	 5k62NXBikTnautJjUbMH94w+6rNcjMdrPTBNDcoWTaY6xiJL73XZYAXCE4694cGIjgquN
-	 82Yp7wL1L0YAztaXeVM87Q5TvLduH+/kH3aOnUYxqa5ZjeKR/1cJt1fV3d4EE/9eblIFN
-	 tS/8aVfh4pnFNMnsQ20yi1PkGABzkxxYhMBJUNyAP8YKS2uoawasjOkEmoz1BaU+WYg==
+	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
+	b=xlq9e1sKr/zxyE6RFtkl2h8SfcGheFMggNwdoZ/axYklyPAYm8fug1qxqoPXFLpCnbgg
+	 wNVL+fjUOfZq8FfachvoOxdZCcQy1QFf+up3eRzCmE64QwTg90z9wQlxooA7ynVChpzqY
+	 UvzPQLzA77G/IfFfEzbzA1bAbYm0WW97XX9ZXngOz+1SUnPtp65WH+FVqUqcj/lIXgSN7
+	 yOdx+xUwztPCJV/vz3pbVAr1iAzY+ajeOl0Ct0rlpRlLQHwsquoJToOUTQD5HoznP8wUz
+	 RF8QVAoQYOf8gjvy/3H+D32KgcO/Lyf3b4ohS9xGjx/BpAqozSwvON0ssMktC9W+BbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR926PVv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC9C6072C8E;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9396074041;
+	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eR926PVv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 846BC1F0180E;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZOeyViT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58151F01D69;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=HU+4Jo+OZ0TCI35oIh9ilVc3lB+roQSjKmuN605Osgc=;
+	s=k20260515; t=1797239285;
+	bh=B2zobsXFRpILVQUPLDSzqrUB+Q7bbf4NwZyWtSqj4dY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eR926PVvxqpvg9PJCln0MTOoCiwAIcBBx3P3t+hRicmCLQY1es1pSrxGmWHwLDWUy
-	 k+YySgXDqKJNoQ42yk5JpXNBQfmz9G6EWlMxF3kSdxqZ1aNOPmOWPJIOeS9zkS0cP3
-	 Jd7lRVxjyvf6lbPwj8RbT2buhLpIvMCfRz6YFW5P3+GLvtqLmc2nNaT6wxlKyXNGJk
-	 WKIuysdXUILhky+zHbfiffV8qKhwoTZ4htlwpNAhFa4gMJCR2lVs/4JDTIF5TPy0L5
-	 CvmG84FkhPtXXEuXXx8m7lPyphNmrTvU4rvZbR7S26gMcMXTKk9FPjcQF5+fRAN0Yo
-	 6hgXRzWp06m0g==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=QZOeyViTa4R5IwnZ0/vzC+ky7C9UGxE4BMtjd0A0sX60KUcYQxyDArWNmaN+XrJiJ
+	 Mi5IPEYlk04Zl5CRisCKyUh78UDFwvRdTOsvvanK4Zu9VACciXB0xb6aBLerU89QgI
+	 yKwFcElF2ypJjOW9xtZHMS2uXWiEn+Ly+Bx3aZ8oY2q/NkIlSvL/ZGKvurOAHWMxO5
+	 P5HICH9flYghLToqsTYjxeEi6TRZ2ihZY/f5istP0ur5zkm3/w6AX03NAzdkopBAqw
+	 gDx1Ke1+2DXmWHfqFjOF0k1cVFYSSYVvVDZpuXfJogZ7zstuLNOyfn9/t1eCXW6BPL
+	 WzTDlXhMXfkFw==
+Date: Mon, 14 Dec 2026 10:08:02 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: "John W. Linville" <linville@tuxdriver.com>, 
-	Kees Cook <kees@kernel.org>, Solomon Peachy <pizza@shaftnet.org>, 
-	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] wifi: cw1200: allocate debug counters before starting BH
-Message-ID: <20261214-meek-quixotic-mosquito-e1bbde@quoll>
-References: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-wireless@vger.kernel.org, Jeff Johnson <jjohnson@kernel.org>, 
+	ath12k@lists.infradead.org, stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] wifi: ath12k: init userpd completions before enabling
+ IRQs
+Message-ID: <20261214-subtle-thoughtful-chupacabra-7f2cbf@quoll>
+References: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,78 +59,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073404.3131033-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192015.2236521-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:34:03 +0800, Yuanfu Xie wrote:
-> cw1200_core_probe() starts the BH workqueue at main.c:556, and
-> priv->debug is only allocated much later, in cw1200_debug_init() at
-> :443; cw1200_core_probe() calls cw1200_register_common() at :581.
-> The BH thread runs for that whole span and consumes WSM messages:
-> wsm_handle_rx() hands WSM_MULTI_TX_CONFIRM to wsm_multi_tx_confirm(),
-> which calls cw1200_debug_txed_multi() without any check (wsm.c:393,
-> then debug.h:46).  Unlike the TX and RX data paths, that function has
-> no priv->mode test.  priv comes from ieee80211_alloc_hw() and is
-> zeroed, so priv->debug is NULL and the counter increment writes to
-> offset 0x18, the offset of tx_multi.
+On Sat, 12 Dec 2026 03:20:14 +0800, Yuanfu Xie wrote:
+> ath12k_ahb_config_rproc_irq() requests the three UserPD threaded
+> interrupts in a loop and initializes ab_ahb->userpd_spawned,
+> userpd_ready and userpd_stopped only after the loop. The interrupt is
+> enabled from inside devm_request_threaded_irq(), before it returns, and
+> ath12k_userpd_irq_handler() calls complete() on these completions. The
+> ath12k_ahb object is zeroed by kzalloc(), so an interrupt that arrives in
+> that window calls complete() on a completion whose wait.lock and
+> task_list have not been initialized. That reports a non-static lockdep
+> key and then dereferences an invalid list entry through
+> swake_up_locked().
 > 
-> The window stays open while a WSM command is in flight: the BH RX path
-> releases one TX buffer for a confirm (bh.c:319-321), and WARNs and drops
-> the message when none is accounted for, so a confirm only reaches
-> wsm_multi_tx_confirm() while the probe-time MIB writes at :576 and :579
-> still hold a buffer.
+> Move the three init_completion() calls ahead of the request loop so the
+> completions are initialized before the handler can run.
 > 
-> From an unmodified cw1200_core on a KASAN kernel:
+> A reproducer is available privately on request.
 > 
->   BUG: KASAN: null-ptr-deref in wsm_handle_rx+0x72c/0x1400 [cw1200_core]
->   Read of size 4 at addr 0000000000000018 by task kworker/0:1H/59
->   Workqueue: cw1200_bh cw1200_bh_work [cw1200_core]
->   Call Trace:
->     <TASK>
->     wsm_handle_rx+0x72c/0x1400 [cw1200_core]
->     cw1200_bh_rx_helper+0x24c/0x330 [cw1200_core]
->     cw1200_bh.isra.0+0x101a/0x1160 [cw1200_core]
->     process_one_work+0x59e/0xd00
->     worker_thread+0x30f/0x5b0
->     kthread+0x1dc/0x220
->     ret_from_fork+0x3ca/0x530
->     </TASK>
-> 
-> Without KASAN the same write faults at NULL + 0x18 and oopses the BH
-> worker.
-> 
-> Allocate the counters in cw1200_init_common(), before
-> cw1200_register_bh(), so they exist before any callback can run, and
-> release them from cw1200_free_common(). cw1200_debug_init() now only
-> creates the debugfs files, and its allocation failure, whose return
-> value the caller ignored, goes away with the allocation.  The
-> failure path releases wsm_cmd_buf and the other resources already
-> initialized.
-> 
-> Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
+> Fixes: f73e089745a000b6eb99457f71b47dc862ab221a ("wifi: ath12k: Register various userPD interrupts and save SMEM entries")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/net/wireless/st/cw1200/debug.c |  7 +++----
->  drivers/net/wireless/st/cw1200/main.c  | 14 ++++++++++++++
->  2 files changed, 17 insertions(+), 4 deletions(-)
 > 
-> Tested on a v7.3 kernel with KASAN and lockdep, cw1200_core built out of
-> tree from unmodified v7.3 sources and probed through a stub hwbus module
-> (the driver itself is not modified).  The stub fabricates a cut-1.0 part
-> (CONFIG register, DPLL readback, AHB CUT-ID) and a firmware download area,
-> and it deliberately never answers the two probe MIB commands at main.c:576
-> and :579, so the probe thread sits in the command wait until
-> WSM_CMD_TIMEOUT (2 s); the WSM_MULTI_TX_CONFIRM frame (0x041E, count 1) is
-> injected 20 ms after the frame leaves the host and the stub pokes the IRQ
-> line: 3/3 runs reported the KASAN null-ptr-deref above in wsm_handle_rx.
-> With this patch applied to the same sources and the same stub: 0/1
-> reports, the stub's read-side marker shows the confirm was consumed, and
-> probe returned 0.  Both builds are warning-free with W=0 and W=1;
-> checkpatch --strict is clean apart from the missing Signed-off-by.  The
-> patch applies cleanly against master b3b75d4f18c4.
+> Tested on v7.3 (x86_64, KASAN and lockdep) with the v7.3 ath12k
+> sources built out of tree. The window was widened with a kretprobe
+> that holds each devm_request_threaded_irq() return for one second,
+> and the interrupt was injected with generic_handle_irq(): the
+> unmodified module then reports a non-static lockdep key and a KASAN
+> out-of-bounds read in complete(); with this patch applied, the same
+> run shows neither. The changed object builds with no new warnings
+> (default and W=1) and checkpatch --strict is clean. On master the
+> patch applies and passes checkpatch; it was not built there.
 > 
-> A reproducer is available privately on request.
+>  drivers/net/wireless/ath/ath12k/ahb.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
