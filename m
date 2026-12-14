@@ -1,74 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271967;
-	b=KjY6BJoUmSl0yzs3zbuw8fZCHwqhQi12BQumPI5RT+xddHmC6hVZNs4ByjYCWHfLXN6/
-	 Xi2QbUQdkg4+10rGowwBp4wjQk2Hwjc7E9xcCANMHHPTAXv5HinP2qyDB8jwGeqlX420s
-	 qFKPFdoYMM2ErFcKpO6WtKZb7B7vjMb8+rVHMsYgJuaEWr+MoMshGdj5gbyA37mtBC7Ok
-	 6NtgWTIMJ076flsimmRpCGmnpu7vY/PO88X6N16peLaobyWklMUJ2E+jedvIypPZfU1lN
-	 pLmu+KWHM0TCh3+P6DHZPGcEfdWeHCitvwXtz1F3O4jXVofzwvityqxiNtrnQj/eouw==
+	t=1797272020;
+	b=rxoy6VJDYuFLjAQMXxz9UOKI9EwCwi+UXBJhOKXuTvN51n5khSxXIPxDkBfnyEVPXUQI
+	 q8vJJ8jCkRNOhamL76sW8xniD+8kD6jvBYu1lJoxTmPOycEQ+P7zEYdq5XuDBi0Gn/MZN
+	 FTSX0Ua06XYzJ6IeP0BzIdDDeR9kk1yjogRJ7PKAj545cvz6fbywt3yZiOJHB5V8WsuWv
+	 YKwcn8xYv4/wD+Jd2oX9ybVmlWidVFdnOEf62Qh/u+b4BVlc8RnYHn2Jm7lk70n+SOks9
+	 VdzHyTOl5o2S1V77VJWdMnk3+yIlHjMy0VnTiXMMKg3zXd0Zf7xx2QKICRQXkkm8W7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
-	b=szs0I8AgV/3z2nDn0EOR8s4JZ1wHQaKU7IQPx0+5C/d+lQQ8nLvw1ClzoVbzZ1VVwWEf
-	 of9u1JiPAcx5HyKUFtxEhakuNwG5HzvSH9Yllu3/it4zYpoqUov1DFDBD3t2t5zde5fdU
-	 mDd0FIa2UqnZLM6LNJu3TayY/PwELvodUBOaykp53DPyDqXS40F/DrI0r0M8nc+xl0i4O
-	 5jKIuUFHL8ogOMrKeTbvLYygyENgJ7QwuftFEpjyR4xUPq9kdvjhVufhFKktE2oMeqC9o
-	 Anqg8hLWiq+G5Wg5wUBcXh0qCInsMN6Im3BvpFXaKSEzIRHs3Gt39m8w679JZfe4j6A==
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
+	b=Ytkfuu6mC1jq16mS+sGNik35+tIzPzf5PJXnpIa2vzNIDvOIxKT4+BCFWlgaxJUGqSz7
+	 KkQC69yoCmJ7cKaxdDdfp+IkQ0Kj9ms1X9/SASvMSQbe3iYjNFkPZiSUXUKwJbxv80fT8
+	 b/dtJMnLhYQVK5lonoj+OzXQGixqFSSLfMpAnbgxb/G66UhxkBgUlkkykfqcQrFUFbGw5
+	 jT73CfKgrc1GwssTRI+ZOS+d6JNenrmuiPNuONfYGWLIyOZfQOLm2WLJSWxiouukqZZse
+	 l4OeH8JTWoBFyZXDigb09RnCA/xJgZATvRkHSNt8yWZ1hwV98mkVvsd8YZcrI9E1NGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O31N4gxG;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iIa9NhfT;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C6C606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 18:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C6C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1782B606A326
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 18:13:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1782B606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=O31N4gxG
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c802b53deso402315eaf.0
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:12:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iIa9NhfT
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-30bcb065bfdso5207305eec.0
+        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:13:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797271965; x=1797876765; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
-        b=O31N4gxGoPNh2P44+PwDIjfuhRiVE+x1jaw6SNMLPpQlqZjm1c5aKMGHW3a+awa5ss
-         rutUVQTHAI6CaCqd8zu3/5OIrrY0liyAVJxDag4bNwgJa7cWMI/k2rifb/WF56JDFpHP
-         +6gXR11d9pGqGQspOFuSfplmEf3+SGZCq73oNj17PBDrdCOBuuKGicQNRLiMpn9VSssS
-         8uLXP+O+lmkSmIgJ4yzgiPWIexnN1hYQVYBFtyUBILPG+iZRDmywDw221lcYWZepELML
-         PZqhn5wnolsJzSDQ9pxKBD74JH9ZeHrSn7497VH+lOidovm12FGO27noB+JO/gjSiX51
-         H9dg==
+        d=google.com; s=20260707; t=1797272019; x=1797876819; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
+        b=iIa9NhfTSPp1OAPtVni1BorbEjGe1u9YI7fFPhO6z/M0XsOerIPyEGE1ptadC3FIeE
+         lxQGP9Uv2MU7+bZSFaQcIXDnMTtZa2mgqNhKQGVHaAXFB2MTiQEpZ4s8grhXq7dQfiJG
+         Ind6X/76SADj72b8kCdB2K/90JfA1dSaSJ0Nuv+a6b8q1FnzJJFHEN2JefSzeVkmKXVE
+         wzPiFv3KoLFPswa0i70GX6LwYAkanBSnWDjjyVLpARDObDOMRCQvmK+LPkncCTgxS7BQ
+         g2MezBSL+YgZPkZpZEum80wL4zneRzYKm6QxYRI2lNf8JZpd0wGmlaN6XI5on7l/zabk
+         AL8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797271965; x=1797876765;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:mime-version:date:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9jmlA7FzyF07b4Y25MgnrCewE6nXQ6tk40SmzvTFnO8=;
-        b=n0MEku01rE1K0rp+kKLx5kc4SlgBUYMUvovZ+mRo8S08yth0Cows+8aQkRlPu4aefC
-         ziF7awjRMC57igALGVgvP4UsJ8kgwk5r818T0dVEHykM6oFg7LpmHSM41j/P9zsRzbUy
-         uxcTexGaPMhxRmeGu3L3rhtfbSbh8QqdFZTccvUy6rjFZ/VXYkywTLK86KzN9CNNzie8
-         pVop/04qkcrhdKzCXPjCkqPzfEVk/WTsmN1cIRU24OaaF2CeouU4jKlRY7xaxVHlqhPN
-         rZDageQzUETdYd+gjXdrPpkpPIgg8KdGyTeSsFlzWE8Hvvnwo90hxwaYM+USwo5zvHas
-         RYpw==
-X-Forwarded-Encrypted: i=1; AL+hErG4q02ymjhdps2yq94eQcCxV/U6SXE0R31lIzvjLR/OrcQ9aRg7do0xc2sjm4k8UUO3L56qAfsolcZGWzz1GQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IYgV3dG/XNPXR3jDJyn9I5QUFvVchUhZgZ3WGuwtCPq1OSABF
-	SbRj8+4L+OlQSVbbWUNulyrYo7Lq/jnD1vLzCjRTjjEntw2EDG3omK0WXn7qUvNmdPldNQScM+r
-	IBUl2CD/Fug==
-X-Received: from otu9-n1.prod.google.com ([2002:a05:6830:65c9:10b0:864:4e6:2840])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:16a4:b0:71c:2189:a83
- with SMTP id 006d021491bc7-71c62364c0dmr6957560eaf.31.1797271964885; Mon, 14
- Dec 2026 10:12:44 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:12:39 -0800
+        d=1e100.net; s=20260707; t=1797272019; x=1797876819;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=acboAWaaP737+7EqfNqCSepMoeGOT2C5IbFghKdDvwY=;
+        b=MDwnJgcJB0s1UpxD57Y7Q6JUcVmS4c+hm3ww9sl05dUkDx/ie6o9tVZALTux2yLN1B
+         0l2DrLfwWay1u6zz81NOU0oEyKZ8Al0Grq1asegpO9579REKEFJVeT3oDigDwRYrCHr7
+         1czd6SSKrknpulUlFjgZ2p3N1ewx3yg3GoQZM+SX9wz2RIN3X/fm37EOfN59O14YAJ/w
+         R2HGwuvlowdD4sX/UBCHF5Yb6cAersaYEHvM8GDligG1MM/qRk7ohaWJGoJyGpS3o2c+
+         QsBZ0hrZOKILl5lerYQuGdZwEyMIone8mZcuTKcqAyvsYzGD0gGyAvxrW00Qwta/ob+e
+         /hvg==
+X-Gm-Message-State: AB4q+uEW+eHyP2oZY33ngTnkiZ+4qjLEgXtuk58Nxbg/COT7J3EG/5k8
+	OlG/McJSWfOwDN6ZtEbfzDfC4ivgBisZuM1r32sbfkiBy28q3/p0KI10zapgwYu2jOcv9LTJXXu
+	nUs9M3e87Zw==
+X-Received: from dyaz16-n1.prod.google.com ([2002:a05:693c:6390:10b0:384:71f1:1227])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:ec09:b0:386:b950:6ed
+ with SMTP id 5a478bee46e88-389f6479526mr10271522eec.38.1797272018832; Mon, 14
+ Dec 2026 10:13:38 -0800 (PST)
+Date: Mon, 14 Dec 2026 10:13:36 -0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,64 +76,73 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261214181239.526934-1-irogers@google.com>
-Subject: [PATCH wireless] wifi: nxpwifi: Fix out-of-bounds read in nxpwifi_get_coalesce_pkt_type()
+Message-ID: <20261214181336.532457-1-irogers@google.com>
+Subject: [PATCH wireless] wifi: mac80211: Don't enqueue skb on stack queue
+ before checking sdata
 From: Ian Rogers <irogers@google.com>
-To: Jeff Chen <jeff.chen_1@nxp.com>, Johannes Berg <johannes@sipsolutions.net>
-Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, stable@vger.kernel.org
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ian Rogers <irogers@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-nxpwifi_fill_coalesce_rule_info() allocates a 5-byte stack buffer
-`u8 byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ + 1]` (where
-`NXPWIFI_COALESCE_MAX_BYTESEQ` is 4): bytes 0..3 hold the coalesce
-pattern bytes and byte 4 holds `valid_byte_cnt` (0..4).
+In ieee80211_encrypt_tx_skb(), `skb` is linked onto the local stack
+queue `tx.skbs` via __skb_queue_tail(&tx.skbs, skb) before checking
+`if (WARN_ON(!sdata)) return -EINVAL;`. If that error path is taken,
+`skb->next` and `skb->prev` are left pointing to the dead stack object
+`&tx.skbs` (and `info->control.hw_key` has already been cleared).
 
-nxpwifi_get_coalesce_pkt_type() passes `byte_seq` to
-is_broadcast_ether_addr(), which reads 6 bytes (ETH_ALEN) =E2=80=94 perform=
-ing
-a 1-byte out-of-bounds stack read past `byte_seq[4]` =E2=80=94 and can neve=
-r
-return true because `byte_seq[4]` is at most 4 rather than 0xff.
+Resolve and validate `sdata` before initializing `tx`, clearing
+`info->control.hw_key`, and enqueuing `skb` on `tx.skbs`.
 
-Compare the 4 pattern bytes against `\xff\xff\xff\xff` and check
-`byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 4`, matching the multicast
-checks right below it and the original mwifiex implementation.
-
-Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
+Fixes: ad3d4d3d897f ("wifi: mac80211: Fix a kernel panic in ieee80211_encrypt_tx_skb()")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
-Found by GCC 15.2 (-Warray-bounds=3D2) on an x86_64 allyesconfig build;
-Gemini helped audit the warning and draft the patch.
+Found by GCC 15.2 (-Wdangling-pointer=2) on an x86_64 allyesconfig
+build; Gemini helped audit the warning and draft the patch.
 
 Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit test
-calling nxpwifi_fill_coalesce_rule_info() with a 4-byte 0xff broadcast
-pattern: before the patch, KASAN reported a stack-out-of-bounds Read of
-size 2 at offset 36 in the 5-byte stack object 'byte_seq' and the call
-failed with -EOPNOTSUPP (pkt_type=3D0); after the patch, it returns 0 with
-pkt_type=3DPACKET_TYPE_BROADCAST and zero KASAN/UBSAN errors.
+calling ieee80211_encrypt_tx_skb() with skb->dev=NULL, vif=NULL, and
+hw_key!=NULL: before the patch, it returned -EINVAL with skb->next and
+skb->prev pointing to the dead stack queue (object_is_on_stack() ==
+true) and hw_key cleared to NULL; after the patch, skb->next/prev remain
+NULL and hw_key is preserved.
 
- drivers/net/wireless/nxp/nxpwifi/cfg80211.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/mac80211/tx.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c b/drivers/net/wire=
-less/nxp/nxpwifi/cfg80211.c
-index e42f0f9b61dd..61a4bf1e6c14 100644
---- a/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/cfg80211.c
-@@ -2970,7 +2970,8 @@ static int nxpwifi_get_coalesce_pkt_type(u8 *byte_seq=
-)
- 	if ((byte_seq[0] & 0x01) &&
- 	    byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 1)
- 		return PACKET_TYPE_UNICAST;
--	else if (is_broadcast_ether_addr(byte_seq))
-+	else if (!memcmp(byte_seq, "\xff\xff\xff\xff", 4) &&
-+		 byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 4)
- 		return PACKET_TYPE_BROADCAST;
- 	else if ((!memcmp(byte_seq, "\x33\x33", 2) &&
- 		  byte_seq[NXPWIFI_COALESCE_MAX_BYTESEQ] =3D=3D 2) ||
---=20
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 77d03251f613..c04c9f1860c2 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -5592,13 +5592,6 @@ int ieee80211_encrypt_tx_skb(struct sk_buff *skb)
+ 	if (!info->control.hw_key)
+ 		return 0;
+ 
+-	memset(&tx, 0, sizeof(tx));
+-	tx.key = container_of(info->control.hw_key, struct ieee80211_key, conf);
+-	/* NULL it out now so we do full SW crypto */
+-	info->control.hw_key = NULL;
+-	__skb_queue_head_init(&tx.skbs);
+-	__skb_queue_tail(&tx.skbs, skb);
+-
+ 	if (skb->dev)
+ 		sdata = IEEE80211_DEV_TO_SUB_IF(skb->dev);
+ 	else if (info->control.vif)
+@@ -5607,6 +5600,13 @@ int ieee80211_encrypt_tx_skb(struct sk_buff *skb)
+ 	if (WARN_ON(!sdata))
+ 		return -EINVAL;
+ 
++	memset(&tx, 0, sizeof(tx));
++	tx.key = container_of(info->control.hw_key, struct ieee80211_key, conf);
++	/* NULL it out now so we do full SW crypto */
++	info->control.hw_key = NULL;
++	__skb_queue_head_init(&tx.skbs);
++	__skb_queue_tail(&tx.skbs, skb);
++
+ 	tx.sdata = sdata;
+ 	tx.local = sdata->local;
+ 	res = ieee80211_tx_h_encrypt(&tx);
+-- 
 2.56.1.987.g2ec0ab4260-goog
 
