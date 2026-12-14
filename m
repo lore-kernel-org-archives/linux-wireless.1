@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245165;
-	b=dNyLj7niK/LgSdg1GbGQI7LuR0nW87h693Bvc95x1JUKyBsoFXt3a2L8DOcOpbPp1oGI
-	 CbT6hCbV066w0BukqJgZNzFYx86rZ6EU9NV0a3vb9sh192n/Xm7SY/3OELrWd2xXu+uIB
-	 FVirXhR+BFs7c/+b1yn7E9+bgM7TLJeUDVakTUef39RzOQ8z9fPCCDuFnfQa3T9muoGBx
-	 w2lVfrP5zH0qGrRs5+FjsonwLuRq/VYbTP4AmVoJ7TOzhtZEcM20Y7brcfC8OBaEnMHKH
-	 HnmRAfPYLRO/OMqtPHpZ7l5fpSTb5Kk2X7Kr8qB9jS9/aTDXhevNIEQeQgPBITFN8fg==
+	t=1797245168;
+	b=F5qlB7/+hlNjW+Q26uyje3i67gpYGspZEUo2syOSWg/KjsmQUOR9BOPlwSdca4kEeXLW
+	 dmdE6jkhBpgj4HSM7Hj5he2eFvQXXTN6TWudMNCC8yVGTFfr/+AtNv2Tapx9+EY6oOb58
+	 xH+KRQ0otH2BuTBGXpLEI+Jp4GVZCiIYjZgYvZS1m0h0Q7ertFDm5hg6GbCOYgmGsUuzr
+	 KqcktLuB9+DaAAsFEdgNkz41B+9iNuvPqSG4CoKya8OUuaoetwMMM8i2/6bfBz8mqVIpu
+	 XSUxBRGnbdgS3YO9/8YPe+kpjD9+MZDeBN3ac5o96RLeHNommIP0ylWwpDCG8Yiv5UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245168;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
 	 In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:
 	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
 	 X-SES-Outgoing;
-	bh=ZMtc02mezj77aai66nvcaDpOjea9E+7fDn0aJmzcIvc=;
-	b=mG13pEKYEERa6tDtTfMEgpWKosGz7og/78/gQoC14H8DUmwBVP2hWtk+DH5nH1wa6OqO
-	 kxkF6LOuj9XRxeyjSVkahtSgyT5Cc1NCPRlP10x15GtF6wheUKOP9//pQtwWR8F+3KRZB
-	 T19oRSvsMa5q+JBAEq2qL7TIaAAcoKQko4OzumEYmxNQrwXxwa/lLaV6l2KTXQYbtI71z
-	 IcIGRVuBVSHMsMfa1+ccJ8An15t2nq3vZYal/h8Gubw4trlpUJ4ACbkoDbnITC9TFo92s
-	 r9xOrv3AXQWtVnTsjN8een27/eY7f8vjwKseH+ciqIHcpwMfKdjU+87tC3h9hV3vIkw==
+	bh=H+SOzgc6mK4VUSCTntjyUb8My6C5XRrToKTrSzp8Gro=;
+	b=BbaP5+VFFVAPgYYVxlsSzY9rux2i+qCz1eK/5hAl7jL9imGrsbguoZihRXSFuXrn2fW6
+	 qKvnX/S/18eVJBcrPJUKUe5vOrbt65lRGsjC4k36fKvyFvj4nYUAzPgBvu++nvKNuNDg3
+	 NJYIBHVhPVusr+uVep2wX5Wz2nUvmdoDqDnYSwVF+69EKFmdIR7KoEv8wqtD/MPJksBg3
+	 PIftGjJ3LH0gAPFo5lJNPHgqcMhkZjrt5ZEXcKk3PXCbUXctpCKdmeRFN7/3KdCgg/T4t
+	 16El11+ju990cKlG8OcEB1IrGIpFTSVfiZP+G3ZAxaOF8XyCyRSJbPFlVZyJgIzsC0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=agentmail.to;
 	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=MRjN9Ido;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=UK6uxz+Y;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=ZMflYVc9;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=CC5q8GO+;
 	arc=none smtp.remote-ip=24.110.104.197
 Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8390A606A32C
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8390A606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E16C606A6B3
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 10:46:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E16C606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=MRjN9Ido;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=UK6uxz+Y
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=ZMflYVc9;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=CC5q8GO+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797245165;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797245167;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=2QZvDvqIkhh0ugCxOiyrE8ofxOIA9nYPNJ6IgO7o5tg=;
-	b=MRjN9IdoYVKWzGO5WZbDGBy9VK8JEO28bBYc8ryusShC0Jlza555o6KjXzV6OOHt
-	odM1P+9YYBUbhQ+k67/wXhWWs7S8llRZ1YAtQeWKusM7zI43KToQb6yuXqzOotT82ye
-	YUi+F6e3dwAxrn+YwTl7fYv/2ulMvgoXUgPrEgWsNLbLVaTy8tsd2slQ8O5ePWLw9aQ
-	eXlmk6JRDRbSCH/7+tEFt2zlppmPLwrnVFMFH/87aEUSco1jkp0jzp2ckNdiiAAkfwC
-	GbJzq+8Uxs7Lvz8aYYttzZnOTCG8fNtpXm5ZOhv3OmlkSlUw9rMiOgIMLnYsYgMtaK/
-	ilHbpdrQZQ==
+	bh=qLU1KEToiDD3mW9+JHhw9T1bSDUnhrFyIrYeijP8ZuU=;
+	b=ZMflYVc9zSfEUAGNH+4gQvTFMvqwW88u4A4TeZnVE5QnAyqv7dRjBkdjnL3vBlmC
+	uEJK7cN0zdHaluSLR03FlUjXp/rpVsev7QVtj6qch+GQE+L2q/7LggwDDH/BzwqvVjN
+	EXvOTc+zCb14wrHDACwUFajqntb6wUpOFeOEtler6u5mr4c8lRq/tws4HEsY0N3Wm3R
+	uPkpFFbZ04LfmY0W28jvWKqSNbdbUdaYvUSLk/KfDyWeiH4H5wEzWOveCT6UrJ89ajT
+	VUtjKeyM90wD2DChf1P4zhTA5kb41g+WMTM7d7K6uNJvLa0iCo4cTv8h31tahBAtWMb
+	YKLAoNQxPw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797245165;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797245167;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=2QZvDvqIkhh0ugCxOiyrE8ofxOIA9nYPNJ6IgO7o5tg=;
-	b=UK6uxz+YuEl6EXX61aKVxwil5pltZo2UfxgcuWWpTPPwSQ1FWDCij9OcTe+12Hjh
-	8W0aTRCcJrSrzzdSsTDQczPS/hm/AT3t9GRlLsRRA14/02aOcN6fT2Zaf/fq2j26OmB
-	SxfVgugJMe5KGuWlYDnZX3Znt9wO69VeCKS44cq0=
-Message-ID: <010001a27428dec3-bf6f42e1-1268-4d39-8487-f5f8086d3cb7-000000@email.amazonses.com>
+	bh=qLU1KEToiDD3mW9+JHhw9T1bSDUnhrFyIrYeijP8ZuU=;
+	b=CC5q8GO+aeJXEs72lytjt5bukghkE4UsR2EdcoXzp2Zn+9mASuK2TABMUs77hStD
+	U6CKkoUDPrbCnF+F0v3v/07XwWgNdA6puMx2AZOJmq6DIMhDLDZAsXq1PVMHHzGl5E8
+	newk2Oh7B2tFa3+Mql9AcLLu2DPwR7OTg2aEJt0I=
+Message-ID: <010001a27428e759-09775440-3e3d-4869-b4cb-3758967747da-000000@email.amazonses.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To:
  <010001a274282a10-299ff039-876c-4382-8313-fdde871aae71-000000@email.amazonses.com>
@@ -63,10 +63,10 @@ From: Alex Novak <neur-alx@agentmail.to>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
 	luka.gejak@linux.dev, christianshewitt@gmail.com
-Subject: [PATCH rtw-next v3 02/11] wifi: rtw88: check legacy firmware size
- before reading header
+Subject: [PATCH rtw-next v3 03/11] wifi: rtw88: preserve upper REG_RRSR
+ bits in rtw_phy_rrsr_update
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 14 Dec 2026 10:46:05 +0000
+Date: Mon, 14 Dec 2026 10:46:07 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,32 +80,43 @@ Content-Type: text/plain; charset=utf-8
 Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
 X-SES-Outgoing: 2026.12.14-24.110.104.197
 
-Ensure a truncated legacy firmware image cannot cause out-of-bounds reads
-in __update_firmware_info_legacy() before firmware validation rejects it.
+rtw_phy_rrsr_update() currently writes all 32 bits of REG_RRSR during
+the watchdog update, clobbering byte 2 (0x0442, BITS_RRSR_RSC) used for
+40 MHz primary channel offset configuration.
+
+Restrict the update to =
+RRSR_RATE_ORDER_MAX (bits [19:0]) so the upper
+configuration bits are =
+preserved.
 
 Signed-off-by: Alex Novak <neur-alx@agentmail.to>
 ---
- drivers/net/wireless/realtek/rtw88/main.c | 2 ++
+ drivers/net/wireless/realtek/rtw88/phy.c | 3 ++-
  1 file changed, 2 =
-insertions(+)
+insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/main.c =
-b/drivers/net/wireless/realtek/rtw88/main.c
-index e0aee595..49318da6 100644
---- a/drivers/net/wireless/realtek/rtw88/main.c
-+++ =
-b/drivers/net/wireless/realtek/rtw88/main.c
-@@ -1805,6 +1805,8 @@ static =
-void __update_firmware_info_legacy(struct rtw_dev *rtwdev,
- 				(struct rtw_fw_hdr_legacy *)fw->firmware->data;
+diff --git a/drivers/net/wireless/realtek/rtw=
+88/phy.c b/drivers/net/wireless/realtek/rtw88/phy.c
+index b01601d7..65ae342b 100644
+--- a/drivers/net/wireless/realtek/rtw88/ph=
+y.c
++++ b/drivers/net/wireless/realtek/rtw88/phy.c
+@@ -661,7 +661,8 @@ =
+static void rtw_phy_rrsr_update(struct rtw_dev *rtwdev)
 =20
- 	fw->h2c_version =3D 0;
-+	if (fw->firmware->size < sizeof(*legacy))
-+		return;
- 	fw->version =3D le16_to_cpu(legacy->version);
- 	fw->sub_version =3D legacy->subversion1;
- 	fw->sub_index =3D =
-legacy->subversion2;
+ 	dm_info->rrsr_mask_min =3D RRSR_RATE_ORDER_MAX;
+ 	rtw_iterate_stas(rtwdev=
+, rtw_phy_rrsr_mask_min_iter, rtwdev);
+-	rtw_write32(rtwdev, REG_RRSR, =
+dm_info->rrsr_val_init & dm_info->rrsr_mask_min);
++	rtw_write32_mask(rtwdev=
+, REG_RRSR, RRSR_RATE_ORDER_MAX,
++			 dm_info->rrsr_val_init & =
+dm_info->rrsr_mask_min);
+ }
+=20
+ static void rtw_phy_dpk_track(struct =
+rtw_dev *rtwdev)
 --=20
 2.56.1
 
