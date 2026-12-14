@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797252464;
-	b=F75abzcZAFq/l7MrXfBOpguZnx5zCf/ThR7NR/S7ZMwkVvQwPejz83RqYgOoX41yu0ls
-	 C62V2aNFY/FOdjvDBlCGRd39K3QZ3MuzYJp4XT/zdpgxxSk8fkD0FNjSJpfXg6RaD+MEh
-	 WHQgocUk2UBM1QGc7b0j41QZvOXmaURyx/IzuwH9xZvKknUE7PWDtwOR6r3aJq7941cGW
-	 oHZZN6gGyFRjijtL0JSkUKqDwytnDXz9NV6knyuQSxd+QqXDR4EgsPoG37qzvECjfqe57
-	 8e4xFAQ9RiaePFC63xaTJbdDXKYYprG0t7n+p5wtUdYbYOXb6yiZ4JObiHtxfZwA/cg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797252464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=n4SkC1pLWKAUB/NSXGO64fFZFMysTcxzusxihtvM4I4=;
-	b=Jx9fEe8eu0xmcsV8QORFYwm1U6yjGKShYtlIhgZMeRUIupeKrQ1XzJEwKBsGl+J4is7a
-	 CR7K9z51hW/h2I511DQGBZeh7iBZdHqiR/uY3GaXA5pe5rqisl+45F57M0xrTW0J0DEmP
-	 t/lF94PJWZd+efb71FS5mSS6lJ7Z1+bZk/ixgTs0kKeXsJZFDELDSmCGa9KTQ4BeRDW+g
-	 H9Xl5/DPavYeDPwRobTHGyBm4Rox0iyHywP4ofq0qrf0zBszECSgoeU17ZD6nN8WyIiTj
-	 Brz9dpSyi5FPL2Dyu1ena7aLcYkI+9joDB6KJDVP4mRe1QgUYYZ14dURUkYmd7AYY/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=remarkable.no;
-	spf=pass smtp.mailfrom=remarkable.no;
-	dkim=pass header.d=remarkable.no header.i=@remarkable.no header.a=rsa-sha256 header.s=google header.b=ke1xmUO+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.42
-Received: from mail-lf1-f42.google.com (mail-lf1-f42.google.com [209.85.167.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797253302;
+	b=4xE08MruFymfeIp6Y7cYLKa4HEpjahWofLNjiu2tQe1ANYYpRtRnrVx2ZF3eFjIS3/kn
+	 yQHG4G/H2dN4IaEPBr/swVlC8575EEZ2QCsOYFOMU47aLZmGmc5ULTNfLRowz3DgeIHuL
+	 8sITkxJmaaM37R/izrbr+o9010/PffCSm5LWlkZJr8ygoO1WdByUG3xQD/q16P6N5oixy
+	 j0z9Upmipjjlg6IY/YJkCgSkGAmAyJiRU3mBiVMz3+PjAK/fpW7SVj+IjVgbrOzAvwe+L
+	 kMJfabNzjKBVVjImHjjocWg2Tb8h4l8+HE9ksGQfrroJGFZidSZFWjxwABxz5xzfvRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253302;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=k4nZSbsvzN3JcFC5JuFCK2uLUfBHnR+kKMeT+207+iE=;
+	b=UlADGyDxwPwdxckSTIia/Nt6iFBbnuTt07WU12NI9rb9PFxi3MAoBpZMthw8AK7jHdsS
+	 6yW7GP1/+e6B2nhwzOJTP5IYyganSDb5nLulzSGCmuPfnmW3z8kT+EObiCnE06QgX+pQ0
+	 Q+r8t8hoYI8nGcYEWHMRAuty+ghS/YGv/+vD0ePGDS0Yd6882LxZQWme0IAG43S9PNHaj
+	 8l4Osrzol8pL1JOWsxTIwyxHadZ4JHOp7Clb/nrjhW3lLqFO6DTdietuXYdrEr7fqR8Cr
+	 uJgEVSpXg4s60Ow2FaPWiCDTa7+rjPjjghS1EgH3OoLPjRx0woyrBrD31kskbYmgpTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870A6606A31D
-	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 12:47:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870A6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=remarkable.no
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=remarkable.no
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=remarkable.no header.i=@remarkable.no header.a=rsa-sha256 header.s=google header.b=ke1xmUO+
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c39f43238fso1903607e87.3
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 04:47:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797252462; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SUb0L85+HexHBRlPiCwdZPuQrKpsMZE/IuAv/85LM/zsArzBEWYIQq8QrpfSbvojUN
-         1VWIPbLCR8qwmNgo2kiRaZb7SzZAxoB2vvnJ5v3UoUrIPRYxdTwt6aSvITvNaasJjfDb
-         oD/bZ8qTedSRBjGHC3HN10oIGjt2qsbYpD/gR5qEm31BRNuK78nPDJboEhhn7B3YwG2J
-         uywiZIvyPPSjpYXuJV6F2F/33kB05WhWHwyFKiu4TvSj9cTdVvtmYfiEZY0gTcEIhdhE
-         0MMuRhzKaoeYkVLgzZxbp8tNm6ngvQ+fPSPu4SrT7BNFaF3StL0CA+wIKcCuW9i4pdRH
-         +ajQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=n4SkC1pLWKAUB/NSXGO64fFZFMysTcxzusxihtvM4I4=;
-        fh=W3fNKdzu7XyGp0xzqSvJRTAGFxpxtNxSi0H+4IY1FRc=;
-        b=nA5k6kjn6CFez9dYdLXc8yupiry9HW9qJSM/QfX7DNbUl0+B3aCBmwLeMMnpE02RMG
-         4UQ8J9XXZ6Gp++9w2TT1DASwdH2HTcRyBvpClIKSAvbeHW0/XccSMCj4fz8zbyJBbVmZ
-         hni37qAmf1sIy/4X+fLK1LOnU2JM3vLkJR0U/425l2qO+ydW12PvuGA1k5jUipUIHhPq
-         1YjJNGmm3eg2N/MI2xIgIArx6gvwfh6SAEs6ipJ0ZcNiYGsHTfb1IlJzdhoMZTlFevQx
-         u5LPNgBTI48CHdfnKiduJqvf8n4zkLLzqFQkj+Y5m3hDP76VceeQiiicITfjJr/T+BMw
-         dWpQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=remarkable.no; s=google; t=1797252462; x=1797857262; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=n4SkC1pLWKAUB/NSXGO64fFZFMysTcxzusxihtvM4I4=;
-        b=ke1xmUO+oW3PexFqIzmZr8DLHrtCw8LxGEaempsAPFx6eDYlJPIUoL2CCEnr9X86cG
-         5Gwetq7nKF2afYHyk93E1yYBKdohn8RrRYISA47JMYQpKx1FcjSC0SRIoJsLQmvPH6Ml
-         CmVdklIua6IwTizXzNkrnHSZjeg15Wk7BNq6P3rx7YEgYOo9z01Ll03FMSgi9YojeDG4
-         d29wKCIs+36KcHWV3oktBh/Ur4K3NSRlNmJqhlHGRDJLRkF8W8SQ82/3BnzKiLXbovkE
-         C0Z9dRRzQA23IAe7HfnzG9BowiIudN7NYCZZT3f5jBTltAuiomTPqkChBU9csOS0aMHm
-         vkqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797252462; x=1797857262;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=n4SkC1pLWKAUB/NSXGO64fFZFMysTcxzusxihtvM4I4=;
-        b=19EpOQoD+RhoxsN2GJkMuSnhiAkOG/ydrA5GhqXm8FNsHqOYKSyCnTTpCVYJ5SF9PG
-         igY4EsJ1/aMIWIlcBVBRAy4mi1hl0mecCV9JtM+iVzQRX2CaJUnJPdpwWRPNE495YTkQ
-         v+Aag61kkRbAUvFha4XTShz7KQWAAZJYckhpLiEdZWxo+4oXwlhg0MTcJzUy21vjN8v4
-         1HD4dNx7xtsEGcAxCredm2cc6jSWpgEj8WPYjksC43M+KqTT27kqMOd4wRGhuAOa6EOB
-         +BaI7BrDbbBbw5GcI1R+tvWlyFGUzsq4vA7LTbYGioe5FN3KF2jzbN4i/aWwUWmZyRdV
-         RxQA==
-X-Forwarded-Encrypted: i=1; AL+hErGin+kfjKGucAPxKGM1Xs1eMCulUCzeTZEa0kELZOvrxA02EIi4xICbPf0+TglfeiBAUEzkIBIehy5/VADVZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGYLC/q+epFck6pfDS3LMKlIaNwCG4KhFQcV7pC9ofjIM+gCIiL
-	cNQV/LtZuZS1GREwMuHjS90Rui/R62NFbQbdMvox9kJ6e0GP2V1ZOq53ElHHWQZ0aHsw6moaodD
-	mDwI7r69K1LbD/z8a8gucakpt/R9tmBFbD/HVzz4ZEg==
-X-Gm-Gg: AZFdTZf9BpXdPXdEzvIkVJcu//tnYsSbj/vyEIoocfzm7ygtLyLJMP0JtCx0Yid9ZaC
-	jVmquSb5ofBeQdeJOSVut7y2cHIj3Aa0BX8ouOK4MC8Fv37IaruHePtmwNyLm5lw/HexOP9r+0/
-	y4hj4SqDD+5dsahcMMVVQX7NflTcLpYdjUXWtVJiwijoUi4VpxVgWthGzD8f9KHp5iac5+Cknbh
-	g4qiFcNR7AHprn1rmNV0rhiB+12ZqiFoS5NYyJYe7djofTypKGPl0W15tfCw/R1wWD4U7xRZlOf
-	f+XqAVWruWlp1tkXcOQDBcd1++3vy11dOWLGjZu+mZEz807C9q1+GCsTcu3JTkBJAmuwDK9YhkQ
-	ZUzeGPJSuJOg9zq3vvF8ws/qtk7rxp/aKE8+PSSAgi5d1XOTYLb6UhEjA5bVzQLU1etlKGIgS
-X-Received: by 2002:a05:6512:3984:b0:5c3:9909:3b88 with SMTP id
- 2adb3069b0e04-5c515f69d0cmr1418603e87.39.1797252461660; Mon, 14 Dec 2026
- 04:47:41 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48646606A31D
+	for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 13:01:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48646606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 7c8cd2f2f7be11f19a56ed5b684f684d-20261214
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:e6f0529b-c006-4af9-96f0-c1110b1c2c79,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:c0eae6400ba55b3961f2f6f1e81b9793,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|83|102|850|865|898,TC:nil,Content:0|15|50|99
+	,EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
+	SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 7c8cd2f2f7be11f19a56ed5b684f684d-20261214
+X-User: zhangyunfei1@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zhangyunfei1@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1955508196; Mon, 14 Dec 2026 21:01:33 +0800
+From: Zhang Yunfei <zhangyunfei1@kylinos.cn>
+To: Dmitry Antipov <dmantipov@yandex.ru>
+Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH] wifi: ath9k: fix memory leak in ath9k_wmi_cmd() again
+Date: Mon, 14 Dec 2026 21:01:30 +0800
+Message-Id: <20261214130130.608023-1-zhangyunfei1@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261207085338.217146-1-dmantipov@yandex.ru>
+References: <20261207085338.217146-1-dmantipov@yandex.ru>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,60 +69,40 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130084613.30895-1-viktor.korsnes@remarkable.no>
- <20261202015532.3588757-1-jeff.chen_1@oss.nxp.com> <CANveJi0F1+oWWknN6x7aWPcqs4EossouLZhZJ7GNm6+ybbLpKw@mail.gmail.com>
- <20261212165042.151673-1-jeff.chen_1@oss.nxp.com>
-In-Reply-To: <20261212165042.151673-1-jeff.chen_1@oss.nxp.com>
-From: Viktor Korsnes <viktor.korsnes@remarkable.no>
-Date: Mon, 14 Dec 2026 13:47:29 +0100
-X-Gm-Features: Aa3M54oT2ellQPD3Jk_Lw4Cnxp5WKBhjFtms3w2rDcSwjAWaoOY6eYXA--e2eMs
-Message-ID: <CANveJi12f+XCdyCJFz16a9xC7c5VK1Vz8owwcFjQwB4S04A=Ww@mail.gmail.com>
-Subject: Re: [PATCH wireless-next] wifi: nxpwifi: add manufacturing mode support
-To: jeff.chen_1@oss.nxp.com
-Cc: Jeff Chen <jeff.chen_1@nxp.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 5:51=E2=80=AFPM <jeff.chen_1@oss.nxp.com> wrote:
->
-> From: Jeff Chen <jeff.chen_1@nxp.com>
->
-> Hi Viktor,
->
-> Thanks for the patch.
->
-> nxpwifi doesn't use module parameters, and we don't want to introduce
-> any. Could you use testmode commands (MFG_START/MFG_STOP) to switch
-> the firmware mode at runtime, similar to ath10k's
-> ATH10K_TM_CMD_UTF_START?
->
-> These commands could set the mode and call if_ops.card_reset(),
-> allowing nxpwifi_reinit_sw() to load the appropriate firmware. The
-> rest of your patch can stay, and your shim only needs to send
-> MFG_START before labtool starts.
->
-> I've tested this on IW612 SDIO with your labtool shim, and it works.
-> The SDIO card reset currently deadlocks, though. I'll send a fix, so
-> please base v2 on it.
->
-> Thanks,
-> Jeff
->
+Hi Dmitry,
 
-Hi Jeff,
+I'm afraid this reintroduces the use-after-free that ced21a4c726b
+removed. The timeout path is only reachable after
+ath9k_wmi_cmd_issue() returned 0, i.e. after hif_usb_send_regout()
+submitted the urb with the skb attached (cmd->skb); from there
+hif_usb_regout_cb() frees that skb on every urb status -- the kill
+statuses directly, and status 0 through ath9k_htc_txcompletion_cb(),
+which also frees in its HTC_OP_* early-exit and endpoint_id-out-of-range
+branches (the WMI control endpoint's tx callback is ath9k_wmi_ctrl_tx(),
+a plain kfree_skb()). Since wmi->cmd_wait is only completed from the RX
+path (ath9k_wmi_rsp_callback()), a firmware timeout means the tx urb has
+long since completed and the skb is already freed -- so kfree_skb() at
+out: on -ETIMEDOUT is a plain double free, not a race. This is the
+pattern syzbot reported in 2020, and ced21a4c726b removed it together
+with the same frees in htc_config_pipe_credits(), htc_setup_complete()
+and htc_connect_service(); that removal looks deliberate.
 
-Thanks for testing!
+I also could not find a path here that loses the skb: out: is only
+reached when the skb was never submitted (wmi->stopped and an issue
+failure), while the submitted case is freed by the urb, or by
+usb_kill_anchored_urbs() on disconnect if it never completes. If the
+6.12.118 report still reproduces, could you share the full kmemleak
+object and backtrace? That would pin down the real owner.
 
-I prototyped the runtime MFG_START/MFG_STOP testmode interface using
-if_ops.card_reset() on our downstream tree (which schedules the reset
-work on the system workqueue) and tested the full normal <-> MFG
-round-trip with labtool on IW611 SDIO. Both switching into MFG firmware
-and restoring normal firmware on exit seem to work cleanly.
-
-I'll rebase and send v2 once your fix lands.
-
-Happy to test it as well, if that would be helpful.
-
-Thanks,
-Viktor
+If uniform exits are the goal, only the unlock should be shared, not the
+free: the timeout case has to keep returning -ETIMEDOUT on its own, and
+kfree_skb() should stay where the skb was never submitted. As posted,
+the timeout free is the only functional change, and the ath_dbg() move
+makes the wmi->stopped (-EPROTO) exit silent while adding nothing on the
+failure path, which already logged the same message. If the leak is
+real, a diagnostic (a rate-limited timeout warning, or tracing where the
+skb is actually dropped) would be more useful than freeing an skb the
+urb owns.
