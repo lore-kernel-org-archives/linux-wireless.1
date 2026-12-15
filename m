@@ -1,94 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310823;
-	b=VFdVZUuh6ZyiGIDGC6/TalF7GnIk+OPRG9LAQnlYJSUT4ZgHI35hXTIbMiVV2y3+noPt
-	 YWbnKHfkJZ3WcdVLbsTD71f0t/k5DW6508YkfNwvE5QJ+OIPtqFPYVeRh5mAnUhbFPpZ2
-	 BXhgS2CLxjdGrcvsYTk4+kPQVemnEOGae34Pez1lJzpdJlpNUPIVddRPSw/z/wythm+CI
-	 xrV/qsSF0ItWtjhCqZXjPA7gBUp8Pvfhf0NMUP3cmUkBdEs2ideETmyG66F6SpQCnhemT
-	 QIezCZlwDF/uco0sr2cVdWfOViC61FZ0++6bpvI/Xn8VNh5NaC5j0qBeYfwG3WUXj6g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+0/S8qKo46TC+WgKlOgX0dW/2KW3l8I39Jb9oy3UGhs=;
-	b=CJsDl36nO4n8ofbFdorGxHKKKew4xJQRFRTlv74KbIm56EaKmJbWRY2Pv5KqPZLbjaPA
-	 NxqAlB2qmxpoDBmrxdygYiAcoI/Lh6hUu5ES+bMWHVFDoN8iOp1KnoQDfti0kw4CiNvBH
-	 8QT5MhSt9JvM3lriFECvvy5t36osBEVtVsOBPfRrkBaQcfixOjPq5iXPLOA0KMwwy8LHC
-	 5McXvqDrc2F2ZqJepi5YgFZyEMS6CjItynOb6y2Ze6B9hMwA6USrH5oNOUkHbFtAy6+Vg
-	 wAmETZOlS2NpTHsBz1PmMLxX795fuY2F2/X3uKWvn2xYAGEcSH4CYyq5LCm0ahoUrGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morsemicro.com;
-	spf=pass smtp.mailfrom=morsemicro.com;
-	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M1QdSe1F;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797311419;
+	b=bd6S6Af4PRxSGiChaB2S/Af1z+zc+WuEQwpkpun0qFK1Oz8cqazmGIrgC8w9iHjMcqqh
+	 r92jwhaKE66GCKwk8qqCSmOd+0hZn256nIeDN5QWxuA3zigqiF70wgUHYioGsq62vme8N
+	 Ya5alcZvz6dBcoxg1uNK4cPWnoFtY39gWvSFZ04Vr9vJCJJNqNC8pvHbcDz62YkzSZAP0
+	 GdeydEwBBbli6TiCiTEMXBDXfTO9nbNnm5pIOTK5tdDQSomHu/RWzWGjFd7sd8MkswYyy
+	 PyF2D+WrO+YukIGpA6jHt/fQ6OtXRtIVpcYRPbSdRHAArKfD5NEWNe5bi1v0NxW+B3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311419;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=sASlnBid3qT3vwJL/ismZTgUaj6eG9rj4NPiFxGEOY4=;
+	b=yVCWsG14Mk9UVZ2lcu0khx7QayED3p26Pfp243mjVNLoVfIu9mIjYI81dvoBmUZgG6Ny
+	 hfRwNVPmnUBia5cBmyw4DrEWErA7ElddtjG97KzoRSPmSFiJy5Xg0jAHoqFiOU01Cf2Lp
+	 5b3Ilpq1DFJHoC9Z6L1IXtiU7C4bIQDXDd/JhmrgRZKT4OXO1HfMV3PkzVkhKHrlA9/hk
+	 yO3huq0tUY3oLVIrKnIE0YQvKDPxCvEU3xTnFxLLQP3ir2WllAoQ7ETC45zUyt7BiuqOu
+	 /6aQHdxj7uwysgnsUorOZz/JVuUW+d2EI1NWPairKOcGM3QMPE0YMrm70QrjyYIpPTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeCWMSaQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F441606A31D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 05:10:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NeCWMSaQ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797311419;
+	b=gSpCSZoJff3+gLfz7YgDR+bVFXs7ebh94cL+Pal+IIWN80gMitrkf94tJ6vDKtDyXDUV
+	 6uaP/AAo3T3kSE1U+3HwZcuf4FqXo/yoqepKGiuhNSeAIvIYMPjjFjXJte/cYw2zbrEIr
+	 DVs3IoZMTuNIyvwIYpBwBHptL4G/KL4aA4QUtXcen3vtIAbv+6YX8zkAfVVDLYkCEc3eL
+	 Ul9I3LY+6uazaZLWzfujGx93XUQnwuxlnJTsMAcbnIKGWWghlRMthXX0V5p9Ii00E9Qy0
+	 YAqPCKzKFC6QuAIBPRkDCE+y65FsYP/Tm6DDC4myaj2llTgiAOUuLB5CC0DkBPY8IZg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797311419;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=sASlnBid3qT3vwJL/ismZTgUaj6eG9rj4NPiFxGEOY4=;
+	b=pO+L3LEwEwFrMsxQl9Q7Fb4k+svH15nDsMF49q29UkY7RXptyKjqVMasZCd4dX9axsTW
+	 IzxCs/BhawkChQGM51rCSPXuChSlaOKkOTWCO0TsfxngrFba1g9DllKoNF/PdSyLDEpuq
+	 qZMGj+OhP9yVMA1sIL559dJM6mdglwAYfKac0AR+x4YU/NpfUAcYqr6U00dt3AqQ32aSv
+	 EZ0m7isSlPqR4fxEj1jgxC3HDa3EzriAx2tSQaBek7A6mH+juR2RvqpXhH06utReD+sgu
+	 fur6RPTma9yFLhwROr+jZlNUEG8ViHzXHkeGEX4cmqVc9p5UsStSOBX01Ju2a/BiOBQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4CF606A322
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 05:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4CF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M1QdSe1F
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso786111eec.0
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 21:00:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1797310822; x=1797915622; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+0/S8qKo46TC+WgKlOgX0dW/2KW3l8I39Jb9oy3UGhs=;
-        b=M1QdSe1FEpo3RauIGoHXFHcU1fdsJb/eXaRFulkrWF+myK0QUIyjbnSVbakRw2iTps
-         VZrLICDTJd8brbDWw3tTF3H6nRwyHyP35LFpG0keGMTI9BaRn5220/dUcds9TxNZjMrM
-         I63VZVjz3vysu357x6wPcmpBfz5lhw+Tq+vD3vN5GJk0iwa9Tr/Eq2Kq1XeqKXpxxQvf
-         Q47OcBHsBR1D4ul7/W/z6FMV9CFZDqi428F09tov4NRg+/D6AMq0rb2Fj8jzUuvwhouy
-         MMigT0kl96BXmsK2f9v9Am3MubPtqEeCN39HNV9WYQdz0wzIZAeMTf6vNOybUhgw4DIm
-         4wZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797310822; x=1797915622;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+0/S8qKo46TC+WgKlOgX0dW/2KW3l8I39Jb9oy3UGhs=;
-        b=vZEecHKqJK+T+Irrz7UvpforMiKDUYrHNhywXLUUDmpqAYWybQd2e8P4QCoZbBOb0b
-         8QHxc+tCcWxbYnybbyng84lebWCPreHHNXp/FtDumFwE7C0AidmEe7Ee5wFSkXxO/3vn
-         4C6du/nnmpnqtqc+ljzQZ1pgFDJjG2q7RJioyq9beInas7pzQl6PoDzEXAGm5yR0/dHa
-         YWRloMgbSVahDpOy3xkXk3p/9cYOXG6ZCcjdizQ8r7rbalMB6QxmP+IpWYrJH5UQi4c7
-         lnnz+yecfdID7dj8FoVlLIDd4LDtO2rdjeoHl9bXVONeAvt3jnaPhx1nBfJlre7sy6MN
-         oGjw==
-X-Forwarded-Encrypted: i=1; AL+hErGOxy6qy0P9e7iek4bPHXTSknFHdHSXIyVQ/SSQvhrE70teTMt1CUH9JpXeygcnMSJVnpNGVrNkz+ZgFExUZQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFvKvZsfEcAxF4ef5ZOh+gtomUgvC0LMuBgCv+6S635mRDwUl6
-	o5yyL+jiC5Od8KfPqktFCJvVkHQ0CYnW97QGQYSMPmR6tKverGQLq+hO3u9TxgO/2rk=
-X-Gm-Gg: AZFdTZfjgfTOMvXhvgK0Hf8L9c7y3K7s6+YQJqhEqmSJuO5srrZz8V1F+OlZUbSPE3h
-	9FQtLnRHqTA2K1aKONtLtUyRiU2dhkdgw1IlpOHHVt41XJ2i+DW+OuXg6z0n9u3k9Y82Lc7HhEW
-	qaWPMpfpcteP/qpLYlbO/2HP4LdZKFfoE/Smq2+HFNaRRKTnLVCojSQz/P0rdxOXfNo1J+HM6Wt
-	wa2uxmg9OgQWcAM9649ZIq/i/vKC/xBxl0aXHGTgOD8yizb782JR7ugmYRMF5/1lQhln99hpz5S
-	UqURvlKaaNh57mr+Mtdm1gIJYaJl3zFlcl6B8Sj37tb7qxkOhcqAA2lHeZ1ZFR8dbcLjagslgDs
-	k3rd4t/a2vpxFKa5CAzZC9CO4mvQrpla+/ag/nQRMGEwpJNgX70oeV0QiifZ8Vm1+1erpzz+TC/
-	t5XKB7s+yYPMbBeLhkLGr3ll4XRdn+tv/lgY9Xky46QIv1Yop67achduIU3dGM+DXYS9rB4rcpu
-	3MvgDt0jstDPhYU8lyhqmKHV570qzdZev4XxNxY8++iuAwa6/GNtyxFny7L1GVL+SchkKMfUYKe
-	+Eimug4JmQtx49QG81bOCJEr79/Z62UJ19cdoAxm+1itXI0hwEtOBqTjpjyzdZ6hDWXecfSB2XP
-	u0+ibK+sDtUej4Q==
-X-Received: by 2002:a05:7300:2215:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-389fc803c93mr11339930eec.3.1797310821653;
-        Mon, 14 Dec 2026 21:00:21 -0800 (PST)
-Received: from mma-H9MHD44.sydney.mm.lcl ([60.227.218.91])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm2075535eec.10.2026.12.14.21.00.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 21:00:21 -0800 (PST)
-From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-To: lachlan.hodges@morsemicro.com,
-	dan.callaghan@morsemicro.com
-Cc: arien.judge@morsemicro.com,
-	linux-wireless@vger.kernel.org,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Subject: [PATCH wireless-next] wifi: mm81x: zero initialise mmrc rate tables
-Date: Tue, 15 Dec 2026 15:59:51 +1100
-Message-ID: <20261215045954.3076739-1-lachlan.hodges@morsemicro.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id C754D1F01564;
+	Tue, 15 Dec 2026 05:10:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797311419;
+	bh=sASlnBid3qT3vwJL/ismZTgUaj6eG9rj4NPiFxGEOY4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=NeCWMSaQyDZtEHUQr+s/9cGCovJ/IqI3JiArUJt76uQRE73Vvi02I3ZefSjIg+KDE
+	 YI54fViPqGrDgWqVtrmLcs6Zu8R6gUCNsfJJyDBJ/iXVafbzAHPp+5NJGY2JT/ooOu
+	 OBL58dkR754bYPdKMEkQxmn86AGkJzeEMIkjperVNEKQNPiKsIrzlnv5OCqxUPpr9K
+	 tZbsJc/aHenCQK5jS8BHnebXe4Ic9/38eruPGnwh+q6GUNd3LaMgtf0xWmM6xUksRw
+	 e8n1cE+V9AGwoeuEIrDGaFJ55PC1OP8mtk3HHqiQLbAoQPLu67BcXH10DHm27dLffs
+	 caLLoVctqOnbg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2A9A053F96;
+	Tue, 15 Dec 2026 05:10:18 +0000 (UTC)
+From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
+Subject: [PATCH mt76 0/2] wifi: mt76: mt7921: check the length of two
+ firmware events
+Date: Tue, 15 Dec 2026 13:10:16 +0800
+Message-Id: <20261215-mt7921-event-len-v1-0-6e0a5dcb5277@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -98,54 +84,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALjLIGsC/2WMwQrCMBBEf6Xs2YUmhRb9FfGwiRMb0SjZWITSf
+ zfRo8eZefNWUuQIpUO3UsYSNT5SDWbXkZ8lXcDxXDPZ3o7GmoHvZdpbw1iQCt+Q2AcRmUyPMHi
+ qt2dGiO+v8kiVHun0a/XlrvCl2RrnRMEuS/Jzq/68badt+wCdgGvpogAAAA==
+X-Change-ID: 20261213-mt7921-event-len-cfaaa710ef3c
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: Sean Wang <sean.wang@mediatek.com>, 
+ Shayne Chen <shayne.chen@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Maoyi Xie <maoyixie.tju@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797311417; l=1003;
+ i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
+ bh=3AVKiFBzo5Ndh+9hcW6xe+DVfUhXlM79qTbY+eijQGM=;
+ b=Mgr3swel/Odm8e2ogeIQYU5SqKF78QUvCz58bVTJJ0Nwh8gxYgGm1izqmxtn2aZO6NCq0iQju
+ dwUGbtS4k74DUwSATbFrtlO3LA9vMOzI1kf9A/rsWLTHEdtWoHqxzcz
+X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
+ pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
+X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
+ auth_id=1755
+X-Original-From: Maoyi Xie <maoyixie.tju@gmail.com>
+Reply-To: maoyixie.tju@gmail.com
 
-Commit f8db8817e957 ("wifi: mm81x: mmrc: widen attempts field to hold
-firmware retry counts") widened the attempts bitfield to 4 bits.
-This introduced a build error when building with
-CONFIG_INIT_STACK_ALL_PATTERN as the bitfields now span 3 bytes with
-unused bits. When bitfield operations are performed, GCC treats
-these unused bits as uninitialised:
+Two mt7921 firmware event handlers read past the end of a short event.
+The patches are independent.
 
-drivers/net/wireless/morsemicro/mm81x/rc.c:271:32: error: ‘rates’ is used uninitialized [-Werror=uninitialized]
- 271 |         struct mmrc_rate_table rates;
-drivers/net/wireless/morsemicro/mm81x/rc.c:370:32: error: ‘rates’ is used uninitialized [-Werror=uninitialized]
- 370 |         struct mmrc_rate_table rates;
-cc1: all warnings being treated as errors
+Patch 1 fixes a bug found with a CodeQL-based static analysis tool that
+we are developing. I noticed the bug in patch 2 during an LLM-assisted
+review of another report from that tool. Each case was reproduced in a
+userspace harness under AddressSanitizer. Not tested on hardware.
+Compile-tested with W=1 on the mt76 tree.
 
-To fix, zero initialise both structs. No functional change.
+I used an LLM to help write the harnesses and these patches.
 
-Reported-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
-Closes: https://lore.kernel.org/linux-wireless/ax0BNP7t3aPwinl-@monoceros/
-Fixes: f8db8817e957 ("wifi: mm81x: mmrc: widen attempts field to hold firmware retry counts")
-Signed-off-by: Lachlan Hodges <lachlan.hodges@morsemicro.com>
 ---
- drivers/net/wireless/morsemicro/mm81x/rc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Maoyi Xie (2):
+      wifi: mt76: mt7921: check each TX free entry against the event length
+      wifi: mt76: mt7921: validate scan done event length
 
-diff --git a/drivers/net/wireless/morsemicro/mm81x/rc.c b/drivers/net/wireless/morsemicro/mm81x/rc.c
-index c1a334f7846c..d39290068743 100644
---- a/drivers/net/wireless/morsemicro/mm81x/rc.c
-+++ b/drivers/net/wireless/morsemicro/mm81x/rc.c
-@@ -268,7 +268,7 @@ void mm81x_rc_sta_fill_tx_rates(struct mm81x *mors,
- 	int ret, i;
- 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
- 	struct mm81x_sta *msta;
--	struct mmrc_rate_table rates;
-+	struct mmrc_rate_table rates = { 0 };
- 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
- 
- 	BUILD_BUG_ON((MMRC_BW_1MHZ != (enum mmrc_bw)DOT11_BANDWIDTH_1MHZ ||
-@@ -367,7 +367,7 @@ void mm81x_rc_sta_feedback_rates(struct mm81x *mors, struct sk_buff *skb,
- {
- 	int i;
- 	u32 tx_airtime = 0;
--	struct mmrc_rate_table rates;
-+	struct mmrc_rate_table rates = { 0 };
- 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
- 	struct ieee80211_tx_info *txi = IEEE80211_SKB_CB(skb);
- 	struct ieee80211_tx_rate *r = &txi->status.rates[0];
+ drivers/net/wireless/mediatek/mt76/mt7921/mac.c  | 7 ++++++-
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 7 ++++---
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+---
+base-commit: 7213ecd92918a5624ace604ea462e68821a5975b
+change-id: 20261213-mt7921-event-len-cfaaa710ef3c
+
+Best regards,
 -- 
-2.43.0
+Maoyi Xie <maoyixie.tju@gmail.com>
+
 
