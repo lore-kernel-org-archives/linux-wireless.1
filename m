@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374428;
-	b=5HXcg3zkTaxFpizTHHW5YXBIqD9K1UyWGZdInI8ZtSRLXK/WzX+l7R3H08lFdBp3RLBs
-	 Mbj/cBE7OgfObe51tb74xQjFdav+AHtqh7/ZGdSZB6rgAnLYxaD0QCPVjbWMhCtMv25Ez
-	 KXqB7FKNXGb6zrVHa0VrNrFVIkDwps8fZChvlf93wW5MaCr5gsR18+BFUUG7QqWJyZpeD
-	 bLiNUh7gXxzVf5eCanVzFlqViET7l8JlNUSoMm9bQK5X7qEV26ddyaAgVBeuo0FUzRr3j
-	 pYh8Tv1/pSUjvTA9ymNJOj5RvaIsDJTj2u7YwObRxwmJxwCXKAKPYMYoOj1PrcNcsVg==
+	t=1797374431;
+	b=AdbsQrD9jsTRGt9XGgYG1WbiT6SW0gwjqoGY1kjnq72/k+lxgLmII2UAAzBtj4t0crH0
+	 rdZwgsYUR5r/QutzYNmIfjS7+Oqg1sohxmK6Mx0YIrpuKAwL+iPEacUob7eaq33KSOwgg
+	 D8GfBZxKvbhl5S4UE+CfWR+XTNAM5KhP1R14WWVkS5ss3EHv/7955ayAtyWewdnmthGnF
+	 1Jf7tCFGr0fhmrSMHJCwyDSB4++lpBft39l2XAuVy/na4ttuxcHvS5lgJxQgfeqs+18gH
+	 /SdMPmkDcnuI//ax7W+FA3RxlYwIdFlqnnG6zqtFJ4SeFuHD/4ogHy5w9pNAqBzYwxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374431;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+vN4OcMH/4xNZ/AgJNM7MtcSYsDnl/hBD5cIUKl9bPE=;
-	b=PaLto2RNjsWJMvYOwMRfcThe7jIt5tsdMXXO/ph+lwRJGiNe6OP2TTjSYjuIGTWhIfck
-	 D7kIhG1SQtA4bZaIQC+I2RG/niytST6wxOoGAKF8HwRosSvz4In66jNeALTvnqjndQusI
-	 jXwSWOlhY7qOI5dKKF5tLRQsse0PmFjpD4rXYpgBgov8KnRfDy4tMvENSdwOX7UjkfuKJ
-	 uxLuRa5FoA/5sauzQL88ZJ2iArt/fBH/XpEr1ieF0R0wzBAyCdUxkSK3/u3oDE4paGtKf
-	 mgVUgvBRnBoVxNIpv5mA3usLGjDHVtTY7cueOQ1PJkDH5SlCPJ8FzcApC/V6fwmxy1A==
+	bh=p7zXo2sHmmQtazE9y6RfUaZjue081ND35+1SHPtHZ3M=;
+	b=uxOFkG4h6w+Ob0IPWtetB/ZJQoUNTjF6rqZUywKCUo+EiEQ17BRR0vjL9+AyfDCoLoZ7
+	 RlVub7DzPFMNA9d31I9bi52q0WagiS8tbHNrskmgqWswoRdso0c6RVnk0pioYeVEU+fk5
+	 R3vVrU9YOjSUZ3o9pHtaFlazOE8HJ2lWOnDphgyEH4vdQIITefODJI8acOH33uCyJcFjn
+	 v3BbrZUxLuqP8suBwGg/F9AGJ83YUEUNgjCL+z1QaPSPD4Feh/y4vD1K4/KG6MIFMZ9w1
+	 uyLNdQ/I1kpIsSCh1AN+HINPTJ3hIlfmVZjE8hRDYJtq82tiODZYbeyo1p9sPG6/zrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSCb3BSX;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCIaQsRS;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B316F606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 22:40:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B316F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA87B606A322
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 22:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA87B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSCb3BSX
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so823284f8f.2
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:40:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCIaQsRS
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso1024595f8f.0
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:40:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797374426; x=1797979226; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797374429; x=1797979229; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+vN4OcMH/4xNZ/AgJNM7MtcSYsDnl/hBD5cIUKl9bPE=;
-        b=jSCb3BSXj/ne0AnT6G/ZYgnFswjLDHKDELncsrcu70L/bUQBRyPk69xr63J8DgN/Gp
-         JMyl4HT7hQW3aRac3ELXdTYcOgm820NNyCPA61xOASXOLrtIjvZVsqhtD0d4ZJbOv4Wp
-         lku/7kSCV8jKwYKDrDkN6uKor7tIibF+Xvm/7K+rtCgqyTX8aNp7V/fCtCEHvwwlwps9
-         Ztoje22lF1tHTeAIZAMmh3FhneACV/hEuXq/fKzZO2IvhKVUuW+7Y6x8V/X9TUPXkzuJ
-         G4tOwu+fv3S0h9tNp8uHpixouTmQx8AFq1wZccxG5MqfnP2v3zYuJpcF40WxvAdymnNB
-         Pbdg==
+        bh=p7zXo2sHmmQtazE9y6RfUaZjue081ND35+1SHPtHZ3M=;
+        b=OCIaQsRSRHhjCGgh800Anu8rhhG5xXhhmMcMLC3xlxGYL5KgQtmELpP7jFcAj6J93R
+         idXwR8J+ClpNi4vB7/b2u+9vyOi5zgGZFWIITlA6KMNUO7ybZ/AoW+SJHNvIeEkUMjIh
+         cInEk9jHpE0TjfncbXS3FiCHKJUL/dd0GigWUoRfzJ8RZFMiybzJYpkzHBQS33Vewnue
+         /Z8WEfxbFXvAlxsLaNXCNEQKnskUSqcxr6CkWTRXjMYtnql6V/TJzXSgjoqO4YHlAAHQ
+         XxK2Hf14/l8pRmJVBgr4Cqsjuf3s7CQA2cEAORPzI1UNkaHq5J6pdqxLqG1PfA5vCYbM
+         ih1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374426; x=1797979226;
+        d=1e100.net; s=20260707; t=1797374429; x=1797979229;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+vN4OcMH/4xNZ/AgJNM7MtcSYsDnl/hBD5cIUKl9bPE=;
-        b=pqjJ/cjvlvlqf9/uHXuG+RpgrskZNFkoF2k2mUomJMCMb1Uh528Qnc4gCsv3o7awd8
-         cCFbNVPnk44lt8t/E6KzBFGCUhoBBplxE5r1pe3svVL6hnB5Hi5w+mzAUKLXOVUrzHk+
-         UXW30s2q36E6Dx3Y2M6CNnjd7l9qU1aenDuJhMTVeKF+ro9WSO3uvw0OCw9WxoZamLsr
-         9rTwt9Jdw/B9JvPe9WrLU3NYATX2V/3dMlNIFzh4sYAAMeAClvNAE5y23lYVGGPpKdwm
-         mZoEOPYnXFVS+X3zFwkG0zJAZkpKtpy2lo2pNYxkdSyRF9s/jnpqaPs4Rj34jnsQqvBZ
-         b27Q==
-X-Gm-Message-State: AB4q+uE3OIBdYd+1peKT55KztefNxaH85BBXmjt11b08H6xKr6jmpYcN
-	6Zm9xsaxLElPXXHn40zOQkG/o3uWaTX3TO7u1JuC9lR2J+LZyxz6a/Iw
-X-Gm-Gg: AZFdTZdLmPwMPrViMeqjouVPG7u4dooQKsWUKYw0RRYQaORAY08atwuwx2pb8MxQuNt
-	kM/ClH6uO9Ly8I1Yqly4yrFT3lMZeTRIkdsMJJgnKXenYTDAn05LgojsbtMSAafQmQvbyxc4nNZ
-	FcUgsKzyluJfN7RaVwDC17MupLGSqD2wCE+JTNiT6qjvotF+9ahxdfZRFilyG9y8MEc90z5h5rH
-	Ak/t1UpSJ0Y9zHeB8yh1gwenzqimEa7tU8w5LOwcz589J+wvllbYBDp9G0d9ykhK1qvGDc+W4BM
-	1ioy0pwFrhrWhOlLHWW5n1OyrhhgV6LRzCt7QESjFkbYaXd2UFN6ffjyzoPDll3UTFOF3/JzJSb
-	5qYF3M3qsQFkhTnHbRGtFYn7eMx0R/RxigY3XDJ5aXaYCXUJIxjF3ejf4nw6U5EF1VHI6BiSyj6
-	jRwzObY1+qE+Vm82hjaar8wgKtZunxXzz5F2/JibadecxSEfWzS6w/gpRUA6nflq99/wVG3GwCg
-	EAMa4gimrvbaizt15jxS7tKSZUluoR4wdk5Ie7e/yGe+ck6DiGrmRILuqsFCoyk/+IwDUg4bsdy
-	CbR2+BvDcHknbJ+h5jO8UXyp4Q==
-X-Received: by 2002:a05:6000:40c8:b0:4aa:9a7c:71ea with SMTP id ffacd0b85a97d-4ea5cfa0fd1mr1399107f8f.57.1797374426231;
-        Tue, 15 Dec 2026 14:40:26 -0800 (PST)
+        bh=p7zXo2sHmmQtazE9y6RfUaZjue081ND35+1SHPtHZ3M=;
+        b=DKZNhHf3WEbQ02B+inOUwFOc3PzHSKopjhz+gk/gNLv+nnkxdI1hZcxADl3rvCN00T
+         vQsiqOef+2FncO8NH55CD0ZtfRRXLJMGFAi634TBi/OoLpEmd65jBMARlUBJBEJCiLaP
+         lwmZpFM+tNoJUxF0/JkH973fXKU7ct6Oi+zHblcp/1H2q8Tida5xE88JsQLfKEBC9D0K
+         rfbddRiLhRTkaKLN/dVp1iV7PMFBa59RZjgZ1hY6P/ehoTr+SRIZ7S5dbcqX3sk2TLX+
+         QxYI5s1j+9pfb6xrzA3YXm311Vupu2UePYSN87BvOW+udKPZr5qEOAs5MELs9iVEtvxZ
+         VRzQ==
+X-Gm-Message-State: AB4q+uGM1M5U4zU4jVvwfYMdayBKPf311TIgws9D8VKcrSFz6mLAbYU9
+	aNaUVWpoGihEo47AKflT0bz1g5sSrxgc1O+oS3hS7oKjNy8PGPDzNB3i
+X-Gm-Gg: AZFdTZd+Ah6z8ARWVkFn/TKOblpWUSUupqAFa4VlRekGu6xAtvClAEUJxtVWpAMoL+M
+	fyKBOfkSaIRzlrlBsQoCmK2OUo8pYcl0gbR1M7L0NgmxWZYn0iDbBamxa1ETdtAWa4KbsJcAobB
+	rT1nnl7q1LRlnEms96XeiPIXxbOidFMoonebaozVOsacXYFNfOike7Hl/XDwNOvlTaR5hVTb58T
+	w04RhWlovanBGXp1akhR+Z0B7+9aj5IBBtkmV/k2FFAgAZkrkDH4PmCbFlLm+s2qVbnle6w3Zqu
+	FDBr+i10EPKpiEEXWGBiCoqC28NJetaRD5PcuXuv9Vj4cydSfiB10uaN7tF7UFbwrGiCFQAQaDP
+	usHd1uODi5JqYNdL060cQBHShCABIIQV2fP8Zv/tSfCW79kFbyCaMHO9u9jQ6L+CrKiSZFqDTpv
+	i9tTddwl8iVWgrgWC6uZa0WAs0P7P6ZAFCVCTEW5FSqvlCaPSEliy6AHMmzUxv6UZM8EkZaL6wJ
+	uN4BjU023UHwomgKsGGcJf3KfuikaiLJUMwOklagcyovizJiG4ecOmLxN+YI2X+hoV6mHIRVnZn
+	SNhhK5DC+Ju1WjnWn9Asi9PpPaw=
+X-Received: by 2002:a05:6000:4519:10b0:48e:5cd4:aa60 with SMTP id ffacd0b85a97d-4ea7f2948ebmr363030f8f.42.1797374429236;
+        Tue, 15 Dec 2026 14:40:29 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c819sm1545027f8f.29.2026.12.15.14.40.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm1303770f8f.10.2026.12.15.14.40.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:25 -0800 (PST)
+        Tue, 15 Dec 2026 14:40:28 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-wireless@vger.kernel.org,
@@ -85,12 +85,12 @@ Cc: linux-wireless@vger.kernel.org,
 	Johannes Berg <johannes@sipsolutions.net>,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com
-Subject: Re: [RFC PATCH 19/25] wifi: brcmax: add RX calibrations and noise measurement
-Date: Tue, 15 Dec 2026 23:40:23 +0100
-Message-ID: <20261215224023.182441-1-wafgo01@gmail.com>
+Subject: Re: [RFC PATCH 20/25] wifi: brcmax: add TX power control
+Date: Tue, 15 Dec 2026 23:40:28 +0100
+Message-ID: <20261215224028.182489-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-266747@kernel.org>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213113411.2139181-20-wafgo01@gmail.com> <sashiko-outbox-266747@kernel.org>
+In-Reply-To: <sashiko-outbox-266743@kernel.org>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213113411.2139181-21-wafgo01@gmail.com> <sashiko-outbox-266743@kernel.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -105,28 +105,14 @@ Content-Transfer-Encoding: 8bit
 
 Thanks, fixed in v2:
 
-- brcmax_c2c_dac() always runs TX2RX and restores the AFE override on
-  the error path, brcmax_c2c_setup() clears it on error too.
-- noise: INT_MIN is the "no result" marker inside, so -101 dBm is a
-  normal reading now.
-- brcmax_rxiqcal() is dropped from v2 (it had no caller outside debug
-  code), so the two iqcal points are gone. The tone code that is left
-  is in tone.c.
-- brcmax_dccal() stops after an rx_part() error, before the pulses.
-- brcmax_dcoe_done() masks DCOE_ST(c, 2) with 0xf.
-- The RFSeq and tone polls use read_poll_timeout(), they run under a
-  mutex.
-- div_u64() on the 64 bit sum in brcmax_rx_iq_est().
-- D11_MACCOMMAND is written with read-modify-write.
+- brcmax_tbl_write_stalled() is gone, brcmax_tbl_write() does the same.
+- a * 128 instead of a << 7 in brcmax_estpwr().
 
 Not changed:
 
-- RADIO_TIA_DC2 bit 12 on slice 0: the vendor driver clears it after
-  the DCOE cal on both slices too (it sets it only on 5 GHz). The end
-  value 0xc00 is the same as stock on both slices.
-- noise and rssi files (late completion after a timeout, bx->lock held
-  up to 1 s): debugfs only, it happens only when somebody reads them.
-- Plain read of bx->intmask: only the GP0 path and irq_off change it,
-  aligned u32.
+- brcmax_low_rate_adc() still clears STALL_FORCE. I tried the restore:
+  the idle TSSI then reads 0 on both slices and the TX power loop goes
+  to full power. The vendor driver clears it too, so I keep that and
+  added a comment.
 
 Wadim
