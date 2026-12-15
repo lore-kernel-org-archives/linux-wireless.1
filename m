@@ -1,40 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797350404;
-	b=pS0tip+E5Q/20W2G9ArPLdaMzRH26EKgw7YAeUAcco1RKEPHYsI+JNdQR2Jvh5wWSjb8
-	 5Y4mBjXEHJFoyOqg60nX1b1vcsyEyrCAD+TdtgWkJ3QGOQUwQj+QA0M9tTauh0ttagetC
-	 uX8eGrwA4xtHsqNRhBthboa8oZP5LNhUiA24R+tzn7aMHp4ZiRPMAeZT4scatcw06iPJ5
-	 Eo8JrJVvfWjeCVmOsLVPhA1SdUtIDNtPN4yZWDyRNj0B64/cupYeZNmxLutTgPClfH16M
-	 ju9nYk5LWXgSj3DbPJR5gAiEG8Ew3suJcgnEwUkvtO0ZXbadNPjwMuAjc5qGCMXA3wA==
+	b=l45QMp4SFWt7n3SujbgqKmq82N9qlD//3pEPd/BQYTitgEMAqTq4d3kUoiX+2NA4fkxh
+	 uff3iAGTLw4+JdAoi62xla8+Y5xayuL7kI38SDTGS4xJZp3tiv2E0bMPDtu0aFEF806eH
+	 +aZtVeTAf3uo7tu4LRJiwC6/z5W/xbr2dY7dNDFmxWPfmqiYPw/dpd4L5WHZpT27YyOHE
+	 dfRujrV0kWkH1XFgiTlT+tUCm+RsDrEj23DH/+88C87PrYJOcObPA0o7KF1+83e2A7opf
+	 RsP31WiiyWbLNMEHxeFxjkWoMy8vUqDO+atk+z6vr2R/rG+HZz8azqAaDFPUE+nvnCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797350404;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=8gAvAXikEwFFyeICvcdLD3FMgRw/mcngjHPa2o/XsMI=;
-	b=kPrekiYLym7/5PB00wMoeS6t29mkVdZZI4fFOvq3NID/zH69sjGyV/B3+4pIWzBUxZsN
-	 ZpINGgQxZtTZUEIi9DNByohclrX0TNOoIdNUtTVXcHDWhQU/CSevrIjyz6Zwy924NVzfH
-	 /UWeOjCWbCNe/XHLOdixfT5lVCe6ft2H2GIdl1etpPB5fW2VZ8ibatuA0uRojR2leqNfO
-	 t/k+HovZF7A+fxXphHXf9v7HjMMDiOtgkGdNa6MRdCIAytnqK9l8AdftBDWBPW4kebpxL
-	 3I6IuMp7IIsQ77kPR6RqbdaOV73CUEnMMBeEdzSZYhcNDce0oLKipKMkWXookxiz5wQ==
+	bh=YbeKqSvfmqiVvscZGKmMerJNetd+z8ptBPwUnWP2yNA=;
+	b=LsTNPU8Rq5OL0YP/qql9Uwbl/57xx2BjEkVFpu7Rfw0H51iZzojaP7EuAPnEkCymUBsz
+	 +XpVA+GpJ0K1urT2urUgSMDG2mGIdCXOeU/A+ha8rsbWf8fLLzAIghF+gWDvD29nwO+w9
+	 ELk2wLV1gP08z4GfITdDHh9vfUdnA+KPVTtwaai4AcTiFWTpYFIIjqs4eg0uCxMgLY7zp
+	 HO1EG71vaxkAYzPly5hHOm7/S6ko17H7xpV5Wt8vFsYDjZWINSikGpcxQxAxplxduWxo/
+	 Hus5ObPZ47EcI9bsS0VYEHUkR5zM+K/7XRVos81SJ0jivYWgNnMLlN1qj9RiMgv7yfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=RIZW5CoB;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=nAMB9FZ3;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92174606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08DA606A33D;
 	Tue, 15 Dec 2026 16:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92174606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08DA606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=RIZW5CoB
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=nAMB9FZ3
 Received: from localhost.localdomain (unknown [58.250.109.66])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e879;
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e87c;
 	Tue, 15 Dec 2026 23:59:52 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 To: Jeff Johnson <jjohnson@kernel.org>
@@ -42,9 +42,9 @@ Cc: ath12k@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 2/4] wifi: ath12k: check parse->ev before dereferencing in fw stats parser
-Date: Tue, 15 Dec 2026 23:59:48 +0800
-Message-ID: <20261215155950.95803-3-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 3/4] wifi: ath12k: validate skb length before parsing extended reg rules
+Date: Tue, 15 Dec 2026 23:59:49 +0800
+Message-ID: <20261215155950.95803-4-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
 References: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
@@ -58,47 +58,59 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27a6e82a203a1kunm27c7045d1f28ea
+X-HM-Tid: 0aa27a6e846503a1kunm27c7045d1f28ec
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHkoaVh4fGElNTx0fSkNKS1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCThpCVkhCQhhCGklCSB9PHlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=RIZW5CoBYG0G0WRRD0YuC3gpZGJ+8GKQgb/+mgUg2z8b/2FEBTA00q3nJnEQ/8M/Fw5W+s/DRiwak8uMeUDdGDCPZ/k8rJF8ub/T2rfulwC05nDHV8yiLuk9LdKHHz7RIC3BxyUk84RirTFpy1V/Ro4UbbSv8LO3DTmm+mS/vQA=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=8gAvAXikEwFFyeICvcdLD3FMgRw/mcngjHPa2o/XsMI=;
+	b=nAMB9FZ31tmsRW+A+ztPtCiBg7pq/ig//E+Xp63TrxSrZBY1G8O1P1cTVDkJEI6zeOr4+/lORBP7V7ILFTUqEsG+43PFF+M9X2miFXJEIR3rGcFrTah5Fse5DeuhYdJhAvXCyDlJyuOh7aNvyKd2H0IKf5lsWDHjxemVHXb+Nrg=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=YbeKqSvfmqiVvscZGKmMerJNetd+z8ptBPwUnWP2yNA=;
 	h=date:mime-version:subject:message-id:from;
 
-In ath12k_wmi_tlv_fw_stats_parse(), the WMI_TAG_PER_CHAIN_RSSI_STATS
-case dereferences parse->ev->stats_id without checking whether
-WMI_TAG_STATS_EVENT has previously populated parse->ev.
+In ath12k_pull_reg_chan_list_ext_update_ev(), the driver validates each
+per-band regulatory rule count against MAX_REG_RULES or
+MAX_6GHZ_REG_RULES and sums them into total_reg_rules, but never checks
+that the received skb actually contains total_reg_rules entries of
+struct ath12k_wmi_reg_rule_ext_params after ev.
 
-If a malformed or out-of-order firmware WMI TLV stream delivers
-WMI_TAG_PER_CHAIN_RSSI_STATS before WMI_TAG_STATS_EVENT, parse->ev is
-NULL and triggers a kernel NULL pointer dereference.
+A truncated or malformed firmware event reporting more rules than the
+skb payload holds causes create_ext_reg_rules_from_wmi() and
+ath12k_wmi_ignore_num_extra_rules() to perform slab out-of-bounds reads
+past the end of the skb buffer.
 
-Return -EPROTO when parse->ev is NULL.
+Validate that ext_wmi_reg_rule lies within the skb and that the
+remaining skb bytes cover total_reg_rules * sizeof(*ext_wmi_reg_rule)
+before parsing the rules.
 
-Fixes: 6af5bc381b36 ("wifi: ath12k: report station mode per-chain signal strength")
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/net/wireless/ath/ath12k/wmi.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/ath/ath12k/wmi.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index 7d41c09ee..80f8c8d71 100644
+index 80f8c8d71..1f09e6762 100644
 --- a/drivers/net/wireless/ath/ath12k/wmi.c
 +++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -8603,6 +8603,8 @@ static int ath12k_wmi_tlv_fw_stats_parse(struct ath12k_base *ab,
- 		ret = ath12k_wmi_tlv_fw_stats_data_parse(ab, parse, ptr, len);
- 		break;
- 	case WMI_TAG_PER_CHAIN_RSSI_STATS:
-+		if (!parse->ev)
-+			return -EPROTO;
- 		parse->rssi = ptr;
- 		if (le32_to_cpu(parse->ev->stats_id) & WMI_REQUEST_RSSI_PER_CHAIN_STAT)
- 			parse->rssi_num = le32_to_cpu(parse->rssi->num_per_chain_rssi);
+@@ -6168,6 +6168,15 @@ static int ath12k_pull_reg_chan_list_ext_update_ev(struct ath12k_base *ab,
+ 			+ sizeof(*ev)
+ 			+ sizeof(struct wmi_tlv));
+ 
++	if ((u8 *)ext_wmi_reg_rule < skb->data ||
++	    (u8 *)ext_wmi_reg_rule > skb_tail_pointer(skb) ||
++	    size_mul(total_reg_rules, sizeof(*ext_wmi_reg_rule)) >
++	    (size_t)(skb_tail_pointer(skb) - (u8 *)ext_wmi_reg_rule)) {
++		ath12k_warn(ab, "Insufficient skb length for %u reg rules\n",
++			    total_reg_rules);
++		return -EINVAL;
++	}
++
+ 	if (num_2g_reg_rules) {
+ 		reg_info->reg_rules_2g_ptr =
+ 			create_ext_reg_rules_from_wmi(num_2g_reg_rules,
 -- 
 2.34.1
 
