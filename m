@@ -1,92 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320258;
-	b=uVIDqorZvq0EiC7Ch8t4VSKv84A/0ln9Ku0NFZs/8+H7E3gY3jSmYuadhfz2uJx5liGB
-	 RFlV1PKREjrKQcB4uGOXPrBFDqBnWi8AnDS5odRBPStb8jCCabmYTg6Hvu98LQelJqdLR
-	 Q/pIQyFxffVCubf/sODGjMCRtlaclHZMF8kM49bjBh+J5ikfmNxjaQ1yAIfq1dpVCLSKe
-	 jgi4jODJy4cS7cWZ+brufAkDZPNj5cRjqpZGxF6k6PF0CLdq0uUtJFIivTtCsAYjK2qw1
-	 lwEbze/vhDPK6EU8NFtiH8YrCWohyr0LsE5QIYAkmTkNwvIbVIoecnv3JX3Ny/ndtEg==
+	t=1797320478;
+	b=tk5xZvnu9PgqrXSeHuJHLj282KKGe0FHKh5CamQhjp0Zq71UYmB61riap7V9nE6raosG
+	 JjKUIcwrDK6dBWGrvt5whIUq0sFnMvZcVDTBt7tpvHPHyEG6qZjeFUa1a2Ztxucoinq84
+	 YOFxcCOoFfDq06sp2WMHBjNP1rDNjpltq5s+3qVvsEJLYMwPwvDsUxSX4oyrogB2KIOXK
+	 X2WaPURG7TB9qDM1XjYpseHyd+C/EI5FHGKU/jsGqUhAprCI1Zk8ChUfscXa2MOYuM4Et
+	 F5UeJFdgot3xpXbrCb592KVzKzreYmKtW7EUrjT+Gh+xz5emaOu0Po0xyxVUjZURHAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320478;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UIz/xp9AX92y4gsrm9DWWkdH9LkE1Xzxi6TabZaLih0=;
-	b=lFY+Fh8awsq72gM6709ipmPVPy5kZJTTroa3FfGAwT8r9IvYWQLZnwAgLRvrGtZV6lAP
-	 2iCTHPKaR8fajvqhg8+BHWbSlr/3COWTcbcW5TWk28ebSBQswYc51o19E5UfoXJw0KiXt
-	 hq5B70AYwOH20b33/I2GUvsleOG2oFd8tBiljkks4lkg+C5xnoE0aykWTQQF3nZrCkNRe
-	 JgpYIomYAqPPxeQ3zC+OWxdCCXd54a3MCvYSfJc3meJWlyofEbbO/akpvZJRfRPVxte4+
-	 VR88jFjLlZo6pmY2NtA0ZsmOlCiPvHktO2QSvdl2GU/1/ooyjLf00BexgqzHlRGW9Dw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=GCIh1LuGiIxz2MyTbUOSDg9enX2dy6j5qFlOYozdUP8=;
+	b=H+eJINQxb1v8QREE4WyvstsGm6nofIxhTxrr/038Z7WGPp5bCHWX2fwf5ahbyTwt4q6j
+	 dfPkT3F5j1JKZJpYUhSZr3/5wzQXDinmfvKjnu0vDVIX3tnmrEqX9yNg0q8g5au/jcwBP
+	 zlmLIO9xRBxPWA/I3pZvMLfaEXcnLdY13IQSRdUuijuNNA/vjSTe/aeEA9fGNsP8vTBqO
+	 qJEnEQ8w/jT0zbR9qQ98RHOkyY1gVPaRnGaJgTWP0iTK/LSrRFmcXkL7XeJ3FbndobE+e
+	 gCVi7KInaAVh4Z7ZCpAH/eE2SWLrguws3W4xUpwH0e0/2UeXB/Bd0TQBJtEA5epgQrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cM8WY2NU;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ud17CzvT;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76372606A692
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 07:37:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76372606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC3B606A321
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 07:41:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC3B606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cM8WY2NU
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso2302685e9.1
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 23:37:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ud17CzvT
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so243526f8f.3
+        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 23:41:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797320256; x=1797925056; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UIz/xp9AX92y4gsrm9DWWkdH9LkE1Xzxi6TabZaLih0=;
-        b=cM8WY2NUzrOp8ZPoh4ndXNOKlZiCdrDLLnOuP2iBzC/knPHRJR/H+e5ts3lvdwm61n
-         ISqFRWn1p9cRZItIrsfbJjeyfoH/hP6qwqK4OXXIFKr5LlMCOQUjQJNO5p0EKsx6bstO
-         lbpWMXZRnJJlqugNYM2NEpQRTN/ukrZqgYa+RfTaNZ3o3eTVA4ba3v4uk3HkMU4jz/w0
-         WZbTciWfp4ytYqx1crRxPnpHOAussUm8FwE8hvvTlSXpVeaaNTlEP/54tzFGri5AYkwE
-         yUhADlA7+SOPnLiJHT9oK+fjo/AeWPXmesFEm/Ms4fPVG0RpWEO1bqRVv63I/SuE+SNd
-         wzEg==
+        d=gmail.com; s=20260707; t=1797320476; x=1797925276; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GCIh1LuGiIxz2MyTbUOSDg9enX2dy6j5qFlOYozdUP8=;
+        b=ud17CzvTEL9OFqSKo3pPAT5N2lTkJmwaKZsFBPwbVUrgXIjLPLx8IRuEfmU84GIX6T
+         JRninzPzLWoPTB18/KTB5FGsy0n/7C051V6ycXde9uXVasswIHBppAQJhH6uuG/7Zxvk
+         yjYWdJLF6KFhX16pvc2Z4Gj3hsO5QUB/aPAKFIJoOzz4syZV7kBpxPQ59g2VcZ7Kk5BS
+         rRa9/0I8Z3n/WCLJeXeeUFWHXgXKoYihyXXKd+rqmP4FcRoCZqxLkiEg0KOx0fMJjc26
+         4EAMOOlsX9uXP2OLTDmxLdm9PV8Iq0D8vw6wqSxWdIzcs5EnHakOhyeUUYRiIB6ZEJFd
+         pRGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797320256; x=1797925056;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UIz/xp9AX92y4gsrm9DWWkdH9LkE1Xzxi6TabZaLih0=;
-        b=ZLELsC5Ey8l27I+9nOHlZQ6eyzuGxdyEAOAU4ncejwHCjRIG8RyTODF57cMjfR60+L
-         4sx6A9w1TE853l2x2+73MNpHhEBSvgo61oLtjjpxUqPegolIKO/LB+UwM0cToMRKdVlF
-         vEt7vMb9TtDkQobNpSgasZEuRY56S7mhsrqsBREHows1h0UlM0OtpVg2zGQqm34cu6Gp
-         HDUtrpEQBie+nfmqffiwy4qom4RTQdSR8sXCNjDW2pWo7YAwdk2NuVv9mU0BdUS7F8yS
-         c7Y+DtbgDrNSUao1UI4GrOXwAIJaoNBc7tXPIDMrXXz44DIYer5gqtI7HtRCU4gWX8cd
-         WEiQ==
-X-Forwarded-Encrypted: i=1; AL+hErHt3A6WcMmwubdv5RK4M2QgeiXh517hG/ELEKUPaylymXTlxXmmsht8gyp7FXroLTtJTJVxpkycr48df08ZDw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/hGJZvzqPrRBmzZcnrJu9+CaN1a3GqkssEcpWWMi2vAHphFQw
-	KqDXSTD4k7A1kBpIIQN/0zos0kwb+0g9KzTtvxfPUHAKvZQexzVOJO0=
-X-Gm-Gg: AZFdTZcLMa/TKSBNUE5/5330HkbNPuOfRWWHCkXc8Yhghdo23ugHdw0jqgoT5uEFUeX
-	TbnC1FKM1bQxPYHXbVb+2OuxZ3RHX9iaDm/cdayN4b3J6nWb6bh+SKa00uOEjQsybdtwsUcZqkF
-	YvmdqWOuoy7PRdIMYy3rVdGHlp2f6v/WNd21po66tRt8+10/FcXKHWAU5+OHa9JG571fcbaicXI
-	hM2LF555mc72CtYQhA+NteAnfhU55QCSKscm6Q5UIkwkxuTAMYlNL6E3OfB9T4GMfFZqyP6QREf
-	6pvtuXKJPtgXzhCLGGttntui9phKpR4exW4R4VGEfC7jJjKeI+9eSctaMKHySe4E/Ohyb6XqdHT
-	z4ZUQHijg4i/DkW5WenK5X3PoFNTlBWVVZnJCFOvBAtyAiVEHupqdQ7JfyqBllh1vO2/GSruNum
-	zH2rRhJtlW6trJ/NbwD9Xc5Y8+ShZ9fS3KymT+48gB5ttV+zSdWdLSHdgOHzd4QA47F0VTZoYK/
-	mVxRjikHEuwtOESHuvDNG3oPm+6IT9tQzWU1BslYNVGNnknnRGltFVuKD0cpSuGaLfp/RD4n5NX
-	DtZ4EkfT+HjWJfT5+OR2GhH3c0xxKQOpjHsZgZIAUD22dMXlrM3xa9+wDOSa3DsuvfhGnRQ1Cdg
-	2aHl7Bg==
-X-Received: by 2002:a05:600d:8:b0:4bc:2730:fb32 with SMTP id 5b1f17b1804b1-4bd8c196d1emr15113635e9.9.1797320255671;
-        Mon, 14 Dec 2026 23:37:35 -0800 (PST)
-Received: from localhost.localdomain ([178.249.211.69])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm240299045e9.4.2026.12.14.23.37.33
+        d=1e100.net; s=20260707; t=1797320476; x=1797925276;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GCIh1LuGiIxz2MyTbUOSDg9enX2dy6j5qFlOYozdUP8=;
+        b=aHlIqs380NGB8lSuiplI1taaAgxyiqpGBSXdrHb0egMQi5fLKTagTslRcZs/zvqg1K
+         nNVuaVy9YzZ/27l7xrG0jhh9nMzxRj3+cIGUkJRjr6LPf/PhpF/MKx7u4nXrRiR0DSje
+         VefmohXbVvEiKmNFTxejLAtAksTU3jt5sjPCabx3AgoaKzfI8OL1eAwRaeC/+CyUdfqr
+         FWCx6PY9vJ1o4q8BSTVWkct461yvEVPOsYuWLSSuD+6mRos6qOlPccysWeX/tTx4gvzJ
+         VQLjdzoqa7wgHfLO7mB+PHeu/VYzj73Li+p/P5BtUdBUDE8y1oziM8Br53R9x3CCtgD/
+         Ewbw==
+X-Forwarded-Encrypted: i=1; AL+hErHuxG8SNlEfnsVE5CMgMGWHk6Ih39nVDZGbJ/zhjbsrCAYamEa9JMDl1OBuQoYBhY145ExMYKMnG/dTYCQMhg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z++wMGiovDE5CVE6wAHlvji1RE1z5kZJNhPHXVtOboBMzRw5Wvs
+	YD8Dk5YhdpjyIJVk8iYlKHqfbAhFIyCZqapTQUkSzh8rkWcemZEN+Ek2
+X-Gm-Gg: AZFdTZf+c7WDRn/g9wIPNL+bPGWuDFOtHxmxxm1RGBgQQr5Qsf1HwszN3ALsXjlM4y+
+	4/HgPV2lxfXDaQVlzMEnINBW2pz4eHgCwIJhZkYhEk2l636NCS05RKbLLOP4PtPXeiKj34/yopR
+	3l7e9jOSmW3oq5dcn9zsqmIeUd3DUa4hk6NckqA/M1qsEsd1zXwZKueppqto+IK0oaosBfBQvJR
+	hnTYKeuiqKTAz9znO6LOXa4AM9LrvYg0r/Hhy2iKdIXirVu8+IzMmlawkGoImrpLedGhrOSRlnD
+	rT5Vaxcqks+7mHdckjLdPTXXMzj8z2ZN0rcOk3a6TSd5jUXHJIiYTofz4wjnCRTCDbd+QkeDHMA
+	gTIU2wSg7UDrmMANvE2dbUWVNYEYiK246grBbDXP8P3YYsvOfFt/4Fl/Scvq9zICxyOBSNTxc5m
+	cXKKOt5nN+kD5c9mqm2lcMRTDVDzE3SJinnyOIAH3pHNRiGzfrRFmrQg5rxHxCqcEUlCS0LAo0w
+	5/gWRuNjy4BRnA50JuWeHhxz7b5igwcsV3NgX1A1PvcfJueto0k8odhc1q7EQtMbrvp4cwT0a97
+	wrsVHR0/Pi8y+dEmUo7BRUMVPiSS/7DNuDi+xSJ94BgBB44ckUq5K8pMaMMQKzwt1jcRaVOiXkI
+	ZESkwmMkq8DmGHIx9i1nRxna/C5orueu+q5RZ3xpk68tBT2Os5L7MaYjO7Vpwt/Kr8Q9Lpei4Wy
+	X7vvj1ECJXvppX7giw
+X-Received: by 2002:a05:600c:3511:b0:4bb:fb24:c500 with SMTP id 5b1f17b1804b1-4bc368c4387mr163463155e9.20.1797320475940;
+        Mon, 14 Dec 2026 23:41:15 -0800 (PST)
+Received: from navid-pc ([2a01:4b00:a856:6220::a10])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28ae4e83sm375530635e9.3.2026.12.14.23.41.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:37:34 -0800 (PST)
-From: Andrea Pesaresi <andreapesaresi82@gmail.com>
-To: pkshih@realtek.com
-Cc: kevin_yang@realtek.com,
+        Mon, 14 Dec 2026 23:41:15 -0800 (PST)
+From: Navid Ghahremani <ghahramani.navid@gmail.com>
+To: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Junyang Han <han.junyang@zte.com.cn>,
+	=?UTF-8?q?Stefan=20D=C3=B6singer?= <stefandoesinger@gmail.com>,
+	Felix Fietkau <nbd@nbd.name>,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-wireless@vger.kernel.org,
-	Andrea Pesaresi <andreapesaresi82@gmail.com>
-Subject: [PATCH rtw-next v2] wifi: rtw89: run RF calibration after a channel switch
-Date: Tue, 15 Dec 2026 08:36:14 +0100
-Message-ID: <20261215073614.2273048-1-andreapesaresi82@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH net-next 0/5] net: ethernet: zte: zx279128s: offload flows to and from WLAN interfaces
+Date: Tue, 15 Dec 2026 07:41:11 +0000
+Message-ID: <20261215074111.741074-1-ghahramani.navid@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111144426.1321237-1-isasmendi.agus@gmail.com>
+References: <20261111144426.1321237-1-isasmendi.agus@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -96,62 +114,316 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A station runs the RF calibration of its channel when it associates.
-When the AP moves the BSS with a channel switch announcement, mac80211
-reassigns the channel context of the link and rtw89 only sets the new
-channel, so the link keeps transmitting without a calibration for it.
+Hi Agustin,
 
-With an RTL8852CU following an AP from channel 100 to 36 and back to
-100, both at 80 MHz, uplink TCP dropped from 734 to 105 Mbit/s and the
-AP received HE-MCS 1 instead of HE-MCS 9. It stayed so until the
-station reassociated. Running the calibration on the same association
-through the diag_rf debugfs entry brought it back to 634 Mbit/s and
-HE-MCS 9. A second client on another chipset kept its rate through the
-same channel switches.
+I read all five patches and ran them on my unit. The results come
+first, then the code comments.
 
-Run the RF calibration of the link once its channel context is
-reassigned, as on association.
+The short version: it works on my H3600 too, after one small fix for a
+setup you probably did not test. The fix is at the end of this mail.
 
-With this change the same channel switches leave uplink at 649 Mbit/s
-(638 before them) with HE-MCS 9, and the RF calibration history shows a
-new entry for channel 36 and for channel 100.
+My test tree is v2 with the device tree changes I promised for v3 and
+your traffic manager and BMU fixes, on v7.4-rc1 with the L2 cache off,
+booted from RAM, plus your five patches and Felix's nf_tables patch.
+The client is a PC Wi-Fi card on the 5 GHz AP (80 MHz, about -67 dBm),
+the server is the same PC on lan4, the router does NAT, and the
+flowtable has lan4 and the AP interface.
 
-Fixes: edba3f107844 ("wifi: rtw89: implement channel switch support")
-Signed-off-by: Andrea Pesaresi <andreapesaresi82@gmail.com>
+My first runs stalled after a few frames, in both directions. My test
+puts the AP on its own routed network (10.20.0.0/24 on the AP
+interface) instead of making it a port of br-lan. A station then sends
+its routed frames to the AP interface's own address, which here is
+08:aa:89:4a:54:0b, while the switch ports have :08.
+zx_update_mac_tables() only puts the ports' addresses in the ONU MAC
+table, so the fabric does not treat the injected frames as routed. They
+never reach the classifier entry, and they are not trapped to the CPU
+either: wlan_state counts them as injected with trapped=0, the CPU ring
+gets nothing extra, and lan4's MAC counter only counts what the CPU
+sends itself. The other direction works, but without the station's
+ACKs every TCP flow stops. With the AP as a port of br-lan the stations
+send to br-lan's address, which is in the table, and your patches work
+as they are. I guess that is how you tested.
+
+The fix adds the address of every AP interface bound to a WLAN port to
+the ONU MAC table (not to the trap table), and updates the table when a
+port is bound or released and when the interface changes its address.
+It applies on top of your patch 4, feel free to fold it in.
+
+With the fix, 20 s TCP transfers:
+
+                          towards the client   from the client
+  CPU path, no flowtable  146-148 Mbit/s       173-176 Mbit/s
+  hw, AP routed           162-163 Mbit/s       281-301 Mbit/s
+  hw, AP in br-lan        192-194 Mbit/s       281-290 Mbit/s
+
+64 MiB transfers have matching SHA-256 sums both ways in both setups,
+a 5 minute soak (32 runs with 16 MiB hash checks) had no failure, and
+the kernel log stays clean. Taking the AP down and up tears the flows
+down, and they go back to the hardware about 2 s after the station has
+reconnected.
+
+I also compared three ways to forward on the same kernel with iperf3,
+AP routed, 15 s per run: cpu is no flowtable, sw is the flowtable
+without "flags offload" (what the OpenWrt driver does with Wi-Fi flows
+today, it declines them for the hardware), and hw is your patches.
+
+                               cpu    sw     hw
+  TCP to the client, 1 stream  150    151    162 Mbit/s
+  TCP from the client, 1       155    258    270 Mbit/s
+  TCP to the client, 4         135    147    160 Mbit/s
+  TCP from the client, 4       173    268    298 Mbit/s
+
+Router CPU load at a fixed UDP rate, both cores added up (200% is all
+of it), three runs each for sw and hw:
+
+                               cpu     sw         hw
+  130 Mbit/s to the client     133%    79-85%     81-88%
+  200 Mbit/s from the client   127%*   96-100%    66-75%
+  * with 9% loss
+
+So from the client the hardware path saves about a third of a core.
+Towards the client it saves nothing I can measure: delivering from the
+ring to the AP seems to cost about what the software flowtable costs,
+and in hw mode most of it is on CPU0 (59-72% against 14-24% on CPU1).
+I have not looked into why yet.
+
+One more thing: in hw mode TCP from the client had 25 retransmissions
+in 15 s with one stream and 100 with four, against none in sw mode.
+Maybe reordering when a flow moves from the CPU to the fabric, I have
+not checked.
+
+Your coherent setup works here too. With the L2 cache off the CPU path
+gets 144 to 159 Mbit/s towards the client (130 to 145 without it) and
+170 to 180 from it (165 to 171). The MT7915 firmware loads with the
+coherent DMA ops, and the 64 MiB transfers match both ways.
+
+As I wrote before, this will go on top of my netdev series. These are
+the parts that will move under you there:
+
+- The switch binding will use ethernet-switch.yaml and ethernet-port
+  like Rob asked, so your patches 1 and 2 need to follow that.
+- Your traffic manager reset and your BMU fix will be folded into the
+  driver patch.
+- There is a new zx_sw_init_vlans() that fills the VLAN table of the
+  bridge block (see below).
+- zx_eth_probe() will look different, the DMA is started at the end of
+  the probe and the error paths changed, so the hunks there will not
+  apply.
+
+On the code, mostly patch 3.
+
+zx_wlan_port_of_egress() and zx_wlan_port_of_ingress() look up the
+interface under rcu_read_lock() and then use the pointer after
+rcu_read_unlock(). The reference is only taken later in
+zx_wlan_port_get(). The flow offload work does not hold RTNL, so the
+interface can go away in between. I think the reference has to be
+taken inside the RCU section, and netdev_hold() with a tracker would
+be nicer than dev_hold().
+
+zx_wlan_is_ap() reads dev->ieee80211_ptr, which only exists with
+CONFIG_CFG80211, so a COMPILE_TEST build without cfg80211 breaks. The
+ingress hook also needs CONFIG_NETFILTER_INGRESS, without it
+nf_register_net_hook() returns -EOPNOTSUPP, and the Kconfig only asks
+for NETFILTER. Maybe the WLAN part should get its own Kconfig symbol
+that depends on CFG80211 and NETFILTER_INGRESS, with stubs when it is
+off. Then the plain switch driver does not need netfilter at all.
+
+The marker in skb->cb[40]. mac80211 clears the cb before it hands the
+frame up, but then the frame can go through GRO, and GRO keeps its own
+control block in the cb. So a frame from the radio can reach the hook
+with any byte in that place. As far as I can see the worst case is
+that such a frame stays on the CPU path, so nothing breaks, but I
+expect questions about private bytes in the cb that have to survive
+other layers.
+
+zx_wlan_rx_deliver() calls ip_fast_csum(iph, iph->ihl) with the ihl
+from the frame. It only checks that 20 bytes are there, not that ihl
+is at least 5 and that the whole header is inside the frame.
+
+zx_wlan_trap_rx() finds the start of the frame by trying offsets 0 and
+2 and looking for a valid ethertype. The comment talks about two other
+layouts but there is only one other offset. Is there a bit in the
+descriptor that says which layout it is? Guessing from the ethertype
+can match by accident.
+
+Two small ones in zx_eth_rx(). The 15 in "port >= 15" and "port - 15"
+took me a moment, it is ZX_WLAN_PORT(0) - 1 because port is the
+hardware ingress number minus one. A named constant or ZX_WLAN_PORT()
+there would make that clear. And zx_wlan_trap_rx() reads the buffer
+before the dma_rmb() that the normal path has in front of its memcpy.
+
+zx_wlan_flow_held() walks all 128 flow slots for every TCP or UDP
+frame the interface receives. That is fine for an RFC, a small hash
+table would do later.
+
+About VLANs. The VLAN table fix I sent you writes VIDs 2 to 4094 with
+only the five switch ports as members, not the WLAN ports. Your hook
+only injects untagged frames as far as I can see, so it should not
+matter, but did you ever see a tagged frame go through the ring?
+
+On the design question I cannot speak for netdev. From the driver's
+side I am fine with this living in the switch driver.
+
+When you have a version on top of the new series I will test it again
+on my unit.
+
+As with my series, I used an AI coding assistant for the debugging and
+for the fix below. I checked the result and tested it on my unit as
+described above.
+
+Best regards,
+Navid
+
+-- >8 --
+Subject: [PATCH] net: ethernet: zte: zx279128s: list bound AP addresses as routed MACs
+
+A station sends its routed frames to the address of the AP interface it
+is associated with. When the AP interface has an IP network of its own
+instead of being a bridge port, that address is not one of the switch
+ports' addresses, and the fabric does not treat the injected frames as
+routed: they never reach the classifier entry and are lost, without a
+trap to the CPU. Offloaded flows from such a station stall after their
+first frames.
+
+List the address of every AP interface bound to a WLAN port in the ONU
+MAC table, next to the ports' own addresses, and update the table when a
+port is bound or released and when the interface changes its address.
+The trap table keeps only the ports' addresses.
+
+Signed-off-by: Navid Ghahremani <ghahramani.navid@gmail.com>
 ---
+ drivers/net/ethernet/zte/zx279128s-ppe.c  | 56 ++++++++++++++++-------
+ drivers/net/ethernet/zte/zx279128s-wlan.c | 10 +++-
+ 2 files changed, 49 insertions(+), 17 deletions(-)
 
-Notes:
-    v2:
-     - run the calibration from the caller in mac80211.c,
-       rtw89_ops_switch_vif_chanctx(), instead of
-       rtw89_chanctx_ops_reassign_vif() (Zong-Zhe)
-     - drop "chan:" from the subject accordingly
-    
-    The figures above were measured with v1 in station mode, on the
-    out-of-tree morrownr/rtw89 driver and kernel 7.0. v2 makes the same call
-    at the same point, since rtw89_ops_switch_vif_chanctx() is the only
-    caller of rtw89_chanctx_ops_reassign_vif(), but v2 itself is build
-    tested only. A channel switch in AP mode goes through the same function,
-    and I did not test it.
-
- drivers/net/wireless/realtek/rtw89/mac80211.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/wireless/realtek/rtw89/mac80211.c b/drivers/net/wireless/realtek/rtw89/mac80211.c
-index aea06272b..010d5698b 100644
---- a/drivers/net/wireless/realtek/rtw89/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw89/mac80211.c
-@@ -1528,6 +1528,8 @@ int rtw89_ops_switch_vif_chanctx(struct ieee80211_hw *hw,
- 						     replace);
- 		if (ret)
- 			return ret;
-+
-+		rtw89_chip_rfk_channel(rtwdev, rtwvif_link);
- 	}
+diff --git a/drivers/net/ethernet/zte/zx279128s-ppe.c b/drivers/net/ethernet/zte/zx279128s-ppe.c
+index e02d6bfbddd9..c4aaf15ce6d6 100644
+--- a/drivers/net/ethernet/zte/zx279128s-ppe.c
++++ b/drivers/net/ethernet/zte/zx279128s-ppe.c
+@@ -652,35 +652,59 @@ void zx_update_traps(struct zx_eth_adapter *adapter)
+ 	spin_unlock(&adapter->trap_lock);
+ }
  
- 	return 0;
--- 
-2.43.0
-
++/* Add @addr to @addrs unless it is there already; returns the new count */
++static int zx_mac_list_add(const u8 **addrs, int n, int max, const u8 *addr)
++{
++	int j;
++
++	for (j = 0; j < n; j++)
++		if (ether_addr_equal(addrs[j], addr))
++			return n;
++	if (n < max)
++		addrs[n++] = addr;
++	return n;
++}
++
+ /*
+  * Frames to the ports' own addresses reach the CPU through the trap table,
+  * or with flow offload active, through the ONU MAC table, which marks them
+  * as routed so that the classifier sees them first.  Addresses beyond the
+- * trap table still reach the CPU as unknown unicast.  Called with ppe_lock
+- * held, after an address or the offload state changed.
++ * trap table still reach the CPU as unknown unicast.
++ *
++ * The ONU MAC table also lists the addresses of the AP interfaces bound to
++ * WLAN ports.  A station sends its routed frames to the AP interface's own
++ * address when the interface has its own IP network (not a bridge port), and
++ * the fabric drops an injected frame to an address it does not know as
++ * routed, without a classifier lookup and without trapping it.
++ *
++ * Called with ppe_lock held, after an address, a WLAN port binding or the
++ * offload state changed.
+  */
+ void zx_update_mac_tables(struct zx_eth_adapter *adapter)
+ {
+ 	static const u8 none[ETH_ALEN];
+ 	void __iomem *base = adapter->base;
+-	const u8 *addrs[ZX_NUM_PORTS];
+-	int i, j, n = 0;
++	const u8 *addrs[ZX_SPA_ONU_MAC_NUM];
++	int i, n = 0, nports;
+ 	u32 w[2];
+ 
+ 	lockdep_assert_held(&adapter->ppe_lock);
+ 
+ 	/* each distinct port address once */
+-	for (i = 0; i < ZX_NUM_PORTS; i++) {
+-		struct net_device *dev = adapter->ports[i];
+-
+-		if (!dev)
+-			continue;
+-		for (j = 0; j < n; j++)
+-			if (ether_addr_equal(addrs[j], dev->dev_addr))
+-				break;
+-		if (j == n)
+-			addrs[n++] = dev->dev_addr;
+-	}
++	for (i = 0; i < ZX_NUM_PORTS; i++)
++		if (adapter->ports[i])
++			n = zx_mac_list_add(addrs, n, ZX_SPA_ONU_MAC_NUM,
++					    adapter->ports[i]->dev_addr);
++	nports = n;
++	/* then the bound AP interfaces, for the ONU MAC table only */
++	if (adapter->wlan)
++		for (i = 0; i < ZX_WLAN_PORTS; i++) {
++			struct net_device *vif = adapter->wlan->ports[i].vif;
++
++			if (vif)
++				n = zx_mac_list_add(addrs, n, ZX_SPA_ONU_MAC_NUM,
++						    vif->dev_addr);
++		}
+ 
+ 	for (i = 0; i < ZX_SPA_ONU_MAC_NUM; i++) {
+ 		zx_mac_words(adapter->ppe_active && i < n ? addrs[i] : none, w);
+@@ -689,7 +713,7 @@ void zx_update_mac_tables(struct zx_eth_adapter *adapter)
+ 	}
+ 	for (i = 0; i < ZX_SPA_TRAP_DMAC_NUM; i++)
+ 		zx_set_trap_dmac(adapter, i,
+-				 !adapter->ppe_active && i < n ? addrs[i] : none);
++				 !adapter->ppe_active && i < nports ? addrs[i] : none);
+ }
+ 
+ /*
+diff --git a/drivers/net/ethernet/zte/zx279128s-wlan.c b/drivers/net/ethernet/zte/zx279128s-wlan.c
+index 29970db47a41..47ce44e1755d 100644
+--- a/drivers/net/ethernet/zte/zx279128s-wlan.c
++++ b/drivers/net/ethernet/zte/zx279128s-wlan.c
+@@ -594,6 +594,8 @@ static int zx_wlan_port_get(struct zx_wlan *w, struct net_device *vif)
+ 		netdev_warn(vif, "no ingress hook: flows from this interface stay in software\n");
+ 	dev_hold(vif);
+ 	WRITE_ONCE(port->vif, vif);
++	/* its stations send routed frames to its own address */
++	zx_update_mac_tables(w->adapter);
+ 	dev_dbg(w->adapter->dev, "%s bound to WLAN port %#x\n", vif->name,
+ 		ZX_WLAN_PORT(free));
+ 	return free;
+@@ -608,6 +610,7 @@ static void zx_wlan_port_put(struct zx_wlan *w, int slot)
+ 	if (!vif)
+ 		return;
+ 	WRITE_ONCE(port->vif, NULL);
++	zx_update_mac_tables(w->adapter);
+ 	for (i = 1; i < ZX_PPE_FLOWS; i++)
+ 		if (w->flow_key[i] && w->flow_port[i] == slot)
+ 			zx_wlan_flow_set(w->adapter, i, 0, 0);
+@@ -705,12 +708,17 @@ static int zx_wlan_netdev_event(struct notifier_block *nb, unsigned long event,
+ 	struct net_device *dev = netdev_notifier_info_to_dev(ptr);
+ 	int i;
+ 
+-	if (event != NETDEV_UNREGISTER || !zx_wlan_is_ap(dev))
++	if ((event != NETDEV_UNREGISTER && event != NETDEV_CHANGEADDR) ||
++	    !zx_wlan_is_ap(dev))
+ 		return NOTIFY_DONE;
+ 	mutex_lock(&w->adapter->ppe_lock);
+ 	for (i = 0; i < ZX_WLAN_PORTS; i++) {
+ 		if (w->ports[i].vif != dev)
+ 			continue;
++		if (event == NETDEV_CHANGEADDR) {
++			zx_update_mac_tables(w->adapter);
++			continue;
++		}
+ 		zx_ppe_wlan_flush(w->adapter, i);
+ 		zx_wlan_port_put(w, i);
+ 	}
