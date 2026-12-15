@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374443;
-	b=pPz7Z5iKtccOp9/UODT4GOlu0w/zwc3KpSeT4lfI/6EZuVi7PVGsInF4Y5o7dZ7nDm+z
-	 s6DoGSz06Ocew+/ivUy0BL6dK3UIm7601NSbtw69soL8EGr2gtFkr+EYEm7a0CWsgmwGs
-	 +vS1TS/GgKpT2+0bkTfHlJUq0tPnVIAt2LS8cj/izdyJYGawcvDgHsA7eqtfc6YPSJ6/o
-	 F/AhqH6bkQQR57XlEMjN4XPSnQgjlwHVKhYUYKHXMEwodNQqjFVTMEg5uWWOUl1Q1cVFN
-	 r21xdvua88YUA1Em+Jp3xlYjXMv33pNnVDCmRbX6Qm4yycpd6IVAj63n8s++tNQ6YEw==
+	t=1797374446;
+	b=f0X29rH2BjhZ6Gwd4iPhu+lDEgv8vUtnyujzucZuvoefBlwi5K0QSnbdAOzuXALX0HzV
+	 o6U+rOTUEN/3t9Ox2Q5oyHh4LYsRml1/fcoQrBSaGFlIuavQUpvuF1i4O7iwWQwbTHsdR
+	 oWstbE3qcjUZlAhVF5xJCL98ZVJtj05wzy2tNuXYWCbR8h9Ctb0VIXTIEb+KUyhLqvT0q
+	 jgDhO8XaoHiEvCJLgaYBAWNZoTuIXrJNhicya6NSwcpabvj7oCZ8Lvg5+90fwIIWQEggX
+	 N//OOXKGLHq3vGBKDAbmhYBJ8G7n+upGCCjxyN8zYqkBL21WW2MnH10ZX0Pr5kZHQHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374446;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=+Fzvay4PF5PEhHv0IX6gFWktZDh4kl4/XY2xCSJWiKs=;
-	b=e2+GHEc2FuO4Jru7T+cCId4fZvcUqXma851ITblD9nCt4mbeZPbVNXi7ieJTaeEHX0/l
-	 rEx9tkVJ8+W/7o9lpFCnb78BvQSMaeTMObn3zws3gSDFWEK5S8+B47J9Pg8qNxjOlDMX3
-	 McsZ77sU3q8h4XvtphxXu04jrI01aQkLAyy3vOEyI0wTjH1/hpnbudmn8b2MNiYO/92Ex
-	 W+m2ACO9WHdTyHj8kovjLe+/t4AePDKNSlShD/Be4NOw9S6GbBYbQcKbxV7Mee3yd7/vD
-	 pbU1uSHNWmlviBECLV1wdrqTwNSTuzIV6tUQwCsZDzL1TRBCLsPItuaPU10NUEs0UwA==
+	bh=80ifYzPTuOhedJ+iWto0fmMmokyFQthQnx69No8MWRo=;
+	b=PIdW2NpE4bnWrl+2wi7hwbmu9JOfEVXkF23qsXAy8MqLQbcWlVwF4Hz8qiyoH+2hZ7h4
+	 FmFUAemwu8TcMVmpDCK6EYrCcEjwIxB860v9z/vXz1uJ/oVBxOyJz3fclFmid3xca2ZFN
+	 r5uSKumx7qstnbmddINarFViC+Nog7c6eg6VcqTb7TnErJ6XMTZisnVchWEPfzo9ai7Ub
+	 SrRLqwUkOmTfUhYVDAFDbPgmWA3hRQfQUxRXYvjSu19z8xMiIvZOE2twHdEErskElbjLc
+	 sgJyhSggVUpewCQ6DYRA42OAMsx8rEK/cYnfpH8ZQfcWrJHpJGnqzy3LA/lOctdSdHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mvcu8gDY;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhZZC6vO;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F00606A68E
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 22:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F00606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC96606A681
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 22:40:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC96606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mvcu8gDY
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so11155145e9.1
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:40:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhZZC6vO
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so13265315e9.1
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:40:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797374441; x=1797979241; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797374445; x=1797979245; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=+Fzvay4PF5PEhHv0IX6gFWktZDh4kl4/XY2xCSJWiKs=;
-        b=Mvcu8gDYh6FUZ1oBWOgDr0b19K+KGM3R0hUFcatNMk2zLJWo8XmC7dAfjDsgq9QvMW
-         Akz8P9eDFIk9pONOSsZ1BoN+mX27X68+EXLgEI07ZS2wFu/J7XdJNSM34DxnmjNrxkxu
-         daH6X8ymWBsgq5K/f8QAL+udwW+XfjNcmbVUHETYhQWvOiEmvFGwp+7jfGJ9gOsQBqCu
-         8x0mN34oViRZUXRTc1mDnsbICP+5c+SyspeUyzWqRVkuhHxl8F9/9Dszv/1ONNzJ/T1E
-         UYx9Uz7s3j+i8SO+0e50o2tH2Ri4ZWz3wk+F6mLh5qAOSeyiLlTTnuh5+QdkKwUByqc+
-         0cjA==
+        bh=80ifYzPTuOhedJ+iWto0fmMmokyFQthQnx69No8MWRo=;
+        b=hhZZC6vOhPqFln94ETqcsA7BkEOyW9xRsh8TfzF8oEC266tSa6WZC1S1F0Gn5WXa55
+         qDxHLqjaLeeZHs8cRiOQNRoC1HreWHmyy9Ooa8EnkV9LFiVenYBoxtWXXAfvk2Kpat4M
+         7FLfWjFwy445PgxnavnmKKBd7186CkAz26VkKopesvpJ2bho7zNV15vVr4Sa4pQsUoQu
+         TvL85n4FhgSfcRStTZEKMBt74V1Fz2+nJLpt6QVkjsx+Qp3bukV96INe1E5pTt4Ij7I2
+         uij+KLoVE3ipEKmCK6mHzd6IpSh7zOzW4Citohw90G/7jFOhFngqNdCmH4v2USLQvvDy
+         MihQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374441; x=1797979241;
+        d=1e100.net; s=20260707; t=1797374445; x=1797979245;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+Fzvay4PF5PEhHv0IX6gFWktZDh4kl4/XY2xCSJWiKs=;
-        b=kN7v0x8HbIZMvM8sOTNbt2A2c/UgKqo1IqXpQlffbHUoyiTT5JfAC5OymEfblOYr+V
-         r5p8ZkosjFr2/SOmS2xurQTb3vT4McZqczgQS2hT3F6sLx1ux60rzwSX4sEDjIXVpUYv
-         fZ28gDxfnfRZSdy3fpJAoo2w5kZbVtG3Pi+i2MhviNSUsMRIDBRRfVAbCvV4wcyhns4R
-         /kA3LXMg30taLTgs6ppb4PioTAknoD+iuEYqZ7s5MqHjt4NQ0XFGn8iSw2x1pR+8Oqqq
-         FwVTLhx62E14fNui9liFucUkSZmQbN+M+90OswPzmITpiqpfb8mEpsDSGKN5S89pZP6Y
-         n2OA==
-X-Gm-Message-State: AB4q+uEZJjGvW7lwRjkDnEFs0k0yhBgVMoyJKNyERyi2prfNXLpREWMN
-	1bsvULFySDKC8Neu2mEtxd0hWp4rixQxwSK/p3HpvClEhzxKVolG2g+y
-X-Gm-Gg: AZFdTZdeZwry6awITK3/bycg1j/hfu0sY/w+b7cSAZs0CcsiI801ks7BPRdbmXv4KiU
-	zEbUBcASfeu27z76tv+FQRdo6AYcNG/XQANrlTEU1H2Ag0D+BCV7WEsVzdCop6mzaaA4NNvLvLS
-	Hk6f8nJFQpaZJGuop/qGAv/LABvSoSwhgbQk8C0u1Rlqt5NWu+FPDi/XMijpFzpITdJ9yyYzrhd
-	wEfzd3Gs/af/C8auKqNIBal82tMQVQOHpPO3cVYuP15u9mCaGtwBrVONWMpcTPybfBm506JEQzW
-	Yu9cpFNwv/yYe2vfQwn59T6WuYAI9kRi3iDdqbwqoXQRjKXV4mxj1WMmp9+Mgg+xB1EDR2yik+U
-	yEEqVwa6pSPMv2ZbQgySfNuwU3fz0PQnNUrdHcoLWijsCgQT0fM7j8yZ0rZFmE0oBeud3AjpMvZ
-	+3BX6K+zSZXxgsgPY+wsdkFdwzkiOLl/lqQHxtHk/+5gpe0+QtB5w69+fFl7TVff6UFdJkVMkjD
-	DL8V62xJJJTanZukehPC3jqRQx+GqLXxKoahZtSZXrivmvZSpQHrqs2EPZSP4C5taRHb2GuHGOC
-	3lRhQVcGOy25YOCF54DBqgmGcLaEFFx9bEnL9yyY0wCoNB5z
-X-Received: by 2002:a05:600d:b:b0:4bd:88c7:f604 with SMTP id 5b1f17b1804b1-4bd936cc60emr5768405e9.24.1797374441553;
-        Tue, 15 Dec 2026 14:40:41 -0800 (PST)
+        bh=80ifYzPTuOhedJ+iWto0fmMmokyFQthQnx69No8MWRo=;
+        b=cHTNamErCjBhaJfyzFfogZVGctxEs6PN8BQzj4k/6ZVJcbLgFOtntBwVJMsKZ4mQWP
+         eXlCulmkH5o1MeI2a3GZHKoP3hRcr7OHnlJ/OLrSmX7fMnBuFV5VAdJy/jZqTZE1NqrC
+         hg0okj0E+cW8s0S/Y9nzc/UmHjcxDGdpyPOH4mifw6l5v+w3XAp78iWRaxj2r4Me2XFd
+         YAJ4hnCV2GifSBvrLK/KxwV1E863YP28NZrxiStE/hLEnINkECwU6RTnKQMXZP6NF6vD
+         srWQ6bWE8k2glxKv5Iruz7iwACouD/lNaKtq+UbeTkAQOtix+3AhtrlZXNG/VnhrfKTL
+         ba0w==
+X-Gm-Message-State: AB4q+uH5d4SL8P+qe92q2ymq2wafHDb5eTkaXG0U+SFORJY1k+4N4ds1
+	FgxgvAHh0XsYUKczBa31w1sGd52+PQkruXwt+o7tXDpHf8NRuE6HLfuB
+X-Gm-Gg: AZFdTZdoUta4vBFPtpTV2v0lgqsOCke5nPTd+g+axYNBEzgguf2qTIcEoe7VNNqHhVb
+	cQf9ib5aY0pDB+MWOiUz0Yujg4jCblfqsN2kyv3kk4QVu8YoWf07VNga2ZX45lc3cTb8qn5jzlK
+	uwS0YUI22eoQuhUfFQNiIw9obndXNDelXiCwGU6qFIlDfcNBIK5vhZqQ8BzTTxIGHbGqfKihE2G
+	+wuh3lcYxQW7sNb2N58U9HYN2JdlxvDrh/bz51Ot+3RvkFRUrax0sqSqO64Mv2SJWLQy+CUS9PS
+	jix92SG+1BFICehGAnBk0Ov9dIbkrel4I+j/UAS7yUsUERvB6tC7ge82JicRn+LqcvPLuyfIa4a
+	cYIRmREfhRpWIco1ehagrcngz0vupEhWMD/cBDWs9vycpNHdwavxBNcTEvKwL2HsvSC2er54Ned
+	FJ77MOHLddaRm8N1ULOJr2ELyfstHWdVJgnWvKnWUuBRtUBARjDFt7jl6y5abbKZrnajSYuxrDI
+	Ux2mKpR5muGJHH4xlP8n0gQNRurGWWsiBr5FEod8pmSsaTlUM9SIZopjS19S2pG5o4tTODmpCqs
+	Bf88daH7YOHAS/UXGx/kUj86pqTW/xzIyNLU5mbk/blHAL5l
+X-Received: by 2002:a05:600c:c174:b0:4bc:549a:d53 with SMTP id 5b1f17b1804b1-4bd936afd04mr7264425e9.5.1797374444739;
+        Tue, 15 Dec 2026 14:40:44 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9286e05esm12244825e9.1.2026.12.15.14.40.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm88897575e9.14.2026.12.15.14.40.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:41 -0800 (PST)
+        Tue, 15 Dec 2026 14:40:44 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: linux-wireless@vger.kernel.org,
@@ -85,12 +85,12 @@ Cc: linux-wireless@vger.kernel.org,
 	Johannes Berg <johannes@sipsolutions.net>,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com
-Subject: Re: [RFC PATCH 23/25] wifi: brcmax: add TX path and rate entries
-Date: Tue, 15 Dec 2026 23:40:40 +0100
-Message-ID: <20261215224040.182788-1-wafgo01@gmail.com>
+Subject: Re: [RFC PATCH 24/25] wifi: brcmax: add mac80211 support and debugfs
+Date: Tue, 15 Dec 2026 23:40:43 +0100
+Message-ID: <20261215224043.182821-1-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-266749@kernel.org>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213113411.2139181-24-wafgo01@gmail.com> <sashiko-outbox-266749@kernel.org>
+In-Reply-To: <sashiko-outbox-266748@kernel.org>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213113411.2139181-25-wafgo01@gmail.com> <sashiko-outbox-266748@kernel.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -105,40 +105,31 @@ Content-Transfer-Encoding: 8bit
 
 Thanks, fixed in v2:
 
-- TX status: the poll runs again while statuses may be left. A status
-  for a later frame gives back the frames before it as not acked, so a
-  lost status does not wedge the fifo. Queue stop and wake are under
-  tx->lock, and only queues stopped by the driver are woken.
-- Control frames from 10 bytes on are accepted (BAR).
-- The TX header is pulled before ieee80211_free_txskb() when the ring
-  is full or the DMA mapping fails.
-- Rate entries: a BME error is handled (fixed entry for this frame,
-  write again with the next one), no empty entry is written, the
-  compare uses the requested rates. The change counter is per index in
-  bx->tx. Entries are written again after a channel or HE color change.
-- BME: no new copy while BME_GO is set; on teardown the channel is
-  stopped before the buffer is freed.
-- No TXH_FIXRATE for frames with station rates, like the vendor driver.
-- Fixed rate status has the rate flags cleared; a suppressed frame or
-  A-MPDU is reported with no attempt.
-- The A-MPDU epoch key uses the full rate index.
-- brcmax_sta_link(): after a failed MAC request the AMT entry is
-  cleared and an empty link entry is written; brcmax_sta_link_upd()
-  writes nothing then.
-- brcmax_tx_alloc() frees the BME buffer when ioremap() fails.
-- GID 63 is only used in AP mode (since station mode was added).
-- NO_ACK frames get IEEE80211_TX_STAT_NOACK_TRANSMITTED.
-- Frames longer than the AQM length field are dropped.
-- If the DMA mapping fails, the next frame starts a new aggregate
-  (last_ampdu = false), so the epoch state stays right.
+- stop() disables NAPI and drops the pending TX statuses and frames, so
+  nothing goes to mac80211 after unregister. set_tim() does not queue
+  bcn_work after stop(), remove cancels it again after NAPI is off.
+- The debugfs tx file reads SHM under bx->lock.
+- The HE color is cleared in bx and in the PHY when the last AP stops.
+- No radio tune for another 20 MHz part of the same 80 MHz block, so
+  channels 40-48 work without the tune table.
+- Each slice has its own copy of the legacy rates.
+- VHT max A-MPDU exponent 7 and HE extension 2, like the vendor driver.
+- HE nominal packet padding goes to bits 7:6.
+- HE ER SU and VHT MU frames are dropped on RX.
+- brcmax_chanspec() checks center_freq1 for 40 and 80 MHz.
+- Link entry and TX header points: same fixes as in patch 23.
+- The ucode file shows the ucode revision and verifies the code only
+  when the MAC is off, no -EBUSY.
+- The debugfs root is created in module init, before the driver is
+  registered.
 
 Not changed:
 
-- Link 63 key without MAC request: the vendor driver does the same
-  (suspend, write, SHMX flag, enable; no MAC request for 63).
-- Plain access to bx->chanspec and bs->he: the channel change runs
-  with the MAC suspended, worst case is one frame with the old value.
-- txdrop without lock: debug counter only.
-- BME copy under tx->lock and the unmaps under the lock: later, perf.
+- 3 bit LE_KEY_STA: vendor behaviour, see patch 22.
+- noise/rssi lock hold time, seq_printf() under tx->lock, u64 counters
+  on 32 bit: debugfs only.
+- he_color plain read: u8, no tearing.
+- decrypted counters next to TX data: later, perf.
+- HE Doppler and DCM+STBC decode details: only for monitor/radiotap.
 
 Wadim
