@@ -1,53 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350404;
-	b=PLCbfGYZ81hGVBcLW9ETsKOMKigWll2nEpEV0CEn8U8FzTiKdUx/HFH/f5vFSBHahlNI
-	 xUk4Of8KmYcHOx5x/jh3RsElIGxTdFsNF9gGSTz5Cs4gk/4jwF6yvq9W4o35EZyOR5c0r
-	 XIhvSIkCdYT4TUN8Uv8v5/4S5F9KT1DN9ZX75L/Oj3MWISiS0RnqsBRWhLWlRhT/d92DC
-	 84UvZ3Q04yVkPZr+G+B41RS5Q1ar98/J/LvFNPTBt0L8pWGuFEEi7SBv8jigf7X77Zicv
-	 aMzmFn7+cZ+f6LjzgRLp8O2JS1MKk+gQjdoB6A2m5UeVIt8ki2eGON3MA/GB6Y+fJNg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350404;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=8EfmkbIsl5QXETsFmKxHCCWBH9q0vXFHePw3JyJevfs=;
-	b=ZwZ4ZYJ2fb0h0uAfAHTiizHtCns04TMqGLnTTxGhJO36b4dPPfQ4MK9075ODJOJkAujM
-	 md1ks93GjYE7pxLnCygJMiIXACWKoA+L/xBVe2STTaEwK3GBn1YklwH1w7ub/7AnLEKEe
-	 qb+JI396hCz6x/18VYkw3E0JXO0Rvsx/VWW6T9nWfi1jyksMVMY+fNTWt82GgPiVcNyvG
-	 bZ4AskNf8PhTFj8ToVU7l1GaYIV/UJeR9ZzkI+7+xeQDPEEe6s/en+vDtiy/qpIeO+vtF
-	 nyn5ECR6EIKOyj7g7h8wyuq71QIAeJPCceA/Oe4AWQL/OZmDRApxInrPVqDNPmBjDlA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=yeowPS3u;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797350544;
+	b=OZACBqhUObPylTKaVf27YjfHhRxkHH7x1/lfDc9kx5Ln13GOrsUPKkzGqztHp73GWtOf
+	 FZlgAcILEFRzxEgP8NS2hb0ynR3taVqAurUkukTH/0O8UdTlMrW9yoI42mf/XLVL8odjO
+	 CIEnO1o2E3gOrfgrJ72qQP0H1P5WVnMxape/uHlATtUtVKlcoJ42Gb9LS6k+w/RUmjVVu
+	 dW6fgZxV2/J+7FZeJwdQr1m7ZopNe90ascDGUtweZ2COJipvFqzjfBe24FI8vseSKdeDY
+	 VLKDEFb9XNzcWvYpbsHDxKgsRmJyc3hux59AJKEB2pud9OuWMLt32NIp0IQ2BygXLsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350544;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jGz+0sFkY1XqKjtrc6Z8fXvoOgFlEicLg1rZv/XvovA=;
+	b=R85XsMRkmfo7tUS+O5dUG8HVBvW2IdUa/tvWun6ipXZP/vlJiHRaCK5Anz2/rioNC2YX
+	 FaRMh8/co1Mwlo7RFMNPpNfBqaiBS0LlfjIkLM3O6rCvOwGLud8EBI1ed2ICKetzqHVMO
+	 h3sSLgAaIR39E1FK0HyLjo7nio1D0h479ntbTMxWZ8DkChl8Lxnw4NRG8mH55lBqBMzCO
+	 eS3gQcGpbhhiNlCnJfI5zGE5fJFT+sxsm+e6aZzrbmJ5sKLLZMLU1eTYPofjo71EuFGcY
+	 kSw4hVHwnKXcKPQwjxnIYxK+ZoV4JtIRIdk24FMK2uW7Lszvn8f29jZQFEFvisS6WqQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2OMLZfn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24531606A326;
+	Tue, 15 Dec 2026 16:02:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2OMLZfn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797350544;
+	b=Mv96jGEhSJd1gMqfsgDjJfiTuJrKTYsJrDAWftudv5xjlrGwoiJMfq2Vv98zGYvtPeWS
+	 7ftgJ3nfKN3SM34iTo75Bm9Q2WEqXZye+c3+3M7ZJtsAYO5m9HWMdG4Ekz48bpWgrBQ6i
+	 pIpvFoCwKNukDXYHloZLNaQpekuI+Cz52ySapK17wSUPzomYaaB3ugXcdHDU6WgIk1FhK
+	 EWfnvFBhdk9hzUWnxOyxXnZxrCBY7x0w5pgAQ0u1hc4k7D01azYFn+BHbNcDOBLdlGF3H
+	 e663FHhq8hrbvI86kqGtMYHFq1R1SDCUA6eQAOHJCj0EERdshTZQCuSDToZDHO0tEgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797350544;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jGz+0sFkY1XqKjtrc6Z8fXvoOgFlEicLg1rZv/XvovA=;
+	b=FgCgkdnxHX61VtatowirbAKZRC+4G1U7Rnn1wn6if3rbs8mbkoeuUk1lgmId0iHNgt7K
+	 qooYSg05bczbEuMdWHknKV34OfwtnvFIylvwcfVlvFj4H5pI8ov5SbusmXsyyikwKj1/r
+	 mmDiRV8slE5T5Q4JwTHLjFt9VrYK8ZtvbOc7Dx70aodk8l4qbwN1HlBXAZgZNEsBLzPEd
+	 Q1dvxI5qJaBJFoKb3ZYR2f2zq0Pd2drVI3XS2Sbm/CnwXVYxSKyZ+JfhcRvAMYMCuGHIl
+	 ys4NREoZKz/0PUVM/Yq1AJeOrd8GyOUcWCdtAoj49zgka/f/69tt+RjeuGQlnwDMiSQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE70606A332;
-	Tue, 15 Dec 2026 16:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE70606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=yeowPS3u
-Received: from localhost.localdomain (unknown [58.250.109.66])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e873;
-	Tue, 15 Dec 2026 23:59:52 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: ath12k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 1/4] wifi: ath12k: clamp HE and EHT PPE threshold numss_m1 from firmware
-Date: Tue, 15 Dec 2026 23:59:47 +0800
-Message-ID: <20261215155950.95803-2-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
-References: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
+	by smtp.kernel.org (Postfix) with ESMTPS id 671481F01565;
+	Tue, 15 Dec 2026 16:02:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797350543;
+	bh=jGz+0sFkY1XqKjtrc6Z8fXvoOgFlEicLg1rZv/XvovA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=I2OMLZfnnOr/ZVYiDc8DkOKdXB380fYaC2/DMXhSC1Ttf409B0YSEVl1D36fwvzW4
+	 xEuSG+f6MhmES7pCGMddZI6O1rT9OJa01tN9o74QXuc9TbVC3yTqFaVeJnhBpRxnmN
+	 XzJyr2sawvMA810Xop1Z2xXIQ4Uur82q+8ljsjP2pSC+R+HObfUVrY/q8OT86UGrTT
+	 36UYA9q3c93WOz7WfaxPFK2Y0+2m4x0bmd2XG+wNa3KK15yGjVhlzjGCM5Pbs52w2Z
+	 Ajbx0IaqF8tO8V0WDbMFYArZc3aceinFvzZoDEyTS1wr074Cj06ZirGnHSyHGKRScg
+	 Nq3qbqrYsG/jQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E0B7954253;
+	Tue, 15 Dec 2026 16:02:22 +0000 (UTC)
+From: Serafin Leschke via B4 Relay <devnull+serafin.leschke.hexagon.com@kernel.org>
+Date: Tue, 15 Dec 2026 17:01:32 +0100
+Subject: [PATCH wireless] wifi: iwlwifi: mvm: fall back to non-A-MSDU TSO
+ when no subframe fits
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -57,89 +83,121 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27a6e80cd03a1kunm27c7045d1f28e9
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0lCVkpIGEgZTU5MTR0ZGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=yeowPS3ut44FdZ1Lit9DsDxs90YEQU0NduRW1kiJLtqd/H6Zug+0g1c4ggrr1ON5XrFOMPDxux1MGM4ONahGMg/3w6OWWwq3D6l3kgzSdSIO7nNdRoInG3ZySJia/zpGO8a/o0l3Ug9NppQ/+VFpIi+uYhMWtqtElxeNb4Rkcgo=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=8EfmkbIsl5QXETsFmKxHCCWBH9q0vXFHePw3JyJevfs=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-mvm-tso-zero-subframes-v1-1-4b472c8792f8@hexagon.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2QUTSUF/RTzE9kVXTCO7bRVL/
+ 92ox2GYWcigAqNDs5BiFpMyVHCbhrprHC5g6SuT3/rWeRc4z5lHK/yGFrbpnDRmGEff7vsQI3Y
+ hUY0fiiSv3/hIT1HcYUanv6nZDd34/dK6fgC+rRlIhAAAAA==
+X-Change-ID: 20261215-mvm-tso-zero-subframes-a269d5aae35f
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
+ Oliver Facklam <oliver.facklam@hexagon.com>, 
+ Markus Staeuble <markus.staeuble@hexagon.com>, 
+ Serafin Leschke <serafin.leschke@hexagon.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797350542; l=3992;
+ i=serafin.leschke@hexagon.com; s=default; h=from:subject:message-id;
+ bh=vt31vurqPrVUf/EagS/9Cc9bK3Xn3JnhP/DnF32giJw=;
+ b=MvE8f8VcWCd7O5mjY8gslqXCF/7wg0S2Q6hL5KNyrg1OhSYHqMgyhmfuKvw7cb5CvN5CKLvPg
+ EoNc1Mca7x/CHSSH4+vWCZz3ukSUg52JFauIahOWg70jQpBVQmxOXaR
+X-Developer-Key: i=serafin.leschke@hexagon.com; a=ed25519;
+ pk=VUhpFzaCzKoLmKI05mS/7hTnJQ1MvWRS12QCwPOpIxA=
+X-Endpoint-Received: by B4 Relay for serafin.leschke@hexagon.com/default
+ with auth_id=1891
+X-Original-From: Serafin Leschke <serafin.leschke@hexagon.com>
+Reply-To: serafin.leschke@hexagon.com
+Content-Transfer-Encoding: 7bit
 
-In ath12k_wmi_eht_caps_parse() and ath12k_wmi_mac_phy_caps_parse(),
-the firmware-supplied numss_m1 field is copied directly into
-cap_band->eht_ppet.numss_m1 and cap_band->he_ppet.numss_m1 without
-bounds checking.
+From: Serafin Leschke <serafin.leschke@hexagon.com>
 
-Later during MAC band setup, ath12k_mac_copy_eht_ppe_thresh() and
-ath12k_gen_ppe_thresh() iterate from nss = 0 through fw_ppet->numss_m1,
-indexing fw_ppet->ppet16_ppet8_ru3_ru0[nss] (size WMI_MAX_NUM_SS, 8)
-and writing into cap->eht_ppe_thres[bit / 8] (32 bytes) or
-he_ppet[bit / 8] (25 bytes). A malformed or malicious firmware message
-with numss_m1 >= WMI_MAX_NUM_SS triggers both out-of-bounds slab reads
-on ppet16_ppet8_ru3_ru0[] and out-of-bounds writes past the PPE
-threshold arrays.
+iwl_mvm_tx_tso() computes how many TCP segments fit into one A-MSDU:
 
-Clamp both he_ppet.numss_m1 and eht_ppet.numss_m1 to WMI_MAX_NUM_SS - 1
-when parsing WMI capabilities from firmware.
+	num_subframes = (max_amsdu_len + pad) / (subf_len + pad);
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+and iwl_tx_tso_segment() then segments the skb with a gso_size of
+num_subframes * mss.
+
+mvmsta->max_amsdu_len is checked for zero at the top of
+iwl_mvm_tx_tso() and read again in iwl_mvm_max_amsdu_size(). The TLC
+notification handler updates mvmsta->amsdu_enabled and
+mvmsta->max_amsdu_len without synchronisation against the TX path. If
+the firmware disables A-MSDU between the two reads, max_amsdu_len is 0
+and so is num_subframes.
+
+skb_gso_segment() is then called with a gso_size of 0. On a 6.8-based
+PREEMPT_RT kernel, skb_segment() never advanced and allocated segments
+until it failed with -ENOMEM, stalling the whole system for 40 to 70
+seconds with RCU stall reports.
+
+Send plain MPDUs in that case, through the same path used for TIDs
+without A-MSDU, as commit 92cee08dc4f0 ("wifi: iwlwifi: mld: fix TSO
+segmentation explosion when AMSDU is disabled") does for the mld
+driver.
+
+Fixes: 08f7d8b69aaf ("iwlwifi: mvm: bring back mvm GSO code")
 Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Reported-by: Oliver Facklam <oliver.facklam@hexagon.com>
+Suggested-by: Markus Staeuble <markus.staeuble@hexagon.com>
+Signed-off-by: Serafin Leschke <serafin.leschke@hexagon.com>
 ---
- drivers/net/wireless/ath/ath12k/wmi.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+Seen on Jetson AGX Thor and Orin systems with Intel AX210 (firmware
+86.fb5c9aeb.0) in station mode, running NVIDIA's 6.8.12-based
+PREEMPT_RT kernel. With the rate-control debug log and a kprobe trace
+enabled, one system froze 17 times in under four hours. Each freeze
+followed a TLC notification that set the A-MSDU size to 0 (395 such
+notifications that night). The trace shows iwl_mvm_max_amsdu_size()
+returning 0, and about 2 us later on the same thread
+iwl_mvm_tx_tso_segment() entered with num_subframes == 0. On 6.8 the
+WARN_ON_ONCE() on the skb_gso_segment() result then fired with
+-ENOMEM once the allocations failed; current trees return -ENOMEM
+without a warning.
 
-diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index 75b259990..7d41c09ee 100644
---- a/drivers/net/wireless/ath/ath12k/wmi.c
-+++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -561,7 +561,9 @@ ath12k_pull_mac_phy_cap_svc_ready_ext(struct ath12k_wmi_pdev *wmi_handle,
- 			cap_band->he_cap_phy_info[i] =
- 				le32_to_cpu(mac_caps->he_cap_phy_info_2g[i]);
+The double read is unchanged in current mvm, so wireless/main has the
+same window.
+
+Unlike the mld fix, no WARN_ON_ONCE() is added: in mvm a zero result
+is reachable whenever the firmware disables A-MSDU while a TSO skb is
+being prepared, so it does not indicate a driver bug.
+
+Reading mvmsta->max_amsdu_len only once would close the race, but
+would still rely on no non-zero limit ever being smaller than one
+subframe. The check covers both cases and leaves
+iwl_mvm_max_amsdu_size(), which rate control also calls, unchanged.
+
+Testing: compile-tested on wireless/main (arm64, W=1). The same change
+on the 6.8-based kernel has run on eight of our systems for one to seven
+days without an RCU stall. Four of them had logged RCU stalls in the
+weeks before. It has not been runtime-tested on wireless/main.
+
+The analysis, the patch and this changelog were prepared with an AI
+coding assistant (Claude) working from our traces and the driver
+source; I reviewed the result and can answer for it.
+---
+ drivers/net/wireless/intel/iwlwifi/mvm/tx.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
+index d3c2fe830477..2f19d62d431f 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
+@@ -962,6 +962,10 @@ static int iwl_mvm_tx_tso(struct iwl_mvm *mvm, struct sk_buff *skb,
+ 	 */
+ 	num_subframes = (max_amsdu_len + pad) / (subf_len + pad);
  
--		cap_band->he_ppet.numss_m1 = le32_to_cpu(mac_caps->he_ppet2g.numss_m1);
-+		cap_band->he_ppet.numss_m1 =
-+			min_t(u32, le32_to_cpu(mac_caps->he_ppet2g.numss_m1),
-+			      WMI_MAX_NUM_SS - 1);
- 		cap_band->he_ppet.ru_bit_mask = le32_to_cpu(mac_caps->he_ppet2g.ru_info);
- 
- 		for (i = 0; i < WMI_MAX_NUM_SS; i++)
-@@ -582,7 +584,9 @@ ath12k_pull_mac_phy_cap_svc_ready_ext(struct ath12k_wmi_pdev *wmi_handle,
- 			cap_band->he_cap_phy_info[i] =
- 				le32_to_cpu(mac_caps->he_cap_phy_info_5g[i]);
- 
--		cap_band->he_ppet.numss_m1 = le32_to_cpu(mac_caps->he_ppet5g.numss_m1);
-+		cap_band->he_ppet.numss_m1 =
-+			min_t(u32, le32_to_cpu(mac_caps->he_ppet5g.numss_m1),
-+			      WMI_MAX_NUM_SS - 1);
- 		cap_band->he_ppet.ru_bit_mask = le32_to_cpu(mac_caps->he_ppet5g.ru_info);
- 
- 		for (i = 0; i < WMI_MAX_NUM_SS; i++)
-@@ -600,7 +604,9 @@ ath12k_pull_mac_phy_cap_svc_ready_ext(struct ath12k_wmi_pdev *wmi_handle,
- 			cap_band->he_cap_phy_info[i] =
- 				le32_to_cpu(mac_caps->he_cap_phy_info_5g[i]);
- 
--		cap_band->he_ppet.numss_m1 = le32_to_cpu(mac_caps->he_ppet5g.numss_m1);
-+		cap_band->he_ppet.numss_m1 =
-+			min_t(u32, le32_to_cpu(mac_caps->he_ppet5g.numss_m1),
-+			      WMI_MAX_NUM_SS - 1);
- 		cap_band->he_ppet.ru_bit_mask = le32_to_cpu(mac_caps->he_ppet5g.ru_info);
- 
- 		for (i = 0; i < WMI_MAX_NUM_SS; i++)
-@@ -5234,7 +5240,8 @@ static void ath12k_wmi_eht_caps_parse(struct ath12k_pdev *pdev, u32 band,
- 		cap_band->eht_mcs_320 = le32_to_cpu(supp_mcs[3]);
- 	}
- 
--	cap_band->eht_ppet.numss_m1 = le32_to_cpu(ppet->numss_m1);
-+	cap_band->eht_ppet.numss_m1 = min_t(u32, le32_to_cpu(ppet->numss_m1),
-+					    WMI_MAX_NUM_SS - 1);
- 	cap_band->eht_ppet.ru_bit_mask = le32_to_cpu(ppet->ru_info);
- 	for (i = 0; i < WMI_MAX_NUM_SS; i++)
- 		cap_band->eht_ppet.ppet16_ppet8_ru3_ru0[i] =
--- 
-2.34.1
++	/* Limit smaller than one subframe, send without A-MSDU */
++	if (!num_subframes)
++		return iwl_tx_tso_segment(skb, 1, netdev_flags, mpdus_skb);
++
+ 	if (sta->max_amsdu_subframes &&
+ 	    num_subframes > sta->max_amsdu_subframes)
+ 		num_subframes = sta->max_amsdu_subframes;
+
+---
+base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
+change-id: 20261215-mvm-tso-zero-subframes-a269d5aae35f
+
+Best regards,
+--  
+Serafin Leschke <serafin.leschke@hexagon.com>
+
 
