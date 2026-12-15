@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346654;
-	b=3a8813UPa6mrzSZMy6HfzeZxXOyCPCH0HacrOI6Q2Tyu9oaAVWZKfFHIX1UUx3Hqk5cL
-	 p/7gHCAiG5AV21htcX1joVZmyeLDg0qvn13wgALeFiFEob+d9cZuA43iI7GhUsIb4hMHe
-	 CPz0Nsm6QXtc/dbxYJ63/CpvwT0Bi1SK25O+N6ZAHd58INqWH9ONtNIm5gRlL4ZxtVj3f
-	 o43ckniZdjvBliphwxGZkbrRbfmoOS/RoCzGemOzTVVJCle9wteOtBMoVu2dTEIuMzS1u
-	 CrXTi1XgxVLLfVwHcHGg9bE6PP9UMFvgPwYPPFkE7cW2sYSQ/Rq7miM9nDZaTbkHCFg==
+	t=1797346655;
+	b=BA282UQc+kPWzX6/f39M21bBp2sGtg77nLFQenTWR6E3nROdLElP5tbMojGtwdVgyVgO
+	 13fVTMfpvnW9uoTF4EPFSaW0QYWUvFhFEtxS8jFPdPpLnCUSVezlakRO8PqgZw/TZDtWS
+	 5aUFUlkUtsMRGmnVuW8a5IclRCBQCNbpt3qbjcLKZU/ux5ugGa9C0Nq844GFCeXPtKoZJ
+	 yAOc/tdtoOP9EtP4jyqOy2usEiFoLKAjknvkgQ0Ngzf3rk/KpcXkcY/nZtFF0XLka/su1
+	 jnbpJ5Ouh7w5S8VGM98/ebBFxtYCCiWjC7Y/7ZO+jwZtSJmO8pIGXJ7Gk4RjJXy9zcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346654;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346655;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=zRHGnzaftdr1DSXbNHMyWYmHnuKgzBnsvzyqz09rqtA=;
-	b=Ue0g7m587oGL1x4iYawg9W8XI6ELcZwaBXo7cqoCZjuAGWaDJgtVtwxcV6Sr+hJXItXe
-	 ycp1uWWYwJVPvXhoxn5PjbLkYPJXUKa3pp4S4g472op+VTeVjStNlQMAtoJALoZdjJcjc
-	 hBEel0X9Ud4M2wBED5/FJuAYjlT4jzYTSWthyYrRrzFK5qc+pyISmVEtYZIpkSc6XXkhs
-	 gocXNoyfaCmtZny8Ty90MdNWkU8EE+8NQmoaHH1SrgpOlF7hUxrkxb7Os+CV1VV6fr4wK
-	 UzXnuAnLStH7Ww/7J39KLCTZPAER4pfqHFd+zqvLZ/U25/0NF4va3XxIj2E+I+e9ZjQ==
+	bh=nfGtqr8e2Zbzz75zg1jjWFXoWGt2qBkGIdvaJX1n3y4=;
+	b=txroRTxsAi2iCO3T1QnHsP4fi9C/99ywE+0pc0vWrwB/hDROQnwjY/uPeQ6+5DUekVgT
+	 J8sAnSy8jFBLjU4Qvjm57X6SMjA1ySprSQALq0nQjBCuSX+dK66ST5BKaOhp0kJzuRLaP
+	 4/7UFEAANnqw5YursFTdt2lhz/6dRQLLKNLO7YIsObZb5pxMSRdpGoin2ydvDBPwRzFVl
+	 FVzHeqHUHJmbu5Q6quorsKND3ijtmqwe1urcdxfqs326sZmwHFzRm2/y3Qd7hivGcYSHq
+	 S66HCMBlcRd/L1GhfOPs09/08Ys1KS2vl7qLI9dvK5u0K2rM7HD9cSm8ex5bsv8gTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Wcw7TFwh;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=AIxk+uIs;
 	arc=none smtp.remote-ip=60.244.123.138
 Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0556606A6A7
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0556606A6A7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E48606A68A
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E48606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Wcw7TFwh
-X-UUID: d5b90b64f89711f1b9cf3d4034dccee2-20261215
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=AIxk+uIs
+X-UUID: d5bb2a7af89711f1b9cf3d4034dccee2-20261215
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=zRHGnzaftdr1DSXbNHMyWYmHnuKgzBnsvzyqz09rqtA=;
-	b=Wcw7TFwhr5cnuQMC5g/WlYrNMZKuZmrog4i77quVWDuluq3Xpf7dvW0qml6AYY7VOVCQyc0P1ObRT9FvI9PTEuzn9WT7doaCIiPYWVyKOuDYmtZXMKz7JsrljtD2x6BsU2eXk8hscP4hoASnbHSH+SzLvOZd5v4DNi6+AskSWdU=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=nfGtqr8e2Zbzz75zg1jjWFXoWGt2qBkGIdvaJX1n3y4=;
+	b=AIxk+uIs90BypLKuvVD/lN56mXZfSq4Fwkx93cqYQ9ng/cmpE9MburBC5oSYmXAdw9GK4DC7v8MZqqW0ClU5ZBdf1lASigmlIvWeuufAbw41cREwJzU71/iqJcvwtsZp1XxohgqcoTGlGcDpnS7p5y8P6Qfxj0a4rqniCS4Ssys=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:ee8509db-eaf2-4cb5-a557-78ef4ca4f838,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:af10accb-a818-43ef-a935-b223a2f8ac53,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:a9ef5bd4-0044-43bb-a2c6-bc47c0fbb17f,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
+X-CID-META: VersionHash:d36851b,CLOUDID:acef5bd4-0044-43bb-a2c6-bc47c0fbb17f,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d5b90b64f89711f1b9cf3d4034dccee2-20261215
+X-UUID: d5bb2a7af89711f1b9cf3d4034dccee2-20261215
 Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
 	(envelope-from <emery.hsin@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1456135059; Tue, 15 Dec 2026 22:57:23 +0800
+	with ESMTP id 1193723384; Tue, 15 Dec 2026 22:57:23 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
  mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
@@ -72,9 +71,9 @@ CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
 	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
 	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
  Hsin <emery.hsin@mediatek.com>
-Subject: [PATCH v2 14/22] wifi: mt76: mt7925: share the primary OMAC across MLO links
-Date: Tue, 15 Dec 2026 22:57:03 +0800
-Message-ID: <20261215145712.635341-15-emery.hsin@mediatek.com>
+Subject: [PATCH v2 16/22] wifi: mt76: mt7925: split link sta add into alloc and commit phases
+Date: Tue, 15 Dec 2026 22:57:05 +0800
+Message-ID: <20261215145712.635341-17-emery.hsin@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261215145712.635341-1-emery.hsin@mediatek.com>
 References: <20261215145712.635341-1-emery.hsin@mediatek.com>
@@ -91,80 +90,265 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Previously every MLD link used OMAC 0, which can clash with another
-interface. Make each link reuse the primary link OMAC instead; only a
-3-link hybrid MLD gives every link its own OMAC so each band's own MAC
-is programmed independently.
+Split mt7925_mac_link_sta_add() in two: mt7925_mac_link_sta_alloc()
+allocates and publishes the wcid, and mt7925_mac_link_sta_add() sends
+BSS_INFO and the STATE_NONE STA_REC. mt7925_mac_sta_add_links() then
+raises the primary and a new secondary link to STATE_ASSOC, and its
+unwind path frees the published links.
 
-Fixes: 0cb349d742d1 ("wifi: mt76: mt7925: update mt7925_mac_link_bss_add for MLO")
 Signed-off-by: Emery Hsin <emery.hsin@mediatek.com>
 ---
- .../net/wireless/mediatek/mt76/mt7925/main.c    | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../net/wireless/mediatek/mt76/mt7925/main.c  | 158 +++++++++++-------
+ 1 file changed, 94 insertions(+), 64 deletions(-)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index 3611b7e23db2..5485777c2199 100644
+index 70440bbf84b1..d5950bb8c297 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -390,7 +390,7 @@ static void mt7925_mac_link_bss_unwind(struct mt792x_dev *dev,
- static int mt7925_mac_link_bss_add(struct mt792x_dev *dev,
- 				   struct ieee80211_bss_conf *link_conf,
- 				   struct mt792x_link_sta *mlink,
--				   u8 link_idx)
-+				   bool share_omac, u8 link_idx)
+@@ -1162,24 +1162,18 @@ static void mt7925_mac_link_sta_free_wcid(struct mt76_dev *mdev,
+ 		mt76_wcid_mask_clear(mdev->wcid_mask, wcid->idx);
+ }
+ 
+-static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
+-				   struct ieee80211_vif *vif,
+-				   struct ieee80211_link_sta *link_sta,
+-				   struct mt792x_link_sta *mlink)
++/* Allocate and publish the wcid only; no MCU command is sent.
++ * Nothing is published when it fails.
++ */
++static int mt7925_mac_link_sta_alloc(struct mt76_dev *mdev,
++				     struct ieee80211_vif *vif,
++				     struct ieee80211_link_sta *link_sta,
++				     struct mt792x_link_sta *mlink)
  {
- 	struct mt792x_bss_conf *mconf = mt792x_link_conf_to_mconf(link_conf);
- 	struct ieee80211_vif *vif = link_conf->vif;
-@@ -409,8 +409,11 @@ static int mt7925_mac_link_bss_add(struct mt792x_dev *dev,
++	struct mt792x_sta *msta = (struct mt792x_sta *)link_sta->sta->drv_priv;
+ 	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
+-	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
+-	struct ieee80211_bss_conf *link_conf;
+-	struct mt792x_bss_conf *mconf;
+-	u8 link_id = link_sta->link_id;
+-	bool wcid_published = false;
+-	bool is_secondary_link_sta;
+-	struct mt792x_sta *msta;
+-	struct mt76_wcid *wcid;
+-	bool pm_woken = false;
+-	int ret, idx;
+-
+-	msta = (struct mt792x_sta *)link_sta->sta->drv_priv;
++	struct mt76_wcid *wcid = &mlink->wcid;
++	int idx;
+ 
+ 	if (WARN_ON_ONCE(!mlink))
+ 		return -EINVAL;
+@@ -1191,7 +1185,6 @@ static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
+ 	if (idx < 0)
+ 		return -ENOSPC;
+ 
+-	mconf = mt792x_vif_to_link(mvif, link_id);
+ 	mt76_wcid_init(&mlink->wcid, 0);
+ 	mlink->wcid.sta = 1;
+ 	mlink->wcid.idx = idx;
+@@ -1208,25 +1201,44 @@ static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
+ 	if (msta->decap_offload)
+ 		set_bit(MT_WCID_FLAG_HDR_TRANS, &mlink->wcid.flags);
+ 
+-	wcid = &mlink->wcid;
+ 	ewma_signal_init(&wcid->rssi);
+ 	rcu_assign_pointer(dev->mt76.wcid[wcid->idx], wcid);
+-	wcid_published = true;
+ 	ewma_avg_signal_init(&mlink->avg_ack_signal);
+ 	memset(mlink->airtime_ac, 0,
+ 	       sizeof(msta->deflink.airtime_ac));
+ 
++	return 0;
++}
++
++/* Program BSS_INFO and the STATE_NONE STA_REC of one link. The wcid must
++ * already be allocated and published by mt7925_mac_link_sta_alloc().
++ * On failure the caller unwinds the published state.
++ */
++static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
++				   struct ieee80211_vif *vif,
++				   struct ieee80211_link_sta *link_sta,
++				   struct mt792x_link_sta *mlink)
++{
++	struct mt792x_sta *msta = (struct mt792x_sta *)link_sta->sta->drv_priv;
++	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
++	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	struct ieee80211_bss_conf *link_conf;
++	u8 link_id = link_sta->link_id;
++	struct mt792x_bss_conf *mconf;
++	bool pm_woken = false;
++	int ret;
++
++	mconf = mt792x_vif_to_link(mvif, link_id);
++
+ 	ret = mt76_connac_pm_wake(&dev->mphy, &dev->pm);
+ 	if (ret)
+-		goto out_wcid;
++		return ret;
+ 	pm_woken = true;
+ 
+-	mt7925_mac_wtbl_update(dev, idx,
++	mt7925_mac_wtbl_update(dev, mlink->wcid.idx,
+ 			       MT_WTBL_UPDATE_ADM_COUNT_CLEAR);
+ 
+ 	link_conf = mt792x_vif_to_bss_conf(vif, link_id);
+-	is_secondary_link_sta = ieee80211_vif_is_mld(vif) &&
+-				msta->deflink_id != IEEE80211_LINK_UNSPECIFIED;
+ 
+ 	/* NAN_DATA (NDI) peers skip association - fill link_sta caps
+ 	 * from sband and push BSS_INFO with correct phymode + RLM.
+@@ -1252,41 +1264,17 @@ static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
+ 						  link_conf, link_sta,
+ 						  mconf->mt76.bmc_wcid ?: mlink_bc->wcid.idx,
+ 						  mlink->wcid.idx,
+-						  is_secondary_link_sta);
++						  ieee80211_vif_is_mld(vif) &&
++						  link_id != msta->deflink_id);
+ 		if (ret)
+ 			goto out_pm;
+ 	}
+ 
+-	if (!is_secondary_link_sta) {
+-		ret = mt7925_mcu_sta_update(dev, link_sta, vif,
+-					    mlink, true,
+-					    MT76_STA_INFO_STATE_NONE, NULL);
+-		if (ret)
+-			goto out_pm;
+-	} else {
+-		struct ieee80211_link_sta *pri_link_sta;
+-		struct mt792x_link_sta *pri_mlink;
+-
+-		pri_link_sta = mt792x_sta_to_link_sta(vif, link_sta->sta,
+-						      msta->deflink_id);
+-		pri_mlink = mt792x_sta_to_link(msta, msta->deflink_id);
+-		if (WARN_ON_ONCE(!pri_link_sta || !pri_mlink)) {
+-			ret = -EINVAL;
+-			goto out_pm;
+-		}
+-
+-		ret = mt7925_mcu_sta_update(dev, pri_link_sta, vif,
+-					    pri_mlink, true,
+-					    MT76_STA_INFO_STATE_ASSOC, mlink);
+-		if (ret)
+-			goto out_pm;
+-
+-		ret = mt7925_mcu_sta_update(dev, link_sta, vif,
+-					    mlink, true,
+-					    MT76_STA_INFO_STATE_ASSOC, mlink);
+-		if (ret)
+-			goto out_pm;
+-	}
++	/* Raise this link's STA_REC to STATE_NONE, after its BSS_INFO. */
++	ret = mt7925_mcu_sta_update(dev, link_sta, vif, mlink, true,
++				    MT76_STA_INFO_STATE_NONE, NULL);
++	if (ret)
++		goto out_pm;
+ 
+ 	if (vif->type == NL80211_IFTYPE_NAN || vif->type == NL80211_IFTYPE_NAN_DATA)
+ 		mt7925_nan_sta_wcids_init(msta);
+@@ -1298,9 +1286,6 @@ static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
+ out_pm:
+ 	if (pm_woken)
+ 		mt76_connac_power_save_sched(&dev->mphy, &dev->pm);
+-out_wcid:
+-	if (wcid_published)
+-		mt7925_mac_link_sta_free_wcid(mdev, msta, mlink);
+ 	return ret;
+ }
+ 
+@@ -1339,6 +1324,35 @@ mt7925_mac_sta_unwind_links_host(struct mt792x_dev *dev,
+ 	}
+ }
+ 
++/* A secondary link joins the MLD: raise the primary and the new link to
++ * STATE_ASSOC, primary first.
++ */
++static int
++mt7925_mac_sec_link_sta_assoc(struct mt792x_dev *dev,
++			      struct ieee80211_vif *vif,
++			      struct ieee80211_sta *sta,
++			      struct ieee80211_link_sta *link_sta,
++			      struct mt792x_link_sta *mlink)
++{
++	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
++	struct ieee80211_link_sta *pri_link_sta;
++	struct mt792x_link_sta *pri_mlink;
++	int ret;
++
++	pri_link_sta = mt792x_sta_to_link_sta(vif, sta, msta->deflink_id);
++	pri_mlink = mt792x_sta_to_link(msta, msta->deflink_id);
++	if (WARN_ON_ONCE(!pri_link_sta || !pri_mlink))
++		return -EINVAL;
++
++	ret = mt7925_mcu_sta_update(dev, pri_link_sta, vif, pri_mlink, true,
++				    MT76_STA_INFO_STATE_ASSOC, mlink);
++	if (ret)
++		return ret;
++
++	return mt7925_mcu_sta_update(dev, link_sta, vif, mlink, true,
++				     MT76_STA_INFO_STATE_ASSOC, mlink);
++}
++
+ static int
+ mt7925_mac_sta_add_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
+ 			 struct ieee80211_sta *sta, unsigned long new_links)
+@@ -1368,22 +1382,31 @@ mt7925_mac_sta_add_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
+ 		mlink->wcid.def_wcid = &msta->deflink.wcid;
+ 
+ 		link_sta = mt792x_sta_to_link_sta(vif, sta, link_id);
+-		err = mt7925_mac_link_sta_add(&dev->mt76, vif, link_sta, mlink);
++		err = mt7925_mac_link_sta_alloc(&dev->mt76, vif, link_sta,
++						mlink);
+ 		if (err) {
+ 			if (!is_deflink)
+-				kfree_rcu(mlink, rcu_head);
++				kfree(mlink);
+ 			break;
  		}
+ 
++		rcu_assign_pointer(msta->link[link_id], mlink);
++		msta->valid_links |= BIT(link_id);
+ 		if (is_deflink) {
+ 			msta->deflink_id = link_id;
+ 			mt76_sta_txq_wcid_set(sta, mlink->wcid.idx);
+ 		}
+ 
+-		rcu_assign_pointer(msta->link[link_id], mlink);
+-		msta->valid_links |= BIT(link_id);
+-
++		/* published into msta->link[]; let the unwind path free it */
+ 		added_links |= BIT(link_id);
++
++		err = mt7925_mac_link_sta_add(&dev->mt76, vif, link_sta,
++					      mlink);
++		if (!err && !is_deflink)
++			err = mt7925_mac_sec_link_sta_assoc(dev, vif, sta,
++							    link_sta, mlink);
++		if (err)
++			break;
  	}
  
--	mconf->mt76.omac_idx = ieee80211_vif_is_mld(vif) ?
--			       0 : mconf->mt76.idx;
-+	/* Links share the primary OMAC except in 3-link hybrid mode. */
-+	if (share_omac)
-+		mconf->mt76.omac_idx = mvif->bss_conf.mt76.idx;
-+	else
-+		mconf->mt76.omac_idx = mconf->mt76.idx;
- 	mconf->mt76.band_idx = MT792x_BAND_AUTO;
+ 	if (err && added_links)
+@@ -1413,8 +1436,15 @@ int mt7925_mac_sta_add(struct mt76_dev *mdev, struct ieee80211_vif *vif,
  
- 	mconf->absent = false;
-@@ -506,7 +509,8 @@ mt7925_add_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- 	mvif->deflink_id = IEEE80211_LINK_UNSPECIFIED;
- 	mvif->mlo_pm_state = MT792x_MLO_LINK_DISASSOC;
- 
--	ret = mt7925_mac_link_bss_add(dev, &vif->bss_conf, &mvif->sta.deflink, 0);
-+	ret = mt7925_mac_link_bss_add(dev, &vif->bss_conf, &mvif->sta.deflink,
-+				      true, 0);
- 	if (ret < 0) {
- 		struct mt76_wcid *wcid = &mvif->sta.deflink.wcid;
- 
-@@ -2729,6 +2733,7 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 	unsigned long keep = old_links & ~rem;
- 	struct ieee80211_bss_conf *link_conf;
- 	unsigned int link_id;
-+	bool share_omac;
- 	u8 link_idx;
- 	int err;
- 
-@@ -2784,6 +2789,7 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 			used_idx |= BIT(mconf->mt76.link_idx);
+ 		err = mt7925_mac_sta_add_links(dev, vif, sta, sta->valid_links);
+ 	} else {
+-		err = mt7925_mac_link_sta_add(mdev, vif, &sta->deflink,
+-					      &msta->deflink);
++		err = mt7925_mac_link_sta_alloc(mdev, vif, &sta->deflink,
++						&msta->deflink);
++		if (!err) {
++			err = mt7925_mac_link_sta_add(mdev, vif, &sta->deflink,
++						      &msta->deflink);
++			if (err)
++				mt7925_mac_link_sta_free_wcid(mdev, msta,
++							      &msta->deflink);
++		}
  	}
  
-+	share_omac = !mt7925_mlo_is_3_links_hybrid(phy, new_links);
- 	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		mconf = mconfs[link_id];
- 		mlink = mlinks[link_id];
-@@ -2795,7 +2801,8 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 		link_idx = ffz(used_idx);
- 		used_idx |= BIT(link_idx);
- 
--		err = mt7925_mac_link_bss_add(dev, link_conf, mlink, link_idx);
-+		err = mt7925_mac_link_bss_add(dev, link_conf, mlink,
-+					      share_omac, link_idx);
- 		if (err < 0)
- 			goto free;
- 
+ 	return err;
 -- 
 2.45.2
 
