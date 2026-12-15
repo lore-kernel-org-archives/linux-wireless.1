@@ -1,53 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341225;
-	b=cF/NUVPNyrQiLzivIU1kB3Vg+1HX8NrsHVeT5sFRn1+c9moE9e9eZn3dQhW00ODcmGxK
-	 TlB2v3D+Hojsnf6VCjsWDfHAEoYXtdXbjYuDUz+5EWnvbpikPjbSYYtT/guPM32Xv/c+V
-	 QKhRzn8iiVYfYyCw2/bitMwJ8jNDFicxEA3tqD0s/CKAv//ON6yf+ErRoUmV0MGzz0+59
-	 owWCLUyz+AZjIHM5bLsidbNWLbmw76wQC5Gkkue+YAxvefdTg+7hep/t4GHy5wrXnII2b
-	 cyO7mKVB3xeaF7GdCeE+loO8acQxDU4WwZV0hY1Cm5+JdSDAz8yjjNh9kpyzcGC/VIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341225;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HSGa0XqomuXNq1DXzjm7R/u8VhKfY7nkeGStBNsOv68=;
-	b=LoSMIB6Jhwvkr2zYD3lrkhiMocboVL6Pi9aW2bEPdV9baZHzwTFfEyXMaNRLUfD5kWuu
-	 nhsLFEifa53aASZw+ziQOgqLXcz5COZxxoqCazqo3y0edyx0yd/4yXPU9kI9LWj9sR1hL
-	 5L/xC7NWPfuyEFtYnlWbkKViPb1g/qMFMTo6VYQKLFMX4PbFmquYIkR6EUcULNrwNSP/0
-	 nQhy+U2PMQ3Ai/Cmarf7xVImnZpBq/t0xk6QKkFGGd9rG4l01IKhy0QVW9IXjoN+9v6sq
-	 wChbmVij1mY8GiYfMh4zAoPvwT0fCtjgAVxT3M/QRqO1FhSrMLber4rYm9sfLobXhmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AECC606A32C;
-	Tue, 15 Dec 2026 13:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AECC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797341924;
+	b=gRI698OmJTTP4bLPtxoodaVd+b1b5MfOBZBTw4VhxZEEGJQEbK5ad3juZ4LO8AfATrG1
+	 rGoabO+iVHH7Ri7yRGK+KOuqQov1wog4yUuDve4gzP5/v62/RDOeV7EKfLAkGnSG1fp9m
+	 gWI/x+Szje3EgZNw5z/bZUa47aGr/11VSRKi+5YQTIUCU3UZl4R4txAvu+8doujPLtN1L
+	 HmNKLjK92PNsMBUuz7seXzEYqDddWjGgRWJHQ5xkHphtaqJtiwvqbDQUX4q+bWror0n4H
+	 sa3sWHi+HVcOB8uszm1iPc2L0zq9RspUYDcykQav+oVChmo9F4C8a+DiUwy6jsqsJEA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=m2/Mx97PQjaO+HYK1YQntc7iOdyxfngoegOziTTVWpg=;
+	b=Hc3GhoZiDMLzCOv0WyoJLEpE2kAmAhusebhj8ZaF0nPfpm/WAA+BhigbMBhiBo6f7Aq5
+	 1PKNGY3zAtSG9MkemQK28NX72oL+GoRuIALFtZeZBNOixgRaYGmqkRdAeAe5wE8vvMNjI
+	 k7a00hYtWSozyiXi7H2d/WOkzqNWA5hEJofh1qIG+36/vqHGTecPXydtR8hMDVi71MSaz
+	 /NU8omW8GfHNwU5wTWBh+PrFG6UM0fwfP2+YBORo37Npn42tgPMFEt9eBwa6Z1BgQlfP0
+	 2pDo9zYox/0JLQ/7KmtD4nVMpPSeorGcamKYc0PS1kHIwOBfNRpPuMwI4RRcV5LtnDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9Il1sbX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D59606A321
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D59606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P9Il1sbX
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5ecd9a400cbso479391e0c.0
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 05:38:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797341923; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dwYLBYUjKZTU2nNkJfFGs/wy0KRHc0F9DVjZZ/ePIEFhBhlEZHbnr/wP0PpMIqTMpw
+         r+dCuYQT96+8tp7wSectDCTw4603TooLBZzJFMOKS3IcMEPUH7C1mn+h17Tg+pkQim56
+         T/VTt/LaIDUTgGkBy0UorCEk3tsiayKcAd4gUx9DA22XK638X/cdXa1Inh4eIyP+fkEq
+         BXMJO9JEXbRY479Mrh33wAJ67CUt8WgwiiAdNRuSEUJJ2CcdraaUdsnrEBvkiYoHiCLP
+         RSdohrvvVbYgdE6/fPFLCIstHwTpXf50eOgDWTWqoToq0umPcyk/+TmAHGG0JtJ5pxjz
+         aLig==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=m2/Mx97PQjaO+HYK1YQntc7iOdyxfngoegOziTTVWpg=;
+        fh=MnL4ZmTUlhn9MXnOKJ8rysJ5jNkjPtrm/o2wkKBRCTE=;
+        b=Usga5SKjUZ6bsebNvupFJRV3otLFzCOaDfp2OBwcwQgqN5tTRIIiQd0ioIsoHQ6C40
+         3SE/SpmKRWyoNx5XWecKTSit2mYe08xpJR6IauT5ufap08PcX2wG4nPXevH6mF4jaaPv
+         6EFezVtVczStPHXVGtJjR13mQDFhSr2bztEMzt9CtxVyXHLuurE/WTwlLcIk3n8q1Ww3
+         2mIT/1dehDfEqenidDpB7SbSG54+LuZd6Sdv6KjfoVFsud3nK560bOxfcssR/4fF3Pkk
+         IhLJOen0SseZwkWBh0wRUEZwgL8iugfAtAKtfl8Yo2mq7rqQwJOy4UnDAwzAL5SvCA0O
+         FUqQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=HSGa0Xqomu
-	XNq1DXzjm7R/u8VhKfY7nkeGStBNsOv68=; b=kEAQuqxjokrEB4S/RzXGLCJm3I
-	nWhpZGFXP7o3bwk/lOfGTFFo8n6av2Sxc+ECfB/x1prjtjq8UgwH4NeSazS0fiAr
-	2jl8zJF01M29pDwrVtM7tC1fGV+11k0g8uS5+8c2K0z2hMuTR2wG3tl/gc/cNEPB
-	wv/HCOGce9bNE+BOg=
-Received: from localhost.localdomain (unknown [113.200.174.117])
-	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3ZPwPyFrCAZPAA--.61391S2;
-	Tue, 15 Dec 2026 21:26:52 +0800 (CST)
-From: Shuo Qin <23159100078@stu.xidian.edu.cn>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>,
-	XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: [PATCH] wifi: rtlwifi: Check for a missing H2C callback in debugfs
-Date: Tue, 15 Dec 2026 21:25:01 +0800
-Message-Id: <20261215132502.241580-1-23159100078@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+        d=gmail.com; s=20260707; t=1797341923; x=1797946723; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m2/Mx97PQjaO+HYK1YQntc7iOdyxfngoegOziTTVWpg=;
+        b=P9Il1sbXc5vKf+yf4UwzI72kPdxdkKxd5E58lRFwdm4FfFeAubrznjbyqq1JB+w1Ri
+         kFXORS+zh4NLXX8wGimkXiO4Z/RB5QYd4j47gRHREPxlLglW9tqAkVzA6W10Yvo0VDtB
+         h8pqF3iDcyUmsjEx7o8+10gw96E0NQFyroutfoHV0/LTgwLFVlmlVKQIealpGyDfOoOo
+         JtMNpRpWsbByQAU++lliDKE+CzOZ6xDtghdyeLfbQoSvxCTDsUKHTUyWmZLlAtcHkw5U
+         qstW0bmWIYEhVo+bpP8qV6doJkM24yJTKcbZRQsyuOOBqh+jAm/BXTokXepbA/7QqlBh
+         53hQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797341923; x=1797946723;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=m2/Mx97PQjaO+HYK1YQntc7iOdyxfngoegOziTTVWpg=;
+        b=a10zY12NPq47eDIuhDwMgqLKRbfkhAO2ZYVLrKDEgs7uGMGABeDvZVN35LQoYF4TyQ
+         aWgtp2tW4aqLyZtY/66LhoJwlFLbePaump63n5+zVjDGZ37pLVKKQT7kxCMlfT+VnyFx
+         sDvsNM75W2R7g1hF4Xezq5FF4yxtsOetEyAD+3vJRECi4anOD2cmFVDdDJO/rg6WnGcD
+         O/yCUCn0Bsq758AcJy3FzGJQnEFLKwHehHfVn9VyjMGDrnPTJogJ2gsnc6sCYSL2T6hQ
+         x120A3wVZThVKEA8NOHDCSoIyMJ8oaZggtJujSde7FGRcnNKEQmPCATdvLesoEjPfCQw
+         ydiA==
+X-Gm-Message-State: AB4q+uHZky/Ol+orGv6QXY7QyFTEOwUkM4dP6uLxIh7/+poi2ldyoANs
+	zquWgQ8wv2oh0SR0V4kFdakXd2pDHdUTDKr4MIJRYF6TtB0YCavC/H+JVBKML9ip1ITZ6QOc2sR
+	J1lxbwUcDgt09AbXRJiY1Mp/yRBwV6p7yTWTSNyM=
+X-Gm-Gg: AZFdTZeS2kwjlPfzUffO98DLzbyThUfpLNVH1tygZXN052aDa9D+syWtjhvrVuySuOh
+	EHkp8y4Y6r7LgF+v5EA1ODM9/Y5rxMXAbCTNTui91Sq20YMdWMa/Z6QgmwcXkFxqiBevEDliKQ7
+	IsvkAg7NSjNb4XueB3+HWkWDCJ1gxhqA96VKu4yHcNQVKXn+VBxBrvUWYXFCHfSZ9K8Sszm3Hmu
+	EkT9hzWJhKmoExVp1G9n0PYz2bdHcJ1egmKMNP53FkcfBeplPBgqmwBwPnyyQvacgx70W9EHqZr
+	N98ILEmdXm+SPcXURMDsTsdbj2Ez+Pla4t3d7rD3cg1tpg+L16REFLuDGLHsl8AU9/7NckNgdMZ
+	G5Z8ixz+wJjc+VpkUWoeY0Ltqw1OXVJzFiHYIMOTcWPHvfnpTaUgKDF5DCA==
+X-Received: by 2002:a05:6122:e445:b0:5f0:433b:6ee4 with SMTP id
+ 71dfb90a1353d-5f18021e03fmr4651864e0c.12.1797341923147; Tue, 15 Dec 2026
+ 05:38:43 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -57,58 +102,54 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BLQMCkAW3ZPwPyFrCAZPAA--.61391S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWDAw17AFy3uFWUGrWfZrb_yoW8GrW8pa
-	n5G34Y9FZrtr1UAa93ZF429FyrZasFqrW2kFZFv34ruw1kJF1fKa4rWFWjgF1Yqr48tFyj
-	yrs8trnxGa1rK3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9K14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xr4l42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUbvtZUUUUU
-X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUICWsgA2CqkQAAsV
+From: =?UTF-8?B?0KHQtdGA0LPQtdC5INCU0LDQvdCw0LXQsg==?= <solderivxii@gmail.com>
+Date: Tue, 15 Dec 2026 16:38:31 +0300
+X-Gm-Features: Aa3M54ocbMz-v3kkKVXAH7cUcNuInbux5CRjplzkCqy-udPFhJHKR3oupt5eg6U
+Message-ID: <CAGFM2118dw8_388LT+aa=3P0UybcALeUkP2T0XEQ_FF_=yeA+Q@mail.gmail.com>
+Subject: Regression in mediatek/WIFI_MT7961 firmware (Build Time
+ 20260224110949): severe RX speed drop on mt7921e
+To: linux-firmware@kernel.org
+Cc: linux-wireless@vger.kernel.org, lorenzo@kernel.org, sean.wang@mediatek.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-QEMU fuzzing reports for rtl8188ee and rtl8192de show a call to
-address zero from rtl_debugfs_set_write_h2c(). The common debugfs
-handler calls fill_h2c_cmd() even though neither driver provides it.
+Hello,
 
-Return -EOPNOTSUPP before parsing the command if the callback is
-missing. Devices that implement the callback keep their existing
-behaviour.
-AI assisted with review and drafting. Compile-tested on x86_64 only.
+There is a severe RX throughput regression on MediaTek MT7921e (ASIC
+revision: 79610010) introduced with the newer MT7961 firmware blobs
+(Build Time: 20260224110949) shipped in recent linux-firmware releases
+(e.g., Arch/CachyOS packages 1:20261019-1 and 1:20261124-1).
 
-Fixes: 610247f46feb ("rtlwifi: Improve debugging by using debugfs")
-Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
----
- drivers/net/wireless/realtek/rtlwifi/debug.c | 3 +++
- 1 file changed, 3 insertions(+)
+Symptoms:
+- PHY link connects normally at 720.6 Mbps (Wi-Fi 6 / 802.11ax, 5 GHz,
+channel 36, 80 MHz width, WPA3-SAE on an OpenWrt AP).
+- Upload (TX) throughput is normal (~140 Mbps).
+- Download (RX) throughput drops severely to ~17 Mbps with wave-like
+instability.
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/debug.c b/drivers/net/wireless/realtek/rtlwifi/debug.c
-index 9eb26dfe4ca928cd02e3dff277b3b0802872462c..b5d7f67e01e8530efb491f4ab3923e244f095816 100644
---- a/drivers/net/wireless/realtek/rtlwifi/debug.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/debug.c
-@@ -324,6 +324,9 @@ static ssize_t rtl_debugfs_set_write_h2c(struct file *filp,
- 	int h2c_data[8];	/* idx 0: cmd */
- 	int i;
- 
-+	if (!rtlpriv->cfg->ops->fill_h2c_cmd)
-+		return -EOPNOTSUPP;
-+
- 	if (count < 3)
- 		return -EFAULT;
- 
--- 
-2.34.1
+Affected firmware (broken):
+- Files: mediatek/WIFI_MT7961_patch_mcu_1_2_hdr.bin,
+mediatek/WIFI_RAM_CODE_MT7961_1.bin
+- HW/SW Version: 0x8a108a10, Build Time: 20260224110909a
+- WM Firmware Version: ____010000, Build Time: 20260224110949
 
+Last known working firmware (from linux-firmware-mediatek 20251125-2):
+- HW/SW Version: 0x8a108a10, Build Time: 20250625153620a
+- WM Firmware Version: ____010000, Build Time: 20250625153703
+
+Troubleshooting steps already tested:
+- Tested across both stable (7.3) and RC (7.4-rc6) kernels =E2=80=94 the
+regression persists on both.
+- Properly configured regulatory domain (RU), disabled Wi-Fi
+power_save, and set mt7921e.disable_aspm=3D1 =E2=80=94 none of these resolv=
+ed
+the RX drop.
+- Downgrading ONLY the MT7961 firmware blobs back to Build Time
+20250625153703 (followed by a cold power cycle) immediately restores
+full, stable RX throughput.
+
+Could you please investigate this regression or revert the
+mediatek/WIFI_MT7961_* firmware binaries to the working 20250625153703
+revision until MediaTek provides a fixed firmware?
+
+Best regards.
