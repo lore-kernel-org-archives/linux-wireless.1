@@ -1,49 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346655;
-	b=JWoBZ/p/qx2RxrrHSuUEiZGRWyD0fcjgxCSdCICZ1/Rf6NRe1C9tf7Z012BxOJDB9In5
-	 YmJhbxM5FjuJRxf04e9aMnH2Vw/Gn+ncoSdsTw9u9VkJpRplqdZuxyxXOpOcumZjLmBmt
-	 4d9bdvoZ1JvZBhL3z/tAEDr4RkMm0qfETm8lKhNRQGmiG5innsD67v59eRJ+8B7kdQEZ4
-	 j3vDhRMJJ6WzhTdMpy0Dv2DF5Eki7Fa+luMWrRylHs/rP9KOntWtd2RAmmkkdynIuLOSO
-	 mKnmsZMQ7Go1z7Swl6weewIKSnaChnsfNqJSAjZ50kHcPX2RaRQ4kIYs7lsd6B0LQ/A==
+	t=1797346656;
+	b=aXxQswNKmOJlGjN0QhV+44iUlzaPLWqbZSNmu0PWYauoEgecAYKvpU3iZ6DJU2h5AZ+0
+	 pqm/JthSadUOh0fW05L1xVOy3m0fdkf8Yo0M1brDC9dvwaCe8Fyp8ZLyXVMxaEL0JFVKN
+	 3NW+Xah08+N20BRHk3/FQav2JDdFEbPg4FkQRlqsE0m+qFBndiAkW9WLfRat77bGIYpRU
+	 0aRn4S6j/QzeONsu8kTBlrgUhXWnjvrda/ruMlB5DFJB4316J3C9MuhgBq9r+rniRiafQ
+	 7QpxWrP9GxxL3qVjyTQwTko9xxQLp6Nw/3CnedKn7svCQoQ5t/V5Zs6i5Jkw0pLVpzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346656;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=pqSlj9Nb2g6MafgW7yllmVmg5yCgCT7/eschJWKoLBk=;
-	b=Mzj6pp4mornoWwWa2ccjmsn0SqUTxBA4GyAA6krmlt/N62LzC7Y/XLNtzCGsdVJyqRLj
-	 G94+bdPMHmlVh15Vujy8M8dC9F5kWd0HRyf/HE9/pw1d2PV46Hw/pHXWdod7yRwy2ZPS5
-	 1MR1pDycLGSzHgxd8ckyAdzIrRnp2ofROvNZ8wRJS/xathPNNwQocEPz2oiZbjuReGrtj
-	 r8qFsV0gQwy/CZ1Gf4511bYtkLEgTB0DZaOx3gEVBIXkYkklcIveLbFBjJI2KEESWeKhb
-	 q58/oANIxJVCOYEao02Rh71MHQJ3BF9hPxgBwtEs+upxaZhCWHnE4hWJGPqEt7Dep+g==
+	bh=XhQz+PFEqViQUYx6omEtOwVBaGPRax6GJQq9egkrPIs=;
+	b=AX0vYng7olVuy/oPBLjnFeg3iB42OHbM4TJsxgpBV2sPZCiMBfGDMtfnGwJUyfjz9le3
+	 ZcKSYp5ohp2KzlvuGI0rMXMyqfKJs13Kkog7hqQOoxPZehPX4bV5SNh7bS/hHZOzVwAcM
+	 dOLzYmHrNpdL7FQI66BzwKzDWD8oYdyqObb4QzWHy5YwBeA1t1faNYHDFMMONsiwTWYvm
+	 cIv9puJBWBzfxiHaaV13OPGqSDZYaBogRH2J0+qM14VnPNt6X57J1nEveRGxB/pJdEm3m
+	 I710tx0K+7edzkYgil1MdA6RD4BsoFyP1Th0Wv7BTDseWNvaXiMlJ1iYvrkgMY84lOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=WIYDVNCL;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=HnxqHeoK;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14BFB606A6AD
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14BFB606A6AD
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCDB606A687
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CCDB606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=WIYDVNCL
-X-UUID: d63e9dcef89711f1b9cf3d4034dccee2-20261215
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=HnxqHeoK
+X-UUID: d58c524af89711f1a7aecdb2598be72c-20261215
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=pqSlj9Nb2g6MafgW7yllmVmg5yCgCT7/eschJWKoLBk=;
-	b=WIYDVNCLCq8HG44HHhaCqU0Kpe03pnmbAFtTnJ/amOgfUcQjV3nRDm9X4uHmuL4V7fna6DDGQJBDThzIGlO7KTqolJ78j36RQ8iaBvUU4ojmoWWDBV0nHgMXZltiQD5+D1jFQpT+oKCh+4aC8wP/dXWdPlJjNu0hxCy37Bmj2XQ=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=XhQz+PFEqViQUYx6omEtOwVBaGPRax6GJQq9egkrPIs=;
+	b=HnxqHeoKv6P59BKKoe8JUwvy5uARolnEs2O40kdna3P67bQF2NgbI18spwONSBirGRLlcpVKqNhhrYzuvzBvLHGAlKSfEOF7wrCIu/ZOqOd+XNzIxxMvpuqvowxUrZQK+5z9qNCXT+9uqBqsPUl8Uxu4u2lqDkTULiR2i/zkC98=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:8f6750b4-a7ee-4b99-a256-f58c3da2f99e,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:8fe4a876-6113-49b7-ba6b-2fda8a617706,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:9f9dd665-4590-48ff-b272-d50ba242e6dc,B
+X-CID-META: VersionHash:d36851b,CLOUDID:81a3d4cc-f14d-4915-b97a-72e083d17f88,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
 	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
 	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
@@ -52,18 +52,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d63e9dcef89711f1b9cf3d4034dccee2-20261215
-Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+X-UUID: d58c524af89711f1a7aecdb2598be72c-20261215
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
 	(envelope-from <emery.hsin@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 209239061; Tue, 15 Dec 2026 22:57:24 +0800
+	with ESMTP id 1257918564; Tue, 15 Dec 2026 22:57:23 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 22:57:23 +0800
+ 15.2.2562.56; Tue, 15 Dec 2026 22:57:21 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
  mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:23 +0800
+ 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:21 +0800
 From: Emery Hsin <emery.hsin@mediatek.com>
 To: <nbd@nbd.name>, <lorenzo@kernel.org>
 CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
@@ -72,9 +72,9 @@ CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
 	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
 	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
  Hsin <emery.hsin@mediatek.com>
-Subject: [PATCH v2 20/22] wifi: mt76: mt7925: bring up all MLO links on authorization
-Date: Tue, 15 Dec 2026 22:57:09 +0800
-Message-ID: <20261215145712.635341-21-emery.hsin@mediatek.com>
+Subject: [PATCH v2 11/22] wifi: mt76: mt7925: support multi-link hybrid/EMLSR remain-on-channel
+Date: Tue, 15 Dec 2026 22:57:00 +0800
+Message-ID: <20261215145712.635341-12-emery.hsin@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261215145712.635341-1-emery.hsin@mediatek.com>
 References: <20261215145712.635341-1-emery.hsin@mediatek.com>
@@ -91,1057 +91,523 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Bring up the MLO links at authorization instead of association: one MLO
-ROC for the whole link set, then BSS_INFO and STA_REC for every link, and
-re-install the pairwise keys of the AP and the group keys of the primary
-link. The primary link is re-added with a new wcid so that it binds to
-the granted band. The firmware reports the link state, so the links are
-no longer activated with ieee80211_set_active_links_async() in
-mt7925_mac_set_links().
+Program the primary link first, then up to two more links, and select
+the firmware channel-privilege request type from the negotiated link set:
+HYBRID for three links, MLSR otherwise. Request each link on its operating
+channel width and center instead of a fixed 20 MHz, and mark the request
+as multi-link in the roc_acquire_tlv extra_info byte. Apply the band of
+each link grant of the current request, the primary link grant included
+through phy->roc_is_mlo.
 
-Every link gets its BSS_INFO inactive before its STA_REC and activated by
-the re-send afterwards, the primary included, so the chanctx ops no
-longer resend the primary MLD BSS_INFO.
+mt7925_mgd_prepare_tx() and mt7925_mgd_complete_tx() now request and abort
+the channel on the link of the frame, and skip a link without a channel
+context.
 
-The links now stay, active or not, until the station is removed:
-mt7925_change_sta_links() becomes a no-op and mt7925_change_vif_links()
-only sets up links that do not exist yet. As a result:
-
-- The key helper of commit c3ce743bf8ab ("wifi: mt76: mt7925: install
-  pairwise keys on station links added later") is no longer used, so
-  drop it. The links get the pairwise keys from the re-install above and
-  their group keys once mac80211 activates them.
-
-- The default link move of commit 03f88ac6ea48 ("wifi: mt76: mt7925:
-  move the default link to a remaining link") is no longer reached, as
-  mt7925_change_sta_links() no longer removes the default link. Drop it
-  and the seclink_id it used, the rest of that commit still applies.
-
-- Commit 870e1e1b10c6 ("wifi: mt76: mt7925: keep the default link in
-  the active links") refused an active link set without the default
-  link, as mt7925_change_sta_links() removed the default link once an
-  advertised TID-to-link mapping or an ML reconfiguration of the AP MLD
-  deactivated it, which left no link to send data on. As
-  mt7925_change_sta_links() no longer removes the default link, drop
-  .can_activate_links(), so that mac80211 follows the firmware when it
-  reports the primary link inactive. The TXD of a data frame still
-  carries the wcid of the primary link, which the firmware maps to the
-  MLD and sends on the currently active links.
-
-- Commit 361e79eeecd2 ("wifi: mt76: mt7925: keep the MLD record until
-  the last link is removed") sent STA_REC_MLD_OFF only with the last
-  link, for mt7925_change_sta_links() removing a single link of a
-  station that keeps its other links. With this gating, the teardown
-  removes the BSS of the first link before STA_REC_MLD_OFF, and the
-  firmware then skips the EMLSR teardown on STA_REC_MLD_OFF, so every
-  following connection fails. As mt7925_change_sta_links() no longer
-  removes links, send STA_REC_MLD_OFF with the STA_REC removal of every
-  link again.
-
-When an advertised TID-to-link mapping or an ML reconfiguration of the
-AP MLD changes the links, mt7925_change_vif_links() and
-mt7925_change_sta_links() neither remove a link nor switch the active
-links. Instead, the firmware is to be told with BSS_CHANGED_MLD_TTLM and
-BSS_CHANGED_MLD_VALID_LINKS and then report the link state to move off
-a removed link. This is not implemented yet; until then, a link removed
-by the AP stays set up until the station is removed, which also tears
-down its firmware state.
+A pending ROC no longer makes an MLO ROC fail with -EBUSY. Abort it on
+the BSS that requested it and, if mac80211 asked for it, report its
+expiry.
 
 Signed-off-by: Emery Hsin <emery.hsin@mediatek.com>
 ---
- .../net/wireless/mediatek/mt76/mt7925/main.c  | 676 ++++++++++++------
- .../net/wireless/mediatek/mt76/mt7925/mcu.c   |  18 +-
- drivers/net/wireless/mediatek/mt76/mt792x.h   |   2 +-
- 3 files changed, 451 insertions(+), 245 deletions(-)
+ .../net/wireless/mediatek/mt76/mt7925/main.c  |  68 +++++--
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 187 +++++++++++++-----
+ .../net/wireless/mediatek/mt76/mt7925/mcu.h   |   4 +-
+ .../wireless/mediatek/mt76/mt7925/mt7925.h    |  19 ++
+ drivers/net/wireless/mediatek/mt76/mt792x.h   |   2 +
+ 5 files changed, 214 insertions(+), 66 deletions(-)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index 39e5b656117d..4dd960b166df 100644
+index 47cd04ac9ad6..f7eb24cbbfe6 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -510,6 +510,8 @@ mt7925_add_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- 	mvif->mlo_pm_state = MT792x_MLO_LINK_DISASSOC;
- 	mvif->fw_active_links = U16_MAX;
- 	mvif->fw_unusable_links = 0;
-+	/* drv_priv is kept over a hardware restart */
-+	mvif->valid_links = 0;
- 
- 	ret = mt7925_mac_link_bss_add(dev, &vif->bss_conf, &mvif->sta.deflink,
- 				      true, 0);
-@@ -1264,8 +1266,7 @@ static int mt7925_mac_link_sta_add(struct mt76_dev *mdev,
- 						  link_conf, link_sta,
- 						  mconf->mt76.bmc_wcid ?: mlink_bc->wcid.idx,
- 						  mlink->wcid.idx,
--						  ieee80211_vif_is_mld(vif) &&
--						  link_id != msta->deflink_id);
-+						  false);
- 		if (ret)
- 			goto out_pm;
- 	}
-@@ -1324,41 +1325,13 @@ mt7925_mac_sta_unwind_links_host(struct mt792x_dev *dev,
- 	}
- }
- 
--/* A secondary link joins the MLD: raise the primary and the new link to
-- * STATE_ASSOC, primary first.
-- */
--static int
--mt7925_mac_sec_link_sta_assoc(struct mt792x_dev *dev,
--			      struct ieee80211_vif *vif,
--			      struct ieee80211_sta *sta,
--			      struct ieee80211_link_sta *link_sta,
--			      struct mt792x_link_sta *mlink)
--{
--	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
--	struct ieee80211_link_sta *pri_link_sta;
--	struct mt792x_link_sta *pri_mlink;
--	int ret;
--
--	pri_link_sta = mt792x_sta_to_link_sta(vif, sta, msta->deflink_id);
--	pri_mlink = mt792x_sta_to_link(msta, msta->deflink_id);
--	if (WARN_ON_ONCE(!pri_link_sta || !pri_mlink))
--		return -EINVAL;
--
--	ret = mt7925_mcu_sta_update(dev, pri_link_sta, vif, pri_mlink, true,
--				    MT76_STA_INFO_STATE_ASSOC);
--	if (ret)
--		return ret;
--
--	return mt7925_mcu_sta_update(dev, link_sta, vif, mlink, true,
--				     MT76_STA_INFO_STATE_ASSOC);
--}
--
- static int
- mt7925_mac_sta_add_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 			 struct ieee80211_sta *sta, unsigned long new_links)
+@@ -619,17 +619,22 @@ void mt7925_roc_work(struct work_struct *work)
+ static int mt7925_abort_roc(struct mt792x_phy *phy,
+ 			    struct mt792x_bss_conf *mconf)
  {
- 	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
- 	unsigned long added_links = 0;
-+	bool upgraded = false;
- 	unsigned int link_id;
++	u8 token = mconf->vif->roc_token;
+ 	bool aborted;
  	int err = 0;
  
-@@ -1369,10 +1342,35 @@ mt7925_mac_sta_add_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 		struct ieee80211_link_sta *link_sta;
- 		struct mt792x_link_sta *mlink;
- 		bool is_deflink = false;
-+		bool upgrade = false;
- 
- 		if (msta->deflink_id == IEEE80211_LINK_UNSPECIFIED) {
- 			mlink = &msta->deflink;
- 			is_deflink = true;
-+		} else if (link_id == msta->deflink_id &&
-+			   rcu_access_pointer(msta->link[link_id]) ==
-+			   &msta->deflink) {
-+			/* Single link to MLD upgrade: re-add the primary with
-+			 * a new wcid so it binds to the granted band. This runs
-+			 * from the AUTHORIZE transition before mac80211 sets
-+			 * WLAN_STA_AUTHORIZED. Unpublish the link and wait for
-+			 * the TX path before its wcid is set up again.
-+			 */
-+			link_sta = mt792x_sta_to_link_sta(vif, sta, link_id);
-+			if (mt7925_mcu_sta_update(dev, link_sta, vif,
-+						  &msta->deflink, false,
-+						  MT76_STA_INFO_STATE_NONE))
-+				dev_dbg(dev->mt76.dev,
-+					"failed to tear down the old STA_REC\n");
-+			rcu_assign_pointer(msta->link[link_id], NULL);
-+			synchronize_rcu();
-+			mt76_connac_free_pending_tx_skbs(&dev->pm,
-+							 &msta->deflink.wcid);
-+			mt7925_mac_link_sta_free_wcid(&dev->mt76, msta,
-+						      &msta->deflink);
-+			mlink = &msta->deflink;
-+			is_deflink = true;
-+			upgrade = true;
- 		} else {
- 			mlink = kzalloc_obj(*mlink);
- 			if (!mlink) {
-@@ -1388,11 +1386,30 @@ mt7925_mac_sta_add_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 		err = mt7925_mac_link_sta_alloc(&dev->mt76, vif, link_sta,
- 						mlink);
- 		if (err) {
--			if (!is_deflink)
-+			if (!is_deflink) {
- 				kfree(mlink);
-+			} else if (upgrade) {
-+				/* the upgrade path above already freed the
-+				 * deflink wcid; drop the link, and hold its old
-+				 * index again for __mt76_sta_remove()
-+				 */
-+				msta->valid_links &= ~BIT(link_id);
-+				msta->deflink_id = IEEE80211_LINK_UNSPECIFIED;
-+				mt76_wcid_mask_set(dev->mt76.wcid_mask,
-+						   msta->deflink.wcid.idx);
-+				msta->deflink_idx_kept = true;
-+			}
- 			break;
- 		}
- 
-+		/* The station stays after the upgrade, so __mt76_sta_remove()
-+		 * frees the new deflink index.
-+		 */
-+		if (upgrade) {
-+			msta->deflink_idx_kept = true;
-+			upgraded = true;
-+		}
++	/* the ROC of this vif may have been taken over by another request */
++	if (READ_ONCE(phy->roc_token_id) != token)
++		return 0;
 +
- 		rcu_assign_pointer(msta->link[link_id], mlink);
- 		msta->valid_links |= BIT(link_id);
- 		if (is_deflink) {
-@@ -1427,11 +1444,11 @@ mt7925_mac_sta_add_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 		link_sta = mt792x_sta_to_link_sta(vif, sta, link_id);
- 		err = mt7925_mac_link_sta_add(&dev->mt76, vif, link_sta,
- 					      mlink);
--		if (!err)
--			err = mt7925_mac_sec_link_sta_assoc(dev, vif, sta,
--							    link_sta, mlink);
- 	}
+ 	timer_delete_sync(&phy->roc_timer);
+ 	cancel_work_sync(&phy->roc_work);
  
-+	/* an upgraded primary stays for the regular station removal */
-+	if (err && upgraded)
-+		added_links &= ~BIT(msta->deflink_id);
- 	if (err && added_links)
- 		mt7925_mac_sta_unwind_links_host(dev, sta, added_links);
+ 	mt792x_mutex_acquire(phy->dev);
+-	aborted = test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state);
++	aborted = phy->roc_token_id == token &&
++		  test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state);
+ 	if (aborted)
+-		err = mt7925_mcu_abort_roc(phy, mconf->mt76.idx,
+-					   phy->roc_token_id);
++		err = mt7925_mcu_abort_roc(phy, mconf->mt76.idx, token);
+ 	mt792x_mutex_release(phy->dev);
  
-@@ -1455,7 +1472,6 @@ int mt7925_mac_sta_add(struct mt76_dev *mdev, struct ieee80211_vif *vif,
+ 	if (aborted && phy->roc_notify)
+@@ -674,7 +679,11 @@ static int mt7925_set_roc(struct mt792x_phy *phy,
+ 		return -EBUSY;
  
- 	if (ieee80211_vif_is_mld(vif)) {
- 		msta->deflink_id = IEEE80211_LINK_UNSPECIFIED;
--		msta->seclink_id = IEEE80211_LINK_UNSPECIFIED;
- 
- 		err = mt7925_mac_sta_add_links(dev, vif, sta, sta->valid_links);
- 	} else {
-@@ -1474,37 +1490,42 @@ int mt7925_mac_sta_add(struct mt76_dev *mdev, struct ieee80211_vif *vif,
- }
- EXPORT_SYMBOL_GPL(mt7925_mac_sta_add);
- 
-+struct mt7925_set_links_key_iter {
-+	struct ieee80211_sta *sta;
-+	unsigned long links;
-+};
+ 	token = ++phy->roc_token_id;
++	mconf->vif->roc_token = token;
+ 	phy->roc_bss_idx = mconf->mt76.idx;
 +
-+/* Install the existing keys on the given links. */
- static void
--mt7925_mac_set_links(struct mt76_dev *mdev, struct ieee80211_vif *vif)
-+mt7925_set_links_key_iter(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
-+			  struct ieee80211_sta *sta,
-+			  struct ieee80211_key_conf *key, void *data)
++	/* plain ROC, see mt7925_set_mlo_roc() */
++	phy->roc_is_mlo = false;
+ 	phy->roc_grant = false;
+ 	phy->roc_notify = type == MT7925_ROC_REQ_ROC;
+ 
+@@ -700,17 +709,37 @@ static int mt7925_set_mlo_roc(struct mt792x_phy *phy,
+ 			      u16 sel_links)
  {
--	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
- 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
--	struct ieee80211_bss_conf *link_conf =
--		mt792x_vif_to_bss_conf(vif, mvif->deflink_id);
--	struct cfg80211_chan_def *chandef = &link_conf->chanreq.oper;
--	enum nl80211_band band = chandef->chan->band, secondary_band;
--
--	u16 sel_links = mt76_select_links(vif, 2);
--	u8 secondary_link_id = __ffs(~BIT(mvif->deflink_id) & sel_links);
-+	struct mt792x_sta *msta = sta ? (struct mt792x_sta *)sta->drv_priv :
-+				 &mvif->sta;
-+	struct mt7925_set_links_key_iter *it = data;
-+	unsigned long links = key->link_id != -1 ? BIT(key->link_id) : it->links;
-+	unsigned int link_id;
+ 	int err;
+-	u8 token;
  
--	if (!ieee80211_vif_is_mld(vif) || hweight16(sel_links) < 2)
-+	/* only the keys of the AP and the group keys */
-+	if (sta && sta != it->sta)
+-	if (WARN_ON_ONCE(test_and_set_bit(MT76_STATE_ROC, &phy->mt76->state)))
+-		return -EBUSY;
++	/* The plain and MLO ROC share MT76_STATE_ROC. Taking it with
++	 * test_and_clear_bit() leaves a queued mt7925_roc_work() nothing to
++	 * do, so it returns before it takes the mutex the caller holds; only
++	 * cancel_work() it.
++	 */
++	if (test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state)) {
++		if (phy->roc_notify)
++			/* the ROC being taken over told mac80211 it is ready;
++			 * notify expiry so its state machine can move on
++			 */
++			ieee80211_remain_on_channel_expired(phy->mt76->hw);
++
++		timer_delete_sync(&phy->roc_timer);
++		cancel_work(&phy->roc_work);
++		/* abort on the link the previous ROC was started on; using the
++		 * new request's mconf would carry the wrong bss_idx
++		 */
++		mt7925_mcu_abort_roc(phy, phy->roc_bss_idx, phy->roc_token_id);
++	}
++
++	set_bit(MT76_STATE_ROC, &phy->mt76->state);
+ 
+-	token = ++phy->roc_token_id;
+ 	phy->roc_bss_idx = mconf->mt76.idx;
++	phy->roc_is_mlo = true;
+ 	phy->roc_grant = false;
+ 	phy->roc_notify = false;
+ 
+-	err = mt7925_mcu_set_mlo_roc(phy, mconf, sel_links, 5, token);
++	mconf->vif->roc_token = ++phy->roc_token_id;
++	err = mt7925_mcu_set_mlo_roc(phy, mconf, sel_links, 5,
++				     phy->roc_token_id);
+ 	if (err < 0) {
+ 		clear_bit(MT76_STATE_ROC, &phy->mt76->state);
+ 		goto out;
+@@ -2485,6 +2514,7 @@ static void mt7925_mgd_prepare_tx(struct ieee80211_hw *hw,
+ {
+ 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
++	struct mt792x_bss_conf *mconf;
+ 	u16 duration = info->duration ? info->duration :
+ 		       jiffies_to_msecs(HZ);
+ 
+@@ -2495,9 +2525,14 @@ static void mt7925_mgd_prepare_tx(struct ieee80211_hw *hw,
+ 		duration = MT7925_P2P_GC_JOIN_CH_REQ_INTERVAL_MS;
+ 
+ 	mt792x_mutex_acquire(dev);
+-	mt7925_set_roc(mvif->phy, &mvif->bss_conf,
+-		       mvif->bss_conf.mt76.ctx->def.chan, duration,
+-		       MT7925_ROC_REQ_JOIN);
++
++	mconf = mt792x_vif_to_link(mvif, info->link_id);
++
++	/* an inactive MLO link may have no chanctx */
++	if (mconf->mt76.ctx)
++		mt7925_set_roc(mvif->phy, mconf, mconf->mt76.ctx->def.chan,
++			       duration, MT7925_ROC_REQ_JOIN);
++
+ 	mt792x_mutex_release(dev);
+ }
+ 
+@@ -2506,6 +2541,8 @@ static void mt7925_mgd_complete_tx(struct ieee80211_hw *hw,
+ 				   struct ieee80211_prep_tx_info *info)
+ {
+ 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	struct mt792x_dev *dev = mt792x_hw_dev(hw);
++	struct mt792x_bss_conf *mconf;
+ 
+ 	if (info->was_assoc)
  		return;
- 
--	link_conf = mt792x_vif_to_bss_conf(vif, secondary_link_id);
--	secondary_band = link_conf->chanreq.oper.chan->band;
-+	/* one BIP slot, which is the IGTK, see mt7925_set_key() */
-+	if (key->keyidx > 5 && vif->type != NL80211_IFTYPE_NAN)
-+		return;
- 
--	if (band == NL80211_BAND_2GHZ ||
--	    (band == NL80211_BAND_5GHZ && secondary_band == NL80211_BAND_6GHZ)) {
--		mt7925_abort_roc(mvif->phy, &mvif->bss_conf);
-+	links &= it->links;
- 
--		mt792x_mutex_acquire(dev);
-+	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		struct mt792x_link_sta *mlink = mt792x_sta_to_link(msta, link_id);
- 
--		mt7925_set_mlo_roc(mvif->phy, &mvif->bss_conf, sel_links);
-+		if (!mlink)
-+			continue;
- 
--		mt792x_mutex_release(dev);
-+		mt7925_set_link_key(hw, SET_KEY, vif, sta, key, link_id, mlink);
- 	}
--
--	ieee80211_set_active_links_async(vif, sel_links);
- }
- 
- static void mt7925_mac_link_sta_assoc(struct mt76_dev *mdev,
-@@ -1547,51 +1568,98 @@ static void mt7925_mac_link_sta_assoc(struct mt76_dev *mdev,
- 	mt792x_mutex_release(dev);
- }
- 
--int mt7925_mac_sta_event(struct mt76_dev *mdev, struct ieee80211_vif *vif,
--			 struct ieee80211_sta *sta, enum mt76_sta_event ev)
-+/* Re-send each link's BSS_INFO after its STATE_NONE STA_REC, then raise
-+ * every link to STATE_ASSOC, primary first.
-+ */
-+static int mt7925_mac_multi_links_sta_assoc(struct mt76_dev *mdev,
-+					    struct ieee80211_vif *vif,
-+					    struct ieee80211_sta *sta,
-+					    unsigned long new_links)
- {
- 	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
--	struct ieee80211_link_sta *link_sta = &sta->deflink;
--	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
-+	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
-+	unsigned int link_id;
-+	int err;
- 
--	if (mvif->roc_join_held && !sta->tdls &&
--	    (ev == MT76_STA_EVENT_AUTHORIZE || ev == MT76_STA_EVENT_DISASSOC)) {
--		mvif->roc_join_held = false;
--		mt7925_abort_roc(mvif->phy, &mvif->bss_conf);
--	}
-+	if (vif->type != NL80211_IFTYPE_STATION)
-+		return 0;
- 
--	switch (ev) {
--	case MT76_STA_EVENT_ASSOC:
--		if (ieee80211_vif_is_mld(vif)) {
--			struct mt792x_sta *msta =
--				(struct mt792x_sta *)sta->drv_priv;
-+	if (msta->deflink_id != IEEE80211_LINK_UNSPECIFIED &&
-+	    (new_links & BIT(msta->deflink_id))) {
-+		struct ieee80211_bss_conf *link_conf =
-+			mt792x_vif_to_bss_conf(vif, msta->deflink_id);
-+		struct ieee80211_link_sta *link_sta =
-+			mt792x_sta_to_link_sta(vif, sta, msta->deflink_id);
- 
--			link_sta = mt792x_sta_to_link_sta(vif, sta,
--							  msta->deflink_id);
--			if (vif->type == NL80211_IFTYPE_STATION)
--				mt7925_mac_set_links(mdev, vif);
-+		if (link_conf && link_sta) {
-+			struct mt792x_bss_conf *mconf =
-+				mt792x_link_conf_to_mconf(link_conf);
-+
-+			err = mt7925_mcu_add_bss_info(&dev->phy,
-+						      mconf->mt76.ctx,
-+						      link_conf, link_sta,
-+						      true);
-+			if (err)
-+				return err;
- 		}
-+	}
- 
--		mt7925_mac_link_sta_assoc(mdev, vif, link_sta);
--		break;
--	case MT76_STA_EVENT_AUTHORIZE:
--		if (vif->type == NL80211_IFTYPE_NAN_DATA) {
--			int ret;
-+	for_each_set_bit(link_id, &new_links, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		struct ieee80211_bss_conf *link_conf;
-+		struct ieee80211_link_sta *link_sta;
-+		struct mt792x_bss_conf *mconf;
- 
--			mt792x_mutex_acquire(dev);
--			ret = mt792x_nan_map_sta_rec(mdev, vif, sta);
--			mt792x_mutex_release(dev);
-+		if (link_id == msta->deflink_id)
-+			continue;
- 
--			return ret;
-+		link_conf = mt792x_vif_to_bss_conf(vif, link_id);
-+		link_sta = mt792x_sta_to_link_sta(vif, sta, link_id);
-+		if (!link_conf || !link_sta)
-+			continue;
-+		mconf = mt792x_link_conf_to_mconf(link_conf);
-+
-+		err = mt7925_mcu_add_bss_info(&dev->phy, mconf->mt76.ctx,
-+					      link_conf, link_sta, true);
-+		if (err)
-+			return err;
-+	}
-+
-+	if (msta->deflink_id != IEEE80211_LINK_UNSPECIFIED &&
-+	    (new_links & BIT(msta->deflink_id))) {
-+		struct mt792x_link_sta *mlink =
-+			mt792x_sta_to_link(msta, msta->deflink_id);
-+		struct ieee80211_link_sta *link_sta =
-+			mt792x_sta_to_link_sta(vif, sta, msta->deflink_id);
-+
-+		if (mlink && link_sta) {
-+			err = mt7925_mcu_sta_update(dev, link_sta, vif,
-+						    mlink, true,
-+						    MT76_STA_INFO_STATE_ASSOC);
-+			if (err)
-+				return err;
- 		}
--		break;
--	default:
--		break;
-+	}
-+
-+	for_each_set_bit(link_id, &new_links, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		struct ieee80211_link_sta *link_sta;
-+		struct mt792x_link_sta *mlink;
-+
-+		if (link_id == msta->deflink_id)
-+			continue;
-+
-+		mlink = mt792x_sta_to_link(msta, link_id);
-+		link_sta = mt792x_sta_to_link_sta(vif, sta, link_id);
-+		if (!mlink || !link_sta)
-+			continue;
-+
-+		err = mt7925_mcu_sta_update(dev, link_sta, vif, mlink, true,
-+					    MT76_STA_INFO_STATE_ASSOC);
-+		if (err)
-+			return err;
+@@ -2523,7 +2560,14 @@ static void mt7925_mgd_complete_tx(struct ieee80211_hw *hw,
+ 		return;
  	}
  
- 	return 0;
- }
--EXPORT_SYMBOL_GPL(mt7925_mac_sta_event);
- 
- /* Mark per-peer NAN group key WTBLs as unallocated at station add time.
-  * Pairs with mt7925_nan_peer_wcids_free() at station remove time.
-@@ -1705,32 +1773,12 @@ static void mt7925_mac_link_sta_remove(struct mt76_dev *mdev,
- 	mt76_connac_power_save_sched(&dev->mphy, &dev->pm);
- }
- 
--static void
--mt7925_mac_sta_deflink_move(struct ieee80211_sta *sta, unsigned long links)
--{
--	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
--	struct mt792x_link_sta *mlink;
--	unsigned int link_id;
--
--	/* prefer the secondary of the firmware's MLD record, so that the TXDs
--	 * keep naming a link of its pair until a link add sends a new record
--	 */
--	if (links & BIT(msta->seclink_id))
--		link_id = msta->seclink_id;
--	else
--		link_id = __ffs(links);
--
--	mlink = mt792x_sta_to_link(msta, link_id);
--	msta->deflink_id = link_id;
--	mt76_sta_txq_wcid_set(sta, mlink->wcid.idx);
--}
--
- static int
- mt7925_mac_sta_remove_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 			    struct ieee80211_sta *sta, unsigned long old_links)
- {
- 	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
--	unsigned long links = msta->valid_links & ~old_links;
-+	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
- 	struct mt76_dev *mdev = &dev->mt76;
- 	unsigned int link_id;
- 
-@@ -1780,16 +1828,11 @@ mt7925_mac_sta_remove_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 					link_sta, false);
- 	}
- 
--	if (links && (old_links & BIT(msta->deflink_id)))
--		mt7925_mac_sta_deflink_move(sta, links);
--
- 	for_each_set_bit(link_id, &old_links, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		struct ieee80211_link_sta *link_sta;
- 		struct mt792x_link_sta *mlink;
- 
- 		link_sta = mt792x_sta_to_link_sta(vif, sta, link_id);
--		if (!link_sta)
--			continue;
- 
- 		mlink = rcu_replace_pointer(msta->link[link_id], NULL,
- 					    lockdep_is_held(&mdev->mutex));
-@@ -1797,9 +1840,36 @@ mt7925_mac_sta_remove_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 			continue;
- 
- 		msta->valid_links &= ~BIT(link_id);
--		mlink->sta = NULL;
- 
--		mt7925_mac_link_sta_remove(&dev->mt76, vif, link_sta, mlink);
-+		if (link_sta) {
-+			mt7925_mac_link_sta_remove(&dev->mt76, vif, link_sta,
-+						   mlink);
-+		} else {
-+			struct mt792x_bss_conf *mconf;
-+
-+			/* The AP removed the link while mac80211 had it
-+			 * inactive, so it has no link_sta anymore. Reset the
-+			 * band like mt7925_mac_link_sta_remove(), so that the
-+			 * DEV deactivation in mt7925_change_vif_links() finds
-+			 * the entry of the activation, and send the STA_REC
-+			 * removal. __mt76_sta_remove() frees the index of the
-+			 * embedded wcid.
-+			 */
-+			mconf = mt76_dereference(mvif->link_conf[link_id],
-+						 mdev);
-+			if (mconf) {
-+				if (!is_mt7927(mdev))
-+					mconf->mt76.band_idx = MT792x_BAND_AUTO;
-+				mconf->mt76.wmm_idx = mconf->mt76.idx %
-+						      MT76_CONNAC_MAX_WMM_SETS;
-+			}
-+			mt7925_mcu_sta_update(dev, NULL, vif, mlink, false,
-+					      MT76_STA_INFO_STATE_NONE);
-+			if (mlink == &msta->deflink)
-+				msta->deflink_idx_kept = true;
-+			mt7925_mac_link_sta_free_wcid(mdev, msta, mlink);
-+		}
-+		mlink->sta = NULL;
- 
- 		if (mlink != &msta->deflink)
- 			kfree_rcu(mlink, rcu_head);
-@@ -1811,6 +1881,233 @@ mt7925_mac_sta_remove_links(struct mt792x_dev *dev, struct ieee80211_vif *vif,
- 	return 0;
- }
- 
-+/* Bring up all selected links at once: one MLO ROC for the whole set,
-+ * then add every link on its granted band. Keys were installed when only
-+ * the primary link existed, so re-install them on all links afterwards.
-+ */
-+static void
-+mt7925_mac_set_links(struct mt76_dev *mdev, struct ieee80211_vif *vif,
-+		     struct ieee80211_sta *sta)
-+{
-+	struct mt792x_bss_conf *mconfs[IEEE80211_MLD_MAX_NUM_LINKS] = {}, *mconf;
-+	struct mt792x_link_sta *mlinks[IEEE80211_MLD_MAX_NUM_LINKS] = {}, *mlink;
-+	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
-+	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
-+	struct mt792x_bss_conf *pri_mconf = &mvif->bss_conf;
-+	struct mt7925_set_links_key_iter key_it = { };
-+	unsigned long sel_links, add, bss_done = 0;
-+	u8 order[IEEE80211_MLD_MAX_NUM_LINKS];
-+	struct ieee80211_bss_conf *link_conf;
-+	unsigned long valid, used_idx = 0;
-+	unsigned int link_id, i;
-+	int nadd = 0, err;
-+	u8 max_links;
-+	u8 link_idx;
-+	bool hybrid;
-+
-+	max_links = MT7925_MLO_MAX_LINKS;
-+	if (dev->phy.chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_HYBRID_EN))
-+		max_links = MT7925_MLO_MAX_HYBRID_LINKS;
-+	sel_links = mt76_select_links(vif, max_links);
-+	hybrid = mt7925_mlo_is_3_links_hybrid(&dev->phy, sel_links);
-+
-+	if (!ieee80211_vif_is_mld(vif) || hweight16(sel_links) < 2)
-+		return;
-+
-+	/* the links are set up once, on the first authorization */
-+	if (mvif->valid_links != BIT(mvif->deflink_id))
-+		return;
-+
-+	add = sel_links & ~mvif->valid_links;
-+
+-	mt7925_abort_roc(mvif->phy, &mvif->bss_conf);
++	/* abort on the link the ROC was started on; mt792x_vif_to_link needs
++	 * the mt76 mutex, drop it before mt7925_abort_roc re-takes it
++	 */
 +	mt792x_mutex_acquire(dev);
-+
-+	/* allocate and publish the added sub-links' bss_conf / link_sta */
-+	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		mconf = kzalloc_obj(*mconf);
-+		mlink = kzalloc_obj(*mlink);
-+		if (!mconf || !mlink) {
-+			kfree(mconf);
-+			kfree(mlink);
-+			err = -ENOMEM;
-+			goto free;
-+		}
-+
-+		mconfs[link_id] = mconf;
-+		mlinks[link_id] = mlink;
-+		mconf->link_id = link_id;
-+		mconf->vif = mvif;
-+		mlink->wcid.link_id = link_id;
-+		mlink->wcid.link_valid = !!vif->valid_links;
-+		mlink->wcid.def_wcid = &mvif->sta.deflink.wcid;
-+	}
-+
-+	/* Keep bands the firmware does not allow as the third link off the
-+	 * last slot, which the firmware uses for a virtual link.
-+	 */
-+	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS)
-+		order[nadd++] = link_id;
-+
-+	if (hybrid && nadd >= 2) {
-+		link_conf = mt792x_vif_to_bss_conf(vif, order[nadd - 1]);
-+		if (link_conf && link_conf->chanreq.oper.chan) {
-+			enum nl80211_band b = link_conf->chanreq.oper.chan->band;
-+			u8 lim = dev->phy.mlo_third_link_band_limit;
-+			bool limited;
-+
-+			limited = (b == NL80211_BAND_5GHZ &&
-+				   (lim & MT792x_THIRD_LINK_LIMIT_5G)) ||
-+				  (b == NL80211_BAND_2GHZ &&
-+				   (lim & MT792x_THIRD_LINK_LIMIT_2G));
-+			if (limited)
-+				swap(order[nadd - 1], order[nadd - 2]);
-+		}
-+	}
-+
-+	/* firmware link indexes taken by the links set up earlier */
-+	valid = mvif->valid_links;
-+	for_each_set_bit(link_id, &valid, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		mconf = mt76_dereference(mvif->link_conf[link_id], &dev->mt76);
-+		if (mconf)
-+			used_idx |= BIT(mconf->mt76.link_idx);
-+	}
-+
-+	for (i = 0; i < nadd; i++) {
-+		link_id = order[i];
-+		mconf = mconfs[link_id];
-+		mlink = mlinks[link_id];
-+		link_conf = mt792x_vif_to_bss_conf(vif, link_id);
-+
-+		rcu_assign_pointer(mvif->link_conf[link_id], mconf);
-+		rcu_assign_pointer(mvif->sta.link[link_id], mlink);
-+
-+		link_idx = ffz(used_idx);
-+		used_idx |= BIT(link_idx);
-+
-+		err = mt7925_mac_link_bss_add(dev, link_conf, mlink, !hybrid,
-+					      link_idx);
-+		if (err < 0)
-+			goto free_bss;
-+
-+		bss_done |= BIT(link_id);
-+	}
-+
-+	/* roc_iter looks up links via valid_links, publish before the ROC */
-+	mvif->valid_links |= add;
-+
-+	/* one channel request covering all links */
-+	err = mt7925_set_mlo_roc(&dev->phy, pri_mconf, sel_links);
-+	if (err < 0)
-+		goto free_bss;
-+
-+	err = mt7925_mac_sta_add_links(dev, vif, sta, sel_links);
-+	if (err < 0)
-+		goto free_roc;
-+
-+	/* Re-send BSS_INFO after the STA_REC so firmware binds own_mld_id on
-+	 * every link, then raise every link to STATE_ASSOC.
-+	 */
-+	err = mt7925_mac_multi_links_sta_assoc(mdev, vif, sta, sel_links);
-+	if (err < 0)
-+		goto free_roc;
-+
-+	/* Keys were installed when only the primary link existed; install
-+	 * them on all links.
-+	 */
-+	key_it.sta = sta;
-+	key_it.links = sel_links;
-+	ieee80211_iter_keys(mdev->hw, vif, mt7925_set_links_key_iter, &key_it);
-+
++	mconf = mt792x_vif_to_link(mvif, info->link_id);
 +	mt792x_mutex_release(dev);
 +
-+	return;
-+
-+free_roc:
-+	if (test_and_clear_bit(MT76_STATE_ROC, &dev->phy.mt76->state)) {
-+		timer_delete_sync(&dev->phy.roc_timer);
-+		cancel_work(&dev->phy.roc_work);
-+		mt7925_mcu_abort_roc(&dev->phy, pri_mconf->mt76.idx,
-+				     dev->phy.roc_token_id);
-+	}
-+	/* roll back the added sta links that mt7925_mac_sta_add_links()
-+	 * published. The primary link's STA_REC was reset to STATE_NONE during
-+	 * the upgrade and cannot be restored here, so drop the connection
-+	 * instead of leaving it half torn down.
-+	 */
-+	mt7925_mac_sta_remove_links(dev, vif, sta, add);
-+	ieee80211_connection_loss(vif);
-+free_bss:
-+	for_each_set_bit(link_id, &bss_done, IEEE80211_MLD_MAX_NUM_LINKS)
-+		mt792x_mac_link_bss_remove(dev, mconfs[link_id],
-+					   mlinks[link_id]);
-+free:
-+	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		rcu_assign_pointer(mvif->link_conf[link_id], NULL);
-+		rcu_assign_pointer(mvif->sta.link[link_id], NULL);
-+	}
-+
-+	/* wait for the readers before freeing the links */
-+	synchronize_rcu();
-+
-+	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
-+		kfree(mconfs[link_id]);
-+		kfree(mlinks[link_id]);
-+	}
-+
-+	mvif->valid_links &= ~add;
-+
-+	mt792x_mutex_release(dev);
-+
-+	dev_err(dev->mt76.dev, "failed to set up the MLO links: %d\n", err);
-+}
-+
-+int mt7925_mac_sta_event(struct mt76_dev *mdev, struct ieee80211_vif *vif,
-+			 struct ieee80211_sta *sta, enum mt76_sta_event ev)
-+{
-+	struct mt792x_dev *dev = container_of(mdev, struct mt792x_dev, mt76);
-+	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
-+	struct ieee80211_link_sta *link_sta = &sta->deflink;
-+
-+	if (mvif->roc_join_held && !sta->tdls &&
-+	    (ev == MT76_STA_EVENT_AUTHORIZE || ev == MT76_STA_EVENT_DISASSOC)) {
-+		mvif->roc_join_held = false;
-+		mt7925_abort_roc(mvif->phy, &mvif->bss_conf);
-+	}
-+
-+	switch (ev) {
-+	case MT76_STA_EVENT_ASSOC:
-+		if (ieee80211_vif_is_mld(vif)) {
-+			struct mt792x_sta *msta =
-+				(struct mt792x_sta *)sta->drv_priv;
-+
-+			link_sta = mt792x_sta_to_link_sta(vif, sta,
-+							  msta->deflink_id);
-+		}
-+		mt7925_mac_link_sta_assoc(mdev, vif, link_sta);
-+		break;
-+	case MT76_STA_EVENT_AUTHORIZE:
-+		if (vif->type == NL80211_IFTYPE_NAN_DATA) {
-+			int ret;
-+
-+			mt792x_mutex_acquire(dev);
-+			ret = mt792x_nan_map_sta_rec(mdev, vif, sta);
-+			mt792x_mutex_release(dev);
-+
-+			return ret;
-+		}
-+
-+		if (ieee80211_vif_is_mld(vif) &&
-+		    vif->type == NL80211_IFTYPE_STATION && !sta->tdls)
-+			mt7925_mac_set_links(mdev, vif, sta);
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(mt7925_mac_sta_event);
-+
- void mt7925_mac_sta_remove(struct mt76_dev *mdev, struct ieee80211_vif *vif,
- 			   struct ieee80211_sta *sta)
- {
-@@ -2620,8 +2917,8 @@ static void mt7925_mgd_complete_tx(struct ieee80211_hw *hw,
- 
- 	/* Keep the join ROC until the station is authorized, so that it
- 	 * covers the 4-way handshake. mt7925_mac_sta_event() releases it.
--	 * On MLD, the active ROC is the MLO ROC, which must be released
--	 * before the link activation work sets its own.
-+	 * On MLD it is released here, mt7925_mac_set_links() requests the
-+	 * MLO ROC at authorization.
- 	 */
- 	if (vif->type == NL80211_IFTYPE_STATION && !ieee80211_vif_is_mld(vif) &&
- 	    info->success &&
-@@ -2673,6 +2970,8 @@ static void mt7925_vif_cfg_changed(struct ieee80211_hw *hw,
- 	if (changed & BSS_CHANGED_ARP_FILTER) {
- 		for_each_set_bit(i, &valid, IEEE80211_MLD_MAX_NUM_LINKS) {
- 			bss_conf = mt792x_vif_to_bss_conf(vif, i);
-+			if (!bss_conf)
-+				continue;
- 			mt7925_mcu_update_arp_filter(&dev->mt76, bss_conf);
- 		}
- 	}
-@@ -2688,6 +2987,8 @@ static void mt7925_vif_cfg_changed(struct ieee80211_hw *hw,
- 			} else if (mvif->mlo_pm_state == MT792x_MLO_CHANGED_PS) {
- 				for_each_set_bit(i, &valid, IEEE80211_MLD_MAX_NUM_LINKS) {
- 					bss_conf = mt792x_vif_to_bss_conf(vif, i);
-+					if (!bss_conf)
-+						continue;
- 					mt7925_mcu_uni_bss_ps(dev, bss_conf);
- 				}
- 			}
-@@ -2788,12 +3089,11 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 	struct mt792x_bss_conf *mconfs[IEEE80211_MLD_MAX_NUM_LINKS] = {}, *mconf;
- 	struct mt792x_link_sta *mlinks[IEEE80211_MLD_MAX_NUM_LINKS] = {}, *mlink;
- 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
--	unsigned long add = new_links & ~old_links;
--	unsigned long rem = old_links & ~new_links;
-+	unsigned long rem = new_links ? 0 : mvif->valid_links;
-+	unsigned long add = new_links & ~mvif->valid_links;
-+	unsigned long keep = mvif->valid_links & ~rem;
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
--	struct mt792x_phy *phy = mt792x_hw_phy(hw);
- 	unsigned long added = 0, used_idx = 0;
--	unsigned long keep = old_links & ~rem;
- 	struct ieee80211_bss_conf *link_conf;
- 	unsigned int link_id;
- 	bool share_omac;
-@@ -2803,6 +3103,15 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 	if (old_links == new_links)
- 		return 0;
- 
-+	/* Only links that are not set up yet are added. The links stay,
-+	 * active or not, until the teardown, which removes all of them as
-+	 * mac80211 only passes the active ones.
-+	 *
-+	 * TODO: ML reconfiguration
-+	 */
-+	if (!add && new_links)
-+		return 0;
-+
- 	mt792x_mutex_acquire(dev);
- 
- 	for_each_set_bit(link_id, &rem, IEEE80211_MLD_MAX_NUM_LINKS) {
-@@ -2812,7 +3121,11 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 		if (!mconf || !mlink)
- 			continue;
- 
--		mt7925_vif_link_remove(dev, mvif, link_id, old[link_id], mconf,
-+		/* A link removed earlier by ML reconfiguration was kept set
-+		 * up and has no conf in old[] anymore; use the vif conf.
-+		 */
-+		mt7925_vif_link_remove(dev, mvif, link_id,
-+				       old[link_id] ?: &vif->bss_conf, mconf,
- 				       mlink, mconf != &mvif->bss_conf);
- 	}
- 
-@@ -2852,7 +3165,7 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 			used_idx |= BIT(mconf->mt76.link_idx);
- 	}
- 
--	share_omac = !mt7925_mlo_is_3_links_hybrid(phy, new_links);
-+	share_omac = !mt7925_mlo_is_3_links_hybrid(&dev->phy, keep | add);
- 	for_each_set_bit(link_id, &add, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		mconf = mconfs[link_id];
- 		mlink = mlinks[link_id];
-@@ -2870,17 +3183,9 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 			goto free;
- 
- 		added |= BIT(link_id);
--
--		if (mconf != &mvif->bss_conf &&
--		    vif->type == NL80211_IFTYPE_STATION) {
--			err = mt7925_set_mlo_roc(phy, &mvif->bss_conf,
--						 vif->active_links);
--			if (err < 0)
--				goto free;
--		}
- 	}
- 
--	mvif->valid_links = new_links;
-+	mvif->valid_links = keep | add;
- 
- 	/* The normal MLO to legacy switch is handled on the sta_remove path,
- 	 * which deactivates the DEV and restores the legacy WMM index; the
-@@ -2919,91 +3224,18 @@ mt7925_change_vif_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 	return err;
++	mt7925_abort_roc(mvif->phy, mconf);
  }
  
--struct mt7925_key_iter_data {
--	struct ieee80211_sta *sta;
--	struct mt792x_link_sta *mlink;
--	unsigned int link_id;
--	int err;
--};
--
--static void
--mt7925_sta_key_iter(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
--		    struct ieee80211_sta *sta, struct ieee80211_key_conf *key,
--		    void *data)
--{
--	struct mt7925_key_iter_data *it = data;
--
--	if (it->err || sta != it->sta || key->link_id >= 0)
--		return;
--
--	it->err = mt7925_set_link_key(hw, SET_KEY, vif, sta, key, it->link_id,
--				      it->mlink);
--}
--
--static void
--mt7925_mac_sta_links_set_keys(struct ieee80211_hw *hw,
--			      struct ieee80211_vif *vif,
--			      struct ieee80211_sta *sta, unsigned long links)
--{
--	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
--	struct mt7925_key_iter_data it = {
--		.sta = sta,
--	};
--	unsigned int link_id;
--
--	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
--		it.link_id = link_id;
--		it.mlink = mt792x_sta_to_link(msta, link_id);
--		ieee80211_iter_keys(hw, vif, mt7925_sta_key_iter, &it);
--		if (it.err) {
--			dev_err(mt792x_hw_dev(hw)->mt76.dev,
--				"failed to set station keys on link %u: %d\n",
--				link_id, it.err);
--			return;
--		}
--	}
--}
--
- static int
- mt7925_change_sta_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 			struct ieee80211_sta *sta, u16 old_links, u16 new_links)
- {
--	unsigned long add = new_links & ~old_links;
--	unsigned long rem = old_links & ~new_links;
--	struct mt792x_dev *dev = mt792x_hw_dev(hw);
--	int err = 0;
--
--	if (old_links == new_links)
--		return 0;
--
--	mt792x_mutex_acquire(dev);
--
--	err = mt7925_mac_sta_remove_links(dev, vif, sta, rem);
--	if (err < 0)
--		goto out;
--
--	err = mt7925_mac_sta_add_links(dev, vif, sta, add);
--	if (err < 0)
--		goto out;
--
--	mt7925_mac_sta_links_set_keys(hw, vif, sta, add);
--
--out:
--	mt792x_mutex_release(dev);
--
--	return err;
--}
--
--static bool
--mt7925_can_activate_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
--			  u16 active_links)
--{
--	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
--
--	if (!ieee80211_vif_is_mld(vif) || !vif->cfg.assoc)
--		return true;
--
--	return active_links & BIT(mvif->deflink_id);
-+	/* No-op: links are set up in one shot by mt7925_mac_set_links() at
-+	 * AUTHORIZE and torn down by mt7925_mac_sta_remove() on the sta_state
-+	 * path. Links are not added or removed dynamically here. mac80211
-+	 * requires the hook to be present.
-+	 *
-+	 * TODO: ML reconfiguration
-+	 */
-+	return 0;
- }
- 
- static int mt7925_assign_vif_chanctx(struct ieee80211_hw *hw,
-@@ -3013,19 +3245,12 @@ static int mt7925_assign_vif_chanctx(struct ieee80211_hw *hw,
- {
- 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
--	struct ieee80211_bss_conf *pri_link_conf;
- 	struct mt792x_bss_conf *mconf;
- 
- 	mt792x_mutex_acquire(dev);
- 
- 	if (ieee80211_vif_is_mld(vif)) {
- 		mconf = mt792x_vif_to_link(mvif, link_conf->link_id);
--		pri_link_conf = mt792x_vif_to_bss_conf(vif, mvif->deflink_id);
--
--		if (vif->type == NL80211_IFTYPE_STATION &&
--		    mconf == &mvif->bss_conf)
--			mt7925_mcu_add_bss_info(&dev->phy, NULL, pri_link_conf,
--						NULL, true);
- 	} else {
- 		mconf = &mvif->bss_conf;
- 
-@@ -3063,16 +3288,10 @@ static void mt7925_unassign_vif_chanctx(struct ieee80211_hw *hw,
- 
- 	mt792x_mutex_acquire(dev);
- 
--	if (ieee80211_vif_is_mld(vif)) {
-+	if (ieee80211_vif_is_mld(vif))
- 		mconf = mt792x_vif_to_link(mvif, link_conf->link_id);
--
--		if (vif->type == NL80211_IFTYPE_STATION &&
--		    mconf == &mvif->bss_conf)
--			mt7925_mcu_add_bss_info(&dev->phy, NULL, link_conf,
--						NULL, false);
--	} else {
-+	else
- 		mconf = &mvif->bss_conf;
--	}
- 
- 	mconf->mt76.ctx = NULL;
- 	mt792x_mutex_release(dev);
-@@ -3423,7 +3642,6 @@ const struct ieee80211_ops mt7925_ops = {
- 	.mgd_complete_tx = mt7925_mgd_complete_tx,
- 	.vif_cfg_changed = mt7925_vif_cfg_changed,
- 	.link_info_changed = mt7925_link_info_changed,
--	.can_activate_links = mt7925_can_activate_links,
- 	.change_vif_links = mt7925_change_vif_links,
- 	.change_sta_links = mt7925_change_sta_links,
- 	.rfkill_poll = mt7925_rfkill_poll,
+ static void mt7925_vif_cfg_changed(struct ieee80211_hw *hw,
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index 855328da6c45..9e5106f17f1b 100644
+index 2d8768f48e37..5e5a97551061 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -2764,8 +2764,6 @@ mt7925_mcu_sta_mld_tlv(struct sk_buff *skb,
- 	mld->link[cnt].wlan_id = cpu_to_le16(pri_mlink->wcid.idx);
- 	mld->link[cnt++].bss_idx = mconf->mt76.idx;
+@@ -473,16 +473,30 @@ mt7925_mcu_connection_loss_event(struct mt792x_dev *dev, struct sk_buff *skb)
+ static void
+ mt7925_mcu_roc_iter(void *priv, u8 *mac, struct ieee80211_vif *vif)
+ {
+-	struct mt76_vif_link *mvif = (struct mt76_vif_link *)vif->drv_priv;
++	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
+ 	struct mt7925_roc_grant_tlv *grant = priv;
++	struct mt792x_bss_conf *mconf;
++	unsigned long valid_links;
++	unsigned int link_id;
  
--	/* mt7925_mac_sta_deflink_move() prefers the secondary link */
--	msta->seclink_id = IEEE80211_LINK_UNSPECIFIED;
- 	for_each_set_bit(link_id, &valid, IEEE80211_MLD_MAX_NUM_LINKS) {
- 		struct mt792x_link_sta *mlink_i;
+-	if (ieee80211_vif_is_mld(vif) && vif->type == NL80211_IFTYPE_STATION)
++	/* MLD STA: update band_idx of the granted link */
++	if (ieee80211_vif_is_mld(vif) && vif->type == NL80211_IFTYPE_STATION) {
++		valid_links = READ_ONCE(mvif->valid_links);
++		for_each_set_bit(link_id, &valid_links, IEEE80211_MLD_MAX_NUM_LINKS) {
++			/* RCU iterator, no mutex held */
++			mconf = rcu_dereference(mvif->link_conf[link_id]);
++			if (mconf && mconf->mt76.idx == grant->bss_idx) {
++				mconf->mt76.band_idx = grant->dbdcband;
++				break;
++			}
++		}
+ 		return;
++	}
  
-@@ -2783,10 +2781,8 @@ mt7925_mcu_sta_mld_tlv(struct sk_buff *skb,
- 		if (!mconf)
- 			continue;
+-	if (mvif->idx != grant->bss_idx)
++	if (mvif->bss_conf.mt76.idx != grant->bss_idx)
+ 		return;
  
--		if (cnt == 1) {
-+		if (cnt == 1)
- 			mld->secondary_id = cpu_to_le16(mlink_i->wcid.idx);
--			msta->seclink_id = link_id;
--		}
+-	mvif->band_idx = grant->dbdcband;
++	mvif->bss_conf.mt76.band_idx = grant->dbdcband;
+ }
  
- 		mld->link[cnt].wlan_id = cpu_to_le16(mlink_i->wcid.idx);
- 		mld->link[cnt++].bss_idx = mconf->mt76.idx;
-@@ -2861,17 +2857,9 @@ mt7925_mcu_sta_cmd(struct mt76_phy *phy,
+ static void mt7925_mcu_roc_handle_grant(struct mt792x_dev *dev,
+@@ -510,10 +524,12 @@ static void mt7925_mcu_roc_handle_grant(struct mt792x_dev *dev,
+ 	if (grant->reqtype == MT7925_ROC_REQ_ROC)
+ 		ieee80211_ready_on_channel(hw);
+ 	else if (grant->reqtype == MT7925_ROC_REQ_JOIN ||
+-		 grant->reqtype == MT7925_ROC_REQ_GO_START_BSS)
++		 grant->reqtype == MT7925_ROC_REQ_GO_START_BSS ||
++		 dev->phy.roc_is_mlo)
++		/* MLO grants also carry the primary link band */
+ 		ieee80211_iterate_active_interfaces_atomic(hw,
+-						IEEE80211_IFACE_ITER_RESUME_ALL,
+-						mt7925_mcu_roc_iter, grant);
++					   IEEE80211_IFACE_ITER_RESUME_ALL,
++					   mt7925_mcu_roc_iter, grant);
+ 	dev->phy.roc_grant = true;
+ 	wake_up(&dev->phy.roc_wait);
+ }
+@@ -580,9 +596,26 @@ mt7925_mcu_uni_roc_event(struct mt792x_dev *dev, struct sk_buff *skb)
+ 
+ 			mt7925_mcu_roc_handle_grant(dev, tlv);
+ 			break;
+-		case UNI_EVENT_ROC_GRANT_SUB_LINK:
++		case UNI_EVENT_ROC_GRANT_SUB_LINK: {
++			struct mt7925_roc_grant_tlv *grant =
++				(struct mt7925_roc_grant_tlv *)tlv;
++
++			if (le16_to_cpu(tlv->len) <
++			    sizeof(struct mt7925_roc_grant_tlv))
++				break;
++
++			/* drop a grant of a request that is no longer pending */
++			if (grant->tokenid != dev->phy.roc_token_id ||
++			    !test_bit(MT76_STATE_ROC, &dev->phy.mt76->state))
++				break;
++
++			/* per-link grant: only update the link band */
++			ieee80211_iterate_active_interfaces_atomic(dev->mt76.hw,
++								   IEEE80211_IFACE_ITER_RESUME_ALL,
++								   mt7925_mcu_roc_iter, tlv);
+ 			break;
+ 		}
++		}
+ 	}
+ }
+ 
+@@ -1832,52 +1865,70 @@ int mt7925_mcu_add_key(struct mt76_dev *dev, struct ieee80211_vif *vif,
+ int mt7925_mcu_set_mlo_roc(struct mt792x_phy *phy, struct mt792x_bss_conf *mconf,
+ 			   u16 sel_links, int duration, u8 token_id)
+ {
+-	struct mt792x_vif *mvif = mconf->vif;
+-	struct ieee80211_vif *vif = container_of((void *)mvif,
+-						 struct ieee80211_vif, drv_priv);
+-	struct ieee80211_bss_conf *link_conf;
+-	struct ieee80211_channel *chan;
+-	const u8 ch_band[] = {
+-		[NL80211_BAND_2GHZ] = 1,
+-		[NL80211_BAND_5GHZ] = 2,
+-		[NL80211_BAND_6GHZ] = 3,
+-	};
+-	enum mt7925_roc_req type;
+-	int center_ch, i = 0;
+-	bool is_AG_band = false;
+-	struct {
+-		u8 id;
+-		u8 bss_idx;
+-		u16 tag;
+-		struct mt792x_bss_conf *mconf;
+-		struct ieee80211_channel *chan;
+-	} links[2];
+-
+ 	struct {
+ 		struct {
+ 			u8 rsv[4];
+ 		} __packed hdr;
+-		struct roc_acquire_tlv roc[2];
++		struct roc_acquire_tlv roc[3];
+ 	} __packed req = {
+ 			.roc[0].tag = cpu_to_le16(UNI_ROC_NUM),
+ 			.roc[0].len = cpu_to_le16(sizeof(struct roc_acquire_tlv)),
+ 			.roc[1].tag = cpu_to_le16(UNI_ROC_NUM),
+-			.roc[1].len = cpu_to_le16(sizeof(struct roc_acquire_tlv))
++			.roc[1].len = cpu_to_le16(sizeof(struct roc_acquire_tlv)),
++			.roc[2].tag = cpu_to_le16(UNI_ROC_NUM),
++			.roc[2].len = cpu_to_le16(sizeof(struct roc_acquire_tlv))
+ 	};
+-
++	struct {
++		u8 id;
++		u8 bss_idx;
++		u16 tag;
++		struct mt792x_bss_conf *mconf;
++		struct ieee80211_channel *chan;
++		struct cfg80211_chan_def *chandef;
++	} links[3];
++	struct ieee80211_vif *vif = container_of((void *)mconf->vif,
++						 struct ieee80211_vif, drv_priv);
+ 	struct wiphy *wiphy = phy->mt76->hw->wiphy;
+-
+-	if (!mconf || hweight16(vif->valid_links) < 2 ||
+-	    hweight16(sel_links) != 2)
++	struct ieee80211_bss_conf *link_conf;
++	struct mt792x_vif *mvif = mconf->vif;
++	struct ieee80211_channel *chan;
++	enum mt7925_roc_req type;
++	bool is_AG_band = false;
++	const u8 ch_band[] = {
++		[NL80211_BAND_2GHZ] = 1,
++		[NL80211_BAND_5GHZ] = 2,
++		[NL80211_BAND_6GHZ] = 3,
++	};
++	int center_ch, i = 0;
++	u8 nlinks, max_links;
++	u16 rem_links;
++
++	/* 2-link MLSR/EMLSR always; 3-link HYBRID only if the chip supports it */
++	max_links = MT7925_MLO_MAX_LINKS;
++	if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_HYBRID_EN))
++		max_links = MT7925_MLO_MAX_HYBRID_LINKS;
++	nlinks = hweight16(sel_links);
++	if (!mconf || hweight16(vif->valid_links) < 2)
+ 		return -EPERM;
++	if (nlinks < 2)
++		return -EINVAL;
++
++	nlinks = min_t(u8, nlinks, max_links);
+ 
+-	for (i = 0; i < ARRAY_SIZE(links); i++) {
+-		links[i].id = i ? __ffs(~BIT(mconf->link_id) & sel_links) :
+-				 mconf->link_id;
++	/* primary link first, then the remaining links one by one */
++	rem_links = sel_links & ~BIT(mconf->link_id);
++	for (i = 0; i < nlinks; i++) {
++		if (i == 0) {
++			links[i].id = mconf->link_id;
++		} else {
++			links[i].id = __ffs(rem_links);
++			rem_links &= ~BIT(links[i].id);
++		}
+ 		link_conf = mt792x_vif_to_bss_conf(vif, links[i].id);
+ 		if (WARN_ON_ONCE(!link_conf))
+ 			return -EPERM;
+ 
++		links[i].chandef = &link_conf->chanreq.oper;
+ 		links[i].chan = link_conf->chanreq.oper.chan;
+ 		if (WARN_ON_ONCE(!links[i].chan))
+ 			return -EPERM;
+@@ -1890,18 +1941,37 @@ int mt7925_mcu_set_mlo_roc(struct mt792x_phy *phy, struct mt792x_bss_conf *mconf
  	}
  
- 	if (!info->enable) {
--		struct mt792x_sta *msta;
--
--		msta = (struct mt792x_sta *)info->link_sta->sta->drv_priv;
- 		mt7925_mcu_sta_remove_tlv(skb);
--
--		/* One MLD record serves all links of the station, and the
--		 * caller drops the removed link from valid_links first.
--		 */
--		if (!msta->valid_links)
--			mt76_connac_mcu_add_tlv(skb, STA_REC_MLD_OFF,
--						sizeof(struct tlv));
-+		mt76_connac_mcu_add_tlv(skb, STA_REC_MLD_OFF,
-+					sizeof(struct tlv));
- 	} else {
- 		if (!info->link_sta)
- 			mlink = &mvif->sta.deflink;
+ 	if (!(wiphy->iftype_ext_capab[0].mld_capa_and_ops &
+-	      IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS))
+-		type = is_AG_band ? MT7925_ROC_REQ_MLSR_AG :
+-				    MT7925_ROC_REQ_MLSR_AA;
+-	else
++	      IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS)) {
++		/* Three links use HYBRID. Otherwise use MLSR, since EMLSR_JOIN
++		 * does not place two same-band links on separate DBDC bands.
++		 */
++		if (mt7925_mlo_is_3_links_hybrid(phy, sel_links))
++			type = MT7925_ROC_REQ_HYBRID;
++		else
++			type = is_AG_band ? MT7925_ROC_REQ_MLSR_AG :
++					    MT7925_ROC_REQ_MLSR_AA;
++	} else {
+ 		type = MT7925_ROC_REQ_JOIN;
++	}
++
++	for (i = 0; i < nlinks; i++) {
++		struct cfg80211_chan_def *chandef = links[i].chandef;
++		u8 center_ch2 = 0;
++		u8 bw;
+ 
+-	for (i = 0; i < ARRAY_SIZE(links) && i < hweight16(vif->active_links); i++) {
+ 		if (WARN_ON_ONCE(!links[i].mconf || !links[i].chan))
+ 			continue;
+ 
+ 		chan = links[i].chan;
+-		center_ch = ieee80211_frequency_to_channel(chan->center_freq);
++		/* use the actual operating bandwidth / center, not a fixed
++		 * 20 MHz assumption
++		 */
++		bw = mt792x_chandef_to_cw(chandef);
++		center_ch = ieee80211_frequency_to_channel(chandef->center_freq1);
++		if (chandef->center_freq2)
++			center_ch2 =
++				ieee80211_frequency_to_channel(chandef->center_freq2);
++
+ 		req.roc[i].len = cpu_to_le16(sizeof(struct roc_acquire_tlv));
+ 		req.roc[i].tag = cpu_to_le16(links[i].tag);
+ 		req.roc[i].tokenid = token_id;
+@@ -1909,28 +1979,39 @@ int mt7925_mcu_set_mlo_roc(struct mt792x_phy *phy, struct mt792x_bss_conf *mconf
+ 		req.roc[i].maxinterval = cpu_to_le32(duration);
+ 		req.roc[i].bss_idx = links[i].mconf->mt76.idx;
+ 		req.roc[i].control_channel = chan->hw_value;
+-		req.roc[i].bw = CMD_CBW_20MHZ;
+-		req.roc[i].bw_from_ap = CMD_CBW_20MHZ;
++		req.roc[i].bw = bw;
++		req.roc[i].bw_from_ap = bw;
+ 		req.roc[i].center_chan = center_ch;
+ 		req.roc[i].center_chan_from_ap = center_ch;
+-		req.roc[i].center_chan2 = 0;
+-		req.roc[i].center_chan2_from_ap = 0;
++		req.roc[i].center_chan2 = center_ch2;
++		req.roc[i].center_chan2_from_ap = center_ch2;
+ 
+ 		/* STR enables DBDC on all bands; otherwise let firmware pick */
+ 		req.roc[i].dbdcband = type == MT7925_ROC_REQ_JOIN ?
+ 				      MT792x_BAND_ALL :
+ 				      MT792x_BAND_AUTO;
+ 
+-		if (chan->hw_value < center_ch)
+-			req.roc[i].sco = IEEE80211_HT_PARAM_CHA_SEC_ABOVE;
+-		else if (chan->hw_value > center_ch)
+-			req.roc[i].sco = IEEE80211_HT_PARAM_CHA_SEC_BELOW;
++		if (nl80211_chan_width_to_mhz(chandef->width) >= 40) {
++			int pri40_freq;
++
++			pri40_freq = cfg80211_chandef_primary(chandef,
++							      NL80211_CHAN_WIDTH_40,
++							      NULL);
++			if (pri40_freq > 0)
++				req.roc[i].sco = chan->center_freq < pri40_freq ?
++						 IEEE80211_HT_PARAM_CHA_SEC_ABOVE :
++						 IEEE80211_HT_PARAM_CHA_SEC_BELOW;
++		}
+ 
+ 		req.roc[i].band = ch_band[chan->band];
++
++		/* mark as a multi-link channel request */
++		req.roc[i].extra_info = BIT(MT7925_ROC_EXTRA_INFO_MULTI_LINK);
+ 	}
+ 
+ 	return mt76_mcu_send_msg(&mvif->phy->dev->mt76, MCU_UNI_CMD(ROC),
+-				 &req, sizeof(req), true);
++				 &req, sizeof(req.hdr) + nlinks * sizeof(req.roc[0]),
++				 true);
+ }
+ 
+ /* CNM uses bw / center_chan to pick the band and to decide whether a request
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+index d2d7528065f8..cda3cee843be 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+@@ -679,7 +679,9 @@ struct roc_acquire_tlv {
+ 	u8 reqtype;
+ 	__le32 maxinterval;
+ 	u8 dbdcband;
+-	u8 rsv[3];
++	u8 func_mask;
++	u8 extra_info;
++	u8 rsv[1];
+ } __packed;
+ 
+ enum ENUM_CMD_TEST_CTRL_ACT {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+index 9bc9eb7c284f..f22358ba1ac7 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+@@ -71,6 +71,8 @@ enum mt7925_roc_req {
+ 	MT7925_ROC_REQ_DFS_CAC = 4,
+ 	MT7925_ROC_REQ_MLSR_AG = 10,
+ 	MT7925_ROC_REQ_MLSR_AA,
++	MT7925_ROC_REQ_HYBRID = 12,	/* CH_REQ_TYPE_HYBRID_MLO_MLSR_JOIN, 3-link */
++	MT7925_ROC_REQ_EMLSR = 13,	/* CH_REQ_TYPE_MLO_EMLSR_JOIN, needs FW support */
+ 	MT7925_ROC_REQ_NUM
+ };
+ 
+@@ -78,6 +80,15 @@ enum mt7925_roc_req {
+ #define MT7925_P2P_CHNL_HOLD_TIME_MS		3000
+ #define MT7925_P2P_GC_JOIN_CH_REQ_INTERVAL_MS	4000
+ 
++/* MLO links of a station: 2 for MLSR/EMLSR, 3 for hybrid */
++#define MT7925_MLO_MAX_LINKS		2
++#define MT7925_MLO_MAX_HYBRID_LINKS	3
++
++/* roc_acquire_tlv extra_info bits */
++enum {
++	MT7925_ROC_EXTRA_INFO_MULTI_LINK,	/* BIT(0): MLO channel request */
++	MT7925_ROC_EXTRA_INFO_EMLSR,		/* BIT(1): unused by FW, kept for parity */
++};
+ enum {
+ 	UNI_EVENT_ROC_GRANT = 0,
+ 	UNI_EVENT_ROC_GRANT_SUB_LINK = 4,
+@@ -286,6 +297,14 @@ static inline u8 mt7927_band_idx(enum nl80211_band band)
+ 	}
+ }
+ 
++/* Three or more links run as hybrid MLO, one link per band */
++static inline bool
++mt7925_mlo_is_3_links_hybrid(struct mt792x_phy *phy, u16 links)
++{
++	return (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_HYBRID_EN)) &&
++	       hweight16(links) >= 3;
++}
++
+ extern const struct ieee80211_ops mt7925_ops;
+ 
+ int __mt7925_start(struct mt792x_phy *phy);
 diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 0fbcd407645e..08735671cb09 100644
+index ca27cd201607..c19ecfdc0edf 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt792x.h
 +++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -185,7 +185,6 @@ struct mt792x_sta {
+@@ -292,6 +292,7 @@ struct mt792x_vif {
  
+ 	struct mt792x_phy *phy;
+ 	bool roc_join_held; /* join ROC kept until the STA is authorized */
++	u8 roc_token; /* token of the last ROC this vif requested */
+ 	bool gtk_rekey_offload;
  	u16 valid_links;
  	u8 deflink_id;
--	u8 seclink_id;
- 	bool deflink_idx_kept;
- 	bool decap_offload; /* remembered, applied to links added later */
+@@ -357,6 +358,7 @@ struct mt792x_phy {
+ 	bool roc_grant;
+ 	bool roc_notify; /* mac80211 expects the expiry of this ROC */
+ 	u8 roc_bss_idx;
++	bool roc_is_mlo;
+ };
  
-@@ -295,6 +294,7 @@ struct mt792x_vif {
- 	bool roc_join_held; /* join ROC kept until the STA is authorized */
- 	u8 roc_token; /* token of the last ROC this vif requested */
- 	bool gtk_rekey_offload;
-+	/* Links set up in the driver and firmware, active or not */
- 	u16 valid_links;
- 	/* Links the firmware reports active, U16_MAX before the first report */
- 	u16 fw_active_links;
+ struct mt792x_irq_map {
 -- 
 2.45.2
 
