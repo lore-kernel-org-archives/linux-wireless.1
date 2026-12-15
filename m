@@ -1,111 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318992;
-	b=iEDQyoBCSb/q6w4vJo4S46rntnUzRRDDqzhny/f9Q/GMivTv1DW/ei2kn4rltroAz9Iu
-	 n4RwomgENuSzO8N0uHZ5mUw66tuUn08bHAxPO7uViZxd4Xf5sF8ETRUyaEsekQZhxmkHN
-	 8OgW1ptEdzQxEQG18UmtqX6mKM/LqurHKIPMdVnJBLZGvGv2Br+zD/v0jZKMRcT6De/ap
-	 oQyBHRyg6S1d9OlIB1l1fKnZvjJwbD8JK3eG6R3RKtPSBeXvRNJJeqeXYlNPn+OdmZNdj
-	 CyI3bLKeLdiezaStOGS4Fl8vvxUmJrPUDjDvEk9yBtziJhzacWapMA08znX4aHfNZTA==
+	t=1797319710;
+	b=DxZuJD5JlTqE/A+nGC33PBxpf7Fp1n+pVcdNEncf6tCj7Zie6HWWanVSntoJyUfs5Vtm
+	 scpCKqPc2m5WPjVHBsr8YLOkZq7vIM8lQADSP50KSw+/gnoEi20+OeqdSp0qgPZzCaHba
+	 Hqnmli0vtUXtdxsLAtlND9pCFaZkXBCbaScG2OqllGUeAd5fce+8ASa/wxgorZ4nVlSZn
+	 ejU+FxRLeBiYwAIp7tZ8Fm79ujTaqR2JkMVU0DtHVBzkfyplwdI57JKrIeeuAZF2pOSyT
+	 YZp/bGQMgSxOdoXqR/rsftdRQDgsr66m8ui3RQvCBV0Q9fDHv9gnu57iA92NXpv7mtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318992;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=ZasjPHNXuTAxk8SIlt2cV0rgyq4xGA2aneeuHVT7Sqk=;
-	b=W/yEsYNQMfk19FRZBJntAOxf7PB/W9XGAmQ+bz4J+A7Vw0zAe23T5AzH9Ldn3pocUyNS
-	 +ZUIUsbPyHUcbEXaanOcVG/4pBrE72zxsRjCzFM5AJsFO3K6pKQvFiRVckGcPcHP6vkJR
-	 DceuAIl44umvi1FeJ+/c6HPDwLdk/1SeX+9w64n8x/nz7otE6i6jFRQgmSGsi6YSqoAe8
-	 qZMiMFfm3YJGJFivR7Gcu3ks3X2lRdTYSATQhrOgSUbJ2sGCMsg2ivQbunLePYOB7O1Z5
-	 Plv1hJCBIrlBm+qfdqMtWprEXzBwn4Wxxlfuse+IcYkG3k+GlvH4aCc+d5map9C1WiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319710;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=UqlcxnMcR8dpQqcpMrN6PFCLIAZ9gCpe/OfZI7C9WDg=;
+	b=TUUhADNrhwS78X+9zUiejvHp5I0Z6S/4Mu/FDVdC8WvpbZaAbfAIpNP4Kj00xWZ2Rz7j
+	 dx/TncSK9+4fqZIDH3XWaxvJ4J3HBjfUjPk/u4Enegnstjmpp3sGVAtHKEgg11bK2JXJW
+	 gR7W0AR5Q5W6gqphsPuX6UCjNEdlug3149vtwYachSNHNC3BOd1BWbJ1wp2H+Q6AEDT93
+	 ZobTurs7nkOc5UmWrOhVlOXPM9LlAS8Ufjj6rYcFm2mO8OynAZmsGP8aKeOeEyXS3H1Nz
+	 F89O5lcMR6jrZa/dW1IftNvAx8JQXwubsMtptLCJZXoGbFgmmYODuyuyqQgQtlldhcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pTOkWwcC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BVMy1tP4;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=UJO5kM6x;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCBF4606A336
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 07:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCBF4606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1877C606A31D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 07:28:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1877C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pTOkWwcC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BVMy1tP4
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3GYoo1867659
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 07:16:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ZasjPHNXuTAxk8SIlt2cV0rgyq4xGA2aneeuHVT7Sqk=; b=pTOkWwcCdJRMNIp/
-	zjp7yySR5VwPwnc9ALqWIVikh4J4cQD6QdYm2ZYBnlsxYwOHNjueQbDorgfT8Y+g
-	NNibnInKCZRX1r2QvBoZWq45k1JkV8lMe8ybRLrNkzltl93k8VumOA274Ds6JsmW
-	rt1as+vA2lmzbNSbCkWDGnMKHHLkt+f5OKnW+O7WkodBiJFroiWiBOlNM9nKgfR0
-	2C8JwBFjChA7riTCm1sOmOxXRT2tDkQmn3lGS+TaOKV17YUQZEqCqHqT6ie7keOV
-	w6cgdakQq7K9hAX0pA1ogMjWvD/4wAkd2gqo6HT94FC+cK/+itkRCSylELN2+LKJ
-	egYP8A==
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcme2k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 07:16:30 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb45b4ed6bso474789a12.3
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 23:16:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797318990; x=1797923790; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZasjPHNXuTAxk8SIlt2cV0rgyq4xGA2aneeuHVT7Sqk=;
-        b=BVMy1tP4qKMWk8rlHVqr8RM6+FwMxVyLYg1aJyCt33GL5pa1GIegxL18/cMR9Dr7zu
-         vggIMeukojCuE837pGs6KRAvAk6kJZFyMXRmMFHyG+PqQWURydlHyf1nbpkrps36b+kb
-         zZfp56a7SGKwSTL8NIM0ZD1eQG2oB2yYKdZ9XqAiJHidCDizefQqOhcZQd9STKdtRlRi
-         kfvBuElqLaAf3LmAaNC2MlCfjhKD4iMcNJKrQkZAafyHAXbESnWQK/aqVwdcBabBiO4v
-         TNUSWaAyTQjl9niiGBMf4C+8oFsXJdFlH6zvA9TQyQIBwRuGGR/MgkJpjsxoxWRKsm3R
-         6apA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797318990; x=1797923790;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZasjPHNXuTAxk8SIlt2cV0rgyq4xGA2aneeuHVT7Sqk=;
-        b=CZWL8K5aAzhNLoZYEjOcN2BdfhddVDAgf6haERptS16r2keftu+yjqYSobsTbJnLAW
-         zB79P6v5KnKD79jKeSWw/OZwzdYFVgwsXUbCs97PZj2sm0LOmF+eF2apzQoaDuj1mNXf
-         9qVrwDLb8xvdaFSJetCkt+iBWr4S+WVR3JmeV90gAEAmiQYjSD+hOTsrDw8IKsuImMLd
-         Wa+gvbH8hDoqY1lLS2KxZM/uSZhb4b+KW5V08N5pT8S8/i5L8PHoiIIlSjVxbiv5OlUS
-         aJ9X3mk3/Om++EHNrZMMvoiOG12Kw1BMJ+irazotAGWFzdg5bZK1M9FneFy7fSx6melR
-         aB/Q==
-X-Gm-Message-State: AB4q+uEAbWAiG3m8wdmDNYa1yUYivIy1GNBSZlP1Lc1bIJszXwWWy/Wf
-	Bi9WPGc3IDAu/h3Q7YGRdPpCGVoAbocmFXB4W05gpiAuEpPsFGh20++6uOZkYCAnMoh+gmzdpEF
-	o1ewxipdHoJ4q3KVU1IS1airr0X+B2CCpIcnJcr63Lxtz62ZP27DRO5OO1NVRxXSPDT9qWpNrEs
-	ywrA==
-X-Gm-Gg: AZFdTZdjMZLVGu6Z8qjXZw7rpXnic8/jeuuYCQaInYJcqhJjKK8+VbiSJtuzUfq8rxs
-	Ah4H2jqgrmbworyxmPRiZbJhL15XkUpBEOErqPVBTXJ9fnk+Hx0W45pGqA7hewSkUOYZQdI3B5j
-	F62EyA0PuI9Axa6PaENyHoto7lsmWKxElIhoBBjbpV82VtyPNqFaPcTMZV7Kqt3Ihj52R21PmbT
-	4TFTe+/nhKHqoDduLrEaWZe3F8UzFc1q7Z+jTPSCN8KJZKfBjB6DQtH8hUfLHdPRUUQlQ7Ge9Pr
-	PhbBwiHuFcglcmF7wi1ZtjQaOZCUf59mDt5k56sCyaVoHPxm/7qrg4b5k/OQJ/D7MwcidNm8lqZ
-	t94VSm55xW+miXsACkc+7WqVu+QoX4w80txuW/MWD4wtANNDkEFwE2Hv6xVuikYdo/bM/ljcnt5
-	nzo9jonIT43kPmuJY0ure7Eooa3dPQKLoR
-X-Received: by 2002:a05:6a00:4ac4:b0:878:34d7:6a30 with SMTP id d2e1a72fcca58-8e9eb095346mr7895496b3a.36.1797318990167;
-        Mon, 14 Dec 2026 23:16:30 -0800 (PST)
-X-Received: by 2002:a05:6a00:4ac4:b0:878:34d7:6a30 with SMTP id d2e1a72fcca58-8e9eb095346mr7895476b3a.36.1797318989664;
-        Mon, 14 Dec 2026 23:16:29 -0800 (PST)
-Received: from [10.152.202.164] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970363csm1023766b3a.10.2026.12.14.23.16.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 23:16:29 -0800 (PST)
-Message-ID: <93d1f328-6dba-43cc-b420-360f1feb67a2@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 12:46:26 +0530
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=UJO5kM6x
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BF7SOKg83809942, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797319705; bh=UqlcxnMcR8dpQqcpMrN6PFCLIAZ9gCpe/OfZI7C9WDg=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=UJO5kM6xSd5/JCpLHmfFW1NPwJLHXYTd9Hu/FtiIlNZK4WtINwEckjN0Un/qchn6G
+	 eT+++r4F4Po1N8yfesZAehsCSnFW02m5NMpcLWu3AzpwhSf1jVtx/0Nhlk3zZjVffc
+	 fcjkKjrue7PIzMdCGf+iz8fzIdM8T6gx/fDvDo5uXSd0hc1dnbjqSyBRFgExJIe8uw
+	 V7PwzoTUjR7516jNhyxoJiNf/lChDW9Y02wUwkGI4SlDiavb3SKZ1zW8DGNvkTekay
+	 raOdyh6mq0lQR/0ps/SELfU1p4C7jRxMMWcN1UDshw3INrMFcJ919w7sMiqUtQsS3L
+	 7nKYCIKciTEiA==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BF7SOKg83809942
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 15 Dec 2026 15:28:25 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 15:28:24 +0800
+Received: from RTKEXHMBS03.realtek.com.tw (10.21.1.53) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 15:28:24 +0800
+Received: from RTKEXHMBS03.realtek.com.tw ([::1]) by
+ RTKEXHMBS03.realtek.com.tw ([fe80::8451:22aa:4043:1ecd%9]) with mapi id
+ 15.02.2562.058; Tue, 15 Dec 2026 15:28:24 +0800
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
+To: Andrea Pesaresi <andreapesaresi82@gmail.com>, Ping-Ke Shih
+	<pkshih@realtek.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: RE: [PATCH rtw-next] wifi: rtw89: chan: run RF calibration after a
+ channel switch
+Thread-Topic: [PATCH rtw-next] wifi: rtw89: chan: run RF calibration after a
+ channel switch
+Thread-Index: AQHdjChOcNvvtMKs1EmA/62Zry7rmLddsVLA
+Date: Tue, 15 Dec 2026 07:28:24 +0000
+Message-ID: <15ad76c6632e43f79122679f43e6886f@realtek.com>
+References: <20261215000732.2212542-1-andreapesaresi82@gmail.com>
+In-Reply-To: <20261215000732.2212542-1-andreapesaresi82@gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -115,57 +86,61 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next] wifi: ath12k: Avoid direct reference with
- ath12k_ar_to_hw()
-To: Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-        ath12k@lists.infradead.org
-Cc: linux-wireless@vger.kernel.org
-References: <20261212031952.597279-1-karthikeyan.periyasamy@oss.qualcomm.com>
-Content-Language: en-US
-From: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
-In-Reply-To: <20261212031952.597279-1-karthikeyan.periyasamy@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: QaO6r7SGOIanVthNQqkX74pStAJOqxk6
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX/GK0iycD0ej1
- KlP7UxZTJhAwEDsXT/SrZX1/3yJ2pgz0WzMOwJsxNWq40KiWNQIT7GaWPP0h4f+gHKm09lCTxWm
- 75Za0WGPLrEVeg6DoMI56/fT7PmbiqJflstLp7gYGibezqjyq1fSQFDLEXCHtCl1LwM71gEpcrM
- YbNqii3IiHq7agt+hpkjq/CR+FV5CWb+aXLnk3fl1ASuHlOwSWlmcQ5dJ21uiD4ISDs1gMbi95R
- KCwZBHhyqvgPIJUlGUpGC7uM+cgKANmFfnqbHFjAEpwYUWiLWdSacUwB1/Iv9q+Fxvn5aMYIrA4
- H9rngBs5Y77vKf3DKfD2afO+VqTxDk/8BIaMvXAaVpxFtuz0N1i1zjpKkzjGndLUzAsRhMKSauu
- st63xRaoV2UM3cTe/Cjw3T1Ad3ofC9jRSnmexfX6YmDHyHeQqNJ8r12GPo1PlV655y/czm/jOJl
- y+IFcoTihW278wr2R9Q==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b20e94e cx=c_pps
- a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=OZc-PO7mriSotr2SygwA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
- a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-ORIG-GUID: QaO6r7SGOIanVthNQqkX74pStAJOqxk6
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX7B8irQ3tqY1h
- g+wqGQIjR48EggiXZg8mKNAJtmpUuQgOzIFh4tuNYfdhRpcb+/M9y2GoyBahkKJQs3p1z9lz3Gg
- bNlhqqxG3QVHCh0xziq4TdHNYDoMyN4=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150028
 
+Andrea Pesaresi <andreapesaresi82@gmail.com> wrote:
+>=20
+> A station runs the RF calibration of its channel when it associates.
+> When the AP moves the BSS with a channel switch announcement, mac80211
+> reassigns the channel context of the link and rtw89 only sets the new
+> channel, so the link keeps transmitting without a calibration for it.
+>=20
+> With an RTL8852CU following an AP from channel 100 to 36 and back to
+> 100, both at 80 MHz, uplink TCP dropped from 734 to 105 Mbit/s and the
+> AP received HE-MCS 1 instead of HE-MCS 9. It stayed so until the
+> station reassociated. Running the calibration on the same association
+> through the diag_rf debugfs entry brought it back to 634 Mbit/s and
+> HE-MCS 9. A second client on another chipset kept its rate through the
+> same channel switches.
+>=20
+> Run the RF calibration of the link once its channel context is
+> reassigned, as on association.
+>=20
+> With this change the same channel switches leave uplink at 649 Mbit/s
+> (638 before them) with HE-MCS 9, and the RF calibration history shows a
+> new entry for channel 36 and for channel 100.
+>=20
+> Fixes: edba3f107844 ("wifi: rtw89: implement channel switch support")
+> Signed-off-by: Andrea Pesaresi <andreapesaresi82@gmail.com>
+> ---
+>=20
+> Notes:
+>     Tested in station mode with the same change on the out-of-tree
+>     morrownr/rtw89 driver and kernel 7.0, where
+>     rtw89_chanctx_ops_reassign_vif() is the same as in rtw-next. On
+>     rtw-next this patch is build tested only. A channel switch in AP mode
+>     goes through the same function, but I did not test it.
+>=20
+>  drivers/net/wireless/realtek/rtw89/chan.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>=20
+> diff --git a/drivers/net/wireless/realtek/rtw89/chan.c
+> b/drivers/net/wireless/realtek/rtw89/chan.c
+> index 6a4ea1c3f..9338f0598 100644
+> --- a/drivers/net/wireless/realtek/rtw89/chan.c
+> +++ b/drivers/net/wireless/realtek/rtw89/chan.c
+> @@ -3546,5 +3546,7 @@ int rtw89_chanctx_ops_reassign_vif(struct
+> rtw89_dev *rtwdev,
+>=20
+>         _rtw89_chan_update_punctured(rtwdev, rtwvif_link,
+> &new_ctx->def);
+>=20
+> +       rtw89_chip_rfk_channel(rtwdev, rtwvif_link);
+> +
 
+I prefer to invoke rfk from the caller in mac80211.c.
 
-On 12-12-2026 08:49, Karthikeyan Periyasamy wrote:
-> Currently, the ieee80211_hw object (hw) is accessed with multiple direct
-> references from the ath12k radio object (ar). Use the existing
-> ath12k_ar_to_hw() helper to avoid these multiple direct references.
-> 
-> Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-> 
-> Signed-off-by: Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>
-
-Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
+>         return 0;
+>  }
+> --
+> 2.43.0
 
