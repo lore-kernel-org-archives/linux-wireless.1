@@ -1,79 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297074;
-	b=SAKrTXosKnmSUfT2fawNmYqbFqf1GmXurqoPSiB1OMuEY81iHyOhcTWYp+yv4C5gt1F5
-	 aYv9eRy409/qY2KUSwhKoyKedgOXDRFMv9u6bU2loR+i591UNv7QsmQ9FSCl/Tkuv6pSD
-	 4G3xi9y9Alt11ODAV51QYhT8b/7AiM/EN/qvrbowtQ3eAT48V2/upibHoQZ0gyzia1BWm
-	 0ZcdDKWS4OBg72pnrXeupcPjVZDPXdyf4/c2b1Q6SmYTgR0ETnWQDNUGFmhdEEaBFbNE1
-	 OYS5QcR4qS4lm5cfdqO2kAz3HN1rJ38tbqCR8f5cVEqw5QtYhU50qByj2Hq28ADRhvA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297074;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D5LD1vkJir1Tosag36wSrFt0PuicoFbEUAa9wnSPrUE=;
-	b=K2QUubyNUzu6DfhStzFqHVLVpwz5N5hTz6hLqX4b7M2cOPzJPIT5XQpMT1V4jnHb6ufF
-	 +1nWdvIbA/O2d61nxKplDKvSDMIA/1cqEbsQmJqRrZ1wkYIkfV/+XCW3LGl72hM34m22s
-	 8PjQHJr+buhLpSrppykJaIsL9MASSoKfzuOyPVcYHMmBec/0giLxr7LjvKps/VBJ8+E8S
-	 I6kDdiaTFcVaDAwbC+tY7jV2j16ml4TtXWAMZ9WBtz+Kt/+IRi4qRSpSsx5Y2U4ip+dOY
-	 ci5zYJcYfBl9OpnRmYi+fg6gYw8smAdld6UIlGJp0B51jlJuLxXH/jsMjXgkGBV4vOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iD02w5ed;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F93B606A321;
-	Tue, 15 Dec 2026 01:11:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iD02w5ed
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797297074;
-	b=UtHXLZSeDaF7uteSRAXiXuLTdKSIxmRJoOc2VVgoqQ25zdTS5l5Y3u4oozON8x4+JplC
-	 4QRSP6lgYZKSUsW0Ah88FYmsLxp0ju0rQFYwpkRYdcRn/CbZ/HeNPcxa+zRtl2oeswkeb
-	 RFT/XMLWImm2J+toQhCyi+3BehhIIt6mXSiV2aqBVLvz5DtPCv+hi6RLJCk5ozAEzlouQ
-	 5qBP1KHlPPFHh4onPA5vN6Iwt6qMbIGFH7SQfpGmZe5gFcZW0UYg4uEpQ1gDn50du2RTb
-	 zrO040pdEBfM8YEplwr4l8OgCMz/kJb6Nvk2Ii+3BVfQJQ2R4yV8v0EGiwlPNX/G6ag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797297074;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D5LD1vkJir1Tosag36wSrFt0PuicoFbEUAa9wnSPrUE=;
-	b=ifAM0ojOGv/7WvFNDoSDPON1PSoQqZR6jR2Gyll6BBAj8oWe9V8Nq/5Zq/9ASj/inNMA
-	 0oPrB0ZJtpYjSWxg9DG2nhQaODC5fdSC1OyswQSUWz3u7o1zYUUtBx3KYtlGG+UIP/UZT
-	 5n54tG9BFxjMFelnn2znqjS9zYBOh0k6jLDBYZdie1HxMME8VFvuabj26GhJfbzAz+QgK
-	 AwEGZES0hmTe/2KLiBTCSVze5lMWfknqrPwe6HwWLTpw0Irov6NQFsaiyHCrv/pBPX4zO
-	 fAH30QtRHG5iA7HdXgsZItI27CF7YZBfP9BbDKIELmYKiZCl9RJqxT9SWClnl/ll9rw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797309513;
+	b=SwHKkNEWcFmu5K4rJc1sxeKIZfTclQCWBeeRbLH/R3Azj2GfGocucAjDJmkQosAm5pvP
+	 z480Eqc5ylDuHyoUNfDqCQHr9biBS95vkHI9hV6lXYgfPsCXLkpgMoKEHR8IbAzDJ+9fR
+	 XWNe6uZk5eM7WR3E15Wf/TVp4zGPpuMGvmEeMUG1OILDKf3uokR7c/seXle1R5XvRiX+W
+	 IStopgqgDwnjr+C3Sn7AeV6vX8R/BlHSMgmTPId2pW/b5h6lYg4LAemPB4YEfsD3a5ESM
+	 gLzVAJQqhu2JG6lOOjOTJQgdKUkGvRJKccIR942jBwQdzQi+KAV9yLwiKcXbk/8Gdhw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309513;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=;
+	b=BkEx20fRZJD1TEDKHPjt3CL29b4hEHJ0ZJEpI6Rvgg7bcOqQWnODF1c00YtKP7S2E2nb
+	 2bEethw6nuKawt162yHhpwY4Zik/ZV96Nax4YSXy5VDNdniSr26rX3gXxEcWgqBUDJr5Q
+	 ukA0h+zXtHru1VnTDj2M5GDU9sGgaziZvtF9vV1NcQrHCyChdVxQC/NipO0CCwkfUr7vN
+	 ZM/tjZCAEEBaBa57fb4yv2OeFIRmsYTZGsYpkBOjr04ADWwQ8WLM6Trp2s7OmVeq7gK+N
+	 7vZsvv1F7VdLAz34mr3s8Udi1b6zXnIkexrdUoBP+GiFie5WVGQyPKYBpNR8DjcidqA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X1X4w38R;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E0QSDUOw;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 79F7B1F01565;
-	Tue, 15 Dec 2026 01:11:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297074;
-	bh=D5LD1vkJir1Tosag36wSrFt0PuicoFbEUAa9wnSPrUE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=iD02w5edLubdE5jWsBiMGt9CeeNHIXqOw2KvRUYyJsXmbl/1H4puxHer1YmNjsGSP
-	 PcOmVzQ5pEgZAyFan4zQ4ux5ih3dt7IOBmgyXQOz40Yv5NPRINFzpW2Tikixi/prTP
-	 m2pDpchbgPWcDGbBUxrbPSqWRSb7lOKDX14ea39zayiPNWjWP3RmiEFxTIWhvGj8Hh
-	 twtr8Kvi7yDcN/BPxpAV6dTqhuPugiZBsdTxHLzhWPI0+e2pnzM50ca5yb5sdU76I8
-	 JPAiqDsNSLlslV2DfZXeZ2aXXWg7TSnvA1Yvs6g1yJMZizqXjen8PSVp4iXLYXodj2
-	 lGj2GlrlBvB5w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0620253E6E;
-	Tue, 15 Dec 2026 01:11:13 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Mon, 14 Dec 2026 20:11:13 -0500
-Subject: [PATCH mt76 2/2] wifi: mt76: check the WED state only for MMIO
- devices
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C50606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 04:38:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C50606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X1X4w38R;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E0QSDUOw
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3G0qA2170086
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 04:38:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=; b=X1X4w38RIZb06arq
+	v5AtXcv4vTsNsBdqfRfH6+TeFouVjKhYVvzHRayajbILJeTYk8+CWFUYXBbF+X/z
+	OcHhjEpr4+nSlatIGTxRZvOS8IfPt+5PK7aVg1iZAN6VS6f72cZNylhi6VPyxA4y
+	KaYRWoOu40vFSlggF6UY2PJSw0+/18UT0pWFaXIJ6072S1rDgjBOTcqz2TjIwJsh
+	FRn1CXEv55d08nVZCiq5XbE2dVGC30mRyfzqy5YT4a+offzV6QiLfwVWnx2rXr1M
+	RkkiK7hwFtN71SpH0xedV0NTDd5URCIsgzpXchg1IgGZ3hs6ShgToN+GTKB+X3l3
+	obwwYQ==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvja8e1y-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 04:38:31 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f09a37f41dso4941955ad.3
+        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 20:38:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797309511; x=1797914311; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=;
+        b=E0QSDUOw5vE8dZCgpwtorbwWoqrPq2riVyQQuSwjRCKjox4zLfP+ke1bH4xAR6ueiC
+         C3vmUnGksEhdWl3nHGKhqVnlT/hxkSL6qyqKfcD4bJ14EOTdan7wA0m/UkU4UWFPn1Eu
+         VHT6hYXeokbs0WYqzVE5/AHZRxs44fzbQAIsGKqfHqnkHyPLGKdHRoPgBlREV/2TvS5y
+         4tAHI7sPsLU4LcG1IfyapZCvgufwdI0ZiklyGdHpjzqAGmRDycCEA8zXzjiXi3nHj1uq
+         Rx0UPAYv8/JsZ/2vLFY1al++D/RaT0eSkedpystQclDwoWfhoPo6H2/1L8LaHlc/FqFV
+         6aSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797309511; x=1797914311;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=;
+        b=e/HF18noN9tOAvPXo45AGMkpwhuMDLhu5cnFXxCOrh+GkKG3PHM+un8nLN94cF7CGx
+         jfB2kNZHUtgI+DMmUfdLNkv6Tapl/xmuRTF1lYrHBlVRCRQQU+83HcGCFgpdol2Svgu4
+         ErL4PdqJxVZPuTiUv6vWQeRKXt3wzr+dL5ePUuo2srGjtdmBpvTa7kceOFFsx7EbCSgg
+         PxAazCWV7BbYZwGTxDjUXO8LB131h4BlM19FL9otk19xfzmWM70VaROfVwaJaRDjLJ3E
+         Wi4BZO7nkqtbKfBfP92s5uJX3Wl7IpvggCF88D1etVMOFFqZLdbF7ljP7SuyzNcQrYRx
+         o7XQ==
+X-Gm-Message-State: APuU4Z/i9mYV1pbEdmUkzCefMjabehZVPCiaB2SdWNRL45RXmaxOXUeU
+	QfuwOqXwlrWZsF90yUYcS6bktiQKKzf9PjMWoLFlQq9VFslhalamVGCI5pjj+aEQm9traGx9tM9
+	8sDfy/t22fKyCtH80pSDs9NUTgyBlhxsFTBGzsgu67WOxrOTXFDK3JFMA9Mw/3NBD0Ra5gQ==
+X-Gm-Gg: AZFdTZfS4KxqcMlkNI9oVrkzqcZIWWEVNLAyzwfRBcXT0Ikgs2VkNlOIoCSN4UvNLCb
+	lUwuXqeKmxrI/MIFRuFEil9v6vp276r85KO7vx7uELDuIjhrMOELSgNDEXAiQatb6eJLa4LryZo
+	n5jv67w3DvPnODEzny+njXDOeScVZvKJk+VENrU9uxmnHW4b6NOxyXpp5CrOqowINOKWQ2FlBB3
+	aHkzHdy09XQ1dWbh0VmrbAUJ6k+lfGboNfiYfOnyUVoUBBz5pann2YLzGsN/P3+FySuY3KQ+xqV
+	07NaEaCdtOt8eOx154v8UIz44Tx8XeGpFI6zgWkoSaO6DKXP1QLYwXCFBoslZKo323JhScXyG1O
+	otbPhewZv4jg1wgF60CkDe6T7tMRqUsbwx1yFc0O19oZzix65P+0wxosb2HLz/Q+8EtyNJ2jJjL
+	HxuyI2bXqmLkDO/WjaUpAw+by3JutcJLNi
+X-Received: by 2002:a17:903:94c:b0:2ef:df75:337b with SMTP id d9443c01a7336-2f4a9770f4cmr62614455ad.48.1797309511029;
+        Mon, 14 Dec 2026 20:38:31 -0800 (PST)
+X-Received: by 2002:a17:903:94c:b0:2ef:df75:337b with SMTP id d9443c01a7336-2f4a9770f4cmr62614345ad.48.1797309510566;
+        Mon, 14 Dec 2026 20:38:30 -0800 (PST)
+Received: from [10.152.202.164] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38b2sm5016505ad.10.2026.12.14.20.38.27
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 20:38:30 -0800 (PST)
+Message-ID: <b25cf49a-ce0b-4bef-979f-8fb7bbb818a7@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 10:08:25 +0530
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,177 +114,113 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-b4-disp-a0e973f2-v1-2-066a18287ea7@proton.me>
-References: <20261214-b4-disp-a0e973f2-v1-0-066a18287ea7@proton.me>
-In-Reply-To: <20261214-b4-disp-a0e973f2-v1-0-066a18287ea7@proton.me>
-To: Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: linux-mediatek@lists.infradead.org, 
- Peter Chiu <chui-hao.chiu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Sujuan Chen <sujuan.chen@mediatek.com>, linux-wireless@vger.kernel.org, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797297071; l=7234;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=v0wMXLc//ktIJai6ZDZ7CfmGSneN2xb6h3Gk4IxY/l0=;
- b=5sRI5HdPN32ClD+K26LNfTONmGa/Qv1xUqBzlcrkYCukmkejBk43+QnV9TJ9It/pfCBDeBwmB
- BbSjxKPrZt7ATcfBlobHPzylBreT7gGxbebb/8gGAbJwrObaMvXL1kS
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-current] wifi: ath12k: fix lost 5 GHz range by
+ tracking reg ranges per radio
+To: Ahmed Essam <mrmrmidoessam@gmail.com>, Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath12k@lists.infradead.org,
+        linux-kernel@vger.kernel.org,
+        Baochen Qiang
+ <baochen.qiang@oss.qualcomm.com>,
+        Shenghan Gao <gsh20040816@gmail.com>,
+        Aditya Kumar Singh <aditya.kumar.singh@oss.qualcomm.com>,
+        stable@vger.kernel.org
+References: <bbd65b93-816b-427b-8abe-1d1fd1cf4e70@oss.qualcomm.com>
+ <20261027015919.277156-1-mrmrmidoessam@gmail.com>
+Content-Language: en-US
+From: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
+In-Reply-To: <20261027015919.277156-1-mrmrmidoessam@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-
-From: Bryam Vargas <hexlabsecurity@proton.me>
-
-struct mt76_dev keeps the MMIO, USB and SDIO state in one union.
-mt76_rx_poll_complete() and mt76_tx_status_skb_add() run for every bus,
-and they check mtk_wed_device_active(&dev->mmio.wed). With
-CONFIG_NET_MEDIATEK_SOC_WED, that check reads wed.ops, which on a USB or
-SDIO device is a field of struct mt76_usb or struct mt76_sdio. On USB it
-is part of usb_ctrl_mtx: a pointer that was never NULL before commit
-25500ba7e77c ("locking/mutex: Remove the list_head from struct mutex").
-Since that commit, it is not NULL while a task waits for the mutex.
-While it is not NULL, RX frames can skip mt76_rx_aggr_reorder(), and
-mt76_tx_status_skb_add() returns MT_PACKET_ID_WED for data frames that
-expect an ACK and do not ask for a TX status.
-
-Check mt76_is_mmio() first, as commit 5683e1488aa9 ("wifi: mt76: connac:
-do not check WED status for non-mmio devices") did for another WED
-check. Do the same in mt76_connac2_mac_fill_txs(): a USB or SDIO device
-does not reach its WED branch today, so that part changes nothing.
-
-Fixes: 4f831d18d12d ("wifi: mt76: mt7915: enable WED RX support")
-Fixes: f39d499345dd ("wifi: mt76: mt7915: rework tx bytes counting when WED is active")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-Which field the check reads, from two builds with the symbol defined
-(x86_64, no lock debugging):
-
-  USB, v7.0:  wed.ops is usb_ctrl_mtx.wait_list.next, which points to
-              the list head, or to the first waiter while a task
-              waits, so it is never NULL
-  USB, mt76 tree (b46b0a6506b6):
-              wed.ops is usb_ctrl_mtx.first_waiter, which is set while
-              a task waits for the control request mutex
-  SDIO:       wed.ops is txrx_worker.state, which is not zero while
-              the txrx worker is scheduled or running (the layout is
-              from the mt76 tree build; no SDIO device was run)
-
-In the mt76 tree, the RX check also calls mtk_wed_get_rx_capa(), which
-reads one more byte of the bus struct (a byte of status_worker.fn on
-USB, 0xff in this build), so that call returned true here.
-
-Tested on a software model of the MT7921U (raw_gadget on dummy_hcd)
-under KASAN. Only the mt76 directory is built with the WED symbol
-defined; the rest of the kernel has no WED. Test-only counters in
-mt76_rx_poll_complete() count the frames on each branch. 2000 frames in
-each case; the tables show how many skip mt76_rx_aggr_reorder().
-
-v7.0 plus commit 7981aca2bd28 (6.18.y has that commit and the same
-struct mutex), with this patch backported to it. No task waits for the
-mutex and nothing in the test touches it:
-
-                                      before   after
-  built with the WED symbol           2000     0
-  built without the WED symbol        0        not run
-
-The mt76 tree, where a test-only hook makes one kthread hold
-usb_ctrl_mtx for 3 s while a second one waits for it:
-
-                                      before   after
-  while a task waits for the mutex    2000     0
-  no task waits                       0        0
-  1 s after a 0.5 s wait ended        0        not run
-  built without the WED symbol        0        not run
-
-In the two rows that go from 2000 to 0, wed.ops still read non-zero
-for all 2000 frames after the patch.
-
-On mt7921u with the mt76 tree, I could make a task wait for that mutex
-only with the hook. In steady state, the driver's register access runs
-under the device mutex, including the debugfs regval file, so two
-readers queue there and not on usb_ctrl_mtx. With one or two processes
-reading a register through debugfs in a loop (about 1000 reads while
-the 2000 frames arrived), no frame skipped the reorder, before or
-after. By reading, a task can wait for usb_ctrl_mtx more often on
-mt76x0u and mt76x2u, where the TX status work and the pre-TBTT work
-read registers without the device mutex, and on mt7663u through its
-ext_mac_addr debugfs file.
-
-OpenWrt's filogic and mt7622 targets build 6.18 with
-CONFIG_NET_MEDIATEK_SOC_WED=y, and its mt76 package has the USB and
-SDIO drivers. I did not run anything on OpenWrt.
-
-Not tested: what a skipped reorder does to a Block Ack session (the
-model has no station); the two TX checks; SDIO; v6.2 to v6.19 (v6.6 and
-v6.12 have the same struct mutex and the same start of struct mt76_usb
-as v7.0, by reading); realtime and 32-bit builds, where struct mutex is
-laid out differently; a whole kernel built with the WED symbol; a real
-adapter.
-
-By reading, a frame fails the PN check in mt76_check_ccmp_pn() or goes
-up out of order if it arrives after a later frame of its TID and is
-not reordered. Also by reading, mt7921u, mt7925u and mt7663u treat
-MT_PACKET_ID_WED like MT_PACKET_ID_NO_SKB; on mt76x0u and mt76x2u,
-which do not put the rate in MT_PACKET_ID_WED, the TX status of such
-a frame is dropped.
----
- drivers/net/wireless/mediatek/mt76/mac80211.c        | 3 ++-
- drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c | 2 +-
- drivers/net/wireless/mediatek/mt76/tx.c              | 3 ++-
- 3 files changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mac80211.c b/drivers/net/wireless/mediatek/mt76/mac80211.c
-index 33eb003eccc9..c7c36505531a 100644
---- a/drivers/net/wireless/mediatek/mt76/mac80211.c
-+++ b/drivers/net/wireless/mediatek/mt76/mac80211.c
-@@ -1847,7 +1847,8 @@ void mt76_rx_poll_complete(struct mt76_dev *dev, enum mt76_rxq_id q,
- 
- 	while ((skb = __skb_dequeue(&dev->rx_skb[q])) != NULL) {
- 		mt76_check_sta(dev, skb);
--		if ((mtk_wed_device_active(&dev->mmio.wed) &&
-+		if ((mt76_is_mmio(dev) &&
-+		     mtk_wed_device_active(&dev->mmio.wed) &&
- 		     mtk_wed_get_rx_capa(&dev->mmio.wed)) ||
- 		    mt76_npu_device_active(dev))
- 			__skb_queue_tail(&frames, skb);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
-index 653d5162358e..5fa262b6af96 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
-@@ -639,7 +639,7 @@ bool mt76_connac2_mac_fill_txs(struct mt76_dev *dev, struct mt76_wcid *wcid,
- 	txs = le32_to_cpu(txs_data[0]);
- 
- 	/* PPDU based reporting */
--	if (mtk_wed_device_active(&dev->mmio.wed) &&
-+	if (mt76_is_mmio(dev) && mtk_wed_device_active(&dev->mmio.wed) &&
- 	    FIELD_GET(MT_TXS0_TXS_FORMAT, txs) > 1) {
- 		stats->tx_bytes +=
- 			le32_get_bits(txs_data[5], MT_TXS5_MPDU_TX_BYTE) -
-diff --git a/drivers/net/wireless/mediatek/mt76/tx.c b/drivers/net/wireless/mediatek/mt76/tx.c
-index 04a4de04d573..55103e791fa4 100644
---- a/drivers/net/wireless/mediatek/mt76/tx.c
-+++ b/drivers/net/wireless/mediatek/mt76/tx.c
-@@ -139,7 +139,8 @@ mt76_tx_status_skb_add(struct mt76_dev *dev, struct mt76_wcid *wcid,
- 
- 	if (!(info->flags & (IEEE80211_TX_CTL_REQ_TX_STATUS |
- 			     IEEE80211_TX_CTL_RATE_CTRL_PROBE))) {
--		if (mtk_wed_device_active(&dev->mmio.wed) &&
-+		if (mt76_is_mmio(dev) &&
-+		    mtk_wed_device_active(&dev->mmio.wed) &&
- 		    ((info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP) ||
- 		     ieee80211_is_data(hdr->frame_control)))
- 			return MT_PACKET_ID_WED;
-
--- 
-2.56.1
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxOCBTYWx0ZWRfX4OeOOsylHaPi
+ AL71n75ttvN1VRJ9h86XArBKE2stTFu2RgfsM5P4EoLPIFcytYvZ0ScuFGW0lkKQrQrTwSEpIqG
+ 3ovmTJPGpJujH/SQXJ+B2zMueOaGQjk=
+X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b20c447 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=JLF8xD7Yat_ry6Ihdo8A:9
+ a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-ORIG-GUID: -WcSNI0C-TE0E09BzT1nVJ3ra6xl4W6E
+X-Proofpoint-GUID: -WcSNI0C-TE0E09BzT1nVJ3ra6xl4W6E
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxOCBTYWx0ZWRfX04hPZW2e2bWl
+ gegJ5eps4HA4Zx+Vqo7uOJZycXaDM3dsOVPeCzf4HktFslu3p4SL8EWqOpEimqmRVasQd31fgox
+ Qw70xUYy2EjIeYxk8xjidht+DFGZDzgHaebvZy77UBBRneiJMLDt32FI4Luk0zuOSn2xTgx9s2D
+ RkTmnLAg8RnpZkmihREO7ne9aNE7fPf/1N3UTxZnRIZ9MOl5E/v/9Rl0IHPIHFzMKaiP69Lbz7w
+ YFDEVpSWfPNDxmzIb12CBRoWp9t+4lwqN9BE92InifLEC7+7GAk4dabt31pa3RvHAtvVPCFluWS
+ tgNsnBugyTUErw9bpPAErnnuRTIYghCSGCmPnmL1bT7D6HE7WgxSizV4Bw/rkG0eQntmDLzDgW0
+ 6JEEowoWX5KEjLDxO3LpVNoWf0xtvGW5S5QlY3zQIYKTKIt6AQ9XUxvRAH2iuKaGwYzDIplqq3z
+ AaSjWtoOeIqFtDE/Sqg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150018
 
 
+
+On 27-10-2026 07:29, Ahmed Essam wrote:
+> ath12k_reg_build_regd() records the frequency span covered by the
+> received reg rules in ab->reg_freq_{2,5,6}ghz. Those fields live in
+> struct ath12k_base, but firmware sends WMI_REG_CHAN_LIST_CC_EXT per
+> radio, and ath12k_regd_update() uses them to compute the frequency
+> range of a single radio (ar->freq_range). This causes two problems.
+> 
+> First, ath12k_regd_update() cannot tell which bands a radio received
+> rules for, so it uses ar->supports_6ghz as a proxy: the 5 GHz range is
+> skipped for any radio that supports 6 GHz. That is only valid for
+> split-pdev devices. On single-pdev devices such as WCN7850 one radio
+> covers 2 GHz, 5 GHz and 6 GHz. When firmware switches to a country
+> without 6 GHz rules, for example after an 11d update to CN or EG,
+> ar->freq_range collapses to 2402-2482 MHz and
+> ath12k_reg_update_chan_list() drops every 5 GHz channel from the list
+> sent to firmware. From then on firmware no longer scans 5 GHz, a
+> 5 GHz-only scan request fails ("received scan start failure event"),
+> and 5 GHz networks disappear from scan results, typically shortly after
+> boot. They stay gone until the driver is reloaded or firmware moves to
+> a country that has 6 GHz rules.
+> 
+> Second, by code inspection, build_regd() resets all three per-device
+> ranges on every event, so on multi-radio devices an event for one radio
+> can wipe the range of another radio whose regd_update_work has not run
+> yet, silently dropping a band.
+> 
+> Move reg_freq_{2,5,6}ghz into struct ath12k_pdev and fill them for the
+> radio identified by reg_info->phy_id. In ath12k_regd_update(), include
+> a band only if this radio registered that band and received reg rules
+> for it, instead of guessing from ar->supports_6ghz. Checking the
+> registered band is needed because a radio can receive rules for bands
+> it does not operate on, e.g. the 6 GHz radio of a split-pdev device.
+> 
+> Also fix the reg_cap lookup for single-pdev devices: pdev->cap.band[]
+> is indexed by enum nl80211_band, but was indexed with the
+> WMI_HOST_WLAN_*_CAP bit flags, so the 2 GHz lookup used the 5 GHz
+> entry and the 5 GHz lookup used the unset 60 GHz entry. Refresh
+> reg_cap for the 6 GHz band as well, as is done for 2 GHz and 5 GHz.
+> 
+> With ATH12K_DBG_MAC enabled on WCN7850 and the firmware switching to
+> EG, the range before this change is:
+> 
+>    mac pdev 0 freq limit updated. New range 2402->2482 MHz
+> 
+> and after it:
+> 
+>    mac pdev 0 freq limit updated. New range 2402->2482 MHz
+>    mac pdev 0 freq limit updated. New range 2402->5330 MHz
+> 
+> Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+> 
+> Fixes: 657b0c72c4ad ("wifi: ath12k: Fix frequency range in driver")
+> Fixes: 13324cecbb2c ("wifi: ath12k: Update frequency range if reg rules changes")
+> Fixes: 0d777aa2ca77 ("wifi: ath12k: fix mac pdev frequency range update")
+> Cc: stable@vger.kernel.org
+> Reported-by: Shenghan Gao <gsh20040816@gmail.com>
+> Closes: https://lore.kernel.org/all/20260715065218.41232-1-gsh20040816@gmail.com/
+> Suggested-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+> Assisted-by: Claude:claude-opus-5-5 sparse
+> Signed-off-by: Ahmed Essam <mrmrmidoessam@gmail.com>
+
+Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
