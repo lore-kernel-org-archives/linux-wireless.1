@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368583;
-	b=V/komm6NoTyioO/kb7qvdzUpUVNeas+rYr0RK+zWh81w7wNdWABJYr5z79hZ6t4J7gGd
-	 i+qy5aVwFMnXLj6lklvcq3UTgVXNrFK3RSwV5OqKTSjn9SNGcVYLlSagzYOphJ4f/PsUm
-	 LJXuSw2Rj8OCMmscn8j4nYwQipx3L9g2IxFj7S2w8JPfm4tfem+oFtzkFHGlsI56zXJ0Y
-	 AXMH5zMNF8vNQmGXweL1N8s5gA6nHdkaAZ8egGFRSmJZqa6OTm4AGaZBgO23PAQQtDNpe
-	 nCDv5Gyh/eiKOsuFv9WgMGuboMMQd25MbkzPK3j/VPJ3RBxzgliBBzpEX060Xg0iCew==
+	t=1797368612;
+	b=NeSwy8tXNbSTg5gPD4t0nBnoXr1xGRBgHMnbyZx9Zd34CxZ5eUrXUWqVinSKQIh/9u8t
+	 pfTXXs03DFq8+h8Im88lRsk89oK3UV0MX4SifFFlEqb0hjer2QzyGQKjy/NkKYSuC2eQW
+	 CEXva4StzH/BVoJdlJhcwYmrvTXUlV1tzKUHSXgEAc1NTvBHwH5Bg54Rm4dffhFEDJeZI
+	 uuk9f31j70Cu9bozfHjOwoWubjJxy31oTszCUyDre1O9f8Rq/Gk11KqK5oG3Mp39lj5PV
+	 VZgWQM3f3+2mCWpYukwbkO0vfqjFGeBPxd3hRAJ0zNRk4n8/u/LnFX1jMQef6me2ltA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=RJacFeT4x7CYzTQYOxDzouOm8JZM6PrisYK7yRBNQwo=;
-	b=jjBqu0QI2tTYwVpEJvjkCgQ6MBf1Avo31VZ8l9j3NWUXgD2yRkMPiyGfsU+Liimx3l+3
-	 1XtPy8p50d+u0Wgns/neFHW8kIN/x8Oamvrr9jNApHhbbJWIxewW9tZlJJ0FGB0M3Bv5A
-	 AxRBSZGa8t2qChUsGgmcxUstpMrSVpWGkKfvVwXd26ecKRKxXKL3qnSAQGcox+Mja6ire
-	 TWsNjR65FYxIjFgXV14ll9zL4saxqbVsdVkjq5kc4jkl0Z0EKwXxdFcY+lay5c37mDzcw
-	 Yb18Os1QF2YoIeWd7E8Yp4+E/Imh3ffrUyypdL+Lq9lMUp4Sh0f7kkazye6oCT4R4yQ==
+	bh=LWFQu9W2k1NNkbCxy6xY4Yw2Wi2SL9K38W9Aj1AkIPE=;
+	b=XN5rheVFW5mdkb/kL0qywCYjglIZdAJqq59rJQKsofTSaXus7UVdJg4SQ2KIpoKQNgVy
+	 8Xz4skgGpGAF0JflORCHONOiG4FhEShrhS0IUlSdPWkU2yFES09UX2mIVzgLYXmADTOva
+	 3ru4+qMF1yhrffyWloRD2JGNE+cDqBaGZxY4vMN8su952NFzTMG2iOpNTpLeQlRh6vVgZ
+	 XM24zuXnpoG5ocPiqJes80iQ6Tj9PZYviiM3uthszw/43MkJM6XHQJ9VU5Dp2tDUMEE+E
+	 j+7Dj1PMOiJB1h7bqHOBdeRGwVTfe6jwX/R9NcxXB0BjQyZcWuwZ59XoegWvngYtbdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dHnYJFw/";
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=riWp58PQ;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227FB606A337
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 21:02:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 227FB606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF0D606A33D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 21:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF0D606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dHnYJFw/
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso1020776f8f.3
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:02:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=riWp58PQ
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso11237095e9.2
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:03:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797368577; x=1797973377; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797368610; x=1797973410; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :references:cc:to:from:subject:user-agent:mime-version:date
          :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RJacFeT4x7CYzTQYOxDzouOm8JZM6PrisYK7yRBNQwo=;
-        b=dHnYJFw/qoIPNQ5hkWpFXArZmiXgRn+E7TkoJuPgvBkA6EDpIE1Uox472oe57n01BV
-         0yZfValfFvx8zEJhhrw9ViW72TMbXRmyYnlBsSZr4bCSEU5ppHuZcbn0Y04o+cw8i3E7
-         tny8dSLihLCRYvfAZ1tqs26eyFy7aBFOdMS+XZb160fFFfGRQ7XFIIyCcXAFVnwsgnsx
-         rYAvT65dvSSupEkss3iDcFcfSVmrADhT6yyhhKJOPquOmBCGX+/MJIa6nUq6Vv24OZEH
-         AoklCiC6+vtrbWxKSPnlkhdbRu6Os1Obv2vUS5QXr5Frz/mN2TQMK/kRbN1D5hJvBevT
-         Otzw==
+        bh=LWFQu9W2k1NNkbCxy6xY4Yw2Wi2SL9K38W9Aj1AkIPE=;
+        b=riWp58PQ9od1XlNutY8oLvVUAmRrX+UoyrideDvLRsb9hw1fF2SWcOU/w8fCzF1qtv
+         wfoRlzQpbPjEAG4dVcbMUoLpVCwAAK6eC9lVz4bzLwCWrBWi6FmenF2bQxDWtHc+cqF5
+         ZUgO0OTpfSOFiooiiZ53CMYU9/dK4iQxTtGxXg7gM/g+Sdc1jb0fMhHKubBsbclbbgmc
+         Dme7eFNdtQKaE1DhzuaOzw2L6/HA8/gtvDTmdiaqSUc0/4o/XEOPjOZnzBznoMuCTSG7
+         FrO6o7N0TpQStYJ1rOt3xH7+h4fkqmjFtpMqr3gygMsA+k++q8Z5/MWpuBEPoTBvbqRn
+         DR5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368577; x=1797973377;
+        d=1e100.net; s=20260707; t=1797368610; x=1797973410;
         h=content-transfer-encoding:content-type:in-reply-to:content-language
          :references:cc:to:from:subject:user-agent:mime-version:date
          :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RJacFeT4x7CYzTQYOxDzouOm8JZM6PrisYK7yRBNQwo=;
-        b=cGPvbRcbrIfxqs8eWHEVrdnCjuCfnrhBGwsTZpBubUeq3a8BC1ItWrSB0qha+y/K3u
-         /9oY2aBc/2aUivf1/8q+yDMj895UZ9t1xhp3/c4iV8Bfip0EAIztkNOoL9sWet41eh1J
-         kox4nOo5ed3OhUA2Wj681lX7/dA1FFXqWwsxSApAmMl76bJu8AuOmWr0zd5vTUKLRkhi
-         xGE8ZdmortGYaRR91NuoWM1jTLuqia5ji1ClSjuVk7s+3kZk1N4gF7z7iy5rBA6kZpYD
-         Iap9k+4XDcPYnS5F6U8rmGAIKVppYAztATVfK+b5o/0h1wrcuwiRTLjELDnUAJf78BQF
-         kQ3w==
-X-Gm-Message-State: AB4q+uEAKtUGQf0rHEnmaYKdBqLgRAyNdvABDGjpwJmk6KIwj3uj7dqN
-	LBVr7N8nCpZLZZBdIhny0mPHCyHqRBcCrIbUiuWzJAY5FfFU26b7jSRqFapjZw==
-X-Gm-Gg: AZFdTZfsh5s6d4XovSvNV4dRlLnDl6Vraf2qnfFpG1IEj3CAeQVuEQa5wWndVa/dblK
-	1ogg9j2CGa6Zw8B7VqlM2+iY0E7PtHrJPuOeFngb7X38CY/S0U6iznk1zH7sTB1vR5fKgKxE/fv
-	lTwlqR5R7Xm0+kjmUAsMBkT8uVh/nHg9AO7Ge8qYRDFf3ivyG3yjccKmo2IUwLUIraO7X7OIGJa
-	5T5oAlkJcRJSiXjnS1o8u8VSqWv91SiKbpWZljfXjECJBnNFpAdUpDt5k4n4hB9CgPNcPfyGg39
-	TNyGZduyj3uHyokfsxGZgi7RWCETNmmQ1w6ncYrrQz4a43eClchHU9NZ7pG2kPVaMjrH2M3aC+V
-	b+pnKXyvU25XVQrACEvrdoxqkQXWX76F8SfLEFTLsJr/uxT6oAz6svZq0vPp2OnAj2O0BvOx2CZ
-	RNc03uNCcYy93KYsgLkDRl1pTTTEU2WITW1tp0Pydi01qyJrjt54C7pOX+sojHCWrTalnXwCM/Q
-	w8Wus/tVq0296M6lgvvWmP4G7c52Q3tbzbjSu3IrQE9p8xSL68VpD2B85YL0beaaTUiEYU7LEup
-	OqpnQflyP1u1ll5ZtzYejQl0wwvqMuCYlgZJ
-X-Received: by 2002:a05:6000:2086:b0:4e3:326d:105f with SMTP id ffacd0b85a97d-4ea7f94d18emr151487f8f.24.1797368577522;
-        Tue, 15 Dec 2026 13:02:57 -0800 (PST)
+        bh=LWFQu9W2k1NNkbCxy6xY4Yw2Wi2SL9K38W9Aj1AkIPE=;
+        b=i2QivWoWGeyQPqDfs+QwMpxIIQashQHqYHy2od6QCqqx7eILtsn0gJcRwRujtDDGnO
+         ihWr9j10kM35doNzF/nPYq90tYIfG8v+P7Gh8TODaor9Jyt0uUT0KbA65zk853tFRnmd
+         7kt7LC0t2VHBYmaaS0Oo7w8iic60QmseETgZ6qXRslggonJyW1nMZsQBl6a1FYgqgFID
+         k4GSywdyGk1BfahSxeLSPQ/BqHpX8NBWJ79uNoDrpN+mXIG5pg2n8yKvHQD47XNnzCBn
+         G3BEwH3vPBM7tSRdJt/7oIEK2iCE2jgz+K9vGTRFdvujljTOtG+l/2UMrMb2wFZkhkzP
+         Wi0w==
+X-Gm-Message-State: AB4q+uG9faGOXHm7UZ6phdt6Zhuai/l4plRBEsxh+W5Mv0+LYCKU3vsR
+	zaPkTYNmQFCPsThoKvCj055uuo3B39pih5tniVjvF0CGQ1OJD2pW4pO7iLGmAw==
+X-Gm-Gg: AZFdTZeQzXAY5RtQCW7daS5ABz1HoDrZ0vU+ZgMERyVn2I3rdZLT8d1SJQt9GLihX3/
+	xCyOz5QrG5EiHqRD6d0iA/ivxcnywjg9yTegGbSnAgIr+uAcyFL/V7kHtF/zSKcjFN1thyagkVV
+	Ctwp53C5COgOWRlCwyPmsv5+SMs6CsJAz5Ydl2Bvx5VmLydSZTWVEBs/1t38/E/3wemUCk8CTlN
+	HcZMvip+rJ8IrprCXPqecP8CVNrQdyfpVVp/t6Lg0OSoxsBefy2qqMUnzty7+ElOHM+iw1PNszZ
+	1luxIm/yVn1uzLOVdQ5vDBO/gc9o7Xs+p3L6sdZVxaGS/AiECfXXop46xCuFcwXuXvM0NiUC4jQ
+	xChAbtY1KLlO8UbcrEjDJU+oUdqkZeZ3tqg/D80Q1+lKDqZlBN9lpbMLU4sI4iX4yc+KTYJY/Ub
+	tPy//J2IprFaDhs+z2+y1OETrzuZzNjqcvSZsCrmbby3PzwXjRSDylUA2dPc/V6IMvN1MeLG5dx
+	f94412gCzAwtUtmwwQlH4XEk3UYmpEOb4bAupD8bT9PlDIT37v2Hniz9p0nQmvZNlI0+2AweXvo
+	jE3RyJUtbcpCMXDy/7kbb/4+v5FrLXQ5dx6Z
+X-Received: by 2002:a05:600c:c0c6:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bd92d246f5mr7460065e9.21.1797368610325;
+        Tue, 15 Dec 2026 13:03:30 -0800 (PST)
 Received: from [192.168.1.50] ([81.196.40.230])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm801766f8f.48.2026.12.15.13.02.56
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28b2dfe1sm269672445e9.4.2026.12.15.13.03.28
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 13:02:57 -0800 (PST)
-Message-ID: <7c621101-9659-4acd-89c4-4fb026b89f60@gmail.com>
-Date: Tue, 15 Dec 2026 23:02:55 +0200
+        Tue, 15 Dec 2026 13:03:29 -0800 (PST)
+Message-ID: <76a97eb1-a8ab-4d10-96c6-29bd252a576e@gmail.com>
+Date: Tue, 15 Dec 2026 23:03:27 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,8 +90,8 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: [PATCH rtw-next v2 2/5] wifi: rtw88: wow: Add firmware status check
- for 8051 chips
+Subject: [PATCH rtw-next v2 3/5] wifi: rtw88: wow: Support pattern matching
+ with 8051 chips
 From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
 Cc: Ping-Ke Shih <pkshih@realtek.com>
@@ -101,79 +101,223 @@ In-Reply-To: <acde9bd4-7bad-4fd5-b740-bd26465d032f@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-This is necessary to support Wowlan with the 8051 chips. They use a
-different register to check if Wowlan got enabled successfully.
+8051 chips need different code to write and clear the patterns.
 
-Tested with magic packet and disconnection with RTL8821AE, RTL8812AE,
-and RTL8811AU.
+Tested with RTL8821AE, RTL8812AE, and RTL8811AU:
+
+iw phy0 wowlan enable magic-packet patterns
+88:21:AE:AD:DR:ES:-:-:-:-:-:-:08:00:45:-:-:-:-:-:-:-:-:01:-:-:-:-:-:-:c0:a8:01:32
 
 Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 ---
 v2:
- - Create BIT_WOW_ENABLED
+ - Use get_unaligned_le32()
 ---
- drivers/net/wireless/realtek/rtw88/reg.h |  2 ++
- drivers/net/wireless/realtek/rtw88/wow.c | 27 +++++++++++++++++++++++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw88/reg.h |   6 +
+ drivers/net/wireless/realtek/rtw88/wow.c | 145 ++++++++++++++++++++++-
+ 2 files changed, 149 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/net/wireless/realtek/rtw88/reg.h b/drivers/net/wireless/realtek/rtw88/reg.h
-index fc717ff603e3..7be5320b4106 100644
+index 7be5320b4106..2d6967269999 100644
 --- a/drivers/net/wireless/realtek/rtw88/reg.h
 +++ b/drivers/net/wireless/realtek/rtw88/reg.h
-@@ -574,6 +574,8 @@
- #define BIT_RFMOD_80M		BIT(8)
- #define BIT_RFMOD_40M		BIT(7)
- #define REG_WMAC_TRXPTCL_CTL_H	0x066C
-+#define REG_WOW_CTRL		0x0690
-+#define BIT_WOW_ENABLED		BIT(1)
- #define REG_WKFMCAM_CMD		0x0698
- #define BIT_WKFCAM_POLLING_V1	BIT(31)
- #define BIT_WKFCAM_CLR_V1	BIT(30)
+@@ -239,6 +239,9 @@
+ #define PBP_256			0x2
+ #define PBP_512			0x3
+ #define PBP_1024		0x4
++#define REG_PKT_BUFF_ACCESS_CTRL	0x0106
++#define RXPKT_BUF_SELECT	0xA5
++#define DISABLE_TRXPKT_BUF_ACCESS	0x0
+ 
+ #define BIT_SHIFT_TXDMA_VOQ_MAP	4
+ #define BIT_MASK_TXDMA_VOQ_MAP	0x3
+@@ -296,6 +299,9 @@
+ #define BIT_FS_H2CCMD_INT	BIT(4)
+ #define BIT_FS_HRCV_INT		BIT(5)
+ #define REG_PKTBUF_DBG_CTRL	0x0140
++#define REG_RXPKTBUF_CTRL	0x0142
++#define REG_PKTBUF_DBG_DATA_L	0x0144
++#define REG_PKTBUF_DBG_DATA_H	0x0148
+ #define REG_C2HEVT		0x01A0
+ #define REG_MCUTST_1		0x01C0
+ #define REG_MCUTST_II		0x01C4
 diff --git a/drivers/net/wireless/realtek/rtw88/wow.c b/drivers/net/wireless/realtek/rtw88/wow.c
-index 9de9144e7e04..7d5070d6b56c 100644
+index 7d5070d6b56c..6dee65f9092e 100644
 --- a/drivers/net/wireless/realtek/rtw88/wow.c
 +++ b/drivers/net/wireless/realtek/rtw88/wow.c
-@@ -309,7 +309,7 @@ static void rtw_wow_rx_dma_start(struct rtw_dev *rtwdev)
- 	rtw_write32_clr(rtwdev, REG_RXPKT_NUM, BIT_RW_RELEASE);
+@@ -108,6 +108,78 @@ static void rtw_wow_pattern_write_cam_ent(struct rtw_dev *rtwdev, u8 id,
+ 	rtw_wow_pattern_write_cam(rtwdev, addr, wdata);
  }
  
--static int rtw_wow_check_fw_status(struct rtw_dev *rtwdev, bool wow_enable)
-+static int __rtw_wow_check_fw_status(struct rtw_dev *rtwdev, bool wow_enable)
- {
- 	int ret;
- 	u8 check;
-@@ -342,6 +342,31 @@ static int rtw_wow_check_fw_status(struct rtw_dev *rtwdev, bool wow_enable)
- 	return -EBUSY;
- }
- 
-+static int __rtw_wow_check_fw_status_legacy(struct rtw_dev *rtwdev, bool wow_enable)
-+{
-+	u8 status;
-+	int ret;
++#define MAX_WKFM_CAM_NUM	16
++#define WKFMCAM_ADDR_NUM	6
++#define WKFMCAM_SIZE		24
++#define RESV_FMWF		(WKFMCAM_SIZE * MAX_WKFM_CAM_NUM)
 +
-+	ret = read_poll_timeout(rtw_read8_mask, status, status == wow_enable,
-+				20000, 500000, false,
-+				rtwdev, REG_WOW_CTRL, BIT_WOW_ENABLED);
-+	if (ret) {
-+		rtw_err(rtwdev, "failed to check wow status %s\n",
-+			wow_enable ? "enabled" : "disabled");
-+		return -EBUSY;
++static void
++rtw_wow_pattern_write_cam_ent_legacy(struct rtw_dev *rtwdev, u8 id,
++				     struct rtw_wow_pattern *rtw_pattern)
++{
++	u32 data, rx_dma_buff_sz, page_sz;
++	u16 rx_buf_ptr, cam_start_offset;
++	u8 tmp;
++	int i;
++
++	if (id >= MAX_WKFM_CAM_NUM) {
++		rtw_err(rtwdev, "pattern index %d should be less than %d\n",
++			id, MAX_WKFM_CAM_NUM);
++		return;
 +	}
 +
-+	return 0;
++	rx_dma_buff_sz = rtwdev->chip->rxff_size - REPORT_BUF - RESV_FMWF;
++	page_sz = 8;
++
++	cam_start_offset = round_up(rx_dma_buff_sz, page_sz);
++
++	rtw_write8(rtwdev, REG_PKT_BUFF_ACCESS_CTRL, RXPKT_BUF_SELECT);
++
++	for (i = 0; i < WKFMCAM_ADDR_NUM; i++) {
++		/*
++		 * Set Rx packet buffer offset.
++		 * RxBufer pointer increases 1, we can access 8 bytes in Rx packet buffer.
++		 * CAM start offset (unit: 1 byte) =  Index*WKFMCAM_SIZE
++		 * RxBufer pointer addr = (CAM start offset + per entry offset of a WKFMCAM)/8
++		 * * Index: The index of the wake up frame mask
++		 * * WKFMCAM_SIZE: the total size of one WKFM CAM
++		 * * per entry offset of a WKFM CAM: Addr i * 4 bytes
++		 */
++		rx_buf_ptr = (cam_start_offset + id * WKFMCAM_SIZE + i * 4) >> 3;
++		rtw_write16(rtwdev, REG_PKTBUF_DBG_CTRL, rx_buf_ptr);
++
++		if (i == 0) {
++			data = rtw_pattern->crc;
++
++			if (rtw_pattern->type == RTW_PATTERN_VALID)
++				data |= BIT_WKFMCAM_VALID;
++			else if (rtw_pattern->type == RTW_PATTERN_BROADCAST)
++				data |= BIT_WKFMCAM_VALID | BIT_WKFMCAM_BC;
++			else if (rtw_pattern->type == RTW_PATTERN_MULTICAST)
++				data |= BIT_WKFMCAM_VALID | BIT_WKFMCAM_MC;
++			else if (rtw_pattern->type == RTW_PATTERN_UNICAST)
++				data |= BIT_WKFMCAM_VALID | BIT_WKFMCAM_UC;
++		} else if (i == 1) {
++			data = 0;
++		} else {
++			data = get_unaligned_le32(&rtw_pattern->mask[(i - 2) * 4]);
++		}
++
++		if (i % 2) {
++			rtw_write32(rtwdev, REG_PKTBUF_DBG_DATA_H, data);
++			rtw_write16(rtwdev, REG_RXPKTBUF_CTRL, 0xf001);
++		} else {
++			rtw_write32(rtwdev, REG_PKTBUF_DBG_DATA_L, data);
++			rtw_write16(rtwdev, REG_RXPKTBUF_CTRL, 0x0f01);
++		}
++
++		read_poll_timeout(rtw_read8, tmp, !tmp, 2, 200,
++				  false, rtwdev, REG_RXPKTBUF_CTRL);
++	}
++
++	rtw_write8(rtwdev, REG_PKT_BUFF_ACCESS_CTRL, DISABLE_TRXPKT_BUF_ACCESS);
 +}
 +
-+static int rtw_wow_check_fw_status(struct rtw_dev *rtwdev, bool wow_enable)
+ /* RTK internal CRC16 for Pattern Cam */
+ static u16 __rtw_cal_crc16(u8 data, u16 crc)
+ {
+@@ -238,7 +310,7 @@ static void rtw_wow_pattern_generate(struct rtw_dev *rtwdev,
+ 	rtw_pattern->crc = rtw_calc_crc(content, count);
+ }
+ 
+-static void rtw_wow_pattern_clear_cam(struct rtw_dev *rtwdev)
++static void __rtw_wow_pattern_clear_cam(struct rtw_dev *rtwdev)
+ {
+ 	bool ret;
+ 
+@@ -250,7 +322,54 @@ static void rtw_wow_pattern_clear_cam(struct rtw_dev *rtwdev)
+ 		rtw_err(rtwdev, "failed to clean pattern cam\n");
+ }
+ 
+-static void rtw_wow_pattern_write(struct rtw_dev *rtwdev)
++static void rtw_wow_set_rxff_boundary(struct rtw_dev *rtwdev, bool wow_enable)
++{
++	u16 rx_dma_buff_sz;
++	u8 val8;
++
++	val8 = rtw_read8(rtwdev, REG_FIFOPAGE_CTRL_2 + 3);
++	if (val8)
++		rtw_warn(rtwdev, "some pkts in TXPKTBUF: %#x=%d\n",
++			 REG_FIFOPAGE_CTRL_2 + 3, val8);
++
++	rtw_write8_clr(rtwdev, REG_CR,
++		       BIT_HCI_RXDMA_EN | BIT_RXDMA_EN | BIT_MACRXEN);
++	rtw_write8_set(rtwdev, REG_CR,
++		       BIT_HCI_RXDMA_EN | BIT_RXDMA_EN | BIT_MACRXEN);
++
++	if (wow_enable)
++		rx_dma_buff_sz = rtwdev->chip->rxff_size - REPORT_BUF - RESV_FMWF;
++	else
++		rx_dma_buff_sz = rtwdev->chip->rxff_size - REPORT_BUF;
++
++	rtw_write16(rtwdev, REG_TRXFF_BNDY + 2, rx_dma_buff_sz - 1);
++}
++
++static void __rtw_wow_pattern_clear_cam_legacy(struct rtw_dev *rtwdev)
++{
++	struct rtw_wow_param *rtw_wow = &rtwdev->wow;
++	struct rtw_wow_pattern zero_pattern = {};
++	int i = 0;
++
++	zero_pattern.type = RTW_PATTERN_INVALID;
++
++	for (i = 0; i < rtw_wow->pattern_cnt; i++)
++		rtw_wow_pattern_write_cam_ent_legacy(rtwdev, i, &zero_pattern);
++
++	rtw_write8(rtwdev, REG_WKFMCAM_CMD, 0);
++
++	rtw_wow_set_rxff_boundary(rtwdev, false);
++}
++
++static void rtw_wow_pattern_clear_cam(struct rtw_dev *rtwdev)
 +{
 +	if (rtw_chip_wcpu_3081(rtwdev))
-+		return __rtw_wow_check_fw_status(rtwdev, wow_enable);
-+
-+	return __rtw_wow_check_fw_status_legacy(rtwdev, wow_enable);
++		__rtw_wow_pattern_clear_cam(rtwdev);
++	else
++		__rtw_wow_pattern_clear_cam_legacy(rtwdev);
 +}
 +
- static void rtw_wow_fw_security_type_iter(struct ieee80211_hw *hw,
- 					  struct ieee80211_vif *vif,
- 					  struct ieee80211_sta *sta,
++static void __rtw_wow_pattern_write(struct rtw_dev *rtwdev)
+ {
+ 	struct rtw_wow_param *rtw_wow = &rtwdev->wow;
+ 	struct rtw_wow_pattern *rtw_pattern = rtw_wow->patterns;
+@@ -260,6 +379,28 @@ static void rtw_wow_pattern_write(struct rtw_dev *rtwdev)
+ 		rtw_wow_pattern_write_cam_ent(rtwdev, i, rtw_pattern + i);
+ }
+ 
++static void __rtw_wow_pattern_write_legacy(struct rtw_dev *rtwdev)
++{
++	struct rtw_wow_param *rtw_wow = &rtwdev->wow;
++	struct rtw_wow_pattern *rtw_pattern = rtw_wow->patterns;
++	int i = 0;
++
++	rtw_wow_set_rxff_boundary(rtwdev, true);
++
++	for (i = 0; i < rtw_wow->pattern_cnt; i++)
++		rtw_wow_pattern_write_cam_ent_legacy(rtwdev, i, rtw_pattern + i);
++
++	rtw_write8(rtwdev, REG_WKFMCAM_CMD, rtw_wow->pattern_cnt);
++}
++
++static void rtw_wow_pattern_write(struct rtw_dev *rtwdev)
++{
++	if (rtw_chip_wcpu_3081(rtwdev))
++		__rtw_wow_pattern_write(rtwdev);
++	else
++		__rtw_wow_pattern_write_legacy(rtwdev);
++}
++
+ static void rtw_wow_pattern_clear(struct rtw_dev *rtwdev)
+ {
+ 	struct rtw_wow_param *rtw_wow = &rtwdev->wow;
 -- 
 2.56.1
 
