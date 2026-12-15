@@ -1,90 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322812;
-	b=hB/jK3rttbomZddLjFx+HOKr4Tw0wi9ZBrbP6fmSShVawNALYpY18ljCdWKGJCNi8Udq
-	 jDIR72D3P8hXS8XnpLsU3w/5V8Zurz5jh6LavhP3uzY8A9jZQHe7YPWhQeqhxAaIcm5gN
-	 c1kyfGOtniA2lp+UVzS9Ovq/4LkrLNXiylrjgntBvNyu9qZS565b3JG96fRDQXQ9SEEDy
-	 g11WPdoBln/dijodUQRfYKu/reKePEW3cchu/JAlh5luQ5lisShHLMdLRajcc8M8t6bU0
-	 vxfwhTTMvUHyNZ6Rjq76pSg3mPpXejxQfBZiA5AfObqHGP8ltug0QgONsnj5wHrgNZQ==
+	t=1797323396;
+	b=1NSH5W0L3MFV8HwF0nqYI0yJG/4+cXWzIBrtgJ3onU0vFzQKavrg/IxMfa1TH879cJ9l
+	 n3f+w90bdA5SLE1QHuePsjODZHkshGlroyX2Qj5QOSvISULNbXPWLVSfFjlX/xPPMtwVh
+	 /c2++1oUHgSevgt+87ZA0jEZpBBJxvDh1DRc2YCG152COvQt8Ahk4mxiAsPnTKtxgoMN3
+	 Xj8wr8ndoHXifAueheBOIhcmzKnauZ4N+vd7haGIVxMYOMMCnhbQfp1bCvf5JOeOj0cT1
+	 thhdtP8djqs4Zq73XehSlwenjxmZkwDcCZbJn605HEw/AvFT1OhAmflglczpkgXd/ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322812;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=JVus5mRZ0Rejz6iactsNqZVA+uj2crADdOwS0SBbCCE=;
-	b=G6VOvVq63OD71NXp5hmL1MNJZrjQSOJVfudpuREatKDSy/ULtWnliBsPmiHLnFH+y7Hr
-	 snPpk03v+554W1maQT8YJvRLFVL/23SMAsIPb2pqskjVKmZke0LDviDlwG2MAtMYVRjGa
-	 srOFXrUA6BmTwsjkERPTJP2vAjs2oxG7UQw442HLoAJvgqz8iq2q58FstbVGqiNFLPMm9
-	 ateV0UZHFm8H86vGcpVrIf+V5yvb30haFMTHe20mG5ydBGxnPC93JxmC6v/TBnydOjTBv
-	 VrjeujBy7+yCm/2zmtqSHpFrGfLA+VaFlIHqjhzGrx5wyrSCYtfq+nTUlvJjYMSfOZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323396;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
+	 X-Rspamd-Queue-Id:X-NC-CID;
+	bh=8pnN+S5Uc+teaKySDg5GDxa7046DQmUr7cuhJyz2jXk=;
+	b=hFzL+lAtWqU9ssydh0xIF/jf7vl1oJS0LcX66M6EPFIzj8WGEeuoQF9tRI+5mwCQCHol
+	 1UTg5LQPbX2FqsXHGFWSi7izDnRuZXt/tDSluMscay/1uD3x+CLRnN+xNvkl/VLw1SmNn
+	 +izFBf7WDH7HaS51f6qRPQmIHimxh9H50Qs5ItuH3ag3RPMAdf68trgtY4orW3LJ3NNji
+	 jkPUXsknE1D6eAuaW3GDZSw5TqtqCyJxyvVUQal34RkYT86F7Cd1vGKssoPgIx0y85RGZ
+	 K8YCEcHvje9cpnrTSZVMf7NeyQ8ikXdARPGS5TU4uUkpyjVHSSv+7QviRGfFUtpyKlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morsemicro.com;
-	spf=pass smtp.mailfrom=morsemicro.com;
-	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XYfNcIkQ;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=leemhuis.info;
+	spf=pass smtp.mailfrom=leemhuis.info;
+	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="GLRPsh/o";
+	arc=none smtp.remote-ip=194.59.206.189
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B513606A33A
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 08:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B513606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE1C5606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 08:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE1C5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XYfNcIkQ
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso262632a12.0
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 00:20:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1797322811; x=1797927611; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JVus5mRZ0Rejz6iactsNqZVA+uj2crADdOwS0SBbCCE=;
-        b=XYfNcIkQYZkmhD259sErSc4WpyEh+zCwd1ubgfOkwb7zBPkn3aCDiv+f71tNXUcXjw
-         0IS/PybJ18y92wYRsCw7qvvwpUIEEMhD8e435EEI0R11rSfAPoyYX4iO3iuzkoc8LNUp
-         Zct7Ou+yX0duY/YmydBo2/oh0/2QGeSAumXv9lSeseqXqFUmDcNFRLWjAl8E8js5ImfR
-         xTy749UJV6ajCwAM06o/9f++1MZE+2SzOxYzEiGQlUmuQIcSLtAxAG4liIcx9M1de/uF
-         eFvEAxkFkQjAbgwpLAhx6kTNWa1E785/EvW5QyhOiNim7yhRvKHLIAeidkU7NMlcRGEG
-         tSIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322811; x=1797927611;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JVus5mRZ0Rejz6iactsNqZVA+uj2crADdOwS0SBbCCE=;
-        b=ThoPE8TxdIRfsmzPNGNVFbNWIZfjRl+lYT3Te/2il38yZZmhZ9Y5IaFpGdCJiru8OD
-         zde3KzqYinE9Ejsj3BMFWPCbCoSKJ+40zWDYoRJsHnVQ/nSD+CQebICsnejpEr2UO/dw
-         vZW8VW1HfqwO+AWnT1lM3sztJ2x1cz40OdK4Vd38LMtTAbuIM9FhzagyZzueT/xWmA4e
-         rsfUxbf8SSIAE1kquV76IVNmQnczLzgjirgbyXZzhfh/D4u1cmzWqXruhwwzIE54JiOo
-         N8zRmHPb917hKsQangBf6D08eWEqnTOfxVSiGtEEz2vetmGYKGZFyYb83s6cbCbYZUje
-         lU7Q==
-X-Forwarded-Encrypted: i=1; AL+hErEkrbKV2AfTxsXOLtvlC6SrlGSKIYIDqtIQvacQvjKAcWPUKorVYpgdvPXLTJZglq+pkVlj15M9Q96gnq85nQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8d/cKo+RMeuIg0o/hySfetfQmNnWbbOh48qib6uRUpliNHa69T
-	1odPJvCdDnal3i8C/n3aRbKkkaGcI6fGy98gkgNbxZYX8R0AyZkexZ3OQOaKYDKOP2U=
-X-Gm-Gg: AZFdTZfbLKtL1ofu+wB50qPoWEdmI4WG45pm9K7wdxZlwp8BZ3A6hs+Kl96ZGOJ33ka
-	6AzFMlgq1zloiICAuReNEA6Gxn4AT5jbuPSc8v9KK29pJZM6mZiRQw198f7IDPcEpUaxUYnQgmd
-	9aCoIzlGmMK1ingYEgq5cgSK6FpqU2saNClULCICml9BLRX48UiK30XmoBbZ1TtIU+QFyCauJ4z
-	tFB3KpyPjrsk4nqnCZ6oGLHyczdVHq7NO8IyT6CDFdkNbo45/zFnrhD4Z0l21nkGAF/E8ToqnxL
-	bSt8t+dKWMHwvqplY9CFhra8397pLYiCG9Jpl4+AdtbSZ4S20zYJ+jj0xuF4//x57TgLltTDNBH
-	ufmPwF7dE+8cKa1pZ5nD8nkRQeONmd/NIret+EEQXQQpqPJ8KDaqdbYo3K9aLIGahVFrdtWqiLF
-	fe1Dr/k/4PvXtqUg1gRSrn65zDrSyOKNW1VqfeKVUqHnA2paUsZDWaMTPcIa6k84oYIZN1KwI2j
-	E2El9GfCe82QHvrfuNWMtAmaOiYFLY5ajfC/ecglwD0LM62VRhBiywTF5SE38F83T54er6vk97z
-	wcTLsuYsPmlulMj58ROCWo6KNhX5Mw0WX4vOwrO39wXvpCHGLuCLg1xWkiYttaWtXB61
-X-Received: by 2002:a05:6a20:7f85:b0:3e0:eae8:7525 with SMTP id adf61e73a8af0-42342409affmr8486313637.64.1797322810674;
-        Tue, 15 Dec 2026 00:20:10 -0800 (PST)
-Received: from localhost ([60.227.218.91])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c8462b79sm891165a12.24.2026.12.15.00.20.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:20:10 -0800 (PST)
-Date: Tue, 15 Dec 2026 19:20:06 +1100
-From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-To: johannes@sipsolutions.net
-Cc: dan.callaghan@morsemicro.com, arien.judge@morsemicro.com, 
-	linux-wireless@vger.kernel.org
-Subject: pull-request: mm81x-next-2026-12-15
-Message-ID: <3dgi5nkkay3w4mmejkwk35hntrzwxhlrsrddevxlxi6kkodcv7@sjuvt73h6rzd>
+	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=GLRPsh/o
+Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
+	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbF4m4Zz4MCh;
+	Tue, 15 Dec 2026 09:29:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
+	s=key2; t=1797323385;
+	bh=S8RdOGLu8v9YuAu25R5DArdv1yVn92GQG8+beP8GdqQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=GLRPsh/oQ68TdZ7PfhOp4W1UqE3bnTm3LeWxkLbcMp5M2VsDP6e9x6OFJiKO72Ig/
+	 HzuJRoBxmQ2FhMKbIhHUQJfFggJSn6VTBemmnoBsvAD+PBKIdcBIP8w2GjKiJII6nj
+	 YzPwCWNn9liLhb2t+A3OU+JCvwJO9hHnkTIO6Dkg+8TLfvLfacvz15BvXGjDR6PHfR
+	 O2YrerqaJ0AJat9mjJ7DfUwltm5d6LRzBQrrPf5a/bFhBXBv0rLfX4RkerB1JC/48l
+	 uf2sBLzhMb+qguSLw7zwfk4/Q125sguQvhPUSkzoRqfp+jGL8PixzxWixdLhKwWNni
+	 IFeTz4VCZ+wEA==
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbC2S0Dz7xGY;
+	Tue, 15 Dec 2026 09:29:43 +0100 (CET)
+Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbB2mn5z8sZd;
+	Tue, 15 Dec 2026 09:29:42 +0100 (CET)
+Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
+	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 1785D5FB5B;
+	Tue, 15 Dec 2026 09:29:36 +0100 (CET)
+Authentication-Results: mxe9fb;
+        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
+Received-SPF: pass (mxe9fb: connection is authenticated)
+Message-ID: <63c8e138-e6c7-424d-a0c0-da390586557f@leemhuis.info>
+Date: Tue, 15 Dec 2026 09:29:35 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,40 +74,159 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] wifi: mt76: mt7925: 20 MHz rate power limits set to
+ 0 at probe since "add regulatory wiphy self manager support"
+To: Will Hampson <hampsonw@gmail.com>, linux-wireless@vger.kernel.org,
+ Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
+ Sean Wang <sean.wang@mediatek.com>, regressions@lists.linux.dev
+References: 
+ <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
+From: Thorsten Leemhuis <regressions@leemhuis.info>
+Content-Language: de-DE, en-US
+In-Reply-To: 
+ <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-PPP-Message-ID: <179732337651.2753826.2732374903914010508@mxe9fb.netcup.net>
+X-Rspamd-Server: rspamd-worker-8404
+X-Rspamd-Queue-Id: 1785D5FB5B
+X-NC-CID: dhdq4TVgF9AkyfRLqqlXi98HzxcRvH6L+d8IHFSeswatk3B/NFw=
 
-Hi,
+On 12/11/26 22:13, Will Hampson wrote:
+> 
+> I used an AI coding assistant (Claude Code) for much of this work.
 
-2nd PR for 7.5, just a single fix to for a build error under a certain
-config option. Few more patches in my queue but they will need to wait
-til next year as its holidays and I dont have time to review them.
+I really need to sit down and improve the documentation to make sure
+they do a better job, as one important detail is missing from your
+report (unless I missed it):
 
-Please pull and let me know if any issues.
+Is mainline (7.4-rc7 or later atm) still affected? At this point of the
+cycle it might be even wise to check linux-next.
 
-Thanks and happy holidays!
+And yes, claude maybe have looked for fixes and found none, but these
+things are sometimes (accidentally or deliberately) fixed in other
+layers and thus easy to miss for humans and AI.
 
-lachlan
+BTW: Charlie-cy Wu, the culprit afaics is a commit of yours.
 
-The following changes since commit cf8d283d5db69d013f68d308a08494e48075f6a6:
+Ciao, Thorsten
 
-  Merge tag 'wireless-next-2026-12-03' of https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next (2026-12-10 11:36:37 +0100)
+> It
+> drove the bisect, wrote the test-only debugfs hook and the test fix,
+> read the traces, and drafted this report. Consider this a proof of
+> human: there is a real person behind this report, and it is not casually
+> auto-generated AI slop. The bisect and root-cause work took about 11
+> hours of active work with me in the loop, over two days and many reboots
+> of my laptop. I ran every test on my own hardware and checked the
+> results. I've been living with this bug since August, and I've tried to
+> keep this report to verified facts so it doesn't waste anyone's time.
+> I'm happy to answer questions or test patches.
+> 
+> Since Linux 7.3, Wi-Fi on my MT7925 is very slow. Pings to the access
+> point average 300 ms to 1.7 s, and tx retries and failures are very
+> high. On 7.2.x the same setup averages 8 ms. I bisected the regression
+> to:
+> 
+>   e9f3f1cc133f ("wifi: mt76: mt7925: add regulatory wiphy self manager support")
+> 
+> Its parent, 9ddb7487aa7, is fast. Loading mt7925_common with
+> disable_clc=1 works around the problem. I found no fix in
+> v7.3.6..v7.4-rc6.
+> 
+> Setup
+> - Framework Laptop 13 (AMD Ryzen AI 300), MT7925 PCIe, ASIC revision 79250000
+> - Firmware: WM build 20261016233029; patch
+> mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
+> - chip_cap = 0x132 (REGD_EN and 11D_EN set)
+> - Country "US" is set from user space, so regd_user = 1
+> - AP on 5 GHz channel 48, 80 MHz
+> 
+> Symptom
+> In the slow state, debugfs txpower_sku (units of 0.5 dBm) shows 0 for
+> every 20 MHz rate:
+> 
+>   OFDM  : 0 0 0 0 0 0 0 0
+>   HT20  : 0 0 0 0 0 0 0 0
+>   VHT20 : 0 0 0 0 0 0 0 0 0 0 38 38
+>   HE242 : 0 0 0 0 0 0 0 0 0 0 0 0
+>   VHT80 : 28 ...   HE996 : 28 ...
+> 
+> In the normal state, those rows are 36 (VHT20/HE242 MCS8-9: 35).
+> 
+> Cause
+> With MT7925_REGD_SUPPORTED, the country is first applied during
+> wiphy_regulatory_register():
+> 
+>   mt7925_regd_notifier("US")
+>     -> mt7925_regd_update()
+>       -> mt7925_mcu_regd_update()
+>         -> set_clc, set_channel_domain, mt7925_set_tx_sar_pwr()
+>       -> regulatory_set_wiphy_regd(US)    (asynchronous; reg_work
+> applies it later)
+> 
+> When the power limits are built, cfg80211 has not yet applied any
+> regdomain to this self-managed wiphy. So every channel still has
+> max_reg_power = 0. I logged this just before the US apply:
+> 
+>   wifi-test: band 0 ch 1   max_reg_power=0 max_power=30
+>   wifi-test: band 1 ch 48  max_reg_power=0 max_power=30
+>   wifi-test: band 3 ch 149 max_reg_power=0 max_power=30
+> 
+> mt76_connac_get_ch_power() then returns min(2 * 0, 127) = 0.
+> mt7925_mcu_rate_txpower_band() sends a limit of 0 for every rate on
+> every channel.
+> 
+> The firmware seems to keep the lowest limit it has received. A later
+> rate-power update with real values does not raise the table. Only a new
+> CLC download resets it.
+> 
+> Before e9f3f1cc133, the notifier ran after cfg80211 had applied the US
+> database to the channels, so the same messages carried real limits.
+> 
+> Reproduction in one boot
+> All tests used the v7.3.6 mt76 driver built out of tree. I used a
+> test-only debugfs hook that calls the driver functions directly. All
+> steps ran in one boot, with the driver loaded once:
+> 
+>   step                                     20 MHz rows   ping avg (50 pings)
+>   after probe (stock order)                0             1772 ms
+>   mt7925_mcu_set_clc(US,0) + rate power    36            9.5 ms
+>   all channels max_reg_power=0 + rate power  0           271 ms
+>   all channels max_reg_power=22 + rate power 0           322 ms  (stays 0)
+>   mt7925_mcu_set_clc(US,0) + rate power    36            9.2 ms
+> 
+> Tested fix
+> In the notifier path (wiphy_regulatory_register holds RTNL), I applied
+> the regdomain to the wiphy synchronously before the firmware update, in
+> mt7925_regd_update():
+> 
+>   wiphy_lock(wiphy);
+>   ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
+>   wiphy_unlock(wiphy);
+>   mt7925_mcu_regd_update(dev, alpha2, ENVIRON_ANY);
+> 
+> With that change, max_reg_power is 22 on every channel when the limits
+> are built. The 20 MHz rows are 36 from the start. 300 pings averaged 8.2
+> ms with 0% loss and 0 tx failures. No warnings in dmesg.
+> 
+> This was a test change, not a finished patch. It only covers the
+> notifier path. The other callers of mt7925_regd_update()
+> (mt7925_regd_init during probe, and mt7925_regd_change from scan work)
+> do not hold RTNL. A proper fix may belong elsewhere. For example,
+> mt7925_mcu_rate_txpower_band() could skip the max_reg_power clamp while
+> the regdomain is not yet applied.
+> 
+> Separately, mt7925_regd_update() hardcodes max_eirp = 22 dBm and 6 dBi
+> antenna gain for every rule. The firmware rule data may carry the real
+> values.
+> 
+> I can test patches on this hardware.
+> 
+> Thanks,
+> Will Hampson
+> 
+> #regzbot introduced: e9f3f1cc133f
 
-are available in the Git repository at:
-
-  https://github.com/MorseMicro/linux-wireless.git tags/mm81x-next-2026-12-15
-
-for you to fetch changes up to 76e59dfa8591861030fdb6c6eeb2e778fce51f0d:
-
-  wifi: mm81x: zero initialise mmrc rate tables (2026-12-15 17:22:13 +1100)
-
-----------------------------------------------------------------
-mm81x 7.5 PR #2:
-- Fix for builds with CONFIG_INIT_STACK_ALL_PATTERN enabled
-
-----------------------------------------------------------------
-Lachlan Hodges (1):
-      wifi: mm81x: zero initialise mmrc rate tables
-
- drivers/net/wireless/morsemicro/mm81x/rc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
