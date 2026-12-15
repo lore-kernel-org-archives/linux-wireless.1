@@ -1,96 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.253
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374452;
-	b=p5UKW4n9PmWhJAbJOO2TWc98oKob8t068xLnvVRThHifgWeZqtcS0ulk04AmAsxF7juc
-	 ENDbOYcQaE/BtZEz73N6uIflxi3uDjw2DFPZX17XPwW8O9HK+sQiNr7340Q5+F1uRz153
-	 cV3fajcE7o9nHw2Fz+pDhcpj3HN7sAhG95CZBP5clxXbx7rzMf9nOCv6GnRVwgXszW3Qs
-	 6IfZgfOt6+OQm/zlNPfltTlKdz1TUujZMkKIZpKmm36SUB3sju+pHbqyw4ogwf5ecs9wW
-	 FEVmGNubH3dFL21o0lLVG4dCz69rm9I1gYkxT6x9PDFa0BzqzA06Y9piznHd2gEy/IA==
+	t=1797375321;
+	b=0PfMVZIihkbYIVAdN8YFAYa3NInPGPOQtFtxgGxNN80MosFJTITX3dr8pDXhh9g5ryOY
+	 r0Kp8/mIrS4abUARQEt+xit8b3j0sf53zzp/BmvfvzpzYTc6MnZ7UyfRN6c5Ya6w5iDko
+	 AOHBvjNWsa2ZB/2Bk3kRd1CRlI/AoIlOYxbWIP1q25jgebBaEBt6iyHBdjZpE6v0veeb9
+	 PXIm+VsR3LiH2w0wEO/iIa+GfVz1UJQpwMNvPoj9XfzbGu9EsA9WQeBpqIjHBVtno9hKB
+	 sFkzKNzkbG237eUQv28JHCK3TCqpyhLzqOy6JhfmWHc1vRGeQdYpB71foA5sN+QT86g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374452;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=3ZPUCN5R68ZwXvP4UxgIyJw6vnYcLmuYya1xzq81XvY=;
-	b=Re1/uTVg56X/4kAhh/+10E3Jv5gCnTjggB82DPtzLA+fij88l56sC0bR5l5mYknmhV8l
-	 0eouWNRrwwdx1/bgWgOsUnlpQLHm73VslI17KPJvy5EXZrz9LHnesxcoJrH9d2vbTqsIM
-	 ilKoMYNSV1N592R6QSaTj+Gz6wdPEU6W4rTen9UtBYK/Ofe2B6U9RG+bK20Qv/bIeB4UG
-	 yVuEW7QM7IGyuxYdBBPdQQ+WHUarkJT7MMEaDWu7/NpsPIDJS+4kEDDVgP4oaa1MsroOi
-	 SIR8jUOY41xoWmJLfxHcYiQGyqwmW3PWp3AJn9zfvf8bNDLbPSGconNdsGoggvx1OVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375321;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SWYTbVCr7szLLqn5Pa/FMdskID7uhvhPhTe+FHAqopU=;
+	b=f+zyqoGwNjfrGPBCiNIhHtjVdxPkX6Bw6EhAzhDeTlQu/BPa25CZu3HzU4FOxaCBPwXZ
+	 hMOx/8qUaauMzQVAKeQHcg0U+S22JJaJ1UFscDzdILQYwvYE2nGmk2AMAaoX/dsQHgW7T
+	 YUkBser83cEXuwTv36S/lqQMUXK3IQwuiT6q06jGKGAimiL7oq59wG1yjop1lLJvGD1IU
+	 feDYPJ5JIq0X6RR2qrJoANapF46Cp61V9mbWvQsnDtKtRy6SiJLttXIhlTowFEuJcyZmA
+	 Uphp+rk4Y71JXgtr6XzIkHhgmhqjgbyfwgkqgwlh4wAhI+OL+22SA/HKImAAF9aPANg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=apa0XByU;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=justthetip.ca;
+	spf=pass smtp.mailfrom=justthetip.ca;
+	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=oYwVAnq+;
+	arc=none smtp.remote-ip=91.218.175.253
+Received: from mta0.migadu.com (out-253.mta0.migadu.com [91.218.175.253])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51AC6606A68C
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 22:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51AC6606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF66C606A31D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 22:55:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF66C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=apa0XByU
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so7572515e9.3
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:40:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797374451; x=1797979251; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ZPUCN5R68ZwXvP4UxgIyJw6vnYcLmuYya1xzq81XvY=;
-        b=apa0XByU3ch7TlV77R+cBAi2MhbNOg61j/mdIei0AFEg5iCenUkiapD9vcsQc+JcSB
-         QK+05rOKZsGi/+O9AN+6YwLoQms1TXp6UMxH/yyqOITWuqMxkHmPy86ofcPxGHBlHGN6
-         voOLwLZhpGHwcCAm3JEukkkznZmSUvyWAjU19VBrwpHzQ/5antLYrtc+tTZrPHPf4mOT
-         3q1aW/B4kcIIpHQLN7+o7GdzaDF13k1FDTiOvjcJUe888ut1qJL+ypB3ID1oxoZX+Bfj
-         9663xdct2u8lf8+Xv5OubADzyAd0xWP+GCgVbdwqt64q8D7jQtXt64IjgGLh4EW7jNTX
-         FAbA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374451; x=1797979251;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3ZPUCN5R68ZwXvP4UxgIyJw6vnYcLmuYya1xzq81XvY=;
-        b=cl7nc1RyYZ+K9dTF9l+q9GYE6L/LDzEL2Hb2I6ZCChWc/vKkUQ0aM0wj6+YB/8afHU
-         eCXjEo9hNFiJD6zrSDDedZDfoVSjlzCYHb/vjdxUrgfVPWE7eZJ1Uq0B3tbiBgIxa9Td
-         GGY18gp4x+q4Q78q2Ylm2outPNZUDyw5HGUEd2ZZR8edSzBluKMea/Qq0nZQ9BexBiml
-         Cre9dc6P3ZCMkfTv0z5TogfnFoyQoAyPvE7dM/gtszDpuWFio8nia+hQevVwgLsHGzut
-         62DH+vlCzLcnDhoIRZK80bATqCL+BCJAXJ46T3wSLAWLKElJ7PcdO1hmdWcu+9HFtd5m
-         M9+g==
-X-Gm-Message-State: AB4q+uGshLaj3FDdKkdZLgXv6pOvFtbxowOALiHMDO3Hvfk473yuwrYl
-	MdGFWW6HwOofVCykiQwXm0SwBBLvuwbxVtIcs/I1qQVqMPGrWUlcvXy6
-X-Gm-Gg: AZFdTZd/4valmkChnHawPKFZNdTjyHdP7mG6+k7XCE/Xe4vZiX3vdy/hoL4s3gnTCCv
-	mWNpd5YPtOwgPGP5qix8xlmIojsjJhc7Qx6JFomlWb5rDOvKcbG8HAoeQzZlH8fIzH9bvZeJzx3
-	dWvB4N7rmr9NuzrnEJbRqxCpCnOuVVgT+lDdvdqeHq5KTMl0PYUWtnFl/4D1IGbbgDv54q45hfF
-	D20modU3LkVb3klarg8afhY/as7QjigkbyfoV3uLCUViYwsf9mhssLM8q+8orA9I8BTAT7ERDI1
-	GWClL08I1jwfkFaQPJgd5WGfaw3MLanfLq8TUCl9339HFT3v2KkasAr6ROQ/NS93sSKdmfQsrqB
-	8Z72j3PmhiIL/smN95x/YgxDVbqVdt1cZ/Becvolq3dMj9GC9UZRP/tSSYj7H739Q6RGIhFPIbF
-	oTDpJ3WRJnH/IEuucVDs+RQFCFdCA/e9tAZg1koRQvjJJsfm043pRrXZjswF8dUO1OtXMpxpF0h
-	iV+j704zqUrG6WeAjQNLxtDRQgJU+2yoF6wCE2oBpHTJB+jTdej/2jEOP3RnZQGo47jD7oAP7s5
-	hDVAqhR0atJKqYehFoojhbHrhkg=
-X-Received: by 2002:a05:600c:64c7:b0:4bb:76d9:f81a with SMTP id 5b1f17b1804b1-4bd92e5213fmr13779415e9.34.1797374450732;
-        Tue, 15 Dec 2026 14:40:50 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aae6sm1426451f8f.5.2026.12.15.14.40.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:50 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-wireless@vger.kernel.org,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=oYwVAnq+
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=0roXYHi6V6qcVHjh6OiHUYpAv9B1Ot9NAiSIXjNZhdc=;
+ c=simple/simple; d=justthetip.ca;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797375317; v=1; x=1797980117;
+ b=oYwVAnq+IplNG09l119jhLQDL6KXr+GbbZ7cStFj/k6ZBGHQcIYSiWNojIhXjjNzD+RPtNPa
+ TLxUCtWedlvLF+ZOxYOWImyCFK3jG2e3i749cYY1ZaK68WEjqIcd8DubFpD1qXCAWkUcRUh1Xb8
+ IfkRy5gUpEuOHaaaOa5ryg13GAChlX0s3DvXUNcsiBSBrUGDWXwwc78OEF9SLS2QZBHBnU1Mpje
+ i7M1yCYXuy2wyZ1WSN+UCGw3Fomb7eitS1wI1B/6I7x8J/sZ8/6mGoXp/PBSE0RqrZjwCjacF25
+ e7dHi7+SoAnMgyOV77ZsBl++sDp7KIX7+wNZym9ZSg4aA==
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e2a0e2732d120388;
+	Tue, 15 Dec 2026 22:55:17 +0000
+X-Mizu-Trace-ID: e2a0e2732d120388
+X-Migadu-Flow: FLOW_OUT
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
+To: =?UTF-8?q?=C3=93scar=20Alfonso=20D=C3=ADaz?= <oscar.alfonso.diaz@gmail.com>
+Cc: synicalkid@gmail.com,
+	Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
 	Johannes Berg <johannes@sipsolutions.net>,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com
-Subject: Re: [RFC PATCH 25/25] wifi: brcmax: add Kconfig, Makefile and MAINTAINERS entry
-Date: Tue, 15 Dec 2026 23:40:46 +0100
-Message-ID: <20261215224046.182871-1-wafgo01@gmail.com>
+	linux-wireless@vger.kernel.org,
+	fjhhz1997@gmail.com,
+	brite.airgeddon@gmail.com
+Subject: Re: [PATCH v4] wifi: mac80211: fix monitor mode frame capture for real chanctx drivers
+Date: Tue, 15 Dec 2026 15:55:06 -0700
+Message-ID: <20261215225506.22058-1-lucid_duck@justthetip.ca>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-266744@kernel.org>
-References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213113411.2139181-26-wafgo01@gmail.com> <sashiko-outbox-266744@kernel.org>
+In-Reply-To: <CA+bbHrWZoAHK9Fy6vVNHD+GnmDsiRRa3iouJQNsAz=2sQUtDvw@mail.gmail.com>
+References: <CAD_8ym9gtjYJPPBRtm=birBj3CWipgY=k5=YwSqEMfaETkibYA@mail.gmail.com> <CA+bbHrV63Kk_67NsJK3JHte_6-k83wyBayu2c02dJ7kZZsvn8Q@mail.gmail.com> <CAD_8ym-wHH9nbkoRkGXJzc2i9=Vvp1Cy+kh+tYHG4gjwwUwk3g@mail.gmail.com> <20261209181516.18605-1-lucid_duck@justthetip.ca> <CA+bbHrWBrG0_8=piP4By=BR5_U+awxqokTVrHDGb=AayQYqRiQ@mail.gmail.com> <20261215211606.19033-1-lucid_duck@justthetip.ca> <CA+bbHrWZoAHK9Fy6vVNHD+GnmDsiRRa3iouJQNsAz=2sQUtDvw@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,12 +76,28 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, both fixed in v2:
+On Tue, 15 Dec 2026, Óscar Alfonso Díaz wrote:
+> Could you provide the exact Git repository, branch and commit you used
+> for your 7.4-rc2 tests with Felix's mt76 tree?
 
-- BRCMAX depends on BCMA and BCMA_HOST_SOC, like BGMAC_BCMA.
-- brcmax_tone_load() keeps the phase in an s32 (max 92160), no 64 bit
-  modulo.
+It was a whole kernel built from Felix's tree, at afe54fd58a87 from
+22 November. He has rebased since, so the commit is no longer on his
+mt76 branch, but it still fetches by its full hash:
 
-The driver v2 comes as its own RFC series; PMB and bcma go separate.
+    git fetch https://github.com/nbd168/wireless.git afe54fd58a8781c1e96b81e42bbb67851a61ed18
+    git checkout FETCH_HEAD
 
-Wadim
+Then either series on top, or both, straight from patchwork:
+
+    [1] Aaron's v2 first, then mine:
+        curl -sL https://patchwork.kernel.org/series/1201867/mbox/ | git am
+        curl -sL https://patchwork.kernel.org/series/1225334/mbox/ | git am
+
+    [2] curl -sL https://patchwork.kernel.org/series/1219771/mbox/ | git am
+
+Felix applied [2] to his mt76 branch on 15 December, so its current head
+already has it if you'd rather start there.
+
+Thanks for setting this up.
+
+Devin
