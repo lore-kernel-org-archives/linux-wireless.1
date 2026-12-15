@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358893;
-	b=pawMxBY3NdTGSASZmSs5HMYaZsSvznNQXM41JSqia0XitrJoIf36ktZP96CGYRfktjv8
-	 jWsb28581ThrzAoFFGcdj7cuemvc/5YzHSH7luXuqaEAzK3u3ztLbEeS+d2T/rcNu5yHH
-	 w99zMdxRaM1+xtgBcFrRvjcabQxBWar6LI1uhee2zosNYPnFLUx/6daCRaNz0/m2z+El4
-	 T9rEF/P2Rbnz6HWKAm4QSVA8g4Wt7pSbW28hdztNiIJ1hHzPgBuWW9lalWhE66h1msfua
-	 CiFniA27Uz89RMgaatMKs7ibv4V5t7duEccB/ByDNf7OwYlZ+1TrXbeMLM6Hw5yQ5fQ==
+	t=1797359125;
+	b=2ZG6IXaUm1MynsrFHuLw+Bmu0GbKSqiN8pj2A83l1XTN8k9KFfl5fAshdJx/2GV/OK+Q
+	 rMWWXycdvODJwjhkt4DXhROvDTK/xgcwHUt3BKHjlqI3K5k4HyhLf8RqJbSwnaPOJQu3e
+	 cRUvui7RqR7K+qYpYOCN4kxaSOl2XoNzEvywVciAby6F6lnborrYIqWSF4e5GSgDFOKwZ
+	 4gjp9ihxIE8SMBTUETc5AF8bHNg0L/elq6f1GQETdtYaZUOgmU4kslJ3fyQRJEL0qS2tO
+	 B8QDOY4hvFsxTLe6Uq+mMQdzBcvGF27vU+FyhLjnSV5DicMrvmjMhBdLwFliBHSch1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358893;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ELByeqUtNvx96EmbTwr8uyT2vo3iVDLhHskMSxXYKDE=;
-	b=UReqbM+Zoa9RdVrEnEoNnDsxjd32FWigTjkS5LLdmvssOlkFVQ1alcQRiAZorLOI9NFA
-	 dNhtzyno8z9HVoj6wnXH1kzQIqJk6uRygZ1ox46dZ80m27JfRCNjnbztWgtt7l/esp6Af
-	 17uCxHd1MGxU2Z9lM79SP87Bq9Mb4n6stimvE15UCIY8gzOUcfEgQjxhMaZ7jPDYq91N6
-	 txJQnvoF9m/GKXBsczMrP22NuSjI064CtlzYVf3MvhX/y2qimoQ4uledHPuvBn3huSGEg
-	 DFMUDpe5DPRBgrBXJx35koqFxhw35gFmF0g4dIDGXJ3+ZFdZhAnP/dnMshur/hFoAMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359125;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
+	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
+	 MIME-Version:Content-Disposition:X-Virus-Scanned;
+	bh=vgDy43Ea3wjKL+a6iaN4jk2makFAmFK6oYZSIOcvgQc=;
+	b=lmgE56ML6o6wVHqtdKR5gmbk9Fc9/a22NRVIqQ6yT7oLlvQJMKbtUoFVUyKow08UN2NG
+	 MzzsfklXmIBG9bQlvv6KbHnui2RFq8HLrGcBkojV6Aao6wL9FbJuwMDEatuVXh+OLCc5q
+	 co66IuIRIn6C0j82A0P2rF2ZUz2GQGLlBRzaCVAGqSdy5J3asPGoWyhGcPGKRIAADlp3D
+	 3aF0nZ4kdt8mUBhJsstf8/hrIfhtyfzAAJ7SafV0UxDIeEQSiqsRD7gJSVKMxxWUVfrAG
+	 LmNGE1+287CsM2S8SewQP4N3czj9qFPxhjn06t0RLVCMPpu8XCrLJ5fq5oDrTmki+Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="pNe54u/G";
-	arc=none smtp.remote-ip=91.218.175.45
-Received: from mta0.migadu.com (out-45.mta0.migadu.com [91.218.175.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=kb7Zm0dE;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68378606A31D
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 18:21:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68378606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37FC606A31D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 18:25:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37FC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pNe54u/G
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=RHHgWsxwxuqDo7xUzgdHqS1eQH/DYh70kUCX1WpZGQY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797358890; v=1; x=1797963690;
- b=pNe54u/GKsJ4HqgmCZOUEXE/h3h4K+VnK9aZzH6lkHOPrutrqzmG8qhjmMnMiuq/cCSiMk59
- qw8RZl4To8IRsV1r1DA/SqjHpTYRYoLfPDdfdcLbpMP+Uiz+fPS7SMs3QpN5KGbezPTConTwhG4
- tCmwKqnX4otJGC7P+hio64Zs=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b56ff9744a0ab552;
-	Tue, 15 Dec 2026 18:21:30 +0000
-X-Mizu-Trace-ID: b56ff9744a0ab552
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: PN Scripts <office@pnscripts.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org
-Subject: Re: rtw88: 8821au: USB -110 timeouts under sustained download, then rtwdev->mutex blocks NetworkManager
-Date: Tue, 15 Dec 2026 19:21:29 +0100
-Message-ID: <20261215182129.136483-1-luka.gejak@linux.dev>
-In-Reply-To: <9352ce42-0584-497f-babe-5d52c9c91984@pnscripts.com>
-References: <9352ce42-0584-497f-babe-5d52c9c91984@pnscripts.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=kb7Zm0dE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
+	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description; bh=vgDy43Ea3wjKL+a6iaN4jk2makFAmFK6oYZSIOcvgQc=; b=kb7Zm
+	0dEG1E73Si2p3HxfajPaWaO80saJqanLYVRntrhfUbBg8bFkiryGL35ObrEwokoMSev+87C2bvecL
+	zZHii0yBUz8KhwjMl8Cbyw0F3bYBCQtsYNR3/zx4TqS19MiE3KW5B3ZVWs+G/pi97H24kCewhIgtI
+	i3s6lp+WA+LLNzQNa3AkNMYkuOZ7oTHfYnSnmbOLGTc6pOI5gtKf+jphKqDVmVIox6cMsMvDO6bVf
+	VXkGjw5hIB3H5JviReSk4xJLU1g+bt23UDrApaa8C7PUQLNrRMDQOuaBoA3FPquRAKFfsTCW9Ss7M
+	NGsdXuZIi3Sy3XaFjZGSJT/KH5oBA==;
+Received: from sslproxy04.your-server.de ([78.46.152.42])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xdXDA-0004bi-0v;
+	Tue, 15 Dec 2026 19:25:15 +0100
+Received: from [192.168.0.33] (helo=mail.your-server.de)
+	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xdXD9-000Pir-22;
+	Tue, 15 Dec 2026 19:25:15 +0100
+Date: Tue, 15 Dec 2026 19:25:15 +0100
+Message-ID: <20261215192515.Horde.Bhikivmhl86LIbo7zkHaOYB@mail.your-server.de>
+From: martin@rfdeck.de
+To: noliox <noliox@proton.me>
+Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+ linux-wireless@vger.kernel.org, pkshih@realtek.com
+Subject: Re: rtw88: RTL8822BU (2357:0138) in USB3 mode: chip rewrites
+ REG_LED_CFG bits under load, throughput drops 3-7x
+References: <D04iKGmP_mh7nZPpMULYtCQzmTqJ9dNsOeqAapYYpI9SZvcMUUm0V59DFeN6uz-ubdC5-1zxxyJWxW1shs6uClIvs07N_tQ5vgkRNg8o3Sk=@proton.me>
+ <0b2383fe-a9cd-4997-a6f3-1e5530a56fcf@gmail.com>
+ <20261212165831.Horde.FKoglxajg9ajXfiRPSAkfQk@mail.your-server.de>
+ <tRJtZT3KmHNbT4a2npZzOfsClTR5gqiDRqAUzjenasUrYlXKcfEd2z9hPLXx-s2eu_kZ2rJ-U2Qz5MHhq-NtCXNNSaDXID4rZccZq9acEYM=@proton.me>
+In-Reply-To: <tRJtZT3KmHNbT4a2npZzOfsClTR5gqiDRqAUzjenasUrYlXKcfEd2z9hPLXx-s2eu_kZ2rJ-U2Qz5MHhq-NtCXNNSaDXID4rZccZq9acEYM=@proton.me>
+User-Agent: Horde Application Framework 5
+Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,27 +78,68 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Disposition: inline
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28212/Tue Dec 15 07:27:45 2026)
 
-Hi PN Scripts,
+On 14/12/2026 12:56, noliox wrote:
+> 2. Bit 24 changes between consecutive reads in my usbmon captures, but I see
+>    no host write that sets it to anything other than the value it just read
 
-Thanks for including the stack trace. Could you share the full kernel log?
+You are right, the toggling of bit 24 does not show that. I take that
+part back.
 
-On Mon, 14 Dec 2026 16:57:31 +0200, PN Scripts <office@pnscripts.com> wrote:
+We ran both checks with the same adapter and host as before (RTL8812BU
+2357:0138, rtw88_8822bu, firmware 27.2.0, kernel 7.0, 5000M). The AP is
+an MT7921AU on the same xHCI, channel 36, VHT80, TCP iperf3 alternating
+60 s down and 60 s up.
 
->   INFO: task kworker/u16:2:49 is blocked on a mutex likely owned by
->         task kworker/u16:3:76.
+1. LED trigger off (echo none > /sys/class/leds/rtw88-*/trigger), 0x4c
+    and 0x64 read only through debugfs read_reg at 50 Hz (one run at
+    10 Hz), signal about -15 dBm:
+    - About 23 minutes of load in five runs (the longest 7 minutes).
+      0x4c never got bits 31/29/28/26.
+    - About 58,000 clean reads, and no single read in 0x4c or 0x64 that
+      differed from the reads before and after it.
+    - Control run, same setup with the default tpt trigger, 0x4c read
+      every 2 s: it changed to 0xb4088182 after 10 s of download, with
+      no message in the kernel log.
+    - The runs were cut short by a USB hang under upload (see below).
+      During a hang the reads fail with -110. Without the trigger, 0x4c
+      was normal again after every hang. With the trigger it kept a new
+      wrong value, 0x21202222, until the adapter was unplugged.
 
-I'd like to see the stack for kworker/u16:3:76.
+    So in our data the change needs the LED trigger. That fits
+    rtw8822b_led_set() writing back a wrong 32-bit read of 0x4c. We did
+    not catch a single wrong read directly outside the hangs.
 
-The register errors look like the activity LED update. I wonder if the
-watchdog was running calibration when the disconnect got stuck. It
-holds rtwdev->mutex and keeps going even when the USB requests time
-out. If that's what the stack shows, we could try stopping calibration
-when a request fails.
+    Looking at rtw_usb_read() for this: if usb_control_msg() fails, the
+    function still returns usb_data[idx]. That is a slot in a 128-entry
+    ring that rtw_usb_write() uses as well, so the caller gets whatever
+    was last in that slot. The error is printed at most four times per
+    module load (the static count), and a short read is not checked at
+    all. A read-modify-write such as rtw8822b_led_set() then writes the
+    value back. That would explain the fixed 0x21202222 after the hangs,
+    and a change without a message in the log. Would it make sense for
+    rtw_usb_read() to tell its callers that the read failed, so that
+    rtw8822b_led_set() can skip the write?
 
-If you run the test again, a usbmon trace starting before the drop
-would help too.
+2. Weak signal: we could not lower the AP's TX power (mt7921u accepts
+    "iw ... set txpower fixed" but stays at 3 dBm). With distance and
+    shielding we got to -65..-67 dBm, station TX VHT-MCS 4, 2 SS,
+    162-194 Mbit/s. That run ended after 1:28 min in the USB hang before
+    0x4c changed, so we cannot answer this yet.
 
-Best regards,
-Luka Gejak
+The USB hang: in 6 of 7 runs, always during upload, both adapters on
+that xHCI get -110 in the same second. Usually mt7921u reports first
+("vendor request req:63 ... timed out, marking bus hung"), once
+rtw_usb_reg_sec() on the 8822BU. The MT7921 recovers by a USB reset
+after 15-28 minutes; the 8822BU then stays associated without traffic
+until rtw88_8822bu is reloaded. It happens with and without the LED
+trigger, at 0.5 to 50 Hz polling, with and without an extension cable,
+and at both signal levels. Three days earlier the same load ran 20
+minutes without it, so we cannot pin it on either driver yet. For the
+weak-signal check we need a setup without it (an AP that is not on the
+same USB controller); we will report back when we have one.
+
+Martin
+
