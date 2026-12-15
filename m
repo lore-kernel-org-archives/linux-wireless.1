@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359125;
-	b=2ZG6IXaUm1MynsrFHuLw+Bmu0GbKSqiN8pj2A83l1XTN8k9KFfl5fAshdJx/2GV/OK+Q
-	 rMWWXycdvODJwjhkt4DXhROvDTK/xgcwHUt3BKHjlqI3K5k4HyhLf8RqJbSwnaPOJQu3e
-	 cRUvui7RqR7K+qYpYOCN4kxaSOl2XoNzEvywVciAby6F6lnborrYIqWSF4e5GSgDFOKwZ
-	 4gjp9ihxIE8SMBTUETc5AF8bHNg0L/elq6f1GQETdtYaZUOgmU4kslJ3fyQRJEL0qS2tO
-	 B8QDOY4hvFsxTLe6Uq+mMQdzBcvGF27vU+FyhLjnSV5DicMrvmjMhBdLwFliBHSch1Q==
+	t=1797360573;
+	b=BIrMqp+optLuvvixcs02rpr5sFFsq/0VQjurM5MUEMwxuvchs9WCEpVKalZLSYMiVsZq
+	 tt40kOUHsz5cE2EvlapL5K/jOHU/zrWP/XVyGiI0SaHWrF5CLSQAr+k4cetLWuYe5zqiF
+	 I5UCPq24+lREeIIWlS8E8wKl5QYGeNnXB5lRgYUtL42TUSV+gh9d2zVWt3i4+12k0As1+
+	 8jHrsqMVFH5lBRUgEuLcdg64HmuLyUinZ9Sj2NPpu9QdkSQBDyftt3IIu761+dqzFsp8F
+	 gYcAkJMPS9/3S1E4L9cm/8yZohI392pRoFnJNxnzlJ7Sm3IJhr2xNOwzv4TPirdvkQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359125;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=vgDy43Ea3wjKL+a6iaN4jk2makFAmFK6oYZSIOcvgQc=;
-	b=lmgE56ML6o6wVHqtdKR5gmbk9Fc9/a22NRVIqQ6yT7oLlvQJMKbtUoFVUyKow08UN2NG
-	 MzzsfklXmIBG9bQlvv6KbHnui2RFq8HLrGcBkojV6Aao6wL9FbJuwMDEatuVXh+OLCc5q
-	 co66IuIRIn6C0j82A0P2rF2ZUz2GQGLlBRzaCVAGqSdy5J3asPGoWyhGcPGKRIAADlp3D
-	 3aF0nZ4kdt8mUBhJsstf8/hrIfhtyfzAAJ7SafV0UxDIeEQSiqsRD7gJSVKMxxWUVfrAG
-	 LmNGE1+287CsM2S8SewQP4N3czj9qFPxhjn06t0RLVCMPpu8XCrLJ5fq5oDrTmki+Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360573;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=wRfoYgb4Y2ZJvptDKyfUKr9EB7pt+ttsN/X7BfsOoPfX3KsLaOPZmDQbGO7XVJjOi1+H
+	 rrRrAlWyv6ve22WTftecFbJuxt0g85JFdj+eMflz8vz3t8h/0K10MLY3Jy5QRaPulusHH
+	 FJe4lSENmuyq/SFsOjG2E7V3v73PSoAc+esYN1l7wUzg8bktkwi0fWBfH3D0eC9BeSRfi
+	 Pm2d9ibGM+GbTU6DH7pDmq7jTvgxjY6D2QheE4aYYJlEL0HolmC2MnpIoTEQVRXYHBvLo
+	 PfR1np472BPm9uDC9aKAHD4nCDf0fifDQuyb3Q8fNAEgdLxAYVsiMAVfu0j4wFs/WXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=kb7Zm0dE;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BqT/V025";
+	arc=none smtp.remote-ip=95.215.58.9
+Received: from mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F37FC606A31D
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 18:25:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F37FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B79606A33D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 18:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B79606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=kb7Zm0dE
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description; bh=vgDy43Ea3wjKL+a6iaN4jk2makFAmFK6oYZSIOcvgQc=; b=kb7Zm
-	0dEG1E73Si2p3HxfajPaWaO80saJqanLYVRntrhfUbBg8bFkiryGL35ObrEwokoMSev+87C2bvecL
-	zZHii0yBUz8KhwjMl8Cbyw0F3bYBCQtsYNR3/zx4TqS19MiE3KW5B3ZVWs+G/pi97H24kCewhIgtI
-	i3s6lp+WA+LLNzQNa3AkNMYkuOZ7oTHfYnSnmbOLGTc6pOI5gtKf+jphKqDVmVIox6cMsMvDO6bVf
-	VXkGjw5hIB3H5JviReSk4xJLU1g+bt23UDrApaa8C7PUQLNrRMDQOuaBoA3FPquRAKFfsTCW9Ss7M
-	NGsdXuZIi3Sy3XaFjZGSJT/KH5oBA==;
-Received: from sslproxy04.your-server.de ([78.46.152.42])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xdXDA-0004bi-0v;
-	Tue, 15 Dec 2026 19:25:15 +0100
-Received: from [192.168.0.33] (helo=mail.your-server.de)
-	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xdXD9-000Pir-22;
-	Tue, 15 Dec 2026 19:25:15 +0100
-Date: Tue, 15 Dec 2026 19:25:15 +0100
-Message-ID: <20261215192515.Horde.Bhikivmhl86LIbo7zkHaOYB@mail.your-server.de>
-From: martin@rfdeck.de
-To: noliox <noliox@proton.me>
-Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>,
- linux-wireless@vger.kernel.org, pkshih@realtek.com
-Subject: Re: rtw88: RTL8822BU (2357:0138) in USB3 mode: chip rewrites
- REG_LED_CFG bits under load, throughput drops 3-7x
-References: <D04iKGmP_mh7nZPpMULYtCQzmTqJ9dNsOeqAapYYpI9SZvcMUUm0V59DFeN6uz-ubdC5-1zxxyJWxW1shs6uClIvs07N_tQ5vgkRNg8o3Sk=@proton.me>
- <0b2383fe-a9cd-4997-a6f3-1e5530a56fcf@gmail.com>
- <20261212165831.Horde.FKoglxajg9ajXfiRPSAkfQk@mail.your-server.de>
- <tRJtZT3KmHNbT4a2npZzOfsClTR5gqiDRqAUzjenasUrYlXKcfEd2z9hPLXx-s2eu_kZ2rJ-U2Qz5MHhq-NtCXNNSaDXID4rZccZq9acEYM=@proton.me>
-In-Reply-To: <tRJtZT3KmHNbT4a2npZzOfsClTR5gqiDRqAUzjenasUrYlXKcfEd2z9hPLXx-s2eu_kZ2rJ-U2Qz5MHhq-NtCXNNSaDXID4rZccZq9acEYM=@proton.me>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BqT/V025
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360569; v=1; x=1797965369;
+ b=BqT/V025CHrEATFaoG5ypjH237dsQlg7lCow/sTvM/tpJpzChr9ragaHfHckoxAyLd3kbmbw
+ rJrLtUuNyaRj7bW7v3WY9g37dCtaSkv+72RlYhBNCwjA8L//KgcLCeWDD8XiH00nqbHbTlg7LoS
+ tRl/emYBzaIKUBKtmm5l/src=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -78,68 +58,196 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28212/Tue Dec 15 07:27:45 2026)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 14/12/2026 12:56, noliox wrote:
-> 2. Bit 24 changes between consecutive reads in my usbmon captures, but I see
->    no host write that sets it to anything other than the value it just read
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-You are right, the toggling of bit 24 does not show that. I take that
-part back.
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-We ran both checks with the same adapter and host as before (RTL8812BU
-2357:0138, rtw88_8822bu, firmware 27.2.0, kernel 7.0, 5000M). The AP is
-an MT7921AU on the same xHCI, channel 36, VHT80, TCP iperf3 alternating
-60 s down and 60 s up.
-
-1. LED trigger off (echo none > /sys/class/leds/rtw88-*/trigger), 0x4c
-    and 0x64 read only through debugfs read_reg at 50 Hz (one run at
-    10 Hz), signal about -15 dBm:
-    - About 23 minutes of load in five runs (the longest 7 minutes).
-      0x4c never got bits 31/29/28/26.
-    - About 58,000 clean reads, and no single read in 0x4c or 0x64 that
-      differed from the reads before and after it.
-    - Control run, same setup with the default tpt trigger, 0x4c read
-      every 2 s: it changed to 0xb4088182 after 10 s of download, with
-      no message in the kernel log.
-    - The runs were cut short by a USB hang under upload (see below).
-      During a hang the reads fail with -110. Without the trigger, 0x4c
-      was normal again after every hang. With the trigger it kept a new
-      wrong value, 0x21202222, until the adapter was unplugged.
-
-    So in our data the change needs the LED trigger. That fits
-    rtw8822b_led_set() writing back a wrong 32-bit read of 0x4c. We did
-    not catch a single wrong read directly outside the hangs.
-
-    Looking at rtw_usb_read() for this: if usb_control_msg() fails, the
-    function still returns usb_data[idx]. That is a slot in a 128-entry
-    ring that rtw_usb_write() uses as well, so the caller gets whatever
-    was last in that slot. The error is printed at most four times per
-    module load (the static count), and a short read is not checked at
-    all. A read-modify-write such as rtw8822b_led_set() then writes the
-    value back. That would explain the fixed 0x21202222 after the hangs,
-    and a change without a message in the log. Would it make sense for
-    rtw_usb_read() to tell its callers that the read failed, so that
-    rtw8822b_led_set() can skip the write?
-
-2. Weak signal: we could not lower the AP's TX power (mt7921u accepts
-    "iw ... set txpower fixed" but stays at 3 dBm). With distance and
-    shielding we got to -65..-67 dBm, station TX VHT-MCS 4, 2 SS,
-    162-194 Mbit/s. That run ended after 1:28 min in the USB hang before
-    0x4c changed, so we cannot answer this yet.
-
-The USB hang: in 6 of 7 runs, always during upload, both adapters on
-that xHCI get -110 in the same second. Usually mt7921u reports first
-("vendor request req:63 ... timed out, marking bus hung"), once
-rtw_usb_reg_sec() on the 8822BU. The MT7921 recovers by a USB reset
-after 15-28 minutes; the 8822BU then stays associated without traffic
-until rtw88_8822bu is reloaded. It happens with and without the LED
-trigger, at 0.5 to 50 Hz polling, with and without an extension cable,
-and at both signal levels. Three days earlier the same load ran 20
-minutes without it, so we cannot pin it on either driver yet. For the
-weak-signal check we need a setup without it (an AP that is not on the
-same USB controller); we will report back when we have one.
-
-Martin
-
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
