@@ -1,11 +1,11 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797346652;
-	b=Hpj50dREo9jD9IpZQ1qRzfTyNJq1g5rzwqGHV7bYqk+o68q+D6tdwZaodUzheKtkTRUB
-	 QNNfaSQPRbBDPb5HdTFPycVoHTwcLL/NEavdo42Y1z7+9IW/5Aqe0VRGO8YdbfSmmOFVE
-	 ediKDdV5zLLZJERthKRFaW093zEWSxc61SvnlppljCgObvRpNznvL4/zqlRY+axhgOqof
-	 AicfeyOHx+alNFyfzQHCQTwV+sQCTjqTHgTDNK9lhn5J3UDTOZ2qm8DnFYzt/ckXz36P8
-	 7wjo5DdC1B0s19+3JWOlz16pY17ow8BwljPESsI+WPLXAE6oPlEse+rPxT4NOadHVmQ==
+	b=HNwHNx30Unv/XWfufLXTxYmLx0/sR1x/QEm1BFUVzMeii2h5jpxoi4YnWHifYODHRu9d
+	 p4Y4/T697q0T/7TBX3G60Co5M/sBhgP25QdPGLHcw/JgUODfnTJpO/0j/9b3+26JFAEGb
+	 BT6TWSFCySUOHMm5UQsX7lSsN63IJ+iuWZzWIgboJUc8IWgHA12zCWEqKrthP1Tep7WUc
+	 v7Z07TpKG0BCdwmwe99WS0ea3fLBh3v3k7JKO+osHxBM93lXNehk9W+2xh3o2kmGdqsOq
+	 NExhfRW4xzwlc+4T2N1pXkv5R4FB27h486HVFW8e/JrOL3y0KZvQ8t0BsvYawrYjJDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797346652;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
@@ -13,37 +13,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=qeeBsP/pBx1lbSSr9nD1dTzhp5gLtBlpuMDinFXfiJA=;
-	b=lcSYwZtuGM24g4AQ826YPOd6wuHoIujjiSCvlu8NHGvCD60GGgYju8tZJaq/BIzx6xcu
-	 guK92uBGuBky/huCHNra+0TOXuL7JzT3vDupoW4njGa9bKaoQy5HCMF/zjZIFVswNzRke
-	 msvtOhvUj0yvnMgXV5JDI4ihkEkfQM0n2XX4QSffjAsS6/E+YLBES68tC/U2imDkhWVAi
-	 26NfxJWBlbHi8bvt1gReXjBXSsvNUtdj5/iI6pYbzNoJEWL5U5PFdnY8G47LqQjMOBRfr
-	 R9xO8kKmdtmo9JNZQOgy93gwCH9WpEx07IeqrJzLRoycAfackamImv3hW7DwB/0gxVA==
+	bh=Q57IXm4IC+jaoTTMJUh54sn36UWCqOxbrvAT7MB65Lo=;
+	b=xqZaZlfE+0m6fiympey6E637+iG5YD6YcqLtWNU+Ng5IEGKD5AbK9eSABJz7RwIv8Jkf
+	 W21l2vD486V88QgrYpMA1TBkv0CmRzlSVzGqfr8Z14HmpjuNPhvEVlmpugk3U08ox3hIB
+	 1koc7VNzLPCYO3I8lRZBBH//e7sM5Rjda+H9jifX3yKiXcR4pbOyV/sdcuWY7Hf8WhwN1
+	 2oPqw7eHaId6Ev16CXLN6DC/zijXTc3/8jSuRUvZqy+PMqACTgcXSH5iWCW1i0g+EU9fD
+	 jusNcRln5l8v2w/oSrfoKKRdtM+UwjDtDBJ25MK1Wgtl8Zz/3OtOQndhlfJbHcpUAVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="FFDF/Cx/";
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hRLpxFJe;
 	arc=none smtp.remote-ip=210.61.82.184
 Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E729D606A6BC
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E729D606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F047E606A69A
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F047E606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=FFDF/Cx/
-X-UUID: d6877b0cf89711f1a7aecdb2598be72c-20261215
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=hRLpxFJe
+X-UUID: d58e7624f89711f1a7aecdb2598be72c-20261215
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=qeeBsP/pBx1lbSSr9nD1dTzhp5gLtBlpuMDinFXfiJA=;
-	b=FFDF/Cx/YLBjKVHsOl9cO94WoGe038M0gTXyaC+cerYact0wgLk+WOFANP+1YNjNCzsjpIi2TSqRK4EzAVaKVwdIxXaAEz/AKOlt3UigSsXXif85BP9Nlhq5MK+GyBnIsV7j8usdk/dY0OLMCfB3pMAEjGbyUBvMhuVwBRV/6GU=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=Q57IXm4IC+jaoTTMJUh54sn36UWCqOxbrvAT7MB65Lo=;
+	b=hRLpxFJeygYLX3q+9+tzYDquvlC5fRx7J4o5K25BWyo6yidsjIwIhI0tI3XP/r0ip3xmNrnSApsO3W06YN1mS/ALO8XS9hIZQDZV7FioVPFwEhbwhk1pq6cQjynZXeaw8z/d76rCoOl9fHDzwNHIZxD4hsRF3M0T2ZydRWWukDQ=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:dcd6dacf-7c08-420e-a9b9-f668b65906c9,IP:0,U
+X-CID-O-INFO: VERSION:1.3.22,REQID:a8114154-c188-4c8b-8fa6-ce13501943cf,IP:0,U
 	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
 	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:99ef5bd4-0044-43bb-a2c6-bc47c0fbb17f,B
+X-CID-META: VersionHash:d36851b,CLOUDID:9bef5bd4-0044-43bb-a2c6-bc47c0fbb17f,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
 	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
 	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,18 +51,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d6877b0cf89711f1a7aecdb2598be72c-20261215
-Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
+X-UUID: d58e7624f89711f1a7aecdb2598be72c-20261215
+Received: from mtkmbs10n2.mediatek.inc [(172.21.101.183)] by mailgw02.mediatek.com
 	(envelope-from <emery.hsin@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1234022085; Tue, 15 Dec 2026 22:57:24 +0800
+	with ESMTP id 1810118434; Tue, 15 Dec 2026 22:57:23 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 22:57:23 +0800
+ 15.2.2562.56; Tue, 15 Dec 2026 22:57:21 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
  mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:23 +0800
+ 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 22:57:21 +0800
 From: Emery Hsin <emery.hsin@mediatek.com>
 To: <nbd@nbd.name>, <lorenzo@kernel.org>
 CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
@@ -71,9 +71,9 @@ CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
 	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
 	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
  Hsin <emery.hsin@mediatek.com>
-Subject: [PATCH v2 21/22] wifi: mt76: mt7925: remap hybrid-MLO TX to the primary link OMAC
-Date: Tue, 15 Dec 2026 22:57:10 +0800
-Message-ID: <20261215145712.635341-22-emery.hsin@mediatek.com>
+Subject: [PATCH v2 12/22] wifi: mt76: mt7925: describe the whole MLD in the STA/BSS MLD TLVs
+Date: Tue, 15 Dec 2026 22:57:01 +0800
+Message-ID: <20261215145712.635341-13-emery.hsin@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261215145712.635341-1-emery.hsin@mediatek.com>
 References: <20261215145712.635341-1-emery.hsin@mediatek.com>
@@ -90,158 +90,224 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-In 3-link hybrid MLO the firmware aggregates all links under the primary
-link OMAC. Derive the OM remap index from valid_links when the BSS MLD
-TLV is built, set it in the TLV and the TXD (OM_MAP is BIT(8) on MT7927,
-BIT(9) on the others), and enable hybrid mode in the TLV. Nothing changes
-without MT792x_CHIP_CAP_MLO_HYBRID_EN.
-
-On deactivate clear the group, link, remap and hybrid mode of the BSS
-MLD TLV, so the firmware drops the OM remap and the deflink TX OWN_MAC
-no longer points at the old MLO primary OMAC after a reconnect.
+The firmware drops a per-link STA_REC update with link_num == 1, so
+mid-add links were never registered. Describe every existing link in
+the MLD TLV (now up to 3 links), and limit EMLSR to fewer than 3 links.
+Keep recording the link of the secondary entry in msta->seclink_id, so
+that mt7925_mac_sta_deflink_move() still prefers it.
 
 Signed-off-by: Emery Hsin <emery.hsin@mediatek.com>
 ---
- .../net/wireless/mediatek/mt76/mt7925/mac.c   | 13 +++++++++-
- .../net/wireless/mediatek/mt76/mt7925/main.c  |  5 ++++
- .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 24 ++++++++++++++-----
- drivers/net/wireless/mediatek/mt76/mt792x.h   |  5 ++++
- 4 files changed, 40 insertions(+), 7 deletions(-)
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 107 +++++++++---------
+ .../net/wireless/mediatek/mt76/mt7925/mcu.h   |   2 +-
+ .../wireless/mediatek/mt76/mt7925/mt7925.h    |  11 ++
+ 3 files changed, 63 insertions(+), 57 deletions(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-index 27088c921610..7bbeaec60023 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-@@ -874,6 +874,7 @@ mt7925_mac_write_txwi(struct mt76_dev *dev, __le32 *txwi,
- 	bool inband_disc = !!(changed & (BSS_CHANGED_UNSOL_BCAST_PROBE_RESP |
- 					 BSS_CHANGED_FILS_DISCOVERY));
- 	struct mt792x_bss_conf *mconf;
-+	u32 om_map = 0;
- 
- 	mconf = vif ? mt792x_vif_to_link_rcu((struct mt792x_vif *)vif->drv_priv,
- 					     wcid->link_id) : NULL;
-@@ -885,6 +886,16 @@ mt7925_mac_write_txwi(struct mt76_dev *dev, __le32 *txwi,
- 		band_idx = mvif->band_idx;
- 	}
- 
-+	/* hybrid MLO: send every link under the primary OMAC via the OM remap
-+	 * table
-+	 */
-+	if (mconf && mconf->om_remap_idx != MT792x_OM_REMAP_IDX_NONE) {
-+		omac_idx = mconf->om_remap_idx;
-+		/* OM_MAP is BIT(8) on MT7927, BIT(9) on the others */
-+		om_map = is_mt7925(dev) || is_mt7928(dev) ?
-+			 MT_TXD2_OWN_MAC_MAP_V2 : MT_TXD2_OWN_MAC_MAP;
-+	}
-+
- 	if (inband_disc) {
- 		p_fmt = MT_TX_TYPE_FW;
- 		q_idx = MT_LMAC_ALTX0;
-@@ -917,7 +928,7 @@ mt7925_mac_write_txwi(struct mt76_dev *dev, __le32 *txwi,
- 		val |= FIELD_PREP(MT_TXD1_TGID, band_idx);
- 
- 	txwi[1] = cpu_to_le32(val);
--	txwi[2] = 0;
-+	txwi[2] = cpu_to_le32(om_map);
- 
- 	val = FIELD_PREP(MT_TXD3_REM_TX_COUNT, 15);
- 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index 4dd960b166df..64548bd2bcdf 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -414,6 +414,11 @@ static int mt7925_mac_link_bss_add(struct mt792x_dev *dev,
- 		mconf->mt76.omac_idx = mvif->bss_conf.mt76.idx;
- 	else
- 		mconf->mt76.omac_idx = mconf->mt76.idx;
-+	/* The hybrid-MLO TX OM remap index is derived per BSS_INFO from the
-+	 * current valid_links in mt7925_mcu_bss_mld_tlv(), not here: the deflink
-+	 * is added before the MLD exists.
-+	 */
-+	mconf->om_remap_idx = MT792x_OM_REMAP_IDX_NONE;
- 	mconf->mt76.band_idx = MT792x_BAND_AUTO;
- 
- 	mconf->absent = false;
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index 9e5106f17f1b..b9312c7f6077 100644
+index 5e5a97551061..d5239d12db76 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -3558,18 +3558,21 @@ mt7925_mcu_bss_bmc_tlv(struct sk_buff *skb, struct mt792x_phy *phy,
+@@ -2613,7 +2613,7 @@ mt7925_mcu_sta_eht_mld_tlv(struct sk_buff *skb,
+ 		  (ext_capa->eml_capabilities & (IEEE80211_EML_CAP_EML_PADDING_DELAY |
+ 						IEEE80211_EML_CAP_EML_TRANSITION_DELAY));
  
- static void
- mt7925_mcu_bss_mld_tlv(struct sk_buff *skb,
--		       struct ieee80211_bss_conf *link_conf)
-+		       struct ieee80211_bss_conf *link_conf, bool enable)
+-	if (eml_cap & IEEE80211_EML_CAP_EMLSR_SUPP) {
++	if (mt7925_mlo_is_emlsr(mvif->phy, vif)) {
+ 		eht_mld->eml_cap[0] = u16_get_bits(eml_cap, GENMASK(7, 0));
+ 		eht_mld->eml_cap[1] = u16_get_bits(eml_cap, GENMASK(15, 8));
+ 	} else {
+@@ -2625,86 +2625,77 @@ static void
+ mt7925_mcu_sta_mld_tlv(struct sk_buff *skb,
+ 		       struct ieee80211_vif *vif,
+ 		       struct ieee80211_sta *sta,
+-		       struct mt792x_bss_conf *mconf,
+ 		       struct mt792x_link_sta *mlink,
+ 		       struct mt792x_link_sta *pending)
  {
- 	struct ieee80211_vif *vif = link_conf->vif;
- 	struct mt792x_bss_conf *mconf = mt792x_link_conf_to_mconf(link_conf);
- 	struct mt792x_vif *mvif = (struct mt792x_vif *)link_conf->vif->drv_priv;
- 	struct mt792x_phy *phy = mvif->phy;
- 	struct bss_mld_tlv *mld;
-+	bool is_mld, is_hybrid;
+ 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
+ 	struct mt792x_sta *msta = (struct mt792x_sta *)sta->drv_priv;
+-	struct mt792x_link_sta *mlink_pri = NULL;
+-	struct mt792x_bss_conf *mconf_pri = NULL;
+ 	struct mt792x_dev *dev = mvif->phy->dev;
+-	unsigned long valid = msta->valid_links;
++	unsigned long valid = mvif->valid_links;
++	struct mt792x_link_sta *pri_mlink;
++	struct mt792x_bss_conf *mconf;
++	unsigned int link_id, cnt = 0;
+ 	struct sta_rec_mld *mld;
+-	unsigned int link_id;
  	struct tlv *tlv;
--	bool is_mld;
+-	u8 max_links;
+-	u8 cnt = 0;
+-
+-	if (msta->deflink_id != IEEE80211_LINK_UNSPECIFIED) {
+-		mlink_pri = mt792x_sta_to_link(msta, msta->deflink_id);
+-		mconf_pri = mt792x_vif_to_link(mvif, msta->deflink_id);
+-	}
+-
+-	/* If caller is operating on deflink, reuse its mconf as primary. */
+-	if (!mlink_pri && mlink == &msta->deflink) {
+-		mlink_pri = mlink;
+-		mconf_pri = mconf;
+-	}
+-
+-	if (!mlink_pri) {
+-		dev_warn_ratelimited(dev->mt76.dev,
+-				     "mt7925: MLD_TLV_LINK skip (no primary mconf) sta=%pM\n",
+-			sta->addr);
+-		return;
+-	}
  
--	is_mld = ieee80211_vif_is_mld(link_conf->vif) ||
--		 (hweight16(mvif->valid_links) > 1);
-+	/* deactivate drops the MLD and its OM remap */
-+	is_mld = enable && (ieee80211_vif_is_mld(link_conf->vif) ||
-+			    (hweight16(mvif->valid_links) > 1));
-+	is_hybrid = enable &&
-+		    mt7925_mlo_is_3_links_hybrid(phy, mvif->valid_links);
+ 	tlv = mt76_connac_mcu_add_tlv(skb, STA_REC_MLD, sizeof(*mld));
+ 	mld = (struct sta_rec_mld *)tlv;
+ 	memcpy(mld->mac_addr, sta->addr, ETH_ALEN);
  
- 	tlv = mt76_connac_mcu_add_tlv(skb, UNI_BSS_INFO_MLD, sizeof(*mld));
- 	mld = (struct bss_mld_tlv *)tlv;
-@@ -3578,7 +3581,16 @@ mt7925_mcu_bss_mld_tlv(struct sk_buff *skb,
- 	/* apply the index of the primary link */
- 	mld->group_mld_id = is_mld ? mvif->bss_conf.mt76.idx : 0xff;
- 	mld->own_mld_id = mconf->mt76.idx + 32;
--	mld->remap_idx = 0xff;
-+	/* Hybrid MLO remaps every link's TX OWN_MAC to the primary link OMAC;
-+	 * derive it here from the current valid_links so the deflink (added
-+	 * before the MLD existed) is covered too, and cache it for the TX path.
+-	mld->primary_id = cpu_to_le16(mlink_pri->wcid.idx);
+-	mld->wlan_id = cpu_to_le16(mlink_pri->wcid.idx);
+-
+-	/* Always encode primary link first. */
+-	mld->link[cnt].wlan_id = cpu_to_le16(mlink_pri->wcid.idx);
+-	mld->link[cnt++].bss_idx = mconf_pri->mt76.idx;
+-
+-	max_links = ARRAY_SIZE(mld->link);
+-
+-	/* A link being added is not set in msta->valid_links yet */
+-	if (pending && pending != mlink_pri)
+-		valid |= BIT(pending->wcid.link_id);
++	/* primary_id is the wcid of the primary link; the link being added is
++	 * not in msta->link[] yet.
 +	 */
-+	mld->remap_idx = is_hybrid ? mvif->bss_conf.mt76.omac_idx :
-+				     MT792x_OM_REMAP_IDX_NONE;
-+	mconf->om_remap_idx = mld->remap_idx;
++	pri_mlink = (mlink && mlink->wcid.link_id == msta->deflink_id) ?
++		    mlink : mt792x_sta_to_link(msta, msta->deflink_id);
++	if (!pri_mlink && pending && pending->wcid.link_id == msta->deflink_id)
++		pri_mlink = pending;
++	if (!pri_mlink)
++		pri_mlink = &msta->deflink;
 +
-+	/* enable hybrid MLO in firmware */
-+	mld->hybrid_mode = is_hybrid;
- 
- 	/* single active link, STR is not supported */
- 	mld->max_link_num = 0;
-@@ -3724,7 +3736,7 @@ int mt7925_mcu_add_bss_info_sta(struct mt792x_phy *phy,
- 	mt7925_mcu_bss_sec_tlv(skb, link_conf);
- 	mt7925_mcu_bss_bmc_tlv(skb, phy, ctx, link_conf);
- 	mt7925_mcu_bss_qos_tlv(skb, link_conf);
--	mt7925_mcu_bss_mld_tlv(skb, link_conf);
-+	mt7925_mcu_bss_mld_tlv(skb, link_conf, enable);
- 	mt7925_mcu_bss_ifs_tlv(skb, link_conf);
- 
- 	if (link_conf->he_support) {
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 08735671cb09..0a007abedaee 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -95,6 +95,9 @@ enum mt792x_chip_cap {
- #define MT792x_SDIO_HDR_TX_BYTES	GENMASK(15, 0)
- #define MT792x_SDIO_HDR_PKT_TYPE	GENMASK(17, 16)
- 
-+/* no OM remap */
-+#define MT792x_OM_REMAP_IDX_NONE	0xff
++	mld->primary_id = cpu_to_le16(pri_mlink->wcid.idx);
++	/* secondary defaults to primary for a single link */
++	mld->secondary_id = cpu_to_le16(pri_mlink->wcid.idx);
++	mld->wlan_id = cpu_to_le16(pri_mlink->wcid.idx);
 +
- struct mt792x_vif;
- struct mt792x_sta;
++	/* Describe every link, primary first; firmware ignores an MLD TLV
++	 * with link_num == 1.
++	 */
++	mconf = mt792x_vif_to_link(mvif, msta->deflink_id);
++	mld->link[cnt].wlan_id = cpu_to_le16(pri_mlink->wcid.idx);
++	mld->link[cnt++].bss_idx = mconf->mt76.idx;
  
-@@ -207,6 +210,8 @@ struct mt792x_bss_conf {
- 	bool dev_active;
++	/* mt7925_mac_sta_deflink_move() prefers the secondary link */
+ 	msta->seclink_id = IEEE80211_LINK_UNSPECIFIED;
+ 	for_each_set_bit(link_id, &valid, IEEE80211_MLD_MAX_NUM_LINKS) {
+-		struct mt792x_link_sta *mlink_sec;
+-		struct mt792x_bss_conf *mconf_sec;
++		struct mt792x_link_sta *mlink_i;
  
- 	bool absent;
-+	/* TX OM remap index, MT792x_OM_REMAP_IDX_NONE if none */
-+	u8 om_remap_idx;
+-		if (cnt == max_links)
++		if (cnt == ARRAY_SIZE(mld->link))
+ 			break;
  
- 	/* For group-addressed frames that are sent outside a TXQ */
- 	struct mt792x_link_sta bmc;
+ 		if (link_id == msta->deflink_id)
+ 			continue;
+ 
+-		mlink_sec = mt792x_sta_to_link(msta, link_id);
+-		if (!mlink_sec && pending && link_id == pending->wcid.link_id)
+-			mlink_sec = pending;
+-		if (!mlink_sec || mlink_sec == mlink_pri)
++		/* the link being added is not in msta->link[] yet, the
++		 * caller passes it in as mlink or pending
++		 */
++		mlink_i = (mlink && mlink->wcid.link_id == link_id) ?
++			  mlink : mt792x_sta_to_link(msta, link_id);
++		if (!mlink_i && pending && pending->wcid.link_id == link_id)
++			mlink_i = pending;
++		if (!mlink_i || mlink_i == pri_mlink)
+ 			continue;
+ 
+-		mconf_sec = rcu_dereference_protected(mvif->link_conf[link_id],
+-						      lockdep_is_held(&dev->mt76.mutex));
+-		if (!mconf_sec)
++		mconf = mt76_dereference(mvif->link_conf[link_id], &dev->mt76);
++		if (!mconf)
+ 			continue;
+ 
+ 		if (cnt == 1) {
+-			mld->secondary_id = cpu_to_le16(mlink_sec->wcid.idx);
++			mld->secondary_id = cpu_to_le16(mlink_i->wcid.idx);
+ 			msta->seclink_id = link_id;
+ 		}
+ 
+-		mld->link[cnt].wlan_id = cpu_to_le16(mlink_sec->wcid.idx);
+-		mld->link[cnt++].bss_idx = mconf_sec->mt76.idx;
++		mld->link[cnt].wlan_id = cpu_to_le16(mlink_i->wcid.idx);
++		mld->link[cnt++].bss_idx = mconf->mt76.idx;
+ 	}
+ 
+ 	mld->link_num = cnt;
+@@ -2766,10 +2757,12 @@ mt7925_mcu_sta_cmd(struct mt76_phy *phy,
+ 					    info->vif, info->rcpi,
+ 					    info->state);
+ 
+-		if (info->state != MT76_STA_INFO_STATE_NONE) {
++		/* A non-MLD vif needs no MLD TLVs */
++		if (info->state != MT76_STA_INFO_STATE_NONE &&
++		    ieee80211_vif_is_mld(info->vif)) {
+ 			mt7925_mcu_sta_mld_tlv(skb, info->vif,
+-					       info->link_sta->sta,
+-					       mconf, mlink, pending);
++					       info->link_sta->sta, mlink,
++					       pending);
+ 
+ 			mt7925_mcu_sta_eht_mld_tlv(skb, info->vif, info->link_sta->sta);
+ 		}
+@@ -3508,8 +3501,10 @@ mt7925_mcu_bss_mld_tlv(struct sk_buff *skb,
+ 	mld->own_mld_id = mconf->mt76.idx + 32;
+ 	mld->remap_idx = 0xff;
+ 
+-	if ((phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_EML_EN)) &&
+-	    (vif->cfg.eml_cap & IEEE80211_EML_CAP_EMLSR_SUPP))
++	/* single active link, STR is not supported */
++	mld->max_link_num = 0;
++
++	if (mt7925_mlo_is_emlsr(phy, vif))
+ 		mld->eml_enable = mt7925_emlsr_oui_allowed(phy, link_conf);
+ 	else
+ 		mld->eml_enable = 0;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+index cda3cee843be..9d39a02ff093 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+@@ -530,7 +530,7 @@ struct sta_rec_mld {
+ 		__le16 wlan_id;
+ 		u8 bss_idx;
+ 		u8 rsv;
+-	} __packed link[2];
++	} __packed link[3];
+ } __packed;
+ 
+ struct sta_rec_eht_mld {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+index f22358ba1ac7..df4891f815cf 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+@@ -305,6 +305,17 @@ mt7925_mlo_is_3_links_hybrid(struct mt792x_phy *phy, u16 links)
+ 	       hweight16(links) >= 3;
+ }
+ 
++/* EMLSR runs on two links with an EMLSR capable AP */
++static inline bool
++mt7925_mlo_is_emlsr(struct mt792x_phy *phy, struct ieee80211_vif *vif)
++{
++	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++
++	return (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_EML_EN)) &&
++	       (vif->cfg.eml_cap & IEEE80211_EML_CAP_EMLSR_SUPP) &&
++	       hweight16(mvif->valid_links) < 3;
++}
++
+ extern const struct ieee80211_ops mt7925_ops;
+ 
+ int __mt7925_start(struct mt792x_phy *phy);
 -- 
 2.45.2
 
