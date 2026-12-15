@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346657;
-	b=HbiKsgTjYzS5yCjLS+6xEdx2wkQkgyOyrXAs1nQ+W4uHTKcjH7NwVRz4Us1cq0AIwYvs
-	 W+SSmgob+hwxctiUedNXcqD0ZpU2GbbsQN41YFPx+JRQX1TX6EZS9E4dTfe8OUJm4jANf
-	 h0CaYmXIhmu2oKmjIEDk1EYrF4Hjl7I6mAgmAU/N0H0gjTkGj/rWcT5TJrSzAEOCgT2yv
-	 JhkUG/9VyDznF+OogJmbXg9kZEG2JOJlUxue9RyRMUFoz55Dk+lCOp4ybX46lQFf6FGw8
-	 3NybQKfe1TbW4IwL6X1veAYz6NDB3ApyD5ezvwDHWZqdIWHWn6Bd/oIrTX8WonSKIOw==
+	t=1797346654;
+	b=QqKEJA4JVytVwGSXMqOnQdcNir/ffQk6ZDhdffbEz7kui3GvViP9jT6d7o1sTsDplDO6
+	 VvhQCRV2jKYaUineasG1f6q4bF6oFthmDpTxHWQJ+n6tfXl+EM0nJHaGC9+K63NENKYNL
+	 X/Xcezom0djNasiyIHBF5Td/tgCtsiGaahEHUz6FxjzRljZK5jBW63biB8HkASoDmYITx
+	 nIlOrhssszLtcGQRIVzKPcSOyQs2pA2dDzv26hQN7oGbCl3v+UYMAxL+zenOq+1/wkCLn
+	 RSsFABdVLo5Oi85Yhy4Jkh+UF5PQtZZTjw1kIZiyKTz9d5AWNRoYorZNhjIcJfnfw2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346654;
 	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 Content-Type:X-MTK;
-	bh=XIBxXibPjBSvkNFSMVA0bb6WLRyYe1dgbeJGcQz9mJg=;
-	b=c2hfnzGD1k4Woeull2gHWZIpQQWC7H3pM1WQp5ZYW5petRlB8CzOLr17fNcVJ59OzrCt
-	 wD+zNnY2xN+o6pEltLsOGSa3SK2o2aGlJuV5yFarS78jXv6P7kmwODvHXqpWLSUP2pzjL
-	 Qs5oZewURxkySfyws3HYmGPHTXNcululZ3VhTVQ582IgGnGMIc9efSTn2KjJ6FaIvyvz5
-	 3oeAsv73plIAgpoycEjzoDLGSQ5r0BIuOBwoP353LTPVoSUjv6/So6AqCKs2aG/nE+/Q6
-	 wyU3hnd3bDiNIVlt6erzqB1IowpX0n3MCzbNAbunAP7EUBQA+FVwJ0PRr52Bn+A+9iA==
+	bh=TnbDp8hxGGBAVJdzdzpWsCElfcudVNMOgZZLsbJudRI=;
+	b=d19gSmB5XVVi3ews9Ed1No4xfS2MwobxmDoLAMdTBMFA6IaTQxtSfkQ6xjAUnVZxww7B
+	 somVmgf1vMn+oYwW16OdyyPWDR1weZ29ZqMaWNVdYznZu3mN+ddoGbzNy0ofaSn1C9Aqk
+	 o0NcEz1tS/+6qn3nXgOeVJrhPdUZs3cTLE05wS15D3R7Bckf/SPxzf8Zre4hQRnY0K6ak
+	 2Y/TQ6HSdTaLTjvsRXhZ/YH+pubR8EDPXc8hZLnSiLvDetWMqTyeUQQur0vFd54tu7AE3
+	 c5XCbYDW7jOzsMVxtUQmAN8A+8fZEvVIVsrFs+iCcx0LzcZNCP/Gt2AdhYX1pw3HLgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mediatek.com;
 	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=s4HMgKr8;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qQWEhFxO;
 	arc=none smtp.remote-ip=60.244.123.138
 Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62F6A606A685
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62F6A606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FE2606A695
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07FE2606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=s4HMgKr8
-X-UUID: d4bdb1baf89711f1b9cf3d4034dccee2-20261215
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=qQWEhFxO
+X-UUID: d49409b4f89711f1b9cf3d4034dccee2-20261215
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=XIBxXibPjBSvkNFSMVA0bb6WLRyYe1dgbeJGcQz9mJg=;
-	b=s4HMgKr8ipr+fVEgRGtTSAnX9OAydzlDMTOjTkCiL0JUw87rCSP7Vd0HRJ9QiTFehRPkwXJlVJLeJ2Wa5PWCG7Z2INzUly/6XBQDTjHDSg9U9cNBr8UVlBj04cChLG7lBA7uyl8wp06E/0tSK8b1Qi3yFmmvP3tAi2jeGPJsSbY=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=TnbDp8hxGGBAVJdzdzpWsCElfcudVNMOgZZLsbJudRI=;
+	b=qQWEhFxOozwD0qj9wnJooaCE649s6CoBapFnKbyyfzJpVFLafB5vr7Ky/5cx4U6Cv0MNH6WCC1P0Y1ePZ9uRPzKd+aF1Pe9wEUo56Y1F5E+iqUBkMyIGlEfCy7be2gr4cK+BYKPN6nimqDWTP6iD3YVUVpGtcQFqDMEZhSpJQWs=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:2fdf3c0c-b837-4c8a-8095-130b2a6323c9,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:64a3d4cc-f14d-4915-b97a-72e083d17f88,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:90bed5d7-6e29-45df-9546-8a1d04f6ef53,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:61a3d4cc-f14d-4915-b97a-72e083d17f88,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
 	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
 	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -51,13 +51,13 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: d4bdb1baf89711f1b9cf3d4034dccee2-20261215
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+X-UUID: d49409b4f89711f1b9cf3d4034dccee2-20261215
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw01.mediatek.com
 	(envelope-from <emery.hsin@mediatek.com>)
 	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1183407063; Tue, 15 Dec 2026 22:57:21 +0800
+	with ESMTP id 1746329113; Tue, 15 Dec 2026 22:57:21 +0800
 Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
  15.2.2562.56; Tue, 15 Dec 2026 22:57:20 +0800
 Received: from mtksitap99.mediatek.inc (10.233.130.16) by
@@ -71,9 +71,9 @@ CC: <Sean.Wang@mediatek.com>, <jb.tsai@mediatek.com>,
 	<angelogioacchino.delregno@collabora.com>, <ryder.lee@mediatek.com>,
 	<linux-arm-kernel@lists.infradead.org>, <shayne.chen@mediatek.com>, Emery
  Hsin <emery.hsin@mediatek.com>
-Subject: [PATCH v2 02/22] wifi: mt76: mt792x: turn chip_cap bits into an enum of bit positions
-Date: Tue, 15 Dec 2026 22:56:51 +0800
-Message-ID: <20261215145712.635341-3-emery.hsin@mediatek.com>
+Subject: [PATCH v2 01/22] wifi: mt76: mt7925: fix the basic rate sent in the STA phy TLV
+Date: Tue, 15 Dec 2026 22:56:50 +0800
+Message-ID: <20261215145712.635341-2-emery.hsin@mediatek.com>
 X-Mailer: git-send-email 2.45.2
 In-Reply-To: <20261215145712.635341-1-emery.hsin@mediatek.com>
 References: <20261215145712.635341-1-emery.hsin@mediatek.com>
@@ -90,247 +90,87 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 
-Replace the MT792x_CHIP_CAP_* shifted-mask #defines with an enum of bit
-positions, tested with BIT_ULL() as chip_cap is u64. New bits can be added
-by index without hand-shifting masks. Also add the hybrid MLO capability
-bit, MT792x_CHIP_CAP_MLO_HYBRID_EN.
+phy->basic_rate took link_conf->basic_rates, indexes into the mac80211
+rate table of the band, but the firmware reads its own rate set and pinned
+the MMPDU rate to CCK 1M on 5/6 GHz. Convert the BSS basic rates to the
+firmware rate set; a NAN vif gets them from the NAN PHY setting instead.
 
-No functional change.
-
-This is a preparation patch before the MT7925 MLO hybrid/EMLSR work.
-
+Fixes: 479146078a21 ("wifi: mt76: mt7925: fix connect to 80211b mode fail in 2Ghz band")
 Signed-off-by: Emery Hsin <emery.hsin@mediatek.com>
 ---
- .../net/wireless/mediatek/mt76/mt7921/main.c  |  4 ++--
- .../net/wireless/mediatek/mt76/mt7921/mcu.c   |  2 +-
- .../net/wireless/mediatek/mt76/mt7921/pci.c   |  2 +-
- .../net/wireless/mediatek/mt76/mt7921/regd.c  |  4 ++--
- .../net/wireless/mediatek/mt76/mt7921/regd.h  |  2 +-
- .../net/wireless/mediatek/mt76/mt7925/main.c  |  6 ++---
- .../net/wireless/mediatek/mt76/mt7925/mcu.c   |  2 +-
- .../net/wireless/mediatek/mt76/mt7925/pci.c   |  4 ++--
- .../net/wireless/mediatek/mt76/mt7925/regd.c  |  4 ++--
- .../net/wireless/mediatek/mt76/mt7925/regd.h  |  2 +-
- drivers/net/wireless/mediatek/mt76/mt792x.h   | 22 ++++++++++++-------
- 11 files changed, 30 insertions(+), 24 deletions(-)
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 40 ++++++++++++++++++-
+ 1 file changed, 39 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index e8e439b5525a..3d896a23c716 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -260,7 +260,7 @@ int __mt7921_start(struct mt792x_phy *phy)
- 			return err;
- 	}
- 
--	if (phy->chip_cap & MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN) {
-+	if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN)) {
- 		mt7921_mcu_wf_rf_pin_ctrl(phy, WF_RF_PIN_INIT);
- 		wiphy_rfkill_start_polling(mphy->hw->wiphy);
- 	}
-@@ -351,7 +351,7 @@ mt7921_add_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- 	}
- 
- 	vif->driver_flags |= IEEE80211_VIF_BEACON_FILTER;
--	if (phy->chip_cap & MT792x_CHIP_CAP_RSSI_NOTIFY_EVT_EN)
-+	if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_RSSI_NOTIFY_EVT_EN))
- 		vif->driver_flags |= IEEE80211_VIF_SUPPORTS_CQM_RSSI;
- 
- 	INIT_WORK(&mvif->csa_work, mt7921_csa_work);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-index 6171fa567d6b..95685748e832 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/mcu.c
-@@ -1466,7 +1466,7 @@ int __mt7921_mcu_set_clc(struct mt792x_dev *dev, u8 *alpha2,
- 	if (!clc)
- 		return 0;
- 
--	if (dev->phy.chip_cap & MT792x_CHIP_CAP_CLC_EVT_EN)
-+	if (dev->phy.chip_cap & BIT_ULL(MT792x_CHIP_CAP_CLC_EVT_EN))
- 		req.cap |= CLC_CAP_EVT_EN;
- 
- 	np = mt76_find_power_limits_node(&dev->mt76);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/pci.c b/drivers/net/wireless/mediatek/mt76/mt7921/pci.c
-index 08e3535dd2f3..fdf03e80c9ee 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/pci.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/pci.c
-@@ -47,7 +47,7 @@ static void mt7921e_unregister_device(struct mt792x_dev *dev)
- 	struct pci_dev *pdev = to_pci_dev(dev->mt76.dev);
- 	struct ieee80211_hw *hw = mt76_hw(dev);
- 
--	if (dev->phy.chip_cap & MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN)
-+	if (dev->phy.chip_cap & BIT_ULL(MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN))
- 		wiphy_rfkill_stop_polling(hw->wiphy);
- 
- 	mt7921_unregister_device(dev);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/regd.c b/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
-index 11a806e49c1e..dd636d3ce3c7 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/regd.c
-@@ -417,7 +417,7 @@ int mt7921_regd_change(struct mt792x_phy *phy, char *alpha2)
- 
- 	if (MT7921_REGD_SUPPORTED(phy))
- 		return mt7921_regd_update(phy, alpha2);
--	else if (phy->chip_cap & MT792x_CHIP_CAP_11D_EN)
-+	else if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_11D_EN))
- 		return regulatory_hint(wiphy, alpha2);
- 	else
- 		return mt7921_mcu_set_clc(dev, alpha2, ENVIRON_INDOOR);
-@@ -434,7 +434,7 @@ int mt7921_regd_init(struct mt792x_phy *phy)
- 		wiphy->regulatory_flags |= REGULATORY_WIPHY_SELF_MANAGED |
- 					   REGULATORY_DISABLE_BEACON_HINTS;
- 		return mt7921_regd_update(phy, "00");
--	} else if (phy->chip_cap & MT792x_CHIP_CAP_11D_EN)
-+	} else if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_11D_EN))
- 		wiphy->regulatory_flags |= REGULATORY_COUNTRY_IE_IGNORE |
- 					   REGULATORY_DISABLE_BEACON_HINTS;
- 	else
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/regd.h b/drivers/net/wireless/mediatek/mt76/mt7921/regd.h
-index d4223ba8fbd5..d847da665bd4 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/regd.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/regd.h
-@@ -53,7 +53,7 @@ struct mt7921_regd_query_req {
- };
- 
- #define MT7921_REGD_SUPPORTED(phy) \
--	(((phy)->chip_cap & MT792x_CHIP_CAP_REGD_EN) && \
-+	(((phy)->chip_cap & BIT_ULL(MT792x_CHIP_CAP_FWREGDCH_EN)) && \
- 	(phy)->clc[MT792x_CLC_REGD])
- 
- int mt7921_mcu_regd_update(struct mt792x_dev *dev, u8 *alpha2,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index 266431f514e5..e8e00793b87c 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -282,7 +282,7 @@ int mt7925_init_mlo_caps(struct mt792x_phy *phy)
- 		},
- 	};
- 
--	if (!(phy->chip_cap & MT792x_CHIP_CAP_MLO_EN))
-+	if (!(phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_EN)))
- 		return 0;
- 
- 	ext_capab[0].eml_capabilities = phy->eml_cap;
-@@ -357,7 +357,7 @@ int __mt7925_start(struct mt792x_phy *phy)
- 	ieee80211_queue_delayed_work(mphy->hw, &mphy->mac_work,
- 				     MT792x_WATCHDOG_TIME);
- 
--	if (phy->chip_cap & MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN)
-+	if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN))
- 		wiphy_rfkill_start_polling(mphy->hw->wiphy);
- 
- 	return 0;
-@@ -514,7 +514,7 @@ mt7925_add_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- 	}
- 
- 	vif->driver_flags |= IEEE80211_VIF_BEACON_FILTER;
--	if (phy->chip_cap & MT792x_CHIP_CAP_RSSI_NOTIFY_EVT_EN)
-+	if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_RSSI_NOTIFY_EVT_EN))
- 		vif->driver_flags |= IEEE80211_VIF_SUPPORTS_CQM_RSSI;
- 
- 	INIT_WORK(&mvif->csa_work, mt7925_csa_work);
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index a8c6540dd16c..f0d2d4ff02ab 100644
+index 96a03f5fcb93..a8c6540dd16c 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -3339,7 +3339,7 @@ mt7925_mcu_bss_mld_tlv(struct sk_buff *skb,
- 	mld->own_mld_id = mconf->mt76.idx + 32;
- 	mld->remap_idx = 0xff;
+@@ -2255,18 +2255,45 @@ mt7925_mcu_sta_amsdu_tlv(struct sk_buff *skb,
+ 	}
+ }
  
--	if (phy->chip_cap & MT792x_CHIP_CAP_MLO_EML_EN) {
-+	if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_EML_EN)) {
- 		mld->eml_enable = !!(link_conf->vif->cfg.eml_cap &
- 				     IEEE80211_EML_CAP_EMLSR_SUPP);
- 	} else {
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-index ab58e272f038..b99d4e148d61 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-@@ -45,7 +45,7 @@ static int mt7925e_init_reset(struct mt792x_dev *dev)
-  */
- void mt7925e_axidma_cal_cache_init(struct mt792x_dev *dev)
- {
--	if (!(dev->phy.chip_cap & MT792x_CHIP_CAP_AXIDMA_EN))
-+	if (!(dev->phy.chip_cap & BIT_ULL(MT792x_CHIP_CAP_AXIDMA_EN)))
- 		return;
- 
- 	if (dev->cached_cal.va) {
-@@ -101,7 +101,7 @@ static void mt7925e_unregister_device(struct mt792x_dev *dev)
- 	struct mt76_connac_pm *pm = &dev->pm;
- 	struct ieee80211_hw *hw = mt76_hw(dev);
- 
--	if (dev->phy.chip_cap & MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN)
-+	if (dev->phy.chip_cap & BIT_ULL(MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN))
- 		wiphy_rfkill_stop_polling(hw->wiphy);
- 
- 	/* mt7925_init_work() sets hw_init_done, so cancel it first.
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/regd.c b/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
-index 4c18f43892c7..690e074b5bd1 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/regd.c
-@@ -451,7 +451,7 @@ int mt7925_regd_change(struct mt792x_phy *phy, char *alpha2)
- 
- 	if (MT7925_REGD_SUPPORTED(phy)) {
- 		return mt7925_regd_update(phy, alpha2);
--	} else if (phy->chip_cap & MT792x_CHIP_CAP_11D_EN) {
-+	} else if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_11D_EN)) {
- 		return regulatory_hint(wiphy, alpha2);
- 	} else {
- 		return mt7925_mcu_set_clc(dev, alpha2, ENVIRON_INDOOR);
-@@ -470,7 +470,7 @@ int mt7925_regd_init(struct mt792x_phy *phy)
- 		wiphy->regulatory_flags |= REGULATORY_WIPHY_SELF_MANAGED |
- 					   REGULATORY_DISABLE_BEACON_HINTS;
- 		return mt7925_regd_update(phy, "00");
--	} else if (phy->chip_cap & MT792x_CHIP_CAP_11D_EN) {
-+	} else if (phy->chip_cap & BIT_ULL(MT792x_CHIP_CAP_11D_EN)) {
- 		wiphy->regulatory_flags |= REGULATORY_COUNTRY_IE_IGNORE |
- 					   REGULATORY_DISABLE_BEACON_HINTS;
- 	} else {
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/regd.h b/drivers/net/wireless/mediatek/mt76/mt7925/regd.h
-index 65ef2b140f51..768887abb419 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/regd.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/regd.h
-@@ -56,7 +56,7 @@ struct mt7925_regd_query_req {
- };
- 
- #define MT7925_REGD_SUPPORTED(phy) \
--	(((phy)->chip_cap & MT792x_CHIP_CAP_REGD_EN) && \
-+	(((phy)->chip_cap & BIT_ULL(MT792x_CHIP_CAP_FWREGDCH_EN)) && \
- 	(phy)->clc[MT792x_CLC_REGD])
- 
- int mt7925_mcu_regd_update(struct mt792x_dev *dev, u8 *alpha2,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 893d22fa4bad..52ace8932e87 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -34,14 +34,20 @@
- #define MT792x_FW_CAP_NAN	BIT(5)
- #define MT792x_FW_CAP_CNM	BIT(7)
- 
--#define MT792x_CHIP_CAP_CLC_EVT_EN BIT(0)
--#define MT792x_CHIP_CAP_RSSI_NOTIFY_EVT_EN BIT(1)
--#define MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN BIT(3)
--#define MT792x_CHIP_CAP_11D_EN BIT(4)
--#define MT792x_CHIP_CAP_REGD_EN BIT(5)
--#define MT792x_CHIP_CAP_MLO_EN BIT(8)
--#define MT792x_CHIP_CAP_MLO_EML_EN BIT(9)
--#define MT792x_CHIP_CAP_AXIDMA_EN BIT(16)
-+/* Chip capability bit positions reported by firmware.
-+ * Use with BIT_ULL(): chip_cap & BIT_ULL(MT792x_CHIP_CAP_x).
++/* Convert the basic rates of a BSS, indexes into the mac80211 rate table of
++ * the band, to the firmware rate set. fw_rates[] lists the rates of the
++ * firmware rate set bits in order, in units of 100 kbps.
 + */
-+enum mt792x_chip_cap {
-+	MT792x_CHIP_CAP_CLC_EVT_EN = 0,		/* FWREGD_EVENT_SUPPORT */
-+	MT792x_CHIP_CAP_RSSI_NOTIFY_EVT_EN = 1,
-+	MT792x_CHIP_CAP_WF_RF_PIN_CTRL_EVT_EN = 3,
-+	MT792x_CHIP_CAP_11D_EN = 4,		/* WF_DYNAMIC_11D_SUPPORT */
-+	MT792x_CHIP_CAP_FWREGDCH_EN = 5,	/* WF_REGDCH_SUPPORT */
-+	MT792x_CHIP_CAP_MLO_EN = 8,		/* MLO_MLSR_SUPPORT */
-+	MT792x_CHIP_CAP_MLO_EML_EN = 9,		/* MLO_EMLSR_SUPPORT */
-+	MT792x_CHIP_CAP_MLO_HYBRID_EN = 10,	/* MLO_HYBRID_SUPPORT */
-+	MT792x_CHIP_CAP_AXIDMA_EN = 16,		/* WF_AXIDMA_SUPPORT */
-+};
++static u16
++mt7925_mcu_basic_rate_set(struct ieee80211_supported_band *sband,
++			  u32 basic_rates)
++{
++	static const u16 fw_rates[] = {
++		10, 20, 55, 110, 220, 330,		/* CCK */
++		60, 90, 120, 180, 240, 360, 480, 540,	/* OFDM */
++	};
++	unsigned long basic = basic_rates;
++	u16 rate_set = 0;
++	int i, j;
++
++	for_each_set_bit(i, &basic, sband->n_bitrates)
++		for (j = 0; j < ARRAY_SIZE(fw_rates); j++)
++			if (sband->bitrates[i].bitrate == fw_rates[j])
++				rate_set |= BIT(j);
++
++	return rate_set;
++}
++
+ static void
+ mt7925_mcu_sta_phy_tlv(struct sk_buff *skb,
+ 		       struct ieee80211_vif *vif,
+ 		       struct ieee80211_link_sta *link_sta)
+ {
+ 	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	struct wiphy *wiphy = mvif->phy->mt76->hw->wiphy;
+ 	struct ieee80211_bss_conf *link_conf;
+ 	struct cfg80211_chan_def *chandef;
+ 	struct mt792x_bss_conf *mconf;
+ 	struct sta_rec_phy *phy;
++	enum nl80211_band band;
+ 	struct tlv *tlv;
+ 	u8 af = 0, mm = 0;
++	u16 basic_rate;
  
- /* NOTE: used to map mt76_rates. idx may change if firmware expands table */
- #define MT792x_BASIC_RATES_TBL	14
+ 	link_conf = mt792x_vif_to_bss_conf(vif, link_sta->link_id);
+ 	mconf = mt792x_vif_to_link(mvif, link_sta->link_id);
+@@ -2287,7 +2314,18 @@ mt7925_mcu_sta_phy_tlv(struct sk_buff *skb,
+ 							    link_sta);
+ 	}
+ 
+-	phy->basic_rate = cpu_to_le16((u16)link_conf->basic_rates);
++	/* A NAN vif has no channel or BSS basic rates; its basic rates are set
++	 * by mt7925_nan_update_phy_setting(), so leave the field at 0 here.
++	 */
++	if (!mt7925_vif_is_nan(vif)) {
++		band = chandef->chan->band;
++		basic_rate = mt7925_mcu_basic_rate_set(wiphy->bands[band],
++						       link_conf->basic_rates);
++		if (!basic_rate)
++			basic_rate = band == NL80211_BAND_2GHZ ?
++				     HR_DSSS_ERP_BASIC_RATE : OFDM_BASIC_RATE;
++		phy->basic_rate = cpu_to_le16(basic_rate);
++	}
+ 	if (link_sta->ht_cap.ht_supported) {
+ 		af = link_sta->ht_cap.ampdu_factor;
+ 		mm = link_sta->ht_cap.ampdu_density;
 -- 
 2.45.2
 
