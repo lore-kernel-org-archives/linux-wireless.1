@@ -1,101 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339360;
-	b=Qp1ywK+LLwOryezu8TmXZcWRZT6RtnwclMFpJWIGgcZD8pmgE4yuTX6t2eg/WYdE4WB8
-	 fxBu2urwzPgY/1eJ0ztZ6zaYi9GWRNJriY8MrRkn4ZPYlHT0wot9oS6LAbY57ZnFRN2Vv
-	 8NPmfLgrfzaHCjnoNweLBKxUZ72sApDkDic/RzmKuJoZH7w1ozn3Uj1+lY7V0i8iMBoD+
-	 7VzwEV6l9f5EsX1VDG/9lnYkIvF+OLcx99NisuhT20pwr9/fkv2/7tb24/lVRRcL+S/rk
-	 kTy9dcB355mFrd2Y+tTt7KUl0Z0LPtsjPIoHEr8sTqORPWz7sn5nXKbcxIGDPciUjYA==
+	t=1797341225;
+	b=cF/NUVPNyrQiLzivIU1kB3Vg+1HX8NrsHVeT5sFRn1+c9moE9e9eZn3dQhW00ODcmGxK
+	 TlB2v3D+Hojsnf6VCjsWDfHAEoYXtdXbjYuDUz+5EWnvbpikPjbSYYtT/guPM32Xv/c+V
+	 QKhRzn8iiVYfYyCw2/bitMwJ8jNDFicxEA3tqD0s/CKAv//ON6yf+ErRoUmV0MGzz0+59
+	 owWCLUyz+AZjIHM5bLsidbNWLbmw76wQC5Gkkue+YAxvefdTg+7hep/t4GHy5wrXnII2b
+	 cyO7mKVB3xeaF7GdCeE+loO8acQxDU4WwZV0hY1Cm5+JdSDAz8yjjNh9kpyzcGC/VIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=M3rlDK7+6mqPEMPvXk9Z33cijBgcJz0YxvS4Y/yOYGA=;
-	b=de9kbPAcgehJm3aOf2uvqGE0uA/nTaE3iVaSIWEWOwL0M8nH9qHV1/d3tiFugBV2KvYl
-	 7DzdhTXR7A2jOCSuMxENHoBCLjBTC0kX/I596KCElB6n54UCsb8xXY8MBQUS14guUHmnB
-	 TcoZqDiytPlv28tU1CQQvmo7fz6yRbbisvuaN/ZYCQNBQ2dNz2rmHDJM5YQzC8u9PZy1E
-	 8NJWPp3OKUDVABYFjziRH4X5URhZxlT+obFrXDUVUPkuIaMLT1nKXFkMhlV3Mg6dgUpnu
-	 u9vNq5qsJO4r+tQuHPSqb8syKoy5H73lB3FMnxBdU3UDUvkaG/ia2TvQIdWOIF+p12g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341225;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HSGa0XqomuXNq1DXzjm7R/u8VhKfY7nkeGStBNsOv68=;
+	b=LoSMIB6Jhwvkr2zYD3lrkhiMocboVL6Pi9aW2bEPdV9baZHzwTFfEyXMaNRLUfD5kWuu
+	 nhsLFEifa53aASZw+ziQOgqLXcz5COZxxoqCazqo3y0edyx0yd/4yXPU9kI9LWj9sR1hL
+	 5L/xC7NWPfuyEFtYnlWbkKViPb1g/qMFMTo6VYQKLFMX4PbFmquYIkR6EUcULNrwNSP/0
+	 nQhy+U2PMQ3Ai/Cmarf7xVImnZpBq/t0xk6QKkFGGd9rG4l01IKhy0QVW9IXjoN+9v6sq
+	 wChbmVij1mY8GiYfMh4zAoPvwT0fCtjgAVxT3M/QRqO1FhSrMLber4rYm9sfLobXhmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaZrJBCo;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8A90606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 12:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8A90606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NaZrJBCo
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so6582975e9.2
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 04:55:59 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AECC606A32C;
+	Tue, 15 Dec 2026 13:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AECC606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797339358; x=1797944158; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M3rlDK7+6mqPEMPvXk9Z33cijBgcJz0YxvS4Y/yOYGA=;
-        b=NaZrJBCoKSSM3I4cLjtjVSGsrtfzVgEB7iHWbX62qmDcFMH3hmXoZbo8nYdmqsjIx8
-         0ua4k6l4+A8JOu4EtkBdATycK7Zp5lfJIG9Woa/hEguuBK9yG++5mmzS1B1/1fctcRJS
-         68J++Bigh6bIBxHb6rxlN0FSTmTovplMvscIthBSvv5TAVrKiW99RxbUrPXXmBy1N7mQ
-         y2mxbK9BdVjBb41ZKsRU/cwmANoOg8Ouo0Gnv9NHYiw+wmBL7+V6MN9JztqDCOT/hgtO
-         3cbT5lNhEt9w/SpoqAGF/Uh3y3jzOZxIfile6HD4Ox+UVQcyRaobsa0PSpMtavTQVSE8
-         Wkxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339358; x=1797944158;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M3rlDK7+6mqPEMPvXk9Z33cijBgcJz0YxvS4Y/yOYGA=;
-        b=P+7Ykz4hV3rbl0AcH+2dBr9/d9ry9tDBtL4LGQwG1zMnq4jF6evxkeCxz98SBNol0v
-         s82+AMyK72v/1JoD5BzI3BNIuVeL3H4yXUEdaelk13ZAAojASc1A0iOyfQ3xqfZsgsUW
-         FXpBIuAbNVEa/uszrdHbJp9Srg67VhPFYFO/yaJwxUajQULjCLtoMAPiAVOhpH3EtIia
-         KLQkDoZUkVz8aXWopGOBUZfyXIpU7At8vyAoRcfa0GOIfayHcT/GkIr//Pf/N/+DU3Ti
-         3j9Hi9KQCb8I6FcbSPRYVv3PEVgLfDzZKriFG7j2ijgnfzHopONNQzvNdsDZCiSzRbdZ
-         eJtg==
-X-Forwarded-Encrypted: i=1; AL+hErH/pbxGtLHXNsrxd9Ck6EI7NF1y6lauV4e0Sdk15DmFNkpyiyOq/W/ac9xfVw4f/gDaCOtYQIBFZSWm4c6iZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXcSFtCnWm3jQ5sGdi+noxktQAek0ISfVcS0E2hPTEZw9KgK3Z
-	HtFjir6+lpTjBD3FZlZMCZudSJO3R8NUQDVK/N+yxJqgOeW4WYa5Njzh
-X-Gm-Gg: AZFdTZfp06V+wyjqlC9F+ceonriTQI3BM+iwzm2wZ1UPifeFx38EYR6PZL/OvV0GGVA
-	1Un6tpgz3UEeUTtYycnDv90AKN+z6cjdtvJ2zvNmSxe8VwyHBwOEXOEDkGZKmTxPkiSByelgXgu
-	V0QfNj8IICbuFFnGV9TqaU1IxzroIANGbgC9IwAWDsNThmG9gr3tehCYsR6UuBZHG8mxYRWbbCn
-	HJ7K4cGyIIVxMBHdlMt5FCApAIDIYdemXHYhKXpUkWXQliTBOMXj76n3m9T/x/I2TVQwpBYgzOb
-	UuPj/KsuxvlSOz8m8tqHYoyhSxZhYT8OgQuBYaqDxl1+7lQNXg+nHeefQ8JbvLvenxzXTO3Cy2k
-	sFalC7a+sB6bwW4ONab93UJvZ0dDB2wCErVwbR/EmFWVPCz3wBkiCR+owUgPPoMoZ7XEdMNZIby
-	qaBr9MPTFEzUuV2PpLYhP/7m4xoQv1wmFM1JcDjWBo8ANznNUxZif/yz76FStNFadwzCutSLHSG
-	B8njRAoT77KYqL3911BNahe4M0/M5UwdZFm/raZRg8sV2f5VBug8lKLTy4otKz0zARnzyhqiLNQ
-	XHaaKAfnXL2kH1KkF/B+tgzEmHvO1+PVL/k=
-X-Received: by 2002:a05:600c:e554:b0:4bd:8348:62b1 with SMTP id 5b1f17b1804b1-4bd834864bfmr76260715e9.13.1797339358185;
-        Tue, 15 Dec 2026 04:55:58 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm80008845e9.11.2026.12.15.04.55.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:55:57 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=HSGa0Xqomu
+	XNq1DXzjm7R/u8VhKfY7nkeGStBNsOv68=; b=kEAQuqxjokrEB4S/RzXGLCJm3I
+	nWhpZGFXP7o3bwk/lOfGTFFo8n6av2Sxc+ECfB/x1prjtjq8UgwH4NeSazS0fiAr
+	2jl8zJF01M29pDwrVtM7tC1fGV+11k0g8uS5+8c2K0z2hMuTR2wG3tl/gc/cNEPB
+	wv/HCOGce9bNE+BOg=
+Received: from localhost.localdomain (unknown [113.200.174.117])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkAW3ZPwPyFrCAZPAA--.61391S2;
+	Tue, 15 Dec 2026 21:26:52 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
 To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
-	Martin Kaistra <martin.kaistra@linutronix.de>,
-	Kalle Valo <kvalo@kernel.org>,
-	Taehee Yoo <ap420073@gmail.com>,
-	Andrea Merello <andrea.merello@gmail.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	=?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>,
-	Shreyansh Khajanchi <hi@shreyan.sh>,
-	linux-wireless@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH rtw-next v6 9/9] wifi: rtl8xxxu: Enable AP mode for RTL8188EU
-Date: Tue, 15 Dec 2026 13:55:48 +0100
-Message-ID: <20261215125548.2635981-10-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261215125548.2635981-1-mehmet.fide@gmail.com>
-References: <20261215125548.2635981-1-mehmet.fide@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] wifi: rtlwifi: Check for a missing H2C callback in debugfs
+Date: Tue, 15 Dec 2026 21:25:01 +0800
+Message-Id: <20261215132502.241580-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -106,58 +58,57 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkAW3ZPwPyFrCAZPAA--.61391S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrWDAw17AFy3uFWUGrWfZrb_yoW8GrW8pa
+	n5G34Y9FZrtr1UAa93ZF429FyrZasFqrW2kFZFv34ruw1kJF1fKa4rWFWjgF1Yqr48tFyj
+	yrs8trnxGa1rK3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9K14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Xr4l42xK82IYc2Ij64vIr4
+	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
+	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
+	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
+	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
+	v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUbvtZUUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAgUICWsgA2CqkQAAsV
 
-From: Shreyansh Khajanchi <hi@shreyan.sh>
+QEMU fuzzing reports for rtl8188ee and rtl8192de show a call to
+address zero from rtl_debugfs_set_write_h2c(). The common debugfs
+handler calls fill_h2c_cmd() even though neither driver provides it.
 
-With the per station rate control and the beacon fixes before this
-patch, the RTL8188EU can use the AP mode implementation in core.c that
-the other chips supported by this driver share. Advertise
-NL80211_IFTYPE_AP.
+Return -EOPNOTSUPP before parsing the command if the callback is
+missing. Devices that implement the callback keep their existing
+behaviour.
+AI assisted with review and drafting. Compile-tested on x86_64 only.
 
-Set max_macid_num to 32 as well, so that max_ap_assoc_sta is
-initialised. The vendor driver defines NUM_STA as 32, and starts
-station MAC IDs at 2 because 0 and 1 are reserved for
-broadcast/multicast. This matches RTL8192CU, which also sets
-max_macid_num to 32.
-
-Known limits:
-- rtl8xxxu has no DIG, so a client gets only 4 to 11 Mbit/s down and
-  0.2 to 11 Mbit/s up. Station mode has the same limit.
-- The DTIM count does not change and the TIM multicast bit is never
-  set, so a client in power save misses many ARP and mDNS frames.
-
-Tested with an RTL8188EUS (0bda:8179) on a Raspberry Pi Zero running
-6.12 (armv6): hostapd serves a 2.4 GHz WPA2 network, clients associate
-and pass traffic.
-
-Signed-off-by: Shreyansh Khajanchi <hi@shreyan.sh>
-Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Fixes: 610247f46feb ("rtlwifi: Improve debugging by using debugfs")
+Cc: stable@vger.kernel.org
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
 ---
+ drivers/net/wireless/realtek/rtlwifi/debug.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Notes:
-    v6: the known limits state what they cost (Ping-Ke); my change to
-    Shreyansh's patch is the commit message only
-    
-    v5: Shreyansh's patch instead of Georg's 4/5, with the known limits in
-    the commit message
-
- drivers/net/wireless/realtek/rtl8xxxu/8188e.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/8188e.c b/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
-index 687bcdebf55d..226bf745eb92 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/8188e.c
-@@ -1908,6 +1908,8 @@ struct rtl8xxxu_fileops rtl8188eu_fops = {
- 	.init_reg_pkt_life_time = 1,
- 	.gen2_thermal_meter = 1,
- 	.hw_feature_report = 0,
-+	.supports_ap = 1,
-+	.max_macid_num = 32,
- 	.max_sec_cam_num = 32,
- 	.adda_1t_init = 0x0b1b25a0,
- 	.adda_1t_path_on = 0x0bdb25a0,
+diff --git a/drivers/net/wireless/realtek/rtlwifi/debug.c b/drivers/net/wireless/realtek/rtlwifi/debug.c
+index 9eb26dfe4ca928cd02e3dff277b3b0802872462c..b5d7f67e01e8530efb491f4ab3923e244f095816 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/debug.c
++++ b/drivers/net/wireless/realtek/rtlwifi/debug.c
+@@ -324,6 +324,9 @@ static ssize_t rtl_debugfs_set_write_h2c(struct file *filp,
+ 	int h2c_data[8];	/* idx 0: cmd */
+ 	int i;
+ 
++	if (!rtlpriv->cfg->ops->fill_h2c_cmd)
++		return -EOPNOTSUPP;
++
+ 	if (count < 3)
+ 		return -EFAULT;
+ 
 -- 
-2.56.0
+2.34.1
 
