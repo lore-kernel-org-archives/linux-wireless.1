@@ -1,125 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797344422;
-	b=bc8k2lsbkeq8XlTxvXAAkVt2+uYFLPpd5ycF2wZBiUgkXFLjuzejddpFH/xkoQgrzsnE
-	 yrh+Kmo+9VBjtc6SvOquAozQ/Qgm5bHD2DvHWoUkIEOfQpN5X2zMy7+IlwYW1x0CxCqVi
-	 aX4vo0DNMk9ts6qy/MMecDoP1t6efygNeshId98A2b/opePup4pQ3U4PJY5NH6LaWuHLJ
-	 6iE+T7UGl18B7wbcsj+/7p68z/akl0UACRJ+DDRVSqBq/iTtJmPVCyNt3/5sblEbF3R8/
-	 5YyadLZ62j2mqfRdIENKfKHRtSIFn+DoZAv+qZM63ZdH48ueO2TOOFVlQpRrhMt276Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344422;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-	b=em7RZFby44wUoIgJYHPG21v+DGfFaKPE8bSp7rWym2dGk8J96ToBWkzSUeR1EG2FFzUo
-	 HU2ox9Pi6WNku5POltic+Nl2AdzqB4c8FKO8KHJMdm5L0SYF5cSNs2boniskPFYLa0jOo
-	 /QgCBLpSH9fUcSQ9zQ9ryuwwbCIcWS6ocJiJXB09wRmzW1OYjUEwr11GI49oKra8xAhR/
-	 osmbYmAiAL9+zoYmo2rOuUd3mj0bTeLXLplONO7m8z74R1su5UyM+e7WJjBVRsMduEy/a
-	 JNHA3Pa2wnF3PdAIC7hMgoDWumUaPgXASi42C9uxQ2Kw/p/XrUNXQSI0eBdyngc6YDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bJelh8bC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B358hy0y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797345858;
+	b=hGuKpvaXPYCmaFElfjhXom3ajW6kJNVnxOOlrqqQ+aNNTAB7+dCBuVLGyX9zoVZNzCQU
+	 cTNY1eDqVuassbREknZ9VP6XaFvBSm5p3BdMIbejuvjHGnhUKssaAUpHq4QU4lG90xxGK
+	 Kds3lplz7qmWEqMVUgdna5l5aZIOwgej+RwQIlOlYTqdvmiJzze/PP94BgN8kHtMZkpW3
+	 l35sxoi59XdHYdDMJHX2QufP92XvYNDmmbWF6PfJPi0XIclMFKq1GVa1QiCDloFRbQ+cN
+	 5USRuEe8WiyOPm1qFnCCdp+dDF5Et0Z1AtLRN5ush96Yh5oCVNAkhJs3XBzqLxjuhIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345858;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Z4ocblm/5wV2m8VEcsuWZc9oraKO6qoY5IQxgRPkxVg=;
+	b=rISzeAr1duJ15tJj5Iqf5FyggePQvKsliL8APw4ygFr838S4OSE5Ne90IcmIYevT4Ltj
+	 iEZw19yXUHXlABT9Zgd2VC5A4pO1OY0fjRFz0Zp7aKq9gsFRo36ZicsXaY0EMwSQqX1l9
+	 9g66Howbc+uKIUF+nO1/vixKUcgRoFhSNeqSQhtxmVks0fitZ6CGuvl7VDoQJfVYMrJok
+	 ffZ6jS0LwIzs3kjfAufL/AVxFFyGhXwFN8wUvGV2PwbMBEM5wzAyZ/r8NZ1xP5etUt4DG
+	 xkzaiOHnT95QC4PAPYwvx9bU+0ztnnN/UoVARcRlhjBb3oa0hP5ZuaBB/aV0zlI2JLg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmHnrovZ;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B95606A31D
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B95606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3D7606A321
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:44:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF3D7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bJelh8bC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B358hy0y
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1W77351429
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:20:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=; b=bJelh8bCO9qW0uxq
-	jP2BMPFlNGZgcKhPKyK66ISzGAbVuDQc7e/i3aqbjfk3pjYOUiI2o/neOOfCRTCP
-	Z+kIPMzNdvC+kMWugXt9DT0suTqVgF6x75YJa3OSLvn+V18fsmfXnJ4zQF0BTmZV
-	ddChGcqxWCHFbbORgqIFzZMg26NzDKfsR43loBFTbDk5Ax0FOgObpQ4fRrvQCSUf
-	0dJ30xhjddV+ZzijxrquDxiWp+esiCrqhYVsPxlKNg2hNbP97oAdWuJG1WeN1n/+
-	x8esivOIfjmNLlpg9iNzcaNSC3QyMJgqoD2+u/bhMGWvNR7VnqYryIhp2743Y4Gk
-	moIP/w==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr6gusmy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:20:21 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-923d6121736so19148466d6.3
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 06:20:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797344420; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JEkNAUKmptqZOk6Kt0qNR8/sNLsEDjwylTXZxDlIp8HVjy032ph4l0hDXiVwubtKaJ
-         A3J6VfQjGBOAINdi0vheutbMDsE2AkZpSibP6Jc3y19DPBLOJ7N9fxdDCdZz3kTdQjdb
-         oLSzusSDDLpEhrF0Q+LxFZpXE7gTiJ1unHkhqfVGIev63J74wHcFNAPN0XYn38bdIzY9
-         8A9dcYHgOV9WpdRdaYt1e3kEBbCk6ttywWZJ6d9YnG+0lJvU2REtW6jsxYgTvpDAcdr1
-         UVGa22WTykPqhzH0jWXaMTnm+gu7/+wepLJeGXh4VMlcd8q8xx9gssqCldC9JLPkR12r
-         rrPg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-        fh=2ooncX9ryMwakuNXqkoJ1cNjs6KtLxgJeQPgimRY33U=;
-        b=ViXS1Woi/h/C9tFKLguMUf6tSovHhFiALfoRBWDxwDzRx0FYD96pZ+KdX2tLCjFwbr
-         NX43OWCnrENW59N12bgja1k0WrE76BnCV1SoZOUKRzkh3EZByXc/iKV4yzX7ePhnF1sU
-         qeiBbokW/GXiS6pMwOT15itO3fkrxiw9IrobQcnQ9GDPVqJSt2rugM13VfNwcm/QBwHY
-         YbJan0BMRFnxBuZTnA3/mmRDWIU13uSgd/sRSGtHFtGZIHU34BmuF09MsegpqJWnjmlq
-         cwSeLM3F57GIuHCMjEpS7EYN80jh07UZz+HT3ytVm9hd9l+cXkMGfgzgeTxgof0NrFWL
-         ki2A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HmHnrovZ
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so900017a12.0
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 06:44:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797344420; x=1797949220; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-        b=B358hy0ygbnf+viIIi/cbLCQgwszQSawXtHschoGygaSIMeJi/BKc41vLUv+OP4AQ5
-         yhFfmkYBWRkaU6DoYTeKpB57ZvQDo4c80Zm67azjeF7tkJcGhHGrSrhkQwC/dZMYUEGT
-         k/oKOSu+H2RAXd/ehT2Led3OxthF2kgsEFKUJL1YOOqF+fVO9n12yHigoqUUtSTVFjwF
-         UTgLGinonC2555SZL0YyLuPMlcvhBfyxY24hHRV5xEXSXz4nO665mWZTkERDxp/gtBZH
-         ZnqjD/7WeLPVEqQLqV5awXjmm9iiLpuA4l8EB2wl7MsSZBVW9WdtGBmSxScO3md3R5i8
-         RKnQ==
+        d=gmail.com; s=20260707; t=1797345856; x=1797950656; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z4ocblm/5wV2m8VEcsuWZc9oraKO6qoY5IQxgRPkxVg=;
+        b=HmHnrovZE4iBdoaaoxQGE0TNOWSehSg0bJg8161vhGNQrBkuncFHTu+5ovakZ80/On
+         X+cqI6FWx1/wAxLn/i5v9EupwdKEtKbByHd1aMPFsULDh4/ccNQFspKLX5kA6ZYsw/CK
+         B3wAybgOABbbFuJ2frbod9zczUJFe5UumJlwAe3BlDATneovtc2XCaCj9STO8/zpWJ2S
+         V0/tF9b+7E7YKr3N7mkTR+haCfkpHL14ByzoRrb8HhADKLaxHf5QN3A3AxvXt5TZLj2V
+         FPOjQjHv3jkWNKNjtbHdsPaWQqOxXvPDLax1ralb2Yg4pKmFVgeHUh7Y/NsVTepf6ARY
+         b3kQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344420; x=1797949220;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-        b=tm9qZZMYFPsvxgKOytDi51w5m5QMj2tCXhth/CZZhFE5eprsCpuS/AMCfoxyzK3jEM
-         JZwqrT+E+563s+3el0V2lAhDs48QOoZkX+Fse8srU97iHVDF338XCcIgUH7EPbDJxhkY
-         HEDQCNwfIhKRteth06p7dwrNyq1x6tN6F4Rtq1eXSPsmZXjU0KPabcLVBbthRsjXlfX3
-         RmWyMg121vhpQe46MWbOdHnqGh2X7RWo9ptVUA087lGFfZl3NFWmca3/WgnLUPbB0lOT
-         co2eZ+iCpyjEgfVtmydd2HuWhe41DtrtrmA3iRCelndpPTyr2KPURzsh0XYOVVLOIXyE
-         cqyQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwErg3vAFVBZ5uR1MDbrpZTVZvseEmlPMY7rwfw6gAnJxXKNxINBMOUZshXS2CWNFWc9tZYb4LbtAlMfVBDw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoz4LQmIPKBDpklIcw1aDfOWYrxN3eZhA4hNBtc1lSe8SZS6pR
-	SblJvzEOFv6Mt0yv0+/APz0q3YA6uVJwdEJSg8Hq4Hol+FNA3EXaCSTPCpAx8sYEh0W+Mcqq9+l
-	Q+XHnj8XCIqD2BEykABWxGUgKYjf9CEc4KMedNHCM/u8iz6p59USX5bKQ/rzfULx+4b12fpduAf
-	ASz1xjUf24wCskhf2cCPeIqlr36p5LRmSQEY2mjgCG/r0l
-X-Gm-Gg: AZFdTZcphJigpUTjR690Wf6PeWIMWxSemmJfeEs/UnIDx3wUREpfubRHfSOpWbBdTRx
-	1/sTLurHyHMinKro45A/QpT5rvPfCp+EC17Ij+WoyJqwSbJcyOgC/4HS+GaMPSdNWlVN+8gC5qg
-	4qGHztVoDB36d+NrxR0bTY8xFp97G+N9R0LiitaMBKv400V0x4UVJE9pH3ilQda8Y1v18M8tA3C
-	ZIBM/epl4YeHxQOQKfhZqan1CabYTv2Jt3/rFYkt7+mSjC1s1E4rUZZFL5xsZxcrBLxlJoCeC2f
-	pXjEODmUcXRf9CowOnxCH/pZw17HvooTeG10kuQ=
-X-Received: by 2002:a05:620a:2888:b0:94c:8f72:5c3b with SMTP id af79cd13be357-94cae915370mr441288085a.26.1797344420244;
-        Tue, 15 Dec 2026 06:20:20 -0800 (PST)
-X-Received: by 2002:a05:620a:2888:b0:94c:8f72:5c3b with SMTP id
- af79cd13be357-94cae915370mr441280285a.26.1797344419622; Tue, 15 Dec 2026
- 06:20:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797345856; x=1797950656;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z4ocblm/5wV2m8VEcsuWZc9oraKO6qoY5IQxgRPkxVg=;
+        b=2po/3fenIfhz5uQPiurCP1UfVuxSmDXqyI/F1DoY3hhE8DurRVonBgSKHsVl8nxmWb
+         fpDm+ITwHLTbsYcnbZr96lR7YGF0p/qZgiHF7wHx+FnPu48Rf/7PHpzLr6EO8ZU9/V3+
+         oCD3eK9dRQjpAVtg0XvptdLz+wouf6ustmTJKlm8Yl2zrd9IEifpwTKP0/rcizmwPdFj
+         P7JQ5Np85nbMAWY7HkKZhNwL4bQEBpYsUuDCCMaNLEaYcOyUJ3cqqCg0P/9XjGZcqcCS
+         7FRtGjd9qqcrSIohPtinsv6pukorbdreqgIf5vokS9ZQo8/N9lNiiHa4vwwmKucdxnV5
+         axIA==
+X-Gm-Message-State: AB4q+uEXIY9jEyX4j6p+CFmm56gCdzaqbEGE1IFG3LfJSORmVKJr7T9h
+	odhAG0GThxxT7TqA3TQq4WHCPj9Xr2wpuPg08QGRasxnTanGxF6q8I1Gjc++yAfx
+X-Gm-Gg: AZFdTZf/0LC+dSjDp3fL8YQzPrSHcPUHNfCJT/mBdYQFauZTWR1xQrf97qkQSHcVWl3
+	IYDonRsC2jwONpwhxiEk6NcB1c09nVxcHOcjomVqCA1DjOpBoKIx2q0NParEt7JWdTlX8rllaut
+	F4pVrjP4ILjD58iN8RBERhnuF/pMLPmJmtHND0cyNCOTeFg2SU3vdJa6sWnMyrOA1ws0oXsqAjU
+	/LiwbVQR18/0UvNGPSI7NfQ8meOnnncGwxD50wjLHCoQGWGvKURjl42t4GLl1WmLkZOyoWd0HKv
+	0vAhv0P0o5JLG/9eeAGxeFYUYDqisjCkr4v1iFhdOaMqSnhBsYpriM9G2baBI+k9l3XTYF4a7Mn
+	4OQP1C+gVlx9NW6805b5qRc43d0MFCkRz/igmbxTdkq5mKPvqd+0lkBhHsqBjtHyH+Bn3DLtlUZ
+	8yUr12JNIoHlDdttvg4SKMb/hQt2WouO/6W0Gt+EAnTCKmu8emEI3d9CUTRGrPyg0d/U7yvKiUS
+	8n+7Xe1er0zotqECWTYbZ3mD94Gj0j3t6fWZhemzBeDy+oPObqmW4ITCWY7+kOjO6x/RBbzNVL8
+	HHFnAi/Ey7SZBkR2XuXOy3QsHxbfRTML8Dx03q88NUr7ZqGlaNGcJWY=
+X-Received: by 2002:a05:6402:1f09:b0:6ba:4ca9:86b7 with SMTP id 4fb4d7f45d1cf-6c3c649a45cmr5972045a12.21.1797345855838;
+        Tue, 15 Dec 2026 06:44:15 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8060f8c32sm782772a12.28.2026.12.15.06.44.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:44:15 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless-next v3 0/2] wifi: brcmfmac: delete the flowrings of an AP that stops or goes down
+Date: Tue, 15 Dec 2026 15:44:10 +0100
+Message-ID: <20261215144412.31778-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -129,120 +94,73 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209133448.1144601-1-mick@yoxcu.de> <20261209133448.1144601-4-mick@yoxcu.de>
-In-Reply-To: <20261209133448.1144601-4-mick@yoxcu.de>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 15:20:06 +0100
-X-Gm-Features: Aa3M54ry6ZJ1suuba2dqwLSAK41IVlJgRQOIhni_7s6G8rPX2olCg8_Lv_WWkTo
-Message-ID: <CAFEp6-1+OAsTMesu_EUXfqBHjzZG3wUvktqfPCVwVHEwuFiGog@mail.gmail.com>
-Subject: Re: [PATCH v3 3/3] wifi: ath10k: report WoW wakeups to the PM core
-To: Michael Auer <mick@yoxcu.de>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
-        ath10k@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfXzGMSmHVtaZeN
- 3Cp6uw+xBwLd3pW4jQsl4Q/Z6a37LVB2I6jLfXbVjnpYh4hVyCuSeCS4XPz9BQsZEOMlpCkIGz0
- Ub/e3Dkb/fKIs78ga7YzYpKOZaQVoCM=
-X-Proofpoint-ORIG-GUID: M4G2zw2zON0c3Ldtu7Latq3EF-vhMsbB
-X-Proofpoint-GUID: M4G2zw2zON0c3Ldtu7Latq3EF-vhMsbB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfXwmCz2eZIl1eB
- jcTiPT7P2unBOW0vGtKWhhaiX4m+SepAH6BCcVDyq+y0l1ZXKOatJkMY594zqTvR+tJ2fIx5YCj
- oiFmd3owDMyidc9LAxzmDA0B3FeFTlz0zmwberXWBSSEPwkLxIYPwymOdXGg10xfdYsURwNZ25f
- Nl1FMOC+K4tHm2mmYmqjafKIHXZ/k4WXFFG4Fcgut5IpB858NRIacszRktlkRdYpWN2d1vHuI4x
- 7SWx6muTfESVc8T/+X8Aq3Lwo4IRg8Z8nikk0KwevdbCYq3ISIEUUgIA732QVJm6zGr+SoiD9j5
- D07pV3vPB9HKWUD6fxB1rwTzRlBLcOvyvACjSjegNlTjjPm9doBc34XYUTYmN46hZsDx7Oddg7m
- MOxFJ+WRVxDaO0AKnKtY7wq7S5A8a1NdeuJuPnc9iJcWphzvNox0shqr9XcCc3sJS4X6i4emjNn
- BSywG6HNtzvT8pbD9LQ==
-X-Authority-Analysis: v=2.4 cv=QsbLTlyd c=1 sm=1 tr=0 ts=6b214ca5 cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=yOCtJkima9RkubShWh1s:22 a=IwHb7meqg8fBAX_03v4A:9 a=QEXdDO2ut3YA:10
- a=pJ04lnu7RYOZP9TFuWaZ:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 malwarescore=0 phishscore=0 bulkscore=0
- priorityscore=1501 spamscore=0 adultscore=0 impostorscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150056
+Content-Transfer-Encoding: 8bit
 
-Hi Michael,
+When an access point stops, brcmfmac deletes none of its flowrings, and
+on a BCM43684 the firmware no longer read the broadcast ring that the
+next start of the AP inherited. Patch 2, unchanged since v2 [1],
+deletes all the rings of an AP when it stops and on its link-down
+event.
 
-On Wed, Dec 9, 2026 at 2:35=E2=80=AFPM Michael Auer <mick@yoxcu.de> wrote:
->
-> ath10k does not report a WoW wakeup to the PM core, so the wakeup
-> source of the device never counts it, and user space cannot tell a
-> network wakeup from other resumes. Plasma's powerdevil, for example,
-> checks the wakeup_count of each wakeup source after resume. It keeps
-> the display off after a network wakeup and turns it on otherwise.
->
-> Call pm_wakeup_event() when the firmware reports a wake reason other
-> than WOW_REASON_UNSPECIFIED, which it uses when the host resumed for
-> another reason. iwlwifi does the same since commit 06ae2ad413d2
-> ("iwlwifi: mvm: report wakeup for wowlan").
->
-> Report it before completing wow.wakeup_completed. Once the resume path
-> continues, the system resume can finish and stop counting wakeup
-> events before the report.
->
-> On a OnePlus 6 the wakeup source of the WLAN device now counts WoW
-> wakeups, and powerdevil keeps the display off for them.
->
-> Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
->
-> Signed-off-by: Michael Auer <mick@yoxcu.de>
-> ---
-> v3: unchanged
-> v2: report the wakeup before complete(), also on the parse error path
->
->  drivers/net/wireless/ath/ath10k/wmi.c | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless=
-/ath/ath10k/wmi.c
-> index eca6bb189577..e12fdd5aabc8 100644
-> --- a/drivers/net/wireless/ath/ath10k/wmi.c
-> +++ b/drivers/net/wireless/ath/ath10k/wmi.c
-> @@ -4665,16 +4665,23 @@ void ath10k_wmi_event_wow_wakeup_host(struct ath1=
-0k *ar, struct sk_buff *skb)
->         struct wmi_wow_ev_arg ev =3D {};
->         int ret;
->
-> -       complete(&ar->wow.wakeup_completed);
-> -
->         ret =3D ath10k_wmi_pull_wow_event(ar, skb, &ev);
->         if (ret) {
->                 ath10k_warn(ar, "failed to parse wow wakeup event: %d\n",=
- ret);
-> -               return;
-> +               goto out;
->         }
->
->         ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %d %s\n",
->                    ev.wake_reason, wow_reason(ev.wake_reason));
-> +
-> +       /* UNSPECIFIED: the host resumed for another reason. Report befor=
-e
-> +        * the completion, so the system resume cannot finish first.
-> +        */
-> +       if (ev.wake_reason !=3D WOW_REASON_UNSPECIFIED)
-> +               pm_wakeup_event(ar->dev, 0);
+Arend pointed out that brcmf_cfg80211_stop_ap() and the link-down event
+can then delete the same ring at the same time: both can find it open
+before either marks it RING_CLOSING, and both submit a delete for it.
+Patch 1 adds a lock for the ring table. The callers that delete rings
+find an open ring and claim it under it in one step, and rings are
+added and taken away under it, so only one caller deletes a ring, and
+no ring is freed while those callers look at it.
 
-Do we also get this kind of wakeup event when resuming from the host
-side? In that case, the wakeup is likely triggered by the device event
-IRQ. So even if the device doesn't report a specific wakeup reason,
-this IRQ is probably the underlying cause of the resume?
+The TX path still looks a ring up and queues to it without the lock, so
+a delete response can free the ring in between, as it can today when a
+station leaves; with patch 2 that also goes for the broadcast ring when
+an AP stops. My tree holds the lock there as well, after a crash in
+which the ring was gone between the two; I can send that as a separate
+patch.
 
-> +
-> +out:
-> +       complete(&ar->wow.wakeup_completed);
->  }
->
->  void ath10k_wmi_event_dcs_interference(struct ath10k *ar, struct sk_buff=
- *skb)
-> --
-> 2.43.0
->
+v3:
+- patch 1 is new (Arend)
+- patch 2: no changes, rebased on wireless-next
+- "wifi: brcmfmac: msgbuf: count tx status only for the current
+  flowring", which the notes of v2 pointed to, is in wireless-next now
+  (ae13aa2ec885)
+
+As for v2, the mainline driver does not run my BCM43684 (it needs the
+BCA host interface, about 60 patches that are not upstream), so the
+series is compile-tested only (W=1, x86_64). The tree I tested v2 in
+has a lock for the ring table, but there too the check and the mark
+were two steps; the notes of v2 did not make that clear. There I now
+check and claim the ring in one step, as patch 1 does, and stopped and
+started a BCM43684 access point while 2000 broadcasts a second went to
+it, with test-only parameters to sleep 200 ms between finding a ring
+open and deleting it, and to leave out the claim:
+- without the claim, as before, both the link-down event and the stop
+  went on to delete the broadcast ring at each of 4 stops (the log
+  showed one delete response per stop)
+- with it, the stop looked about 30 ms after the link-down event had
+  claimed the ring, while that one slept, and found nothing to delete,
+  at each of 8 stops
+- without the sleep, the stop looked while the delete of the link-down
+  event was still waiting for tx status, at each of 4 stops, so the two
+  overlap without the sleep as well (the ring was full, and that delete
+  waited for tx status until it timed out); by then the ring was marked
+  RING_CLOSING, which the old check also skips
+- after every stop no ring of the AP was left, and the firmware read
+  the new broadcast ring after every start
+The kernel was built without lockdep.
+
+[1] https://lore.kernel.org/all/20261116124935.685189-1-kudzo51@gmail.com/
+
+Kordian Chmielewski (2):
+  wifi: brcmfmac: let only one caller delete a flowring
+  wifi: brcmfmac: delete the flowrings of an AP that stops or goes down
+
+ .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 15 +++-
+ .../broadcom/brcm80211/brcmfmac/flowring.c    | 80 ++++++++++++++-----
+ .../broadcom/brcm80211/brcmfmac/flowring.h    |  5 ++
+ 3 files changed, 81 insertions(+), 19 deletions(-)
+
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.56.1
+
