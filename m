@@ -1,110 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309513;
-	b=SwHKkNEWcFmu5K4rJc1sxeKIZfTclQCWBeeRbLH/R3Azj2GfGocucAjDJmkQosAm5pvP
-	 z480Eqc5ylDuHyoUNfDqCQHr9biBS95vkHI9hV6lXYgfPsCXLkpgMoKEHR8IbAzDJ+9fR
-	 XWNe6uZk5eM7WR3E15Wf/TVp4zGPpuMGvmEeMUG1OILDKf3uokR7c/seXle1R5XvRiX+W
-	 IStopgqgDwnjr+C3Sn7AeV6vX8R/BlHSMgmTPId2pW/b5h6lYg4LAemPB4YEfsD3a5ESM
-	 gLzVAJQqhu2JG6lOOjOTJQgdKUkGvRJKccIR942jBwQdzQi+KAV9yLwiKcXbk/8Gdhw==
+	t=1797310823;
+	b=VFdVZUuh6ZyiGIDGC6/TalF7GnIk+OPRG9LAQnlYJSUT4ZgHI35hXTIbMiVV2y3+noPt
+	 YWbnKHfkJZ3WcdVLbsTD71f0t/k5DW6508YkfNwvE5QJ+OIPtqFPYVeRh5mAnUhbFPpZ2
+	 BXhgS2CLxjdGrcvsYTk4+kPQVemnEOGae34Pez1lJzpdJlpNUPIVddRPSw/z/wythm+CI
+	 xrV/qsSF0ItWtjhCqZXjPA7gBUp8Pvfhf0NMUP3cmUkBdEs2ideETmyG66F6SpQCnhemT
+	 QIezCZlwDF/uco0sr2cVdWfOViC61FZ0++6bpvI/Xn8VNh5NaC5j0qBeYfwG3WUXj6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309513;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=;
-	b=BkEx20fRZJD1TEDKHPjt3CL29b4hEHJ0ZJEpI6Rvgg7bcOqQWnODF1c00YtKP7S2E2nb
-	 2bEethw6nuKawt162yHhpwY4Zik/ZV96Nax4YSXy5VDNdniSr26rX3gXxEcWgqBUDJr5Q
-	 ukA0h+zXtHru1VnTDj2M5GDU9sGgaziZvtF9vV1NcQrHCyChdVxQC/NipO0CCwkfUr7vN
-	 ZM/tjZCAEEBaBa57fb4yv2OeFIRmsYTZGsYpkBOjr04ADWwQ8WLM6Trp2s7OmVeq7gK+N
-	 7vZsvv1F7VdLAz34mr3s8Udi1b6zXnIkexrdUoBP+GiFie5WVGQyPKYBpNR8DjcidqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310823;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+0/S8qKo46TC+WgKlOgX0dW/2KW3l8I39Jb9oy3UGhs=;
+	b=CJsDl36nO4n8ofbFdorGxHKKKew4xJQRFRTlv74KbIm56EaKmJbWRY2Pv5KqPZLbjaPA
+	 NxqAlB2qmxpoDBmrxdygYiAcoI/Lh6hUu5ES+bMWHVFDoN8iOp1KnoQDfti0kw4CiNvBH
+	 8QT5MhSt9JvM3lriFECvvy5t36osBEVtVsOBPfRrkBaQcfixOjPq5iXPLOA0KMwwy8LHC
+	 5McXvqDrc2F2ZqJepi5YgFZyEMS6CjItynOb6y2Ze6B9hMwA6USrH5oNOUkHbFtAy6+Vg
+	 wAmETZOlS2NpTHsBz1PmMLxX795fuY2F2/X3uKWvn2xYAGEcSH4CYyq5LCm0ahoUrGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X1X4w38R;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E0QSDUOw;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=morsemicro.com;
+	spf=pass smtp.mailfrom=morsemicro.com;
+	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M1QdSe1F;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C50606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 04:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C50606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4CF606A322
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 05:00:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE4CF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=X1X4w38R;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=E0QSDUOw
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3G0qA2170086
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 04:38:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=; b=X1X4w38RIZb06arq
-	v5AtXcv4vTsNsBdqfRfH6+TeFouVjKhYVvzHRayajbILJeTYk8+CWFUYXBbF+X/z
-	OcHhjEpr4+nSlatIGTxRZvOS8IfPt+5PK7aVg1iZAN6VS6f72cZNylhi6VPyxA4y
-	KaYRWoOu40vFSlggF6UY2PJSw0+/18UT0pWFaXIJ6072S1rDgjBOTcqz2TjIwJsh
-	FRn1CXEv55d08nVZCiq5XbE2dVGC30mRyfzqy5YT4a+offzV6QiLfwVWnx2rXr1M
-	RkkiK7hwFtN71SpH0xedV0NTDd5URCIsgzpXchg1IgGZ3hs6ShgToN+GTKB+X3l3
-	obwwYQ==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvja8e1y-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 04:38:31 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f09a37f41dso4941955ad.3
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 20:38:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=M1QdSe1F
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso786111eec.0
+        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 21:00:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797309511; x=1797914311; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1797310822; x=1797915622; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=;
-        b=E0QSDUOw5vE8dZCgpwtorbwWoqrPq2riVyQQuSwjRCKjox4zLfP+ke1bH4xAR6ueiC
-         C3vmUnGksEhdWl3nHGKhqVnlT/hxkSL6qyqKfcD4bJ14EOTdan7wA0m/UkU4UWFPn1Eu
-         VHT6hYXeokbs0WYqzVE5/AHZRxs44fzbQAIsGKqfHqnkHyPLGKdHRoPgBlREV/2TvS5y
-         4tAHI7sPsLU4LcG1IfyapZCvgufwdI0ZiklyGdHpjzqAGmRDycCEA8zXzjiXi3nHj1uq
-         Rx0UPAYv8/JsZ/2vLFY1al++D/RaT0eSkedpystQclDwoWfhoPo6H2/1L8LaHlc/FqFV
-         6aSQ==
+        bh=+0/S8qKo46TC+WgKlOgX0dW/2KW3l8I39Jb9oy3UGhs=;
+        b=M1QdSe1FEpo3RauIGoHXFHcU1fdsJb/eXaRFulkrWF+myK0QUIyjbnSVbakRw2iTps
+         VZrLICDTJd8brbDWw3tTF3H6nRwyHyP35LFpG0keGMTI9BaRn5220/dUcds9TxNZjMrM
+         I63VZVjz3vysu357x6wPcmpBfz5lhw+Tq+vD3vN5GJk0iwa9Tr/Eq2Kq1XeqKXpxxQvf
+         Q47OcBHsBR1D4ul7/W/z6FMV9CFZDqi428F09tov4NRg+/D6AMq0rb2Fj8jzUuvwhouy
+         MMigT0kl96BXmsK2f9v9Am3MubPtqEeCN39HNV9WYQdz0wzIZAeMTf6vNOybUhgw4DIm
+         4wZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797309511; x=1797914311;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U7of6gUXugKZl51w5dbx7XHqMDcJosg5QihqIoxKC0c=;
-        b=e/HF18noN9tOAvPXo45AGMkpwhuMDLhu5cnFXxCOrh+GkKG3PHM+un8nLN94cF7CGx
-         jfB2kNZHUtgI+DMmUfdLNkv6Tapl/xmuRTF1lYrHBlVRCRQQU+83HcGCFgpdol2Svgu4
-         ErL4PdqJxVZPuTiUv6vWQeRKXt3wzr+dL5ePUuo2srGjtdmBpvTa7kceOFFsx7EbCSgg
-         PxAazCWV7BbYZwGTxDjUXO8LB131h4BlM19FL9otk19xfzmWM70VaROfVwaJaRDjLJ3E
-         Wi4BZO7nkqtbKfBfP92s5uJX3Wl7IpvggCF88D1etVMOFFqZLdbF7ljP7SuyzNcQrYRx
-         o7XQ==
-X-Gm-Message-State: APuU4Z/i9mYV1pbEdmUkzCefMjabehZVPCiaB2SdWNRL45RXmaxOXUeU
-	QfuwOqXwlrWZsF90yUYcS6bktiQKKzf9PjMWoLFlQq9VFslhalamVGCI5pjj+aEQm9traGx9tM9
-	8sDfy/t22fKyCtH80pSDs9NUTgyBlhxsFTBGzsgu67WOxrOTXFDK3JFMA9Mw/3NBD0Ra5gQ==
-X-Gm-Gg: AZFdTZfS4KxqcMlkNI9oVrkzqcZIWWEVNLAyzwfRBcXT0Ikgs2VkNlOIoCSN4UvNLCb
-	lUwuXqeKmxrI/MIFRuFEil9v6vp276r85KO7vx7uELDuIjhrMOELSgNDEXAiQatb6eJLa4LryZo
-	n5jv67w3DvPnODEzny+njXDOeScVZvKJk+VENrU9uxmnHW4b6NOxyXpp5CrOqowINOKWQ2FlBB3
-	aHkzHdy09XQ1dWbh0VmrbAUJ6k+lfGboNfiYfOnyUVoUBBz5pann2YLzGsN/P3+FySuY3KQ+xqV
-	07NaEaCdtOt8eOx154v8UIz44Tx8XeGpFI6zgWkoSaO6DKXP1QLYwXCFBoslZKo323JhScXyG1O
-	otbPhewZv4jg1wgF60CkDe6T7tMRqUsbwx1yFc0O19oZzix65P+0wxosb2HLz/Q+8EtyNJ2jJjL
-	HxuyI2bXqmLkDO/WjaUpAw+by3JutcJLNi
-X-Received: by 2002:a17:903:94c:b0:2ef:df75:337b with SMTP id d9443c01a7336-2f4a9770f4cmr62614455ad.48.1797309511029;
-        Mon, 14 Dec 2026 20:38:31 -0800 (PST)
-X-Received: by 2002:a17:903:94c:b0:2ef:df75:337b with SMTP id d9443c01a7336-2f4a9770f4cmr62614345ad.48.1797309510566;
-        Mon, 14 Dec 2026 20:38:30 -0800 (PST)
-Received: from [10.152.202.164] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38b2sm5016505ad.10.2026.12.14.20.38.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 20:38:30 -0800 (PST)
-Message-ID: <b25cf49a-ce0b-4bef-979f-8fb7bbb818a7@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 10:08:25 +0530
+        d=1e100.net; s=20260707; t=1797310822; x=1797915622;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+0/S8qKo46TC+WgKlOgX0dW/2KW3l8I39Jb9oy3UGhs=;
+        b=vZEecHKqJK+T+Irrz7UvpforMiKDUYrHNhywXLUUDmpqAYWybQd2e8P4QCoZbBOb0b
+         8QHxc+tCcWxbYnybbyng84lebWCPreHHNXp/FtDumFwE7C0AidmEe7Ee5wFSkXxO/3vn
+         4C6du/nnmpnqtqc+ljzQZ1pgFDJjG2q7RJioyq9beInas7pzQl6PoDzEXAGm5yR0/dHa
+         YWRloMgbSVahDpOy3xkXk3p/9cYOXG6ZCcjdizQ8r7rbalMB6QxmP+IpWYrJH5UQi4c7
+         lnnz+yecfdID7dj8FoVlLIDd4LDtO2rdjeoHl9bXVONeAvt3jnaPhx1nBfJlre7sy6MN
+         oGjw==
+X-Forwarded-Encrypted: i=1; AL+hErGOxy6qy0P9e7iek4bPHXTSknFHdHSXIyVQ/SSQvhrE70teTMt1CUH9JpXeygcnMSJVnpNGVrNkz+ZgFExUZQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFvKvZsfEcAxF4ef5ZOh+gtomUgvC0LMuBgCv+6S635mRDwUl6
+	o5yyL+jiC5Od8KfPqktFCJvVkHQ0CYnW97QGQYSMPmR6tKverGQLq+hO3u9TxgO/2rk=
+X-Gm-Gg: AZFdTZfjgfTOMvXhvgK0Hf8L9c7y3K7s6+YQJqhEqmSJuO5srrZz8V1F+OlZUbSPE3h
+	9FQtLnRHqTA2K1aKONtLtUyRiU2dhkdgw1IlpOHHVt41XJ2i+DW+OuXg6z0n9u3k9Y82Lc7HhEW
+	qaWPMpfpcteP/qpLYlbO/2HP4LdZKFfoE/Smq2+HFNaRRKTnLVCojSQz/P0rdxOXfNo1J+HM6Wt
+	wa2uxmg9OgQWcAM9649ZIq/i/vKC/xBxl0aXHGTgOD8yizb782JR7ugmYRMF5/1lQhln99hpz5S
+	UqURvlKaaNh57mr+Mtdm1gIJYaJl3zFlcl6B8Sj37tb7qxkOhcqAA2lHeZ1ZFR8dbcLjagslgDs
+	k3rd4t/a2vpxFKa5CAzZC9CO4mvQrpla+/ag/nQRMGEwpJNgX70oeV0QiifZ8Vm1+1erpzz+TC/
+	t5XKB7s+yYPMbBeLhkLGr3ll4XRdn+tv/lgY9Xky46QIv1Yop67achduIU3dGM+DXYS9rB4rcpu
+	3MvgDt0jstDPhYU8lyhqmKHV570qzdZev4XxNxY8++iuAwa6/GNtyxFny7L1GVL+SchkKMfUYKe
+	+Eimug4JmQtx49QG81bOCJEr79/Z62UJ19cdoAxm+1itXI0hwEtOBqTjpjyzdZ6hDWXecfSB2XP
+	u0+ibK+sDtUej4Q==
+X-Received: by 2002:a05:7300:2215:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-389fc803c93mr11339930eec.3.1797310821653;
+        Mon, 14 Dec 2026 21:00:21 -0800 (PST)
+Received: from mma-H9MHD44.sydney.mm.lcl ([60.227.218.91])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7f6csm2075535eec.10.2026.12.14.21.00.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 21:00:21 -0800 (PST)
+From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+To: lachlan.hodges@morsemicro.com,
+	dan.callaghan@morsemicro.com
+Cc: arien.judge@morsemicro.com,
+	linux-wireless@vger.kernel.org,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Subject: [PATCH wireless-next] wifi: mm81x: zero initialise mmrc rate tables
+Date: Tue, 15 Dec 2026 15:59:51 +1100
+Message-ID: <20261215045954.3076739-1-lachlan.hodges@morsemicro.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -114,113 +98,54 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-current] wifi: ath12k: fix lost 5 GHz range by
- tracking reg ranges per radio
-To: Ahmed Essam <mrmrmidoessam@gmail.com>, Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath12k@lists.infradead.org,
-        linux-kernel@vger.kernel.org,
-        Baochen Qiang
- <baochen.qiang@oss.qualcomm.com>,
-        Shenghan Gao <gsh20040816@gmail.com>,
-        Aditya Kumar Singh <aditya.kumar.singh@oss.qualcomm.com>,
-        stable@vger.kernel.org
-References: <bbd65b93-816b-427b-8abe-1d1fd1cf4e70@oss.qualcomm.com>
- <20261027015919.277156-1-mrmrmidoessam@gmail.com>
-Content-Language: en-US
-From: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
-In-Reply-To: <20261027015919.277156-1-mrmrmidoessam@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxOCBTYWx0ZWRfX4OeOOsylHaPi
- AL71n75ttvN1VRJ9h86XArBKE2stTFu2RgfsM5P4EoLPIFcytYvZ0ScuFGW0lkKQrQrTwSEpIqG
- 3ovmTJPGpJujH/SQXJ+B2zMueOaGQjk=
-X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b20c447 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=JLF8xD7Yat_ry6Ihdo8A:9
- a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-ORIG-GUID: -WcSNI0C-TE0E09BzT1nVJ3ra6xl4W6E
-X-Proofpoint-GUID: -WcSNI0C-TE0E09BzT1nVJ3ra6xl4W6E
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxOCBTYWx0ZWRfX04hPZW2e2bWl
- gegJ5eps4HA4Zx+Vqo7uOJZycXaDM3dsOVPeCzf4HktFslu3p4SL8EWqOpEimqmRVasQd31fgox
- Qw70xUYy2EjIeYxk8xjidht+DFGZDzgHaebvZy77UBBRneiJMLDt32FI4Luk0zuOSn2xTgx9s2D
- RkTmnLAg8RnpZkmihREO7ne9aNE7fPf/1N3UTxZnRIZ9MOl5E/v/9Rl0IHPIHFzMKaiP69Lbz7w
- YFDEVpSWfPNDxmzIb12CBRoWp9t+4lwqN9BE92InifLEC7+7GAk4dabt31pa3RvHAtvVPCFluWS
- tgNsnBugyTUErw9bpPAErnnuRTIYghCSGCmPnmL1bT7D6HE7WgxSizV4Bw/rkG0eQntmDLzDgW0
- 6JEEowoWX5KEjLDxO3LpVNoWf0xtvGW5S5QlY3zQIYKTKIt6AQ9XUxvRAH2iuKaGwYzDIplqq3z
- AaSjWtoOeIqFtDE/Sqg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
- priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150018
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Commit f8db8817e957 ("wifi: mm81x: mmrc: widen attempts field to hold
+firmware retry counts") widened the attempts bitfield to 4 bits.
+This introduced a build error when building with
+CONFIG_INIT_STACK_ALL_PATTERN as the bitfields now span 3 bytes with
+unused bits. When bitfield operations are performed, GCC treats
+these unused bits as uninitialised:
 
+drivers/net/wireless/morsemicro/mm81x/rc.c:271:32: error: ‘rates’ is used uninitialized [-Werror=uninitialized]
+ 271 |         struct mmrc_rate_table rates;
+drivers/net/wireless/morsemicro/mm81x/rc.c:370:32: error: ‘rates’ is used uninitialized [-Werror=uninitialized]
+ 370 |         struct mmrc_rate_table rates;
+cc1: all warnings being treated as errors
 
-On 27-10-2026 07:29, Ahmed Essam wrote:
-> ath12k_reg_build_regd() records the frequency span covered by the
-> received reg rules in ab->reg_freq_{2,5,6}ghz. Those fields live in
-> struct ath12k_base, but firmware sends WMI_REG_CHAN_LIST_CC_EXT per
-> radio, and ath12k_regd_update() uses them to compute the frequency
-> range of a single radio (ar->freq_range). This causes two problems.
-> 
-> First, ath12k_regd_update() cannot tell which bands a radio received
-> rules for, so it uses ar->supports_6ghz as a proxy: the 5 GHz range is
-> skipped for any radio that supports 6 GHz. That is only valid for
-> split-pdev devices. On single-pdev devices such as WCN7850 one radio
-> covers 2 GHz, 5 GHz and 6 GHz. When firmware switches to a country
-> without 6 GHz rules, for example after an 11d update to CN or EG,
-> ar->freq_range collapses to 2402-2482 MHz and
-> ath12k_reg_update_chan_list() drops every 5 GHz channel from the list
-> sent to firmware. From then on firmware no longer scans 5 GHz, a
-> 5 GHz-only scan request fails ("received scan start failure event"),
-> and 5 GHz networks disappear from scan results, typically shortly after
-> boot. They stay gone until the driver is reloaded or firmware moves to
-> a country that has 6 GHz rules.
-> 
-> Second, by code inspection, build_regd() resets all three per-device
-> ranges on every event, so on multi-radio devices an event for one radio
-> can wipe the range of another radio whose regd_update_work has not run
-> yet, silently dropping a band.
-> 
-> Move reg_freq_{2,5,6}ghz into struct ath12k_pdev and fill them for the
-> radio identified by reg_info->phy_id. In ath12k_regd_update(), include
-> a band only if this radio registered that band and received reg rules
-> for it, instead of guessing from ar->supports_6ghz. Checking the
-> registered band is needed because a radio can receive rules for bands
-> it does not operate on, e.g. the 6 GHz radio of a split-pdev device.
-> 
-> Also fix the reg_cap lookup for single-pdev devices: pdev->cap.band[]
-> is indexed by enum nl80211_band, but was indexed with the
-> WMI_HOST_WLAN_*_CAP bit flags, so the 2 GHz lookup used the 5 GHz
-> entry and the 5 GHz lookup used the unset 60 GHz entry. Refresh
-> reg_cap for the 6 GHz band as well, as is done for 2 GHz and 5 GHz.
-> 
-> With ATH12K_DBG_MAC enabled on WCN7850 and the firmware switching to
-> EG, the range before this change is:
-> 
->    mac pdev 0 freq limit updated. New range 2402->2482 MHz
-> 
-> and after it:
-> 
->    mac pdev 0 freq limit updated. New range 2402->2482 MHz
->    mac pdev 0 freq limit updated. New range 2402->5330 MHz
-> 
-> Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
-> 
-> Fixes: 657b0c72c4ad ("wifi: ath12k: Fix frequency range in driver")
-> Fixes: 13324cecbb2c ("wifi: ath12k: Update frequency range if reg rules changes")
-> Fixes: 0d777aa2ca77 ("wifi: ath12k: fix mac pdev frequency range update")
-> Cc: stable@vger.kernel.org
-> Reported-by: Shenghan Gao <gsh20040816@gmail.com>
-> Closes: https://lore.kernel.org/all/20260715065218.41232-1-gsh20040816@gmail.com/
-> Suggested-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-> Assisted-by: Claude:claude-opus-5-5 sparse
-> Signed-off-by: Ahmed Essam <mrmrmidoessam@gmail.com>
+To fix, zero initialise both structs. No functional change.
 
-Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
+Reported-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Closes: https://lore.kernel.org/linux-wireless/ax0BNP7t3aPwinl-@monoceros/
+Fixes: f8db8817e957 ("wifi: mm81x: mmrc: widen attempts field to hold firmware retry counts")
+Signed-off-by: Lachlan Hodges <lachlan.hodges@morsemicro.com>
+---
+ drivers/net/wireless/morsemicro/mm81x/rc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/morsemicro/mm81x/rc.c b/drivers/net/wireless/morsemicro/mm81x/rc.c
+index c1a334f7846c..d39290068743 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/rc.c
++++ b/drivers/net/wireless/morsemicro/mm81x/rc.c
+@@ -268,7 +268,7 @@ void mm81x_rc_sta_fill_tx_rates(struct mm81x *mors,
+ 	int ret, i;
+ 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+ 	struct mm81x_sta *msta;
+-	struct mmrc_rate_table rates;
++	struct mmrc_rate_table rates = { 0 };
+ 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+ 
+ 	BUILD_BUG_ON((MMRC_BW_1MHZ != (enum mmrc_bw)DOT11_BANDWIDTH_1MHZ ||
+@@ -367,7 +367,7 @@ void mm81x_rc_sta_feedback_rates(struct mm81x *mors, struct sk_buff *skb,
+ {
+ 	int i;
+ 	u32 tx_airtime = 0;
+-	struct mmrc_rate_table rates;
++	struct mmrc_rate_table rates = { 0 };
+ 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+ 	struct ieee80211_tx_info *txi = IEEE80211_SKB_CB(skb);
+ 	struct ieee80211_tx_rate *r = &txi->status.rates[0];
+-- 
+2.43.0
+
