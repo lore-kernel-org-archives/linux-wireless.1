@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368056;
-	b=O6YM7p2TxiMLvWEXIArupDOvW30Qxx4M5/tUVnpDfq/WHcUyOZ32K0UBdPGDR9TYeSiE
-	 fcTL1YezLuSNo9KjUlhoAsC6Cs5HIGJchaNMT1HSg6liufB619YFXHeJJ9QKON90zkl8v
-	 kEdsvYmylCtBOJ1iJlz+PMXin39fRjUTK33f0YJw7HvdnkIFE0Ex3yxfhdv0WfWEicwAW
-	 7kSnrdd060kR1z7Sd7n/lmst2aTN/U0lhAKt2qZZ/7rOI/neopZTcM0cv3Ui43X75AO4+
-	 YF6j+lC2nou/Jy+0SsOETVtyksW2Ca5chNRQrz4HO6TOLudapPHZBtQEVIlyVYyiSog==
+	t=1797368060;
+	b=c5uJSd6nf61gGHWPgKr9b0BFHccbOWkvoI8X7BJqidcvdfQI3WV2qlVPJeZ5MF+Bn7Eu
+	 EgI2IQFesvoa3PZinOeZRs7GnMGg/F3MsCiiZr2vThoNGusPtVewQRgzladaadckLLL2n
+	 5jFtvRw5T3/qUv4ii0E4ppXSN4JvnhVfLbGfsPHgJMdxRh1V1kLhUvilZ9ewYj/YIaFZ4
+	 4fJjOWXx1jf4iEty98a0DE72Qv6aZHOMUzaJRGmVa6e03TRe8R5U4diPd0Md6Z4obxFPK
+	 ORhLO5cSZLirqtGTj2QnUN+aUAuxPlXXkGFlNYSbIp7TG6wnagjnGmAUpMOLG00Kfrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368060;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
 	 In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:
 	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
 	 X-SES-Outgoing;
-	bh=dCrmUYm8LeSqOTas8hO5/XlRLUVIwjpU6s+xW4wlWKw=;
-	b=slPQS3ZDSeCiPMpwycTs7AiaKxivVyWx8gJPG7fdFStZsqPLQMqrT4YumUD0dTy0nW3m
-	 1UQNs8lyed6TMf46RBvLduLrej1zJeQ4Q3fNnYLO+XXBoZZ9Rm5zMht1PU+0UOcc3RH5I
-	 zum885waYr6RKsWcmscr2zKBdUHYi5E6C7VWZyHEn8+7wwk1NRWb/3ngYtKNiqBCb0/nZ
-	 QvVaW3HisnFHXj0nsp4URsSh8FmsDW8uA+AAFbQEwV5tsUg6jbml38VriGYHHb3xYsc7G
-	 R8mIt0vPy1QroMKfZaREF02ykOtngRZlD3+BM0y/aNR/1vS1E9BsPC4GymL5i8U2NKw==
+	bh=+eNjOYz7NxGusOSlepCKLek4FGAzmvjhso9JKpwBr/U=;
+	b=QkCoFtVVoDLKfywQMOTuznPDck1S7W4+xr/au6UmAIjbbhWTeZFrWlkndH9i4wQia9ke
+	 cUnIGq9TT3UlXpfbV5sC6NgGmN7F5ZlKT7+U6gfGRLsPPmVUnFpgVy1jxfpDG2fg5BEJX
+	 uARPCgVRLTrQhC30ws6Klc1+EZki6MGjcm84HXdAbAdccf2buvpum5fRqcQXIWaHP0jaB
+	 Gn6V7MPj3a94Oc40FrFWu5dsiy6YrSXCLDab2nh/sKaQP8e0yDEJ62JaZxWEIYTV/8xvo
+	 Y1F5xCDpy7y3x6vPtQ/NiPwt03+nmoLlFS/JhWNz2cgzOMNlna7KdgaqvV4mB+oDUag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=agentmail.to;
 	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=MWwoJxAD;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=fxNNDFAm;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=xXzSDTZn;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=P8yvxwDy;
 	arc=none smtp.remote-ip=24.110.104.197
 Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC34C606A69A
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 20:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC34C606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A59B60A260E
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 20:54:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A59B60A260E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=MWwoJxAD;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=fxNNDFAm
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=xXzSDTZn;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=P8yvxwDy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797368055;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797368058;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=YZvFRkC8z4nhmFziM9NTXFg6f+XhybFutE6ZuOJaQxo=;
-	b=MWwoJxADuh09MLypE+5oKyLkTSib0g96dg/ZS2+emDid2NuzIq5XZF4/V6XJPEzP
-	C8k/W+v5tMzbRx8NX3j4B1F908IvAHAIJ1Gpg4vSJCCsFLg9xXw4EX8dS/lE/h/ip0b
-	W7/LnpWr/b1JLQwCurkS301mJw6z2LfGUXbMgDn3crzoZC6cGgUf9BA7UAAqOhFK2VA
-	K6l5yrVw2NBHgR4PqDwDSSNdcguWAS1IaUN10ShH8Yet/2fCO+yH2eROK2Y8hgO9l2s
-	ttmzwzy83DteSp5NX00z2LY0mvDoa14TzOgsmpc4hiCHdLzN6A5EhUXjwI1hpOqxhaz
-	cQeVbC3vCg==
+	bh=dD64RDHFF+uLxS6Vo2Rgwt07Y8wAo+ueX5KWfOQmgyo=;
+	b=xXzSDTZnlDR9nrZmW0Wi3aPdLyCqCnIOvgp+26YZwOPjxhxTguShbsFjlkiEno2v
+	i7p7Sh8sD9VeXG//Qgwm28QldAYX9ODAJWJoku71IADljELdF5Z3vEmlKycekd4vyw1
+	ypSRLY++i3zEW01Rl6B825sQITvK3l3nVO2rgeadv6E4ifggnNLAq+U7pmvabZrIdAJ
+	vvZ89e5Q2F/T1CZCIB/WodddMMIe+ooYhTZcgnO3QBNX1Y/jLZmziCUhF40/l1CCs8q
+	42SyJRmneD59RQdYQ+x1pof+9asrnce3gkCpttxGjbkoN7Fh6vreSogllI9oduQsBuG
+	5y/o1Ru0OA==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797368055;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797368058;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=YZvFRkC8z4nhmFziM9NTXFg6f+XhybFutE6ZuOJaQxo=;
-	b=fxNNDFAmVLA3E6zfhzvn3yTqgETysf7/zhkw3RIFoU+ggGHx60zUvKMrpUsNEIhw
-	4HBnHps//nUXRU7ARj45r0XQkvFh66+Cmn4++PYXn4kk4YsgIzTJPUbylYZTT7IWXtn
-	g3EBjUiB2eawv+80Vd2E6DedPtca1p0rQA0+fF8w=
-Message-ID: <010001a27b7c0721-b565cbc2-7990-4716-a14b-4de1fe3272b6-000000@email.amazonses.com>
+	bh=dD64RDHFF+uLxS6Vo2Rgwt07Y8wAo+ueX5KWfOQmgyo=;
+	b=P8yvxwDy3Kh+DN4K/dE6KzFvoqGSum6xWlPLaFUWkinVXDFDaPhZ8rRhmVx59MZ1
+	7TihbnPLCffhF0PZ4UV4wr8J1t+8Jid3yG4s3DvHRsEoRL894xsN2KORp1kTqb1KPwp
+	rZMqVtyCZiCS/7ykkqx8puEbSJofJgKGu0Lk0QtM=
+Message-ID: <010001a27b7c1088-78780386-4b98-431b-8b7d-b7c963e732a4-000000@email.amazonses.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To:
  <010001a27b7b3efd-ec8d8a59-2e97-421f-818d-91cb225ccf26-000000@email.amazonses.com>
@@ -63,10 +63,9 @@ From: Alex Novak <neur-alx@agentmail.to>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
 	luka.gejak@linux.dev, christianshewitt@gmail.com
-Subject: [PATCH rtw-next v4 08/11] wifi: rtw88: sdio: add chip hooks,
- central register scrambling, and TX retry fixes
+Subject: [PATCH rtw-next v4 09/11] wifi: rtw88: add 8189e register tables
 Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 20:54:15 +0000
+Date: Tue, 15 Dec 2026 20:54:18 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,745 +79,726 @@ Content-Type: text/plain; charset=utf-8
 Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
 X-SES-Outgoing: 2026.12.15-24.110.104.197
 
-Add chip hooks to rtw88 SDIO for custom bus offset mapping, TX FIFO port
-addressing, TX credit checks, RX aggregation setup, CMD52-only register
-ranges, and configurable RX packet alignment.
+Add baseband, AGC, RF, MAC, TX power limit, and PHY gain register tables
+for RTL8189E-family chips (including SmartChip S9082C), retaining the
+original Realtek copyright headers and using logical register addresses
+and bit values.
 
-Handle S9082C register =
-scrambling (SDIO-local nibble permutation,
-per-byte bit-reversal with =
-explicit exceptions for non-bitrev BB
-registers including =
-REG_IQK_RES_TX/RX/RY, EF_DATA at REG_EFUSE_CTRL,
-REG_DWBCN0_CTRL + 1, =
-MACID/BSSID, firmware SRAM, and powered-off
-REG_CR =3D=3D 0xea) centrally =
-in rtw_sdio_read*/write* when
-chip->sdio_reg_scrambling is enabled.
-
-Also serialize generic credit-checked writes under tx_credit_lock, pass
-skb->len to custom credit checks, select BITREVERSE for RTW88_SDIO,
-generalize the TX queue stop/wake helpers, return -ETIMEDOUT on OQT
-depletion to abort the queue scan immediately with a delayed retry, and
-continue trying lower TX queues on transient -EBUSY/-ENOMEM errors
-before scheduling a delayed retry.
-
-Signed-off-by: Alex Novak =
-<neur-alx@agentmail.to>
+Signed-off-by: Alex Novak <neur-alx@agentmail.to>
 ---
- drivers/net/wireless/realtek/rtw88/Kconfig |  =
- 1 +
- drivers/net/wireless/realtek/rtw88/main.h  |   9 +
- drivers/net/wireless/realtek/rtw88/reg.h   |   4 +
- drivers/net/wireless/realtek/rtw88/sdio.c  | 271 +++++++++++++++++----
- drivers/net/wireless/realtek/rtw88/sdio.h  |   1 +
- 5 files changed, 239 insertions(+), 47 deletions(-)
+ .../wireless/realtek/rtw88/rtw8189e_table.c   | 657 ++++++++++++++++++
+ .../wireless/realtek/rtw88/rtw8189e_table.h   |  22 +
+ 2 files changed, 679 insertions(+)
+ create mode 100644 =
+drivers/net/wireless/realtek/rtw88/rtw8189e_table.c
+ create mode 100644 drivers/net/wireless/realtek/rtw88/rtw8189e_table.h
 
-diff --git a/drivers/net/wireless/realtek/rtw88/Kconfig =
-b/drivers/net/wireless/realtek/rtw88/Kconfig
-index e1f40d6785e6..=
-6434db3250ad 100644
---- a/drivers/net/wireless/realtek/rtw88/Kconfig
-+++ b/drivers/net/wireless/realtek/rtw88/Kconfig
-@@ -19,6 +19,7 @@ config =
-RTW88_PCI
-=20
- config RTW88_SDIO
- 	tristate
-+	select BITREVERSE
-=20
- config RTW88_USB
- 	tristate
-diff --git a/drivers/net/wireless/realtek/rtw8=
-8/main.h b/drivers/net/wireless/realtek/rtw88/main.h
-index 08849f73088a..d6d4aa2e90bf 100644
---- a/drivers/net/wireless/realtek/=
-rtw88/main.h
-+++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -936,6 +936,13 @@ struct rtw_chip_ops {
- 	void (*fill_txdesc_checksum)(s=
-truct rtw_dev *rtwdev,
- 				     struct rtw_tx_pkt_info *pkt_info,
- 				     u8 *txdesc);
-+	u32 (*sdio_to_bus_offset)(struct rtw_dev *rtwdev, =
-u32 addr);
-+	u32 (*sdio_get_tx_addr)(struct rtw_dev *rtwdev, size_t size,
-+				enum rtw_tx_queue_type queue);
-+	int (*sdio_check_tx_credits)(struct =
-rtw_dev *rtwdev, u8 queue,
-+				     size_t count);
-+	void (*sdio_enable_rx_agg)(struct rtw_dev *rtwdev);
-+	bool (*sdio_use_cmd52)(u32 addr);
-=20
- 	/* for coex */
- 	void (*coex_set_init)(struct rtw_dev *rtwdev);
-@@ -1271,6 +1278,8 @@ =
-struct rtw_chip_info {
- 	bool path_div_supported;
- 	bool ht_supported;
- 	bool vht_supported;
-+	bool sdio_reg_scrambling;
-+	u16 sdio_rx_align;
- 	u8 lps_deep_mode_supported;
-=20
- 	/* init values */
-diff --git a/drivers/net/wireless/realtek/rtw88/reg.h =
-b/drivers/net/wireless/realtek/rtw88/reg.h
-index fc717ff603e3..d9753c9eb4eb=
- 100644
---- a/drivers/net/wireless/realtek/rtw88/reg.h
-+++ b/drivers/net/wireless/realtek/rtw88/reg.h
-@@ -559,6 +559,8 @@
- #define REG_RX_PKT_LIMIT	0x060C
- #define REG_RX_DRVINFO_SZ	0x060F
- #define BIT_APP_PHYSTS		BIT(28)
-+#define REG_MACID		0x0610
-+#define REG_BSSID		0x0618
- #define REG_MAR			0x0620
- #define REG_USTIME_EDCA		0x0638
- #define REG_ACKTO_CCK		0x0639
-@@ -600,6 +602,8 @@
- #define REG_BT_COEX_TABLE_H2	0x06CE
- #define REG_BT_COEX_TABLE_H3	0x06CF
- #define REG_BBPSF_CTRL		0x06DC
-+#define REG_MACID1		0x0700
-+#define REG_BSSID1		0x0708
-=20
- #define REG_BT_COEX_V2		0x0762
- #define BIT_GNT_BT_POLARITY	BIT(12)
-diff --git a/drivers/net/wireless/realtek/rtw88/sdio.c =
-b/drivers/net/wireless/realtek/rtw88/sdio.c
-index 4c92fd350eee..=
-5ec1f9f8d393 100644
---- a/drivers/net/wireless/realtek/rtw88/sdio.c
-+++ b/drivers/net/wireless/realtek/rtw88/sdio.c
-@@ -6,6 +6,8 @@
-  *   Copyright(c) 2018-2019  Realtek Corporation
-  */
-=20
-+#include <linux/bitops.h>
-+#include <linux/bitrev.h>
- #include <linux/module.h>
- #include <linux/mmc/host.h>
- #include <linux/mmc/sdio_func.h>
-@@ -15,6 +17,7 @@
- #include "fw.h"
- #include "ps.h"
- #include "reg.h"
-+#include "rtw8723x.h"
- #include "rx.h"
- #include "sdio.h"
- #include "tx.h"
-@@ -40,6 +43,9 @@ static bool =
-rtw_sdio_bus_claim_needed(struct rtw_sdio *rtwsdio)
-=20
- static u32 rtw_sdio_to_bus_offset(struct rtw_dev *rtwdev, u32 addr)
- {
-+	if (rtwdev->chip->ops->sdio_to_bus_offset)
-+		return =
-rtwdev->chip->ops->sdio_to_bus_offset(rtwdev, addr);
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8189e_table.c =
+b/drivers/net/wireless/realtek/rtw88/rtw8189e_table.c
+new file mode 100644
+index 000000000000..e158ba8d63db
+--- /dev/null
++++ b/drivers/net/wireless/r=
+ealtek/rtw88/rtw8189e_table.c
+@@ -0,0 +1,657 @@
++// =
+SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
++/* Copyright(c) 2018-2019=
+, 2026  Realtek Corporation
++ * Copyright(c) 2026 Alex Novak =
+<neur-alx@agentmail.to>
++ *
++ * Register tables derived from Realtek =
+RTL8188E/RTL8189ES vendor HAL tables
++ * (halhwimg8188e_bb.c / =
+halhwimg8188e_rf.c) and tuned for SmartChip S9082C.
++ */
 +
- 	switch (addr & RTW_SDIO_BUS_MSK) {
- 	case WLAN_IOREG_OFFSET:
- 		addr &=3D WLAN_IOREG_REG_MSK;
-@@ -62,8 +68,15 @@ static u32 =
-rtw_sdio_to_bus_offset(struct rtw_dev *rtwdev, u32 addr)
- static bool rtw_sdio_use_memcpy_io(struct rtw_dev *rtwdev, u32 addr,
- 				   u8 alignment)
- {
--	return IS_ALIGNED(addr, alignment) &&
--	       test_bit(RTW_FLAG_POWERON, rtwdev->flags);
-+	if (!IS_ALIGNED(addr, alignment) ||
-+	    !test_bit(RTW_FLAG_POWERON, =
-rtwdev->flags))
-+		return false;
++#include "main.h"
++#include "phy.h"
++#include "rtw8189e_table.h"
 +
-+	if (rtwdev->chip->ops->sdio_use_cmd52 =
-&&
-+	    rtwdev->chip->ops->sdio_use_cmd52(addr))
-+		return false;
++static const struct rtw_phy_pg_cfg_pair rtw8189e_bb_pg[] =3D {
++	{ 0, 0, 0, 0x00000e08, 0x0000ff00, 0x00003800, },
++	{ 0, 0, 0, 0x0000086c, 0xffffff00, 0x32343600, },
++	{ 0, 0, 0, 0x00000e00, 0xffffffff, 0x40424446, },
++	{ 0, 0, 0, 0x00000e04, 0xffffffff, 0x28323638, },
++	{ 0, 0, 0, 0x00000e10, 0xffffffff, 0x38404244, },
++	{ 0, 0, 0, 0x00000e14, 0xffffffff, 0x26303436, },
++};
 +
-+	return true;
- }
-=20
- static void rtw_sdio_writel(struct rtw_dev *rtwdev, =
-u32 val, u32 addr,
-@@ -259,10 +272,123 @@ static u32 =
-rtw_sdio_indirect_read32(struct rtw_dev *rtwdev, u32 addr,
- 	return rtw_sdio_readl(rtwdev, reg_data, err_ret);
- }
-=20
-+static u8 rtw_sdio_nibble_permute(u8 val)
-+{
-+	/* Swap nibbles after =
-bit-reversing each byte on SDIO local regs. */
-+	return rol8(bitrev8(val), =
-4);
-+}
++RTW_DECL_TABLE_BB_PG(rtw8189e_bb_pg);
 +
-+static bool rtw_sdio_s9082c_needs_bitrev(u32 orig_addr, u32 off, =
-u8 width)
-+{
-+	bool dword_aligned =3D width =3D=3D 4 && =
-IS_ALIGNED(orig_addr, 4);
++static const struct =
+rtw_txpwr_lmt_cfg_pair rtw8189e_txpwr_lmt[] =3D {
++	{0, 0, 0, 0, 1, 32},
++	{2, 0, 0, 0, 1, 26},
++	{1, 0, 0, 0, 1, 32},
++	{0, 0, 0, 0, 2, 32},
++	{2, 0, 0, 0, 2, 26},
++	{1, 0, 0, 0, 2, 32},
++	{0, 0, 0, 0, 3, 32},
++	{2, 0, 0, 0, 3, 26},
++	{1, 0, 0, 0, 3, 32},
++	{0, 0, 0, 0, 4, 32},
++	{2, 0, 0, 0, 4, 26},
++	{1, 0, 0, 0, 4, 32},
++	{0, 0, 0, 0, 5, 32},
++	{2, 0, 0, 0, 5, 26},
++	{1, 0, 0, 0, 5, 32},
++	{0, 0, 0, 0, 6, 32},
++	{2, 0, 0, 0, 6, 26},
++	{1, 0, 0, 0, 6, 32},
++	{0, 0, 0, 0, 7, 32},
++	{2, 0, 0, 0, 7, 26},
++	{1, 0, 0, 0, 7, 32},
++	{0, 0, 0, 0, 8, 32},
++	{2, 0, 0, 0, 8, 26},
++	{1, 0, 0, 0, 8, 32},
++	{0, 0, 0, 0, 9, 32},
++	{2, 0, 0, 0, 9, 26},
++	{1, 0, 0, 0, 9, 32},
++	{0, 0, 0, 0, 10, 32},
++	{2, 0, 0, 0, 10, 26},
++	{1, 0, 0, 0, 10, 32},
++	{0, 0, 0, 0, 11, 32},
++	{2, 0, 0, 0, 11, 26},
++	{1, 0, 0, 0, 11, 32},
++	{0, 0, 0, 0, 12, 63},
++	{2, 0, 0, 0, 12, 26},
++	{1, 0, 0, 0, 12, 32},
++	{0, 0, 0, 0, 13, 63},
++	{2, 0, 0, 0, 13, 26},
++	{1, 0, 0, 0, 13, 32},
++	{0, 0, 0, 0, 14, 63},
++	{2, 0, 0, 0, 14, 63},
++	{1, 0, 0, 0, 14, 32},
++	{0, 0, 0, 1, 1, 28},
++	{2, 0, 0, 1, 1, 30},
++	{1, 0, 0, 1, 1, 30},
++	{0, 0, 0, 1, 2, 28},
++	{2, 0, 0, 1, 2, 30},
++	{1, 0, 0, 1, 2, 30},
++	{0, 0, 0, 1, 3, 30},
++	{2, 0, 0, 1, 3, 30},
++	{1, 0, 0, 1, 3, 30},
++	{0, 0, 0, 1, 4, 30},
++	{2, 0, 0, 1, 4, 30},
++	{1, 0, 0, 1, 4, 30},
++	{0, 0, 0, 1, 5, 30},
++	{2, 0, 0, 1, 5, 30},
++	{1, 0, 0, 1, 5, 30},
++	{0, 0, 0, 1, 6, 30},
++	{2, 0, 0, 1, 6, 30},
++	{1, 0, 0, 1, 6, 30},
++	{0, 0, 0, 1, 7, 30},
++	{2, 0, 0, 1, 7, 30},
++	{1, 0, 0, 1, 7, 30},
++	{0, 0, 0, 1, 8, 30},
++	{2, 0, 0, 1, 8, 30},
++	{1, 0, 0, 1, 8, 30},
++	{0, 0, 0, 1, 9, 28},
++	{2, 0, 0, 1, 9, 30},
++	{1, 0, 0, 1, 9, 30},
++	{0, 0, 0, 1, 10, 28},
++	{2, 0, 0, 1, 10, 30},
++	{1, 0, 0, 1, 10, 30},
++	{0, 0, 0, 1, 11, 28},
++	{2, 0, 0, 1, 11, 30},
++	{1, 0, 0, 1, 11, 30},
++	{0, 0, 0, 1, 12, 63},
++	{2, 0, 0, 1, 12, 30},
++	{1, 0, 0, 1, 12, 30},
++	{0, 0, 0, 1, 13, 63},
++	{2, 0, 0, 1, 13, 30},
++	{1, 0, 0, 1, 13, 30},
++	{0, 0, 0, 1, 14, 63},
++	{2, 0, 0, 1, 14, 63},
++	{1, 0, 0, 1, 14, 63},
++	{0, 0, 0, 2, 1, 28},
++	{2, 0, 0, 2, 1, 30},
++	{1, 0, 0, 2, 1, 30},
++	{0, 0, 0, 2, 2, 28},
++	{2, 0, 0, 2, 2, 30},
++	{1, 0, 0, 2, 2, 30},
++	{0, 0, 0, 2, 3, 30},
++	{2, 0, 0, 2, 3, 30},
++	{1, 0, 0, 2, 3, 30},
++	{0, 0, 0, 2, 4, 30},
++	{2, 0, 0, 2, 4, 30},
++	{1, 0, 0, 2, 4, 30},
++	{0, 0, 0, 2, 5, 30},
++	{2, 0, 0, 2, 5, 30},
++	{1, 0, 0, 2, 5, 30},
++	{0, 0, 0, 2, 6, 30},
++	{2, 0, 0, 2, 6, 30},
++	{1, 0, 0, 2, 6, 30},
++	{0, 0, 0, 2, 7, 30},
++	{2, 0, 0, 2, 7, 30},
++	{1, 0, 0, 2, 7, 30},
++	{0, 0, 0, 2, 8, 30},
++	{2, 0, 0, 2, 8, 30},
++	{1, 0, 0, 2, 8, 30},
++	{0, 0, 0, 2, 9, 28},
++	{2, 0, 0, 2, 9, 30},
++	{1, 0, 0, 2, 9, 30},
++	{0, 0, 0, 2, 10, 28},
++	{2, 0, 0, 2, 10, 30},
++	{1, 0, 0, 2, 10, 30},
++	{0, 0, 0, 2, 11, 28},
++	{2, 0, 0, 2, 11, 30},
++	{1, 0, 0, 2, 11, 30},
++	{0, 0, 0, 2, 12, 63},
++	{2, 0, 0, 2, 12, 30},
++	{1, 0, 0, 2, 12, 30},
++	{0, 0, 0, 2, 13, 63},
++	{2, 0, 0, 2, 13, 30},
++	{1, 0, 0, 2, 13, 30},
++	{0, 0, 0, 2, 14, 63},
++	{2, 0, 0, 2, 14, 63},
++	{1, 0, 0, 2, 14, 63},
++	{0, 0, 1, 2, 1, 63},
++	{2, 0, 1, 2, 1, 63},
++	{1, 0, 1, 2, 1, 63},
++	{0, 0, 1, 2, 2, 63},
++	{2, 0, 1, 2, 2, 63},
++	{1, 0, 1, 2, 2, 63},
++	{0, 0, 1, 2, 3, 26},
++	{2, 0, 1, 2, 3, 26},
++	{1, 0, 1, 2, 3, 26},
++	{0, 0, 1, 2, 4, 26},
++	{2, 0, 1, 2, 4, 26},
++	{1, 0, 1, 2, 4, 26},
++	{0, 0, 1, 2, 5, 26},
++	{2, 0, 1, 2, 5, 26},
++	{1, 0, 1, 2, 5, 26},
++	{0, 0, 1, 2, 6, 26},
++	{2, 0, 1, 2, 6, 26},
++	{1, 0, 1, 2, 6, 26},
++	{0, 0, 1, 2, 7, 26},
++	{2, 0, 1, 2, 7, 26},
++	{1, 0, 1, 2, 7, 26},
++	{0, 0, 1, 2, 8, 26},
++	{2, 0, 1, 2, 8, 26},
++	{1, 0, 1, 2, 8, 26},
++	{0, 0, 1, 2, 9, 26},
++	{2, 0, 1, 2, 9, 26},
++	{1, 0, 1, 2, 9, 26},
++	{0, 0, 1, 2, 10, 26},
++	{2, 0, 1, 2, 10, 26},
++	{1, 0, 1, 2, 10, 26},
++	{0, 0, 1, 2, 11, 26},
++	{2, 0, 1, 2, 11, 26},
++	{1, 0, 1, 2, 11, 26},
++	{0, 0, 1, 2, 12, 63},
++	{2, 0, 1, 2, 12, 26},
++	{1, 0, 1, 2, 12, 26},
++	{0, 0, 1, 2, 13, 63},
++	{2, 0, 1, 2, 13, 26},
++	{1, 0, 1, 2, 13, 26},
++	{0, 0, 1, 2, 14, 63},
++	{2, 0, 1, 2, 14, 63},
++	{1, 0, 1, 2, 14, 63},
++};
 +
-+	/* Reserved-page boundary byte 0x0209 stays =
-unscrambled like efuse. */
-+	if (off >=3D FW_START_ADDR_LEGACY || off =
-=3D=3D REG_EFUSE_CTRL ||
-+	    off =3D=3D REG_DWBCN0_CTRL + 1)
-+		return false;
++RTW_DECL_TABLE_TXPWR_LMT(rtw8189e_txpwr_lmt);
 +
-+	/*
-+	 * On S9082C, the bit-reversal bypass on =
-0x610/0x618/0x700/0x708 only
-+	 * covers bytes +1..+3 during aligned 32-bit=
- accesses (0x610/0x618 use
-+	 * direct 32-bit CMD53 or 8-bit CMD52 after =
-power-on); 8/16-bit
-+	 * accesses still bit-reverse bytes +1..+3 in =
-hardware, while +0 and
-+	 * MACID bytes +4..+5 stay unscrambled for all =
-access widths.
-+	 */
-+	switch (off) {
-+	case REG_MACID:
-+	case REG_BSSID:
-+	case REG_MACID1:
-+	case REG_BSSID1:
-+	case REG_MACID + 4:
-+	case REG_MACID + 5:
-+	case REG_MACID1 + 4:
-+	case REG_MACID1 + 5:
-+		return false;
-+	case REG_MACID + 1 ... REG_MACID + 3:
-+	case REG_BSSID + 1 ... REG_BSSID + 3:
-+	case REG_MACID1 + 1 ... =
-REG_MACID1 + 3:
-+	case REG_BSSID1 + 1 ... REG_BSSID1 + 3:
-+		return !dword_aligned;
-+	default:
-+		break;
-+	}
++const struct =
+rtw8189e_mac_step rtw8189e_mac_init_seq[] =3D {
++	{ 0x0380, 0x0000a700 },
++	{ 0x0384, 0xf0048000 },
++	{ 0x03e0, 0x083c80e0 },
++	{ 0x0430, 0x04020100 },
++	{ 0x0434, 0x08070605 },
++	{ 0x0438, 0x02010000 },
++	{ 0x043c, 0x07060504 },
++	{ 0x0444, 0x000ff015 },
++	{ 0x0458, 0xb972a882 },
++	{ 0x0468, 0x04086666 },
++	{ 0x046c, 0x04183333 },
++	{ 0x0470, 0x000e354a },
++	{ 0x0478, 0x00000004 },
++	{ 0x0500, 0x002fa226 },
++	{ 0x0504, 0x005ea328 },
++	{ 0x0508, 0x005ea42b },
++	{ 0x050c, 0x0000a44f },
++	{ 0x0620, 0xffffffff },
++	{ 0x0624, 0xffffffff },
++	{ 0x063c, 0x0c0c0808 },
++	{ 0x07bc, 0x00040c0c },
++	{ 0x07c0, 0x00004102 },
++	{ 0x07c8, 0x0748000f },
++};
 +
-+	switch (off & ~3) {
-+	case REG_FPGA0_XA_HSSI_PARM2:
-+	case REG_FPGA0_XB_HSSI_PARM2:
-+	case REG_CCK0_TX_FILTER1:
-+	case REG_CCK0_TX_FILTER2:
-+	case REG_CCK0_DEBUG_PORT:
-+	case 0x0c4c:
-+	case REG_RXIGI_A:
-+	case 0x0c58:
-+	case REG_OFDM0_XA_TX_IQ_IMBALANCE:
-+	case REG_OFDM0_XB_TX_IQ_IMBALANCE:
-+	case REG_TXAGCIDX:
-+	case REG_3WIRE_SWB:
-+	case REG_IQK_RES_TX:
-+	case REG_IQK_RES_RX:
-+	case REG_IQK_RES_RY:
-+		return false;
-+	default:
-+		return true;
-+	}
-+}
++const size_t rtw8189e_mac_init_seq_len =3D ARRAY_SIZE(rtw8189e_mac_init_se=
+q);
 +
-+static u32 rtw_sdio_s9082c_fixup_read(struct rtw_dev *rtwdev, u32 =
-orig_addr,
-+				      u32 val, u8 width)
-+{
-+	u32 out =3D 0;
-+	u8 i;
++static const u32 rtw8189e_bb[] =3D {
++	0x800, 0x80040000,
++	0x804, 0x00000003,
++	0x808, 0x0000fc00,
++	0x80c, 0x0000000a,
++	0x810, 0x10001331,
++	0x814, 0x020c3d10,
++	0x818, 0x02200385,
++	0x81c, 0x00000000,
++	0x820, 0x01000100,
++	0x824, 0x00390204,
++	0x828, 0x00000000,
++	0x82c, 0x00000000,
++	0x830, 0x00000000,
++	0x834, 0x00000000,
++	0x838, 0x00000000,
++	0x83c, 0x00000000,
++	0x840, 0x00010000,
++	0x844, 0x00000000,
++	0x848, 0x00000000,
++	0x84c, 0x00000000,
++	0x850, 0x00000000,
++	0x854, 0x00000000,
++	0x858, 0x569a11a9,
++	0x85c, 0x01000014,
++	0x860, 0x66f60110,
++	0x864, 0x061f0649,
++	0x868, 0x00000000,
++	0x86c, 0x27272700,
++	0x870, 0x07000760,
++	0x874, 0x25004000,
++	0x878, 0x00000808,
++	0x87c, 0x00000000,
++	0x880, 0xb0000c1c,
++	0x884, 0x00000001,
++	0x888, 0x00000000,
++	0x88c, 0xccc000c0,
++	0x890, 0x00000800,
++	0x894, 0xfffffffe,
++	0x898, 0x40302010,
++	0x89c, 0x00706050,
++	0x8a4, 0x7070a050,
++	0x900, 0x00000000,
++	0x904, 0x00000023,
++	0x908, 0x00000000,
++	0x90c, 0x81121111,
++	0x910, 0x00000002,
++	0x914, 0x00000201,
++	0xa00, 0x00d047c8,
++	0xa04, 0x80ff800c,
++	0xa08, 0x8c838300,
++	0xa0c, 0x2e7f120f,
++	0xa10, 0x9500bb78,
++	0xa14, 0x1114d028,
++	0xa18, 0x00881117,
++	0xa1c, 0x89140f00,
++	0xa20, 0x1a1b0000,
++	0xa24, 0x090e1317,
++	0xa28, 0x00000204,
++	0xa2c, 0x00d30000,
++	0xa70, 0x101fbf00,
++	0xa74, 0x00000007,
++	0xa78, 0x00000900,
++	0xa7c, 0x225b0606,
++	0xa80, 0x218075b1,
++	0xb2c, 0x80000000,
++	0xc00, 0x48071d40,
++	0xc04, 0x03a05611,
++	0xc08, 0x000000e4,
++	0xc0c, 0x6c6c6c6c,
++	0xc10, 0x08800000,
++	0xc14, 0x40000100,
++	0xc18, 0x08800000,
++	0xc1c, 0x40000100,
++	0xc20, 0x00000000,
++	0xc24, 0x00000000,
++	0xc28, 0x00000000,
++	0xc2c, 0x00000000,
++	0xc30, 0x69e9ac47,
++	0xc34, 0x469652af,
++	0xc38, 0x49795994,
++	0xc3c, 0x0a97971c,
++	0xc40, 0x1f7c403f,
++	0xc44, 0x000100b7,
++	0xc48, 0xec020107,
++	0xc4c, 0x007f037f,
++	0xc50, 0x69553420,
++	0xc54, 0x43bc0094,
++	0xc58, 0x00013159,
++	0xc5c, 0x00250492,
++	0xc60, 0x00000000,
++	0xc64, 0x7112848b,
++	0xc68, 0x47c00bff,
++	0xc6c, 0x00000036,
++	0xc70, 0x2c7f000d,
++	0xc74, 0x028610db,
++	0xc78, 0x0000001f,
++	0xc7c, 0x00b91612,
++	0xc80, 0x390000e4,
++	0xc84, 0x21f60000,
++	0xc88, 0x40000100,
++	0xc8c, 0x20200000,
++	0xc90, 0x00091521,
++	0xc94, 0x00000000,
++	0xc98, 0x00121820,
++	0xc9c, 0x00007f7f,
++	0xca0, 0x00000000,
++	0xca4, 0x000300a0,
++	0xca8, 0xffff0000,
++	0xcac, 0x00000000,
++	0xcb0, 0x00000000,
++	0xcb4, 0x00000000,
++	0xcb8, 0x00000000,
++	0xcbc, 0x28000000,
++	0xcc0, 0x00000000,
++	0xcc4, 0x00000000,
++	0xcc8, 0x00000000,
++	0xccc, 0x00000000,
++	0xcd0, 0x00000000,
++	0xcd4, 0x00000000,
++	0xcd8, 0x64b22427,
++	0xcdc, 0x00766932,
++	0xce0, 0x00222222,
++	0xce4, 0x00000000,
++	0xce8, 0x37644302,
++	0xcec, 0x2f97d40c,
++	0xd00, 0x00000740,
++	0xd04, 0x00020401,
++	0xd08, 0x0000907f,
++	0xd0c, 0x20010201,
++	0xd10, 0xa0633333,
++	0xd14, 0x3333bc43,
++	0xd18, 0x7a8f5b6f,
++	0xd2c, 0xcc979975,
++	0xd30, 0x00000000,
++	0xd34, 0x80608000,
++	0xd38, 0x00000000,
++	0xd3c, 0x00127353,
++	0xd40, 0x00000000,
++	0xd44, 0x00000000,
++	0xd48, 0x00000000,
++	0xd4c, 0x00000000,
++	0xd50, 0x6437140a,
++	0xd54, 0x00000000,
++	0xd58, 0x00000282,
++	0xd5c, 0x30032064,
++	0xd60, 0x4653de68,
++	0xd64, 0x04518a3c,
++	0xd68, 0x00002101,
++	0xd6c, 0x2a201c16,
++	0xd70, 0x1812362e,
++	0xd74, 0x322c2220,
++	0xd78, 0x000e3c24,
++	0xe00, 0x2d2d2d2d,
++	0xe04, 0x2d2d2d2d,
++	0xe08, 0x0390272d,
++	0xe10, 0x2d2d2d2d,
++	0xe14, 0x2d2d2d2d,
++	0xe18, 0x2d2d2d2d,
++	0xe1c, 0x2d2d2d2d,
++	0xe28, 0x00000000,
++	0xe30, 0x1000dc1f,
++	0xe34, 0x10008c1f,
++	0xe38, 0x02140102,
++	0xe3c, 0x681604c2,
++	0xe40, 0x01007c00,
++	0xe44, 0x01004800,
++	0xe48, 0xfb000000,
++	0xe4c, 0x000028d1,
++	0xe50, 0x1000dc1f,
++	0xe54, 0x10008c1f,
++	0xe58, 0x02140102,
++	0xe5c, 0x28160d05,
++	0xe60, 0x00000048,
++	0xe68, 0x001b25a4,
++	0xe6c, 0x00c00014,
++	0xe70, 0x00c00014,
++	0xe74, 0x01000014,
++	0xe78, 0x01000014,
++	0xe7c, 0x01000014,
++	0xe80, 0x01000014,
++	0xe84, 0x00c00014,
++	0xe88, 0x01000014,
++	0xe8c, 0x00c00014,
++	0xed0, 0x00c00014,
++	0xed4, 0x00c00014,
++	0xed8, 0x00c00014,
++	0xedc, 0x00000014,
++	0xee0, 0x00000014,
++	0xee8, 0x21555448,
++	0xeec, 0x01c00014,
++	0xf14, 0x00000003,
++	0xf4c, 0x00000000,
++	0xf00, 0x00000300,
++};
 +
-+	for (i =3D 0; i < width; i++) {
-+		u8 byte =3D (val >> (8 * i)) & 0xff;
-+		u32 off;
++RTW_DECL_TABLE_PHY_COND(rtw8189e_bb, rtw_phy_cfg_bb);
 +
-+		if ((orig_addr & RTW_SDIO_BUS_MSK) =3D=3D =
-SDIO_LOCAL_OFFSET) {
-+			byte =3D rtw_sdio_nibble_permute(byte);
-+		} else {
-+			off =3D (orig_addr + i) & WLAN_IOREG_REG_MSK;
-+			if (!(off =3D=3D REG_CR && byte =3D=3D 0xea &&
-+			      !=
-test_bit(RTW_FLAG_POWERON, rtwdev->flags)) &&
-+			    =
-rtw_sdio_s9082c_needs_bitrev(orig_addr, off, width))
-+				byte =3D bitrev8(byte);
-+		}
++static const u32 rtw8189e_agc[] =3D {
++	0xc78, 0xfb000001,
++	0xc78, 0xfb010001,
++	0xc78, 0xfb020001,
++	0xc78, 0xfb030001,
++	0xc78, 0xfb040001,
++	0xc78, 0xfa050001,
++	0xc78, 0xf9060001,
++	0xc78, 0xf8070001,
++	0xc78, 0xf7080001,
++	0xc78, 0xf6090001,
++	0xc78, 0xf50a0001,
++	0xc78, 0xf40b0001,
++	0xc78, 0xf30c0001,
++	0xc78, 0xf20d0001,
++	0xc78, 0xf10e0001,
++	0xc78, 0xf00f0001,
++	0xc78, 0xef100001,
++	0xc78, 0xee110001,
++	0xc78, 0xed120001,
++	0xc78, 0xec130001,
++	0xc78, 0xeb140001,
++	0xc78, 0xea150001,
++	0xc78, 0xe9160001,
++	0xc78, 0xe8170001,
++	0xc78, 0xe7180001,
++	0xc78, 0xe6190001,
++	0xc78, 0xe51a0001,
++	0xc78, 0xe41b0001,
++	0xc78, 0xc71c0001,
++	0xc78, 0xc61d0001,
++	0xc78, 0xc51e0001,
++	0xc78, 0xc41f0001,
++	0xc78, 0xc3200001,
++	0xc78, 0xc2210001,
++	0xc78, 0x88220001,
++	0xc78, 0x87230001,
++	0xc78, 0x86240001,
++	0xc78, 0x85250001,
++	0xc78, 0x84260001,
++	0xc78, 0x83270001,
++	0xc78, 0x82280001,
++	0xc78, 0x81290001,
++	0xc78, 0x242a0001,
++	0xc78, 0x232b0001,
++	0xc78, 0x222c0001,
++	0xc78, 0x672d0001,
++	0xc78, 0x662e0001,
++	0xc78, 0x652f0001,
++	0xc78, 0x64300001,
++	0xc78, 0x63310001,
++	0xc78, 0x62320001,
++	0xc78, 0x61330001,
++	0xc78, 0x60340001,
++	0xc78, 0x4a350001,
++	0xc78, 0x49360001,
++	0xc78, 0x48370001,
++	0xc78, 0x47380001,
++	0xc78, 0x46390001,
++	0xc78, 0x453a0001,
++	0xc78, 0x443b0001,
++	0xc78, 0x433c0001,
++	0xc78, 0x423d0001,
++	0xc78, 0x413e0001,
++	0xc78, 0x403f0001,
++	0xc78, 0xfb400001,
++	0xc78, 0xfb410001,
++	0xc78, 0xfb420001,
++	0xc78, 0xfb430001,
++	0xc78, 0xfb440001,
++	0xc78, 0xfb450001,
++	0xc78, 0xfa460001,
++	0xc78, 0xf9470001,
++	0xc78, 0xf8480001,
++	0xc78, 0xf7490001,
++	0xc78, 0xf64a0001,
++	0xc78, 0xf54b0001,
++	0xc78, 0xf44c0001,
++	0xc78, 0xf34d0001,
++	0xc78, 0xf24e0001,
++	0xc78, 0xf14f0001,
++	0xc78, 0xf0500001,
++	0xc78, 0xef510001,
++	0xc78, 0xee520001,
++	0xc78, 0xed530001,
++	0xc78, 0xec540001,
++	0xc78, 0xeb550001,
++	0xc78, 0xea560001,
++	0xc78, 0xe9570001,
++	0xc78, 0xe8580001,
++	0xc78, 0xe7590001,
++	0xc78, 0xe65a0001,
++	0xc78, 0xe55b0001,
++	0xc78, 0xc65c0001,
++	0xc78, 0xc55d0001,
++	0xc78, 0xc45e0001,
++	0xc78, 0xc35f0001,
++	0xc78, 0xc2600001,
++	0xc78, 0xc1610001,
++	0xc78, 0xc0620001,
++	0xc78, 0xa3630001,
++	0xc78, 0xa2640001,
++	0xc78, 0xa1650001,
++	0xc78, 0x88660001,
++	0xc78, 0x87670001,
++	0xc78, 0x86680001,
++	0xc78, 0x85690001,
++	0xc78, 0x846a0001,
++	0xc78, 0x836b0001,
++	0xc78, 0x826c0001,
++	0xc78, 0x666d0001,
++	0xc78, 0x656e0001,
++	0xc78, 0x646f0001,
++	0xc78, 0x63700001,
++	0xc78, 0x62710001,
++	0xc78, 0x61720001,
++	0xc78, 0x48730001,
++	0xc78, 0x47740001,
++	0xc78, 0x46750001,
++	0xc78, 0x45760001,
++	0xc78, 0x44770001,
++	0xc78, 0x43780001,
++	0xc78, 0x42790001,
++	0xc78, 0x417a0001,
++	0xc78, 0x407b0001,
++	0xc78, 0x407c0001,
++	0xc78, 0x407d0001,
++	0xc78, 0x407e0001,
++	0xc78, 0x407f0001,
++	0xc50, 0x69553422,
++	0xc50, 0x69553420,
++};
 +
-+		out |=3D (u32)byte << (8 * i);
-+	}
++RTW_DECL_TABLE_PHY_COND(rtw8189e_agc, rtw_phy_cfg_agc);
 +
-+	return out;
-+}
++static const u32 rtw8189e_rf_a[] =3D {
++	0x000, 0x00030000,
++	0x008, 0x00084000,
++	0x018, 0x00000407,
++	0x019, 0x00000012,
++	0x01b, 0x00000084,
++	0x01e, 0x00080009,
++	0x01f, 0x00000880,
++	0x02f, 0x0001a060,
++	0x03f, 0x000c0000,
++	0x042, 0x000060c0,
++	0x057, 0x000d0000,
++	0x058, 0x000be180,
++	0x067, 0x00001552,
++	0x083, 0x00000000,
++	0x0b0, 0x000ff8fc,
++	0x0b1, 0x00054400,
++	0x0b2, 0x000ccc19,
++	0x0b4, 0x00043003,
++	0x0b6, 0x0004953e,
++	0x0b7, 0x0001c718,
++	0x0b8, 0x000060ff,
++	0x0b9, 0x00080001,
++	0x0ba, 0x00040000,
++	0x0bb, 0x00000400,
++	0x0bf, 0x000c0000,
++	0x0c2, 0x00002400,
++	0x0c3, 0x00000009,
++	0x0c4, 0x00040c91,
++	0x0c5, 0x00099999,
++	0x0c6, 0x000000a3,
++	0x0c7, 0x00088820,
++	0x0c8, 0x00076c06,
++	0x0c9, 0x00000000,
++	0x0ca, 0x00080000,
++	0x0df, 0x00000180,
++	0x0ef, 0x000001a0,
++	0x051, 0x0006b27d,
++	0x052, 0x0007e4dd,
++	0x053, 0x00000073,
++	0x056, 0x00051ff3,
++	0x035, 0x00000086,
++	0x035, 0x00000186,
++	0x035, 0x00000286,
++	0x036, 0x00001c25,
++	0x036, 0x00009c25,
++	0x036, 0x00011c25,
++	0x036, 0x00019c25,
++	0x0b6, 0x00048538,
++	0x018, 0x00000c07,
++	0x05a, 0x0004bd00,
++	0x019, 0x000739d0,
++	0x034, 0x0000adf3,
++	0x034, 0x00009df0,
++	0x034, 0x00008ded,
++	0x034, 0x00007dea,
++	0x034, 0x00006de7,
++	0x034, 0x000054ee,
++	0x034, 0x000044eb,
++	0x034, 0x000034e8,
++	0x034, 0x0000246b,
++	0x034, 0x00001468,
++	0x034, 0x0000006d,
++	0x000, 0x00030159,
++	0x084, 0x00068200,
++	0x086, 0x000000ce,
++	0x087, 0x00048a00,
++	0x08e, 0x00065540,
++	0x08f, 0x00088000,
++	0x0ef, 0x000020a0,
++	0x03b, 0x000f02b0,
++	0x03b, 0x000ef7b0,
++	0x03b, 0x000d4fb0,
++	0x03b, 0x000cf060,
++	0x03b, 0x000b0090,
++	0x03b, 0x000a0080,
++	0x03b, 0x00090080,
++	0x03b, 0x0008f780,
++	0x03b, 0x000722b0,
++	0x03b, 0x0006f7b0,
++	0x03b, 0x00054fb0,
++	0x03b, 0x0004f060,
++	0x03b, 0x00030090,
++	0x03b, 0x00020080,
++	0x03b, 0x00010080,
++	0x03b, 0x0000f780,
++	0x0ef, 0x000000a0,
++	0x000, 0x00010159,
++	0x018, 0x0000f407,
++	0xffe, 0x00000000,
++	0xffe, 0x00000000,
++	0x01f, 0x00080003,
++	0xffe, 0x00000000,
++	0xffe, 0x00000000,
++	0x01e, 0x00000001,
++	0x01f, 0x00080000,
++	0x000, 0x00033e60,
++};
 +
-+static u32 rtw_sdio_s9082c_fixup_write(u32 orig_addr, =
-u32 val, u8 width)
-+{
-+	u32 out =3D 0;
-+	u8 i;
++RTW_DECL_TABLE_RF_RADIO(rt=
+w8189e_rf_a, A);
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8189e_t=
+able.h b/drivers/net/wireless/realtek/rtw88/rtw8189e_table.h
+new file mode 100644
+index 000000000000..aea2e850ad1a
+--- /dev/null
++++ b/drivers/net/wireless/realtek/rtw88/rtw8189e_table.h
+@@ -0,0 +1,22 @@
++/* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause */
++/* Copyright(c) 2018-2019, 2026  Realtek Corporation
++ * Copyright(c) 2026 Alex Novak <neur-alx@agentmail.to>
++ */
 +
-+	for (i =3D 0; i < width;=
- i++) {
-+		u8 byte =3D (val >> (8 * i)) & 0xff;
-+		u32 off;
++#ifndef __RTW8189E_TABLE_H__
++#define __RTW8189E_TABLE_H__
 +
-+		if ((orig_addr & RTW_SDIO_BUS_MSK) =3D=3D SDIO_LOCAL_OFFSET) {
-+			byte =3D rtw_sdio_nibble_permute(byte);
-+		} else {
-+			off =3D (orig_addr + i) & WLAN_IOREG_REG_MSK;
-+			if =
-(rtw_sdio_s9082c_needs_bitrev(orig_addr, off, width))
-+				byte =3D bitrev8(byte);
-+		}
++struct rtw8189e_mac_step {
++	u16 reg;
++	u32 val;
++};
 +
-+		out |=3D (u32)byte << (8 * i);
-+	}
++extern const struct rtw8189e_mac_step rtw8189e_mac_init_seq[];
++extern const size_t rtw8189e_mac_init_seq_len;
++extern const struct =
+rtw_table rtw8189e_bb_tbl;
++extern const struct rtw_table rtw8189e_agc_tbl;
++extern const struct rtw_table rtw8189e_rf_a_tbl;
++extern const struct =
+rtw_table rtw8189e_bb_pg_tbl;
++extern const struct rtw_table =
+rtw8189e_txpwr_lmt_tbl;
 +
-+	return out;
-+}
-+
- static u8 rtw_sdio_read8(struct rtw_dev *rtwdev, u32 =
-addr)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio *)rtwdev->priv;
- 	bool direct, bus_claim;
-+	u32 orig_addr =3D addr;
- 	int ret;
- 	u8 val;
-=20
-@@ -284,6 +410,9 @@ static u8 rtw_sdio_read8(struct rtw_dev *rtwdev, =
-u32 addr)
- 	if (ret)
- 		rtw_warn(rtwdev, "sdio read8 failed (0x%x): %d", =
-addr, ret);
-=20
-+	if (rtwdev->chip->sdio_reg_scrambling)
-+		val =3D rtw_sdio_s9082c_fixup_read(rtwdev, orig_addr, val, 1);
-+
- 	return val;
- }
-=20
-@@ -291,6 +420,7 @@ static u16 rtw_sdio_read16(struct =
-rtw_dev *rtwdev, u32 addr)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct =
-rtw_sdio *)rtwdev->priv;
- 	bool direct, bus_claim;
-+	u32 orig_addr =3D =
-addr;
- 	int ret;
- 	u16 val;
-=20
-@@ -312,6 +442,9 @@ static u16 =
-rtw_sdio_read16(struct rtw_dev *rtwdev, u32 addr)
- 	if (ret)
- 		rtw_warn(rtwdev, "sdio read16 failed (0x%x): %d", addr, ret);
-=20
-+	if (rtwdev->chip->sdio_reg_scrambling)
-+		val =3D =
-rtw_sdio_s9082c_fixup_read(rtwdev, orig_addr, val, 2);
-+
- 	return val;
- }
-=20
-@@ -319,6 +452,7 @@ static u32 rtw_sdio_read32(struct rtw_dev *rtwdev, =
-u32 addr)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio =
-*)rtwdev->priv;
- 	bool direct, bus_claim;
-+	u32 orig_addr =3D addr;
- 	u32 val;
- 	int ret;
-=20
-@@ -340,6 +474,9 @@ static u32 =
-rtw_sdio_read32(struct rtw_dev *rtwdev, u32 addr)
- 	if (ret)
- 		rtw_warn(rtwdev, "sdio read32 failed (0x%x): %d", addr, ret);
-=20
-+	if (rtwdev->chip->sdio_reg_scrambling)
-+		val =3D =
-rtw_sdio_s9082c_fixup_read(rtwdev, orig_addr, val, 4);
-+
- 	return val;
- }
-=20
-@@ -402,8 +539,12 @@ static void rtw_sdio_write8(struct rtw_dev *rtwdev=
-, u32 addr, u8 val)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio =
-*)rtwdev->priv;
- 	bool direct, bus_claim;
-+	u32 orig_addr =3D addr;
- 	int ret;
-=20
-+	if (rtwdev->chip->sdio_reg_scrambling)
-+		val =3D rtw_sdio_s9082c_fixup_write(orig_addr, val, 1);
-+
- 	direct =3D rtw_sdio_use_direct_io(rtwdev, addr);
- 	addr =3D =
-rtw_sdio_to_io_address(rtwdev, addr, direct);
- 	bus_claim =3D =
-rtw_sdio_bus_claim_needed(rtwsdio);
-@@ -427,8 +568,12 @@ static void =
-rtw_sdio_write16(struct rtw_dev *rtwdev, u32 addr, u16 val)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio *)rtwdev->priv;
- 	bool direct, bus_claim;
-+	u32 orig_addr =3D addr;
- 	int ret;
-=20
-+	if (rtwdev->chip->sdio_reg_scrambling)
-+		val =3D =
-rtw_sdio_s9082c_fixup_write(orig_addr, val, 2);
-+
- 	direct =3D =
-rtw_sdio_use_direct_io(rtwdev, addr);
- 	addr =3D rtw_sdio_to_io_address(rtw=
-dev, addr, direct);
- 	bus_claim =3D rtw_sdio_bus_claim_needed(rtwsdio);
-@@ -452,8 +597,12 @@ static void rtw_sdio_write32(struct rtw_dev *rtwdev, =
-u32 addr, u32 val)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio =
-*)rtwdev->priv;
- 	bool direct, bus_claim;
-+	u32 orig_addr =3D addr;
- 	int ret;
-=20
-+	if (rtwdev->chip->sdio_reg_scrambling)
-+		val =3D rtw_sdio_s9082c_fixup_write(orig_addr, val, 4);
-+
- 	direct =3D rtw_sdio_use_direct_io(rtwdev, addr);
- 	addr =3D =
-rtw_sdio_to_io_address(rtwdev, addr, direct);
- 	bus_claim =3D =
-rtw_sdio_bus_claim_needed(rtwsdio);
-@@ -478,6 +627,9 @@ static u32 =
-rtw_sdio_get_tx_addr(struct rtw_dev *rtwdev, size_t size,
- {
- 	u32 txaddr;
-=20
-+	if (rtwdev->chip->ops->sdio_get_tx_addr)
-+		return =
-rtwdev->chip->ops->sdio_get_tx_addr(rtwdev, size, queue);
-+
- 	switch (queue) {
- 	case RTW_TX_QUEUE_BCN:
- 	case RTW_TX_QUEUE_H2C:
-@@ -680,6 +832,10 @@ static int rtw_sdio_check_free_txpg(struct rtw_dev =
-*rtwdev, u8 queue,
- {
- 	unsigned int pages_free, pages_needed;
-=20
-+	if (rtwdev->chip->ops->sdio_check_tx_credits)
-+		return =
-rtwdev->chip->ops->sdio_check_tx_credits(rtwdev, queue,
-+								count);
-+
- 	if (rtw_is_8723bs(rtwdev)) {
- 		atomic_t *dedicated;
-=20
-@@ -796,7 +952,7 @@ static int rtw_sdio_8723bs_wait_tx_oqt(struct rtw_dev =
-*rtwdev)
- 		usleep_range(1000, 2000);
- 	} while (time_before(jiffies, =
-deadline));
-=20
--	return -EBUSY;
-+	return -ETIMEDOUT;
- }
-=20
- static void rtw_sdio_8723bs_consume_txpg(struct rtw_dev *rtwdev, u8 queue,
-@@ -932,8 +1088,20 @@ static int rtw_sdio_write_port_generic(struct rtw_dev=
- *rtwdev,
- 				       enum rtw_tx_queue_type queue, u32 txaddr,
- 				       size_t write_size, bool indicate_tx)
- {
-+	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio *)rtwdev->priv;
- 	int ret;
-=20
-+	if (rtwdev->chip->ops->sdio_check_tx_credits) {
-+		guard(mutex)(&rtwsdio->tx_credit_lock);
-+
-+		ret =3D =
-rtw_sdio_check_free_txpg(rtwdev, queue, skb->len);
-+		if (ret)
-+			return ret;
-+
-+		return rtw_sdio_write_to_port(rtwdev, skb, queue, =
-txaddr,
-+					      write_size, indicate_tx);
-+	}
-+
- 	ret =3D rtw_sdio_check_free_txpg(rtwdev, queue, write_size);
- 	if (ret)
- 		return ret;
-@@ -993,6 +1161,11 @@ static void rtw_sdio_enable_rx_aggrega=
-tion(struct rtw_dev *rtwdev)
- {
- 	u8 size, timeout;
-=20
-+	if (rtwdev->chip->ops->sdio_enable_rx_agg) {
-+		rtwdev->chip->ops->sdio_e=
-nable_rx_agg(rtwdev);
-+		return;
-+	}
-+
- 	switch (rtwdev->chip->id) {
- 	case RTW_CHIP_TYPE_8723B:
- 	case RTW_CHIP_TYPE_8703B:
-@@ -1251,6 +1424,8 @@ static void rtw_sdio_interface_cfg(struct rtw_dev =
-*rtwdev)
- 	val &=3D 0xfff8;
- 	if (rtw_is_8723bs(rtwdev))
- 		val |=3D BIT_SDIO_TX_CTRL_ALWAYS_RECOGNIZE;
-+	else if =
-(rtwdev->chip->sdio_reg_scrambling)
-+		val |=3D BIT_SDIO_TX_CTRL_INT_CLR;
- 	rtw_write32(rtwdev, REG_SDIO_TX_CTRL, val);
- }
-=20
-@@ -1332,19 +1507,24 @@ static int rtw_sdio_write_data_h2c(struct rtw_dev =
-*rtwdev, u8 *buf, u32 size)
- 	return rtw_sdio_write_data(rtwdev, &pkt_info,=
- skb, RTW_TX_QUEUE_H2C);
- }
-=20
-+static bool rtw_sdio_needs_tx_retry(struct=
- rtw_dev *rtwdev)
-+{
-+	return rtw_is_8723bs(rtwdev) ||
-+	       rtwdev->chip->ops->sdio_check_tx_credits;
-+}
-+
- /*
-  * Both this and the wake below hold the TX queue lock across the length =
-check
-  * and the flag update, so a queue is only ever stopped while it =
-really is
-  * above the watermark, and the drain path always sees the flag =
-the producer
-  * set.
-  */
--static void rtw_sdio_8723bs_stop_tx_queue(struc=
-t rtw_dev *rtwdev,
--					  enum rtw_tx_queue_type queue,
--					  u16 q_map)
-+static void rtw_sdio_stop_tx_queue(struct rtw_dev *rtwdev,
-+				   enum rtw_tx_queue_type queue, u16 q_map)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio *)rtwdev->priv;
-=20
--	if (!rtw_is_8723bs(rtwdev) || queue >=3D RTW_TX_QUEUE_BCN)
-+	if (!rtw_sdio_needs_tx_retry(rtwdev) || queue >=3D RTW_TX_QUEUE_BCN)
- 		return;
-=20
- 	guard(spinlock_irqsave)(&rtwsdio->tx_queue[queue].lock);
-@@ -1359,13 +1539,12 @@ static void rtw_sdio_8723bs_stop_tx_queue(struct =
-rtw_dev *rtwdev,
- 	ieee80211_stop_queue(rtwdev->hw, q_map);
- }
-=20
--static void rtw_sdio_8723bs_wake_tx_queue(struct rtw_dev *rtwdev,
--					  enum rtw_tx_queue_type queue,
--					  u16 q_map)
-+static void rtw_sdio_wake_tx_queue(struct rtw_dev *rtwdev,
-+				   enum rtw_tx_queue_type queue, u16 q_map)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio *)rtwdev->priv;
-=20
--	if (!rtw_is_8723bs(rtwdev) || queue >=3D RTW_TX_QUEUE_BCN)
-+	if (!rtw_sdio_needs_tx_retry(rtwdev) || queue >=3D RTW_TX_QUEUE_BCN)
- 		return;
-=20
- 	guard(spinlock_irqsave)(&rtwsdio->tx_queue[queue].lock);
-@@ -1401,7 +1580,7 @@ static int rtw_sdio_tx_write(struct rtw_dev *rtwdev,
- 	/* The TX worker may already have freed the skb, so do not touch it. */
- 	skb_queue_tail(&rtwsdio->tx_queue[queue], skb);
-=20
--	rtw_sdio_8723bs_stop_tx_queue(rtwdev, queue, q_map);
-+	rtw_sdio_stop_tx_queue(rtwdev, queue, q_map);
-=20
- 	return 0;
- }
-@@ -1442,15 +1621,18 @@ static int rtw_sdio_rxfifo_recv(struct rtw_dev =
-*rtwdev, u32 rx_len)
- {
- 	struct rtw_sdio *rtwsdio =3D (struct rtw_sdio =
-*)rtwdev->priv;
- 	const struct rtw_chip_info *chip =3D rtwdev->chip;
--	u32 pkt_desc_sz =3D chip->rx_pkt_desc_sz;
- 	struct ieee80211_rx_status =
-rx_status;
- 	struct rtw_rx_pkt_stat pkt_stat;
- 	struct sk_buff *skb, =
-*split_skb;
- 	u32 pkt_offset, curr_pkt_len;
-+	u32 pkt_desc_sz, rx_align;
- 	size_t bufsz;
- 	u8 *rx_desc;
- 	int ret;
-=20
-+	pkt_desc_sz =3D =
-chip->rx_pkt_desc_sz;
-+	rx_align =3D chip->sdio_rx_align ? : =
-RTW_SDIO_DATA_PTR_ALIGN;
-+
- 	bufsz =3D sdio_align_size(rtwsdio->sdio_func, =
-rx_len);
-=20
- 	skb =3D dev_alloc_skb(bufsz);
-@@ -1475,8 +1657,7 @@ static =
-int rtw_sdio_rxfifo_recv(struct rtw_dev *rtwdev, u32 rx_len)
- 		pkt_offset =3D pkt_desc_sz + pkt_stat.drv_info_sz +
- 			     pkt_stat.shift;
-=20
--		curr_pkt_len =3D ALIGN(pkt_offset + =
-pkt_stat.pkt_len,
--				     RTW_SDIO_DATA_PTR_ALIGN);
-+		curr_pkt_len =3D ALIGN(pkt_offset + pkt_stat.pkt_len, rx_align);
-=20
- 		if (unlikely(pkt_offset + pkt_stat.pkt_len > rx_len)) {
- 			rtw_dbg(rtwdev, RTW_DBG_SDIO,
-@@ -1777,44 +1958,22 @@ static int =
-rtw_sdio_process_tx_queue(struct rtw_dev *rtwdev,
- 		return ret;
- 	}
-=20
--	rtw_sdio_8723bs_wake_tx_queue(rtwdev, queue, q_map);
-+	rtw_sdio_wake_tx_queue(rtwdev, queue, q_map);
-=20
- 	return 0;
- }
-=20
- /*
-- * A page or output queue shortage, and a failed skb expansion, are =
-transient
-- * and leave the frame queued, so come back for it shortly. That=
- matters once
-- * the mac80211 queue can be stopped: a stopped queue is =
-handed no further
-- * frames, so nothing else would kick this work item and=
- the access category
-- * would stay stopped for good. The remaining errors =
-are logged where they
-- * happen and are not retried.
-+ * For chips that enable rtw_sdio_needs_tx_retry(), -EBUSY (per-queue page
-+ * shortage) and -ENOMEM (skb expansion failure) are transient errors that=
- leave
-+ * the frame queued and schedule a delayed retry after trying lower=
- priority
-+ * queues; -ETIMEDOUT (shared OQT depletion) aborts the queue =
-scan immediately
-+ * and schedules a delayed retry. Other errors are logged=
- where they occur and
-+ * are not scheduled for delayed retry.
-  *
-  * After a management frame, restart from the highest priority queue so =
-the
-  * join sequence is not held up behind a data backlog.
-  */
--static bool rtw_sdio_8723bs_reschedule_tx(struct rtw_dev *rtwdev,
--					  struct rtw_sdio_work_data *work_data,
--					  enum =
-rtw_tx_queue_type queue, int ret)
--{
--	struct rtw_sdio *rtwsdio =3D (struct=
- rtw_sdio *)rtwdev->priv;
--	unsigned long delay;
--
--	if (!=
-rtw_is_8723bs(rtwdev))
--		return false;
--
--	if (ret =3D=3D -EBUSY || ret =
-=3D=3D -ENOMEM)
--		delay =3D RTW_SDIO_TX_RETRY_DELAY;
--	else if (ret =3D=3D 0 && queue =3D=3D RTW_TX_QUEUE_MGMT)
--		delay =3D 0;
--	else
--		return false;
--
--	queue_delayed_work(rtwsdio->txwq, =
-&work_data->work, delay);
--
--	return true;
--}
--
- static void =
-rtw_sdio_tx_handler(struct work_struct *work)
- {
- 	struct =
-rtw_sdio_work_data *work_data =3D
-@@ -1823,6 +1982,7 @@ static void =
-rtw_sdio_tx_handler(struct work_struct *work)
- 	struct rtw_sdio *rtwsdio;
- 	struct rtw_dev *rtwdev;
- 	int limit, queue, ret;
-+	bool retry =3D false;
-=20
- 	rtwdev =3D work_data->rtwdev;
- 	rtwsdio =3D (struct rtw_sdio =
-*)rtwdev->priv;
-@@ -1841,14 +2001,31 @@ static void =
-rtw_sdio_tx_handler(struct work_struct *work)
- 			if (ret > 0)
- 				break;
-=20
--			if (rtw_sdio_8723bs_reschedule_tx(rtwdev, work_data,
--							  queue, ret))
--				return;
-+			if (rtw_sdio_needs_tx_retry(rtwdev)=
-) {
-+				if (ret =3D=3D -ETIMEDOUT) {
-+					retry =3D true;
-+					goto out;
-+				}
-+				if (ret =3D=3D -EBUSY || ret =3D=3D -ENOMEM) {
-+					retry =3D true;
-+					break;
-+				}
-+				if (ret =3D=3D 0 && queue =
-=3D=3D RTW_TX_QUEUE_MGMT) {
-+					queue_delayed_work(rtwsdio->txwq,
-+							   &work_data->work, 0);
-+					return;
-+				}
-+			}
-=20
- 			if (skb_queue_empty(&rtwsdio->tx_queue[queue]))
- 				break;
- 		}
- 	}
-+
-+out:
-+	if (retry)
-+		queue_delayed_work(rtwsdio->txwq, &work_data->work,
-+				   RTW_SDIO_TX_RETRY_DELAY);
- }
-=20
- static void =
-rtw_sdio_free_irq(struct rtw_dev *rtwdev,
-diff --git =
-a/drivers/net/wireless/realtek/rtw88/sdio.h b/drivers/net/wireless/realtek/=
-rtw88/sdio.h
-index 4f2c1fd530d0..b3d4e02d8d85 100644
---- a/drivers/net/wireless/realtek/rtw88/sdio.h
-+++ =
-b/drivers/net/wireless/realtek/rtw88/sdio.h
-@@ -22,6 +22,7 @@
-=20
- /* SDIO Tx Control */
- #define REG_SDIO_TX_CTRL			(SDIO_LOCAL_OFFSET + =
-0x0000)
-+#define BIT_SDIO_TX_CTRL_INT_CLR		BIT(1)
- #define =
-BIT_SDIO_TX_CTRL_ALWAYS_RECOGNIZE	BIT(4)
-=20
- /*SDIO status timeout*/
++#endif
 --=20
 2.56.1
 
