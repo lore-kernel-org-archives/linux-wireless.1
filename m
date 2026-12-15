@@ -1,95 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314393;
-	b=1/fsmCndRkYWKcAUfHxKq8rWDVhupEHuXO9ORihsEppnTasika/NIQ3m6jGQM++ITpen
-	 5EDYekQxWwavQh6ExjqQFSz0yigP6YrubhS3JDuJkfTk3aKxjYYBTQnJWfK0W4ChFrD3/
-	 31D8K7vs5qPK2wB5BmoSwxLa048ZbBJnr0YQbdfBkagl0VObCmG5zewUxx0PCTtxEL22n
-	 L7y2biLXklLqyp9FkytJLlgmmUv6/P1jfy2/hL9gKNM2lW4LVbmEfnX+Or84h8dhhXyU6
-	 OUP5/PcHpSiRnZagmnxomBP6DfgGeVUaa70sgpqdJLEYuwnFrb/1kq8dDazwxpXqbvg==
+	t=1797316238;
+	b=0dy7HtyuUAQI0SNMTQBYtiyX4nh0yk0eQvsRc9yz4WdW4ulSUaPV/8kE4l1di6iU8QOG
+	 WhpbWAEG64MWqSy+K33v6uDhhYt9pq/JYTWrbQjbVNIKNuVLGvtlPM0xeqKZBthHtcXFo
+	 UKh5f+P7KdJfPlC2VI3cVk5mFq7O27b+Mh704+2KSwlRiQ/aSyDNygbRVdKb8VOkbxKPJ
+	 W4NlxPB5DSIoJNfeI8Pw07WrdPSbeJ0pq+QS5jtvYBER799++v2pRG3qyimjCTnbSW05q
+	 RDTGcGl2T6wjAqzESztziVjmur1FETOa2qESTwx7b+sPh3/jNqOqiXmL0b6OW8OTgTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314393;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TtdbR4qFODsfXeXlFHCh13LOcm9tltZYrdg5wt7S4BU=;
-	b=PGyhAbOExDSuJNOMy//0Jy0Zpj6BwbabLztdKd3ajoS9CQq1smU2j97TLj5tLdBViMhh
-	 SWwiGN97W5VhXyhBL9t2vt0QCJ8Ts8HqRxeoXf4YImyolPJVTSYLAjzlNEtjAZ8WfehNw
-	 fm84xp4sqZX0rTOd2nD81DkZHjm0y+UZzOX2jVvxK+e512O2ydGHcSK8gxVQIqHy66VKq
-	 OqfNp/9/lyOHY2Y6lZwx/2jxZVqIGmeR8XjWlGg9dNoWY5s37rNaJMsds/8pf6aDy2IqG
-	 peLN+gOn1xBiTUSCd9E9TDKGGTV8GdSl7fWJVi2pJDn66J2cTjgu5yf2nTrQlFqarCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316238;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=1CYpyUyu4aY1P2dvd931YgfrT6n8Tk3ojdRkmGRmcg4=;
+	b=cC75iAqBXR10++jeK3bXDPXH6tfIwHZHbGTiJxMzK91/gWyMds/V5TCdI9CcAi5H6NHl
+	 IYGX9FBpyeXO4iHphZ9YjhypAFD+bjz4tzEYcG4JO5ihzZquNdwmW2E8Wcsc67lYA5geV
+	 JxxLqRkQU72pFw8yS64hLQ2ofVfzDBgwTB/7OnAdeaW6nhu8iFlOnlEHNLoq43bo6Cu2X
+	 wVb/+5jUWTqSb5iwPAPBAzx4hAfJNGHfJq/CXwS5J6mB3BizzXCuf+DcgGRf36P5uUe+Y
+	 HdDNBYC2/ZpEJTGoi/ICOT0oIZblQHlYRDC7wyVgAL6D8yhNlXvZlGDYx9tOBDZZaxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morsemicro.com;
-	spf=pass smtp.mailfrom=morsemicro.com;
-	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BVk3CFPz;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="gcfM5/kC";
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 645B0606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 05:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 645B0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F55606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 06:30:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92F55606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BVk3CFPz
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a456f1491so383372eec.1
-        for <linux-wireless@vger.kernel.org>; Mon, 14 Dec 2026 21:59:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1797314392; x=1797919192; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TtdbR4qFODsfXeXlFHCh13LOcm9tltZYrdg5wt7S4BU=;
-        b=BVk3CFPzPWxiDR2Rb2wxjPm++oVRxb65euUAblWpGUflzA9mkonrY7u4G7d82BPM2K
-         NQENApkv6/4QxDIL3P6Mcm4jEsjSdPSEaMFG4wTEJdlmqlIHCcxADRnuxp3XLi552hbS
-         wshQrOtUJDXKpAJ+i2CCSRqN7q6oQ0nTv/Am8XuswU19XzhM9TaE3sMWngGc+SW9SKAT
-         LP7IR0vwv3qpe85ljse2gWjHx1+t09QKUzkV9gO1WldD2eR7XOiYKjjD9H+aXd1B1qvk
-         oQJxtQr4NDIs0+y7mEp1IW4htOBH3/YASkTe4Tng5yypS788kA35jfjt8DdSUDLtSizN
-         +3tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797314392; x=1797919192;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TtdbR4qFODsfXeXlFHCh13LOcm9tltZYrdg5wt7S4BU=;
-        b=Qsr1SLeFxhE670wzUT8HET1s1pSFFSfnKgACiy+3v+gTYjY27rrWG/erGdrIHUTQSp
-         xOI3pOVVe9oVXqTOaoeFfhbeR8AyJAhQr7GH8DwDzSej/ruLkYPqVyBL36fEu7o4Uig3
-         Qj4nDUguLbjpBbwzLg8qx2Yol8ZR5LAepp62m/CIqHt/iq2RBBtKPbN3keyP1Z7apikj
-         b/ic7OjF887wV5g3L2WOHLSJI155UyJNS5jA8YiBu1IlqLvo8Y2d3CVdiTEJJKkKaEx0
-         waVpbYr46j6ZTIB7x9I6VuD34AOOBwSyD50X7y1uLLlyBuX+GEvpZwSlu+6KEncHq/1p
-         VAow==
-X-Forwarded-Encrypted: i=1; AL+hErF12ZhifrzH1tJAVk8pwJu+ECMkDTnXHVJfB4Sam5olmSv3Dm1AeYLUVQ+Y5P6gE5FKrV1rOzME03DBao5ptw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uErEFhGXN7CovphdHZGKjHTA+CG36wdwnGvYSnSpfvhq7T3VJ1O
-	k151hgR2No78LY40hTsMWdQ7eSGh1wnym8hcNSOg4KN8SIfEeKQ2yDxxxSSHTndp1zaW+XH8ZQo
-	oeQU9xAM=
-X-Gm-Gg: AZFdTZcR/dfuuvx9djKWfpGtL/MZ6TS5crpthwVv7yb02DBPHwRGCFuvsiKYPjUKOWq
-	tqIJvl6a0X0XEsS+fUcNKpbFGN5g3XW3oDSpJKCZp9i/HSIl8YF7nJTQsoMQNe4mbD8DaZN9jKS
-	y4TtzmWBXuH9f7FbUftA8GAYQopJXoOtQsIyi9M19oWW5gwjKEAFEUhiQtwk13A/bZmU3JcSN2G
-	0rcFkjUS31OtmDuy+0bw5NzPJHl3HTHjAlcO36eREgSouAXEZYsvshrTzdmbT4FVjBHH4nVTg+R
-	+VLatX/OlvwAC4OAevXVp5nAreh6MiDJ4Bfv/njEd67nRh6jbqYcYPSUs37o7XjlfamOYbejFdn
-	pNpaA01yUDqAcJQLVR3I06Oxw7G8fGrKNwi9ja2AU87eHlN9RvkGYs09AJPzd9gLTRG1FTO4989
-	RYwMfFaTMLj/HXFwE9cY1kYVRpvs78bMBcpgo+5IfLfFsF0ficei2/7NWXBsUcn1Fqhr3cCFn0/
-	badvMj3WYOTtQUC+E2ra30YO3BHXKg2ixD76PU8mGha34DByAaXLaGuCL2/bYjkpeV4ilLKwOwP
-	gjK5LP5JLOsackvAddspiHc6D4cOPo7KyyeK2YgBAV3hFOzy8R54NxPYQ+U1QZJixSbm
-X-Received: by 2002:a05:7300:434c:b0:386:a554:1074 with SMTP id 5a478bee46e88-38a40b11b3bmr1421066eec.25.1797314392366;
-        Mon, 14 Dec 2026 21:59:52 -0800 (PST)
-Received: from localhost ([60.227.218.91])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm2016183c88.2.2026.12.14.21.59.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 21:59:52 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:59:48 +1100
-From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Dan Callaghan <dan.callaghan@morsemicro.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Arien Judge <arien.judge@morsemicro.com>, 
-	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] wifi: mm81x: fix multicast filter count truncation
- and allocation overflow
-Message-ID: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
-References: <20261214044023.209167-1-zihengw03@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=gcfM5/kC
+X-UUID: 07111e46f85111f1a7aecdb2598be72c-20261215
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=1CYpyUyu4aY1P2dvd931YgfrT6n8Tk3ojdRkmGRmcg4=;
+	b=gcfM5/kCkuHWLFO5YW3KbASjwZEQnpFGHfw8E8abOxw9Zwx9qcAvidqMLNx8y7AlYZiOGXvKh00CJe0Jfha5QQLhdnktvC+l2cqbJM1bwBsqkdBcXUpu3HkqIBemEAo0HvnU9qcx7Nkwcz4so/YM2Qh5U6WavlBQRDcJBHgJNd4=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:1b3effe4-b710-4c16-83b3-e8217975171c,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:4ca95895-eedd-4f4d-b128-fe947648c8c6,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 07111e46f85111f1a7aecdb2598be72c-20261215
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw02.mediatek.com
+	(envelope-from <eason.lai@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 566691607; Tue, 15 Dec 2026 14:30:31 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 14:30:30 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 15 Dec 2026 14:30:30 +0800
+From: Eason Lai <eason.lai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<kun.wu@mediatek.com>, <deren.wu@mediatek.com>, <sean.wang@mediatek.com>,
+	<quan.zhou@mediatek.com>, <ryder.lee@mediatek.com>, <leon.yen@mediatek.com>,
+	<litien.chang@mediatek.com>, <jb.tsai@mediatek.com>, <eason.lai@mediatek.com>
+Subject: [PATCH v1] wifi: mt76: mt792x: fix RX race against mt792x_stop()
+Date: Tue, 15 Dec 2026 14:30:26 +0800
+Message-ID: <20261215063026.358242-1-eason.lai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,34 +81,52 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214044023.209167-1-zihengw03@163.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-> +	if (addr_count < 0 || addr_count > MCAST_FILTER_COUNT_MAX) {
+From: "eason.lai" <eason.lai@mediatek.com>
 
-Can addr_count be negative? Its just the mcast address list count...
-Why would it be < 0 when we receive it?
+mt792x_stop() clears MT76_STATE_RUNNING but does not wait for an RX
+poll that is already running. Frames that passed the RUNNING check in
+mt76_rx() before the bit was cleared are still handed to mac80211 from
+mt76_rx_complete() after .stop returned and mac80211 cleared
+local->started, triggering:
 
-> +		dev_warn(mors->dev,
-> +			 "Multicast filtering disabled - too many groups (%d) > %d",
-> +			 addr_count, MCAST_FILTER_COUNT_MAX);
-> +		filter = kzalloc_obj(*filter, GFP_ATOMIC);
-> +		if (!filter)
-> +			return 0;
-> +		filter->count = 0;
+  WARNING: net/mac80211/rx.c at ieee80211_rx_list+0x73c/0xf88 [mac80211]
+  Call trace:
+   ieee80211_rx_list+0x73c/0xf88 [mac80211]
+   mt76_rx_complete+0x1cc/0x3a0 [mt76]
+   mt76_rx_poll_complete+0x314/0x5e8 [mt76]
+   mt76_dma_rx_poll+0x1f0/0x8b0 [mt76]
+   mt792x_poll_rx+0x74/0x150 [mt792x_lib]
+   __napi_poll+0x44/0x328
 
-nit: don't need to set filter->count after a kzalloc
+Call synchronize_net() after clearing the bit so any in-flight RX poll
+completes before .stop returns.
 
-> +		return (u64)(unsigned long)filter;
-> +	}
->  
-> +	len = struct_size(filter, addr_list, addr_count);
->  	filter = kzalloc(len, GFP_ATOMIC);
->  	if (!filter)
->  		return 0;
+Tested on mt7925e: toggling a monitor interface down/up on a busy
+channel hit the warning twice in 1000 cycles before the change and
+never in 3000 cycles after it.
 
-Is there a way we can combine these allocs and then only init if we
-have an address count > 0 ? Im sure we can merge these into one.
+Signed-off-by: eason.lai <eason.lai@mediatek.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt792x_core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-lachlan
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_core.c b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+index fc96ea5805c5..2b3792cc7479 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_core.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+@@ -277,6 +277,9 @@ void mt792x_stop(struct ieee80211_hw *hw, bool suspend)
+ 	}
+ 
+ 	clear_bit(MT76_STATE_RUNNING, &phy->mt76->state);
++
++	/* wait for in-flight RX polls that passed the RUNNING check in mt76_rx() */
++	synchronize_net();
+ }
+ EXPORT_SYMBOL_GPL(mt792x_stop);
+ 
+-- 
+2.45.2
+
