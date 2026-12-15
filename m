@@ -1,89 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342014;
-	b=GJoEePyr8p4y7rifgzgjZ1PuPvn2hNbQEvfqnKX2hr/WjsMWbg3Esu57VHTjf5A/R3Zi
-	 r9S1afuzKCo8Kpc2hbYTyMJTwvut9xG1hRBYmGoanwBDX2F951a1AMGdQglW7EnwoHpYR
-	 2+JLBRcKeE2PG+uKwiPaZJQZRZw9Ov2LvGwVBDCAnvIeYCYBOe/V5thqZNcPu5i6z4DrD
-	 DPY1UpZ0XI+ydxoyO82rHLMSZI75yVU0BhHnVnGbAdH26Fb/TtEmEy1Fy8dqutMRn22LZ
-	 aivOXcJa1TSLgPPuAKmei9d5SK8TpW0FVHC0zhGw7xYTQzS/vJgBg1cT7u+4qtv13Bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342014;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Content-Type:
-	 Content-Transfer-Encoding:Mime-Version:Subject:Message-Id:Date:Cc:To:
-	 X-Mailer;
-	bh=56j3b6dLWzrgHAgFE9Yy6dieRPdza9HEGBxQ+tRtNAw=;
-	b=QzHdzjon59X2gvZ2G2vgdJn8Fd4by5O6p0phUAZpLGLfz0tmM//GRos4P+VVE3mJj3r0
-	 4XefEK/AhRH2D/tN24/DudbW1BN1rGToSsSW/UKcZNLOjbsdoTIrPKJ5Bd945jj3k2v3v
-	 uAhajIovtreXKm3zjf0jnsDVovkBUSfEMgOBZEpxlK4wdCO6J8ZVwTMyH1AhViaZXDdFV
-	 rYCpD8bj0zvsjVKAEm+RiH9zim43BkA0HEtvmIerE5oKbQJGP8NRGHV063zTU6v5pYzVi
-	 6TLRVR4QgZPWrxGWo82saYJH8hJfl3BJLg6v1OBALLSfJOFEeOfEPRatuP2pf5Lp+Dg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mP6pBKv0;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797342055;
+	b=r5qIX5jPX4VwewZt2FvWoSCgivPoC63h1HZ8La7pN1YOz+xLyulQE3uD58w2qQxJLhRD
+	 X+bSfaGEcCYI/OoxlaMv3XwohRm7QpNIufMok9mRvWjmsFKJ+iS0PrHZeCz4CyVsPSPKo
+	 Fk44yxSnD5lG/R8h/zo4CnkLa3K/x2cpMppz4xJ9NWwHcyFRfOVzHcQSQYDPUwgzDwsqK
+	 PdwrK80EfxKimPEwsaFHcQzUZBf8A4IQxJV1FwT0kvC1jIRrX6600ogr3Kr9C6+5nApIH
+	 N9GOey00ccvRwDSz0NYPitUjY7q8KTfWfYUufKr+HpZP17y3nYPPvl9D3/aLR3kw7kQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342055;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
+	b=Zt0DFDvfiH607O/HNflsza054APFwqcUuEIMMJUaL2EbbxN3pqrlRZ/KxeS2dw/rx5O0
+	 Lynw5XpDjxsbZDMcxldWI0JRQKHwc8l6S9azEezHPKDcpWW0MEStLuFMzz7eV5Za6w3Em
+	 ilwUOLKnRxt81/U64hraNnRft5mJTajjZqd5ZXAwe7Xe+uyrHuag6UITHansouLIgABcC
+	 mTPQ11tSiuOsC1x6QWOxP8L5icYeZd1TGKyYAnsGdqilhhwrBZPxdoSEejAZFzrIGmGMO
+	 qjVctSMu/igCZrMbOQ8tTPj2YFAGr1UZmHIDvro5Eo7cZZ1b472j78R81V1DjgGiBUA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JV2OMeoa;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AoYhVP22;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4500F606A31D
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:40:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4500F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFC4606A324
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:40:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AFC4606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mP6pBKv0
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-5364d86f7f0so8177051cf.1
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 05:40:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JV2OMeoa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AoYhVP22
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD16Q93191592
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:40:54 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=; b=JV2OMeoaz1ic3q3z
+	+G5vD06nAAhIbC25vmyAgqspnZhJxmJL1nRGggATh3GPArzXFaKIYQEuvk1oOp+L
+	/p2ziluEmkswuW1I34u74FFB4IBALidA5q2M2IGt7Arn1aLnkILyZjuDxckZsZ+S
+	fTJzlZTvljOn0euJslyNB2H4G5txQn0Hq1rUdC5JHjz5janMZT0F+U35yQZTO9+y
+	ZbOoU1+svMwaLeQhU2wk9NUZtjZPQyrIO3LDlehhn1uW67G5qrmBrPZuDPMGV0xH
+	9aPeR52a2niiOdg8+nnnDkUrmCs/wftaROr3bnuYI7Nlk+O4LUYJ9eBVyaNHBBOc
+	KkDa2A==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e1mmn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:40:53 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so1178643a91.0
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 05:40:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797342053; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dxsv5YlYVYYl51ZkV019hi2orfc8EuDzrre+Nbf5I0i41lppbm6WhCDsPXS0yutwVE
+         NWGbwcfeTKnHvRLyNyKAmk4rrEgzJcctCvbEx/m2IGI3N5LyzbwwVyr/fYwNk9+9I9Ig
+         WMEzsCJRazf8RZMripEkQb2I0frmzWwqUiYBNDjsVCxmCx2vyTGbwgY5Hd6chw+XxDeE
+         4n1N6VSGZwgcziAsEP4LdlKyIe1BTvZuEJNlajyQmppqyWvuhNUf74voTbAwE3k0h+KZ
+         xW4Uh+DJsoyyCHmFiPpq3/Wq0PE966/NsGHbJ4pEW7jEDJy7B6zfHviBLhaqrGARcZ12
+         mrLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
+        fh=skMsuVYNphTC84cTM06HptLf+N8oZ18NUt431to2wUg=;
+        b=MajjrxWll4B0r9ZauRbvZMpG1VIQOGSW+y0ItHJRJpf39ltxnwriln6CIrja8eZ1dH
+         7eaqT+21EhN19tF1MENitxgrUCjAoT4uLLGdn/w31/5tAfRuNAymXrVC/maM0P+TUkjv
+         C5OiWpkp2WztjUQsM2Q3R6kwbWbuys9eypGcCMzU0IzpYdPL5HpluAbMJOcDvXldeubU
+         suWWdc0Ql7LY57A3HvMzp4rCVVNQKDZTPEXAktummXUcJx+0d7EChDwamtpTOc1fAeeg
+         XdXzBDSp7C5cssnczp6bxlTe1sJrwcfWotbuib/R0GEw20fbD2GudiSqy0fVF7Ws4nCd
+         vDfA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797342013; x=1797946813; darn=vger.kernel.org;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=56j3b6dLWzrgHAgFE9Yy6dieRPdza9HEGBxQ+tRtNAw=;
-        b=mP6pBKv0baoGkFEYFTO2y5MdjVYXpePAmnsbqdDgnF3zVnuP+akDclMUAFkqK94ELr
-         Y3K/54CdqZR1JvHwff2PMxX30y10bC/HQI24Pnkmlu/59Lxwm7Pj+Va++cx6kFJNap3n
-         zMX0IMLz2cymXNYtN5WEcaYgnl/8tH2att5oXXpvJH39/sgDsOpsinkMv4IpBAU7m0KN
-         KWRRSSQM3guoPjaQ23GVdPOjxvCBX/AyuOSVlXjX0AX18YrEsozt8gyHTNxrIOZhHy9c
-         IPw7aX4RlOSlMXTxu30s5Jmodw4MTn9SergLO5wfsma4GuVPmiJ9vC42Qac/m8IQTF71
-         lRsg==
+        d=oss.qualcomm.com; s=google; t=1797342053; x=1797946853; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
+        b=AoYhVP22PzVtL3EhY8VO+3kpfIBrrOhoKMWJ2oe1pzZ4zNmXUIoxRG8c5Oior28Ob5
+         SIp+JNXXJGrmHqo8iAGl4RUirWwosKPmbhUTkn6CPKm70y+0+EvZXEDrK2bv2NnMKEyM
+         Swr5bnElFFJj+MpIy8hIwdGD7A/BaGO8MKM0TIrWD2tQlrm0c4yQtGluJiQ/r8TauZ4A
+         gTs7mi/q001LCaBPJgZF4kYAl+tRlbXi6G20AbqsfYcUb04Z62kUwWv/KwWg1kIoey/Z
+         xzTqpSGXVy86SCxGNlXs7/rFUnAJoxz6wQ28vzbgD7z1D7F7OcHzFFgPZxkgf3Zh7Ecz
+         mzdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797342013; x=1797946813;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797342053; x=1797946853;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=56j3b6dLWzrgHAgFE9Yy6dieRPdza9HEGBxQ+tRtNAw=;
-        b=AfH9FzowDM7aaTB8RT5pRVXtrSu+pAhe0VRYtK6dI0s2K0EKUSl4EosAxR90v10jp2
-         Nk2c578IcmoPdYLxSlhDIFdLu6v8kysnX0atrHBkKPiwSxAhZqMsDOUoQxDF7KIcxXkq
-         IIXkBTBT/q1XPgkzYiaM1IAjpPNW7k54Hz+wjfsFqpBH+rtp+CJWvT00euhpNe8YF4t1
-         kTz+rUL0pX6advn6BT931h+2H3YABa2wuh3m7YGGVswvp9K1eV4d7GGSutDiF1x6AWtf
-         XbwCD+8defYhl1VGRW56tB8FL3iD1dddVBOK0lIvV+A2TCCsoO4YM9ESlGO0sGj9f4JP
-         BNdg==
-X-Gm-Message-State: AB4q+uF1zXUt6zYhiZZ1H1yzMWQMcosqYv8gFgPnpqNatdBRNmkgUULh
-	tT1/sSXgqyGZ6Yb296sf4RTNv3wV95F+9pk7WgKoNYkiAL8OJjk9/dbo
-X-Gm-Gg: AZFdTZc9kehN9O16jvgCoNvwtPVxorTyY61tnqHIKdg3BG2sszuMZBUydY7n4yn0v89
-	rAxTl7iQY0jxEyhunchhVEMie6rmZTrYOuHfkejVcLU7fC6vBg4DtlyYm0TgE8xF742GF2+5MOE
-	/6URm6JuWVlz6ubyuH6hK458MnXMHIrGHlgukgv2z5Z/6Uf5sRThRIH9gY0I8rs+zHPU70FTYjI
-	C5gJu3LmCJrCLHTzzUEbCLAdW0RTn6fNLc0YbaDjfiTakf0xhcIh5UMkSdirhGxsjShfy7n1XBt
-	TuMwxs0P27nyLgrNwa4ou0cmVBjRx3PldR1efl9hv9ChgMbohOcWiJtEbMYa+0KLfZ7QytppysI
-	IpIOr7r8V76wBrpKXAsXF4uvDmdChPs7sJZ61cQmKM0leYum3cRqkAh2N5hFvtunSIslff8QaVK
-	pP9J8O/URTblhil7ETMSO4zPkBbj6qmQhq+ezy2ZCMd4HmgcIKzZ7Q3djM1d5Rg71Dpymf17RLn
-	S6Uk6KlnH+NqB5ziRhIplfvZIDp/7w21oLJHr4uVP59FYawHyUCDtKcJyAMZJmvzZOz8F5Xn+jV
-	/tG/dmMC/skHiJkQkGZVZBYhWMhcvyY5gOpqxZhsuTq4POvju8m6ivZ6EojELjvPrdW4WasiKhQ
-	6hScYbE6IhCAjpm0500dSiUvZKItbMIV8HgZ8RloA+ZTFMQQk+KeAYs7rQ5aqjVunMjBmlNRIwc
-	apMHWWO+5aTZVW9P6s6BXSo6cBRDObuvUo/g==
-X-Received: by 2002:a05:622a:3cd:b0:560:2144:8d69 with SMTP id d75a77b69052e-5602fbe8566mr44177841cf.8.1797342012949;
-        Tue, 15 Dec 2026 05:40:12 -0800 (PST)
-Received: from smtpclient.apple (99-131-54-34.lightspeed.rlghnc.sbcglobal.net. [99.131.54.34])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603317a504sm11897231cf.16.2026.12.15.05.40.12
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 05:40:12 -0800 (PST)
-From: Dorian Garcia <dorian.garcia@gmail.com>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+        bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
+        b=x5xn8/c0IoFEK1jip857SoWbg7Q9hzFfPbQAjfukdrP2He+4mJdnZE/9zytxPPZExO
+         VQgtYuBS0V5HvknAezB+VY+ZnoBZ8PGrlMXC9TMhRv93OLscw6y7nVACE+vT1orCEixb
+         JMwsZQe/KzKpw1dTKf+5XZVSu5AJ3vLPwE2xo+xxyESl4N/x27Vyt795rtdI4UuCK5LF
+         mLQKfJdTMmiee02V4kUR1zfPskd48Im4QQrQOHINKs/egbvnGcGHyC/cUsykbSdv44c+
+         NF6RiurWBCZ9t3WZkyr385nVaSkgtC34dtHBytxCp7iiarAPcplQSoY2u4g//DlNoPcj
+         oDsA==
+X-Gm-Message-State: AB4q+uGIeXKUhFkA0yGdPStpDq4CyXdoNl1fQ5JDUg3YubyfidgsIbF+
+	JQ8cLb3ausPzqAUszLeOVJpsKoCkveBHV74xivshqkwt8FKCIZ5H0LUZLDFd8Uzl7mnkEYuHB1u
+	9J14bW3BUvfwyEDgt8xGWbb0kQSVDzpFcCBkPBmtVLqIjWWndFvGI37lNbqSB4GsC/7UnJTtqyc
+	2Ym2W7K0L13AePZrovZrJNLkUBxyATC9ahAAdFB7XUiGiHZN0VdYHv
+X-Gm-Gg: AZFdTZdfMpJRjNYZc5/keLgfH6xyyw8TR/QzGNvdiPs5Am9nAC6ODVtA9FrUIH5bPVS
+	XWhZ0lQ7kRsyahdW27u/PZTsxdhLOgaKOobtxWnk1iTZk0JM4AiYSEfg2CdlIh6ZC0VLLbzVIVQ
+	C2mOvTMqbWUYAlLZgSrtNivA3xEYGt9rNs4MBYZ9Xjh+WS9WdMPkLe8oYnhEFpwHfETNij
+X-Received: by 2002:a17:90b:5630:b0:3b0:cc6f:1046 with SMTP id 98e67ed59e1d1-3b8ea03101dmr7576440a91.67.1797342052976;
+        Tue, 15 Dec 2026 05:40:52 -0800 (PST)
+X-Received: by 2002:a17:90b:5630:b0:3b0:cc6f:1046 with SMTP id
+ 98e67ed59e1d1-3b8ea03101dmr7576415a91.67.1797342052503; Tue, 15 Dec 2026
+ 05:40:52 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,269 +125,89 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: cfg80211: station stuck in -EALREADY after a failed connect
- (brcmfmac)
-Message-Id: <E29A6224-50AD-4554-8EC9-85D2DE813269@gmail.com>
-Date: Tue, 15 Dec 2026 08:40:01 -0500
-Cc: linux-wireless@vger.kernel.org,
- arend.vanspriel@broadcom.com,
- brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com
-To: johannes@sipsolutions.net
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+References: <20261202103431.3727508-1-arthur@aheymans.xyz> <20261202103431.3727508-13-arthur@aheymans.xyz>
+In-Reply-To: <20261202103431.3727508-13-arthur@aheymans.xyz>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 14:40:41 +0100
+X-Gm-Features: Aa3M54qC0AatMh7Ya-OSRVbtw_lFed-rlst0Qmu11sdF_6cuZ7Kvw_fbum8dFR0
+Message-ID: <CAPx+jO89M3-2B4pAgMk=_bw-AxMng_wCY0nh+Psh9qd=6T++3w@mail.gmail.com>
+Subject: Re: [PATCH wireless-next v3 12/12] MAINTAINERS: add myself for the
+ cw1200 driver
+To: Arthur Heymans <arthur@aheymans.xyz>
+Cc: linux-wireless@vger.kernel.org, Johannes Berg <johannes@sipsolutions.net>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
+        Solomon Peachy <pizza@shaftnet.org>,
+        Pablo Mazzini <pmazzini@gmail.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NCBTYWx0ZWRfX4kBJlOFdXyb5
+ 9Pr6UuQbIGb5z8+UnGnc2e466wp4rYx5HdYHCKZB4JBgJ3kpsuI6Qba7ohrC0d5USuIs3Z4BpZ/
+ hV45unhIXEUxrBjs/n5NUdUL49XK+PQ=
+X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b214365 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_K5XuSEh1TEqbUxoQ0s3:22 a=uilk29dTAAAA:8 a=VwQbUJbxAAAA:8
+ a=GV6kHvvFCn8kwrshgGQA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
+ a=tNe2SI_PI4W87SiTwJ7E:22
+X-Proofpoint-ORIG-GUID: viWL8uq94IYtl5gyTWfgByYIj4nu1Nyb
+X-Proofpoint-GUID: viWL8uq94IYtl5gyTWfgByYIj4nu1Nyb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NCBTYWx0ZWRfX42cRQDL14Tp1
+ i2chzzuQ20pHiHe0NP4UcY/bSOLx9+v3w2rWEDLS8bxHq0s2M7OLGhBzmE0Q+W+9WtCSDDc3h4J
+ cHh0UgODrcq+e0GfIc6ZhW2RedfKzMNYa2xbld5dKvXfyFDgBItS1nHC3TTAYhrgYj+Iy/DZqjM
+ quOAHG02XFDEBNgYFPwFHFddck5XiDsWZovBGLWiAZofmiYgz1GW2ooEWzMLmxNjhnyZH/XxWQW
+ 0ITIijVLox9OWUOuTHVwkXGgQh87rHT3IMEzKf4u+XSpSNvYvEVMqLO0JrHMR+KxSDCMBI7QLUS
+ mSexSVNoZUK5+ppOqfVmmKLwKfZjXaJHO35jVTXEUtOIWtOqZCk4JTEMmZU7wKXVSmTFdJEqraT
+ QizXF5+f8euVBweuOopttjx9ITZ2zL8xiZi3KMMgR4PyruUrnwXL1UXiKFpEIzM6GPaBvwF7bNL
+ XVnofWhlMKwVlMzGoGw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
+ adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150054
 
-Hello,
+On Wed, Dec 2, 2026 at 11:35=E2=80=AFAM Arthur Heymans <arthur@aheymans.xyz=
+> wrote:
+>
+> The driver has been orphaned. I am adding XR819 support to it and can
+> look after fixes, so take it over as Odd Fixes.
 
-(Resent as plain text: the first copy, sent a few minutes earlier, went
-out as HTML, which the lists reject. Sorry for the duplicate.)
+That's nice to see!
 
-A station on a full-MAC driver that is connected, is asked to move to
-another access point of the same network, and whose driver reports that
-connect as failed, can no longer connect to anything: every later
-NL80211_CMD_CONNECT returns -EALREADY, and NL80211_CMD_DISCONNECT is
-not passed to the driver. Only taking the interface down and up, or a
-reboot, ends it. I see it with brcmfmac on a Raspberry Pi 5, and I
-believe the cause is in cfg80211 since 6.0. Three small changes each
-end it here, two in cfg80211 and one in brcmfmac; I would like to know
-which direction you prefer before sending a patch.
+>
+> Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
 
-How this was produced
----------------------
+FWIW:
+Acked-by: Ulf Hansson <ulfh@kernel.org>
 
-As Documentation/process/generated-content.rst asks: the fault first
-showed on December 14, when the device was asked to move to another
-access point and stayed cut off until its power was cut. What follows
-was then produced with an AI coding assistant (Claude Code, from
-Anthropic), working on my hardware and at my direction: a first
-diagnosis and change A in one session, on the Claude Opus 5.5 model;
-the analysis below, changes B and C, the test scripts and the first
-version of this mail in a second session, asked for an independent
-opinion, on the Claude Fable 5.2 model. My instructions were, in
-short: find why the station was cut off, prove it from the source,
-reproduce it, and measure what each candidate fix does. The tool
-traced the fault in the source, reproduced it, built each change into
-the kernel and ran the tests reported under "What each did"; the
-numbers there come from the event logs of those runs, which I can
-provide. Change C has had no review other than the tool's own. I have
-read the analysis against the source myself and I answer for what is
-written here.
+Kind regards
+Uffe
 
-Setup
------
-
-Raspberry Pi 5, BCM4345/6, firmware 7.45.265 (28bca26 CY) FWID
-01-b677b91b, brcmfmac with roamoff=3D1 (Raspberry Pi's default), so
-wpa_supplicant does the roaming. Kernel: Raspberry Pi's 6.18.33, in
-which net/wireless/sme.c is identical to v6.18.33. wpa_supplicant 2.11.
-The network is three access points with one SSID on the same 5 GHz
-channel: NEAR at about -30 dBm, FAR1 and FAR2 at -67 to -72 dBm.
-
-How to reproduce
-----------------
-
-Connected to NEAR, ask for a move, a few times if needed:
-
-    wpa_cli -i wlan0 roam <BSSID of FAR1 or FAR2>
-
-On this network few of these moves succeed. About two in three (96 of
-the 145 I asked for in the tests below) end with the firmware's
-SET_SSID event carrying status 3 ("no networks"), and on an unchanged
-kernel each of those locks the station. Abridged, wpa_supplicant at
-debug level and brcmfmac's debug at 0x8400:
-
-    wpa: CTRL_IFACE ROAM FAR2
-    wpa: nl80211: Connect request send successfully
-    brcmfmac: event SET_SSID ... addr NEAR
-    brcmfmac: brcmf_is_nonetwork Processing connecting & no network =
-found
-    brcmfmac: brcmf_bss_connect_done Report connect result - connection =
-failed
-    wpa: CTRL-EVENT-ASSOC-REJECT bssid=3DNEAR status_code=3D16
-    wpa: nl80211: MLME connect failed: ret=3D-114 (Operation already in =
-progress)
-    wpa: nl80211: Explicitly disconnecting before reassociation attempt
-    wpa: nl80211: MLME connect failed: ret=3D-114 (Operation already in =
-progress)
-    wpa: Association request to the driver failed
-    (the last four lines repeat at every attempt, until ifdown/ifup)
-
-Why
----
-
-References are to wireless/main; 6.18 is the same in these places.
-
-1. The move is NL80211_CMD_CONNECT with a previous BSSID.
-   cfg80211_connect() accepts it because prev_bssid matches, and
-   brcmfmac starts a join while its CONNECTED bit is still set.
-
-2. The firmware reports the failure. brcmf_notify_connect_status()
-   takes the brcmf_is_nonetwork() branch, which only calls
-   brcmf_bss_connect_done(..., false): a connect result with
-   WLAN_STATUS_AUTH_TIMEOUT and the old BSSID. No disconnection is
-   reported, and the firmware in fact keeps its association with the
-   old access point: its LINK down for it only comes once something
-   makes the driver disassociate.
-
-3. __cfg80211_connect_result() calls cfg80211_wdev_release_bsses(),
-   then, in its failure branch, zeroes wdev->u.client.ssid_len and
-   returns. wdev->connected stays true.
-
-4. The next connect has no previous BSSID, so cfg80211_connect()
-   returns -EALREADY ("if (wdev->connected) { if (!prev_bssid) ...").
-   wpa_supplicant answers -EALREADY with a disconnect and a retry, but
-   cfg80211_disconnect() only calls rdev_disconnect() when ssid_len is
-   non-zero, so the driver never hears of it, nothing clears
-   wdev->connected, and the retry fails the same way.
-
-Before 7b0a0e3c3a88 ("wifi: cfg80211: do some rework towards MLO link
-APIs") the test in cfg80211_connect() was "if (wdev->current_bss)",
-and __cfg80211_connect_result() had already set current_bss to NULL
-before its failure branch, so the same sequence ended the connection
-and the next connect was accepted. That commit introduced
-wdev->connected without clearing it there. As of December 14 I found
-no fix for this in mainline, wireless, wireless-next or the stable
-trees.
-
-Three changes that end it
--------------------------
-
-A. Pass the disconnect on while the station counts as connected:
-
-    --- a/net/wireless/sme.c
-    +++ b/net/wireless/sme.c
-    @@ -1582,7 +1582,7 @@ int cfg80211_disconnect(struct =
-cfg80211_registered_dev
-     		err =3D cfg80211_sme_disconnect(wdev, reason);
-     	else if (!rdev->ops->disconnect)
-     		cfg80211_mlme_down(rdev, dev);
-    -	else if (wdev->u.client.ssid_len)
-    +	else if (wdev->u.client.ssid_len || wdev->connected)
-     		err =3D rdev_disconnect(rdev, dev, reason);
-
-     	/*
-
-B. End the connection where the failed result is processed, as before
-   6.0:
-
-    --- a/net/wireless/sme.c
-    +++ b/net/wireless/sme.c
-    @@ -837,6 +837,9 @@ void __cfg80211_connect_result(struct net_device =
-*dev,
-     		wdev->connect_keys =3D NULL;
-     		wdev->u.client.ssid_len =3D 0;
-     		wdev->conn_owner_nlportid =3D 0;
-    +		/* its BSSes were released above: that connection is =
-over */
-    +		wdev->connected =3D false;
-    +		wdev->valid_links =3D 0;
-     		cfg80211_connect_result_release_bsses(wdev, cr);
-     		cfg80211_sme_free(wdev);
-     		return;
-
-C. In brcmfmac, when a join fails that way while connected, leave the
-   old link too and report the disconnection:
-
-    --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-    +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-    @@ -6834,11 +6834,29 @@ brcmf_notify_connect_status(struct brcmf_if =
-*ifp,
-     			brcmf_net_setcarrier(ifp, false);
-     		}
-     	} else if (brcmf_is_nonetwork(cfg, e)) {
-    -		if (brcmf_is_ibssmode(ifp->vif))
-    +		if (brcmf_is_ibssmode(ifp->vif)) {
-     			clear_bit(BRCMF_VIF_STATUS_CONNECTING,
-     				  &ifp->vif->sme_state);
-    -		else
-    +		} else {
-    +			/* a join that failed while we were connected */
-    +			bool was_connected =3D
-    +				test_bit(BRCMF_VIF_STATUS_CONNECTING,
-    +					 &ifp->vif->sme_state) &&
-    +				test_bit(BRCMF_VIF_STATUS_CONNECTED,
-    +					 &ifp->vif->sme_state);
-    +
-     			brcmf_bss_connect_done(cfg, ndev, e, false);
-    +			if (was_connected) {
-    +				/*
-    +				 * cfg80211 takes the failed result as =
-the end
-    +				 * of the connection: leave the old link =
-too,
-    +				 * and say so.
-    +				 */
-    +				brcmf_link_down(ifp->vif, 0, true);
-    +				brcmf_init_prof(ndev_to_prof(ndev));
-    +				brcmf_net_setcarrier(ifp, false);
-    +			}
-    +		}
-     	}
-
-     	return err;
-
-What each did on this hardware
-------------------------------
-
-Each was built into 6.18.33 and run on the same Pi, the same morning,
-with a script that asks for the move above 30 times, returns to NEAR
-in between, and takes the interface down and up when the station is
-still not connected after 75 s (120 s on the changed kernels). "Fault"
-counts the moves in which the firmware answered the join with SET_SSID
-status 3 while connected; times are from that event to
-CTRL-EVENT-CONNECTED.
-
-                    moves  fault  locked  back by itself
-    unchanged         25     16     16     0
-    A                 30     18      0    18  0.3 to 24 s, median 4 s
-    B                 30     19      0    19  9 to 79 s, median 17 s
-    C                 30     20      0    20  0.3 to 24 s, median 3 s
-    B and C           30     23      0    23  0.3 to 22 s, median 3 s
-
-- Unchanged: in each of the 16, ten connects were refused with
-  -EALREADY in the 75 s, and the firmware's LINK down for the old
-  access point came only when the interface was taken down. Down and
-  up restored the connection every time.
-- A: one connect refused each time; the disconnect that follows then
-  reaches brcmfmac, the firmware leaves the old link, and the next
-  connect goes through. 13 of 18 within 4.3 s.
-- B: no connect refused, but each further join fails the same way
-  (SET_SSID, status 3) for as long as the firmware holds the old link,
-  which it drops 6 to 10 s later (34 s three times); wpa_supplicant's
-  back-off after repeated failures adds the rest.
-- C, and B with C: the failed connect result is followed at once by
-  the disconnection, the firmware's LINK down comes within 20 ms,
-  and wpa_supplicant scans and reconnects: 16 of 20, and 20 of 23,
-  within 8.4 s.
-
-The other 49 moves (deauthenticated by the access point, an
-authentication timeout, or a move that worked) ended the same way on
-all five kernels, connected again within 36 s. No warning from the
-kernel in any run. A, B and C also build against wireless/main
-(08d0d57c8b4e, arm64 defconfig, W=3D1) without a warning; I have not
-run them there.
-
-So C alone is enough here and leaves cfg80211 as it is. A works but
-leaves cfg80211's own state wrong (connected, no SSID, no current BSS)
-until user space asks for a disconnect. B makes cfg80211 consistent
-but, alone, leaves the firmware out of step for seconds.
-
-Questions
----------
-
-- Is a full-MAC driver allowed to report a failed connect result
-  while it was connected, without a disconnection? If not, C (or a
-  better form of it) is the fix, and cfg80211 could warn, or defend
-  itself with B.
-- If it is allowed, should cfg80211 treat the old connection as over
-  and tell the driver so (B plus a disconnect), or pass a later
-  disconnect on (A)?
-- For brcmfmac: is it expected that the firmware answers a join to
-  another BSS of the same SSID with "no networks" this often while
-  associated? I cannot explain that part.
-
-I can send whichever of these as a proper patch, test other variants
-on this hardware, and provide the event logs of every run.
-
-Thanks,
-Dorian Garcia
+> ---
+>  MAINTAINERS | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 6e7b5f6beba4..3ee6e717bfc2 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -7209,8 +7209,9 @@ S:        Maintained
+>  F:     Documentation/process/cve.rst
+>
+>  CW1200 WLAN driver
+> -S:     Orphan
+> +M:     Arthur Heymans <arthur@aheymans.xyz>
+>  L:     linux-wireless@vger.kernel.org
+> +S:     Odd Fixes
+>  F:     Documentation/devicetree/bindings/net/wireless/xradio,xr819.yaml
+>  F:     drivers/net/wireless/st/
+>  F:     include/linux/platform_data/net-cw1200.h
+> --
+> 2.56.1
+>
