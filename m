@@ -1,70 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.59.206.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323396;
-	b=1NSH5W0L3MFV8HwF0nqYI0yJG/4+cXWzIBrtgJ3onU0vFzQKavrg/IxMfa1TH879cJ9l
-	 n3f+w90bdA5SLE1QHuePsjODZHkshGlroyX2Qj5QOSvISULNbXPWLVSfFjlX/xPPMtwVh
-	 /c2++1oUHgSevgt+87ZA0jEZpBBJxvDh1DRc2YCG152COvQt8Ahk4mxiAsPnTKtxgoMN3
-	 Xj8wr8ndoHXifAueheBOIhcmzKnauZ4N+vd7haGIVxMYOMMCnhbQfp1bCvf5JOeOj0cT1
-	 thhdtP8djqs4Zq73XehSlwenjxmZkwDcCZbJn605HEw/AvFT1OhAmflglczpkgXd/ZA==
+	t=1797324018;
+	b=FWUG0j99iQ8LAfGm4LGOw8r9y/eAfaauwgRWtF07Lp1t/pRtIyWZmcIGAr+UTzPl0EXY
+	 VHOuguRll294nebt00skVjypvL4YbG04/Un3vUUBOw6C8EDJ2mjE8ItAaMjO5/XfUa5XO
+	 sLGWiFb7Ac0JO1TvSyl63WnD3ENZyWuX6b2Vx8c5gB5ruLG785E6TiLWJj9GA9DLf50yQ
+	 b1zTg5YaqqgXM9bhASaSyfVnmvOd9ia/ItdfbeJ4YPRAUEX+OVB9bOGgoYBQgPKz4aIOs
+	 dyNBQhAITBzhbaWF8hBJUuKksCaRc6wsBE4UANgIwZWo4otkFX7OkQBXLeoKxzs99kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323396;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=8pnN+S5Uc+teaKySDg5GDxa7046DQmUr7cuhJyz2jXk=;
-	b=hFzL+lAtWqU9ssydh0xIF/jf7vl1oJS0LcX66M6EPFIzj8WGEeuoQF9tRI+5mwCQCHol
-	 1UTg5LQPbX2FqsXHGFWSi7izDnRuZXt/tDSluMscay/1uD3x+CLRnN+xNvkl/VLw1SmNn
-	 +izFBf7WDH7HaS51f6qRPQmIHimxh9H50Qs5ItuH3ag3RPMAdf68trgtY4orW3LJ3NNji
-	 jkPUXsknE1D6eAuaW3GDZSw5TqtqCyJxyvVUQal34RkYT86F7Cd1vGKssoPgIx0y85RGZ
-	 K8YCEcHvje9cpnrTSZVMf7NeyQ8ikXdARPGS5TU4uUkpyjVHSSv+7QviRGfFUtpyKlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324018;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=p7i8tRh34G8LX/HS0DDUSRtCf6rc+lSdO12bqoIam/A=;
+	b=HTUGXxqQ0vfDIbV3Wv7YCRRXDAlKlybqV4nVG7wej8urBjj33m6HHjTzSWTR116T2jrK
+	 Z6aMQP3WoihTZqpTMzeDBCBkml1W4MTdEXWN9qKF234kIbtKcsU3Sbr1mBcDQRiF9SbZJ
+	 dzlQFvEaMYHtc+J6mafrupmRM6/wntpGxWW65y6LvTksfCY7ahwhY8T+PGGnnLWJ4YlwF
+	 tajVFohCwQ4QD1s4TlKagbiEYFliLzu5q5imh+KoGUslUMFovv5zyimiTl4h8zpPFIFtc
+	 PYnSjBEHvhv3k84dSoQPcZqZNVAr2kNZ5d7ik68V25fRRuh3avJ1jEIZhJe7X+QfIeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b="GLRPsh/o";
-	arc=none smtp.remote-ip=194.59.206.189
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [194.59.206.189])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A4ZYwBpW;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VBcNS4Yk;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE1C5606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 08:29:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE1C5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76271606A31D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 08:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76271606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=GLRPsh/o
-Received: from relay02-mors.netcup.net (localhost [127.0.0.1])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbF4m4Zz4MCh;
-	Tue, 15 Dec 2026 09:29:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797323385;
-	bh=S8RdOGLu8v9YuAu25R5DArdv1yVn92GQG8+beP8GdqQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=GLRPsh/oQ68TdZ7PfhOp4W1UqE3bnTm3LeWxkLbcMp5M2VsDP6e9x6OFJiKO72Ig/
-	 HzuJRoBxmQ2FhMKbIhHUQJfFggJSn6VTBemmnoBsvAD+PBKIdcBIP8w2GjKiJII6nj
-	 YzPwCWNn9liLhb2t+A3OU+JCvwJO9hHnkTIO6Dkg+8TLfvLfacvz15BvXGjDR6PHfR
-	 O2YrerqaJ0AJat9mjJ7DfUwltm5d6LRzBQrrPf5a/bFhBXBv0rLfX4RkerB1JC/48l
-	 uf2sBLzhMb+qguSLw7zwfk4/Q125sguQvhPUSkzoRqfp+jGL8PixzxWixdLhKwWNni
-	 IFeTz4VCZ+wEA==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by relay02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbC2S0Dz7xGY;
-	Tue, 15 Dec 2026 09:29:43 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jpVbB2mn5z8sZd;
-	Tue, 15 Dec 2026 09:29:42 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 1785D5FB5B;
-	Tue, 15 Dec 2026 09:29:36 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <63c8e138-e6c7-424d-a0c0-da390586557f@leemhuis.info>
-Date: Tue, 15 Dec 2026 09:29:35 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A4ZYwBpW;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VBcNS4Yk
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3GvWE2933542
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 08:40:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	p7i8tRh34G8LX/HS0DDUSRtCf6rc+lSdO12bqoIam/A=; b=A4ZYwBpW/GMdfI3U
+	Q+inpWxB1w+qOAvmqYtMdDtRBsmU9im8vNg52L0Lo8hmIX3T4WfWdAqdhicoi79b
+	LuWqR2xrG4bObIqNKXNQx8gG3m9CLExsgrX5yMhrJxBkCmBIoCYpk9iyHhfWZsDE
+	8sGQoTZK9/qlHcooPSX++yHlSIz/BCcTH/jW9kwVvm1XsGpWTzDpzWobjClO5XI6
+	pG43TuIOUohOl4e9I23vMSEHrvx9ijuyfgO4Hg+2B9FEbfEJ8Ai8h5RqmTRnAb5K
+	Q0z3Ia8dDZj1eyxvyCheX2B6eRPlzz5YQJ4yH8OiMzi5ip72AVZTwUcwC38HRm+b
+	JTbbjQ==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd5154j-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 08:40:16 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b41e8c1ac0so666636a91.2
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 00:40:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797324015; x=1797928815; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p7i8tRh34G8LX/HS0DDUSRtCf6rc+lSdO12bqoIam/A=;
+        b=VBcNS4Yknl8qtQKEBfSaxymvtYLq7VwLsJKbT4lvp+ijX4lLepTkVQQOUJccrYMpQE
+         mBNqcxsFq8m8fzyb+jQ/DMI5ZX7zQh3nCWhAYo9vxFxeOT8bZyxxM8Omv+oXDi+QoYGN
+         HwhJBrciMMB89FiZ65XuejlFAv+BkSCb/niw8EzpkT9PdErPO4POyeS66mW8k6+AEand
+         N0couTlbsa9Fdp4QpQC19O+uCTRRH2NHY+fxNR7d6tcl5o+Dph0u3s28cbvaCxlso9ec
+         ZpwOvWAfMsR7sX32TTJuCaFl2h8WrNraoS8sr6H4v/A/4aQXXfSheXWY8ngI4Rd0XvP3
+         MLsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324015; x=1797928815;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p7i8tRh34G8LX/HS0DDUSRtCf6rc+lSdO12bqoIam/A=;
+        b=Myae00pa0m0jTQWa15i/pK17GBejzzZ/JLo5JUOb7gg5XJmwG5PNsrsdwkuaRuyj91
+         0VZAUeaj/aB6FO1HTG5eJK4ABrYT7lMseyv9zzLQine2F6qyO6+sVl80LHU3CNJ4CFss
+         qJZg1MhNKF/uDBSJizrlQePvbKOkHEAS03nhqZbz8HiM/VVu/4vsFU+K8w858++5OO2n
+         cVkmxIvAiZXWXqVasPmE/+52MuJMxDwSUmZNebnMzbH8JBSdbZ3lkmHPiMCgu5tFkFoY
+         gbotIiiGv7lgffKg7J/s3GR0uD34CNzEukC9CXObu2NIMG1pBD0LuR9grcRYUsaf0ELJ
+         XpcQ==
+X-Gm-Message-State: AB4q+uEG+pTdNCenNU0VCmWeBadI52x2sNFsCpJQLAdLFMDFN5gRaQ2H
+	YiTEN/eBnG62fhdAsb03RUEjOw74WBf4TMslptSeT4hpCPsoT9H9hbPY2D/T/C0caP2DWHSQgKA
+	tKhlX2TlXGsakIcpG6fmPT9xhkBuASDhOqs770sz1c30FbUWf8u4BmNvEPKXfVECzWPmsWUxBo6
+	5Kwg==
+X-Gm-Gg: AZFdTZczinNUeDggm1Hd80pQXGInxnk9I5LYuWKlGYk1tjubHZk81EkO8NK2TpLpP2a
+	CwxjUC1SQAnWqujvn9NaJPuoO8/X03k2n2lTN34voqBL89zotmiulHG5OkHbzUCmL/cAVtuB1VX
+	sHbzqKeTMrDMyUjtYKxDmTLzWqG0AQnfO4VUF0a0R8yzOHMASKrD9H28VngIHeEK9uNVtmgUM2X
+	EN3icCJUdRtb+WwAyugKqbOMN3aUzmAzWSPcmj+ukmdj//LDT7UBhL3UzKGgJk1aKhIzpWc5wEH
+	Jro/OTUv7FiumFFqBEq/O+ZHykwee7gkH2/k6o1beTWP2rustsJBNVv2VYMAimOKZ7+0M2iYLcb
+	uwXfpPsRQjb+26GmSmA2FiDawwT0ifdogbKQe84HKw1g7f2Scm16tP74TckaA4uI0ROs/CXoE5o
+	vf3aIUj33JyiKtUuCftJTOD1vEL+shkt3l
+X-Received: by 2002:a17:90b:2cc3:b0:3b7:e55d:a1a5 with SMTP id 98e67ed59e1d1-3b8e9ff452emr7761474a91.29.1797324015294;
+        Tue, 15 Dec 2026 00:40:15 -0800 (PST)
+X-Received: by 2002:a17:90b:2cc3:b0:3b7:e55d:a1a5 with SMTP id 98e67ed59e1d1-3b8e9ff452emr7761456a91.29.1797324014805;
+        Tue, 15 Dec 2026 00:40:14 -0800 (PST)
+Received: from [10.152.202.164] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm2635172a91.2.2026.12.15.00.40.13
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 00:40:14 -0800 (PST)
+Message-ID: <2cca6be5-9584-47e5-a938-22dcc2443424@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 14:10:11 +0530
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,158 +116,56 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] wifi: mt76: mt7925: 20 MHz rate power limits set to
- 0 at probe since "add regulatory wiphy self manager support"
-To: Will Hampson <hampsonw@gmail.com>, linux-wireless@vger.kernel.org,
- Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>,
- Sean Wang <sean.wang@mediatek.com>, regressions@lists.linux.dev
-References: 
- <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: 
- <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH ath-next] wifi: ath12k: Avoid unnecessary reference of hw
+ object from ath12k radio object
+To: Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+        ath12k@lists.infradead.org
+Cc: linux-wireless@vger.kernel.org
+References: <20261212023521.570304-1-karthikeyan.periyasamy@oss.qualcomm.com>
+Content-Language: en-US
+From: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
+In-Reply-To: <20261212023521.570304-1-karthikeyan.periyasamy@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179732337651.2753826.2732374903914010508@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 1785D5FB5B
-X-NC-CID: dhdq4TVgF9AkyfRLqqlXi98HzxcRvH6L+d8IHFSeswatk3B/NFw=
+X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b20fcf0 cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=6tD5pRgg3ilNykwOf-UA:9 a=QEXdDO2ut3YA:10 a=zZCYzV9kfG8A:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfXxuKVjMOcFxGT
+ ynFTStI6HvmR47rn0AL59HVS//56YpNEX7Npef4BUYboO/4dyFlTxE0MoIpqJWRfGtPqqZ7lXHa
+ QLYc1Y6Gq7jfWNeFEvdDmZGSlydEh2sOGGGtLUIpa/t0zJ4KspgvR245pb4W5q2SzC6/k/LSKQ3
+ pb5Dz6eeRYHgMr6rlViinTTQzIie+6YcZLwLJrs4/Iid8+1sp/HMZqjbpMFjiFmtTAOaWrGUza5
+ 8Ae3GaioZ9ZYoo8amOY4ed+R/UViB4Hs3aW91qPGFKgUFPZaWM1uI20vt+siIaiTWu3yR7R9hxh
+ WVB7/8My9jI7D4Isg61hnFEVQFWdBOlRccaXUviNu13QJHjSVItZUXZlvK+HFNnNMQTBoXwHv0w
+ +qQJTG7ycAWVfxHEhNGf6pm/nHSYE4f3apAHDBRaivSiAF2um3H3OeTg1Y59immh8dz8yuBL2K8
+ KP7kTynzxlBj91KQE/g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfX8DkxtDZxW3Tj
+ XGw2FnRtFAjZ6HOaMQR8Mw2MShsBfkCm80/pyEE/n2nWuE6f0h5yjU0fDtXHbeQta3YuIuPnV1o
+ SkN/5q5ruhvRQPOr/P2bu78IIjJFiAw=
+X-Proofpoint-ORIG-GUID: ABXFWDRZBAQBH6PCqbWkDfzCidMZxQpV
+X-Proofpoint-GUID: ABXFWDRZBAQBH6PCqbWkDfzCidMZxQpV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150034
 
-On 12/11/26 22:13, Will Hampson wrote:
-> 
-> I used an AI coding assistant (Claude Code) for much of this work.
 
-I really need to sit down and improve the documentation to make sure
-they do a better job, as one important detail is missing from your
-report (unless I missed it):
 
-Is mainline (7.4-rc7 or later atm) still affected? At this point of the
-cycle it might be even wise to check linux-next.
+On 12-12-2026 08:05, Karthikeyan Periyasamy wrote:
+> Currently, the ieee80211_hw object (hw) is accessed through the ath12k
+> radio object (ar). Avoid this unnecessary access, as hw is already
+> available in this function.
+> 
+> Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+> 
+> Signed-off-by: Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>
 
-And yes, claude maybe have looked for fixes and found none, but these
-things are sometimes (accidentally or deliberately) fixed in other
-layers and thus easy to miss for humans and AI.
-
-BTW: Charlie-cy Wu, the culprit afaics is a commit of yours.
-
-Ciao, Thorsten
-
-> It
-> drove the bisect, wrote the test-only debugfs hook and the test fix,
-> read the traces, and drafted this report. Consider this a proof of
-> human: there is a real person behind this report, and it is not casually
-> auto-generated AI slop. The bisect and root-cause work took about 11
-> hours of active work with me in the loop, over two days and many reboots
-> of my laptop. I ran every test on my own hardware and checked the
-> results. I've been living with this bug since August, and I've tried to
-> keep this report to verified facts so it doesn't waste anyone's time.
-> I'm happy to answer questions or test patches.
-> 
-> Since Linux 7.3, Wi-Fi on my MT7925 is very slow. Pings to the access
-> point average 300 ms to 1.7 s, and tx retries and failures are very
-> high. On 7.2.x the same setup averages 8 ms. I bisected the regression
-> to:
-> 
->   e9f3f1cc133f ("wifi: mt76: mt7925: add regulatory wiphy self manager support")
-> 
-> Its parent, 9ddb7487aa7, is fast. Loading mt7925_common with
-> disable_clc=1 works around the problem. I found no fix in
-> v7.3.6..v7.4-rc6.
-> 
-> Setup
-> - Framework Laptop 13 (AMD Ryzen AI 300), MT7925 PCIe, ASIC revision 79250000
-> - Firmware: WM build 20261016233029; patch
-> mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
-> - chip_cap = 0x132 (REGD_EN and 11D_EN set)
-> - Country "US" is set from user space, so regd_user = 1
-> - AP on 5 GHz channel 48, 80 MHz
-> 
-> Symptom
-> In the slow state, debugfs txpower_sku (units of 0.5 dBm) shows 0 for
-> every 20 MHz rate:
-> 
->   OFDM  : 0 0 0 0 0 0 0 0
->   HT20  : 0 0 0 0 0 0 0 0
->   VHT20 : 0 0 0 0 0 0 0 0 0 0 38 38
->   HE242 : 0 0 0 0 0 0 0 0 0 0 0 0
->   VHT80 : 28 ...   HE996 : 28 ...
-> 
-> In the normal state, those rows are 36 (VHT20/HE242 MCS8-9: 35).
-> 
-> Cause
-> With MT7925_REGD_SUPPORTED, the country is first applied during
-> wiphy_regulatory_register():
-> 
->   mt7925_regd_notifier("US")
->     -> mt7925_regd_update()
->       -> mt7925_mcu_regd_update()
->         -> set_clc, set_channel_domain, mt7925_set_tx_sar_pwr()
->       -> regulatory_set_wiphy_regd(US)    (asynchronous; reg_work
-> applies it later)
-> 
-> When the power limits are built, cfg80211 has not yet applied any
-> regdomain to this self-managed wiphy. So every channel still has
-> max_reg_power = 0. I logged this just before the US apply:
-> 
->   wifi-test: band 0 ch 1   max_reg_power=0 max_power=30
->   wifi-test: band 1 ch 48  max_reg_power=0 max_power=30
->   wifi-test: band 3 ch 149 max_reg_power=0 max_power=30
-> 
-> mt76_connac_get_ch_power() then returns min(2 * 0, 127) = 0.
-> mt7925_mcu_rate_txpower_band() sends a limit of 0 for every rate on
-> every channel.
-> 
-> The firmware seems to keep the lowest limit it has received. A later
-> rate-power update with real values does not raise the table. Only a new
-> CLC download resets it.
-> 
-> Before e9f3f1cc133, the notifier ran after cfg80211 had applied the US
-> database to the channels, so the same messages carried real limits.
-> 
-> Reproduction in one boot
-> All tests used the v7.3.6 mt76 driver built out of tree. I used a
-> test-only debugfs hook that calls the driver functions directly. All
-> steps ran in one boot, with the driver loaded once:
-> 
->   step                                     20 MHz rows   ping avg (50 pings)
->   after probe (stock order)                0             1772 ms
->   mt7925_mcu_set_clc(US,0) + rate power    36            9.5 ms
->   all channels max_reg_power=0 + rate power  0           271 ms
->   all channels max_reg_power=22 + rate power 0           322 ms  (stays 0)
->   mt7925_mcu_set_clc(US,0) + rate power    36            9.2 ms
-> 
-> Tested fix
-> In the notifier path (wiphy_regulatory_register holds RTNL), I applied
-> the regdomain to the wiphy synchronously before the firmware update, in
-> mt7925_regd_update():
-> 
->   wiphy_lock(wiphy);
->   ret = regulatory_set_wiphy_regd_sync(wiphy, regd);
->   wiphy_unlock(wiphy);
->   mt7925_mcu_regd_update(dev, alpha2, ENVIRON_ANY);
-> 
-> With that change, max_reg_power is 22 on every channel when the limits
-> are built. The 20 MHz rows are 36 from the start. 300 pings averaged 8.2
-> ms with 0% loss and 0 tx failures. No warnings in dmesg.
-> 
-> This was a test change, not a finished patch. It only covers the
-> notifier path. The other callers of mt7925_regd_update()
-> (mt7925_regd_init during probe, and mt7925_regd_change from scan work)
-> do not hold RTNL. A proper fix may belong elsewhere. For example,
-> mt7925_mcu_rate_txpower_band() could skip the max_reg_power clamp while
-> the regdomain is not yet applied.
-> 
-> Separately, mt7925_regd_update() hardcodes max_eirp = 22 dBm and 6 dBi
-> antenna gain for every rule. The firmware rule data may carry the real
-> values.
-> 
-> I can test patches on this hardware.
-> 
-> Thanks,
-> Will Hampson
-> 
-> #regzbot introduced: e9f3f1cc133f
+Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
 
