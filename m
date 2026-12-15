@@ -1,96 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367969;
-	b=mMRFG27YCaD4+IuVN5k6RYjgyDwDkurA3AEp6IGceR1hEjhyGKV+J4qF3+7aAtL+pHaS
-	 uppWpfgmmdsECXQriRzemfj/rF19XPjllrmi2GQhn3nnspuSgSno/LUKh2wAg7TBK7WeX
-	 Qzv59kGLAoCnaXiU/iUre0tZhInuRj+WO4VTLK2I+Q1m3ohyqKQ2htkMPu7R0SkZzpbIp
-	 BL8LpWdvNqfz8DRXJtU5MUY3T2dynNrsooownkArvjRaakGwyUKbPsIF8iHUtMu8LDATJ
-	 e/j9FMa0YUOVCT4XMmlvEFnmLGPLcumMJ04KnLsvoWJtivdOT1J8rrjB+pIiMl5YI3Q==
+	t=1797367984;
+	b=VkTgrse1uDpW9edwdcfmWHAtbx3SkW5l2PV+H9590W9BoTYVJaFRWKKx/iV5CkzwTzu6
+	 VzlHaFo9h9U4WAlhWL3v55u1PyzImr98mZMlM9WOyt9UN8heZaaEWOHOYAIWhNQdp4YCV
+	 P4steEdWYffpKvy7mqKPvPnGVg04hvBpTAP0Pgmx8lclfnXPj0rNkZ5Bmb3nCNfVCvGaX
+	 AF6ZEKSr6csQebQxwOJqP6uTfxlKc/BLIp6X1ng45JtpTj5wEHhukBV5NlSvleLqP4+CB
+	 XXGFk8P6CIAj3Pp+1rpsSyMPYI5O8mGqljDTAG1L73tzeO/ABW/8iOmssAJ39pPCZog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367969;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=PSMmSm2vsHEi7nY/uP0whBCl3ERx2eu+ozPJMPn0TQ0=;
-	b=lBB3tbiJms1JWfOdUer4NFx07CBUkV69PVU3SDiwBoA4AEYOJ5bqNy8laKqHxYTl7FbV
-	 XoFFDPH95d+6Aqy/yQb7rVhM4zgFaHIuyBoQIGszjjy023dVUV+xFDn6u1J300b8V6/bQ
-	 DRdyuv77dFk7kh4Ia/N7JjEr3CSGZ1yjLRT5d0NIDEvJiUX2dTCyGGwfErVGd6H9IrpQv
-	 /M8/VZxfPjvg1IDs7OviH4GYzI8QVkF+4HlKT3FPx7SSQCqNcrODoueqQBAxWDU0VMTvr
-	 87/wUa9IGHoKDMa3H9K23h8P55PZFPS6QX9kU1maaKyf2uY1QXbqbG6y1XaEQSP+adQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367984;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 List-Unsubscribe:From:To:Cc:Subject:Message-ID:
+	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=b1KdBWw577VtDjoWW3WQimCt7gQuO38WXw+BwE4/pVU=;
+	b=35RjamzeQGzD7xY7oWwRSnvSfgm+LriTlvlFKv64Kh4t6JsliTNYcARgmxMCeFBbnjCx
+	 Ll18X6JHhRIJydKUSgP711hZJECMzhQD81jlQgpL2k0isWrqU33+JXE8OsnzLwCeVTA6N
+	 NR18ResOGfVGThhSdac6m7/lQOL1A8yKENm7/r1EpsRnQxA8V5ciaZJzR55hicrKY6es7
+	 65Ql7WwCbxT+zuBflfiaat2ZIpSO3YKmqh2lVmpm9UWilJgvVdLgYFtQxSxffhxxPuq5G
+	 dPqwOwT1AfYjc/FLz5QFDi3XY05WRAPGX0CUwwmJHGvM5kXUJQCxiep68SfZBLXK8Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwK0Algh;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dmarc=pass header.from=agentmail.to;
+	spf=pass smtp.mailfrom=mail.agentmail.to;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=1f4zUkj6;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=SXA1yrLo;
+	arc=none smtp.remote-ip=24.110.104.197
+Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FF2A606A31D
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 20:52:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FF2A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A75606A31D
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 20:53:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26A75606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FwK0Algh
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so698835a91.0
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 12:52:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797367969; x=1797972769; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PSMmSm2vsHEi7nY/uP0whBCl3ERx2eu+ozPJMPn0TQ0=;
-        b=FwK0AlghpQjCzjkmSJ31RJnQ3dnKDXR1rpAyN1m45Oncpm1NqZ7Tuz8Zc6aZdIangM
-         9801aNnOeAFm3IMAxnlJV87J2IYTlXS9yQnYgiQOrY5EtJv6iKFkkCFwfs9TMmpVeu5k
-         MA6wOq7oPbVS5iHsxoHNOnf15h5XszzGVHtlTLVoT7OZpaWjyLrOj8KDzxYqodMw2aRl
-         6fH1b9kybT6Rr1sYD7V6GNKEC9EEMhxP0SO6PXzCCG+GETpjpSytnaR68f/3N4JtD2PV
-         +W5BdB6Xn1zexqTKd3EiCjlVCndezVQaF5fY8ffQNpbhxAZ/3Op45lYTxO0dzbEusq6d
-         e0Jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797367969; x=1797972769;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PSMmSm2vsHEi7nY/uP0whBCl3ERx2eu+ozPJMPn0TQ0=;
-        b=aGVpIdGmLFufs9GTr0tB0ngiGRKtON5nn8lDz1lVKWSNz6P5q19t1Pa0Vk2JbXXY7c
-         dLYU+W38L3c6Lzwf9pvprqThkUsrel9X1t8pATMcrS4at1Gsi0re6khqoLmA8aR7dPiN
-         BaRdhJHDMyWfmsy9oSq3kK0F6vl0j0BJzRAA5CQroRn7DY0bsMltQt9A6sticFGM0hkm
-         2O+BNWPUjE+S93+kHJ+MlLbTQGW4c6CGTBtT36gVSw6gZ6f553h8/MlH3xR34zqWCrMZ
-         y2eXnpkJey16EWubF5SjZRMHvenMFfmCeMK+2mG55iNNxaV28+SlwPhYY+4q5kUHXkj2
-         J1GQ==
-X-Forwarded-Encrypted: i=1; AL+hErFL73naXle1AWiCIZj8FnzH+A5jxQlknT/cSik6xTra1TLkJoRaY6w2dHfHz67z4LLIzWUBLJgKyCgKhHvEyw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfvL57zKktqZ+j1iGq1B0zkAOHASPNP6IZnrCcY5KFCCPX6ha7
-	hI0Fxl0KMwFjn4z8kTqgFnlGGoEyxrUMIlnZ7LtCDxZmZyZWy2nUemRS
-X-Gm-Gg: AZFdTZed10bBUWjwaYn2C1onJWuC498icyGh0YjGZ66ouvTtiPVeKuO4O1e2CjfdN3x
-	JNoj82VGAHgaq0qBl9ZhU9ng5YZg3/frlR+p4CHrQisXd7tcs0XLvQsCARnETxqDy5y2s1LAQ/q
-	4MTOJq/NLoklwWpCyTjcr02ctJjofe7Gq2bjNzC84MmPQ5O4bZq7Mms7H2puGnqnoVHMYI8R/ie
-	EVSfrhh4ra93Ux4noiudU0FpbjoDiZBOs+YtYI1RKR+F+oB1pecqK3ERT4lfd/utihPCU5H1wfu
-	BzAfQaYTCdemFOpHA1lkKc1uD0miZ4SejpbF4QHw7h53cJLPIRoUvXeqhIHunsf3PtNjfnwc+KB
-	cojEeItOBiCnpt9lllCOWCj5NNdnbpebcxh8J8jegTLshvATdwmugxeQkitfpCFf7759/DAJpq4
-	PdlnJ34i6tCBl9VcQ1o1qza4GHu6fFyqrj2r/+USFGI16qbu+bbZNALZ569EeUbDjtjDwAHjLCh
-	nvmYVQlQ4BTBT372AVy2icSkqNzxIV6M8wrT+OfoUNK4krbBhSXPOV1WIHpv2j9i9kScj7nj9V5
-	gOFAHXVjc+Owm3bHSEBx1oxwUoug0lfuPz9iHykcMauAusuBo/8FlHoRLFd3CWPyOwex
-X-Received: by 2002:a17:90a:1681:b0:3b9:47d2:d160 with SMTP id 98e67ed59e1d1-3b947d2d1famr359054a91.9.1797367968690;
-        Tue, 15 Dec 2026 12:52:48 -0800 (PST)
-Received: from penguine-hp-laptop15 ([157.15.88.33])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba5881sm5938262a91.10.2026.12.15.12.52.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:52:48 -0800 (PST)
-From: Swapnil Shinde <shindeswapnil028@gmail.com>
-To: snakepilot10@gmail.com
-Cc: linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	lovekeshsolanki00@gmail.com,
-	pkshih@realtek.com
-Subject: Re: [BUG] rtw88_8723de: Wi-Fi and Bluetooth fail after warm reboot
-Date: Wed, 16 Dec 2026 02:22:32 +0530
-Message-ID: <20261215205232.25377-1-shindeswapnil028@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CA+fxq6gUYJf4L2r5ENQAp-g9TUvQ=2XSj5w985nqdwSxC2Z1gQ@gmail.com>
-References: <CA+fxq6gUYJf4L2r5ENQAp-g9TUvQ=2XSj5w985nqdwSxC2Z1gQ@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=1f4zUkj6;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=SXA1yrLo
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797367983;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=UWrrB4OZZr7ByvTdo9+0QjZumWYZtJmnn+wk+wNvkUE=;
+	b=1f4zUkj6k/ojF4VsMEkVoggELG7R8yeX16xiDGodScixfqC0x6baiaH2oznTrviq
+	prcmBJngdPJ7Xrr5dr2chrbpWdg2fUJrJBIL1/L17StxPXflnm6RvgZTn2YbTaDTM0m
+	nuLAD9uuNYwi6jDdOXJp4Q+z9aM4EOtEoyIRfc49oJGHI1Fgp+IjCpt0B1WcD9VmOp0
+	PjN0ZL2LcnSlU+ugBcTu+N1BIf/LoXYODOp3/LqjXHJEZUmm8cotpK1lDwUoHOb8s7I
+	HBkhzclaEEbvOAa1rTGmFj8eVkcCjDkmkwkw/soWGgpEpJ+ORGvwwwuogjGw6pBXcad
+	Vl8Asa6Uqg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797367983;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=UWrrB4OZZr7ByvTdo9+0QjZumWYZtJmnn+wk+wNvkUE=;
+	b=SXA1yrLo7GmUbLiMzQflgccRAeEkaNbojdShWqEtFZNdeTfsvnUVICr8Y1xzp8ek
+	YPkFMqYyBdsQ2WmK9MsiF8iuuLm2qHbbg+vRsL2PyU5bsWQ7oSLTB2gxrs7cqYun3Gz
+	7APL2csZimhb4XfmEbVo4oit/rE++aq3cJVXmWu8=
+In-Reply-To:
+ <179735752312.127981.16480722051831389855.rtw88-s9082c-v3-08@linux.dev>
+References:
+ <010001a274282a10-299ff039-876c-4382-8313-fdde871aae71-000000@email.amazonses.com>
+ <010001a2742916de-74cf6202-c7d3-4a63-bf61-32ce2d132f11-000000@email.amazonses.com>
+ <179735752312.127981.16480722051831389855.rtw88-s9082c-v3-08@linux.dev>
+From: Alex Novak <neur-alx@agentmail.to>
+To: luka.gejak@linux.dev
+Cc: pkshih@realtek.com, linux-wireless@vger.kernel.org, 
+	rtl8821cerfe2@gmail.com, christianshewitt@gmail.com
+Subject: Re: [PATCH rtw-next v3 08/11] wifi: rtw88: sdio: add chip hooks,
+ central register scrambling, and TX retry fixes
+Message-ID: <010001a27b7aec04-831bfcb7-3068-4588-8c40-f06f61543436-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 20:53:03 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,27 +77,27 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
+X-SES-Outgoing: 2026.12.15-24.110.104.197
 
-Hi Snake and Lovekesh,
+Hi Luka,
 
-Solved & Fixed.
+Thanks for the review.
 
-I've already worked on this issue and tested my fix on both Omarchy and Fedora.
-
-I've submitted v6 upstream and am currently waiting for review and a potential merge.
-
-Warm-reboot fix (btusb):
-https://github.com/sudo-WearTherinG/linux-rtl8723de-driver-patch
-
-Wi-Fi/Bluetooth coexistence fix (rtw88):
-https://github.com/sudo-WearTherinG/rtw88-8723de-coex-fix
-
-Upstream v6 submission:
-https://lkml.iu.edu/2612.1/15501.html
-
-Feel free to give them a try!
-And tell me if it doesn't work on Debian, I haven't tested it there yet and will add support if needed.
-
-Regards,
-Swapnil
+In v4:
+- rtw_sdio_8723bs_wait_tx_oqt() now returns -ETIMEDOUT instead of -EBUSY
+  on OQT timeout, and rtw_sdio_tx_handler() treats -ETIMEDOUT by
+  breaking out of the outer queue loop immediately (with delayed retry),
+  since OQT is shared globally across all TX queues. Transient -EBUSY
+  and -ENOMEM keep trying the remaining queues for per-queue page
+  shortages. The comment above rtw_sdio_tx_handler() is updated
+  accordingly.
+- REG_IQK_RES_TX (0x0e94), REG_IQK_RES_RX (0x0ea4), and REG_IQK_RES_RY
+  (0x0eac) are added as unscrambled in rtw_sdio_s9082c_needs_bitrev()
+  (leaving REG_IQK_RES_TY 0x0e9c bit-reversed), matching the hardware
+  verification results below.
+- In 10/11, rtw8189e_sdio_use_cmd52() now also covers the H2C mailbox
+  range REG_HMEBOX0..REG_HMEBOX3_EX + 3 (0x01d0..0x01ff) on
+  mac_bus_addr alongside RTW8189E_SDIO_LOCAL_BASE, fw_bus_addr, and
+  off < RTW8189E_SDIO_IOREG_DIRECT_MAX.
