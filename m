@@ -1,101 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.182
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797370788;
-	b=KTdjZrnIRfewjs/gJU67YDInKjjnWrqwCoi5+5z5F3/7rX85XPkjccAO1by0e9Wwsdtk
-	 G0X6I+HuPLkY9VFH51TVGtmDS/ny91P8YzWE54DkjPX2oxp1TMK/YBTjyDLFzXKzbHgNd
-	 KocMDa0YqgpqUbxwkFyqjY+wk9nXY6+r1Ziyx5LOueIMyd1GjeDEEWU70ogaKFPZzLPJk
-	 fOG7DPzCjCtfce2E+xmENeiCK+4mHh4VO2CKgTazF3J1O7Mv6rztSs6S+g51yae2gcxPP
-	 rwH9tIPJlBxRw8kLKr6vuL8+EXJHz48ggVkxcIFNBJM8zpZoms86AAYkdIvL9vIsEZQ==
+	t=1797372870;
+	b=eSBvmpTahMBmDY8qs0eaj5/xDTm43wtn7VKn3Id1X6v2hgGVH+cIksdcNGqzUdR/fX9p
+	 3xlZZkmDh0kViGJn08a+9riyQ9EAYf4qNxUNvMq7ZxTJ0pOuI3wfnJzoD/39AIAFzj3Kf
+	 1SbeCG3WtTR/x2YgElXNblElRdykPD3YdMGuCqbrRqj7LCBz5RNRvmIG1i5dAH67AOKXp
+	 WdwSLNee2qA2iBmczCH8KImvb8LktaVizB0bJnlUq99Bn1t8T1U9KDVUd/vW+t865ruw2
+	 JS00z5CQIBUSdDddC/LNJm7Fz+4HSON3eySRFnIu4Be0ImaMldfRmkfjlJMlT5Fk/Ew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372870;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5iDSDwODl2M5VcPWpwYpM3fnfw7tkJ2ZH5oJYIPUD/k=;
-	b=YhHlYubAQoAdzkDMM121rxhQnuvKYv/7G/iutWKMfy8N8OgVe5X3iJObyD3YsqWw+G+T
-	 NNoTz4r98cCwxcKbOoW4/vnm9n02f022LkBSvvgiRcO99lHhtnvAfegyOKvR6XZosYrQ6
-	 9iz4fjP/dSDkc6A6udca6hU4s5eVmPAKNqBFbXsqnY/xpkw1vSNosAp5riNLxCQ+0PcHs
-	 J7uLndHUpqpa/3UvLweyNlkZdgBvEfEWKDdYoUzIRUY0YVFg2ZX+RhAT8TlHvOI3OVsD5
-	 4ykeSrFfBpvqYQ0nz9orPvmJ8u1Qz65SBhh/BTy9ffN5FIAWHTMbNKuJ5hh/yFQEzag==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:From:
+	 MIME-Version:In-Reply-To:References:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=yL7i4Xb7xTj3SuBeif5yXvx37MNKDMJtZ4Bttq/DYF8=;
+	b=GSY+bwY1x2o/fOcMI3Ds3SAldZOHx5JIzIDCg2Ji9ANzqV3U8hq3IKAAiwzwo6VkQ9BZ
+	 tsFLIRmUyhiYZ6lMOCZT9os/o/bZUJsfcTYokSymPguorU0rf0D9xquiCZn5clearIbKJ
+	 sXrp1OLtqAWKPC8W/ghlLRfSpFOJtX29DG7PrG14zM8FV1BZZ8I0kBOX8C+MAQS81CIp1
+	 b1suS6z/6+GPh3tVq14S2tEDTain8Xcgu5iIicCqEBVFpJrEPJ4toMwNA7H7lmrWprpnZ
+	 D9F7tIeShAj+V+m0k7yuzygbaFN/gZPFE5P3FSIO3NGPG7s30nmsF5ba/5AG7P8I+UQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="S/4GpJpz";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.182
-Received: from mail-oi1-f182.google.com (mail-oi1-f182.google.com [209.85.167.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcNerIJn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.41
+Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B53606A321
-	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 21:39:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B53606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF1D606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 22:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FF1D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S/4GpJpz
-Received: by mail-oi1-f182.google.com with SMTP id 5614622812f47-53dda625f63so790766b6e.1
-        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 13:39:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797370787; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hcNerIJn
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-9906034086cso361713241.1
+        for <linux-wireless@vger.kernel.org>; Tue, 15 Dec 2026 14:14:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797372869; cv=none;
         d=google.com; s=arc-20260327;
-        b=Kmjr7BmcvXUqkYC7++HJfaNlmAisK3CNa7XnV84cUujG5VPz0ZhhVQoejYRIMP5Yn+
-         j276kdXVOjOxeBrSKDMU0NbF7q3w+HkiV7xAJvE/heEf4ljE+HgAxfw1f5xLJBfxI3HI
-         cvCkDfz/FFTxeG5tXdu3ECjgbZb2UXyF+jYTjJsJQpI15ulRmbMocdKCDdKonzl49KZj
-         bbC8Ms9SEYtyayLSn+NFm+2goAFPXGVPoUM8oYFiBzf/U6dCMtzHtcj1ulaiqXwBVjMw
-         DbCbKMMP3uUC5Tr8DJRnDW1Tie5q/rZ0i8JhnRzzzavkTLdW4kco1bsKPqRTLadVWOJU
-         ++ZA==
+        b=jjCqz9EC19by5K+E10f8ytCw/NMbIE6IeXICLJSVdsHfKhs8OxNaloMQjy8TK8OyM9
+         qcMi3q6hluXMRzWWYtlJrZ4ZdQUq+gGiW7vOWcPjW/4MFdMjtaV/IfCytCkeA+/j9p+8
+         2SURsxotHehJmSc+x8l0DaSvW2mTe9G3fE8w0rPfCwNjmCOj4WuRFFMZ90gyEpW1Zvcz
+         zE6SN7qQZR6HDeDbid2lskoUgmgwgb4BunHyftI/94hGr/8IHtYfaKCofyAVf8uWyZZY
+         J/1K0cvobTNw4GbMrgsYg5flK0KPtTTyPzNeGOu575LVUHwuNGDdzPcLRIU/qAEmWl23
+         bK1w==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5iDSDwODl2M5VcPWpwYpM3fnfw7tkJ2ZH5oJYIPUD/k=;
-        fh=KIyyyZxorty7mdeoH8XMFnGZ22YuVmG14vOGOuKAVbU=;
-        b=bZTFHF3OH0ndVlnCNjiuUeGvLQ35VWko1YeyIxqMWGTxjYxExs6d+TdL+29RuiR2XP
-         Kr2HLR4iQUmA9ROovoKeqrvISvSSGyQlBRGOe/+aaSkfmTH14FSGt0vQPwtLHw4uw+UN
-         SdtrliJYhhcojcmPJQLy2JpoiNOWOao3HzTg9LJrYizCQ0/iqXhPuNAYlMlzg9MUpqpg
-         4MMkRuXDlGGZFOEs7jhJ2x/5hPUH4NW2dlOFQEjWu/mf9/8QGVY1qVPWIArV/EeFvljp
-         rqltWqMOiOVWszy+FXzhhlS4y46yJ4ftvkwF7YRurOOM0iaXRlr8/mtYVfY17dADnq3R
-         Fk/w==;
+        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
+         :from:dkim-signature;
+        bh=yL7i4Xb7xTj3SuBeif5yXvx37MNKDMJtZ4Bttq/DYF8=;
+        fh=X8PZfbygJR5HhHJPery17gh4xFpOLDqXrTxOdF2kuCU=;
+        b=du/3yrnkF03odr+Ca2nwmjwDvMseduoloDuwirUi+JI/J2lV6Poy/eiE1EAcZzG5Xn
+         Ud7Epbpi1Onp8oDl0vf4sMYsV1FHkdI3urvTmGURHGMLdT48Ce7Z3rTfqpmVr6Z+S0XY
+         kx8/sYAQfEH9IalbYQ5lpRXLAlZ2gzg8rMCcshljX635oNzRd/p5t+7rxlVzpZ1RzZ8Y
+         PnqaowSS9FgM1IlDIFRYKT1MWD9DMebd0VQzwyU17LLi5idioyCiWM7q+Di1SK6Wj0Z7
+         haDi/OiFPYBfJUqcewf6dF8BqNw1z64A7AVb9GgJnpFwjv9XwLtjWicD9GJ15VG7dUJ4
+         fC7Q==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797370787; x=1797975587; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5iDSDwODl2M5VcPWpwYpM3fnfw7tkJ2ZH5oJYIPUD/k=;
-        b=S/4GpJpz6D1TaIsr+s/HF3V5bZcxRNJ6BKNXeWn0we+d/MjwyS/i7875ataonREN9W
-         ibs+3sWb174F4JXwQhgZIbrfO4lOmZSFyIkWJdsfcnAAwp0fmZAH3WIeeOKMJJ95SjnV
-         /XrxjRXeSex4HILb4XY8ycKKEBJJGVNnAWW1EKew1uxPOkGth2m01exYYKZf+zOwvoKQ
-         +psr2mGT8uj0kCvna+QX3/ddG4QKETgufthiNwT/FB2b85lEtzMAiAmMOtgV1J93/Q9X
-         Ed7G3vjZkBbODsCP5bb1dTMUBNbF8x631hjL43de6v+w2HGHeoiVb031LanQHFX0YrLI
-         qbVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797370787; x=1797975587;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797372869; x=1797977669; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5iDSDwODl2M5VcPWpwYpM3fnfw7tkJ2ZH5oJYIPUD/k=;
-        b=W+/+PAkrGf6RPIka4+zXOYQXPeoVSG/YVDEz31ExJE96M/eMgHRpAys5eU2oc4ZddW
-         9TyFjuq0/Y+pcmDgyG9nb9vOvOKwo17WNj+X6l+XU2ZnQnQsrhhF0QuoUfjTQzxqzOTU
-         VgGHAJVZVuqY2NDHh3a+uqCf9g9sBUoNT/Z7gDe8p/gYtRV+qYdLOaEBEzCr5I/zHBbw
-         Lze0S9tGP5O04143V2XCcpTrgHw4QYhSX/7qWJWRnk24M7JSErjubUtnd8LF03UO8zW5
-         m0HS83Cg2SHkIjq1V1TtxM7MoKAyKQKx/wWyID816jRSBCkO46PUONe4pR4MlOhXg2dY
-         OMVA==
-X-Forwarded-Encrypted: i=1; AL+hErE+nDfEK6wJwkG+iR+pTm9Hy21LPnaMteTd7E1xNCui0oOYH2xsm3gbmy5DiegrNU9HYM5Cw24o80MS52xKZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVqNs3ZN3Ac9pTBZxLZ5g/PM8Pg0yjAt/ncN7O/O6JWiqV7pLM
-	354wtsgzOT3i+gcLBewFy6+MU82CviYFt6K2FeLJL7WBkH/jDWAFeo541jBamVzNFNNkecQh9A4
-	68YfWT+QTBtUoY0lrJ9O4TEv5NgEHYn8=
-X-Gm-Gg: AZFdTZfFfqMdPd9l7gzydOT8uaFau1F3tKcVPi9bJ2I2guY1E2vlAGwSokg/Td/D5rk
-	W6Kf4aRkoQbhE+P0xEf4jqY/1A5ItlfzX59KMM85+sbCbMR8JRXXTwR7SDCF5MxHD6qnL5IJJ7w
-	89N2ddnU3RbsxLNGqUO8royO3Ga7UjwXQqOy0N2ThGpsrx8tThTdZAzmgWFEZ8y+jppw/aK0EYj
-	m8PQU2WJTTyMrw8wy+8G/v7S5LLTY56uWC6oRqIjw7bSd2e+bSv3L+j6f4aMT4LYo7HLdgJTm0p
-	HPBrPE4902lWj7y7A+aNqRCFfFZyaWNd3Bt0ZTYhd/l8qPd5Q+QFsB9kNYzMmqOiVfxHMq1X72o
-	J5McaekcIeUd7tqyV/0GaLRutkfnAyfSU+Us5mgCQrYnzFotxT28BhQFp5XDTWiZDN3B4WWPrYT
-	0p0uThfB/VCyEuEHo1xdjQduVATdBulQr+vN1w6es=
-X-Received: by 2002:a05:6808:319b:b0:53a:ff9f:4d84 with SMTP id
- 5614622812f47-5824232d982mr128612b6e.2.1797370786986; Tue, 15 Dec 2026
- 13:39:46 -0800 (PST)
+        bh=yL7i4Xb7xTj3SuBeif5yXvx37MNKDMJtZ4Bttq/DYF8=;
+        b=hcNerIJnsCqlHccIiOmQfkyIwJ/RmdCEQKYnm3Phdta6hlm43KKBgj02BWnaWPSewK
+         HlHLzjq5L2fMwVJqwI+BZG1AodC13EmBeB2VsIgYPiOzkz0XDDc1Co5hwgLnlhdywqpR
+         CDsHWliK1sSsK8KfLx3tpKXdNt3TYb8rELSXqGHuO25FKzBMpxxFr2z9LtS+wQlhTFtK
+         sx8qe7iwRi+mWwPOR87x+rh8/Up+ACUC1DhqQBk2c5VQ1PM+318eWPkRLXWzs2OfZ2jx
+         7WFvTY8UEw9oZtNp521/3eyKwzL+0EthjXXmP5ohM1JV7T9jgCBs7C2bK3WJnYQ9e23s
+         RtZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797372869; x=1797977669;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yL7i4Xb7xTj3SuBeif5yXvx37MNKDMJtZ4Bttq/DYF8=;
+        b=zHXCXOKlkc/fFLMH71SNZiTe6CQdW4rZjsmUKrOadSVYC+iSjE+jGE109yGbrjhadR
+         wBcw2qgf6UHtTXdeDTr96oYpQemTHmT4J99AonPYieyu/lTY/1rNY1IbQicvrDVUyhK2
+         TdQqqBXSkdOD+CxlZVa8qq/irYLOW4u8pwBw4biJsmeFDodGMytWteJZy0udoAxrKibu
+         rDMy6Bcu3qpbWBgFuTpn1y7HQnTOEuV/coLkYvyuenTMXdq8tY5p73U7tpLfYF6sghpj
+         7vjgLA/YxWt80HYNvdYvdXYfOUuouKn4bau+1OE9cFN459C801NzrJmnT7NJJOypfuOM
+         oZkA==
+X-Gm-Message-State: AB4q+uHmaSf+CJSCBkilYemUFHwgzIYtEaQZobDY5MQwIq4KtYbNdhAu
+	KQpc6PmnqxvUWUsMJrJAvPqbFcxrRfAt05S4UaoDKXw6+iArjdXXOC3IV82B3nW43Hbqreabu+h
+	kMm3jA09AkRfsuQ/zmgMEJLlpd4WOzb8=
+X-Gm-Gg: AZFdTZeXsQSVQVC+V2YJRM3bJujiwTnAKwUtbHK9S5s19WphXXRRJoe1zs/2wYxD0Zw
+	bi7JE4XvVICADyTrjEYoygenozaACij+ZdwPkttZ4O1LT2hEcv0nlrxzDY80sz2p+4BjaxydNgk
+	r+ff/RmxhybV+mReT7b6VZ9wDwLhw3LgCbTynwit19g2Fryte36na9oFPs0CLBAa4g9UQ5ByZEB
+	rSL20NS5Zke+WXqA+izN12L0v2SQiHNNqExA8VVPdbWXzz7NMY1m+OIm0TxKhyzChbAacI29iD1
+	ZJ3LkAV6RBjIloCza3545hnLS8qZlwlknZR3IZzL5fHgudsK757WMvqQS8z0DKx30iQxIIuXeWE
+	n7rgxxrZ33j8MrU0OwLhj70P0KJGJUD6sQj4qWcmQEQoRRMRq4sqorUvBERPYFSRcM0T0CCIOSH
+	/4z4bvajXB+GAIh3aRo09Y2ww+bVvKu/RnEHEs1YO+5GwwGBfmYQ==
+X-Received: by 2002:a05:6102:3f16:b0:7cc:1ace:fd06 with SMTP id
+ ada2fe7eead31-7dbd2593a58mr137653137.20.1797372869338; Tue, 15 Dec 2026
+ 14:14:29 -0800 (PST)
+Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 15 Dec 2026 14:14:27 -0800
+Received: from 95886125678 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 15 Dec 2026 14:11:04 -0800
+From: Will Hampson <hampsonw@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -105,56 +108,60 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAD_8ym9gtjYJPPBRtm=birBj3CWipgY=k5=YwSqEMfaETkibYA@mail.gmail.com>
- <CA+bbHrV63Kk_67NsJK3JHte_6-k83wyBayu2c02dJ7kZZsvn8Q@mail.gmail.com>
- <CAD_8ym-wHH9nbkoRkGXJzc2i9=Vvp1Cy+kh+tYHG4gjwwUwk3g@mail.gmail.com>
- <20261209181516.18605-1-lucid_duck@justthetip.ca> <CA+bbHrWBrG0_8=piP4By=BR5_U+awxqokTVrHDGb=AayQYqRiQ@mail.gmail.com>
- <20261215211606.19033-1-lucid_duck@justthetip.ca>
-In-Reply-To: <20261215211606.19033-1-lucid_duck@justthetip.ca>
-From: =?UTF-8?B?w5NzY2FyIEFsZm9uc28gRMOtYXo=?= <oscar.alfonso.diaz@gmail.com>
-Date: Tue, 15 Dec 2026 22:39:35 +0100
-X-Gm-Features: Aa3M54qdpgOQr6oUxpiyuy-qjr9-qbqXMN5HeQjIOIGGA7OKDZO_bG9jWYKqU18
-Message-ID: <CA+bbHrWZoAHK9Fy6vVNHD+GnmDsiRRa3iouJQNsAz=2sQUtDvw@mail.gmail.com>
-Subject: Re: [PATCH v4] wifi: mac80211: fix monitor mode frame capture for
- real chanctx drivers
-To: Devin Wittmayer <lucid_duck@justthetip.ca>
-Cc: synicalkid@gmail.com, Felix Fietkau <nbd@nbd.name>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Johannes Berg <johannes@sipsolutions.net>, 
-	linux-wireless@vger.kernel.org, fjhhz1997@gmail.com, 
-	brite.airgeddon@gmail.com
+In-Reply-To: <63c8e138-e6c7-424d-a0c0-da390586557f@leemhuis.info>
+References: <CAN=pWWT-XZaXEHeFx0dRVyKx1DOq+OGiQrxCxL=LgHXoQ2MLOw@mail.gmail.com>
+ <63c8e138-e6c7-424d-a0c0-da390586557f@leemhuis.info>
+Date: Tue, 15 Dec 2026 14:14:27 -0800
+X-Gm-Features: Aa3M54oCXpsukAapbIDuDgY_FQKipoWId16r8Rscggms3f9esww2YgLoORw4luM
+Message-ID: <CAN=pWWQFSgDhVR7=vzTW+S_z3ogV5qkMg1YwTnvbkU+aX7OPOA@mail.gmail.com>
+Subject: Re: [REGRESSION] wifi: mt76: mt7925: 20 MHz rate power limits set to
+ 0 at probe since "add regulatory wiphy self manager support"
+To: Thorsten Leemhuis <regressions@leemhuis.info>
+Cc: linux-wireless@vger.kernel.org, Charlie-cy Wu <Charlie-cy.Wu@mediatek.com>, 
+	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>, 
+	Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	regressions@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Devin,
+On 12/15/26 09:29, Thorsten Leemhuis wrote:
+> Is mainline (7.4-rc7 or later atm) still affected? At this point of the
+> cycle it might be even wise to check linux-next.
 
-I've prepared a Kali VM for testing and I'm ready to build a separate kerne=
-l.
+I reproduced the regression on linux-next (next-20261215). I haven't
+tested mainline v7.4-rc7 separately.
 
-Could you provide the exact Git repository, branch and commit you used
-for your 7.4-rc2 tests with Felix's mt76 tree?
+I built the next-20261215 snapshot without patches (it runs as
+7.4.0-rc7-next-20261215-wifitest; the suffix is only my local version
+string) and tested it at home, on the same AP as in my report (5 GHz
+channel 48, 80 MHz, signal -57 to -68 dBm). In one boot I reloaded the
+stock mt7925 driver four times, alternating disable_clc=0 and
+disable_clc=1. Each time I pinged the AP 300 times over Wi-Fi:
 
-I'd prefer to reproduce your environment as closely as possible.
+  disable_clc  20 MHz limits  ping loss  ping avg  tx failed
+  0            0              97%        80 s      1987
+  1            36             0%         6.8 ms    0
+  0            0              3%         8.3 s     1379
+  1            36             0%         9.4 ms    0
+
+With disable_clc=0, txpower_sku matched my report exactly: 0 for all
+OFDM, HT20, VHT20 and HE242 rates except the last two VHT20 entries
+(38), and 28 for all VHT80 and HE996 rates. With disable_clc=1, the
+20 MHz limits were 36 for OFDM, HT20 and MCS0-7 of VHT20 and HE242,
+and 35 for MCS8-9 of VHT20 and HE242, as on 7.3.6.
+
+Earlier today I also booted this kernel at my office, on a different
+AP (channel 149, signal -55 dBm). The same 20 MHz limits were 0 right
+after a fresh boot, but pings to 1.1.1.1 stayed at about 12 ms. So the
+zeroed table appears in both places, but the slowdown does not.
+
+Between v7.4-rc6 and v7.4-rc7 there are no changes to mt7925/regd.c,
+mt7925/mcu.c, mt7925/init.c, mt76_connac_mcu.c or net/wireless/reg.c.
+linux-next changes wiphy_regulatory_register() and
+regulatory_set_wiphy_regd() in net/wireless/reg.c. But mt7925/regd.c
+is unchanged, and mt7925_regd_update() still sends the rate power
+limits before it calls regulatory_set_wiphy_regd().
+
+I can test patches on this hardware.
 
 Thanks,
---
-=C3=93scar
-
-OpenPGP Key: DA9C60E9 ||
-https://pgp.mit.edu/pks/lookup?op=3Dget&search=3D0x79B17260DA9C60E9
-4F74 B302 354D 817D DE38 0A43 79B1 7260 DA9C 60E9
---
-
-El mar, 15 dic 2026 a las 22:16, Devin Wittmayer
-(<lucid_duck@justthetip.ca>) escribi=C3=B3:
->
-> On Tue, 15 Dec 2026, =C3=93scar Alfonso D=C3=ADaz wrote:
-> > I'm not sure whether your request was specifically addressed to Glitch
-> > or to both of us. However, since my original reproduction involves an
-> > AP VIF rather than a managed VIF, I think it would also be worth
-> > verifying whether these patches address my specific scenario.
->
-> Both of you, apologies for not being clearer. Your AP setup is the case
-> I'd most like to see, so if you get a chance to try either series on it,
-> I'd love to hear how it goes. Thanks for sticking with this one.
->
-> Devin
+Will Hampson
