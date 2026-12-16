@@ -1,78 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403045;
-	b=IVLE0FvkSsS+JmCx4LH1DhAzb+wXrM8GTe+VSOSNx4CQoLTEwX6lVYtDiX7I1LmUdGzt
-	 2zy4F319+35ksH5eSht/RyBFJuNbaTHqmfFIiFiOVqJJ+CdD6oyLXCt0hUMNv8mV8l3Rq
-	 3GlO74/WTd+TnzobjqhGnCXZXlyRKZ1SXOpFG4PKUpKHTXYQR7HAGV4vFHKFn6I5C1GsT
-	 mfrnJXgYTH201Q6VqjXB7wKRY41y6dalCE/f2EztohG5MdoVoRvvv8cHi9xs46hGjpexV
-	 w8MkVmqKOqr+tLNCbjCHXpNgfAC9y0T184PCo7tnO6jM7jmzrWw9tZoFelAP/dDPcTQ==
+	t=1797404932;
+	b=bjP66EsGBZ3bmUPcSGTU9tykXqv64KONJjUm+7nl+mxQ8EXBlYKW4ffG1+YxbhnpNIOg
+	 KYCByej9YT+a1bHFHy2ZlLzor2dAduWdEkvFOSIs/HdHDHKOh4kn/rpd4H9AAXnNzVzHE
+	 yN97kp/UHbrHh3lz15zUumEIh0z0XyzI2cp5TKfeYypRBvFxyHRwzIHSSmZobUZS4GS9i
+	 R0fVrzMSWFTPV1vgZMrxEyE0kcd9m+77ObNJ9JW7biZvX6balg+1jVv1cFw/W4EbnUi6g
+	 CX6dr+UoMlrIinbk6KvGgE7AB7WWhzrqG/59UkV8/SHTUUhHRsv4o82LISswBzT+UOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403045;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-MTK;
-	bh=iLY/jMuGvG1Kj1CXVbMcMOmba/43KVeJGtOSy/0XGDE=;
-	b=TEoLKvVkS+agDSYl4HM3A4McXAR60JNMC6ml7VUerewZuYOG+rk6BGDGewi445o2gq34
-	 PRCB1FubQJzCpWPQhIGIgtVaxm1Kn0URoMNT4FW9g4qbB5E6yLHnnOQIYD27K0FFwkWRJ
-	 u7+9+cuxtUNCogAmj+ZWBc0c1nDPzf2Lz+CEuPW5fr99rDYpqUz7k8a+zY7X/Y8Vyoi/w
-	 kjqBfHT0eRc+r+J418lBV9pc4ehaJEERzRNOaSKTFvhITaBvjbuVF1rfMzUJzVVZttsId
-	 Ez9kwyNZMFNkcvPSKDe3+voKdNx3bghVWRbrfsiQRE6f0D3Fa8gH9ZTBIxivKJDXIwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797404932;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=zoaddTZDFtrVwNkvGqSYL0rvY9/N/fYY3w81GEtdrX0=;
+	b=ummNJXzdZcLjWv/GEFFQ1Bzzl+fEaDjl4844hA6T0DOblzxx8R2WiMKloZ+l8kC3CDoA
+	 GQOxaAjQvdF2h8owqFeTWdlcMhQZX/eoExXX1WuPIijyTklyWpe2rxEf6XlrlErtZWgQk
+	 HlsWeqHMKjHC0i4LzAXN8Y2M3jM1P5chrRs+Bq2n+bOJzJjkE32ghISrLIG+ZXj4nhD6O
+	 jw2JeZGvIZgIZ/y746iaDyQMjbqrG1SUbzxk1pGZu6GfMqw2WuiuTvXMO7WJdhv2fQZyY
+	 n0wvQXTefy+6EMoydOnPBiF0k37E8gUIDanJrDC+NrUU5K8ZQkb5KL3bsiVXB8cCc5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=jhvWikIp;
-	arc=none smtp.remote-ip=210.61.82.184
-Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TYXCk6o7;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8525606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 06:37:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8525606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D276B606A31D;
+	Wed, 16 Dec 2026 07:08:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D276B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=jhvWikIp
-X-UUID: 20a0083ef91b11f1a7aecdb2598be72c-20261216
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=iLY/jMuGvG1Kj1CXVbMcMOmba/43KVeJGtOSy/0XGDE=;
-	b=jhvWikIpvrUNQKlL0745JcKDx4/AgHFUvfIYRQNwYb33cgCb9+YGU/Q81/jWwHoPcO2DWpVu4CZeXeczrjINcIZ0RY6ZKb4hY861Hf9gyXX4kU94bgm0JNkUrD4l0Pp9mlKhy8owarOn/nBX10NiPxgX5cylB++7Arga5OckJlg=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:73bbe892-6edd-4034-bdde-f2ebe556b231,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:acc363d4-0044-43bb-a2c6-bc47c0fbb17f,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
-	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 20a0083ef91b11f1a7aecdb2598be72c-20261216
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
-	(envelope-from <jb.tsai@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 673855655; Wed, 16 Dec 2026 14:37:13 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 14:37:11 +0800
-Received: from mtksitap99.mediatek.inc (10.233.130.16) by
- mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 14:37:11 +0800
-From: JB Tsai <jb.tsai@mediatek.com>
-To: <nbd@nbd.name>, <lorenzo@kernel.org>
-CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
-	<Sean.Wang@mediatek.com>, <jared.huang@mediatek.com>, <jb.tsai@mediatek.com>
-Subject: [PATCH 2/2] wifi: mt76: mt7925: fix ANT_SAR command layout
-Date: Wed, 16 Dec 2026 14:36:33 +0800
-Message-ID: <20261216063633.1084132-2-jb.tsai@mediatek.com>
-X-Mailer: git-send-email 2.45.2
-In-Reply-To: <20261216063633.1084132-1-jb.tsai@mediatek.com>
-References: <20261216063633.1084132-1-jb.tsai@mediatek.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TYXCk6o7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zo
+	addTZDFtrVwNkvGqSYL0rvY9/N/fYY3w81GEtdrX0=; b=TYXCk6o7/fcDzMNfR6
+	kGkFyyikjR8u2leOyA9e/F/NbgGoTpC1sLoygJQThlYlo7BAhGaM/OKq6Pb+4ekP
+	byDq+xKXM7lj9Gddcta2OHsYddES3X1eksKIEOAPH83FZEpD0ue2j9qitqDIktFj
+	xXx2/Jd29JKg2SRgJe5kEDbdY=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3vy_pOCJrqeOpLQ--.4067S2;
+	Wed, 16 Dec 2026 15:08:26 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
+	Dan Callaghan <dan.callaghan@morsemicro.com>,
+	Johannes Berg <johannes@sipsolutions.net>
+Cc: Arien Judge <arien.judge@morsemicro.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] wifi: mm81x: fix multicast filter count truncation and allocation overflow
+Date: Wed, 16 Dec 2026 15:08:24 +0800
+Message-ID: <20261216070824.401610-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
+References: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,36 +66,112 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+X-CM-TRANSID:PSgvCgD3vy_pOCJrqeOpLQ--.4067S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCr43KF4xKF1xurW8Cr17ZFb_yoWrAF1UpF
+	42k34Utrs7Jr48JwsxGa1akr1Fqa1DAFyagFWxK3sY9Fn0qrsxCanrWrWYqa97Xrs7X34U
+	XryjgFnxAFsIq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeD73UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qur+2siOOtS0wAA3t
 
-From: Jared Huang <jared.huang@mediatek.com>
+mm81x_mac_ops_prepare_multicast() stores netdev_hw_addr_list_count()
+and the computed allocation length in u16 variables before checking
+addr_count > MCAST_FILTER_COUNT_MAX:
 
-The firmware gained a fourth control dword in the ANT_SAR command,
-moving the per-antenna limit table from payload offset 12 to 16.
-mt7925_ant_sar_tlv still describes the old layout, so the firmware
-reads the table four bytes early and the last four 6 GHz groups of
-each antenna pick up the next antenna's entries.
+1. With 16383 entries, len wraps to 0; kzalloc(0) returns ZERO_SIZE_PTR
+   and writing filter->count = 0 faults.
+2. With 65536 entries, u16 addr_count truncates to 0, passing the bounds
+   check after allocating only sizeof(*filter) while the subsequent
+   netdev_hw_addr_list_for_each() writes all list entries out of bounds.
+3. MCAST_FILTER_COUNT_MAX evaluates to 256 while struct
+   mm81x_mcast_filter.count is a u8, allowing count to wrap to 0 at 256.
 
-Signed-off-by: Jared Huang <jared.huang@mediatek.com>
+Keep addr_count as unsigned int, cap MCAST_FILTER_COUNT_MAX at U8_MAX,
+clamp out-of-range counts to 0 before allocating with struct_size(), and
+populate addr_list only when addr_count is non-zero.
+
+Compile-tested only on x86_64 with CONFIG_MM81X=m.
+
+Fixes: b1906cea00b0 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7925/mcu.h | 3 +++
- 1 file changed, 3 insertions(+)
+v2 -> v3:
+- Store addr_count as unsigned int instead of signed int and drop the
+  unnecessary addr_count < 0 check (Lachlan Hodges).
+- Drop the redundant filter->count = 0 assignment after kzalloc()
+  (Lachlan Hodges).
+- Merge the overflow and normal kzalloc() paths into a single allocation
+  and only iterate mc_list when addr_count > 0 (Lachlan Hodges).
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-index eaf5389c3528..c3af6f024a3d 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-@@ -584,6 +584,9 @@ struct mt7925_ant_sar_tlv {
- 	u8 rsv2;
- 	u8 limit_type;
- 	u8 alpha2[4];
-+	/* FW DWORD_3: must stay to keep sar_limit at payload offset 16 */
-+	u8 lg_mode_en;
-+	u8 pad1[3];
- 	s8 sar_limit[MT76_SAR_ANT_NUM][MT76_SAR_BAND_GRP_NUM];
- 	u8 rsv3[2];
- } __packed;
+v1 -> v2:
+- Reorder local variable declarations in mm81x_mac_ops_prepare_multicast()
+  in reverse xmas tree order (Lachlan Hodges).
+- Trim commit message testing note as requested (Lachlan Hodges).
+
+v2: https://lore.kernel.org/r/20261214044023.209167-1-zihengw03@163.com
+v1: https://lore.kernel.org/r/20261130103245.1383760-1-zihengw03@163.com
+ drivers/net/wireless/morsemicro/mm81x/mac.c | 26 ++++++++++++---------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
+index cd0bb4d21..859f3c942 100644
+--- a/drivers/net/wireless/morsemicro/mm81x/mac.c
++++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
+@@ -10,6 +10,8 @@
+ #include <net/ieee80211_radiotap.h>
+ #include <asm/div64.h>
+ #include <linux/kernel.h>
++#include <linux/limits.h>
++#include <linux/overflow.h>
+ #include "hif.h"
+ #include "mac.h"
+ #include "bus.h"
+@@ -21,7 +23,7 @@
+  * the command does not exceed page/MTU size. This will be far greater than
+  * the number of filters supported by the firmware.
+  */
+-#define MCAST_FILTER_COUNT_MAX (1024 / sizeof(filter->addr_list[0]))
++#define MCAST_FILTER_COUNT_MAX min_t(unsigned int, 1024 / sizeof(__le32), U8_MAX)
+ 
+ /* Calculate average RSSI for Rx status */
+ #define CALC_AVG_RSSI(_avg, _sample) ((((_avg) * 9 + (_sample)) / 10))
+@@ -1612,23 +1614,25 @@ static void mm81x_mac_ops_bss_info_changed(struct ieee80211_hw *hw,
+ static u64 mm81x_mac_ops_prepare_multicast(struct ieee80211_hw *hw,
+ 					   struct netdev_hw_addr_list *mc_list)
+ {
+-	struct mm81x *mors = hw->priv;
++	unsigned int addr_count = netdev_hw_addr_list_count(mc_list);
+ 	struct mm81x_mcast_filter *filter;
++	struct mm81x *mors = hw->priv;
+ 	struct netdev_hw_addr *addr;
+-	u16 addr_count = netdev_hw_addr_list_count(mc_list);
+-	u16 len = sizeof(*filter) + addr_count * sizeof(filter->addr_list[0]);
++	size_t len;
+ 
++	if (addr_count > MCAST_FILTER_COUNT_MAX) {
++		dev_warn(mors->dev,
++			 "Multicast filtering disabled - too many groups (%u) > %u",
++			 addr_count, MCAST_FILTER_COUNT_MAX);
++		addr_count = 0;
++	}
++
++	len = struct_size(filter, addr_list, addr_count);
+ 	filter = kzalloc(len, GFP_ATOMIC);
+ 	if (!filter)
+ 		return 0;
+ 
+-	if (addr_count > MCAST_FILTER_COUNT_MAX) {
+-		dev_warn(
+-			mors->dev,
+-			"Multicast filtering disabled - too many groups (%d) > %u",
+-			addr_count, (u16)MCAST_FILTER_COUNT_MAX);
+-		filter->count = 0;
+-	} else {
++	if (addr_count) {
+ 		netdev_hw_addr_list_for_each(addr, mc_list) {
+ 			dev_dbg(mors->dev, "mcast whitelist (%d): %pM",
+ 				filter->count, addr->addr);
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-2.45.2
+2.43.0
 
