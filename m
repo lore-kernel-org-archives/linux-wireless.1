@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797410392;
-	b=o+7wGd+dkv8PlidfrKuy+gLri9i09fYFFvlW60cr2e1l0/il24/5gH3sXF2nTxUFvDqn
-	 psCxdSkSmLtU4bHgR7muuNNFZTQGFh2TPUmOp919gfkeW5FzrbB2fV1wj4IJyPDfafW+B
-	 eGqsS2qUFpS9KxDilbDOm0pHKs2OBSxPTYgc3W62cyJxF6GIf2VOpLEKPIGZThaQFOul+
-	 OK3VBUh4yMhPTMa1gNA2IG6+/+VzC5QPemuGv++4VRfvpwVYdrgLdHKrBxH3pxTSyMt6Q
-	 8tbMIoM44e7tUYF1Sck2zlqvmsF2g3csW8tVKI1jtcQsOFs2iOEzhX2GyfFUYYbEmtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410392;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FZ2NtNYnEOhTmiDKes7dMIr0cxmdXMCU3/Z3Ly3TDO4=;
-	b=pXAptM6fcdCRY+JOOdMy++iAD++Ccf21laesNfDkl7PRnOcRw84jT5sQHzsT6B/RGzvn
-	 udGBH3UCuzUWhAWcQiFBxB91O+JUkVxED3FXJzYj4ODJqKV6F4Vd0Lx5ewOOO6vrkVWKX
-	 u3UwzSSbykNKGWRxoMqy+NDeocTGw20ZRH8ID4PIrIg0q5sBBxYDeP66PnTlwffXJvQF9
-	 RjB9l6xEyuTc6LDzR9r84mdYO6beFT90jDf5mtn6BiYUjvB9NEIuuKJHUgtxSvCBGcfFc
-	 mpFx1SdtdsNtLABztlI6Iimkyt/mxd2dP8uMP9MzkHCWYU4Cv/8RRFQGh2S7y2cOpwA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EskJ85Us;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797411569;
+	b=5a0vN5LQAdRuEVaZSOgok3OG/1HZoJlA9Pjk169CIYpYIv6ltUsMhphK1S4iXFc/IwpN
+	 kyOqSQ7zMWr7GdqqWsXyJABucM5SkmO27qnOzRVSZhQ/SHIFdPzglzHVU737B2pqKp15p
+	 d8+NmvkMRuSH5qyQ6SOajABeyXU1bTjU4fUrYFGJe0Mu3M67Bsog77XtPHMmc1cjshwek
+	 DzNx7nLY7mRrmiKkgNU0MQ4UlWhgQh0GMpvLeafWFi2xWgXoPopLhEEQrWQVGrFpLcDEK
+	 mIS6Eny4Q5DKsPwKc1jB59ZxrKYTwsdELQb4Mb4JSL3StYieTQROFxsZtCEfeJ/HMPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411569;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=AmXARmeoYlMOPFsg9D7zm0yqpSiurAbD8FYyDiGZJDA=;
+	b=Z4iQP5ODvfcErrhH8qQ0zphcDR2tBt6wo8K6YC0w+K/DSK4QZnafunpMUH0vl+BpIoJ5
+	 fx/7b2pJxT7kM6maVC5jjd61LwaiWwaRULH5z/DL28FVuOYfjSuSTMhRzp/scZc22psUT
+	 HMW8G6bh2Rfx35VXMgv9zWDCe8n3lOOUJKWtd5BSj/fZVq7ZWAxf2O5JfXXC6AzCrAK9i
+	 sYJkxFKM3Tode3v/j3kgVUsWB/5FN6103N7fIC2kAFg+a/RswKwSs9tP9TkYI9ld6MIqR
+	 4D89UyqDco8c9Y+hdlPXZoNx7XhjvPXt4SkNDUtLVwIsXq4PlnqmWAzdG5ruo8GzaWg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Xr8WvR;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACBB606A326;
-	Wed, 16 Dec 2026 08:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE6DD606A31F;
+	Wed, 16 Dec 2026 08:59:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EskJ85Us
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797410391;
-	b=AbNhHCt9MjzUIopztcOutbmiIg9huyEupvLHd5Z3KF5wMW/sO/Xd6ZgQaL2YTTwW913m
-	 6IIVKih6zbKdsue9GpyM3CmdKgZClsdBZtz/EmRiMXxeJRX9K4FzbfsuagZnYwt+zCsKK
-	 hVf/1rsPnd4eF7AdGFmmcoJDWUPD/4JF+TR5GzlcoaWK61zMFxcy0w6GMHchMdxwti9He
-	 ffelszAP2anKXfmpXGv5y7L1aMCck3byKg+6F8LKSsnEp3U/BkrwfFoCnx6By4TDu/tEV
-	 2eG0ohCQU1CXvUgPAp8BXkhlWjmItECLWlmBDuyHTcFiW0UJpS6FHnEacTS8Yie9KgQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797410391;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FZ2NtNYnEOhTmiDKes7dMIr0cxmdXMCU3/Z3Ly3TDO4=;
-	b=exi+3LCx8lvwf7zQ0MKQ52R2MzO6kSU9cFdjwLODYiKM2UwENioEFRl/Az/H/GKScmop
-	 Uwf1OStvJw6LGI79m6q/7XUMfFc42hIoE8HiMoI/U3bWiTGj3hhy9CQ+4YM5rFl0cd0ld
-	 WPQv4wArGdv9SNfzj9pvLSPBAGtLOE0YPgtf6UuJVRKVOVYStBYId8anjOtdd39Iz8Ruj
-	 uazYljV0+H9bmizmP7YjkXpFucV3qzgSqNf8IWmCCKfXvQEIIRJjySOw2hgX9sZFmLX3e
-	 /+KFZo7TWcefCQNPk5VwBiBu3KgVkPdxYgix35wY1Z3Gprhxi11A98rguwH8gB9CtjQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5415C1F00936;
-	Wed, 16 Dec 2026 08:39:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h+Xr8WvR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10141F00936;
+	Wed, 16 Dec 2026 08:59:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410391;
-	bh=FZ2NtNYnEOhTmiDKes7dMIr0cxmdXMCU3/Z3Ly3TDO4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EskJ85UsN30z6/bqCzkhzOywkqGK04hEfViVeDmxw20NGRIHr/INgQ+V7LFB5aqSr
-	 VQPXFfdLl3IAp+UZOM2so4Dr1sTHiXDkxjHiuo2xGbSkxEa+LLUkmA0IjufUx6bZ5H
-	 PjaOzxkUEMJcThm216vOn3DVEOGJeBxFNJC7h9ku8t5w8dJ2WIzMzHYvoam1DKVK87
-	 Z5gBx4yZT1v6Z53CqNBBe1Qh98ksl00ndDKIpgmO3j+0rDkJt9jwZckSm8KCzdSeNf
-	 M0K6VBRBrDBtbAoAw3WJHw/Be+frpw+utNN9kLrQrWyCHPV4pnR6RTsbTV1wd5LSPc
-	 PuUZicnjpVDHg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C30825457B;
-	Wed, 16 Dec 2026 08:39:50 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 15:39:49 +0700
-Subject: [PATCH wireless] wifi: mwifiex: Fix skb leak for intra-BSS A-MSDU
- subframes in AP mode
+	s=k20260515; t=1797411568;
+	bh=AmXARmeoYlMOPFsg9D7zm0yqpSiurAbD8FYyDiGZJDA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=h+Xr8WvRBcAdxS+KbimjswfrRUI/6E79xEok97avUl4cp89+NciMcSDhNwP3Plwq/
+	 jip5HTIC22oMIYSh/YGYpFgXtVHYXh+ZxC94BBEnj6r0WkY65hmG905uj7FB3jvZb6
+	 u1/x4Pz+SA8jX9ApI7ZpwHblQqNPJ8OHjdUREIFgsnjqE8FcX790AKwM8wwYPR+QXw
+	 dIBSG4QkOSZ3b0DFprAp22PXJzgUvmgumaXx0ioCpUPa5Rs49Jno/vBTb/f10lgrNc
+	 bRLrgbNpHiwQ9gsoxZi28mZklY65kXCAAFzZaVRA+NIES+kvUG6Cxk1eZZs9shn5QX
+	 y2dhLHNJXEfLQ==
+Date: Wed, 16 Dec 2026 09:59:18 +0100
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org, jjohnson@kernel.org, edumazet@kernel.org, 
+	linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, ath12k@lists.infradead.org, 
+	andersson@kernel.org, christopher.lew@oss.qualcomm.com, deepak.singh@oss.qualcomm.com, 
+	raj.bhagat@oss.qualcomm.com, juha-matti.tilli@iki.fi, jeff.hugo@oss.qualcomm.com, 
+	daizhuang.bai@oss.qualcomm.com, jeff.johnson@oss.qualcomm.com
+Subject: Re: [PATCH net-next v6 1/4] net: qrtr: Allow the host QRTR to assign
+ a unique node id
+Message-ID: <q5gas4iq4sr6s7poprng7iidfsm7c6jofbfwhng5cm2prq4gvb@rbim3t7hfhxg>
+References: <20261114-qrtr-multi-ep-v6-1-2eb9885659e2@oss.qualcomm.com>
+ <179478985187.3136.15328141866524028119@kernel.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,97 +64,55 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-kbug-l3409-v1-1-eb268a11c2a8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFROImsC/yWMwQ6CMBAFf4W8s03ahTTBXzEeWrrAIkHTFTUh/
- DtVj5PJzAblLKw4Vxsyv0TlvhRwpwrdGJaBjaTCIEvekfPmFtfBzHVjW0Otr0OTbAoUUYJH5l4
- +v9kFb8k8syquf6NrnLh7fl/Y9wOYhxUweAAAAA==
-X-Change-ID: 20261216-kbug-l3409-2963a4d0da2b
-To: Brian Norris <briannorris@chromium.org>
-Cc: Francesco Dolcini <francesco@dolcini.it>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Amitkumar Karwar <akarwar@marvell.com>, Cathy Luo <cluo@marvell.com>, 
- Kalle Valo <kvalo@kernel.org>, Xinming Hu <huxm@marvell.com>, 
- linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410389; l=2606;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=8cFhgLjouL5aZyCLVOFf5yLFenc000TDMJw8iVPnstU=;
- b=R0HCDMxvYyV1vTd+IKJwAGmgpoenQWdFZhLXrWLzEUQoNIePENd6/7yRdH/eiI3R1TTiCAhDP
- PRGohGCh/k0DC6dpi533qs8RMacUROG4AK/WZK+gmUfbSSbAGV0mSEv
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179478985187.3136.15328141866524028119@kernel.org>
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+On Mon, Nov 16, 2026 at 12:44:11AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 5 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 2 · Low: 3
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] A failed node-id insert now drops the packet, where the old
+>   code still delivered it, and a dropped HELLO is never recovered.
 
-When an A-MSDU subframe is addressed to another associated station,
-mwifiex_uap_recv_packet() queues a copy of it for transmission and
-returns without freeing the original skb. The caller does not free it
-either, so every such subframe is leaked.
+Node id insertion can genuinely fail when there is a conflict. And when that
+conflict happens, dropping the packet and further is the way to go until the
+conflict gets resolved at the remote end. Continuing is not preferred.
 
-Free the skb before returning.
+> - [Medium] In AUTO mode, nid and ep_nid can end up different, which the
+>   commit message says cannot happen, and the rewrite logic then…
 
-Not tested on Marvell hardware. Tested in a KVM guest with a test-only
-bus backend that answers the firmware commands and injects station
-association events and received A-MSDU frames, with hostapd running an
-11n AP on the uap interface. On the unpatched kernel, 8000 subframes
-sent from one station to the other leave 8000 skbs allocated, kmemleak
-reports them, and a guest with 1 GB of memory runs out of it after
-about 95000 A-MSDU frames of two subframes each. On the patched kernel
-no skb is left after 600000 subframes, the copies still go out to the
-destination station, and KASAN reports nothing, also when skb
-allocations are made to fail.
+Fixed in v7.
 
-Found by a static analysis tool.
+> - [Low] The TX path now uses node->ep_nid as the destination, but the
+>   readiness guard still checks node->nid, so packets can go out…
 
-Fixes: bf00dc22bc7a ("mwifiex: AMSDU Rx frame handling in AP mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-Pending series "wifi: mwifiex: fix UAF and ext scan TLV bounds checks"
-(https://lore.kernel.org/all/20261125210038.1277960-1-elkin@google.com/)
-touches the same file but only mwifiex_uap_queue_bridged_pkt(). The two
-do not depend on each other and the hunks do not overlap.
+Fixed in v7.
 
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+> - [Low] The new control-packet handling is keyed on the QRTR header type
+>   (cb->type), but the consumer acts on the payload cmd field.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/wireless/marvell/mwifiex/uap_txrx.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/wireless/marvell/mwifiex/uap_txrx.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+The driver was using 'cb->type' as a check in multiple places before this
+series. So this concern is not new and can be fixed separately.
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/uap_txrx.c b/drivers/net/wireless/marvell/mwifiex/uap_txrx.c
-index 318bd4ed8399..c0ec3679f5f8 100644
---- a/drivers/net/wireless/marvell/mwifiex/uap_txrx.c
-+++ b/drivers/net/wireless/marvell/mwifiex/uap_txrx.c
-@@ -325,8 +325,10 @@ int mwifiex_uap_recv_packet(struct mwifiex_private *priv,
- 
- 		mwifiex_queue_main_work(adapter);
- 		/* Don't forward Intra-BSS unicast packet to upper layer*/
--		if (mwifiex_get_sta_entry(priv, p_ethhdr->h_dest))
-+		if (mwifiex_get_sta_entry(priv, p_ethhdr->h_dest)) {
-+			dev_kfree_skb_any(skb);
- 			return 0;
-+		}
- 	}
- 
- 	skb->dev = priv->netdev;
+> - [Low] The struct qrtr_node kernel-doc describes @ep_nid as the
+>   "endpoint's own node id as received", but qrtr_endpoint_post() latches…
+> 
 
----
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
-change-id: 20261216-kbug-l3409-2963a4d0da2b
+Fixed.
 
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
+pw-bot: cr
 
+- Mani
 
+-- 
+மணிவண்ணன் சதாசிவம்
