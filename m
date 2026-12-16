@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797428681;
-	b=tO438wkxa7bUxxi1dGtAvPJZe+CGfiDiDu4SXs+A9MMoFuGIRAIFT13uQEJbUd4oOEGL
-	 fZcuByWS/AixZSI6zKqq1l9TuLmixwO+kZ4YosVMhJFohvqs4EO49TihE1EGmqHzzenKV
-	 SzNwFlSMW/Ih1F+rmuQaChS2CG9C18CXGpWhGL11syj2yjJnSCRm8XyHNlrorM2vEqu2X
-	 CTFMx1DVMCLwWQB8DfR0s2WpP5F3x5L408EVLkwqz1nx586H6+/mRN6DCOKohCuLsV1Hc
-	 21S73bdbG8iSPV6pfTsoewCJi/N27Fn3QSJ/ysZZv5lwaLOPXXceW+0efwFy+yZo6zg==
+	t=1797429102;
+	b=3EvgG96hdEIieAdNVZVQNKVaLfgT6Zlyv/6fHkXlbi5ad6RuupRmCvtMNLBN1SsyJNMl
+	 IwvaUeVfaQaOtdcxXK90lPr1kfPBE/8kGLG9TAiLvY6HzXxoN3FoWLNQk0r0VXMV1gd4t
+	 +z+9OK91h9vlZkjVkDNAYayi0NEW3QQ20PvCQlKPjsv4CcSxHuO0bkEyeTACcK71RzP+k
+	 +jA7cJZoTCjYndkXHznTWabRFjjKQP9hRwUSsHedRKv1TFL4Tyt6yQWlNAIL8rmkXq6vi
+	 BGJqwxgX8/ALRUOECdqvT7mgifleL0wYQpN8ogOqsBMMA74gNqe/eFuXHrOVaEJX2nw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428681;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TOp53DQJKhHT/7toavbTnL1XZwlNQ4fj5n1MaTyOmu8=;
-	b=tH3dU4f0UQO2GPUqOiAA+h7CXIc+QrLotYNSIu+tXLjDvYQayuY17iR3ovsZhJB4HuLD
-	 CFE1265D5Z2p41g+w0gq3jJRYdVRDPmAAMBXBLbyupqa8Y3HeQUl7etSW74yydYIdAYmS
-	 2miRGzpJT0qx9IGRqpZZr8HZiwLCrTdGlLnlwOuwsePmq27+qH7HS73CEDNh5A3GZuyqz
-	 W3InR2tbqzZWJ3MX6ncUx7y3ipZ67hl2HFk1UXJRvEaisfsk3ZFrz3B/eGdMvbx6z5YrV
-	 ueIE3BDQ3w/CllLMy8TNew6VzBxOVM3FZj7wikNyEJxoNLUAlvufe/RCLQHT1efZ1og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429102;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 Received:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
+	b=jG0I1EFE1RqseYuEaTZWlm8y97w1NpeQUJAswG0K7u1c69pv6Bg6VFPimYz8WdT0LulI
+	 PKSSZ26zqfgRhU79+v/KtPFXo8v/tnGAtvTzTPN/NjCY8vx8Lp605EU8Woacf+VtTPReM
+	 LQrhxOB+70/9p9Gv2WxZ1gZ+wDhTKR2xQYcVJ0xaiMEVFMKmWRwvWXP2rRoS0iSGFJUJn
+	 UGP7VFp0rixRPJmboFo2lWWchD8nKkBlRgJonxhHUvuwY4zaBN/IHKTFPTuULwcVJUXLC
+	 k22AuMc0KbWdeua0Lf7QMOpw3+USs0uxYMMa/PBJH1bXWUWQyFBWIJ20IM5Vrv8XyDg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUAFSApu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB87F606A31D
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 13:44:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUAFSApu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797428681;
-	b=Q4J0qFn5gEo4XcckT6RQQvtQgqsHisAdLjlYE+QgxN9HUp8pZs2SjtPxL3bYkMYrsTrJ
-	 NoxBR6N+YfwFt+Hdf6cTMAhAAFVa8GHhgnrP+eZAmJrPJ3NBFbnDf9LaqrOVPceQdPk46
-	 Z0DuAIlojTuzBNS9WiGeZWumzSuf2Ga6/EHcd3jREjmCb4p2+HBIOLA7xtTTkgSnOcS2U
-	 C3hbeCivhTDadzuvC5CcQOlI0XS+eU9ZYmaW9EDV1i+XI4Ga920F6aIl6Q/2QRWbtapNK
-	 A8lG6HEOuoUSjBh5z8R9dJnEUAQLfBnsGOKnJnK3gpFR5d2ccPqY9LM/XEKNb4Sxo3g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797428681;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TOp53DQJKhHT/7toavbTnL1XZwlNQ4fj5n1MaTyOmu8=;
-	b=VwzlxnijZcqbHojUNqvVlpyGJ3q+UiczhDFf20gziojBk3dz4eYKV/0u47THOLV0p0jd
-	 H2e2Zm1PWWf5RdruOvZJC+Q0OofpQVcu5dB54RKeDSeAX5Z99bQyynKISrQYVLXjdO0Dl
-	 cAPYoqtIhbkvn5dqhqprZlugPtneMf1Z/AsQ0SMZf0T/U+27eGCCfrsYgIiBL2au6KGt7
-	 KrAq3/JVp4mDf4YHB4P85eZfzP8REqaywoeUTFeMbgrQQWHu0wSJQEihfw0fvyQtz5r75
-	 XC1k2mFyiE0rzfODUkFnYS1T8nIy2P9N3TG2UXtYSX1tyfpBKcLI4gjiZn+q57cRpZA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okzYhPbF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BD8C81F01568;
-	Wed, 16 Dec 2026 13:44:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797428681;
-	bh=TOp53DQJKhHT/7toavbTnL1XZwlNQ4fj5n1MaTyOmu8=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=HUAFSApu51pMu5zqCiWJ3sAt0M/Vbggyp1FTrKtmF8nKLSuywUM6jnD9LNfnhqjPc
-	 n/G41g0f0PxbolGyqV2nXrXlbT1pAI6KO+QFYTEvmm0inVeT06iUcCy4mfBSDbUhB/
-	 kfR3lLVGN+e1xAbTqchDg2FXtNXoywtw00nmJYhy9pFNW8eP0099IN4mMg7dWGTOl7
-	 z0Thqgj39XXnSANghibNbeN2bdBlDCx5S3wibgSlLkmBDbHfgZj72BQJNW0ko/mDWf
-	 eDKBk5Ff6LcmeA9v+EUqfFyfLQHWPPgmiOuMLOWUa4JWmSbdDD+QEt4BXmQnGSnEno
-	 7E72SuBOLxmxA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2069454536;
-	Wed, 16 Dec 2026 13:44:40 +0000 (UTC)
-From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 13:44:38 +0000
-Subject: [PATCH] wifi: rtw88: listen to every beacon in LPS without
- firmware beacon filter
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E835606A320
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 13:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E835606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okzYhPbF
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-923e8083cc7so16029836d6.0
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 05:51:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797429101; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TYwWVFN6xGDi6kGahDueSiM0BUc6Vr2Tww0CrEdQzBmUycV3l5tZZC/NPNuzTrYiW4
+         qMO9O7uEZp+4m68vJrVGWkpya3FaBz0aEGkEFLVD9VVbo+GtkEuO64vv+4d5x75hcQ0f
+         ug14M0tNZbU0bb4yfmUZDQiVgaihaIt1dB7iPgJXYYaGIC+KhWsCU9373GJbHcDQ3Au/
+         30wD6AAiERnZq//k1fXfn62dkt43k7hmI/FDEsRt1PYm6Nq/KL6zYYqlL4RNsbicyCIG
+         +GQLMHHCzK9IK33DaOGs2C+uCd5Z9QgeOmXCD2HNnkhdAHgcB37IPJ1ouc2x5dm5d7GW
+         VeMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
+        fh=PkwnLaGTEOi8Vmf/5pXV+dfCAZBK6KTP773n7rTxt7A=;
+        b=NbwPwd3KkBMR0TuVaFa8KsG54xK8bL5Gq40y+pn3Mgjzh691fWk5kzu8kULoJ9TRO3
+         MNshIsFb+asyKDcALSqyV0W2vHOzJcdMuqpMttB9SkSa5wUqeuQoL6WGGHwfIO/Puyil
+         VDxQN5YGFDeavhrSh9BYKfoNdupItyw+G78qkUzVZpMtl50k5g3khtGHG9Zton19/uZo
+         HG08MXzfAgijeoMof9HOUv5Sg8lTnVTsjYpuWWGhNfSBfMu3JQNLoOTutUitVFHmIzB0
+         I1GKW5CdGpRtzGp/4PI9Hsa0tp5q3IxzljxITbCIUr3k6FYXHRPDfDV3D7OJHE/xnBUc
+         9Ttg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797429101; x=1798033901; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
+        b=okzYhPbF2WcpqOSNS5fG9tweNmhWKIFKqkPflirZbBN+UMZRClMqqkXumbkMnX+c1L
+         JnoQsyl5bUsuY8DmQspSWkPgVh1ZvqqzbikDPIduteATqlKWkZo7t4PHa35I6L+uZXsr
+         nRSur320Ni4Z4ijo4xP+e0btVxeGac57ezNM0nZvtks2A2HS2hLKT97yHDjAoXFqy7uB
+         glr65g+9JhyKN/wA45ZxIgEu4lEqjgy9J6dTVuyxt793JUFHakiKNhrtQypWaZh73Vym
+         H97gtRbuN3IKeP3oeovtgHLUUIvsJ2AxHCvJGibdKvwi49n++5LjPFqpDI2CelNIoEX4
+         JmEg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429101; x=1798033901;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
+        b=gtGv7suf4Mnpi53jjXCgPx6IOC6ztFfZpz+WcLoKZ+n71qrFLPYupNmaS6Bt+4ZSpU
+         ZtGpSkHDUDNfxnUiXMUx9Zh8hSkPGs/tMGnyZGoA0QaxjcG0CaTNm8yCKwqRB684cPv4
+         pQcyd7mn8aN/Gj/iMnoMCcG1QgJvmQqaHXjY036j3y6UGXd/7/zM8n5i6N0FVA4yH9US
+         mtU2i+rjXO2bvHWZ6Lhzw59CbsADCMbxrSwBqjs6p8DymurfeDbKscEgMEpSh3qDWu9/
+         ZwPWWFUL85W+H7e3QeDI/KQYyttr6zn/u6CC4f6/YRZ5yKB5gfvE48eqEJl/9lpye7Pe
+         zlzw==
+X-Gm-Message-State: AB4q+uFE0BCRo8qwlk7j91MTL6dwsrt4f434KU3hYU3Y3HHggrpbS0hQ
+	N5vXkluaHvA26GjvxYjxBimUrhrIMyoMrmLuzBCbVBf/WFe4z4q59baMuMv0BVAgCzxK42G0L6f
+	fLnjSneD2LQ8PxnzFPWYIsISecLuHTHk=
+X-Gm-Gg: AZFdTZcErjwbQ03gR2ZFP7hlyXQuGRwsT+o0f4qswJGBBIHgSOhsl1kjijQOvbgCDpE
+	r9Yic4h+wZ7/SMs+kC+OjEA9Y2EHsYcB4f6CWoRkREzfGeSNpeCp9ip+UsrwcAP6lZXKwldN3nU
+	ML5cMFVqJFns/xC5pkQhViamadzIBL8k4v4Vk4JwiIYlOTRg6tqPlwqZ5P1540K8PFyoj0u6DNR
+	C1GoH9xrS8FBFOBERrCrW1vU2OSJ2q1ozmRiFfxWGEwSORnpLl4EHsN5k/q7sFoW4CKzJrNgeUf
+	a46Gt9SinQK9LUAYNRi1osW34JBkFogYdO7tmaGWoXqup5lBrrF5Btx/HIHJDfjbjbwRVC5BnZQ
+	HUOwpIdqmGv+RRtp5Yf9gayJ/gv/kVW/EuxWknHIfLWxV3rzok9SHEeXVnUM=
+X-Received: by 2002:a05:6214:4a83:b0:921:c407:de43 with SMTP id
+ 6a1803df08f44-9243588168dmr46876776d6.28.1797429101068; Wed, 16 Dec 2026
+ 05:51:41 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 16 Dec 2026 05:51:40 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 16 Dec 2026 08:39:24 -0500
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,88 +104,67 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-rtw88-lps-beacons-v1-1-ccdc9afee64f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAMWVImsC/yXMTQqEMAxA4atI1gZs/EHmKoOLWuMYkSqNMwri3
- a3O8lu8d4ByEFZ4JQcE/onK7CNMmoAbrP8wShcNlFFlyFQY1q2ucVoUW7Zu9orWUEEl52VvHcR
- uCdzL/jzfzd/6bUd26z2C87wAUqrMf3UAAAA=
-X-Change-ID: 20261216-rtw88-lps-beacons-a12425e35fac
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org, Mayank Raut <msingh2127@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797428679; l=2522;
- i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=H7UOJNCQ51zF7h0NhaEbKjQXOXGTioR39NsGxRWLhrU=;
- b=eNWd1mRS9j6mWJYhJMef3ua+Dcz2s9/r7BLU7iPYv/uFtGiMPJ3muxIXleGOVFn45bUsdvwv0
- 6hF/BAHgKxvAUMfAnXrBSxHBcsUWHTrIg6hUGZ3OTbZZayF9nOgnRpb
-X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
- pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
-X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
- auth_id=1898
-X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Reply-To: msingh2127@gmail.com
-Content-Transfer-Encoding: 7bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Wed, 16 Dec 2026 05:38:58 -0800
+From: Yue Sun <samsun1006219@gmail.com>
+Date: Wed, 16 Dec 2026 05:51:40 -0800
+X-Gm-Features: Aa3M54pYl4gTrBDLvcCcwleyXvztTFTlAEbKld7S20tPPSd3uengt_0v0Wknmg8
+Message-ID: <CAEkJfYM85fmpQB2NK2zaFqPpxo_m37CjiypnLku2QNhXZFhAQw@mail.gmail.com>
+Subject: [PATCH] wifi: nl80211: check netlink credentials for wiphy moves
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org, maoyi.xie@ntu.edu.sg
+Content-Type: text/plain; charset="UTF-8"
 
-From: Mayank Raut <msingh2127@gmail.com>
+GENL_UNS_ADMIN_PERM checks CAP_NET_ADMIN in the network namespace of
+the socket. For a wiphy move, nl80211_wiphy_netns() checks the target
+namespace separately. Its ns_capable() check covers only the sender.
+The move can succeed when the sender is authorized in the target
+namespace but the socket opener is not.
 
-rtw88 enters LPS with rlbm 1, so the firmware wakes up for the DTIM beacons
-only. When the firmware has the beacon filter (FW_FEATURE_BCN_FILTER) it
-watches the connection itself and mac80211 is told so with
-IEEE80211_VIF_BEACON_FILTER. Without it, mac80211 monitors the connection
-with the received beacons and declares beacon loss after 7 missing beacon
-intervals. With a DTIM period of 2 or more too few beacons get through,
-mac80211 keeps probing the AP and sometimes gives up and disconnects
-(reason 3, locally generated).
+Use netlink_ns_capable() for the target check, as in
+rtnl_link_get_net_capable(). This checks both the socket opener and
+the sender for messages with an implicit destination. Messages with
+an explicit destination retain the existing sender check.
 
-RTL8822ES with a firmware without the beacon filter, AP with beacon
-interval 100 TU and DTIM period 2, idle with power save on:
+AI-assisted code review identified the discrepancy. A QEMU test on
+Linux 7.4-rc7 reproduced the move. The patched kernel rejected the
+same request and allowed ordinary moves with mac80211_hwsim. No
+physical wireless device was tested.
 
-                          rlbm 1        rlbm 0
-  beacons in 30 s         166 of 293    178 of 293
-  beacon loss in 30 s     9             0
-  disconnects in 20 min   19            0
-
-Use rlbm 0 (listen to every beacon, still sleeping in between) when the
-firmware has no beacon filter. Chips with the beacon filter keep rlbm 1.
-
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+Fixes: 15994bb0cbb8 ("wifi: nl80211: require CAP_NET_ADMIN over the
+target netns in SET_WIPHY_NETNS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yue Sun <samsun1006219@gmail.com>
 ---
-The measurements are from an RTL8822ES (support for it is not upstream
-yet). Of the firmware in linux-firmware only the RTL8822C one has the
-beacon filter, so this changes RTL8822B, RTL8821C, RTL8814A and the
-8051-based chips; the RTL8822C keeps rlbm 1.
+The reproducer is available to maintainers privately. AI tools helped
+review the checks and draft the change and commit message. Codex also
+checked the submission and rebuilt nl80211.o with Clang 18 and W=1.
 
-Developed with the help of an AI coding assistant (Claude); I reviewed
-the change and tested it on a Jio JMSC200A (Amlogic S905X4) with the
-RTL8822ES.
----
- drivers/net/wireless/realtek/rtw88/ps.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ net/wireless/nl80211.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/ps.c b/drivers/net/wireless/realtek/rtw88/ps.c
-index 908d2ea35726..fe2b6cc9b8ff 100644
---- a/drivers/net/wireless/realtek/rtw88/ps.c
-+++ b/drivers/net/wireless/realtek/rtw88/ps.c
-@@ -241,7 +241,11 @@ static void rtw_enter_lps_core(struct rtw_dev *rtwdev)
- 
- 	conf->state = RTW_RF_OFF;
- 	conf->awake_interval = 1;
--	conf->rlbm = 1;
-+	/* Without the beacon filter of the firmware mac80211 monitors the
-+	 * connection with the received beacons. Listen to every beacon then:
-+	 * waking up only for DTIM beacons lets too few of them through.
-+	 */
-+	conf->rlbm = rtw_fw_feature_check(&rtwdev->fw, FW_FEATURE_BCN_FILTER) ? 1 : 0;
- 	conf->smart_ps = 2;
- 
- 	rtw_coex_lps_notify(rtwdev, COEX_LPS_ENABLE);
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index 1059c4aa539f..10db9f5dd7e2 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -14879,14 +14879,10 @@ static int nl80211_wiphy_netns(struct
+sk_buff *skb, struct genl_info *info)
+ 		return PTR_ERR(net);
 
----
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
-change-id: 20261216-rtw88-lps-beacons-a12425e35fac
+ 	/*
+-	 * The caller already has CAP_NET_ADMIN over the source netns
+-	 * (enforced by GENL_UNS_ADMIN_PERM on the genl op). Mirror the
+-	 * convention used by net/core/rtnetlink.c::rtnl_get_net_ns_capable()
+-	 * and require CAP_NET_ADMIN over the target netns as well, so that
+-	 * a caller that is privileged in their own user namespace cannot
+-	 * push a wiphy into a netns where they have no privilege.
++	 * GENL_UNS_ADMIN_PERM checks CAP_NET_ADMIN in the source netns.
++	 * Check the netlink credentials in the target netns as well.
+ 	 */
+-	if (!ns_capable(net->user_ns, CAP_NET_ADMIN)) {
++	if (!netlink_ns_capable(skb, net->user_ns, CAP_NET_ADMIN)) {
+ 		put_net(net);
+ 		return -EPERM;
+ 	}
 
-Best regards,
---  
-Mayank Raut <msingh2127@gmail.com>
-
-
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
