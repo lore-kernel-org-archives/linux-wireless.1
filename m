@@ -1,116 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420391;
-	b=sxHSl4D0kkwNqDIiQ9DfVIqCaSH7nBRoLVVlYytoWy101zhou73IEQRhAPhkM69a24mm
-	 ucRUNEux/uDFnV3j1xp6ZqhND8BhoYGT/g8AX2ClN4ox5jRLFwHpoPg+oyrL6HjqXGKu2
-	 lz1j1ErocwafveLhszL8NzXCWxvYBrqAo+nIh5TOjGE4m+8YDN1yZkYpPcWHsBxOCsZNS
-	 /qKzLIZSIw4XVOeGxFWOJnThtzHsS8RGbrAAksjpv/okXgWI1QVVBOlQtKTUi/T3SetW8
-	 j6DYegl0UXfaeWtDJQAbLPDohTWo7HXwNDh9IB3B2L7VyqbP33tB8C5R7cu1epsP9CA==
+	t=1797422808;
+	b=hcQkuGHorKVWD3qKS1SLNY5agTWgz848K+UVpFyjfTBzs+/u29dy7BPrKoIxw1Yt9p8c
+	 ZUx5/8QicRvXK6dd7uvhNZj7nnMpNu/vLvoqYONLJMbocQJ2unRqDRMgRYQJwTzRTIZXG
+	 yxBdOYI49mA4gwmNIr74rf/eF4F/+8buuXGWOiZnJ0ac5cuW4SPcfW3njqHuM9W2yEGWq
+	 /FdLt5bUQ1AZH8+HgdQgW3OY0DhNPwJSHHbVI/cTCyugWPQmnq2XpvG4CAa6EtSjRZtsz
+	 mrMREOY0qAQWH4YDfiKv0+ntDWHV4tQokl7kgr8uIMMFYum9F5T+FtubGGi0xS2pfPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420391;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=V3oXFEwIdSDPzDr+JeIIG8IdkEzNs2fR2JkcGMEDL84=;
-	b=m39rLjSh7slWvuIFOMpRvn5A4dVSi0N2rQQxSvxFi1umlNiTMED1l9ZjnHneubh6T+n2
-	 Dc+Ekf62KP5ImhgRZEKzvMukwhlxUZLPXPJyeOPFbt0Zcng5j28wt4V42jmEkDOlAzN2/
-	 uA8ZCMQ5sutGWEncN0FmlmwU6BGsSYfsLpbYSZoRCcgLmxO92z9nILYCu7Jax6wJWxX/5
-	 hiWgpYepwQzA2m2y4UNoh/oSs+vffSAsPLDspQQ8o9IsE9DgKrZJjxtGaWqVlwGicATuK
-	 KSKwiHSa6fvUdU3HPZa2mfGb1PZ0m56Bm3OOpSwwfDizulq/SLCeVOQIts3qcAReQFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422808;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=m+7E/5f94yExfc60HJDd2UOcW1CusYCs1cKiC9ePUoI=;
+	b=w0OsgAIAdoWECj4PjBtmydy2wl1m3TK2wCU5IfzBgyDBCUMLTDmwLgP6ht2mPbNOk1Un
+	 gufviQ1zMpkWn7u1jpKGHJwurcgbuYc6NYTQTK7XMFFZ8wMJd8RuceHPWjDC7bdDpoqPA
+	 1DcxuW7EVSx8BTxhLWfGSKlNVfp3GDRZ6Kr9+ZdUoxrb3Oqk2/ULmCW4efQhRg9AclV4i
+	 uEJG3OfBaA12KsprIm+o2TMi/eMnOIYKwbLI/QlSHRSZzjxW5Pkj2uFmdgpOdXMf+u/tr
+	 mk+1c0n0PH2tO+4z0l130Er95yoMNkWNYkgP2Fh0OCmGPTm+wHAyN0Uydx4sXnuu3tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gjmuoAs+;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=geYOv+Z9;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95A4606A326
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 11:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A95A4606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BAE606A31D
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 12:06:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gjmuoAs+
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b413997581so1058171a91.2
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 03:26:30 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420390; x=1798025190;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V3oXFEwIdSDPzDr+JeIIG8IdkEzNs2fR2JkcGMEDL84=;
-        b=i6DIFTLYbkKwrahvw/QJwTxz8XpYAfiNipaMgRBItM3sM/CtlvkfjIPzeYt2zGtEcT
-         KqTMrRZq0hoDYsUGzOXYVXIwgJATA5XlPYxLRWPnCpDq7cK2mZpYQUiDvsfL+i7gYCpk
-         f/7YOAvhBt1wxGGwCeltC2XsOlqQpqTnYtKwtT7g+5KZO3cXkqpN/hUrBKG8bAzZO1ku
-         I8I2AvnImZoIEkPdkmq7j/4qV67zz0JoYmqg1GwR8NX20vEh8vL5gNbCymqaypPAED2z
-         dKvi1mYEaRdVg6Jw32kqxCPa5WkAUsc0N9QwwSVdUzmV/Ga4ENXFeq9Mcrw1+bs05zHH
-         QttQ==
-X-Forwarded-Encrypted: i=1; AL+hErGxsooQgsTUw6zoMsw/gi2ToP8JLfqmYyuSAyZ2Y+4ljA5ycvh58exQVP+nq3XM03bW/QgiTHHTbwAXf101bA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9C4H0Gzm/PggrPiAJTu7IA+AYdJ2u9EocTBgnT8FjZ+u3Oga5
-	q/14B+G5Dy6GX+TTl57RIa7XzIamknT+lu4kg3KNzY3LzsQXjg0bUVzOh7U137q6vKlTzf2GPlw
-	PeDM6aiC9FpjALwQ7zcPTx2wXqoYWEm5tIw4ufBkLBxzMgAvJovisMQufadVOwSAFlgO2SSUye2
-	POOAkNjWQZyblMcrGc6Tqw9PVlGvcSs8xu+qGf1aszwIbyr6vkSnc6xePUdYFXsEw1cZK3G8gqE
-	cEQoQO30SRQPbiHLEt4EqB7kQ==
-X-Gm-Gg: AZFdTZeGJ8kQ3a1aH8VLAZpHAGXWam5b5JjmAR4lMhu1G/GjbNv6rHWGfK/3eL0ovwc
-	K58mZQdhtKCP4nXy/Is01+AhErI9ENjzYuoK7kHjXKQc9KHXZM+zAP82RRKUKMZgmLD+WdLC571
-	awDNCICxGKAt7uB8niFvjH/Jv6UB8VU0tUDZ0niMRzjQY7wglstb0MphLdOQY72MGgU/l8SHPsu
-	Mhc+XqkNJcB8ZR3QCxRtHDG2jrALHY0GiXB1nVJ/EOQvf8FZpZ6INJy8g4kF6tZcnFhcdHjHZtg
-	c62qwuv2Z64/TZQpdFD9dekWE1I/ok3PJQLH4QL3h/BCl+fMjU3AFvtbAC34a3xOFhkyZ+CvhCs
-	IKfJ9WdMtbspSp3qsYiZrLhbdLf07gYbmp3XdjquMAQprH7VabVoSCFhyLWCzjwd6dI6lnls08W
-	Z+8ooFz2Hlia2c1zrL2hn5Fi6OHkLQ45rt/nUsFdfP7UKrrvLagQ==
-X-Received: by 2002:a17:90b:34c5:b0:3b8:a6a8:e89a with SMTP id 98e67ed59e1d1-3b9461888d2mr1561151a91.36.1797420389861;
-        Wed, 16 Dec 2026 03:26:29 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b955c29709sm342559a91.4.2026.12.16.03.26.29
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:26:29 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso4710879eec.1
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 03:26:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797420388; x=1798025188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V3oXFEwIdSDPzDr+JeIIG8IdkEzNs2fR2JkcGMEDL84=;
-        b=gjmuoAs+OAgfh7J40h9ezvbuPUB08hI3JDjrz67hsrDjfKgt9yUxi136BFRjGb8sJe
-         f36KvhXiqb11dR9OFWwBYVoaN9m3V4H3XQYYthnPYh6OVWQ8JX/JRTTOZCN7EzKtLFP3
-         O++sI+YlYJOF/0EafK5ye//MTCbsRPZPDC/vs=
-X-Forwarded-Encrypted: i=1; AL+hErFPSCwqLK2+K7/Rse2okUf31zM9uJMdv/sc4uljkGUkeTV3mxCXaC0BiYIe3z5UGkZ8q8hl2vE0BVDyzhG+fA==@vger.kernel.org
-X-Received: by 2002:a05:7300:3249:b0:385:774:fb23 with SMTP id 5a478bee46e88-38a545dce11mr3389854eec.6.1797420387923;
-        Wed, 16 Dec 2026 03:26:27 -0800 (PST)
-X-Received: by 2002:a05:7300:3249:b0:385:774:fb23 with SMTP id 5a478bee46e88-38a545dce11mr3389561eec.6.1797420383276;
-        Wed, 16 Dec 2026 03:26:23 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm12435628eec.27.2026.12.16.03.26.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:26:22 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: Hector Martin <marcan@marcan.st>,
-	Alvin Sipraga <alvin.sipraga@analog.com>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
-	Kalle Valo <kvalo@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	stable@vger.kernel.org,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: pcie: Do not leak Apple board type strings
-Date: Wed, 16 Dec 2026 12:26:17 +0100
-Message-ID: <20261216112618.2011275-1-arend.vanspriel@broadcom.com>
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=geYOv+Z9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-To:Resent-Cc:
+	Resent-Message-ID:In-Reply-To:References;
+	bh=m+7E/5f94yExfc60HJDd2UOcW1CusYCs1cKiC9ePUoI=; t=1797422807; x=1798632407; 
+	b=geYOv+Z9Sw/J+ivqDkXW3nC2nlX88Jke0sao6jOIDcdqnoq92WnzEl9DbTeeA4O3l5Xavw6e919
+	Hm3L3ub+t9khX97L8n8UhCwjkUq2JHBbujbToulo2KReGiCHYL+0aJAIIOq7zg/jk+ClKcJ8Sd+Ap
+	PMYIslqtNZA4hKcN9fB4oPwrYGiW1tL/o+kk8jODsmmkd45JD+IwUSbtsVbBS0fuvLodkEF98ziw/
+	RUeVBH7Vr3KmBU4kWxX+gOuwLn+/cvS5luXUcABykd22h4eMeKKKYCR9jaGq8BzznmjEeY7huhQDW
+	kPuCKs9OxAb8uovPq0UT5Zt/ERc1t/8a050g==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xdnmO-00000002Zck-0WCf;
+	Wed, 16 Dec 2026 13:06:44 +0100
+From: Johannes Berg <johannes@sipsolutions.net>
+To: linux-wireless@vger.kernel.org
+Cc: Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH] MAINTAINERS: remove quantenna qtnfmac entry again
+Date: Wed, 16 Dec 2026 13:06:41 +0100
+Message-ID: <20261216130641.209bd9f9fddb.I460e81d3a3337b46f43faa868eae42b746fab8b2@changeid>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
-References: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -121,22 +64,35 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Tue, 01 Dec 2026 02:56:23 +0400, Arina Kharlamova wrote:
-> The strings only depend on the board settings, which come from DT,
-> ACPI or DMI, and on the OTP data, so build them once with kasprintf(),
-> keep them in brcmf_pciedev_info, and free them together with it.
->
-> Fixes: 6bad3eeab6d3 ("wifi: brcmfmac: pcie: Perform firmware selection for Apple platforms")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> Reviewed-by: Linus Walleij <linusw@kernel.org>
-> ---
->  .../wireless/broadcom/brcm80211/brcmfmac/pcie.c    | 92 ++++++++++++++--------
->  1 file changed, 60 insertions(+), 32 deletions(-)
+From: Johannes Berg <johannes.berg@intel.com>
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+This entry reappeared in the merge, remove it.
 
-Regards,
-Arend
+Fixes: cf8d283d5db6 ("Merge tag 'wireless-next-2026-12-03' of https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next")
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+---
+ MAINTAINERS | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 8f6a5f822f4d..c9e129ea2a6f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23334,13 +23334,6 @@ S:	Supported
+ W:	https://wireless.docs.kernel.org/en/latest/en/users/drivers/wcn36xx.html
+ F:	drivers/net/wireless/ath/wcn36xx/
+ 
+-QUANTENNA QTNFMAC WIRELESS DRIVER
+-M:	Igor Mitsyanko <imitsyanko@quantenna.com>
+-R:	Sergey Matyukevich <geomatsi@gmail.com>
+-L:	linux-wireless@vger.kernel.org
+-S:	Maintained
+-F:	drivers/net/wireless/quantenna/
+-
+ QUIC PROTOCOL
+ M:	Xin Long <lucien.xin@gmail.com>
+ L:	quic@lists.linux.dev
+-- 
+2.56.1
+
