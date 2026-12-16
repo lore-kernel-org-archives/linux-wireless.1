@@ -1,87 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440221;
-	b=RlkxXBd5wk+Azy2GC6al0CZk4Jq6nMTKGWrjghSwKbFmdc72htwZxLQn6n0W5GZUC94u
-	 VevErbqlVRz0kSejvRMRRRE9BlJO7wQltEUcVt93ig06JqOJ6lstIr127LiPrd/aLoJg5
-	 dWh3yyIVPyVxIvlBFA2KmjuDzc8juj2seBLCdZUsInPVB0VouZNKfyNtZjhwIjOdVmnz8
-	 2e5PtmbbUiV0zZfaTOg1vVRha5O7yT00SOB/WwWOfbNmeyWRGBSfsaXZX3SjJ9+YbKjKQ
-	 fgeOfUg2XtZQ/0WVdLQSE6/srcvlKIiaZ4d4zDZj3/krgQ2gzCD43hel2JpFd/mm0Ag==
+	t=1797444021;
+	b=dRu9OxmOm8TNwWmO6pYfE44ajTDyhSa68WffvdVjyudbzOxFqHiS9DYr2sB4l5ChwoDr
+	 4z1CXA9aFaE8nAc+3QGxjV0fKGqdiXkFCkoUF9LFEjHVOqpY+W+tbpiL7em1ZMNCEzpZt
+	 D7HVXgXxzHRHJjRgMaLcRIj6fkUM78x55gN9EJuNuYCg0NqStnzVpKc9Tk1zz+225EEc9
+	 wzNNIQS+cq7pls83XoA/0g5J7edqzWZ+JaJXYQTA//BD8t88WNHPeN2DBly3vHVYjOYkD
+	 ckoNlMthH0GA+kMtX4Me+k2f2OYefdtoENVXEaxnqg8xROpFkN+lVbmhWQrNCQ2qjPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440221;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
-	 Content-Transfer-Encoding;
-	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
-	b=45pInlu23VrKKtV26azy6PnQCgyaJpDM6ibeKD0EEOcIDJm2unm/Y7eJ9mb6e8r9e8J6
-	 I4KUs53p0ECLouua6gLkYhf5jju8wqYqP5IEKKEh3OsrMBHmS65F/uhFk3wzHNw8QefFA
-	 Ei4az1VvX+in4DF9cU4mJ4uKkxlKSgBfqm8jRNCE3hdvF2BaFKt2rR0RPUg7Uy7O6/V54
-	 dj32mHXVBVD1dnJWGzOlAsBa35zAXToqVMsOCXdNphE9QGqR6Ve74N5XiWZD0Nqf7FfwJ
-	 jGJkJtDoqGy5P9dFA01RP4+2b5zYtfH5/Yjci9LZkIo4EDHFYd3tLCRFmYatuP9i02w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444021;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=UX9ajWZnT9SYJRaMUjN3ILyUnp+2ybPBW5GPrk/JNgw=;
+	b=KudaAh5M94g6i25M+HJPA1acu/00Zy1tNX19wkS2Iw+lgkUXarIZxAMpnHAIigG1SxJG
+	 DpZ7JJTtWjfW6u2iXaKM6Q0JUweP4eBLWB7rMxSbY/iVpsvy4sWVPkL844VnkV011tRxT
+	 Xvpv5s43okuIfnLFIusL3zwIgtLXQmf4AAaoGJxhZHms47jXiwU/8sU3BN/4aCW4Fnc0s
+	 zKbB90hO7TBkodAPmUZglL45yFSVAb3x5rd3Cw2tSFkV5HSHRhEi8Daz4nvyfsziPCU9c
+	 mtrx96Q0ILYUCNUNRYiJtDSfNkoiNNen4DFA7hWNRqzhyq0ZVYdIBWcecap2muwh3Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ho+xHVzT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfLynFle;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00A9C606A324;
-	Wed, 16 Dec 2026 16:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606AA606A32F;
+	Wed, 16 Dec 2026 18:00:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ho+xHVzT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0FF1F01562;
-	Wed, 16 Dec 2026 16:56:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FfLynFle
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272441F00936;
+	Wed, 16 Dec 2026 18:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440220;
-	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ho+xHVzTXTajqO2dfwmSw5BBEfgAEYz8B0YaPp1Y1akg5g0QkoCbwtiwSOYXdxcoX
-	 A5VW8kOiAeo+svBCCXYbhPwgPmFZdTsCqZ0Co5zM7YvXDXIkQkrlzU8UTVxaTCOE+H
-	 Vwcdq9bBXwnTSb2dw1rDaT5fYQz8pF/+3KvfEkXz+ege12nR8UQBAsRwvk/pjQET4a
-	 6tTMRfDNbza5coTJSGbj9KUfsR3LwOyM2/ICeE30dJeqCEmDw2RmoI7RK1tV+in8TF
-	 LOi3yVr2iCGHEci3qbHDZQePpWr0Q6/vYbFfcy2+vFgoPFXVcoEHIaehwgNzvx2Z9W
-	 t+0ncYjy7rrPg==
-From: Leon Romanovsky <leon@kernel.org>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org
-Subject: [PATCH v2 17/19] Input: gameport - use the compatibility driver attachment API
-Date: Wed, 16 Dec 2026 18:55:37 +0200
-Message-ID: <20261216-usb-fixes-v2-17-a9e33604eecc@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+	s=k20260515; t=1797444021;
+	bh=UX9ajWZnT9SYJRaMUjN3ILyUnp+2ybPBW5GPrk/JNgw=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=FfLynFleJsui2uxnDMfAUfsGZ42L2sHvdvKFnItIqTE5HglZK1fWpPS8Telq0eTbW
+	 mS6F+ARJ0wq/U+ibkQ8ND7qdwIAl8S23ENgJ7OlCfSjKittTp2iDLbZHfxaW1i/J5E
+	 NqjFDa3NnuOlJ1ljSHWDsqh0OTetgpLdptf7ZN8QhQ1+q0ymvFyDQvd957Dvw1dtCT
+	 veBSnuXywKfN+hVtHDg1gkqzbASBkS5CYX6w0SdFT9PhR7u23jkHln9YM+06wSoZLB
+	 KFDtiGDQaip+Sk9D4slR7l5B0xPZGtcVeHYBw50cXSb7/H1qJScaQk8j0LiZFHpUvc
+	 KzrZFiLHmu+/Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA7A3808236;
+	Wed, 16 Dec 2026 18:00:21 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -91,64 +53,39 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
+Subject: Re: [GIT PULL] wireless-next-2026-12-16
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179744401964.1823198.5261186486428593520.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 18:00:19 +0000
+References: <20261216104033.94618-5-johannes@sipsolutions.net>
+In-Reply-To: <20261216104033.94618-5-johannes@sipsolutions.net>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: netdev@vger.kernel.org, linux-wireless@vger.kernel.org
 
-From: Leon Romanovsky <leonro@nvidia.com>
+Hello:
 
-Manual gameport binding calls the driver's connect callback without the
-device lock, allowing it to race with generic sysfs probing. Normal
-probing would run CONFIG_DEBUG_TEST_DRIVER_REMOVE under gameport_mutex;
-a disconnect callback that unregisters a child port would then deadlock
-trying to acquire the same mutex.
+This pull request was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Use device_driver_attach_unrestricted() to centralize binding and failure
-cleanup without the debug removal cycle. Take the device lock with
-device_trylock() to serialize attachment with generic probing. Return
--EBUSY on contention because waiting while holding gameport_mutex could
-deadlock with probe cleanup that needs it.
+On Wed, 16 Dec 2026 11:39:40 +0100 you wrote:
+> Hi,
+> 
+> Couple more driver things I got and am just passing
+> through, I didn't really have time for any reviews
+> of stack patches (and nobody else cared, so I don't
+> feel bad about it).
+> 
+> [...]
 
-Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
----
- drivers/input/gameport/gameport.c | 22 +++++-----------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+Here is the summary with links:
+  - [GIT,PULL] wireless-next-2026-12-16
+    https://git.kernel.org/netdev/net-next/c/efc24ec80017
 
-diff --git a/drivers/input/gameport/gameport.c b/drivers/input/gameport/gameport.c
-index 9707b155bc94..88b1a3464bf3 100644
---- a/drivers/input/gameport/gameport.c
-+++ b/drivers/input/gameport/gameport.c
-@@ -216,24 +216,12 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
- {
- 	int error;
- 
--	gameport->dev.driver = &drv->driver;
--	if (drv->connect(gameport, drv)) {
--		gameport->dev.driver = NULL;
--		return -ENODEV;
--	}
-+	if (!device_trylock(&gameport->dev))
-+		return -EBUSY;
- 
--	error = device_bind_driver(&gameport->dev);
--	if (error) {
--		dev_warn(&gameport->dev,
--			 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
--			gameport->phys, gameport->name,
--			drv->description, error);
--		drv->disconnect(gameport);
--		gameport->dev.driver = NULL;
--		return error;
--	}
--
--	return 0;
-+	error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
-+	device_unlock(&gameport->dev);
-+	return error;
- }
- 
- static void gameport_find_driver(struct gameport *gameport)
-
+You are awesome, thank you!
 -- 
-2.56.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
