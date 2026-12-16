@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423027;
-	b=n10ScwwGHJqKULVG18LRsOdX25KUtvq9G6cVJCivCju6LtUJZkcLMt2kcfZnbUTJyP2f
-	 az5RfPPLQImViEPMrML6rcg0BWStlNMNFztHYaO1ZsTDUU3/6y2dXdXJUue/X7q0klEHo
-	 3+hHfCbX+jdn+Cpo10pCUX+iHbJoiGh74rgOGLsL/tOr4/wDizsrj4al8bXF2qFr/9ioR
-	 O53sog4WvIsbpSAnMVmVTfCGxP93BsGY4ZEO4K2WwLrGEmHCCELxFaUNNssXjwqEDveTC
-	 NkoS7ARqWCJE7lqPsvCIchgmNghKRTJ07ZuDfcY0/diIx0P7v+qhUWKAcoDGBMXSSgw==
+	t=1797423029;
+	b=35FhTNNuBuPeNZ5/cH6iE/fxvZuIs7ad1FJsfaTTthz3DdB/waVWJPI6V1qdwQxoeVuL
+	 /Bmyj54z+gW9FCH2qd+GE1DdrWEAnoFhgfSpJFaWd+v/pZHGVMxVDGa6o7GIz3nyt5l/t
+	 Z146dyEjHm0wYjigyeTM9bxRpzU/3Ggvk5a8cYwIGRdYLqORbeUavqmC9wDI9zq064b1y
+	 npJvyhMjpzPdAIWeh2+VVDFvY9Fprc2s4IRjv18lfFVXlX9jrSAinKRxaWOjX9z+OBFBx
+	 +yFfmvtcGCxUBTHPvAwcjy8PEoqQ7s9D4DUBGasRYE5Gu1pXhUxCP1SCrAbnDbR1ZAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423029;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=K2snaUcIBWwp10Vmu1hnRRV9jii3NtpMos1+JiClg40=;
-	b=vAMWTzEgQdpD2JEw5CyifwMbtXDe0XdgvHjaeIGTkQxMalu7nPQxMh0u18tJURKEH5we
-	 0yXL/OsFGMC/WafgqLAkuWmD3kSNEOMVPhuHNsYRaAAaAFIX3uYXBNupXabh9QUFhqYB9
-	 /A5gFvbEKFJbrc+U5ZTgf7xZ1XZoN/oT1hG8iHUDFhDNNWoDsZK5oXfQAbleGt3KSIiGD
-	 dc0O3rPGVEiQXV+3aPL3n8nb8Cq/X5pN3yKv2OZlfFKnQW0IuD46t9ZDmrtMEHkAWPfoV
-	 1tdhezeetrIMPM4AM+8jGwZivqInZfHb5YBuenKEorSd39U4zt3uYKzzDi8Ur+xSOEQ==
+	bh=zTYoqm/bAkr73c3Q0tvj3SZ3e5PT5ldq+4I38KfmOt8=;
+	b=JIK3spjlBIiaL1mQf9QHEbA30Ms4y0XqXFEU1zHF2yTuZoIzvSgKPAwqaPq3LvhHxpDP
+	 BNpr0hbmRV+wMzmLGJJ4pOtWUxOARgSndSGLHSUANFBo9lHUBcUhoxSeu/DHeUOjmrznd
+	 +e01iNtR3t5NZrjQhQEi2DMbIeLlMB7A1Eirxc9FFWETy6v6gCU9VLuwZJjH24LR5pJg8
+	 ia+vvyZFHVsuW2EXxSP8+IzsLZfDGnwJ8vlCMBiYG0SyJBaQP5Q3B5kx557U9/8+84zee
+	 0tAVsnpVFgVN3/TQ6nL/hUfdpIrg0FRwgO6VyZsLH+CDM6ej1VQmCcDvIQgb3bZ30uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=mV2WTIXr;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=r9aU69Bf;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFBB606A32E
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 12:10:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0BC606A321
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 12:10:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=mV2WTIXr
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=r9aU69Bf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=K2snaUcIBWwp10Vmu1hnRRV9jii3NtpMos1+JiClg40=;
-	t=1797423026; x=1798632626; b=mV2WTIXrTXENABVXkebJL3aHVds0Taz0wyUJ76i6BVXzb6a
-	mIx5wIRY6QzJzCtPw0Adn7ILEqZnVMJyCiknrsdFQwciMwqzxuWwCdhtYanFje749yDoPTFHUAdOY
-	bcUUPjt851FIaY6w+/KKEMTvW4ZZSaEic0QQ2w829QbNZEtzsn4EDWBm9aZLkKtRpyTdGvNiipweh
-	XtlWJFaJwUYftt3bwOg5Q7gAOc8s3wqOCQoeQvfKk/CoYRVhjIoh890b8GgmaDwQZpGgUDL7M67gE
-	JZoNh22ERkUCF8Y7aRGQ7RWuylt8eUpF/jcBwsSLpIR4fJJnak1H5pVfXUFAWplQ==;
+	Resent-Cc:Resent-Message-ID; bh=zTYoqm/bAkr73c3Q0tvj3SZ3e5PT5ldq+4I38KfmOt8=;
+	t=1797423028; x=1798632628; b=r9aU69BfcB1jllc5SK8iYTORHYILGHf2CO0vtS8z+G6EvEK
+	sbvsOrBwcuFrXAfbxVYrFSTmxXQPUCHikdKWbJWKiTgFmdW+jl6MxiHO9dW9cbe2lY2lm1qTvVUEg
+	VF9Si5rJDQgpa20ue9jE23rQtduRv4a1Ss7b5dLfAgSKJtj92+6Jm8XZUcYCpW+PN/8sAol4QfZMn
+	EggPmFNs9F/1hzR9W5O6Q9bakg6cG+VjBJrdzy/F/OHjVRzM5TjY/4NqOZSbsVPZ2O3lJ+5enp4+m
+	SsMTC8/W/ZadNXQrfEcRpxii8oCYvNy4nUz0UApxxs5TrwE+6LjlvmwoWX2VEkcQ==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xdnpv-00000002aom-3Ueq;
-	Wed, 16 Dec 2026 13:10:24 +0100
+	id 1xdnpx-00000002aom-33fw;
+	Wed, 16 Dec 2026 13:10:26 +0100
 From: Johannes Berg <johannes@sipsolutions.net>
 To: linux-wireless@vger.kernel.org
 Cc: Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH v2 27/30] wifi: mac80211: handle 802.11 encap at TXQ dequeue
-Date: Wed, 16 Dec 2026 13:07:28 +0100
-Message-ID: <20261216130817.ec7240bcafe4.I6af811371efe7674df032a431aabb876af5f5661@changeid>
+Subject: [PATCH v2 28/30] wifi: mac80211: split some TX code into helpers
+Date: Wed, 16 Dec 2026 13:07:29 +0100
+Message-ID: <20261216130817.f938449d3135.I37886247eec44a5ac0b5af3a5cd03f72d8916def@changeid>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216120817.121243-32-johannes@sipsolutions.net>
 References: <20261216120817.121243-32-johannes@sipsolutions.net>
@@ -68,300 +68,185 @@ Content-Transfer-Encoding: 8bit
 
 From: Johannes Berg <johannes.berg@intel.com>
 
-Now that fast-xmit and encapsulation offload frames both go
-on the TXQ in ethernet format, it's not as relevant whether
-or not the device can do it, defer that decision to dequeue
-time.
-
-This is mostly preparation work, the next commits change it
-so that all (unicast data) frames go onto the TXQs without
-conversion first.
+Split the dynamic powersave, control port protocol flags
+handling and frame resizing out of the TX code into a few
+helper functions to be used later.
 
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 ---
- net/mac80211/sta_info.c |   6 --
- net/mac80211/tx.c       | 140 +++++++++++++++++++++++++++++-----------
- 2 files changed, 102 insertions(+), 44 deletions(-)
+ net/mac80211/tx.c | 83 +++++++++++++++++++++++++++++------------------
+ 1 file changed, 52 insertions(+), 31 deletions(-)
 
-diff --git a/net/mac80211/sta_info.c b/net/mac80211/sta_info.c
-index 63ba4113df6a..1537af76648f 100644
---- a/net/mac80211/sta_info.c
-+++ b/net/mac80211/sta_info.c
-@@ -2255,9 +2255,6 @@ static bool ieee80211_sta_ps_from_txqs(const struct sta_info *sta)
- {
- 	struct ieee80211_local *local = sta->local;
- 
--	if (sta->sdata->vif.offload_flags & IEEE80211_OFFLOAD_ENCAP_ENABLED)
--		return false;
--
- 	return !local->ops->release_buffered_frames ||
- 	       local->ops->allow_buffered_frames;
- }
-@@ -2267,9 +2264,6 @@ static bool ieee80211_sta_ps_frame_ends_bu(struct sk_buff *skb)
- {
- 	struct ieee80211_hdr *hdr = (void *)skb->data;
- 
--	if (IEEE80211_SKB_CB(skb)->flags & IEEE80211_TX_CTL_HW_80211_ENCAP)
--		return true;
--
- 	return !ieee80211_has_morefrags(hdr->frame_control);
- }
- 
 diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index b5169f9abca5..5b8c863cccf4 100644
+index 5b8c863cccf4..5e6745bee00d 100644
 --- a/net/mac80211/tx.c
 +++ b/net/mac80211/tx.c
-@@ -3869,8 +3869,7 @@ static bool ieee80211_xmit_fast_queue(struct ieee80211_sub_if_data *sdata,
- 	info->flags = IEEE80211_TX_CTL_FIRST_FRAGMENT |
- 		      IEEE80211_TX_CTL_DONTFRAG |
- 		      IEEE80211_TX_INTFL_NEED_80211_ENCAP;
--	info->control.flags = IEEE80211_TX_CTRL_FAST_XMIT |
--			      u32_encode_bits(IEEE80211_LINK_UNSPECIFIED,
-+	info->control.flags = u32_encode_bits(IEEE80211_LINK_UNSPECIFIED,
- 					      IEEE80211_TX_CTRL_MLO_LINK);
- 
- #ifdef CONFIG_MAC80211_DEBUGFS
-@@ -4023,6 +4022,14 @@ static bool ieee80211_amsdu_subframe(struct ieee80211_local *local,
- 	return true;
+@@ -188,45 +188,44 @@ static __le16 ieee80211_duration(struct ieee80211_tx_data *tx,
+ 	return cpu_to_le16(dur);
  }
  
-+static bool ieee80211_can_use_fast_xmit(struct sk_buff *skb)
-+{
-+	u16 ethertype = (skb->data[12] << 8) | skb->data[13];
-+
-+	/* length "ethertype" doesn't go with RFC 1042 header */
-+	return ethertype >= ETH_P_802_3_MIN;
-+}
-+
- static void ieee80211_tx_build_amsdu(const struct ieee80211_tx_data *tx,
- 				     const struct txq_info *txqi,
- 				     struct fq_flow *flow,
-@@ -4047,6 +4054,10 @@ static void ieee80211_tx_build_amsdu(const struct ieee80211_tx_data *tx,
- 	    skb_is_gso(head))
- 		return;
- 
-+	/* don't aggregate frames with status request */
-+	if (IEEE80211_SKB_CB(head)->status_data_idr)
-+		return;
-+
- 	if (sta->sta.cur->max_rc_amsdu_len)
- 		max_amsdu_len = min_t(int, max_amsdu_len,
- 				      sta->sta.cur->max_rc_amsdu_len);
-@@ -4082,8 +4093,8 @@ static void ieee80211_tx_build_amsdu(const struct ieee80211_tx_data *tx,
- 
- 		info = IEEE80211_SKB_CB(skb);
- 		if (!(info->flags & IEEE80211_TX_INTFL_NEED_80211_ENCAP) ||
--		    !(info->control.flags & IEEE80211_TX_CTRL_FAST_XMIT) ||
--		    skb_is_gso(skb))
-+		    !ieee80211_can_use_fast_xmit(skb) ||
-+		    info->status_data_idr || skb_is_gso(skb))
- 			break;
- 
- 		if (len + pad + skb->len + sizeof(rfc1042_header) + 2 >
-@@ -4124,38 +4135,106 @@ static void ieee80211_tx_build_amsdu(const struct ieee80211_tx_data *tx,
- 	spin_unlock_bh(&fq->lock);
- }
- 
-+static bool ieee80211_hw_can_encap(const struct ieee80211_tx_data *tx,
-+				   bool ps_release)
-+{
-+	struct ieee80211_sub_if_data *sdata = tx->sta ? tx->sta->sdata :
-+							tx->sdata;
-+	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(tx->skb);
-+	struct ieee80211_sub_if_data *bss = sdata;
-+	u32 flags;
-+
-+	/* PS release has 802.11 header flags we set */
-+	if (ps_release ||
-+	    (tx->sta && (test_sta_flag(tx->sta, WLAN_STA_PS_STA) ||
-+			 test_sta_flag(tx->sta, WLAN_STA_PS_DRIVER))))
-+		return false;
-+
-+	if (sdata->vif.type == NL80211_IFTYPE_AP_VLAN)
-+		bss = container_of(sdata->bss, struct ieee80211_sub_if_data,
-+				   u.ap);
-+	flags = bss->vif.offload_flags;
-+
-+	if (!(flags & IEEE80211_OFFLOAD_ENCAP_ENABLED) ||
-+	    (sdata->wdev.use_4addr && !(flags & IEEE80211_OFFLOAD_ENCAP_4ADDR)) ||
-+	    (!tx->sta && !(flags & IEEE80211_OFFLOAD_ENCAP_MCAST)))
-+		return false;
-+
-+	if (info->control.flags & IEEE80211_TX_CTRL_PORT_CTRL_PROTO)
-+		return false;
-+
-+	return !tx->key ||
-+	       (tx->key->flags & KEY_FLAG_UPLOADED_TO_HARDWARE &&
-+		tx->key->conf.cipher != WLAN_CIPHER_SUITE_TKIP);
-+}
-+
-+static void ieee80211_8023_tx_stats(struct sta_info *sta, struct sk_buff *skb)
-+{
-+	int ac = skb_get_queue_mapping(skb);
-+
-+	dev_sw_netstats_tx_add(skb->dev, 1, skb->len);
-+	if (sta) {
-+		sta->deflink.tx_stats.packets[ac]++;
-+		sta->deflink.tx_stats.bytes[ac] += skb->len;
-+	}
-+}
-+
-+static void ieee80211_set_hw_encap(struct ieee80211_tx_data *tx,
-+				   struct ieee80211_txq *txq)
-+{
-+	struct sk_buff *skb = tx->skb;
-+	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
-+
-+	info->control.flags |= IEEE80211_TX_CTRL_MLO_LINK_UNSPEC;
-+	info->hw_queue = txq->vif->hw_queue[skb_get_queue_mapping(skb)];
-+
-+	ieee80211_8023_tx_stats(tx->sta, skb);
-+}
-+
- static int ieee80211_txq_build_hdr(struct ieee80211_tx_data *tx,
- 				   const struct txq_info *txqi,
- 				   struct fq_flow *flow)
- 	__must_hold_shared(RCU)
+-/* tx handlers */
+-static ieee80211_tx_result debug_noinline
+-ieee80211_tx_h_dynamic_ps(struct ieee80211_tx_data *tx)
++static void ieee80211_tx_dynamic_ps(struct ieee80211_sub_if_data *sdata,
++				    struct sk_buff *skb)
  {
--	const struct ieee80211_fast_tx *fast_tx;
- 	struct sk_buff *skb = tx->skb;
- 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
-+	struct ieee80211_sub_if_data *sdata = tx->sdata;
-+	const struct ieee80211_fast_tx *fast_tx = NULL;
- 	struct ethhdr eth;
+-	struct ieee80211_local *local = tx->local;
++	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
++	struct ieee80211_local *local = sdata->local;
+ 	struct ieee80211_if_managed *ifmgd;
+-	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(tx->skb);
  
- 	info->flags &= ~IEEE80211_TX_INTFL_NEED_80211_ENCAP;
-+	info->control.flags = u32_replace_bits(info->control.flags,
-+					       IEEE80211_LINK_UNSPECIFIED,
-+					       IEEE80211_TX_CTRL_MLO_LINK);
+ 	/* driver doesn't support power save */
+ 	if (!ieee80211_hw_check(&local->hw, SUPPORTS_PS))
+-		return TX_CONTINUE;
++		return;
  
-+	if (WARN_ON_ONCE(!tx->sta)) {
-+		ieee80211_free_txskb(&tx->local->hw, skb);
-+		return -EINVAL;
-+	}
+ 	/* hardware does dynamic power save */
+ 	if (ieee80211_hw_check(&local->hw, SUPPORTS_DYNAMIC_PS))
+-		return TX_CONTINUE;
++		return;
+ 
+ 	/* dynamic power save disabled */
+ 	if (local->hw.conf.dynamic_ps_timeout <= 0)
+-		return TX_CONTINUE;
++		return;
+ 
+ 	/* we are scanning, don't enable power save */
+ 	if (local->scanning)
+-		return TX_CONTINUE;
++		return;
+ 
+ 	if (!local->ps_sdata)
+-		return TX_CONTINUE;
++		return;
+ 
+ 	/* No point if we're going to suspend */
+ 	if (local->quiescing)
+-		return TX_CONTINUE;
++		return;
+ 
+ 	/* dynamic ps is supported only in managed mode */
+-	if (tx->sdata->vif.type != NL80211_IFTYPE_STATION)
+-		return TX_CONTINUE;
++	if (sdata->vif.type != NL80211_IFTYPE_STATION)
++		return;
+ 
+ 	if (unlikely(info->flags & IEEE80211_TX_INTFL_OFFCHAN_TX_OK))
+-		return TX_CONTINUE;
++		return;
+ 
+-	ifmgd = &tx->sdata->u.mgd;
++	ifmgd = &sdata->u.mgd;
+ 
+ 	/*
+ 	 * Don't wakeup from power save if u-apsd is enabled, voip ac has
+@@ -243,8 +242,8 @@ ieee80211_tx_h_dynamic_ps(struct ieee80211_tx_data *tx)
+ 	 */
+ 	if ((ifmgd->flags & IEEE80211_STA_UAPSD_ENABLED) &&
+ 	    (ifmgd->uapsd_queues & IEEE80211_WMM_IE_STA_QOSINFO_AC_VO) &&
+-	    skb_get_queue_mapping(tx->skb) == IEEE80211_AC_VO)
+-		return TX_CONTINUE;
++	    skb_get_queue_mapping(skb) == IEEE80211_AC_VO)
++		return;
+ 
+ 	if (local->hw.conf.flags & IEEE80211_CONF_PS) {
+ 		ieee80211_stop_queues_by_reason(&local->hw,
+@@ -258,10 +257,17 @@ ieee80211_tx_h_dynamic_ps(struct ieee80211_tx_data *tx)
+ 
+ 	/* Don't restart the timer if we're not disassociated */
+ 	if (!ifmgd->associated)
+-		return TX_CONTINUE;
++		return;
+ 
+ 	mod_timer(&local->dynamic_ps_timer, jiffies +
+ 		  msecs_to_jiffies(local->hw.conf.dynamic_ps_timeout));
++}
 +
-+	/* use sta->sdata for VLAN, info->control.vif is the AP */
-+	sdata = tx->sta->sdata;
- 	fast_tx = rcu_dereference(tx->sta->fast_tx);
--	if (fast_tx && fast_tx->key == tx->key) {
-+
-+	/* if key changed the header template might have changed */
-+	if (fast_tx && fast_tx->key == tx->key &&
-+	    ieee80211_can_use_fast_xmit(skb)) {
- 		memcpy(&eth, skb->data, ETH_HLEN - 2);
- 		if (ieee80211_fast_tx_encap(tx->sdata, fast_tx, skb,
- 					    eth.h_dest, eth.h_source)) {
- 			ieee80211_free_txskb(&tx->local->hw, skb);
- 			return -ENOMEM;
- 		}
-+		info->control.flags |= IEEE80211_TX_CTRL_FAST_XMIT;
- 		ieee80211_tx_build_amsdu(tx, txqi, flow, fast_tx);
- 		return 0;
++/* tx handlers */
++static ieee80211_tx_result debug_noinline
++ieee80211_tx_h_dynamic_ps(struct ieee80211_tx_data *tx)
++{
++	ieee80211_tx_dynamic_ps(tx->sdata, tx->skb);
+ 
+ 	return TX_CONTINUE;
+ }
+@@ -588,17 +594,24 @@ ieee80211_tx_h_ps_buf(struct ieee80211_tx_data *tx)
+ 		return ieee80211_tx_h_multicast_ps_buf(tx);
+ }
+ 
+-static ieee80211_tx_result debug_noinline
+-ieee80211_tx_h_check_control_port_protocol(struct ieee80211_tx_data *tx)
++static void
++ieee80211_tx_set_ctrl_port_flags(const struct ieee80211_sub_if_data *sdata,
++				 struct sk_buff *skb)
+ {
+-	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(tx->skb);
++	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+ 
+-	if (unlikely(tx->sdata->control_port_protocol == tx->skb->protocol)) {
+-		if (tx->sdata->control_port_no_encrypt)
++	if (unlikely(sdata->control_port_protocol == skb->protocol)) {
++		if (sdata->control_port_no_encrypt)
+ 			info->flags |= IEEE80211_TX_INTFL_DONT_ENCRYPT;
+ 		info->control.flags |= IEEE80211_TX_CTRL_PORT_CTRL_PROTO;
+ 		info->flags |= IEEE80211_TX_CTL_USE_MINRATE;
  	}
++}
++
++static ieee80211_tx_result debug_noinline
++ieee80211_tx_h_check_control_port_protocol(struct ieee80211_tx_data *tx)
++{
++	ieee80211_tx_set_ctrl_port_flags(tx->sdata, tx->skb);
  
--	info->control.flags &= ~IEEE80211_TX_CTRL_FAST_XMIT;
--
--	/* use sta->sdata for VLAN, info->control.vif is the AP */
--	skb = ieee80211_build_hdr(tx->sta->sdata, skb, tx->sta);
-+	skb = ieee80211_build_hdr(sdata, skb, tx->sta);
- 	if (IS_ERR(skb))
- 		return PTR_ERR(skb);
- 
--	ieee80211_set_qos_hdr(tx->sta->sdata, skb);
-+	ieee80211_set_qos_hdr(sdata, skb);
- 	dev_sw_netstats_tx_add(skb->dev, 1, skb->len);
- 	tx->skb = skb;
+ 	return TX_CONTINUE;
+ }
+@@ -2190,15 +2203,13 @@ static int ieee80211_skb_resize(struct ieee80211_sub_if_data *sdata,
  	return 0;
-@@ -4272,12 +4351,13 @@ static struct sk_buff *__ieee80211_tx_dequeue(struct ieee80211_hw *hw,
- 		info->flags |= (IEEE80211_TX_CTL_AMPDU |
- 				IEEE80211_TX_CTL_DONTFRAG);
+ }
  
--	/* the fast-xmit check here distinguishes from HW offload */
--	if (info->flags & IEEE80211_TX_INTFL_NEED_80211_ENCAP &&
--	    info->control.flags & IEEE80211_TX_CTRL_FAST_XMIT) {
--		if (ieee80211_txq_build_hdr(&tx, txqi, flow))
-+	if (info->flags & IEEE80211_TX_INTFL_NEED_80211_ENCAP) {
-+		if (ieee80211_hw_can_encap(&tx, ps_release))
-+			ieee80211_set_hw_encap(&tx, txq);
-+		else if (ieee80211_txq_build_hdr(&tx, txqi, flow))
- 			goto begin;
- 		skb = tx.skb;
-+		info = IEEE80211_SKB_CB(skb);
- 		hdr = (struct ieee80211_hdr *)skb->data;
+-void ieee80211_xmit(struct ieee80211_sub_if_data *sdata,
+-		    struct sta_info *sta, struct sk_buff *skb)
+-	__must_hold_shared(RCU)
++static int ieee80211_tx_resize(struct ieee80211_sub_if_data *sdata,
++			       struct sk_buff *skb)
+ {
+-	struct ieee80211_local *local = sdata->local;
++	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+ 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+-	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *) skb->data;
+-	int headroom;
+ 	enum ieee80211_encrypt encrypt;
++	int headroom;
+ 
+ 	if (info->flags & IEEE80211_TX_INTFL_DONT_ENCRYPT)
+ 		encrypt = ENCRYPT_NO;
+@@ -2207,13 +2218,23 @@ void ieee80211_xmit(struct ieee80211_sub_if_data *sdata,
+ 	else
+ 		encrypt = ENCRYPT_DATA;
+ 
+-	headroom = local->tx_headroom;
++	headroom = sdata->local->tx_headroom;
+ 	if (encrypt != ENCRYPT_NO)
+ 		headroom += IEEE80211_ENCRYPT_HEADROOM;
+ 	headroom -= skb_headroom(skb);
+ 	headroom = max_t(int, 0, headroom);
+ 
+-	if (ieee80211_skb_resize(sdata, skb, headroom, encrypt)) {
++	return ieee80211_skb_resize(sdata, skb, headroom, encrypt);
++}
++
++void ieee80211_xmit(struct ieee80211_sub_if_data *sdata,
++		    struct sta_info *sta, struct sk_buff *skb)
++{
++	struct ieee80211_local *local = sdata->local;
++	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
++	struct ieee80211_hdr *hdr;
++
++	if (ieee80211_tx_resize(sdata, skb)) {
+ 		ieee80211_free_txskb(&local->hw, skb);
+ 		return;
  	}
- 
-@@ -5046,6 +5126,9 @@ static bool ieee80211_tx_8023(struct ieee80211_sub_if_data *sdata,
- 
- 	skb_list_walk_safe(skb, skb, next) {
- 		skb_mark_not_on_list(skb);
-+		/* frames from the pending queue were counted already */
-+		if (!txpending)
-+			ieee80211_8023_tx_stats(sta, skb);
- 		if (!__ieee80211_tx_8023(sdata, skb, sta, txpending))
- 			ret = false;
- 	}
-@@ -5062,7 +5145,7 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 	struct ieee80211_chanctx_conf *chanctx_conf;
- 	struct tid_ampdu_tx *tid_tx = NULL;
- 	struct sk_buff *seg, *next;
--	unsigned int skbs = 0, len = 0;
-+	unsigned int len = 0;
- 	u16 queue;
- 	u8 tid;
- 
-@@ -5079,17 +5162,8 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 
- 	if (sta)
- 		tid_tx = rcu_dereference(sta->ampdu_mlme.tid_tx[tid]);
--	if (tid_tx) {
--		if (!test_bit(HT_AGG_STATE_OPERATIONAL, &tid_tx->state)) {
--			/* fall back to non-offload slow path */
--			__ieee80211_subif_start_xmit(skb, dev, 0,
--						     IEEE80211_TX_CTRL_MLO_LINK_UNSPEC);
--			return;
--		}
--
--		if (tid_tx->timeout)
--			tid_tx->last_tx = jiffies;
--	}
-+	if (tid_tx && tid_tx->timeout)
-+		tid_tx->last_tx = jiffies;
- 
- 	skb = ieee80211_tx_skb_fixup(skb, ieee80211_sdata_netdev_features(sdata));
- 	if (!skb)
-@@ -5121,7 +5195,6 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 		info->control.hw_key = &key->conf;
- 
- 	skb_list_walk_safe(skb, seg, next) {
--		skbs++;
- 		len += seg->len;
- 		if (seg != skb)
- 			memcpy(IEEE80211_SKB_CB(seg), info, sizeof(*info));
-@@ -5130,13 +5203,6 @@ static void ieee80211_8023_xmit(struct ieee80211_sub_if_data *sdata,
- 	if (unlikely(sk_requests_wifi_status(skb->sk)))
- 		ieee80211_store_ack_skb(local, skb, 0);
- 
--	dev_sw_netstats_tx_add(dev, skbs, len);
--
--	if (sta) {
--		sta->deflink.tx_stats.packets[queue] += skbs;
--		sta->deflink.tx_stats.bytes[queue] += len;
--	}
--
- 	ieee80211_tpt_led_trig_tx(local, len);
- 
- 	ieee80211_tx_8023(sdata, skb, sta, false);
-@@ -6691,9 +6757,7 @@ ieee80211_get_buffered_bc(struct ieee80211_hw *hw,
- 	spin_lock(&local->fq.lock);
- 	if (!txq_has_queue(vif->txq)) {
- 		clear_bit(IEEE80211_TXQ_MCAST_PS, &txqi->flags);
--	} else if (skb &&
--		   !(IEEE80211_SKB_CB(skb)->flags &
--		     IEEE80211_TX_CTL_HW_80211_ENCAP)) {
-+	} else if (skb) {
- 		struct ieee80211_hdr *hdr = (void *)skb->data;
- 
- 		/* inform PS stations about more buffered frames */
 -- 
 2.56.1
 
