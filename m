@@ -1,110 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418752;
-	b=pRUn6rEGcns41h69iP8Q7xCdriLGLPBTO34858V+Zsb1oVfBWPwthU4c30G+wvN9Vgbb
-	 MYVDLPsh9gWE6r8ty7XqidK4cxypz98K0Ku3piV5lHmCqaJ3qQ49Af5P3sFpBD5mlEYvP
-	 fuQi8WY8at/sfuookrPSlC9rcij+/Ds61ScDHdN5wSS05Yv2O9bnPDHXdcyrFt6QeetIn
-	 OfpNrcvRB2FGHK2vW2PRPqCDBR+ebo85Y9Y4frRP6ly4F+AryqnNZsve8UzSMX0Et0Cs5
-	 PWnCMq+xm4S8kv+srY1AtWBsFhhPc8dQJbEpt9lnWnFulpO0u60qFTaMBoaw/BURoWg==
+	t=1797419825;
+	b=zQEuyg5Zh/oqZWiYfH2MTAmFULjrz2BJAkQHcTSGqW5KljUXdgYZo8Gjrc0e2Z+pr8Jx
+	 1+wiyThXkVtnB8+HuSq/+HJZyF65+EoGztF6zPCtT6vBWfoxiTIJ0d6zs5IlefFpSgTM4
+	 XOnFhRXs4DFLwU9jObG36inUlT1862OtlEsrRwSprlfKm/DXIaFymCMH8w3vfQkLn9iJ/
+	 1Qz7pVGuEJ4Xx83CoTwLYhVZV5glQobQCWa3kXijJLtRIK8l3hpKIMNFr1rt81tSNlcxo
+	 Y4QwpFWeEyk7UDoq3qTDrepyhD7HQLYKv4IyJ2EpV2Kk64dAg4cPaBNTnQUXSYVXQWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418752;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419825;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=bO329ep0TzBA3oFxLyTMWwAFFTaCfFqToQDtUzVltrE=;
-	b=T2Ptajji4Gb5v+KBEMHq10q0EX11YkQy0mQVXA2Titzmz6RxA3r6UmeY9CYn1S4nTQcu
-	 X/LgM6NMmS3SEfhCGafVo5+mHXmg+IjWIP4juceLQP5FLYDkX0MQ6xx521nNhtZKhjFii
-	 dIKARP7cciVjfo+ajNsHCJ3YMmr093yhdbuvrov1JgAv2iFKCL4vT7bonfdgOCUBheaRJ
-	 EFL+wBtdkVzXJENucZj9TLTJ2dH4Obi/NeVjxxGlzTGn6pEbwXVjKp3JIOkN6iXQmWqWC
-	 7xRZhIorqXKMJ2QdG3vUAhzuN4EOoJbvzgTB+mX+6AZIMRqbY+S9PHdYw0l0oGer/Iw==
+	bh=4FVEQWcShk7etW5UMFzmIlnEpmwWgGEdVLrwvq8Q0bk=;
+	b=fPz7fV0lmIksPMevRNTn4R8nUebCcF+ISBqgPK0R/hjQUe5LjFRWvi3BafZJaiB3Sk0X
+	 /szzU8uGIOkd5jh5vK6TRKM2sJczhKmAzG6wEG02pI6jVNz43EGvhVBKXIsp4S51VdmTF
+	 vJxTmTjifUUkNQNUDbw75v+jtbQAR17ORgSD3gqsNG+TAn9T+kJDu0rJK5N/xyhxKHrfM
+	 VInu+ji2MWuYUrqL2gaZeNvB3UVSBHsPjmmqMq8voP6RJQsRHH6noRVSF/gfB4LMbWHut
+	 fFbrHJPXois5QUlK1IZJIVuKodoifAep8OG19k5lPhT0c059iB2jtYeVvYw5dR9li/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QUGn5AlC;
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NwDpni8W;
+	arc=none smtp.remote-ip=74.125.224.100
+Received: from mail-yx1-f100.google.com (mail-yx1-f100.google.com [74.125.224.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285FA606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 10:59:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285FA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C55606A31D
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 11:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C55606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QUGn5AlC
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b95681ea37so122565a91.2
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 02:59:11 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=NwDpni8W
+Received: by mail-yx1-f100.google.com with SMTP id 956f58d0204a3-67db3a48dc6so1764697d50.3
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 03:17:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418751; x=1798023551;
+        d=1e100.net; s=20260707; t=1797419824; x=1798024624;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bO329ep0TzBA3oFxLyTMWwAFFTaCfFqToQDtUzVltrE=;
-        b=ZeeyqNwRzWRLusVyARPvwiImwaAGetJE/W8JJI2uR9nOs5u8Gfgz5KSRa7mTR/zYna
-         TAUudT+CxHh9p7G3PT4qWTrhGmT0DEia+SRqN4aPkAGvU/ZMZ999tfzt1GnNw92eqUrM
-         OqNA2h51VMXJlfyEVqcjA8iHdhZGRwGOFga1JSPyQOqmgQ3oJ6nUl15uq+LhFMGf9gyB
-         OYUE+3AAPpcnsC93J+NCk7hc4TKBg+AaTra3LkphX9dSj3nF0/Xm/RDaiEVrYXn+aO0K
-         kd1dPptFJ2Uj8Af4Roli5PZy9y2TMm6Uyo6kzY+ZXcpAjj3UQ3RSzFPdfqilpbgaJTUJ
-         2Wvw==
-X-Forwarded-Encrypted: i=1; AL+hErFVfv+GrdRknIRRhxnGP/8xMJE0TsBHhwGfqY+HUpt/SlvNL4yrCIZDsKZ0PuxQmWStNYmE/hyfvXVkhJaPTA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGG3a7hwYHQ07+cp6Txh8P9DbyyklD1rV2VPEiz6Rd4punVUtdo
-	ugzEQAWk+8tDju03jzdFY7XdhgrD2bmZQ9a6xlhBhMicY6SetF59m60QchtShh6Ud7pigwA8c7z
-	bthITbV1IKMhj/StUx6CiNw4TWW0OMmLdIJ93CXMZ2jImvVEsIQRYCwltLq6ejLYvrh7HLfbkh2
-	S4I2+/ZnkoptzxNPpdhVraUL1jNs9pzlwU+Qpwt7uV2zwwAw7w/HuIYZJHQ+ijXu+XSuYsY36tv
-	DA8W24aRLOj2pbJdDvOYuNz6A==
-X-Gm-Gg: AZFdTZcY1kMx9b6xxPqRjfhftMH8bV3Jsu75i5maMS0WPq9oQXFHE54r3Kn48+ShJYG
-	t6uhobjWyZCPUUzZOqbbWusmLDqy5qm5H/Cw7eTOkSoQ61wQaKxEDnN6pCATV5DQszfNKytGV4x
-	vgg7nxtV/Zz7QTTAP1Sdq3/9ljmdMzYe2hBLyn+qP1knaPlksi2rOMRrHY835XX4d6b/3COlWDD
-	MmA6L3y9bBM872IlSwlSWQahRXT1Qwnvh/YrYYdEZ5bumFtV5m0J4/NWkVjQ8pIJDSm/3Tbq5AR
-	vVSgTCQqK/hQmE04ATEAaFnBl5clEo9qW+rRo/hu7LoSTHWNa6ftvpm3d6UO5t1FGZmPWg6oLUa
-	D6hNKPsVJmpQHDumELseDXs8eSjte5h++zE0ImHkWKiQ8fEdnayhD3VEblFCtJtUQeoGjRU3ikE
-	m4UfM0JmQ1BuLApvYEtnuYcXTl4B2zpdlr3WTvX3OPNgkIN6LJ0A==
-X-Received: by 2002:a17:90b:3841:b0:3b4:916d:a141 with SMTP id 98e67ed59e1d1-3b94ca22df1mr1360621a91.67.1797418751326;
-        Wed, 16 Dec 2026 02:59:11 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b934b93434sm1962012a91.3.2026.12.16.02.59.10
+        bh=4FVEQWcShk7etW5UMFzmIlnEpmwWgGEdVLrwvq8Q0bk=;
+        b=w2fhgwIOQdjvQnZC9cAfsRGbHhDzdoAK0PQnMnFJ40rEtxuj46TjhMLkVma9VppxjZ
+         anRvPHS17dIohaStUa2IA2R1egjKIy3zB6AIFk8DwIVZRWy+vabWFMsj8y+7BHZZB9P7
+         1H7s/iEsSUmd8nJfl8vcxo1ia+gzdbUQjOo0jMT4YiU2ezmbEIe1y50zVWCiB/y/c5+q
+         BVoYwaBqfJNds43saP6dfP0RAFBCTi+LOG9w7x501UN/WoWbrJq3Y5KylyY0Fq6Y5iiO
+         20xjsxAxsamZxme4wtw17FwGkv7HwhfIEL+3sLm5UcHO4wmGTtcvkL0VRn4LrOED41Gs
+         bZHA==
+X-Gm-Message-State: AB4q+uHOF3a6FlwIXYllz/L/9d7rQaeII66RqYcSUtnMgZw9CoHEvmRV
+	iKNysRC/PkomkbKwXI9TymoeiOK/hAX/4gLIZoL0htx2z2iXQ2wG0ZiaiQwJIH3ab0prOBhMR2E
+	MR7slmXW2j8OIi/z9yF0TriMtPk9KMg2hUQF2FUCAKq4rsR8b8JnWxCNVRR4EVZFO7dkIIAsn+S
+	j/d2iGLsZqiPns0x1fOf24/TOZjobPAq93QTzvB9gu9XU6A9Ow4xMpk3Imq8bAhZE8j4lQXSFJP
+	TU6OgjA3rpyzn1tv5j+vSjyDiro
+X-Gm-Gg: AZFdTZd5ZNooyL/uqUvMWnWjRj9WjtNieso84bi3SDdtRsYcmkt6DjV7Dmc/yNPmPzv
+	X0iaINno4lLHnYt+Wffad2J4KabXtmnNYiKBqw8Lfvdgn6+N4v2zxyDpK8UvsGSf+wbJbRk1Lsc
+	zoj/xkFSmwjJ1YXUCDBLrjlNlsdo94Zjfv+mlLcgVUPgywF3QZwWddGpnZUg56OE0wVrXJgEoFs
+	fHxeOLhNJnp1P3sMsH/oQ4m5GYnJbddyuSl0WCBEviQ9TsfQq7FlMPKIvf2AnTYdaBfPJ4Jx2RU
+	PxoLuAtDn93q8hqJTIa5NrLKXsdpuB7L58AS13wPLBjVJh9YojWCcFDJ32tBZRzU2l0kibL3JFS
+	BRbRGIytjQjG60XWgwX5zDdYXtALGuzDWIH53SpSCZBToPmehWDsmkCY8iSwNlurkhz6gxDB5wP
+	wSLcgaVNdA9lfjiKB9F1GuJCCNp9vPyFGxhsjdjJ547YAYpa0=
+X-Received: by 2002:a05:690e:47ca:10b0:67c:a46:f448 with SMTP id 956f58d0204a3-680a5a9331dmr417905d50.72.1797419823869;
+        Wed, 16 Dec 2026 03:17:03 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-680b23de467sm3219d50.32.2026.12.16.03.17.03
         for <linux-wireless@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:59:11 -0800 (PST)
+        Wed, 16 Dec 2026 03:17:03 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921e4a71d6cso27058056d6.2
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 02:59:10 -0800 (PST)
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5d5f27b91so1621825c88.1
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 03:17:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797418750; x=1798023550; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797419822; x=1798024622; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bO329ep0TzBA3oFxLyTMWwAFFTaCfFqToQDtUzVltrE=;
-        b=QUGn5AlCF7CWBst0d1wlbqRpceyfZY157pMj3heZlvuGOz/mP1JkN0rcBpxlFRrIft
-         iLrVCzgMbWCqGnPFTmRXkVvufmYNCgNltj2rUa06x1oLaHDA2dfAZTsnbV6XOA54N8O2
-         FXH/08/BdbLtVGFU90kJcDzq7jjUO6JrLKDZg=
-X-Forwarded-Encrypted: i=1; AL+hErF1KRTjNx4s8dBkYhCRRCg4thCIiLTn0ZgPTtP7fkGC8ayXRBs23ChF3qQCDpi1xiBaF2e3wqCfuEOgxjAmmg==@vger.kernel.org
-X-Received: by 2002:a05:6214:5b03:b0:91e:9437:95a6 with SMTP id 6a1803df08f44-9243681d51dmr26857256d6.47.1797418749931;
-        Wed, 16 Dec 2026 02:59:09 -0800 (PST)
-X-Received: by 2002:a05:6214:5b03:b0:91e:9437:95a6 with SMTP id 6a1803df08f44-9243681d51dmr26857106d6.47.1797418749514;
-        Wed, 16 Dec 2026 02:59:09 -0800 (PST)
+        bh=4FVEQWcShk7etW5UMFzmIlnEpmwWgGEdVLrwvq8Q0bk=;
+        b=NwDpni8WU25qYcUewY55zfIW3vxwoKxBzhvGYp78WpSQnVgIx9vzT4LW7HvJHeEyti
+         e3JJqLdC7rnOqC/eL1t2Lw8N4nwHLOIkHcpZgfb0Zd6AkNS4WkCX5Uwwy2HiJTIaxVlb
+         j0j0MsfJbacSUHPNzEeTcR4ji3Dd/1r6cVjJ8=
+X-Received: by 2002:a05:7300:f691:b0:38a:474c:f835 with SMTP id 5a478bee46e88-38a577f772cmr2277818eec.31.1797419822473;
+        Wed, 16 Dec 2026 03:17:02 -0800 (PST)
+X-Received: by 2002:a05:7300:f691:b0:38a:474c:f835 with SMTP id 5a478bee46e88-38a577f772cmr2277755eec.31.1797419821621;
+        Wed, 16 Dec 2026 03:17:01 -0800 (PST)
 Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be14csm16159876d6.3.2026.12.16.02.59.08
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5a05ec8dsm3500569eec.21.2026.12.16.03.16.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:59:09 -0800 (PST)
+        Wed, 16 Dec 2026 03:17:00 -0800 (PST)
 From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Jason Huang <Jason.Huang2@infineon.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org,
+To: Maoyi Xie <maoyixie.tju@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
 	brcm80211@lists.linux.dev,
-	wlan-kernel-dev-list@infineon.com
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: add CYW54591 SDIO support
-Date: Wed, 16 Dec 2026 11:59:06 +0100
-Message-ID: <20261216105906.1855007-1-arend.vanspriel@broadcom.com>
+	brcm80211-dev-list.pdl@broadcom.com
+Subject: Re: [PATCH wireless 0/2] wifi: brcmfmac: check a glom length and a ring index from the device
+Date: Wed, 16 Dec 2026 12:16:56 +0100
+Message-ID: <20261216111656.1962975-1-arend.vanspriel@broadcom.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209071033.3750004-1-Jason.Huang2@infineon.com>
-References: <20261209071033.3750004-1-Jason.Huang2@infineon.com>
+In-Reply-To: <20261201091215.3661018-1-maoyixie.tju@gmail.com>
+References: <20261201091215.3661018-1-maoyixie.tju@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -117,21 +113,27 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed, 09 Dec 2026 15:10:33 +0800, Jason Huang wrote:
-> The SDIO device table does not match the Cypress vendor IDs for
-> CYW54590, CYW54591 and CYW54594, and the firmware table has no mapping
-> for their 0x4355 chip ID.
+On Tue, 01 Dec 2026 17:12:13 +0800, Maoyi Xie wrote:
+> These patches add two checks on values that the device sends. Patch 1
+> rejects an SDIO glom descriptor whose lengths add up to more than
+> U16_MAX. Patch 2 rejects a D2H ring write index at or above the ring
+> depth on PCIe.
 >
-> Add the device IDs and bind them to the CYW firmware interface. Map
-> chip ID 0x4355 to the brcmfmac54591-sdio firmware basename using the
-> existing BRCM_CC_4355_CHIP_ID definition.
+> Both bugs were found with a CodeQL-based static analysis tool that we
+> are developing. Each bug was reproduced in a userspace harness under
+> AddressSanitizer. Not tested on hardware. Compile-tested with W=1 on
+> next-20261116.
+>
+> I used an LLM to help write the harnesses and these patches.
 
-The change renames the existing 89359 identifier to 89459; please
-explain that correction in the commit message.
+These are long-standing issues reproduced in userspace harnesses, without a
+confirmed high-impact hardware or security report, so they should go through
+wireless-next rather than wireless.
 
-Checkpatch also reports that Ting-Ying Li's in-body From address uses
-cypress.com while the Signed-off-by uses infineon.com. Please make those
-consistent on a resend.
+Before I acknowledge the patches, please identify the LLM/tool and summarize
+how it was used to produce the patches, including the relevant prompt or a
+prompt summary. A reply here is sufficient; there is no need to resend solely
+for this disclosure.
 
 Regards,
 Arend
