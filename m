@@ -1,92 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797461170;
-	b=elxAT7l0cRwukW7zqFHqYq3fpArCIjVxcUKczHd+bYqFpyhIOvsca0wIbsgTqPUT/8/v
-	 SfgK+qHYgbuyugoZO2FwcxI4V3milynPhP596ZIci4ZpLJfmQ4HmoBYbo8uJKVY7rwHPf
-	 Oiib0MBRU47xNZVWbeuJ6V8DgXM8qgIbh1ZWO8Xw5f/TX5pT/knR/K3wv6ZzC92x1vgh8
-	 HoGvMiG8V2Uprit8JqsVAKPzGM5KizfoqG/wLsaQ/hbSaYfBk5NmHoN8Q3U7WQlonGlil
-	 NM1JjMoDLmOpR+WBP2yiT9h/0yq3fAXbkUDQv1N1HMH1otx5FL3rHlG/BqLg976M8XQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797461170;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797461803;
+	b=vz87ONJQemlKzPgoc92ukKAv43IrdaHDsZlCGh4gAjD6D/iSdqtpaGtj2uZbYAnvS4fj
+	 sxy7c/rAfsxWO1nXE4FWJwbo4n6yi98thFKwHsF2dHzPw/NcEgSUZvjwH0S8JDDVj0noK
+	 D6kS3Qgoca2ZDLea7/NJxX9c316VFZOLMNO2UyJW4xDlJ1nLHZAbYUs50BT2z/8ILopiN
+	 3MC0F8RosssEn0tOexlzONWxen61/Ytz7/cYmmgQpmA77SkKmN3g8tguuTcCCYyV8zlTK
+	 rEoJubg15qy7xiCme77dDdpGUuM66YWdXiLClwD+OnqTCym0xaAb3dDxMKkMaGqmX8A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461803;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1qHXcuiWbTzHJawBkYAzRMd/7TjdDl866XbCbClvNDs=;
-	b=EgvG8lT31eT+7PStX28BfNfeGyCUoP91yiZBx0evVa8OTIVpMK2RkSnL+cT3kv4g0nWl
-	 P7N8g+a3gLXAhcW8DA+uxHJsgR+/NyF9ev02HnWlaHEuIb6j5AhlTIR6CZBX1nPzJwDMV
-	 4gAe5ZZv0Cqq6Emv4mE+FjVRMrQlEfkez8GPaMNg5kdhkXbxZgJP5JIaGaeJoX2ItEtE1
-	 UwXF2NtABA7jALumWDkvI2Q4y67fPtnM58IgUyma8D6aYtxGn15dEVJlYQ+DKhRAmAh8D
-	 pk195D9Y7Io9tvWoswvvOgjJNoyd9jRHQ1X5EkDkW/vLuBqzoXpSnrRhCY849RRFUTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=Bd8pVb0y1QyAnNUUtFP4Cye4iTFcRf0KjNAf0zpCIh8=;
+	b=P+m93qyJDeeWbebDtqSVfZRQvECfaP/O8T7vr/KfF+qPCy1gWXohuV8abKW9a8Kuye1b
+	 XBe1nOcTM3UH7RduCCECzpeQyGbTGOLlvC2n0nHvM3Vgs1R19Z3lURUpdWAa7zWG/foz8
+	 YwtFQjRe1936sbZx8LT3XrvEg/c+WkPgRleckNjln1Neh3zMBl04YmDMg/p+YCYekcbWc
+	 oVe2ZpyctoaKiccOYDEqt/zywj1cSs37Bj0kYVXMVTjZxhvqqiovfh47XayjFsTO0Gcqi
+	 ZEWR0N8VzZWDXOuu5rMgsmiyC9wMMkZjxNeSBVXTt7yun4c84HD2Y9NPUgC6RwCrJMw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="e/6h64eO";
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VnmEYICh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9875F606A32A
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 22:46:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9875F606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8068A606A31D
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 22:56:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8068A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e/6h64eO
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so1599505e9.1
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 14:46:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VnmEYICh
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-921d59aa5d2so331816d6.0
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 14:56:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797461802; cv=none;
+        d=google.com; s=arc-20260327;
+        b=n+jonnuOUsVGH0j/XgueBf4nsi5f0i2HYyuAZVuOmhlWR8NJsgCjCIfKLH29W8EjIz
+         zg0/wYbscWga8/fWoniWznoJNLHB5O5BUUKLwO/ldqlZnQK3h3hs7GhASLO4NNf1tESP
+         vuyFkNyZxEVdrwSMQoyoMhschoLn2khwu+EAE/ZLcNjqEDhYXitciB/vcw7KlqtGrA3X
+         af72111DbLz27XN77+YW6aHaVcgBamo5v5kIIK5Zl2xu/jYgiEcfZYAXNY/bFtrMC5ul
+         Zy1scBVQ0GaYn0BlcfcWtozEyJWwrqF3hk6KhsFqg5JnQFac8RdI41bENFljE8t8xi7a
+         FvJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Bd8pVb0y1QyAnNUUtFP4Cye4iTFcRf0KjNAf0zpCIh8=;
+        fh=g4qIvl6/31HtnerxyVK37f4FNVcorEF6JuBH5wiMpis=;
+        b=OpMGtIJJcBWzqbfFVc1IVW8Qsh33Z43TfzavYVywqKofssk0CPzJcybld3OJrO8rcP
+         rS8FIldAUtQh+FgjDB4wzd9ii3GsRrD4G++tXu1MGbOK+nXLc2YbE4GScCn4q05a/pV/
+         2LHCzORIMWp+wjy6kpTCIBYoDR2dwhQyUsJyLbTYONyp/9aYwOKqeKNbu7lYnFnSEm6q
+         Sp2kLrOBiAInCusNxvtYCYHfr+vpqbLlIMqAk4FdEapt189QAVQCxJTD7usjeqfBtKh5
+         hIMSGnaKddX4S56U+Yjv8hVV3i1+KCELVsEdHa9Hp26WgV5cMX3zw3OBSiHOKVeOfm49
+         3OOA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797461165; x=1798065965; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1qHXcuiWbTzHJawBkYAzRMd/7TjdDl866XbCbClvNDs=;
-        b=e/6h64eO/UHEYZMJ4S2FpLchO+pYoP+DpaYiGIeD6PE7rvVmwDs+V7agUW8sRlQI/l
-         bMHCyC6Mvr68kxYErnuzCL1Suq/+yJCi37Hns/xrMQTUNA85j8yDGNJaZVOm+xQfXgcS
-         ob+Irqc5+ADxuC0zsnHd1gDbSgj7cBqZl1x+uVTLSUIQRyM7NOUEo94nZlCAQLGiiChl
-         Ib9S3eGIH7WCpB1/3iI466xE75QP0OXRqQGgb6NAyjX3oyQ0+DTr3rtA6+3nJMRkyLHK
-         QocOrYkZnVQd9AXHFpqFVPEE0BLEsvI5NvEiuNXB7JvtsotE5imFLKamCPiARMLV0cV1
-         /DqA==
+        d=gmail.com; s=20260707; t=1797461802; x=1798066602; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Bd8pVb0y1QyAnNUUtFP4Cye4iTFcRf0KjNAf0zpCIh8=;
+        b=VnmEYIChwguUifuAL7fCbEdWOq8QmNqjRe6WZveClUEclmPHNJuBtfMKR9DaLbKHQ9
+         yuDCqHhQhA56rj4/HNqgaHVGQ4G+34x/pRt3gf/6WzWkX9SK3H7aYfbBkQuJFFaALhbw
+         +3G2zhnHJeVb0PcHtGWHPBxCkrDbYRMAcjEZyQtcuBRwDrlE06CGl2C3MdfdZPNinXFZ
+         hMq8Av/4tivEMK+T/3ydKih5iXBNR4FQQZ+N/C2jUaBYEgLuetKMkMRA9QddNG//94sk
+         sQ/Bh7HOce6uzfM1SqjeY8SmJhr5Ou6XKRLQCcM8eBla529jEqOT0Pbl3Y7XP7nXT/7Y
+         Spfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797461165; x=1798065965;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1qHXcuiWbTzHJawBkYAzRMd/7TjdDl866XbCbClvNDs=;
-        b=GgoBnS0H4DHS132tA8PKyapCaoBVZmcVMrtXGk/11q08q4JDSp7Mv1FZ4n3WfLoOET
-         1RUjuBOhrsQsrdhBmcFWBusaFEACEnc/P5TCLK6Gz7cBCaNQ9n0B6EphFB6Zhou3ulhV
-         XHLSZaEw0wYPd3HLlvGTn0n5cdm0tmrxMoUCdOgqeVUm0aqC32/Y1whXZCeZCgTSPoah
-         NZaweienMOzbLrVUymA6OmbvRsu582R8MPxvSSxup8UccpPVEuZf2Pq121uN3/HqSDDi
-         3/uDv3MKEax98gDU3iZWyM/EdDh0WmkuVc6LYYvi0dDfJPdwlu1C1zIonlqFaGuVa2tV
-         qiyw==
-X-Gm-Message-State: AB4q+uEZlqj8tkAOMEqqeCoYibxUSIWulaJ/zQidupa4pD7K1jQtqNWQ
-	g7/mDQBRB7OhsMuBlgHHyKK5iAzN82YvumJxqAdgyOCSHPtIfdddJl0+zp20
-X-Gm-Gg: AZFdTZdMCQI4MbLrFz+3hA5MhuzE/6QSw4vxBtvKqp/VXEL86MQtdGDKGpqWIAwUWaf
-	Wu0EkHS4a8clVrSE3EIsLjBymK5CMQCjD8D5J6Gf/XAe/xtjDm3psCg+UAfaEVQVMGG5LtSysYu
-	MQQeDhjuFXjaCtvPxaLbfJzQ0g/qNuyaW3OCkPwyPIIEdcoIjY2oVHDW5i/mDIrBJxdZjBGXUG/
-	0BE1uasKvHA+wz/3NMY5pz7iSQwo4E5HQHIxQsppzZRnhRFIrrRZrhRK7xAb1/bOi5pnziOrP4O
-	qCe2DMj/kz2xQKI2Pievtkr3zUBoluE875jTnNkUKBB0SNkEuwGd0f4MXG5C81m7gL5a5HHcL09
-	w0wq5wARz0YtoIp1v/7HMN4MwENEBetbOvtGY4kzmngNHfwhgmvfj2HsFNFAMnAXWlodjlMGJgV
-	jxt6GJm2wyjBBDhGNsIxbgKK0ZEMkC1k+DC3Ay38szLhcaKsCTdS1lti8VsuqdBg1s22cPI8nEs
-	wa/gjzoTzCKNxbJcckKn4MyKfkjazC79/pTXBiQ+YxvXwJ+XxBRih1dV50yJMcaTfPF8iLPEnKM
-	ecMBMukLabnmv1IVYvc/AnWkUxi47ti1DePA610t0HZPApc+8RmTYcOhcr2JEldhjah3VBg3F4s
-	CBUBcA+Yr86++Lji6Sz5gIWZbeeiwRM4lQ5ONz3+JjYjF8slQeU2CTMG6FfQqQoGjv+fZ4VfCce
-	WmDXMSnYBT
-X-Received: by 2002:a05:600c:c4a7:b0:4bd:46dd:e66e with SMTP id 5b1f17b1804b1-4bd93488a84mr70567325e9.1.1797461164826;
-        Wed, 16 Dec 2026 14:46:04 -0800 (PST)
-Received: from nn ([88.118.65.37])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b5d08sm171099965e9.14.2026.12.16.14.46.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 14:46:04 -0800 (PST)
-Sender: N B <gen.benner@gmail.com>
-From: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
-To: johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH wireless-next v4] wifi: mac80211: change the monitor channel in place under chanctx emulation
-Date: Thu, 17 Dec 2026 00:45:59 +0200
-Message-ID: <20261216224559.1079327-1-nerijus.bendziunas@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797461802; x=1798066602;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Bd8pVb0y1QyAnNUUtFP4Cye4iTFcRf0KjNAf0zpCIh8=;
+        b=KFw5U1OFeS7At3cV0VFm5E/RkDTJN4HbQp1AFDDdq9l0FNdQGjRLLXdGGKvsdrPOfL
+         Ky9fZPhlqbzafKd7jhJk+PSGa0tAcCU6rXgYih1N5M9jkCz4FNKjgm0qd85qMowiFY+S
+         u/HxwN7r3DsBeuMEX1wr8rONxotiYJspJ39+NmgFESfBIF3Pgvw/3rKP+hB0rvkGsZJz
+         kLo9twqeudzllOvtsJ9lHm4hZPBpWuzjrwR/KOf8LwXZXdVgLyLkIvYtcrd+iGbj1Z8C
+         A/XZwqfBwwG0cXh9JnAqiq4qjAtin0wG+lN4VVXnWQJlV3WxT3rU4bCeE4I34b0kZoNZ
+         BcHw==
+X-Gm-Message-State: AB4q+uHGRdVzjuRwBzFQnQtGJAuW/JUQrR/f6otL9c7fbW+UBJUuksS5
+	chhKgL4sBeK7MaShVT+zu0X4cj0x/cRaLFzoZgxmhUltuedqTDZ5CGjjG5TiFWmOvmPhrxZEf+3
+	RrtSHWnYxqo3jqsn+/G7faSgujgTkZ1702oEp1CzzAA==
+X-Gm-Gg: AZFdTZcT656VQNC5MRteQVaYztpv7UKePmlnlp77OmPLvRCnYYw2sveCoHYgyFYnm5t
+	FYq5rffrZbJHI9DPm6Vl/ng+02uwiNC7HPU72crlKuSPY2LjzGupQFy/64CmVzLEwGBTS6MzaVp
+	a2Ne0rCjCyknCtdfHbFVAxB8r3VWV9n0lNI0KvZx5W5vdgu8IlyTFTkFxUHpkQod49OrgLWy9Tg
+	EuDVD2dcVAdXnRJERnrScOURfPLKTdWBqgInrJzCVMp0Z4UWtLRoAxnGLowraktzR4IrOOALJTJ
+	c2jcskUPdYnPkd5X7L1o0W8k4IKozsjx4YagDg7rBOeVV0EQYUdzILzKk6Dn5YnFpVtKAFyfYzG
+	jMrXdV9B0iZXGOMdDHTsHju4lxY6DpdsbUhaqigAeKF1b9yYAVvYs+5uXqMmYwLHOkrodc2l/g1
+	a2Ayy0tyNxXWBqn6V6dQNnP6RT3vcD1zwgwcIh7Pr1uYPThJ2VHj68QwfLodbyKlscnKt7vsKn9
+	w==
+X-Received: by 2002:a05:6214:19cf:b0:921:d246:a90b with SMTP id
+ 6a1803df08f44-92436690127mr74394246d6.21.1797461802290; Wed, 16 Dec 2026
+ 14:56:42 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -96,158 +101,71 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Rahil Panchmatia <panchmatiarahil@gmail.com>
+Date: Wed, 16 Dec 2026 22:56:28 +0000
+X-Gm-Features: Aa3M54pdxUysXiqQODDZkkfxw_EMIep4WzLLPSkRjyOSLdUiydG5Ylf8CoCGR0I
+Message-ID: <CALr+1TCgy1EfxY_NJXdrN9vZv5Af3VxAagph7dsz0tQCZ7geCw@mail.gmail.com>
+Subject: wifi: rtw89: NULL pointer dereference in rtw89_ops_tx when injecting
+ on a monitor interface (RTL8852CE)
+To: pkshih@realtek.com
+Cc: linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Under channel context emulation a monitor retune releases the old
-context, which configures the driver to the default channel, and then
-adds a new one, which configures it again. On a device where every
-channel change is a full chip reset, such as the AR9271 over USB, each
-retune costs two resets.
+Hi Ping-Ke,
 
-When the monitor link is the sole user of its emulated context, replace
-the context with one for the new channel and configure the driver once.
-Removing the last context is unchanged, so the device still returns to
-the default channel when the monitor goes away, and drivers with real
-channel contexts keep their current sequence.
+Injecting a frame through a monitor interface on an RTL8852CE panics
+the kernel every time. The crash is a NULL pointer dereference in
+rtw89_ops_tx, reached from ieee80211_monitor_start_xmit.
 
-Signed-off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
----
-Changes since v3: rebased on the monitor fixes ("keep the monitor
-chanreq empty without a channel", "reject a monitor channel without a
-running interface"); a failed retune now leaves through the same exit
-as a failed add, so the monitor chanreq is cleared there too.
+Hardware: RTL8852CE PCIe [10ec:c852], driver rtw89_8852ce, on a
+Gigabyte Z790 GAMING X AX (BIOS F18b)
+Kernel: 7.3.8-1-cachyos (CachyOS build of 7.3.8; I haven't tried
+mainline or wireless-next yet)
 
-Changes since v2: the last-context removal is left untouched; the
-retune replaces the monitor's own context with one for the new channel
-and configures the driver once. The in-code comment is gone.
+Steps to reproduce:
 
-Tested on an AR9271 pair (ath9k_htc) with a 13-channel hop loop, 500
-hops per arm, the same driver in both arms:
+  iw phy phy0 interface add mon0 type monitor
+  ip link set mon0 up
+  aireplay-ng --test mon0
 
-                   drv_config per hop   median hop   frame delivery
-  stock mac80211         2.00            119.5 ms        96.6 %
-  patched                1.00             89.1 ms        97.8 %
+wlan0 was connected in managed mode on 2.4 GHz channel 6 at the time,
+and mon0 came up on the same channel. Adding mon0 and pinging the
+gateway with it up worked fine. The panic happens almost immediately
+after aireplay-ng starts sending. I reproduced it twice.
 
-A regulatory domain change while the monitor sits on a channel the new
-domain forbids (idle, right after a retune, and in the middle of a hop
-loop) produces the same driver calls and the same final interface state
-with and without the patch. 300 channel changes under a 500 frame/s
-injection load on the retuned interface: no failures, no kernel
-warnings.
+Trace (recovered from the drm_panic QR code, so it starts at the
+Hardware name line):
 
-On an Intel iwlwifi card, which has real channel contexts, a monitor hop
-produces the same driver calls with and without the patch (200 hops
-traced, identical sequence).
+Hardware name: Gigabyte Technology Co., Ltd. Z790 GAMING X AX/Z790
+GAMING X AX, BIOS F18b 11/09/2026
+RIP: 0010:rtw89_ops_tx+0x3e/0x100 [rtw89_core]
+Code: d3 48 89 f0 49 89 fe 65 48 8b 0d 25 f6 fe ce 48 89 4c 24 08 4c
+8b 7f 60 48 8b 72 40 48 8b 10 8b 43 28 c7 44 24 04 00 00 00 00 <80> be
+90 0a 00 00 01 75 56 a9 00 00 00 02 0f 94 c0 48 85 d2 0f 95
+RSP: 0018:ffffcc0b6a713848 EFLAGS: 00010286
+RAX: 000000004001009d RBX: ffff8b060453a700 RCX: bee5496a79b09f00
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8b058f300a20
+CR2: 0000000000000a90
+Call Trace:
+ <TASK>
+ ieee80211_tx_frags+0x216/0x310 [mac80211]
+ __ieee80211_tx+0x9e/0x100 [mac80211]
+ ieee80211_tx+0x11f/0x190 [mac80211]
+ ieee80211_monitor_start_xmit+0x2af/0x340 [mac80211]
+ __dev_queue_xmit+0x900/0x9c0
+ packet_sendmsg+0x175c/0x18e0
+ sock_write_iter+0x158/0x1c0
+ __x64_sys_write+0x251/0x470
+ do_syscall_64+0x93/0x390
+ entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ </TASK>
+Kernel panic - not syncing: Fatal exception in interrupt
 
-The patch was written with the help of an LLM coding assistant (Claude);
-the author reviewed the code and ran the tests above.
+RSI is NULL and the faulting load is at offset 0xa90 from it, so it
+looks like the vif (or something hanging off it) is NULL for frames
+coming from the monitor interface.
 
- net/mac80211/cfg.c         |  9 +++++--
- net/mac80211/chan.c        | 54 ++++++++++++++++++++++++++++++++++++++
- net/mac80211/ieee80211_i.h |  3 +++
- 3 files changed, 64 insertions(+), 2 deletions(-)
+I'm happy to test a patch or collect more information.
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index ae01f87c3f7b..90f40a9286a2 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -1114,9 +1114,14 @@ static int ieee80211_set_monitor_channel(struct wiphy *wiphy,
- 				       &chanreq.oper))
- 		return 0;
- 
-+	ret = ieee80211_link_retune_chanctx(&sdata->deflink, &chanreq);
-+	if (!ret)
-+		goto done;
-+
- 	ieee80211_link_release_channel(&sdata->deflink);
--	ret = ieee80211_link_use_channel(&sdata->deflink, &chanreq,
--					 IEEE80211_CHANCTX_SHARED);
-+	if (ret > 0)
-+		ret = ieee80211_link_use_channel(&sdata->deflink, &chanreq,
-+						 IEEE80211_CHANCTX_SHARED);
- 	if (ret) {
- 		memset(&sdata->vif.bss_conf.chanreq, 0,
- 		       sizeof(sdata->vif.bss_conf.chanreq));
-diff --git a/net/mac80211/chan.c b/net/mac80211/chan.c
-index 9cba79507767..12cd850814bf 100644
---- a/net/mac80211/chan.c
-+++ b/net/mac80211/chan.c
-@@ -2513,6 +2513,60 @@ int ieee80211_link_change_chanreq(struct ieee80211_link_data *link,
- 	return 0;
- }
- 
-+int ieee80211_link_retune_chanctx(struct ieee80211_link_data *link,
-+				  const struct ieee80211_chan_req *chanreq)
-+{
-+	struct ieee80211_local *local = link->sdata->local;
-+	struct ieee80211_chanctx_user_iter iter;
-+	struct ieee80211_chanctx *old_ctx, *new_ctx;
-+	int ret;
-+
-+	lockdep_assert_wiphy(local->hw.wiphy);
-+
-+	if (!local->emulate_chanctx)
-+		return 1;
-+
-+	old_ctx = ieee80211_link_get_chanctx(link);
-+	if (!old_ctx)
-+		return 1;
-+
-+	if (old_ctx->replace_state != IEEE80211_CHANCTX_REPLACE_NONE ||
-+	    old_ctx->will_be_used)
-+		return 1;
-+
-+	for_each_chanctx_user_all(local, old_ctx, &iter) {
-+		if (iter.link != link || iter.reserved)
-+			return 1;
-+	}
-+
-+	new_ctx = ieee80211_alloc_chanctx(local, chanreq, old_ctx->mode,
-+					  old_ctx->conf.radio_idx);
-+	if (!new_ctx)
-+		return -ENOMEM;
-+
-+	new_ctx->conf.rx_chains_static = old_ctx->conf.rx_chains_static;
-+	new_ctx->conf.rx_chains_dynamic = old_ctx->conf.rx_chains_dynamic;
-+
-+	ret = drv_add_chanctx(local, new_ctx);
-+	if (ret) {
-+		kfree(new_ctx);
-+		return ret;
-+	}
-+
-+	list_replace_rcu(&old_ctx->list, &new_ctx->list);
-+	rcu_assign_pointer(link->conf->chanctx_conf, &new_ctx->conf);
-+	ieee80211_link_update_chanreq(link, chanreq);
-+	old_ctx->driver_present = false;
-+
-+	ieee80211_remove_wbrf(local, &old_ctx->conf.def);
-+	ieee80211_add_wbrf(local, &new_ctx->conf.def);
-+	ieee80211_recalc_chanctx_min_def(local, new_ctx);
-+	ieee80211_recalc_txpower(link, false);
-+	kfree_rcu(old_ctx, rcu_head);
-+
-+	return 0;
-+}
-+
- void ieee80211_link_release_channel(struct ieee80211_link_data *link)
- {
- 	struct ieee80211_sub_if_data *sdata = link->sdata;
-diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
-index a74b1e711733..5df799f1fb16 100644
---- a/net/mac80211/ieee80211_i.h
-+++ b/net/mac80211/ieee80211_i.h
-@@ -2948,6 +2948,9 @@ int __must_check
- ieee80211_link_change_chanreq(struct ieee80211_link_data *link,
- 			      const struct ieee80211_chan_req *req,
- 			      u64 *changed);
-+int __must_check
-+ieee80211_link_retune_chanctx(struct ieee80211_link_data *link,
-+			      const struct ieee80211_chan_req *chanreq);
- void __ieee80211_link_release_channel(struct ieee80211_link_data *link,
- 				      bool skip_idle_recalc);
- void ieee80211_link_release_channel(struct ieee80211_link_data *link);
--- 
-2.56.1
-
+Thanks,
+Rahil Panchmatia
