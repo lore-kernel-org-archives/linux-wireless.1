@@ -1,110 +1,110 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418192;
-	b=4DFn0Qjp5vrz0mMts2zabbPI7vkHguAcFVyWIP8hMUnVjGHwHVgL1zdLMvrKAnKvPHuq
-	 Z1thfFZURS9c3J/ebeT5JKQVQ8Dj/EWsxJGNIdWcr//24eG2GmE4xCSTKdXmTS7O3f2i5
-	 Gr/8+Tge/eRz2B5oyzZuSBH0VRx2o6m4mOQjEYOx17oQ6HR1WptMHjKDnYXC8D/yeaTV3
-	 NPl53abfMG4mt3HhYmOTgiOgCGhX3MakpjQaG8gSTjMnWOozfwiqgLtcPPZStN4AilNnm
-	 manQ3a+7z2HOfddy2Xu/yvP7cLy/Y6Jep6NwCHCAGvn0Wfx95+6g1ottTqP91K4O1bg==
+	t=1797418752;
+	b=pRUn6rEGcns41h69iP8Q7xCdriLGLPBTO34858V+Zsb1oVfBWPwthU4c30G+wvN9Vgbb
+	 MYVDLPsh9gWE6r8ty7XqidK4cxypz98K0Ku3piV5lHmCqaJ3qQ49Af5P3sFpBD5mlEYvP
+	 fuQi8WY8at/sfuookrPSlC9rcij+/Ds61ScDHdN5wSS05Yv2O9bnPDHXdcyrFt6QeetIn
+	 OfpNrcvRB2FGHK2vW2PRPqCDBR+ebo85Y9Y4frRP6ly4F+AryqnNZsve8UzSMX0Et0Cs5
+	 PWnCMq+xm4S8kv+srY1AtWBsFhhPc8dQJbEpt9lnWnFulpO0u60qFTaMBoaw/BURoWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418752;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=mdg1+nYqpC5z7MQE+HPl7Y/gsFhoYslYFQZ+UjJuOpE=;
-	b=g3dNlTLabLeMfVoEOYgwIKWc9ztK43vjeDvWcpWZhYmQkZ/fnzghuFMynB+Hk4B5UM8/
-	 KFpXCTq2WDsWDh+VKRrrQb38o+hZaqxQvAdDcnIbzKy02DkK3a79bPqX0rGJx/bRoiSaK
-	 qZ78QykOcG0DAYKz9xD2mRW8xMAu+XXx59g44Wkq7YbCpHfr97rWsw0OBsGaf/rjHAkjW
-	 8ms0GqaQoBPGaikC0UzzyxhYQ5Gdf7uhkGkPsX73WscfxjNtlHSKuO4BS76FLb+zUttC+
-	 KqtzsUrc7y8vdOCiaPQBSBXzF6hHb8CJKSdctVd2AzmP55cAK2ljunn2NnZnuZ4gvdg==
+	bh=bO329ep0TzBA3oFxLyTMWwAFFTaCfFqToQDtUzVltrE=;
+	b=T2Ptajji4Gb5v+KBEMHq10q0EX11YkQy0mQVXA2Titzmz6RxA3r6UmeY9CYn1S4nTQcu
+	 X/LgM6NMmS3SEfhCGafVo5+mHXmg+IjWIP4juceLQP5FLYDkX0MQ6xx521nNhtZKhjFii
+	 dIKARP7cciVjfo+ajNsHCJ3YMmr093yhdbuvrov1JgAv2iFKCL4vT7bonfdgOCUBheaRJ
+	 EFL+wBtdkVzXJENucZj9TLTJ2dH4Obi/NeVjxxGlzTGn6pEbwXVjKp3JIOkN6iXQmWqWC
+	 7xRZhIorqXKMJ2QdG3vUAhzuN4EOoJbvzgTB+mX+6AZIMRqbY+S9PHdYw0l0oGer/Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=G0Q+84uW;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QUGn5AlC;
 	arc=none smtp.remote-ip=209.85.216.97
 Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3C3606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 10:49:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B3C3606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285FA606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 10:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285FA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=G0Q+84uW
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b9070d53a7so947446a91.2
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 02:49:52 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=QUGn5AlC
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b95681ea37so122565a91.2
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 02:59:11 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418191; x=1798022991;
+        d=1e100.net; s=20260707; t=1797418751; x=1798023551;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mdg1+nYqpC5z7MQE+HPl7Y/gsFhoYslYFQZ+UjJuOpE=;
-        b=wZuyHIYLvfzig5FMXN194/S8oh4CKawE+CtxniZYiFTtdmN+j95GYYVa7+Rq7PI+5f
-         rEIqMr1XAoAc9E7SaVVs5IN1T5EkbAeIyq2jfksZJ6KjXA/BV59RJMc7aygMgDpLC7OF
-         yNkxCuRi6YwzEv2cNwHAsWCDDwRHtY7yDeWxLTEgY8J7ib5lQNGP0DTaOV7FnneE5G9U
-         9wG2UKndkpLPa2WU0PMC3s3n+25hx5+oGu4rkMrHnyferOGbz5lsNsce2LhI3EuN4WEQ
-         zCHJwKoEmnm8rKvb3d+lL60P6kuWhkk3D5e9lHxEQq2EYLHGOENJtCPIuvjL6P8IQcHv
-         Xyxw==
-X-Forwarded-Encrypted: i=1; AL+hErHLXFeWVS5bzjUKl92CZAC4l/aM900uCFqu4gKZrCYq+XaiEZV+x7jydn7QahLJ+kdVip3rTS7IXmzy7TnXGw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHg/4e0BnSqGBvtWj3x9W03gb0/Ov0jq2ECNXPE4RJxpBQK4wNb
-	off4qIFTPC1nC/w0aw9MUVZBalIRNd7nig2GCc47ImujN0dAGtBM7DbB5p8gN/Wu6BtshKSQGkm
-	WrJCWCbIDmXBnuImoN/OMyy7GQWvsJxqvAqKfvZURwLcKUpuI0B1v1bTbBkdut7nQYA/2N1eAod
-	4lk93t/D1JGlMVKzRdLy6hcbFr9K6sRjQYcbHLDtIr98kGGrvdeOxPuAqBjNa/jNCXGev3Ljuia
-	JI+Mz1+g2IpFNvhGHyCQ3BlEriZ
-X-Gm-Gg: AZFdTZd0denr2UH2N0p/myAbFS2Wsm33gLNqoyEUolMBRWuWrA15IaeTbg1b8ge9P4b
-	DzgEkMDy/dEGlfIQZeAunDHDoaw37okibxDEjBwNAirQTb0pwqyNzrLVtKWOkoKf/g5yvaWIH0T
-	Y5kKegzeQf6fSLPCqptipbxVHROoAmBLfIecPkcxeT9paiXsy9/HYxLSUphE+6OAbhOnutsZGGO
-	DgeHouPxslJBLKjTYtANFC+NhFHAiR/8kBirHEqCa0jZyU//i0Z+8JJCzvB2DwHyskhJ3dwoDTt
-	/rSH1/pe8q6OfQ4w87dXy889waT5V432nlxs1TK8FWxrqD88/gHFmxPVAJN9ZudiPwbAAJjwOm1
-	C9iW4DzgHkuYTE3fZ6o9HNqd51ZxHAL2KIk/lUEMCQ2etLOxjcEK7GBhwBpvcp5zmdt47CVe3Wm
-	DVS+COdVxr51BkDero0cjrKJYrDqAIGy/+181xju8qcbpHRyA=
-X-Received: by 2002:a17:90b:5106:b0:3b9:56bd:a63c with SMTP id 98e67ed59e1d1-3b956bdaa8emr467383a91.42.1797418191166;
-        Wed, 16 Dec 2026 02:49:51 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b945e3c2dbsm544671a91.1.2026.12.16.02.49.50
+        bh=bO329ep0TzBA3oFxLyTMWwAFFTaCfFqToQDtUzVltrE=;
+        b=ZeeyqNwRzWRLusVyARPvwiImwaAGetJE/W8JJI2uR9nOs5u8Gfgz5KSRa7mTR/zYna
+         TAUudT+CxHh9p7G3PT4qWTrhGmT0DEia+SRqN4aPkAGvU/ZMZ999tfzt1GnNw92eqUrM
+         OqNA2h51VMXJlfyEVqcjA8iHdhZGRwGOFga1JSPyQOqmgQ3oJ6nUl15uq+LhFMGf9gyB
+         OYUE+3AAPpcnsC93J+NCk7hc4TKBg+AaTra3LkphX9dSj3nF0/Xm/RDaiEVrYXn+aO0K
+         kd1dPptFJ2Uj8Af4Roli5PZy9y2TMm6Uyo6kzY+ZXcpAjj3UQ3RSzFPdfqilpbgaJTUJ
+         2Wvw==
+X-Forwarded-Encrypted: i=1; AL+hErFVfv+GrdRknIRRhxnGP/8xMJE0TsBHhwGfqY+HUpt/SlvNL4yrCIZDsKZ0PuxQmWStNYmE/hyfvXVkhJaPTA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGG3a7hwYHQ07+cp6Txh8P9DbyyklD1rV2VPEiz6Rd4punVUtdo
+	ugzEQAWk+8tDju03jzdFY7XdhgrD2bmZQ9a6xlhBhMicY6SetF59m60QchtShh6Ud7pigwA8c7z
+	bthITbV1IKMhj/StUx6CiNw4TWW0OMmLdIJ93CXMZ2jImvVEsIQRYCwltLq6ejLYvrh7HLfbkh2
+	S4I2+/ZnkoptzxNPpdhVraUL1jNs9pzlwU+Qpwt7uV2zwwAw7w/HuIYZJHQ+ijXu+XSuYsY36tv
+	DA8W24aRLOj2pbJdDvOYuNz6A==
+X-Gm-Gg: AZFdTZcY1kMx9b6xxPqRjfhftMH8bV3Jsu75i5maMS0WPq9oQXFHE54r3Kn48+ShJYG
+	t6uhobjWyZCPUUzZOqbbWusmLDqy5qm5H/Cw7eTOkSoQ61wQaKxEDnN6pCATV5DQszfNKytGV4x
+	vgg7nxtV/Zz7QTTAP1Sdq3/9ljmdMzYe2hBLyn+qP1knaPlksi2rOMRrHY835XX4d6b/3COlWDD
+	MmA6L3y9bBM872IlSwlSWQahRXT1Qwnvh/YrYYdEZ5bumFtV5m0J4/NWkVjQ8pIJDSm/3Tbq5AR
+	vVSgTCQqK/hQmE04ATEAaFnBl5clEo9qW+rRo/hu7LoSTHWNa6ftvpm3d6UO5t1FGZmPWg6oLUa
+	D6hNKPsVJmpQHDumELseDXs8eSjte5h++zE0ImHkWKiQ8fEdnayhD3VEblFCtJtUQeoGjRU3ikE
+	m4UfM0JmQ1BuLApvYEtnuYcXTl4B2zpdlr3WTvX3OPNgkIN6LJ0A==
+X-Received: by 2002:a17:90b:3841:b0:3b4:916d:a141 with SMTP id 98e67ed59e1d1-3b94ca22df1mr1360621a91.67.1797418751326;
+        Wed, 16 Dec 2026 02:59:11 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b934b93434sm1962012a91.3.2026.12.16.02.59.10
         for <linux-wireless@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:49:51 -0800 (PST)
+        Wed, 16 Dec 2026 02:59:11 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-9212d968d19so32920196d6.3
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 02:49:50 -0800 (PST)
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-921e4a71d6cso27058056d6.2
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 02:59:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797418190; x=1798022990; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1797418750; x=1798023550; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mdg1+nYqpC5z7MQE+HPl7Y/gsFhoYslYFQZ+UjJuOpE=;
-        b=G0Q+84uWOWegEYl8Hzdf9d3E7+8ywIHkXPgadJxT834vtoLgnVk8HRy7wtEIqVW8t5
-         vNChl1ZEVxbBCNz7qws+81hRbW5t2HSYVJpX4GRxjipah1q8M6r+dynZ5AUOAETRLyT+
-         cScchNkvBRfSS/I50jRTo44PJps5JXHmpLzOY=
-X-Forwarded-Encrypted: i=1; AL+hErGYQmrs5Vl2oSW+BWNO9r6/kk5F1bTkimUm/xOh1wWWJr8N30KPzNaMjod5t9eADi6fjXb2Futb33vGABQnyA==@vger.kernel.org
-X-Received: by 2002:a05:6214:3a86:b0:923:e160:7d8a with SMTP id 6a1803df08f44-924364a2e3amr31273216d6.2.1797418189905;
-        Wed, 16 Dec 2026 02:49:49 -0800 (PST)
-X-Received: by 2002:a05:6214:3a86:b0:923:e160:7d8a with SMTP id 6a1803df08f44-924364a2e3amr31272106d6.2.1797418187543;
-        Wed, 16 Dec 2026 02:49:47 -0800 (PST)
+        bh=bO329ep0TzBA3oFxLyTMWwAFFTaCfFqToQDtUzVltrE=;
+        b=QUGn5AlCF7CWBst0d1wlbqRpceyfZY157pMj3heZlvuGOz/mP1JkN0rcBpxlFRrIft
+         iLrVCzgMbWCqGnPFTmRXkVvufmYNCgNltj2rUa06x1oLaHDA2dfAZTsnbV6XOA54N8O2
+         FXH/08/BdbLtVGFU90kJcDzq7jjUO6JrLKDZg=
+X-Forwarded-Encrypted: i=1; AL+hErF1KRTjNx4s8dBkYhCRRCg4thCIiLTn0ZgPTtP7fkGC8ayXRBs23ChF3qQCDpi1xiBaF2e3wqCfuEOgxjAmmg==@vger.kernel.org
+X-Received: by 2002:a05:6214:5b03:b0:91e:9437:95a6 with SMTP id 6a1803df08f44-9243681d51dmr26857256d6.47.1797418749931;
+        Wed, 16 Dec 2026 02:59:09 -0800 (PST)
+X-Received: by 2002:a05:6214:5b03:b0:91e:9437:95a6 with SMTP id 6a1803df08f44-9243681d51dmr26857106d6.47.1797418749514;
+        Wed, 16 Dec 2026 02:59:09 -0800 (PST)
 Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d172asm16130196d6.7.2026.12.16.02.49.46
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be14csm16159876d6.3.2026.12.16.02.59.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:49:47 -0800 (PST)
+        Wed, 16 Dec 2026 02:59:09 -0800 (PST)
 From: Arend van Spriel <arend.vanspriel@broadcom.com>
 To: Jason Huang <Jason.Huang2@infineon.com>
 Cc: Johannes Berg <johannes@sipsolutions.net>,
 	linux-wireless@vger.kernel.org,
 	brcm80211@lists.linux.dev,
 	wlan-kernel-dev-list@infineon.com
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: support external authentication v2 requests
-Date: Wed, 16 Dec 2026 11:49:44 +0100
-Message-ID: <20261216104944.1810811-1-arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH wireless-next] wifi: brcmfmac: add CYW54591 SDIO support
+Date: Wed, 16 Dec 2026 11:59:06 +0100
+Message-ID: <20261216105906.1855007-1-arend.vanspriel@broadcom.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261208070347.3731555-1-Jason.Huang2@infineon.com>
-References: <20261208070347.3731555-1-Jason.Huang2@infineon.com>
+In-Reply-To: <20261209071033.3750004-1-Jason.Huang2@infineon.com>
+References: <20261209071033.3750004-1-Jason.Huang2@infineon.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -117,88 +117,21 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Tue, 08 Dec 2026 15:03:47 +0800, Jason Huang wrote:
-> Firmware-initiated roaming can select an AP that is missing from the
-> supplicant's scan results. Without the target AP's information, the
-> supplicant may select SAE hunting-and-pecking even when the AP requires
-> hash-to-element, causing authentication to fail.
+On Wed, 09 Dec 2026 15:10:33 +0800, Jason Huang wrote:
+> The SDIO device table does not match the Cypress vendor IDs for
+> CYW54590, CYW54591 and CYW54594, and the firmware table has no mapping
+> for their 0x4355 chip ID.
 >
-> Handle version 2 external authentication requests, which can include
-> the target BSS information. Add that information to the cfg80211 BSS
-> cache before requesting external authentication so the supplicant can
-> retrieve the target AP's capabilities.
->
-> Signed-off-by: Carter Chen <carter.chen@infineon.com>
-> Signed-off-by: Owen Huang <Owen.Huang@infineon.com>
-> Signed-off-by: Jason Huang <jason.huang2@infineon.com>
-> Assisted-by: GitHub-Copilot-CLI:gpt-6.1-sol
+> Add the device IDs and bind them to the CYW firmware interface. Map
+> chip ID 0x4355 to the brcmfmac54591-sdio firmware basename using the
+> existing BRCM_CC_4355_CHIP_ID definition.
 
-The Assisted-by tag is no longer part of the kernel submission process. It is,
-however, appreciated if the cover letter or commit message explains which
-tool was used and how the result was tested.
+The change renames the existing 89359 identifier to 89459; please
+explain that correction in the commit message.
 
-> ---
->  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |  7 ++
->  .../broadcom/brcm80211/brcmfmac/cfg80211.h    |  2 +
->  .../broadcom/brcm80211/brcmfmac/cyw/core.c    | 67 ++++++++++++++++---
->  .../brcm80211/brcmfmac/cyw/fwil_types.h       | 13 ++++
->  4 files changed, 78 insertions(+), 11 deletions(-)
-
-[...]
-
-> @@ -245,23 +245,68 @@ brcmf_cyw_notify_ext_auth_req(struct brcmf_if *ifp,
->  	struct brcmf_auth_req_status_le *auth_req =
->  		(struct brcmf_auth_req_status_le *)data;
->  	s32 err = 0;
-> +	struct brcmf_auth_req_status_info_le_v2 *auth_req_v2 = NULL;
-> +	struct brcmf_bss_info_le *bi = NULL;
-> +	struct brcmf_cfg80211_info *cfg = drvr->config;
-
-[...]
-
-> +		if (e->datalen > sizeof(*auth_req_v2)) {
-> +			bi = (struct brcmf_bss_info_le *)&auth_req_v2->bss_info_le;
-> +			if (e->datalen - sizeof(*auth_req_v2) < sizeof(*bi) ||
-> +			    e->datalen - sizeof(*auth_req_v2) < le32_to_cpu(bi->length)) {
-> +				bphy_err(drvr, "Ext auth req bss info truncated. Ignoring event\n");
-> +				return -EINVAL;
-> +			}
-> +			if (bi) {
-> +				err = brcmf_cfg80211_inform_single_bss(cfg, bi);
-> +				if (err) {
-> +					bphy_err(drvr, "failed to update bss info, err=%d\n", err);
-> +					return err;
-> +				}
-> +			} else {
-> +				bphy_err(drvr, "External Auth request bss info is null\n");
-> +				return -EINVAL;
-> +			}
-> +		}
-
-`bi` was assigned from `auth_req_v2` immediately above and cannot be NULL.
-Please remove the always-true test and its unreachable `else` branch.
-
-[...]
-
-> +		memset(&params, 0, sizeof(params));
-> +		params.action = NL80211_EXTERNAL_AUTH_START;
-> +		params.key_mgmt_suite = ntohl(WLAN_AKM_SUITE_SAE);
-> +		params.status = WLAN_STATUS_SUCCESS;
-> +		params.ssid.ssid_len = min_t(u32, 32, le32_to_cpu(auth_req->ssid_len));
-> +		memcpy(params.ssid.ssid, auth_req->ssid, params.ssid.ssid_len);
-> +		memcpy(params.bssid, auth_req->peer_mac, ETH_ALEN);
->  	}
->
-> -	memset(&params, 0, sizeof(params));
-> -	params.action = NL80211_EXTERNAL_AUTH_START;
-> -	params.key_mgmt_suite = WLAN_AKM_SUITE_SAE;
-> -	params.status = WLAN_STATUS_SUCCESS;
-
-For both branches the params.key_mgmt_suite assignment was changed using ntohl().
-However, `WLAN_AKM_SUITE_SAE` is obviously a host integer already so using ntohl()
-here seems wrong. Both the v1 and v2 paths should retain the direct assignment.
-
-[...]
+Checkpatch also reports that Ting-Ying Li's in-body From address uses
+cypress.com while the Signed-off-by uses infineon.com. Please make those
+consistent on a resend.
 
 Regards,
 Arend
