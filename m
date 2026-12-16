@@ -1,63 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417797;
-	b=OuZsxD7glmYNI5tc1n11hAnRX65YKD8yn50vHdDa5Z9vcBzI+HUb/RexrTZJdXcUGv5Z
-	 gK7I5txGtjEP7YvytayZikIbT4O4Wq9QCex1Pp8aubCMwyo8YelywcFow/U0ecbcP4WAg
-	 XwAbVGVcB27Dvk4LcpCiXxYHsQpz8bVMNqRCBqVlBPQO1odeH7pUh7WmCrbPgVlLjZBou
-	 3S1MAHR7xb08sVnne8iR0gOvqc+2TXlN0ivMiVyv6e6x45CzSzJpsDrWk1EZT+HExioqa
-	 MVu20IyR6aW35AX/3LLiU86rx5F/hHw1Q9VcP4MLCucRM2u5P60MWXSNXCf2rD0nHCQ==
+	t=1797417885;
+	b=ADhEBkkmT4Bv3ZkEE32dhFUpxRpXuJJLY8JY6GfcQd8yqZR/onzLRqlHDe1BN+kiqp4g
+	 4yS+odUSY4Q3jy4fQYAz8nviBx5xj4xHHFdbn+LYix90EMLDiSfC2zESJpDPBN9/S+Ngp
+	 CjvmGvDgmwx5dL8CnESnJdjKvkYLJT7IHQvN3uXA/ud5vPnk3vVPIimJ5RYbtCTA5slq7
+	 cU3w+CnFFwGS0CS9Fo/Xyni9Q/RzKKNi8yn0AwGtw4svjNSDduFR/iKvKiIDMpybCoail
+	 Nc3NqenKUmynB5R1hydr/aolsEktbm4zdcj/d4d1pnNO71eBNNbR914x8PUvmawU4Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417885;
 	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=YQ+vRE73VZjFSfb66KtzuTi/jHU7XiLVrvta4pQ2lI0=;
-	b=CcmPhQfXBLAxd6Z4Cd3LehKXP8igVT7SfoklAusssWUsaOcZwUAWF3hsYpS8j4p6elNx
-	 VC4yvr7nrMrRr7mEZbJE5BeokmjLsyA3auxBPeA4GS827gTbQs3pnVZKknCphjs93tLEF
-	 uETkyhQfqdxO9876zYcMCRJ7fA2QBNXn8WivEMDlCIRcXqBqMs3NZxIMmVl+AWtX4XuMj
-	 p6CUZB47y+fikUCkSXPbCZmwkrmbpzDRgoyM9ygFdmVYLt0AeFUi55IJo6OPutexv1yCG
-	 m8tpf82JFlFalwNKNfYfDaqHVO4xZyQ8snnMTwLjp+jQ3gWEuOjuje9CaiK2COQkN+w==
+	bh=nnn8N5VSAzjizS8RQPhLzHP9LDxtoWzjSD/FuENzyCk=;
+	b=M15ij2+p+ZezR1LTVJyoksnGcNhyfL/NhryGRufni8uBN8GUl9RFjGp16qqM7ODDtt09
+	 Cpu2Mf3ppmhd8p4ksoaIiqY3lWZtT/+W7Hk9ZEyalq6lFLFsfi8+nqgRlSzgaQI7Hma1B
+	 84qMtLnIaVlibLVgcz+d9GbTGlj00XIYz3ZGlsh3q+gSlev2/9UBDStv4ABiHFIsH3xxm
+	 zmTHOL0xzp/mcDmzQPPFa2iL5413OdsTBUzd7He80r2uCvIuCXh3t7psdwA2s2YIU73K3
+	 iOYQYMiIEszNdc7Hz2V3BnRz1tCdXZHeyB2fYfnN3LoHaD4oUqGUknICXfnCFkkYraw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=ftIEIw2E;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Qu5DcK7q;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF19606A324;
-	Wed, 16 Dec 2026 10:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72754606A31F;
+	Wed, 16 Dec 2026 10:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=ftIEIw2E
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Qu5DcK7q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
 	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=YQ+vRE73VZjFSfb66KtzuTi/jHU7XiLVrvta4pQ2lI0=;
-	t=1797417796; x=1798627396; b=ftIEIw2EcIAlnSVyS7z+fk/NX3nuZ+dCWJ471eQ/lNhQVUy
-	xGLUpLa4avqUPjytYne1AJdXtFhUHec+mpl35rsloIQVovc8ba3mc3NREMuHrjcQJ0jmFhqZqJAPR
-	JjKxC7V94uH/ZB4aMYGQzH2qaFCKkS4LuPgqlyjcO27AF1iC1KKU3LtBVS9iaNgqzUyp1QweOK0z/
-	bMK1EeVWy0VpFx8KoKe9Zt50ZwNYOrs7EXhrPP6ix2AioSIReUN9HPWlmEESOc7mXEUkUGuPPljAV
-	3h/t5tBfCCI3xLLVXoEIJkOgQq16X9v9+11mjEDsY6lLcH0U9KAc2BhKJGLTPElw==;
+	Resent-Cc:Resent-Message-ID; bh=nnn8N5VSAzjizS8RQPhLzHP9LDxtoWzjSD/FuENzyCk=;
+	t=1797417885; x=1798627485; b=Qu5DcK7qybMGJnyitx0VpnsihsU3adlixCD6PRuX87Sf61h
+	P8pUhmLIicXIxOFa28ruiJx2Fn3U1G45F8+LIcZENqbk/LocZpognHtx7agkrFth4C6Ws/1T9msnZ
+	Y/zGtm7+1lJCIomHxS3BLHZd5XvQaAYiZPhbWKWw1lgJKSGA8IWVU1NvidApZfUdhsvMEKSx8eFyM
+	zJjJaNcZSQr8/o+WdJEunGTEmfYP8TyFCP9/chyb/KMsa/z1PS32+sR5FojwyT0pTD3YeZtYZMEZ4
+	AK5NHfk7Z9xC6STKmtf54+AV0lalqbhfaudcQa8eCqd6dlSW9Ic/IUQjA8QOtvyQ==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xdmTY-00000001mwG-3LaQ;
-	Wed, 16 Dec 2026 11:43:13 +0100
-Message-ID: <06f3c89779ba647d1d2f5e7c3a0e0c74b70a884a.camel@sipsolutions.net>
-Subject: Re: [PATCH 1/7] wifi: cfg80211: gate DFS multi-channel combinations
- by opt-in
+	id 1xdmUx-00000001nyq-22Rw;
+	Wed, 16 Dec 2026 11:44:40 +0100
+Message-ID: <18f49c7f71ffaa21896c6b3c280046c0fb90df28.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v3 12/12] MAINTAINERS: add myself for the
+ cw1200 driver
 From: Johannes Berg <johannes@sipsolutions.net>
-To: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>, jjohnson@kernel.org
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 11:43:09 +0100
-In-Reply-To: <20261216052718.796129-2-hangtian.zhu@oss.qualcomm.com>
-References: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
-	 <20261216052718.796129-2-hangtian.zhu@oss.qualcomm.com>
+To: Arthur Heymans <arthur@aheymans.xyz>, linux-wireless@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+  Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, Ulf
+ Hansson <ulfh@kernel.org>, 	linux-mmc@vger.kernel.org, Solomon Peachy
+ <pizza@shaftnet.org>, Pablo Mazzini	 <pmazzini@gmail.com>,
+ linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 11:44:34 +0100
+In-Reply-To: <20261202103431.3727508-13-arthur@aheymans.xyz> (sfid-20261202_113449_002982_8693BACF)
+References: <20261202103431.3727508-1-arthur@aheymans.xyz>
+	 <20261202103431.3727508-13-arthur@aheymans.xyz>
+	 (sfid-20261202_113449_002982_8693BACF)
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -72,34 +76,29 @@ Precedence: list
 MIME-Version: 1.0
 X-malware-bazaar: not-scanned
 
-On Wed, 2026-12-16 at 13:27 +0800, Hangtian Zhu wrote:
-> wiphy_verify_iface_combinations() unconditionally rejects combinations
-> that advertise radar_detect_widths with num_different_channels > 1,
-> even when a driver intentionally supports multi-channel operation
-> involving DFS (for example, DFS + non-DFS AP). This blocks
-> registration of such valid combinations.
+On Wed, 2026-12-02 at 11:34 +0100, Arthur Heymans wrote:
+> The driver has been orphaned. I am adding XR819 support to it and can
+> look after fixes, so take it over as Odd Fixes.
 >=20
+> Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
+> ---
+>  MAINTAINERS | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 6e7b5f6beba4..3ee6e717bfc2 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -7209,8 +7209,9 @@ S:	Maintained
+>  F:	Documentation/process/cve.rst
+> =20
+>  CW1200 WLAN driver
+> -S:	Orphan
+> +M:	Arthur Heymans <arthur@aheymans.xyz>
+>  L:	linux-wireless@vger.kernel.org
+> +S:	Odd Fixes
 
-You make that sound like it should be obviously ("valid combinations")
-but I don't think it is.
-
-Cf ETSI EN 301 893 V2.2.1:
-
-4.2.6.2.4 In-service monitoring
-4.2.6.2.4.1 Definition
-In-service monitoring is the process by which an RLAN device monitors
-each operating channel for the presence of
-radar signals.
-4.2.6.2.4.2 Limits
-In-service monitoring shall be used to monitor each operating channel.
-In-service monitoring shall start immediately after the RLAN device has
-started transmissions on a channel.
-During in-service monitoring, the RLAN device shall be capable of
-detecting any of the radar test signals that fall
-within the ranges given by table D.4 with a level above the radar
-detection threshold defined in table D.2.
-The RLAN device shall conform to the minimum detection probability
-associated with a given radar test signal as
-defined in table D.5.
+You're going to need a git tree and send pull requests, I cannot manage
+yet another driver with patches.
 
 johannes
