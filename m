@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423563;
-	b=3BdZI8xfpNYwcjYL17LlK0OEoAcl+9LpSbPHK9mo6SIID44XqsyFvtiFBzE/GbuHWQu8
-	 spkJAELKGihtJOK1jcDaWcFEU5PEyQWAbbipbQZuyKtcliCKkrWW+Ml7nLYF0eAsxuGGQ
-	 U1l8JyOusqNvnAZ/ZrgfamPoTQNU6LU8bN1RPLpQ3km8Xsnj7wqMbyxoB4kHvXB6OTqMR
-	 d/Ii9cJnEc07VQsVh+7xuaMnMruJgWXBwkXY4/Ey7K8/LRSVMe0w6jdvIA0uTXFQLeW5u
-	 BGzseaHI7JbUOmG5czqzcWT+e99mmSLFzQugkBC5w9PBXZcdb3LkkFoF9KQgxkzOE5w==
+	t=1797423566;
+	b=ZfVzauCVG4ix/Ud6uqzQa3BM+KRR1mvudjaXhADfuEJE4di/q0/6QTcRHgVqR2y92Ng5
+	 uWZ+frSN4RuJAhRZSgoc/rHFJPvLK/eO9f+76VXVuLA9n4keK3AqWLad/FGF1N8DXU6/l
+	 c7ymkrZZceCrAgfwO+QW7IIxjWu+sl9jUvL6tG6WVWTP9iaWv+jvLuR7RnLIXIAqlGemP
+	 G48eIF5yVS1/QGhGElL81LeugwZEahJUn7LpSlu8WWipi728oluNwrL7l1FYBifY83BBN
+	 evE4/hMZHn7xp/SGzPISDn+Ratdj9EsyzDklSveJXVZD/YfawDChVCmWc4l5P0KSbsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423566;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Gua62CfpbFecN9jVCUhYrHarv4QMZMhx6U2MSNl6ZVU=;
-	b=L9VU1MeUQquJH7dEX2LFETCVHnysJjDV8Pjb09E/XIxCGHHjRL7fpNvZBaOZTh3bHRrI
-	 PpBC7tcTYnFUZgIJxjDwyPNt8Gumj26Fbpw3sgE07QP2aDwKWWz+iZmoVGiazTICpvuaQ
-	 /JKiKwOxyLW3uDM+lPyhnhTdSckODq7dsxvRyhX8StEfj+f2zWlaHXftrpCRII54Z1BLV
-	 qlNDlog3I8ulLuXVUUQS+v/1FwFUTnll1PcaUupDWUBWlSlgMQUf21d927ppRSX9ZKvJr
-	 6zsymXDjIJtvqKgPFiPA3aJaI10mF/D8z/k445rD3XFbxfPH6Re6bLWt6brOunQ4E1w==
+	bh=2U4FRFY/JzmMJkTNxGiDRrxWaU/Prs7TVkXLEvfJepk=;
+	b=ugdj9kO9GEAGuUrOGjCQLz1hytmGIoPOHp8go4I7sJV/MhvIvAuWQma+k+QRK3iXJ/Ly
+	 r+jNy9w/npW85LnuzdfTjIkSMkdWmVHQ/YwwLqtg7tfOtSsF3ySRhc28xgtrtC9i0GQVD
+	 tvS/zXe9ZrCkqjKbzn62vhZtnuaj8DgsskHFUfqeg/MY71Ndvnb5IA3mAeuqKbjaII7Gi
+	 7/yh+yaMIDc58CFXRCE6xuky5kevZY3AWyr0fa1LTrM0Q4KYBFgoVLwtpcP/n3EbaSB+b
+	 c7JVIjHWSiaimBP4Gijt6Zllq8bNHmbPght2DFImq8ItnPN9KYtlUzD1kVgm7gMHCeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=qRmZ9OVn;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Tz4rqtUC;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FF4606A31D
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 12:19:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D862606A31D
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 12:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=qRmZ9OVn
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Tz4rqtUC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=Gua62CfpbFecN9jVCUhYrHarv4QMZMhx6U2MSNl6ZVU=;
-	t=1797423562; x=1798633162; b=qRmZ9OVngIyVimY07EtbnNVrOcegh1SxCjRcqZgPkcSa/5r
-	LPGJS5z+YrYmwRUvE0S/oI77ofrhNmCZrTkhBSvqbI3nuFLt/ZKYGcIEU/tHfhFJ07EGO68uC2sZv
-	yoj14jLX8zECjepugSNT8WykLmspRg0aiXoL++8dty9Ca476tBdm3IVndPiN7XY7lJ4IKlouAE6i9
-	SwSv7Mr2wnh6Ffz5vb4iDki0ydcIVhYAj7nDbFzA6CzpqQBcLJrJjE5FxgndRuuSPvEIl46eXoWXm
-	I55ef545mmALj06Ob8KaYiOTwtakl1/12Oc29tQJTrJLi8KQVg0wgdXtLH2L6hSg==;
+	Resent-Cc:Resent-Message-ID; bh=2U4FRFY/JzmMJkTNxGiDRrxWaU/Prs7TVkXLEvfJepk=;
+	t=1797423565; x=1798633165; b=Tz4rqtUClSYXbgDxB3N/Njan4T7S33nf0RFWoAijIoDnS/L
+	hTR0uKdbPNaRxwVkJN5bvkB5pVhvFEGtv8H6Hz9b3ghw0flQKY6ZA2vESvHoxMDij2ncfXND0uptx
+	7QwuN3489N/g4QYPXnRBRZETPtioOc7XtCfGrQdFjVvHBWK+QaxmOStxG+Tqzvn56JNIwp/sWhHV2
+	mpp1ZgmeM4ZIaQzDijTCtr85jJHg0/qYvLLVYIh/voU/TdueVnhFcIfUgi3kbbj1KysIpOLw0HdlZ
+	T2UYBUzr+vonPSj+vUkZA10spw6+SXQ449l9E6sTz0OPQQ4BlOlCYGVAb+OgCU1A==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xdnyQ-00000002gob-0A72;
-	Wed, 16 Dec 2026 13:19:19 +0100
+	id 1xdnyb-00000002gob-0MI4;
+	Wed, 16 Dec 2026 13:19:21 +0100
 From: Johannes Berg <johannes@sipsolutions.net>
 To: linux-wireless@vger.kernel.org
 Cc: Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH v3 17/30] wifi: mac80211: always use per-STA MMPDU TXQ
-Date: Wed, 16 Dec 2026 13:13:39 +0100
-Message-ID: <20261216131829.f01f012e2342.I99a33507d423405b87916d8996a718da20a8f5d3@changeid>
+Subject: [PATCH v3 18/30] wifi: mac80211: use MMPDU TXQ for filtered mgmt frames
+Date: Wed, 16 Dec 2026 13:13:40 +0100
+Message-ID: <20261216131829.84cff5617363.I3d4cf9f109d898147b852ef22e84f865810f822e@changeid>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216121828.123460-32-johannes@sipsolutions.net>
 References: <20261216121828.123460-32-johannes@sipsolutions.net>
@@ -68,627 +68,491 @@ Content-Transfer-Encoding: 8bit
 
 From: Johannes Berg <johannes.berg@intel.com>
 
-If the driver uses the MMPDU TXQ we now hold PS frames there,
-but if it doesn't we still use extra ps_tx_buf[ac] queues.
-Change this to always allocate the MMPDU TXQ even if a given
-driver doesn't want it, and then use that to buffer frames.
-This gets rid of the ps_tx_buf[ac] queues.
+After the previous change, filtered data frames lived on the
+TXQs in the frags list, but not management frames. Change it
+for management frames, now that we always have the MMPDU TXQ,
+which enables removing the tx_filtered[] queues entirely.
+
+Note a small change that filtered MMPDUs are now VO, which
+was wrong because they don't have a QoS header and then BE
+was used as a fallback.
 
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 ---
- net/mac80211/debugfs_sta.c |  21 +++++--
- net/mac80211/ieee80211_i.h |  13 ++++-
- net/mac80211/mesh_ps.c     |  18 +-----
- net/mac80211/sta_info.c    | 109 +++++++----------------------------
- net/mac80211/sta_info.h    |   6 +-
- net/mac80211/tx.c          | 115 +++++++++++++++----------------------
- 6 files changed, 101 insertions(+), 181 deletions(-)
+ net/mac80211/debugfs_sta.c |   2 +-
+ net/mac80211/mesh_ps.c     |  29 +++-------
+ net/mac80211/sta_info.c    |  83 ++++-------------------------
+ net/mac80211/sta_info.h    |   7 ---
+ net/mac80211/status.c      | 106 ++++++++++++++++++++-----------------
+ 5 files changed, 76 insertions(+), 151 deletions(-)
 
 diff --git a/net/mac80211/debugfs_sta.c b/net/mac80211/debugfs_sta.c
-index 2e1db8f55353..adcb5dd961c7 100644
+index adcb5dd961c7..1ad986e136e9 100644
 --- a/net/mac80211/debugfs_sta.c
 +++ b/net/mac80211/debugfs_sta.c
-@@ -106,13 +106,26 @@ static ssize_t sta_num_ps_buf_frames_read(struct file *file,
- 					  size_t count, loff_t *ppos)
- {
- 	struct sta_info *sta = file->private_data;
-+	struct fq *fq = &sta->local->fq;
- 	char buf[17*IEEE80211_NUM_ACS], *p = buf;
- 	int ac;
+@@ -112,7 +112,7 @@ static ssize_t sta_num_ps_buf_frames_read(struct file *file,
  
--	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
--		p += scnprintf(p, sizeof(buf)+buf-p, "AC%d: %d\n", ac,
--			       skb_queue_len(&sta->ps_tx_buf[ac]) +
--			       skb_queue_len(&sta->tx_filtered[ac]));
-+	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
-+		unsigned long tids = ieee80211_tids_for_ac(ac);
-+		unsigned int n = skb_queue_len(&sta->tx_filtered[ac]);
-+		int tid;
-+
-+		spin_lock_bh(&fq->lock);
-+		for_each_set_bit(tid, &tids, IEEE80211_NUM_TIDS + 1) {
-+			struct txq_info *txqi = sta_txqi(sta, tid);
-+
-+			n += txqi->tin.backlog_packets +
-+			     skb_queue_len(&txqi->frags);
-+		}
-+		spin_unlock_bh(&fq->lock);
-+
-+		p += scnprintf(p, sizeof(buf) + buf - p, "AC%d: %u\n", ac, n);
-+	}
- 	return simple_read_from_buffer(userbuf, count, ppos, buf, p - buf);
- }
- STA_OPS(num_ps_buf_frames);
-diff --git a/net/mac80211/ieee80211_i.h b/net/mac80211/ieee80211_i.h
-index 5a8ccaef8898..ba6cc146ec2a 100644
---- a/net/mac80211/ieee80211_i.h
-+++ b/net/mac80211/ieee80211_i.h
-@@ -45,7 +45,7 @@ struct ieee80211_mesh_fast_tx;
-  * associated stations are using power saving. */
- #define AP_MAX_BC_BUFFER 128
+ 	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
+ 		unsigned long tids = ieee80211_tids_for_ac(ac);
+-		unsigned int n = skb_queue_len(&sta->tx_filtered[ac]);
++		unsigned int n = 0;
+ 		int tid;
  
--/* Maximum number of frames buffered to all STAs, including multicast frames.
-+/* Maximum number of multicast frames buffered for all interfaces.
-  * Note: increasing this limit increases the potential memory requirement. Each
-  * frame can be up to about 2 kB long. */
- #define TOTAL_MAX_TX_BUFFER 512
-@@ -1735,8 +1735,8 @@ struct ieee80211_local {
- #endif /* CONFIG_MAC80211_DEBUG_COUNTERS */
- 
- 
--	int total_ps_buffered; /* total number of all buffered unicast and
--				* multicast packets for power saving stations
-+	int total_ps_buffered; /* total number of all buffered multicast
-+				* packets for power saving stations
- 				*/
- 
- 	bool pspolling;
-@@ -2010,6 +2010,13 @@ static inline struct txq_info *to_txq_info(struct ieee80211_txq *txq)
- 	return container_of(txq, struct txq_info, txq);
- }
- 
-+static inline struct txq_info *sta_txqi(const struct sta_info *sta, int tid)
-+{
-+	if (tid == IEEE80211_NUM_TIDS)
-+		return sta->mmpdu_txqi;
-+	return to_txq_info(sta->sta.txq[tid]);
-+}
-+
- static inline bool txq_has_queue(struct ieee80211_txq *txq)
- {
- 	struct txq_info *txqi = to_txq_info(txq);
+ 		spin_lock_bh(&fq->lock);
 diff --git a/net/mac80211/mesh_ps.c b/net/mac80211/mesh_ps.c
-index ddf35cdd558a..e3d815fbe31b 100644
+index e3d815fbe31b..513f98e94899 100644
 --- a/net/mac80211/mesh_ps.c
 +++ b/net/mac80211/mesh_ps.c
-@@ -471,10 +471,7 @@ static void mps_frame_deliver(struct sta_info *sta, int n_frames)
+@@ -462,7 +462,7 @@ static void mps_frame_deliver(struct sta_info *sta, int n_frames)
+ 	int ac;
+ 	struct sk_buff_head frames;
+ 	struct sk_buff *skb;
+-	bool more_data = false;
++	bool more_data;
  
+ 	skb_queue_head_init(&frames);
+ 
+@@ -472,23 +472,12 @@ static void mps_frame_deliver(struct sta_info *sta, int n_frames)
  	txq_buffered_tids = ieee80211_sta_txq_buffered_tids(sta);
  
--	/*
--	 * collect frame(s) from buffers, frames on the TXQs were queued
--	 * before those on the PS buffer
--	 */
-+	/* collect frame(s) from buffers */
- 	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
- 		while (n_frames > 0 &&
- 		       (skb = skb_dequeue(&sta->tx_filtered[ac]))) {
-@@ -486,15 +483,7 @@ static void mps_frame_deliver(struct sta_info *sta, int n_frames)
- 				txq_buffered_tids & ieee80211_tids_for_ac(ac),
- 				n_frames, &frames);
- 
+ 	/* collect frame(s) from buffers */
+-	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
 -		while (n_frames > 0 &&
--		       (skb = skb_dequeue(&sta->ps_tx_buf[ac]))) {
--			local->total_ps_buffered--;
+-		       (skb = skb_dequeue(&sta->tx_filtered[ac]))) {
 -			n_frames--;
 -			__skb_queue_tail(&frames, skb);
 -		}
 -
--		if (!skb_queue_empty(&sta->tx_filtered[ac]) ||
--		    !skb_queue_empty(&sta->ps_tx_buf[ac]))
-+		if (!skb_queue_empty(&sta->tx_filtered[ac]))
- 			more_data = true;
- 	}
++	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
+ 		n_frames = ieee80211_sta_ps_dequeue_txqs(sta,
+ 				txq_buffered_tids & ieee80211_tids_for_ac(ac),
+ 				n_frames, &frames);
  
-@@ -617,8 +606,7 @@ void ieee80211_mps_frame_release(struct sta_info *sta,
+-		if (!skb_queue_empty(&sta->tx_filtered[ac]))
+-			more_data = true;
+-	}
+-
+-	if (ieee80211_sta_txq_buffered_tids(sta))
+-		more_data = true;
++	more_data = ieee80211_sta_txq_buffered_tids(sta);
  
- 	if (!test_sta_flag(sta, WLAN_STA_MPSP_OWNER)) {
- 		for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
--			buffer_local += skb_queue_len(&sta->ps_tx_buf[ac]) +
--					skb_queue_len(&sta->tx_filtered[ac]);
-+			buffer_local += skb_queue_len(&sta->tx_filtered[ac]);
- 		if (ieee80211_sta_txq_buffered_tids(sta))
- 			buffer_local++;
- 	}
+ 	/* nothing to send? -> EOSP */
+ 	if (skb_queue_empty(&frames)) {
+@@ -588,8 +577,7 @@ void ieee80211_mpsp_trigger_process(u8 *qc, struct sta_info *sta,
+ void ieee80211_mps_frame_release(struct sta_info *sta,
+ 				 struct ieee802_11_elems *elems)
+ {
+-	int ac, buffer_local = 0;
+-	bool has_buffered = false;
++	bool has_buffered = false, buffer_local = false;
+ 
+ 	if (sta->mesh->plink_state == NL80211_PLINK_ESTAB)
+ 		has_buffered = ieee80211_check_tim(elems->tim, elems->tim_len,
+@@ -604,12 +592,9 @@ void ieee80211_mps_frame_release(struct sta_info *sta,
+ 	    (!elems->awake_window || !get_unaligned_le16(elems->awake_window)))
+ 		return;
+ 
+-	if (!test_sta_flag(sta, WLAN_STA_MPSP_OWNER)) {
+-		for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
+-			buffer_local += skb_queue_len(&sta->tx_filtered[ac]);
+-		if (ieee80211_sta_txq_buffered_tids(sta))
+-			buffer_local++;
+-	}
++	if (!test_sta_flag(sta, WLAN_STA_MPSP_OWNER) &&
++	    ieee80211_sta_txq_buffered_tids(sta))
++		buffer_local = true;
+ 
+ 	if (!has_buffered && !buffer_local)
+ 		return;
 diff --git a/net/mac80211/sta_info.c b/net/mac80211/sta_info.c
-index 73d42c6333c7..ba2aed6eacba 100644
+index ba2aed6eacba..63ba4113df6a 100644
 --- a/net/mac80211/sta_info.c
 +++ b/net/mac80211/sta_info.c
-@@ -117,16 +117,8 @@ void ieee80211_purge_sta_txqs(struct sta_info *sta)
- 	struct ieee80211_local *local = sta->sdata->local;
- 	int i;
- 
--	for (i = 0; i < ARRAY_SIZE(sta->sta.txq); i++) {
--		struct txq_info *txqi;
--
--		if (!sta->sta.txq[i])
--			continue;
--
--		txqi = to_txq_info(sta->sta.txq[i]);
--
--		ieee80211_txq_purge(local, txqi);
--	}
-+	for (i = 0; i <= IEEE80211_NUM_TIDS; i++)
-+		ieee80211_txq_purge(local, sta_txqi(sta, i));
- }
+@@ -123,10 +123,9 @@ void ieee80211_purge_sta_txqs(struct sta_info *sta)
  
  static void __cleanup_single_sta(struct sta_info *sta)
-@@ -158,11 +150,8 @@ static void __cleanup_single_sta(struct sta_info *sta)
+ {
+-	int ac, i;
+ 	struct ieee80211_sub_if_data *sdata = sta->sdata;
+-	struct ieee80211_local *local = sdata->local;
+ 	struct ps_data *ps;
++	int i;
+ 
+ 	cancel_work_sync(&sta->drv_deliver_wk);
+ 
+@@ -150,9 +149,6 @@ static void __cleanup_single_sta(struct sta_info *sta)
  
  	ieee80211_purge_sta_txqs(sta);
  
--	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
--		local->total_ps_buffered -= skb_queue_len(&sta->ps_tx_buf[ac]);
--		ieee80211_purge_tx_queue(&local->hw, &sta->ps_tx_buf[ac]);
-+	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
- 		ieee80211_purge_tx_queue(&local->hw, &sta->tx_filtered[ac]);
--	}
- 
+-	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
+-		ieee80211_purge_tx_queue(&local->hw, &sta->tx_filtered[ac]);
+-
  	if (ieee80211_vif_is_mesh(&sdata->vif))
  		mesh_sta_cleanup(sta);
-@@ -744,7 +733,6 @@ __sta_info_alloc(struct ieee80211_sub_if_data *sdata,
- 	for (i = 0; i < ARRAY_SIZE(sta->sta.txq); i++) {
- 		struct txq_info *txq = txq_data + i * size;
  
--		/* might not do anything for the (bufferable) MMPDU TXQ */
- 		ieee80211_txq_init(sdata, sta, txq, i);
- 	}
- 
-@@ -754,7 +742,6 @@ __sta_info_alloc(struct ieee80211_sub_if_data *sdata,
+@@ -742,7 +738,6 @@ __sta_info_alloc(struct ieee80211_sub_if_data *sdata,
  	sta->airtime_weight = IEEE80211_DEFAULT_AIRTIME_WEIGHT;
  
  	for (i = 0; i < IEEE80211_NUM_ACS; i++) {
--		skb_queue_head_init(&sta->ps_tx_buf[i]);
- 		skb_queue_head_init(&sta->tx_filtered[i]);
+-		skb_queue_head_init(&sta->tx_filtered[i]);
  		sta->airtime[i].deficit = sta->airtime_weight;
  		atomic_set(&sta->airtime[i].aql_tx_pending, 0);
-@@ -1212,13 +1199,6 @@ unsigned long ieee80211_tids_for_ac(int ac)
- 	}
- }
- 
--static struct txq_info *sta_txqi(const struct sta_info *sta, int tid)
--{
--	if (!sta->sta.txq[tid])
--		return NULL;
--	return to_txq_info(sta->sta.txq[tid]);
--}
--
- unsigned long ieee80211_sta_txq_buffered_tids(struct sta_info *sta)
- {
- 	struct fq *fq = &sta->local->fq;
-@@ -1293,8 +1273,7 @@ static void __sta_info_recalc_tim(struct sta_info *sta, bool ignore_pending)
+ 		sta->airtime[i].aql_limit_low = local->aql_txq_limit_low[i];
+@@ -1273,10 +1268,6 @@ static void __sta_info_recalc_tim(struct sta_info *sta, bool ignore_pending)
  		if (ignore_for_tim & ieee80211_ac_to_qos_mask[ac])
  			continue;
  
--		indicate_tim |= !skb_queue_empty(&sta->tx_filtered[ac]) ||
--				!skb_queue_empty(&sta->ps_tx_buf[ac]);
-+		indicate_tim |= !skb_queue_empty(&sta->tx_filtered[ac]);
- 		if (indicate_tim)
- 			break;
+-		indicate_tim |= !skb_queue_empty(&sta->tx_filtered[ac]);
+-		if (indicate_tim)
+-			break;
+-
+ 		tids = ieee80211_tids_for_ac(ac);
  
-@@ -1433,11 +1412,8 @@ static bool sta_info_cleanup_expire_buffered_ac(struct ieee80211_local *local,
+ 		indicate_tim |=
+@@ -1405,36 +1396,10 @@ static bool sta_info_cleanup_expire_txqs(struct ieee80211_local *local,
+ static bool sta_info_cleanup_expire_buffered_ac(struct ieee80211_local *local,
+ 						struct sta_info *sta, int ac)
+ {
+-	unsigned long flags;
+-	struct sk_buff *skb;
+ 	bool have_buffered;
+ 
  	have_buffered = sta_info_cleanup_expire_txqs(local, sta, ac);
  
- 	/*
--	 * First check for frames that should expire on the filtered
--	 * queue. Frames here were rejected by the driver and are on
--	 * a separate queue to avoid reordering with normal PS-buffered
--	 * frames. They also aren't accounted for right now in the
--	 * total_ps_buffered counter.
-+	 * Also check for frames that should expire on the filtered
-+	 * queue. Frames here were rejected by the driver.
- 	 */
- 	for (;;) {
- 		spin_lock_irqsave(&sta->tx_filtered[ac].lock, flags);
-@@ -1459,35 +1435,6 @@ static bool sta_info_cleanup_expire_buffered_ac(struct ieee80211_local *local,
- 		ieee80211_free_txskb(&local->hw, skb);
- 	}
- 
 -	/*
--	 * Now also check the normal PS-buffered queue, this will
--	 * only find something if the filtered queue was emptied
--	 * since the filtered frames are all before the normal PS
--	 * buffered frames.
+-	 * Also check for frames that should expire on the filtered
+-	 * queue. Frames here were rejected by the driver.
 -	 */
 -	for (;;) {
--		spin_lock_irqsave(&sta->ps_tx_buf[ac].lock, flags);
--		skb = skb_peek(&sta->ps_tx_buf[ac]);
+-		spin_lock_irqsave(&sta->tx_filtered[ac].lock, flags);
+-		skb = skb_peek(&sta->tx_filtered[ac]);
 -		if (sta_info_buffer_expired(sta, skb))
--			skb = __skb_dequeue(&sta->ps_tx_buf[ac]);
+-			skb = __skb_dequeue(&sta->tx_filtered[ac]);
 -		else
 -			skb = NULL;
--		spin_unlock_irqrestore(&sta->ps_tx_buf[ac].lock, flags);
+-		spin_unlock_irqrestore(&sta->tx_filtered[ac].lock, flags);
 -
 -		/*
--		 * frames are queued in order, so if this one
--		 * hasn't expired yet (or we reached the end of
--		 * the queue) we can stop testing
+-		 * Frames are queued in order, so if this one
+-		 * hasn't expired yet we can stop testing. If
+-		 * we actually reached the end of the queue we
+-		 * also need to stop, of course.
 -		 */
 -		if (!skb)
 -			break;
--
--		local->total_ps_buffered--;
--		ps_dbg(sta->sdata, "Buffered frame expired (STA %pM)\n",
--		       sta->sta.addr);
 -		ieee80211_free_txskb(&local->hw, skb);
 -	}
 -
  	/*
  	 * Finally, recalculate the TIM bit for this station -- it might
  	 * now be clear because the station was too slow to retrieve its
-@@ -1500,9 +1447,7 @@ static bool sta_info_cleanup_expire_buffered_ac(struct ieee80211_local *local,
+@@ -1447,7 +1412,7 @@ static bool sta_info_cleanup_expire_buffered_ac(struct ieee80211_local *local,
  	 * used to check whether the cleanup timer still needs to run,
  	 * if there are no frames we don't need to rearm the timer.
  	 */
--	return have_buffered ||
--	       !(skb_queue_empty(&sta->ps_tx_buf[ac]) &&
--		 skb_queue_empty(&sta->tx_filtered[ac]));
-+	return have_buffered || !skb_queue_empty(&sta->tx_filtered[ac]);
+-	return have_buffered || !skb_queue_empty(&sta->tx_filtered[ac]);
++	return have_buffered;
  }
  
  static bool sta_info_cleanup_expire_buffered(struct ieee80211_local *local,
-@@ -2127,9 +2072,11 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
- {
- 	struct ieee80211_sub_if_data *sdata = sta->sdata;
+@@ -2074,10 +2039,9 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
  	struct ieee80211_local *local = sdata->local;
-+	struct txq_info *mmpdu_txqi = sta->mmpdu_txqi;
+ 	struct txq_info *mmpdu_txqi = sta->mmpdu_txqi;
  	struct sk_buff_head pending;
- 	int filtered = 0, buffered = 0, ac, i;
- 	unsigned long flags;
-+	struct sk_buff *skb;
+-	int filtered = 0, buffered = 0, ac, i;
+-	unsigned long flags;
+ 	struct sk_buff *skb;
  	struct ps_data *ps;
++	int buffered, i;
  
  	if (sdata->vif.type == NL80211_IFTYPE_AP_VLAN)
-@@ -2173,21 +2120,21 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
+ 		sdata = container_of(sdata->bss, struct ieee80211_sub_if_data,
+@@ -2116,17 +2080,11 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
+ 
+ 	skb_queue_head_init(&pending);
+ 
+-	/* sync with ieee80211_tx_h_unicast_ps_buf */
++	/*
++	 * Sync with ieee80211_tx_h_unicast_ps_buf() and the TX status
++	 * path, the internal management TXQ isn't serviced by the driver.
++	 */
  	spin_lock_bh(&sta->ps_lock);
- 	/* Send all buffered frames to the station */
- 	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
--		int count = skb_queue_len(&pending), tmp;
+-	/* Send all buffered frames to the station */
+-	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
+-		spin_lock_irqsave(&sta->tx_filtered[ac].lock, flags);
+-		skb_queue_splice_tail_init(&sta->tx_filtered[ac], &pending);
+-		spin_unlock_irqrestore(&sta->tx_filtered[ac].lock, flags);
+-	}
+-	filtered = skb_queue_len(&pending);
 -
- 		spin_lock_irqsave(&sta->tx_filtered[ac].lock, flags);
- 		skb_queue_splice_tail_init(&sta->tx_filtered[ac], &pending);
- 		spin_unlock_irqrestore(&sta->tx_filtered[ac].lock, flags);
--		tmp = skb_queue_len(&pending);
--		filtered += tmp - count;
--		count = tmp;
--
--		spin_lock_irqsave(&sta->ps_tx_buf[ac].lock, flags);
--		skb_queue_splice_tail_init(&sta->ps_tx_buf[ac], &pending);
--		spin_unlock_irqrestore(&sta->ps_tx_buf[ac].lock, flags);
--		tmp = skb_queue_len(&pending);
--		buffered += tmp - count;
+-	/* the internal management TXQ isn't serviced by the driver */
+ 	if (!sta->sta.txq[IEEE80211_NUM_TIDS]) {
+ 		rcu_read_lock();
+ 		while ((skb = ieee80211_tx_dequeue_ps_release(local,
+@@ -2134,7 +2092,7 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
+ 			__skb_queue_tail(&pending, skb);
+ 		rcu_read_unlock();
  	}
-+	filtered = skb_queue_len(&pending);
-+
-+	/* the internal management TXQ isn't serviced by the driver */
-+	if (!sta->sta.txq[IEEE80211_NUM_TIDS]) {
-+		rcu_read_lock();
-+		while ((skb = ieee80211_tx_dequeue_ps_release(local,
-+							      mmpdu_txqi)))
-+			__skb_queue_tail(&pending, skb);
-+		rcu_read_unlock();
-+	}
-+	buffered = skb_queue_len(&pending) - filtered;
+-	buffered = skb_queue_len(&pending) - filtered;
++	buffered = skb_queue_len(&pending);
  
  	ieee80211_add_pending_skbs(local, &pending);
  
-@@ -2203,12 +2150,10 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
- 
- 	atomic_dec(&ps->num_sta_ps);
- 
--	local->total_ps_buffered -= buffered;
--
+@@ -2153,8 +2111,8 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
  	sta_info_recalc_tim(sta);
  
  	ps_dbg(sdata,
--	       "STA %pM aid %d sending %d filtered/%d PS frames since STA woke up\n",
-+	       "STA %pM aid %d sending %d filtered/%d management frames since STA woke up\n",
- 	       sta->sta.addr, sta->sta.aid, filtered, buffered);
+-	       "STA %pM aid %d sending %d filtered/%d management frames since STA woke up\n",
+-	       sta->sta.addr, sta->sta.aid, filtered, buffered);
++	       "STA %pM aid %d sending %d management frames since STA woke up\n",
++	       sta->sta.addr, sta->sta.aid, buffered);
  
  	ieee80211_check_fast_xmit(sta);
-@@ -2342,7 +2287,6 @@ ieee80211_sta_ps_more_data(struct sta_info *sta, u8 ignored_acs,
+ }
+@@ -2286,8 +2244,7 @@ ieee80211_sta_ps_more_data(struct sta_info *sta, u8 ignored_acs,
+ 		if (ignored_acs & ieee80211_ac_to_qos_mask[ac])
  			continue;
  
- 		if (!skb_queue_empty(&sta->tx_filtered[ac]) ||
--		    !skb_queue_empty(&sta->ps_tx_buf[ac]) ||
- 		    buffered_tids & ieee80211_tids_for_ac(ac))
+-		if (!skb_queue_empty(&sta->tx_filtered[ac]) ||
+-		    buffered_tids & ieee80211_tids_for_ac(ac))
++		if (buffered_tids & ieee80211_tids_for_ac(ac))
  			return true;
  	}
-@@ -2423,9 +2367,7 @@ ieee80211_sta_ps_get_frames(struct sta_info *sta, int n_frames, u8 ignored_acs,
- 			    unsigned long *driver_release_tids)
- {
- 	unsigned long txq_buffered_tids = ieee80211_sta_txq_buffered_tids(sta);
--	struct ieee80211_sub_if_data *sdata = sta->sdata;
- 	bool from_txqs = ieee80211_sta_ps_from_txqs(sta);
--	struct ieee80211_local *local = sdata->local;
- 	int ac;
  
- 	/* Get response frame(s) and more data bit for the last one. */
-@@ -2452,26 +2394,19 @@ ieee80211_sta_ps_get_frames(struct sta_info *sta, int n_frames, u8 ignored_acs,
+@@ -2347,19 +2304,6 @@ int ieee80211_sta_ps_dequeue_txqs(const struct sta_info *sta, unsigned long tids
+ 	return n_frames;
+ }
  
+-static int ieee80211_sta_ps_dequeue(struct sk_buff_head *queue, int n_frames,
+-				    struct sk_buff_head *frames)
+-{
+-	struct sk_buff *skb;
+-
+-	while (n_frames > 0 && (skb = skb_dequeue(queue))) {
+-		__skb_queue_tail(frames, skb);
+-		n_frames--;
+-	}
+-
+-	return n_frames;
+-}
+-
+ static void
+ ieee80211_sta_ps_get_frames(struct sta_info *sta, int n_frames, u8 ignored_acs,
+ 			    enum ieee80211_frame_release_type reason,
+@@ -2395,8 +2339,6 @@ ieee80211_sta_ps_get_frames(struct sta_info *sta, int n_frames, u8 ignored_acs,
  		if (!*driver_release_tids) {
  			unsigned long txq_tids;
--			int remaining;
  
- 			n_frames = ieee80211_sta_ps_dequeue(&sta->tx_filtered[ac],
- 							    n_frames, frames);
+-			n_frames = ieee80211_sta_ps_dequeue(&sta->tx_filtered[ac],
+-							    n_frames, frames);
  			txq_tids = txq_buffered_tids & tids & mac80211_tids;
  			n_frames = ieee80211_sta_ps_dequeue_txqs(sta, txq_tids,
  								 n_frames, frames);
--
--			remaining = n_frames;
--			n_frames = ieee80211_sta_ps_dequeue(&sta->ps_tx_buf[ac],
--							    n_frames, frames);
--			local->total_ps_buffered -= remaining - n_frames;
- 		}
- 
- 		/* If we have more frames buffered on this AC, then abort the
+@@ -2406,9 +2348,6 @@ ieee80211_sta_ps_get_frames(struct sta_info *sta, int n_frames, u8 ignored_acs,
  		 * loop since we can't send more data from other ACs before
  		 * the buffered frames from this.
  		 */
--		if (!skb_queue_empty(&sta->tx_filtered[ac]) ||
--		    !skb_queue_empty(&sta->ps_tx_buf[ac]))
-+		if (!skb_queue_empty(&sta->tx_filtered[ac]))
- 			break;
- 
+-		if (!skb_queue_empty(&sta->tx_filtered[ac]))
+-			break;
+-
  		if (ieee80211_sta_txq_buffered_tids(sta) & tids & mac80211_tids)
+ 			break;
+ 	}
 diff --git a/net/mac80211/sta_info.h b/net/mac80211/sta_info.h
-index 8fec8f3c9170..634094a1c63f 100644
+index 634094a1c63f..a49bcb8be666 100644
 --- a/net/mac80211/sta_info.h
 +++ b/net/mac80211/sta_info.h
-@@ -662,8 +662,8 @@ struct ieee80211_sta_removed_link_stats {
-  * @listen_interval: listen interval of this station, when we're acting as AP
-  * @_flags: STA flags, see &enum ieee80211_sta_info_flags, do not use directly
+@@ -664,12 +664,6 @@ struct ieee80211_sta_removed_link_stats {
   * @ps_lock: used for powersave (when mac80211 is the AP) related locking
-- * @ps_tx_buf: buffers (per AC) of frames to transmit to this station
-- *	when it leaves power saving state or polls
-+ * @mmpdu_txqi: the management TXQ, used internally even if the driver
-+ *	doesn't want to use it
-  * @tx_filtered: buffers (per AC) of frames we already tried to
-  *	transmit but were filtered by hardware due to STA having
-  *	entered power saving state, these are also delivered to
-@@ -756,7 +756,7 @@ struct sta_info {
- 
+  * @mmpdu_txqi: the management TXQ, used internally even if the driver
+  *	doesn't want to use it
+- * @tx_filtered: buffers (per AC) of frames we already tried to
+- *	transmit but were filtered by hardware due to STA having
+- *	entered power saving state, these are also delivered to
+- *	the station when it leaves powersave or polls for frames.
+- *	Only used for frames not on a TID TXQ, filtered data frames
+- *	are put back onto the frags queue of their TXQ instead.
+  * @driver_buffered_tids: bitmap of TIDs the driver has data buffered on
+  * @ps_release_tids: TIDs for which the driver can dequeue from TXQs during
+  *	during release_buffered_frames(), only non-zero during that
+@@ -757,7 +751,6 @@ struct sta_info {
  	/* STA powersave lock and frame queues */
  	spinlock_t ps_lock;
--	struct sk_buff_head ps_tx_buf[IEEE80211_NUM_ACS];
-+	struct txq_info *mmpdu_txqi;
- 	struct sk_buff_head tx_filtered[IEEE80211_NUM_ACS];
+ 	struct txq_info *mmpdu_txqi;
+-	struct sk_buff_head tx_filtered[IEEE80211_NUM_ACS];
  	unsigned long driver_buffered_tids;
  	unsigned long ps_release_tids;
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 23c49492ad59..b820d2a69123 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -335,13 +335,16 @@ static void ieee80211_txq_enqueue(struct ieee80211_local *local,
- 	struct fq *fq = &local->fq;
- 	struct fq_tin *tin = &txqi->tin;
- 	struct sta_info *sta = NULL;
-+	struct sk_buff *drop = NULL;
-+	bool was_empty;
- 	u32 flow_idx;
  
- 	ieee80211_set_skb_enqueue_time(skb);
+diff --git a/net/mac80211/status.c b/net/mac80211/status.c
+index 96d3b938947f..0e1d209f4cf8 100644
+--- a/net/mac80211/status.c
++++ b/net/mac80211/status.c
+@@ -49,7 +49,7 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
+ 	struct ieee80211_hdr *hdr = (void *)skb->data;
+ 	struct txq_info *txqi = NULL;
+ 	u32 ctrl_flags, flags;
+-	int ac;
++	bool queued;
  
- 	spin_lock_bh(&fq->lock);
- 	/* TXQ becomes non-empty, update TIM if STA is sleeping */
--	if (txqi->txq.sta && !txq_has_queue(&txqi->txq)) {
-+	was_empty = !txq_has_queue(&txqi->txq);
-+	if (txqi->txq.sta) {
- 		sta = container_of(txqi->txq.sta, struct sta_info, sta);
- 		if (!test_sta_flag(sta, WLAN_STA_PS_STA) &&
- 		    !test_sta_flag(sta, WLAN_STA_PS_DRIVER))
-@@ -353,11 +356,17 @@ static void ieee80211_txq_enqueue(struct ieee80211_local *local,
- 	 * we don't want to apply any shaping or anything we just
- 	 * want to simplify the driver API by having them on the
- 	 * txqi.
-+	 * They're not subject to the fq limits either, so limit the
-+	 * number of them held for a station in powersave.
- 	 */
- 	if (unlikely(txqi->txq.tid == IEEE80211_NUM_TIDS)) {
--		IEEE80211_SKB_CB(skb)->control.flags |=
--			IEEE80211_TX_INTCFL_NEED_TXPROCESSING;
--		__skb_queue_tail(&txqi->frags, skb);
-+		if (sta && skb_queue_len(&txqi->frags) >= STA_MAX_TX_BUFFER) {
-+			drop = skb;
-+		} else {
-+			IEEE80211_SKB_CB(skb)->control.flags |=
-+				IEEE80211_TX_INTCFL_NEED_TXPROCESSING;
-+			__skb_queue_tail(&txqi->frags, skb);
-+		}
- 	} else {
- 		flow_idx = fq_flow_idx(fq, skb);
- 		fq_tin_enqueue(fq, tin, flow_idx, skb,
-@@ -365,22 +374,29 @@ static void ieee80211_txq_enqueue(struct ieee80211_local *local,
+ 	if (info->flags & (IEEE80211_TX_CTL_NO_PS_BUFFER |
+ 			   IEEE80211_TX_CTL_AMPDU |
+@@ -58,11 +58,12 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
+ 		return;
  	}
- 	spin_unlock_bh(&fq->lock);
  
--	if (sta) {
-+	if (unlikely(drop)) {
-+		ps_dbg(sta->sdata,
-+		       "STA %pM management TXQ full - dropping frame\n",
-+		       sta->sta.addr);
-+		ieee80211_free_txskb(&local->hw, drop);
-+		return;
+-	if (ieee80211_is_data_present(hdr->frame_control) && sta->uploaded) {
+-		u8 tid = skb->priority & IEEE80211_QOS_CTL_TID_MASK;
+-
+-		if (sta->sta.txq[tid])
+-			txqi = to_txq_info(sta->sta.txq[tid]);
++	if (sta->uploaded) {
++		if (ieee80211_is_data_present(hdr->frame_control))
++			txqi = sta_txqi(sta, skb->priority &
++					     IEEE80211_QOS_CTL_TID_MASK);
++		else
++			txqi = sta->mmpdu_txqi;
+ 	}
+ 
+ 	/* keep these flags across another trip through the TXQ */
+@@ -86,10 +87,6 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
+ 	info->control.flags |= IEEE80211_TX_INTCFL_NEED_TXPROCESSING;
+ 	info->flags |= IEEE80211_TX_INTFL_RETRANSMISSION;
+ 	info->flags &= ~IEEE80211_TX_TEMPORARY_FLAGS;
+-	if (txqi) {
+-		info->control.flags |= ctrl_flags;
+-		info->flags |= flags;
+-	}
+ 
+ 	sta->deflink.status_stats.filtered++;
+ 
+@@ -105,7 +102,6 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
+ 
+ 	if (ieee80211_is_data_qos(hdr->frame_control)) {
+ 		u8 *p = ieee80211_get_qos_ctl(hdr);
+-		int tid = *p & IEEE80211_QOS_CTL_TID_MASK;
+ 
+ 		/*
+ 		 * Clear EOSP if set, this could happen e.g.
+@@ -114,9 +110,6 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
+ 		 */
+ 		if (*p & IEEE80211_QOS_CTL_EOSP)
+ 			*p &= ~IEEE80211_QOS_CTL_EOSP;
+-		ac = ieee80211_ac_from_tid(tid);
+-	} else {
+-		ac = IEEE80211_AC_BE;
+ 	}
+ 
+ 	/*
+@@ -161,50 +154,66 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
+ 	 *      changes before calling TX status events if ordering can be
+ 	 *	unknown.
+ 	 */
+-	if (txqi) {
+-		if (!test_sta_flag(sta, WLAN_STA_PS_STA)) {
+-			if (info->flags & IEEE80211_TX_INTFL_RETRIED)
+-				goto drop;
+-			info->flags |= IEEE80211_TX_INTFL_RETRIED;
++	if (!txqi)
++		goto retry;
++
++	if (txqi->txq.tid == IEEE80211_NUM_TIDS &&
++	    !sta->sta.txq[IEEE80211_NUM_TIDS]) {
++		/*
++		 * The internal management TXQ is only used while the station
++		 * is in powersave, see ieee80211_tx_h_unicast_ps_buf().
++		 */
++		spin_lock_bh(&sta->ps_lock);
++		if (!test_sta_flag(sta, WLAN_STA_PS_STA) &&
++		    !test_sta_flag(sta, WLAN_STA_PS_DRIVER) &&
++		    !test_sta_flag(sta, WLAN_STA_PS_DELIVER)) {
++			spin_unlock_bh(&sta->ps_lock);
++			goto retry;
+ 		}
+ 
+-		if (!ieee80211_txq_queue_filtered(local, txqi, skb))
++		info->control.flags |= ctrl_flags;
++		info->flags |= flags;
++		queued = ieee80211_txq_queue_filtered(local, txqi, skb);
++		spin_unlock_bh(&sta->ps_lock);
++
++		if (!queued)
+ 			goto drop;
+ 
+-		/*
+-		 * ieee80211_sta_ps_deliver_wakeup() either sees the frame
+-		 * and wakes the TXQ, or this code sees it awake and does
+-		 */
+-		smp_mb();
+-
+-		if (test_sta_flag(sta, WLAN_STA_PS_STA)) {
++		if (test_sta_flag(sta, WLAN_STA_PS_STA))
+ 			sta_info_recalc_tim(sta);
+-
+-			if (!timer_pending(&local->sta_cleanup))
+-				mod_timer(&local->sta_cleanup,
+-					  round_jiffies(jiffies +
+-							STA_INFO_CLEANUP_INTERVAL));
+-		} else {
+-			/* avoid recursive driver calls */
+-			ieee80211_schedule_txq(&local->hw, &txqi->txq);
+-			set_bit(IEEE80211_TXQ_DIRTY, &txqi->flags);
+-			tasklet_schedule(&local->wake_txqs_tasklet);
+-		}
++		sta_info_schedule_cleanup(local);
+ 		return;
+ 	}
+ 
+-	if (test_sta_flag(sta, WLAN_STA_PS_STA) &&
+-	    skb_queue_len(&sta->tx_filtered[ac]) < STA_MAX_TX_BUFFER) {
+-		skb_queue_tail(&sta->tx_filtered[ac], skb);
++	if (!test_sta_flag(sta, WLAN_STA_PS_STA)) {
++		if (info->flags & IEEE80211_TX_INTFL_RETRIED)
++			goto drop;
++		info->flags |= IEEE80211_TX_INTFL_RETRIED;
 +	}
 +
-+	if (sta && was_empty) {
- 		sta_info_recalc_tim(sta);
- 		sta_info_schedule_cleanup(local);
- 	}
- }
- 
- /* This function is called whenever the AP is about to exceed the maximum limit
-- * of buffered frames for power saving STAs. This situation should not really
-- * happen often during normal operation, so dropping the oldest buffered packet
-- * from each queue should be OK to make some room for new frames. */
-+ * of buffered multicast frames for power saving STAs. This situation should not
-+ * really happen often during normal operation, so dropping the oldest buffered
-+ * packet from each queue should be OK to make some room for new frames. */
- static void purge_old_ps_buffers(struct ieee80211_local *local)
- {
- 	int total = 0, purged = 0;
- 	struct sk_buff *skb;
- 	struct ieee80211_sub_if_data *sdata;
--	struct sta_info *sta;
- 
- 	list_for_each_entry_rcu(sdata, &local->interfaces, list) {
- 		struct ps_data *ps;
-@@ -400,24 +416,6 @@ static void purge_old_ps_buffers(struct ieee80211_local *local)
- 		total += skb_queue_len(&ps->bc_buf);
- 	}
- 
--	/*
--	 * Drop one frame from each station from the lowest-priority
--	 * AC that has frames at all.
--	 */
--	list_for_each_entry_rcu(sta, &local->sta_list, list) {
--		int ac;
--
--		for (ac = IEEE80211_AC_BK; ac >= IEEE80211_AC_VO; ac--) {
--			skb = skb_dequeue(&sta->ps_tx_buf[ac]);
--			total += skb_queue_len(&sta->ps_tx_buf[ac]);
--			if (skb) {
--				purged++;
--				ieee80211_free_txskb(&local->hw, skb);
--				break;
--			}
--		}
--	}
--
- 	local->total_ps_buffered = total;
- 	ps_dbg_hw(&local->hw, "PS buffers full - purged %d frames\n", purged);
- }
-@@ -508,7 +506,6 @@ ieee80211_tx_h_unicast_ps_buf(struct ieee80211_tx_data *tx)
- 	struct sta_info *sta = tx->sta;
- 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(tx->skb);
- 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)tx->skb->data;
--	struct ieee80211_local *local = tx->local;
- 
- 	if (unlikely(!sta))
- 		return TX_CONTINUE;
-@@ -517,31 +514,32 @@ ieee80211_tx_h_unicast_ps_buf(struct ieee80211_tx_data *tx)
- 		      test_sta_flag(sta, WLAN_STA_PS_DRIVER) ||
- 		      test_sta_flag(sta, WLAN_STA_PS_DELIVER)) &&
- 		     !(info->flags & IEEE80211_TX_CTL_NO_PS_BUFFER))) {
--		int ac = skb_get_queue_mapping(tx->skb);
--
- 		if (ieee80211_is_mgmt(hdr->frame_control) &&
- 		    !ieee80211_is_bufferable_mmpdu(tx->skb)) {
- 			info->flags |= IEEE80211_TX_CTL_NO_PS_BUFFER;
- 			return TX_CONTINUE;
- 		}
- 
-+		/* if it's not uploaded we're before assoc, can't be sleeping */
-+		if (unlikely(!sta->uploaded)) {
-+			info->flags |= IEEE80211_TX_CTL_NO_PS_BUFFER;
-+			return TX_CONTINUE;
-+		}
++	info->control.flags |= ctrl_flags;
++	info->flags |= flags;
++	if (!ieee80211_txq_queue_filtered(local, txqi, skb))
++		goto drop;
 +
- 		/* continue and put the frame on the TXQ */
--		if (sta->uploaded &&
--		    (ieee80211_is_data_present(hdr->frame_control) ||
--		     sta->sta.txq[IEEE80211_NUM_TIDS]))
-+		if (ieee80211_is_data_present(hdr->frame_control) ||
-+		    sta->sta.txq[IEEE80211_NUM_TIDS])
- 			return TX_CONTINUE;
- 
--		ps_dbg(sta->sdata, "STA %pM aid %d: PS buffer for AC %d\n",
--		       sta->sta.addr, sta->sta.aid, ac);
--		if (tx->local->total_ps_buffered >= TOTAL_MAX_TX_BUFFER)
--			purge_old_ps_buffers(tx->local);
-+		ps_dbg(sta->sdata, "STA %pM aid %d: buffer management frame\n",
-+		       sta->sta.addr, sta->sta.aid);
- 
- 		/* sync with ieee80211_sta_ps_deliver_wakeup */
- 		spin_lock(&sta->ps_lock);
- 		/*
--		 * STA woke up the meantime and all the frames on ps_tx_buf have
--		 * been queued to pending queue. No reordering can happen, go
--		 * ahead and Tx the packet.
-+		 * STA woke up the meantime and all the frames on the internal
-+		 * management TXQ have been queued to pending queue. No
-+		 * reordering can happen, go ahead and Tx the packet.
- 		 */
- 		if (!test_sta_flag(sta, WLAN_STA_PS_STA) &&
- 		    !test_sta_flag(sta, WLAN_STA_PS_DRIVER) &&
-@@ -550,33 +548,10 @@ ieee80211_tx_h_unicast_ps_buf(struct ieee80211_tx_data *tx)
- 			return TX_CONTINUE;
- 		}
- 
--		if (skb_queue_len(&sta->ps_tx_buf[ac]) >= STA_MAX_TX_BUFFER) {
--			struct sk_buff *old = skb_dequeue(&sta->ps_tx_buf[ac]);
--			ps_dbg(tx->sdata,
--			       "STA %pM TX buffer for AC %d full - dropping oldest frame\n",
--			       sta->sta.addr, ac);
--			ieee80211_free_txskb(&local->hw, old);
--		} else
--			tx->local->total_ps_buffered++;
++	/*
++	 * ieee80211_sta_ps_deliver_wakeup() either sees the frame
++	 * and wakes the TXQ, or this code sees it awake and does
++	 */
++	smp_mb();
++
++	if (test_sta_flag(sta, WLAN_STA_PS_STA)) {
+ 		sta_info_recalc_tim(sta);
 -
--		info->control.jiffies = jiffies;
- 		info->control.vif = &tx->sdata->vif;
--		info->control.flags |= IEEE80211_TX_INTCFL_NEED_TXPROCESSING;
--		info->flags &= ~IEEE80211_TX_TEMPORARY_FLAGS;
--		skb_queue_tail(&sta->ps_tx_buf[ac], tx->skb);
-+		ieee80211_txq_enqueue(tx->local, sta->mmpdu_txqi, tx->skb);
- 		spin_unlock(&sta->ps_lock);
- 
 -		if (!timer_pending(&local->sta_cleanup))
 -			mod_timer(&local->sta_cleanup,
 -				  round_jiffies(jiffies +
 -						STA_INFO_CLEANUP_INTERVAL));
--
--		/*
--		 * We queued up some frames, so the TIM bit might
--		 * need to be set, recalculate it.
--		 */
--		sta_info_recalc_tim(sta);
--
- 		return TX_QUEUED;
- 	} else if (unlikely(test_sta_flag(sta, WLAN_STA_PS_STA))) {
- 		ps_dbg(tx->sdata,
-@@ -1677,24 +1652,26 @@ void ieee80211_txq_init(struct ieee80211_sub_if_data *sdata,
- 		return;
+-		return;
++		sta_info_schedule_cleanup(local);
++	} else {
++		/* avoid recursive driver calls */
++		ieee80211_schedule_txq(&local->hw, &txqi->txq);
++		set_bit(IEEE80211_TXQ_DIRTY, &txqi->flags);
++		tasklet_schedule(&local->wake_txqs_tasklet);
  	}
++	return;
  
-+	txqi->txq.sta = &sta->sta;
-+	txqi->txq.tid = tid;
-+
- 	if (tid == IEEE80211_NUM_TIDS) {
-+		txqi->txq.ac = IEEE80211_AC_VO;
-+		sta->mmpdu_txqi = txqi;
-+
-+		/* driver opt-in, but we always use it internally */
- 		if (sdata->vif.type == NL80211_IFTYPE_STATION) {
--			/* Drivers need to opt in to the management MPDU TXQ */
- 			if (!ieee80211_hw_check(&sdata->local->hw,
- 						STA_MMPDU_TXQ))
- 				return;
- 		} else if (!ieee80211_hw_check(&sdata->local->hw,
- 					       BUFF_MMPDU_TXQ)) {
--			/* Drivers need to opt in to the bufferable MMPDU TXQ */
- 			return;
- 		}
--		txqi->txq.ac = IEEE80211_AC_VO;
- 	} else {
- 		txqi->txq.ac = ieee80211_ac_from_tid(tid);
- 	}
++retry:
+ 	if (!test_sta_flag(sta, WLAN_STA_PS_STA) &&
+ 	    !(info->flags & IEEE80211_TX_INTFL_RETRIED)) {
+ 		/* Software retry the packet once */
+@@ -215,8 +224,7 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
  
--	txqi->txq.sta = &sta->sta;
--	txqi->txq.tid = tid;
- 	sta->sta.txq[tid] = &txqi->txq;
+ drop:
+ 	ps_dbg_ratelimited(sta->sdata,
+-			   "dropped TX filtered frame, queue_len=%d PS=%d @%lu\n",
+-			   txqi ? -1 : skb_queue_len(&sta->tx_filtered[ac]),
++			   "dropped TX filtered frame PS=%d @%lu\n",
+ 			   !!test_sta_flag(sta, WLAN_STA_PS_STA), jiffies);
+ 	ieee80211_free_txskb(&local->hw, skb);
  }
- 
 -- 
 2.56.1
 
