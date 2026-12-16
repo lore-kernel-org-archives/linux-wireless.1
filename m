@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797429102;
-	b=3EvgG96hdEIieAdNVZVQNKVaLfgT6Zlyv/6fHkXlbi5ad6RuupRmCvtMNLBN1SsyJNMl
-	 IwvaUeVfaQaOtdcxXK90lPr1kfPBE/8kGLG9TAiLvY6HzXxoN3FoWLNQk0r0VXMV1gd4t
-	 +z+9OK91h9vlZkjVkDNAYayi0NEW3QQ20PvCQlKPjsv4CcSxHuO0bkEyeTACcK71RzP+k
-	 +jA7cJZoTCjYndkXHznTWabRFjjKQP9hRwUSsHedRKv1TFL4Tyt6yQWlNAIL8rmkXq6vi
-	 BGJqwxgX8/ALRUOECdqvT7mgifleL0wYQpN8ogOqsBMMA74gNqe/eFuXHrOVaEJX2nw==
+	t=1797429401;
+	b=eByvxO9E4cvKstlQyhlBbULTQSh6yaLpvvKVX46HzHlrWyAXdJeRpdI8TaRvOJAs5V3R
+	 18I5ke3C7GRYwpVO31FVGP6z/Uf20zuHp43tDqROWZg+MyEp8xrRXHBqA0cSrHF/dj28s
+	 WCNP9xttuRo3y5eatvXJQsPwj8F9zenXaedcwx2/q00fizPHRHlCaY29N1nbOVDyQ9YGG
+	 FN2yEvhWUelAsFzSF5ieE0o6zZbyeyf3tJRj8yWclPB56e8drLYdeCq+7KykxWgEwPG/r
+	 nq4UCgg7LYYB0/rCbglOOGytV3yp7kPMG96tKCWgI8FqrtR8UNjwjUvbXFYGg6ZXEWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429401;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
-	 Received:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
-	b=jG0I1EFE1RqseYuEaTZWlm8y97w1NpeQUJAswG0K7u1c69pv6Bg6VFPimYz8WdT0LulI
-	 PKSSZ26zqfgRhU79+v/KtPFXo8v/tnGAtvTzTPN/NjCY8vx8Lp605EU8Woacf+VtTPReM
-	 LQrhxOB+70/9p9Gv2WxZ1gZ+wDhTKR2xQYcVJ0xaiMEVFMKmWRwvWXP2rRoS0iSGFJUJn
-	 UGP7VFp0rixRPJmboFo2lWWchD8nKkBlRgJonxhHUvuwY4zaBN/IHKTFPTuULwcVJUXLC
-	 k22AuMc0KbWdeua0Lf7QMOpw3+USs0uxYMMa/PBJH1bXWUWQyFBWIJ20IM5Vrv8XyDg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=6kAibQN4+GYUzha1+oE6w+sYKNWqYE01syAiVB85sKI=;
+	b=RRWqvpFeCHCtB1pw1qJoNUo4j18EE7CxBoY6OqDN8MTnvSLnu3lt3XjL8v3vJzCb6Rjt
+	 IZ0HvJqx1Mh3sGZBxq77Rb9vCbwvVs1f9TPlr7WZhCKyasEGr3AKV5Je1zuB0XwKIph/v
+	 yH4Ux/kQK4cOt1nTHGAy21S5t3szcwa7mQ62utJ5I9P8MZlHU4660yya7MB/uPS7psP50
+	 YTAv7tC3Ruuwx35v493frIGIeflX+kDHfkxriRMKstvHx+0KfERJRZBoS9STPV11O56ui
+	 AO+vc3VD5+oUqzBGwPJKoLmPCbuw1q5hSKq5AHiNY5DCjJWjm0l3P5DNek9yaFs56CQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okzYhPbF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JT1QgfyW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.169
+Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E835606A320
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 13:51:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E835606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E6E606A31D
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 13:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E6E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=okzYhPbF
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-923e8083cc7so16029836d6.0
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 05:51:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797429101; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JT1QgfyW
+Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-4b190cdc9feso1293062b6e.0
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 05:56:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797429400; cv=none;
         d=google.com; s=arc-20260327;
-        b=TYwWVFN6xGDi6kGahDueSiM0BUc6Vr2Tww0CrEdQzBmUycV3l5tZZC/NPNuzTrYiW4
-         qMO9O7uEZp+4m68vJrVGWkpya3FaBz0aEGkEFLVD9VVbo+GtkEuO64vv+4d5x75hcQ0f
-         ug14M0tNZbU0bb4yfmUZDQiVgaihaIt1dB7iPgJXYYaGIC+KhWsCU9373GJbHcDQ3Au/
-         30wD6AAiERnZq//k1fXfn62dkt43k7hmI/FDEsRt1PYm6Nq/KL6zYYqlL4RNsbicyCIG
-         +GQLMHHCzK9IK33DaOGs2C+uCd5Z9QgeOmXCD2HNnkhdAHgcB37IPJ1ouc2x5dm5d7GW
-         VeMA==
+        b=sVwF1FN4fLGsOdKkiSGeArCNop8DXkpUqOxL48MjoIZYr+vS0AClhXxGJIQ9XN96Tf
+         //H+y/HWgQnBM7lR3Z3jEqEXJ71DnbYga73w1KCcTwzVFrQrF1pePPS0kO18Af0v1Omh
+         QWLeMAVgfnPFPidyBrB8/zkQE/a7d8n+xoEeoOF8kuuHAanqpWIfZPLZXudMJhnhAHm7
+         h4BQvR5/JgSmorfpx08d6iDGaJuOWewcl3KQVyx3tJR/0+Psh7dLvbBYa8C5xksFtuk8
+         6ufjM5XB2EDSpBaZs+IT2slBELGZ+qYxKjFO1b0+nHimOfZ2+drn+outE6J+4bdllkOO
+         KTaw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
-        fh=PkwnLaGTEOi8Vmf/5pXV+dfCAZBK6KTP773n7rTxt7A=;
-        b=NbwPwd3KkBMR0TuVaFa8KsG54xK8bL5Gq40y+pn3Mgjzh691fWk5kzu8kULoJ9TRO3
-         MNshIsFb+asyKDcALSqyV0W2vHOzJcdMuqpMttB9SkSa5wUqeuQoL6WGGHwfIO/Puyil
-         VDxQN5YGFDeavhrSh9BYKfoNdupItyw+G78qkUzVZpMtl50k5g3khtGHG9Zton19/uZo
-         HG08MXzfAgijeoMof9HOUv5Sg8lTnVTsjYpuWWGhNfSBfMu3JQNLoOTutUitVFHmIzB0
-         I1GKW5CdGpRtzGp/4PI9Hsa0tp5q3IxzljxITbCIUr3k6FYXHRPDfDV3D7OJHE/xnBUc
-         9Ttg==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=6kAibQN4+GYUzha1+oE6w+sYKNWqYE01syAiVB85sKI=;
+        fh=NSLgfT4c6VsuI5YerP+hVQAr4PvSBraZZvJB3XkjC2I=;
+        b=l+qNFFZdsnjrodVdf+1e9tpi94Cg9lkf12Bm/TQ7EAb8pN3QQdYtCCfFR1VzEWMOcj
+         lYpqXtgt+bU5j924Kbgso1lLDOHf2P3CRPEh1pRUI/9bIJ7thrS2xq9CEMaKp6ecUOEM
+         PDF49hi6SLZrdXRC7cxO+hOnyJ03T39PVZkygHY8EZxmYaxSGP8Fas180c7wiAKd1DKU
+         LAlFh+W4P3Ah931tCSkJIHOFBWBUFQ6aM70fiA0bJ8mWC9ea4ayowCcT5LO5kaDfL9cG
+         DDM1acHhVkDAvwpqrloo5NOVzPT3d60ccmTgZUJRklfZooBA5xHQxMFyC+YulfIXo5qu
+         gftQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429101; x=1798033901; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
-        b=okzYhPbF2WcpqOSNS5fG9tweNmhWKIFKqkPflirZbBN+UMZRClMqqkXumbkMnX+c1L
-         JnoQsyl5bUsuY8DmQspSWkPgVh1ZvqqzbikDPIduteATqlKWkZo7t4PHa35I6L+uZXsr
-         nRSur320Ni4Z4ijo4xP+e0btVxeGac57ezNM0nZvtks2A2HS2hLKT97yHDjAoXFqy7uB
-         glr65g+9JhyKN/wA45ZxIgEu4lEqjgy9J6dTVuyxt793JUFHakiKNhrtQypWaZh73Vym
-         H97gtRbuN3IKeP3oeovtgHLUUIvsJ2AxHCvJGibdKvwi49n++5LjPFqpDI2CelNIoEX4
-         JmEg==
+        d=gmail.com; s=20260707; t=1797429400; x=1798034200; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6kAibQN4+GYUzha1+oE6w+sYKNWqYE01syAiVB85sKI=;
+        b=JT1QgfyWlBfdE3yJpPr7nYn+FuarJcNViSNHfejgrh/xQwdXba3V+FidCKpTNmw/LY
+         2FrR7cPccJZbJ99USImfJj6IxeQd4SWob8nZxwo6ej34PYRuCr0Vc/Q+1qf1mQhZNutD
+         mlXAUs3PNRGR4uzaDNV5InoRFFhsVpvrK15QexMXsyCfWOuLu2SijEdm9oAiYnP2/CnT
+         Tn3pZLu3Vb+gx5FXWphXYwPXazjKhORUlZQe2bF99883566EqJC9Ia4j9B8iLNHfCdFi
+         QSweCy7uFweQixAg9x3nqtmvojYpTjADOxExuvM32AWXIYxvl8SGoyDS2yPylZefENzT
+         T9Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429101; x=1798033901;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=/5J2tTrnx8XvmWewgJU6j3Idrxo7Q4i4G8nRyPtOK+w=;
-        b=gtGv7suf4Mnpi53jjXCgPx6IOC6ztFfZpz+WcLoKZ+n71qrFLPYupNmaS6Bt+4ZSpU
-         ZtGpSkHDUDNfxnUiXMUx9Zh8hSkPGs/tMGnyZGoA0QaxjcG0CaTNm8yCKwqRB684cPv4
-         pQcyd7mn8aN/Gj/iMnoMCcG1QgJvmQqaHXjY036j3y6UGXd/7/zM8n5i6N0FVA4yH9US
-         mtU2i+rjXO2bvHWZ6Lhzw59CbsADCMbxrSwBqjs6p8DymurfeDbKscEgMEpSh3qDWu9/
-         ZwPWWFUL85W+H7e3QeDI/KQYyttr6zn/u6CC4f6/YRZ5yKB5gfvE48eqEJl/9lpye7Pe
-         zlzw==
-X-Gm-Message-State: AB4q+uFE0BCRo8qwlk7j91MTL6dwsrt4f434KU3hYU3Y3HHggrpbS0hQ
-	N5vXkluaHvA26GjvxYjxBimUrhrIMyoMrmLuzBCbVBf/WFe4z4q59baMuMv0BVAgCzxK42G0L6f
-	fLnjSneD2LQ8PxnzFPWYIsISecLuHTHk=
-X-Gm-Gg: AZFdTZcErjwbQ03gR2ZFP7hlyXQuGRwsT+o0f4qswJGBBIHgSOhsl1kjijQOvbgCDpE
-	r9Yic4h+wZ7/SMs+kC+OjEA9Y2EHsYcB4f6CWoRkREzfGeSNpeCp9ip+UsrwcAP6lZXKwldN3nU
-	ML5cMFVqJFns/xC5pkQhViamadzIBL8k4v4Vk4JwiIYlOTRg6tqPlwqZ5P1540K8PFyoj0u6DNR
-	C1GoH9xrS8FBFOBERrCrW1vU2OSJ2q1ozmRiFfxWGEwSORnpLl4EHsN5k/q7sFoW4CKzJrNgeUf
-	a46Gt9SinQK9LUAYNRi1osW34JBkFogYdO7tmaGWoXqup5lBrrF5Btx/HIHJDfjbjbwRVC5BnZQ
-	HUOwpIdqmGv+RRtp5Yf9gayJ/gv/kVW/EuxWknHIfLWxV3rzok9SHEeXVnUM=
-X-Received: by 2002:a05:6214:4a83:b0:921:c407:de43 with SMTP id
- 6a1803df08f44-9243588168dmr46876776d6.28.1797429101068; Wed, 16 Dec 2026
- 05:51:41 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 16 Dec 2026 05:51:40 -0800
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Wed, 16 Dec 2026 08:39:24 -0500
+        d=1e100.net; s=20260707; t=1797429400; x=1798034200;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6kAibQN4+GYUzha1+oE6w+sYKNWqYE01syAiVB85sKI=;
+        b=tIE2m7qfe4iAGcthHxs4G9JshFUN1igwFX/rssUXCblaSWO4UYHiDZmC1DKhQv/Pg4
+         d2pJLQeLM2F6uPL9pe2s3HG1U0U6SJION+F6UHNx8plMENP7NfclhiLiBlrWz/hJbiGx
+         7PPZX/MmRt6c/yN61s0bax2m1IP6H40AQNxrE2fa1PGBD2RyEJ4Wjmuxn51pFO08Eu27
+         BTVB1YMpQhpJC0BAbuw4NrFWVvMwEmqkcxh/yClAVTnsRG5xRZK2is9WAsADDp0HHfGy
+         zYNEhr5VpR/0ItAxHJg3PtYw9MFqT3AxQnBzGgcPH+dyGfrqDpclXL2lloeQHxbp/USS
+         oyrw==
+X-Forwarded-Encrypted: i=1; AL+hErH/zRil3darcBcWSl97WuIVbsadsVEBatSgA9u+JAoMo5werz2QPyyafRc9QFU8VcYE4ElefO/8MQAFG/MUMQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7J+9GEfB3+kH3lqVX2HTU3OllOUmHhyertbAlCXLnXsoIsS3K
+	R2SQtS5w4R1hDebjOBsS53CHMdvBONiyvQ9uy8JOddCaQw16/EUi50fgZdDAqIP0WUO6jfOm/Go
+	7IEruhotYIR/X7BJDmjLAm4KPni3Kq+8=
+X-Gm-Gg: AZFdTZczFgi/2pAjiEJvC8qduMKv7DFn4gOwg+VIT/y8Ahs4BW3pdNceYMEa3Tnmo0p
+	bGGxaSxoAjxH/iJFTR78dMtOrgtYOq0iYS0TUbMsGKc3ARP+YGalIlCyhqz4HL5nXG3qbLqpvHI
+	yn+VpEacmNdX18a1EL731Lv7tH4qXetQVyBSM/GU2YK1vC/WUXY08TBeGF9OjJZqQap86mk9xU5
+	qQZkJngZdjUWpGXqBld9UezHD6RpJcY6BYpiKQDhAB6JrR2/zAfKpD28zrNDycoNYh8YTDbchPE
+	+6L6YTIvXiyvoEcagC/JbPEs6cVRMb/1DxhCwMhPQQh7CRB26Wj0b+aYth77o3AFVebkiAmvJYq
+	2UWx63j7BnHYq+GzVCIHIZ4fcXvag/qlVp7A0P4gReNWU2feRlFMT/z1DYv8MxcDe0XeW9CSDaj
+	vErIVnG8JJ0yFHza/ZOUq+Se9FM7krxV1gNdnWIbY=
+X-Received: by 2002:a05:6808:c122:b0:4c3:6c2:4f29 with SMTP id
+ 5614622812f47-581f1dda22dmr2716002b6e.16.1797429400237; Wed, 16 Dec 2026
+ 05:56:40 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,67 +105,102 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Wed, 16 Dec 2026 05:38:58 -0800
-From: Yue Sun <samsun1006219@gmail.com>
-Date: Wed, 16 Dec 2026 05:51:40 -0800
-X-Gm-Features: Aa3M54pYl4gTrBDLvcCcwleyXvztTFTlAEbKld7S20tPPSd3uengt_0v0Wknmg8
-Message-ID: <CAEkJfYM85fmpQB2NK2zaFqPpxo_m37CjiypnLku2QNhXZFhAQw@mail.gmail.com>
-Subject: [PATCH] wifi: nl80211: check netlink credentials for wiphy moves
-To: johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org, maoyi.xie@ntu.edu.sg
+References: <CAD_8ym9gtjYJPPBRtm=birBj3CWipgY=k5=YwSqEMfaETkibYA@mail.gmail.com>
+ <CA+bbHrV63Kk_67NsJK3JHte_6-k83wyBayu2c02dJ7kZZsvn8Q@mail.gmail.com>
+ <CAD_8ym-wHH9nbkoRkGXJzc2i9=Vvp1Cy+kh+tYHG4gjwwUwk3g@mail.gmail.com>
+ <20261209181516.18605-1-lucid_duck@justthetip.ca> <CA+bbHrWBrG0_8=piP4By=BR5_U+awxqokTVrHDGb=AayQYqRiQ@mail.gmail.com>
+ <20261215211606.19033-1-lucid_duck@justthetip.ca> <CA+bbHrWZoAHK9Fy6vVNHD+GnmDsiRRa3iouJQNsAz=2sQUtDvw@mail.gmail.com>
+ <20261215225506.22058-1-lucid_duck@justthetip.ca>
+In-Reply-To: <20261215225506.22058-1-lucid_duck@justthetip.ca>
+From: =?UTF-8?B?w5NzY2FyIEFsZm9uc28gRMOtYXo=?= <oscar.alfonso.diaz@gmail.com>
+Date: Wed, 16 Dec 2026 14:56:27 +0100
+X-Gm-Features: Aa3M54o9c6p5IDzY5mRKc4EJad0E1BmyBaYRRj4494rECzGz5j2ukXLyG4S9jHk
+Message-ID: <CA+bbHrVikapThJ1=eV1hNmPni8u2jzwgHHa0VssTnRSB4fQMng@mail.gmail.com>
+Subject: Re: [PATCH v4] wifi: mac80211: fix monitor mode frame capture for
+ real chanctx drivers
+To: Devin Wittmayer <lucid_duck@justthetip.ca>
+Cc: synicalkid@gmail.com, Felix Fietkau <nbd@nbd.name>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Johannes Berg <johannes@sipsolutions.net>, 
+	linux-wireless@vger.kernel.org, fjhhz1997@gmail.com, 
+	brite.airgeddon@gmail.com
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-GENL_UNS_ADMIN_PERM checks CAP_NET_ADMIN in the network namespace of
-the socket. For a wiphy move, nl80211_wiphy_netns() checks the target
-namespace separately. Its ns_capable() check covers only the sender.
-The move can succeed when the sender is authorized in the target
-namespace but the socket opener is not.
+Hi Devin,
 
-Use netlink_ns_capable() for the target check, as in
-rtnl_link_get_net_capable(). This checks both the socket opener and
-the sender for messages with an implicit destination. Messages with
-an explicit destination retain the existing sender check.
+Great news! It finally works!
 
-AI-assisted code review identified the discrepancy. A QEMU test on
-Linux 7.4-rc7 reproduced the move. The patched kernel rejected the
-same request and allowed ordinary moves with mac80211_hwsim. No
-physical wireless device was tested.
+I've compiled and tested two separate kernels using the exact base
+commit you provided (afe54fd58a8781c1e96b81e42bbb67851a61ed18), based
+on Linux 7.4-rc2.
 
-Fixes: 15994bb0cbb8 ("wifi: nl80211: require CAP_NET_ADMIN over the
-target netns in SET_WIPHY_NETNS")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yue Sun <samsun1006219@gmail.com>
----
-The reproducer is available to maintainers privately. AI tools helped
-review the checks and draft the change and commit message. Codex also
-checked the submission and rebuilt nl80211.o with Clang 18 and W=1.
+First, I confirmed that the original issue was still present on the
+unmodified kernel: deauthentication worked on 2.4 GHz but failed on 5
+GHz (channel 36) in my AP VIF + monitor VIF setup.
 
- net/wireless/nl80211.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+I then applied all four patches from series [2], compiled a separate
+kernel and repeated the test under the same conditions.
 
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index 1059c4aa539f..10db9f5dd7e2 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -14879,14 +14879,10 @@ static int nl80211_wiphy_netns(struct
-sk_buff *skb, struct genl_info *info)
- 		return PTR_ERR(net);
+I can happily confirm that deauthentication now works on 5 GHz!
 
- 	/*
--	 * The caller already has CAP_NET_ADMIN over the source netns
--	 * (enforced by GENL_UNS_ADMIN_PERM on the genl op). Mirror the
--	 * convention used by net/core/rtnetlink.c::rtnl_get_net_ns_capable()
--	 * and require CAP_NET_ADMIN over the target netns as well, so that
--	 * a caller that is privileged in their own user namespace cannot
--	 * push a wiphy into a netns where they have no privilege.
-+	 * GENL_UNS_ADMIN_PERM checks CAP_NET_ADMIN in the source netns.
-+	 * Check the netlink credentials in the target netns as well.
- 	 */
--	if (!ns_capable(net->user_ns, CAP_NET_ADMIN)) {
-+	if (!netlink_ns_capable(skb, net->user_ns, CAP_NET_ADMIN)) {
- 		put_net(net);
- 		return -EPERM;
- 	}
+For reference, my testing environment was:
 
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+-Kali Linux running in VMware.
+-MediaTek MT7961 (mt7921u).
+-USB 3.0.
+-AP VIF + monitor VIF.
+-Channel 36 (non-DFS).
+
+After dealing with this issue for so many months and relying on xpz3's
+workaround, I'm really happy to finally see a proper fix.
+
+Thank you very much, Devin, and everyone involved in investigating and
+addressing this issue. I really appreciate your time and effort.
+
+One final question: since Felix has already applied series [2] to his
+mt76 branch, which mainline kernel version should we expect these
+changes to appear in?
+
+Thanks again!
+
+Best regards,
+--
+=C3=93scar
+
+OpenPGP Key: DA9C60E9 ||
+https://pgp.mit.edu/pks/lookup?op=3Dget&search=3D0x79B17260DA9C60E9
+4F74 B302 354D 817D DE38 0A43 79B1 7260 DA9C 60E9
+--
+
+El mar, 15 dic 2026 a las 23:55, Devin Wittmayer
+(<lucid_duck@justthetip.ca>) escribi=C3=B3:
+>
+> On Tue, 15 Dec 2026, =C3=93scar Alfonso D=C3=ADaz wrote:
+> > Could you provide the exact Git repository, branch and commit you used
+> > for your 7.4-rc2 tests with Felix's mt76 tree?
+>
+> It was a whole kernel built from Felix's tree, at afe54fd58a87 from
+> 22 November. He has rebased since, so the commit is no longer on his
+> mt76 branch, but it still fetches by its full hash:
+>
+>     git fetch https://github.com/nbd168/wireless.git afe54fd58a8781c1e96b=
+81e42bbb67851a61ed18
+>     git checkout FETCH_HEAD
+>
+> Then either series on top, or both, straight from patchwork:
+>
+>     [1] Aaron's v2 first, then mine:
+>         curl -sL https://patchwork.kernel.org/series/1201867/mbox/ | git =
+am
+>         curl -sL https://patchwork.kernel.org/series/1225334/mbox/ | git =
+am
+>
+>     [2] curl -sL https://patchwork.kernel.org/series/1219771/mbox/ | git =
+am
+>
+> Felix applied [2] to his mt76 branch on 15 December, so its current head
+> already has it if you'd rather start there.
+>
+> Thanks for setting this up.
+>
+> Devin
