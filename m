@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797404932;
-	b=bjP66EsGBZ3bmUPcSGTU9tykXqv64KONJjUm+7nl+mxQ8EXBlYKW4ffG1+YxbhnpNIOg
-	 KYCByej9YT+a1bHFHy2ZlLzor2dAduWdEkvFOSIs/HdHDHKOh4kn/rpd4H9AAXnNzVzHE
-	 yN97kp/UHbrHh3lz15zUumEIh0z0XyzI2cp5TKfeYypRBvFxyHRwzIHSSmZobUZS4GS9i
-	 R0fVrzMSWFTPV1vgZMrxEyE0kcd9m+77ObNJ9JW7biZvX6balg+1jVv1cFw/W4EbnUi6g
-	 CX6dr+UoMlrIinbk6KvGgE7AB7WWhzrqG/59UkV8/SHTUUhHRsv4o82LISswBzT+UOA==
+	t=1797405203;
+	b=An/kutfxrES857cL0Q3mb/uT5vymbOT3uSCix1DOldWp+4GbCn3ZGLJz1/bnadEyvctp
+	 daJCf/WZu6W2/YwX6CaRVoC5ZSeMPrviTJMBzryP7xlzJ641dHiJuFjOWiQRBFIgsMCPk
+	 LjA5vmxZ6mfxYa9grA0RiMaqc1nK0IPxkA0xGLbNmpAvDsyOFGKlJkSjW3GPERVWyxaBR
+	 6h1luSscjUkSCFTg4KR9SevwUk5BI2PJ26GlwxYcW83eoiEz/F5xv2+iR7JQMVa5h5kx5
+	 dEDq0f877Z/yypoEZxh1wiehVUpe3TCpR1X4mPgourQFio3MJLDIl3DMT6JQ87EGJag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797404932;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=zoaddTZDFtrVwNkvGqSYL0rvY9/N/fYY3w81GEtdrX0=;
-	b=ummNJXzdZcLjWv/GEFFQ1Bzzl+fEaDjl4844hA6T0DOblzxx8R2WiMKloZ+l8kC3CDoA
-	 GQOxaAjQvdF2h8owqFeTWdlcMhQZX/eoExXX1WuPIijyTklyWpe2rxEf6XlrlErtZWgQk
-	 HlsWeqHMKjHC0i4LzAXN8Y2M3jM1P5chrRs+Bq2n+bOJzJjkE32ghISrLIG+ZXj4nhD6O
-	 jw2JeZGvIZgIZ/y746iaDyQMjbqrG1SUbzxk1pGZu6GfMqw2WuiuTvXMO7WJdhv2fQZyY
-	 n0wvQXTefy+6EMoydOnPBiF0k37E8gUIDanJrDC+NrUU5K8ZQkb5KL3bsiVXB8cCc5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405203;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=8iEjmnrJXMP44FqoZv4N0w5n3KXaVZc5xxzzrb2rXjc=;
+	b=ikXt9ApXzb0FLDmSK62Iz++7yWvWNA9aKH+LPSSRYqk1cZdGKR5AbK0wTKGDHyZUzC7J
+	 OanfJT7+55ANRvpy2knF16FFE0C9C61inkTL2Pa+BfEWbWjcyjKyLmTd2an1CrpZ4qMBk
+	 p5SJIN5yfwZQB0Rs4N53atZvUizK5uuPPF3MZDRAT27+t8UXGLy7YtS7XQhoEj4zwJQvK
+	 F3gO7djNndHYaiGe44xe/dD7ny5dufVhBPQXc9Y2yQj2iAhiEIWNXYRV4Armbg0YMm/bp
+	 X33KFXMYxpSu7l+f1H3g3vbtRBpgygZNFR5y/Hbi+29668Df+RfoZpbYMpuekpD1U1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TYXCk6o7;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="sjdJlz/N";
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D276B606A31D;
-	Wed, 16 Dec 2026 07:08:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D276B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47484606A33B
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 07:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47484606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TYXCk6o7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=zo
-	addTZDFtrVwNkvGqSYL0rvY9/N/fYY3w81GEtdrX0=; b=TYXCk6o7/fcDzMNfR6
-	kGkFyyikjR8u2leOyA9e/F/NbgGoTpC1sLoygJQThlYlo7BAhGaM/OKq6Pb+4ekP
-	byDq+xKXM7lj9Gddcta2OHsYddES3X1eksKIEOAPH83FZEpD0ue2j9qitqDIktFj
-	xXx2/Jd29JKg2SRgJe5kEDbdY=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp2 (Coremail) with SMTP id PSgvCgD3vy_pOCJrqeOpLQ--.4067S2;
-	Wed, 16 Dec 2026 15:08:26 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
-	Dan Callaghan <dan.callaghan@morsemicro.com>,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Arien Judge <arien.judge@morsemicro.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] wifi: mm81x: fix multicast filter count truncation and allocation overflow
-Date: Wed, 16 Dec 2026 15:08:24 +0800
-Message-ID: <20261216070824.401610-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
-References: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=sjdJlz/N
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG7DJT50564367, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797405199; bh=8iEjmnrJXMP44FqoZv4N0w5n3KXaVZc5xxzzrb2rXjc=;
+	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	b=sjdJlz/NgK+SNA/V+7h1e13Yagakf9gHnllsG+168h8xnsuBBRq/lrOU2Jab6047M
+	 lB0AZHRHLeekGXMGKfScLTpQM8ghuyCUIJH86Qps+LNqrDwN39m+E6/golol058O5k
+	 sTMiOgOYW2j3M+h6q3nkNbEl2+AjnveqGpDl/tXcN0h5uE1bA6I2o3t3u4ygsFqy75
+	 MWVAdfLMcDbd3LAzmeJz3x83p6c5fQDR6jLRfjPyDvXZrtxRvI1vbEJra06TM5dkRa
+	 RhqkMtlf+57z414vpUOSvSOFkuXrlHZ56mvpxnCYedGs+ehaLq1d+UP/ImxZkkFe0r
+	 A3QxRjpwA+KzQ==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG7DJT50564367
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL)
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 15:13:19 +0800
+Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 15:13:19 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 15:13:19 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
+ (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
+ Transport; Wed, 16 Dec 2026 15:13:19 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: <linux-wireless@vger.kernel.org>
+CC: <kevin_yang@realtek.com>
+Subject: [PATCH rtw-next] wifi: rtw89: ser: clean up pending forbid BA if any when core start
+Date: Wed, 16 Dec 2026 15:12:15 +0800
+Message-ID: <20261216071215.52188-1-pkshih@realtek.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,112 +77,70 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PSgvCgD3vy_pOCJrqeOpLQ--.4067S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr43KF4xKF1xurW8Cr17ZFb_yoWrAF1UpF
-	42k34Utrs7Jr48JwsxGa1akr1Fqa1DAFyagFWxK3sY9Fn0qrsxCanrWrWYqa97Xrs7X34U
-	XryjgFnxAFsIq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jeD73UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Qur+2siOOtS0wAA3t
+Content-Type: text/plain
 
-mm81x_mac_ops_prepare_multicast() stores netdev_hw_addr_list_count()
-and the computed allocation length in u16 variables before checking
-addr_count > MCAST_FILTER_COUNT_MAX:
+From: Zong-Zhe Yang <kevin_yang@realtek.com>
 
-1. With 16383 entries, len wraps to 0; kzalloc(0) returns ZERO_SIZE_PTR
-   and writing filter->count = 0 faults.
-2. With 65536 entries, u16 addr_count truncates to 0, passing the bounds
-   check after allocating only sizeof(*filter) while the subsequent
-   netdev_hw_addr_list_for_each() writes all list entries out of bounds.
-3. MCAST_FILTER_COUNT_MAX evaluates to 256 while struct
-   mm81x_mcast_filter.count is a u8, allowing count to wrap to 0 at 256.
+During ieee80211_restart_hw(), __rtw89_ops_sta_add() will invoke again
+rtw89_core_txq_init(), which will directly re-initialize rtwtxq->list.
+If some are still in forbid_ba_list, they will be self-linked but still
+reachable from forbid_ba_list. Then, if the sta stays this state until
+it's disconnecting, rtw89_core_free_sta_pending_forbid_ba() will get an
+infinite loop and cause a soft lockup.
 
-Keep addr_count as unsigned int, cap MCAST_FILTER_COUNT_MAX at U8_MAX,
-clamp out-of-range counts to 0 before allocating with struct_size(), and
-populate addr_list only when addr_count is non-zero.
+Although rtw89_core_stop() is done before ieee80211_restart_hw(), and
+it even does cancel_delayed_work_sync(&rtwdev->forbid_ba_work). However,
+it only guarantees forbid_ba_list is cleaned up when the work is already
+executing. It doesn't when the work is just pending.
 
-Compile-tested only on x86_64 with CONFIG_MM81X=m.
-
-Fixes: b1906cea00b0 ("wifi: mm81x: add mm81x Wi-Fi HaLow driver")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
 ---
-v2 -> v3:
-- Store addr_count as unsigned int instead of signed int and drop the
-  unnecessary addr_count < 0 check (Lachlan Hodges).
-- Drop the redundant filter->count = 0 assignment after kzalloc()
-  (Lachlan Hodges).
-- Merge the overflow and normal kzalloc() paths into a single allocation
-  and only iterate mc_list when addr_count > 0 (Lachlan Hodges).
+ drivers/net/wireless/realtek/rtw89/core.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-v1 -> v2:
-- Reorder local variable declarations in mm81x_mac_ops_prepare_multicast()
-  in reverse xmas tree order (Lachlan Hodges).
-- Trim commit message testing note as requested (Lachlan Hodges).
-
-v2: https://lore.kernel.org/r/20261214044023.209167-1-zihengw03@163.com
-v1: https://lore.kernel.org/r/20261130103245.1383760-1-zihengw03@163.com
- drivers/net/wireless/morsemicro/mm81x/mac.c | 26 ++++++++++++---------
- 1 file changed, 15 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/net/wireless/morsemicro/mm81x/mac.c b/drivers/net/wireless/morsemicro/mm81x/mac.c
-index cd0bb4d21..859f3c942 100644
---- a/drivers/net/wireless/morsemicro/mm81x/mac.c
-+++ b/drivers/net/wireless/morsemicro/mm81x/mac.c
-@@ -10,6 +10,8 @@
- #include <net/ieee80211_radiotap.h>
- #include <asm/div64.h>
- #include <linux/kernel.h>
-+#include <linux/limits.h>
-+#include <linux/overflow.h>
- #include "hif.h"
- #include "mac.h"
- #include "bus.h"
-@@ -21,7 +23,7 @@
-  * the command does not exceed page/MTU size. This will be far greater than
-  * the number of filters supported by the firmware.
-  */
--#define MCAST_FILTER_COUNT_MAX (1024 / sizeof(filter->addr_list[0]))
-+#define MCAST_FILTER_COUNT_MAX min_t(unsigned int, 1024 / sizeof(__le32), U8_MAX)
+diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
+index a2e67167d233..d6df5d50c853 100644
+--- a/drivers/net/wireless/realtek/rtw89/core.c
++++ b/drivers/net/wireless/realtek/rtw89/core.c
+@@ -4960,10 +4960,8 @@ static void rtw89_core_txq_reinvoke_work(struct work_struct *w)
+ 	queue_work(rtwdev->txq_wq, &rtwdev->txq_work);
+ }
  
- /* Calculate average RSSI for Rx status */
- #define CALC_AVG_RSSI(_avg, _sample) ((((_avg) * 9 + (_sample)) / 10))
-@@ -1612,23 +1614,25 @@ static void mm81x_mac_ops_bss_info_changed(struct ieee80211_hw *hw,
- static u64 mm81x_mac_ops_prepare_multicast(struct ieee80211_hw *hw,
- 					   struct netdev_hw_addr_list *mc_list)
+-static void rtw89_forbid_ba_work(struct work_struct *w)
++static void rtw89_cleanup_forbid_ba(struct rtw89_dev *rtwdev)
  {
--	struct mm81x *mors = hw->priv;
-+	unsigned int addr_count = netdev_hw_addr_list_count(mc_list);
- 	struct mm81x_mcast_filter *filter;
-+	struct mm81x *mors = hw->priv;
- 	struct netdev_hw_addr *addr;
--	u16 addr_count = netdev_hw_addr_list_count(mc_list);
--	u16 len = sizeof(*filter) + addr_count * sizeof(filter->addr_list[0]);
-+	size_t len;
+-	struct rtw89_dev *rtwdev = container_of(w, struct rtw89_dev,
+-						forbid_ba_work.work);
+ 	struct rtw89_txq *rtwtxq, *tmp;
  
-+	if (addr_count > MCAST_FILTER_COUNT_MAX) {
-+		dev_warn(mors->dev,
-+			 "Multicast filtering disabled - too many groups (%u) > %u",
-+			 addr_count, MCAST_FILTER_COUNT_MAX);
-+		addr_count = 0;
-+	}
+ 	spin_lock_bh(&rtwdev->ba_lock);
+@@ -4974,6 +4972,14 @@ static void rtw89_forbid_ba_work(struct work_struct *w)
+ 	spin_unlock_bh(&rtwdev->ba_lock);
+ }
+ 
++static void rtw89_forbid_ba_work(struct work_struct *w)
++{
++	struct rtw89_dev *rtwdev = container_of(w, struct rtw89_dev,
++						forbid_ba_work.work);
 +
-+	len = struct_size(filter, addr_list, addr_count);
- 	filter = kzalloc(len, GFP_ATOMIC);
- 	if (!filter)
- 		return 0;
++	rtw89_cleanup_forbid_ba(rtwdev);
++}
++
+ static void rtw89_core_sta_pending_tx_iter(void *data,
+ 					   struct ieee80211_sta *sta)
+ {
+@@ -6814,6 +6820,8 @@ int rtw89_core_start(struct rtw89_dev *rtwdev)
+ 	wiphy_delayed_work_queue(rtwdev->hw->wiphy, &rtwdev->track_ps_work,
+ 				 RTW89_TRACK_PS_WORK_PERIOD);
  
--	if (addr_count > MCAST_FILTER_COUNT_MAX) {
--		dev_warn(
--			mors->dev,
--			"Multicast filtering disabled - too many groups (%d) > %u",
--			addr_count, (u16)MCAST_FILTER_COUNT_MAX);
--		filter->count = 0;
--	} else {
-+	if (addr_count) {
- 		netdev_hw_addr_list_for_each(addr, mc_list) {
- 			dev_dbg(mors->dev, "mcast whitelist (%d): %pM",
- 				filter->count, addr->addr);
++	rtw89_cleanup_forbid_ba(rtwdev);
++
+ 	set_bit(RTW89_FLAG_RUNNING, rtwdev->flags);
+ 
+ 	rtw89_chip_rfk_init_late(rtwdev);
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.43.0
+2.53.0
 
