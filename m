@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430650;
-	b=nqBk5WCefVsuCBWYgh7TXIPNZvKQGbIUFdvcZo6JUtEtuJhiYhpFrMbjUg2o/qPmTb9F
-	 8fryidY0FSdhpXG3JS++DQumf9oKsIBm13nllktguKVANNNYjqLAR+mIQrT3/IzsbY+2M
-	 YRq6OWO03Vs/DR1nlTgJuFoaTx2i2mIu3K1RGPQ9RrCLlLr1sNcZvD23DDYagWbhx9V9L
-	 U93Cq7pL7GtwIhS2W1KKQDmqIIyxNi2TJ3LNzWg94XToIvUQNwwYee+Sj9Yb7cflXVoWt
-	 NhWC9Ec2j7aPzAzx4jHQs37s2+8HCe7R/JCTh1jfl9XjWyNc+rolrkgG+ZVGaOWPo4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430650;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wprBSJx0gndlms8CCwEhoK5TFzOr1SuCCPxAMaZo2RU=;
-	b=mTvhiBvmlTg3deifjbXyQ/dIarhrRCIhcYPFNZnbFMW0u4jchQI6EtDQhl3ljTBMCLxL
-	 9imIJ+rnFM4dhaPYEKxS2Rbv1n83WFG8uJXbg+pjnH5FAgHRoQJ/s3chdt5QxoZSloxUu
-	 OfZ4OfRa9gAFOLtxID3jR1pjNx/iJAut9XWx9kUiEVPJRcVwhIlYvqc9p7E8VrGDlk6jH
-	 6Jdyyov1qtGfFNLHwCcKt9D1gWBRkHIVbYOrQxK5JA+mAoEIMakpdqvNXEFSlfkI2XF24
-	 z0brc1ycDp9hA/x0apvhYj4DZonL7JNUMXK7A+JyhOtIAxQsRldXMadCd1zgHgccgSQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3Rhn1Pq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797431501;
+	b=y+w96BAGjNzlv+qMn7aa1plVig9PJlDAbj5MiLsaQWps5vVjIUl2rebEOoocc3iS9RtP
+	 v+LbCtfqozNOpw8oLxDp5hWjFgDImQF7+FK0gaIKXU14CFxzjBKiJ9WQTIMSjnBd5tuYJ
+	 K2htAMU/mZ3RKwxvrGhrRM/NoMAdVQN3OTsdY0cFoRQudVhuN1UwjAS2s2oHTeVQxG6K9
+	 uhUpGm+oYIzcxs4FPKaS0Eomuj9qdioQNKE1VTsSL9IyQFaWa6R1sC2i+bi2PZ57KtoTi
+	 UaNMELMZ7x1fWNfR/dMqG2GtRdl4R+Ybbi3QTFM1nVj80mmr4IVcsfHYu49zj8GpixA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431501;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=hRpESXHdFrdj4ruaHr1VuUWt9FujI60oM44nIuA6uN8=;
+	b=BJz6Lj4pZ9fBwQpVGGOxs2FFEgARmfakcQ+qQjX0fYoY9bHLMuNScxhpY4Y4fe6scR5z
+	 el4oL0L359hnzrR/2V3xNhYfOZYuBuEyP8xpCCQn4p07mneTniCIqijFsjeJ6VIDmfv0N
+	 oztuOik4Jz+uYFs22Xsoeg+KIkNwZ9f//TdlymFa/k3oUrIOs+ed/W9yD2Oj7GWZMqAK+
+	 2njteTlkju1UoKet4LYipKOPgYKWXsoXj+ZUtb5bjyCW/OQ8K85UgCY9CBAdGJpBP2GNs
+	 5nWMK8vORdG8f42Dx5NnOgVQDxh93N2IPysceXGxkolAf/Z/9Ga1+ivnTqv3YWTJcIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewBGfRCS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFA5606A31D;
-	Wed, 16 Dec 2026 14:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF03606A31D
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 14:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF03606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3Rhn1Pq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F8441F01565;
-	Wed, 16 Dec 2026 14:17:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797430650;
-	bh=wprBSJx0gndlms8CCwEhoK5TFzOr1SuCCPxAMaZo2RU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=k3Rhn1PqUQO/7181s2tn+MdQO8WMarLsGgM2XXDAJkLgLdWdyKRa5Ae4CGH9eJP/K
-	 ek0ngI8rWKSwg5TUjwDVvjCKEefcZUbj7ELhLRk/7No7Fcyc7yxjJF66KNihRES0HO
-	 +phwoIg0YtVFTtGdvMDPBvTvWvSji5FifdInVo3oNQJihkZu0Trh502lFP38tjNCbF
-	 5oilV+XtcmptelzIZ9uylj8YwPv6HWQNpJKH1mmF4RBbLr/gCQb+e8AJQMwmN5pkCF
-	 iiYMRrhOo1LDmP45hIIH8J4AtYQb7UT5Q5oF71rxiOeYBmBlDLYcR4TEcAU1WydeGQ
-	 OTUReBAP3uZ9A==
-Date: Wed, 16 Dec 2026 16:17:25 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Johan Hovold <johan@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 10/33] USB: Pin modules for unregistered interface
- claims
-Message-ID: <20261216141725.GK32164@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-10-485cc6eddd46@nvidia.com>
- <axZnukR7a9XCpXm5@hovoldconsulting.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ewBGfRCS
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5688a6079fso19390666b.1
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 06:31:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797431499; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pWpjyZEDUHQ2/IYyovCloofxSeWWmbRwNyXiGh+vNjhlIeJ+XPHFk4c2zzksl00hed
+         zsa+O6RkIGyVkgr4IqjEK69xh2SKMSPGsJmWwDYzkRAQ9G+IsErLnPeIgCu2HylyeIN9
+         hWiVCkh+r8vBbnR3I9+H5uzdpxeyfAzOKJODRlb5kJSjz7L/ZOXujvOfmddWo6h33ZZF
+         rvH87Nzs1+BU8degEK4JCsk4kTayXep9L4g/+/4WrSzPAoRk2tokz33m/KkPgS4ACGFI
+         SXIKu6F07+paF/LtCWIuCM69YSeKD3zUe8BeJ7Hs/ohF1eDEYj2bRTGsl+MeQPt2GPNx
+         zkQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hRpESXHdFrdj4ruaHr1VuUWt9FujI60oM44nIuA6uN8=;
+        fh=R6SgsWVz+KqjhedYizFGudYnynTA2JCQi4S8FLolNVg=;
+        b=BWC+Ncf1K4AdXG0BF/1Q4YCY1X1QdWGHkolEzXSsg+jtnmMxZ1k57xXALTtoSrLZFv
+         LFubn+WqGKcdO1wQ7HhT6uelLTODDJIUhF1w6vZ4GKeQF/LbejMwefGw9tXl55UZ8TSM
+         wkUk7m0RKZxUKagEFvK+oEUh/osFINU2oef2AmHLhMk6sGx3UXdeY3uM3LOPkm66bTel
+         56ZGRfujlQ9OWqmLboiwbAzJYYZd/cbOsBLU3+xHf3tXdRjS6eMLjoMqm5g8VbyvTg/s
+         GD5M9NND2qSul+AdONV9f1VqXYrq/enez2fBrHVk0DuadGNZTnkOShh9/DA3xZqm2Ofc
+         0ZvA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797431499; x=1798036299; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hRpESXHdFrdj4ruaHr1VuUWt9FujI60oM44nIuA6uN8=;
+        b=ewBGfRCSZ6uPEEkZ9JumhZMCdK/CAHijGgott63TJg71SlzSn1HTc7qBe/J/mhif5t
+         fLdi9XKFCpKfpEP9l7BpgAdQ7m2+YaVO8CWObsh+NGzXMEoX+QxZw7mImcLfUZvijjNX
+         AVZf7flU2r9Bcpy88Mx6zGFl/o6LNfcn/EgxfeHhE17ycVeEC+bhDpnbCiSNgPuIBqS7
+         58nB3TW24RAAkyq+HLxda6eepPKnFqMD0jOH4DMgaloASyjHCBkDR1FJL+DJWri4mjhT
+         TSQe/tlgV69L4PYZK+c/9on392LbvRbdnTv5ogQQzOJ2DHfMXLoDFZO29JLFSh135jtW
+         aZMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797431499; x=1798036299;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hRpESXHdFrdj4ruaHr1VuUWt9FujI60oM44nIuA6uN8=;
+        b=QHhBHcAX8TRgtANxLzxM4J6Eg62VLULxNSle1MUZT5PMtGnT/6Q2663PP52bEChpr+
+         NEPz4TCCOFOpk4APcF1lCcVMtYjEoQflQqbk4cX1ejXLgApgtE55fHhuAzOJg8VhtuJ/
+         y/zPCPbQe3QtBy9xVDN0SGz0exdox306UUmpp5djgLrvYVMe1DkshDYOYCIGjC2vbZD/
+         UwGGGIVlVzBSJtEyWtgd/Umu/rTsTEG5vDRumyqL6ruQ2UpPjz+vClMeNRUg/MXBLCx5
+         YgOW2hGDjb3IKSVKC/LbuUk77eHZ4A84n/sqSbCzZkflsiS34O9uRyQI6fdT0V3rdHYO
+         ZtxA==
+X-Gm-Message-State: AB4q+uEuWlESWTzgmguj5leAuBob/DhskohfwF5zb+drw/tg07sm6BM6
+	5iSMBWFKFXBUuYyGJyudTMGk5ltGz6NxsugcK0r0Bhoz91CnvwMjzL/BuxK7V49RtRwrVpBgIoE
+	BOpe/CjabFdzGv06jH2+SveBjpNn4OfQ=
+X-Gm-Gg: AZFdTZfVDyqfcqDEjpf9Sl61b32ADKmD64yDz6hdzDMRndL3HNK0OjNs0P3gNIti2Wt
+	aFD5RD8U14GlXhG9NAt7RluwUNK+ItwiM/xOmS6csLufjM6at/NVBT23YLj5YGk/gvaKv1TiSS+
+	mkT7B8bvALxpYAjdvFmBc9+1zZIAML4IC+w52HC14X1vios1cyF7zqv2NdFo+X1AzAqPvDHQBzU
+	Jko2tAHsr7R7kPAlmkd+wzmLitMhEMuovvs1kzgrQHaa4KCJMK/zaaYxLZVJpU65fanf1pMhnct
+	b1dnaK6Y9FcIvOqlhnY9jCqh7lWZyP4Xncz3Ht7E7T4gymZI1hXTQnfC8X7ymiPg/fNYC8PXzMZ
+	Jgz4t7xOzDw7qweKV1DBNWx+UTDplSCCevz3X0i4hJeUtGh14mIJInCLyfNOLR+kTDhnI6J1IbJ
+	jmVvdeAQ==
+X-Received: by 2002:a17:907:3f96:b0:c54:e227:3f69 with SMTP id
+ a640c23a62f3a-c56918cb7cbmr11125766b.23.1797431498626; Wed, 16 Dec 2026
+ 06:31:38 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,25 +103,43 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axZnukR7a9XCpXm5@hovoldconsulting.com>
+References: <20261201091215.3661018-1-maoyixie.tju@gmail.com> <20261216111656.1962975-1-arend.vanspriel@broadcom.com>
+In-Reply-To: <20261216111656.1962975-1-arend.vanspriel@broadcom.com>
+From: Maoyi Xie <maoyixie.tju@gmail.com>
+Date: Wed, 16 Dec 2026 22:31:26 +0800
+X-Gm-Features: Aa3M54q_vPYXEBVgB56YeIXBT9UP-8KLPNs68aD-lu3K5nNykQjk05A7tWMKizE
+Message-ID: <CAHPEe=Fn21fUdzYQCFTeSXcPS1oz1T06oPzQ8xErpW6+Ap9C5A@mail.gmail.com>
+Subject: Re: [PATCH wireless 0/2] wifi: brcmfmac: check a glom length and a
+ ring index from the device
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 07, 2026 at 09:00:58AM +0100, Johan Hovold wrote:
-> On Thu, Dec 03, 2026 at 02:03:32PM +0200, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > A successful CDC-ACM control probe can claim its data interface before
-> > registration. If data registration fails, cleanup can race with module
-> > unload when no tty is open:
-> > 
-> > Thread A (cleanup)                            Thread B (unload)
-> > 
-> > usb_driver_release_refused_claim(data)
-> 
-> This function is not added until later in this series so this
-> commit message does not make much sense as it stands.
+On Wed, 16 Dec 2026, Arend van Spriel wrote:
+> These are long-standing issues reproduced in userspace harnesses, without a
+> confirmed high-impact hardware or security report, so they should go through
+> wireless-next rather than wireless.
 
-Sure, let's simplify it a little bit.
+Understood, thanks.
 
-Thanks
+> Before I acknowledge the patches, please identify the LLM/tool and summarize
+> how it was used to produce the patches, including the relevant prompt or a
+> prompt summary.
+
+The bugs were found with a CodeQL-based static analysis tool that we are
+developing.
+
+The LLM was Claude Opus 5.5, used through Claude Code over several
+sessions. In short, the prompts asked it to:
+- check each report of the tool against the driver code
+- build a userspace harness from the real driver functions and run it
+  under AddressSanitizer, before and after the fix
+- write the two checks and the changelogs
+- compile them with W=1 and run checkpatch
+
+So the code, the changelogs and the harnesses were written with the LLM.
+I read both patches before sending them.
+
+Thanks,
+Maoyi
