@@ -1,72 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405203;
-	b=An/kutfxrES857cL0Q3mb/uT5vymbOT3uSCix1DOldWp+4GbCn3ZGLJz1/bnadEyvctp
-	 daJCf/WZu6W2/YwX6CaRVoC5ZSeMPrviTJMBzryP7xlzJ641dHiJuFjOWiQRBFIgsMCPk
-	 LjA5vmxZ6mfxYa9grA0RiMaqc1nK0IPxkA0xGLbNmpAvDsyOFGKlJkSjW3GPERVWyxaBR
-	 6h1luSscjUkSCFTg4KR9SevwUk5BI2PJ26GlwxYcW83eoiEz/F5xv2+iR7JQMVa5h5kx5
-	 dEDq0f877Z/yypoEZxh1wiehVUpe3TCpR1X4mPgourQFio3MJLDIl3DMT6JQ87EGJag==
+	t=1797405543;
+	b=detkFhFleJvOkx97x0vJtsYQwH4a4VCOj77f62B0vMA1sGxGMG9Pz5Om74Ba9EMZrJWX
+	 bUf1wXcG4Lz1F/hAnrS8XBs5ujY0+wKx48IeoFwzzeOvsw+nHWoyHdZIF/zJND9bpAApP
+	 yhjJJPFALirTVZYYzpau/WRaDrjk7H6x09v8c1ezapPauBvJcT2n892vsyYGY7tr+F0ee
+	 R4S8dNf8JcfUvgxsP0TXUyd+VcFn26LgnyvjPe/ya2m5cInsU90zX1HGH0tgU+9MhXBFJ
+	 ff5S3yM1sCj8rtNBp4rCrc3JjD0D5I+GUTrfovfs5Yiv+wiqAiTR828IKMNxptYEYzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405203;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405543;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
 	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=8iEjmnrJXMP44FqoZv4N0w5n3KXaVZc5xxzzrb2rXjc=;
-	b=ikXt9ApXzb0FLDmSK62Iz++7yWvWNA9aKH+LPSSRYqk1cZdGKR5AbK0wTKGDHyZUzC7J
-	 OanfJT7+55ANRvpy2knF16FFE0C9C61inkTL2Pa+BfEWbWjcyjKyLmTd2an1CrpZ4qMBk
-	 p5SJIN5yfwZQB0Rs4N53atZvUizK5uuPPF3MZDRAT27+t8UXGLy7YtS7XQhoEj4zwJQvK
-	 F3gO7djNndHYaiGe44xe/dD7ny5dufVhBPQXc9Y2yQj2iAhiEIWNXYRV4Armbg0YMm/bp
-	 X33KFXMYxpSu7l+f1H3g3vbtRBpgygZNFR5y/Hbi+29668Df+RfoZpbYMpuekpD1U1w==
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=dmFtD8ltWvEwVG1dLmOyOloPm25ZhEn0SMR2M74muKg=;
+	b=zD4YZVlWsosv2Ml3TTBYS9q+/vdQeLMguTnEp6U2vlmAkungSn3fpXq0zGXHXnYPZugO
+	 LwrvsFNcKTrv0yO4DXi5EtYgN2XBVBwJccnbLpqcuAeMzFzJ46kwPwEW7K+ECgZLE5HY1
+	 Qx99x5BsRZ3pLl90waqst50z+Bn4qBceRy7INukh35h+35TdvKp33XfCe9pbwbOBQjYB2
+	 qBLMX8r5y2npF1M37koIhsGJPvY9ticxBVYbiDy1gKPl1jD3JOXXiHUTqOhd1VbwCTxNU
+	 pvzdKRx42BH2a1E96HkNENGALipWT72phOhEGQ+fleR/lRoeAIj0LW8Epi610Eq1XRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="sjdJlz/N";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XLM7JB87;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47484606A33B
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 07:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47484606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DDAC606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 07:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DDAC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=sjdJlz/N
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG7DJT50564367, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797405199; bh=8iEjmnrJXMP44FqoZv4N0w5n3KXaVZc5xxzzrb2rXjc=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=sjdJlz/NgK+SNA/V+7h1e13Yagakf9gHnllsG+168h8xnsuBBRq/lrOU2Jab6047M
-	 lB0AZHRHLeekGXMGKfScLTpQM8ghuyCUIJH86Qps+LNqrDwN39m+E6/golol058O5k
-	 sTMiOgOYW2j3M+h6q3nkNbEl2+AjnveqGpDl/tXcN0h5uE1bA6I2o3t3u4ygsFqy75
-	 MWVAdfLMcDbd3LAzmeJz3x83p6c5fQDR6jLRfjPyDvXZrtxRvI1vbEJra06TM5dkRa
-	 RhqkMtlf+57z414vpUOSvSOFkuXrlHZ56mvpxnCYedGs+ehaLq1d+UP/ImxZkkFe0r
-	 A3QxRjpwA+KzQ==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG7DJT50564367
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL)
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 15:13:19 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=XLM7JB87
+X-UUID: f30e715cf92011f1a7aecdb2598be72c-20261216
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=dmFtD8ltWvEwVG1dLmOyOloPm25ZhEn0SMR2M74muKg=;
+	b=XLM7JB87+oKI9TDWzc3yP9X3i+9Q3bnL0le12EI0Bb4U1ZHHT79NvyYbpxxDLFobliORR8iR1AuB81ul44VORyLiQP145Gu+bE7h5ulpMTiOe6j/jXYDcuCtFtylfZhiUihBzMxcUQMt8AP4UHlUX6R5MTcJvOWNxhMckFZPS1A=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:59927e95-31c2-436c-99ed-cc2078f7747d,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:b3b9a14a-84be-47d5-8163-313ba852bcee,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: f30e715cf92011f1a7aecdb2598be72c-20261216
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <jb.tsai@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 310996870; Wed, 16 Dec 2026 15:18:53 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 15:13:19 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 15:13:19 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS06.realtek.com.tw
- (10.21.1.56) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Wed, 16 Dec 2026 15:13:19 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: <linux-wireless@vger.kernel.org>
-CC: <kevin_yang@realtek.com>
-Subject: [PATCH rtw-next] wifi: rtw89: ser: clean up pending forbid BA if any when core start
-Date: Wed, 16 Dec 2026 15:12:15 +0800
-Message-ID: <20261216071215.52188-1-pkshih@realtek.com>
-X-Mailer: git-send-email 2.53.0
+ 15.2.2562.56; Wed, 16 Dec 2026 15:18:52 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 16 Dec 2026 15:18:52 +0800
+From: JB Tsai <jb.tsai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<Sean.Wang@mediatek.com>, <Tony-TC.Lee@mediatek.com>, <jb.tsai@mediatek.com>,
+	Tony-TC Lee <tony-tc.lee@mediatek.com>
+Subject: [PATCH] wifi: mt76: clear ret_skb on early return in mt76_mcu_send_and_get_msg()
+Date: Wed, 16 Dec 2026 15:18:51 +0800
+Message-ID: <20261216071851.1105865-1-jb.tsai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -78,69 +82,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
+X-MTK: N
 
-From: Zong-Zhe Yang <kevin_yang@realtek.com>
+From: Tony-TC Lee <tony-tc.lee@mediatek.com>
 
-During ieee80211_restart_hw(), __rtw89_ops_sta_add() will invoke again
-rtw89_core_txq_init(), which will directly re-initialize rtwtxq->list.
-If some are still in forbid_ba_list, they will be self-linked but still
-reachable from forbid_ba_list. Then, if the sta stays this state until
-it's disconnecting, rtw89_core_free_sta_pending_forbid_ba() will get an
-infinite loop and cause a soft lockup.
+Callers of mt76_mcu_send_and_get_msg() commonly declare the response skb
+without an initializer and rely on the helper to set it. The helper does
+not do so on every path: it can return early through mcu_send_msg or on
+an allocation failure without touching *ret_skb at all.
 
-Although rtw89_core_stop() is done before ieee80211_restart_hw(), and
-it even does cancel_delayed_work_sync(&rtwdev->forbid_ba_work). However,
-it only guarantees forbid_ba_list is cleaned up when the work is already
-executing. It doesn't when the work is just pending.
+Existing callers only use the skb on success, so this is not a runtime
+bug today, but it leaves the out parameter undefined on error and makes
+every caller look like an uninitialized read. Clear *ret_skb up front so
+it is always valid on return, matching mt76_mcu_skb_send_and_get_msg().
 
-Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Assisted-by: LLM
+Signed-off-by: Tony-TC Lee <tony-tc.lee@mediatek.com>
 ---
- drivers/net/wireless/realtek/rtw89/core.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mcu.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
-index a2e67167d233..d6df5d50c853 100644
---- a/drivers/net/wireless/realtek/rtw89/core.c
-+++ b/drivers/net/wireless/realtek/rtw89/core.c
-@@ -4960,10 +4960,8 @@ static void rtw89_core_txq_reinvoke_work(struct work_struct *w)
- 	queue_work(rtwdev->txq_wq, &rtwdev->txq_work);
- }
- 
--static void rtw89_forbid_ba_work(struct work_struct *w)
-+static void rtw89_cleanup_forbid_ba(struct rtw89_dev *rtwdev)
+diff --git a/drivers/net/wireless/mediatek/mt76/mcu.c b/drivers/net/wireless/mediatek/mt76/mcu.c
+index 7149b2f7aafd..377c495eb6a1 100644
+--- a/drivers/net/wireless/mediatek/mt76/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mcu.c
+@@ -58,6 +58,9 @@ int mt76_mcu_send_and_get_msg(struct mt76_dev *dev, int cmd, const void *data,
  {
--	struct rtw89_dev *rtwdev = container_of(w, struct rtw89_dev,
--						forbid_ba_work.work);
- 	struct rtw89_txq *rtwtxq, *tmp;
+ 	struct sk_buff *skb;
  
- 	spin_lock_bh(&rtwdev->ba_lock);
-@@ -4974,6 +4972,14 @@ static void rtw89_forbid_ba_work(struct work_struct *w)
- 	spin_unlock_bh(&rtwdev->ba_lock);
- }
- 
-+static void rtw89_forbid_ba_work(struct work_struct *w)
-+{
-+	struct rtw89_dev *rtwdev = container_of(w, struct rtw89_dev,
-+						forbid_ba_work.work);
++	if (ret_skb)
++		*ret_skb = NULL;
 +
-+	rtw89_cleanup_forbid_ba(rtwdev);
-+}
-+
- static void rtw89_core_sta_pending_tx_iter(void *data,
- 					   struct ieee80211_sta *sta)
- {
-@@ -6814,6 +6820,8 @@ int rtw89_core_start(struct rtw89_dev *rtwdev)
- 	wiphy_delayed_work_queue(rtwdev->hw->wiphy, &rtwdev->track_ps_work,
- 				 RTW89_TRACK_PS_WORK_PERIOD);
+ 	if (dev->mcu_ops->mcu_send_msg)
+ 		return dev->mcu_ops->mcu_send_msg(dev, cmd, data, len, wait_resp);
  
-+	rtw89_cleanup_forbid_ba(rtwdev);
-+
- 	set_bit(RTW89_FLAG_RUNNING, rtwdev->flags);
- 
- 	rtw89_chip_rfk_init_late(rtwdev);
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.53.0
+2.45.2
 
