@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423612;
-	b=aL9jwhr6gXEgTadNzuGpSIqxWXKIqQ4PdSspZQ5+icJsJTYyL6iUROVA6Ay2WmRJDphg
-	 9ODZGcg8bPZQeB2XFX+1V/KfQ/V88fHAP8LtigE7aLEOeSxBJE1N0VEFXiUg96V3/xCgX
-	 r4zmBVfYwcIAOOmHGi33X39e/QJRgB25iUVbCKs+2WNvRkkgNFVF6OFndzOkwXZTy4CB3
-	 vxMayxPml/h0x51B9auxafuXZGLUc67Tj5pK9zeQJjJ8juxVvgiSyoLAHzXHCyjrTlHjZ
-	 Dso2Jd1YGrU7PFWZu5eEC36moXuQx1AUsBjG921w2s7AcJ/qaQUm51fYDZl66QU/LIg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423612;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=N8KLHvnhLZapjhERneEmgF5V2dWzh5xoaiVVL8Iy4cE=;
-	b=iuiczKUTU9DiKxdMB98MpJf1UZQFGTc3/0mwwXuv5l2zx6mw99ZEYjbz9ceeIsUrMFJZ
-	 vAq7kgh+/7ttufO2VS1KHztufqwcNP6brCtAz2lwEdfsX79GzHm32/a4W4cpScQH2uyyu
-	 YTIqQhG9Z1Rji866DcGStkdTowfxnw7xCKjvhPrF4Gd2xq8+kp0MrHbzgu14jZTo+L4qP
-	 eZBg5NcJmbDakxkPCg2cN7qptLKkGr1KYGrADS79Gw6mCuoF2gn16b6aAFnh2t1Wx1Oib
-	 pQVWrYF8YStxwnTGbufJrDSKJhINVon3Gs25fAmRaCj9feeiYf21QCfdG060rBivQ6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=h6GAAl+p;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797428681;
+	b=tO438wkxa7bUxxi1dGtAvPJZe+CGfiDiDu4SXs+A9MMoFuGIRAIFT13uQEJbUd4oOEGL
+	 fZcuByWS/AixZSI6zKqq1l9TuLmixwO+kZ4YosVMhJFohvqs4EO49TihE1EGmqHzzenKV
+	 SzNwFlSMW/Ih1F+rmuQaChS2CG9C18CXGpWhGL11syj2yjJnSCRm8XyHNlrorM2vEqu2X
+	 CTFMx1DVMCLwWQB8DfR0s2WpP5F3x5L408EVLkwqz1nx586H6+/mRN6DCOKohCuLsV1Hc
+	 21S73bdbG8iSPV6pfTsoewCJi/N27Fn3QSJ/ysZZv5lwaLOPXXceW+0efwFy+yZo6zg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428681;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TOp53DQJKhHT/7toavbTnL1XZwlNQ4fj5n1MaTyOmu8=;
+	b=tH3dU4f0UQO2GPUqOiAA+h7CXIc+QrLotYNSIu+tXLjDvYQayuY17iR3ovsZhJB4HuLD
+	 CFE1265D5Z2p41g+w0gq3jJRYdVRDPmAAMBXBLbyupqa8Y3HeQUl7etSW74yydYIdAYmS
+	 2miRGzpJT0qx9IGRqpZZr8HZiwLCrTdGlLnlwOuwsePmq27+qH7HS73CEDNh5A3GZuyqz
+	 W3InR2tbqzZWJ3MX6ncUx7y3ipZ67hl2HFk1UXJRvEaisfsk3ZFrz3B/eGdMvbx6z5YrV
+	 ueIE3BDQ3w/CllLMy8TNew6VzBxOVM3FZj7wikNyEJxoNLUAlvufe/RCLQHT1efZ1og==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUAFSApu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF93C606A329
-	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 12:20:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB87F606A31D
+	for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 13:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=h6GAAl+p
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=N8KLHvnhLZapjhERneEmgF5V2dWzh5xoaiVVL8Iy4cE=;
-	t=1797423611; x=1798633211; b=h6GAAl+puZXQSKcEc/TE5BS03nHl3tcAO1uRdEbz3fwwu5i
-	RqyPJ1Z0ymuyTzxipOQrbWVXpiCTTQVmNEbwE45NskBe5617O8ZoKkz5cXg8j8oxqfNTPm49M9kQo
-	fdGl/1DUax7EZRDnEUTQY7Tp8HNVrvwCeru8K31Fzs/91YN6VfcvgaKPcI1NCR9MFDCTmBzHHD9td
-	2wHTpTP/tBAHPDO56SqQsBwbrSOniElXGK3Gu6m5p+wXAO+xcjvuy62TzNnqEipvS32TR9xJmqdHD
-	j6ZBynTT6bXybyB2YJrq+nDT3u0QhUngcDrp4qcC4GcM6IVovkN7bRwrg73kU6fA==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xdnzK-00000002gob-30Tq;
-	Wed, 16 Dec 2026 13:20:08 +0100
-From: Johannes Berg <johannes@sipsolutions.net>
-To: linux-wireless@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH v3 30/30] wifi: mac80211: keep fast-xmit for sleeping STAs
-Date: Wed, 16 Dec 2026 13:13:52 +0100
-Message-ID: <20261216131829.2de0b70f4ab7.Ibf8e9fc5343954baea5117bb6557284637251ca9@changeid>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216121828.123460-32-johannes@sipsolutions.net>
-References: <20261216121828.123460-32-johannes@sipsolutions.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUAFSApu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797428681;
+	b=Q4J0qFn5gEo4XcckT6RQQvtQgqsHisAdLjlYE+QgxN9HUp8pZs2SjtPxL3bYkMYrsTrJ
+	 NoxBR6N+YfwFt+Hdf6cTMAhAAFVa8GHhgnrP+eZAmJrPJ3NBFbnDf9LaqrOVPceQdPk46
+	 Z0DuAIlojTuzBNS9WiGeZWumzSuf2Ga6/EHcd3jREjmCb4p2+HBIOLA7xtTTkgSnOcS2U
+	 C3hbeCivhTDadzuvC5CcQOlI0XS+eU9ZYmaW9EDV1i+XI4Ga920F6aIl6Q/2QRWbtapNK
+	 A8lG6HEOuoUSjBh5z8R9dJnEUAQLfBnsGOKnJnK3gpFR5d2ccPqY9LM/XEKNb4Sxo3g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797428681;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TOp53DQJKhHT/7toavbTnL1XZwlNQ4fj5n1MaTyOmu8=;
+	b=VwzlxnijZcqbHojUNqvVlpyGJ3q+UiczhDFf20gziojBk3dz4eYKV/0u47THOLV0p0jd
+	 H2e2Zm1PWWf5RdruOvZJC+Q0OofpQVcu5dB54RKeDSeAX5Z99bQyynKISrQYVLXjdO0Dl
+	 cAPYoqtIhbkvn5dqhqprZlugPtneMf1Z/AsQ0SMZf0T/U+27eGCCfrsYgIiBL2au6KGt7
+	 KrAq3/JVp4mDf4YHB4P85eZfzP8REqaywoeUTFeMbgrQQWHu0wSJQEihfw0fvyQtz5r75
+	 XC1k2mFyiE0rzfODUkFnYS1T8nIy2P9N3TG2UXtYSX1tyfpBKcLI4gjiZn+q57cRpZA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BD8C81F01568;
+	Wed, 16 Dec 2026 13:44:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797428681;
+	bh=TOp53DQJKhHT/7toavbTnL1XZwlNQ4fj5n1MaTyOmu8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HUAFSApu51pMu5zqCiWJ3sAt0M/Vbggyp1FTrKtmF8nKLSuywUM6jnD9LNfnhqjPc
+	 n/G41g0f0PxbolGyqV2nXrXlbT1pAI6KO+QFYTEvmm0inVeT06iUcCy4mfBSDbUhB/
+	 kfR3lLVGN+e1xAbTqchDg2FXtNXoywtw00nmJYhy9pFNW8eP0099IN4mMg7dWGTOl7
+	 z0Thqgj39XXnSANghibNbeN2bdBlDCx5S3wibgSlLkmBDbHfgZj72BQJNW0ko/mDWf
+	 eDKBk5Ff6LcmeA9v+EUqfFyfLQHWPPgmiOuMLOWUa4JWmSbdDD+QEt4BXmQnGSnEno
+	 7E72SuBOLxmxA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2069454536;
+	Wed, 16 Dec 2026 13:44:40 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 13:44:38 +0000
+Subject: [PATCH] wifi: rtw88: listen to every beacon in LPS without
+ firmware beacon filter
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,121 +83,88 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-rtw88-lps-beacons-v1-1-ccdc9afee64f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAMWVImsC/yXMTQqEMAxA4atI1gZs/EHmKoOLWuMYkSqNMwri3
+ a3O8lu8d4ByEFZ4JQcE/onK7CNMmoAbrP8wShcNlFFlyFQY1q2ucVoUW7Zu9orWUEEl52VvHcR
+ uCdzL/jzfzd/6bUd26z2C87wAUqrMf3UAAAA=
+X-Change-ID: 20261216-rtw88-lps-beacons-a12425e35fac
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org, Mayank Raut <msingh2127@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797428679; l=2522;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=H7UOJNCQ51zF7h0NhaEbKjQXOXGTioR39NsGxRWLhrU=;
+ b=eNWd1mRS9j6mWJYhJMef3ua+Dcz2s9/r7BLU7iPYv/uFtGiMPJ3muxIXleGOVFn45bUsdvwv0
+ 6hF/BAHgKxvAUMfAnXrBSxHBcsUWHTrIg6hUGZ3OTbZZayF9nOgnRpb
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Reply-To: msingh2127@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Mayank Raut <msingh2127@gmail.com>
 
-Fast-xmit is disabled while a station is sleeping
-since we need to handle the header etc., but now
-with all the previous work, this isn't needed any
-more.
+rtw88 enters LPS with rlbm 1, so the firmware wakes up for the DTIM beacons
+only. When the firmware has the beacon filter (FW_FEATURE_BCN_FILTER) it
+watches the connection itself and mac80211 is told so with
+IEEE80211_VIF_BEACON_FILTER. Without it, mac80211 monitors the connection
+with the received beacons and declares beacon loss after 7 missing beacon
+intervals. With a DTIM period of 2 or more too few beacons get through,
+mac80211 keeps probing the AP and sometimes gives up and disconnects
+(reason 3, locally generated).
 
-Remove the associated code, which now also enables
-sending an A-MSDU as a poll response.
+RTL8822ES with a firmware without the beacon filter, AP with beacon
+interval 100 TU and DTIM period 2, idle with power save on:
 
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+                          rlbm 1        rlbm 0
+  beacons in 30 s         166 of 293    178 of 293
+  beacon loss in 30 s     9             0
+  disconnects in 20 min   19            0
+
+Use rlbm 0 (listen to every beacon, still sleeping in between) when the
+firmware has no beacon filter. Chips with the beacon filter keep rlbm 1.
+
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 ---
- net/mac80211/rx.c       |  2 --
- net/mac80211/sta_info.c |  4 ----
- net/mac80211/status.c   |  1 -
- net/mac80211/tx.c       | 14 ++------------
- 4 files changed, 2 insertions(+), 19 deletions(-)
+The measurements are from an RTL8822ES (support for it is not upstream
+yet). Of the firmware in linux-firmware only the RTL8822C one has the
+beacon filter, so this changes RTL8822B, RTL8821C, RTL8814A and the
+8051-based chips; the RTL8822C keeps rlbm 1.
 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index fb3753f04beb..2d5c1afeff96 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -1682,8 +1682,6 @@ static void sta_ps_start(struct sta_info *sta)
- 	ps_dbg(sdata, "STA %pM aid %d enters power save mode\n",
- 	       sta->sta.addr, sta->sta.aid);
+Developed with the help of an AI coding assistant (Claude); I reviewed
+the change and tested it on a Jio JMSC200A (Amlogic S905X4) with the
+RTL8822ES.
+---
+ drivers/net/wireless/realtek/rtw88/ps.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/ps.c b/drivers/net/wireless/realtek/rtw88/ps.c
+index 908d2ea35726..fe2b6cc9b8ff 100644
+--- a/drivers/net/wireless/realtek/rtw88/ps.c
++++ b/drivers/net/wireless/realtek/rtw88/ps.c
+@@ -241,7 +241,11 @@ static void rtw_enter_lps_core(struct rtw_dev *rtwdev)
  
--	ieee80211_clear_fast_xmit(sta);
--
- 	for (tid = 0; tid < ARRAY_SIZE(sta->sta.txq); tid++) {
- 		struct ieee80211_txq *txq = sta->sta.txq[tid];
- 		struct txq_info *txqi;
-diff --git a/net/mac80211/sta_info.c b/net/mac80211/sta_info.c
-index 1537af76648f..a56ea43e79be 100644
---- a/net/mac80211/sta_info.c
-+++ b/net/mac80211/sta_info.c
-@@ -2113,8 +2113,6 @@ void ieee80211_sta_ps_deliver_wakeup(struct sta_info *sta)
- 	ps_dbg(sdata,
- 	       "STA %pM aid %d sending %d management frames since STA woke up\n",
- 	       sta->sta.addr, sta->sta.aid, buffered);
--
--	ieee80211_check_fast_xmit(sta);
- }
+ 	conf->state = RTW_RF_OFF;
+ 	conf->awake_interval = 1;
+-	conf->rlbm = 1;
++	/* Without the beacon filter of the firmware mac80211 monitors the
++	 * connection with the received beacons. Listen to every beacon then:
++	 * waking up only for DTIM beacons lets too few of them through.
++	 */
++	conf->rlbm = rtw_fw_feature_check(&rtwdev->fw, FW_FEATURE_BCN_FILTER) ? 1 : 0;
+ 	conf->smart_ps = 2;
  
- static void ieee80211_send_null_response(struct sta_info *sta, int tid,
-@@ -2606,7 +2604,6 @@ void ieee80211_sta_block_awake(struct ieee80211_hw *hw,
- 
- 	if (block) {
- 		set_sta_flag(sta, WLAN_STA_PS_DRIVER);
--		ieee80211_clear_fast_xmit(sta);
- 		return;
- 	}
- 
-@@ -2624,7 +2621,6 @@ void ieee80211_sta_block_awake(struct ieee80211_hw *hw,
- 		ieee80211_queue_work(hw, &sta->drv_deliver_wk);
- 	} else {
- 		clear_sta_flag(sta, WLAN_STA_PS_DRIVER);
--		ieee80211_check_fast_xmit(sta);
- 	}
- }
- EXPORT_SYMBOL(ieee80211_sta_block_awake);
-diff --git a/net/mac80211/status.c b/net/mac80211/status.c
-index 0e1d209f4cf8..4adc73fadad2 100644
---- a/net/mac80211/status.c
-+++ b/net/mac80211/status.c
-@@ -118,7 +118,6 @@ static void ieee80211_handle_filtered_frame(struct ieee80211_local *local,
- 	 * when it wakes up for the next time.
- 	 */
- 	set_sta_flag(sta, WLAN_STA_CLEAR_PS_FILT);
--	ieee80211_clear_fast_xmit(sta);
- 
- 	/*
- 	 * This code races in the following way:
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index 994e8cb3a1e0..14942e6d213c 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -1331,10 +1331,8 @@ ieee80211_tx_prepare(struct ieee80211_sub_if_data *sdata,
- 
- 	if (!tx->sta)
- 		info->flags |= IEEE80211_TX_CTL_CLEAR_PS_FILT;
--	else if (test_and_clear_sta_flag(tx->sta, WLAN_STA_CLEAR_PS_FILT)) {
-+	else if (test_and_clear_sta_flag(tx->sta, WLAN_STA_CLEAR_PS_FILT))
- 		info->flags |= IEEE80211_TX_CTL_CLEAR_PS_FILT;
--		ieee80211_check_fast_xmit(tx->sta);
--	}
- 
- 	info->flags |= IEEE80211_TX_CTL_FIRST_FRAGMENT;
- 
-@@ -3332,12 +3330,6 @@ void ieee80211_check_fast_xmit(struct sta_info *sta)
- 	if (!test_sta_flag(sta, WLAN_STA_AUTHORIZED) || !sta->uploaded)
- 		goto out;
- 
--	if (test_sta_flag(sta, WLAN_STA_PS_STA) ||
--	    test_sta_flag(sta, WLAN_STA_PS_DRIVER) ||
--	    test_sta_flag(sta, WLAN_STA_PS_DELIVER) ||
--	    test_sta_flag(sta, WLAN_STA_CLEAR_PS_FILT))
--		goto out;
--
- 	if (sdata->noack_map)
- 		goto out;
- 
-@@ -4419,10 +4411,8 @@ static struct sk_buff *__ieee80211_tx_dequeue(struct ieee80211_hw *hw,
- 		 * is first since it's very unlikely.
- 		 */
- 		if (unlikely(test_sta_flag(tx.sta, WLAN_STA_CLEAR_PS_FILT)) &&
--		    test_and_clear_sta_flag(tx.sta, WLAN_STA_CLEAR_PS_FILT)) {
-+		    test_and_clear_sta_flag(tx.sta, WLAN_STA_CLEAR_PS_FILT))
- 			info->flags |= IEEE80211_TX_CTL_CLEAR_PS_FILT;
--			ieee80211_check_fast_xmit(tx.sta);
--		}
- 	}
- 
- 	/*
--- 
-2.56.1
+ 	rtw_coex_lps_notify(rtwdev, COEX_LPS_ENABLE);
+
+---
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+change-id: 20261216-rtw88-lps-beacons-a12425e35fac
+
+Best regards,
+--  
+Mayank Raut <msingh2127@gmail.com>
+
 
