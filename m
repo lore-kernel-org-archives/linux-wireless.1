@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797542988;
-	b=VL6ql7FNWbLokzvAbBk8zAiyLW/VctUZjvD/3oNLs2Uj6Yk2i1QpnVcXLlet85OFT+io
-	 JjpW83qXq4Qt4nPcEosDBPWv17QxyALQsZ/sE2hWSsPmQvJPfWGKli5/oKCUw5KCUYQEB
-	 Z8Eix+JivXjTUGV7pPFb875XDecMcy+N3kDOXCfVqciBOSjXf9O09gd2/gTTSoTsuBunS
-	 Cu2BrjvTjREl45LtrMgk+LSJdO4qOJLt8yvjNgcfGcDA9CtKdH92NcPnZ1rIbZMrjfubj
-	 MqMIwCPZKRLwDXduaWSady1c/iDT4/auAgzPFp+O+31nYdq00JwSneuAWBlpYWCKlPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542988;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qnOpwTYe1GFYnlYFFSPIldY+GCQpVwB16Xwb+04fXk4=;
-	b=vqnmTTgUFyjeC5gJceVMTWTV/P6CHSj9FXs5gkD0F+AozHBNxYwsX6UkGnePTIxztYPF
-	 rbnFGtJiQIolQDWZKJjEF11iUdMg3rXTU9QIy9BxPk6gJW5MM2CID7MbvgP1R60920tq3
-	 aTiROpkTgy9/0X3HtRoyp1TX/mODv4JpHeOMnxw6wj4rHMMRVds/ccR8P9Uu/dzTVaNex
-	 IH65TAFSSwsAa3Jfh4hcF4PrlhDLTxC1C8vheGSJtrv6fnDcaVMVA7ije3Ho/LRx4vkxY
-	 hVOGFFxsaKf2r+4M3E7PvjYO5axUd9tF7Nw7XDN+JXntEwpOPGnfuwjT1+zLDxnuBhQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Af9YDoOI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB501606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 21:29:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Af9YDoOI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797542987;
-	b=mel8wYDDejwqQPXrJJQjJCf6KH7+PS0Ped9d0/lbKLpQR8VwnXJRbOzd6eVI+emZUzJV
-	 RA52m0jMtvxsHGKdsC3qWwA/K8nwDGG4sk74rGk+XTTLspWdjxIV8ZFNRWH/mUYY7hwon
-	 LW9SJdO4cLgjCa+ieGSA6UmsRHmVXsgpz3R+ZTmR20vZHx4Fj2KG8eOZ+xCFwJKMyWIJj
-	 22VnfM5UfMfHCR5TeGJPA2hxiViTt4rylDO3eFXyWg6lTadYebW7rslt6ZD7s69njfDOM
-	 CcdXSElqRDOAbaQO0Pqf8Q7o5LsSkE4TqHwPhaEiLOeGOmpZ+GmwB93kM8GrFoU8TwQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797542987;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qnOpwTYe1GFYnlYFFSPIldY+GCQpVwB16Xwb+04fXk4=;
-	b=jleUT2YSVbdDuXk2cE2VPMI8C9XiAA5wBp1BEJlEJ+AVh9857SW2sAWZSIeE7W8wXmz8
-	 PbhriHVZC+51ro0tT/PFZdujVP58IJBcuz7rB/5eu/UPR2z1KhlFu9DE+jguew3Xyl+0U
-	 dIDRAObCvYfEXaJch852KWYJUwj2tCv0zE6TLhkcb9iOe4lccX4Q/HQJps6kXpgj5A1Xi
-	 u749lXKPV0lKhrvjtW+0K7q7/zLrllMygqtqIk3pSqNUV9EnprUDX87pP/hotOEwq7g83
-	 P7rOWgkQrEVXY02hWt/hOv63h9qkXc5RGLBZO4Wn2TJQfeIeQ/IeFwS8ybA9Opfeb2Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.195.150.36
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797543467;
+	b=QwfCuhq/Af+0sVFnAUWzIfCiJWtXmfu5rshrNuESk1tjg92acjZ0ashgmChRmJFllcPZ
+	 0MwpVvwGmYRKCw1J8ToO3PQPJjV4QVmSYeDtyiaAaS40gz+c8yumuZlPGuuW31nXW//Wr
+	 TNiOZ3AnRMub4dOreaqjS966LyzNGs+x5GTDuPZsDlJqx0gNpNMDL0qZmPB4g2EFdpimx
+	 cIFemspddMop63V6fGok4w0nUJYofE7b1nJfw8cT+QlfuJGyO135NBa09PSGdBIZV+W9Q
+	 HZGNwLWMjn7JdTNFYWKiiBcKNPaGiCsyCkoCSC/l4AgYsRy/xJS1DWnN5myhjwJLQzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543467;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Content-Language:To:Cc:From:Subject:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RzdKMBwZn9F/mA0GP8TWOR0yzyHoTNCkjS6rhFvQaAk=;
+	b=nduDRs0Kso+a31Ia5TaMaoEIi+4KTfao4QHxTw8D1O3IJiGdvjgUGOOTFcHtKavMXsuT
+	 LqdkFRtSPLia+rYIpMfgS7Yl6Coj+v2U/eXWLNrQqtdj3gwPl/VSiHQwfdikUHyN0H/NO
+	 OpPXevaL9Y63J9h8jLn6+F4zYcPIy7/Atb5DcqXIU2LzopSzfu6cMlBBalujMdiBFjvvG
+	 AL866i3pKKQJyRQKDpkVBIOImpTdXp3KKU0mDsX2LRKpfu9h55xckN/5KXLf054HL8tFt
+	 6uUDGXHMwN+hQAoTINzsrab4qJdmiy1dFi3VFUlQpfoRDUqNyE2Oe27YyTMT4kvQITw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tuxtab.com;
+	spf=pass smtp.mailfrom=tuxtab.com;
+	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=M7FVdJYn;
+	arc=none smtp.remote-ip=51.195.150.36
+Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 213F71F000DB;
-	Thu, 17 Dec 2026 21:29:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542987;
-	bh=qnOpwTYe1GFYnlYFFSPIldY+GCQpVwB16Xwb+04fXk4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Af9YDoOIZJJzXYaUTwQhmN2HCbXOP1mWM2FhLg6iWbeBRWWRe4C5w8B+gx0JwdNIW
-	 7tXx3Yc/hwbZfKWFo0BZCnzo3CnuvCM07oqx0lLlcPvRZDp/b6kgXTM4P9+O9yG8IS
-	 mwoYBTaLWzYiZA4El/QOY/Kagr1hV9GVrLnNF4D+/KSNBy6iBIvxCIBACjESBEZohF
-	 Yvi4R42dh1SG1NQRrF1xM4Qdx32ve995NMfqtgudv3pflvFB7ixjuZ5qPvLvpHPuK9
-	 EAFoH4QBGP5vn6NJOkTL9gca6cF8O9Hrd0LL8vs7qxhzJ1xy9X6F5NbP2wiIz05bJE
-	 fRwxEo/TqOpbQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A61464128B;
-	Thu, 17 Dec 2026 21:29:46 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Thu, 17 Dec 2026 15:29:47 -0600
-Subject: [PATCH wireless] wifi: rt2x00usb: Do not free the skb when TX
- padding fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1083606A31D
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 21:37:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1083606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tuxtab.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxtab.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=M7FVdJYn
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
+	s=2016050301; h=Content-Transfer-Encoding:Content-Type:Subject:From:Cc:To:
+	MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=RzdKMBwZn9F/mA0GP8TWOR0yzyHoTNCkjS6rhFvQaAk=; b=M7FVdJYns0JJoatJarL06oOrhJ
+	YMsFFMldTqMknlxYUTjYS1eyJ/GsdK4RjVcBrpzbGubdk8mfoRvLPyK4I1w9sx0fdrk3ec3RTHwXH
+	Vs9b2SCNip09vGQIbEsjP9P4ZUcJKWh8bJ6kuvN8f4F/OOxpDYIML8yHujEXWSJOVmxs=;
+Received: from [2a00:23c8:5a9b:301:3832:842:e181:68f1]
+	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3 (FreeBSD))
+	(envelope-from <dieselnutjob@tuxtab.com>)
+	id 1xeJAQ-000000003qZ-065m;
+	Thu, 17 Dec 2026 21:37:38 +0000
+Message-ID: <fac9f565-5549-40a4-94e9-b8df05a995f6@tuxtab.com>
+Date: Thu, 17 Dec 2026 21:37:32 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,80 +59,155 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-kbug-l2884-v1-1-b5cfd44e850d@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAEpUJGsC/yWMQQ6CMBQFr0Le2iZtNVC9imEB9RW/EjT9oiaEu
- 1t1OZnMLFBmoeJQLch8isptKuA2FeK5mwYaORWGt7523jXm2s+DGX0IO1OnfbJNFxi3FiW4ZyZ
- 5/2ZHvCRzpCrav9G5vzA+vi+s6wclwHXneAAAAA==
-X-Change-ID: 20261217-kbug-l2884-6f9f07a8ec30
-To: Stanislaw Gruszka <stf_xl@wp.pl>
-Cc: linux-wireless@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797542986; l=2019;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=eqTDh9AG0CG3gMoFNJvAwvNd9vi6YN+5OaFte4LusZs=;
- b=x9iaeQKktzneKCeCEKDo5uSqp2Qs9Vu/BHTDgWhIR8nepmu7YShiEozcXua55z7dmkhOEpUvI
- cUaIB0X2LzdBW3/cKdMcnP94q8SQEwM0vBlNa+XsMG9qMpjkbc739l0
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
+User-Agent: Mozilla Thunderbird
+Content-Language: en-GB
+To: pkshih@realtek.com
+Cc: linux-wireless@vger.kernel.org, luka.gejak@linux.dev,
+ straube.linux@gmail.com
+From: Philip <dieselnutjob@tuxtab.com>
+Subject: [BUG] rtw88: 8723bs: Bluetooth cannot receive if rtw88_8723bs probes
+ before the BT firmware is loaded
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-From: Weidong Wang <weidongw@illinois.edu>
+Hi,
 
-rt2x00usb_kick_tx_entry() pads the skb with skb_padto(), which frees
-the skb when the allocation fails. The entry is then completed with
-ENTRY_DATA_IO_FAILED while entry->skb still points to it, so the TX
-done worker uses and frees the skb a second time.
+On an RTL8723BS (SDIO Wi-Fi + UART Bluetooth combo) the Bluetooth half
+becomes effectively deaf when rtw88_8723bs initialises the chip before
+btrtl has downloaded the Bluetooth firmware. That is the normal order
+at boot here: rtw88_8723bs probes at ~5.4 s, hci0 gets its firmware at
+~6.6 s. Wi-Fi works fine either way.
 
-Pad with __skb_pad() without freeing on error, so the TX done path
-remains the only place that frees the skb.
+If rtw88_8723bs is instead loaded after hci0 is up, both Wi-Fi and
+Bluetooth work, including A2DP streaming while Wi-Fi is associated.
 
-Found by a static analysis tool.
+Hardware:  Higole F8R tablet, RK3566, RTL8723BS (single shared antenna)
+            Bluetooth on UART via hci_uart/H5 + btrtl
+Kernel:    v7.4-rc7 (+ out-of-tree board dts, no rtw88 changes)
+WL FW:     rtw88/rtw8723b_fw.bin from linux-firmware, v41.0.0
+BT FW:     rtl_bt/rtl8723bs_fw.bin + rtl8723bs_config.bin
+            (Debian firmware-realtek 20250410), fw version 0x365d462e
+Userspace: Debian 13, BlueZ 5.82
 
-Fixes: d823a50e55fa ("rt2x00usb: Zero USB padding before sending URB")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+Results:
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/wireless/ralink/rt2x00/rt2x00usb.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/net/wireless/ralink/rt2x00/rt2x00usb.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+   order at boot                            Wi-Fi   Bluetooth
+   rtw88_8723bs probes before BT firmware   works   no reception
+   ... then rmmod rtw88_8723bs              -       still no reception
+   rtw88_8723bs blacklisted                 -       works
+   rtw88_8723bs modprobed after hci0 is up  works   works
 
-diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-index c9fbc3710fd8..3e8c6867c34f 100644
---- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-+++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
-@@ -312,7 +312,13 @@ static bool rt2x00usb_kick_tx_entry(struct queue_entry *entry, void *data)
- 	 */
- 	length = rt2x00dev->ops->lib->get_tx_data_len(entry);
- 
--	status = skb_padto(entry->skb, length);
-+	/*
-+	 * Do not let the padding free the skb on failure, the TX done
-+	 * path still uses and frees entry->skb.
-+	 */
-+	status = 0;
-+	if (entry->skb->len < length)
-+		status = __skb_pad(entry->skb, length - entry->skb->len, false);
- 	if (unlikely(status)) {
- 		/* TODO: report something more appropriate than IO_FAILED. */
- 		rt2x00_warn(rt2x00dev, "TX SKB padding error, out of memory\n");
+In the bad case hci0 initialises normally (firmware download OK,
+controller powered, BlueZ sets Inquiry Scan + Page Scan, all HCI
+commands succeed), but:
 
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261217-kbug-l2884-6f9f07a8ec30
+  - a phone a few cm away in "pair new device" mode never sees the
+    tablet;
+  - a 40 s BR/EDR+LE scan from the tablet finds nothing, while the phone
+    sees 4 devices in the same place; occasionally one device shows up
+    at about -92 dBm;
+  - coex_info shows "BT status/ rssi = busy/ -90dBm".
 
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
+In the good case (rtw88_8723bs loaded after hci0) coex_info shows
+"BT status/ rssi = conn-idle/ -44dBm" and a 20 s scan finds several
+devices.
 
+In both cases coex_info reports "Mech/ RFE = Shared/ 0" and
+"Coex Ver/ BT Dez/ BT Rpt = 0133ece9/ 0x6d/ 0x00000069 (Mismatch)".
+A full coex_info dump from the good case is below this email.
 
+Registers in the bad case (coex enabled, Wi-Fi associated):
+
+   0x948 = 0x00000200   0x04c = 0x00828282   0x064 = 0x00
+   0x067 = 0x20         0x765 = 0x00         0x76e = 0x0c
+   0x92c = 0x00000000
+
+In the bad case, with coex_enable set to 0, I tried writing 0x948 =
+0x200, 0x280, 0x0 and 0x80: Bluetooth reception did not improve in any
+position. Since unloading rtw88_8723bs does not help either, it looks
+as if something rtw88 sets up during power-on/init is then disturbed
+(or not re-applied) when the BT firmware is downloaded afterwards.
+
+For comparison, the staging r8723bs driver on v7.3 had a mirror-image
+problem on the same board: if it probed before the BT firmware load,
+Wi-Fi could not associate (ASSOC-REJECT status 1) while Bluetooth
+worked. Loading the Wi-Fi driver after hci0 is up fixed that too.
+
+My current workaround is to blacklist rtw88_8723bs and modprobe it from
+a systemd unit ordered after sys-subsystem-bluetooth-devices-hci0.device.
+
+I am happy to test patches or collect more debug output (e.g. with
+debug_mask set for coex, or register dumps before and after the BT
+firmware download).
+
+This report was put together with the help of an AI assistant;
+I ran all the tests above on the hardware myself.  I discovered and 
+observed the bug myself and observed that the workaround worked.  AI 
+filled in the details for me.
+
+Thanks, Philip
+
+**********************************************
+                 BT Coexist info 5
+**********************************************
+Mech/ RFE                                = Shared/ 0
+Coex Ver/ BT Dez/ BT Rpt                 = 0133ece9/ 0x6d/ 0x00000069 
+(Mismatch)
+Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
+WL FW/ BT FW/ BT FW Desired/ KT          = 41.0/ 0x462e/ 0x0/ E
+AFH Map                                  = 0/ 0/ 0/ ch-(1)
+RSSI/ STA Channel                        = -42dBm/ 1
+TP {Tx, Rx} = {0, 0}Mbps
+[Tx Rate] =  CCK_1M   (0x0)
+[Rx Rate] =  CCK_1M   (0x0)
+**********************************************
+                 BT Status
+**********************************************
+BT status/ rssi/ retry/ pop              = busy/ -40dBm/ 0/ 0
+Profiles                                 =  (multi-link 0)
+Reinit/ Relink/ IgnWl/ Feature           = 0/ 0/ 0/ 0x00000443
+Page/ Inq/ iqk/ iqk fail                 = 0/ 0/ 0/ 0
+0xae/ 0xac/ score board (W->B)/ (B->W)   = 0xb010/ 0x9001/ 0x0000/ 0x0000
+Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/97, 1293/1289
+WL_FW                                    = 00 00 00 00 00 00 00
+BT_RSP                                   = 01 01 40 17 00 00 00
+BT_ACT                                   = 02 05 40 19 00 00 00
+**********************************************
+                 WiFi Status
+**********************************************
+Scanning                                 = 0
+G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
+IPS/ Low Power/ PS mode                  = 0/ 0/ 0
+Iface on Port (0)
+         Beacon interval                  = 100
+         Network Type                     = 2
+         Peer   0
+                 RSSI                     = 57
+                 BW mode                  = 0
+**********************************************
+                 Mechanism
+**********************************************
+TDMA                                     = 61 08 03 11 11 (case-27)
+Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
+Table/ 0x6c0/ 0x6c4/ 0x6c8               = 9(9)/ 0x66555555/ 0x5a5a5a5a/ 
+0xf0ffffff
+0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 29/ 
+reason (BTINFO)
+AFH Map to BT                            = 00 00 00
+AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
+Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
+Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
+WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
+**********************************************
+                 HW setting
+**********************************************
+LTE Coex/ Path Owner                     = OFF/ BT
+GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
+GNT_WL/ GNT_BT                           = 0/ 0
+CRC OK CCK/ OFDM/ HT/ VHT                = 6/ 0/ 0/ 0
+CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 3/ 0/ 0
+HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
+EVM A/ EVM B/ SNR A/ SNR B               = -29/ 0/ -17/ 0
+CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 73/ 27/ 227/ 229
+CRC OK CCK/11g/11n/11ac                  = 6/ 0/ 0/ 0
+CRC Err CCK/11g/11n/11ac                 = 1/ 3/ 0/ 0
