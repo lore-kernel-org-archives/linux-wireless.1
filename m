@@ -1,57 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539163;
-	b=rCsmVVpRIOKT2wqiZWi/Uk6w7FASBr1rnT3VcDvj4yVX5LjMQaPMiLgpZ8GgAMU1UsZW
-	 03W7o2WthYe7auEPSBj5GdwgqlLdVxEzGDntTISRKe2UBMNKeaEkDYJfEt/Gh2lccUPm5
-	 JdVT6HDJgM0KIs0K+Aj0Yauam4g9tE0oLJeDp5JS8JGzSAm62NOOr2LJHJ4XyrjrTBcZL
-	 sAd8Vg7iRCMfRu7qs2dvEvCb0oaR7LMciNHgp01B7SGD7B2EIvTQvJY8bYY57KUDrcJtL
-	 rPiv5UV3n/C18PrgXP+2Du6jrMNO5R1Z89ujRX4QMMqWAQ5fR5zigmy6MaMxG7lTu6A==
+	t=1797540676;
+	b=hHRmNwz2Hd/pADvuDOaDa3+/4iKL75sVdE57f+hkHsoOZfGnz/+Xq9A6A/6caLkxmyIV
+	 VW1xg0pnymt/TqIOKnT6E678iv1dH2GFKhhTk6Udfs3fGqfQZRXF1/rwhiOzILPavSfJl
+	 NIgmNXyCQk1wHG6y88jhbZ+TEw3qQEg7qFPRD5F40L+YubZQlzl34ki29+YP1k28KHCPO
+	 qWyZQnR85BHwTslNBdXhq54O1M6VkMfkSTpYXysltoRP5SkERAn1IxUNABkhOSxjSju9w
+	 CrP13WH7Z2WdnbcMyl7hvJQ4O15gXUu8wGAVjHMlKpZ41aE+VqVpCjSK0Ta1j5l3kGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539163;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OAf07hfWpbPYP27fBT2c48+sABZR0ocW7HMoBaFzgho=;
-	b=Z3QOeiLbA2gzWdhFIp2SrCfe4Y5eAjbSYueIOYpOvRtN+nGm9LzupTH0Xqd4oRNpnwfy
-	 tpIUwJyrxoYXeJUv6NLp/630Qa9TfDioa0WSTVnnioQ+XqQZhejKmFJaq3E3jsq131Tvi
-	 kXrPYPLyDKD80SR5/cLn3yP57mU8aOFEbXRiANpfK+JpENZFhkFyW9sehuTG4or/Pgflu
-	 zVit2+9bGH20sbOd2ECd2cswyE1T5eDT3gRJhJh0NqQg33/W7WcMFkUnCBiX6zbbYfaeZ
-	 d/qSQQC9XFOtHRyQWV37JbbCNVQ1ZlSLVxyzgDLXYCjg9nej5pCbAjXFpYK8GLyQmJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540676;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Organization:
+	 Content-Transfer-Encoding;
+	bh=YiWR/xFaISDCMyEiDSSyhFr+SoWbgs5g2g6nkI0h9iE=;
+	b=BhuKBFqpkfuWCHlmp7IVxFFy/kor67mYQ2lz2Q0Nt/Fr5lndrbIF2iOgVkcmdkvY7X68
+	 tLfn33Xp4RFnI79gRqcEak+EgNL+nTTmdJI1guwiSxtvPMFxre5BE/eeHTm0wqlPXldK/
+	 Tl4aUr9q+BgffrZazbjapr2GpL9P7e9sxAsOQKkdVws9B9uSCsnfcDfnFnQmZVPHU1Ftv
+	 XDd3zEkYg3mHICpcA3hbVcK30DIL6l9ePamQKAWKlMd+a7Lzv99Vr/EjDTJ6sF2+sA+LA
+	 qb1A2ikeftbi9XPn25PgiJtruP+Zd6+Wvt4hwsogVlVR7qSNKlSIDV1kAgpDQykVayg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RK38AaFV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMwcUsvf;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 688DF606A31D;
-	Thu, 17 Dec 2026 20:26:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECFE606A31D
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 20:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECFE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RK38AaFV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0E131F000D9;
-	Thu, 17 Dec 2026 20:26:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539163;
-	bh=OAf07hfWpbPYP27fBT2c48+sABZR0ocW7HMoBaFzgho=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RK38AaFVZw4JeF9YPBUqUiaxIlIyE21pCwDzC5cQn1VMb9/cyhyE2c7Unz+3KdwzF
-	 5/2GKuevBZrN1hzYhC45vTSPoQxshRb7J8cfY5oV3yNNyB006hhp5sb6R9WJH+dtEp
-	 Yw3Zurq0V0UHK2yolyv7/1JfR7w/Mgrbjm4MylFNemvghsooUODvz2jp7CcBOYCeF1
-	 UQKQk6mv9IxXHR9ZS0gMLB+O9Ue6EL40QNS35UxrDmELMlcuMVvrmCatPeYb6eQWtQ
-	 nIUS06+2rxbM2KpRaZe6dtUFebvalStsTtThoXUCrRoZYfOTi56KSDG6j4izjC2ivo
-	 Rdiy7EriiEh9A==
-Date: Thu, 17 Dec 2026 20:25:58 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Yanli Yang <yanli.yang@bedmex.com>
-Cc: linux-wireless@vger.kernel.org, johannes@sipsolutions.net,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	zhirunliu@aicsemi.com, dijiaxu@aicsemi.com, chunqiuliu@aicsemi.com,
-	zilinwang@aicsemi.com, cindywang@aicsemi.com, liheng.wei@bedmex.com
-Subject: Re: [PATCH wireless-next v6 1/3] dt-bindings: net: wireless: Add
- AIC8800D80 SDIO Wi-Fi
-Message-ID: <20261217-sphere-unsettled-9e160bee5414@spud>
-References: <cover.1797474519.git.yanli.yang@bedmex.com>
- <6aa3bcf088f409c6d9f35dade3205d0bd62419df.1797474519.git.yanli.yang@bedmex.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jMwcUsvf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797540677; x=1829076677;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=7PpQbsxye6otsp40GrH4jDZAghYLhjHZIzGHLxIrAqI=;
+  b=jMwcUsvfC+nwxSFwzhafPTkvv+ABAU0yWU2si6Jk7XsmDMKGh066Gzq8
+   fcfjGrAs6YcZiUcke5GIhhK6JXnAyemT1BNauU9iACNedfIkb1EMTkWZB
+   PZVc+mIWlQyqIWVzhHsTS5n5niFvNHO/Utyjr6YmKs89kzTa+9gC0b6Wn
+   5OA4cVFa4dYysF2KSGz6DaNFcf3kjprO6dW+hiOP3IB2cXKHxd5JqRyiG
+   +qAeqnGmymqPUoOnFJRc0TaqjzVtZvDpkRlOQlsicA47gs4WLA+afl3ah
+   uBmhFeve5EhXgS9wWAVODiu0K7nO+5SjiF5VsmLQox0L1VP2RygLnQ1oO
+   Q==;
+X-CSE-ConnectionGUID: xvzHH1T8T6G8Zd9HKH3lQw==
+X-CSE-MsgGUID: 1ZBLgm8qQxaskhfZRhHaKw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="813867"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="813867"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 12:51:16 -0800
+X-CSE-ConnectionGUID: Zk24CBoGTp2KBu3rBVtjPQ==
+X-CSE-MsgGUID: zIkQRwTuSrGiH7pJzEUxOw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="9305844"
+Received: from weis0040.iil.intel.com ([10.12.217.108])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 12:51:15 -0800
+From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+To: miriam.rachel.korenblit@intel.com
+Cc: linux-wireless@vger.kernel.org
+Subject: [PATCH iwlwifi-next 00/14] wifi: iwlwifi: updates - 2026-12-17
+Date: Thu, 17 Dec 2026 22:52:52 +0200
+Message-Id: <20261217205306.829946-1-miriam.rachel.korenblit@intel.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,136 +77,72 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="oIGd8SajwdVuX53u"
-Content-Disposition: inline
-In-Reply-To: <6aa3bcf088f409c6d9f35dade3205d0bd62419df.1797474519.git.yanli.yang@bedmex.com>
+Organization: Intel Israel (74) Limited
+Content-Transfer-Encoding: 8bit
 
---oIGd8SajwdVuX53u
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi
 
-On Thu, Dec 17, 2026 at 11:19:35AM +0800, Yanli Yang wrote:
-> From: Zhirun Liu <zhirunliu@aicsemi.com>
->=20
-> Document SDIO function 1 of the AIC8800D80 and AIC8800D80N Wi-Fi
-> controllers and add the aicsemi vendor prefix.
->=20
-> Describe the shared compatible and function number. Chip selection is
-> performed using SDIO vendor and device IDs; the supplies and enable
-> sequencing belong to the MMC host through vmmc-supply and mmc-pwrseq.
->=20
-> Limit the binding to the properties described here. Out-of-band wake
-> interrupts and device-wakeup GPIOs are not described by this binding.
-
-The binding should be complete.
-
->=20
-> Signed-off-by: Chunqiu Liu <chunqiuliu@aicsemi.com>
-> Signed-off-by: Zhirun Liu <zhirunliu@aicsemi.com>
-> Signed-off-by: Yanli Yang <yanli.yang@bedmex.com>
-
-Valid looking sashiko stuff,
-pw-bot: changes-requested
-
-Signoff chain is definitely not correct given Zhirun is the author.
+The usual fixes, features and cleanups from our internal tree.
 
 Thanks,
-Conor.
+Miri
 
-> ---
->  .../net/wireless/aicsemi,aic8800d80-fmac.yaml | 50 +++++++++++++++++++
->  .../devicetree/bindings/vendor-prefixes.yaml  |  2 +
->  2 files changed, 52 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/wireless/aicsem=
-i,aic8800d80-fmac.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/net/wireless/aicsemi,aic88=
-00d80-fmac.yaml b/Documentation/devicetree/bindings/net/wireless/aicsemi,ai=
-c8800d80-fmac.yaml
-> new file mode 100644
-> index 000000000000..e6c4039ac29d
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/wireless/aicsemi,aic8800d80-f=
-mac.yaml
-> @@ -0,0 +1,50 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/wireless/aicsemi,aic8800d80-fmac.=
-yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: AICSemi AIC8800D80 and AIC8800D80N SDIO Wi-Fi
-> +
-> +maintainers:
-> +  - Zhirun Liu <zhirunliu@aicsemi.com>
-> +  - Dijia Xu <dijiaxu@aicsemi.com>
-> +  - Chunqiu Liu <chunqiuliu@aicsemi.com>
-> +
-> +description:
-> +  The AIC8800D80 and AIC8800D80N are Wi-Fi and Bluetooth combo chips.
-> +  Wi-Fi is attached over SDIO and the chip variant is identified through
-> +  the SDIO vendor and device IDs. Both chips use the aicsemi,aic8800d80-=
-fmac
-> +  compatible and the same device tree properties defined here.
-> +  The node describes SDIO function 1 and is a child of the MMC host
-> +  controller node. The chip supply and enable line are described on the
-> +  MMC host controller through vmmc-supply and mmc-pwrseq.
-> +
-> +allOf:
-> +  - $ref: ieee80211.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: aicsemi,aic8800d80-fmac
-> +
-> +  reg:
-> +    description: SDIO function number of the Wi-Fi function
-> +    const: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    mmc {
-> +        #address-cells =3D <1>;
-> +        #size-cells =3D <0>;
-> +
-> +        wifi@1 {
-> +            compatible =3D "aicsemi,aic8800d80-fmac";
-> +            reg =3D <1>;
-> +        };
-> +    };
-> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
-umentation/devicetree/bindings/vendor-prefixes.yaml
-> index 5471a06f93f1..0248e8e5f7e4 100644
-> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> @@ -76,6 +76,8 @@ patternProperties:
->      description: Aeroflex Gaisler AB
->    "^aesop,.*":
->      description: AESOP Embedded Forum
-> +  "^aicsemi,.*":
-> +    description: AIC Semiconductor Co., Ltd.
->    "^airoha,.*":
->      description: Airoha
->    "^al,.*":
+Avinash Bhatt (1):
+  wifi: iwlwifi: regulatory: add LARI config v16 support
 
---oIGd8SajwdVuX53u
-Content-Type: application/pgp-signature; name=signature.asc
+Daniel Gabay (1):
+  wifi: iwlwifi: introduce the operational part3 statistics notification
 
------BEGIN PGP SIGNATURE-----
+Emmanuel Grumbach (5):
+  wifi: iwlwifi: mld: separate NAN data vif removal
+  wifi: iwlwifi: mld: separate NAN data vif addition
+  wifi: iwlwifi: mld: free host state when restart fails
+  wifi: iwlwifi: add support for EG and SC3
+  wifi: iwlwifi: pcie: cancel the RX allocator before freeing RBs
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayRFVgAKCRB4tDGHoIJi
-0t8DAQDoYGLlarnptFYPAZyRhckoKJuSk9uMKNH4wm0HYRJHPgD/TA7Bw+V+q3Qu
-TfUYjqe6unjJufbNpJmyiOHgTwiydgU=
-=7U/f
------END PGP SIGNATURE-----
+Johannes Berg (3):
+  wifi: iwlwifi: mld: refactor some TLC functions
+  wifi: iwlwifi: mld: implement partial fixed rate
+  wifi: iwlwifi: mld: always update the FW STAs on authorized
 
---oIGd8SajwdVuX53u--
+Miri Korenblit (3):
+  wifi: iwlwifi: mld: remove redundant RF type cases in ctdp budge
+  wifi: iwlwifi: remove support for the discrete BZ
+  wifi: iwlwifi: bump maximum core version for BZ/SC/DR to 111
+
+Pagadala Yesu Anjaneyulu (1):
+  wifi: iwlwifi: mld: use resolved chandef for TLC link config
+
+ drivers/net/wireless/intel/iwlwifi/Makefile   |   2 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/bz.c   |   2 +-
+ drivers/net/wireless/intel/iwlwifi/cfg/dr.c   |   2 +-
+ .../net/wireless/intel/iwlwifi/cfg/rf-eg.c    |   7 +
+ drivers/net/wireless/intel/iwlwifi/cfg/sc.c   |   2 +-
+ .../wireless/intel/iwlwifi/fw/api/commands.h  |   6 +
+ .../wireless/intel/iwlwifi/fw/api/nvm-reg.h   |  20 +-
+ .../net/wireless/intel/iwlwifi/fw/api/stats.h |  36 ++
+ .../net/wireless/intel/iwlwifi/iwl-config.h   |   5 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-csr.h  |   1 +
+ drivers/net/wireless/intel/iwlwifi/iwl-drv.c  |   7 +-
+ drivers/net/wireless/intel/iwlwifi/iwl-prph.h |   1 +
+ .../net/wireless/intel/iwlwifi/mld/debugfs.c  | 405 ++++++++++++++++++
+ .../net/wireless/intel/iwlwifi/mld/iface.c    |  25 +-
+ .../net/wireless/intel/iwlwifi/mld/iface.h    |   3 +
+ .../net/wireless/intel/iwlwifi/mld/mac80211.c | 223 ++++++----
+ drivers/net/wireless/intel/iwlwifi/mld/mld.c  |   1 +
+ drivers/net/wireless/intel/iwlwifi/mld/nan.c  |   6 +-
+ drivers/net/wireless/intel/iwlwifi/mld/nan.h  |   3 +
+ .../wireless/intel/iwlwifi/mld/regulatory.c   |  28 +-
+ .../net/wireless/intel/iwlwifi/mld/thermal.c  |   2 -
+ drivers/net/wireless/intel/iwlwifi/mld/tlc.c  | 206 ++++++---
+ drivers/net/wireless/intel/iwlwifi/mld/tlc.h  |   9 +-
+ drivers/net/wireless/intel/iwlwifi/pcie/drv.c |   5 +
+ drivers/net/wireless/intel/iwlwifi/pcie/rx.c  |   5 +-
+ .../wireless/intel/iwlwifi/pcie/trans-gen2.c  |   3 +
+ .../net/wireless/intel/iwlwifi/pcie/trans.c   |   3 +
+ 27 files changed, 848 insertions(+), 170 deletions(-)
+ create mode 100644 drivers/net/wireless/intel/iwlwifi/cfg/rf-eg.c
+
+-- 
+2.34.1
+
