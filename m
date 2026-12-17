@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.133
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797470470;
-	b=Xek+UpNylXN5rZy57/xMWMrY8zKgAmVhyJ4XW5cn6phgGdZPxJx52xMXnKua1CFVTZsZ
-	 9Z1uhAGf0kGIanOQFi4wBrLcx5KrhqPtDT6ujD8PvCr1fIkg2DG4gbRxj26ibU7bOYn20
-	 dZEIXtqfJ+LVOE2vjawtYspojZjJfYpj3IoDLpaXZyHfR/4dL0KH6R+jo8CAEQhzeVcYL
-	 XKE+dUqwsWHvEQcn0RwjpUhSumnK8CwXOMfGTSqLM/2RGnJyKI/JfvRcVOttmkHuSbMOZ
-	 lg7M4TBbtE25y1qRD2YGXFQL7/jSx4eORpVBuNepaJ6qED8qUY/YtQhd77TC+F6P6FQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797470470;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797470592;
+	b=psiAZDUVvvB2zTiWlj7Zv1NvkRv+hVpKj1djLSO+cke85t3/1tMn+0pYXWHbb9ZBEtKG
+	 2eIKvNyuICLAByow/dqH0QsQzbokWrbeRDcudX+q92LZbandiHqBlUosjKqHkUsIxyCJc
+	 RYVRNI2b+XkMVbMZoPIJHB3Sa4JGtzGlqwwY9PxuHqkpmzjsPgqicXxJWqSl1E0W+g5bq
+	 u1VkWZBvTJN08E9hq4BsawFbU6e9/Bx3zokDZStKjkI20gZQXpVt1sbdNpiX/2t81oFUk
+	 zUTPmSSpHZ9tzAPrbujvELRT4+dlExt6HAH8xcomohFCMGSJ/rIStjmhTDF77N2o1wA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797470592;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
-	b=wMTQjn99oUR53GnBk9vMulFuCCpn5OZ/zJPJUXMyDUWeQz1wbm3enHvO43e5ffPkys/r
-	 LcoYxPsHdSvMawmJqwDFqa2NQKEyHym7R/BhZOUK5VEewDZqJ6lj4pdi+Vh53abNYJvcN
-	 j3CvhfjQFjWPEzYzdCe1b6gia+a/BGMNNWvJiyfHOnCHaVdGWOQ3zlXBESMWL057GaoNR
-	 1tNF24p849QOmhepGr6LFXIOSWKhd2cWBpL2O3m7sOScYU2U0uUAS4x102VUl/Fzvu0ob
-	 EGs/MDi3CRH7Uphp2HBSVC4sYOv73CXkC+bUWLEN74l5SWaAE9isfgiDEpFvXIMygKA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=uxnXgzOZRzcv8lVATpr2ygkcqiG2/i1pILpD3Vm4gMA=;
+	b=GpejK3LxbbENna4usiMIN2Hj1oQQJyn8QgiUc9jUYojhnlog5DEFpDYogmVrXDREUJbn
+	 ILwUArkcIYocEBBSF8qSKNdo/WBdrFtsQ1Hp5zc2T9QO6gpGq9D2wf6Hp6O/kvZZ+K1gV
+	 SExz4NTDL31mxWw/Yf4Pt88SXxuAs8iRvkkL0qaoccXpC6HmZmHDpYgIbKuhg+N64NFi/
+	 TEc7jY3NVRV+6AKXf3YpsncfB8aP/DR0clEPYiWor+B+utbYGnX68G7HgiegIKlw8qNJC
+	 I+JnMHykBkgMHguzcVuxep8BqylG9Hy3oiJ9KsYDn4By+nC8EtEAykIZf89qJHLu1HQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tr8tPvJ2;
-	arc=none smtp.remote-ip=74.125.231.133
-Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W1IEF5rB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.41
+Received: from mail-qv1-f41.google.com (mail-qv1-f41.google.com [209.85.219.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143AA606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 01:21:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 143AA606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6AA606A31D
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 01:23:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E6AA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Tr8tPvJ2
-Received: by mail-oo2-f5.google.com with SMTP id 006d021491bc7-7033e26cb19so83329eaf.0
-        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 17:21:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W1IEF5rB
+Received: by mail-qv1-f41.google.com with SMTP id 6a1803df08f44-921d253bb28so1406286d6.1
+        for <linux-wireless@vger.kernel.org>; Wed, 16 Dec 2026 17:23:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797470590; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iVjYDt0HerLZknsYXyZrJ2aVdJWe/R8U7fBRTKcApAwXiXRahO0jcwHiHBj+Cd0uZe
+         DUskGH5zZD0DKrrvS+/nPw+ou8L93EcIJbHEbHLDceABOySbbzNKw+4ZF2kfsgdbitMs
+         TLJl5qeJ9aGy/6XVPo6psCGrDtXDtLww8KFcSB9GyS2ul2WRjgefUa1gbbImzFWtrrBj
+         k3iQrVQUZ0NDMkrzRiwfvAlj3FzJeYjSJA6R94r7nFrmIoZhXRooaq5yEMm+QAzUsgRq
+         CF4xzJ61Gp2Nsx1bzXysBfxW7gXsfT0fqOmZ+gQFmATlhoBylrEvvWvI2AQwGwN4ogGJ
+         574A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=uxnXgzOZRzcv8lVATpr2ygkcqiG2/i1pILpD3Vm4gMA=;
+        fh=zFCB9yj6tbPtiNOgT9n/qK9LnQKfgtX1AWhCxXtoerY=;
+        b=U1rvWBYnWZS+yv0XTFE7UQepMNm5KSCfnWBx3Qol/2KSJUVK0AfHbcjrqp7nrDsS04
+         kqlxj2OobOGFGFU1cNlU6W7sj0e99set+caMNBfqROJYdHLsN7IBZY3gWY4jplhzLD49
+         kRzPfncaW8FMltE3sQy+fenmi2kTlMoRn65dw10r4eMV67RVKelzVkPKifV6n8L4csks
+         63QK1R+vzRu5XhDXgSOpf3UVZJQUbTupetYSvZLaYhekzz3i7QZMc4pWDubYPGLBBWSu
+         MUfyYsl0Nw7sZD2HZbg9alxyDWohTJVCl5iXwjhO5h85gHFpZyLSEoQ48itqh0Ix79qC
+         A8RA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797470469; x=1798075269; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
-        b=Tr8tPvJ2gluUK9uwbEtI9vgDtk0eJF30m73yZNl0TLOhskIP4O2S9bWRroRLVpUXRu
-         zMzHT8GaoUec9fZVYB14EgToDJCqB4VTWYYVF2cKBfT5PZ7Qxyf9knYvUPAdB9+gTDLI
-         SMHwX8JQVYve+LTnT3mLkHdRzL8b22hGmyFaQ5Thvb3/bYObVazL3Hi0de8w0DUzT1iU
-         ErQ9AN5vcU3zR3mXh5/0kSy44UNXQQRJiJhrr3D3cEpvGq+qaQli9H6HMXHETi/zDBDC
-         +k33wvUHki8doFx+nNrdtNyzSGEXbXF5yu53pziXYxTRnb6yIyuHFXb307Xu60xu+SaD
-         jcHw==
+        d=gmail.com; s=20260707; t=1797470590; x=1798075390; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uxnXgzOZRzcv8lVATpr2ygkcqiG2/i1pILpD3Vm4gMA=;
+        b=W1IEF5rBeaEE+pI7hsp0w34E0NJ/2VMh3U6NVYWDDjdbbVonr2lcWY8IWuuYaTb5vB
+         4jm3YnK+nGG5f2PpnV1i21mx28cD7KfOz4HV3nqH/UuCfGlBCCaVipNPUdw7zgidC5C4
+         doxRO8awS9brIp6M5Iis9gacDst780qTZGCD8AT037hXDsTOfhVVPYWPJXRCmx6Rfr00
+         P/3in1Ix/RNhqAWPNXksVxqvSFUSSK8dpK1hlAK/IEBGvQ5OCsVXo++PBN4Im3LvUDHE
+         Um/t2iwiyZVCxP3HX128uBK42Sd/DslokZyv/urnUP33aitzjIEJPxZHcykxgy264R69
+         agHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797470469; x=1798075269;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=pLGWsjeW7rcY6Uj7jDD9QqZx0AgrI280Qoto5ZSIrHI=;
-        b=IeT6qSOeWD6NXc3mC22W83E4av1K17oBlhM+NeZdDhTKlgiiOZLHyEcvQGT/jlo3U6
-         UCct6hngGJCy/QsKepE7nIrY4dNEQ6pf7YY9428fuNqHvl9EzmCn5N3S87vQDSLV+tYT
-         bmpzqkLDnBuYE/smhaJFLpkgMYM55sY2Fl9jkDkO4QpkRibnCTZAFBCCJjMkgT5MFBmU
-         +U0ZeMAtLhJL0gMft2ltL5Ix0JWOm9ziTFw47Iiq+0XrSCThB9/hKzNCRFzs8KykfomI
-         B4JVrBLmzfqo1YjpZEs8LSDhda6mxXzqufl5RlTKRkQMfNymwzYjIwk3GLcsli8eaZHr
-         zK4A==
-X-Forwarded-Encrypted: i=1; AL+hErEDPUIW82R7BXnsEpG0F0PcwlgAnnSCNkHP1ATlHMEfGZKIgpRhiP4dnWgvYxDOG+BN2QbVeMKG0zD0FqCGdg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLdxeJAYJ7ARA3yualNISiGYfL4gRCh9kPUkbZfhLyiSGpN5gf
-	f+JcDkhBcL/RMdJDHJcuELSkGgK23XBH7IMBsXJk1Tzo2D2R1GYrr1Ww
-X-Gm-Gg: AZFdTZcmliIYvvATkfD9ZjYcIkjqUE4OwZ7e8w3Zr1pwCUJiZq/8m50U00mRMMmNm7V
-	f+10q0FDBfB+Fu8DI+ISpP8M4gn0XhTSyAd+EjuAW9CNRgX0UHo4fY258Wxj91PnBgCldU9ycXd
-	a0KRGz19FDkvF4IaHFLFxho26CLVg1/hHKt7uyfR1p0IyKbcSRAZRCPu9536FbFJm6ig1oZISI6
-	vftxJHnfXF5DvyuRioPGagKqXYulAJfyW3iOffrBKPQSpCX5ipJZ9EDf3fWn4M29D8oDLYbeLYZ
-	c9v4w6Kj4wWS801Dr8nVvBWJjj5sR60hY0NO18J29D2gESQ1AMpyTwZQ40eCJWVKSG9H+yi938u
-	YF0Qhz/zT/DWDrTcfQy7VNDXvYX+OKq7RPu8H9m5/FVlPN8R1XE6JcbAFss3r+iw97LjbuPdEcB
-	LI2ff0k0WTdYNCyc49Nfoif2Ct2Arm7ZOWEl8rKLqMNVkuAFyZ+UXrq327biwsq9ejSpNnPfaX2
-	FYUKFkUl7Pfxus4TPMFqmK69aDn26DfvM1/MfOdB+rf3uPLXnJ48Lw1xwTqnyn1r4+U5X5AunbR
-	cchZQ87P7cARpPXzdec3FLNFYm8GjmlOQu0XY/jSZfbbWA==
-X-Received: by 2002:a05:6820:824:b0:719:1803:3134 with SMTP id 006d021491bc7-725d55312a0mr312076eaf.17.1797470468985;
-        Wed, 16 Dec 2026 17:21:08 -0800 (PST)
-Received: from [192.168.18.164] ([2600:8804:5716:d800::d500])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961a9568sm7073086a34.16.2026.12.16.17.21.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 17:21:08 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Wed, 16 Dec 2026 19:21:04 -0600
-Subject: [PATCH] wifi: mt76: mt7615: don't update the regulatory domain
- while stopped
+        d=1e100.net; s=20260707; t=1797470590; x=1798075390;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=uxnXgzOZRzcv8lVATpr2ygkcqiG2/i1pILpD3Vm4gMA=;
+        b=ZhDAcScdHRw2X6PxMMpOVbFTODRUvpFg4nMd/mZCKOwNIoyN8abpOD6Cx9EIjiaiT1
+         mrfLAuP9hU6rwwE7P+9XzJrU66yMddM9VsDs07wHRdyPTaPAZe+8xtXo15P3oVbn6rCc
+         KliVUVZTdrNTFNwZYxddBTmNlfNcQf6yONH/vNzXM3fTxogGTmvchuHgTnHy5Ogf/S9U
+         8zgFipZcHbQ2bR3ohQvuoWKOOxSYUfBUSrsoyUOpOC9A99/itylDG1N1/XjpvgfvXnkl
+         jDeku7D5y+SL3mlRmyiN5qekNE8YVD5uE+gWocV6vwk5IjQwT9X39eNh9SsEv3+RHJRm
+         6uyg==
+X-Gm-Message-State: AB4q+uGwPfJymHlhvQmxXhEgf7fccNfrhJElMFCXEJHTH2JFf86Y42y4
+	CkjY9WjNquqWvoFH8gyOnsPkeHd95ODW4hKtte7+pNTpIHmiOgjO/MpwxSF6Pqz8yu+Oz9tSqJF
+	Gc1PIcABMadS7AA5xi74b7X71LkXT/fo=
+X-Gm-Gg: AZFdTZeYKeGatS41AwNwJTCvwyze9caywm6nCr+xAr2Vf0Z8sCKvoVwFzJrChh2NOhz
+	9fG7h7WmUNHXvIQQ9JMbEANolK3hLjfOdZAqhuCU1VGwPlrOh6L7VPu1k3GA93bJR6Al8VVooRE
+	Mpsrhy8fqe6K1MF/xcXqu5FJGPzfQSbiwzBAb4KFftZVTK7oVpCPTGFB7x2+wbgWFP7dqLaYWX2
+	4w6EpGx2nGgkxiiu7R5TRxyCkRtJcOYfKi78p9r6PzxGd+x/zwvShpUlVb5S9j6MMOlXD75APtx
+	SOWUKegQes6+XHdkVpzN+9+ChLJKoCdDNGo2TZs5LAzriJqcGcMZrFpbSW+hRT1Z29Lo3L/Wsi5
+	K2sp1JpqCd9VitYKP97WxYuYNw5r++zJRv2qXWdxszYbIXztUFm3Rewod61NAj+bqwsgaTTfmsc
+	LSkiRxBcn4xeM/9MQ2Bto+RdEUAolSsmpeuuUkG0dnYHHalSO75hxSRBJ9c2elv9H1cBpNn0blr
+	XP6F/V5gxiaHWGt7dxRDFY=
+X-Received: by 2002:a05:6214:252e:b0:923:d42d:b778 with SMTP id
+ 6a1803df08f44-92453373a53mr6383296d6.35.1797470590178; Wed, 16 Dec 2026
+ 17:23:10 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,102 +104,82 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-rbrue-sheldon-upstreaming-mt7615-regd-suspend-v1-1-8d3cf7622224@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3NUQqDMAwA0KuUfBuwSjvsVcY+qo01MGtJ7BiId
- x/sXeBdoCRMCsFcIPRh5aNAMLYzsGyxZEJOEAwM/eCt7R3KLI1QN3qno2CregrFnUvG/Xx461A
- oJ9SmlUrC2bk4jtPkF7tCZ6AKrfz9f8/Xff8ARB4TQH8AAAA=
-X-Change-ID: 20261105-rbrue-sheldon-upstreaming-mt7615-regd-suspend-b55a33996c1f
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Xiong Huang <xiong.huang@mediatek.com>
-Cc: Ming Yen Hsieh <mingyen.hsieh@mediatek.com>, 
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Ryan Brue <ryanbrue.dev@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797470467; l=2942;
- i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=+eJ9SMyOt2NH/gdN/a0Wrwm1pBMSIst3+Q8C1ADNOts=;
- b=Lalq599LDERebkb3IAF4k19oMC0f39qYbQEpSWx+X8hp3ENTKAG5GlvmPYbiljYxG2rYnF6O0
- E5XSWwytLjUBBKqZk4DOLzMXOdOn42WIp2CYV/ErwouDQhQDHhuGw2j
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
+References: <CALr+1TCgy1EfxY_NJXdrN9vZv5Af3VxAagph7dsz0tQCZ7geCw@mail.gmail.com>
+ <312a910bef984d4c99d049015d8c9107@realtek.com>
+In-Reply-To: <312a910bef984d4c99d049015d8c9107@realtek.com>
+From: Rahil Panchmatia <panchmatiarahil@gmail.com>
+Date: Thu, 17 Dec 2026 01:22:57 +0000
+X-Gm-Features: Aa3M54q7MOTlOz0w-u6L10aYawD-ZYSRrtR36Gr8ZFHCVcVma0KCWyK5okbhJr4
+Message-ID: <CALr+1TC-mkiWgrLfJ8+VkGuxzoNZXnyFrNk4xDYp=Y7ULD_OZQ@mail.gmail.com>
+Subject: Re: wifi: rtw89: NULL pointer dereference in rtw89_ops_tx when
+ injecting on a monitor interface (RTL8852CE)
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On system suspend, cfg80211 can call mt7615_regd_notifier() after the
-bus suspend (mt7663s_suspend() on SDIO) has put the firmware into HIF
-suspend. The PSE barrier read after the first rate power batch then
-never gets an answer, and resume waits on the MCU mutex until the 20
-second MCU timeout. Skip the commands while the phy isn't running, and
-send them from mt7615_resume() as mt7615_start() already does.
+Hi Ping-Ke,
 
-Fixes: 14a7ba034fcd ("wifi: mt76: mt792x: add PSE handling barrier for the large MCU cmd")
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
----
-Tested on an MT7663 SDIO module (Fire TV Stick 3rd gen; v7.4-rc7 plus
-the stick's platform patches and our other, unsent mt7663s suspend
-fixes), Wi-Fi connected. With WoWLAN off and without this patch,
-mt7663s's resume was still blocked when the 15 s watchdog fired, in 2 of
-2 pm_test=devices cycles; with it, 3 of 3 resumed at once. 4 of 4 WoWLAN
-wakes still work, and a trace of one showed both commands sent from
-mt7615_resume() and answered. mt7921 avoids the same race since
-d0a2bc5fe712.
+Thanks, that patch matches my trace. However, it doesn't fully cover
+my use case.
 
-This patch was developed with the help of an LLM coding assistant.
----
- drivers/net/wireless/mediatek/mt76/mt7615/init.c | 5 +++++
- drivers/net/wireless/mediatek/mt76/mt7615/main.c | 5 +++++
- 2 files changed, 10 insertions(+)
+With that fix, injected frames get dropped whenever a station
+interface is up at the same time. Could rtw89 send them anyway, as
+long as the monitor interface is on the same channel as the station? I
+believe mt76 handles this case by falling back to a global wcid when
+there's no vif.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/init.c b/drivers/net/wireless/mediatek/mt76/mt7615/init.c
-index e6685c51fa6e..9e47d09002fc 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/init.c
-@@ -350,6 +350,10 @@ mt7615_regd_notifier(struct wiphy *wiphy,
- 
- 	mt7615_mutex_acquire(dev);
- 
-+	/* the firmware may be suspended; start and resume send it again */
-+	if (!test_bit(MT76_STATE_RUNNING, &mphy->state))
-+		goto out;
-+
- 	if (chandef->chan->flags & IEEE80211_CHAN_RADAR)
- 		mt7615_dfs_init_radar_detector(phy);
- 
-@@ -358,6 +362,7 @@ mt7615_regd_notifier(struct wiphy *wiphy,
- 		mt76_connac_mcu_set_rate_txpower(mphy);
- 	}
- 
-+out:
- 	mt7615_mutex_release(dev);
- }
- 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-index f526e86021b2..9c8b75ca1de2 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-@@ -1334,6 +1334,11 @@ static int mt7615_resume(struct ieee80211_hw *hw)
- 					    mt76_connac_mcu_set_suspend_iter,
- 					    phy->mt76);
- 
-+	if (mt7615_firmware_offload(dev)) {
-+		mt76_connac_mcu_set_channel_domain(phy->mt76);
-+		mt76_connac_mcu_set_rate_txpower(phy->mt76);
-+	}
-+
- 	timeout = mt7615_get_macwork_timeout(dev);
- 	ieee80211_queue_delayed_work(hw, &phy->mt76->mac_work, timeout);
- 
+I'm writing a userspace AWDL implementation, similar to OWL, so Linux
+machines can exchange files with Apple devices over AirDrop. For that
+to be usable day to day, the card has to inject while staying
+connected to the home network. Otherwise every transfer cuts the
+user's internet. The RTL8852CE ships built into a lot of desktop
+boards and laptops, so supporting this would let many people use AWDL
+tools without buying a second adapter. Tools like OWL would benefit
+too.
 
----
-base-commit: 54916b1cd6f675f1161025f314e1323a36ff40da
-change-id: 20261105-rbrue-sheldon-upstreaming-mt7615-regd-suspend-b55a33996c1f
+I can test patches on my 8852CE whenever you have something, and
+report back quickly. If the firmware can't do it, that's useful to
+know as well, because then I'll be forced to plan around a separate
+adapter.
 
-Best regards,
--- 
-Ryan Brue <ryanbrue.dev@gmail.com>
+Thanks,
+Rahil Panchmatia
 
+On Thu, 17 Dec 2026 at 00:47, Ping-Ke Shih <pkshih@realtek.com> wrote:
+>
+> Rahil Panchmatia <panchmatiarahil@gmail.com> wrote:
+> > Hardware name: Gigabyte Technology Co., Ltd. Z790 GAMING X AX/Z790
+> > GAMING X AX, BIOS F18b 11/09/2026
+> > RIP: 0010:rtw89_ops_tx+0x3e/0x100 [rtw89_core]
+> > Code: d3 48 89 f0 49 89 fe 65 48 8b 0d 25 f6 fe ce 48 89 4c 24 08 4c
+> > 8b 7f 60 48 8b 72 40 48 8b 10 8b 43 28 c7 44 24 04 00 00 00 00 <80> be
+> > 90 0a 00 00 01 75 56 a9 00 00 00 02 0f 94 c0 48 85 d2 0f 95
+> > RSP: 0018:ffffcc0b6a713848 EFLAGS: 00010286
+> > RAX: 000000004001009d RBX: ffff8b060453a700 RCX: bee5496a79b09f00
+> > RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff8b058f300a20
+> > CR2: 0000000000000a90
+> > Call Trace:
+> >  <TASK>
+> >  ieee80211_tx_frags+0x216/0x310 [mac80211]
+> >  __ieee80211_tx+0x9e/0x100 [mac80211]
+> >  ieee80211_tx+0x11f/0x190 [mac80211]
+> >  ieee80211_monitor_start_xmit+0x2af/0x340 [mac80211]
+> >  __dev_queue_xmit+0x900/0x9c0
+> >  packet_sendmsg+0x175c/0x18e0
+> >  sock_write_iter+0x158/0x1c0
+> >  __x64_sys_write+0x251/0x470
+> >  do_syscall_64+0x93/0x390
+> >  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> >  </TASK>
+> > Kernel panic - not syncing: Fatal exception in interrupt
+> >
+> > RSI is NULL and the faulting load is at offset 0xa90 from it, so it
+> > looks like the vif (or something hanging off it) is NULL for frames
+> > coming from the monitor interface.
+>
+> I think [1] landing on v7.4 can fix it.
+>
+> [1] https://lore.kernel.org/all/20261119080328.391-2-owner@ph4ntom-rev.uz/
+>
+>
+>
