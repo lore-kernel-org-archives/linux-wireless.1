@@ -1,82 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.38.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518783;
-	b=4TLQbs6q6VK9cD/L872QpTbWwLC5XEIj/QDvgJdqARdrJSmLPK/ySVAq+X+FaYuKDnjA
-	 vAJzFTMZXMs5Kxr0fKisgRJeGAdtcFbD1Z48mQNfWhhxXTgnQqZZO1xaVpVmXaOoVtLVY
-	 Sg3tZQ8LeNVmKoh3PplIdybEIXQzDAAPfBBj2eomcJQ0HuD5EDP4ltOqFj7IRXEdeZs8p
-	 ihlflfWGYpwpzbqoO+xZXJj9cM0mhIW8C2h6x58mFhzEiK7Kl1v4MJnTwqKR10S3wQpW4
-	 VBysvQW6mSkiQ4VHwg5OVJjuJTMiEDZ6DSAY0uRy1/kX9I5InUDSNrsEhVoZbS4KJ0g==
+	t=1797519082;
+	b=MlUZxw89nP5DakdPr17ZVG2bzoizQS6YWzgQ5h55A9KaQkMVu20JHOVkPI3oHnOiHqsR
+	 UDxiE5SGGZiJZmvpexNxVPYJtXt7RUDcHV5YfZ+BZGNX4XgViyh8lOcHmNI57qjmjcmYh
+	 9i8S2EXqEVbiwUusmWdTk9mmcKS5i57vcRzY0yjfYdfcKc0ZzVjeB+YaMYIP4tTV6FFXZ
+	 ArOzMB4EXvRBEGS0cD6g98IqlxzobtKfTUvsrGXhLQ7EYqHpT7IvtyBUGWjihoUO136jM
+	 LaG1zNlW1zh5DO/p4bzUsxPR2Y2cJur3QrLiGDSk1pjK68qEP//uBuLD32+ykuSQv2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518783;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	b=oC/IB28mSKbmUA7LjTSHEdGYCIaF+BjlIb3A7bLe3GiEop7QtiESsRbrM7qq+6Q+UXAW
-	 eKsKWFXOdmXJF8cWVTIgyGba9Hds1dcH1b7/+pDAtalfwPAD5DMet9lIf75LxV9OlWLJg
-	 WkY57aC3/NC0gqdoMyj4lBhDciqox6uF4/LmnILWnZ+WPYSjAC7W2tm+SnyhKVZKw5ytV
-	 I5TQIdlNoLsaVr51oVFGwabMnUc99xL4G3Jtndkw6SSDrQRMwjGyGshS+mHiJdO1e14iL
-	 VJkWifcQyNyHdIRb1CLIyJrQhI//o7ei9IXztz2MR2PNZ8dF/xq2Sv+jzaiyY+GAv4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519082;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=IZMzX9Xd6DFXN4xOZRHR4Pmt1i44texyRPgrSUrT55k=;
+	b=zmGNQjcnVVzLIBM7q70sGjDr3BM3Rj+UP1Xu6kH5X1lS3H8B7v3FgY4WXeJeFLRtz0iG
+	 3mmOWHWf75/VqvTsnNVaujPB0rbMzaGzkoy/P+04wnghzW2yu3YeJ/ot2vCx2rofQObqP
+	 C9wzVv5UC/48svIJlbyESHLNstDOYhiBzHb20zZixkjZJKA5xGx2nfGK1hzvxuqT7PKzF
+	 DO8DY4dWJDqAleiqCn8rc1EmUbGIX20rU/IOnWWQ0UUoKmkaCpB4YRSrWAzMgCAC74pj+
+	 NYlLIOlPRLljzjvYSk5EYHzwRPs0ikSSN1r7XYBucxMgy9h4bP/5w0llEEcK2r4okyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=simonwunderlich.de;
+	spf=pass smtp.mailfrom=simonwunderlich.de;
+	dkim=pass header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=iWtIANYL;
+	arc=none smtp.remote-ip=23.88.38.48
+Received: from mail.simonwunderlich.de (mail.simonwunderlich.de [23.88.38.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E98606A31D;
-	Thu, 17 Dec 2026 14:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CAD58606A31D;
+	Thu, 17 Dec 2026 14:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAD58606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=simonwunderlich.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=simonwunderlich.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49241F00936;
-	Thu, 17 Dec 2026 14:46:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518782;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GbJn4B0oyvmjP42c4u+zT8WSk9l/B4N16Jdn0vU0WUQD/BJ8DdETe/Dd/KV3V0+wu
-	 Are8EPTI4GaOGZRbik2mo+foK/HyziwFmiqLA5lF7k2VN6eqkzrQTzgJC7LpTDs2mb
-	 eM0zZ94Mw/TtU1EO2QZ7EeqL7FU9ruF9oowrIRweIX8dRbPDT3RVGD0fcvtA1HWcrz
-	 sfV491Jv+hTS1XjDCCTWQshKiQhEAFyzGWspTHlhpLwpp0LB5MYeKuXXseo/UaoYxj
-	 bSSzTK2/BM1gkmL8fAOBYI0pl6wpkrZ5/dpJAqofcm2AfZ3pfOqPJRliBeo0Myzaz1
-	 nY6bQBUvcaVzg==
-Date: Thu, 17 Dec 2026 16:46:18 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217144618.GB32164@unreal>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
- <20261217114236.GR32164@unreal>
- <2026121707-cotton-shopping-d28e@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=simonwunderlich.de header.i=@simonwunderlich.de header.a=rsa-sha256 header.s=09092022 header.b=iWtIANYL
+Received: by mail.simonwunderlich.de (Postfix) id 48709FA039;
+	Thu, 17 Dec 2026 15:51:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=simonwunderlich.de;
+	s=09092022; t=1797519073;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=IZMzX9Xd6DFXN4xOZRHR4Pmt1i44texyRPgrSUrT55k=;
+	b=iWtIANYL43r1cwHCpIrBEg8hK9gc1XEe+AOKHzzq6TqLRCtlelM+dvgxECHAra2qIRxoaN
+	Ng1vVzv+HFIFIBm2E2Q1rinuUPqapvoeS03La53F0j4TtWc7x5iFRYXM2iBEInUs0PKq/7
+	U45nIXWbvnBYV3LlzgxbOwSAKNOrB7RmYm8iTAldiNArdp/qDTklvqVE5UHK+ZfZ25hFLl
+	2Ns8/EK+taakV4NTYXnV+06skntrqhT2uKzgFrDkJfNDgQpOO6MHq6XREIsTtYV6kqNCIQ
+	V4Z37VpaZujWw/9qun2SEyMNVsny6Sh9o7/qNVVV+h21YeYuI9yhf6Oojd0vEw==
+From: Benjamin Koerner <bk@simonwunderlich.de>
+Subject: [PATCH mt76-next v3 0/2] wifi: mt76: mt7996: spectrum scan / IQ
+ capture support
+Date: Thu, 17 Dec 2026 15:50:20 +0100
+Message-Id: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -86,81 +60,140 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026121707-cotton-shopping-d28e@gregkh>
+X-B4-Tracking: v=1; b=H4sIAKz2I2sC/22OzY7CMAyEXwXljFHtlvBz4j0QhyY126xoWsVtA
+ aG+O0m4rNAeZ8bzjV9KODgWdVy9VODZiet9FOV6pWxb+x8G10StqCCNWBDIwHYMUwdiaw/VgYj
+ 3pjSHq1axMwS+ukfmnVU37jR4fozq8olkMr+xnXjp2NTCYELtbZusdJ7s1snYh2d+acZMyutUV
+ F/rMwJCY7BEKtla3p7Edb2/T77hcHO23TSct2f6g0H8xhAUsIsZ231Vac3/YpZleQMHv/2vLgE
+ AAA==
+X-Change-ID: 20261102-spectrum-scan-4922e8b3b9f6
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Jeff Johnson <jjohnson@kernel.org>, 
+ Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ =?utf-8?q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>, 
+ Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org, 
+ sw@simonwunderlich.de, se@simonwunderlich.de, 
+ Benjamin Koerner <bk@simonwunderlich.de>, 
+ Harshal Gohel <hg@simonwunderlich.de>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797519058; l=4704;
+ i=bk@simonwunderlich.de; s=20261103; h=from:subject:message-id;
+ bh=TjHOF6Ryg27ck1ZBry93eez+CPDoxrW/9JwAFl7T3gc=;
+ b=apQJQxyi+UGL0bY/Qq9W/XWSrJGmuX40p6Sqxmb2GRnzsvUWi0LAdEGCB6RHIwk/1HgKeFZHL
+ xcG0V4IA3P3C9pMgnyrrvnot9shLPPYJv6DSDym91/RXqmvlG8k++bv
+X-Developer-Key: i=bk@simonwunderlich.de; a=ed25519;
+ pk=Dd/DPZ82OeVumY2cEyhZKmp8gPSUlDQq4ZNsviCZcss=
 
-On Thu, Dec 17, 2026 at 03:13:24PM +0100, Greg Kroah-Hartman wrote:
-> On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
-> > On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> > > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > > > From: Leon Romanovsky <leonro@nvidia.com>
-> > > > 
-> > > > Manual attachment can race normal probing and removal, releasing another
-> > > > probe's resources. Callers cannot always acquire the device mutex under
-> > > > subsystem locks.
-> > > > 
-> > > > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > > > attachment, removal and deletion. Trylock it to reject competing
-> > > > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > > > private-state access after registration failure.
-> > > > 
-> > > > This compatibility API must not be used in any new code: it prevents use
-> > > > of the device trust authorization infrastructure. New code must use
-> > > > device_driver_attach().
-> > > 
-> > > I'm loath to add a compat function that will end up being used in
-> > > places, as we will get new users and we should not have multiple ways of
-> > > doing the same thing.  Why not just move all existing users of this to
-> > > device_driver_attach() instead, preventing the need for this at all?
-> > 
-> > I tried that approach, moving to a generic, common interface, in v1, but
-> > the maintainers responsible for the code objected.
-> > 
-> > My proposal to change the input:serio code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
-> > 
-> > My proposal to change the PHY code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
-> > 
-> > I'm not in a position to overrule their decision, but I'm happy to proceed :).
-> > If you ask me to use a single interface, device_driver_attach(), and
-> > convert them, I will do so. However, I need to know that someone will merge
-> > the changes.
-> 
-> Ok, the maintainers are right there, those are "tricky" things.
-> 
-> So, for your "compat" api, mark it as such, only export it under a
-> namespace that is horrid (i.e.
-> "DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
-> or something like that, and then I'll be glad to consider it :)
+The firmware for mt7996 wifi chips can capture baseband IQ samples using
+the SPECTRUM UNI command (0x30). The mt7996 driver doesn't make use of
+it yet.
 
-I expect all code to be reviewed and/or written by AI at some point,
-so I added the following lines to the kernel-doc section to flag any new user:
+Similar information is exported by ath wlan driver family through their
+spectral scan feature. Unlike mt7996, the ath firmware doesn't provide
+IQ samples but already the result of an FFT.
 
-+ * This compatibility API must not be used in any new code. It prevents
-+ * devices from using the device trust authorization infrastructure.
-+ * New code must use device_driver_attach().
-https://lore.kernel.org/all/20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com/
+The first patch makes the TLV-based format for spectrum capture data
+reusable by moving it to a separate header file.
 
-However, let's be more precise and use
-EXPORT_SYMBOL_NS_GPL() instead of EXPORT_SYMBOL_GPL() limited to three
-users:
-➜  kernel git:(b4/device-trust-core) git grep device_driver_attach_unrestricted
-...
-drivers/input/gameport/gameport.c:      error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
-drivers/input/serio/serio.c:    error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
-drivers/net/phy/phy_device.c:           err = device_driver_attach_unrestricted(drv, d);
-...
+This patch has been compile-tested: Comparing all object files inside
+drivers/net/wireless/ath with ./scripts/objdiff before and after this
+patch shows no changes.
 
-Thanks
+The second patch then implements the spectrum scan / IQ capture feature
+for mt7996 (reusing the TLV-based format originating from ath). This
+feature is exposed via debugfs.
 
-> 
-> thanks,
-> 
-> greg k-h
+This patch has been tested on a board using the MT7988A SoC and MT7996
+Wi-Fi chip with a recent OpenWrt kernel (backporting took place as
+necessary). However, the patch should just work fine in the normal
+kernel tree.
+
+The captured data are raw I/Q values. To get actual spectrum data, an
+FFT can be performed in userspace. For that purpose, FFT_eval is updated
+alongside this series' development at
+https://github.com/simonwunderlich/FFT_eval/pull/25.
+
+As this is my first patch submission to the Linux kernel, I am very
+glad for any feedback in order to improve this patch.
+
+Thank you very much for all feedback so far!
+
+---
+Changes in v3:
+- Remove `RFC` prefix.
+- Fix `#include`s and include guards in first patch.
+- Explain affected ath drivers have been compile-tested.
+- Fix erroneous bounds checking when copying samples.
+- Send MCU commands as MT76_MCU_CMD_READ as they don't alter firmware
+  state.
+- Synchronize relay reset by locking the inode.
+- Fix other warnings from Sashiko.
+- Link to v2: https://patch.msgid.link/20261211-spectrum-scan-v2-0-7026ec84466e@simonwunderlich.de
+
+Changes in v2:
+- Share TLV definitions with ath spectral scan.
+- Set gain dB value (according to list of possible dB values) instead of
+  using names `auto`/`high`/`mid`/`low`. Also make `auto` gain
+  inaccessible as there is no way to know the real gain dB value which
+  makes the captured data impossible to accurately evaluate.
+- Allocate buffer for capture header and data. Emit whole capture
+  including header and data using singular relay_write().
+- Fix varous warnings by Sashiko. Notably, don't stop on MT76_RESET
+  which fixes capture randomly stopping while running an iw scan.
+- Link to v1: https://patch.msgid.link/20261204-spectrum-scan-v1-1-db13123ecce5@simonwunderlich.de
+
+To: Jeff Johnson <jjohnson@kernel.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+To: Toke Høiland-Jørgensen <toke@toke.dk>
+To: Johannes Berg <johannes@sipsolutions.net>
+To: Felix Fietkau <nbd@nbd.name>
+To: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Ryder Lee <ryder.lee@mediatek.com>
+To: Shayne Chen <shayne.chen@mediatek.com>
+To: Sean Wang <sean.wang@mediatek.com>
+To: Matthias Brugger <matthias.bgg@gmail.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org
+Cc: ath10k@lists.infradead.org
+Cc: ath11k@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+
+---
+Benjamin Koerner (2):
+      wifi: make ath spectrum capture format reusable
+      wifi: mt76: mt7996: implement spectrum scan / IQ capture support
+
+ MAINTAINERS                                        |   2 +
+ drivers/net/wireless/ath/ath10k/spectral.c         |   4 +-
+ drivers/net/wireless/ath/ath11k/spectral.c         |   4 +-
+ drivers/net/wireless/ath/ath9k/common-spectral.c   |  14 +-
+ drivers/net/wireless/ath/ath9k/debug.h             |   2 +-
+ drivers/net/wireless/ath/spectral_common.h         |  31 +-
+ .../net/wireless/mediatek/mt76/mt76_connac_mcu.h   |   2 +
+ drivers/net/wireless/mediatek/mt76/mt7996/Makefile |   2 +-
+ drivers/net/wireless/mediatek/mt76/mt7996/init.c   |   4 +
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c    | 358 +++++++++++
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.h    |  96 +++
+ drivers/net/wireless/mediatek/mt76/mt7996/mt7996.h | 119 ++++
+ .../net/wireless/mediatek/mt76/mt7996/spectrum.c   | 684 +++++++++++++++++++++
+ .../net/wireless/mediatek/mt76/mt7996/spectrum.h   |  76 +++
+ include/net/spectrum.h                             |  31 +
+ 15 files changed, 1391 insertions(+), 38 deletions(-)
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261102-spectrum-scan-4922e8b3b9f6
+
+Best regards,
+--  
+Benjamin Koerner <bk@simonwunderlich.de>
+
