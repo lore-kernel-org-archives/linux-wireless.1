@@ -1,112 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797503585;
-	b=30KEOBwcQitjwTlVSOaFohu4nwkzCndnK+L6DQymN0BJtVLhANBkP0BaKZm2isQIdPKc
-	 lzNCWAlDhqnX2wVmKeulEPRmFDdYCuGui0aFDSnSe8467947V77QHp1JcwE04o5K7ltIw
-	 8hKaILfoC8XIANXGqU17kcnrwKwGLeNhqsfaNNUttNFn26OtRPhZFNdUlle7JxgNS4RZr
-	 74uA3R+2YTKIO12sLiQ2AOUS9qt4znPsgCR68qKTAPC8CycrMPCBCPzpxJl/o5XuvqQ7A
-	 ndHRAWnqyKxW0tw8O7WxUVUuy7DLo1IHzg5pTMnjF5Mc3/K6ID+afbKgTDehpEM6DQA==
+	t=1797504080;
+	b=LFJc4rd+bxrUXykOYm7FYsoaenYHggxi2F8hqaagcv3qSTxGY9yq58WZjlId/RWRTkZY
+	 dHZcjUiKQ98Ye/taAjgpzTyFhLv+VDUZjEqXyiuy0bEABHD/RTWFDH5KPpegyb0Vd5nPy
+	 FUO4d+Cusm05IEi4y3LvVMFWbOmXiA/DpzOR4YDUmq9N6MXxJO2sRn9w4r/LcmgmBdyHY
+	 IRyJRY+xh5zbUFufeZ7VydfBSv6gIM4szNnJES07Y3UNeS40avdpF1ypuIDdML1i6d0Ho
+	 coELNmjQpnKAMVJtCbqzONprFRSI8OeM1+9rExSMhL6mXD0Qbl5l8tP2vU2c8037v4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797503585;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
-	b=i92anGWFpVRjjMRbdEryVmbgEavNMOfdeb+G353Vm7XQnBB3/J1wzs7XrfkeQQpWFVWD
-	 4QNGIl20gmzDIK5N+x2cDLGcOEwatzULnI+ljMNFSIQsFsXujAuv0Racs2xvJsEk02/bX
-	 kV9neGAw/3wfotu3PtDKAOjBtrvkf2bWz+kqWuvt8DzppE6bS3bfBELuclqpcE72VpuhF
-	 S+uGa4bIdhF+LDL2I9QLp8iUvC7sYuv5HMuSZQv++mqSAnMU1uMZKx50Z8A+vpgvdlfes
-	 wDUbyTqPK0hwU2MPtulk0TBaLkcK4vV/BBTEcJUE9Dcn4ua7eThn11hJvF2knfQl9IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504080;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=AKczfqLwMXpEElcbl5H8jnDsaHBefT5je+/jPBoOdO8=;
+	b=hSww3MNu0T4iGZ4OQbjD22NtI768o9llkeJ5vtEg0/yCNuqAYOvOQW+jQqueaFoRl/wZ
+	 JsYYOb/74KUJeSfRcuq20aWyFs9zYEiFk9Hrs6E6r6BiyV2X6bx7/P+pfALLqSOjOLEog
+	 I6AIwmSiu92OGnyyArCg0vGVAFrkKkIBBdYfgBcPZ+rkWAmAB8UwvtcQmnGMi+BrTB8fK
+	 rZ4fmesoxEXF97WGGhdiz3QBG8ZkgGanRbitkXRSKcDQcACMla4KcPaeSWic1qf2mhYWS
+	 37ruP1qX5Lf0dKfoAkGQIYmw98D8edi7AF3W4bwVPZcrIiQzn10y/5Wtz+l4uJmTYMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UTNL5h7s;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h4sXpNLw;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WVmta4D/";
+	arc=none smtp.remote-ip=95.215.58.152
+Received: from mta1.migadu.com (out-152.mta1.migadu.com [95.215.58.152])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57847606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 10:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57847606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC184606A31D
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 10:41:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC184606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UTNL5h7s;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h4sXpNLw
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7c3ME1418408
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 10:33:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=; b=UTNL5h7sbAKX7C2c
-	zHbRz/gBZvH60TKqwH6tQBGM6nigx8ncCWRtNkZoe5qRC6ysruGy6E5kfkG5fGe2
-	BFKtmvSvE09mNgGcYywdg9WEUsHb6gTTZHwJZCAuXoz7oAocWGTsaSdWZkT15ZY2
-	oSw58U6Bq1Ustt3OPjE0RGQ8f668qNv7We0qM2zFTfa6IX2yZp1nbvwoKCiP26U1
-	lo05lR9JtyeEUs7nzQBt2RBf38/fUTF2AZXToo9DpsbBhdvgrN2k1r122xpUh6dB
-	ttg/ty/Kw4OXVZhmRIdc+E762nL5JaITiRqinNhx22/T/nSFRbSovaSxYo2zRpS9
-	9ehWrg==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxs5wn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 10:33:04 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b3ed724ecso19196485a.1
-        for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 02:33:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797503584; x=1798108384; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
-        b=h4sXpNLwTrq6gmOW3QWILGIBfhq5tYDr7P1ioafMxEuRRs2lQsVL1J9LPYPy5IXRbT
-         8rnaAytjbUtgLsCi8ANuBY/6LhRXnLNnchl0dBZi3Ao16HckmJUAOvE5zrAud6KZOzC5
-         BpQm5G4iueNckhnMQgsPMbivPluyOrX9eOFFPJeoGdS4g0jmjN3uO6t49xD8ZDuSAphi
-         UdoZ3eob/PiklRxxGeVl9xnJhbKtBP+44c2EVYYgC8/YWBm1H4XuhCysejH02o6aoXdJ
-         kWglQ0HpdovkXi47oDVgGCxFIyY48zpNuAn75mwOqBX73koa1BEGrL2z8KddOOYKbbND
-         MzHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797503584; x=1798108384;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qtRHlROXD2hA2qMAWcHg1aI+kCvP83AM4mkZpcUXyQM=;
-        b=GxDBx3rZv80bboaDZ+LbZQvU/wBe7JpQJA5FcUIr4u10M8sgTI6Nqg0MVTfjAF0PZa
-         JVcaIb0SqXqt2y9tu3k38Lz2eakD17uBGbnzoEkEp1p3FvYkGvpZrSllWIzX12m+A9wT
-         5iRTaaSmg5exF8j5PKzraFwrzK/5DFYxuHGj7QKaXRasGSwjTkRHOJCoJeUJ+XB4qKA5
-         0qn1QMlq9lQTS3d41SNcdXWirj7h2UwABfCOvgC+TUV85QcRfxQ6PnY/GFjKORXZrUFF
-         R/Z4TyxwQGJWrh6/40BQuvoyBEZYi5VV6Vy4gaa6xbOuljMs/4+Zuu6ybvdFStEhemnN
-         8YUg==
-X-Forwarded-Encrypted: i=1; AL+hErEgJWBEfSG/w4Gz5d1eLGmDt6+ZboDPYJzQWocPjE679cgvINGS9RxJSgIJMw27l8CWOTic4gkYKr2HaBT/AQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqkMQR/MnR8FR5C/D/Ez+TpZW0tcnxO6K6slZ0rmL4nCoFpXpq
-	6wqS1Mj0oyieaXO0d26puZAs9u+9FMMiRR2/u4/9xUNAblbwunDK5WYe4dus5WnOSXtKi1hzs/z
-	RRD1gNDoHeYQlx7LJ6L3TC4sB8UtFU1DAu/NSTG8NNkLMdVnVEnDT3gdl6EhIvrXsp/19DQ==
-X-Gm-Gg: AZFdTZdSX3okBm5xaNr9bZVag7379agGaCoUJHV7g7kp5IW1wyAG9xS4yzUh/fPsoNh
-	TwD7aNfmzpuqbsb9+G4FajNCNWrkKrWD7Ue/Jzc2nGxPdWib44gs8IkvZGch+wLrud0yo01Ds4t
-	K2xrPIDhDTKfIKRcUugtf++btXDnR76JndCNXS0Zp/R9XYbmTJzazQN9LOkEL634fjSlX4f+CIC
-	gA3Kj0aId8bRxLu8FtYfjg5Gk0BPWhLdULvHJ5fU7/ZIbhOzc4FCYSoj1QmNfqW8kPoRdNjfN4g
-	2RV+V80eZB64PbRe33ymIuUyvSH9FD3JivqZ4C/8SU7Sh4PvDHDo86R0UJaTNn/MwezmAZqwrjb
-	KYkcjtxOqRbvvhMcMbTbEkKMIaJkhNnV+ErGPu+Zxc+YoYNsBhmWX/fbteqrzvNIodq7AwBkl7K
-	WKCpN9Yg==
-X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id af79cd13be357-94f139420b8mr200712885a.6.1797503583748;
-        Thu, 17 Dec 2026 02:33:03 -0800 (PST)
-X-Received: by 2002:a05:620a:a705:b0:94a:fdd6:11c0 with SMTP id af79cd13be357-94f139420b8mr200709685a.6.1797503583276;
-        Thu, 17 Dec 2026 02:33:03 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8063e01b8sm2807363a12.29.2026.12.17.02.32.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 02:33:01 -0800 (PST)
-Message-ID: <0d1d65b1-c9dc-4882-9e69-fa799645c4e7@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 11:32:55 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WVmta4D/
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=T1ttzqe3v5sTnhErhoqCRLkfS+zvbXjz0vX32YiDb2A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797504077; v=1; x=1798108877;
+ b=WVmta4D/TcS7TrLvCif0AtYi9hWZA9OikkGKW5ARaxD1MGdDGkWc0sfKZAzEhrD+QyTIXORi
+ ffBZYbKf79tYgRgQNnRso4bvqxsIzNoY72o5GXNSi3bSUOxnA0lSNNmAP6RCq87nyjmKA/PBVWg
+ kVgFigPv2O0piig5dHFpVgTg=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id b074d22d317d039e;
+	Thu, 17 Dec 2026 10:41:17 +0000
+X-Mizu-Trace-ID: b074d22d317d039e
+X-Migadu-Flow: FLOW_OUT
+From: Andrea Cervesato <andrea.cervesato@linux.dev>
+Date: Thu, 17 Dec 2026 11:41:16 +0100
+Subject: [PATCH] wifi: ath11k: fix status_code debug print
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -116,86 +59,90 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] Migrate PAS clients to qcom_mdt_pas_load() and
- qcom_pas_prepare_and_auth_reset()
-To: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-        Sumit Garg <sumit.garg@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov
- <lumag@kernel.org>, David Airlie <airlied@gmail.com>,
-        Simona Vetter <simona@ffwll.ch>,
-        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
-        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
-        Bryan O'Donoghue <bod@kernel.org>,
-        Mauro Carvalho Chehab
- <mchehab@kernel.org>,
-        Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller"
- <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Jeff Johnson <jjohnson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, Sean Paul <sean@poorly.run>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-media@vger.kernel.org,
-        netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
-        ath12k@lists.infradead.org, linux-remoteproc@vger.kernel.org
-References: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261209192451.2978605-1-mukesh.ojha@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b23ba60 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=oDnw5ChOTzSnzWG-7g0A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
-X-Proofpoint-ORIG-GUID: GaAmcm00MFxr6QkSwJpE0kkvr62UyA_Q
-X-Proofpoint-GUID: GaAmcm00MFxr6QkSwJpE0kkvr62UyA_Q
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfXwAfitWi64bmP
- GAum1UHeyCa3jzQV2fAimOZLrXbrwgg2v5pHYbvLBbJ5nBkqrq7KGF0ioq03Hqcf+K4cFHpSFoK
- RHTe3suFNgYtiMlwR8k0i6D/rRvUvTshUipcuijU++DAYTpi4/dP4ShxChSZmY8oym5wggQryZm
- DxEvOLpAmhEpPQLwxatxZC32ayyUFcOp4VbxQxsnSB8l1z0fICyCKgivtQLcqiLV0YKVrcZMtqm
- SexzOp2wPzqH/tnybQxBwnKIKG69wWj/9Uig1FAIKrZD4BWNqbxOgTHOXVygkZUEstD7/OcZmbO
- 4BjGxe42w7BIBdrGvFgwd+QhQ1rfwDJOdcPtXZGDeU12bvvScuWl4AUZmKgu5LtwEorJcaBWRUl
- tM3spo9VdvOdhrSsP6P93LsggA329gd/e7lkTHzvamm0zn5C9TWzZ1zV7zdqXvKvFSI38iieRCi
- 7xfLVGbKwaX/ZFuVi1Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MSBTYWx0ZWRfX2jZYGlyNtDFL
- Mcyo1bWLoa0S6vV5rDR2OY6Aeehm9Z7ssPWrpuEOQGfW+fjJncC0jzAb8GwsvySWjCYpGDy1R+T
- BuVcXedC21QKbFS4mH1QF7pK5WOj9xk=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170041
+Message-Id: <20261217-ath11k_debug_status_code-v1-1-1e89b5bf7eef@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAEu8I2sC/yXMTQqDMBBA4avIrBtwghroVUoJ+Rl1LGjJJCKId
+ 2/aLr/FeycIJSaBe3NCop2Ft7UCbw2E2a0TKY7VoFs9oEajXJ4RXzaSL5OV7HIRG7ZIqjdDG/v
+ OeMQANX8nGvn4rR/Pv6X4hUL+/uC6PmngLfN8AAAA
+X-Change-ID: 20261217-ath11k_debug_status_code-5760d547b11c
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ Andrea Cervesato <andrea.cervesato@linux.dev>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797504077; l=2552;
+ i=andrea.cervesato@linux.dev; s=20251210; h=from:subject:message-id;
+ bh=T1ttzqe3v5sTnhErhoqCRLkfS+zvbXjz0vX32YiDb2A=;
+ b=bYYqcDjZMH2by8+mWVoUUMVEKUNZlM4fOxS/MqW9lNj0kK0TQadVOZXsDYHsxsB/lwV6anPZ/
+ h0XZvhsZJPrCF+LmNoz39nmExIHAxH+OxI88cgGeaaTHrvg5Oumk9le
+X-Developer-Key: i=andrea.cervesato@linux.dev; a=ed25519;
+ pk=zKY+6GCauOiuHNZ//d8PQ/UL4jFCTKbXrzXAOQSLevI=
 
-On 12/9/26 8:24 PM, Mukesh Ojha wrote:
-> In preparation to remove qcom_mdt_load() and qcom_pas_auth_and_reset()
-> public function, migrate every user to the new PAS context-aware API
-> qcom_mdt_pas_load() and qcom_pas_prepare_and_auth_reset().
-> 
-> This series migrates every remaining caller of the deprecated APIs
-> (qcom_wcnss, adreno zap shader, iris, venus, IPA, ath12k) and then
-> removes qcom_mdt_load() and qcom_pas_auth_and_reset() entirely.
-> 
-> Requesting the Ack from subsystem owners to get this series merge
-> through Bjorn's tree.
-> 
-> Changes in v4:
->  - Addressed Sasiko comments and added new R-b tags.
+The WMI debug print status code is emitted before reg_info->status_code
+is assigned from the event.  Since reg_info is zero allocated, this always
+logs "status_code REG_SET_CC_STATUS_PASS", hiding the actual reason when
+firmware rejects the country setting.
 
-Sashiko has a number more comments
+Move the debug print status code after the assignment.
 
-Konrad
+Signed-off-by: Andrea Cervesato <andrea.cervesato@linux.dev>
+---
+This bug has been found during a debugging session on the following failure:
+
+	ath11k_pci 0000:02:00.0: wmi status_code REG_SET_CC_STATUS_PASS
+	ath11k_pci 0000:02:00.0: Failed to set the requested Country regulatory setting
+	ath11k_pci 0000:02:00.0: failed to process regulatory info -22
+
+Since status_code is always zero, REG_SET_CC_STATUS_PASS is shown by
+default all the times.
+---
+ drivers/net/wireless/ath/ath11k/wmi.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
+index 08fd6795ed9e..f4e0531422b9 100644
+--- a/drivers/net/wireless/ath/ath11k/wmi.c
++++ b/drivers/net/wireless/ath/ath11k/wmi.c
+@@ -5337,13 +5337,12 @@ static int ath11k_pull_reg_chan_list_update_ev(struct ath11k_base *ab,
+ 	reg_info->ctry_code = chan_list_event_hdr->country_id;
+ 	reg_info->reg_dmn_pair = chan_list_event_hdr->domain_code;
+ 
+-	ath11k_dbg(ab, ATH11K_DBG_WMI,
+-		   "status_code %s",
+-		   ath11k_cc_status_to_str(reg_info->status_code));
+-
+ 	reg_info->status_code =
+ 		ath11k_wmi_cc_setting_code_to_reg(chan_list_event_hdr->status_code);
+ 
++	ath11k_dbg(ab, ATH11K_DBG_WMI, "status_code %s",
++		   ath11k_cc_status_to_str(reg_info->status_code));
++
+ 	reg_info->is_ext_reg_event = false;
+ 
+ 	reg_info->min_bw_2ghz = chan_list_event_hdr->min_bw_2ghz;
+@@ -5581,13 +5580,12 @@ static int ath11k_pull_reg_chan_list_ext_update_ev(struct ath11k_base *ab,
+ 	reg_info->ctry_code = ev->country_id;
+ 	reg_info->reg_dmn_pair = ev->domain_code;
+ 
+-	ath11k_dbg(ab, ATH11K_DBG_WMI,
+-		   "status_code %s",
+-		   ath11k_cc_status_to_str(reg_info->status_code));
+-
+ 	reg_info->status_code =
+ 		ath11k_wmi_cc_setting_code_to_reg(ev->status_code);
+ 
++	ath11k_dbg(ab, ATH11K_DBG_WMI, "status_code %s",
++		   ath11k_cc_status_to_str(reg_info->status_code));
++
+ 	reg_info->is_ext_reg_event = true;
+ 
+ 	reg_info->min_bw_2ghz = ev->min_bw_2ghz;
+
+---
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+change-id: 20261217-ath11k_debug_status_code-5760d547b11c
+
+Best regards,
+--  
+Andrea Cervesato <andrea.cervesato@linux.dev>
+
