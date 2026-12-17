@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490496;
-	b=JWEclm60Vef2DcS8P9AjtR1RYFo0gb4nTbGgMo1QoyatjkmBI21STGjorzP6v5ZFQlH9
-	 7KFYMDFBmmFoCmuFOooSZ2WXhJRkATXvHLPtW4uk5HNY6JjlZLg/uU0vlVNxzrtC+AQiv
-	 rIbdUwxXhWvcLWXbx+x+d2QFWIleUt3+W/S51EgYwE5p5V5Ztk9cVZLsH80fDG+PJJ4PM
-	 xxlE47IUpufJDzBIjnd5cBQSCOcz9fb77gjYReHXd6fXGlF0Bbv1Dg+62RCKD/NDMtegC
-	 CeYvav4GTVr3I1mtlYydj448o3IiTy2M9GVO4ulfPSdxtriJ0DSe7MX/L/RXUH4MmBQ==
+	t=1797491031;
+	b=oQuMeC2SdNt73IS0ffC5Y75zbMTPwOYWqrpg81afGljFHd7AVJaQuwy2I3dJ1fo3UUXA
+	 Rh7D3GkJduv5UAMvOlZs/KvB3dyCxzB1pEtgdJnxAUbtBGp+3vxWUm1NLQ3Nlra/4PVRS
+	 w03g9QmLH6vN/UVee1V6tlZOJSC/4H2faRbSdPbPDxvOp4WtugIPKW1C82RgxYthkvy9D
+	 0vMWC+hZEmqM10cYKLLu0ky5T2ZgM0b38qXMmzWtfzyIRSgo03DjAcHsiBxfnMvWcrb/D
+	 GrdMhtoEkgQB+CdxoG3QXvTCgCtuNxvbsrU05syyZR+oWN6MevQ9Kd6ReIHIwL2ZzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490496;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=m5fJqS33G1XTLsDAgeOaRuDuwFMfi7Ed4D9DlEzIoYo=;
-	b=XT60TEoDwThYrGTas67XLTqD40z23wBf63WXuYYzY4J35O+JBaOJsJdU0WEFsmu/lX0U
-	 uEUAThaE16Z1+rLE35hbWntM33O6IR1061y+vjH4vtQICmEr4r+RYxrZkgDyQlKc/oQIk
-	 hTQ0D086xCW40Zqo1nFh4mBsY4j4R7qLu0BuS3XuYGqpsK9jnBjIlJR4J5ujJ++Me4OS6
-	 CuLTLvLYsJ826B+ZRJBLHju0f0fqTVmTQPDDqEvuT5Gfv6nkjIDxXqSHt8zoy05kF746C
-	 cQIpMxFEOAPV5Elpj16GCEM7t+V17MODbI6OeDO4RoUgHiTzc9eDmhyDYzrueIYFUkw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491031;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MHApRfQ1HGYoAAMNQ0nDbRt0Uy7HoxNWZGGkdb+XJp0=;
+	b=NuDjY2jTFQHgh8FISEjOAbP3VbqnbnF04qqi6SdSjXDPXx7yeVtwJkhqDepe/acFdC8Q
+	 JQ7Ekx1lwghs3pMotaoAUp9eZqOx+bwzrzXH26EprV1E7DSuzB1Q1n8akcLPK/tIT6Seh
+	 om1CrDYAE7At8siaYrZJUg8Agjr5ZB8700o0V3Dt9h9tqu3BQBGkp8N7uFi7qz+Xfx3EK
+	 pZrndTEWiEHX69eiLR3tDITXXXdfkcXePpngQpVSNGtdLQO92XlmcZRDPn0srpnXoGdpL
+	 gjvn9b5stF3pRDQtK2+fXqTJOZSCemuwkkrzuiMGdi6qdTrsvseytowGrvj06HCPj6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=NLv07NPK;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gxkvr/of";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6621606A327
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 06:54:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6621606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2FD606A31D;
+	Thu, 17 Dec 2026 07:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=NLv07NPK
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jqhNj6P73z4Rky;
-	Thu, 17 Dec 2026 07:54:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1797490485;
-	bh=s17oIEzEbyhEVi7IP/X01fWMsxfnEduUBMUjierUtF0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=NLv07NPK24C6e0t0IeBNmACUAPW+jVp+t2FLgDrR/spAZ1BhzN1WEbbmnz+UpoAmU
-	 DNmSOls1+vNtg8z3A8I6g3cDuV9L142YcltMXyWTCgS03bTCKrGnegojXxtccHrg91
-	 4TuIx/dmOKUVqYQJQMOkvOycJFS8/nxyH/MILIoVcKex62vykEY8a0Q5uLZrKyMG0L
-	 p55mGqspkP//HvTLwayGAkynvZdWoreoO53VMusx/hIJ7AnWbzRLPBrtGxxvYebqjl
-	 XL+ZO1h21si6bZivjtBbd7cUxtmykG/OidZ/P6dLOgNqP4IJ/G8GdirOEfP6ZHj5xT
-	 Nf+Hyzj5EFgMA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jqhNj5gDzz4Rkn;
-	Thu, 17 Dec 2026 07:54:45 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.898
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jqhNh2Vqdz8vMD;
-	Thu, 17 Dec 2026 07:54:44 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id E4C605FB7B;
-	Thu, 17 Dec 2026 07:54:34 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <5e72f496-1dbe-42af-b9d7-b8b47f52fc58@leemhuis.info>
-Date: Thu, 17 Dec 2026 07:54:33 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gxkvr/of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34F931F00936;
+	Thu, 17 Dec 2026 07:03:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797491031;
+	bh=MHApRfQ1HGYoAAMNQ0nDbRt0Uy7HoxNWZGGkdb+XJp0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Gxkvr/ofUv9j2vVD4z5YQsPXewDXmUSp/3qFVhhbKT7d5NDQw5t1Qq8XbRXARrKG6
+	 5iSspF7WgwDNRvKngO+xayHLHD0vdSxcE39EewEsbwrl9KM5o0hJCS0c7mVzYhGO2j
+	 GUS+mSXnivwedPuo5GSwPgi6YzqECrmBy8iELKDeTwcAzvKSvtYWGdqo6jzCIuEsB8
+	 hwoM2tmV/uHcWPZO4FqPA0Ou0P2JALuarkNh25PZ0JXWybILaaCOJ1ybMYSXKB3Q53
+	 hdZCqlvcwI82TzQFo7xRj6/GZgOITkeoM+ef1FgeHGp0AFUwAlLEJG+sRaIEcjTCJ+
+	 /WqO59Hma6IYQ==
+Date: Wed, 16 Dec 2026 23:03:50 -0800
+From: Kees Cook <kees@kernel.org>
+To: Benjamin Dornel <benjamindornel@gmail.com>
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH wireless] wifi: iwlwifi: mld: fix net-detect wakeup
+ report after kzalloc_flex()
+Message-ID: <1797490196.2d38a64109aef4bf@kernel.org>
+References: <20261125110347.884775-1-benjamindornel@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,132 +59,28 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH wireless] wifi: rtw89: 8852a: correct reported RX freq to
- prevent mac80211 drops
-To: =?UTF-8?Q?Fredrik_S=C3=B6derstr=C3=B6m?= <tirithen@gmail.com>,
- Ping-Ke Shih <pkshih@realtek.com>
-Cc: Benjamin Berg <benjamin.berg@intel.com>,
- Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org,
- regressions@lists.linux.dev
-References: <ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179749047527.1809361.11943023692942900443@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: E4C605FB7B
-X-NC-CID: dzwEvgVdAxbZsEx7W1p20Ypq/CTd6QIgKV2DNhhAlSMFycAIXdY=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125110347.884775-1-benjamindornel@gmail.com>
 
-On 16.12.26 23:44, Fredrik Söderström wrote:
-> Following commit 6d531b9af16e ("wifi: mac80211: rework RX packet
-> handling"), mac80211 validates rx_status->freq against the active
-> link's primary channel frequency and drops frames that report another
-> frequency.
+On Wed, Nov 25, 2026 at 07:03:47PM +0800, Benjamin Dornel wrote:
+> Fill both arrays using local indices and store the number of entries
+> actually filled in, as iwlmvm already does.
 
-There is a discussion about problems caused by that commit including a
-proposed fix here:
+Yeah, this is the better way to do it: with the counters left at the
+allocated size, an overrun while filling the arrays still gets caught.
+Please drop my earlier patch[1] in favor of this one.
 
-[PATCH REGRESSION] wifi: mac80211: also accept RX frames reported on
-channel center frequency
-https://lore.kernel.org/linux-wireless/20261203-wifi-breakage-7-4-rc1-v1-1-c11ca35ceb89@gmail.com/
+Reviewed-by: Kees Cook <kees@kernel.org>
 
-Does that resolve all your problems as well or is yours something
-completely or partially different? Ciao, Thorsten
+Miri, Johannes, can you pick this up, please? This is a regression from
+my treewide change, and it crashes on resume.
 
-> On RTL8852AE (firmware 0.13.36.2), polling R_MAC_PIN_SEL (B_CH_IDX_SEG0)
-> during hw_scan on an 80 MHz 5 GHz link (primary channel 52, center
-> channel 58) shows that firmware writes the center channel (58) instead
-> of the primary channel (52) into B_CH_IDX_SEG0 during scan home-channel
-> returns. As a result, rtw8852a_fill_freq_with_ppdu() reports 5290 MHz
-> instead of 5260 MHz and mac80211 drops RX data frames (44-60% ping loss
-> across every ~4.3s scan).
-> 
-> Extend the chan_idx_code center-to-primary channel remap introduced for
-> RTL8922A/RTL8922D by "wifi: rtw89: correct reported RX freq to prevent
-> dropping by mac80211" to rtw8852a. Since RTL8852A stores raw channel
-> numbers directly in B_CH_IDX_SEG0 without rtw89_encode_chan_idx(),
-> compare and remap the raw channel numbers. For the MCC case, return
-> early to leave status->freq unset as on RTL8922A/RTL8922D.
-> 
-> Fixes: 6d531b9af16e ("wifi: mac80211: rework RX packet handling")
-> Signed-off-by: Fredrik Söderström <tirithen@gmail.com>
-> ---
-> Based on pkshih/rtw (rtw branch), on top of Ping-Ke Shih's Wi-Fi 7 fix
-> (commit 2e57a53c00d8):
->   "wifi: rtw89: correct reported RX freq to prevent dropping by mac80211"
->   https://patch.msgid.link/20261207071006.45778-1-pkshih@realtek.com
-> 
-> Tested on my laptop (Lenovo Yoga Slim 7 Carbon 14ACN6 82L0), RTL8852AE
-> [10ec:8852] subsys [17aa:4852] (CV: 1, RFE: 1), firmware 0.13.36.2
-> (52acc807), 5 GHz ch 52 (80 MHz, center ch 58, country DE, WPA3-SAE).
-> Testing v7.4-rc7 (regression from v7.3.8, taint=0), gateway ping during
-> hw_scan went from 270/540 (50% loss across 12 scans) unpatched to
-> 360/360 (0% loss across 7 scans) with this patch.
-> 
-> Untested: MCC mode was not tested on hardware (only SCC 80 MHz 5 GHz),
-> and other AX chips with chip-specific fill_freq_with_ppdu handlers
-> (rtw8852b_common.c, rtw8852c.c, rtw8851b.c) were left untouched as I
-> only have RTL8852AE hardware.
-> 
-> Disclosure: An AI coding assistant (Antigravity/Gemini) helped analyze
-> debug logs and draft this patch and commit message; I reviewed the diff
-> and built/tested it on my own hardware.
-> 
->  drivers/net/wireless/realtek/rtw89/rtw8852a.c | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852a.c b/drivers/net/wireless/realtek/rtw89/rtw8852a.c
-> index 5207df4f9c..aa43db6e0e 100644
-> --- a/drivers/net/wireless/realtek/rtw89/rtw8852a.c
-> +++ b/drivers/net/wireless/realtek/rtw89/rtw8852a.c
-> @@ -2,6 +2,7 @@
->  /* Copyright(c) 2019-2020  Realtek Corporation
->   */
->  
-> +#include "chan.h"
->  #include "coex.h"
->  #include "fw.h"
->  #include "mac.h"
-> @@ -1354,6 +1355,8 @@ static void rtw8852a_set_channel_bb(struct rtw89_dev *rtwdev,
->  				    const struct rtw89_chan *chan,
->  				    enum rtw89_phy_idx phy_idx)
->  {
-> +	struct rtw89_bb_ctx *bb = rtw89_get_bb_ctx(rtwdev, phy_idx);
-> +	struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
->  	bool cck_en = chan->channel <= 14;
->  	u8 pri_ch_idx = chan->pri_ch_idx;
->  
-> @@ -1371,6 +1374,8 @@ static void rtw8852a_set_channel_bb(struct rtw89_dev *rtwdev,
->  		rtw8852a_bbrst_for_rfk(rtwdev, phy_idx);
->  	}
->  	rtw8852a_spur_elimination(rtwdev, chan->channel);
-> +	code->center_ch = chan->channel;
-> +	code->primary_ch = chan->primary_channel;
->  	rtw89_phy_write32_mask(rtwdev, R_MAC_PIN_SEL, B_CH_IDX_SEG0,
->  			       chan->primary_channel);
->  	rtw8852a_bb_reset_all(rtwdev, phy_idx);
-> @@ -2177,12 +2182,19 @@ static void rtw8852a_fill_freq_with_ppdu(struct rtw89_dev *rtwdev,
->  					 struct rtw89_rx_phy_ppdu *phy_ppdu,
->  					 struct ieee80211_rx_status *status)
->  {
-> +	struct rtw89_bb_ctx *bb = rtw89_get_bb_ctx(rtwdev, phy_ppdu->phy_idx);
-> +	struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
->  	u16 chan = phy_ppdu->chan_idx;
->  	u8 band;
->  
->  	if (chan == 0)
->  		return;
->  
-> +	if (chan == code->center_ch)
-> +		chan = code->primary_ch;
-> +	else if (rtw89_get_entity_mode(rtwdev) == RTW89_ENTITY_MODE_MCC)
-> +		return;
-> +
->  	band = chan <= 14 ? NL80211_BAND_2GHZ : NL80211_BAND_5GHZ;
->  	status->freq = ieee80211_channel_to_frequency(chan, band);
->  	status->band = band;
+Thanks for finding and testing this!
 
+-Kees
+
+[1] https://lore.kernel.org/all/20261113065608.i.785-kees@kernel.org/
+
+-- 
+Kees Cook
