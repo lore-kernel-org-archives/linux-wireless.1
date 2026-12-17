@@ -1,96 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530361;
-	b=4txQH5wAUy54ksTiV6jWNWOooohFH7Gj8Nps44FboLqCQ5aMc1ri54RutosLaNQiID9P
-	 AO89Lu4W+XbPSebmpbvQN4tV5Bnx7vAB1t7J3oPClfRV51AvdPWpmnJ9HGsAUeYY7Kc4y
-	 hLuEioWX2elxGH/DwujHxi/OF3cmpPqRM4vWNnx5B/4kU3+y7+037GlBVf1wIgKqgOsQh
-	 nNJIWXay8kpZ7yeikaa2ObxZ1F5OJXwH41/AvOiTneM6bTHGwzz2sTXH3cPUC0oZvW5tw
-	 sthq4RWXonYU3zMD3E++rTLO1u/S0GL+a57uaSWdR2DsM5WsS30RjGFkYesMHRRFj1A==
+	t=1797532333;
+	b=wWBM88Ts+2zY+9nzBI5gWYzsjmBpc2JgX9k+d5Tk85aRxQ+iPB361m3wP4DJvYKJpqjQ
+	 YF9kwKDeY1iHsTKCDVu4ztU0H5vLfZvQ9JpaRmL2zEyAzOasGOaTjBshtELZIBpZQ/DgS
+	 yxVdothCknJsVMe01bEd8MxsRN9VFSx8I7BgW0TQ1llfplVFWNwaGjaRvW0k1W21Zqemp
+	 akehM0jDCeR2kyq110cWmLAI2Fr5cIud8Q7hEJ9SeWJlWDtaJniqGCJ+hrE1UBPMfyMnx
+	 pK6d/ZtpBFUe1AtmAXyS8vQx2FoNS9P2TpLb0In888kNlkQ7gxrH8vMT6qoxQ+I+RdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530361;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=ZBaE+4fjgsc/WnGXSU2csZq9Yt+qr6lLs39CvBcGGn0=;
-	b=Bgy7tJX2PAkyHVHENFo2kCcJgkzcStW2ISqgI9E5Vr+5wLyFjQj10wbsS6eFZ9DdTD60
-	 gNqv6Bgf5h8jgPMM0pm5dHU6THf4dKxRMKy36WrZ53Vhuy2DYApnwbPyqE58vwb9BHPoW
-	 7rp0EUzyt2v3Xb32+hm5jh9Er6gi52BV++/lVxoPnmzlozvOplhL0CSauzDyTcdQNTDf2
-	 XWynGuFhQqXqZqBTl9ZIVD3vxVh+faaueEUJ3PoUVQmGuO8wUJmruz+yoicIUPSRM1Lcp
-	 ky7hguCBo+Aizp5wBL7Fhr4vzzhEdJP02xk/G4MQ9V383NlmsJ5/pfK4wDxPESrghfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532333;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=pUfcF11zebJNOVGU38Une4q1u9rFJbHHiiM8Dq0eLIs=;
+	b=eDBJ7OoZkTWrEEGaiSTehkO1hQSn3my8LPGGQkX8psyj/Y+pScdgLcsA5tWu8vaQTee5
+	 RfMEFBAWUeMPyBfJdMwfeCxM0P8e1qEzfs5JsdY8qrDuojQ15Kx3FNDslUe8/NX1ZFIeY
+	 /XJbwldKfNTTSxbokFx4/0BC+o/y1zQJf54/V2LEYQYxYksoWhEi4YGObbOS2FqczQaB+
+	 t35LMaujYd0Y735W7ePLvKezM9q45hmH5T9jmJ3dUViveky1gz0a678U6v11ctEd2Y4AN
+	 ouFxyigQQd/PbxmANWCgVe+asZ889FefT4zWbRGAKgQ907GaL2HVHoiqxtDno9Sm6cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUE7sh0F;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BfIM1Qz8;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=KjwyNqqV;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDAAA606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 17:59:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDAAA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F13D1606A31D
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 18:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F13D1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LUE7sh0F
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso698332f8f.2
-        for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 09:59:20 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BfIM1Qz8;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=KjwyNqqV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797532332;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pUfcF11zebJNOVGU38Une4q1u9rFJbHHiiM8Dq0eLIs=;
+	b=BfIM1Qz8BszNofpp3FTmGEEYUoKRcbvOPjtcd/V0lD3V66J2GGhRFXsb4SgXPSLeCu4znq
+	t7mhZHUtu87PGPVQ2cKLuyWAwF7yYmkcYQXW8RfjwK3glbIkDuZfOjDP7/owX61csvYD/J
+	WK2kowajL1FDhqO/TvSxjSv5KTpXxF8=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-522-XwqMlOU5N3-OdVQJTyszVA-1; Thu, 17 Dec 2026 18:32:08 +0000
+X-MC-Unique: XwqMlOU5N3-OdVQJTyszVA-1
+X-Mimecast-MFC-AGG-ID: XwqMlOU5N3-OdVQJTyszVA_1797532327
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc3915415dso9879365e9.2
+        for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 10:32:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797530359; x=1798135159; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :in-reply-to:date:cc:to:from:subject:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZBaE+4fjgsc/WnGXSU2csZq9Yt+qr6lLs39CvBcGGn0=;
-        b=LUE7sh0F7cIxrlZNrIz88Jtx5o33tJabSUO/r/yca2GqB4COPg8lZHkXW1U5Uhi6yL
-         bxPBoOKI9ZjVmv/9jx7Kb/rma6HAcmxMt2R/gD2KWQH5sgNZYu8zZRUPSNLFUPkJrZwe
-         238/Zg9IU80Z4zNlWb6heD84EoZL4eSVIaQUUL46jvn46O1EU6Qm3AqO28t3Zs843xsk
-         +FOEi4tpDFZkX24Z5MMrUjfct6dun0jbOCRmRG/OmloEU9w1H08pKTk4uKS2b3zI+J+B
-         ijITNhx3B56brg8k92c5je1c5BgMIsuxOOoL02fmyGHw8ag3DafstL3oIXKZ6xjF219V
-         7Xrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530359; x=1798135159;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=redhat.com; s=google; t=1797532326; x=1798137126; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZBaE+4fjgsc/WnGXSU2csZq9Yt+qr6lLs39CvBcGGn0=;
-        b=PW2bv+4r5sVmYyxtHjTFyim/76/3dkoeqDzt4jENMFkVRp1+d8OwuuScpAgd69JliO
-         Ymxvw5AuyUprxbrQh+uQDGXfSWbykl1qHcpvBoh9EmCaUmNPskbtYm1M8a9W3T9eru6n
-         07QzH+Fh39c9yJCCgYVm2Qd0XNk3Lym03CN+IKbRb1vU2bV8zDVr895IcOC6kuba7mOa
-         nmY6NmnDkvuYCd2ER42dpiNFAD1JZZGNmB7URhJ6Lok120GXiTugqKs8VIbSl10fSWN7
-         hW8ruuFs5mjhGhytnW+Fn6OGaiH8qmiTCS48Mjf0dtwK1RTPnpIgaofsH+RkX+FIgWsx
-         rIkA==
-X-Gm-Message-State: AB4q+uH/Dmx0oHomP/QgeOiA1sm0wXlt7t1lSKL9DEOts1LPp4C9rLZ1
-	k5g+ZJuKyXqjExu9DRk/s96MJWihTRqJYXFR1iC+8PG3Yt6iTNm8xh2z
-X-Gm-Gg: AZFdTZc2vL7bzogx+bhZDOqFVaFJOAgfr/hyuC6cnfB1lvze7dOughvFOiDlhOfnEfk
-	vr9K7AB8IsHx3XNtwPFyNeFT8t7cxNKAzAM7ssPF2/sIKun6GtjMxdAMd1jBYKab5vVb0oR0cU5
-	OxnTvb5eAaWs0H0qSgQJwyiG3XtrWGazghK7USPZObkLSa+RjXTq3Nql/SoyGPAYXfY4IXmGsdA
-	i8mE0Q8+tclxtziaro06CCCBg3X0vSyW0muLkzB8O5agkPPpgWWaPRRBjwL25rfrOzuFi7Fxw//
-	V2Km9GcoHPQx2DC5BQPYcWchDGqr4AVWNk82eonp0iA0JwW9zm0fYgiyCM4FuIkUGKSAzoZ1cz+
-	cH0xKlbuFgZ/IOpWKIKwwebJVcl38iglngLmF5Zqk2zABPS6ctwrX8O+MAUC87FAc1qVzvfMOMl
-	Wg7yg1ajTnhqr9TLpMpP0zSASy3EHtxGx7K5fAaa6LVIdi0szNUsPE6yEfWSV9YPisApt9O3r26
-	npBVto+NOoRFE58dIYyFpLPG2vgUOJxlD+KxujggjigugS6QemSJoeZkbEaVzzi0ocZw9xd6JGq
-	CdXfphdkKQ3VnSyLiKc3y6+n3AvEOdNPkVPf3R1gmNR5KMNFp1w2XddfKAJQ6NZyTf9JQVmuHyj
-	OcwgLJSEbwXE1isPxttD1G4x9/28Af1Umx+CHqLHB6cWTPU/sOujE1lDcaG/sZG9C0F9BcIeUAR
-	ILFvDluKFOna0mbaZCBLpIPRBc1pLvWCa04iJ0Z9YUbmWcvF5FPLYpzJ6QbAhaWBo9KeYNjfLe
-X-Received: by 2002:a05:6000:1788:b0:4a6:bc53:246b with SMTP id ffacd0b85a97d-4ec1cfe4f9emr5061882f8f.30.1797530358971;
-        Thu, 17 Dec 2026 09:59:18 -0800 (PST)
-Received: from 20014C4E1283F900572F929D553B819C.dsl.pool.telekom.hu (20014C4E1283F900572F929D553B819C.dsl.pool.telekom.hu. [2001:4c4e:1283:f900:572f:929d:553b:819c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e7f7sm14419050f8f.9.2026.12.17.09.59.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:59:18 -0800 (PST)
-Message-ID: <7c498c5859cce24130245be1d661661de58cf66b.camel@gmail.com>
-Subject: Re: [BUG] rtw89: 8852ce: firmware 0.27.138.1 crashes (SER 0x4000,
- failed to leave lps state), 0.27.129.4
-From: =?UTF-8?Q?S=C3=BCt=C5=91_G=C3=A1bor?= <sgabi.com@gmail.com>
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org, sxm.garbage@gmail.com
-Date: Thu, 17 Dec 2026 18:59:17 +0100
-In-Reply-To: <3d030a22c7c14c158e45daf6f30bd0f0@realtek.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 
+        bh=pUfcF11zebJNOVGU38Une4q1u9rFJbHHiiM8Dq0eLIs=;
+        b=KjwyNqqVYhjmGc4HW6XWSti0ldThqhZ9SG3fAUTt15H/v/zu6yckhDewsmA68Q2uuX
+         5tzw1CD5kXa2OWsEsguctVQTFcsw8WSLACEtYyksd1xPpdAJzmyu+X/WkcrF4swp3+rh
+         ajSe5+QjN5toe+5gkWWjz+v1/Pf28e5DDngG1jnvwl7XjZW1VQPQZeVeiCcxp1C6tLM9
+         tK8d9D6PhttkzLh/JOZQNRD1D8kf3wWcy5Mp3WQ+zIIaVxwUSRyVnYYa7K0pCtCrdD1N
+         Bm8PuijjkTGH9cXu9CfIOdlWrl+BNUu3YLwxfwbEjaqA2ob2U4ceXBavLbI64wWlsXmb
+         8XXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797532326; x=1798137126;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pUfcF11zebJNOVGU38Une4q1u9rFJbHHiiM8Dq0eLIs=;
+        b=X5E1aSw3M3BdohcVX9YysVa6LtSe0Zr1uZbwieYsTLWqBIMhnpdcyu+xwkbe+fd6aq
+         panO/aC+pzAEOQXswnZ4e3sam6fmzXP0q4FP7PnK8DRm5vpEBloyvYjVyBvrldIpIxNG
+         6euyw9F2aSvO1KLQ27PrB22gU/q/9x3PeLQM6KAIpkUmaE2xcOHVWUu/twPiNKyzF+gl
+         o62jUVpMtLFBVMbwFRGr6JsMb+fzH1v1Kg4ljzIVdVXAUqF9IHHm9Zob4YbUn8+U7YnV
+         nzZB4+2TWmlgT7x6Xo/pRP1DTT3tw6gHuzeHQFhf71HSIAMEkpC0XWr82BkgWmN0Ec4B
+         0kZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZbnfg2ipLpdu0iApKrOU0e50R3PVdDzNqMPe7Z5fL79nr0EbuIDr2U1YOLNtOHG71W/WZOpGMN9D3X5LkYA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEgK61BQs512U9smzBLHtusKgkd6qpj7T8AFw0OgeDU3hfT771W
+	GqCm2D/o/yaB3kwtIeFCMCE6RRVtaJB0HWGfJyK7UJgTgm4LliwPENMYpMHNxmYQMTy+CZ7ohL5
+	/MYD/+loNeasasdcGKo7KIpPVKh/Xh7Y4BgdMoIZvzHBCdXDrvkdKFdrqgtIu6wQ8eTGL
+X-Gm-Gg: AZFdTZcElXQCmzaTy74rI/JWQ5IrMU60py7F0SNFFlTWWLSB5KI/30hvxALcM2tyP7j
+	qCiRV3wpb5N63LStVe7u/Grsn87dsxhEWjxfgeZoOLPHCU8V1SVfEFRkkkIrjq/KaaShkad7oSV
+	yxIG7HeR/6GTzgwjaa/TnO/6BmaLv1uNgxet1IvwmX7AyGQssJxIkfgldUmI8G6Z4TEbQ5IpHgt
+	O84kEHFy72aCB1pAIc/XYLT8rxrjEjzeymfb/YOOOLqfsDJLxp9QdOe2TybzRPkPPt82D5kCElr
+	1oHoR7J0m+3WM9HDDy9pmgHh57+aCcOEMpDjkaHnp4Z0AhNTnSXb6u3mKbWT60DHmrx/cNgowg6
+	9l8GVchqZ2FIiVcCnkqulWzziRBH7W/19qUNEX5LypXlZzKOpcvl7iQjTPZX+9Z4kAP2zWgT0Bw
+	Rpjpa4OPVtW9ns7hE5raVHQyOUawZJF3ZEBu5YvyY7CPKGkt8ylDq9/RI=
+X-Received: by 2002:a05:600c:5247:b0:4bd:8377:c230 with SMTP id 5b1f17b1804b1-4bd9df451c4mr51270585e9.4.1797532326636;
+        Thu, 17 Dec 2026 10:32:06 -0800 (PST)
+X-Received: by 2002:a05:600c:5247:b0:4bd:8377:c230 with SMTP id 5b1f17b1804b1-4bd9df451c4mr51269565e9.4.1797532325511;
+        Thu, 17 Dec 2026 10:32:05 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3635415sm3864445e9.0.2026.12.17.10.32.03
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 10:32:04 -0800 (PST)
+Message-ID: <ffcf504a-7a4c-4082-9ad7-3fd56c2eb540@redhat.com>
+Date: Thu, 17 Dec 2026 19:32:02 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,43 +112,41 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rtw v3] wifi: rtw89: fix firmware offload masked write
+ values
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: pkshih@realtek.com, ku920601@realtek.com, regressions@lists.linux.dev,
+ Sviatoslav Savynskyi <sviatoslavsvii@gmail.com>,
+ linux-wireless@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>,
+ Willem de Bruijn <willemb@google.com>
+References: <20261214012227.41953-1-sviatoslavsvii@gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261214012227.41953-1-sviatoslavsvii@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Ping-Ke,
+On 12/14/26 02:22, Sviatoslav Savynskyi wrote:
+> During packed MAC initialization, the masked I/O wrappers position
+> data within the register mask before dispatch, but firmware offload
+> expects field-relative values.
+> 
+> Move the shift into the raw masked write callbacks and pass the
+> unshifted value to firmware. Convert the offloaded set helpers'
+> bitmasks to field-relative values, including noncontiguous masks.
+> 
+> Codex GPT-6.3 Astra identified the defect. ChatGPT GPT-6.2 implemented
+> the reviewer-suggested revision and ran callback and build tests.
+> 
+> Fixes: 6c095c657b31 ("wifi: rtw89: coex: batch PTA init with masked IO offload")
+> Closes: https://lore.kernel.org/all/20261212205245.2691988-1-Sviatoslavsvii@gmail.com/
+> Signed-off-by: Sviatoslav Savynskyi <sviatoslavsvii@gmail.com>
+Since this is one of the few open 7.4 regressions and we are closing the
+net-rc8 PR right now, can we pick this one directly in the net tree?
 
-I see the same crash on a Lenovo ThinkPad E14 Gen 6 (21M3003PHV,
-BIOS R2KET36W 1.19).
-
-  Card:     RTL8852CE [10ec:c852], subsystem Lenovo [17aa:5852]
-  Distro:   CachyOS
-  Kernels:  7.3.8-1-cachyos and 7.3.9-1-cachyos (both affected)
-  Firmware: 0.27.138.1 (3e6fe838), rtw8852c_fw-2.bin,
-            linux-firmware-realtek 20261124
-
-The problem started the day linux-firmware was upgraded from 20261019
-to 20261124. Symptoms were packet loss and very high latency.
-
-  FW EPC/RA =3D 0x20148bb2
-  R_AX_HALT_C2H =3D 0x30000036
-  [ERR]fw PC =3D 0x20150b6a
-  SER catches error: 0x4000
-  firmware failed to ack for leaving ps mode
-  c2h reg timeout
-  rtw89: failed to leave lps state
-
-Disabling power save (NetworkManager wifi.powersave =3D 2) worked
-around it: no errors and no packet loss while it was off.
-
-Update: I installed rtw8852c_fw-2.bin 0.27.138.3 (890306a3) from
-linux-firmware commit ac919d500772 and re-enabled power save. On
-7.3.9-1-cachyos, after 8h45m of uptime (including about 2h15m in
-s2idle), the original crash has not come back: no SER 0x4000, no
-"failed to ack for leaving ps mode", no "failed to leave lps state".
-
-There was one different SER episode (0x1000, 0x1001, 0x1002, all
-within one second, R_AX_DMAC_ERR_ISR=3D0x00004000,
-R_AX_HAXIDMA_ERR_ISR=3D0x00000002). The link stayed up and it did not
-repeat. I don't know whether it is related to the new firmware. I can
-send the full log if it helps.
+(with your ack)
 
 Thanks,
-S=C3=BCt=C5=91 G=C3=A1bor
+
+Paolo
