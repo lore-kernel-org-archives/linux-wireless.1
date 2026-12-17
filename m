@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.90
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542029;
-	b=RZKEMEjjGPxSGwLTxj0zB5MnAsSKEELIv/kap4GWWP0ddl14mBETBvNVf9zquqvDP8Ma
-	 qLeKqM2Uq/eaZyq9QZ4WS/VRbwIKbwcEd50ATUqMuW8roDX3bCLgBEm/EarFIzcFik48o
-	 6LLudK7/L1YPiMu7uc8qmiVgI94ie8DTIVOsBL9WspMdRgHACUXvOet0NddJhzT7SsNhs
-	 hXapOiMk4ppYaj9vxdP9x052o1RqMYKnvtSFFt88gymgu3Ov49Li70Hgvcr+XKaUcy2g0
-	 O2WqGZkM8Fzk055BInshjFBJpEvvuqcTQOG2iFh5J4Vl+O+KnyGXRBT20D2h4aM5fLQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542029;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
-	 References:Message-ID:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=tFou54GLgTYxOR8la0ET3lJFqfUG5EMERyhvxIciwKo=;
-	b=SvC/mdnK2YerJP6kcZyxf27YdCc7EiOS3EkeLtywIDBNeVKb0roErkHBDWVjX7RgsZVg
-	 V6DZ9ODRt7aI7L/d6MJSgjDFh3P4YbVCNCtn/EfSxeMpGbCxPTpJgOyVtOVZoKhTwnf+n
-	 13SzesmOGBzLg52vLb4z4R1qXioJaFHuCMPZ3FvVXn7tHpM4WMGd2WdB0e0KpgITWk01n
-	 iBAN2207NtedccDDwuWRtede2+nN57YGmPwTvmg2rRYJCiKMs8ajQpb9UA168xph8hV17
-	 mopPcQRGe7YDsQqeeWoKQuxgbItyUCsnNWuZtQKU9eydmzjJkpoYm1p7ISV1JYSbtfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kLRV+C71;
-	arc=none smtp.remote-ip=95.215.58.90
-Received: from mta1.migadu.com (out-90.mta1.migadu.com [95.215.58.90])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797542988;
+	b=VL6ql7FNWbLokzvAbBk8zAiyLW/VctUZjvD/3oNLs2Uj6Yk2i1QpnVcXLlet85OFT+io
+	 JjpW83qXq4Qt4nPcEosDBPWv17QxyALQsZ/sE2hWSsPmQvJPfWGKli5/oKCUw5KCUYQEB
+	 Z8Eix+JivXjTUGV7pPFb875XDecMcy+N3kDOXCfVqciBOSjXf9O09gd2/gTTSoTsuBunS
+	 Cu2BrjvTjREl45LtrMgk+LSJdO4qOJLt8yvjNgcfGcDA9CtKdH92NcPnZ1rIbZMrjfubj
+	 MqMIwCPZKRLwDXduaWSady1c/iDT4/auAgzPFp+O+31nYdq00JwSneuAWBlpYWCKlPg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542988;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qnOpwTYe1GFYnlYFFSPIldY+GCQpVwB16Xwb+04fXk4=;
+	b=vqnmTTgUFyjeC5gJceVMTWTV/P6CHSj9FXs5gkD0F+AozHBNxYwsX6UkGnePTIxztYPF
+	 rbnFGtJiQIolQDWZKJjEF11iUdMg3rXTU9QIy9BxPk6gJW5MM2CID7MbvgP1R60920tq3
+	 aTiROpkTgy9/0X3HtRoyp1TX/mODv4JpHeOMnxw6wj4rHMMRVds/ccR8P9Uu/dzTVaNex
+	 IH65TAFSSwsAa3Jfh4hcF4PrlhDLTxC1C8vheGSJtrv6fnDcaVMVA7ije3Ho/LRx4vkxY
+	 hVOGFFxsaKf2r+4M3E7PvjYO5axUd9tF7Nw7XDN+JXntEwpOPGnfuwjT1+zLDxnuBhQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Af9YDoOI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB501606A31D
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 21:29:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Af9YDoOI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797542987;
+	b=mel8wYDDejwqQPXrJJQjJCf6KH7+PS0Ped9d0/lbKLpQR8VwnXJRbOzd6eVI+emZUzJV
+	 RA52m0jMtvxsHGKdsC3qWwA/K8nwDGG4sk74rGk+XTTLspWdjxIV8ZFNRWH/mUYY7hwon
+	 LW9SJdO4cLgjCa+ieGSA6UmsRHmVXsgpz3R+ZTmR20vZHx4Fj2KG8eOZ+xCFwJKMyWIJj
+	 22VnfM5UfMfHCR5TeGJPA2hxiViTt4rylDO3eFXyWg6lTadYebW7rslt6ZD7s69njfDOM
+	 CcdXSElqRDOAbaQO0Pqf8Q7o5LsSkE4TqHwPhaEiLOeGOmpZ+GmwB93kM8GrFoU8TwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797542987;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qnOpwTYe1GFYnlYFFSPIldY+GCQpVwB16Xwb+04fXk4=;
+	b=jleUT2YSVbdDuXk2cE2VPMI8C9XiAA5wBp1BEJlEJ+AVh9857SW2sAWZSIeE7W8wXmz8
+	 PbhriHVZC+51ro0tT/PFZdujVP58IJBcuz7rB/5eu/UPR2z1KhlFu9DE+jguew3Xyl+0U
+	 dIDRAObCvYfEXaJch852KWYJUwj2tCv0zE6TLhkcb9iOe4lccX4Q/HQJps6kXpgj5A1Xi
+	 u749lXKPV0lKhrvjtW+0K7q7/zLrllMygqtqIk3pSqNUV9EnprUDX87pP/hotOEwq7g83
+	 P7rOWgkQrEVXY02hWt/hOv63h9qkXc5RGLBZO4Wn2TJQfeIeQ/IeFwS8ybA9Opfeb2Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7047606A323
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 21:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7047606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kLRV+C71
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PqnKdBMjKG03oBUdffb2ZaBwfhG5PNJ6Hdr8KnZfptQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797542027; v=1; x=1798146827;
- b=kLRV+C71JLdx1Jx1Cf1q/xQLnBbM/KpZ2I7aB9XieIjScJwqL8f94/LYhxisOrQP1sOhGJZP
- DNqzSzLlObYW1rdK07lPiPvP9AXEL9tKFAjiSgUbb+WPK6UBSRacmF1wbr57eTLWS7fz1pwYbL+
- 7ZsntMoVGILrcWCtkCIAb1R0=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 822b42acc46a64b8;
-	Thu, 17 Dec 2026 21:13:47 +0000
-X-Mizu-Trace-ID: 822b42acc46a64b8
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Alex Novak <neur-alx@agentmail.to>
-Cc: pkshih@realtek.com, linux-wireless@vger.kernel.org,
- rtl8821cerfe2@gmail.com, christianshewitt@gmail.com
-Subject: Re: [PATCH rtw-next v4 10/11] wifi: rtw88: add 8189e chip core
-In-Reply-To: <010001a27b7c2616-d55f26d8-efe3-4d51-aea6-2211c273a21f-000000@email.amazonses.com>
-References: <010001a27b7b3efd-ec8d8a59-2e97-421f-818d-91cb225ccf26-000000@email.amazonses.com>
- <010001a27b7c2616-d55f26d8-efe3-4d51-aea6-2211c273a21f-000000@email.amazonses.com>
-Message-ID: <179754199636.144350.4295046232488831878@linux.dev>
-Date: Thu, 17 Dec 2026 22:13:16 +0100
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.kernel.org (Postfix) with ESMTPS id 213F71F000DB;
+	Thu, 17 Dec 2026 21:29:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797542987;
+	bh=qnOpwTYe1GFYnlYFFSPIldY+GCQpVwB16Xwb+04fXk4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Af9YDoOIZJJzXYaUTwQhmN2HCbXOP1mWM2FhLg6iWbeBRWWRe4C5w8B+gx0JwdNIW
+	 7tXx3Yc/hwbZfKWFo0BZCnzo3CnuvCM07oqx0lLlcPvRZDp/b6kgXTM4P9+O9yG8IS
+	 mwoYBTaLWzYiZA4El/QOY/Kagr1hV9GVrLnNF4D+/KSNBy6iBIvxCIBACjESBEZohF
+	 Yvi4R42dh1SG1NQRrF1xM4Qdx32ve995NMfqtgudv3pflvFB7ixjuZ5qPvLvpHPuK9
+	 EAFoH4QBGP5vn6NJOkTL9gca6cF8O9Hrd0LL8vs7qxhzJ1xy9X6F5NbP2wiIz05bJE
+	 fRwxEo/TqOpbQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A61464128B;
+	Thu, 17 Dec 2026 21:29:46 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Thu, 17 Dec 2026 15:29:47 -0600
+Subject: [PATCH wireless] wifi: rt2x00usb: Do not free the skb when TX
+ padding fails
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -68,98 +83,80 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-kbug-l2884-v1-1-b5cfd44e850d@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAEpUJGsC/yWMQQ6CMBQFr0Le2iZtNVC9imEB9RW/EjT9oiaEu
+ 1t1OZnMLFBmoeJQLch8isptKuA2FeK5mwYaORWGt7523jXm2s+DGX0IO1OnfbJNFxi3FiW4ZyZ
+ 5/2ZHvCRzpCrav9G5vzA+vi+s6wclwHXneAAAAA==
+X-Change-ID: 20261217-kbug-l2884-6f9f07a8ec30
+To: Stanislaw Gruszka <stf_xl@wp.pl>
+Cc: linux-wireless@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797542986; l=2019;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=eqTDh9AG0CG3gMoFNJvAwvNd9vi6YN+5OaFte4LusZs=;
+ b=x9iaeQKktzneKCeCEKDo5uSqp2Qs9Vu/BHTDgWhIR8nepmu7YShiEozcXua55z7dmkhOEpUvI
+ cUaIB0X2LzdBW3/cKdMcnP94q8SQEwM0vBlNa+XsMG9qMpjkbc739l0
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-Hi Alex,
+From: Weidong Wang <weidongw@illinois.edu>
 
-Thanks for testing the v3 fixes on the box. The IQK readback was helpful.
+rt2x00usb_kick_tx_entry() pads the skb with skb_padto(), which frees
+the skb when the allocation fails. The entry is then completed with
+ENTRY_DATA_IO_FAILED while entry->skb still points to it, so the TX
+done worker uses and frees the skb a second time.
 
-On December 15, 2026 8:54:23 PM GMT+00:00, Alex Novak
-<neur-alx@agentmail.to> wrote:
+Pad with __skb_pad() without freeing on error, so the TX done path
+remains the only place that frees the skb.
 
-> diff --git a/drivers/net/wireless/realtek/rtw88/rtw8189e.c b/drivers/net/wireless/realtek/rtw88/rtw8189e.c
+Found by a static analysis tool.
 
-[ ... ]
+Fixes: d823a50e55fa ("rt2x00usb: Zero USB padding before sending URB")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-> +static bool rtw8189e_iqk_similarity(s32 result[][8], u8 c1, u8 c2)
-> +{
-> +	u32 i, j, diff, sim_bitmap = 0;
-> +	u8 final_candidate = 0xff;
-> +
-> +	for (i = 0; i < 4; i++) {
-> +		diff = abs(result[c1][i] - result[c2][i]);
-> +		if (diff > MAX_TOLERANCE) {
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/net/wireless/ralink/rt2x00/rt2x00usb.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/net/wireless/ralink/rt2x00/rt2x00usb.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-The cover letter shows an RX Y result of 0x3ff, which is -1 as a signed
-10 bit value. If another round comes back with 0, this sees a difference
-of 1023 and rejects a pair that differs by one.
+diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+index c9fbc3710fd8..3e8c6867c34f 100644
+--- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
++++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+@@ -312,7 +312,13 @@ static bool rt2x00usb_kick_tx_entry(struct queue_entry *entry, void *data)
+ 	 */
+ 	length = rt2x00dev->ops->lib->get_tx_data_len(entry);
+ 
+-	status = skb_padto(entry->skb, length);
++	/*
++	 * Do not let the padding free the skb on failure, the TX done
++	 * path still uses and frees entry->skb.
++	 */
++	status = 0;
++	if (entry->skb->len < length)
++		status = __skb_pad(entry->skb, length - entry->skb->len, false);
+ 	if (unlikely(status)) {
+ 		/* TODO: report something more appropriate than IO_FAILED. */
+ 		rt2x00_warn(rt2x00dev, "TX SKB padding error, out of memory\n");
 
-I think this needs the same sign extension we use for the matrix.
-The RTL8723X helper already uses iqkxy_to_s32() before subtracting.
-
-[ ... ]
-
-> +	tx_desc->w6 = le32_encode_bits(pkt_info->ampdu_factor,
-> +				       RTW8189E_TXD_W6_MAX_AGG_NUM);
-
-What limits the aggregate to 8191 bytes when the AP advertises the
-smallest HT limit? MAX_AGG_NUM here limits the frame count. The reference
-driver also uses the peer's HT capability to clamp REG_AGGLEN_LMT after
-association. rtl8xxxu_set_ampdu_factor() does the same when starting TX
-aggregation on RTL8188EU.
-
-As far as I can see, the register keeps the value from the MAC table.
-This seems like a place to use the set_ampdu_factor callback to program
-the peer's limit.
-
-[ ... ]
-
-> +	/*
-> +	 * 8189E/S9082C delivers TX ACK status as TX_REPORT1 and 8051 rate
-> +	 * statistics as TX_REPORT2 instead of standard rtw88 C2H packets.
-> +	 */
-> +	if (rpt_sel == RTW8189E_RX_RPT_TX1 &&
-> +	    skb->len >= pkt_offset + RTW8189E_TX_RPT1_LEN) {
-> +		const u8 *rpt = skb->data + pkt_offset;
-> +
-> +		if (rpt[0] & RTW8189E_TX_RPT1_CCX_INT)
-> +			rtw_tx_report_ack(rtwdev,
-> +					  rpt[RTW8189E_TX_RPT1_SW_DEFINE_OFF],
-> +					  !!(rpt[1] & RTW8189E_TX_RPT1_PKT_OK));
-> +	}
-> +
-> +	dev_kfree_skb_any(skb);
-
-Thanks for explaining the hardware fallback in v3. mac80211 leaves rate
-selection to the driver because rtw_register_hw() sets HAS_RATE_CONTROL.
-Since we drop TX_REPORT2 here, we still have no retry feedback to pick
-the starting rate for later frames. I think that's worth mentioning in
-the cover letter until rate adaptation is in place.
-
-Does the current firmware honor a TX bitrate mask? The normal path
-passes it to the firmware rate control command, and
-rtw_ops_set_bitrate_mask() reports success. The TX descriptor path
-doesn't use the mask. If the firmware ignores it, I'd return
--EOPNOTSUPP on this chip until the mask can be enforced.
-
-[ ... ]
-
-> +	/* Reserved-page/beacon FIFO downloads bypass OQT scheduling */
-> +	if (queue != RTW_TX_QUEUE_BCN &&
-> +	    !rtw_read8(rtwdev, RTW8189E_SDIO_OQT_FREE_PG)) {
-> +		rtw_dbg(rtwdev, RTW_DBG_SDIO, "No free OQT space for queue %u\n",
-> +			queue);
-> +		return -EBUSY;
-> +	}
-
-So if I read it right, this sends the worker down the same path as a
-shortage of pages for one queue. With several queues backlogged, it can
-prepare another transfer and read the same OQT counter again for each
-lower queue. If a slot opens during that scan, a lower queue can take
-it before the worker gets back to the higher queue.
-
-I think an empty OQT needs its own result so the worker can end the
-scan and retry from the highest priority queue. A page shortage in one
-queue should still let the worker try the others.
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261217-kbug-l2884-6f9f07a8ec30
 
 Best regards,
-Luka Gejak
+--  
+Weidong Wang <weidongw@illinois.edu>
+
+
