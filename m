@@ -1,55 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.195.150.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543467;
-	b=QwfCuhq/Af+0sVFnAUWzIfCiJWtXmfu5rshrNuESk1tjg92acjZ0ashgmChRmJFllcPZ
-	 0MwpVvwGmYRKCw1J8ToO3PQPJjV4QVmSYeDtyiaAaS40gz+c8yumuZlPGuuW31nXW//Wr
-	 TNiOZ3AnRMub4dOreaqjS966LyzNGs+x5GTDuPZsDlJqx0gNpNMDL0qZmPB4g2EFdpimx
-	 cIFemspddMop63V6fGok4w0nUJYofE7b1nJfw8cT+QlfuJGyO135NBa09PSGdBIZV+W9Q
-	 HZGNwLWMjn7JdTNFYWKiiBcKNPaGiCsyCkoCSC/l4AgYsRy/xJS1DWnN5myhjwJLQzg==
+	t=1797544513;
+	b=SeunyHR5hI3/u+jn7pBUxkfNRNoIlyBQcTGcSwlMyE28oqlpIPGl7lER9o3/idz6NhJe
+	 PVtoxDpMpeOWgx6E3EMbVpH1G7fzgNfxXhMrFMPTNxI9mhZL7/xfZ3BG9dn+wwPq/X3Qj
+	 Stooxkah6TOn2WzacvpwQzZggsi46eQRsl7jRIZhTuPU9D8fnOCgbc3r7wGNCLLBU8bM+
+	 rXyWFHPViAkIdah+zLquKRUzcwKpYayO7+NRn2GvGwP0DrtvfbDZeUXmdsg1GfXeoXQLQ
+	 /XhaL57G3yhaDBh80e/DfEGCU9DYcfTrlbupjKrXEFy++4Dt8mMxN9tFj9C2k7jO3jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543467;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Content-Language:To:Cc:From:Subject:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544513;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RzdKMBwZn9F/mA0GP8TWOR0yzyHoTNCkjS6rhFvQaAk=;
-	b=nduDRs0Kso+a31Ia5TaMaoEIi+4KTfao4QHxTw8D1O3IJiGdvjgUGOOTFcHtKavMXsuT
-	 LqdkFRtSPLia+rYIpMfgS7Yl6Coj+v2U/eXWLNrQqtdj3gwPl/VSiHQwfdikUHyN0H/NO
-	 OpPXevaL9Y63J9h8jLn6+F4zYcPIy7/Atb5DcqXIU2LzopSzfu6cMlBBalujMdiBFjvvG
-	 AL866i3pKKQJyRQKDpkVBIOImpTdXp3KKU0mDsX2LRKpfu9h55xckN/5KXLf054HL8tFt
-	 6uUDGXHMwN+hQAoTINzsrab4qJdmiy1dFi3VFUlQpfoRDUqNyE2Oe27YyTMT4kvQITw==
+	bh=lH8n4rPmLdxzjtazNlMbDZC1XR5nsU+bJaRtHr+8d5A=;
+	b=RxIPKWMHelQ2BiQZhw62edY7dUbuDfCuR+E6n9GCTj5ODel+4128GrqL+NJwZS/b6IZl
+	 R8TmybnzBt0Jc342wjApw0bqfKp6FT+bp7JL1PSaU06gcZNeNpSpYplpjP075+m9aT3ma
+	 rtX35cb/It9B/3onngMXZQVFHgkuJLFqQGdLitE3n1J2089o2/cQODk6WyhxOGxx0Wspe
+	 ypxxKYDcDtz8FyD24HS4brdPyjLfT/mYdFsMye0c/AH9rjVUHHX/ECN//U8qP0kVHW+yy
+	 Ab8aYjeS87Wh9DGoZ0QyxVrnrMzdXhaSZ+DxhgnHnfd0TYuK4dPuOeOcXbTb2AXeLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxtab.com;
-	spf=pass smtp.mailfrom=tuxtab.com;
-	dkim=pass header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=M7FVdJYn;
-	arc=none smtp.remote-ip=51.195.150.36
-Received: from mx.pscan.uk (mx.pscan.uk [51.195.150.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TtNO2+eI;
+	arc=none smtp.remote-ip=91.218.175.226
+Received: from mta0.migadu.com (out-226.mta0.migadu.com [91.218.175.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1083606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 21:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1083606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=tuxtab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxtab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE79B606A31D
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 21:55:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE79B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=M7FVdJYn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
-	s=2016050301; h=Content-Transfer-Encoding:Content-Type:Subject:From:Cc:To:
-	MIME-Version:Date:Message-ID:Sender:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=RzdKMBwZn9F/mA0GP8TWOR0yzyHoTNCkjS6rhFvQaAk=; b=M7FVdJYns0JJoatJarL06oOrhJ
-	YMsFFMldTqMknlxYUTjYS1eyJ/GsdK4RjVcBrpzbGubdk8mfoRvLPyK4I1w9sx0fdrk3ec3RTHwXH
-	Vs9b2SCNip09vGQIbEsjP9P4ZUcJKWh8bJ6kuvN8f4F/OOxpDYIML8yHujEXWSJOVmxs=;
-Received: from [2a00:23c8:5a9b:301:3832:842:e181:68f1]
-	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
-	(Exim 4.100.3 (FreeBSD))
-	(envelope-from <dieselnutjob@tuxtab.com>)
-	id 1xeJAQ-000000003qZ-065m;
-	Thu, 17 Dec 2026 21:37:38 +0000
-Message-ID: <fac9f565-5549-40a4-94e9-b8df05a995f6@tuxtab.com>
-Date: Thu, 17 Dec 2026 21:37:32 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=TtNO2+eI
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=lH8n4rPmLdxzjtazNlMbDZC1XR5nsU+bJaRtHr+8d5A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797544509; v=1; x=1798149309;
+ b=TtNO2+eIp6ozM7cqz0crvNjAoofRR7+WkgcDa9iJ/44SeYPY9ckL6WZvAhtZa83XKlnqAuZV
+ ZEc7Oi+QXaZuDYCu6M1vRyofx6xDTnr+SHHewzq0JfDlVFNR0RGdlkJ69wadlPHOWnyr8SIxOCl
+ IQz6jTZIXa/plKw9AAu0e9Ts=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dff454642ae58937;
+	Thu, 17 Dec 2026 21:55:07 +0000
+X-Mizu-Trace-ID: dff454642ae58937
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Mayank Raut <msingh2127@gmail.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH] wifi: rtw88: listen to every beacon in LPS without firmware beacon filter
+Date: Thu, 17 Dec 2026 22:55:02 +0100
+Message-ID: <20261217215502.154016-1-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAEsGsFnBV6eKN_LkGkaxA6M4+2LUVgwYaOrNc=X5pmgjeSw6Ug@mail.gmail.com>
+References: <20261216-rtw88-lps-beacons-v1-1-ccdc9afee64f@gmail.com> <20261217135648.27546-1-luka.gejak@linux.dev> <CAEsGsFnBV6eKN_LkGkaxA6M4+2LUVgwYaOrNc=X5pmgjeSw6Ug@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,155 +66,47 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-GB
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org, luka.gejak@linux.dev,
- straube.linux@gmail.com
-From: Philip <dieselnutjob@tuxtab.com>
-Subject: [BUG] rtw88: 8723bs: Bluetooth cannot receive if rtw88_8723bs probes
- before the BT firmware is loaded
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Mayank,
 
-On an RTL8723BS (SDIO Wi-Fi + UART Bluetooth combo) the Bluetooth half
-becomes effectively deaf when rtw88_8723bs initialises the chip before
-btrtl has downloaded the Bluetooth firmware. That is the normal order
-at boot here: rtw88_8723bs probes at ~5.4 s, hci0 gets its firmware at
-~6.6 s. Wi-Fi works fine either way.
+Thanks for clarifying. Two things I'd like to check on the RTL8822ES.
 
-If rtw88_8723bs is instead loaded after hci0 is up, both Wi-Fi and
-Bluetooth work, including A2DP streaming while Wi-Fi is associated.
+On December 18, 2026 1:26:12 AM GMT+05:30, Mayank Raut
+<msingh2127@gmail.com> wrote:
 
-Hardware:  Higole F8R tablet, RK3566, RTL8723BS (single shared antenna)
-            Bluetooth on UART via hci_uart/H5 + btrtl
-Kernel:    v7.4-rc7 (+ out-of-tree board dts, no rtw88 changes)
-WL FW:     rtw88/rtw8723b_fw.bin from linux-firmware, v41.0.0
-BT FW:     rtl_bt/rtl8723bs_fw.bin + rtl8723bs_config.bin
-            (Debian firmware-realtek 20250410), fw version 0x365d462e
-Userspace: Debian 13, BlueZ 5.82
+[ ... ]
 
-Results:
+> What I measured, on the RTL8822ES only (beacon interval 100 TU, DTIM
+> period 2, idle with power save on):
 
-   order at boot                            Wi-Fi   Bluetooth
-   rtw88_8723bs probes before BT firmware   works   no reception
-   ... then rmmod rtw88_8723bs              -       still no reception
-   rtw88_8723bs blacklisted                 -       works
-   rtw88_8723bs modprobed after hci0 is up  works   works
+Was this on your public JMSC200A kernel tree? Could you share the exact
+commit and the firmware version reported by the driver?
 
-In the bad case hci0 initialises normally (firmware download OK,
-controller powered, BlueZ sets Inquiry Scan + Page Scan, all HCI
-commands succeed), but:
+I saw that the branch also moves SDIO receive processing to a
+workqueue. Would you be able to check whether mode 1 still loses
+beacons at 710012757cc3, before the later SDIO receive and transmit
+changes?
 
-  - a phone a few cm away in "pair new device" mode never sees the
-    tablet;
-  - a 40 s BR/EDR+LE scan from the tablet finds nothing, while the phone
-    sees 4 devices in the same place; occasionally one device shows up
-    at about -92 dBm;
-  - coex_info shows "BT status/ rssi = busy/ -90dBm".
+[ ... ]
 
-In the good case (rtw88_8723bs loaded after hci0) coex_info shows
-"BT status/ rssi = conn-idle/ -44dBm" and a 20 s scan finds several
-devices.
+> Since RTL8822E support isn't upstream yet, I think the better way is to
+> drop this patch and make it a per-chip setting that only the RTL8822E
+> sets, as part of the RTL8822E series. All other chips keep rlbm 1, as
+> today. Ping-Ke, would that be acceptable, or would you prefer a
+> different way to handle it?
 
-In both cases coex_info reports "Mech/ RFE = Shared/ 0" and
-"Coex Ver/ BT Dez/ BT Rpt = 0133ece9/ 0x6d/ 0x00000069 (Mismatch)".
-A full coex_info dump from the good case is below this email.
+Dropping the common change makes sense to me.
 
-Registers in the bad case (coex enabled, Wi-Fi associated):
+At 100 TU and DTIM 2, regular DTIM beacons are about 205 ms apart,
+which is well within the default mac80211 timeout of about 717 ms
+before rounding. The original patch description mentions reason 3, and
+it seems that the mac80211 poll failure path reports reason 4.
+Could you share the beacon timestamps and the kernel and userspace
+logs around one disconnect with rlbm 1?
 
-   0x948 = 0x00000200   0x04c = 0x00828282   0x064 = 0x00
-   0x067 = 0x20         0x765 = 0x00         0x76e = 0x0c
-   0x92c = 0x00000000
+If mode 0 is still needed with just the chip support, I think it makes
+sense to handle it in the RTL8822E series.
 
-In the bad case, with coex_enable set to 0, I tried writing 0x948 =
-0x200, 0x280, 0x0 and 0x80: Bluetooth reception did not improve in any
-position. Since unloading rtw88_8723bs does not help either, it looks
-as if something rtw88 sets up during power-on/init is then disturbed
-(or not re-applied) when the BT firmware is downloaded afterwards.
-
-For comparison, the staging r8723bs driver on v7.3 had a mirror-image
-problem on the same board: if it probed before the BT firmware load,
-Wi-Fi could not associate (ASSOC-REJECT status 1) while Bluetooth
-worked. Loading the Wi-Fi driver after hci0 is up fixed that too.
-
-My current workaround is to blacklist rtw88_8723bs and modprobe it from
-a systemd unit ordered after sys-subsystem-bluetooth-devices-hci0.device.
-
-I am happy to test patches or collect more debug output (e.g. with
-debug_mask set for coex, or register dumps before and after the BT
-firmware download).
-
-This report was put together with the help of an AI assistant;
-I ran all the tests above on the hardware myself.  I discovered and 
-observed the bug myself and observed that the workaround worked.  AI 
-filled in the details for me.
-
-Thanks, Philip
-
-**********************************************
-                 BT Coexist info 5
-**********************************************
-Mech/ RFE                                = Shared/ 0
-Coex Ver/ BT Dez/ BT Rpt                 = 0133ece9/ 0x6d/ 0x00000069 
-(Mismatch)
-Role/ RoleSwCnt/ IgnWL/ Feature          = Master/ 0/ 0
-WL FW/ BT FW/ BT FW Desired/ KT          = 41.0/ 0x462e/ 0x0/ E
-AFH Map                                  = 0/ 0/ 0/ ch-(1)
-RSSI/ STA Channel                        = -42dBm/ 1
-TP {Tx, Rx} = {0, 0}Mbps
-[Tx Rate] =  CCK_1M   (0x0)
-[Rx Rate] =  CCK_1M   (0x0)
-**********************************************
-                 BT Status
-**********************************************
-BT status/ rssi/ retry/ pop              = busy/ -40dBm/ 0/ 0
-Profiles                                 =  (multi-link 0)
-Reinit/ Relink/ IgnWl/ Feature           = 0/ 0/ 0/ 0x00000443
-Page/ Inq/ iqk/ iqk fail                 = 0/ 0/ 0/ 0
-0xae/ 0xac/ score board (W->B)/ (B->W)   = 0xb010/ 0x9001/ 0x0000/ 0x0000
-Hi-Pri TX/RX, Lo-Pri TX/RX               = 0/97, 1293/1289
-WL_FW                                    = 00 00 00 00 00 00 00
-BT_RSP                                   = 01 01 40 17 00 00 00
-BT_ACT                                   = 02 05 40 19 00 00 00
-**********************************************
-                 WiFi Status
-**********************************************
-Scanning                                 = 0
-G_busy/ TX/ RX                           = 0/ TX 0 Mbps/ RX 0 Mbps
-IPS/ Low Power/ PS mode                  = 0/ 0/ 0
-Iface on Port (0)
-         Beacon interval                  = 100
-         Network Type                     = 2
-         Peer   0
-                 RSSI                     = 57
-                 BW mode                  = 0
-**********************************************
-                 Mechanism
-**********************************************
-TDMA                                     = 61 08 03 11 11 (case-27)
-Coex Mode/Free Run/Timer base            = 2G1PORT/ No/ 0
-Table/ 0x6c0/ 0x6c4/ 0x6c8               = 9(9)/ 0x66555555/ 0x5a5a5a5a/ 
-0xf0ffffff
-0x778/ 0x6cc/ Run Count/ Reason          = 0x00000001/ 0x1800001b/ 29/ 
-reason (BTINFO)
-AFH Map to BT                            = 00 00 00
-AntDiv/ BtCtrlLPS/ g_busy                = Off/ 0
-Null All/ Retry/ Ack/ BT Empty/ BT Late  = 0/ 0/ 0/ 0/ 0
-Cnt TDMA Toggle/ Lk 5ms/ Lk 5ms on/ FW   = 0/ 0/ No/ 0
-WL_TxPw/ BT_TxPw/ WL_Rx/ BT_LNA_Lvl      = 0/ 0/ Off/ 7
-**********************************************
-                 HW setting
-**********************************************
-LTE Coex/ Path Owner                     = OFF/ BT
-GNT_WL_CTRL/ GNT_BT_CTRL/ Dbg            = RF:HW_BB:HW/ RF:HW_BB:HW/ Off
-GNT_WL/ GNT_BT                           = 0/ 0
-CRC OK CCK/ OFDM/ HT/ VHT                = 6/ 0/ 0/ 0
-CRC ERR CCK/ OFDM/ HT/ VHT               = 1/ 3/ 0/ 0
-HiPr/ Locking/ Locked/ Noisy             = N/ N/ N/ 0
-EVM A/ EVM B/ SNR A/ SNR B               = -29/ 0/ -17/ 0
-CCK-CCA/CCK-FA/OFDM-CCA/OFDM-FA          = 73/ 27/ 227/ 229
-CRC OK CCK/11g/11n/11ac                  = 6/ 0/ 0/ 0
-CRC Err CCK/11g/11n/11ac                 = 1/ 3/ 0/ 0
+Best regards,
+Luka Gejak
