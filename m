@@ -1,108 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527108;
-	b=rZLEhmR9ScUDE/gE2cSMYMMz+GtLG5OSUZkhkqDh9nyZjHgnZrE1fPBfByEDMFx/kZhC
-	 oR7DlkXp/vmgZ57zxQAKlVhlzAjJ2Y1LkDRL2QB7HvEV0OyUjY+a8zTQc8QL3kLxvAwy6
-	 tzznnSueNbA3/PticaWyUcM09Drr6pQZ0W3/wrWJrrv2oatBHFW/cA1j8dtZtmuIHz9ZR
-	 Mfax4uY6LMGYI6Niwtsvyl2G9UGL+SzRGRflZnbPbfVYCelqPR1EM9gg3e33hUMCiQ51O
-	 ImfxQow8V39Fffw3/UGx8VMqWvN6dwK2TFGSuwzg/EwLQnCdwHLETh7i1kUeam0Noag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527108;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:X-Google-Original-Date:From:To:Cc:Message-ID:In-Reply-To:
-	 References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CMu6XMO3G26Vqxm60OoMI22Nb+5itr8FX3URRYdeSWw=;
-	b=Zkp4tLmHNyp6drHIIE6z1TqSKkPCpblpKr2Dm0EQLSBf8WcnULnh3hrH6r1Rko0Xea6f
-	 0rfmFPXciVX8pQGW7tYc6l6VBZf+Z2FzrQtd/myY7Pj2p6pRzHd+MD3pa41O3I1ayNE8J
-	 piFHpx4yXZbYJ7Q+hZO7guQ0V4Hs3drtHYLd1KJx+mKVzvCkbIclv7zr7Nl5S99/Tp00I
-	 hbmBGkeKWAsRyBQ8O7ADYOBBRvkKn6J8fsXTgqqbGxrsWSDJQDaXOXIV1FRp91LxS7Cq4
-	 1QEwya7oIOJII2WuMFrH1bQ3H5Y3gJt9KuH9K6kkx9M8tNMuXHOEhvttLhe38VWAcPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDJsCggy;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797529656;
+	b=yiB1WxzFVwLxw4zILzcf0KA4SJqNdoZTFzob7sl3rJ4fJ7DXAomgdw0csbn6HbqMoiWO
+	 RPy3Wjscjh6WJageCP7in4sjSvMYZMJvNG6FJvFFV13x8o9EOVPopTrgvWDaM1I5SVRHt
+	 X5An+3aTg/sjKaLCj+7qiXh+2I2vrJMD5Byd7mS+tyPOogDIWm60nsXyARM0+7eSO6v2f
+	 YRiEcpDS7RFSCGot7CJOLJjVkjUxsnQgQxgbAr04zukKd8F+L0OIrGX49SLMlEZER/7E3
+	 XxJsHxTa/abzXzq03XtHrax8+Vkm/Dh8zKuU+b7e1TU6RDAyqh0kgQS/G+zdyJy2jSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529656;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9ixO0PgBDu05ycKIOTu6nDZaf3sLpCYglWDvYf2NkJg=;
+	b=E8jGgpICtGtXNx8oa2cImVsfBnDIPZpbzZJ3XamVXPkQxGlhRTCSE4rSnGkIqGRSFotq
+	 JKVk2I1NU8/HPlqRKnGl1S9SJHSHKrP4dLx5y8dsNm5JbBYGdPKxJR2xDJXQXoGYqAXk3
+	 bsmWiM6ILt3PQPGj/NlOHLvvH/+jy2lNSxDkdTcwNuP0+d5NjUqGUII25W9TGNBjYyu5K
+	 L9cTA7Z5IhpQcxOh3im27TXjP0K9gFVooDcnome/qqtzZkVR/wnXD3NFVNe842/OEi8mg
+	 SyxykOfO3ZGgxt9hUCL2MVL6/3OdCYQYmR+XBS0rMXcJjMSHwhAetp/63UmEjGA2Hkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOeKXIxB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F98C606A689;
+	Thu, 17 Dec 2026 17:47:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eOeKXIxB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797529656;
+	b=inf+c0jX6WFGLtFDBlazbsypayl8e8YBZXvElad0K6jlHp6C3P2trOydfcW4z81DN13f
+	 G707Vy147AN9csj4kZRqR9Y14FctuidHDHmOeFizPGZD+DbQm91A0rxPz3WpmuJqQ0j17
+	 b77rDSrKuQhP4n7PSfpHzQr6LvOYCQffPiIXa4L52EbmiW3kVjUlxbVIHgWyGF+O2QnpZ
+	 OuZVNWQJPSWghKNIGvEIN0JG22A3P6J+mbbGMelEzMYUSyCi5S8VP5ZPzz0+D3lCEuihf
+	 uiEX+WpfZ29fD83L5tkmezdwkFjvonL9s7GFJElXFsJGDa8Xrd5oSmRsDjMJJlcFdLg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797529656;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9ixO0PgBDu05ycKIOTu6nDZaf3sLpCYglWDvYf2NkJg=;
+	b=grvcPa+638aM4L9L84dJXXkZriZ25lv5+3ca9bgq0mEBxz4t6oiPpRwBne9bq3PnMPsj
+	 f+c5W/B5rWKAN3ldIzATyXSuYzl3fiuTg0eNotsBL5WEEA+vQYY22QVfbHLEk+Awb5njY
+	 XyQgeazn0s2WEJ3ZJAH+5OgZhgLOjNrO5nLnKRWeI85a5I9r64NBeQEVgXjRw20+JCLxq
+	 GRMPvPGXTgFJaZADpsQmh8k/NZNGINVflhn8BrXLTFuuN5QCNAlI+UwWyAlNUEm92Et3O
+	 KX72dqhHerIYmTm9MLWQdjuL10s+bT+dx5CTBK2kb0+5LwVomyxw0Ix9Tw5k0DvQO7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4133606A338
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 17:05:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4133606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fDJsCggy
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so455865a91.1
-        for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 09:05:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527107; x=1798131907; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :references:in-reply-to:message-id:cc:to:from:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=CMu6XMO3G26Vqxm60OoMI22Nb+5itr8FX3URRYdeSWw=;
-        b=fDJsCggybmzOcEHiz2dz8A20rI9bRDPt5AHF6aeGkVV9WqGWZXOhogNJ1v4sUCFs/6
-         McdP7UsYmkBdgQkCmU7NMNKT+BFUCotGScbQ96Mx+vCneiXBYICOdztRkJ8INTwlGrcj
-         UcX8Poo6BLrDivTZlp8bPEjXcWsuRuwW8ya/CqcDdGFkgpl65/Lbif3I5mr1CHuGm4/O
-         CZUeLc50g0F2fNtku44pBWG2igI5BsnhI/FF5EADQXDzwTAjPK1F/gNl5Avpo0Pc2rq4
-         EeMLhDQsSKB6Dfo47WZ9yztigkL9CBKi4r6HnL4aV9Tjgx86tLrLnzKRGZePC1YPyOWY
-         UQPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527107; x=1798131907;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :references:in-reply-to:message-id:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CMu6XMO3G26Vqxm60OoMI22Nb+5itr8FX3URRYdeSWw=;
-        b=F42Xv95e7W7UHeEeyxc95op7iVluHCJ7fT38JxAs+U99djNJMVCsC7M+djDdSNeGgF
-         ENghxUrRNLAqizq7IFg1MKZ0J0n1Q7suh2PKcu4zcgrXYzVsgbCYDc1IxCnZl6rd1sFk
-         sN5BAart4lEGkdfscLvvQvxHMgfs4kaBXYcMkY8pdg97M1MWfy5lz1elB2udSfeu3Rup
-         tFkfkwewHbHSRqPmzTjfDWIjDDKYTWRExcPufgKcEGqRUjTQyzyImgmixIClmdw+wqQp
-         YNltrvOqObDmIcHUGu+pUO9SYMaNQ/XozolXEc1Wkpci9giBCtf6rf/NSNg2azqsDwYl
-         0pnA==
-X-Forwarded-Encrypted: i=1; AL+hErG5O/p/QfE3VewV53ivuM5DzmY8cIHXhMsmdUkCkALrVhqRxk77Z1Rtlcl4Z9R4GfOi03Ss4coNz/9DeEo6/Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEknrOSU2b6Ja15rzHV0WdusBzYMYaJwA6MTXRyopUsFy44AB11
-	8A/Gn1RLl84SRW/YY4eCQIhp8AdApmWOfZ6JRoQcppkoqto7xAoXmR9B
-X-Gm-Gg: AZFdTZd1KGR72GjwreKVyCOmVjmWBj5iWz1IV85euVBwFPgTYbNBPjmyZO6Ss3IBODl
-	Y/t4a0EdXzCJky+UROO+AiS3vkWTg33sRKHzs0Cf7mcA4Nz8+nLiSIYgxk0ACFiIfhQEmIdVHas
-	sm8eit/70k9Pcdm4WTYhlcK5MeDTwKC0BaCMz0ENoAfAU5WAHisQwWSFyteKpDZ2zW4xoMgTtEP
-	2APSFvb0AwZl0j9sWpbLEGo8UDy9fZuBOg9VSAO4QRiyI89Q3XTWNYuM2dherwUGZuPyR7ttYY2
-	x9FoNUYerOlbx1qzm49PF7YKCfekE2chQPmYxG0Rc+LjIfJBfwJksF0+GACu5EvaDx/XSg+F6CT
-	LeSDnVodrLbbghSAqQdiH4SqSnMlE4ig2cvyVDcn3nmlgHC1EFnbYiDdjYp6G6ajMcpylvHJwq1
-	XW94+juOE3ptg4wsWTl+dCyf93gJeT27Ey6jaDuc+nEXoM9fYcwPhWClN3O/hCjLg7OFgXL10+7
-	G9K9DukLa9mGKAy5x28fBDGRhvJMUk4ousyQ6oKbaQPFOhvSUMxOlUj6BK5i6XDlBMcltwO4YTX
-	qHoIGodPhcG81lMQaUsGDDZKlYCQzOJJgFowMdEFA0sUKOZD2JVvq1mPmuO/gTziiVG20h3aBg5
-	UzzaTHdoY67ubS49Q0s626bimC+D/tg==
-X-Received: by 2002:a17:90a:e18e:b0:3ac:7556:8eda with SMTP id 98e67ed59e1d1-3b96fe6fcc7mr1677451a91.26.1797527106549;
-        Thu, 17 Dec 2026 09:05:06 -0800 (PST)
-Received: from patch.eml (n058152022226.netvigator.com. [58.152.22.226])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f01bef44e6sm7131046b3a.9.2026.12.17.09.05.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:05:06 -0800 (PST)
-Date: Thu, 17 Dec 2026 09:05:06 -0800 (PST)
-X-Google-Original-Date: Mon, 5 Oct 2026 11:48:11 +0800
-From: Yuqi Xu <xuyuqiabc@gmail.com>
-To: netdev@vger.kernel.org,
-    oe-linux-nfc@lists.linux.dev
-Cc: David Heidelberg <david@ixit.cz>,
-    Mark Greer <mgreer@animalcreek.com>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>,
-    Willem de Bruijn <willemb@google.com>,
-    Simon Horman <horms@kernel.org>,
-    linux-wireless@vger.kernel.org,
-    stable@vger.kernel.org,
-    Vega <vega@nebusec.ai>,
-    Ren Wei <weir@nebusec.ai>,
-    xuyq21@lenovo.com
-Message-ID: <a2dd16a8b8bcf0d4890d87b80334bdaa865181a6.1797522582.git.xuyuqiabc@gmail.com>
-In-Reply-To: <cover.1797522582.git.xuyuqiabc@gmail.com>
-References: <cover.1797522582.git.xuyuqiabc@gmail.com>
-Subject: [PATCH net v7 1/1] nfc: digital: fix use-after-free in unregister
+	by smtp.kernel.org (Postfix) with ESMTPS id CCDC41F000DA;
+	Thu, 17 Dec 2026 17:47:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797529656;
+	bh=9ixO0PgBDu05ycKIOTu6nDZaf3sLpCYglWDvYf2NkJg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=eOeKXIxBy3DhQ+fq5RyDwPRy8OLkVAiJk+bYv0CaDKH3emS6VgGotk95q5KBGFrbk
+	 8Kh4vC7jSNI/22rRVRWjO0vTscv2uN6Ue+EUiRTElUspMF+Z9gL0I1hWaSm7her8lo
+	 JDtInkIOZijmA8IeJBCACEy7ILIMJ6Aaa/4C8L1L4iyt7mXIzK5pRwmrP9N2qvsKbt
+	 ml1QwMdgTwrjBRa+8liJM3+SVVHlnPXcywGX1TNL9wbojmd4StFGn2wu1Fl4eNOf8Z
+	 1oC2Pqa4KI3q0eGJ5BBcmUyvCZ80BMXQoFv09BjHy7h5R47rQOS0NxWYCBcnTMw/nz
+	 TQ0syimEXLlkA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5C84B4119A;
+	Thu, 17 Dec 2026 17:47:35 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 11:47:36 -0600
+Subject: [PATCH RFC ath-next v2 3/3] wifi: ath12k: do not register a band
+ without a usable channel
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -112,484 +83,135 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-ath12k-of-freq-limit-v2-3-8aedc1cd6c90@gmail.com>
+References: <20261217-b4-ath12k-of-freq-limit-v2-0-8aedc1cd6c90@gmail.com>
+In-Reply-To: <20261217-b4-ath12k-of-freq-limit-v2-0-8aedc1cd6c90@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ devicetree@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797529653; l=4278;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=3nPCj8lk6bEdYXBXfU32ObcJLLq3Rxh4iL0ONvY6RG0=;
+ b=6i4IF/1AH7d65L/sGYddjuIzVt3LSr9j3vNNPXh1HzhohgBxnGkVl2ZLDU1GivBXKsnCGUW7+
+ A1oobdt1JR5BE4556hrhZJ+IyvrJK12jeIDd2NwRodj4fBCJmg2ilRs
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-nfc_digital_unregister_device() cancels its own workqueue items and
-then frees every queued digital_cmd. A command already submitted to
-the driver remains the argument of the async completion.
-digital_send_cmd_complete() can still assign cmd->resp after that
-object has been freed, which is a use-after-free.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Abort or quiesce the in-flight driver command before reclaiming the
-queue, and drain the completion work the driver may schedule from it. Once
-the nfc device is shutting down, do not queue or submit another
-command: finishing the aborted one would otherwise hand the next
-queued command to the driver while it is being freed.
+A band can have every channel disabled when the wiphy is registered:
+with the previous patch, when the ieee80211-freq-limit of the device
+excludes the band. Channels that are disabled at registration keep
+IEEE80211_CHAN_DISABLED in orig_flags, so no regulatory update brings
+them back, but the band is still announced, and user space works with
+it. On an IPQ5332 access point, OpenWrt's first-boot setup takes the
+highest band a radio lists, and it configured the card that the DT
+limits to 2.4 GHz for 6 GHz.
 
-Cancelling cmd_complete_work does not run it, so a response the driver
-already reported can be left without a consumer. Free cmd->resp in the
-cleanup loop, and free cmd->req for a command that is still queued and
-was never handed to the driver, which is the only case where the stack
-still owns it.
+Leave such a band out of the wiphy, as mt76 does in
+mt76_check_sband(). The channel array stays in ar->mac.sbands, which
+is where it is freed from. The readers of wiphy->bands[] in ath12k
+either check for NULL (the survey dump, freq_to_idx(), the scan
+channel list, the RX status paths) or take the band from the channel
+of a vif, which cannot be in a band that is not registered.
 
-Port100 and nfcsim invoke the digital completion from a private work
-item, so flush that work before abort returns. trf7970a completes from
-a delayed timeout work and from its IRQ thread. Suppress the timeout
-before invoking the callback, so a timeout handler that is already
-running cannot complete the same command again. The
-ignore_timeout store in trf7970a_send_upstream() is what protects the
-abort path; trf7970a_shutdown() sets the flag itself. It also completes
-a command that abort_cmd() left pending, including one abandoned in
-RF_OFF/PWR_OFF after abort plus dev_down, and clears cb_arg after each
-completion. That keeps the digital queue from staying blocked across
-suspend and stops remove from leaking the command's skbs. Clear the
-driver's command state when send_cmd() or tg_listen() submission fails,
-free the rx_skb allocated by that failed submission, so a stale
-cb_arg cannot be mistaken for an in-flight command at shutdown, and
-return from the success path instead of falling into that cleanup.
-RF_OFF/PWR_OFF do not take an extra runtime-PM put. Cancel the timeout
-work synchronously after shutdown and before unregister, so a running
-handler is drained while the command and device are still alive.
-trf7970a_issue_eof() must return after completing the command on an
-error: otherwise it issues the next command, re-arms the timeout, and
-can complete the same digital_cmd twice. trf7970a_shutdown() must also
-set ignore_timeout unconditionally, including when it is called in
-RF_OFF or PWR_OFF: a timeout handler that is already running would
-otherwise move the state back to IDLE and let a new command arm the
-timeout again after remove has synchronized it. st95hf's IRQ thread can
-observe that remove already ran and must not call back into the freed
-command.
+A wiphy needs a band, though. A device whose firmware has no MLO
+registers a wiphy per pdev, and the property can leave one pdev no
+channel at all, as a dual-MAC QCN9274 limited to 5 GHz does with its
+6 GHz pdev. wiphy_register() refuses a wiphy without a band, and
+ath12k_mac_register() then unregisters the other wiphys of the group.
+So when no band of a wiphy has a usable channel, keep its bands and
+warn. The radio registers and does nothing, as such a radio does on
+the drivers that call wiphy_read_of_freq_limits().
 
-An MD listen is completed by the cb_arg handling in shutdown(), which
-then switches the RF off before power_down(); otherwise power_down()
-sees a state other than RF_OFF and returns -EBUSY.  No MD special case
-is added to abort_cmd(): remove() calls shutdown() before unregister, so
-abort_cmd() only sees PWR_OFF there, and the LISTENING branch only drops
-the redundant cancel_delayed_work()/ignore_timeout store.  A stop-poll
-during an MD listen still waits for the command timeout.  Suspend
-behavior changes because shutdown() now completes the listen instead of
-leaving the chip powered.
+This is done before the driver decides on SINGLE_SCAN_ON_ALL_BANDS, so
+a single radio whose firmware announces three bands and whose DT
+leaves it one no longer sets that flag.
 
-shutting_down is read under cmd_lock but written under the device lock,
-so mark the accesses with READ_ONCE() and WRITE_ONCE(). Document that
-abort_cmd() must leave no completion callback running after the command
-is freed, either in abort_cmd() itself or through the driver's removal
-serialization.
+Tested on that access point with the previous patch. Its dual-MAC
+card, limited to <5170000 5835000>, registers one wiphy with band 2
+only, and its 6 GHz radio reports no frequency range. With MLO turned
+off by a module parameter added for the test only, the card registers
+two wiphys: the 6 GHz one keeps its band with every channel disabled,
+and the driver warns once. With v1 of this patch, wiphy_register()
+warned and returned -EINVAL there, and both wiphys of the card were
+gone. The card limited to 2.4 GHz lists band 1 only.
 
-Fixes: 59ee2361c924 ("NFC Digital: Implement driver commands mechanism")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Yuqi Xu <xuyuqiabc@gmail.com>
-Reviewed-by: Ren Wei <weir@nebusec.ai>
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/nfc/nfcsim.c      |   8 ++-
- drivers/nfc/port100.c     |   7 +++
- drivers/nfc/st95hf/core.c |  13 +++--
- drivers/nfc/trf7970a.c    | 104 +++++++++++++++++++++++++++++++-------
- include/net/nfc/digital.h |  10 +++-
- net/nfc/core.c            |   4 +-
- net/nfc/digital_core.c    |  34 ++++++++++++-
- 7 files changed, 153 insertions(+), 27 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 36 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/drivers/nfc/nfcsim.c b/drivers/nfc/nfcsim.c
-index f8e5c4da3b13d..52d1fbf8e5325 100644
---- a/drivers/nfc/nfcsim.c
-+++ b/drivers/nfc/nfcsim.c
-@@ -239,9 +239,15 @@ static int nfcsim_send(struct nfc_digital_dev *ddev, struct sk_buff *skb,
- 
- static void nfcsim_abort_cmd(struct nfc_digital_dev *ddev)
- {
--	const struct nfcsim *dev = nfc_digital_get_drvdata(ddev);
-+	struct nfcsim *dev = nfc_digital_get_drvdata(ddev);
- 
- 	nfcsim_link_recv_cancel(dev->link_in);
-+	/*
-+	 * recv_work blocks in the link wait and then calls the digital
-+	 * completion. Wake it and wait so the callback cannot run after
-+	 * abort_cmd() returns.
-+	 */
-+	flush_work(&dev->recv_work);
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 0f187d586fae3..9a7d470bbf3d5 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -15183,6 +15183,40 @@ static int ath12k_mac_setup_register(struct ath12k *ar,
+ 	return 0;
  }
  
- static int nfcsim_switch_rf(struct nfc_digital_dev *ddev, bool on)
-diff --git a/drivers/nfc/port100.c b/drivers/nfc/port100.c
-index d1873d7af3a8e..30933a80dbb6b 100644
---- a/drivers/nfc/port100.c
-+++ b/drivers/nfc/port100.c
-@@ -968,6 +968,13 @@ static void port100_abort_cmd(struct nfc_digital_dev *ddev)
- 
- 	/* cancel the urb request */
- 	usb_kill_urb(dev->in_urb);
-+
-+	/*
-+	 * The URB completion handler only queues cmd_complete_work, which
-+	 * is what calls back into the digital stack. Run it before
-+	 * returning so that callback cannot outlive abort_cmd().
-+	 */
-+	flush_work(&dev->cmd_complete_work);
- }
- 
- static struct sk_buff *port100_alloc_skb(const struct port100 *dev, unsigned int size)
-diff --git a/drivers/nfc/st95hf/core.c b/drivers/nfc/st95hf/core.c
-index dcc9e53815cae..e9131d521d0c9 100644
---- a/drivers/nfc/st95hf/core.c
-+++ b/drivers/nfc/st95hf/core.c
-@@ -856,9 +856,16 @@ static irqreturn_t st95hf_irq_thread_handler(int irq, void  *st95hfcontext)
- 	kfree_skb(skb_resp);
- 	wtx = false;
- 	cb_arg->rats = false;
--	skb_resp = ERR_PTR(result);
--	/* call of callback with error */
--	cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg, skb_resp);
-+	/*
-+	 * remove() frees the digital command before dropping rm_lock.
-+	 * The completion argument is then gone; do not write it.
-+	 */
-+	if (!stcontext->nfcdev_free) {
-+		skb_resp = ERR_PTR(result);
-+		/* call of callback with error */
-+		cb_arg->complete_cb(stcontext->ddev, cb_arg->cb_usrarg,
-+				    skb_resp);
-+	}
- 	/* up the semaphore before returning */
- 	up(&stcontext->exchange_lock);
- 	mutex_unlock(&stcontext->rm_lock);
-diff --git a/drivers/nfc/trf7970a.c b/drivers/nfc/trf7970a.c
-index 001748d91ec1c..5d6166284aac1 100644
---- a/drivers/nfc/trf7970a.c
-+++ b/drivers/nfc/trf7970a.c
-@@ -649,9 +649,18 @@ static int trf7970a_mode_detect(struct trf7970a *trf, u8 *rf_tech)
- 
- static void trf7970a_send_upstream(struct trf7970a *trf)
- {
-+	if (!trf->cb_arg)
-+		return;
-+
- 	dev_kfree_skb_any(trf->tx_skb);
- 	trf->tx_skb = NULL;
- 
-+	/*
-+	 * A timeout handler may already be running and waiting for trf->lock.
-+	 * It must not deliver another completion after this one.
-+	 */
-+	trf->ignore_timeout = true;
-+
- 	if (trf->rx_skb && !IS_ERR(trf->rx_skb) && !trf->aborting)
- 		print_hex_dump_debug("trf7970a rx data: ", DUMP_PREFIX_NONE,
- 				     16, 1, trf->rx_skb->data, trf->rx_skb->len,
-@@ -673,10 +682,14 @@ static void trf7970a_send_upstream(struct trf7970a *trf)
- 	trf->cb(trf->ddev, trf->cb_arg, trf->rx_skb);
- 
- 	trf->rx_skb = NULL;
-+	trf->cb_arg = NULL;
- }
- 
- static void trf7970a_send_err_upstream(struct trf7970a *trf, int errno)
- {
-+	if (!trf->cb_arg)
-+		return;
-+
- 	dev_dbg(trf->dev, "Error - state: %d, errno: %d\n", trf->state, errno);
- 
- 	cancel_delayed_work(&trf->timeout_work);
-@@ -687,6 +700,16 @@ static void trf7970a_send_err_upstream(struct trf7970a *trf, int errno)
- 	trf7970a_send_upstream(trf);
- }
- 
-+static void trf7970a_clear_pending_cmd(struct trf7970a *trf)
++/* A band can be left without a usable channel, as when the device's
++ * ieee80211-freq-limit excludes it. Channels that are disabled at
++ * registration stay disabled, so do not register such a band. A wiphy
++ * needs a band, though: when the limit leaves no band of the wiphy a
++ * channel, as it can for one pdev of a device that registers a wiphy per
++ * pdev, keep them, so that this wiphy and the others of the group still
++ * register.
++ */
++static void ath12k_mac_drop_unusable_bands(struct ath12k_hw *ah)
 +{
-+	kfree_skb(trf->rx_skb);
-+	trf->rx_skb = NULL;
-+	/* tx_skb is the core-owned req; the caller frees it on error. */
-+	trf->tx_skb = NULL;
-+	trf->cb = NULL;
-+	trf->cb_arg = NULL;
++	struct wiphy *wiphy = ah->hw->wiphy;
++	enum nl80211_band band;
++	bool usable = false;
++
++	for (band = 0; band < NUM_NL80211_BANDS; band++) {
++		if (wiphy->bands[band] &&
++		    ath12k_mac_band_usable(wiphy->bands[band]))
++			usable = true;
++	}
++
++	if (!usable) {
++		ath12k_warn(ath12k_ah_to_ar(ah, 0)->ab,
++			    "no band of %s has a usable channel\n",
++			    wiphy_name(wiphy));
++		return;
++	}
++
++	for (band = 0; band < NUM_NL80211_BANDS; band++) {
++		if (wiphy->bands[band] &&
++		    !ath12k_mac_band_usable(wiphy->bands[band]))
++			wiphy->bands[band] = NULL;
++	}
 +}
 +
- static int trf7970a_transmit(struct trf7970a *trf, struct sk_buff *skb,
- 			     unsigned int len, const u8 *prefix,
- 			     unsigned int prefix_len)
-@@ -1030,12 +1053,16 @@ static void trf7970a_issue_eof(struct trf7970a *trf)
- 	dev_dbg(trf->dev, "Issuing EOF\n");
- 
- 	ret = trf7970a_cmd(trf, TRF7970A_CMD_FIFO_RESET);
--	if (ret)
-+	if (ret) {
- 		trf7970a_send_err_upstream(trf, ret);
-+		return;
-+	}
- 
- 	ret = trf7970a_cmd(trf, TRF7970A_CMD_EOF);
--	if (ret)
-+	if (ret) {
- 		trf7970a_send_err_upstream(trf, ret);
-+		return;
-+	}
- 
- 	trf->state = TRF7970A_ST_WAIT_FOR_RX_DATA;
- 
-@@ -1510,6 +1537,8 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 			     nfc_digital_cmd_complete_t cb, void *arg)
+ static int ath12k_mac_hw_register(struct ath12k_hw *ah)
  {
- 	struct trf7970a *trf = nfc_digital_get_drvdata(ddev);
-+	bool rx_allocated = false;
-+	bool cmd_started = false;
- 	u8 prefix[5];
- 	unsigned int len;
- 	int ret;
-@@ -1546,6 +1575,7 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 			ret = -ENOMEM;
- 			goto out_err;
- 		}
-+		rx_allocated = true;
+ 	struct ieee80211_hw *hw = ah->hw;
+@@ -15257,6 +15291,8 @@ static int ath12k_mac_hw_register(struct ath12k_hw *ah)
+ 		mbssid_max_interfaces += TARGET_NUM_VDEVS(ar->ab);
  	}
  
- 	if (trf->state == TRF7970A_ST_IDLE_RX_BLOCKED) {
-@@ -1568,6 +1598,7 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 	trf->cb_arg = arg;
- 	trf->timeout = timeout;
- 	trf->ignore_timeout = false;
-+	cmd_started = true;
- 
- 	len = skb->len;
- 
-@@ -1599,12 +1630,19 @@ static int trf7970a_send_cmd(struct nfc_digital_dev *ddev,
- 		goto out_err;
- 
- 	ret = trf7970a_transmit(trf, skb, len, prefix, sizeof(prefix));
--	if (ret) {
-+	if (ret)
-+		goto out_err;
++	ath12k_mac_drop_unusable_bands(ah);
 +
-+	mutex_unlock(&trf->lock);
-+	return 0;
-+
-+out_err:
-+	if (cmd_started) {
-+		trf7970a_clear_pending_cmd(trf);
-+	} else if (rx_allocated) {
- 		kfree_skb(trf->rx_skb);
- 		trf->rx_skb = NULL;
- 	}
--
--out_err:
- 	mutex_unlock(&trf->lock);
- 	return ret;
- }
-@@ -1767,6 +1805,8 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 			       bool mode_detect)
- {
- 	struct trf7970a *trf = nfc_digital_get_drvdata(ddev);
-+	bool rx_allocated = false;
-+	bool cmd_started = false;
- 	int ret;
+ 	wiphy->available_antennas_rx = antennas_rx;
+ 	wiphy->available_antennas_tx = antennas_tx;
  
- 	mutex_lock(&trf->lock);
-@@ -1793,6 +1833,7 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 		ret = -ENOMEM;
- 		goto out_err;
- 	}
-+	rx_allocated = true;
- 
- 	ret = trf7970a_write(trf, TRF7970A_RX_SPECIAL_SETTINGS,
- 			     TRF7970A_RX_SPECIAL_SETTINGS_HBT |
-@@ -1826,6 +1867,7 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 	trf->cb_arg = arg;
- 	trf->timeout = timeout;
- 	trf->ignore_timeout = false;
-+	cmd_started = true;
- 
- 	ret = trf7970a_cmd(trf, TRF7970A_CMD_ENABLE_RX);
- 	if (ret)
-@@ -1836,7 +1878,16 @@ static int _trf7970a_tg_listen(struct nfc_digital_dev *ddev, u16 timeout,
- 
- 	schedule_delayed_work(&trf->timeout_work, msecs_to_jiffies(timeout));
- 
-+	mutex_unlock(&trf->lock);
-+	return 0;
-+
- out_err:
-+	if (cmd_started) {
-+		trf7970a_clear_pending_cmd(trf);
-+	} else if (rx_allocated) {
-+		kfree_skb(trf->rx_skb);
-+		trf->rx_skb = NULL;
-+	}
- 	mutex_unlock(&trf->lock);
- 	return ret;
- }
-@@ -1903,7 +1954,6 @@ static void trf7970a_abort_cmd(struct nfc_digital_dev *ddev)
- 		trf->aborting = true;
- 		break;
- 	case TRF7970A_ST_LISTENING:
--		trf->ignore_timeout = !cancel_delayed_work(&trf->timeout_work);
- 		trf7970a_send_err_upstream(trf, -ECANCELED);
- 		dev_dbg(trf->dev, "Abort process complete\n");
- 		break;
-@@ -2011,21 +2061,30 @@ static int trf7970a_startup(struct trf7970a *trf)
- 
- static void trf7970a_shutdown(struct trf7970a *trf)
- {
--	switch (trf->state) {
--	case TRF7970A_ST_WAIT_FOR_TX_FIFO:
--	case TRF7970A_ST_WAIT_FOR_RX_DATA:
--	case TRF7970A_ST_WAIT_FOR_RX_DATA_CONT:
--	case TRF7970A_ST_WAIT_TO_ISSUE_EOF:
--	case TRF7970A_ST_LISTENING:
-+	enum trf7970a_state saved_state = trf->state;
-+
-+	/*
-+	 * A timeout handler may already be running and waiting for trf->lock.
-+	 * It must not resurrect the device after shutdown, for example by
-+	 * moving PWR_OFF back to IDLE and letting another command arm the
-+	 * timeout again.
-+	 */
-+	trf->ignore_timeout = true;
-+
-+	/*
-+	 * Complete a command that abort_cmd() left pending, including one
-+	 * abandoned in RF_OFF/PWR_OFF after abort plus dev_down.  Otherwise
-+	 * the digital queue stays blocked across suspend, and remove leaks
-+	 * the command's skbs.
-+	 */
-+	if (trf->cb_arg)
- 		trf7970a_send_err_upstream(trf, -ECANCELED);
--		fallthrough;
--	case TRF7970A_ST_IDLE:
--	case TRF7970A_ST_IDLE_RX_BLOCKED:
-+
-+	if (saved_state == TRF7970A_ST_RF_OFF ||
-+	    saved_state == TRF7970A_ST_PWR_OFF)
-+		trf->state = saved_state;
-+	else
- 		trf7970a_switch_rf_off(trf);
--		break;
--	default:
--		break;
--	}
- 
- 	pm_runtime_disable(trf->dev);
- 	pm_runtime_set_suspended(trf->dev);
-@@ -2229,6 +2288,13 @@ static void trf7970a_remove(struct spi_device *spi)
- 
- 	mutex_unlock(&trf->lock);
- 
-+	/*
-+	 * shutdown() leaves the chip powered off, so no IRQ or command path
-+	 * can arm the timeout again.  Wait for a handler that was already
-+	 * running before unregister frees the commands it may complete.
-+	 */
-+	cancel_delayed_work_sync(&trf->timeout_work);
-+
- 	nfc_digital_unregister_device(trf->ddev);
- 	nfc_digital_free_device(trf->ddev);
- 
-diff --git a/include/net/nfc/digital.h b/include/net/nfc/digital.h
-index bb3e8fdc06929..ca6b96571a514 100644
---- a/include/net/nfc/digital.h
-+++ b/include/net/nfc/digital.h
-@@ -131,7 +131,15 @@ typedef void (*nfc_digital_cmd_complete_t)(struct nfc_digital_dev *ddev,
-  * @switch_rf: Turns device radio on or off. The stack does not call explicitly
-  *	switch_rf to turn the radio on. A call to in|tg_configure_hw must turn
-  *	the device radio on.
-- * @abort_cmd: Discard the last sent command.
-+ * @abort_cmd: Discard the last sent command. When called from
-+ *	nfc_digital_unregister_device(), the command is freed after this
-+ *	returns, so the driver must ensure that no completion callback for
-+ *	that command can run afterwards. The driver may do this in
-+ *	abort_cmd() itself, or by serializing removal before calling
-+ *	nfc_digital_unregister_device() (for example, by shutting the
-+ *	device down and flushing its completion paths). Any completion
-+ *	path started before that point must have finished before the
-+ *	command is freed.
-  *
-  * Notes: Asynchronous functions have a timeout parameter. It is the driver
-  *	responsibility to call the digital stack back through the
-diff --git a/net/nfc/core.c b/net/nfc/core.c
-index f521669293f05..af2c9bd1fadb8 100644
---- a/net/nfc/core.c
-+++ b/net/nfc/core.c
-@@ -1133,7 +1133,7 @@ int nfc_register_device(struct nfc_dev *dev)
- 			dev->rfkill = NULL;
- 		}
- 	}
--	dev->shutting_down = false;
-+	WRITE_ONCE(dev->shutting_down, false);
- 	device_unlock(&dev->dev);
- 
- 	rc = nfc_genl_device_added(dev);
-@@ -1167,7 +1167,7 @@ void nfc_unregister_rfkill(struct nfc_dev *dev)
- 		rfk = dev->rfkill;
- 		dev->rfkill = NULL;
- 	}
--	dev->shutting_down = true;
-+	WRITE_ONCE(dev->shutting_down, true);
- 	device_unlock(&dev->dev);
- 
- 	if (rfk) {
-diff --git a/net/nfc/digital_core.c b/net/nfc/digital_core.c
-index 18236221d8988..619823807f878 100644
---- a/net/nfc/digital_core.c
-+++ b/net/nfc/digital_core.c
-@@ -162,7 +162,11 @@ static void digital_wq_cmd(struct work_struct *work)
- 
- 	cmd = list_first_entry_or_null(&ddev->cmd_queue, struct digital_cmd,
- 				       queue);
--	if (!cmd || cmd->pending) {
-+	/*
-+	 * Unregister has already handed an in-flight command to the driver
-+	 * and will free whatever is still queued. Do not submit another one.
-+	 */
-+	if (READ_ONCE(ddev->nfc_dev->shutting_down) || !cmd || cmd->pending) {
- 		mutex_unlock(&ddev->cmd_lock);
- 		return;
- 	}
-@@ -244,6 +248,11 @@ int digital_send_cmd(struct nfc_digital_dev *ddev, u8 cmd_type,
- 	INIT_LIST_HEAD(&cmd->queue);
- 
- 	mutex_lock(&ddev->cmd_lock);
-+	if (READ_ONCE(ddev->nfc_dev->shutting_down)) {
-+		mutex_unlock(&ddev->cmd_lock);
-+		kfree(cmd);
-+		return -ENODEV;
-+	}
- 	list_add_tail(&cmd->queue, &ddev->cmd_queue);
- 	mutex_unlock(&ddev->cmd_lock);
- 
-@@ -846,9 +855,32 @@ void nfc_digital_unregister_device(struct nfc_digital_dev *ddev)
- 	cancel_work_sync(&ddev->cmd_work);
- 	cancel_work_sync(&ddev->cmd_complete_work);
- 
-+	/*
-+	 * A command with pending set has been given to the driver as the
-+	 * completion argument, so freeing it here would let a late
-+	 * digital_send_cmd_complete() write cmd->resp into freed memory.
-+	 * abort_cmd() or the driver's removal serialization must stop that
-+	 * completion; the driver may schedule cmd_complete_work before it
-+	 * returns, so drain both works again.
-+	 */
-+	digital_abort_cmd(ddev);
-+	cancel_work_sync(&ddev->cmd_complete_work);
-+	cancel_work_sync(&ddev->cmd_work);
-+
- 	list_for_each_entry_safe(cmd, n, &ddev->cmd_queue, queue) {
- 		list_del(&cmd->queue);
- 
-+		/*
-+		 * A command that was never submitted still owns its request.
-+		 * A command whose completion work was cancelled above may
-+		 * have a response that nobody consumed.
-+		 */
-+		if (!cmd->pending)
-+			kfree_skb(cmd->req);
-+
-+		if (!IS_ERR_OR_NULL(cmd->resp))
-+			kfree_skb(cmd->resp);
-+
- 		/* Call the command callback if any and pass it a ENODEV error.
- 		 * This gives a chance to the command issuer to free any
- 		 * allocated buffer.
+
 -- 
-2.56.1
+2.43.0
+
 
