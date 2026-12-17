@@ -1,88 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797545844;
-	b=x12PQ5N/LMsM6xz24psCpkQhJx+RUeXKLvrsLopnTz2BSkuNs1M4m29SmTjWc5afowJI
-	 teNvKUCzY1p3FUn6KS3Pidwzk3hOKgF7IZxHsBPkDDR1asGIvwCp9lRLLS7RveDcsdaS1
-	 w8v9YwyoO5Et0GfWvAkHPySQGXdZa+LlYOwdhaTrjv0KBRcmmGJVrS8Pv6UDJjcVXG6x1
-	 c4i9wuwOf5yM8NUrKNYNaU5zCqS4rnC5Ht2keRlRIK9RxA7qzDY8crQbJiEF4UA4eMbeG
-	 SZ66Z1h6F9fuiv+TeA3x5jPSs5NwA2rDYxzQYGKK7oJc3kw/g0YYliGNGgAuHqZJSTg==
+	t=1797545925;
+	b=sTSW7pKtWQnjdVHndQ4iVCeGiCsDPTzbI6UA3XiWKvh2yt8yHjg+tf8HJH0jRt0GuSVe
+	 UIHFlKHP7T+Sd5bJSg3UbzPgS41ZKuc8CXjqaSFrKCr3qjuO8exGHuMq9MWZqSOrN5YcL
+	 Q0refC3mIGUPD5uUzLo5/LG1EAcAo04DIF6L9mkVPVx3za62SUMrHCIsITDq6kedZ530h
+	 ZVw5ZWrPslBduavT4o71abIUgNEZc+eRDGuf5YNZcRj/t2JLg/ZlPttZ5D+4AI7Gk8P71
+	 geI34pfJbmTSH0V1O48m2n+QqaybdV+ksPsIdzsGdJN3a4N9ZftRefQ46fGkKcDE9FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545844;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:
-	 Content-Language:Content-Type:Content-Transfer-Encoding;
-	bh=pLhrqaui50KkWdFtoshwLXd3TF25m8nTjBQZoTnVaP8=;
-	b=OOx0NE/Hie0rzYI8Pl8LV6y/2PewrFB9nkbYwdZRvaP8PAqdT2gQ9vaVNUKU4u77ew88
-	 rWWJGiIBgd13e73LlIymG2SL50TPq0+z8jyMYxg2qIwlnM4lSTCkTNBuspnmAHZ08gR/G
-	 Xrb3KU/IR0spHMapUvELFhRU1UUvbv6mIKjtVQ7WUfxyjkjDkxOb3yZrKt32FORwJu4iK
-	 wGxYj9hctnmZc74KIZwvEM9Rylg2at16vbWs8+1YsnTDRncjFgREGLxmUisqDyNj52rRv
-	 ooeJZ7I5kM7hJvi3HJ3OFKkdOlI+zIL56NQxLHG/utDs3ATobnqVnrIuiWLIoY3ZCaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545925;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=skNUS6K9wsWirGG1oSb5swo7O3ifkyXZjSIq/nOFAOA=;
+	b=yGrDezUflMzBc5SGRMsSaAQZHpQOhSfQ5WSzvUd7jEeRE73OT0rkBPCXcFf5q6sexrRG
+	 V9LQ5AgXfffUuAZJw4z5lhHUq8CZcfrf4kL330KU3blgN+V7jV/PdXnJGFDdk9bEvxxJe
+	 hPRe3FMWaFMN0ydhKTAf0c3yaFbSBO7cmh2DRpBNmi8izoOzhh0bnaLgH/Cp71mGHn6ik
+	 4HL4kQ+ICyUTY4B5iWRtvXZrj/W45+IPT6av2uXwGiXbtEXcTrK9DDqnVEOFOJJyMoMhG
+	 gQQL4yZZcnDn09U6LgkIyuFuxGad6sQhOyD3N+sXOs80zOX9uRbo1QlWahTDzN5YFzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOr8H0ze;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S5byZMGJ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bXp+bO9Y;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B33F606A323
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 22:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B33F606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FFE606A329
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 22:18:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43FFE606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YOr8H0ze
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a0d969c4so996110e87.0
-        for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 14:17:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=S5byZMGJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bXp+bO9Y
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHLown0524851
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 22:18:44 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=skNUS6K9wsWirGG1oSb5swo7
+	O3ifkyXZjSIq/nOFAOA=; b=S5byZMGJzmjjLUOF0hJTKa26F3SQyNoU433aM+AW
+	LlXjXhWCf60OMB+o1iyEkAbhkB9R6PT92DznoFXLb4ECcH3mPMHkHguDhRvGLEOX
+	WHiSrft9N1NC3PqKmrpwBj17IyccElinj7kUZqfDpruhp8gaJvkofrPO4C/zoRtW
+	RC7vVfBoLb/1eXazV2/9wIWtX16m5cu8L/pjL9mTfCAOX2fWMx8B864Ebdw/lw+H
+	5zY4CfbjN8XPiCkNhNTjS38wJQsnJnRkgdyPzzHetOUVwd+CfuLqNzUBSIJL5MAz
+	wdn6GH6wr5t1AvdyMz/fHeOfza03xy0x+lKzLdn8CDWNoQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmb0ykq2m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 22:18:44 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-95041ca2e02so29784285a.0
+        for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 14:18:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797545842; x=1798150642; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=pLhrqaui50KkWdFtoshwLXd3TF25m8nTjBQZoTnVaP8=;
-        b=YOr8H0zerz14MsN9TMVj3hJ+J7CckRo+AXluhlWWljCM2WPfG07d1mP6f1OaH6NWr1
-         0RKxcwXEzwl+wA0Z2a8j5+3IZzd0c9LfDCNnBe5VaKCoKN/Xs95WIM8UDC0lk2hHM9ye
-         +WLH28QAc4wcFh1+lcRuO5sK3ZOsrbBJioD67anCDzXbNDRWYCtdGhIumJnjvoLQXj5a
-         sAmADEj1y+cA3GGz/wYZGD8DXDVGLAp1IFINU6qmzId5rjGVwA3Kpq8HPA7hRaiysjKB
-         OEfG0UylxwtZiPqwWavAbLqUkdcd/+Og2yE91ule/qZ+4xlCxE3X2mjJ7RgvauIHFxdw
-         ZNdQ==
+        d=oss.qualcomm.com; s=google; t=1797545923; x=1798150723; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=skNUS6K9wsWirGG1oSb5swo7O3ifkyXZjSIq/nOFAOA=;
+        b=bXp+bO9YXTPjBBfydmIPu/MeA1vTt52Svjx13m5LtXr/utBCgbztplRlHKoi8D54Zx
+         1sJbdmrkOnvGJgsoCwO+apGz74No7Z9QfB1MMNwrGEsaZND2aa/Zi1TQdRzyTjXJt+vL
+         05uIQ34/YCnpUvTs54Vc0nekkGICbDV1zMwJiPSCGetkrBejREQmwUfvh2JM75p8lbah
+         eqN3Uzz/TV8CypXB9jTRoiZb+dGGfLmyTj1zt5jdhLwJUPkOghPS205/6aVCM2ESoetk
+         PHxibiEmQf4K5YxHbqQ4SDADq/+Vg0bVBZZ6RgwLymQrtKV2dXEi0sNYVzbcG2n2syDW
+         +CTA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545842; x=1798150642;
-        h=content-transfer-encoding:content-type:content-language:cc:to
-         :subject:from:user-agent:mime-version:date:message-id:x-gm-gg
+        d=1e100.net; s=20260707; t=1797545923; x=1798150723;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pLhrqaui50KkWdFtoshwLXd3TF25m8nTjBQZoTnVaP8=;
-        b=WQtuol6q5jQJKtYHKPLSXEHUjL3u9PXtrNJdeYokv3zQokFQp4oMHXirulYz9/M5W/
-         B9475Ihojs9PX6oapsvKpiAXJvIEKhc7VSLqGgrOlcnA+Vz2tolh5VTzyHSCUo+ryg9L
-         mMiep/OORuOfddufRPVtq1+Y4EJe5F3MnR8l6YfthAJEa0aGlA+8AxTXvpjjKOsKTh0y
-         b2au7WqEGFkzhrrk2UffNRvKyCb1sp0L6h53bY15dKkfXpKINXbRJKmUyi5enV4G8mwi
-         kvs98sN4JXLIO+nRQ/6KFZ8DPBR3qHTt/AdjesG9J5gdlKE7hTMNhRrQXzRWeIdZm5KC
-         Z8Uw==
-X-Forwarded-Encrypted: i=1; AL+hErGDlWUwpzzUm5QNxkLrd3DDlQtQAKzgiIA2Yk2f2rM/WZK5NRBtCguno8NPzC27b7zQq+nR7J/5StNb4xIXzQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5l48slaPk95mdZhz4ZilNP4QrOkGtzTPJQ6Al/i58N+VZIFDp
-	10rk4uKSJrNooRLvdKP697/41dBsMxnUjo+qtGZ+fX7/HlANK+0yYxyh7B2FZyuIc9Y=
-X-Gm-Gg: AZFdTZdUPFyBbeKb345xADFceEVoTZysLeW/dWR+rD+k8RlyDzWxdUCICIe8FUdbTfC
-	KFgLLbXq/BABwne4o6gDk8+LzspBrbiP1tkDRUwZ9gTUSFEYcGjSIpmGzwOoNpI0KADM9C5ZPdo
-	Yj30bbJEkwuUcrgoIdFG6OqQx8KQLz+1SxYKxkaXyHAXYJzaCIqrIMwc5FjnOvTxXfOr08kkbir
-	q1D2lsjCKKSB63FKUSd1qhz0WiAdl3ZvsR6LUnGY4mXw1YQD9raP5OZA2JNOhhH7seQrtyXCwd5
-	WggCb/wVQ3TB9hQFbUSpIhZSwuhXhWi+5AH5Tz4z6iFcTFiJCeD++PuCvoWMpGsZwdEdOWSc1nt
-	+5m00F0bpW1CChyE2rdCTOnsurb8DmJR4YUL2sfc+IzIEXpdO+j83/yR61CMY1duKAhm0Ij8EMM
-	OCTrJJc9Fs9PDiYEVOxxClrCz0uM+QX9yrBNEs3NKjPuDRARveXYONDmzZzNfdBFfLACRG43iIc
-	i3aAOtFqzEzxrqghSRSSoJhL6JcZQ+0eTvnkE5vKcxVRjJpshi9z2W+Oj5yY3RStmcy3m0LdKWC
-	N3iOmOrhgpb1nHw0IKBiqqepq2Ov2HZBdV63a07ItEZ+eS+7sDRlzUba90XNpuaYqyc2mjoUAQr
-	dFnVMctzwUxvF/bFvS5WecLRiKi1RQqm8ohLDSvW+q03IkiXEgtDTtOskatGbTti5MyKp5FIzDI
-	EhbMz3HcQcIqjqP9cQW7J5Tak=
-X-Received: by 2002:a05:6512:a88:b0:5c5:9b4:b485 with SMTP id 2adb3069b0e04-5c55ac75919mr881536e87.1.1797545842248;
-        Thu, 17 Dec 2026 14:17:22 -0800 (PST)
-Received: from ?IPV6:2001:9b1:4012:dd00:7078:c9a5:6da6:c135? ([2001:9b1:4012:dd00:7078:c9a5:6da6:c135])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c56af7c7b2sm107695e87.12.2026.12.17.14.17.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:17:21 -0800 (PST)
-Message-ID: <38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com>
-Date: Thu, 17 Dec 2026 23:17:20 +0100
+        bh=skNUS6K9wsWirGG1oSb5swo7O3ifkyXZjSIq/nOFAOA=;
+        b=D9MQo/4+s1wydNXGHLv9n464D2Y25elgeAQy78gryasunnLQpcgc/XMnrzoJXe1N+9
+         V6LbJhABpJYahc1cPsDVEFHII55j4NbjHc54JxUb/GE4E4HDmhQhruB8wOX3h8d/vuNn
+         /h4bKt3nhUHkSRXRv+6TwPDCGfSVOAL/uUmh3L/3son7Ra2rrdTwtoyaZDkVh41q6SwX
+         J0regHs4REk7kAVluMOaIRiDUdVoYwwebG5Qk2lBG4PqWLMBYv4LWBPu1e6dWDTbQ+Cx
+         r7g9E65Ozy3AdUGt/iCKk0D7yxE1/MLtIspCHGHvdjsyGjW+W7ZZCkAwEibloADNwLIt
+         R1bA==
+X-Forwarded-Encrypted: i=1; AL+hErGpxUw5d5wN5Hd9eh3Fb+thHr8hHbwZj0tS7blxzUmZWuE3aXEeY7G/4nroN3royGDs84EYOP1SRgw3bgZbFg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQ1UOq7Ne3Bpi/ixYJ1FCK3VLBxnAdL0MseZO2urChv0FuZjij
+	NIw651uVFfVKL2sAtQRgKMdpKPfBclaPzdcfzMRj0+KixRD3NQW0DCEwWxqSL6gf+jl19dEnQjg
+	/CYR/Ktsky5wr+GDZ8zE440xJzSKg1/Da46Zqihe8FcG1eBvzchGS4Ta5D75xiQ8lHeZSyw==
+X-Gm-Gg: AZFdTZftONJRW6JCn0PQ0twlcWePBWCuWeE4yJvtGCMmzJSvb396wrXo+TsQznd5nJG
+	WXGUDznRXsMmo5lM2UUjyklljkDrAlRjDQ/96emLR6V41OxLY97HOuwPH39UoxgSH/nDSA1bv1G
+	tb3z5eiG//F48FobX+jXyN2J4UPl8IWhXAjYtRYNoluc7sYSsexku0qIE5HgFE9mrYVRjl38jXV
+	+NMMsTCfXLq400gcGN86+pj+E3ErJLNXVKlzReqZBl2uETBhJFs+487ii813ip7mq9kNeDuLEFm
+	DnuSly3X8Itv4aDnNq5ZswkO2hZkHG9B1Z2hWIYzXCXkcFJxSDQMq+hSTe/tthxUYGqV5md5VX4
+	SnXSlWxO20RtQGnPH/ZGBEvqm8ASyIKRbimdpN93BkLisUgQGZq5DJ4BxqLcZ6hlAwXj5C10CYy
+	yGXD1mhcxkWFqAXkYVgL97194tMW5nhFAfVvml9x+hmTXwURQYtZkxRZjlZJEDCPJhCzNnkdnU
+X-Received: by 2002:a05:620a:44d1:b0:949:5872:be1b with SMTP id af79cd13be357-94f126ca7a7mr588956085a.39.1797545923229;
+        Thu, 17 Dec 2026 14:18:43 -0800 (PST)
+X-Received: by 2002:a05:620a:44d1:b0:949:5872:be1b with SMTP id af79cd13be357-94f126ca7a7mr588950385a.39.1797545922700;
+        Thu, 17 Dec 2026 14:18:42 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ba249cbad8sm14868431fa.3.2026.12.17.14.18.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 14:18:40 -0800 (PST)
+Date: Fri, 18 Dec 2026 00:18:37 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: "Korenblit, Miriam Rachel" <miriam.rachel.korenblit@intel.com>
+Cc: Josh Boyer <jwboyer@kernel.org>,
+        "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
+        "Grumbach, Emmanuel" <emmanuel.grumbach@intel.com>,
+        "Dreyfuss, Haim" <haim.dreyfuss@intel.com>,
+        "Damary, Guy" <guy.damary@intel.com>,
+        "kyle@infradead.org" <kyle@infradead.org>,
+        "Hutchings, Ben" <ben@decadent.org.uk>,
+        Linux Wireless <linux-wireless@vger.kernel.org>
+Subject: Re: iwlwifi firmware update 2026-12-17
+Message-ID: <qqq2xwr225d2bclitkcgoch7qfei37dhr5uairw4qtehncf5s7@l4o674aiahdl>
+References: <DS4PR11MB675443590D4CC845A7A04C3851A35D2@DS4PR11MB675443.namprd11.prod.outlook.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,102 +125,66 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: =?UTF-8?Q?Fredrik_S=C3=B6derstr=C3=B6m?= <tirithen@gmail.com>
-Subject: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
- RTL8852AE
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Po-Hao Huang <phhuang@realtek.com>, Zong-Zhe Yang
- <kevin_yang@realtek.com>, linux-wireless@vger.kernel.org,
- regressions@lists.linux.dev
-Content-Language: en-US
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DS4PR11MB675443590D4CC845A7A04C3851A35D2@DS4PR11MB675443.namprd11.prod.outlook.com>
+X-Authority-Analysis: v=2.4 cv=GdqCDgXL c=1 sm=1 tr=0 ts=6b245fc4 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=p0WdMEafAAAA:8 a=BgUj3acxQKnyfEhIQmMA:9 a=CjuIK1q_8ugA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX4vOUfSGSTWUA
+ ktBBkRZnA8iaLME7i8cGEjhdX25AaGN39uwpzSOuRgo+sJZTm2M5vOLXI2CHLuKhS1qmJ8RTvXy
+ r360G9sAB+pMEZfGtFdGmq4/LGJWGtg=
+X-Proofpoint-ORIG-GUID: 16lumgLlzXtFVDwPxYAev5R5BsRTtuAb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA4OCBTYWx0ZWRfX/5NU9QQAEscd
+ OoADQROx8sGvQR0MCnbXitzAjTkZcFfcyPe0YCpPr2idExAf9UkoSsFnvmrlXP7qhcNMV4VZjkV
+ gM/J/vmfcg/OZqAwn1f7pdgSZkSdS5hCiVukhOHGFsRGt3tJo8hBg1PQUG+hRWOX9Dj14WoZUSN
+ J9uCZ8DYvt9aX1YP6Y0++W0pMq6mZefCM2GsXZxdNe2mjkU7/kQehf4gLB0JUZDl5tMCzrqA7Ry
+ zwqM3M7ajp64kc1UlNuCC5WV4/8Z24TSPMT01VSaGCbvi09RhAtMVCE4lMJJq+95JCoSe+MIprN
+ YiCNAVJ3QhrKZQbbGBEPwBr/ed9jwVn0qI8q1jvQiUKP0twSNt2kzzIKpeZ75bojDP9BSWE88b/
+ x70ZxyJhTAT1CDt0KFDg5HR8RFVGqnM4QfuI+GGELJM8dKDKo4etIxHiz6jC9QrxSF1Bw85VCqi
+ FO00AOHaNZEddbR16QQ==
+X-Proofpoint-GUID: 16lumgLlzXtFVDwPxYAev5R5BsRTtuAb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_06,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 adultscore=0
+ bulkscore=0 clxscore=1015 lowpriorityscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170088
 
-Hi Ping-Ke, Po-Hao, and Zong-Zhe,
+On Thu, Dec 17, 2026 at 04:34:14PM +0000, Korenblit, Miriam Rachel wrote:
+> The following changes since commit 1dbd188c9fe73f17fb5666b0bcdfddd41379686d:
+> 
+>   Merge branch 'amlogic-s4-vdec' into 'main' (2026-12-17 02:32:17 +0000)
+> 
+> are available in the Git repository at:
+> 
+>   http://git.kernel.org/pub/scm/linux/kernel/git/iwlwifi/linux-firmware.git tags/iwlwifi-fw-2026-12-17
+> 
+> for you to fetch changes up to 5f8f071911125b5c99d2d55bafbaa5e35a46b754:
+> 
+>   iwlwifi: add Bz/Sc FW for core24.100-32 release (2026-12-17 18:28:09 +0200)
+> 
+> ----------------------------------------------------------------
+> iwlwifi-firmware: Release core 24.100
+> 
+> Relase core24.100 and update some of the 24.90 images
+> 
+> ----------------------------------------------------------------
+> Miri Korenblit (4):
+>       iwlwifi: add Bz/Sc FW for core24.90-45713 release
+>       iwlwifi: update ty/So/Ma firmwares for core24.100-32 release
+>       iwlwifi: Add Hr/Gf firmware for core24.100-32 release
+>       iwlwifi: add Bz/Sc FW for core24.100-32 release
 
-Wi-Fi on my Lenovo Yoga Slim 7 Carbon 14ACN6 (82L0, Realtek RTL8852AE)
-works fine on Arch Linux v7.3.8 (7.3.8-arch1-1), but regressed on
-untouched vanilla v7.4-rc7 (not tainted) using the same firmware and
-userspace. Besides a separate 5 GHz scan frequency bug [1], I tracked
-this second regression via git log and confirmed by reverting commit
-69628cef92cf ("wifi: rtw89: add p2p device declaration").
+Thanks, merged and pushed out:
 
-In short, wpa_supplicant now creates a P2P-device interface sharing the
-same MAC address as wlp2s0. Under NetworkManager, P2P-device takes
-ADDR_CAM slot 0 ahead of wlp2s0 in slot 1 on connect, and this ordering
-persists across wpa_supplicant restarts or wlp2s0 down/up. Incoming
-unicast frames match the P2P-device entry first: since it has no
-encryption keys, hardware decryption is bypassed (falling back to
-software decryption on the CPU), and RX rate reporting for wlp2s0 stays
-at 0.
+https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1471
 
-Environment:
-- Card: RTL8852AE [10ec:8852] (CV: 1, RFE: 1), fw 0.13.36.2
-  (linux-firmware-realtek 20261124-1, identical on v7.3.8 and v7.4-rc7)
-- Userspace: Arch Linux x86_64, wpa_supplicant 2.12,
-  NetworkManager 1.58.1
-- Network: 5 GHz WPA3 (80 MHz, ch 52)
-
-Observed on vanilla v7.4-rc7 (reproduces automatically on connect under
-NetworkManager):
-- iw dev (excerpted, MAC masked identically on both interfaces):
-    Unnamed/non-netdev interface
-            wdev 0x900000002
-            addr xx:xx:xx:xx:xx:ff
-            type P2P-device
-    Interface wlp2s0
-            wdev 0x900000001
-            addr xx:xx:xx:xx:xx:ff
-            type managed
-- /sys/kernel/debug/ieee80211/phy*/rtw89/stations (excerpted, verbatim
-  fields, MAC masked):
-    VIF xx:xx:xx:xx:xx:ff
-        [0] xx:xx:xx:xx:xx:ff
-            bssid_cam_idx=1
-            addr_cam_idx=1
-            sec_cam_bitmap=25 00 00 00 00 00 00 00
-    VIF xx:xx:xx:xx:xx:ff
-        [1] xx:xx:xx:xx:xx:ff
-            bssid_cam_idx=0
-            addr_cam_idx=0
-            sec_cam_bitmap=00 00 00 00 00 00 00 00
-- ftrace during a 25-ping test: 31/40 calls to
-  ieee80211_crypto_ccmp_decrypt invoked software aead_decrypt.
-- rtw89/phy_info: RX rate [0, 0]: Legacy 0 BW:20 (hw_rate=0x0)
-- rtw89/btc_info: [port_0] rx[rate:0/busy_level:0/drop:0]
-
-Deleting P2P-device live on vanilla v7.4-rc7 ("iw wdev 0x900000002
-del", without reconnecting) immediately fixes all three metrics
-(software decryption fallback, phy_info, and btc_info), even with wlp2s0
-staying in addr_cam_idx=1:
-- ftrace during a 25-ping test: 0/27 calls to
-  ieee80211_crypto_ccmp_decrypt invoked software aead_decrypt.
-- rtw89/phy_info: RX rate [0, 0]: HE 1SS MCS-11 GI:0.8 BW:80
-  (hw_rate=0x18b)
-- rtw89/btc_info: [port_0] rx[rate:395/busy_level:0/drop:0]
-
-Reverting 69628cef92cf also resolves the issue. As a diagnostic test
-(not proposed as a fix), keeping P2P-device enabled on the same MAC and
-allocating NL80211_IFTYPE_P2P_DEVICE from the end of ADDR_CAM so wlp2s0
-precedes P2P-device (slot 0 vs slot 127 on RTL8852AE) also restored
-hardware decryption and RX rates across wpa_supplicant restarts,
-disconnect/idle, and a ~2-hour suspend.
-
-Note on [1]: Bug [1] only drops frames during scans, so the untouched
-vanilla v7.4-rc7 reproducer and "iw wdev del" A/B test above were run
-with zero patches. The revert and slot-127 tests were run alongside a
-fix for [1] so multi-hour and scan testing could run cleanly.
-
-I only have RTL8852AE hardware and did not test Wi-Fi Direct peer
-traffic or Wi-Fi 7 MLO. Happy to test any patch or suggestion on this
-laptop.
-
-/ Fredrik
-
-[1] https://lore.kernel.org/linux-wireless/06dc9634-b170-4355-a1ac-dd1ddf711fec@gmail.com/
-
-AI disclosure: An AI assistant (Antigravity/Gemini) helped analyze logs
-and draft this report. I ran all builds and hardware tests myself.
-
-#regzbot introduced: 69628cef92cf
+-- 
+With best wishes
+Dmitry
