@@ -1,62 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515816;
-	b=fymm4Nd6E1S3IxkRS3G9pNPZKZSKQEJkWi7YqLRt6IvCPaJHEKObr4qWsiOz2cmxBcb0
-	 fC4raCCWUXxixKkD2AumzUphqvFfNqWGXOn979RcY7lZ2+czII3D/o0NJzab3UAxUfLVq
-	 WUkJr6dUkdEoTU2wPIFWnVNhD9L8j3FFWiZzwrbrqtqpljMwNVFdDlhQUK23AX4RtbW7y
-	 11Vh5lt/G5Pt68vv1ZLWrr24eNs3rzM/fRmMGDVO4Xvz+9Ti8BGkAPfN4CF7RPBjQKmVd
-	 ONDDFgy4BxDTkdFwB+y+fedCY3Xj72KZDqbLJiCBMdSjE2X9tdWnWOtHxIhQStyH+vQ==
+	t=1797517809;
+	b=cWqO+PMNyEC+ucqj2vI5sdhh+awA7/gZSErzJsA6PicWAGBAaAfDXvlmPmbOxWkHi7Fu
+	 t7cP/QuWcnfLi/HESFY6VQPy06B6DWnGac7wmq7wITUCYtLtQkM4PFu54I+XU3A82LJLG
+	 kzx4Y6X0iHVS+jcdQQRT4LeimS5RXuTX8AhFQjmEcG1ZlJtseOpRNPoHu5Hs3e5yW3bVd
+	 ctBv15CWWCeh6ypy488ieJlW/O5KoIBGXA+/kotuAl+pa9whMWa2UZiN24mnV+GMDnkAs
+	 KqBkYyE3Fi1/fzb+nBrRqrMZxMHa+KuXBlTr3kAtSBdKpu4mQh1fZxV8UdMi54HklxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515816;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lJ8cT0HReNIG0oPDY1ZQLq/2LtoXnLtDQS+ISXKL5W4=;
-	b=j9fvX5qJCX7R1Cvxxzb5ZHow+wfEuMpBXFBo0Q+kUec35KcT0tXQPhyuv6kdjaL+l7J+
-	 kzROX/Nodzt3RvZFtVGNtfAg7m+5EP+y0htH2pNJR1b9mEMToRoOUtiDFENMXmbdfL1zQ
-	 BNHv50kADxI2c1OMVDt7K+UOAToolFuJ9aav8cIfsa9wVF8hEScQwkRZ+qstTZLByCq6x
-	 97/SIpU0jrA/eowGMU+tduQUkNERAMzb25byaeiAxgQcF5dsZ4iu88jb5oyIzQO4ARPXz
-	 l76zXF0XK6Wk/+ssDjIWJHAaCTEJQYcYjY45V1jvuxbnZVsDT8oXm9FBKd56k6CrIkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517809;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xL/WJ8Cn0rrNIc24oTwtcYXD306OxR5sHEy9uiUP0Wg=;
+	b=2TYoTwWT+T1BDu/v8xoJGWxvbeQPjscnkMcg+W1qzUNx6MECENJUsOs/8gy19cClq/uj
+	 IAf5ebH6YH2XvWarJW9tgqsHLsCKaFBm1jBEHVP9M9W/ER+1ifn7CZwQ0NPF9cS2afWrN
+	 M6gmLl6xiLh1wHWF6gsQXEdQW1mzefQZiO7R5lvP8JZ/GsZKYh6eHfHGjjLRINt3wRowU
+	 Y/Yl//CF669Bh/r/GQablixZtQjJYbeZRx6tst//kuUqJXEB/d7hFfMoy7J7Uo2kQY++c
+	 fZWoPp7p4UxYK+yB+gIt66aBtBH84Z1KOB7ryd5yGfZkoz6aXM6R6c4CIktiFeyX/NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wVSWSJlP;
-	arc=none smtp.remote-ip=91.218.175.70
-Received: from mta0.migadu.com (out-70.mta0.migadu.com [91.218.175.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CdVin/NR";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD27606A31D
-	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 13:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CD27606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5078C606A338;
+	Thu, 17 Dec 2026 14:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wVSWSJlP
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SSfz6A0rXRRoHjtZDoj0GuwLARu3C6aut692hsY8SiI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797515813; v=1; x=1798120613;
- b=wVSWSJlPHTgwwIB+c3f++opOa7UM+HYjOQOZsazFBPva5JaNu8HAlfi9IzjshdRb3s6tiff4
- 2EcWVSdMoTADh3+EfZdibxNrh+C0lYlN1HOUdDMwXHe8eFAkrf1uYFgzgpnwfZ68yhyqi82Qx9f
- mZcfRDRBF0/5GxAax2baUO1Y=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f6b1602ffe204079;
-	Thu, 17 Dec 2026 13:56:52 +0000
-X-Mizu-Trace-ID: f6b1602ffe204079
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Mayank Raut <msingh2127@gmail.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org
-Subject: Re: [PATCH] wifi: rtw88: listen to every beacon in LPS without firmware beacon filter
-Date: Thu, 17 Dec 2026 14:56:48 +0100
-Message-ID: <20261217135648.27546-1-luka.gejak@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216-rtw88-lps-beacons-v1-1-ccdc9afee64f@gmail.com>
-References: <20261216-rtw88-lps-beacons-v1-1-ccdc9afee64f@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CdVin/NR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B9D1F0156B;
+	Thu, 17 Dec 2026 14:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797517808;
+	bh=xL/WJ8Cn0rrNIc24oTwtcYXD306OxR5sHEy9uiUP0Wg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CdVin/NRWAX1Fut/OwJtdKHy3hVUK3P+RTMeD03w/pNO/EEthBiw2B67RwWHordyE
+	 BHUI023wZjtOduAx3TKx6o7mLKSp/eU3EcH08acYp6R7rTCjGbm9GEZhYGjk6KG5EF
+	 z3BPwJ6djekI6MD9xmdrzC69LVgVmuJPhTfPWvds=
+Date: Thu, 17 Dec 2026 15:13:24 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <2026121707-cotton-shopping-d28e@gregkh>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <2026121705-math-reptilian-ef20@gregkh>
+ <20261217114236.GR32164@unreal>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,39 +81,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217114236.GR32164@unreal>
 
-Hi Mayank,
+On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
+> On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
+> > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> > > From: Leon Romanovsky <leonro@nvidia.com>
+> > > 
+> > > Manual attachment can race normal probing and removal, releasing another
+> > > probe's resources. Callers cannot always acquire the device mutex under
+> > > subsystem locks.
+> > > 
+> > > Add device_driver_attach_unrestricted() with a binding mutex shared by
+> > > attachment, removal and deletion. Trylock it to reject competing
+> > > transactions. Supplier-status reads must avoid sysfs lock inversion and
+> > > private-state access after registration failure.
+> > > 
+> > > This compatibility API must not be used in any new code: it prevents use
+> > > of the device trust authorization infrastructure. New code must use
+> > > device_driver_attach().
+> > 
+> > I'm loath to add a compat function that will end up being used in
+> > places, as we will get new users and we should not have multiple ways of
+> > doing the same thing.  Why not just move all existing users of this to
+> > device_driver_attach() instead, preventing the need for this at all?
+> 
+> I tried that approach, moving to a generic, common interface, in v1, but
+> the maintainers responsible for the code objected.
+> 
+> My proposal to change the input:serio code:
+> https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
+> And the response:
+> https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
+> 
+> My proposal to change the PHY code:
+> https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
+> And the response:
+> https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
+> 
+> I'm not in a position to overrule their decision, but I'm happy to proceed :).
+> If you ask me to use a single interface, device_driver_attach(), and
+> convert them, I will do so. However, I need to know that someone will merge
+> the changes.
 
-Thanks for looking into this. One comment below.
+Ok, the maintainers are right there, those are "tricky" things.
 
-On December 16, 2026 1:44:38 PM GMT+00:00, Mayank Raut
-<msingh2127@gmail.com> wrote:
+So, for your "compat" api, mark it as such, only export it under a
+namespace that is horrid (i.e.
+"DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
+or something like that, and then I'll be glad to consider it :)
 
-[ ... ]
+thanks,
 
-> diff --git a/drivers/net/wireless/realtek/rtw88/ps.c b/drivers/net/wireless/realtek/rtw88/ps.c
-> index 908d2ea35726..fe2b6cc9b8ff 100644
-> --- a/drivers/net/wireless/realtek/rtw88/ps.c
-> +++ b/drivers/net/wireless/realtek/rtw88/ps.c
-> @@ -241,7 +241,11 @@ static void rtw_enter_lps_core(struct rtw_dev *rtwdev)
->
->  	conf->state = RTW_RF_OFF;
->  	conf->awake_interval = 1;
-> -	conf->rlbm = 1;
-> +	/* Without the beacon filter of the firmware mac80211 monitors the
-> +	 * connection with the received beacons. Listen to every beacon then:
-> +	 * waking up only for DTIM beacons lets too few of them through.
-> +	 */
-> +	conf->rlbm = rtw_fw_feature_check(&rtwdev->fw, FW_FEATURE_BCN_FILTER) ? 1 : 0;
-
-As far as I can see, this also changes LPS on RTL8822BE and RTL8821CE.
-With a DTIM period above 1, it asks the radio to wake for extra beacons
-even on links where mac80211 already gets beacons often enough.
-
-Have you seen the same beacon loss on either of those devices? It would
-help to know how the patch affects the gaps between beacons during LPS
-and idle power on a link that was already stable.
-
-Best regards,
-Luka Gejak
+greg k-h
