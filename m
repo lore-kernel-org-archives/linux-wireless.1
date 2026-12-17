@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.90
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797542029;
-	b=QDPWGlkBSlheEScOaNYSpF2pGXiOad17hD6QlD2KfFkk3MAHJzsnh/RYz78o/TTnYAui
-	 wqVUbPFC2TVLILnZTUf7IcWbqkT0H/rGpeXQZp3C8nIM0FdXSJNc+SMNSrr0IKl+KfxKS
-	 /TV0oji+NJ33m0nfgLBrYiuPrTi1/0oOsThvu3wyS011CaI51XHIEsqoGGVCZwZ+8Sx3l
-	 38Fs4m9/hAMsRG0Eo1RuKZewhmqfWgMkxjJKRqtjxVe84+2Umugz3kt+gg9JaWeZcJQbo
-	 G2Zo9SCJnwWcSGwfrH0o4x6tX36NUgoRmdSXvel15v8JgYLZ1JHqHYHVMQqcirK1UFg==
+	b=RZKEMEjjGPxSGwLTxj0zB5MnAsSKEELIv/kap4GWWP0ddl14mBETBvNVf9zquqvDP8Ma
+	 qLeKqM2Uq/eaZyq9QZ4WS/VRbwIKbwcEd50ATUqMuW8roDX3bCLgBEm/EarFIzcFik48o
+	 6LLudK7/L1YPiMu7uc8qmiVgI94ie8DTIVOsBL9WspMdRgHACUXvOet0NddJhzT7SsNhs
+	 hXapOiMk4ppYaj9vxdP9x052o1RqMYKnvtSFFt88gymgu3Ov49Li70Hgvcr+XKaUcy2g0
+	 O2WqGZkM8Fzk055BInshjFBJpEvvuqcTQOG2iFh5J4Vl+O+KnyGXRBT20D2h4aM5fLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797542029;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:In-Reply-To:
 	 References:Message-ID:Date:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version;
-	bh=ChMzJJSvdH/Mx/hUKZX1LUAKTM1ClVN3n7QiL3QAOd8=;
-	b=m+w+jAxwJT90JYkoTh0v8suAhtJ0kEGK6QNKlk/At6JYdMmL3led8I+nTKP1MjUD/Xr9
-	 sgHW6OOr+fxq3aT9AAppQv4ApyLqVUH02Y82bxtuOoRV2EsF0u8xmKr/VdelCfAnDe87F
-	 oXwphkJRVkt/1OGgeAgcLPAuL3rgniDAILJbChbPzowHo+TgR9ofS+7DMDyzXA+5AIPhy
-	 b51ItP8nXBZghugxksMwaWdBoM/6SbZjamaFUigo0mKiRYwr2NFx4BD4cAMG0+sASROgF
-	 Xv4JFWFg/NsT9m8kWDCtweZGbqdL5NauYOL1RHkoCtaBczOY0xaASMnDg/EkbRuRjkA==
+	bh=tFou54GLgTYxOR8la0ET3lJFqfUG5EMERyhvxIciwKo=;
+	b=SvC/mdnK2YerJP6kcZyxf27YdCc7EiOS3EkeLtywIDBNeVKb0roErkHBDWVjX7RgsZVg
+	 V6DZ9ODRt7aI7L/d6MJSgjDFh3P4YbVCNCtn/EfSxeMpGbCxPTpJgOyVtOVZoKhTwnf+n
+	 13SzesmOGBzLg52vLb4z4R1qXioJaFHuCMPZ3FvVXn7tHpM4WMGd2WdB0e0KpgITWk01n
+	 iBAN2207NtedccDDwuWRtede2+nN57YGmPwTvmg2rRYJCiKMs8ajQpb9UA168xph8hV17
+	 mopPcQRGe7YDsQqeeWoKQuxgbItyUCsnNWuZtQKU9eydmzjJkpoYm1p7ISV1JYSbtfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nfE0pHcr;
-	arc=none smtp.remote-ip=95.215.58.86
-Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kLRV+C71;
+	arc=none smtp.remote-ip=95.215.58.90
+Received: from mta1.migadu.com (out-90.mta1.migadu.com [95.215.58.90])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 797F0606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7047606A323
 	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 21:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 797F0606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7047606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=nfE0pHcr
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kLRV+C71
 X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=MI25idBbjrsiw7RsKLhQeBhKaIDlDOGhdsXve55Z1CI=;
+DKIM-Signature: a=rsa-sha256; bh=PqnKdBMjKG03oBUdffb2ZaBwfhG5PNJ6Hdr8KnZfptQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797542026; v=1; x=1798146826;
- b=nfE0pHcrOND2Rxw7zXqE9aokXLMqJmTBrq3L1k7zcS9CLu5KVEtRWSeupTov6bLZ4EWoXXmF
- UPbkgCRDQHY4MLWkc8a8uxzIDKFNt71QmF4bBPxEVusUN+Ou0LpfJ2bKj6T4HHw4N6Nw/8jtECU
- v9flM78D+r8tqnWH9JV5gHto=
+ t=1797542027; v=1; x=1798146827;
+ b=kLRV+C71JLdx1Jx1Cf1q/xQLnBbM/KpZ2I7aB9XieIjScJwqL8f94/LYhxisOrQP1sOhGJZP
+ DNqzSzLlObYW1rdK07lPiPvP9AXEL9tKFAjiSgUbb+WPK6UBSRacmF1wbr57eTLWS7fz1pwYbL+
+ 7ZsntMoVGILrcWCtkCIAb1R0=
 X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ae49493515e849b3;
-	Thu, 17 Dec 2026 21:13:46 +0000
-X-Mizu-Trace-ID: ae49493515e849b3
+Received: by smtp.migadu.com with ESMTPS id 822b42acc46a64b8;
+	Thu, 17 Dec 2026 21:13:47 +0000
+X-Mizu-Trace-ID: 822b42acc46a64b8
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Alex Novak <neur-alx@agentmail.to>
 Cc: pkshih@realtek.com, linux-wireless@vger.kernel.org,
  rtl8821cerfe2@gmail.com, christianshewitt@gmail.com
-Subject: Re: [PATCH rtw-next v4 09/11] wifi: rtw88: add 8189e register tables
-In-Reply-To: <010001a27b7c1088-78780386-4b98-431b-8b7d-b7c963e732a4-000000@email.amazonses.com>
+Subject: Re: [PATCH rtw-next v4 10/11] wifi: rtw88: add 8189e chip core
+In-Reply-To: <010001a27b7c2616-d55f26d8-efe3-4d51-aea6-2211c273a21f-000000@email.amazonses.com>
 References: <010001a27b7b3efd-ec8d8a59-2e97-421f-818d-91cb225ccf26-000000@email.amazonses.com>
- <010001a27b7c1088-78780386-4b98-431b-8b7d-b7c963e732a4-000000@email.amazonses.com>
-Message-ID: <179754199626.144350.12053763864537735102@linux.dev>
+ <010001a27b7c2616-d55f26d8-efe3-4d51-aea6-2211c273a21f-000000@email.amazonses.com>
+Message-ID: <179754199636.144350.4295046232488831878@linux.dev>
 Date: Thu, 17 Dec 2026 22:13:16 +0100
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
@@ -71,34 +71,95 @@ MIME-Version: 1.0
 
 Hi Alex,
 
-Thanks for updating the Realtek notice. I went back to the vendor
-driver to check the source of the power tables.
+Thanks for testing the v3 fixes on the box. The IQK readback was helpful.
 
-On December 15, 2026 8:54:18 PM GMT+00:00, Alex Novak
+On December 15, 2026 8:54:23 PM GMT+00:00, Alex Novak
 <neur-alx@agentmail.to> wrote:
 
-> diff --git a/drivers/net/wireless/realtek/rtw88/rtw8189e_table.c b/drivers/net/wireless/realtek/rtw88/rtw8189e_table.c
+> diff --git a/drivers/net/wireless/realtek/rtw88/rtw8189e.c b/drivers/net/wireless/realtek/rtw88/rtw8189e.c
 
 [ ... ]
 
-> +// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
-> +/* Copyright(c) 2018-2019, 2026  Realtek Corporation
-> + * Copyright(c) 2026 Alex Novak <neur-alx@agentmail.to>
-> + *
-> + * Register tables derived from Realtek RTL8188E/RTL8189ES vendor HAL tables
-> + * (halhwimg8188e_bb.c / halhwimg8188e_rf.c) and tuned for SmartChip S9082C.
-> + */
+> +static bool rtw8189e_iqk_similarity(s32 result[][8], u8 c1, u8 c2)
+> +{
+> +	u32 i, j, diff, sim_bitmap = 0;
+> +	u8 final_candidate = 0xff;
+> +
+> +	for (i = 0; i < 4; i++) {
+> +		diff = abs(result[c1][i] - result[c2][i]);
+> +		if (diff > MAX_TOLERANCE) {
 
-The power tables match the PHYDM files in the revision linked below.
-Those files carry a 2007 to 2017 Realtek notice and specify GPL version
-2. Is there a source that grants the BSD option for these tables too?
+The cover letter shows an RX Y result of 0x3ff, which is -1 as a signed
+10 bit value. If another round comes back with 0, this sees a difference
+of 1023 and rejects a pair that differs by one.
 
-I also found the matching MAC, BB, AGC and RF sequences in
-hal8188e_s9082c_tables.c at the same revision. It would help to list
-the source files and revision in the commit message, along with the
-vendor driver version Bitterblue asked for on the RFC.
+I think this needs the same sign extension we use for the matrix.
+The RTL8723X helper already uses iqkxy_to_s32() before subtracting.
 
-https://github.com/Neur-alx/s9082c-linux-driver/tree/117ecc26c8c6b470cdeddfa9239c176dcadc83db/hal/phydm/rtl8188e
+[ ... ]
+
+> +	tx_desc->w6 = le32_encode_bits(pkt_info->ampdu_factor,
+> +				       RTW8189E_TXD_W6_MAX_AGG_NUM);
+
+What limits the aggregate to 8191 bytes when the AP advertises the
+smallest HT limit? MAX_AGG_NUM here limits the frame count. The reference
+driver also uses the peer's HT capability to clamp REG_AGGLEN_LMT after
+association. rtl8xxxu_set_ampdu_factor() does the same when starting TX
+aggregation on RTL8188EU.
+
+As far as I can see, the register keeps the value from the MAC table.
+This seems like a place to use the set_ampdu_factor callback to program
+the peer's limit.
+
+[ ... ]
+
+> +	/*
+> +	 * 8189E/S9082C delivers TX ACK status as TX_REPORT1 and 8051 rate
+> +	 * statistics as TX_REPORT2 instead of standard rtw88 C2H packets.
+> +	 */
+> +	if (rpt_sel == RTW8189E_RX_RPT_TX1 &&
+> +	    skb->len >= pkt_offset + RTW8189E_TX_RPT1_LEN) {
+> +		const u8 *rpt = skb->data + pkt_offset;
+> +
+> +		if (rpt[0] & RTW8189E_TX_RPT1_CCX_INT)
+> +			rtw_tx_report_ack(rtwdev,
+> +					  rpt[RTW8189E_TX_RPT1_SW_DEFINE_OFF],
+> +					  !!(rpt[1] & RTW8189E_TX_RPT1_PKT_OK));
+> +	}
+> +
+> +	dev_kfree_skb_any(skb);
+
+Thanks for explaining the hardware fallback in v3. mac80211 leaves rate
+selection to the driver because rtw_register_hw() sets HAS_RATE_CONTROL.
+Since we drop TX_REPORT2 here, we still have no retry feedback to pick
+the starting rate for later frames. I think that's worth mentioning in
+the cover letter until rate adaptation is in place.
+
+Does the current firmware honor a TX bitrate mask? The normal path
+passes it to the firmware rate control command, and
+rtw_ops_set_bitrate_mask() reports success. The TX descriptor path
+doesn't use the mask. If the firmware ignores it, I'd return
+-EOPNOTSUPP on this chip until the mask can be enforced.
+
+[ ... ]
+
+> +	/* Reserved-page/beacon FIFO downloads bypass OQT scheduling */
+> +	if (queue != RTW_TX_QUEUE_BCN &&
+> +	    !rtw_read8(rtwdev, RTW8189E_SDIO_OQT_FREE_PG)) {
+> +		rtw_dbg(rtwdev, RTW_DBG_SDIO, "No free OQT space for queue %u\n",
+> +			queue);
+> +		return -EBUSY;
+> +	}
+
+So if I read it right, this sends the worker down the same path as a
+shortage of pages for one queue. With several queues backlogged, it can
+prepare another transfer and read the same OQT counter again for each
+lower queue. If a slot opens during that scan, a lower queue can take
+it before the worker gets back to the higher queue.
+
+I think an empty OQT needs its own result so the worker can end the
+scan and retry from the highest priority queue. A page shortage in one
+queue should still let the worker try the others.
 
 Best regards,
 Luka Gejak
