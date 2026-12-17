@@ -1,77 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517809;
-	b=cWqO+PMNyEC+ucqj2vI5sdhh+awA7/gZSErzJsA6PicWAGBAaAfDXvlmPmbOxWkHi7Fu
-	 t7cP/QuWcnfLi/HESFY6VQPy06B6DWnGac7wmq7wITUCYtLtQkM4PFu54I+XU3A82LJLG
-	 kzx4Y6X0iHVS+jcdQQRT4LeimS5RXuTX8AhFQjmEcG1ZlJtseOpRNPoHu5Hs3e5yW3bVd
-	 ctBv15CWWCeh6ypy488ieJlW/O5KoIBGXA+/kotuAl+pa9whMWa2UZiN24mnV+GMDnkAs
-	 KqBkYyE3Fi1/fzb+nBrRqrMZxMHa+KuXBlTr3kAtSBdKpu4mQh1fZxV8UdMi54HklxA==
+	t=1797518681;
+	b=AheskERJ8wiZ/5HeHW4ft6udP+thpqynFDwqQjjNXWSgyJVCiNyMgzBdaZkB1ek6fEva
+	 uin1BgdhOstP/geOAppjeCLOtv0yHI9gcuwsI7JcYJJ4o+kxwIZ5PyPSAT+dXSAe/KpBE
+	 XPWuAOs945e2qk74tc6Er7OLfnVROR/RflfB2XJE1qMK9NY+SvC1gK1PA90KhvSyfCYhW
+	 vtGGdvP6FEZ7OK0F8DYxQV4EFkVHUjWCcagmxJn7/Dejot755lsCZCyZiz7L5rbJxrz+k
+	 nVfDKM0dA7ldZs6YDhKORWsz5Kp1EH1NslEiZ43dJEeaJBOIOuVe2M5KU8bM9sNK20w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517809;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xL/WJ8Cn0rrNIc24oTwtcYXD306OxR5sHEy9uiUP0Wg=;
-	b=2TYoTwWT+T1BDu/v8xoJGWxvbeQPjscnkMcg+W1qzUNx6MECENJUsOs/8gy19cClq/uj
-	 IAf5ebH6YH2XvWarJW9tgqsHLsCKaFBm1jBEHVP9M9W/ER+1ifn7CZwQ0NPF9cS2afWrN
-	 M6gmLl6xiLh1wHWF6gsQXEdQW1mzefQZiO7R5lvP8JZ/GsZKYh6eHfHGjjLRINt3wRowU
-	 Y/Yl//CF669Bh/r/GQablixZtQjJYbeZRx6tst//kuUqJXEB/d7hFfMoy7J7Uo2kQY++c
-	 fZWoPp7p4UxYK+yB+gIt66aBtBH84Z1KOB7ryd5yGfZkoz6aXM6R6c4CIktiFeyX/NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518681;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1gvnBpPWHYb6qd7HI/E8tKSGdBQ3BN9AnlEDgmsXx4E=;
+	b=w96Wbus9CxmHcmVLocM/eqX1aSID6YBXVkF2TeFiNefFJzHI31b4M82nQRQnZajcs21m
+	 vj6fi9vvuxMW+nN+nWegY2SLI4RTJAhOxcGW/Kyq5WfKnA/RWtBcWGKc6QXiI+D9s5wQC
+	 LkzLQBh9zUnHnhE/4WcIrlaqL8NikXyYjkwuHHfubBYJqKg+4bsuw1Nx+6+AklIx1DRZX
+	 rPm/NQ6VlGB/6oO9Lx4ACMwYqQNwr1WihZErZGMOmTGRzcyjocpDMyoVc83ElzNL5uTbH
+	 2y5quhMrdtNakN8MQfRIdnkxOXaEzfKlHIzqg0ZtEXmYeC9xNUfC3VBmMv7YT6ni4iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CdVin/NR";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="XScB9/5f";
+	arc=none smtp.remote-ip=95.215.58.165
+Received: from mta1.migadu.com (out-165.mta1.migadu.com [95.215.58.165])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5078C606A338;
-	Thu, 17 Dec 2026 14:30:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A7E606A323
+	for <linux-wireless@vger.kernel.org>; Thu, 17 Dec 2026 14:44:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62A7E606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CdVin/NR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B9D1F0156B;
-	Thu, 17 Dec 2026 14:30:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797517808;
-	bh=xL/WJ8Cn0rrNIc24oTwtcYXD306OxR5sHEy9uiUP0Wg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CdVin/NRWAX1Fut/OwJtdKHy3hVUK3P+RTMeD03w/pNO/EEthBiw2B67RwWHordyE
-	 BHUI023wZjtOduAx3TKx6o7mLKSp/eU3EcH08acYp6R7rTCjGbm9GEZhYGjk6KG5EF
-	 z3BPwJ6djekI6MD9xmdrzC69LVgVmuJPhTfPWvds=
-Date: Thu, 17 Dec 2026 15:13:24 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <2026121707-cotton-shopping-d28e@gregkh>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
- <20261217114236.GR32164@unreal>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XScB9/5f
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=j9emr4VWBStA7w5g5EVZhxyg49ycMkzZ++S+r3RUn/A=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797518677; v=1; x=1798123477;
+ b=XScB9/5fGMEH5MB9UP4IB3NSlqof5uEV2CbM+5fSl7FQxC5C7/9IwATjKYVk+veJqvF4Epo1
+ 1M/vD5/ebowx8tJe1gGfx+UDZPdl2tq7hftcVOZG9UkvVuapj0I6h7bxQW56cM5Lw6eHwfh8nVw
+ GKKEWHQ/aMiNPc7cuRHjUjK4=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b3f6e1f610497b77;
+	Thu, 17 Dec 2026 14:44:37 +0000
+X-Mizu-Trace-ID: b3f6e1f610497b77
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	Ping-Ke Shih <pkshih@realtek.com>
+Subject: Re: [PATCH rtw-next v2 1/5] wifi: rtw88: Enable Wowlan only for PCIe devices
+Date: Thu, 17 Dec 2026 15:44:34 +0100
+Message-ID: <20261217144435.56521-1-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <6a1208b9-a899-4c96-8ec6-63082b4070c0@gmail.com>
+References: <acde9bd4-7bad-4fd5-b740-bd26465d032f@gmail.com> <6a1208b9-a899-4c96-8ec6-63082b4070c0@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -81,58 +66,28 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217114236.GR32164@unreal>
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
-> On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > > From: Leon Romanovsky <leonro@nvidia.com>
-> > > 
-> > > Manual attachment can race normal probing and removal, releasing another
-> > > probe's resources. Callers cannot always acquire the device mutex under
-> > > subsystem locks.
-> > > 
-> > > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > > attachment, removal and deletion. Trylock it to reject competing
-> > > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > > private-state access after registration failure.
-> > > 
-> > > This compatibility API must not be used in any new code: it prevents use
-> > > of the device trust authorization infrastructure. New code must use
-> > > device_driver_attach().
-> > 
-> > I'm loath to add a compat function that will end up being used in
-> > places, as we will get new users and we should not have multiple ways of
-> > doing the same thing.  Why not just move all existing users of this to
-> > device_driver_attach() instead, preventing the need for this at all?
-> 
-> I tried that approach, moving to a generic, common interface, in v1, but
-> the maintainers responsible for the code objected.
-> 
-> My proposal to change the input:serio code:
-> https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-> And the response:
-> https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
-> 
-> My proposal to change the PHY code:
-> https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-> And the response:
-> https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
-> 
-> I'm not in a position to overrule their decision, but I'm happy to proceed :).
-> If you ask me to use a single interface, device_driver_attach(), and
-> convert them, I will do so. However, I need to know that someone will merge
-> the changes.
+Hi Bitterblue,
 
-Ok, the maintainers are right there, those are "tricky" things.
+I have one comment about the SDIO change.
 
-So, for your "compat" api, mark it as such, only export it under a
-namespace that is horrid (i.e.
-"DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
-or something like that, and then I'll be glad to consider it :)
+On December 15, 2026 11:02:27 PM GMT+02:00, Bitterblue Smith
+<rtl8821cerfe2@gmail.com> wrote:
 
-thanks,
+[ ... ]
 
-greg k-h
+> -	hw->wiphy->wowlan = rtwdev->chip->wowlan_stub;
+> -	hw->wiphy->max_sched_scan_ssids = rtwdev->chip->max_sched_scan_ssids;
+> +	if (rtw_hci_type(rtwdev) == RTW_HCI_TYPE_PCIE) {
+> +		hw->wiphy->wowlan = rtwdev->chip->wowlan_stub;
+> +		hw->wiphy->max_sched_scan_ssids = rtwdev->chip->max_sched_scan_ssids;
+> +	}
+
+As far as I can see, RTL8822CS also uses the RTL8822C WoWLAN settings.
+With this check, userspace loses all the advertised triggers on SDIO,
+including net detect. Did you see the resume problem there as well?
+If SDIO works, I think it makes sense to keep WoWLAN enabled there.
+
+Best regards,
+Luka Gejak
