@@ -1,110 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797586577;
-	b=wlhN2AJ0XT431LTQStOEYzTjjHmEoe6VHBiC1f2nTzllTLnUPTBPDORa6Y5L3yI++jJ4
-	 jZTSucZWvGKdEmtkpXgR0SEYDcH7bglIJSScG3Qpe+/+pwaUgajBX7Ho6cX30ewhfg/jj
-	 MQ3FgbpPswiiI7HBDp8p3lqCnBlWtYOsObID7TRck0SESag36h/l7WrfOAhZLkM4sqAoF
-	 YwfVNfJe7XPCZNlOIBM4lv3jj+VS/Lhp5hkq/0Gsof1Jq4TMwxWic2lsLIZcb0CciqzM2
-	 jvBDTNCpHIACvp37DGEm/sJQilmUoro+38Eq8m5PtU0qqyz1udCKvIdsdKd1AM2kZQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797586577;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=oo8EeKk6nSrQna0pD/nwn25Ox57uw9DnnXgW4JKAvEM=;
-	b=h/QxH4v4GWNf/JD2XpDjJ49SfLJPqOSac8djZZ0YwjrQ/BmBMGuai9p3cJqkmdUzXXR1
-	 gUTxonU/0B2vymeo8LPcRsvHQqmZag0TpEotf1gus/bcQiCFLTCIfVppj5xvW+oOWMkxf
-	 T99MCsSltQfr/thGbKGNSXsTTiHbtmqs/fJPLxdUzVryqbEiSOLuWhtfgLsavplpxIghY
-	 OwIZqXH16UdoBrE9R2QASbGelQTsNSHKHe0wESWOv6MNXo3ikPZx+cnqw9l+4Php4jJNc
-	 MDOyhVurqjE+Yb8QpCm25488Z5mxo1j7t8RCwsGhyrEF3G6earLtxy2C96JIiRh0NsA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y+ZcE9zq;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fkaZP6aU;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797586635;
+	b=0hcMnrsAo4KJFM5rwq9w5EIGxvN1DurTUaBxe2xcN/krH061v9ZhZ1p3iBm2mssgoZtd
+	 L99HnlQGzzY1n2npUIQf+2Sn29kthGfzc3ioTVSwWMlw782AOOAV2CISYFqRKYOzbemrn
+	 DEs2fk9ZDSYVmXml4rMJNaUSo1eqC4nK/RFa/mLZz1eyovmKT16VXJaqlD+UCj2POgnvs
+	 gFxvzG4Q7feB/wH3aLIzQRn1S9YvbNgxC13PDYfSqKUimJmdk8h5EtWZ5jZ010rNqFOnJ
+	 i2/GO5+gZinttdY/9RQmX5kojzcshkP1olm7nuWhGp4CqVRfEJtAYplmzCER12/AK7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797586635;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
+	b=XKK7ZPLZz9UdCBqxzOs0Nk6JBGTFpydp3RnCQ+dA4g/zLxgFqhK26/Whd+xAGMsyZiM7
+	 G9SXt1MBow0GzsW6Ueqm9eYr1eRIBw8+Wo38xyBtjqq/eph0DzkUJfzrBMNb6+eppMy5j
+	 TOrlVlfzQhxPgKWvj9z7XOYzYlwtZTxdhWmJ22ARj9Lmw16oBx9A29nvkm/1fGKTaOikl
+	 Wqx8pjdHwv2YcCrgq2OrA5+nesiFejDlXF3nQqzDoj+54IO49KpwYIcZQfN7k/YcfgwSI
+	 L5reqM31ZR6zpHBptnEyMBV5o+2vsVYqdIWtddicWt2jlzTh7iR+I9ERy4dEqU6bgYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ho0+YW7d;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234F1606A32D;
+	Fri, 18 Dec 2026 09:37:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ho0+YW7d
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797586634;
+	b=C9A8oF5IzNesc5HJ5jDSRKGsfQtQXpD9xQpmCVag0BvTor4HIMrMzyVpzmL42tykgw7S
+	 ZivgDi8OsLDG7+eEChHe1FDtsuBtlHB6OgIjqjS/B8WsL2ExKtSCqMeS2SX/LDzvZQ8V8
+	 UJ9u8+foC4Zg96ArLKvsIRNIcBdqFqWvxRXJhm/fW1zjzgZ9JubWerYiwyCUdwaQbD61K
+	 d6n17KMQG6GHfe8rT1cSx+sIcA+ltI4gPcOjxzO4wJv6QfOMeUoZZkkx8WKdm4Y8gPyhq
+	 pTfKjnnc0rQd3lvitIoMeALhFE3Ed4fC1Lu3v+lGM7784jtqxZTy/Tc+PJzcMM+QqAA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797586634;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
+	b=s6K/scXwQDlhzBALnl7kDDjmcxurObfcKuliX6tTLhbJr7MSyXZd1bis8e0XevUtjfEF
+	 jJriQfzLqnCo+gpfjjRXZZmHIF0DoB5nlCBL8QOEA/z4PhSH3PUDkWOWwo1Vo/O56QARk
+	 LmX3LYeiJKJwAdbcTcpo67hnoPn5xYunmCitok+f2a734u73dy5zSkEHEJLa7OsBxgBBy
+	 gqUv6E64x/mEK2dxGjKvBynnyZ2IwDWQoRV74zRmOzQ7H7WjfnimX2SjSL4tkurB3i44K
+	 2sycJAoLiCZGMILgXi75zveEr/qNRV38G6J441IXJ7RXn7SGjjzdd5gHiSG5e4GrLlw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE71B606A32D
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 09:36:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE71B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y+ZcE9zq;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fkaZP6aU
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QD6m2853080
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 09:36:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	oo8EeKk6nSrQna0pD/nwn25Ox57uw9DnnXgW4JKAvEM=; b=Y+ZcE9zq7WGVL5Sd
-	auFyT/dt/a8xYfs2P1HIwtKjp1GcN1tc+j+IpCA9nqcdy9F+DlTweteGKUuEC17X
-	J2CzGdaLAEsXPWa9CRsGuv98L1PvXhdBvDOf2zIlkBLSuencWDtV+rHZ7DglyXki
-	LZBG/JaLp/F9w2m7mI0gh2bNgYRWMxiafYOBCyEE59+sU002Nt7/jVVNwcF0Vrbw
-	FCUTzZbhoEQNfZiNPHpm41zt0sqQITxuXcM71JFZ3NrukClJvo/G/PMtLatZ+/A8
-	bNbc9KJdvxu5FWkNqhaySC1xIK1z3Uw3lGdLxKJ3ZFTbv8Wag+9jczkpusBJTdNL
-	uxT3hg==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfb8rb1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 09:36:15 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a489564e1so1921581eec.0
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 01:36:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797586575; x=1798191375; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oo8EeKk6nSrQna0pD/nwn25Ox57uw9DnnXgW4JKAvEM=;
-        b=fkaZP6aUJjnPSVgpqAxNH9VKIJ2sK9SR8dlimx4SWKWdupNn9UlGk/6S7C70Wwlm9t
-         2xumubE0COuljVbb3BvdoKntZgIYprvaSHgeh/vF+faJeAAEztVX9CiWz/b0JChw+QUp
-         hsEtkElFCY68epx4sZYiCrwR2TXdVouo3mU+VA/N9XQ4y7vNAAwMv+uEZoVOBUeJCjf7
-         aaJEVkelnBBJWcgYxnPtS7nPurJBQGgG3jKWXVpJwIr0Jr5Y5in/8uFPP9lgumR1N0w+
-         nSrXcGCTjd/71AmsqQ+thj0ytUkkeoyKawmZJNIJtT8+GOQM5mMXvUBzWlze00dkXtvm
-         OB7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586575; x=1798191375;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oo8EeKk6nSrQna0pD/nwn25Ox57uw9DnnXgW4JKAvEM=;
-        b=qLZpPYoyGvG1CcAnSM/BxUFFk/dnCME7hNz4bGK8yxQpSzXa60ub21Rg9/Tuvlrivr
-         cHF09NCbzWlvlQM2kwdTOrlHnNA3WLFE4mh67a+sS/SH/1GScFMUnzNsUGLbYsMLWGCS
-         GqFmZN29HqW/wHyTQb92P/M8k2n7VBuNShH+R1YkYnB9bW6mRa7wFhEOhHkDBBScXXMJ
-         0qnQfgLG8xvrSPSocsKlIOFHHZwWgjCovYuhRZ/a0PaOwLW8ACDnWfulTnsWDXOl534H
-         dqKiD5pmmT1y3LWXU7+IZ55+IwAXS2ODukmG7Z1jxSzpuhPgm/uSqJWqjtBfFPwgpw9d
-         Ty8A==
-X-Gm-Message-State: AB4q+uFw+bzmd3+kCe0BwxWfR3T60iOLUp0u2HzHZ+BxVmnOrjBzsNw9
-	s/GHW2nugY0294xP0uW0J2Mm0VlD8e+jV/iEY/mB+bymYKiDsfBwZH5hovLrkH8Z1Y0WmuflO7b
-	Zy1BgIAE6c56DQ4+eRh3Xoy3FOMc3W7SW9dSiovD1KZbKNVvwJx7lvbBxkJH4lTbyo9QmEw==
-X-Gm-Gg: AZFdTZchgyfGaWx5MozbbwQr8Fbg+aezmc37AWMZrQf1DwHHHogcvmwdQ3etEz4VX0q
-	99IEj5xiRnO7zmj0oSP1p+r20t2mqeO02PL96bHoS+d8Q7NZGPLtwkOLqF/9hlighL0S73KW+LO
-	gJam/m6aDRGg9qFI/GR53zdlngEta3JcSmnJ7tv1QRMNAdGp6sxU2QUuvt2mNRNVK4lPYRMz6j7
-	6pdPdG5SL81CgC4jRzq99oLsXmBEj8eieBG8yB297DbTggHT/oL74cSI0ltVykGmGv2MRJHVqyw
-	2PxCpBqElelaUa9jpmyhDsDgvO/qp35dSWJOuJ+S62QvTwM3dZ+m7LTSvtKYcqfllI+9a3eqqUZ
-	qZJj1P6TWAuBg44YfbpLA/nflf68YIGa96yJKa6+vEeFnf6enxctkgdtK5jmXexhOAJwgwB6gW7
-	TdLgJigHp28MlpSMJOkVp3ICby/fe8Fdro
-X-Received: by 2002:a05:7300:7fac:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38a8823f68amr1314405eec.30.1797586574820;
-        Fri, 18 Dec 2026 01:36:14 -0800 (PST)
-X-Received: by 2002:a05:7300:7fac:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38a8823f68amr1314375eec.30.1797586574279;
-        Fri, 18 Dec 2026 01:36:14 -0800 (PST)
-Received: from [10.209.173.133] ([171.79.58.155])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm17990258eec.16.2026.12.18.01.36.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:36:13 -0800 (PST)
-Message-ID: <9b58bd84-96d2-43d2-96a2-8d9389b5c7f7@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 15:06:09 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id 1D1341F000D9;
+	Fri, 18 Dec 2026 09:37:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797586634;
+	bh=NteTrPzXsprRNhykcHv9tf3MXyiUGdRQXFtymXi14I8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ho0+YW7dgMYx5EuCz2LIpA888jgLrkFwgroL19iNLab0gJgdx4hx6pDZNpyiUYBkp
+	 dILzMZUewz8LfEIT0FTZDFH0W9V+8GT+2WcNW5aWeijLlRqbqjH1oqIuKZFEAJSOZo
+	 9uArfklXXSFh5hLu25a1lNT97XQLzCZUgxeFysTldVyLnXtWslo5U3msgU9ohqQLax
+	 p1C98pMHknhoAz7tUGRV6U1plJ2SSXgiPo8EAueG+D0+BkAhloxjvdOxVXkiG3RQEp
+	 iNOG8I56BSWYn4YsG+Im0OVg5TSxz0lFA82349fgoFgXWPyIzlpy3BjKVQOkExH82z
+	 IK8yRxiT321zA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7175754606;
+	Fri, 18 Dec 2026 09:37:13 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Subject: [PATCH mt76 0/3] wifi: mt76: mt792x: limit the USB resets, recover
+ from -EPROTO
+Date: Fri, 18 Dec 2026 04:37:12 -0500
+Message-Id: <20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -114,65 +84,143 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next] wifi: ath12k: clear group registration state on
- CUMAC setup failure
-To: P Praneesh <praneesh.p@oss.qualcomm.com>, ath12k@lists.infradead.org
-Cc: linux-wireless@vger.kernel.org
-References: <20261218061733.2138292-1-praneesh.p@oss.qualcomm.com>
-Content-Language: en-US
-From: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
-In-Reply-To: <20261218061733.2138292-1-praneesh.p@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: eBd3RpZgc9FCx9fnwCZW6zRhamQCBOSb
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfX2Kf/IaCqlLb6
- Z1/rxELIyqCTB2N9wrRgr18cqHiAFu1o6ZzUUPM6nFQChcykdvkzsuHv/ui4MvkBkwGS3svxsqb
- DgKM+1fmApMyADwmYOFJUqYwGpj29mw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzOCBTYWx0ZWRfX/l3QDcch9zF2
- s0GXWjLI+I1mJMp1rRLys8UfMgRqh/FFFSg9FNswBTP4k8i3hRDCpz5s1uVXf+yeqUbufg6AMf3
- pCwVp7y4mmKfx8+F75B68CsKEi7sn5/Ykbrd/6v2XyNQ3a5+MghDxcwiowR2lRZLWmTPffqmXKl
- Akzn9AajnX6wUc15Rm8FtU1p7NHAsY9XnJuNSiPFFO85mUk8zACnyMavG8S4YiAOBpgPiGw5hsp
- 4m2V8mlGnKfQCi29oPrYGommNg1mGJyFeYX7ZZUAsJLQn3FZ4VfbIsMYJvCIZsj5HnxyGS65C+y
- W8Any/K3wgwyVrqs6GMawsT9xv1v7AZ0/T+S32Sy8QlgHCViqv6yxYq7cNnDlq8yxEkeJGMjdNs
- 8iwf0ZPBXNoofWRAPVQRnKucy5HsqD+IMEpvwAFr/wa+kex2ifGwIYjHCkm/goTouA7Utgfltc6
- EZiBU/JJ3Jj9fkwDXMg==
-X-Authority-Analysis: v=2.4 cv=GuHXaU1C c=1 sm=1 tr=0 ts=6b24fe8f cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ci2qnIASxekkkkGm2YVB4Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=agKMZU7W3VNHJC5h4JIA:9 a=QEXdDO2ut3YA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-ORIG-GUID: eBd3RpZgc9FCx9fnwCZW6zRhamQCBOSb
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 suspectscore=0 phishscore=0 spamscore=0 bulkscore=0
- priorityscore=1501 clxscore=1015 lowpriorityscore=0 malwarescore=0
- adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180038
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvIDpStX9ytiDbaJmMCeNGwPx3
+ 9fNxzu428Akqxhcqg2yvNX0ORegUwVp6udRULkwuNoFctRi9MhqCxJT8IkYQ9c3tecuxnMLJVu
+ yDPr5L6/wWJsAt8PaK94lrb8b7PsXQSdbLnoAAAA=
+X-Change-ID: 20261218-b4-disp-1d164c1d-69a704d9bb38
+To: Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Sean Wang <sean.wang@mediatek.com>, 
+ WangYuli <wangyuli@uniontech.com>, linux-usb@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-mediatek@lists.infradead.org, Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, linux-wireless@vger.kernel.org, 
+ Xu Rao <raoxu@uniontech.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797586632; l=5717;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=PjdYA85gxYHyvLntwupG12bRZWDWxwYGFX2PGczaLnI=;
+ b=URz98wEfu7IztLCQoe4jNKCLqMLiwFEiqD6w5cZ7vOXHv94QJax51NB02w/igZGmTI4imbQkQ
+ Q4jVvBJqXENAs95QZcDYbseoJkG5hsNAy45IaCyl21OPj5hNWrlE64Y
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+
+In mt792x-usb, a control request that times out marks the bus hung and
+queues a USB reset of the device. Two things are missing:
+
+  - Nothing limits the resets. A device that fails again after every
+    probe is reset every time: 58 resets in 240 s on the MT7921U
+    software model below, and they keep coming. Each one also resets
+    the Bluetooth function of a combo device.
+  - A transfer that fails with -EPROTO on a device that stays attached
+    gets no reset. A vendor request that fails this way marks the
+    device removed: no register access after that, and nothing resets
+    it. An MCU command that fails this way returns the error at once,
+    and so does every command after it while the endpoint keeps
+    failing.
+
+  1/3  limits the resets. A device that keeps failing gets three.
+       Before the first and the second reset, the driver waits until
+       the device has been bound for 10 s; before the third, for 60 s.
+       Then the driver gives up: it prints one line, closes the
+       interfaces and does not reset the device again. The count
+       starts from zero when the USB core removes the device (at an
+       unplug, for example), when mt792x-usb is loaded again, and when
+       an error comes 10 minutes or more after the last reset.
+  2/3  -EPROTO on a vendor request marks the bus hung and queues the
+       reset
+  3/3  -EPROTO on an MCU command does the same
+
+The limit comes first because 2/3 and 3/3 add new paths to the reset:
+with them and no limit, a device whose error comes back after every
+probe would be reset every time, as it is today after a control
+timeout. So 2/3 and 3/3 need 1/3.
+
+Outside a test, I have not seen -EPROTO on an mt792x device that stays
+attached. In every run with the patches here the error is injected: by
+the modified dummy_hcd below, or, on one real MT7921AU, by a kretprobe
+that replaced the return value of a request that worked. On real
+adapters, -EPROTO on the command endpoint showed up twice, each time
+after a test changed the state of the endpoint from the host side
+(3/3's notes). The case for 2/3 and 3/3 is what the driver does when
+the error does happen: no register access, or no command that works,
+and nothing in the driver recovers from it. Today the log has one
+line, or none.
+
+The series needs two fixes that are posted on their own, because it
+makes the faults they fix easier to reach:
+
+  https://lore.kernel.org/all/20261217-b4-disp-38642e5c-v1-1-b15c52eff956@proton.me/
+    wifi: mt76: mt7925: fail the hardware init when it stops on a
+    hung bus
+    (2/3 and 3/3 give mt7925u two more ways to mark the bus hung
+    during the init)
+  https://lore.kernel.org/all/20261218-b4-disp-4fdc6d7c-v1-1-1cd87a461e15@proton.me/
+    wifi: mt76: mt7921, mt7925: do not fail a scheduled scan stop
+    (1/3 closes the interfaces when it gives up, on a hung bus)
+
+Tested with software models of the MT7921U and the MT7925U (raw_gadget
+on dummy_hcd), under KASAN and lockdep. I built the mt76 directory
+from the mt76 tree (github.com/nbd168/wireless, branch mt76) at
+5b05cc15b1f4, with and without the patches, as modules for a 7.4-rc5
+kernel made from wireless-next at cf8d283d5db6. USB core, cfg80211
+and mac80211 are from wireless-next. A modified copy of dummy_hcd
+fails chosen transfers with -EPROTO while the model stays attached.
+Each patch's notes, below its --- line, give the before and after
+results. W=1 and sparse print no compiler or sparse warning for the
+mt76 directory, with or without the patches.
+
+The "after" runs have the series and the two fixes above. The
+scheduled-scan fix was there in an earlier form, which returned 0 only
+for a device that was gone or whose bus was hung. The one run with a
+scheduled scan has the posted form.
+
+The runs marked (-) in the notes were made in earlier rounds, on
+earlier versions of the series or on the tree without it, some under
+KASAN without lockdep. What changed in the code after them: how 1/3
+keeps its count and when it clears it, what the driver does when it
+gives up (it now closes the interfaces), the type of the time since
+the bind (64-bit jiffies), the log level of 2/3's line, and one more
+check in the branch that 2/3 adds to __mt76u_vendor_request(). A (-)
+run is given only where its result does not depend on that code. The
+other runs on the models are on the patches as posted, under lockdep.
+
+An earlier version of 2/3 was also run on one MT7921AU through QEMU
+USB passthrough, on the mt76 tree at b46b0a6506b6, without lockdep.
+2/3's notes say what was seen.
+
+Not tested: the series on a real adapter. A 32-bit kernel. WoWLAN.
+
+mt76x0u, mt76x2u and mt7663u keep their current handling of -EPROTO.
+The RX path is not changed in any driver: an RX URB that completes
+with -EPROTO is still dropped.
+
+---
+Bryam Vargas (3):
+      wifi: mt76: mt792x: limit the USB resets of a device that keeps failing
+      wifi: mt76: mt792x: mark the bus hung after -EPROTO on a vendor request
+      wifi: mt76: mt792x: reset the USB device when an MCU command gets -EPROTO
+
+ drivers/net/wireless/mediatek/mt76/mt76.h       |   1 +
+ drivers/net/wireless/mediatek/mt76/mt7921/usb.c |   8 +
+ drivers/net/wireless/mediatek/mt76/mt7925/usb.c |   8 +
+ drivers/net/wireless/mediatek/mt76/mt792x.h     |   6 +-
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 246 ++++++++++++++++++++++--
+ drivers/net/wireless/mediatek/mt76/usb.c        |  13 ++
+ 6 files changed, 267 insertions(+), 15 deletions(-)
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261218-b4-disp-1d164c1d-69a704d9bb38
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
 
-
-On 18-12-2026 11:47, P Praneesh wrote:
-> During recovery, ath12k_core_hw_group_start() reuses the registered MAC
-> hardware. If CUMAC configuration fails, it unregisters and destroys the
-> MAC hardware but leaves ATH12K_GROUP_FLAG_REGISTERED set. A later group
-> startup can then incorrectly skip MAC allocation and registration.
-> 
-> Route CUMAC and MAC MLO recovery failures through a shared cleanup label.
-> The MAC MLO recovery failure path already clears the registration flag;
-> reuse the same cleanup for it without changing that behavior. Use
-> test_and_clear_bit() to clear the flag and unregister MAC hardware only
-> when it was registered, then follow the existing destruction path.
-> Preserve initial-startup cleanup and the original setup error.
-> 
-> Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-> Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
-> 
-> Fixes: d38f1af852dc ("wifi: ath12k: Add CUMAC device configuration command support")
-> Signed-off-by: P Praneesh <praneesh.p@oss.qualcomm.com>
-
-Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
