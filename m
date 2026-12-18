@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593979;
-	b=QNt4VLZFCPWeZdqD6DwUQi8Zlspowboi1jaZyA0Po7OTu5hexiaH8G7Sri/8IjxvXIyP
-	 13TfAHQIkRY1QFJn+OVlQ5WeaFU+P72feZJ9aPHSAkhSwN1h/N0Nlv9QRjPhna01l9cYQ
-	 EIgMPw6/Pl1khjxjs/Un8aHIPtMkCFVTHCnYlHGOwfi2YWRJQ8N8QtnlJauIjz8mFRgbv
-	 KnTQ+bif3vvlYGxSeF90WOpYjCpmbZAFVQgQ12p4b9FBq1kVekRPtwqWebs9VesRNscK5
-	 IS20giS51za/JwVJk/7ZATflakZK3jPdc1wS3PwWi2gROJsWdQk+oz74GAiYqCg7b2Q==
+	t=1797593981;
+	b=VYiBPT6czviwEZGLkagmKVaY+ph8mU68zsJ2oNnwZtL4Px8RiyijUan8aShL4XY2osGi
+	 gyxrV7rUq7cnAE29d+lhEnMqq7iVt4BbrktVwfjS4zTvSrsOt+b/WxM7ln6UoMy9n0CU7
+	 3UruAeh5mayHxNwWQ3pDIomQxOHHevyBxdwGyomBwSdo9gn0cuZZc4agWVC7PjrYEQk0C
+	 mxIfmWkhUvhnD8Ixq+w0sqJuY6KaHO1DLzlDrpY5HT/5E09mIG7ApveB0rkksAMv527v/
+	 yMXGxdPAGSsnkgov/HO3RDSkEF/aLWRECKUkYVjGXPpnEGXBmXk4jDJ4XjXD20xcVbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593981;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=d3vUgiLl3yu/NKYbPfx5pFPaNHLRZELBAn/nbvtKCoI=;
-	b=DrPu3nyZCE5vUSX4RXI+La30nlMn+JiCOvHIps2MF25ONlZjURak4EHs53q4qzTbGvG9
-	 hjW//GcjJmm18DAXdIOkxJ26quK9htxDkYxsKXw0Hboq3mIjqsP4SCxcK8BLgB/p5NWOB
-	 EzukTFR67zkcDXgCzNs1gonvFat1noBNY4gBv6Pn0QFp4RFKnRykifvuBN0JWFDiNWSRi
-	 mf2b0BubU0m8RxvziaMdMcey85+Nc8aTHBCTsgBd5wHOtzJkVK2qDNku/TEypPP9QSIbs
-	 h3f9OXpyt2wXQz68i0PKkK/66NXB18ndiIbYI9JEbHfxcAtMP8gfmxgYuKHWoRK3V9Q==
+	bh=OYAZOK9yQchkICXjym/ouqd8WmX1TpF8NGwkGgJOdqQ=;
+	b=ka9IWlKOiBC1j181+DwWo/b4hxu4JDoGdSU74dNETLegscMVc4kkr/aop5D4u8Sqe2r/
+	 5CLTJ309O/KQ91pem/Al1lgvr7t9+TS/KOCGRp6SC9US3UoTeADHFnE1pJOR+MlsDKCu+
+	 J2ZqwQDuvd2W7vjeCEDfxbY0r8N8OJbAkBLi+9m+pDTAlpR1tHDsJelhNIb0fPJ7lUGI8
+	 JCg5Wedc8SKXBmervMLR92Cdw0oDLfrNwWmqFk4w4dYA/x8YjtmSd9r1+qctO2DCd+cEc
+	 HhUR/C8FUvxkXNQmhsWWbgR2aYY2dugJDvnpKLqmJ0OatbC9hlKfiN9478bazKTBYGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bY0R5HU+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aCeFfv6R;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UuZ18cb+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Evefml6q;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB180606A337
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB180606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD53606A32D
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CD53606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bY0R5HU+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aCeFfv6R
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QEFs1472606
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:38 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UuZ18cb+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Evefml6q
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7QF6I924302
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=d3vUgiLl3yu
-	/NKYbPfx5pFPaNHLRZELBAn/nbvtKCoI=; b=bY0R5HU+iHgFucwkC9PltuHtYn5
-	FQoLOplIY3Kr1Gko6TktAizWid9ULS/NHwcgu9wLpnZLefteuPIPAL/LlwnCLAqW
-	D6i8Mow5hfM/EelX30mReF6sH/CvdKyKuCzWM5IrXM+WRbf3wwuHM4109NjARxmX
-	gnBnR8TpyYyeRc/qF0xHIuEZYhnjfwmh5i50ZVgvGmpmC6TiyFZIqbelBUPWtNRu
-	a8gwsQ3fCInszj1rtIZ3mWZaRshj84aZaIFzXuo23ZClGKtb/pfNfR2l2KI3PeJs
-	8tZ2t1dUkvQJVbqroXMHiczt/YQlqUHuXhjKELzy6sikxJD6MQIRWfasV6g==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=OYAZOK9yQch
+	kICXjym/ouqd8WmX1TpF8NGwkGgJOdqQ=; b=UuZ18cb+/BCFd9hQZnKyveh32c7
+	CmBJZXace4tpD/0PvkrH6PZYTPMw1JSB+WzWX1F42bN0wF41RSHxDcgijvBC9AjC
+	2a/TyJU0AYOFgvaDY7ip+ClKVyMn2FkRDLOf/9HBbjRmXqWEC8bfzxIb1Dr1jE3b
+	r3klnim+hsGndqxo1R+Fnh8auZ6FPU4syqfvOHMw5iMrp0WrcOeX0DyrYfU4JQ8E
+	w5YYQKUfsRGEl12DLF1OCY+Ohfx4VAzvIWEhUUhwhj2U+X8yXK94CeoWF5iyWrMi
+	TDa1nu6gZdbVgk4VQM9upY0hRwXhC7P7uJEF76LirTNjS9ptjwAV7B5x5wA==
 Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum5a38q-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp5hudd9-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:37 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33713e5e6daso2415555eec.0
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 03:39:37 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:40 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so2884578eec.1
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 03:39:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593977; x=1798198777; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797593980; x=1798198780; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d3vUgiLl3yu/NKYbPfx5pFPaNHLRZELBAn/nbvtKCoI=;
-        b=aCeFfv6RiP4GyHwtA4hcOdOHTkLfSCZ7O/l5w2DhoMfqCOEaI1UrOiKZ9IX54G14Ym
-         ITOzataDB4Z1V4VyPRlXV9vldPAXkfiOcKtq/C8G6Tnp1Tp9V1Ve1cJyNy1dcG3MCpjC
-         SDrbVLpplIrZ9IHzdiQXhT2wpky0T/cDR4NILFsoAxZsHZ5YgRPC88QK3iqBUQAj1JJT
-         TXo5MZbUWIO3NvMP2yLbZwyZ2sRs5mQ7KsjxU/iQiLxEQytqIB1demZD34Sww8zViolq
-         900Xs+s4PW+mnCaXZd9kAw86mDXVl4KB5RwfWKelIbw04fOysXhU1/UjgNaiJn7QkKMV
-         L4gQ==
+        bh=OYAZOK9yQchkICXjym/ouqd8WmX1TpF8NGwkGgJOdqQ=;
+        b=Evefml6q+e32V72wJ9Y/PsfxdHXMt+aSsCOcWgMycQc/Vm1mX0067wBIEvyMnCQp/T
+         Ad0in0D76Zy+MR41ekMI7a1Xr5eVOvZ4ntHgahyWY7KXf55lfIvg4XcjMiWNXcPBSn/h
+         +kQlrkTG4K2Nx8GM30/JmCu8zSEeJEg1r0lbml6iekIiM+TZcaFHlAZvBewvdvgcQDg+
+         udz36WktZKIAX4Mzz9tLWRnoIywKDBJDgBXmZdBkqHxeNPIHkhvseBDHgOAcgnxSCzWG
+         yRu0qINK0UhuNPvBuXKhwlcy1RFrRWlDCObnN8h7PjSFOdUaPYdaWRVTvHFdeFjlXrrf
+         M7UA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593977; x=1798198777;
+        d=1e100.net; s=20260707; t=1797593980; x=1798198780;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d3vUgiLl3yu/NKYbPfx5pFPaNHLRZELBAn/nbvtKCoI=;
-        b=sXVehMOd5CaHx1ThWiquwkFuLsbYbU5qvtax2Ili5FyJzQZuv6c1AqCusza46TjAfF
-         8CyEZlpFuaE3fcH7mj53FPe3r+EWdQi0YMGifqRqeiLID8TLhcmY3n35pryszxS5cXEJ
-         y2l8kyU0QoQskRD3beNwdYjvPzmwk0Ys9KNtZLJBMTqcNKiO+H84zQxL3jbgpznH1lm3
-         ilw1BfSDDOcqgzzimQS8Hx9OaY6dbt0ZKLYIrU811j75doAt3ZV548/xzMQtTKcvHSxt
-         WSvh5vLs8J9/Z4cmKB0CJicIYEbox0ssaCMsexkln4OQQlovdsZIBJaFL4pxGsoios+D
-         8bkw==
-X-Gm-Message-State: AB4q+uFoFJ5ynQQgJNmX4hUm5Oi8fFptE2kCGKVDozSN/2guLChChNes
-	cIKYsnkN25QUSDMht3Z2DHQ397kV7TKY+YAqiRoxQP1DLBOMouggESfH9xxVsaJyANWVQektO0u
-	uhpgukt2ADXWXjhl1ADfsNVVX+8AfqNQJ2AbkLhJ5KUDNPDkL+u1/O/Db7qxoLOL/CT0jjw==
-X-Gm-Gg: AZFdTZdrXCZOLupRLiAop9+kRJvCn9AkwyyeckvwtsrLyurqHEro9vbEeuST19sQD1e
-	g6V9s7aAtcfHr6XOTiB9+HwdE/24zgMLJTOSgSyQwjbZXZNuZjTCvt7l+PXdEcnT2VOsIAwkaSQ
-	iJWsBnoDoYCEYJRAD7ybfTvYgrp6DTWaf87pyUE4FXLO4V09FTTuztIaBi0FjDuggBMawEMJb0Q
-	6rn4m1LO8EBEAUzv5vNOIXeO6S+Wvk+lWsE3Nsipv7z9QoabYhiGC8rmojDyN1Bdjpfu4YfFX8w
-	7HHB6Iuves5gNmBntcc50EcX+doqAQRRnM7aRBk1rJCIvbA3Cyq8tQBL1R3/iyrcgT5kYffsmTi
-	5l7kzXupQp95LH7Qs1/BSdM3dPaAlJTpPbn9it7YQTZjeyiTEDvdu5yu2ZealeTZOWcb0gVTtFJ
-	7Ei8EAz6oXDhFSqTa/m3wnhsIC7DZu2XY4KLbKg9pL4pOw3VCNBLWzQYe4XCen95hwB2Q6ZibEZ
-	Oi0
-X-Received: by 2002:a05:7300:3c14:b0:389:cc12:c59b with SMTP id 5a478bee46e88-38a84dd1cf1mr2133490eec.24.1797593976966;
-        Fri, 18 Dec 2026 03:39:36 -0800 (PST)
-X-Received: by 2002:a05:7300:3c14:b0:389:cc12:c59b with SMTP id 5a478bee46e88-38a84dd1cf1mr2133467eec.24.1797593976312;
-        Fri, 18 Dec 2026 03:39:36 -0800 (PST)
+        bh=OYAZOK9yQchkICXjym/ouqd8WmX1TpF8NGwkGgJOdqQ=;
+        b=w+qELGLz2UeQOTBZc6NKWC4q3xCoKPi90QzLYRxtOoaPE+9xInsq1TwEjC62nWqBTK
+         nuGVg3lMXWsU9mP94+jvgvoVfKny3qc0TEAuotK974MAD/UT3C0HaJLrziIkIAps+43y
+         i8W7edTFrz/CTtBy4DkOn88q9szTelpikr74mVZ2ZjZ0wt+NCO6Mctd+1AI6OGqkI+oG
+         BPYLbFrXN25RzvG+lMTTFnHc8et4BP+wXsbwtoLoLBEF+Y1gTY6bDj1gwc25tLFRF87e
+         qJ/tbaMU3b5wL24o6LsO+QUhsKoCscf8v2O9PCx4SUYJTdMSSuHkZS2KrHUgnOgHfdM0
+         kKMA==
+X-Gm-Message-State: AB4q+uFsUf1Omi3Pdsr+3X9FhKlkmuJusk6wIfmrLpXDLIB80Neb5ECV
+	zN/uS0haLFQpZ2iryJ+2qvb5wcQSr1a6JlVUXFxkE2Y09LvnKSttZl3G/2j6msYRexhr/7NCxGX
+	O+1+VwyZwrDPWnXEhF+XQt/OqtwM+ZSeZv/wCxjXXGM9IY+7CUr/QcfAzQ5g5cKZOd5pbRxJUY7
+	lGUg==
+X-Gm-Gg: AZFdTZeu5hgUQo+lPskrkEShqsT/IIl2m5HObiWDn+0N0Cr2aXfrteuA8/GhUETGQez
+	CUfbu6ET4ybA8Y01x9bh2zAdb2q8ecKgxGGkp7EE662Tm8yjIAgaCikUX4d08fw8PIbTWPx+p5d
+	mfo1Ck16Ea/eXg67eUXUl+gzr0XF7QUvC+mD+ZTMxHXBzMiADQNWcQbYouMsseQfRt5AL8jZd7k
+	A68RUakz9MzDj7jFHW1Rw4wyoOSzxNJto3cpI3wEguXHAIxRHPQCL2Q/BT0aLdsRs/QjFvNryEe
+	zCZ6nqvk+Qg2IIdtx7Bmnh6OzzLs2keokHlVPpmzxAcVaGgvAujWVNGXDFcDLhbB9fHLeDmGmy2
+	Q7zuCIYNN1wkHhirc9zmDCVfafrAOYvbzqDuLdUNW+gOOurOt3FWzqYRHzy3WpcHyAQKsvnEhny
+	1Fe8OX/+czwOdCCe/aI/61VH+z1t+LwoWaxohCTupdCDUEm80cqUMqHHS9GBQV8em0x8UZN0d1u
+	2fd
+X-Received: by 2002:a05:7300:a286:b0:38a:474c:f84c with SMTP id 5a478bee46e88-38a7266503fmr5748624eec.30.1797593979710;
+        Fri, 18 Dec 2026 03:39:39 -0800 (PST)
+X-Received: by 2002:a05:7300:a286:b0:38a:474c:f84c with SMTP id 5a478bee46e88-38a7266503fmr5748585eec.30.1797593978925;
+        Fri, 18 Dec 2026 03:39:38 -0800 (PST)
 Received: from hu-ppranees-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.34
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:39:35 -0800 (PST)
+        Fri, 18 Dec 2026 03:39:38 -0800 (PST)
 From: P Praneesh <praneesh.p@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org, praneesh.p@oss.qualcomm.com
-Subject: [PATCH ath-next 06/15] wifi: ath12k: configure QCN9575 transmit SRNGs
-Date: Fri, 18 Dec 2026 17:08:58 +0530
-Message-ID: <20261218113907.2492733-7-praneesh.p@oss.qualcomm.com>
+Subject: [PATCH ath-next 07/15] wifi: ath12k: configure QCN9575 REO SRNGs
+Date: Fri, 18 Dec 2026 17:08:59 +0530
+Message-ID: <20261218113907.2492733-8-praneesh.p@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
 References: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
@@ -120,478 +121,417 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfXz1K+jSAyXHPz
- +brzjMJPqOEDReMLh8dOrCkpqwDalWBy5YEsVvp8aTWSZHXRxQC5A7vkxfzKkPBmt0MO4PMXZa7
- /r4/GofmHlhSUxz2RhthKrnlxkVrvmHdHGaB82OrtRh+Mnhc3FHv+gGdJp+R9Ps9sQ6bsycbk9R
- sK2JQiJBL3cnSNB0tSWxrQbZnv3iFq/XJqanCydxtAi2MjvN4Ynifhyka/NJfBPMXz0ZxCvqojc
- JDvAevVxYaOonnJC63u4t3XZx09FHuDc/JjaONS3FXQmA2zBIIs1/ptEcOvALMRqsXE9Zv9wLMy
- CR6SIz37R8wIgLALTQHferVaIo0FHuMTwUPu2MzQ2V/p6xTq5eQ1JFW1SWt4Pr/TP/j/kgem4Cf
- ioloLGcqM6dj1jVlzuqSltmWdbBVdKFKwykg5oTkPBvzLiAAa2Pj0aLANiVKTKmQg0THa0B5zK4
- iMZXVkD2Z4khUqKZfOw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX3LM/ppY47EiB
- xDbK6jtcWHkGlM7C/Xjtd6crPe7szPgLIRwsdCeAddmbw12QkVlQjUvWBK+Xc0HxsGGuBJ7XNjh
- vw74yLqlNjxk1ykN3DPte3YQ700w3A4=
-X-Proofpoint-ORIG-GUID: sIZ76_nTieMf0BoPg3A3q1iUTAYoh7bU
-X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b251b7a cx=c_pps
+X-Authority-Analysis: v=2.4 cv=L/2I0OT8 c=1 sm=1 tr=0 ts=6b251b7c cx=c_pps
  a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8
- a=yVbCV1G78d5wPKrd7oQA:9 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: sIZ76_nTieMf0BoPg3A3q1iUTAYoh7bU
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=EUspDBNiAAAA:8
+ a=w0SHR2cRKoeY9muQEkQA:9 a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-ORIG-GUID: ETRy-TZdd1QKdXdVnvneQ_h6KhT14JeW
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX/NoyRf2tBjzO
+ ghUKNZmTpsBtMpuRznzCwt5tB5TaX/swmCoqsZj0kdSWITY1KN9lqULMESKGaSJE/W2l2XbcjsK
+ LNclMgRk0rNO3vsvrBSLzfHL8P6aQdHkr5LrU3sZOyOkFEp/7L0aKseV74Lo7siTqcaigQi5oCX
+ L1Hv55dLyblngvqFZleRkO6cNq4u3Lio+LodNybvyAPYQnp4co2m/4ZnrYqJtd2W05xowIQw49I
+ 5kIFxVkzsTyCHyknDe9HmAjYol1fH/eFkEiHXYkyJGH+/lxER0yarvXaktoMRKNEw+nfdcPCTeP
+ S2sTlek5X7SrvPIzmyzzSHS2wwqhISuajrHIgnlD4YMFit5Tndjso+qCp+Qqar3Zfd+X7VYV7tI
+ KoOI7OmjBqaI8+YseLV0AmIMdk2CJKkFIoxJJpociHtYRrtcxNRYZMYQ7dk2ufJmvWBv7c9vWmD
+ ulFc3aeUGN8GxnCEjpQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfXyYuB8CAS4eFJ
+ 1Ja50jjItRaQf2U6VSik4ZhlcvEJi0TzP27iRzwdkDKlkKA7BDIU2DrNw535NyMx329m21sIVJi
+ VkCQwc7xMqM+XRl1RozkmpAmdGWWTWU=
+X-Proofpoint-GUID: ETRy-TZdd1QKdXdVnvneQ_h6KhT14JeW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
- clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
+ phishscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 adultscore=0
+ clxscore=1015 bulkscore=0 priorityscore=1501 spamscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180046
 
-QCN9575 needs TCL data, command, status and exception rings, and TQM
-completion rings for its transmit datapath.
+QCN9575 requires REO destination and exception rings for receive
+traffic, reinjection rings for returning packets to REO, and command
+and status rings for REO control. Its HAL configuration does not yet
+describe these rings.
 
-Add their descriptor layouts, register configuration and common SRNG
-interrupt setup. Assign nonoverlapping host ring IDs. Move the common
-REO status ID from 21 to 22 to reserve IDs 20 and 21 for the two QCN9575
-REO command rings. This also changes the Wi-Fi 7 status-ring ID; its
-users select the ring through the common identifier. Preserve the
-remaining ring IDs and firmware-shared LMAC pointer offsets.
-
-Size all SRNG templates to HAL_MAX_RING_TYPES. Adding ring types
-otherwise allows Wi-Fi 7 shadow-register setup to read beyond the
-shorter allocated templates, which can cause WCN7850 boot failures.
-Zero-initialize unsupported entries so the traversal skips them.
+Add the REO ring configuration, register definitions and descriptor
+layouts needed for datapath initialization. Provide the register
+strides for multiple ring instances and use distinct common ring
+identifiers for receive destination and exception rings so their
+ranges do not overlap.
 
 Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
 Signed-off-by: P Praneesh <praneesh.p@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/dp.c          |  20 +++-
- drivers/net/wireless/ath/ath12k/hal.h         |  14 ++-
- drivers/net/wireless/ath/ath12k/hw.h          |   2 +
- .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |   2 +-
- .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |   2 +-
- drivers/net/wireless/ath/ath12k/wifi8/hal.h   |  31 +++++
- .../net/wireless/ath/ath12k/wifi8/hal_desc.h  | 112 ++++++++++++++++++
- .../wireless/ath/ath12k/wifi8/hal_qcn9575.c   |  72 ++++++++++-
- 8 files changed, 250 insertions(+), 5 deletions(-)
+ drivers/net/wireless/ath/ath12k/wifi8/hal.h   |  27 +++
+ .../net/wireless/ath/ath12k/wifi8/hal_desc.h  | 196 ++++++++++++++++++
+ .../wireless/ath/ath12k/wifi8/hal_qcn9575.c   |  80 +++++++
+ 3 files changed, 303 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
-index 0c62dc29193f..f89621155041 100644
---- a/drivers/net/wireless/ath/ath12k/dp.c
-+++ b/drivers/net/wireless/ath/ath12k/dp.c
-@@ -203,6 +203,15 @@ static int ath12k_dp_srng_calculate_msi_group(struct ath12k_base *ab,
- 			grp_mask = &ab->hw_params->ring_mask->tx[0];
- 		}
- 		break;
-+	case HAL_TX_COMPLETION:
-+		grp_mask = &ab->hw_params->ring_mask->tx[0];
-+		break;
-+	case HAL_TX_EXCEPTION:
-+		grp_mask = &ab->hw_params->ring_mask->tx_exception[0];
-+		break;
-+	case HAL_TCL_STATUS:
-+		grp_mask = &ab->hw_params->ring_mask->tcl_status[0];
-+		break;
- 	case HAL_REO_EXCEPTION:
- 		grp_mask = &ab->hw_params->ring_mask->rx_err[0];
- 		break;
-@@ -230,7 +239,6 @@ static int ath12k_dp_srng_calculate_msi_group(struct ath12k_base *ab,
- 	case HAL_REO_CMD:
- 	case HAL_SW2WBM_RELEASE:
- 	case HAL_WBM_IDLE_LINK:
--	case HAL_TCL_STATUS:
- 	case HAL_REO_REINJECT:
- 	case HAL_CE_SRC:
- 	case HAL_CE_DST:
-@@ -371,6 +379,16 @@ int ath12k_dp_srng_setup(struct ath12k_base *ab, struct dp_srng *ring,
- 		break;
- 	case HAL_RXDMA_DIR_BUF:
- 		break;
-+	case HAL_TX_COMPLETION:
-+		params.intr_batch_cntr_thres_entries =
-+			HAL_SRNG_INT_BATCH_THRESHOLD_TX;
-+		params.intr_timer_thres_us = HAL_SRNG_INT_TIMER_THRESHOLD_TX;
-+		break;
-+	case HAL_TX_EXCEPTION:
-+		params.intr_batch_cntr_thres_entries =
-+					HAL_SRNG_INT_BATCH_THRESHOLD_TX_EXCEPTION;
-+		params.intr_timer_thres_us = HAL_SRNG_INT_TIMER_THRESHOLD_TX_EXCEPTION;
-+		break;
- 	default:
- 		ath12k_warn(ab, "Not a valid ring type in dp :%d\n", type);
- 		ret = -EINVAL;
-diff --git a/drivers/net/wireless/ath/ath12k/hal.h b/drivers/net/wireless/ath/ath12k/hal.h
-index ef6dacced731..25b57e2418dd 100644
---- a/drivers/net/wireless/ath/ath12k/hal.h
-+++ b/drivers/net/wireless/ath/ath12k/hal.h
-@@ -100,7 +100,14 @@ struct ath12k_base;
- #define HAL_RX_UL_OFDMA_USER_INFO_V0_W1_RU_START	GENMASK(15, 9)
- #define HAL_RX_UL_OFDMA_USER_INFO_V0_W1_RU_SIZE		GENMASK(18, 16)
- #define HAL_RX_FCS_LEN                          4
-+#define HAL_SRNG_INT_BATCH_THRESHOLD_TX_EXCEPTION	8
-+#define HAL_SRNG_INT_TIMER_THRESHOLD_TX_EXCEPTION	128
- 
-+/*
-+ * SRNG IDs index host ring state. Hardware and firmware use the programmed
-+ * ring ID only for debugging, not ring operation. When debug tagging is
-+ * enabled, destination SRNG entries carry the ID in their last word.
-+ */
- enum hal_srng_ring_id {
- 	HAL_SRNG_RING_ID_REO2SW0 = 0,
- 	HAL_SRNG_RING_ID_REO2SW1,
-@@ -120,7 +127,7 @@ enum hal_srng_ring_id {
- 	HAL_SRNG_RING_ID_SW2REO3,
- 
- 	HAL_SRNG_RING_ID_REO_CMD,
--	HAL_SRNG_RING_ID_REO_STATUS,
-+	HAL_SRNG_RING_ID_REO_STATUS = 22,
- 
- 	HAL_SRNG_RING_ID_SW2TCL1 = 24,
- 	HAL_SRNG_RING_ID_SW2TCL2,
-@@ -133,6 +140,7 @@ enum hal_srng_ring_id {
- 	HAL_SRNG_RING_ID_SW2TCL_CMD = 40,
- 	HAL_SRNG_RING_ID_SW2TCL1_CMD,
- 	HAL_SRNG_RING_ID_TCL_STATUS,
-+	HAL_SRNG_RING_ID_TX_EXCEPTION,
- 
- 	HAL_SRNG_RING_ID_CE0_SRC = 64,
- 	HAL_SRNG_RING_ID_CE1_SRC,
-@@ -199,6 +207,8 @@ enum hal_srng_ring_id {
- 	HAL_SRNG_RING_ID_WBM2SW6_RELEASE,
- 	HAL_SRNG_RING_ID_WBM2SW7_RELEASE,
- 
-+	HAL_SRNG_RING_ID_TQM2SW0_RELEASE = 144,
-+
- 	HAL_SRNG_RING_ID_UMAC_ID_END = 159,
- 
- 	/* Common DMAC rings shared by all LMACs */
-@@ -334,6 +344,8 @@ enum hal_ring_type {
- 	HAL_PPE_RELEASE,
- 	HAL_TX_MONITOR_BUF,
- 	HAL_TX_MONITOR_DST,
-+	HAL_TX_COMPLETION,
-+	HAL_TX_EXCEPTION,
- 	HAL_MAX_RING_TYPES,
- };
- 
-diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
-index ad6f074a1a67..f83e690c1f02 100644
---- a/drivers/net/wireless/ath/ath12k/hw.h
-+++ b/drivers/net/wireless/ath/ath12k/hw.h
-@@ -145,6 +145,8 @@ struct ath12k_hw_ring_mask {
- 	u8 reo_status[ATH12K_EXT_IRQ_GRP_NUM_MAX];
- 	u8 host2rxdma[ATH12K_EXT_IRQ_GRP_NUM_MAX];
- 	u8 tx_mon_dest[ATH12K_EXT_IRQ_GRP_NUM_MAX];
-+	u8 tx_exception[ATH12K_EXT_IRQ_GRP_NUM_MAX];
-+	u8 tcl_status[ATH12K_EXT_IRQ_GRP_NUM_MAX];
- };
- 
- enum ath12k_m3_fw_loaders {
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-index f7c3f3719d19..dd5f988a2b2d 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
-@@ -9,7 +9,7 @@
- #include "hal.h"
- #include "hal_tx.h"
- 
--static const struct hal_srng_config hw_srng_config_template[] = {
-+static const struct hal_srng_config hw_srng_config_template[HAL_MAX_RING_TYPES] = {
- 	/* TODO: max_rings can populated by querying HW capabilities */
- 	[HAL_REO_DST] = {
- 		.start_ring_id = HAL_SRNG_RING_ID_REO2SW1,
-diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-index 4e24e30ab45a..2d2362d26cb3 100644
---- a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
-@@ -11,7 +11,7 @@
- #include "hal.h"
- #include "hal_tx.h"
- 
--static const struct hal_srng_config hw_srng_config_template[] = {
-+static const struct hal_srng_config hw_srng_config_template[HAL_MAX_RING_TYPES] = {
- 	/* TODO: max_rings can populated by querying HW capabilities */
- 	[HAL_REO_DST] = {
- 		.start_ring_id = HAL_SRNG_RING_ID_REO2SW1,
 diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal.h b/drivers/net/wireless/ath/ath12k/wifi8/hal.h
-index c51c014c0fd4..736a767b4025 100644
+index 736a767b4025..b311224a6075 100644
 --- a/drivers/net/wireless/ath/ath12k/wifi8/hal.h
 +++ b/drivers/net/wireless/ath/ath12k/wifi8/hal.h
-@@ -12,12 +12,40 @@
- 
- /* WCSS Relative address */
- #define HAL_SEQ_WCSS_UMAC_OFFSET		0xf00000
-+
-+#define HAL_SEQ_WCSS_UMAC_TQM_REG		0x00f08000
-+
- /* SW2TCL(x) R2 ring pointers (head/tail) address */
- #define HAL_TCL1_RING_HP			0x00004000
- #define HAL_TCL1_RING_TP			0x00004004
-+#define HAL_TCL2_RING_HP			0x00004008
- 
- #define HAL_TCL1_RING_TP_OFFSET (HAL_TCL1_RING_TP - HAL_TCL1_RING_HP)
- 
-+/* TCL CMD ring address */
-+#define HAL_TCL_CMD_RING_BASE_LSB		0x00001944
-+#define HAL_TCL_CMD_RING_HP			0x00004038
-+
-+/* TCL STATUS ring address */
-+#define HAL_TCL_STATUS_RING_HP			0x00004070
-+
-+/* TCL2SW1_EXCEPTION_RING */
-+#define HAL_TX_EXCEPTION_RING_BASE_LSB		0x00001dec
-+#define HAL_TX_EXCEPTION_RING_HP		0x00004080
-+
-+/* TQM2SW Ring address */
-+#define HAL_TQM2SW0_RELEASE_RING_HP		0x00003078
-+#define HAL_TQM2SW1_RELEASE_RING_HP		0x00003080
-+
-+/* TQM2SW R0 release address */
-+#define HAL_TQM2SW0_RELEASE_RING_BASE_LSB	0x0000073c
-+#define HAL_TQM2SW1_RELEASE_RING_BASE_LSB	0x000007b4
-+
-+/* Ring size masks */
-+#define HAL_TCL_STATUS_RING_BASE_MSB_RING_SIZE		GENMASK(15, 0)
-+#define HAL_TX_EXCEPTION_RING_BASE_MSB_RING_SIZE	GENMASK(15, 0)
-+#define HAL_TQM2SW_RELEASE_RING_BASE_MSB_RING_SIZE	GENMASK(19, 0)
-+
- /* REO2SW(x) R2 ring pointers (head/tail) address */
+@@ -50,8 +50,30 @@
  #define HAL_REO1_RING_HP			0x00003078
  #define HAL_REO1_RING_TP			0x0000307c
-@@ -77,6 +105,9 @@
- #define HAL_CE_DST_RING_BASE_MSB_RING_SIZE		0x0000ffff
- #define HAL_CE_DST_STATUS_RING_BASE_MSB_RING_SIZE	0x0000ffff
  
-+/* Ring size masks */
-+#define HAL_SW2TCL1_RING_BASE_MSB_RING_SIZE		GENMASK(19, 0)
++#define HAL_REO2_RING_HP			0x00003080
 +
- void ath12k_wifi8_hal_init(struct ath12k_base *ab);
- void ath12k_wifi8_hal_ce_dst_setup(struct ath12k_base *ab,
- 				   struct hal_srng *srng, int ring_num);
+ #define HAL_REO1_RING_TP_OFFSET			(HAL_REO1_RING_TP - HAL_REO1_RING_HP)
+ 
++/* REO CMD R2 address */
++#define HAL_REO_CMD_HP				0x00003020
++
++/* REO CMD R0 address - priority cmd ring for SMD */
++#define HAL_REO_CMD1_RING_BASE_LSB		0x000007d0
++
++/* REO CMD R2 address - priority cmd ring for SMD */
++#define HAL_REO_CMD1_HP				0x00003070
++
++/* SW2REO R2 address */
++#define HAL_SW2REO_RING_HP			0x00003028
++#define HAL_SW2REO1_RING_HP			0x00003030
++
++/* REO status address */
++#define HAL_REO_STATUS_HP			0x00003128
++
++/* REO2SW6 exception ring registers */
++#define HAL_REO2SW6_RING_BASE_LSB	0x00000aa0
++#define HAL_REO2SW6_RING_HP		0x000030a0
++
+ /* CE ring R0 address */
+ #define HAL_CE_DST_RING_BASE_LSB		0x00000000
+ #define HAL_CE_DST_STATUS_RING_BASE_LSB		0x00000058
+@@ -92,6 +114,11 @@
+ #define HAL_REO1_RING_PRDR_INT_SETUP_BATCH_COUNTER_THOLD GENMASK(14, 0)
+ #define HAL_REO1_RING_MSI1_BASE_MSB_MSI1_ENABLE		BIT(8)
+ #define HAL_REO1_RING_MSI1_BASE_MSB_ADDR		GENMASK(7, 0)
++#define HAL_REO_REO2SW1_RING_BASE_MSB_RING_SIZE	GENMASK(19, 0)
++#define HAL_REO_REO2SW6_RING_BASE_MSB_RING_SIZE	GENMASK(19, 0)
++#define HAL_REO_SW2REO_RING_BASE_MSB_RING_SIZE		GENMASK(15, 0)
++#define HAL_REO_CMD_RING_BASE_MSB_RING_SIZE		GENMASK(15, 0)
++#define HAL_REO_STATUS_RING_BASE_MSB_RING_SIZE		GENMASK(15, 0)
+ 
+ /* CE ring bit field mask and shift */
+ #define HAL_CE_DST_R0_DEST_CTRL_MAX_LEN			GENMASK(15, 0)
 diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal_desc.h b/drivers/net/wireless/ath/ath12k/wifi8/hal_desc.h
-index 4bb73687ea65..d3aab326e29f 100644
+index d3aab326e29f..1f1b8ec0db2b 100644
 --- a/drivers/net/wireless/ath/ath12k/wifi8/hal_desc.h
 +++ b/drivers/net/wireless/ath/ath12k/wifi8/hal_desc.h
-@@ -85,4 +85,116 @@ struct hal_ce_srng_dst_status_desc {
+@@ -85,6 +85,202 @@ struct hal_ce_srng_dst_status_desc {
  	__le16 rsvd1;
  } __packed;
  
-+struct hal_tcl_data_cmd {
-+	struct ath12k_buffer_addr buf_addr_info;
++struct hal_rx_mpdu_desc {
 +	__le32 info0;
-+	__le16 search_index;
++	__le32 peer_meta_data;
++} __packed;
++
++/*
++ * hal_rx_mpdu_desc
++ *		Producer: RXDMA
++ *		Consumer: REO/SW/FW
++ *
++ * msdu_count
++ *		The number of MSDUs within the MPDU
++ *
++ * fragment_flag
++ *		When set, this MPDU is a fragment and REO should forward this
++ *		fragment MPDU to the REO destination ring without any reorder
++ *		checks, pn checks or bitmap update. This implies that REO is
++ *		forwarding the pointer to the MSDU link descriptor.
++ *
++ * mpdu_retry_bit
++ *		The retry bit setting from the MPDU header of the received frame
++ *
++ * ampdu_flag
++ *		Indicates the MPDU was received as part of an A-MPDU.
++ *
++ * bar_frame
++ *		Indicates the received frame is a BAR frame. After processing,
++ *		this frame shall be pushed to SW or deleted.
++ *
++ * valid_pn
++ *		When not set, REO will not perform a PN sequence number check.
++ *
++ * raw_mpdu
++ *		Field only valid when first_msdu_in_mpdu_flag is set. Indicates
++ *		the MSDU buffer contains a 'RAW' MPDU. This
++ *		'RAW' MPDU might be spread out over multiple MSDU buffers.
++ *
++ * more_fragment_flag
++ *		The More Fragment bit setting from the MPDU header of the
++ *		received frame
++ *
++ * mpdu_qos_control_valid
++ *		When set, the MPDU has a QoS control field
++ *
++ * tid
++ *		Field only valid when mpdu_qos_control_valid is set
++ */
++
++struct hal_rx_msdu_desc {
++	__le32 info0;
++} __packed;
++
++struct hal_rx_msdu_stream_desc_info {
++	__le16 rsvd0;
++} __packed;
++
++struct hal_rx_mpdu_ext_desc_info {
++	__le32 info0;
++} __packed;
++
++struct hal_reo_dest_ring {
++	struct ath12k_buffer_addr buf_addr_info;
++	struct hal_rx_mpdu_desc rx_mpdu_info;
++	struct hal_rx_mpdu_ext_desc_info rx_mpdu_ext_info;
++	union {
++		struct hal_rx_msdu_desc rx_msdu_info;
++		__le32 info2;
++	};
++	__le32 info0;
++	struct hal_rx_msdu_stream_desc_info rx_msdu_stream_info;
++	__le16 rsvd0;
++} __packed;
++
++struct hal_rx_reo_mpdu_desc_info {
++	__le32 info0;
++	__le32 peer_meta_data;
++	__le32 info1;
++	__le32 pn_31_0;
++	__le16 pn_47_32;
++	__le16 rsvd0;
++	__le32 rx_preamble_timestamp;
++	__le16 phy_lmac_latency;
++	__le16 rsvd1;
++} __packed;
++
++struct hal_reo_entrance_ring {
++	struct ath12k_buffer_addr buf_addr_info;
++	struct hal_rx_reo_mpdu_desc_info rx_reo_mpdu_info;
++	__le32 rx_reo_queue_desc_addr_31_0;
++	__le32 info0;
++	__le32 info1;
++	__le16 phy_ppdu_id;
++	__le16 rsvd0;
++	__le16 receive_queue_number;
++	__le16 rsvd1;
++	__le32 rsvd2[2];
++} __packed;
++
++struct hal_reo_cmd_hdr {
++	__le32 info0;
++} __packed;
++
++struct hal_reo_status_hdr {
++	__le32 info0;
++	__le32 timestamp;
++} __packed;
++
++/*
++ * hal_reo_status_hdr
++ *		Producer: REO
++ *		Consumer: SW
++ *
++ * status_num
++ *		The value in this field is equal to the REO command number.
++ *		This field correlates statuses with REO commands.
++ *
++ * execution_time (in us)
++ *		The amount of time REO took to execute the command. Note that
++ *		this time does not include the duration of the command waiting
++ *		in the command ring, before the execution started.
++ *
++ * execution_status
++ *		Execution status of the command; see enum hal_reo_cmd_status.
++ */
++
++struct hal_reo_get_queue_stats {
++	struct hal_reo_cmd_hdr cmd;
++	__le32 queue_addr_lo;
++	__le32 info0;
++	__le32 rsvd0[6];
++	__le32 tlv64_pad;
++} __packed;
++
++/*
++ * hal_reo_get_queue_stats
++ *		Producer: SW
++ *		Consumer: REO
++ *
++ * cmd
++ *		Details for command execution tracking purposes.
++ *
++ * queue_addr_lo
++ *		Address (lower 32 bits) of the REO queue descriptor.
++ *
++ * queue_addr_hi
++ *		Address (upper 8 bits) of the REO queue descriptor.
++ *
++ * clear_stats
++ *		Clear stats settings. When set, clear the stats after
++ *		generating the status.
++ *
++ *		The following statistics will be cleared.
++ *		Timeout_count
++ *		Forward_due_to_bar_count
++ *		Duplicate_count
++ *		Frames_in_order_count
++ *		BAR_received_count
++ *		MPDU_Frames_processed_count
++ *		MSDU_Frames_processed_count
++ *		Total_processed_byte_count
++ *		Late_receive_MPDU_count
++ *		window_jump_2k
++ *		Hole_count
++ */
++
++struct hal_reo_get_queue_stats_status {
++	struct hal_reo_status_hdr hdr;
++	__le32 info0;
++	__le32 pn_31_0;
++	__le16 pn_47_32;
 +	__le16 info1;
 +	__le32 info2;
-+	__le16 info3;
-+	__le16 tcl_cmd_number;
-+	__le32 info4;
-+	__le16 insert_vlan_tci_override_val;
-+	__le16 info5;
-+} __packed;
-+
-+struct hal_tcl_gse_cmd {
-+	__le32 control_buffer_addr_31_0;
-+	__le32 info0;
-+	__le16 info1;
-+	__le16 rsvd0;
-+	__le32 cmd_meta_data_31_0;
-+	__le32 cmd_meta_data_63_32;
-+	__le32 rsvd1[3];
-+} __packed;
-+
-+struct hal_tcl_status_ring {
-+	__le32 info0;
-+	__le32 msdu_byte_count;
-+	__le32 msdu_timestamp;
-+	__le32 cmd_meta_data_31_0;
-+	__le32 cmd_meta_data_63_32;
 +	__le32 rsvd0;
-+	__le16 status_debug_data;
-+	__le16 rsvd1;
-+	__le32 rsvd2;
-+} __packed;
-+
-+struct hal_tcl_exit_base {
-+	struct ath12k_buffer_addr buf_addr_info;
-+	__le16 tcl_status_number;
-+	__le16 info0;
-+	__le32 info1;
-+	__le16 l3_type;
-+	__le16 rsvd0;
-+	__le16 info2;
-+	__le16 l4_offset;
-+	__le32 ipv6_options_crc;
-+	__le16 l4_sport;
-+	__le16 l4_dport;
-+	__le16 sw_peer_id;
-+	__le16 rsvd1;
-+	__le32 rsvd2;
-+	__le16 window_size;
-+	__le16 rsvd3;
-+	__le32 toeplitz_hash_2;
-+	__le32 toeplitz_hash_4;
-+	__le32 flowid_toeplitz_hash_5;
-+	__le16 info3;
-+	__le16 addrx_ast_hash_idx;
-+	u8 addr_x[ETH_ALEN];
-+	u8 addr_y[ETH_ALEN];
-+	__le16 addry_ast_hash_idx;
++	__le32 last_rx_enqueue_timestamp;
++	__le32 last_rx_dequeue_timestamp;
++	__le32 rx_bitmap_31_0;
++	__le32 rx_bitmap_63_32;
++	__le32 rx_bitmap_95_64;
++	__le32 rx_bitmap_127_96;
++	__le32 rx_bitmap_159_128;
++	__le32 rx_bitmap_191_160;
++	__le32 rx_bitmap_223_192;
++	__le32 rx_bitmap_255_224;
++	__le32 rx_bitmap_287_256;
++	__le32 info3;
 +	__le16 info4;
-+	__le32 flow_pntr_39_8;
++	__le16 duplicate_count;
 +	__le32 info5;
-+	__le32 rsvd4;
-+	__le16 meta_data_ase;
-+	__le16 meta_data_cce;
-+	__le32 cce_rule_ind_31_0;
-+	__le32 cce_rule_ind_63_32;
++	__le32 mpdu_frames_processed_count;
++	__le32 msdu_frames_processed_count;
++	__le32 total_processed_byte_count;
 +	__le32 info6;
-+	__le32 rsvd5;
-+	__le32 info7;
-+	__le32 info8;
-+	__le32 rsvd6;
-+	__le32 host_meta_info_0;
-+	__le32 host_meta_info_1;
-+	__le32 host_meta_info_2;
-+	__le32 host_meta_info_3;
-+	__le32 host_meta_info_4;
-+	__le32 host_meta_info_5;
-+	__le32 host_meta_info_6;
-+	__le32 host_meta_info_7;
-+	__le32 host_meta_info_8;
-+	__le32 host_meta_info_9;
-+	__le32 host_meta_info_10;
-+	__le32 host_meta_info_11;
-+	__le32 host_meta_info_12;
-+	__le32 host_meta_info_13;
-+	__le32 host_meta_info_14;
-+	__le32 host_meta_info_15;
++	__le16 aging_drop_mpdu_count;
++	__le16 info7;
 +} __packed;
 +
-+struct hal_tcl_regular_exit_ring {
-+	struct hal_tcl_exit_base tcl_exit_base_info;
-+	__le32 header_data[32];
-+	__le32 rsvd0[2];
-+} __packed;
-+
-+struct hal_tx_rate_tid_info {
-+	__le32 info0;
-+} __packed;
-+
-+struct hal_tqm2sw_completion_ring {
-+	struct ath12k_buffer_addr buf_addr_info;
-+	__le32 info0;
-+	__le32 info1;
-+	__le32 info2;
-+	struct hal_tx_rate_tid_info rate_stats;
-+	__le16 sw_peer_id;
-+	__le16 info3;
-+	__le32 info4;
-+} __packed;
-+
- #endif /* ATH12K_WIFI8_HAL_DESC_H */
+ struct hal_tcl_data_cmd {
+ 	struct ath12k_buffer_addr buf_addr_info;
+ 	__le32 info0;
 diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c b/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c
-index 303e5b810511..788a281582b5 100644
+index 788a281582b5..5233a5e13051 100644
 --- a/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c
 +++ b/drivers/net/wireless/ath/ath12k/wifi8/hal_qcn9575.c
-@@ -6,7 +6,7 @@
- #include "hal_desc.h"
- #include "hal_qcn9575.h"
- 
--static const struct hal_srng_config hw_srng_config_template[] = {
-+static const struct hal_srng_config hw_srng_config_template[HAL_MAX_RING_TYPES] = {
- 	[HAL_CE_SRC] = {
- 		.start_ring_id = HAL_SRNG_RING_ID_CE0_SRC,
- 		.max_rings = 16,
-@@ -31,6 +31,46 @@ static const struct hal_srng_config hw_srng_config_template[] = {
+@@ -31,6 +31,48 @@ static const struct hal_srng_config hw_srng_config_template[HAL_MAX_RING_TYPES]
  		.ring_dir = HAL_SRNG_DIR_DST,
  		.max_size = HAL_CE_DST_STATUS_RING_BASE_MSB_RING_SIZE,
  	},
-+	[HAL_TCL_DATA] = {
-+		.start_ring_id = HAL_SRNG_RING_ID_SW2TCL1,
-+		.max_rings = 6,
-+		.entry_size = sizeof(struct hal_tcl_data_cmd) >> 2,
++	[HAL_REO_EXCEPTION] = {
++		.start_ring_id = HAL_SRNG_RING_ID_REO2SW6,
++		.max_rings = 1,
++		.entry_size = sizeof(struct hal_reo_dest_ring) >> 2,
++		.mac_type = ATH12K_HAL_SRNG_UMAC,
++		.ring_dir = HAL_SRNG_DIR_DST,
++		.max_size = HAL_REO_REO2SW6_RING_BASE_MSB_RING_SIZE,
++	},
++	[HAL_REO_DST] = {
++		.start_ring_id = HAL_SRNG_RING_ID_REO2SW1,
++		.max_rings = 5,
++		.entry_size = sizeof(struct hal_reo_dest_ring) >> 2,
++		.mac_type = ATH12K_HAL_SRNG_UMAC,
++		.ring_dir = HAL_SRNG_DIR_DST,
++		.max_size = HAL_REO_REO2SW1_RING_BASE_MSB_RING_SIZE,
++	},
++	[HAL_REO_REINJECT] = {
++		.start_ring_id = HAL_SRNG_RING_ID_SW2REO,
++		.max_rings = 2,
++		.entry_size = sizeof(struct hal_reo_entrance_ring) >> 2,
 +		.mac_type = ATH12K_HAL_SRNG_UMAC,
 +		.ring_dir = HAL_SRNG_DIR_SRC,
-+		.max_size = HAL_SW2TCL1_RING_BASE_MSB_RING_SIZE,
++		.max_size = HAL_REO_SW2REO_RING_BASE_MSB_RING_SIZE,
 +	},
-+	[HAL_TCL_CMD] = {
-+		.start_ring_id = HAL_SRNG_RING_ID_SW2TCL_CMD,
-+		.max_rings = 1,
-+		.entry_size = sizeof(struct hal_tcl_gse_cmd) >> 2,
++	[HAL_REO_CMD] = {
++		.start_ring_id = HAL_SRNG_RING_ID_REO_CMD,
++		.max_rings = 2,
++		.entry_size = (sizeof(struct hal_tlv_64_hdr) +
++			       sizeof(struct hal_reo_get_queue_stats)) >> 2,
 +		.mac_type = ATH12K_HAL_SRNG_UMAC,
 +		.ring_dir = HAL_SRNG_DIR_SRC,
-+		.max_size = HAL_SW2TCL1_RING_BASE_MSB_RING_SIZE,
++		.max_size = HAL_REO_CMD_RING_BASE_MSB_RING_SIZE,
 +	},
-+	[HAL_TCL_STATUS] = {
-+		.start_ring_id = HAL_SRNG_RING_ID_TCL_STATUS,
++	[HAL_REO_STATUS] = {
++		.start_ring_id = HAL_SRNG_RING_ID_REO_STATUS,
 +		.max_rings = 1,
-+		.entry_size = sizeof(struct hal_tcl_status_ring) >> 2,
++		.entry_size = (sizeof(struct hal_tlv_64_hdr) +
++			       sizeof(struct hal_reo_get_queue_stats_status)) >> 2,
 +		.mac_type = ATH12K_HAL_SRNG_UMAC,
 +		.ring_dir = HAL_SRNG_DIR_DST,
-+		.max_size = HAL_TCL_STATUS_RING_BASE_MSB_RING_SIZE,
++		.max_size = HAL_REO_STATUS_RING_BASE_MSB_RING_SIZE,
 +	},
-+	[HAL_TX_EXCEPTION] = {
-+		.start_ring_id = HAL_SRNG_RING_ID_TX_EXCEPTION,
-+		.max_rings = 1,
-+		.entry_size = sizeof(struct hal_tcl_regular_exit_ring) >> 2,
-+		.mac_type = ATH12K_HAL_SRNG_UMAC,
-+		.ring_dir = HAL_SRNG_DIR_DST,
-+		.max_size = HAL_TX_EXCEPTION_RING_BASE_MSB_RING_SIZE,
-+	},
-+	[HAL_TX_COMPLETION] = {
-+		.start_ring_id = HAL_SRNG_RING_ID_TQM2SW0_RELEASE,
-+		.max_rings = 9,
-+		.entry_size = sizeof(struct hal_tqm2sw_completion_ring) >> 2,
-+		.mac_type = ATH12K_HAL_SRNG_UMAC,
-+		.ring_dir = HAL_SRNG_DIR_DST,
-+		.max_size = HAL_TQM2SW_RELEASE_RING_BASE_MSB_RING_SIZE,
-+	},
- };
- 
- const struct ath12k_hw_regs qcn9575_regs = {
-@@ -46,6 +86,10 @@ const struct ath12k_hw_regs qcn9575_regs = {
- 	.tcl1_ring_msi1_data = 0x0000164c,
- 	.tcl1_ring_base_lsb = 0x000015fc,
- 	.tcl1_ring_base_msb = 0x00001600,
-+	.tcl2_ring_base_lsb = 0x00001674,
-+
-+	/* TCL STATUS ring address */
-+	.tcl_status_ring_base_lsb = 0x00001cfc,
+ 	[HAL_TCL_DATA] = {
+ 		.start_ring_id = HAL_SRNG_RING_ID_SW2TCL1,
+ 		.max_rings = 6,
+@@ -92,6 +134,7 @@ const struct ath12k_hw_regs qcn9575_regs = {
+ 	.tcl_status_ring_base_lsb = 0x00001cfc,
  
  	/* REO DEST ring address */
++	.reo2_ring_base = 0x000008c0,
  	.reo1_ring_base_lsb = 0x00000848,
-@@ -86,6 +130,32 @@ static int ath12k_hal_srng_create_config_qcn9575(struct ath12k_hal *hal)
+ 	.reo1_ring_base_msb = 0x0000084c,
+ 	.reo1_ring_id = 0x00000850,
+@@ -103,6 +146,16 @@ const struct ath12k_hw_regs qcn9575_regs = {
+ 	.reo1_ring_msi1_base_msb = 0x00000894,
+ 	.reo1_ring_msi1_data = 0x00000898,
+ 
++	/* REO Reinject ring address */
++	.sw2reo_ring_base = 0x00000344,
++	.sw2reo1_ring_base = 0x000003bc,
++
++	/* REO CMD ring address */
++	.reo_cmd_ring_base = 0x000002cc,
++
++	/* REO STATUS ring address */
++	.reo_status_ring_base = 0x0000135c,
++
+ 	/* CE base address */
+ 	.umac_ce0_src_reg_base = 0x01b80000,
+ 	.umac_ce0_dest_reg_base = 0x01b81000,
+@@ -130,6 +183,33 @@ static int ath12k_hal_srng_create_config_qcn9575(struct ath12k_hal *hal)
  	if (!hal->srng_config)
  		return -ENOMEM;
  
-+	s = &hal->srng_config[HAL_TCL_DATA];
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_HP;
-+	s->reg_size[0] = HAL_TCL2_RING_BASE_LSB(hal) - HAL_TCL1_RING_BASE_LSB(hal);
-+	s->reg_size[1] = HAL_TCL2_RING_HP - HAL_TCL1_RING_HP;
++	s = &hal->srng_config[HAL_REO_DST];
++	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO1_RING_BASE_LSB(hal);
++	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO1_RING_HP;
++	s->reg_size[0] = HAL_REO2_RING_BASE_LSB(hal) - HAL_REO1_RING_BASE_LSB(hal);
++	s->reg_size[1] = HAL_REO2_RING_HP - HAL_REO1_RING_HP;
 +
-+	s = &hal->srng_config[HAL_TCL_STATUS];
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) +
-+			  HAL_TCL_STATUS_RING_BASE_LSB(hal);
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_STATUS_RING_HP;
++	s = &hal->srng_config[HAL_REO_EXCEPTION];
++	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO2SW6_RING_BASE_LSB;
++	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO2SW6_RING_HP;
 +
-+	s = &hal->srng_config[HAL_TCL_CMD];
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_CMD_RING_BASE_LSB;
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL_CMD_RING_HP;
++	s = &hal->srng_config[HAL_REO_REINJECT];
++	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_SW2REO_RING_BASE_LSB(hal);
++	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_SW2REO_RING_HP;
++	s->reg_size[0] = HAL_SW2REO1_RING_BASE_LSB(hal) - HAL_SW2REO_RING_BASE_LSB(hal);
++	s->reg_size[1] = HAL_SW2REO1_RING_HP - HAL_SW2REO_RING_HP;
 +
-+	s = &hal->srng_config[HAL_TX_EXCEPTION];
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TX_EXCEPTION_RING_BASE_LSB;
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TX_EXCEPTION_RING_HP;
++	s = &hal->srng_config[HAL_REO_CMD];
++	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO_CMD_RING_BASE_LSB(hal);
++	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO_CMD_HP;
++	s->reg_size[0] = HAL_REO_CMD1_RING_BASE_LSB - HAL_REO_CMD_RING_BASE_LSB(hal);
++	s->reg_size[1] = HAL_REO_CMD1_HP - HAL_REO_CMD_HP;
 +
-+	s = &hal->srng_config[HAL_TX_COMPLETION];
-+	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TQM_REG + HAL_TQM2SW0_RELEASE_RING_BASE_LSB;
-+	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TQM_REG + HAL_TQM2SW0_RELEASE_RING_HP;
-+	s->reg_size[0] = HAL_TQM2SW1_RELEASE_RING_BASE_LSB -
-+			 HAL_TQM2SW0_RELEASE_RING_BASE_LSB;
-+	s->reg_size[1] = HAL_TQM2SW1_RELEASE_RING_HP - HAL_TQM2SW0_RELEASE_RING_HP;
++	s = &hal->srng_config[HAL_REO_STATUS];
++	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) +
++			  HAL_REO_STATUS_RING_BASE_LSB(hal);
++	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_REO_REG(hal) + HAL_REO_STATUS_HP;
 +
- 	s = &hal->srng_config[HAL_CE_SRC];
- 	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_CE0_SRC_REG(hal) + HAL_CE_DST_RING_BASE_LSB;
- 	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_CE0_SRC_REG(hal) + HAL_CE_DST_RING_HP;
+ 	s = &hal->srng_config[HAL_TCL_DATA];
+ 	s->reg_start[0] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_BASE_LSB(hal);
+ 	s->reg_start[1] = HAL_SEQ_WCSS_UMAC_TCL_REG(hal) + HAL_TCL1_RING_HP;
