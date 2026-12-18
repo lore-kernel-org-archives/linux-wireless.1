@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797608453;
-	b=LOc+bdzP9IngO2PsPVMLnh7IWZ+rmtkOX0uUMnA3VbkJUPIoTixXBcBMOEHwx900uXUl
-	 QvITn+vBZ5JPq9t8hGalsjSTCcvNmyRjOrz7Pf+CYA3y70rdA7MCoWfL1m32AHSun0cav
-	 bolellxDmFVAqHbOYl/ucqUaTOBogKQayqdQwx3wzDCtC3NlrrqjbhVtW86/Tfrgaymc/
-	 wU/Lk+ZlUJPIHh0vLSgyzjdS3V/SOWiIh36vLOMrz+ACm9eoI4JI6EQaqwuM3GDGuDL15
-	 Ve/AIRQbORxOzd2PNfAN+M7Wv4n+I8l0d2lVN0lxsdgzXrK3nD215O7Hq7zcicevHDQ==
+	t=1797608464;
+	b=2q0Ewt2AqLCJmn1UXY+vbgdUp2/qWooG8kevKQK4bCK2FTVn2zQzqvMPwPf5Rur3TrTZ
+	 k9B4lCXIn/G62FrlxQIp2urGhAIYJzq/K5yTozseyEe9Qc9o56/XYhqx+s5GV8ghjO/19
+	 Oa2hTQt1DXfAvd3E4PVmm37DQfQnomCzTqadtFQFW3Etk7tAOqnqX8gjMBrcVSA4vaE6N
+	 yBnpYs4X1YNuFSnc45EcZhRlt7NjXOCO2pZYUGZ8MkHCb9Rrf6sOtIaMNJKgXbiFk3xQP
+	 SYWkQey/Ujmv9t2AUmWlNfN0Gfgrn5k11NI4LRQULr0PPQbKhFsdFedkrzAP5uNsarQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797608453;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rvLx0mDNzny37/pDLqKSiX8xCRobCq4MtvgVANN0DEU=;
-	b=Iy8n6RSdpQ16RAyAEajtOViEXfIhw/CpuXQzILh/ZzZiJkTzWPh44ChdC5fJXjRzTymj
-	 ChYjxHmhuL1Exongl1WGjk5sIQB5Ln6Yg0CPzJII+6agunVMrT59jcbTtj+oKrdQg3hYq
-	 U6M3rwPkYdFOVWm6PwlCn4a/PQARUWXwg/6rvZIpf0mmecL1D1sXYyhDQgMTT+uEXJEwl
-	 Vep5YAUzQ6mJMypdaAvUzqEbeibPsHnI/9T9DMqLqvU5jvAv6gRObhVmYQgpGCvpCAZDI
-	 QmXjF2MVAhL7dT7JXPZ5DYPYsld+GpPsTcgLoRzQqeExNFsx8g5WMdihzTJomdpUYJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797608464;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pEqrTqSfErJ+r+uqr8EStFiumZr6e0xpGYufXwpiJi0=;
+	b=fMKROruza00sB/IVQqInluuHD1pgkS1hcJftDP0kU9wWxrro4Q0SGBHl36gCy58T2O8l
+	 XOz1yiSwTAby1ofcFd2UZPP66dVMXmwbRzRXbSXLAgZ2UnL0HhKrYJrkVWWh1cRuJhwMb
+	 edT8SkDYJAJ8UGQHhH4Cq8W9OpTtdfQBbnFnA3NJGKP3RQaE9lAMaI9o0dOGBGojoSt0l
+	 zMY1al37aM/UYpsORgrtj99m3oaA4Qtcflok55F3xIPhwpFbqMgqfg+i5IZwu34TB6BwB
+	 m05UItwCW0PGq/qJhE6RFwcQVWzKJPNUO40blszqXAopM02HHtjmtVF6B0W3f3gwooQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p1zPi/nj";
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57CD3606A32E;
-	Fri, 18 Dec 2026 15:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57CD3606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xeYMb-000000003bF-1JFp;
-	Fri, 18 Dec 2026 15:40:51 +0000
-Date: Fri, 18 Dec 2026 15:40:48 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Hans de Goede <hansg@kernel.org>, driver-core@lists.linux.dev,
-	linux-bluetooth@vger.kernel.org, linux-wireless@vger.kernel.org
-Cc: Nikolay Bryskin <nbryskin@gmail.com>
-Subject: [PATCH v6 2/3] wifi: iwlwifi: use device_schedule_reprobe()
-Message-ID: <0edc628a991f0c66d291ad56e36a13bdae41bfac.1797606332.git.daniel@makrotopia.org>
-References: <cover.1797606332.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53BCB606A32E
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 15:41:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53BCB606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p1zPi/nj
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c56bf0629c1so134628166b.1
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 07:41:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797608463; x=1798213263; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pEqrTqSfErJ+r+uqr8EStFiumZr6e0xpGYufXwpiJi0=;
+        b=p1zPi/nj6IUaHbvlMjgOfZBEWxYez864wDCLUpfTF8davTUm7g3jUfbrK82AFqyYvK
+         WL1rxu5Jw72HWdkja9BSKfKaEN7XQXznFBVZVW4UZPY2KaxraB1ske/nmeKoc6YUstqs
+         /glMZKR6ghxidBsqhQ6mmRCwkhsmpAtOGIhDGs+jEgiNelYatq2AdqvkCiidE6gI35Mz
+         AEKS7XKY5aiNvJYt0woMwpl6kjcYH8KBM/i/T6ev7JhCjV+UjFxJQ1g7oyJuqY5sxIa7
+         MiB+gQlY56kecbkXxzbo5uTy7j6z8bMhXvCxB9HhMZD7Y11FHWpwMMiRlT3z591aLYc2
+         olkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797608463; x=1798213263;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pEqrTqSfErJ+r+uqr8EStFiumZr6e0xpGYufXwpiJi0=;
+        b=zVosvGpA6talGpG9zoChh4NJiVkmkLmPkd9bldVQhzmmepRE8GApkXaNnKprMWAMkc
+         PnJJHtX5sU+led8zPbjanorxIoeSrJG/5QiNx4Z7bN3Y7zGay/Tcdbln1GpYEU54MVdx
+         Ur+8OBwlLDNiqCV3ko4Fa8Jm+Ko1W7XJOjw4xzplgMJdg72Sgf1rdhSbBLEBc8zOcegi
+         rhR1b0qTNFgg2kz4hfAVHcsYBC/7HgYmTJSz/naLBo8zktse5piDQKdzH4NJ+GnkwAZD
+         6W9FAcblGKhJ0Fra+s1aogGt7BfPHupT8vg9hWrY8U6Lnl+5G2sIPBshqNi2LcXTPIJK
+         TpUA==
+X-Gm-Message-State: AB4q+uEYajbqYrIt9/OpE5T6ESCshTBGVLsiCCo66LErsxeLJJ8TED/t
+	RICakKp1pIxyRvLW9tu3tHysnOjEpzNv4vlrtgRW4/eVbcNVp7RcxcQlyqDNY0fN
+X-Gm-Gg: AZFdTZcXYgIkuPnSwJbh9iIxODaQPciGxKo28DO4C51w80ahQ6q2IDuqLTxVe92Rb/r
+	DYr/N8ZbxVMqnpc4Meq4B+pIKujgFTIH+8wJJsHDNxydiz1uQ1ncbGRkvszzDGJZU19t9fvRtjf
+	CsDcymGn9Vcr5GCXBAZMgu8zmm7CpITya+q8lWxz996qCUJO3Vn+nUMKgZxXLThYkLj7Otrsvmp
+	wIS6YA0loNwLsWqxu4WtwzopRVndhouWzsN/FAtLlv85ixND+ks9NFS2eB9mVE/FYrHq3S4dme1
+	NIqZ4PhO8n2xlCl8q1L74P8SvMw48HzLtJVixHnO06WNYopGMxFa+JSGc7ZC7o7JJAUcJQL8agb
+	g4kGICV6zEPgT6dYZSCX4dkg/OMJSc/dPQCen8JM7UeP6n2YXbbodSuhJa00mn/4VMHMekZyOOh
+	+0ZJSI02w02wFeZLnFR1rG7am9snYhKgIN0A3N6v/j/kNmf3GUCeBf5m8kO3uQkByhM7xnhdIo3
+	Wm1Gws/alp4Dlro+2lgTcuIfH6LU6qEwSUdrikWy9r5REdiCb8hlsViVgyuXTekNFtHzyCfxa5L
+	6m+bs66JJSQMj+adTfEdRSp8BHYh4PUsjR+DycHvGBhVzWJiFqCUIdmFMj/Jku/EbVYD+r5OYEy
+	S
+X-Received: by 2002:a17:906:7956:b0:c52:75aa:9bc0 with SMTP id a640c23a62f3a-c5990f42a66mr22012066b.11.1797608462507;
+        Fri, 18 Dec 2026 07:41:02 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56c089cd56sm64587766b.44.2026.12.18.07.41.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:41:02 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless-next] wifi: brcmfmac: flowring: return an invalid flowid when no ring is free
+Date: Fri, 18 Dec 2026 16:41:00 +0100
+Message-ID: <20261218154100.558614-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,91 +95,57 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1797606332.git.daniel@makrotopia.org>
+Content-Transfer-Encoding: 8bit
 
-iwl_trans_schedule_reprobe() runs device_reprobe() from a work item in
-module text that ends with module_put(THIS_MODULE), so a concurrent
-rmmod can free the module while the work still runs, and a stale
-re-probe can undo an unbind. With the work held just past module_put()
-by a test-only delay, rmmod ends in a lockdep oops on the work's lock
-class, freed with the module. Use device_schedule_reprobe(); both
-callers run in iwl_trans_restart_wk(), which ->remove() cancels
-synchronously.
+brcmf_flowring_create() returns -ENOMEM, as a u32, when every flowid is
+in use or the ring cannot be allocated, while its caller,
+brcmf_msgbuf_flowring_create(), checks only for
+BRCMF_FLOWRING_INVALID_ID. It then queues the creation of a ring with
+flowid 0xfffffff4, whose worker writes the DMA address of the new ring
+to flowring_dma_handle[0xfffffff4], and brcmf_msgbuf_tx_queue_data()
+queues the frame to flow->rings[0xfff4], as brcmf_flowring_enqueue()
+takes a u16 flowid. Neither index is inside its array.
 
-A pending re-probe no longer pins the module: rmmod succeeds and
-cancels it. iwl_trans_pcie_removal_wk() keeps its own module reference;
-it removes and rescans the PCI device, which is not a re-probe.
+Return BRCMF_FLOWRING_INVALID_ID in both cases, the value its caller
+checks for. brcmf_netdev_start_xmit() then drops the frame.
 
-Fixes: ac1ed4163b5a ("iwlwifi: mvm: reprobe device on firmware error during restart")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
-v6: no code change; a restart while a re-probe is pending joins it
-    through the helper; the message names the PCI removal work as out
-    of scope (both from Sashiko AI review)
-v5: rebased onto linux-next; no changes
-v4: commit message updated for the reworked helper; add Fixes:
-v3: no changes
-v2: no changes
-v1: initial RFC
 
- .../net/wireless/intel/iwlwifi/iwl-trans.c    | 40 +------------------
- 1 file changed, 2 insertions(+), 38 deletions(-)
+Notes:
+    Compile-tested only: the mainline driver does not run my BCM43684 (it
+    needs the BCA host interface, about 60 patches that are not upstream).
+    My tree has carried the same change since November, as part of a lock
+    for the ring table; I did not fill the table on purpose to see it.
+    
+    This does not depend on the v3 of "wifi: brcmfmac: delete the flowrings
+    of an AP that stops or goes down", which also touches
+    brcmf_flowring_create(); the two apply in either order.
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-index 93d97c39fdd24..719a125095f00 100644
---- a/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-+++ b/drivers/net/wireless/intel/iwlwifi/iwl-trans.c
-@@ -79,47 +79,11 @@ void iwl_trans_free_restart_list(void)
- 	}
- }
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
+index 35cbcea0abc9..b75b18f29e33 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/flowring.c
+@@ -143,11 +143,11 @@ u32 brcmf_flowring_create(struct brcmf_flowring *flow, u8 da[ETH_ALEN],
+ 				break;
+ 		}
+ 		if (i == flow->nrofrings)
+-			return -ENOMEM;
++			return BRCMF_FLOWRING_INVALID_ID;
  
--struct iwl_trans_reprobe {
--	struct device *dev;
--	struct delayed_work work;
--};
--
--static void iwl_trans_reprobe_wk(struct work_struct *wk)
--{
--	struct iwl_trans_reprobe *reprobe;
--
--	reprobe = container_of(wk, typeof(*reprobe), work.work);
--
--	if (device_reprobe(reprobe->dev))
--		dev_err(reprobe->dev, "reprobe failed!\n");
--	put_device(reprobe->dev);
--	kfree(reprobe);
--	module_put(THIS_MODULE);
--}
--
- static void iwl_trans_schedule_reprobe(struct iwl_trans *trans,
- 				       unsigned int delay_ms)
- {
--	struct iwl_trans_reprobe *reprobe;
--
--	/*
--	 * get a module reference to avoid doing this while unloading
--	 * anyway and to avoid scheduling a work with code that's
--	 * being removed.
--	 */
--	if (!try_module_get(THIS_MODULE)) {
--		IWL_ERR(trans, "Module is being unloaded - abort\n");
--		return;
--	}
--
--	reprobe = kzalloc_obj(*reprobe);
--	if (!reprobe) {
--		module_put(THIS_MODULE);
--		return;
--	}
--	reprobe->dev = get_device(trans->dev);
--	INIT_DELAYED_WORK(&reprobe->work, iwl_trans_reprobe_wk);
--	schedule_delayed_work(&reprobe->work, msecs_to_jiffies(delay_ms));
-+	if (device_schedule_reprobe(trans->dev, delay_ms))
-+		IWL_ERR(trans, "Could not schedule reprobe\n");
- }
+ 		ring = kzalloc_obj(*ring, GFP_ATOMIC);
+ 		if (!ring)
+-			return -ENOMEM;
++			return BRCMF_FLOWRING_INVALID_ID;
  
- #define IWL_TRANS_RESET_OK_TIME	7 /* seconds */
+ 		memcpy(hash[hash_idx].mac, mac, ETH_ALEN);
+ 		hash[hash_idx].fifo = fifo;
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
 2.56.1
+
