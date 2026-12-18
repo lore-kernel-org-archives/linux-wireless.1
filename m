@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797627914;
-	b=J7L+XxKVGSFO/PEeH9qQjTC3zp7tjV0If7CZW32Tc27h4+WDmeovmeNsKGm8LOMAjN2K
-	 vtkAXmj3XrzEfTpsE7ttDQnL5bzlntP0GYjzI8K/35J1VGJoceZj7SJIkQXUm/y1RaeZh
-	 dv40vgl7jVX46n13SfLaZ0MVLnUL4GipxHz56F0ztoLfM25XCS4AUPAQT8hbHAPXl7TT5
-	 BHeah3tb0DRx+yIYr+Ae0TTPCqrSvloAqFwgm7CmGfJRM2M7q/KNIoXVFr8OfDG24qB2d
-	 ITqO5apEuzHK7IIa8JgDzQ3tvQn9iRb6QEACSUcDO6m4S7XHN4b7ZJ3wZWMlEpefOSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627914;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V21JlwxaJ1o+fatYe25wOIGqQx7UbhHtEdTd3OQ6dGQ=;
-	b=g9j/uL3vk22+BEjglufhi/C2MbNfPJfxjpSy2E8lujMAvk7nURroYgGaayGJ1j49FenD
-	 /fgwaAZZ5+PK5APyLrx4aJkdWPnkHPxPtyT/JI9/7Lsue3IWiSZwSXFr/q0wg1sVL2DoY
-	 NbXA8cIaLm+ObOfh1AdjtnkjVU1FbghCtlSFMuS/BIbxKT39VxGTLggW7reRp1MdEseOw
-	 Z0utz/QfBG5iN8XhRZCkGoHCxB3YNrQxz9L0UC1ZCDtZQ96cDNAeZ+tV71IdrZ6XWxdc1
-	 iY+4oQoUJ3klFQ6F3mhwolwk443j2YgJuB5npnK5tpljoAOxYU+twiqTFIbEBGtVFHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NI5MaMr9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBDA606A339;
-	Fri, 18 Dec 2026 21:05:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NI5MaMr9
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797627913;
-	b=DEoECDpU2rNycBRyMd4XBCdWbM6urCFjLihINqG4ap+QhS5uC60CTHX90gLWmYASDnfJ
-	 VMlqTzd8T21I+LKlbjWlQDvrOC3A/k4KM5Qo8mltdI1UjLB7GvoSGRoqVWN+JOzHVMHxX
-	 1iK0WSWHAhD8hzADB2E07nte9l6FTmNvrunPrb48XSFD9oL81M7DvYZXdSWW9bzYScq9Z
-	 Gk/NGLK/DJ2A2mZrIs9gMvJ7Q2sEMZF2JCv35+Yh4bSVzd8oL3yK6SjY/NWIJ8ARIrVeq
-	 JnYvslOIzsrca6OP5fTPTyYA5t4ZafPRRVN955um9SH64wEZ1p3AVoxRlZ7OcTtzkWw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797627913;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=V21JlwxaJ1o+fatYe25wOIGqQx7UbhHtEdTd3OQ6dGQ=;
-	b=ReOgI+idnhdZK1S2Cp9Efud4RNPnGIVsDnN2p3FY7nltny8UXibVca6BhsO3PdEDOYQ4
-	 bt4isOroJVg+HS3xv5ezshCWRmiexD8Pu2ZGJvRRAoFecZlyHg0BhydrWRk6DCzsCWWAV
-	 CG8InxKASQKaNQERK7bzsVhA4MPvasZMM9Le18Pgq+XxG/ZxmYEPdYbxc2hpPMCPnUpjg
-	 OMpwdV6bHbD3lJOPcyWx2RDer+bJ7icqgiPTLYVtZVjmMkI2li/xJzZ6E+Kw0rcm8uErS
-	 1+dRVTQ1n9GbmuXKCRQMw+oW7FDqOcY6dc2LN5gIv01GokQUiZ6TRCSBRA1QsHmQ+Wg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797629186;
+	b=nARpO7rzuIdL6lfZiRNDvCBcianjQbDYpKza7nD4K9PqWBaT4BMGuP85XYBfLBOMHZuP
+	 BG4VWED9MBxpFdIbYSNKLxjzW2YaadPMGKYqprVgNopJFVfwV7yA7bKXO3WLPVk8d271o
+	 6RrN1HNVKw41BtNZVsiFOybAoB9XYhJnO0q3IMAuF3QQ9396oo7qCp6+eZHDKAZK38PUB
+	 yH9KaOUP5T63++ST45MDQVOZHWYdPopvC+6OAv/o0z142cJA3yZVdxWBaIqqp3Tk0hgMc
+	 oMeeBJoRY5WokpJg57w7WQI8RhJaCSQd5eAedolz7gYbHhFfkDB89hsKKGHLOS5tAnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629186;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Ig0x9QitLQfQt5przZsZAyckIsVhLVdFGR/nQQ5bDvo=;
+	b=eoAlkQMYe+sWzqYP88Kj0MzezslUIfjDnyHZSW/cbXKB0AwpV5HBwvMKmw+/Yt+Ehvt0
+	 ENu++oOOvl5X2/AfexU+lrIbJg5h8Oto6UsRMvHLQxA53zOQhjxTERjouVHR0uzvYPE8I
+	 CaguSuAECQKR6Qmmk6tTBAtZRfM7FfN2mHQaCuVBQRNC6YG5sSqJUgYHYvahongaUqYg+
+	 a60y1mCMVwZc22CLGhovKbbi8EVYa3FIEul3w4tgIibCUZ2jW3Djz6PEkM46p/2pfSGLl
+	 fzdEHiQ+a6msXCRRF2R6yauWoCrM9a4pdEu2nj9z0BxcZxGSglJL8F0VM+42WyFD9xw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CcmRKzCn;
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CAA6D1F000DC;
-	Fri, 18 Dec 2026 21:05:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627913;
-	bh=V21JlwxaJ1o+fatYe25wOIGqQx7UbhHtEdTd3OQ6dGQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NI5MaMr9PY0MZK7TgbyrcXmNUl95WWACSzzxv4adoW5db0EoT0JF82VZbHqCOE+91
-	 qTZRaQP7Mp01H7SMP/9npTdpKGYgwa5qU6mwozhCPxJX3oUSE7P33Cbch2Gw5h21Xq
-	 OxdCnuzSHMEoAY2Qg+AVJPY5BhSG9jqKls7Wl1dCvlZgbcFKx5MgnsIKcYn1MzQASb
-	 WiPCO6XoY3ijjzvMEFlc9H44XkmS2y3EvFSrUMvMyUD9doYfrt9CFrCL2zYyHaKFZl
-	 IKl+SFw4JFu43PEYgC65WdJ8mJ216wiB2eya2nWoB2b1o+ErejwmMy2/Aun8XxevlF
-	 twp77R73ymCdw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4F5C7554EA;
-	Fri, 18 Dec 2026 21:05:12 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 16:05:12 -0500
-Subject: [PATCH mt76 v2 2/3] wifi: mt76: mt792x: reset on vendor request
- -EPROTO
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85924606A32D
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 21:26:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85924606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CcmRKzCn
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86649c37069so98317a34.3
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 13:26:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797629185; x=1798233985; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ig0x9QitLQfQt5przZsZAyckIsVhLVdFGR/nQQ5bDvo=;
+        b=CcmRKzCnwHIGRAJ/fbZjT7DeqcuTONi3rdskCSafJ8tiIt/6Qmw6e2Dz6605SR5TmR
+         FD/jRbzyNeTg9y/C7MsHSXgEyGjaowMDEJ1fLr4zWrMxuOdMK3yR1DiCPIQsNdBbGRZ4
+         Rbay14ECudTGCBLNZ6SEKbFRU4VN7QQ5U0ROOGdurAJJXrz/OcYs7/kOd2CqdY5umvTh
+         2LUFukdzzRDKd+MHgvLvLgfHw3XmDvzXT8zCZBGLanjjOc4KaSa0QfTHxKn9+UjPFV1E
+         Q2Ew7LNZY0WXnZ8h30JxDphgeHjQu7zXpn1G7ZIPZWmxbIR33hu/+tRRY6xuIPVwwC4d
+         LlaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797629185; x=1798233985;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ig0x9QitLQfQt5przZsZAyckIsVhLVdFGR/nQQ5bDvo=;
+        b=ymY+UOLU6tvm/cbU7jzMXptNfGKU0UTR2i/XuVn4ijeT7J0+EjcL1nVN151M+F2Gbj
+         79lKCY7rc9TKBz70JHLUv9HuDbebFMdNE2KRilZrQcePFZh7F9aFRitSPqxP+YXmQaU6
+         5eA4kYFmtxPMrJwBlWYPgLK7xKT2Kfuh/phpXnJU0CFcmUIZ97L7A3ATGB9p0tUIxdpv
+         uDNcacJWsK9tREP0URiaqEts99mtJkXYp5iy7meGgMEo5zeUCjyS4+ovgJzqvcIuHxRU
+         65fypZm7ywoSL7AkemifTyRUy0ERnpnf/N7/nHW81wxiriM+UI1zpC7Sve3xWSjEzBkY
+         g6bQ==
+X-Gm-Message-State: AB4q+uHAFgBszLP+QgVj3XGxM+PcIgacO/5sIan7s0rsJ57/EXWil0Kf
+	omYZZj4Yi3cevePMT+u+pHjC6YlPMuT3xthGX1mDu9X555MSVcAUYgC9
+X-Gm-Gg: AZFdTZfHcx1PX2+ifcIYIvqxIRcDtrg12IjFmCRTnBax0e056pEQrSn9Agr6P5iB9lV
+	6U/JxgaEuOaORYzG99SfGWtA18lWv5jJnt/OIqR6LE/mhsjgvk2tFBSfFww2w4eNTftR1UH8adx
+	kMLxHPJ++YBy/1VD3RKF4LU+7mVTqMOpF+wdxw5SUvq88dCW+f8Ob51yisu01/PYBc8wmuTLLtv
+	zpk8kU42yXFXn1h8deLuQB+sekbIYkgFQaZJg4C0TTdGL2CX0JISP8KUaA+J9ji1FFBwhr6SeWU
+	M5NNbCfjxNPY6YnB2q6v5sj7a5Bm5Rofsd14OTZoIKuSgNZw7+3iSwQ3VXkYqeNlIF5rfGXPFeF
+	P2sYQOfep/Zlp80wDByCA50KPuhGcUrqzdrKqc/66ThtsjgL98Iqjb5hHunj89AAdXPW2MXybNu
+	mt72zkdrZ/R/5jET7A1lpDrvk6R10SNZi0nVWRhAaD+Ha/npd027rituTzqKu6O6GiwqGeuDGuz
+	6pZJnu9NRhKO5KbXeZnYP3uF1t1Kf3ZUnDyvzO+z9NWwOSBRCJ2wMws8KMd4B1OUa/klgFqLM0c
+	XN5bPCszCr9y9QcpwJtc4+JyU17RZckaB95nGV+e4IcKgYW+ipX47YJQzTOO+Vj7CeP4XdOalC9
+	iuGUE8FaOV7H+2jGWFhrbFvZVS7xx4KPkaimLYaKXnDdBLNgciBUPOtx/dINk1wzrQZxbc2HLGi
+	D5
+X-Received: by 2002:a05:6830:3911:b0:862:a48e:24d0 with SMTP id 46e09a7af769-866304c4f66mr4899130a34.24.1797629185413;
+        Fri, 18 Dec 2026 13:26:25 -0800 (PST)
+Received: from localhost (dhcp-ip-130.corp3.michonline.net. [69.41.0.130])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961e0fcesm12638287a34.20.2026.12.18.13.26.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 13:26:24 -0800 (PST)
+From: Collin Rose <collinr@gmail.com>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com
+Subject: [PATCH wireless v2] wifi: brcmfmac: use legacy MBSS when interface_create is unsupported
+Date: Fri, 18 Dec 2026 16:26:21 -0500
+Message-ID: <20261218212621.42563-1-collinr@gmail.com>
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <CA+d3OrdhgXy8Dhfi_V=9sEqU=FK4tDzt4HVgOz9Uqw7OTP+8Jg@mail.gmail.com>
+References: <CA+d3OrdhgXy8Dhfi_V=9sEqU=FK4tDzt4HVgOz9Uqw7OTP+8Jg@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,195 +99,85 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-a80ea67b-v2-2-1153167fdeba@proton.me>
-References: <20261218-b4-disp-a80ea67b-v2-0-1153167fdeba@proton.me>
-In-Reply-To: <20261218-b4-disp-a80ea67b-v2-0-1153167fdeba@proton.me>
-To: Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>
-Cc: linux-usb@vger.kernel.org, WangYuli <wangyuli@uniontech.com>, 
- Rong Yan <rong.yan@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Shayne Chen <shayne.chen@mediatek.com>, Deren Wu <deren.wu@mediatek.com>, 
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Xu Rao <raoxu@uniontech.com>, Hao Zhang <hao.zhang@mediatek.com>, 
- Nelson Yu <nelson.yu@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797627910; l=7862;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=NNIBvwxDxVgqlTdYJWKNzJlZkc6ATX16sF/3S/PrGKY=;
- b=97Qd4fZ7PJmG8xQI8lfykO8VRGDXAd8B3sMx7EdPeCy02Y0Q2evw50H2F/wb6X5pCURnK80mf
- C6dvp+lqWRUDmukcN4wUK6cppgAAJllbOTOZROz4kZsKKqDBN/7acxl
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Firmware that predates the interface_create iovar, for example BCM43602
+firmware 7.35.177.56 found on bcm53xx routers, cannot answer the version
+query that brcmf_cfg80211_request_ap_if() sends after interface_create
+v1 and v2 have failed:
 
-Since commit f1b1e133a770 ("wifi: mt76: mt76u_vendor_request: Do not
-print error messages when -EPROTO"), __mt76u_vendor_request() handles
--EPROTO as -ENODEV and marks the device removed: an unplug can end a
-control transfer with -EPROTO, and the retries used to fill the log.
-But a transfer can also fail with -EPROTO on a device that stays
-attached. Then every register access is dropped, a chip reset does
-nothing and nothing resets the USB device, until the driver is bound
-again.
+  brcmfmac: failed to create interface(v1), err=-52
+  brcmfmac: failed to create interface(v2), err=-52
+  brcmfmac: fail to get supported version, err=-52
 
-For mt792x-usb, handle -EPROTO as a hung bus, the same way as a request
-that times out: stop register access and queue a USB reset. The request
-is not tried again, so an unplug still does not fill the log. mt76x0u,
-mt76x2u and mt7663u keep marking the device removed on -EPROTO.
+The function then returns -EOPNOTSUPP and never reaches the bsscfg:ssid
+code a few lines below, which is how this firmware creates an additional
+AP BSS. Before commit 1562bdef9251 ("brcmfmac: Fix AP interface delete
+issue"), that was the only method used, so adding a second AP worked.
+Now the add_virtual_intf call fails with -95, and because hostapd
+configures every BSS of a radio together, it disables the whole radio,
+including the primary AP. A guest or second SSID therefore takes the
+primary network down.
 
-Fixes: f1b1e133a770 ("wifi: mt76: mt76u_vendor_request: Do not print error messages when -EPROTO")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Treat a failed version query like an unsupported version. Set the
+version to 0 so the switch default reports interface_create as
+unsupported, which is what already selects the bsscfg:ssid path.
+Firmware that answers the query takes the same code path as before.
+
+Tested on a SmartRG SR400ac (two BCM43602/1 PCIe radios, firmware
+7.35.177.56) running OpenWrt 25.12.6, which builds this driver from
+backports 6.18.55 on a 6.12.112 kernel. Without the change the second
+AP fails as above and both radios are disabled. With it, the driver
+logs the unsupported version, creates the BSS through bsscfg:ssid, and
+a primary and a second AP stay up together on 2.4 GHz and on 5 GHz.
+
+Fixes: 1562bdef9251 ("brcmfmac: Fix AP interface delete issue")
+Cc: stable@vger.kernel.org
+Signed-off-by: Collin Rose <collinr@gmail.com>
 ---
-Test setup as in the cover letter, "before", "after" and (v1) as in
-1/3's notes. One vendor request fails with -EPROTO after 15 s of
-work, and the MT7921U model stays attached. Before (v1): "device
-marked removed", no USB reset, no vendor request reaches the model
-again, a chip reset through debugfs does nothing, and a scan started
-5 s after the error had not returned after 120 s. After: "marking bus
-hung", the reset 1.06 s later, a new interface 1.73 s after the
-error, 200 frames on it, and no other reset in the next 30 s.
+Changes in v2:
+- Resend with git send-email to avoid line-wrapping the diff.
+- Spell the historical reference as commit 1562bdef9251 ("brcmfmac: Fix AP
+  interface delete issue") per checkpatch.
 
-The same on the MT7925U model: before (v1), "device marked removed"
-and no reset; after, the reset 1.065 s after the error, and a scan on
-the new interface with results. With the init fix named in the cover
-letter, an error inside the init work of mt7925u gives "hardware init
-failed", no interface while the bus is hung, then the reset and a
-working interface. Without that fix, the init work goes on to the
-WARNING in wiphy_register() (v1's notes, with v1 of this series).
+Notes for reviewers, not for the commit message:
 
-At an unplug. An unplug can end a vendor request with -EPROTO before
-the USB core sees it; with 1/3 the reset waits at least 1 s, so that
-the disconnect cancels it first. The error on a device bound for
-15 s, then the unplug 0 ms and 150 ms after it: one line, "... -71,
-marking bus hung", no reset asked for, and the next plug works. A
-test build without the 1 s minimum, the unplug 0 ms after the error:
-"queueing device reset", and the reset starts less than 1 ms after
-the error, before the unplug, as in v1. The unpatched tree also prints
-one line, "device marked removed" (by reading).
+* brcmf_cfg80211_request_sta_if() has the same early return, but it has
+  no legacy fallback to reach, so I left it alone.
 
-The first request in a resume (pm_test "devices"): "marking bus hung"
-in the resume, and mac80211's two WARNINGs for hardware that does not
-come back (ieee80211_reconfig() and drv_stop()); the reset runs once,
-0.82 s after tasks are thawed, and a new interface comes up. On the
-mt76 tree at b46b0a6506b6 without the patch (v1): "device marked
-removed", the resume returns 0, no reset, and no WARNING: mac80211
-goes on with a device that has no register access.
+* The run above was with the backports copy of the driver on a 6.12
+  kernel, not a mainline build. The changed hunk is identical to the
+  current wireless tree. I have not tested other firmware or chips.
 
-A chip reset asks for the USB reset twice when the vendor request of
-its bus check times out; with this patch, by reading, also when that
-request gets -EPROTO. The fix this series is on top of makes that one
-request for each binding; its notes have a run with the timeout.
+* A change of this shape was first published for a Netgear R8000, which
+  has the same chip and firmware, in patches/861 of
+  https://github.com/88plug/netgear-r8000-plus (GPL-2.0). This is an
+  independent port to the current tree and a re-test on different
+  hardware.
 
-A request in the probe, by reading (not run on v2). Before the DMA
-init, the error fails the probe with -5, and its error path cancels
-the reset. Inside the DMA init, the hung bus reads 0, the DMA polls
-end at once, the probe returns 0 and the init work fails (on mt7925u,
-with the init fix); the reset comes 10 s after the bind (1/3's
-wait), as for a control timeout there. The review of v1 [1] asked the
-DMA init to fail on a hung bus; then the probe's error path would
-cancel the reset, and the interface would stay unbound until a
-replug.
+* The downstream OpenWrt pull request carrying the same change is
+  https://github.com/openwrt/openwrt/pull/26697
 
-On real hardware the error has only been injected (v1's notes, with
-an earlier version of this patch, without 1/3 and without lockdep):
-on one associated MT7921AU, a kretprobe on usb_control_msg()
-replaced the return value of one vendor request with -EPROTO.
-Before, every register read 0xffffffff, a chip reset did nothing, and
-"iw scan" did not return in 198 s. After, the adapter was associated
-again 6.6 s and 14.2 s after the error; btusb set Bluetooth up again
-in 138 ms. That shows the reset path on an adapter in working order,
-not what a real -EPROTO looks like, nor that a reset is what it
-needs.
+* If you would rather not print "not support interface create(v0)" at
+  error level for old firmware, I can send a follow-up.
 
-Why only -EPROTO: it is the error that the driver turns into
-"removed" today. -EILSEQ and -ETIME, which host controllers can
-report for the same faults, are retried, and a request that still
-fails after its retries is handled as one that timed out.
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Kernel reports: as in 1/3's notes.
-
-Changes in v2: code and commit message body unchanged; subject
-shortened; notes rewritten, with the probe cases above [1].
-v1: https://lore.kernel.org/all/20261218-b4-disp-1d164c1d-v1-2-3e4a4e9c9e3a@proton.me/
-
-[1] https://sashiko.dev/#/patchset/20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me?part=2
----
- drivers/net/wireless/mediatek/mt76/mt76.h       |  1 +
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c |  6 +++++-
- drivers/net/wireless/mediatek/mt76/usb.c        | 13 +++++++++++++
- 3 files changed, 19 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76.h b/drivers/net/wireless/mediatek/mt76/mt76.h
-index 215e8456219b..fecbd240032b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76.h
-@@ -723,6 +723,7 @@ struct mt76_usb {
- 	u8 out_ep[__MT_EP_OUT_MAX];
- 	u8 in_ep[__MT_EP_IN_MAX];
- 	void (*ctrl_timeout)(struct mt76_dev *dev, int err);
-+	bool ctrl_eproto;
- 	bool sg_en;
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+index 46714d871..87aabb7cd 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
+@@ -760,7 +760,8 @@ static int brcmf_cfg80211_request_ap_if(struct brcmf_if *ifp)
+ 					 &iface_create_ver);
+ 	if (err) {
+ 		brcmf_err("fail to get supported version, err=%d\n", err);
+-		return -EOPNOTSUPP;
++		/* Old firmware: use the legacy bsscfg:ssid path below. */
++		iface_create_ver = 0;
+ 	}
  
- 	struct mt76u_mcu {
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index 9a3ef25c26b6..d354876a19ec 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -317,6 +317,7 @@ void mt792xu_reset_work_init(struct mt792x_dev *dev)
- 		mt792xu_reset_rec_get(interface_to_usbdev(usb_intf));
- 	atomic_set(&dev->usb_reset_pending, 0);
- 	dev->mt76.usb.ctrl_timeout = mt792xu_ctrl_timeout;
-+	dev->mt76.usb.ctrl_eproto = true;
- }
- EXPORT_SYMBOL_GPL(mt792xu_reset_work_init);
- 
-@@ -582,7 +583,10 @@ static void mt792xu_wait_udma_idle(struct mt792x_dev *dev)
- 
- 	mt76_set(dev, MT_UDMA_WLCFG_0, MT_WL_RX_FLUSH);
- 
--	/* after mt76_set() above, a device that is gone is marked removed */
-+	/* After mt76_set() above, a device that is gone is marked removed.
-+	 * One that got -EPROTO has its bus marked hung: the poll below then
-+	 * reads 0 and returns at once.
-+	 */
- 	if (test_bit(MT76_REMOVED, &dev->mphy.state))
- 		return;
- 
-diff --git a/drivers/net/wireless/mediatek/mt76/usb.c b/drivers/net/wireless/mediatek/mt76/usb.c
-index 6e0c783f59c4..402fb28b43cc 100644
---- a/drivers/net/wireless/mediatek/mt76/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/usb.c
-@@ -36,6 +36,19 @@ int __mt76u_vendor_request(struct mt76_dev *dev, u8 req, u8 req_type,
- 
- 		ret = usb_control_msg(udev, pipe, req, req_type, val,
- 				      offset, buf, len, MT_VEND_REQ_TOUT_MS);
-+		if (ret == -EPROTO && dev->usb.ctrl_eproto &&
-+		    dev->usb.ctrl_timeout) {
-+			/* The device may still be attached. Stop the register
-+			 * access and let the driver reset it, as after a
-+			 * timeout.
-+			 */
-+			atomic_set(&dev->bus_hung, true);
-+			dev_info(dev->dev,
-+				 "vendor request req:%02x off:%04x: %d, marking bus hung\n",
-+				 req, offset, ret);
-+			dev->usb.ctrl_timeout(dev, ret);
-+			return ret;
-+		}
- 		if (ret == -ENODEV || ret == -EPROTO) {
- 			if (!test_and_set_bit(MT76_REMOVED, &dev->phy.state) &&
- 			    ret == -EPROTO)
-
+ 	switch (iface_create_ver) {
 -- 
-2.56.1
-
+2.48.1
 
