@@ -1,107 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624745;
-	b=3AD+NrCcYUNe7J41fc2sgw11+ZsvLX0pHBZZwyQoGgQtYjsNS9bAn53hOANiw8nzehqZ
-	 akMtj3kOO3qBTOlfZNCYGlYm6MgYAaCB28Bm7ETfLXK+8Cq+1deJlZHFZBX/NmFoxjJQY
-	 L4jXEQxzdGQEo6ZpPGWt7DKsnXIhKDgFAcMMymk/RXJBfj6vmZ0ybA3uSGdgkwv7BdHwG
-	 LKXcY/kSuxtrlrdkdCo2kADIgbF3A3pwUm+SRltdmVTFPGapsnlSV0LZS1ozY7rgNuTiF
-	 SGI0VhdMJD9Q8CI1KxyMZWs+jAuyjQzGqVllN6Ei1fnttjKwcI5oSUwcedWb/GYuM3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624745;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=ICmaJFdLp3l9jZgWf+pXY8oyU5q0XcXmXnhdOfL3r3U=;
-	b=2oEAEiOMMvPSPI1+toyXC0Isd+uj5jopxf+hZTKIoupOYYftrAGfwbkFgv9aZ+u0n7uX
-	 GHQ7LbjfPRbZ3I9z0GE8H/QS229I+rqnB3j+spcTdPAXJmjWagU/GMPSSzb2Wc4yudxu5
-	 G3VSG9saDXuDpQqZ1cMoMgeQ2TKV1LPH4Q4HOj8sr/3APnhWCwv192WqoV5KZQK9h1jvz
-	 IHGzypwqX+ZQSpsWn8Yk+s+XAyavdITw1WHhVA5MeyrXWu6kC7qVYuxFK2nJannvIYBtj
-	 UYX6PFxgZ5E1N0wzh3fv9pfy5nzMk9r3g0aUrkSenieVaFvha0etahNJd8sHX6bKioQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Qzul5rMs;
-	arc=none smtp.remote-ip=209.85.210.227
-Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797624971;
+	b=tVMx9V+X8CCAQTEnMRV7zWcNOuHkMEW1LKAnA/EwvnJ7BE/gKr5P4gdmoJWdWu44T3ir
+	 d8Wpjlg2U8d+EnSllx9yvawtHGG7mnpiSftOnrZKCrngVkPI/D8GuVOWV2zmh7Qek8mEh
+	 VYmdrtoJaIj8rhBLkfs1oauT8OLHBazvdCAsnwcYDKqwAH/HO1GD0RVTQ4C/LrUROc4aT
+	 CGiM1CF6/bEbnwAVdYMW64XNqIOP3ayNytcToYuZcvlQh39opOC5+MpCfISE/dKEtjl0L
+	 L5l7fd40TrLjADP87KuzUUGkDhjxIbacH1uhkkNJWMVlQDkW8Ngg06woF3sp1TBU1Wg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624971;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=;
+	b=TKf0qWb++U9YXX0ZNZ/3GscOUmEYihmaNQPAx7pOBP7BAxxJxVzdSbFxR5n/aEWY5eFu
+	 HiskDVYsBzY8XdMZhO2cQky6hkgNTetROFXIQ/6W7iDnGm6UfwPy2hwyzSjpcM9me0N7D
+	 uVuSfOa4/A+OWSPfnNQ3VaIB9ZjHlY8p+D9cyNwMn5OzXFB5qt6RM7sITzEYqmzvLpynK
+	 X7TjofiBwA9NTi1scxRg13qUFW21e8cYX42FIc9G2c6orYTmNEOT2Q09bm6VH8cqP2EBw
+	 rbIplLtZPQPb/avV1tFDgQoiUcHZGHTPTTCbhO2Mb0KTk3XSX6BBWoK7ZR9i3qLix/w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQpNiRrU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABF31606A32D;
+	Fri, 18 Dec 2026 20:16:11 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQpNiRrU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797624971;
+	b=TsFHYqY7MDDxCVJpWCh2FlRFM0Lzf5JN6syj9IAImkgSjv6QNqIkvejVueXCvmGIGRRS
+	 teIMvf0jTU1zo0iHoSPHbXKgEaI8Phy9WGX0VF0x4rXD0OWeNiX7gdS6bnVXvovr/hvv2
+	 O11IGDkrbhaAnrHB2bi9EdB8gk0R8A09ln9hEXjAI0hRUCEOjjRbBkFHjm7DdTNpyUqGR
+	 fQMl37Dl9rOWG8Hs+2Y0vV/GfexoMntYMDtHtfBjX6bwGANI76lVcOEaPQFMmqpurznPQ
+	 V9MR2a1GLReEGEkDPX0Y2m2Ca8MgDIJrvcJZt5JHy9e9jY3r2njtX1t4/AzDSbfb3hg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797624971;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=;
+	b=3nsr+w7oH8e5EFJmWQzMPmhFlK7zoxHyIKbOsc0NnarL931a63aIzg9voGIQ30uA7voy
+	 EVqUPHiHEwZKCmZFd/jF35DbTdUUCs1JRawjqrCqUDg8dtDqTGBldbwfuvul0AaR0nqsa
+	 6wa/IHfH7S3jmMa0s81lvwYfAbGU3/je9lN4EeOSIGir7/P9a6mPMM+J9yIW4mZD4j2LM
+	 ipVT7d3JyEWkHEUXmlf8WsWJK4SLXMu3250GSdYNKJgGEFL7pdGfH2q+BE/duJ4SNNv9f
+	 86glLMqiUqTAiUVTcY+ZCj59Flk/mGzljTpiskACkiIk1g0CFAND0lq3DwWUWCDXzBQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E11CC606A32D
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 20:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E11CC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Qzul5rMs
-Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8f237ff31d0so426716b3a.3
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 12:12:24 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797624744; x=1798229544;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ICmaJFdLp3l9jZgWf+pXY8oyU5q0XcXmXnhdOfL3r3U=;
-        b=tN7VC08877UunxPmy4/8LmBpr2lSX5Gq+JwVSmTTYgLfh5vxNPsvPCPAhb736QoSw7
-         l/Ao4ixTDqxlBvTpHFalEZ9ZUdlCCjyoPRrnxWaQmdCrXVeEtwfxLQFqE13SZeST/qRA
-         Z0OM/Et5diIH1+GOG/efwjuSQ6kwF76MmD59YIzMVEmYeriXWDvLo9wiVsIepzENgkFg
-         wmKX5tMs5St+Xt6xJGAzbT1EX/1HtDVgQAmvnQxS2hFr9t4F7M/AlAT1m/Xx769ejrd2
-         z5bEYaPUCXQjtyUJpv3iQsVTrvXDGw0ScjV94G+E/dI5M+ZFwtil8W9A0C0eaqRAmzg9
-         HNBw==
-X-Gm-Message-State: AB4q+uEvC7QS4Ha6quP2KlAoPS+dZuuXnZpgCioDpwPrmglSyq6Zlxl1
-	L/BGlG+JuBzS+UzZ+c+ubyrKZaeMwUCLX++jFl3yvIsGZj8RBkHvrmYCo3/EnBqLXpkD01nX4RA
-	iS38KWWTW1PlRBmHbBC9+9uCQ9qjJ4Al5D07bHlSZx2iFkQu6NDULhq5zJn3h9jW4t8hmifZJe7
-	djE6/WnQ1c3EkzyROTYdI2Bm9Zva2m1bDn6ditfhd0yNUDKGz6xG8He7rS8VXwwlkLqkrhFym89
-	HD83yRDFLzz1mKxnU0Ez0vbu/Oc
-X-Gm-Gg: AZFdTZe5PH+OtqDUm9uWWqRz4pQRZURKlSHiVne44+fAGEm8uFWSXBvzbdC/fpT5U8A
-	376CGEHmfWqoEHeyzKi3KjREmOyvSa8U4TZmJ1VYWv3ZtgqP6em5Xxg9RmZDhA+w9Jr8f+s9Fa6
-	/cPleOIa39m6Fwh0X7H0rmpUYsYNDJLlsNUXZYIfTckC8eK3hrSx+ZzvuxJTrr4qXVNx0M47mBY
-	bd3NXMS54rloSxNQUuvEM4bI0ubey27nuIOyLifjrdPyrQ/xBnvU31HOTBJia3s7Ju/T5JivNcK
-	WpAQOl/w+t2TeymwHfkEwgGUEMXOtYRMer88UQXRucDe1uKEROjx+k44/xMWUDNXxsMFeEXtjAf
-	U9ls2ITrUfI0BOrSDLl06z1CW0pK+lnOaoh7Tl0g6dH1cbCOCpfii541ZT+w1rLuv0z9rPfKyFg
-	sbK6qxZOn5PGReKgZ4ww2UtRDlGi6KT2QPy2lkxmE/3B4MGXmfCaqa
-X-Received: by 2002:a17:90b:2ec4:b0:3b9:7fac:f578 with SMTP id 98e67ed59e1d1-3b98f46e1d2mr2562124a91.0.1797624744122;
-        Fri, 18 Dec 2026 12:12:24 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b98db4af06sm676740a91.3.2026.12.18.12.12.23
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Fri, 18 Dec 2026 12:12:24 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55eac9b7e31so36856821cf.3
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 12:12:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797624743; x=1798229543; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ICmaJFdLp3l9jZgWf+pXY8oyU5q0XcXmXnhdOfL3r3U=;
-        b=Qzul5rMs159G/fes9NLduW+Ka0/ql14H60mRtIqu5mSgZSK+RP13CHw5L6H9/pbcOO
-         /3gAVFQzlugCa0R/yOPxjx1BjSu1rHwVqjZc8n/oF8srDlROcebhnhG5D+IGgtb/LryQ
-         j9A5g/gQG87jj45zJFIfcg2aeSxUrrLOBf8ZE=
-X-Received: by 2002:ac8:5d16:0:b0:55d:bd82:16b3 with SMTP id d75a77b69052e-5605d0646femr61216681cf.77.1797624742894;
-        Fri, 18 Dec 2026 12:12:22 -0800 (PST)
-X-Received: by 2002:ac8:5d16:0:b0:55d:bd82:16b3 with SMTP id d75a77b69052e-5605d0646femr61216191cf.77.1797624742384;
-        Fri, 18 Dec 2026 12:12:22 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ad4sm78082721cf.8.2026.12.18.12.12.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:12:21 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Maoyi Xie <maoyixie.tju@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless 2/2] wifi: brcmfmac: msgbuf: reject an out-of-range D2H ring write index
-Date: Fri, 18 Dec 2026 21:12:19 +0100
-Message-ID: <20261218201219.2236728-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201091215.3661018-3-maoyixie.tju@gmail.com>
-References: <20261201091215.3661018-3-maoyixie.tju@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 98C601F000D9;
+	Fri, 18 Dec 2026 20:16:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797624971;
+	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iQpNiRrU4VtIdRNefrXp4++QdGthVDSiZa91JGMIzapUJCB2BEJykXT2gEsHMvxYP
+	 6Wc3LJKtaN2CFPVESwCWXuJAS794gNld5rDvgvMzty8RTc8pu05B8qEDv2fiVwG2AK
+	 mShndYEbnLWOJdv1hVhsJFdEW5+EdU9Pvujie5gQMtEoFKoxtkLB/4Z4zupZkqrKXr
+	 PVx6qMT1DOgYEJaFqjRzDMZbKboURGTTg1d6ezsdf31uWynskmjmHipIwo1pJ+DHgd
+	 ms2MC5md93ntpMUJzv0UQe+fAJHpew2MgU1WqWPwKLPhlYXzfSnbsbrDbZRIHwuvM+
+	 RDPhBWA9TVX4g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EF0B0554BD;
+	Fri, 18 Dec 2026 20:16:09 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Fri, 18 Dec 2026 15:16:10 -0500
+Subject: [PATCH mt76] wifi: mt76: mt792x: queue at most one USB reset per
+ binding
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -111,20 +83,171 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-b4-disp-32b7c47a-v1-1-2c556564de70@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvICJxep+ZfjQ1rhlMCeNG4L47
+ +u2xzu428Ekqxicqx2yvNX0ORegUwXpFuaroI6FgWtuianD6HBUW7Dh6JPzAWNwXE8d90Q9lGz
+ JMun2W17gsfoWhr+1V7xLWr83OI4PCzplZnoAAAA=
+X-Change-ID: 20261218-b4-disp-32b7c47a-ba420f829119
+To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ linux-mediatek@lists.infradead.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624969; l=6582;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=0sy7K27S9dRfRdm8mHen43mkwL3QWB87O8+0ToleyVo=;
+ b=+L73ixKcEeeLTMAkCHYdkgtdIbFdVNzMyQWGUkCTW8c34SDkIX68zqJTfJmxnbpq+sLHkrjfe
+ fK1debFL7Z1Bb2mmkdc4to7KWtZHLSOSWta7zk4SqxATwVlNiazygDF
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Tue, 01 Dec 2026 17:12:15 +0800, Maoyi Xie wrote:
-> Reject an index at or above the depth and report no new items.
->
-> Fixes: 9a1bb60250d2 ("brcmfmac: Adding msgbuf protocol.")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-> ---
->  .../net/wireless/broadcom/brcm80211/brcmfmac/commonring.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+mt792xu_reset_work() sets usb_reset_pending back to 0 after it queues
+the USB reset, so a later mt792xu_queue_usb_reset() in the same binding
+queues the work again. The chip reset's bus check makes two such calls
+when its vendor request times out. If the work runs again while the USB
+core is resetting the device, it queues that reset once more. Unbinding
+does not cancel that reset. The device is reset a second time right
+after its new probe, and so is the Bluetooth function of a combo device.
 
-Regards,
-Arend
+Leave the flag set until the next probe, and in the teardown, set it
+before the work is disabled. Both callers of mt792xu_queue_usb_reset()
+mark the bus hung first, and every later register access and MCU
+command of the binding then returns at once. With or without this
+patch, a reset that the USB core drops leaves the binding hung until
+an unbind or a replug.
+
+Fixes: d23353688dd0 ("wifi: mt76: mt792x: add common USB transport reset helpers")
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Test setup: a software model of the MT7921U (raw_gadget on dummy_hcd),
+under KASAN and lockdep. The mt76 directory is from the mt76 tree
+(github.com/nbd168/wireless, branch mt76) at 5b05cc15b1f4. It is built
+as modules, with and without this patch, for a 7.4-rc5 kernel from
+wireless-next at cf8d283d5db6.
+
+By reading, the window on the unpatched tree is narrow: the work has
+to run between the bus check's two calls, which are a few instructions
+and one dev_warn() apart. So the runs use two lab delays, the same in
+both trees. One is 1.5 s in mt792xu_reset_on_bus_error(), between the
+failed bus check and its own call; it widens that window. The other is
+2 s at the start of mt7921u_disconnect(), so that the second run of
+the work comes before the unbind disables it. The 2 s delay stands in
+for btusb's disconnect on a combo device. The driver stays bound to
+the model for 15 s. Then the model stops answering the next chip-id
+read, all ten tries of it. A chip reset is started through debugfs at
+once. That read is the chip reset's bus check. The run goes on
+for 60 s after the chip reset is started, about 57 s after the bus
+check's vendor request times out.
+
+  unpatched, with the delays:
+    the work runs again while the first reset is in progress: two
+    queued resets, two device resets, two probes. The second reset
+    starts as the probe that the first reset caused returns, 0.03 s
+    after that probe began; no kernel report
+
+  with this patch, with the delays:
+    one queued reset, one device reset, one probe, and no reset in the
+    50 s after that probe; no kernel report
+
+  control, the model answers every request, both trees with the
+  delays:
+    the bus check passes, no reset is queued, the chip reset ends the
+    same way in both trees; no kernel report
+
+  unpatched, without the delays:
+    one queued reset, one device reset, one probe (the window was not
+    hit in this run); no kernel report
+
+The same run, with the same delays, on top of v1 of the
+mt792x-usb -EPROTO series as posted [1], without this patch: two
+resets, as above. No kernel report.
+
+The USB core skips a queued reset while the interface is unbinding or
+unbound. The second reset is not skipped: it runs after the first
+reset, once the driver is bound again.
+
+How the USB core drops the reset (by reading, not run):
+__usb_queue_reset_device() skips the reset when
+usb_lock_device_for_reset() fails: -EBUSY after 1 s without the
+device lock, -EHOSTUNREACH for a suspended device, -EINTR for an
+interface that is being unbound. A system sleep that starts right
+after the work ran is one way for that to happen: the work is on a
+freezable workqueue, and the USB core's reset work is not. Nothing asks
+for the reset again, with or without this patch, because every register
+access and MCU command of the binding stops at the hung bus first.
+
+In the mt76 tree, commit bc015c3f6723 ("wifi: mt76: mt792x: disable
+the USB reset work before the device is freed") already stops a request
+that fails after mt792xu_reset_work_cleanup() from queueing the work.
+This patch is on top of that commit. In the teardown, this patch sets
+the flag before the work is disabled, instead of clearing it after, so
+nothing clears the flag for the rest of the binding.
+
+The Fixes tag names the commit that added the clear in
+mt792xu_reset_work(). At that commit, nothing queued the work. The
+bus check's two calls came with e137e5fd245c ("wifi: mt76: mt792x: stop
+USB register access after bus hang"), which made a vendor request that
+times out queue the reset.
+
+Not tested: a real adapter, mt7925u (the code is common to both), a
+32-bit kernel, and a second interface of the device (the 2 s delay
+stands in for btusb's disconnect).
+
+[1] https://lore.kernel.org/all/20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me/
+---
+ drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+index 32ab9139527d..024d0989caa8 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
+@@ -28,10 +28,14 @@ static void mt792xu_reset_work(struct work_struct *work)
+ 		container_of(work, struct mt792x_dev, usb_reset_work);
+ 	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
+ 
++	/* usb_reset_pending stays set: the device is reset at most once for
++	 * each binding. The USB core does not cancel the interface's reset
++	 * when the driver is unbound, so a second request could reset the
++	 * device that is probed next. The next probe starts with the flag
++	 * clear.
++	 */
+ 	if (usb_intf && usb_get_intfdata(usb_intf) == dev)
+ 		usb_queue_reset_device(usb_intf);
+-
+-	atomic_set(&dev->usb_reset_pending, 0);
+ }
+ 
+ static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
+@@ -115,8 +119,8 @@ void mt792xu_reset_work_cleanup(struct mt792x_dev *dev)
+ 	/* Every caller is tearing the device down. A control request that
+ 	 * fails from here on must not queue the work again.
+ 	 */
++	atomic_set(&dev->usb_reset_pending, 1);
+ 	disable_work_sync(&dev->usb_reset_work);
+-	atomic_set(&dev->usb_reset_pending, 0);
+ }
+ EXPORT_SYMBOL_GPL(mt792xu_reset_work_cleanup);
+ 
+
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261218-b4-disp-32b7c47a-ba420f829119
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
+
