@@ -1,105 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797610327;
-	b=u5JCUabWzyfxVmpS7Z4eqQHgKQOPkx8R5G7+A4UpPuMZ2xA+0XrqTxjAZ/B1GhCZh+x8
-	 K3hN4IjQKy4SpYjbnT1efGOcly2Cu6aHO4geqSJp9+dtlTKQUcR+QcJgQbvRiyvCXUOM+
-	 jR3OAyM3Ee+HmmvAsXlb7PnlvfG243d0KZX9lRCsi54UHq9eV5z4MqjIk216PwgF3RXyA
-	 dENUwfzPXuFeoC+A0IP/z9jTFZsh9E6mG1oy6Gy65IYuq/rSG2Sl81tDQkKi6KOX0oPd6
-	 SGTCbRuSPx2/pJF4snRVFAKNup5ow+krGyoc2li39/rF+89CJPfIawpWGla/nXs5f5A==
+	t=1797610324;
+	b=dZFMn4EDHWw00Vayh5HsodEcbQYrTXP110S9LR/py+jeod4XQZKLEd5Xm3jJERXowS9l
+	 ivlR1rmYgpSX3Wsr5aAIFdmEibkZCu6EKfu7qddGbv6d7wB7VGYhyhEzXI715bKOlTrj3
+	 N2M1SU6o1joOPLwKTNcuZcyJKUZTbcPI/zW8PzsVstG7+iFZKlo8Y2O8rqBFydusEHA5J
+	 QmMHkWFuQG/frZ1Ihi2xOZCliJmw2Y1V/484wIz0474ka7LY8VqKtuAB0A9uk7gQGKl5f
+	 591AlK8THaAXvmrJdTpny2URrvb/rEg8RcXwwLOC4tFnHuFNhRuZ+4JLTEBBUQX09xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797610327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610324;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iTX1fzW0172OrBxov3Ek9/sbsHdHaBpqgYnFqgGOqFQ=;
-	b=eaqxTVUNiryiI5cS5YuMEwcNkW5XYUrPXfH+hhUeU9fCQVpiXvJVGIce8PqfdqgKs0c/
-	 y18ZktQ0ko/bEQA1tt3Rwwg+1hMV0QzhYlgrMOE/SBbBontrdkfxQAYAhuGiFbZ4qKCMJ
-	 cB4kf/+adX838SCNvqLvBhVinVnINs/UMS+RamBW0OSVk8Rk6Wc9JUn77psqewlAy3ADM
-	 /vG3vNaFsq15qyx79FkUCBrWep/wSptXTpGpKjZ/zWf98fvOdl2M4Rmc0NBzrEYeJ9pPC
-	 /nYePlpCl653c0H3LyFzxEvD5NsZp/lOreI28rc2e7fKAzzFrUyywJ9+bpQmKydKTIQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xc1m9ABxHqUNhSRK2CYubo/kKF4PuxvGWVRvzALAed8=;
+	b=MQ7h7RradLnDlPi/qSFKLa2nofQ980CO8RCDZj33iI2PH90Vfdxdo/5X87MJOkHhN8KJ
+	 bus5/UReJ2l00FBcpJmTZWBCn6ZF3LXy+j7NMFRxvu8gtiBPtBtZa+EnBUOx5EHCP1Oj1
+	 J2sclyJ3INZ8eVhXhg6zj23kZMJqsIeDUiGR3o0ZHWgawxGKRHvMRF10Rguse0t9O7qct
+	 bmlS7QfcSvoW98/0S/0VAakmNg5J75KAdmhcGLlcdljohwhZyCltUVYtmHgISVHdFgZGs
+	 i2V/OciPIM0J7JqRsA1AxqVlJpOzSavcCQIOBYrjH27qwtKBfyqVk8a3fU6/Poo9wBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="QfU0W/q7";
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Burdl+oM;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE639606A68C
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 16:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE639606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E608B606A32D
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 16:12:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E608B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=QfU0W/q7
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c516a574bffso375227166b.3
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 08:12:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Burdl+oM
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c525b413cceso376231266b.1
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 08:12:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797610325; x=1798215125; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797610322; x=1798215122; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iTX1fzW0172OrBxov3Ek9/sbsHdHaBpqgYnFqgGOqFQ=;
-        b=QfU0W/q7M3uB0yvMtTBZ5HQQis0DdMadB30hGV1ltk7z7k7316Eg69YMeuTWhnCFbh
-         RMw0oT+K2OAkaNckWty7mkVzwHsRrcn24Y1jtBsgSOY4i4IdzFM/SXHOFU57pb7XW2lN
-         J6/ilRCfU0Af6reLTbiwn8B2TIkk10TnOuHVq60Jr8Y+p4dK3LvOSCcdU9I0QXooCyx/
-         NHinj/lYejcRwWd/n2x9ncEuC0jEB+RvY/9MjqVTYZ8QwLGMjR8m9/z742yOgg61qi+O
-         g+HVu/F64yYFWuryCnjdpSk32ma/yuaPEBDm4ZRGiQOVFa7PuqSswmqesGkvl7BLvN+m
-         wM/Q==
+        bh=xc1m9ABxHqUNhSRK2CYubo/kKF4PuxvGWVRvzALAed8=;
+        b=Burdl+oMwydArlfDf3AuoAm1pLVvU8OGnB2ytTohvscjjm7Y7Rna9DHOF/IVmM8ErM
+         KrMu8JN9AHz7kQGf0+tpER0DsWspWmxOryO0RTGhyCQRF+rk73+BeheUM+2J4OwPbWx/
+         hqDADADGa9//pX+pSQHYuM6jE8vZ6vhFifyTBnj1ti+a5hYaaw8s39Dr4wGdS9Rubqv/
+         EbDA9Kzr4fV1nJwvfjc5ndwiCFp7lcxH731PP+R2aLmsf7ngxwbk7+91DD3nXv/F3tCQ
+         0y39LORgf7iBaSFM/qKrBmZH6fewKoeTfJ5ieCKD85Zq4i7kFrKCHS00Y06RelfC0kvd
+         ChaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797610325; x=1798215125;
+        d=1e100.net; s=20260707; t=1797610322; x=1798215122;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iTX1fzW0172OrBxov3Ek9/sbsHdHaBpqgYnFqgGOqFQ=;
-        b=sc+VU3yAGvKrH1RciPzuc11dss9eC4cJnYlu74ATwfNQxG8nGPegSH04NkXLVkvQe9
-         nwJK2gwnHk3s1ZBWKmI9l6YYIFY4PBHZuXB6F38huxPNovfznf5ZcQDMMuf7cUZyGPt9
-         yk/ZzQmkkUKzxW5ShqnxCrL2Mx30wBtA1qjSRqKpqlU/s6cUooSriAZjSKsCcGiYZcyP
-         A4RMiZ77ZnqPAeIbrYWgj8qx/uFS6ct/S1v0NaELEmS9H9UKNSoSczlSYqKpHgZHQhRc
-         b3JSrf3cj3F1XaH5s1hVcpXH4UpWxHRyYFXtjf2DdV3ONQDDhSHyERm8P8Tw+WwgMpfs
-         pG9w==
-X-Gm-Message-State: AB4q+uGusx9tUhRHH3Y9476t2UghprySYqR32DtLsge7LmRWAdIKlYut
-	2ASRMXgtc9DGiIJisdPMCVWTfYTsjMmkY5YwCQz6608ciW4YnWb8lAs7VVqtkTwUag==
-X-Gm-Gg: AZFdTZfuHlDwLreDxltvVFjw4GrTi1VSP/4bYYFYgOQEhmdCNu6X79ZjYl13Lg0ha2B
-	hvWodHfygJ2RwSvaO34cd50zB/3IBRjDt1H5Uc/Wdl1WCuPoPdei7lhxZijF5fn6+XOMekbtfQe
-	66vWtrlBFQwO3bJUsc/bsSculFgmDst8GlmfJY25vZ9DyPMbRj9bED2mJK49Y6pUaHP12z0LXbg
-	1KnqcErBWbdrq3/U19hJZH33MsOHHumaXFpoEPyMhtYUmHLegYpCQF6uPCmmC32xjKJyXPri1B1
-	VYOfPZMIHZdkHsAbrEVvEhYbT9Cr/77kylomvi3lttE4/zMzQtJANStbxxUkSGipHvAxIuOMV6C
-	A8B0rsQbDE7kKpB+Dog2ZB6KzHm8IL9waWx/hukeIhVauMoEwJ0UdiO9bRxn8rBsvpyr6fmh2Yw
-	pkt7AAQfDYd1pPnxRpxCW8xvPEAoRegusPKaBT701Q6WBuK8HtKcffuNSy6yRem1ROx54dDVG54
-	hH2iI2lAhxLa/IsY0U4WC43xhqSprIJZ3Au6SOoNjofGtYawPrNivyuSdwiOm3J7+e82go8eggW
-	X+avozmRkhve5CfKCqXP01MzMnoRWvEFI57sqLFETvw5eQqTuO/PeTjpC9aGgj4Z3YiJv7U0FAN
-	e6/w9L+LG2hcN9nMMbud14i9cQgSTfkaSTvAPgueirANFD1RdrEjyFz+KfvmCYJ4JpOZ7TolKhr
-	EGiGtn3qcI9HBdmEPwVF8xYQ8F/pbnMBWF6NXdVTUm4b8/3Gjq42FFpFAjV2W/Ql7OZOB5quvo2
-	PYKs4/TBz3dA3uRMAxmE/ysmKX24akl2NvhRPcs4ZX+xvtx9iX24fmrj66PPLfk1N4szeQUQp5D
-	eIBE/KUuNHOJJSuVMPZzuFUo8ZrNtNve00vX6wQGQGIFWcpUVzsl0oYe
-X-Received: by 2002:a17:907:3e0b:b0:c55:7123:77e3 with SMTP id a640c23a62f3a-c56a35bcea6mr452796066b.22.1797610325168;
-        Fri, 18 Dec 2026 08:12:05 -0800 (PST)
+        bh=xc1m9ABxHqUNhSRK2CYubo/kKF4PuxvGWVRvzALAed8=;
+        b=cw4EGuU3LpoimurBIsPJdUXnK/UNIPCmAmcB9o2uUui+IcWsau0LEAGzVLOn2UlJ29
+         BOlDFMReWTI5PW0B1wvCof9irKycLvX1B9fhiRU/kXZbM7/NcnJxp7+GCklII7xfNT2Y
+         MVkY5921htrP3J66ejpl2liHnEZzTG8iVlQ8rnfF2sV54HFKD0W7PdSPo6nAj6/mBZX+
+         AHSn7aozFPR5Vcrbq1R8DcA8lnYmA3Rf5MkqaPS/TcxfTrv2QX6IPwqezlvXsyCUz7NK
+         Ph8yNQmDOwz254zG/e6cUZkpTjy/8A0vrU/WAwYehByyZd4J5ZCX1uis/wJ5I9DzY58k
+         8DEw==
+X-Forwarded-Encrypted: i=1; AL+hErFT781GyFc5zPfAg0x8lN690Qc06p33cgIxz7hIZwlgV/vfIQDustUifQSkYkWmztMzN/YQWp214U+PwWxKPg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uF63cUnT62sCSLQnLX/+dWL35MsesRnnthpmV5mko9LlcLWlNK9
+	AcYEB3G/uIn7/psryrvbBAAAu8KW/cnC0JsjPMAADLgpDrHs3U7EUojWtkRARUyEkg==
+X-Gm-Gg: AZFdTZcm16qh8+jp92jVqMRAZE0Vjte+wLMzkvN3k/TKHtdL2jCqasO9l9p+IjhbaSi
+	aQSGJmCXyxLXkDMvb/zSS2EPlFWOoJ3eGCidm+Vdu47RUvWBpcWgg1JjINlSO6n7ZjqSIjQa4yc
+	1qxpHUY5wBK6q8VpG8gVVe0250b/Zbk6tZB1UHmAsW84tw5gwYoevxx2yMnyfqJDhEADpXdA1cd
+	I6aVfdN3HNisn4asX33ZUUN9OAB0a4Rqm0KAHZbzjI43ak+zi/I3mhhHoywlFUWHFANuaTnAUOZ
+	gVUzf17tXm6VfsLM6wGWE++3X/4RNCWhv3zMinP3geiqGgjbMzCRi2gfSmEbg8VDR6Nety0pOWI
+	DkBGrEoXpg6B+8SXdC+mxh7xIYXOl3AqUQPYFU/vr5Vvn7c5AaVDO8O/ldKHtlOiPuCPoqiyirS
+	zXo0n+OF+rF5BdaInlmFiUZTjjp5MDCx6TejPyqGmzgiamGsia8E20HlJNJ15V2oWvCLGk5Q+XN
+	8q35cAl5kMbXdKsmxYXUNGgtRFgnPQ6iCgNCehJsUWV8i5NBZVqQGLVIM+NiRt1HMfUGHxCgde8
+	aH+Kg60MCqY3NR6B/CLKQj/mRiqWAUmmJJ7fsOMZXeXGdoiyfIpLXvwVlKG0bZ5unsmmULsLInA
+	/7xC8iV+WbAp5qm0KEhoc0OhcIKfGrrP9Z95WWkl1vMBxyasRAQvO8Il0XYP4/GukVVpmozRhT+
+	LBnXLBobTnNYmsjF8ThafTfXa2rMZa4TQbTW8GqdwpbNmvf4n7j9HMOkzxXYMPF0LLCVnAdZrAT
+	uKyuNi5A/tdgaFwYNQa53JZGpp+4WGT4Ne7ue+S8kAB/C5wIs1/+3KcE5xi1ID9837qtbYLqSLE
+	6Vx5Avwo9jA5hANgyycsvdQ2duXEjjX7tKA=
+X-Received: by 2002:a17:907:1b29:b0:c55:8f9e:ad18 with SMTP id a640c23a62f3a-c56a37006bfmr453039166b.30.1797610322158;
+        Fri, 18 Dec 2026 08:12:02 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.144.124])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef3dbesm277869766b.70.2026.12.18.08.12.04
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecf0absm272312266b.57.2026.12.18.08.12.01
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:12:04 -0800 (PST)
+        Fri, 18 Dec 2026 08:12:01 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
-To: jjohnson@kernel.org,
-	johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
+To: jjohnson@kernel.org
+Cc: ath11k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	toke@toke.dk,
-	nbd@nbd.name,
-	christophergriffin05@gmail.com,
-	jtornosm@redhat.com,
-	baochen.qiang@oss.qualcomm.com,
 	rameshkumar.sundaram@oss.qualcomm.com,
-	vasanthakumar.thiagarajan@oss.qualcomm.com
-Subject: Re: [PATCH ath-next 0/3] wifi: mac80211/ath11k: AQL limits per station from its PPDUs
-Date: Fri, 18 Dec 2026 17:12:05 +0100
-Message-ID: <20261218161205.1403351-1-julius@bairaktaris.de>
+	baochen.qiang@oss.qualcomm.com,
+	sven@narfation.org,
+	kvalo@kernel.org
+Subject: Re: [PATCH ath-next v2] wifi: ath11k: replace a pairwise key in place
+Date: Fri, 18 Dec 2026 17:12:02 +0100
+Message-ID: <20261218161202.1403160-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261129144219.1443259-1-julius@bairaktaris.de>
-References: <20261129144219.1443259-1-julius@bairaktaris.de>
+In-Reply-To: <20261114225905.978606-1-julius@bairaktaris.de>
+References: <20261114225905.978606-1-julius@bairaktaris.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -111,16 +108,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026, Julius Bairaktaris wrote:
-> mac80211 gives every station the same AQL limits, 5 ms low and 12 ms
-> high.
+On Sat, Nov 14, 2026, Julius Bairaktaris wrote:
+> mac80211 replaces an in-use PTK by calling set_key() with DISABLE_KEY
+> for the old key and SET_KEY for the new one, which ath11k sends to the
+> firmware as an install of cipher NONE followed by an install of the new
+> key. Commit 97acb0259cc9 ("wifi: ath11k: fix group data packet drops
 
-Johannes, patch 1 is the mac80211 part and applies to ath-next
-6c17058df513 on its own. Could you say whether a per-station limit set
-by the driver is acceptable there?
-
-Jeff, patches 2 and 3 sit on the ath11k AQL series v7 and on Jose's
-TX flow control v8 1-3, which are not in ath-next yet; that is why
-NIPA could not apply the series.
+Jeff, the patch still applies to ath-next 6c17058df513. Is anything
+missing before it can be taken?
 
 Julius
