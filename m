@@ -1,113 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593995;
-	b=37nBtTC4kvZCDO6v0ebqkTJTmVAPIpF/wh4Ypb8rPh0+aCU84fG5nvKHnAjQBYabCrBZ
-	 9AFBviUSrPvX2CWKb1LENRQRxMAZ0WmbZQwOewy2U/uahIFN8KCgEdu18rCWum0ATA0rv
-	 nP78kqf35GcVq4P/mzH2yq16ak937ItnFcDvMbg1ZKbK4G9ijyYo00rFm5tXHRW3mSnK5
-	 +KTsuQU74t31y1s4ag8sHZKwBUzkrK4JwccruvSZcv64ol5hb+NhbkdALgq3PLQclVvvb
-	 mMDIrn2Ourjv0dTwl0yMuiGIKWjSbxJRu+WZ/6OhN2ydf+0wIJB18W/DA5lfvc9sg1w==
+	t=1797593998;
+	b=Pv4/30pR8qAFh6JplrMuaCcI9ilYGc0Ngp9D+pXcbc3ncWw17bRtw101ZhuUc9xu+JlI
+	 S7D3b5cSudkEg44+iCjhDM3kmdboFbv50FCJVgKbhBRe+5xJoky0CQrtG5vBYXBsUXW08
+	 2eAwaa8EqoTjwVUvp1vtUlegwWd5RxMdN3NcKG7q3ZBkUbtZoiyRqQqybkY4WgiO7T63c
+	 2u1jYrXATu+9kGTurA18MeCGeu+lsLwCSr1FJToAoGr/hc9m4GruAIqwgM5Clh3e8SP/N
+	 L4bhgRskrlCHMSZFOayb4j2eM1JgayqilrnIUm6tCZXJENKiD2nKjxA4+OHypgy+cBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593998;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=r/5O1rNU2TlSXMcSE2qgLqjCrpdUNs1Zt8etYsX3SPU=;
-	b=PxWKCT76zNKvZACne+kwFt1jjSlgk1FtU2sNHLlzWcZsh2kpcyMTd0gLgumIuD5nsZ1t
-	 cHi6DaGMNMVDGQOjdilJ7LnLoGH0zgd0RrrwCksqY+6ydhTjBU0skphhsyQTqEpnk94ls
-	 CQ/cn4HgBMitRXhxLBTHAu2qpRuMAPmL3+GQ3gJhMCTTuwNw2bMqtZF6cb+MeXrUD5h3z
-	 cjUKaVIkNsuPN7pzGO/KicMfYUvcKXL6j0d9QPY+Hex98SVFIrUqluHANke0VQ+blhPI+
-	 3vS7i5AKXyBSSuDwUgJ8kGNvdBUHo6yVgQJKnfMhQwToN1zNyqfJsUbmLJ0qDgbwv9g==
+	bh=dboqn4aDuJsKgWLSNCZ/uvJ7GbEEPyP4QcV250+4Dqo=;
+	b=B9Lh0TYDnix8R78keSkSRnlWoz0LJANprxJKyodTiCrv4Hlc1MrneqKrIVZt67XWLGbG
+	 s0zVdDrE4/v4WtQApwnQYljX4PUeR9EJOnLts5hQMgXiTzsTf2iOeJqVWEANuSkH8QGuy
+	 Yrqks4M8b/Y8irhQOPjYwYk1RbVqaJTry0V2arCvDvPZBD0sbvZ9JalR0jcN9jz57iOfL
+	 1nRPkJN4w6Sloiax2vUJuuUy84rYfJk6nCp23e223tny/+VEYGjIzI6yJbANmX37SHOLa
+	 O90ALXQiMc6fE/KPJ2IRl4ur+9UpV5JNoQJlSyPtsCOvBzjCu68vOjyLXUsrVi0+ftw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="hl/d2nry";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GoIiicGm;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ntbQFIUx;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JTToPuS8;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21C91606A32F
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21C91606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0E64606A32F
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0E64606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hl/d2nry;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GoIiicGm
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q8T92015403
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:54 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ntbQFIUx;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JTToPuS8
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Pss81844289
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=r/5O1rNU2Tl
-	SXMcSE2qgLqjCrpdUNs1Zt8etYsX3SPU=; b=hl/d2nryHX0EC9otG1jDZFmQwqF
-	yfQcct7kpIJW6uknizA/JV6fVBtIlTCkMOYvKCpadaPZVyBCrxMKO+30oWNgP/PE
-	w1CsvuFzo1FFSDhKfN8CJlF1NzmAnasxjDj8yb98KpOreici6zywjOzQEZfDTOLJ
-	mqo7o2RiDMV7DqK/MW1laQ5xVb1+0xZLRek0IgA7yHjv1j2wzFdlpNsByVB9n7xE
-	ItCJsdvnSl9qH0b/51UaN5qGr/uPvM58UfdIuno5h/0Jjx4euyWPFIpItSex6neg
-	nI3gj2TXqHvyAH1qjiaebukAER11NhJg3H7EU4Y9IYx331xc23UsFpYVHPA==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7abfdd-1
+	:mime-version:references:subject:to; s=qcppdkim1; bh=dboqn4aDuJs
+	KgWLSNCZ/uvJ7GbEEPyP4QcV250+4Dqo=; b=ntbQFIUxl+QEySsobRB9G76YbZd
+	ARJ8uc1q4YETbl5JqKyb+ucPXi1K/v0FYpwUr0plEc8+ZCouo7j95g3NTznB5MoK
+	qbVHNnjeimST17zMePA2mhbkkYqE5+7fVjrKEqOjxPDGALT4egx3Rrfk12TYz6lA
+	ndPUaSjhNP421hMw7INv7TJOpl97E01VrwLOWbhpGLUbn7z97j8IVIwi5C56NKs1
+	Uooy64qcc9EzCcLL/W4EAtY339Mee/myhzV/eoWhzanh0YkcN3cuJFhfiFxR6hFo
+	mXFkhS7e/vljL7z2t16BZEyJU5soD/V14yVDdtlEJjzlHZLn11ozGq5cElQ==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp1940-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:53 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-38a3ad5fcb9so1797264eec.1
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 03:39:53 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 11:39:56 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a489564e1so2019636eec.0
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 03:39:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797593993; x=1798198793; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797593996; x=1798198796; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=r/5O1rNU2TlSXMcSE2qgLqjCrpdUNs1Zt8etYsX3SPU=;
-        b=GoIiicGm/7v93fhhPehj6bZfqQA6IvxHTwMabYzKQnpIwMRQ/vbZx/AvxeuEJ3RhVZ
-         T3BcPEWNHwzQup3D3uQdLHXVLvtuZUS2fxiC4Zz/MmiAjyx4O1QiPnjT3BH+xoUk2tY0
-         Ax+Hkym5vZxFw9UOnbUDoj9sLqvueCYnDfjRb9H9CrLxd6IuED6XeD2mPvY0fiQxOzDp
-         ExUTFuUyHTMzhFcCniUWNJAm4b4SX4FnJPPUvv59x0wEHUSX5XFSb5O+ONOhO6YObwdN
-         FvOqjODGQgQ335Lz4mqdZdZdWLdfzYHr7QMQ8z/8w9OFPUs9KFyc2NNQnrMIrpoHDIrg
-         TPRg==
+        bh=dboqn4aDuJsKgWLSNCZ/uvJ7GbEEPyP4QcV250+4Dqo=;
+        b=JTToPuS8zf7W9ilcOk0KRNRirvXejS3KSvtllhppuRk1V6txiwrvOpSptsa37RnL7e
+         CTsfZAbAbgdhxLsQf3CuWBFlpkt/DYoxDLpMyOha6oTmuc5gwE8/QuLqdJ6ttaBaWmfk
+         ZYKO9oKkR52vai/sPLBv5zzEtIqgA8Cx/yV3C/XpUjE2faPJseQsxCA0zFt4EyHVR5mi
+         NEr12P8d4I/naBUWg7V6FTwf1ZMKe4CpRM+AoYAMNYDJ5Zgu2V3LTUBKrkN2bf1uciwX
+         hW4Zc+YLhOGXnkKgYhuGaF6Hr+Jfmhf4rBoRf0BaXgx3HSPrB7kCT3oFth6BkwxJMptm
+         oj4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593993; x=1798198793;
+        d=1e100.net; s=20260707; t=1797593996; x=1798198796;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r/5O1rNU2TlSXMcSE2qgLqjCrpdUNs1Zt8etYsX3SPU=;
-        b=dK1g5RcH3lXskuQWdfwllCR1DllC+Ovmr7xBD0iOde1biD9iJYuUNai/NhPAUxvzKx
-         uzABVYxWQeK02HdYLFseRb31OoukMfBbU6qyoPzg7ANK4h90nRd07b1CgupRxyaql7Ve
-         8sMK7n/3Z7n2fDFB6yzNuA8LcZJUQKSwbdxaJzeqQrybT0suVZ++3J4BvYVWODCBTUMe
-         5EXwGvbpHKPi2DgXBURWWwKOuaOe4PqaAx1IwApunMgTMHzbx9B6npbmPTKKjkTWxJtI
-         SUjP41Y4jn3TgRzi6oNkJcttsmF64hplIKk57PvEmCydl0AX9dWc49g3xdGWVzV0p28H
-         oAwA==
-X-Gm-Message-State: AB4q+uGupztB767YIvQobBPYyRsM1NJ6Q7oCgPjJWtI9M5kVLFmcKkAH
-	tfIx22irQHqBMXofXGtnbjbRKyL3JRotE1PszH+vURt7b4ZAGrFqJIryGoUUBCaNiYnelLxiwVV
-	Xbb0s6XXMBpohRocessYNFcOXqze7r21mIQ1oVO0eHV+gj9y4F9/3ZnkOR7I0BNbwPGDgFmNbVP
-	5WkA==
-X-Gm-Gg: AZFdTZeYY/jaQQxit+ui+ih694QiMw8UNbcWwDhlI3tr2Hr4WoMvyWUEBRdI8WcNvmN
-	1g1z4xG8PxAV33FtwJbyTf5Id/MdcuEkPgLy/9Uu27tLXpj0I0HJ5TflLaJAJUPIa6XLkWpmtAu
-	HHj4z8woImPW40dqBRffTfzwN5+xlFLnkF0C2rsgWKhCTdn0mK07tLjWZ3+93YDuWkYhSnQva7q
-	2kWQVf5PZpvX1vP65FL9pcwbtIcy9BQPUKjWVOy5+hMKLr/VC2BCUGlNZJ95F44viOg/SMCPdta
-	KpmAE2Tm7q+FemMAi1wbm52BjsDga1Q1G7sZN0POgrM2Dm99D55xxYoNfvIfoimgl5YwhQmFC25
-	zYYD2EAyBABjs9tD7dMpRscpyxJn3EJScJKoy537NlTVnMRUmsgTyQ7SiLI2Z06XGgCY3vuMMc8
-	5na+z5wy69K887eEZlW1nLhfZutl9Nn2MDLRUsJ4OIRBB1loNwY/e6gr8N4kjndhlECTHjgk4lm
-	tZQ
-X-Received: by 2002:a05:7300:80d0:b0:386:964d:45d2 with SMTP id 5a478bee46e88-38a725a4b6amr7071600eec.11.1797593992795;
-        Fri, 18 Dec 2026 03:39:52 -0800 (PST)
-X-Received: by 2002:a05:7300:80d0:b0:386:964d:45d2 with SMTP id 5a478bee46e88-38a725a4b6amr7071553eec.11.1797593991998;
-        Fri, 18 Dec 2026 03:39:51 -0800 (PST)
+        bh=dboqn4aDuJsKgWLSNCZ/uvJ7GbEEPyP4QcV250+4Dqo=;
+        b=qdta8hPUJFvNNq1fpSQM2K7d6Vm6U35wGvI+nUX/rCPOQ3c9XFsro5WJujmd7sNA3o
+         sjjvnO6IE6SVEC1e1V07q1ZnOc+BoiAxSLIx6hN1BF3xQdDXn/s89SDeJauwskGKAPoN
+         ZH3T6hfjoUOU/hyCC0L8M1IpvjXTRnIC19rVjcaOhiKs8YgCfxas2m5NeVbuEq9jBuJO
+         6sHkUB2dyojVTmLnp/BYYoB1061pxBnEMrAVZun+RjOi2N4wfcMIsz50xoUDwUuL1/T8
+         wTbJUYpMy8AGihALTlw94inl7cnaizYUUj2GavprvnyFBCdExkCZUbcycG0gzSIhSNKi
+         k2vA==
+X-Gm-Message-State: AB4q+uHrp8rpsBgDzLpUsYKraw5UGTdr1GKB2ETGHMFjsVnrWDVN2dCh
+	Osq053ZSpjwoCgwW8OcYMP1qiSEQ/p7RPDWZAOYp4zEeNo1Kn1QSYXnKd3RtNxGKneBo38rLcsw
+	O581tr2xqJEjHuBiwhPBXwvri36gmwWMd1lgi53trTxKhhADY2bj+P5X6+ipKyRreBjNlow==
+X-Gm-Gg: AZFdTZdEYBfoFrrlv0dqu5gTmhnH37/9hCJBt7cBd9lqyjCnhXTh/OXxqokIroQ4FY5
+	nVXIsJ1PrzZpr23jKzUQz2Z/sUuRemuyRqd6x9/FaTOSmrZ9NQwCtS7j/GeL8gY+wgAkqT5LUGb
+	/Wph1l86ciRrMbSauKbb7rzUgivFndDM1Gwow49ua5rDt4iE7RCpds15YGjG0tyA3q5htgnZKfZ
+	wXuVlmSc9mUUZ7NY8djlNWf0r85Z/nBTvvLrjs4HdFkCKABNCAKqp3k/ZFs6DS5IXnH9ceieMsa
+	kaR4iFt8of6Qv4WpvtXxSSPTjaOtswLvjdg3t0p2lDFW7l4SrDK2UNV1EgW5y4ZJtUgyvjoLsLE
+	zMiLb2Sr94AXn2QAt7t4xzO01lzJidZlskK/Jof2wKmI/FQ3Ay3Hr2W9aDPzw2TI3SnZyARS7rz
+	pd8UK9hYmB8Hv9VWZ64m+DavOxCd2g8SoYrVwHBKumS5mdApkARWvMWs4HYCxm7s47KNVvSUTLY
+	4Um
+X-Received: by 2002:a05:7300:7fac:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38a8823f68amr1710868eec.30.1797593995415;
+        Fri, 18 Dec 2026 03:39:55 -0800 (PST)
+X-Received: by 2002:a05:7300:7fac:b0:38a:8823:f54b with SMTP id 5a478bee46e88-38a8823f68amr1710829eec.30.1797593994637;
+        Fri, 18 Dec 2026 03:39:54 -0800 (PST)
 Received: from hu-ppranees-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.49
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a8e6f0767sm699567eec.11.2026.12.18.03.39.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:39:51 -0800 (PST)
+        Fri, 18 Dec 2026 03:39:54 -0800 (PST)
 From: P Praneesh <praneesh.p@oss.qualcomm.com>
 To: ath12k@lists.infradead.org
 Cc: linux-wireless@vger.kernel.org, praneesh.p@oss.qualcomm.com
-Subject: [PATCH ath-next 12/15] wifi: ath12k: configure QCN9575 REO error routing
-Date: Fri, 18 Dec 2026 17:09:04 +0530
-Message-ID: <20261218113907.2492733-13-praneesh.p@oss.qualcomm.com>
+Subject: [PATCH ath-next 13/15] wifi: ath12k: select the QCN9575 compact RX descriptor layout
+Date: Fri, 18 Dec 2026 17:09:05 +0530
+Message-ID: <20261218113907.2492733-14-praneesh.p@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
 References: <20261218113907.2492733-1-praneesh.p@oss.qualcomm.com>
@@ -121,255 +120,445 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=feo4WEQF c=1 sm=1 tr=0 ts=6b251b89 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-GUID: R-dBZQOphz95-wSIyRJe8VK8CH8S4Ogd
+X-Proofpoint-ORIG-GUID: R-dBZQOphz95-wSIyRJe8VK8CH8S4Ogd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX60g0qp7os8rz
+ vpYluxcNem4NIuatcOsfIXB3MtmoluIvxkYVo/9NrZP8JOwVrOHIPBfLc9Dvk2TiJUgQf163qvm
+ QYkh1NP9+JWUlXHximaeZMfS5sbt97syEe3WYGRbCY09pJi0/44Dc9Y9n8lkXnIeoLs6bWsaUac
+ Nm9BVVGiurCrjvvPx5X03691pMA99P4BxzdVzeJf27Z86YsO9AOQXwpRRq0uRNcrtVmYLCXnFZ/
+ mSiFvOcC2Hfw6Y+APQkYSTOVt4eKAlaPV1YnJsvIu8B1RRDsJu3bbmumVTfcADlQwgDnDKX8BpN
+ LL9MibFsbu1cUV+Mf823LnVE4oWSxdW7orMmdTFlnmuf8vAuAJGrcZ8yQW8PdmzJjz4smsLmkwA
+ CzpvdcBQy1ZqSo6RHt3mCviCTan/haSAmMP6uGyF5yUlnf1wr2kEGdyDVUwG0esC8oJ5SVJvVlG
+ g3gPgss2wNPnGBLLUyQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfXyioYadilwFVP
+ VMvB3gQtgTyjyPpdNYDDuAUz6XX+ihG/gqOFEzaWCsZR64G+8Bb/Gnx5l+k7AijOtMh7CMIs6et
+ 3m5AR/PnQdyYYpGnkyTSoQfsZHiWdfE=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b251b8c cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=KSsaxRBl7GKXmA-IosoA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX0KxzR0UMHc58
- +kZYxB++FNoVDqK6X+v+uWW2ArKeFcosMyVENJHhuHO3Z9WKg0ir/E8hEvwEFKU/LLfaM+4J+fO
- BY8QTYXSwd6lmuVv8PzutP4VqvBc+ng=
-X-Proofpoint-GUID: NQG1Y65FOMusZ5CaXkyJAzhk1D6TvL6S
-X-Proofpoint-ORIG-GUID: NQG1Y65FOMusZ5CaXkyJAzhk1D6TvL6S
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0NiBTYWx0ZWRfX/roSwLYoM98k
- OrverCLkgx3VzEUUSRC6f+ZKbTDyz5S6CFL77uR3BBowUYv/2H++/wGBk1UPak00Us9J01rA+wV
- pFbp0+iqYhufTE3ppjt+FvdUjdqzQ7RLs55rhbJ8nodbQyDEwyCjKvYHyfJJhLgAau/LCDMMrth
- B/H25PTZAxtubmMSgQm1ygOATsVDpt7w/DeRQcdRM4xOPNqlmUHHubFxx7OwAnRY1tQsvo962Er
- iuM3h4x/ThUHCU+apHbsY7oLevHuGCoRSb3OJiNzzFTQKb8NkoOSO91K0jQ8ZM4Sx8b0ehWyY56
- U8xG2kuGz47xy2gl0q+92/dJcGNLsc66jQ2RPbd6WKS9Zgo35AJASR6/m6uxpvugJ5r/Nmw+i03
- WFiuZvvm24QwzTO880xrc2mZTeyYEUkwdYV2YvGRbfQhn/xI1XfkU2DUNPyCchxwLziSHiHM44M
- 9rwEVP+j01M8gpyIU2g==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8
+ a=Wp4EDPKZOxQ-2j8xvjsA:9 a=FJplFmu-bi3v9FsC:21 a=scEy_gLbYbu1JhEsrz4S:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 spamscore=0 bulkscore=0 adultscore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
+ impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612180046
 
-QCN9575 uses explicit error destinations for REO and RXDMA errors
-instead of normal RDI-based receive routing. Data and management
-REO errors use separate destination rings.
+QCN9575 supports compact receive descriptors containing selected words
+from the MPDU-start and MSDU-end hardware layouts. Datapath setup needs
+the corresponding descriptor size for receive-buffer configuration.
 
-Extend ath12k_wifi8_hal_reo_hw_setup() to route REO data errors,
-fragment and BAR errors, and RXDMA errors to REO2SW6. Route management
-REO errors to REO2SW8. Enable descriptor delinking and return-buffer
-manager overrides for error handling, and disable cookie conversion
-on REO2SW0 and the management rings.
-
-Program the separate SW5 fragment and BAR error-destination fields in
-IX1 so all five regular receive destinations route these errors to
-REO2SW6.
-
-Keep REO MSDU fetch optimization and MSDU link sharing disabled as part
-of the QCN9575 datapath configuration. These controls affect receive
-processing in addition to error routing; preserve the other MISC_CFG_1
-bits when programming them.
-
-Program the contiguous error-destination fields through a shared helper
-using field_prep() for the runtime mask. Keep the mixed data and
-management mappings explicit, preserving the register read/write order
-and destination values.
+Define the final QCN9575 compact receive descriptor structures together
+with the MPDU-start and MSDU-end word-selection masks that determine
+their layout. Select their size through the hardware version table during
+ath12k_wifi8_hal_init(). Include only the compact layout used by datapath
+setup; omit the unused full hardware layouts. Store the compact layout
+directly in struct hal_rx_desc without a single-member union.
+Preserve the field descriptions as reference for the non-compact
+hardware layout, including fields omitted from the compact descriptor.
+The word-selection masks and compact structures define which fields
+are available to datapath code.
 
 Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
 Signed-off-by: P Praneesh <praneesh.p@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/wifi8/hal.h   | 61 ++++++++++++
- .../net/wireless/ath/ath12k/wifi8/hal_rx.c    | 96 +++++++++++++++++++
- 2 files changed, 157 insertions(+)
+ drivers/net/wireless/ath/ath12k/wifi8/hal.c   |   3 +
+ .../wireless/ath/ath12k/wifi8/hal_rx_desc.h   | 355 ++++++++++++++++++
+ 2 files changed, 358 insertions(+)
+ create mode 100644 drivers/net/wireless/ath/ath12k/wifi8/hal_rx_desc.h
 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal.h b/drivers/net/wireless/ath/ath12k/wifi8/hal.h
-index bab41c565499..460588bb5360 100644
---- a/drivers/net/wireless/ath/ath12k/wifi8/hal.h
-+++ b/drivers/net/wireless/ath/ath12k/wifi8/hal.h
-@@ -97,6 +97,8 @@
+diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal.c b/drivers/net/wireless/ath/ath12k/wifi8/hal.c
+index f3278e2f804f..ec96ca372cda 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi8/hal.c
++++ b/drivers/net/wireless/ath/ath12k/wifi8/hal.c
+@@ -9,6 +9,7 @@
+ #include "hal.h"
+ #include "hal_desc.h"
+ #include "hal_qcn9575.h"
++#include "hal_rx_desc.h"
  
- /* REO DEST RING CTRL AP IX registers */
- #define HAL_REO1_GEN_ENABLE				0x00000000
-+#define HAL_REO_ERROR_CODE_REO_DELINK		0x00001bd0
-+#define HAL_REO_ERROR_CODE_RBM_OVERRIDE		0x00001bd4
- #define HAL_REO1_DEST_RING_CTRL_AP_IX_0		0x00001be0
- #define HAL_REO1_DEST_RING_CTRL_AP_IX_1		0x00001be4
- #define HAL_REO1_DEST_RING_CTRL_AP_IX_2		0x00001be8
-@@ -107,6 +109,65 @@
- #define HAL_REO_IX_FIELD_WIDTH			5
- #define HAL_REO_NUM_RDI_ENTRIES			32
- 
-+#define HAL_REO_RXDMA_ERROR_CODE_REO_DELINK	0x00001c54
-+#define HAL_REO_RXDMA_ERROR_CODE_RBM_OVERRIDE	0x00001c58
-+#define HAL_BAR_REO_ERROR_CODE_DELINK		0x00001df4
-+#define HAL_REO_RXDMA_ERROR_CODE_ALL		GENMASK(21, 0)
-+#define HAL_REO_ERROR_CODE_ALL			GENMASK(15, 0)
-+
-+#define HAL_REO1_MISC_CFG_1				0x0000190c
-+#define HAL_REO1_MISC_CFG_1_REO_ERR_DELINK_ENABLE	BIT(3)
-+#define HAL_REO1_MISC_CFG_1_RXDMA_ERR_DELINK_ENABLE	BIT(4)
-+#define HAL_REO1_MISC_CFG_1_REO_MSDU_FETCH_OPTIMIZE	BIT(1)
-+#define HAL_REO1_MISC_CFG_1_REO_MSDU_LINK_SHARING_EN	BIT(10)
-+
-+#define HAL_REO1_COOKIE_CONV_EN_RING			0x00001910
-+#define HAL_REO1_COOKIE_CONV_REO2SW0_EN			BIT(0)
-+#define HAL_REO1_COOKIE_CONV_REO2SW8_EN			BIT(8)
-+#define HAL_REO1_COOKIE_CONV_REO2SW9_EN			BIT(9)
-+#define HAL_REO1_COOKIE_CONV_REO2SW11_EN		BIT(20)
-+
-+/* REO error ring config for destinations */
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX0			0x00001c84
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW0_ERR		GENMASK(4, 0)
-+
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX1			0x00001c88
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW5_ERR		GENMASK(4, 0)
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW6_ERR		GENMASK(9, 5)
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW8_ERR		GENMASK(19, 15)
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW9_ERR		GENMASK(24, 20)
-+
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX2			0x00001c8c
-+#define HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW11_ERR		GENMASK(24, 20)
-+
-+#define HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_IX0		0x00001de8
-+#define HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_REO2SW0_ERR	GENMASK(4, 0)
-+
-+#define HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_IX1		0x00001dec
-+#define HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_REO2SW5_ERR	GENMASK(4, 0)
-+
-+#define HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_IX0		0x00001df8
-+#define HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_REO2SW0_ERR	GENMASK(4, 0)
-+
-+#define HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_IX1		0x00001dfc
-+#define HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_REO2SW5_ERR	GENMASK(4, 0)
-+
-+/* REO RXDMA error destination mapping */
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX0	0x00001c5c
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_RING_0		GENMASK(4, 0)
-+
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX1	0x00001c60
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_RING_6		GENMASK(4, 0)
-+
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX2	0x00001c64
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_RING_12	GENMASK(4, 0)
-+
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX3	0x00001c68
-+#define HAL_REO1_RXDMA_ERROR_DESTINATION_RING_18	GENMASK(4, 0)
-+
-+#define HAL_REO1_MISC_CFG_2				0x00001c7c
-+#define HAL_REO1_MISC_CFG_2_BAR_REO_ERR_DELINK_ENABLE	BIT(12)
-+
- /* REO CMD R2 address */
- #define HAL_REO_CMD_HP				0x00003020
- 
-diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal_rx.c b/drivers/net/wireless/ath/ath12k/wifi8/hal_rx.c
-index a5b6497139de..9828411dcdb4 100644
---- a/drivers/net/wireless/ath/ath12k/wifi8/hal_rx.c
-+++ b/drivers/net/wireless/ath/ath12k/wifi8/hal_rx.c
-@@ -30,6 +30,23 @@ static void ath12k_wifi8_reo_dest_ring_ctrl_setup(struct ath12k_base *ab,
- 	ath12k_hif_write32(ab, reo_base + reg_addr, hash_map);
+ static const struct ath12k_hal_rdi_mapping qcn9575_rdi_mapping[HAL_WIFI8_RDI_MAP_SIZE] = {
+ 	{ DESTINATION_RING_CTRL_SW0,    SOURCE_RING_CTRL_DATA },    /* 0 - DP ERR */
+@@ -55,6 +56,7 @@ static const struct ath12k_hw_version_map ath12k_wifi8_hw_ver_map[] = {
+ 		.hw_regs = &qcn9575_regs,
+ 		.hal_ops = &hal_qcn9575_ops,
+ 		.hal_params = &qcn9575_hal_params,
++		.hal_desc_sz = sizeof(struct hal_rx_desc_qcn9575_compact),
+ 		.rdi_mapping = qcn9575_rdi_mapping,
+ 	},
+ };
+@@ -69,6 +71,7 @@ void ath12k_wifi8_hal_init(struct ath12k_base *ab)
+ 	hal->regs = ath12k_wifi8_hw_ver_map[hw_rev].hw_regs;
+ 	hal->ops = ath12k_wifi8_hw_ver_map[hw_rev].hal_ops;
+ 	hal->hal_params = ath12k_wifi8_hw_ver_map[hw_rev].hal_params;
++	hal->hal_desc_sz = ath12k_wifi8_hw_ver_map[hw_rev].hal_desc_sz;
+ 	hal->rdi_mapping = ath12k_wifi8_hw_ver_map[hw_rev].rdi_mapping;
  }
  
-+/* Destination fields are contiguous and HAL_REO_IX_FIELD_WIDTH bits wide. */
-+static void ath12k_wifi8_hal_reo_err_dest(struct ath12k_base *ab,
-+					  u32 reg, u32 mask,
-+					  unsigned int num_fields, u8 dest)
-+{
-+	u32 reg_addr = HAL_SEQ_WCSS_UMAC_REO_REG(&ab->hal) + reg;
-+	u32 val = ath12k_hif_read32(ab, reg_addr);
-+	u32 i;
+diff --git a/drivers/net/wireless/ath/ath12k/wifi8/hal_rx_desc.h b/drivers/net/wireless/ath/ath12k/wifi8/hal_rx_desc.h
+new file mode 100644
+index 000000000000..b088fb793581
+--- /dev/null
++++ b/drivers/net/wireless/ath/ath12k/wifi8/hal_rx_desc.h
+@@ -0,0 +1,355 @@
++/* SPDX-License-Identifier: BSD-3-Clause-Clear */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+	for (i = 0; i < num_fields; i++) {
-+		val = (val & ~mask) | field_prep(mask, dest);
-+		mask <<= HAL_REO_IX_FIELD_WIDTH;
-+	}
++#ifndef ATH12K_WIFI8_HAL_RX_DESC_H
++#define ATH12K_WIFI8_HAL_RX_DESC_H
 +
-+	ath12k_hif_write32(ab, reg_addr, val);
-+}
++/* QCN9575 RXDMA selects MPDU-start words in 64-bit groups. */
++#define QCN9575_MPDU_START_SELECT_PN_31_0			BIT(2)
++#define QCN9575_MPDU_START_SELECT_PN_95_32			BIT(3)
++#define QCN9575_MPDU_START_SELECT_INFO2				BIT(5)
++#define QCN9575_MPDU_START_SELECT_PEER_MDATA			BIT(6)
++#define QCN9575_MPDU_START_SELECT_INFO4_INFO5			BIT(7)
++#define QCN9575_MPDU_START_SELECT_FRAME_CTRL_DURATION_ADDR1_31_0	BIT(8)
++#define QCN9575_MPDU_START_SELECT_ADDR2_47_0_ADDR1_47_32	BIT(9)
++#define QCN9575_MPDU_START_SELECT_ADDR3_47_0_SEQ_CTRL		BIT(10)
++#define QCN9575_MPDU_START_SELECT_ADDR4_47_0_QOS_CTRL		BIT(11)
 +
- void ath12k_wifi8_hal_reo_hw_setup(struct ath12k_base *ab)
- {
- 	u32 stride = sizeof(u32) * BITS_PER_BYTE / HAL_REO_IX_FIELD_WIDTH;
-@@ -75,4 +92,83 @@ void ath12k_wifi8_hal_reo_hw_setup(struct ath12k_base *ab)
- 		ath12k_wifi8_reo_dest_ring_ctrl_setup(ab, start, end,
- 						      ix_regs[j]);
- 	}
++#define QCN9575_MPDU_START_WMASK (QCN9575_MPDU_START_SELECT_PN_31_0 |		\
++		QCN9575_MPDU_START_SELECT_PN_95_32 |			\
++		QCN9575_MPDU_START_SELECT_INFO2 |			\
++		QCN9575_MPDU_START_SELECT_PEER_MDATA |			\
++		QCN9575_MPDU_START_SELECT_INFO4_INFO5 |			\
++		QCN9575_MPDU_START_SELECT_FRAME_CTRL_DURATION_ADDR1_31_0 |	\
++		QCN9575_MPDU_START_SELECT_ADDR2_47_0_ADDR1_47_32 |	\
++		QCN9575_MPDU_START_SELECT_ADDR3_47_0_SEQ_CTRL |		\
++		QCN9575_MPDU_START_SELECT_ADDR4_47_0_QOS_CTRL)
 +
-+	/* Override ring selection for error packets instead of using RDI */
-+	ath12k_hif_write32(ab, reo_base + HAL_REO_RXDMA_ERROR_CODE_RBM_OVERRIDE,
-+			   HAL_REO_RXDMA_ERROR_CODE_ALL);
-+	ath12k_hif_write32(ab, reo_base + HAL_REO_ERROR_CODE_RBM_OVERRIDE,
-+			   HAL_REO_ERROR_CODE_ALL);
++/*
++ * rx_mpdu_start_qcn9575_compact is determined by QCN9575_MPDU_START_WMASK.
++ * If the mask value changes, the structure must also change.
++ */
++struct rx_mpdu_start_qcn9575_compact {
++	__le32 rsvd0;
++	__le32 pn[3];
++	__le32 info2;
++	__le32 rsvd1;
++	__le32 peer_meta_data;
++	__le32 rsvd2;
++	__le32 info4;
++	__le32 info5;
++	__le16 frame_ctrl;
++	__le16 duration;
++	u8 addr1[ETH_ALEN];
++	u8 addr2[ETH_ALEN];
++	u8 addr3[ETH_ALEN];
++	__le16 seq_ctrl;
++	u8 addr4[ETH_ALEN];
++	__le16 qos_ctrl;
++} __packed;
 +
-+	/* Enable delinking for error packets */
-+	ath12k_hif_write32(ab, reo_base + HAL_REO_RXDMA_ERROR_CODE_REO_DELINK,
-+			   HAL_REO_RXDMA_ERROR_CODE_ALL);
-+	ath12k_hif_write32(ab, reo_base + HAL_REO_ERROR_CODE_REO_DELINK,
-+			   HAL_REO_ERROR_CODE_ALL);
-+	ath12k_hif_write32(ab, reo_base + HAL_BAR_REO_ERROR_CODE_DELINK,
-+			   HAL_REO_ERROR_CODE_ALL);
++/*
++ * rx_mpdu_start
++ *
++ * reo_destination_indication
++ *		The Rx Destination Indicator (RDI) used to select a REO
++ *		destination after MPDU-level reordering.
++ *
++ * lmac_peer_id_msb
++ *
++ *		If use_flow_id_toeplitz_clfy is set and lmac_peer_id_msb
++ *		is 2'b00, Rx OLE uses a REO destination indication of {1'b1,
++ *		hash[3:0]} using the chosen Toeplitz hash from Common Parser
++ *		if flow search fails.
++ *		If use_flow_id_toeplitz_clfy is set and lmac_peer_id_msb
++ *		is not 2'b00, Rx OLE uses a REO destination indication of
++ *		{lmac_peer_id_msb, hash[2:0]} using the chosen Toeplitz
++ *		hash from Common Parser if flow search fails.
++ *
++ * use_flow_id_toeplitz_clfy
++ *		Indication to Rx OLE to enable REO destination routing based
++ *		on the chosen Toeplitz hash from Common Parser, in case
++ *		flow search fails
++ *
++ * pkt_selection_fp_ucast_data
++ *		Filter pass Unicast data frame routing selection
++ *
++ * pkt_selection_fp_mcast_data
++ *		Filter pass Multicast data frame routing selection
++ *
++ * pkt_selection_fp_ctrl_bar
++ *		Filter pass BAR frame routing selection
++ *
++ * rxdma0_src_ring_selection
++ *		Field only valid when for the received frame type the corresponding
++ *		pkt_selection_fp_... bit is set
++ *
++ * rxdma0_dst_ring_selection
++ *		Field only valid when for the received frame type the corresponding
++ *		pkt_selection_fp_... bit is set
++ *
++ * mcast_echo_drop_enable
++ *		If set, multicast echo check shall be performed by RXOLE
++ *
++ * wds_learning_detect_en
++ *		If set, WDS learning detection is enabled
++ *
++ * intrabss_check_en
++ *		If set, intra-BSS routing detection is enabled
++ *
++ * receive_queue_number
++ *		Indicates the MPDU queue ID to which this MPDU link
++ *		descriptor belongs.
++ *
++ * pre_delim_err_warning
++ *		Indicates that a delimiter FCS error was found in between the
++ *		previous MPDU and this MPDU.
++ *
++ * first_delim_err
++ *		Indicates that the first delimiter had a FCS failure.
++ *
++ * pn
++ *		The PN number.
++ *
++ * epd_en
++ *		If set use EPD instead of LPD
++ *
++ * all_frames_shall_be_encrypted
++ *		When set, all frames shall be encrypted.
++ *
++ * encrypt_type
++ *		Indicates type of decrypt cipher used.
++ *
++ * mesh_sta
++ *
++ * bssid_hit
++ *		When set, the BSSID of the incoming frame matched one of
++ *		the 8 BSSID register values
++ *
++ * bssid_number
++ *		Field only valid when bssid_hit is set.
++ *
++ * tid
++ *		Field only valid when mpdu_qos_control_valid is set
++ *
++ * peer_meta_data
++ *		Meta data that SW has programmed in the Peer table entry.
++ */
 +
-+	val = ath12k_hif_read32(ab, reo_base + HAL_REO1_MISC_CFG_1);
-+	val |= u32_encode_bits(1, HAL_REO1_MISC_CFG_1_REO_ERR_DELINK_ENABLE);
-+	val |= u32_encode_bits(1, HAL_REO1_MISC_CFG_1_RXDMA_ERR_DELINK_ENABLE);
-+	val &= ~HAL_REO1_MISC_CFG_1_REO_MSDU_FETCH_OPTIMIZE;
-+	val &= ~HAL_REO1_MISC_CFG_1_REO_MSDU_LINK_SHARING_EN;
-+	ath12k_hif_write32(ab, reo_base + HAL_REO1_MISC_CFG_1, val);
++/* QCN9575 RXDMA selects MSDU-end words in 64-bit groups. */
++#define QCN9575_MSDU_END_SELECT_MSDU_END_TAG			BIT(0)
++#define QCN9575_MSDU_END_SELECT_SA_SW_PER_ID_INFO5_INFO6_DA_ID	BIT(6)
++#define QCN9575_MSDU_END_SELECT_INFO7_FSE_METADATA		BIT(7)
++#define QCN9575_MSDU_END_SELECT_CCE_MDATA_TCP_UDP_CSUM_INFO8_IP_LEN	BIT(8)
++#define QCN9575_MSDU_END_SELECT_INFO11_INFO12			BIT(10)
++#define QCN9575_MSDU_END_SELECT_INFO13_AND_PHY_MDATA	BIT(12)
++#define QCN9575_MSDU_END_SELECT_INFO14_INFO15			BIT(16)
 +
-+	val = ath12k_hif_read32(ab, reo_base + HAL_REO1_MISC_CFG_2);
-+	val |= u32_encode_bits(1, HAL_REO1_MISC_CFG_2_BAR_REO_ERR_DELINK_ENABLE);
-+	ath12k_hif_write32(ab, reo_base + HAL_REO1_MISC_CFG_2, val);
++#define QCN9575_MSDU_END_WMASK (QCN9575_MSDU_END_SELECT_MSDU_END_TAG |		\
++		QCN9575_MSDU_END_SELECT_SA_SW_PER_ID_INFO5_INFO6_DA_ID |	\
++		QCN9575_MSDU_END_SELECT_INFO7_FSE_METADATA |			\
++		QCN9575_MSDU_END_SELECT_CCE_MDATA_TCP_UDP_CSUM_INFO8_IP_LEN |	\
++		QCN9575_MSDU_END_SELECT_INFO11_INFO12 |				\
++		QCN9575_MSDU_END_SELECT_INFO13_AND_PHY_MDATA |		\
++		QCN9575_MSDU_END_SELECT_INFO14_INFO15)
 +
-+	/* disable cookie conversion for mgmt and REO2SW0 rings */
-+	val = ath12k_hif_read32(ab, reo_base + HAL_REO1_COOKIE_CONV_EN_RING);
-+	val &= ~HAL_REO1_COOKIE_CONV_REO2SW0_EN;
-+	val &= ~HAL_REO1_COOKIE_CONV_REO2SW8_EN;
-+	val &= ~HAL_REO1_COOKIE_CONV_REO2SW9_EN;
-+	val &= ~HAL_REO1_COOKIE_CONV_REO2SW11_EN;
-+	ath12k_hif_write32(ab, reo_base + HAL_REO1_COOKIE_CONV_EN_RING, val);
++/*
++ * rx_msdu_end_qcn9575_compact is determined by QCN9575_MSDU_END_WMASK.
++ * If the mask value changes, the structure must also change.
++ */
++struct rx_msdu_end_qcn9575_compact {
++	__le64 msdu_end_tag;
++	__le16 sa_sw_peer_id;
++	__le16 info5;
++	__le16 info6;
++	__le16 da_idx_or_sw_peer_id;
++	__le32 info7;
++	__le32 fse_metadata;
++	__le16 cce_metadata;
++	__le16 rsvd_0;
++	__le16 info8;
++	__le16 rsvd_1;
++	__le32 info11;
++	__le32 info12;
++	__le32 info13;
++	__le32 phy_meta_data;
++	__le32 info14;
++	__le32 info15;
++} __packed;
 +
-+	/* Route data errors to REO2SW6 and management errors to REO2SW8. */
-+	val = ath12k_hif_read32(ab, reo_base + HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX1);
-+	val = u32_replace_bits(val, DESTINATION_RING_CTRL_SW6,
-+			       HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW5_ERR);
-+	val = u32_replace_bits(val, DESTINATION_RING_CTRL_SW6,
-+			       HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW6_ERR);
-+	val = u32_replace_bits(val, DESTINATION_RING_CTRL_SW8,
-+			       HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW8_ERR);
-+	val = u32_replace_bits(val, DESTINATION_RING_CTRL_SW8,
-+			       HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW9_ERR);
-+	ath12k_hif_write32(ab, reo_base + HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX1, val);
++/*
++ * rx_msdu_end
++ *
++ * rxpcu_mpdu_filter_in_category
++ *		Field indicates what the reason was that this mpdu frame
++ *		was allowed to come into the receive path by rxpcu.
++ *
++ * sw_frame_group_id
++ *		SW processes frames based on certain classifications.
++ *
++ * ip_hdr_cksum
++ *		This can include the IP header checksum or the pseudo
++ *		header checksum used by TCP/UDP checksum.
++ *
++ * reported_mpdu_length
++ *		MPDU length before decapsulation. Only valid when first_msdu is set.
++ *
++ * cumulative_l3_checksum
++ *		FISA: IP header checksum including the total MSDU length
++ *		that is part of this flow aggregated so far.
++ *
++ * rule_indication
++ *		Bitmap indicating which rules have matched.
++ *
++ * ipv6_options_crc
++ *		32 bit CRC computed out of IP v6 extension headers.
++ *
++ * l3_type
++ *		The 16-bit type value indicating the type of L3 layer.
++ *
++ * tcp_seq_number
++ *		TCP sequence number.
++ *
++ * tcp_ack_number
++ *		TCP acknowledgment number.
++ *
++ * window_size
++ *		TCP receive window size.
++ *
++ * sa_sw_peer_id
++ *		sw_peer_id from the address search entry corresponding to the
++ *		source address of the MSDU.
++ *
++ * to_ds
++ *		Set if the to DS bit is set in the frame control.
++ *
++ * tid
++ *		TID field in the QoS control field
++ *
++ * da_is_mcbc
++ *		Field only valid if da_is_valid is set. Indicates the DA address
++ *		was a Multicast or Broadcast address.
++ *
++ * l3_header_padding
++ *		Number of bytes padded to make sure that the L3 header will
++ *		always start on a Dword boundary.
++ *
++ * first_msdu
++ *		Indicates the first MSDU of A-MSDU.
++ *
++ * last_msdu
++ *		Indicates the last MSDU of the A-MSDU.
++ *
++ * fr_ds
++ *		Set if the from DS bit is set in the frame control.
++ *
++ * da_idx_or_sw_peer_id
++ *		Offset in the address table matching the MAC destination address
++ *		or sw_peer_id from the corresponding address search entry.
++ *
++ * fse_metadata
++ *		FSE related meta data.
++ *
++ * cce_metadata
++ *		CCE related meta data.
++ *
++ * tcp_udp_chksum
++ *		The value of the computed TCP/UDP checksum.
++ *
++ * flow_idx_timeout
++ *		Indicates an unsuccessful flow search due to timeout.
++ *
++ * flow_idx_invalid
++ *		flow id is not valid.
++ *
++ * msdu_length
++ *		MSDU length in bytes after decapsulation.
++ *
++ * decap_type
++ *		Indicates the format after decapsulation.
++ *
++ * ipv4_proto
++ *		Set if L2 layer indicates IPv4 protocol.
++ *
++ * ipv6_proto
++ *		Set if L2 layer indicates IPv6 protocol.
++ *
++ * mesh_control_present
++ *		When set, this MSDU includes the 'Mesh Control' field
++ *
++ * user_rssi
++ *		RSSI for this user
++ *
++ * pkt_type
++ *		Values are defined in enum %RX_MSDU_START_PKT_TYPE_*.
++ *
++ * sgi
++ *		Field only valid when pkt type is HT, VHT or HE.
++ *
++ * rate_mcs
++ *		MCS Rate used.
++ *
++ * receive_bandwidth
++ *		Full receive Bandwidth.
++ *
++ * mimo_ss_bitmap
++ *		Bitmap indicating spatial streams used for this STA.
++ *
++ * a_msdu_error
++ *		Set if the number of MSDUs in A-MSDU is above a threshold or if
++ *		the size of the MSDU is invalid.
++ *
++ * overflow_err
++ *		RXPCU Receive FIFO ran out of space to receive the full MPDU.
++ *
++ * mpdu_length_err
++ *		Set by RXPCU if the expected MPDU length does not correspond
++ *		with the actually received number of bytes in the MPDU.
++ *
++ * tcp_udp_chksum_fail
++ *		Indicates that the computed checksum did not match the
++ *		checksum in the TCP/UDP header.
++ *
++ * ip_chksum_fail
++ *		Indicates that the computed checksum did not match the
++ *		checksum in the IP header.
++ *
++ * tkip_mic_err
++ *		Indicates that the MPDU Michael integrity check failed
++ *
++ * decrypt_err
++ *		Indicates that the MPDU decrypt integrity check failed
++ *
++ * fcs_err
++ *		Indicates that the MPDU FCS check failed
++ *
++ * decrypt_status_code
++ *		Field provides insight into the decryption performed.
++ *
++ * msdu_done
++ *		When set, indicates that the RX packet data, RX header data, RX
++ *		PPDU start descriptor, RX MPDU start/end descriptor, RX MSDU
++ *		start/end descriptors and RX Attention descriptor are all
++ *		valid.  This bit must be in the last octet of the descriptor.
++ *
++ * phy_meta_data
++ *		SW programmed Meta data provided by the PHY.
++ *
++ * toeplitz_hash_2_or_4
++ *		Toeplitz hash over 2-tuple or 4-tuple IPv4/IPv6 addresses
++ *		and ports used for hash-based REO routing.
++ */
 +
-+	val = ath12k_hif_read32(ab, reo_base + HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX2);
-+	val = u32_replace_bits(val, DESTINATION_RING_CTRL_SW8,
-+			       HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW11_ERR);
-+	ath12k_hif_write32(ab, reo_base + HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX2, val);
++struct hal_rx_desc_qcn9575_compact {
++	struct rx_msdu_end_qcn9575_compact msdu_end;
++	struct rx_mpdu_start_qcn9575_compact mpdu_start;
++	u8 msdu_payload[];
++} __packed;
 +
-+	/* Route the uniform REO, fragment, BAR and RXDMA error groups to REO2SW6. */
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_ERROR_RING_CFG_FOR_DEST_IX0,
-+				      HAL_REO1_ERROR_RING_CFG_FOR_DEST_REO2SW0_ERR,
-+				      5, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_IX0,
-+				      HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_REO2SW0_ERR,
-+				      5, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_IX1,
-+				      HAL_REO1_FRAG_ERROR_RING_CFG_FOR_DEST_REO2SW5_ERR,
-+				      1, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_IX0,
-+				      HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_REO2SW0_ERR,
-+				      5, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_IX1,
-+				      HAL_REO1_BAR_ERROR_RING_CFG_FOR_DEST_REO2SW5_ERR,
-+				      1, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX0,
-+				      HAL_REO1_RXDMA_ERROR_DESTINATION_RING_0,
-+				      6, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX1,
-+				      HAL_REO1_RXDMA_ERROR_DESTINATION_RING_6,
-+				      6, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX2,
-+				      HAL_REO1_RXDMA_ERROR_DESTINATION_RING_12,
-+				      6, DESTINATION_RING_CTRL_SW6);
-+	ath12k_wifi8_hal_reo_err_dest(ab, HAL_REO1_RXDMA_ERROR_DESTINATION_MAPPING_AP_IX3,
-+				      HAL_REO1_RXDMA_ERROR_DESTINATION_RING_18,
-+				      4, DESTINATION_RING_CTRL_SW6);
- }
++struct hal_rx_desc {
++	struct hal_rx_desc_qcn9575_compact qcn9575_compact;
++} __packed;
++
++#endif /* ATH12K_WIFI8_HAL_RX_DESC_H */
