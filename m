@@ -1,62 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626910;
-	b=tKGUhE5O/2xk9f3kszetFTkdELYJYfTtMxQkEvOAbtd/8Ue/G13abFoXQ8Xld9ZT1ivq
-	 alJPj2yepCrvIg8Kbr+xYnYD8Iqv82WFX+ha8Bs1fDELVeWP/xGtxYqqGWcYvQLzU75bk
-	 VkMbrXrKBfr4Tv50OuyRGM3zKC+slyg9sY07Hj2ETOeM0BMyHLKHaMTDp/zw2sxK8OubV
-	 Q1EVTmguF+/62OQbeeyV76T/i3OHLPm6+1Kz8D0pnnlIhszIdsF6A/h0Cr+1K/46eSyz9
-	 p0/rC0ZIxo/PgoloiJAky0s1Q6frJcfS6vdXmK6X4JqI+Q5RAFBFxJF6nRT4h0llWnQ==
+	t=1797627183;
+	b=jFprFecWIatVtw81AEZVZO61VMdRRrhtHCFvwUXrESbtea6h+HhYA1g6Bk13n+Fl4i56
+	 3Qz4QBamlIH9pbS+8Gs1D08oztg4wb6dkY069xEwp6WXdtgcyYQXwNGvrV+tIVDEArbEO
+	 03sBxYJJJ5VEnqOKtMGig1SLA5iw7l5Zev4ek7ovYME5dw6htNKCx00M/xw6hmbhEaU5I
+	 nGVklMS8KHt/hlSuPfYZMSDftMGzdf1KTObhK+8y5vbl9EtPBZs9YAai2al45NutJqRgf
+	 J2tMAMMPWaw8eo+HGKxfgX6XBf0yQcWHEI7QZnTnzLYqwgvMu6SoKQQa7APSXRSWYhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626910;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AmFLYAvfaPD5djpgnNT9TpSlUlAMzH72b+QWmO3yJK0=;
-	b=3CIr/Y3bUlUhvrdEvNiM8uBlyOC+Eiu8f9bap+7V2MWoIOGO0IYZplsXnE6LasOJRWsd
-	 FAr1UtfxcGLbZrAdRPyFjMha5f4sGq1djW17ZfIn2mPKhJiDA2e/u23fBeLrAVauCcLzN
-	 ZtlpVD0eKcwFQhhxwN/OktKyV/CIW0QpdO5vjWKDR86slKVsdSzfHuGH0j0zhZZFt4krz
-	 cgpsmozhQibbEGoYkcsYhyAK0UY/1d6LT6nOXjKYdab1FuOiLlxyILubqhsj96UVvGCfy
-	 2esdsOoOUryd/rT+Cg5X8dnMa1YEnUh3UqmcuSV+8/dzy+pU1in0QANB4zEzCC5mzDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627183;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=B3ZufiZ/MxIzxIEdHnLwaxzcH3JhiVrb9ZjOvHZVC/I=;
+	b=k5xIvql0ktxTuh5RlHCSw3BvxTgnbpDd2NfjqyZbOp2PYsLqjMbX3/jQsVyQpgMuFO9H
+	 EhrFo5sgSsb3s2u7zMPqClyh8cAGml8G8BwYwkHXSptI21PzzDEMEZvGmWQGPbHxn9w7g
+	 FZbz9c7ypiwqtcUO808Jq3IquRPXAll8Y+E3kBBD0hWrcj4yk1PuzAzsuPFvjgT5PhVJU
+	 GjCCPrsR4gnZL7cRuDhLc4PTi4dbJfcf+fmfqvZAuGZiWhgmvq1cJAYHHcVSscOE0ntGp
+	 HOGQuo2fr+W6F6pcXT7suwWNA3I0YwwWK0d61IGeGTr0MicfLMuy08RslCfyH11gcqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kAod6Cbs;
-	arc=none smtp.remote-ip=95.215.58.103
-Received: from mta1.migadu.com (out-103.mta1.migadu.com [95.215.58.103])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=iS1MY7QQ;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B04606A32D
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 20:48:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50B04606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8AB606A32D
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 20:53:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8AB606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=kAod6Cbs
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=O9yKAWadG5oosix1DfZgC7KCFhTOOq2pTI4T4WlsYFc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797626907; v=1; x=1798231707;
- b=kAod6Cbs2KMbE0eii3g9Y0kGM1Pig9uljsgPpdxc5GGAL9yosL4Dyv0RHlJfSKQff/BTfS0P
- 2rPzhHq5J4KSX2O1PiobssLMH2syFb89ID5BJDORhorNYZeJLqrjPWG/2z/mL+wzyiECHVhlMmv
- kB2wiTjLRPkLpx6S9xrARQFI=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0113d979db85a67d;
-	Fri, 18 Dec 2026 20:48:27 +0000
-X-Mizu-Trace-ID: 0113d979db85a67d
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	Ping-Ke Shih <pkshih@realtek.com>
-Subject: Re: [PATCH rtw-next v2 4/5] wifi: rtw88: 8821a: Add Wowlan stub and related settings
-Date: Fri, 18 Dec 2026 21:48:22 +0100
-Message-ID: <20261218204822.462326-1-luka.gejak@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <8858da9a-5b37-416f-9ca4-21748cb334d5@gmail.com>
-References: <acde9bd4-7bad-4fd5-b740-bd26465d032f@gmail.com> <01566e07-0658-48c2-994a-de4e181b4f86@gmail.com> <20261217144435.56521-2-luka.gejak@linux.dev> <8858da9a-5b37-416f-9ca4-21748cb334d5@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=iS1MY7QQ
+X-UUID: fc8f2806fb2411f1b9cf3d4034dccee2-20261219
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=B3ZufiZ/MxIzxIEdHnLwaxzcH3JhiVrb9ZjOvHZVC/I=;
+	b=iS1MY7QQpPMlK4WYCc/PqmpoETOV+QQsb1YOrRkmypCrONIlm3vqkVHhtRgdVlniJ0xTbNHRb7BhoevM8Qkvb4Cpua68FcAFtI48dR+2cb1sNvR9sWySJBJsaCNfztEqC7W5AFIls3z08DwuD9FcvZEbyB9v0Q8GosoUKBDvg/8=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:09e261b8-eb27-492f-9a29-208a45570183,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:2de0925d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: fc8f2806fb2411f1b9cf3d4034dccee2-20261219
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
+	(envelope-from <ryder.lee@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 470861735; Sat, 19 Dec 2026 04:52:49 +0800
+Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 19 Dec 2026 04:52:48 +0800
+Received: from mussdccf250.eus.mediatek.inc (10.73.250.250) by
+ mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 04:52:47 +0800
+From: Ryder Lee <ryder.lee@mediatek.com>
+To: Felix Fietkau <nbd@nbd.name>
+CC: <linux-mediatek@lists.infradead.org>, <linux-wireless@vger.kernel.org>,
+	Shayne Chen <shayne.chen@mediatek.com>, Ryder Lee <ryder.lee@mediatek.com>
+Subject: [PATCH 1/2] wifi: mt76: mt7915: fix division by zero in TWT setup
+Date: Fri, 18 Dec 2026 12:52:44 -0800
+Message-ID: <20261218205245.4102121-1-ryder.lee@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,40 +79,34 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-Hi Bitterblue,
+The TWT interval is a u64 but is used as the u32 divisor of
+div_u64_rem(). A station can pick a mantissa and exponent that truncate
+it to 0. Reject intervals that do not fit in 32 bits.
 
-On December 18, 2026 9:38:41 PM GMT+02:00, Bitterblue Smith
-<rtl8821cerfe2@gmail.com> wrote:
+Fixes: 3782b69d03e7 ("mt76: mt7915: introduce mt7915_mac_add_twt_setup routine")
+Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt7915/mac.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-> Can the Wowlan firmware be missing when the normal firmware is present?
-> No one complained about that with RTL8822C.
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
+index b3d4abf6a9ed..48b247244fa4 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
+@@ -2258,7 +2258,8 @@ static int mt7915_mac_check_twt_req(struct ieee80211_twt_setup *twt)
+ 	duration = twt_agrt->min_twt_dur << 8;
+ 
+ 	interval = (u64)mantissa << exp;
+-	if (interval < duration)
++	/* the schedule code divides by the interval with a 32-bit divisor */
++	if (interval > U32_MAX || interval < duration)
+ 		return -EOPNOTSUPP;
+ 
+ 	return 0;
+-- 
+2.45.2
 
-Yes. For example, I have the following firmware package on Arch:
-
-	$ pacman -Q linux-firmware-realtek
-	linux-firmware-realtek 20261124-1
-
-It contains rtw8812a_fw.bin.zst and rtw8821a_fw.bin.zst. Both of the
-new WoWLAN images are missing from the package:
-
-https://archlinux.org/packages/core/any/linux-firmware-realtek/files/
-
-If a user updates just the kernel with the series, the missing image
-will make rtw_wait_firmware_completion() return -EINVAL before the
-normal firmware is downloaded. This affects the existing USB devices
-with CONFIG_PM enabled, even though WoWLAN is disabled on USB.
-
-There were reports with RTL8822CE as well. In Ubuntu bug 1888647, the
-log shows the normal firmware version, a failure to load the WoWLAN
-image with -ENOENT and repeated failures waiting for firmware. Several
-users confirmed that updating the firmware package restored WiFi.
-
-https://bugs.launchpad.net/bugs/1888647
-
-I think it makes sense to keep normal WiFi working with the firmware
-people already have.
-
-Best regards,
-Luka Gejak
