@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612481;
-	b=vmi2vYKEQh2c8QmdIbgp1VvVG8aMbH0Qklzj8eA1T/g3HRrwRrB3hj5H6kVoCViNiQ3p
-	 nuQVj/6aoNoEc3RMpki5XeR38zB+zPAHiyUTvuo75A6+bVpKr4W1JnrohxGpd1dxtTz47
-	 uVFR8cJwy4Ew0WqhuyymFklSxYfcj8ldjfXeYqbsepSCZvgC4aa1GImpKkPC3g5G3KPjo
-	 rVWzly2jtdgQv+vQfyrG5BNKq/Sf3kEfxLzKskk70Pvb8lxgILElJaaCW7bafhaPG+69q
-	 rE2Sv0nV8YR5Tvh4vMMf/OfBquIGoWWS7bn1q2CO05FTPmsckn9QiFEGaAiZgByu2XQ==
+	t=1797612483;
+	b=CacICJCXERzfSxmobFsKGmc8Gcrx8U9UMWS077Xz2NhyDQFoMDOY0o3VTrQxZvOsbIIh
+	 T6t+M4j7Uz1sVliTgCJsyWdx+NEjbuXANt1pPh6jXqyiASNQX8GOjBtqqrPgGJ3McI3M6
+	 8yyYrlyRhjKC7+E9kst8haTYJuqs19F2zSFWtoPiHdg2XntL/7nYuULvDT0a3TG2Vnzki
+	 OwwdNloa0jf3UNK3nVoY2i2YEahgGWivM84Q36E05HEb3fMDpZPzhakSw1IU3DwIEFHbx
+	 R5iq1IR32AshB9We3j3FPg1HgNoOIzrkvxOELeGAOwhv4wIAvT5MLFMjKF86BAdkY5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612481;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612483;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/O14bPfeQEM13OM2TUC7IoZ0de+RzrvVB185YN5Qls0=;
-	b=drH0smI6H2R3F84G3yXIm36BAQrp/dtVq7c/XmIqL5Sn3YKGIIMrsRy3gddzKTzN2Vs0
-	 SQB/iGr2+yH/unoUCZuV15t59PikdyN97axHUjZZFMu44+dHg4UMlkKDwfv2ABtABBLv7
-	 sIOI/pIf7nqsZNOa90f2iMORfcn9aAwAYNDzZY6CToqeHavC/6w8gpadq3dZMAdRAcNMT
-	 az0dyeacf0WQC9UhxNPwVnvLOuvG1+ScvF6bH4l6PnsxKBmfMhbBM3AufU6S7wxcVLOil
-	 yBjIc2W0wuxyZszIFul4otes63OvRQoFy7dmNdijtQNAP4DtvCAXxapqKH/EBqXBFjA==
+	bh=9PeePptBveP3nn31lpXTiLBukCiGw/bEU5lgjqaA99I=;
+	b=fdLONzYU4BBn69+CtWr42zGqXYfeIWMYq0z7xYvS4P7OoRmVZFAfGDXqlki10JP5+GWz
+	 yV1tSasxJIJMTW3Y5aP0/aqTpIccYMUvhIOX6ZgeDthusaBEGmq/KcXFkYVZc03IprdCy
+	 468di+zBeySaeriLKnf6j4LVIuefvVZEe0+z8vtWRpx/INd1FKLrr6IOVXJUh1MGGQWMC
+	 J4dCG2bou6ZBmWKhjhOyc6cyRDIgrlO9XHmTxBq8cozYNi2wnKfAm3tSnApyPs1+U+/zM
+	 IjxduuSbT4nd1ZhOx2V0EY4A5I+PKEreUDq/eQ+9S5FEfOISdwSHQtnBmBbWcyKAV9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7pVBh1d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTLCDF1H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5A69606A6A3
-	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 16:48:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F53D606A33C
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 16:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V7pVBh1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 401981F000E4;
-	Fri, 18 Dec 2026 16:48:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTLCDF1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0978B1F000DB;
+	Fri, 18 Dec 2026 16:48:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797612481;
-	bh=/O14bPfeQEM13OM2TUC7IoZ0de+RzrvVB185YN5Qls0=;
+	s=k20260515; t=1797612483;
+	bh=9PeePptBveP3nn31lpXTiLBukCiGw/bEU5lgjqaA99I=;
 	h=From:To:Cc:Subject:Date;
-	b=V7pVBh1dUquL45S0ofyJ47pJAjnodVZSFKZ04om4WLPfYaUZL7ccuVLFw+8D2G1YU
-	 UXU3lnaPsXpW8ckEn9ZS8dgfNQnNNGo4OSv5lTMUcE9q7EUxaMnHEzZx/1HlWDRRm4
-	 v3NOtIOKGnQowuGwIJoR+rlmZPNXp6q/86Edsp0xvThXEG2BUs0bQhyzIZYNpVdFOK
-	 cfwLS75FuWewjHvx/uX2JC4V3hkogjJanFadH0kz3Aw2gtNwPAd+qTTn/B0PgaS9wK
-	 60yA3of88jrtyyLCZNK1wLok6rWoxDkXt1Ci5ctkmGhMk8xranLjMaqMEnI/u/LR39
-	 +BrbhUx0wjBug==
+	b=OTLCDF1HYtGqZrVk80PrXUSy7Q3tj+icBaLoMueWL0jIFpRYMvtngsZvFQ4BzrA5l
+	 yLVxbitYSL6vEDocK83+QpyI/I5T9+I7yG9tlWMwN7SeBdq3tVLLwQqsaFkszkuQcC
+	 CikgKymgSLtHlcNVnqP8MI1tRgyCX0HOVwO4R4S8RnMPBUpHSchstW7P6S193LDsfA
+	 5RgsXVAfqvD+7jgYobYp0JHPDnVF6UsTZeF4wkUC3tKVx8fbRFqWKOyZtq1G2NvU/8
+	 kmkA80D66qNY5YCYaD6brMxmK0KoX6OyKrrWey00y/udwuPe0WoBHc485HpTjHZIbW
+	 PzDDWzkUEbPVA==
 From: Sasha Levin <sashal@kernel.org>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH] wifi: ath6kl: don't take list_lock under ar->lock in tx completion
-Date: Fri, 18 Dec 2026 11:48:00 -0500
-Message-ID: <20261218164800.3544245-1-sashal@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>
+Subject: [PATCH] wifi: cw1200: fix conf_mutex self-deadlock on a failed join
+Date: Fri, 18 Dec 2026 11:48:01 -0500
+Message-ID: <20261218164801.3544278-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -57,64 +58,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath6kl_tx_complete() holds ar->lock while ath6kl_get_vif_by_index() takes
-ar->list_lock. ath6kl_wow_suspend(), ath6kl_wow_resume() and
-ath6kl_check_ch_switch() hold ar->list_lock while they send WMI commands,
-and ath6kl_control_tx() takes ar->lock for each of them. The TX completion
-worker and a WoW suspend or resume can deadlock on these two spinlocks,
-and lockdep reports the cycle.
+cw1200_join_complete_work() takes conf_mutex and calls
+cw1200_join_complete(). When the firmware reports a failed join, that
+calls cw1200_do_unjoin(), which takes conf_mutex again, so the cw1200_wq
+worker deadlocks on itself and every later conf_mutex user hangs.
 
-Look up the vif with ar->lock dropped, before the per-packet accounting.
-Keep BH disabled across the lookup, so the synchronize_net() in netdev
-unregister still waits for the loop before the vif can be freed.
+Move the body of cw1200_do_unjoin() into __cw1200_do_unjoin(), which
+expects conf_mutex to be held, and call that from cw1200_join_complete().
+cw1200_join_complete_cb() has already cancelled the join timeout before
+it queued the work.
 
 Found with slockdep.
 
-Fixes: c4f7863eae6f ("ath6kl: handle concurrent AP-STA channel switches")
+Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/ath/ath6kl/txrx.c | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ drivers/net/wireless/st/cw1200/sta.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath6kl/txrx.c b/drivers/net/wireless/ath/ath6kl/txrx.c
-index 609d458ca6c57..3fba643a5136c 100644
---- a/drivers/net/wireless/ath/ath6kl/txrx.c
-+++ b/drivers/net/wireless/ath/ath6kl/txrx.c
-@@ -730,6 +730,18 @@ void ath6kl_tx_complete(struct htc_target *target,
- 			continue;
- 		}
+diff --git a/drivers/net/wireless/st/cw1200/sta.c b/drivers/net/wireless/st/cw1200/sta.c
+index 5d8eaa700779e..8d8159e2ea209 100644
+--- a/drivers/net/wireless/st/cw1200/sta.c
++++ b/drivers/net/wireless/st/cw1200/sta.c
+@@ -23,6 +23,7 @@
+ #endif
  
-+		if (eid == ar->ctrl_ep) {
-+			if_idx = wmi_cmd_hdr_get_if_idx(
-+				(struct wmi_cmd_hdr *) packet->buf);
-+		} else {
-+			if_idx = wmi_data_hdr_get_if_idx(
-+				(struct wmi_data_hdr *) packet->buf);
-+		}
+ static void cw1200_do_join(struct cw1200_common *priv);
++static void __cw1200_do_unjoin(struct cw1200_common *priv);
+ static void cw1200_do_unjoin(struct cw1200_common *priv);
+ 
+ static int cw1200_upload_beacon(struct cw1200_common *priv);
+@@ -1170,7 +1171,7 @@ static void cw1200_join_complete(struct cw1200_common *priv)
+ 	if (priv->join_complete_status) {
+ 		priv->join_status = CW1200_JOIN_STATUS_PASSIVE;
+ 		cw1200_update_listening(priv, priv->listening);
+-		cw1200_do_unjoin(priv);
++		__cw1200_do_unjoin(priv);
+ 		ieee80211_connection_loss(priv->vif);
+ 	} else {
+ 		if (priv->mode == NL80211_IFTYPE_ADHOC)
+@@ -1375,15 +1376,14 @@ void cw1200_join_timeout(struct work_struct *work)
+ 		wsm_unlock_tx(priv);
+ }
+ 
+-static void cw1200_do_unjoin(struct cw1200_common *priv)
++static void __cw1200_do_unjoin(struct cw1200_common *priv)
+ {
+ 	struct wsm_reset reset = {
+ 		.reset_statistics = true,
+ 	};
+ 
+-	cancel_delayed_work_sync(&priv->join_timeout);
++	lockdep_assert_held(&priv->conf_mutex);
+ 
+-	mutex_lock(&priv->conf_mutex);
+ 	priv->join_pending = false;
+ 
+ 	if (atomic_read(&priv->scan.in_progress)) {
+@@ -1391,16 +1391,16 @@ static void cw1200_do_unjoin(struct cw1200_common *priv)
+ 			wiphy_dbg(priv->hw->wiphy, "Delayed unjoin is already scheduled.\n");
+ 		else
+ 			priv->delayed_unjoin = true;
+-		goto done;
++		return;
+ 	}
+ 
+ 	priv->delayed_link_loss = false;
+ 
+ 	if (!priv->join_status)
+-		goto done;
++		return;
+ 
+ 	if (priv->join_status == CW1200_JOIN_STATUS_AP)
+-		goto done;
++		return;
+ 
+ 	cancel_work_sync(&priv->update_filtering_work);
+ 	cancel_work_sync(&priv->set_beacon_wakeup_period_work);
+@@ -1431,8 +1431,14 @@ static void cw1200_do_unjoin(struct cw1200_common *priv)
+ 	       sizeof(priv->firmware_ps_mode));
+ 
+ 	pr_debug("[STA] Unjoin completed.\n");
++}
+ 
+-done:
++static void cw1200_do_unjoin(struct cw1200_common *priv)
++{
++	cancel_delayed_work_sync(&priv->join_timeout);
 +
-+		spin_unlock(&ar->lock);
-+		vif = ath6kl_get_vif_by_index(ar, if_idx);
-+		spin_lock(&ar->lock);
-+
- 		ar->tx_pending[eid]--;
++	mutex_lock(&priv->conf_mutex);
++	__cw1200_do_unjoin(priv);
+ 	mutex_unlock(&priv->conf_mutex);
+ }
  
- 		if (eid != ar->ctrl_ep)
-@@ -743,15 +755,6 @@ void ath6kl_tx_complete(struct htc_target *target,
- 				wake_event = true;
- 		}
- 
--		if (eid == ar->ctrl_ep) {
--			if_idx = wmi_cmd_hdr_get_if_idx(
--				(struct wmi_cmd_hdr *) packet->buf);
--		} else {
--			if_idx = wmi_data_hdr_get_if_idx(
--				(struct wmi_data_hdr *) packet->buf);
--		}
--
--		vif = ath6kl_get_vif_by_index(ar, if_idx);
- 		if (!vif) {
- 			ath6kl_free_cookie(ar, ath6kl_cookie);
- 			continue;
 -- 
 2.53.0
 
