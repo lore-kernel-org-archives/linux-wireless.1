@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797579297;
-	b=gG1MI94Vtgetx0fihLpLEu913juNABsAdwRHyjKsXtIUYUt0PfGtgyaRmVaLhQqCEEFy
-	 aZaGMv1zdkvzBOMrQz+zbNT7Onblc5MqxOyFD+LRuom5l9MNSJvgFcBM6xWhfId7NWZQk
-	 i55cnv0cI3WsLGXVA7+lFXbvEanA8KWQWEd9xvfTqaySA7tGIUr2qhPa3FUKz0++xH6Qo
-	 z6TO71AaF8oow1PrlTleyDZ1IkBkOg19NHYrSpp1nvf/dh0V9M+5M5ZpazeQViSJuEHXz
-	 BVZT6b16BBph1kX/XtSGyfCRkNXltZZLoIYZUqBexnh1sfpp5E+ur7LYvCiy0BnI1tQ==
+	t=1797582956;
+	b=fmeRYkhoep97lHBCXuo0WEifrRQ+vbFkKogYrjZhemH/1lEUC0+nYsM8138mf+vM57Az
+	 oSVmjg15A3Ejp5IEm2cxcdYz8z00wHe1pGRMSeaWXXtC5OraPLUMYlFiukpBdbBzG0Frc
+	 fbTGcyvzCVDjKgHYnQFv6UwJflM7CNkmdhSGw6SN44iTNZHB85DVTclSx9CYudHGc/SMi
+	 4lW9whPmdmNs6/j1OamFd5xxSqH7LKWXeYiKE3MoV7kMkD/yBWgj0UL5/N1RH+MWp3ng5
+	 C5Zjz7u1tYEC47JZLfQ7GYzGca5xbqqotc93LkkKW3PJtZ9MQOZeUlF2z398AOZ0GXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579297;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wlLhXoxPYwW6pkFgGVE4IMBBKKWWzPntgJz9Pjst9Vg=;
-	b=MqQ2+xjDSYY103f7m0PMZRENSDlFCjhwrIDv1GXdKiarhEtr4lZ9jVTj5a30QFdCx8ZY
-	 jrsIf6TrYYXnAT1Wk3AIg+HKXIuu/hVeXkqwIozNWUh5WMcldB9+vC6d7XSbR1IYeRNAT
-	 Y3C8t2twh1n8KG3N6XLpQgJmCZ+2XP8yfOJNF44G9gXBbrOfOug/Qg89ieZsJyULDymJP
-	 OzXn10Ci5eBfi+7HJnkjEovjg2gvG1MWMnBjpeYcSAzN/qLxhAVNVcLg0iAGlo/gTaiFu
-	 hJJMvwrbRpyfvkUx6rTBh5uvknp7fl5a588MjIvqVUhjo40PTDhMCZILPoDKsbWMs2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582956;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=kW0kvGCLBhr8IOLb50xuiguwTGGRpJZxrqmv9i8dy3k=;
+	b=mpkG0w/YKfN/1C+num/WX44kE+y2frJ30EVFqWb+tP4kJF+sakY+W6h5iwHQAP5oPDyt
+	 574YaOWl2Wlh1h/B+yp6lIeYXi0hj7E/5u5RQmUSrbg0ucsJQhlpFXP/wNr8rYC3of0w8
+	 5uODM88ILHQa21WgTKk34fEm9BTMMpWQMlym+1YRU92njR6hG6Ts5FogdHLmYYK0YiZhe
+	 3Nmj1fKNpZSHu5PplIQGKdhCpcINt1bI27etXCJcCBkl6+W7ML0uJbva3rr6LDJbj2vmE
+	 0bKyeGj46nm2QAsw4oc9Vmcv5wqrVHDo31dvcHVC7yKqY08QhcmiOte9IGL7RZca+KQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fR9vgq73;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840A3606A33E;
-	Fri, 18 Dec 2026 07:34:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fR9vgq73
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797579297;
-	b=FDJH2vk6+Ka8YKDfTosEQz53zmaJA8hqv6SGwZN5K+L7+ZoWjhoPGUjWCOeFi4kqYvfF
-	 SlzYPulYZPHxecI6c/TvM0Wy4BiX/dgpdLerkpnsZl+H3sBC00JyYJfPHU5W+5Dn5kp6L
-	 PfmpoM++S5z0yECCd9I7tL/HZXv3gzsoyGxtHXU4wUZcGpocU0ZMjwZLFoipMsHE7qWO0
-	 IwWAZLz4bz7S7N5Mq2piNbOMuH7xOXuV3SxcOS6R2smSQ1+b1EGCnKSwL0M2n21MKK71+
-	 1LIEAmMYfyiP6YBBuxttGiD52qCkt9Gi0ccQHnhAvrvMeZPRMKEeaWAsUr0EuKuW8wg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797579297;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wlLhXoxPYwW6pkFgGVE4IMBBKKWWzPntgJz9Pjst9Vg=;
-	b=xjWi0FGkne1/m1fNNenOSC2U6U5kFiGx9ycV/swRft4VmK2Dq2tgJdBpo8M+2ks8UZcb
-	 Y7UIt2PFeSd3tiZt3y6vNIgoj7jDfxn20WuTZWxDaGHJnPu9kOaGiMzZ+aU3ZWrPOLZjp
-	 /SJi1B+zs8stdGjH7g75eRsW2SkM2bGScz/Aue1wc/4jP3MSqK49sDgCGxbiOopPKTYZD
-	 3isB5MeVklFKAeNzDS/ubeHK8WKRXPV66K8hwcV+UYK5w2v/1HCQD0G3trJgrHlv7i3Wm
-	 Kh3HGN1jY99AH8clQpEi8DV2kwSIjUYrw57IjS6sQyw74m/GQAnHqqAsKUotzrwLGeQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIDtBqRD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
+Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1BF231F000DB;
-	Fri, 18 Dec 2026 07:34:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579297;
-	bh=wlLhXoxPYwW6pkFgGVE4IMBBKKWWzPntgJz9Pjst9Vg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fR9vgq737gNv53q8JwR54rOgQ6MmOI+9uVG90J5I8ymvtXu1FA2UJCmrGnpCE9V+l
-	 Py4og1ifbbE8OIf3SB/mWk3hp3pUpZ8Bk84+j8YIDZTvI0+DF4Gox0eYyFpYBFpbQ7
-	 Es5cRPTdSqHBGr7o4+ZhUMdqslV3rT6+De6bPF5IjA0yw2VLia6GE6S/Mlpnzu7/cG
-	 v383yOlEjKq3YAmj7T2pt3XunzRVMCbKrWfdBxfI/jQXUS0Y29LL+br3oJBbT6ZevB
-	 XLaYmSzuCkypbCw22Komdm2TP+eLakdVGpQiIRB8lvLg8ivmGwuDJBCeJLizR2tjXM
-	 TeXVdGqa8ikyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C9B149675;
-	Fri, 18 Dec 2026 07:34:55 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 02:34:56 -0500
-Subject: [PATCH mt76 2/2] wifi: mt76: mt7615: do not fail a scheduled scan
- stop
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB16606A33C
+	for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 08:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CB16606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JIDtBqRD
+Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-947821be551so10200085a.2
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 00:35:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797582955; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lv7gtvRfjpgjZkGrO4k0shbyItVqcZevT75Csy+5g2pRRYn6OyjrHzcmDzkTICZkXR
+         E55iUFTnmq6BuIQuIRzhRFjd+NHLG3ckBa5vSw7gpkoRF1OdxudNG2232AS++nIPkCT1
+         mEGstGpiSZ/KltuIF2H5AMuXCCWg/ed0PMvK9CG/NiuHrUil3ltk49/V6S0RJw4VrZiv
+         2JGGkYeIASoc6lf8FDp/XlYCFzeWtPFr4sGiPznRYIlOzdc7EOoMJ8ePqE4KsQWnDe3I
+         EDVevqW5qyxdAVwrvrdofWdQ3E5/O/YWls5NJNH3ldkTRqdeF/OCFERco46chtb1FCcF
+         F8vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=kW0kvGCLBhr8IOLb50xuiguwTGGRpJZxrqmv9i8dy3k=;
+        fh=t5YKX/sxJ3TARiv06q3S2O2f+/oiqpjZVN7cWRTvos8=;
+        b=UZJfu1CW8uyU0Eh8JVPWrno0Q65nbknhzz3N0LMnNNMnbtwdXHsC81E/s2lj4GPnWN
+         9tY01zN0rPS47W5CHFiS8+B6OQhns+eKvTehJlkGa9pWyhtNyGqbJ8ZXBShiam8ye7Ir
+         2n3cdwmjOi6VQYskFzscxl/4c57d67CsN3/CesR60hzzczHGp0zO229ovnqTigKDurNW
+         mbHWdtbXFQ5H/UQ1J3Eh5r9oCQ5mOsJxJrvmrw//QSkJOb5RAd9M7dVEC9jEq8BdRliR
+         FWmGT83XgBRGimeSe7hwmY+YxjKAzNMNxIOnbJwdo/fPYADALjGP6lCAtG6Hse5ZBUOo
+         S09g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797582955; x=1798187755; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kW0kvGCLBhr8IOLb50xuiguwTGGRpJZxrqmv9i8dy3k=;
+        b=JIDtBqRDvVNd+YJ6JVnz2FiaHdXsuMJJPS/BO2ZI8aYEsj9k79vR3UuiWPIF6xwxpc
+         zv2MM8DGjeXW96k9COYKBKLTLPzBZAK1zUz2FBoZ92OmW2rl94/Sd+pNC6gz34Aux1sW
+         eKfhHYfZy6nhZv8E3+w/29A5ZBNRiu0MJNG2buUKXWXcye3kKZZ0no7zFlf18f96r3CH
+         3Z9SicPMHsiecFDDRxplKTolvKK4oT7zBWsBGA+tcPEx/POALD3QnzgH71BMyH3kV9La
+         iS+FSyahT/efx759wfPWHTMHTPIYhm8Qf2Pc+jsVVzJdOVWf+mL33i1ESQfpLrk98xz2
+         vJRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582955; x=1798187755;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kW0kvGCLBhr8IOLb50xuiguwTGGRpJZxrqmv9i8dy3k=;
+        b=SNDD7buMDN54ABG5aHGPlQCMxpRUpvPcHMtfH95mqaZu73XUL6x88TcDFcHTz4AD+S
+         0V/npc7SwGVY3XkExhfpdqDGt6M/NUtTsTB2c3FmYHC3gdR+bQtVdsPecLD3Xq7tDSHt
+         U31Iq23KJrh0hOUUXDfFbXc8ct4bqxrKWiOKGODDM2cMNZXxYVI+1WhnBiCfgQvj9WoK
+         BPfy8P8Vj/R6dpnos2d5l9fQI+rDtB188mefexeTNIBzxNM2hKTHJBe3XTxKn37PeamD
+         3u3Em6sNJTprUXhluVIG1sirTHfWGjXuesCza1nMc2wqJfn2ybLvH8Ca6W6ojVyGSMja
+         wxvg==
+X-Forwarded-Encrypted: i=1; AL+hErFm9oAHeluPKV+zLHmwq5IUVfRiK2UBENlHUig2HTV8KwpxhqYp0jNjkDD8qQ9CKSgjpiaZdEGiiSgi5Z1h8w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2yaSHoMrnL+VI9UgHf3e17nIVLsvjDApZGrUPQ114IvrvybX8
+	jL5DpuG9ueU5yIzWe9qF+K6OkFLw+/wuY5kcSXKkoRwTeJCabQ2YoeSHQx6K/HMNDxNwa13bUx8
+	TXFsfHkn/J5Ept/eZMWr9O41Ssne3pd+29oGM0s801w==
+X-Gm-Gg: AZFdTZfRHhjEq159bXykzmaJpTeDTJu3mIFqbQY8I1gxmbIbcFtqlQZVMmZJmHPkYB8
+	oQr6/5FB7d59+1mduooMtz+25WgRUvW1MYRRzWfdJuL9QvXTeKMYwWjzzOcjoSewAoj/35nDtLz
+	2DJ75IYWkjqJaX2/mLiaGXB6as4LfGg+2b3NEuIIm8iBNgJGrCH27VVdyNhXvYhcMrtf0VQ48yf
+	+oWxhNYj5ad45H5ZT2zAWukZ8RCvMd82YUZqyPVLYKGLAV2faz3U1QzGy8NMVsPZLEYVd33suid
+	dQGBAX9kAMQ9/dLhAhgFBHpy7Ji3SguQVs3V+CB3Snd6jMmHSITEyCe9sY2c0CDR5Un57kLQGti
+	JAe+nXIrbhYbRHp1B1u8R7uSakoKAM9o8+ehoGWclufc4pPvmhhNtJftM
+X-Received: by 2002:a05:620a:170d:b0:94c:9538:2f0d with SMTP id
+ af79cd13be357-94f12f86843mr1056430685a.4.1797582955051; Fri, 18 Dec 2026
+ 00:35:55 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,100 +104,95 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-4fdc6d7c-v1-2-1cd87a461e15@proton.me>
-References: <20261218-b4-disp-4fdc6d7c-v1-0-1cd87a461e15@proton.me>
-In-Reply-To: <20261218-b4-disp-4fdc6d7c-v1-0-1cd87a461e15@proton.me>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Leon Yen <leon.yen@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-kernel@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>, 
- Soul Huang <Soul.Huang@mediatek.com>, linux-mediatek@lists.infradead.org, 
- Nelson Yu <nelson.yu@mediatek.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Matthias Brugger <matthias.bgg@gmail.com>, Rong Yan <rong.yan@mediatek.com>, 
- linux-wireless@vger.kernel.org, Deren Wu <deren.wu@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, Hao Zhang <hao.zhang@mediatek.com>, 
- Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, Sean Wang <sean.wang@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579294; l=2515;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=nQ5HBmacfvqcygs32JFq6q5tWn56j//FQ0sIvXBDIpc=;
- b=8hQ980m6VV3RhGlnrjekDoy0MGX6YmRMsPkfhVCwSuHJuCZvRtBluHxGcj3H719JZc5NGJLkB
- ZeebHfIOOrACm7U27yAqKlqijq1l1sEjx66/RJ+RoYRbKLub6UFESkD
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+References: <20261216-rtw88-lps-beacons-v1-1-ccdc9afee64f@gmail.com>
+ <20261217135648.27546-1-luka.gejak@linux.dev> <CAEsGsFnBV6eKN_LkGkaxA6M4+2LUVgwYaOrNc=X5pmgjeSw6Ug@mail.gmail.com>
+ <7cb3200b375c4cc79f342d7a9a7822ae@realtek.com>
+In-Reply-To: <7cb3200b375c4cc79f342d7a9a7822ae@realtek.com>
+From: Mayank Raut <msingh2127@gmail.com>
+Date: Fri, 18 Dec 2026 14:05:43 +0530
+X-Gm-Features: Aa3M54oTcjTyLnm588iEcbcDdGU5lIiO4iXeBYiqJHS7Uh8zZ8GWzX6uUstDu9Q
+Message-ID: <CAEsGsFneGHawebr4m_GWK9MKNJJrNb1UKJs95gzv4dK9LbLWQg@mail.gmail.com>
+Subject: Re: [PATCH] wifi: rtw88: listen to every beacon in LPS without
+ firmware beacon filter
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Luka Gejak <luka.gejak@linux.dev>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Hi Ping-Ke,
 
-mt7615_stop_sched_scan() returns the error from its MCU command. As on
-mt7921 and mt7925, cfg80211 then keeps the scheduled scan request, and
-mac80211 keeps its pointer to the interface. mt76 never reports the
-stop itself. By inspection, the results are the same: a WARN_ON when
-the interface is closed, no new scheduled scan, and a later read of
-freed memory.
+Thanks. I'll move the change into the RTL8822E series and limit it
+to that chip.
 
-Send the command and return 0 whatever it returns.
+With power save disabled, I didn't consistently see every beacon.
+I alternated power save off and on with iw on the RTL8822ES and
+measured the change in "beacon rx" from iw station dump over 60 s
+each time. The AP was on 5745 MHz with a beacon interval of 100 TU
+and DTIM period 2, so I'd expect about 586 beacons per window.
 
-Fixes: 20305f981774 ("mt76: mt7615: introduce scheduled scan support")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-By inspection. Built with 1/2, not run: I have no software model of an
-MT7615 or MT7663 device.
+                       PS off    PS on
+  Round 1                 586      374
+  Round 2                 464      369
 
-mt7615_stop_sched_scan() has the same shape as mt7921's stop op. It
-calls the same helper, mt76_connac_mcu_sched_scan_enable(), and returns
-its error. The helper does not wait for an answer. mt76 does not report
-the stop later here either, so cfg80211 keeps the request and mac80211
-keeps its pointer to the interface, as in 1/2.
+The "beacon loss" counter didn't increase in any of the four
+windows. These are counts reported by mac80211. I don't have an
+independent capture of the AP's beacon timing, so I can't tell
+whether the AP sent beacons late or where the shortfall occurred.
 
-The op is used only with the offload firmware, which only the MT7663
-has: without it, mt7615_check_offload_capability() removes the
-scheduled scan ops, and mt7615_stop_sched_scan() returns -EOPNOTSUPP.
-That return is kept, because no request can exist then.
+Thanks,
+Mayank
 
-On mt7663u the command goes out with usb_bulk_msg(), as on mt7921u,
-so an unplugged device fails it the same way. 1/2's notes on a device
-that still works apply here too.
----
- drivers/net/wireless/mediatek/mt76/mt7615/main.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-index f526e86021b2..e12fbaf0c2e6 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-@@ -1178,16 +1178,18 @@ mt7615_stop_sched_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- {
- 	struct mt7615_dev *dev = mt7615_hw_dev(hw);
- 	struct mt76_phy *mphy = hw->priv;
--	int err;
- 
- 	if (!mt7615_firmware_offload(dev))
- 		return -EOPNOTSUPP;
- 
- 	mt7615_mutex_acquire(dev);
--	err = mt76_connac_mcu_sched_scan_enable(mphy, vif, false);
-+	mt76_connac_mcu_sched_scan_enable(mphy, vif, false);
- 	mt7615_mutex_release(dev);
- 
--	return err;
-+	/* The driver does not report the stop later, so an error here would
-+	 * leave the scan active for cfg80211 and mac80211.
-+	 */
-+	return 0;
- }
- 
- static int mt7615_remain_on_channel(struct ieee80211_hw *hw,
-
--- 
-2.56.1
-
-
+On Fri, Dec 18, 2026 at 8:37=E2=80=AFAM Ping-Ke Shih <pkshih@realtek.com> w=
+rote:
+>
+> Mayank Raut <msingh2127@gmail.com> wrote:
+> > Hi Luka,
+> >
+> > Luka Gejak wrote:
+> > > As far as I can see, this also changes LPS on RTL8822BE and RTL8821CE=
+.
+> > > With a DTIM period above 1, it asks the radio to wake for extra beaco=
+ns
+> > > even on links where mac80211 already gets beacons often enough.
+> > >
+> > > Have you seen the same beacon loss on either of those devices? It wou=
+ld
+> > > help to know how the patch affects the gaps between beacons during LP=
+S
+> > > and idle power on a link that was already stable.
+> >
+> > No, I haven't. I only have the RTL8822ES (on a Jio JMSC200A), so I have
+> > no data for the RTL8822BE or the RTL8821CE, and I haven't measured idle
+> > power on any chip. You're right that the patch changes them without
+> > evidence that they need it.
+> >
+> > What I measured, on the RTL8822ES only (beacon interval 100 TU, DTIM
+> > period 2, idle with power save on):
+> >
+> >                           rlbm 1        rlbm 0
+> >   beacons in 30 s         166 of 293    178 of 293
+>
+> If you totally disable power save, will it receive all beacons?
+>
+> It looks like TSF sync (TBTT) in firmware is not accurate.
+>
+> Can you try another AP? Or move test environment to a clearer place?
+> With heavy contention, AP might not send beacon on time, and firmware
+> goes into sleep when (delayed) beacon is sent.
+>
+> >   beacon loss in 30 s     9             0
+> >   disconnects in 20 min   19            0
+> >
+> > So the problem is real on this chip and firmware, but nothing shows it
+> > affects the others.
+> >
+> > Since RTL8822E support isn't upstream yet, I think the better way is to
+> > drop this patch and make it a per-chip setting that only the RTL8822E
+> > sets, as part of the RTL8822E series. All other chips keep rlbm 1, as
+> > today.
+>
+> Agree with your better way. :)
+>
+> Ping-Ke
+>
