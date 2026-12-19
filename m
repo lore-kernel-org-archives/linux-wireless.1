@@ -1,113 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797646622;
-	b=QZxFJtcjOfZk9y4PXSfMcfpJey5MXogV6BexU1Qh8kFXOG21SMmt6wH9Brs47iKYZ265
-	 gOxsX8wI4Y4PhtFgcYm5R/tgLop+YsCjmd0AkEdJzayUttLMD2EWJlzC9tLwkAmz1lNEU
-	 j6XhXejCyDYZGeorRRuq4nCZ+F7Jr8D148zwgep84ywFoYSVrlHDljZL7BHozSDvKC6yr
-	 LWGHAbPC0W8kDJD6I1nGBPqIRE0JFjKbCByIAIvYdVhzcIsJTT0q5UBzbHPTwSldlJnHP
-	 JuYBsKhElY/xXTQw2EpC8OB2as0a9ZP0Yil4nT6NU3q6JBywJXIM1lat+6suYHLZIwA==
+	t=1797646629;
+	b=h6eTsk0/jin/xhIY506QnO2pmcgbvF789UiUIpFeEKZRJc9CBLMDrYBKhtLT25VfUfuu
+	 4SckHVrc1IrZDuIqjMQYpg8seHep+Bat99oj5EQQVuNNMYY4/VrWWnj6+RgGGUWtnOCwS
+	 7A54MLKq0nowwjSsKYJkezaif+og06D4VUt0Wyuzl63ZD5xKBdVf/s/eseLfpalzrFiKz
+	 /dLsHj2O80+c8uYb2FreNQD0uCsGbCwYmc2I4E5b54N7Eas8aGUumN6ttJxbIwpFV0czM
+	 GmenaB3oqRew51eLIMKXoZpXk++2JbbDsKhxr+lYGKchOEMae47vZ4wTGGpAkx9/hYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797646622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646629;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=sYTjNuCInASEB6Lz8kHz2CJ01DpWO+fOmi6HLNNHX9g=;
-	b=AbcY0YYIzZkZibaszPOIKpIe6jHVI5o4/7RlmPJQd/6rGDCRbbKDqfoWrX2ZqDfi8eYx
-	 QqFQGuCjZp6mutFrAtXUG/wCFkoaKkbRLdCvxmm8I+6z4dLhY+McXM6K7vhoc3JwvKHmF
-	 kRD2R3IcTmSdsJu+crew2KXUvj8xACpp4MccoWaitUuJ9Iaryc5zyMpUM5AXOU41+GTt2
-	 dwO6QDRznM/TBGTI0CqfZopMA7lmIsBd0GRCDkVW8sgCyW4u9V/prgWr+w4fVCEoNXRI/
-	 On8S7HH0tk8cBgX/1u0rbwoGgJYWyT7ae7jTNsIZ0ZDypv5YMp3fiybvaviKeW+5sVQ==
+	bh=GRjRo6kULlreV/hGoTyhpH/PYTKAu0acaiZAbEg2IIE=;
+	b=QKPcDMeu6GAbcdKnitN3ObhsJ6tOOW3xztXkDAL8L3sKQd6MC35P8IUHgJhIHSR1WqP8
+	 QplxBhxl6FwlLjNs1bgNbEHjzLMfvNpHEIhGvZBQHQKDhOxdNNBl0uOt7xKspBsy9vMAw
+	 b/1B8GZV5Ogbe4TcZM3isz4n1KQT7wiI4bl27m+X6os8JDnrfv18dcwGWJPI3F/qfMke8
+	 SomWAjJu7ldgWy3d0RfWCtqy7TTmAqyPZxufR6js/Kqh2Frki7OtqYXgQOXFLkVO0ADgS
+	 8XwnRs4xpGasIbSN3E7IDZpLB1AgSvpvmSUpF8NseI0mGa3kWwHN07dQK4+f3i7o9DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=anRF+0rU;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A9ls8OiM;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="nx6cE/nu";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a17MQAQI;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13438606A32E
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13438606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1E9606A32E
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:17:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1E9606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=anRF+0rU;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A9ls8OiM
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINR5Tg1770584
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:17:01 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nx6cE/nu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a17MQAQI
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ0JcxK1308979
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:17:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sYTjNuCInASEB6Lz8kHz2CJ01DpWO+fOmi6HLNNHX9g=; b=anRF+0rUKGRzlUge
-	gtKGoGecJe6CY7b5uN4OTiZ2NNVcvL5MB3/4evmh9nWtnG87F+9Iw/l97AtYekcs
-	vJaZIFSBbRTsOJHEM/yJ+xR9hkbD1P7ZGYYlMFESxU0cLGBAyX5bLWjTjlkQm8xn
-	JComuEXxriDsd57/HAY1lwWppylqc3k9mcO0eIbaLQaPPrDo19r6qfQ1Xigg54ls
-	Bn3pSSvkE9hYe5+LBN+xMLYBk0ryCJU3c6Yl4cYUnER96gKQnfSFO3RVwPR9BaRo
-	fcE0SL6HWEqgCluXisk4r/wZtAdfHMfAU6XO49/iU8HMq0GCe6Mv70EzmJetdayD
-	IGMdTw==
-Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn50e2m9v-1
+	GRjRo6kULlreV/hGoTyhpH/PYTKAu0acaiZAbEg2IIE=; b=nx6cE/nuCfeaeAKT
+	qFNyTgu263Cb2DUKXmasfwc41NbCm+ONTQ8I1rt+2wFP72GvSn8WT8y2PgwqpDul
+	rPtUZ+xE4cknCIIcJjwO2YQESPzBu/bFKLmWN542rXXc8ozkpoLsBjlz9SHClPdR
+	ekLJvTnkGAXJtlXiux/JKNLvu05/UtNgUZkbHeZVS25sqXgHLlrCadglnvy6eDe1
+	wQixRZ4HPSLaSp4oGUOhnTctm6blE+gd4rWvDqVBhg/1NR3BSF2Dlna/wbnkgORY
+	np26SvmdR6TQ1X8CxFuib0Lyjhj+ocfRybxvzuQdR3AHmCY+e+PXlXGexRH0abU5
+	wpEhZA==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnf9nr7xu-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:17:01 +0000 (GMT)
-Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e93df2e267so1337042b3a.0
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 18:17:00 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:17:07 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f3fd180b58so39988405ad.0
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 18:17:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797646620; x=1798251420; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797646627; x=1798251427; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sYTjNuCInASEB6Lz8kHz2CJ01DpWO+fOmi6HLNNHX9g=;
-        b=A9ls8OiMzL+65nDj7nNqJgoPkPzEEyVwI/2oHr3x3+q/eZwBJWpU+trlR/KFvHMbgZ
-         cIKpBDD4k03S8eKRebhuEKVbZHimbPPWeun6m0mip3SWsscc0Bnp0CiE4jNIN/tZuzab
-         GKdPg/A3psiY0DdKw3nxLY1VF7Ji+00Khw3gqUBnX9ZQ+OVPA27tia+hhtl8IyYyrz7z
-         ZlHsf2Ra7e0frsnruBTCasrQQW5/1VqhN8DYpfRHN2srRPyJdpffOP14Z6PBlKQ7YEgT
-         AahQEPjMBo5yhwf+Equ8vIaUwOpK4NgKeB9EEjeaNqbp7by7y0ClQOb88MB8Lh7KR8V7
-         AR9Q==
+        bh=GRjRo6kULlreV/hGoTyhpH/PYTKAu0acaiZAbEg2IIE=;
+        b=a17MQAQItJ3BORJlmFwBOcNdcjfon8+4c7uuk46j3MK7LRABoKIqZa3VAT7s3/KQKH
+         IgmglNPddlGboW024zJZSsCZku7juNhFLzLHVWwWiPI4ya2PipPONIBGdIqh5mgMIHB3
+         zx+QZkYK4wBfOTISC4Av+eO3P/JUs6Abi0axxhXDrOWB4eQqlFsJhvPpxG9gmfTfFJs0
+         SXjDgdk1m5x+lkCeJKUQ2lCHiJYQ1WKsnXau4r6jzdhUUSEYX4sMoSx0E+wdyvUklqOH
+         gdDsXyNg1uEfMuREh8HWtmxJCl4c1HdkwupJ8+BXDMDgJkRb4IZGx5egxIJgu8yvyTSm
+         fpmA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797646620; x=1798251420;
+        d=1e100.net; s=20260707; t=1797646627; x=1798251427;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sYTjNuCInASEB6Lz8kHz2CJ01DpWO+fOmi6HLNNHX9g=;
-        b=iIoJgtkcMgdMf+A/cDQE34BJUNPQgCuqUxMmAlbvkundbj6XqWq9z7pX0giW314KCf
-         wAFeW0EpfcFlKRFmkX/Lg95Qmntyv9SE/erWpefV/XpjwCf7H/ZieptwJhk8EyO0kXv/
-         2d9r++9o0J7Jz67SjKJ8wqPd87KueleAlN1zRmIVnMOEa2HzXhU84EMPoB3opvKEWisJ
-         BU10ncb53Ir+FBSkF7x5Zm/4OSOzxaaLE5g/2uWi74lAiX5UwLNTUM99jNQUk1owGjaJ
-         6YHwg4u0dTw/SoPApkjF6rHQuCccgjqswtcIytUN9LwQs3zTl8OYoMlH+xAYEQIwQ0jN
-         1gJw==
-X-Forwarded-Encrypted: i=1; AL+hErGkqUMCSMZRWvENKw7oRId0Ug6+nyAipv4XyVhpzKIqOL+2pZksp0vuY/gBLDGaY5e0xPTz8TsBRl+c/vYgoQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMc5l/879VsUDFbRlBKvJcLKGVGPJnV3roS9L0WGWZmwzfP3f+
-	PQbuPBBIYMU4xNUrrKLy/8kt+l0JC56fiJj0p43YxJJV7mjxoT7CRbCy7VtnYlY562yjD9wASG4
-	Q0ou0aPXh6oIev9MAg8rnZ6gSYEX3N9tKynEd50+cVY/ur3zqRE5J9u5O7P5KFpbfXotKXiZfaC
-	xOGg==
-X-Gm-Gg: AZFdTZeyhfaWFM8ynEZObaFTSlC/hkp4Lgm7V7tX4jQ/9Mf/UuvUBiDaYtjwlsgVxhm
-	LQqLnrue5y9LoiZ9aZ+Q46an/BeksJC2+h+wgUeTZ+ndlsG4LNbwGPntFqkSMLS+HPYNUjz0CMd
-	oq6hO8Rp94cI8x6VrO3GEtm3ifqf4fzaMVXQ6mGMvW/fUesQWiLvGZAaBjpnignYOguEG7xcDrq
-	35OhekOLgE+XMCXk3Ac6czhdF+C8KIDTlzWagNb17QUTjYIK2ano2Z3kvZ1wxCyqf7vYC+5Us/i
-	tHlyxIXkkuE6J+mpTlGqE9EU1OfXokuI8yMEky3hP9nYW9QMVr3Ll4YDsIuuQe7tGXUv5F+BHV0
-	GZXBAHi4IDy0Q2z7LMwl/norKwBJqQYonX8307rPmhoVjhoz2AqxzlGph5DJZVTXBsrgpXAJBMF
-	1HQRMxQj6wkZXcx67Fln4=
-X-Received: by 2002:a17:903:1a6f:b0:2e9:64b9:a330 with SMTP id d9443c01a7336-2f590d90ea2mr2063585ad.11.1797646620321;
-        Fri, 18 Dec 2026 18:17:00 -0800 (PST)
-X-Received: by 2002:a17:903:1a6f:b0:2e9:64b9:a330 with SMTP id d9443c01a7336-2f590d90ea2mr2063245ad.11.1797646619836;
-        Fri, 18 Dec 2026 18:16:59 -0800 (PST)
+        bh=GRjRo6kULlreV/hGoTyhpH/PYTKAu0acaiZAbEg2IIE=;
+        b=uNiuvqstG/kY/0N0aTkS5pf3ZDMWOyhTOodLw1Bjz1tH4OeLQboZQJ91wueElzziG6
+         laZcdrSzw9gIUhkxDYEfoAh4ew5nRggLjRcjhHBD9bVUmIDm9yYu7wrjPLfM2kgAvVPQ
+         dVER/oRMcZxLYkhKqyRiVvSZYgbSCk7faKZEW2CvqdI+twFC33OFPPyZCr13h9pEreZH
+         nlnptzOpH407u4jxiOPSAZpYGxH81z+tqK+vyUq5I8kbwNT1iBVSATSRmTdqpY1x0zlp
+         dqEGUS7Lt1aKs/AbgxLJjpBCQMBKZ1F1ITbqzjM1ucPdEp6CU0qEbQ8YryuBJW11a1nn
+         hiEg==
+X-Forwarded-Encrypted: i=1; AL+hErH1LsbMC+23N+IIJjoYUAbZCS9a/JrXlWCSaKMbe5kmPxfNNHgDMcrhHrOJY3juoHw6NTICzEv+GrOUXbkWNw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXsXTICtWPdFaCTn2hCH+CLyP4KBmI97YEzPPuKoSPON06WOC4
+	BJCmCKiVuFhbaY1D8DAW6HD7xjPNHlOs+aRJk8vqBmTHOEwD+hTQROfy61MaJma+7oIe1CGfCjw
+	EYACKIN2SmrYrL5AshuSaksruIjE/jO4WjqwRnmQ6p10WCRJY5RP4Uep9Ya19znhXgjFbk79Y1J
+	USiw==
+X-Gm-Gg: AZFdTZe0TfGLnuCz6wZA1eh0kwLrq2btnhdy4sx6h9XynVRGUNgePLdXCivXzdw4Bhe
+	vRWnwWtylmA/wBMwW2Dk2GgwpTj2VdOKpqLYzvk6QKaJw0LMYwob9obvmCpLnaeKQr1PaSevSND
+	jAoeDFqMAsk54ACdguKeKVzRH3l77EmbBFbBLA42KAqqTrTGYug4AdgKWP5AcTM1+l0/TksRfRP
+	QQpU2+Tw51NPiOWsVzI4v4joHlqtf4+tF82OdlyeplgiGlCeGMzVU/m8aI753f3SLsYVcsuOSN2
+	G1GWCu7RUIBf8r3+Gjh0/9gjKnaY03/uKvcZACYCfmsXyFdtQi80M7BlNOtmy6BsqN3EI1WhbkA
+	8pZQeu15EhEfkg3BRHrHLoZgHe4QqT0pLv8/HluXUyQukiFX7o0cvoxc+/yKc4h1AYQFyyYtQlJ
+	a6S19Ck4QGSeCou1Lr5cs=
+X-Received: by 2002:a17:902:cec8:b0:2f5:38f3:3f1c with SMTP id d9443c01a7336-2f590b334bfmr2110975ad.21.1797646626658;
+        Fri, 18 Dec 2026 18:17:06 -0800 (PST)
+X-Received: by 2002:a17:902:cec8:b0:2f5:38f3:3f1c with SMTP id d9443c01a7336-2f590b334bfmr2110655ad.21.1797646626128;
+        Fri, 18 Dec 2026 18:17:06 -0800 (PST)
 Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.16.53
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.17.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:16:59 -0800 (PST)
+        Fri, 18 Dec 2026 18:17:05 -0800 (PST)
 From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Date: Sat, 19 Dec 2026 07:46:02 +0530
-Subject: [PATCH v7 6/8] wifi: ath11k: Add support for MHI bandwidth scaling
+Date: Sat, 19 Dec 2026 07:46:03 +0530
+Subject: [PATCH v7 7/8] wifi: ath12k: Add support for MHI bandwidth scaling
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-bwscale-v7-6-060f9fa00d66@oss.qualcomm.com>
+Message-Id: <20261219-bwscale-v7-7-060f9fa00d66@oss.qualcomm.com>
 References: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
 In-Reply-To: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
@@ -136,76 +136,156 @@ Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
         ath12k@lists.infradead.org, qiang.yu@oss.qualcomm.com,
         Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+        "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>,
+        "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=2825;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=6572;
  i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
- bh=00qFRlBmsgrZNkzmQzVjR73weDySzBF2Lznxsr3nfCw=;
- b=ajqTQWzDpvodKTdfXqy/ahgNbhYLVOjw4K5VNnflf+rbxD0bZZT+LeWvnwcGKdpzVB59HblNG
- SU6HJ5BK1RiCgHxScZx38hgmCYjDDxRHfu3eoLqHx/0UKvK5cP2n6RV
+ bh=HPklanjGM+/P65w4fs/BwTBrfoqpZNF9+sCU9IkxdLM=;
+ b=2EF5rnpBmtDYW1zHXq47FYBzY0JmuVAeFtIpRrJSP8uxGCFcAhpudZ2dC6uEGIiyIgy9FjZU/
+ DsYSM3RpitdCxq7vhVWsZWK6Y+KQRrDAWWSofBn5AkHHfVUmj3n6enP
 X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
  pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
-X-Authority-Analysis: v=2.4 cv=DbaCOftW c=1 sm=1 tr=0 ts=6b25e91d cx=c_pps
- a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b25e923 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=7uZxxMFRC7_hs3sx8zEA:9 a=QEXdDO2ut3YA:10
- a=OpyuDcXvxspvyRM73sMx:22 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-GUID: j3W8BkTe68sxUf7KtTqEE1ZdxHjmV4JM
-X-Proofpoint-ORIG-GUID: j3W8BkTe68sxUf7KtTqEE1ZdxHjmV4JM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX7HMJAFhyGVuw
- LmA5NKL8USWO+WwUbZHHEc9Zni+iQQ2d6qB4M9MKTys5RyJ+LJUdDa45X1vu1oZvggUyoJ6XZMd
- ywbfp+3XCZrOdSi/TkNmKE0qpPUOE716i1QDR0HBYKcORO9ujR2kyMVJkCZLXO4MipfOetVDT4m
- peahwFzwBWcQevppi7Xu9p+umLyxegudYsH79oA3PYQFz0rBc5vMWwCcYb8y5n3em7a2PjwZxp3
- wKv1NUFS6luR+T/tX2OBcT62oabUpak8WbmHXsXgzv0JALbRt+Meq4QYqvvPngED0MTZVHG8mEj
- bjSGCdXxW7dVMXFYuaQ/JG5qjqYzdXTY7Q+dM7jNwuTUAz2Dp+l18DFOinApxuzZcyX84ziYNaq
- b2oE9gs6n2dmLTrwElj3+85h8axjHdWqLP2f6PabFW74M2eVHsrzjVowWW2za9CCxbfVTEKjsy+
- mi+tTiGYtPyEN7wRuMw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX+c1URD3GOFH7
- NK4SfkS9rx/SdP9I18HDPotw6WFd4RNq0z1peuUDWgnJosRx8FXBLEGxKpGdlkvsn8kNrjVC3+J
- h6UqT+KDfPyqQQb/fwQ1FZ0gcqJExto=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=da0l1OyhfkgnnV86IXkA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-GUID: w0e6EO904iKn-VjjygOaa-C3M158CYW8
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfXy/SzxooBf5Wa
+ 74m9/X5us+crwTM39P9oiRbhyF3j8OiviS09JYaHCgTIk37TpSf/KEFL7VRXS+i3wiua4VsHbrK
+ dm4pOH2/0ChUMW9y3zjzih/tmA4ue3Q3Acrw8Al8QZdqqV3fZtlNoQIVKQtc84gYzoTQmxafRVl
+ s+LrHvag122LpptSjRZ8JeznoMAkQtC5NWFiP9Aa2k+xCs0+Mr7WhJvsJQ/7zHed5Qz+1V4Uyvy
+ LpskvTdQYh3Ma6SG7yxSDuKT4saYnVsiZ1HjjJBsjuEYU7VkpHSrfuUUxUbL1eyqkcYSi8u54Hc
+ N4pNQbZpm4KaysRt+aYeTd/h6O/54Uwb+zmT5uFVHZJyVmt/KXb1/MWGZQDtj7dlwDeovKKnx2g
+ jCQH5TyIx7jmBQ2dv5Ze1x6sgXiEnvgM2mNLX7hv/xNBICEtgk4mUH/acds3Mv2vjdqKa4y5c9l
+ okgUtlggsfu4w8btVjg==
+X-Proofpoint-ORIG-GUID: w0e6EO904iKn-VjjygOaa-C3M158CYW8
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX/nZuF2HSAsBn
+ Pvt43MghrrU+QcqRCe+I2xuH5ZrBev5suh0FGg08wtc+K/q4HKJgLr4FZlKEIV68EJJg+pWKMlL
+ UiaLPtB7H+w/MNHwFuBzJ9B+Ys8H6cg=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 suspectscore=0 phishscore=0 bulkscore=0
- priorityscore=1501 impostorscore=0 spamscore=0 lowpriorityscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612190008
+ clxscore=1015 priorityscore=1501 spamscore=0 bulkscore=0 malwarescore=0
+ phishscore=0 lowpriorityscore=0 adultscore=0 impostorscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190008
 
-From: Miaoqing Pan <quic_miaoqing@quicinc.com>
+From: "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>
 
-Add support for MHI bandwidth scaling, which will reduce power consumption
-if WLAN operates with lower bandwidth. This feature is only enabled for
-QCA6390.
+Add support for MHI bandwidth scaling, which reduces power consumption
+if WLAN operates with lower bandwidth. This is only enabled for WCN7850.
 
 Bandwidth scaling is initiated by the endpoint firmware based upon the
-bandwidth requirements, if there is high bandwidth data endpoint requests
-for higher data rates or if there is less bandwidth they request for lower
-data rates to reduce power. Endpoint initiates this through MHI protocol.
+bandwidth requirements: with high bandwidth data the endpoint requests
+higher data rates, and with less bandwidth it requests lower data rates
+to reduce power. The endpoint initiates this through the MHI protocol.
 
-Tested-on: WCN6855 hw2.1 PCI WLAN.HSP.1.1-04546-QCAHSPSWPL_V1_V2_SILICONZ_IOE-1
+WCN7850 firmware also requires the PCIe generation switching capability
+in WMI_INIT resource configuration flag1 before it can select the link
+generation according to the connection. Without this capability, the
+device stays at Gen2 even for an EHT320 connection with two spatial
+streams on a host that supports MHI bandwidth scaling.
 
-Signed-off-by: Miaoqing Pan <quic_miaoqing@quicinc.com>
+Add a hardware parameter and enable it for WCN7850 hw2.0. Use it to set
+WMI_RSRC_CFG_FLAG1_PCIE_GEN_SWITCH_CAPABILITY, bit 31 of flag1, when
+copying the resource configuration. Other hardware leaves this
+capability clear.
+
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+
+Signed-off-by: Yu Zhang(Yuriy) <yu.zhang@oss.qualcomm.com>
+Co-developed-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath11k/mhi.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ drivers/net/wireless/ath/ath12k/hw.h        |  1 +
+ drivers/net/wireless/ath/ath12k/mhi.c       | 16 ++++++++++++++++
+ drivers/net/wireless/ath/ath12k/mhi.h       |  2 ++
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c  |  1 +
+ drivers/net/wireless/ath/ath12k/wifi7/mhi.c | 12 ++++++++++++
+ drivers/net/wireless/ath/ath12k/wmi.c       |  3 +++
+ drivers/net/wireless/ath/ath12k/wmi.h       |  1 +
+ 7 files changed, 36 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath11k/mhi.c b/drivers/net/wireless/ath/ath11k/mhi.c
-index a6c9ff112c68..65637fba92d1 100644
---- a/drivers/net/wireless/ath/ath11k/mhi.c
-+++ b/drivers/net/wireless/ath/ath11k/mhi.c
-@@ -20,6 +20,7 @@
- #define MHI_TIMEOUT_DEFAULT_MS	20000
- #define RDDM_DUMP_SIZE	0x420000
- #define MHI_CB_INVALID	0xff
-+#define MHI_BW_SCALE_CHAN_DB 126
+diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
+index 52558dd126a0..cd42845dad1d 100644
+--- a/drivers/net/wireless/ath/ath12k/hw.h
++++ b/drivers/net/wireless/ath/ath12k/hw.h
+@@ -195,6 +195,7 @@ struct ath12k_hw_params {
+ 	bool reoq_lut_support:1;
+ 	bool supports_shadow_regs:1;
+ 	bool supports_aspm:1;
++	bool supports_pcie_gen_switch:1;
+ 	bool current_cc_support:1;
+ 	bool supports_cong_ctrl_max_msdus:1;
  
- static const struct mhi_channel_config ath11k_mhi_channels_qca6390[] = {
- 	{
-@@ -71,6 +72,18 @@ static struct mhi_event_config ath11k_mhi_events_qca6390[] = {
+diff --git a/drivers/net/wireless/ath/ath12k/mhi.c b/drivers/net/wireless/ath/ath12k/mhi.c
+index ee87f00bc5de..16d3f299c47b 100644
+--- a/drivers/net/wireless/ath/ath12k/mhi.c
++++ b/drivers/net/wireless/ath/ath12k/mhi.c
+@@ -184,6 +184,21 @@ static void ath12k_mhi_op_write_reg(struct mhi_controller *mhi_cntrl,
+ 	writel(val, addr);
+ }
+ 
++static int ath12k_mhi_op_bw_scale(struct mhi_controller *mhi_cntrl,
++				  struct mhi_link_info *link_info)
++{
++	enum pci_bus_speed speed = pci_lnkctl2_bus_speed(link_info->target_link_speed);
++	struct ath12k_base *ab = dev_get_drvdata(mhi_cntrl->cntrl_dev);
++	struct pci_dev *pci_dev = to_pci_dev(ab->dev);
++	struct pci_dev *pdev;
++
++	pdev = pci_upstream_bridge(pci_dev);
++	if (!pdev)
++		return -ENODEV;
++
++	return pcie_set_target_speed(pdev, speed, true);
++}
++
+ int ath12k_mhi_register(struct ath12k_pci *ab_pci)
+ {
+ 	struct ath12k_base *ab = ab_pci->ab;
+@@ -261,6 +276,7 @@ int ath12k_mhi_register(struct ath12k_pci *ab_pci)
+ 	mhi_ctrl->status_cb = ath12k_mhi_op_status_cb;
+ 	mhi_ctrl->read_reg = ath12k_mhi_op_read_reg;
+ 	mhi_ctrl->write_reg = ath12k_mhi_op_write_reg;
++	mhi_ctrl->bw_scale = ath12k_mhi_op_bw_scale;
+ 
+ 	ret = mhi_register_controller(mhi_ctrl, ab->hw_params->mhi_config);
+ 	if (ret) {
+diff --git a/drivers/net/wireless/ath/ath12k/mhi.h b/drivers/net/wireless/ath/ath12k/mhi.h
+index 367432676385..7187394458c1 100644
+--- a/drivers/net/wireless/ath/ath12k/mhi.h
++++ b/drivers/net/wireless/ath/ath12k/mhi.h
+@@ -17,6 +17,8 @@
+ #define MHICTRL					0x38
+ #define MHICTRL_RESET_MASK			0x2
+ 
++#define MHI_BW_SCALE_CHAN_DB			126
++
+ enum ath12k_mhi_state {
+ 	ATH12K_MHI_INIT,
+ 	ATH12K_MHI_DEINIT,
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index b1c17cc197df..4bcf3447f470 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -528,6 +528,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.iova_mask = ATH12K_PCIE_MAX_PAYLOAD_SIZE - 1,
+ 
+ 		.supports_aspm = true,
++		.supports_pcie_gen_switch = true,
+ 
+ 		.ce_ie_addr = NULL,
+ 		.ce_remap = NULL,
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/mhi.c b/drivers/net/wireless/ath/ath12k/wifi7/mhi.c
+index 988affafcfd1..c482f0e04742 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/mhi.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/mhi.c
+@@ -120,6 +120,18 @@ static struct mhi_event_config ath12k_wifi7_mhi_events_wcn7850[] = {
  		.client_managed = false,
  		.offload_channel = false,
  	},
@@ -223,37 +303,33 @@ index a6c9ff112c68..65637fba92d1 100644
 +	},
  };
  
- static const struct mhi_controller_config ath11k_mhi_config_qca6390 = {
-@@ -311,6 +324,21 @@ static void ath11k_mhi_op_write_reg(struct mhi_controller *mhi_cntrl,
- 	writel(val, addr);
- }
+ const struct mhi_controller_config ath12k_wifi7_mhi_config_wcn7850 = {
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index 75b259990c79..d585c624b5ca 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -4202,6 +4202,9 @@ ath12k_wmi_copy_resource_config(struct ath12k_base *ab,
+ 	wmi_cfg->flag1 = cpu_to_le32(tg_cfg->atf_config |
+ 				     WMI_RSRC_CFG_FLAG1_BSS_CHANNEL_INFO_64 |
+ 				     WMI_RSRC_CFG_FLAG1_ACK_RSSI);
++	if (ab->hw_params->supports_pcie_gen_switch)
++		wmi_cfg->flag1 |=
++			cpu_to_le32(WMI_RSRC_CFG_FLAG1_PCIE_GEN_SWITCH_CAPABILITY);
+ 	wmi_cfg->peer_map_unmap_version = cpu_to_le32(tg_cfg->peer_map_unmap_version);
+ 	wmi_cfg->sched_params = cpu_to_le32(tg_cfg->sched_params);
+ 	wmi_cfg->twt_ap_pdev_count = cpu_to_le32(tg_cfg->twt_ap_pdev_count);
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.h b/drivers/net/wireless/ath/ath12k/wmi.h
+index b508aa759bd8..fbf09fe61161 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.h
++++ b/drivers/net/wireless/ath/ath12k/wmi.h
+@@ -2580,6 +2580,7 @@ struct wmi_init_cmd {
+ #define WMI_RSRC_CFG_FLAGS2_FW_AST_INDICATION_DISABLE	BIT(18)
+ #define WMI_RSRC_CFG_FLAGS2_WDS_NULL_FRAME_SUPPORT		BIT(22)
+ #define WMI_RSRC_CFG_FLAG1_ACK_RSSI	BIT(18)
++#define WMI_RSRC_CFG_FLAG1_PCIE_GEN_SWITCH_CAPABILITY	BIT(31)
  
-+static int ath11k_mhi_op_bw_scale(struct mhi_controller *mhi_cntrl,
-+				  struct mhi_link_info *link_info)
-+{
-+	enum pci_bus_speed speed = pci_lnkctl2_bus_speed(link_info->target_link_speed);
-+	struct ath11k_base *ab = dev_get_drvdata(mhi_cntrl->cntrl_dev);
-+	struct pci_dev *pci_dev = to_pci_dev(ab->dev);
-+	struct pci_dev *pdev;
-+
-+	pdev = pci_upstream_bridge(pci_dev);
-+	if (!pdev)
-+		return -ENODEV;
-+
-+	return pcie_set_target_speed(pdev, speed, true);
-+}
-+
- static int ath11k_mhi_read_addr_from_dt(struct mhi_controller *mhi_ctrl)
- {
- 	struct device_node *np;
-@@ -387,6 +415,7 @@ int ath11k_mhi_register(struct ath11k_pci *ab_pci)
- 	mhi_ctrl->status_cb = ath11k_mhi_op_status_cb;
- 	mhi_ctrl->read_reg = ath11k_mhi_op_read_reg;
- 	mhi_ctrl->write_reg = ath11k_mhi_op_write_reg;
-+	mhi_ctrl->bw_scale = ath11k_mhi_op_bw_scale;
- 
- 	switch (ab->hw_rev) {
- 	case ATH11K_HW_QCN9074_HW10:
+ struct ath12k_wmi_resource_config_params {
+ 	__le32 tlv_header;
 
 -- 
 2.34.1
