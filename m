@@ -1,86 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797639567;
-	b=kIruhSqYjYRsossomzDmOw9N4+hWQ99rdsPkC78lsqnJgHypmSesuzYpPx5edmp/Gw/g
-	 WaQV7B5f5eaeoaGJD5Hy9gj3RtE1RY9ctj0Fb/cmsSw/wXiuyRs6fdux5Mts8m3mz455G
-	 mf7XrN+JIwjiA2eqHup4Xw/w/bXpycJGkq1ICeg0mgMxSfqtvjtt5xerYSJPMHUK4KiQe
-	 x65bq+ERykh7gIlBB1Ob1zkg3dweFp/Bog8xkJgmURpGYAqRD+0KIeb26sdEM+CUHgFfK
-	 NjkwOXpcLFkODFh0uoRCYO+NLVARYZ+KTSFzpAW47UQjn9Hy2Tx1nBnd1vX+KdukEEw==
+	t=1797639569;
+	b=VWYejEqNwZKkiEwLK23a5bawldJnVaV6HL20Vm19cu+SjTIl4ddX8fSv2Zc5jhjHDOcq
+	 jLBfxDxZczuAx45HYqrsONYjcDIuw6xyqcVEVqa9Ha27sNx3Bgl/YHJtzeZhSNTVHHTPy
+	 chzgFdwC0IaenOLrbDwE4CW0eCik4E2EKWOL74eYlCX+UJ1q7dspdRavj27r60MxB03CD
+	 BEk5dA47rKB3KK2WMyUh53trfmU1YuLVnVopIRy2EiLv92MgVsEiYb9t9ZK3VV14KGAae
+	 uzp8vt6rkfDABTVk4W4BNnO9EsGLflgDua5E8UbyyMQbtbIjXOGIa9Wsd7XnfNZgs/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797639567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797639569;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=g6DsHep+kMLDoBgoIQF2R83nlGY6HCiZ21hpsh6WyR0=;
-	b=hYkDK9Z54/sjYG68OqUrowwx60KR8PS0kRxF94L5v9vnXskS3hCE+tWCAddJ2GprKP4m
-	 DJjcpEGHu1Nw1wotnh2Gyth1CREIubl2XYj/Vc8IIVuJe6M5M5LoM9SBnRewzrxBv/QS3
-	 j06GmHR8OH4bDj5kKVhF6U2lUBICYZ8WyEZeaki8oo0hazbSf+KYxVJRZ9n7nZXQjl6zO
-	 HbZghlVcTLeWtHRjIvum6fNopj0r/I4V4IH+1rU1LD8HEtTjAMdPsPCtDn69Q/IZY7kov
-	 OC+hMw5HH66iA7/Gj6zPaNrIhc4nJ4vGqlBm6yh/vUY+V3qOEnuGuRs44+RPUiHoCoQ==
+	bh=hbgP1KQeNWpME5GYhG3A1c5NeueIBI9ZdaqaalXfA4M=;
+	b=NF7WeB/dR8Weg/0umtmE6hci56okZDaEayRUVjZECVTjiCxB4OANgLYuUUxqJVM921zT
+	 irXXbRjwXracoYGgr+zbS3X69lfiVXWH5uB6F4qZj+Lpug6hwmaspZJK+rKuUGxgSdsQC
+	 bs8wjtB6dA0jgo6P3Z9HoCPwxw6M71GhBQSxIc3hq6rLKkzyF3vQEbPgdqBAwYP68REtG
+	 Azsu0IQ7s3+P2GZkkWCRIFypy6QNI7b7QNAjcjY/IZeAjctVnfMYZ0uIVzeUw/PnXoPlS
+	 GqJK8Cmrooj+oqjy9jtaLpfz7dbwcFtlpDwQVJSmAXgyljfctNXAl9HUZ66MDCNVdAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=p+vtXwBs;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="V/U18zn4";
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEFF7606A688
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 00:19:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEFF7606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0BDB606A688
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 00:19:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0BDB606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=p+vtXwBs
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6bc48670259so2734985a12.0
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 16:19:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=V/U18zn4
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so2882142a12.0
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 16:19:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797639565; x=1798244365; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797639567; x=1798244367; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=g6DsHep+kMLDoBgoIQF2R83nlGY6HCiZ21hpsh6WyR0=;
-        b=p+vtXwBsaZQ7dmivc4iEtNLH3O59/O0jI102JhV6P7n/CoL3AbxvpbRuyUHek/hi0C
-         JXoGV20J8Wci/KEgu7S//WJo7mjJHerpvm5hStf+IfM3s7MvkLfZzg1WjfsoXgFPAdDM
-         bajIA1KqNNqws7Uzs4vSHLopUE1NzJhM634UwRpnlIV51iNpXyvVbxhBifS8tp/+ygfM
-         kdtBi2fnEdVgYMCBd4/aPAL+XmN4Ck3Y1ZJyi3FMGPC6KRs1WtuFL8So2z4UHTZ0u5B4
-         AexuINLjbISjltXcfsC6VVqK+Xjck5j4yuJ6yerZB9Kzmc20wprSxN+pdMSDpS6CkGeX
-         jl8Q==
+        bh=hbgP1KQeNWpME5GYhG3A1c5NeueIBI9ZdaqaalXfA4M=;
+        b=V/U18zn4c8EEuqYjbKiVzyn06/yTu6HlcGwqBNWxlIEllPQtYqX8IIby7x4K0Zdok1
+         UH2YqDDS3AZxtbELj7B56IpgUVZRl3qLlxH8bNiqL8cWuaI6hTXjTxaHgZKWEYRMZ1d7
+         Ka4hE+t5/CcIqHCn3bzyGguBS0tX/WUbGLvPQWYb+ft+0t24tL8wevVbQm1K1ONLnID5
+         R7JL5dkdMEX75/1T5/bhzjR+FCnkPPuThNE8oSPo0gs5w0/gqLafLk1H+M95s463X8wv
+         gwmAUBvUPoZq3xEru4uhJpDrhDBMcXCLmINl/NAAORwjOjz2m4ybwp+HmJh9erF/ZkY5
+         F6/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797639565; x=1798244365;
+        d=1e100.net; s=20260707; t=1797639567; x=1798244367;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g6DsHep+kMLDoBgoIQF2R83nlGY6HCiZ21hpsh6WyR0=;
-        b=zGflqQ4omQecgSyCzJpSvEXC2LdYv+hS6b8cJX/02JbxOOwR2MBpQ3P+WD1ihfARBU
-         1KfMXJOv+HKN1snh2JJH+NYfDwKV3mvFLc3BBTv3K31GVjit1NQD0wm1gq7JnIawBkG2
-         XacQg3kbDROUdgSqCodawHfBN1pE+PxvIJNXjCSo2lyaGuL+YdbWesLyfsyr+OhvD1az
-         misWxgRdxDcXaFj17WyE6YtXG3he6fLMXaF95uUAjFfHeZp34FQyienF4Q8TUUI+XlD0
-         xC6DpJ32qWoGhKCNse9jwpOzOma8oHFK8aCAcbFDgSWUU8q+Y/8du8IcsfqCmeO6guM5
-         W/Iw==
-X-Gm-Message-State: AB4q+uFcoyJhTcaixfLERd3J/xduo6+j7Gi2uFP/zTJZuYE/TJ9vMMeI
-	vU6KqaPchOCpHH5Vq58+tM5FVjwq08U+qmfw5WL+/ZjGhF3lkVn3pO5Kbnqm8/84IA==
-X-Gm-Gg: AZFdTZf04hE+qXCapXvW6EyhoS3Q0LJmqXuc4sTudvyj5kep6DZNXuO1yzCVSfqGpgr
-	JYILIJZ8/Fojv9OOoXUluGsVMUu34Rj3Iw0gUYIKRzTzyQdkp6ZCh2BdW4W0j8QyyDY2jha38qf
-	UI+8rfQKSeIQfReUWkDwxHo4aet32PxhX4zKWWKi/RFC+gJRHXBJ1ZUguiqgY8axYJCvJeeEw1x
-	EZHcSnCoZiqp5adNzHorSYMkCo1wILdAAUs7xm0q07eDEJ5IUpVa+WzdaMZnKLDKPHpkAyUMs9z
-	ucgIVz5/B1reLzmSfoqGQj6xC3/VgYamsvnnRmwXoAIeXebVV0WdXM/uomYGH8bBoTKuQzMavjT
-	AMVhiLcm028mvN9Y/I+GOlPTbTT704ZEYLQljP4pTwTxsK0pim9Y+0pARSCrF4VQGp4q7soYXsg
-	JGzHeG40x+BEOEamG/SGHYqQcj6A3K6xtaKucKpafKscmYH7h+jgJXY1UYW2PF24i1uxPzhky8N
-	4o4390y7xy+xd/3F4tpMXgkfSCW0/mT4LbRWBHrBQDjoiVkfkyjy+9NshuI43ojOTuCWDQYobS/
-	cDw8Yr1B4r4guZ+VVhttsFzh+LkmJtGeKpar3sObs5WnQMOzjrYjb49jespaI35aaKALNvlC4hV
-	IynNAhJTTTnySSILK0uEtQ3xzKb094aaw28JhhjFP5/CKL/6IytlzlouKZHXyA+OkNbtEYjVBp1
-	LOSjEgt8Nx7nRGRXmWqu+pmbhkR33fPXpRNT6HKDlO4TuyM9JFM2/Ns7Nq4QX0o5kIBZO/AKKEy
-	UnFqvgJ1uSZy9pRw+L1Rtn+REQDBfC3/KuRQfHJk3+VuRcTxXmHLEK72hMXQzyPAZJIkqS2FoM6
-	nEuDVcXQlSdFMLoW0t7mXEAFojim1kIG8Q==
-X-Received: by 2002:a05:6402:13c7:b0:6ba:c756:73cd with SMTP id 4fb4d7f45d1cf-6ccaf590956mr2640070a12.22.1797639565130;
-        Fri, 18 Dec 2026 16:19:25 -0800 (PST)
+        bh=hbgP1KQeNWpME5GYhG3A1c5NeueIBI9ZdaqaalXfA4M=;
+        b=F9C1z3/V7SEl1T6P3GIAfyIR+zWhYIy/tUnuv3gEAnpJHaiEwNgegcVJbafGtYZXl+
+         12Rham8PzYN+xNC8DdvPBgTrjZtVwXCK8rj+L2heeu5ooc2EKiD9aKFtR/xq7hw4sPWt
+         fq/muBWkHjD3UtZR9/LQyIoPt1jwZOPVY8L6iz0o7HTX4sWZp16fl7EYYcRGfLBAI/3B
+         +JGlLP80EU+3I/Lu5mdpVNNHrsrVywbqVxUURxPcihL7J1LTKvwng47EpV853MRxuNH+
+         TIr+kcN2OausTEladDmVk9L12nwAKsSSe/iNira3g9B+o3r6UWYcimRswmkOZMOT4Wmn
+         r0OQ==
+X-Gm-Message-State: AB4q+uF0BuIwhvHrk2c2zbh5+do/Ymkk9q3oG4WtxSBRlm2Ik/gi+6Oq
+	Z/aKXIuBQ8SQ/e1VbqDT5iF6v0AQ23+OG7hRrt3Yuw/C7mfDNeHoH16z/Dwt3ArM/pIQY6XPh+Q
+	yaIBhSg==
+X-Gm-Gg: AZFdTZe+98SxXkX4aIAvUYuJhoWvjzu7J9cNGDL4piqCAB/AmiYtWn3kg91aRaUtPq3
+	VRsy5eUj1d071XXATRMRlQVAMCrbr7ft5V4c/uSQNqd5kQy0mkcqdrp77tqkxiwETZnKgdnf6Tp
+	ygMoO/3tDOEMckJljxMrpdAvljwSW2qeqzdmFjwAHbhQpbNCzlK4lPEBd9DtKEdKbG7Cv2F4hSC
+	Dy98S1eH4RS+pmVoiDKP9top6woN+nb+lGwNznMPAJXRmVryBVB1JciCtEV7AgN7lssh/g93r8Y
+	4Sy4/6HT/ChxVcas46J5XYbb7geipyl9cWWr1W09qCbMwjgM5gm7ZjAHpKz1uYHGemn6Zx+OQZ7
+	INBwnvmLyoMd1Y66zl3Mu7jvER25QQi28m931dWroPXQ48+1dvCowqOgvj2J0p2RGe7dwlzW4Nj
+	EnJCulgo6kMIUio/k+FebH0bz5akBhTm9Uir1XJDxX6vLypz1VHRChZnrK+rkbdDK7Euo8NxOec
+	6tljM9ZWW9kuaDORQVbD5PRZdaOVIjj/9N4Knf+Zx5ziiL+tz8kyvjNWr8lFyKhV3aUcoLah84o
+	LqEW+0caIqx9LoJhZn6vXRiONTM4PheJGHCxnVFpPoUPmbJICsrZPO9vZkGvzHrq6prEHPGtjkf
+	EmdjEm6DROVmOZuOfaM7mEs0PYCwUvywj1y8wQk9XIzb/H2XsnQGnh3netrGfrYBH918/AdiUKR
+	aBx0Y1lCN8KB8JG/l7Qs7rs1tZrZ6rO+UTKT4432B3Ne1EHtLNjgRJ56EB2w/2vEqcA5LO+mlwj
+	wMoDXqo3emBHRmEch5tVqBDXfdv8W7gTu6nF4VDxatTUtnCu3F0SSgBn7YNbrYt2Im2K06FM6MQ
+	mklVfa/xcV/+UOaMsGj4EbW2AFsbDZIksoQ9Wya69asT4RsRXNddQ04=
+X-Received: by 2002:a05:6402:354f:b0:6bc:6c5c:c785 with SMTP id 4fb4d7f45d1cf-6ce545c2ac3mr14354a12.7.1797639567422;
+        Fri, 18 Dec 2026 16:19:27 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce41c21a26sm36730a12.4.2026.12.18.16.19.22
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce41c21a26sm36730a12.4.2026.12.18.16.19.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 16:19:23 -0800 (PST)
+        Fri, 18 Dec 2026 16:19:26 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -93,9 +94,9 @@ Cc: linux-wireless@vger.kernel.org,
 	ath11k@lists.infradead.org,
 	ath12k@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v4 7/8] wifi: ath11k: pass the TID of a received 802.3 frame to mac80211
-Date: Sat, 19 Dec 2026 01:19:10 +0100
-Message-ID: <20261219001911.4120896-8-julius@bairaktaris.de>
+Subject: [PATCH wireless-next v4 8/8] wifi: ath12k: pass the TID of a received 802.3 frame to mac80211
+Date: Sat, 19 Dec 2026 01:19:11 +0100
+Message-ID: <20261219001911.4120896-9-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219001911.4120896-1-julius@bairaktaris.de>
 References: <20261219001911.4120896-1-julius@bairaktaris.de>
@@ -110,19 +111,13 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k_dp_rx_deliver_msdu() delivers frames with Ethernet decap as
+ath12k_dp_rx_deliver_msdu() delivers frames with Ethernet decap as
 RX_FLAG_8023, and mac80211 counted all of them on TID 0. Set
-skb->priority to the TID the driver keeps in rxcb->tid when it is 0 to
-7, and to 0 otherwise, as ieee80211_parse_qos() does for a frame in
-802.11 format. Copying the rx status into skb->cb overwrites rxcb, so
-do it before that.
-
-On the REO path rxcb->tid is the REO queue number, which is
-HAL_DESC_REO_NON_QOS_TID for a frame without QoS control. The null
-queue descriptor path takes it from the 4-bit TID field of MPDU_START;
-set HAL_DESC_REO_NON_QOS_TID there as well when the MPDU has no QoS
-control, so a non-QoS frame gets priority 0 on both paths, whatever the
-TID field holds.
+skb->priority to the TID from the rx descriptor data of the MSDU when
+it is 0 to 7, and to 0 otherwise, as ieee80211_parse_qos() does for a
+frame in 802.11 format. A frame without QoS control has no TID, so add
+the QoS control valid bit of MPDU_START to struct hal_rx_desc_data and
+leave such a frame at 0, whatever the TID field holds.
 
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
@@ -134,167 +129,126 @@ v3:
 - No change.
 
 v2:
-- Read rxcb->tid before *rx_status = *status overwrites it. Found by
-  the hosted Sashiko review of v1.
-- Report a frame without QoS control on the null queue descriptor path
-  as HAL_DESC_REO_NON_QOS_TID. Found by an LLM review (Claude).
+- Take the TID from rx_info instead of rxcb->tid, which
+  *rx_status = *status overwrote before v1 read it. Found by the
+  hosted Sashiko review of v1.
+- Pass IEEE80211_NUM_TIDS for a frame without QoS control. Found by an
+  LLM review (Claude).
 
- drivers/net/wireless/ath/ath11k/dp_rx.c | 15 ++++++++++++++-
- drivers/net/wireless/ath/ath11k/hw.c    | 25 +++++++++++++++++++++++++
- drivers/net/wireless/ath/ath11k/hw.h    |  1 +
- 3 files changed, 40 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath12k/dp_rx.c             | 4 ++++
+ drivers/net/wireless/ath/ath12k/hal.h               | 1 +
+ drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c | 8 ++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c | 9 +++++++++
+ drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c | 9 +++++++++
+ 5 files changed, 31 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b343a55..d4a0d2e3fe3db 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -70,6 +70,12 @@ static inline bool ath11k_dp_rx_h_mpdu_start_fc_valid(struct ath11k_base *ab,
- 	return ab->hw_params.hw_ops->rx_desc_get_mpdu_fc_valid(desc);
- }
- 
-+static inline bool ath11k_dp_rx_h_mpdu_start_qos_ctrl_valid(struct ath11k_base *ab,
-+							    struct hal_rx_desc *desc)
-+{
-+	return ab->hw_params.hw_ops->rx_desc_get_mpdu_qos_ctrl_valid(desc);
-+}
-+
- static inline bool ath11k_dp_rx_h_mpdu_start_more_frags(struct ath11k_base *ab,
- 							struct sk_buff *skb)
- {
-@@ -2491,6 +2497,9 @@ static void ath11k_dp_rx_deliver_msdu(struct ath11k *ar, struct napi_struct *nap
- 	ath11k_dbg_dump(ar->ab, ATH11K_DBG_DP_RX, NULL, "dp rx msdu: ",
+diff --git a/drivers/net/wireless/ath/ath12k/dp_rx.c b/drivers/net/wireless/ath/ath12k/dp_rx.c
+index 52838ade1b1d5..3fe708be94e9a 100644
+--- a/drivers/net/wireless/ath/ath12k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath12k/dp_rx.c
+@@ -1407,6 +1407,10 @@ void ath12k_dp_rx_deliver_msdu(struct ath12k_pdev_dp *dp_pdev, struct napi_struc
+ 	ath12k_dbg_dump(dp->ab, ATH12K_DBG_DP_RX, NULL, "dp rx msdu: ",
  			msdu->data, msdu->len);
  
 +	/* the TID of a QoS Data frame, as ieee80211_parse_qos() sets it */
-+	msdu->priority = rxcb->tid < IEEE80211_NUM_UPS ? rxcb->tid : 0;
++	msdu->priority = rx_info->qos_ctrl_valid &&
++			 rx_info->tid < IEEE80211_NUM_UPS ? rx_info->tid : 0;
 +
  	rx_status = IEEE80211_SKB_RXCB(msdu);
  	*rx_status = *status;
  
-@@ -4001,7 +4010,11 @@ static int ath11k_dp_rx_h_null_q_desc(struct ath11k *ar, struct sk_buff *msdu,
- 
- 	ath11k_dp_rx_h_mpdu(ar, msdu, desc, status);
- 
--	rxcb->tid = ath11k_dp_rx_h_mpdu_start_tid(ar->ab, desc);
-+	/* the REO queue number, as on the REO path */
-+	if (ath11k_dp_rx_h_mpdu_start_qos_ctrl_valid(ar->ab, desc))
-+		rxcb->tid = ath11k_dp_rx_h_mpdu_start_tid(ar->ab, desc);
-+	else
-+		rxcb->tid = HAL_DESC_REO_NON_QOS_TID;
- 
- 	/* Please note that caller will having the access to msdu and completing
- 	 * rx with mac80211. Need not worry about cleaning up amsdu_list.
-diff --git a/drivers/net/wireless/ath/ath11k/hw.c b/drivers/net/wireless/ath/ath11k/hw.c
-index 93f9a03c48dc0..20d0cd9687bc4 100644
---- a/drivers/net/wireless/ath/ath11k/hw.c
-+++ b/drivers/net/wireless/ath/ath11k/hw.c
-@@ -296,6 +296,12 @@ static bool ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid(struct hal_rx_desc *desc
- 			   __le32_to_cpu(desc->u.ipq8074.mpdu_start.info1));
+diff --git a/drivers/net/wireless/ath/ath12k/hal.h b/drivers/net/wireless/ath/ath12k/hal.h
+index 89742b2e8fb57..2926b960e3674 100644
+--- a/drivers/net/wireless/ath/ath12k/hal.h
++++ b/drivers/net/wireless/ath/ath12k/hal.h
+@@ -748,6 +748,7 @@ struct hal_rx_desc_data {
+ 	    is_mcbc:1,
+ 	    seq_ctl_valid:1,
+ 	    fc_valid:1,
++	    qos_ctrl_valid:1,
+ 	    is_to_ds:1,
+ 	    is_from_ds:1;
+ 	u16 msdu_len;
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
+index bad2b60409d91..3f0dfeedcb31d 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcc2072.c
+@@ -260,6 +260,12 @@ static bool ath12k_hal_rx_desc_get_mpdu_fc_valid_qcc2072(struct hal_rx_desc *des
+ 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
  }
  
-+static bool ath11k_hw_ipq8074_rx_desc_get_mpdu_qos_ctrl_valid(struct hal_rx_desc *desc)
++static bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcc2072(struct hal_rx_desc *desc)
 +{
-+	return !!FIELD_GET(RX_MPDU_START_INFO1_MPDU_QOS_CTRL_VALID,
-+			   __le32_to_cpu(desc->u.ipq8074.mpdu_start.info1));
++	return !!le32_get_bits(desc->u.qcc2072.mpdu_start.info4,
++			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
 +}
 +
- static u16 ath11k_hw_ipq8074_rx_desc_get_mpdu_start_seq_no(struct hal_rx_desc *desc)
+ static u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcc2072(struct hal_rx_desc *desc)
  {
- 	return FIELD_GET(RX_MPDU_START_INFO1_MPDU_SEQ_NUM,
-@@ -473,6 +479,12 @@ static bool ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid(struct hal_rx_desc *desc
- 			   __le32_to_cpu(desc->u.qcn9074.mpdu_start.info11));
+ 	return le32_get_bits(desc->u.qcc2072.mpdu_start.info4,
+@@ -403,6 +409,8 @@ static void ath12k_hal_extract_rx_desc_data_qcc2072(struct hal_rx_desc_data *rx_
+ 	rx_desc_data->seq_ctl_valid =
+ 				ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_qcc2072(rx_desc);
+ 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_qcc2072(rx_desc);
++	rx_desc_data->qos_ctrl_valid =
++		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcc2072(rx_desc);
+ 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcc2072(rx_desc);
+ 	rx_desc_data->msdu_len = ath12k_hal_rx_desc_get_msdu_len_qcc2072(ldesc);
+ 	rx_desc_data->sgi = ath12k_hal_rx_desc_get_msdu_sgi_qcc2072(ldesc);
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
+index 0f85ae69b5e0c..060e5ea1f7fdf 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_qcn9274.c
+@@ -722,6 +722,13 @@ bool ath12k_hal_rx_desc_get_mpdu_fc_valid_qcn9274(struct hal_rx_desc *desc)
+ 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
  }
  
-+static bool ath11k_hw_qcn9074_rx_desc_get_mpdu_qos_ctrl_valid(struct hal_rx_desc *desc)
++static inline
++bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcn9274(struct hal_rx_desc *desc)
 +{
-+	return !!FIELD_GET(RX_MPDU_START_INFO11_MPDU_QOS_CTRL_VALID,
-+			   __le32_to_cpu(desc->u.qcn9074.mpdu_start.info11));
++	return !!le32_get_bits(desc->u.qcn9274_compact.mpdu_start.info4,
++			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
 +}
 +
- static u16 ath11k_hw_qcn9074_rx_desc_get_mpdu_start_seq_no(struct hal_rx_desc *desc)
+ static inline
+ u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcn9274(struct hal_rx_desc *desc)
  {
- 	return FIELD_GET(RX_MPDU_START_INFO11_MPDU_SEQ_NUM,
-@@ -644,6 +656,12 @@ static bool ath11k_hw_wcn6855_rx_desc_get_mpdu_fc_valid(struct hal_rx_desc *desc
- 			   __le32_to_cpu(desc->u.wcn6855.mpdu_start.info1));
+@@ -1024,6 +1031,8 @@ void ath12k_hal_extract_rx_desc_data_qcn9274(struct hal_rx_desc_data *rx_desc_da
+ 	rx_desc_data->seq_ctl_valid =
+ 		ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_qcn9274(rx_desc);
+ 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_qcn9274(rx_desc);
++	rx_desc_data->qos_ctrl_valid =
++		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_qcn9274(rx_desc);
+ 	rx_desc_data->is_from_ds = ath12k_wifi7_hal_rx_h_from_ds_qcn9274(ldesc);
+ 	rx_desc_data->is_to_ds = ath12k_wifi7_hal_rx_h_to_ds_qcn9274(ldesc);
+ 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_qcn9274(rx_desc);
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
+index 2d66d71d1b9b3..3751bf8589bac 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hal_wcn7850.c
+@@ -340,6 +340,13 @@ bool ath12k_hal_rx_desc_get_mpdu_fc_valid_wcn7850(struct hal_rx_desc *desc)
+ 			       RX_MPDU_START_INFO4_MPDU_FCTRL_VALID);
  }
  
-+static bool ath11k_hw_wcn6855_rx_desc_get_mpdu_qos_ctrl_valid(struct hal_rx_desc *desc)
++static inline
++bool ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_wcn7850(struct hal_rx_desc *desc)
 +{
-+	return !!FIELD_GET(RX_MPDU_START_INFO1_MPDU_QOS_CTRL_VALID,
-+			   __le32_to_cpu(desc->u.wcn6855.mpdu_start.info1));
++	return !!le32_get_bits(desc->u.wcn7850.mpdu_start.info4,
++			       RX_MPDU_START_INFO4_MPDU_QOS_CTRL_VALID);
 +}
 +
- static u16 ath11k_hw_wcn6855_rx_desc_get_mpdu_start_seq_no(struct hal_rx_desc *desc)
+ static inline
+ u16 ath12k_hal_rx_desc_get_mpdu_start_seq_no_wcn7850(struct hal_rx_desc *desc)
  {
- 	return FIELD_GET(RX_MPDU_START_INFO1_MPDU_SEQ_NUM,
-@@ -917,6 +935,7 @@ const struct ath11k_hw_ops ipq8074_ops = {
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-+	.rx_desc_get_mpdu_qos_ctrl_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_qos_ctrl_valid,
- 	.rx_desc_get_mpdu_start_seq_no = ath11k_hw_ipq8074_rx_desc_get_mpdu_start_seq_no,
- 	.rx_desc_get_msdu_len = ath11k_hw_ipq8074_rx_desc_get_msdu_len,
- 	.rx_desc_get_msdu_sgi = ath11k_hw_ipq8074_rx_desc_get_msdu_sgi,
-@@ -957,6 +976,7 @@ const struct ath11k_hw_ops ipq6018_ops = {
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-+	.rx_desc_get_mpdu_qos_ctrl_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_qos_ctrl_valid,
- 	.rx_desc_get_mpdu_start_seq_no = ath11k_hw_ipq8074_rx_desc_get_mpdu_start_seq_no,
- 	.rx_desc_get_msdu_len = ath11k_hw_ipq8074_rx_desc_get_msdu_len,
- 	.rx_desc_get_msdu_sgi = ath11k_hw_ipq8074_rx_desc_get_msdu_sgi,
-@@ -997,6 +1017,7 @@ const struct ath11k_hw_ops qca6390_ops = {
- 	.rx_desc_get_ldpc_support = ath11k_hw_ipq8074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_ipq8074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_fc_valid,
-+	.rx_desc_get_mpdu_qos_ctrl_valid = ath11k_hw_ipq8074_rx_desc_get_mpdu_qos_ctrl_valid,
- 	.rx_desc_get_mpdu_start_seq_no = ath11k_hw_ipq8074_rx_desc_get_mpdu_start_seq_no,
- 	.rx_desc_get_msdu_len = ath11k_hw_ipq8074_rx_desc_get_msdu_len,
- 	.rx_desc_get_msdu_sgi = ath11k_hw_ipq8074_rx_desc_get_msdu_sgi,
-@@ -1037,6 +1058,7 @@ const struct ath11k_hw_ops qcn9074_ops = {
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-+	.rx_desc_get_mpdu_qos_ctrl_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_qos_ctrl_valid,
- 	.rx_desc_get_mpdu_start_seq_no = ath11k_hw_qcn9074_rx_desc_get_mpdu_start_seq_no,
- 	.rx_desc_get_msdu_len = ath11k_hw_qcn9074_rx_desc_get_msdu_len,
- 	.rx_desc_get_msdu_sgi = ath11k_hw_qcn9074_rx_desc_get_msdu_sgi,
-@@ -1077,6 +1099,7 @@ const struct ath11k_hw_ops wcn6855_ops = {
- 	.rx_desc_get_ldpc_support = ath11k_hw_wcn6855_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_wcn6855_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_wcn6855_rx_desc_get_mpdu_fc_valid,
-+	.rx_desc_get_mpdu_qos_ctrl_valid = ath11k_hw_wcn6855_rx_desc_get_mpdu_qos_ctrl_valid,
- 	.rx_desc_get_mpdu_start_seq_no = ath11k_hw_wcn6855_rx_desc_get_mpdu_start_seq_no,
- 	.rx_desc_get_msdu_len = ath11k_hw_wcn6855_rx_desc_get_msdu_len,
- 	.rx_desc_get_msdu_sgi = ath11k_hw_wcn6855_rx_desc_get_msdu_sgi,
-@@ -1117,6 +1140,7 @@ const struct ath11k_hw_ops wcn6750_ops = {
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-+	.rx_desc_get_mpdu_qos_ctrl_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_qos_ctrl_valid,
- 	.rx_desc_get_mpdu_start_seq_no = ath11k_hw_qcn9074_rx_desc_get_mpdu_start_seq_no,
- 	.rx_desc_get_msdu_len = ath11k_hw_qcn9074_rx_desc_get_msdu_len,
- 	.rx_desc_get_msdu_sgi = ath11k_hw_qcn9074_rx_desc_get_msdu_sgi,
-@@ -1158,6 +1182,7 @@ const struct ath11k_hw_ops ipq5018_ops = {
- 	.rx_desc_get_ldpc_support = ath11k_hw_qcn9074_rx_desc_get_ldpc_support,
- 	.rx_desc_get_mpdu_seq_ctl_vld = ath11k_hw_qcn9074_rx_desc_get_mpdu_seq_ctl_vld,
- 	.rx_desc_get_mpdu_fc_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_fc_valid,
-+	.rx_desc_get_mpdu_qos_ctrl_valid = ath11k_hw_qcn9074_rx_desc_get_mpdu_qos_ctrl_valid,
- 	.rx_desc_get_mpdu_start_seq_no = ath11k_hw_qcn9074_rx_desc_get_mpdu_start_seq_no,
- 	.rx_desc_get_msdu_len = ath11k_hw_qcn9074_rx_desc_get_msdu_len,
- 	.rx_desc_get_msdu_sgi = ath11k_hw_qcn9074_rx_desc_get_msdu_sgi,
-diff --git a/drivers/net/wireless/ath/ath11k/hw.h b/drivers/net/wireless/ath/ath11k/hw.h
-index 4996536fbd14f..3bd99d347fba5 100644
---- a/drivers/net/wireless/ath/ath11k/hw.h
-+++ b/drivers/net/wireless/ath/ath11k/hw.h
-@@ -252,6 +252,7 @@ struct ath11k_hw_ops {
- 	bool (*rx_desc_get_ldpc_support)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_mpdu_seq_ctl_vld)(struct hal_rx_desc *desc);
- 	bool (*rx_desc_get_mpdu_fc_valid)(struct hal_rx_desc *desc);
-+	bool (*rx_desc_get_mpdu_qos_ctrl_valid)(struct hal_rx_desc *desc);
- 	u16 (*rx_desc_get_mpdu_start_seq_no)(struct hal_rx_desc *desc);
- 	u16 (*rx_desc_get_msdu_len)(struct hal_rx_desc *desc);
- 	u8 (*rx_desc_get_msdu_sgi)(struct hal_rx_desc *desc);
+@@ -620,6 +627,8 @@ void ath12k_hal_extract_rx_desc_data_wcn7850(struct hal_rx_desc_data *rx_desc_da
+ 	rx_desc_data->seq_ctl_valid =
+ 		ath12k_hal_rx_desc_get_mpdu_seq_ctl_vld_wcn7850(rx_desc);
+ 	rx_desc_data->fc_valid = ath12k_hal_rx_desc_get_mpdu_fc_valid_wcn7850(rx_desc);
++	rx_desc_data->qos_ctrl_valid =
++		ath12k_hal_rx_desc_get_mpdu_qos_ctrl_valid_wcn7850(rx_desc);
+ 	rx_desc_data->seq_no = ath12k_hal_rx_desc_get_mpdu_start_seq_no_wcn7850(rx_desc);
+ 	rx_desc_data->msdu_len = ath12k_hal_rx_desc_get_msdu_len_wcn7850(ldesc);
+ 	rx_desc_data->sgi = ath12k_hal_rx_desc_get_msdu_sgi_wcn7850(ldesc);
 -- 
 2.53.0
 
