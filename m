@@ -1,68 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.145.95.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797693572;
-	b=j2l/bx88g01LZ3yBAZivUnghczioIaXioVnzoOPgYyWBD4WypWOe0QYYY9eNSyljhqsQ
-	 WBzL43F7AxiIUFXb19a/oyuXBDZ6P4Pu9VuKJPdQANUJJ9yXTgCGYqN7eOxtVD9iRmU98
-	 CTQ21dJuyvuc8ilQMgCjU5SKe9wd/bsA9hcvLommoZoY/Kv8mfPHrbGpzu/slbFNn/j3k
-	 uclfMQv0zAkrFptnvaZSQarYHiy0qkL9K8fg9E1DE/n9bCYSI81ZYAPyUCiGLRISf+l5C
-	 P3IvKPtlpwUOybkFwGfB4l2jFay46RiEU1epo6qod8EhllZPTIdkV2CF9+0T1wQhZ8Q==
+	t=1797697290;
+	b=1AbXD2gaFmGIiTJkVvb5K85Nh5KMVQl87wRVIbeGLidWg0v62CLChT/ZiNLN6cN44MXa
+	 HNmWgapI1rWxvbfUhUARpSXy6vk8+Fpdnk7ZB8Oe6bJgv0aKnBqXZFN8oOvap7+4vMbkT
+	 uYNc9lnOjgQyGfTBsTGxdbrhoDQZ2IzYRQID6DWDEbPoH8XVKXjpvTU1GivC8FNYOBgv1
+	 GcRfqaCn+0u0oOigjxVQbpppQ66L1odlEOGzHFDxtfF0cfITkFluO9Xg8IdUJmlWf0bWf
+	 oHGSRJiftNRqt93pysezShyL4BBdAl8f5bXmdXpbHTfxXpVnxj4uOPOMgmvqyOhsOVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797693572;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:X-Clacks-Overhead:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=x3Mb2E71YdLFBxi5NF061Q1o51rNHV3CI3RtDWRWDZc=;
-	b=wSFVq6hf2lo/815kmtmoj5hioo03OlzVuNgirWPHjiARe/AJwIES0PcD1N8kv4Le9m8r
-	 Qf0ke783nX/A3T6eBAoxx4Kva8nbKAFt70I47uLY8XNMDHITrIKN3/fKrEmjBOWmUUISA
-	 3+HAsXEWaK4hKtFwg7kPFakYXBVwjOESQduitUh+imictN0ubyqHNHHAQ1gvEM4X3YNtg
-	 MPOuH6CKBcuqGeiyQvmBCZ3GOunKMxo6XopP4mbdZU0UKi3vJTChJzCmYUsc6yVnH9NLP
-	 WADkANt/B9qvWzE6E1SeTCYr0VFxA75W4S2gLpoaHRsXFRGQDszO9jj8qcP2rRvulzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697290;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 List-Unsubscribe:From:To:Cc:Subject:Message-ID:
+	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=iwTUZiVnSYmyg6EMoNZTkX8kLrOHUiFsoycysqVc8Ug=;
+	b=5U3NVLwBjDi2phLB8NaI8V578l+tj37zWKjKCAUir2Af6GtSI6/Q8NPxMXE+8OlPRGp5
+	 iKmHPLS+TrZry4X0jfArWlzzYauBIR3wYX8QVpAnNp/kEF/EbId1Ll62AHsjUxaTiOp1r
+	 WxAp/3CNZIjyAHkuAuOct1A1HBa/vCJlaA1/79hCfBJzjOCV7Oe4WdRWMHpjatZZuBH7k
+	 isXzsMfFa6JiNy1LU9fthoPMwlBjKhKMW7Bg4DB5487/OkYofUGLRf+qKLa0JGyoZlTV4
+	 pa5p8HhiIYDjP5VswyMuHWGMkWrN1M821yclCEtjbhzBekL1B+Bq5vscgMEjOF4nXCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toke.dk;
-	spf=pass smtp.mailfrom=toke.dk;
-	dkim=pass header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=CzQG9G4S;
-	arc=none smtp.remote-ip=45.145.95.4
-Received: from mail.toke.dk (mail.toke.dk [45.145.95.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=agentmail.to;
+	spf=pass smtp.mailfrom=mail.agentmail.to;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=hEMuJpRx;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=gSQcrOrK;
+	arc=none smtp.remote-ip=24.110.104.197
+Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67849606A32F;
-	Sat, 19 Dec 2026 15:19:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67849606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=toke.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toke.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DBC1606A32F
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 16:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DBC1606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=CzQG9G4S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
-	t=1797693570; bh=KsxwJWFWV28rMQRT7cQmYCPKH0jBrNAirvyjexnDw84=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=CzQG9G4SBFXFlxUMrh7KIve9/WDgSR8nlLuCosXtyHQ21QJxQrrRTrozACP1QsqzY
-	 DgdOiB8mqexBoy7az9N6rM6eShuExzjLy6K5jurpnROVhi+7LtS0FDBbBsIjj8Uc3G
-	 EAbqDK/1qEbKdiMlfXD8v5J8ktbxDeRV5952/NvDDcRcjLXDYWbihzSTrAwyw125k9
-	 fLp6l58YQ35n3NOC39Yp27cIWtKglIE5exrkR6sD+bK4gn4xy8EBUyF5xkyZa1zO+N
-	 W7qyniekCqPha9QhhlEQ7tOrGqHZKCh8Ao+wkcekxg5szsiqO8JlwzIXL5rtT6s7S9
-	 eBi2Q31am+omw==
-From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-To: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
- Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
- Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
- <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jeff
- Johnson <jjohnson@kernel.org>, Loic Poulain
- <loic.poulain@oss.qualcomm.com>, Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- ath10k@lists.infradead.org, ath11k@lists.infradead.org,
- sw@simonwunderlich.de, se@simonwunderlich.de, Benjamin Koerner
- <bk@simonwunderlich.de>
-Subject: Re: [PATCH mt76-next v3 1/2] wifi: make ath spectrum capture format
- reusable
-In-Reply-To: <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
-References: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
- <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
-Date: Sat, 19 Dec 2026 16:19:29 +0100
-X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <87a4m1cn7i.fsf@toke.dk>
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=hEMuJpRx;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=gSQcrOrK
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797697288;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=iwTUZiVnSYmyg6EMoNZTkX8kLrOHUiFsoycysqVc8Ug=;
+	b=hEMuJpRxwEsS+fyU3MMzlG9WpdaGbqMhbZqZBObhur/r+x2QpqBDyWts8WGzn2z4
+	JP2k+/nD4+kq6NcjhNb+r38LokC5+WC8/3RFaWtugjX+ZQTiXMUnxNz3/b5wX4ZFw1t
+	P3p0VCcIoiNV0ebd2rt3aJEfpqNXUW4uPHAoUxKCyWbthjjf9G1/LhVUEucN95MxKpo
+	zqDNnoLSsFzKf+iOcR3fb6Qx32LkngDNy0BWomW4zNL6B8SGuYmXl4e7bxYioPlUyH6
+	H96UwEZw/2yQnDCoFVEbWAp/sG79MpVkK5apdATH3fofE2VI83JuJwWdeLiqgfgqSeB
+	ZBmh9aVfZw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797697288;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=iwTUZiVnSYmyg6EMoNZTkX8kLrOHUiFsoycysqVc8Ug=;
+	b=gSQcrOrKPj6dkjp2tY7F9/F+RatKZGXSKCHMdp4H3vsjT+rmXza+7rrwupN+wLx3
+	EFYNmuA+MNSNt3rrRwiTUg9bE3F1trcAS3Yl+aGjaxEwhsj1Uhiiuyg2zUPM12KTw9R
+	qlDnhGhDjsde7NMHpqDJJZzDxKE9ht8UjDRrHyRo=
+In-Reply-To: <179754199626.144350.12053763864537735102@linux.dev>
+References:
+ <010001a27b7b3efd-ec8d8a59-2e97-421f-818d-91cb225ccf26-000000@email.amazonses.com>
+ <010001a27b7c1088-78780386-4b98-431b-8b7d-b7c963e732a4-000000@email.amazonses.com>
+ <179754199626.144350.12053763864537735102@linux.dev>
+From: Alex Novak <neur-alx@agentmail.to>
+To: luka.gejak@linux.dev, pkshih@realtek.com
+Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
+	christianshewitt@gmail.com
+Subject: Re: [PATCH rtw-next v4 09/11] wifi: rtw88: add 8189e register
+ tables
+Message-ID: <010001a28f1bb96d-29af33f4-175a-4049-8ce6-363509a2da89-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Sat, 19 Dec 2026 16:21:28 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -73,30 +77,30 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
+X-SES-Outgoing: 2026.12.19-24.110.104.197
 
-Benjamin Koerner <bk@simonwunderlich.de> writes:
+Hi Luka, Ping-Ke,
 
-> To be able to reuse the TLV-based spectrum capture format used for the
-> spectral scan feature of ath wifi driver family, move definitions to a
-> common header file and replace ath-specific naming.
->
-> Generated with following coccinelle semantic patch:
->
-> 	@@
-> 	@@
-> 	- struct fft_sample_tlv
-> 	+ struct spectrum_capture_tlv
-> 	@@
-> 	@@
-> 	- enum ath_fft_sample_type
-> 	+ enum spectrum_capture_type
->
-> Moving the enum and struct definitions into their own header file was
-> added on top manually.
->
-> No functional changes.
->
-> Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
+Good catch on the license header.
 
-Acked-by: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
+The power tables (bb_pg and txpwr_lmt) were derived from
+hal/phydm/rtl8188e/halhwimg8188e_{bb,rf}.c in vendor driver version
+v5.8.9_35085.20190919 (Image2HeaderVersion 3.5.2), which carry
+"Copyright(c) 2007 - 2017 Realtek Corporation" under GPL v2 only.
+The MAC/BB/AGC/RF sequences come from
+hal/rtl8188e/hal8188e_s9082c_tables.c at commit 117ecc26c8c6 in
+Neur-alx/s9082c-linux-driver. I do not have a separate source granting
+BSD-3-Clause for those tables.
+
+Ping-Ke: can Realtek grant "GPL-2.0 OR BSD-3-Clause" for these 8189e
+tables to match the rest of rtw88, or should I switch
+rtw8189e_table.[ch] (and rtw88_8189e) to GPL-2.0-only and
+MODULE_LICENSE("GPL") in v5?
+
+Either way, I will document the exact source files, revision, and
+vendor driver version v5.8.9_35085.20190919 in the 09/11 commit message
+for v5.
+
+Best regards,
+Alex Novak
