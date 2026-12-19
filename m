@@ -1,78 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797633864;
-	b=Xher0bOtkmTyQuVthkijddKvivbF0qzNQ+6k5OhFVrIvg/bgh+EmCjxPiK8QoZwXmr09
-	 erlw06O0SvTpt0qzU4mUOakKfGLcMozThEkdUn85f7Z6/eX9aMcAAss2/MYXwBKwUlWah
-	 qzSGf2JhbeJQGZdldtQH5a2TmFD5rU1h0qorn7zDvHO+2Sy40en1vQSyA1rQ+IAOgjp+Y
-	 UH8b27ttWLs8XKaRT0t6LXoOmbyhVwbYoD1CcoWXzJgiUzszfPNPRbZq8MrR4CgAO1LQj
-	 /QjU1Jfjo+G8KaqRucFdGKlO9n1oVdXhmsMVSNZQ1dY/lERDsSkxu+RPDLtZWf5E3og==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633864;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vSHtl61enPiJt7xoGSzcmSkDsulUchGTQ0n6ofGmkDI=;
-	b=yF/D9gMeN5ICQhYTI/urT+DaoU1iH7D5W9azgtkkNqOSYl4cegaLPRBo7S7MR516T1B0
-	 V24cwkOIUBNPpJfdaZJ1xQJ5lay5iMTSTeTDaOtU8DAsLbiPraBUGqpAB36/IVRkEEIH0
-	 FGEktr30draUYQCNlAoTrZgzXhQawAGpEXjwkzdcFP+O1Xjhg5EBljeuO8F0/ObIK4D9+
-	 1NnW2TrQD8Zjp3rhBYbATVvgbn7psLFDNT97JmAkTkZfovH3XO4f346CIMy0gOkMUfYou
-	 O2i8BwM1tc7hLxYaMwIxVX7L2R+wBgLjCAwJ9HZBqidFsR0yMMHW5zBcJ1ry92C3mJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/WAQMHC";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D064D606A336;
-	Fri, 18 Dec 2026 22:44:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/WAQMHC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797633864;
-	b=Tq+/eOze+9SZR96pPiaBWGO99lnhC6e6qKz2/AkRXB8YtN+85GFDXgZYbKoeL4swz5RP
-	 iITHEq0HT4tIhuuBlMHu2xEdc5NCulmvvdH/AOkM7lKhdyRbC2ObJ2izYz584KsyREj/7
-	 FwOFBuzU9StIiiuyAMBYnR/u6wefZ4WlWQjmM890VdYMB1aQl89WQTBHv3/4eWsfsYQdo
-	 WNDBcJ1Eky0oAfPHLGdGFw8EHXPa1BLkaV/nOpcTObWk7f/2pv5AdtpsFCkAOHoyFS7LI
-	 vZwgeX/fI8nveX59AVPeeqWYCA2AMDBZsRDwcfLmf8HeflbX1yhaBnWOlw1prjv/9ZA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797633864;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vSHtl61enPiJt7xoGSzcmSkDsulUchGTQ0n6ofGmkDI=;
-	b=zpzgMefBqzeIbMEJE7BbvWTqrG+lH2ANXlTYcj3jSLz0e7O3+TP1VhKeM5765lYGJeGU
-	 pEqLnOezOtBocFbRZwJu9L5sxizaLWaDAHbG4o6//Oe5r4dmcip+waa0zwBX2v2uAB3J0
-	 5E3dhNY28T0/FHSexJJHNSwj+j7UQltvaAiyehdkMysjhegWabjARbba4j8M/3cIn6dIT
-	 /f75oxkDGVUiQK7Pgy9U7/OOvaIpLYZCtzmAAODY/zaGKlYqoOSJmfrcKYvDgYFOH9hUV
-	 ToSF9/MS2hCDerV2UiYergMT1P6kCcbaKiOcOl7IBqV4AdcfzdcSKKOkdc/dpVRf3UA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797639555;
+	b=sef34M8XyVW68jkA6ohRVP+sehJ9LZXpbVeICC0Wyxu/oSJmbtas5i/840JCcBiK/E/i
+	 d+DRqeOpoxNO/AUER66kMK8xXHq9sRE/LMo2MpLrimB3o2mgQcpS/biJm5ExVRhPW4Tnj
+	 Y/WEQlVW9H/KglS7JzZidOqr9XSrIQjoTLadec2A1grYL6iN6w7JMAMzHAEtggdmMZxgi
+	 7MSy5mIZ6HalwIa2vDnBVWRqqtoHA+b//+JMPNNoxHtPrL+bkW5SFUIAgeDZogJ+A6rWp
+	 BjaNmJJgDVvpuHdpHzgYC4xX2qtuz+IDK0H78J2kzuuE8N2IiSiRgZVdd90rfLgNoBA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797639555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ZWd3HJO+A0I10uC2N8DkFoKtPdpZbL/xOAkYrqaSbso=;
+	b=1+6A2NQ21Zooj729JFn6xXxfBix4XwoNjMreGxHEP6UMC/fhh5XNByqbZRanLOhNkdBb
+	 Po5zF4xmh5cUw6x4mvDxj9zlFka0iIgDwPQ4AQKgmLwymFokWj9bwrp96Kb64dvjuMW+j
+	 09DPirH2Hn5Pi3bape1iKd1LwqTmTcAaRKgJrqMO3dVLSd4LCevnpW3rpnJwVzGtRbMhy
+	 6DFTlNPGBKYRdWypxKB0+aqy5v4e1j9w8kPgExwkWjcMZa3kqxX03ZTcxDFibduO20yXq
+	 c3C93PFclHr8eh7AsGIdcSw7Ri6AmAWykZ4H8Xh7RqgtvvZhtP4Lw7XigK3I+vbQMGw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MYllOEs5;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 00AA71F000DB;
-	Fri, 18 Dec 2026 22:44:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797633864;
-	bh=vSHtl61enPiJt7xoGSzcmSkDsulUchGTQ0n6ofGmkDI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=i/WAQMHC+HZSd+s2htYcBdgsFDKdzcuT3/Wb9cqa2YSFmRWByt5sZNQZgjBO8eTH+
-	 VH4+Cc5zSUl3LPz4343meZ+sjenN3pnEOak/vCSY+MTTkCFJOSxUhJ5GaWK7YJy/y5
-	 nwzRC6tPiuHmDZf7sv+FGPTOlKE4AkFES5G63ChrQaDgOLFsNJjN5hkatlOjsG7DbJ
-	 V4epx0V+rDxf690GzGyeMuPsw/qMCvGd6dT2Tw3pOgOHzlGJKThClgQN0y0SyiF3pd
-	 VPBaslEy76VFyUUjF/1wN6TbcZBtZBAFtCftW5k24Xt2gAjnr4EwjiaQrVrAKU8rcN
-	 sA3zBzcN/+adQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 833035552E;
-	Fri, 18 Dec 2026 22:44:23 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 17:44:24 -0500
-Subject: [PATCH mt76 2/2] wifi: mt76: mt7615: do not fail a ROC cancel
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 419FE606A32D
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 00:19:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 419FE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MYllOEs5
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c8208ceb8dso3523478a12.1
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 16:19:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1797639553; x=1798244353; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZWd3HJO+A0I10uC2N8DkFoKtPdpZbL/xOAkYrqaSbso=;
+        b=MYllOEs5sAske24jiROMNyL4u+R2zSnLq0ktXCVRpM85fsA66HzOdrlYhQ3SUwC1jg
+         mlaYoq0xHiZa4LM/fV1UgRcYD0kypdI7jxTnDQjqSzakHBq1/LU/q+1GjLH93eQ2AxcH
+         jhHrVxDg5YsvfOZLQ0VXNTq/29EYtFgnaUMPqBRAhNDeNtEeTWCGq0sk5EP8mdf/di4F
+         3gRs48cDdzmhKg4x3PaqqlSsrygRj+zCzJOGRIrjOQ+jMlcbIABD1PlF9GqCbMQSAqUd
+         RLoSCTccVtIx1pBoAV5lPKXCCDajizVJ/Cq0wGqr9DUg1cyn5JTgiWkeQmPTkom6hBYH
+         /PnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797639553; x=1798244353;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZWd3HJO+A0I10uC2N8DkFoKtPdpZbL/xOAkYrqaSbso=;
+        b=FPfvpEv22OTR6ikZ6p+uX/R858V4EUyNaYnGezzbzBvzOTAR6Kcu0x/TpDZLtZ+7TE
+         +Jkf7HtZwr73kUVhBbTY6fvAb0ZRX4EBP7AFOr1WfvVb9MZPbaiadI+yjz6ihjOxFgyk
+         NJLi5IpVdmosgst2lWSLrR7xzxI0gFReI47EvUpYnprKuDsWcnAJUNHmQ+X9IQ9cSpBu
+         HHLPjckruUayx/w51Q9LaJxM2FSvpl390cIoTV/mIa89oGe6vsdp/Fkm42MTS5+8TdEj
+         lrQ6ikxWtXYyg4HYMMBXvckHyH+ycoTNV7okRjwUPTIqtGVKSNHrno8gnQjRNmW/EzWN
+         C2tg==
+X-Gm-Message-State: AB4q+uFofvbmcZSg0RFH+Kn2bsCPbTkS8n4tbbn3X3SxHjuQKp28ArK9
+	ouBVcbhFNg6yRg0f3fggzipAbr4fFdqvxTVkiRtNzZVDJiuVft0Kn4l1CDFHKC1xiA==
+X-Gm-Gg: AZFdTZcuwBu5fL7pzXnRZGvIPdpDCd00sSDdBetfr1Us6JcGCEWyyZ6wT0fQcR2GQVr
+	6xdLLd5h92hFuQaSXgHsIJdhRKU2xi/9MTM8zUEEoAfyRJsjWS537+Az8GxhM8NNLZIVxoS3ORX
+	hsU3UhCX8j29HTTtoJ7K1h3jXJqGTOCZ4+8RGC/RPDlr0hXmCj5uV5IKnTZ+I5qWe6J5StkTRHm
+	N0CVrI0a4oDWSyGCEv6eetz4vx5QuY1coGtukYXScPQeOvkiX5kqCY5PHRXNNa9+AEfplwDazAg
+	GctG33GLtWeG32psBUB1igcinkW7UtbnNltyGZ4gZrktBZ6RUNqKe9t/vSnMNVVYLo28njSkrkR
+	FP0V+tGqog3CKRNXudeHTuZzdnTWSTNnMiXp1uLjaUwNJoZwCHxzusnzKvuEe+cOYKLwH5vDpQo
+	OzLbC8MOJpaUA1vVEIP0hYmW4M6zh78owbgSwZDp7BjC5HFZAY7kM7LeRWhZY3BQHrptkSQh+q3
+	q7VRpMrfWmLaL2EC+AqMP1P4da3yBm12VKOb9EUHrcX+b69a22yhoFmNc5jNGbj8rMkkrxdDm6D
+	TZTugUoEb3TNLDWAr8olExmN+gC3R2DM/P7L8QFkIFJEG7yI+Tgqz9enEbyGfSLQIZIyY1e/E+E
+	KVMtb7Hoc0fLjDUtKa5j+iGbbAwUXPKaBkpu3ih241DKRLWSZyuqMH/aCoD8Oda/F4O7mw1gHFX
+	2MNbdrZrHo5OIlCbCJJ9Cd2lSVlDgJkUlCBi4OJatEqXVj+dDJ9y2/171/7FyDLtguydp8KQYKC
+	Jxp7l9sSfwtgZwr0DE+iAAvrxtkNL5F5EGI9ZU1t9r1Vm73uooGOYi5F8ARfEp4rVXndO3meXGT
+	OTCQYi/s9qiHg3J+kEVBRz5Emn7aUT114w==
+X-Received: by 2002:a05:6402:cd8d:20b0:6b7:749:4bff with SMTP id 4fb4d7f45d1cf-6ccafd4ef36mr1778968a12.26.1797639553219;
+        Fri, 18 Dec 2026 16:19:13 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce41c21a26sm36730a12.4.2026.12.18.16.19.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 16:19:12 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	Jeff Johnson <jjohnson@kernel.org>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Felix Fietkau <nbd@nbd.name>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless-next v4 0/8] wifi: mac80211: TSO and SG for encap offload, and the TID of 802.3 RX frames
+Date: Sat, 19 Dec 2026 01:19:03 +0100
+Message-ID: <20261219001911.4120896-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -82,102 +104,114 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-8829d1e7-v1-2-caf25d4010f6@proton.me>
-References: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
-In-Reply-To: <20261218-b4-disp-8829d1e7-v1-0-caf25d4010f6@proton.me>
-To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Leon Yen <leon.yen@mediatek.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, linux-wireless@vger.kernel.org, 
- Deren Wu <deren.wu@mediatek.com>, Viktor Pashaiev <w.paszajew@gmail.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Shayne Chen <shayne.chen@mediatek.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Ming Yen Hsieh <mingyen.hsieh@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797633862; l=2713;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=6nN9nX+pC7cElUJJCV1MYcOLdazbenZmXPK8+KIXyIg=;
- b=xLKR9LbkOzDpVbrMls6rLmRAAZ2aNifNulRZ7AWaqZhZGiaR4BCkzcmYnNfZVFXipFci+3ssf
- lLzxoxYcpHDAu69djLCh38gSZ/YLRp7AeVLcXfZwoNRVZh/yvG7Vb+5
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+Patch 5 lets a driver offer TSO and scatter-gather on the netdevs that
+send with 802.3 encap offload, without offering them on the 802.11
+path. ath11k uses it in a series for ath-next that lets the TCL segment
+TCP batches, which depends on this patch. Patches 1 to 4 fix the AQL
+airtime estimate, which patch 5 uses to segment a GSO frame for a slow
+station.
 
-mt7615_cancel_remain_on_channel() clears MT76_STATE_ROC and stops the
-ROC timer and work, then returns the error from the MCU command that
-ends the ROC. As on mt7921 and mt7925, the driver does not report the
-end of that ROC later. By inspection, the result is the same: the
-WARN_ON_ONCE in ieee80211_cancel_roc() fires, and the ROC stays on
-mac80211's list. The next scan never ends, and later scans get -EBUSY.
-The ROC ends when its interface goes down, when the system suspends, or
-when a second cancel comes.
+Patches 6 to 8 count frames received in 802.3 format on their TID: the
+802.3 receive path counted all of them on TID 0. Patch 6 takes the TID
+from skb->priority, where ieee80211_parse_qos() puts it on the native
+path; 7 and 8 set it in ath11k and ath12k.
 
-Send the command and return 0 whatever it returns.
+What the fixes for released code change:
 
-Fixes: c3800cc29197 ("mt76: mt7615: check mcu returned values in mt7615_ops")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-By inspection. Not run: I have no software model of an MT7615 or
-MT7663 device. Built with W=1 and sparse: no warning.
+- Patch 1: a station that sends at a low rate to an mt76x0, mt76x2 or
+  mt7603 radio, which compute RX airtime over a whole A-MPDU, is
+  charged a fraction of its airtime and gets more than its share under
+  airtime fairness. Found by the hosted Sashiko review of v1.
+- Patch 2: every VO frame an AQL driver (mt76, ath10k) sends at an HT
+  or later rate is charged less than its airtime, so the VO queue holds
+  more than the AQL limit. Found by an LLM review (Claude).
+- Patch 3: an estimate of 65536 us or more is charged modulo 65536 us.
+  Without patch 5 that takes an A-MSDU of about 8 KB to a station whose
+  last rate is 1 Mbit/s. Found by an LLM review (Claude).
+- Patch 4: on an MLD vif, AQL estimates with band 0. On a wiphy without
+  2.4 GHz a station whose rate the driver reports only as rate_info is
+  charged 4 us per frame, and on one with 2.4 GHz a legacy rate index
+  is looked up in the 2.4 GHz table. Found by the hosted Sashiko review
+  of v2.
+- Patch 6: the per-TID RX MSDU counters of a station count every 802.3
+  frame on TID 0. With patch 6 alone, mt76 frames count on their TID,
+  since mt76 already sets skb->priority. Found reading the 802.3
+  receive path.
 
-mt7615_cancel_remain_on_channel() has the same shape as the mt7921 op
-in 1/2. It clears MT76_STATE_ROC first, so mt7615_roc_work() and a
-second cancel do nothing for this ROC later. mt7615_mcu_set_roc()
-sends the command without waiting for an answer. c3800cc29197 changed
-the op's last line from "return 0" to "return err".
+None of them touches memory safety.
 
-The op is used only with the offload firmware, which only the MT7663
-has: without it, mt7615_check_offload_capability() removes both ROC
-ops.
+Tests, on x86_64:
+- A KUnit test of airtime.c, of the encap TX path and of the 802.3 RX
+  path (not part of this series), 3 runs each of wireless-next and v4.
+  wireless-next fails 10 of its 14 cases (2 more need the fields of
+  patch 5), among them an 802.3 frame with skb->priority 5 or 7, which
+  it counts on TID 0. v4 passes all 16: priority 5 and 7 count on their
+  TID, and 0, 9 and 259 on TID 0.
+- mac80211_hwsim in QEMU with a local change that sets encap offload
+  and encap_netdev_features (not part of this series): a netdev created
+  as station, changed to mesh point and joined to a mesh, TCP for 5 s.
+  No GSO frame reaches its ndo_start_xmit and nothing warns, in 2 of 2
+  runs. A P2P client netdev has TSO and SG.
+- W=1 builds of each patch for x86_64 (gcc) and arm64 (clang 21), with
+  no warnings.
 
-On mt7663u the command goes out with usb_bulk_msg(), as on mt7921u,
-so a failed transfer fails the cancel the same way. 1/2's notes on a
-device that missed the abort apply here too.
----
- drivers/net/wireless/mediatek/mt76/mt7615/main.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Changes in v4:
+- Patches 6 to 8: the driver passes the TID in skb->priority instead
+  of a new field in struct ieee80211_rx_status, so one field carries
+  the TID of a received frame on both receive paths. It is the field
+  ieee80211_parse_qos() sets on the native path, mt76 already sets for
+  802.3 frames, and Felix's RFC "wifi: mac80211: learn MSCS flows on
+  receive" reads on the 802.3 path. A non-QoS Data frame now counts on
+  TID 0, where v3 counted it in msdu[IEEE80211_NUM_TIDS].
+- Rebased onto wireless-next f5a117028015.
+Details below the --- of each patch.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-index f526e86021b2..85405c6e1a00 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-@@ -1226,7 +1226,6 @@ static int mt7615_cancel_remain_on_channel(struct ieee80211_hw *hw,
- 					   struct ieee80211_vif *vif)
- {
- 	struct mt7615_phy *phy = mt7615_hw_phy(hw);
--	int err;
- 
- 	if (!test_and_clear_bit(MT76_STATE_ROC, &phy->mt76->state))
- 		return 0;
-@@ -1235,10 +1234,13 @@ static int mt7615_cancel_remain_on_channel(struct ieee80211_hw *hw,
- 	cancel_work_sync(&phy->roc_work);
- 
- 	mt7615_mutex_acquire(phy->dev);
--	err = mt7615_mcu_set_roc(phy, vif, NULL, 0);
-+	mt7615_mcu_set_roc(phy, vif, NULL, 0);
- 	mt7615_mutex_release(phy->dev);
- 
--	return err;
-+	/* The ROC state is dropped and its end is not reported later, so an
-+	 * error here would leave the ROC on mac80211's list.
-+	 */
-+	return 0;
- }
- 
- static void mt7615_sta_set_decap_offload(struct ieee80211_hw *hw,
+Changes in v3:
+- New patch 4. Found by the hosted Sashiko review of v2.
+- Patch 5 (v2 4/7): segment in ieee80211_tx_skb_fixup() only when
+  netif_needs_gso() says so. Found by the hosted Sashiko review of v2.
+  With AQL, segment a GSO frame without a station (group addressed),
+  and accept only TCP segmentation in encap_netdev_features. Found by
+  an LLM review (Claude).
 
+v3: https://lore.kernel.org/all/20261206213433.2093409-1-julius@bairaktaris.de/
+v2: https://lore.kernel.org/all/20261128160335.1815537-1-julius@bairaktaris.de/
+v1: https://lore.kernel.org/all/20261122134228.956044-1-julius@bairaktaris.de/
+
+I used Claude (Anthropic) to help write these patches.
+
+Julius Bairaktaris (8):
+  wifi: mac80211: compute the airtime estimate in 64 bits
+  wifi: mac80211: use the ampdu argument of
+    ieee80211_calc_expected_tx_airtime()
+  wifi: mac80211: clamp the AQL airtime estimate before narrowing it
+  wifi: mac80211: need the band only for a legacy rate in the AQL
+    estimate
+  wifi: mac80211: advertise TSO and SG for encap offloaded frames
+  wifi: mac80211: take the TID of an 802.3 frame from the driver
+  wifi: ath11k: pass the TID of a received 802.3 frame to mac80211
+  wifi: ath12k: pass the TID of a received 802.3 frame to mac80211
+
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 15 +++-
+ drivers/net/wireless/ath/ath11k/hw.c          | 25 +++++++
+ drivers/net/wireless/ath/ath11k/hw.h          |  1 +
+ drivers/net/wireless/ath/ath12k/dp_rx.c       |  4 +
+ drivers/net/wireless/ath/ath12k/hal.h         |  1 +
+ .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  8 ++
+ .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |  9 +++
+ .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |  9 +++
+ include/net/mac80211.h                        | 25 ++++++-
+ net/mac80211/airtime.c                        | 61 +++++++++++-----
+ net/mac80211/iface.c                          | 28 +++++++
+ net/mac80211/main.c                           |  8 +-
+ net/mac80211/rx.c                             |  5 ++
+ net/mac80211/tx.c                             | 73 ++++++++++++++++++-
+ 14 files changed, 247 insertions(+), 25 deletions(-)
+
+
+base-commit: f5a117028015ec3f135673e3c2584df4a1c9a238
 -- 
-2.56.1
-
+2.53.0
 
