@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698408;
-	b=PGrZZOcOwnRKSEPrVmSnl0e9MEK6y7OX9TXI+/mqxnUmhn/GPjal3rBCN2MWEfM5fepE
-	 jbyC+3bXf6X3KwMqAg+4K7D4Vrhog7p8mli+p39tEhPb5h6sEEPzzb8DUjELSfoJgZNVx
-	 h9wZ8UfMMUJuPxTyB1zQnbCw8DWqn0CIWoqMfIgYu2AnViZuy6I9mBnz63OwA4lzYsLl1
-	 545ZOWfUOYn+CZt+Xio9EMNIds5M1R5WElci+mnCyyJQ5TlqJZ92hCUtKe9d7j7HYrkLw
-	 8vdizHA9oMPqsZcN7f7H5EJklEpecrdHAjn3YeGrj31twvzYrppz+ubN79xE4JSm8bw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698408;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BsBCYGQeMSSHNsrCnz6Bg1Z6vwS5QSE0PAWb8d3teOc=;
-	b=S8M0Wr/KgxrjDHcvg5tBbN8HLaDTMSCZs06U/Kuls+kpXpLrMEnPdtJ5tgPCyBu1QuFx
-	 Znz/R4Lz+Jl2c6eHJlI98a3ZfNXZwfaVvDOcSxqyeKcFfcP5ff7Mu7txDLBtPUaEOk5+Q
-	 h/4vD21FDlxctzvDiUO+s8i2YijBqkOyHmP26ZmamSUhQm9WMYOR12Rj4LGDrpXr3Xb3E
-	 JsVMs14PRH/vA6jai7tVyoRlGtNUCK/Ll3rWYebMWou2cEfCFBEomJXU6Srk26X5blxZB
-	 k+7gqghaopswFaLvwcVhn3wN9uQv66cdpljF57nhk21ws7WGL+exVnS5bpF71SYne0g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn70XEnh;
-	arc=none smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797702575;
+	b=2qto5PkQyfBQtqXXBkaRyzw98ua0pSNUB+WlqhrsBkDWSXJs6UaKW4WZAmepIgt795tv
+	 nhbM8b6rSFUwUNbt+EDJ5ZRo1LwmlC6yZ6x3Zd5HJV5Rf8FHIt4QzMTxc94tHarwfiuP7
+	 mFeTiw6/8rtrEOFp49l/OGR/lAq+GHnNyIhgVS395XP1vqP9hso8bd8PQltcKNwFETrMM
+	 jCjq+Yy1hXFSxl1AdPpS6dlOY//7rODn+ZGensyHsQzQOKRtJYwpceBhzIlijSczCMAXr
+	 S662093/uu9if44x5eDkiKXhqUhUChqtMnLQ6pROabtPIy/Nex3UlTgDK3CwEzreTvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797702575;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VCdjwMoaWL4UjZq2KByF+iPGlLYVYEz1zg8zzGgpyKo=;
+	b=ZWVPVe8th4lOthggJPY4bcrWW3pW16TfQyBlie+AOcM2lfOPf2lbzrGwuNKlOl+qNxFK
+	 zw+ejDqtjhKHUTAHCZpY5OR6ZXaNUAfSpkenUrlb2mUWVvrWHOxF4aSbTC869LUrTMVTW
+	 Fvw8Mk33YBunccs7hW4TSf7993C5PiWUhn+YRkIyG64c1sUVF8VZCcj8Q7NxcoO/Sx8U0
+	 Yelgnhxa1rZrGOk5C83tjYSiSPloxByV7Pw50bZriuMhI9YjfdygoktRr82HLlu9UNk1e
+	 uAyxQrdo6ra9OMUnu5zE7dCeonYJwrYlKrrFNxTWAErIdaufenZG1Nxo8pcSQMDohKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWttcRFx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAD0606A32F
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 17:49:34 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OWttcRFx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797702574;
+	b=bvvwjz8ievCqrgugraOVQxAusCnyMvGT5GsRqD5oDxuOqjifk49o79Otl4wHX5yL2hBT
+	 MA84FGGS3T9h2wCkifgjxCZhRYmazzV35VLD4FY8277BoM1ryfARAkdifJIQLjkEzSvJ4
+	 uoU0W5pewBA73ByluCTzvpHrQLHVdVGw9H+zhV9rlS1fEm914eluF9R1STL0VYVwTnaF3
+	 G5Qcwx8MklN2dwTaWE6zGY582gqLCO1YMpI9Zs5kgZVr/jdpKUmIF8RugE+gEy4LkPuYv
+	 QTrisrfxrlIyhpErQV6kcexRhjH9XMq5I+PdQZV6ePifTpQuLYUTjddmItLbaYLc7QA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797702574;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VCdjwMoaWL4UjZq2KByF+iPGlLYVYEz1zg8zzGgpyKo=;
+	b=TGTOpQOPaa8Au1GHXhIh0UxIB3zgCOJX3eEapMfBL7DYDkYjIX9O0RaCRpJyAWHmYylq
+	 txjeyrdOufkHrQaeD14TtVhMEGQSMJcrUa1Og1VD2rt7bM+lL0ntlKOiSLtgTM2BRT8Mg
+	 Bc9nYqca61y/EFtp58Oxp9bv3J879uRMnz3AIpOWo8X8MTox90jj0zPPLDuWkn1k4Y1wn
+	 K5lod6TP1NIp/CgTXaKs+474t0kRlGLWu0hQVSAhP3anBrB1nIvlJjePR+p75Hv0m7DwX
+	 2Y8kSjKcHoumbV87dIeNCvO7H4t5b4PPMxUjJS+XU6ujJJO76187vsonPh2WrgEd+sA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5A1606A33A
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 16:40:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5A1606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dn70XEnh
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f59c999af7so1997105ad.2
-        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 08:40:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698407; x=1798303207; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BsBCYGQeMSSHNsrCnz6Bg1Z6vwS5QSE0PAWb8d3teOc=;
-        b=Dn70XEnh4ZGaediGqj/KUME6bYNPCWLStYUA1jgz96ox7RoritPZoNmQ6k/2/k5LhJ
-         DUysbePPC/LsxtFIQHrDvsLM9erXEWxSK+3q52+WrpegS05MQ077m5ifO5nP9Dy8a1Z9
-         v0oNIccTHwnJHx/SWpJpihaPLMoBV2N2NgKQk1nCHNE7bYmuTOHAuDkjMS0OOec75noU
-         IdFTYgWVLdBnI2K8WJrusSIygcEj80e/N9TxzPcAhNp3MeoY+I1YcXP7a+me5fGS8hUC
-         1p4l5S8Q4xL1nY2aXL3geL9772+FD/JCp28EyRHqg53MJm2BfjtksM0LshZgCl5GdlV0
-         BZBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698407; x=1798303207;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BsBCYGQeMSSHNsrCnz6Bg1Z6vwS5QSE0PAWb8d3teOc=;
-        b=Omrqwj2w+xkX8Y5zjPsfgWyP1O6QHXtH8s+irlzwYxB7g9kU5MHdEQXcnYtw0T+0FY
-         N2kxX1DIUnyPKVqIBh6KHPLFiV0ehZ66a5DaPfzG2vBSUhBP0iuswySNJL2yXQDqmTJn
-         K6P97lZ9mRC+/Y9WRJRbAafZVGgbUYGE0oBCpSGLOMDCGPjXp0xQY9K8ZjAktLHSVE5T
-         zzTfIPu2CZ8wfbm+mWe/s33JSmW9ZkTVUTRDDG8VASeSFIHH8HYq6I1t5YXGoOIh58/x
-         rWc7nRAAZcwfeHAoS21f27yEsU7m5eclqg8lFUwy70o9T/GcFWvZcaAyurzUBjv+TKx9
-         b+nw==
-X-Gm-Message-State: AB4q+uHe5/6iPI3wWrczVaa8lV0re9+yaR+LAWZLb38uXnvEeR9C/RX9
-	pTZQoTqhFDzS8EyTDbH1BGPbD9vlC9slt/tHKk0M4I1ZcynTvgaYf939
-X-Gm-Gg: AZFdTZfUk0jsi68ETcWkszwxpKu94KX/Fa+oJHNdcYkK1tYEponvYgjdoVIdSOHGdzB
-	4aNmediZHElHYZm+XaZ2nFm/6N5YDto8Y1Hleaj6W81WocPM6feo6NC1ogpQQAJsuq03uX9+9hQ
-	J6cTd30I7bFwuVdOqwAUTI2yg/m1EsniFfs6IR2jfVWt8lT5q3gQqD93MPqnDe038RSJCcmgHPa
-	DwWM6i3tWVRJk2jASkeEPUnunhwRejODK4byBXFPl949c6uJQfIgobjqoGTbNfmF2XlxyY95+rR
-	d5GJrqpn9r/Y92X34CI5HV4BlDOgfHRkXgl+6Kq8FMwgfnpQ1hOn296VeUF0Xy87QUWcLvN8WiO
-	4lV60+E+jT5MIe0nVHs2HGOYX1Oz2TgwRFMPpbTGeONlT2Z27mrhnom+0BGJ+GEWBD/Q0a88J2e
-	E8dUkYQjR9hkNZYEz+W2pgtjj/1hLTkJExREl7d87IwI8PDX5y4PlRR+KFjlhsCDQjIIAddTEYh
-	8wEFPSkm2fctaZ/WSWw9W055PmJvLq3VD1IkSPzYzQON62iQaLzezycN258KYLylK4hUIc8spJi
-	8nRFO4LZgnITWy2/gY880y8vJrlbRCb7D1k3MY4So6uf/d68defBwsTYN8lCZaqK78/5eWYGt5Y
-	UEnNkaoof0VkZdvhIwZ8S
-X-Received: by 2002:a17:902:cf0f:b0:2f4:984d:5757 with SMTP id d9443c01a7336-2f58cb2feb5mr16610705ad.2.1797698407395;
-        Sat, 19 Dec 2026 08:40:07 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm1723955ad.39.2026.12.19.08.40.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:40:06 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH wireless 3/3] wifi: mac80211: pass actual removed links to cfg80211_links_removed()
-Date: Sun, 20 Dec 2026 00:39:58 +0800
-Message-ID: <ae14e277f4abf9c89db0729b79fa2d0ffa30a70d.1797697005.git.zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
-In-Reply-To: <cover.1797697005.git.zong.carry@gmail.com>
-References: <cover.1797697005.git.zong.carry@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 416C31F000D9;
+	Sat, 19 Dec 2026 17:49:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797702574;
+	bh=VCdjwMoaWL4UjZq2KByF+iPGlLYVYEz1zg8zzGgpyKo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OWttcRFxftTW0PYbaUf3jYSofSj8RXvOOO/H52MxTiYxaZ04rXxIstbH+RFn1Tr5f
+	 wZmNY7aONCtX8zGslVlnsi7XvnmCtXFK8rZa8cXn3HCJ1wnmfa6ml7fo+E3T5Fas1b
+	 lyX9D2eYJLoNYVWsbsF+uos5nP1Z19S97FVGk8Y3fNQIWqjpw0RAe/ABemmRFL617g
+	 snn2QHxaPLor+lNa4wxQql1BmkX4fLeEKVgx27wzCu5McOryBhOAX6gH1XYyYbHS8O
+	 3Ew3+L2SI2qNueE7CEnRj1Haje8o+GFOiXDuEqqkHgNEKDLUDaf+ntLlDcw3ogGxF2
+	 MPHLidj/wscyA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 91B1C5596E;
+	Sat, 19 Dec 2026 17:49:33 +0000 (UTC)
+From: =?utf-8?q?Krzysztof_Soko=C5=82owski_via_B4_Relay?= <devnull+krzysiek.sokolowski.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 18:49:32 +0100
+Subject: [PATCH] wifi: rtl8xxxu: keep group keys in the default key slots
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -97,101 +82,111 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-rtw-next-v1-1-c75dccbba78f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeJWSc0GkG9SrRQm2paWKhdIHr3r
+ JYf/OdcEMgzBWiyCzztHHhxCZhnYCftRhLcJ4MsZIUSa+HjIRydURjUVmFZGF0rSPnqaeDzu2q
+ 732EzM9n47uG+H6UR/ZhsAAAA
+X-Change-ID: 20261219-rtw-next-b1ac3140ba93
+To: Ping-Ke Shih <pkshih@realtek.com>, 
+ Jes Sorensen <Jes.Sorensen@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+ =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797702573; l=3385;
+ i=krzysiek.sokolowski@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=c6JbZOf94chEaCMSR/bkJQmvwfCYAy1MHu1AYap3pKw=;
+ b=EUr/dGxOKp3TxQ1KIdu2HF5452vIm3+cwF/731+XMfyg2i1rRtLRXuRTX35UMJJ0uzbIBCEgh
+ Sy0sFtYWVO0A7RKhRqBMF3rN71DVONWnWWEOtEnGqdc43eFwBD5k5oj
+X-Developer-Key: i=krzysiek.sokolowski@gmail.com; a=ed25519;
+ pk=qeeCHf+lXP5Q+6LakjbiVVxxcDVYb7Op1WMfhoaK2T0=
+X-Endpoint-Received: by B4 Relay for krzysiek.sokolowski@gmail.com/20261028
+ with auth_id=1343
+X-Original-From: =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+Reply-To: krzysiek.sokolowski@gmail.com
 Content-Transfer-Encoding: 8bit
 
-When an AP advertises link removal in a beacon Reconfiguration ML
-element, ieee80211_ml_reconfiguration() stores the mask in
-sdata->u.mgd.removed_links and arms ml_reconf_work.  If userspace
-locally removes a subset of those links via
-NL80211_CMD_ASSOC_MLO_RECONF before ml_reconf_work fires,
-ieee80211_mgd_assoc_ml_reconf() removes them from mac80211 and
-cfg80211 without pruning sdata->u.mgd.removed_links.  When
-ml_reconf_work later runs, it removes the remaining link(s) from
-mac80211 and passes the stale sdata->u.mgd.removed_links mask to
-cfg80211_links_removed().  The stale mask includes links that cfg80211
-no longer has, so the WARN_ON() there fires and the function returns
-without removing the remaining link(s) from cfg80211, leaving mac80211
-and cfg80211 valid_links out of sync until disconnect.
+From: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
 
-Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, mac80211_hwsim)
-with a 3-link MLO association where the AP advertises removal of links
-1 and 2, userspace locally removes link 1, and ml_reconf_work fires:
+rtl8xxxu_set_key() puts every key into the first free security CAM
+entry. REG_SECURITY_CFG still sets SEC_CFG_RXBC_USE_DEFKEY,
+so the chip decrypts broadcast and multicast frames with the default
+key in the entry that matches the key index.
 
-  mlo0: MLO Reconfiguration: work: valid=0x5, removed=0x6
-  WARNING: net/wireless/nl80211.c:22199 at cfg80211_links_removed+0x228/0xad0
-  Call Trace:
-   ieee80211_ml_reconf_work+0x38b/0x4c0
-   cfg80211_wiphy_work+0x30c/0x6c0
+In station mode the group key (index 1) usually arrives first and lands
+in entry 0, and the pairwise key then takes entry 1. Group-addressed
+frames are decrypted with the pairwise key and dropped. Unicast still
+works, but the station never sees broadcast ARP requests, so other
+hosts can reach it only through a static ARP entry.
 
-Compute removed_links = sdata->vif.valid_links &
-sdata->u.mgd.removed_links before ieee80211_vif_set_links() and pass
-that mask to cfg80211_links_removed(), and prune req->rem_links from
-sdata->u.mgd.removed_links (cancelling ml_reconf_work if empty) when
-ieee80211_mgd_assoc_ml_reconf() removes links locally.
+In station mode, store group keys in the entry of their key index, as
+the driver did before commit b837f78fbffa, and allocate the other keys
+from entry 4 upwards so they cannot take a default key entry. If the
+entry is already in use, return -EOPNOTSUPP so mac80211 handles that key
+in software.
 
-Compile-tested on wireless/main (7da4f133091d) with KASAN and -Werror;
-the fix itself was not runtime-tested.
+Tested with an RTL8192EU (0bda:818b) in station mode on WPA2-PSK/CCMP:
+the key debug output showed the group key in entry 0 and the pairwise
+key in entry 1, and the station answered no broadcast ARP request.
+With this change it answers them; reloading the unpatched module brings
+the failure back.
 
-Fixes: 8eb8dd2ffbbb ("wifi: mac80211: Support link removal using Reconfiguration ML element")
-Fixes: 36e05b0b8390 ("wifi: mac80211: Support dynamic link addition and removal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
+Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode")
+Signed-off-by: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
 ---
- net/mac80211/mlme.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/net/wireless/realtek/rtl8xxxu/core.c     | 12 +++++++++---
+ drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h |  1 +
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index 9ee623a07d28..086312b3bdd4 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -7654,19 +7654,23 @@ static void ieee80211_ml_reconf_work(struct wiphy *wiphy,
- 	struct ieee80211_sub_if_data *sdata =
- 		container_of(work, struct ieee80211_sub_if_data,
- 			     u.mgd.ml_reconf_work.work);
--	u16 new_valid_links, new_active_links, new_dormant_links;
-+	u16 removed_links, new_valid_links, new_active_links, new_dormant_links;
- 	int ret;
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+index b332d281..819f81f0 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+@@ -7181,7 +7181,8 @@ static int rtl8xxxu_get_free_sec_cam(struct ieee80211_hw *hw)
+ {
+ 	struct rtl8xxxu_priv *priv = hw->priv;
  
- 	if (!sdata->u.mgd.removed_links)
- 		return;
+-	return find_first_zero_bit(priv->cam_map, priv->fops->max_sec_cam_num);
++	return find_next_zero_bit(priv->cam_map, priv->fops->max_sec_cam_num,
++				  RTL8XXXU_NUM_DEFAULT_KEYS);
+ }
  
-+	removed_links = sdata->vif.valid_links & sdata->u.mgd.removed_links;
- 	sdata_info(sdata,
- 		   "MLO Reconfiguration: work: valid=0x%x, removed=0x%x\n",
- 		   sdata->vif.valid_links, sdata->u.mgd.removed_links);
+ static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+@@ -7239,8 +7240,13 @@ static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 	switch (cmd) {
+ 	case SET_KEY:
  
--	new_valid_links = sdata->vif.valid_links & ~sdata->u.mgd.removed_links;
--	if (new_valid_links == sdata->vif.valid_links)
-+	if (!removed_links) {
-+		sdata->u.mgd.removed_links = 0;
- 		return;
-+	}
-+
-+	new_valid_links = sdata->vif.valid_links & ~removed_links;
+-		retval = rtl8xxxu_get_free_sec_cam(hw);
+-		if (retval < 0)
++		if (vif->type == NL80211_IFTYPE_STATION &&
++		    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
++			retval = key->keyidx;
++		else
++			retval = rtl8xxxu_get_free_sec_cam(hw);
++		if (retval >= priv->fops->max_sec_cam_num ||
++		    test_bit(retval, priv->cam_map))
+ 			return -EOPNOTSUPP;
  
- 	if (!new_valid_links ||
- 	    !(new_valid_links & ~sdata->vif.dormant_links)) {
-@@ -7701,7 +7705,7 @@ static void ieee80211_ml_reconf_work(struct wiphy *wiphy,
+ 		key->hw_key_idx = retval;
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+index 293cd5df..0ef3cfc5 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
++++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+@@ -1789,6 +1789,7 @@ struct rtl8xxxu_cfo_tracking {
+ #define RTL8XXXU_BC_MC_MACID	0
+ #define RTL8XXXU_BC_MC_MACID1	1
+ #define RTL8XXXU_MAX_SEC_CAM_NUM	64
++#define RTL8XXXU_NUM_DEFAULT_KEYS	4
  
- out:
- 	if (!ret)
--		cfg80211_links_removed(sdata->dev, sdata->u.mgd.removed_links);
-+		cfg80211_links_removed(sdata->dev, removed_links);
- 	else
- 		__ieee80211_disconnect(sdata);
- 
-@@ -11657,6 +11661,11 @@ int ieee80211_mgd_assoc_ml_reconf(struct ieee80211_sub_if_data *sdata,
- 		ieee80211_vif_cfg_change_notify(sdata,
- 						BSS_CHANGED_MLD_VALID_LINKS);
- 		cfg80211_links_removed(sdata->dev, req->rem_links);
-+
-+		sdata->u.mgd.removed_links &= ~req->rem_links;
-+		if (!sdata->u.mgd.removed_links)
-+			wiphy_hrtimer_work_cancel(sdata->local->hw.wiphy,
-+						  &sdata->u.mgd.ml_reconf_work);
- 	}
- 
- 	sdata_info(sdata, "mlo: reconf: adding=0x%x, removed=0x%x\n",
--- 
-2.49.0
+ struct rtl8xxxu_hw_feature {
+ 	u8 max_bw;
+
+---
+base-commit: efc24ec80017ce5a8566aedcf2bb67d2b5d8c4ea
+change-id: 20261219-rtw-next-b1ac3140ba93
+
+Best regards,
+--  
+Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+
 
