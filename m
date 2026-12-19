@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797698405;
-	b=b7rYB4CQYX/gQrI3xAk5KWgCz9ThIcxzrapzaWlgnJsP0xMlMSUhO9vZb0/CBEyDQ7yz
-	 GTp1wG3WI3ODDTE57D95qH38Q30JnxoCbwRQT2NuNYNq/g6Djs/ipT5xDPThA2SSOxmtX
-	 nZPYnASXHVEEj5HiUlO29CvOOBE8CsptS9gX54DI68usSTouTgSjIuPHfe+quQ/AcBamA
-	 E2WEITq4YxAXKU+1+j7cBla8l99JXRsYjiiPPN45ZrPUBd5q8mVuaEfqpMDV8oVL56lU/
-	 9Er2aoMxu8O3c1Ub/JQKgwS5Mhds+W+0GJw7mFB0aBgdS9z5i/5IzrR4Yn7E4QbJbRQ==
+	t=1797698406;
+	b=0jDQHhyva86D9XO3ohJpSk8uOnyvrQ+VoK8CXEBZDG/zNnxhyAp+dXhyZLghmoGaxG2s
+	 aRFTDhWLjsoYFYg/c+H52T9/8xaJMMWFPUSBOT8sWDTcg1KThvxL/qUCa36LYUsBkxR8f
+	 NZDV6Z87dAWcGMz4dWr3CTP27DL2/5Gls1YdaFSn44RoFpSKOowAGUDG/hOvD2duviVlR
+	 7ChlxoWPeJwCmT0WZJDp5kZ9vgP5UcJuKXxiRALOtOj9HYAkM2wJNmn3616vUF5iy8/wS
+	 JWUfJIp++79PHxcIBUR1Shi0RAhv8NRLgdJU+/EwnggKN6+oTj9+0uDk9/HYWwRA1cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797698405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797698406;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=I9olmmOMXl+DEb81Y4tFvkFgTpv6/QBtVpj9HhfoDRg=;
-	b=d8dpl+nuNn+OFXeCaEy+wG5jOZ+QRxnhRm5ISrlcIUs/1OJA+lakDKBEhurneznLl2dE
-	 cuYTs6BYaZ14qcNPcbvHeUBMY9zGrcwOD6tmKGS7KW/ViHrrjYhNbqgdcfgTAoHILb3LM
-	 wpBhghrc7vJHQiRuubOlTv5PLTgnaUhSePw5wyGt0Uq+Za3RFMLu1RWNjMCTblsorESzD
-	 E8apwhXFPTaof+CEcs0EPNaS88x63lmnKsReFu8xn8k0z5SQzOK2X5qdN2WRnr4OJ9GTz
-	 v7kt4L1P6zDqScQ5B76tkbxajCaqNHNBIke0Y4u8lwrrUr1K3hW/ag4qne1QMtyq7pw==
+	bh=oawXND7ocKdhM+4JZ6heR2VEXDcr/aF6iNiHawcLn80=;
+	b=qr8NMQSxeKZ+TuhljT7PgJH2cLCjtGlRTAPYECJjwQcJwSHzxvzsNg0RKRiaEIyx/TMy
+	 PnBYhGV6Sfriy+DMw64YK2qlwgbQ0kKt9S+rSse8WF1Ti0Yeb9d71SW+EbJ0kMePsSXpX
+	 2dR9iLQRvERNFcfgzm+xtwBhERSXfm84StM+ccexG0iDACSlN2M/IfMZiO/JzAP756l/P
+	 9OtLlMop1/NXaZrFk5X9dvoXHaOedAb2OSXW9aS1UtUDmH1B1o5IuXVaU5P/qEwbgdR2J
+	 dh26nWMC3X6HNZLNOXEhDS5KDRVYIzYSUoAmUBljLzmQADT0XGgvC34VyRqmQrCJHRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQlWci0x;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTjAzIYC;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06DD2606A32F
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 16:40:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06DD2606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E51606A683
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 16:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86E51606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iQlWci0x
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f5675d6bc8so16954005ad.1
-        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 08:40:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NTjAzIYC
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f402a5e13bso17068015ad.0
+        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 08:40:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797698404; x=1798303204; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797698406; x=1798303206; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=I9olmmOMXl+DEb81Y4tFvkFgTpv6/QBtVpj9HhfoDRg=;
-        b=iQlWci0x9YQfwqaaD3atS7TV22n9tWMNlJ76GM7GN1SJdnGkaZURpiANKJU2y3zW0W
-         uYbN8zfv6UcWM3lX7t9lPLGOe1fRLMbTT7yDEUo7swZqdmqpNsYRI92sidf+o0q1/hvX
-         bvxvJ754T+d/+DYANEgD6Vrz27wEkowl/MdT45mc5ra3YbYH3VpfXx9XNuKJTB2igq+y
-         wPfxLmdVA3x/5mUSwJVPWMarL4Fzl6488flu+3zNKgoHb12M9HBdHh1JWzoiaKCzuUWN
-         OUhhX25pVEqc4NiWsaCYWLWWORndxn/vPeTQRm8WTEKD6ipa5ZV96Kd8n30PqkPfNnhg
-         udvg==
+        bh=oawXND7ocKdhM+4JZ6heR2VEXDcr/aF6iNiHawcLn80=;
+        b=NTjAzIYCTnHJtGR8Oo+vdpD+n6U1bj/yBzn7hmVGwRgzFj2VUh9I6mC/HpARi+UalQ
+         qjosPHWBYxKy5FwP1/2HPB6P/fwApy1LRtiVnuZIKl6xi1QcJ3j9Y/665tbDN3+pr+A8
+         8hj+YS+a7SRtCbM0aSFaiPFrHcVRAvXWGn6Xu86Cv2by9n8k2E/p6Er5L+Zo49/3CnZm
+         KSI8cTGKbXYaQuAfy2ONW3r52LaJ4j3pc2W4s8z2VjoEiglPw2l/17qrsVLGWu5NEgPk
+         SgnkQK+vKMyDO2Xh0NDJhklJ0J/e3HoPzQxjJOJ8T4Cc9B6tW0O4OAzBWyT32dKBTGFj
+         Zsrg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797698404; x=1798303204;
+        d=1e100.net; s=20260707; t=1797698406; x=1798303206;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=I9olmmOMXl+DEb81Y4tFvkFgTpv6/QBtVpj9HhfoDRg=;
-        b=tW2ktqyoJ1T66IAxaz1xNoGGQpSlf1afVSOdIfmTHv/w3d1iKl35yw2c4dpgcRzl8L
-         kNcMrpSTvP6EfyOe/w5YpisgrXJVoXEfCkK/q1MbHZ7MwAr0h+p+KwtvjSbT3XkNH5l5
-         cTSGgBsjCbhOqha3zK7h88w05a+4cjQKspb/Lxatpz8IqzLNRMtWmIWxJz9Rk0SeCgjX
-         Ye/xigMXqmLDBHuvzzfxu9Ia4bCQXEuEEmusm0zkwT7rGPt6E8AN9sTbW8BXQj9UeOt+
-         Xm4mZF/RYNXYOKPsBkKwHWMAFpu46NVbwDyDroKUeT22DZA10eb97YiOnUIrPyUT7oOG
-         5foQ==
-X-Gm-Message-State: AB4q+uFn4hZf7ljjCkVdOQuxWrqZcb0QeEgDJT83lpeXjPiH2/1TkCrr
-	fgBeGbbm7LEjt9MnP59QpxLfkrRhfX9uN63GWAMsnhq8nyQ/iU6qn3qUBOcfL3xF
-X-Gm-Gg: AZFdTZdCYiyp8cBCAyvMJ9+CR+AS7mH2MsuYvw5WWLaG8f/WMEYO/yBzGPY3fDSo6GT
-	Nl6YKlBn/2RbdFa3zqlK5po58xgCD7GAI+eJmlulsBN3PlZO8GodaLvPVGFochKu71t83FXE2nV
-	50FYZ11UFp+V5NoIe+2HXGbzSkzREy2o9TWHIqcxKp3l/1L9pg4H27JWlY097ELLLybIqMwVabZ
-	Z+dzI6zgyEMG8ChHFtTQxHuRKDDqY2/1h7F+vSkllJ+7SMATqe3v3rmK5iT0SEk05LkVrfwpSXn
-	5jx9YE+9iK41MCJoQqS8QWnGPcTzf7bl0rB8Tltvni52tDG2F5bxjQnzNok7w02laAygmLwy9qR
-	oOUcOTUSlTxaljoKY9bjS4hLgHrLqasND56Q4oz+TV56XsVb4ZE/e3T0bObJXpxHfPp6hN83Mpp
-	jNAfqSN0jqa0nEMtUUY55YbmBJf5vhLl9DMm2h2r/nuq0si5i4iq+QqcIoqQP9koVQmZATaYgxq
-	l+vEHEK+SRUJJbLqZ3wezo+BBsc20v/eCd1MAp2wc9MOM5r7A2Kgu78B7bEuy5KBYea0U6gSh1D
-	ewHU7ZJ6eohvo+EnWNRmOygmrNdBn8sVE41xupsJZGRsJ8cUe8ugMz98pfd8WRYNTKaODkRTc4U
+        bh=oawXND7ocKdhM+4JZ6heR2VEXDcr/aF6iNiHawcLn80=;
+        b=RNsLutIZWExcmbcjTIV/+JKiF+tkslkCJxpwWf5RBiqCfYEFbvx8S+MnC9V9KDLh0k
+         8+NJa8iYxJGAci4TZCTtCIQzuF9i0ef1zNb/PkpE9ALFmwztYaGPacoyb+X64yhf0K0+
+         UGbYbcfbvw2ff8NsqOqggnZlVqd98XP+qapNMV1VHzJRm+SuNM7MS7dWuWXBN4nVt6Nw
+         a65uwsytphcCZsG070BQSUlGA4xEAU2exdqfDqRL08QCqV/GpydPfVU0ZRwSoPhjXc9g
+         xfJrlFaWLqibd7UjL7myTJ+YSMKJpRHJE3MP6guKj6EEawS/QT6qfBrQ+lgyMO0NAR1h
+         Lp/g==
+X-Gm-Message-State: AB4q+uF/ri02Vi8sddVr6Ao72pTBP/btGXLhYIxOMU43zIB3EpifqE1U
+	XAIaPJ8XOXIQK3EEq7k/Rw+Kdz3pFyzYjk4D8tevLHuwnVZyXt+xJyZwM8AoLLAA
+X-Gm-Gg: AZFdTZd4vfZUeau2Wnf/Ad0RijrtIf+SYlsT1HcpMBnInA9WYf+cQB9lrzryNBX02uu
+	PeuP74kkQSCo+fUoN7vWAo3tZIcaG0Rd2/PAGa0TebArIzx6JLwPRyP1Mriiz0W0TTsYLwJZLjE
+	YQ+Ps8Vk+AgSAvX9BZzIURteerBmlNcp30GMQmR0d/AoNSPtbPqG3ucRVI61QhLYWu/kfvwn8tM
+	DsUiAkebCe/Pz2kNqq9nxJC+Z80PklLuidvz6Uhh86auyUdZ6PLD4J4A1TVQwg2reX7uLpTMs1u
+	rFr9gVsffMZWNjt1K4Cu5XAEYf65JqUywr6HDWm4MUm26E3O2MggkKw6F0qRl297OIkuW8tMAX8
+	bE3oGJBZMhJZXg9tlAImVBZ+Hb6qJu+i0xO5zZoTnw+Lf/xzT3Gf2lpPXr7U7Rii2TQsOVi+uo7
+	UNm3wV7vZosQyIO+i2FBiA/EZc95xZd8TcRJBtL1pFupi7KRGxt077BgJcuGMZyD4t2Hv1QOPb1
+	nY0vcukEUoH7f5GPS5E9egYVkQI0reKT/nFStiNrBTBwv0zIcxfUQpPtiuh8h+kNADeQ2VbX278
+	gt0Yl1dJbw7SqiCjIWXYna+aRsGG77ImpfUWLOfJ6AAosrqyO7gzHOlfDFtshdbqoLVe/CYgzAw
 	=
-X-Received: by 2002:a17:902:d503:b0:2f1:95c8:a723 with SMTP id d9443c01a7336-2f590d8ad89mr18743615ad.38.1797698404189;
-        Sat, 19 Dec 2026 08:40:04 -0800 (PST)
+X-Received: by 2002:a17:903:244a:b0:2f0:39c6:8ec8 with SMTP id d9443c01a7336-2f58f617c46mr19633965ad.2.1797698405739;
+        Sat, 19 Dec 2026 08:40:05 -0800 (PST)
 Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm1723955ad.39.2026.12.19.08.40.02
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm1723955ad.39.2026.12.19.08.40.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 08:40:03 -0800 (PST)
+        Sat, 19 Dec 2026 08:40:05 -0800 (PST)
 From: Zong Cao <zong.carry@gmail.com>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
 	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH wireless 1/3] wifi: mac80211: mask rejected links out of dormant_links on assoc
-Date: Sun, 20 Dec 2026 00:39:56 +0800
-Message-ID: <da6a18bee998dc62a826bf28abf9fb49bdd7b087.1797697005.git.zong.carry@gmail.com>
+Subject: [PATCH wireless 2/3] wifi: mac80211: skip rejected links in ML reconf response
+Date: Sun, 20 Dec 2026 00:39:57 +0800
+Message-ID: <5b308898a8fe16acf36b99d4bd7dfb8f04a9e992.1797697005.git.zong.carry@gmail.com>
 X-Mailer: git-send-email 2.49.0
 In-Reply-To: <cover.1797697005.git.zong.carry@gmail.com>
 References: <cover.1797697005.git.zong.carry@gmail.com>
@@ -99,60 +99,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In ieee80211_assoc_success(), advertised TTLM parsing computes
-dormant_links = valid_links & ~ttlm_info.map before the per-link
-configuration loop inspects each link's association status code.  If an
-AP rejects a non-primary link (status != WLAN_STATUS_SUCCESS) that the
-same association response's TTLM marked dormant, the loop clears that
-bit from valid_links without updating dormant_links.  The subsequent
-ieee80211_vif_set_links(sdata, valid_links, dormant_links) call then
-hits the invariant WARN in ieee80211_set_vif_links_bitmaps().
-Similarly, if the AP rejects the only non-dormant link(s), all
-remaining valid links become dormant.
+In ieee80211_process_ml_reconf_resp(), the first loop clears rejected
+links from sdata->u.mgd.reconf.added_links and the second loop only
+allocates links that remain in reconf.added_links.  The third loop,
+however, iterates over every link with add_links_data->link[link_id].bss
+set without checking reconf.added_links.  When an AP accepts at least
+one requested link and rejects another, the third loop visits the
+rejected link, finds sdata->link[link_id] NULL, hits WARN_ON(!link),
+and disconnects.
 
 Reproduced against an unpatched v7.4-rc5+ (d14d00a5fea1, mac80211_hwsim)
-with an MLO association response rejecting link 1 while carrying a TTLM
-mapping all TIDs to link 0 only:
+by requesting addition of links 1 and 2 via NL80211_CMD_ASSOC_MLO_RECONF
+and replying with status=1 for link 1 and status=0 for link 2:
 
-  Invalid links: valid=0x1, dormant=0x2
-  WARNING: net/mac80211/link.c:265 at ieee80211_set_vif_links_bitmaps+0xd2/0x330
+  WARNING: net/mac80211/mlme.c:11120 at ieee80211_process_ml_reconf_resp+0x15fc/0x1e50
   Call Trace:
-   ieee80211_vif_update_links+0xff7/0x2600
-   ieee80211_vif_set_links+0x9e/0x130
-   ieee80211_rx_mgmt_assoc_resp+0x1b98/0x5b90
-   ieee80211_sta_rx_queued_frame+0x298/0x6a20
+   ieee80211_sta_rx_queued_frame+0x3c45/0x6a20
+   ieee80211_iface_work+0x3a6/0x1080
+   cfg80211_wiphy_work+0x30c/0x6c0
 
-Mask dormant_links with the updated valid_links before the second
-ieee80211_vif_set_links() call, and fail the association if no
-non-dormant valid link remains.
+Check sdata->u.mgd.reconf.added_links in the third loop as well,
+matching the second loop (cfg80211_mlo_reconf_add_done() already
+handles releasing the BSS references of skipped links).
 
 Compile-tested on wireless/main (7da4f133091d) with KASAN and -Werror;
 the fix itself was not runtime-tested.
 
-Fixes: aebc29dec67a ("wifi: mac80211: apply advertised TTLM from association response")
+Fixes: 36e05b0b8390 ("wifi: mac80211: Support dynamic link addition and removal")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- net/mac80211/mlme.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ net/mac80211/mlme.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index b5efc6ccc985..2ad0173f1f0c 100644
+index 2ad0173f1f0c..9ee623a07d28 100644
 --- a/net/mac80211/mlme.c
 +++ b/net/mac80211/mlme.c
-@@ -7152,6 +7152,12 @@ static bool ieee80211_assoc_success(struct ieee80211_sub_if_data *sdata,
- 	}
+@@ -11119,7 +11119,7 @@ ieee80211_process_ml_reconf_resp(struct ieee80211_sub_if_data *sdata,
+ 		struct link_sta_info *link_sta;
+ 		u64 changed = 0;
  
- 	/* links might have changed due to rejected ones, set them again */
-+	dormant_links &= valid_links;
-+	if (valid_links && !(valid_links & ~dormant_links)) {
-+		sdata_info(sdata,
-+			   "Invalid advertised TTLM in association response\n");
-+		goto out_err;
-+	}
- 	ieee80211_vif_set_links(sdata, valid_links, dormant_links);
+-		if (!cbss)
++		if (!cbss || !(sdata->u.mgd.reconf.added_links & BIT(link_id)))
+ 			continue;
  
- 	rate_control_rate_init_all_links(sta);
+ 		link = sdata_dereference(sdata->link[link_id], sdata);
 -- 
 2.49.0
 
