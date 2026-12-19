@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797660033;
-	b=qLYcdUnuXm7OUZ5rvFZSKw69h2D0Dm99YFN/w9k6euC6HLsX+CEc+UxNKDpMdKQL3cHN
-	 q0YCX8JPVkM3xFUijgcOBtP1JgReF9hzgoLE6NE0cppZBWQwIboDm1Bj2Ufq/4uTf454Y
-	 acX2vKrmX9HLUhT0hDCjos8/ve6hniHADy9iPs86W+TvGCp0t9/X7p3hOG6aqiGcKZvAo
-	 fGIJUs9Em7LVtI01cdX9fn1FxdKcMBC/U/TSiXa72eYH4Ni9NhPB7ootR9W2ciVg3UPBB
-	 p5OeNoqVAqyUzyiCnm9cKH/ukGbff80ajmIXThO/V7tEI7velN9R1/uhyEizWAWzn4w==
+	t=1797660034;
+	b=zCUitd9YV4EzA956JmBycPW++GuyHA0xBfbYbAE1vMUfjTMsJeZuiXTVA8TgX/VTUWVw
+	 dUvSNkWl5tIdFiJaZhKe10ZVTEXHLTOdTAv7m/PKlVr4psUBHBomE3pUrbuyl4VgoVuv+
+	 kYf8gLzWkeJhGAo1U+OEwlCGwQP0cWWf3BGEgRT426RREj/khdBvTYAGPUgt0PnnKlKzx
+	 AloRSzmWkAagR9nRgBm3yUo95rM9W+Y83F/lntkSev27iwg6Znt93U42LGuBtVxshGCrD
+	 TrX0AaI70YwoMSI++eip2rUSUxqa2zFL1mNJaxPo6XFJVyoaRbsux51hsj0FQV6M0nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797660033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797660034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AdUaW9jnyGNFxXj/4v2ZaozmC399s4Kkjbwgg7BeICo=;
-	b=g9zUnTwcIbt1NjxxIj6DZguubhbtACBKwIEqJBUZfY7AlvqXvaASppNJiWF0S8R68yRM
-	 1J6sQ9il1Da1G+2AmC/G92NCDPwgKJfQHSvryKZdbrAF0guwyyQlv1igt41S4ROBBOd3M
-	 XNF8LVlNoACseDlwLRK45e+GcDsgECrhFdylrYqpcABh3BHH6z4eXHYkB0U6a+J8eRUku
-	 33dxnAIkioaXphGTwli55TgX9KjrzCYQV5Ly7M/7cK/j+dpK/WsxsTmUtjDC9XqELswqJ
-	 HZ762s0IkRfKsW8P/JYzYza2URNVkE5hv8a5EHn1+Ka4k17xY8VL3kF3mm8Gn5G2MPQ==
+	bh=140C5IfAN6o1z7MVExUzETvJfv74duQRuasBZp30CX0=;
+	b=Igj7BAZN8xvAFXBGFARFjgFKxWJHvhGzAayh+a94UbBHkppVrpO5r0qf0DSPJZpP/LDG
+	 gXwNGUgXAVdrS5kUaBeDQeWnx8FZI/3ERK5zf80bhI0Er66k/FPuCzXs/Qsqotd9HF250
+	 w7/5im81vV+u/NqAXFbUp9JgoM++1onYjMVv1YeMpTNDCtC9XF3qVBpl1pNyIKQEO+jeG
+	 WbyIIgDFplnwb4oVQ2DxZondbAruEf8J/pkGes45vZ7xYmUQohSbzhuNYgGc048gkB3+b
+	 mR/6yPWWfVMvPPiggdHotHMg/bMMgh4KZl5py6ktrU4cyQJOwP9Xx+4tsiPX/CwJP/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=z3uor42n;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cktSUAhd;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203DC606A689
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 06:00:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 203DC606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74C9606A332
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 06:00:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C74C9606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=z3uor42n
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c516a192844so388643966b.1
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 22:00:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cktSUAhd
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55995a9ca3so363970366b.1
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 22:00:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797660030; x=1798264830; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797660032; x=1798264832; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AdUaW9jnyGNFxXj/4v2ZaozmC399s4Kkjbwgg7BeICo=;
-        b=z3uor42nBx7/e2F6ZYPFM2oS6s5JXBoxTSt7B1Tka/9KK9oSncUAFqWnEdOWTizVks
-         OSK+f3AmHP0X/WCushzkImN4hSPK3C/ANnpq5JIYsMu7sG25ReALVx3f93M5r/ktar7o
-         Pgeo5pC535vCUCzp52E29YDgwpzDRHrTMucVDq0Ahi9Zh1TXcbVvp4Sd/opwwvAOb5DB
-         ZT0WWqHZ80kiUknqWqsPgenxOpMn+Z823ZOL80f7NzJk96vxjBAiye7SocSOc0s3Bfms
-         BpY85YIYF1gi1DJngJw1bGLsk+DO8oCrPTYldI2NK5Rvga2Y9RuBGW/Ep2QKWAnqRAsp
-         64vA==
+        bh=140C5IfAN6o1z7MVExUzETvJfv74duQRuasBZp30CX0=;
+        b=cktSUAhdxIypqpLBwSOEBX0YHhJBPSni1cX3o/Ab3DbTQHHfus9XnqXbcQpnDCba4V
+         epb1SiHbS/sDmmVfqQajfh05b+FFq6rjILgvnzog8tlV9ZDDnn/pgLrR01AZAMjz0k6n
+         ZvPPloaqp9OeriWDUam4MZ9ziZY6AqKKnZ94BWVjliKqFklw7fmQQoE1IxxKcFLBXGUK
+         eKw2rbMXjzx95eqh4U6sAnJyWY73RebKlDL5D0e3B6h1Nic35ZBXy5Z045BQPduzvZnb
+         ZVQQ3yDMRSNYQ244mw7lGgIvJcIQze4J/Ail/d87vfk3/zFudf2cQXrjD+pWHVI0UOOe
+         RwCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797660030; x=1798264830;
+        d=1e100.net; s=20260707; t=1797660032; x=1798264832;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AdUaW9jnyGNFxXj/4v2ZaozmC399s4Kkjbwgg7BeICo=;
-        b=whd46/onu/WYkzwyqWHwsR4uDzMaA5prpl1P33FivlXNmdzN3zsSKIh/AmbfLrpBNP
-         4JzjXS83go1kZQ5fmlA6hRq79a5u/NXFP3NAqZnNybca2Ri4/chxhzxz0fzj8RReFHTc
-         gJhwk54v0NEK3kISDx8oeiHTEwG61igoUu4O9oDrv8qtywc8qZCetliLW/T3j0cFES1w
-         eMqEHa1hL+aZxgzYoPKFC8hfM689qVA65TR8dROGJ8eav3QKk74YA/4DAwBuCPHHzXDK
-         Proq4dP9iUUwVTJkpNeBJo15hOHtWrElve45hS1tpEFVMc6oPk63XLbGcGaPfBZmH5lK
-         VlrQ==
-X-Forwarded-Encrypted: i=1; AL+hErG628GN0mn8z+iIiXdG6cDaFWzwO4WKmUTQcxFe23noDt0QdCVWy8qNWDVQAtEU1dmPidr6IPh2rm/hLx+2dw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uExWkLVX0aPXA5suwbVMHreeu9uFeIuntO4e4qIgE+6SzinJkjP
-	z6KzXFTQQLa/ml+5NHjo/oG/C0Gx0gRPiZgkHXv0SIQF+wEWThBIQRGNtyIOZ8JZDw==
-X-Gm-Gg: AZFdTZdayGijTj5hwoPiWo5QCULcK+xe6rXsuirOilITML1CTmuWA8e8Hs3luSaeD0P
-	ClEouFons1X9E/ffOf3Af0PdYkWlIcwT+8vLeHJqfPPQ3M4GCp0qEpyxhABIOxgcwU44w4SPANi
-	gmhk9cWAptO8leZBP4OxtU3ElQL4u040N82zGV+YkxNgrFFXUH4sCcnbrT0uX6gY1QctGYzyaPb
-	d2XV3wCffgi9VOBk4LM+m8yP0dqfWLTgPWagtubZ7U2N/zx5hnpYpw0AvwXs++PftsynJlN6n82
-	2yvmwpqk56QLa+DNvVVpX7weGqeOWX/eeNmzUhC53bGhEn0nRq/+Q7XAz79QtZN5PI7S1TM6hs7
-	8dzXKQnDDz4dlMUNn0yPT1Rjca1Fq6E8/Z67p85BBL/fyFh9cqOW0miTqUC3giTLilZQ/QiytMC
-	BmrZGeib147pRp/CE4QQX/Ve4EZxwgkRDAhnrxZh2kiaHT2oftKpwCl1rnXdKxCQY1keokcjvHB
-	0XiHK2V0IIgnwBtmopX851DraoskcbRtm7NiVcRNv9oX63zmyX3+g0OwE0/B/cPAIZ0PkEemUiq
-	Ny8htNKP7Qp40/5a4li162xdzgWqwK4OdNbsOYaAW7iQBDwL7nU4rVN6gpu6W6MYO6dVp8NjPbE
-	lR29rE4zqO4o6q2lpiD80KkqUN4MLr55ln6DmedwQrG7F0zYY55fRBzU5pR0ndmLA24eF18/bf2
-	MCKneLdx8R6tjy4zomeSuSmwdqbpdEoAUhrx5qoDnrlbaUuGXm4t0LAKqNFSN+LI2XN3zv7XMBC
-	o7NRStXOfzHjaKLCb0DVstgALpyNCdDy6h9LS1akShqO34mBt+jLaROkYpJki3uYLixyVdj3UuI
-	vd1qiWsKoGjMlTyuQ+72jufA/qe7REM4ow==
-X-Received: by 2002:a17:906:c106:b0:c50:4a70:b7f5 with SMTP id a640c23a62f3a-c599c693c50mr29082266b.17.1797660030460;
-        Fri, 18 Dec 2026 22:00:30 -0800 (PST)
+        bh=140C5IfAN6o1z7MVExUzETvJfv74duQRuasBZp30CX0=;
+        b=Q4zHGbOzMCHkug4iE7lQjohumNbwGl53J1Fz/uyKJ8253SBMU4NJ6v5LIBL5McxpD3
+         Z97J8zplAJdBNvE1Cbly13yef4DctGsU5ssXzMn7AErRzOzlPykbh9rdKLKXDEjrVc4c
+         IhcGatDtGAipzShwsE88EKHmgPGg0A3jd4Pf3+VNSbar/RiQXx4yt3vcJF1gsOsVO/CH
+         +9fPK+hlZs+vbVeLljDiJaWIScbV2HLqZ2SYKcWfjyhjH/uLdHsQJyCOQb2i+ouDCkFN
+         kIJwFhPR2/0HjDry0oQ36SFA06JyiPNFkzvoAQbOGj63/VSaLyeJcZ9FnWV48PXfDUon
+         x8Ow==
+X-Forwarded-Encrypted: i=1; AL+hErFhaAvTlBZseIreistgmbYVTBRvmpSVdE+J4R/e5yXhUra7NkWuMUxUyMhpTWToh8uVugfUPP8yydoJXmHDPQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHV9jXw25Cerv5Q1lfjjIBVH//SDVeT1e68boFM0mCT3C8u4Poq
+	wXqu2oUzbozRD9S1n0zGqHp+LnVuXE5fVQzCieKaPg4MLm6ugYzYi76Lsnqv8Jv/ag==
+X-Gm-Gg: AZFdTZdX+vuUXnvmz4lmpgT8JDjR/a5rAIPUfIqh1gzmtCBMzRDnDodYGtLk3vckEnJ
+	1ahFOHE/kYbCc0DIPRUreNxzOAyMh32EHHYjN/cUgYIaSxeuRpQLLZkzhog8PM5SfIokkRqiHZW
+	rf19QX5JgCSFnPQw++bvxRt2cULiJoYh/8d0UxPBl/8PydSuD6912lt9OGwMNIv1IHB00Nliyaz
+	bZAMxE1j4+IEzHKNUoNIpChWhWrMpoRoZGp2/rpgdEf7cd38JIxzBTIOYUYOhygL5CBg8SohCTs
+	r1UFDVUX6NiXnooczvSOiIge5OBkPhckJSP4ZzpxEKv2JATx4S/XRj00n95w1IKhfdGiQx/debF
+	VUaoqQOqZexM6VNHlu+lis5V2IgM+loZfLKLgc1gddRdOI5HjdUSo9m6yBDgYPK7CxVgAcz/HgB
+	K+q3d1ELDnBpu/DF0wbgBEf/I1gWKGRlDoO92z8Zgxmodg04tTf34UsgGNmMK6lycGME5LMwAHM
+	P4EvDBUc0i0wcxXpQ/GiSO8zbA9oOYFP42mnsOm/2vNTKnMwFaPHae+PzUkPwZZsiv+9Z83oU3V
+	Zt325uyNnfs3UfJYEYm5zaI1T6eCzTAta8CyuUYlKB44HZurs4QcXCVX9mn7vNTThNyvHvHGW2D
+	p7x9Zqkb7pwqgqHygZ99EerRZMX9xWM9tVG57mrAbCWt9QZuMFJUFGQ+OIl3A7rxRs0vANnzgq2
+	3cFnA4UgNiVkql7fVXzvM4200smnGJjkzKsCg2uLMCuDU1uWYfVkQIUfnKAEfXqMMho+s4BUB4m
+	KorMtN1Tp5mR2ZwTefLbm3iIMhqraq2gTCyE10e/fmQV2yHJIZ6yMKM95R6yoE3M0JwNxkMHDOz
+	vN42ns+SFWOcN+dXl/kSgsASYFI6ZqwKzg==
+X-Received: by 2002:a17:907:3d8f:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c599c710bcamr27913066b.42.1797660032254;
+        Fri, 18 Dec 2026 22:00:32 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f72dsm19033866b.6.2026.12.18.22.00.27
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f72dsm19033866b.6.2026.12.18.22.00.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 22:00:29 -0800 (PST)
+        Fri, 18 Dec 2026 22:00:31 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -120,9 +120,9 @@ Cc: ath11k@lists.infradead.org,
 	Jouni Malinen <quic_jouni@quicinc.com>,
 	Gaole Zhang <gaole.zhang@oss.qualcomm.com>,
 	Govindaraj Saminathan <quic_gsamin@quicinc.com>
-Subject: [PATCH ath-next v2 14/15] wifi: ath12k: end a reset when the radios it restarted are back
-Date: Sat, 19 Dec 2026 06:59:55 +0100
-Message-ID: <20261219055956.3803827-15-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 15/15] wifi: ath12k: remove a station even when one of its links fails
+Date: Sat, 19 Dec 2026 06:59:56 +0100
+Message-ID: <20261219055956.3803827-16-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219055956.3803827-1-julius@bairaktaris.de>
 References: <20261219055956.3803827-1-julius@bairaktaris.de>
@@ -137,246 +137,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath12k_mac_op_reconfig_complete() ends a reset started by
-ath12k_core_reset() once recovery_count reaches ab->num_radios. But
-ath12k_core_post_reconfigure_recovery() halts only the hw that are
-started, and mac80211 does not call ->reconfig_complete() for a hw
-that is not open: the radios of a hw that is down never report a
-restart, so the reset never ends. That is the case for every reset of a
-device whose radios are each in a hw of their own, without MLO, while
-one of those hw is down, and for any device whose hw are all down.
-is_reset then stays set and ATH12K_FLAG_RESET_FW_READY stays set.
-Every later crash is taken for a crash during that reset's restart and
-counts as a failed recovery, and after ATH12K_RESET_MAX_FAIL_COUNT_FINAL
-of them no reset runs at all until the driver is reloaded.
+mac80211 moves a station down its states whatever the driver returns,
+and frees it once drv_sta_state() for NONE to NOTEXIST has returned;
+a failure only triggers a warning. ath12k_mac_op_sta_state() returns at
+the first link whose ath12k_mac_handle_link_sta_state() fails, so for
+NONE to NOTEXIST it skips the remaining links,
+ath12k_mac_ml_station_remove() and ath12k_dp_peer_delete().
 
-Count the radios of the device in the hw whose mac80211 restart reports
-back, those that ath12k_core_post_reconfigure_recovery() halts or finds
-restarting, and end the reset when that many have completed. When there
-are none, end the reset from the restart work once the firmware is
-back, as for a device that is not registered.
+For an MLO station on a station vdev, ath12k_mac_station_remove()
+returns the error of the vdev stop, for example -ESHUTDOWN while the
+firmware is being recovered, before any peer is removed. The dp_peer
+and its link peers then stay in dp_peers[] with ->sta pointing at the
+station that mac80211 frees. The RX path and the TX completion path
+pass that pointer to ieee80211_rx_napi() and ieee80211_tx_status_ext(),
+and ath12k_mac_dp_peer_cleanup() writes to it through
+ath12k_peer_ml_free() at the next hardware restart. For a non-MLO
+station whose peer delete fails, the dp_peer stays in the peer hash
+with the stale ->sta, and ath12k_dp_peer_create() refuses a later MLO
+station with the same address with -EEXIST.
 
-With several devices in a group, the restart work of each device marked
-its reset before it checked that the group had started, and each one
-that found the group started restarted the hw. A device whose firmware
-crashed again before the group started then took the path for a crash
-during a restart instead of waiting for the reset in progress, and its
-reset cleared the MLO memory and powered up every device of the group
-while a partner was still booting; a restart requested by a partner
-before the device marked its reset left that reset without an end. Mark
-the reset of a device, and request the restart of the hw, only under
-ag->mutex in the restart work of the last device of the group in a reset
-to get its firmware back, once for all of them. A reset that starts
-takes the device out of that under the same mutex, and so does a
-restart work that cannot set up its firmware again for each device of
-the group, whose reset then ends as failed.
+For a change down the list, log a link that fails and go on with the
+other links and the removal of the station, and return 0, as ath11k
+does. The warnings still say what the firmware failed.
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Fixes: 8e6f8bc28603 ("wifi: ath12k: Add MLO station state change handling")
+Fixes: ee16dcf573d5 ("wifi: ath12k: Define ath12k_dp_peer structure & APIs for create & delete")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
-v2: request the restart once per group under ag->mutex (Sashiko).
+v2: new in v2.
 
- drivers/net/wireless/ath/ath12k/core.c | 95 +++++++++++++++++++++-----
- drivers/net/wireless/ath/ath12k/core.h |  4 ++
- drivers/net/wireless/ath/ath12k/mac.c  |  2 +-
- 3 files changed, 83 insertions(+), 18 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index 199ec283bc6c4..bdd95150c1585 100644
---- a/drivers/net/wireless/ath/ath12k/core.c
-+++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -1690,12 +1690,13 @@ static void ath12k_update_11d(struct work_struct *work)
- 	}
- }
- 
--static void ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
-+/* Returns the number of radios of @ab whose mac80211 restart reports back */
-+static int ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
- {
- 	struct ath12k_hw_group *ag = ab->ag;
- 	struct ath12k_hw *ah;
- 	struct ath12k *ar;
--	int i, j;
-+	int i, j, restarting = 0;
- 
- 	for (i = 0; i < ag->num_hw; i++) {
- 		ah = ath12k_ag_to_ah(ag, i);
-@@ -1735,11 +1736,20 @@ static void ath12k_core_post_reconfigure_recovery(struct ath12k_base *ab)
- 			break;
- 		}
- 
-+		if (ah->state == ATH12K_HW_STATE_RESTARTING) {
-+			for_each_ar(ah, ar, j) {
-+				if (ar->ab == ab)
-+					restarting++;
-+			}
-+		}
-+
- 		mutex_unlock(&ah->hw_mutex);
- 		wiphy_unlock(ah->hw->wiphy);
- 	}
- 
- 	complete(&ab->driver_recovery);
-+
-+	return restarting;
- }
- 
- /*
-@@ -1814,12 +1824,55 @@ static void ath12k_core_hw_group_reset_fail(struct ath12k_hw_group *ag)
- 		if (!ab)
- 			continue;
- 
-+		ab->reset_fw_back = false;
- 		spin_lock_bh(&ab->base_lock);
- 		ath12k_core_reset_fail(ab);
- 		spin_unlock_bh(&ab->base_lock);
- 	}
- }
- 
-+/*
-+ * Whether each device of @ag in a reset has its firmware back, and none
-+ * waits to have its hw restarted.
-+ */
-+static bool ath12k_core_hw_group_reset_fw_back(struct ath12k_hw_group *ag)
-+{
-+	struct ath12k_base *ab;
-+	int i;
-+
-+	lockdep_assert_held(&ag->mutex);
-+
-+	for (i = 0; i < ag->num_devices; i++) {
-+		ab = ag->ab[i];
-+		if (ab && READ_ONCE(ab->is_reset) && !ab->reset_fw_back)
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
-+/* Marks the reset of @ab, if its firmware is back, before the hw restart */
-+static void ath12k_core_reset_restart_hw(struct ath12k_base *ab)
-+{
-+	lockdep_assert_held(&ab->ag->mutex);
-+
-+	if (!ab->reset_fw_back)
-+		return;
-+
-+	ab->reset_fw_back = false;
-+
-+	/* No radio reports back to end a reset that restarted none */
-+	spin_lock_bh(&ab->base_lock);
-+	if (!test_bit(ATH12K_FLAG_REGISTERED, &ab->dev_flags) ||
-+	    !ab->reset_radios) {
-+		ath12k_core_reset_done(ab, true);
-+	} else {
-+		/* the reset ends once mac80211 restarted the radios */
-+		set_bit(ATH12K_FLAG_RESET_FW_READY, &ab->dev_flags);
-+	}
-+	spin_unlock_bh(&ab->base_lock);
-+}
-+
- static void ath12k_core_restart(struct work_struct *work)
- {
- 	struct ath12k_base *ab = container_of(work, struct ath12k_base, restart_work);
-@@ -1837,22 +1890,24 @@ static void ath12k_core_restart(struct work_struct *work)
- 	}
- 
- 	if (ab->is_reset) {
--		spin_lock_bh(&ab->base_lock);
--		if (!test_bit(ATH12K_FLAG_REGISTERED, &ab->dev_flags)) {
--			ath12k_core_reset_done(ab, true);
--		} else {
--			/* the reset ends once mac80211 restarted the radios */
--			set_bit(ATH12K_FLAG_RESET_FW_READY, &ab->dev_flags);
--		}
--		spin_unlock_bh(&ab->base_lock);
--
- 		mutex_lock(&ag->mutex);
- 
--		if (!ath12k_core_hw_group_start_ready(ag)) {
-+		ab->reset_fw_back = true;
-+		if (!ath12k_core_hw_group_start_ready(ag) ||
-+		    !ath12k_core_hw_group_reset_fw_back(ag)) {
- 			mutex_unlock(&ag->mutex);
- 			goto exit_restart;
- 		}
- 
-+		/*
-+		 * The last device of the group to come back restarts the hw
-+		 * of all, once, and marks the reset of each before that.
-+		 */
-+		for (i = 0; i < ag->num_devices; i++) {
-+			if (ag->ab[i])
-+				ath12k_core_reset_restart_hw(ag->ab[i]);
-+		}
-+
- 		for (i = 0; i < ag->num_hw; i++) {
- 			ah = ath12k_ag_to_ah(ag, i);
- 
-@@ -1962,6 +2017,13 @@ static void ath12k_core_reset(struct work_struct *work)
- 	 */
- 	flush_work(&ab->restart_work);
- 
-+	ath12k_dbg(ab, ATH12K_DBG_BOOT, "reset starting\n");
-+
-+	/*
-+	 * Under ag->mutex: the restart work of another device of the group
-+	 * may mark the reset of this one, or restart the hw.
-+	 */
-+	mutex_lock(&ag->mutex);
- 	/*
- 	 * A previous reset that has not ended by now failed. It is ended here,
- 	 * which counts the failure and drops its reset_count.
-@@ -1969,17 +2031,16 @@ static void ath12k_core_reset(struct work_struct *work)
- 	spin_lock_bh(&ab->base_lock);
- 	ath12k_core_reset_fail(ab);
- 	spin_unlock_bh(&ab->base_lock);
-+	ab->reset_fw_back = false;
-+	ab->is_reset = true;
-+	mutex_unlock(&ag->mutex);
- 
- 	ath12k_core_wait_restart_started(ag);
- 
--	ath12k_dbg(ab, ATH12K_DBG_BOOT, "reset starting\n");
--
--	ab->is_reset = true;
--
- 	ath12k_coredump_collect(ab);
- 	ath12k_core_pre_reconfigure_recovery(ab);
- 
--	ath12k_core_post_reconfigure_recovery(ab);
-+	ab->reset_radios = ath12k_core_post_reconfigure_recovery(ab);
- 	/*
- 	 * Only now: post_reconfigure_recovery() took the wiphy lock of each
- 	 * hw, so a hw still finishing the restart of a replaced reset has
-diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index 47148a954e9bd..23840e4fbe9a5 100644
---- a/drivers/net/wireless/ath/ath12k/core.h
-+++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -1097,6 +1097,10 @@ struct ath12k_base {
- 	struct work_struct reset_work;
- 	atomic_t reset_count;
- 	atomic_t recovery_count;
-+	/* radios of this device restarted by the current ath12k_core_reset() */
-+	int reset_radios;
-+	/* firmware back from a reset, hw not restarted yet; under ag->mutex */
-+	bool reset_fw_back;
- 	bool is_reset;
- 	struct completion reset_complete;
- 	/* continuous recovery fail count */
 diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 0f211128da8a0..ea8c939bdfe15 100644
+index ea8c939bdfe15..129b07537e7a6 100644
 --- a/drivers/net/wireless/ath/ath12k/mac.c
 +++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -13833,7 +13833,7 @@ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
- 			/* When there are multiple radios in an SOC,
- 			 * the recovery has to be done for each radio
- 			 */
--			if (recovery_count == ab->num_radios)
-+			if (recovery_count == ab->reset_radios)
- 				ath12k_core_reset_end(ab);
- 		}
+@@ -8100,6 +8100,15 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 			ath12k_hw_warn(ah, "unable to move link sta %d of sta %pM from state %d to %d",
+ 				       link_id, arsta->addr, old_state, new_state);
  
++			/*
++			 * mac80211 moves the station down whatever is
++			 * returned, and frees it after NONE -> NOTEXIST.
++			 * Go on with the other links and the removal of
++			 * the station below; the warning says what failed.
++			 */
++			if (new_state < old_state)
++				continue;
++
+ 			if (old_state == IEEE80211_STA_NOTEXIST &&
+ 			    new_state == IEEE80211_STA_NONE)
+ 				goto free_unassign_link;
 -- 
 2.53.0
 
