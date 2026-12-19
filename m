@@ -1,61 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682168;
-	b=skc97bFA7Fum0m4GpalL2Pf88WBD7THbzFjr2RSpTqWhSIDAvFD61t0TCNLgtQTkzD+x
-	 8nk48uzoHUwqjGjYa2NPo0nAbxyKiFWLeWGq5jxnBPqW8DQ19dUKiva0tVQt3I3yz52Lp
-	 K2++afEMP5BWOQ0IMS1pB8KgZ/8DN7y+aarzc9iGFpEhURiWupJgHs8rHbrc7TTA+s8Kc
-	 OT1xCcw1nuEbkf1cH5YHUSBwhyHgp+Ron2KolVMkEZ8TAOh02vCNr70LjenLxW2Wkr112
-	 mpD5boQXiT+rEfv/ut0f1agqQ59ye7oYuFOE1X9gKQ2K70AUxBIUQwVXazp2A/AMGYQ==
+	t=1797682658;
+	b=EfKXMcERCxNJYsOHKTQ2fWJmTOqLIyXuKwBrAvkxm1wInDPwNsNdJ2k/RjFttWXHjng5
+	 BEjKugzD2R5WCMQl90S5c+G7MZ+AL+ABaDP2IjOZAs00uHPyXf2ql8tz7CrIre/9SM3a6
+	 xlLoQtkSb7uQmfcdig3dtLFeudpfF13rls//KUw5nWk+2qyv9Yk7xQ13ANs9z376lSp+y
+	 TtaeeN/IMwOpM/4ze3d8YRHDiis/+VgkmW2CrkcqEdKlcumU8SgUfNnpHF61//pEREWuo
+	 XGdB9wmvk1W+HeKtc37z69CxhaHMhNzrgCbd1EanCpn1jhz/iguLz6EtYUxx6zBMW3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682168;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qcYVLNvmNmzpU7lArnFczuT8j8h1pVRzRUbSSFCUC1w=;
-	b=xveW3po3UspT/ENJEHJTwCdZwfu9tnJhcfRqZTK907LfUWE6TJOhVD8Kjid03BGlsjiL
-	 Nx3da87g137utRLk5Ig7wRKqgE4nwVcoIRvqMBEgxzqAFSmEQNAW9zFMoEz/HKXAGzlgC
-	 4HLN3mH0/2WdoVAlKBTYiNzrxWyH4ShWJi04ONHPWkiV6aG8z02TNGLluRMdK6tXv+gog
-	 oLV5TDaxWCsrYj1R24vOZkBPbN1HVudoL/2Of/3hO0aP355q6ZA/wf+jdqMRfgyer0Nte
-	 VBsvS21KVUMlH20jQtA72zAInrPdkrMZThDGZF7Ptv+9u4/0AHOwHQcdh/RIfFgvXYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682658;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=bgAMEUzGtvL0qoOEiCyzYXo1ZyEuGx9l0QMsjrwwT5s=;
+	b=YND9B+BfhzXAEIxbUuhGqUMgHhPu5fy2RafHbMDMlk5nAjCtOey3nMsdWJ4f38H9xvct
+	 m6h9kHoQoYzM6uU1hwA8VhQqJAZmHsfLokqXVpBjoG/eK13nNEL5wto2VOLAggy3VfnfT
+	 QQU6zMf8uWLx4TgAZERWonwVAE1ZG2+rlzWADJyMpqk35IP4exDZ+Ox4r2U28OibQknsL
+	 ubMFldi4EufcBTUUT5usxl1FQQeDT7e5XSB2/5M6ok8gZyE5NtXjCQhfpIwBKaFdMI3D/
+	 YaLbg46s8c9Soe6SBENvy35ighKKL1f+lxWbZU+TFGbZwgG+5KqvsQkihqULLGFws9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJw9aaEk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FAF4606A32F;
-	Sat, 19 Dec 2026 12:09:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJw9aaEk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9033C1F000D9;
-	Sat, 19 Dec 2026 12:09:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797682168;
-	bh=qcYVLNvmNmzpU7lArnFczuT8j8h1pVRzRUbSSFCUC1w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YJw9aaEkEExF94WeLISHIZmaF7NPNcqVoBvPv/9Ec0HDknJZoOlpkz8GqNrphuGhe
-	 l8FA12bSe91wuLXm1AKOepFcJKX0qa+BRIfTZeA6aEMP6Onr0ndqV7/wz8fuUVR7PZ
-	 n1pkbOSmfaK7MYUG4+Ysb9D0T0m8IvnA2Bdd4dhqu8dItXF++6dOFkSBLg5u4U7oGM
-	 AfMRkmMuwL0Gmcw/HTTZx007/5Mg9+vokBtFSGj7vHZ+osNJZg/PASV6lgZE1sfuro
-	 /ZWqppZ28AwwnC5Bouw9eF1jMdTZrJrM0lpU7VOuXxuLgSxptBvCTV4W/ydIuTwGDL
-	 sb4yzIO0xUacw==
-Date: Sat, 19 Dec 2026 13:09:25 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Deren Wu <deren.wu@mediatek.com>,
-	Wang Zhao <wang.zhao@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 3/4] wifi: mt76: mt7615: keep the rate and stats works
- off a suspended chip
-Message-ID: <ayZz9bgASf9vcxqi@lore-desk>
-References: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com>
- <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-3-096e614051a9@gmail.com>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=168.138.187.110
+Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A36B0606A32F;
+	Sat, 19 Dec 2026 12:17:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A36B0606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=bgAMEUzGtv
+	L0qoOEiCyzYXo1ZyEuGx9l0QMsjrwwT5s=; b=ddprC4FUz9E5UPNawtQmjpIa3v
+	Dq9OJ0m+sIyvF0WEpM5ubLkXnys6eSaVh2b/FsEfUi+aRA9Qk6aIX9tiavqzmN0M
+	cEevDNhBYe/DHIl6J2EkkkghkCgLM1aJBTUCRP6i57xZ1nrL1VxJjxPPLP0OlohP
+	Hyt64PBTbIgU7URAE=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2X@zOdSZrSpsFAA--.20879S2;
+	Sat, 19 Dec 2026 20:17:18 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org
+Cc: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
+	Jeff Johnson <jjohnson@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] wifi: wil6210: avoid cfg80211_chandef_create() for 60 GHz
+Date: Sat, 19 Dec 2026 20:17:18 +0800
+Message-Id: <20261219121718.307644-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,133 +57,68 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pEJc3H0NL1q2syYd"
-Content-Disposition: inline
-In-Reply-To: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-3-096e614051a9@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkC2X@zOdSZrSpsFAA--.20879S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7KrWkCF48ZrW3ZrykuFyxGrg_yoW8CFWDpr
+	W8AFWqk3WUtwn8Ja15G397GFW5Ja1DG3s3Cr1vy34F93WDCw1Syr15W3W5Cr45JFZFya40
+	qFsYyr45JasY9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
+	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0IeH3UUUUU==
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUMBWslR4FJoQADsu
 
---pEJc3H0NL1q2syYd
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Commit 92d77e06e73c ("wifi: cfg80211: restrict cfg80211_chandef_create()
+to only HT-based bands") added a WARN_ON() in cfg80211_chandef_create()
+for NL80211_BAND_60GHZ and NL80211_BAND_S1GHZ channels to catch remaining
+non-HT-band callers.
 
-> The firmware doesn't answer MCU commands during a WoWLAN suspend, but the
-> rate work and the SDIO stat worker can still send some. Each waits 20 s
-> with the driver mutex held, which blocks the resume. Skip both while
-> suspended, and clear the flag if the suspend or the resume fails, so that
-> they don't stay off.
->=20
-> Fixes: a66cbdd6573d ("mt76: mt7615: introduce mt7663s support")
-> Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
-> ---
->  drivers/net/wireless/mediatek/mt76/mt7615/main.c    |  4 ++++
->  .../net/wireless/mediatek/mt76/mt7615/usb_sdio.c    | 21 +++++++++++++++=
-++----
->  2 files changed, 21 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/main.c b/drivers/n=
-et/wireless/mediatek/mt76/mt7615/main.c
-> index f526e86021b2..f6b92022937c 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7615/main.c
-> @@ -1288,6 +1288,9 @@ static int mt7615_suspend(struct ieee80211_hw *hw,
->  	if (!mt7615_dev_running(dev))
->  		err =3D mt76_connac_mcu_set_hif_suspend(&dev->mt76, true, true);
-> =20
-> +	if (err < 0)
-> +		clear_bit(MT76_STATE_SUSPEND, &phy->mt76->state);
+wil_cfg80211_init() still calls cfg80211_chandef_create() with a 60 GHz
+channel to initialize wil->monitor_chandef, triggering a WARN_ON() in
+net/wireless/chan.c on every probe.
 
-this can occur just if (!mt7615_dev_running()), right? Please add it in that
-block
+Initialize wil->monitor_chandef directly with NL80211_CHAN_WIDTH_20_NOHT
+and ch->center_freq, matching the mac80211 default chandef helper in
+commit a6d4291eae04 ("wifi: mac80211: don't use cfg80211_chandef_create()
+for default chandef").
 
-> +
->  	mt7615_mutex_release(dev);
-> =20
->  	return err;
-> @@ -1319,6 +1322,7 @@ static int mt7615_resume(struct ieee80211_hw *hw)
-> =20
->  		err =3D mt76_connac_mcu_set_hif_suspend(&dev->mt76, false, true);
->  		if (err < 0) {
-> +			clear_bit(MT76_STATE_SUSPEND, &phy->mt76->state);
->  			mt7615_mutex_release(dev);
->  			return err;
->  		}
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c b/drive=
-rs/net/wireless/mediatek/mt76/mt7615/usb_sdio.c
-> index 9525d8062b44..2a838eb30dcb 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7615/usb_sdio.c
-> @@ -128,6 +128,11 @@ static int mt7663_usb_sdio_set_rates(struct mt7615_d=
-ev *dev,
->  	return 0;
->  }
-> =20
-> +static bool mt7663_usb_sdio_suspended(struct mt7615_dev *dev)
-> +{
-> +	return test_bit(MT76_STATE_SUSPEND, &dev->mphy.state);
-> +}
-> +
->  static void mt7663_usb_sdio_rate_work(struct work_struct *work)
->  {
->  	struct mt7615_wtbl_rate_desc *wrd, *wrd_next;
-> @@ -145,9 +150,13 @@ static void mt7663_usb_sdio_rate_work(struct work_st=
-ruct *work)
->  	list_for_each_entry_safe(wrd, wrd_next, &wrd_list, node) {
->  		list_del(&wrd->node);
-> =20
-> -		mt7615_mutex_acquire(dev);
-> -		mt7663_usb_sdio_set_rates(dev, wrd);
-> -		mt7615_mutex_release(dev);
-> +		/* MT76_STATE_SUSPEND changes under the mutex: check it again. */
-> +		if (!mt7663_usb_sdio_suspended(dev)) {
+Found while testing with syzkaller in QEMU. Compile-tested on x86-64
+with W=1 (no physical hardware).
 
-I guess it is enough to check it inside mt7615_mutex_acquire() critical sec=
-tion
-since MT76_STATE_SUSPEND is set holding the mutex.
+Fixes: 92d77e06e73c ("wifi: cfg80211: restrict cfg80211_chandef_create() to only HT-based bands")
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/net/wireless/ath/wil6210/cfg80211.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-> +			mt7615_mutex_acquire(dev);
-> +			if (!mt7663_usb_sdio_suspended(dev))
-> +				mt7663_usb_sdio_set_rates(dev, wrd);
-> +			mt7615_mutex_release(dev);
-> +		}
-> =20
->  		kfree(wrd);
->  	}
-> @@ -157,8 +166,12 @@ bool mt7663_usb_sdio_tx_status_data(struct mt76_dev =
-*mdev, u8 *update)
->  {
->  	struct mt7615_dev *dev =3D container_of(mdev, struct mt7615_dev, mt76);
-> =20
-> +	if (mt7663_usb_sdio_suspended(dev))
-> +		return false;
+diff --git a/drivers/net/wireless/ath/wil6210/cfg80211.c b/drivers/net/wireless/ath/wil6210/cfg80211.c
+index 9ac33d827..76c9fb000 100644
+--- a/drivers/net/wireless/ath/wil6210/cfg80211.c
++++ b/drivers/net/wireless/ath/wil6210/cfg80211.c
+@@ -2812,7 +2812,11 @@ struct wil6210_priv *wil_cfg80211_init(struct device *dev)
+ 
+ 	/* default monitor channel */
+ 	ch = wiphy->bands[NL80211_BAND_60GHZ]->channels;
+-	cfg80211_chandef_create(&wil->monitor_chandef, ch, NL80211_CHAN_NO_HT);
++	wil->monitor_chandef = (struct cfg80211_chan_def) {
++		.chan = ch,
++		.width = NL80211_CHAN_WIDTH_20_NOHT,
++		.center_freq1 = ch->center_freq,
++	};
+ 
+ 	return wil;
+ }
+-- 
+2.34.1
 
-same here.
-
-Regards,
-Lorenzo
-
-> +
->  	mt7615_mutex_acquire(dev);
-> -	mt7615_mac_sta_poll(dev);
-> +	if (!mt7663_usb_sdio_suspended(dev))
-> +		mt7615_mac_sta_poll(dev);
->  	mt7615_mutex_release(dev);
-> =20
->  	return false;
->=20
-> --=20
-> 2.56.1
->=20
-
---pEJc3H0NL1q2syYd
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayZz9QAKCRA6cBh0uS2t
-rBLaAQCaC1SnAzDXdIkjGf8HNB2QW836qL3wwLz2E6YEeH9VKgEA9BuNqsMhEgoD
-PS65DOwsrYZNM0EP6uQFsIctpMLo6ww=
-=k0q5
------END PGP SIGNATURE-----
-
---pEJc3H0NL1q2syYd--
