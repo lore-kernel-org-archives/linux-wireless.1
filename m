@@ -1,89 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687748;
-	b=YvlO4X+T/ciylYGZG2Y6G6/G86kmAaKpbtVITXpoq49s/UR7SFEjFaQhmU5zSsP2XNxj
-	 tbJatNW+wf2fLl0O2ZYts6Cn+ksS3gjSdXmlHJ+g4WOrGKo4UWwXstAfE12C/iLR4NJVT
-	 lFIOq01LxewWdiyLNp/9qwPeHm8ySQgxkJBLrH4l2DQAXTyMvHErN1oh08enBLYmDJHDe
-	 7BQG0KIpisQhhYglNM1AUWX5968zyaEBrUhYKI3d0XtmgSGyzFNDpBQItvzu5F6cSBtOu
-	 9Mi3KaIHwty2LQC4atHwu6kFGbjOOns3VHF3ChgAoGfhLwz17B+PL9S5IzKnI/Ow89A==
+	t=1797689218;
+	b=4N3CpeNn28cg4GDquQTYAVkf15RfrrLsuCw6MImj1Ggg2Al9CqN74u9wpyQRidv2/QLL
+	 eWLNTkGwJ6cXXg+HSHraLOX7DPTKTkalQfK30c8PFvmb6TvYalrYfLkqzQGfSiKd1/3mZ
+	 mA7qdTcMVusd6gDk/1e/5mdPOUER9tuDM1V+0xePKqvHMQqP/mFiesHL4QSQfRq4Bej2F
+	 GZFmehM7O0DxBkOVVPb9GmBAjtqsQIEjsn7KEeJ/dc6NDE87knoV67lNy1oUzcFS7d1Mu
+	 oOeflT397IZZqbGtviK9VE8Un0JSI4e5rzPoF4/D5mnb0vQNnFeervmU75ttWzzuxig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687748;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:To:Cc:Reply-To:Message-ID;
-	bh=8iGyzAdUXUh6nj6al2jbDx0LU9a0BLXHMjD+bRA1E4g=;
-	b=qXyun2qcl4O1FIaVGekxIjsnO3s78YxGeSrHdxg8JsRD6wWpz8hqfOWb6t1QwNeIWmCy
-	 e8lhs0psq3D0ga2j+BDJX4M0ViupisWFkwFPzEYnEScIjORHI1hlPNu8FLslsveUL+FNJ
-	 iKSorszs4draOklSVjoCH4E0m0gzgz8pHw4IMTMLtLaK2zhEQD0kglPYteNjDiYT7BbZO
-	 dHI7+81e+BHwpyLMzt4PtWORBtH8OYZttEAsLbZxrxvVk4z7SCVgEhDOctqy5YFkJ8Wms
-	 2NY6rCtlZiq50mzDTzN47/4MQx1Tn0eOV05GWLV0hxrcgsDYrdtbJy6urjTat+onZWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689218;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Message-ID:Subject:To:Cc:
+	 Date:MIME-Version:Content-Type:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=a3hj1LvFlCyIqeDHTQi+WDlePQZmN2R44DCRDlD0R8M=;
+	b=g4dMavPMC9oL7DISn1VL0+qPX2Vjk/kDhiJaxy6SfrsPdCByKpPAHjcOsqrjtypAvVoB
+	 zoKmji2tJNJo9MY2aljUKdjm0Pz4xfSEmNrRuz5z9ma3iGO8Eu9z0gaNeNOIGG+MeRiqN
+	 OO9UFIxXN+uZrl0PnFWBqh34fRzvbegI2B6WKGVj1cXzv1w3Mu9FHoY44RnoWjgiSwLxR
+	 KN+F3yv/d0f8vwE1phSp9EwlXpKw+5ZWfWfDG8l0TTEkOqcs3GHTb4mFD5bBynrxlNW0u
+	 9Etc2W0AXCuH3pd6ZS7Hp8KU35Reji3Jv8YKp9zJ0sxkUVBIpzd6s3rfm762HsUTvnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=konph4Nv;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=tOoJB3Ly;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F87C606A338
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 13:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F87C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCAB606A332
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 14:06:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCAB606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=konph4Nv
-Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b53479b094so101434a91.0
-        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 05:42:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687747; x=1798292547; darn=vger.kernel.org;
-        h=message-id:reply-to:cc:to:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8iGyzAdUXUh6nj6al2jbDx0LU9a0BLXHMjD+bRA1E4g=;
-        b=konph4Nv0Eoye8rdXy1YvGJyft1ZThMKLl11rHfgcGucuS2n/+h4V01CbexDzTMhdF
-         kNNNPTQZ+rSs2bLvBD+nfoUarFG4O10gEBeIKV/GOobNuncDHHjubdP6cFmLfKrIBqM+
-         CHhsc4aLFkeHPRmh5xHx1Q0ARYAmVNx/QaYeJl4iQWrBy/l/PQYIteYTnbbDfpeOxV/9
-         EhZ4TA0xnXBPCvSml5EfAkFhv6zU7VqcP78s2qb5Kyf98GJt/KHOvds1++B1lhYZy9YG
-         No3qOqCoH3tFZH6kv3DiLaGmQGGkSw8L3elwoQyO4Bh3teeQMw9TSbDmuVNO1oqJKTki
-         grQA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687747; x=1798292547;
-        h=message-id:reply-to:cc:to:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8iGyzAdUXUh6nj6al2jbDx0LU9a0BLXHMjD+bRA1E4g=;
-        b=l2uZKyYY6DmD9V8mIi0Grc7fXJDECUAIDLP+U5coJC3zSTOWw5NhyinIY+0kQMFxJd
-         L8yifGWmUOsDXkviX3oAM8mqswoQTbPYp07HAKJLOvJ+3/zH1Zwg8uS7IDJ02BVFlLPM
-         tbhxCior9F55JuSME7etUGm9RXRSnAVb58KC85o0WA9yrLNGlOjHyE/OVGvwCLxwxAd2
-         DD0YC81tkpAbDk457b92Ih0y6ZtIuqAZPx/0IiXLQcSGCBdhZU4SqBsktMlQozBR01Op
-         TBxnYUhnUmqO4ATYCJvtp41b6UqWJfC4fNEvnS7CXOCoBMYmP6UUB/uaPIMA4+/jK85k
-         ewgQ==
-X-Forwarded-Encrypted: i=1; AL+hErECjyKawbcITZxmvegORgtjwHUGolWogozRZyF3HcdY1Dwg2fxAJM9tBWiH2mUr98aosYMtAyp5ndZwJr+eGA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEI2TAiuebKRNJnnzrx9nc702KtLilwatov83Pmw+QZv3/8LD1
-	4866KYTXfp3O9F+2fejeA1NUSJ3U3QLEmGHe/Bu27Rp05UqF3SWSe6lAZoaTJDq9DXAoPg==
-X-Gm-Gg: AZFdTZdp2t533fBfVSqHaoG2gGBGNlvHEw5/KoLB+4pfAWYgjNg7QWG3H1Ucse85z4F
-	wW1Yj5jKKerC5N0as0827Kw0lAYhB9vUQHMwGXZ49BsRATsm3gfU5ycn4dhGVH3xpqVLCVDfM2n
-	fLfkPg+LTao4+Us2fzZf52MloBsRX4rxofOZe8XVrInhnj0GflInLpaROBGykY5l5hMcFWXutwK
-	mn7afDDaq3ATtt7oqacNtr0qC6jmN5IFiT4R2QXZIvVXYv9Y6T9d3Gl8btgCIC0bDqkBuO0k/QI
-	G1k/DYDCEo5/A+NZyoeevYHvH+KZBkWbPVBKNDMfqUPIF8jenIF/MY4Ud5iJHc0enuNqjhnoF49
-	9FowF2rzp0bD3wXNgXq8rxk6VwCigIg+kqepuvpUYpVPl2C8kV28zLSRGUcv5RTQLlL6HOcxjTn
-	AXxeKEHOhfTFk/u2MptXWmR2VAgBv1dBHmTbG9QSf9b1s9BxYHwuD/3o5Dc4944KqsTB4kCYN7s
-	FMtS8CMQw2EjvANHeXGEAfk56J3Myj1LLGMXDK1z0r06TsJ8m8RmiRFdl/MrTGs+o8zRDlNQC7I
-	CSyLvM3JtLwhrd6kh7uppIYTsOXoWiBK
-X-Received: by 2002:a17:90b:56c3:b0:3b0:9409:6969 with SMTP id 98e67ed59e1d1-3b9b4057f30mr1005704a91.19.1797687746746;
-        Sat, 19 Dec 2026 05:42:26 -0800 (PST)
-Received: from [10.31.1.2] ([2408:824e:4509:a8f0::34e])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afba3asm4135326a91.6.2026.12.19.05.42.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:42:26 -0800 (PST)
-From: Alex Ray <rayalexs@gmail.com>
-Date: Sat, 19 Dec 2026 21:39:28 +0800
-Subject: [PATCH] wifi: ath12k: dp: allocate the tx_status ring shadow with
- kvzalloc
-To: jjohnson@kernel.org
-Cc: ath12k@lists.infradead.org, linux-wireless@vger.kernel.org
-Reply-To: Alex Ray <knightac@live.com>
-Message-ID: <d85fce45-5d62-412b-b924-3c34e6e6df6e@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=tOoJB3Ly
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4js5tK2wXdzKqS8;
+	Sat, 19 Dec 2026 15:06:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797689209;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=a3hj1LvFlCyIqeDHTQi+WDlePQZmN2R44DCRDlD0R8M=;
+	b=tOoJB3Ly9aFy7HCRSoRCmQX3jp/G5V1XpPFGpSNZQ2t4jjfgiBV3GD3d7wbhsHNQFfKr1b
+	MZf7vdGXbnG2PKMUwE0GUP5sg68m9oFlNIHHafyG79Z/5HfNVx5HSfflcS1xBUxlLLWU94
+	h5oVGt2SzZRsmcNwTEQ6tUSITwSbBGBe3DdjAlUk40vbBCyEf+ZAaMvorTRfuScsAAb/KD
+	kCmGzypOU2nTkIkSiIgopKoFr3g8GlsRJjg2iIUm+Ewv2yGlQL0kIg1+zOWEelP3RUbsLc
+	CAEWzCDJPS8zOVnQ7oF974aK+XtNGF9ipxnOogc+Xkq0E5HYm8awwM7Bw5rN+Q==
+From: "Occam" <occam@mailbox.org>
+Message-ID: <e169fd87-261c-4474-94fb-b1147195f5c7@mailbox.org>
+Subject: =?us-ascii?Q?Re:_[PATCH_wireless-next_v3]_wifi:_brcmfmac:_pcie:?=
+	=?us-ascii?Q?_restore_FEM_control_pin_mode_on_Apple_BCM43602?=
+To: <dolph-in@yandex.ru>
+Cc: <arend.vanspriel@broadcom.com>, <linux-wireless@vger.kernel.org>, 
+	<brcm80211@lists.linux.dev>, <brcm80211-dev-list.pdl@broadcom.com>, 
+	<angellindo@gmail.com>
+Date: Sat, 19 Dec 2026 14:04:26 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,57 +65,55 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="61e2f2de-4c20-43bb-8ff6-9f73ea2845cf"
+X-MBO-RS-META: r3aaiegbbt4eocka5eia1xigjwzjxg5g
+X-MBO-RS-ID: a52dd2c1bad0954a4e2
 
-ath12k_dp_setup() allocates one tx_status shadow array per TX ring
-with kmalloc(). On WCN7850 the request is about 1 MB, i.e. an order-8
-contiguous allocation. After a suspend/resume cycle under memory
-fragmentation the allocation fails with -ENOMEM, DP init aborts and
-the radio never comes back:
+--61e2f2de-4c20-43bb-8ff6-9f73ea2845cf
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-  ath12k_pci 0000:03:00.0: failed to init DP: -12
+Hi Sergey,
 
-The array is plain CPU-side storage with no DMA mapping, so allocate
-it with kvzalloc() and free it with kvfree(), letting the allocation
-fall back to vmalloc when memory is fragmented.
+Thanks for the FEM fix. I backported the upstream change unchanged
+(dab5da625c6c) to Fedora 45's 7.3.9-300.fc45.x86_64 on a
+MacBookPro14,3 with BCM43602/2, PCI 14e4:43ba, Apple 106b:0173.
 
-Tested on WCN7850 (Lenovo TB710FU, SM8650): five suspend/resume
-cycles with about 3 GB of user memory in use, no more DP init
-failures.
+In 11 evaluable battery-powered Deep S3 cycles, the machine
+reassociated to the same 5 GHz AP at 5580 MHz and reached its IPv4
+gateway 4.90=E2=80=9311.81 s after the kernel's suspend-exit marker
+(median 6.36 s). One additional cycle had no timely monitor
+sample. In the one comparable historical unpatched run, the
+machine fell back to 2.4 GHz, reached the gateway after about
+205 s and did not return to that 5 GHz AP/channel within 10 min.
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alex Ray <rayalexs@gmail.com>
----
+There is a separate awake-mode transport issue. The longer
+pre-patch archive yielded 40 sustained multi-target IPv4 stalls
+with association retained in 199.59 monitored hours with the
+complete probe set (0.200/h). The short post-patch window had
+three in 9.67 comparable hours (0.310/h), lasting at least
+193, 206 and 331 s, corroborated by unanswered gateway probes
+in the client capture. Before the patch, the disruptive cases
+I noticed needed a module reload. After the patch I did not
+notice these incidents. Two recovered without a logged
+intervention and one ended with a NetworkManager activation
+request, with no module reload logged for any of the three.
+The awake issue remains unresolved. The short and unmatched
+observation windows do not establish an effect of the FEM fix
+on either the rate of stalls or how they clear.
 
-Note: this patch was developed with the assistance of an AI coding
-agent (root-cause analysis and patch preparation) under my direction.
-I reviewed the code, cross-built it and verified the fix on my own
-Lenovo TB710FU (SM8650) hardware as described above.
- drivers/net/wireless/ath/ath12k/dp.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks again for the patch.
 
-diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
-index 83f9edfab..523e45cfd 100644
---- a/drivers/net/wireless/ath/ath12k/dp.c
-+++ b/drivers/net/wireless/ath/ath12k/dp.c
-@@ -1138,7 +1138,7 @@ static void ath12k_dp_cleanup(struct ath12k_base *ab)
- 	ath12k_dp_rx_reo_cmd_list_cleanup(ab);
- 
- 	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
--		kfree(dp->tx_ring[i].tx_status);
-+		kvfree(dp->tx_ring[i].tx_status);
- 		dp->tx_ring[i].tx_status = NULL;
- 	}
- 
-@@ -1561,7 +1561,7 @@ static int ath12k_dp_setup(struct ath12k_base *ab)
- 		dp->tx_ring[i].tx_status_head = 0;
- 		dp->tx_ring[i].tx_status_tail =
- 			ath12k_dp_tx_comp_ring_size(dp_params) - 1;
--		dp->tx_ring[i].tx_status = kmalloc(size, GFP_KERNEL);
-+		dp->tx_ring[i].tx_status = kvzalloc(size, GFP_KERNEL);  /* TB710FU: order-8 ENOMEM on resume reinit */
- 		if (!dp->tx_ring[i].tx_status) {
- 			ret = -ENOMEM;
- 			/* FIXME: The allocated tx status is not freed
--- 
-2.56.1
+--61e2f2de-4c20-43bb-8ff6-9f73ea2845cf
+Content-Type: application/pgp-signature
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQS7Iq0kiPIWsgkyLJJeVVR0Hme20gUCayaO6wAKCRBeVVR0Hme2
+0jnaAQDl6tRfEKQGdKcJAKIYa1eP55vC9X1S98LAS2aM0/G+wwD/R9xrTo8KWMTb
+5wO/r8Z1axroaSpPGGmxa3RIksbu1AU=
+=g1et
+-----END PGP SIGNATURE-----
+
+--61e2f2de-4c20-43bb-8ff6-9f73ea2845cf--
