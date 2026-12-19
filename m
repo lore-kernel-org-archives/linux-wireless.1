@@ -1,103 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682925;
-	b=lFxNJIOARJHnR5aKxSyZNPxrfPP5/prWmomfyuRseOwOomrBYD7pTeFWYGRTL16tNfBt
-	 NeH9FU62yDUsxXfqynrjKybOZxcbrWWTn195+pFBNkdgAjifaQz34MpBHLZO46ixolcaS
-	 a/tRo26VDOwf4cBMpnbady9UOF+PzpU336syre0eJ384yO9ASS4AhOXFbJ9M+PIAeZE1Y
-	 1W1tFyFh7FqXz19zWKW53oRpMk6GpwkO+LIook9pml0vBxYjvQkPH55Wslv0qeA7fFCnW
-	 FBcOpXGuyseA1pq0xueWNG3PumkUxetWaRlHIa0bCLp84s/ULl5bwOC2aohDVI1XQFA==
+	t=1797685066;
+	b=H0NtQzK28r41AsBuwVJQVMjAcAtri8Bo5Xz1ACwhSWQN5v2oHiTeY6FqxBVjaCHTIuuA
+	 psoCqi5EZ5+pdjZp8b6CnlVuHJaklUzciYtwAH3VoA9zj+a360qy15bSuRuyT5IgCmpj2
+	 vax6p1vPwLWfnZ9CEfd33BTgjHGJr8WDGUk7aPRW+NAsEwCb6SkRK0Kh6orPURpcWb1lZ
+	 NJCL/RCpS1fbc2Q+6UJbkulH8QuzYgSNjvxnL2UW43mEaSN2z+R/htZAarSM3XF0AJepb
+	 +9LL8VcRVe9f/KfDHcQOgacsB0xUFE6dgnKOVx05k2i6SQKXFelordZziFFswu4s/eA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682925;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797685066;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=7Y9FPinDjR42O3pcCcknLFXeUhW65Cf40O4AB3zYjOc=;
-	b=h4h7yMEI2NxvVZMP/x3JWOgVpnDtytwBIZ1Waw9ekSCW52ZvLo2EYCJ4w2rWCzQBVv7T
-	 wbdVH0ppR7gCH6fvBlzzK50t1C2s+UTiAORM+scv6IYDd/KWSwW6xcnBys2z2rxUrUmia
-	 boGD0OjY90haSWeOvrAIGh1HgQ/BILhgVIB2r2sVLm/KIrY1YD7uCuOibV2y5extn/4nv
-	 i4md3E2BVxECMDB5yWXNZS+xzA0t7wmfg9UtOAR8VeCBeF3xTrgEvxWvkSY1rSe9ZeJm1
-	 dj3gvvu+zy7TTy4GyDG3W8YZHkhhFxJSUU6g/8vJERPMwRmakvKq6TXHTfYWqj5v1iQ==
+	bh=VMg8u37uNLhErhwNk12ns3JFcdZEQJ7uH7/XllhkcWY=;
+	b=dTmsCj6QnQStTxFT58BGzYnDyvMXsoyXTnfWKhj8yE4+tZjpT1wq5Ul/iWdvgE+sKEmL
+	 PP0AAaXLbFJvjsQ6y02y7fmtouodLdkN6q6KCHyeX6ZE5daKzNVRm2OvE4Jp3STeMCxUk
+	 dgd0HxY30MUDBhH5JQUPwSQDRQ96Iu8SRqFxaNKYl6mbBQzbDyOUELx0zVawgWxRoz43n
+	 kAtww+iK7esR9dxTmwvx1afL6RcmQIgCMpovuthMydOr23bjThKqMKlWLKoiElFi/aY3F
+	 yc7L0hk+d4XG/QSWh7P5YTb1umZfNtP6n+RQmGifgB9b48VZlxF2xrbbNoYYvwCS0Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyRUJwVG;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=ffLD7L7s;
+	arc=none smtp.remote-ip=79.135.106.120
+Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A537E60A2609
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 12:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A537E60A2609
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7834606A32F
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 12:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7834606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyRUJwVG
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so11207755e9.0
-        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 04:22:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797682923; x=1798287723; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=7Y9FPinDjR42O3pcCcknLFXeUhW65Cf40O4AB3zYjOc=;
-        b=xyRUJwVGRNSAiPj14ib2JTQujeARHsn94jQqcWXxCdPO7B9Meatg+pjYAURiVyRmjP
-         2BOgTG5bKx2nQRhca749I6eRRfXu3txUmZKCjfmp0DRNKuD+jAeo9m+Vhfxv8tW2/9+A
-         yeL75OwyIQFMnugSjtejzHQgOOlvJzOuzxEk83lUTH4nJagGFP2fc1lmk9lB1ALaj1vO
-         cKWIaulQhnh9HsSvx9RDskW9FffOpgyr1hO4Lm9d8VoIj96Tr8Zo6BvVswsNwCkNDjRY
-         7GqCv4rQ/3zEOwzUZJ17JsnwoAPYdw88+xmGyQvNpfEWMSxRbfuJ89cChFb9h1J7X0Yf
-         eQWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797682923; x=1798287723;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7Y9FPinDjR42O3pcCcknLFXeUhW65Cf40O4AB3zYjOc=;
-        b=mJXwUX9yzjKhOYePLTUMRh7ssoS84KhKvVRRsgm2tk/saXcZqx5sVhml+HO4TOGzfi
-         HxYFnmbwUarthKwTqshGsvAag/lP0nDtapQJ9PdeShyoB39sVd3kumvtfS3D+8rZavWv
-         3Mcxd2YCr1rdcXU90I4I4djLUY1FlfdcErRyUO/LCxirhC+IUzy0wCDjAGeRqNHJsv6M
-         0hxEfl0BswUUGdaD1Gsk4SAdcQyTHkryklWkTHbvq8YPJ/x3bOASl5IcWoO3KzQNyHKV
-         r50S54DuLZPvugSPOigMK36850dzjTPbOrc2aGBn1p1w9ONJND7lkA2TFulxX28+CA6g
-         sNeA==
-X-Gm-Message-State: AB4q+uEOGbn3p46P2oJHdKwLbFA9ek40mAQfld2EyMZaNgUstwN+fVo1
-	ur2w4QXSRk2mADashzBc4VWV0NmLTQHv/08nOd/7GMEFd1zbU1CaO55a2O2aBZY=
-X-Gm-Gg: AZFdTZf42re+m2yKzlPD7WFGkBO7rhD+CvefeQdWlAKH629gahojGXveGsMj4skrH60
-	TPnSX+GMUTjh7ZI0JzTwj10TweoCwoDOeRPi9r+nKSW1YdiyzZU4vULW2mY1eXq/fTYDm/pxDI3
-	eQcbTvlEpgHrgoOAdKyU4gdSIysBhIuwh8whY8QxniLfeTboMlhv6XrOvGSe+nYKIR8M0ncmNo4
-	i7iTUrRSxEfDaMvQQ0Y9kyQOwYUSpnookNCHpIz5f0fQ1FsRVLCEpZGn8U6wHyjshOoCHcnUMKw
-	Hc+06yj35usUbeXjRni6V8RMPCZWg+eYI3I+En7C0xNn7bP6JQqqFiGyb+0NjZ8mKVQfxzguFGu
-	puQ1WeW/hfUgnupMgehKTbc7o+WR3bu2YueWgTJMevIsfrDf87VXg2s2Wb8x0/8f+1q0IfxSVN0
-	DozwYhC12l3W9idg8TzlEYu+JVt+FXW6Yphj8Y9BlE22b0yLH+BjLtPB8tb06DEPlfoXdFWVgjP
-	8ZcEtKxMEpqwmqqYDd8Co16IL2Co8Udu8F8moYepeS8L8X09YZX4FZErbHjIEQF2u6kK8UDj4CR
-	PYAKOr6nCuq80ki9JFu1gFg18sOq7PhEDugaWUOHS7oAFHqzBfDEOdhZg49pk400AcQy8UFL981
-	Op2WuFsbyku6+NiCDa+WtXtTq/HMnNtDcfztado1Sgu6Na12EFNz0+rStKI4q11agEA==
-X-Received: by 2002:a05:600c:4e91:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bdb24eee71mr24583215e9.2.1797682923153;
-        Sat, 19 Dec 2026 04:22:03 -0800 (PST)
-Received: from nn ([2001:1ab8:1003:0:5454:f357:ba89:4e22])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.22.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 04:22:02 -0800 (PST)
-Sender: N B <gen.benner@gmail.com>
-From: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-	"John W . Linville" <linville@tuxdriver.com>,
-	Simon Wunderlich <sw@simonwunderlich.de>,
-	Oleksij Rempel <linux@rempel-privat.de>,
-	Kalle Valo <kvalo@kernel.org>,
-	Felix Fietkau <nbd@nbd.name>,
-	=?UTF-8?q?Miko=C5=82aj=20Pisula?= <mikolaj@pisu.la>,
-	stable@vger.kernel.org
-Subject: [PATCH ath-next 7/7] wifi: ath9k: skip the old channel's noise floor on AR9271 fast changes
-Date: Sat, 19 Dec 2026 14:21:45 +0200
-Message-ID: <20261219122145.2089392-8-nerijus.bendziunas@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
-References: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=ffLD7L7s
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1797685063; x=1797944263;
+	bh=VMg8u37uNLhErhwNk12ns3JFcdZEQJ7uH7/XllhkcWY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=ffLD7L7sn+w18FQAYg7UrOW4gsSKOzvo1aLj6Nks62ZSCb0Q9J3Gp1VCOec9iqV+X
+	 Ce8jADsUmNHNUaBuoKSYcuEV8VkCoFbWgzcCHvcLzfiS3C6YgzhKNgH5j6i5dv9IFe
+	 vcN6w+ozWxnNwuaCi80iv4LvefHwPUEk54EdK9Rj5TWeNCIJaEMihNmZPOLvhO4DXI
+	 rmK0k8HP3Xw6jrn4ubkWORyc2Y4vRVfkMuJljtb6B0IISxfkNCtoWqX42azFVFEDxR
+	 +Obw9QSkO+KONrime8TpU1xnX+InnJDN5R0jISK+TrGZ0nbH2QaRvhE0nm/U7pMV+A
+	 qW2jg7fA4CoIQ==
+Date: Sat, 19 Dec 2026 12:57:36 +0000
+To: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+From: =?utf-8?Q?Fran=C3=A7ois_Bouchet?= <fbouchet@pm.me>
+Cc: "ath12k@lists.infradead.org" <ath12k@lists.infradead.org>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: Re: ath12k: WCN785x stalls ("time out while waiting for fw stats done") after AP channel switch, blocking rtnl_lock users
+Message-ID: <QYRvTW8nZHT9Mh1irW34oy8WITARE1Noo6UxkdheV4j5rkkpaKlM7-sNZv-GcJvkQVMPfC3cIqAC6RiyeBg8CbcqfH5hb4GlriztbZCVx6U=@pm.me>
+In-Reply-To: <f4391d71-5b06-46cd-9312-3d475d8134ea@oss.qualcomm.com>
+References: <YaMqv8hcdyG7wvXzU0PvKiXimfTGLYy62IQGU9pCD7uQsFpYjTa7IB7IlpCKdxIHQRxxW3rZJxLrqLebsvGElVbjxdolQzxeO4YBq0vBbD4=@pm.me> <f4391d71-5b06-46cd-9312-3d475d8134ea@oss.qualcomm.com>
+Feedback-ID: 68165238:user:proton
+X-Pm-Message-ID: bfc0d1059bb41de54ed7952590e81624a3cf582e
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -107,41 +64,63 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-ath9k_hw_reset() reads the noise floor of the channel it is leaving,
-three register reads on an AR9271 and each a WMI round trip. ath9k_htc
-asks for a fast change only on off-channel hops, where there is no
-calibration data and the reading only sets the channel's noisefloor.
-On an AR9271 that value never changes the reported noise: the reading
-is limited to -116 and ath9k_hw_getchan_noise() adds to the default
-only above -112.
+Thanks. Filed as bug 222450; testing the suggested patch on 7.0.0-44, waiti=
+ng for a natural DFS channel switch to confirm
 
-Skip the readout when a fast change is requested on an AR9271. Leaving
-the operating channel no longer adds one sample to its history. The
-arriving channel's noise floor is loaded as before, and other chips
-are unchanged.
 
-Signed-off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
----
- drivers/net/wireless/ath/ath9k/hw.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/hw.c b/drivers/net/wireless/ath/ath9k/hw.c
-index 4dd042b45e7b..8e8d3790aca2 100644
---- a/drivers/net/wireless/ath/ath9k/hw.c
-+++ b/drivers/net/wireless/ath/ath9k/hw.c
-@@ -1903,7 +1903,8 @@ int ath9k_hw_reset(struct ath_hw *ah, struct ath9k_channel *chan,
- 	if (!ath9k_hw_setpower(ah, ATH9K_PM_AWAKE))
- 		return -EIO;
- 
--	if (ah->curchan && !ah->chip_fullsleep)
-+	if (ah->curchan && !ah->chip_fullsleep &&
-+	    !(fastcc && AR_SREV_9271(ah)))
- 		ath9k_hw_getnf(ah, ah->curchan);
- 
- 	ah->caldata = caldata;
--- 
-2.56.1
+On Monday, December 14th, 2026 at 07:16, Baochen Qiang <baochen.qiang@oss.q=
+ualcomm.com> wrote:
 
+>=20
+>=20
+> On 12/12/2026 1:52 AM, Fran=C3=A7ois Bouchet wrote:
+> > Hi,
+> >
+> > I'd like to report a reproducible stall with ath12k, triggered when the=
+ AP performs a channel switch (CSA). It reproduces with current firmware fr=
+om linux-firmware.git.
+> >
+> > Setup:
+> > - Card: Qualcomm WCN785x Wi-Fi 7 320MHz 2x2 [FastConnect 7800] [17cb:11=
+07] (rev 01)
+> >   chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40170200
+> > - Kernel: 7.0.0-44-generic (Ubuntu / Linux Mint distribution kernel)
+> > - Firmware: first seen with WLAN.HMT.1.0.c5-00481 (2023-12-06, Ubuntu l=
+inux-firmware 20240318); still reproduces with WLAN.HMT.1.1.c7-00108 (fw_ve=
+rsion 0x1103006c, 2026-03-06) from linux-firmware.git
+> > - AP: Freebox Ultra (Wi-Fi 7), two 5 GHz radios at 160 MHz with DFS ena=
+bled (36-64 and 100-128 blocks), MLO disabled
+> >
+> > What happens:
+> > Whenever the AP moves the client to 5660 MHz / 40 MHz (channel 132, pre=
+sumably after a radar detection), from either 5 GHz radio, the driver start=
+s logging "time out while waiting for fw stats done" every 3 seconds and ne=
+ver recovers. NetworkManager ends up in D state and the desktop shell block=
+s in rtnl_lock, so the whole GUI becomes nearly unusable. Disconnecting and=
+ reconnecting does not help; only reloading ath12k_wifi7 restores normal op=
+eration.
+> >
+> > Four occurrences, each with the first timeout 4-5 s after the CSA:
+> >
+> > Old firmware (WLAN.HMT.1.0.c5-00481), AP on 5320 MHz / 160 MHz:
+> >   Nov 15 17:45:54 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
+ITCH freq=3D5660 ht_enabled=3D1 ch_offset=3D1 ch_width=3D40 MHz cf1=3D5670 =
+cf2=3D0
+> >   Nov 15 17:45:58 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
+ waiting for fw stats done
+> >   Dec 10 23:06:52 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
+ITCH freq=3D5660 (same parameters)
+> >   Dec 10 23:06:57 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
+ waiting for fw stats done
+> >   Dec 11 11:30:17 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
+ITCH freq=3D5660 (same parameters)
+> >   Dec 11 11:30:22 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
+ waiting for fw stats done
+> can you please try
+>=20
+> https://lore.kernel.org/all/20261020213505.31624-1-birk.skyum@pm.me/
+> 
