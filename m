@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682924;
-	b=rI+3+rxaxh8Q5ykk1ptU4GAmb1BlzawAPAM3yjYGnTCE/+cmvF+7Mzv8czcxFKs3jfnf
-	 fHUy1VhJSVufEsMjq53T5CiK7p2rC35gucWsegyV+sMnUPPM5mdkyPmoBCtDH5p20k35A
-	 IvFYNWxUgEv/vcsDBzKDcKYsH4N8Qn8bPIiMJWfxtrb3P3UaVoQC6OJ/MZRe3BV1O9LOT
-	 c1SAhW3nC4fc6mmYi2ti7C6CWwi9/jWXAVjx+MDjvn7ofu2NhHJ2QkQS3WzT2r32BJ5jT
-	 +qHyLY0FhjX/pcVQAarLOiypj5SeXpqvmhpz/uwBH/uxSoSJgfFCpRDnY7wA7yEh8HQ==
+	t=1797682925;
+	b=lFxNJIOARJHnR5aKxSyZNPxrfPP5/prWmomfyuRseOwOomrBYD7pTeFWYGRTL16tNfBt
+	 NeH9FU62yDUsxXfqynrjKybOZxcbrWWTn195+pFBNkdgAjifaQz34MpBHLZO46ixolcaS
+	 a/tRo26VDOwf4cBMpnbady9UOF+PzpU336syre0eJ384yO9ASS4AhOXFbJ9M+PIAeZE1Y
+	 1W1tFyFh7FqXz19zWKW53oRpMk6GpwkO+LIook9pml0vBxYjvQkPH55Wslv0qeA7fFCnW
+	 FBcOpXGuyseA1pq0xueWNG3PumkUxetWaRlHIa0bCLp84s/ULl5bwOC2aohDVI1XQFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682925;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=J3qlvwBI7p5L5PTbEL9HBnChmDDwu7BnTIuZAlm+vpM=;
-	b=stzDxq+6pk9HNUROIPdsYlBzTz89Ue5kOxWS4hpQungJBelYytWQqgTJj6VcPqBfCdtN
-	 9nf4OWRYzOCUwOuApp0VLaU2uzu9z6B1Qam4Logt8sK3Bqw3jLAxG6AaM4UKF/yN3EgZ6
-	 Sqhj8yGr6h+JBBVJj7ZF4ioU79mTAp0NNrvmqa+WjZPBQluiXzTsypJLGcvGfl5iG3CwB
-	 CYVAm6ZcY8YOydzSO4QSRJDQCEatTX/mcgRUIAoZK3zb7aOuwXPy+Kk1V1R2WteGXP3+7
-	 zybyQsQW1GApYuDBB2kcr6Fp98swlJe91JI17XxwuMGOA4MD2e8tLD+7o5zeHFQYgwA==
+	bh=7Y9FPinDjR42O3pcCcknLFXeUhW65Cf40O4AB3zYjOc=;
+	b=h4h7yMEI2NxvVZMP/x3JWOgVpnDtytwBIZ1Waw9ekSCW52ZvLo2EYCJ4w2rWCzQBVv7T
+	 wbdVH0ppR7gCH6fvBlzzK50t1C2s+UTiAORM+scv6IYDd/KWSwW6xcnBys2z2rxUrUmia
+	 boGD0OjY90haSWeOvrAIGh1HgQ/BILhgVIB2r2sVLm/KIrY1YD7uCuOibV2y5extn/4nv
+	 i4md3E2BVxECMDB5yWXNZS+xzA0t7wmfg9UtOAR8VeCBeF3xTrgEvxWvkSY1rSe9ZeJm1
+	 dj3gvvu+zy7TTy4GyDG3W8YZHkhhFxJSUU6g/8vJERPMwRmakvKq6TXHTfYWqj5v1iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Y/3Zn2yl";
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyRUJwVG;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD86D606A33C
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 12:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD86D606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A537E60A2609
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 12:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A537E60A2609
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y/3Zn2yl
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ecce8cff9aso1512703f8f.1
-        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 04:22:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyRUJwVG
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so11207755e9.0
+        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 04:22:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797682922; x=1798287722; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797682923; x=1798287723; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=J3qlvwBI7p5L5PTbEL9HBnChmDDwu7BnTIuZAlm+vpM=;
-        b=Y/3Zn2ylGkrxLX9mXjsY8bH64kAlHIN5F/uytvThbuSvl2MzoTgSq8YWG8Sn9DjJEo
-         SydmwQTlk6uNxyYRQ7y25uNK4J/2Guw07RfJo3mlNdKJ2JaV/hbqcwDcUUk+JwSleAKe
-         zA4rA6RIL5NIRlJKeTU0tBaOqnekfIJErX3e5Mbn+jz8zqq8tXrbJfEhgiwSP5pV198o
-         0otoGf7vqwilIiUGtoq9wv1O2IgoOBlwEKpd/ChuDeAwzTcAk1rVtVS9rmZAClPz/PTx
-         01BOxo+ySjTl5Lo6rXWHvwfj97UDBoMDkgHTqQMM91o0it2/5lkRz86JZ0/BbsDsmXVQ
-         u90A==
+        bh=7Y9FPinDjR42O3pcCcknLFXeUhW65Cf40O4AB3zYjOc=;
+        b=xyRUJwVGRNSAiPj14ib2JTQujeARHsn94jQqcWXxCdPO7B9Meatg+pjYAURiVyRmjP
+         2BOgTG5bKx2nQRhca749I6eRRfXu3txUmZKCjfmp0DRNKuD+jAeo9m+Vhfxv8tW2/9+A
+         yeL75OwyIQFMnugSjtejzHQgOOlvJzOuzxEk83lUTH4nJagGFP2fc1lmk9lB1ALaj1vO
+         cKWIaulQhnh9HsSvx9RDskW9FffOpgyr1hO4Lm9d8VoIj96Tr8Zo6BvVswsNwCkNDjRY
+         7GqCv4rQ/3zEOwzUZJ17JsnwoAPYdw88+xmGyQvNpfEWMSxRbfuJ89cChFb9h1J7X0Yf
+         eQWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797682922; x=1798287722;
+        d=1e100.net; s=20260707; t=1797682923; x=1798287723;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:sender:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J3qlvwBI7p5L5PTbEL9HBnChmDDwu7BnTIuZAlm+vpM=;
-        b=qt3Ay2bJoy0/Ed5ZRPIdKhB7woNjrRX9xrN6G/1R4TPhN/xukG7YhH2PPN3JoOg5mn
-         6L0/kkmb/p9tw/y2jLN9iFVIA7CRiu7QKWhZvRi6wKfeS9gX2WhqkXqwV7/LBo4oHS4q
-         sBVqyo3Gc6zHmOZNczg+n6WlSqrRCs4LrwAQIJmtwzuWv63JVETUiDE+nTvaQC9F6qzn
-         aMiGn3fmlst/kg73hNDYLZKKYFUg+oVlyYdZmdXcRGzbuNkX9TsjkJGFlXNiLUAYhbNX
-         mzu9PA8VasmO0ybChyFrw0vh+0bZ3CLI44BbfZDa9G5RH0aspUQ6cK0HVtzr1in5nzwy
-         PWwQ==
-X-Gm-Message-State: AB4q+uGn8+gJPP4GBM7ghsLCn5yn4kLUghetOzY5UKe2fFCExv1mOLpO
-	AGmQ0CAX99g1NRR7VOE0jRw8P8/YK0Y4W2W+/1FpChUyAUyOwTZ6O5A=
-X-Gm-Gg: AZFdTZf4eOvdrUl3vYEQ6XlvBdigUEIMQjTQcrp9M6CB/4jF9JCn/cw2fkkPyJTAYIn
-	yWm03kXh3eUZydEn9Iy5D+AK4q1ctJwJd1K7OLuYahPuUvkZIGSKfyWCY4saAl8Ryu/L28Awf/k
-	OKCWGoVNaLkdh92D61mzP3201yKC3OwBnrlr/oPC0xEZS9CsZe6ergzRg4AaB1nWx4qmxwpOMyf
-	MSPhuEBhBM2pFQC4MVcqOnsCi9qPstoNL1gyHXdig6sWIPTdka73fB9FBSY71UKmG7ML95lSqmF
-	zSih8cebzrYaoiDejln8CkyL6qpfBxtmow6hW8uZdKi/lBQg1BjgZLYDS3WAHGj4+jMTjT+r8nm
-	LlcheC6+pMABoI/4i8K1+dyjpJcmx4p7TNpH9Sgj6GQJaVjY/wqcOxI8UDfp9H91x+n0/LYwSS2
-	5n8laj3bTXTj+nYV9QlUb/e8jHymyt0z549u02NG2VrLk86WPZDtsldoaZyWGFHnMRlMLym8X6i
-	Rpu8+7696nU+ikaWY3Jh2Q3Rljq8p6UXcKKawTYhvz5/RYdogh+Ii06eTYRytsfkbbyfWRbDa00
-	GMZZnPe9ZgR/zjgX2A0pFgk5aSxgdOkWy3rgyRPEmROZlfV901kA8nc6SEuq+OHgp70/JMNQ2Lx
-	jMAgOneXUT4UK/x7iii6fmVF9E1kUeraAdD9HwUePhEV690nLS1b8yYUop7hT2CqWAp6TsRVSIb
-	b71CDlyRfjmnA=
-X-Received: by 2002:a05:600c:3b0e:b0:4bd:8bd5:f38a with SMTP id 5b1f17b1804b1-4bdb2890ba5mr22111785e9.10.1797682922116;
-        Sat, 19 Dec 2026 04:22:02 -0800 (PST)
+        bh=7Y9FPinDjR42O3pcCcknLFXeUhW65Cf40O4AB3zYjOc=;
+        b=mJXwUX9yzjKhOYePLTUMRh7ssoS84KhKvVRRsgm2tk/saXcZqx5sVhml+HO4TOGzfi
+         HxYFnmbwUarthKwTqshGsvAag/lP0nDtapQJ9PdeShyoB39sVd3kumvtfS3D+8rZavWv
+         3Mcxd2YCr1rdcXU90I4I4djLUY1FlfdcErRyUO/LCxirhC+IUzy0wCDjAGeRqNHJsv6M
+         0hxEfl0BswUUGdaD1Gsk4SAdcQyTHkryklWkTHbvq8YPJ/x3bOASl5IcWoO3KzQNyHKV
+         r50S54DuLZPvugSPOigMK36850dzjTPbOrc2aGBn1p1w9ONJND7lkA2TFulxX28+CA6g
+         sNeA==
+X-Gm-Message-State: AB4q+uEOGbn3p46P2oJHdKwLbFA9ek40mAQfld2EyMZaNgUstwN+fVo1
+	ur2w4QXSRk2mADashzBc4VWV0NmLTQHv/08nOd/7GMEFd1zbU1CaO55a2O2aBZY=
+X-Gm-Gg: AZFdTZf42re+m2yKzlPD7WFGkBO7rhD+CvefeQdWlAKH629gahojGXveGsMj4skrH60
+	TPnSX+GMUTjh7ZI0JzTwj10TweoCwoDOeRPi9r+nKSW1YdiyzZU4vULW2mY1eXq/fTYDm/pxDI3
+	eQcbTvlEpgHrgoOAdKyU4gdSIysBhIuwh8whY8QxniLfeTboMlhv6XrOvGSe+nYKIR8M0ncmNo4
+	i7iTUrRSxEfDaMvQQ0Y9kyQOwYUSpnookNCHpIz5f0fQ1FsRVLCEpZGn8U6wHyjshOoCHcnUMKw
+	Hc+06yj35usUbeXjRni6V8RMPCZWg+eYI3I+En7C0xNn7bP6JQqqFiGyb+0NjZ8mKVQfxzguFGu
+	puQ1WeW/hfUgnupMgehKTbc7o+WR3bu2YueWgTJMevIsfrDf87VXg2s2Wb8x0/8f+1q0IfxSVN0
+	DozwYhC12l3W9idg8TzlEYu+JVt+FXW6Yphj8Y9BlE22b0yLH+BjLtPB8tb06DEPlfoXdFWVgjP
+	8ZcEtKxMEpqwmqqYDd8Co16IL2Co8Udu8F8moYepeS8L8X09YZX4FZErbHjIEQF2u6kK8UDj4CR
+	PYAKOr6nCuq80ki9JFu1gFg18sOq7PhEDugaWUOHS7oAFHqzBfDEOdhZg49pk400AcQy8UFL981
+	Op2WuFsbyku6+NiCDa+WtXtTq/HMnNtDcfztado1Sgu6Na12EFNz0+rStKI4q11agEA==
+X-Received: by 2002:a05:600c:4e91:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bdb24eee71mr24583215e9.2.1797682923153;
+        Sat, 19 Dec 2026 04:22:03 -0800 (PST)
 Received: from nn ([2001:1ab8:1003:0:5454:f357:ba89:4e22])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.22.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.22.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 04:22:01 -0800 (PST)
+        Sat, 19 Dec 2026 04:22:02 -0800 (PST)
 Sender: N B <gen.benner@gmail.com>
 From: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
 To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
@@ -93,9 +92,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Felix Fietkau <nbd@nbd.name>,
 	=?UTF-8?q?Miko=C5=82aj=20Pisula?= <mikolaj@pisu.la>,
 	stable@vger.kernel.org
-Subject: [PATCH ath-next 6/7] wifi: ath9k: batch the read-modify-writes of a channel change
-Date: Sat, 19 Dec 2026 14:21:44 +0200
-Message-ID: <20261219122145.2089392-7-nerijus.bendziunas@gmail.com>
+Subject: [PATCH ath-next 7/7] wifi: ath9k: skip the old channel's noise floor on AR9271 fast changes
+Date: Sat, 19 Dec 2026 14:21:45 +0200
+Message-ID: <20261219122145.2089392-8-nerijus.bendziunas@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
 References: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
@@ -111,59 +110,38 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ar5008_hw_set_delta_slope() and ath9k_hw_start_nfcal() each issue a run
-of read-modify-writes on every channel change, and on the USB devices
-each REG_RMW is a separate WMI command.
+ath9k_hw_reset() reads the noise floor of the channel it is leaving,
+three register reads on an AR9271 and each a WMI round trip. ath9k_htc
+asks for a fast change only on off-channel hops, where there is no
+calibration data and the reading only sets the channel's noisefloor.
+On an AR9271 that value never changes the reported noise: the reading
+is limited to -116 and ath9k_hw_getchan_noise() adds to the default
+only above -112.
 
-Wrap both runs in the RMW buffer so each goes out as one command. PCI
-does not install the buffer callbacks and is unchanged.
+Skip the readout when a fast change is requested on an AR9271. Leaving
+the operating channel no longer adds one sample to its history. The
+arriving channel's noise floor is loaded as before, and other chips
+are unchanged.
 
 Signed-off-by: Nerijus Bendžiūnas <nerijus.bendziunas@gmail.com>
 ---
- drivers/net/wireless/ath/ath9k/ar5008_phy.c | 2 ++
- drivers/net/wireless/ath/ath9k/calib.c      | 2 ++
- 2 files changed, 4 insertions(+)
+ drivers/net/wireless/ath/ath9k/hw.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath9k/ar5008_phy.c b/drivers/net/wireless/ath/ath9k/ar5008_phy.c
-index 7a45f5f62826..af05dcf95a61 100644
---- a/drivers/net/wireless/ath/ath9k/ar5008_phy.c
-+++ b/drivers/net/wireless/ath/ath9k/ar5008_phy.c
-@@ -868,6 +868,7 @@ static void ar5008_hw_set_delta_slope(struct ath_hw *ah,
- 	ath9k_hw_get_delta_slope_vals(ah, coef_scaled, &ds_coef_man,
- 				      &ds_coef_exp);
+diff --git a/drivers/net/wireless/ath/ath9k/hw.c b/drivers/net/wireless/ath/ath9k/hw.c
+index 4dd042b45e7b..8e8d3790aca2 100644
+--- a/drivers/net/wireless/ath/ath9k/hw.c
++++ b/drivers/net/wireless/ath/ath9k/hw.c
+@@ -1903,7 +1903,8 @@ int ath9k_hw_reset(struct ath_hw *ah, struct ath9k_channel *chan,
+ 	if (!ath9k_hw_setpower(ah, ATH9K_PM_AWAKE))
+ 		return -EIO;
  
-+	ENABLE_REG_RMW_BUFFER(ah);
- 	REG_RMW_FIELD(ah, AR_PHY_TIMING3,
- 		      AR_PHY_TIMING3_DSC_MAN, ds_coef_man);
- 	REG_RMW_FIELD(ah, AR_PHY_TIMING3,
-@@ -882,6 +883,7 @@ static void ar5008_hw_set_delta_slope(struct ath_hw *ah,
- 		      AR_PHY_HALFGI_DSC_MAN, ds_coef_man);
- 	REG_RMW_FIELD(ah, AR_PHY_HALFGI,
- 		      AR_PHY_HALFGI_DSC_EXP, ds_coef_exp);
-+	REG_RMW_BUFFER_FLUSH(ah);
- }
+-	if (ah->curchan && !ah->chip_fullsleep)
++	if (ah->curchan && !ah->chip_fullsleep &&
++	    !(fastcc && AR_SREV_9271(ah)))
+ 		ath9k_hw_getnf(ah, ah->curchan);
  
- static bool ar5008_hw_rfbus_req(struct ath_hw *ah)
-diff --git a/drivers/net/wireless/ath/ath9k/calib.c b/drivers/net/wireless/ath/ath9k/calib.c
-index b4ab85bd7895..73c63ab32d53 100644
---- a/drivers/net/wireless/ath/ath9k/calib.c
-+++ b/drivers/net/wireless/ath/ath9k/calib.c
-@@ -224,6 +224,7 @@ void ath9k_hw_start_nfcal(struct ath_hw *ah, bool update)
- 	if (ah->caldata)
- 		set_bit(NFCAL_PENDING, &ah->caldata->cal_flags);
- 
-+	ENABLE_REG_RMW_BUFFER(ah);
- 	REG_SET_BIT(ah, AR_PHY_AGC_CONTROL(ah),
- 		    AR_PHY_AGC_CONTROL_ENABLE_NF);
- 
-@@ -235,6 +236,7 @@ void ath9k_hw_start_nfcal(struct ath_hw *ah, bool update)
- 		    AR_PHY_AGC_CONTROL_NO_UPDATE_NF);
- 
- 	REG_SET_BIT(ah, AR_PHY_AGC_CONTROL(ah), AR_PHY_AGC_CONTROL_NF);
-+	REG_RMW_BUFFER_FLUSH(ah);
- }
- 
- int ath9k_hw_loadnf(struct ath_hw *ah, struct ath9k_channel *chan)
+ 	ah->caldata = caldata;
 -- 
 2.56.1
 
