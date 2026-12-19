@@ -1,62 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797689218;
-	b=4N3CpeNn28cg4GDquQTYAVkf15RfrrLsuCw6MImj1Ggg2Al9CqN74u9wpyQRidv2/QLL
-	 eWLNTkGwJ6cXXg+HSHraLOX7DPTKTkalQfK30c8PFvmb6TvYalrYfLkqzQGfSiKd1/3mZ
-	 mA7qdTcMVusd6gDk/1e/5mdPOUER9tuDM1V+0xePKqvHMQqP/mFiesHL4QSQfRq4Bej2F
-	 GZFmehM7O0DxBkOVVPb9GmBAjtqsQIEjsn7KEeJ/dc6NDE87knoV67lNy1oUzcFS7d1Mu
-	 oOeflT397IZZqbGtviK9VE8Un0JSI4e5rzPoF4/D5mnb0vQNnFeervmU75ttWzzuxig==
+	t=1797691274;
+	b=0Hp5tyUgPr9KgkE2M4DETpPWsCOIH1sdYWFq3dfi4wvShTbeyOz20ywYDmr2msfihO6g
+	 xtqJCvrbKO9UxYy0r/0CNw2TcUR2x1JSeBS7H8CdS/UY6dWnPjTe+IpmE/yHI28GeAAgD
+	 GYdpl3p3EmeSE3yhWgZU0YyXMAuT3H6CgCOIbCPzElnRAPI7h3wJo6zDE7OSngvhG31ep
+	 hCCFmIYmpHY4apVfvm7etVyymfWk0m2n25hrTNgxaa9xxbJRe5bzhwrFardjKfRCW56Kh
+	 KgN6l8Ast0rwYCH9pEzjxQu+6hbBoJVMpiE1ofUWms/Bbr5MF33krLE4IXvl2fJ7ORg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797689218;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Message-ID:Subject:To:Cc:
-	 Date:MIME-Version:Content-Type:X-MBO-RS-META:X-MBO-RS-ID;
-	bh=a3hj1LvFlCyIqeDHTQi+WDlePQZmN2R44DCRDlD0R8M=;
-	b=g4dMavPMC9oL7DISn1VL0+qPX2Vjk/kDhiJaxy6SfrsPdCByKpPAHjcOsqrjtypAvVoB
-	 zoKmji2tJNJo9MY2aljUKdjm0Pz4xfSEmNrRuz5z9ma3iGO8Eu9z0gaNeNOIGG+MeRiqN
-	 OO9UFIxXN+uZrl0PnFWBqh34fRzvbegI2B6WKGVj1cXzv1w3Mu9FHoY44RnoWjgiSwLxR
-	 KN+F3yv/d0f8vwE1phSp9EwlXpKw+5ZWfWfDG8l0TTEkOqcs3GHTb4mFD5bBynrxlNW0u
-	 9Etc2W0AXCuH3pd6ZS7Hp8KU35Reji3Jv8YKp9zJ0sxkUVBIpzd6s3rfm762HsUTvnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797691274;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=lvqrNOvrrWDRt4GnuqGQZLoQo01A2y4rL1s2CCdsT9c=;
+	b=YWF7Rq9rhD0ZO3I1QSo7kGj6CKzFN4diCKX6qG147YIY8Z+5idVe3vmS4hjRxx53caty
+	 gdcSvjYW5+LUGarydsqCkhy4ratPBbC9Tmb5Jr8Hrfg4gPeIAYqJd3XMCiMLQ8lbU8kH1
+	 GG8J7kMvk1RST85+SJdXrcG+3z+IfHZorrB3Ywol5rhf13179iD9mjC9ofPn+et/Rkr96
+	 mB763TIf6NN7E+AW1pLeCyR7d97lSEluQFP0oFCl64PyPg4rp1is0Ou+HLjQGfxHx9z1Y
+	 ay9zg/2VH+NbJxYXnxWfvMs39WLlcNfMeWSUjDy7CFpUFDy+wF0AxPs7w4uS7NKSYaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=tOoJB3Ly;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SWPg2BBe;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCAB606A332
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 14:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCAB606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F91606A32F
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 14:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F91606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=tOoJB3Ly
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4js5tK2wXdzKqS8;
-	Sat, 19 Dec 2026 15:06:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797689209;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=a3hj1LvFlCyIqeDHTQi+WDlePQZmN2R44DCRDlD0R8M=;
-	b=tOoJB3Ly9aFy7HCRSoRCmQX3jp/G5V1XpPFGpSNZQ2t4jjfgiBV3GD3d7wbhsHNQFfKr1b
-	MZf7vdGXbnG2PKMUwE0GUP5sg68m9oFlNIHHafyG79Z/5HfNVx5HSfflcS1xBUxlLLWU94
-	h5oVGt2SzZRsmcNwTEQ6tUSITwSbBGBe3DdjAlUk40vbBCyEf+ZAaMvorTRfuScsAAb/KD
-	kCmGzypOU2nTkIkSiIgopKoFr3g8GlsRJjg2iIUm+Ewv2yGlQL0kIg1+zOWEelP3RUbsLc
-	CAEWzCDJPS8zOVnQ7oF974aK+XtNGF9ipxnOogc+Xkq0E5HYm8awwM7Bw5rN+Q==
-From: "Occam" <occam@mailbox.org>
-Message-ID: <e169fd87-261c-4474-94fb-b1147195f5c7@mailbox.org>
-Subject: =?us-ascii?Q?Re:_[PATCH_wireless-next_v3]_wifi:_brcmfmac:_pcie:?=
-	=?us-ascii?Q?_restore_FEM_control_pin_mode_on_Apple_BCM43602?=
-To: <dolph-in@yandex.ru>
-Cc: <arend.vanspriel@broadcom.com>, <linux-wireless@vger.kernel.org>, 
-	<brcm80211@lists.linux.dev>, <brcm80211-dev-list.pdl@broadcom.com>, 
-	<angellindo@gmail.com>
-Date: Sat, 19 Dec 2026 14:04:26 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SWPg2BBe
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0213202fdso15397445ad.3
+        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 06:41:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797691274; x=1798296074; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lvqrNOvrrWDRt4GnuqGQZLoQo01A2y4rL1s2CCdsT9c=;
+        b=SWPg2BBe2ZcrYw06KixzRmb8wRzd0ck/GhDJqaiVV8GY6FZdnDkVrMZBpUhSjAQsU9
+         KTbYsqQep5zq+CnCI1Jv/R4QDlCBx2lswncV3eA4yLUObTSmqNv3FtvNJq8ljpGU/9Q4
+         yccv1b7BLm1XrEJDkMK3PKJAo/PgGv27Ve5xt3mxGQG78eiiHujOysCcDR2TaZXwU74R
+         cwuQ0hUPaTfOz7lIokuA1to7DvEdQgqaH6oZW7nDKyHgcpErFISbH4i8Q//QWruqHKHR
+         3rUkQ+oKUCDxP8SSBbRqD8YLl3vCd6e5kmOQdpemks3I4ypD+WfcmXgTUprdD+QrEFJ5
+         vk3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797691274; x=1798296074;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lvqrNOvrrWDRt4GnuqGQZLoQo01A2y4rL1s2CCdsT9c=;
+        b=Hx+YTy7uwOzROcyZERz60gDNRm64g30Y4RUpnH8bPgWYcUNJs+sFDYmf+B/9KdIqGo
+         gBvkgrAadvW1eGytl1TOSNmwXeKNKlJb08fu+DTMcKMb3bniCMnMXdiiTASrkFvenPGa
+         TXkjt4PaOCuXLJg2B+s9VcxmiRwCslAXQVX3Mv703sHyJw66efuiawhjWy3wsii80sZv
+         tUa+rfALs717CmgHhX17ncoQrJABAYEYNp1vjoy10TolMPeZ75b2aBcOWJ4VdYJNwWe/
+         uRNcfH9v4Dyc0G9qVn9MGemixJaEoBot+oSh6lW4QsTbTUoSc/CyIhty2BvAsg58vxnj
+         dzDQ==
+X-Gm-Message-State: AB4q+uH96QDhQVGlIZacUPjNAhkGYik4RM0F2pMmTfxb4OktQCDzC5fn
+	wmK0M8rttedtvL8NffqFy/36GLIBt5k7Pr0A3dltjYab7INEOSaAf72G
+X-Gm-Gg: AZFdTZfsFCcZzKrxmkmCGgZFL5wYLJs/dUWIW6t6Fv+sLZ1quWGUGTR4GRaeo3+QvX9
+	afpkDOpv/HP+9H1/3GAW9vwbDDt85qW3qc4LI+gYp5ezQdpR7mRprtkux9FIwKd+8nSNq3MEdgj
+	xsyxHlOIZyzxv7IpjJxg2eaPQooLo9Q3/M8kKcF1nIukyAvlpuwPi1Mvy21NiHtU1PsDdoPmhZN
+	pR6VkAbyKigLrQy3gvgc1dG8xxWdbo7w+J9xVTrtBhFXZ+MY0UDAOy/IrX3y4c6OQhHTrnalsLt
+	lu7wxuSoKm28rqsDKlEhC8hCxREoz1VITXELjuXsrif88jQElbn/WxS8yX4S/HMI0ZlNP50yAzj
+	U6O+mCZcx+3DQvLK88SdgVEfO3/7s3xXxa0SgEgMNlh0zx0MR3OxRH4fn8Zf2BPt+5vg4FLLDeD
+	olV3qd7GCcrG8zDGxnoxFjNnHORMNaY2fYB6/Z77wSckFCxLORf9JAq7K1LG1jsIVIYdzEtFRDu
+	OzQedBIf3lQkjxKm72gZkCkXs0DLmuXertEKSm4ANAYu3rHDypS6GOrH9uLdYcxH3u/n0Zv3ZwV
+	1STIwu72bn5y4lzU/7m1UEpj1PAamG0E5xhvz3a2Iiwu/YkaMHmooHfQWMR1jOAEEa1qgYDn30c
+	=
+X-Received: by 2002:a17:902:dad0:b0:2ef:e59b:f562 with SMTP id d9443c01a7336-2f591055598mr14847125ad.58.1797691273569;
+        Sat, 19 Dec 2026 06:41:13 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50dc98sm12512245ad.42.2026.12.19.06.41.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 06:41:13 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH wireless] wifi: mac80211: don't warn on CSA in wide-width IBSS
+Date: Sat, 19 Dec 2026 22:41:09 +0800
+Message-ID: <20261219144109.3996659-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,54 +93,70 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pgp-signature"; micalg=pgp-sha512; boundary="61e2f2de-4c20-43bb-8ff6-9f73ea2845cf"
-X-MBO-RS-META: r3aaiegbbt4eocka5eia1xigjwzjxg5g
-X-MBO-RS-ID: a52dd2c1bad0954a4e2
+Content-Transfer-Encoding: 8bit
 
---61e2f2de-4c20-43bb-8ff6-9f73ea2845cf
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+nl80211_join_ibss() and ieee80211_sta_join_ibss() allow 80, 80+80, and
+160 MHz IBSS joins on drivers that advertise
+NL80211_EXT_FEATURE_VHT_IBSS, storing that width in
+sdata->u.ibss.chandef.  ieee80211_ibss_process_chanswitch(), however,
+only handles 20_NOHT, 20, and 40 MHz and falls into default: WARN_ON(1)
+under a stale comment claiming conn_flags prevents VHT modes.
 
-Hi Sergey,
+When an IBSS is joined at a VHT width on a driver with
+WIPHY_FLAG_HAS_CHANNEL_SWITCH, any peer on the channel can trigger a
+kernel WARNING by sending a beacon or spectrum management action frame
+carrying a CSA element for the IBSS's BSSID.
 
-Thanks for the FEM fix. I backported the upstream change unchanged
-(dab5da625c6c) to Fedora 45's 7.3.9-300.fc45.x86_64 on a
-MacBookPro14,3 with BCM43602/2, PCI 14e4:43ba, Apple 106b:0173.
+Found with AI-assisted code review and reproduced against an unpatched
+v7.4-rc5+ (d14d00a5fea1, KASAN) on mac80211_hwsim by joining an 80 MHz
+IBSS at 5180 MHz and injecting one beacon with a CSA element:
 
-In 11 evaluable battery-powered Deep S3 cycles, the machine
-reassociated to the same 5 GHz AP at 5580 MHz and reached its IPv4
-gateway 4.90=E2=80=9311.81 s after the kernel's suspend-exit marker
-(median 6.36 s). One additional cycle had no timely monitor
-sample. In the one comparable historical unpatched run, the
-machine fell back to 2.4 GHz, reached the gateway after about
-205 s and did not return to that 5 GHz AP/channel within 10 min.
+  WARNING: net/mac80211/ibss.c:808 at ieee80211_ibss_process_chanswitch.isra.0+0x449/0x11b0, CPU#0: kworker/u9:3/62
+  RIP: 0010:ieee80211_ibss_process_chanswitch.isra.0+0x449/0x11b0
+  Call Trace:
+   ieee80211_ibss_rx_queued_mgmt+0x1765/0x1f20
+   ieee80211_iface_work+0xa75/0x1080
+   cfg80211_wiphy_work+0x30c/0x6c0
 
-There is a separate awake-mode transport issue. The longer
-pre-patch archive yielded 40 sustained multi-target IPv4 stalls
-with association retained in 199.59 monitored hours with the
-complete probe set (0.200/h). The short post-patch window had
-three in 9.67 comparable hours (0.310/h), lasting at least
-193, 206 and 331 s, corroborated by unanswered gateway probes
-in the client capture. Before the patch, the disruptive cases
-I noticed needed a module reload. After the patch I did not
-notice these incidents. Two recovered without a logged
-intervention and one ended with a NetworkManager activation
-request, with no module reload logged for any of the three.
-The awake issue remains unresolved. The short and unmatched
-observation windows do not establish an effect of the FEM fix
-on either the rate of stalls or how they clear.
+Handle NL80211_CHAN_WIDTH_80, NL80211_CHAN_WIDTH_80P80, and
+NL80211_CHAN_WIDTH_160 explicitly by logging with sdata_info() and
+disconnecting, matching ieee80211_channel_switch() which does not
+support CSA on wide-width IBSS, and drop the stale comment on default.
 
-Thanks again for the patch.
+Compile-tested on wireless/main (7da4f133091d) with KASAN and -Werror;
+the fix itself was not runtime-tested.
 
---61e2f2de-4c20-43bb-8ff6-9f73ea2845cf
-Content-Type: application/pgp-signature
+An AI assistant was used to help draft this patch and changelog.
 
------BEGIN PGP SIGNATURE-----
+Fixes: abcff6ef01f9 ("mac80211: add VHT support for IBSS")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
+---
+ net/mac80211/ibss.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-iHUEABYKAB0WIQS7Iq0kiPIWsgkyLJJeVVR0Hme20gUCayaO6wAKCRBeVVR0Hme2
-0jnaAQDl6tRfEKQGdKcJAKIYa1eP55vC9X1S98LAS2aM0/G+wwD/R9xrTo8KWMTb
-5wO/r8Z1axroaSpPGGmxa3RIksbu1AU=
-=g1et
------END PGP SIGNATURE-----
+diff --git a/net/mac80211/ibss.c b/net/mac80211/ibss.c
+index 69c462c71e92..fc8830d8340f 100644
+--- a/net/mac80211/ibss.c
++++ b/net/mac80211/ibss.c
+@@ -803,8 +803,14 @@ ieee80211_ibss_process_chanswitch(struct ieee80211_sub_if_data *sdata,
+ 		cfg80211_chandef_create(&params.chandef, params.chandef.chan,
+ 					ch_type);
+ 		break;
++	case NL80211_CHAN_WIDTH_80:
++	case NL80211_CHAN_WIDTH_80P80:
++	case NL80211_CHAN_WIDTH_160:
++		sdata_info(sdata,
++			   "IBSS %pM channel switch not supported for width %d, disconnecting\n",
++			   ifibss->bssid, ifibss->chandef.width);
++		goto disconnect;
+ 	default:
+-		/* should not happen, conn_flags should prevent VHT modes. */
+ 		WARN_ON(1);
+ 		goto disconnect;
+ 	}
 
---61e2f2de-4c20-43bb-8ff6-9f73ea2845cf--
+base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
+-- 
+2.49.0
+
