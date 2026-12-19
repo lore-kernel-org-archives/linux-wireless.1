@@ -1,53 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.138.187.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797682658;
-	b=EfKXMcERCxNJYsOHKTQ2fWJmTOqLIyXuKwBrAvkxm1wInDPwNsNdJ2k/RjFttWXHjng5
-	 BEjKugzD2R5WCMQl90S5c+G7MZ+AL+ABaDP2IjOZAs00uHPyXf2ql8tz7CrIre/9SM3a6
-	 xlLoQtkSb7uQmfcdig3dtLFeudpfF13rls//KUw5nWk+2qyv9Yk7xQ13ANs9z376lSp+y
-	 TtaeeN/IMwOpM/4ze3d8YRHDiis/+VgkmW2CrkcqEdKlcumU8SgUfNnpHF61//pEREWuo
-	 XGdB9wmvk1W+HeKtc37z69CxhaHMhNzrgCbd1EanCpn1jhz/iguLz6EtYUxx6zBMW3w==
+	t=1797682916;
+	b=mm/+o1RK+fDE7aXVDMv5dgDddFuq42TuT7ZLfUo9VvD8AibyinMIusL6jmtdjPPymZwG
+	 RDoM68GGU0T5WliFcM2d3DNvnDrJDHUmsCwHQCT3IL4QwDaur3enxPqY0YXregFMjdJkX
+	 KrGUNOat1rycgujRZdeukQ1JGOGUKAJmyun9wUgA31NgB2mFXyN1ZWhGb/NAaKpQ2dPQT
+	 Nc2g2LLwtFsx39leUJcesgWPPruBk5B+1vfu3jDpUDpGJGDMdVpTDvgyFPZ+Fquceidh0
+	 iRmlTYdEbY03qgGvmM/I/Lnk0E1/qOi/FJ6zoJSR9/eJyTRUcqOhCaR/by5LqIv2bKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797682658;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bgAMEUzGtvL0qoOEiCyzYXo1ZyEuGx9l0QMsjrwwT5s=;
-	b=YND9B+BfhzXAEIxbUuhGqUMgHhPu5fy2RafHbMDMlk5nAjCtOey3nMsdWJ4f38H9xvct
-	 m6h9kHoQoYzM6uU1hwA8VhQqJAZmHsfLokqXVpBjoG/eK13nNEL5wto2VOLAggy3VfnfT
-	 QQU6zMf8uWLx4TgAZERWonwVAE1ZG2+rlzWADJyMpqk35IP4exDZ+Ox4r2U28OibQknsL
-	 ubMFldi4EufcBTUUT5usxl1FQQeDT7e5XSB2/5M6ok8gZyE5NtXjCQhfpIwBKaFdMI3D/
-	 YaLbg46s8c9Soe6SBENvy35ighKKL1f+lxWbZU+TFGbZwgG+5KqvsQkihqULLGFws9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797682916;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Sender:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rORllWoOT9uuBMLenQqhXtz7K5TlYV1mpQMcOnkayEs=;
+	b=W/d6rQouYsV7tjlv6nozRcGLTK+FE2eMRqUJq7GfqjgSkKoltONdDGU+q1qNIOaTiTe6
+	 mEbKWIbqnm2D0mpSwDpYd8bqJbEXi/lqfIetvdhs3YMe/sw0Zjaq1fPGgjg8PpHtergaF
+	 GYhwZQcZvop7iC/RAMuf/QfC1bbMzrcR7UjncZTcXt5hvnmnXNk+HeV804LplTg7Z53T/
+	 H6GcyrrsLHWRvo+E81m6on7ZjTVqTIf+Lp46RZpHUbKSlpuyWBCO7Bv5rrY8WqvEyF5PD
+	 eIqv/sHBFhQqmMyYaD8TfeHBF++VZ8ZuN4B7cHmwcwjta3WQZWS+a93/qV2KMoDf9+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=168.138.187.110
-Received: from sgoci-sdnproxy-2.icoremail.net (sgoci-sdnproxy-2.icoremail.net [168.138.187.110])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id A36B0606A32F;
-	Sat, 19 Dec 2026 12:17:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A36B0606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNsEdp8y;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15462606A32F
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 12:21:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15462606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNsEdp8y
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so17015305e9.1
+        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 04:21:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=bgAMEUzGtv
-	L0qoOEiCyzYXo1ZyEuGx9l0QMsjrwwT5s=; b=ddprC4FUz9E5UPNawtQmjpIa3v
-	Dq9OJ0m+sIyvF0WEpM5ubLkXnys6eSaVh2b/FsEfUi+aRA9Qk6aIX9tiavqzmN0M
-	cEevDNhBYe/DHIl6J2EkkkghkCgLM1aJBTUCRP6i57xZ1nrL1VxJjxPPLP0OlohP
-	Hyt64PBTbIgU7URAE=
-Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkC2X@zOdSZrSpsFAA--.20879S2;
-	Sat, 19 Dec 2026 20:17:18 +0800 (CST)
-From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
-To: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org
-Cc: Lachlan Hodges <lachlan.hodges@morsemicro.com>,
-	Jeff Johnson <jjohnson@kernel.org>,
+        d=gmail.com; s=20260707; t=1797682914; x=1798287714; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=rORllWoOT9uuBMLenQqhXtz7K5TlYV1mpQMcOnkayEs=;
+        b=SNsEdp8yX8Zr1qcef2aWXWYK7h/WU4Da99mip77stn/Qz3uuC3NEsb1PgsAam3KHFL
+         vaRU0us2iRJchEUOGhiM6DL12r8pKkxBHMLVig5RvLxXbxkMhrkxQK+11mXJXDZBbTuq
+         Q8WFtALBoBu2qAvUdyLIDT8ZKObh53iHQGfxXzmBw9Td/exwDrks0J7hUO1rzglhCLQV
+         3l7ySDCujX8P0wZLaAT0yv5kNUbJD5k6id7zS82snNOxmJWevdfEGW3OJNtGwmAbisM+
+         v2RGShmTnL/cs28B8DnKNfh90cvEnRtK7Q3dysyJDKrg6GUva5z1qnY2kxSaOD9LhUTB
+         oZ2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797682914; x=1798287714;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:sender:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=rORllWoOT9uuBMLenQqhXtz7K5TlYV1mpQMcOnkayEs=;
+        b=WEIfYLeri0gbV1bG6atbA51mH/GFVascKG5Tz5GTqlR+EgivAOEaint5JfHW81GNpW
+         dOyv7bYlRTZwXvnzcVYMZhn4Zw9+raW5240XeLK9yFvzpJkEqnAMoxyrjfFCC05VaEbl
+         y/4CtinbshUbdsvN6twLKK2JKMGqagj0QLJR+sU5jrmF1nuAt3UJc/b7mnocK2YFEyK0
+         M8dAtWVrirshCVnpwBuxUmjGA+EAsNEBwMgC8/QFIVP48i40uJP9GV2MQVeeFVWmgiGC
+         bxZyZxBA/HjrGV3PzpPAfQtVRXs3NLNbo7xhfxdsjO+nv5rlK3dQ9qMFojF740ocu8kP
+         0l/w==
+X-Gm-Message-State: AB4q+uFaryMkIphK6N1BEpJIDCn8kyhvmIB9XYiIVdBpfrWzRZysLKic
+	qyRU5/W0jQkKfVB6obaB3+VZHDECb2/PN1NKfreemc0O6gvnmu10vpFSHuVwW8M=
+X-Gm-Gg: AZFdTZcUAgVbU0VJpvtUGqym6NnZBLbR9b/62x/TKcGEnfGfYG+78alwQew3eYpA//1
+	8pMhrADyb0Z34/OcJ/qwRQXMJxefFT7NeNrXNgtl4XgoG1F/WfsC0QesOILHnSVgvdf+fSwvnUd
+	tNiHuNhw2MvTkfPPdlccNa8Z4bv53+waauoT7zjs6lteQ340usNxm3sRUVgRL9Zbcni5q0AK/1m
+	ndecaWvkI2WLUCbmunKdiD9i/MK5J5IaDeM3oCJ52LRzJws9XebUSQwTDRn0bqdMN35cqRHh0E8
+	dUi3ZeAKFEo/P256lq4879KjTLtxsIWxjQs5g+uruweD/6FxjMxp8N00dUjn+AUnJWFj3ntIGjL
+	mmApBb0irr0aHaRyP/ythi713xP4iINMOBqoG+PXFsZ5qlJPCH8Ppi6UZm56djRkaRTqLAcxY4T
+	U9sb7s/JeNn68FRvzJYavd9I1lvvZa/zTeVgjiLi2TvgWhXJ3X5l3AVi92Wa16/8cUgWKDAp2Bn
+	/qzU4eQoyH9ywgsaduWr6wb8y2BMzBWl5H6VaANnPewkJgP+FFwXmuooVSNKX+2b0rnYikRbs8Y
+	1PyzfGiJm9NfIylDSIQ8wbUDEwyKGmhR2nOwZggTnC8k+NjYnERKDiweBqJjrFTEvnZ4Ru0SkK0
+	oAY2BgioZ0685oHYjH21P+/ZzcFjHy6ibcHt7sW2wp+PFi2V6ihWgjan1p4GEeZshhg==
+X-Received: by 2002:a05:600c:c173:b0:4bc:2553:87af with SMTP id 5b1f17b1804b1-4bdb257a0e0mr21992515e9.33.1797682914292;
+        Sat, 19 Dec 2026 04:21:54 -0800 (PST)
+Received: from nn ([2001:1ab8:1003:0:5454:f357:ba89:4e22])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm12213235e9.3.2026.12.19.04.21.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 04:21:53 -0800 (PST)
+Sender: N B <gen.benner@gmail.com>
+From: =?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Bin Yu <byu@xidian.edu.cn>
-Subject: [PATCH] wifi: wil6210: avoid cfg80211_chandef_create() for 60 GHz
-Date: Sat, 19 Dec 2026 20:17:18 +0800
-Message-Id: <20261219121718.307644-1-26031212453@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	Simon Wunderlich <sw@simonwunderlich.de>,
+	Oleksij Rempel <linux@rempel-privat.de>,
+	Kalle Valo <kvalo@kernel.org>,
+	Felix Fietkau <nbd@nbd.name>,
+	=?UTF-8?q?Miko=C5=82aj=20Pisula?= <mikolaj@pisu.la>,
+	stable@vger.kernel.org
+Subject: [PATCH ath-next 0/7] wifi: ath9k_htc: fix a timer use-after-free and cut WMI round trips
+Date: Sat, 19 Dec 2026 14:21:38 +0200
+Message-ID: <20261219122145.2089392-1-nerijus.bendziunas@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -57,68 +104,78 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkC2X@zOdSZrSpsFAA--.20879S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KrWkCF48ZrW3ZrykuFyxGrg_yoW8CFWDpr
-	W8AFWqk3WUtwn8Ja15G397GFW5Ja1DG3s3Cr1vy34F93WDCw1Syr15W3W5Cr45JFZFya40
-	qFsYyr45JasY9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9vb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
-	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6ryUMxAIw28IcxkI7VAKI48JMxC20s
-	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
-	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
-	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
-	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JV
-	W8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU0IeH3UUUUU==
-X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAQUMBWslR4FJoQADsu
 
-Commit 92d77e06e73c ("wifi: cfg80211: restrict cfg80211_chandef_create()
-to only HT-based bands") added a WARN_ON() in cfg80211_chandef_create()
-for NL80211_BAND_60GHZ and NL80211_BAND_S1GHZ channels to catch remaining
-non-HT-band callers.
+One fix, two debugfs counters and four patches that remove register
+round trips from a channel change on the USB devices. This is the
+follow-up named in the cover of the previous series. The three groups
+do not depend on each other.
 
-wil_cfg80211_init() still calls cfg80211_chandef_create() with a 60 GHz
-channel to initialize wil->monitor_chandef, triggering a WARN_ON() in
-net/wireless/chan.c on every probe.
+Patch 1 is a fix and stands alone. A fatal work that waits for
+priv->mutex while ath9k_htc_stop() runs arms the tx cleanup timer again
+after stop has deleted it, and the device is later freed with the timer
+pending. It is a second way to the report fixed by commit 176a947f3d98
+("wifi: ath9k_htc: fix use-after-free of tx cleanup timer after failed
+start") and is still there with that commit applied. The fatal work can
+also be queued after stop has returned, so the timer is shut down at
+teardown instead of reordering stop.
 
-Initialize wil->monitor_chandef directly with NL80211_CHAN_WIDTH_20_NOHT
-and ch->center_freq, matching the mac80211 default chandef helper in
-commit a6d4291eae04 ("wifi: mac80211: don't use cfg80211_chandef_create()
-for default chandef").
+Patches 2 and 3 add counters: WMI commands issued and timed out, and
+frames dropped for their length.
 
-Found while testing with syzkaller in QEMU. Compile-tested on x86-64
-with W=1 (no physical hardware).
+Patches 4 to 7 cut WMI round trips on a channel change. 5 needs 4. 7 is
+limited to AR9271, where the skipped reading cannot change the reported
+noise; on the AR7010 devices it can, so they keep it.
 
-Fixes: 92d77e06e73c ("wifi: cfg80211: restrict cfg80211_chandef_create() to only HT-based bands")
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
----
- drivers/net/wireless/ath/wil6210/cfg80211.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Testing, all on AR9271; ath9k (PCI) is build-tested only. The
+measurements ran on the series backported to 7.3, the debug objects
+test on this base.
 
-diff --git a/drivers/net/wireless/ath/wil6210/cfg80211.c b/drivers/net/wireless/ath/wil6210/cfg80211.c
-index 9ac33d827..76c9fb000 100644
---- a/drivers/net/wireless/ath/wil6210/cfg80211.c
-+++ b/drivers/net/wireless/ath/wil6210/cfg80211.c
-@@ -2812,7 +2812,11 @@ struct wil6210_priv *wil_cfg80211_init(struct device *dev)
- 
- 	/* default monitor channel */
- 	ch = wiphy->bands[NL80211_BAND_60GHZ]->channels;
--	cfg80211_chandef_create(&wil->monitor_chandef, ch, NL80211_CHAN_NO_HT);
-+	wil->monitor_chandef = (struct cfg80211_chan_def) {
-+		.chan = ch,
-+		.width = NL80211_CHAN_WIDTH_20_NOHT,
-+		.center_freq1 = ch->center_freq,
-+	};
- 
- 	return wil;
- }
+  1: with the fatal work queued inside stop by a test-only debugfs
+     flag, the timer keeps firing on the stopped interface. On a
+     kernel with CONFIG_DEBUG_OBJECTS_TIMERS, unbinding the device
+     then gives the report quoted in the patch; with the patch, or
+     without the flag, there is no report.
+  2: the numbers below are read from this counter.
+  3: with wrong-length frames injected by a test-only flag the counter
+     rose by the injected count (same patch on an earlier base).
+  4-7, patches 1-3 against all seven, two alternated runs each:
+     110 monitor retunes: 187 -> 182 WMI commands per retune, time
+     unchanged. 10 passive scans: 1473 -> 1119 WMI commands per scan
+     (-24 %), 2.16 -> 2.05 s per scan.
+     171,243 WMI commands across the four runs, none timed out.
+  All seven: 20 interface up/down cycles per run and 10 minutes of
+     continuous spectral scanning, 199,680 samples, no kernel message.
+
+The patches were written with the help of an LLM coding assistant
+(Claude).
+
+Nerijus Bendžiūnas (7):
+  wifi: ath9k_htc: shut the tx cleanup timer down before the device is
+    freed
+  wifi: ath9k_htc: count WMI commands and timeouts in debugfs
+  wifi: ath9k_htc: count length-discarded frames in the RX stats
+  wifi: ath9k: name the register multi-read limit
+  wifi: ath9k: check all tx queues with two multi-reads
+  wifi: ath9k: batch the read-modify-writes of a channel change
+  wifi: ath9k: skip the old channel's noise floor on AR9271 fast changes
+
+ drivers/net/wireless/ath/ath9k/ar5008_phy.c   |  2 +
+ drivers/net/wireless/ath/ath9k/calib.c        |  2 +
+ drivers/net/wireless/ath/ath9k/eeprom.c       |  6 +--
+ drivers/net/wireless/ath/ath9k/htc.h          |  2 +
+ .../net/wireless/ath/ath9k/htc_drv_debug.c    | 25 +++++++++++
+ drivers/net/wireless/ath/ath9k/htc_drv_init.c |  7 +++-
+ drivers/net/wireless/ath/ath9k/htc_drv_txrx.c |  5 ++-
+ drivers/net/wireless/ath/ath9k/hw.c           | 41 +++++++++++++++----
+ drivers/net/wireless/ath/ath9k/hw.h           |  2 +
+ drivers/net/wireless/ath/ath9k/wmi.c          |  2 +
+ drivers/net/wireless/ath/ath9k/wmi.h          |  2 +
+ 11 files changed, 82 insertions(+), 14 deletions(-)
+
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.34.1
+2.56.1
 
