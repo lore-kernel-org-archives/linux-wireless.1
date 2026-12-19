@@ -1,60 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.120
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797685066;
-	b=H0NtQzK28r41AsBuwVJQVMjAcAtri8Bo5Xz1ACwhSWQN5v2oHiTeY6FqxBVjaCHTIuuA
-	 psoCqi5EZ5+pdjZp8b6CnlVuHJaklUzciYtwAH3VoA9zj+a360qy15bSuRuyT5IgCmpj2
-	 vax6p1vPwLWfnZ9CEfd33BTgjHGJr8WDGUk7aPRW+NAsEwCb6SkRK0Kh6orPURpcWb1lZ
-	 NJCL/RCpS1fbc2Q+6UJbkulH8QuzYgSNjvxnL2UW43mEaSN2z+R/htZAarSM3XF0AJepb
-	 +9LL8VcRVe9f/KfDHcQOgacsB0xUFE6dgnKOVx05k2i6SQKXFelordZziFFswu4s/eA==
+	t=1797687748;
+	b=YvlO4X+T/ciylYGZG2Y6G6/G86kmAaKpbtVITXpoq49s/UR7SFEjFaQhmU5zSsP2XNxj
+	 tbJatNW+wf2fLl0O2ZYts6Cn+ksS3gjSdXmlHJ+g4WOrGKo4UWwXstAfE12C/iLR4NJVT
+	 lFIOq01LxewWdiyLNp/9qwPeHm8ySQgxkJBLrH4l2DQAXTyMvHErN1oh08enBLYmDJHDe
+	 7BQG0KIpisQhhYglNM1AUWX5968zyaEBrUhYKI3d0XtmgSGyzFNDpBQItvzu5F6cSBtOu
+	 9Mi3KaIHwty2LQC4atHwu6kFGbjOOns3VHF3ChgAoGfhLwz17B+PL9S5IzKnI/Ow89A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797685066;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VMg8u37uNLhErhwNk12ns3JFcdZEQJ7uH7/XllhkcWY=;
-	b=dTmsCj6QnQStTxFT58BGzYnDyvMXsoyXTnfWKhj8yE4+tZjpT1wq5Ul/iWdvgE+sKEmL
-	 PP0AAaXLbFJvjsQ6y02y7fmtouodLdkN6q6KCHyeX6ZE5daKzNVRm2OvE4Jp3STeMCxUk
-	 dgd0HxY30MUDBhH5JQUPwSQDRQ96Iu8SRqFxaNKYl6mbBQzbDyOUELx0zVawgWxRoz43n
-	 kAtww+iK7esR9dxTmwvx1afL6RcmQIgCMpovuthMydOr23bjThKqMKlWLKoiElFi/aY3F
-	 yc7L0hk+d4XG/QSWh7P5YTb1umZfNtP6n+RQmGifgB9b48VZlxF2xrbbNoYYvwCS0Lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:To:Cc:Reply-To:Message-ID;
+	bh=8iGyzAdUXUh6nj6al2jbDx0LU9a0BLXHMjD+bRA1E4g=;
+	b=qXyun2qcl4O1FIaVGekxIjsnO3s78YxGeSrHdxg8JsRD6wWpz8hqfOWb6t1QwNeIWmCy
+	 e8lhs0psq3D0ga2j+BDJX4M0ViupisWFkwFPzEYnEScIjORHI1hlPNu8FLslsveUL+FNJ
+	 iKSorszs4draOklSVjoCH4E0m0gzgz8pHw4IMTMLtLaK2zhEQD0kglPYteNjDiYT7BbZO
+	 dHI7+81e+BHwpyLMzt4PtWORBtH8OYZttEAsLbZxrxvVk4z7SCVgEhDOctqy5YFkJ8Wms
+	 2NY6rCtlZiq50mzDTzN47/4MQx1Tn0eOV05GWLV0hxrcgsDYrdtbJy6urjTat+onZWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pm.me;
-	spf=pass smtp.mailfrom=pm.me;
-	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=ffLD7L7s;
-	arc=none smtp.remote-ip=79.135.106.120
-Received: from mail-106120.protonmail.ch (mail-106120.protonmail.ch [79.135.106.120])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=konph4Nv;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7834606A32F
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 12:57:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7834606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F87C606A338
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 13:42:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F87C606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=ffLD7L7s
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
-	s=protonmail3; t=1797685063; x=1797944263;
-	bh=VMg8u37uNLhErhwNk12ns3JFcdZEQJ7uH7/XllhkcWY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=ffLD7L7sn+w18FQAYg7UrOW4gsSKOzvo1aLj6Nks62ZSCb0Q9J3Gp1VCOec9iqV+X
-	 Ce8jADsUmNHNUaBuoKSYcuEV8VkCoFbWgzcCHvcLzfiS3C6YgzhKNgH5j6i5dv9IFe
-	 vcN6w+ozWxnNwuaCi80iv4LvefHwPUEk54EdK9Rj5TWeNCIJaEMihNmZPOLvhO4DXI
-	 rmK0k8HP3Xw6jrn4ubkWORyc2Y4vRVfkMuJljtb6B0IISxfkNCtoWqX42azFVFEDxR
-	 +Obw9QSkO+KONrime8TpU1xnX+InnJDN5R0jISK+TrGZ0nbH2QaRvhE0nm/U7pMV+A
-	 qW2jg7fA4CoIQ==
-Date: Sat, 19 Dec 2026 12:57:36 +0000
-To: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-From: =?utf-8?Q?Fran=C3=A7ois_Bouchet?= <fbouchet@pm.me>
-Cc: "ath12k@lists.infradead.org" <ath12k@lists.infradead.org>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: Re: ath12k: WCN785x stalls ("time out while waiting for fw stats done") after AP channel switch, blocking rtnl_lock users
-Message-ID: <QYRvTW8nZHT9Mh1irW34oy8WITARE1Noo6UxkdheV4j5rkkpaKlM7-sNZv-GcJvkQVMPfC3cIqAC6RiyeBg8CbcqfH5hb4GlriztbZCVx6U=@pm.me>
-In-Reply-To: <f4391d71-5b06-46cd-9312-3d475d8134ea@oss.qualcomm.com>
-References: <YaMqv8hcdyG7wvXzU0PvKiXimfTGLYy62IQGU9pCD7uQsFpYjTa7IB7IlpCKdxIHQRxxW3rZJxLrqLebsvGElVbjxdolQzxeO4YBq0vBbD4=@pm.me> <f4391d71-5b06-46cd-9312-3d475d8134ea@oss.qualcomm.com>
-Feedback-ID: 68165238:user:proton
-X-Pm-Message-ID: bfc0d1059bb41de54ed7952590e81624a3cf582e
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=konph4Nv
+Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b53479b094so101434a91.0
+        for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 05:42:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797687747; x=1798292547; darn=vger.kernel.org;
+        h=message-id:reply-to:cc:to:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8iGyzAdUXUh6nj6al2jbDx0LU9a0BLXHMjD+bRA1E4g=;
+        b=konph4Nv0Eoye8rdXy1YvGJyft1ZThMKLl11rHfgcGucuS2n/+h4V01CbexDzTMhdF
+         kNNNPTQZ+rSs2bLvBD+nfoUarFG4O10gEBeIKV/GOobNuncDHHjubdP6cFmLfKrIBqM+
+         CHhsc4aLFkeHPRmh5xHx1Q0ARYAmVNx/QaYeJl4iQWrBy/l/PQYIteYTnbbDfpeOxV/9
+         EhZ4TA0xnXBPCvSml5EfAkFhv6zU7VqcP78s2qb5Kyf98GJt/KHOvds1++B1lhYZy9YG
+         No3qOqCoH3tFZH6kv3DiLaGmQGGkSw8L3elwoQyO4Bh3teeQMw9TSbDmuVNO1oqJKTki
+         grQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797687747; x=1798292547;
+        h=message-id:reply-to:cc:to:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8iGyzAdUXUh6nj6al2jbDx0LU9a0BLXHMjD+bRA1E4g=;
+        b=l2uZKyYY6DmD9V8mIi0Grc7fXJDECUAIDLP+U5coJC3zSTOWw5NhyinIY+0kQMFxJd
+         L8yifGWmUOsDXkviX3oAM8mqswoQTbPYp07HAKJLOvJ+3/zH1Zwg8uS7IDJ02BVFlLPM
+         tbhxCior9F55JuSME7etUGm9RXRSnAVb58KC85o0WA9yrLNGlOjHyE/OVGvwCLxwxAd2
+         DD0YC81tkpAbDk457b92Ih0y6ZtIuqAZPx/0IiXLQcSGCBdhZU4SqBsktMlQozBR01Op
+         TBxnYUhnUmqO4ATYCJvtp41b6UqWJfC4fNEvnS7CXOCoBMYmP6UUB/uaPIMA4+/jK85k
+         ewgQ==
+X-Forwarded-Encrypted: i=1; AL+hErECjyKawbcITZxmvegORgtjwHUGolWogozRZyF3HcdY1Dwg2fxAJM9tBWiH2mUr98aosYMtAyp5ndZwJr+eGA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEI2TAiuebKRNJnnzrx9nc702KtLilwatov83Pmw+QZv3/8LD1
+	4866KYTXfp3O9F+2fejeA1NUSJ3U3QLEmGHe/Bu27Rp05UqF3SWSe6lAZoaTJDq9DXAoPg==
+X-Gm-Gg: AZFdTZdp2t533fBfVSqHaoG2gGBGNlvHEw5/KoLB+4pfAWYgjNg7QWG3H1Ucse85z4F
+	wW1Yj5jKKerC5N0as0827Kw0lAYhB9vUQHMwGXZ49BsRATsm3gfU5ycn4dhGVH3xpqVLCVDfM2n
+	fLfkPg+LTao4+Us2fzZf52MloBsRX4rxofOZe8XVrInhnj0GflInLpaROBGykY5l5hMcFWXutwK
+	mn7afDDaq3ATtt7oqacNtr0qC6jmN5IFiT4R2QXZIvVXYv9Y6T9d3Gl8btgCIC0bDqkBuO0k/QI
+	G1k/DYDCEo5/A+NZyoeevYHvH+KZBkWbPVBKNDMfqUPIF8jenIF/MY4Ud5iJHc0enuNqjhnoF49
+	9FowF2rzp0bD3wXNgXq8rxk6VwCigIg+kqepuvpUYpVPl2C8kV28zLSRGUcv5RTQLlL6HOcxjTn
+	AXxeKEHOhfTFk/u2MptXWmR2VAgBv1dBHmTbG9QSf9b1s9BxYHwuD/3o5Dc4944KqsTB4kCYN7s
+	FMtS8CMQw2EjvANHeXGEAfk56J3Myj1LLGMXDK1z0r06TsJ8m8RmiRFdl/MrTGs+o8zRDlNQC7I
+	CSyLvM3JtLwhrd6kh7uppIYTsOXoWiBK
+X-Received: by 2002:a17:90b:56c3:b0:3b0:9409:6969 with SMTP id 98e67ed59e1d1-3b9b4057f30mr1005704a91.19.1797687746746;
+        Sat, 19 Dec 2026 05:42:26 -0800 (PST)
+Received: from [10.31.1.2] ([2408:824e:4509:a8f0::34e])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afba3asm4135326a91.6.2026.12.19.05.42.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 05:42:26 -0800 (PST)
+From: Alex Ray <rayalexs@gmail.com>
+Date: Sat, 19 Dec 2026 21:39:28 +0800
+Subject: [PATCH] wifi: ath12k: dp: allocate the tx_status ring shadow with
+ kvzalloc
+To: jjohnson@kernel.org
+Cc: ath12k@lists.infradead.org, linux-wireless@vger.kernel.org
+Reply-To: Alex Ray <knightac@live.com>
+Message-ID: <d85fce45-5d62-412b-b924-3c34e6e6df6e@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -63,64 +92,57 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 
-Thanks. Filed as bug 222450; testing the suggested patch on 7.0.0-44, waiti=
-ng for a natural DFS channel switch to confirm
+ath12k_dp_setup() allocates one tx_status shadow array per TX ring
+with kmalloc(). On WCN7850 the request is about 1 MB, i.e. an order-8
+contiguous allocation. After a suspend/resume cycle under memory
+fragmentation the allocation fails with -ENOMEM, DP init aborts and
+the radio never comes back:
 
+  ath12k_pci 0000:03:00.0: failed to init DP: -12
 
+The array is plain CPU-side storage with no DMA mapping, so allocate
+it with kvzalloc() and free it with kvfree(), letting the allocation
+fall back to vmalloc when memory is fragmented.
 
-On Monday, December 14th, 2026 at 07:16, Baochen Qiang <baochen.qiang@oss.q=
-ualcomm.com> wrote:
+Tested on WCN7850 (Lenovo TB710FU, SM8650): five suspend/resume
+cycles with about 3 GB of user memory in use, no more DP init
+failures.
 
->=20
->=20
-> On 12/12/2026 1:52 AM, Fran=C3=A7ois Bouchet wrote:
-> > Hi,
-> >
-> > I'd like to report a reproducible stall with ath12k, triggered when the=
- AP performs a channel switch (CSA). It reproduces with current firmware fr=
-om linux-firmware.git.
-> >
-> > Setup:
-> > - Card: Qualcomm WCN785x Wi-Fi 7 320MHz 2x2 [FastConnect 7800] [17cb:11=
-07] (rev 01)
-> >   chip_id 0x2 chip_family 0x4 board_id 0xff soc_id 0x40170200
-> > - Kernel: 7.0.0-44-generic (Ubuntu / Linux Mint distribution kernel)
-> > - Firmware: first seen with WLAN.HMT.1.0.c5-00481 (2023-12-06, Ubuntu l=
-inux-firmware 20240318); still reproduces with WLAN.HMT.1.1.c7-00108 (fw_ve=
-rsion 0x1103006c, 2026-03-06) from linux-firmware.git
-> > - AP: Freebox Ultra (Wi-Fi 7), two 5 GHz radios at 160 MHz with DFS ena=
-bled (36-64 and 100-128 blocks), MLO disabled
-> >
-> > What happens:
-> > Whenever the AP moves the client to 5660 MHz / 40 MHz (channel 132, pre=
-sumably after a radar detection), from either 5 GHz radio, the driver start=
-s logging "time out while waiting for fw stats done" every 3 seconds and ne=
-ver recovers. NetworkManager ends up in D state and the desktop shell block=
-s in rtnl_lock, so the whole GUI becomes nearly unusable. Disconnecting and=
- reconnecting does not help; only reloading ath12k_wifi7 restores normal op=
-eration.
-> >
-> > Four occurrences, each with the first timeout 4-5 s after the CSA:
-> >
-> > Old firmware (WLAN.HMT.1.0.c5-00481), AP on 5320 MHz / 160 MHz:
-> >   Nov 15 17:45:54 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
-ITCH freq=3D5660 ht_enabled=3D1 ch_offset=3D1 ch_width=3D40 MHz cf1=3D5670 =
-cf2=3D0
-> >   Nov 15 17:45:58 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
- waiting for fw stats done
-> >   Dec 10 23:06:52 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
-ITCH freq=3D5660 (same parameters)
-> >   Dec 10 23:06:57 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
- waiting for fw stats done
-> >   Dec 11 11:30:17 wpa_supplicant: wlp7s0: CTRL-EVENT-STARTED-CHANNEL-SW=
-ITCH freq=3D5660 (same parameters)
-> >   Dec 11 11:30:22 kernel: ath12k_wifi7_pci 0000:07:00.0: time out while=
- waiting for fw stats done
-> can you please try
->=20
-> https://lore.kernel.org/all/20261020213505.31624-1-birk.skyum@pm.me/
-> 
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alex Ray <rayalexs@gmail.com>
+---
+
+Note: this patch was developed with the assistance of an AI coding
+agent (root-cause analysis and patch preparation) under my direction.
+I reviewed the code, cross-built it and verified the fix on my own
+Lenovo TB710FU (SM8650) hardware as described above.
+ drivers/net/wireless/ath/ath12k/dp.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/dp.c b/drivers/net/wireless/ath/ath12k/dp.c
+index 83f9edfab..523e45cfd 100644
+--- a/drivers/net/wireless/ath/ath12k/dp.c
++++ b/drivers/net/wireless/ath/ath12k/dp.c
+@@ -1138,7 +1138,7 @@ static void ath12k_dp_cleanup(struct ath12k_base *ab)
+ 	ath12k_dp_rx_reo_cmd_list_cleanup(ab);
+ 
+ 	for (i = 0; i < ab->hw_params->max_tx_ring; i++) {
+-		kfree(dp->tx_ring[i].tx_status);
++		kvfree(dp->tx_ring[i].tx_status);
+ 		dp->tx_ring[i].tx_status = NULL;
+ 	}
+ 
+@@ -1561,7 +1561,7 @@ static int ath12k_dp_setup(struct ath12k_base *ab)
+ 		dp->tx_ring[i].tx_status_head = 0;
+ 		dp->tx_ring[i].tx_status_tail =
+ 			ath12k_dp_tx_comp_ring_size(dp_params) - 1;
+-		dp->tx_ring[i].tx_status = kmalloc(size, GFP_KERNEL);
++		dp->tx_ring[i].tx_status = kvzalloc(size, GFP_KERNEL);  /* TB710FU: order-8 ENOMEM on resume reinit */
+ 		if (!dp->tx_ring[i].tx_status) {
+ 			ret = -ENOMEM;
+ 			/* FIXME: The allocated tx status is not freed
+-- 
+2.56.1
+
