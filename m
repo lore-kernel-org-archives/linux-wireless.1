@@ -1,112 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797646583;
-	b=h9ps1IlbKEdRWYKZ1/aSTk4zjZiTkggByZGZiXTz8AUi5hlMvXn+nLYfJ8SJ2aGJeYZ9
-	 JxTACnQ2H9Y91uXPa1+vHMgDXrER6InAHiEGXq5RBP6O8xZhmUVt41G5bi8+GOuQ2/sxw
-	 UYHsnFAjVC7awE+Hu2UCRZF6mVA9njPBBIFOVvho3gkFrnYliJzYAm4D0yL7hYGdoLvTW
-	 UKLw9r+nysThTuoK+DBVWl2qtQj/3dSrtyT7BFUH37ACSxNpxvif/sc515W+5CUlwG/Zn
-	 AJQ8pUbuVri/jMHAfXgu5sxSYQ9ZzQvdAgLVtiueE3oAebqRtNmdq9kEya3cB2966Mw==
+	t=1797646589;
+	b=INIfdMjdk8wsVWvuaYVb2+XQMy8u3DBrGRDLJZUhE15EYDZga5ZFyP8leMP9ch/M8e8H
+	 Z1Dspj3V3omBEhYEQJYv9OTwKHbLh2jY+4bx/9qbHNN4z9yQjUvBnBy6edwLv8L+bpTMW
+	 +ZQnZA+6Jl2HF3FxMSzcaXVPhhNm17lQRjU9QQFGWDPpBDRw+qht86wJJbyE1FYIoPOYf
+	 IQsO69T2ecErw1x0fOERtgHDoNM5jLJn9bPRLhQWmLYY6mfMNjBLA0VflIdEUfDrXhkmb
+	 2N+Q9MrIdgemiHni0y8a+Vpv49OLrFihD/O0ZtzQDvHpyGXKnKTdLF8Ck44WkgXjlzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797646583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797646589;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=jCaAEWpa9Bbb5U6+SEXtfNCh35YaUQ1vepNJh69KEyE=;
-	b=ftPgh8lR3VI17nMphTBa9pBgnst8pVdvAbqzg6LEFytA6vz1nZHVNwbIU6YgP6fUdI4y
-	 i9ybRqTFRc3kPaI4pBWpbSevZfln7uMlZWjnGPfxXSVfAYSYgwf8+lN9WPouNe0kgzzZ5
-	 9NmZjHsRj4J7ZQ5yMJGYUHr9jEtSotT0AJ5W1Hvpue91RNvca0ER0XsWhB1dCArYTjME+
-	 YHHTX1l6gpu0VIoOK5ZbfxzqqDtS73n5cp4phHwn2ZN9ftr6JypbCx8b7hTkR732rpy/m
-	 aiU3MD3+uOrT1A9x/uDt+rMlGnP/kQc9akgSAoM1Qu5XZR2dltaufbaUVT/BgCKYHDg==
+	bh=L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=;
+	b=x1bBsPDfEb38JwANgu/XhV8PhOhLqMQ4zoMnvR4nInGo9VNRGvYyUXlaLW4gBep0hmoV
+	 XzK2o9PgJ7EauU6KHnsGP8juPu3cGYoEbozIf7OnX6MAgM2x8Z4oJ38bDNtD239vBt1Qq
+	 7gOwxg8W1mKn9uW1M2RPneBEHKpe0h95Y8+9v4UiT2Z2skXxWuG12cGtZnGapRG32R5Xk
+	 bKNwlFuGHfWsdBWUnB0Zkd4hBu5ZQ1WQxwcfl8QEUjwf4HMWlfnCVB9B/kcIV2OJ9mXgt
+	 MicyvaSodKKKNOsgAVQlcD2lQihJlZiYOwfMQnnaRXhVoRYrCsOziG1z7rqCEvRx6HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pyNHcRoj;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gj58RUVa;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oiJmfIQc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jALOkfdl;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817EB606A32F
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 817EB606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE23A606A32D
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE23A606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pyNHcRoj;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Gj58RUVa
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINR8sG013783
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:16:21 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oiJmfIQc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jALOkfdl
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BINRGdL637999
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:16:28 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=jCaAEWpa9Bbb5U6+SEXtfN
-	Ch35YaUQ1vepNJh69KEyE=; b=pyNHcRojSL1zeeMQ7U0X6QZASmOYiSgPtwRnyt
-	CROJzT+QNqPr37f+OFkZxlD0NqwiMMI00x27h/GRHT4G3MW0lv2HWUaJGAKTpdUb
-	pp5gg7Z9FtgNW0AXLUMtK8Jwqb3m8gPQbLFfPnU9hba3NLnrKuTUcUKrg+MmXNrF
-	JYlyLDtwHsrtyXho3tcSIhSzA8ErJDQjk9lKDb1wHtX/lCec5W1yBD3ioE5lpWcZ
-	yCsWHzAHcV+iZtqDhmK+tM3YvbTZv0vwFy7mekQzZivnRs8DJBmuDzHwVrFO4LuS
-	lDA0zcgRfKdCNMtrJjJLEXAAj4ed+iHWhBhv6YnKKjXBnyng==
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=; b=oiJmfIQcirN/7/Qv
+	PRcf38wQp0EfTEZA2r+Z5AT27aU9Ez46rauBTGJI9eMZ2MkRkfoFRqrtqvIaECD2
+	+r5GcFbs1LgKBhaU+Pw1/FPSK4RNwRxwmpKoAuISdwbvkguTm5ANQx0bvfPliPVo
+	L7jGdxYq3Qk0lCemOSdUKFEwcZQQB1AWbbQNqrEGx157j2uVK6tHf+YHwzG1hxlE
+	hc4wX59v/IyznoeBcvTnntiAxZVUXUkmYxN7FBm+RsIZB5BO9IEyKqGeA5K5XWt3
+	nKm1WVanby3PhEcqDMOskPZIFRyHr1kwOBXWnWOUK4TP87p+xaebwsi03LnU7mNK
+	+Rkxag==
 Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn8hf1p82-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2ryk9ss-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:16:21 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2edd25534afso26768335ad.2
-        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 18:16:21 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Sat, 19 Dec 2026 02:16:27 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f583ef6a8cso3429145ad.1
+        for <linux-wireless@vger.kernel.org>; Fri, 18 Dec 2026 18:16:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797646580; x=1798251380; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=jCaAEWpa9Bbb5U6+SEXtfNCh35YaUQ1vepNJh69KEyE=;
-        b=Gj58RUVaCtR5iZp5rG/lbt2SHWdhKQqev6gjOpKwgfRFeIRQczTJkWCC6QGeYF3qt6
-         D6+Q/JbfH4GoFagwHxf6dWtHdIfAG05jusYJW82W2bTRq+lAgSIurmVJtOd2x1VMmLwS
-         +FV4pBnQWVI3QXexhVX6l3EZKOd9dtvBAzGUciIkGZ721iENhE8ulZqnhm/mGoyXmZsS
-         hTClejRggo3I/PqOGppJjJikWQwebw6viLC8OGk2K6PrPrevnomrCqNT051PwKNouqhZ
-         eidcLpxi/I6CVt6XsqO4IK6NFU54bfsSDxQbp475Uqd4Rr1/zQfBGhQzrA4HHASZ775O
-         FAzw==
+        d=oss.qualcomm.com; s=google; t=1797646587; x=1798251387; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=;
+        b=jALOkfdlPPhQ0e+MUy30yT4GB/9JNYsfBzAp4MUWQr966fSls9Y4jQl1kLYzeWz7SI
+         Uy2ygerSqbqDgAtzw4btzqVwW27DpxIsPG4tgxeTJCFFQIm77H6PAuBYT8OHjm/ly+Dq
+         s+Cy9gHwP1yGFEHavjxMSBT+hck+eA2KLLbNQ1EjBLV+bvzw2im34GbviTKt4WT+WAZk
+         orStl7XKjFFlhuhPA01GrZNS57JfsLviuptZZQoPX901fkc8/StzcoL297QwiZPqKjUI
+         C2LpHxmFwj4j9sKne5DlIer9UR+R5E25ukg8rdqQo/FmMOtn+m7+gBH3sBTt/zljQpX7
+         J5Pw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797646580; x=1798251380;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=jCaAEWpa9Bbb5U6+SEXtfNCh35YaUQ1vepNJh69KEyE=;
-        b=R0BfjaB6Bsjr6fJt11/4hhVG7Rv1YOorpcr1n2Pf+44I9QmeQUyNhLJ94blPohy0wo
-         ULADqRutSrjTgHhlpkHi9bE0lSeeluWomSu9g8ETG3SRzzgKz6xgRyuBm9s9SJzs/wUx
-         oikPJ+MSD/Q1vBIKWdSoRi8zRglaP0Ul+opwlpS+wsDC0JcvtL+xEuFLypTJVDmI5wEK
-         wtRzgjqaomkFB0/ObuhnvOav3IXHyDQBg+OsroEp3X1p4QcSRIkFe39SX0O6kabCL7r+
-         XS0PM9rNsLVa5YuU3jy7nz0vbtUpUG++IOFYo+Mdom1DxU+atixy+3pUiysbXERfc2ep
-         YlpQ==
-X-Forwarded-Encrypted: i=1; AL+hErECksgXyBzgsJz5+YnbnYM/2kGGxr9vnhp4zVT13wy/NSxSw6TRPfQsPYxXBSB8FSi60j/NUC3R8bHmQZi7nQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuRLYiTCMkXdi52tjCutxuCjuMQAuk+9CS8Bcc+C+2rNmPGLzX
-	sgxYrcsFanVPFh0PUFdzJf3imZP0a5AFRgp1XGlfSDuoHqDyR3EkfvOHkM2vTJWO7WRfd2bDjHU
-	6/STQcarmNl2PvVB9Pvusv5qO9t+cGlDokYW0xoatn+qpB6pfv09ReTapPo93bM609/VdpHqGHh
-	M1UA==
-X-Gm-Gg: AZFdTZc9pNpShdY41/8poAoHelGVuXjz7P97/NjwF0Dmz0NNR9QSGLtsM53UWhreytR
-	DxI3eQWHABGRFhiIBXpk4Sx4oJXmVhAa7tOAMUdweX8v75YUEMqtO99VUteRBTml14syrufn35Z
-	mkMxznwllD7/bBE+ojnKM7Db2YpKPIor2ra1qn70nSxlRj/L2aQTRT/P7emZp+O2EjAZb81ZIOs
-	gs1+nauM6HjMH5YSTQPWBgED730Sq94Oh5LTwQSHS/G4rOwiV2J2oP0DRoeKDIY5BILkNeeIzQu
-	2qQCbSgmJqtXQKzNkF3Ypj5hFf06LwNGlDMWLBUbV3Tt+9gofUkd9Z53XHpTSilYB73222mKP11
-	HgTJDtS/sHAoYdYHEeoE6yZTHSXa4v0DEF6l4ZdoYT+IfCOvW7Lhc73+MnLsdTBZOHnyWirL5sv
-	zgyiuNY9kHDd6zV4+zmQg=
-X-Received: by 2002:a17:902:ce09:b0:2ef:e28e:8f17 with SMTP id d9443c01a7336-2f590f2f42bmr1597685ad.49.1797646580083;
-        Fri, 18 Dec 2026 18:16:20 -0800 (PST)
-X-Received: by 2002:a17:902:ce09:b0:2ef:e28e:8f17 with SMTP id d9443c01a7336-2f590f2f42bmr1597315ad.49.1797646579540;
-        Fri, 18 Dec 2026 18:16:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797646587; x=1798251387;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L+sjwdgGH0CpkGmQC2p2SXRAujDz4gEKcSfiEHxF5yw=;
+        b=2CrhP4TWALSFB+xbjcaw04NXU4ZxO+tJl+c/agWZD975/+pDqDHlJWkwZBWEz0M3rZ
+         kTElrGGFy98/PthplvpT8SqBQRnMIicL6ChuOuh/sEWGs6Z05S42FtrR2qY6uTXJiCbU
+         tYCcLgnA83dvMd7mQNJoNc7EoRyau34yDpU8fU8j6O5Cp+mnY8zqAyI735Cf3sM3OR1c
+         TGOF/XFC9ihJZSgIRcCqyBkfOTlt9dqQqcKbC5u/cicVYOiY20BJ6cB1Xzt2hSlki6eB
+         UjU0McoMbidp0g65q1LFIA04anixkeCOLhIyalF5vx4ijIyYQkMw5dQbZDXtRfS1Sw0i
+         Ddcw==
+X-Forwarded-Encrypted: i=1; AL+hErHZ3CNarBfYe1GwrwHtiqxBjNMFg7YLNkDp2noQrGuxYuAmsX7zqVytsjCMRz7Hpp9veyDa1IIxr7xH5Q+iqw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKzmBjH0G1o9+yZctkzEL9hQIHeef4VqO/0KqegEOhMWw48huM
+	wVqO7aSHC5xNDC5UrfNBvMZwuGUiuuhLIi80EnUhc0vf00RfT6q8HRHrj63u8yyrbd5ELeTaLQB
+	zq1duyYdQs2wSle/aMtxw/zBkZneQsyIgPghChXpKTJZDozVgzwkNGgC3W4qoJamHlf3zpVNERQ
+	ZJ+Q==
+X-Gm-Gg: AZFdTZcIJdpDwDv5bCTC0zVdhIMvm+OdxvqUH+yscZ6ti1j75JrNvkyuyGHnGNLrqGz
+	U5oO3sjC5GNXK+OtTKMNUgQduhs8j9/ZKyflsm0anXNENxSEjFRPJ9MxHimkyZg/GlVHIOOMbQC
+	hR0YwPrdYsDRVsQDy//ulYVZmawrr1oPtD9rC2tzcZ8i6wgEv6ZPU3RFA8dJZXKRoR05D1YxZ9o
+	i7pUV4HuMf2n2ZpARXoElccRJLfYHggUHMPegc9JtPPoWq11VytMskTSl+XhkSWTDdG9WOYoXkL
+	7PbKrEke+Ylwsfg+Qnsc1VLNN1pcpov8hGcqYnv2MqW8oJNSGSabRN9O7cznZD3nqnNTt/pTar8
+	wC5gdcFKzmu9jVoFz5jx7RP0BKT2fF5kMk7DKrN8S3SGIIepW+YHjjW2oas9PKnKixOrXJ6tKJs
+	yuRQIvEVATBEWAOMgmcjY=
+X-Received: by 2002:a17:903:1a08:b0:2f5:47c4:7f84 with SMTP id d9443c01a7336-2f58ccbd1cdmr2746705ad.34.1797646586708;
+        Fri, 18 Dec 2026 18:16:26 -0800 (PST)
+X-Received: by 2002:a17:903:1a08:b0:2f5:47c4:7f84 with SMTP id d9443c01a7336-2f58ccbd1cdmr2746445ad.34.1797646586177;
+        Fri, 18 Dec 2026 18:16:26 -0800 (PST)
 Received: from hu-krichai-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.16.12
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a21241csm2168285ad.20.2026.12.18.18.16.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 18:16:18 -0800 (PST)
+        Fri, 18 Dec 2026 18:16:25 -0800 (PST)
 From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Subject: [PATCH v7 0/8] bus: mhi: host: Add support for mhi bus bw
-Date: Sat, 19 Dec 2026 07:45:56 +0530
-Message-Id: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
+Date: Sat, 19 Dec 2026 07:45:57 +0530
+Subject: [PATCH v7 1/8] PCI/bwctrl: Set host bridge OPP around link
+ retraining
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -117,13 +119,10 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAN7oJWsC/21QS27DIBC9SsS6YxkwYGeVe0RVBXic0PoXsGmjy
- HcvdqKoUrMZ6Wneb+ZGAnqHgex3N+IxuuCGPgH1tiP2rPsTgqsTJixnMi8pB/MdrG4RCs5VlQs
- tqRYksUePjfvZnI7vdxxm84l2WuUPhsfLnCKmO410GILeIva7LUDlJYzWgQ5jB8kOIoccpKkVK
- wRVhcTDF/oe22zwp9Xzn0NBKUzBfkwura69hciAgmyYaBSrSmX4YQghu8y6tUPXZWmQte7ZhWn
- w1+0PUWztHidXz5OjWMvUqFWlSmm4em0V5VNO6V+5TPJKV1pR0VhTyBfyZVl+AYssl4yTAQAA
-X-Change-ID: 20260813-bwscale-4337905a61a5
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-bwscale-v7-1-060f9fa00d66@oss.qualcomm.com>
+References: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
+In-Reply-To: <20261219-bwscale-v7-0-060f9fa00d66@oss.qualcomm.com>
 To: Bjorn Helgaas <bhelgaas@google.com>,
         =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
         Jingoo Han <jingoohan1@gmail.com>,
@@ -138,227 +137,156 @@ Cc: linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
         linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
         ath12k@lists.infradead.org, qiang.yu@oss.qualcomm.com,
         Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
-        Val Packett <val@packett.cool>,
-        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-        "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>,
-        Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+        Val Packett <val@packett.cool>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=8941;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797646572; l=4115;
  i=krishna.chundru@oss.qualcomm.com; s=20230907; h=from:subject:message-id;
- bh=NtuZgFQlRPl6hy5hGNO7QYH05/6AsfxCNLk58623PKM=;
- b=oSU7NmD2EspdSY7px7CxHenc0f65BvKD8BhhMScg34uNyNQ37r45BBX9sHhTq0UPq6tTbszPL
- ZqP02wUAmDaB5HkGF7rkLu70o3m1wmnxvUe10ibfchIInmPbK2X6lEo
+ bh=n/co0BdSPMyk04HJHcrcEygQbaWj9Bss+uLstRUZ7h0=;
+ b=Y4GueaumNvDmKZeEZWUM9d91HHnzH8mvuLUuLxsAJsCta7rDWtpKgm89wVCbVjnEFMxsD0oNP
+ GSufIAleOfWCLZpEDe9D8NSll9HHDWIKDZ0majrb6Bblh9MP48sX9k0
 X-Developer-Key: i=krishna.chundru@oss.qualcomm.com; a=ed25519;
  pk=10CL2pdAKFyzyOHbfSWHCD0X0my7CXxj8gJScmn1FAg=
-X-Authority-Analysis: v=2.4 cv=J7Q/fwnS c=1 sm=1 tr=0 ts=6b25e8f5 cx=c_pps
+X-Proofpoint-GUID: 4kJ_e29Er5STBczQ6Rm6ssB5BYSrSbIN
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX2D3ysrDInJgU
+ MYGm1aJZC6vzkC0EaC/XP7GndRwTHLrGCyazLw5Wjq0LCIqYZgPknlmWMbTU582A2kuhMpCwh8F
+ SshigQw9z3j7xYDHPM26rxaqxXh3m6e0WkAvyb8JpJGgE8FZllk7qXcxqa4sELGzwEgnAIluU+N
+ utafrnRHvp1XnkCIpUDmlYIrZBBh2g/fj7U/xg4oPdyEgC0CJbcrf5ad8gCucvUJsml+PxH37JN
+ Q43PkZ96hDZOSkRMksLB28mb+7TesAiCvCrXSDJjc3GgnFhVNIAp2K+CG4t/HXItGw7e+ym2diC
+ +O5JTKRLoptUmIqpQAez0Mc8nrQA1J5vpEWylQWjHlduA3udX8xEgHlwG9OnQJHgf5vA4D7jXCq
+ X21UWlNk0oEnN1zxpRUMMn3ERgkCs/otxkmwEplcxpNhUx+Ak//A7KAevs6F4E2WvyZkdtYrs+0
+ ZASHRqALjm/+4eYoXmQ==
+X-Proofpoint-ORIG-GUID: 4kJ_e29Er5STBczQ6Rm6ssB5BYSrSbIN
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX9dOHc52hk+Zu
+ s95iggD03pXOQSd5KSDGmIMRRdG4OGNWGevgfkMtYAEYtFCk4Ix9B7pF5T/kic9XoGX6a9tMA7q
+ Q3vKd1dNGpqBQefcvYFzURtHWowdTVY=
+X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b25e8fb cx=c_pps
  a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=bC-a23v3AAAA:8 a=1XWaLZrsAAAA:8
- a=QyXUC8HyAAAA:8 a=pGLkceISAAAA:8 a=KKAkSRfTAAAA:8 a=NufY4J3AAAAA:8
- a=JfrnYn6hAAAA:8 a=oSm90M4pHhn_kxORmmIA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22 a=FO4_E8m0qiDe52t0p3_H:22 a=cvBusfyB2V15izCimMoJ:22
- a=TPcZfFuj8SYsoCJAFAiX:22 a=1CNFftbPRP8L7MoqJWF3:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX0+Xu1PieGTYb
- n+J8MwPHjGOZCRqE2Lbpxs5MQroQuNqDvxWd1w5RLV70xIcGHBNc3pkDPSJz0GO7y8fpj0ZNdpE
- Fx6vyl+jzXcJw/g4LiPwMBRIMz+9Pxg=
-X-Proofpoint-ORIG-GUID: jqpHvz91IdlYr559Eky3fQpTNONpuM5i
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDAwOCBTYWx0ZWRfX/ET/gqGPWYI1
- v5UNZ7mvGQ9C7sgz82L9S4OIYWsULuedUFispIDdqAlVZeEfhBSgw5Z9GGlVn3NJUzQAlSh+aR3
- NkuhKKwEyEU2jf4kCxLrOLqhzSS/WZn9UvXeYImd1qvTVeHSoDMhgoC2W9O+x062Wnt26yv9crS
- 6kC6YgFl2c26grszms6HYrY+MHTQmHT7OPPu5QNtO5oeLTmzOP+rMOQV6NEVUrJkKDFFkhAGJ6g
- g2XvMzEP+wEG0DdYoDEUmv7zgNzy6R0OzPfo7HfKuphKwQ4PHy/TyoByqO9xv7kYTP41oAE9kUN
- QEVzw8A/jNDkUXz8yyKr1TF+8B0xjXviL91yhaK8aofxTfsWNyFPxpsfl7nWR0JxOmZCVP6zWTu
- B1k8z36PjEjODT83h3PhKmB5iwCs6g5gMQC/Rcykpm2uRI0J9ZB7Gg62JPKVceYvIjgZBK8hfLb
- Y8VLTgh4pnuZyTeS55Q==
-X-Proofpoint-GUID: jqpHvz91IdlYr559Eky3fQpTNONpuM5i
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=hUa5GYndBBsDDOPyP6wA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_06,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 clxscore=1015
- malwarescore=0 bulkscore=0 lowpriorityscore=0 impostorscore=0 phishscore=0
+ suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190008
 
-As per MHI spec sec 14, MHI supports bandwidth scaling to reduce power
-consumption. MHI bandwidth scaling is advertised in devices that contain
-the bandwidth scaling capability registers. If enabled, the device
-aggregates bandwidth requirements and sends them to the host in the form
-of an event. After the host performs the bandwidth switch, it sends an
-acknowledgment by ringing a doorbell.
+PCIe host bridge devices may need their operating point raised before
+retraining to a higher link speed so that hardware resources (e.g., RPMh
+votes on Qualcomm platforms) are available at the requested data rate.
+After retraining, the operating point must be updated to reflect the
+actual negotiated speed.
 
-if the host supports bandwidth scaling events, then it must set
-BW_CFG.ENABLED bit, set BW_CFG.DB_CHAN_ID to the channel ID to the
-doorbell that will be used by the host to communicate the bandwidth
-scaling status and BW_CFG.ER_INDEX to the index for the event ring
-to which the device should send bandwidth scaling request in the
-bandwidth scaling capability register.
+Add pcie_set_opp() to look up an OPP on the host bridge parent device
+using a key of (total link rate in kHz, LNKCTL2 Target Link Speed
+level). The total link rate is the per-lane rate multiplied by the
+link width, so that OPP tables can carry separate entries per generation
+and width, e.g. Gen 3 x1 and Gen 3 x2.
 
-As part of mmio init check if the bw scale capability is present or not,
-if present advertise host supports bw scale by setting all the required
-fields.
-
-MHI layer will only forward the bw scaling request to the controller
-driver, it is responsibility of the controller driver to do actual bw
-scaling and then pass status to the MHI. MHI will response back to the
-device based up on the status of the bw scale received.
-
-The doorbell used to acknowledge bw scale requests is taken from a new
-doorbell field in mhi_event_config.
-
-Use workqueue & mutex for the bw scale events as the pci_set_target_speed()
-which will called by the mhi controller driver can sleep.
-
-This series depends on the PCI/ASPM patches[1] that are not merged yet. They
-provide pci_force_enable_link_state() and the related ASPM helpers that are
-used to restore ASPM after link retraining. The "Always disable ASPM when
-driver requests it" patch from that series is already merged.
-
-This series also depends on the mhi read capability patch[2], this patch
-is not merged as there is no user to use it, we can apply it along with
-this series.
-
-To: Bjorn Helgaas <bhelgaas@google.com>
-To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-To: Jingoo Han <jingoohan1@gmail.com>
-To: Manivannan Sadhasivam <manivannan.sadhasivam@linaro.org>
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: Krzysztof Wilczyński <kw@linux.com>
-To: Rob Herring <robh@kernel.org>
-To: Jeff Johnson <jjohnson@kernel.org>
-To: Bartosz Golaszewski <brgl@bgdev.pl>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
-Cc: linux-pci@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: mhi@lists.linux.dev
-Cc: linux-wireless@vger.kernel.org
-Cc: ath11k@lists.infradead.org
-Cc: ath12k@lists.infradead.org
-Cc: qiang.yu@oss.qualcomm.com
-
-Link [1]: https://lore.kernel.org/all/20260708-pci-aspm-fix-v3-0-6bd72451746e@kernel.org/
-Link [2]: https://lore.kernel.org/all/20260411-tsc_timesync-v2-1-6f25f72987b3@oss.qualcomm.com/#t
+In pcie_set_target_speed(), call pcie_set_opp() before retraining only
+when upscaling (speed_req > cur_bus_speed), since only raising the
+operating point requires pre-staging hardware.  After retraining, call
+pcie_set_opp() unconditionally with the actual cur_bus_speed to settle
+the votes.  Both calls are skipped for downstream ports of PCIe switches,
+as those are outside the host controller's scope.
 
 Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Tested-by: Val Packett <val@packett.cool> # x1e80100-dell-latitude-7455
 ---
-Changes in v7:
-- Split the ASPM disable/restore around link retraining out of the OPP
-  patch into its own patch, and describe it as a controller erratum
-  (Bjorn)
-- Fix typo in the disable_aspm_for_retrain comment (Bjorn)
-- Wrap pci_lnkctl2_bus_speed() kernel-doc to 80 columns and fix the TLS
-  range (Bjorn)
-- ath12k: incorporate changes from Yu Zhang to enable the PCIe generation
-  switching capability for WCN7850, to complete MHI bandwidth scaling
-- Link to v6: https://patch.msgid.link/20261119-bwscale-v6-0-9a9a715fcb46@oss.qualcomm.com
+ drivers/pci/pcie/bwctrl.c | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-Changes in v6:
-- Restore ASPM after link retraining with pci_force_enable_link_state(),
-  as a plain enable does not re-enable states disabled by
-  pci_disable_link_state() (Val)
-- Include link width in the OPP lookup: key is now (per-lane rate * width,
-  LNKCTL2 target link speed).
-- Fix pcie_set_target_speed() using a stale list cursor as the downstream
-  device when the bus has no function 0.
-- Use the unlocked ASPM helpers, as callers do not hold pci_bus_sem.
-- Move the BW scale doorbell into mhi_event_config and drop the
-  get_misc_doorbell() callback (Mani)
-- Add MHI bandwidth scaling support for ath12k (WCN7850).
-- Couple of nits (Mani).
-- Link to v5: https://patch.msgid.link/20260819-bwscale-v5-0-6dea79786b37@oss.qualcomm.com
+diff --git a/drivers/pci/pcie/bwctrl.c b/drivers/pci/pcie/bwctrl.c
+index 3b1122461ffd..1c52559244dd 100644
+--- a/drivers/pci/pcie/bwctrl.c
++++ b/drivers/pci/pcie/bwctrl.c
+@@ -28,9 +28,11 @@
+ #include <linux/mutex.h>
+ #include <linux/pci.h>
+ #include <linux/pci-bwctrl.h>
++#include <linux/pm_opp.h>
+ #include <linux/rwsem.h>
+ #include <linux/slab.h>
+ #include <linux/types.h>
++#include <linux/units.h>
+ 
+ #include "../pci.h"
+ #include "portdrv.h"
+@@ -98,6 +100,37 @@ static int pcie_bwctrl_change_speed(struct pci_dev *port, u16 target_speed, bool
+ 	return pcie_retrain_link(port, use_lt);
+ }
+ 
++static int pcie_set_opp(struct pci_dev *pdev, struct pci_host_bridge *host,
++			enum pci_bus_speed speed)
++{
++	struct device *dev = host->dev.parent;
++	struct dev_pm_opp_key key = {};
++	int ret, freq_mbps, width;
++	unsigned long freq_kbps;
++	struct dev_pm_opp *opp;
++	u16 lnksta;
++
++	pcie_capability_read_word(pdev, PCI_EXP_LNKSTA, &lnksta);
++	width = FIELD_GET(PCI_EXP_LNKSTA_NLW, lnksta);
++
++	freq_mbps = pcie_dev_speed_mbps(speed);
++	if (freq_mbps < 0)
++		return -EINVAL;
++
++	freq_kbps = freq_mbps * KILO * width;
++	key.freq = freq_kbps;
++	key.level = pci_bus_speed2lnkctl2(speed);
++	opp = dev_pm_opp_find_key_exact(dev, &key, true);
++	if (!IS_ERR(opp)) {
++		ret = dev_pm_opp_set_opp(dev, opp);
++		if (ret)
++			dev_err(dev, "Failed to set OPP for freq (%lu): %d\n",
++				freq_kbps, ret);
++		dev_pm_opp_put(opp);
++	}
++	return 0;
++}
++
+ /**
+  * pcie_set_target_speed - Set downstream Link Speed for PCIe Port
+  * @port:	PCIe Port
+@@ -118,6 +151,8 @@ static int pcie_bwctrl_change_speed(struct pci_dev *port, u16 target_speed, bool
+ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
+ 			  bool use_lt)
+ {
++	struct pci_host_bridge *host = pci_find_host_bridge(port->bus);
++	bool is_rootbus = pci_is_root_bus(port->bus);
+ 	struct pci_bus *bus = port->subordinate;
+ 	u16 target_speed;
+ 	int ret;
+@@ -130,6 +165,13 @@ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
+ 
+ 	target_speed = pcie_bwctrl_select_speed(port, speed_req);
+ 
++	/*
++	 * Host Bridge resources may need to be scaled for targeted speed
++	 * otherwise link might not come up at requested speed.
++	 */
++	if (bus && is_rootbus && host && speed_req > bus->cur_bus_speed)
++		pcie_set_opp(port, host, speed_req);
++
+ 	scoped_guard(rwsem_read, &pcie_bwctrl_setspeed_rwsem) {
+ 		struct pcie_bwctrl_data *data = port->link_bwctrl;
+ 
+@@ -154,6 +196,9 @@ int pcie_set_target_speed(struct pci_dev *port, enum pci_bus_speed speed_req,
+ 	    !list_empty(&bus->devices))
+ 		ret = -EAGAIN;
+ 
++	if (bus && is_rootbus && host)
++		pcie_set_opp(port, host, bus->cur_bus_speed);
++
+ 	return ret;
+ }
+ 
 
-Changes in v5:
-- remove pre/post_link_speed_change (Bjorn)
-- Use opp directly in pci directly to scale bw votes (Mani).
-- Use disable aspm on link retrain field in host bridge (Mani).
-- In case bw scale failure, remove workqueue etc (Mani).
-- couple of nits in mhi & pci (Mani).
-- Link to v4: https://lore.kernel.org/r/20250609-mhi_bw_up-v4-0-3faa8fe92b05@qti.qualcomm.com
-
-Changes in v4:
-- Remove leftover type case, change the function names to pre/post_link_speed_change(Ilpo Järvinen)
-- Add check's for capability read and convert le32 to cpu (Jeffrey Hugo)
-- Add macros for GENMASK & BIT() (Ilpo Järvinen)
-- Link to v3: https://lore.kernel.org/r/20250519-mhi_bw_up-v3-0-3acd4a17bbb5@oss.qualcomm.com
-
-Changes in v3:
-- Move update speed logic to pwrctrl driver (Mani)
-- Move pre_bus_bw & post_bus_bw to bridge as these are bridge driver specific ops,
-it feels to me we need to add these in the host bridge driver similar to recently
-added one reset_slot.
-- Remove dwc level wrapper (Mani)
-- Enable ASPM only if they are enabled already (Mani)
-- Change the name of mhi_get_capability_offset to mhi_find_capability() (Bjorn)
-- Fix comments in the code, subjects etc (Mani & Bjorn)
-- Link to v2: https://lore.kernel.org/r/20250313-mhi_bw_up-v2-0-869ca32170bf@oss.qualcomm.com
-
-Changes in v2:
-- Update the comments.
-- Split the icc bw patch as sepertate one (Bjorn)
-- update the aspm disablement comment (Bjorn)
-- Use FIELD_GET & FIELD_PREP instead of hard macros and couple of nits
-  suggested by (Ilpo Järvinen)
-- Create a new function to change lnkcntrl2speed to enum pci_bus_speed (Jeff)
-- Link to v1: https://lore.kernel.org/r/20250217-mhi_bw_up-v1-0-9bad1e42bdb1@oss.qualcomm.com
-
----
-Krishna Chaitanya Chundru (6):
-      PCI/bwctrl: Set host bridge OPP around link retraining
-      PCI/bwctrl: Disable ASPM around link retraining on affected host bridges
-      PCI: Export pci_set_target_speed()
-      PCI: Add pci_lnkctl2_bus_speed() to convert lnkctl2speed to pci_bus_speed
-      bus: mhi: host: Add support for Bandwidth scale
-      PCI: qcom: Enable ASPM disabling during link retraining
-
-Miaoqing Pan (1):
-      wifi: ath11k: Add support for MHI bandwidth scaling
-
-Yu Zhang(Yuriy) (1):
-      wifi: ath12k: Add support for MHI bandwidth scaling
-
- drivers/bus/mhi/common.h                    |  13 ++++
- drivers/bus/mhi/host/init.c                 |  90 +++++++++++++++++++++-
- drivers/bus/mhi/host/internal.h             |   7 +-
- drivers/bus/mhi/host/main.c                 | 114 +++++++++++++++++++++++++++-
- drivers/bus/mhi/host/pm.c                   |  10 ++-
- drivers/bus/mhi/host/trace.h                |   7 ++
- drivers/net/wireless/ath/ath11k/mhi.c       |  29 +++++++
- drivers/net/wireless/ath/ath12k/hw.h        |   1 +
- drivers/net/wireless/ath/ath12k/mhi.c       |  16 ++++
- drivers/net/wireless/ath/ath12k/mhi.h       |   2 +
- drivers/net/wireless/ath/ath12k/wifi7/hw.c  |   1 +
- drivers/net/wireless/ath/ath12k/wifi7/mhi.c |  12 +++
- drivers/net/wireless/ath/ath12k/wmi.c       |   3 +
- drivers/net/wireless/ath/ath12k/wmi.h       |   1 +
- drivers/pci/controller/dwc/pcie-qcom.c      |   2 +
- drivers/pci/pci.c                           |  16 ++++
- drivers/pci/pcie/bwctrl.c                   |  66 +++++++++++++++-
- include/linux/mhi.h                         |  11 +++
- include/linux/pci.h                         |   2 +
- 19 files changed, 395 insertions(+), 8 deletions(-)
----
-base-commit: d270647637bdd5c3b0f1a145f17127483f075b09
-change-id: 20260813-bwscale-4337905a61a5
-prerequisite-message-id: 20260708-pci-aspm-fix-v3-0-6bd72451746e@kernel.org
-prerequisite-patch-id: 88006da4a3c4d94facb6ff3cb8e47269fb3e5636
-prerequisite-patch-id: e9132f8e053568f4259ae33a5f0dfa7d14f6bb43
-prerequisite-patch-id: 034cbc5c4004f7384122e454edaf10118495bb1c
-prerequisite-patch-id: 3f415cab42569c0fd8d88d3de9775a57b719f82e
-prerequisite-patch-id: ba94f33f11b19e08820dee482209dd1ba0d57523
-prerequisite-patch-id: 060f698bfdb0e16c64735abd90e21f699f975ece
-prerequisite-patch-id: 0451e6b0527b17f006d6649158abef8ae9010170
-prerequisite-patch-id: c7e7e403930415790a6075778b9c4851629f54d5
-prerequisite-message-id: 20260411-tsc_timesync-v2-1-6f25f72987b3@oss.qualcomm.com
-prerequisite-patch-id: 898bad65110d5bb8a51ebadebc00d21b0c0eddee
-prerequisite-patch-id: 927a45a5a418489c14481413149cd37840019354
-prerequisite-patch-id: 927b714345dfaeecc74ab17645bd73c62a0ed51d
-prerequisite-patch-id: 607cbbae4ab145955ba10db4c0eb2ec507c476c2
-prerequisite-patch-id: 3eeed070306fd8e1dd9a2edc11eaa91ea3cc9115
-prerequisite-patch-id: 77a89f3deee3b2a415c008fa533f3faab7e709ad
-
-Best regards,
---  
-Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+-- 
+2.34.1
 
