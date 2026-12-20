@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797741235;
-	b=tyOtA6TdGNLUfNY3g4qY3KdT1KlIzOB7ly5xVx4+AchVz0+UHPo07Ne1KbpFPahMIVoj
-	 hxlMqCaDnbO3J5G9v1tUJSKKDauEb073mzBdLdkMMUFZegTgl+RZIcJkT3Pw9iXLrxt0e
-	 D+uPOTQpcPQ7bVT5uziBbU938b1EVSLwJN8m2kC29FEQFNa9rXrQiT49Yf0F5unDr4ME9
-	 Q32mfZ7E1wRHg52WMGhP0zwm0cays8ATRo/tx0fGw3K9VVdbwfZzZ9/VN+A8pMHaOwMXD
-	 ERPeLhPEIiO6R/uBxnajreTU2cEN3giHshDe3oPrcaZKKyCz3y0WTOKMfZqot2hSbVw==
+	t=1797741300;
+	b=SeJPtVXxqFZ9iZHIJpV+E1W55wflP3VpBzn9iYV9Plny//UZFHeLZblQlCxZAdxnLPcb
+	 fbwNNCLKU3AA4a8yIWob/+uc0f83a+FOHe84MLoGqAoSllj8djgt0QISlL64DIngAS/7g
+	 54ubWvqpd5/zMYif88hliDAAnF12DHCut/yWDsMspijhlBS6Lb1vorAUGKHQNe3XTCetE
+	 NVYJA8Tyg7E5JkVaSxfQAFpKAztVVtq++gvpElLUdsFPBQL0wGFHAKAq+L0pU3uVuKq8V
+	 dAbalDRRGOyB+eeISrb1lgfScxMF5j4UDt+LOl6Ru5FSJiQYccLZz4RhZeXwmRkHM+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797741235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797741300;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VhDy2A+0vjw0m/U/BDNhIKpT4fp9XXZ9B6mDE3G/OX4=;
-	b=iVXlzfuUNUQcppOmBAY9gU4nHyeHUxiy4D53epc9E49ymSKx03QrkaSYwwFeGE8THSxl
-	 vFnXpbweQ7A9W4VgEsVs2y+LssfNJfTn5IlGFPAn0vld/g/ENx/OfJrPx8cnTPbc0zHN6
-	 naanmwmt9hXK824nr5BOGLdHcdVP0jWeO0pD5DN6NQpsawpVSyIQi7koT7BSXh+eVIDPl
-	 XR4w40H86OAPNIlxuubPMbDcSusONACy0EayEIpiJCIFJ2D0PlZQvF2RAyvUIm3vqJL9+
-	 PwXK6AKKxd1lbmIyQkuujq/umPGBeWonMiUl7Voy8l87Tqm7BFQ1+D5+lRL4uAmidOQ==
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6DvU5WIMdAn2JDlXz3q05S8cwkQhBYirTMGkQGuOmPA=;
+	b=5jph5WYO1UzNafhXJmZqa7E+35zQB/IrULjF3j1DObtbXBivWNgyCZsQt034xsDYFWzK
+	 KbD5FscdfDb2rIc56nTjie/cqqO0BzTbdtHSpsD+C/pSVC30DsHVsOb1c8yLBHoA2NzEr
+	 tLnnEoV/99ehMfPEAFqLWd0yiv5PwSOxj7VdF21w9KeZa0hTHwZgw3O38zH3h5GMNhdJH
+	 j6Lsz67pUVTWQ3L9Pc5/xFGnEb9DmFtXniUfMGku+bU1EUG97aeV5SXy/qRa68Fi6T8mQ
+	 Nd9mUYBISaqVHLwR6XcirO3POytj726b0yF8+W8bZ46WUJUhOmbNwAPoQLDnwp5jgtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aS0QgcH3;
-	arc=none smtp.remote-ip=43.163.128.43
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.43])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=CyVSK8X6;
+	arc=none smtp.remote-ip=203.205.221.252
+Received: from out203-205-221-252.mail.qq.com (out203-205-221-252.mail.qq.com [203.205.221.252])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46522606A31A;
-	Sun, 20 Dec 2026 04:33:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46522606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE744606A31A;
+	Sun, 20 Dec 2026 04:34:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE744606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=aS0QgcH3
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=CyVSK8X6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797741232; bh=VhDy2A+0vjw0m/U/BDNhIKpT4fp9XXZ9B6mDE3G/OX4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aS0QgcH357kFP6ZD2Jy+NHCIuSYtmv4Y6zwaDmC8AN3vXQzNEVtHObcRRdKkH1Fh3
-	 bnWQLO6FziTMuAYKk2OsYKv52zXbDv1zQzRvOxRoggRdVQFGyT65cqa18OCk2UcfEa
-	 P8FnNBf9wW47cFI3OFje7Yic1f3TH9Aqdwio6vuk=
+	t=1797741290; bh=6DvU5WIMdAn2JDlXz3q05S8cwkQhBYirTMGkQGuOmPA=;
+	h=From:To:Cc:Subject:Date;
+	b=CyVSK8X6uCBf7kuZpVqPFG9J2Tmr5jg4JBT6xiciBcRTasfaBn9Y2m3hwntRAVknz
+	 cj+7WOX1mKz06+gsAvow8l75ZSMZr45nC6NuFMBW0D6Fgv3I6z0GSGjGEKWek0UFIV
+	 gxqKH1+PzkLqoeI9E3dk+8bNb9Ha4l68+MgLT/Wc=
 Received: from MYJGMC.localdomain ([180.165.34.178])
 	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
 	id 86301079; Sun, 20 Dec 2026 12:33:35 +0800
-X-QQ-mid: xmsmtpt1797741229t01o66ie9
-Message-ID: <tencent_51E435270D03B040557D16FCA224356A5A05@qq.com>
-X-QQ-XMAILINFO: MzNwb/pqyJTk7PwXyrd2L2/53BvZHfdSbo3Ly63xA/AG2Gdpl2J3SIwTHBfm0e
-	 z+ranWfsDn3GinAlSDgp45cAMlxC0+D8j3apE+Li4VM8d3BQciFZxw/xOeXmSW7KNAgQvwEBqNVh
-	 IM2s5cSbKPYmPm8VpPisL3y+zGKqUr9HCIMxSgDuZSSiv/adbtvd45fAOh501pHErwKSUtJ83T4P
-	 jlVW5It1oxCaRYEHsjpQ1qH0ujbo6f/IhMk9uZAUB5XnpFpa2NbHqgQlq1bQ/OB6MBoYCLtexzvr
-	 CDIDpFm0XHiBZWzYwAbdobKvtdnCQXLKIj+JwAW/ho5wglUpHFygJ44J2m2Ka1dlAoTJn73+3+9V
-	 IMWz2SFQYGh1LRAt6dfIG7cOVOMocwmdjIjgXvp3WkBg+pug9pRbr+/tJpX2xOOxr0bsQFQJxwYN
-	 QfeLf+DDDJPzfNMfenFhomFhJCwoTDouA8suCknDCEMIR84WTEk4dgHBG0Zyr/gcwIZA80Btoriy
-	 Zj5esarE3qQlxZT3qqHqYPfyrhmRBpfFUSxZwCDMPP15CrtBsCe2ljoBfYJrribT6kfMKEV685+e
-	 L/f/1rSjHGS2wn8zDmmSrbawywYS40dL7GtVWKdc8zZrzdbO9XuDlcx2G7GuF0eO0G7bWE8M57DP
-	 VekBxgQpKOw75JEsK2e3WC0edSCYtfVaVztKXHMQh0Re7sRESQgo61krXUFSLI7DiicC/Lo7Bnf7
-	 E9Ct7kU3o3fc0oecOJYJ/djGyBS3pu7nXSGJLDCdm8CpDdBJZhwG6MoLEUy6eM6M4Dfc5SHjQCC5
-	 1fo7p1iYnxTdoer7RhfWiy+Ga/7QxsbyKT5G6DcQh54bVsIEf3KWsZOeaKCGntHFksJYxzBw8cfW
-	 uW4QJGlWycDxRkIkt4keztL+Ms7dMpIeYoeberHNdSiYTGY0Fye0Ezry8kQgPo2D7mIYFUUeInv1
-	 xThYG+hEssjy8qCpolQBx8cW6pv5R3agKNLgHdh0myTQdNGuIdipQ6j5W9URJ5EgcY6EdWe9Vb2E
-	 OUx69swwqSY7Eq/PMbxaEAJUgHQCOswlWklD/hwB6xgokgsW1F/bzwX+xIyP86aTMI0nz5G4v3dl
-	 tNeQb/8K1CnkaYhaMYxip0rBMhuH58T71BXbwA
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1797741215tkrdn9h9r
+Message-ID: <tencent_2A3B66752E70535FA76D5E25D2FE00B55509@qq.com>
+X-QQ-XMAILINFO: McQ2ZMlMYdZ8uQOYZ7NDdw5vjj4qBFGY2PYzW1wHdDhMlUcQAI6RfhRQU0kTo4
+	 edPlBHn6z+QlI/jik6zvR9cv/FqbIMOKGUbrT4jQ4nhD17byliG8P0GKBzXA1U9r1P7CT6aZXL4s
+	 hPXO7ijr1r0B52D+eCYU/C/sX6zFVYYpeRwo9xjM1HK2N8w+Tt952qp2lj3QlHPECXvjOHg7aVKj
+	 PPy87WcIvGPbSVCGEG+frFYJBAyx9B90ACKEXzUUHpRqc7iVvh/QMnJX7Ow0maK9rfwTS4Rvjh8p
+	 ymjiclInO4Ujtrc8njVbRT9rhA/yEZTDMiNFGBB1cIZWAvvPgs7v6P0YsTYE/CsMYOqJIsxqg7v/
+	 EeakK3fPhCN2cWnrco8aCjO5uqT1ERTBWl0G+cqpwA+m+arTKyeRKh2Tbub09H1c87KHLyLJCmAS
+	 W/G/TkU9AQKij/VfqyzHM4UkUoo224Dd6nIY3X3JiT7N0HdtyqLPqsBHVmcCBKFSzNDIJlFyeTE8
+	 fv7uZe+QqcVsjEXorLMzn6imbK38W6h06Pc6A6vixtYbypnmSPAZFdE+vFoBX3GSOdHE4j5ZsZZs
+	 XPuVKXDHAc0vUFwh1LwNtgxcuBlQaBp0hPaq+pmrnMI0W5ZwZxdkb/dZhI815Ys5JNYalQbDqMJh
+	 NGEueTI+a5W0JRdxLdisTUKsJ0vmDR010pNQ+9PgPcWOlHZJmzwZGXqrdR/N8eHpYLyFpynA2+Of
+	 RbIhn2G2GD+VqXe2OAwMa5FH3mZjeDiiPBLIxQyCeK1AAxdz8WjrF/5jz2VZW7GiSdiKhnZCTBRQ
+	 kts6hsqqn6WSyE8REShLjqN0BhHs/1MJNFFy6WusKCSNV8XWDFZecOOTgJ1robP1du1B1uWrOcUY
+	 sgrHqPPg9Cw/uR6vNrNSJQnspy+fetI4ZDi1/3hvY+Q7Kni/jdxIMUD+pViWqx1UtsVpQeThsyAD
+	 wQf5I8sfmklKF4M5u+uLB7KCxhrt8YK7/MWIidUqti7XCZDGjJgqEKrQ2HcW0Uc60RzYn5ZrHDQB
+	 YQwRG+sOfkHgI48aWYj0nlXjLm7fSPVc6raDwSWWKujSKrRu3O
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-USESPAMBG: true
 From: Pengji Li <wjjsn@qq.com>
 To: linux-wireless@vger.kernel.org
 Cc: Pengji Li <wjjsn@qq.com>,
@@ -70,12 +69,10 @@ Cc: Pengji Li <wjjsn@qq.com>,
 	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org
-Subject: [PATCH wireless-next 3/3] wifi: rtw89: Honor device tree frequency limits
-Date: Sun, 20 Dec 2026 12:31:53 +0800
-X-OQ-MSGID: <20261220043304.208383-4-wjjsn@qq.com>
+Subject: [PATCH wireless-next 0/3] wifi: rtw89: Support external calibration and board frequency limits
+Date: Sun, 20 Dec 2026 12:31:50 +0800
+X-OQ-MSGID: <20261220043304.208383-1-wjjsn@qq.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220043304.208383-1-wjjsn@qq.com>
-References: <20261220043304.208383-1-wjjsn@qq.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,70 +84,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the TCL T20 Pro one radio is wired for 5 GHz and the other for
-2.4 GHz, but both advertise both bands. This can lead userspace to
-select a band with no usable RF path.
+Hi,
 
-Apply ieee80211-freq-limit to the per-device channel tables before
-regulatory setup and hardware registration. Omit a band if all of
-its channels are disabled so it is not advertised to userspace.
-Signed-off-by: Pengji Li <wjjsn@qq.com>
----
- drivers/net/wireless/realtek/rtw89/core.c | 27 +++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+The TCL T20 Pro has two PCIe radios marked RTL8832AR and RTL8192XAR.
+Both enumerate as 10ec:8852, but only the first has a 5 GHz RF path
+and only the second has a 2.4 GHz RF path. The factory calibration is
+stored in a separate flash volume rather than in the radios' eFuses.
 
-diff --git a/drivers/net/wireless/realtek/rtw89/core.c b/drivers/net/wireless/realtek/rtw89/core.c
-index a2e67167d..0c144f79f 100644
---- a/drivers/net/wireless/realtek/rtw89/core.c
-+++ b/drivers/net/wireless/realtek/rtw89/core.c
-@@ -2,6 +2,7 @@
- /* Copyright(c) 2019-2020  Realtek Corporation
-  */
- #include <linux/ip.h>
-+#include <linux/of.h>
- #include <linux/sort.h>
- #include <linux/udp.h>
- 
-@@ -6559,6 +6560,30 @@ static int rtw89_core_set_supported_band(struct rtw89_dev *rtwdev)
- 	return 0;
- }
- 
-+static void rtw89_core_apply_freq_limits(struct rtw89_dev *rtwdev)
-+{
-+	struct wiphy *wiphy = rtwdev->hw->wiphy;
-+	struct ieee80211_supported_band *sband;
-+	int band, chan;
-+
-+	if (!of_property_present(rtwdev->dev->of_node, "ieee80211-freq-limit"))
-+		return;
-+
-+	wiphy_read_of_freq_limits(wiphy);
-+	for (band = 0; band < NUM_NL80211_BANDS; band++) {
-+		sband = wiphy->bands[band];
-+		if (!sband)
-+			continue;
-+
-+		for (chan = 0; chan < sband->n_channels; chan++) {
-+			if (!(sband->channels[chan].flags & IEEE80211_CHAN_DISABLED))
-+				break;
-+		}
-+		if (chan == sband->n_channels)
-+			wiphy->bands[band] = NULL;
-+	}
-+}
-+
- static void rtw89_core_ppdu_sts_init(struct rtw89_dev *rtwdev)
- {
- 	int i;
-@@ -7690,6 +7715,8 @@ static int rtw89_core_register_hw(struct rtw89_dev *rtwdev)
- 		return ret;
- 	}
- 
-+	rtw89_core_apply_freq_limits(rtwdev);
-+
- 	ret = rtw89_regd_setup(rtwdev);
- 	if (ret) {
- 		rtw89_err(rtwdev, "failed to set up regd\n");
+This series documents the PCIe binding and applies the standard
+ieee80211-freq-limit property to omit bands with no usable channels.
+When the on-chip eFuse map is incomplete, rtw89 looks for an optional
+map named after the PCI address. This follows the example of ath10k,
+ath11k and ath12k, which use the bus type and device name to locate
+per-radio calibration files. Userspace extracts each map before probe.
+No board-specific file names are needed in DT.
+
+An earlier OpenWrt version using file names supplied via DT was tested
+on the T20 Pro with client association and DHCP on both bands. The new
+PCI address lookup has not yet been tested on the board. The rtw89
+directory was built on x86-64 with CONFIG_OF=y, CONFIG_RTW89_8852AE=y
+and W=1. The binding and example passed dt_binding_check.
+
+OpenCode assisted in adapting the OpenWrt patches, implementing
+PCI address lookup, preparing the commit messages and cover letter,
+and running the build and schema checks.
+
+Regards,
+Pengji Li 
+
+Pengji Li (3):
+  dt-bindings: net: wireless: Add Realtek RTL8852A PCIe devices
+  wifi: rtw89: 8852a: Load an external eFuse map for PCIe devices
+  wifi: rtw89: Honor device tree frequency limits
+
+ .../net/wireless/realtek,rtl8852a-pci.yaml    | 47 +++++++++++++++++++
+ drivers/net/wireless/realtek/rtw89/core.c     | 27 +++++++++++
+ drivers/net/wireless/realtek/rtw89/rtw8852a.c | 39 +++++++++++++++
+ 3 files changed, 113 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/net/wireless/realtek,rtl8852a-pci.yaml
+
+
+base-commit: f5a117028015ec3f135673e3c2584df4a1c9a238
 -- 
 2.56.1
 
