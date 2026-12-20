@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797778553;
-	b=RH2ZOZsb+gc58PEgWdosOlurVS6eQNi8OWqvs2ZLcAgmLHUxZXYTR+6pV1iwV5M7aM+5
-	 S6kNBnw82Bk7UIutsc9ACkdlTQMd2kcCehfXAxnYvh0IPdvrpycwlkjEBvWKIqaKnQPSV
-	 kg3QW4gG3Q3mlijf8hA8IVIgHnbnOSVc3dPxWpYruB/eNJNj1V+6T2fvmx5hnlBPYOJIV
-	 0OyDIG3zTVdfVHgErmQiRrYbQVPP7Kez+gtCXGVBCOR6ibOYjzaGmqaVswAq0t3v5ZDMr
-	 UwAYa1UTuIjOZsULeV++xAYY3SpHt/manIFf+v/h2M440JlWnuM834fEA8fsULSrcXg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797778553;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797779346;
+	b=5ePLQFrz+YaAgxbNWg9+9HMGwOJtFbLIzsycAwp1uva+ZnOBdWGQGB0X0BWtba436e9n
+	 zH3M6OlOg3UhWJ5TuIdugkBzHrrOIjG/iG3toGSpp2XXlpvb8BjNkckVORjIxN7Ybefyr
+	 jek8nUi2JQIyYxX8icg/Uxa0vwAl/oxxCM/tusQxuxIVearaavXebiea+NL6/n3mpi9QD
+	 O7OY56DqugLXlBcA3Hr/ggDKl1zgFm+6KjLefkhC9qQj5LjhViqK/GRBBZTqQBXYViYxJ
+	 ndopWz3vqY3bmN6WlVc1p1MTOibkl1DJYD1jW4Q7bxjJTHzDzrFxklqX5lTeBENBvXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797779346;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MMZTz/Xlzc2zcDYOCvSp/pxvNi0LxFbcY3mlAS5qRRw=;
-	b=PlZu1+zdKJ3qdfOo9wPyUWI0KtHNP0FUfQmX+fZK8YyZiH8kRUlVgcPD/TEKaG5TIjoN
-	 RZFjGfJaBUkGRKWfp68m291px4kr68Br0LJI8PVKk6PrCIr0S/J0ZgYyudtMyGelGSfZv
-	 fFviRedlMD6YwPjeJnFo343J7QK+OmnMXk8+ygUMqYeO9bK03znHz1fPOg3cmSkCegvsk
-	 s7mKxD75h16xAuMzyuUay76wGhkEUCVyVkC9PCdEd/8nuS30Hh3nC7veoWV9Lu+0J7pVk
-	 5JLkQAYJHV+4LHIR/+ZPPH/JsdQ3flv9uqmrejCPTqEsfQQ731kwA2A7mukQAB96Tdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=/205SWMHlTGd8RiHodG92BciTesYZn6S40oJK/LSOIM=;
+	b=G/2Zp3In/1uo/tQxrYE5GBWIp8oRB4lIo2pIP4HrvgJd+dPUrvLCVfGa2bKtOTOl+BBN
+	 7Y02xFMzS1SopH3bZiTZha2v2J6RNp90NxQ6CeS60sFBEWKbvRwNYPw6yhyUq/eUBO4Hi
+	 A4YR9tCgof59+ccnA2t1K+H5bpoTB1o8qmVdN9gIjcx0AIjg9gMJGQ+1qd2n2kDXaX2a1
+	 llGt8ZI6ahyh3tb3PLocour46NC7SgXEjkMkQf0LPd4IycQ//lpL+qMjxmks+VXf4g9Rw
+	 BKd7oxFfIMr73QDsBAmACb8yvNLmKUxWCT9Lk644bsPJUIRDKJNtqlzs+CIHa0WSiNQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvWUKA9t;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MMfpR7La;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91848606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 14:55:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91848606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84203606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 15:09:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84203606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvWUKA9t
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f22cb83019so917592b3a.0
-        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 06:55:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MMfpR7La
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-9a36679832cso375206241.3
+        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 07:09:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797779345; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VcUMWkaCw/ydP6hZbEGNfMDFcQbmfi3Ik+EEzLEWrmoqTIYU4RQoX8TkNUnKCbQLFl
+         Br5R7sZvaju3n9uq9ELdbg8H4if7kG0FC5EyALGJYIEwZlpFMMlmVXoSlfk9QS/dQ+lY
+         jjuh7VFMbdClwBtHHbLxvNPpipZILbjmh6kCwQQ71X+oosQ+1u34ebveNgLYv367H9Et
+         t9TndYYCExTPxP9SDATygl9d3yQbZaI5aS1xag+ehrVnthhECpEp+QI9VRJl3E0gPVnS
+         W7gEQlj5174gBPj8eNaZ0MB63O20Yd2446m92vL+k1QNTZ+hHeKG4um74DKRaKsY8Hi6
+         ENOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=/205SWMHlTGd8RiHodG92BciTesYZn6S40oJK/LSOIM=;
+        fh=eNAjNyIKVz20qcf2WHdXZfbhDs440NVBCh25mlHNBJs=;
+        b=fx2JiGLWfV33fk90uVTSmie6nE1rQMDwAj+DBZ9GVd04qyRpiH5EkRTAbIG53OeL80
+         0h4cGq7Ug6oRt6wB2H+1UFlg0DnnoWbW92+5P+h7bTeBDq2QjK5pZWcOvvMfjfof8oU3
+         WWlZ6WH6KvxAnHeXsAVSrAMQPhY3EgxUoiCY7Mxr4SWUdcYa+gmTMLTjTjyJuGGu2PSA
+         ToskerCEGp0578ozEz9OD+MDwlrZDnNY/RFoLjXXLJdtAOWAm/7weRq+X36G+US2w1yL
+         vNwZe5PQZegALjjk7F+rQvyfq0blK6LfQCjpvayqz9Ey0D8tIkLBLoNfD/Q2bns4FOcL
+         e9Xw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797778552; x=1798383352; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797779345; x=1798384145; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MMZTz/Xlzc2zcDYOCvSp/pxvNi0LxFbcY3mlAS5qRRw=;
-        b=JvWUKA9tlUd7wNK3IADSw1FC+Blq8dgP1bRgT9jhi+jW2x8AJHECXi0uia6j9heLhd
-         8NNvda6Ccvm2whrJfWUNYbqKg4bYEvljhzhVjCJ3N1MAsn2liHLq32hGaFabhXsRSehV
-         tHR5oqWieT4BgHDL6iWBOsTqXZjWa8ITBD7SxZrElL0GkL+xNbakagtlY8zEi8dg4BWw
-         DMqm2h1VOabGNUH5YpXcYYcRawj1VbSaHy5PaAGtaxytXIu9JlEMyHr80wsqSUZeNL8D
-         Vwa7RC7d+9bArvkcIZupi/itMx11Xyox9AtGU8Xy2ja9rEdJ5zPzci/BlirqcwHLiMcc
-         ohGg==
+        bh=/205SWMHlTGd8RiHodG92BciTesYZn6S40oJK/LSOIM=;
+        b=MMfpR7LaNheESsmy8rqMizj4lX7mhM4F6W4+/GUfIRXmFyWj6ZkHuQ0wVqc/9fEEwr
+         geKxjyD4nEFE1/JGGWTaHiz7NRqMB5kmxqJmsvRbLLE1CjRWPqQTUis8RjJfvpOPnBoi
+         IbN6boEcqSAa5hL/pUe/DTTJKAoCc8Qzrxw3ILb/y5OFpQfbfY+VGTkaZrGgFO3vmtw3
+         Tp6KcM2wpwbw5cSQrR3CqEVKXW8qNwQyf0EG9J3kY/Z4scAwp9LUQTUGWuswV/9iJY7Z
+         aEum56izWJtleaXsQNrFGOrZ0oJe8c1eObaDuZYm8/X7pQWPh8/tC5NcNFZWKBlLjHKK
+         W6Qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797778552; x=1798383352;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+        d=1e100.net; s=20260707; t=1797779345; x=1798384145;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=MMZTz/Xlzc2zcDYOCvSp/pxvNi0LxFbcY3mlAS5qRRw=;
-        b=GUVz4vYo/WqvJDJxzMOZlhU7bd2JjxGfvE9FDLiTAPISxp8PnQJ0+S1XFBg+0RyJac
-         tzumexmC7d1isd4X8YyIeT2SBfDklL9Wmfkx/CRvsbviryI8x8Grkmh3bK1TVkC3wB91
-         vYMgZoVby/H5H6dwD3tMyrVakKW8ROTCNDcsLynjmV0H/0adovKDk+YDJty10pSuMcRs
-         ckFV51OcOPEz/ItEVJ7kk0GaXNkbzfI+XjVP/41bCZEKYOpyUylmc4AW8pyLRud00W7c
-         7d8EA7Liyb5j5prJNxvpv6PUtG+uqbL54oE5BRzQjJmHNCNwX5AC6cWnZtk6qlQWTdvZ
-         obtg==
-X-Forwarded-Encrypted: i=1; AL+hErHLJhLVsen+d6+oGOeJMQkq1EZ+9F4CbnPOik3qiILokvMAHct/hRsdExGO2J/TnSAPEdQXk0VheqVk0T5jIQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVrMXZ2N73E3Y4EI/OwX9KG5YgnMRNXre+mk3YBuFFyfLEqonz
-	1PusRVKmJWWpduyanmox6TxDPvc/ScLRXcflsSFCPEos7rrknJr/4Ldey9wPHw==
-X-Gm-Gg: AZFdTZeEk3MNz6Uyre0c8FFE8GvmH++AVqxiLehB4dliopkcrsEKAoE5FfvUfpz3U3c
-	5Bz1KLu4DEsSkianoF8nvOFH+Eyr8cSUBEqxmOMiZVJVb/aTkEYZ7aj+CjveV0b1YLW+dYgCG9/
-	ra/MR1AURBD87Bp6hCR2J3zgVT8ii+7ggK6wAsjh+QKl6OpNdu62MkjdzpFkailDdHuu7AakWo8
-	Opk1MzXbsp3MGPBCcWfrISmNMGhF6wI1uX6PllUuCii1DFsHs9cZbKuT7Gu1gp4sttAXoL/NkjJ
-	ZnNlYdDIj8LB645sCgzo2EEoy5E68nsdhdF6SCQKfDsHxpBahnR0+md5/Sls+JDNzcb6FHV+IsC
-	90QEJNOoh4npfrEe2pNoySBtixqWxeCAsGvu+3Qv4De+0u84c88VZsGrYwT8zo01IhAG+9ZGi7H
-	Xo8LW1im3AVa9WpoZa2jVnejAivC/VPGXOm0FUmzrSdDuL+eqZN6vibJ5TGdaOfkn66d0VrwDSp
-	g0kucBNsxrGEvitA13LcAu4ux9qdp/ag/9IWgVI7S4u1yGxa19Lw4YzouVNSZFfiugZTdQEpFWa
-	c76V1rz8qU4CSXz89TYDTTZorB9IgHQHsMQYR0bdxRvZ
-X-Received: by 2002:a17:90b:4a81:b0:3bb:7761:f250 with SMTP id 98e67ed59e1d1-3bb7761f42amr878925a91.28.1797778551675;
-        Sun, 20 Dec 2026 06:55:51 -0800 (PST)
-Received: from localhost ([112.215.151.10])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb719a2b06sm1752030a91.2.2026.12.20.06.55.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 06:55:51 -0800 (PST)
-Date: Sun, 20 Dec 2026 21:55:47 +0700
-From: Ydnerr <furutu54@gmail.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: wcn36xx@lists.infradead.org, linux-wireless@vger.kernel.org,
- Kerigan Creighton <kerigancreighton@gmail.com>
-Subject: [PATCH] wifi: wcn36xx: fix packet loss on WCN3620
-Message-ID: <20261220-wcn36xx-wcn3620-v1-1-392fc347@gmail.com>
+        bh=/205SWMHlTGd8RiHodG92BciTesYZn6S40oJK/LSOIM=;
+        b=ysdlMz24itRK3GXFnydSdSkhPXk+BZL2aBO3c57AYBlJVovoTjgGexXmyIrvttGXQQ
+         ZafhdcdQGw8/8VTwuya2GRH3NnMjNtDtklXPdYIgA0H6OYXauYN46x4JEcbeTBQ5ERaS
+         vLOuE/P7OZ2nD03XVd/ZTHCN9mH/3LObBDx13LyfBEY9nygnr8nwShyRBcS3yLamvMbu
+         4P4sCFBWOUXfCdUIzq+kIr5Co04692UojB06OS5BFcaLQn3u7KFRwvQ3yvkpGIVCvMFF
+         ijgRN7fvxtiO2VaEJQEiqwn1d3GMxb9E6zFgX9dahHEcxOwE4Thp5ep79kT3X7MNFh/E
+         Zvmg==
+X-Forwarded-Encrypted: i=1; AL+hErH321TTANx8XhGrbbKbnGbfwV3aYUBXcWChvfLvE/7bdpSAUJtHKryXLJP9p2wFBTGRjlyNwBMU40mpmgQQwQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFabG4Cj0UdK7+Cjl9PatwOJfXPQhLZ5+wXu2faGpua3zmRzRPI
+	n7HYFBQjpnbloEbu6CyxYs79UpgZaamLFh0VZ8rIzeVgD8fRrnSg8rcSyK4aum+ezgaalwtyiKh
+	QbIE6WR7a3A0ID8uga4YlWagtq2JieIk=
+X-Gm-Gg: AZFdTZfPW+CTBrYjpGyktIyzgSPlBTesZ2t+vadCPclYJpEQoxvIYAx67BnxE5fVSnG
+	5eXKdWvSurO1+hQ6NpMlbDfdYAFSfd5OYtQAcntExODGCv0dLAqPdZidYDRF9FTAJezixFAAGeJ
+	ngdzEg3YCElOBxWWbWtqQ4Kjh8qTFtFF4MPv3Qgi6SoD1GClL1RYq9RRx0KlEJt8hvZ4/MFp62m
+	yPuz7p3MdWu1BGTGvN4Xz1D/zVEJrf6hgwUG0tpugJJUWI+BL11VW1BgWnyIpv/vhJ7ZfqtYyZW
+	/vAD12/oME7QIygpPyVos1dVqm+cLITWHswWod08Ul2AAN9ddlF6BV50zYJUz/exFV50hLNN35E
+	Ke4u0vSfBuGqmegX+ltM8L1VxBe4evVQlVz2jnaks501gwwaUgzyjVuy9fg==
+X-Received: by 2002:a05:6102:8658:20b0:7dd:7bc2:cffc with SMTP id
+ ada2fe7eead31-7dd908a2dfamr851247137.7.1797779345224; Sun, 20 Dec 2026
+ 07:09:05 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 20 Dec 2026 10:09:04 -0500
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,77 +105,59 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: =?UTF-8?Q?=C5=81ukasz_Budzynowski?= <lbudzynowski@gmail.com>
+Date: Sun, 20 Dec 2026 10:09:04 -0500
+X-Gm-Features: Aa3M54poS1037EAw_RiUiM4jsfMxLddKPGeuLqsl3StFmQfHN7_YcOQPHA7g-gQ
+Message-ID: <CALmxZEMKtR-A467EU2dzYODt7hkij4Sd2t0Z8En=LsJZFsoedQ@mail.gmail.com>
+Subject: Re: ath10k: QCA6174 hw3.2 DMAR write fault on RX of 802.11k Beacon
+ Request (fw WLAN.RM.4.4.1-00309)
+To: herrwaldo@gmail.com
+Cc: ath10k@lists.infradead.org, linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On the Xiaomi Redmi 4A (MSM8917, WCN3620, WCNSS firmware
-CNSS-PR-4-0-412-128484-1) the station associates and gets an address,
-but most received unicast frames are lost: 60-100% ping loss through a
-phone hotspot and 5-60% through a router, and "wcn36xx: ERROR SMD_EVENT
-(312) not supported" is printed repeatedly while connected.
+Thank you for documenting this issue.
 
-The WCN3610 shows the same loss and is fixed by the same two settings
-[1]: ENABLE_DYNAMIC_RA_START_RATE 0 instead of 133, as the downstream
-prima driver uses, and BTC_EXECUTION_MODE 2, PTA-only Bluetooth
-coexistence.
+We investigated similar Intel IOMMU DMA write faults affecting the
+QCA6174 hw3.2 on Ubuntu 26.10, kernel 7.3.0-15 (firmware
+WLAN.RM.4.4.1-00309-).
 
-Send these two values when the RF chip is a WCN3620. The other chips
-keep their configuration.
+Our experiments identified a correlation between these faults and
+protected outgoing HTT management frame transmission. We developed an
+experimental workaround using isolated, bidirectionally mapped DMA
+buffers.
 
-Tested on the Redmi 4A with a 7.1.3 kernel: no loss in 50 pings each
-to two hosts. A few percent are still lost while Bluetooth is in use,
-as both radios share the antenna.
+Repeated reconnection tests and subsequent operation (over three hours
+of current-boot filtered logs on the same laptop) showed no matching
+DMAR faults, while WPA3, PMF and IOMMU protection remained enabled.
+One peer-stats timeout was recorded at startup.
 
-The change was written with an AI coding assistant (Claude,
-claude-opus-5-5) from the WCN3610 change, then reviewed and tested on
-the phone by the submitter.
+We have published the patch, diagnostic experiments, reproducible
+build instructions, performance measurements and rollback procedures:
+https://github.com/lbudzynowski/ath10k-qca6174-dma-fix/tree/999e9d083819976=
+c85dde390cfae199e08db1a88
 
-Link: https://lore.kernel.org/all/20260306004344.10968-1-kerigancreighton@gmail.com/ [1]
-Link: https://gitlab.nura.eco/nura/pmaports/-/work_items/5127
-Signed-off-by: Ydnerr <furutu54@gmail.com>
----
-Bartłomiej Litwin reports in the pmaports issue above that the same
-change fixes the packet loss on motorola-hannah, also a WCN3620. Not
-tested on MSM8916 phones with a WCN3620 and their older firmware.
+Detailed evidence:
+https://github.com/lbudzynowski/ath10k-qca6174-dma-fix/blob/999e9d083819976=
+c85dde390cfae199e08db1a88/evidence/followup-review.md
 
-The code is the one built and tested on 7.1.3; it applies unchanged to
-v7.4-rc8.
+Independent CI confirmed successful compilation and on-disk rollback
+in a container, not hardware. This is a local experimental workaround,
+not a proposed production fix. We have not established that the
+trigger or underlying cause is identical to either earlier report, nor
+that DMA quiescence is guaranteed during reset failure.
 
- drivers/net/wireless/ath/wcn36xx/smd.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+This follow-up relates to both reports:
+- James Prestwood, "DMA write/fault when 802.11w is enabled" (23 May
+2025): https://www.mail-archive.com/ath10k@lists.infradead.org/msg17088.htm=
+l
+- Tom Janssens, "ath10k: QCA6174 hw3.2 DMAR write fault on RX of
+802.11k Beacon Request (fw WLAN.RM.4.4.1-00309)" (22 September 2026):
+https://lore-kernel.gnuweeb.org/linux-wireless/CAAsBusP02gPx6=3Di6rYqGr71xk=
+UuCzpkG9ujE=3DDfuG2Y9qmPfXQ@mail.gmail.com/
 
-diff --git a/drivers/net/wireless/ath/wcn36xx/smd.c b/drivers/net/wireless/ath/wcn36xx/smd.c
-index c0b4773..503a81a 100644
---- a/drivers/net/wireless/ath/wcn36xx/smd.c
-+++ b/drivers/net/wireless/ath/wcn36xx/smd.c
-@@ -638,8 +638,23 @@ int wcn36xx_smd_start(struct wcn36xx *wcn)
- 	}
- 
- 	for (i = 0; i < cfg_elements; i++) {
--		ret = put_cfg_tlv_u32(wcn, &len, cfg_vals[i].cfg_id,
--				      cfg_vals[i].value);
-+		u32 value = cfg_vals[i].value;
-+
-+		/*
-+		 * WCN3620 loses most incoming packets with the dynamic RA start
-+		 * rate on and without PTA-only coexistence (as the WCN3610)
-+		 */
-+		if (wcn->rf_id == RF_IRIS_WCN3620 &&
-+		    cfg_vals[i].cfg_id == WCN36XX_HAL_CFG_ENABLE_DYNAMIC_RA_START_RATE)
-+			value = 0;
-+
-+		ret = put_cfg_tlv_u32(wcn, &len, cfg_vals[i].cfg_id, value);
-+		if (ret)
-+			goto out;
-+	}
-+	if (wcn->rf_id == RF_IRIS_WCN3620) {
-+		ret = put_cfg_tlv_u32(wcn, &len,
-+				      WCN36XX_HAL_CFG_BTC_EXECUTION_MODE, 2);
- 		if (ret)
- 			goto out;
- 	}
+Further hardware validation and maintainer feedback would be greatly
+appreciated.
 
-base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
--- 
-2.43.0
-
+Best regards,
+=C5=81ukasz Budzynowski & Athena (AI-assisted research)
