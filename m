@@ -1,86 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.136
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797775752;
-	b=DZgyfabzRfzO/Hg2QaNhbFRMirbg4xHx0XWpfw8CT4bCF9lQN7IeyhNmCEYYzg3u3E2e
-	 6O6lohxguvpeR723sOu2gsivqfA0UIVVk45otfdt/oMRTxHU2wI3nD+2dgiG+9IclN/ei
-	 Z73gszpbJ0rxBk4s7giZGWEP3wK+8fLfqnB9M9dJTtJF+ExRfMCmElDJmG83c0q0DqI9P
-	 jmo5MJaAld04ICZszA7AC+NtHNaDPeg1xfshs0lB9Rgkrp1NdiKjnqQwwFJO/nMorrCXA
-	 kvs/j37ox6kQBRSEP5dFNuQaI1AmNyZ8gqM+QmsMy7KH/EygTkZ4pJfZ5HsUMXbgE3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797775752;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=6frXANNi2UnHKCEK/seBPt/VhZve8XlVsbFE/xJ6zsE=;
-	b=CEGiHpwVuHwIg1LfAjNlI0hYcI+iSZXSbMZUMmH2w40g6JV2V/58vQFjcUFSLExWJIpt
-	 KwsMFk6U6I4oq7xQOlNy+f9BLkdxHASrLAoXFmD9DhSLesA0ZkR/eG0Rou0fqDaRMvYeF
-	 +8XT5XS2BvXIlMjFYKseJq5i2DtmFLgdFKYXXNhLT79EvOYVP6bNr8nb1A6AXScxLcDQE
-	 2NhyAmZBKtJ+k5/YEg9HalUgdWcQweQ3LSWIF4ZmrXfIUGCyAXlc6NF6WO1y3GjPNuF78
-	 SVy0N5PHe3jrKQfGzzJPDXB/8I5sGiBE837xV+Zj1VSFcjx8Vb6q2E4t+yFi6ipdIbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZvUl/xSj";
-	arc=none smtp.remote-ip=74.125.225.136
-Received: from mail-wm2-f8.google.com (mail-wm2-f8.google.com [74.125.225.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797776365;
+	b=SZPNMV1YmLgo1Xhqi2KLKcrOIDXpHECkGyk7PA5UpEfHKbLJCQkRKlzi9btuFTd3q+vw
+	 +zoo4CozsEh3ohSzTh8r0RWOAjdAfE/Wd5sKFF+SlzaX54s4ANr7ujWnI5NjiAX6TkZXa
+	 tJj9TSWfJNx4AJvBqH0dNmO7R6CibaWbHW2yD786krOpnefebApbsfMsytjZxrkHN9kva
+	 3/PCliNqa39Z8SujS7el9MRwivdfq4xUDxGRCX3TMAFlDbIwzAUrdCYCx9gHoOCmYWQOx
+	 889uyRyUfEEEapRIK+ilQSs3468ZYRNBbvVkYiw1sR7saLAnF9e2vP5wuHuarTrVElw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797776365;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qoRspUNPXmoe9xtDUUBzAevAhEgRhK/w47uycVrbyhw=;
+	b=vfUoDq4QLh6I/eN65nehqUEKBBAJJLW5yu9iPbKqxz+D8jCrnThinBC22+vSlkebn1dL
+	 L9X58cyR05xwwMkaLgq2wiYu4DZMeXxQJxMVNYVHTUg/Md3NiItdHnYYEzKiRJPfYLUdp
+	 BrjGvnXND4CzREAsGk3G3sNTsYwrtq3gl0/94dHgiO+NKddNj+CJ8KfddY46ofuAkFq6/
+	 gsOvi+SZG1QV0+ZcpElDZecwe/YKj75wdiIZ5nwYTWvhibagJ05vc9MO16vZ/LOL7Qbl4
+	 IB6kGxHstVtMa+E12bwhW4J1zz6W7QbbwxnwyTUEXskWjjy7C3Y/41rkOOwW916fGOg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UACwAcvd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5F7606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 14:19:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UACwAcvd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797776364;
+	b=gMY+FP6l/z0bx4BtSWVt3vbEX0WRWLMINx2bsoSxFtRVAFc+LxBejYPBfjrroi3LN2Kr
+	 T0lDZ6FHfSbBbeaGXAhUqA3wIe/XJsYonQXbzlhy5+OeuhcatlB4WsymT3fMAQ/dy3ZXm
+	 L61c0gs2cWm4PGZHi+CrnIeUqctz7L+X7o1sJwgUxiyio5ejMygqF2Z0WJfI+Mb93hrML
+	 wSI70pO7wn4CtZ4Uq+5Yo7nPy3ur00SaiQFuDqQeVUbKva+wCegcXK4WvNlkb36VBP3IZ
+	 AUKUmaTvT07SYVbwALtu2QZXV8uWEgEBv5KTFXBbc+H5lrx/KRuiO/Uvq4dvz/zt1FQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797776364;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=qoRspUNPXmoe9xtDUUBzAevAhEgRhK/w47uycVrbyhw=;
+	b=cYj6nIjAODmukC90oo7hSZAIEz7lTYwDEypp23n6DT9rb9iTgiIgN4MtC7U7qnhtrNo3
+	 b4j7pxwkpTjY0Jouz9/gxlkOZ9rz8FgV5GH3IFdbswLlnY3uwJ7KGW5x4yFy+rO4zdh9+
+	 8odL8EURz0Fkxz1Puk3lXEkVBs2NywvJr95MWSQiCDSDaDpN+yC74F0qD5hriZ3im7DWJ
+	 o4Hzttw7+RnP8EM4twW3JbP01P6UHXUELtTzVZCBq89qGTn3i/7X/zq9bhuxRxjWG0geC
+	 gg2Q8tscGl1/JtudASJxAydiEvJYr1ES0ABqDIxPtw49huBUpL2Xk4k5SybvXf/tAog==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36CE606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 14:09:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36CE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZvUl/xSj
-Received: by mail-wm2-f8.google.com with SMTP id 5b1f17b1804b1-4bbaf2d4996so12482625e9.1
-        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 06:09:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797775750; x=1798380550; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6frXANNi2UnHKCEK/seBPt/VhZve8XlVsbFE/xJ6zsE=;
-        b=ZvUl/xSjgKrY044Xabvqw+kXA0/vigUIOxQxf/CMG9CbWr/FW1Q322KDwNOlmhmTkV
-         gaa6rrsVYCRMFaUgWw7JBmmA5nIY0sZPYoltLq44naxmIphTJKyz3kX9S2r6CwtfKj9D
-         1SKk+dCO8Mp2ji1elID2VhH63y6hmlT1hpRKqWK3PnDfnOdv6YrLrEzdGF4rH/zwwpMr
-         xxOlxxSUyfeRQDJ9mr0yEPuOqOUNNdVthn+Wd0pI4+A5k5eN8KQjEGrkfST/iYuwLfKG
-         LGQ24Mc7VqYKYeyWLVEyr6ZQ9LqHudj/uojuJvWwvpNkHAZyfFuZ2JkREz+BnPRO0arZ
-         J++Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797775750; x=1798380550;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6frXANNi2UnHKCEK/seBPt/VhZve8XlVsbFE/xJ6zsE=;
-        b=uUTgIuQkhMpWVtj7pAU6E52TJGmGOLcpEZQD5bCQdh6e+I5LvM7iY1+Ia3XLnjaG8J
-         vV7+8VyM+yfFz/B5zT3JjpNl+mmjtq2yuL9w/WUn3V4uktIs9HI1zw4j/tKJq2OHh97L
-         jJmttTsuMNqbsC+tJmK38eQ98D0tD0DwPXTbA/1vvT7DEWVj0ijz92APA/5TSqeuJUud
-         WNvY+pEsh+3dDVA2RmsvHn+F79Sid77zWQsXqW9khPolZ1tohVHkKsizpwvlaH/3jicr
-         KrC9AKaGtmDIhdXzLdw/9qGh79LM4+BWTGbR1tGJgWDmmRTS01DjchcB1Y4bnSM1qMah
-         ZgiA==
-X-Gm-Message-State: AB4q+uE2Jk5WiUf/oBhlYukWOU17KrReup1hKWwfgm3Ipl76XIoAolZE
-	FJFkOXHjSXuLuAJgw5/g0JydLVYYym2mf/Zieun0SWmYijxUgmpNIq4/
-X-Gm-Gg: AZFdTZfx1jf+070HI/B4AZX4ggmRghym3Ko7hneTNTnJproTEV/IyhMsS0eMnovbCSK
-	2xO+JlF+FiVTKG9qJaQgMse8eMUandF/iE8MKEOV10AmTvCKEAT1TPVG/XEZ/bAEOyZi9mrnDcU
-	vDWlSoc22FpAFT8jKAnliThiqZytDgH25A7IDq79w67+ZcSkrsaBioTm65PKxKafdk1fHglt3o6
-	8OzvqG8RF1xgPfy/22iI6k6NLA48PhhcJLoLurzRgLiO/Xi+P2N6foWgqhUChkEePGNFSGjiuDb
-	SxYjNoglkogItd7S7b3TkHHVuYKCVOUvdKvbCBAf6hHwC2mWHOMEna3wwghMVSWehP1xRzsm5g8
-	fzvVjwXqdlDYWTHWGQtL4sSLITvREi2/MiuFDejdyWg/Rf2V4+INVy6yoO7OP3nyXrArtvKNPdS
-	5MwGDJ67rrShqK9lgtakBzozYFqhLnjhmTKEkR83b3SFdM0k0FoA5I1Uq33GJMuUlj45Bu8UwDd
-	UgQBj3pldvvc/6wkCY8ocNndbsupRSXGvHyLYb0JcE87Mpzi+hZ+Olw+bpeWFo8LHGfBtMpWU8W
-	kpPgLQJuRQGvhzDqds2MiP4iYxWPokLMDn9aWqI2kl2RVRrpjt80Zj0Lag==
-X-Received: by 2002:a05:600c:8b32:b0:4bb:8711:fcb9 with SMTP id 5b1f17b1804b1-4bdb28e2648mr67166765e9.33.1797775750027;
-        Sun, 20 Dec 2026 06:09:10 -0800 (PST)
-Received: from [192.168.1.11] ([31.94.22.200])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm103334725e9.3.2026.12.20.06.09.08
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 20 Dec 2026 06:09:09 -0800 (PST)
-Message-ID: <e303b3b7-8f2a-4059-9ca4-e7e3095ed241@gmail.com>
-Date: Sun, 20 Dec 2026 14:09:07 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 4017B1F000D9;
+	Sun, 20 Dec 2026 14:19:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797776364;
+	bh=qoRspUNPXmoe9xtDUUBzAevAhEgRhK/w47uycVrbyhw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UACwAcvdb2oRf4Z3sNDgED58jh2DHoYnS41guYg3F0QQumSP3na7BxwXk7BsL1SPP
+	 sNJg2j5h5mpytvh4NBPrzudtxKcz1giYWXCP4rGqHHGXV3XaWwnIV3iFlTIH8IuyNC
+	 E3BlYiwL1gJcl4G99ul4BLd97Yr5WhTjLMFlydzzh1/Kqr4qsQCI1B0LRUjLp1XjiU
+	 es1xs1mEofE7n6j3l5zYnet7aWDUFdYtuGJzJgI4NryRfttih3fumahzHlvOZMjY8M
+	 238qqhUevdLNq52Z/LRYMejwvPmijj+mHur1q6M74gBNQvONn0wg0nyBFLO1jIv363
+	 oDd2DxhwxRIgg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9884555CE3;
+	Sun, 20 Dec 2026 14:19:23 +0000 (UTC)
+From: =?utf-8?q?Krzysztof_Soko=C5=82owski_via_B4_Relay?= <devnull+krzysiek.sokolowski.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 15:19:15 +0100
+Subject: [PATCH v2] wifi: rtl8xxxu: keep group keys in the default key
+ slots
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,76 +83,120 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: probe VHT80-capable regrev
- on, BCM43602 ISO3166 fallback
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com, Hamid Zamani <hzamani.cs91@gmail.com>,
- Kalle Valo <kvalo@kernel.org>, Hector Martin <marcan@marcan.st>,
- Michael Reeves <michael.reeves077@gmail.com>,
- Jason Huang <jason.huang2@infineon.com>,
- Carella Chen <carella.chen@infineon.com>,
- Darren Li <hsin-hung.li@cypress.com>,
- Girish Rudrappa <girishbukkasagara.rudrappa@infineon.com>,
- Daniel Berlin <dberlin@dberlin.org>,
- Johannes Berg <johannes@sipsolutions.net>
-References: <5bbfff95-a4c8-4fe6-a56f-01ac8bf4a473@gmail.com>
- <20261218210005.2931143-1-arend.vanspriel@broadcom.com>
-Content-Language: en-US
-From: Richard Lane <richardlanedev@gmail.com>
-In-Reply-To: <20261218210005.2931143-1-arend.vanspriel@broadcom.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-rtw-next-v2-1-cd1e04506a1b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbQ1TVMSV9zAs2mGAMVJMWxFDu
+ LuAW5cvef/9CQJ74QCXZALPgwTp3QJ6lwC1xjWspFoYdKpPqLFQPr6V4zEqi4YyPKTWFBks+tN
+ zLeOWupU/Di97Z4rrfjVaCbH3n+1rwNX7kx1QoaL8WBFZa/JzfW06I4899R2U8zx/AfGhKiiyA
+ AAA
+X-Change-ID: 20261219-rtw-next-b1ac3140ba93
+To: Ping-Ke Shih <pkshih@realtek.com>, 
+ Jes Sorensen <Jes.Sorensen@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+ =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797776363; l=3646;
+ i=krzysiek.sokolowski@gmail.com; s=20261028; h=from:subject:message-id;
+ bh=cuHxJN1pZfdYiGrCeOu6cMseOGW5Nakrx5xyNDxfirE=;
+ b=dt5YxXnBoclXdGX6R6tRaH8w23Ol1XEieJVssJZOw0AfXHxY4NSXbi7kY6osu5XhxivDv39N3
+ LlJnnWkStquAgXtJmxl58Zy+qOfmYByfpVbpHS9GnIZUXVwDqCMGNZ0
+X-Developer-Key: i=krzysiek.sokolowski@gmail.com; a=ed25519;
+ pk=qeeCHf+lXP5Q+6LakjbiVVxxcDVYb7Op1WMfhoaK2T0=
+X-Endpoint-Received: by B4 Relay for krzysiek.sokolowski@gmail.com/20261028
+ with auth_id=1343
+X-Original-From: =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+Reply-To: krzysiek.sokolowski@gmail.com
 Content-Transfer-Encoding: 8bit
 
-Hi Arend,
+From: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
 
-I will drop the runtime probing approach.
+rtl8xxxu_set_key() puts every key into the first free security CAM
+entry. REG_SECURITY_CFG still sets SEC_CFG_RXBC_USE_DEFKEY,
+so the chip decrypts broadcast and multicast frames with the default
+key in the entry that matches the key index.
 
-On x86 Apple iMac17,1 (PCI 14e4:43ba, subsys 106b:014a) running the
-brcmfmac43602-pcie.bin firmware from linux-firmware (7.35.177.61, r598657):
+In station mode the group key (index 1) usually arrives first and lands
+in entry 0, and the pairwise key then takes entry 1. Group-addressed
+frames are decrypted with the pairwise key and dropped. Unicast still
+works, but the station never sees broadcast ARP requests, so other
+hosts can reach it only through a static ARP entry.
 
-- There is no Device Tree, and brcmfmac/dmi.c does not currently populate
-  settings->country_codes.
-- With the fallback rev=0, ETSI country codes (GB/0, DE/0, etc.) only
-  expose 20/40 MHz channels in iw, whereas rev=2 exposes 80 MHz channels
-  (ch 36–140 with DFS) and works with the board's NVRAM calibration.
-- The 7.35.177.61 firmware also appears to lack clmload support for an
-  external .clm_blob.
+In station mode, store group keys in the entry of their key index, as
+the driver did before commit b837f78fbffa, and allocate the other keys
+from entry 4 upwards so they cannot take a default key entry. If the
+entry is already in use, return -EOPNOTSUPP so mac80211 handles that key
+in software.
 
-Before preparing anything else:
+Tested with an RTL8192EU (0bda:818b) in station mode on WPA2-PSK/CCMP:
+the key debug output showed the group key in entry 0 and the pairwise
+key in entry 1, and the station answered no broadcast ARP request.
+With this change it answers them; reloading the unpatched module brings
+the failure back.
 
-1. Could Broadcom confirm which built-in country revision(s) in 7.35.177.61
-   are valid for iMac17,1 (106b:014a), and would a DMI-scoped country_codes
-   mapping in brcmfmac be acceptable upstream, or would that require formal
-   RF output-power validation / newer firmware with clmload?
-2. If upstream isn't feasible without that validation, is keeping a
-   board-specific BRCMFMAC_PDATA_NAME platform-data module out of tree the
-   expected approach for this 2015 firmware?
+Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode")
+Signed-off-by: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+---
+Changes in v2:
+- Check invalid cases separately in the group and pairwise key branches (Ping-Ke)
+- Link to v1: https://patch.msgid.link/20261219-rtw-next-v1-1-c75dccbba78f@gmail.com
+---
+ drivers/net/wireless/realtek/rtl8xxxu/core.c     | 16 ++++++++++++----
+ drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h |  1 +
+ 2 files changed, 13 insertions(+), 4 deletions(-)
 
-Thanks,
-Richard
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+index b332d281..7ad96ee5 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+@@ -7181,7 +7181,8 @@ static int rtl8xxxu_get_free_sec_cam(struct ieee80211_hw *hw)
+ {
+ 	struct rtl8xxxu_priv *priv = hw->priv;
+ 
+-	return find_first_zero_bit(priv->cam_map, priv->fops->max_sec_cam_num);
++	return find_next_zero_bit(priv->cam_map, priv->fops->max_sec_cam_num,
++				  RTL8XXXU_NUM_DEFAULT_KEYS);
+ }
+ 
+ static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+@@ -7239,9 +7240,16 @@ static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 	switch (cmd) {
+ 	case SET_KEY:
+ 
+-		retval = rtl8xxxu_get_free_sec_cam(hw);
+-		if (retval < 0)
+-			return -EOPNOTSUPP;
++		if (vif->type == NL80211_IFTYPE_STATION &&
++		    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE)) {
++			retval = key->keyidx;
++			if (test_bit(retval, priv->cam_map))
++				return -EOPNOTSUPP;
++		} else {
++			retval = rtl8xxxu_get_free_sec_cam(hw);
++			if (retval >= priv->fops->max_sec_cam_num)
++				return -EOPNOTSUPP;
++		}
+ 
+ 		key->hw_key_idx = retval;
+ 
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+index 293cd5df..0ef3cfc5 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
++++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
+@@ -1789,6 +1789,7 @@ struct rtl8xxxu_cfo_tracking {
+ #define RTL8XXXU_BC_MC_MACID	0
+ #define RTL8XXXU_BC_MC_MACID1	1
+ #define RTL8XXXU_MAX_SEC_CAM_NUM	64
++#define RTL8XXXU_NUM_DEFAULT_KEYS	4
+ 
+ struct rtl8xxxu_hw_feature {
+ 	u8 max_bw;
 
-On 18/12/2026 21:00, Arend van Spriel wrote:
-> On Thu, 26 Nov 2026 01:10:48 +0000, Richard Lane wrote:
->> with no 80 MHz channels, probe ascending revisions (1..15) for the same
->> alpha2 and compare per-band channel bitmasks via brcmf_chan_mask() to
->> select the first revision that:
-> 
-> Country revisions are normally selected for a specific board based on the
-> radio front-end used by that board. The proposed runtime heuristic instead
-> probes opaque revisions 1..15 and chooses the first one that exposes VHT80
-> while preserving coarse channel masks.
-> 
-> Channel availability does not establish that the selected revision has the
-> correct transmit-power limits, DFS/radar behavior, bandwidth restrictions, or
-> other regulatory parameters for the board. The cfg80211 regulatory layer does
-> not provide the missing validation of the firmware data and radio front-end.
-> 
-> I cannot acknowledge runtime probing for a more capable country revision.
-> Please use an authoritative board-specific mapping backed by the necessary
-> radio-front-end/regulatory data and output-power validation.
-> 
-> Regards,
-> Arend
+---
+base-commit: efc24ec80017ce5a8566aedcf2bb67d2b5d8c4ea
+change-id: 20261219-rtw-next-b1ac3140ba93
+
+Best regards,
+--  
+Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+
 
