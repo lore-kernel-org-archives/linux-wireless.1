@@ -1,79 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797776365;
-	b=SZPNMV1YmLgo1Xhqi2KLKcrOIDXpHECkGyk7PA5UpEfHKbLJCQkRKlzi9btuFTd3q+vw
-	 +zoo4CozsEh3ohSzTh8r0RWOAjdAfE/Wd5sKFF+SlzaX54s4ANr7ujWnI5NjiAX6TkZXa
-	 tJj9TSWfJNx4AJvBqH0dNmO7R6CibaWbHW2yD786krOpnefebApbsfMsytjZxrkHN9kva
-	 3/PCliNqa39Z8SujS7el9MRwivdfq4xUDxGRCX3TMAFlDbIwzAUrdCYCx9gHoOCmYWQOx
-	 889uyRyUfEEEapRIK+ilQSs3468ZYRNBbvVkYiw1sR7saLAnF9e2vP5wuHuarTrVElw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776365;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qoRspUNPXmoe9xtDUUBzAevAhEgRhK/w47uycVrbyhw=;
-	b=vfUoDq4QLh6I/eN65nehqUEKBBAJJLW5yu9iPbKqxz+D8jCrnThinBC22+vSlkebn1dL
-	 L9X58cyR05xwwMkaLgq2wiYu4DZMeXxQJxMVNYVHTUg/Md3NiItdHnYYEzKiRJPfYLUdp
-	 BrjGvnXND4CzREAsGk3G3sNTsYwrtq3gl0/94dHgiO+NKddNj+CJ8KfddY46ofuAkFq6/
-	 gsOvi+SZG1QV0+ZcpElDZecwe/YKj75wdiIZ5nwYTWvhibagJ05vc9MO16vZ/LOL7Qbl4
-	 IB6kGxHstVtMa+E12bwhW4J1zz6W7QbbwxnwyTUEXskWjjy7C3Y/41rkOOwW916fGOg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UACwAcvd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5F7606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 14:19:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UACwAcvd
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797776364;
-	b=gMY+FP6l/z0bx4BtSWVt3vbEX0WRWLMINx2bsoSxFtRVAFc+LxBejYPBfjrroi3LN2Kr
-	 T0lDZ6FHfSbBbeaGXAhUqA3wIe/XJsYonQXbzlhy5+OeuhcatlB4WsymT3fMAQ/dy3ZXm
-	 L61c0gs2cWm4PGZHi+CrnIeUqctz7L+X7o1sJwgUxiyio5ejMygqF2Z0WJfI+Mb93hrML
-	 wSI70pO7wn4CtZ4Uq+5Yo7nPy3ur00SaiQFuDqQeVUbKva+wCegcXK4WvNlkb36VBP3IZ
-	 AUKUmaTvT07SYVbwALtu2QZXV8uWEgEBv5KTFXBbc+H5lrx/KRuiO/Uvq4dvz/zt1FQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797776364;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qoRspUNPXmoe9xtDUUBzAevAhEgRhK/w47uycVrbyhw=;
-	b=cYj6nIjAODmukC90oo7hSZAIEz7lTYwDEypp23n6DT9rb9iTgiIgN4MtC7U7qnhtrNo3
-	 b4j7pxwkpTjY0Jouz9/gxlkOZ9rz8FgV5GH3IFdbswLlnY3uwJ7KGW5x4yFy+rO4zdh9+
-	 8odL8EURz0Fkxz1Puk3lXEkVBs2NywvJr95MWSQiCDSDaDpN+yC74F0qD5hriZ3im7DWJ
-	 o4Hzttw7+RnP8EM4twW3JbP01P6UHXUELtTzVZCBq89qGTn3i/7X/zq9bhuxRxjWG0geC
-	 gg2Q8tscGl1/JtudASJxAydiEvJYr1ES0ABqDIxPtw49huBUpL2Xk4k5SybvXf/tAog==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797778553;
+	b=RH2ZOZsb+gc58PEgWdosOlurVS6eQNi8OWqvs2ZLcAgmLHUxZXYTR+6pV1iwV5M7aM+5
+	 S6kNBnw82Bk7UIutsc9ACkdlTQMd2kcCehfXAxnYvh0IPdvrpycwlkjEBvWKIqaKnQPSV
+	 kg3QW4gG3Q3mlijf8hA8IVIgHnbnOSVc3dPxWpYruB/eNJNj1V+6T2fvmx5hnlBPYOJIV
+	 0OyDIG3zTVdfVHgErmQiRrYbQVPP7Kez+gtCXGVBCOR6ibOYjzaGmqaVswAq0t3v5ZDMr
+	 UwAYa1UTuIjOZsULeV++xAYY3SpHt/manIFf+v/h2M440JlWnuM834fEA8fsULSrcXg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797778553;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MMZTz/Xlzc2zcDYOCvSp/pxvNi0LxFbcY3mlAS5qRRw=;
+	b=PlZu1+zdKJ3qdfOo9wPyUWI0KtHNP0FUfQmX+fZK8YyZiH8kRUlVgcPD/TEKaG5TIjoN
+	 RZFjGfJaBUkGRKWfp68m291px4kr68Br0LJI8PVKk6PrCIr0S/J0ZgYyudtMyGelGSfZv
+	 fFviRedlMD6YwPjeJnFo343J7QK+OmnMXk8+ygUMqYeO9bK03znHz1fPOg3cmSkCegvsk
+	 s7mKxD75h16xAuMzyuUay76wGhkEUCVyVkC9PCdEd/8nuS30Hh3nC7veoWV9Lu+0J7pVk
+	 5JLkQAYJHV+4LHIR/+ZPPH/JsdQ3flv9uqmrejCPTqEsfQQ731kwA2A7mukQAB96Tdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvWUKA9t;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4017B1F000D9;
-	Sun, 20 Dec 2026 14:19:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797776364;
-	bh=qoRspUNPXmoe9xtDUUBzAevAhEgRhK/w47uycVrbyhw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UACwAcvdb2oRf4Z3sNDgED58jh2DHoYnS41guYg3F0QQumSP3na7BxwXk7BsL1SPP
-	 sNJg2j5h5mpytvh4NBPrzudtxKcz1giYWXCP4rGqHHGXV3XaWwnIV3iFlTIH8IuyNC
-	 E3BlYiwL1gJcl4G99ul4BLd97Yr5WhTjLMFlydzzh1/Kqr4qsQCI1B0LRUjLp1XjiU
-	 es1xs1mEofE7n6j3l5zYnet7aWDUFdYtuGJzJgI4NryRfttih3fumahzHlvOZMjY8M
-	 238qqhUevdLNq52Z/LRYMejwvPmijj+mHur1q6M74gBNQvONn0wg0nyBFLO1jIv363
-	 oDd2DxhwxRIgg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9884555CE3;
-	Sun, 20 Dec 2026 14:19:23 +0000 (UTC)
-From: =?utf-8?q?Krzysztof_Soko=C5=82owski_via_B4_Relay?= <devnull+krzysiek.sokolowski.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 15:19:15 +0100
-Subject: [PATCH v2] wifi: rtl8xxxu: keep group keys in the default key
- slots
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91848606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 14:55:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91848606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JvWUKA9t
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f22cb83019so917592b3a.0
+        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 06:55:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797778552; x=1798383352; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :subject:cc:to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MMZTz/Xlzc2zcDYOCvSp/pxvNi0LxFbcY3mlAS5qRRw=;
+        b=JvWUKA9tlUd7wNK3IADSw1FC+Blq8dgP1bRgT9jhi+jW2x8AJHECXi0uia6j9heLhd
+         8NNvda6Ccvm2whrJfWUNYbqKg4bYEvljhzhVjCJ3N1MAsn2liHLq32hGaFabhXsRSehV
+         tHR5oqWieT4BgHDL6iWBOsTqXZjWa8ITBD7SxZrElL0GkL+xNbakagtlY8zEi8dg4BWw
+         DMqm2h1VOabGNUH5YpXcYYcRawj1VbSaHy5PaAGtaxytXIu9JlEMyHr80wsqSUZeNL8D
+         Vwa7RC7d+9bArvkcIZupi/itMx11Xyox9AtGU8Xy2ja9rEdJ5zPzci/BlirqcwHLiMcc
+         ohGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797778552; x=1798383352;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MMZTz/Xlzc2zcDYOCvSp/pxvNi0LxFbcY3mlAS5qRRw=;
+        b=GUVz4vYo/WqvJDJxzMOZlhU7bd2JjxGfvE9FDLiTAPISxp8PnQJ0+S1XFBg+0RyJac
+         tzumexmC7d1isd4X8YyIeT2SBfDklL9Wmfkx/CRvsbviryI8x8Grkmh3bK1TVkC3wB91
+         vYMgZoVby/H5H6dwD3tMyrVakKW8ROTCNDcsLynjmV0H/0adovKDk+YDJty10pSuMcRs
+         ckFV51OcOPEz/ItEVJ7kk0GaXNkbzfI+XjVP/41bCZEKYOpyUylmc4AW8pyLRud00W7c
+         7d8EA7Liyb5j5prJNxvpv6PUtG+uqbL54oE5BRzQjJmHNCNwX5AC6cWnZtk6qlQWTdvZ
+         obtg==
+X-Forwarded-Encrypted: i=1; AL+hErHLJhLVsen+d6+oGOeJMQkq1EZ+9F4CbnPOik3qiILokvMAHct/hRsdExGO2J/TnSAPEdQXk0VheqVk0T5jIQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVrMXZ2N73E3Y4EI/OwX9KG5YgnMRNXre+mk3YBuFFyfLEqonz
+	1PusRVKmJWWpduyanmox6TxDPvc/ScLRXcflsSFCPEos7rrknJr/4Ldey9wPHw==
+X-Gm-Gg: AZFdTZeEk3MNz6Uyre0c8FFE8GvmH++AVqxiLehB4dliopkcrsEKAoE5FfvUfpz3U3c
+	5Bz1KLu4DEsSkianoF8nvOFH+Eyr8cSUBEqxmOMiZVJVb/aTkEYZ7aj+CjveV0b1YLW+dYgCG9/
+	ra/MR1AURBD87Bp6hCR2J3zgVT8ii+7ggK6wAsjh+QKl6OpNdu62MkjdzpFkailDdHuu7AakWo8
+	Opk1MzXbsp3MGPBCcWfrISmNMGhF6wI1uX6PllUuCii1DFsHs9cZbKuT7Gu1gp4sttAXoL/NkjJ
+	ZnNlYdDIj8LB645sCgzo2EEoy5E68nsdhdF6SCQKfDsHxpBahnR0+md5/Sls+JDNzcb6FHV+IsC
+	90QEJNOoh4npfrEe2pNoySBtixqWxeCAsGvu+3Qv4De+0u84c88VZsGrYwT8zo01IhAG+9ZGi7H
+	Xo8LW1im3AVa9WpoZa2jVnejAivC/VPGXOm0FUmzrSdDuL+eqZN6vibJ5TGdaOfkn66d0VrwDSp
+	g0kucBNsxrGEvitA13LcAu4ux9qdp/ag/9IWgVI7S4u1yGxa19Lw4YzouVNSZFfiugZTdQEpFWa
+	c76V1rz8qU4CSXz89TYDTTZorB9IgHQHsMQYR0bdxRvZ
+X-Received: by 2002:a17:90b:4a81:b0:3bb:7761:f250 with SMTP id 98e67ed59e1d1-3bb7761f42amr878925a91.28.1797778551675;
+        Sun, 20 Dec 2026 06:55:51 -0800 (PST)
+Received: from localhost ([112.215.151.10])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb719a2b06sm1752030a91.2.2026.12.20.06.55.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 06:55:51 -0800 (PST)
+Date: Sun, 20 Dec 2026 21:55:47 +0700
+From: Ydnerr <furutu54@gmail.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: wcn36xx@lists.infradead.org, linux-wireless@vger.kernel.org,
+ Kerigan Creighton <kerigancreighton@gmail.com>
+Subject: [PATCH] wifi: wcn36xx: fix packet loss on WCN3620
+Message-ID: <20261220-wcn36xx-wcn3620-v1-1-392fc347@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,120 +94,77 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-rtw-next-v2-1-cd1e04506a1b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0JmbQ1TVMSV9zAs2mGAMVJMWxFDu
- LuAW5cvef/9CQJ74QCXZALPgwTp3QJ6lwC1xjWspFoYdKpPqLFQPr6V4zEqi4YyPKTWFBks+tN
- zLeOWupU/Di97Z4rrfjVaCbH3n+1rwNX7kx1QoaL8WBFZa/JzfW06I4899R2U8zx/AfGhKiiyA
- AAA
-X-Change-ID: 20261219-rtw-next-b1ac3140ba93
-To: Ping-Ke Shih <pkshih@realtek.com>, 
- Jes Sorensen <Jes.Sorensen@gmail.com>
-Cc: linux-wireless@vger.kernel.org, 
- =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797776363; l=3646;
- i=krzysiek.sokolowski@gmail.com; s=20261028; h=from:subject:message-id;
- bh=cuHxJN1pZfdYiGrCeOu6cMseOGW5Nakrx5xyNDxfirE=;
- b=dt5YxXnBoclXdGX6R6tRaH8w23Ol1XEieJVssJZOw0AfXHxY4NSXbi7kY6osu5XhxivDv39N3
- LlJnnWkStquAgXtJmxl58Zy+qOfmYByfpVbpHS9GnIZUXVwDqCMGNZ0
-X-Developer-Key: i=krzysiek.sokolowski@gmail.com; a=ed25519;
- pk=qeeCHf+lXP5Q+6LakjbiVVxxcDVYb7Op1WMfhoaK2T0=
-X-Endpoint-Received: by B4 Relay for krzysiek.sokolowski@gmail.com/20261028
- with auth_id=1343
-X-Original-From: =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
-Reply-To: krzysiek.sokolowski@gmail.com
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+On the Xiaomi Redmi 4A (MSM8917, WCN3620, WCNSS firmware
+CNSS-PR-4-0-412-128484-1) the station associates and gets an address,
+but most received unicast frames are lost: 60-100% ping loss through a
+phone hotspot and 5-60% through a router, and "wcn36xx: ERROR SMD_EVENT
+(312) not supported" is printed repeatedly while connected.
 
-rtl8xxxu_set_key() puts every key into the first free security CAM
-entry. REG_SECURITY_CFG still sets SEC_CFG_RXBC_USE_DEFKEY,
-so the chip decrypts broadcast and multicast frames with the default
-key in the entry that matches the key index.
+The WCN3610 shows the same loss and is fixed by the same two settings
+[1]: ENABLE_DYNAMIC_RA_START_RATE 0 instead of 133, as the downstream
+prima driver uses, and BTC_EXECUTION_MODE 2, PTA-only Bluetooth
+coexistence.
 
-In station mode the group key (index 1) usually arrives first and lands
-in entry 0, and the pairwise key then takes entry 1. Group-addressed
-frames are decrypted with the pairwise key and dropped. Unicast still
-works, but the station never sees broadcast ARP requests, so other
-hosts can reach it only through a static ARP entry.
+Send these two values when the RF chip is a WCN3620. The other chips
+keep their configuration.
 
-In station mode, store group keys in the entry of their key index, as
-the driver did before commit b837f78fbffa, and allocate the other keys
-from entry 4 upwards so they cannot take a default key entry. If the
-entry is already in use, return -EOPNOTSUPP so mac80211 handles that key
-in software.
+Tested on the Redmi 4A with a 7.1.3 kernel: no loss in 50 pings each
+to two hosts. A few percent are still lost while Bluetooth is in use,
+as both radios share the antenna.
 
-Tested with an RTL8192EU (0bda:818b) in station mode on WPA2-PSK/CCMP:
-the key debug output showed the group key in entry 0 and the pairwise
-key in entry 1, and the station answered no broadcast ARP request.
-With this change it answers them; reloading the unpatched module brings
-the failure back.
+The change was written with an AI coding assistant (Claude,
+claude-opus-5-5) from the WCN3610 change, then reviewed and tested on
+the phone by the submitter.
 
-Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode")
-Signed-off-by: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+Link: https://lore.kernel.org/all/20260306004344.10968-1-kerigancreighton@gmail.com/ [1]
+Link: https://gitlab.nura.eco/nura/pmaports/-/work_items/5127
+Signed-off-by: Ydnerr <furutu54@gmail.com>
 ---
-Changes in v2:
-- Check invalid cases separately in the group and pairwise key branches (Ping-Ke)
-- Link to v1: https://patch.msgid.link/20261219-rtw-next-v1-1-c75dccbba78f@gmail.com
----
- drivers/net/wireless/realtek/rtl8xxxu/core.c     | 16 ++++++++++++----
- drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h |  1 +
- 2 files changed, 13 insertions(+), 4 deletions(-)
+Bartłomiej Litwin reports in the pmaports issue above that the same
+change fixes the packet loss on motorola-hannah, also a WCN3620. Not
+tested on MSM8916 phones with a WCN3620 and their older firmware.
 
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-index b332d281..7ad96ee5 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-@@ -7181,7 +7181,8 @@ static int rtl8xxxu_get_free_sec_cam(struct ieee80211_hw *hw)
- {
- 	struct rtl8xxxu_priv *priv = hw->priv;
- 
--	return find_first_zero_bit(priv->cam_map, priv->fops->max_sec_cam_num);
-+	return find_next_zero_bit(priv->cam_map, priv->fops->max_sec_cam_num,
-+				  RTL8XXXU_NUM_DEFAULT_KEYS);
- }
- 
- static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
-@@ -7239,9 +7240,16 @@ static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
- 	switch (cmd) {
- 	case SET_KEY:
- 
--		retval = rtl8xxxu_get_free_sec_cam(hw);
--		if (retval < 0)
--			return -EOPNOTSUPP;
-+		if (vif->type == NL80211_IFTYPE_STATION &&
-+		    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE)) {
-+			retval = key->keyidx;
-+			if (test_bit(retval, priv->cam_map))
-+				return -EOPNOTSUPP;
-+		} else {
-+			retval = rtl8xxxu_get_free_sec_cam(hw);
-+			if (retval >= priv->fops->max_sec_cam_num)
-+				return -EOPNOTSUPP;
-+		}
- 
- 		key->hw_key_idx = retval;
- 
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-index 293cd5df..0ef3cfc5 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-@@ -1789,6 +1789,7 @@ struct rtl8xxxu_cfo_tracking {
- #define RTL8XXXU_BC_MC_MACID	0
- #define RTL8XXXU_BC_MC_MACID1	1
- #define RTL8XXXU_MAX_SEC_CAM_NUM	64
-+#define RTL8XXXU_NUM_DEFAULT_KEYS	4
- 
- struct rtl8xxxu_hw_feature {
- 	u8 max_bw;
+The code is the one built and tested on 7.1.3; it applies unchanged to
+v7.4-rc8.
 
----
-base-commit: efc24ec80017ce5a8566aedcf2bb67d2b5d8c4ea
-change-id: 20261219-rtw-next-b1ac3140ba93
+ drivers/net/wireless/ath/wcn36xx/smd.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-Best regards,
---  
-Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
+diff --git a/drivers/net/wireless/ath/wcn36xx/smd.c b/drivers/net/wireless/ath/wcn36xx/smd.c
+index c0b4773..503a81a 100644
+--- a/drivers/net/wireless/ath/wcn36xx/smd.c
++++ b/drivers/net/wireless/ath/wcn36xx/smd.c
+@@ -638,8 +638,23 @@ int wcn36xx_smd_start(struct wcn36xx *wcn)
+ 	}
+ 
+ 	for (i = 0; i < cfg_elements; i++) {
+-		ret = put_cfg_tlv_u32(wcn, &len, cfg_vals[i].cfg_id,
+-				      cfg_vals[i].value);
++		u32 value = cfg_vals[i].value;
++
++		/*
++		 * WCN3620 loses most incoming packets with the dynamic RA start
++		 * rate on and without PTA-only coexistence (as the WCN3610)
++		 */
++		if (wcn->rf_id == RF_IRIS_WCN3620 &&
++		    cfg_vals[i].cfg_id == WCN36XX_HAL_CFG_ENABLE_DYNAMIC_RA_START_RATE)
++			value = 0;
++
++		ret = put_cfg_tlv_u32(wcn, &len, cfg_vals[i].cfg_id, value);
++		if (ret)
++			goto out;
++	}
++	if (wcn->rf_id == RF_IRIS_WCN3620) {
++		ret = put_cfg_tlv_u32(wcn, &len,
++				      WCN36XX_HAL_CFG_BTC_EXECUTION_MODE, 2);
+ 		if (ret)
+ 			goto out;
+ 	}
 
+base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
+-- 
+2.43.0
 
