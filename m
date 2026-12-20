@@ -1,58 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774190;
-	b=bTw8qS+Pu1KLPaDz87JjjCHZZr6WfHKtV8nLWoHOdAqfullfHYbF3ZuI1Hw1uA2ldfyO
-	 Dn82q7UWh2uRQFA8YfKlQmzi2mr2ISEqgSVR9G/F2+YiibhRfViQEj/RSKhpUr6+zqKgH
-	 UbZWCtxY9scareAYQRs1YTq4HKq2xfA58VjZiL4yCLcsmS/NWz1AdfAR5Bp0nTW4ojIJP
-	 Ep21lZXBmb75JIr+N2z2u0AOiYsZ5HIGl3xrYkbhXvwy8LROSiBN8ns9LyaAKfJzRwQU6
-	 R8LhttsEWVGKFKwcH3b6knHMHFkZdkUlvrihSPrminPQtcEBMmjTWdGnG62v5Rxrvug==
+	t=1797775105;
+	b=U00Fu9MQBONUsuVT5+4c/p/NE1hxgC0CD+83XQbZ/8d4I/mdZfwcvyLXYt2cjX0+wnOh
+	 /m35SzJoJ+KlG3Z+DjVO+9q3zJvFtluYUq5/jgUUwGQyA0SMxS/9+VwzWkeg8AMZZCmKR
+	 Qm9OFBL93MLeg1K5GKU3SHxu1a85CsRbSFucNI1zYwLFUrl3Y+5g9E/A78qPnEQebC0fE
+	 SiIs9DEpFji6kvIwi/G8r+IkWX4MPYOviHgovcdfXgGe/+GFQFqYmC2rZOsPrCJYb60fy
+	 TBkaGGBF15fI6mm3BcHoqn5RThi0SSeLvVKL4cIerzXiQ6d3LlH0R6A4Jow6OicXRXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774190;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=04FFH0oZG0L0BJGp9u1b1IIZcrMLk7QCYtpfeUs7EzU=;
-	b=Ut0QC3bl3kPtz9BMkU9mGYDTf7wvUuFhxMTYixrC057EFsVA2qWReJBrTHbav0t7ajRd
-	 TCi/qTLqj+4Dmo/iUc30P67tM+lrtIMzugYA3JxfA4dfB2XTWza1gFgDg4wBn5tA28T06
-	 56TBOq4ti/ugLNcXAp1iWg4d1vuYHgfLv6EgMTlxL4sJNb1v9d6SXFtt9gjE+GL9IAk4h
-	 8CCteouTTSdzdFA7Rc4k/uNC4o1jI4x/bjIJgIK8IbnHMJf9GOsKZP3BQlbcX7lo82mYN
-	 jWeRBfDk7qEEoQQEsRKd0rvhW1Q73DfUhhO6o45WNGz4fvQiubhyYntU2vRgzHooDrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775105;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=Dpb4SirQ219gEf9I2kuxGaK2z/E4HfZ1x4QUhcisj/I=;
+	b=nKIzN3AixSW2F/U0ai3vBlI1jCqQ/rhAt7BBtKizHN/NYHJQuLRckyuldAuwyJro2mgk
+	 Eqgd/WEjsHsBJGLeXIkPwwIE/Jv76LPk8XW3IUvZ1SBt800KT55UsEtUg1OLZbJ2bSXMF
+	 lMYkC7pPtnRV7k3dgQ2uxXYJpJaK/iZfjw/gkYGMkekrRgUA+Af+saEhlWJhxg8OtueaU
+	 qDiv5DWgPT4YTWuLSR/RJOTU/CUpFMud3fCQ2/dnvpi6Lf/nYz1CZ+oH6l1S1ws5WQfXD
+	 jfNtimyI+fgDXPByJeMrWnvzgr3QQR/20Jzrmx3fKzW92xqOo0+erEpKEt0+CfORuwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=KWmYcefS;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Pt8PR4Pg;
+	arc=none smtp.remote-ip=209.85.215.228
+Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6504B606A32F;
-	Sun, 20 Dec 2026 13:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6504B606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88441606A325
+	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 13:58:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88441606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=KWmYcefS
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925e3ab;
-	Sun, 20 Dec 2026 21:43:04 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Brian Norris <briannorris@chromium.org>
-Cc: Francesco Dolcini <francesco@dolcini.it>,
-	Frank Huang <frankh@marvell.com>,
-	Amitkumar Karwar <akarwar@marvell.com>,
-	"John W . Linville" <linville@tuxdriver.com>,
-	Nishant Sarmukadam <nishants@marvell.com>,
-	Marc Yang <yangyang@marvell.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: mwifiex: Hold ra_list_spinlock around mwifiex_ralist_add() in join
-Date: Sun, 20 Dec 2026 22:43:04 +0900
-Message-Id: <20261220134304.4173901-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Pt8PR4Pg
+Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-cc758830601so2696394a12.2
+        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 05:58:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797775104; x=1798379904;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Dpb4SirQ219gEf9I2kuxGaK2z/E4HfZ1x4QUhcisj/I=;
+        b=Bd9OPDM2XVxe6tj2dSGguEf2mUmRMl7O2T4tQyQ64UVakGXYjP56eoLM4B53QJHOc0
+         GdTw9ZmmisjA5vT0TuuYTZoRyssxoO7TW4qltJfRtJjx8AtctUPY3G0jEBElgBlaLkBi
+         +0/BR8Nw7z17849zAWkxlSnLdlJU9AJ7IOTj7uLN7MGew1dnDINwIbsi72CCi+5yXvFj
+         q5DvBSmuoFgXiviElogSZIZpsjLEBo3ptxO9E7nN91lp4Hkg1rb5684XgGLbAiVL4/7W
+         S5gYm2HMSxtqQZzRfHja7T4E/gho3IKRQjj0vvAOYgyAtnIdDgguOVu7JnR34EGcRKVJ
+         T74Q==
+X-Gm-Message-State: AB4q+uHaTwv7iRaa0QlVVN+RvUiXr70eZlAZQ4D1cJRTuChBQzMsbnox
+	NFan8TY+Kt9nSj+ynITAcUSsc5pCKpalmK7699NlkwlFHbvc31grMgKuOihAXulGhRZSI7XcZ1i
+	+f33qMkhtoC6f/YJPKCjFj/UPogLMmlzyDaulsujkb5KGQ9x2/LEZ/z9Lsa20ISWPb42fp8Ju4A
+	WaWIEWytu3oRgAQUUJiL2t/To3n0OpGMv+3A+48Gs7lDO8NGiz4ZJr1hz4nF47CSz56zxcVqxKj
+	2tbHQlTIgXb/SzzQHf1eBD3d9+O
+X-Gm-Gg: AZFdTZem+q5I8wMJ8KFj5hUlldfSCS/A9/G/5pnKh25bFamJHYxX4deFP3xDFZSsuVA
+	wjIxKVmvm2DHO9UVDjCEMV9IHvqWWm9Ly8aj/MNY9Qdd45KOgK29A/PSUuAEIBlhUlXb6X87JLB
+	zEhQJdzHmqXc/XPUTvddnu5CKhEug6V3eTEyjAzP4J2aTISPRIy7ACvYG2dBymZvr0hqTmbh+/d
+	qFxofzIU7ArqLEpFN4NjRfBZ9DzE0PRXVh6S7L1lWw8QEsppiYHkUkn37NbMcb668xCoOKSIBKO
+	XTNXYUd0iqh8/AI9K62QTG56Tfw8mjV+owCXFQNP5+AjuZZ19pY+gZKRixkXt6tvvn+RVh5Fayk
+	dB66psQuRyR/dVSICzrL673kL5cKndUqCbOsLx9UCYO4cLgC2K9Lxl62AFswdTV0yKnLMMeFL8C
+	K5QKmDFU/MZ4pGmyE6dM2km+nj/xO2Q6MYAnPxiyFFcAJwd14EomDs
+X-Received: by 2002:a05:6a21:9192:b0:42c:6c4a:81b3 with SMTP id adf61e73a8af0-42cb72a200cmr4157524637.37.1797775103853;
+        Sun, 20 Dec 2026 05:58:23 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 41be03b00d2f7-ce41cf8e0d9sm39734a12.25.2026.12.20.05.58.23
+        for <linux-wireless@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 20 Dec 2026 05:58:23 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38aad61c18cso2462107eec.0
+        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 05:58:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797775102; x=1798379902; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Dpb4SirQ219gEf9I2kuxGaK2z/E4HfZ1x4QUhcisj/I=;
+        b=Pt8PR4Pggx70afR9lwJWfCjRJUDaeMEm6oJ5qKhqNKuX/EOjr+fIqfA+YGmybcCw8N
+         wvTcDoh//naK7MOUFuD50gArxKdvlZ6lMHPlJo13WLUwAztMfc4IXH10eQ4anXkdsXzg
+         u10FjXBi3TR7xCNkEUL5MwyXfNDkcCbp+I9oc=
+X-Received: by 2002:a05:7300:8191:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38a9a4c05bcmr6382641eec.26.1797775101837;
+        Sun, 20 Dec 2026 05:58:21 -0800 (PST)
+X-Received: by 2002:a05:7300:8191:b0:389:cbb7:257f with SMTP id 5a478bee46e88-38a9a4c05bcmr6382610eec.26.1797775101147;
+        Sun, 20 Dec 2026 05:58:21 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3375b8sm15504231eec.11.2026.12.20.05.58.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 05:58:19 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Tristan Madani <tristmd@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH wireless] wifi: brcmfmac: ensure tailroom before zero-padding SDIO writes
+Date: Sun, 20 Dec 2026 14:58:14 +0100
+Message-ID: <20261220135814.1928924-1-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202144422.4187803-1-tristmd@gmail.com>
+References: <20261202144422.4187803-1-tristmd@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -63,60 +114,29 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b111f203a1kunm33c0d75cb4ded
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZT0lCVkMYHR9NSkgfTUNCSVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=KWmYcefSniTwyQyXEVRk91kzkWGINU2iIFGpA4SrdiGBTZwD954DM+mGK+QtB1XklbxSbgK9JaP801kqm8YDzkmXokInP0EKSriuk37MZcbbc5VVQCj/2y1kyiqNHew1+VEFcIS2KPBcZiJAd7I3osYpY1QjWzjrJgogzplH9io=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=04FFH0oZG0L0BJGp9u1b1IIZcrMLk7QCYtpfeUs7EzU=;
-	h=date:mime-version:subject:message-id:from;
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-All other callers of mwifiex_ralist_add() (via
-mwifiex_wmm_get_queue_raptr()) and WMM TX and cleanup paths accessing
-priv->wmm.tid_tbl_ptr[i].ra_list hold priv->wmm.ra_list_spinlock.
-However, mwifiex_ret_802_11_associate() calls mwifiex_ralist_add()
-without holding priv->wmm.ra_list_spinlock, racing with concurrent WMM
-TX and cleanup paths.
+On Wed, 02 Dec 2026 14:44:22 +0000, Tristan Madani wrote:
+> Check skb_tailroom() and call pskb_expand_head() to extend the skb
+> when necessary.  This is always called from thread context so
+> GFP_KERNEL is appropriate.
+>
+> Fixes: f935e48bd9a60 ("wifi: brcmfmac: zero-pad SDIO write to 4-byte boundary")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+> ---
+>  .../wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c    | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
 
-Acquire priv->wmm.ra_list_spinlock with spin_lock_bh() around
-mwifiex_ralist_add() in mwifiex_ret_802_11_associate().
-mwifiex_ralist_add() only performs GFP_ATOMIC allocation and acquires
-priv->sta_list_spinlock, matching the existing lock order used by
-mwifiex_wmm_add_buf_txqueue() and mwifiex_restore_tdls_packets().
+The commit identified by the Fixes tag is currently only in wireless-next for
+the upcoming merge window, so this fix cannot be applied to wireless yet.
+Johannes already mentioned last week that he was off for the holidays so I
+don't think it will be considered for wireless-next. Please repost it for
+wireless after that commit reaches mainline at the next -rc1. Please also
+drop the `Cc: stable` tag, since no released stable kernel contains the
+regression. You may carry my acknowledgement into that repost.
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no Marvell mwifiex hardware
-was available). An LLM assisted with this patch.
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 
-Compile-tested only (x86_64 allmodconfig W=1 build of
-drivers/net/wireless/marvell/mwifiex/join.o with GCC 15.2.0, zero
-warnings).
-
-Fixes: 5e6e3a92b9a4 ("wireless: mwifiex: initial commit for Marvell mwifiex driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/net/wireless/marvell/mwifiex/join.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/net/wireless/marvell/mwifiex/join.c b/drivers/net/wireless/marvell/mwifiex/join.c
-index 259140395d353..dffa93012122e 100644
---- a/drivers/net/wireless/marvell/mwifiex/join.c
-+++ b/drivers/net/wireless/marvell/mwifiex/join.c
-@@ -822,8 +822,10 @@ int mwifiex_ret_802_11_associate(struct mwifiex_private *priv,
- 
- 	/* Add the ra_list here for infra mode as there will be only 1 ra
- 	   always */
-+	spin_lock_bh(&priv->wmm.ra_list_spinlock);
- 	mwifiex_ralist_add(priv,
- 			   priv->curr_bss_params.bss_descriptor.mac_address);
-+	spin_unlock_bh(&priv->wmm.ra_list_spinlock);
- 
- 	if (!netif_carrier_ok(priv->netdev))
- 		netif_carrier_on(priv->netdev);
--- 
-2.34.1
-
+Regards,
+Arend
