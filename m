@@ -1,81 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761923;
-	b=iRPylB7vSpBl6A28gFsO424JftKbUtCY3Uu67w/DAyi2YPeu5OrjAynpYgy+Ucoy1Eim
-	 wAGPYHrEz/FarHB5d3dvTEP9HfRK95uXHAw5FJyJpexm2yrHjdeDp9mnDIJQjWSbK+OBa
-	 DA+L5Db0oJkJOtteNvCC0zph85RZ9vgCPW5Z0r3a+rVeKIW9505T7bsf4e8aycFrMdJPU
-	 N8VNKEUdEg5KSTSyg9gPhO998hRjvZD9O3+cedQIvj2slUlbmZbx0ivUl8oRliu1RhE6k
-	 K5c5SQWFBrC2JVM7yhy2ZuUeUg/qvZbnEdEqZRHq9h7En9og2Va2Kzem/E0QzrjhFxQ==
+	t=1797762537;
+	b=ViIk1rePqXh5Jajb0mcuP2iqTcpJ5nkwVKvwtCKoadIJmFlsRQNhSq3u/pWUphjQd7LB
+	 KCkKo017ohAnYPeLObkcgp7foU6jpd+sBjb7cS9CyZkp01j7wmsZcvA6ALkrKhkSybaf5
+	 65Y6xQWWrgpbqS0aLGfrCbm232YMBxeerQqIBoUDHjcvRmkHkzrTuGTgNWv+OJ8mEBc8g
+	 ND0T4xA3QldEPS1LM/LcNdNcZ+gC5L8lbVJSZukFsiVbbHfVuf1MW9+EPNhVImWGUzshj
+	 vcxVWmrOSHJYK5Zw8NDFszyEuVPLviefCRrVCJqK95qaMKhRCSJ76XdrffOUnwom7Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761923;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wdRtrtwlnwibqVF5FUse8UNhCToRYS1yZ3SinlyYYFg=;
-	b=YX4bNZNwXmnHEqIgdYuHJs76P1SyAAARPb+FB4JrirNONHZcg2CFUAjDDRrQdF8fSc56
-	 4f7J+8RvbriQSzvsdp+kJFBylyTYxEcJtLTnkxRBfqBXwlAcIItP5Ugd1xPZ9sMNWxZYO
-	 C1kUh4c3OmAEZc+vog2sfswTtT1gL9ZnXLq2P06fj19zvbakzaMRZqt3QVPBn2YlFZ5yk
-	 TMZZ6up7ZdJGKtpTd8F4rJjqGv0t9MM4sXVlqf47BrAFmpjyeg7Evk3he+L2NP4ye5+6Q
-	 OwpEDHawr0oV6PJralySvZEywf4Bdrb8WHbB7EAQAxWDV96qzy8Wcm0JeGhFXbVLeVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762537;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 List-Unsubscribe:From:To:Cc:Subject:Message-ID:
+	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=zdh2PcndtDRMDXxC+AJXl7pxgMS7S2vorOJtknghSh4=;
+	b=4JuyjuL3si6x7/j2MKW9Jo17py3cc1nc+yuYJImxM8D5sKOnuYWE2U5BX3h4d2TZ/4HH
+	 zJfwe4LAB8CSxmmsRZ2u/3f+tAGXRDee82/0ocrvIb5l7NCm5sA5W76S58c/rAfBSd/HU
+	 gR2a5Q4R7yVdeuqGgmKglRcVLe/Mk4QvaOsxBUi0u0vIuUqXkIoGGMjx+K4R+NRke78Qe
+	 Rt0oXW+srCAAWmvNDWLvtratPhXHM0EXuZZiLEwzfBpdoXq+N8NE8AgkoP0Bl8dK3+XAA
+	 H/a+GYV2m9pC1H8bhrBYJiBvfBm3x5MY5L04E45ZExMyV298tbR7HCdc4Jgn3tQaC+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=JxPS1u3N;
-	arc=none smtp.remote-ip=43.163.128.53
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.53])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=agentmail.to;
+	spf=pass smtp.mailfrom=mail.agentmail.to;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=cF8Pxt2X;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=lAtvs1VH;
+	arc=none smtp.remote-ip=24.110.104.197
+Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4036606A335;
-	Sun, 20 Dec 2026 10:18:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4036606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35822606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 10:28:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35822606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=JxPS1u3N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797761915; bh=wdRtrtwlnwibqVF5FUse8UNhCToRYS1yZ3SinlyYYFg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JxPS1u3NQ0dQBcJdAbiJvq+ZjS3sEmJj4QO41AbCwfqb4uwXt4ZOjGIrYHjDHbOZO
-	 NiwSjTvonj60vHx+3h5c2tBM/eSpoFsMALoDVdZAWU76But5HuyZJ/IU4DdM2HJHk6
-	 iz+Uf4F8ijVMwUrzyXoO0/gJVo38XyKDHr96doSo=
-Received: from MYJGMC.localdomain ([180.165.34.178])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id 4A092EA3; Sun, 20 Dec 2026 18:18:32 +0800
-X-QQ-mid: xmsmtpt1797761912t3w1eu6be
-Message-ID: <tencent_2CEDE238D570BAEC5538AD1B905B556C9605@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnL+pcOHYVyN6m2lQ8mQPYFzl6NCDkNhWOCixDx1biCTi/5leEwHs
-	 x8p2PikK0JoE7N0aR4kNnxFxFdJ41+FGaVGk7PckJweB6c/AMQjb/WykG338lghGV3zhL1q8lMyh
-	 vd9JfqEOunK61QfqTvkLsBP6L7FtoN+Sxb1loDFaUDH/aDXdh2F6BIiqxJD6Y1DVbRTlPmrdhk0t
-	 12ae1Bn4EAnmbgiq08oLwaSlLpW4pri9S5+DCJXCa6Jp6mGUECRDcsP+30himxypM7rhE6knyzgc
-	 CKhvIKH397WNqnMrqAe9jX/AKSnApq9Zr1OMNFHoG/6jU4FgQEsSFXISvLOe6V0jNIHSkAWo1XO5
-	 rSN0U0E6lJ//7WVsIuzz1HLzToose4AcRN5ty4MrxXD+ajNiIlnpS4+Mkq745YNEkIUHr1RSzLHX
-	 +Q1OXGRT/jhqcppTr5MW3yJjXwzz0VXgGZAF9jNiBIV30iWLi0AzJoQr7vo9+8n3MorDLHpyn7Xm
-	 EtALstn8Yn81U94lRYxELTWXr2X2Mcr3DuyMykQaFLMQv955FYAqF2dWwiwvXhHd9MgIKYTk0yQ7
-	 6A9Zq8c2LbJ395gEbw0jPy5iv9zUeE66GntJcAl2mMJLyZzse4IsEverlgcpqtzVXl1jMSNbUMCK
-	 DJgXkMUVFy6+TC/Qvn0doKAm+NO6AWmqeGS4qXzUCfE+/Ejpbp5QqcyYfmmB3PwxVIpg4Ac2cHH3
-	 OX5aRHxrzxXl5wRSMvRmq5MMulp8k8tbk037oVOvzKc0kSihixVHElT1ajy1o1HLToU25puxCSdx
-	 dhDs3ZZAXksB6oOfIwVsSHJGpSZtFSjxRQdWj/NLmHJa//RhT/a99O/iGk5DKpzXVFlVk3BQR9vq
-	 FFoLYx6m5KEUUqbiDf5stt8NeGFqHwjJBI5ljxEREheJT5tmGryy4hi9u4xs1fuKFvrz3+Nux9hu
-	 SYdiuOKiYu83utA1D8ipL/dYD7NG1Qb67agh2liRMIRyseIEAOxfeVs3MBgDr4BEHxlcftkCgIyo
-	 E6xp4MiB2hgDKu0ITQfPOK1v8Q/66i1TlaR/9+hTGtVdVjZLa+xGXEECzJVN1EYkwtXtcen1QNKn
-	 PtlhJzTJLq4QZVNsmdWJuZXC6+HW458IgIuwQZ
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-From: Pengji Li <wjjsn@qq.com>
-To: linux-wireless@vger.kernel.org
-Cc: Pengji Li <wjjsn@qq.com>,
-	pkshih@realtek.com,
-	johannes@sipsolutions.net,
-	devicetree@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Subject: [PATCH wireless-next v2 2/3] wifi: rtw89: 8852a: Load an external eFuse map for PCIe devices
-Date: Sun, 20 Dec 2026 18:18:31 +0800
-X-OQ-MSGID: <20261220101831.347030-1-wjjsn@qq.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
-References: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=cF8Pxt2X;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=lAtvs1VH
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797762536;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=zdh2PcndtDRMDXxC+AJXl7pxgMS7S2vorOJtknghSh4=;
+	b=cF8Pxt2XZbKzE0ncSDg4tHi6vHKLcT0SXhSBdWxL2s7yRggdGpH+ceaXyd9V7zx3
+	0wmZkAliKk0zdBHGeawVsaIGlp3H3s5r1Uc/KxkDYaNuqMhnzKJTXcDqs9kvT4Pn0yI
+	Jf9tmcQW+AXwxQziw+rIHMqx0/jbEuKl2DM+YZMlYQTSmNDmfXj1HMKso3eW64aqTe4
+	axcgp0wczDMCUO8A8DRDA7OQWASdHgUUXXPZwrInASGlcEwQpKOYAw2+LqgChkeZ+Wv
+	OnBDi6N1Zdm7dRxxUIpjO6vUuqgVLCDTu/oNabXvWKRWQH185XCkCQP7oz9Soo4lDH1
+	wJV9p9hMQw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797762536;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=zdh2PcndtDRMDXxC+AJXl7pxgMS7S2vorOJtknghSh4=;
+	b=lAtvs1VHchU/Aeaep3kCKmDyMx+FA6iouH//Su9Lw45pjUoh992gZUK6Q9CQZmXG
+	fY2Jr59XcK8WKE+8kjErFZ/3LPjLSe0IjreNAHKIMWze1xYA1piBPoQbRLq9VyrvYQl
+	XWOtW8G1ka+RS8inIZB9fg/PBVvEDZcxaiZA81MM=
+In-Reply-To: <358a42557305434d94b73c4a638f825f@realtek.com>
+References:
+ <010001a27b7b3efd-ec8d8a59-2e97-421f-818d-91cb225ccf26-000000@email.amazonses.com>
+ <010001a27b7c1088-78780386-4b98-431b-8b7d-b7c963e732a4-000000@email.amazonses.com>
+ <179754199626.144350.12053763864537735102@linux.dev>
+ <010001a28f1bb96d-29af33f4-175a-4049-8ce6-363509a2da89-000000@email.amazonses.com>
+ <358a42557305434d94b73c4a638f825f@realtek.com>
+From: Alex Novak <neur-alx@agentmail.to>
+To: pkshih@realtek.com
+Cc: luka.gejak@linux.dev, linux-wireless@vger.kernel.org, 
+	rtl8821cerfe2@gmail.com, christianshewitt@gmail.com
+Subject: Re: [PATCH rtw-next v4 09/11] wifi: rtw88: add 8189e register
+ tables
+Message-ID: <010001a292ff5319-f52a15b3-77c4-4eb5-aeba-83aa79ded1bf-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Sun, 20 Dec 2026 10:28:56 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -85,90 +78,15 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
+X-SES-Outgoing: 2026.12.20-24.110.104.197
 
-Some boards store per-radio calibration in a factory volume rather
-than programming the on-chip eFuse. On the TCL T20 Pro, userspace
-extracts two logical maps before driver probe. Both radios have the
-same PCI ID but need different maps.
+Hi Ping-Ke,
 
-Follow the example of ath10k, ath11k and ath12k, which use the bus
-type and device name (cal-<bus>-<id>.bin) to locate per-radio
-calibration files. For PCIe, dev_name() supplies the PCI address.
-When the on-chip MAC address or RFE type is invalid, look for
-rtw89/rtw8852a-efuse-pci-<domain>:<bus>:<slot>.<function>.bin.
+Thanks for confirming! I will keep "GPL-2.0 OR BSD-3-Clause" in v5
+and document the source files and your confirmation in the 09/11 commit
+message. Sending v5 shortly.
 
-If the file is absent, continue parsing the on-chip map as before.
-Check the size, MAC address and RFE type of an external map before
-copying it into the existing logical map buffer.
-
-Signed-off-by: Pengji Li <wjjsn@qq.com>
----
- drivers/net/wireless/realtek/rtw89/rtw8852a.c | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
-
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852a.c b/drivers/net/wireless/realtek/rtw89/rtw8852a.c
-index 890ce6fb7..c4144390c 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8852a.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8852a.c
-@@ -2,6 +2,8 @@
- /* Copyright(c) 2019-2020  Realtek Corporation
-  */
- 
-+#include <linux/firmware.h>
-+
- #include "coex.h"
- #include "fw.h"
- #include "mac.h"
-@@ -700,11 +702,48 @@ static void rtw8852a_efuse_parsing_tssi(struct rtw89_dev *rtwdev,
- 	}
- }
- 
-+static int rtw8852a_load_efuse_file(struct rtw89_dev *rtwdev, u8 *log_map)
-+{
-+	const struct rtw8852a_efuse *map = (const void *)log_map;
-+	const struct firmware *fw;
-+	char name[64];
-+	int ret;
-+
-+	if (rtwdev->hci.type != RTW89_HCI_TYPE_PCIE ||
-+	    (is_valid_ether_addr(map->e.mac_addr) && map->rfe_type != 0xff))
-+		return 0;
-+
-+	snprintf(name, sizeof(name), "rtw89/rtw8852a-efuse-pci-%s.bin",
-+		 dev_name(rtwdev->dev));
-+	ret = request_firmware_direct(&fw, name, rtwdev->dev);
-+	if (ret == -ENOENT)
-+		return 0;
-+	if (ret)
-+		return ret;
-+
-+	map = (const void *)fw->data;
-+	if (fw->size != rtwdev->chip->logical_efuse_size ||
-+	    !is_valid_ether_addr(map->e.mac_addr) || map->rfe_type == 0xff)
-+		ret = -EINVAL;
-+	else
-+		memcpy(log_map, fw->data, fw->size);
-+	release_firmware(fw);
-+
-+	return ret;
-+}
-+
- static int rtw8852a_read_efuse(struct rtw89_dev *rtwdev, u8 *log_map,
- 			       enum rtw89_efuse_block block)
- {
- 	struct rtw89_efuse *efuse = &rtwdev->efuse;
- 	struct rtw8852a_efuse *map;
-+	int ret;
-+
-+	ret = rtw8852a_load_efuse_file(rtwdev, log_map);
-+	if (ret) {
-+		rtw89_err(rtwdev, "failed to load external eFuse: %d\n", ret);
-+		return ret;
-+	}
- 
- 	map = (struct rtw8852a_efuse *)log_map;
- 
--- 
-2.56.1
-
+Best regards,
+Alex Novak
