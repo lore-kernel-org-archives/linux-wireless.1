@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762606;
-	b=m5/LjuUkJPPVvMaL75+JE9jkuS5P23dWUQDIN/UmFasE0PjQepr6r16UiJhnkr4n9Tae
-	 IkmSol/H6IthCzQSDwuGmcp7MieZlSSDE3BzF3/FUpjpj3HVITdCOE57vezab2cERvEun
-	 or/svmhnBnJz/0xd4QduH3kcCLbePicDpStUSSFP94re3V8uZWlC7b7rkmducEjTQxGxx
-	 8w1aUx53rMTP0zeNPdkGHUx5VhLo274qT9WcyEG8nvNmze2xh0roJhxUH3P403y4tthE9
-	 itn0FlnE+w0fcZotUtccTc04YBMZuPcHUSGnSdkTLBIQvyog5JeEKC8igwNrHVUo1sg==
+	t=1797762614;
+	b=VX6cfwgaI703BD0nHgMF4Q8CW4+hvndhcEOMdZXWs9b+p/XnVhtt5d3o3QO5F/FVL7Ub
+	 yn3Sj1tMDJXiJ0UfpUWT58PVT30c0JHYXhCv2981UZYflUhtWTFkKPc0z0V1hwpIK1/pU
+	 gJkdhv8W4zvTID0a/GdgGiH6mQi+KWXrgbQ0OLj/k+8BHk2tBbed853ZE7VC6xS97FbcK
+	 rzGGEwm5ORYRsCxBAzxKXQdT8qn2i3CEFX9vIkih9sd77sN0LwLzd3oTquk5aFUSgMggb
+	 vOykRjSU7W9SpQ/VB4q9xefe8cBYDCZokekDB6b/dm32B8qLY6vWBnpXP3IVP6ioI0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762614;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
 	 In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:
 	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
 	 X-SES-Outgoing;
-	bh=Lbu5k1C2bKrrU/gp86fx+Ig0JlTTJN/2vIrCeZbWclE=;
-	b=PrZcapy7lp0EiD6M/G6sicsplgV/0Ai1wjxfh+8VLNG1bHQtQQF5PHJmxn0xXMRAg93e
-	 eMHvleyseibOXCSK520TDwX8ImP+AGgs8boFQu7DXKD+ORIBTBdHPQLVRdSdwrWUpkNDw
-	 MQ0vB0UBKjULxoV8nywaL2L5KglJxyWfGIXP9fiBvEb3BuAoPwOIeuj1MLJfHCYvWStLz
-	 iTnMNfZ5iarLPi07OuP5d3Nq9K0YuOuhliWZxdvDokULMcW3VdRg1ESJcMcKX6PCPX6Eg
-	 IgGGZ3yAux7mn2cP2TL+a9OdPKFq9Xq0I8EqVfpFd+QdNzcsteN1a2yfdfThd5pS8ew==
+	bh=rO52furKzfjRNeFw2XuKmJnaa519OG537rtiR849wcg=;
+	b=M5PY75kckhR4tD8lKYEC6+mLw04Igq7Q7gyfyfSdyVP3B3QjPP0KADxf2MllvEEreCwy
+	 bmgIqEAlsgvjpE+PlOLC6a4UlZEpW+5tLOCGdnJ5cT6XhBWV1QlLJJY9YNlNZRnVCZOb7
+	 xYS7OGuy/dz3yaL66X8MyZ9gDj2vmHVtHtnA0X3UHQBKW4r/zC3OWjzMfiBN5IaVWfcPf
+	 5zhZTdAVSLmZUBzIGedWr7HKXa9X+uxfscsb+GlYZJBpXSmX/cC7/KUKieuEs70dMSZpX
+	 X6Ker6ci/nwiizk9bRZVHk2t7YODLjTBUkOPbYtYoSxIoRMUvnP/wroc4ADYEqczUAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=agentmail.to;
 	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=1znG+DuX;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=ZowsWGXQ;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=OeaibzSH;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=dJz03TKi;
 	arc=none smtp.remote-ip=24.110.104.197
 Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E84B60A2622
-	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 10:29:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E84B60A2622
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5976E606A692
+	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 10:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5976E606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=1znG+DuX;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=ZowsWGXQ
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=OeaibzSH;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=dJz03TKi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797762593;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797762608;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=aLH1554PliPZ5tAs0vDijQMs0ZDiIOPD4w0I164Hk+w=;
-	b=1znG+DuXlZsTxe2xLQDUmXEgSonuGXb2/WYrVqS6uJ6sjkZvvhjsFoNKsAsngnw4
-	O7x+4LwASZSkeeo0Bfs0aKQhXyLntatVKMr293+2OcnRRO9/BpbXjj7enOKcMRreDWU
-	s+AhgA2Y4nnOObZOmMK3SgYd7gpWQ6I/4nNto3NG2epuOCl7SpCcwpgEU8r5NT0RvAb
-	Zh1L6tbTO+kjGsFBnnBQfJrr8qVjEOfnXXsJx88sB0jD8qUUtBRGw9FuXKbTLoaIGEi
-	wurVYkj0uO8QVCp3yJG4cFJh12ibHr46FmABQRASafUYbYoCt7i0IzXa48cGT1URubQ
-	lvv/dZKt+Q==
+	bh=OA4G6Rf56reF5x2eEKQskw7fQGNlbc1dOLft+QQpDS4=;
+	b=OeaibzSHOigh6uU7gXwkzzeSIH475rgakX2Wb/LR8WacapDxxOWCq202rx0vIcud
+	FQzhQo6pfXUlgTHI5+ZW34S1OCH/occl3e5IJh6HWEzumw3ulXznqwBUr3vxhpcOqrB
+	QjIPR92TJk0ammsFZb9p29wh/nI4LZD/3jzlfzQ7qxzZ8yQ0J439Yy5rGH14Pk2eo0/
+	Xli7DGv4KlZB9xmIE+9CAxMGHRVj+ljuecs3xf+KBNhyw243Xq1zm9wl00I0x84bRRa
+	46vNSkGzc4CKTsTuPv/6turbcKaRh1sBFkFiwOsDsQJOJNEmUH9cnI2MeKR2nqvvbm6
+	Gh7d0FdzAw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797762593;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797762608;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=aLH1554PliPZ5tAs0vDijQMs0ZDiIOPD4w0I164Hk+w=;
-	b=ZowsWGXQkCRAi0IS865vYt+gykQaSijGieV9MlW63H1B6PScRPtfH2AHs0TCnvK7
-	HsUc9p1WttJ3YfJhBO6zz/JPT8EKerlU5FoJxWRqa7F9FU4n2RNefqBQfvhsu175k/3
-	5DE5h6xzRiT+19TCszlaeMisqXSU5Ke8q7F8u0sg=
-Message-ID: <010001a2930031dd-d8a4979c-bf20-4056-aad1-50ff58176e46-000000@email.amazonses.com>
+	bh=OA4G6Rf56reF5x2eEKQskw7fQGNlbc1dOLft+QQpDS4=;
+	b=dJz03TKiQVSsVrE8/9uzCLb1RKDErnfg24+SORmZj9gE0deqYGwdwj6N11eqPuML
+	12jydFW0vDPvzR6NHvuEfB4cEO+8iE4TBbgNJSMdgW0WRIvfzNxknj1enMCS+c0B8dV
+	kJRRUMNm8lLPpcyMAoPGJfCf6SniZIxyPg04ypjc=
+Message-ID: <010001a293006b2e-7cf6c079-7354-454d-8734-c9cd197371c1-000000@email.amazonses.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To:
  <010001a292ffa5da-a9168576-8108-42ca-846e-e0b950545b67-000000@email.amazonses.com>
@@ -63,10 +63,9 @@ From: Alex Novak <neur-alx@agentmail.to>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
 	luka.gejak@linux.dev, christianshewitt@gmail.com
-Subject: [PATCH rtw-next v5 06/11] wifi: rtw88: add chip hooks for system
- init, firmware download, and TRX init
+Subject: [PATCH rtw-next v5 11/11] wifi: rtw88: add 8189es SDIO driver
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 20 Dec 2026 10:29:53 +0000
+Date: Sun, 20 Dec 2026 10:30:07 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,113 +79,117 @@ Content-Type: text/plain; charset=utf-8
 Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
 X-SES-Outgoing: 2026.12.20-24.110.104.197
 
-Add init_system_cfg, download_fw, and init_trx_cfg callbacks to
-struct rtw_chip_ops so chips with chip-specific legacy initialization
-or firmware upload flows (such as 8189e/S9082C) can override them
-without duplicating core mac power-on sequencing.
+Add the rtw88_8189es SDIO bus glue driver binding SmartChip S9082C SDIO
+(02e7:9082) to rtw8189e_hw_spec, along with Kconfig and Makefile entries.
 
-Signed-off-by: Alex =
-Novak <neur-alx@agentmail.to>
+Signed-off-by: Alex Novak <neur-alx@agentmail.to>
 ---
- drivers/net/wireless/realtek/rtw88/mac.c=
-  | 12 ++++++++++++
- drivers/net/wireless/realtek/rtw88/main.h |  8 =
-++++++++
- 2 files changed, 20 insertions(+)
+ drivers/net/wireless/realtek/rtw88/Kconfig    | 13 +++++++
+ drivers/net/wireless/realtek/rtw88/Makefile   |  3 ++
+ .../net/wireless/realtek/rtw88/rtw8189es.c    | 37 +++++++++++++++++++
+ 3 files changed, 53 insertions(+)
+ create mode 100644 =
+drivers/net/wireless/realtek/rtw88/rtw8189es.c
 
 diff --git =
-a/drivers/net/wireless/realtek/rtw88/mac.c b/drivers/net/wireless/realtek/r=
-tw88/mac.c
-index 13814a53fc3b..e65da69e50ad 100644
---- =
-a/drivers/net/wireless/realtek/rtw88/mac.c
-+++ b/drivers/net/wireless/realt=
-ek/rtw88/mac.c
-@@ -68,6 +68,9 @@ static int rtw_mac_pre_system_cfg(struct =
-rtw_dev *rtwdev)
- 	rtw_write8(rtwdev, REG_RSV_CTRL, 0);
+a/drivers/net/wireless/realtek/rtw88/Kconfig b/drivers/net/wireless/realtek=
+/rtw88/Kconfig
+index 7a9ddb7b3228..16f750d13c79 100644
+--- a/drivers/net/wireless/realtek/rtw88/Kconfig
++++ =
+b/drivers/net/wireless/realtek/rtw88/Kconfig
+@@ -270,6 +270,19 @@ config =
+RTW88_8814AU
 =20
- 	if (rtw_chip_wcpu_8051(rtwdev)) {
-+		if (rtwdev->chip->ops->init_system_c=
-fg)
-+			return 0;
+ 	  802.11ac USB wireless network adapter
+=20
++config RTW88_8189ES
++	tristate "Realtek 8189ES SDIO wireless network =
+adapter"
++	depends on MMC
++	select RTW88_CORE
++	select RTW88_SDIO
++	select RTW88_8189E
++	help
++	  Select this option to enable support for =
+RTL8189ES-based SDIO
++	  chipsets. Currently this driver binds the =
+SmartChip S9082C SDIO
++	  device ID (02e7:9082), a bit-scrambled RTL8189ES =
+derivative.
 +
- 		if (rtw_read32(rtwdev, REG_SYS_CFG1) & BIT_LDO)
- 			rtw_write8(rtwdev, REG_LDO_SWR_CTRL, LDO_SEL);
- 		else
-@@ -370,6 +373,9 @@ static int __rtw_mac_init_system_cfg_legacy(struct =
-rtw_dev *rtwdev)
-=20
- static int rtw_mac_init_system_cfg(struct rtw_dev =
-*rtwdev)
- {
-+	if (rtwdev->chip->ops->init_system_cfg)
-+		return rtwdev->chip->ops->init_system_cfg(rtwdev);
++	  802.11n SDIO wireless network adapter.
 +
- 	if (rtw_chip_wcpu_8051(rtwdev))
- 		return __rtw_mac_init_system_cfg_legac=
-y(rtwdev);
+ config RTW88_DEBUG
+ 	bool "Realtek rtw88 debug support"
+ 	depends on RTW88_CORE
+diff --git a/drivers/net/wireless/realtek/rtw88/Mak=
+efile b/drivers/net/wireless/realtek/rtw88/Makefile
+index 8e7aa4b383a2..c9d956b86aa6 100644
+--- a/drivers/net/wireless/realtek/=
+rtw88/Makefile
++++ b/drivers/net/wireless/realtek/rtw88/Makefile
+@@ -52,6 +52,9 @@ rtw88_8723x-objs		:=3D rtw8723x.o
+ obj-$(CONFIG_RTW88_8189E)	+=3D rtw88_8189e.o
+ rtw88_8189e-objs		:=3D =
+rtw8189e.o rtw8189e_table.o
 =20
-@@ -982,6 +988,9 @@ static int __rtw_download_firmware_legac=
-y(struct rtw_dev *rtwdev,
- static
- int _rtw_download_firmware(struct =
-rtw_dev *rtwdev, struct rtw_fw_state *fw)
- {
-+	if (rtwdev->chip->ops->downl=
-oad_fw)
-+		return rtwdev->chip->ops->download_fw(rtwdev, fw);
++obj-$(CONFIG_RTW88_8189ES)	+=3D =
+rtw88_8189es.o
++rtw88_8189es-objs		:=3D rtw8189es.o
 +
- 	if (rtw_chip_wcpu_8051(rtwdev))
- 		return __rtw_download_firmware_legacy(=
-rtwdev, fw);
+ obj-$(CONFIG_RTW88_8703B)	+=3D rtw88_8703b.o
+ rtw88_8703b-objs		:=3D =
+rtw8703b.o rtw8703b_tables.o
 =20
-@@ -1356,6 +1365,9 @@ static int rtw_init_trx_cfg(struct =
-rtw_dev *rtwdev)
- {
- 	int ret;
-=20
-+	if (rtwdev->chip->ops->init_trx_cfg)
-+		return rtwdev->chip->ops->init_trx_cfg(rtwdev);
+diff --git a/drivers/net/wireless/realtek/=
+rtw88/rtw8189es.c b/drivers/net/wireless/realtek/rtw88/rtw8189es.c
+new file mode 100644
+index 000000000000..1919b5ffb9b2
+--- /dev/null
++++ b/drivers/net/wireless/realtek/rtw88/rtw8189es.c
+@@ -0,0 +1,37 @@
++// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
++/* Copyright(c) 2026 Realtek Corporation
++ * Copyright(c) 2026 Alex Novak =
+<neur-alx@agentmail.to>
++ */
 +
- 	ret =3D txdma_queue_mapping(rtwdev);
- 	if (ret)
- 		return ret;
-diff --git a/drivers/net/wireless/realtek/rtw88/main.h =
-b/drivers/net/wireless/realtek/rtw88/main.h
-index f10733ddfd76..=
-789134103460 100644
---- a/drivers/net/wireless/realtek/rtw88/main.h
-+++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -51,6 +51,7 @@ extern =
-const struct ieee80211_ops rtw_ops;
-=20
- struct rtw_dev;
- struct rtw_debugfs;
-+struct rtw_fw_state;
-=20
- enum rtw_hci_type {
- 	RTW_HCI_TYPE_PCIE,
-@@ -866,6 +867,13 @@ struct rtw_regd {
- struct rtw_chip_ops {
- 	int (*power_on)(struct rtw_dev *rtwdev);
- 	void (*power_off)(struct rtw_dev *rtwdev);
-+	/*
-+	 * Runs after MAC =
-power-on; setting it also skips the legacy LDO/SWR
-+	 * setup in =
-rtw_mac_pre_system_cfg() before power-on.
-+	 */
-+	int =
-(*init_system_cfg)(struct rtw_dev *rtwdev);
-+	int (*download_fw)(struct =
-rtw_dev *rtwdev, struct rtw_fw_state *fw);
-+	int (*init_trx_cfg)(struct =
-rtw_dev *rtwdev);
- 	int (*mac_init)(struct rtw_dev *rtwdev);
- 	int (*mac_postinit)(struct rtw_dev *rtwdev);
- 	int =
-(*dump_fw_crash)(struct rtw_dev *rtwdev);
++#include <linux/mmc/sdio_func.h>
++#include <linux/mmc/sdio_ids.h>
++#include <linux/module.h>
++#include "main.h"
++#include "rtw8189e.h"
++#include "sdio.h"
++
++static const struct sdio_device_id rtw_8189es_id_table[] =3D {
++	{
++		SDIO_DEVICE(SDIO_VENDOR_ID_SMARTCHIP,
++			    SDIO_DEVICE_ID_SMARTCHIP_S=
+9082C),
++		.driver_data =3D (kernel_ulong_t)&rtw8189e_hw_spec,
++	},
++	{}
++};
++MODULE_DEVICE_TABLE(sdio, rtw_8189es_id_table);
++
++static struct sdio_driver rtw_8189es_driver =3D {
++	.name =3D =
+KBUILD_MODNAME,
++	.probe =3D rtw_sdio_probe,
++	.remove =3D rtw_sdio_remove,
++	.shutdown =3D rtw_sdio_shutdown,
++	.id_table =3D rtw_8189es_id_table,
++	.drv =3D {
++		.pm =3D &rtw_sdio_pm_ops,
++	}
++};
++module_sdio_driver(rtw_8=
+189es_driver);
++
++MODULE_AUTHOR("Alex Novak <neur-alx@agentmail.to>");
++MODULE_DESCRIPTION("Realtek 802.11n wireless 8189es SDIO driver");
++MODULE_LICENSE("Dual BSD/GPL");
 --=20
 2.56.1
 
