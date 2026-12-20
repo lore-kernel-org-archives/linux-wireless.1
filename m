@@ -1,49 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.39.219.105
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797788222;
-	b=UB7qOuTdIzvXW3CKsWAFjgv8QA67q5m1muU5HYmn8lE6JtECbqVKJon2ZDh16pENrm4Y
-	 WiBi8vte/hwsRjWkR+qdcUQWXAyUk/AvALmHoU7O8ndY8+9OVE3Wu1QD6kaT0LQzekavZ
-	 c8HMb7NpFjcRexbJYhQQK+7gGLWcpJb+qXdMFcul16UTYj7dYr6ryvYvzcdYzUgsHwII3
-	 93M9DyhNAaLxGR0bODd8ErWDFIuLbC15hnqhSZeaBYWY5l9I+IW67Oh/T4RBSlfNfxGRA
-	 S00CCxDjTgO3i+PLDVry46I1vY07Iet1N95qn5p9VyBqcaFXaqezV6qM7LfnBwa3oCw==
+	t=1797794977;
+	b=Px3pG69hOuNvFMsNRbhd5l2e0BtZeaDAXWdSLdGajBQVYcmHhU7yW0HGE5PONJlnRP9e
+	 0OHw1JTwx+fE1JKC/ZMKb9K/3N5PF1FREnZUSDAI4+WU50gvT5dZSVD10xydFOfHgNe/b
+	 Z74tUZ4katx5NyzlpQ4cbdM7/sjBxq/tcAyQ9HqbuvsVbGesVAwwk464oVRStxgeOGnW3
+	 xDRiKeOdm3q4j3hXAJQgoOdKqvS9pUQL9aVMy8DyfXML/8gtQyL7am7ZPjxyCVLnrwaBq
+	 84AcZlnHZ6L4LvRu9UIZQVu96O91PowMKcdUWhL//UKrucBcGmM2n7mnIJtlcTcQYAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797788222;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=MT0EqPuQx8L5y6QJDn68H15SyeQ8EPhKGUxNz5tV0+k=;
-	b=kgFmOwVsjco32cda1c1n0q+8NHwCWVL1ejiyf/3TmNfCaEjldBDLgGhfAfd2JRXqkKcZ
-	 /5s02Nbz3r2Z5dIEoPUHUhV1lmKdVz7AIYOft8SR5lrV5OmeW7+ViRH6Icx9eWQD4mYOw
-	 scwketuqCXJApEjswNFSMiXPGY74VjTg5JyAubM9jFLVW6T1UoQkqOH98EfKrnUrx4ukK
-	 beYoHkZpT8TdxMubsIY2WTM1aJDn9UmLojcXzLKsFr5F4S/Ei8yrQbpIuyhn5XclA0HKa
-	 Aj+luXPxNEf5SOI2QGA69WbdWoIvIeR8bwRqmlmXVR6e5+sbsDdOubLQFAywqcNUxMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797794977;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=nxs6TIijH2EWLmuSb8yqi6VRSHt/kQwFLZ5F1BNKg7M=;
+	b=T8JcrNE03QS5LOXZf2G7TIdZnWCvLbYzZFepCC/3a4txL4kE16nSssUExksvGkWKP5d7
+	 0dZoNwrOgd/mBfVo14OaXe/TZaPW4EvSdQFfuXjH5sVe0Bfscdyt5ZWXBuWO6o+3zlCPe
+	 E5b13jdvYPNSM4ueckMY043uRBlU6zISAFlrfmIq1i37EfGBR3quai8VmMIevgMbO6PvG
+	 xp4OCQB+DzJnnEkOB0e7t6nG8AgNM7CIstYP3wI4fCaqn09pCPqKQR/riDgbw8dy4nbU8
+	 q/zDH/K94W79hSXuz13iT9hOuN4Os0YBGHUoSwGiXTLXEjRvh5dO6wUBbLg8Ypq7v5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kaechele.ca;
-	spf=pass smtp.mailfrom=kaechele.ca;
-	dkim=pass header.d=kaechele.ca header.i=@kaechele.ca header.a=rsa-sha256 header.s=201907 header.b="kYa6/PGV";
-	arc=none smtp.remote-ip=54.39.219.105
-Received: from mail.kaechele.ca (mail.kaechele.ca [54.39.219.105])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HlvK74W6;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BAE9606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 17:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BAE9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kaechele.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kaechele.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3D3606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 19:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B3D3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=kaechele.ca header.i=@kaechele.ca header.a=rsa-sha256 header.s=201907 header.b=kYa6/PGV
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 005333BEC7F;
-	Sun, 20 Dec 2026 12:36:50 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kaechele.ca; s=201907;
-	t=1797788213; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=MT0EqPuQx8L5y6QJDn68H15SyeQ8EPhKGUxNz5tV0+k=;
-	b=kYa6/PGV43EE2kI56LUXxi66AMOKtMA+2MPX4fQhcDnb8VXoKX+ij1oPN+tM/VLayTh01n
-	yaokMPUPKPOCW2b5HndmBwxBGGJgxposo3XCYFx6p62Rgbm242qstBnbf61Vql2srjTPRJ
-	srRKiLcX2QT7EAJ9nkNmsUBXeU0QZVQ=
-Message-ID: <5e1d8b8c-1bd2-441c-b0dd-79756404c620@kaechele.ca>
-Date: Sun, 20 Dec 2026 12:36:47 -0500
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HlvK74W6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797794976; x=1829330976;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=nxs6TIijH2EWLmuSb8yqi6VRSHt/kQwFLZ5F1BNKg7M=;
+  b=HlvK74W6Q52Atw/jrudCZK1nqp8gTj2i6YvKi+h0uOwuM2ggIht+v5YL
+   BkeYXkfbTSNNaMpbg3VL0NVmG1jArefRjCi4gBjebMWUW2JjpD+5e+gef
+   g+4hPMugsSLXoZeaXJQ5pRq2Ehh0gKiCBmnwn0hYNSZJTVIMwfgxcdiYT
+   l65+aZkgEK0Fz0uoixknxciTVbXfxDU6sSi8gwIq3ztwHQZthHuk9oI7X
+   U7OVohxfzTtf3JjPXTA7YVqL9iyYzgiy799pMeywk+JKUXEqBLoxBksDX
+   ztEbM+r6endf7EOkfHjdJSJKdpYXszbquaWqLIxTpGR/14udyc7hOf6da
+   Q==;
+X-CSE-ConnectionGUID: ch+wMUE8TPGzugHNenLv6g==
+X-CSE-MsgGUID: W0nIuBSuRpS327yVfq8UHg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6930752"
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="6930752"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 20 Dec 2026 11:29:36 -0800
+X-CSE-ConnectionGUID: Bo47cAmSRVaDEiDQBpNkeQ==
+X-CSE-MsgGUID: l133AapNT86GlsCB8r3NEQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,117,1794902400"; 
+   d="scan'208";a="18430372"
+Received: from lkp-server01.sh.intel.com (HELO b8d787386343) ([10.239.97.150])
+  by fmviesa008.fm.intel.com with ESMTP; 20 Dec 2026 11:29:34 -0800
+Received: from kbuild by b8d787386343 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xfMb5-000000000rX-0yTX;
+	Sun, 20 Dec 2026 19:29:31 +0000
+Date: Mon, 21 Dec 2026 03:29:30 +0800
+From: kernel test robot <lkp@intel.com>
+To: Fredrik =?iso-8859-1?Q?S=F6derstr=F6m?= <tirithen@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>
+Cc: oe-kbuild-all@lists.linux.dev, Benjamin Berg <benjamin.berg@intel.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org, regressions@lists.linux.dev
+Subject: Re: [PATCH wireless] wifi: rtw89: 8852a: correct reported RX freq to
+ prevent mac80211 drops
+Message-ID: <20261221032239.X81QOCNA-lkp@intel.com>
+References: <ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -53,26 +85,87 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next v2 1/5] wifi: ath10k: complete key installation
- on WMI event
-To: Tomas Paukrt <tomaspaukrt@email.cz>, jjohnson@kernel.org
-Cc: linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
- loic.poulain@oss.qualcomm.com, a.bondar@8devices.com, david@ixit.cz
-References: <20261215204826.32040-1-tomaspaukrt@email.cz>
- <20261215204826.32040-2-tomaspaukrt@email.cz>
-Content-Language: en-US
-From: Felix Kaechele <felix@kaechele.ca>
-In-Reply-To: <20261215204826.32040-2-tomaspaukrt@email.cz>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68@gmail.com>
 
-On 2026-12-15 15:48, Tomas Paukrt wrote:
+Hi Fredrik,
 
-> QCA9379-3 (SDIO) shows the same issue on group rekeying.
-Tested-on: QCA9379-3 hw1.0 SDIO WLAN.NPL.1.6-00163-QCANPLSWPZ-1
-Tested-by: Felix Kaechele <felix@kaechele.ca>
+kernel test robot noticed the following build errors:
 
-Regards,
-Felix
+[auto build test ERROR on wireless/main]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Fredrik-S-derstr-m/wifi-rtw89-8852a-correct-reported-RX-freq-to-prevent-mac80211-drops/20261216-234453
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git main
+patch link:    https://lore.kernel.org/r/ffebe6f4-e8a2-4e5d-918a-d7e27ccddb68%40gmail.com
+patch subject: [PATCH wireless] wifi: rtw89: 8852a: correct reported RX freq to prevent mac80211 drops
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261221/20261221032239.X81QOCNA-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261221/20261221032239.X81QOCNA-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261221032239.X81QOCNA-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   drivers/net/wireless/realtek/rtw89/rtw8852a.c: In function 'rtw8852a_set_channel_bb':
+>> drivers/net/wireless/realtek/rtw89/rtw8852a.c:1359:47: error: 'struct rtw89_bb_ctx' has no member named 'chan_idx_code'
+    1359 |         struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
+         |                                               ^~
+>> drivers/net/wireless/realtek/rtw89/rtw8852a.c:1377:13: error: invalid use of undefined type 'struct rtw89_chan_idx_code'
+    1377 |         code->center_ch = chan->channel;
+         |             ^~
+   drivers/net/wireless/realtek/rtw89/rtw8852a.c:1378:13: error: invalid use of undefined type 'struct rtw89_chan_idx_code'
+    1378 |         code->primary_ch = chan->primary_channel;
+         |             ^~
+   drivers/net/wireless/realtek/rtw89/rtw8852a.c: In function 'rtw8852a_fill_freq_with_ppdu':
+   drivers/net/wireless/realtek/rtw89/rtw8852a.c:2186:47: error: 'struct rtw89_bb_ctx' has no member named 'chan_idx_code'
+    2186 |         struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
+         |                                               ^~
+   drivers/net/wireless/realtek/rtw89/rtw8852a.c:2193:25: error: invalid use of undefined type 'struct rtw89_chan_idx_code'
+    2193 |         if (chan == code->center_ch)
+         |                         ^~
+   drivers/net/wireless/realtek/rtw89/rtw8852a.c:2194:28: error: invalid use of undefined type 'struct rtw89_chan_idx_code'
+    2194 |                 chan = code->primary_ch;
+         |                            ^~
+
+
+vim +1359 drivers/net/wireless/realtek/rtw89/rtw8852a.c
+
+  1353	
+  1354	static void rtw8852a_set_channel_bb(struct rtw89_dev *rtwdev,
+  1355					    const struct rtw89_chan *chan,
+  1356					    enum rtw89_phy_idx phy_idx)
+  1357	{
+  1358		struct rtw89_bb_ctx *bb = rtw89_get_bb_ctx(rtwdev, phy_idx);
+> 1359		struct rtw89_chan_idx_code *code = &bb->chan_idx_code;
+  1360		bool cck_en = chan->channel <= 14;
+  1361		u8 pri_ch_idx = chan->pri_ch_idx;
+  1362	
+  1363		if (cck_en)
+  1364			rtw8852a_ctrl_sco_cck(rtwdev, chan->channel,
+  1365					      chan->primary_channel,
+  1366					      chan->band_width);
+  1367	
+  1368		rtw8852a_ctrl_ch(rtwdev, chan->channel, phy_idx);
+  1369		rtw8852a_ctrl_bw(rtwdev, pri_ch_idx, chan->band_width, phy_idx);
+  1370		if (cck_en) {
+  1371			rtw89_phy_write32_mask(rtwdev, R_RXCCA, B_RXCCA_DIS, 0);
+  1372		} else {
+  1373			rtw89_phy_write32_mask(rtwdev, R_RXCCA, B_RXCCA_DIS, 1);
+  1374			rtw8852a_bbrst_for_rfk(rtwdev, phy_idx);
+  1375		}
+  1376		rtw8852a_spur_elimination(rtwdev, chan->channel);
+> 1377		code->center_ch = chan->channel;
+  1378		code->primary_ch = chan->primary_channel;
+  1379		rtw89_phy_write32_mask(rtwdev, R_MAC_PIN_SEL, B_CH_IDX_SEG0,
+  1380				       chan->primary_channel);
+  1381		rtw8852a_bb_reset_all(rtwdev, phy_idx);
+  1382	}
+  1383	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
