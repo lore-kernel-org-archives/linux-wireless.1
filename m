@@ -1,107 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858186;
-	b=IKNgvK9PBEXkia08LfzZE9ftdo58nC8zQgTLGqEUQaR8hC8aEpwpgszN2dYVzMAxrGxq
-	 NnVnnTWNSJiABTP65AGIs5E8sA1N26yNelJGlAuxjCQtuU3nf7B9V6RLwakZtRcyweOWF
-	 yd/uSKjaV5UsTS45Y0QEYTb42aKyFHEVViSiPx8ZUHR6MthkvCRFJslVM17kSaBZTRCes
-	 Zx8Q4HX6PlaoPODKVZAwdg7vIJhD4hZxPKbSDNaocMe+FbJkkMX0KdZw1UJvXZ/NXfYrP
-	 I0hrKYEZXbpW5qZ4qKZQDs+qcQeEp16oE+8+Jbv0U+i/7f9OP/CTSZVj2iRH2TmRr4A==
+	t=1797860122;
+	b=q9umrsHKpKS0x9TOyXxrZF+2oNLYoIsnbZrf+MQvyduwuBW9XndQBHUKuuNo54c/yCsS
+	 7noRVJZ2lfOpVFs9kOR2j0gl8sOlPVyqNu0g2nNos1ob360abKAULbCo6BpW1aTRK5BgY
+	 EAPR+70me+dBg7DJaR5JkCaqRMt+EdM1/lRkb8AxfiiqFOfbThUQ8CvmJ4jeT5izy1675
+	 OC1yByJSsKGVvj9xR1YO6VdPmjTi9urhKxmvfakJF1xUoF6HEmCR8NJHe7l6USbIh/ZMZ
+	 sJZC7PjSLa7ICnpd5PhwHr2rkDPHR0QmiWZzbJJAPHRi675Vurxv8sZ0j4EkGUb9rzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858186;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
-	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=mn9CKWdzAe2FxBBW8/6VgmUN0918WMp57hdN7ibhRZE=;
-	b=BhqMDdZn2XxwBdwGyglLV5muqOB3SdrO3JCWl6lxt5dT65qv1ny0/Xco0olzqTJgpVIy
-	 iucH8jPC8+2k0VdrXl7FRIyNahU4e/C5+ewdCs6bDuXUotYwtTagQ8vbunxpoJ9qbXRsR
-	 taWXTuSzGTzueP5yNyBGgqsgONvhs3MQSK0FrrEKlf71Pbuya4w2exNMOZaqpxbg64OYZ
-	 OHlLxqL72i7mUi5nz8rWahHC7oYTdQSifEcYF5qCUQ00sPQcAxW95ecNl/z4zE/VQaKA8
-	 nVVOwTZwhyPtfv3JAZVlCnIAaZ6B2c27RVSMFJmZ80wFnWKP/dSYOgwlfSdsRBoruHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860122;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 List-Unsubscribe:From:To:Cc:Subject:Message-ID:
+	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
+	 X-SES-Outgoing;
+	bh=BJ3cAuJLFpB8Oy3T28eks/plfpQlbQrVIXMzVMHbr3E=;
+	b=fbW5E+RzPR/DiNewKfeK9csXz6vnlxNmTrbGNRgR+uJC+eEL5mCN1yOM51AFAcqCuoCg
+	 dk+Zxid/Yl0aWV37dVAAMpk+4D8/pMPMtLLzItEIdU1B+eL+1wrYQ30zh1nR8X41+lYNh
+	 eAg7WUBtJF8MAVv2+aWnmnCLqsAwV7KSFz28jOHWqsjaKREjkxRvEERhoXaFDg1LwjfIe
+	 jlT6NN324CLfm5Mw8D+ibOaTB0UKEeoxuptRWapDHwdswglHvsPHx/DDiybLnmU1maCJ/
+	 rMHa8D1C+s781zYlQe3QUvE9zWgZoBebWQs79mAmwlIppBC2nLasEYELEwXlLgqgSRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=P5g2YUq7;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dmarc=pass header.from=agentmail.to;
+	spf=pass smtp.mailfrom=mail.agentmail.to;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=zbue92z2;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=EJLKY3yU;
+	arc=none smtp.remote-ip=24.110.104.197
+Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E5C606A333
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 13:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E5C606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D36C606A31A
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 13:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D36C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=P5g2YUq7
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so2723794a91.0
-        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 05:03:05 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797858185; x=1798462985;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mn9CKWdzAe2FxBBW8/6VgmUN0918WMp57hdN7ibhRZE=;
-        b=esA2hGDQgl/IyCMan08VDozCnyoiyh9ftAAOH3/VZmjQ17I9iHSiQ+xQUAAky2PZQO
-         BLu5Wuol5+Rt1pJkHsHzn9IljVamr90fTeRDiohWe5D6y3oFhfe9gEpl5pcJYz1MIKQA
-         lAcmRn75EW4onQrHLT8eMnqRH5wQbU6+Yf89AiOEokdg25HL0xiNPEC/V8JZLcSMxe7f
-         fx/Jz+a8ziXdl++OCiyJZAOTxhjTTkJMVy7dPnjoTbEm3kUl5j2RGuxDX/viW+j7+Wa7
-         eLyV3NRu+ATriVI9085Mq57xOjjGzjHWZ8r2/hMZzXSh5L4zbLcWTYojcYW6EPZYgsUa
-         tMUg==
-X-Gm-Message-State: AB4q+uFvk559eqgFAhHU5jnu5ggpgYQWOC1wvouDm5l/YNNlEaUnezk4
-	22wQAeAEzo+ly5drNnDbRWl0Va2XsRDtEx0+GDRETJ53NULi/S9aZ4N0QNsoZmzPBpuboOQ8uBo
-	FcY6+hrJ2n1MZ9YTCEJ+SPJLi/nrkWwRU7kJ3fAO8VLut3CT0/HfuFE5Oiy4e8255VZqvHTZifU
-	E+O+2Kzp86Qn8yw7vLDsMSX5GCOqcGJLFpn+OLS8p3+LB4lpnQ5Kgdyldm+vDWhrNYZZPCHOoFF
-	aCszui3+29LuHmduiViKJi95g==
-X-Gm-Gg: AZFdTZcHI4IsxYtnpGlpfHmEe0/yUK42/eKOdsjxfaDeHntnNM6RiYMD8D+m35ijDPv
-	jr6DFlNHlbM85RSpmbhPPpZZ0EI375lSUwTahNxh/3582M5ie/K/ktiBZFoBKb7liTjWxLkLL94
-	vWevusXXvqXQA+1JJuati0AIJq8nNcM9dgHIGvA0shqUSsY3xNJOSI2x4WC41NCR+G26cj++RsW
-	uUnwBsfAG6g8l8B35j7+VmqlAYD3GqSSWO4hA02PtosIUBKUugKVgZfQmfmI0mytozebu/ioP0L
-	a6A9SLiIBenL1s2lPb48vRUzYp/ozHEFHh4iGcyhTDtPyEbcn0UNvpe4hLchgeyW7TljgJN33Jq
-	5Zr3yqHB/z1E+6gz3Um+JAwF+9MJDJd9RNYF/RlET8uP4knHsAGPUXCTK5wpu/YLOkESW6PlYZ1
-	JtGxN6VT1SeqvePs6mL0RVY+3ivzwnrLaOyvaDka61Njf4iohYWWX/
-X-Received: by 2002:a17:90a:ec83:b0:3b8:adaf:db13 with SMTP id 98e67ed59e1d1-3b9b421d338mr5275409a91.30.1797858185125;
-        Mon, 21 Dec 2026 05:03:05 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bbab8b4abcsm197251a91.6.2026.12.21.05.03.03
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 05:03:05 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9541f7a9888so112036085a.1
-        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 05:03:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797858182; x=1798462982; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mn9CKWdzAe2FxBBW8/6VgmUN0918WMp57hdN7ibhRZE=;
-        b=P5g2YUq7keWP+P3PISUwnSJb9XRBT9bwJNGDqoHTYYd0nqXwRmDLePexjjTbzvnbuz
-         //x8tKIje0udgolEauxtvS2pWe9s4LN6LnD5GpyUqaALcPzXman7Anou8rXOf6q3C3m5
-         2V9dp8IJCPBnDmLvz8lG+GNh2tn0QIPc+s+gQ=
-X-Received: by 2002:a05:620a:298d:b0:94b:e58b:f89a with SMTP id af79cd13be357-951d9cb416dmr1252263785a.1.1797858182506;
-        Mon, 21 Dec 2026 05:03:02 -0800 (PST)
-X-Received: by 2002:a05:620a:298d:b0:94b:e58b:f89a with SMTP id af79cd13be357-951d9cb416dmr1252256585a.1.1797858181852;
-        Mon, 21 Dec 2026 05:03:01 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dc350376sm541867885a.3.2026.12.21.05.03.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:03:01 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Collin Rose <collinr@gmail.com>
-Cc: linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless v2] wifi: brcmfmac: use legacy MBSS when interface_create is unsupported
-Date: Mon, 21 Dec 2026 14:02:57 +0100
-Message-ID: <20261221130257.1496714-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218212621.42563-1-collinr@gmail.com>
-References: <20261218212621.42563-1-collinr@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=zbue92z2;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=EJLKY3yU
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797860121;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=BJ3cAuJLFpB8Oy3T28eks/plfpQlbQrVIXMzVMHbr3E=;
+	b=zbue92z2AATKtUtbrXHcb5747SrzpQdCMJdhr2WCrRfqB66AXiOtgw3Hu3lRpStw
+	0y9P2nuuFb75DlIxqDQTHwiQAYdS2Uf1/H3S5uZB1iXpYMgc0UDt77VeUcNZ4atwDBx
+	PBbrON+SEqzRBCH60y1KDclJ5KSNd7zc+L67kca9yxITi1s/NnHgZJC8kOtGK2FJmLv
+	CufojkF3JdH3MwrYpIZK8/rrUpYUl+WeAuv9P/cH2B5oOrMlWwUCY4SRhsJVZHhFY8t
+	B+7skcsQIhLJ7vy5Lh8QdexbSIi/GvbLX1ZMQdJa91+JuFUH4BK5OfjXj1fjO31TWho
+	sVRdjiTKyw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797860121;
+	h=In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=BJ3cAuJLFpB8Oy3T28eks/plfpQlbQrVIXMzVMHbr3E=;
+	b=EJLKY3yUtDh06g6dPLA4ZUcu717N8hhK5z6gmuVvWky5zNl0r408v4voegHJhI8n
+	h4acAs3mz7iYG+RiyfvRCGpHPOnEdPD9wL5CmwUXLszNDUlJbi/WpKUJ6rSmboQzgNV
+	23c3/uuTbhROYJ0tyq9Ll1N5ITxa3kp3WKmqx8r4=
+In-Reply-To: <179779617265.142450.4560778255683217394@linux.dev>
+References:
+ <010001a292ffa5da-a9168576-8108-42ca-846e-e0b950545b67-000000@email.amazonses.com>
+ <010001a293006213-a3b203a1-acc1-49a3-9f64-25488440b14e-000000@email.amazonses.com>
+ <179779617265.142450.4560778255683217394@linux.dev>
+From: Alex Novak <neur-alx@agentmail.to>
+To: luka.gejak@linux.dev
+Cc: pkshih@realtek.com, linux-wireless@vger.kernel.org, 
+	rtl8821cerfe2@gmail.com, christianshewitt@gmail.com
+Subject: Re: [PATCH rtw-next v5 10/11] wifi: rtw88: add 8189e chip core
+Message-ID: <010001a298d05997-defb357e-c96a-4cb6-8943-3339814139e4-000000@email.amazonses.com>
+Content-Transfer-Encoding: 7bit
+Date: Mon, 21 Dec 2026 13:35:20 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -111,34 +75,23 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
+X-SES-Outgoing: 2026.12.21-24.110.104.197
 
-On Fri, 18 Dec 2026 16:26:21 -0500, Collin Rose wrote:
-> Firmware that predates the interface_create iovar, for example BCM43602
-> firmware 7.35.177.56 found on bcm53xx routers, cannot answer the version
-> query that brcmf_cfg80211_request_ap_if() sends after interface_create
-> v1 and v2 have failed:
->
->   brcmfmac: failed to create interface(v1), err=-52
->   brcmfmac: failed to create interface(v2), err=-52
->   brcmfmac: fail to get supported version, err=-52
->
-> The function then returns -EOPNOTSUPP and never reaches the bsscfg:ssid
-> code a few lines below, which is how this firmware creates an additional
-> AP BSS. Before commit 1562bdef9251 ("brcmfmac: Fix AP interface delete
-> issue"), that was the only method used, so adding a second AP worked.
+Hi Luka,
 
-[...]
+Good catch -- with USE_RATE clear, the hardware was falling back to
+REG_ARFR0 (0x0444 = 0x000ff015) and the mismatching RATE_ID index
+instead of using W5_DATARATE directly.
 
-> Fixes: 1562bdef9251 ("brcmfmac: Fix AP interface delete issue")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Collin Rose <collinr@gmail.com>
-> ---
->  drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+Switching to USE_RATE = 1 with W5_DATARATE plus a dedicated 8188E
+RATE_ID mapping (0=BGN, 1=GN, 4=BG, 5=G, 6=B) actually lifted isolated
+S905X iperf3 TX throughput from 25.7 to 32.2 Mbit/s.
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+I have addressed this along with your v5 comments on 05/11 and 08/11
+(including a common SDIO flush_queues callback and splitting out the
+8723bs OQT retry fix) and am sending v6 shortly.
 
-Regards,
-Arend
+Best regards,
+Alex Novak
