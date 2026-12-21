@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884586;
-	b=1gIEMMPzK2ue8IKQ+pn5iQ2NSfLnmTHCbFAzIMRLO+/UOgk2WNZohimO7MGu3jtaErcB
-	 6HoJsJDbmCBz7GLR19eq5KuzPab2qxGZUR4kPB3UAvMov5q7HaX7apPndTU49tQmoCSqY
-	 QS2tqnOJt5zSsxS5Ac/pDLju9M4qqOapLT4urWLE/mqeXWEv2pmOMUMQA0vwOk7XO/VTA
-	 fwdwfi92Xy1j4MUoIz9ZicoT295BbdbLmnWJBHBAGsSCNci89KkV7sh1t7qlchyC2PEff
-	 DtIJeNV1UvlKyiXjUxpIpy4QTLzRz/bD3E68oKk8OGX82//DHljzKSytokunzggBMTA==
+	t=1797886624;
+	b=JOwk6QY5PJv8bf7DvJ9TwrZsvSjo1UgBGG68Fmeu3tBpdMLifGvs1QAAraB6pqP/NeKn
+	 BYOkHUg/VWj6rU745u3jcc3c+ssdH2HQxzQK2qV6TZ5GYB0PapIdlYnHWnisueF4i+uRQ
+	 19JDGC1mFYPzUsxKkS9znTILhkYoXqkcRMB5BB6FFsoMYdmJ59Qkh3Q8RCLkwX1mdtKqy
+	 3c/gcdc7ZNUhZbV95xJRFgeEEt7THfPwCBZeaUHcuUm+W6Ibo1sbEjkHCq/dPUywPaSvm
+	 yHGhib8VFG8olvkB/gMkI9EOOe6AOj0qd7q7ruEVpD25swGQRIG0w8MKAyBOV20chzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884586;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=1cX1SHoFLrxuNHux5Zo7g15WaYpbpENY7ARixGGzrMY=;
-	b=5abSAP5MIAXzw7L9g82FpQntK871lqOAnYLDMHKlYW90OezyQgXBSdm7ayyptvjCRVsb
-	 EAPo7GV7YP/XNNwmc1PARClhKeHJp5rAwfulPVWkSf1XYya+NlvbD7q7tpfTv732Tpj5C
-	 Yl3pPYnE4lPWNIGeSoBrs/VmS0wBP7QVKC9Hf2vFDOk0pMARKKiGT/FRkEwX89ai5ujgG
-	 RkmMzzqaAozJil7pKYJ0s3uTQ9U7VHFIDnHpO5WujVC1ZueklpuTyM5bjCsv+SH7t14W/
-	 UmASwoXKosNQe+Lx8JIQaAL3+yil+SQvZEk/pOBI4IBoVoG8wEu8LULLKpiRpKu/Kgg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797886624;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
+	b=bcWekr4JBVlw1CrWnJj5gj6xbzCtNgQh9nqFS6F/6f+5iktDFNsHQyaemG1qY2sJlgja
+	 ebLz6RztTVnINX7P5XPrcGXqlBbdb2/sTcYX6Apy5a/IoewqmStnpeiwqstCyZRoKlSvn
+	 jzQey9k1FCiIPLnHXq4O3bazzvRE45pKBPyYgrQgfgASbiLR8v/q669Z8kr2JSFdMFD94
+	 gxmkO4lMEeFxGfn0vpHfk5HSm4NWuITPCgvYTFZzL6I+J+YhAECo/EkyAE4rUs8eWhn+h
+	 t58F1CJRCUBhEvrattv2N0o5mNdO4PRd+HpkyuTWf1AteTVa2cQAzYJdn4eQAb6VzJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=HNbUtvz2;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Pc3MJoDJ;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D572F606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 20:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D572F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh;
+	arc=none smtp.remote-ip=207.46.229.174
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9529A606A31A;
+	Mon, 21 Dec 2026 20:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9529A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=HNbUtvz2;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Pc3MJoDJ
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfout.stl.internal (Postfix) with ESMTP id 561D41D001C4
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 15:23:05 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Mon, 21 Dec 2026 15:23:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797884585;
-	 x=1797970985; bh=1cX1SHoFLrxuNHux5Zo7g15WaYpbpENY7ARixGGzrMY=; b=
-	HNbUtvz2awzzY//E1cxmxBQMU4e8O6oFY2e8bZCkrFKOeccfw/r6BNPG0s14LlCA
-	kJPBW4FUX+SHgz9W16/tQi3FBtd7+7Jquubs62cDhe2tOvbNFTgnqb7kUJLLT88r
-	Sau/x67XftwT7Am8P3GPmKSw8KmIx4I5kT8XnLbvwJUZvU5Y4LOlk0wdu2lWYOat
-	MoOtZ8AR9HkeRFN9S6srSXZOYECSfcARkVW/ENJ5Qn2WDS+2eChoOC6WRV5z4W0d
-	1nXiU3yW1NNDVtL3eb7h+si+IFaT3rdz+tX55vAdt89UvLkyyVwFU9r2kf3TElsp
-	QDouXYNiTLqw7AQKUkfmMA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797884585; x=
-	1797970985; bh=1cX1SHoFLrxuNHux5Zo7g15WaYpbpENY7ARixGGzrMY=; b=P
-	c3MJoDJYKwfVuc0ycVV4ZyexMMUshzC36qL/7pP8nvMzD+amP+SEbIuOpingUDss
-	6NdwoE4eNcCdnXpTUxERPPGf0nQrLIqU5e89qAn75H4H1ewkhcWrGpWsnIKiLA/i
-	3fKC9vXMmZZVzJt8nmoORe225GUTmj6rBKKYn0qL606NdzrQfiMaqUcpyOVNgDPh
-	2wvZv6nI1vyJ3EZDd0QcvywH8VAE/7B2/khnnP2lszoTZiwupjpt9Kvx782mZDwr
-	l1I0Zga6eM5vbkrcmL9IWxzOaghTt6qsQMRjyDwJEHEOehY/Dq0AThNKJS2eEaFm
-	E6mCMovsVH667v+l1Ij5Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797884585; d=squebb.ca;
-	mf=PG1wZWFyc29uQHNxdWViYi5jYT4=;
-	rt=PGxpbnV4LXdpcmVsZXNzQHZnZXIua2VybmVsLm9yZz4=;
-	s=fm2:rsa-sha256:nLFKNebeYTAbMoAP94Xydv1eSdyQufv7zMqTKR+cMtkz1jV
-	0BMZnUWCB/oxOsEIy31jqefHAqB3aG69MEkE+9tKbioPxcpp+14vJvE5T3l5Ys6g
-	c2nz/JKHlVKBaSF8yIpBtLD12MKfDqabdPfhS7sDjY219DsFeA4AGpYWrsrEQQdW
-	c7RMVOU8K7anXmQVohOVRMQS9mqPiGGOj2lJpIYJYS0Iq9YFcRcPBiTYRhOuXNGy
-	ub+zVeIbAFYS1FiOOcJ/ZAvMGQQ0VUlQASxvVJlKJXumiwdPG5asJEK4XhtM0WXh
-	iS43TYlwmXSVxTnR4BG30w73AOJTALd9pUJwE2Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:czAO54QA9yg+HiS+lquydHdlZmmBFdXzblXVRULkvig=:7OWjmxE5pzsNc/h96wHkHSLOM48deUPXT8szOmgAT+A=;
-X-ME-Sender: <xms:qYopayw8ctYhKWyIjdT0-gnNXU3CeoRSMWNiQz-sXugjjqz2wUpH6w>
-    <xme:qYopa5H60WwB4zEcxC-i5A1CKbTFsZNQQ5FTbbCjBIOLU4JbAz--tZvp-i7Jy4AKc
-    9g50JvSqXhvgya5H6-0S7JDo9JCeata2sP0puZB_3Dq1wbJjMSotfg>
-X-ME-Proxy-Cause: dmFkZTFIIpI8vOgQDZNopkfoiqMwpXBy0Y9yYM5+S0yQpDK98CB6PCrHGF9tDEk4qNTirI
-    KTbOEZZ8E6+UewOWDl0iHHznqUiHwmj5zU2sDOhqDpprio0/g+tYHoTkyeTI2Xt/qlPL3C
-    n8twWVU+nWyaEG3yWS2ZidhmxoupOD5jO7vWg+nhGod06CjlRSdXw/bFlww/yKbhT+od7n
-    VYM/LaPZO0bLxu22BbOb7wNN8w9aZDgj4fmZw78i+kTjsHG3udF0C70IN+hmigNvltcwjT
-    9cnhmvamzuJxX1Ltv+5a63KwOdrRyn9XkMoq/fgM6Q1BQS0LNiCwUoWRKXxBtHKTGvPMBH
-    JwiUe9it9P41Asv3wm+OCoKs1m9vofnEA1bV6Gp0iEv5Ad34evmLbVABIuqGGDyW5/yIzT
-    P1YXoq9tp0at2Jj2AuEQQm46r2pIpt9w0lrx/oJBaMWtPD3RNcD9xxky+OLUMruUtxixs9
-    Gp25jfEi0pCQKKQHmwoW4TzRhzX7jTWCvpisZkk2hFcHsfjRRqd8meeG+P4/Q0L8Yd5YpA
-    jRUVF9KEyuKjJxa/lS1CbowKQSVu7wm5116QupPDfZDal7bUilj85XNMw71N28/xoY2tZ5
-    G1dDt6g276QwEvY2XBTcoNTGtZWUbgjESh6IZxyRDOxH99y+UmP29m5yfvLQ
-X-ME-Proxy: <xmx:qYopa2eJ8lUf6MqkuW7fvSGyaIHMvJV-hjeK4OQPaIJJB6NDAcomSw>
-    <xmx:qYopa2OCrVX3PxuijSUuQkqbIvPTiSUZTR-dMenB93l3pexGPQ626w>
-    <xmx:qYopayXfCf9TrGCsA9cVw8ClkZkt88YghoGv04kICeD2Fp1J6xgMRA>
-    <xmx:qYopa2xRPQRU0SuWnfUFEf4Gb-dYtIOxM8QD0kmW0sK7bS9kiTnAFw>
-    <xmx:qYopa9E0KLg2L_-pZRae6dVskz-lTCI3xWR3ImxXoNOVmKZT-_JkowRc>
-Feedback-ID: ic2b14614:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 041E42C00085; Mon, 21 Dec 2026 15:23:05 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
+	b=mQ7b1DfhumVjOpP2nLWaj/5LtGlPikYJnIQ6eDe500QE+lvqx0mPjjUh8yu/Hy
+	aO1n8wvFv0ZK1anG07TcwH/WftEi+8AxDmh5MsirBhWDgCqv51eeFZGBy6LvVifQ
+	bGbOI8K6DqBKm7RVzsrTGWfEJaRpXSy7T2sl199HUSUSM=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgA35BuZkilrRki_AA--.13056S2;
+	Tue, 22 Dec 2026 04:56:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wA3IVuVkilr2_kyAQ--.47490S2;
+	Tue, 22 Dec 2026 04:56:55 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Brian Norris <briannorris@chromium.org>
+Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: mwifiex: convert dfs_chan_sw_work to wiphy_delayed_work
+Date: Tue, 22 Dec 2026 04:56:54 +0800
+Message-ID: <179788661457.243262.17590930452956896664@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -115,184 +61,179 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A4sgOUnWcE67
-Date: Mon, 21 Dec 2026 15:22:44 -0500
-From: "Mark Pearson" <mpearson@squebb.ca>
-To: "JB Tsai" <jb.tsai@mediatek.com>, nbd@nbd.name, lorenzo@kernel.org
-Cc: linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org,
- Sean.Wang@mediatek.com, Quan.Zhou@mediatek.com, Ryder.Lee@mediatek.com,
- Shengwei.Lu@mediatek.com, litien.chang@mediatek.com
-Message-Id: <096de8eb-27d3-4ba3-98b0-590b560a7d33@app.fastmail.com>
-In-Reply-To: <20260804062403.642593-2-jb.tsai@mediatek.com>
-References: <20260804062403.642593-1-jb.tsai@mediatek.com>
- <20260804062403.642593-2-jb.tsai@mediatek.com>
-Subject: Re: [PATCH 2/2] [PATCH 2/2] wifi: mt76: mt7925: add STA_REC_SUSWM TLV for SU
- beamforming capability for MT7928
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:Bg4BCgA35BuZkilrRki_AA--.13056S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3Xw4fAw1ktF1Duw1UZFy8uFg_yoWxCFy3p3
+	98Ary8Gw48Jr4UK3yDJ3W8ZFyagw15K3W2kr4Iyw1F9w1fAwn8Ww10ga4F9FW5JrWvgr1Y
+	yFWvqFZrJF1vvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
+	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
+	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
+	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
+	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
+	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07U83ktUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGspRzUF1AAAsk
 
-On Tue, Aug 4, 2026, at 2:24 AM, JB Tsai wrote:
-> From: Shengwei Lu <shengwei.lu@mediatek.com>
->
-> MT7928 firmware requires a STA_REC_SUSWM TLV to convey SU beamforming
-> and spatial stream capabilities when associating with a BSS. Add:
->
->  - sta_rec_su_swm struct with a capability bitmap (tag 0x1A)
->  - STA_REC_SUSWM enum entry in the STA record tag list
->  - mt7928_mcu_sta_suswm_tlv() that resolves the peer link_sta and own
->    sband, then calls mt7928_get_bss_suswm_cap() to obtain the SU BF
->    bfer/bfee/nsts summary and fills the TLV
->  - Call site in mt7925_mcu_sta_cmd() guarded by is_mt7928()
->
-> The capability bitmap bit layout passed to firmware:
->   bit 0 - AP is SU beamformer capable
->   bit 1 - local device is SU beamformee capable
->   bit 2 - AP NSTS <= 2 (within supported spatial-stream limit)
->
-> Signed-off-by: Shengwei Lu <shengwei.lu@mediatek.com>
-> Co-developed-by: Sean Wang <sean.wang@mediatek.com>
-> Signed-off-by: Sean Wang <sean.wang@mediatek.com>
-> ---
->  .../wireless/mediatek/mt76/mt76_connac_mcu.h  |  1 +
->  .../net/wireless/mediatek/mt76/mt7925/mcu.c   | 67 +++++++++++++++++++
->  .../net/wireless/mediatek/mt76/mt7925/mcu.h   |  8 +++
->  3 files changed, 76 insertions(+)
->
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h 
-> b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-> index 51380849d24e..b2c79d65525a 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-> +++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-> @@ -857,6 +857,7 @@ enum {
->  	STA_REC_PHY = 0x15,
->  	STA_REC_HE_6G = 0x17,
->  	STA_REC_HE_V2 = 0x19,
-> +	STA_REC_SUSWM = 0x1A,
->  	STA_REC_MLD = 0x20,
->  	STA_REC_EHT_MLD = 0x21,
->  	STA_REC_EHT = 0x22,
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c 
-> b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-> index 983a9eacd8c7..e94742c8c370 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-> @@ -8,6 +8,7 @@
->  #include "mcu.h"
->  #include "mac.h"
->  #include "nan.h"
-> +#include "ies.h"
-> 
->  #define MT_STA_BFER			BIT(0)
->  #define MT_STA_BFEE			BIT(1)
-> @@ -2110,6 +2111,70 @@ mt7925_mcu_sta_mld_tlv(struct sk_buff *skb,
->  	mld->link_num = cnt;
->  }
-> 
-> +static void
-> +mt7928_mcu_sta_suswm_tlv(struct sk_buff *skb,
-> +			 struct ieee80211_vif *vif, struct mt76_wcid *wcid)
-> +{
-> +	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
-> +	struct mt792x_phy *phy = mvif->phy;
-> +	struct ieee80211_link_sta *link_sta;
-> +	struct ieee80211_bss_conf *link_conf;
-> +	struct cfg80211_chan_def *chandef;
-> +	struct mt792x_bss_conf *mconf;
-> +	enum nl80211_band band;
-> +	struct ieee80211_sta *sta;
-> +	struct ieee80211_supported_band *sband;
-> +	const struct cfg80211_bss_ies *ies;
-> +	struct cfg80211_bss *bss;
-> +	struct mt7928_suswm_cap cap = {};
-> +	struct sta_rec_su_swm *su_swm;
-> +	struct tlv *tlv;
-> +
-> +	if (vif->type != NL80211_IFTYPE_STATION || !vif->cfg.assoc)
-> +		return;
-> +
-> +	rcu_read_lock();
-> +	sta = ieee80211_find_sta(vif, vif->bss_conf.bssid);
-> +
-> +	if (!sta)
-> +		goto exit;
-> +
-> +	link_sta = mt792x_sta_to_link_sta(vif, sta, wcid->link_id);
-> +
-> +	if (!link_sta)
-> +		goto exit;
-> +
-> +	link_conf = mt792x_vif_to_bss_conf(vif, link_sta->link_id);
-> +	mconf = mt792x_vif_to_link(mvif, link_sta->link_id);
-> +
-> +	chandef = mconf->mt76.ctx ? &mconf->mt76.ctx->def :
-> +				    &link_conf->chanreq.oper;
-> +	band = chandef->chan->band;
-> +
-> +	sband = phy->mt76->hw->wiphy->bands[band];
-> +
-> +	bss = link_conf->bss;
-> +	if (!bss || !bss->ies)
-> +		goto exit;
-> +
-> +	ies = rcu_dereference(bss->ies);
-> +
-> +	mt7928_get_bss_suswm_cap(ies, link_sta, sband, vif->type, &cap);
-> +
-> +	tlv = mt76_connac_mcu_add_tlv(skb, STA_REC_SUSWM, sizeof(*su_swm));
-> +	su_swm = (struct sta_rec_su_swm *)tlv;
-> +
-> +	if (cap.bfer_en)
-> +		su_swm->su_swm_cap_map |= MT_SU_SWM_BFER;
-> +	if (cap.bfee_en)
-> +		su_swm->su_swm_cap_map |= MT_SU_SWM_BFEE;
-> +	if (cap.nsts > 0 && cap.nsts <= 2)
-> +		su_swm->su_swm_cap_map |= MT_SU_SWM_NSTS_MEET;
-> +
-> +exit:
-> +	rcu_read_unlock();
-> +}
-> +
->  static void
->  mt7925_mcu_sta_remove_tlv(struct sk_buff *skb)
->  {
-> @@ -2179,6 +2244,8 @@ mt7925_mcu_sta_cmd(struct mt76_phy *phy,
->  			mlink = &mvif->sta.deflink;
-> 
->  		mt7925_mcu_sta_hdr_trans_tlv(skb, info->vif, mlink);
-> +		if (is_mt7928(dev))
-> +			mt7928_mcu_sta_suswm_tlv(skb, info->vif, info->wcid);
->  	}
-> 
->  	return mt76_mcu_skb_send_msg(dev, skb, info->cmd, true);
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h 
-> b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-> index 11f9eac13ffc..f8696ce36413 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-> @@ -493,6 +493,13 @@ struct sta_rec_eht_mld {
->  	u8 __rsv2[3];
->  } __packed;
-> 
-> +struct sta_rec_su_swm {
-> +	__le16 tag;
-> +	__le16 len;
-> +	u8   su_swm_cap_map;
-> +	u8 rsv[3];
-> +} __packed;
-> +
->  struct bss_ifs_time_tlv {
->  	__le16 tag;
->  	__le16 len;
-> @@ -542,6 +549,7 @@ struct bss_rlm_tlv {
->  					 sizeof(struct sta_rec_eht) +		\
->  					 sizeof(struct sta_rec_hdr_trans) +	\
->  					 sizeof(struct sta_rec_mld) +		\
-> +					 sizeof(struct sta_rec_su_swm) +		\
->  					 sizeof(struct tlv) * 2 +		\
->  					 sizeof(struct sta_rec_remove))
+mwifiex_del_virtual_intf() is called with wiphy_lock(wiphy) held (both
+from cfg80211 and mwifiex_uninit_sw()) and calls
+destroy_workqueue(priv->dfs_chan_sw_workqueue), which flushes any
+pending or running mwifiex_dfs_chan_sw_work_queue().  Meanwhile,
+mwifiex_dfs_chan_sw_work_queue() acquires wiphy_lock(priv->wdev.wiphy)
+around cfg80211_ch_switch_notify(), causing a deadlock on wiphy->mtx
+during interface teardown or driver removal.
 
-Confirmed that this is needed to allow the MT9728 Wifi device on my Lenovo Thinkpad T14 AMD G8 to work correctly.
+Convert priv->dfs_chan_sw_work from a dedicated workqueue and
+delayed_work to wiphy_delayed_work, which runs with wiphy_lock() held
+and can be cancelled safely under wiphy_lock() via
+wiphy_delayed_work_cancel() before unregistering the netdevice.
 
-Tested-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Fixes: 076fc8775daf ("wifi: cfg80211: remove wdev mutex")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-Mark
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/net/wireless/marvell/mwifiex/11h.c    |  8 +++---
+ .../net/wireless/marvell/mwifiex/cfg80211.c   | 27 +++++--------------
+ drivers/net/wireless/marvell/mwifiex/main.h   |  6 ++---
+ 3 files changed, 13 insertions(+), 28 deletions(-)
+
+diff --git a/drivers/net/wireless/marvell/mwifiex/11h.c b/drivers/net/wireless/marvell/mwifiex/11h.c
+index 032b93a41d99..1c55dbbda8fa 100644
+--- a/drivers/net/wireless/marvell/mwifiex/11h.c
++++ b/drivers/net/wireless/marvell/mwifiex/11h.c
+@@ -263,10 +263,12 @@ int mwifiex_11h_handle_radar_detected(struct mwifiex_private *priv,
+  * bss config structure, restart AP and indicate channel switch success
+  * to cfg80211.
+  */
+-void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
++void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
++				    struct wiphy_work *work)
+ {
+ 	struct mwifiex_uap_bss_param *bss_cfg;
+-	struct delayed_work *delayed_work = to_delayed_work(work);
++	struct wiphy_delayed_work *delayed_work =
++		container_of(work, struct wiphy_delayed_work, work);
+ 	struct mwifiex_private *priv =
+ 			container_of(delayed_work, struct mwifiex_private,
+ 				     dfs_chan_sw_work);
+@@ -288,7 +290,5 @@ void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
+ 
+ 	mwifiex_dbg(priv->adapter, MSG,
+ 		    "indicating channel switch completion to kernel\n");
+-	wiphy_lock(priv->wdev.wiphy);
+ 	cfg80211_ch_switch_notify(priv->netdev, &priv->dfs_chandef, 0);
+-	wiphy_unlock(priv->wdev.wiphy);
+ }
+diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+index a30fd0c936e1..c2b924dacc74 100644
+--- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
++++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
+@@ -3167,17 +3167,8 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
+ 
+ 	INIT_DELAYED_WORK(&priv->dfs_cac_work, mwifiex_dfs_cac_work_queue);
+ 
+-	priv->dfs_chan_sw_workqueue = alloc_workqueue("MWIFIEX_DFS_CHSW-%s",
+-						      WQ_HIGHPRI | WQ_UNBOUND |
+-						      WQ_MEM_RECLAIM, 0, dev->name);
+-	if (!priv->dfs_chan_sw_workqueue) {
+-		mwifiex_dbg(adapter, ERROR, "cannot alloc DFS channel sw queue\n");
+-		ret = -ENOMEM;
+-		goto err_alloc_chsw;
+-	}
+-
+-	INIT_DELAYED_WORK(&priv->dfs_chan_sw_work,
+-			  mwifiex_dfs_chan_sw_work_queue);
++	wiphy_delayed_work_init(&priv->dfs_chan_sw_work,
++				mwifiex_dfs_chan_sw_work_queue);
+ 
+ 	mutex_init(&priv->async_mutex);
+ 
+@@ -3200,9 +3191,6 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
+ 	return &priv->wdev;
+ 
+ err_reg_netdev:
+-	destroy_workqueue(priv->dfs_chan_sw_workqueue);
+-	priv->dfs_chan_sw_workqueue = NULL;
+-err_alloc_chsw:
+ 	destroy_workqueue(priv->dfs_cac_workqueue);
+ 	priv->dfs_cac_workqueue = NULL;
+ err_alloc_cac:
+@@ -3245,6 +3233,8 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 	if (netif_carrier_ok(priv->netdev))
+ 		netif_carrier_off(priv->netdev);
+ 
++	wiphy_delayed_work_cancel(wiphy, &priv->dfs_chan_sw_work);
++
+ 	if (wdev->netdev->reg_state == NETREG_REGISTERED)
+ 		cfg80211_unregister_netdevice(wdev->netdev);
+ 
+@@ -3252,11 +3242,6 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 		destroy_workqueue(priv->dfs_cac_workqueue);
+ 		priv->dfs_cac_workqueue = NULL;
+ 	}
+-
+-	if (priv->dfs_chan_sw_workqueue) {
+-		destroy_workqueue(priv->dfs_chan_sw_workqueue);
+-		priv->dfs_chan_sw_workqueue = NULL;
+-	}
+ 	/* Clear the priv in adapter */
+ 	priv->netdev = NULL;
+ 
+@@ -4086,8 +4071,8 @@ mwifiex_cfg80211_channel_switch(struct wiphy *wiphy, struct net_device *dev,
+ 	       sizeof(priv->beacon_after));
+ 
+ 	chsw_msec = max(channel_sw->count * priv->bss_cfg.beacon_period, 100);
+-	queue_delayed_work(priv->dfs_chan_sw_workqueue, &priv->dfs_chan_sw_work,
+-			   msecs_to_jiffies(chsw_msec));
++	wiphy_delayed_work_queue(wiphy, &priv->dfs_chan_sw_work,
++				 msecs_to_jiffies(chsw_msec));
+ 	return 0;
+ }
+ 
+diff --git a/drivers/net/wireless/marvell/mwifiex/main.h b/drivers/net/wireless/marvell/mwifiex/main.h
+index 5dd01bacc7cb..5564abb093b9 100644
+--- a/drivers/net/wireless/marvell/mwifiex/main.h
++++ b/drivers/net/wireless/marvell/mwifiex/main.h
+@@ -673,8 +673,7 @@ struct mwifiex_private {
+ 	struct cfg80211_chan_def dfs_chandef;
+ 	struct workqueue_struct *dfs_cac_workqueue;
+ 	struct delayed_work dfs_cac_work;
+-	struct workqueue_struct *dfs_chan_sw_workqueue;
+-	struct delayed_work dfs_chan_sw_work;
++	struct wiphy_delayed_work dfs_chan_sw_work;
+ 	struct cfg80211_beacon_data beacon_after;
+ 	struct mwifiex_11h_intf_state state_11h;
+ 	struct mwifiex_ds_mem_rw mem_rw;
+@@ -1647,7 +1646,8 @@ struct sk_buff *
+ mwifiex_clone_skb_for_tx_status(struct mwifiex_private *priv,
+ 				struct sk_buff *skb, u8 flag, u64 *cookie);
+ void mwifiex_dfs_cac_work_queue(struct work_struct *work);
+-void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work);
++void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
++				    struct wiphy_work *work);
+ void mwifiex_abort_cac(struct mwifiex_private *priv);
+ int mwifiex_stop_radar_detection(struct mwifiex_private *priv,
+ 				 struct cfg80211_chan_def *chandef);
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
