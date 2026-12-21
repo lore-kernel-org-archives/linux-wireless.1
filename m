@@ -1,63 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874823;
-	b=5V9DaGqaWD6sFUoy5JzS1JRJmi8J+tk4ymrfOp2sQeWTJRIjkeLgcFwhrG6O9Q2mfble
-	 9gnfijpKi58HFxdtQUJnRV7AUpLfYtM4zqJL2Hb5Cf+gwV3V8ZVtFeco+mQK78+ihzCDW
-	 p3SFBVM0+1+5l2gf0dE09TFaQFW15HmHm0LaeOkm9+rPE8NA1YFin9HD0tm7udF+RWtq1
-	 ERDhSqwGBXdIV4kh4V5qfnc2QkV2NIzv/bEvjZVjmekXApLfdba3vsxjH7YC++el0uEhb
-	 IikyVpluJhzyI+7hDbqKPJT9eu7M6CuN28Il8scwIWy22c0mYANJVNr77LMtP60rGdg==
+	t=1797874843;
+	b=Nj80o+yiZHQk+wIs3t+Q5+atNZymISiBCJEKeYZUCt7qcONIGYjM5uOdnL+bDHGCyzrM
+	 0cQjX8xzgXxScxMonKMwGW+iv85nMmf1BAEx43oXphJBjbSalyCJADvr9aTdEJldFMQsN
+	 iHZm9Dg/0Z5GFp4keCjODtwi6lL5VMWYRk7cUIqqQgMTXOX+AUcclySSueheJO7sKgNSN
+	 pj889bft8u2CqZFiCj+sIiTXjFpcni21TDE06ivPk7CJc55FBuwwM6DPT2dtx7Lhw0kZu
+	 /IXEpgqnOSy4biYmAWlLZ5QFwiZvEsYeHfHCOgeouNxugt7MQQNStjCWG6SL/d8yuKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874843;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=GOyRigHsZUKtG5EoFidnVagTDrE8KVh4+aoJXwJxkSk=;
-	b=d3ngtcNrtl8qoEj/UgncurpOzFgRc0y7psH1CaPId7+13BdTcTOC2tgvOkXa7Bllz7VS
-	 Jy5b8+1yY3tBFJMeDr7dwNUp/xQyl/+kD+ATxnRGd/hrdvmP/BAjinHfftbw+Lz8Lvt23
-	 hc+MRnNq7A1bb7WgJ1t5RhL9aXHSHkQmfytEmc4mV3ckMdi5bbmGB0t4Wx2G0yf3YNBAK
-	 Bpk3VfHRSXjvtBTDpnPcEz4dpmNrpQTb5AKjdj2OyedaNpim4GOxn0GzPUTY6nnMc8rLy
-	 AHcGVP8u6gqxNC8+FKFzMwr2hSGkXxLu+EQgdfVhRcaOEpuXcHk7Ehkr+3MKLllQILg==
+	bh=7l6YYUGsXKllnFiqVwKMPCwum2R/eEis+Mn/zKF5R5M=;
+	b=gnl3jfC4q3b/yG0bJCpP4bUclvSluAqXNOtY7FZUfw+VRaRxRsH/3Y6TqwK2cC3zP7Bf
+	 kwH3lSnxazyt0YCYNS4oCsYb867LATF6CMUj8giR9eXVoyoyGJXMNpu3hq4m+L3aTUlxI
+	 45RKe4iXCG1WGsP4KAMPTka8pArC2HbOoPzKimc1LLlIqpItvj/NeE7TgBAeBwayl0y6E
+	 9I45w0R1z/DzlVL4n/NUCgssIsMr2M2xAQwTNPkqtSnscXN08P4DeWvTWAWx1VMnzuL6i
+	 lmfhCrHcdTbfR0ubGM02mqMPT2g9WpFBCppxHBADvDpiqHuE58v+P3mgHlqNURqoqdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxDH+5wP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hmiT6/6j";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B04160839F2;
-	Mon, 21 Dec 2026 17:40:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0901960A6F75;
+	Mon, 21 Dec 2026 17:40:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxDH+5wP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCD861F000DE;
-	Mon, 21 Dec 2026 17:40:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmiT6/6j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705E81F000D9;
+	Mon, 21 Dec 2026 17:40:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874823;
-	bh=GOyRigHsZUKtG5EoFidnVagTDrE8KVh4+aoJXwJxkSk=;
+	s=k20260515; t=1797874842;
+	bh=7l6YYUGsXKllnFiqVwKMPCwum2R/eEis+Mn/zKF5R5M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IxDH+5wPYL2pAdtrwGe0Ojrjnv2DkhsmZN1N5i3nhLZ38cukCo9r+KjWC4Pz6oN9k
-	 Y5IPkTaze0eNtNwRX5cBKt+fu/oN6MtXFDwEcz/6CH9AS+vd7bd07uSwWm3SRkbdkI
-	 TC1YMNEqWNA1qTv4RAOVi1Q09FyP4bMTvhNFB9sXLa1ZTz0yHOadK/x9byZbZvpEWS
-	 knyXv70fwQ8iVAATZWXnTMPpBpperfLAzQctl8lfng1LLgNX90+YEQoGNpGtVk42zK
-	 8HiBSRbd+SpqayeT9fPxbVMLmOwhhzv24xfuugzGvpi9gWoPvhncNS/0+9jDFgbBYL
-	 IWTVraMt5kKSA==
+	b=hmiT6/6jXE96K7tUF8NBD3XCN2lxCOyoUUIXDaRn+W55wS7lY/53Ls/k4CeeS8Ytr
+	 r4V5LZxzyc3TwMtIsrPqsNkmaG4pqJUsma6V5kdTkVKMsifulRY+rkAI5dCgBKlUvQ
+	 eug64d7rKR8l1xO3wK7t4HZ06jclOJAKuhip6kaNSY7rbUeY61DwPuCt3uEnEenqO+
+	 Jveghfd+W8SiCBgzWZe3NkbBq4oLJQO0LRfn7t3Bq0/BgJbUcwjN5dnQ/v2Eli6kK7
+	 P98c+RgjRu82BvaaNn47ZBnj/f2ELUuFKg1jiBI1v2uB4H60Fi/5+c8K0wiQTZPhiZ
+	 5VyFb67jYLkKQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Tianchu Chen <flynnnchen@tencent.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	libertas-dev@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: libertas: fix RX OOB access from device-controlled pkt_ptr
-Date: Mon, 21 Dec 2026 12:03:15 -0500
-Message-ID: <20261221171316.1184659-880-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: align QMI target memory to 64 KB
+Date: Mon, 21 Dec 2026 12:03:27 -0500
+Message-ID: <20261221171316.1184659-892-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,283 +76,514 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Tianchu Chen <flynnnchen@tencent.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
-[ Upstream commit 076e00b142a25c689862a2443bad0d1229268eca ]
+[ Upstream commit f7f05c443361ebaa503e054e882633913273b3fa ]
 
-lbs_process_rxed_packet() computes the packet header pointer as
-skb->data + rxpd->pkt_ptr, where pkt_ptr is a 32-bit value supplied
-by the device, and never checks it against the packet length. The
-only validation (skb->len < ETH_HLEN + 8 + sizeof(struct rxpd))
-bounds the total length, not pkt_ptr.
+ath12k_qmi_alloc_chunk() allocates the target memory chunks the firmware
+requests via dma_alloc_coherent() and hands the resulting physical
+addresses to the firmware. The firmware does not require every chunk to
+be aligned, but each unaligned chunk consumes extra TLB entries when the
+firmware maps it, and too many unaligned chunks exhaust the TLB and make
+the firmware crash. The firmware team recommends aligning the chunks to
+64 KB so that the TLB stays within budget. dma_alloc_coherent() only
+guarantees page alignment, so a chunk can end up unaligned.
 
-A bogus device can report an arbitrary pkt_ptr:
+Align the physical address handed to the firmware to 64 KB. A natural
+allocation is often already 64 KB aligned, so try the exact size first
+and keep it when it happens to be aligned; only when it is not, free it
+and over-allocate by SZ_64K - PAGE_SIZE and round the base up. Since the
+DMA allocator already guarantees page alignment, that padding is enough
+to reach the next 64 KB boundary. Record the raw allocation in
+paddr_unaligned/vaddr_unaligned/total_size so the chunk can still be
+freed correctly.
 
-- the memcmp() against the RFC1042 header reads 6 bytes at
-  pkt_ptr + 14, potentially past the skb buffer
-- if the compared bytes happen to match, the EthernetII header
-  reconstruction writes 12 bytes at pkt_ptr + 8;
-- hdrchop derived from pkt_ptr is later passed to skb_pull().
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
+Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
 
-Validate pkt_ptr before using it: it must leave room for a full
-struct rxpackethdr within the received frame. It is not expected
-to affect the driver behavior in most cases, only invalid pkt_ptr
-packets being dropped.
-
-Discovered by Atuin - Automated Vulnerability Discovery Engine.
-
-Assisted-by: LLM
-Signed-off-by: Tianchu Chen <flynnnchen@tencent.com>
-Link: https://patch.msgid.link/f22d4f23e5e54b1debd6038b3b75119f97920a73@linux.dev
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-3-0fef98dda614@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Verdict for v7.3.6: backport (YES)
+**Backport `f7f05c443361` to the checked-out Linux v7.3.6 tree with a
+small adaptation.** This tree passes the DMA address returned by
+`dma_alloc_coherent()` directly to ath12k firmware. Qualcomm reports
+that enough misaligned chunks can exhaust the firmware TLB and crash the
+device. The candidate fixes that path, and the author records testing on
+two PCI chipsets. I verified that an adaptation applies and compiles
+without either preceding commit in the upstream series. I did not run it
+on hardware. [Local allocator](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2636) · [Original
+submission](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-3-0fef98dda614@oss.qualcomm.com/)
 
-This tree is v7.3.6. The fix is upstream as 076e00b142a25 (in v7.4-rc1)
-and is not in this tree. The code it patches has been here unchanged
-since 2007, and the patch applies cleanly.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: ath12k`. Verb `align`. The driver
+should give firmware a 64 KiB-aligned base for dynamically allocated QMI
+target memory. |
+| 1.2 Tags | `Tested-on:` WCN7850 hw2.0 PCI,
+`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
+`Tested-on:` QCC2072 hw1.0 PCI,
+`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by:`
+Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by:`
+Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
+off-by:` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The message has
+no `Fixes:`, `Reported-by:`, `Tested-by:`, `Acked-by:`, or stable `Cc:`.
+[Commit Link trailer](https://patch.msgid.link/20260730-ath12k-align-
+qmi-memory-v1-3-0fef98dda614@oss.qualcomm.com) |
+| 1.3 Body | The author attributes the firmware crash to the extra TLB
+entries needed to map misaligned chunks. The message identifies the
+firmware team’s recommended alignment and the tested firmware builds. It
+gives no affected kernel version, crash trace, or observed failure rate.
+|
+| 1.4 Hidden fix | “Align” describes the implementation. The body
+explicitly identifies firmware crash prevention as its purpose. |
 
-- **1.1 Subject.** Record: subsystem `wifi: libertas`; verb "fix"; it
-  bounds the device-supplied `pkt_ptr` so the RX path can't read or
-  write outside the skb.
-- **1.2 Tags.** Record: Signed-off-by Tianchu Chen (author) and Johannes
-  Berg (wireless maintainer, committer); `Assisted-by: LLM`; Link to the
-  lore msgid. There is no Reported-by, Tested-by or Reviewed-by. The
-  posted v1 had `Fixes: e45d8e534b67` and `Cc: stable@vger.kernel.org`;
-  neither is in the applied commit (see 4.1).
-- **1.3 Body.** Record: the device supplies the 32-bit `pkt_ptr` and the
-  driver never checks it against `skb->len`. A bad value leads to three
-  problems:
-  - a 6-byte out-of-bounds read in the `memcmp()`;
-  - if those bytes match the RFC1042 header, a 12-byte out-of-bounds
-    write when the Ethernet II header is rebuilt;
-  - a bogus `hdrchop` passed to `skb_pull()`.
+### Phase 2 — Diff and correctness
 
-  The bug was found by an automated tool ("Atuin"). There is no crash
-trace and no report from real hardware.
-- **1.4 Hidden fix?** Record: no. This is an openly labelled memory-
-  safety fix.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `qmi.c` gains 61 lines and loses 18. `qmi.h` gains
+four. Six hunks change three functions, one private structure, and an
+include. |
+| 2.2 Hunk behavior | **1.** Include `linux/sizes.h` for `SZ_64K`.
+**2.** `ath12k_qmi_free_mlo_mem_chunk()` frees shared coherent memory
+using the original allocation and clears the owner and alias records.
+**3.** `ath12k_qmi_free_target_mem_chunk()` does the same for ordinary
+chunks, preserving `iounmap()` for fixed memory. **4.**
+`ath12k_qmi_alloc_chunk()` gains local variables for the raw allocation.
+**5.** It frees mismatched old allocations using the saved tuple, tries
+the exact size first, retries with padding only after a successful
+misaligned allocation, and applies the same byte offset to the DMA and
+CPU addresses. Diagnostics report the attempted size. **6.**
+`target_mem_chunk` gains the raw DMA address, CPU pointer, and
+allocation size. |
+| 2.3 Mechanism | This is a firmware mapping constraint. The local DMA
+documentation gives a size-dependent alignment guarantee, which does not
+give every small allocation a 64 KiB base. From a 4 KiB-aligned base,
+the maximum adjustment is 60 KiB. Saving the original tuple also
+satisfies the DMA API’s free contract. [DMA
+alignment](/home/sasha/linux-cve/Documentation/core-api/dma-api-
+howto.rst:451) · [DMA free contract](/home/sasha/linux-
+cve/Documentation/core-api/dma-api.rst:66) |
+| 2.4 Quality and risk | The aligned fast path keeps the first
+allocation. The fallback costs a second allocation and can fail under
+memory pressure. I found one detail worth adjusting locally. When
+retiring a mismatched chunk, upstream clears `v.addr` but leaves the old
+public `paddr` until replacement succeeds. The local PCI dump code uses
+`paddr` as its validity check. The verified adaptation clears `paddr` at
+retirement too. I found no report of a crash from that stale field. [PCI
+dump check](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/pci.c:1431) |
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-- **2.1 Scope.** Record: one file, +9 lines, all in
-  `lbs_process_rxed_packet()`. It is a surgical fix.
-- **2.2 Flow.** Record: before the change, `p_rx_pkt = skb->data +
-  pkt_ptr` was dereferenced with nothing bounding `pkt_ptr`. After it, a
-  packet with `pkt_ptr > skb->len - sizeof(struct rxpackethdr)` is
-  dropped, using the same error pattern as the length check above it
-  (`rx_length_errors++`, `dev_kfree_skb`, `-EINVAL`).
-- **2.3 Bug class.** Record: out-of-bounds read and write (category d,
-  bounds check). I checked the arithmetic:
-  - `sizeof(struct rxpackethdr)` is 14 (`eth803hdr`) + 8 (`rfc1042hdr`)
-    = 22, which equals `ETH_HLEN + 8`.
-  - The existing check guarantees `skb->len >= 22 + sizeof(rxpd)`, so
-    `skb->len - 22` cannot underflow.
-  - After the check, the whole `rxpackethdr` lies inside the frame. The
-    12-byte write lands at `pkt_ptr + 8 .. pkt_ptr + 20`, which is
-    inside it, and `hdrchop` is at most `pkt_ptr + 8`, which is at most
-    `len`.
-- **2.4 Quality.** Record: obviously correct. With normal firmware
-  (`pkt_ptr == sizeof(rxpd)`) the new check is exactly the old length
-  check, so valid frames are unaffected. A larger `pkt_ptr` was already
-  reading the full header, so rejecting short frames there removes only
-  out-of-bounds cases. Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `786f34b5b4a4` moved the allocation into its current
+helper, first present in v6.14-rc1. The underlying behavior is older.
+Initial ath12k commit `d889913205cf` already allocated the exact size
+and sent the resulting address to firmware. It first appeared in
+v6.3-rc1. Both commits are ancestors of this checkout. This dates the
+host behavior. The first affected firmware build is unknown. |
+| 3.2 Fixes tag | No `Fixes:` target to follow. Inspection of the
+original driver and the helper-extraction commit established provenance
+independently. |
+| 3.3 Related changes | The candidate is patch 3/3. `4e286c780d75`
+changes the retry-size threshold per device. `a1af8645cf2d` changes
+ordinary teardown to use a local chunk pointer and clears `paddr` and
+`size`. Neither commit is an ancestor of local `HEAD`. |
+| 3.4 Author | Baochen Qiang co-developed the original driver and
+authored `303c017821d8`, an earlier QMI allocation-lifetime fix for
+resume. The local `MAINTAINERS` entry names final signatory Jeff Johnson
+as ath12k maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:22297) |
+| 3.5 Dependencies | Both earlier patches affect the textual context.
+The alignment calculation needs neither the per-device threshold nor the
+local pointer spelling. I verified a backport retaining v7.3.6’s
+`ATH12K_QMI_MAX_CHUNK_SIZE` and indexed teardown accesses. The threshold
+change addresses a separate retry-policy issue. |
 
-## Phase 3: Git history
+### Phase 4 — Mailing lists
 
-- **3.1 Blame.** Record: the `memcmp` and header-rebuild code comes from
-  876c9d3aeb989c (Marcelo Tosatti, 2007-02) and ece56191932623
-  (2007-08). The bug has been present since the driver was merged
-  (2.6.22 era).
-- **3.2 Fixes tag.** Record: the applied commit has no Fixes: tag. The
-  v1 named e45d8e534b675 ("libertas: add support for Marvell SD8688
-  chip", 2009), which is in this tree. Blame shows the code is older
-  than that commit, so that tag was inaccurate in any case.
-- **3.3 File history.** Record: `rx.c` has had only cleanups since 2020
-  (`netif_rx`, the rfc1042 constant). There are no later changes to
-  `rx.c` upstream after 076e00b142a25 and no follow-up fixes. The commit
-  stands alone.
-- **3.4 Author.** Record: an outside contributor who sent a batch of
-  similar "device-controlled length" fixes through Johannes: cw1200
-  (×2), wilc1000, rsi, mwifiex, plus rtl8723bs through staging.
-- **3.5 Dependencies.** Record: none. It uses only existing fields and
-  helpers.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
+Its revision search returned v1, posted July 30, 2026. In the six-
+message thread, Sundaram reviewed the series and Johnson confirmed
+upstream application. I found no objection, requested revision, or
+stable nomination in that thread. [Series
+thread](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-0-0fef98dda614@oss.qualcomm.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Baochen Qiang, Jeff Johnson,
+`linux-wireless@vger.kernel.org`, and `ath12k@lists.infradead.org`.
+Sundaram supplied the review in a reply to the cover letter. [Review rep
+ly](https://lore.kernel.org/ath12k/65b0de31-7bce-4ef7-af43-
+7f298d867bc9@oss.qualcomm.com/) |
+| 4.3 Bug report | The commit link points to the patch. The archive
+search for the TLB-exhaustion description returned that submission. The
+firmware diagnosis and two test configurations are documented. An
+independent incident report and affected-user count remain unverified. |
+| 4.4 Series | Patch 1 explains the 512 KiB firmware retry size on
+WCN7850 and QCC2072. Patch 2 explains its teardown cleanup. The cover
+letter and all three patches were present in the retrieved mailbox.
+[Patch 1](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-1-0fef98dda614@oss.qualcomm.com/) · [Patch
+2](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-2-0fef98dda614@oss.qualcomm.com/) |
+| 4.5 Stable discussion | Stable-list searches by exact subject and by
+the TLB failure description returned no matches. No stable-specific
+technical objection or nomination was verified. |
 
-## Phase 4: Mailing list
+### Phase 5 — Call paths
 
-- **4.1 Thread.** Record: `b4 dig` matched the patch by patch-id: v1
-  only, https://patch.msgid.link/f22d4f23e5e54b1debd6038b3b75119f97920a7
-  3@linux.dev. The thread has no replies, so there were no NAKs. The v1
-  carried `Fixes:` and `Cc: stable`, and Johannes removed both when he
-  applied it without saying why on the list. He kept `Cc: stable` on the
-  sibling wilc1000, rsi and cw1200-TX-padding fixes, and also dropped it
-  from the cw1200 link_id fix. Most likely he dropped the inaccurate
-  Fixes: tag and the stable Cc went with it. That is not certain, but
-  nothing in the record shows he objects to a stable backport.
-- **4.2 Recipients.** Record: linux-wireless and libertas-dev. The
-  wireless maintainer committed it.
-- **4.3 Bug report.** Record: none. The issue was found by a tool.
-- **4.4 Series.** Record: a standalone single patch.
-- **4.5 Stable history.** Record: no stable discussion of this patch.
-  The author's sibling fix "rtl8723bs: fix RX buffer OOB write from
-  device-reported length" went to every stable tree from 5.10 to 7.3, so
-  this class of fix is routinely accepted.
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `ath12k_qmi_alloc_chunk()`,
+`ath12k_qmi_free_target_mem_chunk()`, and
+`ath12k_qmi_free_mlo_mem_chunk()`. |
+| 5.2 Callers | `ath12k_qmi_alloc_target_mem_chunk()` calls the
+allocator for ordinary chunks and for the shared multi-link operation
+(MLO) owner. Target cleanup is called from allocation failure,
+allocation or assignment unwind, QMI deinitialization, and
+`ath12k_qmi_free_resource()`. Its MLO branch calls the MLO free helper.
+|
+| 5.3 Callees and ownership | The helpers allocate and free coherent DMA
+memory. Fixed mappings use `iounmap()`. The MLO group owns the
+allocation, and the per-device record receives the usable address and
+pointer. The group mutex covers dynamic allocation. [Allocation and MLO
+ownership](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2677) |
+| 5.4 Reachability | QMI receive work dispatches the firmware memory-
+request indication to `ath12k_qmi_msg_mem_request_cb()`. In dynamic mode
+that callback allocates chunks, then queues the response event. The
+response sends each chunk’s `paddr` and requested `size`. This is a
+firmware startup or reload path. I found no direct unprivileged trigger.
+[Request callback](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [Firmware
+response](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2489) |
+| 5.5 Similar patterns | ath12k’s data-ring code already keeps raw
+addresses for freeing and derives an aligned usable address. The local
+QMI target allocator has no equivalent alignment step. [Ring
+allocation](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/dp.c:249) |
 
-## Phase 5: Code semantics
+### Phase 6 — Local applicability
 
-- **5.1 Functions.** Record: `lbs_process_rxed_packet()`.
-- **5.2 Callers.** Record: the RX completion paths of all three bus
-  drivers: `if_usb.c:626` `process_cmdtypedata()` (the URB completion),
-  `if_sdio.c:257` and `if_spi.c:773`. It runs on every received data
-  frame when not in monitor mode.
-- **5.3 Callees.** Record: `memcmp`, `memcpy`, `skb_pull`,
-  `eth_type_trans`, `netif_rx`.
-- **5.4 Reachability.** Record: `pkt_ptr` comes straight from firmware
-  or device data. On USB a malicious or emulated device (BadUSB-style)
-  controls it fully. The out-of-bounds write is 12 attacker-supplied
-  bytes at an offset of up to 4 GB from the skb, gated on 6 bytes
-  matching the RFC1042 header. Unprivileged local users cannot reach it;
-  it needs a hostile or broken device.
-- **5.5 Similar patterns.** Record: the monitor-mode path
-  `process_rxed_802_11_packet()` does not use `pkt_ptr`, so it has no
-  equivalent bug.
+| Step | Record: |
+|---|---|
+| 6.1 Target tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138e`. The Makefile agrees. The exact-size allocator and
+direct address handoff are both present. [Kernel
+Makefile](/home/sasha/linux-cve/Makefile:2) |
+| 6.2 Backport difficulty | **Minor adaptation.** The unmodified
+upstream diff fails `git apply --check` in ordinary teardown. The
+adapted version passes the check against `HEAD`. I also applied it in
+two stages to temporary copies of the local source and compiled `qmi.o`
+after each stage. The checkout’s driver sources were untouched.
+[Allocation bookkeeping
+diff](/tmp/ath12k-alignment-v736.kQFsx8NF/01-track-allocation.diff) ·
+[Alignment diff](/tmp/ath12k-alignment-v736.kQFsx8NF/02-align-
+allocation.diff) |
+| 6.3 Equivalent fix | The local source and path-limited history show
+allocation reuse and smaller-chunk retry handling. Neither enforces the
+firmware-facing 64 KiB alignment. |
 
-## Phase 6: Local tree
+### Phase 7 — Subsystem context
 
-- **6.1 Buggy code present?** Record: yes. `rx.c` lines 76–135 match the
-  patch context exactly.
-- **6.2 Backport difficulty.** Record: `git format-patch -1
-  076e00b142a25 | git apply --check` passes. It applies cleanly.
-- **6.3 Related fixes already here?** Record: none.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, specific to the ath12k Wi-Fi driver.
+The exposure is on supported hardware using dynamic QMI target memory.
+The callback sends fixed-region devices through a separate assignment
+path. [Driver configuration](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/Kconfig:2) |
+| 7.2 Activity | The 20 most recent local ath12k history entries include
+DMA, IRQ, and resource-lifetime fixes. The driver is actively
+maintained, while this allocation behavior dates to its introduction. |
 
-## Phase 7: Subsystem
+### Phase 8 — Impact and risk
 
-- **7.1 Subsystem.** Record: wireless driver (Marvell Libertas
-  USB/SDIO/SPI). Criticality PERIPHERAL; it is old hardware (OLPC XO,
-  embedded boards).
-- **7.2 Activity.** Record: low, mature code. The bug is long-lived.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of ath12k devices running affected firmware in
+dynamic-memory mode. The local hardware table includes both tested
+chipsets. [WCN7850](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:451) ·
+[QCC2072](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:718) |
+| 8.2 Trigger | Firmware requests host memory and enough returned
+addresses are misaligned to exhaust its mapping budget. The call path is
+verified. The number of chunks needed, frequency in production, and
+unprivileged reachability are unverified. |
+| 8.3 Severity | **HIGH for the affected device.** The reported failure
+is a Wi-Fi firmware crash. The PCI driver handles firmware crash
+notifications through its recovery path. The evidence establishes no
+host panic or security impact from the reported TLB exhaustion. [PCI
+firmware crash handling](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/mhi.c:145) |
+| 8.4 Trade-off | **High benefit, low-to-moderate regression risk.** The
+fix prevents a reported device crash on a normal firmware path. The
+costs are extra memory and another allocation attempt for misaligned
+chunks, plus the need to preserve correct DMA ownership through reload
+and teardown. |
 
-## Phase 8: Impact and risk
+### Phase 9 — Stable decision
 
-- **8.1 Who is affected.** Record: users with libertas hardware, or any
-  system with `CONFIG_LIBERTAS_USB` built where someone can plug in a
-  USB device. Distributions build it as a module, so it autoloads on a
-  matching USB ID.
-- **8.2 Trigger.** Record: a malicious or faulty device reports a bogus
-  `pkt_ptr`. Legitimate firmware does not trigger it.
-- **8.3 Failure mode.** Record: an out-of-bounds read (possible oops on
-  unmapped memory) and a constrained out-of-bounds kernel write, i.e.
-  memory corruption. Severity HIGH; it is a security-relevant physical-
-  access attack surface.
-- **8.4 Risk and benefit.** Record: benefit medium (memory-safety
-  hardening against hostile USB devices). Risk very low: 9 lines, an
-  early drop path, no effect on valid frames. The ratio is favourable.
+**9.1 Record:** The deciding evidence is the firmware team’s diagnosis,
+the exact matching host behavior in v7.3.6, hardware testing on two
+supported devices, and a build-verified local adaptation. The concerns
+are increased allocation pressure, the upstream diff’s size with
+context, and the stale-`paddr` detail addressed in the adaptation.
+Incident frequency and local hardware behavior remain unverified.
 
-## Phase 9: Synthesis
+**9.2 Record:**
 
-**9.1 Evidence**
-- For:
-  - a real out-of-bounds read and write on a device-controlled offset;
-  - a tiny, obviously correct fix that the maintainer applied;
-  - the author originally asked for stable;
-  - the author's sibling fixes of the same class are in every stable
-    tree;
-  - clean apply;
-  - the bug exists here.
-- Against:
-  - the maintainer removed the `Cc: stable` (probably along with the
-    wrong Fixes: tag);
-  - the threat model needs a malicious device;
-  - no real-world report.
-- Unresolved: why exactly Johannes dropped the tags.
+| Stable criterion | Result |
+|---|---|
+| Correct and tested | **PASS.** The padding covers the maximum offset,
+coherent frees use the original tuple, upstream records two hardware
+tests, and the local adaptation compiles. |
+| Real user-affecting bug | **PASS.** The author reports firmware TLB
+exhaustion and a device crash. The relevant host path exists locally. |
+| Important issue | **PASS.** Loss of Wi-Fi firmware operation is a
+serious device failure. |
+| Small and contained | **PASS for the split backport.** The change is
+confined to ath12k QMI. The single upstream diff exceeds the local
+rule’s 100-line limit with context. The two verified local diffs are 96
+and 81 lines including headers and context. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| No new feature or API | **PASS.** The change affects private
+allocation metadata and the address placed in the existing QMI response.
+|
+| Applies to this tree | **PASS with adaptation.** Both stages apply and
+compile against v7.3.6. |
 
-**9.2 Stable rules**
+**9.3 Record:** This qualifies as a firmware workaround for a hardware-
+specific crash.
 
-| # | Rule | Result |
-|---|------|--------|
-| 1 | Obviously correct and tested | PASS. Bounds arithmetic checked; in
-mainline since v7.4-rc1 with no follow-ups. |
-| 2 | Fixes a real bug | PASS. Unchecked device offset used for memory
-access. |
-| 3 | Important issue | PASS, medium-high severity. Memory corruption
-from a hostile USB device. |
-| 4 | Small and contained | PASS. +9 lines, one function. |
-| 5 | No new features or APIs | PASS. |
-| 6 | Applies to the local tree | PASS. `git apply --check` is clean. |
+**9.4 Record:** Backport the alignment fix to v7.3.6 using the local
+allocation and teardown interfaces. Its technical benefit is independent
+of the separate retry-threshold change.
 
-**9.3 Exception category.** Record: none applies; it is judged as a
-plain bug fix.
+### Verification
 
-**9.4 Decision.** This closes a memory-safety hole (an out-of-bounds
-kernel write driven by device data) that has been in the code since
-2007. The fix is 9 lines, trivially correct, leaves valid traffic alone,
-and applies cleanly to 7.3.6. It is the same class as the author's
-rtl8723bs fixes, which stable already took. The maintainer dropping `Cc:
-stable` is a mild negative, but there is no recorded objection, and the
-dropped Fixes: tag was inaccurate.
-
-## Verification
-- [Phase 1] `git show 076e00b142a25`: tags as quoted above; no Fixes: or
-  Cc: stable in the applied commit.
-- [Phase 2] Read `rx.c` and `struct rxpd` (`host.h:328`): `pkt_ptr` is
-  `__le32`; `rxpackethdr` is 22 bytes; checked that the existing length
-  check rules out underflow.
-- [Phase 3] `git blame`: the buggy lines come from 876c9d3aeb989c and
-  ece56191932623 (2007).
-- [Phase 3] e45d8e534b675 (2009) is in HEAD but is newer than the buggy
-  code.
-- [Phase 3] `git log 076e00b142a25..origin/master -- rx.c`: no follow-
-  ups.
-- [Phase 3] `git merge-base --is-ancestor`: the commit is in v7.4-rc1
-  and not in HEAD.
-- [Phase 3] Checked the author's sibling commits: wilc1000, rsi and
-  cw1200-TX kept `Cc: stable`; libertas and cw1200 link_id lost it.
-- [Phase 4] `b4 dig -a`: only v1. The thread mbox has one message, which
-  carried `Fixes:` and `Cc: stable`. `b4 dig -w`: sent to linux-wireless
-  and libertas-dev.
-- [Phase 4] `lei` searches: no Johannes reply about the tags. The patch
-  reached mainline in "Networking for 7.4". The rtl8723bs sibling fixes
-  were posted for 5.10 through 7.3 stable.
-- [Phase 5] Grepped for callers: `if_usb.c:626`, `if_sdio.c:257`,
-  `if_spi.c:773`. Confirmed the USB path checks only the total length
-  (30 bytes minimum, buffer size maximum), not `pkt_ptr`.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
-  patch: clean.
-- UNVERIFIED: Johannes's reason for removing `Cc: stable`; whether
-  anyone has hit this on real hardware; whether the out-of-bounds write
-  is practically exploitable.
+| Phase | Actions and results |
+|---|---|
+| 1 | A path-limited subject search located `f7f05c443361` on an
+upstream ref. `git show` matched the supplied subject, mechanism,
+firmware builds, and trailers. |
+| 2 | `git show --numstat --patch` confirmed six hunks and `+65/−18`.
+Read all three functions, the private structure, DMA documentation, and
+the PCI dump checks. Enumerated page-aligned offsets for 4, 8, 16, 32,
+and 64 KiB pages. In each case the maximum offset equaled `64 KiB −
+PAGE_SIZE`. |
+| 3 | Range-limited `git blame`, original-file inspection, and `git
+merge-base --is-ancestor` established the driver and helper release
+boundaries. Path-limited file, function, and author histories identified
+the reuse fix, the two series predecessors, and the author’s driver
+work. Checked the maintainer entry. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m` and read all six retrieved
+messages. Direct archive page fetches failed, including an HTTP 403 on
+retry. Mailbox queries recovered the original discussion. The exact-
+subject and list-filtered stable queries returned the archive’s no-match
+response. |
+| 5 | Semcode was unavailable. Searched the driver and read the QMI
+dispatcher, callback registration, allocator, event worker, response
+builder, ordinary and MLO cleanup, and sibling DMA-ring implementation.
+|
+| 6 | Checked `git describe HEAD`, the Makefile, source blobs, recent
+file history, and worktree differences. The original apply check failed.
+The adapted combined check passed. Both split diffs applied sequentially
+and produced an x86-64 `qmi.o` at each stage. The resulting source
+matched the combined adaptation. |
+| 7 | Read ath12k `Kconfig`, `MAINTAINERS`, hardware entries in
+`wifi7/hw.c`, and the last 20 path-limited driver commits. |
+| 8 | Cross-checked the author’s failure description against the local
+allocation, firmware response, and PCI recovery paths. Hardware testing
+is upstream-reported. Local validation covered compilation and source
+inspection. |
+| 9 | Read the checkout’s stable rules, counted the upstream diff with
+context, and measured both split diffs. No local firmware run,
+independent crash count, or direct unprivileged trigger was verified or
+used to justify the verdict. |
 
 **YES**
 
- drivers/net/wireless/marvell/libertas/rx.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/net/wireless/ath/ath12k/qmi.c | 79 +++++++++++++++++++++------
+ drivers/net/wireless/ath/ath12k/qmi.h |  4 ++
+ 2 files changed, 65 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/net/wireless/marvell/libertas/rx.c b/drivers/net/wireless/marvell/libertas/rx.c
-index c34d30f7cbe03..a9d1320d90b15 100644
---- a/drivers/net/wireless/marvell/libertas/rx.c
-+++ b/drivers/net/wireless/marvell/libertas/rx.c
-@@ -89,6 +89,15 @@ int lbs_process_rxed_packet(struct lbs_private *priv, struct sk_buff *skb)
- 		goto done;
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
+index 6ac78db67b8eb..2549a35be9eab 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.c
++++ b/drivers/net/wireless/ath/ath12k/qmi.c
+@@ -14,6 +14,7 @@
+ #include <linux/of_address.h>
+ #include <linux/ioport.h>
+ #include <linux/of_reserved_mem.h>
++#include <linux/sizes.h>
+ 
+ #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
+ #define HOST_CSTATE_BIT			0x04
+@@ -2583,20 +2584,28 @@ static void ath12k_qmi_free_mlo_mem_chunk(struct ath12k_base *ab,
+ 		mlo_chunk->v.ioaddr = NULL;
+ 	} else if (mlo_chunk->v.addr) {
+ 		dma_free_coherent(ab->dev,
+-				  mlo_chunk->size,
+-				  mlo_chunk->v.addr,
+-				  mlo_chunk->paddr);
++				  mlo_chunk->total_size,
++				  mlo_chunk->vaddr_unaligned,
++				  mlo_chunk->paddr_unaligned);
++		mlo_chunk->vaddr_unaligned = NULL;
+ 		mlo_chunk->v.addr = NULL;
  	}
  
-+	if (le32_to_cpu(p_rx_pd->pkt_ptr) >
-+	    skb->len - sizeof(struct rxpackethdr)) {
-+		lbs_deb_rx("rx err: pkt_ptr beyond packet\n");
-+		dev->stats.rx_length_errors++;
-+		ret = -EINVAL;
-+		dev_kfree_skb(skb);
-+		goto done;
+ 	mlo_chunk->paddr = 0;
++	mlo_chunk->paddr_unaligned = 0;
+ 	mlo_chunk->size = 0;
+-	if (fixed_mem)
++	mlo_chunk->total_size = 0;
++
++	if (fixed_mem) {
+ 		chunk->v.ioaddr = NULL;
+-	else
++	} else {
+ 		chunk->v.addr = NULL;
++		chunk->vaddr_unaligned = NULL;
++	}
+ 	chunk->paddr = 0;
++	chunk->paddr_unaligned = 0;
+ 	chunk->size = 0;
++	chunk->total_size = 0;
+ }
+ 
+ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+@@ -2621,14 +2630,17 @@ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+ 				if (!chunk->v.addr)
+ 					continue;
+ 				dma_free_coherent(ab->dev,
+-						  chunk->prev_size,
+-						  chunk->v.addr,
+-						  chunk->paddr);
++						  chunk->total_size,
++						  chunk->vaddr_unaligned,
++						  chunk->paddr_unaligned);
++				chunk->vaddr_unaligned = NULL;
+ 				chunk->v.addr = NULL;
+ 			}
+ 
+ 			chunk->paddr = 0;
++			chunk->paddr_unaligned = 0;
+ 			chunk->size = 0;
++			chunk->total_size = 0;
+ 		}
+ 	}
+ 
+@@ -2641,6 +2653,10 @@ static void ath12k_qmi_free_target_mem_chunk(struct ath12k_base *ab)
+ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
+ 				  struct target_mem_chunk *chunk)
+ {
++	dma_addr_t paddr;
++	size_t size;
++	void *vaddr;
++
+ 	/* Firmware reloads in recovery/resume.
+ 	 * In such cases, no need to allocate memory for FW again.
+ 	 */
+@@ -2650,29 +2666,56 @@ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
+ 			goto this_chunk_done;
+ 
+ 		/* cannot reuse the existing chunk */
+-		dma_free_coherent(ab->dev, chunk->prev_size,
+-				  chunk->v.addr, chunk->paddr);
++		dma_free_coherent(ab->dev, chunk->total_size,
++				  chunk->vaddr_unaligned, chunk->paddr_unaligned);
+ 		chunk->v.addr = NULL;
++		chunk->vaddr_unaligned = NULL;
++		chunk->paddr_unaligned = 0;
++		chunk->total_size = 0;
+ 	}
+ 
+-	chunk->v.addr = dma_alloc_coherent(ab->dev,
+-					   chunk->size,
+-					   &chunk->paddr,
++	/*
++	 * Each unaligned chunk costs the firmware extra TLB entries when
++	 * mapping it, and too many unaligned chunks exhaust the TLB and
++	 * crash the firmware, so align the base to 64 KB. The DMA
++	 * allocator only guarantees page alignment, but a natural
++	 * allocation is often already 64 KB aligned. Try the exact size
++	 * first and keep it when it happens to be aligned; only fall back
++	 * to over-allocating and rounding up when it is not.
++	 */
++	size = chunk->size;
++	vaddr = dma_alloc_coherent(ab->dev, size, &paddr,
++				   GFP_KERNEL | __GFP_NOWARN);
++	if (vaddr && !IS_ALIGNED(paddr, SZ_64K)) {
++		dma_free_coherent(ab->dev, size, vaddr, paddr);
++
++		size = chunk->size + SZ_64K - PAGE_SIZE;
++		vaddr = dma_alloc_coherent(ab->dev, size, &paddr,
+ 					   GFP_KERNEL | __GFP_NOWARN);
+-	if (!chunk->v.addr) {
 +	}
 +
- 	lbs_deb_rx("rx data: skb->len - pkt_ptr = %d-%zd = %zd\n",
- 		skb->len, (size_t)le32_to_cpu(p_rx_pd->pkt_ptr),
- 		skb->len - (size_t)le32_to_cpu(p_rx_pd->pkt_ptr));
++	if (!vaddr) {
+ 		if (chunk->size > ab->hw_params->qmi_max_chunk_size) {
+ 			ab->qmi.target_mem_delayed = true;
+ 			ath12k_warn(ab,
+-				    "qmi dma allocation failed (%u B type %u), will try later with small size\n",
+-				    chunk->size,
++				    "qmi dma allocation failed (%zu B type %u), will try later with small size\n",
++				    size,
+ 				    chunk->type);
+ 			ath12k_qmi_free_target_mem_chunk(ab);
+ 			return -EAGAIN;
+ 		}
+-		ath12k_warn(ab, "memory allocation failure for %u size: %u\n",
+-			    chunk->type, chunk->size);
++		ath12k_warn(ab, "memory allocation failure for %u size: %zu\n",
++			    chunk->type, size);
+ 		return -ENOMEM;
+ 	}
++
++	chunk->vaddr_unaligned = vaddr;
++	chunk->paddr_unaligned = paddr;
++	chunk->total_size = size;
++
++	chunk->paddr = ALIGN(paddr, SZ_64K);
++	chunk->v.addr = (u8 *)vaddr + (chunk->paddr - paddr);
++
+ 	chunk->prev_type = chunk->type;
+ 	chunk->prev_size = chunk->size;
+ this_chunk_done:
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.h b/drivers/net/wireless/ath/ath12k/qmi.h
+index 6da10f3cb597c..1b1c88906f1e9 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.h
++++ b/drivers/net/wireless/ath/ath12k/qmi.h
+@@ -100,6 +100,10 @@ struct target_mem_chunk {
+ 		void __iomem *ioaddr;
+ 		void *addr;
+ 	} v;
++
++	dma_addr_t paddr_unaligned;
++	void *vaddr_unaligned;
++	u32 total_size;
+ };
+ 
+ struct target_info {
 -- 
 2.53.0
 
