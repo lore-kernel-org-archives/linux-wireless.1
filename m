@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874925;
-	b=Uga+amZcUwR6SsEvM/6Bit3KZWBKATa9AkvbB2hgLF6yY+iUdWBOczH3fQMVNkXW5p4D
-	 +59OV1RWfpP3kEckhBpIlAAPif+gt9jL7OJAIQG2Ad5y/+33sQk+JvQC5cVDtYfWVD38w
-	 5e2qZk2XMGOBfPGpaKOENmAayb7wop6QG5F7aEBJZPgeg3WqjMddn8/WxF5LMjvl2gOT2
-	 HIC86GFUAEHn6m9yB18VlKCaOh46p4/M9383ZbNjPCi0PfvkQRZnxOn1OuEDJgA8n9K40
-	 SZVoFGpEuO55tw7SBI/Z3W0kRfZo6u9Gg0SuR612GE6D4K97FoOA/GyVzXfaQebanJA==
+	t=1797874953;
+	b=ZwrazlgznZxc1v+Z9i3D4rYwniNXsdMRFcTuIBiolRMVqTTwcSPBYvMj7TxDThn0IAdU
+	 Tj24cX920ne2WA9PPYvq++68nuc2CVZgiksMjOoK8FNSpq3DoA7Lbh9svgtApXkoqC4xK
+	 orUeJovcu+kEryW/+7IeREaiuUs1a22QoJ6RJASOwri0v+MPhiP+qJlIrVOGaUJ7gVUUp
+	 ab5ZMms8wpSLxo9frRKL5Q26YxFf7stgKtyHAqU5XjOpdsVK9Cj0lRDqTsr3eJOcGc5hR
+	 tFafjB01/scu2KtiJBDTJ6NCtMs4FoD4xcARweXwWshT+gkJSoOLXYJsFkKZ5sJwcYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Transfer-Encoding;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
-	b=ZWgajc6B1hvFE9kvPghbvZFlc/E+83+AIoyMCEnDzMD0yMSYTd8VaV+6LG5ZqrrprIKQ
-	 85nKYRS+N4ph02FgDVsbh/+D+yTPLINhfkZIWmtNVnqO2ulKAz0G+H+ATJPMIJhG2kOGp
-	 vQyHU8YXLCU3QtalW7RRe8JetQvPBJfp9O8e+zre9HnJ4TkGPDhEpgnYhYEp74H+UiYu/
-	 E+5zwZaoIOuTmP+iXScKRZWugzmotjnfU9wmGTadAwLZpG8fMoN6DkKshWWd/zvQVcDRa
-	 s080c+1Y1lEaxieZUvZnpV2P4rt9meJBFNVT8vBRCvYJpMK6MxfMMIjuxg8w5hK3CXA==
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
+	b=rijmFgb9dlZCY66lZ1iGcXdmVhLyLwLdo4OS9SsPuhU21nzeaw4ISdEhuOnhh3sA8e4D
+	 yXCHzJDR9zWk0GsgWfG3sSNPYEJD/FahfJedRjhFh1IdTPoFGgTxq2slKTwHppfqaMrJR
+	 GtR+NP6DOy5eIcT+l/8DTphopnuGVhst2cURVNFeJQaY5SIwNSeCY4z1aZVMQ/uGr/EB+
+	 vbCYEtM84T6/IbYnVWri0cBBBNwUZanpyNp92xw+U0e9fv7W99H4OvwDMk9ZmgoKqMeWW
+	 WiqoleO1dx1SxI/mod7ECAB4VV3njPePimqKIdEiMovLzh9SsHjVUENwC0iXYQ5N2Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45EF460C2181;
-	Mon, 21 Dec 2026 17:42:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0134261664AD;
+	Mon, 21 Dec 2026 17:42:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dF5VLC8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58EC1F000DA;
-	Mon, 21 Dec 2026 17:42:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsHT2p5f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68D371F000DA;
+	Mon, 21 Dec 2026 17:42:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874925;
-	bh=roTjj2zP7dqt1y95CivHyxk2qufgZ6FqXcrApxhw1m0=;
+	s=k20260515; t=1797874952;
+	bh=h9+As3ChVZakucW3yDQE5LjDcf42kCzy6NxfNG/nqm0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dF5VLC8lfz6blUPYwk52gSrumb7FImjLWzlH5SuCdOpLCVFcJJWW3Y7dy8jfk3TSZ
-	 ZUuPS+Q/TUCdP44ki6uTPju3tjae/X/Ywb4SLP/Fx1u2z5WCfq1U7lHumtVRhtzUbf
-	 85DwurO6HYydHYWcOnR3o1/Us7kHrkFnNdQIv6c2bbhnCcSoAI7LXP0O6exi7YLY7y
-	 HKys5qn1blvwjD/ZGxGO9xtr0KuIncif6UhjN4HmV23xngnlGj8qfk3wFTyAyUUY31
-	 uL4KKrb+4+lP3M2RWHfjWKNbexSUIs7T3bsDpJnCfmpCdmVvtyoHTG5u/r3hSqGrsw
-	 gUGf9aiez0Pig==
+	b=TsHT2p5fzgupJG9VkcYAxuXuvlRXl4OgrRxdux+cQInPV9KdnKVqbzuLyaNyr7qhj
+	 OSWhmn8Z54D6ViEkAWBkVgPZd5nh7wHBa1x15eCrId1nQLI9FqOqpIOstCapfLFvmc
+	 Bi0XJC8LuZZB78BUzdS/hGxM5hjpfw3UPioRCTzPtXcl/du7Z+V3JsSuL3NtjakwcJ
+	 Kf7qJCu74tmeruGY3HyZCpD7/R7DpCxjTUsUFFqIyb2iI2GMSDFSjbpzd3gvXl8oV2
+	 tWYzd2ysa5iTbz4TxmW7AHLG6JqWpqGkKzsKZObQ251RzDuTxhjfUACAgf6or6qmpL
+	 z1E+tEFcCWAdA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Chih-Kang Chang <gary.chang@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -54,9 +54,9 @@ Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: support for another device ID
-Date: Mon, 21 Dec 2026 12:04:16 -0500
-Message-ID: <20261221171316.1184659-941-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw89: wow: check AOAC report C2H event length
+Date: Mon, 21 Dec 2026 12:04:32 -0500
+Message-ID: <20261221171316.1184659-957-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,185 +72,220 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+From: Chih-Kang Chang <gary.chang@realtek.com>
 
-[ Upstream commit 80b4900412e06a7b28a196c850f522915aad5836 ]
+[ Upstream commit 39884f761fe68b58f1f2b35d2abef855f006a986 ]
 
-Add support of another flavor of AX231.
+The AOAC report C2H event contains fixed-size fields including GTK
+and IGTK. The received C2H skb may contain less data than the expected
+AOAC report size.
 
-Link: https://patch.msgid.link/20260923160318.af9e8f9c1548.I1fd3aa97da28065966952c36edcdb99acd5313cb@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Check the skb length before processing the AOAC report to ensure the
+complete report is available.
+
+Signed-off-by: Chih-Kang Chang <gary.chang@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.y. It's a one-line entry that only
-affects AX231 cards with PCI subsystem ID 0x4294. Without it, the driver
-treats those cards as AX211 and turns on 6 GHz and 160 MHz, which AX231
-hardware doesn't support.
+# wifi: rtw89: wow: check AOAC report C2H event length (upstream
+39884f761fe68) for v7.3.6
+
+**Verdict: YES.** It is a small, standalone bounds check for code that
+has been in this tree since v6.10, it applies cleanly, and it closes an
+out-of-bounds read.
 
 ## Phase 1: Commit message
-
-- **1.1 Subject.** Subsystem `wifi: iwlwifi:`; action "support for
-  another device ID"; it adds a second AX231 subsystem ID.
-- **1.2 Tags.** There is only a Link: tag
-  (`20260923160318.af9e8f9c1548...@changeid`) and the Signed-off-by of
-  Miri Korenblit, the iwlwifi maintainer. There is no Fixes:, Reported-
-  by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body.** "Add support of another flavor of AX231." It names no
-  symptom. The AX231 commit it builds on (1821c068aa5ea) explains why it
-  matters: AX231 is an AX211 variant without 6E and limited to 80 MHz.
-  The subsystem ID is the only way the driver can tell the two apart.
-- **1.4 Hidden fix?** Yes. Without the entry, 0x4294 cards get the wrong
-  configuration (details in Phase 2).
-- Record: hardware identification fix; it adds a device ID to an
-  existing driver.
+- **1.1 Subject:** `wifi: rtw89: wow:`, verb "check". It adds a missing
+  length check before parsing the AOAC report the firmware sends back.
+- **1.2 Tags:** author Chih-Kang Chang (Realtek). Signed-off-by Ping-Ke
+  Shih, the rtw89 maintainer. Link is
+  `20260923072741.54118-3-pkshih@realtek.com`. There is no Reported-by,
+  Tested-by, Fixes: or Cc: stable.
+- **1.3 Body:** the report struct has fixed-size fields (GTK, IGTK and
+  others), but the received skb may be shorter. The cover letter says
+  this is "out-of-bound checking reported by LLM tool". No crash or user
+  report is cited.
+- **1.4 Hidden fix?** It is an explicit out-of-bounds read fix (category
+  6).
 
 ## Phase 2: Diff
+- **2.1 Scope:** one file (`mac.c`), +8 lines, one function,
+  `rtw89_mac_c2h_wow_aoac_rpt()`. Surgical.
+- **2.2 Before:** the handler casts `skb->data` to `struct
+  rtw89_c2h_wow_aoac_report` and copies every field without checking the
+  length.
+  - **After:** if `skb->len < sizeof(*c2h)`, it warns, sets `data.err =
+    true`, and jumps straight to `rtw89_complete_cond()`.
+- **2.3 Mechanism:** the struct is 156 bytes (8-byte `c2h_hdr` + 148
+  bytes of payload). Both the PCI path (`pci.c:369`) and the USB path
+  (`usb.c:474`) allocate the C2H skb with exactly `desc_info->pkt_size`.
+  A short report therefore makes the memcpy/le64 reads run past the skb
+  data. The garbage lands in `rtw_wow->aoac_rpt`, which on WoWLAN resume
+  is pushed to mac80211 as PTK/GTK/IGTK sequence counters and GTK/IGTK
+  key material (`wow.c:395-441`).
+  - The dispatcher (`rtw89_mac_c2h_handle`, `mac.c:6235`) calls this
+    handler for any WOW/AOAC C2H, not only when the driver asked for
+    one.
+- **2.4 Quality and risk:** obviously correct. On failure, `data.err`
+  turns into `-EFAULT` in `rtw89_wait_for_cond_eval()` (`core.c:6583`).
+  `rtw89_wow_get_aoac_rpt()` then logs an error and skips the key
+  update, and resume continues. The success path is unchanged. The
+  struct layout has not changed since it was created (`git log -L` on
+  the struct shows only ff53fce5c78ba), so a correct full-length report
+  always passes the check.
 
-- **2.1 Scope.** One file,
-  `drivers/net/wireless/intel/iwlwifi/pcie/drv.c`, +1/-0, a new row in
-  `iwl_dev_info_table[]`.
-- **2.2 Before and after.** `iwl_pci_find_dev_info()` searches the table
-  from the last entry to the first. The match must be exact on all 16
-  bits of the subdevice, because `SUBDEV()` sets `subdevice_m_h = 15`
-  and `m_l = 0`.
-  - Before: a GF radio with subdevice 0x4294 skips the AX231 0x0294
-    entry, the AX411 (CDB) entry and the AX210 entry (device 0x2725). It
-    then matches the generic `IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name,
-    RF_TYPE(GF))` entry.
-  - After: it matches `iwl_rf_ot` / `iwl_ax231_name`.
-- **2.3 Mechanism.** `iwl_rf_ot` is defined as `iwl_rf_hr_80mhz`, which
-  sets `.bw_limit = 80` and leaves 6 GHz support off. `iwl_rf_gf` sets
-  `.uhb_supported = true` and has no bandwidth limit. So today a 0x4294
-  AX231 is driven with 6 GHz and 160 MHz turned on and shows up as
-  "AX211 160MHz". Both configurations use firmware API 100, so firmware
-  loading is not affected.
-- **2.4 Quality.** It is obviously correct and copies the 0x0294 line
-  one row above. The same two-ID pattern already exists for AX221
-  (0x0514 and 0x4514). Only subdevice 0x4294 is affected, so regression
-  risk is close to zero.
-
-## Phase 3: Git history
-
-- **3.1 Blame.** The 0x0294 line comes from 1821c068aa5ea ("wifi:
-  iwlwifi: add support for AX231"). That commit is in v7.2 and v7.3 and
-  not in v7.1.
-- **3.2 Fixes: tag.** None to follow.
-- **3.3 File history.** Upstream this is 80b4900412e06, first in
-  v7.4-rc1. Later commits touching these files do not change this area.
-- **3.4 Author.** Miri Korenblit, iwlwifi maintainer.
-- **3.5 Dependencies.** It uses `iwl_rf_ot` and `iwl_ax231_name`, both
-  present in v7.3.6 (`iwl-config.h:674`, `cfg/rf-gf.c:63`). `git apply
-  --check` on v7.3.6 succeeds.
+## Phase 3: History
+- **3.1 Blame:** the handler comes from ff53fce5c78ba (22 lines),
+  940cd99625de8 (IGTK) and d9dd3ac77cf7c (wait condition). All three are
+  v6.10 / v6.12 era and all are in this tree.
+- **3.2 Fixes:** no Fixes: tag. The effective origin is ff53fce5c78ba,
+  which is present here.
+- **3.3 Series:** this is patch 2/3 of "add out-of-bound checking and
+  reset map for hw_reconfig flow".
+  - 1/3 (533c404af22c5, SER link map) is unrelated.
+  - 3/3 (cab0aec92072f, key-index check in `wow.c`) is a separate,
+    independent sibling.
+  - This patch is standalone.
+- **3.4 Author:** a regular Realtek rtw89 contributor, mostly WoW work;
+  it was applied by the maintainer.
+- **3.5 Dependencies:** none. `rtw89_warn` and
+  `rtw89_completion_data.err` already exist here (`mac.c` mlo handler).
 
 ## Phase 4: Mailing list
+- **4.1** `b4 dig` matches `[PATCH rtw-next 2/3]` at
+  https://patch.msgid.link/20260923072741.54118-3-pkshih@realtek.com.
+  There was a single revision (v1). The only reply is the maintainer's
+  "3 patch(es) applied to rtw-next" (2026-09-30). There were no
+  objections and no stable nomination.
+- **4.2** Sent to linux-wireless by the maintainer.
+- **4.3** There is no bug report; per the cover letter it was found by
+  an LLM tool.
+- **4.4** The siblings are covered in 3.3.
+- **4.5** A lei search on lore for the subject found no stable
+  discussion.
 
-- **4.1 and 4.4.** b4 dig finds it as `[PATCH iwlwifi-next 13/15]` in
-  the "iwlwifi: updates - 2026-09-23" series. The mbox has 16 messages:
-  the cover letter plus 15 patches, with no replies. The other patches
-  are unrelated (debugfs, UEFI, UHR), so this one stands alone.
-- **4.2 Reviewers.** Posted by the maintainer, through the iwlwifi-next
-  tree.
-- **4.3 Bug report.** None.
-- **4.5 Stable discussion.** Nothing in the thread mentions stable.
+## Phase 5: Semantics
+- **Call chain:** RX (PCI NAPI or USB) → `rtw89_core_rx_process_report`
+  → `rtw89_fw_c2h_irqsafe` → `c2h_work` → `rtw89_fw_c2h_cmd_handle` →
+  `rtw89_mac_c2h_handle` → this handler.
+- **Who controls the input:** the firmware or device does; userspace
+  does not, directly. On USB, a malicious or broken device could send a
+  short report.
+- **Similar patterns:** upstream fixed several sibling rtw89 out-of-
+  bounds reads in the same cycle (0a53612e780cd, 4b639de3bd853,
+  cfa33d16a4187). A similar rtw89 PHY-status length check was assigned
+  CVE-2026-97500.
 
-## Phase 5: Code semantics
-
-- `iwl_pci_find_dev_info()` is called from `iwl_pci_probe()`, so every
-  iwlwifi PCIe probe goes through it.
-- The selected `rf_cfg` decides which bands and channel widths are
-  advertised.
-- The KUnit `devinfo_table_order` test requires every row to be
-  reachable. The new row is reachable for the same reason the existing
-  AX221 0x4514 row is.
-
-## Phase 6: This tree (v7.3.6)
-
-- **6.1** The AX231 support and its 0x0294 entry are present
-  (`drv.c:1020`), so the gap exists in this tree.
-- **6.2** The patch applies cleanly, and the context is identical to
-  upstream.
-- **6.3** No 0x4294 entry or equivalent fix is in the tree.
+## Phase 6: This tree
+- `git describe` gives v7.3.6. The buggy code is present
+  (`mac.c:5890-5916`).
+- `git apply --check` applies cleanly, with hunks at offset -1.
+- No equivalent fix is present. 7.3.y already carries comparable rtw89
+  hardening: 05900047061ff ("cap firmware section_num before parsing")
+  and 1d8cd3c8de8ca (the WoW AKM IE length fix).
 
 ## Phase 7: Subsystem
-
-Intel WiFi (iwlwifi) is a widely used laptop wireless driver and is
-actively developed.
+This is a Wi-Fi driver for common Realtek 802.11ax/be laptop chips and
+USB dongles: important but peripheral. The driver is under active
+development.
 
 ## Phase 8: Impact and risk
-
-- **8.1 Who is affected.** Laptops with an AX231 whose subsystem ID is
-  0x4294.
-- **8.2 Trigger.** Every boot or probe on that hardware.
-- **8.3 Severity.** Wrong capabilities are advertised (6 GHz and 160 MHz
-  on hardware without them), and the name is wrong. I could not confirm
-  whether this causes connection failures or firmware errors; firmware
-  or NVM may mask part of it. Rated MEDIUM.
-- **8.4 Benefit and risk.** The benefit is correct support for real
-  hardware. The risk is near zero: one table row that only that
-  subsystem ID can match.
+- **Who is affected:** rtw89 users, through the WoWLAN resume path (the
+  handler itself runs on any AOAC C2H).
+- **Trigger:** truncated or malformed firmware output, or a malicious
+  USB device. Not common.
+- **Severity:** MEDIUM. It is an out-of-bounds read past the skb that
+  feeds garbage key counters and key material into mac80211 after
+  resume.
+- **Benefit vs risk:** moderate benefit, very low risk. Eight lines, the
+  error path is already handled, and there have been no upstream follow-
+  ups or Fixes: since v7.4-rc1.
 
 ## Phase 9: Synthesis
+**For:**
+- A real memory-safety gap (out-of-bounds read) in code that has shipped
+  since v6.10.
+- Tiny, obviously correct, written by the vendor and applied by the
+  maintainer.
+- Applies cleanly and has no dependencies.
+- Matches sibling hardening already accepted in this tree.
 
-- **For backporting:** this is a device ID addition to a driver already
-  in the tree. It is one line, applies cleanly, has no dependencies,
-  follows a pattern already in the table, and comes from the maintainer.
-- **Against:** no reported failure, and how badly the wrong
-  configuration behaves on real hardware is unverified.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (the hardware gets the wrong configuration).
-  3. Important issue: PASS through the device ID exception.
-  4. Small and contained: PASS (one line).
-  5. No new features or APIs: PASS.
-  6. Applies to this tree: PASS (clean apply verified).
-- **Exception category:** device ID or subsystem-ID addition to an
-  existing driver.
+**Against:**
+- No observed crash; the issue was found by a tool.
+- Needs misbehaving firmware or a malicious device to trigger.
+
+**Stable rules:**
+1. Obviously correct: PASS
+2. Fixes a real bug: PASS (out-of-bounds read on short input)
+3. Important issue: PASS, borderline (memory safety, medium severity)
+4. Small and contained: PASS (+8 lines)
+5. No new features or APIs: PASS
+6. Applies to this tree: PASS
+
+**Exception category:** none applies.
 
 ## Verification
-
-- [Phase 1] Read the commit message of 80b4900412e06: only a Link: tag
-  and the maintainer's Signed-off-by.
-- [Phase 2] `iwl_pci_find_dev_info()` at `drv.c:1104` searches backwards
-  with a 16-bit subdevice mask (`drv.c:564` and `:571`). Without the new
-  row, 0x4294 with a GF radio falls to the AX211 `iwl_rf_gf` entry.
-- [Phase 2] `iwl_rf_ot` is `iwl_rf_hr_80mhz` (from 1821c068aa5ea). `rf-
-  hr.c:49` sets `.bw_limit = 80`, and `rf-gf.c:31` sets `.uhb_supported
-  = true`. Both use firmware API 100.
-- [Phase 3] `git log -L` blames the 0x0294 line on 1821c068aa5ea;
-  `merge-base` shows it is in v7.2 and v7.3, not v7.1.
-- [Phase 3] The upstream commit 80b4900412e06 was found in origin/master
-  and is in v7.4-rc1.
-- [Phase 3] `git apply --check` of the format-patch on v7.3.6 succeeds.
-- [Phase 4] `b4 dig` places it as patch 13/15 of iwlwifi-next
-  2026-09-23; the thread mbox has no replies and no stable mention.
-- [Phase 5] The KUnit `devinfo_table_order` test exists. The AX221
-  0x0514/0x4514 pair, which is in v7.3, uses the same pattern.
-- [Phase 6] `git describe` gives v7.3.6; no iwlwifi change since v7.3
-  touches this table.
-- UNVERIFIED: whether 0x4294 AX231 hardware actually fails, or only
-  shows the wrong name and capabilities, with the AX211 configuration.
+- [Phase 1] Read the upstream commit 39884f761fe68 on origin/master.
+  Tags as listed above; no Fixes:, Reported-by or Cc: stable.
+- [Phase 2] Read `mac.c:5890-5916`, the struct at `fw.h:4276` (156
+  bytes), the dispatcher at `mac.c:6204-6254`, and the error propagation
+  at `core.c:6545-6586` (`data.err` → `-EFAULT`). Checked the consumers
+  in `wow.c` (622-647, 1435-1442, 395-441).
+- [Phase 2] Confirmed RX skbs are sized to `pkt_size` (`pci.c:369`,
+  `usb.c:474`, `rtw89_alloc_skb_for_rx` in `core.h`).
+- [Phase 3] Ran `git blame` and `git describe --contains`: the origin
+  commits are from the v6.10 / v6.12 cycles and are in HEAD. The struct
+  has not changed since ff53fce5c78ba. Found no follow-up commits
+  referencing 39884f761fe6.
+- [Phase 3] Identified the series siblings 533c404af22c5 and
+  cab0aec92072f and confirmed this patch does not depend on them.
+- [Phase 4] `b4 dig -c`, `-a` and `-m`: single v1 submission; the cover
+  letter says "reported by LLM tool"; only reply is the maintainer
+  applying it. lei search found no stable thread.
+- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check -v`
+  succeeded with offset -1. The sibling hardening commits 05900047061ff
+  and 1d8cd3c8de8ca are present in v7.3..HEAD.
+- UNVERIFIED: whether any shipped Realtek firmware actually emits a
+  short AOAC report. I am relying on the vendor's authorship and the
+  unchanged struct for the claim that valid reports are never rejected.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/pcie/drv.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/realtek/rtw89/mac.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-index a3e6c9e09a3be..a117c378b1f1e 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/drv.c
-@@ -1018,6 +1018,7 @@ VISIBLE_IF_IWLWIFI_KUNIT const struct iwl_dev_info iwl_dev_info_table[] = {
- /* GF RF */
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax211_name, RF_TYPE(GF)),
- 	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x0294)),
-+	IWL_DEV_INFO(iwl_rf_ot, iwl_ax231_name, RF_TYPE(GF), SUBDEV(0x4294)),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax411_name, RF_TYPE(GF), CDB),
- 	IWL_DEV_INFO(iwl_rf_gf, iwl_ax210_name, DEVICE(0x2725)),
+diff --git a/drivers/net/wireless/realtek/rtw89/mac.c b/drivers/net/wireless/realtek/rtw89/mac.c
+index 093291e8854dd..ad849e4b4a50f 100644
+--- a/drivers/net/wireless/realtek/rtw89/mac.c
++++ b/drivers/net/wireless/realtek/rtw89/mac.c
+@@ -5897,6 +5897,13 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
+ 		(const struct rtw89_c2h_wow_aoac_report *)skb->data;
+ 	struct rtw89_completion_data data = {};
+ 
++	if (skb->len < sizeof(*c2h)) {
++		rtw89_warn(rtwdev, "wow: aoac rpt skb len %u is too short\n",
++			   skb->len);
++		data.err = true;
++		goto out;
++	}
++
+ 	aoac_rpt->rpt_ver = c2h->rpt_ver;
+ 	aoac_rpt->sec_type = c2h->sec_type;
+ 	aoac_rpt->key_idx = c2h->key_idx;
+@@ -5913,6 +5920,7 @@ rtw89_mac_c2h_wow_aoac_rpt(struct rtw89_dev *rtwdev, struct sk_buff *skb, u32 le
+ 	aoac_rpt->igtk_ipn = le64_to_cpu(c2h->igtk_ipn);
+ 	memcpy(aoac_rpt->igtk, c2h->igtk, sizeof(aoac_rpt->igtk));
+ 
++out:
+ 	rtw89_complete_cond(wait, RTW89_WOW_WAIT_COND_AOAC, &data);
+ }
  
 -- 
 2.53.0
