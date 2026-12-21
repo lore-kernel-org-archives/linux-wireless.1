@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875204;
-	b=aSep9Floz59DVgXfC0DYmNzN8R3tEceaGkD7xaGwQv+zPBV6jRXH/OGkX1Ge0eG4SJQu
-	 kbNtR+sRZ/gFq6lb4fGd43l6tYtNovNYxSeX1hA1MDOV0N7QkLekmEPUp5QConHINd4uU
-	 KPuqEMXdcm5Iq/mtS5P7nEBgcfkg/tfZrCUwxltXauUglwV1mFE0r/fBESCelmnjF5PQa
-	 3H4avXWgEZSA2P8c9goAKSIan8MD+ZStohVtWggcOY1WWP/wVdYqD7++C0yOtBsCWduDv
-	 vhrnoNp800So8J9y2bwAsqrMqOx2sOgWk4CMQnWOnaDYOGtiLoZ+CIArXo81J58PQ0g==
+	t=1797875211;
+	b=gQtJ5KcohFWi4hO8tFGiL0Z88VRO4ycTo6cSEJZpnae1xOO2z2+YxCD4q029AGxMF2dT
+	 3XjXVgjgzzdumjXZ3sPjI4psMiPlJfp9zUdH1UucLz3ih2zXCfeKocMa6LBLI7ohDiVFL
+	 IAjBb/WFMoDiDxe+A/ecACxC/vw856gdvOAxs34BfUVmOJ85TAL2qOmc65yofQWra7a1s
+	 hBfd1QKkrSXO+WdA/3b05GthPsuo4UvnxzRZ1SWnQ9hvt2SOyc9UDeJ9WnwMWA4Nmi/yG
+	 mKY8mDGk4XyJJn9NFH/BS1DTP2kkAuM31clE3CmuD2QqngUVXXdJrBsPkKrX9dxg8NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875211;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Le76EwBj6sPOF0Ov3o1hulY+nlCeIcJ0/YT4rkwCleI=;
-	b=QlyTDXnyiRhXDZxU/cLGRbKVkBbb32aCSU0qVu2cxdrYJtXbmwkEvPYS/pJHaP6g9LE0
-	 lUS7Xs2SwRaxR+a+wfF0+DxWRd+8CPM+JyceNrsVRxCH3Y92EitueSuKIoc8Q3SxyOoff
-	 kIDn6qL/BybBovNR46lrmrlfnYdogkXBwboAbCR1HNaHF8qX4XXQGqWS4wwwmtbnhRrrf
-	 sQfWA0RxtWR3blwtvwy49Xvq66B/7InvYHKnyK6bPa9qfs0IV5VV0sEGfmuZOTZ+iayE4
-	 OiyG9IigfrM6ZSY6/VkeeKKc7JgOYtEEc9TXclDcpsC1N3GRfug/P5iuTrTNwRK3Byw==
+	bh=gj3AcgGw6/ouxE4ISfZQGpiE16ZbF2dFNB+0DD+mPoU=;
+	b=uZ44VTYkW0iEoapohVBy6Ohyj8All5T97f96FvJYs9aL5OG97ixiTFsfjpP3edsNgsqq
+	 MCkuy88UW0D6YjzbE8eKR97888OPFvrKM74N1KsOnF2lR+mqhhEQYod5FlykKQ12gapRo
+	 1p+1ANmdNLEPIncgSMYuJ5vYVqBudpQmFK5cu1UsDUYS9WT6o8yzQYadOSpsZWct0tYeR
+	 UEonVwkMK4tjm8oIX4OuIkosmrJ5deDePhq2eJsh10huowQU6+DT6LdO/I/FSskOrs79W
+	 dFvL/VEPD8RlmBY/QoBoXmmNUs+OJtgwhoeirM8u8Ni5+JxBYwCMMH8HcIWE+BFM0fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3sz3kYj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMxPCUsW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF70B606AB26;
-	Mon, 21 Dec 2026 17:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 523BB606AB2D;
+	Mon, 21 Dec 2026 17:46:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3sz3kYj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFF41F000DA;
-	Mon, 21 Dec 2026 17:46:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMxPCUsW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4991F000DA;
+	Mon, 21 Dec 2026 17:46:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875204;
-	bh=Le76EwBj6sPOF0Ov3o1hulY+nlCeIcJ0/YT4rkwCleI=;
+	s=k20260515; t=1797875211;
+	bh=gj3AcgGw6/ouxE4ISfZQGpiE16ZbF2dFNB+0DD+mPoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c3sz3kYjZC9jtD/Ug9DN8rZXBav0nZQcWRPXziq8F2gmi0W5gLBnpS26Q4Ai7wDFz
-	 WdaE8PwPwEssv4ExxG/KS8Jzbw7w6d5OqtiQJS7XyuW29Dcy3ZAuamJkECNgl83l1X
-	 zQyjMGldGt68UUtuPiINOBxIX0PrqxEQ0k1Bj5LKZMyadvqyvRg8vUoC6JquCvbq0J
-	 aoWcyiBEHwy32bNUOEURsPArlZO+KG9w4UaXT7oxgHW/mthkCDg0rJjyztxsC/2pD4
-	 gufqhBpWFSZbAjw2FqPSnaPmTM3eb13ps3JY5YQpJwxaQPf0whwQSuy1G2cdI7axcd
-	 /1ZlfpKS+nRKA==
+	b=OMxPCUsWjeyZLSx06rPeUmOuagMIL6gY1KAE0DLSPqtqPR1ANYBW+DChKk7yPNQ0X
+	 cx2QF4lqh6tjX0Y/KS3zveUM8XfkIS615oOmC+1BhuCmjfayfXxV0Y5jDcJMXClaAV
+	 zymhBd/KcxmSpZPKgyn/PmKctIgoT4KiKwmoQxN7HX44cx7P3B9Q9/5PENsb1HZd2r
+	 ZEHR0uuF6T8zyfq27rlWW05YXTjagWH36JewVEQ54YbaH8yIsqvlpYD9TBkKVvfMen
+	 2el30icNHkSxyXBdnrO4LL5hIbYGKbNcgp4qpVAmpzBpKSY6c4hjaVhuCRw5Eq5IRz
+	 gOYGDDl87NF9w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Dian-Syuan Yang <dian_syuan0116@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +53,9 @@ Cc: Dian-Syuan Yang <dian_syuan0116@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: 8922d: update BA cam format to G7
-Date: Mon, 21 Dec 2026 12:06:52 -0500
-Message-ID: <20261221171316.1184659-1097-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] wifi: cfg80211: update channel DFS data under wiphy mutex
+Date: Mon, 21 Dec 2026 12:06:55 -0500
+Message-ID: <20261221171316.1184659-1100-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,477 +74,514 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Dian-Syuan Yang <dian_syuan0116@realtek.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 31f222ebee23f0aa8f9a89edb07f1f6201de4b45 ]
+[ Upstream commit 18b54e7928b47945f78a96f8d1cc134869f27445 ]
 
-Initially, Wi-Fi 7 chips utilized the V1 format, but the 8922DE
-is expected to use the G7 format. This format differs from V1 into
-that STD_ENTRY_EN, BAND_SEL, and MLD_EN are moved into W0, and MACID
-is widened to 10-bit and relocated to W1.
+We check the DFS data for a channel under wiphy mutex, but
+the code sometimes writes it under RTNL only. Fix that to
+avoid data races and to prepare things for later removal
+of the RTNL here.
 
-Signed-off-by: Dian-Syuan Yang <dian_syuan0116@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260909070004.35353-13-pkshih@realtek.com
+cfg80211_dfs_channels_update_work() must change a bit more
+to do this, since it locks other wiphys and nesting locks
+is, while possible, too difficult: track the changes in an
+array and update everything afterwards.
+
+Link: https://patch.msgid.link/20261006120655.e90b467f7739.I9074ec4427736f66fd5d9d47a53ccd94a1f260bf@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `31f222ebee23` to the checked-out v7.3.6 tree.** This release
-supports RTL8922DE and RTL8922DE‑VS, and both select the V1 encoder when
-programming receive Block Ack sessions. V1 puts the station ID and
-control flags in the wrong words for G7 hardware. The upstream patch
-applies with ordinary Git context, the three affected C files compile,
-and a host test verified the corrected encoding. On-device behavior
-remains unverified.
+**Backport `18b54e7928b4` to the checked-out v7.3.6 tree.** Its DFS
+expiry worker can mark a channel usable after a concurrent radar report
+has renewed that channel’s non-occupancy period. The two paths use
+different locks in this checkout. The candidate makes them use the same
+wiphy mutex and rechecks both the channel state and its timestamp before
+declaring expiry. The diff applies without edits, both patched files
+compile, and eight isolated expiry checks passed. [Local expiry
+worker](/home/sasha/linux-cve/net/wireless/mlme.c:1073) · [mac80211
+radar worker](/home/sasha/linux-cve/net/mac80211/util.c:3720) · [DFS
+state setter](/home/sasha/linux-cve/net/wireless/chan.c:867)
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-- **1.1 Record:** `wifi: rtw89: 8922d` is the subsystem and chip prefix.
-  The verb is “update.” The stated intent is to use the G7 Block Ack CAM
-  command format on RTL8922DE.
-- **1.2 Record:** The complete trailer set is `Signed-off-by: Dian-Syuan
-  Yang <dian_syuan0116@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and the submission `Link:`. There are no
-  reporter, tester, reviewer, acknowledgement, `Fixes:`, or stable
-  trailers. [Original submission](https://patch.msgid.link/2026090907000
-  4.35353-13-pkshih@realtek.com)
-- **1.3 Record:** Realtek identifies a firmware layout mismatch. G7
-  moves `STD_ENTRY_EN`, `BAND_SEL`, and `MLD_EN` to word 0 and places a
-  10-bit `MACID` in word 1. The submission gives no affected kernel
-  version, observed network symptom, crash trace, or reproducer.
-- **1.4 Record:** “Update” describes a correctness fix here. The local
-  PCI driver already supports the hardware and issues this command
-  during normal operation.
+- **1.1 Record:** Subsystem `wifi: cfg80211`. The verb is `update`. The
+  stated intent is to protect channel DFS updates with the per-radio
+  wiphy mutex.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
+  Berg <johannes.berg@intel.com>` and the `Link:` to the original
+  submission. There are no reporter, tester, reviewer, acknowledgment,
+  `Fixes`, or stable trailers. [Original submission](https://patch.msgid
+  .link/20261006120655.e90b467f7739.I9074ec4427736f66fd5d9d47a53ccd94a1f
+  260bf@changeid)
+- **1.3 Record:** The author identifies a lock mismatch between DFS
+  readers and writers. He explains that the expiry worker must release
+  its own wiphy before calling helpers that acquire wiphy locks. The
+  message also identifies future RTNL removal as a motivation. It gives
+  no affected release, crash trace, reproducer, or field incident.
+- **1.4 Record:** This is an explicit race fix with independent value.
+  The conflicting paths already exist in v7.3.6, where regulatory
+  processing still uses RTNL.
 
-### Phase 2 — Diff analysis
+### Phase 2 · Diff analysis
 
-- **2.1 Record:** Five files under `drivers/net/wireless/realtek/rtw89/`
-  change. `core.h` is +1/−0, `fw.c` +80/−0, `fw.h` +21/−0, `mac.c`
-  +2/−1, and `rtw8922d.c` +2/−2. Total scope is **106 insertions and 3
-  deletions** across seven hunks in one driver.
-- **2.2 Record:** The `core.h` hunk adds the G7 enum value. The `fw.c`
-  hunk adds and exports `rtw89_fw_h2c_ba_cam_g7()`. The two `fw.h` hunks
-  define the eight-byte payload and its masks, then declare the
-  function. The `mac.c` hunk admits G7 to the existing BA-user
-  initialization for both bands. The two `rtw8922d.c` hunks select the
-  G7 encoder and the matching version.
-- **2.3 Record:** This fixes firmware-command encoding. For example,
-  with station ID 0 and band 0, the old encoder puts the standard-entry
-  flag at word 1 bit 8. Under G7 that encodes station ID 1 and leaves
-  the actual standard-entry flag clear. The new encoder produces station
-  ID 0 and sets word 0 bit 8. The local station ID is `u8`, so the field
-  **location alone** matters for IDs the driver can already supply. The
-  patch defines the G7 `MLD_EN` position and leaves it clear.
-- **2.4 Record:** The new encoder preserves the command ID, payload
-  length, bitmap-size thresholds, entry-index offset, entry acquisition
-  and release, and transmission error handling. Only the 8922D chip
-  operations select it. The principal residual risk is hardware or
-  firmware behavior that a host test cannot exercise.
+- **2.1 Record:** `net/wireless/mlme.c` changes by +74/−16 and
+  `net/wireless/reg.c` by +5/−1. Total +79/−17 across two files in one
+  subsystem. Four existing functions change and one private helper is
+  added.
+- **2.2 Record:** The expiry worker previously checked the deadline,
+  wrote the state, notified userspace, and propagated the result under
+  RTNL. It now counts channels, allocates a snapshot array, and scans
+  under RTNL and the local wiphy mutex. Allocation failure queues a
+  retry after `HZ`. The scan records expired channels and their state,
+  entry timestamp, and event. After dropping the wiphy mutex, it checks
+  operating-channel use for expired pre-CAC entries. The new helper
+  reacquires the local mutex, rejects a changed state or timestamp,
+  marks a matching entry usable, and notifies with `GFP_KERNEL`.
+  Propagation follows after that mutex is released. The worker frees the
+  array and retains the deadline-based rescheduling for pending
+  channels.
+- **2.3 Record:** The regulatory hunks protect two destination writes.
+  `wiphy_all_share_dfs_chan_state()` locks the receiving wiphy during
+  copying. `regulatory_propagate_dfs_state()` locks each eligible peer
+  before updating it and handling CAC. Its callee,
+  `cfg80211_check_and_end_cac()`, replaces its own acquisition with a
+  lock assertion. [Sharing path](/home/sasha/linux-
+  cve/net/wireless/reg.c:3045) · [Propagation path](/home/sasha/linux-
+  cve/net/wireless/reg.c:4290)
+- **2.4 Record:** Comparing the timestamp matters because a second radar
+  report can renew the restriction while leaving the state
+  `UNAVAILABLE`. Checking only the enum would miss that renewal. The
+  lock placement also accommodates `cfg80211_any_wiphy_oper_chan()`,
+  which can lock the originating radio during its walk. The added
+  allocation, retry, and change in when operating channels are checked
+  are the main regression risks. [Operating-channel
+  walk](/home/sasha/linux-cve/net/wireless/chan.c:1242)
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-- **3.1 Record:** Blame attributes both 8922D V1 assignments to
-  `0737a803bae4` (“add chip_info and chip_ops struct”). The assignments
-  first appeared in the v7.1 development cycle. `86c3125c75d7` made the
-  PCI driver selectable in the v7.3 development cycle. Both commits are
-  ancestors of local `HEAD`.
-- **3.2 Record:** The candidate has no `Fixes:` target. I inspected the
-  blame-identified introduction and the subsequent PCI ID and build-
-  enablement commits instead.
-- **3.3 Record:** Driver history shows this submission alongside scan,
-  power-save, and beamforming changes. A later commit, `3b68565ba767`,
-  addresses a separate, reported multi-link BA entry leak and list
-  corruption by changing entry ownership and setting `MLD_EN`. Its crash
-  report does not establish the severity of this format mismatch.
-- **3.4 Record:** Dian-Syuan Yang is a recurring rtw89 contributor. The
-  scoped author history includes `304720870f4c` on Wi-Fi 7 RX filtering
-  and `c99498b4cbd7` on firmware command failure handling. Local
-  `MAINTAINERS` names Ping-Ke Shih, the candidate’s committer and second
-  signatory, as the rtw89 maintainer.
-- **3.5 Record:** The V1 encoder, chip-operation dispatch, entry-
-  management helpers, and BA-user initialization all exist locally. The
-  candidate builds against their local signatures. No sibling or later
-  commit is required for this encoding change.
+- **3.1 Record:** Blame attributes the expiry state write to
+  `04f39047af2a` in v3.9, and cross-radio DFS sharing and propagation to
+  `8976672736d6` in v4.12. Those dates establish the age of the writers.
+  The reader-side lock mismatch is independently traceable to
+  `a05829a7222e` in v5.12, where nl80211 radar detection checked DFS
+  usability under the wiphy mutex after releasing RTNL. All three
+  commits are ancestors of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. The introducing history
+  above comes from line blame, inspection of the historical command
+  handler, and release-tag ancestry.
+- **3.3 Record:** Local commit `2c5dee15239f` added the lock inside
+  `cfg80211_check_and_end_cac()`. It protects that check, but the peer
+  DFS write still precedes it. Upstream, this candidate sits between
+  neighboring regulatory-locking work and the later RTNL removal in
+  `8ccf97e5f67b`.
+- **3.4 Record:** `MAINTAINERS` names Johannes Berg as the
+  cfg80211/nl80211 maintainer. His path-limited history includes
+  regulatory enforcement locking and the neighboring wiphy-mutex
+  changes. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:113)
+- **3.5 Record:** I found no missing prerequisite for the candidate’s
+  locking change. The local tree already has the wiphy guard, the peer-
+  locking operating-channel walk, the DFS setters, and the delayed work.
+  Applying and compiling the two files confirmed source compatibility.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 · Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1, patch
-  12/15**, posted September 9, 2026. `b4 dig -a` returned only v1. The
-  17-message thread contains the cover letter, 15 patches, and the
-  maintainer’s series application reply. Patch 12 received no direct
-  reply, objection, or stable nomination in that thread. [Patch and
-  thread](https://lore.kernel.org/linux-
-  wireless/20260909070004.35353-13-pkshih@realtek.com/)
-- **4.2 Record:** `b4 dig -w` lists Ping-Ke Shih, `linux-
-  wireless@vger.kernel.org`, and the Realtek recipients
-  `dian_syuan0116`, `echuang`, `phhuang`, and `kevin_yang` at
-  `realtek.com`. The thread establishes maintainer involvement. It
-  contains no independent review or hardware-test result for patch 12.
-- **4.3 Record:** The commit link leads to the patch submission. The
-  searches found no separate user report attributable to this format
-  mismatch. The number of affected users and their observed symptoms are
-  unknown.
-- **4.4 Record:** The cover letter groups this patch with firmware-
-  format and hardware-setting updates. Adjacent patches change scan-
-  channel encoding and RTL8851B calibration timing. The candidate passed
-  the local apply and compile checks independently. [Series cover
+- **4.1 Record:** `b4 dig` matched the upstream commit by patch ID to v3
+  patch 8/19. The DFS patch was 7/18 in v1 and v2. All three revisions
+  have the same patch ID. The v3 cover letter says the series passed the
+  author’s internal CI. The retrieved threads contain no objection,
+  independent test report, or stable nomination for this patch itself.
+  [v1](https://lore.kernel.org/linux-wireless/20261004210122.dc7a8dfbc5f
+  9.I9074ec4427736f66fd5d9d47a53ccd94a1f260bf@changeid/) ·
+  [v2](https://lore.kernel.org/linux-wireless/20261005120526.60281c5298f
+  d.I9074ec4427736f66fd5d9d47a53ccd94a1f260bf@changeid/) · [v3 cover
   letter](https://lore.kernel.org/linux-
-  wireless/20260909070004.35353-1-pkshih@realtek.com/)
-- **4.5 Record:** The scoped stable-archive search returned no match. I
-  found no stable-specific technical objection or nomination. That
-  search result carries no weight in the verdict.
+  wireless/20261006100655.2687533-21-johannes@sipsolutions.net/)
+- **4.2 Record:** `b4 dig -w` identified `linux-
+  wireless@vger.kernel.org` and Johannes Berg’s `sipsolutions.net` and
+  Intel addresses. The maintainer authored the change. The recipient
+  list establishes no independent review.
+- **4.3 Record:** The commit link resolves to the patch submission. I
+  found no separate bug report, affected-user count, or sanitizer report
+  for this race. The cover letter mentions syzbot RTNL hangs as
+  motivation for the wider series.
+- **4.4 Record:** The earlier regulatory-channel patch `e44b2bf77d7c`
+  covers other writers. A later documentation patch, `d35dec0124b7`,
+  discusses driver radar/CAC callbacks that still lack locking. Brian
+  Norris identified a `mwifiex` callback in that discussion. That limits
+  the coverage one can claim for this candidate. The mac80211 path
+  verified below already holds the mutex. [Related
+  discussion](https://lore.kernel.org/linux-
+  wireless/asPiiI6-JpMd3vKr@google.com/)
+- **4.5 Record:** Searches of the stable archive by exact subject and by
+  function plus lock terminology found no matching discussion. A control
+  search returned the local release announcement. No stable-specific
+  endorsement or objection figured in the verdict.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 · Code semantics and reachability
 
-- **5.1 Record:** The candidate adds `rtw89_fw_h2c_ba_cam_g7()` and
-  modifies `rtw89_mac_feat_init()`. Its remaining changes are
-  declarations, masks, and chip-table initializers.
-- **5.2 Record:** On RX aggregation start and stop,
-  `rtw89_ops_ampdu_action()` calls `rtw89_chip_h2c_ba_cam()`, which
-  dispatches through `chip->ops->h2c_ba_cam` for each station link.
-  Separately, `rtw89_core_start()` calls `rtw89_mac_init()`, which calls
-  `rtw89_mac_feat_init()`. [RX callback](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/mac80211.c:1062) · [Per-link
-  dispatch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.h:5790)
-- **5.3 Record:** The encoder acquires or releases a BA entry, allocates
-  an skb, writes two little-endian words, sets the firmware header, and
-  calls `rtw89_h2c_tx()`. When a static entry is unavailable, the
-  existing logic allows hardware-managed dynamic entries. Initialization
-  calls `rtw89_fw_h2c_init_ba_cam_users()` for each band.
-- **5.4 Record:** A peer’s ADDBA request reaches
-  `ieee80211_process_addba_request()`, RX BA session setup,
-  `drv_ampdu_action()`, and the driver callback. DELBA can reach the
-  corresponding stop path. `drv_ampdu_action()` runs in sleepable
-  context under the wiphy lock. This establishes ordinary wireless-
-  protocol reachability. A direct unprivileged local syscall trigger was
-  not verified. [ADDBA handling](/home/sasha/linux-cve/net/mac80211/agg-
-  rx.c:472) · [Driver dispatch](/home/sasha/linux-
-  cve/net/mac80211/driver-ops.c:437)
-- **5.5 Record:** RTL8922A also selects V1 locally. The candidate
-  preserves that selection and the existing encoders used by the 885x
-  chips.
+- **5.1 Record:** The five functions are
+  `cfg80211_dfs_channels_update_work()`, the new
+  `cfg80211_dfs_chan_expire()`, `wiphy_all_share_dfs_chan_state()`,
+  `regulatory_propagate_dfs_state()`, and
+  `cfg80211_check_and_end_cac()`.
+- **5.2 Record:** The expiry function is a delayed-work callback and is
+  the sole caller of the new helper. Regulatory registration and strict
+  regulatory-hint processing call the sharing function. The expiry
+  worker and the radar-detected and CAC-completed propagation workers
+  call the propagation function. Propagation is the sole caller of the
+  CAC-ending helper. [Work registration](/home/sasha/linux-
+  cve/net/wireless/core.c:693) · [Propagation
+  workers](/home/sasha/linux-cve/net/wireless/core.c:544) · [Regulatory
+  registration](/home/sasha/linux-cve/net/wireless/reg.c:4128)
+- **5.3 Record:** `cfg80211_set_dfs_state()` writes the state and
+  `dfs_state_entered` for each applicable radar subchannel.
+  `cfg80211_chandef_dfs_usable()` reads that state when deciding CAC
+  eligibility. `nl80211_radar_notify()` multicasts the resulting event
+  to userspace. [Setter](/home/sasha/linux-cve/net/wireless/chan.c:867)
+  · [Eligibility check](/home/sasha/linux-cve/net/wireless/chan.c:1058)
+  · [Notification](/home/sasha/linux-cve/net/wireless/nl80211.c:22820)
+- **5.4 Record:** `ieee80211_radar_detected()` queues wiphy work on
+  `system_dfl_wq`. That worker holds the wiphy mutex and calls
+  `cfg80211_radar_event()`, which records `UNAVAILABLE` and a fresh
+  timestamp. The expiry worker runs on the separate cfg80211 workqueue
+  under RTNL. Those paths can overlap on the same channel. Userspace
+  also reaches a wiphy-locked reader through `NL80211_CMD_RADAR_DETECT`;
+  its handler flushes pending expiry work **before** acquiring the mutex
+  and checking usability. [Radar event](/home/sasha/linux-
+  cve/net/mac80211/util.c:3764) · [Wiphy work
+  dispatch](/home/sasha/linux-cve/net/wireless/core.c:576) · [Userspace
+  handler](/home/sasha/linux-cve/net/wireless/nl80211.c:12070)
+- **5.5 Record:** The background-CAC completion worker is a sibling path
+  that already takes the wiphy mutex before updating DFS state. One
+  residual limitation is visible in the candidate itself: the sharing
+  hunk locks the destination, while `reg_copy_dfs_chan_state()` also
+  reads the source radio’s state and timestamp. [Background
+  CAC](/home/sasha/linux-cve/net/wireless/mlme.c:1269) · [State
+  copy](/home/sasha/linux-cve/net/wireless/reg.c:3001)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 · Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
-  `1a0388846138`. The local 8922D operations select
-  `rtw89_fw_h2c_ba_cam_v1`, and its chip information selects
-  `RTW89_BACAM_V1`. PCI IDs `10ec:895d`, `10ec:892d`, and `10ec:882d`
-  reach that chip information. [Chip operations](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3668) · [PCI
-  table](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922de.c:94)
-- **6.2 Record:** `git apply --check --verbose` accepted all seven
-  upstream hunks with ordinary three-line context. The supplied 20-line-
-  context form fails at one `fw.h` declaration hunk because an unrelated
-  surrounding prototype differs. The ordinary upstream diff applies
-  without a source edit. An isolated Kbuild of patched `fw.o`, `mac.o`,
-  and `rtw8922d.o` succeeded.
-- **6.3 Record:** Local BA CAM history and the live callback assignments
-  show no equivalent encoding fix. The candidate is in the inspected
-  upstream mainline ref. Local `HEAD` retains the per-link callback
-  expected by this candidate.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The Makefile agrees. The RTNL-only expiry write and
+  the peer write preceding the CAC helper’s lock are both present.
+  [Kernel version](/home/sasha/linux-cve/Makefile:2) · [Expiry
+  write](/home/sasha/linux-cve/net/wireless/mlme.c:1123) · [Peer
+  write](/home/sasha/linux-cve/net/wireless/reg.c:4313)
+- **6.2 Record:** `git apply --check --verbose` succeeded. Local
+  `mlme.c` is byte-identical to the candidate’s parent. The `reg.c`
+  hunks applied at offsets of 12 or 17 lines with zero fuzz. Both
+  patched translation units compiled against this checkout’s configured
+  v7.3.6 headers.
+- **6.3 Record:** Path-limited history and direct inspection found no
+  equivalent local fix. The earlier CAC-helper lock leaves the peer
+  write outside its scope, and the expiry worker still commits its
+  decision without holding the wiphy mutex.
 
-### Phase 7 — Subsystem context
+### Phase 7 · Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** by affected population. The change
-  concerns firmware programming for specific Realtek PCI Wi-Fi adapters.
-  [Local Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
-- **7.2 Record:** The local 20-commit driver history shows active
-  maintenance, including firmware parsing, RX aggregation, Bluetooth
-  coexistence, and RTL8922DE enablement. The release ancestry
-  establishes when this particular path became usable.
+- **7.1 Record:** **IMPORTANT** — cfg80211 wireless regulatory and
+  channel management. Both files build into cfg80211. The affected
+  operations concern DFS-capable radios and radar-regulated channels.
+  [Kconfig](/home/sasha/linux-cve/net/wireless/Kconfig:17) · [Build
+  rules](/home/sasha/linux-cve/net/wireless/Makefile:9)
+- **7.2 Record:** The last 20 local `net/wireless` commits show active
+  maintenance, including regulatory enforcement, regdb synchronization,
+  and nl80211 fixes. The blame results establish that the relevant DFS
+  machinery predates that recent activity.
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-- **8.1 Record:** The affected population is users of RTL8922DE or
-  RTL8922DE‑VS with `CONFIG_RTW89_8922DE` enabled. Both variants share
-  the affected chip operations.
-- **8.2 Record:** The trigger is RX Block Ack session setup or teardown
-  when the driver programs a static entry. The encoding error is
-  deterministic for field combinations that differ between the layouts.
-  Its frequency in deployed networks is unknown.
-- **8.3 Record:** **MEDIUM**, as a hardware correctness issue. The
-  verified failure is a command that can identify the wrong station or
-  encode the wrong controls. Packet loss, throughput degradation,
-  disconnects, crashes, and security impact were not established for
-  this candidate.
-- **8.4 Record:** The benefit outweighs the regression risk. The fix
-  corrects a command on an ordinary receive path of supported hardware.
-  Chip-specific dispatch, successful compilation, and byte-level tests
-  limit the risk. No matching adapter was available for an end-to-end
-  test.
+- **8.1 Record:** A single radio can encounter the local expiry race.
+  The propagation path additionally requires another radio in the same
+  DFS domain that supports the frequency. [Peer eligibility
+  checks](/home/sasha/linux-cve/net/wireless/reg.c:4302)
+- **8.2 Record:** The trigger is timing-dependent. A stale expiry
+  decision must overlap a DFS update, or a reader must overlap an
+  unprotected write. The hardware event path does not require a
+  userspace request. The radar-detection command requires
+  `CAP_NET_ADMIN` in the relevant network namespace. Field frequency and
+  an unprivileged trigger were not verified. [Command
+  permissions](/home/sasha/linux-cve/net/wireless/nl80211.c:20426) ·
+  [Generic Netlink permission check](/home/sasha/linux-
+  cve/net/netlink/genetlink.c:1186)
+- **8.3 Record:** **HIGH for DFS correctness.** An old expiry decision
+  can overwrite a renewed radar restriction with `USABLE` and emit
+  `NOP_FINISHED`. The configured minimum non-occupancy period is 30
+  minutes. `USABLE` permits beginning CAC; it does not certify that CAC
+  has completed. The verified consequence is an incorrect channel
+  decision and notification. No crash, actual transmission, or field
+  incident was established. [Non-occupancy period](/home/sasha/linux-
+  cve/include/net/cfg80211.h:166) · [DFS state
+  definitions](/home/sasha/linux-cve/include/uapi/linux/nl80211.h:7439)
+- **8.4 Record:** **High benefit for affected users, medium regression
+  risk.** The benefit is preserving a renewed radar restriction. The
+  risk comes from changing worker scheduling and lock scope and
+  allocating one entry per supported channel. The clean build, series
+  CI, and isolated expiry checks support the backport.
 
-### Phase 9 — Stable decision
+### Phase 9 · Stable decision
 
-- **9.1 Record:** The evidence for backporting is the live V1 selection,
-  Realtek’s description of G7, a demonstrated wrong-station encoding,
-  clean application, and successful object and encoding tests. The
-  evidence against is the patch’s size and the lack of hardware
-  validation. The deployed symptom and its frequency remain unresolved.
-- **9.2 Record:** The six requested criteria are assessed below. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+**9.1 Record:** The evidence for backporting is the verified local lock
+mismatch, a concrete incorrect DFS transition, a state-and-timestamp
+recheck that addresses it, and clean application and compilation. The
+evidence against is the patch size, the two-pass worker, and incomplete
+coverage of other writers. Hardware behavior under contention, the
+internal CI’s DFS coverage, and field incidence remain unverified.
 
-| Criterion | Result | Evidence |
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | All three affected objects
-compiled. All 8,192 host-side G7 encoding cases matched the expected
-words. Hardware testing remains open. |
-| 2. Fixes a real bug affecting users | PASS | A supported adapter’s
-normal RX BA path emits V1 fields where the vendor specifies G7. |
-| 3. Important issue | PASS | An incorrect station ID or standard-entry
-flag is a functional hardware-programming error. Assessed severity is
-medium. |
-| 4. Small and contained | FAIL | Behavior is chip-specific, but 106
-insertions alone exceed the local document’s 100-line limit including
-context. |
-| 5. No new user feature or API | PASS | The exported encoder serves the
-existing driver-module callback. No userspace interface changes. |
-| 6. Applies to this tree | PASS | The ordinary upstream diff applies
-and the affected translation units compile without backport edits. |
+| Obviously correct and tested | PASS | Lock ownership and stale-
+snapshot rejection verified in code. Series CI, both object builds, and
+eight isolated expiry checks passed. |
+| Fixes a real user-affecting bug | PASS | Local radar and expiry paths
+can disagree about whether a new non-occupancy period is still in force.
+CAC eligibility and nl80211 notifications consume that decision. |
+| Important issue | PASS | A premature end-of-non-occupancy decision
+affects DFS regulatory correctness. |
+| Small and contained | FAIL on literal size | Functionally confined to
+cfg80211, but 96 changed lines become 157 with standard diff context.
+The local rules specify 100 including context. [Stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| No new feature or API | PASS | The structure and helper are private.
+The patch uses existing DFS states and events. |
+| Applies to this tree | PASS | Zero-fuzz application and successful
+compilation against v7.3.6. |
 
-- **9.3 Record:** This is a hardware-specific firmware-layout correction
-  for devices already supported by the tree. It fits the hardware-
-  workaround rationale. The size exception is explicit in this
-  recommendation.
-- **9.4 Record:** Recommend taking the upstream commit for v7.3.6.
-  Correcting the demonstrated station and control-field mismatch
-  justifies the size exception. The later multi-link bug is independent
-  of this verdict.
+- **9.3 Record:** No device-ID, quirk, device-tree, build, or
+  documentation exception applies.
+- **9.4 Record:** I recommend accepting the size exception on technical
+  merit. The extra code allows expiry to release the radio mutex for the
+  cross-radio check and still reject a stale decision afterward. That
+  addresses a reachable failure in this checkout without importing the
+  wider RTNL-removal series.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the full commit with `git show` and checked the original
-submission. Subject, authorship, three trailers, and the vendor’s layout
-description agree. |
-| 2 | Inspected every hunk, `--numstat`, and both encoder bodies.
-Counted seven hunks and 42 ordinary context lines. `git show --check`
-reported no whitespace errors. |
-| 3 | Blamed the changed areas in all five files. Read the introduction,
-PCI support, enablement, and later multi-link commits. Used `merge-base
---is-ancestor` for release boundaries, path-limited file and author logs
-for history, and `MAINTAINERS` for ownership. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`, read the raw 17-message mbox, and
-searched wireless and stable archives. Direct web opens failed, direct
-archive queries returned HTTP 403, and `lei` could not allocate a
-temporary file. The raw thread and b4’s underlying archive client
-supplied the results reported above. No separate user report was
-verified. |
-| 5 | Semcode was unavailable. Searched the checked-out source and read
-the management-frame handlers, RX start/stop callbacks, per-link
-dispatch, chip tables, BA-entry helpers, encoder bodies, and
-initialization callers. |
-| 6 | Checked `HEAD`, Makefile version, Kconfig, Kbuild rules, PCI
-mapping, local history, and both patch-context widths. The sandbox
-initially failed because `/tmp` had exhausted its inodes. Retried with
-workspace temporary files, built all three patched objects, and
-confirmed the checkout’s tracked driver files remained unchanged. |
-| 7 | Read the driver’s `MAINTAINERS` entry, Kconfig options, and latest
-20 path-limited commits. |
-| 8 | Ran the actual V1 and G7 encoder bodies with stubbed transport
-across 256 station IDs, two bands, start and stop, and eight buffer
-sizes. All **8,192** G7 outputs matched the expected layout. **8,160**
-V1 outputs differed. PCI enumeration found no matching local adapter.
-Hardware behavior, field incidence, and direct local-user triggering
-remain **unverified**. |
-| 9 | Compared the evidence with the checked-out stable rules, including
-the numerical size limit. The decision rests on verified command
-encoding and local applicability. |
+| 1 | Verified the repository root, tag, Makefile version and commit ID.
+Read the full upstream commit and trailers. The matching project
+directory had no memory index. Initial sandbox reads failed from
+temporary inode exhaustion and succeeded on retry. |
+| 2 | Inspected the full diff, `--numstat`, all eight hunks, and the
+standard-context line count. Compared each altered lock scope,
+allocation path, notification, and scheduling decision with local
+source. |
+| 3 | Ran targeted blame, commit inspection, release-boundary ancestry
+checks, local file history, author history, and function-name searches.
+Verified the writer origins, reader lock change, earlier CAC fix, and
+neighboring series commits. |
+| 4 | Ran `b4 dig` by commit, then `-a`, `-w`, and `-m` separately. The
+combined `-a -w` form was rejected. Direct web requests failed, but
+archive retrieval recovered all three revision threads. Compared their
+patch IDs, read the v3 cover and related review replies, and ran stable-
+list searches with a positive control. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct reads
+to trace callbacks, workqueues, mutex ownership, setters, readers, peer
+selection, and notifications. Checked the registration caller releases
+its wiphy lock before regulatory registration. |
+| 6 | Compared local source with the candidate parent, checked ancestry
+and file history, and ran a verbose applicability check. Applied to
+temporary copies with zero fuzz and compiled both objects. Verified the
+tracked target files still matched `HEAD`. |
+| 7 | Checked `MAINTAINERS`, cfg80211 Kconfig and Makefile entries, and
+the latest 20 subsystem commits. |
+| 8 | Checked the DFS timeout constants, UAPI state meanings, command
+permission flags, and Netlink capability enforcement. Exercised the
+candidate’s actual expiry worker and helper in an isolated harness with
+mocked kernel services. All eight cases passed: NOP expiry, pre-CAC
+expiry, operating-channel skip, pre-CAC-permitted skip, future deadline,
+allocation retry, changed state, and changed timestamp. |
+| 9 | Compared the findings with the checked-out stable rules, including
+the context-inclusive size limit. No hardware, KCSAN, or lockdep run was
+performed. |
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/core.h     |  1 +
- drivers/net/wireless/realtek/rtw89/fw.c       | 80 +++++++++++++++++++
- drivers/net/wireless/realtek/rtw89/fw.h       | 21 +++++
- drivers/net/wireless/realtek/rtw89/mac.c      |  3 +-
- drivers/net/wireless/realtek/rtw89/rtw8922d.c |  4 +-
- 5 files changed, 106 insertions(+), 3 deletions(-)
+ net/wireless/mlme.c | 90 +++++++++++++++++++++++++++++++++++++--------
+ net/wireless/reg.c  |  6 ++-
+ 2 files changed, 79 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
-index 2b21d969ece7b..0670639caaa24 100644
---- a/drivers/net/wireless/realtek/rtw89/core.h
-+++ b/drivers/net/wireless/realtek/rtw89/core.h
-@@ -212,6 +212,7 @@ enum rtw89_cv {
- enum rtw89_bacam_ver {
- 	RTW89_BACAM_V0,
- 	RTW89_BACAM_V1,
-+	RTW89_BACAM_G7,
- 
- 	RTW89_BACAM_V0_EXT = 99,
- };
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
-index 57b5e741e4797..2a312bd35ffcb 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.c
-+++ b/drivers/net/wireless/realtek/rtw89/fw.c
-@@ -2817,6 +2817,86 @@ int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev,
+diff --git a/net/wireless/mlme.c b/net/wireless/mlme.c
+index a0d1cde26f0c9..131039b675fee 100644
+--- a/net/wireless/mlme.c
++++ b/net/wireless/mlme.c
+@@ -1070,18 +1070,49 @@ void cfg80211_sched_dfs_chan_update(struct cfg80211_registered_device *rdev)
+ 	queue_delayed_work(cfg80211_wq, &rdev->dfs_update_channels_wk, 0);
  }
- EXPORT_SYMBOL(rtw89_fw_h2c_ba_cam_v1);
  
-+int rtw89_fw_h2c_ba_cam_g7(struct rtw89_dev *rtwdev,
-+			   struct rtw89_vif_link *rtwvif_link,
-+			   struct rtw89_sta_link *rtwsta_link,
-+			   bool valid, struct ieee80211_ampdu_params *params)
++struct cfg80211_dfs_chan_expiry {
++	struct ieee80211_channel *chan;
++	unsigned long entered;
++	enum nl80211_dfs_state state;
++	enum nl80211_radar_event event;
++};
++
++static bool cfg80211_dfs_chan_expire(struct cfg80211_registered_device *rdev,
++				     struct cfg80211_dfs_chan_expiry *exp,
++				     struct cfg80211_chan_def *chandef)
 +{
-+	const struct rtw89_chip_info *chip = rtwdev->chip;
-+	struct rtw89_h2c_ba_cam_g7 *h2c;
-+	u16 macid = rtwsta_link->mac_id;
-+	u32 len = sizeof(*h2c);
-+	struct sk_buff *skb;
-+	u8 entry_idx;
-+	u8 bmap_size;
-+	int ret;
++	struct ieee80211_channel *c = exp->chan;
 +
-+	ret = valid ?
-+	      rtw89_core_acquire_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+					      &entry_idx) :
-+	      rtw89_core_release_sta_ba_entry(rtwdev, rtwsta_link, params->tid,
-+					      &entry_idx);
-+	if (ret) {
-+		/*
-+		 * it still works even if we don't have static BA CAM, because
-+		 * hardware can create dynamic BA CAM automatically.
-+		 */
-+		rtw89_debug(rtwdev, RTW89_DBG_TXRX,
-+			    "failed to %s entry tid=%d for h2c ba cam\n",
-+			    valid ? "alloc" : "free", params->tid);
-+		return 0;
-+	}
++	guard(wiphy)(&rdev->wiphy);
 +
-+	skb = rtw89_fw_h2c_alloc_skb_with_hdr(rtwdev, len);
-+	if (!skb) {
-+		rtw89_err(rtwdev, "failed to alloc skb for h2c ba cam\n");
-+		return -ENOMEM;
-+	}
-+	skb_put(skb, len);
-+	h2c = (struct rtw89_h2c_ba_cam_g7 *)skb->data;
++	/* the state may have changed while the wiphy wasn't locked */
++	if (c->dfs_state != exp->state || c->dfs_state_entered != exp->entered)
++		return false;
 +
-+	if (params->buf_size > 512)
-+		bmap_size = 10;
-+	else if (params->buf_size > 256)
-+		bmap_size = 8;
-+	else if (params->buf_size > 64)
-+		bmap_size = 4;
-+	else
-+		bmap_size = 0;
++	c->dfs_state = NL80211_DFS_USABLE;
++	c->dfs_state_entered = jiffies;
 +
-+	h2c->w0 = le32_encode_bits(valid, RTW89_H2C_BA_CAM_G7_W0_VALID) |
-+		  le32_encode_bits(1, RTW89_H2C_BA_CAM_G7_W0_INIT_REQ) |
-+		  le32_encode_bits(params->tid, RTW89_H2C_BA_CAM_G7_W0_TID_MASK) |
-+		  le32_encode_bits(1, RTW89_H2C_BA_CAM_G7_W0_STD_ENTRY_EN) |
-+		  le32_encode_bits(!!rtwvif_link->mac_idx,
-+				   RTW89_H2C_BA_CAM_G7_W0_BAND_SEL) |
-+		  le32_encode_bits(bmap_size, RTW89_H2C_BA_CAM_G7_W0_BMAP_SIZE_MASK) |
-+		  le32_encode_bits(params->ssn, RTW89_H2C_BA_CAM_G7_W0_SSN_MASK);
++	cfg80211_chandef_create(chandef, c, NL80211_CHAN_NO_HT);
 +
-+	entry_idx += chip->bacam_dynamic_num; /* std entry right after dynamic ones */
-+	h2c->w1 = le32_encode_bits(macid, RTW89_H2C_BA_CAM_G7_W1_MACID_MASK) |
-+		  le32_encode_bits(entry_idx, RTW89_H2C_BA_CAM_G7_W1_ENTRY_IDX_MASK);
++	nl80211_radar_notify(rdev, chandef, exp->event, NULL, GFP_KERNEL);
 +
-+	rtw89_h2c_pkt_set_hdr(rtwdev, skb, FWCMD_TYPE_H2C,
-+			      H2C_CAT_MAC,
-+			      H2C_CL_BA_CAM,
-+			      H2C_FUNC_MAC_BA_CAM_V1, 0, 1,
-+			      len);
-+
-+	ret = rtw89_h2c_tx(rtwdev, skb, false);
-+	if (ret) {
-+		rtw89_err(rtwdev, "failed to send h2c\n");
-+		goto fail;
-+	}
-+
-+	return 0;
-+fail:
-+	dev_kfree_skb_any(skb);
-+
-+	return ret;
++	return true;
 +}
-+EXPORT_SYMBOL(rtw89_fw_h2c_ba_cam_g7);
 +
- int rtw89_fw_h2c_init_ba_cam_users(struct rtw89_dev *rtwdev, u8 users,
- 				   u8 offset, u8 mac_idx)
+ void cfg80211_dfs_channels_update_work(struct work_struct *work)
  {
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.h b/drivers/net/wireless/realtek/rtw89/fw.h
-index 4426716428762..db201b4273e63 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.h
-+++ b/drivers/net/wireless/realtek/rtw89/fw.h
-@@ -1956,6 +1956,23 @@ struct rtw89_h2c_ba_cam_v1 {
- #define RTW89_H2C_BA_CAM_V1_W1_MLD_EN BIT(10)
- #define RTW89_H2C_BA_CAM_V1_W1_ENTRY_IDX_MASK GENMASK(31, 24)
+ 	struct delayed_work *delayed_work = to_delayed_work(work);
++	struct cfg80211_dfs_chan_expiry *expired;
+ 	struct cfg80211_registered_device *rdev;
+ 	struct cfg80211_chan_def chandef;
+ 	struct ieee80211_supported_band *sband;
+ 	struct ieee80211_channel *c;
+ 	struct wiphy *wiphy;
+-	bool check_again = false;
++	bool check_again = false, pre_cac_allowed;
+ 	unsigned long timeout, next_time = 0;
+ 	unsigned long time_dfs_update;
+ 	enum nl80211_radar_event radar_event;
++	unsigned int n_chans = 0, n_expired = 0;
+ 	int bandid, i;
  
-+struct rtw89_h2c_ba_cam_g7 {
-+	__le32 w0;
-+	__le32 w1;
-+} __packed;
+ 	rdev = container_of(delayed_work, struct cfg80211_registered_device,
+@@ -1089,6 +1120,25 @@ void cfg80211_dfs_channels_update_work(struct work_struct *work)
+ 	wiphy = &rdev->wiphy;
+ 
+ 	rtnl_lock();
++	wiphy_lock(wiphy);
++	for (bandid = 0; bandid < NUM_NL80211_BANDS; bandid++) {
++		if (wiphy->bands[bandid])
++			n_chans += wiphy->bands[bandid]->n_channels;
++	}
 +
-+#define RTW89_H2C_BA_CAM_G7_W0_VALID BIT(0)
-+#define RTW89_H2C_BA_CAM_G7_W0_INIT_REQ	BIT(1)
-+#define RTW89_H2C_BA_CAM_G7_W0_TID_MASK	GENMASK(7, 4)
-+#define RTW89_H2C_BA_CAM_G7_W0_STD_ENTRY_EN BIT(8)
-+#define RTW89_H2C_BA_CAM_G7_W0_BAND_SEL	BIT(9)
-+#define RTW89_H2C_BA_CAM_G7_W0_MLD_EN BIT(10)
-+#define RTW89_H2C_BA_CAM_G7_W0_BMAP_SIZE_MASK GENMASK(19, 16)
-+#define RTW89_H2C_BA_CAM_G7_W0_SSN_MASK	GENMASK(31, 20)
-+#define RTW89_H2C_BA_CAM_G7_W1_UID_VALUE_MASK GENMASK(7, 0)
-+#define RTW89_H2C_BA_CAM_G7_W1_MACID_MASK GENMASK(17, 8)
-+#define RTW89_H2C_BA_CAM_G7_W1_ENTRY_IDX_MASK GENMASK(31, 24)
++	expired = kvcalloc(n_chans, sizeof(*expired), GFP_KERNEL);
++	if (!expired) {
++		/* hmm - retry later */
++		queue_delayed_work(cfg80211_wq,
++				   &rdev->dfs_update_channels_wk,
++				   HZ);
++		wiphy_unlock(wiphy);
++		rtnl_unlock();
++		return;
++	}
 +
- struct rtw89_h2c_ba_cam_init {
- 	__le32 w0;
- } __packed;
-@@ -5557,6 +5574,10 @@ int rtw89_fw_h2c_ba_cam_v1(struct rtw89_dev *rtwdev,
- 			   struct rtw89_vif_link *rtwvif_link,
- 			   struct rtw89_sta_link *rtwsta_link,
- 			   bool valid, struct ieee80211_ampdu_params *params);
-+int rtw89_fw_h2c_ba_cam_g7(struct rtw89_dev *rtwdev,
-+			   struct rtw89_vif_link *rtwvif_link,
-+			   struct rtw89_sta_link *rtwsta_link,
-+			   bool valid, struct ieee80211_ampdu_params *params);
- void rtw89_fw_h2c_init_dynamic_ba_cam_v0_ext(struct rtw89_dev *rtwdev);
- int rtw89_fw_h2c_init_ba_cam_users(struct rtw89_dev *rtwdev, u8 users,
- 				   u8 offset, u8 mac_idx);
-diff --git a/drivers/net/wireless/realtek/rtw89/mac.c b/drivers/net/wireless/realtek/rtw89/mac.c
-index df396fbfca268..093291e8854dd 100644
---- a/drivers/net/wireless/realtek/rtw89/mac.c
-+++ b/drivers/net/wireless/realtek/rtw89/mac.c
-@@ -4087,7 +4087,8 @@ static int rtw89_mac_feat_init(struct rtw89_dev *rtwdev)
- 	const struct rtw89_chip_info *chip = rtwdev->chip;
- 	u8 users, offset;
++	pre_cac_allowed = regulatory_pre_cac_allowed(wiphy);
++
+ 	for (bandid = 0; bandid < NUM_NL80211_BANDS; bandid++) {
+ 		sband = wiphy->bands[bandid];
+ 		if (!sband)
+@@ -1108,8 +1158,7 @@ void cfg80211_dfs_channels_update_work(struct work_struct *work)
+ 				time_dfs_update = IEEE80211_DFS_MIN_NOP_TIME_MS;
+ 				radar_event = NL80211_RADAR_NOP_FINISHED;
+ 			} else {
+-				if (regulatory_pre_cac_allowed(wiphy) ||
+-				    cfg80211_any_wiphy_oper_chan(wiphy, c))
++				if (pre_cac_allowed)
+ 					continue;
  
--	if (chip->bacam_ver != RTW89_BACAM_V1)
-+	if (!(chip->bacam_ver == RTW89_BACAM_V1 ||
-+	      chip->bacam_ver == RTW89_BACAM_G7))
- 		return 0;
+ 				time_dfs_update = REG_PRE_CAC_EXPIRY_GRACE_MS;
+@@ -1120,19 +1169,11 @@ void cfg80211_dfs_channels_update_work(struct work_struct *work)
+ 				  msecs_to_jiffies(time_dfs_update);
  
- 	offset = 0;
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-index 3df323c6ba68b..8fbea0d2ceb6a 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-@@ -3726,7 +3726,7 @@ static const struct rtw89_chip_ops rtw8922d_chip_ops = {
- 	.h2c_punctured_cmac_tbl	= rtw89_fw_h2c_punctured_cmac_tbl_be,
- 	.h2c_default_dmac_tbl	= rtw89_fw_h2c_default_dmac_tbl_v3,
- 	.h2c_update_beacon	= rtw89_fw_h2c_update_beacon_be,
--	.h2c_ba_cam		= rtw89_fw_h2c_ba_cam_v1,
-+	.h2c_ba_cam		= rtw89_fw_h2c_ba_cam_g7,
- 	.h2c_wow_cam_update	= rtw89_fw_h2c_wow_cam_update_v1,
+ 			if (time_after_eq(jiffies, timeout)) {
+-				c->dfs_state = NL80211_DFS_USABLE;
+-				c->dfs_state_entered = jiffies;
+-
+-				cfg80211_chandef_create(&chandef, c,
+-							NL80211_CHAN_NO_HT);
+-
+-				nl80211_radar_notify(rdev, &chandef,
+-						     radar_event, NULL,
+-						     GFP_ATOMIC);
+-
+-				regulatory_propagate_dfs_state(wiphy, &chandef,
+-							       c->dfs_state,
+-							       radar_event);
++				expired[n_expired].chan = c;
++				expired[n_expired].state = c->dfs_state;
++				expired[n_expired].entered = c->dfs_state_entered;
++				expired[n_expired].event = radar_event;
++				n_expired++;
+ 				continue;
+ 			}
  
- 	.btc_set_rfe		= rtw8922d_btc_set_rfe,
-@@ -3821,7 +3821,7 @@ const struct rtw89_chip_info rtw8922d_chip_info = {
- 	.scam_num		= 32,
- 	.bacam_num		= 24,
- 	.bacam_dynamic_num	= 8,
--	.bacam_ver		= RTW89_BACAM_V1,
-+	.bacam_ver		= RTW89_BACAM_G7,
- 	.addrcam_ver		= 1,
- 	.ppdu_max_usr		= 16,
- 	.sec_ctrl_efuse_size	= 4,
+@@ -1143,8 +1184,25 @@ void cfg80211_dfs_channels_update_work(struct work_struct *work)
+ 			check_again = true;
+ 		}
+ 	}
++	wiphy_unlock(wiphy);
++
++	/* these lock the wiphys, so must be done without holding ours */
++	for (i = 0; i < n_expired; i++) {
++		if (expired[i].event == NL80211_RADAR_PRE_CAC_EXPIRED &&
++		    cfg80211_any_wiphy_oper_chan(wiphy, expired[i].chan))
++			continue;
++
++		if (!cfg80211_dfs_chan_expire(rdev, &expired[i], &chandef))
++			continue;
++
++		regulatory_propagate_dfs_state(wiphy, &chandef,
++					       NL80211_DFS_USABLE,
++					       expired[i].event);
++	}
+ 	rtnl_unlock();
+ 
++	kvfree(expired);
++
+ 	/* reschedule if there are other channels waiting to be cleared again */
+ 	if (check_again)
+ 		queue_delayed_work(cfg80211_wq, &rdev->dfs_update_channels_wk,
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 439d7a5cd5419..ddceb008eb930 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -3063,6 +3063,8 @@ static void wiphy_all_share_dfs_chan_state(struct wiphy *wiphy)
+ 
+ 	ASSERT_RTNL();
+ 
++	guard(wiphy)(wiphy);
++
+ 	for_each_rdev(rdev) {
+ 		if (wiphy == &rdev->wiphy)
+ 			continue;
+@@ -4277,7 +4279,7 @@ static void cfg80211_check_and_end_cac(struct cfg80211_registered_device *rdev)
+ 	struct wireless_dev *wdev;
+ 	unsigned int link_id;
+ 
+-	guard(wiphy)(&rdev->wiphy);
++	lockdep_assert_wiphy(&rdev->wiphy);
+ 
+ 	/* If we finished CAC or received radar, we should end any
+ 	 * CAC running on the same channels.
+@@ -4328,6 +4330,8 @@ void regulatory_propagate_dfs_state(struct wiphy *wiphy,
+ 					   chandef->chan->center_freq))
+ 			continue;
+ 
++		guard(wiphy)(&rdev->wiphy);
++
+ 		cfg80211_set_dfs_state(&rdev->wiphy, chandef, dfs_state);
+ 
+ 		if (event == NL80211_RADAR_DETECTED ||
 -- 
 2.53.0
 
