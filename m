@@ -1,100 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797865733;
-	b=5Ub2VMZTUWbLW93uBoNg3x4rYOeEIExkuSWREMW5HDtwp8vMLdPNbEjBtw4QLjWuA7hj
-	 BmvYGokef2pnmUJx2/u/Iw/FnFIyYrgaCpQIqb9CUPv/dymQWwc/zwy31/IPQjHf388RZ
-	 8L0JBr/24XNE/3OqzECa8f7PxgJSjiBTPBMS04iQd6LiYxgsAXEjcaVp15QNtFNeC5ni0
-	 MaqKEBkiFVwFxcAGFqz5V6nFxNgUrsAw2CyNHwumh6hOCSACvG4lmCNpyYS/wNJaP+3d/
-	 RCavSLk8I0iDmCtKVVT0KvaUepiEoLpn2Wocfj5iN8z1Jxk/EL2/c2I8gHOWGFkv3CA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797865733;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797869434;
+	b=aN+0Qqq8u9NeDGFoGQSRdGw7X/0X4mNSuXIzYoylF70sXnruBAPaMAeskc42wwTfFm3V
+	 jlxFL1Gi5kuNwwLLr++zLffz1rE4exTvDYhocOZP/7CHIxaTEDy/nJjaK/sTWsX3PADKI
+	 cjhVjPXZxmzD0ol/6EtswI9v5B+QzIDxLWxg0lFMtBBMY/XwsHkx+K7k3nTPpTVeR908L
+	 sGde1rPir5fIXIu8WWas4aaNnsV8GTaJ8bcG0I75p+8QPBD/+N5xYv9UWlSXxns3woxuP
+	 fDm8w7ArIktpv2yFsSf01+8Jn1B7yMq3WkaHmjLMWU2bnoAiBnCKjmg/xd7+hryOlTA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869434;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pWo6e/Gzm2y1yjduvMr2Fdxv3jiqGhiu/hqryCjabQg=;
-	b=qAum7v4Aa6wRqJf8V3K7OI6e194bbfDccYyhPHl9yOZRfeXeyFOFj1VXCFKdPGLMKUFF
-	 fL88rdnucxHbU/FgcgY933pcn/ICLJxmCvUjh8p0FWg0v8nStnZIKLVmncFhlf5A1W18b
-	 qZgwnCnkf1yuLVCJJp4yxpQylmlOqzTA4KylAIuK/vdzV8g32LAcx6PFbc19YtPBUgagV
-	 9U+U2W6aPg3z7aq5C1ko4zTdX9tYcNUH5q7vgblaAUFilBM0myLGNPOcbPqDGRMpWuBqz
-	 nWF20lVO1U38WfKyYg8T9ZrgN1lfPU/mtj2JcetBtRkvyS304N1qofhR3UGjg++NE7w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Q9m1mDLOyf4pfe5zhi5znUTcTzNfx8INNxOiNPgB+IY=;
+	b=el/9ODcgWax+5Wv7Ak6cQc20mrd9AiG+7YSk7ZadbUa1+rJ6Kawm3eIcLlDSSfH+ZE1v
+	 l2MeXiVJjRQm3b8jBkdsXtgDoTnm1wBQRX+IuidwlLuvkBPjjyXHdD3wTpgHfbO5U3UW2
+	 7sMDi3l58OU9usmY+uovX8tYps/hrA9I7n1d1X3uXuTFQId/idIKpTiXEl+WmUF75yRWA
+	 GpXrI1WyuArRjBbzD/UmRmRJXYeTIwFe+uIUK2o9zhrmlI8FUlljX9Acxi+hBvRpwoOv8
+	 SNzqDFzxYvYAt4XFqxyVBtEGga1Qbv+vqsHe0Gnn15aECISqvAKA7D6cmsat0xfXmrQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jIfOSXfB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+2S8hpX;
+	arc=none smtp.remote-ip=209.85.214.173
+Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C47A606A334
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 15:08:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C47A606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A0E606A336
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 16:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A0E606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jIfOSXfB
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6ba12b00c76so4759620a12.0
-        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 07:08:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797865731; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j5bzTJJqcyazIGYp7soXEGrLNPEkPWpjC3yANf64lO1sfqKnp2rND8GPKW0upLNtll
-         zJtPQ/+Ccu9L6Iju859FPvVXKo4LVLJ7RBhjCVyufKXUg9SujqgZqawBvSds2vU7jwYB
-         xetcH0Ud8T7thQx6YZ3dbW7XQ2qpuxCDEjaSwCEcgGUs72ZA3y9bpm8mRoJCgoXHngM6
-         zrfSSWPM1xVeiP5VQaJmjH4VQUMwg38AWsLyX8S967DwZvYFXNwfYr84P50icVb8hg6k
-         v1OauMn4u5gMhuIUaEYMGe9EHglsz7vkKiSme0EGovWWFnGcNCEjAdwfVjoMQulszsQ0
-         L93w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pWo6e/Gzm2y1yjduvMr2Fdxv3jiqGhiu/hqryCjabQg=;
-        fh=SA6OTJj8FF2J2TbFQXDkGTLGbKbOz5k1Ul8kIlf3a64=;
-        b=IQP0Rh6tPrTeJagr0UArMc19Wfgv2hrXRHWos4VlNzlUuGTPH8jQy08kMqyV1ulXsA
-         IH4U6Q1kxVfBOp6WGHxEhAYJ8ugOObyRWdusMY4ySNktY3+Y4Js6eexyMZrE5ScJ1MxE
-         TucxqUlmw2IXP8iHT+TrcY8L8IbJh++sLiTo5ZD/QYPqokENQgGEa12+ZTrVZFTHThBi
-         WpkUr02cQvoddqYH0xajjIWD8kaKaQKJsNsUEZoOHmJA2nRh2mDWBQ2nXD4Gh8M3qZQM
-         zAeLjY1ubqJtCrJA+9PFPqc682V1m6US8l8CupuDvrJWhe/dECSLLaePVBKAHRa9jWvN
-         nQrg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+2S8hpX
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f738ca2b60so5513175ad.2
+        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 08:10:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797865731; x=1798470531; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pWo6e/Gzm2y1yjduvMr2Fdxv3jiqGhiu/hqryCjabQg=;
-        b=jIfOSXfBKni0U2vh7E2AGzMBxvtmY9h+RAq4dRzKmo8h89bJ5B6v37wVxFIJjZ2Lfl
-         tMQGggGtGDZMvs/e9nqgjlfo66y917FYu0vxbJFRiXlyp3GyUMGomfO17V8U9Wusxsqk
-         rs3alG1PsNdfpD0Po53bVuDoODHjrJkR0EPG+LLzi85kexz+yUz4Ak2nFfOr6kCYHYMk
-         STCUpl6Cf0wJAcQ3IxHKRChQ3tC/0TJ511Rb2ypoUkRXY+bEKdFStzd7IvSmvGRQxejC
-         6y4sq1J83YGtnJl5kOZdJsh0pVUVmhTSjs59DvAbqe9rL1EA9ECRoXm/rndjIXgH9hku
-         j57w==
+        d=gmail.com; s=20260707; t=1797869433; x=1798474233; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q9m1mDLOyf4pfe5zhi5znUTcTzNfx8INNxOiNPgB+IY=;
+        b=t+2S8hpX6M/Lzje0hM+Zf4N5AMIUwFT0X5Bgk+71uZHPBVm/XKe4ay7YdXnCnesQRr
+         pLCllhxN8gky6LryKrreXr8kjGUTW845XCVw77EdrCvuyh1tLYr9UT44cTs+o8U6KI3L
+         B+dKsFmonSu9Z2UhcW++gMgGUve12/4j4unuovmQl+3OStxx7q7Dr0PA5L//unpA3R/6
+         6nlHP+ESskrpVkUTX/jPbNOYyb/8tGDov9BXC71gCsiSw2IKYknCXEc01ekVd9Q1cQkF
+         yYAXe8+ITAmAOzmEWOslBoIfF2HAUki9aA1HhaMa+oTlqfX5lrnKZbqA79MDaArKdb2n
+         Zurw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797865731; x=1798470531;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pWo6e/Gzm2y1yjduvMr2Fdxv3jiqGhiu/hqryCjabQg=;
-        b=ZCSl2Uu6BLU0w2gl6pfLTqB/tMGBLvXMxzLrtl+8NUvzakDmKx+BfNhY8ViBwtSCDT
-         TaToqx212r3BDO7oZodqukytUubpZ/a5Zo46uoSYJhHyhg7S6RCf67A5Yfr3vpmkNb9+
-         d0DczpMG7ku6mw5OHE6NZAn1Y/GLvuuu3ZnzAxtUHd7SvkO+H3gRs8PrRpTRdz8JYLRI
-         Dm0wjnzTZXOgTcQwbb8AFK0JwWT58Uwr45x8x96vLqiNYfgQRk37PPhHudBNzVJdExOM
-         z8vhDBWo6mhcohzGD0NCmLivfXAIAcPV+9OJ5JPn0SiwtxvUVJky8CC9KA0OIEi63sHt
-         aV6w==
-X-Forwarded-Encrypted: i=1; AL+hErEqQlKWeZUZWZHT0tiSFvRkUxRIj93ql4VDCEU5649RUucbxX7GPkBMmff3FpjJu08ZC3Axb8U72QPLuM5Xxg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHg/ZdoAhWQtN+BcUnMzakebckRi4z1PaMtUPydrNGxR4De9Qov
-	cYpYL0T4geaKVnIYK+K8Ax/HAnqrAt18bveNPxZD1QwolI01yvS/d5//tMM8p2bgejKsdJzonEy
-	sxPZ5Y/HmKvvYM8H/q0FoxpfSKr9ehb4=
-X-Gm-Gg: AZFdTZfj6F1ikrKMBxC8dqwn9jUOt+g7MxJDt3iC3HTX9sw3Ol45ovJLSFaY6qMLBR6
-	3dAlpUU3H8hF5tEmO5uc+7lCJiE2YFN9ugKMWcBVjvxGpoh46G+QvlDFX4aOfpfPwEVfzZB90QI
-	Fuc80s3vDXosE/fGujHLTaoBb8UBZNfEFjTBz8WCSE66j0t4lrWc5Dq5VTxSU2imDeJwsjq4htq
-	9ZozHpdVxFRczTe8koj62jV5Qe9t6AfK2DtIqTjdMXfLjtNSCuM7Qudd5QcwovNWQBodudcEuWs
-	qmkSRAcjXEIQy/it051DTYmE/c3mbS0Phi5Ozz/cTV77EFOFExz8VRN2iU/7QLSdIQ97m0r/qZ+
-	adUL8fJWZuv/ahxwEVYb0tZm9+GjNDJwQknPuONtPl2attk/33C5Sgyll
-X-Received: by 2002:a17:907:9688:b0:c33:ca5e:8ddb with SMTP id
- a640c23a62f3a-c599c6deca8mr437107466b.28.1797865731242; Mon, 21 Dec 2026
- 07:08:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797869433; x=1798474233;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q9m1mDLOyf4pfe5zhi5znUTcTzNfx8INNxOiNPgB+IY=;
+        b=c9tAAfF6N0jkRn0S/yelRNGi6fwENKM9IvPosiD2GcXNU+oMKraT3MRAOaEL0vBcx3
+         i+MBDmPVnNNHBTP2OtV3AQSzuScOjx+fkNbUhSZnaL1RaNkZBPB3DLEC0vfCnEUGWjiv
+         +jc8kKQjAEcWQteYvoNSGYuWNDReBOZMbt2P4sfnBHVeqbqq6zX1WBFT61d/e3GaqH45
+         2Twq0ICCsfMCPn21WVktixZ5Yy4GP/1VnX4sFxbZ12iJTdOPgOHIMRNttHBxUHl2ZlU6
+         Ps7wy33fEOt4rwdzX8nxv2ggL4A7EunExbl3daVyAmDw6gYVo9A0251sfEmTChrFRYii
+         namw==
+X-Gm-Message-State: AB4q+uGM6RLPZh3PBfl+UjDTZ32ptpQ4sjOQ4bg7xk4+yWBAwF9s7U1b
+	7naDXMDeCM+ckimVSeaYADKJEbg03+Alv5J9uZRmAXtHQnoZZvB1xyuUrntdCNp4FYM=
+X-Gm-Gg: AZFdTZcdUoQMbsNP37lvhumvyMjt4WBX66HfultXHGRIQMakWq4pF7L6EQxuSEvGvB+
+	CsUI4cfTHfHDxKvYte8ZgNKhhWDmHZAumk8vUme7xfppa34ArLvxmhAa+UBYc2xgsez4Z83zAJE
+	z9E7uIL3LCFyFbUq55tv1G9tMzlbwSgkWqyRTtZfwM7l+n3KAr1+U6a9pdjc3MXd03dTl+dszG4
+	NVWOLnx/2LT8c4UbRAwSFnRGJN9pnSj+neSeQEtTKiUbJLn59g0406qSPs0df2SO2o8bJ9ufac+
+	vUHRnKKEUU2GpBAux3JqLRnRQcl9SBbC/UmbhHI4MJmmU6/ZRr7JDGSSo0ume14VrMz10/deWnN
+	jpAbRPutJJnQ5oGR1cALTp7wRD6HDsF0rDWJCyd+PE7mwlVOGwkFTuh1K/f8mwucvnZqqj6UWPY
+	TTBOOTX+59cAK850C7tIkznMhXtdYIXWOLynX2+D9KufEGapZ1YqszsrtYiiAP2VnMkRZfKqRwZ
+	aVqY06aIRSeXN4C8uBnx8seB95ENIOxLba1fVRfNHmqwpEW7XorIOqw+rXOhnwlK4xtpdq4Zz2f
+	uNLikgyshOgDwT2D913TpDydfGiBObOZ5uUHK0vSQaJOSRIarXs2C995vE9zrwbnaJTruxtXrSO
+	7lnOM7mcJh2aDFjQ=
+X-Received: by 2002:a17:903:3244:b0:2f7:1d68:7995 with SMTP id d9443c01a7336-2f71d687d9cmr38024575ad.10.1797869433200;
+        Mon, 21 Dec 2026 08:10:33 -0800 (PST)
+Received: from dell.vpn.host.chaitin.net (n220246052065.netvigator.com. [220.246.52.65])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm47751665ad.30.2026.12.21.08.10.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:10:32 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH wireless] wifi: rtw88: pci: free IRQ before tearing down NAPI and MMIO
+Date: Tue, 22 Dec 2026 00:10:29 +0800
+Message-ID: <20261221161029.557164-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,165 +93,45 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207201514.33435-1-shindeswapnil028@gmail.com>
- <42667082cd4f4d1586b99281dbc23e55@realtek.com> <20261210090036.9497-1-shindeswapnil028@gmail.com>
- <a5c90df86a504391b59afd4b803c964e@realtek.com> <179698597897.29609.2738398192824527015@gmail.com>
- <18483f46ec7440ee9fffbea3c38928f3@realtek.com>
-In-Reply-To: <18483f46ec7440ee9fffbea3c38928f3@realtek.com>
-From: =?UTF-8?B?6qeBU3dhcG5pbCBTaGluZGXqp4I=?= <shindeswapnil028@gmail.com>
-Date: Mon, 21 Dec 2026 20:38:39 +0530
-X-Gm-Features: Aa3M54rZMDqjZn4y8V6zaZ67up1batdCCC6cVoECqoKiXMg26XoeA3YFtv0m0-A
-Message-ID: <CAJEWX7964kf=8JHDSONwcR_H2gWP5g0wnsFQe_SzQtGCut1jJQ@mail.gmail.com>
-Subject: Re: [PATCH] wifi: rtw88: coex: improve Wi-Fi throughput and A2DP
- coexistence on RTL8723D
-To: DeanKu <ku920601@realtek.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, Kalle Valo <kvalo@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Dean,
+rtw_pci_remove() frees the PCI IRQ only after calling
+rtw_pci_napi_deinit(), rtw_pci_destroy(), and rtw_pci_declaim().
+Because the interrupt is registered with IRQF_SHARED and the top-half
+handler unconditionally wakes the threaded handler, an interrupt firing
+during removal runs rtw_pci_interrupt_threadfn() after BAR2 MMIO has
+been unmapped and NAPI/DMA resources have been released:
 
-Thanks for the update and for spotting the AFH map issue. Received,
-and thanks for looking into it.
+  BUG: unable to handle page fault
+  rtw_pci_read32
+  rtw_pci_interrupt_threadfn
+  irq_thread_fn
+  irq_thread
 
-Best regards,
-Swapnil
+Move rtw_pci_free_irq() right after rtw_pci_disable_interrupt() and
+before rtw_pci_napi_deinit().
 
+Fixes: e3037485c68e ("rtw88: new Realtek 802.11ac driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+ drivers/net/wireless/realtek/rtw88/pci.c |  2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-On Mon, 21 Dec 2026 at 10:14, DeanKu <ku920601@realtek.com> wrote:
->
-> Hi, Shinde:
->
-> Found some unexpected point: AFH Map not working,
-> =E8=A1=8C=E8=99=9F  150: AFH Map                                  =3D 0/ =
-0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  219: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  288: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  357: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  426: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  495: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  564: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  633: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  702: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  771: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  840: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  909: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F  978: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1047: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1116: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1185: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1254: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1323: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1392: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1461: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1530: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1599: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1668: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1737: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1806: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1875: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 1944: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 2013: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 2082: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->         =E8=A1=8C=E8=99=9F 2151: AFH Map                                 =
- =3D 0/ 0/ 0/ ch-(1)
->
-> We are planning to fix the issue, maybe it will help to solve the issue y=
-ou faced.
-> Thanks.
->
-> Best regards,
-> Dean
->
-> -----Original Message-----
-> From: Swapnil Shinde <shindeswapnil028@gmail.com>
-> Sent: Friday, December 11, 2026 6:46 PM
-> To: Ping-Ke Shih <pkshih@realtek.com>; DeanKu <ku920601@realtek.com>
-> Cc: linux-wireless@vger.kernel.org; Kalle Valo <kvalo@kernel.org>
-> Subject: Re: [PATCH] wifi: rtw88: coex: improve Wi-Fi throughput and A2DP=
- coexistence on RTL8723D
->
->
-> External mail : This email originated from outside the organization. Do n=
-ot reply, click links, or open attachments unless you recognize the sender =
-and know the content is safe.
->
->
->
-> Hi DeanKu, Ping-Ke,
->
-> Thanks for looking into this. Here are the answers to your questions alon=
-g with stock rtw88 captures using dump_btc-rtw88.sh:
->
-> 1. Platform:
->    - HP Laptop 15 with RTL8723DE (10ec:d723 / 0bda:b009)
->    - OS: Omarchy (Arch-based, kernel 7.3.6-17-omarchy, x86_64)
->
-> 2. A2DP devices tested (three different devices, all on stock rtw88_core)=
-:
->    - OnePlus Nord Buds 3r (TWS earbuds)
->    - Realme Buds Air 7 (TWS earbuds)
->    - boAt Stone 650 (Bluetooth speaker)
->
-> 3. Background inquiry check:
->    - Bluetooth settings / scan UI was closed during all three runs.
->    - Kernel logs (with debug_mask |=3D 0x40) show 0 inquiry/page events
->      across all three captures.
->
-> 4. Capture timeline (attached in rtl8723de_stock_btc_logs.tar.gz):
->    - OnePlus Nord Buds 3r (65s total):
->      * 15:34:30 - 15:34:50: Connected, audio paused (conn-idle) ->
->        stays in TDMA 61 30 03 11 11 (case-3) / Table 10 instead of PTA-on=
-ly.
->      * 15:34:52 - 15:35:34: YouTube stream + ISO download (~2.0-2.5 MB/s)=
- ->
->        switches to 51 08 03 10 55/54 (case-14/13, no PS-Null).
->    - Realme Buds Air 7 (46s total):
->      * 15:50:22 - 15:50:42: Connected, audio paused (conn-idle) ->
->        stays in TDMA 61 30 03 11 11 (case-3) / Table 10.
->      * 15:50:44 - 15:51:02: YouTube stream + ISO download (~2.5 MB/s) ->
->        switches to 51 08 03 10 55/54 (case-14/13, no PS-Null).
->    - boAt Stone 650 speaker (46s total):
->      * 15:57:50 - 15:58:11: Connected, audio paused (conn-idle) ->
->        stays in TDMA 61 30 03 11 11 (case-3) / Table 10.
->      * 15:58:13 - 15:58:35: YouTube stream + ISO download ->
->        switches to 51 08 03 10 55/54 (case-14/13, no PS-Null), with RX ra=
-te
->        dropping briefly to CCK_1M (15:58:21) even at -38 dBm RSSI.
->
-> In these short ~45-65s runs there were no firmware TX report timeouts yet=
- (those appear over longer sustained playback/download sessions), while bot=
-h the conn-idle TDMA lock-in and the 0x51 (no PS-Null) A2DP selection repro=
-duce consistently across all three audio devices.
->
-> Thanks,
-> Swapnil
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -1936,10 +1936,10 @@ void rtw_pci_remove(struct pci_dev *pdev
+ 
+ 	rtw_unregister_hw(rtwdev, hw);
+ 	rtw_pci_disable_interrupt(rtwdev, rtwpci);
++	rtw_pci_free_irq(rtwdev, pdev);
+ 	rtw_pci_napi_deinit(rtwdev);
+ 	rtw_pci_destroy(rtwdev, pdev);
+ 	rtw_pci_declaim(rtwdev, pdev);
+-	rtw_pci_free_irq(rtwdev, pdev);
+ 	rtw_core_deinit(rtwdev);
+ 	ieee80211_free_hw(hw);
+ }
+-- 
+2.47.3
