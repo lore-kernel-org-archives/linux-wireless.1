@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873347;
-	b=3Y36clOVx22AFjlLOEYx5nbegyLMolK6bRJm2Mg3lA/MXhIzGYPb7gH/Q5sNyTZzbOBi
-	 U77t3At7NCFoxVypHgb/bBBPE9GRhNZra6oG05zMqm1FZxIlpxLrc/i0onkhcOxJ+xxm8
-	 as+qpugyXOscg7lTpSkHBooFdt/NjROnW03ZGRKc18aWlesitVMsn6NW7nENjutDx8JwN
-	 7fr1d/JbbIEd6MlCQUR/KMSyBF0ZXAn8K4lAYtKzSYLxqeLT8672cFoL+X8LvhkwYw0xX
-	 2DQPRs1aHpNeWj+JDg7VNK+8KbLoLZ+lbkxJ5MoZpaodviBUFMNscrs8/Iz0DTE8AcA==
+	t=1797873377;
+	b=wViPEQLsmgbklAHy8+ZHOhano02ujF3abImsszOE2q71TxlSy3AZOQkYdVVXK53y67mx
+	 LxNTLWQUUUh/vw8finu1CKgHLCKzfSNxIIrgBNiWiC6PalcYhznNoq4wcqv1f/a1k3gIh
+	 lDoFWzF7yyA4ufNoRiOca3sRMPOFb+Kzkh0Vmf42n0oo8Qn4/KfpmsIRLNY+O5Uni78UD
+	 DCySOq3k+OZMYzoSJZ+r+1YuGDAg4s+E50NsauZb6LBqhelGMiV4waUER/WamtO+IRmoT
+	 bgqMtKqgbOLHdurRVdnBaDbDejnr6EjqaXzYi+w9WzhK19XvWWd9IYaZQkuhj2sEj8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873347;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=RuAzIGCCx5XWBhzO8JXqacsBI53NOg2CP2Evzro4WGs=;
-	b=avaWay6soO1smxsqJsMfJlwQsUJobRwF+gANJywFbZ+A4vYUlwuLr2CaTK2o8YNRVcGU
-	 ny4jC9cStBp/2LemdNqDXSWrT4tOEHnd9Pnj5S+ggX8dh3N9S19/e+O/7Z/+R1nVJLYLg
-	 cB4xfkq06h9+xRULj/EmG9vJfB8R8t3zngxlhbFCdLC3ICWh+TPfOi/kwAn0Rlue+v7Uk
-	 Hkrbg9dGNQwcwu5+aNEHaSuGvZTlVOGYRWJgZLjzsKRTXXFklpDJ6LX1fAnj3E/hWMamo
-	 xk6v6OWsw+h9gWVyHhuvJxmWsQAXgujtmbR/i5Tdcmgul/rtvY7r+OyXySYU4/rUmxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873377;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
+	b=PB7qssZdsXB9B7ERJ3kU0Ja3EQwwV3U0BAhgDGlN9c/UfQYvGkKEJjvlFsdhz4Uk7RF8
+	 tR/q/D8zu5MN3VKutvKION1Rhts8KkjBHgTlYkC4RyCsrfHnTkwC94aKoKJYJsN8ed7gq
+	 D9zit/N73Vtve9AGhad928+63KecBZSjdMGsHKdIXLUn4HhxJ6303u43BSAfSw9nuJ915
+	 UvmVdDd/1miG4Ow1urfUG914j5znV5VOJJuuCdeJlFIXZZJpAXbLuilAZ/vo4y+nCKt9M
+	 9wcQIbBdtvXC4Rl2czFIMzVutOA1IXrY/Eo0XprpKLMtiDSF8nJ1daym3BBvvzJyWhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OoUyrFB9;
-	arc=none smtp.remote-ip=206.189.79.184
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 11C5A607351A;
-	Mon, 21 Dec 2026 17:15:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C5A607351A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E72606CBA3;
+	Mon, 21 Dec 2026 17:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OoUyrFB9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=RuAzIGCCx5XWBhzO8JXqa
-	csBI53NOg2CP2Evzro4WGs=; b=OoUyrFB9wocFnBHTJ4dAsPrPZUJwKBW/1HXfz
-	Xlz2QZT/HQW/+pM5hD7eMS7AnaPpOAleaGmIKoOyaDGOkDEz7+Atr4WzzHZEHXOU
-	CgOafsxHI5a7tiyNPevjc1xaMPaTieyHuMWV8pBUR4cy31JCAju3DWXIO+SYnywk
-	Z/lQpk=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgAXDRjBXilraI6LAA--.36867S2;
-	Tue, 22 Dec 2026 01:15:45 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.153])
-	by mtasvr (Coremail) with SMTP id _____wAXxFm0XilrSFcyAQ--.47500S4;
-	Tue, 22 Dec 2026 01:15:45 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [BUG 2/2] wifi: wil6210: report wil->mutex/rtnl_mutex ABBA in wmi_wq
-Date: Tue, 22 Dec 2026 01:15:32 +0800
-Message-ID: <179787333287.243262.15601049392193710170@whu.edu.cn>
-In-Reply-To: <179787333287.243262.15676401949095745685@whu.edu.cn>
-References: <179787333287.243262.15676401949095745685@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Di4EvIF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75911F000D9;
+	Mon, 21 Dec 2026 17:16:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873377;
+	bh=HYDhmwysjRn0tfnPQXbqVhkf56PUn/71S0F60cUznCk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Di4EvIF3gHgboBgn5QkUcxsgs0Xv+w7z22/J1pm75afecTPgsa3t0P9kcnRM2Xzn4
+	 SWnwCauI8Vw8vgeXfWSWDeHSt3dHBu0yUnJFB5+LQ/zQMCDJLUSrdbIyK9cjoH4CQ9
+	 8xj3GR2wMyfHk57LUQUvhJ7EtqffJtgFbtgZwOALeSuytAuQOCnQvvATYA6AFDqZ6v
+	 KzybMGH75xbEEOw5bQm+g99yG81l2QqKqPW/GqTSg/dR5Hf0vs8tSRDorInblYyrBD
+	 mQWEwi0z0N3pfGyNoqzXOv1xkE7yltGViB/TBJ8vOJzsFefqRBDahCec681z1a+zv5
+	 vzsXgAWci+oxA==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Sasha Levin <sashal@kernel.org>,
+	johannes@sipsolutions.net,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	linux-wireless@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] wifi: mac80211: set SP in reg connectivity with any channel
+Date: Mon, 21 Dec 2026 11:50:13 -0500
+Message-ID: <20261221171316.1184659-98-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,97 +70,325 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgAXDRjBXilraI6LAA--.36867S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJw4UKFWrGrWxXrWrXr4DCFg_yoW5ury3pa
-	yftrs7tw48JryUZw4UXF17Zry0v348KFZxJr1kGF4xWFs8AFyay3WUtFyF9rWfKFyUZ3yY
-	va1xWr43ZayDtFUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lYx0Ec7CjxVAajc
-	xG14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl
-	42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJV
-	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
-	1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
-	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
-	x4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvj
-	DU0xZFpf9x07jGCJQUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGspRmUDAQABsl
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-While auditing wil->wmi_wq synchronization in
-drivers/net/wireless/ath/wil6210/, we found a lock-order / TOCTOU
-deadlock between wil_reset() and wmi_event_worker() running on
-wil->wmi_wq (verified on v7.4-rc4, commit 7cd8495c0f16).
+From: Johannes Berg <johannes.berg@intel.com>
 
-Summary
--------
-wil_reset() flushes wil->wmi_wq while callers hold wil->mutex (and in
-wil_fw_error_worker(), rtnl_lock() -> wil->mutex).  Meanwhile, WMI
-event handlers executed by wmi_event_worker() on wil->wmi_wq perform a
-lockless check on wil_status_resetting / wil_status_fwready and then
-acquire wil->mutex.  If a WMI event handler passes the status check
-before wil_reset() sets wil_status_resetting (or clears fwready), it
-blocks on wil->mutex while wil_reset() waits indefinitely in
-flush_workqueue(wil->wmi_wq).
+[ Upstream commit c8189e0929509c743e104de9cec236d2af5fa5e3 ]
 
-Locking / Call Paths
---------------------
-Path A (reset / error recovery / down holding wil->mutex):
-  wil_fw_error_worker()               [main.c:564-565]
-    -> rtnl_lock()
-    -> mutex_lock(&wil->mutex)
-    -> __wil_down() / __wil_up()      [main.c:575-576, 583-584]
-      -> wil_reset()                  [main.c:1672]
-        -> flush_workqueue(wil->wmi_wq)
+The regulatory connectivity element is informational and for
+debug, per spec, but that didn't stop some situations/tests
+from requiring certain bits to be set, notably the SP bit to
+be set if any channel is available for AFC client behaviour,
+even if that seems to reduce the utility of the bit.
 
-  wil_down() / wil_up()               [main.c:1923, 1882]
-    -> mutex_lock(&wil->mutex)
-    -> __wil_down() / __wil_up()
-      -> wil_reset()                  [main.c:1672]
-        -> flush_workqueue(wil->wmi_wq)
+Set the bit accordingly by initialising the flags to NO_AFC
+and then masking for all enabled channels.
 
-Path B (wmi_event_worker on wil->wmi_wq acquiring wil->mutex):
-  wmi_event_worker()
-    -> wmi_event_handle() -> wmi_evt_call_handler()
-      -> wmi_evt_connect()            [wmi.c:1009-1017]
-      -> wmi_evt_disconnect()         [wmi.c:1133-1140]
-      -> wmi_evt_reassoc_ft()         [wmi.c:1791-1798]
-         if (test_bit(wil_status_resetting, wil->status) ||
-             !test_bit(wil_status_fwready, wil->status))
-                 return;
-         mutex_lock(&wil->mutex);     <-- deadlocks against Path A
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-Why This Is Non-Trivial
------------------------
-1. wil_reset() sets wil_status_resetting at main.c:1637, which runs after
-   wil->mutex has already been acquired by __wil_down(), __wil_up(), or
-   wil_fw_error_worker() (or wil_down() at main.c:1923), and clears
-   wil_status_fwready via bitmap_and() at main.c:1662.  If
-   wmi_event_worker() observes the old bits just before they are
-   updated, it proceeds to mutex_lock(&wil->mutex) and stalls the
-   single-threaded wil->wmi_wq.
-2. In addition, wil_fw_error_worker() holds rtnl_lock() -> wil->mutex
-   across wil_reset() -> flush_workqueue(wil->wmi_wq), while other
-   callers (e.g. wil_down() from PM resume or wil_if_pcie_enable())
-   acquire wil->mutex without rtnl_lock(), and wil_disconnect_worker()
-   on the same wmi_wq invokes cfg80211/netdev teardown paths.
+LLM Generated explanations, may be completely bogus:
 
-Possible Fix Directions
------------------------
-1. Have WMI event handlers (or wmi_event_worker()) re-check
-   wil_status_resetting / wil_status_fwready using mutex_trylock() or a
-   dedicated state lock, or abort/drop pending events once resetting is
-   entered before flushing wil->wmi_wq (confirming no state-machine
-   invariants require in-flight connect/disconnect events to complete
-   against the resetting interface).
-2. Alternatively, split WMI event locking from wil->mutex so that
-   flush_workqueue(wil->wmi_wq) in wil_reset() never waits on a lock
-   held across the flush.
+I recommend backporting `c8189e092950` to the checked-out **Linux
+v7.3.6** tree. When one enabled 6 GHz channel permits AFC client
+operation and another forbids it, this tree sends an association request
+that marks the Standard Power (SP) indication **valid but clear**. The
+patch sets SP for that case, as required by the situations and tests the
+author describes. It applies cleanly, and testing the local helper
+confirmed that only the SP value changes. The recommendation rests on
+the incorrect capability advertisement. An access point rejecting a
+connection because of it remains unverified. [Local element
+writer](/home/sasha/linux-cve/net/mac80211/util.c:2709) · [Original
+submission](https://lore.kernel.org/linux-wireless/20260930120507.2ba7e2
+905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/)
 
-Could the maintainers advise on which state-machine and locking boundary
-is preferred here?
+## Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: mac80211`. Verb `set`. Advertise SP
+when any enabled 6 GHz channel permits AFC client operation. |
+| 1.2 Tags | In order, `Signed-off-by` Johannes Berg
+`<johannes.berg@intel.com>`, `Reviewed-by` Emmanuel Grumbach
+`<emmanuel.grumbach@intel.com>`, `Signed-off-by` Miri Korenblit
+`<miriam.rachel.korenblit@intel.com>`, [`Link` to the submission](https:
+//patch.msgid.link/20260930120507.2ba7e2905019.I6d589cf60434ba9d3e007fe4
+537c8c8e2aeb7415@changeid), and `Signed-off-by` Johannes Berg
+`<johannes.berg@intel.com>`. No `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailers. |
+| 1.3 Body | Berg describes the element as informational and reports
+that some situations and tests require SP when any channel permits AFC
+client behavior. He proposes intersecting channel restrictions. The
+message gives no affected version, named test, device, crash trace, or
+failed association. |
+| 1.4 Hidden fix | This is a correctness fix despite the subject’s
+neutral verb. The existing aggregation produces a demonstrably different
+capability indication for mixed channel permissions. |
+
+## Phase 2 — Diff and behavior
+
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `net/mac80211/util.c`, **2 insertions and 2
+deletions**, entirely inside `ieee80211_put_reg_conn()`. |
+| 2.2 Hunks | The first hunk initializes `flags` to
+`IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT`. The second changes `\|=` to `&=` in
+the enabled-channel loop. Both affect normal association-frame
+construction. |
+| 2.3 Mechanism | The old OR retains the prohibition if **any** enabled
+channel has it. The new AND retains it only if **every** enabled channel
+has it. The existing final test sets SP when the prohibition is clear. |
+| 2.4 Quality | A compiled test of the original and patched local
+helpers passed **4,682 cases**. All **1,912** differing cases had mixed
+enabled-channel permissions. Each difference was exactly `0x07` → `0x0f`
+in the element’s final byte. A missing band, an empty band, or all
+channels disabled produced no element in either version. |
+
+## Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `a3262f61d102` introduced both the zero initializer and
+the OR. It deliberately aggregated restrictions across the band.
+Ancestry places it in **v7.3-rc1**, and it is an ancestor of local
+`HEAD`. The earlier `a11ec0dc920b` introduced the element using the
+individual channel’s flags. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
+inspected the blame-identified commit directly. Its diff shows the
+transition from a single channel to the band-wide scan. |
+| 3.3 File history | The local file history contains `a3262f61d102` and
+subsequent unrelated changes. Comparing the complete helper showed that
+local `HEAD` matches the candidate’s upstream parent byte for byte. |
+| 3.4 Author | `MAINTAINERS` lists Johannes Berg as the mac80211
+maintainer. He authored both the band-wide scan and this correction. The
+author-filtered history also shows regular mac80211 contributions.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:15661) |
+| 3.5 Prerequisites | The band-wide helper and flag definitions are
+present locally. The patch requires no companion change. |
+
+## Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the exact patch ID. `-a` found one
+revision, **v1**, posted September 30, 2026. Both `b4 -m` and a separate
+Lore thread retrieval returned one message. The retrieved thread
+contains no reply, objection, revision request, or stable nomination.
+[Patch thread](https://lore.kernel.org/linux-wireless/20260930120507.2ba
+7e2905019.I6d589cf60434ba9d3e007fe4537c8c8e2aeb7415@changeid/) |
+| 4.2 Review | `b4 dig -w` and the message headers identify Miri
+Korenblit as sender, Berg as the maintainer addressed, and `linux-
+wireless`, Berg’s Intel address, and Emmanuel Grumbach on Cc. Grumbach
+supplied the review trailer. |
+| 4.3 Bug report | The commit links to the patch submission. The
+retrieved material contains the author’s account of the bit requirement.
+Independent verification of a particular test failure, affected AP, or
+user count was unavailable. |
+| 4.4 Series | The matching submission is a standalone, unnumbered
+`[PATCH wireless-next]`. The earlier change introducing the scan is a
+separate submission. |
+| 4.5 Stable discussion | Stable-list subject and identifier searches
+found no discussion specific to this SP calculation. A related thread
+concerns the four bytes reserved for the element, a separate sizing
+issue. |
+
+## Phase 5 — Call path and regulatory behavior
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `ieee80211_put_reg_conn()` is the sole modified
+function. |
+| 5.2 Callers | Its single direct caller is
+`ieee80211_add_link_elems()`, guarded by `if (link)`. The main
+association link supplies that pointer. Per-STA profile construction
+passes `NULL`. [Call site](/home/sasha/linux-
+cve/net/mac80211/mlme.c:2309) |
+| 5.3 Callees | The helper reads the 6 GHz channel flags and calls
+`skb_put_u8()` four times to append the element. It does not write
+channel flags or select a transmit power. [Element
+writer](/home/sasha/linux-cve/net/mac80211/util.c:2721) |
+| 5.4 Reachability | `NL80211_CMD_ASSOCIATE` reaches
+`cfg80211_mlme_assoc()`, the mac80211 association callback, and
+`ieee80211_mgd_assoc()`. Managed-station work proceeds through
+`ieee80211_do_assoc()`, `ieee80211_send_assoc()`, and the link-element
+builder. This is the ordinary association and reassociation request
+path. [Netlink operation](/home/sasha/linux-
+cve/net/wireless/nl80211.c:20069) · [Frame
+construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2684) |
+| 5.5 Similar patterns | The symbol search found one SP-value writer.
+Separately, cfg80211 checks the **individual channel’s** AFC restriction
+when evaluating an SP access point. That check continues to apply with
+this patch. [Per-channel check](/home/sasha/linux-
+cve/net/wireless/scan.c:2310) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`; the Makefile
+independently reports `7.3.6`. `HEAD` is `1a0388846138`. The OR
+aggregation is present at [util.c:2728](/home/sasha/linux-
+cve/net/mac80211/util.c:2728). |
+| 6.2 Application | `git apply --check --verbose` accepted both hunks
+with a 22-line offset and no edits. Applying them to a temporary copy
+produced a helper byte-identical to the upstream candidate. |
+| 6.3 Related fixes | Local history includes `1373f94148a5`, which fixed
+element-size accounting. The current function body and path-limited
+history confirm that the SP aggregation still needs correction. |
+
+## Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT**, scoped to managed stations using the
+mac80211 wireless stack. `CONFIG_MAC80211` builds the affected code and
+depends on `CFG80211`. |
+| 7.2 Activity | The last 20 commits touching local `net/mac80211/`
+include fixes to beacon allocation, encryption tailroom, station
+addressing, and mesh handling. The subsystem is active. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | The output changes for mac80211 stations with at
+least one enabled 6 GHz channel permitting AFC client operation and
+another forbidding it. The association itself can be on another band
+because the helper explicitly consults the radio’s 6 GHz band. |
+| 8.2 Trigger | Building an association or reassociation request with
+that channel mix deterministically produces the difference. The direct
+netlink operation requires `CAP_NET_ADMIN` in the relevant namespace.
+Deployment frequency is unknown. |
+| 8.3 Severity | **LOW operational severity on the available evidence.**
+The verified failure is an incorrect, explicitly valid capability
+indication in a transmitted management frame. The author reports that
+the bit is checked. A connection failure or regulatory violation was not
+established. |
+| 8.4 Trade-off | **Modest benefit, very low implementation risk.** The
+patch corrects the advertised capability for affected stations. Testing
+isolated the change to one bit, and source inspection confirmed that
+per-channel eligibility is enforced separately. |
+
+## Phase 9 — Stable rules and decision
+
+**9.1 Record:** The evidence for backporting is a reproducible protocol-
+output error introduced in this release line, a maintainer-authored and
+reviewed correction, a clean application, and a verified one-bit effect.
+The limiting evidence is that the element is advisory and the thread
+documents no field outage. The affected device population and hardware-
+level outcome remain unverified.
+
+**9.2 Record:**
+
+| Criterion | Result | Basis |
+|---|---|---|
+| Obviously correct and tested | PASS | The AND implements the stated
+any-permitted-channel rule. Compiled helper tests verified the emitted
+bytes and boundary cases. |
+| Fixes a real bug affecting users | PASS | On the normal station
+association path, a mixed channel set produces an SP capability false
+negative. |
+| Important enough for stable | PASS | The regression affects a
+capability explicitly marked valid in association requests, and the
+author reports consumers that require the corrected value. This is a
+narrow protocol compatibility benefit. |
+| Small and contained | PASS | Two insertions and two deletions in one
+helper. |
+| No new feature or API | PASS | Corrects the value of an existing bit
+in an existing element. |
+| Applies to this tree | PASS | Both hunks apply directly to v7.3.6. |
+
+**9.3 Record:** No device-ID, hardware-specific quirk, device-tree,
+build, or documentation exception is needed. The ordinary bug-fix
+criterion applies. [Local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:11)
+
+**9.4 Record:** The incorrect advertisement is sufficient to justify the
+contained correction in this checkout. The decision does not depend on
+inferring a failed connection.
+
+## Verification
+
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history. Read the full Git message and trailers, then compared them
+  with the submitted mail.
+- **Phase 2.** Inspected `git show --numstat --patch`, the complete
+  helper, and the kernel flag definitions. Compiled both versions
+  against a minimal socket-buffer stub and checked complete output bytes
+  for a missing band and every list of zero to four channels combining
+  disabled, AFC-prohibited, and an unrelated flag. All 4,682 cases
+  passed.
+- **Phase 3.** Ran line-limited `git blame`, inspected the introducing
+  commits, checked release and `HEAD` ancestry with `git merge-base
+  --is-ancestor`, and reviewed file-, subject-, and author-limited
+  history plus `MAINTAINERS`.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the saved mail and independently retrieved the thread with `lei`.
+  Direct web fetches failed, HTTP archive searches returned 403, and an
+  initial `lei` text-output invocation failed. The retried mbox queries
+  succeeded for the thread, related subjects, bug-report terms, and
+  stable identifiers. The IEEE search was blocked, so the specification
+  characterization is attributed to the author.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source
+  inspection to trace the netlink callback, station work, frame builder,
+  element writer, and cfg80211 per-channel eligibility check.
+- **Phase 6.** Checked `git describe`, Makefile version fields, `HEAD`,
+  file status, scoped history, clean patch application, and complete
+  helper identity before and after applying the patch to a temporary
+  copy.
+- **Phase 7.** Read mac80211 Kconfig and Makefile entries and the latest
+  20 local subsystem commits.
+- **Phase 8.** Checked the association-link guard, association and
+  reassociation subtypes, transmission call, netlink permission check,
+  and per-channel flag handling. No hardware or end-to-end association
+  test was performed.
+- **Phase 9.** Compared the verified scope, behavior, review, testing,
+  and applicability with the checked-out stable rules. The local
+  checkout was not modified.
+
+**YES**
+
+ net/mac80211/util.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 6b9349a4ec6d6..5f384cd9b9994 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -2735,13 +2735,13 @@ int ieee80211_put_he_cap(struct sk_buff *skb,
+ void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
+ 			    struct sk_buff *skb)
+ {
++	u32 flags = IEEE80211_CHAN_NO_6GHZ_AFC_CLIENT;
+ 	struct ieee80211_local *local = sdata->local;
+ 	u8 reg_conn = IEEE80211_REG_CONN_LPI_VALID |
+ 		      IEEE80211_REG_CONN_LPI_VALUE |
+ 		      IEEE80211_REG_CONN_SP_VALID;
+ 	struct ieee80211_supported_band *sband;
+ 	bool available_channels = false;
+-	u32 flags = 0;
+ 	int i;
+ 
+ 	sband = local->hw.wiphy->bands[NL80211_BAND_6GHZ];
+@@ -2751,7 +2751,7 @@ void ieee80211_put_reg_conn(struct ieee80211_sub_if_data *sdata,
+ 	for (i = 0; i < sband->n_channels; i++) {
+ 		if (sband->channels[i].flags & IEEE80211_CHAN_DISABLED)
+ 			continue;
+-		flags |= sband->channels[i].flags;
++		flags &= sband->channels[i].flags;
+ 		available_channels = true;
+ 	}
+ 
+-- 
+2.53.0
 
