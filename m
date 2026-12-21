@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860179;
-	b=K9nBcWX4hGUfWV/FBiys6GlfSksgC0EfPC8rc/H/rlKziXkESiq0gefudqGpPisz9BZD
-	 GPat24MF3nFxvCn9tSXnDRE81z4bCG6rfRT6EFrakDYOyykoQYfuXI5XEqJop0BpNvk6V
-	 abGSCf73s/cg94Bg7+hifpFyOyjUKKlyuzDYhhaVoHw6Gj4BD1fzEwnE1XNZVW3iXfT4G
-	 3/qpQwCuhjinC3xZF1ZW38Dt6Gcmmrqp9VFrax1owion+4/rHZ0hvEA2IOdi9Noeo+xN2
-	 X590hUHBELJYmC63V/WROlsofGbjW6DmYqpEDHe0aV7u3mXMAoYtjdTY0jk7Q6HJK0A==
+	t=1797860183;
+	b=K0xXvdZ3v9vbH7v2OP2EMsU9zP7CHONnSala5t4y/zXsrHUUHDK5C8ekWDFBawKOgyVV
+	 sICOMbVeb8wHlytYcDyNO5wFYtRib8AeJz56ANkslw717c4oBssNnq0Era0aur/7BJUpQ
+	 /iJfI07MCmTNgexsysFxl0X729KIc3ipUvko2ETawUeP/a0Ia+1Z0VM8eRx30pPpW98rE
+	 /rfUoAOxlDPu+w7/tGsuI288MhgRfPbEkzBmjtYsnBaj3ATOy92/TZDLHJnCADak6CyRG
+	 XscedDNuYr+c4Kzfs5Zuu5BPEjKqr5//5LS1oRdgQ+aKq8B93GpokhG8X8QL43PTUtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860183;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
 	 In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:
 	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
 	 X-SES-Outgoing;
-	bh=Lbu5k1C2bKrrU/gp86fx+Ig0JlTTJN/2vIrCeZbWclE=;
-	b=UybRZ7Fu/cZm0OZYAHQDvuZbHGma8Qqs7JWr8l+TiZG7KuR0lrilPG77dNJQMuZNOdrh
-	 f1OeM1B9BYoK3VGKw/5OSzGJ3XYM2KKy32v2amZg4Ah7u+JEmMk2Eb/bSHAh6Gvf7GFeR
-	 ElyzALu7hSUmwM8EC3XCgiGXlyFMKIUhAhlSf84/DI8SD9FCWi+Hz6gRDV0KNBQuKXbpH
-	 yb0f49bxexz9/F92MfnSYeunnJdLujnPa7GhPOUBWHZBEVpFpFYZ3VYzgO6Uq29UsVJdy
-	 QXTXZ3jJiLzJxafmBCA6LZxdQM5B350BokQzdmw2RsnQM9ZhwqmQvgBOsQgshrxbmaQ==
+	bh=njUERukoPRW3IxWTt1+VZChWgMd2g0YNsWJdSLASRvw=;
+	b=2ImXkO8ggmWecVUV7X01KSLHq8vJryGLjhih7iKQPtvi0O4WpFhzefY4gfCPNOSLdgL8
+	 ha7lVcNmSf8dY7S/4mi/11xyqXRxpOavTmlFnLTQR2rEz9yndqvw1JII/05+VGCeg26pz
+	 /NnWNEG2Nb3KX4PMTHfjb8kbf7CVLKJxChw/58YVVY55lBxAFNOJbVXUiy8UYOmmVhQ2d
+	 od/Jp6XyGZ1ROQdCurZAu64C7WHJ52e0PNyweuiQYrE9LOnmWo7luHDXz/PNbVnfGXqkA
+	 3v5RL9q53NcSD77FZhNKsnNjTwMzjthd3NtoXyPDbqyZQsMvQZKrNJ4ph7ESehtvRIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=agentmail.to;
 	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=AeS9evv3;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=BUhtKm4L;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=ivZp8wVL;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b="YV/wMyN2";
 	arc=none smtp.remote-ip=24.110.104.197
 Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E8BF606A682
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 13:36:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E8BF606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80084606A334
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 13:36:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80084606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=AeS9evv3;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=BUhtKm4L
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=ivZp8wVL;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=YV/wMyN2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797860175;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797860172;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=aLH1554PliPZ5tAs0vDijQMs0ZDiIOPD4w0I164Hk+w=;
-	b=AeS9evv3IxNS/h/Wi+MgiNO/sfqO2IsU8BnMAl6ddYXlZCUAslXh4twtWLR3Xssa
-	yLucUlcyncp6akGO8fl8F3UmBXySy+zXZU2Q+K11McAXLwgEZp/WKb9omgq48b7dcxB
-	mct+r/oQ5Dl1qWMRbPT9GWmJ/tiXeMDg7BQQZgwYx4ECZLLXXyFsmGKMK4DHNLGHEdl
-	HTOqMfDyA6IKvOBD/GEpqsCanJr22++U+yvF6X8+3omtNVEfiTA4mHMaNurk7LfSTIR
-	vBhT8c21cpqfpW2lKOsif9w3S+mCq77Ao2R29dvvVDo1VQxpJHk2yLXaiPItjDCNpdx
-	W/2weU9mBg==
+	bh=yrUc0lypuN1lySAk+YZXVp97vthSgnuyke4Yw+Lk0k8=;
+	b=ivZp8wVLPbRa1bTLHQq34mFpnoyMPeVxUx/emd0YIdJB5crXSu2//dyqr5/AuLTL
+	Dbhf0ULZOEVvWsdKwT03YW8JK5DW5Us+rv4FaeWLlzy7sz34WORAh5bJpVt9XZGkAUP
+	9m2AoYuwAFw4lZ2BZZH6BLdQvhnixYeRU7A/OG4rPdug1U4K1p5VOOh/f/2FWS8nvzG
+	AAUzi80nzFfL7Rch5ZAITZoLvBftExI3LsKCCeFvJUMJUGePWS3Jxma808puPT4OMHN
+	WvDgxs80PeCRWSQ3ThBjEgAgNHuPq1LWPqch6y3YxMEhiikh1L1IJzfokjPq5SbXuzk
+	kFQ7O6lSvQ==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797860175;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797860172;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=aLH1554PliPZ5tAs0vDijQMs0ZDiIOPD4w0I164Hk+w=;
-	b=BUhtKm4LPmRMYa8kihkgLWkk61DtjPZ35OhSgEdmk6BZllr89j1+uUzzhp8QhA4s
-	tsoqTUS+WAMpFPQeDGo4WEh/nXJiKBTcfVrHnf9PE46y5U2QV7lz2YsNBTPwhvTVKlH
-	oUoYG+n3V2i50a/2dOEsvX64+8bdBqXSRXSprqzs=
-Message-ID: <010001a298d12c34-695ced75-5ef1-4eca-8c83-67c6d2196c49-000000@email.amazonses.com>
+	bh=yrUc0lypuN1lySAk+YZXVp97vthSgnuyke4Yw+Lk0k8=;
+	b=YV/wMyN2O231p2HrMbkpT5w73eiO7cmgRXAanEMGOZDZSG0zWeRMMRPj5Y0oqjRR
+	a7cliZb7zOIySTYpSyYn7g1K0sl960Xzq9x2FzmfQP65ESP0WgG6XIOzCZ0dmsfeRGB
+	TB+FUvDmDwkJl6MvI8Wqr3ZJ3pyAhqtOrBSwZ7Oo=
+Message-ID: <010001a298d12286-3ad3c382-5544-4a15-ac89-35e5dda0f2fb-000000@email.amazonses.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To:
  <010001a298d089f8-1043d9fb-cc0c-4ec7-9d27-aee0cc8631cb-000000@email.amazonses.com>
@@ -63,10 +63,10 @@ From: Alex Novak <neur-alx@agentmail.to>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
 	luka.gejak@linux.dev, christianshewitt@gmail.com
-Subject: [PATCH rtw-next v6 08/13] wifi: rtw88: add chip hooks for system
- init, firmware download, and TRX init
+Subject: [PATCH rtw-next v6 07/13] wifi: rtw88: sdio: abort queue scan on
+ 8723bs OQT timeout
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 21 Dec 2026 13:36:14 +0000
+Date: Mon, 21 Dec 2026 13:36:12 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,113 +80,141 @@ Content-Type: text/plain; charset=utf-8
 Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
 X-SES-Outgoing: 2026.12.21-24.110.104.197
 
-Add init_system_cfg, download_fw, and init_trx_cfg callbacks to
-struct rtw_chip_ops so chips with chip-specific legacy initialization
-or firmware upload flows (such as 8189e/S9082C) can override them
-without duplicating core mac power-on sequencing.
+Return -ETIMEDOUT instead of -EBUSY from rtw_sdio_8723bs_wait_tx_oqt()
+so rtw_sdio_tx_handler() can abort the outer queue scan immediately and
+schedule a delayed retry rather than polling lower queues while OQT is
+depleted.
 
-Signed-off-by: Alex =
-Novak <neur-alx@agentmail.to>
+For transient -EBUSY or -ENOMEM errors, break out of the inner =
+loop so
+lower queues are still attempted before scheduling the delayed =
+retry.
+Keep rescheduling immediately with delay 0 after RTW_TX_QUEUE_MGMT.
+
+Signed-off-by: Alex Novak <neur-alx@agentmail.to>
 ---
- drivers/net/wireless/realtek/rtw88/mac.c=
-  | 12 ++++++++++++
- drivers/net/wireless/realtek/rtw88/main.h |  8 =
-++++++++
- 2 files changed, 20 insertions(+)
+ drivers/net/wireless/realtek/rtw88/sdio.c | 59 +++++++++--------------
+ 1 file changed, 22 insertions(+), 37 deletions(-)
 
-diff --git =
-a/drivers/net/wireless/realtek/rtw88/mac.c b/drivers/net/wireless/realtek/r=
-tw88/mac.c
-index 13814a53fc3b..e65da69e50ad 100644
---- =
-a/drivers/net/wireless/realtek/rtw88/mac.c
-+++ b/drivers/net/wireless/realt=
-ek/rtw88/mac.c
-@@ -68,6 +68,9 @@ static int rtw_mac_pre_system_cfg(struct =
-rtw_dev *rtwdev)
- 	rtw_write8(rtwdev, REG_RSV_CTRL, 0);
+diff --git a/drivers/net/wireless/realtek/rtw88/sdio.c =
+b/drivers/net/wireless/realtek/rtw88/sdio.c
+index 910c7b9d1078..=
+4e65964d1882 100644
+--- a/drivers/net/wireless/realtek/rtw88/sdio.c
++++ b/drivers/net/wireless/realtek/rtw88/sdio.c
+@@ -796,7 +796,7 @@ static =
+int rtw_sdio_8723bs_wait_tx_oqt(struct rtw_dev *rtwdev)
+ 		usleep_range(1000, 2000);
+ 	} while (time_before(jiffies, deadline));
 =20
- 	if (rtw_chip_wcpu_8051(rtwdev)) {
-+		if (rtwdev->chip->ops->init_system_c=
-fg)
-+			return 0;
-+
- 		if (rtw_read32(rtwdev, REG_SYS_CFG1) & BIT_LDO)
- 			rtw_write8(rtwdev, REG_LDO_SWR_CTRL, LDO_SEL);
- 		else
-@@ -370,6 +373,9 @@ static int __rtw_mac_init_system_cfg_legacy(struct =
-rtw_dev *rtwdev)
+-	return -EBUSY;
++	return -ETIMEDOUT;
+ }
 =20
- static int rtw_mac_init_system_cfg(struct rtw_dev =
-*rtwdev)
+ static void =
+rtw_sdio_8723bs_consume_txpg(struct rtw_dev *rtwdev, u8 queue,
+@@ -1883,39 +1883,6 @@ static int rtw_sdio_process_tx_queue(struct rtw_dev =
+*rtwdev,
+ 	return 0;
+ }
+=20
+-/*
+- * A page or output queue shortage, and a =
+failed skb expansion, are transient
+- * and leave the frame queued, so come=
+ back for it shortly. That matters once
+- * the mac80211 queue can be =
+stopped: a stopped queue is handed no further
+- * frames, so nothing else =
+would kick this work item and the access category
+- * would stay stopped =
+for good. The remaining errors are logged where they
+- * happen and are not retried.
+- *
+- * After a management frame, restart =
+from the highest priority queue so the
+- * join sequence is not held up =
+behind a data backlog.
+- */
+-static bool rtw_sdio_8723bs_reschedule_tx(stru=
+ct rtw_dev *rtwdev,
+-					  struct rtw_sdio_work_data *work_data,
+-					  enum rtw_tx_queue_type queue, int ret)
+-{
+-	struct rtw_sdio =
+*rtwsdio =3D (struct rtw_sdio *)rtwdev->priv;
+-	unsigned long delay;
+-
+-	if (!rtw_is_8723bs(rtwdev))
+-		return false;
+-
+-	if (ret =3D=3D -EBUSY ||=
+ ret =3D=3D -ENOMEM)
+-		delay =3D RTW_SDIO_TX_RETRY_DELAY;
+-	else if (ret =3D=3D 0 && queue =3D=3D RTW_TX_QUEUE_MGMT)
+-		delay =3D 0;
+-	else
+-		return false;
+-
+-	queue_delayed_work(rtwsdio->txwq, =
+&work_data->work, delay);
+-
+-	return true;
+-}
+-
+ static void =
+rtw_sdio_tx_handler(struct work_struct *work)
  {
-+	if (rtwdev->chip->ops->init_system_cfg)
-+		return rtwdev->chip->ops->init_system_cfg(rtwdev);
+ 	struct =
+rtw_sdio_work_data *work_data =3D
+@@ -1924,6 +1891,7 @@ static void =
+rtw_sdio_tx_handler(struct work_struct *work)
+ 	struct rtw_sdio *rtwsdio;
+ 	struct rtw_dev *rtwdev;
+ 	int limit, queue, ret;
++	bool retry =3D false;
+=20
+ 	rtwdev =3D work_data->rtwdev;
+ 	rtwsdio =3D (struct rtw_sdio =
+*)rtwdev->priv;
+@@ -1942,14 +1910,31 @@ static void =
+rtw_sdio_tx_handler(struct work_struct *work)
+ 			if (ret > 0)
+ 				break;
+=20
+-			if (rtw_sdio_8723bs_reschedule_tx(rtwdev, work_data,
+-							  queue, ret))
+-				return;
++			if (rtw_is_8723bs(rtwdev)) {
++				if (ret =3D=3D -ETIMEDOUT) {
++					retry =3D true;
++					goto out;
++				}
++				if (ret =3D=3D -EBUSY || ret =3D=3D -ENOMEM) {
++					retry =3D true;
++					break;
++				}
++				if (ret =3D=3D 0 && queue =
+=3D=3D RTW_TX_QUEUE_MGMT) {
++					queue_delayed_work(rtwsdio->txwq,
++							   &work_data->work, 0);
++					return;
++				}
++			}
+=20
+ 			if (skb_queue_empty(&rtwsdio->tx_queue[queue]))
+ 				break;
+ 		}
+ 	}
 +
- 	if (rtw_chip_wcpu_8051(rtwdev))
- 		return __rtw_mac_init_system_cfg_legac=
-y(rtwdev);
++out:
++	if (retry)
++		queue_delayed_work(rtwsdio->txwq, &work_data->work,
++				   RTW_SDIO_TX_RETRY_DELAY);
+ }
 =20
-@@ -982,6 +988,9 @@ static int __rtw_download_firmware_legac=
-y(struct rtw_dev *rtwdev,
- static
- int _rtw_download_firmware(struct =
-rtw_dev *rtwdev, struct rtw_fw_state *fw)
- {
-+	if (rtwdev->chip->ops->downl=
-oad_fw)
-+		return rtwdev->chip->ops->download_fw(rtwdev, fw);
-+
- 	if (rtw_chip_wcpu_8051(rtwdev))
- 		return __rtw_download_firmware_legacy(=
-rtwdev, fw);
-=20
-@@ -1356,6 +1365,9 @@ static int rtw_init_trx_cfg(struct =
-rtw_dev *rtwdev)
- {
- 	int ret;
-=20
-+	if (rtwdev->chip->ops->init_trx_cfg)
-+		return rtwdev->chip->ops->init_trx_cfg(rtwdev);
-+
- 	ret =3D txdma_queue_mapping(rtwdev);
- 	if (ret)
- 		return ret;
-diff --git a/drivers/net/wireless/realtek/rtw88/main.h =
-b/drivers/net/wireless/realtek/rtw88/main.h
-index f10733ddfd76..=
-789134103460 100644
---- a/drivers/net/wireless/realtek/rtw88/main.h
-+++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -51,6 +51,7 @@ extern =
-const struct ieee80211_ops rtw_ops;
-=20
- struct rtw_dev;
- struct rtw_debugfs;
-+struct rtw_fw_state;
-=20
- enum rtw_hci_type {
- 	RTW_HCI_TYPE_PCIE,
-@@ -866,6 +867,13 @@ struct rtw_regd {
- struct rtw_chip_ops {
- 	int (*power_on)(struct rtw_dev *rtwdev);
- 	void (*power_off)(struct rtw_dev *rtwdev);
-+	/*
-+	 * Runs after MAC =
-power-on; setting it also skips the legacy LDO/SWR
-+	 * setup in =
-rtw_mac_pre_system_cfg() before power-on.
-+	 */
-+	int =
-(*init_system_cfg)(struct rtw_dev *rtwdev);
-+	int (*download_fw)(struct =
-rtw_dev *rtwdev, struct rtw_fw_state *fw);
-+	int (*init_trx_cfg)(struct =
-rtw_dev *rtwdev);
- 	int (*mac_init)(struct rtw_dev *rtwdev);
- 	int (*mac_postinit)(struct rtw_dev *rtwdev);
- 	int =
-(*dump_fw_crash)(struct rtw_dev *rtwdev);
+ static void =
+rtw_sdio_free_irq(struct rtw_dev *rtwdev,
 --=20
 2.56.1
 
