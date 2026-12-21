@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.117
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797844895;
-	b=B95RnIj6iILgi8EJCU54NTABnpwYhNqd2by9+YXig3D9cAwiIhAu4Sl5n/lfPhmA1qn6
-	 J0lvF6VyFQnOKAIpCwieiuupUrqmY0HJwdGTW6NZh7LHViVH5zShNHuZnpgJ7GzTTIuO2
-	 q0Uj6WPnMyTSPCHbDTiS09il6Ms7uhThiuMudHFIXPxKitwLXWHLuBRB195HYSe7j+DkX
-	 +YhOnyzi/D5LgZCawK7iCVhvB/mrqeMEGajh6RqsP8K2Oi9jYmlG7d0fn0NDUuEEfbSYY
-	 sLKdpMCs30RFqT5Z95SDs0hkxkfXJHmOiXhWxZH6ZLWYAWBmhFkN3MBLY9xJvJHHe1w==
+	t=1797845389;
+	b=2bPExcYXywGuQJ2EoXQUs6h3m2+8UmJ1Lqq+/hVlbfmRVpt6mR+VR2x6C5nhvLboz+Lo
+	 Pv9thkuWBT6lg8broijOumkKHE1SUEmTHBEiSK4q1b5IPgVM9SCp788s4UANSC2UsprxR
+	 z1z6mgQwV8PBxvohygEMukZDIV5QNC6VEoAucVXA6J4T9jCjEAh2pz257mh77AMisN5gR
+	 UeLmEKvi5VGI9T4EU6oiCQQaS55n9OXxuAZS5HMNeeW8U7eigzrPLmBByXvhnTFpbF3BT
+	 QPsqykKTajQAgGkCbVFkMYD0IkQeyB0WzVpyfIui5SIRg0he6B1Mk1h9kh4MFv0rXqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797844895;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PRCs0UeKrWEVHUG5LHVagNqGo5RIcbLt3qH1b54EVTM=;
-	b=f/K9mCBUgVecJzblTPceJUrcyJt0KDDJ2jYwM3Hf6BACnesC0FijsmhsjPX2GLxgR7K+
-	 xZX0U83xqRTSVXOsFpTOcAEdoRKh3/RH172skfdDHkm3Y0tyU1abeb+RoZez8LYN4Arpv
-	 UJtWs5VfUtYjeOqNv+BSYRE4Sw857Q5JDXTQN1tCE4larmMr/a8xP2QscXf6pDPz9adNa
-	 7fVFeihGSgdZB/QotjFTmLmYWD+wWi/Fin0Y6OSafjgeYg9e3xXIaBBQgnPFlbAU+TQtA
-	 Uf2jGsA+zkSnL/MD8BnCEpI6rZosVWJWLgBAEOlZEDRsgnpL7hvlOVehN+eOm5QauwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845389;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=W/5pKLQxvlvngaDvXyhWmHXrOXFUQVu7Ix7/2IFCCKc=;
+	b=zIXRL92N81EIZUjOM6c0Q/McE7dl/BCI42DWdEaq84kGrsBY/o0f8pLjipgbb34Z170G
+	 Nn39r48bgqSy2wSB4/cl+eXLSIHFX3ZQY8k0ra1mBHH/q8mRRiMrO2R4redr0Gf7p00bo
+	 A2kalgPpB4gIwha95rT8d6Xp6sEyN1eZi8tOC7dYoh0DnPKlVBFn55B5+lTkXtmqiA5uo
+	 FjF+E0Bcv9yAz/vsLhEouT8wV5rzlps3BWbpIhUT7paF7/gTr0OLRgJdxKKPEY8VMV9fo
+	 sbyUEkBsnKMYPczWMb9WxjWJxjNYKtbFHnrF34G/kfw6O/FgUro1wmwk/MEhRp08FLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gogntsS9;
-	arc=none smtp.remote-ip=95.215.58.117
-Received: from mta1.migadu.com (out-117.mta1.migadu.com [95.215.58.117])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fdomgss8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15800606A332
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 09:21:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15800606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2D5606A338
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 09:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gogntsS9
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Zk7Fo/10QhAflvGA98OtlcNM70XwPgLuJtAjVim1DXA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797844892; v=1; x=1798449692;
- b=gogntsS9HBatFBdQLWSp2zcDm8Vo4RVOm2GeJU1L12loBU0sgy98WhWKMuPi/tRd8ZsueCUx
- EdvfUJ5A0bSScjXroWt5ZZM2xMNYH+JbwkS7VBzfqW9VORBL+k1IYjWyhdEiLtL68AW0QX5JgpK
- yk+siTogcHD8ZWDWsfTr8Z3E=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6194c8d98593a0fe;
-	Mon, 21 Dec 2026 09:21:32 +0000
-X-Mizu-Trace-ID: 6194c8d98593a0fe
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Jeremy Fareau <jeremy.fareau@gmail.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: restore the control frame filter after restart in monitor mode
-Date: Mon, 21 Dec 2026 10:21:30 +0100
-Message-ID: <20261221092130.278246-1-luka.gejak@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221064618.29704-1-jeremy.fareau@gmail.com>
-References: <20261221064618.29704-1-jeremy.fareau@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fdomgss8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A0EF1F000DD
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 09:29:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797845389;
+	bh=W/5pKLQxvlvngaDvXyhWmHXrOXFUQVu7Ix7/2IFCCKc=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=Fdomgss8jB23lFAEwJ/51zBpTv9vKBSl695nfk4vDHBt04JRElEt37nSwrHJdH4A5
+	 JPCgpLtzeaLm6ImQF68IfkuRdi67uKU/JyhhVjFz6k7VDz6dnbFzMFu9Is0tLl0EGO
+	 ms5MQ9hmBuDHBZS+gfsSH371i0I3t+hrl57Pt0vmoLQfaTqVBMQYzMKrFwmGZF5s5q
+	 43wSWZF6YhypHQxnbbDJtYlgNwqx/rQC//HZLfy5H2RX6uS0yEp7OgYXsRAGnrrN+q
+	 ra8UCOJJPi3UbCuq4qRN3y1T7//T0b/JuOIZUthIxsIq8XWT1aWywcmYFNSHXxpJjF
+	 W6EGjMHKOgyWA==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3be058bbc73so14167241fa.1
+        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 01:29:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFElueIl5zou4OTJlEoXexdxNwdiyuNMbQZURRZOEhNvqHu1JYCsk6rhsQD0RIevu1frhuMDw2JQlT83xafNQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQ2cpGV0NMdxcnvCMK6fpWqQT6VOeMPimThvTdA8V8bGuyuTPK
+	Y7tyqn2njNb+L6rKKMAGgM5vJLASAkwvfz4TArsIAtggzMJi8/qj5zEsYwCbGLhi/B82VqFnkYj
+	MrWaXoonTKp4m0pfQ4UUFJyu7KA3HraU=
+X-Received: by 2002:a2e:9a16:0:b0:3b4:9bfd:b702 with SMTP id
+ 38308e7fff4ca-3be727149b9mr14852981fa.7.1797845387785; Mon, 21 Dec 2026
+ 01:29:47 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -68,46 +59,79 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261214074916.1544409-1-wens@kernel.org>
+In-Reply-To: <20261214074916.1544409-1-wens@kernel.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Mon, 21 Dec 2026 17:29:34 +0800
+X-Gmail-Original-Message-ID: <CAGb2v65W9OQYpNoe+ZneiGS80ZDv897=svKWRmQ6p9NKLYCR8w@mail.gmail.com>
+X-Gm-Features: Aa3M54ospKSQZjIOa5h_2W6TDJqiKPVyO_19gC0kzPZvEwcagjuDwUREWjevgNc
+Message-ID: <CAGb2v65W9OQYpNoe+ZneiGS80ZDv897=svKWRmQ6p9NKLYCR8w@mail.gmail.com>
+Subject: Re: [PATCH] wireless-regdb: Add ETSI as the DFS region for India (IN)
+To: wireless-regdb@lists.infradead.org
+Cc: Ankit Dange <ankitdange37@gmail.com>, Ping-Ke Shih <pkshih@realtek.com>, 
+	linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Jeremy,
+On Mon, Dec 14, 2026 at 3:49=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> wrot=
+e:
+>
+> TEC MTCTE Essential Requirements & TEC 38020 (Wi-Fi Access Points) design=
+ate
+> ETSI EN-301-893 (Clause 4.2.6 DFS) as India's primary 5 GHz RLAN/DFS
+> conformance standard.
 
-Thanks for the new version. One comment below.
+This should say:
 
-On Mon, 21 Dec 2026 08:46:18 +0200, Jeremy Fareau
-<jeremy.fareau@gmail.com> wrote:
+TEC MTCTE Annexures to Essential Requirements (TEC/TC/DD/TCP-222/2.26,
+Annexure-G3 item G3.2) specify ETSI EN 301 893 (or FCC CFR 47 Part 15.407)
+for 5 GHz RLAN/WLAN radio conformance.
 
-> diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-> index 0349fc5bc5cd..814026bf9926 100644
-> --- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-> +++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-> @@ -110,6 +110,19 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
+> Set ETSI as the DFS region for India.
 
-[ ... ]
+Set ETSI ... since it is the first option.
 
-> +	if (changed & IEEE80211_CONF_CHANGE_MONITOR &&
-> +	    test_bit(RTW_FLAG_POWERON, rtwdev->flags)) {
-> +		if (hw->conf.flags & IEEE80211_CONF_MONITOR)
-> +			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
-> +		else
-> +			rtw_write16(rtwdev, REG_RXFLTMAP1, rtwdev->hal.rxfltmap1);
-> +	}
+> Also update the links to the reference material.
+>
+> Reported-by: Ankit Dange <ankitdange37@gmail.com>
+> Link: https://lore.kernel.org/wireless-regdb/cab32383bff0af2e4b31a86422d2=
+0d71.ankitdange37@gmail.com/
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+> ---
+>  db.txt | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+>
+> diff --git a/db.txt b/db.txt
+> index 1116f4b..bdadf46 100644
+> --- a/db.txt
+> +++ b/db.txt
+> @@ -1035,9 +1035,13 @@ country IM: DFS-ETSI
+>         (5945 - 6425 @ 320), (23), NO-OUTDOOR
+>
+>  # Source:
+> -# https://dot.gov.in/spectrummanagement/delicensing-24-24835-ghz-band-gs=
+r-45-e-5150-5350-ghz-gsr-46-e-and-5725-5875-ghz
+> -# https://dot.gov.in/spectrummanagement/license-exemption-5-ghz-gsr-1048=
+e-dated-22102018
+> -country IN:
+> +# WPC Compendium of Subordinate Legislations (2.4 GHz, 5 GHz)
+> +# https://www.dot.gov.in/static/uploads/2025/07/84f33f09e137fa81930f44bc=
+d5f2d238.pdf
+> +# G.S.R. 47(E) (Lower 6 GHz, Jan 2026):
 
-What happens if the user brings up the first monitor interface without
-the control flag? mac80211 calls configure_filter() with FIF_CONTROL clear,
-but then calls config() with IEEE80211_CONF_MONITOR set. On an 8812AU
-this changes the filter from 0x0400 to 0xffff and the user starts
-receiving control frames even though they haven't requested them.
+And will drop the trailing colon.
 
-I think the same applies to your question about two monitor interfaces.
-Once the last monitor requesting control frames goes away, we should
-restore the normal filter.
-
-Maybe we could remember the FIF_CONTROL state from configure_filter()
-in a flag as discussed for v1, and use that when restoring the register
-after power on.
-
-https://lore.kernel.org/linux-wireless/DM216XAEDYAN.IZDPPZ4YWPLG@linux.dev/
-
-Best regards,
-Luka Gejak
+> +# https://www.dot.gov.in/static/uploads/2026/02/88f0ac8c74eb6f6907934d17=
+d0015ab5.pdf
+> +# TEC MTCTE Annexures to Essential Requirements (TEC/TC/DD/TCP-222/2.26,=
+ Dec 2024)
+> +# https://www.tec.gov.in/pdf/ERs/downloadDocument_Annexures_to_ER-Dec202=
+4.pdf
+> +country IN: DFS-ETSI
+>         (2402 - 2482 @ 40), (30)
+>         (5150 - 5250 @ 80), (30)
+>         (5250 - 5350 @ 80), (24), DFS
+> --
+> 2.53.0
+>
