@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875065;
-	b=qy6nL0ZWTCoJML9a59eHtNOO2LPXSw0AtVetkPJ9nJdaeaol+S7C98ATRUFZLrN4PPVt
-	 vtdBW560WCtFFRVcHgxB/oMv3Q4swQKuCQJ98LwVZtMCUmsQtlwJg3fNSEkdIs1e+muZ0
-	 U8/OkG2k5yg2xJIagJUzEMDmzTFg2lf1Vb4qJg+iL02L/JjJCMJvrLKHUKbKcaEv8AvBJ
-	 bfVYOhHshPeEVy3sBu5+/DmCFMckRPVt8OYGQtO6LFsFuQThsRzz54Es/KaFGYLkqtSTu
-	 W+nRvHi7JdiN7taiTvAmj70bobfhQyZe7nKOxtjKRz15Po0lKvvHfjMzFe9hrr9ve2Q==
+	t=1797875090;
+	b=KmKfP2LZLHUNHShqDE5TjNY2PrnwWSlvGgLzprl8Ys47XUSENvcT6hgZDTxnoIoUaG8h
+	 2sWfAT5Iflbb/ttNLKAfQcarv5h3xIfD5VaV4X5foV4hvLjAlbJAnfs2IT0Fhq/27XXil
+	 a2YoVnOFsWccohrUdvsmga7Bh1AncjmOFr8tRGyVrUeROoTzpVU4kIYHuAC9mMyFJcfpu
+	 uQirx1b8UHBW0d1x5anjzqaK8+I2+jtH97GinoGXUpIN8ZOodMDayI8qAhAaItbBFaso/
+	 WsvN9mgg85bbdO4jsWBNott9uA+yXd16viTghl/9WYYi9zLq+DxFJmjpNvaNioCnuKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875065;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=AHK+Dtl7f41euqtcwMWbmLb/VSWrQFN8w8vL6BlmK0c=;
-	b=xOZqDqXZrF7CIDz28+RwAx/3Xw714XvwTENV/yE/drTT2Z/N/gPrOCtJwatu0RtOUwCE
-	 h1fDmP0jHqMeOjk9oU1fsYLY+8iZg3TvAJ6+4u/pW6zTXgs/pRoFMAywz+BLS6pcKHBcB
-	 1OJXMU8BirZCTpXpld1L5WqkyDatqdJD3YhMLSSa2PqhIQxpQ4cNKecV5aZRuqFR0m5Iq
-	 E/YF3oHNHyUDOeZkp4kktf5LQjE0YDr5C+H1qje1qEPTPANbt8JSDciKLF1jcgQ6eQ7u9
-	 Q4ZMUhK54kJaASNPvdgVZNA1rJb+jLqUGfAZ/wx1Rrw0R5AUiKUL5MthIRQJZ7YD9zg==
+	bh=jO44WvIBuoBU6i2BKwimEB9Zbt/M0ocU+4UkhpFuefY=;
+	b=lLb6VmuoBze+oJ7a06F7Sz+NgAaa1IcsPGmSQdog70fQM3YHKWjr9LBvmq9kQrY+AiKf
+	 nazaMqh/auWpb4EnbVwtpvU63Ar3MNm0RknqJIY1DJ54hjaG/VL4P7OGpgww9GjKIrM6+
+	 Tt4oK8L0DwR1ZrE9dnYr8yvAHMz/b12zWZ24Hac5vvD+vNA9uPEyASxrhQ3KCaT07wtT9
+	 hjd+P5RAkUsE0TjLZ9LvxYq/QBenHrKOpH19BX627vXmHj+NQoaeMtaQ6W7pmc60cZ7J+
+	 gQV0oYVwPYLOvkEi/+KDeBG12CxO4/DsvDB0C85M+UT5xnHOkq6mw9zNvBJ4/4TTPYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qgq6EFQ+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek+Z+RIL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854AD60887FA;
-	Mon, 21 Dec 2026 17:44:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB366073D33;
+	Mon, 21 Dec 2026 17:44:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qgq6EFQ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECBD11F000DA;
-	Mon, 21 Dec 2026 17:44:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ek+Z+RIL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3469A1F000D9;
+	Mon, 21 Dec 2026 17:44:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875065;
-	bh=AHK+Dtl7f41euqtcwMWbmLb/VSWrQFN8w8vL6BlmK0c=;
+	s=k20260515; t=1797875090;
+	bh=jO44WvIBuoBU6i2BKwimEB9Zbt/M0ocU+4UkhpFuefY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qgq6EFQ+W98XVSxaT4XIDYl0wu5HBSmeTCswAJRimAXhJmnt0C07KmKk7fxgWoEXj
-	 tLURGjBw5hzZsaMAAtNywvp6C9AFKDJiGxaXy9ETNvvpFmtkXU4LL3YRBXowfX7w9c
-	 rGVSJ5Tju4TAm1S6nFBflXU/lzlUpj4Qi9RmnvXoR9Bu30wm1eZpREqCN35tU85yIk
-	 woU9IR6lpEFHpcGFvURHh1MhZHNOnMryUWU16IxxNbTtO0HJxWiaNYfJpqIcDMl/KM
-	 XHRQyiN4Kgcs8zqlSxIZfNm4bnWU9P/LHPm6CgJD6kfChk7iWlx89q8yopBMKmOTIG
-	 tbdUe3Rs0LXFg==
+	b=ek+Z+RILJthrRMVfjsD/ranWAHJVTDxp29lfsF2pDTHjw8GbEsNwTI92phAsyQotz
+	 GPtKDtESc6i18e1IaeHKoCeJP1gSHNq8wF+377S9a6Q7YBxrEwdCmZfW1It4EzwCzi
+	 +CrKrE+O4MFh4YXH1nE+qhtTQYV660YKjWnMmW2YX1l8iGLi2F25S3vaKvSK1tIwe2
+	 eb7/WELjBazOL4vEA1VCqT/n1zkL8YBnU+vw5+DEP04tenNz7Qv794fgXEwAOfGqj/
+	 PVOM5VDN65JLd5jzG4e9ejLBqNz1h2UQrxKcGp86PqDAnPdNQXltAlPEJSYECGDIn6
+	 YIxtKwhgT9qkQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	tony0620emma@gmail.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -55,9 +55,9 @@ Cc: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: rtw88: use firmware MAC address as fallback
-Date: Mon, 21 Dec 2026 12:05:36 -0500
-Message-ID: <20261221171316.1184659-1021-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: ath12k: use per-device max QMI chunk size
+Date: Mon, 21 Dec 2026 12:05:51 -0500
+Message-ID: <20261221171316.1184659-1036-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,407 +76,425 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
-[ Upstream commit 0fe85a5f9ef3e07a1c656890e7033efe98daffa0 ]
+[ Upstream commit 4e286c780d75831a169b0489afd015214838affd ]
 
-Some devices provide the Wi-Fi MAC address through firmware instead of
-storing a valid address in the Wi-Fi chip efuse.
+When a target memory chunk fails to allocate, ath12k_qmi_alloc_chunk()
+compares the requested chunk size against ATH12K_QMI_MAX_CHUNK_SIZE to
+decide whether to ask the firmware to retry with smaller chunks
+(-EAGAIN) or to give up (-ENOMEM). This threshold is the boundary that
+tells a first (big) request apart from a retry (small) request, so it
+has to match the size the firmware actually falls back to on retry.
 
-This is the case on the Xiaomi Mi Box 4, which uses an Amlogic S905L
-SoC and an RTL8723DS Wi-Fi chip. The Wi-Fi MAC address is stored in the
-S905L efuse rather than the RTL8723DS efuse and is provided to the
-device through firmware.
+That fallback size is not the same across all firmware, though. On
+WCN7850 and QCC2072 the firmware splits the request into 512 KB chunks
+on retry, whereas on QCN9274, IPQ5332 and IPQ5424 the firmware retries
+with larger 2 MB segments instead of 512 KB. A single hardcoded 2 MB
+threshold is therefore wrong for the former, and a hardcoded 512 KB
+threshold would be wrong for the latter.
 
-Try to read the MAC address from firmware before falling back to a
-randomly generated address.
+Replace the hardcoded ATH12K_QMI_MAX_CHUNK_SIZE with a per-device
+qmi_max_chunk_size parameter: SZ_512K for WCN7850 and QCC2072, SZ_2M for
+QCN9274, IPQ5332 and IPQ5424. No functional change for the latter (the
+value stays 2 MB); the former now use the correct 512 KB boundary.
 
-Signed-off-by: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260902031408.4155609-1-raspberrykan@stu.hqu.edu.cn
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3
+Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1
+
+Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260730-ath12k-align-qmi-memory-v1-1-0fef98dda614@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree, Linux 7.3.6.
-It is a small hardware workaround so rtw88 uses the platform-supplied
-MAC when the chip eFuse address is invalid, instead of inventing a new
-random address on every probe.
+Backport `4e286c780d75` to the checked-out **Linux v7.3.6** tree. On
+WCN7850 and QCC2072, a failed 1 MiB allocation illustrates the bug. The
+driver returns `-ENOMEM` and exits the firmware callback without sending
+a response. Both devices can retry with 512 KiB chunks. The patch lets
+the driver send the existing retry response, so firmware bring-up can
+continue. It applies cleanly, and both changed C files compiled against
+this checkout. [Allocation decision](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2658) · [Firmware
+callback](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3875)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+### Phase 1 — Commit message
 
-**Step 1.1**
-Record: [wifi: rtw88] [use] [firmware MAC address as fallback when the
-chip eFuse MAC is invalid]. The verb is not “fix”, but the body
-describes incorrect handling of boards whose MAC does not live in the
-Wi-Fi eFuse.
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `wifi: ath12k`. Verb `use`. The stated intent is to
+select the QMI retry threshold for each device. |
+| 1.2 | `Tested-on` WCN7850 hw2.0 PCI, firmware
+`WLAN.HMT.1.1.c5-00302-QCAHMTSWPL_V1.0_V2.0_SILICONZ-1.115823.3`.
+`Tested-on` QCC2072 hw1.0 PCI, firmware
+`WLAN.COL.1.0.c2-00074-QCACOLSWPL_V1_TO_SILICONZ-1`. `Signed-off-by`
+Baochen Qiang `<baochen.qiang@oss.qualcomm.com>`. `Reviewed-by`
+Rameshkumar Sundaram `<rameshkumar.sundaram@oss.qualcomm.com>`. `Signed-
+off-by` Jeff Johnson `<jeff.johnson@oss.qualcomm.com>`. The `Link`
+points to the [original
+submission](https://patch.msgid.link/20260730-ath12k-align-qmi-
+memory-v1-1-0fef98dda614@oss.qualcomm.com). No `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` appears. |
+| 1.3 | The author identifies a mismatch between the driver's 2 MiB
+cutoff and the 512 KiB retry size of two firmware families. The symptom
+is a recoverable allocation failure being treated as terminal. The
+message gives firmware builds but no affected kernel version, incident
+trace, or failure frequency. |
+| 1.4 | This is a correctness fix despite the neutral subject. It
+changes whether the host answers a firmware memory request after
+allocation fails. |
 
-**Step 1.2**
-Record:
-- Signed-off-by: YuChia-Kan <raspberrykan@stu.hqu.edu.cn> (author)
-- Acked-by: Ping-Ke Shih <pkshih@realtek.com> (rtw88 maintainer)
-- Link: https://patch.msgid.link/20260902031408.4155609-1-
-  raspberrykan@stu.hqu.edu.cn
-- Signed-off-by: Ping-Ke Shih <pkshih@realtek.com> (committer)
-- No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc: stable tag.
-  Absence of Fixes: and Cc: stable is expected for this review and is
-  not a negative signal.
-- Upstream commit in this repository’s history (not an ancestor of
-  HEAD): `0fe85a5f9ef3e` (“wifi: rtw88: use firmware MAC address as
-  fallback”), committed 2026-09-08, present in v7.4-rc4.
+### Phase 2 — Diff
 
-**Step 1.3**
-Record: On the Xiaomi Mi Box 4 (Amlogic S905L + RTL8723DS), the Wi-Fi
-MAC is stored in the SoC eFuse and handed to the SDIO device by platform
-firmware. The RTL8723DS eFuse has no valid address. Today
-`rtw_chip_efuse_info_setup()` treats that as fatal to the address and
-calls `eth_random_addr()`, so the permanent MAC changes every probe.
-Symptom: the interface comes up with a locally administered random MAC
-instead of the factory address. No crash, oops, or version range is
-stated. Root cause, as the author later clarified on the list: the
-driver never consults the address the platform firmware already attached
-to the device.
+| Step | Record: |
+|---|---|
+| 2.1 | `hw.h` +1/−0, `qmi.c` +1/−2, `wifi7/hw.c` +7/−0. Total **+9/−2**
+in one driver. `ath12k_qmi_alloc_chunk()` is the only function modified.
+|
+| 2.2 | The header hunk adds a private `u32` field. Two QMI hunks remove
+the global constant and read the field after `dma_alloc_coherent()`
+fails. The hardware-table file adds `<linux/sizes.h>` and six
+initializers. WCN7850 hw2.0 and QCC2072 hw1.0 get `SZ_512K`. QCN9274
+hw1.0 and hw2.0, IPQ5332 hw1.0, and IPQ5424 hw1.0 get `SZ_2M`. |
+| 2.3 | The strict `>` comparison makes the affected interval **greater
+than 512 KiB through exactly 2 MiB**. On the two affected devices,
+failure in that interval now produces `-EAGAIN`. A failed allocation of
+exactly 512 KiB still produces `-ENOMEM`, so a failed fallback-size
+request cannot keep requesting the same retry through this branch. |
+| 2.4 | Every entry in the local hardware table receives an explicit
+value. The patch changes one error-path comparison and uses the existing
+cleanup and response code. It introduces no locking, allocation, or
+userspace API change. [Hardware table](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/hw.c:358) |
 
-**Step 1.4**
-Record: This is a real bug fix worded as a fallback improvement. Devices
-that already have a valid eFuse MAC are unchanged. Devices with an
-invalid eFuse MAC and a firmware-provided address stop losing that
-address.
+### Phase 3 — Git history
 
-## PHASE 2: DIFF ANALYSIS
+| Step | Record: |
+|---|---|
+| 3.1 | `d889913205cf7` introduced both the 2 MiB constant and the
+comparison in the original ath12k driver, including WCN7850. The file is
+absent at v6.2 and contains the comparison at v6.3. Blame attributes the
+current helper to `786f34b5b4a40`, which moved the existing logic.
+`12048e2c052b1` later added the QCC2072 hardware parameters. |
+| 3.2 | There is no `Fixes` tag to follow. Inspection of `d889913205cf7`
+established the origin independently, and ancestry checks confirmed the
+driver introduction and both later changes are in local `HEAD`. |
+| 3.3 | `78cf6fd165729` established the `-EAGAIN` handling used here.
+`26d529b998617` changed the nearby log formatting. The candidate is
+patch 1 of 3 and has a standalone effect on this tree. |
+| 3.4 | Baochen Qiang co-developed the original driver, authored the
+QCC2072 parameter table, and authored `303c017821d88` on the same QMI
+memory path. The local maintainer entry names Jeff Johnson, who signed
+off on this patch. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:22297) |
+| 3.5 | The local tree contains the allocator, retry translation,
+firmware response, and all six hardware entries. Neither later series
+commit supplies a prerequisite. |
 
-**Step 2.1**
-Record: One file, `drivers/net/wireless/realtek/rtw88/main.c`, +5/−2.
-Function modified: `rtw_chip_efuse_info_setup()`. Single-file surgical
-change.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2**
-Record: Before, an invalid `efuse->addr` was always replaced with
-`eth_random_addr()` and a warning. After, the same invalid address is
-passed to `device_get_mac_address(rtwdev->dev, efuse->addr)`. That
-helper returns 0 and stores the address when firmware node or nvmem
-supplies a valid MAC, and a negative errno otherwise. A non-zero return
-still randomizes and warns. This runs on the existing probe-time eFuse
-setup path, only when the eFuse MAC is already invalid.
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the exact patch ID. Its revision search found
+v1, posted July 30, 2026. The six-message thread contains Rameshkumar
+Sundaram’s series review and Jeff Johnson’s upstream application reply.
+It contains no objection, requested change, or stable nomination.
+[Review reply](https://lore.kernel.org/ath12k/65b0de31-7bce-4ef7-af43-
+7f298d867bc9@oss.qualcomm.com/) · [Maintainer reply](https://lore.kernel
+.org/ath12k/179035001448.3875741.8716218454908283754.b4-
+ty@oss.qualcomm.com/) |
+| 4.2 | `b4 dig -w` identified Baochen Qiang, Jeff Johnson, `linux-
+wireless@vger.kernel.org`, and `ath12k@lists.infradead.org`. Both lists
+match the local ath12k maintainer entry. |
+| 4.3 | The commit links to the submission. I found no independent
+incident report for a failed allocation in the changed size interval.
+Earlier commit `303c017821d88` does provide WCN7850 logs showing
+firmware requesting 524,288-byte segments after the host declined a
+large allocation. That corroborates the fallback size. Its reported
+resume crash had a separate cause. [Earlier WCN7850 report](https://lore
+.kernel.org/ath12k/20240419034034.2842-1-quic_bqiang@quicinc.com/) |
+| 4.4 | Patch 2, `a1af8645cf2dc`, clears stale address and size fields
+after free. Patch 3, `f7f05c443361e`, aligns target memory to 64 KiB.
+The series’ firmware-crash report concerns alignment. Patch 1
+independently corrects retry negotiation. [Series cover
+letter](https://lore.kernel.org/ath12k/20260730-ath12k-align-qmi-
+memory-v1-0-0fef98dda614@oss.qualcomm.com/) |
+| 4.5 | The stable archive returned “No results found” for the exact
+subject and for a search combining `target_mem_delayed` with the
+affected devices. I found no stable-specific technical objection or
+nomination in those searches. |
 
-**Step 2.3**
-Record: Hardware workaround / logic fix. `device_get_mac_address()` in
-this tree returns 0 only after `is_valid_ether_addr()` succeeds
-(`fwnode_get_mac_addr()` and `nvmem_get_mac_address()` both reject
-invalid addresses). A NULL firmware node makes
-`fwnode_property_read_int_array()` return `-EINVAL`, so devices with no
-firmware MAC still fall through to random. The helper is declared in
-`include/linux/etherdevice.h`, which this file already uses via
-`mac80211.h` → `ieee80211.h` (`eth_random_addr`, `is_valid_ether_addr`).
+### Phase 5 — Code semantics
 
-**Step 2.4**
-Record: The change is obviously correct and minimal. Regression risk is
-low. Cards with a valid eFuse MAC never enter the branch. Cards with an
-invalid eFuse MAC and no firmware/nvmem address keep today’s random MAC.
-The only behavior change is: invalid eFuse plus a valid `mac-address` /
-`local-mac-address` / `address` property or `mac-address` nvmem cell on
-that device now uses that address. `rtwdev->dev` for SDIO is
-`&sdio_func->dev`, so the lookup is on the Wi-Fi function, not a parent
-Ethernet node. If nvmem returns `-EPROBE_DEFER`, the driver still
-randomizes and continues, which matches current behavior rather than
-making probe fail.
+| Step | Record: |
+|---|---|
+| 5.1 | The sole modified function is `ath12k_qmi_alloc_chunk()`. The
+other changes are a structure member and constant table data. |
+| 5.2 | `ath12k_qmi_alloc_target_mem_chunk()` is its sole direct caller,
+with one call site for ordinary supported regions and one for new MLO
+global chunks. It holds the hardware-group mutex. The firmware
+indication is dispatched from QMI receive work. [Call
+sites](/home/sasha/linux-cve/drivers/net/wireless/ath/ath12k/qmi.c:2677)
+· [QMI receive worker](/home/sasha/linux-
+cve/drivers/soc/qcom/qmi_interface.c:523) |
+| 5.3 | The helper reuses matching memory or calls
+`dma_alloc_coherent()`. On a retryable failure it sets
+`target_mem_delayed`, calls `ath12k_qmi_free_target_mem_chunk()`, and
+returns `-EAGAIN`. The caller translates that return to zero so the
+callback can post the response event. It propagates `-ENOMEM`. [Return
+handling](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2763) |
+| 5.4 | `QMI_WLFW_REQUEST_MEM_IND_V01` invokes
+`ath12k_qmi_msg_mem_request_cb()`. On the dynamic-memory path, a
+terminal error exits before the event is posted. The retry path posts
+`ATH12K_QMI_EVENT_REQUEST_MEM`, and the worker sends a response with
+zero memory segments, allowing firmware to request smaller chunks. This
+is reachable during firmware bring-up or reload. I found no direct
+unprivileged userspace entry point. [Callback](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3841) · [Response
+construction](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2463) |
+| 5.5 | A driver-wide search found one use of the ath12k threshold in
+executable code. The sibling ath11k driver also supports delayed memory
+requests, using segment count to identify them. [ath11k
+allocator](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath11k/qmi.c:1979) |
 
-## PHASE 3: GIT HISTORY
+### Phase 6 — Local applicability
 
-**Step 3.1**
-Record: The random-MAC block was introduced by `0a999d82b782b` (“wifi:
-rtw88: Use random MAC when efuse MAC invalid”, Chris Morgan, committed
-2023-12-12). `git blame` attributes lines 2062–2065 of `main.c` to that
-commit. It is an ancestor of HEAD. That commit exists because an
-all-`0xff` eFuse MAC (`ff:ff:ff:ff:ff:ff` is not a valid unicast
-address) made NetworkManager fail to connect on an rtw8821cs board.
-Randomization fixed association and left the stable factory address
-unused when firmware has one.
+| Step | Record: |
+|---|---|
+| 6.1 | `HEAD` is exactly **v7.3.6**, `1a0388846138`. The checkout
+contains the hardcoded comparison and PCI support for both affected
+hardware revisions. [Local comparison](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:2658) · [PCI revision
+selection](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/wifi7/pci.c:134) |
+| 6.2 | `git apply --check --verbose` passed. Two table hunks applied
+with a one-line offset. I then applied the patch to an isolated copy of
+the local driver and compiled `qmi.o` and `wifi7/hw.o` against this
+checkout. No backport edit was required. |
+| 6.3 | The local source still has a single 2 MiB threshold. The path-
+limited history and inspection of the error path found no equivalent
+fix. |
 
-**Step 3.2**
-Record: No Fixes: tag. The behavior this patch corrects is the fallback
-added by `0a999d82b782b`, which is in this tree. Not applicable beyond
-that.
+### Phase 7 — Subsystem
 
-**Step 3.3**
-Record: Recent `main.c` history in this tree is unrelated (beacon
-alignment, DTIM, macid, TX reports, AP/adhoc). `rtw8703b.c` already has
-its own `try_mac_from_devicetree()` using `of_get_mac_address()`, called
-from `rtw8703b_read_efuse()` before the common random fallback. That
-path is unchanged: if 8703b already stored a valid DT MAC,
-`is_valid_ether_addr()` skips the new call. Standalone commit, not part
-of a numbered series.
+| Step | Record: |
+|---|---|
+| 7.1 | **IMPORTANT**, hardware-specific wireless networking. The
+failure affects availability of the supported Wi-Fi device during
+firmware initialization. |
+| 7.2 | The driver is actively maintained. The latest 20 local ath12k
+history entries include IRQ cleanup, DMA handling, and TX fixes. The
+most recent entries are dated November 23, 2026. |
 
-**Step 3.4**
-Record: Author YuChia-Kan has no other rtw88 commits in this repository.
-Ping-Ke Shih, the rtw88 maintainer, acked the patch and committed it.
-His other `main.c` commits are ordinary driver maintenance.
+### Phase 8 — Impact and risk
 
-**Step 3.5**
-Record: No prerequisite commit. `device_get_mac_address()` and the
-random-MAC fallback both exist here. The patch applies on its own. `git
-merge-base --is-ancestor 0fe85a5f9ef3e HEAD` is false. The same commit
-is an ancestor of `v7.4-rc4`. The only later `main.c` change on that
-line is `0bc4a591d152e` (“move the bmc high queue decision to tx.c”),
-which does not touch this fallback.
+| Step | Record: |
+|---|---|
+| 8.1 | The affected population is users of `CONFIG_ATH12K` with WCN7850
+hw2.0 or QCC2072 hw1.0 using host-allocated QMI memory. Fixed-memory
+assignment takes a separate branch. [Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/Kconfig:2) · [Memory-path
+selection](/home/sasha/linux-
+cve/drivers/net/wireless/ath/ath12k/qmi.c:3867) |
+| 8.2 | Firmware must request a chunk in the affected interval and
+coherent DMA allocation must fail. This is an allocation failure during
+a device operation. Its frequency in deployed systems is unverified. |
+| 8.3 | **HIGH for device availability.** The verified failure is that
+the driver drops the memory request without sending the response needed
+for fallback. This can leave Wi-Fi unavailable during bring-up or
+reload. I found no evidence attributing a host crash, corruption, or
+security failure to this threshold. |
+| 8.4 | **High benefit for affected devices, low regression risk.** The
+patch restores an existing recovery path. A boundary test of the actual
+helper covered all six hardware entries, seven request sizes, and
+allocation success and failure. All 84 cases passed on each of the
+original and patched versions. DMA and cleanup were stubbed for this
+test. |
 
-## PHASE 4: MAILING LIST
+### Phase 9 — Stable criteria and decision
 
-**Step 4.1**
-Record: `b4 dig` cannot be used: `0fe85a5f9ef3e` is not in HEAD, and `b4
-dig` takes a local commit-ish. The thread was retrieved with `b4 mbox`
-for `20260902031408.4155609-1-raspberrykan@stu.hqu.edu.cn` (8 messages).
-Revisions: v1 (2026-09-01) used an undeclared `mac_ret` and did not name
-the board. Ping-Ke Shih rejected that and asked for the board and chip.
-v2 (2026-09-02) dropped `mac_ret` and is the code that was committed. v3
-only added the Mi Box 4 / S905L / RTL8723DS paragraph. Applied version
-is v3. No NAK of v3. No reviewer asked for Cc: stable. The author said
-an earlier form was tested on a Mi Box 4 tree, and that v2 was compile-
-checked after the `mac_ret` bug. v2 and v3 have the same diff.
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** a locally verified dropped response, a
+documented firmware fallback, testing reported on both affected devices,
+subsystem review, clean application, and successful compilation.
+**Limits:** field incidence and on-device testing of a failure
+specifically inside the changed interval are unverified. |
+| 9.2 | The six criteria are evaluated below against the checked-out
+tree and its [stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9). |
+| 9.3 | The applicable exception is a device-specific firmware
+workaround for existing hardware. |
+| 9.4 | The local driver can recover from this allocation failure once
+it uses the correct threshold. The verified device-availability benefit
+justifies the small error-path change. |
 
-**Step 4.2**
-Record: Recipients were linux-wireless and Ping-Ke Shih. He is the
-subsystem maintainer; he acked v3 and applied it to rtw-next as
-`e1c844ef72c0`, which later landed in mainline as `0fe85a5f9ef3e`.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Strict boundary verified, both
+changed objects compiled, and hardware testing reported on both affected
+devices. |
+| Fixes a real user-affecting bug | PASS | Local `-ENOMEM` handling
+drops the firmware request before sending the fallback response. |
+| Important issue | PASS | The affected Wi-Fi device can fail to
+complete bring-up or reload. |
+| Small and contained | PASS | Three files in one driver, +9/−2, one
+executable comparison changed. |
+| No new feature or API | PASS | A private hardware parameter selects an
+existing recovery path. |
+| Applies to this tree | PASS | Exact upstream diff applied to v7.3.6
+and the changed objects built. |
 
-**Step 4.3**
-Record: No separate bugzilla or syzbot report. The report is the
-author’s: Xiaomi Mi Box 4, RTL8723DS, MAC in the S905L eFuse, delivered
-by platform firmware. Severity is wrong permanent MAC on every boot, not
-a crash. User count beyond that board was not stated.
+### Verification
 
-**Step 4.4**
-Record: Single patch, not a multi-patch series. v1’s compile bug was
-fixed before it was applied. No follow-up fix is in v7.4-rc4.
-
-**Step 4.5**
-Record: A web search of stable-list archives did not find this commit or
-a reason it was rejected. No stable nomination appears in the wireless
-thread. That search is not an exhaustive archive scan.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1**
-Record: Modified function: `rtw_chip_efuse_info_setup()`. No new
-function.
-
-**Step 5.2**
-Record: Only caller is `rtw_chip_info_setup()` in the same file. That is
-called from probe:
-- `rtw_sdio_probe()` in `sdio.c` (RTL8723DS)
-- `rtw_usb` probe in `usb.c`
-- PCI probe in `pci.c`
-
-Process context is driver probe, not interrupt context.
-`SET_IEEE80211_PERM_ADDR(hw, rtwdev->efuse.addr)` later publishes this
-address to mac80211.
-
-**Step 5.3**
-Record: The new callee is `device_get_mac_address()` →
-`fwnode_get_mac_address()` then `nvmem_get_mac_address()`. On failure
-the existing callees `eth_random_addr()` and `dev_warn()` still run.
-RTL8723D/8723DS copies the eFuse MAC in `rtw8723xs_efuse_parsing()` via
-`rtw8723x_read_efuse()` before this fallback.
-
-**Step 5.4**
-Record: Reachable on every rtw88 PCI/USB/SDIO probe. Userspace sees the
-result as the interface permanent MAC after `ieee80211_register_hw()`.
-The new call runs only when the eFuse address fails
-`is_valid_ether_addr()` (all-zero, multicast, or `ff:ff:ff:ff:ff:ff`).
-
-**Step 5.5**
-Record: `rtw8703b.c` already does the DT half of this for one chip with
-`of_get_mac_address()`. No second copy of the random fallback exists in
-`main.c`.
-
-## PHASE 6: THIS TREE
-
-**Step 6.1**
-Record: HEAD is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL =
-6`, 2026-11-23). The pre-fix code is at `main.c:2062-2065`.
-`drivers/net/wireless/realtek/rtw88/rtw8723ds.c` is present. The bug has
-been in-tree since the 2023 random-MAC fallback, which v7.3 inherited.
-v7.3-rc1 is 2026-08-30, before this patch was written; v7.3 (2026-10-18)
-and v7.3.6 do not contain `0fe85a5f9ef3e`. v7.4-rc4 does.
-
-**Step 6.2**
-Record: Clean apply. The blob of `main.c` at HEAD is
-`cd9254370fcc72c9f7bcca3361a848e22c1f733c`, the same blob the patch was
-written against (`index cd9254370fcc`). The hunk line (`@@ -2043`)
-matches this file. No rework needed.
-
-**Step 6.3**
-Record: `git log --grep` on the rtw88 path found no other “firmware MAC”
-fix. The 8703b DT read is a chip-specific subset, not a replacement for
-this common-path fix. RTL8723DS does not call
-`try_mac_from_devicetree()`.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1**
-Record: Wi-Fi driver, `drivers/net/wireless/realtek/rtw88/`.
-Criticality: IMPORTANT for users of these Realtek chips, peripheral
-relative to the whole kernel. RTL8723DS is a supported SDIO chip in this
-tree.
-
-**Step 7.2**
-Record: Actively maintained. The last 20 `main.c` commits are ongoing
-driver fixes, and Ping-Ke Shih is still committing to the driver.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1**
-Record: Driver-specific. Every rtw88 device with an invalid eFuse MAC is
-affected; devices whose platform firmware or nvmem supplies a MAC are
-the ones whose behavior changes. Named case: Xiaomi Mi Box 4 /
-RTL8723DS. Other boards with a blank Realtek eFuse and a `local-mac-
-address` on the Wi-Fi node get the same fix. Valid-eFuse cards are
-unaffected.
-
-**Step 8.2**
-Record: Trigger is device probe, every boot, when the eFuse MAC is
-invalid. Not timing-dependent. An unprivileged user cannot trigger it;
-it happens before the interface is registered. For the Mi Box 4 it
-happens on every boot.
-
-**Step 8.3**
-Record: Failure mode is a wrong, unstable permanent MAC
-(`eth_random_addr()` sets a new locally administered address every
-probe). That breaks DHCP reservations, MAC filtering, and any setup
-bound to the factory address. It is not an oops, deadlock, or memory-
-safety bug. Severity: MEDIUM as a hardware-identity bug, which this
-tree’s stable rules list as a hardware quirk.
-
-**Step 8.4**
-Record: Benefit is high for the affected boards and zero for everyone
-else. Risk is very low: five lines, existing helper, failure path
-unchanged, maintainer-acked, already in v7.4 with no fixup. Benefit
-outweighs risk.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1**
-
-For:
-- Real boards lose the factory MAC and get a new random one every probe.
-- Stable rules in this tree explicitly accept hardware quirks.
-- Fix is 5 lines, correct against the `int` return of
-  `device_get_mac_address()`, and limited to the already-invalid eFuse
-  path.
-- rtw88 maintainer acked and applied it; v1’s compile break was fixed
-  before commit.
-- RTL8723DS, the fallback, and `device_get_mac_address()` all exist in
-  7.3.6. The patch matches this file’s blob exactly.
-- In mainline since v7.4-rc, with no follow-up fix to the fallback.
-
-Against:
-- Not a crash, hang, corruption, or security bug. Association already
-  works because of the 2023 random-MAC fallback.
-- No Cc: stable and no separate bug tracker. That is not grounds for
-  rejection by itself.
-- If the MAC lives only in nvmem and the cell is not ready,
-  `-EPROBE_DEFER` is swallowed and a random MAC is kept. Same outcome as
-  7.3.6 today. The Mi Box 4 path is a firmware-node property, which does
-  not defer.
-
-Unresolved: No stable-list discussion was found. The author’s hardware
-test was of the pre-v2 logic on a personal tree; v2/v3 are that logic
-with the undeclared variable removed, and they confirmed it compiles.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS. Return-value polarity matches
-   this tree; maintainer acked; author tested the equivalent logic on
-   the Mi Box 4 and compile-checked the committed form.
-2. Fixes a real bug that affects users? PASS. Factory MAC from platform
-   firmware is discarded.
-3. Important issue? PASS as a hardware quirk (stable-kernel-rules.rst
-   lists hardware quirks with oops and data corruption). Not a crash.
-4. Small and contained? PASS. +5/−2, one function.
-5. No new features or APIs? PASS. Uses the existing
-   `device_get_mac_address()` helper. No sysfs, module parameter, or
-   userspace API.
-6. Applies to this tree? PASS. Same `main.c` blob as the upstream patch
-   base; prerequisite code is in v7.3.6.
-
-**Step 9.3**
-Record: Hardware quirk / workaround for boards whose Wi-Fi MAC is
-provided by platform firmware rather than the chip eFuse. Not a new
-device ID, DT blob, build fix, or documentation change.
-
-**Step 9.4**
-Linux 7.3.6 has the bug, the chip driver, and the helper. The upstream
-fix is already in v7.4 and drops in cleanly. It restores the stable
-factory MAC on probe and leaves every other rtw88 device on its current
-path.
-
-## Verification
-
-- [Phase 1] Parsed the provided message and `git show -s --format=fuller
-  0fe85a5f9ef3e`. Tags match. No Fixes:, Reported-by:, or Cc: stable.
-- [Phase 2] Diff is `rtw_chip_efuse_info_setup()` only.
-  `device_get_mac_address()` at `net/ethernet/eth.c:611` returns 0 on
-  success and errno on failure. Both fwnode and nvmem paths require
-  `is_valid_ether_addr()`. NULL fwnode returns `-EINVAL` from
-  `fwnode_property_read_int_array()`.
-- [Phase 2] Include chain: `main.h` includes `net/mac80211.h`, which
-  includes `linux/ieee80211.h`, which includes `linux/etherdevice.h`.
-- [Phase 3] `git blame -L 2055,2066
-  drivers/net/wireless/realtek/rtw88/main.c`: random fallback is
-  `0a999d82b782b` (2023-12-12). `git merge-base --is-ancestor
-  0a999d82b782b HEAD` succeeded.
-- [Phase 3] `git log --oneline -20 --
-  drivers/net/wireless/realtek/rtw88/main.c`: no related MAC follow-ups
-  in this tree. 8703b DT fallback is in `rtw8703b_read_efuse()`, added
-  with `61a486bcd782`.
-- [Phase 3] `git merge-base --is-ancestor 0fe85a5f9ef3e HEAD` failed.
-  `git merge-base --is-ancestor 0fe85a5f9ef3e v7.4-rc4` succeeded.
-  Follow-up on `main.c` after that commit is only `0bc4a591d152e`,
-  unrelated.
-- [Phase 4] `b4 mbox` saved 8 messages. v1 had undeclared `mac_ret`.
-  Maintainer asked for board/chip. v2 fixed the compile error. v3 added
-  the hardware paragraph. Acked-by and “applied to rtw-next” from Ping-
-  Ke Shih. No stable nomination and no NAK of v3.
-- [Phase 4] Web search for a stable-list thread on this subject did not
-  find one. UNVERIFIED as a complete absence.
-- [Phase 5] Callers: `rtw_chip_info_setup()` from `sdio.c:1381`,
-  `usb.c:1372`, `pci.c:1850`. Permanent address assigned at
-  `main.c:2313`. 8723DS MAC copy is `rtw8723xs_efuse_parsing()` in
-  `rtw8723x.c`.
-- [Phase 6] `git describe HEAD` is `v7.3.6`. Makefile is `VERSION=7
-  PATCHLEVEL=3 SUBLEVEL=6`. HEAD `main.c` blob is `cd9254370fcc72c9…`,
-  identical to the patch index. `rtw8723ds.c` exists. Grep of this tree
-  still shows `efuse MAC invalid, using random`.
-- [Phase 6] v7.3 tagged 2026-10-18; v7.3-rc1 tagged 2026-08-30; v7.4-rc4
-  contains the fix at `main.c:2063`.
-- [Phase 8] Failure mode verified from code: invalid eFuse address
-  becomes `eth_random_addr()` output and is published as the permanent
-  MAC. Not a NULL dereference or leak.
+- **Phase 1.** Matched the supplied subject in path-limited git history
+  and read the full message of
+  `4e286c780d75831a169b0489afd015214838affd`, including both firmware
+  identifiers and every trailer.
+- **Phase 2.** Checked `git show --numstat --patch`, all ten hunks, the
+  six table entries, and the definitions of `SZ_512K` and `SZ_2M`. The
+  diff has 71 changed and context lines with standard three-line
+  context.
+- **Phase 3.** Used targeted blame, historical source at
+  `d889913205cf7`, release-tree inspection, `git merge-base --is-
+  ancestor`, and path-limited file and author logs. These distinguished
+  the original threshold from the helper refactor and subsequent retry
+  handling.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` modes. Read
+  the six-message mailbox and checked both companion commits. Direct
+  browser and initial archive requests failed. The b4 mailbox fetch
+  succeeded, and subsequent lore searches returned explicit empty stable
+  results and 21 unique general-archive messages for the error-string
+  search.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection verified both call sites, QMI worker dispatch, mutex
+  context, error translation, event posting, the delayed response, and
+  the sibling-driver comparison.
+- **Phase 6.** Checked the exact HEAD tag, Makefile version, PCI
+  mapping, and local source. Dry-run application and application to a
+  temporary driver copy both passed. A targeted Kbuild with
+  `CONFIG_ATH12K=m` produced both object files. The checkout’s existing
+  `.config` has ath12k disabled, and the tracked driver files stayed
+  clean.
+- **Phase 7.** Checked the local `MAINTAINERS` entry, Kconfig, and the
+  20 most recent path-limited ath12k commits for ownership, scope, and
+  activity.
+- **Phase 8.** Ran the extracted original and patched helpers with
+  stubbed DMA and cleanup. Assertions checked the return code, delayed
+  flag, and cleanup call at both thresholds, around their boundaries,
+  and at 1 MiB. No local hardware run or field-frequency measurement was
+  performed.
+- **Phase 9.** Checked the local stable rules, verified upstream
+  ancestry, and assessed this candidate independently of the separate
+  alignment fix.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw88/main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/net/wireless/ath/ath12k/hw.h       | 1 +
+ drivers/net/wireless/ath/ath12k/qmi.c      | 3 +--
+ drivers/net/wireless/ath/ath12k/wifi7/hw.c | 7 +++++++
+ 3 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
-index cd9254370fcc7..0f23498b5c96e 100644
---- a/drivers/net/wireless/realtek/rtw88/main.c
-+++ b/drivers/net/wireless/realtek/rtw88/main.c
-@@ -2060,8 +2060,11 @@ static int rtw_chip_efuse_info_setup(struct rtw_dev *rtwdev)
- 	efuse->ext_lna_5g = efuse->lna_type_5g & BIT(3) ? 1 : 0;
+diff --git a/drivers/net/wireless/ath/ath12k/hw.h b/drivers/net/wireless/ath/ath12k/hw.h
+index 011bb22e21c7b..98a6634ff1e81 100644
+--- a/drivers/net/wireless/ath/ath12k/hw.h
++++ b/drivers/net/wireless/ath/ath12k/hw.h
+@@ -166,6 +166,7 @@ struct ath12k_hw_params {
+ 	u8 max_radios;
+ 	bool single_pdev_only:1;
+ 	u32 qmi_service_ins_id;
++	u32 qmi_max_chunk_size;
+ 	bool internal_sleep_clock:1;
  
- 	if (!is_valid_ether_addr(efuse->addr)) {
--		eth_random_addr(efuse->addr);
--		dev_warn(rtwdev->dev, "efuse MAC invalid, using random\n");
-+		if (device_get_mac_address(rtwdev->dev, efuse->addr)) {
-+			eth_random_addr(efuse->addr);
-+			dev_warn(rtwdev->dev,
-+				 "failed to get valid MAC address, using random\n");
-+		}
- 	}
+ 	const struct ath12k_hw_ops *hw_ops;
+diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
+index 280e50a1f31d8..ac62f1a9eba1f 100644
+--- a/drivers/net/wireless/ath/ath12k/qmi.c
++++ b/drivers/net/wireless/ath/ath12k/qmi.c
+@@ -18,7 +18,6 @@
+ #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
+ #define HOST_CSTATE_BIT			0x04
+ #define PLATFORM_CAP_PCIE_GLOBAL_RESET	0x08
+-#define ATH12K_QMI_MAX_CHUNK_SIZE	2097152
  
- out_disable:
+ static const struct qmi_elem_info wlfw_host_mlo_chip_info_s_v01_ei[] = {
+ 	{
+@@ -2655,7 +2654,7 @@ static int ath12k_qmi_alloc_chunk(struct ath12k_base *ab,
+ 					   &chunk->paddr,
+ 					   GFP_KERNEL | __GFP_NOWARN);
+ 	if (!chunk->v.addr) {
+-		if (chunk->size > ATH12K_QMI_MAX_CHUNK_SIZE) {
++		if (chunk->size > ab->hw_params->qmi_max_chunk_size) {
+ 			ab->qmi.target_mem_delayed = true;
+ 			ath12k_warn(ab,
+ 				    "qmi dma allocation failed (%u B type %u), will try later with small size\n",
+diff --git a/drivers/net/wireless/ath/ath12k/wifi7/hw.c b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+index a20c218073449..e53f4ccb9ef32 100644
+--- a/drivers/net/wireless/ath/ath12k/wifi7/hw.c
++++ b/drivers/net/wireless/ath/ath12k/wifi7/hw.c
+@@ -7,6 +7,7 @@
+ #include <linux/types.h>
+ #include <linux/bitops.h>
+ #include <linux/bitfield.h>
++#include <linux/sizes.h>
+ 
+ #include "../debug.h"
+ #include "../core.h"
+@@ -369,6 +370,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_QCN9274,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
+@@ -461,6 +463,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = true,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_WCN7850,
++		.qmi_max_chunk_size = SZ_512K,
+ 		.internal_sleep_clock = true,
+ 
+ 		.hw_ops = &wcn7850_ops,
+@@ -553,6 +556,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 2,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_QCN9274,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
+@@ -643,6 +647,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_IPQ5332,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
+@@ -729,6 +734,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = true,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_WCN7850,
++		.qmi_max_chunk_size = SZ_512K,
+ 		.internal_sleep_clock = true,
+ 
+ 		.hw_ops = &qcc2072_ops,
+@@ -822,6 +828,7 @@ static const struct ath12k_hw_params ath12k_wifi7_hw_params[] = {
+ 		.max_radios = 1,
+ 		.single_pdev_only = false,
+ 		.qmi_service_ins_id = ATH12K_QMI_WLFW_SERVICE_INS_ID_V01_IPQ5332,
++		.qmi_max_chunk_size = SZ_2M,
+ 		.internal_sleep_clock = false,
+ 
+ 		.hw_ops = &qcn9274_ops,
 -- 
 2.53.0
 
