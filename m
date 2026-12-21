@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=24.110.104.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797860194;
-	b=SQGep/Q2IpOz9JUeKC3dKxlgBQo0JmHRKw87qfkXizqte1n3+OOZZaEJ3xwU5mIlGNqt
-	 tEPqaeQ1BFRtoEfi092hNcDFEB7OZGRxsZuAzWUt5brWcCAwZozfL1E4FWQs7ZN/CZ6CV
-	 EiQwG284apctfBA5Aw5ycNkKyWC5DQd+dU2KNxEIWKPOnyw+NnrZH7w7BokZhMe20r6KC
-	 i5zrd0LCM2CGhOzIZOU/U9CSP3gLM7uD1ZN8qvULWPbTNwL31zg/h6Ew0NhZzqQgUn5W4
-	 D3oY87EFoa97IoINmInPUP58co92c4SqtIMCDhv44E2wdO+c4D+LaLEBVDN6ixTJpaw==
+	t=1797860198;
+	b=WyJ8lmYTQ7xQRo649EUVKiZZsN9WFNm1wbA68pb20Od6xXyZM7Hhh4VDly3SLWVNgo2w
+	 rJlAvwUp1Qkz21SlU3sZouyvLU2xpnFnbrtGQ3y4JnchGCA1MtV2DaGnCX8Zmb7/PZoEj
+	 sNjhoCjbuyG7bRVnmhhFQpYQYE18n/UdR9swkPKERgeuiS/LRpkpmRSq3zQRBRpQXzpJ+
+	 BiySrOWI4JwTv16+heEW/QLA8MqhxXpCVwZcoxo8FG6V2HneAVBOSF8n15x+DASu54f7G
+	 IVOep5bDR/AU+KPGve1BF7Sm5QjMDquXRyCO3KhkXEh6VRgsQwlXst0lI1ewSPUSxzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797860194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797860198;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:X-Mailer:
 	 In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:
 	 Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID:
 	 X-SES-Outgoing;
-	bh=fecEiBjK5LWMSo8PC0JxoLuBkKltMlcBB00lhTddYYQ=;
-	b=dEoN5rfeCnVxNXp1YjitFR9gFnz70zrLEf7ubl2ATPCeFFIyp4Knls2omkAg0WlSYaKM
-	 oe6leD8UXjcgTs6WfRy1BQyoHe4INgXJlpVqE0zz2hW2p5qJRY6SQ9DXcgfC4o8Qhnm3y
-	 +LdcnC5KG0rMvJvgyzEGbabJap++wDQ8PthizUetnrn3qLQ8yxg407wThZIXR54jXqOGr
-	 30l00tBQ5NTsLSt7rjjMVNpcwYGUnTraVE7LUskwzahzjWdzpZN80brFcvALaZA4c+zFx
-	 I2LyWzPXzIqfKw+Zave/omdQaoiGPWcvTGLwZRwp0yT8I/b2fMKqWxyHrJm5XRiIvhw==
+	bh=rO52furKzfjRNeFw2XuKmJnaa519OG537rtiR849wcg=;
+	b=BUmeY/UvvZVAe/nF+3E+vqCpdTOssI3bTLW0Vc3AnLrn0oSUzaJ1uQHXXQ9dIRFa2hqi
+	 aJmRDEcrXG/Kze6R2tYhWIzx4Qh6PpIyvRYEAK0KBvSCrk7DyxxyNrdqjNXlFFjqUWyOx
+	 MsuDN3shMV6neUrsRU4otZgMzvAGHq6Zs0UcqRR1v1rdT3XkV2YKcJtzKmJ3iL5eaKEyr
+	 o6kZJRC64H6Bj3UlSnQLKAb61sVhIi1cJOAx1/ARt9zn925t6WviJw9zPI2N/38NFx9+l
+	 0T7ztx3Z7+G2ht2E7ZX8+G/UMLoJ6a4uIwFs4aSSY//tiV4YTk8FVR6siuDTY4y8EDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=agentmail.to;
 	spf=pass smtp.mailfrom=mail.agentmail.to;
-	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=rB8oT4pe;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=jlub2zAi;
+	dkim=pass header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=auIF5Xx8;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b="PN/cXeou";
 	arc=none smtp.remote-ip=24.110.104.197
 Received: from i104-197.smtp-out.amazonses.com (i104-197.smtp-out.amazonses.com [24.110.104.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 028C760A260C
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 13:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028C760A260C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DFC5606A682
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 13:36:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DFC5606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=agentmail.to
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.agentmail.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=rB8oT4pe;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=jlub2zAi
+	dkim=pass (2048-bit key, unprotected) header.d=agentmail.to header.i=@agentmail.to header.a=rsa-sha256 header.s=tu4eio4jzssygxnjiy4day36ybs4eupz header.b=auIF5Xx8;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=PN/cXeou
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797860185;
+	s=tu4eio4jzssygxnjiy4day36ybs4eupz; d=agentmail.to; t=1797860191;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=63ovtMYcnBBPK+4fsHaz4Ea+yWGkHWjS3pmob0MhZgM=;
-	b=rB8oT4peuXSv2yz3WkDqRF9P7JXt78HcgST7V2df0gEYHCZu8nTPWqhuC4p1WQsS
-	ZGThy/KXkCr0fBCKZ89gllgORjZRCjkaHOyto5MKIVSlptiYLScajVvvhUJuyvAHoWp
-	ChuWQ222Hs1ALRMDREQudCqcsFwPa6ZUFmFnyuoJoeVIYRnvXu+gXG3V2UpVyIcHQ7t
-	fb+aFUHqZ0VIUGnD9EW66ipc25PF1XQ/RRP/7XmLVe/Erdsy9UXofGnDEKr6DMASzP8
-	/GH/MGef1lQQ57tkorV+S8DoxxJ3YmDjIlpToZRgDoTtbrmUZos2HJANnOEP+dC2mO2
-	RhAtiqpCPg==
+	bh=OA4G6Rf56reF5x2eEKQskw7fQGNlbc1dOLft+QQpDS4=;
+	b=auIF5Xx8Tqky0PlA/ELedpryOFL9MGmexCAxJFjXLnC8sAXg0twlKbHrSMiVzoVb
+	D7WxNR+m0Mt8XoNvWrIIuoBqhkrfOY+Gpi0EfFbiv04cJTkZ9eTaarvCOzZLVb5Wl6/
+	2JDm+nVz87e8+7H1Qm3yEcw+4CxghHBmzEX6wqjdlBte027e5NKlfxpvYV5ZvmvPiPV
+	wPUk2JTfzKmInTRM8PdIW6/bYAMmQSbp2H2LmDWTE35BuqmxV1U1Qf8WYH2e/WOUdRs
+	p7ArMTv5MsBedJ8ZtbGJYE4L4YcB/F/kxpX6qnnwtIObrm/D9g8v9cU2Hz2CW21vwDH
+	XT92hO5tOw==
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797860185;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797860191;
 	h=Message-ID:In-Reply-To:References:List-Unsubscribe:From:To:Cc:Subject:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=63ovtMYcnBBPK+4fsHaz4Ea+yWGkHWjS3pmob0MhZgM=;
-	b=jlub2zAiG/mZLZ4xFfT05RYklOqx4+Ts1DidJvKi2ZCI/Lh8u71TO7YeEuzX6UwY
-	g0Uqx9I9svogxggVYVEKc2aLdVuUmdfh38sbdulvVgPte4s0IfwhDwkK5TwAMPJ8Jyb
-	SRIbYDvMbGF7Y3bpSf800wgq6YUeVWgKnjsPpNB8=
-Message-ID: <010001a298d155fb-6e22bf40-59d1-4412-9bac-d5d05892325d-000000@email.amazonses.com>
+	bh=OA4G6Rf56reF5x2eEKQskw7fQGNlbc1dOLft+QQpDS4=;
+	b=PN/cXeounVF9XGpouI4QO5MUhzD381kcWa6a9QKVNuqwMsMwi3SKWdIqquIoyY90
+	QTvxaC8f97g7QPKxAG8FHAOMfOeQ4vjEE+ceesOuSD+BMwBSQVo9kFbnEWJ4xJ6yyHm
+	FR+OnG8Mhv1JbliPjj7+fWbrNa4HbJdmJe6cN5GQ=
+Message-ID: <010001a298d16aa9-73f0b39a-70ae-4754-92cc-ae083aae5e70-000000@email.amazonses.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To:
  <010001a298d089f8-1043d9fb-cc0c-4ec7-9d27-aee0cc8631cb-000000@email.amazonses.com>
@@ -63,9 +63,9 @@ From: Alex Novak <neur-alx@agentmail.to>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org, rtl8821cerfe2@gmail.com, 
 	luka.gejak@linux.dev, christianshewitt@gmail.com
-Subject: [PATCH rtw-next v6 11/13] wifi: rtw88: add 8189e register tables
+Subject: [PATCH rtw-next v6 13/13] wifi: rtw88: add 8189es SDIO driver
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 21 Dec 2026 13:36:25 +0000
+Date: Mon, 21 Dec 2026 13:36:30 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,739 +79,117 @@ Content-Type: text/plain; charset=utf-8
 Feedback-ID: ::1.us-east-1.wgLmaF8RxPhbCnEDRCfKTSFPj/DjU1ePwnavZU3/96E=:AmazonSES
 X-SES-Outgoing: 2026.12.21-24.110.104.197
 
-Add baseband, AGC, RF, MAC, TX power limit, and PHY gain register tables
-for RTL8189E-family chips (including SmartChip S9082C), retaining the
-original Realtek copyright headers and using logical register addresses
-and bit values.
+Add the rtw88_8189es SDIO bus glue driver binding SmartChip S9082C SDIO
+(02e7:9082) to rtw8189e_hw_spec, along with Kconfig and Makefile entries.
 
-The BB and RF register tables are derived from Realtek =
-vendor driver
-v5.8.9_35085.20190919 (hal/phydm/rtl8188e/halhwimg8188e_{bb,=
-rf}.c,
-Image2HeaderVersion: 3.5.2) via hal/rtl8188e/hal8188e_s9082c_tables.=
-c:
-
-The GPL-2.0 OR BSD-3-Clause dual license for these derived tables was
-confirmed by Ping-Ke Shih on linux-wireless.
-
-Link: https://github.=
-com/Neur-alx/s9082c-linux-driver/tree/117ecc26c8c6b470cdeddfa9239c176dcadc8=
-3db
 Signed-off-by: Alex Novak <neur-alx@agentmail.to>
 ---
- .../wireless/realtek/rtw88/rtw8189e_table.c   | 657 ++++++++++++++++++
- .../wireless/realtek/rtw88/rtw8189e_table.h   |  22 +
- 2 files changed, 679 insertions(+)
+ drivers/net/wireless/realtek/rtw88/Kconfig    | 13 +++++++
+ drivers/net/wireless/realtek/rtw88/Makefile   |  3 ++
+ .../net/wireless/realtek/rtw88/rtw8189es.c    | 37 +++++++++++++++++++
+ 3 files changed, 53 insertions(+)
  create mode 100644 =
-drivers/net/wireless/realtek/rtw88/rtw8189e_table.c
- create mode 100644 drivers/net/wireless/realtek/rtw88/rtw8189e_table.h
+drivers/net/wireless/realtek/rtw88/rtw8189es.c
 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8189e_table.c =
-b/drivers/net/wireless/realtek/rtw88/rtw8189e_table.c
+diff --git =
+a/drivers/net/wireless/realtek/rtw88/Kconfig b/drivers/net/wireless/realtek=
+/rtw88/Kconfig
+index 7a9ddb7b3228..16f750d13c79 100644
+--- a/drivers/net/wireless/realtek/rtw88/Kconfig
++++ =
+b/drivers/net/wireless/realtek/rtw88/Kconfig
+@@ -270,6 +270,19 @@ config =
+RTW88_8814AU
+=20
+ 	  802.11ac USB wireless network adapter
+=20
++config RTW88_8189ES
++	tristate "Realtek 8189ES SDIO wireless network =
+adapter"
++	depends on MMC
++	select RTW88_CORE
++	select RTW88_SDIO
++	select RTW88_8189E
++	help
++	  Select this option to enable support for =
+RTL8189ES-based SDIO
++	  chipsets. Currently this driver binds the =
+SmartChip S9082C SDIO
++	  device ID (02e7:9082), a bit-scrambled RTL8189ES =
+derivative.
++
++	  802.11n SDIO wireless network adapter.
++
+ config RTW88_DEBUG
+ 	bool "Realtek rtw88 debug support"
+ 	depends on RTW88_CORE
+diff --git a/drivers/net/wireless/realtek/rtw88/Mak=
+efile b/drivers/net/wireless/realtek/rtw88/Makefile
+index 8e7aa4b383a2..c9d956b86aa6 100644
+--- a/drivers/net/wireless/realtek/=
+rtw88/Makefile
++++ b/drivers/net/wireless/realtek/rtw88/Makefile
+@@ -52,6 +52,9 @@ rtw88_8723x-objs		:=3D rtw8723x.o
+ obj-$(CONFIG_RTW88_8189E)	+=3D rtw88_8189e.o
+ rtw88_8189e-objs		:=3D =
+rtw8189e.o rtw8189e_table.o
+=20
++obj-$(CONFIG_RTW88_8189ES)	+=3D =
+rtw88_8189es.o
++rtw88_8189es-objs		:=3D rtw8189es.o
++
+ obj-$(CONFIG_RTW88_8703B)	+=3D rtw88_8703b.o
+ rtw88_8703b-objs		:=3D =
+rtw8703b.o rtw8703b_tables.o
+=20
+diff --git a/drivers/net/wireless/realtek/=
+rtw88/rtw8189es.c b/drivers/net/wireless/realtek/rtw88/rtw8189es.c
 new file mode 100644
-index 000000000000..7599a97e4e97
+index 000000000000..1919b5ffb9b2
 --- /dev/null
-+++ b/drivers/net/wireless/r=
-ealtek/rtw88/rtw8189e_table.c
-@@ -0,0 +1,657 @@
-+// =
-SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
-+/* Copyright(c) 2007-2017=
-, 2026  Realtek Corporation
++++ b/drivers/net/wireless/realtek/rtw88/rtw8189es.c
+@@ -0,0 +1,37 @@
++// SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause
++/* Copyright(c) 2026 Realtek Corporation
 + * Copyright(c) 2026 Alex Novak =
 <neur-alx@agentmail.to>
-+ *
-+ * Register tables derived from Realtek =
-RTL8188E/RTL8189ES vendor HAL tables
-+ * (halhwimg8188e_bb.c / =
-halhwimg8188e_rf.c) and tuned for SmartChip S9082C.
 + */
 +
++#include <linux/mmc/sdio_func.h>
++#include <linux/mmc/sdio_ids.h>
++#include <linux/module.h>
 +#include "main.h"
-+#include "phy.h"
-+#include "rtw8189e_table.h"
++#include "rtw8189e.h"
++#include "sdio.h"
 +
-+static const struct rtw_phy_pg_cfg_pair rtw8189e_bb_pg[] =3D {
-+	{ 0, 0, 0, 0x00000e08, 0x0000ff00, 0x00003800, },
-+	{ 0, 0, 0, 0x0000086c, 0xffffff00, 0x32343600, },
-+	{ 0, 0, 0, 0x00000e00, 0xffffffff, 0x40424446, },
-+	{ 0, 0, 0, 0x00000e04, 0xffffffff, 0x28323638, },
-+	{ 0, 0, 0, 0x00000e10, 0xffffffff, 0x38404244, },
-+	{ 0, 0, 0, 0x00000e14, 0xffffffff, 0x26303436, },
++static const struct sdio_device_id rtw_8189es_id_table[] =3D {
++	{
++		SDIO_DEVICE(SDIO_VENDOR_ID_SMARTCHIP,
++			    SDIO_DEVICE_ID_SMARTCHIP_S=
+9082C),
++		.driver_data =3D (kernel_ulong_t)&rtw8189e_hw_spec,
++	},
++	{}
 +};
++MODULE_DEVICE_TABLE(sdio, rtw_8189es_id_table);
 +
-+RTW_DECL_TABLE_BB_PG(rtw8189e_bb_pg);
-+
-+static const struct =
-rtw_txpwr_lmt_cfg_pair rtw8189e_txpwr_lmt[] =3D {
-+	{0, 0, 0, 0, 1, 32},
-+	{2, 0, 0, 0, 1, 26},
-+	{1, 0, 0, 0, 1, 32},
-+	{0, 0, 0, 0, 2, 32},
-+	{2, 0, 0, 0, 2, 26},
-+	{1, 0, 0, 0, 2, 32},
-+	{0, 0, 0, 0, 3, 32},
-+	{2, 0, 0, 0, 3, 26},
-+	{1, 0, 0, 0, 3, 32},
-+	{0, 0, 0, 0, 4, 32},
-+	{2, 0, 0, 0, 4, 26},
-+	{1, 0, 0, 0, 4, 32},
-+	{0, 0, 0, 0, 5, 32},
-+	{2, 0, 0, 0, 5, 26},
-+	{1, 0, 0, 0, 5, 32},
-+	{0, 0, 0, 0, 6, 32},
-+	{2, 0, 0, 0, 6, 26},
-+	{1, 0, 0, 0, 6, 32},
-+	{0, 0, 0, 0, 7, 32},
-+	{2, 0, 0, 0, 7, 26},
-+	{1, 0, 0, 0, 7, 32},
-+	{0, 0, 0, 0, 8, 32},
-+	{2, 0, 0, 0, 8, 26},
-+	{1, 0, 0, 0, 8, 32},
-+	{0, 0, 0, 0, 9, 32},
-+	{2, 0, 0, 0, 9, 26},
-+	{1, 0, 0, 0, 9, 32},
-+	{0, 0, 0, 0, 10, 32},
-+	{2, 0, 0, 0, 10, 26},
-+	{1, 0, 0, 0, 10, 32},
-+	{0, 0, 0, 0, 11, 32},
-+	{2, 0, 0, 0, 11, 26},
-+	{1, 0, 0, 0, 11, 32},
-+	{0, 0, 0, 0, 12, 63},
-+	{2, 0, 0, 0, 12, 26},
-+	{1, 0, 0, 0, 12, 32},
-+	{0, 0, 0, 0, 13, 63},
-+	{2, 0, 0, 0, 13, 26},
-+	{1, 0, 0, 0, 13, 32},
-+	{0, 0, 0, 0, 14, 63},
-+	{2, 0, 0, 0, 14, 63},
-+	{1, 0, 0, 0, 14, 32},
-+	{0, 0, 0, 1, 1, 28},
-+	{2, 0, 0, 1, 1, 30},
-+	{1, 0, 0, 1, 1, 30},
-+	{0, 0, 0, 1, 2, 28},
-+	{2, 0, 0, 1, 2, 30},
-+	{1, 0, 0, 1, 2, 30},
-+	{0, 0, 0, 1, 3, 30},
-+	{2, 0, 0, 1, 3, 30},
-+	{1, 0, 0, 1, 3, 30},
-+	{0, 0, 0, 1, 4, 30},
-+	{2, 0, 0, 1, 4, 30},
-+	{1, 0, 0, 1, 4, 30},
-+	{0, 0, 0, 1, 5, 30},
-+	{2, 0, 0, 1, 5, 30},
-+	{1, 0, 0, 1, 5, 30},
-+	{0, 0, 0, 1, 6, 30},
-+	{2, 0, 0, 1, 6, 30},
-+	{1, 0, 0, 1, 6, 30},
-+	{0, 0, 0, 1, 7, 30},
-+	{2, 0, 0, 1, 7, 30},
-+	{1, 0, 0, 1, 7, 30},
-+	{0, 0, 0, 1, 8, 30},
-+	{2, 0, 0, 1, 8, 30},
-+	{1, 0, 0, 1, 8, 30},
-+	{0, 0, 0, 1, 9, 28},
-+	{2, 0, 0, 1, 9, 30},
-+	{1, 0, 0, 1, 9, 30},
-+	{0, 0, 0, 1, 10, 28},
-+	{2, 0, 0, 1, 10, 30},
-+	{1, 0, 0, 1, 10, 30},
-+	{0, 0, 0, 1, 11, 28},
-+	{2, 0, 0, 1, 11, 30},
-+	{1, 0, 0, 1, 11, 30},
-+	{0, 0, 0, 1, 12, 63},
-+	{2, 0, 0, 1, 12, 30},
-+	{1, 0, 0, 1, 12, 30},
-+	{0, 0, 0, 1, 13, 63},
-+	{2, 0, 0, 1, 13, 30},
-+	{1, 0, 0, 1, 13, 30},
-+	{0, 0, 0, 1, 14, 63},
-+	{2, 0, 0, 1, 14, 63},
-+	{1, 0, 0, 1, 14, 63},
-+	{0, 0, 0, 2, 1, 28},
-+	{2, 0, 0, 2, 1, 30},
-+	{1, 0, 0, 2, 1, 30},
-+	{0, 0, 0, 2, 2, 28},
-+	{2, 0, 0, 2, 2, 30},
-+	{1, 0, 0, 2, 2, 30},
-+	{0, 0, 0, 2, 3, 30},
-+	{2, 0, 0, 2, 3, 30},
-+	{1, 0, 0, 2, 3, 30},
-+	{0, 0, 0, 2, 4, 30},
-+	{2, 0, 0, 2, 4, 30},
-+	{1, 0, 0, 2, 4, 30},
-+	{0, 0, 0, 2, 5, 30},
-+	{2, 0, 0, 2, 5, 30},
-+	{1, 0, 0, 2, 5, 30},
-+	{0, 0, 0, 2, 6, 30},
-+	{2, 0, 0, 2, 6, 30},
-+	{1, 0, 0, 2, 6, 30},
-+	{0, 0, 0, 2, 7, 30},
-+	{2, 0, 0, 2, 7, 30},
-+	{1, 0, 0, 2, 7, 30},
-+	{0, 0, 0, 2, 8, 30},
-+	{2, 0, 0, 2, 8, 30},
-+	{1, 0, 0, 2, 8, 30},
-+	{0, 0, 0, 2, 9, 28},
-+	{2, 0, 0, 2, 9, 30},
-+	{1, 0, 0, 2, 9, 30},
-+	{0, 0, 0, 2, 10, 28},
-+	{2, 0, 0, 2, 10, 30},
-+	{1, 0, 0, 2, 10, 30},
-+	{0, 0, 0, 2, 11, 28},
-+	{2, 0, 0, 2, 11, 30},
-+	{1, 0, 0, 2, 11, 30},
-+	{0, 0, 0, 2, 12, 63},
-+	{2, 0, 0, 2, 12, 30},
-+	{1, 0, 0, 2, 12, 30},
-+	{0, 0, 0, 2, 13, 63},
-+	{2, 0, 0, 2, 13, 30},
-+	{1, 0, 0, 2, 13, 30},
-+	{0, 0, 0, 2, 14, 63},
-+	{2, 0, 0, 2, 14, 63},
-+	{1, 0, 0, 2, 14, 63},
-+	{0, 0, 1, 2, 1, 63},
-+	{2, 0, 1, 2, 1, 63},
-+	{1, 0, 1, 2, 1, 63},
-+	{0, 0, 1, 2, 2, 63},
-+	{2, 0, 1, 2, 2, 63},
-+	{1, 0, 1, 2, 2, 63},
-+	{0, 0, 1, 2, 3, 26},
-+	{2, 0, 1, 2, 3, 26},
-+	{1, 0, 1, 2, 3, 26},
-+	{0, 0, 1, 2, 4, 26},
-+	{2, 0, 1, 2, 4, 26},
-+	{1, 0, 1, 2, 4, 26},
-+	{0, 0, 1, 2, 5, 26},
-+	{2, 0, 1, 2, 5, 26},
-+	{1, 0, 1, 2, 5, 26},
-+	{0, 0, 1, 2, 6, 26},
-+	{2, 0, 1, 2, 6, 26},
-+	{1, 0, 1, 2, 6, 26},
-+	{0, 0, 1, 2, 7, 26},
-+	{2, 0, 1, 2, 7, 26},
-+	{1, 0, 1, 2, 7, 26},
-+	{0, 0, 1, 2, 8, 26},
-+	{2, 0, 1, 2, 8, 26},
-+	{1, 0, 1, 2, 8, 26},
-+	{0, 0, 1, 2, 9, 26},
-+	{2, 0, 1, 2, 9, 26},
-+	{1, 0, 1, 2, 9, 26},
-+	{0, 0, 1, 2, 10, 26},
-+	{2, 0, 1, 2, 10, 26},
-+	{1, 0, 1, 2, 10, 26},
-+	{0, 0, 1, 2, 11, 26},
-+	{2, 0, 1, 2, 11, 26},
-+	{1, 0, 1, 2, 11, 26},
-+	{0, 0, 1, 2, 12, 63},
-+	{2, 0, 1, 2, 12, 26},
-+	{1, 0, 1, 2, 12, 26},
-+	{0, 0, 1, 2, 13, 63},
-+	{2, 0, 1, 2, 13, 26},
-+	{1, 0, 1, 2, 13, 26},
-+	{0, 0, 1, 2, 14, 63},
-+	{2, 0, 1, 2, 14, 63},
-+	{1, 0, 1, 2, 14, 63},
++static struct sdio_driver rtw_8189es_driver =3D {
++	.name =3D =
+KBUILD_MODNAME,
++	.probe =3D rtw_sdio_probe,
++	.remove =3D rtw_sdio_remove,
++	.shutdown =3D rtw_sdio_shutdown,
++	.id_table =3D rtw_8189es_id_table,
++	.drv =3D {
++		.pm =3D &rtw_sdio_pm_ops,
++	}
 +};
++module_sdio_driver(rtw_8=
+189es_driver);
 +
-+RTW_DECL_TABLE_TXPWR_LMT(rtw8189e_txpwr_lmt);
-+
-+const struct =
-rtw8189e_mac_step rtw8189e_mac_init_seq[] =3D {
-+	{ 0x0380, 0x0000a700 },
-+	{ 0x0384, 0xf0048000 },
-+	{ 0x03e0, 0x083c80e0 },
-+	{ 0x0430, 0x04020100 },
-+	{ 0x0434, 0x08070605 },
-+	{ 0x0438, 0x02010000 },
-+	{ 0x043c, 0x07060504 },
-+	{ 0x0444, 0x000ff015 },
-+	{ 0x0458, 0xb972a882 },
-+	{ 0x0468, 0x04086666 },
-+	{ 0x046c, 0x04183333 },
-+	{ 0x0470, 0x000e354a },
-+	{ 0x0478, 0x00000004 },
-+	{ 0x0500, 0x002fa226 },
-+	{ 0x0504, 0x005ea328 },
-+	{ 0x0508, 0x005ea42b },
-+	{ 0x050c, 0x0000a44f },
-+	{ 0x0620, 0xffffffff },
-+	{ 0x0624, 0xffffffff },
-+	{ 0x063c, 0x0c0c0808 },
-+	{ 0x07bc, 0x00040c0c },
-+	{ 0x07c0, 0x00004102 },
-+	{ 0x07c8, 0x0748000f },
-+};
-+
-+const size_t rtw8189e_mac_init_seq_len =3D ARRAY_SIZE(rtw8189e_mac_init_se=
-q);
-+
-+static const u32 rtw8189e_bb[] =3D {
-+	0x800, 0x80040000,
-+	0x804, 0x00000003,
-+	0x808, 0x0000fc00,
-+	0x80c, 0x0000000a,
-+	0x810, 0x10001331,
-+	0x814, 0x020c3d10,
-+	0x818, 0x02200385,
-+	0x81c, 0x00000000,
-+	0x820, 0x01000100,
-+	0x824, 0x00390204,
-+	0x828, 0x00000000,
-+	0x82c, 0x00000000,
-+	0x830, 0x00000000,
-+	0x834, 0x00000000,
-+	0x838, 0x00000000,
-+	0x83c, 0x00000000,
-+	0x840, 0x00010000,
-+	0x844, 0x00000000,
-+	0x848, 0x00000000,
-+	0x84c, 0x00000000,
-+	0x850, 0x00000000,
-+	0x854, 0x00000000,
-+	0x858, 0x569a11a9,
-+	0x85c, 0x01000014,
-+	0x860, 0x66f60110,
-+	0x864, 0x061f0649,
-+	0x868, 0x00000000,
-+	0x86c, 0x27272700,
-+	0x870, 0x07000760,
-+	0x874, 0x25004000,
-+	0x878, 0x00000808,
-+	0x87c, 0x00000000,
-+	0x880, 0xb0000c1c,
-+	0x884, 0x00000001,
-+	0x888, 0x00000000,
-+	0x88c, 0xccc000c0,
-+	0x890, 0x00000800,
-+	0x894, 0xfffffffe,
-+	0x898, 0x40302010,
-+	0x89c, 0x00706050,
-+	0x8a4, 0x7070a050,
-+	0x900, 0x00000000,
-+	0x904, 0x00000023,
-+	0x908, 0x00000000,
-+	0x90c, 0x81121111,
-+	0x910, 0x00000002,
-+	0x914, 0x00000201,
-+	0xa00, 0x00d047c8,
-+	0xa04, 0x80ff800c,
-+	0xa08, 0x8c838300,
-+	0xa0c, 0x2e7f120f,
-+	0xa10, 0x9500bb78,
-+	0xa14, 0x1114d028,
-+	0xa18, 0x00881117,
-+	0xa1c, 0x89140f00,
-+	0xa20, 0x1a1b0000,
-+	0xa24, 0x090e1317,
-+	0xa28, 0x00000204,
-+	0xa2c, 0x00d30000,
-+	0xa70, 0x101fbf00,
-+	0xa74, 0x00000007,
-+	0xa78, 0x00000900,
-+	0xa7c, 0x225b0606,
-+	0xa80, 0x218075b1,
-+	0xb2c, 0x80000000,
-+	0xc00, 0x48071d40,
-+	0xc04, 0x03a05611,
-+	0xc08, 0x000000e4,
-+	0xc0c, 0x6c6c6c6c,
-+	0xc10, 0x08800000,
-+	0xc14, 0x40000100,
-+	0xc18, 0x08800000,
-+	0xc1c, 0x40000100,
-+	0xc20, 0x00000000,
-+	0xc24, 0x00000000,
-+	0xc28, 0x00000000,
-+	0xc2c, 0x00000000,
-+	0xc30, 0x69e9ac47,
-+	0xc34, 0x469652af,
-+	0xc38, 0x49795994,
-+	0xc3c, 0x0a97971c,
-+	0xc40, 0x1f7c403f,
-+	0xc44, 0x000100b7,
-+	0xc48, 0xec020107,
-+	0xc4c, 0x007f037f,
-+	0xc50, 0x69553420,
-+	0xc54, 0x43bc0094,
-+	0xc58, 0x00013159,
-+	0xc5c, 0x00250492,
-+	0xc60, 0x00000000,
-+	0xc64, 0x7112848b,
-+	0xc68, 0x47c00bff,
-+	0xc6c, 0x00000036,
-+	0xc70, 0x2c7f000d,
-+	0xc74, 0x028610db,
-+	0xc78, 0x0000001f,
-+	0xc7c, 0x00b91612,
-+	0xc80, 0x390000e4,
-+	0xc84, 0x21f60000,
-+	0xc88, 0x40000100,
-+	0xc8c, 0x20200000,
-+	0xc90, 0x00091521,
-+	0xc94, 0x00000000,
-+	0xc98, 0x00121820,
-+	0xc9c, 0x00007f7f,
-+	0xca0, 0x00000000,
-+	0xca4, 0x000300a0,
-+	0xca8, 0xffff0000,
-+	0xcac, 0x00000000,
-+	0xcb0, 0x00000000,
-+	0xcb4, 0x00000000,
-+	0xcb8, 0x00000000,
-+	0xcbc, 0x28000000,
-+	0xcc0, 0x00000000,
-+	0xcc4, 0x00000000,
-+	0xcc8, 0x00000000,
-+	0xccc, 0x00000000,
-+	0xcd0, 0x00000000,
-+	0xcd4, 0x00000000,
-+	0xcd8, 0x64b22427,
-+	0xcdc, 0x00766932,
-+	0xce0, 0x00222222,
-+	0xce4, 0x00000000,
-+	0xce8, 0x37644302,
-+	0xcec, 0x2f97d40c,
-+	0xd00, 0x00000740,
-+	0xd04, 0x00020401,
-+	0xd08, 0x0000907f,
-+	0xd0c, 0x20010201,
-+	0xd10, 0xa0633333,
-+	0xd14, 0x3333bc43,
-+	0xd18, 0x7a8f5b6f,
-+	0xd2c, 0xcc979975,
-+	0xd30, 0x00000000,
-+	0xd34, 0x80608000,
-+	0xd38, 0x00000000,
-+	0xd3c, 0x00127353,
-+	0xd40, 0x00000000,
-+	0xd44, 0x00000000,
-+	0xd48, 0x00000000,
-+	0xd4c, 0x00000000,
-+	0xd50, 0x6437140a,
-+	0xd54, 0x00000000,
-+	0xd58, 0x00000282,
-+	0xd5c, 0x30032064,
-+	0xd60, 0x4653de68,
-+	0xd64, 0x04518a3c,
-+	0xd68, 0x00002101,
-+	0xd6c, 0x2a201c16,
-+	0xd70, 0x1812362e,
-+	0xd74, 0x322c2220,
-+	0xd78, 0x000e3c24,
-+	0xe00, 0x2d2d2d2d,
-+	0xe04, 0x2d2d2d2d,
-+	0xe08, 0x0390272d,
-+	0xe10, 0x2d2d2d2d,
-+	0xe14, 0x2d2d2d2d,
-+	0xe18, 0x2d2d2d2d,
-+	0xe1c, 0x2d2d2d2d,
-+	0xe28, 0x00000000,
-+	0xe30, 0x1000dc1f,
-+	0xe34, 0x10008c1f,
-+	0xe38, 0x02140102,
-+	0xe3c, 0x681604c2,
-+	0xe40, 0x01007c00,
-+	0xe44, 0x01004800,
-+	0xe48, 0xfb000000,
-+	0xe4c, 0x000028d1,
-+	0xe50, 0x1000dc1f,
-+	0xe54, 0x10008c1f,
-+	0xe58, 0x02140102,
-+	0xe5c, 0x28160d05,
-+	0xe60, 0x00000048,
-+	0xe68, 0x001b25a4,
-+	0xe6c, 0x00c00014,
-+	0xe70, 0x00c00014,
-+	0xe74, 0x01000014,
-+	0xe78, 0x01000014,
-+	0xe7c, 0x01000014,
-+	0xe80, 0x01000014,
-+	0xe84, 0x00c00014,
-+	0xe88, 0x01000014,
-+	0xe8c, 0x00c00014,
-+	0xed0, 0x00c00014,
-+	0xed4, 0x00c00014,
-+	0xed8, 0x00c00014,
-+	0xedc, 0x00000014,
-+	0xee0, 0x00000014,
-+	0xee8, 0x21555448,
-+	0xeec, 0x01c00014,
-+	0xf14, 0x00000003,
-+	0xf4c, 0x00000000,
-+	0xf00, 0x00000300,
-+};
-+
-+RTW_DECL_TABLE_PHY_COND(rtw8189e_bb, rtw_phy_cfg_bb);
-+
-+static const u32 rtw8189e_agc[] =3D {
-+	0xc78, 0xfb000001,
-+	0xc78, 0xfb010001,
-+	0xc78, 0xfb020001,
-+	0xc78, 0xfb030001,
-+	0xc78, 0xfb040001,
-+	0xc78, 0xfa050001,
-+	0xc78, 0xf9060001,
-+	0xc78, 0xf8070001,
-+	0xc78, 0xf7080001,
-+	0xc78, 0xf6090001,
-+	0xc78, 0xf50a0001,
-+	0xc78, 0xf40b0001,
-+	0xc78, 0xf30c0001,
-+	0xc78, 0xf20d0001,
-+	0xc78, 0xf10e0001,
-+	0xc78, 0xf00f0001,
-+	0xc78, 0xef100001,
-+	0xc78, 0xee110001,
-+	0xc78, 0xed120001,
-+	0xc78, 0xec130001,
-+	0xc78, 0xeb140001,
-+	0xc78, 0xea150001,
-+	0xc78, 0xe9160001,
-+	0xc78, 0xe8170001,
-+	0xc78, 0xe7180001,
-+	0xc78, 0xe6190001,
-+	0xc78, 0xe51a0001,
-+	0xc78, 0xe41b0001,
-+	0xc78, 0xc71c0001,
-+	0xc78, 0xc61d0001,
-+	0xc78, 0xc51e0001,
-+	0xc78, 0xc41f0001,
-+	0xc78, 0xc3200001,
-+	0xc78, 0xc2210001,
-+	0xc78, 0x88220001,
-+	0xc78, 0x87230001,
-+	0xc78, 0x86240001,
-+	0xc78, 0x85250001,
-+	0xc78, 0x84260001,
-+	0xc78, 0x83270001,
-+	0xc78, 0x82280001,
-+	0xc78, 0x81290001,
-+	0xc78, 0x242a0001,
-+	0xc78, 0x232b0001,
-+	0xc78, 0x222c0001,
-+	0xc78, 0x672d0001,
-+	0xc78, 0x662e0001,
-+	0xc78, 0x652f0001,
-+	0xc78, 0x64300001,
-+	0xc78, 0x63310001,
-+	0xc78, 0x62320001,
-+	0xc78, 0x61330001,
-+	0xc78, 0x60340001,
-+	0xc78, 0x4a350001,
-+	0xc78, 0x49360001,
-+	0xc78, 0x48370001,
-+	0xc78, 0x47380001,
-+	0xc78, 0x46390001,
-+	0xc78, 0x453a0001,
-+	0xc78, 0x443b0001,
-+	0xc78, 0x433c0001,
-+	0xc78, 0x423d0001,
-+	0xc78, 0x413e0001,
-+	0xc78, 0x403f0001,
-+	0xc78, 0xfb400001,
-+	0xc78, 0xfb410001,
-+	0xc78, 0xfb420001,
-+	0xc78, 0xfb430001,
-+	0xc78, 0xfb440001,
-+	0xc78, 0xfb450001,
-+	0xc78, 0xfa460001,
-+	0xc78, 0xf9470001,
-+	0xc78, 0xf8480001,
-+	0xc78, 0xf7490001,
-+	0xc78, 0xf64a0001,
-+	0xc78, 0xf54b0001,
-+	0xc78, 0xf44c0001,
-+	0xc78, 0xf34d0001,
-+	0xc78, 0xf24e0001,
-+	0xc78, 0xf14f0001,
-+	0xc78, 0xf0500001,
-+	0xc78, 0xef510001,
-+	0xc78, 0xee520001,
-+	0xc78, 0xed530001,
-+	0xc78, 0xec540001,
-+	0xc78, 0xeb550001,
-+	0xc78, 0xea560001,
-+	0xc78, 0xe9570001,
-+	0xc78, 0xe8580001,
-+	0xc78, 0xe7590001,
-+	0xc78, 0xe65a0001,
-+	0xc78, 0xe55b0001,
-+	0xc78, 0xc65c0001,
-+	0xc78, 0xc55d0001,
-+	0xc78, 0xc45e0001,
-+	0xc78, 0xc35f0001,
-+	0xc78, 0xc2600001,
-+	0xc78, 0xc1610001,
-+	0xc78, 0xc0620001,
-+	0xc78, 0xa3630001,
-+	0xc78, 0xa2640001,
-+	0xc78, 0xa1650001,
-+	0xc78, 0x88660001,
-+	0xc78, 0x87670001,
-+	0xc78, 0x86680001,
-+	0xc78, 0x85690001,
-+	0xc78, 0x846a0001,
-+	0xc78, 0x836b0001,
-+	0xc78, 0x826c0001,
-+	0xc78, 0x666d0001,
-+	0xc78, 0x656e0001,
-+	0xc78, 0x646f0001,
-+	0xc78, 0x63700001,
-+	0xc78, 0x62710001,
-+	0xc78, 0x61720001,
-+	0xc78, 0x48730001,
-+	0xc78, 0x47740001,
-+	0xc78, 0x46750001,
-+	0xc78, 0x45760001,
-+	0xc78, 0x44770001,
-+	0xc78, 0x43780001,
-+	0xc78, 0x42790001,
-+	0xc78, 0x417a0001,
-+	0xc78, 0x407b0001,
-+	0xc78, 0x407c0001,
-+	0xc78, 0x407d0001,
-+	0xc78, 0x407e0001,
-+	0xc78, 0x407f0001,
-+	0xc50, 0x69553422,
-+	0xc50, 0x69553420,
-+};
-+
-+RTW_DECL_TABLE_PHY_COND(rtw8189e_agc, rtw_phy_cfg_agc);
-+
-+static const u32 rtw8189e_rf_a[] =3D {
-+	0x000, 0x00030000,
-+	0x008, 0x00084000,
-+	0x018, 0x00000407,
-+	0x019, 0x00000012,
-+	0x01b, 0x00000084,
-+	0x01e, 0x00080009,
-+	0x01f, 0x00000880,
-+	0x02f, 0x0001a060,
-+	0x03f, 0x000c0000,
-+	0x042, 0x000060c0,
-+	0x057, 0x000d0000,
-+	0x058, 0x000be180,
-+	0x067, 0x00001552,
-+	0x083, 0x00000000,
-+	0x0b0, 0x000ff8fc,
-+	0x0b1, 0x00054400,
-+	0x0b2, 0x000ccc19,
-+	0x0b4, 0x00043003,
-+	0x0b6, 0x0004953e,
-+	0x0b7, 0x0001c718,
-+	0x0b8, 0x000060ff,
-+	0x0b9, 0x00080001,
-+	0x0ba, 0x00040000,
-+	0x0bb, 0x00000400,
-+	0x0bf, 0x000c0000,
-+	0x0c2, 0x00002400,
-+	0x0c3, 0x00000009,
-+	0x0c4, 0x00040c91,
-+	0x0c5, 0x00099999,
-+	0x0c6, 0x000000a3,
-+	0x0c7, 0x00088820,
-+	0x0c8, 0x00076c06,
-+	0x0c9, 0x00000000,
-+	0x0ca, 0x00080000,
-+	0x0df, 0x00000180,
-+	0x0ef, 0x000001a0,
-+	0x051, 0x0006b27d,
-+	0x052, 0x0007e4dd,
-+	0x053, 0x00000073,
-+	0x056, 0x00051ff3,
-+	0x035, 0x00000086,
-+	0x035, 0x00000186,
-+	0x035, 0x00000286,
-+	0x036, 0x00001c25,
-+	0x036, 0x00009c25,
-+	0x036, 0x00011c25,
-+	0x036, 0x00019c25,
-+	0x0b6, 0x00048538,
-+	0x018, 0x00000c07,
-+	0x05a, 0x0004bd00,
-+	0x019, 0x000739d0,
-+	0x034, 0x0000adf3,
-+	0x034, 0x00009df0,
-+	0x034, 0x00008ded,
-+	0x034, 0x00007dea,
-+	0x034, 0x00006de7,
-+	0x034, 0x000054ee,
-+	0x034, 0x000044eb,
-+	0x034, 0x000034e8,
-+	0x034, 0x0000246b,
-+	0x034, 0x00001468,
-+	0x034, 0x0000006d,
-+	0x000, 0x00030159,
-+	0x084, 0x00068200,
-+	0x086, 0x000000ce,
-+	0x087, 0x00048a00,
-+	0x08e, 0x00065540,
-+	0x08f, 0x00088000,
-+	0x0ef, 0x000020a0,
-+	0x03b, 0x000f02b0,
-+	0x03b, 0x000ef7b0,
-+	0x03b, 0x000d4fb0,
-+	0x03b, 0x000cf060,
-+	0x03b, 0x000b0090,
-+	0x03b, 0x000a0080,
-+	0x03b, 0x00090080,
-+	0x03b, 0x0008f780,
-+	0x03b, 0x000722b0,
-+	0x03b, 0x0006f7b0,
-+	0x03b, 0x00054fb0,
-+	0x03b, 0x0004f060,
-+	0x03b, 0x00030090,
-+	0x03b, 0x00020080,
-+	0x03b, 0x00010080,
-+	0x03b, 0x0000f780,
-+	0x0ef, 0x000000a0,
-+	0x000, 0x00010159,
-+	0x018, 0x0000f407,
-+	0xffe, 0x00000000,
-+	0xffe, 0x00000000,
-+	0x01f, 0x00080003,
-+	0xffe, 0x00000000,
-+	0xffe, 0x00000000,
-+	0x01e, 0x00000001,
-+	0x01f, 0x00080000,
-+	0x000, 0x00033e60,
-+};
-+
-+RTW_DECL_TABLE_RF_RADIO(rt=
-w8189e_rf_a, A);
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8189e_t=
-able.h b/drivers/net/wireless/realtek/rtw88/rtw8189e_table.h
-new file mode 100644
-index 000000000000..c2aa1168d857
---- /dev/null
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8189e_table.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR BSD-3-Clause */
-+/* Copyright(c) 2007-2017, 2026  Realtek Corporation
-+ * Copyright(c) 2026 Alex Novak <neur-alx@agentmail.to>
-+ */
-+
-+#ifndef __RTW8189E_TABLE_H__
-+#define __RTW8189E_TABLE_H__
-+
-+struct rtw8189e_mac_step {
-+	u16 reg;
-+	u32 val;
-+};
-+
-+extern const struct rtw8189e_mac_step rtw8189e_mac_init_seq[];
-+extern const size_t rtw8189e_mac_init_seq_len;
-+extern const struct =
-rtw_table rtw8189e_bb_tbl;
-+extern const struct rtw_table rtw8189e_agc_tbl;
-+extern const struct rtw_table rtw8189e_rf_a_tbl;
-+extern const struct =
-rtw_table rtw8189e_bb_pg_tbl;
-+extern const struct rtw_table =
-rtw8189e_txpwr_lmt_tbl;
-+
-+#endif
++MODULE_AUTHOR("Alex Novak <neur-alx@agentmail.to>");
++MODULE_DESCRIPTION("Realtek 802.11n wireless 8189es SDIO driver");
++MODULE_LICENSE("Dual BSD/GPL");
 --=20
 2.56.1
 
