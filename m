@@ -1,81 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797841927;
-	b=xqqB72kTh7SgiXElkjvDPniocGptnfM4N5/sAICzsZ/BMNCjxzLmh5hQJXoSLDtf1Vtr
-	 NHPyOuqgUXVSsML4gWwBtrTcm491eOy7U/vXEA79mhOTXvopMCG30Nm2vOaRmzHGVisO0
-	 s/PJFmX7C1n5UxbiQ0RofNkBO3D95yfpp85N9nhQXmGvkP7UrgzRDo82dYhhCa4pnWe4l
-	 BfBBPX1AVa6Tum1L+mZSbRHhWuaflzKnm19gb1BBrITWRD1g+yBJ397YFe9I0XTR1WG8C
-	 bA4gbCrS2YarUfqyhAl1exgU5MlawRujUrxolI7DFoH/wtCiyIp0M2HlA/+U5hu2qAA==
+	t=1797842964;
+	b=TtsdCRWXS/KWcfjvxhqbttLs2i0nsykJBEop9OoGCGvbz6Bj7acEFyem3QirkXPJrQGD
+	 bt4ejWLSdk57UCuFAAjU9dqxUtS4c++n4t/AOrYP/EMsSJZpNed03VP22Y0rnx/O2lQ8z
+	 WamXvXdumxYobavZ2KCeKTf9PAeELTVTmm0UG5oL/mjhXlaRXbnmfiAP8hMNReDdHdG1A
+	 84FyZlLn6YFxm2xeKq9Ayu5MNnUWgrQ/awq03vp+Zxhyv2QUiW1WRA+wwmEZe3oZxUuJ0
+	 jJjhkiBYnmJpb2POnOM9wt5nSmveC6RN/IXPP5cZydPPLQemxaNxQK01oHnmWJu+0Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797841927;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=VCqaXWrtRA3PF6u2xoX3Y0IqrIrZg5GYO8PNZjV29W0=;
-	b=lSAIM775YiwXYP0dR3DPM+t65BmEY8uQkNmgZjX5rlwZs1WSC+zC9DTXzE0Qrtw3bDel
-	 KNgl4dTiJWr4bCDf3dDl8pc5Xwasr0NUnFRZChmCyWx4tTHmlqzG7OKwiz9bkIaX5WUs+
-	 LhB1IkE+osnogfmdc525GRcJx4baD//ul/YHZwJYUT3KW7tBXzDokq4CadP/OXN1FW01N
-	 FFt2j6vIxkFXHtgOko+pQliEHHNc/qPeXWl0i2wIKkWDTbzSAI9tu2d0zLBHLCsVXBcAd
-	 eDDUVWVVAkOTvvHqnuVX8B3YCetxCqp+LsUpcxFQ/9+zca8EIiLPDYN1Kl7l59u8mQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797842964;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CPO4g5SG8MrfM1SLqN7unY75KnvGvc6isLK06ihcev4=;
+	b=MYfUMWXTKmp4AhnHGehR0cGx/FoSIvN1n631TmjM0XR28am1c8Dja64KRhum3scIpnAY
+	 nk3uxWHQtaKNcvMSbMlUuJocOObWdFRR+m7U4ub+FQbzdVKA6mPzXRVDfh/Ts+290PIX7
+	 Qd5SeltEtdOwaIKJZDubGjNjPW0AFXKm0WRFto7A/VBN0tedOXpYg2f6MN8612m7z9wRp
+	 roUqa/va4evBcpCnN9dM5o4YUqpa/JXm0D/6jbZPY7nm+zXhmUxei37r9WFlpALON5Qpr
+	 KRyaY7e9f4fOF8UziJyqRX0QAhxWZJ1zaNGsrs86rJyaUoTNXz72gcGUGN2e5EQALgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=sRbKTQr6;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xVL7+l51;
+	arc=none smtp.remote-ip=91.218.175.196
+Received: from mta0.migadu.com (out-196.mta0.migadu.com [91.218.175.196])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC54606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 08:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCC54606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C40606A31A
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 08:49:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C40606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=sRbKTQr6
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL8W3yF4529678, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797841923; bh=VCqaXWrtRA3PF6u2xoX3Y0IqrIrZg5GYO8PNZjV29W0=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=sRbKTQr6CCaKUMWyX71KN/HGM4O8QmtJ65W/qY4EbI4Nw93q6fBoayEPvssECfGw7
-	 agvpi1dq6Gr8sQgfQUmSNI3II0EzgDCrqVK19WSFxNuCgcG0z0E5vKgGtoZwhqx3fm
-	 zP0+9nJIFCzq3wcUBQ5xQT/8EB7K9fm+UPpuZo77fM1mggJfuyZKWmLqeGg0N8Au8N
-	 4loqARp+pduTPFt7ngjS0l045ZLLtKt+bnLlVvtYZQN8d4i083WBJLPdd48iiWs4t/
-	 bPqe+GLsw2+cvw3TI1KxSrPqm9/N1gzEtmR1ZcTHSjB9fCXcwPxjws+9Mw9I8WRNU7
-	 +UkZPtCqUpxEg==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL8W3yF4529678
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 21 Dec 2026 16:32:03 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 16:32:03 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 16:32:03 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 21 Dec 2026 16:32:03 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Syh-Xiong <1850029304@qq.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: RE: [PATCH v2] wifi: rtw88: Fix a time-of-check-to-time-of-use
- (TOCTOU) bug in rtw_bf_assoc()
-Thread-Topic: [PATCH v2] wifi: rtw88: Fix a time-of-check-to-time-of-use
- (TOCTOU) bug in rtw_bf_assoc()
-Thread-Index: AQHdkSOOWB+wc8mjj0WS1NW3L9GA57dnKCWw
-Date: Mon, 21 Dec 2026 08:32:03 +0000
-Message-ID: <c56598094aca455e95ec8fcea92b10d1@realtek.com>
-References: <tencent_199D5B6209875CFAF89B6BDC8256BFE9E706@qq.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xVL7+l51
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CPO4g5SG8MrfM1SLqN7unY75KnvGvc6isLK06ihcev4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797842960; v=1; x=1798447760;
+ b=xVL7+l51kEtBqIat2ydWvth0Gbhx5G1ulRUb0st8+pPxUC3qWC8E/vAjdqtbCfM39095v2we
+ r9rLkic7SDR5b+4t4YcRffov5jn5BBOFDzq7qsgdITYhNywI6Y3bBXMDvbUPGX0gevf0AwH/ree
+ p7ojDFV9QXlHUaMmN+WcdkM8=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c3edc822ec849930;
+	Mon, 21 Dec 2026 08:49:20 +0000
+X-Mizu-Trace-ID: c3edc822ec849930
+X-Migadu-Flow: FLOW_OUT
+Date: Mon, 21 Dec 2026 09:49:17 +0100
+From: Luka Gejak <luka.gejak@linux.dev>
+To: linux-wireless@vger.kernel.org, Syh-Xiong <1850029304@qq.com>,
+ pkshih@realtek.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_wifi=3A_rtw88=3A_Fix_a_time-of-chec?=
+ =?US-ASCII?Q?k-to-time-of-use_=28TOCTOU=29_bug_in_rtw=5Fbf=5Fassoc=28=29?=
 In-Reply-To: <tencent_199D5B6209875CFAF89B6BDC8256BFE9E706@qq.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+References: <tencent_199D5B6209875CFAF89B6BDC8256BFE9E706@qq.com>
+Message-ID: <DD905A84-0854-4996-B033-F30CE771D0C7@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -85,32 +65,32 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Syh-Xiong <1850029304@qq.com> wrote:
-> Subject: [PATCH v2] wifi: rtw88: Fix a time-of-check-to-time-of-use (TOCT=
-OU) bug in rtw_bf_assoc()
+Hi Syh-Xiong,
 
-I'd not use the term TOCTOU which is strange to me.
+On December 21, 2026 9:16:02 AM GMT+01:00, Syh-Xiong <1850029304@qq.com>
+wrote:
+>The sta's vht_cap should be protected by RCU, and the
+>commit 8a1e2fd8e2da ("wifi: rtw88: Move register access from
+>rtw_bf_assoc()
+>outside the RCU") reduces RCU region because USB/SDIO may sleep during IO.
+>Make a local copy to resolve issues.
+>
+>Fixes: 8a1e2fd8e2da ("wifi: rtw88: Move register access from rtw_bf_assoc() outside the RCU")
 
-I'll reword the subject to=20
+TOCTOU fix should cc stable. No need to resend for this.
 
-   wifi: rtw88: fix accessing vht_cap out of RCU lock in rtw_bf_assoc()
+Cc: stable@vger.kernel.org
 
-No need resend because of this.
+>Signed-off-by: Syh-Xiong <1850029304@qq.com>
+>---
 
->=20
-> The sta's vht_cap should be protected by RCU, and the
-> commit 8a1e2fd8e2da ("wifi: rtw88: Move register access from rtw_bf_assoc=
-()
-> outside the RCU") reduces RCU region because USB/SDIO may sleep during IO=
-.
-> Make a local copy to resolve issues.
->=20
-> Fixes: 8a1e2fd8e2da ("wifi: rtw88: Move register access from rtw_bf_assoc=
-() outside the RCU")
-> Signed-off-by: Syh-Xiong <1850029304@qq.com>
+Either way, change looks good to me,
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
 
-
-
+Best regards,
+Luka Gejak
