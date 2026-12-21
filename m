@@ -1,112 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797881316;
-	b=4Jt5tfRKINtk0ssoyCTyjX+MSmcF9NxqSrwY59HNMQfx53dX4oovgCcRbt1Tq/f/jVH0
-	 OmRWZC3xdccOKCj1lvnZd66gatWjzGI8MXqhq/29cAVcVuIo9uK+A4ZUtfcWk8MoUmsDt
-	 gFY38yPkctDvy3rwV+EENZIvzLFYzKWeACdMLCamJgh3LGW04sfepbpoYBjB6Cb/RL30Q
-	 pGqlOnuBeMGINNRn2JuL52KsLqKDPKB5SJ/BDsi3CGZkE1ChX7K8WIvqXiCuOw0PXppc7
-	 nmfTtqdJI1PHQ/vKRtWxxE96HETPcn3gDpdf0W+rwXnebGmnJHjYJ4NbiG3EajLjhdw==
+	t=1797882104;
+	b=YUHN5/uzi60e0KsJdqXTinpxXFyZmIdaDOcZGGnIhrBGUMwj3vSNg4Z1YzOpHxW7pXSJ
+	 9RWWQQgRP3rcETjcVbEIVbY5PQBoWr5lpPvQzCkSBOJas3uQtBxR9bYK6CB8dIGC3bbiL
+	 g2UmsyeiEzQKwmZ96yiP1l0uu+C7SydAnzEVM6YNE3XpytwzXpl81mXowc208HUPUHUsX
+	 6/Zc513kEJwOoVycBWojJ2LQUfTVmw6dFcEyzAYss5x/Xebj0Ych9/15orlS9FpunTniM
+	 MPbayxO/S57rE4gn+qdAXt1cOI0ogEJPtpYFe6ZIidQF+4daZFh+BIOx9raQebxthmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797881316;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
-	b=THmAQGRTg7M7o27Ua6gBGZk0mIAnjJfJNHL2WuqwdUgGIC1SWsUtDWZrki08xqKVRmHc
-	 Gaxa56SpjoIRK3ES1Yyo+eNAk/e5BmuPQraFBBHYa4Jr3PlqF8osUVHuJbc6M81WR6ZXw
-	 DsEfYup3cMPQDnRgb20xLykxlsrr4npcHaP3HgG6XycKbayTTjEDALTKd2IGMyJKEicS1
-	 FMFviyilbRGhaTS/2vOQaMNrbKDY3HJDOsHAZRS6arbY0zhRX3JvoW152+Rkqdjh7l0jW
-	 F8QpUSPXhwL3XTV4It2md1tFeq9CnQG/Q6FfzP9TEt1U0FiBmmUuD4tGppYdf8MonwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797882104;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XgMjPnUwqhd+8kDvc4PCv/UANg8nhPxLTNvgnwwwvkE=;
+	b=UFlwtNu7394p1quEdq6OJpfWBZWjIARkKqDYp+8Ma57lI+SrAs7Z+p39KdqWSeJ/B7wg
+	 ohK8afzeHYlWZF4lv1wYkgfS2PfGj/R+1ppEGplvHtJqfh6DcLasrEDrFQuzcJNyRRV+c
+	 1Vzew30kJGo//S0UtPW1VDTpuvti/Zdf1QTrH5QKexvU0JdsczxfBmTMt1wVXKNVK+Tc6
+	 wy5ZjzIaPiS2rZE5AYDltq9R7wre3IKMoEi+2FQxM+K8g9D+4FZ201XInzDnaTgJmq7UJ
+	 6yXUzJP2O4Xmw9x5nhC2efV7jenViQoCbzxRoNOUTLpE+iscSTGVKWdTADVCj0GoUpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=OsDE8XKW;
-	arc=none smtp.remote-ip=209.85.210.226
-Received: from mail-pf1-f226.google.com (mail-pf1-f226.google.com [209.85.210.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FB6E606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 19:28:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FB6E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DpaScyS0;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0A4AB606A31A;
+	Mon, 21 Dec 2026 19:41:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A4AB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=OsDE8XKW
-Received: by mail-pf1-f226.google.com with SMTP id d2e1a72fcca58-8b2382bf051so36998b3a.3
-        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 11:28:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797881316; x=1798486116;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
-        b=wOFDUgnpjMikpciaA0kXlFe/9iYxFDuYtln2L0+wLmZtCxsPT1T3XVe+IOWevm0mAy
-         fqWslOr8mleizaVgZ/rJfWvuII6W7bIhmAXrSM6ucaQhEeHbiITVHAo8fhpvSYq+BYOh
-         OuySED8WjD5FkXIuguyPPABzSb/C1cAsBNIP1jcDgTpcA7VLI1VUQPhYnFoG9NEgbC8F
-         YFNF9oZge8swvpyGhQbOJR+CCepOeGKWur0vBEr07wNYIsSt+QdGK8fERyMXefp/nO21
-         D2Hmv20MZdXqBeKIs3FntihtMxt3PfqOkThvILGU2DiAp+I2dQBvYcyH9GzRyJtnV0Bv
-         inHg==
-X-Forwarded-Encrypted: i=1; AL+hErH82tZPjPQa5vVf/dJQm2Qqie8kPvCJkAfC8GTvLbvG0cDTB+DaTAMdtuaKe8WchTNk5b19zt44O2+LQ7fRIg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNfVPRuPufzJIL475QiOm9GMUKfIcBwh1LZ0FwAIN+bLfUcJiP
-	dmNSydONMaVCO1XExAJosWBfqzN94FMKioA0ebkTeE0+KtQu1TKNu2vaAUKk3UKOOdJshWH6aqD
-	lvvV64wpSH1gtH5qiAXVdPcxFbdlLfb6Jfg71KoJekwQ3hh48PaSeYRRE9eTeQqNGpFI4P/2Pym
-	pV2NntWoXC+UhUnfq36e3jYnUNRHgYVZPxI1ZXpK0gxyEnHGk1S7TYJ1cuR6Yv7yX9GNpkEsYSw
-	OzsHLiAHBfFyjBV1DiOmtrw5EV1
-X-Gm-Gg: AZFdTZcKADHPHdrQJyMW2PHLXapZiJs8HI2MG5aHtTYLyn572x07jmkalFHTljjK6Ly
-	GMFh38xrN4lFrbUDdpgPdGr6//lZiMIpVDlzH+sUtK56MCdR5OFFrPZzm6KxpeaaOZw6kkdM+Lb
-	ksxn2F0N5dEe3/baaXjewdINC6oW+9JhUCB26B9I9tve+I8VbeOV/Q1cFLe4Yq5Ry+gH2gzlW6t
-	U9VXOpRv58ecVzH/QJDqBV+M6VIMqi4lxcynk3cO3G92mqT153aRcc0pqfSLaXq1nBsNUwrBaDj
-	jUeutvv65oMArcJ2ntjSI284tPG4bb0u0pvnfThYRGic4qmkPZbY4GJXZudw/2DYvR2N80WY+c4
-	TJffEBUYocq1DBPI3yDrLzNyGGw5bB/GZSFBDlHpMxtg2w5ysjMWRKhiIuYD4Di3kUK58rAMRKW
-	Z2B95Uqsmn7OpuXRsti9u/sxhK+r+5t3UegMn2RnO9O+F/hjSuzkyB
-X-Received: by 2002:a17:90b:4b92:b0:3bb:ab32:ee19 with SMTP id 98e67ed59e1d1-3bbab32f43cmr1295346a91.45.1797881315590;
-        Mon, 21 Dec 2026 11:28:35 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9a6b0ddf6sm5819195a91.5.2026.12.21.11.28.35
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 21 Dec 2026 11:28:35 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9538d0fc59aso316822785a.1
-        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 11:28:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DpaScyS0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797881314; x=1798486114; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ddUiNIfOMAFHnLJ+RanM965/937K90l9mjGcJ+hhfgU=;
-        b=OsDE8XKWAR2W1HCm4wjGy4LC2K0PbLdnxnWA6yGp11uSWbdj7REa+ZaR12RSl8bOaa
-         FONU1E9l1888ZJ1jfABO4OuLRqNzMqHVeR9ZGeI1h5OGOhh/c4SQ08qA7qiuCk8SJxaG
-         /qetw8Nad8FRzLMs6XlZqJwrby8AyGaDeiGNo=
-X-Forwarded-Encrypted: i=1; AL+hErGiBhr7HmzLBBb/O/wgBAAnHg9bdwDdpTqRxFQHLAfbbvJnRNnpyT13Uv1C4fxQmFxWd/koxwq9rVF0iGKOiQ==@vger.kernel.org
-X-Received: by 2002:a05:620a:29cf:b0:93e:c12c:f137 with SMTP id af79cd13be357-9520c70b3famr1499681485a.82.1797881314561;
-        Mon, 21 Dec 2026 11:28:34 -0800 (PST)
-X-Received: by 2002:a05:620a:29cf:b0:93e:c12c:f137 with SMTP id af79cd13be357-9520c70b3famr1499677685a.82.1797881313952;
-        Mon, 21 Dec 2026 11:28:33 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42a410sm621463285a.16.2026.12.21.11.28.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 11:28:33 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Jason Huang <Jason.Huang2@infineon.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	wlan-kernel-dev-list@infineon.com,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless-next v2] wifi: brcmfmac: support external authentication v2 requests
-Date: Mon, 21 Dec 2026 20:28:29 +0100
-Message-ID: <20261221192829.3304935-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217085353.2400559-1-Jason.Huang2@infineon.com>
-References: <20261217085353.2400559-1-Jason.Huang2@infineon.com>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=XgMjPnUwqhd+8kDvc4PCv/UANg8nhPxLTNvgnwwwvkE=;
+	b=DpaScyS0SqvE+jkAhJ2CI9OfqtYrhaSjG4L/+xRvKejZrqe1IsYgF/wwPQJ0Oz
+	8jHGsEUNgSgUlWAz3lRB1nS0cmx1hePCnwX+C/aai7mk3MBLNvbV6VVWB3A9SNpP
+	taNx1GNhAqoNzV4G4Xv5g/PxJt8Hkq4s+mNYU6Rk9x9cw=
+Received: from whu.edu.cn (unknown [10.1.14.9])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgC3Zh7ygClrPzO_AA--.44409S2;
+	Tue, 22 Dec 2026 03:41:38 +0800 (CST)
+Received: from [127.0.0.1] (unknown [111.183.82.25])
+	by mtasvr (Coremail) with SMTP id _____wAHtFnwgClrZsoyAQ--.47429S2;
+	Tue, 22 Dec 2026 03:41:37 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath12k@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: [BUG] wifi: ath12k: ag->mutex/core_lock deadlock in
+ ath12k_core_hw_group_create()
+Date: Tue, 22 Dec 2026 03:41:36 +0800
+Message-ID: <179788209634.243262.4974251892845813877@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -116,31 +62,113 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+X-CM-TRANSID:Bg4BCgC3Zh7ygClrPzO_AA--.44409S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw48CFW8XrWDJrykAFyUAwb_yoWrAw48pF
+	Z3WFsFya48ua18Wr4DXw4xZ34xXa48CFZ5Xr15J3W8CFn8CF13ta1ftF1vvFZrKFW2y3Z0
+	9w45ZrW8Ary7JaUanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvFb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAaw2AFwI
+	0_Jrv_JF1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCE
+	c2xF0cIa020Ex4CE44I27wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r
+	4xMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij
+	64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c
+	02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_
+	Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7
+	CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v2
+	6F4j6r4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvj
+	xUfeTYUUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUE-AABsc
 
-On Thu, 17 Dec 2026 16:53:53 +0800, Jason Huang wrote:
-> Firmware-initiated roaming can select an AP that is missing from the
-> supplicant's scan results. Without the target AP's information, the
-> supplicant may select SAE hunting-and-pecking even when the AP requires
-> hash-to-element, causing authentication to fail.
->
-> Handle version 2 external authentication requests, which can include
-> the target BSS information. Add that information to the cfg80211 BSS
-> cache before requesting external authentication so the supplicant can
-> retrieve the target AP's capabilities.
->
-> Signed-off-by: Carter Chen <carter.chen@infineon.com>
-> Signed-off-by: Owen Huang <Owen.Huang@infineon.com>
-> Signed-off-by: Jason Huang <jason.huang2@infineon.com>
-> ---
->  .../broadcom/brcm80211/brcmfmac/cfg80211.c    |  7 ++
->  .../broadcom/brcm80211/brcmfmac/cfg80211.h    |  2 +
->  .../broadcom/brcm80211/brcmfmac/cyw/core.c    | 68 +++++++++++++++----
->  .../brcm80211/brcmfmac/cyw/fwil_types.h       | 13 ++++
->  4 files changed, 78 insertions(+), 12 deletions(-)
+Hi maintainers,
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and wanted to report it for your confirmation.  Please let me
+know if you need any further details or if you have a preferred fix
+direction.
 
-Regards,
-Arend
+Thank you very much for your time.
+
+Best regards,
+Keqin Zhang
+
+While auditing probe and teardown synchronization in
+drivers/net/wireless/ath/ath12k/core.c and
+drivers/net/wireless/ath/ath12k/qmi.c, we found a deadlock between
+ath12k_core_init() / ath12k_core_hw_group_create() and the asynchronous
+QMI event worker ath12k_qmi_driver_event_work() (verified on v7.4-rc4,
+commit 7cd8495c0f16).
+
+Summary
+-------
+ath12k_core_init() holds ag->mutex across ath12k_core_hw_group_create(),
+which also acquires ab->core_lock around ath12k_core_soc_create() and
+its rollback loop calling ath12k_core_soc_destroy().  Both paths invoke
+ath12k_qmi_deinit_service() -> cancel_work_sync(&ab->qmi.event_work).
+Meanwhile, ath12k_qmi_driver_event_work() handles
+ATH12K_QMI_EVENT_FW_READY by calling ath12k_core_qmi_firmware_ready(),
+which acquires ag->mutex and then ab->core_lock.
+
+Call Paths
+----------
+Path A (probe / group creation error rollback):
+  ath12k_core_init()                  [core.c:2246]
+    -> mutex_lock(&ag->mutex)         [core.c:2262]
+    -> ath12k_core_hw_group_create()  [core.c:2165, called at :2268]
+      -> mutex_lock(&ab->core_lock)   [core.c:2177, 2197]
+      -> ath12k_core_soc_create()     [core.c:852] (err_qmi_deinit: :879)
+         or ath12k_core_soc_destroy() [core.c:883] (:888)
+        -> ath12k_qmi_deinit_service() [qmi.c:4155]
+          -> cancel_work_sync(&ab->qmi.event_work) [qmi.c:4161]
+
+Path B (QMI firmware-ready worker):
+  ath12k_qmi_driver_event_work()      [qmi.c:4044]
+    -> ATH12K_QMI_EVENT_FW_READY      [qmi.c:4081]
+      -> ath12k_core_qmi_firmware_ready() [core.c:1348, called at qmi.c:4094]
+        -> mutex_lock(&ag->mutex)     [core.c:1371]
+        -> mutex_lock(&ab->core_lock) [core.c:1372, 1403]
+
+How Deadlock Triggers
+---------------------
+1. Single-device group: ath12k_core_soc_create() starts QMI via
+   ath12k_qmi_init_service() (core.c:861) before ath12k_hif_power_up().
+   If FW_READY arrives on ab->qmi.event_work before ath12k_hif_power_up()
+   returns an error, event_work blocks on ag->mutex (core.c:1371) while
+   err_qmi_deinit calls cancel_work_sync(&ab->qmi.event_work) with both
+   ag->mutex and ab->core_lock held.
+2. Multi-device group: once device 0 succeeds ath12k_core_soc_create(),
+   its QMI worker can reach ath12k_core_qmi_firmware_ready() and block
+   on ag->mutex.  If device 1 then fails ath12k_core_soc_create(), the
+   destroy: loop (core.c:2191-2200) calls ath12k_core_soc_destroy(ab[0])
+   while still holding ag->mutex (and ab[0]->core_lock), deadlocking in
+   cancel_work_sync(&ab[0]->qmi.event_work).
+
+Why This Is Non-Trivial
+-----------------------
+Simply dropping ab->core_lock in ath12k_core_hw_group_create() is
+insufficient because ath12k_core_init() still holds the outer ag->mutex
+across the entire call (core.c:2262-2276), and
+ath12k_core_qmi_firmware_ready() acquires ag->mutex first.  Furthermore,
+dropping ag->mutex around soc_create/soc_destroy rollback without group
+lifecycle synchronization could race with concurrent ath12k_core_deinit()
+/ ath12k_core_hw_group_destroy() / ath12k_core_hw_group_unassign() on a
+partner device in a multi-device group, and setting
+ATH12K_FLAG_UNREGISTERING does not unblock an event_work instance that
+already passed the check at qmi.c:4059.
+
+Possible Fix Directions
+-----------------------
+1. Perform QMI deinit / cancel_work_sync(&ab->qmi.event_work) strictly
+   outside both ag->mutex and ab->core_lock (for example, marking the
+   group as tearing down or unassigning/detaching under ag->mutex first
+   and destroying SoC resources after dropping ag->mutex).
+2. Alternatively, decouple QMI service registration from
+   ath12k_core_soc_create() under ag->mutex so event_work cannot run
+   before group creation completes.
+
+Could the maintainers advise on the preferred locking and group-teardown
+design here?
+
