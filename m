@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797825075;
-	b=I6cC8BJtNsrIntnbnunm83ZPQC40PMfvJPaOJm/rjS5aQxZB3NwssFq2sBn0Li3iqnne
-	 R41+NTdIzgvplVLu84AAIaaYLiJt1AqiMPY/wlRsg4ciQGrXWTDKcxHStQWDOc5IhIdFL
-	 gA5Vr/FNDEmAUeRYU27wzU1e4VaSycnngf4ZRuJumKcxAH89OIabqD+YmK1s1QxiXXg1F
-	 kGvQIDxj6V4UjFrGbC2eQK5IxDekmPyp2ORJv2ESbVvkfRZasKurxuZr0Rcdf4S0e4Khf
-	 NY3tw+Ei3A+tIB2VOUcspn+eqfHSozmiA5sOkzV7dwdJwO6joIDv/e87c2ZwBvDYTVQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797825075;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=4M2quUp+9H1hAiHMHj0eMG3UjOwCbaZpEyrSykkATak=;
-	b=dVqh4EkwJYLCo+g/+G64jVz2OMPy3HRxxFCKIdC68nBUdfTp7ffaU9uZdp9cmx1w0d/x
-	 yI8CJsnMroevTFVCkunJYP3Mii6JDRo/Tzx3HTZwpfKEbSNNbVKBjivy0fFrZ299wUwns
-	 KpfNU7M/tl8yv8S8ZXjpG7irKp6/OUQn1rW8/W6Rw/G97UH3qeEwVnah64Ytr0nuVc6VV
-	 d0kHOQD94PjZKSNxt72Zxw/2n3ObWfzBWmb3wQ40vWuVX3S2tUOXyhJxgqOtLdrW518b5
-	 ulH7aBm0IGWg+ClLtVvOlhDVssCUVmXPDUgzJNK+rIrmhNuwLFg7AK9immRq+t36ybg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lErODhdt;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797825679;
+	b=WsdGljDV94Y990G9nBfgKimphvC20b0WqjOJNgSGEjQXqpPTGagz5IydcqC06NOHrKJQ
+	 GvAVPy0ypGP1ke027BQ+CRey7XaVXHNb+rqSKtPJ+Cud90i/b0RZdtSAcIJ09nkiRb2n7
+	 /DVnLppjcpmUs22RDFE2z+syUcMUA+B5bqJt1iBKt6HyNvOZ5z6EfY8XpkJD8z/PyulQ8
+	 3HCrxwliE1vN/fH55tnnSvRRrYoRWPQytWG8h13Y43hDSAPgrEMjPPqr4FghDw+cEisr1
+	 PZXzyAF09PPyrmJtQI9/tFlT4EF3/tLKCIaDJOJFolw6lfy+cfoO/ALQ1lpuo2C8o7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797825679;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+	b=1Bn49c/xi/AOoeVXTGLbEqXzG/zFHZNPznvDQ+wdpXowkEVX6u/a+EFTwQrWHY/PpeYO
+	 K38QhBXDjSH6njdDBncSld7YCSQ80Z3strc4SeUxojtJ82JyhD9XNKxt7xSkz9yec/cCv
+	 DsBBlphbdOjyhl5zhz85DOioMIxptgoYzAKUBLjRZ2mHeRo2T4x4YzoCTZQ2CdsCqbh5Y
+	 TGuKUIgAYXARn1tkVaehOBnRPq4czjqlwVCCHYCBpZScBw9y11ThYs9KClzo+sIDFKfV/
+	 cLKZ5DmLREzqOv/VLQUOXwUhWP/UR0qzFSfpASnJUcvR4VIjl213xIs2jdK8NeO7M+A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2YeqcjD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 655DC606A31A;
-	Mon, 21 Dec 2026 03:51:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 655DC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 188EF606A333
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 04:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 188EF606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lErODhdt
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL3p9tT5325167, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797825069; bh=4M2quUp+9H1hAiHMHj0eMG3UjOwCbaZpEyrSykkATak=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=lErODhdtWLw1d5UCIcyY9xuA8cYTuXXWy3k9X5kX+WYJkzS4Y31Mp+qGAfc8UPpca
-	 TDPzzMTlqKtspnfeg1kfN9D93erO+En1pD85jpY+I3Wi0wmlmEyrRWra3oNSgWF0Z9
-	 y/y2rxhV5d6g9pU3cZU3Tg5sg7SRn7KcXfDuJvqWpOS220rMJoDHYqQXySgaEzxJN1
-	 5Fw74U5omZ5XGAEv7yp4hEwXoidcrfTIKOx9hUf1VdKqTEYhk0mdHNAIwVEKBuYzoE
-	 1tOK0lOAqLfbU3PsH+JNmNt2NbCsJH1n4EJ3TpZHVIMPvKoTYO6QMd60+hqpngUWf9
-	 u96MCDPJn2axg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL3p9tT5325167
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 21 Dec 2026 11:51:09 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 11:51:08 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 21 Dec 2026 11:51:08 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: =?utf-8?B?RnJlZHJpayBTw7ZkZXJzdHLDtm0=?= <tirithen@gmail.com>
-CC: Bernie Huang <phhuang@realtek.com>, Zong-Zhe Yang
-	<kevin_yang@realtek.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>
-Subject: RE: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
- RTL8852AE
-Thread-Topic: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
- RTL8852AE
-Thread-Index: AQHdjnRmLJZonKM2uUCenwUeBWLhA7diGArAgABcsQCABEwecP//iduAgACSaIA=
-Date: Mon, 21 Dec 2026 03:51:08 +0000
-Message-ID: <7fc4ca28d3244d2aa399262565f4b674@realtek.com>
-References: <38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com>
- <b259e31df5644450840b49be5ca03fbc@realtek.com>
- <927457f2-2f45-437f-8f1c-73c5436d1be2@gmail.com>
- <8c5ba139f3fb46c1a8fa4915186bef88@realtek.com>
- <0dc764cf-92f7-4093-9bf6-b063ab4193e4@gmail.com>
-In-Reply-To: <0dc764cf-92f7-4093-9bf6-b063ab4193e4@gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2YeqcjD
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ace304021eso39664501fa.2
+        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 20:01:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797825677; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DXLhI9aTGVZSFqLCxIPZkZCi3kxcbkhJKA4sjqe5kHewUJtmqOpi90DdznF/F1xOzW
+         jgsSWYGZZ6q1XTgMTLoxRNku0/6S9+dNv4dkR1dhbhjZJJoEfuyt3JsOfmVF5ljue2+a
+         wDTCF3BjdijFNym9MGfE4Ilu7nUzt0+N6Kma2RYaOvdBPoJ3BNYqs2I/ZQ5hieSig8vo
+         UTwZfgpNhGs0XcDOdl7Sv51o0qesX8+NlfXknZ5mZS/vcPBPpxjjTmhv7YJQnArm4fPn
+         Jnb+UuSQN8eiXssocZ/J2qoC71rA7K8o26Zieyv2PLW9bS5VtPXcna0jO8qqH5HKCFsn
+         jLYA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+        fh=PtIBQY5BtRfeGywlk0sNDIbDx9eCoIR6bb5SNXUV01c=;
+        b=SK3rzcirrtM6Byz+Yjbydel0oGCA9TGv8aaiAo2uBe0A7iCq+PIYWmi9/6g2rN4Iwc
+         7A1qLNGP75ktWWVLdep1W8Fi26N+3bZ0Fo3XEZGh7PF1BoiVuWL0lFg44Pj1HBkBDmKV
+         USAOrNpqOeG4XZvSwjuBAHSG2ndTdm6G763LIiJznKAT4H2+Lod8sHh+Wjl/PhWVNx/+
+         oP1MWB1pmnAGTVv0zAcDckKV6T2hjJI4lIEpr2IbAy2oVFGAkBG3AKNyMnoKQYP0Pg+h
+         R/0QRNdZDmLaJicmBTx8f3tUjFX3hNPII10dL5OPMtFzqSWw4JMDkd6GlXXnNhkLjK5r
+         TWww==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797825677; x=1798430477; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+        b=E2YeqcjD4b++gxC3wrhXJTKVynwGaZd7HXEHCN5J0zF+HT/rR3y/oM1W5DeyVwc/qL
+         YRi17WJc2Dw1MgCjSbuDrmwvmsj/JohkLHVMuAPEjhhpR2wSTkC2CumJMu8Z31BIgbTg
+         B9AFB+rBg6Cvwi2LQzX6CyoBwf1HziK3PZHt7ZLIKe6yWSjmYMR86b1jOq/5qOXrSiad
+         QZ4HpMI2Oo6XEzm3TbKeqUeTXySgmrwliQbSrh/kk2BjwGE1iiRu6svtP7pWZi2ZgFzr
+         3eVBlfxNkpWNgsBrQCsV4lfC9bLNRxrlhtSxrErUy7EgRZ4FiEJ86WRRhGQZZTTnfsVP
+         y3yQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797825677; x=1798430477;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lz4XidP7zVNvjdH/X8n7x+J3+HvLq1jJQHwHYkA/MfQ=;
+        b=Sxv4gZLre6SqgdEAdU5sVPv9h8NeM7DpU3mxltKngfdxS6OvAOMR5bmbrtBcciUrlx
+         5WDKQex8jy82b6Hvp/vpJeAqwKWOLiwoVgPqmjVWrFyjcgA5Wm7YmDJj7oq67HPfUWd1
+         4qc/484f3CphG/fc8LI6cvvfmcpR09gyn8keiwwTXyVc06HOMDFc/iRlB8WqfABOdrz/
+         N3o4h6QXlWYvocez+2RW1GdBorDDumddZEBB05weTHfgP5H7qLUu6LyNwZIAKjVXlajn
+         PUQXJ1qGf/+aL+X1wXfuNFKLJklWar9pGpREFsIe33q1xh3FyS4Gxbot1a0HiF7meC3p
+         mQ6g==
+X-Forwarded-Encrypted: i=1; AL+hErF8wsMXJ+edgnjt6GJenj1n/D2LyCuS6N0s8ps0lOtV9W0+in0DVman+ftyBvv7NBSvM0MmhmccIXUcLnZ6jQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWCB0aFQNxfcKVCUDRUkEN5ymoVWSorxWKSmb/ARNaDBUXm+qj
+	J+ZTn25cXiOwfno6kEiySrY5KOg/oxT2oKZZMeDHLNfP0NrZFx6y9V2PMHNDz4zytk+PWVHTNFq
+	hZ+8v7Sx5U4o/d3H1Md9dLLuGP3nGqv4=
+X-Gm-Gg: AZFdTZeb5doUa2gMKnMHYuSrT7tHlhpPqI0VshVfaReUDjr37CHcvOUm9ExB9i6iiGh
+	XgCFGxwz5fJXtSQ2u+WIKWNwA05zt7JP9jntaAjg5g7piThjK20+hycxDttF8nxeOfXHCf7qNIl
+	1A2YC9RleHGHHccIN9IbMy1g/eUhr2jdnLIJqxf//n/JeUdbzT4GdAvVkIDPLyQ5LzdhPW5bykp
+	To6HbIU/Xpk8f+dHmRjL8+6lSCuNmMxzz5ap9Qq3YgHpAxUydgiZ65Xve3v6N9n4k0a6eZGsdIB
+	F4mBqXTkGzRcEcU3dL2ELu9pPHZeaZT1sNYTAPcOt5yezQ4uPDolN1AcfzQc6236qTPKB3wd/AZ
+	cnmdhgxOGqvUe+TE5tJsNLeahnqwGF8dd8mr6UxRk7qLY9QmWZl1JPGorRg==
+X-Received: by 2002:a2e:a5c2:0:b0:3b0:4264:9886 with SMTP id
+ 38308e7fff4ca-3be7271520emr11264061fa.6.1797825676923; Sun, 20 Dec 2026
+ 20:01:16 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -88,43 +104,67 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261208125930.2171-1-yogeshgaur.83@gmail.com> <20261218195020.1911671-1-arend.vanspriel@broadcom.com>
+In-Reply-To: <20261218195020.1911671-1-arend.vanspriel@broadcom.com>
+From: Yogesh Gaur <yogeshgaur.83@gmail.com>
+Date: Mon, 21 Dec 2026 09:31:04 +0530
+X-Gm-Features: Aa3M54ovji9xLDbHdIthMIR-KNLTGvEXP9ucgOOMlav9UhlFb5zH3D__4eO7vXo
+Message-ID: <CAG6enPzWO06vZBPaExG+Vtuu=--+QHFZ8huBYu-2-E-oGyyR+Q@mail.gmail.com>
+Subject: Re: [PATCH wireless] wifi: brcmsmac: fix shift-out-of-bounds in wlc_phy_compute_dB()
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: Johannes Berg <johannes@sipsolutions.net>, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	brcm80211-dev-list.pdl@broadcom.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-RnJlZHJpayBTw7ZkZXJzdHLDtm0gPHRpcml0aGVuQGdtYWlsLmNvbT4gd3JvdGU6DQo+IE9uIE1v
-biwgMjEgRGVjIDIwMjYgMDI6MDE6NTggKzAwMDAsIFBpbmctS2UgU2hpaCB3cm90ZToNCj4gPiBQ
-bGVhc2UgZGVsZXRlIFNFVF9JRUVFODAyMTFfUEVSTV9BRERSIGFuZCB0cnkgYWdhaW4sIGxpa2Ug
-YmVsb3cuDQo+ID4NCj4gPiAtICAgICAgIFNFVF9JRUVFODAyMTFfUEVSTV9BRERSKGh3LCBlZnVz
-ZS0+YWRkcik7DQo+ID4gICAgICAgICBydHc4OV9jb3JlX3NldHVwX21hY19hZGRkcmVzc2VzKHJ0
-d2RldiwgZWZ1c2UtPmFkZHIpOw0KPiANCj4gVGhhbmtzLCBJIHRlc3RlZCB0aGF0IGV4YWN0IGNo
-YW5nZSBvbiB2YW5pbGxhIHY3LjQtcmM3IChSVEw4ODUyQUUsDQo+IHRhaW50PTAsIG9uIGJhdHRl
-cnkgd2l0aCBXaS1GaSBwb3dlciBzYXZlIG9uKS4gVGhyZWUgZmluZGluZ3M6DQo+IA0KPiAxLiBJ
-dCBsb2FkcyBjbGVhbmx5IHdpdGhvdXQgdGhlIHdpcGh5X3JlZ2lzdGVyKCkgV0FSTl9PTiBhbmQg
-cmVnaXN0ZXJzDQo+ICAgIDMgYWRkcmVzc2VzIChlMjp4eDp4eDp4eDp4eDpmZiwgZTA6eHg6eHg6
-eHg6eHg6ZmYsIGFuZA0KPiAgICBlNjp4eDp4eDp4eDp4eDpmZikuDQoNCk15IHBhdGNoIGlzIGp1
-c3QgYSBkcmFmdC4gVGhlIGUwOnh4Onh4Onh4Onh4Onh4IHdpbGwgYmUgdGhlIGZpcnN0IG9uZQ0K
-ZmluYWxseS4gDQoNClsuLi5dDQoNCj4gT24gU3VuLCAyMCBEZWMgMjAyNiAwMjozMTowMiArMDAw
-MCwgUGluZy1LZSBTaGloIHdyb3RlOg0KPiA+IElmIFAyUC1kZXZpY2UgaXNuJ3QgY3JlYXRlZCBk
-dXJpbmcgdGhpcyB3aW5kb3csIGJ1dCBhZnRlciB3bHAyczAgZ2V0cw0KPiA+IGNvbm5lY3RlZCwg
-d291bGQgaXQgd29yaz8NCj4gDQo+IFllcy4gRGVsZXRpbmcgUDJQLWRldmljZSBhbmQgY3JlYXRp
-bmcvc3RhcnRpbmcgYSBuZXcgb25lIHZpYSBpdyBhZnRlcg0KPiB3bHAyczAgaXMgY29ubmVjdGVk
-IGdpdmVzIFAyUC1kZXZpY2UgdGhlIHNlY29uZCBNQUMsIGFuZCBoYXJkd2FyZQ0KPiBkZWNyeXB0
-aW9uIGFuZCBSWCByYXRlcyB3b3JrIG5vcm1hbGx5ICh2ZXJpZmllZCBib3RoIHdpdGggeW91cg0K
-PiBuby1TRVRfSUVFRTgwMjExX1BFUk1fQUREUiBwYXRjaCBhbmQgd2l0aCB0aGUgY29yZS5jIHBh
-cnQgYmVsb3cgb24NCj4gc3RvY2sgbWFjODAyMTEpLg0KDQpJZiB5b3UgdW5jaGVjayB0aGUgInJh
-bmRvbSBNQUMiIGluIHlvdXIgZmlyc3Qgc3RlcCAiTmV0d29ya01hbmFnZXIgc2V0cw0KYSByYW5k
-b20gTUFDIG9uIHdscDJzMCB3aGlsZSBzY2FubmluZyIsIGlzIGl0IHN0aWxsIGNvbGxpZGU/IA0K
-DQo+IA0KPiA+IEl0IG1lYW5zIHRoYXQgd2xwMnMwICsgUDJQIHdpbGwgYmUgZmluZSBpZiB0aGV5
-IHVzZSBkaWZmZXJlbnQgTUFDIGFkZHJlc3NlcywNCj4gPiByaWdodD8NCj4gDQo+IFllcy4gV2hl
-bmV2ZXIgd2xwMnMwIGFuZCBQMlAtZGV2aWNlIGhhdmUgZGlmZmVyZW50IE1BQyBhZGRyZXNzZXMs
-DQo+IGhhcmR3YXJlIGRlY3J5cHRpb24gYW5kIFJYIHJhdGVzIHN0YXkgbm9ybWFsLCBldmVuIGFm
-dGVyIGJvdW5jaW5nDQo+IHdscDJzMCBkb3duL3VwIHB1dHMgUDJQLWRldmljZSBpbiBzbG90IDAg
-YWhlYWQgb2Ygd2xwMnMwLg0KPiANCj4gSSBhbSBjdXJyZW50bHkgcnVubmluZyB0aGUgZGlmZiBi
-ZWxvdyBvbiB0b3Agb2YgdjcuNC1yYzcgKHRvZ2V0aGVyIHdpdGgNCj4geW91ciBjb3JlLmggcGF0
-Y2ggZnJvbSB0aGUgb3RoZXIgdGhyZWFkLCB0YWludD0wLCBiYXR0ZXJ5IHdpdGggV2ktRmkNCj4g
-cG93ZXIgc2F2ZSBvbikuIFdpdGggYm90aCBhcHBsaWVkLCBmcmVzaCBsb2FkLCB3cGFfc3VwcGxp
-Y2FudCByZXN0YXJ0LA0KPiBhaXJwbGFuZSBtb2RlLCBsaW5rIGJvdW5jZSwgc2NhbnMsIGFuZCBz
-dXNwZW5kL3Jlc3VtZSBhbGwgd29yayBjbGVhbmx5DQo+ICgwLzEwMCBnYXRld2F5IHBpbmdzIGR1
-cmluZyBzY2FucyB1bnBhdGNoZWQgdnMgOTgtMTAwLzEwMCB3aXRoIGJvdGgNCj4gYXBwbGllZCku
-IEkgZG8gbm90IGtub3cgbWFjODAyMTEgd2VsbCBlbm91Z2ggdG8ganVkZ2UgdGhlIGlmYWNlLmMN
-Cj4gY2hhbmdlLCBzbyBJIGFtIG9ubHkgc2hhcmluZyB3aGF0IHdvcmtlZCBsb2NhbGx5IChJIGRp
-ZCBub3QgdGVzdCBXaS1GaQ0KPiBEaXJlY3QgdHJhZmZpYyBvciBNTE8pLg0KDQpUaGFua3MgZm9y
-IHRoZSByZWZlcmVuY2UuIA0KDQoNCg==
+Hi Arend,
+
+On Sat, Dec 19, 2026 at 1:20=E2=80=AFAM Arend van Spriel
+<arend.vanspriel@broadcom.com> wrote:
+>
+> On Tue, 08 Dec 2026 18:29:30 +0530, Yogesh Gaur wrote:
+> > Decrement msb first and read the second bit only when there is one. The
+> > dB result is unchanged.
+> >
+> > Fixes: 5b435de0d786 ("net: wireless: add brcm80211 drivers")
+> > Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2175538
+> > Assisted-by: LLM
+> > Signed-off-by: Yogesh Gaur <yogeshgaur.83@gmail.com>
+> > ---
+> >  .../net/wireless/broadcom/brcm80211/brcmsmac/phy/phy_cmn.c    | 4 +++-
+> >  1 file changed, 3 insertions(+), 1 deletion(-)
+>
+> The code change is correct. The Assisted-by tag is no longer part of the
+> kernel submission process. It would still be appreciated if you identify =
+the
+> tool, briefly describe how it was used, and state how the fix was tested =
+in a
+> reply or cover letter; this does not need to be part of the commit messag=
+e.
+>
+> This long-standing issue should target wireless-next rather than wireless=
+.
+>
+> Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+>
+
+Thanks for the review and the Ack.
+
+Tool: Claude Code (Opus 5.5 model). Tools used to analyze the UBSAN
+report from the launchpad bug, locate the negative shift in
+wlc_phy_compute_dB() and draft the fix and changelog. I reviewed the
+change and the dB computation manually.
+
+Testing: Build-tested only (W=3D1, no new warnings). Didn't have
+brcmsmac board, so no runtime-tested. The change only reorders the msb
+decrement and guards the second-bit read, thus the result is unchanged
+except for the masb =3D=3D 1 case that triggered UBSAN.
+
+Johannes, could you please take this via wireless-next. Thanks.
+
+Regards
+Yogesh Gaur
+
+> Regards,
+> Arend
