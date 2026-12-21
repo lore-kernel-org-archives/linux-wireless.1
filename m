@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873845;
-	b=EwvWiYC/rYG8zVdZDnuuzLjoYlYlX0aXIUqGI6jJ3oxRfTmSw4p6GhnwIwbEgYrBElZc
-	 QZqJ5RB07d1oIEDHXO9Bl8hWmWs6SDaMNdGgfmupnRBk9UWBlKmhhuD3a/9N7WCNG25Ae
-	 X5LN/+mLcCCakyHAt8bFTu/qMDyP6p6606BQ6D9c61UqimWwZg9QftdGmOD05nnBjLR6L
-	 GYD1EDRDMDnuZH8vK2kI751qCJZZ+TZmby4G65vzmux4bO45O5LMRudDsZIZU+R3iB1rZ
-	 Z69ZvnV6WH0UVQnYrVyQfpOAwtOZYHuLWme9QHvYOITNocvQ9ysKTcdVA60EXi+SHJA==
+	t=1797873857;
+	b=aYnOknato2aV9BmnmycpT4GflK/GAyij3kUkiYDQi0HzSHddDfuL4rI1n/dFRLuOYMs6
+	 vtqmnNfh7U4obd+cfGufF0w2vrV7h9Ig9aCZsBEZvexxJvozxD5qKc/0d21zEpA6FvNif
+	 iv9LpXVbk0JHDdH+R9340WlIN6atngc+s9M8Jixh5SlPVtTgA3dsWWng06sDVDELR3UlT
+	 JNlZwqOl1ik2p1+yxaCL0bnJlTv7SlzfDqfc/rF8VM8uSqZxBVFsit6taATQ+/hD7aX0X
+	 u94SXOS1W8SX2YGwG6Od22vg6LwbW6MVtLb0afnhM/rSPXSqMnwXjzNJdmmxxTuo/yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873857;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
-	b=hxkt+HyABEaalhiM1hh/v2DSakwu0tiOjj0fAozhQZL9PTQBkNgH/hw4H6CMDjXz7UKi
-	 P9lO18C84xp7f1CR3eeWqC26Wete6AOTHC1WQN7kL/Rnj3Ot/uIwKuVTOGE9haYIt7+fI
-	 pirhFgQrd1aCyoj7Q3tsUy1RsX4Qtvqopq5fAXHx8RIFfJT9Mv3slz3DbxxQYngU9T9QM
-	 aTbbnjheEac7T7c9mdrs5HOrHeK4lZFLWRjA8BJLo4QUDNi0VyJPqddF/RrwNj8w7rkkD
-	 n7wCqd2Snvp3AXeHuHEiymDSB8NGXswQLlgxBC0u8aNPjywbC3WQITtdd6UsXPseCvw==
+	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
+	b=KVcwRPgXNrvbR11fmyFSHj4gqte5fCrCVZfOJyyf1fxyxxxMUc78IJgEjAxNHA1bMNqX
+	 Cod1wJAfvlgnXhGWq2/a00Ub4r0ECHOZWQ3M5QXAYu+4YqeC01xn0PosjXIJawfaMWyeW
+	 mxKK+MVQ+iOufzlCJtciTSs0GUDaAuwo7DVuRcyh8iUqbN/Uipcpla08bEyvmNvpqzYle
+	 xynU0HppjyKstidUJ+JkkB8tqMtKWstCNE03SEpw7mzz4nexLm+d7QZMc0zLNn6eEkdR6
+	 7C6xEq0PAQkVm8THzWcyhMOudq5O5jGefF/JEHYpLJ1JAuVNWSOmSmn9Cma04Q7i+0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J/Gevs0G";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB6E60C0472;
-	Mon, 21 Dec 2026 17:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E181C6085E0A;
+	Mon, 21 Dec 2026 17:24:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TYeaw4ws
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1582C1F000E7;
-	Mon, 21 Dec 2026 17:24:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J/Gevs0G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EDCB1F000E4;
+	Mon, 21 Dec 2026 17:24:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873845;
-	bh=/+Um7TuujB529AnkZwDZBB87c+vqxGZrl+Fa0LfligU=;
+	s=k20260515; t=1797873856;
+	bh=4MkYYsebS6fSwQCLSnEVdM4vRzNTrQO07AaaL0hYTqs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TYeaw4wsaiEnQh9SlelQE132UwU9NBkAB9Z2/6Rg/DC3u6jG45fTixD7wZwwvtT3A
-	 KGov56mOn40oVs5JYlnT/4NCDEo/6tz7jnZ70Em7rpYUvMvIzi7HsOH0Dgt+MFwnhP
-	 yGUFvyJiRJpJLkIzmTLkVqsEV3i56NcOrr0+yuN9vllp4PSva3nb/Gy61VadfMArMg
-	 BUS/HmNKODOi444JCHQrXGyHsHdJmd+Z1PcESFellL6Ruw+YNmGAn1J6KEg4s5MrXM
-	 7te+CKG9t/TtJHJm1ktJpD0cKV0RVAR52p7Vc7wEW3PZJm6cyzM7zshc2ATA//0rYl
-	 WPf2iiebRd/FA==
+	b=J/Gevs0Gxe0euP3JVur8oxWCMeprz4NzPJjjLT9Z9wOARn/Yfv/kXHB77l/Zdgyij
+	 R7E4fiZLR5n4SN9B3lpt9y7JtUmmzhHPWjgelLzosIj7i5PPUogcT8z5XpbwtLGGe1
+	 EFnlWxUXdRG5k7XohNIQ4J6HCl5e6nuu8AiOXwWWI92QATLBtC/AhaMrbPqdHlX0uT
+	 F3ZxN8raqPtHRj3tjWEHeZdrFIGyb2R7FZyYOGwIiyd128HkzJy0rjt2kV1vIJOEYG
+	 t5pIt2x2l0wOHGHcqbBuvMQcw1bYHDLWTaeTH6ooju6XVYBvtQ7FN3RTJbxXVPPtbf
+	 rqTGOK33YfXNg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Jeff Johnson <jjohnson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
+	ath10k@lists.infradead.org,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] wifi: mac80211: mesh: fix path table generation counters
-Date: Mon, 21 Dec 2026 11:54:29 -0500
-Message-ID: <20261221171316.1184659-354-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ath10: set 'hw_restart_disconnect' for qca6174 hw3.2
+Date: Mon, 21 Dec 2026 11:54:35 -0500
+Message-ID: <20261221171316.1184659-360-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,404 +76,307 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit ede3a3e0dadbf20c85bba9dca168cbdea8d7e6e7 ]
+[ Upstream commit 13781efe819fdb9a5f5b786f7711214566dde6f0 ]
 
-The mesh and MPP path generation counters (for netlink)
-are updated wrongly and sometimes unlocked. Fix those
-issues.
+I suspect all the ath10 cases should set this flag (or the test for it
+in ath10k_reconfig_complete() should just be deleted), but this is the
+only hardware I can actually test.
 
-Assisted-by: LLM
-Link: https://patch.msgid.link/20261005224950.373dd5c1e46a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+I've been running this on my old Dell XPS 13 for most of a month now,
+and for the first time in the years I've had this laptop, the wireless
+no longer needs a manual restart every once in a while when the firmware
+goes tits up.
+
+What apparently happens is that the firmware restart resets a wifi mac
+sequence number, and as a result the AP will no longer talk to the
+machine because the sequence number has jumped to the past.  End result:
+everything _looks_ fine after the firmware restart, but no actual
+traffic goes through.
+
+[ See also commits 2c3fc50591ff ("ath10k: Trigger sta disconnect on
+  hardware restart") and 75bd32f5ce94 ("wifi: ath10k: Trigger STA
+  disconnect after reconfig complete on hardware restart").
+
+  I'm just parroting that first commit message, I don't actually know
+  anything about how the ath10 hardware restart works or how the AP
+  sequence numbers affect the time of day.
+
+  Somebody who knows the driver better should decide if this whole
+  restart should be made unconditional for all ath10 versions or whether
+  the list of entries that set the restart flag should be extended, or
+  whether it really is just a couple of special cases ... ]
+
+Cc: Jeff Johnson <jjohnson@kernel.org>
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `ede3a3e0dadb` to the checked-out **v7.3.6** tree. Its mesh
-path dumps can give userspace the same generation number across a real
-deletion, so an incomplete dump can appear consistent. A failed deletion
-can also advance the generation and prompt an unnecessary retry. The
-patch applies cleanly. Six counter checks failed against the local code
-and passed with the patch.
+This commit belongs in the 7.3.6 tree. It turns on an existing firmware-
+restart recovery for QCA6174 hw3.2 PCI, the chip in Linus's Dell XPS 13,
+so a firmware crash reconnects the station instead of leaving the link
+up with no traffic.
 
-## Phase 1 — Commit message
+The checkout is 7.3.6 (`Makefile` `VERSION`/`PATCHLEVEL`/`SUBLEVEL`,
+`git describe` `v7.3.6-9106-gd1461b6bd0c5b`). At tag `v7.3.6` the
+QCA6174 hw3.2 PCI entry still has `hw_restart_disconnect = false`. The
+recovery code that consumes the flag is already present and unchanged
+relative to that tag.
 
-| Step | Record: |
-|---|---|
-| 1.1 | **Subsystem** `wifi: mac80211: mesh`. **Action** `fix`. The
-stated intent is to correct the mesh and mesh proxy path generation
-counters exported through netlink. |
-| 1.2 | The complete trailers are `Assisted-by: LLM`, `Signed-off-by:
-Johannes Berg <johannes.berg@intel.com>`, and the [Link trailer to the
-original submission](https://patch.msgid.link/20261005224950.373dd5c1e46
-a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid). There are no
-`Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc`
-trailers. |
-| 1.3 | The author says the counters receive incorrect updates and some
-updates occur without locking. The message gives no affected version,
-reproducer, trace, or observed application failure. The specific user-
-visible consequence follows from the code and the documented netlink
-contract. |
-| 1.4 | This is an explicit bug fix. Moving the increments changes which
-operations userspace observes as table changes. |
+## Phase 1: Commit message forensics
 
-## Phase 2 — Diff
+**Step 1.1.** Record: [ath10k] [set] enable `hw_restart_disconnect` for
+the qca6174 hw3.2 hardware-parameter entry.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `net/mac80211/mesh_pathtbl.c`, with **12 insertions
-and 11 deletions** across four functions. |
-| 2.2 | **`mesh_path_add()`** previously incremented after unlocking,
-including when the hash lookup returned an existing path. It now
-increments under `walk_lock` only on insertion. **`mpp_path_add()`**
-previously incremented after any hash insertion attempt, including
-`-EEXIST` and other insertion errors. It now increments only on success,
-under the proxy table’s lock. **`__mesh_path_del()`** previously removed
-an entry without updating either generation. It now increments the
-generation of the table it removed the entry from. **`mesh_path_del()`**
-previously incremented the mesh generation even when `table_path_del()`
-returned `-ENXIO`. It now returns that result directly. Proxy entries
-flushed first are accounted for individually by the common deletion
-helper. |
-| 2.3 | There are two defects. First, the generation can change without
-a membership change or stay constant across one. Second, plain integer
-increments after unlocking allow concurrent writers to lose an
-increment. The deterministic accounting errors alone establish the bug.
-|
-| 2.4 | The new insertion conditions match the documented return values
-of both rhashtable helpers. All five callers of the common deletion
-helper hold the corresponding table’s `walk_lock`. The patch adds no
-lock acquisition or lock-order dependency. One limitation remains: the
-netlink reporting functions still read the counters under RCU without
-taking `walk_lock`. The verified improvement is correct, serialized
-writer accounting. [Insertion helper contracts](/home/sasha/linux-
-cve/include/linux/rhashtable.h:957) · [Deletion
-callers](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:854) ·
-[Reporting code](/home/sasha/linux-cve/net/mac80211/cfg.c:2991) |
+**Step 1.2.** Record: No `Fixes:` tag. No `Reported-by:`. No `Tested-
+by:` or `Reviewed-by:` on the commit itself. `Cc: Jeff Johnson
+<jjohnson@kernel.org>`. `Signed-off-by: Linus Torvalds`. Upstream commit
+is `13781efe819f` ("ath10: set 'hw_restart_disconnect' for qca6174
+hw3.2"), committed directly (one parent) and present in `origin/master`
+as `v7.4-rc7~49` / Linux 7.4. It is not an ancestor of `v7.3.6`. Body
+points at `2c3fc50591ff` and `75bd32f5ce94`.
 
-## Phase 3 — Git history
+**Step 1.3.** Record: After a firmware restart the MAC sequence number
+(and, per later review, the CCMP packet number) starts over. The AP
+still expects the old values, so it drops frames. The interface stays
+associated and passes no traffic until the user reconnects manually.
+Linus ran the change on a Dell XPS 13 for about a month and the stuck
+link stopped happening. He only claims this for the hardware he tested.
 
-| Step | Record: |
-|---|---|
-| 3.1 | The defects have distinct origins. `f5ea9120be2e5` introduced
-the mesh generation and incremented it on a failed deletion in
-**v2.6.32**. `a2db2ed3fb7d3` introduced the proxy counter with a post-
-unlock increment in **v3.19**. `2bdaf386f99c` moved the counters into
-per-interface state. `60854fd94573` put the duplicate mesh insertion and
-failed proxy insertion on paths that advance their counters, and routed
-expiry through the uncounted common deletion helper, in **v4.7**. These
-commits are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes` trailer to follow. The provenance above
-comes from line blame, historical diffs, and release-tag ancestry
-checks. |
-| 3.3 | Recent local changes cover RCU list insertion (`b143cc08a3a3d`),
-expiry (`97d85f1e43648`), and mesh path quotas (`a5f35d4b112af`,
-`7325a44474f20`). The relevant RCU insertion change is present locally.
-The candidate was submitted as patch 7 of 10. |
-| 3.4 | `MAINTAINERS` lists author Johannes Berg as the mac80211
-maintainer. His local subsystem history includes the RCU mesh insertion
-change and other mac80211 fixes. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:15661) |
-| 3.5 | No missing prerequisite was found. The entire local file has the
-same Git blob ID as the candidate’s parent. No later change to this file
-appeared between the candidate and the inspected `origin/master`. |
+**Step 1.4.** Record: This is a bug fix, not a hidden cleanup. The verb
+is "set", and the body describes a real connectivity failure and the
+existing flag that avoids it.
 
-## Phase 4 — Mailing list and testing
+## Phase 2: Diff analysis
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the patch by patch ID. `b4 dig -a` found v1
-only. The retrieved thread contains the cover letter and ten patches,
-with no review reply, objection, or stable nomination for patch 7.
-[Original submission](https://patch.msgid.link/20261005224950.373dd5c1e4
-6a.I29b95bc3f62b846084700599a261a203a6e459b4@changeid) |
-| 4.2 | `b4 dig -w` identified `linux-wireless@vger.kernel.org` and
-Johannes Berg’s submission and Intel addresses. The subsystem maintainer
-authored the patch. The thread provides no independent reviewer
-endorsement. |
-| 4.3 | The cover letter attributes the series to private Sashiko
-reports. The patch link leads to the submission. I found no public bug
-report giving an affected-user count, field severity, or reproducer.
-Separately, Syzbot CI records successful KASAN build, boot, and fuzz
-tests of the patched series with `CONFIG_MAC80211_MESH=y`. It does not
-identify a counter-specific test. [Cover letter](https://lore-
-kernel.gnuweeb.org/linux-
-wireless/20261005204950.2303430-12-johannes@sipsolutions.net/) · [CI res
-ults](https://ci.syzbot.org/series/5dd721f7-a757-4f1b-b23d-c244d79a4ec7)
-· [CI configuration](https://ci.syzbot.org/builds/d885a172-aeca-4183-
-8b0d-c5d7869905cb/config) |
-| 4.4 | Patch 2 of the series changed mesh list insertion to
-`hlist_add_head_rcu()`. The local tree contains that change as
-`b143cc08a3a3d`. Patch 7 can be taken independently here. |
-| 4.5 | A stable-archive mirror search for the subject from October 1
-through November 29, 2026 returned no results. A search for both counter
-names found older discussions about embedding the tables. I found no
-stable-specific technical objection or nomination for this fix. |
+**Step 2.1.** Record: `drivers/net/wireless/ath/ath10k/core.c`, one line
+in `ath10k_hw_params_list[]` for `"qca6174 hw3.2"`
+(`QCA6174_HW_3_2_VERSION`, `QCA6174_2_1_DEVICE_ID`, `ATH10K_BUS_PCI`).
+Scope is a single-field hardware-parameter change. The SDIO hw3.2 entry
+and the other PCI revisions stay false.
 
-## Phase 5 — Code semantics and reachability
+**Step 2.2.** Record: Before, `ath10k_init_hw_params()` copies
+`hw_restart_disconnect = false` for this PCI id/version/bus match. After
+a successful restart, `ath10k_reconfig_complete()` skips
+`ieee80211_hw_restart_disconnect()`. After, that call runs for every up
+station vdev.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The four modified functions are `mesh_path_add`, `mpp_path_add`,
-`__mesh_path_del`, and `mesh_path_del`. |
-| 5.2 | `mesh_path_add()` has five call sites in four functions:
-`ieee80211_add_mpath`, `hwmp_route_info_get` (twice),
-`hwmp_rann_frame_process`, and `mesh_nexthop_resolve`. `mpp_path_add()`
-is called by `ieee80211_rx_mesh_data`. `mesh_path_del()` is called by
-`ieee80211_del_mpath` and `ieee80211_build_hdr`. The five direct callers
-of `__mesh_path_del()` are `mesh_path_flush_by_nexthop`,
-`mpp_flush_by_proxy`, `table_flush_by_iface`, `table_path_del`, and
-`mesh_path_tbl_expire`. |
-| 5.3 | The add functions allocate a path, attempt hash insertion, and
-link a newly inserted entry into the list used for dumps. The common
-deletion helper unlinks from the list and hash, marks the path deleted,
-flushes the applicable fast-TX cache entry, and calls
-`mesh_path_free_rcu()`. These are the points where table membership
-actually changes. |
-| 5.4 | There are independent management and traffic paths.
-`NL80211_CMD_NEW_MPATH` reaches `ieee80211_add_mpath()` through
-cfg80211, while unicast mesh TX can reach the same writer through
-`mesh_nexthop_resolve()`. Mesh RX can learn proxy entries, and
-housekeeping expires entries from both tables. For observation,
-`GET_MPATH` and `GET_MPP` dumps look up entries by index and emit
-`pinfo->generation` as `NL80211_ATTR_GENERATION`. Removing an earlier
-entry between dump chunks can shift a later entry past the saved index.
-Without a generation change, userspace can miss that omission. [Indexed
-lookup](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:281) · [Dump
-and netlink encoding](/home/sasha/linux-cve/net/wireless/nl80211.c:9776)
-· [Userspace contract](/home/sasha/linux-
-cve/include/uapi/linux/nl80211.h:2043) |
-| 5.5 | A nearby example follows the same principle: cfg80211 BSS expiry
-holds `bss_lock` and advances `bss_generation` only when an entry was
-unlinked. [BSS expiry](/home/sasha/linux-cve/net/wireless/scan.c:470) |
+**Step 2.3.** Record: Hardware workaround / logic fix. The flag already
+gates station disconnect after `IEEE80211_RECONFIG_TYPE_RESTART` when
+`ar->state == ATH10K_STATE_RESTARTED`. WCN3990 has had it set since
+`2c3fc50591ff`. This commit opts QCA6174 hw3.2 PCI into the same path.
+`ieee80211_hw_restart_disconnect()` only sets
+`IEEE80211_SDATA_DISCONNECT_HW_RESTART` and taints keys so mac80211
+drops the association after reconfig.
 
-## Phase 6 — Local applicability
+**Step 2.4.** Record: The change is one boolean in a table that already
+has the field. It does not change locking, AP/mesh vdevs, or the
+recovery state machine. The user-visible effect is a reconnect after a
+firmware crash instead of a silent black hole. That is the same behavior
+WCN3990 has shipped since 2022, corrected in 2023 by `75bd32f5ce94` to
+run from `ath10k_reconfig_complete()`.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138`. The
-local file contains the post-unlock increments at lines 728 and 774, the
-unconditional deletion increment at line 953, and the common deletion
-helper with no generation update. [Local path-table
-code](/home/sasha/linux-cve/net/mac80211/mesh_pathtbl.c:687) |
-| 6.2 | **Clean apply.** The local file and upstream parent both resolve
-to blob `0485a979b3c223d8bb10a21dc3d84d7cacb05ec4`. `git apply --check
---verbose` succeeded. I compiled both versions of the translation unit
-with mesh enabled. |
-| 6.3 | The local file history and counter-write search show no
-equivalent repair. The checkout’s current `.config` disables mesh, so
-this configuration does not exercise the bug. The source tree supports
-mesh-enabled builds through `CONFIG_MAC80211_MESH`. [Build
-rule](/home/sasha/linux-cve/net/mac80211/Makefile:47) |
+## Phase 3: Git history
 
-## Phase 7 — Subsystem context
+**Step 3.1.** Record: `git blame` on the current line is the candidate
+commit itself. At `v7.3.6` the same entry, same surrounding fields
+(`hw_clk = qca6174_clk`, `fw_diag_ce_download = true`,
+`mcast_frame_registration = true`), is `false`. The flag was introduced
+by `2c3fc50591ff` (2022-03-21), which set it true only for WCN3990 and
+false for every other entry, including both QCA6174 hw3.2 rows.
+`75bd32f5ce94` (2023-06-01) moved the disconnect from early recovery
+into `ath10k_reconfig_complete()` and did not change which chips set the
+flag.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT.** The change affects the mac80211 802.11s path
-tables and their cfg80211 reporting callbacks. Its scope is interfaces
-operating as mesh points. |
-| 7.2 | The subsystem is actively maintained. The most recent 20 local
-`net/mac80211` commits include mesh expiry, insertion, traffic handling,
-and other wireless fixes. Blame establishes that the counter defects
-predate this recent work. |
+**Step 3.2.** Record: No `Fixes:` tag. Both cited commits are ancestors
+of `HEAD` and of `v7.3.6`. `2c3fc50591ff` lists `Tested-on: QCA6174
+hw3.2 PCI` while leaving the flag false, so that tag is a no-behavior-
+change test, not evidence the chip was immune. The 2026 report shows the
+same failure on that PCI part.
 
-## Phase 8 — Impact and risk
+**Step 3.3.** Record: Recent `core.c` history is unrelated
+initialization and recovery work. This commit is standalone. A later
+ath-next patch ("wifi: ath10k: disconnect stations on every firmware
+restart") deletes the flag entirely. It is not in Linux 7.4
+(`origin/master` still has the flag and the `if` in `mac.c`). It is not
+a prerequisite. On this chip it would do the same thing this one-line
+change already does.
 
-| Step | Record: |
-|---|---|
-| 8.1 | The affected population is administrators and management
-software querying path tables on mac80211 mesh interfaces in mesh-
-enabled kernels. |
-| 8.2 | A missing-destination delete or a duplicate mesh add can produce
-a false generation change without any timing dependency. Expiry and
-flushes can cause missed changes. The snapshot consequence arises when
-membership changes during an indexed dump. Direct path-management and
-query commands require `CAP_NET_ADMIN` in the relevant network
-namespace. Normal mesh traffic and housekeeping can change the tables
-independently of those commands. Field frequency is unknown. [nl80211
-operation flags](/home/sasha/linux-cve/net/wireless/nl80211.c:19942) ·
-[Capability enforcement](/home/sasha/linux-
-cve/net/netlink/genetlink.c:1182) |
-| 8.3 | **MEDIUM.** The verified failure is incorrect management data. A
-consumer can accept an incomplete snapshot or retry a valid one. I found
-no evidence of a crash, packet loss, privilege escalation, or
-forwarding-table corruption caused by these counters. |
-| 8.4 | **Moderate benefit for affected users, low backport risk.** The
-fix restores a documented consistency signal during ordinary mesh
-operations. The implementation adds an integer increment inside existing
-writer critical sections and preserves the operation return values. |
+**Step 3.4.** Record: Author is Linus Torvalds, who committed it
+directly after weeks on his own laptop and asked Jeff Johnson to judge
+whether every ath10k chip should do this. Jeff is the wireless
+maintainer who was Cc'd. Not an ath10k-only series.
 
-## Phase 9 — Synthesis
+**Step 3.5.** Record: Depends only on `hw_restart_disconnect`,
+`ath10k_reconfig_complete()`, and `ieee80211_hw_restart_disconnect()`.
+All three are in `v7.3.6`. `git diff v7.3.6` vs the parent of the
+candidate shows no change to `mac.c` or `hw.h`. Applies as a one-line
+context match.
 
-**9.1 Record:** The strongest evidence for backporting is the
-deterministic failure against the exact local source, the documented
-userspace consequence, and the clean application of a single-file fix.
-The limits are the mesh-specific scope, the lockless reader side, and
-the absence of a live local radio test or measured field incidence.
+## Phase 4: Mailing list
 
-**9.2 Record:**
+`b4 dig` got a lore server error for both the local and upstream hashes.
+A direct lore search found the thread.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Insertion return values and
-deletion lock coverage match the new accounting. All nine focused checks
-passed after the fix. The mesh-enabled translation unit compiled, and
-upstream series CI passed. |
-| Fixes a real user-visible bug | PASS | The local code miscounts failed
-operations and misses actual removals. nl80211 exports that counter to
-userspace. |
-| Important issue | PASS | An incomplete path-table dump can pass the
-documented consistency check. This is a medium-severity correctness
-issue under the local stable rules. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15) |
-| Small and contained | PASS | One file, four functions, 12 additions
-and 11 deletions. The ordinary three-context-line Git diff is 76 lines
-including headers. |
-| No new feature or API | PASS | The patch corrects the value of an
-existing netlink attribute. |
-| Applies to the local tree | PASS | Exact input blob match, successful
-apply check, and successful mesh-enabled compilation. |
+**Step 4.1.** Record: https://lore.kernel.org/all/gmail-patch-
+mxdgikns.j83zarqvktvr@linux-foundation.org/ — Linus posted the patch on
+2026-12-07, noted he had already committed it, and asked for comment. No
+NAK. Revisions: one submitted version, which matches `13781efe819f`.
 
-**9.3 Record:** No exception category applies. This qualifies as a
-runtime correctness fix.
+**Step 4.2.** Record: To Jeff Johnson; Cc `linux-wireless` and `ath10k`.
+Jeff replied on 2026-12-08: "The PN reset is indeed the issue here. I'm
+not sure why the nerd knob wasn't set for that hardware version."
+Qualcomm agreed a follow-up that drops the flag for every chip is
+appropriate. Loic Poulain replied `Reviewed-by` on that follow-up, and
+wrote that behavior on WCN3990 and QCA6174 hw3.2 is unchanged by making
+the disconnect unconditional. Chaitanya Tata reproduced the AP-side drop
+(reorder window and CCMP replay) on hwsim.
 
-**9.4 Record:** Take the upstream change as written for v7.3.6. No
-prerequisite or backport adjustment is needed.
+**Step 4.3.** Record: No bugzilla or syzbot link. The report is the
+author's laptop: firmware crash every so often, link looks up, no
+traffic, manual reconnect required, gone after a month on this patch.
+Severity is loss of connectivity, not an oops.
 
-## Verification
+**Step 4.4.** Record: The follow-up that removes the flag is not in v7.4
+and is not required here. This commit is the mainline fix for the tested
+chip.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Identified the checkout with `git describe HEAD`, `git rev-parse
-HEAD`, and the Makefile version fields. Matched the supplied subject
-using a file-scoped upstream search and read the complete commit and
-trailers with `git show`. The initial sandbox launch failed because
-`/tmp` had exhausted its inodes. The checkout checks succeeded on retry.
-|
-| 2 | Inspected `git show --numstat`, the full diff, both hash insertion
-helper contracts, and the lock scope at every deletion call site.
-Confirmed the four functions and the before/after behavior recorded
-above. |
-| 3 | Ran line-range `git blame`, file-scoped history and counter
-searches, historical `git show`, release-boundary and local `git merge-
-base --is-ancestor` checks, and author-scoped subsystem history. Read
-the mac80211 `MAINTAINERS` entry and checked subsequent upstream file
-history. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the matched mail
-thread, cover letter, and archive search results. Direct lore web access
-failed, and one mirror query returned a bot challenge. The retrieved
-`b4` mailbox and alternate mirror queries supplied the thread and dated
-stable search. Read the Syzbot CI result and confirmed mesh was enabled
-in its patched configuration. |
-| 5 | With no semcode tool available, searched local definitions and
-callers and read the cfg80211 operations, traffic paths, housekeeping,
-all five deletion contexts, indexed dump loop, UAPI documentation, and
-BSS expiry comparison. |
-| 6 | Compared Git blob IDs, ran `git apply --check --verbose`, searched
-local file history for equivalent repairs, and compiled the base and
-patched translation units in temporary storage with mesh enabled. The
-target source file remained clean. |
-| 7 | Checked the mac80211 build rule, mesh callback registration,
-interface-type checks, maintainer entry, and latest 20 path-limited
-subsystem commits. |
-| 8 | Checked Generic Netlink permissions and ran a temporary userspace
-harness using the actual add and delete function bodies with mocked
-kernel helpers. The base passed **3/9**. It failed duplicate mesh add,
-duplicate proxy add, proxy insertion error, missing mesh delete,
-internal proxy delete, and internal mesh delete. The patched code passed
-**9/9**. This tested accounting branches; it did not exercise concurrent
-CPUs or live netlink traffic. |
-| 9 | Compared the implementation, scope, tests, and applicability with
-the local stable rules. Live mesh behavior, field incidence, and the
-frequency of concurrent lost increments remain unverified. The
-deterministic accounting failures and the documented dump contract
-support the decision independently. |
+**Step 4.5.** Record: A stable-list search for the same words did not
+show a discussion of this commit. No recorded reason to keep it out.
+
+## Phase 5: Call chain
+
+**Step 5.1.** Record: No function body changes. The modified object is
+the `ath10k_hw_params_list[]` initializer. The consumer is
+`ath10k_reconfig_complete()`.
+
+**Step 5.2.** Record: `ath10k_init_hw_params()` selects the row by bus,
+target version, and device id, then copies it into `ar->hw_params`.
+`ath10k_reconfig_complete` is `ieee80211_ops.reconfig_complete`.
+mac80211 calls it after a hardware restart. `ath10k_start()` moves
+`ATH10K_STATE_RESTARTING` to `ATH10K_STATE_RESTARTED` before that
+callback.
+
+**Step 5.3.** Record: On the flagged path the callee is
+`ieee80211_hw_restart_disconnect()` →
+`ieee80211_reconfig_disconnect(...,
+IEEE80211_SDATA_DISCONNECT_HW_RESTART)`. It warns if called outside
+reconfig; this callback runs during reconfig. WCN3990 has used that
+sequence since 2023.
+
+**Step 5.4.** Record: Reachable from normal station operation whenever
+ath10k firmware restarts, and from debugfs `simulate_fw_crash`
+(`drivers/net/wireless/ath/ath10k/debug.c`). No special privilege is
+required for a real firmware crash.
+
+**Step 5.5.** Record: The same flag is already true for WCN3990 and
+false for the other ath10k rows. ath11k and ath12k disconnect stations
+on restart by their own logic. No second QCA6174 hw3.2 PCI row exists.
+The SDIO hw3.2 row is a different entry and is untouched.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: The buggy setting exists at
+`v7.3.6:drivers/net/wireless/ath/ath10k/core.c` line 391,
+`.hw_restart_disconnect = false` on `"qca6174 hw3.2"`. The bug dates to
+the flag's introduction in 2022, which left this chip opted out. Both
+prerequisite commits are in `v7.3.6`.
+
+**Step 6.2.** Record: Clean apply. The `v7.3.6` struct fields around the
+line match the patch context. `mac.c` and `hw.h` match between `v7.3.6`
+and the parent of this change.
+
+**Step 6.3.** Record: `git log -S`/`--grep` on
+`drivers/net/wireless/ath/ath10k/` shows no other change that sets this
+flag for qca6174 hw3.2. `v7.3.6` still has it false.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: `drivers/net/wireless/ath/ath10k/`. Important, not
+core: users of QCA6174 PCI (a common laptop chip, including the XPS 13
+named in the commit).
+
+**Step 7.2.** Record: The driver is mature. The recovery hook has been
+stable since 2023. Recent `core.c` commits are small fixes, not a
+redesign of this table.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Driver-specific and chip-specific. Only PCI
+devices that match QCA6174 hw3.2's bus, target version, and device id.
+Other ath10k chips keep the old flag.
+
+**Step 8.2.** Record: Trigger is a firmware restart while a station
+interface is up. That happens in ordinary use on this hardware; it can
+also be provoked through `simulate_fw_crash`. Not a privileged-userspace
+memory-safety bug.
+
+**Step 8.3.** Record: Failure mode is a dead association: the AP drops
+data frames because the sequence number and the CCMP PN went backwards.
+Severity HIGH for anyone on this chip (network unusable until a manual
+reconnect). Not a panic or filesystem corruption.
+
+**Step 8.4.** Record: Benefit is high for a widely deployed laptop chip,
+and the maintainer confirmed the PN reset is why the flag should have
+been set. Risk is low: one tested boolean, same helper WCN3990 already
+uses, station vdevs only. After a crash the client reconnects instead of
+sitting associated with no traffic.
+
+## Phase 9: Synthesis
+
+Evidence for backporting: real, repeatedly observed loss of
+connectivity; a month of testing on the affected laptop; maintainer
+confirmation that the packet-number reset is the bug and that this
+hardware should have had the flag; one line; prerequisites already in
+7.3.6; identical context so it applies cleanly; no new API.
+
+Evidence against: the author was unsure whether every ath10k chip should
+disconnect, and the follow-up that does that is not in mainline yet.
+That argues against backporting a broader change. It does not argue
+against this chip-specific line. There was no NAK.
+
+Unresolved: lore's `b4` endpoint failed, so the thread was read via the
+raw mailing-list messages instead. No stable-list nomination for this
+exact commit was found.
+
+Stable-rules checklist:
+
+1. Obviously correct and tested? PASS. One existing flag, exercised for
+   weeks on the hardware, and the maintainer identified the PN reset as
+   the reason.
+2. Fixes a real bug that affects users? PASS. Associated station passes
+   no traffic after firmware restart.
+3. Important? PASS. Silent loss of the network link until a manual
+   reconnect. Same class as the existing WCN3990 hardware-restart quirk.
+4. Small and contained? PASS. One line, one table entry.
+5. No new features or APIs? PASS. Enables an existing mac80211
+   disconnect helper for one chip.
+6. Applies to this tree? PASS. `v7.3.6` has the false flag and the same
+   consumer.
+
+Exception category: hardware quirk for an existing driver.
 
 **YES**
 
- net/mac80211/mesh_pathtbl.c | 23 ++++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ drivers/net/wireless/ath/ath10k/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
-index 0485a979b3c22..dcb0a58e0fa9c 100644
---- a/net/mac80211/mesh_pathtbl.c
-+++ b/net/mac80211/mesh_pathtbl.c
-@@ -711,8 +711,10 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
- 	mpath = rhashtable_lookup_get_insert_fast(&tbl->rhead,
- 						  &new_mpath->rhash,
- 						  mesh_rht_params);
--	if (!mpath)
-+	if (!mpath) {
- 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
-+		sdata->u.mesh.mesh_paths_generation++;
-+	}
- 	spin_unlock_bh(&tbl->walk_lock);
- 
- 	if (mpath) {
-@@ -725,7 +727,6 @@ struct mesh_path *mesh_path_add(struct ieee80211_sub_if_data *sdata,
- 		new_mpath = mpath;
- 	}
- 
--	sdata->u.mesh.mesh_paths_generation++;
- 	return new_mpath;
- }
- 
-@@ -760,8 +761,10 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
- 	ret = rhashtable_lookup_insert_fast(&tbl->rhead,
- 					    &new_mpath->rhash,
- 					    mesh_rht_params);
--	if (!ret)
-+	if (!ret) {
- 		hlist_add_head_rcu(&new_mpath->walk_list, &tbl->walk_head);
-+		sdata->u.mesh.mpp_paths_generation++;
-+	}
- 	spin_unlock_bh(&tbl->walk_lock);
- 
- 	if (ret) {
-@@ -771,7 +774,6 @@ int mpp_path_add(struct ieee80211_sub_if_data *sdata,
- 		mesh_fast_tx_flush_addr(sdata, dst);
- 	}
- 
--	sdata->u.mesh.mpp_paths_generation++;
- 	return ret;
- }
- 
-@@ -833,10 +835,13 @@ static void __mesh_path_del(struct mesh_table *tbl, struct mesh_path *mpath)
- 	spin_lock_bh(&mpath->state_lock);
- 	WRITE_ONCE(mpath->flags, mpath->flags | MESH_PATH_DELETED);
- 	spin_unlock_bh(&mpath->state_lock);
--	if (tbl == &mpath->sdata->u.mesh.mpp_paths)
-+	if (tbl == &mpath->sdata->u.mesh.mpp_paths) {
-+		mpath->sdata->u.mesh.mpp_paths_generation++;
- 		mesh_fast_tx_flush_addr(mpath->sdata, mpath->dst);
--	else
-+	} else {
-+		mpath->sdata->u.mesh.mesh_paths_generation++;
- 		mesh_fast_tx_flush_mpath(mpath);
-+	}
- 	mesh_path_free_rcu(tbl, mpath);
- }
- 
-@@ -944,14 +949,10 @@ static int table_path_del(struct mesh_table *tbl,
-  */
- int mesh_path_del(struct ieee80211_sub_if_data *sdata, const u8 *addr)
- {
--	int err;
--
- 	/* flush relevant mpp entries first */
- 	mpp_flush_by_proxy(sdata, addr);
- 
--	err = table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
--	sdata->u.mesh.mesh_paths_generation++;
--	return err;
-+	return table_path_del(&sdata->u.mesh.mesh_paths, sdata, addr);
- }
- 
- /**
+diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
+index 7c2939cbde5f0..286eeaa0854c4 100644
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -388,7 +388,7 @@ static const struct ath10k_hw_params ath10k_hw_params_list[] = {
+ 		.tx_stats_over_pktlog = false,
+ 		.supports_peer_stats_info = true,
+ 		.dynamic_sar_support = true,
+-		.hw_restart_disconnect = false,
++		.hw_restart_disconnect = true,
+ 		.use_fw_tx_credits = true,
+ 		.delay_unmap_buffer = false,
+ 		.mcast_frame_registration = true,
 -- 
 2.53.0
 
