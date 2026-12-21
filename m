@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797846840;
-	b=met9M9bmrwq7vOPvZk+CCxaG4gnZzJEkAr4ZWnNXKSGQ8YjR0M+Rq3igD6h1wfzifFeO
-	 1GKgTyLY9vlpOpWPbAspC9/2duvn9Fu58+d0zqCDowoxTdB5umWZ1qYHnWgoJhNHjbgJ8
-	 QZbenDvm+LZ6BNX/kaRxQ2cNsRSezF4KaD4RphYA77U9Obaj08mBRNrhgMQ1wKi7Ku3Kz
-	 Y/orIMnQHlT7XyhNTekQCl4LkFRu9HOdoAkc/1Nt2J4z2ApRFX4K0iQ33mVYSkobXiy0p
-	 hNl+/sy7tTES0z0tJL+Rehh5O8AGN+y/BscO4e+meAdOOYCP//Hp84BK2JlzHDfA4JQ==
+	t=1797847666;
+	b=QRI02X+Lf/IUCrSrI1RIymSTCPOEV941SwEs5arVo6aJ/G08Wz+e3Tt5aPxpmskw5tTe
+	 inCuwfv2GbjM9NM9UqofsQwe8S7ZyFNUOm1ywUXEKDZRnkeaPApKdaxPIJDWecDBhLQMp
+	 e7UoIrnGtikF2zSlfitfaWhoiYZU2qcFuBF1ku9/ObqNUt3bWri1nBpw9u6m9y1LeCju8
+	 mWK+3peRGZB9nAvjOizStW0Oa+NRwzuNce3E+UtR4jSewcVvQczwaiHTvzTMLa5KS94AS
+	 Fztjk7ilAGBNm4bF2OZtOdiA5lbmUJ8B9XwSUZiWA4p54zz0xi43wpMjn9vq3NQK3qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797846840;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=38XlB2nsgUx3QKKIl3SFpl0FlKSWRD4VwXfubgssm1g=;
-	b=HSN2n/S+/H3uHbhQstwwVWEdtE00dKtPrb/MilNcse6jhLBZc6BLRcBj/SCgw+G2TnmW
-	 HdZlUrMIaQdVvtomc3RR9ttHV/856gKWONQSytL1xEGrviXPdZTXX32QeJqqdAmqy+ebf
-	 kthmps53AAyfwYl3830lZbrszWMDRLy64QT/qbkRa3FAgEbiudjnYvfsJkxkNn9l8taOp
-	 V58IZmvx8yHxser6nGo8VC/SZJ1hi3SHf/A/GbkvCKSVYSF5Ze5ZUN+fhPItvlWsXUxbu
-	 n7Yhss8Bck5Hriow2fAq6co+xUFH8sIDYJKdP4Y1tm6/UL3LOaXpR/BQPW+q0Zwif+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797847666;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DieFUfhF9Qic2+6meKQghRXrGLsu22r0vWkbp4avZb8=;
+	b=TTKpG7/iwwj3nWF0KbUU2qZRGGOlXI+bmC7JHWvK9doEWxG6Q5pLWRCHN1V73dBsiA3O
+	 Sqdp7cCccVO5IPTHWSahGqGgExjHqomgDwFLsTePKjRd5VnCe9ZrlqzLlDnuwAAbFR4Ka
+	 /FH0KH9RUqJN0V2bhgQ2wf4ZQwryVVSG1Z+IBmbyx7yE9GlpWS3JbrC6w0RmoNYXcDd/J
+	 owetVfNQL/SgxxA+DVejoiaGbvtXXfz6WcRm26RlEH6Y6VVpzRzvyWeXTHWs1ROpkFEeG
+	 ijisBoNYpQkhjwMiogS12PQVedZvFqJfK2F6t2SmiC8cj9t8+0mGh/BvNRqtQNOCLIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilNUcNyO;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6OGR4DZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77E92606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 09:54:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77E92606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3275606A31A;
+	Mon, 21 Dec 2026 10:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ilNUcNyO
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso2361599f8f.1
-        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 01:54:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797846839; x=1798451639; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=38XlB2nsgUx3QKKIl3SFpl0FlKSWRD4VwXfubgssm1g=;
-        b=ilNUcNyOwC29dxYjZ5uTPAFFwzNnpZ7AIAUdBrMduwrhJh8XeRC3QXdTY49Owf3UKr
-         gKCBtYtuzZDlKRdEx2Mpg4sd+ztpsqINaDrjYHuPx+csIZVKpiQGKSY4mbV98qipJuBV
-         mp8K2zfiSXTcQCy934S1+CjXs0TTFDB0xl5LYrT9DkcGLJdAK0rJsKXZARD30SIJ/79g
-         fuSE18qOtL2anDoqrGeuaJWHGKEtMm49Kz1svjTwOTlkMAv/03+QEjfNHKhHZRJPb0Rj
-         +njhxwmxCK0zN1/Zt7b33smC3IpFPOd0ZdnVrIUc61vxUqKUIYp+1j1zVdsuTxPa0vTm
-         b7PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797846839; x=1798451639;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=38XlB2nsgUx3QKKIl3SFpl0FlKSWRD4VwXfubgssm1g=;
-        b=cjcQBr62BSH/e+oXfkNMdgBWVjl+AX0zwooFt7o/suHcuBVeWQTWHng8dXHQGfgfJZ
-         NeWfbqPNqk2/BgcVBFAwHynjSMBj7Xn2O3x1ieUABtDRgRMk4LXdBYaeQQjYoS/qbj7W
-         mF687DUrRKW036P6C+TqkkuAT6uJeB5nba9szvc+Ld7VaTg2zjCf3y5SH4sHPuZrhqun
-         GiPhqQ6DO/eluJ9ymiWREpkm8I7aFtbJ/z3hdaM5tXj1rcaQNjct8j49lBifibHJ5+hx
-         JYMbTNHVNGfy7kF0xgQOpnWjGgjEyOmTTvKMxm68do0As57uN+FM2gu1C/4pfA8KX48i
-         az/g==
-X-Forwarded-Encrypted: i=1; AL+hErHlEGPgp7cNpoWKGHph40VAtuhg4txNC/kYEAm1OOaoKT5pdZyV/C5BcnB/WA1lamP82JeiGUfzMEnarO0m7g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1nYDucHlmOIRK71GpUku3RKPtH5WSoUXrjdTQgSfeZ/Bz8JfZ
-	wMa+1JC4rQtogEwUuYrWEF4/0Zjl8ni+9gXzZdn+Vqu3PPlaQqj0P1wBWc+Ikb6U
-X-Gm-Gg: AZFdTZeupO9O8gQG/lYOM8BUAvlvVbIKnMlIChNbt9Dv2v+KyfnSigl2ssijpsHQMX6
-	T3AP8HoMMIoPnrCLJW6wv8cmN4/g/uU+oT/k0gBAnfs1498PITrooAVxllmuLyGn3vkDBGD++z2
-	OGOQO8+lu+z+Zb2TgE0LLL0+WSMqjwYgjmgUEeHJihNKmWctRBECgPJHZbMX0YdUtisfp0VNFo+
-	0W31SRDIw8Bup1LHNiobM410EJaxe1OZF+nPVsuPr+M+qxOfhmZf2e03MTKkmBdVJrqHlNlp1Az
-	sOWSPYNGvUNp3z2lg3FQF6LDqITg5Uoc1ZcCvpKfXzS/Q4TcYk6Ff70BBG1zGmP60UZNoTaQJgD
-	btgL6DVTF93P0g+2QYVxDoFUhANQr0ZpBGg7PeIdY6TkyPtrnGK0HrsPMAnh0CwnzfnIjNrHp6h
-	UairAQnViEk4PBOtSX99PZre//lObCeLyNiybBxZlx/rnnthB3piVRwAQBgOw3yyUpkuXz3P5MV
-	mgI+g0aIc17mnZgfx8ZBTdTJz9IVerIQamQpROtUaUZKU7dxteHjI8hDy19yr6xkxSnCT5+S1h7
-	dvr2OK+dFxuq+RWRKsiz/vO2YOY3WaxfpuRBmusPD6FuJBvN57ZcMax5Kla8KjHvn6eTTBsG
-X-Received: by 2002:a5d:584f:0:b0:4ef:eff7:d973 with SMTP id ffacd0b85a97d-4efeff7dbb5mr1850053f8f.51.1797846838774;
-        Mon, 21 Dec 2026 01:53:58 -0800 (PST)
-Received: from Omama.local ([87.70.5.141])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm8211259f8f.37.2026.12.21.01.53.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 01:53:58 -0800 (PST)
-From: Jeremy Fareau <jeremy.fareau@gmail.com>
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: restore the control frame filter after restart in monitor mode
-Date: Mon, 21 Dec 2026 11:53:55 +0200
-Message-ID: <20261221095355.59807-1-jeremy.fareau@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221092130.278246-1-luka.gejak@linux.dev>
-References: <20261221092130.278246-1-luka.gejak@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6OGR4DZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B258A1F000DD;
+	Mon, 21 Dec 2026 10:07:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797847666;
+	bh=DieFUfhF9Qic2+6meKQghRXrGLsu22r0vWkbp4avZb8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d6OGR4DZxZNuPCn7Y7hJUNihW/FXIoLLYrJ4oYF2D64U1uAVf5jrm8zorLDdD/6sE
+	 exFCMwlFh7r3/Lz3gV0In3p9EHyRwtqBUADv5wrD2hW9JroL4L7cpZ2inKAZLBI+eZ
+	 PjicD8SAmI0hfWyMr5Krbnzsp9h0WjC7rypvSDrRE3ThW6onHplQcnejdqfTUf4v+Z
+	 eo5aIu3veVpx955BKsUR7vVKjpZze3eTjUdZv9W5r9Jp3tMdm+AUqz57QYVEFUs7/B
+	 rIPtQ+ucvRSNPNfQ1loaaua3vygqB5IjHrm9NsdNjnXpScKWlQbcgeJpddIZGC+rzo
+	 jrcwDd6rPmktQ==
+Date: Mon, 21 Dec 2026 11:07:43 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Pengji Li <wjjsn@qq.com>
+Cc: linux-wireless@vger.kernel.org, pkshih@realtek.com, 
+	johannes@sipsolutions.net, devicetree@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org
+Subject: Re: [PATCH wireless-next v2 0/3] wifi: rtw89: Support external
+ calibration and board frequency limits
+Message-ID: <20261221-quick-sassy-chimpanzee-442b62@quoll>
+References: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,38 +58,52 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <tencent_A65A405ED59C59E58BA9D4BAE98857D3B407@qq.com>
 
-On Mon, 21 Dec 2026 11:21, Luka Gejak <luka.gejak@linux.dev> wrote:
-> What happens if the user brings up the first monitor interface without
-> the control flag? mac80211 calls configure_filter() with FIF_CONTROL clear,
-> but then calls config() with IEEE80211_CONF_MONITOR set. On an 8812AU
-> this changes the filter from 0x0400 to 0xffff and the user starts
-> receiving control frames even though they haven't requested them.
->
-> I think the same applies to your question about two monitor interfaces.
-> Once the last monitor requesting control frames goes away, we should
-> restore the normal filter.
->
-> Maybe we could remember the FIF_CONTROL state from configure_filter()
-> in a flag as discussed for v1, and use that when restoring the register
-> after power on.
+On Sun, Dec 20, 2026 at 06:17:29PM +0800, Pengji Li wrote:
+> Hi,
+> 
+> The TCL T20 Pro has two PCIe radios marked RTL8832AR and RTL8192XAR.
+> Both enumerate as 10ec:8852, but the first is wired only for 5 GHz
+> and the second only for 2.4 GHz. Their calibration data is stored in
+> a factory volume rather than in the radios' eFuses.
+> 
+> This series documents the PCIe binding, lets rtw89 load an optional
+> eFuse map by PCI address and uses ieee80211-freq-limit to describe
+> the wired RF paths. Userspace extracts the two maps before probe.
+> 
+> Changes since v1:
+> - Patches 1 and 2 are unchanged.
+> - Reworked patch 3 in response to Sashiko's review. Build the channel
+>   tables before selecting the default channel, keep the driver bitmap
+>   in sync and check channel corrections during scan against the wiphy.
+> - Filter out unsupported UNII-4 channels and channels outside the DT
+>   ranges before checking for empty bands. Removing these channels from
+>   the tables prevents regulatory updates from restoring them.
+> - Reject an empty channel set before registration. Select an enabled
+>   channel both at initialization and on recovery.
+> 
+> Testing:
+> - Built rtw89 on x86-64 with W=1, CONFIG_OF=y and CONFIG_RTW89_8852AE=y.
+>   The unchanged binding and example passed dt_binding_check.
+> - Tested an OpenWrt backport (backports 7.2 on Linux 6.18.68) on a
+>   TCL T20 Pro. Both PCI-addressed maps matched the factory data and
+>   both PHY MAC addresses matched their maps. Each radio advertised
+>   only its wired band and passive scans found BSSes on both bands.
+> - With a test DT limiting the first radio to 5500-5825 MHz, it exposed
+>   15 channels from 5520 to 5805 MHz. The list stayed the same across
+>   a regulatory domain change from CN to AU. With only unsupported
+>   UNII-4 channels allowed on the second radio, its probe returned
+>   -EINVAL without a kernel warning.
+> 
+> v1: https://lore.kernel.org/linux-wireless/tencent_2A3B66752E70535FA76D5E25D2FE00B55509@qq.com/
 
-Hi Luka,
+There is nothing except cover letter here.
 
-Thanks for the review.
-
-You are right: with v2, a monitor interface without the control flag
-still receives control frames. I forced 0xffff in monitor mode after
-Ping-Ke's comment on v1, but your approach also answers my question
-about two monitor interfaces.
-
-For v3, I would remember FIF_CONTROL in a flag in configure_filter(),
-and in config() on IEEE80211_CONF_CHANGE_MONITOR write 0xffff only if
-monitor mode is enabled and FIF_CONTROL was requested, otherwise
-hal.rxfltmap1.
-
-Ping-Ke, is that OK for you?
+How b4 diff is supposed to work?
 
 Best regards,
-Jeremy
+Krzysztof
+
