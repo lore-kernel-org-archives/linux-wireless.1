@@ -1,57 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797831122;
-	b=j+GMFXEDnkPsWzxWtYm6b63T9iusX5eIKX1qfCiKAu1QyYI/O982kCD8qqU5N3Hy69T/
-	 vcx4l21/eaAVolaHuG6cVFQvlJknvD2s3nRxhg0/c82NbDy2Hg+djIISCVQsxP09jL6FX
-	 FIR/gk/T+6uScV9Zbac7e9DTf+QEvVZnFr1Fq1zR/GupZ/xuTYmaCoBKdjay2mNpUckOx
-	 bH+lXlCnVvwweMplkz0SZMGEiRatkHp294dIKk1Lap2UDGy3/Wyl7Z3MApZV/SxxfXRiP
-	 rWSt9qbQHydaROwT2yhZMH7ETyQmo5oWMcorVb8Yp+d/tPI7XmwyLBYqB+uba2nf2ew==
+	t=1797835592;
+	b=QqgYA5yzvvCX/jAXODYLAALoC02QGy79fSFqt3KWJWfYlxkRSDbxDjJwPJcM1laNKpM1
+	 3kDc6+2lq9rZgbJta769ugNcWnNicCXU5O4GbMkVVbg9Ai6I8Eqo6QmWAV/D2PiAI8mto
+	 5BxDVMRXOZWASLtHOnepnNJvpCqswWiAW96dXmCDPYiJHB/pH1TxBpLxKpg/wCcv8sfN5
+	 26Vs2sVztLnnkYb2jgXwM3aEEkKoTRqpjZeq40dovotnouIrU9WE5NqYqQ3Qx3PZ3pKlg
+	 iCo8bggIMTLLVKl/R2RYsfFOgAwIE7snLA7+FH6JeweKFu5gBLi3viUc52xbbLIH7sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797831122;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=kKwrHtSuUMKrmtvWQjHOdyXNrFNrcutkmKLDHVhW5vg=;
-	b=JFVXbOZoQmvqd6UsZ91SmgQ7LasK1+i0XG7+nx4/PlpZ9YCAg+uEn9vRmXvchlAMBSLg
-	 B2NPmMspIT7V3rF1yBaYxtZg8zqJMf4ev5rm+GL0KtQyPN/T+xInfa9gXSiciOvn70H5L
-	 OC7UPX8SF3XM1xv5JvWcrSDysNh+h9Ut6rtX3LG/Ph/xd5hvbgVx7ZuNtQ5PnbbnC5w60
-	 K4yJQwiPludQx87GcQ9sjF7zMy8nDTS5kuF2ppdVzADleVLivV052trEyH27xmEXrPqB9
-	 wIUTq126lt96DBIW0ADmU3srY+tt0niXwCU7L8D+LfnSLhg3Mgrq3LryOy9cQ4YWrzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835592;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
+	b=pAsotXZv4X5sXv5zRLYgGVV1/5QnRNM73yAe4MaRvoG2hz1vKm37VCzOiyszknLBNUXc
+	 yWZER9NWD3aagAFj61Dn7cs3wMSuO3lHweoJdOZIpMfBRBrSoTyxP0jrp1w0/vfP7prFX
+	 gUy2TuZKQKzLNb43yrgrWydMuJfhLIASf2HSe9fGb/EM7pcT0GH1i6WkIYuOxAWzhpEBB
+	 4PNB6xKxcWzK8YAPQBhu+TDAv0EgNnh2qPbNbaCYlxQAuD35YAixnCBXeB2HzxGUG789S
+	 44ETYIGFweitUiul0QBIeKmQ97RK5thyFdNdh715ShdeiBuICCC/zL4/nIOKHqzNUlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=L5b4YtR4;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B97CD606A333;
-	Mon, 21 Dec 2026 05:31:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97CD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nA11CsY4;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B327606A31A
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 06:46:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B327606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=L5b4YtR4
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nA11CsY4
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso11054465e9.1
+        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 22:46:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=kKwrHtSuUMKrmtvWQjHOdyXNrFNrcutkmKLDHVhW5vg=;
-	b=L5b4YtR4JtVvKWaWBkSKhBhxpGS0sWP6PHQ3ljwXSCW1ws2A9sXXWtEM161uJh
-	T9l3UWBQAn0PImBrn1dg+5oSbkkD0TLvFWVVJ3nxz0W84yDUGB7tc9cWvB2PSOY4
-	cZCIOxRvgVwu9Hg1+LG8klzHtSfWErAozt1tCS8VkX2ZY=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgD36CDNuShrKfi9AA--.62662S2;
-	Mon, 21 Dec 2026 13:31:57 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wAXHl7NuShrPNoaAQ--.38346S2;
-	Mon, 21 Dec 2026 13:31:57 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: mac80211: avoid cancelling restart_work synchronously
- under rtnl_lock
-Date: Mon, 21 Dec 2026 13:31:57 +0800
-Message-ID: <179783111737.187511.9947793249592806905@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797835590; x=1798440390; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
+        b=nA11CsY4FebGvG+PE+tW/WwiasIscFUBue2iQJZmszmIr/g3OY9SWU5Zlm87Bz+Rv2
+         lZJCcF3GHaeb8g77QfJt4xA9EzehpnXcZBmbO44vEE0gl8ztQXNBjD4wjils2Uzcf49b
+         dXxilEFI/51fISyg6UPkT7k80MtSL9VKYobmsG7uSnTJNYgxdvX55wh4+uGwblG4cO4Z
+         YTaYGqAM3dDiDIg7kdgNuBD8fAkjhsEoDJn54nbtDmacpcXrxmQKyG+piINUf87YDm5r
+         CB0Ms/nNottWbhBhBUumVfzQo1rLmTbPo62WVLwiZd4WBlafEfQcmmmPQavBsl9ii2Ki
+         6leQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797835590; x=1798440390;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
+        b=bOwV6YLgO3wf34LTSWPBATD+C5zLoodY34blMPXmo6eWjqatxW9ktPJNwwepcQDGmo
+         bqEb4NT39c0gafJbQ8+xp4llpqB8ZL1OS/Ap3xVRkAIOSa4pPcpvkfKb2zNK3dYFWCLa
+         bY2ZiF0l5hxlXjt5uRXZrWMLLTCs6vbJ0re/rsxPD5cGS9msV/mO/xpRgMBcslQeWkhs
+         UJu6u9Fk/V1aMFe5VFwK5vwi6Z4C4TDapdGBaujwfo+qIjAAZGikSxx8sFJGBks77mG4
+         F4EmJMMc1jT1mGyUAjPqSOz8RUx+l9UdAVepROhs9eYTqoCgfeBAWBA4OS5rIucCRsCZ
+         2qtw==
+X-Gm-Message-State: AB4q+uFHpGcXaGya0qKTPn+rZCTndYQRHNbQrf+HrbLEfBmxgR7uWpA8
+	sVSCDAJCKqFmLVmZ6lCAMwp4pTRIY00I7e0bQoA7k3dgYyAe3TdaBehg
+X-Gm-Gg: AZFdTZcC4xLfPTVUBUUg0SmzgGR5uNX6TaT3V4JoNUqkluf8w7Gr4pgHCFkzI8UIDOa
+	uSs9gKbPz7TcKFnvKvEQ/aALT/wHEWFqUI2aKQMRHpUgxwlmExtiYgcti/rXyTLxqSNTGl4mgvv
+	GRwa+ZwQ9LkfCwL8NU7H80LJ6Zb3ESdkBFwrsiOjmM73jOIdVZAvrMVkrvxSDFjZXMcHp7mRHza
+	P6K99TVQA89/rEjPrFerulMACNOUyMI5x2JTAv8pBv2/p/FHH51arkwUChujKPzWMAbGU6LksdR
+	oEZygksCg2Kbn7v4l0klOK8+O2TEVOUPz/w2jub+YSHOIxYPsiCmr2t7jsthR+MP95iW+zWN9s4
+	YSL76cTSSJcGkRZzVv1YJBejwk3S80ktPoMg3YOobJIgzvMgcKY02FxhLwV4XSlH9CBeHfdeYZI
+	U9S0F6f1ZsPN9jEZpQYA+Bp49NPgh051qit6saERBUDVkvlPuCbLxev7s6XxocFBLdyMQaw5EfK
+	QorDuK6mMibxL3KRlDppzzIO3mtWa4/Z3JmOWJ0NNKmNm4GjsdujPUp+MSCqYS+TJMSE5M3waRa
+	bqnCiVji6+kOBcuVxXIkDgu0vcmXQITRT/ahrGsu1/xIoQKp/XM=
+X-Received: by 2002:a05:600d:f:b0:4bd:b317:22e5 with SMTP id 5b1f17b1804b1-4bdb31724cdmr74363435e9.3.1797835590239;
+        Sun, 20 Dec 2026 22:46:30 -0800 (PST)
+Received: from Omama.local ([87.70.5.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm98050075e9.1.2026.12.20.22.46.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 22:46:29 -0800 (PST)
+From: Jeremy Fareau <jeremy.fareau@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Jeremy Fareau <jeremy.fareau@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rtw-next v2] wifi: rtw88: restore the control frame filter after restart in monitor mode
+Date: Mon, 21 Dec 2026 08:46:18 +0200
+Message-ID: <20261221064618.29704-1-jeremy.fareau@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,100 +95,89 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgD36CDNuShrKfi9AA--.62662S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr13Zw15JFWUWr4kuw45ZFb_yoW5Cr1fpr
-	nIqrW5KF4UJa4rZws3Ww18WFy8C3y5Kw45CrW8AFsxAFnxZF93Aw12kF9IqF98JFs7XryS
-	vFZ8tFy5Cr4qkFDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkYb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
-	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8x
-	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0U
-	Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4AY6r
-	1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
-	Y7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2
-	IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxGrwCI
-	42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42
-	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280
-	aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGsn9OUbqgABsr
+Content-Transfer-Encoding: 8bit
 
-debugfs reset_write() acquires rtnl_lock() and wiphy_lock() and calls
-__ieee80211_suspend() followed by __ieee80211_resume() ->
-ieee80211_reconfig().  When local->in_reconfig is set,
-ieee80211_reconfig() calls cancel_work_sync(&local->restart_work),
-assuming system_freezable_wq is frozen as in system suspend.  However,
-debugfs reset runs without freezing workqueues, so if
-ieee80211_restart_work() is active and waiting on rtnl_lock(),
-cancel_work_sync() deadlocks on rtnl_lock (and wiphy->mtx).
+In monitor mode, after an interface down/up cycle, the card does not
+receive any control frame anymore: no RTS, no CTS and no ACK.
 
-Use cancel_work() in ieee80211_reconfig() and have
-ieee80211_restart_work() bail out if local->in_reconfig has already been
-cleared after acquiring rtnl_lock() and wiphy_lock().
+This happens because REG_RXFLTMAP1, the register that filters these
+frames, is reset to the chip default when the chip is powered back on.
+mac80211 does not call configure_filter() again, because from its point
+of view nothing has changed.
 
-Fixes: 43d6df007c0c ("mac80211: use freezable workqueue for restart work")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Write REG_RXFLTMAP1 when monitor mode is enabled, to let all control
+frames through, and set it back to the normal value when monitor mode
+is disabled. Skip the write when the chip is powered off.
+
+Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
+cards receive control frames again.
+
+Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in monitor mode")
+Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore channel when leaving idle in monitor mode
+Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
 ---
-Hi maintainers,
+Hello,
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+Here is the second version of the patch, sorry for the delay between
+both versions. Let me know if you have any question.
 
-Thank you very much for your time and review.
+v2:
+- Drop patch 1/2: the channel issue is fixed in rtw-next by commit
+  a8429ce158ef ("wifi: rtw88: restore channel when leaving idle in
+  monitor mode"). This patch depends on it.
+- Write REG_RXFLTMAP1 from config() on IEEE80211_CONF_CHANGE_MONITOR,
+  so the forced value only applies in monitor mode (Ping-Ke).
+- Drop rxfltmap1_cur: bf.c changes hal.rxfltmap1, and a second cached
+  copy would undo these changes at the next restart (Luka).
+- Comment style fixed, commit message reworded.
 
-Best regards,
-Keqin Zhang
+Testing: RTL8814AU and RTL8812AU (USB), v7.0 with ed51a86b787f and
+a8429ce158ef backported. After a down/up cycle, REG_RXFLTMAP1 stays at
+0xffff and both cards receive control frames (none without this patch).
+Monitor removed while a station stays associated: back to 0x0400.
+Bench data and scripts:
+https://github.com/jeremyfa55/rtw88-monitor-fixes/blob/main/bench-2026-12-20/RESULTS.md
+Not tested: PCI, SDIO, lockdep, and beamforming (config_bfee is NULL
+on 8814A and 8812A, so bf.c never runs on these chips).
 
- net/mac80211/main.c |  5 +++++
- net/mac80211/util.c | 10 +++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+Question: with two monitor interfaces, removing the one with the
+control flag drops REG_RXFLTMAP1 to 0x0400 while the other monitor is
+still up, because configure_filter() sees FIF_CONTROL go away. This
+comes from ed51a86b787f. Should configure_filter() also follow the
+"monitor mode means 0xffff" rule?
 
-diff --git a/net/mac80211/main.c b/net/mac80211/main.c
-index 76e85754deff..7da05af6bfb2 100644
---- a/net/mac80211/main.c
-+++ b/net/mac80211/main.c
-@@ -483,6 +483,11 @@ static void ieee80211_restart_work(struct work_struct *work)
- 	rtnl_lock();
- 	/* we might do interface manipulations, so need both */
- 	wiphy_lock(local->hw.wiphy);
-+	if (!local->in_reconfig) {
-+		wiphy_unlock(local->hw.wiphy);
-+		rtnl_unlock();
-+		return;
+The diagnosis and the code were written with the help of an AI coding
+assistant. The measurements were taken on real hardware.
+
+v1: https://lore.kernel.org/linux-wireless/20261007091225.413-1-jeremy.fareau@gmail.com/
+
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
+index 0349fc5bc5cd..814026bf9926 100644
+--- a/drivers/net/wireless/realtek/rtw88/mac80211.c
++++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+@@ -110,6 +110,19 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
+ 		}
+ 	}
+ 
++	/*
++	 * power_on() resets REG_RXFLTMAP1, and mac80211 skips
++	 * configure_filter() when the filter flags are unchanged, so
++	 * follow the monitor state here.
++	 */
++	if (changed & IEEE80211_CONF_CHANGE_MONITOR &&
++	    test_bit(RTW_FLAG_POWERON, rtwdev->flags)) {
++		if (hw->conf.flags & IEEE80211_CONF_MONITOR)
++			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
++		else
++			rtw_write16(rtwdev, REG_RXFLTMAP1, rtwdev->hal.rxfltmap1);
 +	}
- 	wiphy_work_flush(local->hw.wiphy, NULL);
- 
- 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 44feb80274c6..08f437cf0718 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -1959,11 +1959,15 @@ int ieee80211_reconfig(struct ieee80211_local *local)
- 	 * In case of hw_restart during suspend (without wowlan),
- 	 * cancel restart work, as we are reconfiguring the device
- 	 * anyway.
--	 * Note that restart_work is scheduled on a frozen workqueue,
--	 * so we can't deadlock in this case.
-+	 * Use cancel_work() rather than cancel_work_sync(): during
-+	 * real suspend restart_work is on a frozen workqueue, while
-+	 * debugfs reset calls this under rtnl_lock()/wiphy_lock()
-+	 * without freezing workqueues and would deadlock waiting on an
-+	 * active restart_work.  Any in-flight restart_work will see
-+	 * local->in_reconfig cleared once we release the locks.
- 	 */
- 	if (suspended && local->in_reconfig && !reconfig_due_to_wowlan)
--		cancel_work_sync(&local->restart_work);
-+		cancel_work(&local->restart_work);
- 
- 	local->started = false;
- 
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
++
+ 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+ 	    (hw->conf.flags & IEEE80211_CONF_IDLE) &&
+ 	    !test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
 -- 
-2.43.0
+2.56.1
 
