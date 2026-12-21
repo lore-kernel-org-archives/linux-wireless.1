@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873246;
-	b=h0IAs1aiZUYFDxIo9cgk1pyNsf+xMmeJVl5fZerWHBswRR8RI88LVqXw2dk3c705h3PQ
-	 j8dIVZHT488Ggs8ArC7FFn6dKDFreS0cvyxo5Ry4PQFrkt9RflUCU8HWnPKLmF0g09tQG
-	 qbnaKA808zUr+YqjKIs3BBaDGyY19RtUTas83IonldcfGR9z1JK/4Up7eiFdRZwUmGfES
-	 HhM2D7+2gO9sLc/glnzxwHdjAdDBdtgYus/eSzd+80NnlJx+ZWwtT8sun56XUCLLP8RV4
-	 QDdnQzQqkaPS513Tcl2/6f0pgdV25OBypsPRQhvA5NvnFTdUQzXOs1aNDYqZ6S3y8pg==
+	t=1797873288;
+	b=VeLyN6CjQn04aCulb3QCvOXxBEeCpaS4r99++ZL5vf1W6Pp0HWEU6IrA3VZGo91SyehM
+	 USwSsKbSeUecWkjtAc21Is1LCG78h2ZJFU6g48tIIhXD0WaW2qM4N/7D2cpj5JZq2/H/O
+	 7LXblzAB+oiL5Mq3NJOeIbmGtO7l8+gWjsA5OOVI2e9xfO/GNBht4mt0QF7ZaUGg3GSNp
+	 okq4Y5i15/MhiNH50CWPkBM0LayWF2T6W33hXp5do+RbQ3uKzxj6xmXpUCb1Wb8HOOF9R
+	 jzl+lvknTjnieC8BOg0Ko+ODBg7Ny7/+3LClMEGTP/F6o2xtS486W+IO6XZxtP9zKvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873288;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7+Fgh5V1Zm5xAHsjdNRKB3n2t/OI7UtdLoO8qwOWxJc=;
-	b=BKdgjyQ2zuvj8syC3H4byKT/LfB0kJYivR4JOoxEix5V+f7ewu6ah52Qjk1toiN1Kkvx
-	 At6/76o14TPXm2wMn+i3XC9gKIdqqcKvPGfVdAIzNfqawS/KY+b87n4+2oZ1vrYJ5WQOo
-	 yy8uA1gl32DTolqLmb1uzvV5nKbvQWWHIkkwLDnoRqHp3Vuth+C65XMkYwO0/BN26fOyd
-	 5AJs+EgxHVvcyd+TY8KrZJZD3mK77ItHQ2pn35dR7avekgkI7VxCeS6Yvz6PwiTsv91sY
-	 qY0LB8rEsZb6DyzQ9LKCWq2mXAXZm+ldQ0ar5GkQXM1OFz93jKFrNJSY21m2TTOBpjg==
+	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
+	b=by178ttUNDN1tx9d0YdiVmgpDEf28+0N8z7x94v0fgud7xkFP1ID/XuTobgCi9S+axtF
+	 wG1LKd0HMmK7oV/5o3YCFJDh3rY2EhxaYqarTFcXY+KpQZdXLT6j6JMQvZDI81+JSwuJ7
+	 AbfJG3khG2lT278Y2VsMFA4yTbAzq/czEMFjxGn1MES7V1ceHYcXSF8ebHeheXmnWivsN
+	 cHuMPIfvGMbuiE1YyKYv0eJtNQnvSHVzkdXMJ5tQBEUnf/Sui+LKMNgAl10Jju8hJf+wx
+	 lH2NjpJdf4gu8jBsb+TJV0ukU4TLrdaICanSg4755SHQr5zo+ZQbOlODEMBzQS195Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4BQZ8SS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1507C60A2608;
-	Mon, 21 Dec 2026 17:14:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5BB606A6AD;
+	Mon, 21 Dec 2026 17:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T4BQZ8SS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3955C1F000E7;
-	Mon, 21 Dec 2026 17:14:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDTFrVwT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12A761F00AEA;
+	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873245;
-	bh=7+Fgh5V1Zm5xAHsjdNRKB3n2t/OI7UtdLoO8qwOWxJc=;
+	s=k20260515; t=1797873288;
+	bh=l6dPe3RR6aDrU3hBos/XJ38C10DiKCqtOkSjruRb8jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T4BQZ8SSOHjPvJTrW5CyHU35/uGEln3+qHHhsJTXqinxi74iHXEHvjVgnQyQRlW8y
-	 E3nTT19XNVpuVlAV9ca7J49CA0Kn+f8VaKC/ujjGYErT0hW4chxeiF+SRuqU1t9Tk7
-	 Bln/uZgWwYpeyaO39ANQP/uBZs46887qQ5Rsk+KJbqpkHUi/nbdZ1LqUnELUpxDFGJ
-	 /dPJsB7cJA34KhLC2rDB5+yP6ngu3t9UK7izfJ7w1Ynye1OhBJ7gYz78/vVTT5iFxc
-	 +e+30vqOoXyPIMYO1aaVEle4NzCgbhZZCB6/h3cBJ1yom+btcSOHKEs0RuL7BuZnX/
-	 51KoQaO4zWAJQ==
+	b=bDTFrVwTR5il6lmTWkGhO7rFUV1GEZ1NDwRMpxmEsERdlKzaOgbSzK2VBx+z+36Wn
+	 JMU++VoMoMZz+cDhiDvQ94kAEIry2uhonVIhhc3bJcKnV+Yx8wMv2CM/nBK34TB+gd
+	 GzAMmd6nn9V8YC8E+X9l27+MfU8Dwi2DbaJLOgPJogzCTo5pxeGe8pXMopedUUsVnY
+	 yXBkYFrD2wcD7hvekf7NDSvR4l5Cj2rS/hjNuYjfO/AxD65UqSX3k2T6yEVualfku4
+	 pssdMs7rbwuHBloGqrY1i8DgI2Bk/ZksTCp7sUQyTOsNmlHFI8r9W+CIUHq8vdd4zK
+	 32uYnMflrrniA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -53,9 +55,9 @@ Cc: Ping-Ke Shih <pkshih@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: 8922d: bypass RX IQK when scan
-Date: Mon, 21 Dec 2026 11:49:02 -0500
-Message-ID: <20261221171316.1184659-27-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nl80211: defer AP beacon regulatory check to start_ap
+Date: Mon, 21 Dec 2026 11:49:24 -0500
+Message-ID: <20261221171316.1184659-49-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,497 +76,418 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ping-Ke Shih <pkshih@realtek.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit 942dce611ce022eef5842a43cb31cdb4b9a7afac ]
+[ Upstream commit 4b7ad021a981c2e1c6b7b65ab8f03d24a7173042 ]
 
-Similar to TX IQK, when connected to an AP and a scan is triggered,
-the FW may fail to receive frames because switching channels may load an
-uninitialized RX IQK table. Therefore, bypass RXIQK during scanning
-to avoid using invalid calibration values.
+Defer the cfg80211_reg_can_beacon_relax() check
+from __nl80211_set_channel() for AP and P2P-GO.
 
-Link: https://patch.msgid.link/20260902052958.50371-10-pkshih@realtek.com
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+At __nl80211_set_channel() stage AP type is not fully known
+before start_ap, so this early check incorrectly rejects valid
+VLP AP bring-up. start_ap has the required AP context and already
+performs the regulatory validation, so start checking after start_ap.
+
+This way, VLP APs can be brought up. Also handle the CSA scenario by
+running regulatory beaconing validation during channel switch and
+preserving/updating AP reg_power across CSA completion.
+
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260921224731.67fbc8a28a2c.I5633284cb4c82ffb4e4e32e6f2dcc9a71fd5b06a@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-This commit should be backported to the checked-out tree, Linux 7.3.6.
-It is the receive-side counterpart of the TX IQK scan bypass already in
-this tree, and it stops RTL8922D from receiving with an uninitialized RX
-IQ calibration table while a scan is in progress.
+## Analysis: wifi: nl80211: defer AP beacon regulatory check to start_ap
+(upstream 4b7ad021a981c, v7.4-rc1)
 
-## PHASE 1: COMMIT MESSAGE FORENSICS
+**Local tree:** v7.3.6 (`git describe HEAD`, Makefile 7.3.6). The commit
+is not in HEAD.
 
-**Step 1.1**
-Record: [wifi: rtw89: 8922d] [bypass] [skip RX IQK while scanning on
-RTL8922D]. The verb is "bypass"; the body describes a firmware receive
-failure, so this is a bug fix.
+### Phase 1: Commit message forensics
+- **1.1 Subject:** the subsystem is `wifi: nl80211`. The verb is
+  "defer". The stated intent is to move the AP/P2P-GO regulatory
+  beaconing check out of SET_CHANNEL so that valid VLP APs can start.
+- **1.2 Tags:**
+  - Author: Pagadala Yesu Anjaneyulu (Intel).
+  - Reviewed-by: Johannes Berg, the wireless maintainer.
+  - SoB: Miri Korenblit (iwlwifi maintainer) and Johannes Berg.
+  - Link: a patch.msgid.link URL.
+  - No Fixes:, no Reported-by:, no Cc: stable. The missing tags are
+    expected for this review and carry no weight.
+- **1.3 Body:** `__nl80211_set_channel()` checks regulatory without
+  knowing the AP's 6 GHz power type, so it "incorrectly rejects valid
+  VLP AP bring-up". The commit also fixes the CSA path and keeps the
+  AP's `reg_power` across CSA completion.
+- **1.4 Hidden fix?** This is an explicit functional bug fix. A feature
+  that exists in the tree (VLP AP permission) is rejected or broken on
+  three paths.
 
-**Step 1.2**
-Record: Tags present:
-- `Link:
-  https://patch.msgid.link/20260902052958.50371-10-pkshih@realtek.com`
-  (lore: `[PATCH rtw-next v2 09/14]`)
-- `Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>` (rtw89 maintainer)
+### Phase 2: Diff analysis
+- **2.1 Scope:** 4 files, +39/−12.
+  - `cfg80211.h`: two enum fields added to `wdev->links[].ap`.
+  - `ap.c`: the whole `ap` struct is memset on stop.
+  - `nl80211.c`: changes in `__nl80211_set_channel`, `nl80211_start_ap`,
+    `nl80211_set_beacon`, `nl80211_channel_switch` and
+    `cfg80211_ch_switch_notify`.
+  - `reg.c`: `reg_wdev_chan_valid` changed.
+  - The change is contained within cfg80211.
+- **2.2 Hunk by hunk:**
+  - **set_channel:**
+    - Before: an AP that has not started was checked with `reg_power`
+      UNSET. On a channel marked NO_IR but with ALLOW_6GHZ_VLP_AP, the
+      check fails and returns -EINVAL.
+    - After: an AP that has not started only records `preset_chandef`. A
+      running AP doing a width change is checked with its stored
+      `reg_power`.
+  - **start_ap and set_beacon:** after a successful driver call, the
+    computed `reg_power` is stored.
+  - **channel_switch:** checks with the power type taken from
+    `beacon_after` instead of UNSET, then stores it in `csa_reg_power`.
+  - **ch_switch_notify:** commits `csa_reg_power` into `reg_power`.
+  - **reg_wdev_chan_valid:**
+    - Before: a running VLP AP was rechecked without its power type, so
+      it failed, and `reg_leave_invalid_chans_wk()` →
+      `cfg80211_leave_locked()` tore it down.
+    - After: the stored `reg_power` is used.
+- **2.3 Bug category:** a logic/correctness bug in regulatory
+  validation. The power type that the VLP permission depends on was not
+  passed on three paths (set_channel, CSA, and the recheck after a
+  regulatory change).
+- **2.4 Fix quality:** `cfg80211_reg_check_beaconing()` (`chan.c`) uses
+  `reg_power` only to add `IEEE80211_CHAN_ALLOW_6GHZ_VLP_AP` as a
+  permitting flag. So when the power type is UNSET, the behaviour is the
+  same as the old `cfg80211_reg_can_beacon_relax()`.
+  - Mesh and IBSS CSA: `beacon_after` is zeroed (`memset(&params…)`),
+    and `cfg80211_get_6ghz_power_type(NULL, 0)` returns UNSET.
+  - The check removed for an AP that has not started still runs:
+    `nl80211_start_ap` already validates `params->chandef` (local line
+    7373) on every route, including the preset and
+    `nl80211_get_ap_channel`.
+  - No driver or mac80211 code reads `preset_chandef` (`git grep` was
+    empty).
+  - Regression risk is low.
 
-No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
-or `Cc: stable`. Absence of those tags is expected for this review and
-is not a negative signal. No syzbot report.
+### Phase 3: Git history
+- **3.1 Blame:** the set_channel and CSA checks come from 923b352f19d9
+  (2015) and 7b0a0e3c3a88 (2022). The bug itself appeared with
+  c1d8bd8d777d5 "add regulatory flag to allow VLP AP operation" (v6.11).
+  That commit added `reg_power` to the start_ap and set_beacon checks
+  but missed set_channel, CSA and `reg_wdev_chan_valid`. iwlwifi has set
+  the flag since a9056a3716c5f (v6.11). Both are in 7.3.
+- **3.2 Fixes:** none to follow.
+- **3.3 Series:** this is patch 1/2. Patch 2/2 (e01f1c70e47ec, which
+  rejects color changes that alter the power type) is hardening that
+  depends on this one, not the other way round, so this patch stands
+  alone.
+- **3.4 Author:** an Intel developer with several cfg80211 6 GHz power-
+  type commits.
+- **3.5 Dependencies:** none. Every helper it uses exists in 7.3:
+  `cfg80211_beaconing_check_config`, `cfg80211_get_6ghz_power_type` in
+  `core.h`, and the `permit_npca` context.
 
-**Step 1.3**
-Record: While associated, a scan can make firmware fail to receive
-frames because a channel switch loads an uninitialized RX IQK table. The
-fix disables RX IQK for the scan and restores it afterward, same
-approach as the existing TX IQK bypass. No stack trace, no version
-range, no reproduction steps beyond "connected, then scan".
+### Phase 4: Mailing list
+- **4.1** `b4 dig`: single version, "[PATCH wireless-next 1/2]",
+  2026-09-21. The thread mbox holds only the two patches, with no
+  replies, NAKs or stable discussion.
+- **4.2** Johannes Berg reviewed and applied it.
+- **4.3** There is no bug-report link.
+- **4.4** The series context is covered in 3.3.
+- **4.5** A lore search shows only a pull-request shortlog, with no
+  stable discussion.
+- It was sent to wireless-next rather than wireless, so the maintainer
+  did not treat it as urgent.
 
-**Step 1.4**
-Record: Not a hidden fix. The message states the failure (firmware
-cannot receive) and the mechanism (uninitialized RX IQK table).
+### Phase 5: Semantic analysis
+- `__nl80211_set_channel` is reached from NL80211_CMD_SET_CHANNEL and
+  from SET_WIPHY with a frequency (local lines 4215 and 4375/4380). Both
+  are userspace netlink calls that hostapd uses.
+- `reg_wdev_chan_valid` is reached via `reg_check_channels()`. That runs
+  from `reg_process_hint`, `reg_process_self_managed_hints` (iwlwifi
+  LAR/MCC updates), `update_all_wiphy_regulatory`, indoor hints and
+  `regulatory_set_wiphy_regd_sync`. So any regulatory update would tear
+  down a running VLP AP.
+- Fullmac drivers calling `ch_switch_notify` without nl80211 CSA end up
+  with `reg_power` = UNSET, which is identical to the old behaviour.
 
-## PHASE 2: DIFF ANALYSIS
+### Phase 6: Local tree
+- **6.1** All the buggy code is present in v7.3.6.
+- **6.2** `git apply --check` applies cleanly (offsets only). A targeted
+  `make W=1 net/wireless/` with CFG80211, MAC80211 and REG_RELAX_NO_IR
+  enabled built `nl80211.o`, `reg.o` and `ap.o` with no warnings or
+  errors. The scratch worktree was removed afterwards.
+- **6.3** No equivalent fix is in the tree: there is no `reg_power` in
+  `wireless_dev`.
 
-**Step 2.1**
-Record: Three files, about 69 insertions.
-- `phy.c`: store firmware IQK RX-fail flags while parsing the existing
-  C2H report.
-- `reg.h`: `B_CFIR_CTRL_RXKIDX0_EN` (bit 0), `B_CFIR_CTRL_RXKIDX1_EN`
-  (bit 16), `R_RX_IQC_A_BE4` (0x3813c), `R_RX_IQC_B_BE4` (0x3823c).
-- `rtw8922d.c`: new `__rtw8922d_rxiqk_disable()` and
-  `__rtw8922d_rxiqk_enable()`, called from `rtw8922d_rfk_scan()`.
+### Phase 7: Subsystem
+cfg80211 / nl80211, an IMPORTANT subsystem under active development. The
+affected users are 6 GHz VLP AP or P2P-GO setups. In-tree, only iwlwifi
+sets `ALLOW_6GHZ_VLP_AP`, along with any regdomain carrying
+`NL80211_RRF_ALLOW_6GHZ_VLP_AP`.
 
-Scope: single-driver hardware workaround, plus a two-line state update
-in the shared C2H parser.
+### Phase 8: Impact and risk
+- **8.1 Who is affected:** driver/config-specific (6 GHz VLP AP on
+  iwlwifi-class hardware).
+- **8.2 Trigger:** normal operation, with no race involved.
+  - hostapd sets the channel before START_AP, so the AP cannot start.
+    That hostapd does this is the author's claim; I did not check it
+    against hostapd source.
+  - Any regulatory update kicks off the running VLP AP and all its
+    clients.
+  - CSA to a VLP channel is rejected.
+- **8.3 Severity:** MEDIUM. A supported mode does not work, or is torn
+  down. There is no crash, corruption or security impact.
+- **8.4 Benefit vs risk:**
+  - Benefit is moderate: it makes an existing, advertised feature
+    usable.
+  - Risk is low: the patch either adds the VLP permission when the AP
+    advertises VLP, or defers an existing check to START_AP. For
+    everyone else the behaviour is unchanged.
+  - The struct layout change is internal to the kernel.
 
-**Step 2.2**
-Record:
-- `rtw8922d_rfk_scan(start=true)` previously disabled TSSI and TX IQK
-  only. After the change it also clears the RX CFIR enable bit for the
-  current table index and writes RX IQC `0x40000002`.
-- `rtw8922d_rfk_scan(start=false)` restores TSSI and TX IQK, then re-
-  enables RX IQK (IQC `0x40000000`) unless `iqk_rx_fail[0][path]` is
-  set.
-- Table index comes from `rtwdev->rfk_mcc.data[path].table_idx` (0, 1,
-  or the page-1 fallback). The TX path in this tree reads `B_KTBL0_IDX0`
-  from the register instead; both sources exist here.
-- The C2H IQK report parser, which already prints `iqk->iqk_rx_fail[i]`,
-  now copies that flag into `rtwdev->iqk.iqk_rx_fail[0][i]`. That
-  assignment is not inside `rtw89_debug()`, so it runs even when RFK
-  debug is off.
+### Phase 9: Synthesis
+- **For:**
+  - A real functional bug present since v6.11, with three concrete
+    failure paths.
+  - Small and maintainer-reviewed.
+  - Applies cleanly and builds.
+  - About two months in mainline with no follow-up fixes found (`git log
+    4b7ad021a981c..origin/master` over the touched files).
+  - Behaviour is unchanged when no VLP power type is set.
+- **Against:**
+  - Not a crash or security fix; the affected user base is niche.
+  - Routed through -next.
+  - Adds two struct fields.
+  - SET_CHANNEL on an AP that has not started now reports regulatory
+    errors at START_AP instead.
+- **Stable rules:**
+  1. Correct and tested: PASS (traced the logic against chan.c; build
+     OK).
+  2. Fixes a real bug: PASS.
+  3. Important issue: PASS at medium severity (a supported AP mode is
+     unusable or torn down; comparable to hardware-enablement fixes).
+  4. Small: PASS (+39/−12).
+  5. No new feature or API: PASS (the fields are internal; there is no
+     uAPI change).
+  6. Applies to the local tree: PASS.
+- **Exception category:** none strictly. It is close to a hardware-
+  enablement fix.
 
-**Step 2.3**
-Record: Hardware workaround / logic fix. Channel changes during scan can
-select an RX IQK table that was never calibrated. Leaving RX IQK enabled
-makes firmware drop received frames. Bypass matches the TX IQK
-workaround already in `rtw8922d_rfk_scan()`.
+### Verification
+- [Phase 1] Read the full upstream commit 4b7ad021a981c with `git show`.
+  Tags confirmed as listed; it first appears in v7.4-rc1.
+- [Phase 2] Read `cfg80211_reg_check_beaconing()` and
+  `_cfg80211_reg_can_beacon()` in `chan.c`: `reg_power` only adds a
+  permitting flag.
+- [Phase 2] Confirmed that `cfg80211_reg_can_beacon_relax()` equals the
+  new config with `reg_power` = 0.
+- [Phase 2] Confirmed that `cfg80211_get_6ghz_power_type()` handles
+  NULL/0 safely and that CSA `params` is memset.
+- [Phase 2] Confirmed that `start_ap` checks regulatory on all chandef
+  sources (local line 7373).
+- [Phase 3] `git blame`: the checks date from 2015/2022. `git describe
+  --contains`: c1d8bd8d777d5 and a9056a3716c5f are v6.11-era and in the
+  tree.
+- [Phase 3] `git log v7.3..4b7ad021a981c` and
+  `4b7ad021a981c..origin/master`: no prerequisites and no follow-up
+  "Fixes:" commits.
+- [Phase 4] `b4 dig -a`: single revision, 1/2 of wireless-next. `b4 dig
+  -m`: no replies. `lei` lore search: no stable discussion.
+- [Phase 5] Traced the callers of `__nl80211_set_channel`,
+  `reg_wdev_chan_valid` and `cfg80211_ch_switch_notify`. Confirmed
+  `reg_leave_invalid_chans_wk` → `cfg80211_leave_locked`.
+- [Phase 6] `git apply --check`: clean. Targeted W=1 build of
+  `net/wireless`: OK. `git grep preset_chandef` in drivers and mac80211:
+  no users.
+- UNVERIFIED: hostapd's exact sequence of issuing SET_WIPHY/SET_CHANNEL
+  before START_AP (no hostapd source here; this relies on the author's
+  statement).
+- UNVERIFIED: how many real users run 6 GHz VLP AP on 7.3.
 
-**Step 2.4**
-Record: The change follows the in-tree TX IQK disable/enable shape and
-only touches the 8922D scan hook plus the fail flag that the new enable
-path reads. Register constants are vendor programming, same style as the
-TX path's `0x40000002`. Regression risk is low: other chips are
-unaffected except that an IQK C2H whose length matches `struct
-rtw89_c2h_rf_iqk_rpt_log` will refresh `iqk_rx_fail[0]`. A length
-mismatch takes the existing `goto out` and does not write the flag. No
-new userspace API, no lock, no data-structure size change.
-
-## PHASE 3: GIT HISTORY
-
-**Step 3.1**
-Record: `rtw8922d_rfk_scan()` was added in `2ef4363f138825` (Ping-Ke
-Shih, 2026-03-30) and only disabled TSSI. TX IQK bypass was added in
-`89833570775ad` (Chih-Kang Chang, committed 2026-07-24) with the message
-"the FW may fail to transmit probe request because switching channels
-may load an uninitialized TXIQK table." `git blame` shows that function
-body is still the code this patch edits. `git merge-base --is-ancestor
-89833570775ad HEAD` succeeds.
-
-**Step 3.2**
-Record: No `Fixes:` tag. The missing half is the RX path next to the
-July TX fix. Not applicable as a SHA lookup.
-
-**Step 3.3**
-Record: Recent `rtw8922d.c` history in this tree is chip tuning and the
-TX IQK scan bypass. `git log --grep='RX IQK' --
-drivers/net/wireless/realtek/rtw89/` and `--grep='rxiqk'` found no RX-
-IQK scan bypass. This patch is one message in a 14-patch rtw-next
-series. The other messages change BB wrapper, thermal, P2P, and
-regulatory behavior. This diff does not call anything those patches add.
-
-**Step 3.4**
-Record: Ping-Ke Shih is the rtw89 maintainer and authored this patch.
-The TX analogue in the same function was written by Chih-Kang Chang and
-committed by Shih. `git log --author='Ping-Ke Shih' --
-drivers/net/wireless/realtek/rtw89/` shows ongoing 8922D maintenance
-already merged here, including `86c3125c75d79` which enables
-`CONFIG_RTW89_8922DE`.
-
-**Step 3.5**
-Record: Standalone relative to the 14-patch series. Symbols it uses are
-already in this tree: `R_NCTL_CFG_BE4`, `B_NCTL_CFG_BE4_SPAGE`,
-`R_CFIR_CTRL_A_BE4`, `rtwdev->rfk_mcc.data[].table_idx` (written by
-`rtw8922d_chlk_reload_sel_tbl()`), `iqk_rx_fail[][]`, and
-`rtw8922d_rfk_scan()`. The series base `81510c3d6f21` is in the object
-store but is not an ancestor of HEAD. `git grep` of `rtw8922d_rfk_scan`
-at that base is the same function as in 7.3.6, at the same lines. `git
-log HEAD..81510c3d6f21 -- drivers/net/wireless/realtek/rtw89/rtw8922d.c`
-is empty. No prerequisite commit is missing.
-
-## PHASE 4: MAILING LIST
-
-**Step 4.1**
-Record: Lore thread is
-https://lore.kernel.org/all/20260902052958.50371-10-pkshih@realtek.com/
-(submitted 2026-09-02 as v2 09/14). Cover letter:
-https://lore.kernel.org/all/20260902052958.50371-1-pkshih@realtek.com/.
-v2 only changed patch 1's USB PID (`0x892D` to `0x895D`). No NAK and no
-review comment on this patch. Cover letter groups patches 4–10 as
-"update hardware settings"; the patch body itself describes the receive
-failure. `b4 dig` was not used because the candidate hash is not in this
-checkout; the msgid was fetched directly.
-
-**Step 4.2**
-Record: To `linux-wireless@vger.kernel.org`, Cc Realtek contributors
-(Hsiao, Huang, Chen, Huang, Yang). The author is the subsystem
-maintainer. No separate maintainer Ack on this message.
-
-**Step 4.3**
-Record: No `Reported-by` and no bugzilla or syzbot link. Severity comes
-from the maintainer's description and from the already-merged TX twin,
-not from an external report. A lore search URL for later follow-ups
-returned HTTP 403, so later fixes of this patch were not confirmed on
-the list.
-
-**Step 4.4**
-Record: Series mates are capability and P2P work. This patch's context
-is the existing TSSI/TX IQK scan hook. It does not need the rest of the
-series.
-
-**Step 4.5**
-Record: No stable nomination in the thread. No stable-list discussion
-was retrieved.
-
-## PHASE 5: CODE SEMANTIC ANALYSIS
-
-**Step 5.1**
-Record: Functions touched: `rtw89_phy_c2h_rfk_rpt_log()`, new
-`__rtw8922d_rxiqk_disable()`, new `__rtw8922d_rxiqk_enable()`,
-`rtw8922d_rfk_scan()`.
-
-**Step 5.2**
-Record:
-- `rtw8922d_rfk_scan` is `chip->ops->rfk_scan` (`rtw8922d.c` around line
-  3630), invoked by `rtw89_chip_rfk_scan()`.
-- Callers: `rtw89_core_scan_start()` and `rtw89_core_scan_complete()` in
-  `core.c`.
-- Those run from `rtw89_ops_sw_scan_start()` (`mac80211.c`) and
-  `rtw89_hw_scan` (`fw.c`). Both are normal scan entry points.
-- The C2H parser runs from `rtw89_phy_c2h_rfk_log()` on
-  `RTW89_RF_RPT_LOG` for IQK. `rtw89_phy_c2h_chk_atomic()` treats IQK
-  log as atomic, so the new store can run in that handler context. It
-  only writes a bool in driver state.
-
-**Step 5.3**
-Record: The new helpers call `rtw89_phy_write32_clr/set/mask` on CFIR
-and RX IQC registers. Enable skips a path when
-`iqk_info->iqk_rx_fail[0][path]` is true. `table_idx` is maintained per
-path in `rtw8922d_rfk.c` and can be 0, 1, or 2; the `else` branch covers
-index 2 via `B_NCTL_CFG_BE4_SPAGE`.
-
-**Step 5.4**
-Record: Reachable from userspace. Software scan and hardware scan while
-connected both call `rtw89_core_scan_start()` before channel changes.
-`rtw8922d_rfk_init()` zeroes `rfk_mcc`, and channel lock later sets
-`table_idx`. `ieee80211_alloc_hw()` (`net/mac80211/main.c`) allocates
-the `rtw89_dev` private area, so `iqk_rx_fail` starts clear and enable
-restores RX IQK unless a report said calibration failed.
-
-**Step 5.5**
-Record: The same scan function already bypasses TX IQK for the same
-reason. No other 8922D RX IQK bypass exists in this tree. Older chips
-(8852a/b/c, 8851b) program `iqk_rx_fail` inside their own RFK files;
-they do not use `rtw8922d_rfk_scan()`.
-
-## PHASE 6: LOCAL TREE
-
-**Step 6.1**
-Record: This checkout is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`, tag date 2026-11-23).
-`drivers/net/wireless/realtek/rtw89/rtw8922d.c` exists.
-`CONFIG_RTW89_8922DE` selects `RTW89_8922D` and builds `rtw8922d.o` and
-`rtw8922d_rfk.o`. The scan hook still lacks RX IQK bypass. 8922D support
-has been in the tree since 2026-03-30, and the PCI adapter Kconfig since
-2026-08-02, both before v7.3 (2026-10-18). The bug is present here.
-
-**Step 6.2**
-Record: Clean apply expected. `phy.c` blob `c78107e922063` is the parent
-blob in the candidate diff. `rtw8922d_rfk_scan()` and the end of
-`__rtw8922d_txiqk_enable()` match the hunk context. `reg.h` around
-`R_CFIR_CTRL_A_BE4` matches the hunk context. Line numbers in the
-submitted series are higher only because earlier patches in that series
-added lines above this function; those lines are not required.
-
-**Step 6.3**
-Record: No earlier RX IQK scan fix in this tree. The TX IQK fix is
-present and is the pattern this patch extends, not a replacement for it.
-
-## PHASE 7: SUBSYSTEM
-
-**Step 7.1**
-Record: Subsystem is the Realtek rtw89 Wi-Fi driver, RTL8922D/8922DE
-(Wi-Fi 7 PCIe). Criticality: IMPORTANT for users of that adapter,
-peripheral for everyone else.
-
-**Step 7.2**
-Record: Actively maintained in this tree (power, coexistence, TX shape,
-the TX IQK scan fix). The RX gap was left when the TX workaround landed.
-
-## PHASE 8: IMPACT AND RISK
-
-**Step 8.1**
-Record: Driver-specific. Anyone with `CONFIG_RTW89_8922DE` who scans
-while associated.
-
-**Step 8.2**
-Record: Trigger is an ordinary scan while connected (background scan,
-roaming, `iw scan`). Unprivileged users who can request a scan can hit
-it. It is not a memory-safety bug and not tied to a privilege boundary.
-
-**Step 8.3**
-Record: Failure mode is firmware failing to receive frames because it
-applies invalid RX IQ calibration. That is a connectivity failure on a
-supported adapter, not an oops. Severity HIGH for that hardware. Stable
-rules list a hardware quirk as an accepted class of fix.
-
-**Step 8.4**
-Record: Benefit is high for 8922D users: connected scans stop loading an
-uninitialized RX IQK table. Risk is low: under 100 lines, confined to
-the existing scan hook, same structure as code already shipped in 7.3.6,
-no new API. The shared parser write is guarded by the existing report-
-length check.
-
-## PHASE 9: SYNTHESIS
-
-**Step 9.1**
-For: real receive failure on a chip this tree already supports; same bug
-class as `89833570775ad`; small; maintainer-written; scan path is a
-normal mac80211 operation; all symbols and the call site exist in 7.3.6;
-does not depend on the rest of the 14-patch series.
-
-Against: no external bug report; magic IQC values are vendor constants;
-the C2H parser update is shared across chips that emit a same-sized IQK
-report; the cover letter describes the series as settings updates.
-
-Unresolved: lore follow-up search returned HTTP 403, so a later fixup of
-this exact patch was not confirmed. Nothing in this tree contradicts the
-patch.
-
-**Step 9.2**
-1. Obviously correct and tested? PASS — mirrors the in-tree TX IQK scan
-   bypass; maintainer patch; context matches this tree. No separate
-   `Tested-by`.
-2. Fixes a real bug that affects users? PASS — associated scan can make
-   firmware drop received frames on RTL8922D.
-3. Important? PASS — hardware quirk that breaks RX during a routine
-   scan. Not a crash or security bug.
-4. Small and contained? PASS — about 69 lines, three files, one driver
-   op.
-5. No new features or APIs? PASS — bypass of existing calibration, no
-   new interface.
-6. Applies to this tree? PASS — buggy scan hook, registers,
-   `rfk_mcc.table_idx`, and `iqk_rx_fail` are all present.
-
-**Step 9.3**
-Record: Hardware quirk/workaround for an existing driver. Not a new
-device ID, not a new driver, not a documentation or build fix.
-
-**Step 9.4**
-The 7.3.6 tree has RTL8922DE and already bypasses TX IQK on scan because
-an uninitialized TX table breaks probe requests. RX was left enabled, so
-the same channel switch still applies an uninitialized RX IQK table and
-firmware stops receiving. This patch fills that gap with a contained
-workaround that applies here without the rest of the rtw-next series.
-
-Verification:
-- [Phase 1] Parsed subject and body from the candidate commit; tags are
-  Link and Signed-off-by Ping-Ke Shih only
-- [Phase 1] Lore message `20260902052958.50371-10` matches the diff (69
-  insertions, same three files)
-- [Phase 2] Read `rtw8922d_rfk_scan()` at lines 2825–2836: TSSI and TX
-  IQK only; no RX IQK bypass
-- [Phase 2] Read `__rtw8922d_txiqk_disable/enable` at 2768–2823: same
-  CFIR kidx pattern and IQC value `0x40000002`
-- [Phase 2] Read `phy.c` `rtw89_phy_c2h_rfk_rpt_log()` at 3576–3594:
-  prints `iqk_rx_fail` and does not store it
-- [Phase 2] Read `reg.h` 11062–11078: TX CFIR/IQC defines present; RX
-  KIDX and `R_RX_IQC_*_BE4` absent
-- [Phase 2] Confirmed `R_NCTL_CFG_BE4` and `B_NCTL_CFG_BE4_SPAGE` in
-  `reg.h`
-- [Phase 3] `git blame` 2768–2836: TX bypass is `89833570775ad`; scan
-  hook origin is `2ef4363f138825`
-- [Phase 3] `git merge-base --is-ancestor 89833570775ad HEAD` succeeded
-- [Phase 3] `git log --grep='RX IQK'` and `--grep='rxiqk'` under
-  `rtw89/` found no existing RX scan bypass
-- [Phase 3] `git log HEAD..81510c3d6f21 -- rtw8922d.c` is empty; base
-  `rfk_scan` matches this tree line-for-line
-- [Phase 3] `git merge-base --is-ancestor 81510c3d6f21 HEAD` failed;
-  base exists but is not in 7.3.6 history
-- [Phase 4] Fetched lore patch and cover letter; v2 delta is only patch
-  1 PID; no NAK on this patch
-- [Phase 4] UNVERIFIED: later lore follow-ups (search URL returned HTTP
-  403)
-- [Phase 5] Call chain: `mac80211.c:1249` and `fw.c:10454` →
-  `rtw89_core_scan_start` → `rtw89_chip_rfk_scan` → `rtw8922d_rfk_scan`
-- [Phase 5] `rtw8922d_chlk_reload_sel_tbl()` stores
-  `rfk_mcc[path].table_idx`; `rtw8922d_rfk_init()` zeroes `rfk_mcc`
-- [Phase 5] `iqk_rx_fail` is `bool
-  [RTW89_IQK_CHS_NR][RTW89_IQK_PATH_NR]` in `core.h`; C2H field is `bool
-  iqk_rx_fail[2]` in `fw.h`
-- [Phase 6] `git describe HEAD` is `v7.3.6`; Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6
-- [Phase 6] `phy.c` blob `c78107e922063` matches the candidate diff
-  parent; `Kconfig` `RTW89_8922DE` selects `RTW89_8922D`
-- [Phase 6] `CONFIG_RTW89_8922D` builds `rtw8922d.o` and
-  `rtw8922d_rfk.o`
-- [Phase 8] Failure mode taken from the commit text and the in-tree TX
-  analogue: uninitialized IQK table, firmware cannot receive. Not a
-  crash
+The fix makes an existing VLP AP feature work as designed. It is small,
+reviewed by the maintainer, applies and builds cleanly on 7.3.6, and
+only relaxes or defers checks in ways that leave non-VLP behaviour
+unchanged.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/phy.c      |  5 ++
- drivers/net/wireless/realtek/rtw89/reg.h      |  4 ++
- drivers/net/wireless/realtek/rtw89/rtw8922d.c | 60 +++++++++++++++++++
- 3 files changed, 69 insertions(+)
+ include/net/cfg80211.h |  2 ++
+ net/wireless/ap.c      |  7 +++----
+ net/wireless/nl80211.c | 33 +++++++++++++++++++++++++++------
+ net/wireless/reg.c     |  9 +++++++--
+ 4 files changed, 39 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/phy.c b/drivers/net/wireless/realtek/rtw89/phy.c
-index c78107e922063..3ecf94274c41d 100644
---- a/drivers/net/wireless/realtek/rtw89/phy.c
-+++ b/drivers/net/wireless/realtek/rtw89/phy.c
-@@ -3574,6 +3574,8 @@ static void rtw89_phy_c2h_rfk_rpt_log(struct rtw89_dev *rtwdev,
- 			    "[IQK] iqk->fwk_status = %x\n", iqk->fwk_status);
- 
- 		for (i = 0; i < 2; i++) {
-+			struct rtw89_iqk_info *iqk_info = &rtwdev->iqk;
+diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
+index 0be755acb79d0..9aa818492c557 100644
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -7356,6 +7356,8 @@ struct wireless_dev {
+ 		union {
+ 			struct {
+ 				unsigned int beacon_interval;
++				enum ieee80211_ap_reg_power reg_power;
++				enum ieee80211_ap_reg_power csa_reg_power;
+ 				struct cfg80211_chan_def chandef;
+ 			} ap;
+ 			struct {
+diff --git a/net/wireless/ap.c b/net/wireless/ap.c
+index 9a9a870806f50..fa5441987a903 100644
+--- a/net/wireless/ap.c
++++ b/net/wireless/ap.c
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+  * Parts of this file are
+- * Copyright (C) 2022-2023 Intel Corporation
++ * Copyright (C) 2022-2023, 2026 Intel Corporation
+  */
+ #include <linux/ieee80211.h>
+ #include <linux/export.h>
+@@ -33,9 +33,8 @@ static int ___cfg80211_stop_ap(struct cfg80211_registered_device *rdev,
+ 	err = rdev_stop_ap(rdev, dev, link_id);
+ 	if (!err) {
+ 		wdev->conn_owner_nlportid = 0;
+-		wdev->links[link_id].ap.beacon_interval = 0;
+-		memset(&wdev->links[link_id].ap.chandef, 0,
+-		       sizeof(wdev->links[link_id].ap.chandef));
++		memset(&wdev->links[link_id].ap, 0,
++		       sizeof(wdev->links[link_id].ap));
+ 		wdev->u.ap.ssid_len = 0;
+ 		rdev_set_qos_map(rdev, dev, NULL);
+ 		if (notify)
+diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
+index d0c3a5eac9d15..258580298a283 100644
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -4140,12 +4140,17 @@ static int __nl80211_set_channel(struct cfg80211_registered_device *rdev,
+ 	switch (iftype) {
+ 	case NL80211_IFTYPE_AP:
+ 	case NL80211_IFTYPE_P2P_GO:
+-		if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &chandef,
+-						   iftype))
+-			return -EINVAL;
+ 		if (wdev->links[link_id].ap.beacon_interval) {
+ 			struct ieee80211_channel *cur_chan;
+-
++			struct cfg80211_beaconing_check_config config = {
++				.iftype = iftype,
++				.reg_power = wdev->links[link_id].ap.reg_power,
++				.relax = true,
++			};
 +
- 			rtw89_debug(rtwdev, RTW89_DBG_RFK,
- 				    "[IQK] ======== Path %x  ========\n", i);
- 			rtw89_debug(rtwdev, RTW89_DBG_RFK, "[IQK] iqk->iqk_band[%d] = %x\n",
-@@ -3592,6 +3594,9 @@ static void rtw89_phy_c2h_rfk_rpt_log(struct rtw89_dev *rtwdev,
- 				    i, iqk->iqk_tx_fail[i]);
- 			rtw89_debug(rtwdev, RTW89_DBG_RFK, "[IQK] iqk->iqk_rx_fail[%d] = %x\n",
- 				    i, iqk->iqk_rx_fail[i]);
-+
-+			iqk_info->iqk_rx_fail[0][i] = iqk->iqk_rx_fail[i];
-+
- 			for (j = 0; j < 6; j++)
- 				rtw89_debug(rtwdev, RTW89_DBG_RFK,
- 					    "[IQK] iqk->rftxgain[%d][%d] = %x\n",
-diff --git a/drivers/net/wireless/realtek/rtw89/reg.h b/drivers/net/wireless/realtek/rtw89/reg.h
-index abeeb61007dce..53d0c8e92831d 100644
---- a/drivers/net/wireless/realtek/rtw89/reg.h
-+++ b/drivers/net/wireless/realtek/rtw89/reg.h
-@@ -11068,13 +11068,17 @@
- #define B_KTBL0_RST BIT(31)
- #define R_CFIR_CTRL_A_BE4 0x38124
- #define R_CFIR_CTRL_B_BE4 0x38224
-+#define B_CFIR_CTRL_RXKIDX0_EN BIT(0)
- #define B_CFIR_CTRL_KIDX0_EN BIT(8)
-+#define B_CFIR_CTRL_RXKIDX1_EN BIT(16)
- #define B_CFIR_CTRL_KIDX1_EN BIT(24)
- #define R_TX_IQC_A_BE4 0x38138
- #define R_TX_IQC_B_BE4 0x38238
- #define B_TX_IQC_X GENMASK(31, 20)
- #define B_TX_IQC_Y GENMASK(19, 8)
- #define B_TX_IQC_DPK BIT(3)
-+#define R_RX_IQC_A_BE4 0x3813c
-+#define R_RX_IQC_B_BE4 0x3823c
- #define R_KTBL1A_BE4 0x38154
- #define R_KTBL1B_BE4 0x38254
- #define B_KTBL1_TBL0 BIT(3)
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8922d.c b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-index 142e693c87bfd..bf3a7ce6f95f8 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8922d.c
-@@ -2822,6 +2822,64 @@ static void __rtw8922d_txiqk_enable(struct rtw89_dev *rtwdev)
++			if (!cfg80211_reg_check_beaconing(&rdev->wiphy,
++							  &chandef, &config))
++				return -EINVAL;
+ 			if (!dev || !rdev->ops->set_ap_chanwidth ||
+ 			    !(rdev->wiphy.features &
+ 			      NL80211_FEATURE_AP_MODE_CHAN_WIDTH_CHANGE))
+@@ -7372,6 +7377,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+ 					     params->beacon.tail_len, 0);
+ 	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params->chandef,
+ 					  &beacon_check)) {
++		GENL_SET_ERR_MSG(info, "Channel rejected by regulatory");
+ 		err = -EINVAL;
+ 		goto out;
  	}
- }
- 
-+static void __rtw8922d_rxiqk_disable(struct rtw89_dev *rtwdev)
-+{
-+	struct rtw89_rfk_mcc_info_data *rfk_mcc = rtwdev->rfk_mcc.data;
-+	u8 path, kidx;
-+
-+	for (path = RF_PATH_A; path <= RF_PATH_B; path++) {
-+		kidx = rfk_mcc[path].table_idx;
-+
-+		if (kidx == 0) {
-+			rtw89_phy_write32_clr(rtwdev, R_CFIR_CTRL_A_BE4 + (path << 8),
-+					      B_CFIR_CTRL_RXKIDX0_EN);
-+		} else if (kidx == 1) {
-+			rtw89_phy_write32_clr(rtwdev, R_CFIR_CTRL_A_BE4 + (path << 8),
-+					      B_CFIR_CTRL_RXKIDX1_EN);
-+		} else {
-+			rtw89_phy_write32_mask(rtwdev, R_NCTL_CFG_BE4,
-+					       B_NCTL_CFG_BE4_SPAGE, 0x1);
-+			rtw89_phy_write32_clr(rtwdev, R_CFIR_CTRL_A_BE4 + (path << 8),
-+					      B_CFIR_CTRL_RXKIDX0_EN);
-+			rtw89_phy_write32_mask(rtwdev, R_NCTL_CFG_BE4,
-+					       B_NCTL_CFG_BE4_SPAGE, 0x0);
-+		}
-+
-+		rtw89_phy_write32(rtwdev, R_RX_IQC_A_BE4 + (path << 8), 0x40000002);
-+	}
-+}
-+
-+static void __rtw8922d_rxiqk_enable(struct rtw89_dev *rtwdev)
-+{
-+	struct rtw89_rfk_mcc_info_data *rfk_mcc = rtwdev->rfk_mcc.data;
-+	struct rtw89_iqk_info *iqk_info = &rtwdev->iqk;
-+	u8 path, kidx;
-+
-+	for (path = RF_PATH_A; path <= RF_PATH_B; path++) {
-+		if (iqk_info->iqk_rx_fail[0][path])
-+			continue;
-+
-+		kidx = rfk_mcc[path].table_idx;
-+
-+		if (kidx == 0) {
-+			rtw89_phy_write32_set(rtwdev, R_CFIR_CTRL_A_BE4 + (path << 8),
-+					      B_CFIR_CTRL_RXKIDX0_EN);
-+		} else if (kidx == 1) {
-+			rtw89_phy_write32_set(rtwdev, R_CFIR_CTRL_A_BE4 + (path << 8),
-+					      B_CFIR_CTRL_RXKIDX1_EN);
-+		} else {
-+			rtw89_phy_write32_mask(rtwdev, R_NCTL_CFG_BE4,
-+					       B_NCTL_CFG_BE4_SPAGE, 0x1);
-+			rtw89_phy_write32_set(rtwdev, R_CFIR_CTRL_A_BE4 + (path << 8),
-+					      B_CFIR_CTRL_RXKIDX0_EN);
-+			rtw89_phy_write32_mask(rtwdev, R_NCTL_CFG_BE4,
-+					       B_NCTL_CFG_BE4_SPAGE, 0x0);
-+		}
-+
-+		rtw89_phy_write32(rtwdev, R_RX_IQC_A_BE4 + (path << 8), 0x40000000);
-+	}
-+}
-+
- static void rtw8922d_rfk_scan(struct rtw89_dev *rtwdev,
- 			      struct rtw89_vif_link *rtwvif_link,
- 			      bool start)
-@@ -2829,9 +2887,11 @@ static void rtw8922d_rfk_scan(struct rtw89_dev *rtwdev,
- 	if (start) {
- 		__rtw8922d_tssi_disable(rtwdev, rtwvif_link->phy_idx);
- 		__rtw8922d_txiqk_disable(rtwdev);
-+		__rtw8922d_rxiqk_disable(rtwdev);
- 	} else {
- 		__rtw8922d_tssi_enable(rtwdev, rtwvif_link->phy_idx);
- 		__rtw8922d_txiqk_enable(rtwdev);
-+		__rtw8922d_rxiqk_enable(rtwdev);
+@@ -7486,6 +7492,7 @@ static int nl80211_start_ap(struct sk_buff *skb, struct genl_info *info)
+ 	err = rdev_start_ap(rdev, dev, params);
+ 	if (!err) {
+ 		wdev->links[link_id].ap.beacon_interval = params->beacon_interval;
++		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
+ 		wdev->links[link_id].ap.chandef = params->chandef;
+ 		wdev->u.ap.ssid_len = params->ssid_len;
+ 		memcpy(wdev->u.ap.ssid, params->ssid,
+@@ -7578,6 +7585,8 @@ static int nl80211_set_beacon(struct sk_buff *skb, struct genl_info *info)
  	}
- }
  
+ 	err = rdev_change_beacon(rdev, dev, params);
++	if (!err)
++		wdev->links[link_id].ap.reg_power = beacon_check.reg_power;
+ 
+ out:
+ 	kfree(params->beacon.mbssid_ies);
+@@ -12252,6 +12261,7 @@ static int nl80211_parse_counter_offsets(struct cfg80211_registered_device *rdev
+ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ {
+ 	struct cfg80211_registered_device *rdev = info->user_ptr[0];
++	struct cfg80211_beaconing_check_config beacon_check = {};
+ 	unsigned int link_id = nl80211_link_id(info->attrs);
+ 	struct net_device *dev = info->user_ptr[1];
+ 	struct wireless_dev *wdev = dev->ieee80211_ptr;
+@@ -12376,8 +12386,13 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ 		goto free;
+ 
+ skip_beacons:
+-	if (!cfg80211_reg_can_beacon_relax(&rdev->wiphy, &params.chandef,
+-					   wdev->iftype)) {
++	beacon_check.iftype = wdev->iftype;
++	beacon_check.relax = true;
++	beacon_check.reg_power =
++		cfg80211_get_6ghz_power_type(params.beacon_after.tail,
++					     params.beacon_after.tail_len, 0);
++	if (!cfg80211_reg_check_beaconing(&rdev->wiphy, &params.chandef,
++					  &beacon_check)) {
+ 		err = -EINVAL;
+ 		goto free;
+ 	}
+@@ -12413,6 +12428,10 @@ static int nl80211_channel_switch(struct sk_buff *skb, struct genl_info *info)
+ 	params.link_id = link_id;
+ 	err = rdev_channel_switch(rdev, dev, &params);
+ 
++	if (!err && (wdev->iftype == NL80211_IFTYPE_AP ||
++		     wdev->iftype == NL80211_IFTYPE_P2P_GO))
++		wdev->links[link_id].ap.csa_reg_power = beacon_check.reg_power;
++
+ free:
+ 	kfree(params.beacon_after.mbssid_ies);
+ 	kfree(params.beacon_csa.mbssid_ies);
+@@ -22654,6 +22673,8 @@ void cfg80211_ch_switch_notify(struct net_device *dev,
+ 	case NL80211_IFTYPE_AP:
+ 	case NL80211_IFTYPE_P2P_GO:
+ 		wdev->links[link_id].ap.chandef = *chandef;
++		wdev->links[link_id].ap.reg_power =
++			wdev->links[link_id].ap.csa_reg_power;
+ 		break;
+ 	case NL80211_IFTYPE_ADHOC:
+ 		wdev->u.ibss.chandef = *chandef;
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 903e88297ce25..96d63898af798 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -2370,6 +2370,10 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 	}
+ 
+ 	for (link = 0; link < ARRAY_SIZE(wdev->links); link++) {
++		struct cfg80211_beaconing_check_config config = {
++			.iftype = iftype,
++			.relax = true,
++		};
+ 		struct ieee80211_channel *chan;
+ 
+ 		if (!wdev->valid_links && link > 0)
+@@ -2382,6 +2386,7 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 			if (!wdev->links[link].ap.beacon_interval)
+ 				continue;
+ 			chandef = wdev->links[link].ap.chandef;
++			config.reg_power = wdev->links[link].ap.reg_power;
+ 			break;
+ 		case NL80211_IFTYPE_MESH_POINT:
+ 			if (!wdev->u.mesh.beacon_interval)
+@@ -2435,8 +2440,8 @@ static bool reg_wdev_chan_valid(struct wiphy *wiphy, struct wireless_dev *wdev)
+ 		case NL80211_IFTYPE_P2P_GO:
+ 		case NL80211_IFTYPE_ADHOC:
+ 		case NL80211_IFTYPE_MESH_POINT:
+-			ret = cfg80211_reg_can_beacon_relax(wiphy, &chandef,
+-							    iftype);
++			ret = cfg80211_reg_check_beaconing(wiphy, &chandef,
++							   &config);
+ 			if (!ret)
+ 				return ret;
+ 			break;
 -- 
 2.53.0
 
