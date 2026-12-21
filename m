@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873340;
-	b=VKhaUV1f7A5fxk3c7YRYngxFlk6I+cUSSVGEgFWqP1yULbixr+UvSicyH65s/8fYMJJo
-	 ihljJ6bBVtVIuuhxFiUziUXJPq7ZOaM8t4nJ60csHrO5n6sZX1CfVxmuNKrZh6LiiTVSn
-	 dBGC++Mk/pdApSVS2P1t/hGx6WnADfLe2zYPgeexuYhloE4qwtk75yrl5U89B6hamks0v
-	 phdRvt97ORISibO6MO2KtG1NCEce6Xm/T5OGWfOVjINHUfmvK929ZtQhgsUAp5S6+fxW0
-	 pfbtH9ZKSqIIMhgEsUwWRi/r1pA9pSkpuxQV29XC53/M3KtjvKg8V5GvAQaCrIEMmuw==
+	t=1797873342;
+	b=oUvmOBNplxsl8IBmNLGdX/cFIfXvCP1p2PQqmIUb0mKp8GCQ0at7elpme7GCAI+s+hYl
+	 rW1yUXsNpw6ve9U137dCJEaOs9k+GGEeoY/UxN2ob20EOdH7sKHycbn3xn3SdZGgr2ben
+	 EOZusjj53HdUIzfiZArPnoD1xbFoslxiGMfK9u4bzqqjoD3mbGfCksE1iuAVu3t+Q9EHR
+	 hORty7tP3+0XCQrppy/oGEOkQjLtPsIE7xWI7834pOcJZLVkjgnqAY1V5t5+uiNFNi1D4
+	 1ObIpf+2pqRd+gHk5PZT03uf0qZ9wEZiD4DfKxznxj0+MAt4YHi55MrqTtKUxKT4TtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873342;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1+z9F0Xpn4tlsV/KXMg+DaqXXH+uUqMVdBHFEwBn2vs=;
-	b=cQUdTqWEkhl0imKYF7hyvUeYx+Z96q6GC67M3fr5mdmYF1VI/Zya1RQs8xvYK+MTK6OA
-	 qZdkYbjOyXUu8ZMSqtXs5Gwl1NM8kcl8s6F84pngdRm6x1e4GGE+RadAE6MVmUh7jwLb0
-	 BFHs04oZnt3JVCFAdbELgESiZd91iwLR78r5Tz/thTdWBO+i0cssiLTYFOvCgOHxWDpRl
-	 F6OBnK/qbv172DqiIAHqhBIS6XN6KgjxCCoMi3l/zyr1c2kjZ8szqImbnK9j6q/Zr3RCe
-	 IILtL6KoSf7Q8Pp2SfV3bvsydiC3onigByAUk2FoA3qlx0i0mpIeU8+kT9dVXQ5+obg==
+	 Date:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WtdgntUTSxaWGuNgTkhCO06JIZNQnwW4s17Bv1Ff87Q=;
+	b=CfTOtMZn0l8rmpzmeMdGuU90yXDx89jxUdjnZiEgtjlbd8fAmwt+akShdVoCplrBo9cs
+	 hrhIc5xIi5rv8YXXOX/7JfficxtfvT0lu2mFUQrOdyl47zyHIgBVeBrG6FkIe6czMd+CJ
+	 XlLS9Wb+KXC5dsHTXCldSL4fjAPSb+ZimjRySLFvzH5cjR3niBQ95ehha3O/c4p/UYmLd
+	 o8uvVqlOdlmnockr7A5GyaabQ60brION5joiTDPzsVZcq8pO1il4n+sT9JdAQuGPzXWOy
+	 Y7XQedU4ziAGiDk5v2XJ0bSznm6hYpE4jNYRslCD5Pl/HsiAoOLZydhssr16NFynwcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=whu.edu.cn;
 	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=cMrVqhyG;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DD7Etimn;
 	arc=none smtp.remote-ip=13.76.78.106
 Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CFD09606B98D;
-	Mon, 21 Dec 2026 17:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFD09606B98D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E297160A2612;
+	Mon, 21 Dec 2026 17:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E297160A2612
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=cMrVqhyG
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=DD7Etimn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=1+z9F0Xpn4tlsV/KXMg+DaqXXH+uUqMVdBHFEwBn2vs=;
-	b=cMrVqhyGZL3ORhUU4fc3lIXlh5Qy9YoEsUTc/i/rCJwFxvhzF0khv0ped+Wrun
-	CRw+oIaBFGv4joR/43HZgjVTQNcmUo4yA5yYZVhZG/V4u7zsqoPevLngv4mNtrvx
-	1pzTnMShssvDQJite8XcWn5ZkB9CEIM33Cqrkx43wZQg4=
+	Date:Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=WtdgntUTSxaWGuNgTkhCO
+	06JIZNQnwW4s17Bv1Ff87Q=; b=DD7EtimneWZXFy6B1FzJScClRlC1LFPNTuXYC
+	OXM/myHfKBZHLox+8HLowkn5T/dzgYLURZungvmoJIgU8HSn96AuXLwhcYwl529U
+	zHee7kkqb1TIbm7d6H95+/Iddw2SL2i1geDuihyREcidDD+Y15a9rkFBpwiN+yJo
+	lWkdRo=
 Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCXjRi2XilrXo6LAA--.36337S2;
-	Tue, 22 Dec 2026 01:15:34 +0800 (CST)
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgD36CC8XilrswO_AA--.64717S2;
+	Tue, 22 Dec 2026 01:15:40 +0800 (CST)
 Received: from [127.0.0.1] (unknown [10.201.96.153])
-	by mtasvr (Coremail) with SMTP id _____wAXxFm0XilrSFcyAQ--.47500S2;
-	Tue, 22 Dec 2026 01:15:33 +0800 (CST)
+	by mtasvr (Coremail) with SMTP id _____wAXxFm0XilrSFcyAQ--.47500S3;
+	Tue, 22 Dec 2026 01:15:39 +0800 (CST)
 From: Keqin Zhang <2024302183046@whu.edu.cn>
 To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
 Subject:
- [BUG 0/2] wifi: wil6210: rtnl_mutex and wil->mutex deadlocks on wmi_wq
+ [BUG 1/2] wifi: wil6210: rtnl_lock deadlock in wil_enable_tx_key_worker()
 Date: Tue, 22 Dec 2026 01:15:32 +0800
-Message-ID: <179787333287.243262.15676401949095745685@whu.edu.cn>
+Message-ID: <179787333287.243262.9806983475023646317@whu.edu.cn>
+In-Reply-To: <179787333287.243262.15676401949095745685@whu.edu.cn>
+References: <179787333287.243262.15676401949095745685@whu.edu.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wireless@vger.kernel.org
@@ -61,47 +65,88 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCXjRi2XilrXo6LAA--.36337S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+X-CM-TRANSID:Bg4BCgD36CC8XilrswO_AA--.64717S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
 	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvdXoWrZw4UWw1UXr1UAryDAr4rAFb_yoWDtrcEka
-	48Jw4qgr48Jr1rKa45CFW7XrZIyr4kCF1UJa4rXFySk347ZFWqvr9rZr9a9ry8Zr13ta42
-	k3WFgF1Ikas2vjkaLaAFLSUrUUUUbb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbsAYjsxI4VWkKwAYFVCjjxCrM7CY07I20VC2zVCF04k26cxKx2IY
-	s7xG6rWj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI
-	8IcVAFwI0_Gr0_Xr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E
-	87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04
-	k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xAC
-	xx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8CwAv7VCY1x0262k0Y4
-	8FwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF
-	04k20xvY0x0EwIxGrwCF04k20xvE74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r
-	4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF
-	67AKxVWUXVWUAwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2I
-	x0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2
-	z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnU
-	UI43ZEXa7IUeeVbPUUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgYICGspRzUCTwABs4
+X-Coremail-Antispam: 1UD129KBjvJXoWxGw1kZrWxuryktFykXr1fJFb_yoW5AF1DpF
+	4fGF4Iy3y8Jw1UXrsrWF10y340yw18KF1UJrn7Gay8Wr4DAr1fta4rtFWF9ry3KFy7Aa12
+	yr48Ga9rKr4DJFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
+	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
+	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
+	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lYx0Ec7CjxVAajc
+	xG14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl
+	42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJV
+	W8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF
+	1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6x
+	IIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvE
+	x4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvj
+	DU0xZFpf9x07jGCJQUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYICGspRmUDAQAAsk
 
 Hi,
 
-During source inspection of Linux v7.4-rc4 (7cd8495c0f16), I found two
-related locking hazards on wil->wmi_wq in
-drivers/net/wireless/ath/wil6210/:
+In Linux v7.4-rc4 (7cd8495c0f16), wil_enable_tx_key_worker() in
+drivers/net/wireless/ath/wil6210/txrx.c executes on wil->wmi_wq and
+acquires rtnl_lock(), while both wil_fw_error_worker() and
+wil_vif_remove() synchronously drain enable_tx_key_worker / wil->wmi_wq
+while holding rtnl_lock().
 
-  1/2: AB-BA / self-deadlock on rtnl_lock() between
-       wil_enable_tx_key_worker() (running on wil->wmi_wq) and
-       wil_fw_error_worker() -> wil_reset() -> flush_workqueue(wil->wmi_wq)
-       or wil_vif_remove() -> cancel_work_sync(&vif->enable_tx_key_worker).
-  2/2: Multi-lock / TOCTOU deadlock between wil_reset() flushing
-       wil->wmi_wq while holding wil->mutex (and in wil_fw_error_worker()
-       also rtnl_lock()) and WMI event handlers (wmi_evt_connect(),
-       wmi_evt_disconnect(), wmi_evt_reassoc_ft()) acquiring wil->mutex
-       after a lockless wil_status_resetting / wil_status_fwready check.
+1. Deadlock call paths
+----------------------
+Path A1 (firmware error recovery holding rtnl_lock):
+  wil_fw_error_worker()     (drivers/net/wireless/ath/wil6210/main.c:564)
+  -> rtnl_lock()            (main.c:564)
+  -> mutex_lock(&wil->mutex) (main.c:565)
+  -> __wil_down() / __wil_up() (main.c:575-576, :583-584)
+    -> wil_reset()          (main.c:1672)
+      -> flush_workqueue(wil->wmi_wq)
 
-I am sending both as a 2-part bug report for maintainer input rather than
-a speculative patch because replacing rtnl_lock() in
-wil_enable_tx_key_worker() and restructuring wmi_wq synchronization both
-depend on VIF/STA lifetime and reset state-machine invariants.
+Path A2 (VIF removal holding rtnl_lock):
+  wil_if_remove()           (drivers/net/wireless/ath/wil6210/netdev.c:548)
+  -> rtnl_lock()            (netdev.c:556)
+  -> wil_vif_remove()       (netdev.c:494, :558)
+    -> cancel_work_sync(&vif->enable_tx_key_worker) (netdev.c:541)
+
+Path B (worker on wil->wmi_wq acquiring rtnl_lock):
+  wil_tx_complete_handle_eapol()
+    -> queue_work(wil->wmi_wq, &vif->enable_tx_key_worker) (txrx.c:866)
+  wil_enable_tx_key_worker() (drivers/net/wireless/ath/wil6210/txrx.c:801)
+  -> rtnl_lock()            (txrx.c:808)
+
+If wil_enable_tx_key_worker() is queued or begins executing while
+wil_fw_error_worker() or wil_vif_remove() acquires rtnl_lock(),
+wil_enable_tx_key_worker() blocks on rtnl_lock() while Path A waits
+indefinitely in flush_workqueue(wil->wmi_wq) or
+cancel_work_sync(&vif->enable_tx_key_worker).
+
+2. Why a minimal fix is non-trivial
+-----------------------------------
+Simply replacing rtnl_lock() in wil_enable_tx_key_worker() with
+wil->eap_lock is not sufficient on its own:
+- wil_enable_tx_key_worker() calls wil_find_cid_by_idx(wil, vif->mid, 0)
+  (txrx.c:816) and reads wil->sta[cid].addr (txrx.c:824); wil->sta[cid]
+  state is updated by wil6210_disconnect() / wil_disconnect_cid_complete()
+  (main.c:272-273) under wil->mutex, not under wil->eap_lock, and
+  wil_rx_handle_eapol() (txrx.c:885-886) updates vif->ptk_rekey_state
+  without wil->eap_lock.
+- In wil_vif_remove() (netdev.c:520-541), wmi_port_delete(wil, vif->mid)
+  runs at netdev.c:523 *before*
+  cancel_work_sync(&vif->enable_tx_key_worker) at netdev.c:541, so if
+  wil_enable_tx_key_worker() drops locks before calling
+  wmi_add_cipher_key(), it can issue WMI_ADD_CIPHER_KEY_CMDID after the
+  VIF port has been deleted or while wil_reset() is resetting firmware.
+
+Possible fix directions:
+- Cancel enable_tx_key_worker (after stopping TX/EAPOL rekey arming)
+  before wmi_port_delete(), and protect wil->sta[cid] / rekey teardown
+  with a consistent lock or fwready/removing guard that does not invert
+  with rtnl_lock() or wil->mutex.
+
+I have not reproduced this on hardware; it was found by code inspection
+against v7.4-rc4.
 
 Thanks.
 
