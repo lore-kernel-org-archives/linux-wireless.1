@@ -1,83 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797828291;
-	b=zZJhxVhtW0nQWppTz+8QMhsS18+VS/0UTNWzZnYF7UNxaXulUlYAfA6QUqza+EkxDeUX
-	 E+ecfG+jXeqO162LvouIEOnO8Cd4Ub6NVT2pDa9kOcfxg2hwUPcdgDasBtaI0uMB0xQW4
-	 dljln44yWf3pubXPGQ6vbkWtBX3EzNxQMXe+RbyvaOxmxDN2pCKjAOg99H0qPEdWhkCCD
-	 ot6wRgIrJylbHLOnfOaWK9SZj/XF+bsJrXhsWh+1HHw8EE21/tube2nvXVsFqG/Khjtr4
-	 L0heqVSPwnohnIsXdgghr08Db3f8xxzPL2uhydSdbBSpZ2nNqJsVZq/FDWeWo4iPxWQ==
+	t=1797829897;
+	b=N8xMCcD4aW0tMplhUR/h2/K0Bx2H4Q2d8gUA7+Tg/gm5zN+z76s1Alur0a4qB/i1Mc7r
+	 NKhJqj7bI+qx5VMbg6KB8hA5VZD+KBFYZDVfpFqMcH1xq6x8PemHAQIrfJ3H5y5TU5pZD
+	 7Oyr0LDq7V4dOtr1zHB8MP2FwH5mkeleS1RHBPTPZEfJakLR2mdxEHNkMIA6Ak1K9ttCb
+	 Ajq5g6vQuLX8nC8ocl1wTMm59OEbOQDGdAZp2gHH7SV2xLiVExlz/DQ2qfESV78J7OYO0
+	 phKYHN80Ie61r6O1opjE3yijAhTf1Q4BALX6YEtZvCrDp4Qxx5wH2euhx4/9Yfo0rqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797828291;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=tQO/wKs7iGDRy2gEBs8hs/UDTt0TYKNuFstJKIrZ2hQ=;
-	b=B9zwbve/WT2zboUhF3tIVAEZYyNGmXPjih3rLlCjc3tVLP7peAoqR3qUS0QLBxqxyLZy
-	 pnnTrN6xoN/B1IEtmPzSWEC3kWWFneamwZw0LvF3PEkDRQXK91/Yuir5in1I+yf2Zj4ee
-	 2lyd9gDexvlHx8OyDzA3C9Fvc7I/bNfRF8Jh1xC1uqWNjAnbL995qy/EA5grGNW6i7xos
-	 yzcfAeU/fJCyE/QjwJEsiCtgRfDOYx3pjqIFO1kt6DLXbeGPaId19+y6iZahTAYA2cUK+
-	 LL4akmLXVNdU26Wa/ND2Mh9wXGgFLHB8R5WptXNN4F3yb2HTv6KNzcsdQ6Wh/oFOlKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829897;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=yNkLK1wGW8o2einEvUKS+ALsN200k7ukCaE30Pdm3PY=;
+	b=w2ucaiBwl0madBjJu3tgQ3D91yDLeGw50bp43XZfKcoKIYETg1F7B6m6ARhuwOZ4Lm6n
+	 Hj08hj8A/a67HzEZx4wDUDJRhqcbyfx0XYW11KHBpRLQEWQ8FR9vhKXypAkFtpuYt657S
+	 e5pJz+dtKqcMavy/vxNTZrIBLqC8xEcW11iatzE12UPyVGXE4ogjNbWnzdmm7UpB+2RPu
+	 wNoEkdRtXUEVcS3jPtSQhbOAkGPcV09PZLZaQXw+5VHbxHbBfSNaugRwDzYGD3YtOm2yw
+	 iqnNSv2wNJNKW8zlkV+kWqrYjO9EZ6veE89KIgRlehQVJZqyd1Ikc0OAubtxtpW3SMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=J981KQSs;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480CF606A332
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 04:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 480CF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=J981KQSs
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL4iZpiD364065, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797828275; bh=tQO/wKs7iGDRy2gEBs8hs/UDTt0TYKNuFstJKIrZ2hQ=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=J981KQSsU8XyeLwmKVP9BvYNNhN6LcjIygzkB0oH/+5++8h9rj1c4/jPtRfho1Kqm
-	 Un9zLm9+dSQJyPD4Dh8y5BzUlMuLyhRok8LhzLrKK7baacmYV0GUZ+Zs64W3jk+HgD
-	 RBY5mHDV+Nk0nyKZTZfjVZw/WMbZRsKwCgR52LMV6eiZScJCTvQ6HO7gaD0QBd/5On
-	 qggAIkx8Fzcevz5XLvqgm5aA0AcuHS3uJ4prtNNrEBUhfPOzFFIaUBqvWOpVFk/Ntg
-	 ruaYtACC6yYO8WCVhWFYr6RLAw9R3Df+U0esMCus70qJsFRr/p0bZ2sibDJGhr+mTE
-	 Z49Y8e4w7ecdw==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL4iZpiD364065
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 21 Dec 2026 12:44:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 12:44:34 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 21 Dec 2026 12:44:34 +0800
-From: DeanKu <ku920601@realtek.com>
-To: Swapnil Shinde <shindeswapnil028@gmail.com>, Ping-Ke Shih
-	<pkshih@realtek.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "Kalle
- Valo" <kvalo@kernel.org>
-Subject: RE: [PATCH] wifi: rtw88: coex: improve Wi-Fi throughput and A2DP
- coexistence on RTL8723D
-Thread-Topic: [PATCH] wifi: rtw88: coex: improve Wi-Fi throughput and A2DP
- coexistence on RTL8723D
-Thread-Index: AQHdhoeyCX+6eym4eky8eg5hRaJmNbdV2BGw//+emgCAAe4mIP//wbcAgA/XINA=
-Date: Mon, 21 Dec 2026 04:44:34 +0000
-Message-ID: <18483f46ec7440ee9fffbea3c38928f3@realtek.com>
-References: <20261207201514.33435-1-shindeswapnil028@gmail.com>
- <42667082cd4f4d1586b99281dbc23e55@realtek.com>
- <20261210090036.9497-1-shindeswapnil028@gmail.com>
- <a5c90df86a504391b59afd4b803c964e@realtek.com>
- <179698597897.29609.2738398192824527015@gmail.com>
-In-Reply-To: <179698597897.29609.2738398192824527015@gmail.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF3B606A31A
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 05:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF3B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86656b46b0cso611616a34.3
+        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 21:11:37 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797829896; x=1798434696;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yNkLK1wGW8o2einEvUKS+ALsN200k7ukCaE30Pdm3PY=;
+        b=UuKkSgOK3otEFVXiJIWB1GxsggCoXYcBY49oCUGcYs1CEQfMYzf4AEAtJahFJ6cpx9
+         JRCBB3q8jWORnkBMPYRd2XmRxyVzof30SniLkvWgMSYrrykYILrzVQ6dsior6Fibwtgu
+         ningvitLcBtT7lXEX8kXItpeF4qHExNamS4i33mIzKTk5l/GUYD+faWft/K3ytMAYdr0
+         uLy2D8ywZudOBT5yxm8vp0+ANxVVa7HifvbYJ3n5dnEV0itOuYF/RckR7oOFFNpJNhhp
+         CiQC4aynB9kEOJ4pHALJqm3+mkYkwlx5Bwf6z7ZHvWnxl+Za4dvdNDmKrIXv/85a8TS8
+         IfzQ==
+X-Forwarded-Encrypted: i=1; AL+hErFvLfF64Z/pDzAfeetHNaVDt1X1j4UTfwTZY+vXgMpTnXjVfnXNZaxebPX3iSAlZYWFJHQ6ANhjjf3JHu8P5Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUtbGeV5UVvYw3m6LN6Ide2rmMba65+sQgMSAho9zMfTnMxt0r
+	NqJXsGwYQJcdaG1Ehu9sYst/Rwdb4wB3tXhv6EPgjIQp+1c5dKGFnSdrr2ravLW1ItuWNhIQiUC
+	IkCFkyWkCtYQAXVk0kv3ytsd/mpokubQIYJFc7ijNnFnIlcvWTwgAZ5j6kMw=
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,91 +58,99 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:2207:b0:57f:8573:1da2 with SMTP id
+ 5614622812f47-5856877ab50mr5001810b6e.1.1797829896492; Sun, 20 Dec 2026
+ 21:11:36 -0800 (PST)
+Date: Sun, 20 Dec 2026 21:11:36 -0800
+In-Reply-To: <6ab386e1.e8212013.2d060.0006.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b28b508.730ae3bf.1c51ce.0015.GAE@google.com>
+Subject: Re: [syzbot] [wireless?] BUG: workqueue lockup in reg_todo
+From: syzbot <syzbot+b733a65a200ab7aa2cbe@syzkaller.appspotmail.com>
+To: davem@davemloft.net, edumazet@google.com, horms@kernel.org, 
+	johannes@sipsolutions.net, kuba@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-SGksIFNoaW5kZToNCg0KRm91bmQgc29tZSB1bmV4cGVjdGVkIHBvaW50OiBBRkggTWFwIG5vdCB3
-b3JraW5nLA0Kpua4uSAgMTUwOiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAgMjE5OiBBRkggTWFwICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAgMjg4OiBBRkggTWFw
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4
-uSAgMzU3OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8g
-MC8gY2gtKDEpDQoJpua4uSAgNDI2OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAgNDk1OiBBRkggTWFwICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAgNTY0OiBBRkgg
-TWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJ
-pua4uSAgNjMzOiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8g
-MC8gMC8gY2gtKDEpDQoJpua4uSAgNzAyOiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAgNzcxOiBBRkggTWFwICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAgODQwOiBB
-RkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEp
-DQoJpua4uSAgOTA5OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0g
-MC8gMC8gMC8gY2gtKDEpDQoJpua4uSAgOTc4OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxMDQ3OiBBRkggTWFwICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxMTE2
-OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gt
-KDEpDQoJpua4uSAxMTg1OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxMjU0OiBBRkggTWFwICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxMzIzOiBBRkggTWFwICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAx
-MzkyOiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8g
-Y2gtKDEpDQoJpua4uSAxNDYxOiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxNTMwOiBBRkggTWFwICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxNTk5OiBBRkggTWFw
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4
-uSAxNjY4OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8g
-MC8gY2gtKDEpDQoJpua4uSAxNzM3OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxODA2OiBBRkggTWFwICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAxODc1OiBBRkgg
-TWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJ
-pua4uSAxOTQ0OiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8g
-MC8gMC8gY2gtKDEpDQoJpua4uSAyMDEzOiBBRkggTWFwICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAyMDgyOiBBRkggTWFwICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEpDQoJpua4uSAyMTUxOiBB
-RkggTWFwICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgID0gMC8gMC8gMC8gY2gtKDEp
-DQoNCldlIGFyZSBwbGFubmluZyB0byBmaXggdGhlIGlzc3VlLCBtYXliZSBpdCB3aWxsIGhlbHAg
-dG8gc29sdmUgdGhlIGlzc3VlIHlvdSBmYWNlZC4NClRoYW5rcy4NCg0KQmVzdCByZWdhcmRzLA0K
-RGVhbg0KDQotLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KRnJvbTogU3dhcG5pbCBTaGluZGUg
-PHNoaW5kZXN3YXBuaWwwMjhAZ21haWwuY29tPiANClNlbnQ6IEZyaWRheSwgRGVjZW1iZXIgMTEs
-IDIwMjYgNjo0NiBQTQ0KVG86IFBpbmctS2UgU2hpaCA8cGtzaGloQHJlYWx0ZWsuY29tPjsgRGVh
-bkt1IDxrdTkyMDYwMUByZWFsdGVrLmNvbT4NCkNjOiBsaW51eC13aXJlbGVzc0B2Z2VyLmtlcm5l
-bC5vcmc7IEthbGxlIFZhbG8gPGt2YWxvQGtlcm5lbC5vcmc+DQpTdWJqZWN0OiBSZTogW1BBVENI
-XSB3aWZpOiBydHc4ODogY29leDogaW1wcm92ZSBXaS1GaSB0aHJvdWdocHV0IGFuZCBBMkRQIGNv
-ZXhpc3RlbmNlIG9uIFJUTDg3MjNEDQoNCg0KRXh0ZXJuYWwgbWFpbCA6IFRoaXMgZW1haWwgb3Jp
-Z2luYXRlZCBmcm9tIG91dHNpZGUgdGhlIG9yZ2FuaXphdGlvbi4gRG8gbm90IHJlcGx5LCBjbGlj
-ayBsaW5rcywgb3Igb3BlbiBhdHRhY2htZW50cyB1bmxlc3MgeW91IHJlY29nbml6ZSB0aGUgc2Vu
-ZGVyIGFuZCBrbm93IHRoZSBjb250ZW50IGlzIHNhZmUuDQoNCg0KDQpIaSBEZWFuS3UsIFBpbmct
-S2UsDQoNClRoYW5rcyBmb3IgbG9va2luZyBpbnRvIHRoaXMuIEhlcmUgYXJlIHRoZSBhbnN3ZXJz
-IHRvIHlvdXIgcXVlc3Rpb25zIGFsb25nIHdpdGggc3RvY2sgcnR3ODggY2FwdHVyZXMgdXNpbmcg
-ZHVtcF9idGMtcnR3ODguc2g6DQoNCjEuIFBsYXRmb3JtOg0KICAgLSBIUCBMYXB0b3AgMTUgd2l0
-aCBSVEw4NzIzREUgKDEwZWM6ZDcyMyAvIDBiZGE6YjAwOSkNCiAgIC0gT1M6IE9tYXJjaHkgKEFy
-Y2gtYmFzZWQsIGtlcm5lbCA3LjMuNi0xNy1vbWFyY2h5LCB4ODZfNjQpDQoNCjIuIEEyRFAgZGV2
-aWNlcyB0ZXN0ZWQgKHRocmVlIGRpZmZlcmVudCBkZXZpY2VzLCBhbGwgb24gc3RvY2sgcnR3ODhf
-Y29yZSk6DQogICAtIE9uZVBsdXMgTm9yZCBCdWRzIDNyIChUV1MgZWFyYnVkcykNCiAgIC0gUmVh
-bG1lIEJ1ZHMgQWlyIDcgKFRXUyBlYXJidWRzKQ0KICAgLSBib0F0IFN0b25lIDY1MCAoQmx1ZXRv
-b3RoIHNwZWFrZXIpDQoNCjMuIEJhY2tncm91bmQgaW5xdWlyeSBjaGVjazoNCiAgIC0gQmx1ZXRv
-b3RoIHNldHRpbmdzIC8gc2NhbiBVSSB3YXMgY2xvc2VkIGR1cmluZyBhbGwgdGhyZWUgcnVucy4N
-CiAgIC0gS2VybmVsIGxvZ3MgKHdpdGggZGVidWdfbWFzayB8PSAweDQwKSBzaG93IDAgaW5xdWly
-eS9wYWdlIGV2ZW50cw0KICAgICBhY3Jvc3MgYWxsIHRocmVlIGNhcHR1cmVzLg0KDQo0LiBDYXB0
-dXJlIHRpbWVsaW5lIChhdHRhY2hlZCBpbiBydGw4NzIzZGVfc3RvY2tfYnRjX2xvZ3MudGFyLmd6
-KToNCiAgIC0gT25lUGx1cyBOb3JkIEJ1ZHMgM3IgKDY1cyB0b3RhbCk6DQogICAgICogMTU6MzQ6
-MzAgLSAxNTozNDo1MDogQ29ubmVjdGVkLCBhdWRpbyBwYXVzZWQgKGNvbm4taWRsZSkgLT4NCiAg
-ICAgICBzdGF5cyBpbiBURE1BIDYxIDMwIDAzIDExIDExIChjYXNlLTMpIC8gVGFibGUgMTAgaW5z
-dGVhZCBvZiBQVEEtb25seS4NCiAgICAgKiAxNTozNDo1MiAtIDE1OjM1OjM0OiBZb3VUdWJlIHN0
-cmVhbSArIElTTyBkb3dubG9hZCAofjIuMC0yLjUgTUIvcykgLT4NCiAgICAgICBzd2l0Y2hlcyB0
-byA1MSAwOCAwMyAxMCA1NS81NCAoY2FzZS0xNC8xMywgbm8gUFMtTnVsbCkuDQogICAtIFJlYWxt
-ZSBCdWRzIEFpciA3ICg0NnMgdG90YWwpOg0KICAgICAqIDE1OjUwOjIyIC0gMTU6NTA6NDI6IENv
-bm5lY3RlZCwgYXVkaW8gcGF1c2VkIChjb25uLWlkbGUpIC0+DQogICAgICAgc3RheXMgaW4gVERN
-QSA2MSAzMCAwMyAxMSAxMSAoY2FzZS0zKSAvIFRhYmxlIDEwLg0KICAgICAqIDE1OjUwOjQ0IC0g
-MTU6NTE6MDI6IFlvdVR1YmUgc3RyZWFtICsgSVNPIGRvd25sb2FkICh+Mi41IE1CL3MpIC0+DQog
-ICAgICAgc3dpdGNoZXMgdG8gNTEgMDggMDMgMTAgNTUvNTQgKGNhc2UtMTQvMTMsIG5vIFBTLU51
-bGwpLg0KICAgLSBib0F0IFN0b25lIDY1MCBzcGVha2VyICg0NnMgdG90YWwpOg0KICAgICAqIDE1
-OjU3OjUwIC0gMTU6NTg6MTE6IENvbm5lY3RlZCwgYXVkaW8gcGF1c2VkIChjb25uLWlkbGUpIC0+
-DQogICAgICAgc3RheXMgaW4gVERNQSA2MSAzMCAwMyAxMSAxMSAoY2FzZS0zKSAvIFRhYmxlIDEw
-Lg0KICAgICAqIDE1OjU4OjEzIC0gMTU6NTg6MzU6IFlvdVR1YmUgc3RyZWFtICsgSVNPIGRvd25s
-b2FkIC0+DQogICAgICAgc3dpdGNoZXMgdG8gNTEgMDggMDMgMTAgNTUvNTQgKGNhc2UtMTQvMTMs
-IG5vIFBTLU51bGwpLCB3aXRoIFJYIHJhdGUNCiAgICAgICBkcm9wcGluZyBicmllZmx5IHRvIEND
-S18xTSAoMTU6NTg6MjEpIGV2ZW4gYXQgLTM4IGRCbSBSU1NJLg0KDQpJbiB0aGVzZSBzaG9ydCB+
-NDUtNjVzIHJ1bnMgdGhlcmUgd2VyZSBubyBmaXJtd2FyZSBUWCByZXBvcnQgdGltZW91dHMgeWV0
-ICh0aG9zZSBhcHBlYXIgb3ZlciBsb25nZXIgc3VzdGFpbmVkIHBsYXliYWNrL2Rvd25sb2FkIHNl
-c3Npb25zKSwgd2hpbGUgYm90aCB0aGUgY29ubi1pZGxlIFRETUEgbG9jay1pbiBhbmQgdGhlIDB4
-NTEgKG5vIFBTLU51bGwpIEEyRFAgc2VsZWN0aW9uIHJlcHJvZHVjZSBjb25zaXN0ZW50bHkgYWNy
-b3NzIGFsbCB0aHJlZSBhdWRpbyBkZXZpY2VzLg0KDQpUaGFua3MsDQpTd2FwbmlsDQo=
+syzbot has found a reproducer for the following issue on:
+
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=111081ff980000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
+dashboard link: https://syzkaller.appspot.com/bug?extid=b733a65a200ab7aa2cbe
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11331f9b580000
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+b733a65a200ab7aa2cbe@syzkaller.appspotmail.com
+
+bridge0: received packet on bridge_slave_0 with own address as source address (addr:e6:e4:ec:fd:46:44, vlan:0)
+bridge0: received packet on bridge_slave_0 with own address as source address (addr:e6:e4:ec:fd:46:44, vlan:0)
+BUG: workqueue lockup - pool cpus=0 node=0 flags=0x0 nice=0 stuck for 30s!
+Showing busy workqueues and worker pools:
+workqueue events: flags=0x100
+  pwq 2: cpus=0 node=0 flags=0x0 nice=0 active=6 refcnt=7
+    in-flight: 4885:reg_todo for 30s
+    pending: 2*nsim_dev_hwstats_traffic_work, psi_avgs_work, vmstat_shepherd, drm_fb_helper_damage_work
+workqueue events_unbound: flags=0x2
+  pwq 8: cpus=0-1 flags=0x4 nice=0 active=4 refcnt=5
+    in-flight: 1807:toggle_allocation_gate for 6s ,13:nsim_dev_trap_report_work for 9s
+    pending: nsim_dev_trap_report_work, flush_memcg_stats_dwork
+workqueue events_power_efficient: flags=0x82
+  pwq 8: cpus=0-1 flags=0x4 nice=0 active=2 refcnt=3
+    in-flight: 50:gc_worker for 30s
+    pending: fb_flashcursor
+workqueue events_dfl_long: flags=0x2
+  pwq 8: cpus=0-1 flags=0x4 nice=0 active=2 refcnt=3
+    pending: 2*defense_work_handler
+workqueue mm_percpu_wq: flags=0x108
+  pwq 2: cpus=0 node=0 flags=0x0 nice=0 active=1 refcnt=2
+    pending: vmstat_update
+workqueue writeback: flags=0x4a
+  pwq 8: cpus=0-1 flags=0x4 nice=0 active=1 refcnt=2
+    in-flight: 911:wb_workfn for 91s
+workqueue mld: flags=0x40108
+  pwq 2: cpus=0 node=0 flags=0x0 nice=0 active=1 refcnt=3
+    pending: mld_dad_work
+    inactive: mld_dad_work
+workqueue bat_events: flags=0x6000a
+  pwq 8: cpus=0-1 flags=0x4 nice=0 active=1 refcnt=8
+    in-flight: 1764:batadv_tt_purge for 16s
+    inactive: batadv_mcast_mla_update, batadv_purge_orig, batadv_dat_purge, batadv_bla_periodic_work
+pool 2: cpus=0 node=0 flags=0x0 nice=0 hung=30s workers=6 idle: 1163 10 1194 4886 11
+pool 8: cpus=0-1 flags=0x4 nice=0 hung=2s workers=9 idle: 1179 42 14 61
+Showing backtraces of busy workers in stalled worker pools:
+pool 2:
+task:kworker/0:4     state:R  running task     stack:0     pid:4885  tgid:4885  ppid:2      task_flags:0x4208060 flags:0x00000010
+Workqueue: events reg_todo
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ preempt_schedule_common+0xd4/0x190 kernel/sched/core.c:7616
+ preempt_schedule+0x60/0x78 kernel/sched/core.c:7640
+ __local_bh_enable_ip+0x16c/0x234 kernel/softirq.c:480
+ local_bh_enable include/linux/bottom_half.h:33 [inline]
+ __alloc_skb+0x1c8/0x610 net/core/skbuff.c:700
+ alloc_skb include/linux/skbuff.h:1391 [inline]
+ alloc_uevent_skb+0x78/0x1ec lib/kobject_uevent.c:289
+ uevent_net_broadcast_untagged lib/kobject_uevent.c:326 [inline]
+ kobject_uevent_net_broadcast+0x2d4/0x53c lib/kobject_uevent.c:410
+ kobject_uevent_env+0x518/0x944 lib/kobject_uevent.c:611
+ call_crda net/wireless/reg.c:575 [inline]
+ reg_query_database+0x2b8/0x514 net/wireless/reg.c:1131
+ reg_process_hint_core net/wireless/reg.c:2747 [inline]
+ reg_process_hint+0x1b8/0x9d4 net/wireless/reg.c:3094
+ reg_process_pending_hints net/wireless/reg.c:3187 [inline]
+ reg_todo+0x1cc/0x848 net/wireless/reg.c:3278
+ process_one_work kernel/workqueue.c:3497 [inline]
+ process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
+ worker_thread+0x798/0xbd0 kernel/workqueue.c:3661
+ kthread+0x304/0x3d4 kernel/kthread.c:436
+ ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
+net_ratelimit: 156056 callbacks suppressed
+bridge0: received packet on veth0_to_bridge with own address as source address (addr:aa:aa:aa:aa:aa:0c, vlan:0)
