@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797886624;
-	b=JOwk6QY5PJv8bf7DvJ9TwrZsvSjo1UgBGG68Fmeu3tBpdMLifGvs1QAAraB6pqP/NeKn
-	 BYOkHUg/VWj6rU745u3jcc3c+ssdH2HQxzQK2qV6TZ5GYB0PapIdlYnHWnisueF4i+uRQ
-	 19JDGC1mFYPzUsxKkS9znTILhkYoXqkcRMB5BB6FFsoMYdmJ59Qkh3Q8RCLkwX1mdtKqy
-	 3c/gcdc7ZNUhZbV95xJRFgeEEt7THfPwCBZeaUHcuUm+W6Ibo1sbEjkHCq/dPUywPaSvm
-	 yHGhib8VFG8olvkB/gMkI9EOOe6AOj0qd7q7ruEVpD25swGQRIG0w8MKAyBOV20chzQ==
+	t=1797888449;
+	b=mwaWoHkw8P3OUDb8a8qs38E5YimkqePiYDxfyvcuGdNKpkj6vcGQjXsBZ0edX58lVhVx
+	 GIZLFm/EeCBZzHjw1gkENSlRITtz098ki77+HqMWmEcGmCmkLg0KPcDG1mQkbX5OzrrhV
+	 4FtrgURMtACXdhnFrb3t2eyAVnOGYen46FCyvbifAiqAxA4/xhqfHTSOz196WS/dsfOiQ
+	 4wT2lxjAbExjFMQ5msJLUIwgbW5vlxfujWclH0eSpz+hhZDU2/ulqemID6JhoZjCeh5HL
+	 KjaDVSQ+vW3LoCvA6Feg1rJWG2pfZmEulq/LzVaxD0ot6rMjBGPB6fSQzaf3aowl6aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797886624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797888449;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
-	b=bcWekr4JBVlw1CrWnJj5gj6xbzCtNgQh9nqFS6F/6f+5iktDFNsHQyaemG1qY2sJlgja
-	 ebLz6RztTVnINX7P5XPrcGXqlBbdb2/sTcYX6Apy5a/IoewqmStnpeiwqstCyZRoKlSvn
-	 jzQey9k1FCiIPLnHXq4O3bazzvRE45pKBPyYgrQgfgASbiLR8v/q669Z8kr2JSFdMFD94
-	 gxmkO4lMEeFxGfn0vpHfk5HSm4NWuITPCgvYTFZzL6I+J+YhAECo/EkyAE4rUs8eWhn+h
-	 t58F1CJRCUBhEvrattv2N0o5mNdO4PRd+HpkyuTWf1AteTVa2cQAzYJdn4eQAb6VzJA==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Scanned;
+	bh=EOYWhj0/EVpuQ/fTe4T85ZKRUCTvcfBA6ERijaO2kvg=;
+	b=U2Flckr8FV2iHy0HP42RtlBcuh5L6+K7fQFUD/0frHLG+PScyhJ7K/MXYMw1Ty2aBYMd
+	 TzGv0bYAuiKK2cSE8A4ut+9VP7ztMRK7GI1xpHPIAAHidcPoGnq3v3Nxl/3YExbFid1yt
+	 Du2aiZhY3m1VYhYBadAv8ZdKWVFvb5CahjiPmi0c+Zha+5juTzDdf3BosxFnZREO5zHih
+	 WQeFiewDMf3A6qqvRzFTU+IOwGF2BR+0PCtBUhDjYAvjc/0vq5j0he4Von+cBNlMghbBL
+	 r6dh784l1XsrbjNVBig+XeqYYAoj4N2BTyP9o7Jg9negWQ/eGyRU3+eH8v3GdMf4m2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9529A606A31A;
-	Mon, 21 Dec 2026 20:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9529A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=none header.from=rfdeck.de;
+	spf=pass smtp.mailfrom=rfdeck.de;
+	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=RKy1+i5j;
+	arc=none smtp.remote-ip=188.40.28.6
+Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D293606A33E
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 21:27:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D293606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mQ7b1Dfh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=P4WK1O+iXbh1PvhkrFVKqLkBlJ9ZkoeT69BWFCFsFTM=;
-	b=mQ7b1DfhumVjOpP2nLWaj/5LtGlPikYJnIQ6eDe500QE+lvqx0mPjjUh8yu/Hy
-	aO1n8wvFv0ZK1anG07TcwH/WftEi+8AxDmh5MsirBhWDgCqv51eeFZGBy6LvVifQ
-	bGbOI8K6DqBKm7RVzsrTGWfEJaRpXSy7T2sl199HUSUSM=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgA35BuZkilrRki_AA--.13056S2;
-	Tue, 22 Dec 2026 04:56:57 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wA3IVuVkilr2_kyAQ--.47490S2;
-	Tue, 22 Dec 2026 04:56:55 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Brian Norris <briannorris@chromium.org>
-Cc: Francesco Dolcini <francesco@dolcini.it>, linux-wireless@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: mwifiex: convert dfs_chan_sw_work to wiphy_delayed_work
-Date: Tue, 22 Dec 2026 04:56:54 +0800
-Message-ID: <179788661457.243262.17590930452956896664@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=RKy1+i5j
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
+	s=default2609; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
+	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=EOYWhj0/EVpuQ/fTe4T85ZKRUCTvcfBA6ERijaO2kvg=; b=RKy1+i5jfA8Yj4cpbB97Gj/vvg
+	IBTMTkMbi9XY6Elte25bSIlGRrS3OviWN72Puqk1VuBEgYrF26TOF0XBcSm/MfBJjvdySehgr1sss
+	9lGstCQfO1uxr8w3T15K11IITkU9apS+v/JqF6wvFvAokMxKzqCPH0RKC7z9cMeCUs5/zHaXVOj0Q
+	Q6w7WwFX3YT1FAkF8FmJtmHppEIMD8B/iWrIdbzwgAN1IX7i+w+PZmk9OuoJK0AQkerfyXEOTnbkw
+	0I1GKg7VDf0tB5ym7ju5cHx4oIgiSnWIy7ozsSvJ/BR+t9XyLS7kDxAGAevaaVIJUKqse9Jgzt6aC
+	0woS+d6g==;
+Received: from sslproxy01.your-server.de ([78.46.139.224])
+	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96.2)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xfkuG-000IvC-1f;
+	Mon, 21 Dec 2026 22:26:56 +0100
+Received: from localhost ([127.0.0.1])
+	by sslproxy01.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.96)
+	(envelope-from <martin@rfdeck.de>)
+	id 1xfkuF-000GJ1-1u;
+	Mon, 21 Dec 2026 22:26:55 +0100
+From: Martin <martin@rfdeck.de>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	noliox <noliox@proton.me>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Hans Ulli Kroll <linux@ulli-kroll.de>,
+	neo_jou <neo_jou@realtek.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	Martin Roessler <martin@rfdeck.de>
+Subject: [PATCH rtw-next] wifi: rtw88: usb: do not return stale data from a failed register read
+Date: Mon, 21 Dec 2026 22:25:00 +0100
+Message-ID: <20261221212500.297849-1-martin@rfdeck.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,179 +79,64 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgA35BuZkilrRki_AA--.13056S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3Xw4fAw1ktF1Duw1UZFy8uFg_yoWxCFy3p3
-	98Ary8Gw48Jr4UK3yDJ3W8ZFyagw15K3W2kr4Iyw1F9w1fAwn8Ww10ga4F9FW5JrWvgr1Y
-	yFWvqFZrJF1vvrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07U83ktUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcICGspRzUF1AAAsk
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: Clear (ClamAV 1.4.7/28218/Mon Dec 21 07:25:47 2026)
 
-mwifiex_del_virtual_intf() is called with wiphy_lock(wiphy) held (both
-from cfg80211 and mwifiex_uninit_sw()) and calls
-destroy_workqueue(priv->dfs_chan_sw_workqueue), which flushes any
-pending or running mwifiex_dfs_chan_sw_work_queue().  Meanwhile,
-mwifiex_dfs_chan_sw_work_queue() acquires wiphy_lock(priv->wdev.wiphy)
-around cfg80211_ch_switch_notify(), causing a deadlock on wiphy->mtx
-during interface teardown or driver removal.
+From: Martin Roessler <martin@rfdeck.de>
 
-Convert priv->dfs_chan_sw_work from a dedicated workqueue and
-delayed_work to wiphy_delayed_work, which runs with wiphy_lock() held
-and can be cancelled safely under wiphy_lock() via
-wiphy_delayed_work_cancel() before unregistering the netdevice.
+rtw_usb_read() reads into a slot of the usb_data ring, which
+rtw_usb_write() uses as well, and returns the slot whatever
+usb_control_msg() returned. If the transfer fails, the caller gets the
+value that was last in that slot, usually from an unrelated register
+access, and a read-modify-write such as rtw8822b_led_set() writes that
+value back to the register. A short read is not reported at all.
 
-Fixes: 076fc8775daf ("wifi: cfg80211: remove wdev mutex")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Clear the slot before the transfer, as rtw89 does with its vendor request
+buffer, and report a short read like a failed one.
+
+Seen on an RTL8812BU in USB 3 mode: after control transfers timed out
+with -110 while the LED trigger was active, REG_LED_CFG kept 0x21202222
+until the adapter was unplugged; with the LED trigger off it stayed
+normal through the same timeouts. This does not explain the REG_LED_CFG
+changes discussed in the linked thread, which happen without failed
+reads.
+
+Fixes: a82dfd33d123 ("wifi: rtw88: Add common USB chip support")
+Link: https://lore.kernel.org/linux-wireless/20261215192515.Horde.Bhikivmhl86LIbo7zkHaOYB@mail.your-server.de/
+Signed-off-by: Martin Roessler <martin@rfdeck.de>
 ---
-Hi maintainers,
+Tested on an RTL8812BU (2357:0138, USB 3) with kernel 7.0 and this
+change backported: 30 minutes of monitor mode unchanged, no new
+messages. During a USB hang (-110) every read of REG_LED_CFG and
+REG_PAD_CTRL1 returned 0 instead of a stale value, and afterwards
+REG_LED_CFG no longer held a foreign value (0x21202222 without the
+patch in the same setup).
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+Errors are still printed only four times per module load, so reads
+that fail later stay silent; I left that alone.
+---
+ drivers/net/wireless/realtek/rtw88/usb.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/net/wireless/marvell/mwifiex/11h.c    |  8 +++---
- .../net/wireless/marvell/mwifiex/cfg80211.c   | 27 +++++--------------
- drivers/net/wireless/marvell/mwifiex/main.h   |  6 ++---
- 3 files changed, 13 insertions(+), 28 deletions(-)
-
-diff --git a/drivers/net/wireless/marvell/mwifiex/11h.c b/drivers/net/wireless/marvell/mwifiex/11h.c
-index 032b93a41d99..1c55dbbda8fa 100644
---- a/drivers/net/wireless/marvell/mwifiex/11h.c
-+++ b/drivers/net/wireless/marvell/mwifiex/11h.c
-@@ -263,10 +263,12 @@ int mwifiex_11h_handle_radar_detected(struct mwifiex_private *priv,
-  * bss config structure, restart AP and indicate channel switch success
-  * to cfg80211.
-  */
--void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
-+void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
-+				    struct wiphy_work *work)
- {
- 	struct mwifiex_uap_bss_param *bss_cfg;
--	struct delayed_work *delayed_work = to_delayed_work(work);
-+	struct wiphy_delayed_work *delayed_work =
-+		container_of(work, struct wiphy_delayed_work, work);
- 	struct mwifiex_private *priv =
- 			container_of(delayed_work, struct mwifiex_private,
- 				     dfs_chan_sw_work);
-@@ -288,7 +290,5 @@ void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work)
+diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
+index caf0a303f54e..d08247c43cd0 100644
+--- a/drivers/net/wireless/realtek/rtw88/usb.c
++++ b/drivers/net/wireless/realtek/rtw88/usb.c
+@@ -87,11 +87,13 @@ static u32 rtw_usb_read(struct rtw_dev *rtwdev, u32 addr, u16 len)
+ 	spin_unlock_irqrestore(&rtwusb->usb_lock, flags);
  
- 	mwifiex_dbg(priv->adapter, MSG,
- 		    "indicating channel switch completion to kernel\n");
--	wiphy_lock(priv->wdev.wiphy);
- 	cfg80211_ch_switch_notify(priv->netdev, &priv->dfs_chandef, 0);
--	wiphy_unlock(priv->wdev.wiphy);
- }
-diff --git a/drivers/net/wireless/marvell/mwifiex/cfg80211.c b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-index a30fd0c936e1..c2b924dacc74 100644
---- a/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-+++ b/drivers/net/wireless/marvell/mwifiex/cfg80211.c
-@@ -3167,17 +3167,8 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
+ 	data = &rtwusb->usb_data[idx];
++	/* A failed or short read must not return what the slot held before */
++	*data = 0;
  
- 	INIT_DELAYED_WORK(&priv->dfs_cac_work, mwifiex_dfs_cac_work_queue);
- 
--	priv->dfs_chan_sw_workqueue = alloc_workqueue("MWIFIEX_DFS_CHSW-%s",
--						      WQ_HIGHPRI | WQ_UNBOUND |
--						      WQ_MEM_RECLAIM, 0, dev->name);
--	if (!priv->dfs_chan_sw_workqueue) {
--		mwifiex_dbg(adapter, ERROR, "cannot alloc DFS channel sw queue\n");
--		ret = -ENOMEM;
--		goto err_alloc_chsw;
--	}
--
--	INIT_DELAYED_WORK(&priv->dfs_chan_sw_work,
--			  mwifiex_dfs_chan_sw_work_queue);
-+	wiphy_delayed_work_init(&priv->dfs_chan_sw_work,
-+				mwifiex_dfs_chan_sw_work_queue);
- 
- 	mutex_init(&priv->async_mutex);
- 
-@@ -3200,9 +3191,6 @@ struct wireless_dev *mwifiex_add_virtual_intf(struct wiphy *wiphy,
- 	return &priv->wdev;
- 
- err_reg_netdev:
--	destroy_workqueue(priv->dfs_chan_sw_workqueue);
--	priv->dfs_chan_sw_workqueue = NULL;
--err_alloc_chsw:
- 	destroy_workqueue(priv->dfs_cac_workqueue);
- 	priv->dfs_cac_workqueue = NULL;
- err_alloc_cac:
-@@ -3245,6 +3233,8 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
- 	if (netif_carrier_ok(priv->netdev))
- 		netif_carrier_off(priv->netdev);
- 
-+	wiphy_delayed_work_cancel(wiphy, &priv->dfs_chan_sw_work);
-+
- 	if (wdev->netdev->reg_state == NETREG_REGISTERED)
- 		cfg80211_unregister_netdevice(wdev->netdev);
- 
-@@ -3252,11 +3242,6 @@ int mwifiex_del_virtual_intf(struct wiphy *wiphy, struct wireless_dev *wdev)
- 		destroy_workqueue(priv->dfs_cac_workqueue);
- 		priv->dfs_cac_workqueue = NULL;
- 	}
--
--	if (priv->dfs_chan_sw_workqueue) {
--		destroy_workqueue(priv->dfs_chan_sw_workqueue);
--		priv->dfs_chan_sw_workqueue = NULL;
--	}
- 	/* Clear the priv in adapter */
- 	priv->netdev = NULL;
- 
-@@ -4086,8 +4071,8 @@ mwifiex_cfg80211_channel_switch(struct wiphy *wiphy, struct net_device *dev,
- 	       sizeof(priv->beacon_after));
- 
- 	chsw_msec = max(channel_sw->count * priv->bss_cfg.beacon_period, 100);
--	queue_delayed_work(priv->dfs_chan_sw_workqueue, &priv->dfs_chan_sw_work,
--			   msecs_to_jiffies(chsw_msec));
-+	wiphy_delayed_work_queue(wiphy, &priv->dfs_chan_sw_work,
-+				 msecs_to_jiffies(chsw_msec));
- 	return 0;
- }
- 
-diff --git a/drivers/net/wireless/marvell/mwifiex/main.h b/drivers/net/wireless/marvell/mwifiex/main.h
-index 5dd01bacc7cb..5564abb093b9 100644
---- a/drivers/net/wireless/marvell/mwifiex/main.h
-+++ b/drivers/net/wireless/marvell/mwifiex/main.h
-@@ -673,8 +673,7 @@ struct mwifiex_private {
- 	struct cfg80211_chan_def dfs_chandef;
- 	struct workqueue_struct *dfs_cac_workqueue;
- 	struct delayed_work dfs_cac_work;
--	struct workqueue_struct *dfs_chan_sw_workqueue;
--	struct delayed_work dfs_chan_sw_work;
-+	struct wiphy_delayed_work dfs_chan_sw_work;
- 	struct cfg80211_beacon_data beacon_after;
- 	struct mwifiex_11h_intf_state state_11h;
- 	struct mwifiex_ds_mem_rw mem_rw;
-@@ -1647,7 +1646,8 @@ struct sk_buff *
- mwifiex_clone_skb_for_tx_status(struct mwifiex_private *priv,
- 				struct sk_buff *skb, u8 flag, u64 *cookie);
- void mwifiex_dfs_cac_work_queue(struct work_struct *work);
--void mwifiex_dfs_chan_sw_work_queue(struct work_struct *work);
-+void mwifiex_dfs_chan_sw_work_queue(struct wiphy *wiphy,
-+				    struct wiphy_work *work);
- void mwifiex_abort_cac(struct mwifiex_private *priv);
- int mwifiex_stop_radar_detection(struct mwifiex_private *priv,
- 				 struct cfg80211_chan_def *chandef);
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+ 	ret = usb_control_msg(udev, usb_rcvctrlpipe(udev, 0),
+ 			      RTW_USB_CMD_REQ, RTW_USB_CMD_READ, addr,
+ 			      RTW_USB_VENQT_CMD_IDX, data, len, 1000);
+-	if (ret < 0 && ret != -ENODEV &&
++	if (ret != len && ret != -ENODEV &&
+ 	    !test_bit(RTW_FLAG_SWITCHING_USB_MODE, rtwdev->flags) &&
+ 	    count++ < 4)
+ 		rtw_err(rtwdev, "read register 0x%x failed with %d\n",
 -- 
 2.43.0
 
