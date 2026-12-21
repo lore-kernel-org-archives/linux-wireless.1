@@ -1,62 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874328;
-	b=qxEb5pOR/3IcD13eqUb8STVS7/vSHCkThpWgP0ZxlmmKcMexUoMYTUB6hMMec0tX8IDp
-	 mtaBaEcuYJQjbrZ0+JqdWuuPMupBBU2RotjnsBv8W+DZwuKdh10iEvEqIAYoHpuBDQeom
-	 61iBg+DOMC9JSPwFKecrBm5G1oPQEqGREQ+c0is+swk/u9Yokr+IhVvRH+R040qvcnzI5
-	 x2PPWuyMZT1+bdaNAl0IbRKz/lBLaFKcDqfWGimiunCfRZuLfEKZff+jq6K0EV8NXk/Um
-	 xl50BRpbicMJeKE8dZqJdPLudYzt1RUkeJocdWMxvzUkuAgqqQ8ea5W6DflciremPWw==
+	t=1797874370;
+	b=ssR77XeNzNT7tdA3UjtpIb1Tyjeni3alYmvutjxtk44tu1NykE7do7xTmCrS/UxheDYK
+	 Kops+FQtSTCL+aTQWazqI8kRHFh0iPZScoa6Cz1dZiBNrVH5Hj/8PzavVh5JSyRaN1AFd
+	 lg+Udcfui2K5JAVY+PA04aMUpuS87IkG4yFFJhBjWu9ntVGFTIziKcPTJa9pzw0H9cUqe
+	 jYOOSqzE77TXsHnPX/y4Rg9p0+y4HFSOCj9PX7ESMqwr23OZL/VrYWP5u+T9wRxupiUJT
+	 xY0KQV9HexMYz963oE7ahw36oT0U09TtUnMobQbp9NGIuHevxY+6o0KGWEU4D6J1wxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
-	b=eyUSdygLNWOKB/Uvm2x0IUAbDlsuWB1IDVsAAc8KB8VySSf7+Rh80tdN4e2lrWr48eLy
-	 MSyrPvneQ4q9IGRGOqaJZyVv3n22tl5MEbIruLLycBMzU02Ao6kFlZIWLdZghtTA0/B8f
-	 RCv0nkFnZVmkg+dRd/W8rBeycl1a21n/T6sAQMe/gdzdmx8tsQXRHkFkKCAyo9shParpV
-	 3mrY64rUBSbwpKONIRmqE2OzMMorpGhUpECsermRDjMZJr4tkeq2C7S3DhXxX12Kl4bax
-	 Np+T4UY/HhD7OTiQR7tzH1yvhy03Y2m4kcMLdbEsJ+M4dyHmZzWn4+M5WUBiSzpOxPA==
+	bh=MBS4+Nf9/24P0DgdKFko6KKZBQrnHaRrsQlSQS2vJiU=;
+	b=edX8HKkT7auezVqSFDtK2N+CRSKRs3tWkffKCG6VGuUO0lJQMR/LtNcLBTOkPN7/VEA4
+	 BYEk5HbB+raQBr8VxDSuSy3tRFbxdKV/XbyCB3ZSU3zCT11+y1n3AoZlp9BGhwygnbD/6
+	 sofFyXJ+6HyTl95+nhST9gAhIL7C9vFJ1soxj0KONM/rMOoz3/S9fHBlsoeqRxryxzxWu
+	 rHP9aJRnxoJMQsvsMxMwIBNJg2vDkzH4Xdy4TcRlza6IVRHBpQ/cR3MEOYJkr6EwWoqcN
+	 jD65PWEr00ykk4bt3LGJTK2Cla4y4P9WcQowmG1MTsdBlVHLGs2ZsR6NzMEFSNfGYow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEw1F8Lr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9096107F36;
-	Mon, 21 Dec 2026 17:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF78610EF56;
+	Mon, 21 Dec 2026 17:32:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32D81F000DC;
-	Mon, 21 Dec 2026 17:32:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cEw1F8Lr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B6B41F000E4;
+	Mon, 21 Dec 2026 17:32:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874328;
-	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
+	s=k20260515; t=1797874370;
+	bh=MBS4+Nf9/24P0DgdKFko6KKZBQrnHaRrsQlSQS2vJiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JYuWDyJyWHL26HbM3BIMW+NfhpscY9FTD4nSh7zkyKpxMqqzgTwF/lKYW4cob7Khq
-	 1UUnyvZrlCvXqjPW/iM4UhSyaRFUZKFUen38zoG6NtjW6GMVanhdLDj+KrhYuV4qqb
-	 P4Y0+4YwvCtaLvwlVtg69EBPHgSIk6eP3FamWsby/jIfdUCyhB1qJ4OaVEgRcsPgn6
-	 /fNRXZgGBQkYrm1PsWTm5q/ThufhTny7p3xmlM1HQNgk1eZkOqoJik9ZRzHI1KqcT4
-	 7LShOt2NvJJg1YVNJ30sSGSpX5KMX9DdJuqB8O2St/QVq4MPnw0bn2W76LJ0elq/0X
-	 ecgmP5IkUezig==
+	b=cEw1F8LriY/7XVc/cxG04kILdDBLsL6L0jIRbLN12O5Tq0EWB+dUxC4/uh/QBtK2R
+	 OYq5QNvPdeFyaZjAC2P31dkmigqi8k+N7Usmoc4ZDPmCEEVh6zcCLA5SyLyBONfAet
+	 262/+YLBrgx9mPNiSEeMGHntCZIwi9KvP8UmC1kLCdAFGuLM5oMIYEPmzllN7I/z9a
+	 4vd/l+j+VCP6xHaJK0FQTgrGVZGySDffBFs4KqNkwKph+CMFs+UOS9V8VYM8Fdq11K
+	 1EXI9QSk2wSd8ADQ7QYcP0BOtSr7q+z/dZpJtxu771J/sAmA5ZHsSpEkcTyskDpyGk
+	 xeNsXMv8FDvKA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ching-Te Ku <ku920601@realtek.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
+Cc: Benjamin Drung <benjamin.drung@canonical.com>,
+	Matthias Brugger <mbrugger@suse.com>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	aspriel@gmail.com,
+	franky.lin@broadcom.com,
+	hante.meuleman@broadcom.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
 	pabeni@redhat.com,
 	linux-wireless@vger.kernel.org,
+	brcm80211-dev-list.pdl@broadcom.com,
+	SHA-cyfmac-dev-list@infineon.com,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: set dbcc_en for dual-band-active MLO modes
-Date: Mon, 21 Dec 2026 11:58:37 -0500
-Message-ID: <20261221171316.1184659-602-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: brcmfmac: Add per-board clm_blob firmware binaries
+Date: Mon, 21 Dec 2026 11:59:00 -0500
+Message-ID: <20261221171316.1184659-625-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,300 +82,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Ching-Te Ku <ku920601@realtek.com>
+From: Benjamin Drung <benjamin.drung@canonical.com>
 
-[ Upstream commit 6e8e123df1d83c2129adc40412925eba5b78fef7 ]
+[ Upstream commit 8a0f175488bdb899b13d4ebd2347223a40ff3276 ]
 
-The 1+1, 2+2 and legacy DBCC link modes are inherently active on both
-hardware bands, but the multi-link update path left dbcc_en untouched
-for these modes, so it retained a stale value from a previous update
-and the coexistence logic could act on the wrong DBCC state.
+On Ubuntu 26.10 these firmware file are missing inside the initrd when
+including the brcmfmac kernel module:
 
-Set dbcc_en directly in that branch, matching the single-band-active
-modes that already clear it explicitly.
+```
+/usr/lib/firmware/brcm/brcmfmac43430-sdio.raspberrypi,3-model-b.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43430b0-sdio.raspberrypi,model-zero-2-w.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43436-sdio.raspberrypi,model-zero-2-w.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,3-model-a-plus.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,3-model-b-plus.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-compute-module.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,4-model-b.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,5-compute-module.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,5-model-b.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43455-sdio.raspberrypi,500.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43456-sdio.raspberrypi,4-compute-module.clm_blob.zst
+/usr/lib/firmware/brcm/brcmfmac43456-sdio.raspberrypi,400.clm_blob.zst
+```
 
-Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com
+Commit 885f256f61f9 ("brcmfmac: Add clm_blob firmware files to modinfo")
+added clm_blob firmware binaries, but did not add them for per-board
+firmware binaries. So add a similar glob for the per-board firmware
+binaries.
+
+Signed-off-by: Benjamin Drung <benjamin.drung@canonical.com>
+Reviewed-by: Matthias Brugger <mbrugger@suse.com>
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Link: https://patch.msgid.link/20260923203739.2560527-2-benjamin.drung@canonical.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `6e8e123df1d8` to the checked-out **Linux v7.3.6** tree. On
-RTL8922D, switching from single-band to dual-band operation can leave
-the coexistence driver reporting DBCC disabled to firmware. In a host
-test of the local driver code, a `2+0 → 1+1 → 0+2` transition produced
-`0 → 0 → 0` before the patch and the expected `0 → 1 → 0` afterward. The
-patch applies cleanly and the patched driver object compiles.
+**Backport `8a0f175488bd` to the checked-out Linux v7.3.6 tree.** Its
+Broadcom SDIO Wi-Fi driver already requests board-specific Country Local
+Matrix (CLM) firmware, but its module metadata omits those filenames. In
+a local packaging test using the twelve names from the Ubuntu report,
+`dracut-install` copied **0 of 12 before the patch and 12 of 12 after
+it**. The patch applied cleanly, and the compiled module’s `.text`
+section was byte-identical.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** The subsystem is `wifi: rtw89: coex`, the verb is
-  `set`, and the intent is to mark dual-band concurrent operation
-  enabled whenever the driver selects a dual-band-active mode.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
-  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
-  <pkshih@realtek.com>`, and the `Link:` to the [original submission](ht
-  tps://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com).
-- **1.3 Record:** The author describes an omitted write that preserves a
-  previous DBCC value. The message gives no affected version, crash,
-  measured radio symptom, or reproduction procedure.
-- **1.4 Record:** This is an explicit correctness fix. The word `set`
-  describes the missing operation on an existing field.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: brcmfmac`. Action `Add`. The intent is
+to advertise board-specific SDIO CLM firmware to image builders. |
+| 1.2 Tags | `Signed-off-by: Benjamin Drung
+<benjamin.drung@canonical.com>` · `Reviewed-by: Matthias Brugger
+<mbrugger@suse.com>` · `Acked-by: Arend van Spriel
+<arend.vanspriel@broadcom.com>` · `Link:` to the original submission ·
+`Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. The commit has
+no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc` trailer.
+[Original submission](https://patch.msgid.link/20260923203739.2560527-2-
+benjamin.drung@canonical.com) |
+| 1.3 Body | Drung lists twelve compressed firmware files missing from
+an Ubuntu 26.10 initrd containing `brcmfmac`. He traces the omission to
+metadata that covers generic CLM names but misses board-qualified names.
+The reported symptom is missing files in the image. |
+| 1.4 Hidden fix | The word “Add” describes the declaration. The defect
+is a mismatch between the firmware names the driver requests and the
+names it advertises to userspace. |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One hunk in `_update_wl_mlo_info()` changes
-  `drivers/net/wireless/realtek/rtw89/coex.c` by **+2/−0**. One line is
-  blank. The other assigns `wl_rinfo->dbcc_en = 1`.
-- **2.2 Record:** During a normal role update, the shared 1+1, 2+2, and
-  legacy DBCC branch selects the arbitration band and 2.4 GHz PHY.
-  Previously it then exited with the old `dbcc_en`. The patch sets it
-  before `break`, covering all three arbitration-band outcomes. The
-  single-band branches already write zero. [Local mode
-  switch](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7336)
-- **2.3 Record:** This is a stale-state logic bug. When the old value is
-  zero, the caller also misses the transition because it compares the
-  value before and after the update. [Change
-  detection](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7691)
-- **2.4 Record:** The assignment agrees with
-  `rtw89_get_active_phy_bitmap()`, which identifies both PHYs as active
-  for exactly these four case labels when device DBCC is enabled. One
-  qualification is that the role-field comment mentions 2.4 GHz, while
-  the patch follows the hardware mode even when neither band is at 2.4
-  GHz. Firmware behavior in that case was not hardware-tested. [Active-
-  PHY helper](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.h:9172) · [Role-field
-  comment](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.h:2094)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file,
+`drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c`, **+1/−0**.
+The sole hunk is at file scope. It modifies no function. |
+| 2.2 Before and after | The SDIO metadata already advertises board-
+specific `.txt` and `.bin` files and selected generic `.clm_blob` files.
+The patch adds `brcm/brcmfmac*-sdio.*.clm_blob`. The dot following
+`sdio` distinguishes a board-qualified name from a generic name such as
+`brcmfmac43456-sdio.clm_blob`. |
+| 2.3 Mechanism | Firmware dependency metadata was incomplete.
+`MODULE_FIRMWARE` emits a `firmware=` entry in `.modinfo`, which gives
+the image builder the missing pattern. [Macro
+definition](/home/sasha/linux-cve/include/linux/module.h:300) |
+| 2.4 Quality | The pattern follows the existing SDIO naming convention
+and has a direct PCIe counterpart. The material trade-off is additional
+firmware in images that use the glob. The test found exactly the
+expected additions. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the switch to `ccd57356f311`, but its
-  original dual-band branch **did write** `dbcc_en`. Commit
-  `af7f59e8e876` (“Add Wi-Fi role info version 10”) removed both sides
-  of that assignment. Ancestry checks place the regression in
-  **v7.3-rc1**, first released in **v7.3**, and present at local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer. Comparing the original
-  implementation with the role-info v10 diff independently identifies
-  the regression.
-- **3.3 Record:** Local file history includes role-notification
-  restructuring and firmware-format updates. The candidate was submitted
-  as patch 10/15. Its one assignment stands alone.
-- **3.4 Record:** Ching-Te Ku authored both the original MLO logic and
-  the role-info v10 change, along with other coexistence fixes in the
-  same submission. `MAINTAINERS` lists the second signatory, Ping-Ke
-  Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:23044)
-- **3.5 Record:** The field, switch cases, change detector, and firmware
-  encoder all exist locally. A later upstream change, `57dc6b251419`,
-  sets a separate `rf_combination` field. It supplies no prerequisite
-  for this assignment.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `885f256f61f9` introduced generic CLM metadata in v5.14.
+`c2dac3d2d3f1` added the SDIO board-specific `.bin` glob in v5.15. The
+CLM mismatch became relevant in v6.1, when `e263d7229411` and
+`a1b5a9022436` enabled board-specific CLM lookup and routed SDIO CLM
+through it. The latter commit also added the corresponding PCIe glob. |
+| 3.2 Referenced commit | There is no `Fixes` trailer. I inspected the
+body’s reference, `885f256f61f9`, and verified it is an ancestor of
+local HEAD. Its `BRCMF_FW_CLM_DEF` emits a literal chip-base `.clm_blob`
+name. |
+| 3.3 File history | Recent SDIO changes address probe, teardown, and
+memory handling. The relevant intervening firmware change,
+`368f5098ed0b`, suppresses warnings for absent optional firmware. It
+leaves the metadata omission in place. |
+| 3.4 Author | Benjamin Drung authored both firmware metadata patches in
+this series. The scoped author history yielded those two changes.
+`MAINTAINERS` identifies Arend van Spriel, who acknowledged this patch,
+as the brcm80211 maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:5369) |
+| 3.5 Dependencies | Both runtime lookup commits are ancestors of HEAD.
+The candidate needs no prerequisite backport. Companion commit
+`37f9b5f2465d` advertises a separate **generic** BCM43456 file. |
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing list and bug report
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
-  search found v1, dated September 16, 2026. The retrieved 17-message
-  thread contains the cover letter, 15 patches, and one maintainer reply
-  confirming series application. It contains no patch-specific
-  objection, test result, or stable nomination. [Submission](https://pat
-  ch.msgid.link/20260916072238.62574-11-pkshih@realtek.com) · [Series
-  thread](https://lore.kernel.org/linux-
-  wireless/20260916072238.62574-1-pkshih@realtek.com/)
-- **4.2 Record:** Ping-Ke Shih sent the patch to `linux-
-  wireless@vger.kernel.org` and copied `ku920601@realtek.com`. The
-  thread establishes maintainer involvement. It carries no independent
-  `Reviewed-by` or `Tested-by`.
-- **4.3 Record:** Searches for the subject and stale-value description
-  found the submission. I found no separate bug report, affected-user
-  count, or measured Wi-Fi or Bluetooth symptom.
-- **4.4 Record:** The cover letter identifies RTL8922DE coexistence as
-  the series target. Neighboring patches concern firmware commands,
-  reports, and radio policy. The isolated build and test below used just
-  patch 10.
-- **4.5 Record:** Two targeted stable-list searches returned no matching
-  discussion. That result carries no weight in the technical verdict.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` matched the patch by patch ID. `-a` found
+v1, patch 1/2, dated September 23, 2026. The seven-message thread
+contains Brugger’s review and van Spriel’s acknowledgment. Neither
+requested changes or raised an objection. Drung explicitly requested
+stable backports in the cover letter. [Cover letter](https://patch.msgid
+.link/20260923203739.2560527-1-benjamin.drung@canonical.com) |
+| 4.2 Recipients | `b4 dig -w` identified van Spriel, Brugger, `linux-
+wireless`, both brcm80211 lists, and `linux-kernel` among the original
+recipients. [Review](https://patch.msgid.link/c2f3dd05-97a8-43c8-9825-
+46f62cb5d41e@suse.com) · [Maintainer acknowledgment](https://patch.msgid
+.link/20261004122841.1391116-1-arend.vanspriel@broadcom.com) |
+| 4.3 Bug report | The submitted patch links Ubuntu bug 2168109. Drung
+compared dracut images made in a Pi 5 Ubuntu environment using `linux-
+image-7.3.0-5-generic`. Removing the distribution’s explicit firmware
+list exposed the omissions. Launchpad recorded one affected user and
+zero duplicates. The report verifies image contents and gives no
+measurement of lost channels. [Ubuntu bug
+2168109](https://bugs.launchpad.net/bugs/2168109) |
+| 4.4 Series | Patch 2/2 changes the BCM43456 declaration to include its
+generic CLM file. Patch 1/2 passed the local packaging test
+independently. [Companion submission](https://patch.msgid.link/202609232
+03739.2560527-3-benjamin.drung@canonical.com) |
+| 4.5 Stable discussion | The cover letter contains an author
+nomination. Stable-list searches by subject terms and bug number found
+no separate discussion of this candidate or technical objection to it. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `_update_wl_mlo_info()` is the only modified function.
-- **5.2 Record:** Its only direct caller is `_update_wl_info()`, gated
-  by `BTC_FEAT_MLO_SUPPORT`. RTL8922D sets that bit.
-  [Caller](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7693) · [RTL8922D
-  feature mask](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775)
-- **5.3 Record:** The function queries each hardware band's channel
-  context and calls `_update_wl_link_mode()`. That helper updates the
-  link classification. On returning to the notification path, the driver
-  sends `CXDRVINFO_ROLE`. The RTL8922D v10 encoder copies `r->dbcc_en`
-  directly into the firmware command. [Role
-  notification](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:9221) · [Firmware
-  payload](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/fw.c:6626)
-- **5.4 Record:** A normal station association reaches the change
-  through mac80211’s `vif_cfg_changed`, the station-association helpers,
-  `rtw89_core_sta_link_assoc()`, and `BTC_ROLE_MSTS_STA_CONN_END`. That
-  notification refreshes role information. The local channel selector
-  returns 1+1 when both hardware-band bits are active and neither PHY is
-  forced. [Association callback](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/mac80211.c:709) · [Connection
-  notification](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/core.c:5957) · [Mode
-  selection](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/chan.c:478)
-- **5.5 Record:** Both single-band branches explicitly clear the field,
-  and the non-MLO sibling explicitly copies the device DBCC state. The
-  local pre-AGC policy also reads the role field. [Non-MLO
-  assignment](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7451) · [Pre-AGC
-  decision](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:6284)
+| Step | Record: |
+|---|---|
+| 5.1 Functions | No function is added or modified. The only change is
+the file-scope firmware declaration. |
+| 5.2 Callers | The declaration has no runtime caller. On the packaging
+side, the installed initramfs-tools hook invokes `dracut-install` to
+collect modules and firmware. |
+| 5.3 Callees | The declaration emits static metadata. In the existing
+loader, `brcm_alt_fw_path()` inserts the board type before the
+extension. `brcmf_fw_request_firmware()` tries that name first, then
+falls back to the generic path. [Firmware lookup](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c:621) |
+| 5.4 Reachability | SDIO enumeration calls `brcmf_ops_sdio_probe()` →
+`brcmf_sdiod_probe()` → `brcmf_sdio_probe()`. The last function prepares
+and submits a request containing the optional CLM item and the board
+type. During interface initialization, `brcmf_c_process_clm_blob()`
+downloads an available blob. If none is available, it returns success
+and reports that channel availability may be limited. [SDIO
+request](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:4425) · [CLM
+handling](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/common.c:177) |
+| 5.5 Similar patterns | The local PCIe driver already declares
+`brcmfmac*-pcie.*.clm_blob`. The adjacent SDIO `.bin` declaration uses
+the same board-name pattern as the candidate. [PCIe
+declaration](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c:82) |
 
 ### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The affected branch is present and exits without
-  writing the field. [Local branch exit](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/coex.c:7395)
-- **6.2 Record:** Worktree and index apply checks passed. Git located
-  the hunk with a 62-line offset. No edit or prerequisite patch was
-  needed.
-- **6.3 Record:** File-scoped history searches and direct inspection
-  found no equivalent correction. The pre-patch test independently
-  confirmed the stale zero.
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe --exact-match HEAD` returned
+**v7.3.6**, at `1a0388846138`. This checkout contains both the board-
+aware runtime lookup and the incomplete SDIO declarations. [Local
+declarations](/home/sasha/linux-
+cve/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c:629) |
+| 6.2 Backport difficulty | **Clean apply.** Local `sdio.c` and the
+upstream parent’s file have the same Git blob ID, `381801af3ac98`. `git
+apply --check` passed, and the patch applied to a scratch copy with zero
+fuzz. |
+| 6.3 Equivalent fixes | The local source and baseline `modinfo` output
+both lack the SDIO per-board CLM glob. The generic CLM entries and PCIe
+glob cover different filenames. |
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **Peripheral, hardware-specific.** The affected code
-  controls Wi-Fi/Bluetooth coexistence in the Realtek rtw89 driver. The
-  local tree exposes RTL8922DE support through `CONFIG_RTW89_8922DE`.
-  [Driver configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
-- **7.2 Record:** The most recent 20 driver commits show active
-  development, including RTL8922DE enablement, coexistence fixes, and
-  firmware handling.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **Peripheral, driver-specific.** The affected
+component is the SDIO transport in the Broadcom FullMAC WLAN driver. |
+| 7.2 Activity | The last 20 local brcmfmac commits include active work
+on SDIO, P2P, DMA, and firmware handling. Blame dates this particular
+metadata gap to the earlier board-aware CLM work. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The verified population is RTL8922D-based hardware
-  using the MLO-aware coexistence path, including RTL8922DE. The
-  checkout’s build configuration has rtw89 disabled, so I compiled the
-  patched object separately.
-- **8.2 Record:** The concrete trigger is a role refresh in dual-band
-  mode after the role flag was clear. Association supplies a normal
-  path. Direct `NL80211_CMD_CONNECT` requires `CAP_NET_ADMIN` in the
-  relevant namespace. Trigger frequency in the field is unknown.
-  [Connect operation](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20115) · [Permission
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **8.3 Record:** **Medium functional severity.** Affected updates can
-  send a false DBCC value to firmware and skip setting the DBCC-change
-  flags. The evidence establishes these driver failures. Packet loss,
-  audio dropouts, crashes, and security impact remain unverified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** One
-  assignment corrects a reproducible hardware-control error. The
-  remaining uncertainty is firmware interpretation with no 2.4 GHz link
-  or no assigned channel context. The local selector can default to 1+1
-  with no active contexts, so the test establishes mode consistency
-  there, not a measured radio outcome.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_BRCMFMAC_SDIO` that package
+`brcmfmac` in an initrd, have board-qualified firmware installed, and
+rely on module metadata to include it. The Ubuntu report supplies
+concrete Raspberry Pi examples. |
+| 8.2 Trigger | Building the image without a separate list of those
+files reproduces the omission. The packaging comparison ran as an
+unprivileged user in a writable staging directory. The device-side
+lookup occurs during probe. |
+| 8.3 Severity | **Medium.** The image loses board-specific regulatory
+data. Generic fallback can succeed. If no CLM data is available, the
+driver explicitly identifies possible channel restrictions. A boot
+failure or Wi-Fi outage on a particular board was unverified. |
+| 8.4 Risk versus benefit | **Clear benefit, low risk.** The test
+restored all twelve reported names. Images can grow by the firmware they
+now include. The patch changes one metadata entry, and the compiled
+`.text` comparison passed. |
 
-### Phase 9 — Stable criteria and decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a reachable local
-  regression, incorrect firmware-command contents, a clean application,
-  a successful object build, and a passing before/after logic test. The
-  limiting evidence is the absence of an on-device test or quantified
-  radio symptom, particularly for the no-2.4 GHz case.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:7)
+**9.1 Record:** The case for backporting rests on the reproduced
+omission, the exact source match, the existing runtime consumer, and the
+independent before/after packaging result. The costs and limits are
+additional initrd space, generic fallback on some systems, and the
+absence of a measured radio impact on physical hardware.
+
+**9.2 Record:** Assessment against the [local stable-kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9).
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The assignment matches the
-active-PHY helper. The patched code passed all 144 host cases. |
-| Fixes a real bug affecting users | PASS | An ordinary association can
-propagate the stale value into an RTL8922D firmware command. |
-| Important issue | PASS | Incorrect coexistence control state reaches
-firmware and suppresses transition handling. Severity is medium. |
-| Small and contained | PASS | One executable line in one existing
-switch branch. |
-| No new feature or API | PASS | The patch writes an existing field in
-an existing firmware interface. |
-| Applies to this tree | PASS | Both apply checks and the isolated
-`coex.o` build succeeded. |
+| 1. Obviously correct and tested | PASS | `modinfo` gained exactly one
+entry. All twelve board-qualified test files were staged after the
+change. |
+| 2. Fixes a real user bug | PASS | Ubuntu documented the image-content
+difference, and the local test reproduced it. |
+| 3. Important issue | PASS | Affected early-boot images omit regulatory
+firmware the driver already requests. This meets the rule for a real
+problem that bothers users at medium severity. |
+| 4. Small and contained | PASS | One added declaration in one SDIO
+file. |
+| 5. No new feature or API | PASS | The existing driver already
+implements the lookup. |
+| 6. Applies to this tree | PASS | Identical preimage, successful dry
+run, and successful scratch application. |
 
-- **9.3 Record:** No exception category is needed. This corrects driver
-  logic for supported hardware.
-- **9.4 Record:** The verified firmware-state error and the narrow,
-  tested correction justify backporting the candidate by itself to
-  v7.3.6.
+**9.3 Record:** No exception is needed. This qualifies as a firmware
+dependency metadata bug fix for existing hardware.
+
+**9.4 Record:** The candidate independently corrects the demonstrated
+packaging defect in v7.3.6 and can be taken as written.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked the repository root, Makefile version, `git describe`,
-commit object, body, and trailers. The exact upstream subject and diff
-matched `6e8e123df1d8` on `origin/master`. |
-| 2 | Compared the supplied before/after blobs, inspected `git show
---numstat` and the full local switch, and checked the active-PHY helper
-and field comments. Confirmed +2/−0 and the four affected case labels. |
-| 3 | Ran line-limited blame, inspected `ccd57356f311` and
-`af7f59e8e876`, and checked release ancestry with `git merge-base --is-
-ancestor`. Reviewed file-scoped, author-scoped, and follow-up history.
-These checks distinguish the original working implementation from the
-v7.3 regression. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
-web/raw fetches failed and initial `b4` lookups returned some HTTP 503s.
-Both the saved `b4` mailbox and an independent `lei` fetch recovered 17
-messages. Read the submission, cover letter, and reply. Targeted `lei`
-searches found only the submission in the general archive and no stable-
-list match. |
-| 5 | Semcode was unavailable. Traced callers, callees, feature masks,
-channel selection, role change flags, pre-AGC, and the firmware encoder
-with source searches and direct reads. |
-| 6 | Checked local ancestry, worktree and index applicability, file
-history, and assignment history. Built the patched `coex.o` against the
-checkout’s prepared headers in a temporary directory. The driver sources
-still matched `HEAD`. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, chip data,
-and the 20 most recent driver commits. |
-| 8 | Checked the connect permission in nl80211 and generic netlink. Ran
-the original and patched MLO functions with mocked channel queries
-against the local active-PHY helper: nine mode values, two prior flag
-values, two hardware-band arguments, and four channel arrangements. **32
-of 144 mismatched before the patch; zero mismatched afterward.** The
-explicit single→dual→single sequence also passed. An initial harness
-build needed the local link-mode enum and kernel-compatible compiler
-flags. The corrected harness ran successfully. |
-| 9 | Compared the results with the checked-out stable rules.
-**Unverified:** on-device firmware behavior, field incidence, and radio-
-level symptoms. None is assumed in the verdict. |
+- **Phase 1.** Located the upstream commit by path-limited subject
+  search and read its full message. Cross-checked the filenames,
+  trailers, and referenced commit against the original submission.
+- **Phase 2.** Inspected `git show --numstat`, the complete diff, and
+  the definitions of `BRCMF_FW_DEFAULT_PATH`, `BRCMF_FW_CLM_DEF`,
+  `MODULE_FIRMWARE`, and `MODULE_INFO`. Confirmed one file-scope
+  addition.
+- **Phase 3.** Used line-limited blame, path-limited file and author
+  histories, `git show`, and `git merge-base --is-ancestor`. Checked
+  release boundaries for the generic declaration, the SDIO `.bin` glob,
+  and board-aware CLM loading.
+- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
+  after `b4` rejected combined modes. Read all seven archived messages.
+  Direct web access to lore failed, so I used the `b4` archive and `lei`
+  searches. Retrieved the bug, comments, and affected-user count through
+  Launchpad’s API. The independent stable-list search was limited to its
+  indexed results.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and source reads
+  to trace SDIO probe, firmware-name construction, fallback, the CLM
+  callback, and blob download. Checked device-tree board naming, the
+  PCIe declaration, and the installed initramfs-tools hook.
+- **Phase 6.** Checked HEAD, Makefile version, both file blob IDs, path
+  history, and `git apply --check`. Applied the upstream diff only to
+  the scratch copy. The checkout’s `sdio.c` remained identical to HEAD.
+- **Phase 7.** Read brcmfmac Kconfig, its Makefile, `MAINTAINERS`, and
+  the last 20 commits scoped to the driver.
+- **Phase 8.** Built SDIO-enabled before/after module artifacts from the
+  local source. The initial final link lacked a generated linker script
+  and succeeded with a private build directory. The checkout also lacked
+  `Module.symvers`, so these artifacts were used only for metadata and
+  packaging tests. `modinfo -F firmware` went from 33 to 34 entries.
+  With compressed fixture files bearing the reported names, `dracut-
+  install` copied 0/12 before and 12/12 after. The generic CLM and board
+  `.bin` controls were copied both times. The PCIe control was excluded
+  both times. `cmp` confirmed identical 187,118-byte `.text` sections.
+- **Phase 9.** Checked the six criteria against the local rules.
+  **Unverified:** physical-board behavior, the exact channel
+  differences, and production initrd size growth. The decision rests on
+  the verified packaging correction.
 
 **YES**
 
- drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
-index b1834e7109e8b..5ef548339d2ad 100644
---- a/drivers/net/wireless/realtek/rtw89/coex.c
-+++ b/drivers/net/wireless/realtek/rtw89/coex.c
-@@ -7403,6 +7403,8 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
- 			wl_rinfo->pta_req_band = RTW89_MAC_0;
- 			wl_rinfo->dbcc_2g_phy = RTW89_PHY_0;
- 		}
-+
-+		wl_rinfo->dbcc_en = 1; /* two HW-band both active */
- 		break;
- 	}
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+index 381801af3ac98..3cff0f1fe25fa 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
+@@ -631,6 +631,7 @@ MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.txt");
  
+ /* per-board firmware binaries */
+ MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.bin");
++MODULE_FIRMWARE(BRCMF_FW_DEFAULT_PATH "brcmfmac*-sdio.*.clm_blob");
+ 
+ static const struct brcmf_firmware_mapping brcmf_sdio_fwnames[] = {
+ 	BRCMF_FW_ENTRY(BRCM_CC_43143_CHIP_ID, 0xFFFFFFFF, 43143),
 -- 
 2.53.0
 
