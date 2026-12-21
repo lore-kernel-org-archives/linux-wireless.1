@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874181;
-	b=Pi10zLQeiiELTYwR2WepnKYFWVNPmPzM3qXZN1hNLC/ocgUJTNQNf8oQerr6OUBMiKM1
-	 +mFJ3C+IDO3tCMVPm/Qdh0uz4BsDlXzrIFn9v6+lcF9ECj9y32y5YFCBiM4f5sDMPkKoO
-	 mymFdCBZmKt3OFLzNRcQRVvrKCOFQV2gMIY+oy01TfDQTcPZSpylL370RsR7ke+qKyGK1
-	 jPkiPRcpatvpZs0vfRvsSija8eEQn9ZW4Qtl+5sgXy8PW9G3vdGRFC2LW7e/QmA8vXy9r
-	 c60jrBptqmfdNS6idobzLUyuA/2gUGWNcDRPpBCAbJOVeMBAZRl8h2bZLgZRcSNqcnA==
+	t=1797874202;
+	b=VinSTQZ3FivP8S8qUgDOR86vGoS3YHxhnHQOC41dlgivCuB6lD88r6MlbC4+LD3mx4Aa
+	 tmmgiXzRrPZWAsEGe8GW1KG1pjQTZfmNj6bqtEYQLTliOY0LktvvlciD5tOU8lO29Dyjq
+	 s+7sEsRTYYem4Cx9r2+i0c7vEzy5Um6SdNhkCCE75ssHppqc3xo4fGYXOPtnEJWH8qxRN
+	 qfKgmH0Zvt6SKUo4/Ixvj+RKO006DPbNQqFqi9mUTaph30g0TeSkERc77yqF131ACEzFC
+	 rpZCsBit3yGOWMnL0k59bFE4pn/fqmJG06yVd9gXSz/tcUS29k1ArONKQhp/bb+MolQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874202;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=KqkH2lLCgt15UoDoJqGSwDgyE2O5QvbDWnJ4+xvyRQ8=;
-	b=P+Mkvtal1mLcTZPRruaHvYDRin5Zs2mLEiyGZL8IzU00D5ob/4Bv9qhnXnHYzIS6cExG
-	 6gQcxkM5gJNQr0azciPWs7NW9G3dGa2poq8XycmkGXzDJEepfiTf0SmmVZtL80r1dh0UX
-	 mjY77I/7JsPifiCGt1MUU1YZ3B9pHQa7BgkJTq0ZsKxUvctPNEwWsTF4fKElwUsmKyrRK
-	 RoC0IgBcCc4BozJdsTDYsBrEE4VUTBm3y/2icCwsSoiA+n6DsNH942kxwZ0/POi6GQu7X
-	 HtmG2aacg6BRJdbgR8ioJMCibSHjsx2Xxrh2Bh9D5jpbvggkdjKLTVfL2fNhzDChlVQ==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=jQ9rb2p4GToSGsvUDhHG1OVoqtvNOtDcFh7KpJ3GU4I=;
+	b=nOxfjiNliwdSDbBnfhc75zrsWxoYbQZGeJinzfjqY1q15WIXZ9bhjgZTNvHMyDy3euWY
+	 T7bou2eWB97KxsWStWtg7Uxd/dN/OwxdE0a4/2Fa0YGPP3Ab/dkHamBPrqOzHlA6XadBL
+	 H7D0zneh3HM/809kk7+0rwK6GKx7Jdu6s43P7rzzSTRFkdQdGK6AjKg6fOO+FsqK5fDFA
+	 sdSTUSicOdSlWQIY6vFvbr1tS4DetxKAYE+WhdxPRNjQCNsX4TG4pdAu3sPM1tCGyDIxU
+	 LitRG4/TsAOVUKojRVPFxt//o8BfpJyk2/s/hTrAbarADMlRMmZf66P70u9UTHAw33g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI7Klc5l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4WaSExc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882046078BDE;
-	Mon, 21 Dec 2026 17:29:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1350A60A381F;
+	Mon, 21 Dec 2026 17:30:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MI7Klc5l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802841F000D9;
-	Mon, 21 Dec 2026 17:29:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e4WaSExc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C97A1F000D9;
+	Mon, 21 Dec 2026 17:30:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874181;
-	bh=KqkH2lLCgt15UoDoJqGSwDgyE2O5QvbDWnJ4+xvyRQ8=;
+	s=k20260515; t=1797874201;
+	bh=jQ9rb2p4GToSGsvUDhHG1OVoqtvNOtDcFh7KpJ3GU4I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MI7Klc5llpCWG5n/S2jHljLthPlKbn5PkCap93noVt4r1JpG5xRp7lWp9/EngxIKa
-	 aRh3t8Q3qlyz199jpisMOYnOZcT4cd4rZNXHsm6RwAMdjp9NgwIcWpAdXb/ImxcHLi
-	 8MoM1n5aTOFNO+VHOhku+n7hgMCFpMKg7KZd1gaQq1muRX3RFEeJ58CC/8dVb+bGVh
-	 9lJUbsLjQD1JnnkGRBLyt8r4eg+3ZKF4H19hTpMktLo/du/S8kqTnk7bH6IMksJlj9
-	 NSS5LNzRS6sx5HRZzIUtuOwu4zhxTr3zQQmqS2YdkWrZz3ZQSdmzV1L06w+ApLgMQN
-	 orgAFhYgv9eyA==
+	b=e4WaSExcuJWMS2hScEKe+9RGX5XEm5u/7c5bF94F6q6TTXMpB8FIqUUe5EcpKAF3k
+	 yVz3ozVIpm8IiEzVrdI6z3cLZVPmRpPRbxFgfc6Zy6Xqu/O3K+YUwECEhACSrKJPNF
+	 a9w7zPoc4A7rzpG/oVBmgNAnzC4xzViFICKxbnOWDv6CQDvy+snrg3WlxrRoAkOBq3
+	 c2tlEdWhRsJRW9eOipuGi/3UPRiVcop+GBEN/k6XtiOcjxIwMKbSkGLLa3KbuxUPRL
+	 KhPOJplxxB7GCCSWLv9HdrTlA7XuMXOak/Ryv6u2us0zFizrnHT06POHXaI6QcgiCg
+	 1rzOvtG6i6sZA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?Fran=C3=A7ois=20Roux?= <franzelfranzel@gmail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Dale Whinham <daleyo@gmail.com>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+Cc: Rahul Kumar Rai <learn.rahul.rai@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
+	tony0620emma@gmail.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -57,9 +55,9 @@ Cc: =?UTF-8?q?Fran=C3=A7ois=20Roux?= <franzelfranzel@gmail.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: ath12k: skip hardware rfkill setup on Microsoft Surface devices
-Date: Mon, 21 Dec 2026 11:57:18 -0500
-Message-ID: <20261221171316.1184659-523-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw88: disable ASPM and deep PS on ASUS TUF Gaming A15 FA506IH
+Date: Mon, 21 Dec 2026 11:57:29 -0500
+Message-ID: <20261221171316.1184659-534-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,299 +70,362 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: François Roux <franzelfranzel@gmail.com>
+From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
 
-[ Upstream commit 5949d1910f13c20f6ebcd26eec9e0c02cb4951aa ]
+[ Upstream commit c5a8c4936dc5d80d1e7caa3867ed03de1ed3d766 ]
 
-On the Microsoft Surface Pro 11 and Surface Laptop 7 (X1E80100), the
-WCN7850 hardware rfkill input reads as "radio off" and the OS has no
-way to control it. ath12k enables hardware rfkill handling, so Wi-Fi
-stays hard-blocked:
+The RTL8822CE on the ASUS TUF Gaming A15 FA506IH fails to return from
+PCIe low-power states across system suspend. The device is inaccessible
+on the way back to D0, so the MAC power-on sequence and the firmware
+handshake that follow it fail, and the driver gives up. Wi-Fi stays
+unavailable until the machine is powered off completely:
 
-  iwd: Error bringing interface 4 up: Operation not possible due to RF-kill
+  rtw88_8822ce 0000:03:00.0: Unable to change power state from D3cold to D0, device inaccessible
+  rtw88_8822ce 0000:03:00.0: failed to poll offset=0x5 mask=0x2 value=0x0
+  rtw88_8822ce 0000:03:00.0: mac power on failed
+  rtw88_8822ce 0000:03:00.0: probe with driver rtw88_8822ce failed with error -114
 
-ACPI platforms can opt out through ath12k_acpi_get_disable_rfkill(),
-but DT platforms cannot. A DT property was proposed for this and
-rejected, because it describes what the OS should do rather than the
-hardware. The suggested alternative was to handle these machines in
-the driver until a connector binding can describe a broken rfkill line.
+Reads of the ASPM link-configuration register over DBI also time out
+around the same transitions.
 
-Add a table of board compatibles and hardware revisions on which
-hardware rfkill is known to be unusable, and skip the rfkill setup
-there. Other affected machines then only need a new table entry.
+This is not a one-off. It has been recurring on this machine for a long
+time. The kernel logs still on disk begin at 2026-07-20 and already
+contain six failed D-state transitions and three probe failures of this
+kind, and the problem was present well before that window.
 
-Tested on a Surface Pro 11 (microsoft,denali) with next-20260929,
-booted with the unmodified mainline DTB: the interface is no longer
-blocked and connects. The Surface Laptop 7 entries (microsoft,romulus13
-and microsoft,romulus15) are based on reports from Jérôme de Bretagne
-and Dale Whinham. I have not tested them.
+This is the same platform ASPM inter-operability problem already handled
+for other machines through rtw_pci_quirks[], including the closely
+related ASUS TUF Gaming A15 FA506II. The FA506IH reports a different DMI
+board name, so that entry does not match. Disabling PCI ASPM and deep
+power save stops the failure on this model as well.
 
-Link: https://lore.kernel.org/all/2ixwny6hzumlqmok5cjwutvtk7nzmx4t3dhxc44ao4l2u755pj@n6m7jyxf2o62/
-Suggested-by: Manivannan Sadhasivam <mani@kernel.org>
-Assisted-by: LLM
-Signed-off-by: François Roux <franzelfranzel@gmail.com>
-Tested-by: Dale Whinham <daleyo@gmail.com>
-Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261006062728.45007-1-franzelfranzel@gmail.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+  DMI_SYS_VENDOR = ASUSTeK COMPUTER INC.
+  DMI_BOARD_NAME = FA506IH
+
+Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260823-fa506ih-rtw88-quirk-v1-1-ef0984d59e72@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for v7.3.6. This is a hardware quirk: without it,
-Wi-Fi never comes up on the Surface Pro 11 and Surface Laptop 7, and
-both boards' device trees already ship in this tree. The patch applies
-cleanly and only changes behaviour on those three boards.
+The RTL8822CE quirk table in this tree already disables PCI ASPM and
+deep power save for the sibling ASUS TUF Gaming A15 FA506II. The FA506IH
+uses a different board name, so that entry never matches, and Wi-Fi on
+this model stays dead across suspend until a full power-off. The patch
+adds only that missing DMI match.
 
-## Phase 1: Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Subject.** Record: `wifi: ath12k:`, verb "skip". It makes the
-  driver ignore the hardware rfkill input on Microsoft Surface X1E
-  machines.
-- **1.2 Tags.** Record:
-  - Link: the 2025-12 DT-property thread.
-  - Suggested-by: Manivannan Sadhasivam.
-  - Assisted-by: LLM.
-  - Tested-by: Dale Whinham (Surface Pro 11 X1E/OLED).
-  - Reviewed-by: Baochen Qiang (Qualcomm ath12k).
-  - Signed-off-by: Jeff Johnson, the ath maintainer, who applied it.
-  - No syzbot report and no Fixes: tag.
-- **1.3 Body.** Record: on the Surface Pro 11 and Surface Laptop 7 the
-  WCN7850 rfkill input always reads "radio off" and the OS can't change
-  it. Wi-Fi is therefore permanently hard-blocked: `iwd: ... Operation
-  not possible due to RF-kill`. ACPI platforms can already opt out; DT
-  platforms had no way to.
-- **1.4 Hidden fix?** Record: it's an openly described hardware
-  workaround (a quirk), not a disguised fix.
+**Step 1.1:** Record: [wifi: rtw88] [disable] [PCI ASPM and deep PS on
+ASUS TUF Gaming A15 FA506IH via an existing DMI quirk]. The verb is
+“disable”; the intent is a board-specific workaround, not a new feature.
 
-## Phase 2: Diff
+**Step 1.2:** Record: Tags present in the commit message:
+- Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com> (author)
+- Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+- Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+- Link: https://patch.msgid.link/20260823-fa506ih-
+  rtw88-quirk-v1-1-ef0984d59e72@gmail.com
 
-- **2.1 Scope.** Record: one file,
-  `drivers/net/wireless/ath/ath12k/core.c`, +32/-0. It adds a static
-  table and `ath12k_core_rfkill_is_broken()`, plus a 2-line early return
-  in `ath12k_core_rfkill_config()`.
-- **2.2 Before and after.** Record:
-  - Before: on WCN7850 the driver configures the rfkill GPIO in firmware
-    with `WMI_PDEV_PARAM_HW_RFKILL_CONFIG`. Firmware then reports "radio
-    off", and `ath12k_rfkill_work()` calls
-    `wiphy_rfkill_set_hw_state(..., true)`.
-  - After: on boards matching `microsoft,denali`, `microsoft,romulus13`
-    or `microsoft,romulus15` with hw_rev WCN7850_HW20, the function
-    returns 0 before configuring rfkill. That is the same path the
-    existing `ath12k_acpi_get_disable_rfkill()` opt-out already takes.
-- **2.3 Category.** Record: (h) a hardware workaround in the form of a
-  board-compatible quirk table.
-- **2.4 Quality.** Record: obviously correct and minimal. On non-DT
-  systems `of_machine_is_compatible()` returns false, so nothing changes
-  there. The worst case on a matching board is that a real hardware
-  rfkill line would be ignored, which is no worse than the ACPI opt-out.
+No Fixes:, Reported-by:, Tested-by:, Reviewed-by:, or Cc: stable. The
+msgid suffix `v1-1` is a single-patch v1. Ping-Ke Shih is the rtw88
+maintainer in `MAINTAINERS`. Absence of a stable tag is expected for
+this review.
+
+**Step 1.3:** Record: On the FA506IH, the RTL8822CE does not come back
+from PCIe low-power states across system suspend. The PCI core reports
+the device inaccessible on the D3cold to D0 transition; the MAC power-on
+poll and firmware handshake then fail; probe returns -114. Wi-Fi stays
+down until a cold power-off. The author says on-disk logs from
+2026-07-20 already contain six failed D-state transitions and three
+probe failures, and that the same failure existed before that window.
+DMI is `ASUSTeK COMPUTER INC.` / `FA506IH`, which does not match the
+existing FA506II entry. Those log counts were not independently
+reproduced here.
+
+**Step 1.4:** Record: This is not a hidden bug fix. It is an explicit
+hardware quirk, the same class as the FA506II and HP entries already in
+this file.
+
+## Phase 2: Diff analysis
+
+**Step 2.1:** Record: `drivers/net/wireless/realtek/rtw88/pci.c`,
++10/−0. One new `dmi_system_id` in `rtw_pci_quirks[]`. No other
+functions change. Single-file, surgical.
+
+**Step 2.2:** Record: Before, `dmi_check_system()` in `rtw_pci_probe()`
+can set `rtw_pci_disable_aspm` and `rtw_disable_lps_deep_mode` only for
+the HP P3S95EA#ACB and the FA506II. After, a FA506IH match runs the same
+callback with the same two bits. Every other board is unchanged. The
+affected path is probe-time quirk selection; the flags then stay set for
+later ASPM and LPS decisions.
+
+**Step 2.3:** Record: Hardware workaround. `rtw_pci_disable_caps()`
+already turns those bits into the existing module flags.
+`rtw_pci_aspm_set()` and `rtw_pci_clkreq_set()` return immediately when
+ASPM is disabled. `rtw_update_lps_deep_mode()` returns
+`LPS_DEEP_MODE_NONE` when deep LPS is disabled, so 8822C (which supports
+both PG and LCLK deep modes) never enters them.
+
+**Step 2.4:** Record: The new entry is a copy of the in-tree FA506II
+entry with the board string changed to `FA506IH`. `DMI_MATCH` is a
+substring test (`strstr` in `dmi_matches()`). `FA506II` is not a
+substring of `FA506IH`, and the reverse is also false, so the existing
+entry cannot cover this machine and the new entry does not steal the
+FA506II. The callback returns 1, which stops further scanning; these two
+ASUS entries do not overlap. Regression scope is that one board, and the
+effect is the already-shipped workaround: ASPM and deep PS stay off, at
+the cost of a bit more power on that laptop. No new API, lock, or data
+structure.
 
 ## Phase 3: Git history
 
-- **3.1 Blame.** Record: `ath12k_core_rfkill_config()` and WCN7850
-  hardware rfkill support came from 004ccbc0dd49c (v6.7 cycle). The ACPI
-  opt-out came from c6a7c0b09d5f4 (v6.15 cycle). The bug has existed
-  since the Surface DTs landed: Surface Laptop 7 via 09d77be56093b
-  (v6.12 cycle) and Surface Pro 11 via 0d72ccaa1e840 (2026 cycle).
-- **3.2 Fixes: target.** Record: there isn't one. The trigger is the
-  board wiring combined with the 6.7 rfkill support.
-- **3.3 Related changes.** Record: standalone. The surrounding RXDMA
-  ring commits (643f0bf936176, 15f7603b69a83) don't touch this code.
-- **3.4 Author.** Record: this is the author's only commit in mainline.
-  The fix was suggested by Mani and reviewed and applied by Qualcomm
-  ath12k maintainers.
-- **3.5 Dependencies.** Record: needs only `of_machine_is_compatible()`,
-  `ATH12K_HW_WCN7850_HW20` and `ab->hw_rev`. All are present here, and
-  `linux/of.h` is already included.
+**Step 3.1:** Record: `git blame` on `rtw_pci_quirks[]` shows the table
+and the HP entry from `b2bf9d61e14af` (Ping-Ke Shih, 2026-03-16) and the
+FA506II entry from `b0034a2e41560` (Mihail Dimoski, 2026-07-18). Both
+are ancestors of HEAD. The FA506IH lines are not in the file. The
+underlying ASPM and deep-LPS machinery is much older (`rtw_pci_probe()`
+dates to 2019–2021).
+
+**Step 3.2:** Record: No Fixes: tag. Not applicable. The bug is platform
+interop with code that is already here, not a regression introduced by
+one later commit.
+
+**Step 3.3:** Record: Newest commit on this file is the FA506II quirk.
+The patch’s pre-image index `5b00c1e1eec6c` matches
+`HEAD:drivers/net/wireless/realtek/rtw88/pci.c`
+(`5b00c1e1eec6c1c451b1ac658d2493d68068b259`). `git log --grep=FA506IH --
+drivers/net/wireless/realtek/rtw88/` is empty. Standalone, not part of a
+multi-patch series.
+
+**Step 3.4:** Record: Rahul Kumar Rai has no other rtw88 commits in this
+tree. Ping-Ke Shih is the listed rtw88 maintainer and committed both
+existing quirk patches.
+
+**Step 3.5:** Record: The patch uses `rtw_pci_disable_caps`,
+`QUIRK_DIS_CAP_PCI_ASPM`, `QUIRK_DIS_CAP_LPS_DEEP`, and
+`dmi_check_system()`, all present. No prerequisite commit is missing. It
+applies on its own.
 
 ## Phase 4: Mailing list
 
-- **4.1 Submission.** Record: `b4 dig` found v2 at
-  20261006062728.45007-1-franzelfranzel@gmail.com, and v2 is the applied
-  version. v1 was a single-board check; Jeff asked for a table.
-- **4.2 Reviewers.** Record: Jeff Johnson, Mani, Krzysztof, Konrad,
-  Bjorn, ath12k, linux-wireless and linux-arm-msm were all on Cc.
-  Baochen Qiang gave a Reviewed-by and Dale Whinham a Tested-by.
-- **4.3 Bug report.** Record: the linked thread is the rejected
-  `disable-rfkill` DT property from the Surface Pro 11 v5 series (Dec
-  2025).
-  - Bryan O'Donoghue and Krzysztof said it should be handled in the
-    driver.
-  - Mani proposed this exact driver hack until the M.2 connector binding
-    exists.
-  - Jérôme cited linux-surface issue #1590 for the Laptop 7 and wrote
-    that Wi-Fi had not worked "for 10 months" for SP11/SL7 users.
-- **4.4 Later objection.** Record: on 2026-10-12, after the patch was
-  applied, Konrad and Krzysztof said they don't like a board-compatible
-  table and suggested a DT property such as `qcom,wl-disable-pin-
-  grounded` instead. Jeff shared the concern. There was no NAK and no
-  revert: the table is still in linux-next (630059a5a6323, 2026-11-09).
-- **4.5 Stable discussion.** Record: a lore search of the stable list
-  found nothing.
+**Step 4.1:** Record: The patch link and the lore message-id
+`20260823-fa506ih-rtw88-quirk-v1-1-ef0984d59e72@gmail.com` could not be
+read. lore and patch.msgid.link returned a bot wall (HTTP 403), yhbt.net
+returned 503, and git.kernel.org timed out. `b4 dig` needs a commit
+object, and this commit is not in this checkout. Review thread, revision
+history, and any stable nomination beyond the supplied Acked-by are
+unverified.
 
-## Phase 5: Semantic analysis
+**Step 4.2:** Record: Recipients from `b4 dig -w` are unverified. The
+commit message’s Acked-by and Signed-off-by are from Ping-Ke Shih,
+confirmed in `MAINTAINERS` as the rtw88 maintainer (`linux-
+wireless@vger.kernel.org`).
 
-- **5.1 Functions.** Record: `ath12k_core_rfkill_config()` and the new
-  `ath12k_core_rfkill_is_broken()`.
-- **5.2 Callers.** Record: `ath12k_core_device_setup()`, which runs once
-  at every device bring-up and firmware recovery.
-- **5.3 Callees.** Record: `ath12k_mac_rfkill_config()` returns
-  -EOPNOTSUPP when `rfkill_pin == 0`. In `wifi7/hw.c` only WCN7850 HW20
-  has `rfkill_pin = 48`, so the table's hw_rev match is the only chip
-  this path can affect anyway.
-- **5.4 Reachability.** Record: it runs on every boot of these laptops,
-  with no user action needed.
-- **5.5 Similar code.** Record: the same pattern as the existing ACPI
-  `disable_rfkill` opt-out.
+**Step 4.3:** Record: No separate bugzilla or syzbot link. The failure
+strings in the message match this tree: PCI core `"Unable to change
+power state from %s to D0, device inaccessible"` (`drivers/pci/pci.c`),
+`"failed to poll offset=..."` and `"mac power on failed"`
+(`drivers/net/wireless/realtek/rtw88/mac.c`). Probe error -114 is
+`-EALREADY` (`include/uapi/asm-generic/errno.h`).
+`rtw_mac_power_switch()` returns `-EALREADY` when the requested power
+state already matches the one it reads, and `rtw_mac_power_on()`
+propagates that if the off/on retry still returns it.
+
+**Step 4.4:** Record: Message-id `v1-1` indicates a one-patch series. No
+related patches could be fetched.
+
+**Step 4.5:** Record: Stable-list search was not possible for the same
+network block. No evidence in this tree of a reason to keep the quirk
+out.
+
+## Phase 5: Code paths
+
+**Step 5.1:** Record: No function is modified. The only addition is a
+`rtw_pci_quirks[]` element whose callback is the existing
+`rtw_pci_disable_caps()`.
+
+**Step 5.2:** Record: `dmi_check_system(rtw_pci_quirks)` runs at the
+start of `rtw_pci_probe()`, before `pci_enable_device()` and before MAC
+power-on. `rtw_pci_link_ps()` (the ASPM toggle) is the PCI `link_ps` op,
+used from `rtw_enter_ips()` / LPS entry and exit in `ps.c`, and from
+NAPI poll when `rx_no_aspm` is set. `rtw_update_lps_deep_mode()` runs
+from `rtw_core_start()`, which is `ieee80211` start and the idle-power-
+save wakeup path. `rtw_ops_suspend()` / `rtw_ops_resume()` go through
+WoWLAN. 8822C advertises both deep-LPS modes.
+
+**Step 5.3:** Record: On match, the callback only sets two existing
+booleans. Those booleans gate DBI ASPM/CLKREQ programming and the deep-
+LPS mode chosen after firmware load.
+
+**Step 5.4:** Record: Reachable on this laptop whenever the rtw88 PCI
+driver probes, and on every later suspend, idle, or LPS transition. An
+unprivileged user does not need to do anything special; ordinary suspend
+is enough. Other machines never enter the new match.
+
+**Step 5.5:** Record: The same two-bit quirk already exists for the HP
+P3S95EA#ACB (hard lockup and LPS/H2C failures) and the FA506II (ASPM DBI
+read `-EIO`, link drop, Wi-Fi dead until a cold power cycle). This
+commit extends that table by one board name.
 
 ## Phase 6: This tree
 
-- **6.1 Buggy code present?** Record: yes. The tree is v7.3.6, and
-  `ath12k_core_rfkill_config()` here is identical to the pre-patch
-  mainline version. Both Surface DTs are present: `x1-microsoft-
-  denali.dtsi`, `x1e80100-microsoft-denali-oled.dts`,
-  `x1p64100-microsoft-denali.dts` and `x1e80100-microsoft-
-  romulus13/15.dts`. All of them carry the compatibles in the table.
-- **6.2 Apply.** Record: `git apply --check` of 5949d1910f13c succeeds
-  cleanly (exit 0).
-- **6.3 Related fixes already here?** Record: none. There is no DT
-  property or other workaround in this tree.
+**Step 6.1:** Record: Local tree is `v7.3.6` (`Makefile` `VERSION=7`,
+`PATCHLEVEL=3`, `SUBLEVEL=6`, tag commit `1a0388846138e`, 2026-11-23).
+`drivers/net/wireless/realtek/rtw88/pci.c` has the quirk table, both
+flags, and the FA506II entry. `FA506IH` is absent. `CONFIG_RTW88_8822CE`
+exists. The bug’s code is in this tree; only the board match is missing.
+
+**Step 6.2:** Record: Clean apply. The file blob is the patch’s base,
+and the insertion point is the FA506II entry immediately above the table
+terminator.
+
+**Step 6.3:** Record: No earlier FA506IH fix. The FA506II entry does not
+match this board name.
 
 ## Phase 7: Subsystem
 
-- **7.1** Record: a wireless driver (ath12k, WCN7850), rated IMPORTANT.
-  It is the standard Wi-Fi chip on Snapdragon X laptops.
-- **7.2** Record: the driver is very actively developed.
+**Step 7.1:** Record: Wi-Fi driver
+(`drivers/net/wireless/realtek/rtw88/`). Criticality is peripheral in
+the sense that only FA506IH owners with an RTL8822CE hit it, and
+important for those machines because the adapter is the built-in Wi-Fi
+and the failure takes it out until a cold boot.
+
+**Step 7.2:** Record: The PCI file is still receiving functional fixes
+in 2026 (quirks, NAPI leak fix, RX descriptor checks, AER). The quirk
+mechanism is the current, maintained way to handle this platform bug.
 
 ## Phase 8: Impact and risk
 
-- **8.1 Who is affected.** Record: owners of the Surface Pro 11 and
-  Surface Laptop 7 (13" and 15") running mainline DTs.
-- **8.2 Trigger.** Record: every boot; the bug is deterministic.
-- **8.3 Severity.** Record: Wi-Fi is completely unusable, and these
-  machines have no Ethernet. HIGH for those users.
-- **8.4 Ratio.** Record: high benefit for an affected population and
-  very low risk. The change is 32 additive lines, inert on every other
-  board, and reuses an existing opt-out path.
+**Step 8.1:** Record: One laptop model, and only when `RTW88_8822CE` is
+bound. Everyone else is unaffected.
+
+**Step 8.2:** Record: Trigger is system suspend (and the following probe
+or MAC power-on). The author describes it as recurring on this machine,
+not a one-off. No special privilege is required beyond using suspend.
+
+**Step 8.3:** Record: The device is left inaccessible. MAC power-on
+fails, probe fails with `-EALREADY`, and Wi-Fi stays unavailable until
+the machine is powered off completely. That is a serious device failure,
+not a warning-only or cosmetic issue. Severity is high for users of this
+laptop (loss of the only wireless NIC across suspend, requiring a cold
+boot). It is not a whole-system panic.
+
+**Step 8.4:** Record: Benefit is high for that hardware: the same
+workaround already shipped here for the FA506II. Risk is very low: ten
+lines, one DMI row, no behavior change on any other machine, and the
+flags it sets are the existing module-parameter path.
 
 ## Phase 9: Synthesis
 
-**For backporting:**
-- Hardware quirk with a real-world report and a Tested-by.
-- Reviewed by Qualcomm and applied by the maintainer.
-- All target boards are already supported in 7.3.
-- Applies cleanly and has no dependencies.
-- No new API or uAPI.
+**Step 9.1:** For: real, repeated suspend failure; Wi-Fi dead until cold
+power-off; error strings and `-EALREADY` match this tree; identical
+quirk pattern already present and maintainer-acked; ten lines; clean
+apply onto the current blob; maintainer Acked-by in the commit. Against:
+affects a single board; slightly higher power use on that board by
+leaving ASPM and deep PS off; the mailing-list thread itself could not
+be fetched. Unresolved: the lore discussion and the author’s raw log
+counts.
 
-**Against backporting:**
-- The Laptop 7 entries are untested by the author; both test reports are
-  on the Surface Pro 11.
-- Konrad and Krzysztof argued after merge for a DT-property approach.
-  That may eventually replace the table, but nothing has been reverted
-  and the table works as-is.
+**Step 9.2:**
+1. Obviously correct and tested? PASS. It copies the in-tree FA506II
+   entry; the maintainer acked it. Independent re-test on the laptop was
+   not possible here.
+2. Fixes a real bug that affects users? PASS. Suspend leaves the 8822CE
+   inaccessible and the driver probe fails.
+3. Important issue? PASS. The NIC stays down until a full power-off.
+   This is the hardware-quirk class stable already carries.
+4. Small and contained? PASS. +10 lines, one table entry, one file.
+5. No new features or APIs? PASS. It only selects existing disable flags
+   for one DMI id.
+6. Can apply to this tree? PASS. Base blob matches HEAD and the symbols
+   it uses are present.
 
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (Surface Pro 11 tested by the
-   author and Dale Whinham).
-2. Fixes a real bug: PASS (Wi-Fi permanently hard-blocked).
-3. Important issue: PASS (hardware is unusable).
-4. Small and contained: PASS (+32 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean).
+**Step 9.3:** Record: Hardware quirk / workaround for a broken platform.
+That category is appropriate for stable. The driver and the quirk
+mechanism are already in this tree; only the board id is new.
 
-**Exception category:** hardware quirk or workaround.
+**Step 9.4:** This should be backported to v7.3.6. The failure is a
+concrete loss of Wi-Fi across suspend on hardware whose sibling SKU is
+already quirked here, and the fix does not change any other machine.
 
-## Verification
-
-- [Phase 1] `git show 5949d1910f13c`: tags as listed; the commit is in
-  origin/master (7.4 cycle, next-20261013).
-- [Phase 2] Read the diff and the local `ath12k_core_rfkill_config()`
-  (core.c:77-99), `ath12k_mac_rfkill_config()` (mac.c:9947) and
-  `ath12k_rfkill_work()` (core.c:1405).
-- [Phase 3] `git describe --contains`: 004ccbc0dd49c is in the 6.7
-  cycle, c6a7c0b09d5f4 in 6.15, and the Surface DTs are 09d77be56093b
-  and 0d72ccaa1e840.
-- [Phase 3] No follow-up commit with Fixes: 5949d1910f13 in
-  origin/master or linux-next.
-- [Phase 4] `b4 dig -c`: found the v2 thread. Read the replies: Tested-
-  by from Dale, Reviewed-by from Baochen, and Jeff's "Applied".
-- [Phase 4] `lei q` on the Link: msgid returned 36 messages. I read
-  Bryan, Krzysztof, Hans, Mani and Jérôme's 2025 replies and the
-  2026-10-12/13 objections from Konrad, Krzysztof and Jeff.
-- [Phase 4] linux-next/master (2026-11-09) still contains the table;
-  there is no revert.
-- [Phase 4] Stable-list lore search: 0 matches. A wider lore subject
-  search timed out, so that part is UNVERIFIED.
-- [Phase 5] `grep rfkill_pin`: only the WCN7850 entry (`wifi7/hw.c:508`)
-  has a non-zero pin. `ATH12K_HW_WCN7850_HW20` is set in
-  `wifi7/pci.c:149`.
-- [Phase 6] `git describe HEAD` is v7.3.6. The Surface DTs and
-  compatibles are present, and `git apply --check` exits 0.
-- UNVERIFIED: whether the Surface Laptop 7 rfkill line behaves exactly
-  like the Surface Pro 11's. This relies on user reports and linux-
-  surface issue #1590.
+Verification:
+- [Phase 1] Parsed subject and tags from the supplied commit message:
+  Acked-by and Signed-off-by Ping-Ke Shih; Link msgid `20260823-fa506ih-
+  rtw88-quirk-v1-1-...`; no Fixes/Cc stable/syzbot
+- [Phase 1] Failure text lists D3cold→D0 inaccessible, poll offset `0x5`
+  mask `0x2` value `0x0`, `mac power on failed`, probe error `-114`
+- [Phase 2] Diff is +10 lines, one `rtw_pci_quirks[]` entry, same
+  callback and bits as FA506II
+- [Phase 2] `rtw_pci_disable_caps()` sets `rtw_pci_disable_aspm` and
+  `rtw_disable_lps_deep_mode` (`pci.c` 1757–1767)
+- [Phase 2] `rtw_pci_aspm_set()` / `rtw_pci_clkreq_set()` return
+  immediately when `rtw_pci_disable_aspm` is set (`pci.c` 1325, 1366)
+- [Phase 2] `rtw_update_lps_deep_mode()` returns `LPS_DEEP_MODE_NONE`
+  when `rtw_disable_lps_deep_mode` is set (`main.c` 1358–1361)
+- [Phase 2] `DMI_MATCH` is substring match (`include/linux/device-
+  id/dmi.h`; `dmi_matches()` uses `strstr`). `FA506II` does not match
+  `FA506IH`
+- [Phase 3] `git describe HEAD` = `v7.3.6`; Makefile `7.3.6`; HEAD
+  `1a0388846138e`
+- [Phase 3] `git blame` FA506II entry = `b0034a2e41560`; HP entry =
+  `b2bf9d61e14af`; both `git merge-base --is-ancestor` of HEAD
+- [Phase 3] `git log --grep=FA506IH --
+  drivers/net/wireless/realtek/rtw88/` empty; author Rahul Kumar Rai has
+  no rtw88 commits here
+- [Phase 3] Current blob `5b00c1e1eec6c1c451b1ac658d2493d68068b259`
+  matches the patch index `5b00c1e1eec6c`
+- [Phase 4] Fetch of lore, patch.msgid.link, and yhbt failed (403 bot
+  wall / 503); git.kernel.org timed out. Thread contents UNVERIFIED
+- [Phase 4] `MAINTAINERS` lists Ping-Ke Shih for
+  `drivers/net/wireless/realtek/rtw88/`
+- [Phase 5] `dmi_check_system(rtw_pci_quirks)` called from
+  `rtw_pci_probe()` before `rtw_pci_claim()` / `pci_enable_device()`
+- [Phase 5] `link_ps` used from `ps.c` IPS/LPS paths; deep mode chosen
+  in `rtw_core_start()`; 8822C sets both deep-LPS bits (`rtw8822c.c`)
+- [Phase 6] `CONFIG_RTW88_8822CE` present; FA506IH string absent from
+  `pci.c`
+- [Phase 8] PCI message is `drivers/pci/pci.c:1365`; poll and `mac power
+  on failed` are `mac.c:180` and `mac.c:408`; `EALREADY` is 114;
+  `rtw_mac_power_switch()` returns `-EALREADY` when power state already
+  matches
+- UNVERIFIED: mailing-list replies, any later patch revision, and the
+  author’s count of six D-state failures and three probe failures
 
 **YES**
 
- drivers/net/wireless/ath/ath12k/core.c | 32 ++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ drivers/net/wireless/realtek/rtw88/pci.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
-index e83a194b334f3..f440a44144fe9 100644
---- a/drivers/net/wireless/ath/ath12k/core.c
-+++ b/drivers/net/wireless/ath/ath12k/core.c
-@@ -74,6 +74,35 @@ ath12k_mem_profile_based_param ath12k_mem_profile_based_param[] = {
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+index 5b00c1e1eec6c..fcb6f4c4cc2d0 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -1789,6 +1789,16 @@ static const struct dmi_system_id rtw_pci_quirks[] = {
+ 		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
+ 					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
  	},
++	{
++		.callback = rtw_pci_disable_caps,
++		.ident = "ASUS TUF Gaming A15 FA506IH",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
++			DMI_MATCH(DMI_BOARD_NAME, "FA506IH"),
++		},
++		.driver_data = (void *)(BIT(QUIRK_DIS_CAP_PCI_ASPM) |
++					BIT(QUIRK_DIS_CAP_LPS_DEEP)),
++	},
+ 	{}
  };
- 
-+/*
-+ * On these machines the OS cannot control the WCN7850 hardware rfkill
-+ * input, which reads as "radio off", so hardware rfkill must stay
-+ * disabled. Ideally this would come from the connector node of the board
-+ * DT, but that binding does not exist yet.
-+ */
-+static const struct ath12k_core_broken_rfkill_table {
-+	enum ath12k_hw_rev hw_rev;
-+	const char *compatible;
-+} ath12k_core_broken_rfkill_table[] = {
-+	{ ATH12K_HW_WCN7850_HW20, "microsoft,denali" },
-+	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus13" },
-+	{ ATH12K_HW_WCN7850_HW20, "microsoft,romulus15" },
-+	{ /* Sentinel */ }
-+};
-+
-+static bool ath12k_core_rfkill_is_broken(struct ath12k_base *ab)
-+{
-+	const struct ath12k_core_broken_rfkill_table *entry;
-+
-+	for (entry = ath12k_core_broken_rfkill_table; entry->compatible; entry++) {
-+		if (ab->hw_rev == entry->hw_rev &&
-+		    of_machine_is_compatible(entry->compatible))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int ath12k_core_rfkill_config(struct ath12k_base *ab)
- {
- 	struct ath12k *ar;
-@@ -85,6 +114,9 @@ static int ath12k_core_rfkill_config(struct ath12k_base *ab)
- 	if (ath12k_acpi_get_disable_rfkill(ab))
- 		return 0;
- 
-+	if (ath12k_core_rfkill_is_broken(ab))
-+		return 0;
-+
- 	for (i = 0; i < ab->num_radios; i++) {
- 		ar = ab->pdevs[i].ar;
  
 -- 
 2.53.0
