@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873204;
-	b=OwhbQJR2q/NM4v20f6kItfwa7k6b02Z7hUAFBh/5kLi648Iy96KLOR+M6t/ADhlcS1Zy
-	 dNSdMoVPv2Mn6EP6OVvdzj7PHnhdqLtRErDYu2cXr40wCn5KTWMQk+GVGFF3yWj/gwEE/
-	 C9oYdYUVWltAclNSICdVHuUbmyFVj7bl738pHjA32ML9fZyau4uAv/YGPmtst4+6zChMg
-	 q5n087Y8ANUiU1NY9FE2w8BD/earVWPmEFI0+RMzDFWwp2NUug+Q7PEI4XA+wf7XG2uJ9
-	 GJY5RK4elsvyzJuLrrhBrKL/MDHpmXfrWyPOW2ZJWnBUbrTt84jITY0TnJUairNayzg==
+	t=1797873229;
+	b=jkjxITy7c+ymm/1Y+KeL06MZ4cFxphYk0jhbfUmLQ4Jz3YnawN/noGO0qEtXOB6vwBWA
+	 sTI0nSQDmBu3vEHdOLcSReIm+Y0iyNi0ipKDINZYsU4mRaa3Tcpxtlv3QBz1YGo5Md682
+	 wpxPqrAru1SGgEQpXPmi7qypGyot04UBDRouuF7qJXc/cNhBwU3iHDWnAnm1ASYDnEIBs
+	 BPB7UL+0TQX+1+Gay755n3e2H8eA2tw0GzatY8EMls8wL/0QQENO3LV+v1lgMJV/9MtPz
+	 D7520/WxvBNQTBPtX+8iGg66cY5WoLZh2TtRuucrK+2DsCNf4pRLYjkmJ0ej0M8DgrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=j+Wefr5Knyebi6Wm+jsLbLzCZ4JhiXYCa71D4N67X9Q=;
-	b=MxxRmSttHI2apzMgazyv1bGuIhGDw6XZ0zX0z7GA0J5NGasTGmfd367tv3P5z1s/yM+L
-	 BbpR8KLPEAsiT92qjMFyWr7K1YvRc5obSk2kYpMzJR2z7ci+vQX+YxREgj8ePvOBg1aYU
-	 bMnSK2kjizovzBAALf0WxImI7nIqxqc1H8J1VZVf1RAXcB16LPmHMGxThHbJ5rI5RL+wi
-	 HaX+kT2chjApYMWI8YX6dU/MFrvaAML/ti4NDFqYc2JAwkVkjv5/PLC42PK9YGdbWf3jr
-	 5H24YNM13qL3PxmHQ3k3t/JkcIGSLSiq67XTFx5TIPcMIisXZTnpoLjFuL3ktJC+4mg==
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
+	b=s+NOhCpfyVvrpQ9yv0RZm0fuQk8BmJxWaqx55dXe0jYa/WUmCWUiHpjEjzqBaRL6aq5O
+	 fGhBhkwXzQxvXyleDlt5AeiKIWFxjJazNlu9ASpif2FBYOA7ded+zozSbzX8wDghjGYbk
+	 8lBpk0XWhhM61VnGCME5nCDMbBwfYb+MBNCjG/hiPwlmb7iXxsf2HLI8GEPvPhd0r+/Rs
+	 PGvAiJI01JJtAmHHsr9p9BY4NWZO3Vsvmf8nMAdyHenp+5e1BqUYFcSGgFGHacwnWJ1Wh
+	 wb9xe5k1apvG5xW1sguSJJ9WeR/uZDWHrpH7ahzXEl85/uEn0RWKGCw+nxmvDqqDIvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY0J99TR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TCVwL7/I";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12835606A337;
-	Mon, 21 Dec 2026 17:13:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D051606A31A;
+	Mon, 21 Dec 2026 17:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OY0J99TR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B07B1F000D9;
-	Mon, 21 Dec 2026 17:13:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCVwL7/I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 742C91F000DB;
+	Mon, 21 Dec 2026 17:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873203;
-	bh=j+Wefr5Knyebi6Wm+jsLbLzCZ4JhiXYCa71D4N67X9Q=;
+	s=k20260515; t=1797873228;
+	bh=pFEwEx4nj9UXG8Udz8AKKxfQrASvbREwMAoR1jEmhew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OY0J99TR/jaIJPIkNK407e0T8MDgMxXQhrCT/t3gSVyJJdUt5j6TR6mrr7Ocxwb2+
-	 cgEFdmEpdcMuzn1dolXhw79IUBYrVOJNh5QCksNR3OLZuKJltY1W2kGUXPTYz9fNCw
-	 PIo7LU7P0Dpd7gxwJinRzVgyx8EwcCnyH9gMMVHrR/fTXGk1987r0sUT9ZiXzMiLzh
-	 q5HJP4lutF5epyQAPyr/8QfR+FK5kJ2BrhJDouvStH89HLxoEm24/pXz8kVpw66AwR
-	 aQOovhWVsrNx+cwbYBoleEKGpTrMcE1gQC/gcYyc1xQgTRRrKe7RENXIr0+mTF5Ei/
-	 mf2+gLaP6T+SQ==
+	b=TCVwL7/Ij93dSkSFrFbOVNILhfaf6SWVAP8SLcWs/PD+GG3I90rD1XBiFrpg2gaQm
+	 O2S8SLsuP3tWAnJ6TShO2+B1Y8TQfSbDaEDb+1p3TARJpo7r5p8z711A5Spk+zeIh5
+	 2R/pbHxwhaZ3CvIku8kHGdp1sU8htyVDYbMQCoNVMA/8YhwGb94tuXrEdOu3mklExa
+	 Sp0T337+3zccU68Xey1YNbY8NiYc1zVaLJMkTH0CIYGYFHP994oVz6xOcW2SBfNzNT
+	 DO2k0I0X3sXhKFDp+CizcoJPSzsSQButBpr0KTNRSGJr2lXjskNd/djzlujHGnKgyy
+	 DVq6dA0EhfHrA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
+	syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -56,9 +54,9 @@ Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: mvm: validate NVM read response length
-Date: Mon, 21 Dec 2026 11:48:39 -0500
-Message-ID: <20261221171316.1184659-4-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211: fix potential ack-skb leak on error path
+Date: Mon, 21 Dec 2026 11:48:53 -0500
+Message-ID: <20261221171316.1184659-18-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,255 +75,193 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit ded9ad2d04d2d23aaf88e99313fa2a5b961a57ef ]
+[ Upstream commit 5cb31978dddd15e51112500000d48f02279118bb ]
 
-Treat firmware-provided NVM response length as untrusted before copying
-data into the host buffer.
+In case this warning hits, which shouldn't but could at
+least due to an unrelated mesh bug, an ack SKB will not
+be freed correctly if present. Fix that.
 
-Reject responses that are shorter than the fixed response header, where
-reported bytes exceed the requested chunk length, or where payload size
-does not contain the reported number of bytes.
-
-This prevents heap overwrite and RX payload over-read in malformed or
-malicious NVM_ACCESS responses.
-
-Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
-Reviewed-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260922144819.a9d384de40a0.Id6028e4753a2af5638bed0279bbf55842845df3b@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Reported-by: syzbot+ac648b0525be1feba506@syzkaller.appspotmail.com
+Link: https://patch.msgid.link/20260922144845.729cf61a017b.Iabf0248920a1e70c9f6f321fbf163fc10e5f0884@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Analysis: ded9ad2d04d2 "wifi: iwlwifi: mvm: validate NVM read
-response length", for the local v7.3.6 tree
+# Should "wifi: mac80211: fix potential ack-skb leak on error path" be
+backported to 7.3.6?
 
-**Short answer:** backport it. The patch is 15 added lines and applies
-cleanly to 7.3.6. It closes an unchecked `memcpy()` that has been in the
-mvm driver since v3.9. Firmware controls the copy length, and the copy
-writes into a heap buffer. A sibling patch by the same author that
-validates a firmware response length ("validate SAR GEO response payload
-size") already went to stable for 6.6, 6.12, 6.18 and 7.1.
+Yes. It is a one-line, maintainer-written fix for a syzbot report that
+has a C reproducer, it applies cleanly to this tree, and the risk is
+close to zero. I could not trace exactly how syzbot's reproducer reaches
+the changed path; the details are under Phase 5.
 
-### Phase 1: Commit message
-- **1.1 Subject.** Record: subsystem `wifi: iwlwifi: mvm:`; verb
-  "validate"; intent is to bounds-check the length the firmware reports
-  in an NVM read response.
-- **1.2 Tags.** Record: Signed-off-by the author (Intel); Reviewed-by
-  Emmanuel Grumbach (iwlwifi developer and author of the original code);
-  Link to the patch.msgid; Signed-off-by Miri Korenblit (iwlwifi
-  maintainer). There is no Reported-by, Tested-by or Fixes: tag.
-- **1.3 Body.** Record: the firmware-reported length is used without
-  checks. The patch rejects responses shorter than the header,
-  `bytes_read` larger than the requested chunk, and payloads too short
-  to hold `bytes_read`. The stated failure modes are a heap overwrite
-  and an RX payload over-read. No versions are named.
-- **1.4 Hidden fix?** Record: no, this is an openly described memory-
-  safety fix (hardening against a misbehaving device or firmware).
+The tree is v7.3.6. The upstream commit is 5cb31978dddd1 and first
+shipped in v7.4-rc1.
 
-### Phase 2: Diff
-- **2.1 Inventory.** Record: one file, `mvm/nvm.c`, +15/-0, only
-  `iwl_nvm_read_chunk()` changes. A surgical fix.
-- **2.2 Flow.**
-  - Hunk 1: the code used to read `nvm_resp->status`, `length` and
-    `offset` straight from `pkt->data` without checking the payload
-    length. It now fails with -EINVAL if `pkt_len < sizeof(*nvm_resp)`
-    (8 bytes).
-  - Hunk 2: the code used to run `memcpy(data + offset, resp_data,
-    bytes_read)` with the firmware's u16 `bytes_read` (up to 65535). It
-    now fails if `bytes_read > length` (2048) or if `pkt_len <
-    struct_size(nvm_resp, data, bytes_read)`.
-- **2.3 Mechanism.** Record: a missing bounds check, which is a buffer
-  overflow. `nvm_buffer` is `kmalloc(eeprom_size)` (16K or 32K).
-  `iwl_nvm_read_section()` only ensures `size_read + offset + length <=
-  eeprom_size` with `length` = 2048, so a `bytes_read` above 2048 writes
-  past the buffer. A short packet also makes `memcpy` read past the RX
-  payload.
-- **2.4 Quality.** Record: obviously correct. All exits reuse the
-  existing `goto exit` (which frees the response). Well-formed firmware
-  responses pass both checks. The only regression risk is firmware that
-  lies about its length, and that case would overflow today anyway.
+## Phase 1: Commit message
+- **1.1 Subject:** subsystem `wifi: mac80211:`, verb "fix", intent: an
+  ack skb leaks on the error path.
+- **1.2 Tags:**
+  - Reported-by: syzbot+ac648b0525be1feba506
+  - Link: patch.msgid.link/20260922144845…
+  - Signed-off-by: Johannes Berg (mac80211 maintainer)
+  - No Fixes:, Cc: stable, Reviewed-by or Tested-by tags.
+- **1.3 Body:** when the `WARN_ON(!chanctx_conf)` in
+  `ieee80211_tx_skb_tid()` fires, the ack skb attached to the frame is
+  not released. The author says this "shouldn't but could" happen, "at
+  least due to an unrelated mesh bug".
+- **1.4 Hidden fix?** No. It is an explicit leak fix.
 
-### Phase 3: Git history
-- **3.1 Blame.** Record: the `memcpy` and offset check come from
-  8ca151b568b67 "iwlwifi: add the MVM driver" (v3.9). The `bytes_read =`
-  line comes from b9545b48ff4c (2013). The bug is present in every tree.
-- **3.2 Fixes: tag.** Record: none present. The effective origin is
-  8ca151b568b67, which is in this tree.
-- **3.3 File history.** Record: the previous upstream change to the
-  file, 77f33bed0cb4 ("validate MCC header before n_channels",
-  v7.2-rc5), is already in v7.3. Nothing in between is a prerequisite.
-- **3.4 Author.** Record: Pagadala Yesu Anjaneyulu is a regular Intel
-  iwlwifi contributor. They also wrote the similar validation patches
-  408d7da38272c (SAR GEO response size) and 77f33bed0cb4 (MCC header).
-- **3.5 Dependencies.** Record: none. `iwl_rx_packet_payload_len()` and
-  `struct_size()` already exist in 7.3.6 (`mac-ctxt.c:1708` uses the
-  same pattern). The patch stands alone.
+## Phase 2: Diff
+- **2.1 Scope:** net/mac80211/tx.c, +1/−1, in `ieee80211_tx_skb_tid()`
+  only. Single-line surgical fix.
+- **2.2 Before and after:** on the non-MLD path with no channel context,
+  the skb used to be freed with `kfree_skb()`. Now it goes through
+  `ieee80211_free_txskb()`. That function calls
+  `ieee80211_report_used_skb(…, dropped=true)` and then
+  `dev_kfree_skb_any()`. The report call removes the `status_data_idr`
+  entry from `local->ack_status_frames` and handles the ack skb
+  (reported as not acked). It also handles MLME_CONN_TX and
+  `status_data` frames.
+- **2.3 Category:** resource leak, of both an IDR entry and the cloned
+  ack skb. The leftover IDR entry triggers `WARN_ONCE("Have pending ack
+  frames!")` in `ieee80211_free_ack_frame()` when the hardware is freed
+  (main.c:1755 here).
+- **2.4 Quality:** obviously correct. `ieee80211_free_txskb()` is
+  mac80211's standard way to drop a TX skb. The same caller already uses
+  it on its other error path: offchannel.c:1048, after
+  `ieee80211_start_roc_work()` fails. The context is safe because the
+  rcu lock is already dropped and `dev_kfree_skb_any` works in any
+  context. No regression risk is apparent.
 
-### Phase 4: Mailing list
-- **4.1** Record: `b4 dig` places it as patch 04/15 of "[PATCH iwlwifi-
-  next 00/15] wifi: iwlwifi: updates - 2026-09-22". Only v1 exists and
-  the thread has no replies, so no review comments, NAKs or stable
-  nominations.
-- **4.2** Record: posted by the iwlwifi maintainer, with Reviewed-by
-  from Emmanuel Grumbach.
-- **4.3** Record: there is no bug report. It is a hardening fix found by
-  code review.
-- **4.4** Record: the other patches in the series are unrelated (mld
-  features, a pcie TSO leak, and others). Patch 04 is self-contained.
-- **4.5** Record: the lei search timed out at 120 s. The partial results
-  showed only the "[GIT PULL] Networking for 7.4" listing, with no
-  stable discussion. `~/stable-queue` shows that sibling 408d7da38272c
-  shipped in 6.6.148, 6.12.101, 6.18.42 and 7.1.6. No CVE in
-  `~/vulns/cve` references ded9ad2d04d2.
+## Phase 3: Git history
+- **3.1 Blame:** the lines come from eef25a6679adb3 ("remove band from
+  TX info in MLO", 2022). The same `WARN_ON(!chanctx_conf)` +
+  `kfree_skb()` pattern already existed in the older inline version in
+  ieee80211_i.h. The bug is long-standing and present here.
+- **3.2 Fixes: tag:** none, so nothing to follow.
+- **3.3 Related commits:** the companion fix 930336208fe2c ("mesh: don't
+  send peering close in listen") was posted 8 seconds earlier for a
+  different syzbot report. The two are independent. 930336208fe2c is not
+  in 7.3.6 either, and this fix does not need it.
+- **3.4 Author:** Johannes Berg, the mac80211 maintainer.
+- **3.5 Dependencies:** none. It only uses `ieee80211_free_txskb()`,
+  which already exists here.
 
-### Phase 5: Code semantics
-- **5.1** Record: one function modified, `iwl_nvm_read_chunk()`.
-- **5.2** Record: the call chain is `iwl_nvm_read_section()` ←
-  `iwl_nvm_init()` ← `iwl_run_init_mvm_ucode()` (`fw.c:760`, "Read the
-  NVM only at driver load time").
-- **5.3** Record: the function calls `iwl_mvm_send_cmd()`
-  (NVM_ACCESS_CMD, CMD_WANT_SKB), then `memcpy`, then `iwl_free_resp()`.
-- **5.4** Record: the path runs only when
-  `!iwl_mvm_has_unified_ucode()`, meaning device family before 22000:
-  7000, 8000 and 9000 series (7260/7265/8260/8265/9260/9560). It runs at
-  probe or first firmware load. Userspace cannot shape the response; the
-  trigger is buggy or malicious firmware or device.
-- **5.5** Record: the same class of fix landed for SAR GEO and MCC
-  responses in v7.2, which shows a systematic effort.
+## Phase 4: Mailing list
+- **4.1** `b4 dig` found a single v1 (2026-09-22) with no replies in the
+  thread, so there were no objections and no stable nomination.
+- **4.2** Recipients: linux-wireless and syzbot.
+- **4.3** The syzbot report (extid ac648b0525be1feba506) is titled
+  "WARNING in ieee80211_free_ack_frame (2)". It has had a C reproducer
+  since 2021-11 and was seen on upstream, net and net-next up to
+  2026-07. The sample trace runs through the hwsim netns-exit teardown.
+  The syzbot page lists 5cb31978dddd as the fix commit.
+- **4.4** This is a standalone patch, not part of a series.
+- **4.5** I did not search the stable list. I grepped ~/stable-
+  queue/queue-7.3 for this fix and the mesh companion and found neither.
 
-### Phase 6: Local tree
-- **6.1** Record: the buggy code exists at
-  `drivers/net/wireless/intel/iwlwifi/mvm/nvm.c:72-143`, unchanged since
-  v3.9.
-- **6.2** Record: `git show ded9ad2d04d2 | git apply --check` returns 0,
-  so it applies cleanly.
-- **6.3** Record: there is no other fix for this length check in
-  v7.3..HEAD. The only iwlwifi changes there are 13107a8c842e and
-  a94f50d95ba3, both unrelated.
+## Phase 5: Code semantics
+- **5.1–5.3 Paths:** `ieee80211_tx_skb_tid()` sends every internal
+  management frame through `ieee80211_tx_skb()`, from about 40 call
+  sites. Only one path attaches an ack skb before calling it:
+  `ieee80211_mgmt_tx()` (offchannel.c:1024–1032), reached from nl80211
+  `NL80211_CMD_FRAME`. SMPS, TTLM and UHR-OMP frames carry
+  `status_data`, and with this fix they also get their "dropped" status
+  callback.
+- **5.4 Reachability:** `ieee80211_mgmt_tx()` checks the channel context
+  under the wiphy lock before it sends. I could not work out how
+  syzbot's reproducer reaches the WARN with an ack skb attached (marked
+  UNVERIFIED below). The syzbot page does credit this commit as the fix.
+- **5.5 Similar patterns:** the same caller's ROC error path already
+  uses `ieee80211_free_txskb()`.
 
-### Phase 7: Subsystem
-- **7.1** Record: Intel Wi-Fi driver. Criticality is IMPORTANT, given
-  very widely deployed laptop hardware.
-- **7.2** Record: the subsystem is very active, but this function is
-  mature and has not changed in years.
+## Phase 6: This tree
+- **6.1** The buggy code is present at net/mac80211/tx.c:6654–6656. The
+  function signature differs from mainline: no `sta` argument here.
+- **6.2** `git apply --check` succeeds, with "Hunk #1 succeeded at 6653
+  (offset 101 lines)". It applies cleanly.
+- **6.3** No earlier fix for this is in the tree.
 
-### Phase 8: Impact and risk
-- **8.1** Record: users of 7000/8000/9000-family Intel Wi-Fi under the
-  mvm driver.
-- **8.2** Record: the trigger is a malformed NVM_ACCESS response during
-  driver load. It is not reachable from unprivileged userspace. Firmware
-  is Intel-signed, so this is defence against device or firmware faults
-  or compromise.
-- **8.3** Record: an out-of-bounds kernel heap write of up to about 63K
-  bytes, or an out-of-bounds read. Severity is HIGH when triggered, but
-  the trigger likelihood is low.
-- **8.4** Record: the benefit is moderate: it closes a heap-overflow
-  primitive in a common driver. The risk is very low: two early-return
-  checks on an init path that only reject responses which would already
-  corrupt memory. The ratio is favourable.
+## Phase 7: Subsystem
+mac80211 is an important subsystem: every softmac Wi-Fi driver uses it.
+It is actively developed.
 
-### Phase 9: Synthesis
-- **For:** real heap overflow and over-read on unchecked device input;
-  15 lines in one function; reviewed by the original code author;
-  applies cleanly; no dependencies; sibling SAR GEO validation by the
-  same author already went to 6.6, 6.12, 6.18 and 7.1, and MCC header
-  validation is already in v7.3.
-- **Against:** no observed crash report; triggering needs misbehaving
-  firmware or a misbehaving device, not a userspace action.
-- **Unresolved:** whether any shipped firmware ever reports a length
-  above the requested chunk. This is unverified, but the Intel firmware
-  team's own patch rejects that case.
-- **Stable rules checklist:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS (an unbounded memcpy driven by device input).
-  3. Important: PASS (heap memory corruption).
-  4. Small: PASS (+15 lines).
-  5. No new feature or API: PASS.
-  6. Applies to the local tree: PASS (clean).
-- **Exception category:** none applies; this is an ordinary memory-
-  safety fix.
-- **Decision:** backport, consistent with how the sibling firmware-
-  response validation patches were handled.
+## Phase 8: Impact and risk
+- **8.1 Who is affected:** mac80211 users. Triggering needs
+  `CAP_NET_ADMIN`, which syzbot gets through hwsim in a user namespace.
+- **8.2 Trigger:** rare, since it requires a WARN path that "shouldn't"
+  fire.
+- **8.3 Severity:** medium. An skb and an IDR entry leak and a WARN
+  fires at teardown; with `panic_on_warn` set, that WARN becomes a
+  crash.
+- **8.4 Risk vs benefit:** small benefit against essentially zero risk.
 
-### Verification
-- [Phase 1] `git show --format=fuller ded9ad2d04d2`: tags confirmed
-  (Reviewed-by Grumbach, SoB Korenblit, no Fixes:/Reported-by).
-- [Phase 2] Read `iwl_nvm_read_chunk()`, `iwl_nvm_read_section()` and
-  `iwl_nvm_init()` in 7.3.6. The buffer is `kmalloc(eeprom_size)`, the
-  section check uses `length=2048`, and `bytes_read` is an unchecked u16
-  that goes straight into `memcpy`.
-- [Phase 2] `struct iwl_nvm_access_resp` is an 8-byte header plus a
-  flexible `data[]` (`fw/api/nvm-reg.h:130`).
-- [Phase 3] `git blame`: `memcpy` and the offset check come from
-  8ca151b568b67 (v3.9), and `bytes_read` from b9545b48ff4c.
-- [Phase 3] `git describe --contains`: ded9ad2d04d2 is in v7.4-rc1 and
-  not in HEAD. 77f33bed0cb4 and 408d7da38272c are in v7.2-rc5 and
-  present in HEAD.
-- [Phase 4] `b4 dig -a`: 04/15 of the iwlwifi-next 2026-09-22 series, v1
-  only. The mbox has 16 messages, all patches, no replies, no stable
-  mentions.
-- [Phase 4] `~/stable-queue`: 408d7da38272c shipped in 6.6.148,
-  6.12.101, 6.18.42 and 7.1.6.
-- [Phase 4] lei lore search timed out at 120 s. The only hit was the 7.4
-  net pull listing, so a full stable-list search is UNVERIFIED.
-- [Phase 4] `grep` of `~/vulns/cve` for ded9ad2d04d2: no CVE.
-- [Phase 5] `fw.c:729-760`: `iwl_nvm_init()` runs only in the non-
-  unified INIT-ucode path, and `iwl_mvm_has_unified_ucode()` is family
-  >= 22000 (`mvm.h:1509`).
-- [Phase 6] `git describe HEAD` = v7.3.6. `git apply --check` rc=0. `git
-  log v7.3..HEAD -- iwlwifi/` shows no related fix.
-- UNVERIFIED: that any production firmware ever sends an oversized or
-  short NVM response (no report found).
+## Phase 9: Synthesis
+- **9.1 Evidence:**
+  - For: syzbot report with a C reproducer, written by the maintainer,
+    one line, uses the standard API, applies cleanly, and the bug has
+    existed for a long time.
+  - Against: the trigger is rare, and nobody asked for it in stable.
+  - Open question: the exact reproducer path.
+- **9.2 Stable rules:**
+
+| # | Rule | Result |
+|---|------|--------|
+| 1 | Obviously correct and tested | PASS |
+| 2 | Fixes a real bug | PASS (leak plus WARN, syzbot) |
+| 3 | Important issue | PASS, marginally (medium: leak plus WARN) |
+| 4 | Small and contained | PASS (1 line) |
+| 5 | No new features or APIs | PASS |
+| 6 | Applies to this tree | PASS (clean, with offset) |
+
+- **9.3 Exception category:** none applies.
+
+## Verification
+- [Phase 1] `git show 5cb31978dddd1`: the tags are as listed above.
+- [Phase 2] `ieee80211_free_txskb()` (status.c:1388) calls
+  `report_used_skb()`, whose `status_data_idr` branch handles the ack
+  skb, and then frees.
+- [Phase 3] `git blame`: the lines come from eef25a6679adb3 (2022), and
+  the same pattern exists in the older inline ieee80211_i.h version.
+- [Phase 3] Mesh companion 930336208fe2c: the mesh plink frames it
+  touches set NO_ACK and attach no ack skb, so it is independent of this
+  fix.
+- [Phase 4] `b4 dig -a`/`-w`/`-m`: single v1, one message in the thread,
+  sent to linux-wireless and syzbot.
+- [Phase 4] syzbot page: "WARNING in ieee80211_free_ack_frame (2)", has
+  a C reproducer, and lists 5cb31978dddd as the fix commit.
+- [Phase 5] grep: `ieee80211_mgmt_tx()` is the only path that attaches
+  an ack skb and then calls `ieee80211_tx_skb_tid()`.
+- [Phase 6] `git describe`: v7.3.6. `git apply --check` succeeds. `git
+  describe --contains`: v7.4-rc1.
+- UNVERIFIED: the exact sequence by which syzbot's reproducer reaches
+  the WARN with an ack skb attached.
+- UNVERIFIED: whether syzbot has seen the crash stop since the fix
+  landed.
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/mvm/nvm.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ net/mac80211/tx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c b/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
-index f76e57399c1f3..54006d5e15a5f 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/nvm.c
-@@ -86,6 +86,7 @@ static int iwl_nvm_read_chunk(struct iwl_mvm *mvm, u16 section,
- 		.data = { &nvm_access_cmd, },
- 	};
- 	int ret, bytes_read, offset_read;
-+	unsigned int pkt_len;
- 	u8 *resp_data;
- 
- 	cmd.len[0] = sizeof(struct iwl_nvm_access_cmd);
-@@ -95,6 +96,12 @@ static int iwl_nvm_read_chunk(struct iwl_mvm *mvm, u16 section,
- 		return ret;
- 
- 	pkt = cmd.resp_pkt;
-+	pkt_len = iwl_rx_packet_payload_len(pkt);
-+	if (pkt_len < sizeof(*nvm_resp)) {
-+		IWL_ERR(mvm, "NVM ACCESS response too short: %u\n", pkt_len);
-+		ret = -EINVAL;
-+		goto exit;
-+	}
- 
- 	/* Extract NVM response */
- 	nvm_resp = (void *)pkt->data;
-@@ -133,6 +140,14 @@ static int iwl_nvm_read_chunk(struct iwl_mvm *mvm, u16 section,
- 		goto exit;
- 	}
- 
-+	if (bytes_read > length ||
-+	    pkt_len < struct_size(nvm_resp, data, bytes_read)) {
-+		IWL_ERR(mvm, "NVM ACCESS response with invalid length %d\n",
-+			bytes_read);
-+		ret = -EINVAL;
-+		goto exit;
-+	}
-+
- 	/* Write data to NVM */
- 	memcpy(data + offset, resp_data, bytes_read);
- 	ret = bytes_read;
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 5854979be1958..25a4050450058 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -6666,7 +6666,7 @@ void ieee80211_tx_skb_tid(struct ieee80211_sub_if_data *sdata,
+ 			rcu_dereference(sdata->vif.bss_conf.chanctx_conf);
+ 		if (WARN_ON(!chanctx_conf)) {
+ 			rcu_read_unlock();
+-			kfree_skb(skb);
++			ieee80211_free_txskb(&sdata->local->hw, skb);
+ 			return;
+ 		}
+ 		band = chanctx_conf->def.chan->band;
 -- 
 2.53.0
 
