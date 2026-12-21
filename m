@@ -1,66 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873468;
-	b=t432/Hf+fwYz4yEoC+QWB34lyb/baNUzWjibAGD9MnTUsRGXrLDoH7RtDBJCW61liQvk
-	 Ff+FnPetpdrg6uEZo6l9yikNvtjOK1QL6wOADfpxQQzd+nMDz8RB8y4B1OqAquoMdv2vQ
-	 NX7LgPfMXdz6NhrdOfxt+/P0ySt2DKbvw01JAQTMFVc2oZdpE/ssxxYI7wtewa83w20U3
-	 n1AZJpIX1ow3u4MxY6VYPOqh9x5c/qqx6DRFmjZGXNuElQGr9VL0kFLKu11HJd2nFpIRn
-	 wFcdH0wm4rnlTzDmk/zMXH+e4xsCa8NTScbL8DA6p4ni5qqp8ULn6BmtebbPqLR5VwA==
+	t=1797873469;
+	b=XTAFNgqlPBum3cqyG5JQUu/m1x1/VfCtrT0PsUKWEzxKR9yaUJ1N7NdNBaV7e8ByqKk5
+	 UzyWrQgWapPLY8QUEBjQ+zcUXU5oQ81x9Tb3Ap0JL3RL8v5SPsIkSmlO9Zms9eeN8WWJK
+	 9HsT1sD+k2y+0Oln/0i6/pV5KYi6pu8QRe5e9RjDUVHwVec0S7gaaT//qGDgSuTsUEDCD
+	 JpsNJ4NeAf5qrLMSxELzi9+8VDY3FxAPoJQgpijGNe1Iczp+SrdYKr6r+cfAps450B5PB
+	 CN11sgnSlS9J2ZuprE5qLBugMCHpQDvDPQdR0ntcpXlTi0TVZdZT5spzcmmbpmnRIlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873468;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=c6zPrOCSFH7TcTMLpw4SxQXCUbz9A3B9RdcJ9r5wCEw=;
-	b=ZoCOqKI61YbIkrcaW8h7023KTx7ShYpcAAMG+E0ahkLz5VBCL9OhmXnoNBnJnqXs6FwN
-	 UvtxoM9c6eRDh8y65ygY+HFiD98MEDqeQtWwklibSvLhA40xT+iR4p6KA5dN9Zucq8A1f
-	 sL1jgrEl4GXjT6+Xg+0S7IcfusEEgbq8xy34C18V1rU93uLqSKBmWNdQMx8lDnO8qdv+m
-	 RN1f3cE5sfGxQmI3JMITjRLUXgWGKeELiUHpybfwz1MGvqLc8JY+WzSemp/xomeE+8yN9
-	 xzAH3rzGBIbUOoxRFlHxySQe7guWugN4ZPn13ZKXhKqojEodtsQJszWEPeBCdaW50jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873469;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=VX6GkL+32YHae/oycUE/0kpSiGYMOeL5TY71gtlNGpE=;
+	b=rODSGDb0Ean2yupZh4iop5zkO8AhmD+kJqzwymeMRBg6V/0/D43K5vbFixgFj2sK+M6C
+	 ErRVFF0cK2A9AEfC4P5K2JadYmxXsqqeQK1gG1ap/mU6ii7avLB6xogc6+yQiGpyynbNB
+	 pJLoMz9AfxN4eQgnBQAwE4o/Ax8UAeg9aGfqr3o3mp8GGDavQn2lLUkWojyaBS1B8XC/t
+	 TgTzxGeL5iWxx6I5/qxVaStqa7g7b8wFCJ82O1sgPAD1ozioCWr5DeaTx2cTD9hw4MMpK
+	 b9c5xkqabFQnfJKIcSOmK/B0UZ/bDSNTQ93LLJQYde8ADvSCiimE2REh35wJah0PgYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8jPkqfz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruIvRIou;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B43C46072069;
-	Mon, 21 Dec 2026 17:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12636072072
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 17:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F12636072072
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8jPkqfz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4351F000E7;
-	Mon, 21 Dec 2026 17:17:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873468;
-	bh=c6zPrOCSFH7TcTMLpw4SxQXCUbz9A3B9RdcJ9r5wCEw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l8jPkqfzGZeGpry8IGjDe2ao3ObPz4TiM1jYxZwbsiDFx53+5RsRpNYnqtt3fDQsr
-	 /TGvsKt7seR/lb/XPZpFg20m8wJVtMjeEnHLGR1qrZeJolbxINfdkHKF4ILSX6srJS
-	 2uNQy2985DtkglhwcOsPShwGqE1JbBYjUCPiVgTYYA76Wb8X8XcUM7H8Q81TEgrKIV
-	 BBr2XDt/GPQlVKSpudEmoXrxqazICxsTHoaLXgC7tvcspjPY5WffoEj14sMAiX4WhY
-	 b87zqwXucHGisPHMP8ceGwMfsGyknMrzoqoreUF2vAhamQrb3HrnJHAywaNVKsFrvx
-	 /KVXtGudpaBUg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
-	kvalo@kernel.org,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ruIvRIou
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso1305790f8f.3
+        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 09:17:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797873467; x=1798478267; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VX6GkL+32YHae/oycUE/0kpSiGYMOeL5TY71gtlNGpE=;
+        b=ruIvRIouuWTYLDy95zSMDJBXv3ipPlfR3v7xLJPH5fv0OaptPPz1lCOreDRGPbE172
+         hc68V5PZJvrMHth3ewmhxKWnvq/FgY8YIIdtXhI+YVCIaI41cg0rOGQlUwRp/MnK7kH5
+         ZIL+lZeOsdSA7qzo1qbcQQVEjiTvbByoUuYO37m5e57plhvvGu1XuPSQQirrO3U1AshM
+         x1g5483/H+00tKvaB9arcT2lSUs5C8dFfh+y5vu8xBCN9Wh1NZhNFzhQH0f1JkswC1b2
+         c4shGWvvhYI37tU1Avl6QuPPJLCOG58vAKJC7x4azRk+B31IqdyE5XWSP9LPtyWgmdCw
+         SsTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797873467; x=1798478267;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VX6GkL+32YHae/oycUE/0kpSiGYMOeL5TY71gtlNGpE=;
+        b=aijLCWgecB59QwSF0a1zN1klARBDqW5LaoruQjVAB/byrrtd1DWKjOevw0s4ZXoQ7A
+         gaqgyag80lZ4r5Zh++koZ0gMYlTq5mxLc1luWY60kaf+d2NuDuJP5q36iYj8Ujybmch8
+         OZedLI0ZWuD4qzrDMkSWW+8ful1TKAC6iICGZab5mcdDDwATGvUd13iqx8LarhFCBUvx
+         okUXtvdBB/k+RJEbtZJazp5HGHglYqYNIiPxBqnwOnItBXYt/SCpkKzU5M59S0rwSUwx
+         hbrA8WcpUAK0L4rit3Y4ha8GNtA7VD8i8ubCSphwLGxPzP3olm/I90vlUHE4jLIvocJx
+         bwOw==
+X-Forwarded-Encrypted: i=1; AL+hErEr8N8SF6bz+AQuBHfMAWsTp1a2/9cbLjTiSb3IdQ6GfWELGzyDNAae2txVnmY4BczlCNMs3CvyzTRUYmzJkQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgNMXl8tdod0pzj04dRtzBzyqV1Yls1lPZoW/G0Urym6cpFoOz
+	y9tI4mSLqBVLH52B5rSar8uM193XBM1cFmmmCJ0ChAe33TJrc633syVP
+X-Gm-Gg: AZFdTZctwJX5R+3T4YBEpqVn1afnlRcTvEqQTR1kKv6vMdbm0h7RXJEAaswfB9YEYHk
+	PxOBTGXIeXpVqdmxN6KFSeG8vHooML0YWniiE67irbLA3AZu/rSGyIDQVZ524+Xbs+tm68b3zgJ
+	geB2bIEs3iyCOK/TEyYtf1H7MSSeYlfhljCkCifwncfr0XzEc1uwytzvcK1R3rxAIrCq9m+I0Bu
+	TEsBsRDCgK2no6iLWcmpCLxA6MZV0JfoF8BNFD2sEe59xmZtKJkfwDxb7G8OKvTHDjsMUInI4Lk
+	YFeFpipFE2eQ9SRV2FiqVs3blB8WlP/mEOd1ieUPtym4pFO0duQUDhk6mDnMl2ppoEFbDUhSIuS
+	Wu6YKj1jWePcN29d5hmMKs2bQheSzg7qneAW5iQ4LjbQ1LFYF4Z2ZN/dJGRoq3XWJ5yiC97IoM2
+	jj59lq9aX/JKrCKiiWFYZCZDYB6aWR5C9U4WBdgTp5ueLv+t6qFjV+0hBXCShZw+83YGYq0dN2x
+	vq1786PFmPf7xgaUdWl9zctPKnTGEJ2XKvSIe+rLRRcdyhfmzxsBMDAex/THTfwlWLOLlLFO/ZQ
+	vc3PYzyEAxKNEJw/pz6p4S0KQQK34Bal3XgnCrXXSQ==
+X-Received: by 2002:a05:6000:310d:b0:4ee:be89:3419 with SMTP id ffacd0b85a97d-4eef68e2520mr11039814f8f.24.1797873467001;
+        Mon, 21 Dec 2026 09:17:47 -0800 (PST)
+Received: from mbp16 ([79.112.76.191])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f460e1sm18570821f8f.16.2026.12.21.09.17.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:17:46 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: Andre Eikmeyer <dev@deq.rocks>
+Cc: arend.vanspriel@broadcom.com,
 	linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: mvm: uninline iwl_mvm_ftm_start versions
-Date: Mon, 21 Dec 2026 11:51:00 -0500
-Message-ID: <20261221171316.1184659-145-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	Sasha Finkelstein <k@chaosmail.tech>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Aditya Garg <aditya.garg@linux.dev>,
+	Dawid Wrobel <me@dawidwrobel.com>
+Subject: Re: [PATCH wireless-next v4 0/6] wifi: brcmfmac: AWDL for AirDrop on Apple T2 Macs
+Date: Mon, 21 Dec 2026 18:17:23 +0100
+Message-ID: <20261221171725.165203-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208122902.176043-1-dev@deq.rocks>
+References: <20261208122902.176043-1-dev@deq.rocks>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -70,321 +106,63 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+Hi Andre,
 
-[ Upstream commit 9811953945bceebf3e3362ee55227df0617d8ae0 ]
+I tested v4 on a MacBookPro16,1 (BCM4364 B3, firmware 9.30.514.0.32.5.94).
+It is the same out-of-tree build as in my replies to the S3 and deep
+sleep series: brcm80211 from wireless-next built for 7.3.6, with that v3
+series applied (host ready moved as in my reply to 2/5) and this one on
+top. All six patches applied cleanly and built without changes.
 
-This is not a performance-critical path, and with clang
-and KASAN it can use a lot of stack space. Uninline the
-various versions to avoid that.
+AirDrop works here in both directions with t2-drop and an iPhone, while
+the station interface stays associated on 5 GHz (channel 149):
 
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20261011140453.97f5c8503204.Ib88f908b0638889e84753ae334525c4c52064838@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+- Receiving: a 5.8 MB Live Photo, three times, in 26 to 31 s each.
+- Sending: a 2.2 MB file, once, in 6 s.
 
-LLM Generated explanations, may be completely bogus:
+Receiving needed a change in t2-drop, which I'll report in your
+repository as it is not a driver problem. This iPhone delivers the whole
+upload and then waits for the HTTP reply before it sends the terminating
+chunk, while t2-drop waits for that chunk before it replies.
 
-# wifi: iwlwifi: mvm: uninline iwl_mvm_ftm_start versions (upstream
-9811953945bce): backport decision for 7.3.6
+On the restart problem Dawid reported on the BCM4378: I don't see it on
+the BCM4364. AWDL_STOP followed by AWDL_START within the same module
+load worked 3 out of 3 times.
 
-**Verdict: YES.** This is a build fix. I built the file on this tree:
-unpatched, 7.3.6 fails to compile `ftm-initiator.o` with clang 21 +
-KASAN_STACK + WERROR. With the patch it compiles cleanly. The patch
-applies cleanly and does not change runtime behaviour.
+With the deep sleep patch (5/5 of the other series) and power save on,
+one complete receive and the send went through. Over that 400 s run,
+with AWDL up for about 100 s of it, there were 17 deep sleep requests
+and 17 exits, none during the transfers, and no "no deep sleep exit". An
+earlier run with AWDL up for most of the time had 107 requests and 107
+exits.
 
-## Phase 1: Commit message
+Two things I noticed:
 
-- **1.1 Subject.** Prefix `wifi: iwlwifi: mvm:`, verb "uninline". It
-  keeps the per-version FTM start helpers out of line so they don't use
-  too much stack.
-- **1.2 Tags.**
-  - Author: Johannes Berg (iwlwifi/mac80211 maintainer).
-  - Two SoBs from Miri Korenblit (iwlwifi maintainer).
-  - `Link:` to patch.msgid.link.
-  - No Fixes:, Reported-by:, Tested-by:, Reviewed-by: or Cc: stable.
-- **1.3 Body.** The path is not performance-critical, and under clang +
-  KASAN the inlined versions use a lot of stack. The commit message
-  names no error and no versions.
-- **1.4 Hidden fix?** Yes. "A lot of stack space" means a `-Wframe-
-  larger-than` failure, and the build test below confirms it.
+1. "AWDL awdl_opmode failed: -52" shows up in the kernel log a lot.
+   Per 400 s run I counted 207, 120, 106, 0, 7, 9 and 39. t2-drop logs
+   the same as "AWDL sync: Invalid exchange" and tries again until it
+   is accepted. The transfers completed regardless, with a third Apple
+   device nearby as the AWDL master as well. Is the rejection expected?
+   If it is, could the message be a debug print, or rate limited?
 
-## Phase 2: Diff
+2. About 10 to 13 % of the incoming TCP segments of an upload were
+   retransmissions (413, 471 and 570 out of about 4280), and ping over
+   awdl0 to the iPhone had round trip times from 3 ms to 1 s. I have
+   nothing to compare that with, so I can't tell whether it is normal
+   for AWDL sharing the radio with the station interface.
 
-- **2.1 Inventory.** One file, `mvm/ftm-initiator.c`, +29/−20. The eight
-  functions `iwl_mvm_ftm_start_v5/v7/v8/v9/v11/v12/v13/v14` each gain
-  `noinline_for_stack`, their parameters are re-wrapped, and one blank
-  line is added.
-- **2.2 Before → after.**
-  - Before: all eight static helpers are inlined by clang into the one
-    caller, `iwl_mvm_ftm_start()`. Each helper has its own on-stack
-    command struct (5 AP entries each). Under KASAN_STACK every stack
-    slot gets redzones and slots are not merged, so the caller's frame
-    grows to 5592 bytes.
-  - After: each helper keeps its own frame, and only one runs per call.
-    Logic is identical.
-- **2.3 Category.** Build fix (stack frame size / `-Werror=frame-larger-
-  than`).
-- **2.4 Quality.** Only a function attribute changes, so the regression
-  risk is essentially zero.
+One receive stopped at 2.9 MB of 5.8 MB and I did not find out why. That
+was before the t2-drop change, with power save off, and it did not
+happen again in the four receives after it.
 
-## Phase 3: Git history
+Not tested: 2.4 GHz, suspend with AWDL up, long runs, other chips.
 
-- **3.1 Blame.** The helpers date from v6.11 (`d29fc6af1ab84`, v14
-  support) and earlier; the v14 struct was touched by `180d52d224cca`
-  (v6.15 era). All of it is present in 7.3.6.
-- **3.2 Fixes: target.** None given. I did not determine when the frame
-  crossed 2048 bytes (growth of the command structs, or newer clang).
-- **3.3 File history.** Recent changes in 7.3.6 (`8cb6c719fa3c0`,
-  `33f6b403ec081`) do not conflict. The patch is patch 11/13 of an
-  iwlwifi-next batch. Patch 10/13, "fix beacon flags compiler warning",
-  is a separate clang fix in `mac-ctxt.c` and is not a dependency.
-- **3.4 Author.** Johannes Berg is the subsystem maintainer.
-- **3.5 Prerequisites.** None. `git apply --check` passes against 7.3.6.
+For the series, if it is useful:
 
-## Phase 4: Mailing list
+Tested-by: Ignacio Gallegos Sánchez <igallaecus@gmail.com> # BCM4364 B3
 
-- **4.1 Submission.** `b4 dig`: a single revision, v1, `[PATCH iwlwifi-
-  next 11/13]`, 2026-10-11. The saved 14-message thread is the cover
-  letter plus 13 patches, with no replies, NAKs or stable discussion.
-- **4.2 Reviewers.** Sent by the iwlwifi maintainer to linux-wireless.
-- **4.3 Bug report.** None linked.
-- **4.4 Series.** The other 12 patches are unrelated. This one stands
-  alone.
-- **4.5 Stable list.** `lei` found no other posting touching `ftm-
-  initiator.c` since 2026-10-01, so no prior stable request.
-
-## Phase 5: Code semantics
-
-- **5.1 Functions changed:** the eight `iwl_mvm_ftm_start_vN()` helpers.
-- **5.2 Callers.** Only `iwl_mvm_ftm_start()`, which is called from the
-  mac80211 `start_pmsr` op (`mvm/mac80211.c:6294`). That op is reached
-  from `nl80211_pmsr_start`, flagged `GENL_UNS_ADMIN_PERM`.
-- **5.3 Callees.** `iwl_mvm_ftm_cmd_*`, `iwl_mvm_ftm_put_target*`,
-  `iwl_mvm_ftm_send_cmd`. Unchanged.
-- **5.4 Reachability.** The bug is a compile failure, so it hits anyone
-  building this config, regardless of runtime path.
-- **5.5 Similar patterns.** `noinline_for_stack` is the standard tool
-  for clang/KASAN frame-size fixes.
-
-## Phase 6: Local tree (v7.3.6)
-
-- **6.1** All eight helpers exist at the same locations (lines 522–954).
-- **6.2** The patch applies cleanly.
-- **6.3** No equivalent fix is present.
-
-Build tests (detached scratch worktree on nvme, removed afterwards):
-
-| Configuration | Unpatched 7.3.6 | Patched 7.3.6 |
-|---|---|---|
-| clang 21, KASAN_STACK=y, WERROR=y, FRAME_WARN=2048 | **build error**,
-`iwl_mvm_ftm_start` frame is 5592 bytes | builds clean; largest frame is
-`iwl_mvm_ftm_start_v14` at 1048 bytes |
-| clang, KASAN_STACK=n | caller frame 832 bytes, no failure | not tested
-|
-| gcc, KASAN_STACK=y | not inlined, largest frame 976 bytes, no failure
-| not tested |
-
-So the failure is specific to clang with KASAN_STACK. Clang only offers
-KASAN_STACK when `!COMPILE_TEST`, which means clang allmodconfig misses
-it. Clang KASAN debug or fuzzing builds hit it, as do randconfigs.
-
-## Phase 7: Subsystem
-
-- iwlwifi is a widely used Intel WiFi driver (IMPORTANT tier). It is
-  actively maintained, and the FTM initiator code is mature.
-
-## Phase 8: Impact and risk
-
-- **8.1 Who is affected:** people building with clang + KASAN_STACK and
-  iwlmvm enabled.
-- **8.2 Trigger:** deterministic at compile time.
-- **8.3 Severity:**
-  - With CONFIG_WERROR: build failure (HIGH for those builders).
-  - Without WERROR: a warning, plus a 5.5 KB stack frame on a netlink-
-    reachable path in debug kernels (MEDIUM).
-- **8.4 Risk vs benefit:** a small benefit for an affected group (clang
-  KASAN builders) at near-zero risk, since only a function attribute
-  changes. Favourable.
-
-## Phase 9: Decision
-
-**For:**
-- Verified build break on this exact tree with a realistic debug config.
-- Build fixes are an explicit stable exception, and frame-size fixes
-  like this are routinely taken.
-- Tiny change, no behaviour change, applies cleanly, written by the
-  subsystem maintainer.
-
-**Against:**
-- Narrow config (clang + KASAN_STACK).
-- No external reporter.
-- No review replies on the list.
-
-**Unresolved:**
-- Which earlier change pushed the frame over 2048 bytes.
-
-**Stable rules checklist:**
-1. Obviously correct and tested: PASS (attribute-only change; I built
-   it).
-2. Fixes a real bug: PASS (reproduced build failure).
-3. Important issue: PASS as a build fix (exception category).
-4. Small and contained: PASS (+29/−20, one file).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (clean).
-
-**Exception category:** build fix.
-
-## Verification
-
-- [Phase 1] Read the upstream commit `9811953945bce` (in
-  `origin/master`, contained in v7.4-rc1): tags as listed above.
-- [Phase 2] Diff read: only `noinline_for_stack` plus re-wrapping on 8
-  static functions.
-- [Phase 3] `git describe HEAD` = v7.3.6. Blame on lines 954–960 points
-  to `d29fc6af1ab84` (2024) and `180d52d224cca` (2025).
-- [Phase 3] The neighbouring series commits were inspected;
-  `b750e75cb9267` is not a prerequisite.
-- [Phase 4] `b4 dig -a`: only v1. Mbox: 14 messages, no replies. The
-  `lei` search found only the series itself.
-- [Phase 5] `git grep`: one caller of `iwl_mvm_ftm_start()`, from
-  mac80211 `start_pmsr`. nl80211 `PEER_MEASUREMENT_START` uses
-  `GENL_UNS_ADMIN_PERM`.
-- [Phase 6] `git apply --check` on v7.3.6: clean.
-- [Phase 6] clang 21 + KASAN_STACK + WERROR, unpatched: `error: stack
-  frame size (5592) exceeds limit (2048) in 'iwl_mvm_ftm_start'`.
-- [Phase 6] Patched, default limit: rc=0, object built. With `-Wframe-
-  larger-than=1024` the largest frame is 1048 bytes (`_v14`).
-- [Phase 6] clang without KASAN_STACK: caller frame 832 bytes. gcc with
-  KASAN_STACK: largest frame 976 bytes, helpers not inlined.
-- [Phase 6] The FRAME_WARN default for 64-bit in this tree is 2048
-  (`lib/Kconfig.debug`).
-- UNVERIFIED: which change first pushed the frame past 2048 bytes;
-  whether common CI or fuzzing setups (e.g. syzbot) set KASAN_STACK with
-  clang.
-
-**YES**
-
- .../intel/iwlwifi/mvm/ftm-initiator.c         | 49 +++++++++++--------
- 1 file changed, 29 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c b/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
-index 8d7f60dcd0270..f40e9e6131fe0 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/ftm-initiator.c
-@@ -519,8 +519,9 @@ static int iwl_mvm_ftm_send_cmd(struct iwl_mvm *mvm, struct iwl_host_cmd *hcmd)
- 	return err;
- }
- 
--static int iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v5 cmd_v5;
- 	struct iwl_host_cmd hcmd = {
-@@ -545,8 +546,9 @@ static int iwl_mvm_ftm_start_v5(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
- 
--static int iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v7 cmd_v7;
- 	struct iwl_host_cmd hcmd = {
-@@ -575,8 +577,9 @@ static int iwl_mvm_ftm_start_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
- 
--static int iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v8 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -601,8 +604,10 @@ static int iwl_mvm_ftm_start_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
- 
--static int iwl_mvm_ftm_start_v9(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
--				struct cfg80211_pmsr_request *req)
-+
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v9(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
-+		     struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v9 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -735,9 +740,10 @@ iwl_mvm_ftm_put_target_v7(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 					      &target->initiator_ap_flags);
- }
- 
--static int iwl_mvm_ftm_start_v11(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v11(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v11 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -807,9 +813,10 @@ iwl_mvm_ftm_put_target_v8(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return 0;
- }
- 
--static int iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v12 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -835,9 +842,10 @@ static int iwl_mvm_ftm_start_v12(struct iwl_mvm *mvm,
- 	return iwl_mvm_ftm_send_cmd(mvm, &hcmd);
- }
- 
--static int iwl_mvm_ftm_start_v13(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v13(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd_v13 cmd;
- 	struct iwl_host_cmd hcmd = {
-@@ -951,9 +959,10 @@ iwl_mvm_ftm_put_target_v10(struct iwl_mvm *mvm, struct ieee80211_vif *vif,
- 	return 0;
- }
- 
--static int iwl_mvm_ftm_start_v14(struct iwl_mvm *mvm,
--				 struct ieee80211_vif *vif,
--				 struct cfg80211_pmsr_request *req)
-+static int noinline_for_stack
-+iwl_mvm_ftm_start_v14(struct iwl_mvm *mvm,
-+		      struct ieee80211_vif *vif,
-+		      struct cfg80211_pmsr_request *req)
- {
- 	struct iwl_tof_range_req_cmd cmd;
- 	struct iwl_host_cmd hcmd = {
--- 
-2.53.0
-
+Thanks,
+Ignacio
