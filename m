@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877807;
-	b=VPOWLvmk5mmjPbKXiH1djEvEMD65+3Nbl1KYjBsj3X/iVoFxqtVPmU4TtxBvmlhhilNz
-	 YQfZuYFz6Z/IjTgdR/ruqWf8seUkX9JLoDVxGofv3yzBxuhXbNNnBk02GK9RwcqeVwdji
-	 PxTT46nVE4guLD7iaWsDKxPJ/bNILxRabp6/RNPWJxMjtRtwfz3FLxTmywKxd0lQEKC/P
-	 KtMWk60z5E/jqgJkA2KI7SC7ypC1Uk6eFmi+VrwNahlv3RfErxGVqhgm4T807smv9v7bu
-	 +UOhGWM2do/J7Dtcd9B6X9YK3M7Ho97AWzOGpaQLnMOiy1aV/rnQdTdqrRpn+Vbud4A==
+	t=1797878675;
+	b=nx5P/TnnbdB7R5urF385PCnPnBO07X0ycz8xnCcWp8A/H702RC8HXJxWREG7ZE1rHpwU
+	 vHXFC+2oaF/TxP+vV+PKnQvK040leVhH3uFjGMl5Ym1SHwcGnREooKEmuiMC2qJH92pvJ
+	 DMn/QCGbugPnLkRb2Yjk3kfjl3nigol+RSoHkV9d2vxcuFq25DzbyitWIZYg7Cu6I9g35
+	 bqKfuRuUn1JFiMcL+BRaV3EpZWnv+7ZGYL+d3+iJLjbqTWzJ+aQaJ+LSsncymcqI70HBh
+	 t8tO8pe9R2ayemQvGwv/KJbFKmec7EOR1v6dzTzE64nMO5E5+iUjVlmXPP/2Q2O6wVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877807;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qAk6gZyy65qI+A4THpJasgeHcnWMfFB1od55rvkb4SQ=;
-	b=dBIwk2la/9E0PYe/X7WDfmMwuVUnNOqTsJc4wzjJH/flwc2z+muNvLrDkBaYJvyduPIY
-	 5jCI5UI15W/rp8qsqbon+1ehh4rnU0c8ryb0Mic+lewhQ3EOXyUj/b0X8NOrzB6cEgJrG
-	 TpmVxK3qqnpunOxAXHlHPCoALCLYj/+d40tzCMuakT86AixTAn4lfErIQIR4kA6Akndno
-	 qClUMwIW9Z7EIuUC80rdxHrCLpgYRzLdFQSDp18Cs3ZncQcRxWAnqygulBJYHQZ5FZqBZ
-	 q2eI8PVhTrPhKaeAoNqtbII6P7ilvOspMjz8ZcTH/LtG3cqTIxDDiK7iTXXjtHwfrwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797878675;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:To:Content-Language:Cc:From:Subject:
+	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
+	 X-Infomaniak-Routing;
+	bh=eLO4swFXDSq22j0OLLyFEQOn16c/TDeI2YGPiHGZs28=;
+	b=P96TH4htaqbswHf2nt9HHr1O633kyCA66xFqtygi2FJ/3i+ye4/DSGS6EAHvaPIalBBA
+	 +crizpXRoGOYLOA3BGMxLLOZh1NSP5q3WSAfxKZ4P9WrmrwNWJBnaAG39pgdjc5nuJ8Al
+	 yX7jEv9T/51DvagKkvSQLoX4AfZvkxYJufhERta2+DWRi+c0q9rDYPlgRVg9N4rtMAXDv
+	 ra1upUVzz7SqX1H2Hxk4Xn2swZiJgV8Q4DMahKA9TTg5kZFdvLVJozpujU0f2ilePdDVx
+	 RPNxLOACaX1fy2Kbyo1qtEp8I60P1tcNt/2cwEgFFcyw3xgBPwWDd+utEd0dcRzraqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ivFoaT9A;
-	arc=none smtp.remote-ip=132.226.202.154
-Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DCBE9606CB57;
-	Mon, 21 Dec 2026 18:30:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCBE9606CB57
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=ik.me;
+	spf=pass smtp.mailfrom=ik.me;
+	dkim=pass header.d=ik.me header.i=@ik.me header.a=rsa-sha256 header.s=20200325 header.b="mGY08P/6";
+	arc=none smtp.remote-ip=83.166.143.170
+Received: from smtp-8faa.mail.infomaniak.ch (smtp-8faa.mail.infomaniak.ch [83.166.143.170])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F6676073B59
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 18:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F6676073B59
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ik.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ik.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=ivFoaT9A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=qAk6gZyy65qI+A4THpJasgeHcnWMfFB1od55rvkb4SQ=;
-	b=ivFoaT9AT1yBcHXCQytboZ9XJQA5qSB3d8yjvirr28lcWN5ubPdOBgj+pbFu5Y
-	Ghyv5tnlKooGVkstXW7rqiGspyP5eFfZt52EHFOPVrc1AreVoWRMUYkENqy0SQZJ
-	d04E1WyyiByaiAwhYzwTQ60YWsYMNXHsOaDtLRXhpbX0M=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgCn3xoocClrJqCLAA--.47255S2;
-	Tue, 22 Dec 2026 02:30:00 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wDnk1klcClrB5MyAQ--.47839S2;
-	Tue, 22 Dec 2026 02:29:59 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: "Toke Høiland-Jørgensen" <toke@toke.dk>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: ath9k: avoid timer_delete_sync() under sc_pm_lock
-Date: Tue, 22 Dec 2026 02:29:57 +0800
-Message-ID: <179787779719.243262.17052792706475944916@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=ik.me header.i=@ik.me header.a=rsa-sha256 header.s=20200325 header.b=mGY08P/6
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jtRxq0g67zvsj
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 19:44:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ik.me; s=20200325;
+	t=1797878670; bh=eLO4swFXDSq22j0OLLyFEQOn16c/TDeI2YGPiHGZs28=;
+	h=Date:To:Cc:From:Subject:From;
+	b=mGY08P/6bKKI+Vcv9PQO8cMkRwRLp6Bk3vrhgUFkmYXovtIlORVuAQI6+5C2M/9r9
+	 o6iMl+jSrF40XkV72SeBSa48myypsfZPQOoCwyN2wUirmo4lA9NB2QcmqEpi5HsbqF
+	 xRYK2O6G0hB2y2p340nngDXtDwDpRK5lgtvB0bL4=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jtRxn6pSjzS21;
+	Mon, 21 Dec 2026 19:44:29 +0100 (CET)
+Message-ID: <f2d0ad70-8083-40dc-bc9a-a05274dddc42@ik.me>
+Date: Mon, 21 Dec 2026 19:44:29 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -60,81 +56,60 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bw4BCgCn3xoocClrJqCLAA--.47255S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJrW3XF4UXw1fXrW7Zw4DXFb_yoW8KF43pr
-	Z8uw13tr18XrW0yrWxZF4kAFyrJ3Z7XFy7uF1kAry8ZrnagF1UtF4ftF90qFWDtan2qFnF
-	qw40yrW3CFZYvFJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkIb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r1j6r4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2
-	z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUICGspRzUDywABs+
+User-Agent: Mozilla Thunderbird
+To: mayo.roettger@gmx.de
+Content-Language: en-US
+Cc: linux-wireless@vger.kernel.org
+From: =?UTF-8?Q?J=C3=B6rgen_Ivarsson?= <jorgen@ik.me>
+Subject: Re: [Regression] brcmfmac ...
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Feedback-ID: :4f6eccc91625854:ham:44e363fb92c7784
+X-Infomaniak-Routing: alpha
 
-ath9k_ps_restore() acquires sc->sc_pm_lock via spin_lock_irqsave() and
-calls ath9k_btcoex_stop_gen_timer(sc), which calls
-timer_delete_sync(&btcoex->no_stomp_timer).  However, the timer
-callback ath_btcoex_no_stomp_timer() itself calls ath9k_ps_wakeup(sc)
-(which acquires sc->sc_pm_lock) and ath9k_ps_restore(sc) at the end of
-the callback.
 
-This causes two deadlocks: a spinlock/timer deadlock if another CPU runs
-ath9k_ps_restore() while ath_btcoex_no_stomp_timer() is waiting on
-sc->sc_pm_lock in ath9k_ps_wakeup(), and a self-deadlock if
-ath_btcoex_no_stomp_timer() drops ps_usecount to zero in its own
-ath9k_ps_restore() call.
+I can confirm the same issue on another MacBook Pro.
 
-Use timer_delete() instead of timer_delete_sync() in
-ath9k_btcoex_stop_gen_timer(), which is only called from
-ath9k_ps_restore().  If ath_btcoex_no_stomp_timer() is already running
-on another CPU, it acquires sc->sc_pm_lock in ath9k_ps_wakeup(), wakes
-the hardware before touching registers, and restores power state when
-done; teardown paths continue to use timer_delete_sync() in
-ath9k_btcoex_timer_pause().
+Hardware and software:
 
-Fixes: 168c6f89a27b ("ath9k_hw: use a software timer for btcoex no_stomp_timer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
----
-Hi maintainers,
+Model: MacBookPro12,1 (MacBook Pro Retina 13-inch, Early 2015)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+WiFi: Broadcom BCM43602 (PCI ID 14e4:43ba)
 
-Thank you very much for your time and review.
+Subsystem: Apple 106b:0133
 
-Best regards,
-Keqin Zhang
+Linux Mint 27
 
- drivers/net/wireless/ath/ath9k/gpio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Kernel: 7.0.0-48-generic
 
-diff --git a/drivers/net/wireless/ath/ath9k/gpio.c b/drivers/net/wireless/ath/ath9k/gpio.c
-index 2dbc7efdd637..d6e695cca5ce 100644
---- a/drivers/net/wireless/ath/ath9k/gpio.c
-+++ b/drivers/net/wireless/ath/ath9k/gpio.c
-@@ -338,7 +338,7 @@ void ath9k_btcoex_stop_gen_timer(struct ath_softc *sc)
- {
- 	struct ath_btcoex *btcoex = &sc->btcoex;
- 
--	timer_delete_sync(&btcoex->no_stomp_timer);
-+	timer_delete(&btcoex->no_stomp_timer);
- }
- 
- u16 ath9k_btcoex_aggr_limit(struct ath_softc *sc, u32 max_4ms_framelen)
+Driver: brcmfmac
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+Firmware: BCM43602/1, version 7.35.177.61
+
+After upgrading to Linux Mint 27, WiFi stopped working.
+
+The kernel logs showed the same DMAR/IOMMU errors reported in this thread:
+
+DMAR: [DMA Read NO_PASID] Request device [03:00.0]
+fault reason 0x06 PTE Read access is not set
+
+This was followed by brcmfmac errors:
+
+brcmf_msgbuf_query_dcmd: Timeout on response
+brcmf_run_escan: error (-12)
+brcmf_cfg80211_scan: scan error (-12)
+
+Adding iommu=pt to the kernel command line restored WiFi functionality 
+immediately.
+
+I can confirm that this workaround works on MacBookPro12,1 with BCM43602.
+
+I hope this additional confirmation is useful for investigating and 
+fixing the regression.
+
+I would also be happy to test a proposed kernel or driver fix.
+
+Best regards
+
+Jörgen Ivarsson
 
