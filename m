@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873657;
-	b=nc5QKkfV0gt1N62R/Xc46cuBEU7Ulho5V/C+4BwF79e1HziMVHcbxEUtw46CMw7IMh1O
-	 OLCjfNIqiQpIcK7mwz6nyL3AXS1i8HOYFmC3cYGkjE2wilkAD7fbILa5UkhlRpCEYFctF
-	 YvxdW1iLHxVdj2IPaZo8CMie7CAqnWnVCht4lGvAS5cGw5DoD4TeScFuSmLHJ1TpPmSXz
-	 YNuxS06en0Fmu11dVtzhMlO133uSvuUKyo4RMN5tRJWwZaj6je646UaxsD6uVaZCzLrSt
-	 7VeFfzPCq/RCFqELpK3WFotiiGqyIDawn0b5saWROZzAr1QBkmiNttUhpZM6D9bpTsQ==
+	t=1797873674;
+	b=OUYBjhGHV53bjQzdzZLa+QL/vqmS9yacBmyHyzMwtY0byQTdhZoNG9H+R0O+/lRHtJTV
+	 +yzglZ3Bmn6KIwuzMJT8lLQ7XTbVNo3F9+tFzvUg0x6QHFBpkRUynyl3dvH2ljQzWxWYQ
+	 vIcTzB7vBmKDe1wE8v9VSU4XgUVcIdPbBnoLIwTLYL93NrKgIoZw471m6E/CjhIgd8IMm
+	 aYyhXKB1mfLgnOB/KUKjR7QiMtB02jj3gs/xanq6oQFm9p6kyPBztQNQrkvz3uQCZs8cP
+	 jCApCe2D4IW1wjPsOk1B0GH78UrnmiTLdGrjcM9+wcZatUoUkqkX1/ETAtRwMK33Wsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873674;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=SIAtiSCjdkG1PWnhinboOSLVZmuB5NcPbOIm+2dOmZo=;
-	b=vA1cepvdjV8up5P6ICa03z4513R9si1I8mxqWtt+gIuLvKHZ/+mQqk6W7SXryUbHGAbG
-	 Q0ITbKDFCjZscI9gBVX2znSnDyjuQ7S/LKHh9weiqIZf3Stzbz2aHSHJfQbMOS0Ii9TEw
-	 Yq6eo33yvC8YMW/UGXEuk7TKJQyvGZpq4EPS6rPmzr2T+3kGQ7BMIHTS7aK4Pt7oPQdeA
-	 FCO/kLpb1L+gYLoSQju/8LCMvD0ZR6srvGAHU01mv4GtjdU5JkZuZ+BTpOkRhUwgOLNRc
-	 uvnATHtIAWUBis2eqrUoGDkRFqZ0D9uoOW+MWw4ANHzfRvw83X/wJ8Aw99LEGMD+puQ==
+	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
+	b=YBD1mcuNa/EHlG7e6DkERai7l+Gl+JUwFdzjsovjaOGLuTvUAZMfM7Ob2fC6vk2V3Dr0
+	 Y/WHcmD5jDLna59IajK1rTqbukKekuMeRaKTBmLL8p2nxmFXFrk+gQeY+4tgmFnyeH6c0
+	 OnMOiuDbzA0wGIbtaFc7/s5u+C2w2XL+wUBSQDAr5gsMXCGRebehouxbnt70wRlQwiIMf
+	 bx+BStIILj+DTf1FG1P2S/hQsEYxKkMz8oIaQcUiPnAI+8h4Z82QmtImMTNIA/iEOStt3
+	 qqsJ4XhT3UturyTZk9qPKFATkUAYglIDoT2QMf+y21/1v3rGo6StK4Q/owHetIVJDaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RibAQU0i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F840607C6A9;
-	Mon, 21 Dec 2026 17:20:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8C3607D6F7;
+	Mon, 21 Dec 2026 17:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RibAQU0i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 999521F000E4;
-	Mon, 21 Dec 2026 17:20:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QTxQLV3Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9835A1F000E7;
+	Mon, 21 Dec 2026 17:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873657;
-	bh=SIAtiSCjdkG1PWnhinboOSLVZmuB5NcPbOIm+2dOmZo=;
+	s=k20260515; t=1797873674;
+	bh=Vc5GczuijIBlBQlESD6OEPFBZ1V+RnPBEWIHvCANoDA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RibAQU0ikhO8stYg2+onkFHD+a6C+0BtGOybmZswmk5x93uI97rrpHek8qFfiLUHr
-	 QCm/2jdm8GEPa6R47DJj+AzPtHWpwvmT5aGRZiAjhbiLCRIWzBQ+vJJzg8K2Gk0KM0
-	 kopte21UKdK03UPrzUzJ9QeSNm6jk38YPQC1Di9VLU1K9Wo5gU5HiJwAcHcqkqvxC6
-	 culvEyd69m/sdeq/m+hdEgEFY15nFe+6IuDbL45iu5DPrkOl4Vxww482arHeXZXoQ8
-	 prE86jddwh6pK0Upgu+nWoXlz8zjkAsGHE+OkHamky1LYfn5l/FvIBP9QZf6yw9AVO
-	 nQlw9Ho5/QAMA==
+	b=QTxQLV3QR9NCBjYdR2FP54bZD+b5iNu/Y/Z/SyDB+uZRIMMJNcgO8oxAh+z7PkYoe
+	 X/9FEFVSNE7pnpzODZNwr9v/TBn152HclgpniKE+J7bCDfFP7ltwJxX56iHpJiCGH2
+	 xIHG2lKyvukL/hN93StFj8dWc9haYI/YNvQ31iH4yLzbVIvqasp1KxQmLNM2aXhJXe
+	 jiV23IJJB1NYhegPwbfJ8z5XGAsPi4s1h2N7cWFcPpTE7SSIDOFajG1qRaXZ4T6dQh
+	 RYLCyfRGI+hXGpgG6vdJQTrjqhaF0er6Ubc5xh2e0vcZujX9OIKEDLhfNGqtYeDmdH
+	 e9Q/No1mnnwIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Felix Fietkau <nbd@nbd.name>,
-	Johannes Berg <johannes.berg@intel.com>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
 	kvalo@kernel.org,
 	davem@davemloft.net,
@@ -54,9 +54,9 @@ Cc: Felix Fietkau <nbd@nbd.name>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: mac80211_hwsim: reserve headroom for software encryption
-Date: Mon, 21 Dec 2026 11:52:45 -0500
-Message-ID: <20261221171316.1184659-250-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: detect BT HID activity from scoreboard
+Date: Mon, 21 Dec 2026 11:52:54 -0500
+Message-ID: <20261221171316.1184659-259-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,325 +75,310 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Felix Fietkau <nbd@nbd.name>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 6832075ed4efdab62f9c7f4889496151624387ec ]
+[ Upstream commit 98ded88f18c0012d213351e01c4fc83aebb59be6 ]
 
-mac80211_hwsim accepts CCMP and GCMP keys in mac80211_hwsim_set_key()
-and encrypts unicast data frames itself in mac80211_hwsim_tx(), through
-ieee80211_encrypt_tx_skb(). It asks mac80211 to reserve tailroom for the
-MIC, but not headroom for the CCMP or GCMP header.
+The BT scoreboard reports HID activity on a dedicated bit, but the
+driver only mirrored the A2DP, PAN and HFP activity bits into the BT
+link info. HID was therefore never marked present, so coexistence
+decisions that depend on an active HID device treated it as absent.
 
-Reserve the header as driver headroom.
+Read the HID activity bit alongside the other profile bits so that an
+active HID link is reflected in the BT link state.
 
-Signed-off-by: Felix Fietkau <nbd@nbd.name>
-Link: https://patch.msgid.link/20260930084729.3000295-1-nbd@nbd.name
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-13-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `6832075ed4ef` to the checked-out v7.3.6 tree.** Its hwsim
-driver can drop encrypted frames because fast transmit leaves too little
-room for the encryption header. A user measured 100% packet loss before
-the one-line fix and 0% afterward. I verified that the relevant buffer-
-sizing and encryption functions match this checkout, that the patch
-applies unchanged, and that the patched v7.3.6 driver object builds. The
-runtime test was the reporter’s. [Regression report and test
-results](https://lore-kernel.gnuweeb.org/regressions/c49badd916f72b505cc
-e70ff68df6ab2e776654c.camel@sipsolutions.net/T/)
+I recommend backporting `98ded88f18c0` to the checked-out **Linux
+v7.3.6** tree (`1a0388846138e`). When a Bluetooth scoreboard update is
+the only indication that HID became active, this driver can select the
+idle coexistence policy for an active HID link. The two-line patch
+applies cleanly and corrects that decision. A local test also confirmed
+the reverse transition: clearing the HID bit restores the idle policy.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: mac80211_hwsim`. Action `reserve`.
-  The driver declares the transmit headroom it needs to encrypt a frame.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Felix
-  Fietkau <nbd@nbd.name>`, `Link:
-  https://patch.msgid.link/20260930084729.3000295-1-nbd@nbd.name`, and
-  `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There are no
-  other trailers. [Original submission](https://patch.msgid.link/2026093
-  0084729.3000295-1-nbd@nbd.name)
-- **1.3 Record:** The author explains that hwsim accepts CCMP and GCMP
-  keys and handles encryption during transmit. It requests space at the
-  end of the packet for the message integrity code, but omits the space
-  needed at the front for the encryption header. The message gives no
-  affected version, trace, or observed packet-loss rate.
-- **1.4 Record:** This is a correctness fix. The understated subject
-  describes the buffer reservation. The cipher code establishes the
-  consequence of omitting it: a warning and a dropped frame. [Local
-  cipher checks](/home/sasha/linux-cve/net/mac80211/wpa.c:462)
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `wifi: rtw89: coex`. The verb is “detect.” The
+intent is to recognize Bluetooth HID activity reported by the
+scoreboard. |
+| 1.2 Tags | `Signed-off-by: Ching-Te Ku <ku920601@realtek.com>` and
+`Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>`. The only other
+trailer is the `Link:` to the [original submission](https://patch.msgid.
+link/20260916072238.62574-13-pkshih@realtek.com). |
+| 1.3 Body | The author identifies a missing profile bit in scoreboard
+decoding. The claim that HID was “never marked present” applies
+specifically to that path. The local Bluetooth-info message handler
+independently sets `hid->exist` from `btinfo.lb2.hid`. The message gives
+no affected release, trace, or observed peripheral symptom. [Bluetooth-
+info parser](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:9068) |
+| 1.4 Hidden fix | This corrects an existing policy input. The tree
+already implements HID-specific coexistence actions and already consumes
+the field this patch updates. [Policy selection](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:6744) |
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file,
-  `drivers/net/wireless/virtual/mac80211_hwsim_main.c`, one insertion,
-  zero deletions. The only modified function is
-  `mac80211_hwsim_new_radio()`.
-- **2.2 Record:** Before the change, a new hwsim radio leaves
-  `hw->extra_tx_headroom` at its zero-initialized value. The patch sets
-  it to `IEEE80211_CCMP_HDR_LEN` before hardware registration. This is
-  radio initialization. The existing fast-transmit path then includes
-  that value when sizing each buffer. [Radio
-  initialization](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:5907) · [Fast-
-  transmit sizing](/home/sasha/linux-cve/net/mac80211/tx.c:3866)
-- **2.3 Record:** The bug is an undersized transmit buffer. Both CCMP
-  and GCMP need eight bytes of headroom. Both cipher functions check the
-  available space before pushing the header. A failed check propagates
-  as `TX_DROP`, then `-EINVAL`, and hwsim frees the unsent frame.
-  [Header lengths](/home/sasha/linux-cve/include/linux/ieee80211.h:1925)
-  · [Encryption helper](/home/sasha/linux-cve/net/mac80211/tx.c:5614) ·
-  [Driver drop path](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:2128)
-- **2.4 Record:** The value matches both cipher requirements and uses an
-  existing driver field. The trade-off is that hwsim declares eight
-  bytes of headroom for all its transmit frames, including unencrypted
-  ones. A buffer that already has enough room needs no expansion for
-  this change. [Field contract](/home/sasha/linux-
-  cve/include/net/mac80211.h:3176) · [Buffer resize
-  logic](/home/sasha/linux-cve/net/mac80211/tx.c:2055)
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
+with **2 additions and 0 deletions**. The two hunks touch `enum
+btc_b2w_scoreboard` and `_update_bt_scbd()`. |
+| 2.2 Before and after | The first hunk names bit 23 `BTC_BSCB_HID_ACT`.
+The second assigns its Boolean value to `bt_2g->hid_desc.exist`
+alongside A2DP, PAN, and HFP. Previously, a scoreboard refresh preserved
+whatever HID value was there before. [Local decode
+site](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7884) |
+| 2.3 Mechanism | This is a stale-state bug in the normal update path.
+It works in both directions: the driver can miss HID activation or
+retain HID after the scoreboard reports inactivity. |
+| 2.4 Quality | The assignment follows the three neighboring decoders.
+It adds no allocation, lock, I/O, or interface change. The material risk
+is that a stale scoreboard with bit 23 clear can overwrite HID state
+previously learned from Bluetooth-info. |
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Line blame and the introducing diff identify
-  `a536be923191`, which moved CCMP/GCMP transmit encryption into hwsim
-  and requested only tailroom. Ancestry checks place its first mainline
-  release at v7.1 and confirm it is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. I inspected
-  the introducing commit identified by blame. A later local fix,
-  `ad3d4d3d897f`, handles a missing `skb->dev` in the encryption helper.
-  Its diff changes interface lookup and leaves buffer sizing unchanged.
-- **3.3 Record:** The recent local file history includes TX-status link
-  reporting (`f15350104130`) and shutdown handling (`87840d4a3a21`).
-  Neither supplies encryption headroom. The candidate has one hunk and
-  was submitted individually.
-- **3.4 Record:** Felix Fietkau previously contributed hwsim multi-radio
-  support (`d2601e34a102`). `MAINTAINERS` lists him for mt76 and
-  Johannes Berg for mac80211, including hwsim. [mac80211
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:15661) · [mt76
-  maintainership](/home/sasha/linux-cve/MAINTAINERS:16742)
-- **3.5 Record:** The encryption helper, headroom field, header
-  constant, and fast-transmit sizing logic are all present locally. The
-  patch requires no prerequisite backport.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `04e91bb237a43` added PAN and HFP alongside A2DP.
+`36f90091ee57d` established the current per-radio assignments. Both
+first appeared in the v7.3 development cycle and are ancestors of this
+checkout. That dates the current code layout. The first firmware release
+to report HID in bit 23 is unverified. |
+| 3.2 Fixes target | There is no `Fixes:` trailer. Blame and the
+introducing diffs establish the history of the neighboring assignments.
+|
+| 3.3 Related changes | Local history includes `cf7f33eb04618` for
+Bluetooth-info parsing and `dd7e70e76bf63` for profile-based low-power
+control. Neither decodes scoreboard HID. The candidate was submitted as
+patch 12/15. |
+| 3.4 Author | Ching-Te Ku regularly contributed to this code, including
+both changes above. `MAINTAINERS` names the second signatory, Ping-Ke
+Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
+cve/MAINTAINERS:23045) |
+| 3.5 Dependencies | The local tree supplies every field and function
+the patch needs. A later upstream change, `d6c34b67ad5c1`, repairs
+scoreboard acquisition on non-firmware-event paths. That change is
+absent locally. It matters for the stale-cache risk, but the HID decode
+works independently on an incoming scoreboard event. |
 
-### Phase 4 — Mailing lists
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the original submission by exact
-  patch ID. It found one revision, v1, dated September 30, 2026. The
-  retrieved submission thread contains one message and no review
-  replies. [Original
-  patch](https://patch.msgid.link/20260930084729.3000295-1-nbd@nbd.name)
-- **4.2 Record:** Felix sent the patch to `linux-
-  wireless@vger.kernel.org` and copied Johannes Berg. Berg signed the
-  commit as maintainer. There is no formal `Reviewed-by:` or `Tested-
-  by:` trailer.
-- **4.3 Record:** In a separate thread, Loïc Kassel reported that
-  forwarded CCMP traffic to a simulated station lost all ten test pings
-  and generated ten warnings. After applying the one-line change to a
-  Fedora v7.2.11 hwsim module, he reported zero loss and zero warnings.
-  He disclosed an unrelated beacon-timer change in the test module. I
-  found one independent reporter for this regression. [Reporter’s test
-  and conditions](https://lore-kernel.gnuweeb.org/regressions/c49badd916
-  f72b505cce70ff68df6ab2e776654c.camel@sipsolutions.net/T/)
-- **4.4 Record:** The submission was a standalone `[PATCH wireless-
-  next]`. The reporter tested the headroom change individually.
-- **4.5 Record:** Kassel requested stable consideration. Berg explicitly
-  declined to pursue it because the issue affects only hwsim. Thorsten
-  Leemhuis suggested the reporter could ask the stable team for a 7.3.y
-  backport with the test evidence. Berg’s objection is the strongest
-  evidence against inclusion. It concerns the affected population.
-  [Stable discussion](https://lore-kernel.gnuweeb.org/regressions/be2e5d
-  c3-d41a-4277-b881-1591cc89d026@leemhuis.info/T/)
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID. It
+found one revision, v1. The retrieved thread contains the maintainer’s
+series-application reply. It contains no patch-specific objection, test
+report, or stable nomination. [Original
+patch](https://lore.kernel.org/linux-
+wireless/20260916072238.62574-13-pkshih@realtek.com/) |
+| 4.2 Participants | Ping-Ke Shih submitted the patch to `linux-
+wireless@vger.kernel.org`, copying Ching-Te Ku. The maintainer’s sign-
+off and reply establish involvement. The patch carries no separate
+`Reviewed-by:` or `Tested-by:` trailer. |
+| 4.3 Bug report | The linked message is the patch itself. Archive
+searches located the patch and series discussion. A separate user
+report, affected-user count, or measurement of HID disruption remains
+unverified. |
+| 4.4 Series | The cover letter identifies RTL8922DE coexistence as the
+series focus. Patch 11 changes per-band Hi-LNA handling and patch 13
+checks firmware statistics. The HID patch applies and builds
+independently of both. [Series cover
+letter](https://lore.kernel.org/linux-
+wireless/20260916072238.62574-1-pkshih@realtek.com/) |
+| 4.5 Stable discussion | Stable-archive searches for the exact subject,
+`BTC_BSCB_HID_ACT`, and the HID-scoreboard description returned no
+matches. |
 
 ### Phase 5 — Code semantics
 
-- **5.1 Record:** `mac80211_hwsim_new_radio()` is the sole changed
-  function.
-- **5.2 Record:** It has two direct callers. `init_mac80211_hwsim()`
-  creates the initial radios, and `hwsim_new_radio_nl()` handles a
-  userspace request to create another. Both receive the fix.
-  [Initialization caller](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:7633) ·
-  [Netlink caller](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6966)
-- **5.3 Record:** The constructor obtains the hardware structure through
-  `ieee80211_alloc_hw_nm()` and later passes it to
-  `ieee80211_register_hw()`. The new assignment falls between those
-  calls. `__ieee80211_xmit_fast()` reads the driver’s field directly and
-  accounts for it before pushing the frame header.
-  [Allocation](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:5704) ·
-  [Registration](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:6143) · [Fast
-  transmit](/home/sasha/linux-cve/net/mac80211/tx.c:3881)
-- **5.4 Record:** Network-device transmission can take mac80211’s fast
-  path. Hwsim receives frames through its TX callback or its queue-
-  dequeue loop. For keyed unicast data, `mac80211_hwsim_tx()` calls
-  `ieee80211_encrypt_tx_skb()`, which dispatches to the software cipher.
-  The reporter observed the failure on forwarded userspace traffic.
-  [Network-device entry](/home/sasha/linux-cve/net/mac80211/iface.c:974)
-  · [Hwsim queue path](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:2312) ·
-  [Reported traffic](https://lore-kernel.gnuweeb.org/regressions/c49badd
-  916f72b505cce70ff68df6ab2e776654c.camel@sipsolutions.net/T/)
-- **5.5 Record:** GCMP has the same guard and eight-byte requirement as
-  CCMP. A search of the wireless drivers found both calls to
-  `ieee80211_encrypt_tx_skb()` in hwsim. The other call handles non-
-  unicast-data frames later in the same function. [GCMP
-  guard](/home/sasha/linux-cve/net/mac80211/wpa.c:677) · [Second hwsim
-  call](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:2220)
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `_update_bt_scbd()` is the sole modified
+function. It updates the selected Bluetooth radio’s 2.4 GHz link
+information. [Function body](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7808) |
+| 5.2 Callers | There are three direct callers. `rtw89_btc_c2h_handle()`
+handles a Bluetooth scoreboard event, `btc_fw_event()` reconciles
+firmware report readback, and `_run_coex()` refreshes cached state
+during initialization or radio-state changes. [Event
+handler](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:9809) · [Report
+readback](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:3599) · [Initialization
+and radio state](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8476) |
+| 5.3 Callees | The function can call `_reset_btc_var()` when Bluetooth
+re-enables and calls `_update_bt_ctrl_lps()` after decoding. The latter
+checks A2DP, HFP, and PAN. The verified HID effect is in coexistence
+policy selection. [Low-power control](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:7779) |
+| 5.4 Reachability | Firmware work dispatches the scoreboard event to
+`rtw89_btc_c2h_handle()`, which decodes it and calls `_run_coex()`. In
+the 2.4 GHz station path, `_action_by_bt()` can dispatch an HID-only
+profile to `_action_bt_hid()` and an empty profile to
+`_action_bt_idle()`. Those actions program coexistence policy. This is
+an ordinary device-event path. [Firmware dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/fw.c:9144) · [Station
+dispatch](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:8604) · [HID
+action](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/coex.c:5846) |
+| 5.5 Sibling patterns | The scoreboard uses the same Boolean assignment
+for the three neighboring profiles. The separate Bluetooth-info parser
+updates all four, including HID. This explains why the fault depends on
+which report supplies the latest state. |
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
-  `1a0388846138`. The local driver accepts all four CCMP/GCMP key
-  variants, requests tailroom, enables fast transmit, and omits driver
-  headroom. [Local key handling](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:2085) · [Local
-  radio settings](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:5907)
-- **6.2 Record:** `git apply --check --verbose` succeeded with a 36-line
-  offset and no edits. I applied the unchanged diff to a temporary copy
-  of the v7.3.6 sources and built `mac80211_hwsim.o` against this
-  checkout’s generated headers. The checkout’s `.config` disables hwsim,
-  so I enabled it as a module for the isolated object build. I did not
-  load the driver or run a local traffic test.
-- **6.3 Record:** Local source and path-limited history show no
-  equivalent reservation. I also compared the upstream v7.2.11 tag
-  underlying the reporter’s test with local `HEAD`. The fast-transmit,
-  resize, encryption-helper, CCMP, GCMP, and hwsim key-setting function
-  bodies are identical. The differences in `mac80211_hwsim_tx()` concern
-  TX-status link reporting.
+| Step | Record: |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned `v7.3.6`, and the
+Makefile reports `7.3.6`. The local scoreboard block updates A2DP, PAN,
+and HFP and omits HID. |
+| 6.2 Backport difficulty | **Clean apply.** `git apply --check
+--verbose` accepted both hunks. The second moved by 71 lines with intact
+context. Both the original and patched `coex.c` compiled as kernel
+objects against the local v7.3.6 build headers. |
+| 6.3 Equivalent fix | Inspection of the decoder and path-limited
+history found no equivalent scoreboard assignment. Bluetooth-info can
+supply HID state separately, but it cannot correct the decision made on
+a scoreboard-only transition. |
 
 ### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL.** `CONFIG_MAC80211_HWSIM` is a virtual
-  radio driver used to test wireless networking, including hostapd and
-  wpa_supplicant. The edit is confined to that driver.
-  [Kconfig](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/Kconfig:1) · [Driver
-  documentation](/home/sasha/linux-
-  cve/Documentation/networking/mac80211_hwsim/mac80211_hwsim.rst:20)
-- **7.2 Record:** The path-limited 20-commit history shows active
-  maintenance, including TX status, queue draining, and radio shutdown
-  fixes. Blame establishes the age of this specific regression
-  independently of that activity.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT, driver-specific.** This is Realtek Wi-
+Fi/Bluetooth radio coexistence. The local tree includes RTL8922DE
+support, the hardware named in the series. [Driver
+Kconfig](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/Kconfig:175) |
+| 7.2 Activity | The latest 20 local rtw89 commits show active
+maintenance, including coexistence, firmware parsing, USB, and Kconfig
+fixes. The recent local `coex.c` GPIO-MUX fix touches a different part
+of the file. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is users of configured hwsim
-  radios sending encrypted traffic. The demonstrated impact is loss of
-  connectivity on a simulated wireless link.
-- **8.2 Record:** The verified trigger is forwarded CCMP traffic taking
-  fast transmit with insufficient buffer space. It was repeatable in the
-  reporter’s setup. Creating a radio through netlink requires
-  `CAP_NET_ADMIN` in the relevant user namespace. The reporter’s
-  traffic-generating process privileges were not established.
-  [Permission check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-  · [Traffic test](https://lore-kernel.gnuweeb.org/regressions/c49badd91
-  6f72b505cce70ff68df6ab2e776654c.camel@sipsolutions.net/T/)
-- **8.3 Record:** **HIGH functional impact within the affected setup.**
-  Every test packet was lost. The code checks space before writing the
-  header, and the evidence establishes a warning and packet drop. It
-  does not establish memory corruption or a security vulnerability.
-- **8.4 Record:** **High benefit for affected users, low regression
-  risk.** The change restores the tested traffic path using one existing
-  driver field. The cost is a possible buffer expansion for hwsim
-  packets with tight headroom. The patch changes neither shared cipher
-  code nor a userspace interface.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of scoreboard-capable rtw89 hardware whose
+Bluetooth firmware reports HID activity in bit 23. The RTL8922D chip
+data enables scoreboard support. [Chip data](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3777) |
+| 8.2 Trigger | A scoreboard reports a different HID state from the
+cached one, and coexistence policy consults the profile before a
+separate Bluetooth-info update corrects it. The event comes from
+firmware. Field frequency and direct unprivileged control were not
+established. |
+| 8.3 Severity | **MEDIUM, functional.** A focused test reproduced idle
+policy for an HID-only report, plain A2DP policy for an A2DP-plus-HID
+report, and retained HID policy after HID cleared. The patch corrected
+all three. Physical input loss or latency was not measured. |
+| 8.4 Balance | **Moderate benefit, low risk.** The change corrects a
+reproducible policy error in two lines. The main caveat is the local use
+of cached scoreboard data on radio-state changes. Firmware coverage and
+hardware behavior on that path remain unverified. |
 
 ### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for inclusion is the independent before-and-
-  after test, matching local failure path, exact header size, clean
-  application, and successful object build. Evidence against is the
-  simulator-only scope, Berg’s stated position, and the small allocation
-  cost. Runtime behavior on this exact checkout, GCMP-specific traffic
-  results, and wider incidence remain unverified. Fast transmit passes
-  `ENCRYPT_NO` to its resize helper, so this patch establishes the
-  headroom guarantee only. The successful CCMP test is evidence for the
-  reported case. [Resize logic](/home/sasha/linux-
-  cve/net/mac80211/tx.c:2055) · [Fast-transmit call](/home/sasha/linux-
-  cve/net/mac80211/tx.c:3881)
-- **9.2 Record:** Applying the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Both headers are eight bytes.
-  Independent CCMP test passed. Local patched object built. |
-  | Real user-visible bug | PASS | Forwarded traffic was lost and the
-  kernel warned on every test packet. |
-  | Important issue | PASS | Complete loss of connectivity on the tested
-  path. |
-  | Small and contained | PASS | One added assignment in one driver
-  constructor. |
-  | No new feature or API | PASS | Uses the existing `extra_tx_headroom`
-  field. |
-  | Applies to this tree | PASS | Unmodified upstream diff applied and
-  compiled. |
-
-- **9.3 Record:** No exception category is needed. This is a
-  demonstrated functional regression.
-- **9.4 Record:** The complete traffic failure, independent test, and
-  clean one-line fix outweigh the limited user population. I recommend
-  inclusion in this checkout.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** the local omission, reachable policy consumer,
+reproduced wrong actions, clean application, and successful compilation.
+**Against:** a clear bit can replace an earlier Bluetooth-info value
+even when the cached scoreboard is stale. **Unresolved:** firmware
+coverage, event frequency, and end-user symptom severity. |
+| 9.2 Stable rules | **1. Correct and tested — PASS** for the decode and
+policy dispatch in a focused software test. **2. Real bug — PASS**
+because valid scoreboard data produces the wrong driver action. **3.
+Important issue — PASS** as a functional hardware-policy error of medium
+severity. **4. Small and contained — PASS**, two additions in one file.
+**5. No new feature or API — PASS**, existing HID state and policy. **6.
+Applies locally — PASS**, clean application and object build. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This is a correction to an
+existing driver’s interpretation of hardware state. |
+| 9.4 Decision basis | The demonstrated benefit is correct coexistence
+policy selection on a valid scoreboard event. That is sufficient to
+backport the patch to this tree without assuming a crash, a security
+impact, or a particular peripheral symptom. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked repository root, `HEAD`, Makefile version, and `git
-describe`. The matching project directory had no memory index. A subject
-search scoped to the driver on `origin/master` located the commit. `git
-show` confirmed its text and trailers. |
-| 2 | `git show --numstat` and the full hunk confirmed `+1/−0`. Read the
-field definition, cipher constants, allocation, resize, guard, and drop
-paths. |
-| 3 | Ran line-range blame, inspected both historical fixes, checked
-ancestry against release tags and `HEAD`, and reviewed path-limited file
-and author histories. Checked maintainer entries. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after the
-tool rejected combining those modes. Read the original mbox and the
-five-message regression thread. Direct web access to the original link
-and lore search endpoints failed. `b4` and the archived thread supplied
-the messages, recipients, test results, and stable discussion. |
-| 5 | Semcode was unavailable. Used source searches and function reads
-to verify constructor callers, driver callbacks, TX dispatch, both
-cipher guards, and related driver use. |
-| 6 | Checked local code, recent file history, ancestry, and the
-upstream diff with `git apply --check`. Compared the relevant tagged
-function bodies. Built the patched driver in a temporary directory.
-`file` and `nm` confirmed the relocatable object and driver symbol. The
-tracked driver sources remained unchanged. |
-| 7 | Read Kconfig, driver documentation, `MAINTAINERS`, and the latest
-20 path-limited subsystem commits. |
-| 8 | Cross-checked the reported loss and recovery against the local
-error returns, buffer-sizing logic, and netlink capability check. Exact-
-tree runtime behavior, GCMP runtime results, unprivileged triggering,
-and prevalence remain unverified. |
-| 9 | Read the checked-out stable rules and evaluated the six requested
-criteria against the code, build, and reporter’s test. |
+- **Phase 1.** Located the commit by its message ID in path-limited
+  upstream history. `git show` confirmed the author, subject, body, and
+  three trailers.
+- **Phase 2.** `git diff-tree`, blob comparison, and `--numstat`
+  confirmed the supplied preimage and postimage, both hunks, and the
+  `+2/−0` scope.
+- **Phase 3.** Blamed the enum, profile assignments, Bluetooth-info
+  writer, and HID policy reader. Inspected the introducing commits, file
+  history, author history, and `MAINTAINERS`. Release-tag ancestry
+  checks dated the current layout to v7.3. `git show` and ancestry
+  checks confirmed the later non-event scoreboard fix is absent from
+  `HEAD`.
+- **Phase 4.** Ran `b4 dig` in its default, revision, recipient, and
+  mbox modes. Read the cover letter, patch, and series reply. Direct web
+  and HTML archive fetches failed, including with HTTP 403. The mbox was
+  retrieved successfully, and public-inbox searches returned the
+  wireless series and no matching stable discussion.
+- **Phase 5.** Used `git grep` and source inspection to trace all three
+  direct callers, firmware dispatch, the separate HID writer, and the
+  policy branches. Semcode was unavailable.
+- **Phase 6.** Verified the tag, Makefile version, and local decoder.
+  Ran `git apply --check --verbose`, applied the patch to a temporary
+  copy, and built the original and patched `coex.o`. The checkout’s
+  `.config` disables rtw89, so these were explicit object builds.
+- **Phase 7.** Checked the driver Kconfig, RTL8922D scoreboard
+  capability, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Compiled and ran the actual profile assignments and
+  `_action_by_bt()` dispatch in a host test with stubbed hardware
+  actions. It exercised all 16 combinations of HID, A2DP, PAN, and HFP
+  with both prior HID values. **Stale HID results fell from 16/32 to
+  0/32.** The three sibling profiles decoded correctly in both versions.
+  These counts describe test cases, not field incidence.
+- **Phase 9.** Compared the results with the checked-out stable rules.
+  On-device behavior, firmware-by-firmware bit support, and peripheral
+  latency remain unverified.
 
 **YES**
 
- drivers/net/wireless/virtual/mac80211_hwsim_main.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-index 7b9843dc233af..d6db56d5e9847 100644
---- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-+++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -5909,6 +5909,7 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index 5ef548339d2ad..8962b46dfe91b 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -517,6 +517,7 @@ enum btc_b2w_scoreboard {
+ 	BTC_BSCB_BT_CONNECT_56G = BIT(17),
+ 	BTC_BSCB_BT_LNAB0_56G = BIT(18),
+ 	BTC_BSCB_BT_LNAB1_56G = BIT(19),
++	BTC_BSCB_HID_ACT = BIT(23),
+ 	BTC_BSCB_BT_15DOT4 = BIT(24),
+ 	BTC_BSCB_BT_PROTECT = BIT(27),
+ 	BTC_BSCB_PAN_ACT = BIT(28),
+@@ -7897,6 +7898,7 @@ static void _update_bt_scbd(struct rtw89_dev *rtwdev, u8 bid)
+ 		bt_2g->a2dp_desc.exist = !!(val & BTC_BSCB_A2DP_ACT);
+ 		bt_2g->pan_desc.exist = !!(val & BTC_BSCB_PAN_ACT);
+ 		bt_2g->hfp_desc.exist = !!(val & BTC_BSCB_HFP_ACT);
++		bt_2g->hid_desc.exist = !!(val & BTC_BSCB_HID_ACT);
  
- 	hw->queues = 5;
- 	hw->offchannel_tx_hw_queue = 4;
-+	hw->extra_tx_headroom = IEEE80211_CCMP_HDR_LEN;
- 
- 	ieee80211_hw_set(hw, SUPPORT_FAST_XMIT);
- 	ieee80211_hw_set(hw, CHANCTX_STA_CSA);
+ 		bt->lna_constrain = 4 + !!(val & BTC_BSCB_BT_LNAB0) +
+ 				    !!(val & BTC_BSCB_BT_LNAB1) * 2;
 -- 
 2.53.0
 
