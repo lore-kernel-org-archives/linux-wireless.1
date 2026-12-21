@@ -1,91 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797835592;
-	b=QqgYA5yzvvCX/jAXODYLAALoC02QGy79fSFqt3KWJWfYlxkRSDbxDjJwPJcM1laNKpM1
-	 3kDc6+2lq9rZgbJta769ugNcWnNicCXU5O4GbMkVVbg9Ai6I8Eqo6QmWAV/D2PiAI8mto
-	 5BxDVMRXOZWASLtHOnepnNJvpCqswWiAW96dXmCDPYiJHB/pH1TxBpLxKpg/wCcv8sfN5
-	 26Vs2sVztLnnkYb2jgXwM3aEEkKoTRqpjZeq40dovotnouIrU9WE5NqYqQ3Qx3PZ3pKlg
-	 iCo8bggIMTLLVKl/R2RYsfFOgAwIE7snLA7+FH6JeweKFu5gBLi3viUc52xbbLIH7sQ==
+	t=1797836972;
+	b=xZcrb3qYUm846JtvMxkvqi5Y2cDImOyqbpLEKViscOVH4M8d+WIYRdT/FRXZ8/L/LCc8
+	 lLthZfXAmObtwTw4zCt1X2G224kFVF73ZF1EW6ELY8eiCRH9cg4CJOk7XUmafN4rowN4g
+	 p8q/ZX1L+NVsDRhbVjNf0pJIPdyzHUOEG16/kBhv/QJVBVKiorWVDmcPKqfeyPmiuolsD
+	 qFqvEqidL73s50GheTnkrf9tSkzff+GPHE925d/dPUKSzs7vk45L9oamPhT+EKoRhDNrC
+	 lVC1Wq81b6KcantVv5/Ogfq/O9ptC9SDls9ZvaxN+p5NYIW7TaksRasjbkuBjNVUpcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797835592;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
-	b=pAsotXZv4X5sXv5zRLYgGVV1/5QnRNM73yAe4MaRvoG2hz1vKm37VCzOiyszknLBNUXc
-	 yWZER9NWD3aagAFj61Dn7cs3wMSuO3lHweoJdOZIpMfBRBrSoTyxP0jrp1w0/vfP7prFX
-	 gUy2TuZKQKzLNb43yrgrWydMuJfhLIASf2HSe9fGb/EM7pcT0GH1i6WkIYuOxAWzhpEBB
-	 4PNB6xKxcWzK8YAPQBhu+TDAv0EgNnh2qPbNbaCYlxQAuD35YAixnCBXeB2HzxGUG789S
-	 44ETYIGFweitUiul0QBIeKmQ97RK5thyFdNdh715ShdeiBuICCC/zL4/nIOKHqzNUlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797836972;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=lK31p2AEo7UgpKLDJhzTA52btp1NLSB/DEytKgZr3/4=;
+	b=OzxgpAWhgW6Z4txGeSPOxGk6x1Kdasa17XXDLe0/Odoix5njw1Azi6nDIAvS8+fU1Fs7
+	 VtpR3wmXcQzOxp7F0g/rrbEYbqgDpX6lXw8Ozq0WA0PKAE8qb4/ux2SvkEfqp1IsJvj/J
+	 mqMv7VSh4ek46vYFJF4n/bfhV5EvBpDCFpjjAyrypnmBNHQ7sGntdaYUTgceo5jTKEm5d
+	 hVuKqIAtEyMqpIJBzG3nLFIESvvQLvumCYNRD7GjjDeucwnXRMuFV5BzzLr/+SNI24EMA
+	 4onaIttR/+FYMtSb7wy5tKvBlNzynbFlm4B0z7Gjp2pkubxUQe7JpBMziTFUGvTc/KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nA11CsY4;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=bzDmYHOu;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B327606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 06:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B327606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A12606A31A
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 07:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nA11CsY4
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso11054465e9.1
-        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 22:46:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797835590; x=1798440390; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
-        b=nA11CsY4FebGvG+PE+tW/WwiasIscFUBue2iQJZmszmIr/g3OY9SWU5Zlm87Bz+Rv2
-         lZJCcF3GHaeb8g77QfJt4xA9EzehpnXcZBmbO44vEE0gl8ztQXNBjD4wjils2Uzcf49b
-         dXxilEFI/51fISyg6UPkT7k80MtSL9VKYobmsG7uSnTJNYgxdvX55wh4+uGwblG4cO4Z
-         YTaYGqAM3dDiDIg7kdgNuBD8fAkjhsEoDJn54nbtDmacpcXrxmQKyG+piINUf87YDm5r
-         CB0Ms/nNottWbhBhBUumVfzQo1rLmTbPo62WVLwiZd4WBlafEfQcmmmPQavBsl9ii2Ki
-         6leQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797835590; x=1798440390;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3/aO1rNO0xCLmTKyin5ns/xzzBxH9i4hRW75vEHQ6XM=;
-        b=bOwV6YLgO3wf34LTSWPBATD+C5zLoodY34blMPXmo6eWjqatxW9ktPJNwwepcQDGmo
-         bqEb4NT39c0gafJbQ8+xp4llpqB8ZL1OS/Ap3xVRkAIOSa4pPcpvkfKb2zNK3dYFWCLa
-         bY2ZiF0l5hxlXjt5uRXZrWMLLTCs6vbJ0re/rsxPD5cGS9msV/mO/xpRgMBcslQeWkhs
-         UJu6u9Fk/V1aMFe5VFwK5vwi6Z4C4TDapdGBaujwfo+qIjAAZGikSxx8sFJGBks77mG4
-         F4EmJMMc1jT1mGyUAjPqSOz8RUx+l9UdAVepROhs9eYTqoCgfeBAWBA4OS5rIucCRsCZ
-         2qtw==
-X-Gm-Message-State: AB4q+uFHpGcXaGya0qKTPn+rZCTndYQRHNbQrf+HrbLEfBmxgR7uWpA8
-	sVSCDAJCKqFmLVmZ6lCAMwp4pTRIY00I7e0bQoA7k3dgYyAe3TdaBehg
-X-Gm-Gg: AZFdTZcC4xLfPTVUBUUg0SmzgGR5uNX6TaT3V4JoNUqkluf8w7Gr4pgHCFkzI8UIDOa
-	uSs9gKbPz7TcKFnvKvEQ/aALT/wHEWFqUI2aKQMRHpUgxwlmExtiYgcti/rXyTLxqSNTGl4mgvv
-	GRwa+ZwQ9LkfCwL8NU7H80LJ6Zb3ESdkBFwrsiOjmM73jOIdVZAvrMVkrvxSDFjZXMcHp7mRHza
-	P6K99TVQA89/rEjPrFerulMACNOUyMI5x2JTAv8pBv2/p/FHH51arkwUChujKPzWMAbGU6LksdR
-	oEZygksCg2Kbn7v4l0klOK8+O2TEVOUPz/w2jub+YSHOIxYPsiCmr2t7jsthR+MP95iW+zWN9s4
-	YSL76cTSSJcGkRZzVv1YJBejwk3S80ktPoMg3YOobJIgzvMgcKY02FxhLwV4XSlH9CBeHfdeYZI
-	U9S0F6f1ZsPN9jEZpQYA+Bp49NPgh051qit6saERBUDVkvlPuCbLxev7s6XxocFBLdyMQaw5EfK
-	QorDuK6mMibxL3KRlDppzzIO3mtWa4/Z3JmOWJ0NNKmNm4GjsdujPUp+MSCqYS+TJMSE5M3waRa
-	bqnCiVji6+kOBcuVxXIkDgu0vcmXQITRT/ahrGsu1/xIoQKp/XM=
-X-Received: by 2002:a05:600d:f:b0:4bd:b317:22e5 with SMTP id 5b1f17b1804b1-4bdb31724cdmr74363435e9.3.1797835590239;
-        Sun, 20 Dec 2026 22:46:30 -0800 (PST)
-Received: from Omama.local ([87.70.5.141])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm98050075e9.1.2026.12.20.22.46.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 22:46:29 -0800 (PST)
-From: Jeremy Fareau <jeremy.fareau@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	Jeremy Fareau <jeremy.fareau@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH rtw-next v2] wifi: rtw88: restore the control frame filter after restart in monitor mode
-Date: Mon, 21 Dec 2026 08:46:18 +0200
-Message-ID: <20261221064618.29704-1-jeremy.fareau@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=bzDmYHOu
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL79Q9p8456496, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797836967; bh=lK31p2AEo7UgpKLDJhzTA52btp1NLSB/DEytKgZr3/4=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding;
+	b=bzDmYHOuIejZI966krT4fK68kijZ69gYnNKoJVq61XUK8tsGbdVbuahuKf+ZlMCkq
+	 PHb2vlAhvWLmzkG/ypKzkNzzdbyc44FRYfWv581n1WlcYntbc4PDEbNOOulAB6p1u4
+	 zYUPQV4elZBb2/cGeoratSHk6pynTt9kh5GDBbpew2UO9hTAzj9gKpyH6BKMSTW9Na
+	 p1G1ynYZ9Oe1f0CiBWtMDijCoKqeKn7wvg9CnzBjGh5YDah6JEK6+NtgQ2pUtrloPR
+	 OGJPcEi2LuGKgllbw7cXw/GgliX3rVjIE6i5idoMGKL75WmRDK+Re7CgcVlCwiGN4h
+	 IEPkHXYXZJOYQ==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL79Q9p8456496
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Mon, 21 Dec 2026 15:09:26 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 15:09:27 +0800
+Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Mon, 21 Dec 2026 15:09:27 +0800
+Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS04.realtek.com.tw
+ (10.21.1.54) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
+ Transport; Mon, 21 Dec 2026 15:09:26 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: <linux-wireless@vger.kernel.org>
+CC: <kevin_yang@realtek.com>, <tirithen@gmail.com>
+Subject: [PATCH rtw] wifi: rtw89: rx: fill band and freq by link chanctx
+Date: Mon, 21 Dec 2026 15:08:18 +0800
+Message-ID: <20261221070818.21824-1-pkshih@realtek.com>
+X-Mailer: git-send-email 2.53.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -95,89 +77,52 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: base64
 
-In monitor mode, after an interface down/up cycle, the card does not
-receive any control frame anymore: no RTS, no CTS and no ACK.
-
-This happens because REG_RXFLTMAP1, the register that filters these
-frames, is reset to the chip default when the chip is powered back on.
-mac80211 does not call configure_filter() again, because from its point
-of view nothing has changed.
-
-Write REG_RXFLTMAP1 when monitor mode is enabled, to let all control
-frames through, and set it back to the normal value when monitor mode
-is disabled. Skip the write when the chip is powered off.
-
-Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
-cards receive control frames again.
-
-Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in monitor mode")
-Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore channel when leaving idle in monitor mode
-Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
----
-Hello,
-
-Here is the second version of the patch, sorry for the delay between
-both versions. Let me know if you have any question.
-
-v2:
-- Drop patch 1/2: the channel issue is fixed in rtw-next by commit
-  a8429ce158ef ("wifi: rtw88: restore channel when leaving idle in
-  monitor mode"). This patch depends on it.
-- Write REG_RXFLTMAP1 from config() on IEEE80211_CONF_CHANGE_MONITOR,
-  so the forced value only applies in monitor mode (Ping-Ke).
-- Drop rxfltmap1_cur: bf.c changes hal.rxfltmap1, and a second cached
-  copy would undo these changes at the next restart (Luka).
-- Comment style fixed, commit message reworded.
-
-Testing: RTL8814AU and RTL8812AU (USB), v7.0 with ed51a86b787f and
-a8429ce158ef backported. After a down/up cycle, REG_RXFLTMAP1 stays at
-0xffff and both cards receive control frames (none without this patch).
-Monitor removed while a station stays associated: back to 0x0400.
-Bench data and scripts:
-https://github.com/jeremyfa55/rtw88-monitor-fixes/blob/main/bench-2026-12-20/RESULTS.md
-Not tested: PCI, SDIO, lockdep, and beamforming (config_bfee is NULL
-on 8814A and 8812A, so bf.c never runs on these chips).
-
-Question: with two monitor interfaces, removing the one with the
-control flag drops REG_RXFLTMAP1 to 0x0400 while the other monitor is
-still up, because configure_filter() sees FIF_CONTROL go away. This
-comes from ed51a86b787f. Should configure_filter() also follow the
-"monitor mode means 0xffff" rule?
-
-The diagnosis and the code were written with the help of an AI coding
-assistant. The measurements were taken on real hardware.
-
-v1: https://lore.kernel.org/linux-wireless/20261007091225.413-1-jeremy.fareau@gmail.com/
-
- drivers/net/wireless/realtek/rtw88/mac80211.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index 0349fc5bc5cd..814026bf9926 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -110,6 +110,19 @@ static int rtw_ops_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
- 		}
- 	}
- 
-+	/*
-+	 * power_on() resets REG_RXFLTMAP1, and mac80211 skips
-+	 * configure_filter() when the filter flags are unchanged, so
-+	 * follow the monitor state here.
-+	 */
-+	if (changed & IEEE80211_CONF_CHANGE_MONITOR &&
-+	    test_bit(RTW_FLAG_POWERON, rtwdev->flags)) {
-+		if (hw->conf.flags & IEEE80211_CONF_MONITOR)
-+			rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
-+		else
-+			rtw_write16(rtwdev, REG_RXFLTMAP1, rtwdev->hal.rxfltmap1);
-+	}
-+
- 	if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
- 	    (hw->conf.flags & IEEE80211_CONF_IDLE) &&
- 	    !test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
--- 
-2.56.1
-
+RnJvbTogWm9uZy1aaGUgWWFuZyA8a2V2aW5feWFuZ0ByZWFsdGVrLmNvbT4KClNpbmNlIFJYIHN0
+YXR1cyBoYXMgbm90IGhhbmRsZWQgZmlsbGluZyBsaW5rX3N0YSB5ZXQsIG1hYzgwMjExIHJlbGll
+cyBvbgpwcmltYXJ5IGZyZXEgdG8gZ2V0IGxpbmsgc3R1ZmYgZm9yIGRhdGEgZnJhbWUgbm93LiBC
+dXQsIHNvbWUgRlcgYmVoYXZpb3IKd291bGQgY2hhbmdlIHByaW1hcnkgY2hhbm5lbCBjb25maWd1
+cmF0aW9uIHRvIGNlbnRlciBjaGFubmVsLiBUaGVuLCBkYXRhCnBhY2tldHMgd291bGQgZ2V0IGRy
+b3BwZWQgZHVyaW5nIHNvbWUgcGVyaW9kcywgZS5nLiBzY2FuLCBiZWNhdXNlIGNlbnRlcgpmcmVx
+IGNhbm5vdCBwYXNzIHRoZSB2YWxpZGF0aW9uIGluIG1hYzgwMjExLgoKQmVmb3JlIEZXIGZpeGVz
+IHRoaW5ncyB1cCwgZ2V0IFNXIG9wZXJhdGluZyBjaGFubmVsIGFuZCBmaWxsIFJYIGJhbmQvZnJl
+cQpmb3IgZGF0YSBmcmFtZXMgYWNjb3JkaW5nIHRvIHRoYXQuCgpGaXhlczogNmQ1MzFiOWFmMTZl
+ICgid2lmaTogbWFjODAyMTE6IHJld29yayBSWCBwYWNrZXQgaGFuZGxpbmciKQpSZXBvcnRlZC1i
+eTogRnJlZHJpayBTw7ZkZXJzdHLDtm0gPHRpcml0aGVuQGdtYWlsLmNvbT4KQ2xvc2VzOiBodHRw
+czovL2xvcmUua2VybmVsLm9yZy9hbGwvZmZlYmU2ZjQtZThhMi00ZTVkLTkxOGEtZDdlMjdjY2Rk
+YjY4QGdtYWlsLmNvbS8KVGVzdGVkLWJ5OiBGcmVkcmlrIFPDtmRlcnN0csO2bSA8dGlyaXRoZW5A
+Z21haWwuY29tPgpTaWduZWQtb2ZmLWJ5OiBab25nLVpoZSBZYW5nIDxrZXZpbl95YW5nQHJlYWx0
+ZWsuY29tPgpTaWduZWQtb2ZmLWJ5OiBQaW5nLUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNvbT4K
+LS0tCiBkcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5L2NvcmUuaCB8IDMyICsrKysr
+KysrKysrKysrKysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgMzIgaW5zZXJ0aW9ucygrKQoKZGlm
+ZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvY29yZS5oIGIvZHJp
+dmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jb3JlLmgKaW5kZXggZjU2Nzk1NGNlMjlj
+Li40MzZjMTc3NzIwNjMgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsv
+cnR3ODkvY29yZS5oCisrKyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvY29y
+ZS5oCkBAIC05MDE0LDYgKzkwMTQsMzMgQEAgc3RhdGljIGlubGluZSB1MzIgcnR3ODlfY2hpcF9j
+aGFuX3RvX3JmMThfdmFsKHN0cnVjdCBydHc4OV9kZXYgKnJ0d2RldiwKIAlyZXR1cm4gY2hpcC0+
+b3BzLT5jaGFuX3RvX3JmMThfdmFsKHJ0d2RldiwgY2hhbik7CiB9CiAKK3N0YXRpYyBpbmxpbmUK
+K3ZvaWQgcnR3ODlfZmlsbF9yeF9zdGF0dXNfYnlfbGluayhzdHJ1Y3QgcnR3ODlfZGV2ICpydHdk
+ZXYsCisJCQkJICBzdHJ1Y3QgaWVlZTgwMjExX3J4X3N0YXR1cyAqcnhfc3RhdHVzLAorCQkJCSAg
+dTggbWFjaWQpCit7CisJc3RydWN0IHJ0dzg5X3ZpZl9saW5rICpydHd2aWZfbGluazsKKwlzdHJ1
+Y3QgcnR3ODlfc3RhX2xpbmsgKnJ0d3N0YV9saW5rOworCWNvbnN0IHN0cnVjdCBydHc4OV9jaGFu
+ICpjaGFuOworCWVudW0gbmw4MDIxMV9iYW5kIG5sX2JhbmQ7CisJdTMyIGZyZXE7CisKKwlndWFy
+ZChyY3UpKCk7CisKKwlydHdzdGFfbGluayA9IHJ0dzg5X2Fzc29jX2xpbmtfcmN1X2RlcmVmZXJl
+bmNlKHJ0d2RldiwgbWFjaWQpOworCWlmICghcnR3c3RhX2xpbmspCisJCXJldHVybjsKKworCXJ0
+d3ZpZl9saW5rID0gcnR3c3RhX2xpbmstPnJ0d3ZpZl9saW5rOworCWNoYW4gPSBydHc4OV9jaGFu
+X2dldChydHdkZXYsIHJ0d3ZpZl9saW5rLT5jaGFuY3R4X2lkeCk7CisKKwlubF9iYW5kID0gcnR3
+ODlfaHdfdG9fbmw4MDIxMV9iYW5kKGNoYW4tPmJhbmRfdHlwZSk7CisJZnJlcSA9IGllZWU4MDIx
+MV9jaGFubmVsX3RvX2ZyZXF1ZW5jeShjaGFuLT5wcmltYXJ5X2NoYW5uZWwsIG5sX2JhbmQpOwor
+CisJcnhfc3RhdHVzLT5mcmVxID0gZnJlcTsKKwlyeF9zdGF0dXMtPmJhbmQgPSBubF9iYW5kOwor
+fQorCiBzdGF0aWMgaW5saW5lIHZvaWQgcnR3ODlfY2hpcF9xdWVyeV9wcGR1KHN0cnVjdCBydHc4
+OV9kZXYgKnJ0d2RldiwKIAkJCQkJIHN0cnVjdCBydHc4OV9yeF9waHlfcHBkdSAqcGh5X3BwZHUs
+CiAJCQkJCSBzdHJ1Y3QgaWVlZTgwMjExX3J4X3N0YXR1cyAqc3RhdHVzKQpAQCAtOTAyMiw2ICs5
+MDQ5LDExIEBAIHN0YXRpYyBpbmxpbmUgdm9pZCBydHc4OV9jaGlwX3F1ZXJ5X3BwZHUoc3RydWN0
+IHJ0dzg5X2RldiAqcnR3ZGV2LAogCiAJaWYgKGNoaXAtPm9wcy0+cXVlcnlfcHBkdSkKIAkJY2hp
+cC0+b3BzLT5xdWVyeV9wcGR1KHJ0d2RldiwgcGh5X3BwZHUsIHN0YXR1cyk7CisKKwlpZiAoIXBo
+eV9wcGR1LT50b19zZWxmKQorCQlyZXR1cm47CisKKwlydHc4OV9maWxsX3J4X3N0YXR1c19ieV9s
+aW5rKHJ0d2Rldiwgc3RhdHVzLCBwaHlfcHBkdS0+bWFjX2lkKTsKIH0KIAogc3RhdGljIGlubGlu
+ZSB2b2lkIHJ0dzg5X2NoaXBfY29udmVydF9ycGxfdG9fcnNzaShzdHJ1Y3QgcnR3ODlfZGV2ICpy
+dHdkZXYsCgpiYXNlLWNvbW1pdDogMmU1N2E1M2MwMGQ4N2VjZmRhNWJiNmJhNGU3ZTYyYTVhYzUw
+NTJkMAotLSAKMi41My4wCgo=
