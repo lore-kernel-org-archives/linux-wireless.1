@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874250;
-	b=CdXb9Fgwdli31aecokxhRUCcRxjARSI8nxMP5LnTbHrHMr0iR3C5WuzETj3qV6BDYRrs
-	 niA8xTvlm+Pxwb97VxKwaFlmt4n79i2O+nH8mVKsfkAR2wX9xYttLQ8cAGfdyGiWwroO2
-	 STAqDzDUhAafCd+dZrdWhOGmT0zsxyhmr9Gfmd+8WF7o4QS3pkBr9av9qAvi9ffuZXky3
-	 F8dyaK8SnOFXJ+iOFsNgee/hgy1qmHv989PrIeI88o6nUxkvTJyHibG7oUiPBWIUlk1P+
-	 FcNdf+ovNYf4ggPW2/3oO/4BR5AFBxOAcLOMaRLm31gdDSoIOHd8wjI6oMYlV5qOC1g==
+	t=1797874284;
+	b=BEijM8b1pXugP8liG3P+w12EyeZpgAtzuUlVQMiL4kPDTg9L4TzpWblZh4fXpW/Xwu5x
+	 qK8HgySB89lbqPJYuPCMmYO1/VwBQwbHDvk1PtPV0tM1SgM5CJt8vFjl1yEka9qfMgajA
+	 bG/qiqRvsb+T7Jj37JA4uS3aXquZaUz2k3b/JJGmVRkC7onzcJoMHEJHgUrXxNTIpgkZJ
+	 a4F3SFTIfgv/lL5A/5JApbN94Qy247294pu7HwVN4N9dh5GfhLkJlRgANM4klRPa7Pm+r
+	 wNy6lI/vkUGDGBS7HKIdpHjsipLw8/vIXieSJ1SZu/tE6AxBTCAsDlBgRPa+IaOumdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
-	b=qCw96lsZRrV8YXZGLuycZ+UU1T1OPwPw8AbT2BL/pJdC1Oew6IbPG1S0gEKVIHVL0Lo4
-	 omRtCBQbNMgrs2BWDHQ6Efjwq9HLQDVuhq9QUPrtXZ3cLE7bOkqTyUmS6BA+eUZRd2ma4
-	 5wS08fHgy5gPw01KHhhFmDlDu+1TlJOyCfzMQavjmrLlkC/oUiyfDOAiIUSZtKPLRPe8F
-	 9Pu8QfPtf5JY8gWZ4fgkymziF5QkJe3N9B7QkL+s0PgefoDp5ELlmnfLUnCfQFY4oB0RP
-	 KHck27ClQd/fPByUYcyTTLfE8txtDp4xlYp9GSmVzOXeswnzqSkmQWLyiYlVqV9udcQ==
+	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
+	b=1X1chrv56hGq4smfFDN1FNsqphcqpAC4ZPBpGD3y5rz+2BbRRDar6Cpu+uNLAa9XcTwF
+	 hjXhndtXoYreynKDP+D6rHiqj5TP8FFBiGDjRDFw43YKEZP23KjoEHC1DqGTNDF9UuGXi
+	 qz622FEfsUFh9kTbpzCczwfPxUkRtpJwXo6Thoz0ESFNZl2LKGf7h2XjwKu/gHiimwPc2
+	 9dctDXssLNRtk03iEjenDibgXhOHLtKuVxq7tIWK0JlmFGlffJR4cFRHmv3thvipZmroG
+	 0IUC7vFnIutt0AkdMoDIHODPS2vJEbwXrHulWnnl26HBkUng7n8AxouVgDgnIPv+wnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F4560FD2EE;
-	Mon, 21 Dec 2026 17:30:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4463C606A665;
+	Mon, 21 Dec 2026 17:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iYUA1QGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFF641F000D9;
-	Mon, 21 Dec 2026 17:30:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KSAvRNUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF94D1F008B5;
+	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874250;
-	bh=pDFipGK/Kqwu1SjMoTazgX98Wy5Vds08EVUOyFvsd1o=;
+	s=k20260515; t=1797874284;
+	bh=8UlUdeJNdHoCNNYLaRUZaEA63O2X6grTmQAaP/XbgJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iYUA1QGezC5Lx5dgN72anO7sRW11FtpgN4XiO7ENh2ziP3ruQIacNzxDfMO6Du+Y4
-	 ak/rAQPLfADByU4s1w1NKd4LQztlQQwdde/8Lduql6vpcSwAG+InvpHcudMf7EpkQs
-	 S40gTh4c87M6eBJWGcEheMbwbdCxiGcjWr9EWOQIOzLMmSb5PYFVAJ8w+cUR1KXBHB
-	 vGvs+lDms4ycwO7+YK5LSO5WWSbbFriTzKxswuWUxvAlJBhsvEW7cm7OPtPw4X/08o
-	 9zllOtbOEIWDxsStCdK/o7i+bA+WqdMyDeQAOvpyhhqlxoMTw+BmW2afwpMFrRQfWS
-	 3/pHyyeU3ozkw==
+	b=KSAvRNUb0zs/b2p9p52QKj5FNy1OC35nyX+F3L9pi/Y0g2PAKT89V0Sh5mHlMzM0L
+	 qgiAAO9dcRDnPgHRvUNyzH+TJQ4zY5ZBVphYBEqSjCNtRMo1Ckvd4HQtYFMCGzM60W
+	 ITRcirIy/LGIsnfXEKn+uu9x8FhH+pDdrrJU1fD8dPCxff/5oiRvtoc7dD1w3aub4e
+	 IMCmkPyUw09NOPBuA8kGuJaWCuZCBl+9sYa9f/Jkez0BwSD/Zjvl1xYRi1IjDSu955
+	 xk6UNg+vHeZmjYiKZjXGFfbnTCdE/vdFOPbu/GTu2Wz4JNBtiTjaYZuW/Cfmm+fseC
+	 3AelfnPzp71bA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
+	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -54,9 +55,9 @@ Cc: Heyang Tan <thy15333007817@163.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: validate monitor RX extra-header length
-Date: Mon, 21 Dec 2026 11:57:57 -0500
-Message-ID: <20261221171316.1184659-562-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] wifi: iwlwifi: mvm: remove indirection_tbl debugfs entry
+Date: Mon, 21 Dec 2026 11:58:14 -0500
+Message-ID: <20261221171316.1184659-579-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,323 +76,272 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit e7c7c4ca5c41c38bcd6bb08ab57f6ce53f4ed0df ]
+[ Upstream commit b154c5bdb728491765f7b6cb24a3f989b962865a ]
 
-nxpwifi_recv_packet_to_monif() assumes that rxpd_extra_info fits
-between the rxpd header and the start of the 802.11 frame.  It ensures
-that rx_pkt_offset is at least sizeof(*rxpd), but the following check
-only proves that sizeof(struct ieee80211_hdr) bytes starting at
-rx_pkt_offset are present.
+The RSS indirection table debugfs knob is not used, and its pattern
+repetition logic triggered a static analysis out-of-bounds report on
+the trailing copy that forms a one-past-the-end pointer.  Rather than
+reworking unused code, drop the entry entirely.
 
-If a malformed descriptor sets RXPD_FLAG_EXTRA_HEADER with a
-rx_pkt_offset below sizeof(*rxpd) + sizeof(ext), the 32-byte copy from
-rxpd + 1 can extend past the descriptor-reported end of the frame.  For
-example, when rx_pkt_offset is sizeof(*rxpd), skb->len can be only
-sizeof(*rxpd) + sizeof(struct ieee80211_hdr), while the extra-header
-copy reads through offset sizeof(*rxpd) + sizeof(ext) - 1.
-
-Reject such descriptors before copying rxpd_extra_info.  A single check
-next to the existing flag extraction also covers the HE copy site.
-
-The normal skb allocation has enough slack that the over-read stays
-within the allocation, so this is a defensive bounds fix.
-
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Assisted-by: GitHub-Copilot:claude-opus-5
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260923160318.bc19cf5a20b9.I04cbf6a929070775a7e0cb04c7330421e6777f4e@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `e7c7c4ca5c41c` to the checked-out Linux v7.3.6 tree.** Its
-nxpwifi driver accepts a monitor RX descriptor whose claimed metadata
-overlaps the 802.11 frame. That can produce incorrect radiotap
-timestamps or channel flags. In the shortest packet the existing checks
-accept, the 32-byte metadata copy can also read two bytes past
-`skb->len`. The four-line fix applies cleanly, compiles, and uses an
-error path that already frees the packet. [Local
-parser](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:590) · [Caller and error
-handling](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:194)
+I recommend backporting this to 7.3.y. The commit message says it is
+only cleaning up an unused knob, but in this tree (`v7.3.6`) the code it
+removes crashes the kernel when root writes 0 or 1 bytes to the debugfs
+file. Removing the file is how mainline fixed that crash.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `wifi: nxpwifi` is the subsystem. The verb is
-`validate`. The stated intent is to check that the optional RX metadata
-fits before the frame starts. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` and `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. There are no other trailers. |
-| 1.3 Body | The author identifies a missing lower bound on
-`rx_pkt_offset`, describes the conditional over-read, and says the
-normal skb allocation has sufficient slack. The message gives no
-affected version, crash trace, or field report. |
-| 1.4 Hidden fix | The subject describes the fix directly. The
-underlying bug is accepting an inconsistent descriptor and interpreting
-frame bytes as receive metadata. |
+- **1.1 Subject.** Record: "wifi: iwlwifi: mvm:" / "remove" / drop the
+  RSS `indirection_tbl` debugfs write entry.
+- **1.2 Tags.** Record: Author SoB Emmanuel Grumbach (Intel). Committer
+  SoB Miri Korenblit, who sends the iwlwifi patches. One Link: to
+  patch.msgid.link. `Assisted-by: GitHub-Copilot`. There is no Reported-
+  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3 Body.** Record: it says the knob is unused, and that a static
+  analyser flagged the trailing `memcpy`, which forms a one-past-the-end
+  pointer.
+- **1.4 Hidden fix?** Record: yes, and a different one from the one
+  described. The one-past-the-end report is harmless: it is a zero-
+  length copy. The real bug is that `nbytes = count / 2` is 0 when the
+  write is 0 or 1 bytes. The code then runs `ARRAY_SIZE(...) / nbytes`
+  and `% nbytes`, which is an integer divide-by-zero.
 
-### Phase 2 — Diff and correctness
+## Phase 2: Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One hunk in `drivers/net/wireless/nxp/nxpwifi/util.c`,
-one function, four lines added including a blank line, zero removed. |
-| 2.2 Before and after | Previously, the parser checked that the base
-descriptor fit before the frame and that an 802.11 header fit after the
-offset. It then copied the extension whenever its flag was set. The new
-guard returns `-EINVAL` if the flagged extension does not fit before the
-frame. It executes before both the initial copy and the later High
-Efficiency (HE) copy. |
-| 2.3 Mechanism | The local types measure 48 bytes for `struct rxpd`, 32
-for `struct rxpd_extra_info`, and 30 for `struct ieee80211_hdr`. The
-existing frame-length check therefore leaves a possible two-byte logical
-over-read. Even with ample skb data, overlapping the frame makes the
-metadata interpretation wrong. |
-| 2.4 Quality | Combined with the existing `rx_pkt_offset <= skb->len`
-check, the new lower bound proves that the complete extension lies
-inside the skb and ends by the frame start. Equality is accepted, the
-guard is inactive for unflagged descriptors, and the caller frees a
-rejected skb. Regression risk is very low. |
+- **2.1 Scope.** Record: one file, `mvm/debugfs.c`. 50 lines are deleted
+  and none added. It removes `iwl_dbgfs_indirection_tbl_write()`, its
+  `MVM_DEBUGFS_WRITE_FILE_OPS` line and its `MVM_DEBUGFS_ADD_FILE`
+  registration.
+- **2.2 Flow.** Record: before, a root write parsed hex, repeated the
+  pattern across the 128-entry table and sent `RSS_CONFIG_CMD` to the
+  firmware. After, the file no longer exists.
+- **2.3 Bug mechanism.** Record: logic/arithmetic bug.
+  - The wrapper in `mvm/debugfs.h:20-26` passes `count = min(count,
+    255)` straight to the handler.
+  - `hex2bin(dst, src, 0)` returns 0, which I checked in
+    `lib/hexdump.c:64-78`.
+  - So `echo -n 1 > .../indirection_tbl` reaches `128 / 0`, which gives
+    a #DE oops.
+  - For `nbytes` from 1 to 127 the copies stay in bounds, so the
+    analyser's report is a false positive.
+- **2.4 Quality.** Record: deleting self-contained static debug code is
+  obviously correct. The only regression risk is that debugfs users lose
+  the knob, and the maintainer says nobody uses it.
 
-### Phase 3 — Git history
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Both copy sites and the original checks trace to
-`73b01e57ed3e3`, Jeff Chen’s addition of the IW61x driver. Ancestry
-checks place its first mainline release at v7.3 and confirm it is in
-local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow. I
-inspected the introducing commit identified by blame and its subsequent
-local file history. |
-| 3.3 File history | The two later local `util.c` commits are
-`00c786a7581e6` (static-analysis fixes) and `ff9b465ddb95d` (station-
-list locking). Neither changed the blamed checks or copies. |
-| 3.4 Author | Heyang Tan also authored `93a443bb4e911` and
-`5033daff1534a`, two nxpwifi debug-output bounds fixes. `MAINTAINERS`
-lists Jeff Chen, the candidate’s committer and second signatory, as
-driver maintainer. [Maintainer entry](/home/sasha/linux-
-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The flag, types, variables, and error handling all
-exist locally. Comparing local `util.c` to the candidate’s parent showed
-differences only in the unrelated debug-output function. The fix stands
-alone. |
+- **3.1 Blame.** Record: the pattern logic came in with 43413a975d06e
+  ("iwlwifi: mvm: support rss queues configuration command", 2015-12-31,
+  about v4.5), so the bug is roughly ten years old and present here.
+- **3.2 Fixes: tag.** Record: none; the bug origin is 43413a975d06e
+  above.
+- **3.3 File history.** Record: the file has had unrelated churn (TAS,
+  the `suppress_cmd_error` changes, the d3 test code removal). This is
+  patch 01/15 of an iwlwifi-next batch, and it stands alone.
+- **3.4 Author.** Record: Emmanuel Grumbach is a long-time iwlwifi
+  developer at Intel. The patch went in through the iwlwifi maintainer
+  flow.
+- **3.5 Dependencies.** Record: none.
 
-### Phase 4 — Mailing-list evidence
+## Phase 4: Mailing list
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and review | `b4 dig` matched v2 by patch ID. It found
-v1 on October 29 and v2 on November 1, 2026. Jeff Chen questioned when
-the copy could exceed `skb->len` and suggested using the sizes of the
-actual objects. V2 addressed both points. The retrieved thread contained
-no NAK or stable nomination. [Maintainer
-review](https://lore.kernel.org/linux-
-wireless/20261030113042.3895883-1-jeff.chen_1@oss.nxp.com/) · [V2 and
-author response](https://lore.kernel.org/linux-
-wireless/20261101073039.589-1-thy15333007817@163.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Jeff Chen, designated reviewer
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`,
-as well as the author. The retrieved review reply was from Chen. |
-| 4.3 Bug report | V1 says static analysis found the issue and the
-author confirmed it with a KASAN reproducer. The retrieved thread
-contains no KASAN trace, independent test result, affected-user count,
-or production failure report. [Original
-submission](https://lore.kernel.org/linux-
-wireless/20261029032957.1422-1-thy15333007817@163.com/) |
-| 4.4 Series | Both revisions were single patches. Searches by author,
-function, and extra-header terminology returned v1, Chen’s reply, and
-v2. No companion patch or later revision appeared. |
-| 4.5 Stable discussion | Searches of the stable archive by subject and
-by driver plus extra-header terminology returned no matches. |
+- **4.1 Submission.** Record: `b4 dig -a` finds a single revision: v1,
+  "[PATCH iwlwifi-next 01/15]", 2026-09-23. The thread has 16 messages
+  (cover letter plus 15 patches) and no replies, NAKs or stable
+  nominations.
+- **4.2 Reviewers.** Record: no review replies on the thread; the
+  committer is Miri Korenblit.
+- **4.3 Bug report.** Record: a lore search turned up "[PATCH iwlwifi-
+  fixes 1/5] wifi: iwlwifi: mvm: debugfs: avoid zero divisor in RSS
+  writer" from the same author, sent 2026-09-30. It adds `if (!nbytes ||
+  nbytes > sizeof(...)) return -EINVAL;`, which confirms the authors
+  knew about the divide-by-zero.
+- **4.4 Related series.** Record: patches 3/5, 4/5 and 5/5 of that fixes
+  series reached mainline (01d682fdd6e3e, b1d515352b883, f77034f1f5b11).
+  Patch 1/5 is not in mainline or in this tree. This removal
+  (b154c5bdb7284, in `v7.4-rc1`) is mainline's only fix for the crash.
+- **4.5 Stable list.** Record: no stable discussion found.
 
-### Phase 5 — Code semantics and reachability
+## Phase 5: Code reach
 
-| Step | Record: |
-|---|---|
-| 5.1 Function | Only `nxpwifi_recv_packet_to_monif()` changes. |
-| 5.2 Callers | Its sole local call site is
-`nxpwifi_process_sta_rx_packet()`, gated by `enable_net_mon` and packet
-type `PKT_TYPE_802DOT11`. The caller’s earlier length checks do not
-validate the optional metadata region. [Station RX
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:166) |
-| 5.3 Callees and output | The parser uses extension fields for radiotap
-data including timestamp and channel flags, removes the RX descriptor
-with `skb_pull()`, makes room with `skb_cow_head()`, prepends radiotap,
-and hands the skb to `netif_rx()`. The new rejection occurs before those
-operations. [Radiotap construction](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:633) |
-| 5.4 Reachability | SDIO receive or deaggregation, directly or through
-the RX workqueue, reaches `nxpwifi_handle_rx_packet()`, then station RX,
-then the monitor parser. Userspace can configure monitor operation. The
-descriptor comes from the device RX path. I found no evidence that an
-unprivileged user can directly choose its offset or flags. [SDIO
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:983) · [RX
-dispatch](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/txrx.c:18) |
-| 5.5 Similar patterns | The second copy is under `format ==
-NXPWIFI_RATE_FORMAT_HE && has_ext`, so the same guard covers it.
-Searching nxpwifi and the neighboring mwifiex driver found no additional
-parser using this extension type or flag. [HE copy](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:831) |
+- **5.1–5.3 Functions and callees.** Record: the only function is the
+  debugfs write handler. It is reached from the `vfs_write` →
+  `_iwl_dbgfs_indirection_tbl_write` wrapper and calls `hex2bin`,
+  `memcpy`, `netdev_rss_key_fill` and `iwl_mvm_send_cmd_pdu`.
+- **5.4 Reachability.** Record: only a write by root to a `0200` debugfs
+  file. That needs `CONFIG_IWLWIFI_DEBUGFS` and an MVM-driven device.
+- **5.5 Similar patterns.** Record: none relevant. `hex2bin` and
+  `netdev_rss_key_fill` are still used elsewhere (`inject_packet`,
+  `inject_beacon_ie`, `fw.c:67`), so the removal leaves nothing unused.
 
-### Phase 6 — Local applicability
+## Phase 6: This tree
 
-| Step | Record: |
-|---|---|
-| 6.1 Target | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile agrees. Direct inspection confirmed both
-unchecked copies in this checkout. |
-| 6.2 Application | `git apply --check --verbose` succeeded with a
-seven-line offset and no conflict. I applied the exact diff to a
-temporary copy of the local driver and compiled the patched `util.o`
-against this checkout. No backport adjustment was needed. |
-| 6.3 Equivalent fix | Inspection of the parser and caller, local file
-history, and a path-limited history search found no equivalent guard in
-this tree. |
+- **6.1 Buggy code present?** Record: yes. The identical function is at
+  `debugfs.c:1213`, and the 128-entry table is defined at
+  `fw/api/rx.h:902`.
+- **6.2 Backport difficulty.** Record: `git apply --check` succeeds with
+  offsets of 66–68 lines. After applying, no `indirection_tbl`
+  references remain.
+- **6.3 Related fixes already here?** Record: no `!nbytes` guard, so the
+  zero-divisor fix is absent.
 
-### Phase 7 — Subsystem context
+## Phase 7: Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code belongs to the NXP IW61x wireless driver’s monitor receive
-path. Its SDIO configuration depends on CFG80211 and MMC. [Driver
-Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:12) |
-| 7.2 Activity | The latest 20 local driver commits show active
-maintenance, including beacon-length validation, RX reorder fixes, and
-SDIO error handling. Blame independently establishes the age of this
-particular bug. |
+- **7.1 Subsystem.** Record: an iwlwifi debug interface; IMPORTANT
+  driver, but a PERIPHERAL code path.
+- **7.2 Activity.** Record: the subsystem is very active.
 
-### Phase 8 — Impact and risk
+## Phase 8: Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users capturing monitor traffic with the affected
-driver. The current checkout’s saved `.config` disables NXPWIFI and MMC,
-so a kernel built with that configuration would not exercise the path. |
-| 8.2 Trigger | Monitor reception must be enabled, and the device must
-supply an 802.11 RX descriptor claiming an extension with insufficient
-space before the frame. Field frequency and unprivileged control of the
-descriptor are unverified. |
-| 8.3 Severity | **LOW for demonstrated operational impact.** Code
-inspection establishes incorrect capture metadata and a source-level
-copy extending up to two bytes beyond logical packet data. The SDIO path
-allocates aligned buffers and trims packets to their logical length,
-consistent with the author’s account of normal allocation slack. I found
-no demonstrated crash, disclosure, or corruption of kernel memory. [RX
-allocation](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1122) |
-| 8.4 Trade-off | The benefit is specific: malformed input is discarded
-before it can produce a misleading capture record. The cost is one
-guarded comparison, with existing ownership and cleanup rules. That
-favors backporting even with limited field-impact evidence. |
+- **8.1 Who is affected.** Record: Intel Wi-Fi (MVM) users whose kernel
+  is built with `CONFIG_IWLWIFI_DEBUGFS`.
+- **8.2 Trigger.** Record: root writes 0 or 1 bytes to the file. It
+  reproduces every time, but needs privilege.
+- **8.3 Severity.** Record: kernel oops from a divide error. That is
+  MEDIUM here, because only root can trigger it through debugfs.
+- **8.4 Risk vs benefit.** Record: the benefit is low to medium and the
+  risk is close to zero. The change only deletes code, touches no shared
+  state, and nothing else references what it removes.
 
-### Phase 9 — Stable rules and decision
+## Phase 9: Synthesis
 
-**9.1 Record:** The evidence for inclusion is the demonstrably incorrect
-parser bound, its presence in v7.3.6, maintainer review, and clean
-application and compilation. The limiting evidence is the narrow
-monitor-only path, normal allocation slack, and lack of a field report.
-The outstanding questions concern frequency and runtime consequences.
-Neither is needed to establish the parsing error.
+- **9.1 Evidence.**
+  - For: a real, reproducible oops present since about v4.5. Mainline's
+    only fix for it is this removal, because the targeted fix was
+    dropped. The patch applies cleanly and only deletes code.
+  - Against: the trigger needs root and a debugfs-enabled build. The
+    commit message misdescribes the bug. Users lose a debugfs file, but
+    debugfs is not ABI.
+- **9.2 Stable rules checklist.**
+  1. Obviously correct and tested: PASS (pure removal, in mainline since
+     `v7.4-rc1`).
+  2. Fixes a real bug: PASS (the divide-by-zero).
+  3. Important issue: PASS, at the low end (an oops, root only).
+  4. Small and contained: PASS (−50 lines, one file).
+  5. No new features or APIs: PASS.
+  6. Applies to this tree: PASS.
+- **9.3 Exception category.** Record: none applies.
+- **9.4 Decision.** Record: backport. It is a harmless pick that removes
+  a real crash and is the only upstream fix for it.
 
-**9.2 Record:** I applied the six requested criteria using the
-checkout’s stable rules, which also allow concrete correctness problems
-below crash severity. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+## Verification
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | The bounds follow from
-the local types. The patched object built, and five compile-time
-boundary checks passed. Hardware runtime testing remains unverified. |
-| 2. Fixes a real user-affecting bug | **PASS** | The monitor output
-path consumes frame bytes as radiotap metadata when the regions overlap.
-|
-| 3. Important enough for stable | **PASS** | A concrete packet-boundary
-violation affects capture correctness. This judgment does not depend on
-a security or crash claim. |
-| 4. Small and contained | **PASS** | Four added lines in one driver
-function. |
-| 5. No new feature or API | **PASS** | The sole change rejects an
-inconsistent descriptor through an existing error return. |
-| 6. Applies to this tree | **PASS** | The exact upstream diff applied
-and the changed translation unit compiled against v7.3.6. |
-
-**9.3 Record:** No exception category is needed. This is a receive-
-parser bounds fix.
-
-**9.4 Record:** The technical merits support inclusion in this checkout.
-The guard enforces the layout the parser already assumes, covers both
-copies, and has a verified cleanup path.
-
-### Verification
-
-- **Phase 1** — Matched the subject in path-limited git history. `git
-  show` confirmed the full message, author, committer, and both
-  trailers.
-- **Phase 2** — Read the full function, diff, and type definitions. `git
-  show --numstat` confirmed `+4/−0`. Kernel compile-time assertions
-  verified the 48-, 32-, and 30-byte sizes. Five assertions using the
-  patch’s predicate checked the flag-clear case and the lower, exact,
-  and above-boundary cases.
-- **Phase 3** — Blamed both copy sites, inspected the introducing
-  commit, ran release-tag and `HEAD` ancestry checks, and searched path-
-  limited file and author histories. Checked roles in `MAINTAINERS`.
-- **Phase 4** — Ran `b4 dig` in default, revision, recipient, and mbox
-  modes. Read all three archived messages. Direct web opens and GET
-  searches failed, but the thread mbox and lore’s POST search interface
-  succeeded. The stable archive explicitly returned “No results found”
-  for both queries.
-- **Phase 5** — With no semcode tool available, used `git grep` and
-  direct reads of SDIO, RX workqueue, dispatch, station RX, monitor
-  configuration, and radiotap code. These established the caller, gates,
-  packet ownership, and both copy sites.
-- **Phase 6** — Checked `git describe`, the Makefile, local source,
-  candidate ancestry, parent diff, and local history. Dry-ran and
-  applied the diff, built `util.o` in a temporary directory, and
-  confirmed the resulting object contains the changed function. The
-  tracked driver files remained clean.
-- **Phase 7** — Read the driver Kconfig, maintainer entry, and the
-  latest 20 path-limited driver commits.
-- **Phase 8** — Checked the saved configuration, RX buffer allocation
-  and trimming, descriptor fields consumed, and monitor delivery.
-  **Unverified:** hardware runtime behavior, field frequency, direct
-  unprivileged control, and production crash or disclosure. The KASAN
-  result is the author’s report.
-- **Phase 9** — Compared the verified scope, failure mode, test
-  coverage, and apply result with the local stable rules. The decision
-  rests on capture correctness and the bounded change.
+- [Phase 1] Read the commit tags: no Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Read the wrapper in `debugfs.h:14-27`: it passes `min(count,
+  255)` to the handler.
+- [Phase 2] Read `hex2bin` in `lib/hexdump.c`: it returns 0 when the
+  length is 0, so the divide by `nbytes` is reached.
+- [Phase 3] `git log -S num_repeats`: the code was introduced by
+  43413a975d06e in 2015.
+- [Phase 3] Found the upstream commit as b154c5bdb7284 on
+  `origin/master`; it is in `v7.4-rc1` and later.
+- [Phase 4] `b4 dig -a`: only v1 of the patch exists. `b4 dig -m`: the
+  thread has 16 messages and no replies.
+- [Phase 4] `lei` found the iwlwifi-fixes 1/5 zero-divisor patch. Its
+  subject is not in mainline, and there is no `!nbytes` guard in this
+  tree.
+- [Phase 6] `git describe` shows `v7.3.6`. The patch applies with
+  offsets, and no `indirection_tbl` references remain afterwards.
+- [Phase 5] `hex2bin` and `netdev_rss_key_fill` are still used
+  elsewhere, so the removal leaves nothing unused.
+- UNVERIFIED: why the iwlwifi-fixes 1/5 patch was dropped. The likeliest
+  reason is that this removal superseded it, but I found no message
+  saying so.
+- UNVERIFIED: which distributions build with `CONFIG_IWLWIFI_DEBUGFS`,
+  and whether arbitrary queue indices sent to the firmware cause further
+  problems. Neither affects the verdict.
+- NOT DONE: I did not build the change.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/util.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../net/wireless/intel/iwlwifi/mvm/debugfs.c  | 50 -------------------
+ 1 file changed, 50 deletions(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
-index cf94fba22f791..7dd122f3c7f58 100644
---- a/drivers/net/wireless/nxp/nxpwifi/util.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/util.c
-@@ -623,6 +623,10 @@ int nxpwifi_recv_packet_to_monif(struct nxpwifi_private *priv,
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
+index e6b9896dc4ac3..87060de48df7d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/debugfs.c
+@@ -1211,53 +1211,6 @@ iwl_dbgfs_scan_ant_rxchain_write(struct iwl_mvm *mvm, char *buf,
+ 	return count;
+ }
  
- 	has_ext = rxpd->flags & RXPD_FLAG_EXTRA_HEADER;
- 
-+	if (has_ext &&
-+	    rx_pkt_offset < sizeof(*rxpd) + sizeof(ext))
-+		return -EINVAL;
-+
- 	if (has_ext)
- 		memcpy((void *)&ext, (void *)(rxpd + 1), sizeof(ext));
- 
+-static ssize_t iwl_dbgfs_indirection_tbl_write(struct iwl_mvm *mvm,
+-					       char *buf, size_t count,
+-					       loff_t *ppos)
+-{
+-	struct iwl_rss_config_cmd cmd = {
+-		.flags = cpu_to_le32(IWL_RSS_ENABLE),
+-		.hash_mask = IWL_RSS_HASH_TYPE_IPV4_TCP |
+-			     IWL_RSS_HASH_TYPE_IPV4_UDP |
+-			     IWL_RSS_HASH_TYPE_IPV4_PAYLOAD |
+-			     IWL_RSS_HASH_TYPE_IPV6_TCP |
+-			     IWL_RSS_HASH_TYPE_IPV6_UDP |
+-			     IWL_RSS_HASH_TYPE_IPV6_PAYLOAD,
+-	};
+-	int ret, i, num_repeats, nbytes = count / 2;
+-
+-	ret = hex2bin(cmd.indirection_table, buf, nbytes);
+-	if (ret)
+-		return ret;
+-
+-	/*
+-	 * The input is the redirection table, partial or full.
+-	 * Repeat the pattern if needed.
+-	 * For example, input of 01020F will be repeated 42 times,
+-	 * indirecting RSS hash results to queues 1, 2, 15 (skipping
+-	 * queues 3 - 14).
+-	 */
+-	num_repeats = ARRAY_SIZE(cmd.indirection_table) / nbytes;
+-	for (i = 1; i < num_repeats; i++)
+-		memcpy(&cmd.indirection_table[i * nbytes],
+-		       cmd.indirection_table, nbytes);
+-	/* handle cut in the middle pattern for the last places */
+-	memcpy(&cmd.indirection_table[i * nbytes], cmd.indirection_table,
+-	       ARRAY_SIZE(cmd.indirection_table) % nbytes);
+-
+-	netdev_rss_key_fill(cmd.secret_key, sizeof(cmd.secret_key));
+-
+-	mutex_lock(&mvm->mutex);
+-	if (iwl_mvm_firmware_running(mvm))
+-		ret = iwl_mvm_send_cmd_pdu(mvm, RSS_CONFIG_CMD, 0,
+-					   sizeof(cmd), &cmd);
+-	else
+-		ret = 0;
+-	mutex_unlock(&mvm->mutex);
+-
+-	return ret ?: count;
+-}
+-
+ static ssize_t iwl_dbgfs_inject_packet_write(struct iwl_mvm *mvm,
+ 					     char *buf, size_t count,
+ 					     loff_t *ppos)
+@@ -1933,8 +1886,6 @@ MVM_DEBUGFS_READ_WRITE_FILE_OPS(scan_ant_rxchain, 8);
+ MVM_DEBUGFS_READ_WRITE_FILE_OPS(fw_dbg_conf, 8);
+ MVM_DEBUGFS_WRITE_FILE_OPS(fw_dbg_clear, 64);
+ MVM_DEBUGFS_WRITE_FILE_OPS(dbg_time_point, 64);
+-MVM_DEBUGFS_WRITE_FILE_OPS(indirection_tbl,
+-			   (IWL_RSS_INDIRECTION_TABLE_SIZE * 2));
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_packet, 512);
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie, 512);
+ MVM_DEBUGFS_WRITE_FILE_OPS(inject_beacon_ie_restore, 512);
+@@ -2134,7 +2085,6 @@ void iwl_mvm_dbgfs_register(struct iwl_mvm *mvm)
+ 	MVM_DEBUGFS_ADD_FILE(fw_dbg_clear, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(dbg_time_point, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(send_echo_cmd, mvm->debugfs_dir, 0200);
+-	MVM_DEBUGFS_ADD_FILE(indirection_tbl, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_packet, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie, mvm->debugfs_dir, 0200);
+ 	MVM_DEBUGFS_ADD_FILE(inject_beacon_ie_restore, mvm->debugfs_dir, 0200);
 -- 
 2.53.0
 
