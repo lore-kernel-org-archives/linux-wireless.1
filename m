@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874332;
-	b=Pz/4uOSCgb7ixHKTmZ/HCEgMBjfFlZfBSUrdbe/SAVh9ibbtK1T/6FL72STZA7nA7Mvv
-	 ClkBi01mPoeUu9rc61mghh/DO486ANRxOz36xhvgnlO70nUH/Es9XB0pM0cZOarVh+WJy
-	 v0BwkvnAq+iegrBSTpstPHPqnz6PBsuxYQRZqh+XIVPqwHCg+Cw3JJoKOLr4lVIBfvq4q
-	 akPxBxZG6hYtaGF4GsRpoCMznd3npguXWhvyYW4vF0vABmhvkVpfp/m1UVpK4ex66VwRK
-	 TtIQ/x/nNh6DddldEwDrBLRw4DIr/gKStWla2XHOFoE4PxbcIHoJDvpug4QgMjS7iCA==
+	t=1797874328;
+	b=qxEb5pOR/3IcD13eqUb8STVS7/vSHCkThpWgP0ZxlmmKcMexUoMYTUB6hMMec0tX8IDp
+	 mtaBaEcuYJQjbrZ0+JqdWuuPMupBBU2RotjnsBv8W+DZwuKdh10iEvEqIAYoHpuBDQeom
+	 61iBg+DOMC9JSPwFKecrBm5G1oPQEqGREQ+c0is+swk/u9Yokr+IhVvRH+R040qvcnzI5
+	 x2PPWuyMZT1+bdaNAl0IbRKz/lBLaFKcDqfWGimiunCfRZuLfEKZff+jq6K0EV8NXk/Um
+	 xl50BRpbicMJeKE8dZqJdPLudYzt1RUkeJocdWMxvzUkuAgqqQ8ea5W6DflciremPWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874328;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
-	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
-	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
-	b=pDyc3ffewDHTiKRqo/ye83FnsNGsY4WffgHw5BaweouIuFO5j1tj8vm0uW36KHBWFOO4
-	 zLXAPqQgy9qN6oKcGoP+5TlysGs5946SGS5lHUK5ysuHEX/ZMC5XqOOh9dKi8S/Ocr+HJ
-	 mqnonP2rTDrpmSNarppk39unbElKQk/6YQR9oS9HX/cBkomSGMw0C+H1Hul/T+lVcfWm5
-	 uq9zhgyhjd8SSBuC9OPR0saNOlf7GRc1xKBBd9ZJqxjqiJYP4wZg4Yr9f5fsdbZYJ2zP5
-	 r+oQyVcm4lePHFBVqhXjCWRTNYiZn1HaWVOHi/bLtk2NeQGj7ofqQY7FLVDrEaLeIXg==
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
+	b=eyUSdygLNWOKB/Uvm2x0IUAbDlsuWB1IDVsAAc8KB8VySSf7+Rh80tdN4e2lrWr48eLy
+	 MSyrPvneQ4q9IGRGOqaJZyVv3n22tl5MEbIruLLycBMzU02Ao6kFlZIWLdZghtTA0/B8f
+	 RCv0nkFnZVmkg+dRd/W8rBeycl1a21n/T6sAQMe/gdzdmx8tsQXRHkFkKCAyo9shParpV
+	 3mrY64rUBSbwpKONIRmqE2OzMMorpGhUpECsermRDjMZJr4tkeq2C7S3DhXxX12Kl4bax
+	 Np+T4UY/HhD7OTiQR7tzH1yvhy03Y2m4kcMLdbEsJ+M4dyHmZzWn4+M5WUBiSzpOxPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 799C8609BFCB;
-	Mon, 21 Dec 2026 17:32:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E9096107F36;
+	Mon, 21 Dec 2026 17:32:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVEJLIYM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01911F000DB;
-	Mon, 21 Dec 2026 17:32:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYuWDyJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B32D81F000DC;
+	Mon, 21 Dec 2026 17:32:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874332;
-	bh=EORhG+A1UHV1eQ3R9QGLlwb1hKFIB8XeO3vyIATT7g4=;
+	s=k20260515; t=1797874328;
+	bh=vE+5K8XcPrX/+bPMwb3QJ17mBnmJheaFKlOaZxsxAOA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BVEJLIYMuiuJtomdw3AizR7rF2b64p36u3tUsdDw0+sfmvR3ZAvVZ44Yc1yu17ueB
-	 oF/5A/SPhN73J7r9gj6HUUWKDH31YZ/HzJJYYvGeqC0eyW6Jqz6mSt+5Dqthr1KZpK
-	 iwcUsVlrwWZ+hJkf8yZMIJ/UDDNrJyd5nLe4kf325beMWpu5zNzaB2Z+e8GkZzb8oX
-	 Mg8d2emas/ub6dFdo282WSMSvVuaoxWNXBbPKYN+TFv4gBjiNrPTTJptGmYKMD8gcu
-	 odSCHIaRrLKKr6AQNd8DNEsNLzyoqiP09hLEgX84GHI0qrC3yyV4pB0HVN779hNCo7
-	 hsJEQtN+IMJLw==
+	b=JYuWDyJyWHL26HbM3BIMW+NfhpscY9FTD4nSh7zkyKpxMqqzgTwF/lKYW4cob7Khq
+	 1UUnyvZrlCvXqjPW/iM4UhSyaRFUZKFUen38zoG6NtjW6GMVanhdLDj+KrhYuV4qqb
+	 P4Y0+4YwvCtaLvwlVtg69EBPHgSIk6eP3FamWsby/jIfdUCyhB1qJ4OaVEgRcsPgn6
+	 /fNRXZgGBQkYrm1PsWTm5q/ThufhTny7p3xmlM1HQNgk1eZkOqoJik9ZRzHI1KqcT4
+	 7LShOt2NvJJg1YVNJ30sSGSpX5KMX9DdJuqB8O2St/QVq4MPnw0bn2W76LJ0elq/0X
+	 ecgmP5IkUezig==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
 	kvalo@kernel.org,
 	davem@davemloft.net,
@@ -54,9 +54,9 @@ Cc: Johannes Berg <johannes.berg@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: ath9k: uninline ar9003_paprd_create_curve() helpers
-Date: Mon, 21 Dec 2026 11:58:39 -0500
-Message-ID: <20261221171316.1184659-604-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: set dbcc_en for dual-band-active MLO modes
+Date: Mon, 21 Dec 2026 11:58:37 -0500
+Message-ID: <20261221171316.1184659-602-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -69,346 +69,306 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 763b13f622e2758726e8e3ecaef819db8fa0430a ]
+[ Upstream commit 6e8e123df1d83c2129adc40412925eba5b78fef7 ]
 
-ar9003_paprd_create_curve() calls the two helpers, but
-if they get inlined the stack can exceed 1k with clang,
-causing warnings/errors. Mark the two helpers to not be
-inlined due to stack ("noinline_for_stack") to fix that.
+The 1+1, 2+2 and legacy DBCC link modes are inherently active on both
+hardware bands, but the multi-link update path left dbcc_en untouched
+for these modes, so it retained a stale value from a previous update
+and the coexistence logic could act on the wrong DBCC state.
 
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20261103164331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Set dbcc_en directly in that branch, matching the single-band-active
+modes that already clear it explicitly.
+
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The checked-out **Linux v7.3.6** tree has a reproducible Clang build
-failure that commit `763b13f622e2` fixes. With ath9k enabled, generic
-KASAN enabled, KASAN stack instrumentation disabled, and a 1,024-byte
-frame limit treated as an error, Clang 21.1.8 rejected
-`ar9003_paprd_create_curve()` with a **1,032-byte frame**. After
-applying the patch, the caller used **112 bytes**, the larger helper
-used **984 bytes**, and the object compiled. [Compiler
-error](/tmp/ath9k-stack-uvQo5C/strict.before.log:1) · [Patched frame
-measurements](/tmp/ath9k-stack-uvQo5C/kasan_nostack.after.su)
+Backport `6e8e123df1d8` to the checked-out **Linux v7.3.6** tree. On
+RTL8922D, switching from single-band to dual-band operation can leave
+the coexistence driver reporting DBCC disabled to firmware. In a host
+test of the local driver code, a `2+0 → 1+1 → 0+2` transition produced
+`0 → 0 → 0` before the patch and the expected `0 → 1 → 0` afterward. The
+patch applies cleanly and the patched driver object compiles.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: ath9k`. The action is “uninline” two
-  power-amplifier predistortion (PAPRD) calibration helpers to keep
-  Clang’s caller frame within its configured limit.
-- **1.2 Record:** The complete trailers are `Acked-by: Toke Høiland-
-  Jørgensen <toke@toke.dk>`, `Link:` to the November 3 submission, and
-  `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`. There is no
-  `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, or stable
-  `Cc:` trailer. [Commit and exact trailer values](https://kernel.google
-  source.com/pub/scm/linux/kernel/git/ath/ath/%2B/763b13f622e2758726e8e3
-  ecaef819db8fa0430a) · [Submission](https://patch.msgid.link/2026110316
-  4331.d661e4447139.I759358de0d74f858b9410a5db6918cd7e12dd877@changeid)
-- **1.3 Record:** Berg attributes the diagnostic to Clang inlining the
-  two helpers. The message describes a compile warning or error above 1
-  KiB. It gives no affected release, exact configuration, stack trace,
-  or runtime failure.
-- **1.4 Record:** This is an explicit build fix. The local before-and-
-  after compilation confirms the failure behind the subject line.
+- **1.1 Record:** The subsystem is `wifi: rtw89: coex`, the verb is
+  `set`, and the intent is to mark dual-band concurrent operation
+  enabled whenever the driver selects a dual-band-active mode.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and the `Link:` to the [original submission](ht
+  tps://patch.msgid.link/20260916072238.62574-11-pkshih@realtek.com).
+- **1.3 Record:** The author describes an omitted write that preserves a
+  previous DBCC value. The message gives no affected version, crash,
+  measured radio symptom, or reproduction procedure.
+- **1.4 Record:** This is an explicit correctness fix. The word `set`
+  describes the missing operation on an existing field.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-- **2.1 Record:** One file,
-  `drivers/net/wireless/ath/ath9k/ar9003_paprd.c`, changes by **+6/−4**.
-  Both hunks change private function declarations. [Local
-  source](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419)
-- **2.2 Record:** Hunk 1 marks `create_pa_curve()` `noinline_for_stack`.
-  Its eight 24-element `int` arrays and its curve calculation stay in
-  the helper body. Hunk 2 applies the same annotation to
-  `ar9003_paprd_retrain_pa_in()`, which checks whether the hardware
-  needs retraining. The caller still invokes both helpers in the same
-  order and handles their results the same way.
-  [Caller](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948)
-- **2.3 Record:** This is a compiler stack-frame sizing issue. The
-  annotation expands to `noinline`, giving each helper a separate frame.
-  The compiler enforces `CONFIG_FRAME_WARN` per function. A smaller
-  caller frame alone does not establish a lower peak across the whole
-  call chain. [Annotation](/home/sasha/linux-
-  cve/include/linux/compiler_types.h:264) · [Build
-  flag](/home/sasha/linux-cve/scripts/Makefile.warn:24)
-- **2.4 Record:** The fix is surgical. It introduces out-of-line calls
-  on the calibration path while preserving function bodies, register
-  operations, allocation, and interfaces. The measured limitation is
-  that sufficiently heavy instrumentation can still push the curve
-  helper over 1 KiB.
+- **2.1 Record:** One hunk in `_update_wl_mlo_info()` changes
+  `drivers/net/wireless/realtek/rtw89/coex.c` by **+2/−0**. One line is
+  blank. The other assigns `wl_rinfo->dbcc_en = 1`.
+- **2.2 Record:** During a normal role update, the shared 1+1, 2+2, and
+  legacy DBCC branch selects the arbitration band and 2.4 GHz PHY.
+  Previously it then exited with the old `dbcc_en`. The patch sets it
+  before `break`, covering all three arbitration-band outcomes. The
+  single-band branches already write zero. [Local mode
+  switch](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7336)
+- **2.3 Record:** This is a stale-state logic bug. When the old value is
+  zero, the caller also misses the transition because it compares the
+  value before and after the update. [Change
+  detection](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7691)
+- **2.4 Record:** The assignment agrees with
+  `rtw89_get_active_phy_bitmap()`, which identifies both PHYs as active
+  for exactly these four case labels when device DBCC is enabled. One
+  qualification is that the role-field comment mentions 2.4 GHz, while
+  the patch follows the hardware mode even when neither band is at 2.4
+  GHz. Firmware behavior in that case was not hardware-tested. [Active-
+  PHY helper](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:9172) · [Role-field
+  comment](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.h:2094)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame traces the curve helper, its arrays, and its
-  call to Felix Fietkau’s `717f6bedcd2d3`, first released in v2.6.36.
-  The retraining helper and its call came from his `381c726c09bb4`,
-  first released in v3.6. Both are ancestors of this checkout. These
-  dates establish source provenance. The first compiler or kernel
-  release to emit the diagnostic is unverified.
-- **3.2 Record:** There is no `Fixes:` target to follow. Blame and
-  release-tag ancestry establish when the affected code arrived.
-- **3.3 Record:** The local file history includes earlier calibration
-  and retraining fixes. Its most recent change was `b3a663f0037d2`, a
-  register-macro change. Upstream also has `0af298e62e5cf`, an
-  allocation-helper conversion in the caller. Neither annotation depends
-  on that conversion.
-- **3.4 Record:** `MAINTAINERS` lists Berg for wireless networking
-  drivers and mac80211, and Høiland-Jørgensen for ath9k. Berg’s path-
-  limited history shows prior wireless driver work. The nearby author
-  history revealed no companion ath9k stack patch. [Wireless
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:18935) · [ath9k
-  maintainer](/home/sasha/linux-cve/MAINTAINERS:22328)
-- **3.5 Record:** The annotation already exists locally. The function-
-  name history search found an older PAPRD change, `36d2943ba738a`,
-  which changed the caller’s allocation flags. The candidate applied and
-  compiled without a prerequisite.
+- **3.1 Record:** Blame traces the switch to `ccd57356f311`, but its
+  original dual-band branch **did write** `dbcc_en`. Commit
+  `af7f59e8e876` (“Add Wi-Fi role info version 10”) removed both sides
+  of that assignment. Ancestry checks place the regression in
+  **v7.3-rc1**, first released in **v7.3**, and present at local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` trailer. Comparing the original
+  implementation with the role-info v10 diff independently identifies
+  the regression.
+- **3.3 Record:** Local file history includes role-notification
+  restructuring and firmware-format updates. The candidate was submitted
+  as patch 10/15. Its one assignment stands alone.
+- **3.4 Record:** Ching-Te Ku authored both the original MLO logic and
+  the role-info v10 change, along with other coexistence fixes in the
+  same submission. `MAINTAINERS` lists the second signatory, Ping-Ke
+  Shih, as the rtw89 maintainer. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:23044)
+- **3.5 Record:** The field, switch cases, change detector, and firmware
+  encoder all exist locally. A later upstream change, `57dc6b251419`,
+  sets a separate `rf_combination` field. It supplies no prerequisite
+  for this assignment.
 
-### Phase 4 — Mailing lists and external evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. Two November 3
-  postings had identical diffs. The earlier subject began `ath: ath9k:`
-  and the later one `wifi: ath9k:`. The later posting matches the commit
-  and received the maintainer’s acknowledgment on November 4. The
-  retrieved thread had one reply, with no objection, requested change,
-  or stable nomination. [Earlier posting](https://lore-
-  kernel.gnuweeb.org/linux-wireless/20261103162555.9462d171c397.I759358d
-  e0d74f858b9410a5db6918cd7e12dd877%40changeid/) · [Later posting and
-  reply](https://lore-kernel.gnuweeb.org/linux-
-  wireless/87pkwkpzup.fsf%40toke.dk/T/)
-- **4.2 Record:** Both postings went to `linux-wireless`. The later one
-  explicitly copied Høiland-Jørgensen. His reply supplies the `Acked-
-  by:` trailer. It makes no testing claim. [Maintainer
-  reply](https://lore-kernel.gnuweeb.org/linux-
-  wireless/87pkwkpzup.fsf%40toke.dk/)
-- **4.3 Record:** The commit’s link leads to the patch submission. The
-  archive search found no separate report of this frame warning with a
-  configuration, affected-user count, or runtime incident.
-- **4.4 Record:** Both submissions were standalone, unnumbered patches.
-  Their patch IDs match. The searched wireless archive yielded no later
-  technical revision or required sibling patch.
-- **4.5 Record:** A stable-archive search for
-  `ar9003_paprd_create_curve` returned older chain-mask calibration
-  discussions. I found no stable-specific nomination or objection
-  concerning this frame warning. [Stable archive search](https://lore-
-  kernel.gnuweeb.org/stable/?q=%22ar9003_paprd_create_curve%22)
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found v1, dated September 16, 2026. The retrieved 17-message
+  thread contains the cover letter, 15 patches, and one maintainer reply
+  confirming series application. It contains no patch-specific
+  objection, test result, or stable nomination. [Submission](https://pat
+  ch.msgid.link/20260916072238.62574-11-pkshih@realtek.com) · [Series
+  thread](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.2 Record:** Ping-Ke Shih sent the patch to `linux-
+  wireless@vger.kernel.org` and copied `ku920601@realtek.com`. The
+  thread establishes maintainer involvement. It carries no independent
+  `Reviewed-by` or `Tested-by`.
+- **4.3 Record:** Searches for the subject and stale-value description
+  found the submission. I found no separate bug report, affected-user
+  count, or measured Wi-Fi or Bluetooth symptom.
+- **4.4 Record:** The cover letter identifies RTL8922DE coexistence as
+  the series target. Neighboring patches concern firmware commands,
+  reports, and radio policy. The isolated build and test below used just
+  patch 10.
+- **4.5 Record:** Two targeted stable-list searches returned no matching
+  discussion. That result carries no weight in the technical verdict.
 
 ### Phase 5 — Code semantics and reachability
 
-- **5.1 Record:** The two modified functions are `create_pa_curve()` and
-  `ar9003_paprd_retrain_pa_in()`.
-- **5.2 Record:** Each has one call site, in
-  `ar9003_paprd_create_curve()`. Its in-tree caller is
-  `ath_paprd_calibrate()`, registered as the `paprd_work` workqueue
-  callback. [Call sites](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:948) · [Work
-  registration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/init.c:741)
-- **5.3 Record:** `create_pa_curve()` uses `find_expn()` and
-  `find_proper_scale()` during its fixed-point calculation and writes
-  the PA table and gain. The retraining helper reads and updates PHY
-  register fields for AR9485 and AR9330. The caller allocates the input
-  buffer and frees it after both calls. [Curve
-  calculation](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:419) ·
-  [Retraining](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/ar9003_paprd.c:820)
-- **5.4 Record:** `ath_ani_calibrate()` queues PAPRD work when
-  calibration is enabled, calibration data exists, and PAPRD is pending.
-  The worker calls curve creation after training completes for an active
-  transmit chain. The build failure requires neither hardware nor a
-  userspace operation. [Work scheduling](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/link.c:439) · [Worker
-  call](/home/sasha/linux-cve/drivers/net/wireless/ath/ath9k/link.c:300)
-- **5.5 Record:** Nearby ath11k and ath12k code already uses
-  `noinline_for_stack`. The search found no pre-existing use in ath9k.
-  [ath11k example](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath11k/dp_rx.c:4699)
+- **5.1 Record:** `_update_wl_mlo_info()` is the only modified function.
+- **5.2 Record:** Its only direct caller is `_update_wl_info()`, gated
+  by `BTC_FEAT_MLO_SUPPORT`. RTL8922D sets that bit.
+  [Caller](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7693) · [RTL8922D
+  feature mask](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775)
+- **5.3 Record:** The function queries each hardware band's channel
+  context and calls `_update_wl_link_mode()`. That helper updates the
+  link classification. On returning to the notification path, the driver
+  sends `CXDRVINFO_ROLE`. The RTL8922D v10 encoder copies `r->dbcc_en`
+  directly into the firmware command. [Role
+  notification](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:9221) · [Firmware
+  payload](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:6626)
+- **5.4 Record:** A normal station association reaches the change
+  through mac80211’s `vif_cfg_changed`, the station-association helpers,
+  `rtw89_core_sta_link_assoc()`, and `BTC_ROLE_MSTS_STA_CONN_END`. That
+  notification refreshes role information. The local channel selector
+  returns 1+1 when both hardware-band bits are active and neither PHY is
+  forced. [Association callback](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/mac80211.c:709) · [Connection
+  notification](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/core.c:5957) · [Mode
+  selection](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/chan.c:478)
+- **5.5 Record:** Both single-band branches explicitly clear the field,
+  and the non-MLO sibling explicitly copies the device DBCC state. The
+  local pre-AGC policy also reads the role field. [Non-MLO
+  assignment](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7451) · [Pre-AGC
+  decision](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:6284)
 
-### Phase 6 — Applicability to the local tree
+### Phase 6 — Local applicability
 
 - **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both unannotated declarations and their caller are
-  present. The checkout’s `.config` disables both ath9k drivers and sets
-  `CONFIG_FRAME_WARN=2048`. I used separate ath9k-enabled configurations
-  to test the supported build path. [Checkout
-  configuration](/home/sasha/linux-cve/.config:2532)
-- **6.2 Record:** `git apply --check` passed against the checkout. The
-  only difference in this file between the candidate’s parent and local
-  `HEAD` is the caller’s allocation-helper spelling. The patch applies
-  without adjustment.
-- **6.3 Record:** The file-scoped history search found no equivalent
-  stack-frame fix. The unmodified source produced the reported error
-  locally.
+  `1a0388846138`. The affected branch is present and exits without
+  writing the field. [Local branch exit](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7395)
+- **6.2 Record:** Worktree and index apply checks passed. Git located
+  the hunk with a 62-line offset. No edit or prerequisite patch was
+  needed.
+- **6.3 Record:** File-scoped history searches and direct inspection
+  found no equivalent correction. The pre-patch test independently
+  confirmed the stale zero.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL, driver-specific.** The object belongs to
-  `ath9k_hw`. Both `ATH9K` and `ATH9K_HTC` select `ATH9K_HW`, so the
-  compile-time scope includes builds of the shared hardware code.
-  [Object selection](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/Makefile:52) · [Driver
-  configuration](/home/sasha/linux-
-  cve/drivers/net/wireless/ath/ath9k/Kconfig:21)
-- **7.2 Record:** ath9k remains actively maintained. The latest 20 local
-  subsystem commits include November 2026 timer and RCU fixes, while the
-  PAPRD source file itself last changed locally in December 2022.
+- **7.1 Record:** **Peripheral, hardware-specific.** The affected code
+  controls Wi-Fi/Bluetooth coexistence in the Realtek rtw89 driver. The
+  local tree exposes RTL8922DE support through `CONFIG_RTW89_8922DE`.
+  [Driver configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
+- **7.2 Record:** The most recent 20 driver commits show active
+  development, including RTL8922DE enablement, coexistence fixes, and
+  firmware handling.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is builders compiling
-  `ath9k_hw` with a compiler and configuration that produce an oversized
-  frame. A running adapter is unnecessary to encounter the error.
-- **8.2 Record:** The trigger is deterministic in the reproduced
-  configuration. `CONFIG_FRAME_WARN=1024` requests the diagnostic, and
-  `CONFIG_WERROR=y` makes it fatal. How frequently deployed
-  configurations encounter it is unverified.
-- **8.3 Record:** **HIGH for an affected build** because the required
-  object fails to compile. The evidence establishes a build failure. No
-  runtime stack overflow, crash, or security impact was verified.
-- **8.4 Record:** **High benefit for affected builders, low regression
-  risk.** The patch restores the object build using two private
-  annotations. Hardware behavior and total runtime stack depth were not
-  measured.
+- **8.1 Record:** The verified population is RTL8922D-based hardware
+  using the MLO-aware coexistence path, including RTL8922DE. The
+  checkout’s build configuration has rtw89 disabled, so I compiled the
+  patched object separately.
+- **8.2 Record:** The concrete trigger is a role refresh in dual-band
+  mode after the role flag was clear. Association supplies a normal
+  path. Direct `NL80211_CMD_CONNECT` requires `CAP_NET_ADMIN` in the
+  relevant namespace. Trigger frequency in the field is unknown.
+  [Connect operation](/home/sasha/linux-
+  cve/net/wireless/nl80211.c:20115) · [Permission
+  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
+- **8.3 Record:** **Medium functional severity.** Affected updates can
+  send a false DBCC value to firmware and skip setting the DBCC-change
+  flags. The evidence establishes these driver failures. Packet loss,
+  audio dropouts, crashes, and security impact remain unverified.
+- **8.4 Record:** **Moderate benefit, low regression risk.** One
+  assignment corrects a reproducible hardware-control error. The
+  remaining uncertainty is firmware interpretation with no 2.4 GHz link
+  or no assigned channel context. The local selector can default to 1+1
+  with no active contexts, so the test establishes mode consistency
+  there, not a measured radio outcome.
 
-The following are individual frame sizes in bytes from Clang 21.1.8
-building the v7.3.6 object with warnings treated as errors.
+### Phase 9 — Stable criteria and decision
 
-| Tested configuration | Frame limit | Caller before | Caller / curve
-helper / retraining helper after | Object before → after |
-|---|---:|---:|---:|---|
-| x86-64, generic KASAN, stack instrumentation off | 1,024 | 1,032 | 112
-/ 984 / 80 | Failed → passed |
-| x86-64, generic KASAN, stack instrumentation on | 1,024 | 1,336 | 112
-/ 1,272 / 80 | Failed → failed |
-| Same KASAN stack instrumentation | 1,280 | 1,336 | 112 / 1,272 / 80 |
-Failed → passed |
-| x86-64, unsanitized | 1,024 | 952 | 64 / 904 / 40 | Passed → passed |
-| i386, unsanitized | 1,024 | 920 | 36 / 896 / 28 | Passed → passed |
-| x86-64, UBSAN bounds, tested with and without KCOV | 1,024 | 984 | 64
-/ 952 / 40 | Passed → passed |
-
-### Phase 9 — Stable rules and decision
-
-- **9.1 Record:** Evidence for backporting is the reproduced build
-  recovery, clean application, small diff, and ath9k maintainer
-  acknowledgment. The principal limitation is the verified 1,272-byte
-  helper frame with KASAN stack instrumentation enabled. The original
-  reporter configuration, prevalence, and runtime stack high-water mark
-  remain unknown.
+- **9.1 Record:** Evidence for backporting includes a reachable local
+  regression, incorrect firmware-command contents, a clean application,
+  a successful object build, and a passing before/after logic test. The
+  limiting evidence is the absence of an on-device test or quantified
+  radio symptom, particularly for the no-2.4 GHz case.
 - **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Before-and-after object builds
-and emitted helper symbols verify the intended compiler behavior. |
-| Fixes a real bug affecting users | PASS | An ath9k-enabled strict
-Clang build fails before and succeeds after. |
-| Important issue | PASS | A reproducible build error is explicitly
-eligible under the local rules. |
-| Small and contained | PASS | Two declarations, one file, +6/−4 lines.
-|
-| No new features or APIs | PASS | Both helpers remain private with the
-same parameters, return types, and bodies. |
-| Applies to this tree | PASS | Clean apply and successful compilation
-on v7.3.6. |
+| Obviously correct and tested | PASS | The assignment matches the
+active-PHY helper. The patched code passed all 144 host cases. |
+| Fixes a real bug affecting users | PASS | An ordinary association can
+propagate the stale value into an RTL8922D firmware command. |
+| Important issue | PASS | Incorrect coexistence control state reaches
+firmware and suppresses transition handling. Severity is medium. |
+| Small and contained | PASS | One executable line in one existing
+switch branch. |
+| No new feature or API | PASS | The patch writes an existing field in
+an existing firmware interface. |
+| Applies to this tree | PASS | Both apply checks and the isolated
+`coex.o` build succeeded. |
 
-- **9.3 Record:** The applicable exception is a **build fix**.
-- **9.4 Record:** Backport `763b13f622e2` to the checked-out v7.3.6
-  tree. The demonstrated build recovery justifies the change even though
-  a more heavily instrumented configuration can still exceed 1 KiB.
+- **9.3 Record:** No exception category is needed. This corrects driver
+  logic for supported hardware.
+- **9.4 Record:** The verified firmware-state error and the narrow,
+  tested correction justify backporting the candidate by itself to
+  v7.3.6.
 
 ### Verification
 
-- **Phase 1:** Identified the tree from `git describe HEAD`, `git rev-
-  parse HEAD`, and the Makefile version. Located the candidate by file-
-  scoped subject search and checked its complete message with `git show
-  -s --format=fuller`.
-- **Phase 2:** Checked `git show --numstat`, both diff hunks, the local
-  function bodies, the compiler attribute definition, and Kbuild’s
-  warning flags. `git diff --check` passed.
-- **Phase 3:** Blamed both declarations, the arrays, and both call
-  sites. Checked the introducing commits against local `HEAD` and
-  release tags with `git merge-base --is-ancestor`. Inspected the last
-  20 file changes, function-name searches, Berg’s path-limited history,
-  the allocation conversion, and both maintainer entries.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
-  thread and compared both raw postings with `git patch-id --stable`.
-  Direct Lore web fetches failed, but `b4` and the archive mirror
-  supplied the messages. Searched the mirror’s wireless and stable
-  indexes for related reports and revisions. [Saved
-  thread](/tmp/ath9k-stack-uvQo5C/thread.mbox)
-- **Phase 5:** Semcode was unavailable. Used `git grep` and source
-  inspection to trace callers, the workqueue registration, scheduling
-  conditions, helper operations, and neighboring uses of the annotation.
-- **Phase 6:** Compared the candidate parent’s file to local `HEAD`,
-  searched local file history for equivalent changes, and ran `git apply
-  --check`. Applied the patch in a temporary build tree and confirmed
-  the checkout’s driver file was unchanged.
-- **Phase 7:** Read ath9k Kconfig and Kbuild object selection. Compared
-  the last 20 subsystem commits with the last change to the affected
-  file.
-- **Phase 8:** Built the object before and after with `-fstack-usage` in
-  the configurations tabulated above. Repeated the decisive 1,024-byte
-  build without the measurement flag and confirmed the same failure
-  followed by success. `llvm-nm` confirmed both private helper symbols
-  in the patched object. [1,024-byte failure](/tmp/ath9k-stack-
-  uvQo5C/strict.before.log:1) · [Residual KASAN-stack
-  failure](/tmp/ath9k-stack-uvQo5C/kasan.after.log:1) · [1,280-byte
-  build result](/tmp/ath9k-stack-uvQo5C/kasan1280.after.log:1)
-- **Phase 9:** Read the checked-out stable rules and verified the
-  candidate is an ancestor of the Torvalds `origin/master` ref. Testing
-  covered the affected object. A full kernel build, hardware
-  calibration, and runtime stack-depth measurements were outside the
-  verified results.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, Makefile version, `git describe`,
+commit object, body, and trailers. The exact upstream subject and diff
+matched `6e8e123df1d8` on `origin/master`. |
+| 2 | Compared the supplied before/after blobs, inspected `git show
+--numstat` and the full local switch, and checked the active-PHY helper
+and field comments. Confirmed +2/−0 and the four affected case labels. |
+| 3 | Ran line-limited blame, inspected `ccd57356f311` and
+`af7f59e8e876`, and checked release ancestry with `git merge-base --is-
+ancestor`. Reviewed file-scoped, author-scoped, and follow-up history.
+These checks distinguish the original working implementation from the
+v7.3 regression. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Direct
+web/raw fetches failed and initial `b4` lookups returned some HTTP 503s.
+Both the saved `b4` mailbox and an independent `lei` fetch recovered 17
+messages. Read the submission, cover letter, and reply. Targeted `lei`
+searches found only the submission in the general archive and no stable-
+list match. |
+| 5 | Semcode was unavailable. Traced callers, callees, feature masks,
+channel selection, role change flags, pre-AGC, and the firmware encoder
+with source searches and direct reads. |
+| 6 | Checked local ancestry, worktree and index applicability, file
+history, and assignment history. Built the patched `coex.o` against the
+checkout’s prepared headers in a temporary directory. The driver sources
+still matched `HEAD`. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, chip data,
+and the 20 most recent driver commits. |
+| 8 | Checked the connect permission in nl80211 and generic netlink. Ran
+the original and patched MLO functions with mocked channel queries
+against the local active-PHY helper: nine mode values, two prior flag
+values, two hardware-band arguments, and four channel arrangements. **32
+of 144 mismatched before the patch; zero mismatched afterward.** The
+explicit single→dual→single sequence also passed. An initial harness
+build needed the local link-mode enum and kernel-compatible compiler
+flags. The corrected harness ran successfully. |
+| 9 | Compared the results with the checked-out stable rules.
+**Unverified:** on-device firmware behavior, field incidence, and radio-
+level symptoms. None is assumed in the verdict. |
 
 **YES**
 
- drivers/net/wireless/ath/ath9k/ar9003_paprd.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
-index 83d993fff695e..15945689c0899 100644
---- a/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
-+++ b/drivers/net/wireless/ath/ath9k/ar9003_paprd.c
-@@ -416,7 +416,8 @@ static inline int find_proper_scale(int expn, int N)
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index b1834e7109e8b..5ef548339d2ad 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -7403,6 +7403,8 @@ static void _update_wl_mlo_info(struct rtw89_dev *rtwdev, u8 hw_band)
+ 			wl_rinfo->pta_req_band = RTW89_MAC_0;
+ 			wl_rinfo->dbcc_2g_phy = RTW89_PHY_0;
+ 		}
++
++		wl_rinfo->dbcc_en = 1; /* two HW-band both active */
+ 		break;
+ 	}
  
- #define NUM_BIN 23
- 
--static bool create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
-+static noinline_for_stack bool
-+create_pa_curve(u32 *data_L, u32 *data_U, u32 *pa_table, u16 *gain)
- {
- 	unsigned int thresh_accum_cnt;
- 	int x_est[NUM_BIN + 1], Y[NUM_BIN + 1], theta[NUM_BIN + 1];
-@@ -817,9 +818,10 @@ void ar9003_paprd_setup_gain_table(struct ath_hw *ah, int chain)
- }
- EXPORT_SYMBOL(ar9003_paprd_setup_gain_table);
- 
--static bool ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
--				       struct ath9k_hw_cal_data *caldata,
--				       int chain)
-+static noinline_for_stack bool
-+ar9003_paprd_retrain_pa_in(struct ath_hw *ah,
-+			   struct ath9k_hw_cal_data *caldata,
-+			   int chain)
- {
- 	u32 *pa_in = caldata->pa_table[chain];
- 	int capdiv_offset, quick_drop_offset;
 -- 
 2.53.0
 
