@@ -1,58 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797895995;
-	b=SgFc43bEciy0GYY2s7jW/vjmqnFWdv46BdmwCIXEiR2T9YtkVTyryAIeW/HJxYlFwwOn
-	 5lVxnyB8GpEr7PmPmVkrYrPtM8RGaS6wk/ILZ9Ir9FAAb00vLV8ciKLr4/db1A3eV+7s0
-	 GWlrkWn27G7s/lthK48XZkb2xG4UqTxWF675eq1O59maH3/wYXxTlYxO/IIG/v9mslHmV
-	 HsFW2FXOivhcKId18AemimhjTpeX2mc2KMyYLQ1+aN/U/8sNPLTOVy6ekLcA8nGnIIVUx
-	 jQMp4nJ2+2nFSGCFMLgcQnngYH1mXdEwlhGhLpjCd3lc/Qp77e6jO8tkaYhtRZe7WDg==
+	t=1797897420;
+	b=tOf11MEdagpRWnGpYf0kClLA2EPHtrQ13UuoXmcUp9PavBFHvYnTIQCySO7v9OIWL7UF
+	 g91Td6hKi/8md0XBun6/aJ3UTiui+2NlveOYlkYkPke7poY/9F/opr6eVuiAOagSnGYiN
+	 t086UESnBFvhxxoxBm3Buiw0F+H6bV+yzCGYA88GjgxPeovN+q0SCK1Z7Pk7coqSJPG8v
+	 e3B749GWNEhEHTNZJHRbcG5tE9jW9LKgUIw59xTsfRelzg1G+jDNBEaIP88CPuwAlzl03
+	 nXNQPp0Oe2gb4C/xyuvaaHWMjuXpJoCMsmWg7t6rafcTy+xhJEaELtMQB0rHya3hC4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797895995;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=IOTw1HLO6A1bwMhjeHcqne9iTQTd2Rby6VH1bWwD3FI=;
-	b=2YpjfMVO9iiY5m79sy8DiCwUfgYLrNIMHE0KCw16kEQpAtB/tRkR3A13NXh5cOVSKxtW
-	 9WBxjU25DT6jyZYkSWAicy11ozgJNiL7scD+A/7iZNFGUMV2p8TxOUTpThynEChkoWy8M
-	 i/fYFZxTadm4T0C1MZ3WP1ccoXXU+jgasDxydp1EL65Elko4ZraqP6/Rus8/Vk8T/2xGe
-	 NtwSwvTEPDvYLcLpcegsmhYvYCTvgg8cGQ0PYDqGbhyZW9OoxNVurjeUL1qBXAsQ9O87v
-	 IluBO15n0Vu0NEZD1R2qsoIh870nsm0wwDIAQF1L/fafZBCKoAosYOH8fx2QpYgIVbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797897420;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=bU8A0xeizFVmchr/emCj4/tlaFoHnySgXO8v/OkWVMM=;
+	b=x6zebZmaqYdX8GEim0sAaocCFe4Mq4glLE5pd6pcKfmYgtqcZIb/iTjlZd6PJ20aFNTQ
+	 6E8oUHYIyRT8g2U2Z6RiP86QnCITMYwaynsIGfs41hjwBQmOqz9r5m3nJT9lG7wy7PMBv
+	 NpcdOuLGwk+fD8OWKMYwNqFdfzsMHewBv/Zwb0hHshIXE2mkCC0uOAy0kydGlcl7GwE/1
+	 vVxYtIfsOw70kVXDcaf/hqbBDTYV3s++vKZyGp/gGfJnytDLtfk6BHhecuvh+rFxwW8md
+	 mT/ikyJEeyJtnJhQxjzjLZzi1FFZQ4H0tdmELtAvL4CsgrvhEnhSFrkuPEYvofkjMmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B2H6tlfp;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB5D1606A31A;
-	Mon, 21 Dec 2026 23:33:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB5D1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4S7Irov;
+	arc=none smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C91C606A31A
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 23:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C91C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=B2H6tlfp
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V4S7Irov
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-71dcdd1b8f7so206199eaf.1
+        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 15:56:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=IOTw1HLO6A1bwMhjeHcqne9iTQTd2Rby6VH1bWwD3FI=;
-	b=B2H6tlfpJ+qlatqYxLp2DmrWD9OkRisdX19awlOgaQBZLD8nAeKEZJxQyiCACp
-	FTga0wKz+SW80tzgY5DpVP4BxKVKJ+8fnaoOzS1qjPMojgjB9y+NYzSCaE3i+9S/
-	RxA/C8sTSmC4LDste5ryO2QhKbSnGo7r/QoZGqWZ7v6Ac=
-Received: from whu.edu.cn (unknown [10.1.14.9])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgDn2CAwtylrhXa_AA--.64515S2;
-	Tue, 22 Dec 2026 07:33:04 +0800 (CST)
-Received: from [127.0.0.1] (unknown [111.183.82.25])
-	by mtasvr (Coremail) with SMTP id _____wDnk1kutylrt2gzAQ--.48240S2;
-	Tue, 22 Dec 2026 07:33:04 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject:
- [PATCH] wifi: ath11k: release conf_mutex around scan.timeout cancellation
-Date: Tue, 22 Dec 2026 07:33:02 +0800
-Message-ID: <179789598239.243262.8331506807951988639@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+        d=gmail.com; s=20260707; t=1797897414; x=1798502214; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bU8A0xeizFVmchr/emCj4/tlaFoHnySgXO8v/OkWVMM=;
+        b=V4S7IrovFLXqEjJ9fmEDf6A2OjE76KhLKlE9MVbQ/5vqfgICNa88NVzoN29Qocp9zL
+         LETEz9h3dqfcisp1aN2OXv0uK8SAnLI8oDfcSlDij7uRIG1gcqsk5AjOoHC+QBXoihM0
+         Il5JlDyhloVZfY3gePz1Ew+ZQ6+gNJ1RFSDktQLGvxMF1BMCPI0Rj15L1crOKBupxpqo
+         mVQHReObJ7xs8frAJmHi5IKBDuMkEnWV1Fx8sLD1cCZYLhkp+easM82RIzCqzqlgYEQE
+         63VeAERVpU5tIGNFzsrcoLNLNzzAzz/bH3EYnCkwqkPC3jZe8m8eZlBoScxGf4+rHpn3
+         hTGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797897414; x=1798502214;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bU8A0xeizFVmchr/emCj4/tlaFoHnySgXO8v/OkWVMM=;
+        b=BJd6gfqxWboxJtBCQ0xSg8nK4M95lhd/R9pIoNhueAluIuW1eZyx/YHiftmqx8UK2I
+         mKYhLbs/ah4CckV2j91b8M/Ou8iGeUtQERyXR/N8n7npn+SYZ4C4oHZLh5rsPtFE54wX
+         0h21sR/LC8V9PL1SO3frl2lRczS2zfI+fH/vsX9hHEZDhJCo7u+RFVSxrCDR0/3p8N1n
+         cRC/Au3Lwb/wSBv+yrakBRFTy/JBjHK25dEmQg8HSMGQD++9eg1s/qQyrAXwZinOgya7
+         HwsPRou1FK6FFnUNUNYOCx+q/fjF4Uk4qO0xYrakSInub+RfQUKxVU4bISRzPoIG3jeq
+         o/cw==
+X-Gm-Message-State: AB4q+uFtoj7/x6rYZSEJjJB+Wwl9vQzL/pmOt/LLN3V+wgPuCFEBzYLX
+	RoDLDOWrZiYEIArPBJ+EeC91xqDFPHlBnnQb8l+wSZNttEFYHucJQoieMho99t3o
+X-Gm-Gg: AZFdTZcOV6lrzfPY5pI6k43vaIz87+l9j0t/959ROKtLkcqz251dPNq86GTtkp/zJB3
+	oUvZCT4dpjjf2fDcL9edEHM0umUyCDcKUS0OlDZ+IC/3x6cXQbLH3BCOyIES4g9M8YRFqjinUlQ
+	y3wIQ05xlMPQ50jaVbcIP8j6iBFl9/3IT32VZ0vkdZqndLtOoGCBIOHCQz16+M7cW9S6SCuv3Aw
+	4yaEA9DA0P38fxvQue4zxfyRohjQYq+gKXYbV7XgW94+u+2xlnSxvO4ty0i431UPXMOPIBXDQGi
+	bf//y4x9QQ5JAsH6xgIzd6v5EzE2HhJ4KRmUD6CtCMdntSeqSRQ6oa25HbxARuTxAujsXySlWyJ
+	EYyqpmatc/1d/XIC/x86zeWl7RCoWYDok2V+z7u4PDjUFVXVUWi5BXrmwylDok0q7VWjdIRoKqT
+	FHdOyvw7r+oPBEupv8PVqkUdGpAKTqDvxlbFeF256yBpZ/TsvPwSX+KdxQVjg84mkJTmCxilIKM
+	1a/NrvbrICyMhmzlrkzUJqokcPAY/I/0685SFkyuEHUuFDR6tLSHim11TTHCWSQJ0I8b88GfMAf
+	r2XetjICqW0aCanr6Y373KL+dp/YkDqQtUeMDIPoQ6Xn3yXZIVLkRFkbkaYt3hCC4F4Z68/MfLY
+	2yDD0xhmo3iYVRMYytv2SYRzJkuJXzadqioCpN4o=
+X-Received: by 2002:a05:6820:1893:b0:73a:5d51:51e with SMTP id 006d021491bc7-73ac49a4f1bmr289483eaf.33.1797897413997;
+        Mon, 21 Dec 2026 15:56:53 -0800 (PST)
+Received: from Ai-Server.localdomain (131-193-35-125.cs.uic.edu. [131.193.35.125])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e60e175bbsm6567013eaf.2.2026.12.21.15.56.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 15:56:53 -0800 (PST)
+From: Luyao Bai <bailuyao1997@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Michael Wu <flamingice@sourmilk.net>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: adm8211: disable the PCI device if requesting regions fails
+Date: Mon, 21 Dec 2026 23:56:48 +0000
+Message-ID: <20261221235648.1021172-1-bailuyao1997@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -62,86 +94,70 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgDn2CAwtylrhXa_AA--.64515S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ar1fCF4DGw47ZrW7Xr17GFg_yoW5JFykpF
-	Z0934DJa4UZayjvr1DXrWxuFW8G3Z8KFWUKr45t34rZF1kKF1SvF45Wa4qqFs0qr4DJFW2
-	vr4YqrWa9ryvg3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkSb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2
-	z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJwAac4AC62
-	xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCF
-	FI0UMc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4
-	AY6r1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE
-	74AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr
-	4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxG
-	rwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8Jw
-	CI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Cr0_Gr1UMIIF0xvE
-	x4A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjxUT5fHDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQUICGspRmUIMwAAse
+Content-Transfer-Encoding: 8bit
 
-ath11k_core_post_reconfigure_recovery() acquires ar->conf_mutex and
-calls ath11k_core_halt(), which calls
-cancel_delayed_work_sync(&ar->scan.timeout) while ar->conf_mutex is
-still held.  Meanwhile, ath11k_scan_timeout_work() acquires
-ar->conf_mutex to call ath11k_scan_abort().  If scan.timeout fires or
-is running while recovery holds ar->conf_mutex,
-cancel_delayed_work_sync() deadlocks.
+adm8211_probe() enables the PCI device and then requests its regions.
+Every other failure after pci_enable_device() ends at err_disable_pdev,
+but a failure of pci_request_regions() returns directly, with the
+comment "someone else grabbed it? don't disable it". pci_enable_device()
+and pci_disable_device() are reference counted, so disabling here only
+drops the count this probe took, and the two checks just before this
+one already do that without asking who else uses the device. Returning
+without it leaves the enable count raised: when a driver is bound to
+the device later and unbound again, the device is not disabled any more
+and stays a bus master.
 
-ath11k_mac_scan_finish() already transitions ar->scan.state to
-ATH11K_SCAN_IDLE and completes ar->scan.completed under ar->data_lock,
-so any running ath11k_scan_timeout_work() exits immediately once it
-acquires ar->conf_mutex.  Move cancel_delayed_work_sync(&ar->scan.timeout)
-to the end of ath11k_core_halt() and temporarily unlock ar->conf_mutex
-around it, matching ath11k_mac_op_stop() and
-ath11k_mac_op_cancel_hw_scan().
+Go to err_disable_pdev like the other error paths.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+This was found with an experimental script that looks for error returns
+in the middle of a function that skip the cleanup label used by earlier
+failures. We wrote it for a research project that turns review feedback
+on earlier kernel patches into search rules. The hit was then checked by
+an AI code review agent, and I confirmed it by reading the code.
+
+I have no ADM8211 card. I tested in a QEMU guest on
+v7.4-rc7-58-gdb76e4b3b62c by binding the unmodified driver through
+new_id to an emulated PCI device whose BAR 0 and BAR 1 are 4 KiB memory
+BARs (QEMU's vmxnet3), with a test module that answers the signature
+read at configuration offset 0x80 and holds BAR 1 with
+request_mem_region(), so that pci_request_regions() fails with -EBUSY.
+Without this patch the enable count of the device is 1 after the failed
+probe; after the region is released and the driver is bound and unbound,
+it is still 1 and the bus master bit is still set. With this patch the
+count is 0 after the failed probe and after the unbind, and the bus
+master bit is clear. Not tested on real hardware.
+
+Also build-tested: x86_64 allmodconfig with W=1 and sparse (C=1), no new
+warnings.
+
+Fixes: cc0b88cf5ecf ("[PATCH] Add adm8211 802.11b wireless driver")
+Signed-off-by: Luyao Bai <bailuyao1997@gmail.com>
 ---
-Hi maintainers,
+ drivers/net/wireless/admtek/adm8211.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
+The fix and this changelog were drafted with an AI coding assistant and
+checked by a separate AI review pass; I reviewed the analysis and the
+change before sending.
 
-Thank you very much for your time and review.
+The test module used for the reproduction above is not part of this
+patch; I can send it if that is useful.
 
-Best regards,
-Keqin Zhang
-
- drivers/net/wireless/ath/ath11k/core.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index 766ae27306f4..689d92fcac7d 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -2373,7 +2373,6 @@ void ath11k_core_halt(struct ath11k *ar)
+diff --git a/drivers/net/wireless/admtek/adm8211.c b/drivers/net/wireless/admtek/adm8211.c
+index e94a6b180314..cbcfaa23c522 100644
+--- a/drivers/net/wireless/admtek/adm8211.c
++++ b/drivers/net/wireless/admtek/adm8211.c
+@@ -1818,7 +1818,7 @@ static int adm8211_probe(struct pci_dev *pdev,
+ 	if (err) {
+ 		printk(KERN_ERR "%s (adm8211): Cannot obtain PCI resources\n",
+ 		       pci_name(pdev));
+-		return err; /* someone else grabbed it? don't disable it */
++		goto err_disable_pdev;
+ 	}
  
- 	ath11k_mac_scan_finish(ar);
- 	ath11k_mac_peer_cleanup_all(ar);
--	cancel_delayed_work_sync(&ar->scan.timeout);
- 	cancel_work_sync(&ar->channel_update_work);
- 	cancel_work_sync(&ar->regd_update_work);
- 	cancel_work_sync(&ab->update_11d_work);
-@@ -2387,6 +2386,10 @@ void ath11k_core_halt(struct ath11k *ar)
- 	spin_unlock_bh(&ar->data_lock);
- 
- 	idr_init(&ar->txmgmt_idr);
-+
-+	mutex_unlock(&ar->conf_mutex);
-+	cancel_delayed_work_sync(&ar->scan.timeout);
-+	mutex_lock(&ar->conf_mutex);
- }
- 
- static void ath11k_update_11d(struct work_struct *work)
+ 	err = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 -- 
 2.43.0
 
