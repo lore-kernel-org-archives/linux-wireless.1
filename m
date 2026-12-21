@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797829897;
-	b=N8xMCcD4aW0tMplhUR/h2/K0Bx2H4Q2d8gUA7+Tg/gm5zN+z76s1Alur0a4qB/i1Mc7r
-	 NKhJqj7bI+qx5VMbg6KB8hA5VZD+KBFYZDVfpFqMcH1xq6x8PemHAQIrfJ3H5y5TU5pZD
-	 7Oyr0LDq7V4dOtr1zHB8MP2FwH5mkeleS1RHBPTPZEfJakLR2mdxEHNkMIA6Ak1K9ttCb
-	 Ajq5g6vQuLX8nC8ocl1wTMm59OEbOQDGdAZp2gHH7SV2xLiVExlz/DQ2qfESV78J7OYO0
-	 phKYHN80Ie61r6O1opjE3yijAhTf1Q4BALX6YEtZvCrDp4Qxx5wH2euhx4/9Yfo0rqA==
+	t=1797831122;
+	b=j+GMFXEDnkPsWzxWtYm6b63T9iusX5eIKX1qfCiKAu1QyYI/O982kCD8qqU5N3Hy69T/
+	 vcx4l21/eaAVolaHuG6cVFQvlJknvD2s3nRxhg0/c82NbDy2Hg+djIISCVQsxP09jL6FX
+	 FIR/gk/T+6uScV9Zbac7e9DTf+QEvVZnFr1Fq1zR/GupZ/xuTYmaCoBKdjay2mNpUckOx
+	 bH+lXlCnVvwweMplkz0SZMGEiRatkHp294dIKk1Lap2UDGy3/Wyl7Z3MApZV/SxxfXRiP
+	 rWSt9qbQHydaROwT2yhZMH7ETyQmo5oWMcorVb8Yp+d/tPI7XmwyLBYqB+uba2nf2ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797829897;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=yNkLK1wGW8o2einEvUKS+ALsN200k7ukCaE30Pdm3PY=;
-	b=w2ucaiBwl0madBjJu3tgQ3D91yDLeGw50bp43XZfKcoKIYETg1F7B6m6ARhuwOZ4Lm6n
-	 Hj08hj8A/a67HzEZx4wDUDJRhqcbyfx0XYW11KHBpRLQEWQ8FR9vhKXypAkFtpuYt657S
-	 e5pJz+dtKqcMavy/vxNTZrIBLqC8xEcW11iatzE12UPyVGXE4ogjNbWnzdmm7UpB+2RPu
-	 wNoEkdRtXUEVcS3jPtSQhbOAkGPcV09PZLZaQXw+5VHbxHbBfSNaugRwDzYGD3YtOm2yw
-	 iqnNSv2wNJNKW8zlkV+kWqrYjO9EZ6veE89KIgRlehQVJZqyd1Ikc0OAubtxtpW3SMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797831122;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=kKwrHtSuUMKrmtvWQjHOdyXNrFNrcutkmKLDHVhW5vg=;
+	b=JFVXbOZoQmvqd6UsZ91SmgQ7LasK1+i0XG7+nx4/PlpZ9YCAg+uEn9vRmXvchlAMBSLg
+	 B2NPmMspIT7V3rF1yBaYxtZg8zqJMf4ev5rm+GL0KtQyPN/T+xInfa9gXSiciOvn70H5L
+	 OC7UPX8SF3XM1xv5JvWcrSDysNh+h9Ut6rtX3LG/Ph/xd5hvbgVx7ZuNtQ5PnbbnC5w60
+	 K4yJQwiPludQx87GcQ9sjF7zMy8nDTS5kuF2ppdVzADleVLivV052trEyH27xmEXrPqB9
+	 wIUTq126lt96DBIW0ADmU3srY+tt0niXwCU7L8D+LfnSLhg3Mgrq3LryOy9cQ4YWrzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.71
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DF3B606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 05:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DF3B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86656b46b0cso611616a34.3
-        for <linux-wireless@vger.kernel.org>; Sun, 20 Dec 2026 21:11:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797829896; x=1798434696;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=yNkLK1wGW8o2einEvUKS+ALsN200k7ukCaE30Pdm3PY=;
-        b=UuKkSgOK3otEFVXiJIWB1GxsggCoXYcBY49oCUGcYs1CEQfMYzf4AEAtJahFJ6cpx9
-         JRCBB3q8jWORnkBMPYRd2XmRxyVzof30SniLkvWgMSYrrykYILrzVQ6dsior6Fibwtgu
-         ningvitLcBtT7lXEX8kXItpeF4qHExNamS4i33mIzKTk5l/GUYD+faWft/K3ytMAYdr0
-         uLy2D8ywZudOBT5yxm8vp0+ANxVVa7HifvbYJ3n5dnEV0itOuYF/RckR7oOFFNpJNhhp
-         CiQC4aynB9kEOJ4pHALJqm3+mkYkwlx5Bwf6z7ZHvWnxl+Za4dvdNDmKrIXv/85a8TS8
-         IfzQ==
-X-Forwarded-Encrypted: i=1; AL+hErFvLfF64Z/pDzAfeetHNaVDt1X1j4UTfwTZY+vXgMpTnXjVfnXNZaxebPX3iSAlZYWFJHQ6ANhjjf3JHu8P5Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUtbGeV5UVvYw3m6LN6Ide2rmMba65+sQgMSAho9zMfTnMxt0r
-	NqJXsGwYQJcdaG1Ehu9sYst/Rwdb4wB3tXhv6EPgjIQp+1c5dKGFnSdrr2ravLW1ItuWNhIQiUC
-	IkCFkyWkCtYQAXVk0kv3ytsd/mpokubQIYJFc7ijNnFnIlcvWTwgAZ5j6kMw=
+	dmarc=pass header.from=whu.edu.cn;
+	spf=pass smtp.mailfrom=whu.edu.cn;
+	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=L5b4YtR4;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B97CD606A333;
+	Mon, 21 Dec 2026 05:31:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97CD606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=L5b4YtR4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=kKwrHtSuUMKrmtvWQjHOdyXNrFNrcutkmKLDHVhW5vg=;
+	b=L5b4YtR4JtVvKWaWBkSKhBhxpGS0sWP6PHQ3ljwXSCW1ws2A9sXXWtEM161uJh
+	T9l3UWBQAn0PImBrn1dg+5oSbkkD0TLvFWVVJ3nxz0W84yDUGB7tc9cWvB2PSOY4
+	cZCIOxRvgVwu9Hg1+LG8klzHtSfWErAozt1tCS8VkX2ZY=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app1 (Coremail) with UTF8SMTP id Bg4BCgD36CDNuShrKfi9AA--.62662S2;
+	Mon, 21 Dec 2026 13:31:57 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wAXHl7NuShrPNoaAQ--.38346S2;
+	Mon, 21 Dec 2026 13:31:57 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] wifi: mac80211: avoid cancelling restart_work synchronously
+ under rtnl_lock
+Date: Mon, 21 Dec 2026 13:31:57 +0800
+Message-ID: <179783111737.187511.9947793249592806905@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,99 +61,100 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2207:b0:57f:8573:1da2 with SMTP id
- 5614622812f47-5856877ab50mr5001810b6e.1.1797829896492; Sun, 20 Dec 2026
- 21:11:36 -0800 (PST)
-Date: Sun, 20 Dec 2026 21:11:36 -0800
-In-Reply-To: <6ab386e1.e8212013.2d060.0006.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b28b508.730ae3bf.1c51ce.0015.GAE@google.com>
-Subject: Re: [syzbot] [wireless?] BUG: workqueue lockup in reg_todo
-From: syzbot <syzbot+b733a65a200ab7aa2cbe@syzkaller.appspotmail.com>
-To: davem@davemloft.net, edumazet@google.com, horms@kernel.org, 
-	johannes@sipsolutions.net, kuba@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, netdev@vger.kernel.org, pabeni@redhat.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+X-CM-TRANSID:Bg4BCgD36CDNuShrKfi9AA--.62662S2
+Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxAr13Zw15JFWUWr4kuw45ZFb_yoW5Cr1fpr
+	nIqrW5KF4UJa4rZws3Ww18WFy8C3y5Kw45CrW8AFsxAFnxZF93Aw12kF9IqF98JFs7XryS
+	vFZ8tFy5Cr4qkFDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkYb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwA2z4x0Y4vE
+	x4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8x
+	CEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc804VCY07AIYIkI8VC2zVCFFI0U
+	Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VCjz48v1sIEY20_GF4lOx8S6xCaFVCjc4AY6r
+	1j6r4UM4x0Y48IcVAKI48JMxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74AG
+	Y7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2
+	IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWUAwCIc40Y0x0EwIxGrwCI
+	42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42
+	IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280
+	aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUnXeOtUUUUU==
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQcICGsn9OUbqgABsr
 
-syzbot has found a reproducer for the following issue on:
+debugfs reset_write() acquires rtnl_lock() and wiphy_lock() and calls
+__ieee80211_suspend() followed by __ieee80211_resume() ->
+ieee80211_reconfig().  When local->in_reconfig is set,
+ieee80211_reconfig() calls cancel_work_sync(&local->restart_work),
+assuming system_freezable_wq is frozen as in system suspend.  However,
+debugfs reset runs without freezing workqueues, so if
+ieee80211_restart_work() is active and waiting on rtnl_lock(),
+cancel_work_sync() deadlocks on rtnl_lock (and wiphy->mtx).
 
-HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=111081ff980000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=17a56a55036ef4ac
-dashboard link: https://syzkaller.appspot.com/bug?extid=b733a65a200ab7aa2cbe
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: arm64
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11331f9b580000
+Use cancel_work() in ieee80211_reconfig() and have
+ieee80211_restart_work() bail out if local->in_reconfig has already been
+cleared after acquiring rtnl_lock() and wiphy_lock().
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+b733a65a200ab7aa2cbe@syzkaller.appspotmail.com
+Fixes: 43d6df007c0c ("mac80211: use freezable workqueue for restart work")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-bridge0: received packet on bridge_slave_0 with own address as source address (addr:e6:e4:ec:fd:46:44, vlan:0)
-bridge0: received packet on bridge_slave_0 with own address as source address (addr:e6:e4:ec:fd:46:44, vlan:0)
-BUG: workqueue lockup - pool cpus=0 node=0 flags=0x0 nice=0 stuck for 30s!
-Showing busy workqueues and worker pools:
-workqueue events: flags=0x100
-  pwq 2: cpus=0 node=0 flags=0x0 nice=0 active=6 refcnt=7
-    in-flight: 4885:reg_todo for 30s
-    pending: 2*nsim_dev_hwstats_traffic_work, psi_avgs_work, vmstat_shepherd, drm_fb_helper_damage_work
-workqueue events_unbound: flags=0x2
-  pwq 8: cpus=0-1 flags=0x4 nice=0 active=4 refcnt=5
-    in-flight: 1807:toggle_allocation_gate for 6s ,13:nsim_dev_trap_report_work for 9s
-    pending: nsim_dev_trap_report_work, flush_memcg_stats_dwork
-workqueue events_power_efficient: flags=0x82
-  pwq 8: cpus=0-1 flags=0x4 nice=0 active=2 refcnt=3
-    in-flight: 50:gc_worker for 30s
-    pending: fb_flashcursor
-workqueue events_dfl_long: flags=0x2
-  pwq 8: cpus=0-1 flags=0x4 nice=0 active=2 refcnt=3
-    pending: 2*defense_work_handler
-workqueue mm_percpu_wq: flags=0x108
-  pwq 2: cpus=0 node=0 flags=0x0 nice=0 active=1 refcnt=2
-    pending: vmstat_update
-workqueue writeback: flags=0x4a
-  pwq 8: cpus=0-1 flags=0x4 nice=0 active=1 refcnt=2
-    in-flight: 911:wb_workfn for 91s
-workqueue mld: flags=0x40108
-  pwq 2: cpus=0 node=0 flags=0x0 nice=0 active=1 refcnt=3
-    pending: mld_dad_work
-    inactive: mld_dad_work
-workqueue bat_events: flags=0x6000a
-  pwq 8: cpus=0-1 flags=0x4 nice=0 active=1 refcnt=8
-    in-flight: 1764:batadv_tt_purge for 16s
-    inactive: batadv_mcast_mla_update, batadv_purge_orig, batadv_dat_purge, batadv_bla_periodic_work
-pool 2: cpus=0 node=0 flags=0x0 nice=0 hung=30s workers=6 idle: 1163 10 1194 4886 11
-pool 8: cpus=0-1 flags=0x4 nice=0 hung=2s workers=9 idle: 1179 42 14 61
-Showing backtraces of busy workers in stalled worker pools:
-pool 2:
-task:kworker/0:4     state:R  running task     stack:0     pid:4885  tgid:4885  ppid:2      task_flags:0x4208060 flags:0x00000010
-Workqueue: events reg_todo
-Call trace:
- __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
- context_switch kernel/sched/core.c:5615 [inline]
- __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
- preempt_schedule_common+0xd4/0x190 kernel/sched/core.c:7616
- preempt_schedule+0x60/0x78 kernel/sched/core.c:7640
- __local_bh_enable_ip+0x16c/0x234 kernel/softirq.c:480
- local_bh_enable include/linux/bottom_half.h:33 [inline]
- __alloc_skb+0x1c8/0x610 net/core/skbuff.c:700
- alloc_skb include/linux/skbuff.h:1391 [inline]
- alloc_uevent_skb+0x78/0x1ec lib/kobject_uevent.c:289
- uevent_net_broadcast_untagged lib/kobject_uevent.c:326 [inline]
- kobject_uevent_net_broadcast+0x2d4/0x53c lib/kobject_uevent.c:410
- kobject_uevent_env+0x518/0x944 lib/kobject_uevent.c:611
- call_crda net/wireless/reg.c:575 [inline]
- reg_query_database+0x2b8/0x514 net/wireless/reg.c:1131
- reg_process_hint_core net/wireless/reg.c:2747 [inline]
- reg_process_hint+0x1b8/0x9d4 net/wireless/reg.c:3094
- reg_process_pending_hints net/wireless/reg.c:3187 [inline]
- reg_todo+0x1cc/0x848 net/wireless/reg.c:3278
- process_one_work kernel/workqueue.c:3497 [inline]
- process_scheduled_works+0x928/0x125c kernel/workqueue.c:3580
- worker_thread+0x798/0xbd0 kernel/workqueue.c:3661
- kthread+0x304/0x3d4 kernel/kthread.c:436
- ret_from_fork+0x10/0x20 arch/arm64/kernel/entry.S:854
-net_ratelimit: 156056 callbacks suppressed
-bridge0: received packet on veth0_to_bridge with own address as source address (addr:aa:aa:aa:aa:aa:0c, vlan:0)
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ net/mac80211/main.c |  5 +++++
+ net/mac80211/util.c | 10 +++++++---
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index 76e85754deff..7da05af6bfb2 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -483,6 +483,11 @@ static void ieee80211_restart_work(struct work_struct *work)
+ 	rtnl_lock();
+ 	/* we might do interface manipulations, so need both */
+ 	wiphy_lock(local->hw.wiphy);
++	if (!local->in_reconfig) {
++		wiphy_unlock(local->hw.wiphy);
++		rtnl_unlock();
++		return;
++	}
+ 	wiphy_work_flush(local->hw.wiphy, NULL);
+ 
+ 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index 44feb80274c6..08f437cf0718 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1959,11 +1959,15 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	 * In case of hw_restart during suspend (without wowlan),
+ 	 * cancel restart work, as we are reconfiguring the device
+ 	 * anyway.
+-	 * Note that restart_work is scheduled on a frozen workqueue,
+-	 * so we can't deadlock in this case.
++	 * Use cancel_work() rather than cancel_work_sync(): during
++	 * real suspend restart_work is on a frozen workqueue, while
++	 * debugfs reset calls this under rtnl_lock()/wiphy_lock()
++	 * without freezing workqueues and would deadlock waiting on an
++	 * active restart_work.  Any in-flight restart_work will see
++	 * local->in_reconfig cleared once we release the locks.
+ 	 */
+ 	if (suspended && local->in_reconfig && !reconfig_due_to_wowlan)
+-		cancel_work_sync(&local->restart_work);
++		cancel_work(&local->restart_work);
+ 
+ 	local->started = false;
+ 
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
