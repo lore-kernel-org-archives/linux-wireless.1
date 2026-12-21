@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873472;
-	b=Rzqv9Vw+kqkiKWMHckgEqzPJvXB6znEDGozbnOv6J0vwIesPJ3oV3JzVdQmuyXTQio5i
-	 r550t87qb1+rdZ+DkN9wOiITcfycgdpC0mRisZNNLWivdxWFEXNCnocOldTIe+v+S9T1w
-	 LZ/G07Xo+kiyRNwbz0tsmBJ9tPSzFxY/ssk3z23M1R7dfKU+9Q85xTJ0n8pdN+ZQXuDQ1
-	 85QBqoQP60RtVOI/9CHkff+kg75NmgLCczMeaDF8W5Z3ghDlBiuWyz8PqAa/3d24XE3Zd
-	 5g6kfV6O3k3vCBShAD/u9l+Eid+YFE71VdgvaMR2CCcBMU9GFj/KBf0MCyqcj+ZEaaw==
+	t=1797873499;
+	b=VEaJjcrdbEV8usIBoDlVOBl4xpwdGxMZO9TYGZBTaFOIZawxaoHXw+10U87hHF2oeo6w
+	 UneWhyVsKVgvFCXHldc2cE/wKdXEL7XcvVtG4hJeQGvJ8Pz2lFUZUaluPhgLude9fOF8c
+	 dHQU5j1co5EwHIMgkV39D5oPTTYV9y8sqqekPY0TRT428ILp82ONRi2TG29uGSDKZEy2B
+	 Wg+0okgApvhPeI08hxzzmHwEGryQGmk7WlTjqGajuDF8l0GZJX1qy1xPZluAFWdUHZ3jk
+	 OoW2fmjvE2wYsz/IOIR4WgQlmH/6EqOjjepCttZKNL6+f0gkxTy8Dplk/+9Sw0azVfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
-	b=2bpQjIMzSX3y4M/g2QDqyJKyhfEbHIduJ2c0R0OZX9LmEInkRS9e+iUrHP1FFT3uBklG
-	 NiDvtdRHx4QRm5UTcV19dQ4eM2oZLdIaepFryNtm3h6b7f6Kp3Yf6W2j0SS5eO16VEDFB
-	 7t+Z8L8FxKL2ZkPRegODMsbRU8ARfe5k4tpR5DvWmpD+fS0cxcrPMBYc+h2sB1Y4hstvS
-	 TFoEiNfrR4cVNqgaVqkQcaufWTc9lZVp2xYQai2GtUfkfxs31XiEmTMUp6PGsxj3mJ/H2
-	 HOJyrFPoegwoGSHlxRR1Vktk8EhjoTjy+b2v6LGgGHHbRoVm4F8P7CSwbNkS5UmLNeg==
+	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
+	b=fSA1Dbfe3RQS1qAGrWQIlaIAfD5P5O44qcXcYCPojLt0q6vUPkG6ndyll4KFfh5Wu9pO
+	 YQwVRvqiepgBk/wwhDIOaF12x7j0XSK3aP7LhAc5na9KzDhh4/llXLpR/GIO5X0v6pg6J
+	 eU9ED+rHXiux7a6qm+RW2j8PzKq0QXh1RJ8mjvu0ErrlsrIf6hc+MXnVe9mc107IvNOJ9
+	 ny3eTVIl/ASkjl9wX6wm5/PEnYvRlfV/I8leQzEiszHLkTPcp9ZH6V1XJzFf5hoV19xwV
+	 c4Q2pNiiGMSh3QS6pOM/VgVLhLi7KEW8JqG66C9MYawULHVqLb5/Q6HOgnsBTOpioHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1596072072;
-	Mon, 21 Dec 2026 17:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0118C60726D0;
+	Mon, 21 Dec 2026 17:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBmaObEg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2A8D1F000DB;
-	Mon, 21 Dec 2026 17:17:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XeCM8LQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42B771F000DE;
+	Mon, 21 Dec 2026 17:18:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873472;
-	bh=taPJmgSxQzQ8vYj1YErdRiWAiaILx1m6sTsa7vWXk9E=;
+	s=k20260515; t=1797873498;
+	bh=vS/QX2fg6qSyRDLIeJ8XSUm8nJwPvDEJQVsKr4nq1Is=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DBmaObEgowq5ibipRTFCxmB32cQ2sGonTsRUpd4yzVDzr6VweVU8GVBr5o22hrqF9
-	 5DkHVaqQEyV5MACGb3r8GOUhhUySub6oqAXZzIyL27TWrg9SNtOfEVN7nYu30fH5UK
-	 6Z9+/IaBkx11inPcIx08VrzklIBEfqitA6pbGZUXjFeOHLwb3vFiyFMT/zTu6GES1x
-	 lRC2BRYlQgicg4ihsROFVSahKiMpZ7fVftIs7Stt0Gl9NEQrO22QAoTTBRWs6rSLz0
-	 5K0RqvyztpMYKhTnm26MWTjuIBObKYse87Ae2CihZlIw58dlzenRkxDhiesCOngz0t
-	 pPum2xpr0ZVNw==
+	b=XeCM8LQMZOONOTacwTvqitNgOazsxaY6z24NJbWNTOWyp5DJ6SsX9y7Y6hTmwJRZa
+	 vmo8e/CTd1ISeSPCEgO/H8dnmr4UGrIbBToXpKHxKHh9xcA7WHNLb5ePMs/22oKZif
+	 5F12hRdHkU/dV/LCtkJ6zlpNbeHdAhFeu/l7UgFlmipGKvJ2Q7NCqOaMWDmEq6QCyQ
+	 BAZkaPj1EXsxQUgH2D+6lMcArR02DrTCMdnqRtYh4Xd+PjUEl+ZLO/LCsS5eFaQxyx
+	 vJI+RgzI1CvwKo5VgZC7nMSOYtKWllbGKoVzAu38rBX3RSREZ32x4COMTT2XRKxW6S
+	 JzhWSwPC0vZLA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+Cc: Heyang Tan <thy15333007817@163.com>,
+	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>,
-	gregory.greenman@intel.com,
 	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
@@ -55,9 +54,9 @@ Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: pcie: fix TSO page leak in iwl_pcie_prep_tso()
-Date: Mon, 21 Dec 2026 11:51:02 -0500
-Message-ID: <20261221171316.1184659-147-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound debug info output
+Date: Mon, 21 Dec 2026 11:51:17 -0500
+Message-ID: <20261221171316.1184659-162-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,243 +75,441 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Heyang Tan <thy15333007817@163.com>
 
-[ Upstream commit e9531438f55097aa9f5f37e495b799803afe71b1 ]
+[ Upstream commit 93a443bb4e91183101f2a5faf826c41293aedcce ]
 
-iwl_pcie_prep_tso() obtains a TSO header page via
-iwl_pcie_get_page_hdr(), which stores the page in skb->cb
-and increments its internal reference count.
-If skb_to_sgvec() or dma_map_sgtable() then fails, the
-function returns NULL without calling iwl_pcie_free_tso_pages()
-or otherwise dropping the page reference and/or DMA mapping.
+nxpwifi_debug_read() provides a PAGE_SIZE buffer to
+nxpwifi_debug_info_to_buffer(), which formats debug state with
+unbounded sprintf() calls. The same helper is also used for the firmware
+dump.
 
-Fix this page leak.
+Pass the output size to the helper and use scnprintf() while formatting.
+Clamp the debug table counts and window size to the backing array lengths
+before accessing them.
 
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260922144819.9f5a0b76e75e.Ic7d2303cb85a6de5158a713f57d4366c7b0d93b0@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Assisted-by: LLM
+Signed-off-by: Heyang Tan <thy15333007817@163.com>
+Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
+Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Analysis of e9531438f5509 ("wifi: iwlwifi: pcie: fix TSO page leak in
-iwl_pcie_prep_tso()") for the local v7.3.6 tree**
+**Backport `93a443bb4e911` to the checked-out Linux v7.3.6 tree.** Its
+`nxpwifi` debug reader allocates one page, but the formatter can produce
+more than 4,096 bytes from data that fits its declared arrays. The patch
+bounds both the writes and the length passed to userspace. It applies
+independently and the patched driver compiled against this checkout. The
+evidence establishes the capacity mismatch by inspection and arithmetic.
+Hardware reproduction remains unverified.
 
-## Phase 1: Commit message forensics
-- **1.1 Subject:** subsystem `wifi: iwlwifi: pcie`; verb "fix"; it fixes
-  a leaked TSO header page reference when `iwl_pcie_prep_tso()` fails.
-- **1.2 Tags:** the author's SoB (Emmanuel Grumbach, a long-time iwlwifi
-  developer); the iwlwifi maintainer's SoB (Miri Korenblit); a `Link:`
-  to patch.msgid.link. There is no Reported-by, Tested-by, Reviewed-by,
-  Fixes: or Cc: stable.
-- **1.3 Body:** `iwl_pcie_get_page_hdr()` stores the TSO page in
-  `skb->cb` and takes an internal reference. If `skb_to_sgvec()` or
-  `dma_map_sgtable()` then fails, the function returns NULL and the
-  reference is never dropped. The result is a page leak, plus the page's
-  DMA mapping, which is only removed when the refcount reaches zero.
-- **1.4 Hidden fix?** No, this is an explicit resource-leak fix.
+### Phase 1 · Commit message
 
-## Phase 2: Diff analysis
-- **2.1 Scope:** one file, gen1_2/tx.c, +11/−2, in `iwl_pcie_prep_tso()`
-  only. It is a single-function surgical fix.
-- **2.2 Change:** the two `return NULL` statements after the page is
-  obtained become `goto err_cleanup`. That label calls
-  `iwl_pcie_free_tso_pages(trans, skb, cmd_meta)` and returns NULL.
-- **2.3 Mechanism:** a refcount/resource leak on an error path.
-- **2.4 Quality:**
-  - `iwl_pcie_free_tso_pages()` (tx.c:227) sets the `skb->cb` page
-    pointer to NULL first, then drops the page references.
-  - `cmd_meta->sg_offset` is still 0 at this point, because every caller
-    zeroes `out_meta` (tx.c:2200, tx-gen2.c:772). So no attempt is made
-    to unmap an sg table that was never mapped.
-  - The per-CPU `p->page` still holds its own base reference, so the
-    page is not freed under the allocator's feet.
-  - Gen2's caller already calls `iwl_pcie_free_tso_pages()` in its own
-    `out_err` (tx-gen2.c:349-350). Since the first call NULLs the
-    pointer, the second call becomes a no-op rather than a double free.
-  - Regression risk is very low.
+- **1.1 Record:** Subsystem `wifi: nxpwifi`. Action `bound`. The stated
+  intent is to keep formatted debug information within the caller’s
+  buffer.
+- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
+  off-by: Heyang Tan <thy15333007817@163.com>`, `Reviewed-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`, and `Signed-off-by: Jeff Chen
+  <jeff.chen_1@nxp.com>`. There are no `Fixes`, `Reported-by`, `Tested-
+  by`, `Acked-by`, `Link`, or stable `Cc` trailers.
+- **1.3 Record:** The body identifies the one-page allocation, unbounded
+  `sprintf()` calls, and a second caller in the firmware-dump path. It
+  describes passing capacity and clamping array traversal. It gives no
+  affected version, observed crash, or stack trace.
+- **1.4 Record:** This is an explicit memory-bounds fix. The word
+  “debug” describes the interface. The writes themselves happen in
+  kernel memory.
 
-## Phase 3: Git history
-- **3.1 Blame:** `iwl_pcie_prep_tso()` and its skb->cb page refcounting
-  came from 7f5e3038f0290 ("map entire SKB when sending AMSDUs", the
-  v6.11 merge window). It was adjusted later by 38c8d02501c09
-  (v6.11-rc4), 3640dbc1f75ce and bbb18f7e23a3f (v6.14-rc7). The gen1
-  `out_err` path (tx.c:2310-2313) only calls `iwl_txq_gen1_tfd_unmap()`,
-  never `iwl_pcie_free_tso_pages()`.
-- **3.2 Fixes: tag:** none. Effectively the bug dates from 7f5e3038f0290
-  (v6.11), which is in this tree.
-- **3.3 Related:** recent neighbours in mainline are 90f99edd71697 and
-  a552da3e4fd01 (not in this tree) and 0ba1b366185b7 (in this tree).
-  None of them is a prerequisite. Upstream later reverted the gen1_2
-  folder move (fb15d5e114151), but that does not matter here because
-  this tree uses the gen1_2 path.
-- **3.4 Author:** Emmanuel Grumbach is a long-standing iwlwifi
-  developer. The patch went in through the iwlwifi maintainer, Miri
-  Korenblit.
-- **3.5 Dependencies:** none. `iwl_pcie_free_tso_pages()` already exists
-  in this tree with the same semantics.
+### Phase 2 · Diff and correctness
 
-## Phase 4: Mailing list
-- **4.1:** `b4 dig` places it as patch 07/15 of "[PATCH iwlwifi-next
-  00/15] wifi: iwlwifi: updates - 2026-09-22". The thread has 16
-  messages: the cover letter plus 15 patches, with no replies, NAKs or
-  objections. Only one revision exists.
-- **4.2:** it was posted by the iwlwifi maintainer to linux-wireless.
-- **4.3 Bug report:** there is no report for the leak itself. However, a
-  lore search found "kernel 6.13.3 WARNING: iwlwifi/pcie/tx.c:1889
-  iwl_pcie_prep_tso" from 2025-02-18, on a Wireless-AC 9560 with iwlmvm,
-  which is a gen1 device. That warning is the `WARN_ON_ONCE(orig_nents
-  <= 0)` branch, which is one of the two leaking paths. So that error
-  path has been reached on real hardware. Its root cause was fixed by
-  bbb18f7e23a3f, but it shows the path is not merely theoretical.
-- **4.4:** the patch is standalone; the other patches in the series are
-  unrelated.
-- **4.5:** no stable discussion found.
+- **2.1 Record:** All four files are in
+  `drivers/net/wireless/nxp/nxpwifi/`. `debugfs.c` changes by +1/−1,
+  `main.c` by +4/−1, `util.c` by +25/−18, and `util.h` by +1/−0. Total
+  **+31/−20**, confined to one formatter, its two callers, and its
+  declaration.
+- **2.2 Record:** `nxpwifi_debug_read()` passes `PAGE_SIZE`.
+  `nxpwifi_drv_info_dump()` passes the remaining dump capacity after its
+  prefix. The first `util.c` hunk introduces the capacity argument, byte
+  counter, table-count clamps, and bounded field-name write. The second
+  bounds the remaining scalar and table output, clamps each RX window
+  traversal, and returns the bytes stored. `util.h` updates the
+  prototype. These are diagnostic output paths.
+- **2.3 Record:** The primary bug is an out-of-bounds write. A
+  conservative count from the local field names, format strings, and
+  array dimensions gives **at least 4,141 bytes** for the fixed fields
+  and a full in-range RX snapshot, before TX output or the terminating
+  NUL. The configured page is 4,096 bytes. The old reader also passes
+  the resulting excessive length to `simple_read_from_buffer()`.
+  [Formatter](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/util.c:222) · [Array
+  dimensions](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cfg.h:464) ·
+  [Reader](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:286)
+- **2.4 Record:** For a positive capacity, `scnprintf()` returns at most
+  the remaining capacity minus one. Accumulating that return value keeps
+  every subsequent write and the final read length within the page.
+  Oversized diagnostics can therefore truncate. One limitation matters
+  for the firmware caller. Its prefix includes unbounded writes, and it
+  still appends a footer with `sprintf()` after the helper. The patch
+  protects the helper given a valid remaining capacity. Exhaustion of
+  the 2 MiB firmware buffer was not established. [Formatting
+  semantics](/home/sasha/linux-cve/lib/vsprintf.c:3011) · [Firmware
+  caller and footer](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/main.c:1114)
 
-## Phase 5: Semantics
-- **5.1 Function modified:** `iwl_pcie_prep_tso()`.
-- **5.2 Callers:**
-  - gen1 `iwl_fill_data_tbs_amsdu()` → `iwl_trans_pcie_tx()`. This is
-    the per-packet TX hot path for A-MSDU TSO on 7000/8000/9000-series
-    cards.
-  - gen2 `iwl_txq_gen2_build_amsdu()`.
-- **5.3 Callee:** `iwl_pcie_free_tso_pages()` walks the page chain,
-  unmaps the sgt only when `sg_offset != 0`, and drops the page
-  references.
-- **5.4 Reachability:**
-  - On gen1, `iwl_trans_pcie_tx()` `out_err` does not free the TSO
-    pages. The skb then goes back to the op_mode and is freed, so the
-    page reference is lost for good.
-  - Any TCP traffic over A-MSDU can reach this path when the DMA mapping
-    fails, for example under IOMMU or swiotlb exhaustion.
-  - On gen2 the caller already cleaned up, so the leak there was only
-    latent.
-- **5.5 Similar patterns:** the gen2 `build_tx_amsdu` already has the
-  equivalent cleanup.
+### Phase 3 · Git history
 
-## Phase 6: Local tree
-- **6.1:** the buggy code is present at
-  drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c:1869-1909 and has
-  been since v6.11.
-- **6.2:** `git apply --check` succeeds; hunk 1 applies at offset −8.
-- **6.3:** no equivalent fix is already in this tree.
+- **3.1 Record:** Blame attributes the formatter and original calls to
+  `73b01e57ed3e3`, *wifi: nxp: add nxpwifi driver for IW61x*. Ancestry
+  places it after v7.2 and in v7.3-rc1, v7.3, and this checkout. Its
+  first final release was v7.3.
+- **3.2 Record:** There is no `Fixes` target to follow. Blame and
+  ancestry independently identify the introducing commit.
+- **3.3 Record:** Recent local changes in these files include
+  allocation-helper conversion, firmware-init error handling, station-
+  list protection, and channel-statistics initialization. Upstream, the
+  candidate immediately follows `5033daff1534a`, the histogram debugfs
+  fix. That commit changes a separate read handler.
+- **3.4 Record:** The path-limited author search found three upstream
+  `nxpwifi` commits by Heyang Tan, covering histogram output, debug-info
+  output, and monitor RX header validation. `MAINTAINERS` lists Jeff
+  Chen as the driver maintainer and Francesco Dolcini as reviewer. Chen
+  reviewed this patch. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:19769)
+- **3.5 Record:** The helper-name history search found the candidate.
+  All required functions and array definitions exist locally. The
+  independent apply check and build both succeeded with the histogram
+  patch absent.
 
-## Phase 7: Subsystem
-- **7.1:** iwlwifi is IMPORTANT: Intel Wi-Fi is extremely common in
-  laptops, and gen1 includes the 8265, 9260 and 9560.
-- **7.2:** the driver is actively developed.
+### Phase 4 · Mailing-list evidence
 
-## Phase 8: Impact and risk
-- **8.1 Who is affected:** users of gen1 iwlwifi PCIe devices
-  (7000/8000/9000 series with iwlmvm) sending TSO traffic.
-- **8.2 Trigger:** a DMA mapping failure or an `skb_to_sgvec` failure
-  during A-MSDU TX. Each one is rare, but they happen under IOMMU or
-  swiotlb pressure, and the WARN path has been seen in the wild. An
-  unprivileged user cannot directly cause the mapping failure.
-- **8.3 Failure mode:** each failure leaks a 4K page plus a live DMA
-  mapping. These accumulate under repeated failures, and repeated
-  failures are most likely exactly when mapping resources are already
-  scarce. Severity MEDIUM.
-- **8.4 Benefit vs risk:** moderate benefit for very low risk (11 lines,
-  error path only, idempotent cleanup that is already used by gen2).
+- **4.1 Record:** `b4 dig` matched v3 patch 2/2 by exact patch ID. Its
+  revision search found a combined v2 and split v3. Dolcini requested
+  separate patches and clearer commit messages, questioned the lack of
+  runtime testing, and said he had not reviewed the code. Chen
+  subsequently gave v3 his `Reviewed-by`. I found no later revision, v3
+  objection, or stable nomination in the retrieved discussion. [Original
+  submission](https://lore.kernel.org/linux-
+  wireless/20260919044439.1042-1-thy15333007817@163.com/) · [v2
+  feedback](https://lists.openwall.net/linux-kernel/2026/09/18/2068) ·
+  [v3 review](https://lists.openwall.net/linux-kernel/2026/09/21/877)
+- **4.2 Record:** `b4 dig -w` confirmed the submission included Chen,
+  Dolcini, Johannes Berg’s address, `linux-wireless`, and `linux-
+  kernel`. Chen’s reply verifies his review.
+- **4.3 Record:** The author reported an x86-64 build with the driver,
+  cfg80211, and debugfs enabled. In v2, the author explicitly described
+  the output-size estimate as static and reported having no hardware or
+  KASAN reproduction. I found no independent incident report or
+  affected-user count. [Author’s testing
+  statement](https://lists.openwall.net/linux-kernel/2026/09/18/1903) ·
+  [v3 cover letter](https://lists.openwall.net/linux-
+  kernel/2026/09/19/315)
+- **4.4 Record:** Patch 1/2 bounds histogram output. Patch 2/2 fixes the
+  shared debug-info formatter. They are independently applicable.
+- **4.5 Record:** Targeted stable-archive searches for the subject and
+  helper found no matching discussion. The broader `nxpwifi` control
+  search returned results. This establishes what the searches found,
+  without ruling out discussion under different wording.
 
-## Phase 9: Synthesis
-- **For:**
-  - It is a real leak of a page plus its DMA mapping on gen1 devices.
-  - The fix is small, surgical and obviously correct, and it comes from
-    the maintainer team.
-  - It applies cleanly and has no dependencies.
-  - The bug exists in this tree (since v6.11), and the error path has
-    been hit on real hardware.
-- **Against:**
-  - The trigger is rare, there is no direct report of the leak, and it
-    is not a crash.
-  - The fix is partial: other failures in gen1
-    `iwl_fill_data_tbs_amsdu()` after prep_tso succeeds still go to an
-    `out_err` that does not free the TSO pages. That does not make this
-    fix wrong.
-- **Stable rules:**
-  1. Correct: PASS, verified by reading the code; it is in
-     mainline/next.
-  2. Real bug: PASS.
-  3. Important: PASS, borderline. It is a hot-path resource leak, rarely
-     triggered.
-  4. Small: PASS (+11/−2).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none applies.
+### Phase 5 · Callers, callees, and reachability
 
-## Verification
-- [Phase 1] Read the commit via `git show e9531438f5509`: tags are as
-  listed above, no Fixes:/Reported-by.
-- [Phase 2] Read `iwl_pcie_get_page_hdr()`, `iwl_pcie_free_tso_pages()`
-  and `iwl_pcie_prep_tso()` in the local tree. Confirmed that the
-  internal reference is taken, the error returns skip it, and the
-  cleanup NULLs `skb->cb` first.
-- [Phase 2] grep for memset of `out_meta`: zeroed at tx.c:2200 and tx-
-  gen2.c:772, so `sg_offset == 0` on the error path.
-- [Phase 3] `git blame` plus `git describe --contains`: 7f5e3038f0290 is
-  from the v6.11 merge window, bbb18f7e23a3f from v6.14-rc7, and the
-  gen1 `out_err` dates back to 2012/2020 commits.
-- [Phase 3] `git merge-base --is-ancestor`: 0ba1b366185b7 is in the
-  tree; 90f99edd71697 and a552da3e4fd01 are not, and neither is needed.
-- [Phase 4] `b4 dig -a` and `-m`: patch 07/15 of the iwlwifi-next
-  2026-09-22 series, single revision, no replies.
-- [Phase 4] `lei q` for "iwl_pcie_prep_tso": found the original posting
-  and the 2025 Fedora 6.13.3 WARN report on a 9560 (gen1).
-- [Phase 5] Read tx-gen2.c: `out_err` at 349-350 already frees the TSO
-  pages, so the new call is an idempotent no-op there. The gen1
-  `out_err` at tx.c:2310-2313 does not free them.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` on the format-
-  patch: clean, offset −8.
-- UNVERIFIED: how often `dma_map_sgtable` actually fails in the field; I
-  found no report of the leak itself.
+- **5.1 Record:** The changed functions are `nxpwifi_debug_read()`,
+  `nxpwifi_drv_info_dump()`, and `nxpwifi_debug_info_to_buffer()`. The
+  header repeats the formatter declaration.
+- **5.2 Record:** The per-interface debugfs file operations dispatch
+  reads to `nxpwifi_debug_read()`. The SDIO device-dump worker calls
+  `nxpwifi_drv_info_dump()`. Both call the formatter. [File operations
+  and registration](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [SDIO
+  worker](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:2109)
+- **5.3 Record:** The debug reader allocates a page, gets a snapshot,
+  formats it, copies the requested data, and frees the page. The dump
+  caller formats a snapshot into its existing allocation. The snapshot
+  getters already cap the number of TX and RX entries. The formatter’s
+  new clamps independently bound its reads. The RX snapshot producer has
+  its own window-copy loop outside this diff. [Snapshot
+  getters](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/11n.c:633)
+- **5.4 Record:** Userspace can reach the formatter by reading the
+  registered debug file when permissions allow. The driver also queues
+  SDIO dump work from its coredump callback and command-timeout path.
+  Formatting occurs in the worker on that path. [Coredump
+  callback](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/sdio.c:446) · [Timeout
+  path](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/cmdevt.c:921)
+- **5.5 Record:** The local histogram reader uses the same one-page
+  allocation and unbounded formatting pattern. Its separate upstream fix
+  corroborates the series split. [Histogram reader](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193)
 
-The fix closes a real page-plus-DMA-mapping leak on the gen1 TX error
-path. It is small, self-contained, obviously correct and applies cleanly
-to this tree.
+### Phase 6 · Applicability to this checkout
+
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
+  `1a0388846138e`. The local reader and both formatter calls still have
+  the original three-argument interface and unbounded implementation.
+- **6.2 Record:** `git apply --verbose --check` accepted every hunk. The
+  debugfs hunk moved five lines. No source adjustment was needed. I
+  applied the patch to a temporary copy of the v7.3.6 driver and
+  compiled the combined `nxpwifi.o`. Its symbol table contains all three
+  changed functions.
+- **6.3 Record:** The candidate is not an ancestor of `HEAD`. Local file
+  history and direct source inspection also found no equivalent fix. The
+  latter check rules out the possibility that the bounds were already
+  present under a different commit ID.
+
+### Phase 7 · Subsystem context
+
+- **7.1 Record:** **PERIPHERAL**, in the requested classification. This
+  is the NXP IW61x wireless driver. The affected paths produce driver
+  diagnostics.
+- **7.2 Record:** The driver is actively maintained. Its 20 most recent
+  local history entries include fixes to SDIO timeouts, RX reorder
+  lifetime, firmware error handling, and beacon parsing.
+
+### Phase 8 · Impact and risk
+
+- **8.1 Record:** Exposure is driver- and configuration-specific. The
+  debugfs object is built with `CONFIG_DEBUG_FS`. The firmware-dump
+  caller is in the SDIO path. [Driver Makefile](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/Makefile) · [Driver
+  Kconfig](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/Kconfig)
+- **8.2 Record:** The page overrun requires a debug read whose formatted
+  snapshot exceeds the allocation. Frequency on deployed hardware is
+  unknown. The file is created with mode `0644`, while the default
+  debugfs mount root is `0700`. Unprivileged reachability depends on
+  effective mount and directory permissions. [File
+  mode](/home/sasha/linux-
+  cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Default mount
+  mode](/home/sasha/linux-cve/fs/debugfs/inode.c:33)
+- **8.3 Record:** **CRITICAL consequence if triggered** under the
+  requested severity scale. The formatter writes beyond a kernel
+  allocation. A field crash, privilege escalation, or disclosure was not
+  verified.
+- **8.4 Record:** **High benefit for affected users, low regression
+  risk.** The patch removes the demonstrated page-capacity mismatch. Its
+  observable trade-off is truncation of long diagnostics. Inspection
+  found no change to packet handling, locking, or userspace interfaces.
+
+### Phase 9 · Stable decision
+
+- **9.1 Record:** The case for backporting rests on the local unbounded
+  write, the independent size calculation, maintainer review, clean
+  application, and successful compilation. The limitations are the
+  absence of hardware runtime testing, unknown incidence, and the
+  firmware caller’s separate unbounded formatting.
+- **9.2 Record:** The six requested checks are below. The local rules
+  also contain a literal 100-line limit *with context*. The default
+  three-line-context diff has 111 hunk-body lines, including 60
+  unchanged lines. That is a size-guideline exception to weigh alongside
+  the 51 changed lines and narrow functional scope. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Verified byte-accounting
+invariant, maintainer review, author build, and independent local object
+build. Testing was compile-only. |
+| Fixes a real user-facing bug | PASS | The debug read formats a
+variable-length snapshot into one fixed page. |
+| Important issue | PASS | Oversized output writes beyond kernel memory
+allocated for the read. |
+| Small and contained | PASS on scope | +31/−20 in one driver. The
+literal default-diff count with context exceeds 100. |
+| No new feature or API | PASS | The added parameter is private to the
+driver. |
+| Applies to the local tree | PASS | All hunks applied unchanged and the
+patched driver object compiled. |
+
+- **9.3 Record:** No device-ID, quirk, DT, build-fix, or documentation
+  exception applies. The technical basis is the memory-corruption fix.
+- **9.4 Record:** The verified one-page overflow risk outweighs
+  diagnostic truncation and the context-line overage. The firmware-path
+  limitation does not diminish the protection established for the
+  debugfs reader.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject with path-limited Git searches. Read the
+commit object, author, body, and trailers. |
+| 2 | Checked `git show`, per-file `--numstat`, all five hunks, and
+local `scnprintf()` semantics. Counted 47 fixed fields and the RX text
+from the local formats and dimensions. The conservative totals were 923
++ 3,218 = 4,141 bytes. Verified the checkout’s 4 KiB page configuration.
+|
+| 3 | Ran line-limited blame on all four files, release-tag ancestry
+checks, and path-limited file, author, and helper-name history searches.
+Compared the parent histogram diff and checked the maintainer listing. |
+| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, and read the v2 and
+v3 mailboxes. This `b4` requires separate `-a` and `-m` invocations.
+Direct archive web fetches failed, but `b4` retrieved the
+correspondence. Checked the stable archive with targeted queries and a
+positive control. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source
+inspection to trace file registration, both callers, snapshot producers,
+SDIO work scheduling, and the sibling histogram formatter. |
+| 6 | Checked `HEAD`, release metadata, ancestry, file history, worktree
+differences, and forward patch application. Built the patched x86-64
+`nxpwifi.o` in a temporary directory. `file` and `nm` verified the
+object and changed symbols. |
+| 7 | Read driver Kconfig, Makefile, `MAINTAINERS`, SDIO device
+matching, and 20 path-limited driver history entries. |
+| 8 | Verified access modes, copy length, firmware allocation size, and
+footer placement. **Unverified:** hardware reproduction, deployment
+frequency, actual crashes, and exhaustion of the firmware buffer. |
+| 9 | Read the checkout’s stable rules and counted the default diff’s
+changed and context lines. The recommendation uses the verified local
+bounds defect and build result. |
 
 **YES**
 
- drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/debugfs.c |  2 +-
+ drivers/net/wireless/nxp/nxpwifi/main.c    |  5 ++-
+ drivers/net/wireless/nxp/nxpwifi/util.c    | 43 +++++++++++++---------
+ drivers/net/wireless/nxp/nxpwifi/util.h    |  1 +
+ 4 files changed, 31 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-index ac6c82ba6f78b..21e1b41135dd2 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-@@ -1894,18 +1894,27 @@ struct sg_table *iwl_pcie_prep_tso(struct iwl_trans *trans, struct sk_buff *skb,
- 	/* Only map the data, not the header (it is copied to the TSO page) */
- 	orig_nents = skb_to_sgvec(skb, sgt->sgl, offset, skb->len - offset);
- 	if (WARN_ON_ONCE(orig_nents <= 0))
--		return NULL;
-+		goto err_cleanup;
+diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+index ccaf0eae37e3d..1ec4ab17b914c 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
++++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
+@@ -299,7 +299,7 @@ nxpwifi_debug_read(struct file *file, char __user *ubuf,
+ 	if (ret)
+ 		goto free_and_exit;
  
- 	sgt->orig_nents = orig_nents;
+-	p += nxpwifi_debug_info_to_buffer(priv, p, &info);
++	p += nxpwifi_debug_info_to_buffer(priv, p, PAGE_SIZE, &info);
  
- 	/* And map the entire SKB */
- 	if (dma_map_sgtable(trans->dev, sgt, DMA_TO_DEVICE, 0) < 0)
--		return NULL;
-+		goto err_cleanup;
- 
- 	/* Store non-zero (i.e. valid) offset for unmapping */
- 	cmd_meta->sg_offset = (unsigned long) sgt & ~PAGE_MASK;
- 
- 	return sgt;
-+
-+err_cleanup:
-+	/*
-+	 * Since cmd_meta->sg_offset is not set yet, iwl_pcie_free_tso_pages
-+	 * will only free the page without unmapping the SG table (which hasn't
-+	 * been successfully mapped yet anyway).
-+	 */
-+	iwl_pcie_free_tso_pages(trans, skb, cmd_meta);
-+	return NULL;
+ 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
+ 				      (unsigned long)p - page);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/main.c b/drivers/net/wireless/nxp/nxpwifi/main.c
+index 8eefd57e92c93..505eee9e56700 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/main.c
++++ b/drivers/net/wireless/nxp/nxpwifi/main.c
+@@ -1119,7 +1119,10 @@ void nxpwifi_drv_info_dump(struct nxpwifi_adapter *adapter)
+ 				continue;
+ 			priv = adapter->priv[i];
+ 			nxpwifi_get_debug_info(priv, debug_info);
+-			p += nxpwifi_debug_info_to_buffer(priv, p, debug_info);
++			p += nxpwifi_debug_info_to_buffer(priv, p,
++					  NXPWIFI_FW_DUMP_SIZE -
++					  (p - (char *)adapter->devdump_data),
++					  debug_info);
+ 			break;
+ 		}
+ 		kfree(debug_info);
+diff --git a/drivers/net/wireless/nxp/nxpwifi/util.c b/drivers/net/wireless/nxp/nxpwifi/util.c
+index ae8444a141058..cf94fba22f791 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/util.c
++++ b/drivers/net/wireless/nxp/nxpwifi/util.c
+@@ -220,19 +220,24 @@ int nxpwifi_get_debug_info(struct nxpwifi_private *priv,
  }
  
- static int iwl_fill_data_tbs_amsdu(struct iwl_trans *trans, struct sk_buff *skb,
+ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
++				 size_t buf_size,
+ 				 struct nxpwifi_debug_info *info)
+ {
+-	char *p = buf;
++	size_t used = 0;
+ 	struct nxpwifi_debug_data *d = &items[0];
+ 	size_t size, addr;
+ 	long val;
++	u32 tx_tbl_num, rx_tbl_num, win_size;
+ 	int i, j;
+ 
+ 	if (!info)
+ 		return 0;
+ 
++	tx_tbl_num = min_t(u32, info->tx_tbl_num, ARRAY_SIZE(info->tx_tbl));
++	rx_tbl_num = min_t(u32, info->rx_tbl_num, ARRAY_SIZE(info->rx_tbl));
++
+ 	for (i = 0; i < num_of_items; i++) {
+-		p += sprintf(p, "%s=", d[i].name);
++		used += scnprintf(buf + used, buf_size - used, "%s=", d[i].name);
+ 
+ 		size = d[i].size / d[i].num;
+ 
+@@ -260,41 +265,43 @@ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
+ 				break;
+ 			}
+ 
+-			p += sprintf(p, "%#lx ", val);
++			used += scnprintf(buf + used, buf_size - used, "%#lx ", val);
+ 			addr += size;
+ 		}
+ 
+-		p += sprintf(p, "\n");
++		used += scnprintf(buf + used, buf_size - used, "\n");
+ 	}
+ 
+-	if (info->tx_tbl_num) {
+-		p += sprintf(p, "Tx BA stream table:\n");
+-		for (i = 0; i < info->tx_tbl_num; i++)
+-			p += sprintf(p, "tid = %d, ra = %pM\n",
++	if (tx_tbl_num) {
++		used += scnprintf(buf + used, buf_size - used, "Tx BA stream table:\n");
++		for (i = 0; i < tx_tbl_num; i++)
++			used += scnprintf(buf + used, buf_size - used, "tid = %d, ra = %pM\n",
+ 				     info->tx_tbl[i].tid, info->tx_tbl[i].ra);
+ 	}
+ 
+-	if (info->rx_tbl_num) {
+-		p += sprintf(p, "Rx reorder table:\n");
+-		for (i = 0; i < info->rx_tbl_num; i++) {
+-			p += sprintf(p, "tid = %d, ta = %pM, ",
++	if (rx_tbl_num) {
++		used += scnprintf(buf + used, buf_size - used, "Rx reorder table:\n");
++		for (i = 0; i < rx_tbl_num; i++) {
++			used += scnprintf(buf + used, buf_size - used, "tid = %d, ta = %pM, ",
+ 				     info->rx_tbl[i].tid,
+ 				     info->rx_tbl[i].ta);
+-			p += sprintf(p, "start_win = %d, ",
++			used += scnprintf(buf + used, buf_size - used, "start_win = %d, ",
+ 				     info->rx_tbl[i].start_win);
+-			p += sprintf(p, "win_size = %d, buffer: ",
++			used += scnprintf(buf + used, buf_size - used, "win_size = %d, buffer: ",
+ 				     info->rx_tbl[i].win_size);
+ 
+-			for (j = 0; j < info->rx_tbl[i].win_size; j++)
+-				p += sprintf(p, "%c ",
++			win_size = min_t(u32, info->rx_tbl[i].win_size,
++					 ARRAY_SIZE(info->rx_tbl[i].buffer));
++			for (j = 0; j < win_size; j++)
++				used += scnprintf(buf + used, buf_size - used, "%c ",
+ 					     info->rx_tbl[i].buffer[j] ?
+ 					     '1' : '0');
+ 
+-			p += sprintf(p, "\n");
++			used += scnprintf(buf + used, buf_size - used, "\n");
+ 		}
+ 	}
+ 
+-	return p - buf;
++	return used;
+ }
+ 
+ bool nxpwifi_is_channel_setting_allowable(struct nxpwifi_private *priv,
+diff --git a/drivers/net/wireless/nxp/nxpwifi/util.h b/drivers/net/wireless/nxp/nxpwifi/util.h
+index 1a47c8c5b5302..a0ec722e6da5b 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/util.h
++++ b/drivers/net/wireless/nxp/nxpwifi/util.h
+@@ -82,6 +82,7 @@ static inline dma_addr_t NXPWIFI_SKB_DMA_ADDR(struct sk_buff *skb)
+ }
+ 
+ int nxpwifi_debug_info_to_buffer(struct nxpwifi_private *priv, char *buf,
++				 size_t buf_size,
+ 				 struct nxpwifi_debug_info *info);
+ 
+ static inline void le16_unaligned_add_cpu(__le16 *var, u16 val)
 -- 
 2.53.0
 
