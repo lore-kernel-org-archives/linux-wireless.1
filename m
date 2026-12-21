@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797836972;
-	b=xZcrb3qYUm846JtvMxkvqi5Y2cDImOyqbpLEKViscOVH4M8d+WIYRdT/FRXZ8/L/LCc8
-	 lLthZfXAmObtwTw4zCt1X2G224kFVF73ZF1EW6ELY8eiCRH9cg4CJOk7XUmafN4rowN4g
-	 p8q/ZX1L+NVsDRhbVjNf0pJIPdyzHUOEG16/kBhv/QJVBVKiorWVDmcPKqfeyPmiuolsD
-	 qFqvEqidL73s50GheTnkrf9tSkzff+GPHE925d/dPUKSzs7vk45L9oamPhT+EKoRhDNrC
-	 lVC1Wq81b6KcantVv5/Ogfq/O9ptC9SDls9ZvaxN+p5NYIW7TaksRasjbkuBjNVUpcQ==
+	t=1797838599;
+	b=zn+CW08ODjdyE+nC20yFH7HUfOBMqQDrunEa6AwkZZZlGOC/zO9w/NVqmaM3RcQO7064
+	 bAMsuYp6b28POU0udT8lW4kbt1U28hAJw0Rveb5JeoSwJgKddQDaSijqnWZ8uRdm7dWzW
+	 uXgORSygaZc4/KeOmEWlyq3faxpWnPFCTArwChd6mqETQOEuhKNwluOlCQ945jsRwYZzE
+	 KGpfQIaLhEbXhA1ULXp1hlIshjmaDpa3VOMyEEyasddB1JPaDMZUvJk8ukpWLTI4S8LV9
+	 2sgQjK/XvZicSDT01uGsrh3YGJS2G8ZjTrK4gZbNjKGGEcQebDFq1dvfsJbOn7HZV4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797836972;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=lK31p2AEo7UgpKLDJhzTA52btp1NLSB/DEytKgZr3/4=;
-	b=OzxgpAWhgW6Z4txGeSPOxGk6x1Kdasa17XXDLe0/Odoix5njw1Azi6nDIAvS8+fU1Fs7
-	 VtpR3wmXcQzOxp7F0g/rrbEYbqgDpX6lXw8Ozq0WA0PKAE8qb4/ux2SvkEfqp1IsJvj/J
-	 mqMv7VSh4ek46vYFJF4n/bfhV5EvBpDCFpjjAyrypnmBNHQ7sGntdaYUTgceo5jTKEm5d
-	 hVuKqIAtEyMqpIJBzG3nLFIESvvQLvumCYNRD7GjjDeucwnXRMuFV5BzzLr/+SNI24EMA
-	 4onaIttR/+FYMtSb7wy5tKvBlNzynbFlm4B0z7Gjp2pkubxUQe7JpBMziTFUGvTc/KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797838599;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aJp2ZXFZoCtkD8QIOqExinTc9oE9vyh8TV3LWGoa5Sg=;
+	b=uoyU+4DfoIprypkAWFViV/xGAHA1tLAFHX8XXYHDJyPJp7f29L0EazXVpaM/wcChiQ2O
+	 ZvzXhZVCrsJU/WyPgPPKEdIuA/uc6mVizFhLDa+7EhhtG+VwYbrLmNMH0k4qfrBtFh4Mu
+	 PX+L6PoeZA2SUAZqMbEBtYOYNCUbqCXSmOcDmLVem08jrRfehX9jJ4xw1LWUpeDrW4Hi2
+	 IpMZSD565yMX23EvykNJc241FALntBJhUPGg2WEPGi0YbnGJOXa/HHwOkTxShCdwkJNIs
+	 eYPmA1SaWW8lKtg9ndMN6hpycYLhzBknwuIaPTTXQ+DY6dwXyaMSvZE77vPbGCXfPtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=bzDmYHOu;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oRs5o/AQ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A12606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 07:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3A12606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7382B606A31A;
+	Mon, 21 Dec 2026 07:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=bzDmYHOu
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BL79Q9p8456496, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797836967; bh=lK31p2AEo7UgpKLDJhzTA52btp1NLSB/DEytKgZr3/4=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=bzDmYHOuIejZI966krT4fK68kijZ69gYnNKoJVq61XUK8tsGbdVbuahuKf+ZlMCkq
-	 PHb2vlAhvWLmzkG/ypKzkNzzdbyc44FRYfWv581n1WlcYntbc4PDEbNOOulAB6p1u4
-	 zYUPQV4elZBb2/cGeoratSHk6pynTt9kh5GDBbpew2UO9hTAzj9gKpyH6BKMSTW9Na
-	 p1G1ynYZ9Oe1f0CiBWtMDijCoKqeKn7wvg9CnzBjGh5YDah6JEK6+NtgQ2pUtrloPR
-	 OGJPcEi2LuGKgllbw7cXw/GgliX3rVjIE6i5idoMGKL75WmRDK+Re7CgcVlCwiGN4h
-	 IEPkHXYXZJOYQ==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BL79Q9p8456496
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 21 Dec 2026 15:09:26 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 15:09:27 +0800
-Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 15:09:27 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS04.realtek.com.tw
- (10.21.1.54) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Mon, 21 Dec 2026 15:09:26 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: <linux-wireless@vger.kernel.org>
-CC: <kevin_yang@realtek.com>, <tirithen@gmail.com>
-Subject: [PATCH rtw] wifi: rtw89: rx: fill band and freq by link chanctx
-Date: Mon, 21 Dec 2026 15:08:18 +0800
-Message-ID: <20261221070818.21824-1-pkshih@realtek.com>
-X-Mailer: git-send-email 2.53.0
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oRs5o/AQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 871241F000D9;
+	Mon, 21 Dec 2026 07:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797838599;
+	bh=aJp2ZXFZoCtkD8QIOqExinTc9oE9vyh8TV3LWGoa5Sg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oRs5o/AQoQT/ojCVjmkZI0y4YsikeMszQ35vhBTd3ABPyBkrPtMPV+KJ+h2s3QCS6
+	 9K7abBObro1N3DxneDo3ouUYV9UTdBFGZfPLyOqLast5/orBuY+PX7GC9vIXfh8K8L
+	 i2lblwmd7Mc8mKeEW9aQHeI/up+qJvye1L59vEcEsFx7umbjPfRjCrJ5BlLqYmtlFE
+	 DRj8mhrIacO1WMBBM6kuDU3wjGDsgP8VA1RSvpwaKnpsF1J/gkhLnidqMqMc4Mr9pE
+	 2ck0AKE7BSnH3/UQXeFl5xK3jieAQJKMxIS/7R/JBharPeI818lQcAMlpnJOivyQJa
+	 3HNe9gbsnJ6Dg==
+Date: Mon, 21 Dec 2026 08:36:35 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-wireless@vger.kernel.org, 
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, 
+	Arend van Spriel <arend.vanspriel@broadcom.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jie Feng <hjf3108@gmail.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next v2 01/10] dt-bindings: bus: Convert
+ brcm,bus-axi to DT schema
+Message-ID: <20261221-vivacious-coyote-of-romance-54c1cd@quoll>
+References: <20261215223908.177979-1-wafgo01@gmail.com>
+ <20261215223908.177979-2-wafgo01@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -77,52 +62,52 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215223908.177979-2-wafgo01@gmail.com>
 
-RnJvbTogWm9uZy1aaGUgWWFuZyA8a2V2aW5feWFuZ0ByZWFsdGVrLmNvbT4KClNpbmNlIFJYIHN0
-YXR1cyBoYXMgbm90IGhhbmRsZWQgZmlsbGluZyBsaW5rX3N0YSB5ZXQsIG1hYzgwMjExIHJlbGll
-cyBvbgpwcmltYXJ5IGZyZXEgdG8gZ2V0IGxpbmsgc3R1ZmYgZm9yIGRhdGEgZnJhbWUgbm93LiBC
-dXQsIHNvbWUgRlcgYmVoYXZpb3IKd291bGQgY2hhbmdlIHByaW1hcnkgY2hhbm5lbCBjb25maWd1
-cmF0aW9uIHRvIGNlbnRlciBjaGFubmVsLiBUaGVuLCBkYXRhCnBhY2tldHMgd291bGQgZ2V0IGRy
-b3BwZWQgZHVyaW5nIHNvbWUgcGVyaW9kcywgZS5nLiBzY2FuLCBiZWNhdXNlIGNlbnRlcgpmcmVx
-IGNhbm5vdCBwYXNzIHRoZSB2YWxpZGF0aW9uIGluIG1hYzgwMjExLgoKQmVmb3JlIEZXIGZpeGVz
-IHRoaW5ncyB1cCwgZ2V0IFNXIG9wZXJhdGluZyBjaGFubmVsIGFuZCBmaWxsIFJYIGJhbmQvZnJl
-cQpmb3IgZGF0YSBmcmFtZXMgYWNjb3JkaW5nIHRvIHRoYXQuCgpGaXhlczogNmQ1MzFiOWFmMTZl
-ICgid2lmaTogbWFjODAyMTE6IHJld29yayBSWCBwYWNrZXQgaGFuZGxpbmciKQpSZXBvcnRlZC1i
-eTogRnJlZHJpayBTw7ZkZXJzdHLDtm0gPHRpcml0aGVuQGdtYWlsLmNvbT4KQ2xvc2VzOiBodHRw
-czovL2xvcmUua2VybmVsLm9yZy9hbGwvZmZlYmU2ZjQtZThhMi00ZTVkLTkxOGEtZDdlMjdjY2Rk
-YjY4QGdtYWlsLmNvbS8KVGVzdGVkLWJ5OiBGcmVkcmlrIFPDtmRlcnN0csO2bSA8dGlyaXRoZW5A
-Z21haWwuY29tPgpTaWduZWQtb2ZmLWJ5OiBab25nLVpoZSBZYW5nIDxrZXZpbl95YW5nQHJlYWx0
-ZWsuY29tPgpTaWduZWQtb2ZmLWJ5OiBQaW5nLUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNvbT4K
-LS0tCiBkcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg5L2NvcmUuaCB8IDMyICsrKysr
-KysrKysrKysrKysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgMzIgaW5zZXJ0aW9ucygrKQoKZGlm
-ZiAtLWdpdCBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvY29yZS5oIGIvZHJp
-dmVycy9uZXQvd2lyZWxlc3MvcmVhbHRlay9ydHc4OS9jb3JlLmgKaW5kZXggZjU2Nzk1NGNlMjlj
-Li40MzZjMTc3NzIwNjMgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsv
-cnR3ODkvY29yZS5oCisrKyBiL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODkvY29y
-ZS5oCkBAIC05MDE0LDYgKzkwMTQsMzMgQEAgc3RhdGljIGlubGluZSB1MzIgcnR3ODlfY2hpcF9j
-aGFuX3RvX3JmMThfdmFsKHN0cnVjdCBydHc4OV9kZXYgKnJ0d2RldiwKIAlyZXR1cm4gY2hpcC0+
-b3BzLT5jaGFuX3RvX3JmMThfdmFsKHJ0d2RldiwgY2hhbik7CiB9CiAKK3N0YXRpYyBpbmxpbmUK
-K3ZvaWQgcnR3ODlfZmlsbF9yeF9zdGF0dXNfYnlfbGluayhzdHJ1Y3QgcnR3ODlfZGV2ICpydHdk
-ZXYsCisJCQkJICBzdHJ1Y3QgaWVlZTgwMjExX3J4X3N0YXR1cyAqcnhfc3RhdHVzLAorCQkJCSAg
-dTggbWFjaWQpCit7CisJc3RydWN0IHJ0dzg5X3ZpZl9saW5rICpydHd2aWZfbGluazsKKwlzdHJ1
-Y3QgcnR3ODlfc3RhX2xpbmsgKnJ0d3N0YV9saW5rOworCWNvbnN0IHN0cnVjdCBydHc4OV9jaGFu
-ICpjaGFuOworCWVudW0gbmw4MDIxMV9iYW5kIG5sX2JhbmQ7CisJdTMyIGZyZXE7CisKKwlndWFy
-ZChyY3UpKCk7CisKKwlydHdzdGFfbGluayA9IHJ0dzg5X2Fzc29jX2xpbmtfcmN1X2RlcmVmZXJl
-bmNlKHJ0d2RldiwgbWFjaWQpOworCWlmICghcnR3c3RhX2xpbmspCisJCXJldHVybjsKKworCXJ0
-d3ZpZl9saW5rID0gcnR3c3RhX2xpbmstPnJ0d3ZpZl9saW5rOworCWNoYW4gPSBydHc4OV9jaGFu
-X2dldChydHdkZXYsIHJ0d3ZpZl9saW5rLT5jaGFuY3R4X2lkeCk7CisKKwlubF9iYW5kID0gcnR3
-ODlfaHdfdG9fbmw4MDIxMV9iYW5kKGNoYW4tPmJhbmRfdHlwZSk7CisJZnJlcSA9IGllZWU4MDIx
-MV9jaGFubmVsX3RvX2ZyZXF1ZW5jeShjaGFuLT5wcmltYXJ5X2NoYW5uZWwsIG5sX2JhbmQpOwor
-CisJcnhfc3RhdHVzLT5mcmVxID0gZnJlcTsKKwlyeF9zdGF0dXMtPmJhbmQgPSBubF9iYW5kOwor
-fQorCiBzdGF0aWMgaW5saW5lIHZvaWQgcnR3ODlfY2hpcF9xdWVyeV9wcGR1KHN0cnVjdCBydHc4
-OV9kZXYgKnJ0d2RldiwKIAkJCQkJIHN0cnVjdCBydHc4OV9yeF9waHlfcHBkdSAqcGh5X3BwZHUs
-CiAJCQkJCSBzdHJ1Y3QgaWVlZTgwMjExX3J4X3N0YXR1cyAqc3RhdHVzKQpAQCAtOTAyMiw2ICs5
-MDQ5LDExIEBAIHN0YXRpYyBpbmxpbmUgdm9pZCBydHc4OV9jaGlwX3F1ZXJ5X3BwZHUoc3RydWN0
-IHJ0dzg5X2RldiAqcnR3ZGV2LAogCiAJaWYgKGNoaXAtPm9wcy0+cXVlcnlfcHBkdSkKIAkJY2hp
-cC0+b3BzLT5xdWVyeV9wcGR1KHJ0d2RldiwgcGh5X3BwZHUsIHN0YXR1cyk7CisKKwlpZiAoIXBo
-eV9wcGR1LT50b19zZWxmKQorCQlyZXR1cm47CisKKwlydHc4OV9maWxsX3J4X3N0YXR1c19ieV9s
-aW5rKHJ0d2Rldiwgc3RhdHVzLCBwaHlfcHBkdS0+bWFjX2lkKTsKIH0KIAogc3RhdGljIGlubGlu
-ZSB2b2lkIHJ0dzg5X2NoaXBfY29udmVydF9ycGxfdG9fcnNzaShzdHJ1Y3QgcnR3ODlfZGV2ICpy
-dHdkZXYsCgpiYXNlLWNvbW1pdDogMmU1N2E1M2MwMGQ4N2VjZmRhNWJiNmJhNGU3ZTYyYTVhYzUw
-NTJkMAotLSAKMi41My4wCgo=
+On Tue, Dec 15, 2026 at 11:38:58PM +0100, Wadim Mueller wrote:
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 1
+> +
+> +  "#interrupt-cells":
+> +    const: 1
+> +
+> +  interrupt-map: true
+> +
+> +  interrupt-map-mask: true
+> +
+> +patternProperties:
+> +  "@[0-9a-f]+$":
+> +    type: object
+
+On this level: additionalProperties: true
+
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - "#address-cells"
+> +  - "#size-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    gic: interrupt-controller {
+> +        #interrupt-cells = <3>;
+> +        #address-cells = <0>;
+> +        interrupt-controller;
+> +    };
+
+Drop node
+
+Best regards,
+Krzysztof
+
