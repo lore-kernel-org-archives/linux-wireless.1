@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873791;
-	b=rvZn0vDaZeJyiNpM3vkmLVJp+EChTNScCI1F44qkN5/TyWAmPQnRwVhLjcN2c1rAQEXK
-	 Tde3vZXwlYrEKk9IZX8V3yEfed9eRZLz9l2UDx5oEJzvp4yWyz0c/aZkbUMRu2QljMFZb
-	 13HT7M9am7HCLdiWiJb5cmVc5ak3+QqmQtZGDy4OPJTxmjQTo+i5KONYpP5FxOdqbzrgh
-	 qg1pULFIbmhcXPcHaKv7A1GtvzEP5tLMRtO4vF8ogJb+bR1X+dZ5EUgR0EWmeb/4klizm
-	 LnoU4DaJWzie5stNNlVJDM4DnTpSRa73exyZdu8DFi9ziE2vEnnYmVcTEIG7cpnAOXQ==
+	t=1797873833;
+	b=0yzqtYvUzkalXAzGbI8D/39Nx0Jsze0lDY2HH/hF7JdrEbv2fw6oWpcOGXJYdUaFdqGB
+	 /iH7HkcJ6Srn2rLi1KoAcJXmjcik9LIEyiCxPBo6bIhxxSgepQFkjVJ8n7wsJO9N0Si68
+	 h/pf4MsMn1i1pLLWE+zgW+0h0/Th3jLUtqK6wYkHvWAlGs6XiTTUzXPCGn12hoYrgDRNI
+	 RCzCE9FTxAZIqG320Sszybn142zaIWsA/5//3KkuhdaC9CGBWT0mHqb2iYNtvlkWXHQCJ
+	 F5WZT4hClsyDtq2AvfYCFcvTBwDPL80unb1GWNlLGR6WHYCAXKoEvLntLrKknNKhfWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
-	b=D3Oxk1ltS/HgWuVK0z7lpvYpAeCwWgdB4EWaJzPmodbaxRtElBHuGAUXM+q8Wuy8NUk9
-	 eZtPZqmK7wW0PrzelpP/jZocOwW8zu3pCEaIY7YexnbxHqZlkaEuao/Tdpf5/OOZAdwgm
-	 cxzxkztdBFI4LMpmYSpdjbbwCS7H1ICBozYUMJ6CcR51O5Fo+KcUMySkWbOwHhk8hN3Sv
-	 44CT4tzakDN4/4tvKIqobNN7k6nGZs9A955KFEUjmnm05fzfpdj2ThAqghYOptLnle5e/
-	 7f/piIl/cdyxuaIvPmIhF8EajKrlz4QQFmt0agHB6l4dAJiemFO9HxcSv6/DkaHQ1Xw==
+	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
+	b=oIvzTPZo3l4x61/oP5Qxo+5IBrJaBfa8W9wh/wi0cRbjtiYN+0uTE0jnYykIWkuhdMIy
+	 BIJiMRsO1RVly8HGU0zP3lqbScHQHRoznC2o84fJfK5uiaPOtsHKD4YiigXdypM32ZMWj
+	 FSw9bXFwGDp2kc7ZnRWveyYAzR+QwbfTH3sFekaGPXzZyflp4yJE4RK79OCo9fnheBm5q
+	 neKvPtOQu0gwUTbNWARDgr4nu1T5Q67G9iHU5eEh9RPBYuuBdU5rNCbTYbqDGDNz7xAKF
+	 XJEjlZnwcQKLYyQTPuHNolO73JwWwSVHY62c4uc9Fdj6gmvw/II5an748LPJu4B35Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VL/LlNbu";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF799607204C;
-	Mon, 21 Dec 2026 17:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22DAF6081BBC;
+	Mon, 21 Dec 2026 17:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VL/LlNbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9F11F000DA;
-	Mon, 21 Dec 2026 17:23:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dg11bfYu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B72F71F000E7;
+	Mon, 21 Dec 2026 17:23:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873791;
-	bh=7HWKGEOWA5rqZFHMhEcHbNzEZjkURaaSp6TTgZdYA54=;
+	s=k20260515; t=1797873833;
+	bh=3rn0EyDCFtKJixs3zelZiLTwR/i3C7AXTTOSVqfOEaA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VL/LlNbuey/KDMPI+7nxGHoVASDTR+x+Fes1xTYlsqL19nAHj+H5VWEakhbbKRX4K
-	 OZ4cNgaU/3l7fF5GLbAQ1F4YctJQqKcSi6/tAILTyjWbV9cN3Pjf+ORiKVS8pAekDb
-	 XSKy71vPkGtPz1n93FHF730t1LfH2fjMKoUVDO+6yvbM6gQGH/Gvl9ftmRCjzNHLGP
-	 rWQydue0qFIWuxclZPMEGsb6OIQLE0D+N/dpxQflr0oVtEkITKxanXKW4Dn0aifeXF
-	 7gQjP7C8pLknRP8lF4nPm9oRn7kbihGidmUITRmEipsQhjFbHEAFmRTp06a82DMeuU
-	 KXvUD3G99FjqA==
+	b=Dg11bfYuR2adELWpT9GhXxzgEoDPEnGfdC3qjLj7mQSHikGqwP6Akjo/DaM0SXaTq
+	 OJ1SAwV3fRgkZkie3wMkHnq4ZwAbg+cVTuORlBENZJQUBSWN94eBXYNCntupsEejMX
+	 AT23Xv1B5MsIJu1vnEHcqprNNbhs2d7sgxYxhwAJI9sOtvU+rIAGQYZKR7Ntth1ppK
+	 Phyv9i9JK8IL4Kezm96oP5KoIL98J3o+gdiflG3pNJvOHiyqqsALR6/lcaSgZhNwxg
+	 jU50RSTuM7RbMTvNpBMXHiOnV07JtTMGJjLQeSoYhijLYnAu+r0i09SJ8WLLXX/5+X
+	 /FaMQU26oEaxg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Heyang Tan <thy15333007817@163.com>,
-	Jeff Chen <jeff.chen_1@nxp.com>,
+Cc: Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	kvalo@kernel.org,
+	johannes@sipsolutions.net,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -54,9 +53,9 @@ Cc: Heyang Tan <thy15333007817@163.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] wifi: nxpwifi: bound histogram debugfs output
-Date: Mon, 21 Dec 2026 11:53:59 -0500
-Message-ID: <20261221171316.1184659-324-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: cfg80211: reg: update channels under wiphy mutex
+Date: Mon, 21 Dec 2026 11:54:21 -0500
+Message-ID: <20261221171316.1184659-346-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,379 +74,459 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Heyang Tan <thy15333007817@163.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-[ Upstream commit 5033daff1534a586536ee6e7f70f6886122464c5 ]
+[ Upstream commit e44b2bf77d7c409a9903e085d4c7867e9e574feb ]
 
-nxpwifi_histogram_read() writes histogram entries to a PAGE_SIZE buffer.
-Each entry is formatted with sprintf(), so enough populated buckets can
-write past the allocation.
+Regulatory code updates channels holding only RTNL. Since
+I removed RTNL everywhere, most reading code doesn't take
+it, so it races with the updates.
 
-Use scnprintf() with the remaining buffer space when formatting the
-histogram.
+Update the relevant regulatory data under wiphy mutex to
+avoid (most of?) those races.
 
-Assisted-by: LLM
-Signed-off-by: Heyang Tan <thy15333007817@163.com>
-Reviewed-by: Jeff Chen <jeff.chen_1@nxp.com>
-Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
+Some drivers acquire the wiphy mutex, so don't cover the
+calls to the regulatory notifiers.
+
+For beacon hints the order of operation changes, and the
+driver notifier will be called only once later, but that
+seems acceptable (even better) to drivers as I see it.
+
+Link: https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `5033daff1534a` to the checked-out Linux v7.3.6 tree.** Its
-histogram reader contains the exact nine unbounded writes the patch
-replaces. A sufficiently large report can overwrite kernel memory before
-the read returns. The patch applies cleanly, and I compiled the patched
-object against this checkout. The functional trade-off is that an
-oversized report ends at `PAGE_SIZE - 1` bytes and can stop partway
-through a line.
+**Backport `e44b2bf77d7c4` to the checked-out Linux v7.3.6 tree.** A
+regulatory update can change a channel’s flags and power while an
+unprivileged `GET_WIPHY` request reads those fields under a different
+lock. The same mismatch affects scan channel selection. The patch makes
+the writer take the mutex those readers already hold. All seven hunks
+apply cleanly, and the patched `reg.c` compiled against this checkout.
+[Regulatory writer](/home/sasha/linux-cve/net/wireless/reg.c:2531) ·
+[Netlink locking](/home/sasha/linux-cve/net/wireless/nl80211.c:19548) ·
+[Channel reporting](/home/sasha/linux-cve/net/wireless/nl80211.c:1380)
 
-### Phase 1 · Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `wifi: nxpwifi`. The verb is **bound**. The
-stated intent is to keep histogram output inside its allocated page. |
-| 1.2 Tags | `Assisted-by: LLM` · `Signed-off-by: Heyang Tan
-<thy15333007817@163.com>` · `Reviewed-by: Jeff Chen
-<jeff.chen_1@nxp.com>` · `Signed-off-by: Jeff Chen
-<jeff.chen_1@nxp.com>`. These are all the trailers. |
-| 1.3 Body | The author identifies a one-page allocation followed by
-repeated `sprintf()` calls. Enough populated buckets produce an out-of-
-bounds write. The message gives no affected version, crash trace, or
-observed failure. |
-| 1.4 Hidden fix | The message explicitly describes a memory-safety bug.
-“Bound” refers to enforcing the allocation limit on every append. |
-
-### Phase 2 · Diff
+### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file,
-`drivers/net/wireless/nxp/nxpwifi/debugfs.c`, with 17 insertions and 12
-deletions in `nxpwifi_histogram_read()`. |
-| 2.2 Before and after | The single hunk converts nine append sites.
-Four print the sample count, rate legend, and either the 11ac legend or
-a newline. Five print the base rates, 11ac rates, SNR, noise floor, and
-signal strength. Each now supplies the remaining page capacity to
-`scnprintf()`. All are on the normal read path. |
-| 2.3 Mechanism | The reader formats the report **before**
-`simple_read_from_buffer()` applies the caller’s byte count. A short
-read therefore offers no protection. A static calculation from the local
-format string and array size gives 6,556 bytes for the signal-strength
-table alone if all its counters are one. The checkout’s configured page
-size is 4,096 bytes. This is a capacity calculation, not a hardware
-observation. |
-| 2.4 Quality | With `r` bytes remaining, the kernel’s `scnprintf()`
-advances the cursor by at most `r - 1`. Once only the terminator fits,
-subsequent calls advance by zero. This bounds both the writes and the
-length passed to the copy helper. Reports that fit retain their
-formatting. [Local reader](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:193) · [Formatter
-implementation](/home/sasha/linux-cve/lib/vsprintf.c:3011) |
+| 1.1 Subject | `wifi: cfg80211: reg:` · **update** · Protect regulatory
+channel updates with the per-radio wiphy mutex. |
+| 1.2 Tags | `Signed-off-by: Johannes Berg <johannes.berg@intel.com>`
+and `Link:` to the original submission. These are the only trailers.
+[Patch submission](https://patch.msgid.link/20261006120655.8c614b6d2f40.
+Id85777e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) |
+| 1.3 Body | Berg identifies RTNL-only writers racing with readers that
+have dropped RTNL. He limits the claim to the covered races and
+explicitly calls out the change in beacon-notifier timing. The message
+gives no affected version, crash trace, or field report. |
+| 1.4 Hidden fix | The neutral verb “update” describes a synchronization
+fix. The body identifies the conflicting accesses, and both paths exist
+locally. |
 
-### Phase 3 · Git history
+### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Every original append and the page allocation trace to
-Jeff Chen’s `73b01e57ed3e3`, “wifi: nxp: add nxpwifi driver for IW61x.”
-Ancestry checks place its first mainline release in v7.3. It is present
-in local `HEAD`. |
-| 3.2 Introducing commit | There is no `Fixes:` trailer to follow.
-Inspection of the blame-identified commit confirms it added the driver
-and reader together. No later commit on the path to local `HEAD` changed
-this file. |
-| 3.3 File history | The local file history contains only the driver
-introduction. On the candidate’s upstream history, the histogram change
-is the next commit touching this file. It was submitted as patch 1 of 2.
-|
-| 3.4 Author | The NXP wireless path search found this candidate as
-Heyang Tan’s only commit through the candidate revision and no commits
-by Tan on local `HEAD`. `MAINTAINERS` lists reviewer Jeff Chen as the
-driver maintainer and Francesco Dolcini as a reviewer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:19769) |
-| 3.5 Prerequisites | The patch needs only the existing reader and
-`scnprintf()`, which the same file already uses. It applies
-independently of patch 2. |
+| 2.1 Inventory | One file, `net/wireless/reg.c`, **34 additions and 21
+deletions**, across five static functions. |
+| 2.2 Hunks 1–2 | `handle_reg_beacon()` now asserts the wiphy mutex and
+returns whether it cleared `IEEE80211_CHAN_NO_IR`. It still sends the
+per-channel netlink event. The driver callback moves to the caller. |
+| 2.2 Hunk 3 | `wiphy_update_new_beacon()` holds the mutex for the
+channel walk, collects changes across the entire walk, then calls an
+opted-in driver once after unlocking if a channel changed. |
+| 2.2 Hunk 4 | `wiphy_update_regulatory()` holds one mutex across band
+updates, saved-beacon replay, and HT flag calculation. Its existing
+final callback runs after unlock, so replay no longer produces
+intermediate driver callbacks. |
+| 2.2 Hunks 5–6 | `reg_process_pending_beacon_hints()` detaches the
+pending list under `spin_lock_bh()` and releases that lock before
+processing devices. This permits the worker to acquire the sleepable
+wiphy mutex. |
+| 2.2 Hunk 7 | `restore_regulatory_settings()` takes the mutex while
+restoring a custom-regulatory device’s original flags, antenna gain,
+power, and beacon state. |
+| 2.3 Mechanism | The old writer and reader can access the same
+`ieee80211_channel` concurrently. For example,
+`handle_channel_single_rule()` assigns flags and power separately, while
+`nl80211_msg_put_channel()` reads both into one reply. The mutex makes
+those operations mutually exclusive for the covered paths.
+[Writer](/home/sasha/linux-cve/net/wireless/reg.c:1792) ·
+[Reader](/home/sasha/linux-cve/net/wireless/nl80211.c:1380) |
+| 2.4 Quality | The lock boundaries address two concrete hazards. Beacon
+processing releases its spinlock before taking the mutex, and driver
+callbacks run outside the new critical sections. The local rtw89
+notifier takes that same mutex itself. Callback timing is the principal
+behavior change. [rtw89 notifier](/home/sasha/linux-
+cve/drivers/net/wireless/realtek/rtw89/regd.c:899) |
 
-### Phase 4 · Mailing-list evidence
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the committed diff by
-patch ID to v3 1/2. It found v2 and v3, and the newer-revision check
-found no later submission. On v2, Dolcini requested separate fixes and
-clearer commit messages, and questioned the lack of runtime testing. On
-v3, Chen reviewed the bounded formatter and suggested `seq_file` as a
-longer-term option. I found no v3 objection or stable nomination in the
-thread. [v2 discussion](https://lore.kernel.org/linux-
-wireless/20260918131537.904-1-thy15333007817@163.com/) · [v3
-review](https://lore.kernel.org/linux-
-wireless/arDmCFfgOGThdGxX@nxpwireless-Inspiron-14-Plus-7440/) |
-| 4.2 Recipients | `b4 dig -w` identified Heyang Tan, Jeff Chen,
-Francesco Dolcini, Johannes Berg, `linux-wireless`, and `linux-kernel`.
-Chen supplied the `Reviewed-by`. [Original
-patch](https://lore.kernel.org/linux-
-wireless/20260919040253.590-2-thy15333007817@163.com/) |
-| 4.3 Bug report and testing | There is no linked incident or named
-reporter. The author reported an x86-64 build with `CONFIG_NXPWIFI=m`,
-`CONFIG_CFG80211=m`, and `CONFIG_DEBUG_FS=y`. In v2 the author
-explicitly said they lacked hardware and had no KASAN reproduction. The
-number of affected users is unknown. [Testing
-record](https://lore.kernel.org/linux-
-wireless/20260919040253.590-1-thy15333007817@163.com/) · [Author’s
-runtime-test disclosure](https://lore.kernel.org/linux-
-wireless/20260918131537.904-1-thy15333007817@163.com/) |
-| 4.4 Series | Patch 2 bounds a separate debug-info formatter also used
-for firmware dumps. The histogram reader does not call that helper.
-[Companion patch](https://lore.kernel.org/linux-
-wireless/20260919044439.1042-1-thy15333007817@163.com/) |
-| 4.5 Stable discussion | Searches by subject and reader name yielded no
-matching stable-list discussion. Direct archive access failed, and the
-b4 archive searches returned 404. A separate stable discussion or
-objection remains unverified. |
-
-### Phase 5 · Code semantics
+### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 5.1 Modified function | `nxpwifi_histogram_read()` is the sole
-function changed. |
-| 5.2 Callers | `NXPWIFI_DFS_FILE_OPS(histogram)` installs it as the
-file’s `.read` callback. `nxpwifi_add_virtual_intf()` calls
-`nxpwifi_dev_debugfs_init()` after network-device registration to create
-the per-interface file. [File operations and
-registration](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:998) · [Interface
-setup](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/cfg80211.c:2516) |
-| 5.3 Callees | The reader calls `get_zeroed_page()`, reads atomic
-counters, formats them, calls `simple_read_from_buffer()`, and frees the
-page. The copy helper trusts the available length supplied by the
-reader. [Copy helper](/home/sasha/linux-cve/fs/libfs.c:1143) |
-| 5.4 Reachability | Receive processing feeds the counters through
-`nxpwifi_hist_data_add()` and `nxpwifi_hist_data_set()`. A userspace
-read of the accessible histogram file invokes the formatter through VFS
-and debugfs, in the reader’s process context. [Receive
-path](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/sta_rx.c:149) · [Counter
-updates](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/util.c:1080) |
-| 5.5 Similar patterns | The same file already uses remaining-capacity
-`scnprintf()` in `nxpwifi_rdeeprom_read()`. The neighboring
-`nxpwifi_debug_read()` uses the separate helper discussed in patch 2.
-[Existing bounded append](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/debugfs.c:624) |
-
-### Phase 6 · Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138e`. The local `debugfs.c` blob is `ccaf0eae37e3d`,
-identical to the upstream patch’s preimage. All nine unbounded sites are
-present. |
-| 6.2 Backport difficulty | **Clean apply.** `git apply --check
---verbose` succeeded. I also compiled the patched `debugfs.o` against
-this checkout’s configured x86-64 headers in a temporary directory. No
-source adjustment was needed. |
-| 6.3 Equivalent fixes | The unchanged preimage, the local file history,
-and inspection of the reader confirm that this checkout has no
-equivalent bound. |
-
-### Phase 7 · Subsystem
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in the requested classification. The
-affected code is a diagnostic read in the NXP IW61x wireless driver. |
-| 7.2 Activity | The last 20 local NXP wireless path commits include
-fixes to SDIO timeouts, beacon parsing, and error handling. The driver
-is actively maintained, while the histogram reader dates unchanged to
-its introduction. |
-
-### Phase 8 · Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems using the supported NXP hardware with
-`CONFIG_NXPWIFI` and `CONFIG_DEBUG_FS` can expose the file. The
-checkout’s `.config` enables debugfs and leaves NXPWIFI disabled. The
-verdict covers users who enable this supported driver in the same source
-tree. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Kconfig:2) · [Build
-rule](/home/sasha/linux-
-cve/drivers/net/wireless/nxp/nxpwifi/Makefile:33) |
-| 8.2 Trigger and access | An authorized reader opens the histogram
-after enough counters have accumulated to produce an oversized report.
-The file is `0644`, but the debugfs root defaults to `0700`.
-Unprivileged reachability depends on mount and directory permissions.
-Trigger frequency on hardware is unknown. [Debugfs access
-rules](/home/sasha/linux-cve/Documentation/filesystems/debugfs.rst:25) |
-| 8.3 Severity | **CRITICAL consequence** under the supplied rubric.
-Exceeding the allocation writes into adjacent kernel memory. The
-evidence establishes the write mechanism. No observed panic or privilege
-escalation was verified. |
-| 8.4 Trade-off | **High benefit for affected systems, low backport
-risk.** The fix removes a kernel memory overwrite from a supported
-diagnostic operation. Its cost is truncation of oversized diagnostics,
-potentially mid-line. The diff introduces no locking, allocation, or
-interface change. |
-
-### Phase 9 · Synthesis
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence balance | The decisive evidence is the exact local
-preimage, a verifiable capacity mismatch, complete coverage of the
-append sites, maintainer review, and successful application and
-compilation. The limitations are restricted default access, loss of
-trailing diagnostic text, and absence of hardware runtime testing. |
-| 9.2 Stable rules | All six criteria pass as detailed below. [Local
-stable-kernel rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:8) |
-| 9.3 Exceptions | None needed. This qualifies as a kernel memory-
-corruption fix. |
-| 9.4 Decision | Backport the histogram patch independently to this
+| 3.1 Blame | `e38f8a7a8bebb` introduced the beacon-hint machinery in
+the v2.6.30 development cycle. The relevant reader-side locking
+transition came later: `a05829a7222e9` released RTNL for ordinary
+nl80211 commands while retaining the wiphy mutex. Ancestry places that
+transition between v5.11 and v5.12-rc1 and confirms it is in this
 checkout. |
+| 3.2 Introducing commit | There is no `Fixes:` target. Inspection of
+`a05829a7222e9` independently establishes the locking change for the
+scan path. |
+| 3.3 File history | Local commit `f4e72e3758072` also moved ordinary
+regulatory enforcement to wiphy work. `9863f60feffbc` protects the
+regulatory database pointer with RCU. Neither serializes the channel-
+field writes examined here. |
+| 3.4 Author | `MAINTAINERS` lists Johannes Berg for cfg80211/nl80211.
+The path-limited author history includes both local changes above.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:112) |
+| 3.5 Prerequisites | The local tree contains the wiphy guard from
+`f42d22d3f7963`. The candidate compiles independently. Later series
+patches cover intersected regulatory domains, DFS state, and removal of
+regulatory RTNL usage. None is required for the verified reader/writer
+pair. |
 
-| Stable criterion | Assessment |
+### Phase 4 — Mailing list
+
+| Step | Record: |
 |---|---|
-| Obviously correct and tested | **PASS.** The formatter’s return
-contract proves the cursor bound. The author reported a build, and the
-patched object compiled locally. Hardware runtime coverage remains
-unverified. |
-| Fixes a real user-facing bug | **PASS.** The registered read callback
-can format more text than its allocation holds. |
-| Fixes an important issue | **PASS.** The failure is an out-of-bounds
-kernel write. |
-| Small and contained | **PASS.** One function, one file, 17 insertions
-and 12 deletions. |
-| No new feature or API | **PASS.** The change bounds existing output. |
-| Applies to the local tree | **PASS.** Exact preimage match, clean
-apply check, successful object build. |
+| 4.1 Submission and revisions | `b4 dig` matched v3 **06/19** by patch
+ID. The candidate was **05/18** in v1 and v2. All three posted diffs
+have the same stable patch ID. The v3 cover letter reports that the
+series passed internal CI. The retrieved replies concern other patches.
+[Candidate](https://patch.msgid.link/20261006120655.8c614b6d2f40.Id85777
+e278fbcf05b1ae1c42d2424acf6ed75fd6@changeid) · [CI report and revision
+notes](https://lore.kernel.org/linux-
+wireless/20261006100655.2687533-21-johannes@sipsolutions.net/) |
+| 4.2 Review | `b4 dig -w` identified Berg’s submission and author
+addresses and `linux-wireless@vger.kernel.org`. The retrieved threads
+contained no independent review, objection, or stable nomination
+specific to this patch. |
+| 4.3 Bug report | The `Link:` resolves to the patch submission. I found
+no candidate-specific crash report, sanitizer result, or affected-user
+count. The cover letter’s RTNL hang reports concern the wider series. |
+| 4.4 Series | Earlier patches change nl80211 lookup and dispatch. The
+local handler already releases RTNL before reading channels, which gives
+this patch standalone value even with the local dispatch code. |
+| 4.5 Stable discussion | The exact-subject archive results contained
+the three wireless submissions. Stable-scoped candidate queries returned
+HTTP 404, while a control search found stable-list messages. I could
+verify neither a separate stable request nor a reason for exclusion. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `handle_reg_beacon()`, `wiphy_update_new_beacon()`,
+`wiphy_update_regulatory()`, `reg_process_pending_beacon_hints()`, and
+`restore_regulatory_settings()`. |
+| 5.2 Callers | `handle_reg_beacon()` serves both new hints and saved-
+hint replay. The pending-hint worker calls `wiphy_update_new_beacon()`
+from `reg_todo()`. `wiphy_update_regulatory()` serves all-device
+updates, strict-device hint processing, and registration. Restore
+callers cover disconnect, firmware-database recovery, CRDA timeout, and
+`set_regdom()` error recovery. |
+| 5.3 Callees and lock ownership | `handle_band()` calls
+`handle_channel()` for each channel. Saved-beacon and HT processing also
+operate on those channel objects. The registration caller explicitly
+unlocks the wiphy before calling `wiphy_regulatory_register()`, so the
+new guard can acquire it there. [Band walk](/home/sasha/linux-
+cve/net/wireless/reg.c:2027) · [Registration](/home/sasha/linux-
+cve/net/wireless/core.c:1247) |
+| 5.4 Reachability | The writer path includes `reg_regdb_apply()` →
+`set_regdom()` → `update_all_wiphy_regulatory()` →
+`wiphy_update_regulatory()`. On the read side, `nl80211_pre_doit()`
+takes the wiphy mutex and drops RTNL for single-device `GET_WIPHY`; the
+handler then serializes channel flags and maximum power. `TRIGGER_SCAN`
+likewise tests `IEEE80211_CHAN_DISABLED` after dropping RTNL.
+[Regulatory worker](/home/sasha/linux-cve/net/wireless/reg.c:474) ·
+[Unprivileged query](/home/sasha/linux-cve/net/wireless/nl80211.c:19801)
+· [Scan filter](/home/sasha/linux-cve/net/wireless/nl80211.c:11374) |
+| 5.5 Similar patterns | The self-managed regulatory worker already
+takes the wiphy mutex for channel updates. Conversely, the beacon
+producer reads `beacon_found` before its pending-list spinlock. The
+candidate does not change that read, which limits the scope of the fix.
+[Self-managed path](/home/sasha/linux-cve/net/wireless/reg.c:3193) ·
+[Beacon producer](/home/sasha/linux-cve/net/wireless/reg.c:3697) |
+
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Affected tree | `git describe HEAD` returned **v7.3.6**, commit
+`1a0388846138e`. The Makefile agrees. The checkout contains both the
+unguarded writers and the wiphy-locked readers. |
+| 6.2 Backport difficulty | `git apply --check --verbose` accepted all
+seven hunks with line offsets only. I applied the patch to a temporary
+copy of the local source and compiled it into an x86-64 `reg.o` with the
+checkout’s generated configuration and kernel compiler flags. |
+| 6.3 Equivalent fix | Local source and path-limited history show no
+equivalent guard on these paths. The nearby RCU and enforcement fixes
+protect different operations. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** cfg80211 supplies shared wireless
+configuration and regulatory handling. `reg.o` is part of cfg80211, and
+this checkout has `CONFIG_CFG80211=y`. [Kconfig](/home/sasha/linux-
+cve/net/wireless/Kconfig:17) · [Build rules](/home/sasha/linux-
+cve/net/wireless/Makefile:9) |
+| 7.2 Activity | The latest 20 local `net/wireless/` commits include
+regulatory, nl80211, scan, and interface-lifecycle fixes. The history
+shows active maintenance of the affected subsystem. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Users of cfg80211 radios whose channel data is
+updated by the affected paths. Self-managed devices bypass the ordinary
+`wiphy_update_regulatory()` band update. |
+| 8.2 Trigger | A channel query, scan, or enforcement check must overlap
+a regulatory update on the same radio. An unprivileged user can issue
+the query. The scan command has `GENL_UNS_ADMIN_PERM`. Field frequency
+is unverified. |
+| 8.3 Severity | **MEDIUM** on the evidence available. A query can
+report flags and power from different stages of an update, and scan
+construction can evaluate a partially updated channel list. Channel
+validity also feeds interface enforcement. I found no verified crash,
+incorrect transmission, or field disconnect attributable to this race. |
+| 8.4 Trade-off | The benefit is coherent channel reporting and
+decisions during updates. Regression risk is moderate because the mutex
+spans a band walk and driver notification timing changes. Existing lock
+order, the bounded callback scope, and the series CI result favor
+backporting. |
+
+### Phase 9 — Synthesis
+
+**9.1 Record:** The strongest evidence for backporting is a demonstrable
+local race on user-visible fields, a matching mutex already held by
+readers, and a clean application and compile. The evidence against is
+the broader critical section, changed callback timing, and the default
+diff’s size with context. Runtime behavior on v7.3.6 hardware and field
+incidence remain unverified.
+
+**9.2 Record:**
+
+| Stable criterion | Result |
+|---|---|
+| 1. Correct and tested | **PASS.** Verified lock pairing and callback
+placement, author-reported v3 series CI, and successful local
+compilation. Testing evidence is series-level for runtime behavior. |
+| 2. Real user-affecting bug | **PASS.** The local writer and
+unprivileged channel-query handler access the same flags and power
+fields without a shared lock. |
+| 3. Important issue | **PASS.** Channel availability and transmit-power
+reporting are operating data, and the disabled flag governs scan
+selection. Severity is medium. |
+| 4. Small and contained | **PASS on technical scope.** Five static
+functions in one file, 55 changed lines. The local rules specify 100
+lines including context. The default three-context rendering exceeds
+that at 129 hunk lines. The same edit has 87 with one context line and
+also passes the applicability check. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:9) |
+| 5. No new feature or API | **PASS.** The changed return type belongs
+to a static helper. The existing events, commands, and driver callback
+interface remain in use. |
+| 6. Applies to this tree | **PASS.** All hunks apply without source
+edits, and the patched translation unit compiles. |
+
+**9.3 Record:** No device-ID, quirk, device-tree, build, or
+documentation exception applies.
+
+**9.4 Record:** Backport the standalone channel-locking change. The
+v7.3.6 reader paths establish its value independently of the wider RTNL
+series.
 
 ### Verification
 
-- **Phase 1.** Located the exact subject in the path-limited upstream
-  history and read the full commit and trailers. Confirmed
-  `5033daff1534a` is an ancestor of `origin/master`.
-- **Phase 2.** Compared the pre- and post-change blobs, counted nine
-  formatter substitutions, and checked `get_zeroed_page()`,
-  `vscnprintf()`, and `simple_read_from_buffer()`. Calculated the
-  illustrative 6,556-byte output from the local format and array size.
-  Verified `CONFIG_PAGE_SHIFT=12`.
-- **Phase 3.** Ran line-range blame, inspected `73b01e57ed3e3`, and
-  checked release and `HEAD` ancestry. Read the file, function-name,
-  subsystem, and author histories with path limits. Compared the
-  maintainer entry with the review trailer.
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`. Read the v2 and v3
-  mailboxes and checked for newer revisions. Direct web retrieval failed
-  and direct HTTP queries returned 403. The b4 retrieval succeeded for
-  the review threads. An initial archive API query failed to initialize;
-  the corrected stable-list queries returned 404.
-- **Phase 5.** Semcode was unavailable. Source searches and manual
-  inspection confirmed the file-operation macro expansion, interface
-  registration, VFS/debugfs read dispatch, RX counter updates, and
-  nearby formatting patterns.
-- **Phase 6.** Confirmed `v7.3.6` with `git describe HEAD`, `make
-  kernelversion`, and the Makefile. Compared blob IDs, checked the local
-  file history, and ran the apply and whitespace checks. Kbuild produced
-  an x86-64 `debugfs.o`; `nm` confirmed the histogram reader and
-  `scnprintf` reference. The driver source had no working-tree changes
-  afterward.
-- **Phase 7.** Read the driver Kconfig, Makefile, maintainer entry, and
-  last 20 local NXP wireless commits to establish scope and activity.
-- **Phase 8.** Checked the local configuration, debugfs file and root
-  modes, histogram dimensions, and order of formatting and copying.
-  **Unverified** items are field incidence, hardware runtime behavior,
-  and any crash or exploit outcome.
-- **Phase 9.** Compared those results with the checked-out stable rules.
-  The decision rests on local code, verified formatter semantics, and
-  clean applicability.
+- **Phase 1.** Matched the supplied subject and blob IDs to
+  `e44b2bf77d7c409a9903e085d4c7867e9e574feb`. Read the complete Git
+  message and trailers.
+- **Phase 2.** Inspected `git show`, `--numstat`, all seven unified-diff
+  hunks, the local notifier implementation, and the pending-list
+  operations. Counted additions, deletions, and context separately.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, and `git merge-base --is-ancestor` checks. Inspected the
+  RTNL transition, wiphy guard, enforcement change, and maintainer
+  entry.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all three
+  revision mailboxes and compared patch IDs. Direct web reads failed or
+  returned HTTP 403. b4 retrieved the threads. Its archive backend
+  supplied the subject results and stable-list control, with the
+  candidate-specific search limitations recorded above.
+- **Phase 5.** Semcode was unavailable. Traced callers, callees, command
+  permissions, mutex acquisition and release, channel serialization,
+  scan filtering, registration, notifier re-entry, and enforcement work
+  directly in the checkout.
+- **Phase 6.** Verified the release through Git and the Makefile,
+  compared the local file with the candidate parent, and checked patch
+  application. The first temporary-copy attempt used an absolute path
+  rejected by Git. The repository-relative retry applied and compiled
+  successfully. The reviewed source file was unchanged afterward.
+- **Phases 7–8.** Checked the local Kconfig, build rules, active
+  configuration, subsystem history, self-managed-device exclusion,
+  netlink command flags, and channel validity consumers. Severity and
+  risk are judgments based on those paths.
+- **Phase 9.** Compared the result with the checkout’s stable rules and
+  verified both diff-context counts and applicability. **Unverified:**
+  hardware runtime results on v7.3.6, race frequency, and any field
+  failure or stable discussion outside the retrieved records. The
+  initial sandbox mount failed, so the checkout checks used escalated
+  command execution. All commands finished.
 
 **YES**
 
- drivers/net/wireless/nxp/nxpwifi/debugfs.c | 29 +++++++++++++---------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+ net/wireless/reg.c | 55 ++++++++++++++++++++++++++++------------------
+ 1 file changed, 34 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/debugfs.c b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-index 1ec4ab17b914c..cd6e73a215f0c 100644
---- a/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/debugfs.c
-@@ -211,25 +211,26 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 96d63898af798..439d7a5cd5419 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -2154,31 +2154,32 @@ static void reg_call_notifier(struct wiphy *wiphy,
+ 		wiphy->reg_notifier(wiphy, request);
+ }
  
- 	phist_data = priv->hist_data;
+-static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
++static bool handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
+ 			      struct reg_beacon *reg_beacon)
+ {
+ 	struct ieee80211_supported_band *sband;
+ 	struct ieee80211_channel *chan;
+ 	bool channel_changed = false;
+ 	struct ieee80211_channel chan_before;
+-	struct regulatory_request *lr = get_last_request();
++
++	lockdep_assert_wiphy(wiphy);
  
--	p += sprintf(p, "\n"
-+	p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n"
- 		     "total samples = %d\n",
- 		     atomic_read(&phist_data->num_samples));
+ 	sband = wiphy->bands[reg_beacon->chan.band];
+ 	chan = &sband->channels[chan_idx];
  
--	p += sprintf(p,
-+	p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
- 		     "rx rates (in Mbps): 0=1M   1=2M 2=5.5M  3=11M   4=6M   5=9M  6=12M\n"
- 		     "7=18M  8=24M  9=36M  10=48M  11=54M 12-27=MCS0-15(BW20) 28-43=MCS0-15(BW40)\n");
+ 	if (likely(!ieee80211_channel_equal(chan, &reg_beacon->chan)))
+-		return;
++		return false;
  
- 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
--		p += sprintf(p,
-+		p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
- 			     "44-53=MCS0-9(VHT:BW20) 54-63=MCS0-9(VHT:BW40) 64-73=MCS0-9(VHT:BW80)\n\n");
- 	} else {
--		p += sprintf(p, "\n");
-+		p += scnprintf(p, PAGE_SIZE - (p - (char *)page), "\n");
+ 	if (chan->beacon_found)
+-		return;
++		return false;
+ 
+ 	chan->beacon_found = true;
+ 
+ 	if (!reg_is_world_roaming(wiphy))
+-		return;
++		return false;
+ 
+ 	if (wiphy->regulatory_flags & REGULATORY_DISABLE_BEACON_HINTS)
+-		return;
++		return false;
+ 
+ 	chan_before = *chan;
+ 
+@@ -2187,11 +2188,10 @@ static void handle_reg_beacon(struct wiphy *wiphy, unsigned int chan_idx,
+ 		channel_changed = true;
  	}
  
- 	for (i = 0; i < NXPWIFI_MAX_RX_RATES; i++) {
- 		value = atomic_read(&phist_data->rx_rate[i]);
- 		if (value)
--			p += sprintf(p, "rx_rate[%02d] = %d\n", i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "rx_rate[%02d] = %d\n", i, value);
+-	if (channel_changed) {
++	if (channel_changed)
+ 		nl80211_send_beacon_hint_event(wiphy, &chan_before, chan);
+-		if (wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
+-			reg_call_notifier(wiphy, lr);
+-	}
++
++	return channel_changed;
+ }
+ 
+ /*
+@@ -2203,14 +2203,20 @@ static void wiphy_update_new_beacon(struct wiphy *wiphy,
+ {
+ 	unsigned int i;
+ 	struct ieee80211_supported_band *sband;
++	bool changed = false;
+ 
+ 	if (!wiphy->bands[reg_beacon->chan.band])
+ 		return;
+ 
+ 	sband = wiphy->bands[reg_beacon->chan.band];
+ 
+-	for (i = 0; i < sband->n_channels; i++)
+-		handle_reg_beacon(wiphy, i, reg_beacon);
++	scoped_guard(wiphy, wiphy) {
++		for (i = 0; i < sband->n_channels; i++)
++			changed |= handle_reg_beacon(wiphy, i, reg_beacon);
++	}
++
++	if (changed && wiphy->flags & WIPHY_FLAG_CHANNEL_CHANGE_ON_BEACON)
++		reg_call_notifier(wiphy, get_last_request());
+ }
+ 
+ /*
+@@ -2555,11 +2561,15 @@ static void wiphy_update_regulatory(struct wiphy *wiphy,
+ 
+ 	lr->dfs_region = get_cfg80211_regdom()->dfs_region;
+ 
+-	for (band = 0; band < NUM_NL80211_BANDS; band++)
+-		handle_band(wiphy, initiator, wiphy->bands[band]);
++	/* the notifier is called below, so ignore beacon hint changes */
++	scoped_guard(wiphy, wiphy) {
++		for (band = 0; band < NUM_NL80211_BANDS; band++)
++			handle_band(wiphy, initiator, wiphy->bands[band]);
++
++		reg_process_beacons(wiphy);
++		reg_process_ht_flags(wiphy);
++	}
+ 
+-	reg_process_beacons(wiphy);
+-	reg_process_ht_flags(wiphy);
+ 	reg_call_notifier(wiphy, lr);
+ }
+ 
+@@ -3175,12 +3185,14 @@ static void reg_process_pending_beacon_hints(void)
+ {
+ 	struct cfg80211_registered_device *rdev;
+ 	struct reg_beacon *pending_beacon, *tmp;
++	LIST_HEAD(pending);
+ 
+ 	/* This goes through the _pending_ beacon list */
+ 	spin_lock_bh(&reg_pending_beacons_lock);
++	list_splice_tail_init(&reg_pending_beacons, &pending);
++	spin_unlock_bh(&reg_pending_beacons_lock);
+ 
+-	list_for_each_entry_safe(pending_beacon, tmp,
+-				 &reg_pending_beacons, list) {
++	list_for_each_entry_safe(pending_beacon, tmp, &pending, list) {
+ 		list_del_init(&pending_beacon->list);
+ 
+ 		/* Applies the beacon hint to current wiphys */
+@@ -3190,8 +3202,6 @@ static void reg_process_pending_beacon_hints(void)
+ 		/* Remembers the beacon hint for new wiphys or reg changes */
+ 		list_add_tail(&pending_beacon->list, &reg_beacon_list);
+ 	}
+-
+-	spin_unlock_bh(&reg_pending_beacons_lock);
+ }
+ 
+ static void reg_process_self_managed_hint(struct wiphy *wiphy)
+@@ -3580,8 +3590,11 @@ static void restore_regulatory_settings(bool reset_user, bool cached)
+ 	for_each_rdev(rdev) {
+ 		if (rdev->wiphy.regulatory_flags & REGULATORY_WIPHY_SELF_MANAGED)
+ 			continue;
+-		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG)
++		if (rdev->wiphy.regulatory_flags & REGULATORY_CUSTOM_REG) {
++			guard(wiphy)(&rdev->wiphy);
++
+ 			restore_custom_reg_settings(&rdev->wiphy);
++		}
  	}
  
- 	if (ISSUPP_11ACENABLED(priv->adapter->fw_cap_info)) {
-@@ -237,27 +238,31 @@ nxpwifi_histogram_read(struct file *file, char __user *ubuf,
- 		     i++) {
- 			value = atomic_read(&phist_data->rx_rate[i]);
- 			if (value)
--				p += sprintf(p, "rx_rate[%02d] = %d\n",
--					   i, value);
-+				p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+					       "rx_rate[%02d] = %d\n",
-+					       i, value);
- 		}
- 	}
- 
- 	for (i = 0; i < NXPWIFI_MAX_SNR; i++) {
- 		value =  atomic_read(&phist_data->snr[i]);
- 		if (value)
--			p += sprintf(p, "snr[%02ddB] = %d\n", i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "snr[%02ddB] = %d\n", i, value);
- 	}
- 	for (i = 0; i < NXPWIFI_MAX_NOISE_FLR; i++) {
- 		value = atomic_read(&phist_data->noise_flr[i]);
- 		if (value)
--			p += sprintf(p, "noise_flr[%02ddBm] = %d\n",
--				     (int)(i - 128), value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "noise_flr[%02ddBm] = %d\n",
-+				       (int)(i - 128), value);
- 	}
- 	for (i = 0; i < NXPWIFI_MAX_SIG_STRENGTH; i++) {
- 		value = atomic_read(&phist_data->sig_str[i]);
- 		if (value)
--			p += sprintf(p, "sig_strength[-%02ddBm] = %d\n",
--				i, value);
-+			p += scnprintf(p, PAGE_SIZE - (p - (char *)page),
-+				       "sig_strength[-%02ddBm] = %d\n",
-+				       i, value);
- 	}
- 
- 	ret = simple_read_from_buffer(ubuf, count, ppos, (char *)page,
+ 	if (cached && (!is_an_alpha2(alpha2) ||
 -- 
 2.53.0
 
