@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797845536;
-	b=0pP7pt8Z9v0nw8pKIDgPrX0BNBdjFIQ63RR+slcm54r8bDrJRUXcxl6aeh2UZ4cmGUSI
-	 vTE4utHyxep4PsfPwcK31N8vhuI/5rPc9x9ufUCB/FuJA/MtKJAVZOMksTE4NZe7/Y8rY
-	 WaRoPuOD3kAjb8lTHVUfAFCPTm8xcgx7cO3nEKKHAUliXaZceApuuiixKNvWg0sjfYmkf
-	 HklPgevk+hRYx3NzVnsaR4pfKS1eYTVVwBx2ip41U1rmfiv5y1WnHeJ2ph2fbL073YG2n
-	 2n1+ygJ5TDIL9Wg4WvjPCnIVrMafU52bCwZCvbxga/VarKXKjjJYC42VljP8pKZLwTg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797845536;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=EiJDzFICpG0fUOD3np7VmF7rmq0HpKaQQmsXDxgai+U=;
-	b=WCxbKyvGFLsFgIOO17GFgZ52YCniz7qmOxqttxsapJKPdrVFgfEakFd1vz1vdwW+laaL
-	 vECKnnwrhF+XovOkW0IpBmBLLZvStYN/qH24HLZX3BpeiSYhM4bvOfwiD8c1inelADfxq
-	 Jcvs2k5imA5SkEv3ne5bhzfD5A/3LEKdTuZ0J4LbsTTFqgXyutDv+b5uHH1mq6yF/Ywxv
-	 eeGENqeBu1gyd+urCBRl8f/X051ufnA+LOnyEAfC8PESERypveI4vvuq+TJnEAA22K/lv
-	 51AbgseGrvuteBj1T8mjT4mTYdgSvHxSQeCxbluwO0W3qZn02riV2JhOWZAYLni35Tg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8BD46606A31A
-	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 09:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BD46606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMAmDkgd8ihruis0AA--.10646S2;
-	Mon, 21 Dec 2026 17:32:13 +0800 (CST)
-Received: from pride-PowerEdge-R740.. (unknown [222.20.126.129])
-	by gateway (Coremail) with SMTP id _____wCHj5sc8ihr0R4WAA--.39776S2;
-	Mon, 21 Dec 2026 17:32:12 +0800 (CST)
-From: Quan Sun <m202672221@hust.edu.cn>
-To: linux-wireless@vger.kernel.org,
-	jeff.johnson@oss.qualcomm.com
-Cc: Quan Sun <m202672221@hust.edu.cn>,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: [PATCH] wifi: ath6kl: reset station aggregation state before freeing the vif aggr module
-Date: Mon, 21 Dec 2026 17:32:11 +0800
-Message-ID: <20261221093211.3056318-1-m202672221@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797846220;
+	b=KllL5lgqeML+tsJ3255zj/IHao9yAfpGIF/ff/HgK+XF0DJeRydFjbmwMRoAayZH4L4I
+	 c09wy3Q2ZF+S86F4SUgJ9bovMG4ivGWYASLjwALS+KCpPDx57Kgls9y3kiRZqLnUQHEX1
+	 ciXlcLg1QkujUGgPa7m9Xrwv/ySGFmUC3tQizBjgylteZxVa1Bvq9Bl7tFXMskhj+HqCf
+	 716mygh82ZTzPEKYBkHs56OncRimOVtFn3e40/QagqWODQgDPLIC2Hy+tIf9H0GfpiJ1m
+	 BQDmDoGabteM2sJkmF9Z3DhtEDnWadJHYwAYvsEJN3+RXLhsf0ccIb/lIzIAnrwiiHA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797846220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=1JE34s2GJE6EuZHEZ2KaeI14Ss15NYssNhUuYZ5vwac=;
+	b=HEAwbFvTZ44iRyo0AM7174wEo5J9ntiPl8TokFRPcTb/pnpkaJlpvN2p5lR3lbAYxcqi
+	 QW3Lwa3sczlkZS93SKbHXClG9oTi06+xFKDuktZNHXhEKzDoktDhaQ1k9HJre4ctw0HJc
+	 fc2az68OxnLgDSnRdHb2fNY2LQK23FBvS7UF8mwkPmo+M/etP577t71ZNTeEF7uhlMvSS
+	 /jM5wixOOHsgRo6EYjgk6Rx2b82vnO8Bmvi00ulS2qsXj34J7OmbW8QaZKUTkqckPLoBx
+	 WJzyGTwQ9tPfj216DEiuml5OhSAQixdktiiiFI/NKUW0t08s7lZ6qvdRXQ8auOe9Xmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClCHy5Rb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938F1606A332
+	for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 09:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 938F1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ClCHy5Rb
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso4538473a12.1
+        for <linux-wireless@vger.kernel.org>; Mon, 21 Dec 2026 01:43:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797846218; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H47KKlu1L3vAu1n3zqts1RhkcHzWyQTe+Xdc+3AwKJqYY94c8tKt0FIHOFwUwTPwof
+         MIb0jLQ+x75sP5lYKAPKYIrHPKcEBMKT2Uh6ggdWwTcbEHSLHiyq2UFIVmNMDXOqVoyr
+         PeQfMtu2nbt72+Ho3n2uny+CMganoDPs54s35ztSRt5qwbTOX8GfBX+TB6HGGIJYfJP/
+         WHzWp729JGzO3i7LVlT3/H/XX1rC8OQvK1InHIJzWR3YuYi08tTCPsCvfJHGz6EIkWmz
+         QeSa80ocQSN8+kqRYi5YtGtnpM3m6SRHwpkUIChU2yaXRd5lId60fGkQpndJzfZ1Cz1x
+         p4/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1JE34s2GJE6EuZHEZ2KaeI14Ss15NYssNhUuYZ5vwac=;
+        fh=dbqgd/dpp9rwxDfhVrnQS4nPVEw8uezRdNBZ0OGadq8=;
+        b=Ze1vMgC2BYFZvXjosxgS93vNqjEjTUmyKrYLHRzPp5iZOdakhvs3ajVDpgl+5scL09
+         CMAaiuRrg54RTeqfX4KpZP7qeCPEXDVGJ6fcs71gtWqtQWeP3wL/cK9VmZtIWtyIIzlo
+         MggDM+ZC0cfHggSrX5NgAOB0TjLue6JHKqwi0V3tsLEDo0qUpxKfg4IrbZ6t6oWsF7ID
+         POyex6PnFEu+4dC7Fo1QI3gq4VfOu87WDKtj027cQwK3+tHC23udB08vPyHIJ/ReGnrh
+         ZBbirsV17u9Jxspn/3A707EVFKd68XSehlZvTN1/fDn2UVK6ObSIC3UKp6CXlyMOtalZ
+         VTmA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797846218; x=1798451018; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1JE34s2GJE6EuZHEZ2KaeI14Ss15NYssNhUuYZ5vwac=;
+        b=ClCHy5RbkMXRBnK8Z8Mh1+4VMXcwA1xX7el9TJnH2k4OU0tURa7P19t5+eRd1F2lKi
+         peEwVp3gnYQYDC5MAVtpzb6nmjmmh1O0QOje2V+zeXdpqT7j63s3zXdr609FOCvwJ/a+
+         Vx0xIw+2EEXJf8cs47yXJdfOHriynONFzKrWDUgtyvpgGm1D0HgVRFbh96LP6Sx+hYsl
+         LpqrAK4eO+MmIjQgRt4TgXJAlJICd4U4JRVA8ohhz0ePhpmvQKvVvlXbHmRbCRg8Lspw
+         GhFeaRNPT1gtseLJaeAkPWi1vpuH3tf7CUS5qyp1zkwCcr0j/unKfRUFvJhbBF15Zw0T
+         nyqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797846218; x=1798451018;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1JE34s2GJE6EuZHEZ2KaeI14Ss15NYssNhUuYZ5vwac=;
+        b=12sCjiQw09YNYHjBQDimWPeOGUrGBEdPVnZpmSswkvcsNZ+ZqviPAlMfoC89cIPUY3
+         b0u8rqPOeGue/KwSYLotDTFfs6I0yIXypZFM4uMlCX1mE78OmGWztvEmAf198VSJH4Hk
+         HM7OjX3o1e7WSucENyGq8PrF62Db983Bnea3BJSXTWoPpAW1VZii/OinbVtJqIQd+f+4
+         qfUVER2nPLU6iHn+VdkQe8S84dAUnovlRO/ApPhmPwwmkEs/WeD/2LpYOb0/cjTtEaxX
+         fy+PKEDceAeQXzCGGCHu1HF44iHpOe1HFXM3DpXWdktfM24Uayrnq4HZ4XG28yv+CHE+
+         9UNg==
+X-Forwarded-Encrypted: i=1; AL+hErG8TCikqzaccCJgUj42ybcC/khiKChkE7IAcOw1zjgs4aYRhxPx95bNKF8jsn1PsIv/D2j69B7jgLs0qHzMoA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGeXPBgjSGD5H7XbqkUhKApBNT4iPwoevyouMvLcSYoOeASkVHi
+	0gRXy5MxpF/uUQaM2N8cY8jCiEqZpxDmTsUlVF0iVjDFhUGx9SmpkYeLU8Q3ZnQBgD6cU98oidY
+	DebJ4qnuOPq223YJhsWUTzvia+CDcVGo=
+X-Gm-Gg: AZFdTZdt1lselPE96n6lioCE4Hgg8WT9gJ+gTKYSVBUmoQ7TqO4SNaf3kiBLuuK6MKX
+	5SdBSGornRPKQQzhSfjYRh73RnIJSTfSrthlY6B1aWsD3mYAvHETpY5rYWLjM/1PFolnIuVfNk1
+	Uc+BYZia3iKJpTJE+z6VXFmqIZGE/MFgDphbFtS2TTiBZYtLnIOgF58P+S9LXODZuYixeYmT67e
+	2iV3gifA2LLQQ4wq9S7yV8NN/wibr3VMN2L2mdlEL39bvkh2BtgvA3umGU+NAmH1n+j+GpW7mwC
+	gV5BJ8rJelgkm36TbVnZfygvpFQrqIQrz5uQlpQPlZwMyNHQ9/dYjUcWoYUVzoMFb5/0dsAPj/k
+	hqw1ExGv+bSeVAWkaRadQWOwFbUeivxSUSdw01E8pvkVKKwTNNLv6Ud0pRfJYavctoRQ2tfA4XC
+	P2gZDnlD9Ez72qoXwll0w80vv5/eRq2J0Yk6gY6g3OnF9Z5oYEoeFda2or813Y4fWxn1F1RxfaW
+	S83fDgEu04BNL0Yi12L05nwi7lgm2UG9A==
+X-Received: by 2002:a05:6402:1f49:b0:6bb:579a:c506 with SMTP id
+ 4fb4d7f45d1cf-6ce613e2e95mr3667781a12.2.1797846217828; Mon, 21 Dec 2026
+ 01:43:37 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -51,95 +106,97 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IAEQrMAmDkgd8ihruis0AA--.10646S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202672221@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxur4fKr15KrykAF43Ar1kZrb_yoW5AryrpF
-	43tas7tF4DJrWUKr4Sya109F9Ykan3Ga1a9F1Ika4rZas8Jr1FyF4j9Fy5Ka48Kr18Gr1I
-	qw4jqr98JF95Wa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUP0b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0EF7xvrVAajcxG14v26F4j6r4UJwAv7VCjz4
-	8v1sIEY20_GFW3Jr1UJwAv7VCY1x0262k0Y48FwI0_Gr1j6F4UJwAm72CE4IkC6x0Yz7v_
-	Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc2xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcV
-	Cjz48v1sIEY20_GFW3Jr1UJwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v2
-	6r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2
-	Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW5JVW7JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_
-	Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJw
-	CI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IU51a0PUU
-	UUU==
-X-CM-SenderInfo: bpsqjlqxssjio6kx23oohg3hdfq/
+References: <20261214074916.1544409-1-wens@kernel.org> <CAGb2v65W9OQYpNoe+ZneiGS80ZDv897=svKWRmQ6p9NKLYCR8w@mail.gmail.com>
+In-Reply-To: <CAGb2v65W9OQYpNoe+ZneiGS80ZDv897=svKWRmQ6p9NKLYCR8w@mail.gmail.com>
+From: Ankit Dange <ankitdange37@gmail.com>
+Date: Mon, 21 Dec 2026 15:13:00 +0530
+X-Gm-Features: Aa3M54qCxD8DEcSCIfyI7h8MOyqTDOWF4xaFgDQTFwQRyPk1NmVjhJrx_jFGWlk
+Message-ID: <CAJ+EMqrF_Wou0RA5m5KVsyTRXNadKgQ_rNuTAXEXA_BdoPkSfQ@mail.gmail.com>
+Subject: Re: [PATCH] wireless-regdb: Add ETSI as the DFS region for India (IN)
+To: wens@kernel.org
+Cc: wireless-regdb@lists.infradead.org, Ping-Ke Shih <pkshih@realtek.com>, 
+	linux-wireless@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-ath6kl_cfg80211_vif_cleanup() calls aggr_module_destroy(vif->aggr_cntxt),
-which frees both the vif's struct aggr_info and its ->aggr_conn.  It only
-resets that per-vif connection, not the per-station ones.
+Hi Chen-Yu,
 
-Each associated station has its own ar->sta_list[].aggr_conn, and
-aggr_conn_init() bound it to the vif module at association time:
+Thank you for taking this forward and including my report in the patch.
 
-    aggr_conn->dev = vif->ndev;
-    aggr_conn->aggr_info = aggr_info;
+I appreciate your help with the regulatory references and the DFS-ETSI
+update for India.
 
-Nothing clears those pointers when the module is freed, so every station
-that was added while the vif existed keeps a dangling ->aggr_info, and
-its reorder timer may still be armed.  When the timer fires,
-aggr_timeout() -> aggr_deque_frms() -> aggr_slice_amsdu() reads
-p_aggr->rx_amsdu_freeq out of the freed struct aggr_info and uses the
-skb pointers it finds there; the frames still held in the reorder queues
-are also handed to the freed netdev through ->dev.
+I'm happy to help with testing on the MT7915 platform if needed.
 
-This was reachable only through ath6kl_stop_txrx() at unbind until
-"wifi: ath6kl: don't take RTNL in del_virtual_intf" made
-ath6kl_cfg80211_vif_cleanup() actually run for a routine
-NL80211_CMD_DEL_INTERFACE, so the free now happens while the SDIO RX
-pipeline and the station state are still live.
+Best regards,
+Ankit
 
-Reset the per-station connections that are bound to this vif module
-before destroying it, mirroring what ath6kl_stop_txrx() already does.
-aggr_reset_state() deletes the reorder timer and clears the TID state, so
-neither the timer nor an incoming frame can reach the freed module
-afterwards.
+Thanks & Regards,
+Ankit Dange
 
-Fixes: 97aab70a03df ("wifi: ath6kl: don't take RTNL in del_virtual_intf")
-Reported-by: Lei Guo <M202572300@hust.edu.cn>
-Signed-off-by: Quan Sun <m202672221@hust.edu.cn>
----
- drivers/net/wireless/ath/ath6kl/cfg80211.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.c b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-index c91560d55..9568e1fb3 100644
---- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
-+++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-@@ -3646,6 +3646,22 @@ void ath6kl_cfg80211_vif_cleanup(struct ath6kl_vif *vif)
- {
- 	struct ath6kl *ar = vif->ar;
- 	struct ath6kl_mc_filter *mc_filter, *tmp;
-+	int i;
-+
-+	/*
-+	 * The per-station aggregation connections bound to this vif keep
-+	 * pointing at vif->aggr_cntxt through ->aggr_info, and their reorder
-+	 * timers may still be armed.  Reset them before the module is freed,
-+	 * the same way ath6kl_stop_txrx() does before tearing the vifs down;
-+	 * otherwise aggr_timeout() or an incoming aggregated frame would
-+	 * dereference freed memory.
-+	 */
-+	for (i = 0; i < AP_MAX_NUM_STA; i++) {
-+		struct aggr_info_conn *conn = ar->sta_list[i].aggr_conn;
-+
-+		if (conn && conn->aggr_info == vif->aggr_cntxt)
-+			aggr_reset_state(conn);
-+	}
- 
- 	aggr_module_destroy(vif->aggr_cntxt);
- 
-
-base-commit: 7da4f133091d83bfe59d83ba2f82a313e3713bfd
--- 
-2.43.0
-
+On Mon, Dec 21, 2026 at 2:59=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> wrot=
+e:
+>
+> On Mon, Dec 14, 2026 at 3:49=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> wr=
+ote:
+> >
+> > TEC MTCTE Essential Requirements & TEC 38020 (Wi-Fi Access Points) desi=
+gnate
+> > ETSI EN-301-893 (Clause 4.2.6 DFS) as India's primary 5 GHz RLAN/DFS
+> > conformance standard.
+>
+> This should say:
+>
+> TEC MTCTE Annexures to Essential Requirements (TEC/TC/DD/TCP-222/2.26,
+> Annexure-G3 item G3.2) specify ETSI EN 301 893 (or FCC CFR 47 Part 15.407=
+)
+> for 5 GHz RLAN/WLAN radio conformance.
+>
+> > Set ETSI as the DFS region for India.
+>
+> Set ETSI ... since it is the first option.
+>
+> > Also update the links to the reference material.
+> >
+> > Reported-by: Ankit Dange <ankitdange37@gmail.com>
+> > Link: https://lore.kernel.org/wireless-regdb/cab32383bff0af2e4b31a86422=
+d20d71.ankitdange37@gmail.com/
+> > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+> > ---
+> >  db.txt | 10 +++++++---
+> >  1 file changed, 7 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/db.txt b/db.txt
+> > index 1116f4b..bdadf46 100644
+> > --- a/db.txt
+> > +++ b/db.txt
+> > @@ -1035,9 +1035,13 @@ country IM: DFS-ETSI
+> >         (5945 - 6425 @ 320), (23), NO-OUTDOOR
+> >
+> >  # Source:
+> > -# https://dot.gov.in/spectrummanagement/delicensing-24-24835-ghz-band-=
+gsr-45-e-5150-5350-ghz-gsr-46-e-and-5725-5875-ghz
+> > -# https://dot.gov.in/spectrummanagement/license-exemption-5-ghz-gsr-10=
+48e-dated-22102018
+> > -country IN:
+> > +# WPC Compendium of Subordinate Legislations (2.4 GHz, 5 GHz)
+> > +# https://www.dot.gov.in/static/uploads/2025/07/84f33f09e137fa81930f44=
+bcd5f2d238.pdf
+> > +# G.S.R. 47(E) (Lower 6 GHz, Jan 2026):
+>
+> And will drop the trailing colon.
+>
+> > +# https://www.dot.gov.in/static/uploads/2026/02/88f0ac8c74eb6f6907934d=
+17d0015ab5.pdf
+> > +# TEC MTCTE Annexures to Essential Requirements (TEC/TC/DD/TCP-222/2.2=
+6, Dec 2024)
+> > +# https://www.tec.gov.in/pdf/ERs/downloadDocument_Annexures_to_ER-Dec2=
+024.pdf
+> > +country IN: DFS-ETSI
+> >         (2402 - 2482 @ 40), (30)
+> >         (5150 - 5250 @ 80), (30)
+> >         (5250 - 5350 @ 80), (24), DFS
+> > --
+> > 2.53.0
+> >
