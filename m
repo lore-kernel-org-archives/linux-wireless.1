@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873706;
-	b=W8iWvrLyw8HaWQ3H5fInLGSUwpfmuuXHWpe9MgCCNI4xHHcJ4/pUbeJ+9dcCUVXQcCcC
-	 dPEXvBncTAs4TjtEo+ULwzvnEMtxzk7yPvKgcgpD/pYE1+VIdh5VzHdV7fkpDJhBUiALz
-	 7JagNpFUIKjbIr/eo+eGF1O9YTr6yni6tRwk3VK7UsgTWrd0A2PM3TX+NXiA0QjEHD0ww
-	 Lq5wjzci4L3N5ng1HB2z82VkgumDD7/q6pM3yQ7CbgrDOkm9aLnaM5Y3+HMT2IphM+jTm
-	 4xh9EU/1moG+nZjIN8wXEtp6f1+25ehMObLnKEHqImWWQx4FfsVOYIlfruaRbu6VJQw==
+	t=1797873723;
+	b=rRt7MG7aUNg6g9cXj0UhttSzE54yO93qIo0Hr64d3eX2UpVqeNSAoiWSOS8ysZxPeF8O
+	 XqzXC1b0VV0rxy+S/yE7x9FMF6TWlaBwYIG3Q7PwUECkZA9ldxbQkeY643Hykn7zbiOEY
+	 J4iJsFLnOO/hjWKmY24xDPYLtRBLyiieWPJjRusjIzPWqNkichGIqyNGDBBPpZMccmwDU
+	 naqUNRPbB0F4eTs9rzfeP3dEHM8j3CWVCaoo/qcEaU0ExG/u7W8KQFIPNBkUXHV2a6Yjx
+	 3HiCnAKY4fd8LS4vhi2jWxqhhl364c7BUbWr62rJfUcBpTtODEuB/ly7yHEJj2/7syQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
-	b=uw7kUyhha6iTWZy3IvbUOa6LcRvB3YqAgtpy7MYq+RKxSesX5XlyFTdZAxyF1gDDuekh
-	 zR9Svw7Is5XreYsFVa8ixbZ5dcVpyjsLKPv/7bZSOwf1h7JuN52h6yNcytCUw1kDzIZ9y
-	 sKlxfpoyxUW/0NGt9HoHaOMpZXziZl3aISIeAj00C/u/xg4qYnxlRi/i34qYFwb3Q0oBt
-	 CGjXrhRNbOf8P9a9B8gAbi7Ui9GZ8bJAwEATLlmhtdKGUvMkHI0S5GC/OtKIGrevdAlpT
-	 gjUhvP7k2ynUFDp6rp5g0+A0du14rSj3LBbMbt1NTFJwEu46owp/ylH8D3uZWPsL1Rg==
+	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
+	b=ysDGZS/+XWRn0POx4+UfH3dt/cWtkNcTSmpC+WNqpaBUfzPWeDE58mkBN5G9QZMLpyK2
+	 N+KQ59m/m2yMIt6E7QfWXoEbS5QINvlM33udj3nViQRhefeW6kSloPN8k2FHkWKpD1GKC
+	 SLCfCLpsMPAsn0HKffdoG2l2ejoUz6f5yC6CbBSZJXZViDwwLUUxPR4a1vMWouRfGmImr
+	 HRNrCT+iYxm6JlhA7XZREcnswMNAOgNGGUrJ7h2H27NLZCTEV/gFPxixy0L5fOTxj0/5G
+	 RPU7DgpREnha4zELTsucegkVnJzQdKFsB2vstLizZCGPD7USux4gd4sJc30zzcB6RTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F054607EB04;
-	Mon, 21 Dec 2026 17:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B69606A60F;
+	Mon, 21 Dec 2026 17:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a4CLQZWu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 086F01F000DD;
-	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4G8JGkw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3DF1F000DA;
+	Mon, 21 Dec 2026 17:22:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873706;
-	bh=8Oh4E9S6lA7//9Qzi+qTdg6KcWwjV2tpprxr8zvF8QY=;
+	s=k20260515; t=1797873723;
+	bh=F69pPnR9HsqF8lzUpsLKaxJTIxt6O3BVCQ/RVtYVCeo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a4CLQZWuffac361Ak5wzCu8hGavfZgc3b5uAt6znbHKah9iBON3RkMc7wNy54cczt
-	 40abpNWRYleUjrvW9R/0PT0ivaxwQu+AOdJOQ5/T6Tke5tecvALmfaSeg6o7FTPhB6
-	 N+BNteseazief+70ViiYBP4GwieT7sxzNKUoEjwnuNtoexcA8sM2f++c9ysba8IQKt
-	 gJYNoNhmSEH93pj4QBM6c6iJbqyWmFOhgZxtahPJNzDUnZfZG32NNqBrGRuobMmvIp
-	 EsfcT/eImrU9XQuyQq0xmgfEGYVSxHzxnTZQ8E3RIQuHGkQgQVhZc+KM/7HWVD8fHe
-	 i+gNn3IRD4zwQ==
+	b=M4G8JGkwXzDdTpSpFLywnDav6P13L9HlP6Fjlz9N2pemwf+UsPL+74wOEubDE0+A9
+	 TNUm6vYDzXqsItPiRy88Vkw+E+oc3GrovLou1UbMchCe3snNktphCl734oy6DU2O9/
+	 dGE34fjkC9vBEaf5iJbOBhR6u96WU3TDAhnZMTshF88djgxkey9Khfm0asgkNIVbel
+	 6yqj7t0DmjI7gz+BtvJD3OOTVQY0LCn0uuVQMmrKIgkd0HEj4LlnWekKMC+/GVyRdH
+	 mnZIjU/G3ZAdZZ+QpMQ/0ZJaP3YwGvZzWD0/gVTKPOMyf3vZbIoAWSnuRAbpaEYtd6
+	 YeTDJr82CQr3A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Shahar Tzarfati <shahar.tzarfati@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	gregory.greenman@intel.com,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -53,9 +55,9 @@ Cc: Johannes Berg <johannes.berg@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] wifi: cfg80211: fix potential requested_regd leak
-Date: Mon, 21 Dec 2026 11:53:11 -0500
-Message-ID: <20261221171316.1184659-276-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: validate TLV length before reading fields
+Date: Mon, 21 Dec 2026 11:53:21 -0500
+Message-ID: <20261221171316.1184659-286-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,209 +76,359 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Shahar Tzarfati <shahar.tzarfati@intel.com>
 
-[ Upstream commit a4190accbf7e05496754004bb701fb3e7d04e57f ]
+[ Upstream commit ef292778d590e9db4a4620175221786f84d6c34c ]
 
-If a custom regdomain is registered by a driver by
-calling regulatory_set_wiphy_regd() (the async one)
-before the wiphy is registered, and then registration
-fails or it's unregistered before the worker ran, we
-leak the regdomain. Free it on wiphy free.
+The INI/Yoyo debug TLVs are parsed from an untrusted firmware-debug
+file. The dispatcher only guarantees that the
+TLV length covers the 8-byte common header, yet several per-type
+handlers dereferenced fields located beyond that header before
+checking the TLV length.
 
-Link: https://patch.msgid.link/20261013151817.9c197c4779d4.I983cf65a625fbc99e13b0a2710167157c34b6cd9@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Add the missing minimum-length check in iwl_dbg_tlv_config_set() so
+the short TLV is rejected before it is stored, and move the field
+reads in the other handlers to after their existing length checks so
+no field is dereferenced before the buffer is known to be large
+enough.
+
+Signed-off-by: Shahar Tzarfati <shahar.tzarfati@intel.com>
+Assisted-by: GitHub-Copilot:claude-opus-4-8
+Link: https://patch.msgid.link/20260921233730.6127e849e40a.If963f766dbe29cbb8c226e163ab678be97240730@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend **YES** for v7.3.6. It's a one-line fix for a small memory
-leak that has existed since v4.0, it applies cleanly, and it carries
-essentially no regression risk. The benefit is low, though: the leak
-only happens on a failed registration or in a narrow teardown race.
+# wifi: iwlwifi: validate TLV length before reading fields (upstream
+ef292778d590e): backport review for v7.3.6
+
+The local tree is **v7.3.6**. The upstream commit is ef292778d590e,
+first in v7.4-rc1. `iwl-dbg-tlv.c` here is the same blob (11763dec77eca)
+as the patch's parent, and `git apply --check` succeeds. Recommendation:
+backport. The `iwl_dbg_tlv_config_set()` part fixes a real heap out-of-
+bounds read and a near-unbounded register-write loop that a malformed
+debug TLV can trigger.
 
 ## Phase 1: Commit message
 
-- **1.1 Subject:** `wifi: cfg80211:`, verb "fix". It frees a pending
-  driver regdomain request that would otherwise leak.
-- **1.2 Tags:** one Link: (patch.msgid.link) and the author's Signed-
-  off-by (Johannes Berg, the wireless maintainer). There is no Reported-
-  by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
-- **1.3 Body:** a driver calls the async `regulatory_set_wiphy_regd()`
-  before the wiphy is registered. If registration then fails, or the
-  wiphy is unregistered before the regulatory worker runs, the copied
-  regdomain stays in `rdev->requested_regd` and leaks. The symptom is a
-  memory leak; no version is mentioned.
-- **1.4 Hidden fix?** No. It is an explicit leak fix.
+- **1.1 Subject.** Subsystem is `wifi: iwlwifi:` (the debug TLV parser).
+  The verb is "validate", so it adds a missing safety check.
+- **1.2 Tags.**
+  - Author SoB: Shahar Tzarfati (Intel).
+  - Committer SoB: Miri Korenblit (iwlwifi maintainer).
+  - `Assisted-by: GitHub-Copilot:claude-opus-4-8`.
+  - `Link:` to patch.msgid.link.
+  - There are no Reported-by, Tested-by, Reviewed-by, Fixes or Cc:
+    stable tags.
+- **1.3 Body.** Debug TLVs come from an untrusted file. The dispatcher
+  only guarantees the 8-byte common header, but per-type handlers read
+  fields past it before checking the length. The patch adds the missing
+  length check in `iwl_dbg_tlv_config_set()` and moves field reads after
+  the existing checks in the other handlers.
+- **1.4 Hidden fix?** It is an explicit input-validation fix. The
+  changelog plays down the config-set consequence, which turns out to be
+  the serious part (see 2.3).
 
-## Phase 2: Diff
+## Phase 2: Diff analysis
 
-- **2.1** One file, `net/wireless/core.c`, +1/-0, in
-  `cfg80211_dev_free()`. A surgical change.
-- **2.2** Before, `cfg80211_dev_free()` freed `wiphy.regd` and `rdev`
-  but not `rdev->requested_regd`. After, it also does
-  `kfree(rdev->requested_regd)`.
-- **2.3** Bug category: a resource leak on the error and teardown path.
-  - `__regulatory_set_wiphy_regd()` (`reg.c:4087-4093`) stores a
-    `reg_copy_regd()` copy in `rdev->requested_regd`.
-  - Only `reg_process_self_managed_hint()` (`reg.c:3203-3206`) consumes
-    it. It runs for rdevs on `cfg80211_rdev_list` (reg_todo, or
-    `wiphy_regulatory_register()` at `reg.c:4151`).
-  - An rdev that is never registered, or was removed from the list
-    first, never has the pointer consumed.
-- **2.4 Quality:** obviously correct, and `kfree(NULL)` is safe.
-  - There is no double-free path. The pointer is only ever replaced (the
-    old value is freed) or set to NULL when consumed, both under
-    `reg_requests_lock`.
-  - There is no concurrency issue either. `wiphy_unregister()` does
-    `list_del_rcu()` plus `synchronize_rcu()` under RTNL (`core.c`
-    around 1376-1378). `reg_todo` walks the list under RTNL, so nothing
-    can reach the rdev when `cfg80211_dev_free()` runs.
+**2.1 Scope.** One file, +24/−10, four functions:
+`iwl_dbg_tlv_alloc_hcmd`, `iwl_dbg_tlv_alloc_region`,
+`iwl_dbg_tlv_alloc_trigger` and `iwl_dbg_tlv_config_set`. It is a
+surgical single-file change.
+
+**2.2 Hunks.**
+- **hcmd, region, trigger:** the field reads (`time_point`, `id`,
+  `type`, `reset_fw`) move from before the existing `tlv->length` check
+  to after it. Logic is otherwise identical, including the region id
+  masking by `hdr.version`, which is inside the 8-byte header.
+- **config_set:** there was no length check at all. It now rejects TLVs
+  with `length < sizeof(struct iwl_fw_ini_conf_set_tlv)` (20 bytes:
+  header 8 + time_point + set_type + addr_offset).
+
+**2.3 Bug mechanism.**
+- **hcmd, region, trigger:** a read of a few bytes past the TLV payload,
+  whose value is thrown away because the length check then rejects the
+  TLV. This only matters if the TLV is the last one in the firmware
+  buffer, and then mostly as KASAN noise.
+- **config_set is a real bug.** A conf-set TLV of 8 to 19 bytes with a
+  valid time point and type is stored by `iwl_dbg_tlv_add()`, which
+  allocates exactly `len` payload bytes. Later,
+  `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:874) computes `len =
+  (le32_to_cpu(node->tlv.length) - sizeof(*config_list)) / 8` in u32.
+  - For a 16-byte TLV this underflows to about 0x1FFFFFFF iterations.
+  - Each iteration reads `addr_val[count]` beyond the heap node and
+    writes the values through `iwl_trans_write_prph()`,
+    `iwl_trans_write_mem32()` or `iwl_write32()`.
+  - In the PERIPHERY_MAC case the loop runs with NIC access held.
+  - It also reads `addr_offset` out of bounds.
+  - The result is a heap OOB read that runs off the slab, giving an oops
+    or lockup, plus garbage writes to device registers.
+
+**2.4 Quality.** The fix is obviously correct. Well-formed TLVs are
+never rejected:
+- `apply_config` already assumes `length >= 20`, so any shipped firmware
+  with a shorter conf-set TLV would already crash today.
+- Moving reads after the checks cannot change behaviour for valid input.
+
+Regression risk is negligible.
 
 ## Phase 3: Git history
 
-- **3.1 Blame:** the producer code comes from b0d7aa59592b ("cfg80211:
-  allow wiphy specific regdomain management", Dec 2014, v4.0). The
-  consumer was reshaped in a05829a7222e (2021). The leak has existed
-  since v4.0.
-- **3.2** No Fixes: tag. b0d7aa59592b is the real origin and it is in
-  this tree.
-- **3.3** Recent `core.c` churn is unrelated (NAN, netns, RTNL
-  reduction). This is a standalone patch, not part of a series.
-- **3.4** The author is the cfg80211/mac80211 maintainer.
-- **3.5** No prerequisites. It only uses an existing field.
+- **3.1 Blame.** `iwl_dbg_tlv_config_set()` and
+  `iwl_dbg_tlv_apply_config()` came from f21baf244112e6 (Mukesh
+  Sisodiya, 2021-10) and 1a5daead217c4b (2021-10). The
+  hcmd/region/trigger ordering dates back to a9248de42464e5 (2019-07).
+  All of it is present in this tree.
+- **3.2 Fixes tag.** None; the buggy code is from 2021, so it is in this
+  tree.
+- **3.3 File history.** Since v7.3 upstream touched this file with:
+  - ef292778d590e (this commit)
+  - 5450e8b28cb4b ("dbg: validate dram_alloc_id from debug TLV")
+  - 1f602dd4678ab ("Don't allocate a DRAM buffer with an invalid ID")
+  - 80f864fa6fa79 and 27a4816f37ce9 (refactors)
+
+  The siblings are independent hardening; 5450e8b28cb4b sits on top of
+this one but is not needed by it. Earlier hardening already in the tree:
+856ab29632c50 ("bound aligned TLV walk length") and 9318bc0c41b24
+("guard against division by zero…").
+- **3.4 Author.** Intel iwlwifi developer with several recent input-
+  validation fixes (e.g. 56fe437aef2dc, a31b0e535fd11, 9d7657aae8c15).
+  Applied by the subsystem maintainer.
+- **3.5 Dependencies.** None. The patch only uses existing struct fields
+  and applies to the identical blob.
 
 ## Phase 4: Mailing list
 
-- **4.1** `b4 dig -a` finds a single v1, "[PATCH wireless-next] …",
-  dated 2026-10-13. The saved mbox holds just the patch, with no
-  replies, NAKs or stable nominations.
-- **4.2** `b4 dig -w`: sent to linux-wireless only, by the maintainer,
-  and applied by himself.
-- **4.3** No bug report and no Reported-by.
-- **4.4** It went through wireless-next into net-next. The "Networking
-  for 7.4" pull lists it. `git describe --contains` gives
-  v7.4-rc1~136^2~117^2.
-- **4.5** A `lei` search for "requested_regd" finds only that pull and
-  the pr-tracker reply. There is no stable discussion.
+- **4.1 Submission.** `b4 dig` found it as `[PATCH iwlwifi-next 07/15]`
+  in the "wifi: iwlwifi: updates - 2026-09-21" batch. That batch is
+  unrelated patches, not a dependent series. Only v1 exists, and the
+  applied version matches it.
+- **4.2 Recipients.** To the maintainer (Miri), Cc linux-wireless.
+- **4.3 Bug report.** None; the problem was found by code inspection.
+- **4.4 Related patches.** Patches 06, 08, 10 and 11 in the same batch
+  are other independent validation fixes. Patch 07 stands alone.
+- **4.5 Discussion.** The saved thread had 16 messages (cover plus 15
+  patches) and no replies. A lei search for the subject turned up only
+  that thread, with no stable discussion.
 
-## Phase 5: Semantics
+## Phase 5: Code semantics
 
-- **5.1** Modified function: `cfg80211_dev_free()`. It is called from
-  the wiphy device release path (`wiphy_free()` → `put_device()`).
-- **5.2 Producers of the leaked object:** async
-  `regulatory_set_wiphy_regd()` callers are ath11k, ath12k, iwlwifi
-  mvm/mld (chub MCC update notifications), mt7921/mt7925 and qtnfmac.
-  - qtnfmac calls it right after `wiphy_register()`, so a teardown
-    before reg_work runs hits the leak window.
-  - iwlwifi mld handles firmware notifications during op-mode start,
-    before `iwl_mld_register_hw()`, so the pre-registration window is
-    plausible there. I did not confirm that a chub notification actually
-    arrives then.
-- **5.3/5.4** The trigger is a driver probe failure after an async regd
-  set, or unregister racing the reg_work. It is not reachable on demand
-  by an unprivileged user.
-- **5.5** It mirrors the existing
-  `kfree(rcu_dereference_raw(rdev->wiphy.regd))` cleanup just above it.
+- **5.1 Functions.** The four handlers above, plus the consumer
+  `iwl_dbg_tlv_apply_config()`.
+- **5.2 Callers.** Handlers are reached through the `dbg_tlv_alloc[]`
+  table from `iwl_dbg_tlv_alloc()`, which has two callers:
+  - `iwl-drv.c:1399` parses TLVs from the main `.ucode` file when
+    `enable_ini` is set. `enable_ini` defaults to `ENABLE_INI`, i.e. on.
+  - `iwl_dbg_tlv_parse_bin()` parses the optional `iwl-debug-yoyo.bin`.
+- **5.3 Consumer.** `apply_config` runs from `_iwl_dbg_tlv_time_point()`
+  (iwl-dbg-tlv.c:1392–1415), which is fired automatically during
+  firmware bring-up time points.
+- **5.4 Reachability.** Triggered by a malformed firmware or debug file
+  in the firmware search path. That needs root, not an unprivileged
+  user. Once present, it fires on every device start.
+- **5.5 Similar patterns.**
+  `IWL_FW_INI_CONFIG_SET_TYPE_PERIPH_SCRATCH_HWM` reads `addr_val[0]`
+  even when the TLV is exactly 20 bytes. This patch leaves that alone;
+  it is a minor 4–8 byte over-read.
 
-## Phase 6: This tree
+## Phase 6: Local tree
 
-- **6.1** `git describe` gives v7.3.6. The buggy code is present:
-  `requested_regd` at `core.h:62`, and `cfg80211_dev_free()` lacks the
-  free.
-- **6.2** `git apply --check` succeeds, hunk at offset -16. The context
-  is identical.
-- **6.3** The commit is not in this tree and there is no other fix for
-  this leak.
+- **6.1** All the buggy code is present in v7.3.6.
+- **6.2** The patch applies cleanly (identical blob, `git apply --check`
+  OK).
+- **6.3** No equivalent fix is in this tree.
 
 ## Phase 7: Subsystem
 
-- **7.1** `net/wireless` (cfg80211) is IMPORTANT: it is used by every
-  Wi-Fi device.
-- **7.2** The subsystem is very active, but this code has been unchanged
-  since 2014.
+- **7.1** iwlwifi is IMPORTANT: it is the most common laptop Wi-Fi
+  driver.
+- **7.2** It is actively developed, with steady recent firmware-input
+  hardening.
 
 ## Phase 8: Impact and risk
 
-- **8.1** Affects users of drivers with self-managed regulatory (Intel,
-  Qualcomm ath11k/12k, MediaTek mt792x, Quantenna).
-- **8.2** Triggers only on a registration failure or a teardown race. It
-  is uncommon and not attacker-controllable.
-- **8.3** The failure mode is a leak of one regdomain struct (tens to a
-  few hundred bytes) per occurrence. Severity is LOW.
-- **8.4** Benefit is low and risk is close to zero (one `kfree` on a
-  teardown path, ownership verified). Net positive.
+- **8.1 Who is affected:** every iwlwifi user with family > 8000. Debug
+  TLVs in the main `.ucode` are parsed by default.
+- **8.2 Trigger:** a malformed or crafted firmware or debug file. It
+  needs root to install, and is unlikely with official linux-firmware.
+- **8.3 Failure:** heap OOB read leading to an oops, a long loop holding
+  NIC access, and arbitrary register writes. Severity is HIGH for
+  robustness; security impact is limited by the root precondition.
+- **8.4 Balance:** benefit is moderate (it closes a crash and memory-
+  corruption path from malformed firmware input). Risk is very low (24
+  lines, reordering plus one bounds check that valid TLVs always pass).
 
 ## Phase 9: Synthesis
 
-- **For:** a real leak since v4.0 in core cfg80211, fixed with a one-
-  line, obviously correct change by the subsystem maintainer. It is in
-  mainline v7.4-rc1 and applies cleanly here.
-- **Against:** low severity, a rare trigger, no reported user hit, and
-  the maintainer queued it for -next rather than the fixes tree.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS.
-  3. Important: weak PASS (a memory leak on probe failure or teardown).
-  4. Small: PASS (+1).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none applies.
-- **Decision:** the fix cannot hurt anything and closes a real leak that
-  kmemleak would flag on probe failure. That passes the "keep real fixes
-  that are net positive" bar.
+**Evidence for:**
+- A concrete u32 underflow leading to an out-of-bounds heap walk and
+  device writes.
+- Tiny, obviously correct and self-contained.
+- Applies cleanly.
+- The code has existed since 2021.
+- Applied by the maintainer, and it matches the earlier dbg-tlv
+  hardening already in this tree.
+
+**Evidence against:**
+- Needs a root-supplied malformed file.
+- No user report.
+- No public review discussion.
+
+**Unresolved:**
+- Whether any shipped firmware contains a conf-set TLV shorter than 20
+  bytes. This is very unlikely, since current code would already
+  misbehave on one.
+
+**Stable rules:**
+
+| # | Criterion | Result |
+|---|---|---|
+| 1 | Obviously correct | PASS (verified by reading) |
+| 2 | Real bug | PASS (underflow in `apply_config`) |
+| 3 | Important | PASS (OOB read/oops and arbitrary register writes on
+malformed input) |
+| 4 | Small | PASS (+24/−10, one file) |
+| 5 | No new features | PASS |
+| 6 | Applies | PASS |
+
+**Exception category:** none. This is a plain bug fix.
 
 ## Verification
 
-- [Phase 1] `git show a4190accbf7e0`: tags are a Link: and the author's
-  Signed-off-by only.
-- [Phase 2] Diff is one added `kfree(rdev->requested_regd)` in
-  `cfg80211_dev_free()`.
-- [Phase 2] Read `reg.c:3192-3228` (consumer) and `reg.c:4061-4095`
-  (producer). Grep confirms the field is written and freed only there.
-- [Phase 2] Read `wiphy_unregister()`: `list_del_rcu()` plus
-  `synchronize_rcu()` under RTNL, and no flush of reg_work. So the
-  "unregistered before worker ran" leak is real and the new `kfree`
-  cannot race.
-- [Phase 2] Read `wiphy_register()`: many early `return -EINVAL` paths
-  come before `wiphy_regulatory_register()`, which is the only
-  synchronous consumer on registration.
-- [Phase 3] `git blame` traces the producer to b0d7aa59592b (2014). `git
-  log -S requested_regd -- net/wireless/core.h` shows the same origin.
-- [Phase 3] `git log -- net/wireless/core.c`: no prerequisite found.
-- [Phase 4] `b4 dig -a`: single v1, to wireless-next. `b4 dig -m`: the
-  thread has no replies. `b4 dig -w`: linux-wireless only.
-- [Phase 4] `lei q` for requested_regd: only the "Networking for 7.4"
-  pull mentions it.
-- [Phase 4] `git describe --contains`: v7.4-rc1~136^2~117^2.
-- [Phase 5] `git grep regulatory_set_wiphy_regd`: 6 drivers. Read the
-  qtnfmac (async set right after `wiphy_register()`), ath11k (after
-  `ieee80211_register_hw`) and iwlwifi mld (op-mode start before
-  `register_hw`) call sites.
-- [Phase 6] `git describe HEAD` gives v7.3.6. `git apply --check`
-  applies cleanly at offset -16.
-- UNVERIFIED: whether any driver actually hits the pre-registration
-  async path in practice. I did not confirm that iwlwifi mld gets chub
-  MCC notifications during start. No user report exists.
+- [Phase 1] Ran `git show ef292778d590e` on origin/master: tags as
+  listed. `git describe --contains` gives next-20261014; `merge-base
+  --is-ancestor` puts it in v7.4-rc1.
+- [Phase 2] Read the local handlers (iwl-dbg-tlv.c:166–311): they are
+  identical to the pre-patch code. Struct layouts in `fw/api/dbg-tlv.h`
+  confirm `iwl_fw_ini_conf_set_tlv` = 8 + 12 = 20 bytes.
+- [Phase 2] Read `iwl_dbg_tlv_apply_config()` (iwl-dbg-tlv.c:866–960):
+  confirmed the unsigned `len` underflow and the per-iteration writes
+  through prph, mem32 and CSR.
+- [Phase 2] Read `iwl_dbg_tlv_add()`: the node payload is exactly
+  `tlv->length` bytes.
+- [Phase 3] Ran `git blame`: f21baf244112e6 and 1a5daead217c4b (2021)
+  for config set, a9248de42464e5 (2019) for the other handlers.
+- [Phase 3] Ran `git log v7.3..origin/master` on the file: sibling fixes
+  listed, none needed as prerequisites.
+- [Phase 3] Author history via `git log --author`.
+- [Phase 4] `b4 dig -a`: single v1, patch 07/15 of an iwlwifi-next
+  batch. Saved mbox: 16 messages, no replies, no stable Cc. A lei search
+  for the subject returned only that thread.
+- [Phase 5] Callers via `git grep`: `iwl-drv.c:1399` (gated on
+  `enable_ini`, default `ENABLE_INI`) and `iwl_dbg_tlv_parse_bin()`. The
+  `apply_config` call sites are in `_iwl_dbg_tlv_time_point()`.
+- [Phase 5] The `iwl-drv.c` TLV walker bounds `tlv_len` against the
+  remaining data (lines 846–858).
+- [Phase 6] `git describe HEAD` = v7.3.6. The file blob equals
+  `ef292778d590e~1`'s blob, and `git apply --check` passed.
+- UNVERIFIED: that no shipped Intel firmware carries a conf-set TLV
+  shorter than 20 bytes. This is reasoned from the existing
+  `apply_config` assumption, not checked against linux-firmware blobs.
 
 **YES**
 
- net/wireless/core.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../net/wireless/intel/iwlwifi/iwl-dbg-tlv.c  | 34 +++++++++++++------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index 625cb2c2a05a5..ecfcfa7e8697c 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -1445,6 +1445,7 @@ void cfg80211_dev_free(struct cfg80211_registered_device *rdev)
- 	 * can just free it here.
- 	 */
- 	kfree(rcu_dereference_raw(rdev->wiphy.regd));
-+	kfree(rdev->requested_regd);
+diff --git a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+index 7f2e157ceec39..5576598cc6e7b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
++++ b/drivers/net/wireless/intel/iwlwifi/iwl-dbg-tlv.c
+@@ -167,11 +167,13 @@ static int iwl_dbg_tlv_alloc_hcmd(struct iwl_trans *trans,
+ 				  const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_hcmd_tlv *hcmd = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(hcmd->time_point);
++	u32 tp;
  
- 	kfree(rdev);
- }
+ 	if (le32_to_cpu(tlv->length) <= sizeof(*hcmd))
+ 		return -EINVAL;
+ 
++	tp = le32_to_cpu(hcmd->time_point);
++
+ 	/* Host commands can not be sent in early time point since the FW
+ 	 * is not ready
+ 	 */
+@@ -194,9 +196,14 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ {
+ 	const struct iwl_fw_ini_region_tlv *reg = (const void *)tlv->data;
+ 	struct iwl_ucode_tlv **active_reg;
+-	u32 id = le32_to_cpu(reg->id);
+-	u8 type = reg->type;
+ 	u32 tlv_len = sizeof(*tlv) + le32_to_cpu(tlv->length);
++	u32 id;
++	u8 type;
++
++	if (le32_to_cpu(tlv->length) < sizeof(*reg))
++		return -EINVAL;
++
++	id = le32_to_cpu(reg->id);
+ 
+ 	/*
+ 	 * The higher part of the ID from version 2 is debug policy.
+@@ -205,9 +212,6 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ 	if (le32_to_cpu(reg->hdr.version) >= 2)
+ 		id &= IWL_FW_INI_REGION_ID_MASK;
+ 
+-	if (le32_to_cpu(tlv->length) < sizeof(*reg))
+-		return -EINVAL;
+-
+ 	/* for safe use of a string from FW, limit it to IWL_FW_INI_MAX_NAME */
+ 	IWL_DEBUG_FW(trans, "WRT: parsing region: %.*s\n",
+ 		     IWL_FW_INI_MAX_NAME, reg->name);
+@@ -217,6 +221,8 @@ static int iwl_dbg_tlv_alloc_region(struct iwl_trans *trans,
+ 		return -EINVAL;
+ 	}
+ 
++	type = reg->type;
++
+ 	if (type <= IWL_FW_INI_REGION_INVALID ||
+ 	    type >= IWL_FW_INI_REGION_NUM) {
+ 		IWL_ERR(trans, "WRT: Invalid region type %u\n", type);
+@@ -263,13 +269,14 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
+ 				     const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_trigger_tlv *trig = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(trig->time_point);
+-	u32 rf = le32_to_cpu(trig->reset_fw);
++	u32 tp, rf;
+ 	struct iwl_ucode_tlv *new_tlv;
+ 
+ 	if (le32_to_cpu(tlv->length) < sizeof(*trig))
+ 		return -EINVAL;
+ 
++	tp = le32_to_cpu(trig->time_point);
++
+ 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
+ 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
+ 		IWL_ERR(trans,
+@@ -278,6 +285,8 @@ static int iwl_dbg_tlv_alloc_trigger(struct iwl_trans *trans,
+ 		return -EINVAL;
+ 	}
+ 
++	rf = le32_to_cpu(trig->reset_fw);
++
+ 	IWL_DEBUG_FW(trans,
+ 		     "WRT: time point %u for trigger TLV with reset_fw %u\n",
+ 		     tp, rf);
+@@ -300,8 +309,13 @@ static int iwl_dbg_tlv_config_set(struct iwl_trans *trans,
+ 				  const struct iwl_ucode_tlv *tlv)
+ {
+ 	const struct iwl_fw_ini_conf_set_tlv *conf_set = (const void *)tlv->data;
+-	u32 tp = le32_to_cpu(conf_set->time_point);
+-	u32 type = le32_to_cpu(conf_set->set_type);
++	u32 tp, type;
++
++	if (le32_to_cpu(tlv->length) < sizeof(*conf_set))
++		return -EINVAL;
++
++	tp = le32_to_cpu(conf_set->time_point);
++	type = le32_to_cpu(conf_set->set_type);
+ 
+ 	if (tp <= IWL_FW_INI_TIME_POINT_INVALID ||
+ 	    tp >= IWL_FW_INI_TIME_POINT_NUM) {
 -- 
 2.53.0
 
