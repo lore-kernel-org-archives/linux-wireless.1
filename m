@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875093;
-	b=vc4/f2tbFu5C8NqOvKKRE7kpmCEWfP7DrWPS55pXlR/xBm5r/oZBYfeSrT92P0dhrtqN
-	 uAbP/5A8iezVL/ADYqDNGyMpWaFUG7kNIRW7bVgyjst5PaKG0B4Ap/N4KyhDfNUuz0npw
-	 3U9tczfN4tfR8iHhTd38+D3CZjFIVs3FtxKvzTiTZQGwW2leOotk6TWJ71mYHPl7SNr7q
-	 D3BnJOksxeEDoGiEUcG0Xqr79ORcsxRjCxzh4laxujRh4UyQmdPqu33pt+x/KZZxWJFJT
-	 0fJvoLptA0fk7ZRAlKsy9OSGxjGOwaCXUZlec7dku6byUvg4MJrbgCRz59pLix+uP2A==
+	t=1797875131;
+	b=Gz7P9mpa0Vdhv1O46iBtxQud+IckxwGaSjALUHCMQozbH2QXiQdHo20Nmh4LgGNojpyl
+	 wD+nPP8HhInTlANuPKhu4enx1v0ltlRGPOghQQN8ZzCabV8SkJI49VWkRu4z/21QOJ89x
+	 NolhFu9qvOk0oHStsWCNis4B3D+g/wD9SxRs9aYxTya8W45oSc7TgpXl+jEsSYk6vqAxw
+	 4Gva2DUPxEkKqiYpcptyJOEcIp7Ddrw0oAX7UVZxDFopa4hFSrrsVEyrp/zjdoQppgExz
+	 DR5TFoAt4MfwI23oNfxcsBo2orpe9+CrX0fDj2nIze+A7Znu5pAaBHBV8pEwTq/l8HA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
-	b=40QZnuSvzieiDOY+ZCVeLA/w5xYaskcHDoaUeQd8/EUVLMnV4VxVdGWWJ2e9V/d1BwGP
-	 7oow5OccSk9loufofOPq4VKWI6SZuGSHJ6AURceaZYZcN0pudNUWnNYA/AdUEbERt6JpX
-	 uU2iyOCtTI2rSv8SBGDdsS0cSkPlEIL86Y8Hy3RYzuUuKFr/tDNIjuBw6nWSaqDLwUZYz
-	 yo0mZ8i4hk1UTndhZ16hbKWX8T1mOSHWlZV4WcxLXHVQVRWacV8BA0vnydgZnjJyDgF06
-	 18uWEUS1yYTl+RltBXEW7+Co3PUVp9fzc2Ex7U/7F2pT1GKfAxHvvuGgF42hYMA84Lg==
+	bh=e3XZYDNMmKwevzSxsybMXp2Dtt5f9Tjizp//81SOo+g=;
+	b=Ve43pg9qg6ygeCGLgAd5xzLPNhSfCvhXLFjI5wdH6brFhdKAt4TX8zxwShLpyQfYqdWZ
+	 dL2xuR7KF7fRNHN+SNwKfs2B2L75kD8CrxSww7gbvAgDWXCba0dGsK457uFe5qdjQ9YaV
+	 zpBzfddu0HPi16eJRIHkwhqSo+omA1BNOaKV/6rNLoWLtjYeU4xPsa41ANDFYAjFaDJPk
+	 xBKt/IATHQhlYlGyiqPGsNU3PhlNSLhrCTzYRbhEL1NfonCtmjeliOx8iD3ip45tsii1S
+	 G+Js6uJPITYcm+EWFCqeoVDnPqsSdTcppdfGVg1dMFQUgw5HNR1nFKIj7s2TUlzCuNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zi/k97ry";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRccFURd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF73C60726F3;
-	Mon, 21 Dec 2026 17:44:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50EB860CD559;
+	Mon, 21 Dec 2026 17:45:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zi/k97ry
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F53D1F000DB;
-	Mon, 21 Dec 2026 17:44:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRccFURd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A091F000DA;
+	Mon, 21 Dec 2026 17:45:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875092;
-	bh=H+tsMVXRCSTffUKQ5/AvHogUYcyUuwyBJu+m29lenZM=;
+	s=k20260515; t=1797875130;
+	bh=e3XZYDNMmKwevzSxsybMXp2Dtt5f9Tjizp//81SOo+g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zi/k97ry0nXH0xuyhtqA6xKisb0b/2c9VjZ2d/u50ObSM22lxW0u2QU4pThzqzjZD
-	 dE2O9tgIavNdjCpdyoAPlHXi3VpPN5GfYHhIVmJvns9oAwDdDwHqSGkgNjJ8zykWMz
-	 VPfOlcWwBGKnpxOoUJokcPZurSSn/XoVh9nC5r6fJIaEh1X+oqKzKrfPG5+GLM7U8c
-	 vxSGSMGBbD/CNvly/G/Xg+hZ7nywhZUaeZJOAgoKSuPWnQfu4hp8mDOHGLYz3WPSh3
-	 550QAWDbaNqhsSBcmeY+LmGJSkhxjrDTehSQgE/1aAwQghLRG60unc0I0eIr8hRMFT
-	 XVxRlmHUlt9ig==
+	b=dRccFURd25qGVAKCGfawzwE7oJuRttLq16XGaKea4/fkNOsAgMfzly5+MPmc/8gLV
+	 zSLbp0YdNNfmYFIkhRYBXgvfrMr7oRtPhmeAWNZ2xBFtuM5QcqhmUpS+ssMLjU0h23
+	 zd58WiLvjdyvKpRbvHArGG6xJoxo61seTi3V9H87+QX0gPLhesaoBw5/TTLIIRNGS9
+	 nwx0yGA4KoUPRghtUXWsHFSZjZmjPenGOyxCCY6IVqS4QRWDgi8ad8tFQLWO3QeE1y
+	 KDvx2Pp6qrSDAYBw3+8qn7QyihTpa1VfUX8IE+4Cj867qhBKwKx8PUjrjMbMQdXufm
+	 vrbUJL34ziJiw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+Cc: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
 	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	gregory.greenman@intel.com,
@@ -55,9 +55,9 @@ Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] wifi: iwlwifi: poke the config space in case of command timeout
-Date: Mon, 21 Dec 2026 12:05:52 -0500
-Message-ID: <20261221171316.1184659-1037-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] wifi: iwlwifi: fw: add Samsung to TAS and PPAG allow lists
+Date: Mon, 21 Dec 2026 12:06:14 -0500
+Message-ID: <20261221171316.1184659-1059-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -76,210 +76,237 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
 
-[ Upstream commit a552da3e4fd01672c4f72754f0d2ca21d943302b ]
+[ Upstream commit d57bd34a6d4ee7ced4c2f115396e20b2348d1076 ]
 
-There is a race between the PCI link power save flow and the
-notification flow from the firmware. The firmware prepares the
-notification in DRAM and then sends an MSI-X message to interrupt the
-CPU and let it know it can handle the notification. In case the PCI
-link goes L1.2 between the access to the DRAM to copy the notification
-and the MSI-X interrupt, the host won't be interrupted.
+Allow platforms reporting the exact manufacturer string
+"Samsung" to use TAS and PPAG, while retaining the existing
+Samsung Electronics entry.
 
-Add a work-around to cope with this situation. If the command response
-was not received after 200ms, read the config space of the device just
-to wake up the link. This will allow the MSI-X interrupt to go through
-and the CPU will get the interrupt.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221501
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260922144819.ef433f3da32b.I017c1c7a1dd3ac6f111d4640966968b82f37e291@changeid
+Signed-off-by: Pagadala Yesu Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>
+Link: https://patch.msgid.link/20260926201527.e2e2e1f720af.I18a7292b5a8bd878d074b114b45ce99e1309897e@changeid
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The code this patch touches is unchanged in 7.3.6 and the patch applies
-cleanly. It works around a hardware race, reported by users, that ends
-in command timeouts and forced firmware restarts. I recommend YES.
+## Analysis: wifi: iwlwifi: fw: add Samsung to TAS and PPAG allow lists
+(upstream `d57bd34a6d4ee`)
 
-**Phase 1: Commit message**
-- **1.1 Subject.** Record: `wifi: iwlwifi:` / "poke" / adds a
-  workaround: if a host command gets no response, read PCI config space
-  to wake the link.
-- **1.2 Tags.** Record: `Closes:` bugzilla 221501, `Link:` patch.msgid
-  (iwlwifi-next 02/15, 2026-09-22), SoB from the author (Emmanuel
-  Grumbach) and from Miri Korenblit, the iwlwifi maintainer. There is no
-  Reported-by, Tested-by, Reviewed-by or Fixes.
-- **1.3 Body.** Record: the firmware writes a notification to DRAM and
-  then sends an MSI-X. If the PCIe link drops into L1.2 between those
-  two steps, the interrupt never reaches the host. The command response
-  is lost and the 2s sync-command timeout fires.
-- **1.4 Hidden fix?** Record: yes. It is called a "work-around", but it
-  fixes a real hang/timeout. It belongs with the hardware workarounds.
+### Phase 1: Commit message
 
-**Phase 2: Diff**
-- **2.1 Scope.** Record: one file (`pcie/gen1_2/tx.c`), +27/−4, one
-  function (`iwl_trans_pcie_send_hcmd_sync()`).
-- **2.2 Before and after.** Record: before, a single
-  `wait_event_timeout()` of 2s. After, a 200ms wait; if no response
-  arrives, one `pci_read_config_dword(PCI_VENDOR_ID)` plus a debug
-  print, then a 2s wait. The error path after a timeout is unchanged.
-- **2.3 Category.** Record: (h) hardware workaround for a link power
-  state race that drops an interrupt.
-- **2.4 Quality.** Record: obviously correct. The normal case still
-  returns as soon as the response arrives. The worst case only gets
-  200ms longer (2.2s instead of 2s). A config read is harmless in this
-  sleepable context. Regression risk is very low.
+- **1.1** Subsystem is `wifi: iwlwifi: fw`. The verb is "add". The
+  commit adds a DMI vendor entry, the exact string "Samsung", to the
+  PPAG and TAS OEM allow lists.
+- **1.2** Tags: author Pagadala Yesu Anjaneyulu (Intel), committed by
+  Miri Korenblit (iwlwifi maintainer), and a Link: to patch.msgid. There
+  is no Reported-by, Tested-by, Reviewed-by, Fixes: or Cc: stable.
+- **1.3** Some Samsung platforms report `DMI_SYS_VENDOR` as exactly
+  "Samsung" instead of "SAMSUNG ELECTRONICS CO., LTD". The existing
+  entry does not match them, so those platforms lose PPAG (Per-Platform
+  Antenna Gain) and TAS (Time-Averaged SAR). No crash, trace or version
+  is mentioned.
+- **1.4** This is not a hidden bug fix in the usual sense. It is a
+  platform enablement entry, closest to the quirk/ID exception class: an
+  existing gate wrongly excludes some real hardware.
 
-**Phase 3: Git history**
-- **3.1 Blame.** Record: the wait/timeout code is long-standing (most
-  lines from 49101078be769e, which is well before 7.3).
-- **3.2 Fixes tag.** Record: none, so nothing to follow.
-- **3.3 Related changes.** Record: mainline's later changes to this file
-  are a folder-move revert (fb15d5e114151) and a TSO leak fix. Neither
-  is needed here. There is no follow-up fix to a552da3e4fd01 in
-  mainline: no "Fixes: a552da3e4fd0" commits, and the code is unchanged
-  in v7.4-rc5.
-- **3.4 Author.** Record: Emmanuel Grumbach is a long-time Intel iwlwifi
-  developer; the maintainer applied the patch.
-- **3.5 Dependencies.** Record: standalone. `IWL_DEBUG_HC` (iwl-
-  debug.h:185) and `trans_pcie->pci_dev` (internal.h:552) exist in this
-  tree.
+### Phase 2: Diff
 
-**Phase 4: Mailing list**
-- **4.1 Thread.** Record: `b4 dig` found it as patch 02/15 of the
-  "iwlwifi updates 2026-09-22" pull for iwlwifi-next. Only one version
-  was posted, and the thread has no replies (16 messages: the cover
-  letter plus 15 patches).
-- **4.2 Reviewers.** Record: none on the list; the maintainer took it.
-- **4.3 Bug report.** Record: bugzilla 221501 could not be read: a web
-  fetch returned 403 and a curl request was denied by the permission
-  checker. A lore search found that the same bug is closed by an earlier
-  fix, 093305d801fae ("pcie: simplify the resume flow if fast resume is
-  not used"). That fix was tagged Cc: stable, went out in 6.18 and 7.0
-  stable reviews, and is already in this tree (v7.1-rc7). So the bug was
-  a real user report, and this patch is the second workaround for it.
-- **4.4 Series.** Record: the other 14 patches in the pull are
-  unrelated.
-- **4.5 Stable discussion.** Record: none found for this patch.
+- **2.1** One file, `fw/regulatory.c`, +12/−2. It touches only the
+  static tables `dmi_ppag_approved_list[]` and
+  `dmi_tas_approved_list[]`. Scope: a single-file table change.
+- **2.2** In both tables the old `.ident = "SAMSUNG"` entry becomes
+  `"SAMSUNG_ELECTRONICS"`. Its match string is unchanged. A new entry is
+  added: `.ident = "SAMSUNG"` with `DMI_EXACT_MATCH(DMI_SYS_VENDOR,
+  "Samsung")`. There is no `.callback`, so `.ident` is a label only.
+- **2.3** Category (h), a hardware/platform allow-list entry. In
+  `drivers/firmware/dmi_scan.c`, `DMI_MATCH` uses case-sensitive
+  `strstr()`, so "Samsung" can never match "SAMSUNG ELECTRONICS CO.,
+  LTD". `DMI_EXACT_MATCH` uses `strcmp()`, so the new entry matches only
+  that exact string and does not widen to other vendors.
+- **2.4** The change is obviously correct. Its only runtime effect:
+  systems whose vendor string is exactly "Samsung" now pass
+  `iwl_is_ppag_approved()` and `iwl_is_tas_approved()`.
 
-**Phase 5: Code reach**
-- Record: the path is `iwl_trans_send_cmd()` →
-  `iwl_trans_pcie_send_hcmd()` (iwl-trans.c:322) →
-  `iwl_trans_pcie_send_hcmd_sync()`. Every synchronous firmware command
-  on PCIe iwlwifi devices goes through it, so it runs constantly in
-  normal operation.
-- Record: on timeout the driver calls `iwl_trans_pcie_sync_nmi()`, which
-  forces a firmware NMI (`iwl_force_nmi`). The user gets a firmware
-  error dump and a restart, and WiFi drops.
+### Phase 3: Git history
 
-**Phase 6: This tree (v7.3.6)**
-- Record: the code is identical to the mainline pre-image.
-- Record: `git apply --check` succeeds, with both hunks at offset −8.
-- Record: 093305d801fae, the earlier fix for the same bug, is already
-  here. It did not fully fix the problem, which is why this patch
-  exists.
+- **3.1** Both lists, including the uppercase Samsung entry, have been
+  in the file for many releases. Similar entries keep being added: HONOR
+  `80b0c88033ff8`, WIKO `9621358038eae`, ASUS `c5318e6e1c643`, XIAOMI
+  `71027eac55feb`.
+- **3.2** There is no Fixes: tag, so there is nothing to follow.
+- **3.3** The commit is patch 07/15 of the "iwlwifi updates 2026-09-24"
+  v2 pull. The other patches in the series cover pcie, NMI and UEFI
+  hardening and are unrelated. The commit stands alone.
+- **3.4** The author is an Intel iwlwifi developer and also wrote the
+  XIAOMI entry. It was committed by the iwlwifi maintainer.
+- **3.5** No dependencies: `git apply --check` on v7.3.6 is clean. The
+  nearby upstream `db96b53de2e04` (Google-ASUS TAS entry) is not in this
+  tree, but it does not affect the patch context.
 
-**Phase 7: Subsystem**
-- Record: an IMPORTANT driver, used on very many laptops. The subsystem
-  is actively developed.
+### Phase 4: Mailing list
 
-**Phase 8: Impact and risk**
-- **Who:** Intel PCIe WiFi users whose links use L1.2 power saving.
-- **Trigger:** a timing race in normal operation.
-- **Failure:** "Error sending X: time out", then a forced firmware error
-  and restart (MEDIUM-HIGH).
-- **Benefit vs risk:** moderate-high benefit for very low risk.
+- **4.1** `b4 dig -a` finds only v2: `[PATCH v2 iwlwifi-next 07/15]`.
+  The fetched thread has 17 messages. The only reply is to patch 06.
+  Patch 07 got no comments and no NAKs.
+- **4.2** Sent to Miri Korenblit, Cc linux-wireless.
+- **4.3** No bug report is linked.
+- **4.4** No other patch in the series is needed.
+- **4.5** Precedent in `~/stable-queue/releases`: "fw: Add ASUS to PPAG
+  and TAS list" shipped in 6.12.58 and 6.17.8. "fix OEM's name in the
+  PPAG approved list" shipped in 6.1.30 and 6.3.4, and the matching TAS
+  fix also shipped. The XIAOMI, WIKO and HONOR entries were not
+  backported.
 
-**Phase 9: Synthesis**
-- **For:** a real, user-reported bug in a widely used driver; small and
-  self-contained; applies cleanly; only touches the timeout path; same
-  bugzilla as a fix already shipped to stable.
-- **Against:** sent through -next without a stable tag; no review on the
-  list; the bugzilla details could not be checked.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS.
-  3. Important: PASS (firmware restart and connection loss).
-  4. Small: PASS (27/−4).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** hardware workaround.
+### Phase 5: Semantics
 
-**Verification:**
-- [Phase 1] `git show a552da3e4fd01`: the tags are as listed above; the
-  commit is in v7.4-rc1.
-- [Phase 2] Read the function in the local tree; the pre-image matches.
-- [Phase 3] `git blame`: the code is long-standing. A mainline log
-  search found no follow-up fix.
-- [Phase 4] `b4 dig -a` and `-m`: a single version with no replies.
-- [Phase 4] `lei` lore search: bug 221501 is also closed by
-  093305d801fae, which is in this tree.
-- [Phase 5] Checked the `send_hcmd` dispatch and the `sync_nmi` timeout
-  handling in this tree.
-- [Phase 6] `git describe` = v7.3.6; `git apply --check` is clean; the
-  helpers it uses exist here.
-- UNVERIFIED: the bugzilla contents (hardware, frequency, whether this
-  patch was tested there). The web fetch got 403 and the REST request
-  was denied.
+- **5.1** No functions change, only static data used by
+  `iwl_is_ppag_approved()` and `iwl_is_tas_approved()`.
+- **5.2** Callers:
+  - `mld/regulatory.c:323` `iwl_mld_init_ppag()` and `:569` (TAS config)
+  - `mvm/fw.c:1215` and `:1257`
+  - both debugfs files
+  - All of these run during firmware init and restart.
+- **5.3** If the vendor is not approved: PPAG gets `ppag_flags = 0` and
+  no PPAG command is sent. TAS gets US and Canada added to the TAS block
+  list, so TAS is off there.
+- **5.4** The path runs on every firmware load on affected Samsung
+  laptops with Intel Wi-Fi. It is not reachable by userspace as an
+  attack.
+- **5.5** The same entry is added to both lists, matching how the ASUS
+  commit was done.
+
+### Phase 6: This tree
+
+- **6.1** The tree is v7.3.6. Both lists and both consumers exist, and
+  the "Samsung" entry is missing from both. So the gap exists here.
+- **6.2** Applies cleanly (verified).
+- **6.3** No equivalent entry is already in the tree.
+
+### Phase 7: Subsystem
+
+- **7.1** iwlwifi is IMPORTANT: Intel Wi-Fi is in most x86 laptops.
+- **7.2** Active subsystem; these allow lists are updated routinely.
+
+### Phase 8: Impact and risk
+
+- **8.1** Affected: Samsung laptops with Intel Wi-Fi whose DMI vendor is
+  exactly "Samsung".
+- **8.2** Triggered on every boot and firmware restart on those
+  machines. It is deterministic, not a race.
+- **8.3** Failure mode: the OEM's certified PPAG antenna-gain tables are
+  ignored, and TAS is disabled in US and Canada. The result is lower TX
+  power, range and throughput than the platform was designed for.
+  Severity is MEDIUM: functional degradation, no crash.
+- **8.4** Benefit: correct radio behaviour on real shipping hardware.
+  Risk: very low. It is 12 lines of table data, an exact-match string,
+  and no effect on any other system.
+
+### Phase 9: Synthesis
+
+**For backporting:**
+- It is a platform-enablement entry in an existing allow list, the same
+  class as device IDs and quirks.
+- The patch is tiny and exact-match only.
+- It applies cleanly to 7.3.6 and has no dependencies.
+- It was committed by the maintainer.
+- There is direct precedent: the ASUS PPAG/TAS entry was taken into
+  6.12.y and 6.17.y.
+
+**Against:**
+- No crash or security impact.
+- No reporter or Tested-by.
+- Some earlier vendor additions (XIAOMI, WIKO, HONOR) were not
+  backported.
+- For affected users, enabling PPAG/TAS changes radio power behaviour.
+  That is intended: the OEM's own BIOS tables become active.
+
+**Unresolved:** I could not find which Samsung models report "Samsung"
+as the vendor.
+
+**Stable rules:**
+1. Obviously correct: PASS (table data with exact match).
+2. Real issue: PASS (feature wrongly gated off on real hardware).
+3. Importance: borderline, but covered by the quirk/ID exception.
+4. Small: PASS (+12/−2).
+5. No new API: PASS.
+6. Applies: PASS.
+
+**Exception category:** hardware/platform quirk or allow-list entry for
+an existing driver.
+
+**Decision:** The rules allow this class of change, the risk is
+negligible, and the ASUS precedent is close.
+
+### Verification
+- [Phase 1] Read the commit message from upstream `d57bd34a6d4ee`: tags
+  are only SoB and Link.
+- [Phase 2] Read `fw/regulatory.c` in the local tree: lists at lines 46
+  and 123, consumers at 314 and 349. Checked `dmi_matches()`:
+  `DMI_MATCH` is `strstr`, `DMI_EXACT_MATCH` is `strcmp`.
+- [Phase 3] `git log` on the file: list additions `80b0c88033ff8`,
+  `9621358038eae`, `c5318e6e1c643` and `71027eac55feb`. The last two are
+  in this tree. `db96b53de2e04` is not.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6: clean.
+- [Phase 4] `b4 dig -a`: only v2, patch 07/15. In the thread mbox, the
+  only reply is to patch 06.
+- [Phase 4] `~/stable-queue/releases`: the ASUS entry shipped in 6.12.58
+  and 6.17.8. The OEM-name fixes for the PPAG/TAS lists shipped in
+  6.1.30 and 6.3.4. No XIAOMI, WIKO or HONOR backports.
+- [Phase 5] Callers found in `mld/regulatory.c`, `mvm/fw.c` and both
+  debugfs files. Read the "not approved" branch in mld: PPAG is skipped,
+  and TAS gets US and Canada block-listed.
+- [Phase 6] `git describe`: v7.3.6. The "Samsung" entry is absent from
+  both lists.
+- UNVERIFIED: which Samsung models report vendor "Samsung", and how much
+  throughput they lose in practice.
 
 **YES**
 
- .../wireless/intel/iwlwifi/pcie/gen1_2/tx.c   | 31 ++++++++++++++++---
- 1 file changed, 27 insertions(+), 4 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/fw/regulatory.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-index dc2fe0c4f68c8..ac6c82ba6f78b 100644
---- a/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/pcie/gen1_2/tx.c
-@@ -2552,6 +2552,7 @@ void iwl_pcie_freeze_txq_timer(struct iwl_trans *trans,
- 	}
- }
- 
-+#define HOST_COMPLETE_QUICK_TIMEOUT	msecs_to_jiffies(200)
- #define HOST_COMPLETE_TIMEOUT	(2 * HZ)
- 
- static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
-@@ -2585,10 +2586,32 @@ static int iwl_trans_pcie_send_hcmd_sync(struct iwl_trans *trans,
- 		return ret;
- 	}
- 
--	ret = wait_event_timeout(trans_pcie->wait_command_queue,
--				 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
--					   &trans->status),
--				 HOST_COMPLETE_TIMEOUT);
-+	/*
-+	 * There is a race between the PCI link power save flows and the
-+	 * notification / MSI-X interrupt in the firmware.
-+	 * If we didn't get a response after 200ms, poke the config space
-+	 * to force a wake-up of the PCI link.
-+	 */
-+	for (int i = 0; i < 2; i++) {
-+		ret = wait_event_timeout(trans_pcie->wait_command_queue,
-+					 !test_bit(STATUS_SYNC_HCMD_ACTIVE,
-+						   &trans->status),
-+					 i == 0 ? HOST_COMPLETE_QUICK_TIMEOUT :
-+						  HOST_COMPLETE_TIMEOUT);
-+		if (ret)
-+			break;
-+
-+		if (i == 0) {
-+			u32 val;
-+
-+			pci_read_config_dword(trans_pcie->pci_dev,
-+					      PCI_VENDOR_ID, &val);
-+			IWL_DEBUG_HC(trans,
-+				     "write_ptr: %d: no response after %ums poking config space\n",
-+				     txq->write_ptr,
-+				     jiffies_to_msecs(HOST_COMPLETE_QUICK_TIMEOUT));
-+		}
-+	}
- 	if (!ret) {
- 		IWL_ERR(trans, "Error sending %s: time out after %dms.\n",
- 			cmd_str, jiffies_to_msecs(HOST_COMPLETE_TIMEOUT));
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+index 3ab383b569bc9..f262548834e4d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+@@ -49,11 +49,16 @@ static const struct dmi_system_id dmi_ppag_approved_list[] = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
+ 		},
+ 	},
+-	{ .ident = "SAMSUNG",
++	{ .ident = "SAMSUNG_ELECTRONICS",
+ 	  .matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD"),
+ 		},
+ 	},
++	{ .ident = "SAMSUNG",
++	  .matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Samsung"),
++		},
++	},
+ 	{ .ident = "MSFT",
+ 	  .matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "Microsoft Corporation"),
+@@ -126,10 +131,15 @@ static const struct dmi_system_id dmi_tas_approved_list[] = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
+ 		},
+ 	},
+-	{ .ident = "SAMSUNG",
++	{ .ident = "SAMSUNG_ELECTRONICS",
+ 	  .matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD"),
+ 		},
++	},
++	{ .ident = "SAMSUNG",
++	  .matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "Samsung"),
++		},
+ 	},
+ 		{ .ident = "LENOVO",
+ 	  .matches = {
 -- 
 2.53.0
 
