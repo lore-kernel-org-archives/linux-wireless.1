@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874969;
-	b=F1KS5OYf75/5kkQknCmuVZm58KH6tVCXLbTNNzhmRTNKDWrBxDUfV6tC1Ns/jOiXsA0r
-	 dQGhDEZNc73JQR94WRS1RyI7YK+/m1jQCQf84O0GGjJDN4vSvIPR2L/Hc1otjDTrO587W
-	 80Trk2hy8C9J7ItpazK9Kkdvg4Aom6UFSfxhHoQWB3VzkaXK+ylvKNXAWLZGBWmFccJIR
-	 7CXOMjZ33emAnJ9x2/mXjYmnTmbWsfWSlAT6FR0ATfNdIfvA+g5q2IO5LJg3UFf7r4vHa
-	 sZUAKb6n6pNREjn4WPt45vmlkiOhZLoZmto/XTWJZpWlDGiDP4oEb/UzJ2+K2U/5qxA==
+	t=1797875028;
+	b=SVxjvg9KG/caW5zceobcsCJ3fZSVDQsrFcNhTK9HYXFr9oEqTkeY4k/NId4attaeGycO
+	 Lo1/gweO+y/Ky+n4FADkwwlCn9Hf7p2dcL+y8M6G/yKDYfaRC/LJH/SThd/xXb7gtdOwp
+	 /264IruGu5325rPvsVGmjqAWGjkfIABX+T8KkRXaH8Y5E8aEKy/UJDb7kg39Cq3tUIhkG
+	 4sImMFpcp7aw6m93/AC/qAt17rClIGKOwA9I2D/5JlwRK9oS2i9ro62Tx2YdsBoF+9AD+
+	 uyKey8L0oSTj/IER2uNUN+WpN8pQi2odYk1bHtWrSac/lKN3kcaXwGJ8WbiD3AGIGlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875028;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
-	b=WhBd8lr6bthFnNUbOktXiQzV7bsPI4XmjJ1wE+JPJCe1y9NaYJP9Ew1Yec92NA1wed7Z
-	 46i/YxfQpqZHOsRnxjPR59dP82F9QEfCBXTTBMDDcYkmoUQ+F549u5/T5uHt3OjaZ3ApE
-	 TbwGFuuW4t6qirZsTPUxQaX1eVLSYirUveAUp8b1ZROci6Jf6TcTpLZGwdHukozofKC3p
-	 T3/zx/IxG50UPj6weRdTlh5Gtfq4ttb45xZ0WyXeWP20Hr1D+DhzSE+I0oQbWRs/bHhKd
-	 sZF9fT+3mMzvDcHbvqn+7OyFj99MEW+oaTiodVQeIrm5pgcLjhahuBQu+kbrMzTmV9Q==
+	bh=eS20fybK0PDbnn7HOuSmiDfzTiGOBLjoi5vxIBiJUzU=;
+	b=3O3lJKTSr1r8duPhXXJCNNeMiKz0aZCbZCNnx223hVcSQV7VkXaiEkuq0Ph3nEWOni94
+	 W01OW95mdsBnInfGma4WvMhTH3sLlxairnYrtBESlJqLodFnyHvExB+cX9L2aKxqryN+F
+	 sxBbKb/3I5Sf1ERntRsTcwVc1244BCFGc6Xb6GiR0jNdbwYqT/Wux8hPUlxuFRG+X4Asl
+	 1CPCV1Z9jehqUgjOwJdALzQ0WLjBwfFihorFJR/T0lI5hE8j3LVG0uRyXi51iniOgud7r
+	 xfuwiA1tUrJkVAmai0Qfa8B/2/JUr5FCpTbM0jtsz5/EUpP/h9zz4yqxduyjNW2Xn3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVs0N+gd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B2E60726FC;
-	Mon, 21 Dec 2026 17:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92EE607350C;
+	Mon, 21 Dec 2026 17:43:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y8HPD9yw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D04C41F00AE8;
-	Mon, 21 Dec 2026 17:42:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVs0N+gd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B1431F000DA;
+	Mon, 21 Dec 2026 17:43:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874969;
-	bh=Vf21fYVCYA1CzfK2VOZQ2GTc3ihgscYMAwKtxRX88qY=;
+	s=k20260515; t=1797875028;
+	bh=eS20fybK0PDbnn7HOuSmiDfzTiGOBLjoi5vxIBiJUzU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y8HPD9ywZMo4jBnwAAp1mNzob4WvDHiF1eNrFwb2GQuDQCbWTOL+TP6AmTuB/UEVJ
-	 X6gnbw8tBm2yyLR3YKZpUOwmtV75WE5JmBkFEqtfDlBk8ra8hx+2Yzy8uUCc2pcvK4
-	 ot89Cabr8cHou63HOpmcNVL6ASJeWrBDjNXgELFOMT8BDr7GVyodD4EFPwiWejKgG8
-	 8aYzwFLHFTh8dxJxxZyjq4XBhV6+KnbQhWavWIMGaGq9g158iboFdvmp+JPbtZPgVg
-	 GgdHT07yUDA4V6Uq4XaiCzuHy8/gztiBz2etvHTZQB1fEb4f3i2MtPZtdwjy4wevkp
-	 2wMWocjUmL3Xg==
+	b=gVs0N+gdKJkYniJgDgdVlH+/xSwCDcTocP8z7t1/5rSkUuyZRuBNR5z9v1EGRXXta
+	 xBeaY3rQl/GqfCqIPmt1Y/OAhLiXNdCoZa300XQzM5lkTLXmLL1yofz/ubpn/4DktC
+	 9xvc/VnspcUvKA5/54lEV2l8/clV11dUWJ5K1V1bUjFm7drEbm6X/cGBAHUf9jhxTj
+	 ZBW/mxxeVmEqNJbb7lGJn8QjWxq2rxx2R/FW2RA9HQeXvhLLen3P822e68r8y0EzMY
+	 ejor8guNdchk58PHsyJLFzBT1IOWSNEBCiAQ+59gxkgDNJi3JWJ6+0uGHlYfUs2ztB
+	 Adfk2nWLUeyEw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>,
+Cc: Ching-Te Ku <ku920601@realtek.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
 	Sasha Levin <sashal@kernel.org>,
-	johannes@sipsolutions.net,
+	kvalo@kernel.org,
 	davem@davemloft.net,
 	edumazet@google.com,
 	kuba@kernel.org,
@@ -53,9 +54,9 @@ Cc: Johannes Berg <johannes.berg@intel.com>,
 	linux-wireless@vger.kernel.org,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] wifi: mac80211: fix multi-link UHR association
-Date: Mon, 21 Dec 2026 12:04:41 -0500
-Message-ID: <20261221171316.1184659-966-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] wifi: rtw89: coex: route BT sub-reports by bt_id for dual-BT support
+Date: Mon, 21 Dec 2026 12:05:15 -0500
+Message-ID: <20261221171316.1184659-1000-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,291 +75,350 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Ching-Te Ku <ku920601@realtek.com>
 
-[ Upstream commit 0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb ]
+[ Upstream commit d5a10f34689c3d1439d02b70f7254249b126850c ]
 
-The maximum connection mode is still set to EHT, and in
-particular in multi-link this matters, the second link
-and further links are otherwise limited to EHT. Fix that.
+RTL8922D supports dual BT (BT0 + BT1). The C2H report structs for
+fcxbtscan_v8 and fcxbtdevinfo carry a bt_id field that indicates which
+BT device sent the report; without routing the data always landed in
+bt0, silently dropping BT1 information.
 
-Link: https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+fcxbtscan_v8: the existing code used a local 'tbt' for the scan array
+copy but then wrote scan_info_update to the outer 'bt' (always bt0).
+Reassign 'bt' from bt_id so the update flag reaches the correct device.
+
+fcxbtdevinfo_v8: no bt_id routing existed at all. In v8 the rsvd byte
+carries bt_id; add a version check and redirect 'a2dp' to the selected
+device's a2dp descriptor.
+
+btver_v8 and btafh_v8 already route correctly and are untouched.
+
+Signed-off-by: Ching-Te Ku <ku920601@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/20260916072238.62574-8-pkshih@realtek.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0bfef14586c1` to the checked-out Linux v7.3.6 tree.** This
-tree supports UHR, but mac80211 initializes secondary links with EHT as
-their maximum mode. Even when a station supports UHR, the association
-code takes the lower of those two values and omits UHR from the
-secondary link’s association profile. The one-line fix applies cleanly,
-compiles, and preserves the calculated mode and bandwidth limits for
-less-capable stations. [Local initializer](/home/sasha/linux-
-cve/net/mac80211/util.c:49) · [Mode calculation](/home/sasha/linux-
-cve/net/mac80211/mlme.c:6752) · [Association profile](/home/sasha/linux-
-cve/net/mac80211/mlme.c:2340)
+**Backport `d5a10f34689c` to the checked-out v7.3.6 tree.** A valid
+report from BT1 can overwrite BT0’s A2DP device information and give the
+wrong Bluetooth controller a higher coexistence link weight. I
+reproduced both routing errors with the local driver functions. The
+patch applied cleanly, the patched driver object compiled, and all seven
+focused test cases passed.
 
-### Phase 1 — Commit message
+## Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `wifi: mac80211`, action `fix`. The stated
-  intent is to allow UHR on the second and subsequent links of a multi-
-  link association.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Johannes
-  Berg <johannes.berg@intel.com>` and `Link:` to the [original submissio
-  n](https://patch.msgid.link/20260916120708.8ddea0cea883.I72e7fc58d65ac
-  a620a05a07b759755e5896f068f@changeid).
-- **1.3 Record:** The author identifies a stale EHT maximum and
-  describes a link-mode downgrade. The message gives no affected
-  release, crash trace, or separate user report. [Upstream commit](https
-  ://kernel.googlesource.com/pub/scm/linux/kernel/git/iwlwifi/iwlwifi-
-  next/%2B/0bfef14586c1d2fa4aff5a4e75a669e0f2bccfcb)
-- **1.4 Record:** This is an explicit functional fix. The local
-  association code confirms the symptom described in the message.
+- **1.1 Record:** Subsystem `wifi: rtw89: coex`. The verb is `route`.
+  The stated intent is to use the firmware report’s Bluetooth device ID
+  when updating per-controller state.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Ching-Te Ku
+  <ku920601@realtek.com>`, `Signed-off-by: Ping-Ke Shih
+  <pkshih@realtek.com>`, and `Link:
+  https://patch.msgid.link/20260916072238.62574-8-pkshih@realtek.com`.
+  There are no reporter, tester, reviewer, acknowledgment, `Fixes`, or
+  stable trailers. [Original submission](https://patch.msgid.link/202609
+  16072238.62574-8-pkshih@realtek.com)
+- **1.3 Record:** The body identifies two distinct errors. The scan
+  handler already copies BT1’s scan parameters into BT1, then sets BT0’s
+  update flag. The device-info handler writes BT1’s device name, vendor
+  ID, and flush time into BT0. The author identifies RTL8922D and report
+  format v8, gives no affected kernel release, and reports no crash or
+  measured audio failure.
+- **1.4 Record:** Despite “for dual-BT support” in the subject, this is
+  a correctness fix. The driver already has two controller records,
+  requests these reports, and receives a controller ID. The defect is
+  the destination of the writes.
 
-### Phase 2 — Diff
+## Phase 2 — Diff
 
-- **2.1 Record:** One file, `net/mac80211/util.c`, with one insertion
-  and one deletion. The sole hunk changes the file-scope constant
-  `ieee80211_conn_settings_unlimited`. No function body changes.
-- **2.2 Record:** The `.mode` initializer changes from
-  `IEEE80211_CONN_MODE_EHT` to `IEEE80211_CONN_MODE_HIGHEST`, which
-  resolves to `IEEE80211_CONN_MODE_UHR` in v7.3.6. The bandwidth ceiling
-  stays at 320 MHz. [Local mode definitions](/home/sasha/linux-
-  cve/net/mac80211/ieee80211_i.h:393)
-- **2.3 Record:** This is a logic error in normal association. Only the
-  association link can reuse matching authentication settings. Other
-  requested links start from the shared initializer. Taking the minimum
-  of EHT and UHR therefore caps those links at EHT. [Link
-  initialization](/home/sasha/linux-cve/net/mac80211/mlme.c:10469) ·
-  [Minimum calculation](/home/sasha/linux-cve/net/mac80211/mlme.c:6752)
-- **2.4 Record:** The fix corrects the starting ceiling. The station-
-  capability check, explicit UHR-disable flag, AP checks, and regulatory
-  downgrade still govern the result. The association-frame builder
-  already budgets space for the UHR capability element per link. These
-  checks support a low regression-risk assessment. [Station
-  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:6705) · [AP
-  checks](/home/sasha/linux-cve/net/mac80211/mlme.c:404) · [Regulatory
-  check](/home/sasha/linux-cve/net/mac80211/mlme.c:1367) · [Frame
-  sizing](/home/sasha/linux-cve/net/mac80211/mlme.c:2574)
+- **2.1 Record:** One file, `drivers/net/wireless/realtek/rtw89/coex.c`,
+  changes by **6 additions and 3 deletions**. Both hunks are in
+  `_update_bt_report()`.
+- **2.2 Record:** In the v8 scan case, the patch selects `bt` before
+  copying the array. The existing `if (scan_update)` then sets the flag
+  on the same controller. In the device-info case, the patch selects
+  `a2dp_desc` from `pdev->rsvd` only when `fcxbtdevinfo == 8`. Both
+  changes affect normal firmware report processing. [Scan
+  handler](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1584) · [Device-info
+  handler](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:1647)
+- **2.3 Record:** This is a wrong-destination logic bug. Both
+  destinations are valid, embedded structures, so the symptom is
+  silently incorrect controller state. The scan validity check and the
+  device-field byte-order conversions are preserved.
+- **2.4 Record:** The fix is surgical. The v8 device branch confines the
+  new interpretation of the reserved byte to the format identified by
+  the author. I specifically tested a v7 device report with a nonzero
+  reserved byte. It continued to update BT0.
 
-### Phase 3 — Git history
+## Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the EHT initializer to `310c8387c638`
-  (“wifi: mac80211: clean up connection process”), first present in
-  v6.9. It became incorrect in v7.0, when `a1085114715e` (“wifi:
-  mac80211: add initial UHR support”) introduced UHR station connections
-  and defined `HIGHEST` as UHR. Both commits are ancestors of local
-  `HEAD`.
-- **3.2 Record:** There is no `Fixes:` trailer to follow. Inspection of
-  the introducing commits independently established when the stale
-  ceiling became observable.
-- **3.3 Record:** Recent `util.c` history includes UHR capability-field
-  ordering and channel-handling changes. The local initializer still
-  contains the original EHT value. The candidate has standalone value.
-- **3.4 Record:** Johannes Berg is the listed mac80211 maintainer. His
-  nearby changes include `8f076d9407f3`, concerning 20 MHz-only station
-  advertising, and `c5c853aa6dcb`, concerning an HT/HE mismatch.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:15661)
-- **3.5 Record:** The candidate uses only the existing mode definition
-  and initializer. The UHR implementation is present locally, and the
-  patched translation unit builds without either neighboring change as
-  an additional prerequisite.
+- **3.1 Record:** Blame on both the candidate’s parent and local `HEAD`
+  attributes the v8 scan branch to `068daf7086fcc`. The shared flag
+  assignment predates it in `262cc19ea902`. The device-info writes date
+  to `e3ec7017f6a2`, but `5c071a06bbba` introduced the RTL8922D profile
+  selecting device-info v8. Both v8 commits entered mainline in the v7.3
+  cycle and are ancestors of this checkout.
+- **3.2 Record:** There is no `Fixes:` target. I followed the
+  introducing commits identified by blame and firmware-table history.
+  The original single-controller writes alone do not date the dual-
+  controller bug.
+- **3.3 Record:** Local history includes `ffb7d6a1c62fa`, which
+  unblocked v8 report parsing, and `cf7f33eb04618`, which fixed other
+  dual-Bluetooth parsing. Inspection of the current handler confirms
+  both candidate defects survive those changes. The candidate was
+  submitted as patch 7 of 15.
+- **3.4 Record:** Ching-Te Ku is a regular contributor to this code and
+  authored the original v8 sub-report handler. Ping-Ke Shih is the
+  listed rtw89 maintainer and signed the candidate. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:23044)
+- **3.5 Record:** The required v8 scan structure, device-info byte,
+  `bt0`, `bt1`, firmware profiles, and RTL8922DE driver support all
+  exist locally. The preceding six series patches do not modify
+  `_update_bt_report()`. This patch applies, compiles, and corrects the
+  tested behavior independently.
 
-### Phase 4 — Mailing lists and testing
+## Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the submission by exact patch ID. Its
-  revision search found one v1 dated September 16, 2026. The retrieved
-  thread contained one message, with no reviewer objection, requested
-  change, or stable nomination. [Original
-  thread](https://lore.kernel.org/linux-wireless/20260916120708.8ddea0ce
-  a883.I72e7fc58d65aca620a05a07b759755e5896f068f@changeid/)
-- **4.2 Record:** `b4 dig -w` and the message headers identify Johannes
-  Berg as sender, `linux-wireless@vger.kernel.org` as recipient, and
-  Berg’s Intel address on Cc. The thread records no independent
-  reviewer. [Archived message](https://lore-kernel.gnuweeb.org/linux-wir
-  eless/20260916120708.8ddea0cea883.I72e7fc58d65aca620a05a07b759755e5896
-  f068f@changeid/)
-- **4.3 Record:** The commit link leads to the patch. An archive search
-  for the reported symptom returned only that submission. The separate
-  syzbot CI record shows passing patched KASAN build, boot, and fuzz
-  jobs. It supplies no UHR association result or affected-user count.
-  [CI results](https://ci.syzbot.org/series/188fad7d-6a91-4950-aa49-
-  5eb0c0fd2c5e)
-- **4.4 Record:** The archive and CI both identify a one-patch
-  submission. No companion patch was identified.
-- **4.5 Record:** Stable-archive mirror searches for the subject and for
-  the EHT-limit symptom returned no matches. No stable-specific
-  rationale was found or used in the decision.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to the September
+  16, 2026 submission. `b4 dig -a` found v1 only. The archived thread
+  has no direct reply to patch 7, no objection, and no request to change
+  its routing logic. [Patch and thread](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-8-pkshih@realtek.com/)
+- **4.2 Record:** `b4 dig -w` identified Ping-Ke Shih, `linux-
+  wireless@vger.kernel.org`, and Ching-Te Ku. The mail headers show Shih
+  sent the patch to linux-wireless with Ku copied. The maintainer’s
+  series reply records upstream acceptance. It supplies no independent
+  hardware-test result. [Maintainer
+  reply](https://lore.kernel.org/linux-wireless/4170fedf-
+  ee05-496e-8b9a-f67fb367d33e@RTKEXHMBS05.realtek.com.tw/)
+- **4.3 Record:** The commit link leads to the patch submission. A
+  wireless-archive search for `scan_info_update` and `BT1` found the
+  candidate and related development patches. I found no separate user
+  report, affected-user count, or measured audio symptom. [Wireless
+  archive search](https://lore-kernel.gnuweeb.org/linux-
+  wireless/?q=%22scan_info_update%22+%22BT1%22)
+- **4.4 Record:** The series covers several RTL8922DE coexistence
+  changes. Patch 6 adds cycle-statistics report support. Patch 8
+  separates Bluetooth profile fields in a host-to-firmware command.
+  Neither supplies a field or function this fix needs. [Series cover
+  letter](https://lore.kernel.org/linux-
+  wireless/20260916072238.62574-1-pkshih@realtek.com/)
+- **4.5 Record:** Stable-archive searches for the subject phrase and for
+  `scan_info_update` with `BT1` returned no matches on the archive
+  mirror. I found no stable-specific nomination or objection in the
+  material reviewed. [Subject search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22route+BT+sub-reports%22) · [Bug-term
+  search](https://lore-
+  kernel.gnuweeb.org/stable/?q=%22scan_info_update%22+%22BT1%22)
 
-### Phase 5 — Code semantics and reachability
+## Phase 5 — Code semantics
 
-- **5.1 Record:** The modified symbol is a constant. The decisive
-  consumers are `ieee80211_mgd_assoc()` and
-  `ieee80211_determine_our_sta_mode_assoc()`.
-- **5.2 Record:** Direct references occur in managed association, multi-
-  link reconfiguration, mesh channel switching, and the HE/EHT
-  capability writers. Managed association also uses the default on its
-  single-link path when there are no matching authentication settings.
-  [Managed association](/home/sasha/linux-cve/net/mac80211/mlme.c:10521)
-  · [Reconfiguration](/home/sasha/linux-cve/net/mac80211/mlme.c:11454) ·
-  [Mesh](/home/sasha/linux-cve/net/mac80211/mesh.c:1287)
-- **5.3 Record:** The initializer has no callees. Its association
-  consumer calculates the local station mode and clamps it. Later,
-  `ieee80211_assoc_add_ml_elem()` builds each secondary link’s profile
-  through `ieee80211_add_link_elems()`, which calls
-  `ieee80211_put_uhr_cap()` only for a link whose mode reaches UHR. This
-  is the concrete effect on the outgoing request. [Profile
-  construction](/home/sasha/linux-cve/net/mac80211/mlme.c:2505) · [UHR
-  emission](/home/sasha/linux-cve/net/mac80211/mlme.c:2340)
-- **5.4 Record:** The userspace path is `NL80211_CMD_ASSOCIATE` →
-  `nl80211_associate()` → `cfg80211_mlme_assoc()` → `rdev_assoc()` →
-  `ieee80211_assoc()` → `ieee80211_mgd_assoc()`. Direct use requires
-  `CAP_NET_ADMIN` in the user namespace owning the network namespace.
-  [Command registration](/home/sasha/linux-
-  cve/net/wireless/nl80211.c:20069) · [Driver
-  callback](/home/sasha/linux-cve/net/mac80211/cfg.c:3614) · [Permission
-  check](/home/sasha/linux-cve/net/netlink/genetlink.c:1186)
-- **5.5 Record:** The unrestricted element parser already uses
-  `IEEE80211_CONN_MODE_HIGHEST`. The HE/EHT writers use the default for
-  bandwidth adjustment, and the mesh channel-switch parser’s mode
-  thresholds top out at EHT. Multi-link reconfiguration recalculates its
-  station mode directly. [Parser default](/home/sasha/linux-
-  cve/net/mac80211/ieee80211_i.h:2542) · [Bandwidth
-  adjustment](/home/sasha/linux-cve/net/mac80211/util.c:2601) · [Mesh
-  channel validation](/home/sasha/linux-
-  cve/net/mac80211/spectmgmt.c:206)
+- **5.1 Record:** `_update_bt_report()` is the only modified function.
+- **5.2 Record:** Its sole direct caller is `_chk_btc_report()`. After
+  checking the expected payload length and copying the payload, it
+  dispatches the Bluetooth report types to this handler. [Dispatch
+  site](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:2643)
+- **5.3 Record:** The affected branches copy scan entries, test their
+  window and interval, or convert the three little-endian A2DP fields to
+  CPU order. The fix adds only controller and descriptor selection. It
+  introduces no allocation, lock, or hardware I/O.
+- **5.4 Record:** The receive path is firmware C2H receive →
+  `rtw89_fw_c2h_irqsafe()` → wiphy work → `rtw89_fw_c2h_cmd_handle()` →
+  `rtw89_btc_c2h_handle()` → `btc_fw_event()` → `_parse_btc_report()` →
+  `_chk_btc_report()` → `_update_bt_report()`. This is a normal device
+  event. I found no direct unprivileged userspace entry point for
+  submitting this report. [Firmware dispatch](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/fw.c:9119) · [Coexistence event
+  handler](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:9798)
+- **5.5 Record:** The local v8 version and adaptive-frequency-hopping
+  handlers already select BT0 or BT1 from `bt_id`. I found no reader of
+  `scan_info_update` in rtw89. The A2DP vendor ID has a functional
+  consumer, however. `_update_bt_link_cnt()` adds 10 to the link weight
+  for vendor `0x4c` in its A2DP branch. The bound link weight is an
+  input to Bluetooth slot requests. The per-controller diagnostic output
+  also displays the affected A2DP fields. [Weight
+  calculation](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:7946) · [Slot
+  request](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:6505) · [Diagnostic
+  output](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:10053)
 
-### Phase 6 — Local applicability
+## Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile confirms 7.3.6. Both the stale EHT
-  initializer and the UHR-capable association path exist in this
-  checkout. [Makefile](/home/sasha/linux-cve/Makefile:2) ·
-  [Initializer](/home/sasha/linux-cve/net/mac80211/util.c:49)
-- **6.2 Record:** The exact upstream diff passed `git apply --check
-  --index`. Kbuild compiled a patched copy of local `util.c` against the
-  checkout’s configured headers. No backport adjustment was required.
-- **6.3 Record:** The local file history and current source show no
-  equivalent correction. The EHT ceiling remains effective at `HEAD`.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. Both erroneous assignments are present. The RTL8922D
+  firmware profiles starting at `0.35.94.0` and `0.35.111.0` select v8
+  for both report types. The driver also explicitly requests scan and
+  A2DP device reports based on the state of either controller. [Firmware
+  profiles](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:134) · [Report
+  enablement](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.c:6619)
+- **6.2 Record:** `git apply --check --verbose` succeeded on both hunks
+  with a seven-line offset. I applied the exact diff to a temporary copy
+  of the local file and built the full patched `coex.o` against this
+  checkout. No backport edits were necessary.
+- **6.3 Record:** Path-limited history found the original v8 support.
+  Direct inspection and the two failing pre-patch cases confirm there is
+  no equivalent correction in the local handler.
 
-### Phase 7 — Subsystem context
+## Phase 7 — Subsystem
 
-- **7.1 Record:** **IMPORTANT.** mac80211 is the shared, hardware-
-  independent wireless stack. This defect affects its managed-station
-  association path on UHR-capable links. [Kconfig](/home/sasha/linux-
-  cve/net/mac80211/Kconfig:2)
-- **7.2 Record:** The last 20 local mac80211 commits show active
-  maintenance, including multi-link addressing, beacon handling, and
-  transmit fixes.
+- **7.1 Record:** **PERIPHERAL** by scope. The change is confined to the
+  Realtek rtw89 Wi-Fi/Bluetooth coexistence driver. The tree exposes
+  RTL8922DE support through `CONFIG_RTW89_8922DE`. [Driver
+  configuration](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/Kconfig:175)
+- **7.2 Record:** The last 20 path-limited rtw89 commits show active
+  work on RTL8922DE enablement, coexistence policy, firmware parsing,
+  and driver fixes. The relevant hardware enablement commit,
+  `86c3125c75d79`, is an ancestor of `HEAD`.
 
-### Phase 8 — Impact and risk
+## Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is stations using mac80211
-  with UHR-capable hardware and a compatible AP. The checkout contains
-  UHR capability support in both iwlwifi and mac80211_hwsim.
-  [iwlwifi](/home/sasha/linux-
-  cve/drivers/net/wireless/intel/iwlwifi/iwl-nvm-parse.c:709) ·
-  [mac80211_hwsim](/home/sasha/linux-
-  cve/drivers/net/wireless/virtual/mac80211_hwsim_main.c:4631)
-- **8.2 Record:** The trigger is an otherwise UHR-capable association
-  link initialized from the shared default, as occurs for secondary
-  links. The clamp is deterministic. Field frequency is unverified.
-- **8.3 Record:** **MEDIUM.** The secondary link loses a supported
-  operating mode and its UHR capability advertisement. The evidence
-  establishes a protocol functionality loss. It does not establish a
-  crash, data loss, or failure of the entire association.
-- **8.4 Record:** The benefit is restoring UHR negotiation for every
-  affected secondary link. Risk is low given the one-line change,
-  retained capability checks, clean build, and focused mode test. The
-  benefit outweighs the risk for v7.3.6.
+- **8.1 Record:** The affected population is users of supported dual-
+  Bluetooth hardware running rtw89 with v8 reports. RTL8922D is the
+  verified target. Its local chip definition enables `BTC_FEAT_DUAL_BT`.
+  [RTL8922D capabilities](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/rtw8922d.c:3775) · [Feature
+  definition](/home/sasha/linux-
+  cve/drivers/net/wireless/realtek/rtw89/coex.h:269)
+- **8.2 Record:** A valid BT1 scan report exposes the misplaced flag. A
+  BT1 device-info report exposes the A2DP overwrite. The result follows
+  deterministically from the report ID. Hardware report frequency and
+  the number of users encountering it are unverified.
+- **8.3 Record:** **MEDIUM** severity. In a two-controller A2DP test, a
+  BT1 report carrying vendor `0x4c` produced weights **BT0 50, BT1 40**
+  before the patch and **BT0 40, BT1 50** afterward. This demonstrates
+  incorrect coexistence policy input as well as incorrect device
+  attribution. Audio degradation or a throughput change on hardware was
+  not verified.
+- **8.4 Record:** The benefit is concrete for affected devices, and
+  regression risk is low. Tests covered both v8 controller IDs, a scan
+  that should leave the update flag clear, and legacy scan and device
+  reports. The remaining uncertainty is hardware behavior under radio
+  traffic.
 
-### Phase 9 — Synthesis
+## Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting includes a deterministic
-  user-visible defect, both prerequisites in local history, a
-  maintainer-authored standalone correction, passing CI, and a clean
-  local build. The limits are the narrow affected population and lack of
-  a verified over-the-air result or field report.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting is the locally enabled
+  hardware support, two reproduced routing failures, a demonstrated
+  link-weight consequence, a clean apply, and a successful build. The
+  limitations are the narrow hardware population, lack of a demonstrated
+  consumer for the scan flag, and lack of an on-device test. The A2DP
+  result independently establishes functional impact.
+- **9.2 Record:** Applying the requested checklist and the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) gives the following results.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | The initializer now matches
-  the local maximum. A focused test covered all 35 mode/bandwidth
-  combinations. Patched build, boot, and fuzz CI passed. |
-  | Fixes a real user-affecting bug | PASS | The old clamp suppresses
-  UHR in secondary-link association profiles. |
-  | Fixes an important issue | PASS | Deterministic loss of a supported
-  wireless operating mode, with medium severity. |
-  | Small and contained | PASS | One initializer line in one file. |
-  | No new feature or API | PASS | UHR negotiation and its capability
-  checks already exist in this checkout. |
-  | Applies to the local tree | PASS | Exact diff passed the apply check
-  and the patched translation unit compiled. |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The selected controller owns
+both writes. All seven focused cases passed after the fix. |
+| Fixes a real bug affecting users | PASS | A BT1 device report
+overwrites BT0 metadata used by driver policy and diagnostics. |
+| Important issue | PASS | Medium-severity hardware correctness defect
+with a demonstrated wrong-controller link weight. |
+| Small and contained | PASS | Six additions and three deletions in one
+function. |
+| No new feature or API | PASS | Corrects the destination for existing
+reports on supported hardware. |
+| Applies to the local tree | PASS | Both hunks applied without edits
+and the patched driver object compiled. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  functional bug fix.
-- **9.4 Record:** The evidence supports backporting the upstream change
-  as written to v7.3.6.
+- **9.3 Record:** No exception category is needed. This is an ordinary
+  correctness fix in an existing driver.
+- **9.4 Record:** Backport the candidate on its own to this checkout.
+  The local A2DP behavior justifies the change independently of any
+  assumed effect on audio quality.
 
-### Verification
+## Verification
 
-| Phase | Actions and results |
+| Phase | Verification performed and result |
 |---|---|
-| 1 | Located the exact subject in path-limited `origin/master` history.
-Compared the commit message and trailers with the submission. |
-| 2 | `git show --numstat` and the full hunk confirmed `+1/−1`. Read the
-local enum, initializer, station/AP/regulatory checks, and per-link
-frame-size calculation. |
-| 3 | Blamed the initializer, mode definition, and secondary-link
-assignment. Read `310c8387c638` and `a1085114715e`. Release-tag ancestry
-checks placed the initializer in v6.9 and the UHR mismatch in v7.0. Both
-introducing commits passed `git merge-base --is-ancestor` against
-`HEAD`. Inspected path-limited file and author histories and
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read the retrieved thread
-and CI results. Direct lore web requests returned HTTP 403, and a broad
-author/date query timed out. The archive mirror and narrower subject,
-author, and symptom queries supplied the results reported above. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and direct source reads
-identified the constant’s consumers, traced the netlink callback and
-permission check, and verified the per-link UHR emission condition. |
-| 6 | Checked `HEAD`, the Makefile, recent file history, and the exact
-diff against the index. Built the patched `util.o` in a temporary
-directory. The reviewed source files matched `HEAD` afterward. |
-| 7 | Read mac80211 Kconfig and the last 20 local subsystem commits. |
-| 8 | Read the iwlwifi and hwsim UHR capability tables. Compiled and ran
-an isolated check using the local enums, both initializers, and the
-actual two `min_t` expressions. All seven station modes × five bandwidth
-limits passed. Only a calculated UHR mode changed result, from EHT to
-UHR. The initial harness compile used the host’s default C dialect;
-rerunning with the kernel’s GNU11 dialect passed. |
-| 9 | Compared the verified defect, scope, tests, and apply result
-against the checkout’s stable rules. Over-the-air behavior, deployment
-frequency, and affected-user count remain unverified. |
+| 1 | Checked the Makefile, `git describe HEAD`, and `git rev-parse
+HEAD`. Located the candidate by path-limited subject search on
+`origin/master` and read its full message and trailers with Git. |
+| 2 | Used `git show --numstat --patch` and read the complete parent
+function. Verified the two hunks, exact line count, initial BT0 pointer,
+scan validity guard, and device-field conversions. |
+| 3 | Blamed both changed regions at local `HEAD` and the candidate
+parent. Inspected the introducing commits, file history, author history,
+maintainer entry, and six preceding series diffs. `git merge-base --is-
+ancestor` placed the v8 prerequisites after v7.2 and in v7.3-rc1, v7.3,
+and local `HEAD`. |
+| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately after the
+installed b4 rejected combining those modes. Read the 17-message mbox,
+including the cover letter and maintainer reply. Direct lore HTTP access
+and some search interfaces failed. The retrieved mbox and working
+archive-mirror searches supplied the thread and search results reported
+above. |
+| 5 | Semcode was unavailable. Searched local driver sources for
+callers, C2H dispatch, atomic versus deferred handling, report
+validation, sibling handlers, and every use of the affected fields.
+Traced vendor ID through link weighting and bound weight into slot-
+request calculation. |
+| 6 | Compared the working driver source to `HEAD`, checked both
+firmware profiles and report layouts, searched local history for
+alternate fixes, and ran `git apply --check --verbose`. Built the
+patched `coex.o` in a temporary directory. The working driver source was
+not modified. |
+| 7 | Read `MAINTAINERS`, Kconfig, the driver Makefile, chip
+capabilities, and the last 20 rtw89 commits. Confirmed the RTL8922DE
+enablement commit is local. |
+| 8 | Compiled the actual local `_update_bt_report()` and
+`_update_bt_link_cnt()` functions with the local driver headers before
+and after applying the patch. Of seven synthetic-report cases, only
+valid v8 BT1 scan and v8 BT1 device-info failed before patching. All
+seven passed afterward, including v8 BT0 and v7 controls. |
+| 9 | Read `Documentation/process/stable-kernel-rules.rst` and checked
+the six criteria against the diff, history, build, and behavioral
+results. **Unverified:** on-device firmware behavior, audible symptoms,
+throughput impact, and field incidence. The host had no matching
+RTL8922DE PCI device. |
 
 **YES**
 
- net/mac80211/util.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/realtek/rtw89/coex.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/net/mac80211/util.c b/net/mac80211/util.c
-index 671e2715f710b..6b9349a4ec6d6 100644
---- a/net/mac80211/util.c
-+++ b/net/mac80211/util.c
-@@ -47,7 +47,7 @@ struct ieee80211_hw *wiphy_to_ieee80211_hw(struct wiphy *wiphy)
- EXPORT_SYMBOL(wiphy_to_ieee80211_hw);
+diff --git a/drivers/net/wireless/realtek/rtw89/coex.c b/drivers/net/wireless/realtek/rtw89/coex.c
+index d17c10d759ec5..b1834e7109e8b 100644
+--- a/drivers/net/wireless/realtek/rtw89/coex.c
++++ b/drivers/net/wireless/realtek/rtw89/coex.c
+@@ -1591,11 +1591,10 @@ static void _update_bt_report(struct rtw89_dev *rtwdev, u8 rpt_type, u8 *pfinfo)
+ 		} else if (ver->fcxbtscan == 8) {
+ 			struct rtw89_btc_fbtc_btscan_v8 *pscan_v8 =
+ 				(struct rtw89_btc_fbtc_btscan_v8 *)pfinfo;
+-			struct rtw89_btc_bt_info *tbt =
+-				pscan_v8->bt_id ? &btc->cx.bt1 : &btc->cx.bt0;
  
- const struct ieee80211_conn_settings ieee80211_conn_settings_unlimited = {
--	.mode = IEEE80211_CONN_MODE_EHT,
-+	.mode = IEEE80211_CONN_MODE_HIGHEST,
- 	.bw_limit = IEEE80211_CONN_BW_LIMIT_320,
- };
- 
++			bt = pscan_v8->bt_id ? &btc->cx.bt1 : &btc->cx.bt0;
+ 			for (i = 0; i < CXSCAN_MAX; i++) {
+-				tbt->scan_info_v2[i] = pscan_v8->para[i];
++				bt->scan_info_v2[i] = pscan_v8->para[i];
+ 				if ((pscan_v8->type & BIT(i)) &&
+ 				    pscan_v8->para[i].win == 0 &&
+ 				    pscan_v8->para[i].intvl == 0)
+@@ -1653,6 +1652,10 @@ static void _update_bt_report(struct rtw89_dev *rtwdev, u8 rpt_type, u8 *pfinfo)
+ 		break;
+ 	case BTC_RPT_TYPE_BT_DEVICE:
+ 		pdev = (struct rtw89_btc_fbtc_btdevinfo *)pfinfo;
++		if (ver->fcxbtdevinfo == 8) {
++			bt = pdev->rsvd ? &btc->cx.bt1 : &btc->cx.bt0;
++			a2dp = &bt->link_info.a2dp_desc;
++		}
+ 		a2dp->device_name = le32_to_cpu(pdev->dev_name);
+ 		a2dp->vendor_id = le16_to_cpu(pdev->vendor_id);
+ 		a2dp->flush_time = le32_to_cpu(pdev->flush_time);
 -- 
 2.53.0
 
