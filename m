@@ -1,104 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797975003;
-	b=JQhErTIqsRS1KrJ0sv4rKPi+6oUz1jNaew5BGWEFM9AYoNO5hMEKaeCECm2YklHNshqn
-	 ZunugO627xzKujKM/05ZS2GWBBDcCk5mjDa4SnqhEFyRRyPbVzgE5x6FSPckdflnlq09u
-	 bBWby/Ep3M1dU03FqtzDX5Vf/eD5f9g0zcvx1R3NZU+XsGZlBbMRVYTKPTa+WYyUSv1ig
-	 wk6UMI7bg4mRPGag9+SLgYrP2r7iIeEFcDxdTsKEA/IVdS/v7cev3RGzgi2HP36nxXd3q
-	 RS/VJqG99c0fXunzasaweyvZx4Gz53fv/37F6ee47J27eINUYJMlg7NLsMRf0Q8Jhyw==
+	t=1797975260;
+	b=Y4zvynf6x7YUf6Y3z5mLXkZX2dB1w6lEQt5+A0Eb2WM0VbGzU24WSj47Pj13zN5zTyIi
+	 LqmbWtt97AMUuofvVO/1cToY/yTmhKAuXmkJ6BL2UNRShZflcp6yFZMVYh4y33RyjwGbm
+	 yi/E16PQik2miUJ5MI0DXF7jXavwD+Y41tLudMr/uyNxTcSao9lgoUEL88rAkpdUTCrlA
+	 uoFmMsRj6EbYia4VgXZ3CExiPvMVh8YnOqP+4zaUMK31IQOTU064cRdVROnIz81uzXWCc
+	 t3SCixfBWVlf81GSKGFnt48QqMTg+tyzQeYPkDBLLXTg3PZ7RHiDzAfURNCZgP7olVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797975003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797975260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/dXNOhGvFj0efGVedrBgHf2zW36lgDydPSXLuWY6UTc=;
-	b=f3xvgWvfjXbCZ2ndvO4OLcqXTdF/YJ2+BVkh4V7/M4kuYNZL79CxaLjYA3XQ5QPC8UDz
-	 SYpQfwdMTVmZJbFfkTR3/jEesAxL2HOqCyq6bXi59oP3D/0H1ctgqvqChpVkDkqNzJkmL
-	 uYpZ9L0rpn4R/sMDhdh+3bkirj+b0KL668AsB9F9DdzMZDVX5y8g0Ez8hnD3F7d+QTrRn
-	 UVIs6BEzkERxyYNJzZEO2wjmK0gEYiSiS8ZoVejX0F+ucXZYvtd6GDJtGSt8YLjL5bGEp
-	 o0UY1wg/quE79Oq/ndqlpK55oTYfbsc3eCDrk3Bpz0MAh2fJgZi5tbKIm6d7YG7rdmQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=e4soHaPK0OeKXSjPmjvVQaxsXbBizfLfOC89ejHj9Y8=;
+	b=o5QSbUMjZSm31xAE9yoAgtzakaA0i6AOxiRoXxqfOJYnHhaIGcDTksgXIln+p2qz+3g8
+	 jQGTJKx18XjstS2e0PClo4OqzJ1+sZBiQRKUwQj/kB2Tbq9BhGZ6petyDKxCuP3OH/IM9
+	 yxlCni8IIcgLyveayVz2G76lTrezCByz2MbKyw3TrdSmh+/lGrw+2NzwWxzX7fKsU8Ye1
+	 ekY6SWuvSZXS7FWFouKUybXhaMXIl481PxCYYJM2E+3/43+XLRAGzEauuLR0xnTtbL90R
+	 iKN9NwDlHiJVVxzRGiHQvkpMUHMCkVhE1kTcTV59piXUYczoJiuKBYuRHPq1voQaJGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=C26y85MK;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1Zlr20R;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C641606A68A
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 21:30:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C641606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 390F9606A31A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 21:34:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 390F9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=C26y85MK
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so1591294a12.0
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 13:30:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1Zlr20R
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bbd771b6edso229224a91.3
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 13:34:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797975002; x=1798579802; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/dXNOhGvFj0efGVedrBgHf2zW36lgDydPSXLuWY6UTc=;
-        b=C26y85MKoakGYf1H8NU32fGvlX57bzOPfiRJ+mHv8oX6gRQ4y7RGodzKlM9YSB4VKl
-         Mb9+oWF0RoC1pYaZeQQi9bTXvyBXdhT1Ljl4rHuGWG/I8YYIkHsyA7oT2pn40/0yzUDb
-         UoiGMtpvPrf+wlYbGkwZRy90NjvhhMTSpjerRyYmr65+CswRqDc+OQDMMcKxC3EYiNpk
-         7lW+XXK8fcLTVk9Fux7lNc5HphzQVPbTTaKxliYSY1xMd92eszFNsI/Q1dbqFNsn1fHg
-         RcZmK9q5/x2/86doSH8vwgjm7dXjG6rMzPGJT6XIKsa6Wac3azxNJqc8HdDgrz2A2Tud
-         wSGA==
+        d=gmail.com; s=20260707; t=1797975259; x=1798580059; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e4soHaPK0OeKXSjPmjvVQaxsXbBizfLfOC89ejHj9Y8=;
+        b=C1Zlr20RWM/d0li5M8Bp3pw1nMaGtkckVuQpDo6GvTKuxoMBbe++U9pyH6RiB9aIM8
+         kb2WXRSIDTyngpXSlQLG0o4ILY1RHcB5CM++X8701JX0g8Yrqa9uJx3aeuKVPc1FIb2r
+         jbkQbg1NO04y2l3NKRce/eit/CB0lRHcZ7D1kWFP7Iwu/szezn7CGa5CIyMri3etFS9g
+         u8kD3NmNqXx+y0V+ll8//oUFtbx/o65Fb7O9c33+yUb3ZQcZbB5ejVBcfSnZwM5eh6fY
+         k08f0Ix8j66xMfnn4JLXnafgGqnBQJPYZlGf4RXwo3yETSILH6Mu6vYfluOdrE0P3iob
+         pvAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797975002; x=1798579802;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/dXNOhGvFj0efGVedrBgHf2zW36lgDydPSXLuWY6UTc=;
-        b=Df/aAdBg+K3l+IxhrQgxK2QL+BtgeUWWjTfYfkXfMn5k3y4GB3072vE7VR5QHhfzqa
-         PYKlHGitw9DllKTyRoS441qXEWZaUfX66nGacvFQPVb/0vkJF3h6Fs+ZtzIge5UJ+19v
-         W1O3f2jjX3qACZeLTlQAEipUTgZF/AOz/fda24hL6F96rSEyF2E0hkjAEsXbNXKonWk/
-         3NflTNkOAjgvuAteqZKta/D++ivQExKmVQWJCcV7QkvqdU37IUGsJEb2KeMNhG+2/fMy
-         e1R32uIGGD9HxhK3Q4V7S8mCLNjVPU6MiF1NLanuCblbswGBZGH8UrEgDm3gJY+uxJc1
-         Pz5Q==
-X-Forwarded-Encrypted: i=1; AL+hErFexj6Cuhm2cB02NYfGZb7SRY10DIjrWw/p2KVANjY2PmNI+WhSjijnTdaPbf3RTpL0aCO60FDyhnS5Kd0i4Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAIguXRyuOkBVWBq4DzmHT1ky1gK4j33v6ASQi4S64djAMYC7r
-	IZVa5SQbjlUOEipa/HKXzGxhhesf5N9f65MhiBet/xrHCbiZoww8qzfmbrcza1ck4w==
-X-Gm-Gg: AZFdTZdGOuGHcDd9rQfpkezDwGnIOevZDIPn9u7CcUuqHICsNKgneC2KRnXe0oOeOof
-	BtfdI6BdCRYPJp6fyH6j5Oq5V5xLYI1mrpGW0OIJ5Kr3tEXpPCYpy7UI3VX/BlDWEgPlhcv+dEI
-	6eGtPnGYipYaxECT8T3Y+uRsbIJ0bz8roH94sTFzaEdxm//dajrSjctnqcE20jlQSzCUB9xIt5S
-	isBm9Cuf/P2t6quAIgtLT8q47u0RynqA0K7Te0zBVasqWsLCTfb0drRYneggJYN0NcOsrlOjm/Y
-	N9M6ixnUZsnp2ey53EI36x4Cu2EhCtCMzhr8cyo8PeWa48BIe+6ctFrDLTFJ1VPxutwcrNFHB8R
-	mERTtBRMX637xJ3VnL6BHu068VnFBHcNEUxub1hyN9RjAJ5E8zNDZfsmjYzIeYUHXQZShWgS748
-	gBKGAbl3Kq776WeeJiCk0XfD+oTn8HSoUrzX4cpzbjS85pDNNARtJA1Lws9ifRJ9Dye35+SkYN8
-	AS8jIMSXj2nDdDE3kddSQH6hh+jzQ931TqwSnr2xDQa4rFwQZ52Ksts7n/sA94osYZYyVMwQOYu
-	SBoA/9tuSXCkjf7ojPvP4UjfOLj2mpO/McptoijUJshFOFWjFIh3P5dmgGpkmleyj/Qlr6gZ2kL
-	e8RHKWs4XJpyelWpbrr/CmTGHdZZ5OTg9R1TA/llc31By0z3LzAYIoyyWznLdGJeghoIaNmFOuO
-	fJtiilGhXtrSeotmaavCXcydGfudbRVDSUm38nphX+mmm9+B9g9nLseMzh5mLPQki7TNly9gqNY
-	CpQ+YJ1LBZ0vISXHI3CkFddJcIJLeylitXnO+ZSdSJON4Wi8KCL0E766TTxxNOq+JWwXan13xU1
-	t5/Lr99yH68dcz7HqG5hK/LWtBWEJD8=
-X-Received: by 2002:a05:6402:2489:b0:6d2:99f8:9884 with SMTP id 4fb4d7f45d1cf-6d2ffda175fmr2107673a12.27.1797975001755;
-        Tue, 22 Dec 2026 13:30:01 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3f3ae0924sm388995a12.8.2026.12.22.13.29.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:30:00 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robert Marko <robimarko@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH ath-next 2/2] wifi: ath11k: support calibration data from NVMEM
-Date: Tue, 22 Dec 2026 22:29:54 +0100
-Message-ID: <20261222212954.1594349-3-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222212954.1594349-1-julius@bairaktaris.de>
-References: <20261222212954.1594349-1-julius@bairaktaris.de>
+        d=1e100.net; s=20260707; t=1797975259; x=1798580059;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e4soHaPK0OeKXSjPmjvVQaxsXbBizfLfOC89ejHj9Y8=;
+        b=wzOqW95BSr4F7/O0RYbyCMJLhEZ9LyBsNGGrD6iX7brYRXcYyGrSh6LKQnmjTnNbPk
+         PMNnlgiy8EYoldf9Fijsq75S9XhhMFcMAk/t/pYUyCHLucH7WUuDBfrHPQD0zWPTA6w/
+         27CfnGm8KAWbNsSkZkz4raiElagvuiv8XYSlGXMnHoQ8eveU5uYJ5MbZ2DtjKNCuKOnD
+         cfIwXVhGWGcdOpkFBY/LBwMAmtE57URaz8ESuze/aX3LtbSYuDbu4tvNq5ScxOy3YFSU
+         bJKdOuNwgD0MKheFvuFbb/nqXLtR5rGY6k5y0yi15p3AdaCp546pJajdzoQ7kQI+jJIa
+         ikUA==
+X-Forwarded-Encrypted: i=1; AL+hErGN/dZippstY9L1uX7LSzuoTf3M/E48YVO4ztvYu1Kl/NjShr570ZAA8/2A+NBdFaJ9Zl38n3MHj7YUqTkTcQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzW1nINCeh3tZSwqWkMT2fJW7xLXqPO8DG2YU4SSKl1BJ9xIZl
+	PiIUQFx+nF+X5+EsDHm0elvxQoQ1s0NfFVdyYXKPP3Isv3ZYz2SBXbMC
+X-Gm-Gg: AZFdTZdjQ1FbZVb5BYGM509tCDgKAYF1/tcg+48jZJNj0uyPTGLX5X6qITbm1bPpCk+
+	W78xLAclY+bFe4l7yHsN2Ue1rbH0KhZFGQxBAdeebyRsngmOefZQqxpjIPuxwwBTPyoQaIywos5
+	5QIDO+ypkj1cRixxiqy8A1MAjhllwv6xsk3j3+Yb+Gr6F4yM3MgATT8WVgqs/ELK2Xkg4wwmDbx
+	s9zzUbiNiKsdjwH9SDFIFR9fxeuiXBbVpHjca5njc62qSkRwiNWkE5ApySF7FgjQ8qzl0FcCHJl
+	34sdxj8D0C/ZTd34POvVTYsp52pfLz/0qSGcUYlbjHAQYzDVnd+mNt1ikJ6eiie+rqzyrSblTJy
+	2d96s5qdMsc9HlJmUTekYuEuPABdp+vORVENOU4Ic15V9qQgs2Q23DZLJJoQY85mgmGUPOHrVn9
+	7I7rYW7wnn7Ddasy4qpS5IW0hsoUFNMi85+n8OKCpCOSWKk5KqUt14tFJl6/ec2nKeeYONla5hh
+	Ao46NHTLuM2SWKBYqtrPdJN+2ql/+n0ff6cEh03SyMctk2UtVLBMZ+nt7cmAXzwWifkVgk6I1X0
+	3bkgrZFXJFvvqswq7nBo4eknYDq0+Ref8C/zhcfsChTW2TKXQp/mzcuuxjJdzg1HOf8FcjtJRyq
+	uKq2zh8KzuhUbmKTEusWmTdYMJCusNXU=
+X-Received: by 2002:a17:90b:4b85:b0:3b9:740e:bef5 with SMTP id 98e67ed59e1d1-3bbbb4a1e31mr3393294a91.49.1797975259030;
+        Tue, 22 Dec 2026 13:34:19 -0800 (PST)
+Received: from localhost.localdomain ([211.248.184.86])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b2d0sm8715452b3a.15.2026.12.22.13.34.17
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 22 Dec 2026 13:34:18 -0800 (PST)
+From: Gwanyoung An <agy0304@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	linux-wireless@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtw88: usb: fix VO/VI TX failures on RTL8822BU in USB 3 mode
+Date: Wed, 23 Dec 2026 06:33:45 +0900
+Message-ID: <20261222213345.49155-1-agy0304@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -110,121 +97,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Robert Marko <robimarko@gmail.com>
+In USB 3 mode, best-effort traffic close to link capacity makes transfers
+on the VO/VI bulk OUT endpoint of RTL8822BU fail with -EPROTO. The
+endpoint then stays halted, so EF traffic and EAPOL frames are lost until
+the driver is reloaded, while best-effort traffic keeps working.
 
-Allow ath11k devices to supply calibration data through a Device Tree
-NVMEM cell named "calibration". This mirrors ath10k's calibration cell
-support and lets boards use the in-flash calibration data directly,
-without creating a firmware file in userspace.
+When one endpoint has filled the shared TX pages of the chip and its next
+transfer is held back, transfers on another endpoint have to wait too. By
+default this does not work in USB 3 mode: the xHCI trace shows up to five
+USB Transaction Errors in a row, and the transfer fails after about
+0.45 ms. In USB 2 mode such transfers do not fail.
 
-The NVMEM cell is preferred to the existing per-device and generic
-calibration files. If it is absent (or cannot be read), retain the
-existing fallback behaviour.
+Realtek's driver sets bit 4 of register 0xFE5B before it powers on the
+MAC, if the chip is in USB 3 mode. With the bit set, these transfers wait
+and complete at the first attempt, without a transaction error. rtw88 does
+not set it, and the register reads 0x00. Set the bit in rtw_usb_setup(),
+which runs right before rtw_mac_power_on().
 
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
+I found no description of the bit. Realtek's header calls the register
+REG_USB_DMA_AGG_TO, a name that older chips use for an RX aggregation
+timeout, so RX was measured as well. The bit was switched on and off
+between runs of 4 seconds, at SuperSpeed in station mode on 5 GHz:
 
-Signed-off-by: Robert Marko <robimarko@gmail.com>
-[julius: put the cell after each read, a firmware restart reads it again]
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+                                    bit 4 off     bit 4 on
+  BE load, failed VO/VI transfers   79 / 320      0 / 320
+  EF load, failed BE transfers      125 / 1345    0 / 1366
+  slowest VO/VI transfer (BE load)  0.8 ms        25.5 ms
+  TX throughput                     17.4 MB/s     17.3 MB/s
+  RX throughput                     26.9 MB/s     27.3 MB/s
+  bytes per RX URB                  20439         20471
+
+Only RTL8822B is changed, because it is the only chip this was tested on.
+
+Claude Code (Claude Opus 5.6) was used to find the cause, to write this
+patch and its changelog, and to run the tests.
+
+Fixes: 315c23a64e99 ("wifi: rtw88: usb: Support USB 3 with RTL8822CU/RTL8822BU")
+Link: https://github.com/lwfinger/rtw88/issues/473
+Signed-off-by: Gwanyoung An <agy0304@gmail.com>
 ---
- drivers/net/wireless/ath/ath11k/qmi.c | 48 +++++++++++++++++++++++++--
- 1 file changed, 45 insertions(+), 3 deletions(-)
+The numbers above are from the in-tree driver of Ubuntu kernel 7.0.0-48,
+with test code to switch the bit and to recover a halted endpoint.
 
-diff --git a/drivers/net/wireless/ath/ath11k/qmi.c b/drivers/net/wireless/ath/ath11k/qmi.c
-index 7dc07339b9579..a7325fc6782c0 100644
---- a/drivers/net/wireless/ath/ath11k/qmi.c
-+++ b/drivers/net/wireless/ath/ath11k/qmi.c
-@@ -15,6 +15,7 @@
- #include <linux/of_reserved_mem.h>
- #include <linux/ioport.h>
- #include <linux/firmware.h>
-+#include <linux/nvmem-consumer.h>
- #include <linux/of_irq.h>
+I also ran rtw-next at f5a117028015, built for that kernel, without and
+with exactly this patch. Adapter: ipTIME A3000UA (0bda:b812, firmware
+30.20.0) in USB 3 mode, 5 GHz, 60 seconds of TCP upload at about 16 MB/s:
+
+                                    without       with this patch
+  EF ping replies during upload     3 / 40        39 / 40
+  EF ping replies after upload      0 / 40        40 / 40
+  failed VO/VI transfers            81            0
+
+Bitterblue reported a USB 3 problem of RTL8812BU in [1] that also happens
+with Realtek's driver. This looks like a different one: there,
+REG_TXDMA_STATUS became 5 and more public pages were free than exist. Here,
+REG_TXDMA_STATUS stayed 0 and the page count stayed in range, read twice
+per second during the failures. A 60 second download at about 20 MB/s
+worked with and without this patch. I have not seen [1] on this adapter,
+so I don't know if this patch changes anything there.
+
+Suspend has not been tested.
+
+Could Realtek confirm what the bit does, and whether RTL8821C and RTL8822C
+need it too? Realtek's drivers set it for them as well.
+
+[1] https://lore.kernel.org/linux-wireless/b69f6496-dc12-4662-84ac-aa62d0ceac3f@gmail.com/
+
+ drivers/net/wireless/realtek/rtw88/reg.h | 1 +
+ drivers/net/wireless/realtek/rtw88/usb.c | 7 ++++++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/realtek/rtw88/reg.h b/drivers/net/wireless/realtek/rtw88/reg.h
+index fc717ff..636af1e 100644
+--- a/drivers/net/wireless/realtek/rtw88/reg.h
++++ b/drivers/net/wireless/realtek/rtw88/reg.h
+@@ -986,6 +986,7 @@
+ #define REG_USB2_PHY_CMD	0xfe42
+ #define BIT_USB2_PHY_CMD_TRG	0x81
+ #define REG_USB_HRPWM	0xfe58
++#define REG_USB_DMA_AGG_TO	0xfe5b
+ #define REG_USB3_PHY_ADR	0xff0c
+ #define REG_USB3_PHY_DAT_L	0xff0d
+ #define REG_USB3_PHY_DAT_H	0xff0e
+diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
+index caf0a30..bae7eec 100644
+--- a/drivers/net/wireless/realtek/rtw88/usb.c
++++ b/drivers/net/wireless/realtek/rtw88/usb.c
+@@ -910,7 +910,12 @@ static int rtw_usb_alloc_rx_bufs(struct rtw_usb *rtwusb)
  
- #define SLEEP_CLOCK_SELECT_INTERNAL_BIT	0x02
-@@ -2410,14 +2411,45 @@ static int ath11k_qmi_load_file_target_mem(struct ath11k_base *ab,
- 	return ret;
+ static int rtw_usb_setup(struct rtw_dev *rtwdev)
+ {
+-	/* empty function for rtw_hci_ops */
++	struct rtw_usb *rtwusb = rtw_get_usb_priv(rtwdev);
++
++	if (rtwdev->chip->id == RTW_CHIP_TYPE_8822B &&
++	    rtwusb->udev->speed == USB_SPEED_SUPER)
++		rtw_write8_set(rtwdev, REG_USB_DMA_AGG_TO, BIT(4));
++
+ 	return 0;
  }
  
-+static int ath11k_qmi_get_caldata_nvmem(struct ath11k_base *ab,
-+					void **data, u32 *len)
-+{
-+	struct nvmem_cell *cell;
-+	size_t cell_len;
-+	void *buf;
-+
-+	cell = nvmem_cell_get(ab->dev, "calibration");
-+	if (IS_ERR(cell))
-+		return PTR_ERR(cell);
-+
-+	buf = nvmem_cell_read(cell, &cell_len);
-+	nvmem_cell_put(cell);
-+	if (IS_ERR(buf))
-+		return PTR_ERR(buf);
-+
-+	if (cell_len > ab->hw_params.fw.board_size) {
-+		ath11k_warn(ab,
-+			    "invalid calibration data length in nvmem-cell 'calibration': %zu > %zu\n",
-+			    cell_len, ab->hw_params.fw.board_size);
-+		kfree(buf);
-+		return -EMSGSIZE;
-+	}
-+
-+	*data = buf;
-+	*len = cell_len;
-+
-+	return 0;
-+}
-+
- static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
- 				   bool regdb)
- {
- 	struct device *dev = ab->dev;
- 	char filename[ATH11K_QMI_MAX_BDF_FILE_NAME_SIZE];
--	const struct firmware *fw_entry;
- 	struct ath11k_board_data bd;
- 	u32 fw_size, file_type;
-+	const struct firmware *fw_entry = NULL;
-+	void *caldata = NULL;
- 	int ret = 0, bdf_type;
- 	const u8 *tmp;
- 
-@@ -2461,6 +2493,15 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
- 		fw_size = ATH11K_QMI_MAX_BDF_FILE_NAME_SIZE;
- 	} else {
- 		file_type = ATH11K_QMI_FILE_TYPE_CALDATA;
-+		ret = ath11k_qmi_get_caldata_nvmem(ab, &caldata, &fw_size);
-+		if (!ret) {
-+			tmp = caldata;
-+			goto load_caldata;
-+		}
-+
-+		ath11k_dbg(ab, ATH11K_DBG_QMI,
-+			   "failed to load calibration data from nvmem-cell: %d, try file next\n",
-+			   ret);
- 
- 		/* cal-<bus>-<id>.bin */
- 		snprintf(filename, sizeof(filename), "cal-%s-%s.bin",
-@@ -2490,6 +2531,7 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
- 		tmp = fw_entry->data;
- 	}
- 
-+load_caldata:
- 	ret = ath11k_qmi_load_file_target_mem(ab, tmp, fw_size, file_type);
- 	if (ret < 0) {
- 		ath11k_warn(ab, "qmi failed to load caldata\n");
-@@ -2499,9 +2541,9 @@ static int ath11k_qmi_load_bdf_qmi(struct ath11k_base *ab,
- 	ath11k_dbg(ab, ATH11K_DBG_QMI, "caldata type: %u\n", file_type);
- 
- out_qmi_cal:
--	if (!ab->qmi.target.eeprom_caldata)
--		release_firmware(fw_entry);
-+	release_firmware(fw_entry);
- out:
-+	kfree(caldata);
- 	ath11k_core_free_bdf(ab, &bd);
- 	ath11k_dbg(ab, ATH11K_DBG_QMI, "BDF download sequence completed\n");
- 
--- 
-2.53.0
 
+base-commit: f5a117028015ec3f135673e3c2584df4a1c9a238
