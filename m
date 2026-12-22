@@ -1,94 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797953441;
-	b=crz0n0/5NsksHzVIXpq0tIONEqulSnkzOBqhi7qjHYrcK0NBC3zlbvXvV0GezACmW35B
-	 nzxaF/fxJB+rOXZLFdwHal1UFuDDU1ja1MsK95eA6W4QDDO7r6Gs06D5S/S99Ywah4WQB
-	 e2k8fArT6/8qkKoBK1jbnR+a9Z7Lk8ErilR2UqjpI9Y+ilVevydvFL4D0auAhQow4c+wP
-	 RSkExuZZgmf1b8NTo7/MEEvTcOl9xBQPtEDXzVcXHS72cgnUTcOleor0S9ylGfzbCjEDp
-	 xBD9QdEBLiRVP1pStds+5oyuaRAzYmjC7AJbXJSuOh+xhDPJgnd+9driVqTiXHzzQ0w==
+	t=1797954135;
+	b=RB83sFbmkioByRfdh8NOoj7gkIM7ZjhVKVKP+Xk25PPRSrGyLjcBf3FibOKzcwPCCEVw
+	 jkoyRU2/bSTGGljfB7MQ0kFXhQH3ASYFS68jGkmJtpnNgZb8Z0XdPqYu3HVnrTaXNWnbK
+	 fpgWTiCuOPXa93i+NgRKIWnSvYv4p+LtVtGiER/k35u8s0aaDGugtUV73ThtPwP5U0qO1
+	 0s3q7aUZ0JVSW1fUmTJ1e4A3ZjYaGCMDQdg/omGJi7yOWxOVKtls296Vop7e5XyxgQID0
+	 dB/m0Qqwcyo2zzciMtYMmblMyLoEaBfjGj8LFpoCqjzDevc4EtvfVUGemK8URXG8Eqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797953441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797954135;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9ZK8xY19C6dIFo50voEJ+Q7EYCSDlOer1x3fYYLwBHI=;
-	b=pzDAS4N2I1W9R7WnMoUl8iH/G6P3BaFFlWDpEAmwWGUxCTumshrekZlF4Soib8W8iEj7
-	 ChNzvUkwHlNtGsBJIxpfPGs40sk6fMXei72hzgYmalQJ7mKFXiHbMdACGCtCHhJ6Yt27J
-	 Eo36Xd+qRYIGEXYyGapQKrAncMnMUQAXm8MXXdkHoeg8N1Xz5v+gCjHF4FaA6Ip3nE62R
-	 zj/HQHFthvBmI3mQH5KiqfpP+xbx9DpVGQ0qP00pwUko7/mTkhSwojS532h406C1zrFiS
-	 TPYuRNmladbY1nherkEGHKTTIxHfoM7z2daSFZd2dknWVLZXycmvVivbrWbvehAPubw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=P3S6wv/PX5KBhJ7AnHVCHaJ+nbKLF9gmFl3kUT8P0Ok=;
+	b=hAmdb4viQB6VhW4QfEnlI0bPnV4wk7eV0zeek4/yV0wl0bCzJOo9yVOGL1yx90BkthLU
+	 EvK07xlRvXv6gyfaUkVoBE0NrqXhFxS8o2g75mDBAkzWlpJqeLhjoJ7PJ+K5BoXBHt8g0
+	 smL+U5silWZBvjRbpvPiRMNNN8g/oHOwXojE4weBI8dbqTMSdqnTNuku09fB2Sl0Pu54q
+	 aHTLdVhC2qgdrp5xgOUhU5ozFykh+cAPK8EZDbI4zyYDWN8jXWL4xcjkEo82UJjFlfP58
+	 6cxdW69pwRC2+ciSoR+vuMGjBBdNwbl5jM+l6iYVzxEO5tiyPAh9bnl3GMPwvssQAeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=remarkable.no;
 	spf=pass smtp.mailfrom=remarkable.no;
-	dkim=pass header.d=remarkable.no header.i=@remarkable.no header.a=rsa-sha256 header.s=google header.b=mqxQ3Vvf;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=remarkable.no header.i=@remarkable.no header.a=rsa-sha256 header.s=google header.b=TP5sceqS;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E13606A334
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 15:30:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4E13606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30146606A31A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 15:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30146606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=remarkable.no
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=remarkable.no
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=remarkable.no header.i=@remarkable.no header.a=rsa-sha256 header.s=google header.b=mqxQ3Vvf
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c598e30a5a8so140936166b.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 07:30:40 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=remarkable.no header.i=@remarkable.no header.a=rsa-sha256 header.s=google header.b=TP5sceqS
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c566cf8359cso157779766b.0
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 07:42:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=remarkable.no; s=google; t=1797953439; x=1798558239; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9ZK8xY19C6dIFo50voEJ+Q7EYCSDlOer1x3fYYLwBHI=;
-        b=mqxQ3VvfLXJLLEmHX0Oem0tLQSeSb95rxjP7FpON3UMTXYkuChd31quBvnSFuo2j48
-         2IBo7pZbvlCdApaZKIOxgWfaKH9V+8ICLQTFvEBlxOgHdy/Ih2rtqwjJa7/xj5Z8UoW7
-         TWbrVHK1tm3BqzAmibvmtCZG88U/Lst10YRkvMK2NflEzhzdlIdvZWqHSKf2gloVtd8S
-         u9POi7k5dkQtnRLxP8MvAzlstpuVpShdTJIh84/HHSYuF4Vf81gR8SgSunZAXHwd3N9W
-         bpCYbi8G6SkZxg9J3sXhwhz9tMlxmmQg2r0MH5UI95G/Gia9zhMoWIFDd4v8V4ur7bym
-         UgCQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953439; x=1798558239;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=remarkable.no; s=google; t=1797954133; x=1798558933; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9ZK8xY19C6dIFo50voEJ+Q7EYCSDlOer1x3fYYLwBHI=;
-        b=aix2duq8NW+b/A+zBD6NTfkdtvGP643wyPAK0UZITpRSB6tfpih0hWkcThRnPywWC6
-         okwC9eqZSUJwv8LJn9i+zPFMMe9Tsi9zvn3BgpfIIerVCS7NgohO2uLVEEUXjmngm/Mp
-         nVy5jFmpB+C248YC9nfJ3ul/qEagmZuJcIh4KQ4Ct8NP6G+44OseCE6VOYQHwvLkz7Nv
-         Q1tb52ErtmrjZFMmDWy4Tli4CeEVo3azGtWtbKyr2ZTTjgjjZPokjjEItODPkKlK85Zr
-         976nnQcoBzDrMwCo8djD0XuAK6Yt61Nfyzg0eAOPDJg6GZ24GnV0IJQBwZr+0OHKBiO8
-         SA+A==
-X-Forwarded-Encrypted: i=1; AL+hErGr/pdys5u/iaatce8wE8YULi8gIpxN1i12KjqittKrFivKD4JzHyeyIwwPnyGRdBfvKJrEs+SJvyg5/hmHig==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSLcVOnMMFKj+778JRrCpt6SfatULqtnNyCpTdLAUDJRJQrq6H
-	fsD+0gzGgnAmGIEjbMDLVHu0QgPbRL7qWPhK7pHHWC3PQcRcFbrgwq5Rg425CPTm3Hi7K75G3kD
-	63iwNbaM=
-X-Gm-Gg: AZFdTZd0GiANSrHuz/m4zKw5wO3m6M7xNH0Od9jiBdn8fuBjzUtnpJY7i5zAKKfKG+e
-	jxSQ6s12nqHx+zXYr58VDKeGt9h4OwwqT+UZEOPHdaWtOQxmsLlVoP+1md+WCH3n8YVdzNs1XQs
-	8xb2UWJGyagpFX2DtqRR9oOYRLedkQAv/MHYKShhBqdp20RSf4+ji6UA1GXSV7LcDbL5Mq312j4
-	XKT+tVXOMUALyqyMFgBq9CfZPNakQBDABhm0B+8W27CdSj2TjDGsrgbKEbOBcUti6REJZc1oUDT
-	zWAiwUWgf81vKc+4XWEik8uw/LH7MVsvJ9m6OUYwoXnVQnuMKFuVscSVniSfeS6FTYN/OLLtFhB
-	KTO2gCfgOz352BRWDIyo1Laq+PEhzXnaPQuF6hFVnD/lUeX5u88qOPuxku2sicwrZQj9Rg75JOm
-	1rnTkpukR3k9Y1IIB0NaNCimuELLlIvxIxNpE42Qls3wc1xYSyusZ2bCDG98m6pjx/EbPyK4160
-	rTFLxjWCsSFQd7+AwmrsHoPNKPIRveDn5UfbuFsuTmxw7X2BW6VfasqLxpOGxvZ/GKqjy3XwBNq
-	SHzoFLBxxstzyYc953d3iQLs5/LY9GNJIreWxQYCxIt4kq/z7mptPPSuNttEz58qnwAWS/dCMD4
-	YCyMSGOyPFbMUnUKmTBsyvod4rJVMkq8xQu20FDXeeKqOaA==
-X-Received: by 2002:a17:907:d9f:b0:c4d:28ba:f221 with SMTP id a640c23a62f3a-c59ea82ef8dmr154261766b.42.1797953439142;
-        Tue, 22 Dec 2026 07:30:39 -0800 (PST)
+        bh=P3S6wv/PX5KBhJ7AnHVCHaJ+nbKLF9gmFl3kUT8P0Ok=;
+        b=TP5sceqS3wgVkBQMyO75t0S3II6JHtrkVc8ixBxkluHs0ZGBrSMOG6KC9gT2mGQvrF
+         DOz9Ob6ynDw+vPrhjS4WMKmsvVOoVyAg1J0CU2A9sjuHP+8jSbRMIQ7bb9lYRgXALv+q
+         OKBjJkDInhQVw3cf//HxqdYfIaKA7SkoRFtfMp7uSvqV2C8wXUA0v4UxAW+yVCHBHc+K
+         XbXnYYRiXAcUOABvgJd8J4P5VgnHVlksOECvlzkZseKbXo9hdEShEuN3Mqw3De55Da+m
+         M+2X9ATPkYXGq2p9ayczNvo5wcRsq9LyEPZ2ES3PWXh1Y0IMX1H5U7XfHBaoJVAmDPyT
+         XLZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797954133; x=1798558933;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P3S6wv/PX5KBhJ7AnHVCHaJ+nbKLF9gmFl3kUT8P0Ok=;
+        b=S0IHKzPFMi0DwEUwxAUUZiEc7d7VKpdr4cTvg94+6+cTP0BNYC0+QlMbxdr4ah5S1d
+         aCF7FTfWen7AJob/ogn1KU5E2g4yVXkSR/YH+tCgo4fcacaiC2HwORuser4JNdAPDgXQ
+         Up2sQ7g1WtEkXkL6Q+1CPJoXIDCFk25R/owZ/O8H0MMVf0npkepfeCS5vevdi3Ghkgm8
+         WS4xTsE0kpSskdxBPNyw+kISgy8CS7bW1uXVGhe4y3Z4MK+h0MWY1iRKs1TBxBKwtMVs
+         hSSNNg67jdPUWKSqYts9XI9gTcSuCCHTPS16DGUx3CgBtwOyatwu2rwRuJ8w5xbjtTo3
+         nkrw==
+X-Forwarded-Encrypted: i=1; AL+hErFIcMKvXRbAfWhCYokRxIkJMVrLG+xy7JcRhZ4DMx2sCdE9zqKKIH5Y0cEUo8sf+uE38+DfyWPotCAP47bv2A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlO1Y6zUmFj2xTkzQ8PvndUZeLjn8NV1KhptbQ/A3sPxfMQsy4
+	ulaXI+Ra6peHaWREzo0Hg6MmtAQJxYkQr2rgdoCAFnU2YeDapJiPWh1Y+m72F836nL4=
+X-Gm-Gg: AZFdTZeN4lD9d97OVs/jan5WXdF62ECffNnYa5fDlFkWALzV2PnaeZWv/klEdVOagyw
+	AnmyZon7bD2SEE3ACnB8PHrtjnhr1btwUHs/Rvw5I27hSO1Vy4FkG46tN4I8gDGgRSHi47qyaQz
+	UkUhSS8Am4Dm2/VKWkmT8hYM2ld3/XnwaYeFnWdNkJt9PV933bSh0cjdQR/OPbRrY9UZzuhfpj2
+	qQ60jO2qfdJYRipBgtYLNAjuRcDhLSlQ1u5Rx6ep46+CrTjfqbXgDnmDDoO5Q58p5Co5mqQ57l7
+	OT14yGgwlI8k7GPhqxxnnxEDVy4wvFLB2+++V/b7zNZR+BE8d226Ue9EU5h41BP9ydwNvsU5pVQ
+	EUZpK2NsjuAoqdrTIKGjlAFxAiUBHciKbI/gMQ24BhrFfMczLCSO4UYIADaQxf87Z61IRyrWW1T
+	VAm7b3WN/1YLlO+aI7jUUTQO56mVWtNz++HnWkq2cPnqC/8IX2PlPTBq4KnTi/rR+SGteSCqz5A
+	pGuw3HwReo9EjV238CDZ8ANgc2HHJALEPv2WcohixseueLUZKnDgzRTLuKFVBMT/VEmASF1rqSZ
+	IYkA9jm9BuTyBpPOUQVmhUfId3STGq+rtgO5Pq9Qc6M6EWztdhpFjwHe1jaCWGJZH2v1IlOXswI
+	AaE+mcK5+FTuvEY1fdj+uGjUUloJH2hZ6i/cR17ARDjwRmQ==
+X-Received: by 2002:a17:907:3f87:b0:c56:6b7d:e619 with SMTP id a640c23a62f3a-c59ea826824mr171203966b.43.1797954133400;
+        Tue, 22 Dec 2026 07:42:13 -0800 (PST)
 Received: from viktor-ThinkPad-P1-Gen-6.home ([2a01:799:c11:700:ee79:c6ce:2a18:60f2])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6386e5sm256143966b.66.2026.12.22.07.30.38
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6327c2sm259819666b.53.2026.12.22.07.42.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:30:38 -0800 (PST)
+        Tue, 22 Dec 2026 07:42:13 -0800 (PST)
 From: Viktor Korsnes <viktor.korsnes@remarkable.no>
-To: Jeff Chen <jeff.chen_1@nxp.com>,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Francesco Dolcini <francesco@dolcini.it>,
+To: jeff.chen_1@oss.nxp.com
+Cc: Jeff Chen <jeff.chen_1@nxp.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Francesco Dolcini <francesco@dolcini.it>,
 	linux-wireless@vger.kernel.org,
 	Viktor Korsnes <viktor.korsnes@remarkable.no>
-Subject: [PATCH wireless] wifi: nxpwifi: reset SDIO multi-port state on device reinit
-Date: Tue, 22 Dec 2026 16:30:21 +0100
-Message-ID: <20261222153021.290374-1-viktor.korsnes@remarkable.no>
+Subject: Re: [PATCH wireless 0/2] wifi: nxpwifi: fix SDIO card reset issues
+Date: Tue, 22 Dec 2026 16:41:56 +0100
+Message-ID: <20261222154156.296819-1-viktor.korsnes@remarkable.no>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261221114811.42407-1-jeff.chen_1@oss.nxp.com>
+References: <20261221114811.42407-1-jeff.chen_1@oss.nxp.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,87 +103,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-card->curr_rd_port, the multi-port read/write bitmaps, and the MPA
-TX/RX aggregation buffers are only initialized in nxpwifi_init_sdio()
-at probe time.
+Hi Jeff,
 
-When the adapter is reinitialized via nxpwifi_reinit_sw() (such as
-after an SDIO card reset in nxpwifi_sdio_card_reset_work()), the
-firmware restarts SDIO transfers from start_rd_port (0), while
-card->curr_rd_port retains its pre-reset port index. When curr_rd_port
-is non-zero, nxpwifi_get_rd_port() fails to match bit 0 in mp_rd_bitmap
-and returns -EINVAL, permanently wedging SDIO RX. Any in-progress MPA
-TX/RX buffer state also remains stale across the reset.
+I tested this series on IW611 SDIO (i.MX8MM, nxpwifi backported to 6.18):
 
-Factor out nxpwifi_sdio_init_mp_state(), and call it from both
-nxpwifi_init_sdio() and nxpwifi_sdio_up_dev().
+- Repeated debugfs resets while idle: passed, firmware reloads cleanly
+  and scanning works afterwards without deadlocking.
+- Module unload racing with reset (rmmod at 0s, 0.1s, 0.3s, 1s, and 2s
+  after triggering debugfs reset, followed by modprobe): all passed
+  cleanly.
 
-Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
-Signed-off-by: Viktor Korsnes <viktor.korsnes@remarkable.no>
----
- drivers/net/wireless/nxp/nxpwifi/sdio.c | 31 ++++++++++++++-----------
- 1 file changed, 17 insertions(+), 14 deletions(-)
+During testing I also tried triggering a debugfs reset while associated
+and after passing RX traffic. With only this series applied, the reset
+itself completes without deadlock, but SDIO RX ends up wedged afterwards
+(re-authentication receives no RX frames). That turned out to be a
+separate pre-existing issue where card->curr_rd_port and the MPA buffers
+are not reset on reinit, which I sent a separate patch for:
+https://lore.kernel.org/linux-wireless/20261222153021.290374-1-viktor.korsnes@remarkable.no/
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/sdio.c b/drivers/net/wireless/nxp/nxpwifi/sdio.c
-index bdc8834fe428..230b9744c004 100644
---- a/drivers/net/wireless/nxp/nxpwifi/sdio.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/sdio.c
-@@ -1695,6 +1695,20 @@ static int nxpwifi_register_dev(struct nxpwifi_adapter *adapter)
- 	return 0;
- }
- 
-+static void nxpwifi_sdio_init_mp_state(struct sdio_mmc_card *card)
-+{
-+	const struct nxpwifi_sdio_card_reg *reg = card->reg;
-+
-+	card->mp_rd_bitmap = 0;
-+	card->mp_wr_bitmap = 0;
-+	card->curr_rd_port = reg->start_rd_port;
-+	card->curr_wr_port = reg->start_wr_port;
-+	card->mp_data_port_mask = reg->data_port_mask;
-+
-+	MP_TX_AGGR_BUF_RESET(card);
-+	MP_RX_AGGR_BUF_RESET(card);
-+}
-+
- static int nxpwifi_init_sdio(struct nxpwifi_adapter *adapter)
- {
- 	struct sdio_mmc_card *card = adapter->card;
-@@ -1716,24 +1730,11 @@ static int nxpwifi_init_sdio(struct nxpwifi_adapter *adapter)
- 		return -EIO;
- 
- 	/* Initialize SDIO variables in card */
--	card->mp_rd_bitmap = 0;
--	card->mp_wr_bitmap = 0;
--	card->curr_rd_port = reg->start_rd_port;
--	card->curr_wr_port = reg->start_wr_port;
--
--	card->mp_data_port_mask = reg->data_port_mask;
--
--	card->mpa_tx.buf_len = 0;
--	card->mpa_tx.pkt_cnt = 0;
--	card->mpa_tx.start_port = 0;
-+	nxpwifi_sdio_init_mp_state(card);
- 
- 	card->mpa_tx.enabled = 1;
- 	card->mpa_tx.pkt_aggr_limit = card->mp_agg_pkt_limit;
- 
--	card->mpa_rx.buf_len = 0;
--	card->mpa_rx.pkt_cnt = 0;
--	card->mpa_rx.start_port = 0;
--
- 	card->mpa_rx.enabled = 1;
- 	card->mpa_rx.pkt_aggr_limit = card->mp_agg_pkt_limit;
- 
-@@ -2302,6 +2303,8 @@ static void nxpwifi_sdio_up_dev(struct nxpwifi_adapter *adapter)
- 	 */
- 	nxpwifi_read_reg(adapter, card->reg->host_int_status_reg, &sdio_ireg);
- 
-+	nxpwifi_sdio_init_mp_state(card);
-+
- 	if (nxpwifi_init_sdio_ioport(adapter))
- 		nxpwifi_dbg(adapter, ERROR, "error enabling SDIO port\n");
- }
--- 
-2.55.0
+With both this series and that fix applied, repeated debugfs resets
+while connected and passing traffic recover and reconnect cleanly.
 
+Tested-by: Viktor Korsnes <viktor.korsnes@remarkable.no>
