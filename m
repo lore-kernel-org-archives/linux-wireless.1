@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797965385;
-	b=iDI3BoV0YHAwz17xpo2lODN+WDMOWDfNY5pTiHpk+Yd3g9IxOdxDzmvQc6gBKnD5gR5y
-	 waI6+Fv8WSN8xj5+1JgnWqqol8PUDD7Kj69iokEc7kVKAi23BizYu6Jw91S4L8wce/9Rn
-	 hl1OAa2KHLThqGSg7bwHPYw2LKQzH2EyTOTkOxIrJpO53Vdd1BkOIRMZlYT12EkT+7VmP
-	 lMpF9b/vDceAScyINbPEHcQds4tDymQtd+4C9Wlzzqe0vAgY97bLj+sNslaWjTzBzu0MH
-	 9KhtwDAYW9fVMajTfvi83e8OnCyvj4EDUXPmgqqJhw/xPxuKKmBV8fTugYgMF8fFfkA==
+	b=R0PyzhO1hhKw9zDQ8V0j3Bcg1dp5hP+Lh7R4KRVbswt1LpqHTH0oDRkFYtQAUxRGIPCL
+	 Prc22P7IOjAThxxYKHFgeyLC9x7HsreLYhMF/gz7ROtoBw8QkIWGiIp6IofxgrC3wllit
+	 zT/RAx59GDtYlf98wSMJ9WOeZx5lng0RbmwyqvZmOeLnm+Scyehe3jzr1J1dYZKvhQo+K
+	 wbM7eBPkjAAPUJZT9QRaicXhB0bwAMsGfjOgx/lV96H8EzeS9N4tYzQVab2S1NW+aftiJ
+	 IhTGjh+6Sbg8q38GxdS0btrDVQMzFsSZZAZOJ31JZncEIUZy9J7Y7KAu+9ngEdxbaCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797965385;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=yO/8CFEkDJJf5GJFPikY8oRzVl9th40ggj3jQ9cqXns=;
-	b=tycrfK5L4hQvqpt/cvEL1y1tFvz3EGxrHIlIPKKPkWYRqOjqHzqchdMWmD6vBHth73SG
-	 ou5oMuSh/wr/Ar1ZnXW4KFiu2a2tRHBvYMkfR6W2YbWxaJ7n16HctbGv7J0BspkkXKL2M
-	 dXLFlVbcsIrqpx0WQ4H9PXRZzrexB+GT1Igrj1IasN1fBV5H786yB8cnhX96MWEozwROR
-	 gLVQwJXVpMj13R2cDJpEDr9ta0SofI8O4aE8g5UdbAkXd3OuThHd6cUw9wGwQF37plDrr
-	 zm52lfHbKYehK0mB0/3gr42doNHraBKkPfJDzx2kvEWR4XN8g3G8jvDJiPnHD9ppzgQ==
+	bh=CyMOaF1LToIqju43ZqWJyn19eqXNIhJ/GsxmZr0egFQ=;
+	b=t0cUBBaplZ58au9bNXJKvrwj3xQcnVVNWRna8kNqXZ8sz/sHxCGc8PNwIX73HJsHxis2
+	 EJpFAJBz05DbdOeJAOeX6xM+pRhGUU6vDm8BF/ebermEpTqYEZNEoXheqnfdXSXXp1Vib
+	 24ajPo36O88/QvgPPRC/yaIqOYqpchYxpPC+pt4GNaHmy99SRzcoNX3NWR6prE20o4kVG
+	 Kror6ZJfRTxWhzdoJrSO5L8xfRsYIU0Es/xrin3GAs0mMt9J7HV49Hdcn1K9iUmEIlFXr
+	 2R0PskI2NZkZgyjxdsT+fvoHNv/7SLqICgBS+poaZdBSvUTxCneXPa6cH7uVTvb+n0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kp8WMZWv;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCaQxSTy;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD76606A33E
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 18:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CD76606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68530606A688
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 18:49:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68530606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Kp8WMZWv
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so823989f8f.0
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 10:49:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BCaQxSTy
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so666244f8f.1
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 10:49:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797965383; x=1798570183; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797965384; x=1798570184; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yO/8CFEkDJJf5GJFPikY8oRzVl9th40ggj3jQ9cqXns=;
-        b=Kp8WMZWvAf96gsIaDSdypaPDxFLwNJyzQus4jInQsO2uvMAr0HrwAocYIu9IGT8LkY
-         UYS78dn+FGZHlP23nwYNnEo2lx5zqLsBbx2qZL/yxV9uAP2VBx5ogctFzxE0ZDqvL1l5
-         Y3dAempCaEOP4vyEwaVbOu7AvAJjMxAqSl2dtXtSsU9/AM8fE0Js6HD72NJ+IWqL6mZR
-         vSkAaXjflLHvDoxAsYU/F4vCIqXzJjA1I6R2YR05ESA5iCd8iTELZIzviBSBmHVURrmV
-         2dhoi+yBHfNhoVyvK6aUrfrFpBVXiovNTxTf1j6oAU1pB8Sytjum5aWtBtIHpsLFw9Ch
-         p+iw==
+        bh=CyMOaF1LToIqju43ZqWJyn19eqXNIhJ/GsxmZr0egFQ=;
+        b=BCaQxSTyHLJc2bZ6xIxbKdUknF8mIf/zW9S5WZtE05mqV52x607avRC8u/b9pblsIh
+         +Dji3sH5loggREZ4cmg9axAA5MQeUTLIYcSQxLk9Xkvc9DAxyFPoa9ZssmennEb2luPd
+         PfZx/zALHrphZJs2hXOqcKbsA7CMONVjjAkr8vCHGE3UtbKBvLuLkw/sNm8UE52T2ZeP
+         Gb0lAsaa7ZxTW5ptQcbIVpQUozSgs40lgYvi6EpyQi+cyh0mk6AHdDgJdeZE04M7a+Mt
+         e+JBf8G6i87dpTw++b4qStOvYFnOce9s7gdY27gXfuqKe4lcxl0Fw3mIFSarwXS7xOVM
+         JhCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965383; x=1798570183;
+        d=1e100.net; s=20260707; t=1797965384; x=1798570184;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yO/8CFEkDJJf5GJFPikY8oRzVl9th40ggj3jQ9cqXns=;
-        b=ZGCGw8UzQEOtum6/cSmmsmiyxrnx8Ehwpve3nzWicdEjxAh/KkIMK0yLFPSlOqmDhL
-         npqBMqNz5ipmi5hY4Cnb3JPfsbkgmhUsSKFKXlxEzX3wP2/tCKyMCTj99H8JsfSi5fYa
-         u96uIjnzBdNucRZcz8KAp9uO8vnSHmXvzxAbql+XD84C14Zm+WEOJMjjmtVOo6DN8kPK
-         pLgcRSeTQiy3Y/GE33D+eRtjdzJcGk3fjcmd/Vl3IjfilBtgl6NK+xCk01y6pAzwbXGw
-         Qg9U4jlvSVQG8h/DiFO+7A3+H2+T3xzqiaTZu0W5BqQXy4NGEGD6qcBNjVn1F0l8g5Dz
-         eUcw==
-X-Gm-Message-State: AB4q+uGVD9UzdNjroxsMnXoI94hld/nbNW2qGUbZHeK7ESQ1uqRjqoNN
-	HO+COpPFUiTXC7lMAlSMF4dTeAvhINsbkIIoZGErrBcwFglnOxklNHmB
-X-Gm-Gg: AZFdTZc0xfR6sO6V2mA0dAEPb9XNaTSwcLLx0GiCCoXg75RFu7ppy/5/r9S5nkvm1fw
-	oHHLELACt5ENwpLTMWFXH3RRSZdDGH8SJ94849B+opZOEJFmtuuU8vfdVXQfJrWtl5VEEekOi1g
-	YxOivRHXxRLalRgzMzV6BDOAmsjAugAUxbX2FYo1qa+X0hwoutS3xzcqylx7WvUGILDktb1+yzs
-	So1942SYJTk1UV5gWqXACDlFspZu+A/3PgyoazCszxWWIf3LK7lAunuCx8NXwykil+YTBVQafQT
-	hRaU33sUf1fHEWA8KO3edZMK1JvA/i7Gw/Mep6f9DqMKAC3zZE/CIHB9sjcj3suChMKsHFli032
-	53FkW4VUBeZAOu8c0/WV8lbOfFQT/FJSSLHWCybbAvIMsubLFlJH3TeCDSY+Lnjql2VgA9rtVW+
-	Z/dL4bYG6ZK6sHWELe/uD3UrpNPYDtlgZVcRURNDEF7MTw43HT03hDmB7cqLbEHsg+D1JSTe0x/
-	5sgErwxyDLJHtXqyrhjV240yELkwwFcOTucntpuOFd2NJbmtG6J37L2q4rpKQpdAKoSd6wkY1At
-	aPZai7wn5C482k2e3bxA8O8eNUzg34UZfb2WuBKHo3N+20e/M+slW3j7r4EF2ki/AuwZpQe8EVO
-	vX8iECmfNxswN4plPnK7xZdQRyA6mXuSianAVR2r4Qlv7djknnmsDYYP5lgT/7BKCthPpz2gcjG
-	SXhIRfwDlgKbaSloYkV2BqzLKxDmyqXeZuyDZs/koIESzAZUG8j6ezdV9vcwjnFUly/h01ltU5k
-	yiN
-X-Received: by 2002:a5d:584f:0:b0:4ef:d1e5:4a3f with SMTP id ffacd0b85a97d-4f00dc0262dmr5653793f8f.28.1797965383205;
+        bh=CyMOaF1LToIqju43ZqWJyn19eqXNIhJ/GsxmZr0egFQ=;
+        b=K1GXV3t629etEM3sTofOMVeT8KxzR3E0ujva0oc+xWkhab0l8MiKl3sJIykh9xDmNN
+         sekfXKR98fMHJYdm3QcIEOCn7ZlpaPoduwxkbbj4daiF1CCCJllgRuFhFS3WD7TCxrE8
+         VkwGkdsji3LyrZyBBJdDYuSuV6c+zh01Tm+wGn8ih0OzmCCzo2bcCb3OSoxCLYm/MLJ/
+         0g5SPOWw68oq1kC8eRbdvaUjmyG60CmTuMeU7RKqiNRIXsU/Ojp3JukSDTmcOFaXVMtM
+         z0AFCDKJ8xjQJaHMIPaNeFFYmV4u1PJrbWe0voP18drfKyw2uur6MCc58byxbNSKXwBr
+         Up0g==
+X-Gm-Message-State: AB4q+uF9hudE0A8XAWCzfVd1IoSopoDApmWdqSSn0dbucUfsGh3boiSb
+	WyQhBAQxZ3A0mxpUsCSq0+oyTA0S/GtYIukLB54OkFNFjFz57L1rT3zJ
+X-Gm-Gg: AZFdTZczi59R4z9m5qx7N75xbnp0ZOeYJP5Rpp8ufnnDH1KRUkA/8cGISzehxGr43VE
+	7tbY8o3TOMYiS7Gdh0gYObuQcV8QfYxord0ijdEis/ppGFVuWCZ17Z8zSL/BadyiZ81KBNWTiSC
+	xfdwY5j2EmzUmZWcFsxyv+40h3wywvcC1fMU+6fiLiR3aZPPdUO8OOXtl848y2bXF8sr0sNohVB
+	Pw0terThpY0oGWrPlEw0eK8ewcKBqbjQK0yygelncyJAb10MQjbUqYcWqF25F0bsx/vdoK50GJ9
+	tapxWDw8F6j6/fFiv/YzW5+zsKGGPK/jDWoYHbbj4VziVkdsd81kqOyNXsih/zDlmagjjl+jFEF
+	Bq7JG5pOQCQmPhqPTJ2jPm4TsoXuJ+FN1l5T7awRYFTHHyqZfLogLxDDx9XGan+Bq5QuMWdRxF2
+	m+eBl7UPHFoT2yyk7hcatBZaoPaC0M3s+j0STg5Tpd7EcnMOWFOEXLqhYMSeGD6zMGCuGyCH3hP
+	dYlTDfuM+ODM9nXcjZX7wGIXkx+BbkfsjosDRfqDgBq/8LjSQCkyo2rEIiC+g+J04a/wsZgbQv8
+	QTH12ImDyWB5D6P627e8xYZZSk+4lvwdBdTu83JwmanDD1BKtG2x8gbjPGMZuSeZKi0T5PyYAgQ
+	m4ApvWd8+G4KROBQR9AdfwIOAK+zhd7dU3/rin6CXZILrXhzly/D+1y1pURBxeUJljoJZ0uQ0FF
+	QzBckhtfRoVMmF7oecXJegOi5naYXWv5m3Hj2++ICC6gGNvr2ARQ0xFtFeIKjyYcC3QOle11ovN
+	8I=
+X-Received: by 2002:a05:6000:470c:b0:4ed:d73d:654c with SMTP id ffacd0b85a97d-4effb7b54cemr5896589f8f.8.1797965383711;
         Tue, 22 Dec 2026 10:49:43 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-6db8-f33c-adf2-fedb.ipv6.o2.cz. [2a00:1028:8388:a84e:6db8:f33c:adf2:fedb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm4686155f8f.4.2026.12.22.10.49.42
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm4686155f8f.4.2026.12.22.10.49.43
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 10:49:42 -0800 (PST)
+        Tue, 22 Dec 2026 10:49:43 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
 	stable+noautosel@kernel.org
-Subject: [PATCH ath-next 2/7] wifi: ath6kl: do not hold ar->sem while interfaces are removed
-Date: Tue, 22 Dec 2026 19:49:36 +0100
-Message-ID: <20261222184941.63865-3-pepe.schlehofer@gmail.com>
+Subject: [PATCH ath-next 3/7] wifi: ath6kl: report the AP channel from a wiphy work
+Date: Tue, 22 Dec 2026 19:49:37 +0100
+Message-ID: <20261222184941.63865-4-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
 References: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
@@ -101,118 +101,213 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath6kl_stop_txrx() takes RTNL and the wiphy mutex with ar->sem held. A
-station query waits for ar->sem with the wiphy mutex held, and ethtool -S
-with RTNL held, so either can deadlock with the removal of the device
-until a signal ends its wait. A signal can also end the wait for ar->sem
-in ath6kl_stop_txrx(), which then returns and leaves the interfaces
-registered.
+The start event of an AP is handled in the receive path and takes the
+wiphy mutex to report the channel. cfg80211 ops hold that mutex while they
+wait for a WMI reply from the same path. If the event comes in during such
+a wait, the reply is not handled until the wait times out.
 
-The removal only has to let the current holder finish. Wait for ar->sem
-without a signal ending it and release it before the interfaces are
-removed. The holders wait for the firmware for at most two seconds at a
-time.
+Report the channel from a wiphy work, and only for an AP that is still
+up. Drop a pending report when the AP starts again or the interface is
+removed. The report now comes after the carrier is on and may come after
+the first station event.
 
-DESTROY_IN_PROGRESS is set before that. Check it wherever ar->sem is
-taken, once the caller holds it, so that a later holder does not use the
-device. This includes two debugfs files that could use the freed WMI.
+Also skip a frequency without a channel, check HT support on the band of
+the channel, and drop the mode argument, which was always the same.
 
-Fixes: bdcd81707973 ("Add ath6kl cleaned up driver")
+Fixes: 076fc8775daf ("wifi: cfg80211: remove wdev mutex")
 Cc: <stable+noautosel@kernel.org> # part of a series, not tested alone
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
- drivers/net/wireless/ath/ath6kl/cfg80211.c | 11 +++++++++++
- drivers/net/wireless/ath/ath6kl/debug.c    | 10 ++++++++++
- drivers/net/wireless/ath/ath6kl/init.c     | 13 +++++++------
- 3 files changed, 28 insertions(+), 6 deletions(-)
+ drivers/net/wireless/ath/ath6kl/cfg80211.c | 94 +++++++++++++++++++---
+ drivers/net/wireless/ath/ath6kl/cfg80211.h |  3 +-
+ drivers/net/wireless/ath/ath6kl/core.h     |  5 ++
+ drivers/net/wireless/ath/ath6kl/main.c     |  8 +-
+ 4 files changed, 92 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.c b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-index c91560d55..9fe846329 100644
+index 9fe846329..b7391d130 100644
 --- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
 +++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-@@ -848,6 +848,12 @@ static int ath6kl_cfg80211_disconnect(struct wiphy *wiphy,
- 		return -ERESTARTSYS;
+@@ -1115,24 +1115,88 @@ void ath6kl_cfg80211_scan_complete_event(struct ath6kl_vif *vif, bool aborted)
+ 	vif->scan_req = NULL;
+ }
+ 
+-void ath6kl_cfg80211_ch_switch_notify(struct ath6kl_vif *vif, int freq,
+-				      enum wmi_phy_mode mode)
++/*
++ * Tells cfg80211 the channel of the APs that the firmware has started. The
++ * work runs with the wiphy mutex held, and an interface is only unregistered
++ * with that mutex held, so an interface found on the list stays until the
++ * work is done with it.
++ */
++static void ath6kl_cfg80211_ch_switch_work(struct wiphy *wiphy,
++					   struct wiphy_work *work)
+ {
++	struct ath6kl *ar = container_of(work, struct ath6kl, ch_switch_work);
++	struct ath6kl_vif *vif, *found;
++	struct ieee80211_channel *chan;
+ 	struct cfg80211_chan_def chandef;
++	u16 freq;
++	bool ht;
++	u8 idx;
++
++	for (idx = 0; idx < ATH6KL_VIF_MAX; idx++) {
++		found = NULL;
++
++		spin_lock_bh(&ar->list_lock);
++		freq = ar->ch_switch_freq[idx];
++		if (ar->ch_switch_pending & BIT(idx)) {
++			ar->ch_switch_pending &= ~BIT(idx);
++			list_for_each_entry(vif, &ar->vif_list, list) {
++				if (vif->fw_vif_idx == idx) {
++					found = vif;
++					break;
++				}
++			}
++		}
++		spin_unlock_bh(&ar->list_lock);
++
++		/* the AP can be stopped or the interface gone by now */
++		if (!found ||
++		    (found->wdev.iftype != NL80211_IFTYPE_AP &&
++		     found->wdev.iftype != NL80211_IFTYPE_P2P_GO) ||
++		    !test_bit(CONNECTED, &found->flags))
++			continue;
++
++		chan = ieee80211_get_channel(wiphy, freq);
++		if (!chan)
++			continue;
++
++		/* we actually don't know the phymode, default to HT20 */
++		ht = wiphy->bands[chan->band]->ht_cap.ht_supported;
++		cfg80211_chandef_create(&chandef, chan,
++					ht ? NL80211_CHAN_HT20 :
++					     NL80211_CHAN_NO_HT);
++
++		cfg80211_ch_switch_notify(found->ndev, &chandef, 0);
++	}
++}
++
++/*
++ * Called where the firmware events are handled, which must not wait for the
++ * wiphy mutex. So the notification is left to a wiphy work.
++ */
++void ath6kl_cfg80211_ch_switch_notify(struct ath6kl_vif *vif, u16 freq)
++{
++	struct ath6kl *ar = vif->ar;
+ 
+ 	ath6kl_dbg(ATH6KL_DBG_WLAN_CFG,
+-		   "channel switch notify nw_type %d freq %d mode %d\n",
+-		   vif->nw_type, freq, mode);
++		   "channel switch notify nw_type %d freq %u\n",
++		   vif->nw_type, freq);
++
++	spin_lock_bh(&ar->list_lock);
++	ar->ch_switch_freq[vif->fw_vif_idx] = freq;
++	ar->ch_switch_pending |= BIT(vif->fw_vif_idx);
++	spin_unlock_bh(&ar->list_lock);
+ 
+-	cfg80211_chandef_create(&chandef,
+-				ieee80211_get_channel(vif->ar->wiphy, freq),
+-				(mode == WMI_11G_HT20 &&
+-				 ath6kl_band_2ghz.ht_cap.ht_supported) ?
+-					NL80211_CHAN_HT20 : NL80211_CHAN_NO_HT);
++	wiphy_work_queue(ar->wiphy, &ar->ch_switch_work);
++}
++
++/* Drops a channel report that is still pending for the interface. */
++static void ath6kl_cfg80211_ch_switch_cancel(struct ath6kl_vif *vif)
++{
++	struct ath6kl *ar = vif->ar;
+ 
+-	wiphy_lock(vif->ar->wiphy);
+-	cfg80211_ch_switch_notify(vif->ndev, &chandef, 0);
+-	wiphy_unlock(vif->ar->wiphy);
++	spin_lock_bh(&ar->list_lock);
++	ar->ch_switch_pending &= ~BIT(vif->fw_vif_idx);
++	spin_unlock_bh(&ar->list_lock);
+ }
+ 
+ static int ath6kl_cfg80211_add_key(struct wiphy *wiphy, struct wireless_dev *wdev,
+@@ -2970,6 +3034,8 @@ static int ath6kl_start_ap(struct wiphy *wiphy, struct net_device *dev,
  	}
  
-+	if (test_bit(DESTROY_IN_PROGRESS, &ar->flag)) {
-+		ath6kl_err("busy, destroy in progress\n");
-+		up(&ar->sem);
-+		return -EBUSY;
-+	}
+ 	memcpy(&vif->profile, &p, sizeof(p));
++	/* a report still pending from an earlier AP is not for this one */
++	ath6kl_cfg80211_ch_switch_cancel(vif);
+ 	res = ath6kl_wmi_ap_profile_commit(ar->wmi, vif->fw_vif_idx, &p);
+ 	if (res < 0)
+ 		return res;
+@@ -3660,6 +3726,9 @@ void ath6kl_cfg80211_vif_cleanup(struct ath6kl_vif *vif)
+ 
+ 	aggr_module_destroy(vif->aggr_cntxt);
+ 
++	/* a pending channel report is not for the next user of the index */
++	ath6kl_cfg80211_ch_switch_cancel(vif);
 +
- 	vif->reconnect_flag = 0;
- 	ath6kl_disconnect(vif);
- 	memset(vif->ssid, 0, sizeof(vif->ssid));
-@@ -1801,6 +1807,11 @@ static int ath6kl_get_station(struct wiphy *wiphy, struct wireless_dev *wdev,
- 	if (down_interruptible(&ar->sem))
- 		return -EBUSY;
+ 	ar->avail_idx_map |= BIT(vif->fw_vif_idx);
  
-+	if (test_bit(DESTROY_IN_PROGRESS, &ar->flag)) {
-+		up(&ar->sem);
-+		return -EBUSY;
-+	}
-+
- 	set_bit(STATS_UPDATE_PEND, &vif->flags);
+ 	if (vif->nw_type == ADHOC_NETWORK)
+@@ -4043,6 +4112,7 @@ struct ath6kl *ath6kl_cfg80211_create(void)
  
- 	ret = ath6kl_wmi_get_stats_cmd(ar->wmi, vif->fw_vif_idx);
-diff --git a/drivers/net/wireless/ath/ath6kl/debug.c b/drivers/net/wireless/ath/ath6kl/debug.c
-index 84403aab2..6e9c5e254 100644
---- a/drivers/net/wireless/ath/ath6kl/debug.c
-+++ b/drivers/net/wireless/ath/ath6kl/debug.c
-@@ -106,6 +106,11 @@ int ath6kl_read_tgt_stats(struct ath6kl *ar, struct ath6kl_vif *vif)
- 	if (down_interruptible(&ar->sem))
- 		return -EBUSY;
+ 	ar = wiphy_priv(wiphy);
+ 	ar->wiphy = wiphy;
++	wiphy_work_init(&ar->ch_switch_work, ath6kl_cfg80211_ch_switch_work);
  
-+	if (test_bit(DESTROY_IN_PROGRESS, &ar->flag)) {
-+		up(&ar->sem);
-+		return -EBUSY;
-+	}
-+
- 	set_bit(STATS_UPDATE_PEND, &vif->flags);
- 
- 	if (ath6kl_wmi_get_stats_cmd(ar->wmi, 0)) {
-@@ -1173,6 +1178,11 @@ static ssize_t ath6kl_roam_table_read(struct file *file, char __user *user_buf,
- 	if (down_interruptible(&ar->sem))
- 		return -EBUSY;
- 
-+	if (test_bit(DESTROY_IN_PROGRESS, &ar->flag)) {
-+		up(&ar->sem);
-+		return -EBUSY;
-+	}
-+
- 	set_bit(ROAM_TBL_PEND, &ar->flag);
- 
- 	ret = ath6kl_wmi_get_roam_tbl_cmd(ar->wmi);
-diff --git a/drivers/net/wireless/ath/ath6kl/init.c b/drivers/net/wireless/ath/ath6kl/init.c
-index 6fb9cb00e..f0e636019 100644
---- a/drivers/net/wireless/ath/ath6kl/init.c
-+++ b/drivers/net/wireless/ath/ath6kl/init.c
-@@ -1890,10 +1890,13 @@ void ath6kl_stop_txrx(struct ath6kl *ar)
- 
- 	set_bit(DESTROY_IN_PROGRESS, &ar->flag);
- 
--	if (down_interruptible(&ar->sem)) {
--		ath6kl_err("down_interruptible failed\n");
--		return;
--	}
-+	/*
-+	 * Let the current holder of ar->sem finish. A later one sees
-+	 * DESTROY_IN_PROGRESS and gives up. Do not hold ar->sem from here on,
-+	 * since others wait for it with the wiphy mutex or RTNL held.
-+	 */
-+	down(&ar->sem);
-+	up(&ar->sem);
- 
- 	for (i = 0; i < AP_MAX_NUM_STA; i++)
- 		aggr_reset_state(ar->sta_list[i].aggr_conn);
-@@ -1944,7 +1947,5 @@ void ath6kl_stop_txrx(struct ath6kl *ar)
- 	 * configure NOT to reset the target during a debug session.
- 	 */
- 	ath6kl_init_hw_reset(ar);
--
--	up(&ar->sem);
+ 	return ar;
  }
- EXPORT_SYMBOL(ath6kl_stop_txrx);
+diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.h b/drivers/net/wireless/ath/ath6kl/cfg80211.h
+index 5aa57a763..ccd0be79e 100644
+--- a/drivers/net/wireless/ath/ath6kl/cfg80211.h
++++ b/drivers/net/wireless/ath/ath6kl/cfg80211.h
+@@ -28,8 +28,7 @@ struct wireless_dev *ath6kl_interface_add(struct ath6kl *ar, const char *name,
+ 					  unsigned char name_assign_type,
+ 					  enum nl80211_iftype type,
+ 					  u8 fw_vif_idx, u8 nw_type);
+-void ath6kl_cfg80211_ch_switch_notify(struct ath6kl_vif *vif, int freq,
+-				      enum wmi_phy_mode mode);
++void ath6kl_cfg80211_ch_switch_notify(struct ath6kl_vif *vif, u16 freq);
+ void ath6kl_cfg80211_scan_complete_event(struct ath6kl_vif *vif, bool aborted);
+ 
+ void ath6kl_cfg80211_connect_event(struct ath6kl_vif *vif, u16 channel,
+diff --git a/drivers/net/wireless/ath/ath6kl/core.h b/drivers/net/wireless/ath/ath6kl/core.h
+index a0b236eee..6351fe9b0 100644
+--- a/drivers/net/wireless/ath/ath6kl/core.h
++++ b/drivers/net/wireless/ath/ath6kl/core.h
+@@ -751,6 +751,11 @@ struct ath6kl {
+ 	u32 want_ch_switch;
+ 	u16 last_ch;
+ 
++	struct wiphy_work ch_switch_work;
++	/* AP starts that the channel work reports, under list_lock */
++	u8 ch_switch_pending;
++	u16 ch_switch_freq[ATH6KL_VIF_MAX];
++
+ 	/*
+ 	 * FIXME: protects access to mcastpsq but is actually useless as
+ 	 * all skbe_queue_*() functions provide serialisation themselves
+diff --git a/drivers/net/wireless/ath/ath6kl/main.c b/drivers/net/wireless/ath/ath6kl/main.c
+index 9c023d7ce..0f4c78838 100644
+--- a/drivers/net/wireless/ath/ath6kl/main.c
++++ b/drivers/net/wireless/ath/ath6kl/main.c
+@@ -411,13 +411,13 @@ void ath6kl_connect_ap_mode_bss(struct ath6kl_vif *vif, u16 channel)
+ 		break;
+ 	}
+ 
+-	if (ar->last_ch != channel)
+-		/* we actually don't know the phymode, default to HT20 */
+-		ath6kl_cfg80211_ch_switch_notify(vif, channel, WMI_11G_HT20);
+-
+ 	ath6kl_wmi_bssfilter_cmd(ar->wmi, vif->fw_vif_idx, NONE_BSS_FILTER, 0);
+ 	set_bit(CONNECTED, &vif->flags);
+ 	netif_carrier_on(vif->ndev);
++
++	/* after CONNECTED, which the channel work checks */
++	if (ar->last_ch != channel)
++		ath6kl_cfg80211_ch_switch_notify(vif, channel);
+ }
+ 
+ void ath6kl_connect_ap_mode_sta(struct ath6kl_vif *vif, u16 aid, u8 *mac_addr,
 -- 
 2.54.0 (Apple Git-157)
 
