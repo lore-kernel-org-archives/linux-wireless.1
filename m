@@ -1,84 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971614;
-	b=byiw31qrlP9pDDxsZIcMjWHhGzbh8uWbeqpqkMkLjnEz0S9ivjBRKbH4Kef6Ri0p7KFd
-	 6ALtNw/mwzBcXaGHyEikI84v+Pm3CgWHpFIPU+PgbWAbkiTLRDO/3F/ko1b2VGaUw4uAL
-	 4pDogsJDFJ2vpbz++JJDONBuGn3QP3YB9a3C2DAA8ilDwpTNLtE0OOf7TLwRGJ6aD+p/J
-	 y/8/BMlVtnrbwz3ZBhrKFt09kk0VJMMI8XXZAQisy4SbiSYbbSwsErbHgMTq2hYXnXBGC
-	 Ary0aP80Po6FzIvlABS6iLSj4SLN9GkFCPBFXMeplvDWDAtMccuTMU/pWKyp9rfX/ew==
+	t=1797971615;
+	b=hCaM8vGyRiPxDv3tDwUwTc1tNHAmxyp60kbGs3TcjBIfExawsq1/z/G5iqWUFH5KU4Qq
+	 2GuSciKd3tue33ZQVCsD+++49tWca8NsQ9LlC2l+r+7Q0W53VGvFBWjoscTLLbDfkDbvj
+	 /XDrdxW2iOF6gqtbsIxNel2vGw3jbU0xuyQJbvRJ/2PMu5DdmJEYdzHZxh7QhXBzBn6Zh
+	 oART8NVWnyP1uIBR0XxGBk3WflU/tJN8wePRjt6INxqZF62Ok+JC/nBdlnGMdtk6kx+nh
+	 giMbO7/oGh/RqndJpm1Hkk+pCoCQjwjrkx1m/2REJxZ/xGIhf0B3NQ0h07ip7ekgskg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797971615;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=jiE9kkleV/bI2kjxUAGwqBTiySG4v3IJhxRdiSaTPIs=;
-	b=DupY4kwpQLcTZrzbhRTZp5jeXhxEQmYEo6q6Crsmq8DJHvKl66Vx6oOqwFLc3/X9LYyK
-	 upSGt4WYEygQOzsTMSNyBgP7XvCBr3ziXKbEDi/FlYOMTzR0E1fdVjchDyhCg4BRfVGwT
-	 Z1bGfr2vmpxS3CkL5te/Eib8DjaSKAnfzh6RbsjH8/YZ+GGO52x6hJUwslIEeLQlIIAAo
-	 0eihj9EyIjEfG2fHUhQO2h0c8s4SuCvGH5oIgCr7/2IQZ6xcRmdTXCiuAwXBpwcDDI9G1
-	 x0b/E8sH/gkTKYS0LUAXAGpKDzfjAjKLiynoknPQMIPrC00nX5tF9g4jyCe3+yspXkg==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RBFcMDYUaQCKKPMkuBlJIH5BC3lSm/NDpFOCrZBEUTE=;
+	b=aJ39iUmP0l1FdKtTwSvMD2l+O2ryzDBQX34TrQIM8WsqNm3P3yfUD0eLcCZPTvVeAe20
+	 X25uv6fUSR5XAUsI1yEhFJDYWGDfGuRc2h93gpbAARUMsVRn48PEXr4pfgVy+8ZstTeu9
+	 xnl/+qhnlVb6eLF3TiRiDkAOVrBOnFtUqzuljYzL1liC+uSDXbNF19xbuHg4wh0JO7OBe
+	 X5yvrCSBuiCp/5i3f9WKFpLai2sKqMV+KBthm9w+ooPpu1amOwA9bVTfdkHPjSSMYRHrA
+	 Pl0mlTLwfkHV5351FvwuTCVkaa6L9bycOF1vnq67LoCiGAw0/2eByGtsTE+5KOahtYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aQZwvFac;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ph1j8SLj;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AA7606A337
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 20:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25AA7606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BF4C606A33F
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 20:33:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BF4C606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aQZwvFac
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c526cd606f0so175951566b.3
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:33:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ph1j8SLj
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c566eb60272so200860666b.1
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:33:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797971611; x=1798576411; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jiE9kkleV/bI2kjxUAGwqBTiySG4v3IJhxRdiSaTPIs=;
-        b=aQZwvFacixsfc1N6KSCWlrCrWPnOKiO1rSzDYKV0oDkna1ZoHuSxShXDP6fqcJ89zg
-         1Nt9ka00CR0MNt9haH3RWqzmhAvKAgE/tKLKSjpVsAgyu+BPGqwqORbaLMosvtrwkvXE
-         vp9fTBLaBo5TxjBrfnSRPaFJZc7vzYxy2H7XkdXGa1o7HnK5addg5p6zL0hOS2rRYCxM
-         vNAHCPG76GaASE46oee/7egr2U2gIG0QIOeoi58QYIz2Hgj9NB0nKw/7tN4V+FsskV0k
-         mTHJ3Lht4yi0YhsmQSweBq9l9Xdrxnj5tsPQX0U+dzETxu2+Z8hJz6w83kWt/9zfQAE7
-         6JNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797971611; x=1798576411;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1797971614; x=1798576414; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jiE9kkleV/bI2kjxUAGwqBTiySG4v3IJhxRdiSaTPIs=;
-        b=LuS1EFOAP1LPC30V/W80ZEy2WSqBphJmoaF0jbzRRquIIDAGR8nJvAV/hz3od6LULS
-         nV5GwwjhrX2H0b6hrKLJXVwLkrS5ilKGLZu3ex6rpPKXMgSBrBMbCaEe1R+m3hafk2CU
-         BN6JxVYo0TD5GZETESP832TYzIKeiyXuPuVBZ1EAkhDyrCOvOQ4V4WwvCgj0aBl6fB+7
-         IlpcpdUqGvU+gMzfnawI2ta6pGFPhdwsd0HBTaKvYdrEuyJS0J20G/OtnoO3Jq8LIa48
-         3tB1hjntvaqMNj0Npk+jYSE6lnUpQ2mxevrzByfB97RTo8AJZLMCacmJzZknKPEOAeFw
-         Haig==
-X-Gm-Message-State: AB4q+uHAQv7L+dzq9ziJS5VhKCXJdKCeeZrbKYQkrYcr8GatJMRcToSN
-	ERhcrzAqBiOlLlkWEd+DnIEjf2BfAwB4V8S5S9dzlxlQQLdTlvNDQFW+vNAumhS9Mg==
-X-Gm-Gg: AZFdTZchYPeAM5xwNEC8n6LIZ7FLP3184A9VBJJgl2F8lb/BmyDXkj5oiR6TYv5JQaM
-	9/FzO7SJh0em5dXKI12+OjlDCz+8eWRCbXvqKYLYsYYPEHMkpGDAoQtUTk+0G+iBv7Ey+XFXu1D
-	4Ed7/Ap5J3l37HLvJH52mRvosynBnMqzFYK9IfzkoQKdC2Bx35SWCy5IvEEIdtUwHUStYJyIKks
-	utY4fzF++Y8UGjb8kg4+OLEuec7smC5BUvqT7CpceYcfMgkSIcXIIgLlMhL1ArwND/IuXDFyYhW
-	hdnrtV9bAuxl+R1TyyMy5E2JBLoMii/uXSPw3GS98MmUhUOmp1t4FCIbq3LnEaW/3VcBRIkKjjz
-	GwDRx1xwu0BZ6exd/M8FePTprrN3UGGaS90ecIf4NlZgxvWUfiOuaKDtsuNAqtcO/+1d6WG3oB2
-	Qupy9rfUZVope8m2jtV/Wq2k96xKDuShbJj0KQoTEOulHSi3CKkHzy7jeNXUv0JoBRZj2U2iIM8
-	0W0GQa5obYAqcufi4R2WwJ+bgDPa8OmB2+6qwezr/sWphplCAPnP83iVp+jhCLRg/Auv8O5PzNN
-	9UujPtnEvyu8ES/ob9II4nKcZLsccGfUhlKWMPScBfthbVwXdUWzdpNHGQJ0rtGpI5qfLEpvJjp
-	1f3/Lz8PpCeHsDWCEq7aY5ulbIJmRUpkob1q7CPwZoxIcSX7UlR/aF5kFGfpEzJPzcztZZliCib
-	blqYKSKb8+m2+d6PPscrO1Qgc+iIxNdZNtpnzp2v0sbIDqhs5/O60D5loAK3o+aj666PkMN4onK
-	3Yld7h1E8BHNT/JBE0HztipAxIhoTjbt0vy0yQtCUMXSmrGM1M+VV12jyjYRBVIL7v29X3fqrz7
-	MFerAsgnicgQTcvPFpQSfI8ODD9wI+E=
-X-Received: by 2002:a17:907:72d6:b0:c55:92bb:2368 with SMTP id a640c23a62f3a-c59ea5e3040mr248291966b.1.1797971611465;
-        Tue, 22 Dec 2026 12:33:31 -0800 (PST)
+        bh=RBFcMDYUaQCKKPMkuBlJIH5BC3lSm/NDpFOCrZBEUTE=;
+        b=Ph1j8SLjEwPBquKe6Oi64BBJ+BtBPJme1PT40VwBsPXPZvUnepuawYqfFcLkNFjYZ5
+         aAU2E3WI+oW6vo5Q08xv6yuHM4RIjc0yLJtAKxBKRUaWDAXFyT576DtHy+xJsxPVY/9J
+         EZiH+lp9hkqAmzIiSuoqjFIQ0OZVg2El5XChZAmqIeEgz//Nw1Cb9zWKqnjeDHFxjFxo
+         37RIuI8c1js2bqIkqYRRmBIlrpnL6e3rVN57iThTBGnxnzwF6tN5KvdBH5T4LTiz4BfS
+         ZfF09imTTTYv0IEgThru7uYIJ9YLyoLQiybOKBsDzVfbmElUMNfL8QNoHc23kInkbSpQ
+         50xA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797971614; x=1798576414;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RBFcMDYUaQCKKPMkuBlJIH5BC3lSm/NDpFOCrZBEUTE=;
+        b=wIdPpD43OFrSlDHHEyOtcupsGdAY32QJxSjf2hj4FXlfRXtLsBEh5nsNN5HkTfsnOq
+         xpy453EWQabYqMJMrhEYLtaC33jFkSYrTZRvCNZvtr/AaPWT00l6uF/8JfDx1glG5rDX
+         rX70FFGaew+yGp97ZdD/hRnRiOBd1DuUdwSJF6jpdtBJwxi34PbCp1Hq+XOy8q8s8MCg
+         2dacyCxtQ1MupB80Qg0vER54lM7mYNgSOsB4yTFY0ZJ2SY0M46v9jNvgxBeKrGXqISvw
+         MY5yMLC0UbM+FagiF19gfzhO7+4mPfeDESk1PkzLg8JsXKlZGQcQHKwlRmKlEvSlQp7m
+         5B2A==
+X-Gm-Message-State: AB4q+uHymL6o89PUYXRN0PUtrCTguyFlOfjLQVem2sQoWkOKfz9R9oXP
+	k2hGntx9zOjqnoD3lrSmzLANKdus+Vr4ka85/Rt/R/8Mbm5/T5YYmIzkk1Qr2M3wVw==
+X-Gm-Gg: AZFdTZe77MfAznADznffHg5+Nlt3yBPS7R4JkFUNMbOF7nS66Nbm4GGb0xSmhQ7+CQt
+	Tty7iikdDxE/LXMVc4Ckukz2uTm+6XEMyXFH0xXrym7ywZ4JHgg87st2FFyDksJki9wPsH3RkgY
+	ajL5dV4q3A3LOsfJZdtakSwOzYG6NbIvHY2bAQ8z7adw05vipszW7G8/r7zVRb4/TyaprJv31mB
+	+65mSPrt2BGNbAhMEA/fGTs5phBWsaxqeaURatMI62fiKEEH05kjJhm8JTwM+fX26AkE0h7yycl
+	6JZp9UO8e/4ro+5/i6FcF7jRqSWKy4LrQwlNnqTpqibNdfRO0rakMglgWUg5CZ/OUPugscYlmcD
+	fqOCxDHVDUwLi/urrgGLJKhpaBF3ywQrT0iF5h86KSAzuLKXxjUTSC7WycW8e02x2A32uk5sMvz
+	19Q1p/n/V2zGuygFa9LOpF38fWHGa4R4894Xft0ZHHClOPoX99U4wcz473As8+BHgWj67LVTAXY
+	RYXa+faLwvC+c98164J+eCLSA0+J6h6wt6FUcdG0gRRRpI3/THgpixNCasto+jXs9JI5mgLsgaA
+	j+Be+yrZxnryCsRrb5XwjxwO+ftGbUMlkXR3ioIKVwwCklQ6KK5yRCjYNX34kReInrMEPiRulwp
+	IkGatsjYtOdSuGUAaUlNTJ2LnTFRfI/cAHlEvpznsGwN3RsXt5swPI1aWJH/828xh8+hCk7vPt1
+	fiPos4U0dQ5dT4uPkMofdeRcdZfdAHS/8ERMO19EFFspH2/80CCrWF5TAfSPhGLlVbya1312Ysv
+	uHLafax9m8IlbVKq4Es11dcPItLHLXd4ac5AOXHUsORbbdteCt7y6G4LTZadYfBKWMUZruELyHJ
+	MEPhXz6VK4Lsg6nfO65B2TgMwbv1T5rvBz8ZQhue0P3dIxwC/o0+
+X-Received: by 2002:a17:907:e8e:b0:c56:c702:9c1e with SMTP id a640c23a62f3a-c59ea5e313emr272725766b.4.1797971613828;
+        Tue, 22 Dec 2026 12:33:33 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632c41sm272450066b.52.2026.12.22.12.33.29
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632c41sm272450066b.52.2026.12.22.12.33.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:33:30 -0800 (PST)
+        Tue, 22 Dec 2026 12:33:32 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -92,10 +94,12 @@ Cc: linux-wireless@vger.kernel.org,
 	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
 	Sven Eckelmann <sven@narfation.org>,
 	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>
-Subject: [PATCH ath-next v2 0/3] wifi: ath11k: select the hardware mode
-Date: Tue, 22 Dec 2026 21:33:24 +0100
-Message-ID: <20261222203328.2715260-1-julius@bairaktaris.de>
+Subject: [PATCH ath-next v2 2/3] wifi: ath11k: ignore regulatory info of phys outside the hw mode
+Date: Tue, 22 Dec 2026 21:33:26 +0100
+Message-ID: <20261222203328.2715260-3-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222203328.2715260-1-julius@bairaktaris.de>
+References: <20261222203328.2715260-1-julius@bairaktaris.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -107,59 +111,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k always takes the highest priority hardware mode the firmware
-advertises. On the Zyxel NBG7815 (IPQ8074) that is DBS+SBS: three
-radios, with the eight 5 GHz chains split between two radios and no
-160 MHz. With the board data OpenWrt ships for it, the firmware also
-advertises DBS, which gives one 5 GHz radio with all eight chains and
-160 MHz, the layout Zyxel specifies for the board. ath11k has no way to
-ask for it.
+From: Semih Baskan <strst.gs@gmail.com>
 
-1/3 adds the range check on the firmware's mode IDs that ath12k has.
-2/3 drops the regulatory events the firmware sends for phys outside the
-selected mode; with DBS on the NBG7815 the event for phy 2 hit the
-WARN_ON() in ath11k_reg_handle_chan_list() on every firmware start.
-3/3 selects the mode from a table keyed by hardware revision and machine
-compatible, with one entry for the NBG7815. The firmware advertises both
-modes there and both run, so the list does not tell which one the board
-is built for. default_dbs_hw_mode_index does not either: it is 0 there
-and on an AX3600. Qualcomm's qcacld-3.0 uses it as a hardware mode ID,
-and ID 0 is SINGLE, which neither firmware advertises.
+When it starts, the firmware sends a regulatory event for every phy it
+reports, also for phys the selected hw mode does not use. On the Zyxel
+NBG7815 (IPQ8074) the firmware advertises DBS with phy_id_map 0x3 and
+DBS_SBS with phy_id_map 0x7, and its events always carry num_phy 3. With
+DBS selected num_radios is 2, so the event for phy 2 takes the fallback
+path in ath11k_reg_handle_chan_list() and hits its WARN_ON(1):
 
-Semih Baskan tested the table on an NBG7815 on OpenWrt's ath11k (Linux
-6.18 with backports 7.2): two radios, the 5 GHz one with eight chains
-and a 160 MHz AP. A KUnit test on ath-next that feeds
-ath11k_wmi_tlv_hw_mode_caps() the NBG7815's modes (0x12) under its
-machine compatible gets DBS with 3/3 and DBS+SBS without it; an
-unlisted board with the same modes keeps DBS+SBS, and a board that
-advertises only DBS keeps DBS.
+  WARNING: CPU: 0 PID: 0 at drivers/net/wireless/ath/ath11k/reg.c:828 ath11k_reg_handle_chan_list+0x230/0x2e0 [ath11k]
+  ath11k c000000.wifi: failed to process regulatory info -22
 
-I used Claude (Anthropic) to help write these patches.
+There is no radio to apply the rules of an unused phy to, so drop the
+event, as the single_pdev_only case already does. A phy ID at or above
+the num_phy of the event still goes to the fallback.
 
-Changes in v2:
-- 3/3: replace the hw_mode module parameter with a table keyed by
-  hardware revision and machine compatible (Jeff Johnson); the
-  Tested-by of v1 is dropped with it
-- 1/3, 2/3: code unchanged, rebased onto ath-next 6c17058df513; 2/3 says
-  that the events come when the firmware starts
-- v1: https://lore.kernel.org/all/20261027075544.19144-1-julius@bairaktaris.de/
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
 
+Signed-off-by: Semih Baskan <strst.gs@gmail.com>
+[julius: say that the events come when the firmware starts]
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ drivers/net/wireless/ath/ath11k/reg.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Julius Bairaktaris (2):
-  wifi: ath11k: skip unknown hardware modes
-  wifi: ath11k: select the hardware mode by machine compatible
-
-Semih Baskan (1):
-  wifi: ath11k: ignore regulatory info of phys outside the hw mode
-
- drivers/net/wireless/ath/ath11k/core.c | 30 ++++++++++++++++++++++++++
- drivers/net/wireless/ath/ath11k/core.h |  2 ++
- drivers/net/wireless/ath/ath11k/reg.c  | 14 +++++++++++-
- drivers/net/wireless/ath/ath11k/wmi.c  | 28 ++++++++++++++++++------
- 4 files changed, 67 insertions(+), 7 deletions(-)
-
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+diff --git a/drivers/net/wireless/ath/ath11k/reg.c b/drivers/net/wireless/ath/ath11k/reg.c
+index 1030e119fd903..37be563d8de68 100644
+--- a/drivers/net/wireless/ath/ath11k/reg.c
++++ b/drivers/net/wireless/ath/ath11k/reg.c
+@@ -910,15 +910,27 @@ int ath11k_reg_handle_chan_list(struct ath11k_base *ab,
+ 	if (pdev_idx >= ab->num_radios) {
+ 		/* Process the event for phy0 only if single_pdev_only
+ 		 * is true. If pdev_idx is valid but not 0, discard the
+-		 * event. Otherwise, it goes to fallback. In either case
++		 * event. The firmware also sends the rules of phys that
++		 * the selected hw mode does not use, discard those too.
++		 * Otherwise, it goes to fallback. In either case
+ 		 * ath11k_reg_reset_info() needs to be called to avoid
+ 		 * memory leak issue.
+ 		 */
++		u8 num_phy = reg_info->num_phy;
++
+ 		ath11k_reg_reset_info(reg_info);
+ 
+ 		if (ab->hw_params.single_pdev_only &&
+ 		    pdev_idx < ab->hw_params.num_rxdma_per_pdev)
+ 			return 0;
++
++		if (pdev_idx < num_phy) {
++			ath11k_dbg(ab, ATH11K_DBG_REG,
++				   "ignoring regulatory info of unused phy %d\n",
++				   pdev_idx);
++			return 0;
++		}
++
+ 		goto fallback;
+ 	}
+ 
 -- 
 2.53.0
 
