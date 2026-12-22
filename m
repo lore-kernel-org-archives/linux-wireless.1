@@ -1,86 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797942089;
-	b=H7GyXyKH11Yp+pXoSr6I71ZfRIMeyHnq3gd3h+43xlOLnaWLGAxQNEXaqkK5ylxfXO/v
-	 UNwRrIAnojdyeVqTbfmcHK90UdnIFqDxYbrKkqvIq9a1qQWESJ4Zh7sPzTtQvNdLQubOr
-	 ZSItD15gEOO7jmwE+e4CCiZwthJI48EBZLsnKFZnhfuIVzt3uL/4/cM8XCOB9ssROWqbd
-	 +OC+6fci+x5/b+pzOuVV8AdCyMQGuokx/kNVeK10IZIGg4HNXVuv9ZmO7cjSSk1Ij7J+i
-	 IZp0+kRi3Gslqeoqgq+/5YTmxtKZfN5QartaA7qzge7UlsT99zfmFesLB9Mksq1CFjw==
+	t=1797942623;
+	b=YQhFRB/EhkbBNGq/h5Ar+CVRInT7Rf3WJ+rxuoFYR/55+xTBRcuFG5crZtPJHjuDGpfV
+	 ew9ijzflgCgSnjqEKFY1S/zh28RMjdR/0AF2j80S+Get9r7b8gqRlXjfDtJjzCFzBEJel
+	 XJ4iwy06sm0/hJClzM/t5svq9nWGnr5JS6Z+0Bk9zXSwYQbkqMWT5bzoaOS9WBjoLxH5+
+	 BnzLh4AGbfVIvZCru/As7LKhGTE4PdOp6e44zUf7KG4t72QuDMd7sxcsPJ3/Rmw7pvWRZ
+	 3nQFyH+8hEMtN2axp5sNpyydOputuMHa31J7Vc0PJQhza4kILf80tNTvB+SrjQYWQRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797942089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ui1F//mhs7cNcpAM+4DG1lffFLqEHK4uAxh9sNJZuL0=;
-	b=sxwP5/jnhuS+eqovgMG7WPJx2S308nl92R6ASS48AjbU0RT1b8Tpec3TOY5bAMzXWY2j
-	 ztLScEeYCyIm8gx2ex85Z/wEwl/GwfiY/YFy6dSWLItUh+oxf9kEX5Jk7xABmGwzBSuaF
-	 CAQzGsamcu16oyOuj+8692vlJw0k95VJYAHRaWvD4OfBlurpfI3+l7j1wHwwplJAhrAyt
-	 kyzwb6gZw2KZi3Dlm+dGaN3LiFUG2xJ7dRpzyd074P/W+KDoR6CV00kSIZJJe1wawxybc
-	 21dLHiJ1zImziCkaOqayN9DBiFaEn8MhbTmZgl/o0N1n5vlGmgArZklOZ3SYCCp8Gow==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
+	b=xcf0hzskBM/pxHjAXNlSrgYCQxsHFL6TGCpmkQMdCrbEKDznRtrJuW2Jg2eqzuXtjct7
+	 Orp9UfO7x1+TeG2smvKEFWxoo+quqiG9Z/+PFdn3yk8gdHc6CwS16sD6ORxsSjNa5oCx3
+	 LI468g8GNT7ChxstTB5YiOYYpdwjS1bePSRCVOgqySWqXclez7+jHFkUrg6hIk1auasa+
+	 RnHdim0h8gi9aiz69SKPAJy7+rkNBsfua6S37lNb24tXxlWW+Fx818x6tTTC031oUCDqa
+	 VIzsOhnkEgWr1PhSD2d0qhJqPCtodPNGfO5XXELDJhWKGm4G5XMY7U5kBOUJwatjc1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ACi/FUsB";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXPlLBrb;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89910606A333
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:21:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89910606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA70606A336
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:30:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA70606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACi/FUsB
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so6792285e9.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 04:21:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXPlLBrb
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c598e3634b5so152771866b.1
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 04:30:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942088; x=1798546888; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ui1F//mhs7cNcpAM+4DG1lffFLqEHK4uAxh9sNJZuL0=;
-        b=ACi/FUsB2H6gHpkKCRQNihB5AzH9XeA7Mj2aPIgq2GW90TMMxle6uJp43t/wGw3UzB
-         u2ErRpzM4Cd0bGAh7du/v2qVWXZlL9z3yCq/d1ZjL1ijPRoMazMAHUXbFd9DAfA08KPX
-         7mTEwlcKgQKLqp0kJ0F9M744fEvnub0PhANCWlZSEzpIlOCPnzI/RfTcYTPV0IMbrdbV
-         kBeV88qHVGbv1qQVtrQAL3Cs7z1lr3l0svvNcUIq2llYthgrETD6eqTmI+Hq9SdfmdvL
-         /jM71pZbSJ0XtmWPyN2YUZIkmxJPFyaZBmLY47MM8USIM1Dz4S/7wkRv609FlRG5yrBh
-         w7yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942088; x=1798546888;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797942622; x=1798547422; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ui1F//mhs7cNcpAM+4DG1lffFLqEHK4uAxh9sNJZuL0=;
-        b=h08U1ssYKgbmYEZaVes6SC2TIwR0uctyBZR1XatV37MhbAULGOsh9MaFtOoCI6Ltfe
-         zYfq2kZCZQkYC/vDljOqurKmDG+XbSuqgtRoYXO1rIj7YXrv27GZgtHiRuCrxe0CyLNs
-         ogD+elflpLDBorzp5DAy7UQMp9Utk1OTgJClHFJZ3pjdIYDNjqAJmnX+N255lkhhMfkA
-         IWUVG7wTqiUlM62j2U1AmupwuEiISzbY2WIJd32ZgaHmg27k9sCsurlrav+S6EjY8V4y
-         6tnmJBq1vVgP8L3trz8ntrc9siRV28qNcVxpYN0T1ah0vMk3zY2eCyq+DjmToh7uA88q
-         sdHg==
-X-Gm-Message-State: AB4q+uEV/P6vhZgnuNhplDby/w8aqmRW9ZL3E9Wu3U9TPMRZZidnHt6a
-	fASllO5+r4CXVaY/bFNwsMGysLDlyj6MXetXu7JyyIXudmxB6H48WQ9j
-X-Gm-Gg: AZFdTZdi6MnAzKO1bkvesbH8XKibhxsQA5xlshsyBIYCNQ5zKaEwB9/eVlq2B+idKra
-	r3NO0x8IaDHMMi1qKbIuKFlLcXwmmlRO39HoyKfwADsKOOeJaMtBdlXk21gOUQ1VSGkoCmDCG5K
-	wnmGstZBOU7cCTM/UwugY3+2B/X0TUPnivoCexZKGeoNbghZOlPAwrBWnavsiEpB7FAdSDSdd1V
-	RimcUBK1BXvGhEdYUHSjWVI531ApYLJ13YY898PipCtIhliPkJpLTzXw5fcPgx9biys4A2A5eFx
-	ZXzBF8pu0th8umZ/6S+axwSvBuWDaC2IJbZanrkQ2quOEqTzRLUNRZpwjvql+eRA+gtHp6fo/fq
-	u7O+VYe794V5JOx7Evivn2ZZ5S/sCHozurTS5HYyL6wjYnyUUA2E8ihdaOW+LPbn/x0a/zh5qbZ
-	QfJ7MwPTslhrPK9WWjal/HXNpSsdEA3m95in4jrsYCkGUa5I/sTHd51Kx+rzbOPGgNpB7u7vFet
-	gQJ3foisqaj4FB1j6u1AErUaHlCv++4ri7X9MeaesjbYP16TLUCB5+vFQlzIsO6G1kPlEJSyXrS
-	pLCoNftWPhZ8T52sN0S1uVp7gCwjbXEuJUDpQ+Ru8UqiAzVXpl6Tht1ec2I=
-X-Received: by 2002:a05:600c:a11a:b0:4bd:7f96:5eff with SMTP id 5b1f17b1804b1-4bdcf8914f9mr28300785e9.10.1797942087960;
-        Tue, 22 Dec 2026 04:21:27 -0800 (PST)
-Received: from [192.168.1.50] ([81.196.40.230])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm232669165e9.1.2026.12.22.04.21.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 04:21:27 -0800 (PST)
-Message-ID: <4b275bd5-8a44-42c6-9388-ff1e7feb0cb9@gmail.com>
-Date: Tue, 22 Dec 2026 14:21:26 +0200
+        bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
+        b=TXPlLBrbsax7vphjJszmKV0K3Ja5I0DHIm6TbJx62xN/+m2/NVTLXeE42SpitB5L1I
+         TZPmWxi/JHJS0YSQ/dHj+hjSMtPJDroECeUwdeUhpF3HHPN+PfQVypAspD51VSKUo//r
+         w+JIz3U3lPW/0XpOKjTNnwNeWTy6E11suj0k629WPMfTpPr7DDsnQCIuJ97z2cb4gQUS
+         cBsa+MoVQsHPiJcpjB+0ZaQlhNWUYGc45V1IiaivcUe9BmwkiK/4ap0a06DhyEg+EI0p
+         vCeJiqN0r80zeAs4c8NYxLfLJ8c+H1h9GwZtor7nh/VzOCWXj5s3euWuejMxuBGUX1v9
+         e9Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797942622; x=1798547422;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
+        b=z2ERWoEgdeQa9DJdwVlAj0EhaKlUfj62LMLmiXpEpuS9VzrQX2BAOs2Qkk0y8VpCvB
+         TvAb0Ty+c2oQzlnWDRRJZ2V/lGHKYHjg675vrArL5fevuU7IG0wUFmga2aSrIvREv+ut
+         ajmmKnaBLkxNuASl6+OF9QRb6vtJavgLNfDGG2DpJ3s3pB6Ywp1LjtswIOGTNuBGjjEA
+         93jxbSpyYnsZHSJKYggQmNMX29jNO+u2u/4frp4itTwzYDcQqyrUsj4vT6NamLUTYkrv
+         8KSTbavLyQpge1SSvpKHquOwVrlf0UT6Q/Do+3Ny6mPWIltbqJBl4Mev1K8r5TbVVatH
+         mISg==
+X-Forwarded-Encrypted: i=1; AL+hErE52BpM0Cw55pir8MeW3FTnfqZ2fV9BxZ+AOzFD751LswvodzYZhBb1dxUdXK0B+o34x6pxDLQF9z7gL93WgQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPX/YlsUJtHnd8uVUFxZx4TybgiGQvmiP2WWC1OFuXGF+PIDw/
+	PHzmAy+U3GwZGSJ/UTpGGknT8hYrU7LjL8vmHG9wSnvHKRp+v6BqJtZf
+X-Gm-Gg: AZFdTZeF3WXtkYaq6iLe1Va2ox7TJ839opE5ZSk13HCFIC55J1hw11FYXdxXF1CMVuR
+	xbd6oX5pmtjv5z6HMkAFcIzn/vbwfbnVKqxXJpkNA+7Q/NoZlpPoRyC0BFJm/b+ivjS4vO0EbSO
+	Z3ivxEE01T18GiZsuO6ukBUX/cw2AW+mWu7R7gM9BX4haBy/HjzBb/+e6fMznknM/tWWZ1dw4Le
+	AhYGjOIYjuiXTXIzKMcFaPh/DRauD5kxBp/zCrKLHFHljmnjaHegwtNW/+nZinKf93p1PM0SJ99
+	y5kpPVPaUpROi9emhPG+rnA0m6iPZkOpp8PCWc9jEIIOtt/VtbdX55u9iIQsgFlei7U2epUNXPJ
+	NA4v7mReT/fE5azDH7TLgimxWWm5g0hlNwgNxDt0VErXUEbMZi2XrYTG1Cx5g8UGCqJ4OAI2p3h
+	+JPrbWmuIEVMtK3zX65I36/xLDfvbGz3vUSepN9ddehWmtQ74clQTyBeZmDBUMisx1FwM4z/El1
+	8/N31sDwormfrx9/lJrDD5uO969Lb3AM8EggQu5JSrE03OcSPbHngvqvnbVUgk8kEFLne7gWhw2
+	XG0RN4405WON4eF8F/Qy1mfotmxNfF/00cFkl/uZE2pkewr0UMTADZuwi33DeQ==
+X-Received: by 2002:a17:907:94d5:b0:c33:923b:ad51 with SMTP id a640c23a62f3a-c59ea934c87mr119638166b.45.1797942621596;
+        Tue, 22 Dec 2026 04:30:21 -0800 (PST)
+Received: from dev.Default ([2a0c:5a86:4d07:5000:3c0f:a5ff:fe86:2946])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ca89sm242218466b.68.2026.12.22.04.30.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 04:30:20 -0800 (PST)
+From: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
+To: Navid Ghahremani <ghahramani.navid@gmail.com>
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	han.junyang@zte.com.cn,
+	stefandoesinger@gmail.com,
+	nbd@nbd.name,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH net-next 0/5] net: ethernet: zte: zx279128s: offload flows to and from WLAN interfaces
+Date: Tue, 22 Dec 2026 13:30:18 +0100
+Message-Id: <20261222123018.594250-1-isasmendi.agus@gmail.com>
+X-Mailer: git-send-email 2.30.2
+In-Reply-To: <20261215074111.741074-1-ghahramani.navid@gmail.com>
+References: <20261111144426.1321237-1-isasmendi.agus@gmail.com> <20261215074111.741074-1-ghahramani.navid@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -90,77 +111,85 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: rtw89: 8851bu as AP on 2.4 GHz stalls, station RSSI stays 0
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>,
- Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org
-References: <20261221171525.98755-1-pepe.schlehofer@gmail.com>
-Content-Language: en-US
-From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-In-Reply-To: <20261221171525.98755-1-pepe.schlehofer@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 21/12/2026 19:15, Josef Schlehofer wrote:
-> Hi Ping-Ke,
-> 
-> I use a BrosTrend AX900 (RTL8851BU, 0bda:b851) as an AP on a Turris
-> Omnia with OpenWrt main (kernel 6.18.64, backports 7.2 plus a few rtw89
-> USB patches from 7.4, firmware 0.29.41.5). On 2.4 GHz channel 1 the
-> client connects, but pings take seconds or get lost, the client reports
-> beacon loss and the driver logs "timed out to flush queues" when the
-> client leaves. The same adapter works fine as a station on 2.4 GHz and
-> as an AP on 5 GHz.
-> 
-> In AP mode the driver never gets an RSSI for the station. phy_info
-> shows "RSSI: -110 dBm (raw=0)" on both bands. With rssi_min at 0,
-> rtw89_phy_edcca_get_thre_by_rssi() falls back to EDCCA_TH_L2H_LB and
-> the driver logs "EDCCA_th = 66", which I read as -62 dBm. The EDCCA
-> report on channel 1 here is around -60 to -66 dBm with the FB and p20
-> flags set, so the AP hardly transmits. I don't know where this energy
-> comes from. The client is an RTL8922AU on USB 3 on the same board.
+Hi Navid,
 
-USB 3 is a well known source of 2.4 GHz interference.
+Thanks a lot for the review, the tests and the fix.
 
-> 5 GHz is probably just quieter here. When I disconnect the client, set
-> bit 0 (RTW89_DM_DYNAMIC_EDCCA) in disable_dm and connect again, the
-> threshold should stay at EDCCA_MAX, and I get 20 of 20 pings and about
-> 100 Mbit/s both ways. With disable_dm back at 0 the threshold goes back
-> to 66 and the delays return.
-> 
-> The RSSI stays 0 because the PPDU status packets from this chip come
-> with the short RX descriptor (long_rxdesc 0), and
-> rtw89_core_query_rxdesc() returns before it reads the mac_id. A debug
-> print shows mac_id 0 for these packets, while the station has
-> mac_id 1, so rtw89_core_rx_process_phy_ppdu_iter() never matches. In
-> station mode the AP has mac_id 0, which is why it works there.
-> rtw89_core_rx_process_mac_ppdu() takes the mac_id from rxinfo_user
-> only for RTL8922A and RTL8922D. The RTL8922AU works as an AP on
-> channel 1 in the same box, which would fit. As a test I did the same
-> for AX chips:
-> 
-> --- a/drivers/net/wireless/realtek/rtw89/core.c
-> +++ b/drivers/net/wireless/realtek/rtw89/core.c
-> @@ -1989,7 +1989,7 @@ static int rtw89_core_rx_process_mac_ppdu(struct rtw89_dev *rtwdev,
->  		/* For WiFi 7 chips, RXWD.mac_id of PPDU status is not set
->  		 * by hardware, so update mac_id by rxinfo_user[].mac_id.
->  		 */
-> -		if (chip->chip_id == RTL8922A)
-> +		if (chip->chip_id == RTL8922A || chip->chip_gen == RTW89_CHIP_AX)
->  			phy_ppdu->mac_id =
->  				le32_get_bits(user->w0, RTW89_RXINFO_USER_MACID);
->  		else if (chip->chip_id == RTL8922D)
-> 
-> With this, channel 1 with the normal dynamic EDCCA gives 20 of 20 pings
-> (avg 3.8 ms), 102 Mbit/s up and 109 Mbit/s down, and phy_info shows
-> -30 dBm. It was one run with one station, and I only have this USB
-> adapter, no AX PCIe card. The code looks the same in v7.4-rc3.
-> 
-> Is the mac_id in rxinfo_user valid on AX chips, or should the short
-> descriptor case be handled in another way? If this is the right
-> direction, I can send a proper patch.
-> 
-> Thanks,
-> Josef
+On Tue, Dec 15, 2026 at 07:41, Navid Ghahremani wrote:
+> With the AP as a port of br-lan the stations send to br-lan's address,
+> which is in the table, and your patches work as they are. I guess that
+> is how you tested.
 
+Yes, I tested with the AP in br-lan.  I'll fold your fix into patch 4
+with your Co-developed-by and Signed-off-by.
+
+> Towards the client it saves nothing I can measure: delivering from the
+> ring to the AP seems to cost about what the software flowtable costs
+
+My numbers were against the CPU path without a flowtable, I'll add the
+software flowtable to the comparison.  In that direction the CPU still
+does the whole WiFi transmit, and it runs in the NAPI poll of the ring,
+so I would expect it all on the CPU that takes the ring interrupt.  That
+may be the load you see on CPU0, but I have not measured it.
+
+> in hw mode TCP from the client had 25 retransmissions in 15 s with one
+> stream and 100 with four, against none in sw mode.
+
+I have not measured retransmissions yet, I'll look at it on my side.  If
+you run it again, does tx_busy in wlan_state go up?  That counts frames
+dropped because the ring was full.  It was 0 in my runs.
+
+> I think the reference has to be taken inside the RCU section, and
+> netdev_hold() with a tracker would be nicer than dev_hold().
+
+You are right, I'll do both.  I'll also refuse an interface that is
+already being unregistered, or it could be bound after the notifier has
+run.
+
+> Maybe the WLAN part should get its own Kconfig symbol that depends on
+> CFG80211 and NETFILTER_INGRESS, with stubs when it is off.
+
+Agreed, I'll do that.
+
+> The marker in skb->cb[40].
+
+Agreed, I'll look for a way to do it without bytes in the cb.  My first
+idea is to deliver those frames with netif_receive_skb_core() from the
+poll, with a per-CPU flag that the hook checks.  I have not tried it
+yet.
+
+> It only checks that 20 bytes are there, not that ihl is at least 5 and
+> that the whole header is inside the frame.
+
+Will fix.
+
+> Is there a bit in the descriptor that says which layout it is?
+
+Not that I know of.  In my test about 100000 injected frames came back
+and all of them parsed.  I'll count the two offsets separately, and if 2
+never shows up I'll drop it and the guessing with it.
+
+> Two small ones in zx_eth_rx().
+
+Will fix both, the constant and the dma_rmb().
+
+> a small hash table would do later.
+
+OK, I'll leave that for later.
+
+> did you ever see a tagged frame go through the ring?
+
+No, I have not tested VLANs on the WiFi side.  The hook needs one more
+check there: the stack removes the tag before the ingress hook runs, so
+a tagged frame with the same addresses and ports as an offloaded flow
+would be injected without its tag.  I'll make the hook skip frames with
+a tag.
+
+> When you have a version on top of the new series I will test it again
+> on my unit.
+
+Thanks, I'll rebase it when your series is out.
+
+Agustin
