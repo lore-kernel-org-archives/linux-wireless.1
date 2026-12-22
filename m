@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797955712;
-	b=tWh8J7Gd5cyDstUgUmeIHNv2Cjb9Hm/D64V1Zr37qi1GYJic6EIPqSkLB6wwMUf1FL/c
-	 49bBeQBno19JcqKrQA43lubqSURCpS9ZtBS6Cs1jCV/RWltl1e/+jCzVvPcpIurfMR3ol
-	 BxkDKmtvBYP+/cSdQzSvQp/0YxNxqxH3MDEzXSzmxfdIIrv4OP3jbfyj7KdnH4K7gbO6U
-	 9QU8ClN6MGLLGcCQy8XeBcKDc1fb/930FIfoPpUFnp00yXSygwTvnUYP7rBg7Icy8ojZ8
-	 I3wkBZRo/KYV6GQBH7YYGkIn4jrH+MyneD8+yt8CpgLhwnfikPd+WCjV22MVX+LZcsQ==
+	b=JIW2t8sdykWbGpvDH8ijEcd5/UuG3/ZwD/DljvQLbegxqXkoVO528AYCMgK1CLE6x85e
+	 95RRfO0PcywaJzoS5q9Fzv0d7upOis62S/d3+dZtTLiBxgQfC290q2ZRwZlFAb4yMWXyF
+	 gq283KYnL9ALLZBojJy7b0xByydMqVVU2ItIK7uzPZjEQJl/uedOn+ngtoIc9cYNjFCk2
+	 7db6shw35ZOR0xy5ROcpl3hV9w8ynIAWz+UUn+ZM0SrHsqVL4UPGEwvccPBZVqBUEvymG
+	 37UVuawnfaM8WhA34tI/Xv2Ax8B4cWROn38tHWWUb5S8ou0Gq5wrZQ6DUr/m6WTorJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797955712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5yXOZ5aq5+Mu/9jUyUUOx6NsSRORNIE5+ScpTLFsVLM=;
-	b=v0aTkoqGOz+vGLhcDQ7/1mCHkyWVrwmqFM2g2tdcPLF7SDZEpeqU8YtS6DR8ReAzD4Hz
-	 8f1VCh0Xhg60xKDGjkTU6KfrDAd4o8Nmkfoz8eugrxrmMLqavfT+/6bL5Q1p+UBd0yhnB
-	 RT8+ZZ+oh8f4BY+e1rCHbgzYICqjujDKE2xsvmQQLxdmdLLg+jCI5IIfCLNYCBIXYQV0y
-	 7TAFjWqfL0Sxw3T08KyZUeF4/iicKmhpCyfUmDr8z/Kz48ziCEMZbbpDz6C+zPdYSdkdE
-	 dpD2Rd5ZQQizEEVzrLnvzvVRgGr9uI9syD69z4CN/Kmx1S0EbU4vMKXzrBsBqz5HdjQ==
+	bh=4XDawZVSZXdiJH8tbKsEGV1fflSuiXraG0rRwty9dlU=;
+	b=mHWCX98xTxX1qUfapKfyp7esHSAp4NDF/Njfm1fdu7kZeBYTTHU9mkfjno/nUUFVfLNK
+	 gazOxMPwHWqNK54TYsPtQ2fd+4dp1NXp5mzh7Pg4RbckZTvITG1iGDeX/PcRVPQ+jAqkA
+	 PwMVlQ7y+OUGGmEjM3TQY8HlcmTCaAWfCIScYxmtuOS21xXZxafLlHqUUp7wBRq1OB+k5
+	 XR+6Q1oByFQ3QLeUGpnTpRAwlP+4DCm/XHvQg5dBum4LzffkjDBRAVkm6zbwfmQZYbSvW
+	 1hCS1Wg74l3CBXfW5tX7c7u69xYLltDL1ceUAZVS5zrPXn6nW1KBoCbOBIcJQX3VT0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJBIDklG;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sp3pYrgR;
+	arc=none smtp.remote-ip=209.85.208.54
+Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA7F760A383D
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 16:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA7F760A383D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 772D360A5BD4
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 16:08:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 772D360A5BD4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gJBIDklG
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c8e6b96538so1001188a12.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 08:08:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sp3pYrgR
+Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6c9883dbd62so1243492a12.0
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 08:08:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797955710; x=1798560510; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797955711; x=1798560511; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5yXOZ5aq5+Mu/9jUyUUOx6NsSRORNIE5+ScpTLFsVLM=;
-        b=gJBIDklGw6y9LcGyEewQxgh5U0WaF50QAPbIid+Qy43WXSNpnGcBvIDxshaxp/aJQO
-         NdvMDIpiCbQM1qvjmrq1moZnQfyr0q1mMB/c7PYvjG9gOi/Cpkf4Z0rmhzBHWmGfvPko
-         DOsOOXTV5Hj9+RwoGjVlx5Kpzh9m7VAcI+dQjjwU3q08BTlxYpVl7VfJyls9WiWzXtSY
-         i+7uxcdX3bN/YD0MQYet3QxNf49jv3Z+ExNQFdkmN/zSSiWgXSO3W/Qodylr1Exicys5
-         IsfupfWcd17PIXsufAM2pYrZ0CaIOUtpYeVq+vMCxwr/lHqdU6ezmHW0GX+Yw8kAZErX
-         cdNg==
+        bh=4XDawZVSZXdiJH8tbKsEGV1fflSuiXraG0rRwty9dlU=;
+        b=Sp3pYrgR1yXqDnbZiGuRghtJZtjx0/SLCw2565+JkSnzIl5Dwlsxq7ZeopVxOPEYLn
+         pJDlEF52rIFfqucYFRpxBEwPqaetYnly3ZYAnzCwD1w9YOsPP0y7GwOm2/US8/IJBmwx
+         4KK3A7fUwkToDmCYQIO5OhPEXJ/IQSLK5NOiNWVC4Jh5iirTQYWPjjt1QfcW3i3+kFyK
+         5wMb0qOAe3rmK5ZrShRsXKTY+xhIOebMRBVOexoGTL1inE2rrsfpmuIlTx//F3YO0e+l
+         kxD8BUt94IcxYkdiTPkgfcpJCw/chibwNLqmbcXjOQx0Tr35MdTmoO9S3ZelGk1VLCYW
+         xXng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797955710; x=1798560510;
+        d=1e100.net; s=20260707; t=1797955711; x=1798560511;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5yXOZ5aq5+Mu/9jUyUUOx6NsSRORNIE5+ScpTLFsVLM=;
-        b=yxdIbUoo2NigLM8cFdUyWXSv16JU66+8cdQO/uKGYH3pKEuZlaz+9g4ZWGdIzf+yqQ
-         P7yNkFa13M1z45AFD0+t+0w9MDfWsXxmQk3OUI1Txwe2PvqRS3TyX4pXC5++tkx0I7Vl
-         DIW1rzU4/vhhfMc2fSGLi7aJNQvzu8ZmNat6HcjcvW9hvQ67m46S4DV80MU6Dj57/QMq
-         h/nfDcYOHLYmDXzIIsZXHgDZiL7vt8GSJxgvC4BgHbvd/7cKIJ5BEDZkzX5Omn2Djeq3
-         d1+x0dmjSfpHo8OaU1ryRVZn3Tp+s2/NZJziKIUJDIRBrHEQno7f16K+pEW7etrPjkIo
-         BKMw==
-X-Gm-Message-State: AB4q+uGwapD6R00Hsj3dW7jGtmLi97YFCIEHo/tq8u8C4XAQJj434RTO
-	m0f9mu4zJnuiYHxHwJCPWnkC0eYdaf7opcGbnVZQCJ9QPUFgP1rOd9Dcqsg9sDtpLSk=
-X-Gm-Gg: AZFdTZdonTU630RlwAzFJIsPvh6efW5C8L/j+e0inzYS97pp9SDrTibfs3SFjYKkhzp
-	+Xx2yzeN5WyrSmq6X3tlmKKAlXcmjvvQ69KS4X9OUEYLXHRspsmOAbO+KcMUlPWVqvDzL5BwzUP
-	nxNtgwR/3nwwT0IR5ykP/6WycXRuXA8NF4xeiVaSsJTe+Zb6PwB7cz76o0paCpmzHTOIW2qXkZ0
-	e/lEvJykMCa/g9rKlCNNYsFBnMoqcV4t6uoP8TeMtcvyBxG6a/kO6U8Ipb7hXJfR6lAKpkHX8zN
-	7TMbUHyun/4eQWUi4/HbBK+KzJFyaGgWoNRI1d0e8VVKuSdgq6SxHP6w8ZdKam13QGeha0r83/J
-	kxDw36TP250W74nhAJlRtd474AqZoEFcKT/yBk+oYlN4WaR7epNttVfQ0Aj5N4GTNCmg43Kf1WL
-	5QV7PYB2Yt/GQDLr3BgbXZmi5zv4OSzE3ATCWNa5/huqWFjg7JaNElQriKPNKTyRCIWH4VYJ/f2
-	bRsPkOV3js6aFNYEz1kXIjIKDj5TU2qkj4fowKL/y4kRsD4pEGW31VBkkOI8l4STC0rvp3rJ+Vt
-	AyeyTVmisa5DRYfqukS9QmBq4bSt51HfvO7JE2wuo64wyb8PaljVnreWseKP/Tk4dFsgc6FqJzy
-	d
-X-Received: by 2002:a05:6402:5114:b0:6d2:95aa:b8d with SMTP id 4fb4d7f45d1cf-6d2ff9c7777mr1522809a12.27.1797955710179;
+        bh=4XDawZVSZXdiJH8tbKsEGV1fflSuiXraG0rRwty9dlU=;
+        b=icEAzDUuhvmMwtVwFHZyceQjXogxsCvJCkQjSPO8sMvTdGiEEEr50/RoetVJyP7YJL
+         67DjneVM60pXEMsB8S4nP5tczOD8xUxi2lkLW19qTvJVmR02iJ+gC7vR1/4VALHlkaQL
+         o8/vsiGnEUK9fBwYH7HmI5AGchuIqUQ5PpTALn6LnvnHOrvzplU3JuFowSyZ4hmDtF5i
+         kW8o4zDyPWUVFqbF37GAaW64i/ujC4PhJIOIeTpdRSOMn3wmT541uoviw/tiBQ9f8pZp
+         DhIV6+MsA4PtKWDLZ+H/9JelHE4efjC0ubbGLOlxE05lnYwa/23gJFhMnuEmVW4rZc+H
+         lVqQ==
+X-Gm-Message-State: AB4q+uGXiX96XCnpuW5u0Cm/vidDbhCzdrRGmpe3CcgEfprU77lkD/LD
+	0V8WtsldezKBFnGH+WTFw4berEmGCsN0HJsynClfCzEAet1bsNYR0++YahtlKO2fsJk=
+X-Gm-Gg: AZFdTZcWVAkZ1G3cpRO9R01RNEQdAsIzjq0nCq8bvM8ZVvd+Vo6sbYwOcIrHm0/nbE8
+	z23Cq94yQ23AE57N/49WcRD/FWxcb7lwhGVFWCmTAsMBwlc8kG2fKtQXmbZlGcrXquWtbOoIvMF
+	WbQ9nToGGSEHnfmHMlL1nADiaabnbuKuG6ZBurwAfC2cULEDgIh7TAUQmMsEt7lkB6+qDa11qyv
+	4ezKxpQ7rsvWX3aRraHNRAOwSmqqI8CGrXGHmWq6X7Jw8OCBp1ZAS4RXl6u/32i8dFdkGyACa2z
+	UJ+iniFXeOpG7klgUNkL5Y0cRFYUTmbr52qBPjBjsshpwP0ldppKbKNlqyH2TKuT1EtlbzD9uRF
+	US/x4AxBDEZIe0vL+EVNPs+Tjo3ut7uyONRZBsO6PJ2qf9aEcobfugu3IvAMsTpWtJgMvRnAqzG
+	Pite4bLAQM7AuEf2bT/Wpdl/Q7gmI9dvaPBui0UfvhS6gdrHX+sL9H5F1xHI+sFnKfEFRZOwQgH
+	Nd97LWeAvHsAYbOdzrT7evYNDrPvRFbBTZXSQKXqScXVO9u6i55jVhwo8miM/Cf2TMvhsA4nhXX
+	6CTKM22WWt5O28I16TvGRggLarFv7+oaz64ke5EUZPnwLAJSdWLljG6T/QOdfWtEDWoq87UQjbo
+	T
+X-Received: by 2002:a05:6402:11ce:b0:6d3:e9b:f3a5 with SMTP id 4fb4d7f45d1cf-6d30e9bfc30mr1310632a12.39.1797955710831;
         Tue, 22 Dec 2026 08:08:30 -0800 (PST)
 Received: from kordpc.lan ([80.248.138.39])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm793765a12.18.2026.12.22.08.08.29
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2c935e5a7sm793765a12.18.2026.12.22.08.08.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 08:08:29 -0800 (PST)
+        Tue, 22 Dec 2026 08:08:30 -0800 (PST)
 From: Kordian Chmielewski <kudzo51@gmail.com>
 To: linux-wireless@vger.kernel.org
 Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
 	brcm80211@lists.linux.dev,
 	brcm80211-dev-list.pdl@broadcom.com,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH wireless-next 12/13] wifi: brcmfmac: add the version 2 scan parameters of PCIe-IPC firmware
-Date: Tue, 22 Dec 2026 17:08:15 +0100
-Message-ID: <20261222160816.946121-13-kudzo51@gmail.com>
+Subject: [RFC PATCH wireless-next 13/13] wifi: brcmfmac: pcie: add the BCM43684
+Date: Tue, 22 Dec 2026 17:08:16 +0100
+Message-ID: <20261222160816.946121-14-kudzo51@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222160816.946121-1-kudzo51@gmail.com>
 References: <20261222160816.946121-1-kudzo51@gmail.com>
@@ -101,175 +101,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The BCM43684 firmware reports version 2 of the scan parameters, like
-Cypress firmware does, but the layout is not the same. It has the fields of
-version 1 first, followed by the version, the length and three new fields.
-With the Cypress layout, every scan fails:
+Everything the BCM43684 needs is in place now, so add it to the device
+table. Both radios of the TP-Link Archer AX6000 v1 have this device id.
+Broadcom's driver knows others that depend on the band, which I have not
+seen.
 
-  brcmf_run_escan: error (-52)
-
-Add the layout, which is wl_scan_params_v2 in wlioctl.h of Broadcom's DHD
-driver (ISC license).
+The driver needs the firmware as brcmfmac43684-pcie.bin and the NVRAM file
+of the board as brcmfmac43684-pcie.txt.
 
 Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
- .../broadcom/brcm80211/brcmfmac/bus.h         |  5 ++
- .../broadcom/brcm80211/brcmfmac/fwil_types.h  | 24 ++++++
- .../broadcom/brcm80211/brcmfmac/scan_param.c  | 76 +++++++++++++++++++
- 3 files changed, 105 insertions(+)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
-index ad37f766a135..4159db562bee 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
-@@ -197,6 +197,11 @@ struct brcmf_bus {
- void brcmf_bus_cancel_reset_work(struct brcmf_bus *bus_if);
- void brcmf_bus_allow_reset_work(struct brcmf_bus *bus_if);
- 
-+static inline bool brcmf_bus_is_ipc(struct brcmf_bus *bus)
-+{
-+	return bus->proto_type == BRCMF_PROTO_MSGBUF && bus->msgbuf->ipc;
-+}
-+
- /*
-  * callback wrappers
-  */
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-index 37d9414546d5..3c98bd30b010 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/fwil_types.h
-@@ -461,6 +461,30 @@ struct brcmf_scan_params_v2_le {
- 	};
- };
- 
-+/* Version 2 of the BCM43684 firmware, wl_scan_params_v2 in wlioctl.h of
-+ * Broadcom's DHD driver: the fields of version 1, followed by the new ones.
-+ */
-+struct brcmf_scan_params_ipc_v2_le {
-+	struct brcmf_ssid_le ssid_le;
-+	u8 bssid[ETH_ALEN];
-+	s8 bss_type;
-+	u8 scan_type;
-+	__le32 nprobes;
-+	__le32 active_time;
-+	__le32 passive_time;
-+	__le32 home_time;
-+	__le32 channel_num;
-+	__le16 version;
-+	__le16 length;		/* of the structure with one channel */
-+	__le32 scan_type_2;
-+	__le32 ssid_type;
-+	__le32 n_short_ssid;
-+	union {
-+		__le16 padding;
-+		DECLARE_FLEX_ARRAY(__le16, channel_list);
-+	};
-+};
-+
- struct brcmf_scan_params_v3_le {
- 	__le16 version;
- 	__le16 length;
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/scan_param.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/scan_param.c
-index 43e0fd16f1ad..2b5372ba9a43 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/scan_param.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/scan_param.c
-@@ -8,6 +8,7 @@
- #include <linux/string.h>
- #include <net/cfg80211.h>
- 
-+#include "bus.h"
- #include "cfg80211.h"
- #include "core.h"
- #include "debug.h"
-@@ -235,6 +236,79 @@ brcmf_scan_param_get_prepped_struct_v2(struct brcmf_cfg80211_info *cfg,
- 	return params_le;
- }
- 
-+static void *
-+brcmf_scan_param_get_prepped_struct_ipc(struct brcmf_cfg80211_info *cfg,
-+					u32 *struct_size,
-+					struct cfg80211_scan_request *request)
-+{
-+	struct brcmf_scan_params_ipc_v2_le *params_le;
-+	u32 params_size;
-+	u32 n_channels;
-+	u32 n_ssids;
-+	u32 length;
-+	u8 scan_type = BRCMF_SCANTYPE_ACTIVE;
-+
-+	length = offsetof(struct brcmf_scan_params_ipc_v2_le, channel_list);
-+	params_size = brcmf_scan_param_tail_size(request, length);
-+	params_le = kzalloc(params_size, GFP_KERNEL);
-+	if (!params_le)
-+		return NULL;
-+
-+	params_le->version = cpu_to_le16(BRCMF_SCAN_PARAMS_VERSION_V2);
-+	params_le->length = cpu_to_le16(sizeof(*params_le));
-+	brcmf_scan_param_set_defaults(params_le->bssid,
-+				      &params_le->bss_type,
-+				      &params_le->channel_num,
-+				      &params_le->nprobes,
-+				      &params_le->active_time,
-+				      &params_le->passive_time,
-+				      &params_le->home_time);
-+
-+	if (!request) {
-+		length += sizeof(u16);
-+		params_le->channel_num = cpu_to_le32(1);
-+		params_le->channel_list[0] = cpu_to_le16(-1);
-+		goto done;
-+	}
-+
-+	n_ssids = request->n_ssids;
-+	n_channels = request->n_channels;
-+
-+	if (n_channels > 0) {
-+		length += roundup(sizeof(u16) * n_channels, sizeof(u32));
-+		brcmf_scan_param_copy_chanspecs(cfg, params_le->channel_list,
-+						request->channels, n_channels);
-+	} else {
-+		brcmf_dbg(SCAN, "Scanning all channels\n");
-+	}
-+
-+	if (n_ssids > 0) {
-+		char *ptr;
-+		u32 offset;
-+
-+		offset = offsetof(struct brcmf_scan_params_ipc_v2_le,
-+				  channel_list) + n_channels * sizeof(u16);
-+		offset = roundup(offset, sizeof(u32));
-+		length += sizeof(struct brcmf_ssid_le) * n_ssids;
-+		ptr = (char *)params_le + offset;
-+		brcmf_scan_param_copy_ssids(ptr, request->ssids, n_ssids);
-+	} else {
-+		brcmf_dbg(SCAN, "Performing passive scan\n");
-+		scan_type = BRCMF_SCANTYPE_PASSIVE;
-+	}
-+
-+	if (request->flags & NL80211_SCAN_FLAG_LOW_PRIORITY)
-+		scan_type |= BRCMF_SCANFLAGS_LOW_PRIO;
-+	params_le->scan_type = scan_type;
-+	params_le->channel_num =
-+		cpu_to_le32((n_ssids << BRCMF_SCAN_PARAMS_NSSID_SHIFT) |
-+			    (n_channels & BRCMF_SCAN_PARAMS_COUNT_MASK));
-+
-+done:
-+	*struct_size = length;
-+	return params_le;
-+}
-+
- static void *
- brcmf_scan_param_get_prepped_struct_v3(struct brcmf_cfg80211_info *cfg,
- 				       u32 *struct_size,
-@@ -394,6 +468,8 @@ int brcmf_scan_param_setup_for_version(struct brcmf_pub *drvr, u32 version)
- 		break;
- 	case 2:
- 		drvr->scan_param_handler.get_struct_for_request =
-+			brcmf_bus_is_ipc(drvr->bus_if) ?
-+			brcmf_scan_param_get_prepped_struct_ipc :
- 			brcmf_scan_param_get_prepped_struct_v2;
- 		break;
- 	case 3:
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
+index cc4bde5236b5..40986c83764d 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
+@@ -71,6 +71,7 @@ BRCMF_FW_DEF(4365C, "brcmfmac4365c-pcie");
+ BRCMF_FW_DEF(4366B, "brcmfmac4366b-pcie");
+ BRCMF_FW_DEF(4366C, "brcmfmac4366c-pcie");
+ BRCMF_FW_DEF(4371, "brcmfmac4371-pcie");
++BRCMF_FW_DEF(43684, "brcmfmac43684-pcie");
+ BRCMF_FW_CLM_DEF(43752, "brcmfmac43752-pcie");
+ BRCMF_FW_CLM_DEF(4377B3, "brcmfmac4377b3-pcie");
+ BRCMF_FW_CLM_DEF(4378B1, "brcmfmac4378b1-pcie");
+@@ -115,6 +116,7 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
+ 	BRCMF_FW_ENTRY(BRCM_CC_43664_CHIP_ID, 0xFFFFFFF0, 4366C),
+ 	BRCMF_FW_ENTRY(BRCM_CC_43666_CHIP_ID, 0xFFFFFFF0, 4366C),
+ 	BRCMF_FW_ENTRY(BRCM_CC_4371_CHIP_ID, 0xFFFFFFFF, 4371),
++	BRCMF_FW_ENTRY(BRCM_CC_43684_CHIP_ID, 0xFFFFFFFF, 43684),
+ 	BRCMF_FW_ENTRY(BRCM_CC_43752_CHIP_ID, 0xFFFFFFFF, 43752),
+ 	BRCMF_FW_ENTRY(BRCM_CC_4377_CHIP_ID, 0xFFFFFFFF, 4377B3), /* revision ID 4 */
+ 	BRCMF_FW_ENTRY(BRCM_CC_4378_CHIP_ID, 0x0000000F, 4378B1), /* revision ID 3 */
+@@ -3642,6 +3644,7 @@ static const struct pci_device_id brcmf_pcie_devid_table[] = {
+ 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4366_2G_DEVICE_ID, BCA),
+ 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4366_5G_DEVICE_ID, BCA),
+ 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4371_DEVICE_ID, WCC),
++	BRCMF_PCIE_DEVICE(BRCM_PCIE_43684_DEVICE_ID, BCA),
+ 	BRCMF_PCIE_DEVICE(BRCM_PCIE_43596_DEVICE_ID, CYW),
+ 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4377_DEVICE_ID, WCC_SEED),
+ 	BRCMF_PCIE_DEVICE(BRCM_PCIE_4378_DEVICE_ID, WCC_SEED),
 -- 
 2.56.1
 
