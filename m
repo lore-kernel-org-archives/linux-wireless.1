@@ -1,106 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971614;
-	b=Irih2KhQgYnVZ7qccZ586DNwa/Q3jzFuEyVG++AgSnsecNjPwVFmqV0PdpA8d6SyYE3C
-	 8A0LQeQrJnbGFTYrJDNMeNQ/sHWbOmqw7XxPXXyVE+khCBHXXJc2ety8aOazT420wB4aR
-	 EflySFLPtk9Si5B207ewpqupgTnfYURnKwhtzhy/5KNnJoD6rupWYW3bkGiPIWIOcONeY
-	 1824t0OANRu84HV2HOIAo4/3FuISb8Iaom/OWO5P8YyUHqdvd9SB6vuN8lEQxtTv2k3dB
-	 XFZLSAA9Ie3LnI3Anp23dzMRbYBEB4xcWhBvO6qSIj5P4PEJAgzs7me/1AjPDyI7mGQ==
+	t=1797973588;
+	b=KEIRzP9HLJPTrnNQlsW/kH8K/aCMU2J+FRHiKzblj8LPMAMb0qPoUtyy5LTQR9V3wwSU
+	 AIvfa6bNYf1/CEdmGaHeWQiseyryrBglafdcS7QX6rcx6nB6g4gPRynCZlUvwMHixNpQx
+	 j97PkUZ3fJcAtvxf9ID8Zszz3z/sJYwP7D/BNYd9nTpnZumxktRF+Mp827XUFzpsxG686
+	 kIgM1jvSqMI6jVva8xw/u2xFog3JMXN1EB9e8XiB6XP7Yd1egeHN+n3KU6IQyGK2OAxxc
+	 NF9xg2o/dxXZNi03eYGWmNYpq07vYvWmEjGAwSJscqJ65d+iciGAXBMaFbiCsT7QOXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973588;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=O/TxM5zQRUBnw8SHtXNYpoI7raU7A5tYv7a7KU6Bh6s=;
-	b=S7/1SgyDkSwJCf3bpHTQlHt+zSDO8avADC1wXBKLR5+YZBk1atE+CK3fUJdtmZeiBjR/
-	 NKLKASO+8Mgu181t9vfvmHRQWfYoPj0G0lHjTlmMlzjiv5yEH6yczC6eA5Mz2eIG1dzWY
-	 c0ITdYt9AGYmuAYjwQbTCcm0sQwEYp4HJas1/1OG2g9xuAv/o8EONCXdWSirAhppuxbR7
-	 8W5BBCA7qsEa9AWjNNUwR2TWpwH9yhPHo8lyeWwmdqX/QKS9o3uHyJn17I+syMpQvyY9r
-	 8losGPHMn7PMf5e2v2fmaPokwBoplhtHdihIJZ0mT8gyluErGO3Nk0KEnRU0k1EafUg==
+	bh=nvLN5dcTVTUaAauWmT3WkkmwY/NHDpGMaXgkJDIJhtw=;
+	b=NW++h2aZkvRHAKFFvebC0mUnCeMUXthg5g/NWm+jcip+MVS1a27pyqNn2pvQXVohbn+0
+	 fkqF1gopoMawXDLAPXmmAePJuKTRDwQVgJN9qXdmd/SqerD7++Bb1ejZDFuyV5JUkN+JQ
+	 0ADC+udBdTNOHSjjRf3ViV7jAkoQMH8ebc0PcQPtsRmsUtHg4xpaCAoZBGSdRheKSg3nH
+	 W5N8s3zDPw5TK4pqJ5Vq0pKIf8MSR9ekWR57S24T1mMMyaF3wBqiDb7w+ZlbmxYK89yPy
+	 AAQkzrpvrhMjooI35XVPjusHfCgTBDESnEDAsKoWpas0AQLvuWoEQaDvoufsKRf07JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lny7EBDu;
-	arc=none smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mKx5kkm;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF214606A33C
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 20:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF214606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EC5606A33A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 21:06:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EC5606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lny7EBDu
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c59f8a10782so45301466b.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:33:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0mKx5kkm
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso977218f8f.1
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 13:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797971612; x=1798576412; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/TxM5zQRUBnw8SHtXNYpoI7raU7A5tYv7a7KU6Bh6s=;
-        b=lny7EBDuQi6HRrp3aKyfx2o0BOMjSys9dR3IcsbC9YGK6CkQnE6iX5vZTKfXDPFU4P
-         3YlfUO4init8aso47JgMS/lBLLMKbJkXiekJIWVHJblBGOpRIl878u/Gb5zf9CeeLDXt
-         qURN2lI+ial6YZ/fUMMTtUwJrQGgambsPF+5ZVNTikAq7Mcni3z8CopW8Rs39WfMYsUW
-         H0vx70bv5/dt37S2QSovaCi9btR3MVokc4ysifcTMc6PDoq2Idpe9yo+eiVr7DmyqeEp
-         PCYzXwaeZltlcCrFi6Y2DcRMvs4jHSmfyh1BGr9lwSGaD300h/CmmHBXA3FpSkLhWkko
-         +jPg==
+        d=gmail.com; s=20260707; t=1797973585; x=1798578385; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nvLN5dcTVTUaAauWmT3WkkmwY/NHDpGMaXgkJDIJhtw=;
+        b=0mKx5kkmsE9Ndtfkxf2PGJvw28cJClnt9aUVWkBeNbc8wV5e38AEK2WVxUoWYqs+ai
+         oo4ThshjuYarzbnwrF1txL4jtqHGukHmoxlMOyWso8bCziwoscttuEEHRMZ8A3m3SGJZ
+         KAcEmgJR0FF1ZdC1rHHSYCzbUGjkhsxVmVh5j3/Z2Ym9zrX1VYhsPB+1LhzuIIuXjIS8
+         fCryS9hzBDTQPdiKkS36D0dPWlX2H650BJYt4Pg9aH5R8w6ylhzk+8mEh1X9R+qB/p5n
+         L+rNezztiOihrwKGOVZJqYm5IxR0OHZOkAlGjy9xr66MUyc3NHoxLhiMOPc7iUaEat+J
+         x/SQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797971612; x=1798576412;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O/TxM5zQRUBnw8SHtXNYpoI7raU7A5tYv7a7KU6Bh6s=;
-        b=wMSmKTnJod1TvxXNUmheXmy0+BB8W1GNSeqaVTjOqfdIGEtqjbHUdVxtjfu935v+Wu
-         BHipC6l3SMQPgCU8dFHk5SwgPYH2xH+YdeUKOQr6zPUTErqWN+kh+kgUhbG9RuhrmgL9
-         M4WfyAh8Vrj5HEzd9XNN3NvtGIyDzVL8keofyV8W7pKwnGK4nNSccPH6YQGFZkNWbvHb
-         XRiyclThze9Rhs0Pa099RKlqiMimTR7wDQBhruiF4a3quDJrPvFKrLv6T0LtCt1Wm04w
-         QIxCmQl9rTm3ql8wsQY9Ug5QDA2aNab9nBJ/uXypBnd8XG89P6VjqNZDg5IUowSCCXUe
-         jkdg==
-X-Gm-Message-State: AB4q+uFrgNvfkthrfrF+YwPA1+VNkIdXhhas9tXA9VCgljyDoaXPi0Qs
-	0+91upqI0I5F3p8lPwPE122EH0arhGZ6JOLmHEs23+sw5a6crokNT0/OEvVXBQX9UXbmIAU6O9z
-	Thz7Ak3ha
-X-Gm-Gg: AZFdTZcT9bK451xZMWhQvqGJv11nzVyT4wdj4a8raHr2Lr1i0v+Zx1ytk/ELmzl9HDx
-	QALmAgNPpGSgP/0zr0TypcCQKa/fXwObF39wlvUc++LcY+wuQraiydoHGdHdhtm/da97rti7eK/
-	Q9L0B1IHh9Ag78c3ktCWBd/jf2qFdxP/N9Kqb31AWaWskYMTVG1T4VCxOMUiG3umLIAztLo2C13
-	zIjW53h4KvKCRwZatlMqWyJ9WoIOi5pRT/AJwQN/Mql46UtdCTL8lxWWMJSQhxSQLOcrP/jGM8D
-	Tm9+F2lklLvMjkf41rg0q5n47piNy5Jj9h5cSEZORdVk7N72sL/QWj5EtqpBtmcCvL3j8pTafEo
-	FmkI0nsGnnvXUN64VPFZtjeruWF21acWTTYGSYHcqGN1Wrt0T2veM41oWElLsZ4jW+d+3iZgCg/
-	mygW/mJgCuIcfsf4xfhaF76RSGSLA8+GPvwe2SWZjavvVLHwpbqsxESGsybQZTjaKO73sa/zl5G
-	VFb8PDit8e5O/4NORMcyPTTUvjq1gMzjlaCZNYuYKKfQRy79UWeYsqFL5ydYE83zJXKLaSKqF/5
-	mWYwyMNjqz+dGsZkCLzQNC3VxE7tYMhQVJ7teoql3awb/XpLJ2HJRGhlXw4LutSOTRAs6P8Xarp
-	qARXPM6DaH529kVNz99sISK/Yo/LAxpw2CN8a1N1dyqxewR/TnntHmTU1nDf4aj65ir4FCPp9kd
-	qyey5PobCq1upPShmSHVNfFFUnJ9iB6FAbWgC3zoUc6fqDPV4J6GpZauin0p5ZPU1PAHZJNqFIp
-	TBhxkcdRSxgbCK4AqjlPJ+0NRzuu9kJY1XaYLxQt5ISCh2eNHASZeBTP/5UsQaFMqQ8ft9nY8+r
-	JRyz8XeINXZV4HZEvbU/3N3bFmxWaKufZ0AVWTWMkCvPqfa36Wj7
-X-Received: by 2002:a17:907:728b:b0:c55:dc4a:c2c8 with SMTP id a640c23a62f3a-c59ea8258b6mr220371566b.38.1797971612295;
-        Tue, 22 Dec 2026 12:33:32 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632c41sm272450066b.52.2026.12.22.12.33.31
+        d=1e100.net; s=20260707; t=1797973585; x=1798578385;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nvLN5dcTVTUaAauWmT3WkkmwY/NHDpGMaXgkJDIJhtw=;
+        b=zipBYzUNK1soy0jDu+4C8hbz5oKZT+ZNwtdNQ86+ane2/o2Bc3OKFTC9cUv/sznPAW
+         +qk/UaIlPSNAspbIztvySNhmMeuwcOlv6vr9maHwIczKchXCw0+lZcs4DVinWIGs7DAA
+         pzwmUahTOacUAJ+3M5fNH13o7ZNH6w+95M9zLcBAVso5TmTH4HDzLa1Nccv7lZ0EblRm
+         B9zAMqf4E6ilW1ukdgA6NZS03K+XmJ54GdWrVUm4euC5VC48oY34HHiXOLY10j57SOll
+         yq3p1Wm61PC/yqWfbE8u+wB78DsqwtCIZozOQDi5/O5JmvYdBP5v7y+8G0FoVqyxH1/w
+         X2zA==
+X-Forwarded-Encrypted: i=1; AL+hErF1DeNbTEZdm8FLJO7leOWlq6nLSd/VpFxUjpqODsUy+qjPb3ZAwLYHfWJvflIQDJhGov8MnQUdsKLNWN4LjQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFiJlTUm6vlvQqAHEzbgrX0PWuh/Mkon7qup5RiJdFWiMggXfXb
+	e1XGTDCYkHMp+y6Njs24zqzkw81Sv2rJu1nobPKJmFQhoaQn0nSCHUX0l5CHeFI=
+X-Gm-Gg: AZFdTZdtHZwQx6HM7fpDUnvdSRdhM76r9mfFgjfwQOL7MXUbPmEZimTGA9HPxKMZWAq
+	rk1mC6OZ1VyZQwUADgJRqafiqiYEld2LNtvBqhuqcthW5zPH5R4HI7TqzFiVYJMk6o+Ulo7V8Um
+	VcSinq5t0rXGygfyqkYP6JzMZiJfRwl5S4LjB7dfzyEtohdd/8VrCsxDI17pQArf9k0DedS3mS0
+	x+aiuDdywYvnMHceKZkIUf0383gTw1G7fIbJWVccSbFLV6lHI+olQ8wyAIDx/aSAg79A8XyTmwX
+	0kYb5bBDwpFYfRgB+kA9CSnZQpKifpmFVsgWq4GIv0uFK6009uxrV80JZztU89cC9F+3bEo5jbc
+	Zch/xj8Kz/yrI4+nAkyQntuxqg2H3AfxXX2A/IRdZIbtHLNvpvbKAgTmSLMUXtNbiwOBsQnJJVg
+	6gWdI8c4fW7FM+1bAX7pI+v+gad+UniUpllIdkVVixJGmRCO5iip9zKKifpvItpOIX4JmEIpwy6
+	Wov98/pn9d2e9kJ4PhOmFqd0v/kzrKBrQkc3XpcxbaqSEajmnFhC6PCBUQ0eYzsLgyCFtJ05kC2
+	5pWrI53AgKbT+eCA1/72XL2LrwXDONZLjCQFPo1oIZ1hgaVaSynTHbSKrD5bOdpKoEIBAl0R6HE
+	c2HBDGaztLQnkDNoiDv8h+b8LeVwpGgZbx/WuRW8dXrbkM/EzxldhGnc2gpb7SRmPK+2qcb64ki
+	4u/kg+cmn+tAvTZCmfWI92ci4ueMnqFg==
+X-Received: by 2002:a5d:64cf:0:b0:4f1:37a2:cc9 with SMTP id ffacd0b85a97d-4f137a20f24mr4692858f8f.36.1797973585277;
+        Tue, 22 Dec 2026 13:06:25 -0800 (PST)
+Received: from sulf.tail786eaf.ts.net ([2a02:2455:84a1:4000:c7b0:efc6:e7b2:75aa])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13251171f8f.31.2026.12.22.13.06.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:33:31 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Semih Baskan <strst.gs@gmail.com>,
-	John Crispin <john@phrozen.org>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
-	Sven Eckelmann <sven@narfation.org>,
-	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>
-Subject: [PATCH ath-next v2 1/3] wifi: ath11k: skip unknown hardware modes
-Date: Tue, 22 Dec 2026 21:33:25 +0100
-Message-ID: <20261222203328.2715260-2-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261222203328.2715260-1-julius@bairaktaris.de>
-References: <20261222203328.2715260-1-julius@bairaktaris.de>
+        Tue, 22 Dec 2026 13:06:24 -0800 (PST)
+From: Daniel Betz <dnlbtz@gmail.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	linux-pm@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] PCI: Have Apple firmware power off the BCM43602 Wi-Fi in D3
+Date: Tue, 22 Dec 2026 22:03:06 +0100
+Message-ID: <20261222210502.1191624-1-dnlbtz@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -112,49 +109,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k_wmi_tlv_hw_mode_caps() indexes ath11k_hw_mode_pri_map[] with the
-hw_mode_id the firmware reports, without a range check. A firmware or
-board data file that reports a mode above WMI_HOST_HW_MODE_MAX reads
-past the end of the array, and the result decides whether that mode
-becomes the preferred one. Skip every mode from WMI_HOST_HW_MODE_MAX up,
-as ath12k does since commit 1e9b1363e2de ("wifi: ath12k: avoid array
-overflow of hw mode for preferred_hw_mode").
+On Apple machines the _PS3 and _PS0 methods of the Wi-Fi's root port
+take one of two paths, chosen by an ACPI variable that the Wi-Fi
+device's method PDEN sets. Linux never calls PDEN, so the variable
+stays 0: _PS3 then only asserts PERST#, and _PS0 releases it and
+returns after 100 ms without waiting for the link. PERST# alone
+resets the PCIe core of the BCM43602 while the rest of the chip runs
+on, and the chip does not always come back from S3 or s2idle. Either
+its config space reads all ones, or config space answers and every
+memory read ends in a Completer Abort, and brcmfmac's commands time
+out. The PCI core then saves the all-ones config space at the next
+suspend and restores it, so the Wi-Fi stays gone until a restart:
 
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+  brcmfmac 0000:03:00.0: Unable to change power state from D3cold to D0, device inaccessible
+  brcmfmac: brcmf_chip_recognition: MMIO read failed: 0xffffffff
+  brcmfmac: brcmf_pcie_probe: failed 14e4:43ba
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+With the variable 1, _PS3 disables the link, waits for it to go down,
+asserts PERST# and cuts the chip's power; _PS0 restores the power and
+waits up to 1 s for the link and the vendor ID, trying five times.
+macOS sets it each time its Wi-Fi driver starts
+(AirPort_BrcmNIC::enableTruePowerOffIfSupported()), and the BCM43602
+is not on that function's list of exceptions.
+
+Call PDEN(1) from a final fixup. The variable is part of the ACPI
+namespace, which the kernel keeps over S3, s2idle and hibernation,
+and only PDEN writes it, so once per enumeration is enough. PDEN only
+chooses what the root port's _PS3 and _PS0 do, and the PCI core calls
+both in s2idle as in S3. So unlike the methods of the Thunderbolt
+quirk, which commit 4694ae373dc2 ("PCI: Leave Apple Thunderbolt
+controllers on for s2idle or standby") limits to suspend via the
+firmware, PDEN(1) needs no check for pm_suspend_via_firmware().
+The fixup runs only on Apple machines, for a device with Apple's
+subsystem vendor ID whose ACPI node has a PDEN method.
+
+Tested on a MacBookPro14,3 with CachyOS's 7.4.0 and this patch,
+charger in, brcmfmac loaded: the chip came back from 20 of 20 S3
+cycles and 20 of 20 s2idle cycles (amdgpu not loaded for the s2idle
+cycles). In each the root port reported the link going down, and
+brcmfmac loaded the chip's firmware again at the resume. With
+brcmfmac unloaded and runtime PM allowed for the chip, the root port
+went to D3hot at runtime and the link went down, and the chip came
+back with brcmfmac loaded again in 5 of 5 rounds. Without PDEN(1)
+the same machine on 7.3.7 lost the chip in 5 of over 100 S3 cycles
+with brcmfmac loaded, and in 3 of 3 s2idle cycles with brcmfmac
+unloaded.
+
+Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
 ---
- drivers/net/wireless/ath/ath11k/wmi.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ arch/x86/pci/fixup.c | 45 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 82f85df481cbf..8dddba877aff1 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -4776,17 +4776,19 @@ static int ath11k_wmi_tlv_hw_mode_caps(struct ath11k_base *soc,
- 		return ret;
- 	}
+diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+index eb3703e..1a5a582 100644
+--- a/arch/x86/pci/fixup.c
++++ b/arch/x86/pci/fixup.c
+@@ -3,10 +3,12 @@
+  * Exceptions for specific devices. Usually work-arounds for fatal design flaws.
+  */
  
--	i = 0;
--	while (i < svc_rdy_ext->n_hw_mode_caps) {
-+	for (i = 0; i < svc_rdy_ext->n_hw_mode_caps; i++) {
- 		hw_mode_caps = &svc_rdy_ext->hw_mode_caps[i];
- 		mode = hw_mode_caps->hw_mode_id;
++#include <linux/acpi.h>
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
+ #include <linux/dmi.h>
+ #include <linux/pci.h>
++#include <linux/platform_data/x86/apple.h>
+ #include <linux/suspend.h>
+ #include <linux/vgaarb.h>
+ #include <asm/amd/node.h>
+@@ -678,6 +680,49 @@ static void quirk_apple_mbp_poweroff(struct pci_dev *pdev)
+ }
+ DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_INTEL, 0x8c10, quirk_apple_mbp_poweroff);
+ 
++#ifdef CONFIG_ACPI
++/*
++ * Apple: let the firmware cut the power of the BCM43602 Wi-Fi in D3.
++ *
++ * The _PS3 and _PS0 methods of the Wi-Fi's root port act on an ACPI
++ * variable that the Wi-Fi device's method PDEN sets. With it 0, the
++ * default, _PS3 only asserts PERST#, which resets the PCIe core of the
++ * BCM43602 while the rest of the chip runs on, and _PS0 releases PERST#
++ * without waiting for the link. The chip then does not always come back
++ * from S3 or s2idle. With it 1, _PS3 takes the link down and cuts the
++ * chip's power, and _PS0 restores the power and waits for the link and
++ * the vendor ID. macOS calls PDEN(1) each time its Wi-Fi driver starts.
++ *
++ * The variable lives in the ACPI namespace, which the kernel keeps over
++ * S3, s2idle and hibernation, so setting it once at enumeration is
++ * enough. Only Apple's own BCM43602 has a PDEN method.
++ */
++static void quirk_apple_wifi_power_off(struct pci_dev *dev)
++{
++	acpi_handle handle;
++	acpi_status status;
 +
-+		if (mode >= WMI_HOST_HW_MODE_MAX)
-+			continue;
++	if (!x86_apple_machine)
++		return;
++	if (dev->subsystem_vendor != PCI_VENDOR_ID_APPLE)
++		return;
 +
- 		pref = soc->wmi_ab.preferred_hw_mode;
- 
- 		if (ath11k_hw_mode_pri_map[mode] < ath11k_hw_mode_pri_map[pref]) {
- 			svc_rdy_ext->pref_hw_mode_caps = *hw_mode_caps;
- 			soc->wmi_ab.preferred_hw_mode = mode;
- 		}
--		i++;
- 	}
- 
- 	ath11k_dbg(soc, ATH11K_DBG_WMI, "preferred_hw_mode:%d\n",
++	handle = ACPI_HANDLE(&dev->dev);
++	if (!handle || !acpi_has_method(handle, "PDEN"))
++		return;
++
++	status = acpi_execute_simple_method(handle, "PDEN", 1);
++	if (ACPI_FAILURE(status)) {
++		pci_warn(dev, "PDEN(1) failed: %s\n",
++			 acpi_format_exception(status));
++		return;
++	}
++	pci_info(dev, "quirk: power cut in D3 enabled\n");
++}
++DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_BROADCOM, 0x43ba,	/* BCM43602 */
++			quirk_apple_wifi_power_off);
++#endif
++
+ /*
+  * VMD-enabled root ports will change the source ID for all messages
+  * to the VMD device. Rather than doing device matching with the source
 -- 
-2.53.0
+2.43.0
 
