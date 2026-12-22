@@ -1,58 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797905583;
-	b=ffqILxE4pE6HX0MJRqJ26I+Qk6ARI669inlUuBEH88fkkYQKt/Swoxgr6DrZJ31NosNU
-	 sPgfTnoMKzMfK4drx/hEqEx82nwW1W6wMIfW/NXyj4b2eJ89Ptctbn1iezQWlH7c4QMke
-	 EGByMq31li2KFE5iI09iKtWnjfLuRLnprBcLAfts7uzx+ZlmWz4S+HZbxwCzWii49ybtz
-	 mKuNPzqhRD8/0l9c6z4IU7gC0XoC2dZsm+wFx9pk34AFK3Wc9NlW7MaBXUB1bePsIO1at
-	 SNAGbaoADa7ctFxXalfCD9vzQD41/tPpKY6TnSh1t1GIsQbQQl0WhdL9u5JHKgrOZmw==
+	t=1797906018;
+	b=NRKrLSdSuD2LgoPRtTMnGt710r/O5ykRDwDYddbv7DBSE9BBle1jHMEFjBHpbpK6l6Dd
+	 nzrSIkfsiddDIZPU4pHqWi0ZowGTCQMu6hfowTGkINLVAolr1qbt0HpYyr9KpMzr03BtB
+	 Rn6LqlHHPK1V6LOaC8VQPyYePcZFGs2ikZERkwFUHqY7yuPFmy4Le168vBixx1O54+Jcx
+	 gQ/Q0TMHCGbYwhIjSF8CcwE89NWzaQriZWW0Wt73F7G6BLyQT+CVpSnj9O2BMv2HMphjU
+	 rM9wMprtlHAJuDNRC3Mbo/TkJRUU+/TxCRQQDlcZH/R5CCrNsRmMw/2HTuVPl1MSDDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797905583;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=k1Tw9++ipd19CleITFA8TPAJ8u0VgR0M18viVI8TMo0=;
-	b=uAp1abm7oe7mpi2RzFQH0IwSzDeLIGbpMJ2ahObti3kC14sIgEqvIdCemv/VCQtP6Rmh
-	 vcEoDf5yvvYeWL+/jqhhdiujuZs/SQQIwq0TRnfYshEpDKGIYQ/v/ygNwbBuMtfDlG7YP
-	 8Ad4RhK+aoxusk9WFLeN+MK0vUhh8fN71LiIgTDPpk/X9N7iN5s0TkBrh/1YNe2TMLiVn
-	 8GuMhMEK2s4Yp7LTbN80WV96EEGncAZDPCB0kOh54nbnP+GF/E0Nn6hDp/OiDqOoX4ygN
-	 ZPmKjKwMhpvBwDmOTpm/WrMqp8FjmQCXLQh19AToeT6c8kXA6k/aaQSOhrt/79MPQCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797906018;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-MTK;
+	bh=S/6JG1K43j+doIV9r2miKFbxs9K9LSq+wgTA60aJziY=;
+	b=vfXYGaLEDQot3RXIQjnwvE8QsoVk2b4PfFZ8VYFUfsKU8yPpsePdG8KrGK4qg98Enz3H
+	 fxK3bQB8fHs0SN7PiSn0wFNTqVWDQ7gN349P1pxa9tRzqefpM6esi3HNGeAeUwAG3Ao39
+	 8XVIBGKc+oCtlCcQqrYsueQsQDII9a7rWjE69l0fzCttmWHoaRXgTKLAVcMJebDe091Bc
+	 0edB6iEZIVQuolZd7WIrbiblzsgN9PBeoziKYg/qr4nhhECaHptHFw2YSDbESpScIljHI
+	 Qsj5E+GiEVAW0i7putHQxsixsS8dEXAO8L/GkwiAeWbMwFKIHXcSBNQIrVFuXuY10gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=npCFnSjn;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 03212606A333;
-	Tue, 22 Dec 2026 02:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03212606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=P8jKRvtf;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0291C606A31A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 02:20:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0291C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=npCFnSjn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=k1Tw9++ipd19CleITFA8TPAJ8u0VgR0M18viVI8TMo0=;
-	b=npCFnSjnN0rvJnrdeOT5PSe76zVdJ1Q1PSt8A9d4T7hyv1t8c1WKhKq45IKme+
-	0+VZjmKzzFbwBGl8fiAOatXCjPlEV9gZfAiliw16D9MB7V/y0Q1yUWsir/pAzQJA
-	SrGe83yJFKrImISbjIdxIMYWigiXSVSzUwzfqil86VRHs=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgBnFh6p3ClrI7q_AA--.13887S2;
-	Tue, 22 Dec 2026 10:12:57 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDn7l6m3ClrrPwcAQ--.3281S2;
-	Tue, 22 Dec 2026 10:12:55 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
- brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org
-Subject:
- [PATCH] wifi: brcmfmac: release bus_reset_lock before cancel_work_sync()
-Date: Tue, 22 Dec 2026 10:12:54 +0800
-Message-ID: <179790557429.243262.10609177313674512810@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=P8jKRvtf
+X-UUID: 336fe8acfdae11f1a7aecdb2598be72c-20261222
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=S/6JG1K43j+doIV9r2miKFbxs9K9LSq+wgTA60aJziY=;
+	b=P8jKRvtf7ANDh1MmT2L5eFK0XhAIaQih1+hpfxR+SA4Zqs3hBidnc8qFuvx4vPkMdnNWBtJ2uH5B4lxSf/PwPVC2fQBN2HIyuvEopB1cclxHgiRyPYkulHFrLRSiy/AAMpH0tJeeuTXMcmsHU9Ytb1fNjKrwp0waC+dIt/yGQw8=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:43f39471-5bfa-423e-9a95-c4cf07777da2,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:8220bd38-fd43-420b-8d3b-9ffa86b11dda,B
+	ulkID:nil,BulkQuantity:0,SF:102|160|836|865|888|898,TC:-5,Content:0|15|50|
+	99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0
+	,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 336fe8acfdae11f1a7aecdb2598be72c-20261222
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <jb.tsai@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 2009047559; Tue, 22 Dec 2026 10:20:05 +0800
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 10:20:04 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 22 Dec 2026 10:20:04 +0800
+From: JB Tsai <jb.tsai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<Sean.Wang@mediatek.com>, <Evan-ym.Li@mediatek.com>, <jb.tsai@mediatek.com>,
+	Evan <evan-ym.li@mediatek.com>, Sean Wang <sean.wang@mediatek.com>
+Subject: [PATCH] wifi: mt76: cancel CSA timer and work on interface removal
+Date: Tue, 22 Dec 2026 10:20:03 +0800
+Message-ID: <20261222022003.428005-1-jb.tsai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -62,157 +80,61 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgBnFh6p3ClrI7q_AA--.13887S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxtw13AF1DJw1DuF1kJr4xJFb_yoW7ZFWrpw
-	13JFy2yr4UXrWDKrZ5GrZ7AF1Fg3WSk3srW3y8W3s3WFW5Ar18Jr1vkF129r1v9rWIy34a
-	vF4xX343Zr42ka7anT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
-	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
-	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
-	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
-	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
-	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
-	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIx
-	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2
-	z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYJCGspRmURfAAAsK
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-brcmf_bus_cancel_reset_work() holds bus_if->bus_reset_lock across
-cancel_work_sync().  However, the reset worker brcmf_core_bus_reset()
-calls brcmf_bus_reset() -> brcmf_sdio_bus_reset() ->
-brcmf_sdiod_remove() -> brcmf_sdio_remove(), which drains
-bus->datawork (and in PCIe/USB teardown paths or debugfs reset writes
-can also reach brcmf_fw_crashed() / bus_reset_write()).  If
-brcmf_sdio_dataworker() calls brcmf_fw_crashed() ->
-brcmf_bus_schedule_reset(), it blocks on bus_if->bus_reset_lock,
-creating a three-way deadlock with cancel_work_sync().
+From: Evan <evan-ym.li@mediatek.com>
 
-Move the bus_reset work_struct from struct brcmf_pub to struct
-brcmf_bus (which outlives teardown draining and avoids freeing the
-work item if SDIO reset detaches drvr), initialize it once under
-bus_if->bus_reset_lock, set bus_if->removing = true under
-bus_if->bus_reset_lock, and call cancel_work_sync(&bus_if->bus_reset)
-after releasing bus_if->bus_reset_lock.
+Both drivers initialise the per-vif CSA timer and work in add_interface,
+but removal does not drain them. Channel-context unassignment only
+cancels them while csa_active is set, and the callback is disabled for
+firmware without CNM support. A pending timer or queued work can therefore
+outlive removal and access driver private data after mac80211 clears,
+reinitialises or frees it.
 
-Fixes: 43b25879f004 ("wifi: brcmfmac: drain bus_reset work on device removal")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Synchronously delete the timer before cancelling its work in both
+interface removal paths. Do this before acquiring the device mutex
+because the work also takes it. Keep the existing CSA abort and
+channel-context cleanup for earlier cancellation.
+
+Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+Fixes: 7900da40e315 ("wifi: mt76: mt7925: introduce CSA support in non-MLO mode")
+Co-developed-by: Sean Wang <sean.wang@mediatek.com>
+Signed-off-by: Sean Wang <sean.wang@mediatek.com>
+Signed-off-by: Evan <evan-ym.li@mediatek.com>
 ---
-Hi maintainers,
+ drivers/net/wireless/mediatek/mt76/mt7925/main.c | 3 +++
+ drivers/net/wireless/mediatek/mt76/mt792x_core.c | 3 +++
+ 2 files changed, 6 insertions(+)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- .../broadcom/brcm80211/brcmfmac/bus.h         |  1 +
- .../broadcom/brcm80211/brcmfmac/core.c        | 28 +++++++++++++------
- .../broadcom/brcm80211/brcmfmac/core.h        |  2 --
- 3 files changed, 19 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
-index 9371c1489948..1318b0cd73ae 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bus.h
-@@ -182,6 +182,7 @@ struct brcmf_bus {
- 	bool wowl_supported;
- 	bool removing;		/* device removal in progress; quiesce async work */
- 	struct mutex bus_reset_lock;
-+	struct work_struct bus_reset;
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index 387e0b898661..155c0cfe626b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -536,6 +536,9 @@ mt7925_remove_interface(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct mt792x_bss_conf *mconf;
  
- 	const struct brcmf_bus_ops *ops;
- 	struct brcmf_bus_msgbuf *msgbuf;
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-index 92ec269f43b2..62f40dff89e8 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.c
-@@ -1171,24 +1171,29 @@ static int brcmf_revinfo_read(struct seq_file *s, void *data)
- 
- /*
-  * Serialize arming from debugfs reset and brcmf_fw_crashed() against
-- * teardown.  The remove path sets ->removing and drains the work while
-- * holding bus_reset_lock, so a racing armer is either drained or skips it.
-+ * teardown.  The remove path sets ->removing under bus_reset_lock before
-+ * draining the work outside the lock, so a racing armer is either
-+ * drained or observes ->removing and skips scheduling.
-  */
- static void brcmf_bus_schedule_reset(struct brcmf_bus *bus_if)
- {
- 	mutex_lock(&bus_if->bus_reset_lock);
--	if (bus_if->drvr && bus_if->drvr->bus_reset.func && !bus_if->removing)
--		schedule_work(&bus_if->drvr->bus_reset);
-+	if (bus_if->drvr && bus_if->bus_reset.func && !bus_if->removing)
-+		schedule_work(&bus_if->bus_reset);
- 	mutex_unlock(&bus_if->bus_reset_lock);
- }
- 
- void brcmf_bus_cancel_reset_work(struct brcmf_bus *bus_if)
- {
-+	bool has_work;
++	timer_delete_sync(&mvif->csa_timer);
++	cancel_work_sync(&mvif->csa_work);
 +
- 	mutex_lock(&bus_if->bus_reset_lock);
- 	bus_if->removing = true;
--	if (bus_if->drvr)
--		cancel_work_sync(&bus_if->drvr->bus_reset);
-+	has_work = !!bus_if->bus_reset.func;
- 	mutex_unlock(&bus_if->bus_reset_lock);
+ 	mt792x_mutex_acquire(dev);
+ 
+ 	if (dev->nan_vif == vif)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_core.c b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+index fc96ea5805c5..87ca1098d9d9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_core.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_core.c
+@@ -325,6 +325,9 @@ void mt792x_remove_interface(struct ieee80211_hw *hw,
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct mt792x_bss_conf *mconf;
+ 
++	timer_delete_sync(&mvif->csa_timer);
++	cancel_work_sync(&mvif->csa_work);
 +
-+	if (has_work)
-+		cancel_work_sync(&bus_if->bus_reset);
- }
+ 	mt792x_mutex_acquire(dev);
  
- void brcmf_bus_allow_reset_work(struct brcmf_bus *bus_if)
-@@ -1200,10 +1205,10 @@ void brcmf_bus_allow_reset_work(struct brcmf_bus *bus_if)
- 
- static void brcmf_core_bus_reset(struct work_struct *work)
- {
--	struct brcmf_pub *drvr = container_of(work, struct brcmf_pub,
--					      bus_reset);
-+	struct brcmf_bus *bus_if = container_of(work, struct brcmf_bus,
-+						bus_reset);
- 
--	brcmf_bus_reset(drvr->bus_if);
-+	brcmf_bus_reset(bus_if);
- }
- 
- static ssize_t bus_reset_write(struct file *file, const char __user *user_buf,
-@@ -1300,7 +1305,10 @@ static int brcmf_bus_started(struct brcmf_pub *drvr, struct cfg80211_ops *ops)
- #endif
- #endif /* CONFIG_INET */
- 
--	INIT_WORK(&drvr->bus_reset, brcmf_core_bus_reset);
-+	mutex_lock(&bus_if->bus_reset_lock);
-+	if (!bus_if->bus_reset.func)
-+		INIT_WORK(&bus_if->bus_reset, brcmf_core_bus_reset);
-+	mutex_unlock(&bus_if->bus_reset_lock);
- 
- 	/* populate debugfs */
- 	brcmf_debugfs_add_entry(drvr, "revinfo", brcmf_revinfo_read);
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
-index 399b6810e394..20242ad3e30b 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/core.h
-@@ -139,8 +139,6 @@ struct brcmf_pub {
- 	struct notifier_block inet6addr_notifier;
- 	struct brcmf_mp_device *settings;
- 
--	struct work_struct bus_reset;
--
- 	u8 clmver[BRCMF_DCMD_SMLEN];
- 	u8 sta_mac_idx;
- 	const struct brcmf_fwvid_ops *vops;
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+ 	mconf = mt792x_link_conf_to_mconf(&vif->bss_conf);
 -- 
-2.43.0
-
+2.45.2
