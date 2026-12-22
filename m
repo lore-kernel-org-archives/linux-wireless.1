@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797966110;
-	b=1BE6j7QYNMzHcfhJJ6td0Vu214yIeUaPseICrCDhj+nmzd0uYWXQfasxFQkJmn4IZ4Sk
-	 gcqty71+PcMnkf2xPIdEh9wMo/wBDyIR7NHiiSKRRLMbyvV6I+PmIMAnxhMGfgxQQ+gqL
-	 L4gyF5lvDRFRYYUGnUQ3SQ60UAjK3CQT70wU/STeo74e2grg6OZC9R8cFWdaXxmAYC7yM
-	 P/F6oWagQK0dlErifPAM3sKNv5GMVGVmwcuH+7/zT6iVP+RxPNqOhHvd2CmnjlKzXZtLB
-	 RJZuFA4JPbQiLpzv7czG3bLO2I2lsZSQEd/ZQYvURysk1NyID+Et5isU92Bz5WjxxeA==
+	t=1797967359;
+	b=GLDllDwZ0ZAEpnu1OAX6nUcaus+Y4fzTLTvvSuTGbWB/zQQSWW9PaOh/SlneVpnZ1me7
+	 YYbZJawtnXWuf4xGgr3Ju23WR2uNNadwr3j7vmZ/1BzWCIMvwOJsik0Bf034p8OPeYOiH
+	 kWPKztkC2MKKN6T+zs6bTy5S4gO0kVIX4sp2gMutmlDvWcxwzWvxN5PAOtCEYk+9H/mWU
+	 9qPG7+YYoUSiC01gWyzzgLDpHBxPG6/hrD56uv+fxY71czw5+DI84G0J6k7bSn40KfsOY
+	 UJHVreAGlaPSDJvgtzcxZW9kjwo+dLoiDKTwkYfHRa8UOL5yjSqe4+jhyMRBALYvR4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797966110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797967359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
-	b=xgqHgvAvWFpJl+SQx1ibOohjh3kjyv3JCwLKnf8btfHol2HgsZ2ty+tF6GZjTJqbBcDy
-	 lDgydf2nkvHD5FSvcjWv9syI1md8fVjiV/ydAQkNjZdPgBqMHm4uxESqDDuA7iPsr15YV
-	 X4nvgstKP38EmY0SjqPAPPa9qCLKIKAd+yiWcQloqXPqTLCnbwZZITWmwVUSXZOQdK1Qu
-	 80CVGmU20FSD3dV1A30sYdTMQtNUgK0QyV2bf0q0Q8L25c+wa0a1XNEgHHFA/msHrrGTp
-	 9vSdU0u/L4PYEX+b2LDzzq7P3GMyqBsaQzthusu6bGSB738WOcRl66lHD/DuFvnhACA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=iMmmdYAytfosO4kFE8lXQCw7/P8Lr6X7DohRSI4Ni3g=;
+	b=IS4G9HvBGr/efCn09wOsOXPRDFnuPp8G2hfL0jKlY4sZqZU7ydcl3CHjMJfJZpybL3Qy
+	 2l3RC1neVX9xnzA3+Z5AeIUeZHQ+3RJPtGpGI1vR9x6sWZxDODhyXqvwhEnDwWb+qtvFT
+	 mwAVV0aPxAZToYYZAHJoHvM2L2kl826t6rz/Bth8vyeNgYJE3uPBgB/j/hsl8ebFCFIe8
+	 p43vaDQnzc29PgLwg+vIDQ4v4uhdrW9GWREZ4py/WWoUJ4127EBiBkTsLdj1GhIS79ZpE
+	 8VdOGj79zFgueaz8f3Ssp93b3RSGfo3DDOqJFJRGFxH0ZimtDi/zFRPsXriPBNnOaLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz3H+8uV;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MBeHlV9e;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB76606A336
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 19:01:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB76606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4458606A31A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 19:22:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4458606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz3H+8uV
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so636855e9.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 11:01:49 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MBeHlV9e
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d3b66201ceso652146a12.1
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 11:22:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797966108; x=1798570908; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
-        b=lz3H+8uVSMztxwd7x3Fz6J2vHqNOPEkYfyd0VuCekLTMjWLyq8GddeiZ5F2WurE2EQ
-         q3foAgJsMVjPWEQlwc9MmBsO3Yp8Pt8klzH9TJ4I8JIzaOBHbp8UshS6LzRWTyUot6Az
-         Fv+Vd7kxocfcd6tDTJCVMt76CB0ZO8kzU4zL8UOa2fnQmVTFb72U1ZbP+YGXVTRJbK4K
-         rPWXRz1QFS4FeGa9CTE1NmwdeAJAFS2o/b9aLtNvbpFb448VNK+RRPANDJurrl1ZQTwA
-         qaww3QCXwjrm9rrx0ib+wHMJYHgc1+hEnnNuXuMXqROBOlfBS7VeRzgMOyEICeBFOpnt
-         vrUQ==
+        d=bairaktaris.de; s=google; t=1797967357; x=1798572157; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iMmmdYAytfosO4kFE8lXQCw7/P8Lr6X7DohRSI4Ni3g=;
+        b=MBeHlV9ekGSH5nZMasWov8tBgOrAPsp9dikN/3S2KSaPLwcO6CnZTdndpWhCcVAS15
+         mQqvJB8c5IPIfwhuxCNALctc9Jdy42uTx2oSdYyPwLRqVSjBnz77es5ZwyVDFzoW37rm
+         gQP9dvhptx8XpYx/olVpbWYwQ/db7KVdMrDuWFb7fIWGeT35nV9QxRgELPWL2tYUKjfJ
+         ZT2hJSnEoVa+5OLdB0f9txjUwZxPkJLZOOtI2CkpqYwWnBpu+5gghNv3Eo21zp49u8bL
+         K7bHjcmY6R5dpXCuN6cnncKN7i4i2jK+uB2yW0rIJ4yA7Dwq7rD+w9OA4ek9xZTZuBIY
+         x2bA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797966108; x=1798570908;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797967357; x=1798572157;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
-        b=RF2gARiZzANtGZ1iCAblOx/BF1PIxeDt4blkUPP50StvKKxhqntdlMtSLwT4aZ8lOO
-         DhDs70saLmCRkMb0o78LssZYdX4hV0WHsgUuEUXVVy3er+KjpR5g3tFRQXtCfyR2BiPz
-         FJIOJoiKkiWL/lnZBwefuL85ZMwdrs/ikpeabwszIqw85gAugnABzCjKv6ZVrunLYl6k
-         7G2vHTcoAo6G5tKwvpehhkTdz/cHsZWD1D6iT9j29ETw/fenolzrZe4bWa0kumN8+X2d
-         FwUgPRkZG6py7HT4BR0XrIypmTLWrVjDRiQoKCyJ+zC26FX3t/FKajEGmbghzMeNd4Un
-         qXbQ==
-X-Gm-Message-State: AB4q+uFZRxGOvdSyeUNnWccVDZGgecOHV/U3KYjwx6kImJp/VY5CDMoS
-	MAUlPf3VLv4gglmX3SleTSvAe8lt6ipoCNfPlTsGWRR0q3ZUtPdAUxLQ
-X-Gm-Gg: AZFdTZePjQLuJefnfRxm7U27H+CTOz0QvW9jEgAeEA918lXNl+D0zdPIlYNh53tAdgk
-	aIyVuhMHG970qtiNyv+uhvGiX7EWy1Hs+hb3j2r87iHzKI2qDUHc/3oF8sFNE7oyhbEZyA5z34c
-	f13K/UPG/q83Dk5Cp6WfO7woKRyukkEwOBK74sCFONP4ECvP02zKTaTVwZrsK1XD3H2/6ZzB1CZ
-	hAJnhO0GhxIMCO6uTCrsSOHgDnXG5PvVJEwv3izFwqHqE/7hLkJ6VfBOyKxhWgybuGmUzZd/DDh
-	I5NGPE0UBEEfCei51poM1/VAvvtSfECRj+GQaWubFKACfb8T2hG2uSNrWk1Ufj//wKVsmVLKAf5
-	gfuYj1cpn0rXvlC2nfBbgTlBdSWxvRS2lBinv1eDS2MdC4wy09/2md+eH5spBGbPQxwdu80OdPp
-	xhrt8mzUzrttOQKNhREGjVnRAAwmNQAZ/ZMOh3i4cAiqgXW8stDoHYr9I3kkEH2RYN/kv/4N7/b
-	bOhJAcKqdk4snyYtRuzjKqKizar6FiV6RcISnSsl6aumi7qUF8zrtWR3C1PzgeqrPISKlyciSmv
-	2Nnx8ykLVWKYdauPhih7m/Kzm2Eh3zeS+waU6R+QXl/mlralZ97x6bvUmRExG/OtgaZHJhYplse
-	yfIJ+OSUik+2cvVcfHAPI/mH3Drygk5x8jj2wsuUQPzw5Pg9TqkKlIF/6
-X-Received: by 2002:a05:6000:290d:b0:4f1:3c9d:5b9 with SMTP id ffacd0b85a97d-4f13c9d084amr1615725f8f.3.1797966108194;
-        Tue, 22 Dec 2026 11:01:48 -0800 (PST)
-Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm23877244f8f.22.2026.12.22.11.01.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 11:01:47 -0800 (PST)
-Message-ID: <6dbcece8-6711-4833-a36e-d85e5ba1d763@gmail.com>
-Date: Tue, 22 Dec 2026 21:01:46 +0200
+        bh=iMmmdYAytfosO4kFE8lXQCw7/P8Lr6X7DohRSI4Ni3g=;
+        b=zDq+iK7sKpLDQEx+Tg3tf5p4Ch3dFgyNgUi1cJnxYzylH34bXicjke0npqJGGXrmNj
+         SV79D7ASQWdpzF4BUQZT4w5lSP4aKunOrNvw4jzdmpGXMHphuMQYVmSXIrUcKIyC86Iu
+         oKcA6gbTPrTyRm2/HJV/x0JWGM5l4zwAiztnVyqata5TTImEJEKhKT+b7otIcpCeqDii
+         /E+hF1SDcmGz9f16HDt1KE4yRTY6Ta9UB5gnv9Nn5gAL8K2bo8M8NTxTyDJ0f1pRmkO0
+         T0ID3OR3MKljpBkYJIYTFSX9rtiMLs1nLmS8QIPgHWG4B87L4ORd92oHXYqZ4GjIIuJf
+         WN9g==
+X-Gm-Message-State: AB4q+uF05t0V0QgdWEjgdEFNrZoNUQ+a/pb6xp/duVlB3K8kkGzGsXeP
+	+NECjv5e1U0PaQ9EXw/mR5rLPOr+nG/LTkIJQ/g0AvnouFmesoKAxaQ7ezdzCm94UHPuVl35wtD
+	orinL8Q==
+X-Gm-Gg: AZFdTZdzehD9oxpAhfpKo7aXSTgyCE6AQtdLv8up3W3VHfF7n2GGH7CnOKrQyGbhMIu
+	kinZPWfOBfQaO3eyU5KxlFii8pBCh07LJvWEGuk1bg79HyVsWO9/vb0XWM0W639EEAcUluEWR3C
+	3vGBvTPn+pKM3avHJZer2kpLCpkbumye37JFUhDJ/FCj8ClKjPVKYlKRaqniNHKys6nEzPLb5Jz
+	dd5oCqu3tYgNQ7jNIGF8WO6AXVW5AuEiCQ77+ZlmGwMaYuT0YAAplVH+V4Ewess/86cH8OGoJ/y
+	QKtyYl39lUrxZRLzZ4AaF739FBEeumzefFU5g252jZ0c0KGIevgT97s8pXxj5JrTntH3vDPhHhX
+	nQ6C8fKiBhLLrbQ4LEP/LyTn453wdHyAEA0h3d112RhhgdOOLbqLwuqdw2KdN2/Q5s067d7tAZP
+	xGw+3QAXF+28K7UVn08uWvGaZpvBdBL7ixVHP64fDbUrzrzsU3eC5DFkY5dKiMeF/+g/aiK5BsN
+	rfkc8x39+JKV4064JGX6PJa5Bws8dbjgPYDK+PUfOLJQddEahmA2CgD6qaVOKOesYulHyqT3ZZV
+	BTbnUizBxV2C7OGE2hH+3vM5qS2h4iChy7/3ZpK40/d1hOkcmEUt7ksW7pu/GAeqie2DcZ3KQEw
+	NCFtS5GhuQw82cdznoXxJT9watr+6/+cM2rlScvanmQDxnCT2/7Ki91ijIbqDtNHkKBkKPic6aQ
+	KbkGl9T1GkN2G7NXMQNp/BBySTClgyTOgphJJJmEj08GfBFUZ/4whgslRTnArHsCCLGAstAvwCD
+	l3081F64sUT6dLjcyrjv7xAvMtQfGlwPZzQGtLtFcSZkl55na5YW2Oe2oH/qB8D1PW/jihSwEgY
+	y4LsNI0qJM9Ym4NlQULwXnyPhAeEY+uy
+X-Received: by 2002:a05:6402:2809:b0:6ce:eb7c:8bc with SMTP id 4fb4d7f45d1cf-6d2fef25f68mr1882027a12.13.1797967357175;
+        Tue, 22 Dec 2026 11:22:37 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cecdb3195fsm2894341a12.2.2026.12.22.11.22.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 11:22:36 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	Jeff Johnson <jjohnson@kernel.org>,
+	Felix Fietkau <nbd@nbd.name>
+Subject: [PATCH wireless-next v3 0/3] wifi: mac80211: accept merged TCP segments from drivers
+Date: Tue, 22 Dec 2026 20:22:32 +0100
+Message-ID: <20261222192235.294999-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -91,74 +99,46 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ath-next] wifi: ath11k: support system suspend on WCN6750
-To: "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>,
- Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org
-References: <20261208-wcn6750-suspend-pub-v1-1-79920c899cc8@oss.qualcomm.com>
-Content-Language: en-US
-From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-In-Reply-To: <20261208-wcn6750-suspend-pub-v1-1-79920c899cc8@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-I tried this on a Motorola Edge 50 Pro (SM7550, WCN6750 hw1.0) and
-resume fails here. The base is v7.4-rc5 plus SM7550 support that is not
-upstream yet, so the wifi node and its "wlan-smp2p-out" smem state come
-from my own board file and may be part of the problem.
+ath11k can merge the TCP segments of a station while it empties the RX
+ring. On an IPQ8074 access point this lowers the CPU load of a TCP upload
+at 890 Mbit/s from 19-23 % to 14-16 %. These are the mac80211 changes it
+needs. The ath11k patch [1] goes to ath-next once they are in.
 
-Firmware is WLAN.MSL.3.0-00417-QCAMSLSWPLZ-1.55783.10.
+Measured on OpenWrt's 7.3 kernel together with other datapath changes of
+mine, one HE160 station, 4 TCP streams, means of 3 runs each, with the
+merge off and on:
 
-Without the patch, s2idle (rtcwake -m freeze -s 25) suspends and
-resumes, and the station reassociates afterwards.
+                        Mbit/s      % of four cores   busiest core %
+                       off   on       off    on        off    on
+  routed up, IPv4      891   888      19.0   13.7      51.0   31.4
+  routed up, IPv6      891   891      21.9   14.8      29.4   21.3
+  bridged up, IPv4     889   900      22.5   15.3      50.8   37.9
+  bridged up, IPv6     883   881      23.1   16.3      36.7   24.2
 
-With the patch, associated to an AP, two runs out of two:
+Changes in v3:
+- sent without the ath11k patch, based on wireless-next
+- the change for frames between two stations is a patch of its own
+- shorter messages and comments, no functional change
 
-  ath11k 17110040.wifi: PM: dpm_run_callback(): platform_pm_resume returns -110
-  ath11k 17110040.wifi: PM: failed to resume: error -110
-  qcom_q6v5_pas 8a00000.remoteproc: fatal error received: cmnos_assert.c:400:Asserted in htc.c:_HTC_PipeSendMsg:1544
-  remoteproc remoteproc2: crash detected in wpss: type fatal error
-  ath11k 17110040.wifi: failed to enable dynamic bw: -11
-  ieee80211 phy1: PM: dpm_run_callback(): wiphy_resume [cfg80211] returns -11
-  ath11k 17110040.wifi: failed to send htt version request message: -110
-  ath11k 17110040.wifi: failed to start core: -110
-  qcom_q6v5_pas 8a00000.remoteproc: fatal error received: ceosal.c:684:Error Fatal called
-  ath11k 17110040.wifi: failed to reconfigure driver on crash recovery
-  Unable to handle kernel paging request at virtual address ffffffc0831c5090
-  Workqueue: ath11k_wq ath11k_core_restart [ath11k]
-  pc : ath11k_hal_srng_access_begin+0x8/0x48 [ath11k]
-  lr : ath11k_ce_tx_process_cb+0x74/0x1d0 [ath11k]
-  Call trace:
-   ath11k_hal_srng_access_begin+0x8/0x48 [ath11k] (P)
-   ath11k_ce_cleanup_pipes+0xec/0x118 [ath11k]
-   ath11k_core_restart+0x64/0x174 [ath11k]
+v2: https://lore.kernel.org/linux-wireless/20261207092404.3302929-1-julius@bairaktaris.de/
 
-With ath11k debug on, the suspend side is fine: WoW is enabled and the
-last message before sleep is "ahb device suspended". On resume the
-power save exit is sent and nothing comes back:
+[1] https://lore.kernel.org/linux-wireless/20261207092404.3302929-4-julius@bairaktaris.de/
 
-  ath11k 17110040.wifi: timed out while waiting for wow wakeup completion
-  ath11k 17110040.wifi: failed to resume hif during resume: -110
+I used Claude (Anthropic) to help write these patches.
 
-and the firmware asserts 0.2 s after that.
+Julius Bairaktaris (3):
+  wifi: mac80211: count the segments of a received GSO frame
+  wifi: mac80211: keep the headers of a GSO frame between stations
+  wifi: mac80211: let drivers look up the RX netdev of a station
 
-I think the difference is in the SMP2P entries. The vendor device tree
-for this SoC (crow-cnss.dtsi) gives icnss2 three outbound entries on
-the WPSS edge, not one: "wlan", "wlan_soc_wake" (with an inbound entry
-for the ack) and "wlan_ep_power_save". My board file only has "wlan",
-like sc7280. In an earlier experiment on this phone, with the other two
-entries added to the DT and only supports_suspend set, the same WoW
-suspend and resume worked and WPSS power collapsed for the whole
-suspend. But with those entries present, data traffic stalled on most
-boots, I assume because the firmware then expects the host to vote on
-the EP link state (the ICNSS_PCI_EP_POWER_SAVE_ENTER/EXIT messages)
-around register writes, which ath11k does not do.
+ include/net/mac80211.h | 13 ++++++++++
+ net/mac80211/rx.c      | 59 +++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 65 insertions(+), 7 deletions(-)
 
-So on WLAN.MSL.3.0 this seems to need more than the "wlan" entry. Is
-that expected, and is the EP power save handshake something ath11k
-should implement for this firmware? I can test patches or collect
-other logs.
 
-The oops after the failed recovery is probably a separate, existing
-problem.
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+-- 
+2.53.0
+
