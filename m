@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797976528;
-	b=gD0Ir6mRFLZGnu8gLFjeeEI50za4zE9S7WXzlJtjmhT04UvosItrqMZ4vAB/tsrYee41
-	 E1AdIr5FMOkDIHWKFYmzBUDdQ4vw8YTyQlnvs2Ej2s6w1N/1KlWgJ4L8n0032ARbgLYdH
-	 bqCx7jVD0UlvZdI4k1TJbAytN0zxPBFMg+nphOfKaLGacbqXRK5lnyjRC0Nu//oGmtSo5
-	 vQCHJagTRjZ+olpH2GvOIpgUNS6WLMkmwnvBQ8xlXdqhmi6Xr1uO+f6ugHoCRwbC0Sz4d
-	 FLgUyClbLwoYIfYiGk8KrMjxtUtidBLsbnqzJdUuZco2abdr+00D0JICQeJ9hFk3N/g==
+	t=1797976532;
+	b=mNAut+JOHC80hTEj+A7bhECPkiWnPP2J/NJqeS4yL/Bz0aPSCyeGx7UBUC+NOpyFJ7Xn
+	 uoIfoeflnoomrFOOnW4geuMxRoItB6bPprB5BEPGTs62TMcXgWDmnV6IYz1qLtUjLlaIl
+	 RXUbu2HmdqV8YnuIY4lkiGsPjXH2HA7o9MtEgmwzjlF67XGXUG5d6lbel/T2j6VHzrdbq
+	 ptNSWfiVMyhfRM1ol1LMHFqCsC6tbV046tZftt1mT0wgPY09w2lxJPn1+J+hIVOO/tTOs
+	 aAsVGAgdXB/2wR4amlSaeodLn7nUa+Uvn3r/DDekQGobkt9IO852QKe+f/V8Wz9ldmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797976528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976532;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6xHzvgdeCDNpsoY9EHNpaiWQUrH0RucSX8Y/9QvPZdg=;
-	b=LgsDL9/Vw8i8h4q2niWaoKuh/73B7Hdc0n/Qpd3fng1Rp4+JefEwlirLTWXlad01jMBo
-	 8khd+sH4CnQsn/CBWY46nVqBZ9XsbETTQPk1bUKCmgwVYFMjRhfGe0+gCylmHbZ3M9sbE
-	 k8+dwR1gDRbnWvmdPgbVF1KALBQo8Kn4IM26FjX1VqPfPX2w7Krzbn82qFT4oBSoeK3qJ
-	 eUP9Sl+A3Do5gzbr8zmjk/EX+IKM7riAxMNYd6v1arbEjV31bC4Vz8yrQ9DxDV1gACiuj
-	 DGsgo1Bkbu0Y0ej9ZLIromkizUYAuCrJLuThQ9KZEf4rmO9n4LFfXOKWoSaPg4IeScQ==
+	bh=DQX5RMOsB1qddsCAlmqu7ORHT1fFebAmJQ5/LSsYEGk=;
+	b=vzS45CzOQWd/F/KguR+0k0NQaXlSLaqu47w3Al8HSlcSB5GzRmv6EalgsAdBEhbQxILX
+	 WrPxWCr8RPYA57PLdigFdHlBSQBPXNc8X/R7Wid0+CCDwzkNrToVbPc5hIH6SCbu+wCJF
+	 Le4yNMFUXN8lIP3SdWFaGzLkEVFMWR3HiMchSY7Lbn16w1IL5jTiuU28LN4Gruhe/m8Zs
+	 wyq8693amJGdOzeFy86L3mwWw9SQ7iGmuVruLSsDywyoPgyQsGugaUqCpFa5gnpRbikn+
+	 yRNJzNdBkAKkfY+RpcOfNJzfWM0mSh+33y1iL2nw6mPly6Z4NvtWT+2CaCFwBitAuUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZIf2DaRF;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="Zfh8Pf/O";
+	arc=none smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CC8606A6B2
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 21:55:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CC8606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49217606A685
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 21:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49217606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=ZIf2DaRF
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6d3aed79e43so1147003a12.3
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 13:55:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Zfh8Pf/O
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6d20e63de73so1252741a12.3
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 13:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797976527; x=1798581327; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797976530; x=1798581330; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6xHzvgdeCDNpsoY9EHNpaiWQUrH0RucSX8Y/9QvPZdg=;
-        b=ZIf2DaRFVRFxTl/fQG7XZ6CPBVF1BnZdttXtdTqTW+yTh3uIHsfnC+oZRPHtyCP++7
-         SeL+pbuXgkZVpe/qB2Axq06WtBEa2mkqCEDEEko8No7vIJz2EhFp7QLsODkesNL+f8MO
-         iKNIu4KX/h4sTtoN6Zb/RaJcI8OBzfJRkE1oGcjsk4U/kcbbZUTNuphP6ARc5xSlzMGB
-         Y3mGZYgu41lpg3oBvhZpCZ7CderNQH4NbKE8mI9X++mAEjbjHouhapY+k8sCwkRTXXFA
-         GNaSei4yLmCrn7mDGMcW175b/SBl+d6gnHKBr8wmiMRNzidjLcBnHnMrlmHdZe1qsTyU
-         SlwA==
+        bh=DQX5RMOsB1qddsCAlmqu7ORHT1fFebAmJQ5/LSsYEGk=;
+        b=Zfh8Pf/Oruh2Ipb+69VVBfns14MtmxqiA8KaPrx8FFBYIoapI+R5CtMiZ7ZDJLcXKW
+         dNjIv/uWe5Lc9eJsjxThw9FcPZ0Cw/JLOVLyR9LCjm35MjCdNZubwLhkG534wjduIXOp
+         6oDxJB2syoQju7YV6c0RfbGwcx2j2j3VOq5wUC1SR00gSqswZIkFamDfvo40Z0+Czcdu
+         2HdbECmKOdaMDUPi7BNYqdgqrir0OX1c7SMIG34iNvxNGXwVh3FKjrZYyoQYOdpB4BWn
+         QnkMIm6RwUSnHMWgvwJLPNndgdZ0Lk/I4XhIfymqZOmFqRoZLQ8CP14I1Drfk6ifFtcP
+         FFJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797976527; x=1798581327;
+        d=1e100.net; s=20260707; t=1797976530; x=1798581330;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6xHzvgdeCDNpsoY9EHNpaiWQUrH0RucSX8Y/9QvPZdg=;
-        b=NUQ6s0GRcwLe+1UsXmLZpmUcwqVeFYHD03C49oSG0Jv1K/fUKBaPNcxTr2QwOE6N8Z
-         i+hBtIp0OSMs60IFBvGwUswMriYedwjAdz2rj4PHfonqc+Cfhv0mzjAu97eXASeYPXAg
-         5J4OOCoxXDPCeLaVKKLwjshHG15NmY/Cqxt2NsocX2aW0Q/ucvxfFsTpGstTE8NTTOzT
-         RaGL/bP1VpHLWtnNtwc4mKMIKUJcZeoLg1/6lFeNpRtu9DH1sQ4OYsXb7W/+77M9h4LX
-         lm+eMKcEM7UCY82vdglwcq34/NNstVxBahp102iI8eyXDk2wAaHXObwKgQiluSO32/V2
-         49mQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmEJ32/z4RMICHheqYjJOPbBSOO0bgsamdY3O0AVkzoj0tYwELO9E+kBGGEvC6hSbN/ZX0CXiBpxFe+LpjJw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFizoxgj0pTD6L2eEG1ij/O+nbZ114rsllrg0TjFXlhscbBQj/J
-	okVcQmgIjFS6UkM2AviYjWtWe2DhmGW28bAmPLCTXZZZRAMAymP3pIXPVZFDfqcF6w==
-X-Gm-Gg: AZFdTZcF2APfUOtt6IB/UNCkkoo2TCqDiBbJxUzW4yzYdgWiBUf8jM2mVM9b1bUBGCE
-	uCgUz+LHeDfzNHhzr7NcoOb5UpqO8EoPwsAoNyjsIa6x9GCqMNx3NKWmEUeli4V2PX3UuFWjHY4
-	1ER55cjlHrxGFLXA9Gv3CtIF3PoRpXgngRuec1ZhHTvCgi9To84ygsktWF2663oX3CHBrBvGV77
-	C6xP2E02cxnaq9noI/Kjgl0Xni4VzyWmVkar1AE7/hvl2wagkhYZy3ehLQ59bu83ohnxkNvvF8d
-	BUorJLtZ0s4GgUga6UZCR+/3kiRuPZwlcmaY5URyH3JqjG9DHHCdQbb2fZ+Nfek6KTp1LzvhyyA
-	Tftjp4FmTuKcSg6dj0XOPATVOke1RcgqyYWXMzd1/gpPmQfDaBBkLBD5LKUQP1sL9A7S3vEdXMi
-	N1Di/I1R73cD/PfDQjXrOBJIAcCxCiBQuC2iz0ha/OslRoShZaBojw9xrhw8O6YTRGId4hrvoMK
-	sGr3349ZxBzJj9o6u3M6OSN4HPmo7h3NdfRQ4CxKpqmNwuUK2euknGm5Ab4UA6u+62oo07YVOBh
-	Ncef0s4+IzFQvoVaBCiXY/Ofj68edmfbtvUcNw253AZhjwWmy0t9t5H9a/Wz03iPDuaXa+FXsHU
-	2ravy6Z0SopaGJoTLR6t5iM6mPzbkzXj1I4xcyKCXuo0wN+Zp3EAm+UmX196/AZkQ9dsS6CrOwI
-	ave+aZpPCKz5emZLPCdOv/HTWgSL7tNDwE/N+JsysBkGHreaSsOUKHgF52sYGvW24vbt7h8bGNV
-	dy0WSyp0vF7toNcbZMpyADHSFInf2DfKFSNoMKiJrFqHwjcTojso/rwKki8N1NTv5faUoOKG7gO
-	YJ3Sfz0lfLiwh9Q1wXdbC0vVh2M4NH0=
-X-Received: by 2002:a05:6402:548b:b0:6d1:920:8144 with SMTP id 4fb4d7f45d1cf-6d2ffda2e79mr1905029a12.30.1797976526968;
-        Tue, 22 Dec 2026 13:55:26 -0800 (PST)
+        bh=DQX5RMOsB1qddsCAlmqu7ORHT1fFebAmJQ5/LSsYEGk=;
+        b=lg2pQRXPSXzRLOr2fdhlb3qajRRMipuFQbhtPzojR6g2aG9hM81gG6r+yxrf6ged4c
+         wCF7MU+blpMdWREB1d24IC9zf9BLNbhnMZgZYOwoJ0rgbcxDe1kcN995DD8Lhtm7ARy7
+         kCPtWswN7mdVjBM6K2+fDrsha3udyw/tnK3gFElm9qjI8LFrPvoasukLT1q02bUpfair
+         e/2L0LefQi5vE24ghaS6QwCy9fIBaTg8E9w4KiLljMyXK9c4sMtHOGI7stGUtdN8sEyE
+         J6NulcZS9ltfE/Z6NX/VmZMFIuuKkqtEEk4cXsNAmTzpYyC1psvxLNgcibPWJ/CLdFcl
+         OQhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFJ1YiAItSqKNX0PTjl23IsvaDOVbntXtBIoCghlkmjww89I0ki/ahs66A4CkcksE/emdRZbrDtVaIAQLRwEg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4RQvSTgOfYxDpQzVN15aaFTrkaKcrgp86I316LrIip9BuOR9N
+	teUKV+AycMszquXRNRCY2SA/kKvS9xeOVF2py8YknWBV5oX+v47GWd9bEXOakut0Dw==
+X-Gm-Gg: AZFdTZeFCjAOV6oOz3gFSg/Eq1QevzqZToismyJM/LMUUMdq9bxQni1tdjEhqjRRwwX
+	UAwpI6qhA+b7Sv4ZmgbWnJi7GLO+VXR/+8hgLQAjulOzTZi2n2oGvfObj+6jY7P8gJChzD8rqkG
+	K9icAp++UGLtUejf/BsONffNZ35b5H5iMbzstV4D4mH2lqsp2kMReH5VsWRMrjMDMKmuVIcSas6
+	Bhkp6GNZKmMXKzBT2YI/1lM48D3lFiKDAbhBA/0P9B3ULmAIzevPFuztn1zgGAhBTEFDT3zvoBO
+	UfZzJQvZgErprdxm66NNXg8LxDQ+juOb42JZKVWcxIpz4Dp6L7UTa9aApM5aMGxjKQFkhCvQOLI
+	5WCrcpeUE/uinFU5q+tAROzahFdiu1a2Lc/u8dGIqiF8nWlf+gR/n/FCxUsg0BNGigOakLdA00l
+	uhATZrKuR/HgK9bFRdCxUw0WAo4o6WlkEM33uB0z4kXPn4OROJTAFGV46vqmIBOi64KwXPZhf9r
+	EHfUrYjNaH6A0254Ohh4lquqd/h14nYmNCkV/zVjjj7ZOOKsRzmPO+15ZWCWlMrUsY+jtWw9H+/
+	dAqUS78jnxHnZP5TS4Ozf1Hrp/xKJimP518IXM7xNiWskObkNNfCc7fVDMK7fPXFDRyn/i9fY1J
+	83wdKCcdtW0QuoEETf+uEOaZD2bUva41dh02Fhnx3ZThmSVG0oGv0g9hx3DccfPbMCNrc0Kwnfb
+	pbSNrCIJ2zBncnLMj1Yb1CbcbZRH3WGEB9B7RmxsLNXURjQHTA9YMf1I+aL6Ox9fIAb5c4q8aP2
+	HQkYtJlS/VhKlqen4Kwn0uuGIjGbMP3ksX/JhVPLrrtuU8/IaL5syKEh9dfPpzdem09jdInsyZV
+	9twGB+JrDE1qFWw6vvLnYQt5xBTv9/w=
+X-Received: by 2002:a05:6402:c51f:20b0:6c8:e6b9:643f with SMTP id 4fb4d7f45d1cf-6d2fcc6147bmr1436825a12.3.1797976529531;
+        Tue, 22 Dec 2026 13:55:29 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm2051375a12.16.2026.12.22.13.55.25
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d05609ad59sm2051375a12.16.2026.12.22.13.55.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 13:55:26 -0800 (PST)
+        Tue, 22 Dec 2026 13:55:28 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -106,9 +106,9 @@ Cc: ath11k@lists.infradead.org,
 	Muna Sinada <quic_msinada@quicinc.com>,
 	Shashidhar Lakkavalli <slakkavalli@datto.com>,
 	Julius Bairaktaris <julius@bairaktaris.de>
-Subject: [PATCH ath-next v5 14/15] wifi: ath11k: send the throttle state when a radio starts
-Date: Tue, 22 Dec 2026 22:54:56 +0100
-Message-ID: <20261222215457.2646267-15-julius@bairaktaris.de>
+Subject: [PATCH ath-next v5 15/15] wifi: ath11k: stop the work of the old firmware before a reset
+Date: Tue, 22 Dec 2026 22:54:57 +0100
+Message-ID: <20261222215457.2646267-16-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261222215457.2646267-1-julius@bairaktaris.de>
 References: <20261222215457.2646267-1-julius@bairaktaris.de>
@@ -123,64 +123,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k_thermal_set_cur_throttle_state() stores the throttle state the
-cooling device asks for, but ath11k_thermal_set_throttling() sends it
-to the firmware only while the radio is in ATH11K_STATE_ON and returns
-0 otherwise, so a state set while the radio is off is stored and never
-sent. After a firmware crash the restarted firmware starts without the
-thermal mitigation parameters, and nothing sends the stored state again
-either. In both cases get_cur_state() reports a throttle the firmware
-does not apply, and the thermal framework sees no reason to set it
-again.
+ath11k_core_reset() powers the device down and up from reset_work on
+workqueue_aux. The restart work of an earlier firmware crash, on
+ab->workqueue, can still be running then, waiting up to
+ATH11K_QMI_WLANFW_TIMEOUT_MS for a QMI response or for a WMI event of
+the firmware that the reset takes down, and nothing ends those waits or
+cancels the work. Once the firmware started by the power cycle
+registers its QMI server, the client points at it, and the old restart
+work sends its requests to that firmware ahead of the firmware's own
+start sequence. The same goes for QMI events of the old firmware still
+queued for the QMI event work.
 
-Send the stored state from ath11k_mac_op_start(), which runs when the
-radio comes up and again when mac80211 restarts the hardware after a
-firmware crash, as ath10k_start() does. A state of 0 is sent too, so
-that a throttle cleared while the radio was off is cleared in the
-firmware. Let ath11k_thermal_set_throttling() send in
-ATH11K_STATE_RESTARTED too, the state ath11k_mac_op_start() sets on
-that restart.
+Before the power down, call ath11k_core_firmware_going_down(), which
+ends those waits, drops the old firmware's QMI events and waits for the
+restart work and the QMI event work, as the AHB SSR notifier does
+before remoteproc stops the firmware. After it, start the QMI client
+for the next firmware with ath11k_qmi_firmware_went_down(). On AHB the
+SSR notifier makes the same two calls within ath11k_hif_power_down(),
+and of each pair only the first has an effect.
 
 Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1
 
-Fixes: 2a63bbca06b2 ("ath11k: add thermal cooling device support")
+Fixes: 13da397f884d ("ath11k: add support for device recovery for QCA6390/WCN6855")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/mac.c     | 5 +++++
- drivers/net/wireless/ath/ath11k/thermal.c | 4 +++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath11k/core.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 74e552149bcdb..8b448f1a50ebb 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6744,6 +6744,11 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 		}
- 	}
+diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
+index 9b04d4054b348..c97d6a2afe106 100644
+--- a/drivers/net/wireless/ath/ath11k/core.c
++++ b/drivers/net/wireless/ath/ath11k/core.c
+@@ -2507,14 +2507,15 @@ long ath11k_core_wait_for_fw(struct ath11k_base *ab, struct completion *done,
+  * ath11k_core_firmware_going_down() - stop using a firmware that goes down
+  * @ab: device
+  *
+- * Called by the bus before the firmware and the hardware it runs on are taken
+- * down, while the hardware is still accessible. Every wait of the firmware
+- * start sequence ends with -ESHUTDOWN, no WMI command is sent, and the
+- * function returns once the restart work and the QMI event work have
+- * finished, so neither of them accesses the hardware afterwards or talks to
+- * the next firmware. QMI events other than a server exit are dropped until
+- * the client started by ath11k_qmi_firmware_went_down() finds the server of
+- * the next firmware, which clears ATH11K_FLAG_FW_DOWN.
++ * Called by the bus, or by ath11k_core_reset(), before the firmware and the
++ * hardware it runs on are taken down, while the hardware is still
++ * accessible. Every wait of the firmware start sequence ends with
++ * -ESHUTDOWN, no WMI command is sent, and the function returns once the
++ * restart work and the QMI event work have finished, so neither of them
++ * accesses the hardware afterwards or talks to the next firmware. QMI
++ * events other than a server exit are dropped until the client started by
++ * ath11k_qmi_firmware_went_down() finds the server of the next firmware,
++ * which clears ATH11K_FLAG_FW_DOWN.
+  *
+  * Context: process context, not from the restart work or the QMI event work.
+  */
+@@ -2672,7 +2673,15 @@ static void ath11k_core_reset(struct work_struct *work)
+ 	time_left = wait_for_completion_timeout(&ab->recovery_start,
+ 						ATH11K_RECOVER_START_TIMEOUT_HZ);
  
-+	/* A firmware that was restarted, or a throttle state set while the
-+	 * radio was off, does not have the current throttle state yet.
++	/*
++	 * A restart work or QMI event of the firmware before the reset must
++	 * not talk to the firmware that the power cycle starts. On AHB the
++	 * SSR notifier does the same from within the power down, and the
++	 * second call of each does nothing more.
 +	 */
-+	ath11k_thermal_set_throttling(ar, ar->thermal.throttle_state);
-+
- 	mutex_unlock(&ar->conf_mutex);
++	ath11k_core_firmware_going_down(ab);
+ 	ath11k_hif_power_down(ab, false);
++	ath11k_qmi_firmware_went_down(ab);
+ 	ath11k_hif_power_up(ab);
  
- 	rcu_assign_pointer(ab->pdevs_active[ar->pdev_idx],
-diff --git a/drivers/net/wireless/ath/ath11k/thermal.c b/drivers/net/wireless/ath/ath11k/thermal.c
-index 67246b5ca5bf1..15ecc037a0657 100644
---- a/drivers/net/wireless/ath/ath11k/thermal.c
-+++ b/drivers/net/wireless/ath/ath11k/thermal.c
-@@ -132,7 +132,9 @@ int ath11k_thermal_set_throttling(struct ath11k *ar, u32 throttle_state)
- 
- 	lockdep_assert_held(&ar->conf_mutex);
- 
--	if (ar->state != ATH11K_STATE_ON)
-+	/* ath11k_mac_op_start() sends the state when the radio starts */
-+	if (ar->state != ATH11K_STATE_ON &&
-+	    ar->state != ATH11K_STATE_RESTARTED)
- 		return 0;
- 
- 	memset(&param, 0, sizeof(param));
+ 	ath11k_dbg(ab, ATH11K_DBG_BOOT, "reset started\n");
 -- 
 2.53.0
 
