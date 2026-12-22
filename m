@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969467;
-	b=eHWTpYaHmDsKkPpmQmnxrLo3NHzUT59a9rwXiau5SBJa0nRQam8EL6w8+n1hYQZ1gTEv
-	 EcpQ1q7yvOWR4TU9J/kOhS6SExtW7YDJfsHj11PHYI2AjzWOXoM6l8uJF6gW0yNl2Oz6r
-	 4Uac9QHsp6anRu0sl7xojdjcYdXz9Sb1eSTLIFJaH/WPjPwzmrplbESCrSV/h/eTJP+zS
-	 FtdBKSymuCJ0/W9Lg6/nR247+jns4dYGpU9J2RjLcqZqhAOGtInsRR+F19YlGFGdOMguD
-	 Zn5ks7mjb51ljFBMRWKnZDbgU+/H/u9QH5gwqy2qE5GpL7hpxhpdssbAm1ZUpdVtQ9w==
+	t=1797970270;
+	b=GYuFuSO7r+ahzd6i4kwwb0GME5KIiJAzunr6AgkRpY/t+kFaLIqDlQ7g5IOIqLiMCUZw
+	 4AZPfmQ/jFJtRN4VSu219dCwgHdL5b9dxhH+8kUP4x91JwnqetRn/VxH2R5DJdXfvRH3k
+	 blDojTyP6cR4mHkH0SdmpKAQsc+wqcdeap+WS6ldfUjd5Ztwta14VLtew52Fk9tjRF3gv
+	 hmg0VYI89aeHHa7SEdLlenAPiHNkysKEeDgVWW3raWdn7Vf3LR+kGfuDqeouNcSJ5/nhn
+	 bWQFhcndc7zLwNfvXLNnkYHvAcjkvJUpyRIHRUNmbGqN5UavuNYhp22BDx4C/A90QOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970270;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=A9F1Naouliak0kqvZzR6OTDo10WK1z6uXOVxzjQdLZI=;
-	b=OCLkXRicobPhpMAKtQpFgg4KMg6FQGfHRO4CCjvhIPHW5LJAaSxNWzeFXJ7GO6m7NeYx
-	 hiDOYWff1y5YGrQr62FNDdjFU39t5lJhX1Kq+5GerLxlsv/Ea0eeanBsms7ZmLekCIGiY
-	 VbpjXY92GwYdhNGEiUpNZveqkRi0juu8Ai7LSxuq/0vebOQfd8Agmv6yLAX8vIhGoFevx
-	 L6Q7MldJEOeIIFEUhdeZj8xot5/0GSVnaFvSL4os7GZgkOBuGbQoW81pgI8Dh8o3AMtZE
-	 mvWGCplVq8zOnVop1O+HkIqrJp4odNZPRWYkeS/FGbqs3uqAAtUEU0kR45KPH65Bk6Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DvNDXsxT4IqmTRP0jZ3RDeILaVyunsfF/hv4cjD5qF0=;
+	b=5X2TLEUJSEp3y8zSwXYXFgXZLtKNXg6Lxe8Jzo2srv+Y9zprwXcGm5MUknsCbNfJqlGU
+	 Wzml8taEQ1Z4sZNGWDyItRroAW/IUbwGT8Nt/B49wyYy/9Uqa1iSom9V5Ow1a1Mjyi4TB
+	 O5MBmjTd28CbfaWpPy9jVdmjAqP/j3vm7fpQcuEL5/Fsay7lzoNyjyH3sAfNN/tYnJmiT
+	 d4E+fcyG23IPz3l9qJj+hCrK1WHpd3qyB51I8mJAJCLIBkzdYYEw/Bz8kptubTm3kfd0i
+	 cGK85cdgVr1v8P87lvHq9sinPCrl9hUWFxppeLsnIwJRNudQt/F9BfG/9tSAiyZ85lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=szM0swYG;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ha9Dq3T6;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBBE606A33F
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 19:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EBBE606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE5C606A31A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 20:11:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE5C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=szM0swYG
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso940333f8f.1
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 11:57:47 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ha9Dq3T6
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55ca0025c1so199663766b.0
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:11:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969466; x=1798574266; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=A9F1Naouliak0kqvZzR6OTDo10WK1z6uXOVxzjQdLZI=;
-        b=szM0swYGwZ2cf3ta7I7fSFvzGmXguHDO+UD5+zb/SGtpH8LET7N6PB8fhgOXV9JIFe
-         T9J3OWVEfOs+4ZPmOA32N2RcTlCTJhdG8PciLlVMXz5oWnGY4huk/orlU9/GsEw0ZDm1
-         0FXvHyfXDqmGeq7DNZa9pW0fbJkiecmn8Pq7frZrFTJLlFd34eOTnBx/pfUaLWA24GcK
-         Zy5EA0LmHejbt1RcuqxczIygVR/NbjG4tDtzVD/MI5AXvO93cx4MDZEi/nV355IMo1+v
-         afFP9gWGWLiUEln907KONxlKWLyutuj8MGABu/1BhHqFDVq9chDPMBIN077bAd4ZPaiM
-         DaYA==
+        d=bairaktaris.de; s=google; t=1797970269; x=1798575069; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DvNDXsxT4IqmTRP0jZ3RDeILaVyunsfF/hv4cjD5qF0=;
+        b=Ha9Dq3T6JzXHpEy1Z9YuixUK3QaG1uL/0e3sVz6xXRDWhQwLT0aYqYBPwfLYI47+4V
+         0fAlmA5GT9U39JgGR8cfJy10FsW8HKkho0UK+AADzWi6ZvvHciNLDfkfGPGBql6mMtK6
+         ZQzCO3z50WlSNNucGYdzuzwywB/+Wmg4Kcyk0xN82qFucjbPX5Xs+t4qezhEaz5JnNHO
+         xK2UU0gSnOWgIhHPrfaSbv/nGoOeh6xNXjq4HG1oKLKajnByGhSiTSRKF14KL24G1WhJ
+         T/f3agQfsZohw+E/K14ZTG0MGTBJ5SaWiLGhnUw5llj+4k9ltqZp5nhwJp7r6bgiSgex
+         WYHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969466; x=1798574266;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=A9F1Naouliak0kqvZzR6OTDo10WK1z6uXOVxzjQdLZI=;
-        b=VQEz0lcch8K5c2ZkmJfA6EaiGQVuY8CNrxL/WEUJ80G5+BPEGvLSgRaJGTNOQk4c7e
-         oGZMCu3/eGw4r2g7A6V7P/YpzaNrIeCohPBp9g5KBXPWshRv3DA3qeHKrnZZeHeghPs2
-         sSneHWyjnKOefdNsV+Ell7/msVPqEI2N3kDpjfdgMjM3H/je5ZJOAm3A4yWPBj6Ly8gi
-         Wqnhol6nEs8u6OsY/b3dJT0ZBSo9TTeDytZfnhIiM32P9CLU3RRVZ7xUA0ddmTwMhYQY
-         42SV1bojmbcqI2VTFsB80z5JdUohp2cW8tSiu9omMRFdcuAsSQL+INzTv/TkI8cp9BmN
-         77mA==
-X-Forwarded-Encrypted: i=1; AL+hErFMII+NbobVgWvG7DCdPnnTPZQSzsWC6JFSHjmPgndRjlhjQlqenJZsvXQbgh+Iky2OVURvhSPu60rbWVezFw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHosomgyOnEfwJsLxvjjHA8k1n8vXJjgliZUZEZQqFuEC2mkWCH
-	tLjqCLRm+k7nkOPzni7QQviMsXxcC0ogP0GS+N+UW1zhMmq80oDu+Mf0
-X-Gm-Gg: AZFdTZeAasO6I2vvgPCWTVccbL9DPVY2BSGZA6FjaN1aQP25wNWboLooVsOhDHAjhhT
-	icR5l7Ey22ZSt6kNWFyZrfjDqG40zsvmQ1m0IW5djsUNF3eye5e1ZzbcsBmyWbtjiqYIkG4VQ/T
-	gnhzUmc++dnc1LW+94jhO/YdqK380E/uIVdwnnsCB9hNnz6nUR1HNAMsJGHnGt/tjGJ/m+5miJv
-	7gVUpn98kHbhvItdhmlYS0ZAXB0xPpWbjyJ8s8Lr2aG0BYTKnQE8Ch748JwzMvkdmdKpSPU+j0x
-	YTEpZSIChEAdCXDlBp0XGvVPMTX5p8KO7DswdjZgSfXMy1ddnhIW6D4bcw8/rLvo1V3yxtKddLN
-	r+cuOhOEgqUrOO9dIC1fJR2ZnJVcXT0kB9Z4/+3wdwl2tU8awwAg1fZVsu2j9nrB4w4vtHBH+Yc
-	7F3bbF/P6BOHp2uPcO8ATHpXZzK//Kao9PRccRENC9Ddj0bIrGyoyPIK2no4lzsst1tCCB/gXkz
-	OrzmX5gtZqtKij1OwNmsLf677fMd9yKj/xZAJba1e6uMNYk8aX3/h2Pj//8AFbQR3mKI2l/1nTV
-	2I8IX9ktWioVxdRq2oLUKmGj99EuMb+9ydM0m4rOxjfc//N/8+hHpabnuEiK/koJW5MdarFr8Ih
-	ybrP63MDBxCCXaIxqpIGVE1gEe40U1YE1hMZcLcdtwtIUlvMI6Z8qSxVT0Z85QeX7zcNCDOPLoC
-	lma2URgr0T1GbS2rRAirupDp4b67FFMeVbkTQbrKkEZQyh5in2p/L+pEL56vw/YsplbUaClfJXi
-	ChmqN+3r/XpQygpyNLn3ujw
-X-Received: by 2002:a05:6000:1869:b0:4ef:d1f6:3e95 with SMTP id ffacd0b85a97d-4f00def0dd8mr6301224f8f.37.1797969465664;
-        Tue, 22 Dec 2026 11:57:45 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-6db8-f33c-adf2-fedb.ipv6.o2.cz. [2a00:1028:8388:a84e:6db8:f33c:adf2:fedb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd150dasm20862363f8f.2.2026.12.22.11.57.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 11:57:45 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org
-Subject: Re: rtw89: 8851bu as AP on 2.4 GHz stalls, station RSSI stays 0
-Date: Tue, 22 Dec 2026 20:57:41 +0100
-Message-ID: <20261222195742.20343-1-pepe.schlehofer@gmail.com>
-In-Reply-To: <4b275bd5-8a44-42c6-9388-ff1e7feb0cb9@gmail.com>
-References: <20261221171525.98755-1-pepe.schlehofer@gmail.com> <4b275bd5-8a44-42c6-9388-ff1e7feb0cb9@gmail.com>
+        d=1e100.net; s=20260707; t=1797970269; x=1798575069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DvNDXsxT4IqmTRP0jZ3RDeILaVyunsfF/hv4cjD5qF0=;
+        b=ccL+cIDeRNNa+/FiBWHhRQ+U2tWA7Ba4uObe3RvI0VldVQTtquiUvMkIYzdxuZ33MY
+         hWRaxksG/6EgEFsea3E5ml/rc7jp4N9kA6CEwhU+/+bO6PHsRBHN0oAaMpJicr1mR/f1
+         AWS7CWQI+NIS4b6gO3CG9nlhSGxl/D5BAnbH1Xx2J84NyJxWRLAoTafQRJ2zWA2xJb/i
+         qfjH/nSuw9iBrx0ndk7i6ymGZfvxwXHXytUjs1hTaFC0iL2UFTQJyW/oVsOaJweP8Bxj
+         EpKQx0FGAOidElpOkLPVZk9IQfrCxVtsyhIuQmpdL5quVG45gT08r5NTTwikVytdYZNm
+         UIUA==
+X-Gm-Message-State: AB4q+uHkpl5yzOdEwiS9hgDC9ALx+cfc5R2EW6CaFik9f89HS+bWGPY3
+	HQfWcg/tG6qQkcdZt/TVjnfFh6Qu0VFbvTrOGSCDZ+oGX+6PRUm/yDyTy5Sp3zkH8g==
+X-Gm-Gg: AZFdTZfXZLK1bucqd2oUGM4HatVy0j4OroOhijVTYZZ6NmXzKx/7pBMBp4oJwDBH2gc
+	w6pojP6l7OVnSEPNDkOBJtlvGvBA+T7KBJNoYLRGM/NfwUJYIVz/0LXGY2P9SScc7OS/5tM2cSh
+	5XgpalK6lsBOzKZGj2peqzBODAeyK0minp87719rqtRfbivdBbZMFmmRdlyiIEMeUOI1rztT7gh
+	uf/+PKP1/typcUnSKN6Ts7I7oUIUt28TzDdfcGTg8TXA/6MIfAe+X9gBiCGJGwTxUHrY+EagP8y
+	sXK6/kCu2GSAm9rJy0R4kr5dZzrA2ND0n7JI0HgTgWSbnp5Hl/tFaqfFPlLdV+5Pw1uWPEsMzJ3
+	u+5Le0fnJNvjlRn2H4kDbH20EllapQ10bNvLYmEUhH6UNE+LQb5vfsiQ+ld2LAMHdwFPq/Tgf44
+	kuCaEXkm8KB4m4L7EQElE4wHPX48ifm7yiX2tducghwM1VQaOSIansModbmFZOitmUk5KkF4q37
+	8GeWO8PGJVNbegUpcgwngMPMe+V7ulB+a2WWjAkJTmW0b1Kgq7Zd41aX+J2xyQNILu2B9f9WpXi
+	safPxykQXqUpg0XLMC3WmQmfQSdZvNgTzNVA89gyUbVKEQ1Yu0w3gEM0xMy7fZRdOi9p8zUMSh6
+	5QAJr/w7HRelC8ZmpiUKjPgiFsR6P9my+x9S/LM6D/6VFrfZcu6WZG/nODhhu61wGZDGqXc1dBi
+	W3RCXZusKsGTlZycktFa/MIO45dzLGvMGhwri66q+9MIbvNvaDvV2lTHB3QEJLeBxR9vWzxTCrE
+	8VqKqjf0MaMo9m8khQeA2WJKKKaFZGgUEGqIpHD1umv12N3nsYacPR7/9CpZ+0MLIx1CH94Aonz
+	QXb6jH3DLndiULQMfM9YotrAQbKtW9s=
+X-Received: by 2002:a17:907:9485:b0:c50:576f:b3a8 with SMTP id a640c23a62f3a-c59ea948d30mr239643266b.48.1797970268596;
+        Tue, 22 Dec 2026 12:11:08 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de39sm277323966b.73.2026.12.22.12.11.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:11:08 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Tamizh Raja <tamizh.raja@oss.qualcomm.com>,
+	Nicolas Escande <nico.escande@gmail.com>,
+	Christopher Griffin <christophergriffin05@gmail.com>,
+	John Crispin <john@phrozen.org>,
+	Kalle Valo <kvalo@kernel.org>
+Subject: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
+Date: Tue, 22 Dec 2026 21:11:06 +0100
+Message-ID: <20261222201106.1923711-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,21 +104,88 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 22/12/2026 14:21, Bitterblue Smith wrote:
-> USB 3 is a well known source of 2.4 GHz interference.
+ath11k does not fill NL80211_STA_INFO_TX_RETRIES, and mac80211's TX
+status accounting leaves it at zero because the driver reports no
+per-rate try counts. The HTT PPDU statistics carry the MPDUs tried and
+acknowledged per user. Report the unacknowledged MPDUs per station as TX
+retries and leave TX failures to mac80211. Over 6 runs of 30 s the
+station's TX retries track the firmware's pdev mpdu_requeued counter to
+within 57 MPDUs.
 
-Yes, you are right, but that alone does not explain it here. With a
-real station RSSI (-30 dBm), dynamic EDCCA sets the threshold to about
--33 dBm, well above the interference. It only stalls because the wrong
-mac_id leaves the RSSI at 0 and the threshold falls to -62 dBm.
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
 
-In the same setup, swapping roles so the RTL8922AU on USB 3 is the AP
-on channel 1 and the RTL8851BU is the client works fine (20 of 20
-pings, ~100 Mbit/s both ways). With the RTL8851BU as the AP it stalls
-until the driver reads the mac_id from rxinfo_user, after which it
-works fine in the same place too.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+Tamizh Raja replied "Change LGTM" to v1.
 
-Josef
+v2:
+- rebased onto ath-next 6c17058df513; since commit 3b39391ba07d ("wifi:
+  ath11k: read a station's TX rate and durations under base_lock")
+  sta_statistics reads the TX statistics under base_lock, so the counter
+  is now read there too; dp_rx.c updates it under the same lock
+- dropped the Assisted-by trailer
+
+Built with W=1 for x86_64 and arm64.
+
+I used Claude (Anthropic) to help write these patches.
+
+v1: https://lore.kernel.org/all/20261018171803.1545946-1-julius@bairaktaris.de/
+
+ drivers/net/wireless/ath/ath11k/core.h  | 1 +
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 5 +++++
+ drivers/net/wireless/ath/ath11k/mac.c   | 2 ++
+ 3 files changed, 8 insertions(+)
+
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index a0d725923ef24..f7ba888b617af 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -556,6 +556,7 @@ struct ath11k_sta {
+ 	struct rate_info last_txrate;
+ 	u64 rx_duration;
+ 	u64 tx_duration;
++	u32 tx_retries;
+ 	u8 rssi_comb;
+ 	struct ewma_avg_rssi avg_rssi;
+ 	s8 rssi_beacon;
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index 6d95f7b343a55..726a9fc807a0c 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -1454,6 +1454,11 @@ ath11k_update_per_peer_tx_stats(struct ath11k *ar,
+ 	sta = peer->sta;
+ 	arsta = ath11k_sta_to_arsta(sta);
+ 
++	if (usr_stats->cmpltn_cmn.mpdu_tried >
++	    usr_stats->cmpltn_cmn.mpdu_success)
++		arsta->tx_retries += usr_stats->cmpltn_cmn.mpdu_tried -
++				     usr_stats->cmpltn_cmn.mpdu_success;
++
+ 	memset(&arsta->txrate, 0, sizeof(arsta->txrate));
+ 
+ 	switch (flags) {
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 74e552149bcdb..f9559c9045efd 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -9438,11 +9438,13 @@ static void ath11k_mac_op_sta_statistics(struct ieee80211_hw *hw,
+ 	spin_lock_bh(&ar->ab->base_lock);
+ 	sinfo->rx_duration = arsta->rx_duration;
+ 	sinfo->tx_duration = arsta->tx_duration;
++	sinfo->tx_retries = arsta->tx_retries;
+ 	txrate = arsta->txrate;
+ 	spin_unlock_bh(&ar->ab->base_lock);
+ 
+ 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_RX_DURATION);
+ 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_DURATION);
++	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_RETRIES);
+ 
+ 	if (txrate.legacy || txrate.nss) {
+ 		if (txrate.legacy) {
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.53.0
+
