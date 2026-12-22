@@ -1,76 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.10.52.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931654;
-	b=Hq97vbUsUNSGKF/nRFZyR60QFw7ZbCkO5r24+1M9OugPB0oaBuyxLK/DukZpvG36K1rt
-	 mxBgUU1dKA7Q1aN8VvTlEdZ63lXMsZarXVwQP4aGZEO39ca2YOez/9GVaKokE/fCdwjIE
-	 Y/Q1FrAZbmE2syW+Brw/J5aMA6oT1rHGEFG1oEKdfPWJnNafX0o1nW3H9YjXQclMUyQoa
-	 1d7siZeU5g9VHo7BpM6DteFpBxZaD5GyKyoiGq6JoWTOHYG04bLFLEylnXxNdkB5NMWNj
-	 pH+ePBrZvISw1b3QGVn8/X644Ctsb3o9V4nuFiqNc5HnLlIWIv4jed/fip89vrUIxmw==
+	t=1797932157;
+	b=uKn1nTCdcpu27UltY++DWrtLArEVzG5/abFIc70OxA6ohWHAy1DfV35JpsSOQvN9QfLK
+	 jCmgEF9mu/TK1VBHpYiuJgiyPBTpgXYnIP+s0HJksJRZWmeZSjAifXafCFKJ2gFkOVAda
+	 EGV9Trg1BqKmbbCUtidAJb5detVYgwNn9Ln+7DBcX8mUgp4Slalnq2km9Pw4Uzzqvyf9H
+	 oRAEkBh0wcxpDoecgcu93b9Yz0i9+8SSTgsLp9NLXGi0QxvKzsvpr8KLYWn4czWYiXOQE
+	 6WY3rVZYdqZJmV6TOYnk/6RTS1U79INHrBzwyWpffq4Fr9W5dIkZR3kTVNaAWTQhTPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931654;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:X-Amp-Result:Received:Received:Received:
-	 Date:From:To:CC:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=fBAZYce22ft41St+cxqer2A3zQriHLlvXkMLMe4np1M=;
-	b=03qUu41x8Ngb6oIYbP02Ci55YyCl3mjO8gevoTj5c9HCDyHIhJ8oJbfoNp6KxwC3g61Y
-	 S8Xq+SCTMDXg/gctneFQAeVGjhxqAGcXbnd36L/dWE1UANcmvucZFGwm35S6ifXuWxCPD
-	 FtjAuuV2KMKyQ9FVIfgTY43r8nLl/iWSiQDhctRmeQxf35w7Ev13fOPbFTHKiaMWgcG3F
-	 6M+nY51zgT0kI5y1mmdSj6olv61vwS9JLQeex+gN1Sc/rzO6WEbqokZ5OtBsZ8pm9fps+
-	 csp8HG6LR9deerX7LVnK03EWvt2Aos5jqbbDZ/B6FJ0ZcPHiqcPKurpqGoNEEhfb0GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932157;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=T+cI04Gqn7BbUjnvFOxPy0CTf1pJSFTVSruKZuYVZho=;
+	b=5MkB+2BlSRUe8zca8Tg5I/84JBYCZEj4GTQKlRZpVThH41WtQTBpqGJFCEupQAGprsAa
+	 IewjSKJ460hGMN3kzgUOds37tjJLLJrX18xnGrFvNDU1ZN4LbESS4t2cJhE+ccAKBHK78
+	 AfAsUXHMzvUE/+dGtEuk7QXjRg+Lvq7po5s5Tc3V0r7ZRKyPZfMzlW2Ue4tOvscKuiiAW
+	 7hfY8m5djPC47vtNldR4NTM8nayIkrd3wR/gjQUX0EVG0Mw5CfXL7IZdsD1jPFsXRKmGB
+	 nAJG9zsBNqCTvwvM24Q8Gvi6LmaArJY2snKwKqpzTwRflOitBQImEek0/XBQAKTRnZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infineon.com;
-	spf=pass smtp.mailfrom=infineon.com;
-	dkim=pass header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=Mkts6JLX;
-	arc=none smtp.remote-ip=217.10.52.204
-Received: from smtp9.infineon.com (smtp9.infineon.com [217.10.52.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KoLiBK7A;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA1D606A334
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 09:27:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA1D606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=infineon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infineon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8648606A337
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 09:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8648606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=Mkts6JLX
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
-  t=1797931654; x=1829467654;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=fBAZYce22ft41St+cxqer2A3zQriHLlvXkMLMe4np1M=;
-  b=Mkts6JLXPXhx5KpeLdV16ct+SQT7hgLx4YR3nSWtFIGFadIs1DAQOmgK
-   H96Kl/oDo9uv4JgI8FisuWtW0WbfKEb/q/t/LXtIr+T/JOuh8zPyUvFh1
-   1QCaqEgISxyo9wdjQ9BWrXBqo4FpiSKb33zFQl5GE6vrTiqkSqTxWzOl3
-   A=;
-X-CSE-ConnectionGUID: 5vv5q2TySUyDI59Mdlw3aA==
-X-CSE-MsgGUID: ltpCaPw7QfazXI+yhFJApQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="123355503"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794870000"; 
-   d="scan'208";a="123355503"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO MUCSE819.infineon.com) ([172.23.29.45])
-  by smtp9.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 10:27:32 +0100
-Received: from MUCSE809.infineon.com (172.23.29.35) by MUCSE819.infineon.com
- (172.23.29.45) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 22 Dec
- 2026 10:27:31 +0100
-Received: from ISCN5CG5251XQT.infineon.com (10.161.6.196) by
- MUCSE809.infineon.com (172.23.29.35) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 10:27:29 +0100
-Date: Tue, 22 Dec 2026 17:27:20 +0800
-From: HungTsung Huang <Jason.Huang2@infineon.com>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-CC: Johannes Berg <johannes@sipsolutions.net>,
-	<linux-wireless@vger.kernel.org>, <brcm80211@lists.linux.dev>,
-	<wlan-kernel-dev-list@infineon.com>
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: add CYW54591 SDIO support
-Message-ID: <20261222092648.GA1507945@ISCN5CG5251XQT.infineon.com>
-References: <20261209071033.3750004-1-Jason.Huang2@infineon.com>
- <20261216105906.1855007-1-arend.vanspriel@broadcom.com>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=KoLiBK7A
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso235954a91.2
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 01:35:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797932156; x=1798536956;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:dkim-signature:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=T+cI04Gqn7BbUjnvFOxPy0CTf1pJSFTVSruKZuYVZho=;
+        b=215ksV8BG6XK6TTR+QhcOPBMvK5PbSTTWDBZZTb5XPsobUfxyEnBg7dU3SKrrlTk7D
+         XwJGGQVuTe7FJH6A4nlT035A55Dq+5DuHm89MqvtjunA/Qz6WnxYbZyh5SheIrcSeUPY
+         OZt43rZvNoRaBAh9TCsLDDXUh5VIA5eFA36jY4JxdIlVxcFgqrdXJTj7SQDQZovg0MHt
+         S7aREdCQOjGxI1M93Uk5PTH6v1IVhEXLjtYN+dEMUKQO0ENv0NqtS4naAT5Nw9X0ykgK
+         5Or6y/uchJIAz2HywYSS2Vy0LD13pPJmTE0HzbgCkKPDWnBt/A2vsZ4hWd/S/mR10rl0
+         lLYw==
+X-Gm-Message-State: AB4q+uF3x4NwktauJ2V9YgFyNj1hdCJf8BOGjkwPvfvwmQVrovVT3pNn
+	qwBn+j44IVkOVQvxdv9oaRSfrnhKLKKLYF8FCtQx2Y/k8mxmk/1Vl8ZXjofWosVvV1jbNj/rJje
+	T5Pe8qmYO/EzRnvOh8zb2g353/g1/wO+PsZ7hxZaGhjR9SYxcpqXmjJWEPx9NqSnF+Dcw4IeJk1
+	fi8n27hhRnmP6q5VeDrDTTQEm7J/xGNzbrfquQ4XXR5GKHmxmPxeT9eVzarUyf3sXh+O5jqFycu
+	B5EOlCiQ91F+Svkrr0df6iQbKoh
+X-Gm-Gg: AZFdTZckaZhwlc4gJdHe6LJcM6SsH6YxyAzdsgZSVOQLy0N/02FzUKqnRCdiSFcWPFS
+	m47yD4tsXKIjaoIDXRn+PVB7wimB3PnTvg4Wc2PshOucYF8DWr+45sM2mdXP/GYVYWQQRJIyWE7
+	LqCB8fdfqVYbngXdfv65gihth+hh7TqKZ4SMJcj9Qemz3rvBSpfWjtO96SOMvYBL35KYDGfyfx+
+	KjnkkGRR8A9aa56/03p+7K0eYzmJhmTtJbtM4ma3PfkD3oA9zfDJ2fRqcBURxq2vzFDilJ6kBN8
+	DukjPkoo4Ts+1gWUOMfOz8v0U6ePshVe6h0BnGMMdQVPmSbv27+A5/KJenCvR3nkIQtBneWdRol
+	SkrfCl4bR4/vRGn7qPhsmuG9J0EK/0c6zE3HJVP4Tt2g8uFoI/Y7o9/1KwmXAWgl+xcbt9oFIyj
+	lGueTt5MxP8BZtCNOwXhOgiAt2jdleEVyAEnWRWSCEqozg19+8uEJb
+X-Received: by 2002:a17:90b:4b89:b0:3b9:6402:1e5d with SMTP id 98e67ed59e1d1-3bbbb49da5fmr1366941a91.34.1797932156006;
+        Tue, 22 Dec 2026 01:35:56 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-122.dlp.protect.broadcom.com. [144.49.247.122])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bb96eb5acesm1070819a91.0.2026.12.22.01.35.54
+        for <linux-wireless@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 22 Dec 2026 01:35:55 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f199.google.com with SMTP id d75a77b69052e-5602c9d9e1aso7200971cf.2
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 01:35:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797932153; x=1798536953; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T+cI04Gqn7BbUjnvFOxPy0CTf1pJSFTVSruKZuYVZho=;
+        b=KoLiBK7ArChE2NeXd9lA2Gna+Y4ix27n2A2y43YcV06pAlS5Ib/3/Sh+h5xit8G1jb
+         pdp0toa0+r0yUg2KWvmJ21UxOOuVSZzczBIpMhQ+GrUPxahmmieWb6RbRGHqj5zp7ho4
+         PQ9c0ONtXuEHPn2+WtnZ+bYsrq5Ns1xTWt8LU=
+X-Received: by 2002:a05:622a:356:b0:533:33ed:c39d with SMTP id d75a77b69052e-5608f3be230mr27171731cf.7.1797932153468;
+        Tue, 22 Dec 2026 01:35:53 -0800 (PST)
+X-Received: by 2002:a05:622a:356:b0:533:33ed:c39d with SMTP id d75a77b69052e-5608f3be230mr27171461cf.7.1797932153107;
+        Tue, 22 Dec 2026 01:35:53 -0800 (PST)
+Received: from [10.176.2.139] ([192.19.176.250])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56073e16097sm70747041cf.22.2026.12.22.01.35.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 01:35:51 -0800 (PST)
+Message-ID: <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com>
+Date: Tue, 22 Dec 2026 10:35:48 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -80,26 +103,38 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261216105906.1855007-1-arend.vanspriel@broadcom.com>
-X-ClientProxiedBy: MUCSE815.infineon.com (172.23.29.41) To
- MUCSE809.infineon.com (172.23.29.35)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH wireless-next v4 0/6] wifi: brcmfmac: AWDL for AirDrop on
+ Apple T2 Macs
+To: =?UTF-8?Q?Ignacio_Gallegos_S=C3=A1nchez?= <igallaecus@gmail.com>,
+ Andre Eikmeyer <dev@deq.rocks>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org,
+ Sasha Finkelstein <k@chaosmail.tech>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Aditya Garg <aditya.garg@linux.dev>,
+ Dawid Wrobel <me@dawidwrobel.com>
+References: <20261208122902.176043-1-dev@deq.rocks>
+ <20261221171725.165203-1-igallaecus@gmail.com>
+Content-Language: en-US
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+In-Reply-To: <20261221171725.165203-1-igallaecus@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed, Dec 16, 2026 at 11:59:06AM +0100, Arend van Spriel wrote:
-> Caution: This e-mail originated outside Infineon Technologies. Please be cautious when sharing information or opening attachments especially from unknown senders. Refer to our intranet guide<https://intranet-content.infineon.com/explore/aboutinfineon/rules/informationsecurity/ug/SocialEngineering/Pages/SocialEngineeringElements_en.aspx> to help you identify Phishing email.
-Hi Arend,
+On 21/12/2026 18:17, Ignacio Gallegos Sánchez wrote:
+> 1. "AWDL awdl_opmode failed: -52" shows up in the kernel log a lot.
+>     Per 400 s run I counted 207, 120, 106, 0, 7, 9 and 39. t2-drop logs
+>     the same as "AWDL sync: Invalid exchange" and tries again until it
+>     is accepted. The transfers completed regardless, with a third Apple
+>     device nearby as the AWDL master as well. Is the rejection expected?
+>     If it is, could the message be a debug print, or rate limited?
 
-A clarification to my previous reply: the team has since explained that
-89459 corresponds to the CYW5459x commercial family, while 89359
-corresponds to CYW4359. The intent is to use the commercial product names
-in brcmfmac rather than the 89xxx names.
-
-Therefore, my earlier statement that v2 would retain the 89359 identifier
-was premature. We will revise v2 to remove both 89xxx names, while
-preserving the numeric device IDs and keeping distinct IDs separate.
-
-Sorry for the confusion, and thanks for the review.
+Any iovar sent to the dongle which returns an error will show -52 error 
+message. If you built with CONFIG_BRCMDBG you can set debug module 
+parameter to 0x1000. It will show the BCME error value received from the 
+dongle. That may give a clue what is going on. If retrying works it 
+likely is some busy indication.
 
 Regards,
-Jason
+Arend
