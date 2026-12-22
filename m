@@ -1,107 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797979412;
-	b=XinXoiklXeept2Nt4wOyq+R4CvCVFBz3EZl+aCkeTO14an0+PO13e9sQwhEnVKQxzG0o
-	 l5zg8xOl0HynXSYeKPKiEXRIT1Nb8M3O+/CnPjEAmVZAanrVMR8u16jcu/uvbR9TJh9DW
-	 vxAfwAeMNriKu//A5H2ScZDJRdfTeEaPT5emDkcRm2d9MxhOj3kHPNzhdncqVRzVfvqFr
-	 muvntA1bOZsDcI0C5TuioiStag+Kf2tlyxlHfEaMw/1OcC0dSf/EGMtswxp3IhnuypZdC
-	 LtaGa7LiN4JyZOMlbH11g4UsDrteIwNpY7tU+ZxZOgHriUXnELIq+HYDvyUrsOIy8oA==
+	t=1797979980;
+	b=o3XQjG+cBlQ+epCSz3HUVpfb832rqQN0V6DJVUGfnnCWArvVlHh5QXrXYQ1Fim7Yt00q
+	 hqHAI0IrcaekTAe+NbofRpzBFtTaybCADkSoaOIqeDnDYyxOsikxt2YdX4zPvSqbq4VZ1
+	 +iUFy4VbFetH/Gth1PS5g585I+AydtUJiL+f4kpVmaoqdcIl9tuwadXbbbnRx85Fl3VGf
+	 OyGTSdPmBc6xBxdWFjqDvGz/kdB1Jp4ECwO5xMqtsz/eKLRXlktyCdKqtdKG88LShC/AL
+	 CHn7q0MYIC9JnqNBPC8lkq77zBAZkBvUaFt9PivkCatTqVqBaICGrEzXlJVxbLaBQtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797979412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797979980;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=H8sX+iS0jm6upAW1SALyqMqv8lXfCOxozeZ4C8ZNA2c=;
-	b=kg5Q6SLXXaa4nBWWfI+N/HuarjpNIeh6fw49bmtAjWadd+TSmiHJCF5q2RY4xc2kjDeO
-	 dOoxKdjY72YBTMg5BAaWSPzWai64pZWJHSDvgCXq5IUZZiahDnfgJwy4K+ReelEQG6sFp
-	 J9eWW3VlNHWO7+yiKcKET5vqBkE+FmQZH9J2Zj+f6SNJLfN/oNZo6KBRL4DDB6W9+KjRN
-	 KXwNZhfPYG1lLfuPHXWgH/21jyJlPhpYh7sfGO6S5K7PwgL4kh9JTMXF5C4xlnCV6Ao5X
-	 fVZVCQtA5/2zbOlsZwvhmAsWgJ4EIs47y4us6u1P+ERvUQ7kKHQQclhwrRz96VXBWbQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
+	b=TQlMWaQ/GRjfJ22lK3CY9xJ5liHVoXWQ89jNM6m46Nze/xmoz9ZvuZlnFP7gaTLITO4J
+	 DZxCZysziQsIzXF4R6sl5T8BLrbpLxiTTWr/WPt3YKaPrxWyGXFl71A7dWn/w62zvb9fI
+	 pDA46JeeOwoMjjoyuj01wHxzW4RF9KftHW2ixdrq1QUjF/GBl79UgKsvrBaVOfywGauqr
+	 Alipp69/z0r8Tq10380zheKLtiS4MZ/EPKDUSV6jyO09QRv3UBIhNUU9WDzFo4rmZVOZc
+	 rr3eVyfCI6aQbq8oDnWDZuCeN/RR0O4VqE06/Rddi7q0ytB298wsvSvAensoruq9kWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cg7mDpWD;
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=TiSkh9nS;
+	arc=none smtp.remote-ip=209.85.208.42
+Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0535606A336
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 22:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0535606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46459606A31A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 22:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46459606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cg7mDpWD
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c56ac34384bso221968566b.0
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 14:43:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=TiSkh9nS
+Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso1494334a12.1
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 14:53:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797979410; x=1798584210; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H8sX+iS0jm6upAW1SALyqMqv8lXfCOxozeZ4C8ZNA2c=;
-        b=cg7mDpWDMRqVWON0NuvhzbMwlE12WvUJyWS9isxtadCBy9YO0YvH6lzfxoMg7NocyL
-         uiULZTf0MrRvsnK8niWA79GnKzGRB75y7lQnlTC2z1TB8LrDMaKcVYgENqOz5TI6Pk0I
-         4zZojhttUohqjz7Nl7b8TLld2k2a+H/POqu0RP00XDi42HQUdkHUY9KiaT72kmV1hbyh
-         nrhsUyiq+vuMsneI48CAguDGnN/kxpDiqX47tHan8JzYu0auLH+FgFTqD8FhC0lYWFRM
-         5Vsvi1uhYzcsNTVIHCVkypFYiDlnwYDcuQScRItuwOzuvdfz3MxC8Uq/+xNTUCUIaUs1
-         QEJg==
+        d=bairaktaris.de; s=google; t=1797979979; x=1798584779; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
+        b=TiSkh9nSCgHJ8CjAVnC4bjXB7r4ejEAJNCcJj8OztY/9/ou7+SFngq6J7fMQDQt9pr
+         PfLC8cOAJDKxTS/2M84uHU9HX/1B0ZUTqinOINQj2FHkVsSM0bbXFC7u6cwVr0sxr+7D
+         s3v8fnMkCf5VN2tgyzHhMEjh7Nsnki9r8hlIe021p5+zCz/79BcvztPKDEaTCTM5avLX
+         W0QN5XTu/i1FhyuX0Mk9CxD4IWCHBj/voDryk+SJqlgXTRhH6gzJFjbpeqxqfdsK6p1H
+         asUgxjR/WDBusvF4h9YyEWjnB8y9GChYb02q1K3WPBsfqYu2d9QvYR8u57NjhPYvscoE
+         N85g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797979410; x=1798584210;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H8sX+iS0jm6upAW1SALyqMqv8lXfCOxozeZ4C8ZNA2c=;
-        b=2I1EtcptSiUMFktiCLtghTefdDjDcnloynBp7uPaioCsOjrntIE9cJQ6NbexCiieTM
-         t+vm1V4YkN/93dyerTqrAe8xdSZJ4OxH+gmDW9XxrGqGcY992mQd0TM80+G/Lc3hoiMJ
-         0BDkuxPoJlGQ4UGvvV0ZkK8YuGbJbLTgxW9k1JxFDB8R2jhtEMZKg4bs0wrGr144mYGY
-         7rv9u0ujqcF4TQa74AG4jlx/QybB/PSi+s08P1JXV16RF+9hiBVtP906gqcq/v61OV6E
-         16pP125mVK0XoLctbshkf+71bPVIGXoXNooKHp9000dhlvbnoDOiL0r1s92CEu6/MNVb
-         HLDQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6Wd2kZqztDIKENLXcOXYWinatPMc6+PZGBJVvN4LEUgVlIVWL10c45qHfkKMhhR61Js268U+dC/fHQF8lMA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsKkHnJW0dDPINGsPAtLG0VXZawoQ2QTPFSwtf/c0egekbT7ub
-	4RHbBiWihsh8M4xHGn558csV2Qheu+CieXUwGdrWPnRiaSgJsfndyEni
-X-Gm-Gg: AZFdTZdYg8bGCDa7Eqo4C/Idm6MzUh1njF4p5KRmxHAbEFdW4D/m+Epwhb4mVv3upGW
-	BYEOO9MCM7bvP3HEYGT9GC5jlenZqZwK7+iOVthD7beKIzWLfTAe27br4BDvVSreOE6Nlwt57Y3
-	vuPYwmzy+f6O1/1QBtzghadzlHg+YFgPMdA9DFfPVtefrM8OrAsvJPXgXlyf1VBuCPucm81zF/L
-	qUkTZCHhLHurI7Ml3fqjzHcgOeP3Q9fCO6RNP4mgI76ozDOwp/xciIFvhA9Xep3PhXYaor6rEPy
-	aYqoPSt+/kWidAu+jwrvgWXNj1aPH4V+efgw4/dBk8Wst+Vn6npHcuesX69s+Q9geajzZ+xh2e2
-	Z2T8i+o29UsJ1C6KLZYvz0vTW2qdTPoFoi535jaiywHWbXiRRQhxbQnYEBNkjMPSZbFYySC0Maz
-	07Pchl4rgxyOLOTiFJxrLL6VXAnAd0c+i0+1EBfDLeLLJwKk4ickDiPy2O2SvPjvLiYa70Elueq
-	oaZCkGiNPx3Y2E68bW60w+k0iwouxdX45w6cVOuto+X+Ldi3pujsGZcm/onWg7mEknlP6uBslrw
-	Lq/S3LoDz3CjCEcZ9+4RzaMtgfY30EeddeP+EzbV3NHual6eWYHFm4ywruBk8g==
-X-Received: by 2002:a17:907:2d2a:b0:c55:47e4:686f with SMTP id a640c23a62f3a-c59ea7f87edmr243964766b.12.1797979409660;
-        Tue, 22 Dec 2026 14:43:29 -0800 (PST)
-Received: from dev.Default ([2a0c:5a86:4d07:5000:3c0f:a5ff:fe86:2946])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb4bcsm279691866b.25.2026.12.22.14.43.26
+        d=1e100.net; s=20260707; t=1797979979; x=1798584779;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ntPTmhlpMAeowqByJeoGCBGcB2cNllOlVeHABnvlMck=;
+        b=drK7x+w5iMfbBS1UQk0jKra/l1OMiBClTJ6SvOQewEPAgFM7nXV2pjMdvR0TQFlvGB
+         aY8btGJatmudkpGI/LoY5e9apGjFRseQ9671fJ532v20+6B4HbytAlR7uY0tjmXoGAy8
+         fXqhAb0WPu3L8Z40cbTaqxqadUgkvOC6+dtlrtjzvZ+F+uGOFdIOGLlSj2kaycuHgt2u
+         IgS+mHHYl9kOg9BQqIlhGBzhrre0SU6a7KDhGUQN0aVepNhJyf01Yi5IDKFnpkl2roUZ
+         XHOuijz2LW/M+ooQhSMnaMyUifgpWLCEdAt9dvqzu0RRytf+OrmflnZ28lDUZB6r9Fcz
+         04Cg==
+X-Forwarded-Encrypted: i=1; AL+hErFchtPB7ip1P+67dzANkUUmIOUrwhS1wbCUTqgY9ml6xMo1CzSMUIa9vF9lL6P6+xfQjmdZsehVr0Yj1PbXSQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uG6CLXY85dRLISe81YEymaArusRRaB0lwWPutRhh/I0bAvGA7CM
+	tnzbtgzOhOVnrUGGAldJxq8Ncp0QXv/Sick9ZCngTU13ikQf2XBeaJLaVf/N9aJpPJJ39DRbUMD
+	4uE/8eBW4
+X-Gm-Gg: AZFdTZcfeYH568OBnHDYbx1YY2Q3Tcd8035XjKgP5Fc46zQiQnp2S1/niHF8wf3A71k
+	+JuhnZ3s8QouGymFNmieNazv3lazhjKZpGkHpAgLjGCtkb74PJ5/hTviOX1gPXA+TSekXxJPzWc
+	oTC1vF/O03/pe/cm1uHRVMHEs9ycqNnzP7Y2gk4aK44wVI2L+Tf6mz8nEGWK/CaKgOH1pos9vaF
+	hYs1cgxohs34c073+90FvACrGbQiEEu55GdE3D3T/xpFtxq/vDZiVfvRXNnv1ZIvGMLIWyOASBF
+	7EHRH0cLW8jC11rRGuOpt4Wc3m09MtVY2rypuuKgPY8OV1ljKuKkXMzojxgWm69scCRt0wxHh/r
+	40GUnMfMXlG6uPGHVk1cPoAnSHmZkHd+3TAbIIducQJQAI7c/U1vwShrHgslxm5iwkGI2kAJOZn
+	aqCQcprBVsKU7y4zrecfLXPsL6AuolOG/zJkLYmB3SsNbVGQOd3AMSBbxrzseNr6bbTVMqQBYWJ
+	9IficWU1+7FsLu2GXFEpMsiUqcUaPXARCrVPQFocele5DJEV4GFq6+5gBBkc1hYUQIlsGlBSUYp
+	AEWdG0pMm+UtnSCIhuTL2lANdG+e53pp+wrboQnmImFB8ssDV88D/0lzF+x6cg9X6PcHl2jXn2k
+	M7wEMOy914pEB+XY49G8CAoOD841GOpl0jAKGLdDSpTtbReIvmO4Mn+21qSqjoWvV1cgxUB5SuF
+	bhMNh6bPmYmmogLhXg2FZAFoc0EO54dwsayxUU7K4YqbTbeJySTDIXCxikUamqd3rwiiITaDmLH
+	G9ZEs+dmcPQlDYZs27PsR/TDpA71jCa8v8lrF5hcE3aoC9ZlF0opLv+V9BUJ/1Oi9rjjuScx1le
+	9AChyG8P6W9G2NhH+AiAAsf+DAq4msw=
+X-Received: by 2002:a05:6402:4504:b0:6d3:46bb:719a with SMTP id 4fb4d7f45d1cf-6d346cab9c0mr1971076a12.41.1797979978592;
+        Tue, 22 Dec 2026 14:52:58 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d36e358512sm796509a12.13.2026.12.22.14.52.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 14:43:28 -0800 (PST)
-From: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	han.junyang@zte.com.cn,
-	stefandoesinger@gmail.com,
-	nbd@nbd.name,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
+        Tue, 22 Dec 2026 14:52:57 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: "John W . Linville" <linville@tuxdriver.com>,
 	linux-wireless@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 0/5] net: ethernet: zte: zx279128s: offload flows to and from WLAN interfaces
-Date: Tue, 22 Dec 2026 23:43:26 +0100
-Message-Id: <20261222224326.1571798-1-isasmendi.agus@gmail.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20261222123018.594250-1-isasmendi.agus@gmail.com>
-References: <20261111144426.1321237-1-isasmendi.agus@gmail.com> <20261215074111.741074-1-ghahramani.navid@gmail.com> <20261222123018.594250-1-isasmendi.agus@gmail.com>
+	linux-kernel@vger.kernel.org,
+	ath11k@lists.infradead.org
+Subject: [PATCH wireless-next v2] wifi: mac80211: fix a restart requested during a reconfig
+Date: Tue, 22 Dec 2026 23:52:56 +0100
+Message-ID: <20261222225256.1828950-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -113,168 +103,134 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Navid,
+A driver can call ieee80211_restart_hw() while ieee80211_reconfig() is
+still running, e.g. mt7996 does when an MCU command times out. When the
+running reconfig then finishes, it clears in_reconfig and wakes the
+queues, so the second restart runs with TX and RX enabled. And if
+->add_interface() fails in the first one, all interfaces are shut down
+even though another restart is already queued.
 
-While working on v2 I found a bug in the receive path of this RFC.  You
-have the same code in your test tree, so here is the fix.
+Set in_reconfig and stop the queues in ieee80211_restart_work() as well,
+under the wiphy lock, and end a reconfig early when another restart is
+queued. A request that comes in just before the reconfig finishes can
+still have the queues woken until ieee80211_restart_work() runs, but
+that is no different from the time before the driver notices a crash.
 
-What happens: after some million frames through the WLAN ring, the
-engine's count of pending RX frames stays one too high.  The driver
-trusts that count, reads a descriptor that is still empty, drops it and
-skips the slot.  This repeats on every burst, so transfers stall, and it
-does not recover by itself.  rx_bad in wlan_state goes up when it
-happens.
+Fixes: f2753ddbadb0 ("mac80211: add hardware restart function")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+I used Claude (Anthropic) to help write these patches.
 
-I saw it in three runs with the L2 cache on and the ring mapped as
-coherent, after 3 to 17 million frames.  With the L2 cache off I did not
-see it in one run of 26 million frames.  I don't know why the engine
-miscounts.
+Tested with mac80211_hwsim changed to request a restart from inside a
+reconfig and to fail from there on, with KASAN and lockdep, 3 runs each:
+without the patch the AP goes down when ->add_interface() fails, and 74
+to 104 frames of a flood ping are given to the driver during the second
+restart. With it the AP stays up and there are none.
 
-The fix goes by the descriptor instead of the count, and corrects the
-count when it is wrong.  With it the count went wrong again with the L2
-cache on, the driver corrected it, and the 166 transfers of 64 MiB after
-that had matching checksums.  I also made the count wrong on purpose
-during traffic, and it recovered each time.  I tested the fix on my v2
-tree on v7.4-rc1; the patch below is the same change for this RFC, only
-build-tested.  It applies with or without your AP address fix.
+v2:
+ - rewritten and smaller: return early instead of going on with the
+   warnings disabled
+ - handle a failing ->start() like any other, local->started was wrong
+   otherwise (Sashiko)
+ - don't call ->reconfig_complete() if there's another restart (Sashiko)
+ - never return early in resume (Sashiko)
+ - return before IBSS and NAN are configured, that still warned
+   (Sashiko)
+ - return before the virtual monitor is freed, which leaked its channel
+   context (Sashiko)
+ - return before interfaces are rolled back, which broke the debugfs
+   directories of MLD links (Sashiko)
+ - return before an MLO station is reduced to one active link, the
+   others could stay off (Sashiko)
+ - not changed: a crash while channel contexts or stations are added can
+   still warn, and in the second case leave an MLO station with one
+   active link
+ - say in the commit message that the queues can be woken for a short
+   time (Sashiko)
+ - drop the kernel-doc, add Fixes
+v1: https://lore.kernel.org/r/20261206230433.619549-1-julius@bairaktaris.de
 
-About the TCP retransmissions from the client: here I get them with the
-CPU path, the software flowtable and the hardware path alike.  In
-captures on the server nothing was duplicated or reordered, and the
-missing segments were already missing in the AP interface's RX counter.
-So on my setup they do not come from the offload.  tx_busy stayed at 0.
+ net/mac80211/main.c |  7 +++++++
+ net/mac80211/util.c | 18 ++++++++++++++++++
+ 2 files changed, 25 insertions(+)
 
-I counted the two offsets for the frames that come back from the fabric:
-all 93000 started at offset 0, so I dropped the second one in v2.
-
-Agustin
-
-Assisted-by: LLM
-
-diff --git a/drivers/net/ethernet/zte/zx279128s-eth.h b/drivers/net/ethernet/zte/zx279128s-eth.h
-index a5c8df1c60c3..e11eeab4f5c1 100644
---- a/drivers/net/ethernet/zte/zx279128s-eth.h
-+++ b/drivers/net/ethernet/zte/zx279128s-eth.h
-@@ -181,6 +181,7 @@
- #define ZX_WLAN_TX_DESC		1024
- #define ZX_WLAN_RX_BUF		1732	/* vendor buffer size */
- #define ZX_WLAN_RX_HEADROOM	32
-+#define ZX_WLAN_RX_WAIT_US	20	/* for a counted descriptor */
- #define ZX_WLAN_TX_LIMIT	512
- #define ZX_WLAN_TX_RECLAIM	256	/* per reclaim, as the vendor code */
- /* Descriptor word 1 */
-@@ -377,6 +378,7 @@ struct zx_wlan {
- 	u32			rx_nossid;	/* no station id: dropped */
- 	u32			rx_nobind;	/* no interface bound: dropped */
- 	u32			rx_bad;
-+	u32			rx_resync;	/* corrections of the engine's count */
- 	u32			tx_busy;
- 	u32			tx_count;
- 	u32			trap_count;
-diff --git a/drivers/net/ethernet/zte/zx279128s-wlan.c b/drivers/net/ethernet/zte/zx279128s-wlan.c
-index 29970db47a41..527e875670bd 100644
---- a/drivers/net/ethernet/zte/zx279128s-wlan.c
-+++ b/drivers/net/ethernet/zte/zx279128s-wlan.c
-@@ -7,6 +7,7 @@
+diff --git a/net/mac80211/main.c b/net/mac80211/main.c
+index e03c2dbf4fb84..cdf51b5a5e065 100644
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -483,6 +483,13 @@ static void ieee80211_restart_work(struct work_struct *work)
+ 	rtnl_lock();
+ 	/* we might do interface manipulations, so need both */
+ 	wiphy_lock(local->hw.wiphy);
++
++	/* an earlier reconfig may have undone this since the request */
++	ieee80211_stop_queues_by_reason(&local->hw, IEEE80211_MAX_QUEUE_MAP,
++					IEEE80211_QUEUE_STOP_REASON_SUSPEND,
++					false);
++	local->in_reconfig = true;
++
+ 	wiphy_work_flush(local->hw.wiphy, NULL);
  
- #include <linux/bitfield.h>
- #include <linux/debugfs.h>
-+#include <linux/delay.h>
- #include <linux/dma-mapping.h>
- #include <linux/etherdevice.h>
- #include <linux/if_bridge.h>
-@@ -296,6 +297,46 @@ static void zx_wlan_rx_deliver(struct zx_wlan *w, int slot, struct sk_buff *skb)
- 	dev_queue_xmit(skb);
- }
- 
-+static u32 zx_wlan_rx_len(struct zx_wlan *w, u32 idx)
-+{
-+	__le32 *d = zx_wlan_rx_desc(w, idx % ZX_WLAN_RX_DESC);
-+
-+	return FIELD_GET(ZX_WLAN_RX_LEN, le32_to_cpu(READ_ONCE(d[1])));
-+}
-+
-+/*
-+ * The engine counts a frame, but its descriptor is empty.  Either it is still
-+ * on its way to memory, or the count is wrong: after some million frames at
-+ * full speed it can stay one too high for good.  Taking the count's word for
-+ * it would then skip the slot of the next frame, every time.  When nothing
-+ * moves for a while, take the excess off the count and stay at this slot, or
-+ * skip the slot if the engine has gone past it.
-+ */
-+static void zx_wlan_rx_resync(struct zx_wlan *w)
-+{
-+	void __iomem *base = w->adapter->base;
-+	u32 pending = readl(base + ZX_WLAN_RX_PENDING) & 0xffff;
-+	u32 idx = w->rx_idx;
-+	int i;
-+
-+	for (i = 0; i < ZX_WLAN_RX_WAIT_US; i++) {
-+		if (zx_wlan_rx_len(w, idx))
-+			return;
-+		udelay(1);
-+	}
-+	if (zx_wlan_rx_len(w, idx + 1)) {
-+		w->rx_bad++;
-+		w->rx_idx = (idx + 1) % ZX_WLAN_RX_DESC;
-+		pending = 1;
-+	} else if ((readl(base + ZX_WLAN_RX_PENDING) & 0xffff) != pending ||
-+		   zx_wlan_rx_len(w, idx)) {
-+		return;
-+	}
-+	w->rx_resync++;
-+	writel(FIELD_PREP(ZX_WLAN_KICK_NEW, pending) |
-+	       FIELD_PREP(ZX_WLAN_KICK_DONE, pending), base + ZX_WLAN_RX_KICK);
-+}
-+
- static int zx_wlan_rx(struct zx_wlan *w, int budget)
- {
- 	void __iomem *base = w->adapter->base;
-@@ -312,13 +353,16 @@ static int zx_wlan_rx(struct zx_wlan *w, int budget)
- 			u32 idx = w->rx_idx;
- 			__le32 *d = zx_wlan_rx_desc(w, idx);
- 			struct sk_buff *skb = w->rx_skb[idx], *new_skb;
--			u32 word1 = le32_to_cpu(d[1]);
-+			u32 word1 = le32_to_cpu(READ_ONCE(d[1]));
- 			u32 len = FIELD_GET(ZX_WLAN_RX_LEN, word1);
- 			dma_addr_t new_dma;
- 			int slot;
- 
-+			if (!len)
-+				break;
-+			dma_rmb();
- 			w->rx_count++;
--			if (!len || len > ZX_WLAN_RX_BUF - ZX_WLAN_RX_HEADROOM) {
-+			if (len > ZX_WLAN_RX_BUF - ZX_WLAN_RX_HEADROOM) {
- 				w->rx_bad++;
- 				d[1] = 0;
- 				goto next;
-@@ -352,8 +396,14 @@ static int zx_wlan_rx(struct zx_wlan *w, int budget)
- 			done++;
- 		}
- 		/* consumed and refilled: the same count */
--		writel(FIELD_PREP(ZX_WLAN_KICK_NEW, n) | FIELD_PREP(ZX_WLAN_KICK_DONE, n),
--		       base + ZX_WLAN_RX_KICK);
-+		if (n)
-+			writel(FIELD_PREP(ZX_WLAN_KICK_NEW, n) |
-+			       FIELD_PREP(ZX_WLAN_KICK_DONE, n),
-+			       base + ZX_WLAN_RX_KICK);
-+		if (n < take) {
-+			zx_wlan_rx_resync(w);
-+			done++;
-+		}
+ 	WARN(test_bit(SCAN_HW_SCANNING, &local->scanning),
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index c8c9ee63c1103..3ba1e705e37d2 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1927,6 +1927,13 @@ static void ieee80211_reconfig_ap_links(struct ieee80211_local *local,
  	}
- 	return done;
  }
-@@ -728,9 +778,9 @@ static int zx_wlan_state_show(struct seq_file *s, void *data)
  
- 	if (!w)
- 		return 0;
--	seq_printf(s, "rx=%u rx_nossid=%u rx_nobind=%u rx_bad=%u tx=%u tx_busy=%u tx_pending=%u\n",
-+	seq_printf(s, "rx=%u rx_nossid=%u rx_nobind=%u rx_bad=%u rx_resync=%u tx=%u tx_busy=%u tx_pending=%u\n",
- 		   w->rx_count, w->rx_nossid, w->rx_nobind, w->rx_bad,
--		   w->tx_count, w->tx_busy, w->tx_pending);
-+		   w->rx_resync, w->tx_count, w->tx_busy, w->tx_pending);
- 	seq_printf(s, "trap=%u trap_nobind=%u trap_noparse=%u gso=%u gso_fail=%u flows=%u inject_all=%u\n",
- 		   w->trap_count, w->trap_nobind, w->trap_noparse, w->inj_gso,
- 		   w->inj_gso_fail, w->flow_count, w->inject_all);
++/* restart_work is queued again and will redo a reconfig that is not a resume */
++static bool ieee80211_reconfig_superseded(struct ieee80211_local *local,
++					  bool suspended)
++{
++	return !suspended && work_pending(&local->restart_work);
++}
++
+ int ieee80211_reconfig(struct ieee80211_local *local)
+ {
+ 	struct ieee80211_hw *hw = &local->hw;
+@@ -2037,6 +2044,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		/* in HW restart it exists already */
+ 		WARN_ON(local->resuming);
+ 		res = drv_add_interface(local, sdata);
++		if (res && ieee80211_reconfig_superseded(local, suspended))
++			return 0;
+ 		if (WARN_ON(res)) {
+ 			RCU_INIT_POINTER(local->monitor_sdata, NULL);
+ 			synchronize_net();
+@@ -2054,6 +2063,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		if (sdata->vif.type != NL80211_IFTYPE_AP_VLAN &&
+ 		    ieee80211_sdata_running(sdata)) {
+ 			res = drv_add_interface(local, sdata);
++			if (res &&
++			    ieee80211_reconfig_superseded(local, suspended))
++				return 0;
+ 			if (WARN_ON(res))
+ 				break;
+ 		}
+@@ -2096,6 +2108,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 
+ 	ieee80211_configure_filter(local);
+ 
++	if (ieee80211_reconfig_superseded(local, suspended))
++		return 0;
++
+ 	/* Finally also reconfigure all the BSS information */
+ 	list_for_each_entry(sdata, &local->interfaces, list) {
+ 		/* common change flags for all interface types - link only */
+@@ -2366,6 +2381,9 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 		}
+ 	}
+ 
++	if (ieee80211_reconfig_superseded(local, suspended))
++		return 0;
++
+ 	/*
+ 	 * If this is for hw restart things are still running.
+ 	 * We may want to change that later, however.
+
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+-- 
+2.53.0
+
