@@ -1,95 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965388;
-	b=ffqlSrYWwDnH34EIaiPNVzBKPm6x5M6xrQozZFIAhMIsGHsA4rm/4Feu5fSCue8iHE4e
-	 hyaHft9CL16+SHiZ7kwe07LVFNiwggmUPMVRiwNw7GKHc3LenI3NzxyaONQ3XOa4Rzs9g
-	 YQbqUS/lYnlZNBJ64DpXr22JXzLJq2RvNhsE1uI4SkLsVsww5LhNpedfx5M6thmTjur1/
-	 +NB66MFkNFyQdmkaq9Y+nKAb1r9qiCN7jq0WJ1P/TN60HSOIoJormIJpKH7YH0tM2/K7V
-	 RRx5AoMjDLm5IwCI6XaDJzx1NSuaK78A0Cc1lCnURedZXFpMq32MFcCciQDPiIHSUAw==
+	t=1797966110;
+	b=1BE6j7QYNMzHcfhJJ6td0Vu214yIeUaPseICrCDhj+nmzd0uYWXQfasxFQkJmn4IZ4Sk
+	 gcqty71+PcMnkf2xPIdEh9wMo/wBDyIR7NHiiSKRRLMbyvV6I+PmIMAnxhMGfgxQQ+gqL
+	 L4gyF5lvDRFRYYUGnUQ3SQ60UAjK3CQT70wU/STeo74e2grg6OZC9R8cFWdaXxmAYC7yM
+	 P/F6oWagQK0dlErifPAM3sKNv5GMVGVmwcuH+7/zT6iVP+RxPNqOhHvd2CmnjlKzXZtLB
+	 RJZuFA4JPbQiLpzv7czG3bLO2I2lsZSQEd/ZQYvURysk1NyID+Et5isU92Bz5WjxxeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797966110;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=otS8AeXd+7PYtxoORKJhCdNTcOhcsdmq+VFXUV7epfc=;
-	b=yZGvIrwQcnvb8ZgfLkCVNhvRc95ipNPdvw2QcCD6NpjPwvTLagT/TF6c6hiybSNwULc2
-	 vn0CBddqRtWWkaHLv3mibapdSy335Yh1+oRYV0vt2EQxFJ3woLQlPKuUmn65d9R3RG8ZU
-	 uyxv6repREPPIienNKKSJ1sz4XlDhCTHwbqudAV3iUVPFGQvf+N4EIxucxJPrSb0hCMsw
-	 79vayMH5bbB7z/ZBri+NGLdBAW1dnhjUzV8GYWZDydy8qvt4MfGfxhUVNOsR6w+iADKXD
-	 QIRZ0cbWaz5zIhSLMz5TdXTdVL2PfN5kNF3gHPnqkQ0HHgHI4MvK0FLzZuDejToThig==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
+	b=xgqHgvAvWFpJl+SQx1ibOohjh3kjyv3JCwLKnf8btfHol2HgsZ2ty+tF6GZjTJqbBcDy
+	 lDgydf2nkvHD5FSvcjWv9syI1md8fVjiV/ydAQkNjZdPgBqMHm4uxESqDDuA7iPsr15YV
+	 X4nvgstKP38EmY0SjqPAPPa9qCLKIKAd+yiWcQloqXPqTLCnbwZZITWmwVUSXZOQdK1Qu
+	 80CVGmU20FSD3dV1A30sYdTMQtNUgK0QyV2bf0q0Q8L25c+wa0a1XNEgHHFA/msHrrGTp
+	 9vSdU0u/L4PYEX+b2LDzzq7P3GMyqBsaQzthusu6bGSB738WOcRl66lHD/DuFvnhACA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtD2SDMs;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz3H+8uV;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47D6606A68F
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 18:49:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A47D6606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB76606A336
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 19:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB76606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtD2SDMs
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ec860521d9so884762f8f.3
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 10:49:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lz3H+8uV
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bb8ecdcbb8so636855e9.2
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 11:01:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797965386; x=1798570186; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=otS8AeXd+7PYtxoORKJhCdNTcOhcsdmq+VFXUV7epfc=;
-        b=vtD2SDMsb2YDk0OiD6gYtEW8X8zYC4yGUXezzMtPN+OuheXXE/RRQL8vk90L7j5MCJ
-         ZOozrNih86Vq52qxQN72tYKfBWwMZvzpf4xI3Vc1rzXBoT0bcHBsLYvmTLRYrLvB8MH2
-         8LYABO5FOQoRSTMgXgq70Paq9DyMOktFH01wjFd4GpcCmapIEUtEvC6YLOwVOk4ziNWp
-         fzCswxp6kSi7NcOIXw+cD5NMcwQCt9fLZ2p0LI40G6MQmiudveCaW1RVOWubUSPp/4Yp
-         2xIn8Ip58g/XiWLJuSZMCY0fERBkpK9QY6yE++pnofyVFTJOttCk2j8In3T8rDAgC0P6
-         eZgQ==
+        d=gmail.com; s=20260707; t=1797966108; x=1798570908; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
+        b=lz3H+8uVSMztxwd7x3Fz6J2vHqNOPEkYfyd0VuCekLTMjWLyq8GddeiZ5F2WurE2EQ
+         q3foAgJsMVjPWEQlwc9MmBsO3Yp8Pt8klzH9TJ4I8JIzaOBHbp8UshS6LzRWTyUot6Az
+         Fv+Vd7kxocfcd6tDTJCVMt76CB0ZO8kzU4zL8UOa2fnQmVTFb72U1ZbP+YGXVTRJbK4K
+         rPWXRz1QFS4FeGa9CTE1NmwdeAJAFS2o/b9aLtNvbpFb448VNK+RRPANDJurrl1ZQTwA
+         qaww3QCXwjrm9rrx0ib+wHMJYHgc1+hEnnNuXuMXqROBOlfBS7VeRzgMOyEICeBFOpnt
+         vrUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965386; x=1798570186;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=otS8AeXd+7PYtxoORKJhCdNTcOhcsdmq+VFXUV7epfc=;
-        b=mBjQEw+P/LyuXUi5ie2dR0h0x2BrG9n3BTzSeL4svTeael7nJPWbkaC31WOCD3LLg2
-         dVq2Q51uW1qWpRLPo6jsipb9sqSa9hj02o1UdRkKKmMrfkTMz4/Ay+GmXLAP3TQEJkYC
-         aSrC5h6EBVmh9SxNItdiceyuXHQZvSb3R0ApTdQMsDH0pDYn+1EQWQuHprplUH8UfAy4
-         XiJhQBFUmI47Xj5wFhiepa2WOs7SwA4aW3q4UVjOChQV8mpoQiEZ4TqnKwB3fxJ+D/xc
-         7I7UebY8wTqGVFcp1JWuZMTIfuolmTkkgkamh7uubvps12t0oA3O9otunnIDQFM9otIK
-         a8xg==
-X-Gm-Message-State: AB4q+uHWFgow0ShiEJqKek+YOWnHzf60rGR/Fdn1zr9aaCGJVa5NdIKJ
-	1BTduVFJnX9CmNjqmNUx1EUVT7M4iS2W2q8DEG16T4E6t721TVYf7l++A4Ie5qI2
-X-Gm-Gg: AZFdTZdlaWGW0GLORIbfK3T1iQVoX/LIUuiFbxxZk0l5V/ygrPfzFeCpK3nIYuTS4dy
-	57+1qZ2ly4F3YBb/XUyEHr7H+rjg2Z8bfWruWuWXsZeMlAPGUHE3WO5HnkU+EtebNLbJdSfFPEJ
-	lWplNoE5KDUE2T7+A6YZK3odXIlC6aT9KjTdVYclzh+eY7PxRT1ZgnTgC4FLVvU+85sU8fCaoJR
-	ihpGY973BajNl5l/XVf39n99K8KtOTSy1nwjJINlklhB6YTRpmJTV2+onqvYgkew4nGfA3OUysy
-	2glsRey76XW0Z7bUruGTGXBxXRFTQui8ppTrzCyKkfJ5dMQmo+BB0IyN+yKKC4dTXszdJpZlPpe
-	AOXFDG1zCVLkk9lJp14GgceTlfAwkGLTdRGvhuaMc0JikzLlIUn4imsRifAt/+9YDQAUh1PZsjC
-	NHaeuCu97ZkpcbB1xCUL4F84tLhU9nIt2qlsYUDzwn/G+y5fkZJogTptlIMDR5ytFOAYycrMzNS
-	cH626N2lNEqfoQ9mrE69A9SCdWvl4jzNRV+i/zqYadP3rWzfNWQU9z2O37AZlYvcaVWE20P7nhO
-	pY5Yy1uHTIHUkBhPrTbpiJufEJBotSjTJQbZCSDTgL3vDhbnjmuHmu6b3jb4KwnilAURJlFN2E6
-	y5fOr+wtquwhCt+j4ydl8VjbLCOD6xqqDIGDKZ3OKzf9+xLFWWSITKtfc4vugmaWp4ZImbH0+lC
-	hFzBojJryID+/xB0Eu9W8ZFOT10iFaD1oByZgmZw6fybRJGbVrYlA5T2EKbr1SJZQbQUHTNPbVz
-	z8=
-X-Received: by 2002:a05:6000:4b07:b0:4d7:a608:3795 with SMTP id ffacd0b85a97d-4f00dbfc839mr6118782f8f.23.1797965385709;
-        Tue, 22 Dec 2026 10:49:45 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-6db8-f33c-adf2-fedb.ipv6.o2.cz. [2a00:1028:8388:a84e:6db8:f33c:adf2:fedb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm4686155f8f.4.2026.12.22.10.49.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 10:49:45 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	stable+noautosel@kernel.org
-Subject: [PATCH ath-next 7/7] wifi: ath6kl: stop the timers of an interface before freeing it
-Date: Tue, 22 Dec 2026 19:49:41 +0100
-Message-ID: <20261222184941.63865-8-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
-References: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
+        d=1e100.net; s=20260707; t=1797966108; x=1798570908;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xVJ4XUjr/AH+M5aStdLcr8zUflRc3qfU82uEUHYixms=;
+        b=RF2gARiZzANtGZ1iCAblOx/BF1PIxeDt4blkUPP50StvKKxhqntdlMtSLwT4aZ8lOO
+         DhDs70saLmCRkMb0o78LssZYdX4hV0WHsgUuEUXVVy3er+KjpR5g3tFRQXtCfyR2BiPz
+         FJIOJoiKkiWL/lnZBwefuL85ZMwdrs/ikpeabwszIqw85gAugnABzCjKv6ZVrunLYl6k
+         7G2vHTcoAo6G5tKwvpehhkTdz/cHsZWD1D6iT9j29ETw/fenolzrZe4bWa0kumN8+X2d
+         FwUgPRkZG6py7HT4BR0XrIypmTLWrVjDRiQoKCyJ+zC26FX3t/FKajEGmbghzMeNd4Un
+         qXbQ==
+X-Gm-Message-State: AB4q+uFZRxGOvdSyeUNnWccVDZGgecOHV/U3KYjwx6kImJp/VY5CDMoS
+	MAUlPf3VLv4gglmX3SleTSvAe8lt6ipoCNfPlTsGWRR0q3ZUtPdAUxLQ
+X-Gm-Gg: AZFdTZePjQLuJefnfRxm7U27H+CTOz0QvW9jEgAeEA918lXNl+D0zdPIlYNh53tAdgk
+	aIyVuhMHG970qtiNyv+uhvGiX7EWy1Hs+hb3j2r87iHzKI2qDUHc/3oF8sFNE7oyhbEZyA5z34c
+	f13K/UPG/q83Dk5Cp6WfO7woKRyukkEwOBK74sCFONP4ECvP02zKTaTVwZrsK1XD3H2/6ZzB1CZ
+	hAJnhO0GhxIMCO6uTCrsSOHgDnXG5PvVJEwv3izFwqHqE/7hLkJ6VfBOyKxhWgybuGmUzZd/DDh
+	I5NGPE0UBEEfCei51poM1/VAvvtSfECRj+GQaWubFKACfb8T2hG2uSNrWk1Ufj//wKVsmVLKAf5
+	gfuYj1cpn0rXvlC2nfBbgTlBdSWxvRS2lBinv1eDS2MdC4wy09/2md+eH5spBGbPQxwdu80OdPp
+	xhrt8mzUzrttOQKNhREGjVnRAAwmNQAZ/ZMOh3i4cAiqgXW8stDoHYr9I3kkEH2RYN/kv/4N7/b
+	bOhJAcKqdk4snyYtRuzjKqKizar6FiV6RcISnSsl6aumi7qUF8zrtWR3C1PzgeqrPISKlyciSmv
+	2Nnx8ykLVWKYdauPhih7m/Kzm2Eh3zeS+waU6R+QXl/mlralZ97x6bvUmRExG/OtgaZHJhYplse
+	yfIJ+OSUik+2cvVcfHAPI/mH3Drygk5x8jj2wsuUQPzw5Pg9TqkKlIF/6
+X-Received: by 2002:a05:6000:290d:b0:4f1:3c9d:5b9 with SMTP id ffacd0b85a97d-4f13c9d084amr1615725f8f.3.1797966108194;
+        Tue, 22 Dec 2026 11:01:48 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm23877244f8f.22.2026.12.22.11.01.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 11:01:47 -0800 (PST)
+Message-ID: <6dbcece8-6711-4833-a36e-d85e5ba1d763@gmail.com>
+Date: Tue, 22 Dec 2026 21:01:46 +0200
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,177 +91,74 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-next] wifi: ath11k: support system suspend on WCN6750
+To: "Yu Zhang(Yuriy)" <yu.zhang@oss.qualcomm.com>,
+ Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org
+References: <20261208-wcn6750-suspend-pub-v1-1-79920c899cc8@oss.qualcomm.com>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261208-wcn6750-suspend-pub-v1-1-79920c899cc8@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The disconnect timer, the scheduled scan timer and the reorder timers of
-the stations use an interface, but its removal does not wait for them.
+I tried this on a Motorola Edge 50 Pro (SM7550, WCN6750 hw1.0) and
+resume fails here. The base is v7.4-rc5 plus SM7550 support that is not
+upstream yet, so the wifi node and its "wlan-smp2p-out" smem state come
+from my own board file and may be part of the problem.
 
-Shut the first two down in ath6kl_cfg80211_vif_cleanup(). The stations of
-an AP can still be in the table there, because closing the interface
-clears CONNECTED and the simulated disconnect is then skipped. Remove
-them, and drop the frames held for multicast when no station is left.
+Firmware is WLAN.MSL.3.0-00417-QCAMSLSWPLZ-1.55783.10.
 
-ath6kl_add_new_sta() sets the MAC address of a station before its
-aggregation state points to the new interface. Swap the two, so that the
-cleanup does not take the station for one of the old interface.
+Without the patch, s2idle (rtcwake -m freeze -s 25) suspends and
+resumes, and the station reassociates afterwards.
 
-Always stop the reorder timer in aggr_reset_state(). Its handler clears
-timer_scheduled before it may arm the timer again. The reset of all
-stations in ath6kl_stop_txrx() is not needed any more, and it has to go,
-since the timer of an unused slot was never set up.
+With the patch, associated to an AP, two runs out of two:
 
-The station table is shared by all interfaces and has no lock. That is
-still not safe with two APs at the same time.
+  ath11k 17110040.wifi: PM: dpm_run_callback(): platform_pm_resume returns -110
+  ath11k 17110040.wifi: PM: failed to resume: error -110
+  qcom_q6v5_pas 8a00000.remoteproc: fatal error received: cmnos_assert.c:400:Asserted in htc.c:_HTC_PipeSendMsg:1544
+  remoteproc remoteproc2: crash detected in wpss: type fatal error
+  ath11k 17110040.wifi: failed to enable dynamic bw: -11
+  ieee80211 phy1: PM: dpm_run_callback(): wiphy_resume [cfg80211] returns -11
+  ath11k 17110040.wifi: failed to send htt version request message: -110
+  ath11k 17110040.wifi: failed to start core: -110
+  qcom_q6v5_pas 8a00000.remoteproc: fatal error received: ceosal.c:684:Error Fatal called
+  ath11k 17110040.wifi: failed to reconfigure driver on crash recovery
+  Unable to handle kernel paging request at virtual address ffffffc0831c5090
+  Workqueue: ath11k_wq ath11k_core_restart [ath11k]
+  pc : ath11k_hal_srng_access_begin+0x8/0x48 [ath11k]
+  lr : ath11k_ce_tx_process_cb+0x74/0x1d0 [ath11k]
+  Call trace:
+   ath11k_hal_srng_access_begin+0x8/0x48 [ath11k] (P)
+   ath11k_ce_cleanup_pipes+0xec/0x118 [ath11k]
+   ath11k_core_restart+0x64/0x174 [ath11k]
 
-Fixes: 990bd9151927 ("ath6kl: Maintain virtual interface in a list")
-Cc: <stable+noautosel@kernel.org> # part of a series, not tested alone
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
----
- drivers/net/wireless/ath/ath6kl/cfg80211.c |  6 ++++
- drivers/net/wireless/ath/ath6kl/core.h     |  1 +
- drivers/net/wireless/ath/ath6kl/init.c     |  4 ---
- drivers/net/wireless/ath/ath6kl/main.c     | 41 +++++++++++++++++++++-
- drivers/net/wireless/ath/ath6kl/txrx.c     | 10 +++---
- 5 files changed, 53 insertions(+), 9 deletions(-)
+With ath11k debug on, the suspend side is fine: WoW is enabled and the
+last message before sleep is "ahb device suspended". On resume the
+power save exit is sent and nothing comes back:
 
-diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.c b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-index 33eea7dc7..a0295f492 100644
---- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
-+++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-@@ -3734,6 +3734,12 @@ void ath6kl_cfg80211_vif_cleanup(struct ath6kl_vif *vif)
- 	struct ath6kl *ar = vif->ar;
- 	struct ath6kl_mc_filter *mc_filter, *tmp;
- 
-+	/* their handlers use the interface */
-+	timer_shutdown_sync(&vif->disconnect_timer);
-+	timer_shutdown_sync(&vif->sched_scan_timer);
-+
-+	/* the stations use the aggregation state of the interface */
-+	ath6kl_cleanup_vif_stas(vif);
- 	aggr_module_destroy(vif->aggr_cntxt);
- 
- 	/* a pending channel report is not for the next user of the index */
-diff --git a/drivers/net/wireless/ath/ath6kl/core.h b/drivers/net/wireless/ath/ath6kl/core.h
-index b98a6ab13..d2cae0ed7 100644
---- a/drivers/net/wireless/ath/ath6kl/core.h
-+++ b/drivers/net/wireless/ath/ath6kl/core.h
-@@ -948,6 +948,7 @@ void aggr_reset_state(struct aggr_info_conn *aggr_conn);
- 
- struct ath6kl_sta *ath6kl_find_sta(struct ath6kl_vif *vif, u8 *node_addr);
- struct ath6kl_sta *ath6kl_find_sta_by_aid(struct ath6kl *ar, u8 aid);
-+void ath6kl_cleanup_vif_stas(struct ath6kl_vif *vif);
- 
- void ath6kl_ready_event(void *devt, u8 *datap, u32 sw_ver, u32 abi_ver,
- 			enum wmi_phy_cap cap);
-diff --git a/drivers/net/wireless/ath/ath6kl/init.c b/drivers/net/wireless/ath/ath6kl/init.c
-index b3052d761..f6068cf78 100644
---- a/drivers/net/wireless/ath/ath6kl/init.c
-+++ b/drivers/net/wireless/ath/ath6kl/init.c
-@@ -1886,7 +1886,6 @@ void ath6kl_init_hw_restart(struct ath6kl *ar)
- void ath6kl_stop_txrx(struct ath6kl *ar)
- {
- 	struct ath6kl_vif *vif, *tmp_vif;
--	int i;
- 
- 	set_bit(DESTROY_IN_PROGRESS, &ar->flag);
- 
-@@ -1898,9 +1897,6 @@ void ath6kl_stop_txrx(struct ath6kl *ar)
- 	down(&ar->sem);
- 	up(&ar->sem);
- 
--	for (i = 0; i < AP_MAX_NUM_STA; i++)
--		aggr_reset_state(ar->sta_list[i].aggr_conn);
--
- 	/*
- 	 * Interfaces are added and deleted with RTNL held. Holding it here
- 	 * keeps ath6kl_cfg80211_del_iface() from taking the same interface or
-diff --git a/drivers/net/wireless/ath/ath6kl/main.c b/drivers/net/wireless/ath/ath6kl/main.c
-index 0f4c78838..db1d355f0 100644
---- a/drivers/net/wireless/ath/ath6kl/main.c
-+++ b/drivers/net/wireless/ath/ath6kl/main.c
-@@ -69,6 +69,15 @@ static void ath6kl_add_new_sta(struct ath6kl_vif *vif, u8 *mac, u16 aid,
- 	free_slot = aid - 1;
- 
- 	sta = &ar->sta_list[free_slot];
-+
-+	/*
-+	 * Until now the slot points to the interface of its last station, so
-+	 * set this up before the MAC address marks the slot as used.
-+	 */
-+	aggr_conn_init(vif, vif->aggr_cntxt, sta->aggr_conn);
-+	/* pairs with smp_rmb() in ath6kl_cleanup_vif_stas() */
-+	smp_wmb();
-+
- 	memcpy(sta->mac, mac, ETH_ALEN);
- 	if (ielen <= ATH6KL_MAX_IE)
- 		memcpy(sta->wpa_ie, wpaie, ielen);
-@@ -80,7 +89,6 @@ static void ath6kl_add_new_sta(struct ath6kl_vif *vif, u8 *mac, u16 aid,
- 
- 	ar->sta_list_index = ar->sta_list_index | (1 << free_slot);
- 	ar->ap_stats.sta[free_slot].aid = cpu_to_le32(aid);
--	aggr_conn_init(vif, vif->aggr_cntxt, sta->aggr_conn);
- }
- 
- static void ath6kl_sta_cleanup(struct ath6kl *ar, u8 i)
-@@ -146,6 +154,37 @@ static u8 ath6kl_remove_sta(struct ath6kl *ar, u8 *mac, u16 reason)
- 	return removed;
- }
- 
-+/*
-+ * Remove the stations that an interface leaves in the table. Their
-+ * aggregation state points to the interface, and its timer uses it. The
-+ * receive path has to be done with the interface.
-+ */
-+void ath6kl_cleanup_vif_stas(struct ath6kl_vif *vif)
-+{
-+	struct ath6kl *ar = vif->ar;
-+	struct ath6kl_sta *sta;
-+	u8 i;
-+
-+	for (i = 0; i < AP_MAX_NUM_STA; i++) {
-+		sta = &ar->sta_list[i];
-+
-+		if (is_zero_ether_addr(sta->mac))
-+			continue;
-+
-+		/* pairs with smp_wmb() in ath6kl_add_new_sta() */
-+		smp_rmb();
-+		if (sta->aggr_conn->dev == vif->ndev)
-+			ath6kl_sta_cleanup(ar, i);
-+	}
-+
-+	/* if no more associated STAs, empty the mcast PS q */
-+	if (ar->sta_list_index == 0) {
-+		spin_lock_bh(&ar->mcastpsq_lock);
-+		skb_queue_purge(&ar->mcastpsq);
-+		spin_unlock_bh(&ar->mcastpsq_lock);
-+	}
-+}
-+
- enum htc_endpoint_id ath6kl_ac2_endpoint_id(void *devt, u8 ac)
- {
- 	struct ath6kl *ar = devt;
-diff --git a/drivers/net/wireless/ath/ath6kl/txrx.c b/drivers/net/wireless/ath/ath6kl/txrx.c
-index 9625fdebf..d741c6037 100644
---- a/drivers/net/wireless/ath/ath6kl/txrx.c
-+++ b/drivers/net/wireless/ath/ath6kl/txrx.c
-@@ -1842,10 +1842,12 @@ void aggr_reset_state(struct aggr_info_conn *aggr_conn)
- 	if (!aggr_conn)
- 		return;
- 
--	if (aggr_conn->timer_scheduled) {
--		timer_delete_sync(&aggr_conn->timer);
--		aggr_conn->timer_scheduled = false;
--	}
-+	/*
-+	 * The handler clears timer_scheduled before it may arm the timer
-+	 * again, so the flag does not tell whether the timer can still run.
-+	 */
-+	timer_delete_sync(&aggr_conn->timer);
-+	aggr_conn->timer_scheduled = false;
- 
- 	for (tid = 0; tid < NUM_OF_TIDS; tid++)
- 		aggr_delete_tid_state(aggr_conn, tid);
--- 
-2.54.0 (Apple Git-157)
+  ath11k 17110040.wifi: timed out while waiting for wow wakeup completion
+  ath11k 17110040.wifi: failed to resume hif during resume: -110
 
+and the firmware asserts 0.2 s after that.
+
+I think the difference is in the SMP2P entries. The vendor device tree
+for this SoC (crow-cnss.dtsi) gives icnss2 three outbound entries on
+the WPSS edge, not one: "wlan", "wlan_soc_wake" (with an inbound entry
+for the ack) and "wlan_ep_power_save". My board file only has "wlan",
+like sc7280. In an earlier experiment on this phone, with the other two
+entries added to the DT and only supports_suspend set, the same WoW
+suspend and resume worked and WPSS power collapsed for the whole
+suspend. But with those entries present, data traffic stalled on most
+boots, I assume because the firmware then expects the host to vote on
+the EP link state (the ICNSS_PCI_EP_POWER_SAVE_ENTER/EXIT messages)
+around register writes, which ath11k does not do.
+
+So on WLAN.MSL.3.0 this seems to need more than the "wlan" entry. Is
+that expected, and is the EP power save handshake something ath11k
+should implement for this firmware? I can test patches or collect
+other logs.
+
+The oops after the failed recovery is probably a separate, existing
+problem.
