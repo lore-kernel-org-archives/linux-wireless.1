@@ -1,110 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797932629;
-	b=td1oF/IWta6LvUbcyeq1/EfdW6A90C7RJ+yOy8KlKjxPnJ8bu7seHe9yTd3nAcvxFdLZ
-	 DlCpCU2mfo+8MC6yXZb1IVyXc9pWMAfqyEDekjgMZ0jkftiaGTX6rOpEAzDgb/Pmc/LuP
-	 fQyW2T8wri3rubWtIv3Dyl75eIYH4d/LwUP/e0GSqNOwrtAq5NGp/5oM+rCRU/32vQwbD
-	 zlYtdMhseXDogwcGoyOiWWsb+rmzOtnJUDC7UqR7xLsCRauRHmfFB1vtVTfYedqg6V+1B
-	 hddJBc3Fck0bU0Yj2ovFMnSHtKJ6tr3+FsuOirdy7NWSpgxg0L5kNC5tOekQEO12S9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932629;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=h//5A3Y9ImCVh6uDMkWNV8wqJ61EqgvLS2sFvl4VZqc=;
-	b=UGqUu7dw7eD0vZH0SteZTFum577FnMm4vE8jacFx9Hzl31a8/wQAQyu7Oq1apg060lfQ
-	 Qsx0qHBIlyDAegqDGjBBpj1LlUTn29iDhv9njL3v9PoWvk3Oczt7WqCAX0pxOnv3kUik2
-	 m6R3CEqDt0dXdteyY4YG1qix4p18fK8qrXjPUJ19q3Bo1EJry+FVh3QDaYCAazimy48xO
-	 vdlOPK4sAJuU21OXpsFJd5Is2UnnE7IS3o6G7LBslmiZfmk20lPhjEGiRXgtKPsQPgjwW
-	 VMljzlZQLYLjqGDfsj60Quti0afTXSUfa/Zsu65mNGfzeFSaVED219HJHfWm0XAZciQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3jbVz05m;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.53
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010053.outbound.protection.outlook.com [52.101.201.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797932781;
+	b=FEb3dbaZEhjZeZmMVZ1z4X/W23F/C/hNaaEdC2MbGLVU0Uc0BFoiHwfv7NG9GFyiE0E0
+	 x78/o6m5egdTPwwOQ5a5aosiZpYXio18R+HPZwsgiX60LXcV1T3R4C/mCanBmC0xHgWBz
+	 3axfmiN61TpFPBbvY+xip8QW0GfTXCGK2BIK/XIv4BEWn82TvuWAiFLpyq/5z9F6k1vUl
+	 Gip8bHeM9gWAND9qqNIF6d4RJ2cAQIwHmmUS8Hk2OzVsBgUCVQRo+LvgQmkY4bb6PB+c6
+	 198v8BhhN21//jJUR/iXCr2Y4Wn3Zwd6cCZ+CdMY2k7tXdc5vBT7QrhFmG+AKqEQGYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932781;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1Z9dnqk62bAwSd4mun6jhn1YTUChga/KQFkIHjZB6RI=;
+	b=X+EtBLwTyNQU94gDdSUCUmxBHCMrWrDs5QDk77pm+MLGujbTLJbX1lG7a2tCc+FkGFQw
+	 B02mDrF/oHMJ8ko2ZDf4rvleMu75s67f6FGR/CssQTV0350q7MXB1wW/0y0HHUmX40d9t
+	 fSvEDRW2hUaRoLgKuKS/u08vTgAtag2EeRbKkomuhu2f8+9hddAfHF6TSrbRh9URuD2JB
+	 cGZSsaL2Cjv5TUjfNscmAyNQz2wdGIKSb0mbnrF+DfpXji9/jmjWh62TdWYlrddl5Duey
+	 QpyfCwmVCZaSVoBWyU64xxL6IhutuC5WBSKLpjQR8JrEl38XbXft77HbQmjwJX9M72Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=vcDnGkfy;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5939606A31A
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 09:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5939606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08FEB606A31A
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 09:46:19 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=3jbVz05m
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xMXO1TTAgsGK4kFBh3tjN4NpFptXZ2jfjZ9yyNZmxVReLPJW3+1YV+10SlIcuHSusHqZ1R2900oLOxSLhbCRKSWomuWxgNcdKzLqbHC2WdaLdb/I50UJgxwHbGDjrgQ/2JSSE3iJfXpwvM3b8T82mLtABOXGojkpw3QD0yWa/5ppIzgn/V+tD5aF4dV/vRLOwrFJrVC5CmzFmKFP6G2kwNzkiWcWtzSiFpoS7KND/rJZEP4O3prVFXjYC0XkWAyJ4I6/DW50U40hV6g3TTKsoKTknLeDKg1xLVlGzl51xriA8HWXbMDqoEQ1ILz1IhiXE6EEUuIkGNwZp7gmVR0mBw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=h//5A3Y9ImCVh6uDMkWNV8wqJ61EqgvLS2sFvl4VZqc=;
- b=i0ZVHRsFhPLpleJFvk2J22xot7yyxpk0El9onu0eqjLde3yQDdKCCy/E2VEzFDjKxp0RKIsbaJTx7LBevwV4aSZYjo31gv6rdLs0qS9b8wwHGEMRMoiXHpx85BgahrAj03bcW4laWqj2STIA+eeJ1WrvdTtAV1z8LD+f0mE7zO8mSOqB2o+CFzRuMB3csyg5e3H7m7G6f7qtoGxeEhQ2R4PZgbngp+0XmeX9aNKxfA0lVc6YnlOf1T2S9ictTHI1qeG/HHj7RaLPztHywVyCrKYvXtjcG7jLAZUl0lrCDPsPtaD+QlfcjWji1hEPtOuJAghX/UdIPg0YPweM92hrUw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=h//5A3Y9ImCVh6uDMkWNV8wqJ61EqgvLS2sFvl4VZqc=;
- b=3jbVz05mN4dGAueDvpdQmHt+tvxggICG0pbZR/Sqn3MTFZeGfSDGYDTxiUjy/+foA/4oQE5o1bpfCUwPQNWmHbcMzZo8Hb2LUVb6ESqHs50jfihsv6SvA89+gOz4JxJdivemq6cFu+FbEKt0XmNi9QFaGuehXb0PTPwpm/4bKL8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com (2603:10b6:8:66::18) by
- IA3PR12MB499095.namprd12.prod.outlook.com (2603:10b6:208:711::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 09:43:46 +0000
-Received: from DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914]) by DM4PR12MB5867.namprd12.prod.outlook.com
- ([fe80::69c8:c5a8:c781:a914%4]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 09:43:46 +0000
-Message-ID: <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-Date: Tue, 22 Dec 2026 03:43:41 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
- linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-Content-Language: en-US
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: "linux-mediatek@lists.infradead.org"
- <linux-mediatek@lists.infradead.org>,
- "linux-firmware@kernel.org" <linux-firmware@kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "nbd@nbd.name" <nbd@nbd.name>,
- Cristian Pacheco <cristianpacheco@fastmail.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- Cristian <cristianpacheco@protonmail.com>,
- "lorenzo@kernel.org" <lorenzo@kernel.org>,
- "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>,
- "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>,
- "sean.wang@mediatek.com" <sean.wang@mediatek.com>
-References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com>
- <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
- <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com>
- <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info>
- <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com>
- <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info>
- <09dcd97c-cce2-4dc9-a176-098bfebbb48a@amd.com>
- <78d5290b-531c-4267-aa45-61590c8b3d9b@leemhuis.info>
-From: Mario Limonciello <mario.limonciello@amd.com>
-In-Reply-To: <78d5290b-531c-4267-aa45-61590c8b3d9b@leemhuis.info>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: BN9PR03CA0484.namprd03.prod.outlook.com
- (2603:10b6:408:130::9) To DM4PR12MB5867.namprd12.prod.outlook.com
- (2603:10b6:8:66::18)
+	dkim=pass (2048-bit key, unprotected) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=vcDnGkfy
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-To:Resent-Cc:
+	Resent-Message-ID:In-Reply-To:References;
+	bh=1Z9dnqk62bAwSd4mun6jhn1YTUChga/KQFkIHjZB6RI=; t=1797932779; x=1799142379; 
+	b=vcDnGkfy73O3Jr/mpuH18bc3gA4xGOBMTg02L+mUK06WQEMz0eMuPZuy9uzK5n4vpQFtxKh0fwc
+	Ze0wKT5JSwa/GWxU03SAV2qWcPLcr01vi1tzS6QHJxoPA1h4ZhP9L7ZNfA84NFtY8th2osO9n28Me
+	bYvkazOy5W5rLxSxsLyngHYXt9Ba9mtP88HF6hGgQ4ZAb3zOaGmwzFkuT7u+Cytau2RvXUgaRaQZN
+	f5/TnSuNN200AZVvp2HM47nxdoOyuqn3ZMpH37RAUzfZkdrMq6IUvkKFofJsmqBYbPIIPEoclw/ke
+	wFkVpRa5HTgttvg3yDo8KZ90dAyhYUKWRsCA==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xfwRd-0000000AjW0-2nkf;
+	Tue, 22 Dec 2026 10:46:10 +0100
+From: Johannes Berg <johannes@sipsolutions.net>
+To: linux-wireless@vger.kernel.org
+Cc: Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH wireless-next] wifi: mac80211_hwsim: allow radios with custom regdomain
+Date: Tue, 22 Dec 2026 10:46:06 +0100
+Message-ID: <20261222104606.d2ba10a68c30.Ib0b707cd551c9f9fcc0a507cd049ea81840dee66@changeid>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -114,145 +63,288 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM4PR12MB5867:EE_|IA3PR12MB499095:EE_
-X-MS-Office365-Filtering-Correlation-Id: 09f10c70-0778-46da-8333-08df601012ce
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|4143699003|5023799004|11063799006|56012099006|6133799003|22082099003|18002099003|261026121527099003|261021121427099003|261028144727099003|261009223027099003|261102123227099003|261021123027099003|261022075727099003|261021135927099003|261022105027099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	XDyLxiCNjRQzgfd19+xFIhms5Uok3KBS2jVdlTYbOa3zp0vydBpHChAm/M+lvA0DOuFfXgx2UD866yOj5vfX8eXxMMO5CJluH8Q2Ubxtehx5YzmJkQR2ZpuQiIKDupIhYzg6NlBdLKJNn2KY27weLd0hTJNq1RZanns1yVFIzZKE/zSusJAi0KXfNaYd30HQSpdtgM0hvqp64/NcYkSjzweBjWDxCSMIp1/fTfNuEkUYfcM4fAyXUiEIjH7S5wE2qE7CHvgb66DQG+oNmHexPiwj5Wc006rnluZyoZ3hzT1z4I0Bogp1hwoo/4BECh7ixh8OD+EOlefM9VRFzU2u6bIS22GVNZkFbV8+kfyBzNCei2Ntc3NfeATk0SQpM1SLr7JWcxAgR6ErDdlaH5kGo9DF7iVwCRO1MEh/plyLvXYy/M7RVYo/BPOBBMoj7zkrzUgIQ7YXNjjjioKUWHzT1aXAqpwcJHyMWLFSXzx9lsjnD+X6LkuG4vE8yIhyCh76rkEFuPbu5b77meAyjeaOEZOI0Tw0ooAxP9UOm12i75JgbMA/UblHmnNy9UUWKa8fTus/LNgPbosEWigkkOd0TYUChV0HhK4YJzKf6d0gZ02hvS7cJ08SdgJ9yQaio+t0lpO4UTKm6pvjxv9///JyKs2vd5kZj3i74GLsHOa+fE0=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB5867.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(4143699003)(5023799004)(11063799006)(56012099006)(6133799003)(22082099003)(18002099003)(261026121527099003)(261021121427099003)(261028144727099003)(261009223027099003)(261102123227099003)(261021123027099003)(261022075727099003)(261021135927099003)(261022105027099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?U0tteGZEWDYrS0pocnFLTGRlZHllS0dCVkJVbEx5WVc5Ymp2SFdqbUFIdDFS?=
- =?utf-8?B?bHh3eU13dTl4dHV1dWRvN0VaM2pQQVNIcUlTTVJDNlV5MCtSMkVEQUY5NmFt?=
- =?utf-8?B?Z3NLT3oxVEI4VnhhejBlWXlFeEhFcG9LWGhEV09KOWJXWnJNQlRHRCs4RmJp?=
- =?utf-8?B?QnprTU9XcVpPQUptWkxBRjVWRkMzakE1a0UvblFNOXFNdjRobXBkNjBmdDBm?=
- =?utf-8?B?SGZsaDdoZTBMQks0dTVjMXVRNjArSmpzTGQyY05yRGpxMmlITWdWNmc2L0dt?=
- =?utf-8?B?Ukh5b0d2SWI2aGlKZm5TYU5LZzhuc3h5ZmVMdS81S1hUNW4xZlFDU2tDMGRM?=
- =?utf-8?B?c3MwcmpuWnV4YjBEeXJKMnQ0UHZSUVhPYUJQQWt4b1Bac1J5UklkRTJhN200?=
- =?utf-8?B?V2ZaVC9ER1RPUWcrUytmTERXLzFoNGFRZ0N6azdPcm83cjJmRThHeXU1c0cz?=
- =?utf-8?B?L0VyKytJTHFvcWZCZUJzNjJ0cHg1djBaUmtEc2dFVXVCbyttUUFPMlJCS1o2?=
- =?utf-8?B?VHFUQmxzT0MwbENyT2cxbEg0WWNVOFd5K2hwUTE0VTBGVTJOb3REbEFVUm1w?=
- =?utf-8?B?ZmtZaEFIcWprcG9QRXcwQldTZ2ZKTVJlREhaTTA4REJuNDFxT2RhenhhZDdR?=
- =?utf-8?B?RHptQWFNVy9XU1hjTFlJaU5hUFprd0V1STZQM3dJSG9vMXlNZTlyYnc2WVJI?=
- =?utf-8?B?RkkrQlZEcDcrQi9xZnhtWVJEOXdlcFB0bzVVVi9QVE1BVG1ZbS9WQ0xBRjBM?=
- =?utf-8?B?YkhDSkVrRnd4TGRnQklYRjNmUkRpTy9TUnJCMmRoVXorU3Z2a3FPU0lrdW4z?=
- =?utf-8?B?TURWdUxMT25sTzhUZW9Vcm9TNXJEcm1uUnIvVTdUbTBXNGlZS3k2aDVLMG8z?=
- =?utf-8?B?a2g0b2U5T2dPU1Q5b2Z4NFFYVmo4VmNNT1ZRQ29DTmR4VUlOeW9LMHVvZkZl?=
- =?utf-8?B?a1hXY1ZtQ3NlWXdYYVE1dUQrdkVsQ3JPRmV1Q2NGc2FpdWQ1dzJvWGhCOVk5?=
- =?utf-8?B?djFKT1RtV3d1TjBkeFdyMTJpcDNCVTRYNkpnbW5qQjc0aFcweXFDNkIvb0VE?=
- =?utf-8?B?Nmd3cUFoRHdvdExla05PRXJIOFJQTlFNbno2YWxzeklSbk5ValRST2tnUll2?=
- =?utf-8?B?U09yck1lVERVaW1SL09DMFdDMnZQQ05RQlJ3MlAycnAyYktEeG1DbkYzT1po?=
- =?utf-8?B?QTlEVEh0OFphalRQYnhMZXVYQWlpK3o0cmFybVQwVDFsSG5RM2VRR0lIVk5D?=
- =?utf-8?B?NW5tRUlnWHA1MFZtamJWRW9ldjNDaUZUejZZRDliNHlUSXNDbkltR25LQ09j?=
- =?utf-8?B?RUcvTUd5L3FOSWxORy9DZzEwb212c21aOEJJdjI5QkwyMnI4RHJVUUtWVHpZ?=
- =?utf-8?B?MHdMUFltQnFVYXJJVm5IQ1RNOW95OVBDaUNQOTJGaERBNzVmckIzY3NoK2VQ?=
- =?utf-8?B?UVVlWHlWcmxkdjhVOEZmWE1PQkZQQjh6b2xyWGlBQk1Fc0JRbHRmQkpyN1Iv?=
- =?utf-8?B?NGozUE9nN1h0TGpBZjQyeFg5d1JiR1d6ZGluVzFTMytBRXF2T0dRWFFERUFn?=
- =?utf-8?B?V2I0cHJiZSs1WTBGR1NSbTJOSTRLUFhaR0JheTFqNlNLYlovUVRHMGo3K2M1?=
- =?utf-8?B?a3pxOHRqVlRDeFdXWStVdzFUdnA5LzcySU1MVEVpUFNoU1hnRE1pcXJaQ0hB?=
- =?utf-8?B?MFMzanN5amRLN0dQTmREajZqbFA5Z0JMSlJwTytQU3NISUl1UjVjaXk4bzVl?=
- =?utf-8?B?OGY0aUtNbzkzNXlyek9EcFNUb3VFVnlBZkd5c1k1VXgxQ2VYMkk5MVBtRWtl?=
- =?utf-8?B?TlpIK3NYTExKbC9sMm84ZnZHSkdvTzd6NTRrZ2pNUmVsWkdpUXFIb0NNUXlB?=
- =?utf-8?B?SDYyek9nUVpXQ3JGcW9ndEg4Z0ZtSk1yblNJWXpIUXFtOVhDdkM1aEpwaWdL?=
- =?utf-8?B?eUYwRGdQOHhoQjdkTThGRFZCZ21Gb0NiOEFnbG8zdk1oZytCS3ZnQXhJdW9Y?=
- =?utf-8?B?NnZvRlMxNlIreUp1Z2RnQnJYQXc1RDNNbDREUitndWRadnBtR0V3alZHaHI3?=
- =?utf-8?B?Q0s4MUYrbXBOUW4wQ1F2RWl1RXdqNHpOQVFUcGZhZ3RPekRxZmhIUFhWdUoz?=
- =?utf-8?B?eXhsaWNaWmVCWm5UdE5LMk5qZnJoekx0dmJQdUhGV29mZjF0K21GcWc5c1Vq?=
- =?utf-8?B?RGJQMXZtYm9QR3V6UTdtWUtGaVZvQ055eGJkS3EyQVJDYTZXQWtkTElncVZ0?=
- =?utf-8?B?U2lDRWN1K3ZPNDJVblJ0UktSL2V2WmxIK0F5OEN0ZDZUdjFyUlhBMnN6bEx2?=
- =?utf-8?Q?FwLSVxCQPr55/CZ2fv?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 09f10c70-0778-46da-8333-08df601012ce
-X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB5867.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 09:43:46.2865
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: g7Y5wAcMhzt/UgmdaY7eU4myuCmedxh7seQayO84jfhEU1XWCF2eKm7aGhYnHM8Z/8An/9hzgB4okCUDzecvJg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR12MB499095
+Content-Transfer-Encoding: 8bit
 
+From: Johannes Berg <johannes.berg@intel.com>
 
+Add the necessary plumbing in the netlink interface so that
+new radios can be created with fully custom regdomain, this
+is useful for various tests such as bandwidth fallbacks,
+which might otherwise depend on an ever-changing regdb.
 
-On 12/22/26 03:40, Thorsten Leemhuis wrote:
-> On 14.12.26 14:41, Mario Limonciello wrote:
->> On 12/14/26 04:39, Thorsten Leemhuis wrote:
->>> On 12/4/26 15:22, Mario Limonciello wrote:
->>>> On 12/4/26 01:40, Thorsten Leemhuis wrote:
->>>>> On 12/2/26 21:46, Cristian Pacheco wrote:
->>>>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
->>>>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with
->>>>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
->>>>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
->>>>>>> Thx for the report. In case there is no reply here soon, please
->>>>>>> report
->>>>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and ask
->>>>>>> for a revert while describing the problem, as this from what I should
->>>>>>> not happen, as explained in
->>>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
->>>>>> Thanks, Thorsten. Issues appear to be disabled on that project: there
->>>>>> is no Issues entry, and /-/issues/new returns 404 even when logged in.
->>>>> Ohh, that must have changed recently, as I think the path I outlined
->>>>> worked a few months ago for two other reverts (or I'm confused).
->>>>     I accepted pull requests from the robot from
->>>> Mediatek requested firmware changes.
->>>>
->>>> If a revert is needed and Mediatek agrees; send a PR with a revert.
->>>
->>> Well, a week went by and Mediatek afaics didn't even react from what I
->>> see in this thread and the recent comment from Cristian in the following
->>> draft with a revert (or am I missing something?):
->>> https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/1448
->>>
->>> What now? Wait longer? Or revert to enforce our rules?
->>
->> Has anyone figured out why 6.18.y is OK and 7.3 isn't?
-> 
-> Does that matter? If Linux' rules wrt to regressions apply for
-> Linux-firmware as well, then users should be free to update one without
-> changing the other without breaking anything.
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+---
+ drivers/net/wireless/virtual/mac80211_hwsim.h |  44 ++++++
+ .../wireless/virtual/mac80211_hwsim_main.c    | 137 +++++++++++++++++-
+ 2 files changed, 180 insertions(+), 1 deletion(-)
 
-It matters to explain the issue.
-
-I say this because perhaps the right answer is actually to revert a 
-linux kernel commit.
-
-> 
-> At least afaics. Or am I missing something? Or do we have different rules?
-> 
-
-Gray area.
-
->> I would think there is some related driver work to understand this means.
->>
->> I have no problem reverrting firmware in linux-firmware but we really
->> need the vendor's permission.
-> 
-> If we don't have different rules, that the linux-firmware maintainers
-> should not have to wait for the vendors permissions. Of course it would
-> be nice to have that (especially as a revert always bears the risk or
-> introducing other regressions), but given that now another week went by
-> without any reaction from the vendor (or was there one I missed?) is
-> unfortunate.
-
-It's the holidays.  I really think getting more info (such as a bisect 
-with the "bad" firmware in place) will help decide which way to move the 
-needle.
-
-> 
-> Ciao, Thorsten
-> 
->>    They might prefer to have a firmware> binary change.
->>> A) An ack on a mailing list is totally fine.
->> B) A message on the revert MR.
->>
->> Just something we can link to.
->>
->>>
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim.h b/drivers/net/wireless/virtual/mac80211_hwsim.h
+index 1d2fd06c585a..174043b598a7 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim.h
++++ b/drivers/net/wireless/virtual/mac80211_hwsim.h
+@@ -71,6 +71,7 @@ enum hwsim_tx_control_flags {
+  *	%HWSIM_ATTR_DESTROY_RADIO_ON_CLOSE, %HWSIM_ATTR_CHANNELS,
+  *	%HWSIM_ATTR_NO_VIF, %HWSIM_ATTR_RADIO_NAME, %HWSIM_ATTR_USE_CHANCTX,
+  *	%HWSIM_ATTR_REG_HINT_ALPHA2, %HWSIM_ATTR_REG_CUSTOM_REG,
++ *	%HWSIM_ATTR_REG_RULES, %HWSIM_ATTR_REG_DFS_REGION,
+  *	%HWSIM_ATTR_PERM_ADDR
+  * @HWSIM_CMD_DEL_RADIO: destroy a radio, reply is multicasted
+  * @HWSIM_CMD_GET_RADIO: fetch information about existing radios, uses:
+@@ -164,6 +165,14 @@ enum hwsim_commands {
+  * @HWSIM_ATTR_SUPPORT_BACKGROUND_RADAR: background radar/CAC support (flag)
+  * @HWSIM_ATTR_NO_MONITOR: skip monitor report for this TX status, e.g. in case
+  *	the frame was never reported to any receiver (flag)
++ * @HWSIM_ATTR_REG_RULES: nested attribute used with %HWSIM_CMD_NEW_RADIO to
++ *	give the radio the custom regdomain specified by the nested attributes,
++ *	see &enum hwsim_reg_rule_attrs.
++ *	Not compatible with %HWSIM_ATTR_REG_CUSTOM_REG,
++ *	%HWSIM_ATTR_REG_HINT_ALPHA2 or %HWSIM_ATTR_REG_STRICT_REG.
++ * @HWSIM_ATTR_REG_DFS_REGION: u32 (&enum nl80211_dfs_regions) DFS region for
++ *	the domain given in %HWSIM_ATTR_REG_RULES (only valid with it),
++ *	defaults to %NL80211_DFS_UNSET.
+  * @__HWSIM_ATTR_MAX: enum limit
+  */
+ enum hwsim_attrs {
+@@ -200,10 +209,45 @@ enum hwsim_attrs {
+ 	HWSIM_ATTR_SUPPORT_NAN_DEVICE,
+ 	HWSIM_ATTR_SUPPORT_BACKGROUND_RADAR,
+ 	HWSIM_ATTR_NO_MONITOR,
++	HWSIM_ATTR_REG_RULES,
++	HWSIM_ATTR_REG_DFS_REGION,
+ 	__HWSIM_ATTR_MAX,
+ };
+ #define HWSIM_ATTR_MAX (__HWSIM_ATTR_MAX - 1)
+ 
++/**
++ * enum hwsim_reg_rule_attrs - regulatory rule attributes
++ *
++ * Nested inside each entry of %HWSIM_ATTR_REG_RULES. The values mirror
++ * &struct ieee80211_reg_rule; see &enum nl80211_reg_rule_attr for the
++ * equivalent nl80211 attributes. Only the frequency range and bandwidth
++ * are mandatory.
++ *
++ * @__HWSIM_REG_RULE_ATTR_INVALID: invalid attribute to catch errors
++ * @HWSIM_REG_RULE_ATTR_START_KHZ: u32, start of the frequency range (kHz)
++ * @HWSIM_REG_RULE_ATTR_END_KHZ: u32, end of the frequency range (kHz)
++ * @HWSIM_REG_RULE_ATTR_MAX_BW_KHZ: u32, maximum bandwidth (kHz)
++ * @HWSIM_REG_RULE_ATTR_MAX_ANT_GAIN_MBI: u32, maximum antenna gain (mBi),
++ *	defaults to 0
++ * @HWSIM_REG_RULE_ATTR_MAX_EIRP_MBM: u32, maximum EIRP (mBm), defaults to
++ *	20 dBm
++ * @HWSIM_REG_RULE_ATTR_FLAGS: u32, rule flags (&enum nl80211_reg_rule_flags)
++ * @HWSIM_REG_RULE_ATTR_DFS_CAC_MS: u32, DFS CAC time (ms), 0 for the default
++ * @__HWSIM_REG_RULE_ATTR_MAX: enum limit
++ */
++enum hwsim_reg_rule_attrs {
++	__HWSIM_REG_RULE_ATTR_INVALID,
++	HWSIM_REG_RULE_ATTR_START_KHZ,
++	HWSIM_REG_RULE_ATTR_END_KHZ,
++	HWSIM_REG_RULE_ATTR_MAX_BW_KHZ,
++	HWSIM_REG_RULE_ATTR_MAX_ANT_GAIN_MBI,
++	HWSIM_REG_RULE_ATTR_MAX_EIRP_MBM,
++	HWSIM_REG_RULE_ATTR_FLAGS,
++	HWSIM_REG_RULE_ATTR_DFS_CAC_MS,
++	__HWSIM_REG_RULE_ATTR_MAX,
++};
++#define HWSIM_REG_RULE_ATTR_MAX (__HWSIM_REG_RULE_ATTR_MAX - 1)
++
+ /**
+  * struct hwsim_tx_rate - rate selection/status
+  *
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index 49ec2948c68a..ca939de2535c 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -862,7 +862,18 @@ hwsim_pmsr_capa_policy[NL80211_PMSR_ATTR_MAX + 1] = {
+ 	[NL80211_PMSR_ATTR_PEERS] = { .type = NLA_REJECT }, // only for request.
+ };
+ 
++static const struct nla_policy hwsim_reg_rule_policy[HWSIM_REG_RULE_ATTR_MAX + 1] = {
++	[HWSIM_REG_RULE_ATTR_START_KHZ] = { .type = NLA_U32 },
++	[HWSIM_REG_RULE_ATTR_END_KHZ] = { .type = NLA_U32 },
++	[HWSIM_REG_RULE_ATTR_MAX_BW_KHZ] = { .type = NLA_U32 },
++	[HWSIM_REG_RULE_ATTR_MAX_ANT_GAIN_MBI] = { .type = NLA_U32 },
++	[HWSIM_REG_RULE_ATTR_MAX_EIRP_MBM] = { .type = NLA_U32 },
++	[HWSIM_REG_RULE_ATTR_FLAGS] = { .type = NLA_U32 },
++	[HWSIM_REG_RULE_ATTR_DFS_CAC_MS] = { .type = NLA_U32 },
++};
++
+ static const struct nla_policy hwsim_genl_policy[HWSIM_ATTR_MAX + 1] = {
++	[0] = { .strict_start_type = HWSIM_ATTR_REG_RULES },
+ 	[HWSIM_ATTR_ADDR_RECEIVER] = NLA_POLICY_ETH_ADDR_COMPAT,
+ 	[HWSIM_ATTR_ADDR_TRANSMITTER] = NLA_POLICY_ETH_ADDR_COMPAT,
+ 	[HWSIM_ATTR_FRAME] = { .type = NLA_BINARY,
+@@ -896,6 +907,9 @@ static const struct nla_policy hwsim_genl_policy[HWSIM_ATTR_MAX + 1] = {
+ 	[HWSIM_ATTR_SUPPORT_NAN_DEVICE] = { .type = NLA_FLAG },
+ 	[HWSIM_ATTR_SUPPORT_BACKGROUND_RADAR] = { .type = NLA_FLAG },
+ 	[HWSIM_ATTR_NO_MONITOR] = { .type = NLA_FLAG },
++	[HWSIM_ATTR_REG_RULES] = NLA_POLICY_NESTED_ARRAY(hwsim_reg_rule_policy),
++	[HWSIM_ATTR_REG_DFS_REGION] =
++		NLA_POLICY_MAX(NLA_U32, NL80211_DFS_JP),
+ };
+ 
+ #if IS_REACHABLE(CONFIG_VIRTIO)
+@@ -4391,6 +4405,7 @@ struct hwsim_new_radio_params {
+ 	unsigned int channels;
+ 	const char *reg_alpha2;
+ 	const struct ieee80211_regdomain *regd;
++	struct ieee80211_regdomain *configured_regd;
+ 	bool reg_strict;
+ 	bool p2p_device;
+ 	bool use_chanctx;
+@@ -6156,7 +6171,13 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
+ 
+ 	if (param->reg_strict)
+ 		hw->wiphy->regulatory_flags |= REGULATORY_STRICT_REG;
+-	if (param->regd) {
++	if (param->configured_regd) {
++		hw->wiphy->regulatory_flags |= REGULATORY_WIPHY_SELF_MANAGED;
++		err = regulatory_set_wiphy_regd(hw->wiphy,
++						param->configured_regd);
++		if (err)
++			goto failed_hw;
++	} else if (param->regd) {
+ 		data->regd = param->regd;
+ 		hw->wiphy->regulatory_flags |= REGULATORY_CUSTOM_REG;
+ 		wiphy_apply_custom_regulatory(hw->wiphy, param->regd);
+@@ -6907,6 +6928,90 @@ static int parse_pmsr_capa(const struct nlattr *pmsr_capa, struct cfg80211_pmsr_
+ 	return 0;
+ }
+ 
++static struct ieee80211_regdomain *
++hwsim_parse_reg_rules(struct nlattr *rules_attr, struct nlattr *dfs_region_attr,
++		      struct netlink_ext_ack *extack)
++{
++	struct ieee80211_regdomain *regd;
++	struct nlattr *nl_rule;
++	unsigned int n_rules = 0;
++	int rem, err;
++
++	nla_for_each_nested(nl_rule, rules_attr, rem)
++		n_rules++;
++
++	if (!n_rules || n_rules > NL80211_MAX_SUPP_REG_RULES) {
++		NL_SET_ERR_MSG_ATTR(extack, rules_attr,
++				    "invalid number of regulatory rules");
++		return ERR_PTR(-EINVAL);
++	}
++
++	regd = kzalloc(struct_size(regd, reg_rules, n_rules), GFP_KERNEL);
++	if (!regd)
++		return ERR_PTR(-ENOMEM);
++
++	regd->n_reg_rules = n_rules;
++	memcpy(regd->alpha2, "99", 2);
++	regd->dfs_region = nla_get_u32_default(dfs_region_attr,
++					       NL80211_DFS_UNSET);
++
++	n_rules = 0;
++	nla_for_each_nested(nl_rule, rules_attr, rem) {
++		struct ieee80211_reg_rule *rule = &regd->reg_rules[n_rules++];
++		struct ieee80211_freq_range *range = &rule->freq_range;
++		struct nlattr *tb[HWSIM_REG_RULE_ATTR_MAX + 1];
++
++		err = nla_parse_nested(tb, HWSIM_REG_RULE_ATTR_MAX, nl_rule,
++				       NULL, NULL);
++		if (err)
++			goto err_free;
++
++		if (!tb[HWSIM_REG_RULE_ATTR_START_KHZ] ||
++		    !tb[HWSIM_REG_RULE_ATTR_END_KHZ] ||
++		    !tb[HWSIM_REG_RULE_ATTR_MAX_BW_KHZ]) {
++			NL_SET_ERR_MSG_ATTR(extack, nl_rule,
++					    "incomplete regulatory rule");
++			err = -EINVAL;
++			goto err_free;
++		}
++
++		range->start_freq_khz =
++			nla_get_u32(tb[HWSIM_REG_RULE_ATTR_START_KHZ]);
++		range->end_freq_khz =
++			nla_get_u32(tb[HWSIM_REG_RULE_ATTR_END_KHZ]);
++		range->max_bandwidth_khz =
++			nla_get_u32(tb[HWSIM_REG_RULE_ATTR_MAX_BW_KHZ]);
++
++		if (!range->start_freq_khz ||
++		    range->end_freq_khz <= range->start_freq_khz ||
++		    range->max_bandwidth_khz >
++				range->end_freq_khz - range->start_freq_khz) {
++			NL_SET_ERR_MSG_ATTR(extack, nl_rule,
++					    "invalid regulatory rule");
++			err = -EINVAL;
++			goto err_free;
++		}
++
++		rule->power_rule.max_eirp =
++			nla_get_u32_default(tb[HWSIM_REG_RULE_ATTR_MAX_EIRP_MBM],
++					    2000);
++		rule->power_rule.max_antenna_gain =
++			nla_get_u32_default(tb[HWSIM_REG_RULE_ATTR_MAX_ANT_GAIN_MBI],
++					    0);
++		rule->flags = nla_get_u32_default(tb[HWSIM_REG_RULE_ATTR_FLAGS],
++						  0);
++		rule->dfs_cac_ms =
++			nla_get_u32_default(tb[HWSIM_REG_RULE_ATTR_DFS_CAC_MS],
++					    0);
++	}
++
++	return regd;
++
++err_free:
++	kfree(regd);
++	return ERR_PTR(err);
++}
++
+ static int hwsim_new_radio_nl(struct sk_buff *msg, struct genl_info *info)
+ {
+ 	struct hwsim_new_radio_params param = { 0 };
+@@ -6942,6 +7047,21 @@ static int hwsim_new_radio_nl(struct sk_buff *msg, struct genl_info *info)
+ 	if (info->attrs[HWSIM_ATTR_SUPPORT_BACKGROUND_RADAR])
+ 		param.background_radar = true;
+ 
++	if (info->attrs[HWSIM_ATTR_REG_RULES]) {
++		if (info->attrs[HWSIM_ATTR_REG_CUSTOM_REG] ||
++		    info->attrs[HWSIM_ATTR_REG_HINT_ALPHA2] ||
++		    info->attrs[HWSIM_ATTR_REG_STRICT_REG]) {
++			GENL_SET_ERR_MSG(info,
++					 "cannot combine custom regd with other regulatory settings");
++			return -EINVAL;
++		}
++	} else if (info->attrs[HWSIM_ATTR_REG_DFS_REGION]) {
++		NL_SET_ERR_MSG_ATTR(info->extack,
++				    info->attrs[HWSIM_ATTR_REG_DFS_REGION],
++				    "DFS region requires custom regd");
++		return -EINVAL;
++	}
++
+ 	if (info->attrs[HWSIM_ATTR_REG_HINT_ALPHA2])
+ 		param.reg_alpha2 =
+ 			nla_data(info->attrs[HWSIM_ATTR_REG_HINT_ALPHA2]);
+@@ -7059,9 +7179,24 @@ static int hwsim_new_radio_nl(struct sk_buff *msg, struct genl_info *info)
+ 			goto out_free;
+ 	}
+ 
++	if (info->attrs[HWSIM_ATTR_REG_RULES]) {
++		struct ieee80211_regdomain *regd;
++
++		regd = hwsim_parse_reg_rules(info->attrs[HWSIM_ATTR_REG_RULES],
++					     info->attrs[HWSIM_ATTR_REG_DFS_REGION],
++					     info->extack);
++		if (IS_ERR(regd)) {
++			ret = PTR_ERR(regd);
++			goto out_free;
++		}
++
++		param.configured_regd = regd;
++	}
++
+ 	ret = mac80211_hwsim_new_radio(info, &param);
+ 
+ out_free:
++	kfree(param.configured_regd);
+ 	kfree(hwname);
+ 	kfree(param.pmsr_capa);
+ 	return ret;
+-- 
+2.56.1
 
