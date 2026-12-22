@@ -1,82 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797903055;
-	b=Cb3IOM3W8THW6G8KEmV42DmZk58M+ttPzE6LcKRQOJIFeHz8+/6Ymb3hSbsN9jdi3w1N
-	 CZkT+vLCznEPFbf0cI0/AAK8JQsDa9Kiz5HtboxJNXLmLolEsafV3yYyGwcuCBo40T77P
-	 3is1768yEoD+Zf5BVpjef6IfNRqaOCUCG/pg3PhyKX4UdA28EQab1PYByzRztOVW6OlyK
-	 CPPfGhAm8VgEitxf6ywUVe1st9sF17TVvoa4q6lkjrlTKeqibouKstkTjbEgxQmmeCsso
-	 4IMSsU5uVq4OHyraB9ijGrH+Zw40T1Y4KLKK2HRN2oTQOHBpsKAUvp/CDMRhNk261pw==
+	t=1797904219;
+	b=geaFr95yq8YpFA92rcevd2fyJ1m6yGm7YejRYX7vf5NgE5PLGfQAzBxB8rSR6U7PZHiv
+	 Vb1h6rqsFZbwcblY1yP5N71/tiA3+jwpD9f+/qhxzIkE7czULMr6MrW8VBVuOy84Kqb8q
+	 JZtUjH+AwnyDaDO7bZ9xqMnFA8Yn6+UhbQZ0OxEZl2qMtqVRvyy/E/QWDwyNqZ0FAP6t+
+	 W1YzQ6BabdET8KDrMN1Gq/ve/diA0fVPpByXVddaFNv/1duJwsxjuXVbpr08Tk79qLMRx
+	 1hNsnX0G07P6zmTqNM6q2HtF51/V7NSYmAxdVh/7x9kKc41Bua3OKRKZTLpa0alyfPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797903055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797904219;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
 	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=KRslVnCLuiUAPm7nUaQvOFcn237F7qqZTVI50nhXCpw=;
-	b=2Nw6lfj97KVqxmE//nWWHMoFWJ7C8pqQ+4ZTtfqvbtmQqeHXXjj0bbi//XcqTA7J+AsF
-	 DrqjbKLdCbC6U7cJmYWYiQSh3x5H5cTum/RWw6r//TWHiQjBV7LerUSlMYUEjZ0sIDJ/Y
-	 uNGwfjDDUSuGeBDTfxQDkE9obaS6x9m7cYKSlS63EO0JN1pJwYhno2nKnk05unpmknJ9p
-	 8AVlCyEwKKHKHM3fxC9BldOCMzlu8znHaODAdtT5ZxPWyzY0I8rPJIpWE4Edrd2hVz8Dy
-	 C0/Ib/RvIay1mj2cQVlTLWKK1x8Mcrei6L6skQRFKt3/AnzRqHEJ0+TvKSlWe/ffpwQ==
+	bh=D15wObnbU1k7oyhg80SCz0L5/O2q4njYEX+r+B9fCm8=;
+	b=RsgqMyA+8aPhPyBHIE9esGhxktqxy5P1C7Z6O4aku3SqjciSTnkGbNVLW7A+0DpONtqC
+	 HIKa0B3cKKCQEGeUifPkQXyZOZ0p0B5yubDvx1j911y2lGnOv+7qiOoQgaV/5udg8r+WS
+	 dQNr1Z25CoBOKIyCQmwiqPhKA3yJ6H1vxBCjxEav71DA+MHl0MqnqWKC6cYftH39VPE/y
+	 N1AOEsG18L9e2uaQKkUUNNrVxRLaugtM/HSYaLLDEeqTMds3wbMKNFHc/wXX6HgzieQRl
+	 Yn07H6hiXhAAZHjRv+iSWYGfNIPXqMSxRVTGCPTl76Bh9x2g81JLZdhrFe/LbkBkXzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=T5QS5QuD;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ua7eSWkk;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1390606A31A
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 01:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1390606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F2CA606A337;
+	Tue, 22 Dec 2026 01:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F2CA606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=T5QS5QuD
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BM1UpDzA1285322, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ua7eSWkk
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BM1npJpB1299997, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797903051; bh=KRslVnCLuiUAPm7nUaQvOFcn237F7qqZTVI50nhXCpw=;
+	t=1797904192; bh=D15wObnbU1k7oyhg80SCz0L5/O2q4njYEX+r+B9fCm8=;
 	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=T5QS5QuDZhQN1ZsuQtwszM8/9FMkTTn3+Frq3i4ZWMf+18Bf8vV5vN39wwd2gfB8h
-	 Zy/wqpR68OVHgEBXFxkdGABXRNr9xA7avrVZRtzDStVdH+f0xrvdIU4/1pKUm4xHKv
-	 uegfxnShuPwYhWRJeOXJrQCnUlaiNOuc5t9bfvM6zpMoltSYDX/5pTytw0UnrzQXrM
-	 I81sGwrgWOGy8js7QDebvyGJlaoB7tev3IzxyjRUINBuc+ZR/qRMw8YNvf053SZIb9
-	 ItKy2PpPL03cESnk556LToSIbkwRemZ4/6qIkijjLELXIaScKO4EUIgaZKgzh7bvto
-	 f2f1dk+g9u/9A==
+	b=ua7eSWkkui5C8MnbUbKCkT77DIMZQtylsAH5d0wk8/LPlc/tMcEfbihE5liiYSJbr
+	 AvEn1EnOF5p9CFrntAxG78G+v6QTeY05msVeU7AakYKgTf3DppZSObYehnrVWLvI1L
+	 oOKq9KY9UhtrTWotLLk1Bj6HtLpQ0AQ16mIJ52+JriYLBPeaLN2ADsD+8YE3bJWiDo
+	 Al3i1RiRq3o1fCnwqkPNCQQyes0k/gfT4JxH2PfXz0MMkhbKkTw4Q3kNJh75Zk1xaZ
+	 X6BDtRmAPgBUaqM82TTp9WmlHoB2rBQUmzKnGCE6B4a0zbQ+4rV5gLhTKVt5p+L0iQ
+	 lZ2rpwgC8P/sw==
 Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BM1UpDzA1285322
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BM1npJpB1299997
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 22 Dec 2026 09:30:51 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
+	Tue, 22 Dec 2026 09:49:51 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
  RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 09:30:51 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 22 Dec 2026 09:30:50 +0800
+ 15.2.2562.58; Tue, 22 Dec 2026 09:49:51 +0800
 Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
  RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Tue, 22 Dec 2026 09:30:50 +0800
+ 15.02.2562.058; Tue, 22 Dec 2026 09:49:51 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Michael Bentlage <Michael.Bentlage@web.de>
-CC: Timlee <timlee@realtek.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>
-Subject: RE: [BUG] rtw89: 8852b: fw 0.29.29.19 breaks 5 GHz, 0.29.29.18 works
-Thread-Topic: [BUG] rtw89: 8852b: fw 0.29.29.19 breaks 5 GHz, 0.29.29.18 works
-Thread-Index: AQHdkGWu2+7lg6HyMEytsUn87MkajrdnGftg//+1/ICAAXZUsA==
-Date: Tue, 22 Dec 2026 01:30:50 +0000
-Message-ID: <2138e955412b413caec370be2106da83@realtek.com>
-References: <6697c6dd-10c4-4e99-a486-db5c5f3bd2e3@web.de>
- <646e44b1181a4733bbeae96281e65e78@realtek.com>
- <9b2106c2-6f93-4c83-acf6-64f282c46c3b@web.de>
-In-Reply-To: <9b2106c2-6f93-4c83-acf6-64f282c46c3b@web.de>
+To: Brahmajit Das <listout@listout.xyz>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	Johannes Berg <johannes@sipsolutions.net>, Benjamin Berg
+	<benjamin.berg@intel.com>, "regressions@lists.linux.dev"
+	<regressions@lists.linux.dev>
+Subject: RE: [REGRESSION] rtw89: 8922ae: no RX data on 80 MHz channel since
+ v7.4 (rx_status->freq is center freq)
+Thread-Topic: [REGRESSION] rtw89: 8922ae: no RX data on 80 MHz channel since
+ v7.4 (rx_status->freq is center freq)
+Thread-Index: AQHdkWrQEa9tgAMrhkCu/Z4VMxFP1LdoSfzw
+Date: Tue, 22 Dec 2026 01:49:51 +0000
+Message-ID: <edc353c68b6b4ce78c81d7d3b76bea0b@realtek.com>
+References: <aylWeshoVHjM_LYY@listout.xyz>
+In-Reply-To: <aylWeshoVHjM_LYY@listout.xyz>
 Accept-Language: en-US, zh-TW
 Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -87,17 +85,49 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-TWljaGFlbCBCZW50bGFnZSA8TWljaGFlbC5CZW50bGFnZUB3ZWIuZGU+IHdyb3RlOg0KPiBTbyB0
-aGUgZmFpbHVyZSBzdGFydHMgd2l0aCB0aGUgc3RlcCBmcm9tIGZpbGUgMyB0byBmaWxlIDQsIGku
-ZS4gdGhlDQo+IG5ldyBSRiBwYXJhbWV0ZXJzIChyYWRpbyBBIDB4MzIgLT4gMHg0NCwgTkNUTCAw
-eDBhIC0+IDB4MGIpLiBXaXRoDQo+IGZpbGVzIDEtMyB0aGUgY29ubmVjdGlvbiBjb21wbGV0ZXMg
-aW4gYWJvdXQgNCBzLCBzYW1lIGFzIHdpdGggMC4NCg0KSSBzZW50IGEgc2V0IG9mIGZpbGVzIHRv
-IGJpc2VjdCByYWRpbyBhbmQgTkNUTCB2ZXJzaW9uIHZpYSBwcml2YXRlIG1haWwNCmJlY2F1c2Ug
-dGhlIHRhciBmaWxlIGlzIGxhcmdlLiBJZiB5b3UgZG9uJ3QgcmVjZWl2ZSB0aGF0LCBwbGVhc2Ug
-bGV0DQptZSBrbm93Lg0KDQo+IA0KPiBXaXRoIGZpbGUgNCwgYXMgYmVmb3JlLCBNMSBvZiB0aGUg
-NC13YXkgaGFuZHNoYWtlIGFycml2ZXMgYnV0IE0yIGlzDQo+IG5vdCBhY2tub3dsZWRnZWQgKDgg
-eCAiYWNrPTAiLCBubyAiYWNrPTEiKSBpbiBvbmUgYXR0ZW1wdDsgaW4gdGhlDQo+IG90aGVyIGF0
-dGVtcHQgbm8gTTEgYXJyaXZlZCBhdCBhbGwgYW5kIHRoZSBrZXJuZWwgbG9nZ2VkOg0KPiANCj4g
-ICAgcnR3ODlfODg1MmJlIDAwMDA6MDM6MDAuMDogcnR3ODlfaHdfc2Nhbl9vZmZsb2FkIGZhaWxl
-ZCByZXQgLTExMA0KDQpMZXQncyBjbGFyaWZ5IHJhZGlvL05DVEwgcHJvYmxlbSBmaXJzdC4gDQoN
-ClBpbmctS2UNCg0K
+Brahmajit Das <listout@listout.xyz> wrote:
+> Hi,
+>=20
+> Since v7.4, my RTL8922AE [10ec:8922] associates fine but receives no data
+> frames: ping to the gateway shows 100% loss. v7.3.10 works fine on the sa=
+me
+> setup.
+>=20
+> AP: 5 GHz, channel 161, 80 MHz VHT (center1 5775 MHz).
+>=20
+> All data frames from the AP are dropped in mac80211 with
+> RX_DROP_U_SPURIOUS (0x10005). A kprobe on sk_skb_reason_drop shows
+> rx_status->freq =3D 5775 for these frames, but the primary channel is 580=
+5:
+>=20
+>   spur: reason=3D65541 len=3D134 freq=3D5775 fc=3D0x4288 ...
+>   kfree_skb: ... location=3Dieee80211_invoke_rx_handlers+0x2df/0x7b0 [mac=
+80211] reason: 0x10005
+>=20
+> rtw8922a_fill_freq_with_ppdu() sets status->freq from the PPDU chan_idx.
+> On an 80 MHz channel this decodes to the center channel (155) instead of
+> the primary (161). The driver has always done this, but commit
+> 6d531b9af16e ("wifi: mac80211: rework RX packet handling") added
+> ieee80211_rx_valid_freq(), which requires
+> freq =3D=3D chanctx def.chan->center_freq. The station lookup fails, so t=
+he
+> frames are dropped.
+>=20
+> Reverting 6d531b9af16e (and its follow-up d765df59033f) on v7.4 makes RX
+> work again.
+>=20
+> Other rtw89 chips (8852a/b/c, 8851b) have the same fill_freq_with_ppdu
+> logic and may be affected too on 40/80/160 MHz channels, but I have only
+> tested 8922ae.
+>=20
+> I'm happy to test patches.
+
+[1] [2] should resolve the issue.
+
+
+[1] https://lore.kernel.org/linux-wireless/20261207071006.45778-1-pkshih@re=
+altek.com/
+[2] https://lore.kernel.org/linux-wireless/20261221070818.21824-1-pkshih@re=
+altek.com/T/#u
+
+
