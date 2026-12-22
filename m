@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797970270;
-	b=GYuFuSO7r+ahzd6i4kwwb0GME5KIiJAzunr6AgkRpY/t+kFaLIqDlQ7g5IOIqLiMCUZw
-	 4AZPfmQ/jFJtRN4VSu219dCwgHdL5b9dxhH+8kUP4x91JwnqetRn/VxH2R5DJdXfvRH3k
-	 blDojTyP6cR4mHkH0SdmpKAQsc+wqcdeap+WS6ldfUjd5Ztwta14VLtew52Fk9tjRF3gv
-	 hmg0VYI89aeHHa7SEdLlenAPiHNkysKEeDgVWW3raWdn7Vf3LR+kGfuDqeouNcSJ5/nhn
-	 bWQFhcndc7zLwNfvXLNnkYHvAcjkvJUpyRIHRUNmbGqN5UavuNYhp22BDx4C/A90QOA==
+	t=1797970994;
+	b=ttMpKE3kT74JKyjYB8A309Imw16nfGxQWyCHosjH1LEU3pFJwAfOIPT52Reb19l4ZvTY
+	 oLnrqxjZSyqgOWswalMcgExXkoicd0hwXzuKpf5opSZbSuS8RMoFd+EnsfLKKgeAtk/In
+	 5ZFrjIYmYr8+aeDcK0OTai1YocaezUjYWCuWsFuP8+SikyS7Vpbhf+n2cjEXaAbR53Lr8
+	 8a/js9o0JpJhrdd+1pPm5/DwvjwMzTVCwtNcdq9R7ANmF+qdYTxFbNd6ArbuWCNkC43p3
+	 bDwyszUhwro8bORdyIgJvc2sxz9La6v/uSkop7Tu8gkMnI1maY8LlThj7FsuE54DNmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797970270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797970994;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DvNDXsxT4IqmTRP0jZ3RDeILaVyunsfF/hv4cjD5qF0=;
-	b=5X2TLEUJSEp3y8zSwXYXFgXZLtKNXg6Lxe8Jzo2srv+Y9zprwXcGm5MUknsCbNfJqlGU
-	 Wzml8taEQ1Z4sZNGWDyItRroAW/IUbwGT8Nt/B49wyYy/9Uqa1iSom9V5Ow1a1Mjyi4TB
-	 O5MBmjTd28CbfaWpPy9jVdmjAqP/j3vm7fpQcuEL5/Fsay7lzoNyjyH3sAfNN/tYnJmiT
-	 d4E+fcyG23IPz3l9qJj+hCrK1WHpd3qyB51I8mJAJCLIBkzdYYEw/Bz8kptubTm3kfd0i
-	 cGK85cdgVr1v8P87lvHq9sinPCrl9hUWFxppeLsnIwJRNudQt/F9BfG/9tSAiyZ85lg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2gQceGpa2kQVNSajICiHMjZt2zEHTYdUxNFfjaP2dBs=;
+	b=l/TA6qD1rQdDgWKt43NvOIBs+PX/99x2BJLoDdfRekQX6MIrO0b+5CYxABHekW5B+IgU
+	 lyNq7l4YHl4j1i2xHA7wwROgH4nVdTpJD/vZy8uDE/+aGIHCM5KN9/u+1HOuMSugkxy9q
+	 +LHwG2TZrLb7ru+H6ngbmV8cs/sl5Sn1yI8i9125yAMqoq2vwR6HK86N9uNvMQxsigJ6w
+	 936GN8o13RsTQE6uGngY414B0cW8CWpUOtqKtjT0zGEJot1qSk+3LgVwdIPaAkdFjvqu8
+	 DLPwOEw/SRHt9Snl0XtIekr/LFcV40xNy/+M8JApUQM69pCudg+dHuiPVNT8cWNmGtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ha9Dq3T6;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SuJH68dI;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE5C606A31A
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 20:11:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BE5C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C624A606A337
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 20:23:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C624A606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Ha9Dq3T6
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55ca0025c1so199663766b.0
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:11:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SuJH68dI
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso8813185e9.0
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 12:23:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797970269; x=1798575069; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797970992; x=1798575792; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DvNDXsxT4IqmTRP0jZ3RDeILaVyunsfF/hv4cjD5qF0=;
-        b=Ha9Dq3T6JzXHpEy1Z9YuixUK3QaG1uL/0e3sVz6xXRDWhQwLT0aYqYBPwfLYI47+4V
-         0fAlmA5GT9U39JgGR8cfJy10FsW8HKkho0UK+AADzWi6ZvvHciNLDfkfGPGBql6mMtK6
-         ZQzCO3z50WlSNNucGYdzuzwywB/+Wmg4Kcyk0xN82qFucjbPX5Xs+t4qezhEaz5JnNHO
-         xK2UU0gSnOWgIhHPrfaSbv/nGoOeh6xNXjq4HG1oKLKajnByGhSiTSRKF14KL24G1WhJ
-         T/f3agQfsZohw+E/K14ZTG0MGTBJ5SaWiLGhnUw5llj+4k9ltqZp5nhwJp7r6bgiSgex
-         WYHQ==
+        bh=2gQceGpa2kQVNSajICiHMjZt2zEHTYdUxNFfjaP2dBs=;
+        b=SuJH68dIuARM/C8Weh9e5bIR96jutuQddhhzmnPnJVLhciT0wNb7VHFi0L4tOeqKz+
+         iPFiBsR5S136GFV94FCG4k90bijHqyz9OXwJ3kMIee2BvvQ7Iy9+kEd8yrdYBySCO0kM
+         NrNFibE2DPLT7Og9oQXjKX1J0/NnwOuBWJNICHMBdYnh9EK77tB9uaOGEuTO5BztN3xC
+         3eVp3mjBEWmxsC1UqdVztumOhBlB1+hmc6/fVxXGyaCGlyvpQfMF/ywHdQ4qRCOUOgy7
+         Wmln8190MRsmDxB/k6ost+/vGhL/vICnRcGf2Zrfj7TOhlgTTBpkM2NyaAl7utL2qUat
+         cQsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970269; x=1798575069;
+        d=1e100.net; s=20260707; t=1797970992; x=1798575792;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DvNDXsxT4IqmTRP0jZ3RDeILaVyunsfF/hv4cjD5qF0=;
-        b=ccL+cIDeRNNa+/FiBWHhRQ+U2tWA7Ba4uObe3RvI0VldVQTtquiUvMkIYzdxuZ33MY
-         hWRaxksG/6EgEFsea3E5ml/rc7jp4N9kA6CEwhU+/+bO6PHsRBHN0oAaMpJicr1mR/f1
-         AWS7CWQI+NIS4b6gO3CG9nlhSGxl/D5BAnbH1Xx2J84NyJxWRLAoTafQRJ2zWA2xJb/i
-         qfjH/nSuw9iBrx0ndk7i6ymGZfvxwXHXytUjs1hTaFC0iL2UFTQJyW/oVsOaJweP8Bxj
-         EpKQx0FGAOidElpOkLPVZk9IQfrCxVtsyhIuQmpdL5quVG45gT08r5NTTwikVytdYZNm
-         UIUA==
-X-Gm-Message-State: AB4q+uHkpl5yzOdEwiS9hgDC9ALx+cfc5R2EW6CaFik9f89HS+bWGPY3
-	HQfWcg/tG6qQkcdZt/TVjnfFh6Qu0VFbvTrOGSCDZ+oGX+6PRUm/yDyTy5Sp3zkH8g==
-X-Gm-Gg: AZFdTZfXZLK1bucqd2oUGM4HatVy0j4OroOhijVTYZZ6NmXzKx/7pBMBp4oJwDBH2gc
-	w6pojP6l7OVnSEPNDkOBJtlvGvBA+T7KBJNoYLRGM/NfwUJYIVz/0LXGY2P9SScc7OS/5tM2cSh
-	5XgpalK6lsBOzKZGj2peqzBODAeyK0minp87719rqtRfbivdBbZMFmmRdlyiIEMeUOI1rztT7gh
-	uf/+PKP1/typcUnSKN6Ts7I7oUIUt28TzDdfcGTg8TXA/6MIfAe+X9gBiCGJGwTxUHrY+EagP8y
-	sXK6/kCu2GSAm9rJy0R4kr5dZzrA2ND0n7JI0HgTgWSbnp5Hl/tFaqfFPlLdV+5Pw1uWPEsMzJ3
-	u+5Le0fnJNvjlRn2H4kDbH20EllapQ10bNvLYmEUhH6UNE+LQb5vfsiQ+ld2LAMHdwFPq/Tgf44
-	kuCaEXkm8KB4m4L7EQElE4wHPX48ifm7yiX2tducghwM1VQaOSIansModbmFZOitmUk5KkF4q37
-	8GeWO8PGJVNbegUpcgwngMPMe+V7ulB+a2WWjAkJTmW0b1Kgq7Zd41aX+J2xyQNILu2B9f9WpXi
-	safPxykQXqUpg0XLMC3WmQmfQSdZvNgTzNVA89gyUbVKEQ1Yu0w3gEM0xMy7fZRdOi9p8zUMSh6
-	5QAJr/w7HRelC8ZmpiUKjPgiFsR6P9my+x9S/LM6D/6VFrfZcu6WZG/nODhhu61wGZDGqXc1dBi
-	W3RCXZusKsGTlZycktFa/MIO45dzLGvMGhwri66q+9MIbvNvaDvV2lTHB3QEJLeBxR9vWzxTCrE
-	8VqKqjf0MaMo9m8khQeA2WJKKKaFZGgUEGqIpHD1umv12N3nsYacPR7/9CpZ+0MLIx1CH94Aonz
-	QXb6jH3DLndiULQMfM9YotrAQbKtW9s=
-X-Received: by 2002:a17:907:9485:b0:c50:576f:b3a8 with SMTP id a640c23a62f3a-c59ea948d30mr239643266b.48.1797970268596;
-        Tue, 22 Dec 2026 12:11:08 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([207.22.62.70])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de39sm277323966b.73.2026.12.22.12.11.07
+        bh=2gQceGpa2kQVNSajICiHMjZt2zEHTYdUxNFfjaP2dBs=;
+        b=jhHzZckI2JLo70pvt6b+OJsXiB1yHaQBW9TjFi3Z6Dx5M52nufquTPwbFpqPxI3hVf
+         QBOL9lEEJL04DRkZzqsV2PO67sho1zxpDBCTy1nzz0NdONzoH9En1aEqcZmHEaywn1Fa
+         w5UyVcBHOVoxtTxmHyU/Ba/Pl+ENrVC+payHYT/HxNt1it5IQCJlCnyTiqa0XH/fcs9V
+         leZ+CfKlhqUB65Aja6MV/RHGzcAxyl+ht9sPVHbKUGkHap9inBuWFAEOBYlAz6jjcVHE
+         aiVvcf+NF85fZZFw/nXGw6RDB1Z782t6HFlr53wPnshwh5zxLVonJZ1egJG+KoJyJcjq
+         ldhA==
+X-Forwarded-Encrypted: i=1; AL+hErEAb2Lu815jx9Zmdm/Sgwq+ALWCtBty9s44PEXZXd3fNfMY8DA0GyWR7kuPY0VVXcgLPKaDTP4nB/7YAnJBzA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgvyPK7+3MYmNhi16D1npyO6aTKSeT6o/Vujwz0pj2K6CUyHmu
+	Usl1HvRX+1uC56xH+5UL5uvSnzRbmiQ8bp0jZXO3/J+EJ9NI30rOACEA
+X-Gm-Gg: AZFdTZfUe1DjbpJT4qTwd6nnHFamwp4gUHY2YWgbXkA7Ry4eadT7vF5JgutBOnk3dZm
+	ilKvxIs14DP7E3Ho7VSvn8TJkR4/P4DtmtqsiOg6wI1ubeXKZPHGciLubvQEPuFMKDb62wE1x/k
+	AtTdMB0DzKQavqJoJkM/axEqoo9ve17gznNPSox5OENV6cgt+JnBfJ0ZLi+w1fOSjY/VvMWIc06
+	h1gwZnZs69d8X6GlPAbAAEsUcDoLYkYn2IBiQPxsSvb0EZT5mOIcCq9YKFIDf12EcfPe/ubd+DC
+	QU8AXZMtd42ZNzhkQwJm382agpJn3d/mgnXYMvneerDciSZ/whC4xlAFuGLhARgbAAvwtYaxgAE
+	4Qq2ACShfa/YxGKe2HPmEp/4pcxbgGkI0G6klkIHCdbj7oASv1YGcwPGBV9i8DRgbQwZushplZO
+	tkMA2pODZpD0M+836xcCkvdQVkMxrL6HNtgkI8dOp/FgNtIvzUG09L/foCkluBM9DokurVltd4Z
+	DS1y4QHWCt7I4mpbP9YfXBZYsWjkIVyNHB4YgZHDCvaf59VTpmBxFYDaJ0VT3a8wHUO347rhJM7
+	I5xTOx9jwm2scMKWmXdoj++25Ulrq96YFEur8MVBs0s4RXu/86GjddtGbMYwhZWaQrn1pwwruWk
+	WeBm1w8gK8semOhEu84fEX7Jy1UIUcDv7agkcZPol2F06qFr63zTGJ9gtXr5/RTs9J6/onlGCn8
+	n8VYGvnHb8urd7/SsO/h+JgLJ3IfD64XvY0hWekznqn8JcJ3u1zydPDp3dKMhhUP+jzBE=
+X-Received: by 2002:a05:600c:c107:b0:4bd:c114:f278 with SMTP id 5b1f17b1804b1-4bdcf8a16f6mr50279035e9.17.1797970992009;
+        Tue, 22 Dec 2026 12:23:12 -0800 (PST)
+Received: from localhost.localdomain (90-154-202-172.ip.btc-net.bg. [90.154.202.172])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0d5ec9fsm299438495e9.0.2026.12.22.12.23.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:11:08 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
-	Tamizh Raja <tamizh.raja@oss.qualcomm.com>,
-	Nicolas Escande <nico.escande@gmail.com>,
-	Christopher Griffin <christophergriffin05@gmail.com>,
-	John Crispin <john@phrozen.org>,
-	Kalle Valo <kvalo@kernel.org>
-Subject: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
-Date: Tue, 22 Dec 2026 21:11:06 +0100
-Message-ID: <20261222201106.1923711-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
+        Tue, 22 Dec 2026 12:23:11 -0800 (PST)
+From: Georgi Valkov <gvalkov@gmail.com>
+To: briannorris@chromium.org
+Cc: francesco@dolcini.it,
+	kees+treewide@kernel.org,
+	flynnnchen@tencent.com,
+	linux-wireless@vger.kernel.org,
+	stable@vger.kernel.org,
+	gvalkov@gmail.com
+Subject: [PATCH] wifi: mwifiex: sdio: add extra delay for firmware ready on SD8887
+Date: Tue, 22 Dec 2026 22:20:33 +0200
+Message-ID: <20261222202033.89553-1-gvalkov@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -106,86 +102,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k does not fill NL80211_STA_INFO_TX_RETRIES, and mac80211's TX
-status accounting leaves it at zero because the driver reports no
-per-rate try counts. The HTT PPDU statistics carry the MPDUs tried and
-acknowledged per user. Report the unacknowledged MPDUs per station as TX
-retries and leave TX failures to mac80211. Over 6 runs of 30 s the
-station's TX retries track the firmware's pdev mpdu_requeued counter to
-within 57 MPDUs.
+Commit 1c5d463c0770 ("wifi: mwifiex: add extra delay for firmware
+ready") added a 100 ms delay after the firmware reports ready, to work
+around the firmware returning ready before it has completed its
+initialization. It was enabled only for the IW416 (SD8978).
 
-Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+The same problem is seen on the 88W8887 (SD8887). On a Linksys
+WRT3200ACM (Armada 385, 88W8887 on SDIO), the Bluetooth driver
+(btmrvl_sdio) downloads the combined firmware image first, so mwifiex
+finds the firmware already running and skips the download. The first
+command sent to the firmware after that, FUNC_INIT, then sometimes
+never gets a response:
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+  mwifiex_sdio mmc0:0001:1: WLAN FW already running! Skip FW dnld
+  mwifiex_sdio mmc0:0001:1: WLAN FW is active
+  mwifiex_sdio mmc0:0001:1: mwifiex_cmd_timeout_func: Timeout
+    cmd id = 0xa9, act = 0x0
+  mwifiex_sdio mmc0:0001:1: info: _mwifiex_fw_dpc: unregister device
+
+The driver is then unloaded and the radio stays unavailable until the
+next reboot. Both warm and cold boots are affected.
+
+Instrumenting mwifiex_check_fw_status() showed that the firmware
+status is already FIRMWARE_READY_SDIO on the first poll, so the extra
+delay is the only thing the flag changes.
+
+Without the delay, 2 out of 3 boots hit the timeout. With the delay
+enabled, none of 7 boots (warm and cold) did.
+
+Enable fw_ready_extra_delay for SD8887.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Georgi Valkov <gvalkov@gmail.com>
 ---
-Tamizh Raja replied "Change LGTM" to v1.
+ drivers/net/wireless/marvell/mwifiex/sdio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-v2:
-- rebased onto ath-next 6c17058df513; since commit 3b39391ba07d ("wifi:
-  ath11k: read a station's TX rate and durations under base_lock")
-  sta_statistics reads the TX statistics under base_lock, so the counter
-  is now read there too; dp_rx.c updates it under the same lock
-- dropped the Assisted-by trailer
+Usually the timeout during init is followed by kernel panic, which is
+addressed separately in another PR:
+wifi: mwifiex: sdio: fix NULL dereference and deadlock in mwifiex_sdio_work()
 
-Built with W=1 for x86_64 and arm64.
+I used a custom build of OpenWrt main for WRT3200ACM,
+during development and testing.
 
-I used Claude (Anthropic) to help write these patches.
+timeout:
+mwifiex_sdio mmc0:0001:1: ++ mwifiex_check_fw_status  delay 0  tries 0/1  ret 0
+mwifiex_sdio mmc0:0001:1: WLAN FW already running! Skip FW dnld
+mwifiex_sdio mmc0:0001:1: WLAN FW is active
+10.4 seconds later:
+mwifiex_sdio mmc0:0001:1: mwifiex_cmd_timeout_func: Timeout cmd id = 0xa9, act = 0x0
+mwifiex_sdio mmc0:0001:1: num_data_h2c_failure = 0
+mwifiex_sdio mmc0:0001:1: num_cmd_h2c_failure = 0
+mwifiex_sdio mmc0:0001:1: is_cmd_timedout = 1
+mwifiex_sdio mmc0:0001:1: num_tx_timeout = 0
+mwifiex_sdio mmc0:0001:1: last_cmd_index = 1
+mwifiex_sdio mmc0:0001:1: last_cmd_id: 00 00 a9 00 00 00 00 00 00 00
+mwifiex_sdio mmc0:0001:1: last_cmd_act: 00 00 00 00 00 00 00 00 00 00
+mwifiex_sdio mmc0:0001:1: last_cmd_resp_index = 0
+mwifiex_sdio mmc0:0001:1: last_cmd_resp_id: 00 00 00 00 00 00 00 00 00 00
+mwifiex_sdio mmc0:0001:1: last_event_index = 0
+mwifiex_sdio mmc0:0001:1: last_event: 00 00 00 00 00 00 00 00 00 00
+mwifiex_sdio mmc0:0001:1: data_sent=1 cmd_sent=1
+mwifiex_sdio mmc0:0001:1: ps_mode=0 ps_state=0
+mwifiex_sdio mmc0:0001:1: ===mwifiex driverinfo dump start===
+mwifiex_sdio mmc0:0001:1: info: MWIFIEX VERSION: mwifiex 1.0 (0.0.0.p0)
+mwifiex_sdio mmc0:0001:1: SDIO register dump start
+mwifiex_sdio mmc0:0001:1: info: _mwifiex_fw_dpc: unregister device
+mwifiex_sdio mmc0:0001:1: SDIO Func0 (0x0-0x9): 43 03 04 04 05 00 00 02 03 00
+mwifiex_sdio mmc0:0001:1: SDIO Func1 (0x10-0x17): 00 00 00 00 ff ff 00 00
+mwifiex_sdio mmc0:0001:1: SDIO Func1: (0x8) 00 (0x58) 00 (0x5c) 08 (0x5d) 00 (0x60) 07 (0x61) 0c (0x62) 00 (0x64) 00 (0x65) 0a (0x66) 00 (0x68) 00 (0x69) 00 (0x6a) 00
+mwifiex_sdio mmc0:0001:1: SDIO Func1 (0x90-0x9a): dc fe 1e 00 1d 00 00 00 00 00 00
+mwifiex_sdio mmc0:0001:1: SDIO Func1 (0x90-0x9a): dc fe 1e 00 1d 00 00 00 00 00 00
+mwifiex_sdio mmc0:0001:1: SDIO register dump end
+mwifiex_sdio mmc0:0001:1: ===mwifiex driverinfo dump end===
+mwifiex_sdio mmc0:0001:1: == mwifiex dump information to /sys/class/devcoredump start
+mwifiex_sdio mmc0:0001:1: == mwifiex dump information to /sys/class/devcoredump end
+usually continues with kernel panic:
+Unable to handle kernel NULL pointer dereference at virtual address 00000068 when read
 
-v1: https://lore.kernel.org/all/20261018171803.1545946-1-julius@bairaktaris.de/
-
- drivers/net/wireless/ath/ath11k/core.h  | 1 +
- drivers/net/wireless/ath/ath11k/dp_rx.c | 5 +++++
- drivers/net/wireless/ath/ath11k/mac.c   | 2 ++
- 3 files changed, 8 insertions(+)
-
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index a0d725923ef24..f7ba888b617af 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -556,6 +556,7 @@ struct ath11k_sta {
- 	struct rate_info last_txrate;
- 	u64 rx_duration;
- 	u64 tx_duration;
-+	u32 tx_retries;
- 	u8 rssi_comb;
- 	struct ewma_avg_rssi avg_rssi;
- 	s8 rssi_beacon;
-diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 6d95f7b343a55..726a9fc807a0c 100644
---- a/drivers/net/wireless/ath/ath11k/dp_rx.c
-+++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -1454,6 +1454,11 @@ ath11k_update_per_peer_tx_stats(struct ath11k *ar,
- 	sta = peer->sta;
- 	arsta = ath11k_sta_to_arsta(sta);
+diff --git a/drivers/net/wireless/marvell/mwifiex/sdio.c b/drivers/net/wireless/marvell/mwifiex/sdio.c
+index 417dc2649b99..ff23bc1ee218 100644
+--- a/drivers/net/wireless/marvell/mwifiex/sdio.c
++++ b/drivers/net/wireless/marvell/mwifiex/sdio.c
+@@ -454,7 +454,7 @@ static const struct mwifiex_sdio_device mwifiex_sdio_sd8887 = {
+ 	.can_dump_fw = false,
+ 	.can_auto_tdls = true,
+ 	.can_ext_scan = true,
+-	.fw_ready_extra_delay = false,
++	.fw_ready_extra_delay = true,
+ 	.host_mlme = false,
+ };
  
-+	if (usr_stats->cmpltn_cmn.mpdu_tried >
-+	    usr_stats->cmpltn_cmn.mpdu_success)
-+		arsta->tx_retries += usr_stats->cmpltn_cmn.mpdu_tried -
-+				     usr_stats->cmpltn_cmn.mpdu_success;
-+
- 	memset(&arsta->txrate, 0, sizeof(arsta->txrate));
- 
- 	switch (flags) {
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 74e552149bcdb..f9559c9045efd 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -9438,11 +9438,13 @@ static void ath11k_mac_op_sta_statistics(struct ieee80211_hw *hw,
- 	spin_lock_bh(&ar->ab->base_lock);
- 	sinfo->rx_duration = arsta->rx_duration;
- 	sinfo->tx_duration = arsta->tx_duration;
-+	sinfo->tx_retries = arsta->tx_retries;
- 	txrate = arsta->txrate;
- 	spin_unlock_bh(&ar->ab->base_lock);
- 
- 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_RX_DURATION);
- 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_DURATION);
-+	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_RETRIES);
- 
- 	if (txrate.legacy || txrate.nss) {
- 		if (txrate.legacy) {
-
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.53.0
+2.56.1
 
