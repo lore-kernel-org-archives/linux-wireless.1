@@ -1,92 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965386;
-	b=y2LedTkuhp+bVwFSMzKEYr2p1Rtt/SbKKWgVJQIscnQUJEEGFnA+0J1t0ONz+INYcUaQ
-	 nQq+R1S0Y4Mlfr26fmnE5G4p4ZGIuOULAY45tf1nSA2LGaUJjNKnbvTLjlRvfy1QMURTw
-	 CwL+ZHYkK1y6P17N6/f8O7KKEzc2B7wBHUJJYbLKJdCEmmgwEBlY3CGpb9OLL/Updm5rG
-	 FfL3Ki/2atN34gYTJqMldDoHsghOC0DhAiNADAUXrjvZyhDo7qKAsVP8Hv5kqIQmOYbRl
-	 UwUSgAVQGgNxfSexSIYKpfNWlGD6ylvcdgMeEz13wN1RenZs/W0AnoNBBl1P//S4/kg==
+	t=1797965388;
+	b=ffqlSrYWwDnH34EIaiPNVzBKPm6x5M6xrQozZFIAhMIsGHsA4rm/4Feu5fSCue8iHE4e
+	 hyaHft9CL16+SHiZ7kwe07LVFNiwggmUPMVRiwNw7GKHc3LenI3NzxyaONQ3XOa4Rzs9g
+	 YQbqUS/lYnlZNBJ64DpXr22JXzLJq2RvNhsE1uI4SkLsVsww5LhNpedfx5M6thmTjur1/
+	 +NB66MFkNFyQdmkaq9Y+nKAb1r9qiCN7jq0WJ1P/TN60HSOIoJormIJpKH7YH0tM2/K7V
+	 RRx5AoMjDLm5IwCI6XaDJzx1NSuaK78A0Cc1lCnURedZXFpMq32MFcCciQDPiIHSUAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797965388;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KK2cYWX1gtWudc0dDUepbpEW4rJw+/7tVInvDR5Du+Q=;
-	b=jVg1BAPsiihzE7Bsb9DEGelVtOCNNKZ8YILhm4OAWoi3ZXRhdwpbrpYueq3ADPd37Rh1
-	 +ezxfUrHT2Gt5GrY7R5Q10634Svbg5DqHv3b8R+SU4O+r3jqorDklMaJghBCQRTIOBYA+
-	 RkZSBbaBPBuSGAuNf3JH9zVALx9t73BixJYLeeA2UV8Rkjs3z/DaMPbrYD12Gc5cxLi3a
-	 rh96MoyiUe/v8v1ab25Kgqp72/3QFU4Er+8TfIlzRDM9338PFFBdiaqwMBM0FV9icu7VB
-	 F3HgK2WY57w+tZLDVgLtcKU9n7UYg4wr/utgqIBUFRYfnegxuRINOVEIa+PaEmrqsXQ==
+	bh=otS8AeXd+7PYtxoORKJhCdNTcOhcsdmq+VFXUV7epfc=;
+	b=yZGvIrwQcnvb8ZgfLkCVNhvRc95ipNPdvw2QcCD6NpjPwvTLagT/TF6c6hiybSNwULc2
+	 vn0CBddqRtWWkaHLv3mibapdSy335Yh1+oRYV0vt2EQxFJ3woLQlPKuUmn65d9R3RG8ZU
+	 uyxv6repREPPIienNKKSJ1sz4XlDhCTHwbqudAV3iUVPFGQvf+N4EIxucxJPrSb0hCMsw
+	 79vayMH5bbB7z/ZBri+NGLdBAW1dnhjUzV8GYWZDydy8qvt4MfGfxhUVNOsR6w+iADKXD
+	 QIRZ0cbWaz5zIhSLMz5TdXTdVL2PfN5kNF3gHPnqkQ0HHgHI4MvK0FLzZuDejToThig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zr5bcB93;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtD2SDMs;
 	arc=none smtp.remote-ip=209.85.221.44
 Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C879606A682
-	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 18:49:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C879606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A47D6606A68F
+	for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 18:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A47D6606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zr5bcB93
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eff4679153so794634f8f.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 10:49:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vtD2SDMs
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ec860521d9so884762f8f.3
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 10:49:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797965385; x=1798570185; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797965386; x=1798570186; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KK2cYWX1gtWudc0dDUepbpEW4rJw+/7tVInvDR5Du+Q=;
-        b=Zr5bcB93hQerC8WSKeXrvFu4pZIPf8NGaGOLKyD8pOVuCDieVkPxWQDkRg/liM3drl
-         C3Q2WxEHUz1qqU8ju2+XVapuwlDm2b7VKvPPguPYurvSLFnMksu7AcIazyPCYxPXOFS1
-         edHlJ6KBvwdDAKm2TYtq4MXJf4w9I2UtbW70JrDCT7/JV6VxsAiwC/5SHwYNTN6oKnh/
-         0N0spPvRP6ILqSyMYP5k/+PNTXNDRive5I1EHqmy/RRkO5SkhRKerokzCw0xnrUFpobQ
-         KpHUi91qHz6ACR5YUhNrutR8pefrhD4NdSJqdg2BxjA32B6RvnGjXXNN+AFjAcc2A9yi
-         Vy8g==
+        bh=otS8AeXd+7PYtxoORKJhCdNTcOhcsdmq+VFXUV7epfc=;
+        b=vtD2SDMsb2YDk0OiD6gYtEW8X8zYC4yGUXezzMtPN+OuheXXE/RRQL8vk90L7j5MCJ
+         ZOozrNih86Vq52qxQN72tYKfBWwMZvzpf4xI3Vc1rzXBoT0bcHBsLYvmTLRYrLvB8MH2
+         8LYABO5FOQoRSTMgXgq70Paq9DyMOktFH01wjFd4GpcCmapIEUtEvC6YLOwVOk4ziNWp
+         fzCswxp6kSi7NcOIXw+cD5NMcwQCt9fLZ2p0LI40G6MQmiudveCaW1RVOWubUSPp/4Yp
+         2xIn8Ip58g/XiWLJuSZMCY0fERBkpK9QY6yE++pnofyVFTJOttCk2j8In3T8rDAgC0P6
+         eZgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965385; x=1798570185;
+        d=1e100.net; s=20260707; t=1797965386; x=1798570186;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KK2cYWX1gtWudc0dDUepbpEW4rJw+/7tVInvDR5Du+Q=;
-        b=2pYg4yzpfWRNcyd7GXMwcXt0NQGuyQYcNXVROB/bh0ap+3/tkB9o3q24wTi63lb091
-         JITK0o+yGdJ5t5AzFX0C8dqZs7QoDn1yqGpq3nrPYED+D+6F6A817ddQqjzkopP6+RwG
-         OYyZRXfPwwLCIdFP4mR62BYwGNzNNXcAI8znC6kzu2uGNPdobMwnGpoifxpmqZJn1+jA
-         MhyoXpHpFonKro4kmWg41AmIe/dtEKouLqz1AV6/O9N9l8E3Np04cRReztqFkPbXyPE6
-         sZNk5mBuXOWbsXrJfLUgKWB1rHzznV6cPZMJSPR2cRoZDYT0fiWuX4bePq0NTH6+DUr4
-         5jxQ==
-X-Gm-Message-State: AB4q+uFSZYEApg9oXSVzPArsB+CNziXE+U9cOgmhUhkOr6OgIQKxZrvu
-	iwo7/qwQ0OqSnnEeVW+/BlBH/ZjT41q8MznQZB3MbXIHubQrlfOcqGs4n/gfMu1x
-X-Gm-Gg: AZFdTZe3falNRl35owoD95L/Br8z8efCNiVLsnFCSxFKNfID42KPaS5ctK7vuofOfJM
-	tU7voj1p5PXXbQ+IROeTn5qLvtJQOdKiNLpm0qyc1ZoRtRyGQ6R0w6HL5DssdidHeAB8ibwkGnB
-	s4X18YehVoXaR2KX1f45mcSBOwwqK8vGshEDrtxzbWVk2/TNAu8ZVGP3rWKZNSPOk/Btr0zrJn1
-	uOZl5UenoPFi3zi0pKv5gyB7wJ3AZ9rAzIrRfVgK8J/Eft6vlxRPCkFuU+0OM0BNdNAubwdSirg
-	8PGNZG4RIFTkD1aSyzLsalpcsHw+6ODVL0x9L+7j1SSDJLljJaIAeBu6YXdKIB15l0HiMtE5dEQ
-	wbFZZDZxI3LYAJJnCrM11u/KJYNlEJCi+Rq3lOmRaPdFjOeEbPRh8F+JcIYgCC+1F2guYfnUJt3
-	aIRi49EsXmJdJPiZVm9nMNz45M6LD22rm7dhXpmqI/46/7lSWOsR4lDKGIDYX1tkxupzhC90bTk
-	WEKr18MPIBFt+L58D2F8zVFA5IJ63fSOfmGvhZZ9rF+ySchOyJYMRHrbAVB7VP7dO8QTbibtn1e
-	uFLHeivZZrgJMY0tyRcAeG55TgMwE6IFh8XMRT2qSkAnqij07yyqj0mpfVaVOf/2D2rMRaSthOP
-	nkz4i3dv8MO/+CcVCY7ZGcb8G0eamH06mUsoU1oEAHo8RyR2NT7JR8b2CbT4OXIjPgpyT5wcV7Q
-	mJZIzofPBwpHGJQNSK7jRLzkrAG18UYanOeNAxrgdheKgY7V389n2ZznR4RJ8/5hoRJJX/47pwp
+        bh=otS8AeXd+7PYtxoORKJhCdNTcOhcsdmq+VFXUV7epfc=;
+        b=mBjQEw+P/LyuXUi5ie2dR0h0x2BrG9n3BTzSeL4svTeael7nJPWbkaC31WOCD3LLg2
+         dVq2Q51uW1qWpRLPo6jsipb9sqSa9hj02o1UdRkKKmMrfkTMz4/Ay+GmXLAP3TQEJkYC
+         aSrC5h6EBVmh9SxNItdiceyuXHQZvSb3R0ApTdQMsDH0pDYn+1EQWQuHprplUH8UfAy4
+         XiJhQBFUmI47Xj5wFhiepa2WOs7SwA4aW3q4UVjOChQV8mpoQiEZ4TqnKwB3fxJ+D/xc
+         7I7UebY8wTqGVFcp1JWuZMTIfuolmTkkgkamh7uubvps12t0oA3O9otunnIDQFM9otIK
+         a8xg==
+X-Gm-Message-State: AB4q+uHWFgow0ShiEJqKek+YOWnHzf60rGR/Fdn1zr9aaCGJVa5NdIKJ
+	1BTduVFJnX9CmNjqmNUx1EUVT7M4iS2W2q8DEG16T4E6t721TVYf7l++A4Ie5qI2
+X-Gm-Gg: AZFdTZdlaWGW0GLORIbfK3T1iQVoX/LIUuiFbxxZk0l5V/ygrPfzFeCpK3nIYuTS4dy
+	57+1qZ2ly4F3YBb/XUyEHr7H+rjg2Z8bfWruWuWXsZeMlAPGUHE3WO5HnkU+EtebNLbJdSfFPEJ
+	lWplNoE5KDUE2T7+A6YZK3odXIlC6aT9KjTdVYclzh+eY7PxRT1ZgnTgC4FLVvU+85sU8fCaoJR
+	ihpGY973BajNl5l/XVf39n99K8KtOTSy1nwjJINlklhB6YTRpmJTV2+onqvYgkew4nGfA3OUysy
+	2glsRey76XW0Z7bUruGTGXBxXRFTQui8ppTrzCyKkfJ5dMQmo+BB0IyN+yKKC4dTXszdJpZlPpe
+	AOXFDG1zCVLkk9lJp14GgceTlfAwkGLTdRGvhuaMc0JikzLlIUn4imsRifAt/+9YDQAUh1PZsjC
+	NHaeuCu97ZkpcbB1xCUL4F84tLhU9nIt2qlsYUDzwn/G+y5fkZJogTptlIMDR5ytFOAYycrMzNS
+	cH626N2lNEqfoQ9mrE69A9SCdWvl4jzNRV+i/zqYadP3rWzfNWQU9z2O37AZlYvcaVWE20P7nhO
+	pY5Yy1uHTIHUkBhPrTbpiJufEJBotSjTJQbZCSDTgL3vDhbnjmuHmu6b3jb4KwnilAURJlFN2E6
+	y5fOr+wtquwhCt+j4ydl8VjbLCOD6xqqDIGDKZ3OKzf9+xLFWWSITKtfc4vugmaWp4ZImbH0+lC
+	hFzBojJryID+/xB0Eu9W8ZFOT10iFaD1oByZgmZw6fybRJGbVrYlA5T2EKbr1SJZQbQUHTNPbVz
 	z8=
-X-Received: by 2002:a05:6000:2681:b0:4ef:dbab:1696 with SMTP id ffacd0b85a97d-4effe8c38c1mr5589109f8f.18.1797965384964;
-        Tue, 22 Dec 2026 10:49:44 -0800 (PST)
+X-Received: by 2002:a05:6000:4b07:b0:4d7:a608:3795 with SMTP id ffacd0b85a97d-4f00dbfc839mr6118782f8f.23.1797965385709;
+        Tue, 22 Dec 2026 10:49:45 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-6db8-f33c-adf2-fedb.ipv6.o2.cz. [2a00:1028:8388:a84e:6db8:f33c:adf2:fedb])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm4686155f8f.4.2026.12.22.10.49.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm4686155f8f.4.2026.12.22.10.49.45
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 10:49:44 -0800 (PST)
+        Tue, 22 Dec 2026 10:49:45 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
 	stable+noautosel@kernel.org
-Subject: [PATCH ath-next 6/7] wifi: ath6kl: wait for the users of an interface before freeing it
-Date: Tue, 22 Dec 2026 19:49:40 +0100
-Message-ID: <20261222184941.63865-7-pepe.schlehofer@gmail.com>
+Subject: [PATCH ath-next 7/7] wifi: ath6kl: stop the timers of an interface before freeing it
+Date: Tue, 22 Dec 2026 19:49:41 +0100
+Message-ID: <20261222184941.63865-8-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
 References: <20261222184941.63865-1-pepe.schlehofer@gmail.com>
@@ -101,184 +101,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The receive path and the transmit completion use an interface after
-ath6kl_get_vif_by_index() has dropped list_lock. The interface can be
-removed and freed while a frame or a firmware event is still handled.
+The disconnect timer, the scheduled scan timer and the reorder timers of
+the stations use an interface, but its removal does not wait for them.
 
-Make both paths SRCU readers, since event handlers can sleep. Once an
-interface has left the list, wait for the readers before it is stopped
-and freed. One SRCU domain serves all devices.
+Shut the first two down in ath6kl_cfg80211_vif_cleanup(). The stations of
+an AP can still be in the table there, because closing the interface
+clears CONNECTED and the simulated disconnect is then skipped. Remove
+them, and drop the frames held for multicast when no station is left.
 
-The removal waits with RTNL held and can hold the wiphy mutex too, so a
-reader must take neither. The report of the AP channel was the only one
-that did, and it now runs from a wiphy work.
+ath6kl_add_new_sta() sets the MAC address of a station before its
+aggregation state points to the new interface. Swap the two, so that the
+cleanup does not take the station for one of the old interface.
+
+Always stop the reorder timer in aggr_reset_state(). Its handler clears
+timer_scheduled before it may arm the timer again. The reset of all
+stations in ath6kl_stop_txrx() is not needed any more, and it has to go,
+since the timer of an unused slot was never set up.
+
+The station table is shared by all interfaces and has no lock. That is
+still not safe with two APs at the same time.
 
 Fixes: 990bd9151927 ("ath6kl: Maintain virtual interface in a list")
 Cc: <stable+noautosel@kernel.org> # part of a series, not tested alone
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
- drivers/net/wireless/ath/ath6kl/cfg80211.c |  6 +++++
- drivers/net/wireless/ath/ath6kl/core.c     |  2 ++
- drivers/net/wireless/ath/ath6kl/core.h     | 12 ++++++++++
- drivers/net/wireless/ath/ath6kl/init.c     |  2 ++
- drivers/net/wireless/ath/ath6kl/txrx.c     | 26 +++++++++++++++++++---
- drivers/net/wireless/ath/ath6kl/wmi.c      |  5 ++++-
- 6 files changed, 49 insertions(+), 4 deletions(-)
+ drivers/net/wireless/ath/ath6kl/cfg80211.c |  6 ++++
+ drivers/net/wireless/ath/ath6kl/core.h     |  1 +
+ drivers/net/wireless/ath/ath6kl/init.c     |  4 ---
+ drivers/net/wireless/ath/ath6kl/main.c     | 41 +++++++++++++++++++++-
+ drivers/net/wireless/ath/ath6kl/txrx.c     | 10 +++---
+ 5 files changed, 53 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath6kl/cfg80211.c b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-index bd5ecbdbf..33eea7dc7 100644
+index 33eea7dc7..a0295f492 100644
 --- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
 +++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-@@ -1632,6 +1632,12 @@ static int ath6kl_cfg80211_del_iface(struct wiphy *wiphy,
- 	list_del(&vif->list);
- 	spin_unlock_bh(&ar->list_lock);
+@@ -3734,6 +3734,12 @@ void ath6kl_cfg80211_vif_cleanup(struct ath6kl_vif *vif)
+ 	struct ath6kl *ar = vif->ar;
+ 	struct ath6kl_mc_filter *mc_filter, *tmp;
  
-+	/*
-+	 * A frame, a firmware event or a transmit completion that is being
-+	 * handled can have looked the interface up before it left the list.
-+	 */
-+	synchronize_srcu(&ath6kl_vif_srcu);
++	/* their handlers use the interface */
++	timer_shutdown_sync(&vif->disconnect_timer);
++	timer_shutdown_sync(&vif->sched_scan_timer);
 +
- 	ath6kl_cfg80211_vif_stop(vif, test_bit(WMI_READY, &ar->flag));
++	/* the stations use the aggregation state of the interface */
++	ath6kl_cleanup_vif_stas(vif);
+ 	aggr_module_destroy(vif->aggr_cntxt);
  
- 	ath6kl_cfg80211_vif_cleanup(vif);
-diff --git a/drivers/net/wireless/ath/ath6kl/core.c b/drivers/net/wireless/ath/ath6kl/core.c
-index 648110cd3..482e8f391 100644
---- a/drivers/net/wireless/ath/ath6kl/core.c
-+++ b/drivers/net/wireless/ath/ath6kl/core.c
-@@ -27,6 +27,8 @@
- #include "htc-ops.h"
- #include "cfg80211.h"
- 
-+DEFINE_SRCU(ath6kl_vif_srcu);
-+
- unsigned int debug_mask;
- static unsigned int suspend_mode;
- static unsigned int wow_mode;
+ 	/* a pending channel report is not for the next user of the index */
 diff --git a/drivers/net/wireless/ath/ath6kl/core.h b/drivers/net/wireless/ath/ath6kl/core.h
-index 6351fe9b0..b98a6ab13 100644
+index b98a6ab13..d2cae0ed7 100644
 --- a/drivers/net/wireless/ath/ath6kl/core.h
 +++ b/drivers/net/wireless/ath/ath6kl/core.h
-@@ -23,6 +23,7 @@
- #include <linux/firmware.h>
- #include <linux/sched.h>
- #include <linux/circ_buf.h>
-+#include <linux/srcu.h>
- #include <net/cfg80211.h>
- #include "htc.h"
- #include "wmi.h"
-@@ -903,6 +904,17 @@ void disconnect_timer_handler(struct timer_list *t);
- void init_netdev(struct net_device *dev);
- void ath6kl_cookie_init(struct ath6kl *ar);
- void ath6kl_cookie_cleanup(struct ath6kl *ar);
-+
-+/*
-+ * Read side: the receive path and the completion of transmits, for as
-+ * long as they use an interface that they found in vif_list. An interface
-+ * is freed only after it left the list and the readers of that moment are
-+ * done. A reader must not wait for the wiphy mutex or RTNL. The removal of
-+ * an interface waits for the readers with both held, and the stop of the
-+ * device with RTNL held.
-+ */
-+extern struct srcu_struct ath6kl_vif_srcu;
-+
- void ath6kl_rx(struct htc_target *target, struct htc_packet *packet);
- void ath6kl_tx_complete(struct htc_target *context,
- 			struct list_head *packet_queue);
+@@ -948,6 +948,7 @@ void aggr_reset_state(struct aggr_info_conn *aggr_conn);
+ 
+ struct ath6kl_sta *ath6kl_find_sta(struct ath6kl_vif *vif, u8 *node_addr);
+ struct ath6kl_sta *ath6kl_find_sta_by_aid(struct ath6kl *ar, u8 aid);
++void ath6kl_cleanup_vif_stas(struct ath6kl_vif *vif);
+ 
+ void ath6kl_ready_event(void *devt, u8 *datap, u32 sw_ver, u32 abi_ver,
+ 			enum wmi_phy_cap cap);
 diff --git a/drivers/net/wireless/ath/ath6kl/init.c b/drivers/net/wireless/ath/ath6kl/init.c
-index 180c442cb..b3052d761 100644
+index b3052d761..f6068cf78 100644
 --- a/drivers/net/wireless/ath/ath6kl/init.c
 +++ b/drivers/net/wireless/ath/ath6kl/init.c
-@@ -1912,6 +1912,8 @@ void ath6kl_stop_txrx(struct ath6kl *ar)
- 	list_for_each_entry_safe(vif, tmp_vif, &ar->vif_list, list) {
- 		list_del(&vif->list);
- 		spin_unlock_bh(&ar->list_lock);
-+		/* see ath6kl_cfg80211_del_iface() */
-+		synchronize_srcu(&ath6kl_vif_srcu);
- 		ath6kl_cfg80211_vif_stop(vif, test_bit(WMI_READY, &ar->flag));
- 		/*
- 		 * The netdev notifier of cfg80211 takes the wiphy mutex to
+@@ -1886,7 +1886,6 @@ void ath6kl_init_hw_restart(struct ath6kl *ar)
+ void ath6kl_stop_txrx(struct ath6kl *ar)
+ {
+ 	struct ath6kl_vif *vif, *tmp_vif;
+-	int i;
+ 
+ 	set_bit(DESTROY_IN_PROGRESS, &ar->flag);
+ 
+@@ -1898,9 +1897,6 @@ void ath6kl_stop_txrx(struct ath6kl *ar)
+ 	down(&ar->sem);
+ 	up(&ar->sem);
+ 
+-	for (i = 0; i < AP_MAX_NUM_STA; i++)
+-		aggr_reset_state(ar->sta_list[i].aggr_conn);
+-
+ 	/*
+ 	 * Interfaces are added and deleted with RTNL held. Holding it here
+ 	 * keeps ath6kl_cfg80211_del_iface() from taking the same interface or
+diff --git a/drivers/net/wireless/ath/ath6kl/main.c b/drivers/net/wireless/ath/ath6kl/main.c
+index 0f4c78838..db1d355f0 100644
+--- a/drivers/net/wireless/ath/ath6kl/main.c
++++ b/drivers/net/wireless/ath/ath6kl/main.c
+@@ -69,6 +69,15 @@ static void ath6kl_add_new_sta(struct ath6kl_vif *vif, u8 *mac, u16 aid,
+ 	free_slot = aid - 1;
+ 
+ 	sta = &ar->sta_list[free_slot];
++
++	/*
++	 * Until now the slot points to the interface of its last station, so
++	 * set this up before the MAC address marks the slot as used.
++	 */
++	aggr_conn_init(vif, vif->aggr_cntxt, sta->aggr_conn);
++	/* pairs with smp_rmb() in ath6kl_cleanup_vif_stas() */
++	smp_wmb();
++
+ 	memcpy(sta->mac, mac, ETH_ALEN);
+ 	if (ielen <= ATH6KL_MAX_IE)
+ 		memcpy(sta->wpa_ie, wpaie, ielen);
+@@ -80,7 +89,6 @@ static void ath6kl_add_new_sta(struct ath6kl_vif *vif, u8 *mac, u16 aid,
+ 
+ 	ar->sta_list_index = ar->sta_list_index | (1 << free_slot);
+ 	ar->ap_stats.sta[free_slot].aid = cpu_to_le32(aid);
+-	aggr_conn_init(vif, vif->aggr_cntxt, sta->aggr_conn);
+ }
+ 
+ static void ath6kl_sta_cleanup(struct ath6kl *ar, u8 i)
+@@ -146,6 +154,37 @@ static u8 ath6kl_remove_sta(struct ath6kl *ar, u8 *mac, u16 reason)
+ 	return removed;
+ }
+ 
++/*
++ * Remove the stations that an interface leaves in the table. Their
++ * aggregation state points to the interface, and its timer uses it. The
++ * receive path has to be done with the interface.
++ */
++void ath6kl_cleanup_vif_stas(struct ath6kl_vif *vif)
++{
++	struct ath6kl *ar = vif->ar;
++	struct ath6kl_sta *sta;
++	u8 i;
++
++	for (i = 0; i < AP_MAX_NUM_STA; i++) {
++		sta = &ar->sta_list[i];
++
++		if (is_zero_ether_addr(sta->mac))
++			continue;
++
++		/* pairs with smp_wmb() in ath6kl_add_new_sta() */
++		smp_rmb();
++		if (sta->aggr_conn->dev == vif->ndev)
++			ath6kl_sta_cleanup(ar, i);
++	}
++
++	/* if no more associated STAs, empty the mcast PS q */
++	if (ar->sta_list_index == 0) {
++		spin_lock_bh(&ar->mcastpsq_lock);
++		skb_queue_purge(&ar->mcastpsq);
++		spin_unlock_bh(&ar->mcastpsq_lock);
++	}
++}
++
+ enum htc_endpoint_id ath6kl_ac2_endpoint_id(void *devt, u8 ac)
+ {
+ 	struct ath6kl *ar = devt;
 diff --git a/drivers/net/wireless/ath/ath6kl/txrx.c b/drivers/net/wireless/ath/ath6kl/txrx.c
-index 82248f9ea..9625fdebf 100644
+index 9625fdebf..d741c6037 100644
 --- a/drivers/net/wireless/ath/ath6kl/txrx.c
 +++ b/drivers/net/wireless/ath/ath6kl/txrx.c
-@@ -673,8 +673,8 @@ static void ath6kl_tx_clear_node_map(struct ath6kl_vif *vif,
- 	}
- }
+@@ -1842,10 +1842,12 @@ void aggr_reset_state(struct aggr_info_conn *aggr_conn)
+ 	if (!aggr_conn)
+ 		return;
  
--void ath6kl_tx_complete(struct htc_target *target,
--			struct list_head *packet_queue)
-+static void ath6kl_tx_complete_queue(struct htc_target *target,
-+				     struct list_head *packet_queue)
- {
- 	struct ath6kl *ar = target->dev->ar;
- 	struct sk_buff_head skb_queue;
-@@ -804,6 +804,16 @@ void ath6kl_tx_complete(struct htc_target *target,
- 	return;
- }
+-	if (aggr_conn->timer_scheduled) {
+-		timer_delete_sync(&aggr_conn->timer);
+-		aggr_conn->timer_scheduled = false;
+-	}
++	/*
++	 * The handler clears timer_scheduled before it may arm the timer
++	 * again, so the flag does not tell whether the timer can still run.
++	 */
++	timer_delete_sync(&aggr_conn->timer);
++	aggr_conn->timer_scheduled = false;
  
-+void ath6kl_tx_complete(struct htc_target *target,
-+			struct list_head *packet_queue)
-+{
-+	int idx;
-+
-+	idx = srcu_read_lock(&ath6kl_vif_srcu);
-+	ath6kl_tx_complete_queue(target, packet_queue);
-+	srcu_read_unlock(&ath6kl_vif_srcu, idx);
-+}
-+
- void ath6kl_tx_data_cleanup(struct ath6kl *ar)
- {
- 	int i;
-@@ -1290,7 +1300,8 @@ static void ath6kl_uapsd_trigger_frame_rx(struct ath6kl_vif *vif,
- 	return;
- }
- 
--void ath6kl_rx(struct htc_target *target, struct htc_packet *packet)
-+static void ath6kl_rx_packet(struct htc_target *target,
-+			     struct htc_packet *packet)
- {
- 	struct ath6kl *ar = target->dev->ar;
- 	struct sk_buff *skb = packet->pkt_cntxt;
-@@ -1613,6 +1624,15 @@ void ath6kl_rx(struct htc_target *target, struct htc_packet *packet)
- 	ath6kl_deliver_frames_to_nw_stack(vif->ndev, skb);
- }
- 
-+void ath6kl_rx(struct htc_target *target, struct htc_packet *packet)
-+{
-+	int idx;
-+
-+	idx = srcu_read_lock(&ath6kl_vif_srcu);
-+	ath6kl_rx_packet(target, packet);
-+	srcu_read_unlock(&ath6kl_vif_srcu, idx);
-+}
-+
- static void aggr_timeout(struct timer_list *t)
- {
- 	u8 i, j;
-diff --git a/drivers/net/wireless/ath/ath6kl/wmi.c b/drivers/net/wireless/ath/ath6kl/wmi.c
-index 2140fddba..3088ec915 100644
---- a/drivers/net/wireless/ath/ath6kl/wmi.c
-+++ b/drivers/net/wireless/ath/ath6kl/wmi.c
-@@ -133,14 +133,17 @@ enum htc_endpoint_id ath6kl_wmi_get_control_ep(struct wmi *wmi)
- 	return wmi->ep_id;
- }
- 
-+/* The caller holds ath6kl_vif_srcu for as long as it uses the interface. */
- struct ath6kl_vif *ath6kl_get_vif_by_index(struct ath6kl *ar, u8 if_idx)
- {
- 	struct ath6kl_vif *vif, *found = NULL;
- 
-+	RCU_LOCKDEP_WARN(!srcu_read_lock_held(&ath6kl_vif_srcu),
-+			 "ath6kl_get_vif_by_index() without ath6kl_vif_srcu");
-+
- 	if (WARN_ON(if_idx > (ar->vif_max - 1)))
- 		return NULL;
- 
--	/* FIXME: Locking */
- 	spin_lock_bh(&ar->list_lock);
- 	list_for_each_entry(vif, &ar->vif_list, list) {
- 		if (vif->fw_vif_idx == if_idx) {
+ 	for (tid = 0; tid < NUM_OF_TIDS; tid++)
+ 		aggr_delete_tid_state(aggr_conn, tid);
 -- 
 2.54.0 (Apple Git-157)
 
