@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007910;
-	b=atcUFzvjgfAdMMtKjmxrnunFW5+VW+9D++2nfI7z9foD1yiCFagEdRZAHpnfO8N3XD+R
-	 FlK3ByU0akpRQaWcEjfUof9tT4nkL1N3mc6tFTMdiK8aqMYJNoYIkmQYl2MvdwUQIVmEE
-	 vplPH3apw8Es4T7zo1zjxVnssb+BAtBm6KIPLQ8tpCeY5nuKUQiEmYKN2/xZ+Wgxu14ja
-	 UoFwv9ctTHW0O/HUUita4dq0lTP/flH2RWcXBsAVKhJeqbtWlHjvXlBSaeuvBZO+xINy5
-	 nNz3tklfFB+bB1Sjc6Vll2Oeuk2stB2IFzdnK3fVYt74PG/rcv4WYcCszUBBJyBPFcw==
+	t=1798007912;
+	b=Y9+HkLwhEnm5YI6fDKqcId/nz5PmVjdKPK1fO2v24F2sX4Pzs6tDb8YRq+AEn1g8C06B
+	 ncoaSBaD0GSfPRmo0A/B7gL7Jk0nJdhVO40iUlzJ1kMgAHplfT9Qt4M/BTLNHhcD2mIT2
+	 6Vap5HtyEcDL0u6hQ/H3tRmfPOycWBD2g3jtBdIiEHruQkwsTkDQvg4nVgr8hb++JyBeC
+	 oXcpWigkKD37ncE7DAfzAqkGhKTfI9JYCIXl57ljYuY+GUmkxZLTUVJNfl6PT36ID62Tz
+	 pwWItIW0t7SlNymszm9oPTeIzEtJZpaUFQxZEFYlgVJFORUh03y5ppezodK1H7t/CvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007912;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=id5U0ikVEG7jN7t7jQWwI0Ld1l5UlhaEka7UKxTupgc=;
-	b=zFJ1hyJooFacNc6KyU/lQ1Kn4vbcdfkagPd1VzLB8CqyfCLAFnKwQAjrk50ERF1OiOAX
-	 MqtfHs5de3TXyhs+PXrMQiF+XyMJBoxw/HEEHooYzl1nzArph7DBMfW3VyyRYcB2QZ6Ez
-	 6npwivr+rfLeu34uqiANctuO0a6TH8qBcR9YJ5SPxKgmruZ/q++NoAVVLjy0GBF0zinhT
-	 xrpcvIEsalGS6ytZ+yj4V07l/p0wEL5LKC+19UD/RUlA4Dl9jYvbyHLrFuJhxhWoXFv7V
-	 YlsS2MWbBquTsDIkjvc98ivD+f0Wb1QkMyArgQ4/YFqOnrKCq8zh41MsXjyD8WtTQSg==
+	bh=UUgc11VOv4X8Tkfn6abg8IaiGbi7HAio/1lsGZMZJSg=;
+	b=KBrNDgHuDNTPe3MhK1qFRSsVHvJgpetpKBHFzpVhLJjiGyo9wJFB0Nkg4bvBX3VJ6AgW
+	 oYVUwX3Siw4HWC+HnXNnS/NQR4UBVAf9JXbY52nqv8e+ss48cctZUgsp83DR6VWRkz/sx
+	 j+LR2OwBcxNy5tPAtMdEedla38iAEkzbC9cIga4HODT0ijya9h6ePiU+WERk62mtYmxKg
+	 NEN91jqn0+AaK4x5gZSGJPNg7lzyQFFw01St0RRj1E0iTGjvhPgC6s6+ixVcNdMhr734M
+	 PW8jzVI8s+XqTUuLbDp67KFs6sFTAdK7LSUZX3wR2OIgDCSisjeDPOuVTUq5YNJAOrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NILbHs8C;
-	arc=none smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=beB9o15k;
+	arc=none smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B364606A334
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 06:38:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B364606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA23C606A336
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 06:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA23C606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=NILbHs8C
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso1692130a12.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 22:38:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=beB9o15k
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcc8so2064162a12.2
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 22:38:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798007908; x=1798612708; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798007910; x=1798612710; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=id5U0ikVEG7jN7t7jQWwI0Ld1l5UlhaEka7UKxTupgc=;
-        b=NILbHs8C3xlPalqQV+FDNE05LW2+DOWrkk0SZwK/GFRIhtMHOnNpp5QbvZAjPalAoc
-         oVG9O39B4IkyomnCjgjXVUsGa1UyZTx0JfA6+ci/p7gkSsZIzcOD9J5IiiVtqAoko6LT
-         kVeHC/SJ2+i2DomvD2aiKE36kG19VnxMwfd85NAQW+kSNYjTJZTDYGECiezHwdQxakYA
-         kea0lXH6hgX7RSt3a2tViygudq8Lsfm2AP1phaV0hiVzs+sK5/RxeFqii8NIByfw6J4V
-         TuAgMPg8EjLzNZ0KMGL5SCFKdM4FGTNCoIRx/TpyDQEzu6OfNskXwE7pNJc8aEP2+sH5
-         JPxA==
+        bh=UUgc11VOv4X8Tkfn6abg8IaiGbi7HAio/1lsGZMZJSg=;
+        b=beB9o15kcA6Sr9BAP15dxkMLOTQVqnCUpvZUu/Vwc/YAAzRAPbXAd6hieZZKpEC+UH
+         pmGebZuPQu0NZpi5H9J6dTZcQPOPZB2ESscafL66UGnjcF6kROV0eGq4e1DPTRAm+vaj
+         /55sVsOJMeZ25DZyV6XZZTU5ADkE1lPyD+V0O6MMhXTojTa74IOBP9kwyQdN1hYBOyXa
+         LiMBThxTp68JMx+oTGrcoC4blniQM+nSWX34BNYQDlAePQyxnF2qqcXYpiOsyo54tu4S
+         bMDWEfeV5f08Ft8ptT2ddqEzzm4oJNnKoMrWHMaDI1CUQpJbqCuY86GvnETi4DvAkl3b
+         0JGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798007908; x=1798612708;
+        d=1e100.net; s=20260707; t=1798007910; x=1798612710;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=id5U0ikVEG7jN7t7jQWwI0Ld1l5UlhaEka7UKxTupgc=;
-        b=aM9t/keI4OvGbZt06RT4+QLhDX+nEEBKXPI15vl5T1AA1fzWUrDRecBHR39ECREOZv
-         4lfRpCnNcXXMn8jPcSslYORQa7Jo3KNPnVTwpd6EyanXO2aORQr44eAoPD8VdldXuYBG
-         Gwo9RSy7WrZHDUNVnnTJAwQ4elpEhlK4xz6Pv4dpsv+2orCgBoH14gTXJMbty9LFp8z7
-         Jd1Ng1jJhPFFFBrOTNdRdZHBlO8HP69isMcAVQfzuyaAOhAs2sUv5PkF7GnNFNzzhQkK
-         Ik9acaMHlme3kn+Xq0ott4dkzxJXK3VgZVXsV9Yji3v0N+Gs0yw9u0vA763QFALUgv5A
-         sdfA==
-X-Forwarded-Encrypted: i=1; AL+hErGOb9RCLfAnslbXnbnlI0eh5P7laBzd+S5YrfuGYj18giSpKXJQSlZfa5TDAErjfQBypOnrYmoZqHJ5lNmmww==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8dSPk7LS4H14W0TZrAFRWUufk46Q3dNVFLV+f0XjeeXG9curn
-	vt6mkHyXjmqbgY/DEq+Vy2I6587JdNPrJ0foKnInRdBjW1Alcu7PcgTInjepQsPBsg==
-X-Gm-Gg: AZFdTZfAFbKdlL886ta5yFE3gaqr7g6uxXbLxn77FZANXVE6qfLvEMy78MPYPSB+QjY
-	FGJCIP3Mf+tQ5cgRZF0ytOTruvKEl3BYFTJCPvtxxEAj5ic/dmodRV6SxE9KPzsin61/fhZ/wLk
-	7eaB4rgfXUK45F3+BnCLNDS0GwMdcV7MGsF4V/xkxRX1lCab08hH5CDw4oHffjQUd9DFJO9Pkcb
-	s+e70Z6Ydfz5V71VZ1duuzwv2zaZsPthnu73LUayvsVm7Py1lMsI3Yzq/dVGwBpP8ODX09fWCAJ
-	BVAVj74dk9nA2gLrduw65fzsTZysNLH1Co4yF6bOzfk5L+81MBH6JG787Qf2zzqrTUUbVyIsjsJ
-	NhnQFuFCLqeZ7ZBrbN3pb6PoDgcT5xHV/G0dTSIrsuF5pmv3GKgWaqkoS43i79PlkMHqsXRM898
-	1fQKDMxbozJisHGh349AYbqBrmgDXagcfuUf9qHWsJK19V4JwpQkbtl86EuifINiF395x/vqOSM
-	UXyrv5gmbnUC6WCOPQFGchgZSJ/skK+AyJeutRxxeyp6KZl9Bx9KqCOXffg/SU2RKPYut6Qualg
-	5glApv8bH1yHgICDmQSP96sbdt2+qPS4rEhQvr75TVp2t3/h6tWIvn2JJwPN6MkQVr2JAck68yt
-	fPggNyZ45I4Mhk4TD0jhhIu3M5eCGPTrKDVZOsek0oOp7AD0sPH2cKQUKYw2ceLd/yAd9SBOLXX
-	Zoym/2L76UWfqWK58nYUYh7Xcc+hcm8DqEc/PS0vZcNLpWo0F5BDVnFHkd3+Azfg8XEKxBKnmdB
-	A4ZIdJNvo1f6xyfNVfVgXB4YM5AgmlsM/E1yaXN/jQPvJiVmCF+AUFcgzM9xIITDMMDXuxC4OfU
-	ivdTV4PVKc3VHqbggohtTzeEGscA+gu8Rg==
-X-Received: by 2002:a05:6402:510f:b0:6d0:e305:858f with SMTP id 4fb4d7f45d1cf-6d2ffabd002mr2553559a12.13.1798007907789;
-        Tue, 22 Dec 2026 22:38:27 -0800 (PST)
+        bh=UUgc11VOv4X8Tkfn6abg8IaiGbi7HAio/1lsGZMZJSg=;
+        b=V4p+zjx1YlvxDECn4qUiw5/iiMl3u4W4/VEeZUWr6p7T18clwJVWnvBzEg3u/A0fmz
+         BBbnRII//QfJZyVyVbX2d2the2Cf8j2RrHxbkmEQ6mml29RVmO92qf7p53qmnTXohlHb
+         kIhCnrFshXmoBYXDKH5oqd9iYE5tZolbW7S/m37S3zgF6I+7KS9GTNGCs9AsC4m0qW3Q
+         dhHSaog9PF3XE1/78kxRTZccXsJwe8/I6cqMhOhlgWDNP608SO3Vuzw+GtLn7aZKSs+n
+         ZFDdMkN1LcmFEdvp+PsZaMS9LDxJsNtnWjfNtW5+7/4bvG7GfPDOGnKfWacrXUHtHmhq
+         hCGg==
+X-Forwarded-Encrypted: i=1; AL+hErEQk8vKdW2qDwGk071Blj4SV38VizHBza2ZL4jBh0y+t+HVwmwQ/uBllcbE2joHNjlnShGKZUOYEJ0BokFCSQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJVVrp4ltW0Cg8J4iiWcE2V1vab5R8zkb5xRkKZbxV2HqobdIR
+	oD3RFdRUWGCNAIIwLgqgr9n0/Sh5FppJuDPkKP1NUU57sm++knr0UcIExNhl9MDyhw==
+X-Gm-Gg: AZFdTZcrhjlQ7AvXwb22YBxaon/tpExtIfYFNlQuVXDaqNNYezU73YINtftk54UDngi
+	ms0csr3C39rFDedHUZic2FynMN4i2+YUVMRZM0KruNJzQ9dAV+wyCy6raB6LMQiMiQSS+Cr98ji
+	ax3G/XoQuLv6YmokST2r2h/3SYeDyCqXLGW+kDOuTG5IY8hBi4gl9yCB684eVGr0INoRbHAdNk7
+	RjaupAs4y+73UYyuNZUd/mdzplmWFgv+/fqPmuRalZufWWH39xw2EK1hhjQA4Dp6UytHqLyEZHe
+	EnpUwB1a5HPZvrjhT8JMgs3C6XgJhv+s/gWK/RPLPPGqeeIln4L6GJluoLH8FSSnpyB6VcGcv1a
+	seQtpsykG18WsGZAFzXejONuztnu0hKX+oGTkFFVV+8jWd/97j4B1EBlKN9f+rEQrC26mjc0Nqc
+	7NGFfX5wi1NQBvXZYjSb2HuOtcg0RZWYPOtaZif5O36zfHx6LRhw///WfaBn/kH/D7ey40zYZpP
+	0eVit6vEJoRYhzCPQ5jAXPE/+9e1ca7FYlkShZK5ChgrsaE1SB59mcvJgxH0gSdJxXs+N1rja8y
+	Q4Q7Lpe/A0d1flxRoZZV8Rp6Cq1UdfAwK+pPcEe93SyXCHoPenmv7VJ6c5JLLxnDgEWLPkatJZT
+	pwMuLY0K7Kz0YHrU2rLTrdH6WNAi9EC5DzKE3VcVy9EFtIZeYdn4tMKsWPSDeCgPKnvZuc3PHPp
+	QFq4q/Afpan7jEm7mijioQNGvmA5f3bIaJaBifjCLNnUq1rpfhYEaEuZ0BvWQs1RouKSXWUZQxI
+	mB/Vjc5uXkEeru8AkueVki0vUwAk/A5L8Dn3bDtKsY4rBGiiP3faiCm8Nik9NaE5DSiZyY/MBN6
+	TfQ1mCu5DfvE+OtgfCDNif5vmgq/G4Og0w==
+X-Received: by 2002:a05:6402:ce53:20b0:6d1:60fe:af68 with SMTP id 4fb4d7f45d1cf-6d2fed37c7cmr1950851a12.10.1798007910094;
+        Tue, 22 Dec 2026 22:38:30 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d51b307850sm53328a12.2.2026.12.22.22.38.25
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d51b307850sm53328a12.2.2026.12.22.22.38.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:38:26 -0800 (PST)
+        Tue, 22 Dec 2026 22:38:28 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: ath11k@lists.infradead.org,
@@ -91,9 +91,9 @@ Cc: ath11k@lists.infradead.org,
 	John Crispin <john@phrozen.org>,
 	Kalle Valo <kvalo@kernel.org>,
 	Shashidhar Lakkavalli <slakkavalli@datto.com>
-Subject: [PATCH ath-next 4/6] wifi: ath11k: support AP_VLAN interfaces
-Date: Wed, 23 Dec 2026 07:38:14 +0100
-Message-ID: <aaffb718bc90dd3297dbdb78b3398cce080a8f3b.1797994692.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 5/6] wifi: ath11k: offload the encapsulation of 4-address frames
+Date: Wed, 23 Dec 2026 07:38:15 +0100
+Message-ID: <6501105d5577c42441d12156df9c8d6fe41d3f1a.1797994692.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797994692.git.julius@bairaktaris.de>
 References: <cover.1797994692.git.julius@bairaktaris.de>
@@ -108,304 +108,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hostapd moves the stations of a dynamic VLAN, or of a passphrase with a
-VLAN ID, to an AP_VLAN interface per VLAN, each with a group key of its
-own. mac80211 encrypts with that key in software and does not hand it to
-the driver (ieee80211_key_enable_hw_accel()), so it leaves a driver with
-SW_CRYPTO_CONTROL to advertise the interface type itself, if it can send
-frames encrypted in software. ath11k cannot: it would pass such a frame to
-the hardware as a native Wi-Fi one, to be encrypted once more with the
-group key of the vdev.
+With frame_mode=2 mac80211 passes Ethernet frames to ath11k, but not on a
+4-address interface: that takes IEEE80211_OFFLOAD_ENCAP_4ADDR, which
+ath11k does not set. Every frame of a WDS link gets its 802.11 header in
+software, and the firmware marks the ARP frames among them as A-MSDUs, as
+the change to give an Ethernet mode vdev Ethernet frames describes. The
+hosts behind a WDS station get no ARP reply and have no connection.
 
-Send it through the firmware in raw mode instead, behind an HTT MSDU
-extension descriptor that says not to encrypt it, and remove the
-descriptor on completion, where mac80211 reads the 802.11 header again.
+The hardware looks up the peer of an Ethernet frame by the destination
+address, which in 4-address mode can be a host behind the station. Look it
+up by the AST index of the station instead, as is done for the access point
+on a station vdev. The hardware sends with four addresses to a peer that
+has WMI_PEER_USE_4ADDR set, which ath11k already does.
 
-An AP_VLAN can be without a group key, after it was set down and up for
-example. The hardware would encrypt its group frames with the group key of
-the vdev, for the stations of the AP to read. Drop them.
+Set the flag on chips that use the peer map v2 event, as the index search
+is limited to them.
 
-Advertise AP_VLAN on the AP chips: IPQ8074, IPQ6018, IPQ5018 and QCN9074.
-
-Seevalamuthu Mariappan posted this use of the descriptor in 2022 [1].
-
-Link: https://lore.kernel.org/linux-wireless/1641786090-10232-1-git-send-email-quic_seevalam@quicinc.com/ # [1]
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/core.c  |  4 ++
- drivers/net/wireless/ath/ath11k/core.h  |  1 +
- drivers/net/wireless/ath/ath11k/dp.h    | 14 +++++
- drivers/net/wireless/ath/ath11k/dp_tx.c | 68 +++++++++++++++++++++++--
- drivers/net/wireless/ath/ath11k/mac.c   | 35 ++++++++++++-
- 5 files changed, 117 insertions(+), 5 deletions(-)
+ drivers/net/wireless/ath/ath11k/core.h  |  2 ++
+ drivers/net/wireless/ath/ath11k/dp_tx.c | 26 +++++++++++++++++++------
+ drivers/net/wireless/ath/ath11k/mac.c   | 16 ++++++++++++---
+ drivers/net/wireless/ath/ath11k/peer.c  |  3 +++
+ 4 files changed, 38 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.c b/drivers/net/wireless/ath/ath11k/core.c
-index b58dce1332449..f988c2f711064 100644
---- a/drivers/net/wireless/ath/ath11k/core.c
-+++ b/drivers/net/wireless/ath/ath11k/core.c
-@@ -82,6 +82,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 
- 		.interface_modes = BIT(NL80211_IFTYPE_STATION) |
- 					BIT(NL80211_IFTYPE_AP) |
-+					BIT(NL80211_IFTYPE_AP_VLAN) |
- 					BIT(NL80211_IFTYPE_MESH_POINT),
- 		.supports_monitor = true,
- 		.full_monitor_mode = false,
-@@ -168,6 +169,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 
- 		.interface_modes = BIT(NL80211_IFTYPE_STATION) |
- 					BIT(NL80211_IFTYPE_AP) |
-+					BIT(NL80211_IFTYPE_AP_VLAN) |
- 					BIT(NL80211_IFTYPE_MESH_POINT),
- 		.supports_monitor = true,
- 		.full_monitor_mode = false,
-@@ -346,6 +348,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 
- 		.interface_modes = BIT(NL80211_IFTYPE_STATION) |
- 					BIT(NL80211_IFTYPE_AP) |
-+					BIT(NL80211_IFTYPE_AP_VLAN) |
- 					BIT(NL80211_IFTYPE_MESH_POINT),
- 		.supports_monitor = true,
- 		.full_monitor_mode = true,
-@@ -700,6 +703,7 @@ static const struct ath11k_hw_params ath11k_hw_params[] = {
- 		.htt_peer_map_v2 = true,
- 		.interface_modes = BIT(NL80211_IFTYPE_STATION) |
- 			BIT(NL80211_IFTYPE_AP) |
-+			BIT(NL80211_IFTYPE_AP_VLAN) |
- 			BIT(NL80211_IFTYPE_MESH_POINT),
- 		.supports_monitor = false,
- 		.supports_sta_ps = false,
 diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index ff1e0b4208587..ca8ae4792a570 100644
+index ca8ae4792a570..a3d458704b0a1 100644
 --- a/drivers/net/wireless/ath/ath11k/core.h
 +++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -119,6 +119,7 @@ struct ath11k_skb_cb {
- 	dma_addr_t paddr;
- 	u8 eid;
- 	u8 flags;
-+	u8 pkt_offset;
- 	u32 cipher;
- 	struct ath11k *ar;
- 	struct ieee80211_vif *vif;
-diff --git a/drivers/net/wireless/ath/ath11k/dp.h b/drivers/net/wireless/ath/ath11k/dp.h
-index 84f66839f0c6d..3e4d070b49c1b 100644
---- a/drivers/net/wireless/ath/ath11k/dp.h
-+++ b/drivers/net/wireless/ath/ath11k/dp.h
-@@ -301,6 +301,20 @@ struct ath11k_dp {
- /* peer meta data */
- #define HTT_TCL_META_DATA_PEER_ID		GENMASK(15, 2)
+@@ -570,6 +570,8 @@ struct ath11k_sta {
  
-+#define HTT_TX_MSDU_DESC_EXT_INFO0_VALID_ENCRYPT_TYPE	BIT(8)
-+#define HTT_TX_MSDU_DESC_EXT_INFO0_ENCRYPT_TYPE		GENMASK(16, 15)
-+#define HTT_TX_MSDU_DESC_EXT_INFO0_HOST_TX_DESC_POOL	BIT(31)
-+
-+#define HTT_TX_MSDU_DESC_EXT_ALIGN	8
-+
-+/* In front of a frame sent with HTT_TCL_META_DATA_VALID_HTT, at an address
-+ * aligned to HTT_TX_MSDU_DESC_EXT_ALIGN.
-+ */
-+struct htt_tx_msdu_desc_ext {
-+	__le32 info0;
-+	__le32 rsvd[6];
-+} __packed;
-+
- #define HTT_TX_WBM_COMP_STATUS_OFFSET 8
+ 	bool use_4addr_set;
+ 	u16 tcl_metadata;
++	u16 ast_hash;
++	u16 ast_idx;
  
- #define HTT_INVALID_PEER_ID	0xffff
+ 	/* Protected with ar->data_lock */
+ 	enum ath11k_wmi_peer_ps_state peer_ps_state;
 diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
-index cac970c92806a..10a27aa70cb46 100644
+index 10a27aa70cb46..5ed7b9346a9ee 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_tx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
-@@ -79,6 +79,46 @@ enum hal_encrypt_type ath11k_dp_tx_get_encrypt_type(u32 cipher)
- 	}
- }
- 
-+static bool ath11k_dp_tx_is_sw_encrypted(struct ath11k_base *ab,
-+					 struct sk_buff *skb)
-+{
-+	struct ieee80211_hdr *hdr = (void *)skb->data;
-+	struct ath11k_skb_cb *skb_cb = ATH11K_SKB_CB(skb);
-+
-+	return !(skb_cb->flags & (ATH11K_SKB_HW_80211_ENCAP |
-+				  ATH11K_SKB_CIPHER_SET)) &&
-+	       ieee80211_has_protected(hdr->frame_control) &&
-+	       !test_bit(ATH11K_FLAG_HW_CRYPTO_DISABLED, &ab->dev_flags);
-+}
-+
-+static int ath11k_dp_tx_push_no_encrypt(struct sk_buff *skb,
-+					struct hal_tx_info *ti)
-+{
-+	const u32 len = ALIGN(sizeof(struct htt_tx_msdu_desc_ext),
-+			      HTT_TX_MSDU_DESC_EXT_ALIGN);
-+	struct htt_tx_msdu_desc_ext *desc;
-+	int ret;
-+
-+	ret = skb_cow_head(skb, len + HTT_TX_MSDU_DESC_EXT_ALIGN - 1);
-+	if (ret)
-+		return ret;
-+
-+	ti->pkt_offset = len + ((unsigned long)skb->data &
-+				(HTT_TX_MSDU_DESC_EXT_ALIGN - 1));
-+
-+	desc = skb_push(skb, ti->pkt_offset);
-+	memset(desc, 0, ti->pkt_offset);
-+	desc->info0 = cpu_to_le32(HTT_TX_MSDU_DESC_EXT_INFO0_VALID_ENCRYPT_TYPE |
-+				  HTT_TX_MSDU_DESC_EXT_INFO0_HOST_TX_DESC_POOL);
-+
-+	ti->meta_data_flags |= HTT_TCL_META_DATA_VALID_HTT;
-+	ti->flags0 |= FIELD_PREP(HAL_TCL_DATA_CMD_INFO1_TO_FW, 1);
-+	ti->encap_type = HAL_TCL_ENCAP_TYPE_RAW;
-+	ti->encrypt_type = HAL_ENCRYPT_TYPE_OPEN;
-+
-+	return 0;
-+}
-+
- int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
- 		 struct ath11k_sta *arsta, struct sk_buff *skb)
- {
-@@ -98,6 +138,7 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
- 	u32 ring_selector = 0;
+@@ -139,6 +139,7 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
  	u8 ring_map = 0;
  	bool tcl_ring_retry;
-+	bool sw_encrypted;
+ 	bool sw_encrypted;
++	bool eth_4addr;
  
  	if (unlikely(test_bit(ATH11K_FLAG_CRASH_FLUSH, &ar->ab->dev_flags)))
  		return -ESHUTDOWN;
-@@ -106,12 +147,15 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
- 		     !ieee80211_is_data(hdr->frame_control)))
+@@ -148,6 +149,8 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
  		return -EOPNOTSUPP;
  
-+	sw_encrypted = ath11k_dp_tx_is_sw_encrypted(ab, skb);
-+
+ 	sw_encrypted = ath11k_dp_tx_is_sw_encrypted(ab, skb);
++	eth_4addr = info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP &&
++		    arsta && arsta->use_4addr_set;
+ 
  	pool_id = skb_get_queue_mapping(skb) & (ATH11K_HW_MAX_QUEUES - 1);
  
- 	ring_selector = ab->hw_params.hw_ops->get_ring_selector(skb);
+@@ -186,9 +189,12 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
+ 		     FIELD_PREP(DP_TX_DESC_ID_POOL_ID, pool_id);
+ 	ti.encap_type = ath11k_dp_tx_get_encap_type(arvif, skb);
  
- tcl_ring_sel:
- 	tcl_ring_retry = false;
-+	hdr = (void *)skb->data;	/* a retry may find a new head */
- 
- 	ti.ring_id = ring_selector % num_tx_rings;
- 	ti.rbm_id = ab->hw_params.hal_params->tcl2wbm_rbm_map[ti.ring_id].rbm_id;
-@@ -190,7 +234,9 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
- 
- 	switch (ti.encap_type) {
- 	case HAL_TCL_ENCAP_TYPE_NATIVE_WIFI:
--		ath11k_dp_tx_encap_nwifi(skb);
-+		/* The MIC covers the QoS control field */
-+		if (likely(!sw_encrypted))
-+			ath11k_dp_tx_encap_nwifi(skb);
- 		break;
- 	case HAL_TCL_ENCAP_TYPE_RAW:
- 		if (!test_bit(ATH11K_FLAG_RAW_MODE, &ab->dev_flags)) {
-@@ -209,15 +255,24 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
- 		goto fail_remove_idr;
+-	if (ieee80211_has_a4(hdr->frame_control) &&
+-	    is_multicast_ether_addr(hdr->addr3) && arsta &&
+-	    arsta->use_4addr_set) {
++	if (eth_4addr) {
++		ti.meta_data_flags = arsta->tcl_metadata;
++	} else if (!(info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP) &&
++		   ieee80211_has_a4(hdr->frame_control) &&
++		   is_multicast_ether_addr(hdr->addr3) && arsta &&
++		   arsta->use_4addr_set) {
+ 		ti.meta_data_flags = arsta->tcl_metadata;
+ 		ti.flags0 |= FIELD_PREP(HAL_TCL_DATA_CMD_INFO1_TO_FW, 1);
+ 	} else {
+@@ -208,14 +214,22 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
  	}
  
-+	if (unlikely(sw_encrypted)) {
-+		ret = ath11k_dp_tx_push_no_encrypt(skb, &ti);
-+		if (ret) {
-+			atomic_inc(&ab->soc_stats.tx_err.misc_fail);
-+			goto fail_remove_idr;
-+		}
+ 	ti.addr_search_flags = arvif->hal_addr_search_flags;
+-	ti.search_type = arvif->search_type;
+ 	ti.type = HAL_TCL_DESC_TYPE_BUFFER;
+ 	ti.pkt_offset = 0;
+ 	ti.lmac_id = ar->lmac_id;
+-	ti.bss_ast_hash = arvif->ast_hash;
+-	ti.bss_ast_idx = arvif->ast_idx;
+ 	ti.dscp_tid_tbl_idx = 0;
+ 
++	if (eth_4addr) {
++		/* The destination address is not the one of the station */
++		ti.search_type = HAL_TX_ADDR_SEARCH_INDEX;
++		ti.bss_ast_hash = arsta->ast_hash;
++		ti.bss_ast_idx = arsta->ast_idx;
++	} else {
++		ti.search_type = arvif->search_type;
++		ti.bss_ast_hash = arvif->ast_hash;
++		ti.bss_ast_idx = arvif->ast_idx;
 +	}
 +
- 	ti.paddr = dma_map_single(ab->dev, skb->data, skb->len, DMA_TO_DEVICE);
- 	if (unlikely(dma_mapping_error(ab->dev, ti.paddr))) {
- 		atomic_inc(&ab->soc_stats.tx_err.misc_fail);
- 		ath11k_warn(ab, "failed to DMA map data Tx buffer\n");
- 		ret = -ENOMEM;
--		goto fail_remove_idr;
-+		goto fail_pull;
- 	}
- 
--	ti.data_len = skb->len;
-+	ti.data_len = skb->len - ti.pkt_offset;
-+	skb_cb->pkt_offset = ti.pkt_offset;
- 	skb_cb->paddr = ti.paddr;
- 	skb_cb->vif = arvif->vif;
- 	skb_cb->ar = ar;
-@@ -270,7 +325,10 @@ int ath11k_dp_tx(struct ath11k *ar, struct ath11k_vif *arvif,
- 	return 0;
- 
- fail_unmap_dma:
--	dma_unmap_single(ab->dev, ti.paddr, ti.data_len, DMA_TO_DEVICE);
-+	dma_unmap_single(ab->dev, ti.paddr, skb->len, DMA_TO_DEVICE);
-+
-+fail_pull:
-+	skb_pull(skb, ti.pkt_offset);
- 
- fail_remove_idr:
- 	spin_lock_bh(&tx_ring->tx_idr_lock);
-@@ -343,6 +401,7 @@ ath11k_dp_tx_htt_tx_complete_buf(struct ath11k_base *ab,
- 		wake_up(&ar->dp.tx_empty_waitq);
- 
- 	dma_unmap_single(ab->dev, skb_cb->paddr, msdu->len, DMA_TO_DEVICE);
-+	skb_pull(msdu, skb_cb->pkt_offset);
- 
- 	if (!skb_cb->vif) {
- 		ieee80211_free_txskb(ar->hw, msdu);
-@@ -569,6 +628,7 @@ static void ath11k_dp_tx_complete_msdu(struct ath11k *ar,
- 	skb_cb = ATH11K_SKB_CB(msdu);
- 
- 	dma_unmap_single(ab->dev, skb_cb->paddr, msdu->len, DMA_TO_DEVICE);
-+	skb_pull(msdu, skb_cb->pkt_offset);
- 
- 	if (unlikely(!rcu_access_pointer(ab->pdevs_active[ar->pdev_idx]))) {
- 		ieee80211_free_txskb(ar->hw, msdu);
+ 	if (likely(skb->ip_summed == CHECKSUM_PARTIAL &&
+ 		   ti.encap_type != HAL_TCL_ENCAP_TYPE_RAW)) {
+ 		ti.flags0 |= FIELD_PREP(HAL_TCL_DATA_CMD_INFO1_IP4_CKSUM_EN, 1) |
 diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 7cd595920c198..db926d1670ff0 100644
+index db926d1670ff0..7627df5ae5e08 100644
 --- a/drivers/net/wireless/ath/ath11k/mac.c
 +++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6553,6 +6553,35 @@ static void ath11k_mac_tx_to_ethernet(struct sk_buff *skb)
- 	info->flags |= IEEE80211_TX_CTL_HW_80211_ENCAP;
- }
+@@ -6517,12 +6517,14 @@ static int ath11k_mac_mgmt_tx(struct ath11k *ar, struct sk_buff *skb,
+ /* On a vdev with Ethernet encapsulation the firmware marks an 802.11 frame it
+  * queues itself, such as ARP, as an A-MSDU, and the receiver drops the frame.
+  */
+-static void ath11k_mac_tx_to_ethernet(struct sk_buff *skb)
++static void ath11k_mac_tx_to_ethernet(struct ieee80211_sta *sta,
++				      struct sk_buff *skb)
+ {
+ 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+ 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+ 	unsigned int hdrlen;
+ 	struct ethhdr eth;
++	bool use_4addr;
  
-+/* On an AP with encryption, a group frame that mac80211 has no key for is one
-+ * of an AP_VLAN without a GTK, unless it was injected. The firmware would
-+ * encrypt it with the GTK of the AP.
-+ */
-+static bool ath11k_mac_tx_lacks_gtk(struct ath11k_vif *arvif,
-+				    struct ieee80211_sta *sta,
-+				    struct sk_buff *skb)
-+{
-+	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
-+	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
-+
-+	if (info->control.hw_key || sta ||
-+	    info->flags & IEEE80211_TX_CTL_INJECTED ||
-+	    arvif->vif->type != NL80211_IFTYPE_AP)
-+		return false;
-+
-+	/* wpaie_present of a nontransmitted BSS is the one of another BSS */
-+	if (!arvif->rsnie_present &&
-+	    (!arvif->wpaie_present || arvif->vif->bss_conf.nontransmitted))
-+		return false;
-+
-+	if (info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP)
-+		return is_multicast_ether_addr(skb->data);
-+
-+	return ieee80211_is_data_present(hdr->frame_control) &&
-+	       is_multicast_ether_addr(hdr->addr1) &&
-+	       !ieee80211_has_protected(hdr->frame_control);
-+}
-+
- static void ath11k_mac_op_tx(struct ieee80211_hw *hw,
- 			     struct ieee80211_tx_control *control,
- 			     struct sk_buff *skb)
-@@ -6568,7 +6597,11 @@ static void ath11k_mac_op_tx(struct ieee80211_hw *hw,
- 	bool is_prb_rsp;
- 	int ret;
+ 	if (info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP ||
+ 	    !(info->control.vif->offload_flags & IEEE80211_OFFLOAD_ENCAP_ENABLED) ||
+@@ -6535,7 +6537,11 @@ static void ath11k_mac_tx_to_ethernet(struct sk_buff *skb)
+ 	     info->control.flags & IEEE80211_TX_CTRL_PORT_CTRL_PROTO))
+ 		return;
  
--	/* needs info->control, which skb_cb overlays */
-+	/* These need info->control, which skb_cb overlays */
-+	if (unlikely(ath11k_mac_tx_lacks_gtk(arvif, control->sta, skb))) {
-+		ieee80211_free_txskb(hw, skb);
-+		return;
-+	}
- 	ath11k_mac_tx_to_ethernet(skb);
+-	if (ieee80211_has_a4(hdr->frame_control))
++	/* The hardware builds the header the station is set up for */
++	use_4addr = sta && ath11k_sta_to_arsta(sta)->use_4addr_set;
++	if (ieee80211_has_a4(hdr->frame_control) != use_4addr ||
++	    (use_4addr && !(info->control.vif->offload_flags &
++			    IEEE80211_OFFLOAD_ENCAP_4ADDR)))
+ 		return;
+ 
+ 	hdrlen = ieee80211_hdrlen(hdr->frame_control);
+@@ -6602,7 +6608,7 @@ static void ath11k_mac_op_tx(struct ieee80211_hw *hw,
+ 		ieee80211_free_txskb(hw, skb);
+ 		return;
+ 	}
+-	ath11k_mac_tx_to_ethernet(skb);
++	ath11k_mac_tx_to_ethernet(control->sta, skb);
  
  	memset(skb_cb, 0, sizeof(*skb_cb));
+ 	skb_cb->vif = vif;
+@@ -6981,6 +6987,10 @@ static void ath11k_mac_op_update_vif_offload(struct ieee80211_hw *hw,
+ 		vif->offload_flags &= ~IEEE80211_OFFLOAD_ENCAP_ENABLED;
+ 	}
+ 
++	if (vif->offload_flags & IEEE80211_OFFLOAD_ENCAP_ENABLED &&
++	    ab->hw_params.htt_peer_map_v2)
++		vif->offload_flags |= IEEE80211_OFFLOAD_ENCAP_4ADDR;
++
+ 	param_id = WMI_VDEV_PARAM_RX_DECAP_TYPE;
+ 	if (vif->offload_flags & IEEE80211_OFFLOAD_DECAP_ENABLED)
+ 		param_value = ATH11K_HW_TXRX_ETHERNET;
+diff --git a/drivers/net/wireless/ath/ath11k/peer.c b/drivers/net/wireless/ath/ath11k/peer.c
+index b30a90698544d..36370991a1e4a 100644
+--- a/drivers/net/wireless/ath/ath11k/peer.c
++++ b/drivers/net/wireless/ath/ath11k/peer.c
+@@ -453,6 +453,9 @@ int ath11k_peer_create(struct ath11k *ar, struct ath11k_vif *arvif,
+ 
+ 		/* set HTT extension valid bit to 0 by default */
+ 		arsta->tcl_metadata &= ~HTT_TCL_META_DATA_VALID_HTT;
++
++		arsta->ast_hash = peer->ast_hash;
++		arsta->ast_idx = peer->hw_peer_id;
+ 	}
+ 
+ 	ar->num_peers++;
 -- 
 2.53.0
 
