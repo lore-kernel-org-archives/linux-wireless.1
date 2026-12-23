@@ -1,115 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009443;
-	b=kJehu2Zzdjg0vh9XK3de9iEhR9KmoY4KFVuEExamzbRjHkSXYjoLqMk0VKf9bp7zCrH5
-	 2WFjaP8u1kZ65yAWxGIc5kLPSsXlk4KLZNyhU/uRDmfj5SojtDQb0QcwSBL6dtFgl2aui
-	 AZm3/8y97Zz/ZvECDEa2a3A6mFfADYmAfCBIB52OOEz8jiouugO8JwF2jjbD0ElwW3N/Y
-	 XrfeW0+tqSngZONvczZWYxoQeolSjvG7vKkU0FvKRtD8F4XPlj+wqowj/bQjSbCVxo5t9
-	 GXj2w6cVhlciIQdnOvk+qxqB5EXXCOtgVNoi8UTW29TWU8IFLftlH9P9L4xwBpHw57w==
+	t=1798009967;
+	b=c92Veoa7f7Sqx1lM9a+AGnVxAIoRYHFhuajlxuulC1kH8Si1g0M3apIu6hQv1fbvAr3H
+	 jLn5gw7OSNlevbME6L5wyQe6F0YnT3NVQzKetB7Ek9gXoKicJ8tbk7zoek757tCs/WPOT
+	 sjal+me/iP0paptI3Li/CyLr6lAbNbqTQhGANs1LHXShL33NgDgYCBAzPGlHhkWOTj/jq
+	 RE7vGJRuqLbBdnXYn3zhIKp0RWW5Jzc0zVOqhAYlkPvdYfYEWRygPztl++fMIpyEjpKg5
+	 DGqBHYinylvVBF8nOegHS4iER36Had/bpW89YxWSjYsVAWE1gV0xGhQjnumIbLDtEbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009443;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZiGjkaFmJSabyqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=;
-	b=EwayzZk8pc7FmAx3EcXNPfwlpkNtodSmzK+a8SD14/on/H5zrb38kSi+Omv9M8IohGPV
-	 ONdC5PD1s1VpJ1lVWASyB6xfnkyIa8NOqVPEuTp0d4jhL29atfFgjrJiU3wJ7qVWQyE38
-	 m1+54YD49rshxjr1/LeKptWbKw/hAeaZFrTUWKw+KHuxe/hiHMVhqnENjVOIBMcQ5ymkZ
-	 BEIvpOV4oae2523jJU2b1EUDWDpH5p2SoURUa/+2tu+tEXVEJt+Y5GSZSuAgvX27MQ9yQ
-	 8CUaoyDsUF2LVeYhH8OCi17sJPORiT4mgJT+Gn8RVW6pLteVC/1rG1Ped+qIEUAcqiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009967;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=paUr8OHet9QXuzs7rhpiLXNic33JWilinF0PTqL3JZs=;
+	b=XPIb8qeRWjm2KaUSJaT1bas18z+E+/ioGeqrIHDJCP3xX3+gUlpGhGQMHRYXzOa+xlxJ
+	 Tws7BsAVmVnZig18eW73juW5cGWa2cLkJuyeMpX004iQSgwxWhzruUjJWkaiAOWntJpbX
+	 jH1tAekZc9IgZ63bF2Wml1wNdSDG6TPp3ON82WgKXnBznJ/f88Qop/ohjtPfMmKoUSJLr
+	 nSPl3Kr984E8kf+ktQk4g0+8kSn1j14qvCKbftlSSruYHZa6vN+1G/Qyjly13Q0qP06ce
+	 4yhaQFFLHknRoQCTdBVVtXAiA+Vb2OOTKFIJgy1ZNUflImwUA2ZJz4dUHzlY0EHDiqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="cyl8/4fr";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bhmhnyta;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=cc3jxlww;
+	arc=none smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A65F8606A6A6
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 07:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A65F8606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75656606A31A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 07:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75656606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cyl8/4fr;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=bhmhnyta
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN41C9d1349487
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 07:03:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=ZiGjkaFmJSa
-	byqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=; b=cyl8/4frnMUrWOVplS+I2aMTFj3
-	6CCI1CSxE9DopxpQcihiA5Hhrki6fEg2SXLkNHpMKZNONeCSnNZW/xthxEM+NGmH
-	ATHOyGGgQzgGXD6+z24r/3Dx8IF1bpEJe+5MGW1RkHaRQXicufMXD2KvrFunsBji
-	plxrvm7mVmT2eTxkRrMeKWOr1oSzSnVtsxG6u7WbzWDZVJDCEHgAUEn5yHl2kV75
-	BJjmntfeeIdbG6kVqd28S2pFLyX6XRceCkiwnxe+ZI1eaUFWCgAtaqPBkh7a8PP8
-	RIb4KwDpFs2RnbRyd+de3s+ygQerEGA01Uttj0UiLmXr5hXg1wCzjdVsT9g==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr0bg9uag-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 07:03:54 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f7622d0c71so15688545ad.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 23:03:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798009434; x=1798614234; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZiGjkaFmJSabyqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=;
-        b=bhmhnytaW2gW1fCvjV0USmT+UNMbvcq8y3yVFP6W9ks5elCcBne9EawnTtYaoMCQJb
-         3gyK9DgES3sh9azaEO1+ySySuDZfbRnbLhOp4eSvoqNBK8WCVKVBpDFDIUPdYqXKqilA
-         ExHHiaj0RVcjM6v8IUV0R6bnvkPW8Rq2K3OzUp+vtbUcLjMLPMX7cZtq6UcMECBQDNfS
-         IziTgN6FcGYsKLwsPTnbblSoJSFvyN2UqnylnbrGIs27hKeIpsBq+7K0FoSBWew3gtv/
-         Fyxlby6rHS3kZPypVIeW85KfAziI4siWE0VS/Xx4ZQ9vqqjLy62aPqXAGb66kapV4c3y
-         TEzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798009434; x=1798614234;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZiGjkaFmJSabyqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=;
-        b=0toVK7sN62XiFCjaCbeqTJTDSeFSTJAm8vVzucTQ/0tsvv4Z5dbSs6vfBNI3eMc5Nz
-         zVz+7+Pr1n4Kkpkj1Ksp2dn4p4BsPZhL9BpBvAxE0bYUkFAZOXTPk0NFpLudHlIyGSgY
-         r7cxAdmKPkhwaYcegQEkrsfup1uWmwl5CnR2toljoZBDRYAu8H2Sv10WsWAA9noh7DV1
-         pxjf0sLLKrcOlAGeIM9A5bpGZrwrDqpHPIZV52gRfGYmGzPTmB0bK9csaq5qGYfdYZl7
-         9mQVXuYR77cWBV+AU7/3lR8+Uz0WwwXgMVrI5QphtIwzFrp9wJWyeat0FQDGxZ5yRLww
-         81Aw==
-X-Gm-Message-State: AB4q+uGUDeRCI/7zlDBRbtHMM96BPpoB+426cyusqd5vH5bAyzohdS3X
-	3vFof36QCQhJ5iLeS4LDx+yvdJY0Q8m1Bi7/qm4ZetLT0foWbWaoNCWPFaA1zvxrarv1QHhLsPt
-	ZY7q3wYwXxhRb/155IMMvOrKo+PdQuWSwo0fvkc5B/PKSDiMSOTDKIbpqIsf2yna3Y2s5jg==
-X-Gm-Gg: AZFdTZfMuvg1Q8J6I99LTkaxUb2mWAdzAJzvPEvMvaY1aaLU7QMhpnEAJemEqLDf+DG
-	pw+TX1mgXxDdpQh7cvg7smAPMN5TCy7BFJYUitKzi/V9uoGDYgxQQgIQigxXUCPVM59OJeab4zT
-	KufqfxFDz/bRu9uQHPaw8bzevWlyKKDf3eR+p5yLUtc/xkDVA52TdDE6T7fhuf7UagnjJ2GMR02
-	g5bxhCu5XqAsSbHM1r4X+QjyOxea8a4XAk8QFk1RX1fhOp/mOTVc+UVbd23EdN+P8z6z9afyYKJ
-	H+O5X8wVRmxRRRhm6/DtqQ0HKevfd3efz4J6BSj+mnJi89BpbRjJGE8ZP/ym3t+CqLQUNGQ94FW
-	geZTNMfbRM5opS+tinga0x4tHHO4AOF8SRcJiP5/FIr/zJlqccMGQvpXtTA5IFVBIWVtVeccKBI
-	50q5m+Lz2c5Zm6m79mx+Vihl5m8g0vUuLpjbd+QMY6SXhexl0=
-X-Received: by 2002:a17:903:9cc:b0:2f4:f8ec:3501 with SMTP id d9443c01a7336-2f772372536mr44569265ad.53.1798009433393;
-        Tue, 22 Dec 2026 23:03:53 -0800 (PST)
-X-Received: by 2002:a17:903:9cc:b0:2f4:f8ec:3501 with SMTP id d9443c01a7336-2f772372536mr44568945ad.53.1798009432837;
-        Tue, 22 Dec 2026 23:03:52 -0800 (PST)
-Received: from hangtian-z2-2004.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm85815605ad.2.2026.12.22.23.03.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:03:52 -0800 (PST)
-From: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
-To: johannes@sipsolutions.net, jjohnson@kernel.org
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH v2 4/7] wifi: ath11k: track CAC per-vif and scope radar event by chanctx
-Date: Wed, 23 Dec 2026 15:03:36 +0800
-Message-Id: <20261223070339.2177493-5-hangtian.zhu@oss.qualcomm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261223070339.2177493-1-hangtian.zhu@oss.qualcomm.com>
-References: <20261223070339.2177493-1-hangtian.zhu@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=cc3jxlww
+X-UUID: 3e74502efea011f1b9cf3d4034dccee2-20261223
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=paUr8OHet9QXuzs7rhpiLXNic33JWilinF0PTqL3JZs=;
+	b=cc3jxlww9/YF0302W+onIG0NtxPtzgNMBaWu9ZJBatW48iAHfE+jhxwzL+Z+Dc77GvrZpUV10OMsVSTKYDu0WLuAj8LoJc0Q/DYe6r4fHitwRyGTrP25f5iXhJdFZtHTyjblyTgC/nzM1iGujBn79Yj4KPbuxFr0FGvuGm1ntEU=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:88afdcb8-8582-4638-a108-3589dd49ab4d,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:19c4bb28-3d5d-44d8-8341-7b56beda557a,B
+	ulkID:nil,BulkQuantity:0,SF:102|136|160|836|865|888|898,TC:-5,Content:0|15
+	|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:
+	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 3e74502efea011f1b9cf3d4034dccee2-20261223
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <eason.lai@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1777758754; Wed, 23 Dec 2026 15:12:42 +0800
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 15:12:40 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 23 Dec 2026 15:12:40 +0800
+From: Eason Lai <eason.lai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<kun.wu@mediatek.com>, <deren.wu@mediatek.com>, <sean.wang@mediatek.com>,
+	<quan.zhou@mediatek.com>, <ryder.lee@mediatek.com>, <leon.yen@mediatek.com>,
+	<litien.chang@mediatek.com>, <jb.tsai@mediatek.com>, <eason.lai@mediatek.com>
+Subject: [PATCH v2] wifi: mt76: mt792x: add MLO TTLM support
+Date: Wed, 23 Dec 2026 15:12:39 +0800
+Message-ID: <20261223071239.874427-1-eason.lai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -120,228 +82,388 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: JB5hEMRAEIio15nUd_A3axw4yum9nZs5
-X-Authority-Analysis: v=2.4 cv=c/0+0h9l c=1 sm=1 tr=0 ts=6b2b725a cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=n_33hBtnXxt0KsiDOsMA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-GUID: JB5hEMRAEIio15nUd_A3axw4yum9nZs5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfX4xfJZbX30O2C
- XdAXMuWlQvycY6V0Cewpz8DVRvq37Ntqjsg2zgk9h7gwvTWcTXxj0AiH3ck5uvu+m046+ZvzdwQ
- zWuMlCI1Wv6E4liN+uK/HgrM8LmXTck=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAyNSBTYWx0ZWRfXxGtuzHd1aBcX
- ZVG8u2VFRhxCXsnkbBJzCgQexTWKURquet9HKxIm3VYLmydHL1GE+LvMNGwwUkQ+ELjqF3XDeoR
- 0C1S/mBw31w9ydBRTsLaUBysoWq4MOY/IUOq7KEwrp4yEYXmaz2ltcWaUBVT7GTdm/EdaW/Qw8Z
- TJmxz/TOSo8jbz8SSpvmkgjpHxv8TzJDsQmQ9kagIqh4WtClMfqs7SYnwD0KQz9H2DV1QnrIH+G
- eHaBbneeQwJPkwKh2RAxsxz1MjYInkR09h5kQRGZCOhRwEqox3CdUwdwYPLeAkNJvZX8/xQ2tNO
- o1tGIf7G8Dc1K8vvtzg8lvR/S6zySPdkkiCucAZ4sqf/MQLZllXBKUFCakH1b8O7UHsp0lmOVJD
- 1SZ2QnMcGiSWf0JcTNtz1Q7gfyqmX6VCJd7dGhnVMgUwgYjbw7rWoGtZgTbRMmd+D3vcLPeb0GR
- 8Jce47nY2pAFLVPZZBw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_02,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230025
+Content-Type: text/plain
 
-When a DFS AP runs CAC, ath11k suppresses RX traffic across the entire
-radio. This blocks a concurrent non-DFS AP on another channel. Stopping
-an unrelated interface can also clear CAC suppression before the check
-completes. Radar notifications are likewise sent to all channel
-contexts, disrupting APs on unaffected channels.
+Add 802.11be TID-to-Link Mapping (TTLM) support for MLO STA. The FW
+only applies T2LM per link (TID bitmap 0x00 or 0xFF), so advertise
+negotiation as SUPP_SAME (links set for all TIDs). TTLM is enabled
+only when the FW reports MLO_TTLM_SAME_SUPPORT (chip cap bit 11).
 
-Associate CAC state with the AP performing it and retain its operating
-channel. Starting or stopping another interface must not alter that
-state. Keep CAC ownership tied to the AP's start and stop lifetime,
-including failed stop attempts. This provides the channel information
-needed to suppress RX traffic on the CAC channel without blocking the
-concurrent AP.
+- Implement .can_neg_ttlm. Reject non-MLD vifs, asymmetric DL/UL maps,
+  links outside valid_links, more than 2 links, maps where TIDs differ
+  in SUPP_SAME mode, and requests made during a scan or ROC.
+- Program the accepted map to the FW with the new STA_REC_T2LM command.
+  That work runs on BSS_CHANGED_MLD_TTLM, BSS_CHANGED_MLD_VALID_LINKS
+  and vif link changes. On teardown it restores the default map (all
+  TIDs on all links).
 
-Deliver radar notifications to the interfaces using the radar-enabled
-channel context. Keep the global notification as a fallback when no such
-context exists.
-
-Tested-on: WCN6855 hw2.1 PCI WLAN.HSP.1.1-04866.5-QCAHSPSWPL_V1_V2_SILICONZ_IOE-1
-
-Signed-off-by: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
+Signed-off-by: Eason Lai <eason.lai@mediatek.com>
 ---
- drivers/net/wireless/ath/ath11k/core.h |  4 +++
- drivers/net/wireless/ath/ath11k/mac.c  | 50 +++++++++++++++++++++-----
- drivers/net/wireless/ath/ath11k/wmi.c  | 28 +++++++++++++--
- 3 files changed, 71 insertions(+), 11 deletions(-)
+v2: remove retry and support all TIDs to 2 links
+---
+ .../wireless/mediatek/mt76/mt76_connac_mcu.h  |   1 +
+ .../net/wireless/mediatek/mt76/mt7925/main.c  | 144 +++++++++++++++++-
+ .../net/wireless/mediatek/mt76/mt7925/mcu.c   |  84 ++++++++++
+ .../net/wireless/mediatek/mt76/mt7925/mcu.h   |  15 ++
+ .../wireless/mediatek/mt76/mt7925/mt7925.h    |   7 +
+ drivers/net/wireless/mediatek/mt76/mt792x.h   |   1 +
+ 6 files changed, 251 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index 145b8905cfa9..1c394de8b365 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -395,9 +395,11 @@ struct ath11k_vif {
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
+index 2e2cf2b8822c..df79dbf61745 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
+@@ -871,6 +871,7 @@ enum {
+ 	STA_REC_EML_OP = 0x29,
+ 	STA_REC_HDR_TRANS = 0x2B,
+ 	STA_REC_PS_LEAVE = 0x45,
++	STA_REC_TTLM = 0x3E,
+ 	STA_REC_CLEAR_TX_AIRTIME = 0x5A,
+ 	STA_REC_MAX_NUM
+ };
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+index d422ec6dd41e..62dd758e9ae6 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
+@@ -287,7 +287,10 @@ int mt7925_init_mlo_caps(struct mt792x_phy *phy)
  
- 	bool is_started;
- 	bool is_up;
-+	bool cac_running;
- 	bool ftm_responder;
- 	bool spectral_enabled;
- 	bool ps;
-+	struct cfg80211_chan_def ap_chandef;
- 	u32 aid;
- 	u8 bssid[ETH_ALEN];
- 	struct cfg80211_bitrate_mask bitrate_mask;
-@@ -691,6 +693,8 @@ struct ath11k {
- 	} mac;
- 
- 	unsigned long dev_flags;
-+	u32 cac_freq;
-+	u32 cac_center_freq1;
- 	unsigned int filter_flags;
- 	unsigned long monitor_flags;
- 	u32 min_tx_power;
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 1a237adaa37d..cdd0b4a1d931 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6758,6 +6758,33 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 	return ret;
- }
- 
-+static void ath11k_mac_recalc_cac_state(struct ath11k *ar)
-+{
-+	const struct cfg80211_chan_def *cac_chandef;
-+	struct ath11k_vif *arvif;
-+	u32 cac_center_freq1 = 0;
-+	u32 cac_freq = 0;
+ 	ext_capab[0].eml_capabilities = phy->eml_cap;
+ 	ext_capab[0].mld_capa_and_ops =
+-		u16_encode_bits(0, IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS);
++		u16_encode_bits(0, IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS) |
++		u16_encode_bits(mt7925_ttlm_supported(phy->dev),
++				IEEE80211_MLD_CAP_OP_TID_TO_LINK_MAP_NEG_SUPP);
 +
-+	lockdep_assert_held(&ar->conf_mutex);
-+
-+	list_for_each_entry(arvif, &ar->arvifs, list) {
-+		if (!arvif->cac_running)
-+			continue;
-+
-+		cac_chandef = &arvif->ap_chandef;
-+		cac_freq = cac_chandef->chan->center_freq;
-+		cac_center_freq1 = cac_chandef->center_freq1;
-+		break;
-+	}
-+
-+	WRITE_ONCE(ar->cac_freq, cac_freq);
-+	WRITE_ONCE(ar->cac_center_freq1, cac_center_freq1);
-+	if (cac_freq)
-+		set_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+	else
-+		clear_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+}
-+
- static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- {
- 	struct ath11k *ar = hw->priv;
-@@ -6773,7 +6800,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- 		ath11k_err(ar->ab, "failed to clear rx_filter for monitor status ring: (%d)\n",
- 			   ret);
  
--	clear_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
- 	ar->state = ATH11K_STATE_OFF;
- 	mutex_unlock(&ar->conf_mutex);
- 
-@@ -7664,6 +7690,11 @@ ath11k_mac_vdev_start_restart(struct ath11k_vif *arvif,
- 	if (!restart)
- 		ar->num_started_vdevs++;
- 
-+	if (arvif->vdev_type == WMI_VDEV_TYPE_AP)
-+		arvif->ap_chandef = *chandef;
-+	else
-+		memset(&arvif->ap_chandef, 0, sizeof(arvif->ap_chandef));
-+
- 	ath11k_dbg(ab, ATH11K_DBG_MAC,  "vdev %pM started, vdev_id %d\n",
- 		   arvif->vif->addr, arvif->vdev_id);
- 
-@@ -7673,9 +7704,11 @@ ath11k_mac_vdev_start_restart(struct ath11k_vif *arvif,
- 	 * during CAC.
- 	 */
- 	/* TODO Set the flag for other interface types as required */
--	if (arvif->vdev_type == WMI_VDEV_TYPE_AP && ctx->radar_enabled &&
--	    cfg80211_chandef_dfs_usable(ar->hw->wiphy, chandef)) {
--		set_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+	arvif->cac_running = arvif->vdev_type == WMI_VDEV_TYPE_AP &&
-+			     ctx->radar_enabled &&
-+			     cfg80211_chandef_dfs_usable(ar->hw->wiphy, chandef);
-+	ath11k_mac_recalc_cac_state(ar);
-+	if (arvif->cac_running) {
- 		dfs_cac_time = cfg80211_chandef_dfs_cac_time(ar->hw->wiphy,
- 							     chandef);
- 		ath11k_dbg(ab, ATH11K_DBG_MAC,
-@@ -7720,15 +7753,16 @@ static int ath11k_mac_vdev_stop(struct ath11k_vif *arvif)
- 	ar->num_started_vdevs--;
- 	ath11k_dbg(ar->ab, ATH11K_DBG_MAC, "vdev %pM stopped, vdev_id %d\n",
- 		   arvif->vif->addr, arvif->vdev_id);
-+	memset(&arvif->ap_chandef, 0, sizeof(arvif->ap_chandef));
- 
--	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags)) {
--		clear_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+err:
-+	if (arvif->cac_running) {
-+		arvif->cac_running = false;
-+		ath11k_mac_recalc_cac_state(ar);
- 		ath11k_dbg(ar->ab, ATH11K_DBG_MAC, "CAC Stopped for vdev %d\n",
- 			   arvif->vdev_id);
- 	}
- 
--	return 0;
--err:
- 	return ret;
- }
- 
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 38c91b92ad6b..3c423bbaa574 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -8449,9 +8449,21 @@ ath11k_wmi_pdev_csa_switch_count_status_event(struct ath11k_base *ab,
- 	kfree(tb);
+ 	wiphy->flags |= WIPHY_FLAG_SUPPORTS_MLO;
+ 	wiphy->iftype_ext_capab = ext_capab;
+@@ -2369,6 +2372,53 @@ void mt7925_mlo_pm_work(struct work_struct *work)
+ 					    mt7925_mlo_pm_iter, dev);
  }
  
 +static void
-+ath11k_wmi_radar_chanctx_iter(struct ieee80211_hw *hw,
-+			      struct ieee80211_chanctx_conf *conf,
-+			      void *data)
++mt7925_mlo_ttlm(struct mt792x_dev *dev, struct ieee80211_vif *vif)
 +{
-+	struct ieee80211_chanctx_conf **radar_conf = data;
++	struct ieee80211_neg_ttlm *map = NULL;
++	struct ieee80211_neg_ttlm adv = {};
++	u8 mode = mt7925_ttlm_supported(dev);
++	int ret;
 +
-+	if (conf->radar_enabled && !*radar_conf)
-+		*radar_conf = conf;
-+}
++	/* vif links and the AP sta are only stable under the wiphy mutex */
++	lockdep_assert_wiphy(mt76_hw(dev)->wiphy);
 +
- static void
- ath11k_wmi_pdev_dfs_radar_detected_event(struct ath11k_base *ab, struct sk_buff *skb)
- {
-+	struct ieee80211_chanctx_conf *radar_conf = NULL;
- 	const void **tb;
- 	const struct wmi_pdev_radar_ev *ev;
- 	struct ath11k *ar;
-@@ -8491,10 +8503,20 @@ ath11k_wmi_pdev_dfs_radar_detected_event(struct ath11k_base *ab, struct sk_buff
- 	ath11k_dbg(ar->ab, ATH11K_DBG_REG, "DFS Radar Detected in pdev %d\n",
- 		   ev->pdev_id);
- 
--	if (ar->dfs_block_radar_events)
-+	if (ar->dfs_block_radar_events) {
- 		ath11k_info(ab, "DFS Radar detected, but ignored as requested\n");
--	else
--		ieee80211_radar_detected(ar->hw, NULL);
-+		goto exit;
++	if (!mode || !ieee80211_vif_is_mld(vif) || !vif->cfg.assoc)
++		return;
++
++	dev_info(dev->mt76.dev,
++		 "TTLM: map (valid 0x%x dormant 0x%x active 0x%x)\n",
++		 vif->valid_links, vif->dormant_links,
++		 vif->active_links);
++
++	if (vif->dormant_links & vif->valid_links) {
++		u16 links = vif->valid_links & ~vif->dormant_links;
++		int tid;
++
++		for (tid = 0; tid < IEEE80211_TTLM_NUM_TIDS; tid++) {
++			adv.downlink[tid] = links;
++			adv.uplink[tid] = links;
++		}
++		adv.valid = true;
++		map = &adv;
 +	}
 +
-+	ieee80211_iter_chan_contexts_atomic(ar->hw,
-+					    ath11k_wmi_radar_chanctx_iter,
-+					    &radar_conf);
-+	if (!radar_conf)
-+		ath11k_warn(ab,
-+			    "radar event freq %u has no radar-enabled chanctx, falling back to global radar notification\n",
-+			    ev->chan_freq);
++	/* The FW defers the link steering while it is busy, so a failure
++	 * here is not transient and is not retried.
++	 */
++	ret = mt792x_mcu_set_ttlm(dev, vif, map);
++	if (ret) {
++		dev_warn(dev->mt76.dev, "TTLM: programming failed: %d\n", ret);
++		return;
++	}
 +
-+	ieee80211_radar_detected(ar->hw, radar_conf);
++	dev_info(dev->mt76.dev,
++		 "TTLM: programmed %s map (valid_links=0x%x active_links=0x%x dormant_links=0x%x)\n",
++		 !map ? "default" : "target",
++		 vif->valid_links, vif->active_links,
++		 vif->dormant_links);
++}
++
+ void mt7925_scan_work(struct work_struct *work)
+ {
+ 	struct mt792x_phy *phy;
+@@ -3100,6 +3150,9 @@ static void mt7925_vif_cfg_changed(struct ieee80211_hw *hw,
+ 		}
+ 	}
  
- exit:
- 	rcu_read_unlock();
++	if (changed & (BSS_CHANGED_MLD_TTLM | BSS_CHANGED_MLD_VALID_LINKS))
++		mt7925_mlo_ttlm(dev, vif);
++
+ 	mt792x_mutex_release(dev);
+ 
+ 	if (vif->type == NL80211_IFTYPE_NAN &&
+@@ -3356,6 +3409,94 @@ mt7925_can_activate_links(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 	return !(active_links & ~mvif->valid_links);
+ }
+ 
++static bool mt7925_ttlm_busy(struct mt792x_dev *dev)
++{
++	unsigned long *state = &dev->mt76.phy.state;
++
++	return test_bit(MT76_HW_SCANNING, state) ||
++	       test_bit(MT76_HW_SCHED_SCANNING, state) ||
++	       test_bit(MT76_STATE_ROC, state);
++}
++
++static enum ieee80211_neg_ttlm_res
++mt7925_can_neg_ttlm(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
++		    struct ieee80211_neg_ttlm *neg_ttlm)
++{
++	struct mt792x_dev *dev = mt792x_hw_dev(hw);
++	u16 link_union = 0;
++	u8 mode, i;
++
++	mode = u16_get_bits(hw->wiphy->iftype_ext_capab[0].mld_capa_and_ops,
++			    IEEE80211_MLD_CAP_OP_TID_TO_LINK_MAP_NEG_SUPP);
++
++	mode = mode & mt7925_ttlm_supported(dev);
++	if (!mode)
++		return NEG_TTLM_RES_REJECT;
++
++	if (mt7925_ttlm_busy(dev)) {
++		dev_dbg(dev->mt76.dev, "TTLM: scan/ROC in progress, rejecting\n");
++		return NEG_TTLM_RES_REJECT;
++	}
++
++	/* Only support MLO interfaces */
++	if (!ieee80211_vif_is_mld(vif)) {
++		dev_dbg(dev->mt76.dev, "TTLM: Not an MLO interface\n");
++		return NEG_TTLM_RES_REJECT;
++	}
++
++	if (!neg_ttlm) {
++		dev_dbg(dev->mt76.dev, "TTLM: NULL negotiation data\n");
++		return NEG_TTLM_RES_REJECT;
++	}
++
++	for (i = 0; i < IEEE80211_TTLM_NUM_TIDS; i++) {
++		u16 map = neg_ttlm->uplink[i];
++
++		/* DL/UL must be symmetric (single per-link bitmap in FW cmd) */
++		if (neg_ttlm->downlink[i] != neg_ttlm->uplink[i]) {
++			dev_dbg(dev->mt76.dev,
++				"TTLM: TID %d asymmetric DL(0x%x) != UL(0x%x)\n",
++				i, neg_ttlm->downlink[i], neg_ttlm->uplink[i]);
++			return NEG_TTLM_RES_REJECT;
++		}
++
++		/* Each TID's links must be within the associated links */
++		if (map & ~vif->valid_links) {
++			dev_dbg(dev->mt76.dev,
++				"TTLM: TID %d links 0x%x not in valid_links 0x%x\n",
++				i, map, vif->valid_links);
++			return NEG_TTLM_RES_REJECT;
++		}
++
++		/* SUPP_SAME: reject any TID deviating from TID 0's mapping */
++		if (mode ==
++		    IEEE80211_MLD_CAP_OP_TID_TO_LINK_MAP_NEG_SUPP_SAME &&
++		    map != neg_ttlm->uplink[0]) {
++			dev_dbg(dev->mt76.dev,
++				"TTLM: TID %d map 0x%x != TID0 0x%x (SAME mode)\n",
++				i, map, neg_ttlm->uplink[0]);
++			return NEG_TTLM_RES_REJECT;
++		}
++
++		link_union |= map;
++	}
++
++	/* HW handles at most 2 links active simultaneously */
++	if (hweight16(link_union) > 2) {
++		dev_dbg(dev->mt76.dev,
++			"TTLM: too many links in mapping 0x%x (max 2)\n",
++			link_union);
++		return NEG_TTLM_RES_REJECT;
++	}
++
++	dev_info(dev->mt76.dev,
++		 "TTLM: Accepting negotiation (%s) - link union 0x%x\n",
++		 mode == IEEE80211_MLD_CAP_OP_TID_TO_LINK_MAP_NEG_SUPP_DIFF ?
++		 "per-TID" : "uniform", link_union);
++
++	return NEG_TTLM_RES_ACCEPT;
++}
++
+ static int mt7925_assign_vif_chanctx(struct ieee80211_hw *hw,
+ 				     struct ieee80211_vif *vif,
+ 				     struct ieee80211_bss_conf *link_conf,
+@@ -3764,6 +3905,7 @@ const struct ieee80211_ops mt7925_ops = {
+ 	.can_activate_links = mt7925_can_activate_links,
+ 	.change_vif_links = mt7925_change_vif_links,
+ 	.change_sta_links = mt7925_change_sta_links,
++	.can_neg_ttlm = mt7925_can_neg_ttlm,
+ 	.rfkill_poll = mt7925_rfkill_poll,
+ 
+ 	.switch_vif_chanctx = mt7925_switch_vif_chanctx,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+index 6e8af8337310..9ee49babeb01 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+@@ -4928,3 +4928,87 @@ int mt7925_mcu_set_hybrid_mlo_ctrl(struct mt792x_dev *dev,
+ 	return mt76_mcu_send_msg(&dev->mt76, MCU_UNI_CMD(HYBRID_MLO), &req,
+ 				 sizeof(req), true);
+ }
++
++int mt792x_mcu_set_ttlm(struct mt792x_dev *dev, struct ieee80211_vif *vif,
++			struct ieee80211_neg_ttlm *neg_ttlm)
++{
++	struct mt792x_vif *mvif = (struct mt792x_vif *)vif->drv_priv;
++	struct mt792x_bss_conf *pri_mconf;
++	struct mt792x_link_sta *pri_mlink;
++	struct sta_rec_ttlm *ttlm;
++	struct ieee80211_sta *sta;
++	struct mt792x_sta *msta;
++	unsigned long valid_links;
++	struct sk_buff *skb;
++	struct tlv *tlv;
++	u8 link_id, link_num = 0;
++
++	if (!mt7925_ttlm_supported(dev))
++		return -EOPNOTSUPP;
++
++	if (!ieee80211_vif_is_mld(vif)) {
++		dev_dbg(dev->mt76.dev, "TTLM: cannot configure on non-MLO vif\n");
++		return -EINVAL;
++	}
++
++	rcu_read_lock();
++	sta = ieee80211_find_sta(vif, vif->cfg.ap_addr);
++	rcu_read_unlock();
++	if (!sta) {
++		dev_dbg(dev->mt76.dev, "TTLM: no AP sta %pM\n",
++			vif->cfg.ap_addr);
++		return -ENOENT;
++	}
++	msta = (struct mt792x_sta *)sta->drv_priv;
++
++	pri_mlink = mt792x_sta_to_link(msta, msta->deflink_id);
++	pri_mconf = mt792x_vif_to_link(mvif, msta->deflink_id);
++	if (!pri_mlink || !pri_mconf)
++		return -EINVAL;
++
++	skb = __mt76_connac_mcu_alloc_sta_req(&dev->mt76, &pri_mconf->mt76,
++					      &pri_mlink->wcid,
++					      MT7925_STA_UPDATE_MAX_SIZE);
++	if (IS_ERR(skb))
++		return PTR_ERR(skb);
++
++	tlv = mt76_connac_mcu_add_tlv(skb, STA_REC_TTLM, sizeof(*ttlm));
++	ttlm = (struct sta_rec_ttlm *)tlv;
++
++	valid_links = vif->valid_links;
++	for_each_set_bit(link_id, &valid_links, IEEE80211_MLD_MAX_NUM_LINKS) {
++		struct mt792x_link_sta *mlink;
++		struct mt792x_bss_conf *mconf;
++		u8 tid_bitmap = 0xff;
++
++		mlink = mt792x_sta_to_link(msta, link_id);
++		mconf = mt792x_vif_to_link(mvif, link_id);
++
++		if (!mlink || !mconf || link_num >= ARRAY_SIZE(ttlm->link))
++			continue;
++
++		if (neg_ttlm && neg_ttlm->valid) {
++			int tid;
++
++			tid_bitmap = 0;
++			for (tid = 0; tid < IEEE80211_TTLM_NUM_TIDS; tid++)
++				if (neg_ttlm->uplink[tid] & BIT(link_id))
++					tid_bitmap |= BIT(tid);
++		}
++
++		ttlm->link[link_num].wlan_id = cpu_to_le16(mlink->wcid.idx);
++		ttlm->link[link_num].bss_idx = mconf->mt76.idx;
++		ttlm->link[link_num].tid_bitmap = tid_bitmap;
++		link_num++;
++
++		dev_dbg(dev->mt76.dev,
++			"TTLM: link=%u bss=%u wcid=%u tid_bitmap=0x%02x\n",
++			link_id, mconf->mt76.idx, mlink->wcid.idx, tid_bitmap);
++	}
++
++	ttlm->link_num = link_num;
++
++	return mt76_mcu_skb_send_msg(&dev->mt76, skb,
++				     MCU_UNI_CMD(STA_REC_UPDATE), true);
++}
++EXPORT_SYMBOL_GPL(mt792x_mcu_set_ttlm);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+index ebfff298d9c4..f188a3c67d60 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+@@ -533,6 +533,18 @@ struct sta_rec_mld {
+ 	} __packed link[3];
+ } __packed;
+ 
++struct sta_rec_ttlm {
++	__le16 tag;
++	__le16 len;
++	u8 link_num;
++	u8 rsv[3];
++	struct {
++		__le16 wlan_id;
++		u8 bss_idx;
++		u8 tid_bitmap;
++	} __packed link[3];
++} __packed;
++
+ struct sta_rec_eht_mld {
+ 	__le16 tag;
+ 	__le16 len;
+@@ -593,6 +605,7 @@ struct bss_rlm_tlv {
+ 					 sizeof(struct sta_rec_eht) +		\
+ 					 sizeof(struct sta_rec_hdr_trans) +	\
+ 					 sizeof(struct sta_rec_mld) +		\
++					 sizeof(struct sta_rec_ttlm) +      \
+ 					 sizeof(struct tlv) * 2 +		\
+ 					 sizeof(struct sta_rec_remove))
+ 
+@@ -832,4 +845,6 @@ struct mt7925_hybrid_mlo_ctrl {
+ 
+ int mt7925_mcu_set_hybrid_mlo_ctrl(struct mt792x_dev *dev,
+ 				   const struct mt7925_hybrid_mlo_ctrl *ctrl);
++int mt792x_mcu_set_ttlm(struct mt792x_dev *dev, struct ieee80211_vif *vif,
++			struct ieee80211_neg_ttlm *neg_ttlm);
+ #endif
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+index 611883192ad5..ee58bad0ea3e 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+@@ -339,6 +339,13 @@ mt7925_mlo_is_emlsr(struct mt792x_phy *phy, struct ieee80211_vif *vif)
+ 	       hweight16(mvif->valid_links) < 3;
+ }
+ 
++static inline u8 mt7925_ttlm_supported(struct mt792x_dev *dev)
++{
++	if (dev->phy.chip_cap & BIT_ULL(MT792x_CHIP_CAP_MLO_TTLM_SAME_EN))
++		return IEEE80211_MLD_CAP_OP_TID_TO_LINK_MAP_NEG_SUPP_SAME;
++	return 0;
++}
++
+ extern const struct ieee80211_ops mt7925_ops;
+ 
+ int __mt7925_start(struct mt792x_phy *phy);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
+index 2ece85a0022b..a29b3b8fdd94 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x.h
++++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
+@@ -58,6 +58,7 @@ enum mt792x_chip_cap {
+ 	MT792x_CHIP_CAP_MLO_EN = 8,		/* MLO_MLSR_SUPPORT */
+ 	MT792x_CHIP_CAP_MLO_EML_EN = 9,		/* MLO_EMLSR_SUPPORT */
+ 	MT792x_CHIP_CAP_MLO_HYBRID_EN = 10,	/* MLO_HYBRID_SUPPORT */
++	MT792x_CHIP_CAP_MLO_TTLM_SAME_EN = 11,  /* TTLM SAME_TID SUPPORT */
+ 	MT792x_CHIP_CAP_AXIDMA_EN = 16,		/* WF_AXIDMA_SUPPORT */
+ };
+ 
 -- 
-2.25.1
+2.45.2
 
