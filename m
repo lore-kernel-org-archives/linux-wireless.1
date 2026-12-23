@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028487;
-	b=oTWKcolnyBcTolc5+N4By/3LnMEmQBxbnqev404tUxsGTB7APhB/m9XvoiaxplFaBo4z
-	 h9G3VA1kLjO42BWx7K2uLNHxvjUR0sWIw7x6GFzdUZsc6FrPNumj2qa9oo2pnTH4yT90h
-	 hky2HF3VTcqz5TrPebO22NR3LU9ofu/d25TN0tBMT2JtUrRon7VQmjTzlbTMEi+aAH0nb
-	 yfs02y6hc9eHktOWGFT9zNwqPz/+aze+sSTpkjzB02KO3y5R0G2VIMa2WA2e0wRvAxceE
-	 YwCBGvH77d5jqQYhTZyjaHLqrDlbvXXl460P5OG7aVLt7w/VcXKwjvDNRzDD+Mw75yQ==
+	t=1798028488;
+	b=38cpfNhaYm5HmwM0vpv0kdQ0iO8V6x+UL5hXaT3IKyAVAX+7oOkwFjWONDniIeFpD+Sr
+	 fXvdp6DS7Ccox8ERMH1TM1z9FbepkWzo/9FDxABaeISBxcce/Q1YTUaQyxBw/Xt6E88hE
+	 BqiOW7HESJcB2wLLzZqBUrmEJOD6m79KuYwYdhtBE97SWHJ8MsX4Rs6vsWJ8hhIfqnlAB
+	 FUCzeGuSTAnwfN5X8BupwaMj7Y0/1zAyyXiqCw0zkGDIav4dnvKwQ8W/zm1ZcZom2iYGA
+	 CbXCLodrvEluhVnxKPYVjxh8FBq+ayezKTWg4eeof+ClXo8aiDPbyz6Rt7Pc++DQ4RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028488;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=MQoHmxHRtq0dX0Pn2ZyOddSLxBc+e2BVK6TQ573RzuA=;
-	b=GWLfjY1RIJIM2WtIW7kVxyv3bbQwKkvFjQFThTf1pU69W/gUsjVa5PYMv0ZUYHikOM8J
-	 zoqE6L5lAtMv/EiXY2Da7QR3LYFIPvspmQHqAeTObLGYWbSsihUmqogqFjF4FEdeLKhSl
-	 mX57ULXU2dS9AmXBmIaJV/dAaerrMAHi+WR6YD4R72Qra0/LYqo/S5CuxE9iRfU5zRqLU
-	 Rr5eOdCDTWVtMKN0zDUKmmCxIffugfIb9TA0lKjWXYO38kmf1fxWR6GtZ44IcZq+Zdw/9
-	 7LDY43cORSaiBTgYGWHD9yUI6IkxZ0tDHvULO+qbEW5NrnFioRF8yAVLCRW4Pwgcu1w==
+	bh=awExiqftJJ4fpP83X/mdVsVawD9qDJkt45ICAEaPACM=;
+	b=UP5v1fJk49mfw+QNz+NPuIhSl0gfKc3ceH36/TdO4lxF9ZQ3L22RPzCc44e8wHYV9aqL
+	 rFZMGn8Nsm1vvMExXPiuj71/1tZ2LGq4JHeT8ThfmYpkEFN3rMlb4gtqu5303BEoJkiim
+	 pZSXwONvueuFr0HE1mQqjAeBXmxrtLfg743a4hUDslAtzuqgHFZrUolM3qam5kmNsLe01
+	 jBoUNUdZqkVUotdFqKx0anPYpeR1K7aHhKykhDbomm8OI8/7aE2ZTPoKkjbQZT13rG40Z
+	 HQIR4tydwbDMu8iK1KJzW8+xIqwJ9wrALocKwQEZtcFIeawtUtCL9/ion7FHByhSqFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=DaH4y9gW;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MMacdFgm;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A88F760A260A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:21:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A88F760A260A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95C160A2616
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:21:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A95C160A2616
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=DaH4y9gW
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c526cd606f0so255693366b.3
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:21:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MMacdFgm
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5678b92ac1so263345766b.0
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:21:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028485; x=1798633285; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798028486; x=1798633286; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MQoHmxHRtq0dX0Pn2ZyOddSLxBc+e2BVK6TQ573RzuA=;
-        b=DaH4y9gWw4HcByDWgnbbrPeTjh+d1/mFO8WUfau5IT32cudVdknZVcqYXrtcTAtHoo
-         ZuVS8aEyZcY1ep85CMXBenWZv7iwF+wZqt4vV7g3B1W/p/GmCXmvwmrzxDtCV+X2n5Qy
-         Unv+HWNQsZtJB2BSj5pmesYjbVJy+9YD7YADB9QnkKl1rbbhRigMOIkbFWNLMM24vkLd
-         /tQbSGyN4wS4mpURE7GNON2xvffnkgNj3kBb6Wfsi9LtiPoUpy/NOVp4rxJ/JHrAFfKl
-         csrSiNTNQK+0noYR9F7kTnmlGfX46PLnoNYBnsOazupxKAVaNjJkH0BC7t2iL35b5XFH
-         xO2g==
+        bh=awExiqftJJ4fpP83X/mdVsVawD9qDJkt45ICAEaPACM=;
+        b=MMacdFgm7St/dj0t3kgz/VHRS86Tvyko4K678ChlH4eQ3xRNrEDGxRA39ROip37vZj
+         8keJZmzSkOD/puXh1ng9E6lTwj3zoLCpFuoV+6uU4K2Pp7ZSSidwsYd639VmBcxF31yC
+         5Fh1UmqGNPsWCu2ws6CrIZoyC9zQfxV8bkZ2+C8E12GayEghusSG7+f3+Rn4krdyV+3l
+         4cBabnGPfBGE5cf1RN+xqNDBlLKMDzA0VpFKTBtxcANXwQMCRajbr5gCjg0p6YpPajh9
+         Vw7p54ePVNVlc3ez78ACaLAMiQ/+9/9htkBXXl/go1lsB/McvNTvRwixl1kED8lyqNmB
+         BL8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028485; x=1798633285;
+        d=1e100.net; s=20260707; t=1798028486; x=1798633286;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MQoHmxHRtq0dX0Pn2ZyOddSLxBc+e2BVK6TQ573RzuA=;
-        b=hj7yn7VWE4TDnEYQ11lcMKwMaf6kG9aoUkNHiB0EZKuvOrVIEp4vwiF0IzZaPJ6fXo
-         UKkIiCpMjL4EPTvkjRnb6S+26uE7BNMEEJWM3jK59ZLN0+iD0Wp2PW+VcPfpgHpQdYAx
-         Jgi75rf3AVtsaTK1YzVdfBoZT+gyUv6dHuA0Him4Lb68bt0/eTjnw3DI+2HhVUmZW6f9
-         X1xIaLhMIDnCWrDmH0Rtj6oYDKNDsQdHPmpRsKyIW4nQcp1MZJioV1e3kqXYezcOTrUr
-         Yu6TjK20clmwGukTVLBgua2HZSjPJf2aAWWm4p/p/Ar0fYxKDWe/T3wcI/XveB7HjXGp
-         15Bg==
-X-Gm-Message-State: AB4q+uFiZarZ8WNy0uwNVMaW9LtY171kyUdFViMc5UlNP/nd+80itE/z
-	qP8lNvAsuXMJ2lwCJaG/lNFInfr7eesqiA6AkYXtjNAQu2eMppuKlynoLPePzboyWA==
-X-Gm-Gg: AZFdTZdLoMCLlIwVfAabq3GWRc3Eqy4hK58NZeAMpiylVZreENBkXu4TuX1Ps2ZXTHt
-	7S00L78ngH7dzZWlA1dCoyjjEqR9tQTd41S6oujILklEa5yret+N4SqvfVT+7LbazBTiuHveL/Y
-	+Tu1qgZ4DZyHJMh0StYEezicjsAsjPTp6RJdrLMlKpvQPGwLpGdu1uvG22IDqwmljabqo9K/SAg
-	zIblUYZYdl0WSYGOVUo0XTHDtGii6cSlMDgC1LPOKrKnGl8n6cw3oozMWghZjV7Pznurv1+RruY
-	kTquWp9+5t8xakafJWBq184Ot74zqgz7Ew4TWkzGAwdbsxJ6FIB6ZvMqyD9Xfk+CDpTCnmS8Ayp
-	1ZgapGIfnCZN7YAsMegf4t+zCvcR6wVz0Oeh+jlpESMlcjIx5pF5Pm7oXO7oXFNlHyOt1RLyYav
-	xxkmwZ/KlYwgR+hyTQiXIZak4R34zMmtZb/X6qgPYfrQzh0+hH0Ss2wkCu4AQcZwS0AGjWWfxO9
-	LywzWyoK19DGswNgPrq1iCQ+Buu4dCB5RUP1f/2H58xO36MpCr57248jiaPWVsShJ+A90jWJ2Jc
-	YWEhIhoSEZIepj68BWHncS3AuHqHbuBCO5MxRoNM3oOdVlVBDUJkSf1wFb3/aeBebJPmttIJMGX
-	TWpE5UouLgZyaaoI4jqZmPfNVIFyH1KilO8wevLboURN/2ygh9ZgmrkDpy6A5zKUsExOsI4TFFL
-	NWdBfrniqREQVlUslLr2/fHNboa0gYZWOXwlImnTY0SK2BllJ2oqhw7V3aqplvX1GrIRmE9lUE0
-	6BTIRjrHNCXry4dt4s3wXDFhJ+nfrjpw0KBmDmmUCvP0U0uV5z+MtQHecU0AQD+4RYtY3N8PxOs
-	UIux+U1L7zYbG5eqpwqaP9nR5TZOWf+VWw==
-X-Received: by 2002:a17:906:c10b:b0:c55:ce7f:e2f7 with SMTP id a640c23a62f3a-c59ea7ef541mr366519966b.13.1798028484953;
-        Wed, 23 Dec 2026 04:21:24 -0800 (PST)
+        bh=awExiqftJJ4fpP83X/mdVsVawD9qDJkt45ICAEaPACM=;
+        b=PdL7X3YyeowkiYIYdd0pMGiE0dmSmLjAGNBnJPQmRo2BrtkdqwPUPt87YxbjpMxZQG
+         s5PkBYpQCJ8cKAn20CO54rzKCFqx1ZoC+Duiq+QU/z83dwEKvphjIdzDdrmmt4Ql+Lst
+         gd1AYxCPBl4ZrSfUouDfT6icRZjfd35/vtNWCIhBkjkqlzlLt4Qju/H3yPaKjWvlGa5L
+         Ey1pgrieJywLnY7H60AcF0IpELwJ+wzjL7vukPAfCfly8RFa7dfFCnMTXuXv08ZNfTy3
+         /+LcPBShTRr8aOBFF+7dnT7R3gZYqdJ/zYYDsj6RvURHcpK0Vs4GA6LWHqm7w/4WLZer
+         +0AQ==
+X-Gm-Message-State: AB4q+uFz2yH6DIR9EH8GGL//Vg52A2viO1lTuNcHm4GmhpiXlKFY7CMm
+	unOxrPMYwJAN3/xITSLGpDoAVgh+UYmfwruS2+rZCD6VTIfwmlJ8saNK4CPZCjoMIA==
+X-Gm-Gg: AZFdTZfxSMTh8wodFS3WOHbKJaAsRhhwz9cKrnJj+YWWOuE4npXZoxSjksyPGIvim+3
+	LghCihMG16mfIxSR5Ib2aAL++j9iQJEyeatL4setW7DQv3kgPgdGI8JSfTXVYwKrfjfUBmjdK5T
+	ncjFB+SLeNC5dhd4k3tESkr4kNIXCKYSOOnf4a+nqnr65xq51Rxt8gWwoyIbDhT+VA+0xqgWsa4
+	1002ErS8M646RyieEuGcTEpMcNm7w37eJPWiXSeB8VXzDSwEd4c2qTqvHX8aXugOYoOidysaayA
+	ru9rsqy5tLGG2Hg+o2L2jyAdebQUS2oXZe5drX9/WBorLHD/bcmJPoUkKcslUebmplbFkhEhc0J
+	revcD0JdIZTveZ2T924lIYIPBaWB46yet8C3zd/RFYS0cwJx5gnFG0bWAPBNg7/qP+iTB+VwY5y
+	8MkagcPHhFJu4S8Of+nU1mKe76XgQ/GoNVwG0EiQwKr1ECfLXLeWrD0+5JtU6xamhNWLG0oiWrL
+	YXltCKC2epU5YIolbHeEPTw2/ANCuVxaAeMHCkTc6nZ8zD/RzDyMlLRl1dk+JtKpkWd/jhZKpfq
+	Quk3NDpMFYxspuaCOgl4AkbOTegawyW8IBZ2plgydkp8sgkn8hzsrc0NIHY1YGB4msXLVB8U6cj
+	WUdm08QTZ2cW/cP+kMl1vj+XTOeZZDVoSEJy8L4nbA4FWkRORAJA8puQfQFetHtV+M/wYa9/ra9
+	1edrGX2SwJp6lR02xdIFbCCaWcV13tcYkjN+3uCsVWG7+qKc9A7iiSqoaJb6VnmUi0aMHcT/Do8
+	yPcOQOus6neCxu/aVirJ69cupk4TSAUDVUDbhxO8iVk/AWuIgX/4esbo2alScabhdw154aQAkZx
+	6crWW6XGc964vicgq51lgWXIvs4VwNnBqg==
+X-Received: by 2002:a17:907:2d86:b0:c52:1547:76ae with SMTP id a640c23a62f3a-c59ea82a18fmr365411266b.33.1798028486082;
+        Wed, 23 Dec 2026 04:21:26 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.23
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c9b6asm330889566b.24.2026.12.23.04.21.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:24 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:25 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -104,9 +104,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
 	Christopher Griffin <christophergriffin05@gmail.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 6/7] wifi: ath12k: bring up the non-transmitting vdevs after a CSA
-Date: Wed, 23 Dec 2026 13:21:14 +0100
-Message-ID: <03ce8e600a5102503522e1f80502c4720efa730f.1798010044.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 7/7] wifi: ath12k: keep the vdev up when the width changes during a CSA
+Date: Wed, 23 Dec 2026 13:21:15 +0100
+Message-ID: <e1c748643c8dc0b10cebeb3b1910e955ba588be7.1798010044.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798010044.git.julius@bairaktaris.de>
 References: <cover.1798010044.git.julius@bairaktaris.de>
@@ -121,54 +121,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After a channel switch the vdevs of an MBSSID group wait for the beacon of
-the transmitting BSS. When it is set, ath12k_mac_bss_info_changed() walks
-the waiting vdevs to bring them up, but passes the transmitting vdev to
-ath12k_wmi_vdev_params_up() each time and then clears is_csa_in_progress of
-the waiting one. The transmitting vdev gets one vdev up for each BSS. The
-others get none, also not with their own beacon update, because the flag is
-clear by then. They stay down after the switch.
+ath12k_mac_update_vif_chan() restarts a vdev and leaves it down while a
+channel switch is announced, because the beacon for the new channel comes
+later. It runs for switch_vif_chanctx(), which ends the countdown, and for
+change_chanctx(), which mac80211 also calls when the width of the current
+channel context changes, for example for another interface on it.
 
-The walk covers all vdevs of the radio. A vdev that is not part of the
-group loses its flag as well and stays down, too.
+If that happens during the countdown the vdev is restarted on the old
+channel and stays down. The firmware counts down in the beacons, so the
+countdown stops and the new beacon that would bring the vdev up again never
+comes. The AP is silent until it is started again.
 
-Pass the waiting vdev with its own BSS configuration, and take only the
-vdevs of the group.
+Leave the vdev down only when mac80211 switches the context, or when the
+vdev is down for that reason already.
 
 Fixes: 6917e268c433 ("wifi: ath12k: Defer vdev bring-up until CSA finalize to avoid stale beacon")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/mac.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index b5604fa08355c..8fb5f740271b6 100644
+index 8fb5f740271b6..bed0a3df00ce7 100644
 --- a/drivers/net/wireless/ath/ath12k/mac.c
 +++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -4995,14 +4995,21 @@ static void ath12k_mac_bss_info_changed(struct ath12k *ar,
- 		arvif->is_csa_in_progress = false;
- 
- 		if (tx_arvif && arvif == tx_arvif) {
-+			struct ieee80211_bss_conf *link_conf;
- 			struct ath12k_link_vif *arvif_itr;
- 
- 			list_for_each_entry(arvif_itr, &ar->arvifs, list) {
- 				if (!arvif_itr->is_csa_in_progress)
- 					continue;
- 
--				ath12k_wmi_vdev_params_up(ar, arvif, tx_arvif,
--							  info, ahvif->aid);
-+				link_conf = ath12k_mac_get_link_bss_conf(arvif_itr);
-+				if (!link_conf ||
-+				    ath12k_mac_get_tx_arvif(arvif_itr, link_conf) != arvif)
-+					continue;
-+
-+				ath12k_wmi_vdev_params_up(ar, arvif_itr, tx_arvif,
-+							  link_conf,
-+							  arvif_itr->ahvif->aid);
- 				arvif_itr->is_csa_in_progress = false;
- 			}
+@@ -11883,7 +11883,7 @@ static int ath12k_mac_update_peer_puncturing_width(struct ath12k *ar,
+ static void
+ ath12k_mac_update_vif_chan(struct ath12k *ar,
+ 			   struct ieee80211_vif_chanctx_switch *vifs,
+-			   int n_vifs)
++			   int n_vifs, bool ctx_switch)
+ {
+ 	struct ath12k_incumbent_signal_interference *incumbent;
+ 	struct ath12k_wmi_vdev_up_params params = {};
+@@ -11968,10 +11968,12 @@ ath12k_mac_update_vif_chan(struct ath12k *ar,
+ 		 * beacon templates. The beacon content is updated only
+ 		 * after CSA finalize, so we mark CSA in progress and skip
+ 		 * VDEV_UP for now. It will be handled later in
+-		 * bss_info_changed().
++		 * bss_info_changed(). A change of the current context does
++		 * not end the CSA.
+ 		 */
+-		if (link_conf->csa_active &&
+-		    arvif->ahvif->vdev_type == WMI_VDEV_TYPE_AP) {
++		if (arvif->is_csa_in_progress ||
++		    (ctx_switch && link_conf->csa_active &&
++		     arvif->ahvif->vdev_type == WMI_VDEV_TYPE_AP)) {
+ 			arvif->is_csa_in_progress = true;
+ 			continue;
  		}
+@@ -12066,7 +12068,7 @@ ath12k_mac_update_active_vif_chan(struct ath12k *ar,
+ 						   ath12k_mac_change_chanctx_fill_iter,
+ 						   &arg);
+ 
+-	ath12k_mac_update_vif_chan(ar, arg.vifs, arg.n_vifs);
++	ath12k_mac_update_vif_chan(ar, arg.vifs, arg.n_vifs, false);
+ 
+ 	kfree(arg.vifs);
+ }
+@@ -12868,7 +12870,7 @@ ath12k_mac_op_switch_vif_chanctx(struct ieee80211_hw *hw,
+ 
+ 		group_ar->prev_chandef = group_vifs[0].old_ctx->def;
+ 
+-		ath12k_mac_update_vif_chan(group_ar, group_vifs, count);
++		ath12k_mac_update_vif_chan(group_ar, group_vifs, count, true);
+ 
+ 		/* A hit on the old channel is reported before the answer to
+ 		 * the restart, so none can follow.
 -- 
 2.53.0
 
