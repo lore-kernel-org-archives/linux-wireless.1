@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798014005;
-	b=rCCKOAVpZZIeEB1S1Rp8pxzLR/lA77Q7mAoYMXonWlbOMYE2UiwwKeIjKVXaT2/uTbUt
-	 VHjUzYHRKilzESsknUyNxy/P9vDjt7TBrmCU9ERzJ9d5qJYcJ0UXERqLbZdnOWWTfMREX
-	 KXjQothzJZcZaW55/fdtzVdjswemjIcEz0hYtaZXMB2B/hkYAu/mxb01qwb3wug8IelQI
-	 of1SDLMvY0IYJYvmKTPbhFjcUFNIOsBCiFbBR2aFnuBDWInqIQE6kydaPLw486gKUYDJJ
-	 u99BjApZhHxTxfEJA0R36EKsBah78kwY4qwUSzLlsE8iMtviXCNW7Ior5LPlwB3MdHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014005;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798014360;
+	b=kOBFBQpxmw3EviucmA/HdoBGon9iu86BxorBLpR4uW76NpV7GQIeA45EHNoBhr8ruCWB
+	 yKV2U3Q/TCtJO6ZcbBjlXf+W0L9+P804bDPXN8GgmwDGzwohDj2qtKQDOsqHKfzut89N7
+	 IX+LC9ebAVTq+8Hb9vPJiv+Vce5OoaFMNNU75sMWOh1RMQ0VbOaCBGq+4CmMsngTWE0pM
+	 iKeaKFPTnvAOClQanQwDYqh8kLMNQRMZbL4ihPzhf+muZAOtKbZQlsTRntimKs0QT5e0g
+	 ny7nyd/5wHuqNADitW6Hdgf+2yxaWsfZpmGbHbl9b9Y4hcat+D6gmlZjysd7MPSJqlw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014360;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=iFag0w8a+XnWYJJ3I1KYxvmm88h1ZbE+4fSANLXe2ng=;
-	b=jW0G9RNPQwfhnzdly5+W+VkICAGUxMMF0G6wIAnTz5HU56JmfPIZikObyEDRYZUEJDtV
-	 wX0LcjP9JlC708psb952tS6NX3wVHTXQwM66mjPeiN7hjv9m9r+64ul1ymiUg6xTyhyVt
-	 F5VTSYpBZIibi7jqYyg/EXt2YoYh3pwDoHbqPnnJEFUk8IGrG4bqKjG7zhmHT7HTA314A
-	 G7w5yZzrRy2WB9jVbmZMMGjGGO1qFFJD3SNX1xwWxtidn/gGkNDtRxKUC9mZKYYtzj2QR
-	 vgzVcyPQpS++fIHI/A3hu09i6e7Z2AFYoo/8sUEjGvp6lEVTvXovDZhcTRorWxVtzyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	bh=2S/926ocfp5JTNL2X4+cUToB34xdlcVNBl6GWq5dmx8=;
+	b=iRgkBsV1dGUaE4DR+6hTPT894Ll2HWHpN3uCpDkiLNZfmCuyNRyBJtRcS64xhdODOlD3
+	 igMzwk8Ls5ZrGfpJ7LelaKgWR+62iUJ4xZd9amr2ka/Ewjf+To1/K9iviudl5LthbBDHo
+	 /s4v3WWrrKzqKVcx5B1vMijcXEVYfcWoswfD4tk7AhpOlEdCvLkuvyqpnISWTxyOaCWB3
+	 X9C1lBx8EAebou/k+Hceo2spvWMDGsuOKzZoF4YgQyKYksUQiX99TtHblcJjJjMLmSX3u
+	 jbP58nQPmzIRdBvV/qXzxrnKLjWxcBCs/JrsAwHmoTvX10t/CK8uGXqTmNp6Fd+Yj+A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g9b83MyT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j6b2ZIRx;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 862F5606A31A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 08:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 862F5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24EFE606A333
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 08:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24EFE606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g9b83MyT
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so614851eec.0
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 00:20:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798014005; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EgL+COl6NxJSL55TW0moSvjmd3bbyghWD2ov+oFtW/+S/xqyFHber9GP+Q/OsBv8f/
-         2pRXit4tXsUX5W0RSnKugYbwvZqWwOTQ1w34fUgdIZ3v72QOeNdiyN1El1le3vJlkVgq
-         kBiLGMjJPLaoL5t0oMeR+r/vzL1ya/wtLeYNajseuudCSMYq7tD67KVTccHNbcBHYbiI
-         L1ukhOvRnzWA3Hp0/Vqm8RpZvz6lbS5A3Z/xtbGnqPdmWYMEdQ/vziE6NPkyl+o146qk
-         HyU5QiEtOWwgtm9x4uIr/uY3S2s4xuLJIYwYoiPl5WWStojia5SW6S/abWXBNHHotlao
-         dJ1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iFag0w8a+XnWYJJ3I1KYxvmm88h1ZbE+4fSANLXe2ng=;
-        fh=fjzKtothT82XkrGL+FCjwcJhDK7U9f8FUCHsj47fLo0=;
-        b=alvZxPshDhUze0ZeHNnGp86yiaoJcicEVzcqWUKIgZzyHZZbJBWZ1zfo/TeqapQra7
-         6cLYbdwmzyRYOvxlNOQxs08lod8xsHl42ZWzop9vPZ+EdAWmjHypwpsSAGbqM72rMW8h
-         UqQ4FT9Qn2vw6L/w1FlpCZRxJKNYG8hNXmMT/GoWZXprSvF0VzvkCFzUG2BP+BQbikZn
-         /j9TkXAL3ZUG74VG8gogxx1hDTGNziGaxEj0ihR88TRePMA0tYoZONrP83bKbeb8PJtZ
-         5e+W/WsBxg1+JgD7c8ZcOH84VFR+xdJuKaKDcXiEGBwuiOk7e9H4JrDr0F6tcJA98JSY
-         vIyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j6b2ZIRx
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso13460825e9.1
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 00:25:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798014005; x=1798618805; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798014358; x=1798619158; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=iFag0w8a+XnWYJJ3I1KYxvmm88h1ZbE+4fSANLXe2ng=;
-        b=g9b83MyTbUBaS14PKFJyiaF8HoGnD3f4vceq3oNCaHu/BhjlX7lsM49kZxjsam2p7s
-         nXBKRk3oMz2F1JzX6ZplE6NqYk44iOs3FqzmNrPlXaq7UkXjor/OTtEouQ/Vjnx9OFmA
-         GHIrrFNnaeGcHJkq2AARhQPPvwtIie64lNHV4HTTD9BFdBqPWjOhJKGfMkHNMsvLE1u8
-         5rAmhHf0IYO3K67JAx0Y71ROnCpgTf8PfNrY0UTIVwbuiGrmEVMwEMSqQoH8FXuAs+jF
-         /XgMCxT69qGZ59LWb1hctGW1cUOGtY+jlEyeWUmw3XzQVTtUpK1yiJFj4xHQtjZ/FMHv
-         /Q4g==
+        bh=2S/926ocfp5JTNL2X4+cUToB34xdlcVNBl6GWq5dmx8=;
+        b=j6b2ZIRxGN/oJoBNru1LEhVeszTTALIhKMdPVVZhtfqC/mlvsrHheJXxIv7zuZlB0U
+         wRUzAqdirz859Be3JCV+YMUh1x9WelHEKxQOUXIHMOq5CXWAPSSBm3EUs/fQUBD0OUht
+         DfiCg0ncKxARxCZr6kQFCRZztorSCMyfNOwZayZ3DXbtN0fPYGWM79p1yRrvn8hhHWXJ
+         0AgEVzcljEyDgQmhBsboQLZRBDt53N6OUnRf4tAxcgskIxhJN8ZDnovm/pihyb74tzBq
+         P7UbQrz2xD5vV7k/0yUk8IA75xkzfdgu6HceDplolMoK5VbVp8uhmTt7HERdNPANVfss
+         66EQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014005; x=1798618805;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1798014358; x=1798619158;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iFag0w8a+XnWYJJ3I1KYxvmm88h1ZbE+4fSANLXe2ng=;
-        b=JBt0WN4mDtw5S22VBdZshNuTInKfZn9KRynEKWzbVY+mSr34S+CMQFQsKMDPIWb8ON
-         Uy6fzdh+BSRkdoC3+h30/9wVUXJ7L8dU/yiQ5pB2xeQXkY5J5CKobmHz1s51MB8M3b1t
-         n2DQDeNpO7PZ6Tkyra7Di7JP+xbbLRa3GlBwRI/y947txsMkL9M8uUHxpTaA24DNCk7r
-         q8ERpGUQXaE9LfNRlIpMhCzhyRzTFvuL7+rNcKvu7jt+VbfwWkazDaBOnCjGxEWIktNc
-         rulBc3JXmfmipaa1F6oAe0hY6fNTKetbG+Dbk4HfrtD3AG516dYKNZcQ+XUAjLaA9qSV
-         wf7g==
-X-Gm-Message-State: AB4q+uGGFjSl+yG23EbZaO2fyeb+o+CtaXlD1MKJDMapwW+CQaTCQXd6
-	C1eLe865t2AqTF0hRx/ACEaMK7S6Yg3HylvbDzpl0tnHs+04VOfEr/fL9yuLeCemD6iJOSfjgb3
-	/rFV5HpTvo3M4p1cOUyAN6Bf5j4xjEiQ=
-X-Gm-Gg: AZFdTZfz5XvhkII9L+RuURPOJzCz+SMW/flcMKxUDSbFJI70v38IcESFg0CkV749e8z
-	k3oEIH76RP4yflw/ISnrANqSpJsiyNVMRXMMSwknmwf8Poan1k1T369HwhRBGq1bEHuErTIXn/j
-	8EGLdDudZPF+jnpzWUGjMbKNK/CteFaVnk+oqp0wHjIaPdn3L0AmB2Lj3hqPD/zn8xe1BaBdycT
-	FpLpeYssWCacV3QAL9Hb71CC/jTZjCYXuhRit56+KCAsUr4RDrZA++nPQumQUUBcXxnFjr2yYvz
-	kghKkAOJ5EcpudHDPPVQvjDDjbmhzLKB1apqyIr7y2p/FZL8Upq2G6o9DmkxU4nbQNV/BLUInXo
-	FZh55IsnssmvolMXpS9KLZPPSlsWgYRi4T+f/kR0XWh2hoAepgRm3GJKeOTg=
-X-Received: by 2002:a05:7300:181f:b0:386:3e56:d039 with SMTP id
- 5a478bee46e88-38b2783ccdfmr6763514eec.9.1798014004574; Wed, 23 Dec 2026
- 00:20:04 -0800 (PST)
+        bh=2S/926ocfp5JTNL2X4+cUToB34xdlcVNBl6GWq5dmx8=;
+        b=pmrAtD+Zc5ALJSyIiAVCJSg24WW57UcV71U7+RlfLq3hRVw5P/ss4yKbP6Lky8Nn6r
+         xbPA+hHWGsUpP0cCvzxyMDtm4nu9kHEtJo+Hjx0Bo3uH7Lo9ar7UrbIDOHYmGDACKmy3
+         1W9+cUgIBUNB1zajVrAfgw8RH/NPjmFLiIgO+cQxfFoPVMjYo5TdDhyYRZ9tLcliS145
+         lg4zqCex/aCBh0rbvLFjxDVfXfkLnXa7oG6yMq/F/ml0ffSQ/VZ9/oCwvE78TRFmj90L
+         6RMyvjyXHdHOe0avWqrRfqx1v5PgFJD3kM3Q0xTx0DpN9EaB2wPhplZZJaFf8W/wW8MD
+         Np7A==
+X-Gm-Message-State: AB4q+uEF+EqExXIrwCgUloqLKp0CMaBYLZD6/XShpGlgyMs7lnEbAzZ6
+	oagPogdRAjdc7BgJIxhF75rRHigTJ9maNBOtSq76svhjlDNcTw28/fma
+X-Gm-Gg: AZFdTZfrFgr58Pw7CgrfrkzFBKlgkWJDVmUBbSs1xplyJyJBnNyycmLEss4VOC9VkBP
+	pzCSueODHEAs+/w0u0BUfQYpe//kEvoDiukg13De4EU55EuJXb8XMs2OPyfXzqu197N4uEGdzL9
+	epkzZm9KVfYhJ1IWIxzAe/f8LEfEVFaexiJpc3JyyCOJxT9BNhmIBG5Ui7T4RmKwQ/EXyv8jBWE
+	Cs9ly1nR1taF/CSS+QuuiM/tgwTFwVESzsbGm19yLvhAyr7jyxNK8+Bc1H+Qyil1/bXiyFigt9A
+	9GO+4wXuzMBlupzNAIv+cLC6+C2by5net5UEHifWsNAP3XMonZ9fY8gA/d7VKLysiKpz1LDAP+N
+	WGzFt7VCFU2eXYVi31OXeNiiUIJA2EojLGPZkNIB0A2O3xe2igNHMW+u6Tv2jFijtXRsNfDJu/4
+	+9BZUa7/zjwlqYb10Gqw6bNcyfokpjJU1SJ4NcJV7LaU4v3iSFXFqACL/UMUFxelqnNKh6XjgZY
+	POygSYtN2n6VqMKxUoKr1/aBvM1UyuKw9CV1KuU46m9vDHLXsqW2S2kISGiXCx1+jB/zJLZ0qAL
+	K23vdCtJPvW5qEounJQ7Aw07ISC1BfBflsAjj02luXo=
+X-Received: by 2002:a05:600c:e554:b0:4bd:a312:2136 with SMTP id 5b1f17b1804b1-4bdcf85c832mr69144725e9.4.1798014358315;
+        Wed, 23 Dec 2026 00:25:58 -0800 (PST)
+Received: from mbp16 ([79.112.76.191])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm7804998f8f.55.2026.12.23.00.25.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 00:25:57 -0800 (PST)
+From: =?UTF-8?q?Ignacio=20Gallegos=20S=C3=A1nchez?= <igallaecus@gmail.com>
+To: dev@deq.rocks,
+	arend.vanspriel@broadcom.com
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	k@chaosmail.tech,
+	sven@kernel.org,
+	j@jannau.net,
+	aditya.garg@linux.dev,
+	me@dawidwrobel.com
+Subject: Re: [PATCH wireless-next v4 0/6] wifi: brcmfmac: AWDL for AirDrop on Apple T2 Macs
+Date: Wed, 23 Dec 2026 09:25:34 +0100
+Message-ID: <20261223082534.17271-1-igallaecus@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <BA311C63-11D0-4209-B8E9-CC47742D6E82@deq.rocks>
+References: <20261208122902.176043-1-dev@deq.rocks> <20261221171725.165203-1-igallaecus@gmail.com> <4198bc42-4729-45fc-800d-646132caffb6@broadcom.com> <20261222132556.118349-1-igallaecus@gmail.com> <BA311C63-11D0-4209-B8E9-CC47742D6E82@deq.rocks>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,43 +105,31 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212174154.16163-1-914fabian2023914@gmail.com> <20261223071809.3032305-1-naveenhardik12@gmail.com>
-In-Reply-To: <20261223071809.3032305-1-naveenhardik12@gmail.com>
-From: Fabian <914fabian2023914@gmail.com>
-Date: Wed, 23 Dec 2026 02:19:53 -0600
-X-Gm-Features: Aa3M54ql5kqfbFWco6pehM22SqbIOcDdVuZN0dQgEP2p8b8mqmYl5f8qPodIegM
-Message-ID: <CACe-oMbCuV9QykrjGv+z+2HEK1mW2ko4h_xutgfam1XwZtfmWg@mail.gmail.com>
-Subject: Re: [PATCH] wifi: mt76: mt7921: disable TX A-MPDU on 2.4 GHz for MT7902
-To: Hardik Chadha <naveenhardik12@gmail.com>
-Cc: linux-wireless@vger.kernel.org, lorenzo@kernel.org, nbd@nbd.name, 
-	ryder.lee@mediatek.com, sean.wang@mediatek.com, shayne.chen@mediatek.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thanks a lot for testing and confirming this on another machine and on v7.4=
-!
+On 22/12/2026 15:02, DeQ wrote:
+> So I would be grateful if you could hold back until this settles as
+> long you don't see any severe bugs that break your WiFi/BT
+> functionality. Also please remember we don't disassemble Apple's
+> kexts for copyright reasons.
+> I will refuse upstreaming bits and pieces of which I can't prove
+> clean origin.
 
+Hi André,
 
-El mi=C3=A9, 23 dic 2026 a la(s) 1:18=E2=80=AFa.m., Hardik Chadha
-(naveenhardik12@gmail.com) escribi=C3=B3:
->
-> On Sat, 12 Dec 2026 17:41:54 +0000, Fabian Alessandro Amesty Tiniacos wro=
-te:
-> > On MediaTek MT7902 (14c3:7902, firmware build 20251212032046a), TX Bloc=
-k
-> > Ack on the 2.4 GHz band suffers from severe BA misses
->
-> I ran into the same problem independently on an ASUS Vivobook X1605VA
-> (MT7902 14c3:7902, same firmware build 20251212032046a), kernel 7.4,
-> against a 2.4 GHz HT40 AP:
->
->   without the patch:  firmware "BA miss count" 6026 of 17196 A-MPDUs,
->                       449 tx packets / 1121 retries / 47 failed,
->                       14-24% loss on small pings to the AP
->   with this patch:    0 A-MPDUs sent, 0 BA misses,
->                       930 tx packets / 192 retries / 0 failed,
->                       0 of 300 pings lost to the AP (56 and 1400 bytes)
->
-> I tested it applied on top of the v7.4 mt76 driver.
->
-> Tested-by: Hardik Chadha <naveenhardik12@gmail.com>
+Understood, I'll hold back until the series settles. I haven't seen any
+problem that breaks Wi-Fi or Bluetooth.
+
+About the origin: I'm aware of the problem with disassembling, and I
+agree. The rejections and the error code come from my own tests. For the
+awdl_advertisers part I did look at how the macOS driver does it, only
+to see which calls it makes, what it sends with them and how it picks
+the peer to follow. The proof of concept I mentioned was written from
+scratch. In any case, I'll keep this in mind from now on.
+
+Thanks for all the work on this. AirDrop from my iPhone works here with
+v4.
+
+Regards,
+Ignacio
