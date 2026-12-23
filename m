@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797994877;
-	b=Vvrla8zNPtLzGRNY94vC1N9f8hfzKASzN5UC2FT2JHzudcvfBUq73adI+rF6+9qxsB6M
-	 zxF6ehzws2JSVN/0L2tNQE0l6x9LNmJSb/fN5P9Beo7/MqWaPQ6cXeOp4WtUMzDm6HJvV
-	 s7mqZhnlk/i3m76IucQ5WLgja5rdnKI9zl3BNwqvKX128uruYeosVGFvbk3UAEhYPIz+R
-	 PSxdEBXhc3ok2lvmhFXDpVgBGG+A1uVXL9bBgnrbK+voauJ2f98GEWaBHhMnb9wWjD+Rn
-	 +RTa/p5oe3TMxeD3WWKuEwwxag8FIBGtacqBCvy6YGIFWldvV05QHA52r4A1X75LGwg==
+	t=1797994879;
+	b=uMHYG1senALLXGL85qTJQ7pazSTzJ+mPV2xmhJ1YtmXF1rvBI5M027wXqGx1uC7M9H+l
+	 yP7SExr7jG/tUPoKDi3pFiL8xb4FuiNDkuqLIzMpYyIfJFLEQ7xbGLPkDJspVvisCmh2G
+	 QOHDKu9qWR51I8O/pL99f93DtJDdQArE18KaVTaYILTvt3rvjh/npZ/dVzVpDypHv1j9w
+	 TuFzK1qjIAdHNfw2P41MlgAt18PK22ziy/FuYCYIdqnOiJ1aUgcazW+8DJy1yypegNLib
+	 /5kgpDjYY/ugXbiJpBYbwXWwWj2occx6lEAwmGIHySDx5GoUYcKl8Fcow1AZ+ke5qvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797994877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994879;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kHHheJ+GLZiwZHfTwT/pDOabeWJomUvssvWNNgpFpUw=;
-	b=XuW6e7G44jDXHh0PfKq9nhVtbbyCG9X8aAhlFYkppZy+neOa+8A0yXkS/zCDhYBIzVnM
-	 NzsZZYo4H0A8XKan7MSS9p6jc4b7KzVjJVrUnVmxLVBBSH2KhDDshEzoZGhrRG/cUptCG
-	 cyQPlr8QDV3fz6pzbgovgVhqSDhKAzP39evGRqDB5trbGn9mTTCuKLp5TuE14yKn1bTIe
-	 5L7+gSry4B4SJycvBR8pHaQGPyoqfk616U1+GKrK903UjPUcJ3DMxo0LnAT+6TT3HbbdP
-	 zghPeFEsFFOtoefQJTVPFec9C33zyOC3U781e2HoPupEta9haX4tQtXc0RCyF+CbxUg==
+	bh=JZ0wt3xYWT/WBKP1oQxQ/VBjdbsIk2c5/wao1QaKCXw=;
+	b=NUp486L7ePACfCDvHSoV2c+CjhptE0d35mlc8HDphc3vhHS29CP8PzI2Yhqn2b6MxRdn
+	 O+C3py9nQv92PcXtikT0Q+vROE6bG/+byjZXq4NX3rTMYAlVzYv0mH4HiKW9XgcijQ2do
+	 VpUVzariy8+N0v/EurK6NsRjCM0OC7Od6Fej6VUW96sLyStxxjxzeIRnQCYQ9Oqc7DOP1
+	 U+S/nYl8muqCupV4d6QevPMucwXTDAFvWoGx6MtT2fPis4Fhm/Zg5h1/YOg7Efg9T3aiM
+	 MYyyJwc9qvymXwrvCgTLGnXrIkih+4EOuYHdup/ubmX32JtMY1YnF9QpOAPOCG38meQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OOMtFnaL;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=XNkOcWeF;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDBDB60A3825
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 03:01:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDBDB60A3825
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C382960A260A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 03:01:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C382960A260A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OOMtFnaL
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c59fa9b695aso63964366b.0
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 19:01:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=XNkOcWeF
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so1591504a12.0
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 19:01:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797994875; x=1798599675; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797994877; x=1798599677; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kHHheJ+GLZiwZHfTwT/pDOabeWJomUvssvWNNgpFpUw=;
-        b=OOMtFnaLKYvrgVHYUeDKHE6SO0tS1N5b4UpBUTSQnKT0rGzH4AHyJ7dsfKz8P/wiwQ
-         gf7wHiXiG4F8e33rVMB6TQkMlJPn0chwC6S4/EGtIRdmxJkYkKTBMVbdUcXIZN18jf6v
-         id1nNwM/zhq3U6a95A3+YT4j7i/pQCkKZ8bQOwvekswz7gUsovBj4WGY+Yx+kIUlz9P2
-         XoS0h5E3lhnYTayriBkl15xEXR9maSB8riSkDPXYUSdrCB4Cy8bJwfnXVHfJMoFbPt4B
-         xnWFLFgRc+mP4ltU8f8Vp5qW4OS+mg8kqpbrJxdMGfFJj8zFzBDn2H5eIAxwyVEmO1AL
-         9L1Q==
+        bh=JZ0wt3xYWT/WBKP1oQxQ/VBjdbsIk2c5/wao1QaKCXw=;
+        b=XNkOcWeF2SzmpJu1/dcUjhuW2vGCW3SHPmNXMliQbY+vVgKdEib8WOvOsJQ2JLfx0w
+         5zUNZWal1oj51Xe1FYhftFg40ryxxsjpn6pX1nw4hGLaYWKm4kQ9uIre7sPQzduEAbGr
+         XD++WI7CtUBp9lg4sIrGC+pfJugiIAiBoQzS9+upw8fd2FDj4WIgFT2i1ZI+GHNWmm54
+         6Lz6fF6hpJdLB1UWXcJNuB0g6i08o1avPBP0GCHWpp7PDXtfRZudKXZG5RpSPo2lQ6MK
+         zgJMHoBVz9vDbpo/orkJG45FwJJ0oN240+MfDDrgf2lLWpWTId857Yw63vOKzNYf+J0l
+         tG1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797994875; x=1798599675;
+        d=1e100.net; s=20260707; t=1797994877; x=1798599677;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kHHheJ+GLZiwZHfTwT/pDOabeWJomUvssvWNNgpFpUw=;
-        b=t77V6zmBJ7ZHxtt9V6ILpdqJII6Q8swjVbrTLnEgIs7mq4XbgWgVV3ZAiDnXmVjrGd
-         CSiHzwCOXPIdh+YTHeheS3kTq79WUWIUpu5uva64y5Wwyh/qb6DmesoXOHmTsKXCi8+j
-         +i7VvtbSH0NeWbcCBml2mrxaBx0YY4828n4mPvz7TlWt2/c0nPVtEW+rDqj+Bo8qZLvB
-         GjKGRwojdl87AvyviLd0qzuLykWpgtpc+OkSdO6dCLjFHIVUF3Mck6xcVq/FvKPDpz2J
-         Je/9G1E52tzOwjc2KpbUpXNN1TvjOzeC6UhhU7jy9YlDJadM8XvZ5oltRWrANs3aYmvK
-         vq0A==
-X-Gm-Message-State: AB4q+uFFpaHiBYcHttnxeYXZakC8pq/NUIlii/GDt+tLHUiMoZS3RryS
-	IpkW87VnqmiVMqExNhaQG6xLGlyrCLv0j3vp382jlf/k2V/G8+eFh9uKV4fh220z/A==
-X-Gm-Gg: AZFdTZe6R3IFCY3RQZYjk/gda1W5OPBF+X27WeOGbN3jcPz/UEqb5qU41gPbg8tM4NK
-	fTGirMQFAllG3ybN3g76pOJghprTHsFWl1BQfBdlL4+jiPfqNX/ebBzeOyy/wNxsboYC0a6K86s
-	Uwjlu/eoW52GODU2A44bCfypxN+rssCdzKJ1ZU0e73Mk/fBkKQAnIBPQX3fyG9Fy7qJPthbRDjf
-	965/4DP67lxYvvwq0jEDoRfT0RBHw23c0tU4RikLatgux2tr0jGCmsoU+Mtoql1uFgsNdx40cSY
-	eO0lcjiXrWpGdfcvTbxiV06DyjNI03Be+gnxfc8eTqkicz+cCI7nR9/75Ltltosv4m5CbmTVICv
-	8VbM/QuxnZkuPOnDleRN1JPrCOp96tVQBWH46g3PoDrh5uAIXL5SGAfrI77WvLI5AsqNrwXGPp9
-	j78g1ln7VFjxYcG2Vj6FW+Ob9ILmrDmUoEzAbAIBuoZrPSd68E0BrU9r1PZFSGFnBc6wcf3hDpp
-	U2sKuD4cGk3AilEDcTxs9XDpEGBO+yUi49MoSDPvPfAu6Ev22alFIEtsJ6IC6fYD2fcD4c0zN6U
-	sgr9ChOX4w9jG4yP9+8XDGDLjVpXVrx5XEvETZfUBKQdMY/nHr7hCmjGZ2eM8NbBjXzXUTvgr2/
-	Z+Y0dXUHNVq2y0nl8/1bgCh1xb/r6eRRYZuP1hgTA2fzPXx5tZa+85dxBwaQpkSg9i4xXhrgXaW
-	dqdGDdF7ctFbx3MV+y5/yq45PcFHJTJdwM4Tyi8Y8EzQxLle3FHlh0q/zWHdimrmRyRpR0Y9YC2
-	Spy1Giqx3eeN32IZP1ugLyVB8YsLjhIVlBIWkyuZfNTYg3cZMLW6zJLdOs96ZyxKqb3ZX6JWYAD
-	PVWwi5zluaj2sthCQGLiGqizRRnp1EpO6w==
-X-Received: by 2002:a17:907:94cd:b0:c59:9aac:59e9 with SMTP id a640c23a62f3a-c59ea5d8262mr292033066b.2.1797994875205;
-        Tue, 22 Dec 2026 19:01:15 -0800 (PST)
+        bh=JZ0wt3xYWT/WBKP1oQxQ/VBjdbsIk2c5/wao1QaKCXw=;
+        b=mL2CyNa7UkI13V1M2coH2IzQdg94tYdiF+YJ3Dj3xcP35AFALR+ocTVMgWJbuUH/Ry
+         oldFrUGgfqHBndoU3tlluqErKzT5l7EunDn48ZOQEigbEGr51H7TW2d81CqNTD0nqjuh
+         5Bx9UuMPDsXuxLlus3nv8bnZrukQiAOrLH8025gMCnhzOKLGfZKaBeE7GmdMuq8xj/td
+         ZlAo1m0UxaSxu3chqmiGGMukV4r21pt387TINH/RihvT4py56pO9fLD2IlFWzu6ACoxP
+         24HCvirbapBWwR7/1Dqb1WgD+KcRJeYqyLlJwHvm9MBYpEWvUfOggu9JRQsLLxG0opMH
+         PMqQ==
+X-Gm-Message-State: AB4q+uGxf4+Hse37kM+q+IMQiWGMKy6TY9S9+vz+hWzpl1a5bXosDlxl
+	n3a+mhAzkBURmioEOr0vVAQIWuknCi2j1jS+FfTZKQrUeRfVcOEA8M7hnAWg1OzDfQ==
+X-Gm-Gg: AZFdTZeJZ3XUCQrvdbHdhK0ahCt/scDRO1FoqTu3YR61A1+97Qcf3mRr/E3D0A7jiJ/
+	W+Mrq6sdZCCM2J2N7z7XdMMdvMUqdHfQN7ClVrlKJrMl1RB82QTdicxmH05lLyXwCz3nu3u3ttD
+	eGiBaWbDLTUJ5fagqhelpyP4W3igA4ixau8D50lUx+wuZXkyYNkwYWl+nlESXIquoygZ8uohY0r
+	5hB+Q68ByVzgc8PfqU7ACdFZmiBveGe1L/E+BX9rBjAToa+XvcEfxOmNDQRyahqWqqPTatq2HjJ
+	/iqiHkXtv2Uv8ZLtQKNmHtj8XWJhUQGxaUX9xdyc5g+KrMmNjmSDAn70a6eD1QxLo5Yo+K6qBW4
+	y9DoNaM5N9EBlKybFLdzWqX6+WUOXoY/wi7IQi5/+Cxp9s4W8lBj/QYo7R27yhqTxvE+WmPeIMi
+	DIVE730jNFJMRsYLUH5YOxeendELE69JU/fWFFTVoetXg1he6W/0Hdo6ia998TNZOX636CBq+hg
+	ooge8lVGIpES5DzjVh1txLcxHxpsqfT8P2nkID0Sm4YToDO7gWwy8W99JcJhzg+GgR+7Phus7wl
+	0o7MoAqs/cOKsU9y73BwVmCSqPrQ6MlHDiS6jmVkclwOJOS30fYTXyXFIHik21felTkHAr5fxbU
+	niySfT8X9QjJy8EEIKIfQ1NvSyPPWBj+G6qomSRonYZA/P6da/Q504xqW+J/lcmzbHRYjYouK+i
+	6qsJ3pYYTfK+1lFeoGlRiDd+vKrfgu0ywY4ADqKXgNnju9na/fqJfdwrlHL4KkPnTCj9m4PUie6
+	ok0LeVjFA4Bqr2qTYQUgJ2FhhGWUXpnpWix2MlHBFaAmXC1FOu9zF1oo5RyeyI514oDFhq2c9u1
+	zZECv/1oKiJfdPD9raVuLYN5hWSpI14TObY=
+X-Received: by 2002:a17:907:a089:b0:c52:50e2:2028 with SMTP id a640c23a62f3a-c59ea946bb6mr282704866b.44.1797994877155;
+        Tue, 22 Dec 2026 19:01:17 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.12
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.01.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:01:14 -0800 (PST)
+        Tue, 22 Dec 2026 19:01:16 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -110,9 +110,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
 	Sven Eckelmann <sven@narfation.org>,
 	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next v5 10/15] wifi: ath11k: check the pdev id of an RX buffer cookie
-Date: Wed, 23 Dec 2026 04:00:44 +0100
-Message-ID: <ee657738cdefb2e48e872742df977291eb9b8c0c.1797994596.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next v5 11/15] wifi: ath11k: free the rest of an MSDU whose length ends early
+Date: Wed, 23 Dec 2026 04:00:45 +0100
+Message-ID: <415521edae1cc18bb0a938996fab670d8a1858ba.1797994596.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797994596.git.julius@bairaktaris.de>
 References: <cover.1797994596.git.julius@bairaktaris.de>
@@ -127,66 +127,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The cookie of an RX buffer carries a 3-bit pdev id. Three RX paths take it
-from the descriptor and use it unchecked as an index into ab->pdevs[],
-which has 3 entries, and into arrays on their stacks. An id of 3 or more
-reads and writes past them, and an id without a radio gives a NULL pointer.
+ath11k_dp_rx_msdu_coalesce() takes the next buffer off the list before it
+tests the remaining length. When the length is used up but the continuation
+bit is still set, it takes one more buffer and leaks it, and the buffers
+behind that one are handled as MSDUs of their own. The early return for an
+MSDU that fits the first buffer leaves the buffers behind it on the list
+too.
 
-Skip such an entry with a warning, and return the link descriptor of a
-single fragment.
+Test the length first. When length and continuation bit disagree, free the
+buffers up to the last one of the MSDU and drop it, as the
+pskb_expand_head() failure path does.
 
 Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
-Fixes: acc79d981c14 ("ath11k: Perform per-msdu rx processing")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_rx.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/net/wireless/ath/ath11k/dp_rx.c | 40 ++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 9040f0d5577a4..7036e37c1090a 100644
+index 7036e37c1090a..7188aad8d958b 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -2806,6 +2806,12 @@ int ath11k_dp_process_rx(struct ath11k_base *ab, int ring_id,
- 		if (unlikely(buf_id == 0))
- 			continue;
+@@ -1755,6 +1755,19 @@ void ath11k_dp_htt_htc_t2h_msg_handler(struct ath11k_base *ab,
+ 	dev_kfree_skb_any(skb);
+ }
  
-+		if (unlikely(mac_id >= ab->num_radios)) {
-+			ath11k_warn(ab, "frame rx with invalid pdev %d\n",
-+				    mac_id);
-+			continue;
-+		}
++static void ath11k_dp_rx_free_msdu_bufs(struct sk_buff_head *msdu_list)
++{
++	struct sk_buff *skb;
 +
- 		ar = ab->pdevs[mac_id].ar;
- 		rx_ring = &ar->dp.rx_refill_buf_ring;
- 		spin_lock_bh(&rx_ring->idr_lock);
-@@ -3991,6 +3997,15 @@ int ath11k_dp_process_rx_err(struct ath11k_base *ab, struct napi_struct *napi,
- 			mac_id = FIELD_GET(DP_RXDMA_BUF_COOKIE_PDEV_ID,
- 					   msdu_cookies[i]);
- 
-+			if (unlikely(mac_id >= ab->num_radios)) {
-+				ath11k_warn(ab, "rx err buf with invalid pdev %d\n",
-+					    mac_id);
-+				if (!drop)
-+					ath11k_dp_rx_link_desc_return(ab, desc,
-+								      HAL_WBM_REL_BM_ACT_PUT_IN_IDLE);
-+				continue;
-+			}
++	while ((skb = __skb_dequeue(msdu_list)) != NULL) {
++		bool is_continuation = ATH11K_SKB_RXCB(skb)->is_continuation;
 +
- 			ar = ab->pdevs[mac_id].ar;
- 
- 			if (!ath11k_dp_process_rx_err_buf(ar, desc, buf_id, drop)) {
-@@ -4285,6 +4300,12 @@ int ath11k_dp_rx_process_wbm_err(struct ath11k_base *ab,
- 		buf_id = FIELD_GET(DP_RXDMA_BUF_COOKIE_BUF_ID, err_info.cookie);
- 		mac_id = FIELD_GET(DP_RXDMA_BUF_COOKIE_PDEV_ID, err_info.cookie);
- 
-+		if (unlikely(mac_id >= ab->num_radios)) {
-+			ath11k_warn(ab, "wbm err buf with invalid pdev %d\n",
-+				    mac_id);
-+			continue;
-+		}
++		dev_kfree_skb_any(skb);
++		if (!is_continuation)
++			break;
++	}
++}
 +
- 		ar = ab->pdevs[mac_id].ar;
- 		rx_ring = &ar->dp.rx_refill_buf_ring;
+ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
+ 				      struct sk_buff_head *msdu_list,
+ 				      struct sk_buff *first, struct sk_buff *last,
+@@ -1766,7 +1779,7 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
+ 	int buf_first_hdr_len, buf_first_len;
+ 	struct hal_rx_desc *ldesc;
+ 	int space_extra, rem_len, buf_len;
+-	bool is_continuation;
++	bool is_continuation = true;
+ 	u32 hal_rx_desc_sz = ar->ab->hw_params.hal_desc_sz;
+ 
+ 	/* As the msdu is spread across multiple rx buffers,
+@@ -1777,9 +1790,8 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
+ 	buf_first_len = DP_RX_BUFFER_SIZE - buf_first_hdr_len;
+ 
+ 	if (WARN_ON_ONCE(msdu_len <= buf_first_len)) {
+-		skb_put(first, buf_first_hdr_len + msdu_len);
+-		skb_pull(first, buf_first_hdr_len);
+-		return 0;
++		ath11k_dp_rx_free_msdu_bufs(msdu_list);
++		return -EINVAL;
+ 	}
+ 
+ 	ldesc = (struct hal_rx_desc *)last->data;
+@@ -1801,20 +1813,12 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
+ 	space_extra = msdu_len - (buf_first_len + skb_tailroom(first));
+ 	if (space_extra > 0 &&
+ 	    (pskb_expand_head(first, 0, space_extra, GFP_ATOMIC) < 0)) {
+-		/* Free up all buffers of the MSDU */
+-		while ((skb = __skb_dequeue(msdu_list)) != NULL) {
+-			rxcb = ATH11K_SKB_RXCB(skb);
+-			if (!rxcb->is_continuation) {
+-				dev_kfree_skb_any(skb);
+-				break;
+-			}
+-			dev_kfree_skb_any(skb);
+-		}
++		ath11k_dp_rx_free_msdu_bufs(msdu_list);
+ 		return -ENOMEM;
+ 	}
+ 
+ 	rem_len = msdu_len - buf_first_len;
+-	while ((skb = __skb_dequeue(msdu_list)) != NULL && rem_len > 0) {
++	while (rem_len > 0 && (skb = __skb_dequeue(msdu_list)) != NULL) {
+ 		rxcb = ATH11K_SKB_RXCB(skb);
+ 		is_continuation = rxcb->is_continuation;
+ 		if (is_continuation)
+@@ -1839,6 +1843,14 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
+ 			break;
+ 	}
+ 
++	/* The MSDU length ended before the buffer that ends the MSDU, or
++	 * the list before the MSDU length.
++	 */
++	if (unlikely(is_continuation)) {
++		ath11k_dp_rx_free_msdu_bufs(msdu_list);
++		return -EINVAL;
++	}
++
+ 	return 0;
+ }
  
 -- 
 2.53.0
