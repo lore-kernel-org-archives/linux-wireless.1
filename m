@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798007867;
-	b=HP0nvZS0jNiTWlaeExytmCLD+wGPyNAJ69AP8rTIU4SXdRffrZL6NjmNWIEe/I9W4Wib
-	 O1++JzrF35+2fEk+t/uwYAhB1NqkejMYHklcTvF0SNGm6035cZKvg7JpR1U0fL4jzvnh4
-	 p0JKQ6v/vm8EcK0EB6ruJCAzOBnxBLOrNCvgSKsGBuPVYMbgn5+Ots/Nu9Vh82qatAMQ9
-	 ARlOEm2cPm/wPV1J2TPbLnRHbUfd+VmgGvavAW5g6Egxmn+pxVQu98k1bpRI22Y3XuVJT
-	 WzufpURwO0TdnyX2v/8xDuQULJtRrH+vSMuiollaGrdCn4viUeynk9+l9w/fzLZQB3g==
+	t=1798007874;
+	b=MwV8H6itkWr25oKh/elsIZAYNLUM1PQK91w1GKqMrT23nIFlTRJIK8Zvyu2yuyPkaZAW
+	 OeZeIiSe4AFHrSlc0o89rAGvK3wc/AFJ4tD+lXhyQJ1N565GBiBLtKZU5OqQqDtgf5BDw
+	 /OEwgpH1xdwpwG0W+ZuzubhOJkrj0HYirKsOaI7CILo+5Sgx0jFIyG1tR6+Di+xAt9M50
+	 MAbmBySYGs0L4zGnAu3mqm1Lc9yGcqbz4Ara1ZnyC1UuXuwyvEsccvIbAdMLhUIsaax9K
+	 xvupzS9uWN8abM7kcxIVTkeWf2DX8lY4FyygSouZHZmtD6GgJOKpl5lbEhC4Um8RIxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798007867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798007874;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dEgDcVogZ5Leb0BZwQK0eDXdSfqvnJaCXt/c2hob7E8=;
-	b=SKZ4JDoWPfEgiuZOqgnoCk2nTRvP5U09gD+rXLpb6nU1FeT/b+Du4+sEFtzLdzlm8RxM
-	 tXnG0n4qEakUMhv8YScJ7vbiAIzXmHzY0hlrf/DYMJbc+kBrkL2OaVRKV6+64h1caSrdF
-	 NKt6Iszjy3mKIaKGz77c9e1KSkd+tUmZwndKMfxxnFA+sO0YBVWM6xaAsRmOBLYZzS2ih
-	 FkRQEULJKTXZG5yRi8nLqVZN1xokGrGRx9g+gi120AEw/Q34y9Sj3tu9rqK8OG7H2boVQ
-	 nHwqUEbCHAM9Njx6YgxZYhXENm/QahruhCoMc3M0Nt+4XHyGA3kGe5MGUmDASniwUDA==
+	bh=6w5DUpqoSV8w/TU9KNP8eU0Kw01s9/TjBDcdXM62xPY=;
+	b=ixa/IKFlmaJ+wy6lqJglVr9YT7WSSk54e5zjjcw+SRQ3/bSSiED6USvK1Tbj0AezDgtP
+	 niiAbDoKn5jASFTgj3HMID+6r31bSMEc+ctx6tIbf5dnV6aGfw9kEPb/KzGa9E0OzlQ2Y
+	 R5cdoPPNBnqJr0udBWQ++NdYBgibgc9bCUWbkd7ysv+OltbdKNX4+u2WYITwXg2hXQqgE
+	 rIG75U+1nPvfkFnjdwcjCTvIU0Rn4ew5FG+g9KrifzBa9sWeULNa3lV6qObgHD9QAcZI4
+	 O2YhlmVD48fRQjI4rOLP2bXD3lo01FrFzw53v9Ze0itleBvQzy9hvcPk9lSzPofBDcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=DnJ5Tj8l;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=kS3S9B5Q;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E71E6606A689
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 06:37:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E71E6606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE587606A334
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 06:37:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE587606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=DnJ5Tj8l
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so1100337a12.0
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 22:37:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=kS3S9B5Q
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c5552e47aa3so214737666b.3
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 22:37:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798007865; x=1798612665; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798007872; x=1798612672; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dEgDcVogZ5Leb0BZwQK0eDXdSfqvnJaCXt/c2hob7E8=;
-        b=DnJ5Tj8lsNY95sIZEGYZc/sDp1H9N764JlbidUFMQwikLk7JVY9QuAeHxTwCo+ns5i
-         LE4l7FeW6smucH0JUOpRxMD5vVWhbGPtE5M70uCgpUngmuuyHBnWtMhirJ40hE3VnFNO
-         pEf3tr99dj/1ttYdoQKmAEqcmPhr7knQNiNHfGhqnt7ehANZtBQateWy37KnjyZlkguA
-         7DoC7aBLovu5KyG+pyYhkrtWwIjCuZt4+RhznnzP907+DZGsMHr+aty+8rBlqrtU1LIO
-         DwyDBj9/9MpYT8Xiq5scKIVB55N5saiu8532C9H8n2mK/Z7tYYVdeUFeCPY80IcsY0Ly
-         RYAA==
+        bh=6w5DUpqoSV8w/TU9KNP8eU0Kw01s9/TjBDcdXM62xPY=;
+        b=kS3S9B5QZiBb0KzDM4N1pGPa6xXYioVt17w64hVvf0VBmNMywm20r66C2aYapff90A
+         UqBakwdQZTEq2llhNlQQYHfp9tntMx6ODBaf+/NVz5K8N0w7Iv8Q7BzEwDYQP/TtxJ+E
+         TmJFgzj8+OdscSEIh02g+5zMmRQrFxUij8K33P1SAO4dkYpFWa72zjZA6kNciMRxU8c/
+         4Ro4blQe0n7kT7Pf3HwuS/bv80F4SJLYr1hDTkOM8zLSH6DVhEP0qICQ74qMxZZ0qFy4
+         AH2hRZn6ctjz2GSGY9OZ/pFH2Uqkp09CREX8Qh/N2Mo30PQzhogdTHC+S8KGDxpvANl6
+         mM+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798007865; x=1798612665;
+        d=1e100.net; s=20260707; t=1798007872; x=1798612672;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dEgDcVogZ5Leb0BZwQK0eDXdSfqvnJaCXt/c2hob7E8=;
-        b=bC0nIlGv2Y1M3fl3vrD1/PayzHUbt9FDCyFrm6/vMInBnd5osR8ubqbNzSdsmn4tyk
-         vm7LvKcDnuqSvHgTcqiAhTXG6peg8DdQ5TkNBg/WSLGKVmoBJmjeAFvfecehzL9MgjyC
-         by8+7DjLWChP33ZTyjZUEmaKcyGcPFKEZMSPI8f98DZ+z54zasIDvE2CxxMeLzJZIfMI
-         nG/n1ow7MjQTgbk8m2lYNLySV7JktI95oEZk/3JN9lJ9Rn83+b+c0oGZan3XPqavcLyE
-         A/KXxl69rbxOPJk5Ltmu2iRYMptGI2Ppy/KFmCsNulljX/j6Jgn2GQtxNSu2r7fjtr4v
-         0wEg==
-X-Gm-Message-State: AB4q+uE4Pp9Ae1t+WLG8dNTfbMhSXuyh23pDgfS08vT1Dqz2yJRFNKcs
-	5O05JCxeWRd3jcArtO6pcXqzHLH7XJUwoCc2PYjXDOCciIwGlYGY+l8L18vnpkLDrA==
-X-Gm-Gg: AZFdTZdhqvS70vzzZGgg7QdG7AqVJrtiwTNvbY0QpQLZ8i3gJV/BH1BQzuLfvS14G5z
-	2O6qayR/sDxRei8ly5uMjdI+3ffj+BrDjS3C6Ikk5zxpsiTSuYmAxTq7jlvgBheVMZ/c4KbJCd5
-	L8NZWG/dU8URkr9ZOyTz9C+svfplS0NGO/+kg9pm8SAJcEf7O7NIT7K+cgVKGAjcPpnOihoC4zB
-	02EwpqsqwxnVTTUugiDKLWctpUdkNvPS7MU6cj4/aILKtHgCoqbywr+gVFBcKp4CcGqYwwfQCxM
-	y9+kBrYAYYto9lY+BSemVdDiqwnXJUYqM5EHgmw5JY3l0Ex0dYQMhcmSCSnMwzGbG8nJxxwf4Z+
-	w3jXpPLVpMNZmGaeCcoWcUhLeYADMNjlwX21F7wo04j+sbyASD4c+xoAocxTxM14oic6mc/eteK
-	7gruxu5k9fU2MyRjXH70mzna0N1GeItctWREk5xAXYeoMGkP0XcwgqjWHAsALS9FWIx4D4Dc0/4
-	QY3Qdj0glSTDBru/DzZn2opfznD3zZZuT7MOYo58rIvzSv+wYXmXbPyC20mB/1Uls6kgDJiqKvC
-	WGhu/nQk0zljXoqhk4hsJgs8uGpFmvc6G+87dL3l3Z5mMXrJ4/bCBynrXvULbC/d/I9rd2p6uPW
-	VTEa88D2PIXDX9BCLoilgwZNy0gb/GfC1mN1ltJyEJ61c27GNghMMg7zxQd567S+pamfQqozvtA
-	M6iqJDxUa5UGextWdy45MKfFb8/BfO6LfU0RJPGIopqsavGS6TORRxr5kRAdDBZyHaY7DkE3ueF
-	JoIY06xGGpuZ0aRlJJp3qxn4a+yGG5+GTV9a1rrn5B93HHyoBD1NkwgfCQnD3w5vvMpipdrylMt
-	z/h7kTlZ7eqIkoC8wl6WWEGPkeSAIGoC1Q==
-X-Received: by 2002:a05:6402:1f0b:b0:6d0:af82:896e with SMTP id 4fb4d7f45d1cf-6d268370da5mr3460462a12.21.1798007865292;
-        Tue, 22 Dec 2026 22:37:45 -0800 (PST)
+        bh=6w5DUpqoSV8w/TU9KNP8eU0Kw01s9/TjBDcdXM62xPY=;
+        b=u0DzkNKesf2jDl2eWxcqqeOHy8lybxzw2u/aQ8y+zb3coG3OfJ0KNqXJsKUW59Ifx7
+         zE4o6clzbfxynrM0i3OJ2DdKRDmOQcvpUgwS5Hp6s5oiL0GabrFooVTsrKe/wsxCmmMl
+         lkgjmkHZolaLWHmKsHOATppd0uWKnkjadjzW9q97ckgYGmTrEvjFHfUrIfVpMdYc+zbj
+         LKDOHqbGMJkGc6h+QbeP9x3u/aZRxR8O/COxV7JJU4jmJJ6bImJZKrlp5viSuCzwoxNT
+         uVPz/05nlNaeBcvdXX2gxg0Y7+yFG0i3dbv2Www6/XopPDmBGEKQeIs2+QU/iaTm/tc1
+         XATA==
+X-Gm-Message-State: AB4q+uH/xks6M1Q0wRYw1ES25mDr1J8TIjrXbwra4jW9r4kMpJJju85T
+	MZjopA7+WvV+IHkdzb0eu1nwvBuRl6J8+0tDTXY5hRYcVgHVoN8dueo+EOWK4delxw==
+X-Gm-Gg: AZFdTZfE/yQAYuiYhIO9BIUBLUaz9+TF9QBWXbYwgY2E0aGvKY7VW1/yicoJDdqVCbt
+	t5LzgOUfZnd4N+B3vrm1CHydHYcOnjRYYN27/hsm6k9bJ32yVHiphWo7OZR02WBaFQ0zu6KsE8D
+	OM3QzqzLeieuPT7gZskic9eiU7CKxH+jCuBxqmnEwfacwgRtiSVcSu6COQ25ktE9GqG8CyHucOA
+	adhsJDCDA+g9uxlgGB8qXIREOcCB/cd+U3PFt9Iu8Uh/SPrbEHetzpR8CSGLsXoOVE5/VlAeQIa
+	FjMHdXQLIdkFEe/ccOrH+HFUGK4y+i2jRrCvq7hAwGp+/GriLN7vY4PAipJ/xUGfI2Or2FaETot
+	LMzo9BWB9MZuwsmJJRnG613QsmpfRyizIe/WAzbn5d65VBz6r0ehQnYqvURSniBKSi9uKgrVYYO
+	4Uece5C3ljiAdrU1hFSu60FTX4YO5F6eX4/AfHDqj+gNN0JYAoJGTeXckJxcWzZN5HA0wVUkHCv
+	C2UE61GsgwFE2Pf9ylAU8RPRk0ojMuGSmy5v9DZNIURG9j2LLQ1+nYKlCCscQIhZxnY93EJCGFS
+	njnA6ddhowwATuX/g10IyCqesgkZWAlcJ7TqnTsiBSEkUpE3oPgfK3md+J274jpUfOucZ2cVa4y
+	yGAsLyOL2eNJHeKQDd0aG98rAwFW0D5/vC6ICWXGIz++0Ekk55skiDCJdNmtAUf8Fdu/87E66f0
+	KcIy2nyvZ7VmgJZ9ell4mwenw8n+RE8A2ErZfmPfgiwpQ7bEhbfuFakc1mrkt00JJyaAOMpX6HX
+	DECEzaK+7I6+rduA8mAZ3y8GgyLXg0pwDzppWR4X+EYnYmPa4VV7W2Si6GsJ7NijjzNyymBiax5
+	84wwyRhtziAQLqob24QXfaWYbkeTn+ed4w==
+X-Received: by 2002:a17:907:9408:b0:c55:bfd9:921a with SMTP id a640c23a62f3a-c59ea801dbcmr318256066b.9.1798007872244;
+        Tue, 22 Dec 2026 22:37:52 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm1447816a12.12.2026.12.22.22.37.43
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2b6931892sm1447816a12.12.2026.12.22.22.37.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:37:44 -0800 (PST)
+        Tue, 22 Dec 2026 22:37:51 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -95,9 +95,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
 	Jouni Malinen <quic_jouni@quicinc.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 1/5] wifi: ath11k: find the RX descriptor again after growing the MSDU
-Date: Wed, 23 Dec 2026 07:37:35 +0100
-Message-ID: <58f58cb2392e0c792bfebe622ac0e085afa5f0e5.1798007841.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 4/5] wifi: ath11k: give mac80211 802.11 frames of a station without decap offload
+Date: Wed, 23 Dec 2026 07:37:38 +0100
+Message-ID: <f16199175cf5d22ef3e8dee82d9475e5bd2e2e03.1798007841.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798007841.git.julius@bairaktaris.de>
 References: <cover.1798007841.git.julius@bairaktaris.de>
@@ -112,42 +112,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an MSDU spans several RX buffers and does not fit the tailroom of
-the first one, ath11k_dp_rx_msdu_coalesce() calls pskb_expand_head(),
-which moves the data and frees the old head. The RX descriptor sits in
-the headroom of that buffer, but ath11k_dp_rx_process_msdu() and
-rxcb->rx_desc keep pointing into the old head, and the rest of the RX
-path reads the decap type, the rate, the encryption and the attention
-bits from freed memory.
+With frame_mode=2 ath11k hands the received data frames to mac80211 as
+802.3 frames. mac80211 takes those only from a station that can use its
+fast RX path, which excludes TKIP, and drops the others. A TKIP station
+can connect, but none of its data frames arrive, and a frame with a wrong
+MIC is not reported either.
 
-Point both at the copy in the new head.
+mac80211 tells the driver with sta_set_decap_offload() which stations may
+use the offload. Implement it, and give the frames of the others, and
+those with a wrong MIC, their 802.11 header back.
 
-Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Fixes: 2167fa606c0f ("ath11k: Add support for RX decapsulation offload")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/dp_rx.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/wireless/ath/ath11k/core.h  |  1 +
+ drivers/net/wireless/ath/ath11k/dp_rx.c |  6 ++++++
+ drivers/net/wireless/ath/ath11k/mac.c   | 13 +++++++++++++
+ 3 files changed, 20 insertions(+)
 
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index 23ac48920c442..20ae0683a19a3 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -571,6 +571,7 @@ struct ath11k_sta {
+ #endif
+ 
+ 	bool use_4addr_set;
++	bool decap_offload;
+ 	u16 tcl_metadata;
+ 
+ 	/* Protected with ar->data_lock */
 diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
-index 9bb86a1a368b4..6008629ffe6a7 100644
+index 429a3deda054c..2ed46c7c30cf8 100644
 --- a/drivers/net/wireless/ath/ath11k/dp_rx.c
 +++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
-@@ -1824,6 +1824,7 @@ static int ath11k_dp_rx_msdu_coalesce(struct ath11k *ar,
- 		ath11k_dp_rx_free_msdu_bufs(msdu_list);
- 		return -ENOMEM;
- 	}
-+	rxcb->rx_desc = (struct hal_rx_desc *)(first->data - buf_first_hdr_len);
- 
- 	rem_len = msdu_len - buf_first_len;
- 	while (rem_len > 0 && (skb = __skb_dequeue(msdu_list)) != NULL) {
-@@ -2742,6 +2743,7 @@ static int ath11k_dp_rx_process_msdu(struct ath11k *ar,
- 				    "failed to coalesce msdu rx buffer%d\n", ret);
- 			goto free_out;
+@@ -2390,6 +2390,10 @@ static int ath11k_dp_rx_h_mpdu(struct ath11k *ar,
+ 			ether_addr_copy(peer_addr, peer->addr);
+ 			check_sa = true;
  		}
-+		rx_desc = rxcb->rx_desc;
++		if (decap == DP_RX_DECAP_TYPE_ETHERNET2_DIX && peer->sta &&
++		    rxcb->is_first_msdu &&
++		    !READ_ONCE(ath11k_sta_to_arsta(peer->sta)->decap_offload))
++			rxcb->eth_native = true;
+ 	} else {
+ 		enctype = ath11k_dp_rx_h_mpdu_start_enctype(ar->ab, rx_desc);
  	}
+@@ -4238,6 +4242,8 @@ static bool ath11k_dp_rx_h_tkip_mic_err(struct ath11k *ar, struct sk_buff *msdu,
+ 	status->flag |= (RX_FLAG_MMIC_STRIPPED | RX_FLAG_MMIC_ERROR |
+ 			 RX_FLAG_DECRYPTED);
  
- 	if (unlikely(!ath11k_dp_rx_check_nwifi_hdr_len_valid(ab, rx_desc, msdu))) {
++	/* mac80211 reports the error only for an 802.11 frame */
++	rxcb->eth_native = rxcb->is_first_msdu;
+ 	if (ath11k_dp_rx_h_undecap(ar, msdu, desc,
+ 				   HAL_ENCRYPT_TYPE_TKIP_MIC, status, false))
+ 		return true;
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 558c2cf6646e3..7aad00d3ff179 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -5323,6 +5323,14 @@ static void ath11k_mac_op_sta_set_4addr(struct ieee80211_hw *hw,
+ 	}
+ }
+ 
++static void ath11k_mac_op_sta_set_decap_offload(struct ieee80211_hw *hw,
++						struct ieee80211_vif *vif,
++						struct ieee80211_sta *sta,
++						bool enabled)
++{
++	WRITE_ONCE(ath11k_sta_to_arsta(sta)->decap_offload, enabled);
++}
++
+ static void ath11k_mac_op_sta_rc_update(struct ieee80211_hw *hw,
+ 					struct ieee80211_vif *vif,
+ 					struct ieee80211_link_sta *link_sta,
+@@ -9960,6 +9968,7 @@ static int ath11k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 	enum ieee80211_ap_reg_power power_type;
+ 	struct cur_regulatory_info *reg_info;
+ 	struct ath11k_peer *peer;
++	bool decap_offload;
+ 	int ret = 0;
+ 
+ 	/* cancel must be done outside the mutex to avoid deadlock */
+@@ -9973,7 +9982,10 @@ static int ath11k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 
+ 	if (old_state == IEEE80211_STA_NOTEXIST &&
+ 	    new_state == IEEE80211_STA_NONE) {
++		/* Not repeated when mac80211 adds the station after a recovery */
++		decap_offload = arsta->decap_offload;
+ 		memset(arsta, 0, sizeof(*arsta));
++		arsta->decap_offload = decap_offload;
+ 		arsta->arvif = arvif;
+ 		arsta->peer_ps_state = WMI_PEER_PS_STATE_DISABLED;
+ 		INIT_WORK(&arsta->update_wk, ath11k_sta_rc_update_wk);
+@@ -10105,6 +10117,7 @@ static const struct ieee80211_ops ath11k_ops = {
+ 	.set_rekey_data	                = ath11k_mac_op_set_rekey_data,
+ 	.sta_state                      = ath11k_mac_op_sta_state,
+ 	.sta_set_4addr                  = ath11k_mac_op_sta_set_4addr,
++	.sta_set_decap_offload		= ath11k_mac_op_sta_set_decap_offload,
+ 	.sta_set_txpwr			= ath11k_mac_op_sta_set_txpwr,
+ 	.link_sta_rc_update		= ath11k_mac_op_sta_rc_update,
+ 	.conf_tx                        = ath11k_mac_op_conf_tx,
 -- 
 2.53.0
 
