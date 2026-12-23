@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798014637;
-	b=O7ZAa0iySgJC9jtuupyPJ0zPxQBeMrRnJ6xfKYhFisCi3Xmfd8DNkng4LUgsPBYlxT3S
-	 Ib0gsfns5BlqjRSAkppsP1J5i7ZLJQyvVI2Dogsmyi9UI9ZSytkxCnAK5rUigkM8YaUM6
-	 0+6vS4sWf1EL7r/EIw2ZRaMRLrNivzVaLZ7PvXJLPXakkJItvvMDrLCJdGziB4uQS3GFi
-	 T6IFOykryv4OwlVf/Xe5aePpGfhTMfbmofgzeYnxUdhnAIxBuQexhuCGyIlPUeL+k2tnj
-	 fxj3lxcvzVlTmEsu/GfGPJFjUGOTw8a9+sPCSUmSAbhtxq2NqpN+ZXPJdlOAyP/Z6Gw==
+	t=1798014638;
+	b=gxyGtAeXVj/3g05RrMdnvT9qoA23uDzkXXGlx947O1ciYqy/gNcP+mloUJAorMtVF0MU
+	 qX72uTI6Vk5uy8oVmEAydmxo0w27az7SRGcdI0jfjFhygsE+mRYZ7uUlAA4VrxEl15YIq
+	 tt7Dumfh/lhzo3hPT5lstICSQQT35cuaUJUxzxTfQRO+qZitZqJYJK6W75t3Fz3qnMTNo
+	 0gbL5eNcyoSaa2B8HyOCrRMArGPOks7dJl8dXtS226C64kzot9KuCR63HtkXTFdMk/fWS
+	 asYDWtKMlCtwV+J8k5hl0Zs5DD+O2FX/YlYHNQKQzjnXi8H05G+lQIgkQxg4lz/XXOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014638;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=w520e0WCX42LHo41cMZ5DTBGhzAdWEAfhgdHL07zLtE=;
-	b=bVbSX8lvhogrEJk6PzyVS0GnXRqh/qV3ldjDoEG9CvRPzv5oo50PWdI3mZKlLEjuv2Il
-	 1HCnl/ztOKqZr6zvW8Ub7Thuy4JgugSNlN3INllV31nw2HbpcEczXzdAMvbJ+RO7/4MMC
-	 SaWmWqelg9Z+iCb8SVSBkOEzJBRJ/4/zH5p86bj58AT0d5+jLd4Ggs9lq51QkOxkxg+KE
-	 npj5K+EyIWOeI7Lxe8PDPoRPTOHocwS7NwKz45LlE63MXc5EK72m3jnq5wrkGWXdQZaA9
-	 AZuv/k++SbswZEor7iD19Ta3UBd0WXRcgKzLKZwxxVs3sW2OI82w0F+e8+F3T6/bR8g==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5i4flXZFGPDdpPY2edorYDaSid1pALQ0YGs2+PFG7Zs=;
+	b=HG8WmFvMlIG8vAn3LNIGAZ8nizPasDfQFGM83M4fAFppm8WxLN9H/qdPhFbEkA+yJH36
+	 d9MOf60PVupt0NM1RxGr5kUxJMqKNNtTeDvZU94MnJIAIPh0bnoviTGkRCUhQOQvOe2g0
+	 EOovXRR3RMS1dg2YSXn9B1G1zwCCZ4Q88USjWuDjro+rKMKbABzZh29K2Tm5jVCrzDYG0
+	 cyJjqz/2OPgnE9TB2D1LaZsbOhYJaVzl6Y7X61BQxK5FTz2/7uX8Y/XuMvscEgvo8o2sI
+	 Q+h5eO/nGTa+1c74BH4bb7MlKl6vs2niB//NtV0ygG26Wt5BNkNQ4aLVr3AzOFxks0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Skgu8wX4;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lznHzzlq;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B258B606A333
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 08:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B258B606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE7F1606A681
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 08:30:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE7F1606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Skgu8wX4
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c59f95a796eso105441666b.1
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 00:30:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lznHzzlq
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c599178442fso247603166b.2
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 00:30:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798014635; x=1798619435; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w520e0WCX42LHo41cMZ5DTBGhzAdWEAfhgdHL07zLtE=;
-        b=Skgu8wX4QdGA3J38LQmeLfEuk9GdqMKtfWuL9MbuGyLv3tAtcPtDAjCXWHAn2wISVz
-         lC+Z8D/lXM2ce7ZSKjkeItsFijYvUPohEKEBGNYDdKXAiAQW/fJ+bfDdiggsBW8eltTL
-         lm2Eld7p19PrlPTARXJW9kXgfWRSh7FONYPyc/bLkXaJ5Rtenrez8drRCAX6JEyiQUMO
-         t+2ZLCNnn7guumn4pdrQiI68wVH57FLg/j5npAanJHwZh3B/JSTzrDP4WMM77TtyRhjT
-         WfJd47nACVg9FIBi9m4M1O4uw3EvCIMgQbKUjzA1nxc1MLNsF3X1mFpRF7IquAxi5UIt
-         BnTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798014635; x=1798619435;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1798014636; x=1798619436; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w520e0WCX42LHo41cMZ5DTBGhzAdWEAfhgdHL07zLtE=;
-        b=dsgZon75haYNVLEWxjAT/eFoegCUXnlKRp8T87F4pVYUnIwHep/Afj8Y0V4GD2BCA/
-         8o99KLslNi6UuDxvcLELSiG0aVqDA27Co+8BWITIH58yfnrqW+sRPun7WXcokzRsm/ve
-         xrkCRlOnWL2z+L/xqutAHH1V104vyRyxoPYrPUOI1ZfI8qVlXmzZTv9jaqRfg0nQs0FT
-         EWV3g+TdSeccb1477uAiu3e2iDJNY/AN9RJWQfTIRm/LiRIcn5GssY1kIILdvZrmS/R9
-         57s9MQLfK3pQK9JGehCUWP71Vr3NhyMVN4MPd5wENxeJ8tlyubzbsp4pJba96h6X2Xp9
-         wLDg==
-X-Gm-Message-State: AB4q+uHMct5r48C+wLZB68OHXh3oFiJYuU68kn4K559tgOUBmqbR2Yi1
-	blkUEhvB0DI6xSzIgCvloTOhmmqhJIemwKXv8ANl4/Mvzj1JW8Jk+XmntHQLYm8PG99UpS+/sz0
-	iHPDv0OII
-X-Gm-Gg: AZFdTZeMP0eQOu1t7oq0Jb8LNjVJaNxHe1c7o0ZEw6mAFeFC1lkW4BcygN4wqVwz97N
-	MKqijU3vE7kXL0Urgi8X/v1Ld7hRrkiIWBqHfup5fAA2nj8MZKOTQnc0Mi5tFt13ymfCN0tyGZD
-	8RBhcKsi9+31Yk9W1t+loKeMIUuRGRCp5ZepfrMJkB/ENgDARLvcmsBgHjP3va/ACNpNofIinM3
-	7jh+clcb8kQhOopRBlE5YPenfdkOGcSFX/te6BR2Y+/jG0wn8vFF5+0jn79+8KJyXO08p9cxyFA
-	W9NshvjSinknThPFxVeeHuuQqTwtQHo+2zandhwA8jqjuw6lIG0qH6a4UaicBDV/QWGJ+XpNUai
-	7ujzm/IAQDPE/bRK++rqsOBC+rtzpTwguuS70x7wM0z544B0uXOXBd2Wl8+4P4jkEZH5y9ePg5c
-	5X2b1yW35y4o1IXEUTqhmaXAOoxdsw+dLCa8kihiHm94tI5RkofEp2SLIW7KjnSEDaSbdGEhnqe
-	Mpljt5wDvs54RZVTwmQ1g54jMsIyrdA1FTk+TZ67XrkTqjfUv0c2pxhbfxw5dwFjFkja52YJMbF
-	zoC+emzMMNEYrU4BHGnCet7AndCJKfAziuvt3Pi65PrLzWsHiqCluk+uu7qxkM78FFnLqObZtDV
-	pyQK3tWEPP/HMS2DV/rMqpJZa3UPtWZGSQhsa4VhMfz5ou7vbtQUPM+ZBXt9015g8nC1T9annIM
-	PIcNZxEMiboNFjzbFa4UQ3Cbo0spOi9r0Yb30IFoNBFC6z+Y+LD5jDld36NZ6CqvvVTgm5Bx8wX
-	dZvhV+U/HveXb/so4R09V/NQ1mQ11RraRL/PCiml7SK3zx0ETiqpMoZSXVIIDF7ODgTGvw9Yt9U
-	W6WosPkxr5iSvwKTFYPwA9cMfdmKxjONNA==
-X-Received: by 2002:a17:907:e8f:b0:c59:b602:7c94 with SMTP id a640c23a62f3a-c59ea81622dmr322161266b.22.1798014634982;
-        Wed, 23 Dec 2026 00:30:34 -0800 (PST)
+        bh=5i4flXZFGPDdpPY2edorYDaSid1pALQ0YGs2+PFG7Zs=;
+        b=lznHzzlqnnIkfqdH9C9NK/j56yplyhv50WuLLkoIX6F6oHZlo+4kxHx4RHPF6JhKn4
+         6lP9CpOn2hA4a0rwCqeN1B39iwglV4GpLBCX3ogjTF0TFt+NwIsxqjIPLu7GWw7oKQuz
+         nclRwSCa6SBGGqH9QJQuWBdFI8BizMkYCYqhhbSZcvI7hdJMXW8L4r91pA7rmUE9xE1S
+         tB+HmUMDKZWCQOYjXqszG7np+JSGnWfGN/naEFGjGkOX79WwaBrYz5uJUo7Wxy89PQcA
+         xrkeJSGcA625XH4ZDg4Ymg3kf44P4d/NFhO9tCht0+DWH4uzuAoQ/PH775U2xh4RVUkP
+         X9xg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798014636; x=1798619436;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5i4flXZFGPDdpPY2edorYDaSid1pALQ0YGs2+PFG7Zs=;
+        b=gbzlxXgildcc519tFv8FQVsX4RFKhEVwh1bT+iRNGDmp75knMohXZC86d1lA0dlwPf
+         mc+LldDOOmN9k8sEuwy7KrJB7ODzme3cvBtyDZq7wtnytshgy1fpd1TGxXnH/6UkojNg
+         y7fBCA3PFBFL1J03r09dQctmTQzUSqtZ0M8wvfbbithFh7/Mx3Qk4DfmX+4MKRxWeR+1
+         jfaVi9bE6MV+VZzqG4qbHQUxsHrBtyUyMrYwZdxkOmBKh5NRoW7L0CPcrYLSDGwmasv2
+         5UzXf3NVbLHYqbElVj8bOyYmbzVeL6SoqMHa8Jw+P0CdJ7nEeUjnb2hOJKQkYjL8dpVs
+         QFng==
+X-Gm-Message-State: AB4q+uG/blGeyKhFd4Fdrq+cvVRz1DR4kVuVND97VjWtW31VflTkzj5e
+	oIZpQRqZpnOmD6IvRp4z2kQFVVWYTRAkr1yP9fE0ghJXJrieOxDz65CjqOE8hmfqgg==
+X-Gm-Gg: AZFdTZdn+DfDApENDy6J+7IKfecOXYS1YfUPFidByxxmfLex4W5TFywmclQDaDEG6wS
+	TFF0yv/QXDi2/vIRN7hzKI7+xDH88CZSN/a1NgnJw8OCLIdu08vVq0d1tnFk+Fp872IGamUn6Lr
+	PpNzqRZ3XXDrofdoNwBBN/mQ18qN3/dq62AtdOCYpDQT8xSXHzCYPQOlN4t6p24ip1au67l5+b7
+	dNISQtUWffs8AC96YuvxjlixWsVMRWD7OKwT2Dk1H+Jbc81+ltzqqxroI0ZST3GcHE4Bw+wCl6h
+	XjyC5PB4wmJ0G/VuXvOUEr7dPnC2ZZQ+E7GTmqgey0Eo6FMvavwVX95MudoM/o6I1QiwtbhNBFb
+	A2z6C2uTj3gY8QnZiI/6ZaKqkw6wgTFstOz3ItRBEgBWzvc2GcwPov16+7I58SeU2DT5I9WfdAm
+	5Fsz51QZ+LNl2zLDXWrccOW4hZiSwlTkvSi0zrkpqc+t7z76QjUVoHtVfak6zi+ecPdKJLgdHaI
+	I36LwWzC/apG6jXHMAXc356pXH1A9kLaTunk+WpW41lS/JSU9dA5wVgNhZqlCK18W+Wg307OfHA
+	Rv/FWhAR5G2O9w+/8YArAw45W7illpwG31h8FogLHKkLC9/oPElnAFuvvSuiWfkp+V4caZDsNfb
+	G6zc1Xfx0clMUjHnmaaRgrqeMIt541ADh28wPWu7jzr4ncRyQjB+PZBvXNdqTat/Vptbdz/xeTb
+	sF5O48aktVO7lg3lgspnvS6pZZPTOcdw9EDyFmamF/3jCvUWak3HqSWJvotfSHneD6HuohK1l6t
+	bgF1P4m7pepWNpGiF0J9XGFAlY3pW/y/ST/EKiXkcRT+dCc8tYqjD73rzjAAa3uspbTnwJPsnkL
+	Uv1cVfFFG/eh4WNn0fAs/NBloGzug5nONw==
+X-Received: by 2002:a17:907:9281:b0:c56:beaf:13d3 with SMTP id a640c23a62f3a-c59ea819959mr342063066b.22.1798014636352;
+        Wed, 23 Dec 2026 00:30:36 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376f3sm311144766b.64.2026.12.23.00.30.34
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6376f3sm311144766b.64.2026.12.23.00.30.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:30:34 -0800 (PST)
+        Wed, 23 Dec 2026 00:30:35 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
@@ -87,10 +88,12 @@ Cc: linux-wireless@vger.kernel.org,
 	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
 	Lorenzo Bianconi <lorenzo@kernel.org>,
 	Janusz Dziedzic <janusz.dziedzic@gmail.com>
-Subject: [PATCH wireless-next 0/2] wifi: cfg80211: fix the per-TID rate and a background CAC race
-Date: Wed, 23 Dec 2026 09:30:31 +0100
-Message-ID: <cover.1798014513.git.julius@bairaktaris.de>
+Subject: [PATCH wireless-next 2/2] wifi: cfg80211: do not complete a background CAC after radar
+Date: Wed, 23 Dec 2026 09:30:33 +0100
+Message-ID: <2c7b389761a5b7c56d99bba9083078a39e566710.1798014513.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1798014513.git.julius@bairaktaris.de>
+References: <cover.1798014513.git.julius@bairaktaris.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,31 +105,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A fixed rate for one TID never reached a driver, because nl80211 refuses
-the attribute. I saw it while adding per-TID configuration to ath11k:
+background_cac_done_wk has to wait for the wiphy mutex. When radar is
+reported in the meantime, cancel_delayed_work() no longer stops it: the
+work sets the channel, which was just marked unavailable, to available
+and tells userspace that the CAC is finished. An AP can then start on a
+channel with radar.
 
-  # iw dev wlan0 set tidconf peer <mac> tids 0x60 bitrates fixed vht-mcs-5 1:1
-  kernel reports: NLA_F_NESTED not expected
+An abort by the driver has the same problem, and when the interface goes
+down the work finishes a CAC without an owner.
 
-With the first patch the same attribute gets to ath11k.
+Return from the work when nobody owns the CAC or the abort work is
+pending. The abort work runs next, both are on the same ordered
+workqueue. mt7915 and mt7996 report radar without the wiphy mutex, so a
+short window is left for them.
 
-The second patch is from reading the code while adding background radar
-detection to ath11k. A background CAC of channel 100 still completes with
-it on IPQ8074.
+The abort work took from cancel_delayed_work() whether userspace already
+knows about the radar. Remember the radar event instead.
 
-I used Claude (Anthropic) to help write these patches.
+Fixes: 1507b1531981 ("cfg80211: move offchan_cac_event to a dedicated work")
+Fixes: 92fecd274455 ("wifi: cfg80211: fix background CAC")
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ net/wireless/core.h |  2 ++
+ net/wireless/mlme.c | 12 +++++++++++-
+ 2 files changed, 13 insertions(+), 1 deletion(-)
 
-Julius Bairaktaris (2):
-  wifi: nl80211: fix the policy of the per-TID TX rate
-  wifi: cfg80211: do not complete a background CAC after radar
-
- net/wireless/core.h    |  2 ++
- net/wireless/mlme.c    | 12 +++++++++++-
- net/wireless/nl80211.c |  3 +--
- 3 files changed, 14 insertions(+), 3 deletions(-)
-
-
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+diff --git a/net/wireless/core.h b/net/wireless/core.h
+index ef1a428d79245..76eadf6dfac97 100644
+--- a/net/wireless/core.h
++++ b/net/wireless/core.h
+@@ -112,6 +112,8 @@ struct cfg80211_registered_device {
+ 	struct cfg80211_chan_def background_radar_chandef;
+ 	struct delayed_work background_cac_done_wk;
+ 	struct work_struct background_cac_abort_wk;
++	/* radar ended the CAC, userspace has been told */
++	bool background_radar_hit;
+ 
+ 	/* netlink port which started critical protocol (0 means not started) */
+ 	u32 crit_proto_nlportid;
+diff --git a/net/wireless/mlme.c b/net/wireless/mlme.c
+index 4e347c7594fe9..33a52f7890139 100644
+--- a/net/wireless/mlme.c
++++ b/net/wireless/mlme.c
+@@ -1274,6 +1274,7 @@ void __cfg80211_radar_event(struct wiphy *wiphy,
+ 	cfg80211_set_dfs_state(wiphy, chandef, NL80211_DFS_UNAVAILABLE);
+ 
+ 	if (offchan) {
++		rdev->background_radar_hit = true;
+ 		cancel_delayed_work(&rdev->background_cac_done_wk);
+ 		queue_work(cfg80211_wq, &rdev->background_cac_abort_wk);
+ 	}
+@@ -1359,7 +1360,8 @@ __cfg80211_background_cac_event(struct cfg80211_registered_device *rdev,
+ 		break;
+ 	case NL80211_RADAR_CAC_ABORTED:
+ 		cfg80211_set_cac_state(wiphy, chandef, false);
+-		if (!cancel_delayed_work(&rdev->background_cac_done_wk))
++		cancel_delayed_work(&rdev->background_cac_done_wk);
++		if (rdev->background_radar_hit)
+ 			return;
+ 		break;
+ 	case NL80211_RADAR_CAC_STARTED:
+@@ -1383,6 +1385,13 @@ void cfg80211_background_cac_done_wk(struct work_struct *work)
+ 
+ 	guard(wiphy)(&rdev->wiphy);
+ 
++	/* The CAC can end in another way while this work waits for the mutex.
++	 * The abort work runs after this one.
++	 */
++	if (!rdev->background_radar_wdev ||
++	    work_pending(&rdev->background_cac_abort_wk))
++		return;
++
+ 	rdev_set_radar_background(rdev, NULL);
+ 
+ 	__cfg80211_background_cac_event(rdev, rdev->background_radar_wdev,
+@@ -1448,6 +1457,7 @@ cfg80211_start_background_radar_detection(struct cfg80211_registered_device *rde
+ 
+ 	rdev->background_radar_chandef = *chandef;
+ 	rdev->background_radar_wdev = wdev; /* Get offchain ownership */
++	rdev->background_radar_hit = false;
+ 
+ 	__cfg80211_background_cac_event(rdev, wdev, chandef,
+ 					NL80211_RADAR_CAC_STARTED);
 -- 
 2.53.0
 
