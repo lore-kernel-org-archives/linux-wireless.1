@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797991829;
-	b=rgnVi78JUImdPhwgfzEdFAgmImus3T45MvbXMlQr2iiTc+9jm306C1Ulkkwju1GTfGyf
-	 iVWXTuHSvr9TsoX7V7ObgFrEiJJ9VBj2DWSZPnJqsHEzEoxRjgmTQu6953gtlyoj2mCd7
-	 5Qc+UIk37u2jkQkba4r61o3vkPP3Qtfv2OZBVW8G/D86AqcjrYELngQ5Uxg8+r+Ha9GEr
-	 DPqk0fQs4ti1YSnboZkBT561i7bogQ42RNydZWoFwj9Y5nObBqAmdBR9qcvz1PBm5GVm3
-	 hsCJTH0/7M1utB3vQLlWOD+HPYAGGYqXf2TiB7J6MZw3nQyBAi6Cr1/szd422otuJKQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991829;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GXjJWBY9wTunV3xOxxeLWIqekPzEHY+v7b0v5mje+fQ=;
-	b=YOk12rVSfBdhoSfgodqe6mF4rPTJeT//JEm8LSo0fEJlVDEj4RTqTs/fSnIAcN4TlyZk
-	 d0bvdXVljJbJJWXKIKbiJQtywltF/J82QMbzSuGXH/M79Hmb+5j5Hvcpbc2diNimoX1W5
-	 epvrrfio5+Y9Frfvf04opS0v1nL0g0IfpDfXq7uy612cFuxgRsGvMjf/0LfsSwq26DlbN
-	 6CMGsxZVtRNS/fqNaOX3cnmH5SlWpEHB95UwqJi427QQUHwQNnG07v+vn8YjUuj0E7gWl
-	 AyWyhJbLMAk4Ad35JAOFSMEyozFH3cb20P8vEMHnPIXG/HRAxQTDWSgHkG6S91oDIRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDTE06lH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11902606A68D;
-	Wed, 23 Dec 2026 02:10:28 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDTE06lH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797991828;
-	b=fGO3KhDvEKlHMOyBaO4oKHySgm9LqEIOXn0QbHi12eWb+PAs7oaoOwL1F7tMPg8YD/oQ
-	 zsIzZn+laGRlC84PaEgDFIIuFIdIN2sf5gj8dwNt/txiLQ/WC1/SIclUjBKrfOdWCQWi0
-	 dx57rSZp8h05iibDA6EqPgFTRwRvG+45zn/vL/retg3Vf7hhvWhaG3z/6h0O8K+0ptFna
-	 O/rOqkCkDMDMHZxB2Prk6XnoXtoeLLMX+1Pvu2EJG/SBtmDCb8gqTkpJAIrsR+2T1zjg1
-	 hKwvMf24GsqTuKpZsMeZ5H1Um6hrP+MgRULVEI9+a/iP+AqPfCH6Db+JYn0hYnxNNhg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797991828;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GXjJWBY9wTunV3xOxxeLWIqekPzEHY+v7b0v5mje+fQ=;
-	b=Xx7ek/XtjVa3G4tG9QLqHlKXxNzY130lnkutD3yLMAbQwqFSKsAa25cOV3gyCGfnvrJW
-	 piBKrKue6RwX9C29W2NEx5jTlBb3M8fxbS0bvvRZ/loXxNpDOIoY8A4VqQxt8SmDGa/ze
-	 dY8FRaOlxn6nSuCsGlLWtORKK/d5AxNY5uM/1iGO9cBikMOsiVN5uWmVSkAZQDPRVbkH+
-	 Uh/YUbvtEuEjM25Oxe7yqtIHvAaPuYMOGtv9av2Jt1A92rgPPbdC+aYJ+cw8YlnTGtl24
-	 5TpuC+ffr70tiwhUDIlUQZaFDhCLtJ0naAOlaxL4YnW8xokU6AwQwoDNU8Kme81ZgFA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797991842;
+	b=VfAf35OJPT4Ulq8Yep6IZyGnG+SYKDzDQJmpOlQFP6/cUUHrsyLIhU++HXC6o2vz5vwI
+	 OSuKoEgkezR1Ij5429angTnsezeB95rAq1QZ0Ylx5eheOkYtVKsEGdB11/e5Bd2UnVHQ0
+	 dw4D/IxmhaF7H7S6wF2fAdxr1ahiHJx9FtnpzYhRtyO+VsFKhvp/SH8GzuEPaIusFTi/3
+	 RMeUarw2iXbN+TGEk2RqRTH4DvdE3WapWn21/MXTOI1tptC47wcwTsHL/0uttstX3Csx4
+	 ScK7ADE4aPU7xFu49nIkECiB0vHRHmTOICcb7LevuCTQqAINNQjYOLI2zhUOoYZ1EvQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991842;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=Bz8aC5DTYhlIcFrT9x4Pip6dzNIbz2io62/NQTtRY98=;
+	b=zDa+uLi+eZgvi7D7VIgHbRP/BabE2Sh8S/v3tlolLGcXqrJbBg/iizxdFMwEBgJIp9WC
+	 55CM6VYAOakmfb2yaKIKUU/W36uftDrwHrkH1SBpDkkuE7rKpRLr5YG4EDyRyiVOhN+Kc
+	 liFhnxfigvA9QcxePoD6y3wKhDO5ULFck8tsw6sIipnpqYYL1Vu7wFEw95U8iSzDpii/h
+	 mx2T4A4nKu/Y7037TW+aNksPenCq+mDeBFUOU1gIDdrJrn8tiSfuUIsuAY0fPivd3r5ip
+	 hxC3VRtN0p0dbrwcVl7596sLHVvQFPm+Bx7f1fSRA2gAt9aHqDAXl0flPpS/93IXUqQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="Ubknl/pb";
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 374F01F000DA;
-	Wed, 23 Dec 2026 02:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797991828;
-	bh=GXjJWBY9wTunV3xOxxeLWIqekPzEHY+v7b0v5mje+fQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=aDTE06lH/NnLHkUbalyCGoZQ7wOD+n32d8RsDA7fMaFtJdDPseCT7s7Xk2Qy140hR
-	 yQj1SjhESgn3D6bbcaStIb+4xRtVsLGReJHFazeG0i2ST6n6uuJjTEqZCHSrwg00vs
-	 S+1UU7LuS7iY6jyPdssvXIavXVNge/NTw30Ka6pooNFiGdWttBy58vNfN8ICbj/Qjg
-	 3wMjTNY1G+Dc0Z6Uog0yl1U0PBvC7am8lTz/kg0inj4Wv90lKc/qsI2o8zOJsdqDVJ
-	 Rjh4w0tL83AYssmV95wzrqN+/XvnvAR4rjgay9AegeWTCGc+/+02HLQfdPacy36ygl
-	 BSMFXjDe3EXLA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD11E56CCA;
-	Wed, 23 Dec 2026 02:10:27 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 20:10:28 -0600
-Subject: [PATCH ath-next v2] wifi: ath10k: don't arm the scan timeout for a
- scan that did not start
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C45606A689
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 02:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68C45606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Ubknl/pb
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BN2AcBE22195970, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1797991838; bh=Bz8aC5DTYhlIcFrT9x4Pip6dzNIbz2io62/NQTtRY98=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=Ubknl/pbOU6JR8XgMuef1oxOmVRIIHDKvzO2vxj3jpT5WAVixRoXWpkyPa3FC7IMS
+	 7gN4wqsZxawl8VmDK9RdlqSMnvJBQLiwh/EIyJMoL0IPkt0YlYhhp5qTLwmOM//7Ww
+	 1mTer8hl1RTn4Hb8fzS+c2XlkOwRIYw2YnGL4kqR87tLCjaQ9ZxX2gWzzHYV6Dzi3i
+	 08rqz3p+PEELQ09zNYjgheb1HUyoxWFiu/L0Og3OFdmCjAxWVtfVaKgapzxm9MhUgK
+	 wzM3KeJZoCleCUslQA5uDi2l2TGIS1mXQ6yp7nOIIKMsHZuVjk0y0G60lk9qZbQGZz
+	 Zv5ZtK47UhOXA==
+Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BN2AcBE22195970
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 23 Dec 2026 10:10:38 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 23 Dec 2026 10:10:37 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Wed, 23 Dec 2026 10:10:37 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Michael Bentlage <Michael.Bentlage@web.de>
+CC: Timlee <timlee@realtek.com>, "linux-wireless@vger.kernel.org"
+	<linux-wireless@vger.kernel.org>
+Subject: RE: [BUG] rtw89: 8852b: fw 0.29.29.19 breaks 5 GHz, 0.29.29.18 works
+Thread-Topic: [BUG] rtw89: 8852b: fw 0.29.29.19 breaks 5 GHz, 0.29.29.18 works
+Thread-Index: AQHdkGWu2+7lg6HyMEytsUn87MkajrdnGftg//+1/ICAAK4N2IAAoVIAgAHD1LA=
+Date: Wed, 23 Dec 2026 02:10:37 +0000
+Message-ID: <def95e0983694aabb404497e4c1f031f@realtek.com>
+References: <6697c6dd-10c4-4e99-a486-db5c5f3bd2e3@web.de>
+ <646e44b1181a4733bbeae96281e65e78@realtek.com>
+ <9b2106c2-6f93-4c83-acf6-64f282c46c3b@web.de>
+ <1a5224f2eae442f280b71fab84dabb5a@realtek.com>
+ <80e6b0a2-716b-4f19-bdca-31972251ca36@web.de>
+In-Reply-To: <80e6b0a2-716b-4f19-bdca-31972251ca36@web.de>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,94 +84,39 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-ath10k-scan-timeout-v2-1-fd2b443d0d0a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAJMtK2sC/yWM0Q6CMAwAf4X02Sas4jT+iuFhjCLVOMxaDAnh3
- 5n6eLncraCchRWu1QqZP6IypQJ0qCCOId0ZpS8MVJN35C7YNRhsdPUTNYaEJi+eZkN/jiGcaOj
- p6KHE78yDLL/xDUqAiReD9m907h4c7fuFbdsBAMboDIQAAAA=
-X-Change-ID: 20261218-b4-ath10k-scan-timeout-67caa52fd236
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
- linux-wireless@vger.kernel.org, ath10k@lists.infradead.org, 
- linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991827; l=2616;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=C933H77nUJfSnya/HLjJ4RAKdA/W0tS9Ms9HGB+CDeM=;
- b=z13zVsro7yxNBGS9Jg5SHXc0ImStK+UZSkIFjPgTJcK05shgT7vdt+ohlOb01ax4V37gogn6o
- qVhmHcBu5fMDdmBlF2loVH5nf5Cczx8NLsSOM1fl7mQbdQk2Km0CTSL
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Christopher Griffin <christophergriffin05@gmail.com>
-
-When ath10k_start_scan() fails, ath10k_hw_scan() sets the scan state
-back to idle and returns the error to mac80211, but first still queues
-ar->scan.timeout. The timeout then stays pending for the full scan time
-(20 s by default) although no scan is running. A scan started within
-that time gets no timeout of its own, as the work is already pending,
-and the stale one aborts it early.
-
-Don't queue the timeout when the scan did not start, as
-ath10k_remain_on_channel() already does. Until commit 634349bae0b2
-("ath10k: move hw_scan worker queuing") ath10k_start_scan() queued it,
-on success only.
-
-ath11k has the same code; there, a QCN9074 firmware crash during a scan
-left such a timeout pending.
-
-Fixes: 634349bae0b2 ("ath10k: move hw_scan worker queuing")
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-This was patch 3 of the series "wifi: ath10k/ath11k: firmware recovery
-deadlock and stale scan timeouts", where Loic reviewed it. It is sent
-again on its own so that it does not wait for the two ath11k patches of
-that series, which stay as they were posted. The code is unchanged.
-
-The stale timeout was seen on ath11k, which has the same code: on a
-QCN9074 a firmware crash failed a scan start with -110, the timeout was
-armed anyway and fired after the dead radio had been unbound. On
-ath10k this is compile-tested only (x86_64, W=1, on ath-next).
-
-The change and this message were written with Claude, an AI coding
-assistant.
-
-Changes in v2:
-- Sent on its own instead of as patch 3 of 3. No code change.
-- Picked up the Reviewed-by from Loic.
-- Dropped the Assisted-by trailer; the note on AI use is above.
-- Link to v1: https://lore.kernel.org/all/20261105-ath-recovery-scan-timeout-v1-3-99a70d89e114@gmail.com/
----
- drivers/net/wireless/ath/ath10k/mac.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
-index 9501aa15fceae..aa5346b9c8169 100644
---- a/drivers/net/wireless/ath/ath10k/mac.c
-+++ b/drivers/net/wireless/ath/ath10k/mac.c
-@@ -6489,6 +6489,7 @@ static int ath10k_hw_scan(struct ieee80211_hw *hw,
- 		spin_lock_bh(&ar->data_lock);
- 		ar->scan.state = ATH10K_SCAN_IDLE;
- 		spin_unlock_bh(&ar->data_lock);
-+		goto exit;
- 	}
- 
- 	ieee80211_queue_delayed_work(ar->hw, &ar->scan.timeout,
-
----
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
-change-id: 20261218-b4-ath10k-scan-timeout-67caa52fd236
-
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
-
-
+TWljaGFlbCBCZW50bGFnZSA8TWljaGFlbC5CZW50bGFnZUB3ZWIuZGU+IHdyb3RlOg0KPiBQaW5n
+LUtlIFNoaWggPHBrc2hpaEByZWFsdGVrLmNvbT4gd3JvdGU6DQo+ICA+IEkgYXR0YWNoIG1vcmUg
+ZmlsZXMgdG8gYmlzZWN0IHRoZSByYWRpbyBBIGFuZCBOQ1RMIHZlcnNpb24uDQo+ICA+IFBsZWFz
+ZSBoZWxwIHRvIHRlc3QuDQo+IA0KPiBSZWNlaXZlZCwgdGhhbmtzLiBTYW1lIHNldHVwIGFzIGJl
+Zm9yZSAoZHJpdmVyIHJlbG9hZCB3aXRoIHRoZSBmaWxlIGluDQo+IC9saWIvZmlybXdhcmUvdXBk
+YXRlcy8sIHdwYV9zdXBwbGljYW50LCA1IEdIeiBBUCBvbiBjaGFubmVsIDUyLCBWSFQ4MCwNCj4g
+U0FFLCBzaWduYWwgLTc0IHRvIC03NiBkQm0sIHBvd2VyIHNhdmUgb2ZmKS4gVHdvIHJvdW5kcywg
+dGhlIHNlY29uZCBpbg0KPiByZXZlcnNlIG9yZGVyLCBwbHVzIDAuMjkuMjkuMTkgZnJvbSBsaW51
+eC1maXJtd2FyZSBhbmQgbXkgZmlsZSAzIGZyb20NCj4geW91ciBmaXJzdCBzZXQgYXMgY29udHJv
+bHM6DQo+IA0KPiAgICByYWRpbyBBICByZXN1bHQNCj4gICAgNDQgICAgICAgMC8yIGNvbm5lY3Rl
+ZCAgICgwLjI5LjI5LjE5IGZyb20gbGludXgtZmlybXdhcmUpDQo+ICAgIDQzICAgICAgIDAvMiBj
+b25uZWN0ZWQNCj4gICAgNDIgICAgICAgMC8yIGNvbm5lY3RlZA0KPiAgICA0MSAgICAgICAwLzIg
+Y29ubmVjdGVkDQo+ICAgIDQwICAgICAgIDAvMiBjb25uZWN0ZWQNCj4gICAgMzkgICAgICAgMi8y
+IGNvbm5lY3RlZA0KPiAgICAzOCAgICAgICAyLzIgY29ubmVjdGVkDQo+ICAgIDM3ICAgICAgIDIv
+MiBjb25uZWN0ZWQNCj4gICAgMzYgICAgICAgMi8yIGNvbm5lY3RlZA0KPiAgICAzNSAgICAgICAy
+LzIgY29ubmVjdGVkDQo+ICAgIDM0ICAgICAgIDIvMiBjb25uZWN0ZWQNCj4gICAgMzMgICAgICAg
+Mi8yIGNvbm5lY3RlZA0KPiAgICAzMiAgICAgICAyLzIgY29ubmVjdGVkDQo+ICAgIDMyICAgICAg
+IDIvMiBjb25uZWN0ZWQgICAoZmlsZSAzIG9mIHRoZSBmaXJzdCBzZXQsIE5DVEwgMGEpDQo+IA0K
+PiBBbGwgZmlsZXMgbG9hZGVkIGFzIGV4cGVjdGVkOiBmaXJtd2FyZSAwLjI5LjI5LjE5IChiNjUz
+OTZkZiksIEJCIDMxLA0KPiBUWFBXUiA0NCwgUFdSX1RSSyA0NCwgUkVHRCAwMCA0OSAwMCAzMywg
+cmFkaW8gQSBhcyBpbiB0aGUgZmlsZSBuYW1lLA0KPiBhbmQgTkNUTCAwYiBpbiBhbGwgZmlsZXMg
+b2YgdGhpcyBzZXQuDQo+IA0KPiBTbyB0aGUgZmFpbHVyZSBzdGFydHMgd2l0aCByYWRpbyBBIHZl
+cnNpb24gMHg0MCwgd2hpbGUgMHgzOSB3b3Jrcy4NCj4gTkNUTCAweDBiIHNlZW1zIGZpbmUsIHNp
+bmNlIHJmLTMyIHRvIHJmLTM5IHdvcmsgd2l0aCBpdC4NCj4gDQo+IFdpdGggMHgzOSBhbmQgYmVs
+b3csIGV2ZXJ5IGF0dGVtcHQgY29tcGxldGVkIGluIDMuNiBzIGFuZCB0aGUgQVANCj4gYW5zd2Vy
+ZWQgQVJQLiBXaXRoIDB4NDAgYW5kIGFib3ZlLCBldmVyeSBhdHRlbXB0IHNob3dlZCB0aGUgc2Ft
+ZQ0KPiBwYXR0ZXJuOiBNMSBhcnJpdmVzICg0IHRvIDExIHRpbWVzKSwgTTIgaXMgbmV2ZXIgYWNr
+bm93bGVkZ2VkIChvbmx5DQo+ICJhY2s9MCIpLiBObyBydHc4OSBlcnJvcnMgaW4gdGhlIGtlcm5l
+bCBsb2cgZHVyaW5nIHRoaXMgcnVuLg0KDQpJIGZvdW5kIGl0IG5lZWRzIHNvbWUgY2hhbmdlcyBp
+biBkcml2ZXIgc2lkZSwgcGxlYXNlIHRlc3QgUkZUIFsxXS4gDQoNClNpbmNlIGN1cnJlbnQgZHJp
+dmVyIGNhbid0IHN1cHBvcnQgMC4yOS4yOS4xOSB3aXRoIHJhZGlvIDB4NDAsDQpJJ2QgY2hhbmdl
+IDAuMjkuMjkuMTkgdG8gcnR3ODg1MmJfZnctMy5iaW4gKGZyb20gLTIgdG8gLTMpIGluDQpsaW51
+eC1maXJtd2FyZS4gDQoNClsxXSBodHRwczovL2xvcmUua2VybmVsLm9yZy9saW51eC13aXJlbGVz
+cy8yMDI2MTIyMzAyMDMyNi4yMDY5Mi0xLXBrc2hpaEByZWFsdGVrLmNvbS9ULyN1DQoNClBpbmct
+S2UNCg0K
