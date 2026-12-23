@@ -1,96 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797992535;
-	b=vPK2AEvW71snqGpeVpvvqVvEx47s2mZkbZ3HibTdxNrCDbT/RXqQYJ4+8Hc6UB96CT9q
-	 HQhN06OOkHlKZOf0z+QaWr1etqvAiFv2owBgJMJsL863pk0M7dtVtDbqJ5MN0t7G/zBLb
-	 /7EwypVWdcsheLSJSCc1W0K6pTEt5XoorYefDxbmeUtn7nMOocucA1misDrgHTr5LsUDD
-	 vVXSi7ngvGXdTafcaCFcf/wAc/LWumf0+tHcGqmKGj3/U48+CGRPkf8S6WQmVoE9anhL4
-	 WfZwG7SUlrbqY16UyUOyv/5aySM6qZgEwq03b1tv0isy63ZYHs4tSgtuleqqgOv1peQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797992535;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797994856;
+	b=5arZJOPCykrDCgP/xTQ4i7yVSipRWsmfv+tbodOdecAepPLbT/evDroAzF4ZyhnK1pYC
+	 0JZdjcqsK4rH3zrzOsYUP5cEKNOahiycTs9h2L/u76MWsA2i8HKcoC9B8AHy2MoQqY0c7
+	 jRB+x8S1x1GhlKjIcTq7e9QXeJ+HmmOxjh0Nccgn4ZNlcawg9e02JYqXyI/bDQji74ty4
+	 PuX0VkCrB3qWaB38MdMu3xkCp441v4QJbOrRAmEtmMO1zKrhBf5OiHEODrsbiZP5PHgtO
+	 KsDjg39kjxC9Wm88Sb2ZyEnza0NxMY2k5CPEeKFTGabmccSVQ0db6/dLEofGI8gcOBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797994856;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=5H7/Fvjl+tfuHjPjglqWwE/CIL8OBvG7qlxA8tf9Xic=;
-	b=IGX9fokf9iN5ShbFVa9YM+ly0b4r9i73RbF6kjSfGjCxpUc+y+kPSvaUt+/4/k7tdr79
-	 agVGILAUVcnurczuRivulYdLZqHAzq3nGILm5G0vrky9f48v1DIIh4j3/YFQaQmwxAkPU
-	 5LYSdWr7Dhvzht5Y2T3IdY6K4fwYz5t6EoD/+b2HEeQph17m//XnOxjAf2/q8HDQSNTV/
-	 QXbZWyEpmz+/6vGCvq9xLHsH8WO80aiLU12UVYJPCCC6OU591opQzeqSPEUTxSXjlwK0r
-	 0QlFw1rzLAsTgHCIQmhFORmhrkwBYvAswgJMHEk1W5Jsf3Zwj/WUyLSl53OUaTQ2N9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHk0z7Ku;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+	b=AY/YgEoxqXddqrDWs5jJF5bBMEsysQAH2iWdF5BfhnEIpNPqtdBLuPVs4deHxJGT96gx
+	 CDGag/ZMtJOBX/ZtYwk5g4s2TF5twmv5qNSnpvjKjkumCOEGC5B8LezAhVQSGFvBuJhYn
+	 muPiXoZOS/MpwbjdTcgemqoX4FAyzXQem2EUhun1McRj8A7DQD0K/IsN31gI1o0iHm6mc
+	 xvVXLlAE9Sw9oaqYW2K5tF4Xg7MniHZx7QoIuljBY/0Nu3e2C94NlO8ec/uqWFckKZpmG
+	 H5OFAgpMutfE4FHYfnfLX6dOhj4ScEIyAWBy0oJnlr4P3+8aFR+gSMgEb4BbpkcSpVA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="G6jfmY/h";
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A28E7606A31A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 02:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A28E7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA670606A31A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 03:00:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA670606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHk0z7Ku
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5c9e7731b34so791513e0c.2
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 18:22:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797992533; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ko8f/acmgryf6OzWSmHzfv9ccCigDe+0LTuST+blU2z0KfInK74RGKNEteuYUGDQTX
-         e6WFUhy6RnMHpgrP/DM7sEBbmwLTVOp1QUwe7oyBZCfof+nqvvVwQfQBTsw5amIqUPmz
-         ubx+A9LtyP1Ro3WQDxXtYFS7AhpcviWzpv8pCxsLLWNzCzkBkhez+usMwvDSEIJTDPt+
-         3HsPLPVd9KfW+DVFaLmvs2JxZEWVyzLmY3uy+HvIDeQCzF7+TOzPKNOTOZZ2sS5ujbMJ
-         +XRuCjRe3dLNZacsyaro4Gb/IMyD6lfvaRn3aPuO8VbdyeLyDGzjvXbMINpLfJ3DlmZ8
-         07qQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=5H7/Fvjl+tfuHjPjglqWwE/CIL8OBvG7qlxA8tf9Xic=;
-        fh=Xzs17svg9aC0nQbEkyJJzK3sKNYam3v1vNLaxC9Ztg4=;
-        b=P2U0fGzURGjEENdE4tShwh8dJBt0aJB9k5LfMwJf16TUBsxuxkK1334NRAsLMgiPtj
-         8KhudwkGxvzrM6m3LH6nl3rUZ6nqqwA7skJokgTbaEEpD5iIDuqPxRgc5uq2c2aLKSx/
-         59xyVWRHEzL56ss9wVCVkOI7DAirRDFaOE1MS9qu0G45OjFj5Ub89okn4wRUUruKiRH1
-         jP3l8Hf753cZFQJC29BHgREAM5xlGPUdg1jsWXyl91KGxQkQxwR44qmBnMh202KXXF6v
-         FVkFYNR8rwwKwQlcyDBeBAZICeSSwJh9gD4rPrQexF8TdRrKErb7VPl2OWckTYOkFo2P
-         /j5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=G6jfmY/h
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c59f95a796eso77395366b.1
+        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 19:00:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797992533; x=1798597333; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5H7/Fvjl+tfuHjPjglqWwE/CIL8OBvG7qlxA8tf9Xic=;
-        b=XHk0z7KuvncprQMwg3WohO+lrnYclB5X9Ae5bSWXghZoATHjaPdDEt/lArFRJIUjRJ
-         pSFclFLMV7wuLeiz3gT76LVBA1tGzuKVsuG77K3RhAg9LlMM/xTg/9BX15P2ih9UVcls
-         SBSxQAeIMBJJNt4C3riGz8DLwOUE07J+mBG4ct8DVe5HZMS8DAG6AQtWu/4gKF7P8F6f
-         yrE3iZ1AJ1Q7fww/1CFvlcD1KOuNrEb/F/F2l0PEb95xN1+d/6956bETD+MaKeK8sW7I
-         Wr11dQsvKHeCqngTaJrdAQ1UEdGGlcbv7l+xEMSgFOV1vTeH3mhj2WMOloJraOd/l6+5
-         jeig==
+        d=bairaktaris.de; s=google; t=1797994854; x=1798599654; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+        b=G6jfmY/h+96j19Nv1Z5HBT6WUo0H689lAQeAs1hd71jsoOrdywiEpw8+zpwUgZlCev
+         0uecnu1ZaQLLlu0GmybNy1VjzaC0P1H6+Avm+5gQyg/M96B+5recieKtpdZFLjeJzyYi
+         yooG01NQplthuBIELNUS/J3XDvLbWi9EYcX8Vxlv6pmfW6DTk2GQQ6w6TJjbz7PfldrE
+         i857UYnnayWU0Gk+pvTuGdRhYUM9J7ARp94rMEeq2tKPOOJsWTt6WDXu/l4cs9bQOFYL
+         fqSVpBtM+Lo/NqxYMRYHHLMVijz0Vb4WEORWNpLFdtWV9WK0L3dvPs4A5p44saqgFdd3
+         R2lA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797992533; x=1798597333;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5H7/Fvjl+tfuHjPjglqWwE/CIL8OBvG7qlxA8tf9Xic=;
-        b=GsloTAYaMlXiVhD+YlLL7JXEVHaIqtOH/unUSLe7vvUCwmtWxXhTJjmeXLtpr0Tf+O
-         oj9pxAN9Gk1k+kDzS465RYAxsfabKpVyZAFCHi8LZrgBQqmEuz0JXxdu8zcKel1XhD9B
-         GaQgAL5imEbQ1xciG9OGEvTrJIF6qPDigFDxqWweQ1ioeLcORr5ycxGFc8Mf/z6zVfaA
-         v7R30XKifxAFMUeHZ01Ay41qYqEwU5VOvrYwT/aNpX76dlUz2u7Ptf20AgX2LA1YKXW0
-         8SBd1BtUNR5+LUHUKevggvr1W3eP18UdVBrexkrs16Vr8NmTmHP0SaWo/i8UE0Yy7Dy0
-         5CUQ==
-X-Gm-Message-State: AB4q+uE0zv3mZARXnZ+Q4uVdb8C8M5WUdHvyQHVnlMbbe9c2Yt0l91Ww
-	yJ0P81tKnkB94w1Az4WgYdepHZqX68ALcVw78MzSJFAwdXi2yCgdV+MAhbl0/op/omO29cpGyBs
-	jlzy+rRuXtY9VCucZKj395pvbAkRozes=
-X-Gm-Gg: AZFdTZcmRySnZPZgeDP0oNpP3yfOpmRrJDQspY6ha9U4iPW7WqkXDNm7svQCMbYKaMz
-	rgAEgpkgrTtdjOlTru0fNwpiRutrwH0uNjBtp0SnxxzvX30hSrNzLExFMHu+jPF1FOUGH3EWhb7
-	xRRkpabEGkUP1Z2EGRTxqIVw7wd73ONZbwgrpIgINi+Rxt7A5tsQ5t6a+vnobA3Z31F63SXXKxJ
-	pqWu1xTcgq5LAWBKJ9wAkG/sOOQfsqFRMcxow1CzaK1VZMjShUeaJ21R0sL6HZrg0DsY8D2/Tvl
-	9zaRL4Zi7jM7j1hkb0jYuXLeSNg+BJYKa+OQ7BFNwJGHtehIs9Ot9QkY5wpSCse2M92C4UG6GK3
-	tLsAmpUgpq+nf1EXyYL23NmAUqulv8Ld9i66fAatkV1HfReN6O7qZQ02r76rkuKzo8Llokh9vnB
-	rPqwb9oQNuhiFTDcTYLQTvBmZeNODcJA3qfziE7KYjSStQGaphSa8MUVVikK+7
-X-Received: by 2002:a05:6122:6602:b0:5f0:31ba:8f39 with SMTP id
- 71dfb90a1353d-5f1f4bc0fb3mr1645767e0c.17.1797992533482; Tue, 22 Dec 2026
- 18:22:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797994854; x=1798599654;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ORRtqb0kuKy/vrq6J//1ZzlkchhRQy2rZENTUmc1b5o=;
+        b=ZM7gntgYv/jFI5b7zBOmtbEa97LXijOCgvzA8AuSNSscN4ceCb5IBjVJ3kou/rAfEp
+         5g8/q0j27Dy/qG/EVkTJ49eaOa6G80q/bLNMwHL5xJqF4sKDblxVXP79pQVIhmGu53H+
+         cn9l/yMktLhqWyVZv4tBVFWmrj16dhTkPddpnxe9/vpF+lVqBJIrGf0nxdO9+Y0HQVoV
+         Y2w6BssJXnkFalAPw8ktMKDf9bAQ4cyOxZFSi4fjn6lqbm6LH73AcwYSFb4noauJwAOc
+         pv1Mm4Nt54uF9C2+UrmxxV5iZdmllJzdgvssKlpzZymfyXWxm+n/na8Ccxd+o5HIc1wg
+         RQ3g==
+X-Gm-Message-State: AB4q+uEk/UC0ToxPO9iKnpgoQcDA/tNOONcIsSA89+143AB2lHRuI+DN
+	8mMYb6ca3yErrtYAKiY1omuORhKuXgPoTfKHSU23IwuRbVK9hIbgjF1rmYdzHlQak43dqaiX6JX
+	x50x9lFnN
+X-Gm-Gg: AZFdTZeackunxTSotiPfRjqb0xYs7AFDMi25MQYh1G0c1thMEqtiIAayzpKlb9wKBvK
+	6eJ7P3B9oAaoxoXDf4SnKMm22AQVQWt9awgWcQdbNKdvhbzOEKX0o1eheFSX0SjCqKtRGDYNZzH
+	uraoNiRfKlJHmRIMs5jEUUN9c0ArVden05TbSrZeLn9v0CdmuL6XoTauPtSDz4IboUooeXSpP8c
+	3mMmTk2Un+UPcs0y9kudDgs3QqTMVA1w4DauKsScvnBhMCEXN93JshX8Fl3IdqDBEFgFH4iWnkQ
+	YYMJ9Sj4GXbVJ3CWvaldIMo/79qxTl7ZheTDpExiPI9CeQZDUcXCAhrOnZqOStqRjnGA8bUqQrN
+	gZqeRYtQymb7RA2WVOeZ/DLoY0nSeDQokBFMtNsXMH1WdzzkXS7ZOGyik7YYhv9XT1qNKiKLRt5
+	P3UjSY87tW/QsfQk4TLz4TlXnNjUbjxl4TkKimEKY9utSxnii1PDPO4Zu3MkyGYtOx+jT5z3Iee
+	Hc732omhaRQ2u+7yKkbr2VGX0n1h3truy1IRnjWlcH6TR2wOVSXdoDmeBN25I+jRepI8WZnxml/
+	Uf3s+f4yMj+Gy/6dvYcsHr5AuibrP3yThwBTGa32DeZe/fD83tagFGH1zDD9hG3y00vLe3/KNbK
+	bdW/iX3LZhAvecCR1gd6t8vbDwd4Zdx6p34QplAadtIE98QNUtI230SXGB1vIbFzjHAot2JGPDr
+	iBg8RNROMgGQZVfCBDuJxdKplP8/ZjRD7cR4m7JkAFSKorO/0/Er4khdNwc96Eo6fLsbVPuBwz6
+	pZxeKbOdF/dm/mOnV5ju5qj7unjeIjhuD+yQPxafO8yiALQFqFqIgmtWXI0PGWQK9s2XxBupKkv
+	aPPd+DxjDSZaTHDfRHWxKUgBux4X8DHCrQ==
+X-Received: by 2002:a17:907:1ca4:b0:c54:9fc0:dfc9 with SMTP id a640c23a62f3a-c59ea80262fmr298826066b.13.1797994853683;
+        Tue, 22 Dec 2026 19:00:53 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a663265sm290831166b.84.2026.12.22.19.00.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:00:52 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	ath12k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Karthikeyan Periyasamy <karthikeyan.periyasamy@oss.qualcomm.com>,
+	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
+	P Praneesh <praneesh.p@oss.qualcomm.com>,
+	Sriram R <sriram.ramachandran@oss.qualcomm.com>,
+	Tamizh Chelvam Raja <tamizh.raja@oss.qualcomm.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Manikanta Pubbisetty <quic_mpubbise@quicinc.com>,
+	Pradeep Kumar Chitrapu <quic_pradeepc@quicinc.com>,
+	Venkateswara Naralasetty <quic_vnaralas@quicinc.com>,
+	Muna Sinada <quic_msinada@quicinc.com>,
+	Sowmiya Sree Elavalagan <quic_ssreeela@quicinc.com>,
+	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
+	Jouni Malinen <quic_jouni@quicinc.com>,
+	Ramya Gnanasekar <quic_rgnanase@quicinc.com>,
+	Carl Huang <quic_cjhuang@quicinc.com>,
+	Maharaja Kennadyrajan <quic_mkenna@quicinc.com>,
+	Sathishkumar Muruganandam <quic_murugana@quicinc.com>,
+	Sven Eckelmann <sven@narfation.org>,
+	Gaole Zhang <gaole.zhang@oss.qualcomm.com>
+Subject: [PATCH ath-next v5 00/15] wifi: ath11k, ath12k: RX fixes
+Date: Wed, 23 Dec 2026 04:00:34 +0100
+Message-ID: <cover.1797994596.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,86 +122,93 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Christopher Griffin <christophergriffin05@gmail.com>
-Date: Tue, 22 Dec 2026 20:22:02 -0600
-X-Gm-Features: Aa3M54rotSgK2XYi5rqdHb6_8Kek2PAHd3FqUy1Z0MiPS3MgEozTmBhc4bG5kZ4
-Message-ID: <CAKobHXBh_V7AbbFSdTs5NvEepYZzr9M9ZfF8pekiAb=icotH=Q@mail.gmail.com>
-Subject: ath11k/ath12k: which of my pending patches to look at first
-To: Jeff Johnson <jjohnson@kernel.org>, Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Jeff, Baochen, Rameshkumar,
+RX fixes for ath11k and ath12k. I found them in a code review with an LLM
+(Claude).
 
-Thanks for taking "wifi: ath11k: read a station's TX rate and
-durations under base_lock", and to both of you for reviewing it.
+1/15 and 2/15: the drivers took a frame with a wrong checksum as good when
+the hardware does not look at that checksum. An IPQ8074 access point
+answered 50 of 50 ICMP echo requests and 50 of 50 fragmented UDP datagrams
+with a wrong checksum, and none with 1/15.
 
-I have sent a lot of patches since October, and about fifty of them
-are still open in patchwork without a review. They come from bugs on
-Arista access points that I run OpenWrt on (IPQ8074 with QCN9074,
-IPQ6018, IPQ9574 with QCN9224). I know that is a pile, so in case it
-helps, these are the ones that matter most, in the order I would look
-at them. Baochen, Rameshkumar: a review of these, when you have time,
-would help more than anything else.
+3/15: with frame_mode=2 a station can send under any source address. An
+ath10k station in 4-address mode sent 200 broadcasts with a forged
+source, and all 200 reached the bridge of the IPQ8074 access point. With
+3/15, 0 of 32 did.
 
-1. wifi: ath12k: hold a freed REO queue buffer for a few seconds
-   The hardware still writes a REO queue descriptor into the buffer up
-   to 1.4 s after ath12k freed it, when a client leaves and joins
-   again under load.
-   https://lore.kernel.org/all/20261207-b235-reoq-v1-1-464bd0e2ff6a@gmail.com/
+4/15 to 6/15: flags of one MSDU stayed set for the next one of the same
+reap.
 
-2. wifi: ath11k: don't enable uplink OFDMA or MU-MIMO on IPQ6018 APs
-   With the linux-firmware build, an IPQ6018 AP stops transmitting,
-   beacons included, for 0.6 to 0.9 s after a trigger frame that the
-   station does not answer.
-   https://lore.kernel.org/all/20261203-ath11k-ipq6018-ap-ul-mu-v1-1-5099c997afd5@gmail.com/
+7/15 to 9/15: RX buffers and link descriptors leaked. 8/15 and 9/15 need
+a fragment behind an entry with an error, or one that is received during
+a CAC.
 
-3. Channel switches, three patches:
-   wifi: ath12k: stop every AP vdev before a channel switch starts them
-   (no beacons after a switch with several AP vdevs on one QCN9274)
-   https://lore.kernel.org/all/20261214-b4-ath12k-csa-stop-ap-vdevs-v1-1-d33eeffc1eba@gmail.com/
-   wifi: ath11k: stop every vdev before starting them on a new channel
-   (TX rates collapse after a switch on IPQ8074 until a radio restart)
-   https://lore.kernel.org/all/20261029-ath11k-csa-stop-vdevs-v1-1-4f7c94422a66@gmail.com/
-   wifi: ath11k: set the group keys again after a channel switch
-   (group frames stay under the old key index, so a station that joins
-   after the next group key rotation cannot read them)
-   https://lore.kernel.org/all/20261129-b4-ath11k-csa-group-keys-v1-1-63fbdb792656@gmail.com/
+10/15 to 15/15: missing checks of what the descriptors say (10/15, 11/15,
+13/15, 15/15), a wrong DMA direction, and a debug message that reads a
+freed peer. I know of no firmware that delivers the descriptors the four
+checks are for.
 
-4. Firmware recovery on ath12k, two series. They keep ath12k from
-   using freed ring memory and NULL bank profiles while a recovery runs
-   or after it fails.
-   "wifi: ath12k: send no WMI command before the firmware is ready" and
-   the three patches after it:
-   https://lore.kernel.org/all/20261210-b4-ath12k-recovery-ce-rings-v1-1-013c29fd2719@gmail.com/
-   "wifi: ath12k: do not put a bank profile after a failed recovery"
-   and the patch after it:
-   https://lore.kernel.org/all/20261210-b4-ath12k-failed-recovery-v1-1-397dbb30dd20@gmail.com/
+I tested 3/15 and 8/15 to 10/15 with KUnit tests around the driver's own
+dp_rx.c, in QEMU with KASAN and lockdep. The cases for these bugs fail on
+v4 and pass on v5.
 
-5. The country after a firmware recovery, ath11k and ath12k. The access
-   point chips come back in the firmware's default country.
-   https://lore.kernel.org/all/20261208-b4-ath11k-recovery-country-v1-1-3b7971706f24@gmail.com/
-   https://lore.kernel.org/all/20261210-b4-ath12k-recovery-country-v1-1-ffca166da234@gmail.com/
+I used Claude (Anthropic) to help write these patches.
 
-Jeff, five more patches already have a Reviewed-by from Rameshkumar or
-Loic, in case you would like to start with those:
+Changes in v5:
+- 3/15: v4 also dropped the 4-address frames from which hostapd learns
+  that a station wants WDS, and such a station could stay without its
+  interface. They go to mac80211 now.
+- 3/15: compare the address after base_lock is dropped, and access
+  use_4addr_set with READ_ONCE() and WRITE_ONCE() (Sashiko).
+- 8/15, 9/15: new. 10/15 returns the link descriptor too (Sashiko).
+- 13/15: corrected the message, 14/15: corrected the Fixes tag (Sashiko).
+- v4 14/14 (monitor reap timer) is gone, Gaole Zhang has posted a fix:
+  https://lore.kernel.org/r/20261216093803.696747-1-gaole.zhang@oss.qualcomm.com
+- Shorter commit messages, rebased.
+- v4: https://lore.kernel.org/r/20261206164412.2654357-1-julius@bairaktaris.de
+- v2: https://lore.kernel.org/r/20261128172220.922376-1-julius@bairaktaris.de
+- v1: https://lore.kernel.org/r/20261122210525.2076058-1-julius@bairaktaris.de
 
-   wifi: ath11k/ath12k: don't bit-reverse the firmware's PPE thresholds
-   (two patches, Rameshkumar; they still carry the Assisted-by trailer
-   he said is not needed, and I can resend them without it)
-   https://lore.kernel.org/all/20261104-ath-ppe-thresholds-bit-order-v1-1-0f569106cbc4@gmail.com/
-   wifi: ath11k/ath12k: simplify copying a peer's PPE thresholds, v2
-   (two patches, Rameshkumar)
-   https://lore.kernel.org/all/20261110-ath-peer-ppe-thres-loop-v2-1-fced87507920@gmail.com/
-   wifi: ath10k: don't arm the scan timeout for a scan that did not
-   start, v2 (Loic; resent on its own, so that it no longer waits for
-   the two ath11k patches of my 5 November series)
-   https://lore.kernel.org/all/20261222-b4-ath10k-scan-timeout-v2-1-fd2b443d0d0a@gmail.com/
+Julius Bairaktaris (15):
+  wifi: ath11k: only trust the RX checksum of a frame the hardware
+    checked
+  wifi: ath12k: only trust the RX checksum of a frame the hardware
+    checked
+  wifi: ath11k: drop decapped frames with a source other than the
+    station
+  wifi: ath11k: clear the crypto flags of the receive status for each
+    MSDU
+  wifi: ath12k: clear the crypto flags of the receive status for each
+    MSDU
+  wifi: ath12k: clear RX_FLAG_8023 of the receive status for each MSDU
+  wifi: ath11k: refill the RX buffers of a reap that completed no MSDU
+  wifi: ath11k: decide for each REO exception entry whether it is
+    dropped
+  wifi: ath11k: return the link descriptor of a dropped RX fragment
+  wifi: ath11k: check the pdev id of an RX buffer cookie
+  wifi: ath11k: free the rest of an MSDU whose length ends early
+  wifi: ath11k: fix the DMA direction of a reinjected RX buffer
+  wifi: ath11k: check the RX error codes before counting them
+  wifi: ath11k: copy the peer address for the RX debug message
+  wifi: ath11k: drop a raw MPDU that comes in several MSDUs
 
-The rest (monitor mode, noise floor, stats, warnings) can wait, and
-please drop any of them you don't want. If it is easier, I can resend
-any of them rebased on current ath-next, or split into smaller series.
+ drivers/net/wireless/ath/ath11k/core.h        |   2 +
+ drivers/net/wireless/ath/ath11k/dp_rx.c       | 367 +++++++++++++-----
+ drivers/net/wireless/ath/ath11k/dp_tx.c       |   2 +-
+ drivers/net/wireless/ath/ath11k/hal_rx.c      |   3 +-
+ drivers/net/wireless/ath/ath11k/hw.c          |  22 ++
+ drivers/net/wireless/ath/ath11k/hw.h          |   1 +
+ drivers/net/wireless/ath/ath11k/mac.c         |   2 +-
+ drivers/net/wireless/ath/ath12k/hal.h         |   1 +
+ drivers/net/wireless/ath/ath12k/wifi7/dp_rx.c |  10 +-
+ .../wireless/ath/ath12k/wifi7/hal_qcc2072.c   |  11 +
+ .../wireless/ath/ath12k/wifi7/hal_qcn9274.c   |  12 +
+ .../wireless/ath/ath12k/wifi7/hal_wcn7850.c   |  12 +
+ 12 files changed, 333 insertions(+), 112 deletions(-)
 
-Thanks,
-Christopher
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.53.0
+
