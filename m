@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028526;
-	b=fTh0ot5bEpkJH2cZj9rvtXDz6RrpzTebUagV/b7FMkwr1FybCvYmeF+KZ3aR26fuEze7
-	 5dGaTOPS32Ycm492c1q5TauEFWrQX4q+A3ct9FNNhx1gN3j35F/eGGHxYU6m+q4OrsBip
-	 l1qRFYDIbWHANLc16mCt7o4NMmKsJftvbIWAMbWLVDcwSlTCNDt6wKwb0V6KiqI/RnPZh
-	 T2h5zanO55FlOZI0J2Y33zPPRGpnVzNYhNb1j2ASV6dHJRRFCdqS2caDof+hUu3O/59oY
-	 daHpOhFGZ1dP37NAOBSVv9V7T+Tv3hr1cqTfebQg4895mnBhxH4iURHl6hqmedcUuhg==
+	t=1798028527;
+	b=ykJb7Jvuib0Ict4K61na62cihTe9unwDl/NK/NFYMrTp+UdE7G2j3jalxe8TsOUvm7b+
+	 5JUqIy2hhTt90maRhHSdTj2ng7GOP4QOjHyAHQNn9B5AHAdBGdLN7tVpwgZqBHk2Qmu60
+	 IXWgiXuHg+3U098XkRn1kwSYE/BRjaTJEzU5VCy0lDAgVlwKbGL3IxuRTsD8LJTWGjRL0
+	 TL7fTEL32/WRVry1V52HM1n2jPSsUidfRvEOZpl9q/MEyPj1dvwMG4Ry5KUKkvNLZ0N5Q
+	 3HrC1wNBBcb3zEGOxOk4PcxaU5sOyKCmaOeQUdGELwFWdz/KojjUZxfIcUuDcfqO4rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028527;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=jduPV3A5EGYbqFxvKmwOR/D/Q2FtZULAuIEcQFx4BT0=;
-	b=Qmx3HDiydZPztbfLOInXlDa2xwmEWPFFWniNCWamV8RnKGlq6YaFQt2FRVZncqzWmVDU
-	 wBDZws61wpm8lPj/FnKqJGm+zmRUScWKBuGseBo6kECKazm1lcqhExvZztoVUCd7mRHV/
-	 Qa0x9W/kgv6ITwp1OTo+GutH3/gO05jKNczFju/EUHQNq8HxpJ1JuncL7O10IlWyoKErS
-	 dImIBieATcMf7PUoo+cNjgHLur7uqHMwss2ZqXlSOue/dWXGIGRcbgpSVSwYblaPJgVqZ
-	 kIKbN+i5g9WoTiALlEq78KMEWJoMsxJ2Tuo3YzMxSggZgECBahonw9CyDY0B4I7IwYA==
+	bh=ZK2x54kkO9YJsxptFdcPcGvZHoQOtzGah/DVIjxfymM=;
+	b=wZiStEXo6b42+0DFV4Ua0TBnwZ83Rc10lgh7PG3/5V006bDtP1GXxOOgpVaUFI9+4QoG
+	 hZUzWBEpw30PbYr4jRls0FynhseN6ZW/9pGwVTnPW/ivmIHzkYfLKANsx6RRZr6nxBGpc
+	 LKWho/+mW+v4RS5/R6E6ynfvffGALHtasirITkEiKXinCBUufPhhNqd3KPkI1F3CxvyC2
+	 MSYRHjmKBsDS0XHnU96xisbZHX5OAAk3j2l7TojpDxjatwIrBWcmX7/E8VrHDhW0lvW3e
+	 U5/6SMNfC1K4pTe/2XqWxT47krmexRKIxqb6d5/vj4wU6d4g6UeZoasiZt+6Th6XnXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=yCBkxj22;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zhtpP2ei;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57E9A60A6F5F
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:22:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57E9A60A6F5F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A817606CC1B
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:22:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A817606CC1B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=yCBkxj22
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c55ca0025c1so294341366b.0
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:22:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=zhtpP2ei
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59a1620ef2so296883866b.1
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:22:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028525; x=1798633325; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798028526; x=1798633326; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jduPV3A5EGYbqFxvKmwOR/D/Q2FtZULAuIEcQFx4BT0=;
-        b=yCBkxj22fdJ1CDRILayR8lhF0zngtEUT0u7/w8YFufTGLE7M4rrmG9/3/w6+//NEom
-         NsGL16kRqGo/UDOEfWUIqopQ3tB6fl5XO9i97YhjEjR4JIzwJpasbsHFc0/s8MlUSa0c
-         Y6JwJOM9FHWF/3sGHanTdkS8pjQAMd0ZoQvkKqmp7lWQ/Xq6+I+yELyGklCRXFvo8FGM
-         0fUt9wgQb7Qyuw/5/ipYwdK6o2/OkGHJAYyJRyxGbL1Gj9rMrISPmfcYbG1duZL3hTm1
-         0sbj025TmkaKHfiIRWD59P+/9f1pCEiyqjSPCUKskUS1hJGNwUUf+WDhAGOo+INB/xZP
-         hfyA==
+        bh=ZK2x54kkO9YJsxptFdcPcGvZHoQOtzGah/DVIjxfymM=;
+        b=zhtpP2eiDzRb8Ee9mQnUgwbjRZAeuybVZPzogYyB6I7mSVvWFOEbO1lnqjqBLjhcJz
+         KmDmVDFfF5bo8uwRgdTSIbaR1blIp9WTI7bSbRWzjUMFK8GORBsbLTTBqWygWvTtxaK4
+         pSGys5fbX4XmM5UcE4kJBi6uknlTApVW7L3w0r00c35BBS208BHdNZfy8mHd7LU+BKt1
+         yCXy7Ecj+qM9OIZKkPJW+SLnhHHkGZjWKQYcBswDzVkC7FAFp0XiQxx2dI2B9+YEwXBM
+         AzzSmsCBKJYDxtIE1/ESvfU2b6eXyXNlyYRU+t3kvlPKQrSmK/TE3QVx7ClcxvKxbDn5
+         88ww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028525; x=1798633325;
+        d=1e100.net; s=20260707; t=1798028526; x=1798633326;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jduPV3A5EGYbqFxvKmwOR/D/Q2FtZULAuIEcQFx4BT0=;
-        b=slY5e94Ana3N61AZtQX4spvxDolOkbscgLmTcsn2SvQs0FiIq4pjlwQRctMBU35Zbg
-         eA3YHxFebbvd3NOvy+nQ8wGARtujg6ZpL2Q2qtXu/PyM247RFfOdfdLUZoPFeQRKNZKY
-         ZAB16ShwsnNXWd66aLGh7YZglDy/O4FSXwOGrfnWnqC0ZzJ+80iFkA8Iixu/PtI+DZEi
-         XBZJ+47SyfkloIEO6NIyh2sbCCxFQtaO3kQsrkZonhSqkaFlSpBM3ROzg27ZU7QC7jDo
-         EOOMnKnV2hqy6f7Yjiz/vIHoXLNhoSQzRleY6xOS87XIwS+R8dbGPoF3Y4a16LBZuZDH
-         XMtg==
-X-Gm-Message-State: AB4q+uH6SX1LIQV5wg7bcyiDQ+UJbzdsg1ZgldWdaHhW8+rw1BUsbdcB
-	91nQYg3w35IWnsFaPy5ZOcehnNbRfYj2s2oGNuTs6nzazrqSCqGOq2bbmxOvj2P4zw==
-X-Gm-Gg: AZFdTZdoJxZ2dQaw7OJK+cLZOsABrKncDzDIULLOQkXV3D69bAna+CgU2Ftif1OSvL3
-	0QxTW+KPeVDLHI7bP6NZ0dbCqVdFfZgNipenADleei748zZYY0/7/BVLwiKPe8jkEdGZV/NiBS2
-	wQSUYxS4LHV2PmkQgav7RkB57p38qTBIgYqc5TMH+Kl0IA3V+mH0jvqI0jxsNLx47ybeCm0gJRX
-	O7XB3JMR3zuhQ6aeMuSDQQzYaH5S3d/essmiNfRkVjdmg8Tc760G75QLh9B3lkuMpW95VPNOiWS
-	6wAXbByj9m3MMEiiJFFqFUiZ7WKr4UeC34Tj30Gxot6Y0+2ftJIQMP4HtCOZcwqSKxdy/mgnGIj
-	QRFdy0XHXz+ceJ3QkECjBDvTxmjd2uvQkSSQhArUThRq8a7Y+PV/iXUpNY/YB2hWiGD1pPla9OH
-	9IhMxqzHiWn7BCmjkl6xUwwIJqGaLOLuFzE5I6mMZqOaEncjf5hFId+4t8c45uNWhAaR3b8KUQh
-	+XZRuyD2+pT7iMW9dj4hviF1BWRLT2HIR3+n7DBDTt6q4Nip87dVZDbQDKu4cXS7QouI4UZP5GX
-	eSo9RHIjNKc+c7r53FbF2h754je7zKnSg0tM0PqBbERbIgoU3wsEbrpozRvkDwNADayXkDuajpj
-	vN5MfLKdMrCtjaUCNUuInlGakXLdiCAPovJU9ffVLzx1HfHNrE9kuzzbfABIu8CcQlLznIXbO5Q
-	iN2XGC8cPfU+C5L1An1wtG4X2T6Q0CLlwO2/aQO5FsAGNt1EsLx+YVAqnustidtU9U83a+FNsx0
-	Yzk7ITokLl7Et0EGNpep4UB/TqX4+X1LBYjVAH3tPk0LqyTED/9YlvtT+wqYt4k9hKIxTIUK3sf
-	djyLLmfZL7QFI6QvwAAgCPBNWW9u+VoKgw==
-X-Received: by 2002:a17:907:7b8e:b0:c55:822b:18c9 with SMTP id a640c23a62f3a-c59ea805c37mr447088366b.27.1798028524786;
-        Wed, 23 Dec 2026 04:22:04 -0800 (PST)
+        bh=ZK2x54kkO9YJsxptFdcPcGvZHoQOtzGah/DVIjxfymM=;
+        b=nGG4Cn1LhSGofm0Y5pNBCuEhPs50erR82xKrUaRAThERh8qDvB8O3MmThX9ueHRUBG
+         QMkxHBQLnQfs5kcApwcsP17t3oR9NyKH3Wn2qCWDjUaRr78KlBvGaZ5D5Kyn5lWpVN3p
+         NEPF2GFlinWFOAM5ug1kGOUc5oqQs4/cpIjPzd9NCyCiZppYcSohS9jzNaDmp4MzgvbA
+         H1DXoqR1UQ4fEIVW5HeofpBmRSMx7EyCG8ywXX00Cvy8NxLhjhr4e0jkCw+C4yEqMlnH
+         7X7JEOJbL+SP9UZdB0xi5KqH2a7lIdNUQe2VpZ6tZ5Z40GQxYJoZUQSaXig/O6LN6CPW
+         aibw==
+X-Gm-Message-State: AB4q+uHfhKGHsAgPqfsL1ZeHAkF/iJ48juLdwF0WQS4fvuybn9e72RPY
+	lLttw7q20x6C+CbvCCmSGEBwD9dnCT+3V4QIZgY4gT5/BBNwIGHaZtvcYr6MjsnNzg==
+X-Gm-Gg: AZFdTZek8BW+Q1AUiMEBC0XjzqmNWCc23K/xnsVC2vpOs56WJxoUEHf6hEbedVmBCEK
+	/lQy286b4cY5sgjAoA0X0PnBd6bW0hm2FzO5JkLF1cCpmDhviMdpUKZQFcDqnKnHPcfTAxz2mjY
+	sCGvgK3YMIw/jvBVAFeZ8EP5NhHAwgvvAewu3cekFGPWRZ0bnYH757ZOy84FZcpN7Z2LGa+9MQe
+	kiT8PKHWqK2y4Ux6qzIHk/5Zs/4XpZJ2thYL+yOmtXDWcxrxG0Y/tfD3GFBibzpXqHBP0J42BZQ
+	qpNwuwBamGb8osQRetn6DKszZVd04rDIKBB1Tao3JS4Rt5AmVW4IpbdqBTn8uIl0rJL9NE3BCPo
+	ccDrE3KZRNE1QM42vI+UVXZw+rFOI+YCCrzEVt7UPI4ZKIhVTHUpLcJsSsfaaigZnL3RyjjtsFs
+	bZPnuQAvGOSkzQejdgEQftcxjHB2k6vA8vR2CP3tjHLfEiTELnMnmeS07/TbwDiqfGdH2eJQYXI
+	m4kbbH9B2nq+xJa0UZFSchT2kmwmX5Xil/Vc9UE2b5d/G3VhdXC/P5AQP//bBwsXjsRBG5cS0cF
+	iDtiw89vSJ7hcQ2Y3h0+CGcTKv7ZFSOmvaYlmN/h0KCuDSEuIDgrL0XRsKEiUavQd4V+nvhtpGC
+	hHhmjEgqC5hjD39PnkAeGXFKdedOdi1hugPb8kHQ7xP1Fe1iakFo3rT7YFacNWuNN5MOVCOX4K+
+	zmtsh/L7FFiyn/cc+9zwxzUUS15H4W4vfBDbQEU68QLp1WHeZKLibbb7z0981ARNcR8Cv7gG1ro
+	yIt7+Ppp3y/SWO0gj9Y8cmFknJ6c398gm5m6Tzq7D3UI3KeHA/9RvLxAyX88vlehgCCgYG1MLnv
+	+tgj36H0yuKAcwhrgOFD6kQv7Rmfrdsy4A==
+X-Received: by 2002:a17:907:7b9d:b0:c55:fcb3:abd0 with SMTP id a640c23a62f3a-c59ea7f8d0dmr379385966b.27.1798028525944;
+        Wed, 23 Dec 2026 04:22:05 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de1bsm323884666b.81.2026.12.23.04.22.03
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de1bsm323884666b.81.2026.12.23.04.22.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:22:04 -0800 (PST)
+        Wed, 23 Dec 2026 04:22:05 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -106,9 +106,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	Goran Sustek <gsustek@gmail.com>,
 	John Crispin <john@phrozen.org>
-Subject: [PATCH ath-next 08/12] wifi: ath12k: print the probing count of the DL OFDMA scheduler
-Date: Wed, 23 Dec 2026 13:21:48 +0100
-Message-ID: <4ce5568cccb528f06cb4db1e57a574dff197586e.1798009677.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 09/12] wifi: ath11k: trace the whole packet log message
+Date: Wed, 23 Dec 2026 13:21:49 +0100
+Message-ID: <8dd298de668210e963e98745e82ca392f865e6fa.1798009677.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798009677.git.julius@bairaktaris.de>
 References: <cover.1798009677.git.julius@bairaktaris.de>
@@ -123,31 +123,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The line rate_based_dlofdma_probing_count of HTT statistics type 49 is
-filled from the counter of the line above it. It repeats how often rate
-based downlink OFDMA was disabled, and the probing count is not shown.
+An HTT packet log message is a 4-byte HTT header and then the packet log
+header with the log. ath11k_htt_pktlog() looks for the packet log header
+at the start of the message. What it takes for the size of the log is
+the number of missed entries, so the trace event usually has no data.
+When entries were missed it has that many bytes, which can be more than
+the message holds.
 
-Print the probing count.
+Trace all that follows the HTT header, as ath10k does.
 
-Fixes: 9fa60c6d4059 ("wifi: ath12k: Support Pdev Scheduled Algorithm Stats")
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/wireless/ath/ath11k/debugfs.h | 10 ----------
+ drivers/net/wireless/ath/ath11k/dp_rx.c   |  6 ++++--
+ 2 files changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c b/drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c
-index 0714e444302d1..4a102a028a44f 100644
---- a/drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c
-+++ b/drivers/net/wireless/ath/ath12k/debugfs_htt_stats.c
-@@ -4396,7 +4396,7 @@ ath12k_htt_print_pdev_sched_algo_ofdma_stats_tlv(const void *tag_buf, u16 tag_le
- 				  htt_stats_buf->rate_based_dlofdma_disabled_cnt,
- 				  ATH12K_HTT_NUM_AC_WMM, "\n");
- 	len += print_array_to_buf(buf, len, "rate_based_dlofdma_probing_count",
--				  htt_stats_buf->rate_based_dlofdma_disabled_cnt,
-+				  htt_stats_buf->rate_based_dlofdma_probing_cnt,
- 				  ATH12K_HTT_NUM_AC_WMM, "\n");
- 	len += print_array_to_buf(buf, len, "rate_based_dlofdma_monitoring_count",
- 				  htt_stats_buf->rate_based_dlofdma_monitor_cnt,
+diff --git a/drivers/net/wireless/ath/ath11k/debugfs.h b/drivers/net/wireless/ath/ath11k/debugfs.h
+index 859071938a655..d0b0b53c28ddb 100644
+--- a/drivers/net/wireless/ath/ath11k/debugfs.h
++++ b/drivers/net/wireless/ath/ath11k/debugfs.h
+@@ -88,16 +88,6 @@ struct debug_htt_stats_req {
+ 	u8 buf[];
+ };
+ 
+-struct ath_pktlog_hdr {
+-	u16 flags;
+-	u16 missed_cnt;
+-	u16 log_type;
+-	u16 size;
+-	u32 timestamp;
+-	u32 type_specific_data;
+-	u8 payload[];
+-};
+-
+ #define ATH11K_HTT_PEER_STATS_RESET BIT(16)
+ 
+ #define ATH11K_HTT_STATS_BUF_SIZE (1024 * 512)
+diff --git a/drivers/net/wireless/ath/ath11k/dp_rx.c b/drivers/net/wireless/ath/ath11k/dp_rx.c
+index c361472fd40a3..d3d812408b9cf 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_rx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_rx.c
+@@ -1616,10 +1616,12 @@ static int ath11k_htt_pull_ppdu_stats(struct ath11k_base *ab,
+ static void ath11k_htt_pktlog(struct ath11k_base *ab, struct sk_buff *skb)
+ {
+ 	struct htt_pktlog_msg *data = (struct htt_pktlog_msg *)skb->data;
+-	struct ath_pktlog_hdr *hdr = (struct ath_pktlog_hdr *)data;
+ 	struct ath11k *ar;
+ 	u8 pdev_id;
+ 
++	if (skb->len < sizeof(*data))
++		return;
++
+ 	pdev_id = FIELD_GET(HTT_T2H_PPDU_STATS_INFO_PDEV_ID, data->hdr);
+ 
+ 	rcu_read_lock();
+@@ -1630,7 +1632,7 @@ static void ath11k_htt_pktlog(struct ath11k_base *ab, struct sk_buff *skb)
+ 		goto out;
+ 	}
+ 
+-	trace_ath11k_htt_pktlog(ar, data->payload, hdr->size,
++	trace_ath11k_htt_pktlog(ar, data->payload, skb->len - sizeof(*data),
+ 				ar->ab->pktlog_defs_checksum);
+ 
+ out:
 -- 
 2.53.0
 
