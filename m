@@ -1,79 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798041780;
-	b=i5pDQoLDYzuSd53Vitbn2anycFknLXqojuzObmMJ963bIAgmma3nZQ2EnNlSnnbvMZ3z
-	 2nhgP3KeGtXN6tBLaiPMt/nvmM7OBI8tQNw03jl3WByfNki+v3sWT06m7NmDPUXB0k6qT
-	 veVoHhmYj2vwSetKLM9g0UmQtJNWz8qdE/ePt+8zUzb0yyYDIzqs8U+LmSOSYNIeIF1+p
-	 pXuZhluceIU7udq13Fqznv6fyngPyM0fAnD0LqgDFSlCYtg98u7+bPXfN+6FxacBgxmOY
-	 l3VDbABVRDocVvil8P88txHH/uGOb4IYI9HfY8EZ3pEWEQJvPsMirfZD/efnxyit1Cw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798041780;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kivHUf/vlA4l3ute5tJj3OaFK3wIyT+f85QVvdfSd70=;
-	b=xYCODLQHuBhoIyO2iREY2ykr7gl/tPGABOl4xhwZNojuvdM0iVVl4Y2Mt7crNdxBl4hx
-	 oycxszegyRMAbijdJ+AYCPign1Am6nP1Gcgt83caXaEq5h0pxKd/h27PUqFwx8DVsWbOX
-	 hfpG6cOeLqV9naFpCLvs3Kww0lYjN/oUmU/OL/860yM1T5CwZeE9EVTHu7IsTvHEqgCSD
-	 LEcofUx+bZdz5bfjobwJwG3FajZbGYLosv1+3dyDG5nMCV2hqv29hw9MkxVcmNrEIO0vo
-	 P9Uo4myOMZM17/OscjJ9hcvi4dEne2lIynqYbbHMuN8o84rwmAhHL4sHI44bFmKS3Mg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FoXb/+82";
-	arc=fail smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46784606A31F;
-	Wed, 23 Dec 2026 16:03:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoXb/+82
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798041779;
-	b=KR0Hqtr5bB/lg0zxA2iuBJcennI0jpbTELSwh020JW+gV1inIr7PbrJ2taeOrmcSkVko
-	 GMRI6JBDAKARPegLKIDWXOUx7SIzYl0fm9omK0GLfhMGuSYLIXB4sWaRRrwa1Ty9zeowT
-	 djLdGEDjvPjbe14mEKQYqew7ecYrOmzfnKB/Un0U6p8fIO8045UOSoML8SnAB3W5CJCqn
-	 PPLs8VAmz62579d4hW4HVNdUMgeGh92LVTewhli9tTmvIAToqUXB/UNHnDRtdd4NcTRTQ
-	 Cd5IJwPGtAugyDv035GumbMQZ9QogzlnHR/K6ArQQ91Mx2LFO5h09TI2LZXidsWXnrQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798041779;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kivHUf/vlA4l3ute5tJj3OaFK3wIyT+f85QVvdfSd70=;
-	b=bd6/MLGbgSZtTdP+mhbLbprzsFgLnW5O7zrnd1+GJNF4KK6EHEou2WT0DkEsRKJ+GK/n
-	 3l7+mY87OLNnCNtZGAd2hk18SUj6VP+rIAdzrT5cKrEDeH0p6xNsitKc5ptae8dns0AAZ
-	 Drf3Tt6taV1r047VX05ftR+pl9nzmjwGMqPhSXsRqVNYVj/BhBThSEgrnzWXhBt+TJyMr
-	 mENymByW9ZomqMrx5QZcJgADnWPvWI93Ty1zj3r8X0OGuLaUQmzlmsUx6TjcWvLTwxB3g
-	 a70+0JWsfq35ktnXe6BYBvDQ7nG9N8mC618gYeb+uJbhkGFaWJsGHfjcQlwhCDtpnEw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.78.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798042198;
+	b=Xit8oEa9V9tNtgb4kOOP6sBKVEcHx/4DxjY0q/wjUwwb7MLjS19VB8k/PZuxU+Ho+S/M
+	 L1LbcFOri5Yo0JpBI2VgUokc40oXRajdK1ZpoWGAPY3tR8E+Nwb5I7dXYr/Tnk8jCz6oF
+	 fv+gCvnOpEf1/0togPRQyGf+pc4CUjpHlKqf2hAKZYfQrSwJlixhMXbjcXadHGc6yz8nY
+	 etS7Q5Pj6woWrULIVgWeoVtqsLpTClOXrcN5piSM8gRzngp48VyZzi8pwce1pgKWatzU+
+	 5EcarTFSAvGY3nE2vMsc4xZGcs/Ab2xvrO1NiGfKEyB3s6TsTamHSW2JK3U3OyYm6jQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042198;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=higpcRZSVFMhD0j2B+jWvoJT4e45wXSEnjlfThezuyI=;
+	b=PG5JTFtKR7biIzjGcNitycTPRj0LSvxoOStrQ187Kt7fLjH776hZmR4gcBIiwzL6HVnQ
+	 S6RPLeDwOTTDt82Y49scjQPqfqEIqDdDVhzXUbbXEv35A3AOB5X4xvOM/9JowzKXG8TJA
+	 J99Mo2F5T6cAuJ3NXDQ0LbnjystBDmuE3HJFumiB4pqKPRl2nIuX5Yc8UaOs6yQ0/B7Q9
+	 e366nYV7YsBv59qJxbJcKz9JDxGIxSDJ6g0atlKOzBNpp3Ma3cLMhPFt9cTko97m/l7nr
+	 PqeBau3FE/IX7SuHrpYSbe3B/9vnZ/Qcs7OzLLS6HUV5Ap5CYzI31NMBx/17Er1qOCg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=email.cz;
+	spf=pass smtp.mailfrom=email.cz;
+	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=hJ26FIAx;
+	arc=none smtp.remote-ip=77.75.78.210
+Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.78.210])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6EAFE1F000DA;
-	Wed, 23 Dec 2026 16:02:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798041779;
-	bh=kivHUf/vlA4l3ute5tJj3OaFK3wIyT+f85QVvdfSd70=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FoXb/+82gu5Gar5FMvBHrlrSTld/7E+lKhIR9uAPyJ7z5Pvpigvue4WcfUzx7pvL+
-	 9g67+B7lPASezsClx6qWGkOvcOwFl4rUGzfsREt6t6/bo4vyS5GvK9I1NzfE3AwUt5
-	 MdIDtuSQGomV0aDyOJRIrRgYlOtEY3UifAt9mMxq8hpyh2K9znD1XlTIpUrRETLXWR
-	 /Ss8eaLseLSgCPG0djJVtRC7UYhI1+Vhp+eI+uWK7yR2jTK9aeokBaEkn4VkRO8bDh
-	 wsbR60jnZmPS3Gyjlt+KanhuI45Ke2ty6IjaBazAlX+qjDT6XENtcEin3CZ4NQjRSs
-	 S+B8RGyikxJPQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC41657012;
-	Wed, 23 Dec 2026 16:02:58 +0000 (UTC)
-From: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Date: Thu, 24 Dec 2026 00:02:56 +0800
-Subject: [PATCH wireless-next v3 1/2] wifi: mt7601u: write
- MT_BEACON_TIME_CFG on TSF enable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8EB606A334
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 16:09:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8EB606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=hJ26FIAx
+Received: from email.seznam.cz
+	by smtpc-mxd-5dbf88b787-cbvv8
+	(smtpc-mxd-5dbf88b787-cbvv8 [2a02:598:128:8a00::1000:a11])
+	id 6fef233c911b91966f61ad24;
+	Wed, 23 Dec 2026 17:09:23 +0100 (CET)
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1798042163; bh=higpcRZSVFMhD0j2B+jWvoJT4e45wXSEnjlfThezuyI=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	b=hJ26FIAxZKMX1TVJiLC04rjfGRleLRvu5OQTiH+mlx0RaYFz9Ta+yUBu7UdKNY1S3
+	 F7dEjQIwKhVEdGPjrkCBEWgcYGocQDWqR2Aq7kLai91wEGIxoemJG/M61TaR5mDckL
+	 XZQm6b7VF5pnv3Rd8WQNoDJGXxYWNFCM56cN96+uTvyScAr7eIQL1U85e25p40uAL+
+	 VO7CubSOfmSedFz3+Bk2lY2VOUVy9974PNe3Xv/P1BJlQP2BicgV2bpqh6elR7+j0i
+	 VmyH4GvDyy3ioqqz8NsOVqzt8wQy7pNjWPduHXWljiB7h/L5xHwyqb9GetPW3GiayM
+	 gzUCDMjd1FNZw==
+Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
+	by smtpd-relay-5dfd47847-k67kg (szn-email-smtpd/2.1.9) with ESMTPSA
+	id 85229a5d-475c-4b61-8c4d-d8ede4f2c382;
+	Wed, 23 Dec 2026 17:08:57 +0100
+From: Tomas Paukrt <tomaspaukrt@email.cz>
+To: jjohnson@kernel.org,
+	loic.poulain@oss.qualcomm.com
+Cc: linux-wireless@vger.kernel.org,
+	ath10k@lists.infradead.org,
+	a.bondar@8devices.com,
+	felix@kaechele.ca,
+	david@ixit.cz,
+	mick@yoxcu.de,
+	Tomas Paukrt <tomaspaukrt@email.cz>
+Subject: [PATCH ath-next v3 0/5] wifi: ath10k: make USB support work for QCA9377
+Date: Wed, 23 Dec 2026 17:08:29 +0100
+Message-ID: <20261223160835.23435-1-tomaspaukrt@email.cz>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,112 +74,66 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-mt7601u-ap-mode-v3-1-85e71a813470@proton.me>
-References: <20261224-mt7601u-ap-mode-v3-0-85e71a813470@proton.me>
-In-Reply-To: <20261224-mt7601u-ap-mode-v3-0-85e71a813470@proton.me>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Felix Fietkau <nbd@nbd.name>, Johannes Berg <johannes@sipsolutions.net>, 
- Kalle Valo <kvalo@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Veltos-Core <veltoscore@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798041777; l=3094;
- i=veltoscore@proton.me; s=20261208; h=from:subject:message-id;
- bh=HmXGkRAiMZcSbbNqoLVphIoSlGnISlM5y8X4/I/1kIU=;
- b=AG3oXhPEE/hGq+Sqf0Vn72HrrB7vLhiaA/umz9XrNYPk0LWju6Oy+egqMmjVB88bZfqcwwS5W
- K0EKDA4HbBpCLoK9RUQXnrXp48rZMn5vjGiu62DdawNo8ppW5lITa5v
-X-Developer-Key: i=veltoscore@proton.me; a=ed25519;
- pk=eVwJgZqZkdElt45bqpJ//w9AtRhTrkiLwaeIzeV08QM=
-X-Endpoint-Received: by B4 Relay for veltoscore@proton.me/20261208 with
- auth_id=1796
-X-Original-From: Veltos-Core <veltoscore@proton.me>
-Reply-To: veltoscore@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Veltos-Core <veltoscore@proton.me>
+The ath10k USB support has been marked as experimental and incomplete
+since it was added. This series makes it work for modules based on the
+Atheros QCA9377-7 chipset like 8devices Blue Bean or SparkLAN
+WUBQ-159ACN.
 
-When enabling the TSF timer in mt7601u_mac_config_tsf(), the updated
-MT_BEACON_TIME_CFG value is computed in a local variable and never
-written back to hardware.
+The main obstacle is that the firmware of a QCA9377 USB target can be
+started only once. It does not accept BMI commands while running, and
+the only way back to the boot loader is a cold reset, which makes the
+target leave the bus and enumerate again as a new device. Patch 3 keeps
+the firmware started during the registration running until the device
+is unregistered and resets the target instead of restarting the
+firmware in place.
 
-Write the configured value to MT_BEACON_TIME_CFG and select STA
-infrastructure sync mode (SYNC_MODE = 1) rather than free-running
-AP mode (SYNC_MODE = 3) for the existing STA path.
+Patch 1 fixes key installation timeouts and is not limited to USB.
+Patch 2 fixes WMI command failures during the driver unload. Neither
+depends on the rest of the series.
 
-Now that hardware writes actually take effect:
-- Guard BSS_CHANGED_BEACON_INT on a non-zero BSSID and positive beacon
-  interval so suspend/resume reconfiguration does not re-enable TSF on
-  an unassociated STA interface immediately after BSS_CHANGED_BSSID
-  disables it.
-- Reject interval <= 0 on enable, clamp interval to the 16-bit 1/16 TU
-  field limit (4095 TU) to avoid wraparound to zero, and skip writes on
-  a failed (~0U) USB register read.
+Patch 4 adds the USB device ID for QCA9377-7, whose hw_params have
+already been merged, and patch 5 removes the experimental status.
 
-Fixes: c869f77d6abb ("add mt7601u driver")
-Signed-off-by: Veltos-Core <veltoscore@proton.me>
----
- drivers/net/wireless/mediatek/mt7601u/mac.c  | 16 ++++++++++++++--
- drivers/net/wireless/mediatek/mt7601u/main.c |  4 +++-
- 2 files changed, 17 insertions(+), 3 deletions(-)
+Tested on QCA9377 hw1.1 USB with the firmware version 0.0.0.111.
 
-diff --git a/drivers/net/wireless/mediatek/mt7601u/mac.c b/drivers/net/wireless/mediatek/mt7601u/mac.c
-index ca9cf628e..319c96446 100644
---- a/drivers/net/wireless/mediatek/mt7601u/mac.c
-+++ b/drivers/net/wireless/mediatek/mt7601u/mac.c
-@@ -266,7 +266,14 @@ void mt7601u_mac_set_short_preamble(struct mt7601u_dev *dev, bool short_preamb)
- 
- void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
- {
--	u32 val = mt7601u_rr(dev, MT_BEACON_TIME_CFG);
-+	u32 val;
-+
-+	if (enable && interval <= 0)
-+		return;
-+
-+	val = mt7601u_rr(dev, MT_BEACON_TIME_CFG);
-+	if (val == ~0U)
-+		return;
- 
- 	val &= ~(MT_BEACON_TIME_CFG_TIMER_EN |
- 		 MT_BEACON_TIME_CFG_SYNC_MODE |
-@@ -277,11 +284,16 @@ void mt7601u_mac_config_tsf(struct mt7601u_dev *dev, bool enable, int interval)
- 		return;
- 	}
- 
-+	interval = min_t(int, interval,
-+			 FIELD_MAX(MT_BEACON_TIME_CFG_INTVAL) >> 4);
-+
- 	val &= ~MT_BEACON_TIME_CFG_INTVAL;
- 	val |= FIELD_PREP(MT_BEACON_TIME_CFG_INTVAL, interval << 4) |
- 		MT_BEACON_TIME_CFG_TIMER_EN |
--		MT_BEACON_TIME_CFG_SYNC_MODE |
-+		FIELD_PREP(MT_BEACON_TIME_CFG_SYNC_MODE, 1) |
- 		MT_BEACON_TIME_CFG_TBTT_EN;
-+
-+	mt7601u_wr(dev, MT_BEACON_TIME_CFG, val);
- }
- 
- static void mt7601u_check_mac_err(struct mt7601u_dev *dev)
-diff --git a/drivers/net/wireless/mediatek/mt7601u/main.c b/drivers/net/wireless/mediatek/mt7601u/main.c
-index 05ba43e19..9e471f0a1 100644
---- a/drivers/net/wireless/mediatek/mt7601u/main.c
-+++ b/drivers/net/wireless/mediatek/mt7601u/main.c
-@@ -160,7 +160,9 @@ mt7601u_bss_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 		mt7601u_wr(dev, MT_LG_FBK_CFG1, 0x00002100);
- 	}
- 
--	if (changed & BSS_CHANGED_BEACON_INT)
-+	if (changed & BSS_CHANGED_BEACON_INT &&
-+	    info->bssid && !is_zero_ether_addr(info->bssid) &&
-+	    info->beacon_int > 0)
- 		mt7601u_mac_config_tsf(dev, true, info->beacon_int);
- 
- 	if (changed & BSS_CHANGED_HT || changed & BSS_CHANGED_ERP_CTS_PROT)
+Changes in v3:
+- Rename install_key_wmi to has_wmi_key_complete and comment the HTT
+  completion, no functional change (patch 1)
+- Mention WCN3990 and the 10.x firmware in the commit message (patch 1)
+- Add review and test tags
 
+Changes in v2:
+- Complete key installation on the WMI event for all buses and stop
+  completing it on the HTT security indication once the event has been
+  seen (patch 1)
+- Use ath10k_is_usb_bus() instead of a new bus_params field (patch 3)
+- Add a comment to ath10k_core_unregister() (patch 3)
+- Drop the hw_params patch, already merged
+- Add review tags
+
+Tomas Paukrt (5):
+  wifi: ath10k: complete key installation on WMI event
+  wifi: ath10k: usb: set soft_unbind
+  wifi: ath10k: usb: start the firmware only once
+  wifi: ath10k: usb: add device ID for Atheros QCA9377-7
+  wifi: ath10k: usb: remove the experimental status
+
+ drivers/net/wireless/ath/ath10k/Kconfig    |  5 +-
+ drivers/net/wireless/ath/ath10k/core.c     | 36 ++++++++++++-
+ drivers/net/wireless/ath/ath10k/core.h     |  9 ++++
+ drivers/net/wireless/ath/ath10k/htt_rx.c   |  5 +-
+ drivers/net/wireless/ath/ath10k/hw.h       |  1 +
+ drivers/net/wireless/ath/ath10k/mac.c      | 12 +++--
+ drivers/net/wireless/ath/ath10k/testmode.c |  6 +++
+ drivers/net/wireless/ath/ath10k/usb.c      | 59 ++++++++++++++++++++--
+ drivers/net/wireless/ath/ath10k/usb.h      |  1 +
+ drivers/net/wireless/ath/ath10k/wmi.c      |  4 ++
+ 10 files changed, 127 insertions(+), 11 deletions(-)
+
+
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
 -- 
-2.56.1
-
+2.43.0
 
