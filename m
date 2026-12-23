@@ -1,64 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045122;
-	b=c25hPwUYtqF6XWtU+GU5UWeI79EcbGtAa3LviDquV3TbFpHchjUPUkKI3AAJj5vW1ni0
-	 wOOcIAqceWPGEa8IsqajYexeEgA6NrAHROxRtwQ+o4THocB8coqQaAlH4ebeOGO6dzrcs
-	 bL7a9SIe0QCnQPU3shhaj+PtGT9xNQ/DrrfN+Jz1Nml14puRn57u/icBk+NuPpLS9G3v9
-	 HVqXJg70FFAtkPNm4oXi36STMhDoP9na0eAT+hX9KGkgpSK77A8tlQJGJjycfjdKw9atf
-	 V1AJHbnuvFxfcUXgaCy6BefEVB5e32aYji1BJzVMZTPevz07Z9PF3kVtdPRW8dt/cPA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045122;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=unmaHTUQ9AFm8lTUt/XwlNZ/Szi2T83ry9TZvSH2/0I=;
-	b=UhPgtMuNL0yPJ3uZ6ExhLxmDLKq2zqSodvaE+ARJPUOKo10YNvZ7PR/yW/yApxRpCyux
-	 ewPlHXediLKCJZKxJl/YZeBvAbDwtCTZ/Er4s6DPW2h+uHl4ShEAhfOVQQ63xWV4GQ2+L
-	 8rmztAKFJWTYCcMLF3RCnJOCjdDb0N2K/8vRcjMpDIhXBw0SBM90a6Z7ET7gFa50m2VMe
-	 QgJry7t9i3rMjJPeYGlQQSYWg4YDzWqEr+fGPX+kXrPKpAyxN13lDFK1CA6HJtWBhMBxD
-	 YhBEIJz8d6gXna/By7YOy0BvSi/HQ0uohHit8tXgOAsv4nywbWjAXMOzBd/yjbLqkiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xOU1ZlwI;
-	arc=none smtp.remote-ip=95.215.58.54
-Received: from out-54.mta1.migadu.com (out-54.mta1.migadu.com [95.215.58.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798046529;
+	b=1m8BM68p6AC4+Ab3+IAkaKDlVbQLy4MscRGb8BVfB99RwAWandcpRW9uKC4Afhr/zCN9
+	 ao6BLMSgVT/4o0UA730e4S8Albo98ZvTIZXBYu4Wo2xCI7CVn7AQb2/Q7elgRC/A2ZwaT
+	 eX+5sG7EawvCmeNPFHbtMYWGI4s2uJeAgv+vFgRNlPKRlJuxk7GE6fx64gE84FGEGGzNX
+	 DfOchs7cQsz2sfKjp5zG8Z1Q9NcxwhLApvqDcZX7cyHWm8Ign1UCuhpwYLjRcHKBdRfmC
+	 hcSd2exUGiwh1RH2SK085dikLrliDYhTo1TKs1ANm1CpvS39JP9vkJDikMIsbTDod5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046529;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
+	b=i6P6nnTGQlzXQApaf0++weRGyp0KoNWHWVHqCljL/LKlhaEFdyVXozgLC3wI7u9KfFyj
+	 F52BsfN3tXI+AdjkPWC1q9BtmKenANotmTCdwivmcBpMd9/O7rQulKNpt67min+96cJyp
+	 fmNM+jPHmQIa9CDPiR384l8ef5H62ejvnfEd9FLBMSVeCJZdUmanbh50T2JkhKy4HHNpS
+	 C5pFRl4Tp72A5L8R6lBq5mgRxMPQSEDqijirVGdtZ2yANNjwUiO+8Cq1rUhC5XbU7GEwF
+	 B9RCftG6AumdFPsgl5SusW9r1xIusokFENevX6hsjf9YUkiPhmUvDMBnWDw0rGmGOZg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gei/i1zZ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE31606A31A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 16:58:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE31606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10EF606A31A;
+	Wed, 23 Dec 2026 17:22:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xOU1ZlwI
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=SGv8iKdS3j2O9uw6qOyRRyDSLFJnugs3EHLtPKulJ/o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798045119; v=1; x=1798649919;
- b=xOU1ZlwI6TaC1v8EwbcwGP4FVX+Q5++KpgFHzsK3JOW7EGkJXuFRi3jAGWU/QObiA7+cDiCH
- wqMlRBApFwLPgx+NAlKoDEIJw40S5RUlRSfksrs6Ac9pvIaXiWwCkssN6XL0cwXwmRSw/0jb3l1
- TfVSz8CqGQ/Q9N99aud/UPHw=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1e1a5eefe50256fc;
-	Wed, 23 Dec 2026 16:58:39 +0000
-X-Mizu-Trace-ID: 1e1a5eefe50256fc
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Guillaume Mucwicki <guillaume.mucwicki@gmail.com>
-Cc: pkshih@realtek.com,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: Re: [PATCH rtw-next] wifi: rtw88: 88xxa: take the RX channel from IEs during scan
-Date: Wed, 23 Dec 2026 17:58:34 +0100
-Message-ID: <20261223165834.182712-1-luka.gejak@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261223112456.174315-1-guillaume.mucwicki@gmail.com>
-References: <20261223112456.174315-1-guillaume.mucwicki@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gei/i1zZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798046528;
+	b=PkIkoPvpIEZGg8AGTFd1QYUuBu+DwQZ8S3DaFfitlOtHz+UetQjXfaVFyVnZxqjXJFyh
+	 /0QXOX2fjuMKqiHhBK3by4szSsGdSeEgiu9zSaqoYIVuM1ioagqf4loNmkLT/EaPIV4Qp
+	 yrFQsTnqx3hC4FOK/rVsGExnB5+WKuM8g8RvMzP+YtZUENEH4OoQ3JyTwJie8asTdfkwB
+	 kn6C9eEGMsoEKah4TWewjWIXIYe3rY+A+zJyfzQZ7PdH8GIxZJVdCNbTGN+ll4OQPY4eo
+	 liG48iVUQ08k/vke7UtIfnJ9dyZAO75/Sr3lfocA0BJkOX0D7Ob7nSbQbO0WEm/dpug==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798046528;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
+	b=Ku8uMZK5qOzVgiyOu+l3SkETaJwPTQgITweTnEV3YiwQs+FrYVU/BsNOrsJq63UpfCHh
+	 fLZ8c5JnIPWKBGh1Yl8eovp1VjLbYeajT1rTn8LqqvBnmykxx6f6g0rKikimIEaNF4JCT
+	 eooeTgKVISZ871gwSKSIXNFM4OygWCvyqxFlZauLTGmR20M7WADLpvNE1gVEU9/96wvke
+	 ORDx5/3139emej9J4cWFAieE0N+m/548VoX2jr/lE58e3icTR13n6Dblu33bJa4q8FU2m
+	 FIrfzHJctkUxCCBESIsePs1zszrf2wwJiu32lwd6Spv1No6jZRdtpSgmjBu/Y5eL3Dg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BA1DB1F000D9;
+	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798046528;
+	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gei/i1zZ+AVeKiEjwBexaKJUsAglPPk44FOhhWMIGyJK12SNVVaz9GJ2y7YSDtNRM
+	 gRUK9Ux5OjW+VsS0BYHexZQX1csLoeHe+C/pk4DuMyM2Wv/WcnU4RJxDObIqoS26Hx
+	 tZdpIjnQtWZY4kJztT253ISBf4m5x0z0Bm1NjX1rb+CLFu62XTUc2d5yI9F3A1Djwl
+	 oqgqf9oPGQeXI5Erhv+2og0XIyGJ1XRf+W2C8WJsJQg1Uweut+djjN79mfj/RtNX5W
+	 xHSWHTaXq/ANhFPqE+7M4q+tCDof1RCpcfP946SnuUYFksWxOj+jG52sC5nq7gluaQ
+	 cfrBi6rBK7jRQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 161D957091;
+	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 11:22:07 -0600
+Subject: [PATCH mt76] wifi: mt76: mt7915: report lost frames of a station
+ to mac80211
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -68,76 +83,180 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-b4-mt7915-report-lost-frames-v1-1-22fe48c6b5d9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAD4DLGsC/yXMQQrCMBCF4auUWTtgRm2MVykukjrRiG3KTFqE0
+ rsbdfk/eN8KypJY4dKsILwkTXmsYXYN9A8/3hnTrTbQnlpDdMBwxKFYZ04oPGUp+MpaMIofWNF
+ bE8yZHEfroBKTcEzvH99BvbVw/a86hyf35SvDtn0AHsxPvIYAAAA=
+X-Change-ID: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798046526; l=5773;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=P29Hm1W3GUpW2HkY56O2//fi8DOjPryH4xljDTyTVfY=;
+ b=3zCrqLGHhqfDnrbGEgp6+LUUPz9xtliHUoEEt9THwpBN9+FFtKimAiJUP6jo6xzOz8ZDiZ7gg
+ Y5cQ2vSFNyxAZ0WzWuovODXSn9nG3Yacn3ONKJfemBsTpSLKrgB4CQ7
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Guillaume,
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Thanks for looking into this. Four comments below.
+A station that leaves without a deauthentication, as when it roams to an
+AP of another make or walks out of range, stays associated on mt7915
+until hostapd's inactivity timer ends, five minutes by default. All that
+time the AP sends to it at the lowest rates, each frame with all its
+retries.
 
-On December 23, 2026 12:24:56 PM GMT+01:00, Guillaume Mucwicki
-<guillaume.mucwicki@gmail.com> wrote:
+mac80211 has a check for this: after 50 lost frames in a row, and a second
+without an ACK, it tells hostapd, which drops the station ("disconnected
+due to excessive missing ACKs"). On mt7915 it does not see the data
+frames. The driver gets the result of each MPDU in the TX free event, but
+only adds it to its own counters. mt7603 and mt7615 report it with
+ieee80211_tx_status_noskb().
 
-[ ... ]
+Do the same from the TX free event: one status for each station in the
+event, with an ACK if any of its MPDUs was acknowledged. A failed
+aggregate then counts as one lost frame and not as many.
 
-> diff --git a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-> index 69582929f886..638e0c0edc35 100644
-> --- a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-> +++ b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
-> @@ -1607,6 +1607,14 @@ void rtw88xxa_query_phy_status(struct rtw_dev *rtwdev, u8 *phy_status,
->
->  	rpt = (struct rtw_jaguar_phy_status_rpt *)phy_status;
->
-> +	/* The Jaguar PHY status has no channel. During a scan the hw channel may
-> +	 * already have changed, so take it from the beacon/probe response IEs.
-> +	 * Not outside of a scan: the fallback is the center channel, which is
-> +	 * wrong for beacons on 40/80 MHz.
-> +	 */
+mac80211 leaves sleeping stations out of the check, but it does not know
+which stations sleep on mt7915: the firmware buffers for them and tells
+only the driver. So do not report what a sleeping station did not
+acknowledge.
 
-Use this comment style:
+With WED the driver does not see the result of the offloaded frames, so
+nothing changes there.
 
-	/*
-	 * Comment text
-	 */
+Tested on an OpenWrt One (MT7981, WED off) with Linux 6.18 and mt76
+2026-10-28 as in OpenWrt, with stations that roam to another AP without a
+deauthentication. They are now dropped 5 to 16 seconds after they came,
+on 2.4 GHz and on 5 GHz. Before, they stayed for five minutes. No station
+that was present was dropped. No station slept while it lost frames during
+the test, so the check for sleeping stations has not been exercised. On
+this tree the patch is compile-tested only.
 
-During a scan mac80211 can return to the operating channel and resume
-traffic in ieee80211_scan_state_suspend(). RTW_FLAG_SCANNING is still
-set, so rtw_update_rx_freq_from_ie() will use hal.current_channel for
-data frames too.
+This patch and message were written with Claude, an AI coding assistant.
 
-On an 80 MHz connection with primary channel 36 we would give
-mac80211 5210 MHz instead of 5180 MHz. ieee80211_rx_valid_freq() would
-fail, so mac80211 could not match the frame to the station and would
-drop it.
+Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chipsets")
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
+---
+mt7996 has the same gap: its TX free handler counts the failed MPDUs and
+does not report them, and the firmware's power-save state does not reach
+mac80211 (https://github.com/openwrt/mt76/issues/1196). I have no such
+hardware to test on, so this patch leaves it alone.
+---
+ drivers/net/wireless/mediatek/mt76/mt7915/mac.c | 47 ++++++++++++++++++++++---
+ 1 file changed, 42 insertions(+), 5 deletions(-)
 
-I think for 88xxa we should leave the frequency alone if there is no
-channel IE.
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
+index e9b1704d12897..89c02b0f977b9 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
+@@ -866,6 +866,30 @@ mt7915_mac_tx_free_done(struct mt7915_dev *dev,
+ 	}
+ }
+ 
++/* mac80211 tells hostapd to drop a station that has gone away once enough
++ * frames in a row were lost. Feed it one status per station and event. It
++ * does not know which stations sleep (the firmware buffers for them), so
++ * leave out what a sleeping station did not acknowledge.
++ */
++static void
++mt7915_mac_report_ack(struct mt7915_dev *dev, struct ieee80211_sta *sta,
++		      struct mt76_wcid *wcid, bool acked)
++{
++	struct ieee80211_tx_info info = {};
++
++	if (!acked && test_bit(MT_WCID_FLAG_PS, &wcid->flags))
++		return;
++
++	info.status.rates[0].idx = -1;
++	if (acked)
++		info.flags |= IEEE80211_TX_STAT_ACK;
++
++	spin_lock_bh(&dev->mt76.rx_lock);
++	ieee80211_tx_status_noskb(mt76_phy_hw(&dev->mt76, wcid->phy_idx), sta,
++				  &info);
++	spin_unlock_bh(&dev->mt76.rx_lock);
++}
++
+ static void
+ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
+ {
+@@ -876,6 +900,7 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
+ 	struct ieee80211_sta *sta = NULL;
+ 	struct mt76_wcid *wcid = NULL;
+ 	LIST_HEAD(free_list);
++	bool acked = false, lost = false;
+ 	void *end = data + len;
+ 	bool v3, wake = false;
+ 	u16 total, count = 0;
+@@ -903,6 +928,11 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
+ 			struct mt7915_sta *msta;
+ 			u16 idx;
+ 
++			if (sta && (acked || lost))
++				mt7915_mac_report_ack(dev, sta, wcid, acked);
++			acked = false;
++			lost = false;
++
+ 			idx = FIELD_GET(MT_TX_FREE_WLAN_ID, info);
+ 			wcid = mt76_wcid_ptr(dev, idx);
+ 			sta = wcid_to_sta(wcid);
+@@ -915,18 +945,22 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
+ 		}
+ 
+ 		if (!mtk_wed_device_active(&mdev->mmio.wed) && wcid) {
+-			u32 tx_retries = 0, tx_failed = 0, count;
++			u32 tx_retries = 0, tx_failed = 0, count, stat;
+ 
+ 			if (v3 && (info & MT_TX_FREE_MPDU_HEADER_V3)) {
+ 				count = FIELD_GET(MT_TX_FREE_COUNT_V3, info);
++				stat = FIELD_GET(MT_TX_FREE_STAT_V3, info);
+ 				tx_retries = count ? count - 1 : 0;
+-				tx_failed = tx_retries +
+-					!!FIELD_GET(MT_TX_FREE_STAT_V3, info);
++				tx_failed = tx_retries + !!stat;
++				acked |= !stat;
++				lost |= !!stat;
+ 			} else if (!v3 && (info & MT_TX_FREE_MPDU_HEADER)) {
+ 				count = FIELD_GET(MT_TX_FREE_COUNT, info);
++				stat = FIELD_GET(MT_TX_FREE_STAT, info);
+ 				tx_retries = count ? count - 1 : 0;
+-				tx_failed = tx_retries +
+-					!!FIELD_GET(MT_TX_FREE_STAT, info);
++				tx_failed = tx_retries + !!stat;
++				acked |= !stat;
++				lost |= !!stat;
+ 			}
+ 			wcid->stats.tx_retries += tx_retries;
+ 			wcid->stats.tx_failed += tx_failed;
+@@ -952,6 +986,9 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
+ 		}
+ 	}
+ 
++	if (sta && (acked || lost))
++		mt7915_mac_report_ack(dev, sta, wcid, acked);
++
+ 	mt7915_mac_tx_free_done(dev, &free_list, wake);
+ }
+ 
 
-> +	if (test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
-> +		pkt_stat->channel_invalid = true;
-
-So if I read it right, rtw_rx_fill_rx_status() has already calculated
-rate_idx by the time we correct the band. A 6 Mbps beacon received on
-2.4 GHz but processed after switching to 5 GHz would be reported as
-1 Mbps.
-
-The other way around, a 24 Mbps probe response from 5 GHz processed
-after switching to 2.4 GHz would have rate_idx 8 and hit this in
-ieee80211_rx_list():
-
-	if (WARN_ON(status->rate_idx >= sband->n_bitrates))
-		goto drop;
-
-Could we correct the band before calculating the rate index?
-
-As far as I can see, cfg80211 already handles this within the same
-band. If we hear a beacon from channel 6 while tuned to channel 7,
-cfg80211_update_known_bss() keeps the previous signal.
-
-With this patch we would report channel 6, so the signal measured on
-channel 7 could overwrite the old one. Maybe for 88xxa we should only
-do this when the band differs and let cfg80211 handle the rest.
-
-[ ... ]
+---
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+change-id: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
 
 Best regards,
-Luka Gejak
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
+
