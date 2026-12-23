@@ -1,68 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797991411;
-	b=mmPwgofa0bbsKMD+L2HIg58V73CeT55NTQNOdiHGmSgN+nJOKye1VF2orh4y6Mwih30g
-	 dVaFJZp29+GOpWKAYFzUvHzGtAhVP7Ka+xnm3Ot6deDwYosiC4HgjWsWirt9DBvift0UY
-	 vhPqKmz0mFSKK4wrK8kdyH+LB2ztavhJwz+mL4LufgeMEM3mK2ip0DaCF+uLvivDmh9rd
-	 MFiWsEeonXILDmT9WKJuezdcLumlMUfE04ZLqvikWTrt19DckU9LqMN1TvsDYdHxLX4s8
-	 BSCmu40GftJwm6Jh/k3+JgF7IHL/PlcKLgBiSaO2ibqUHDy8bnXER9IrWCzmT4fn8cw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797991411;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=wHA3PfsNp123srTX0YhCTMM0rg7whDCgngYpjcnWdQU=;
-	b=0RU2TwixRIFgoKuBspcDx5a9C8aAUzjGGzUIzWCFkLKxRI6BGBKUNZLDkekye2oyzeoO
-	 TkqQStK+s+iJnZ8H1aAhA1kUPFxErSq9yzcV4cpv6jtXjKp7dcJKoNZx0avyNVl0+lWcj
-	 RN3SAmCQ33jGaRk//HGoV6f0d0sQAeVbUAof5ADJDi03f4g4W4teecjR9sSiFWA39j1Qq
-	 ayOX+WitKDBv/O7aQfqhAMzGAxvl0DhAXf6Vnfg3qBtYTGL8lu8h13QprROlyqhs7dMRe
-	 VeHQ9n/yqjblVkUmf9z4PSqRg2oCynbhw57H1zvg8L6jBqF7Q3YzzwR+ZIr/JegcffA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=nDLY+vLX;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797991824;
+	b=D8we2MudLq2JN9+RdXHp6JpBZFsYtbOcpy82ar0edx1u/YyTNsM8UeZSSM4xrSMVEDJd
+	 KlXwu/5XMWa55PzaeKyTSkfIhanNU8K8E+/OkKZ6sW9F49kS3ebGxG8jUZp2y2UZmHMNF
+	 0ba09DyqSUvsCQDmAO4Vn3h135N8ms158ywUmaFsiNw6QiNHjuRcAcTuJEg//45K0cCpQ
+	 vKBPjKuWUNbRWqg1WXhuvOvwTEbjB9O8w4KLhzrYV9XP5n3C1KWQDr8L4z00twfdh2lW9
+	 9hJyXC+5CjJF1kSE4ePCyVd8jOL3VWgox12FHRR1KAJ5pBnt76MUraaZc1d1QPf2JsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797991824;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3rcVEYkpvtt1aDH62FFESUyxFdlrzxduLd56mAIh3QE=;
+	b=hxndeg+SqWNxkjrq8HXYkqvqvI/f/K21hdyw7adgSwxY6r/PqhMJBg83ctGxe9aHfy6W
+	 evAJPMQUhesDOmZ8uRYmy4lG9iF9uk2SYagoNBdAWrwI/k/yZuWkViPv55m7+OYH1PIR2
+	 90gqNybQuqdHicnZ950jY3EbmjjAM/6hy/jikU6idQwIQThbWPi6DOEJ9k5kDBUabAkRF
+	 E5JE2M7kIAzl91DOo1eHANaIaFdiQDc1ECW7ghBINoSpPreZpxLs/DZagTsiEfX4IcMD7
+	 OTe1aqdjVF7qUF/zEDErdJNEVyxP003S2McO7miifuux+0EwKsdr1ubCKRJlDJINMFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzCkup4N;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41747606A685;
+	Wed, 23 Dec 2026 02:10:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lzCkup4N
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797991823;
+	b=EbGohE1mUk0IufDc0q5YtOoHKOdR9RD1xYTbPcxgA1ZhBczhvwV/C4oMg9QBWXtssChY
+	 vBp06Xdkryq4goGoo8m3tBYU/r6LztKOg1FuyFLGeajh6Fd3l47Hnx8E0whbOh3aPCTWk
+	 A680dPfKCv6u/DkqwNj4ZLOGCa0t+XiOH1jpn1n1kTi0Vkth92a7e9n+SEubTBnXUxNXw
+	 CL3wFnxTWkClO4Uw+uZQJwfXQqoGAnlOdjWj6+5z5cDlp3wlXWlP1RrQqm6VZn7NueEpI
+	 AoNwKbvtQxGKGK1qNIHwtSHgh5N3AEC/aLXGLayHPomJl3yBZTOMzZBzwQhI0Y+mQmw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797991823;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3rcVEYkpvtt1aDH62FFESUyxFdlrzxduLd56mAIh3QE=;
+	b=dYyGcjYlWUoKK9/kO3EiZ+GmUk2E91ysYyu8y0D27d6mmpwlx29vbyZizMPzNr9/u6+n
+	 RrltRrQRng3tqv8jah0Jd5owbEEJiTuUIAeYV0wWEqyin20IK21AOSK+feUSbv+SK5tZR
+	 XlVyquKRHGAokjDMNd3UlUCL+OuX5w656Qm7gkLCIUTw8WPOtEpic5Toph4Rh7Iop0sh8
+	 v1xHQTLhdc4ERCAwNPqYQUSH9xw+Sxh3HGiruVD1BIoVXEfhwzUAebmOZqUvdX3IVMw0+
+	 a8Ovj2SBLPYgNwcav60Uvg9OvzPnXJPXC05sueaql6oTlnWQbDxjcSpHHw+OufA1Jzw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C42606A31A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 02:03:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51C42606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=nDLY+vLX
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BN23QrO42192767, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797991406; bh=wHA3PfsNp123srTX0YhCTMM0rg7whDCgngYpjcnWdQU=;
-	h=From:To:CC:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	b=nDLY+vLX+5/LsfxrADAyrWEofqfbyfqiN7soUvxK4HGf8xkrtlJduf0X48wya2sA0
-	 b2Seirzwd6EFd5PAPPnxfKCVPadJjH7ej+Lcz1dWDbQ82t3xLAwdJXsFNj1NqX5dt1
-	 roiQzdcrEOPv85xdvduULOpcNZgEiJMYkGWjtb0ylTvjVBIHDXlZ2VXqujdquLpkw3
-	 UVznwZx3OaK8sAKM/0X++qFaZVFNvIrHvUwPQbbBf5zoWSTAOWfGN1NM5y1mUPiR2Q
-	 0/INN5uX81ESvNLosTX8VD/nHv/XmDHGrjdqf7c/m9P9t5Hcubo9j7LarK4qEE1A+9
-	 2LcebGKF8pHBw==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BN23QrO42192767
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 23 Dec 2026 10:03:26 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 23 Dec 2026 10:03:26 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS05.realtek.com.tw
- (10.21.1.55) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Wed, 23 Dec 2026 10:03:26 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: <linux-wireless@vger.kernel.org>
-CC: <Michael.Bentlage@web.de>
-Subject: [RFT rtw-next] wifi: rtw89: 8852b: support TSSI v1 along firmware 0.29.29.19
-Date: Wed, 23 Dec 2026 10:03:26 +0800
-Message-ID: <20261223020326.20692-1-pkshih@realtek.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 336351F000D9;
+	Wed, 23 Dec 2026 02:10:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797991823;
+	bh=3rcVEYkpvtt1aDH62FFESUyxFdlrzxduLd56mAIh3QE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lzCkup4NolKOZdQ9Sxjw766XCA6hktnhJmLcr7dtc3gIkUslPS5FiL1x06ILogg+F
+	 Yw/K68QYThzJLl/d65c6OlRT1HydLte3Oua0vjLFXOXFKAd2VLmJNP3KO09YVwuizy
+	 cUhkJR2Fwp7do7AJwmvCROe67gf5uhRur3k/mUCe0bzqJJFQV6XjdwmZOXYmwcHUO/
+	 xu+CpUt6xyZtk6TZcSKuxPWp05EHKCfC1YeC7ZkZQ3WPZpa6TiZLvgrBWfgBz2dDoz
+	 A9wjUumvv4+x4HbdBKnAlZ/1LcgZpDYsnDmFigKleCqkBHNs/9jKjJ2qVOgJydVHEZ
+	 mT1UkXEAt6yZQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 87CE056CCA;
+	Wed, 23 Dec 2026 02:10:22 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Tue, 22 Dec 2026 20:10:22 -0600
+Subject: [PATCH ath-next] wifi: ath12k: spread the PCI DP ring interrupts
+ over the CPUs
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -72,631 +83,206 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-b4-ath12k-pci-dp-irq-affinity-v1-1-5bb24dd566cb@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAI4tK2sC/yXMSw4CIRCE4atMem0nAz4WXsW4gKZwWhNEQDNmM
+ ncXdfmnUt9CFUVR6TgsVPDSqvfUw2wGksmlC1hDb7KjPRhrR/Y7dm0y9sZZlENmLQ92MWrS9mb
+ sRYLzW0AidSMXRJ1//on6jxPmRuf/Up/+Cmlfntb1A00OTKiLAAAA
+X-Change-ID: 20261220-b4-ath12k-pci-dp-irq-affinity-e5ccdab3eecf
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Julius Bairaktaris <julius@bairaktaris.de>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797991822; l=7286;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=TXZPPsvoE3VjLkincF02MKjxcR6udaifbbYm+0W0I/E=;
+ b=G3Ezcn9Ul7a5dkAX7NC7Owhy1990u7D55G8/KUUOHuzaH5J2MNH3enjpgwGOc6PL0/D8Aw2/w
+ r1nhFJxiJvHCATaU1xZHgzhGxrCKcrHmfSiENF9ui2BAlXNEEl5p+rC
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The firmware 0.29.29.19 (and after) uses RF radio parameter v40, which
-adds TXA TSSI high-gain settings. The driver needs the matching TSSI v1
-alignment to keep TX power calibrated on 5GHz channels.
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Keep the existing TSSI v0 flow when the firmware feature is not
-available for backward compatibility.
+When a PCI device gets its full set of MSI vectors, ath12k gives each
+of the first DP interrupt groups a vector of its own (8 DP vectors in
+ath12k_msi_config[]), but leaves their affinity at the default. Where
+the MSI controller can move them, every REO destination ring and TX
+completion ring interrupt, with the NAPI poll behind it, then runs on
+one CPU, and the spread the hardware gives received frames over the
+four REO rings is lost before the stack sees them.
 
-Reported-by: Michael Bentlage <Michael.Bentlage@web.de>
-Closes: https://lore.kernel.org/linux-wireless/6697c6dd-10c4-4e99-a486-db5c5f3bd2e3@web.de/
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Place each REO destination ring interrupt on its own CPU and each TX
+completion ring interrupt on the CPU after its ring number. Only the
+groups with a vector of their own are placed: the monitor destination
+groups share the vectors of the first TX completion groups and follow
+them, and with a single shared MSI vector nothing changes. The
+affinity hint is cleared before the interrupt is freed, as free_irq()
+expects; see
+commit b43b1e2c52db ("wifi: ath12k: Clear affinity hint before calling
+ath12k_pci_free_irq() in error path").
+
+This is for MSI controllers that can set the affinity. Those that
+cannot are covered by
+commit 74e1a4762c79 ("wifi: ath12k: enable threaded NAPI when DP IRQ
+affinity is unavailable").
+
+On an IPQ9574 board (four CPUs) with three QCN9274, all 24 DP vectors
+counted on CPU0 before. With this, each card's eight vectors sit on
+CPUs 1, 2, 3, 0 (TX completion rings 0-3) and 0, 1, 2, 3 (REO rings
+0-3). A 2-stream 320 MHz station sending TCP to the AP itself went
+from 2.79 Gbit/s, with one CPU saturated, to 3.02-3.67 Gbit/s (median
+3.12 of seven runs), and the AP's transmit from 1.33 to 1.45-1.89
+Gbit/s (median 1.75 of six).
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.4.1-00199-QCAHKSWPL_SILICONZ-1
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw89/core.h     |   1 +
- drivers/net/wireless/realtek/rtw89/fw.c       |   1 +
- .../net/wireless/realtek/rtw89/rtw8852b_rfk.c | 408 +++++++++++++++++-
- .../realtek/rtw89/rtw8852b_rfk_table.c        |  34 ++
- .../realtek/rtw89/rtw8852b_rfk_table.h        |   2 +
- 5 files changed, 425 insertions(+), 21 deletions(-)
+This has been public since 2026-11-14 as an OpenWrt mac80211 patch,
+https://github.com/openwrt/openwrt/pull/26707, and the test board has
+run it since that day. It is the ath12k twin of Julius Bairaktaris's
+ath11k patch in OpenWrt, https://github.com/openwrt/openwrt/pull/26253,
+with the same placement. I found his ath11k patch nowhere on the list;
+his ath10k one is there, "wifi: ath10k: spread the PCI copy engine
+interrupts over the CPUs" (ath-next v2 2/2, 2026-11-21).
 
-diff --git a/drivers/net/wireless/realtek/rtw89/core.h b/drivers/net/wireless/realtek/rtw89/core.h
-index 343c092c702c..46902dd9e84d 100644
---- a/drivers/net/wireless/realtek/rtw89/core.h
-+++ b/drivers/net/wireless/realtek/rtw89/core.h
-@@ -6148,6 +6148,7 @@ enum rtw89_fw_feature {
- 	RTW89_FW_FEATURE_TX_HISTORY_V1,
- 	RTW89_FW_FEATURE_NO_DRV_BT_TXRX_EN,
- 	RTW89_FW_FEATURE_REGD_LEARN,
-+	RTW89_FW_FEATURE_TSSI_V1,
+The test board is an IPQ9574 (four Cortex-A73) with three QCN9274
+hw2.0 on PCIe, running OpenWrt with Linux 6.18 and ath12k from
+backports 7.2. There the multi-MSI flag still sits in ab_pci->flags;
+on ath-next it is ATH12K_FLAG_MULTI_MSI_VECTORS in ab->dev_flags, and
+ab->irq_num[] is set after request_irq(), so the placement call comes
+after that line. Otherwise the code is the tested one. On ath-next it
+is compile-tested only (x86_64, W=1).
+
+Placement with the patch, from /proc/irq/*/smp_affinity_list (DP
+vector and CPU; the same on all three cards, and after a reboot):
+
+  8:1  9:2  10:3  11:0  12:0  13:1  14:2  15:3
+
+Interrupts on the 6 GHz card over one 12 s upload (deltas):
+
+  vector   cpu0   cpu1   cpu2   cpu3
+       8      8  46274      0      4
+       9      0      0    688      0
+      10      0      0      0   1142
+      11   1586     21      0      0
+      12   2256    422      1      0
+      13      0   1637      0      0
+      14      0     91   1097      0
+      15      0     55      0    871
+
+Throughput: 6 GHz, 320 MHz, a 2-stream Wi-Fi 7 station about 1.5 m
+away, iperf3 TCP with 4 streams against the AP itself, in Gbit/s.
+
+                  AP receive                AP transmit
+  before          2.79, one CPU saturated   1.33
+  with the patch  3.02-3.67, median 3.12    1.45-1.89, median 1.75
+                  of 7 runs                 of 6 runs
+
+Run-to-run spread on this bench is about 15%. At 80 MHz, where the
+CPU is not the limit, nothing changes (about 0.65 Gbit/s down and
+1.05 up, before and after). Two other placements of the TX
+completion rings, set at runtime (ring n on CPU n, and on CPU n+2),
+measured no better.
+
+Those figures are from firmware WLAN.WBE.1.4.1-00199. The board has
+run the patch with WLAN.WBE.1.6-01243 since late November; read on
+2026-12-20 after 30 hours in service, every card's vectors had the
+placement above, with nearly all of their interrupts on the CPU it
+gives.
+
+Julius's ath11k patch places the vectors of the access point chips
+only, through a hw_params flag, and leaves the client chips at the
+default so that battery-powered devices wake fewer CPUs. This one
+places them on every PCI device that gets the full MSI set, which
+includes WCN7850 and QCC2072; I could test only the QCN9274. If the
+client chips should keep the default, I will add a flag like his in a
+v2. The IPCI path in pcic.c (QCN6432) is not changed; it shares
+ath12k_pci_free_ext_irq(), where clearing a hint that was never set
+does nothing.
+
+The change, this message and the test were written with Claude, an AI
+coding assistant.
+---
+ drivers/net/wireless/ath/ath12k/pci.c | 33 +++++++++++++++++++++++++++++++--
+ 1 file changed, 31 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/ath12k/pci.c b/drivers/net/wireless/ath/ath12k/pci.c
+index d238603f60753..c948ff7d0af04 100644
+--- a/drivers/net/wireless/ath/ath12k/pci.c
++++ b/drivers/net/wireless/ath/ath12k/pci.c
+@@ -354,8 +354,12 @@ void ath12k_pci_free_ext_irq(struct ath12k_base *ab, int num_ext_irq_grp)
+ 		if (!irq_grp->napi_ndev)
+ 			continue;
  
- 	NUM_OF_RTW89_FW_FEATURES,
- };
-diff --git a/drivers/net/wireless/realtek/rtw89/fw.c b/drivers/net/wireless/realtek/rtw89/fw.c
-index 2eb77d4c29de..c0f92aecefdc 100644
---- a/drivers/net/wireless/realtek/rtw89/fw.c
-+++ b/drivers/net/wireless/realtek/rtw89/fw.c
-@@ -964,6 +964,7 @@ static const struct __fw_feat_cfg fw_feat_tbl[] = {
- 	__CFG_FW_FEAT(RTL8852B, ge, 0, 29, 29, 0, SCAN_OFFLOAD),
- 	__CFG_FW_FEAT(RTL8852B, ge, 0, 29, 29, 7, BEACON_FILTER),
- 	__CFG_FW_FEAT(RTL8852B, ge, 0, 29, 29, 15, BEACON_LOSS_COUNT_V1),
-+	__CFG_FW_FEAT(RTL8852B, ge, 0, 29, 29, 19, TSSI_V1),
- 	__CFG_FW_FEAT(RTL8852B, lt, 0, 29, 30, 0, NO_WOW_CPU_IO_RX),
- 	__CFG_FW_FEAT(RTL8852B, ge, 0, 29, 127, 0, LPS_DACK_BY_C2H_REG),
- 	__CFG_FW_FEAT(RTL8852B, ge, 0, 29, 127, 0, SER_L1_BY_EVENT),
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk.c b/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk.c
-index 3abbe5e7b22e..bd2b0b1e88c1 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk.c
-@@ -19,6 +19,7 @@
- #define RTW8852B_IQK_SS 2
- #define RTW8852B_RXK_GROUP_NR 4
- #define RTW8852B_TSSI_PATH_NR 2
-+#define RTW8852B_TSSI_K_TIME 4
- #define RTW8852B_RF_REL_VERSION 34
- #define RTW8852B_DPK_VER 0x0d
- #define RTW8852B_DPK_RF_PATH 2
-@@ -82,11 +83,19 @@ enum rtw8852b_iqk_type {
- 
- static const u32 _tssi_trigger[RTW8852B_TSSI_PATH_NR] = {0x5820, 0x7820};
- static const u32 _tssi_cw_rpt_addr[RTW8852B_TSSI_PATH_NR] = {0x1c18, 0x3c18};
--static const u32 _tssi_cw_default_addr[RTW8852B_TSSI_PATH_NR][4] = {
-+static const u32 _tssi_cw_default_addr_2g[RTW8852B_TSSI_PATH_NR][4] = {
- 	{0x5634, 0x5630, 0x5630, 0x5630},
- 	{0x7634, 0x7630, 0x7630, 0x7630} };
--static const u32 _tssi_cw_default_mask[4] = {
-+static const u32 _tssi_cw_default_mask_2g[4] = {
- 	0x000003ff, 0x3ff00000, 0x000ffc00, 0x000003ff};
-+static const u32 _tssi_cck_cw_default_addr_2g[RTW8852B_TSSI_PATH_NR][4] = {
-+	{0x563c, 0x563c, 0x563c, 0x563c},
-+	{0x763c, 0x763c, 0x763c, 0x763c} };
-+static const u32 _tssi_cw_default_addr_5g[RTW8852B_TSSI_PATH_NR][5] = {
-+	{0x5638, 0x5638, 0x5634, 0x5634, 0x5634},
-+	{0x7638, 0x7638, 0x7634, 0x7634, 0x7634} };
-+static const u32 _tssi_cw_default_mask_5g[5] = {
-+	0x000ffc00, 0x000003ff, 0x3ff00000, 0x000ffc00, 0x000003ff};
- static const u32 _tssi_de_cck_long[RF_PATH_NUM_8852B] = {0x5858, 0x7858};
- static const u32 _tssi_de_cck_short[RF_PATH_NUM_8852B] = {0x5860, 0x7860};
- static const u32 _tssi_de_mcs_20m[RF_PATH_NUM_8852B] = {0x5838, 0x7838};
-@@ -2968,6 +2977,8 @@ static void _tssi_alignment_default(struct rtw89_dev *rtwdev, enum rtw89_phy_idx
- 				tbl = &rtw8852b_tssi_align_a_2g_all_defs_tbl;
- 			else
- 				tbl = &rtw8852b_tssi_align_a_2g_part_defs_tbl;
-+		} else if (RTW89_CHK_FW_FEATURE(TSSI_V1, &rtwdev->fw)) {
-+			tbl = &rtw8852b_tssi_align_a_5g_defs_tbl;
- 		} else if (ch >= 36 && ch <= 64) {
- 			if (all)
- 				tbl = &rtw8852b_tssi_align_a_5g1_all_defs_tbl;
-@@ -2990,6 +3001,8 @@ static void _tssi_alignment_default(struct rtw89_dev *rtwdev, enum rtw89_phy_idx
- 				tbl = &rtw8852b_tssi_align_b_2g_all_defs_tbl;
- 			else
- 				tbl = &rtw8852b_tssi_align_b_2g_part_defs_tbl;
-+		} else if (RTW89_CHK_FW_FEATURE(TSSI_V1, &rtwdev->fw)) {
-+			tbl = &rtw8852b_tssi_align_b_5g_defs_tbl;
- 		} else if (ch >= 36 && ch <= 64) {
- 			if (all)
- 				tbl = &rtw8852b_tssi_align_b_5g1_all_defs_tbl;
-@@ -3398,14 +3411,45 @@ static void _tssi_alimentk_done(struct rtw89_dev *rtwdev,
- 		band = TSSI_ALIMK_2G;
- 
- 	if (tssi_info->alignment_done[path][band]) {
--		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM1 + (path << 13), MASKDWORD,
--				       tssi_info->alignment_value[path][band][0]);
--		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM3 + (path << 13), MASKDWORD,
--				       tssi_info->alignment_value[path][band][1]);
--		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM2 + (path << 13), MASKDWORD,
--				       tssi_info->alignment_value[path][band][2]);
--		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM4 + (path << 13), MASKDWORD,
--				       tssi_info->alignment_value[path][band][3]);
-+		if (RTW89_CHK_FW_FEATURE(TSSI_V1, &rtwdev->fw)) {
-+			rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K1 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][0]);
-+			rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K2 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][1]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM1 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][2]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM3 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][3]);
-+			rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K5 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][4]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM2 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][5]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM4 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][6]);
-+			rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K8 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][7]);
-+		} else {
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM1 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][0]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM3 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][1]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM2 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][2]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM4 + (path << 13),
-+					       MASKDWORD,
-+					       tssi_info->alignment_value[path][band][3]);
-+		}
- 	}
- 
- 	_tssi_alimentk_dump_result(rtwdev, path);
-@@ -3487,14 +3531,15 @@ static u8 _tssi_ch_to_idx(struct rtw89_dev *rtwdev, u8 channel)
- 
- static bool _tssi_get_cw_report(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
- 				enum rtw89_rf_path path, const s16 *power,
--				u32 *tssi_cw_rpt, const struct rtw89_chan *chan)
-+				u32 *tssi_cw_rpt, int k_time, u16 wait_us,
-+				const struct rtw89_chan *chan)
- {
- 	u32 tx_counter, tx_counter_tmp;
- 	const int retry = 100;
- 	u32 tmp;
- 	int j, k;
- 
--	for (j = 0; j < RTW8852B_TSSI_PATH_NR; j++) {
-+	for (j = 0; j < k_time; j++) {
- 		rtw89_phy_write32_mask(rtwdev, _tssi_trigger[path], B_P0_TSSI_EN, 0x0);
- 		rtw89_phy_write32_mask(rtwdev, _tssi_trigger[path], B_P0_TSSI_EN, 0x1);
- 
-@@ -3511,6 +3556,9 @@ static bool _tssi_get_cw_report(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy
- 			_tssi_hw_tx(rtwdev, phy, RF_PATH_ABCD, 100, 5000, power[j], true,
- 				    chan);
- 
-+		if (wait_us)
-+			fsleep(wait_us);
+-		for (j = 0; j < irq_grp->num_irq; j++)
+-			free_irq(ab->irq_num[irq_grp->irqs[j]], irq_grp);
++		for (j = 0; j < irq_grp->num_irq; j++) {
++			int irq = ab->irq_num[irq_grp->irqs[j]];
 +
- 		tx_counter_tmp = rtw89_phy_read32_mask(rtwdev, R_TX_COUNTER, MASKLWORD);
- 		tx_counter_tmp -= tx_counter;
++			irq_update_affinity_hint(irq, NULL);
++			free_irq(irq, irq_grp);
++		}
  
-@@ -3560,8 +3608,316 @@ static bool _tssi_get_cw_report(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy
- 	return true;
+ 		netif_napi_del(&irq_grp->napi);
+ 		free_netdev(irq_grp->napi_ndev);
+@@ -562,6 +566,27 @@ irqreturn_t ath12k_pci_ext_interrupt_handler(int irq, void *arg)
+ 	return IRQ_HANDLED;
  }
  
--static void _tssi_alimentk(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
--			   enum rtw89_rf_path path, const struct rtw89_chan *chan)
-+static void _tssi_alimentk_v1(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
-+			      enum rtw89_rf_path path, const struct rtw89_chan *chan)
++static void ath12k_pci_ext_irq_set_affinity(struct ath12k_base *ab,
++					    int grp_id, int irq)
 +{
-+	static const u32 bb_reg[8] = {0x5820, 0x7820, 0x4978, 0x58e4,
-+				      0x78e4, 0x49c0, 0x0d18, 0x0d80};
-+	static const s16 power_2g[4] = {48, 20, 4, -8};
-+	static const s16 power_5g[4] = {64, 52, 36, 20};
-+	struct rtw89_tssi_info *tssi_info = &rtwdev->tssi;
-+	u32 tssi_cw_rpt[RTW8852B_TSSI_K_TIME] = {};
-+	s32 tssi_cw_default, tssi_cck_cw_default;
-+	struct rtw8852bx_bb_tssi_bak tssi_bak;
-+	s32 aliment_diff, aliment_cck_diff;
-+	s32 tssi_alim_cck_offset[3] = {};
-+	s32 tssi_alim_offset[4] = {};
-+	u8 channel = chan->channel;
-+	u8 ch_idx = _tssi_ch_to_idx(rtwdev, channel);
-+	u32 bb_reg_backup[8] = {};
-+	ktime_t start_time;
-+	const s16 *power;
-+	s64 this_time;
-+	u8 band;
-+	bool ok;
-+	u32 tmp_cck;
-+	u32 tmp;
-+	u8 j;
++	const struct ath12k_hw_ring_mask *ring_mask = ab->hw_params->ring_mask;
++	unsigned int cpu;
 +
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "======> %s   channel=%d   path=%d\n", __func__, channel,
-+		    path);
-+
-+	if (tssi_info->check_backup_aligmk[path][ch_idx]) {
-+		rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K1 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][0]);
-+		rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K2 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][1]);
-+		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM1 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][2]);
-+		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM3 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][3]);
-+		rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K5 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][4]);
-+		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM2 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][5]);
-+		rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM4 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][6]);
-+		rtw89_phy_write32_mask(rtwdev, R_TSSI_PA_K8 + (path << 13), MASKDWORD,
-+				       tssi_info->alignment_backup_by_ch[path][ch_idx][7]);
-+
-+		rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+			    "======> %s   Reload TSSI Alignment !!!\n", __func__);
-+		_tssi_alimentk_dump_result(rtwdev, path);
++	/* Put each REO destination ring, over which the hardware hashes
++	 * the received frames, on its own CPU, and each TX completion ring
++	 * on the CPU after its number.
++	 */
++	if (ring_mask->rx[grp_id])
++		cpu = __ffs(ring_mask->rx[grp_id]);
++	else if (ring_mask->tx[grp_id])
++		cpu = __ffs(ring_mask->tx[grp_id]) + 1;
++	else
 +		return;
-+	}
 +
-+	start_time = ktime_get();
-+
-+	if (chan->band_type == RTW89_BAND_2G)
-+		power = power_2g;
-+	else
-+		power = power_5g;
-+
-+	if (channel >= 1 && channel <= 14)
-+		band = TSSI_ALIMK_2G;
-+	else if (channel >= 36 && channel <= 64)
-+		band = TSSI_ALIMK_5GL;
-+	else if (channel >= 100 && channel <= 144)
-+		band = TSSI_ALIMK_5GM;
-+	else if (channel >= 149 && channel <= 177)
-+		band = TSSI_ALIMK_5GH;
-+	else
-+		band = TSSI_ALIMK_2G;
-+
-+	rtw8852bx_bb_backup_tssi(rtwdev, phy, &tssi_bak);
-+	_tssi_backup_bb_registers(rtwdev, phy, bb_reg, bb_reg_backup, ARRAY_SIZE(bb_reg_backup));
-+
-+	rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_AVG, B_P0_TSSI_AVG, 0x8);
-+	rtw89_phy_write32_mask(rtwdev, R_P1_TSSI_AVG, B_P1_TSSI_AVG, 0x8);
-+	rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_MV_AVG, B_P0_TSSI_MV_AVG, 0x2);
-+	rtw89_phy_write32_mask(rtwdev, R_P1_TSSI_MV_AVG, B_P1_TSSI_MV_AVG, 0x2);
-+
-+	ok = _tssi_get_cw_report(rtwdev, phy, path, power, tssi_cw_rpt,
-+				 RTW8852B_TSSI_K_TIME, 5000, chan);
-+	if (!ok)
-+		goto out;
-+
-+	for (j = 0; j < RTW8852B_TSSI_K_TIME; j++) {
-+		rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+			    "[TSSI PA K] power[%d]=%d  tssi_cw_rpt[%d]=%d\n", j,
-+			    power[j], j, tssi_cw_rpt[j]);
-+	}
-+
-+	if (channel >= 1 && channel <= 14) {
-+		tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_2g[path][1],
-+					    _tssi_cw_default_mask_2g[1]);
-+		tssi_cw_default = sign_extend32(tmp, 9);
-+		tssi_alim_offset[0] = tssi_cw_rpt[0] - ((power[0] - power[1]) * 2) -
-+				      tssi_cw_rpt[1] + tssi_cw_default;
-+		aliment_diff = tssi_alim_offset[0] - tssi_cw_default;
-+
-+		tmp_cck = rtw89_phy_read32_mask(rtwdev,
-+						_tssi_cck_cw_default_addr_2g[path][1],
-+						_tssi_cw_default_mask_2g[1]);
-+		tssi_cck_cw_default = sign_extend32(tmp_cck, 9);
-+		tssi_alim_cck_offset[0] = tssi_cw_rpt[0] - ((power[0] - power[1]) * 2) -
-+					  tssi_cw_rpt[1] + tssi_cck_cw_default;
-+		aliment_cck_diff = tssi_alim_cck_offset[0] - tssi_cck_cw_default;
-+
-+		tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_2g[path][2],
-+					    _tssi_cw_default_mask_2g[2]);
-+		tssi_cw_default = sign_extend32(tmp, 9);
-+		tssi_alim_offset[1] = tssi_cw_rpt[2] - ((power[2] - power[3]) * 2) -
-+				      tssi_cw_rpt[3] + tssi_cw_default + aliment_diff;
-+		aliment_diff = tssi_alim_offset[1] - tssi_cw_default;
-+
-+		tmp_cck = rtw89_phy_read32_mask(rtwdev,
-+						_tssi_cck_cw_default_addr_2g[path][2],
-+						_tssi_cw_default_mask_2g[2]);
-+		tssi_cck_cw_default = sign_extend32(tmp_cck, 9);
-+		tssi_alim_cck_offset[1] = tssi_cw_rpt[2] - ((power[2] - power[3]) * 2) -
-+					  tssi_cw_rpt[3] + tssi_cck_cw_default +
-+					  aliment_cck_diff;
-+		aliment_cck_diff = tssi_alim_cck_offset[1] - tssi_cck_cw_default;
-+
-+		tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_2g[path][3],
-+					    _tssi_cw_default_mask_2g[3]);
-+		tssi_cw_default = sign_extend32(tmp, 9);
-+		tssi_alim_offset[2] = tssi_cw_default + aliment_diff;
-+
-+		tmp_cck = rtw89_phy_read32_mask(rtwdev,
-+						_tssi_cck_cw_default_addr_2g[path][3],
-+						_tssi_cw_default_mask_2g[3]);
-+		tssi_cck_cw_default = sign_extend32(tmp_cck, 9);
-+		tssi_alim_cck_offset[2] = tssi_cck_cw_default + aliment_cck_diff;
-+
-+		if (path == RF_PATH_A) {
-+			tmp = FIELD_PREP(B_P0_TSSI_ALIM11, tssi_alim_offset[0]) |
-+			      FIELD_PREP(B_P0_TSSI_ALIM12, tssi_alim_offset[1]) |
-+			      FIELD_PREP(B_P0_TSSI_ALIM13, tssi_alim_offset[2]);
-+
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM1, B_P0_TSSI_ALIM1, tmp);
-+			tmp_cck = FIELD_PREP(B_P0_TSSI_ALIM11, tssi_alim_cck_offset[0]) |
-+				  FIELD_PREP(B_P0_TSSI_ALIM12, tssi_alim_cck_offset[1]) |
-+				  FIELD_PREP(B_P0_TSSI_ALIM13, tssi_alim_cck_offset[2]);
-+			rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_ALIM2, B_P0_TSSI_ALIM2,
-+					       tmp_cck);
-+
-+			rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+				    "[TSSI PA K] tssi_alim_offset = 0x%x   0x%x   0x%x   0x%x\n",
-+				    rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM3,
-+							  B_P0_TSSI_ALIM31),
-+				    rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM1,
-+							  B_P0_TSSI_ALIM11),
-+				    rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM1,
-+							  B_P0_TSSI_ALIM12),
-+				    rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM1,
-+							  B_P0_TSSI_ALIM13));
-+		} else {
-+			tmp = FIELD_PREP(B_P1_TSSI_ALIM11, tssi_alim_offset[0]) |
-+			      FIELD_PREP(B_P1_TSSI_ALIM12, tssi_alim_offset[1]) |
-+			      FIELD_PREP(B_P1_TSSI_ALIM13, tssi_alim_offset[2]);
-+
-+			rtw89_phy_write32_mask(rtwdev, R_P1_TSSI_ALIM1, B_P1_TSSI_ALIM1, tmp);
-+			tmp_cck = FIELD_PREP(B_P1_TSSI_ALIM11, tssi_alim_cck_offset[0]) |
-+				  FIELD_PREP(B_P1_TSSI_ALIM12, tssi_alim_cck_offset[1]) |
-+				  FIELD_PREP(B_P1_TSSI_ALIM13, tssi_alim_cck_offset[2]);
-+			rtw89_phy_write32_mask(rtwdev, R_P1_TSSI_ALIM2, B_P1_TSSI_ALIM2,
-+					       tmp_cck);
-+
-+			rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+				    "[TSSI PA K] tssi_alim_offset = 0x%x   0x%x   0x%x   0x%x\n",
-+				    rtw89_phy_read32_mask(rtwdev, R_P1_TSSI_ALIM3,
-+							  B_P1_TSSI_ALIM31),
-+				    rtw89_phy_read32_mask(rtwdev, R_P1_TSSI_ALIM1,
-+							  B_P1_TSSI_ALIM11),
-+				    rtw89_phy_read32_mask(rtwdev, R_P1_TSSI_ALIM1,
-+							  B_P1_TSSI_ALIM12),
-+				    rtw89_phy_read32_mask(rtwdev, R_P1_TSSI_ALIM1,
-+							  B_P1_TSSI_ALIM13));
-+		}
-+	} else {
-+		tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][1],
-+					    _tssi_cw_default_mask_5g[1]);
-+		tssi_cw_default = sign_extend32(tmp, 9);
-+		tssi_alim_offset[0] = tssi_cw_rpt[0] - ((power[0] - power[1]) * 2) -
-+				      tssi_cw_rpt[1] + tssi_cw_default;
-+		rtw89_phy_write32_mask(rtwdev, _tssi_cw_default_addr_5g[path][1],
-+				       _tssi_cw_default_mask_5g[1], tssi_alim_offset[0]);
-+		aliment_diff = tssi_alim_offset[0] - tssi_cw_default;
-+
-+		tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][2],
-+					    _tssi_cw_default_mask_5g[2]);
-+		tssi_cw_default = sign_extend32(tmp, 9);
-+		tssi_alim_offset[1] = tssi_cw_rpt[2] - ((power[2] - power[3]) * 2) -
-+				      tssi_cw_rpt[3] + tssi_cw_default + aliment_diff;
-+		rtw89_phy_write32_mask(rtwdev, _tssi_cw_default_addr_5g[path][2],
-+				       _tssi_cw_default_mask_5g[2], tssi_alim_offset[1]);
-+		aliment_diff = tssi_alim_offset[1] - tssi_cw_default;
-+
-+		tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][3],
-+					    _tssi_cw_default_mask_5g[3]);
-+		tssi_cw_default = sign_extend32(tmp, 9);
-+		tssi_alim_offset[2] = tssi_cw_default + aliment_diff;
-+		rtw89_phy_write32_mask(rtwdev, _tssi_cw_default_addr_5g[path][3],
-+				       _tssi_cw_default_mask_5g[3], tssi_alim_offset[2]);
-+
-+		tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][4],
-+					    _tssi_cw_default_mask_5g[4]);
-+		tssi_cw_default = sign_extend32(tmp, 9);
-+		tssi_alim_offset[3] = tssi_cw_default + aliment_diff;
-+		rtw89_phy_write32_mask(rtwdev, _tssi_cw_default_addr_5g[path][4],
-+				       _tssi_cw_default_mask_5g[4], tssi_alim_offset[3]);
-+
-+		rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+			    "[TSSI PA K] tssi_alim_offset = 0x%x   0x%x   0x%x   0x%x   0x%x\n",
-+			    rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][0],
-+						  _tssi_cw_default_mask_5g[0]),
-+			    rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][1],
-+						  _tssi_cw_default_mask_5g[1]),
-+			    rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][2],
-+						  _tssi_cw_default_mask_5g[2]),
-+			    rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][3],
-+						  _tssi_cw_default_mask_5g[3]),
-+			    rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_5g[path][4],
-+						  _tssi_cw_default_mask_5g[4]));
-+	}
-+
-+	tssi_info->alignment_done[path][band] = true;
-+	tssi_info->alignment_value[path][band][0] =
-+		rtw89_phy_read32_mask(rtwdev, R_TSSI_PA_K1 + (path << 13), MASKDWORD);
-+	tssi_info->alignment_value[path][band][1] =
-+		rtw89_phy_read32_mask(rtwdev, R_TSSI_PA_K2 + (path << 13), MASKDWORD);
-+	tssi_info->alignment_value[path][band][2] =
-+		rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM1 + (path << 13), MASKDWORD);
-+	tssi_info->alignment_value[path][band][3] =
-+		rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM3 + (path << 13), MASKDWORD);
-+	tssi_info->alignment_value[path][band][4] =
-+		rtw89_phy_read32_mask(rtwdev, R_TSSI_PA_K5 + (path << 13), MASKDWORD);
-+	tssi_info->alignment_value[path][band][5] =
-+		rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM2 + (path << 13), MASKDWORD);
-+	tssi_info->alignment_value[path][band][6] =
-+		rtw89_phy_read32_mask(rtwdev, R_P0_TSSI_ALIM4 + (path << 13), MASKDWORD);
-+	tssi_info->alignment_value[path][band][7] =
-+		rtw89_phy_read32_mask(rtwdev, R_TSSI_PA_K8 + (path << 13), MASKDWORD);
-+
-+	tssi_info->check_backup_aligmk[path][ch_idx] = true;
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][0] =
-+		tssi_info->alignment_value[path][band][0];
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][1] =
-+		tssi_info->alignment_value[path][band][1];
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][2] =
-+		tssi_info->alignment_value[path][band][2];
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][3] =
-+		tssi_info->alignment_value[path][band][3];
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][4] =
-+		tssi_info->alignment_value[path][band][4];
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][5] =
-+		tssi_info->alignment_value[path][band][5];
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][6] =
-+		tssi_info->alignment_value[path][band][6];
-+	tssi_info->alignment_backup_by_ch[path][ch_idx][7] =
-+		tssi_info->alignment_value[path][band][7];
-+
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][0], 0x%x = 0x%08x\n",
-+		    path, band, R_TSSI_PA_K1 + (path << 13),
-+		    tssi_info->alignment_value[path][band][0]);
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][1], 0x%x = 0x%08x\n",
-+		    path, band, R_TSSI_PA_K2 + (path << 13),
-+		    tssi_info->alignment_value[path][band][1]);
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][2], 0x%x = 0x%08x\n",
-+		    path, band, R_P0_TSSI_ALIM1 + (path << 13),
-+		    tssi_info->alignment_value[path][band][2]);
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][3], 0x%x = 0x%08x\n",
-+		    path, band, R_P0_TSSI_ALIM3 + (path << 13),
-+		    tssi_info->alignment_value[path][band][3]);
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][4], 0x%x = 0x%08x\n",
-+		    path, band, R_TSSI_PA_K5 + (path << 13),
-+		    tssi_info->alignment_value[path][band][4]);
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][5], 0x%x = 0x%08x\n",
-+		    path, band, R_P0_TSSI_ALIM2 + (path << 13),
-+		    tssi_info->alignment_value[path][band][5]);
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][6], 0x%x = 0x%08x\n",
-+		    path, band, R_P0_TSSI_ALIM4 + (path << 13),
-+		    tssi_info->alignment_value[path][band][6]);
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] tssi_info->alignment_value[path=%d][band=%d][7], 0x%x = 0x%08x\n",
-+		    path, band, R_TSSI_PA_K8 + (path << 13),
-+		    tssi_info->alignment_value[path][band][7]);
-+
-+out:
-+	_tssi_reload_bb_registers(rtwdev, phy, bb_reg, bb_reg_backup, ARRAY_SIZE(bb_reg_backup));
-+	rtw8852bx_bb_restore_tssi(rtwdev, phy, &tssi_bak);
-+	rtw8852bx_bb_tx_mode_switch(rtwdev, phy, 0);
-+
-+	this_time = ktime_us_delta(ktime_get(), start_time);
-+	tssi_info->tssi_alimk_time += this_time;
-+
-+	rtw89_debug(rtwdev, RTW89_DBG_RFK,
-+		    "[TSSI PA K] %s processing time = %lld us (acc = %llu us)\n",
-+		    __func__, this_time, tssi_info->tssi_alimk_time);
++	cpu = cpumask_local_spread(cpu, dev_to_node(ab->dev));
++	irq_set_affinity_and_hint(irq, cpumask_of(cpu));
 +}
 +
-+static void _tssi_alimentk_v0(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
-+			      enum rtw89_rf_path path, const struct rtw89_chan *chan)
+ static int ath12k_pci_ext_irq_config(struct ath12k_base *ab)
  {
- 	static const u32 bb_reg[8] = {0x5820, 0x7820, 0x4978, 0x58e4,
- 				      0x78e4, 0x49c0, 0x0d18, 0x0d80};
-@@ -3629,7 +3985,8 @@ static void _tssi_alimentk(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
- 	rtw89_phy_write32_mask(rtwdev, R_P0_TSSI_MV_AVG, B_P0_TSSI_MV_AVG, 0x2);
- 	rtw89_phy_write32_mask(rtwdev, R_P1_TSSI_MV_AVG, B_P1_TSSI_MV_AVG, 0x2);
+ 	struct ath12k_pci *ab_pci = ath12k_pci_priv(ab);
+@@ -640,6 +665,10 @@ static int ath12k_pci_ext_irq_config(struct ath12k_base *ab)
+ 			}
  
--	ok = _tssi_get_cw_report(rtwdev, phy, path, power, tssi_cw_rpt, chan);
-+	ok = _tssi_get_cw_report(rtwdev, phy, path, power, tssi_cw_rpt,
-+				 RTW8852B_TSSI_PATH_NR, 0, chan);
- 	if (!ok)
- 		goto out;
- 
-@@ -3639,20 +3996,20 @@ static void _tssi_alimentk(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
- 			    power[j], j, tssi_cw_rpt[j]);
+ 			ab->irq_num[irq_idx] = irq;
++
++			if (test_bit(ATH12K_FLAG_MULTI_MSI_VECTORS,
++				     &ab->dev_flags) && i < num_vectors)
++				ath12k_pci_ext_irq_set_affinity(ab, i, irq);
+ 		}
+ 		ath12k_pci_ext_grp_disable(irq_grp);
  	}
- 
--	tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr[path][1],
--				    _tssi_cw_default_mask[1]);
-+	tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_2g[path][1],
-+				    _tssi_cw_default_mask_2g[1]);
- 	tssi_cw_default = sign_extend32(tmp, 8);
- 	tssi_alim_offset_1 = tssi_cw_rpt[0] - ((power[0] - power[1]) * 2) -
- 			     tssi_cw_rpt[1] + tssi_cw_default;
- 	aliment_diff = tssi_alim_offset_1 - tssi_cw_default;
- 
--	tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr[path][2],
--				    _tssi_cw_default_mask[2]);
-+	tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_2g[path][2],
-+				    _tssi_cw_default_mask_2g[2]);
- 	tssi_cw_default = sign_extend32(tmp, 8);
- 	tssi_alim_offset_2 = tssi_cw_default + aliment_diff;
- 
--	tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr[path][3],
--				    _tssi_cw_default_mask[3]);
-+	tmp = rtw89_phy_read32_mask(rtwdev, _tssi_cw_default_addr_2g[path][3],
-+				    _tssi_cw_default_mask_2g[3]);
- 	tssi_cw_default = sign_extend32(tmp, 8);
- 	tssi_alim_offset_3 = tssi_cw_default + aliment_diff;
- 
-@@ -3736,6 +4093,15 @@ static void _tssi_alimentk(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
- 		    __func__, this_time, tssi_info->tssi_alimk_time);
- }
- 
-+static void _tssi_alimentk(struct rtw89_dev *rtwdev, enum rtw89_phy_idx phy,
-+			   enum rtw89_rf_path path, const struct rtw89_chan *chan)
-+{
-+	if (RTW89_CHK_FW_FEATURE(TSSI_V1, &rtwdev->fw))
-+		_tssi_alimentk_v1(rtwdev, phy, path, chan);
-+	else
-+		_tssi_alimentk_v0(rtwdev, phy, path, chan);
-+}
-+
- void rtw8852b_dpk_init(struct rtw89_dev *rtwdev)
- {
- 	_set_dpd_backoff(rtwdev, RTW89_PHY_0);
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.c b/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.c
-index 0b8a210bb10b..82ce5e097319 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.c
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.c
-@@ -685,6 +685,23 @@ static const struct rtw89_reg5_def rtw8852b_tssi_align_a_5g3_part_defs[] = {
- 
- RTW89_DECLARE_RFK_TBL(rtw8852b_tssi_align_a_5g3_part_defs);
- 
-+static const struct rtw89_reg5_def rtw8852b_tssi_align_a_5g_defs[] = {
-+	RTW89_DECL_RFK_WM(0x5604, 0x80000000, 0x1),
-+	RTW89_DECL_RFK_WM(0x5600, 0xffffffff, 0x21010101),
-+	RTW89_DECL_RFK_WM(0x5604, 0xffffffff, 0x80342d27),
-+	RTW89_DECL_RFK_WM(0x5630, 0xffffffff, 0x00000000),
-+	RTW89_DECL_RFK_WM(0x5634, 0x000003ff, 0x3eb),
-+	RTW89_DECL_RFK_WM(0x5634, 0x000ffc00, 0x00d),
-+	RTW89_DECL_RFK_WM(0x5634, 0x3ff00000, 0x016),
-+	RTW89_DECL_RFK_WM(0x5638, 0x000003ff, 0x054),
-+	RTW89_DECL_RFK_WM(0x5638, 0x000ffc00, 0x06f),
-+	RTW89_DECL_RFK_WM(0x563c, 0x3fffffff, 0x00000000),
-+	RTW89_DECL_RFK_WM(0x5640, 0x3fffffff, 0x00000000),
-+	RTW89_DECL_RFK_WM(0x5644, 0x000fffff, 0x00000),
-+};
-+
-+RTW89_DECLARE_RFK_TBL(rtw8852b_tssi_align_a_5g_defs);
-+
- static const struct rtw89_reg5_def rtw8852b_tssi_align_b_2g_all_defs[] = {
- 	RTW89_DECL_RFK_WM(0x7604, 0x80000000, 0x1),
- 	RTW89_DECL_RFK_WM(0x7600, 0x3fffffff, 0x3f2d2721),
-@@ -777,6 +794,23 @@ static const struct rtw89_reg5_def rtw8852b_tssi_align_b_5g3_part_defs[] = {
- 
- RTW89_DECLARE_RFK_TBL(rtw8852b_tssi_align_b_5g3_part_defs);
- 
-+static const struct rtw89_reg5_def rtw8852b_tssi_align_b_5g_defs[] = {
-+	RTW89_DECL_RFK_WM(0x7604, 0x80000000, 0x1),
-+	RTW89_DECL_RFK_WM(0x7600, 0xffffffff, 0x21010101),
-+	RTW89_DECL_RFK_WM(0x7604, 0xffffffff, 0x80342d27),
-+	RTW89_DECL_RFK_WM(0x7630, 0xffffffff, 0x00000000),
-+	RTW89_DECL_RFK_WM(0x7634, 0x000003ff, 0x3da),
-+	RTW89_DECL_RFK_WM(0x7634, 0x000ffc00, 0x3fa),
-+	RTW89_DECL_RFK_WM(0x7634, 0x3ff00000, 0x007),
-+	RTW89_DECL_RFK_WM(0x7638, 0x000003ff, 0x045),
-+	RTW89_DECL_RFK_WM(0x7638, 0x000ffc00, 0x069),
-+	RTW89_DECL_RFK_WM(0x763c, 0x3fffffff, 0x00000000),
-+	RTW89_DECL_RFK_WM(0x7640, 0x3fffffff, 0x00000000),
-+	RTW89_DECL_RFK_WM(0x7644, 0x000fffff, 0x00000),
-+};
-+
-+RTW89_DECLARE_RFK_TBL(rtw8852b_tssi_align_b_5g_defs);
-+
- static const struct rtw89_reg5_def rtw8852b_tssi_slope_defs_a[] = {
- 	RTW89_DECL_RFK_WM(0x5814, 0x00000800, 0x1),
- 	RTW89_DECL_RFK_WM(0x581c, 0x20000000, 0x1),
-diff --git a/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.h b/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.h
-index b4d6e9851ff9..d24ec25b2389 100644
---- a/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.h
-+++ b/drivers/net/wireless/realtek/rtw89/rtw8852b_rfk_table.h
-@@ -48,6 +48,7 @@ extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_a_5g2_all_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_a_5g2_part_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_a_5g3_all_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_a_5g3_part_defs_tbl;
-+extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_a_5g_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_2g_all_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_2g_part_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_5g1_all_defs_tbl;
-@@ -56,6 +57,7 @@ extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_5g2_all_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_5g2_part_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_5g3_all_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_5g3_part_defs_tbl;
-+extern const struct rtw89_rfk_tbl rtw8852b_tssi_align_b_5g_defs_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_slope_defs_a_tbl;
- extern const struct rtw89_rfk_tbl rtw8852b_tssi_slope_defs_b_tbl;
- 
 
-base-commit: f5a117028015ec3f135673e3c2584df4a1c9a238
--- 
-2.53.0
+---
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+change-id: 20261220-b4-ath12k-pci-dp-irq-affinity-e5ccdab3eecf
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
