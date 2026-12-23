@@ -1,86 +1,86 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028507;
-	b=XhoHR/DmnfrrOKsltvsMtwai9HtSh5OpZug6NZkTCOhhrNuyAH6kqoV1IXkzUnl21lOL
-	 TNzZpdZx94+OvXqimbuStUHcAL/pI7A4ApvzhmsGG8LBOiZT4xDbNYQhD3nrcoHgy59jo
-	 uMmlZ1VqMYsbeXXuE5F27yRH0paO7ERxqBI5HB8lMcmF8ZXzo/9/hzpUOWmomw31bhzch
-	 mooWnE2vnD36Ds3547DrlYe79Ho1MiI7kydJPHP2o/tSgdQcEbEHx1X6Qnp+CZZMTnphu
-	 QwI5C7WYdzBIe0p/HNQmSvwG8fxYHziCVnZClD98O8P0Zu2dfUt9YLxE7cy8v274wog==
+	t=1798028508;
+	b=T0rLP2/jGSQ2+jJsXKMt/QKeAM/sdj4OZENQNknpCavkgV34rQma2r5IMDsDY4eeE/JE
+	 WQEZQKtoF0jmbUSpiazoiezqiQQbY5iVa6Clznon3I3+aXNpE7XRMI4tOGYLFlfCyyAML
+	 pJjPr+metGwREjdOC7cCp+9vK3R747+6bx3rhSFnSSamA7WZMRUgXpRPvkcu6RtUbH5Ok
+	 EriSz64o2wBfgFCzQBSkBqjpRAWRVsWdGHsG8VFjFNoVdvfnCESTmOc1+Yf1P1D14m1TU
+	 kc7aRWphyTJtiByDHgQn1mUSumL8c2+kgp+PsHDBrJ7C6+tq04T6xginHZfvLAdcrUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fjPP9nDKt0jb/71TahXQDaOxXYV9fTbSyUqw6alZly0=;
-	b=YuyZj7+zSihotFQgteAzBUxjgydhB5J8uViynxtjRk46CMvlR8sgZo15Al+d4UkoNVv3
-	 wrb3vLdd8PrdoEKZPjr0oUo0zKBSPMRI1AMw7cpcoATcBLyy+hd4vHaUMFZdxW8CY1+r2
-	 GgQ4H7895ZWBCMdCZAy2+wMK/kexNcRRBi5GUknEo63C2vURkuv22iMpNTi2UImnuEVAS
-	 lXAf1yYoGomjsz7TpA3bHX9pKx3sHrbawa9eiArRQEtvOS8QIhba5vVDmg/uGmaxJZ799
-	 wte8zqDRdejoVsziW6uvhI0Snfy503bbKZwcZxsSh1LqnESR59R0YX3SvGKjA5VRQiw==
+	bh=SHY1UW5KdaFWwma2Kwk8LhNlYc/MdwVemhj3UGaGF7E=;
+	b=3fem8WakuRKqTZKKPhjbAROE5QHuKt90Y4p2bEN7QrDEX7bETTCTgS9T52nI8d5lMnfq
+	 OF9vUFCqynExhVE0YA6rIO+HrCTghb3H68nD6XGSc5W7Xdjz+jxz9K8P5TrHWbfbgVot9
+	 ettLa75ceImyJ7t31tybGO7XSMT4hzih75/nIcvsDE3fOwbqbN1OBzZQ4+r6g4BdG10Nb
+	 Zo3Mti83gQyIEPWZ3GoVRYAaeRlokmSpgRWGpWRIjI3nAwWvby3jzxbvnEik/3RjMPB+G
+	 3oxZqfmBDevtguEF4z1IbdSmWgQGjkS0clu9VV0U3HHCIGQUxFJ5/0g7VI3yDgvnvHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qk4rbX+x;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oXQbx2io;
 	arc=none smtp.remote-ip=209.85.208.41
 Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959D1606A33A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:21:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959D1606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58BCB606A33A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:21:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58BCB606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=qk4rbX+x
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso2061737a12.1
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:21:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=oXQbx2io
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso2017156a12.2
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:21:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028505; x=1798633305; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798028507; x=1798633307; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fjPP9nDKt0jb/71TahXQDaOxXYV9fTbSyUqw6alZly0=;
-        b=qk4rbX+xFeGm3Pcya1khQ/5ZYS0WR4EKza1Yc1ZBbPVbI5PMnZedCO2yGcsCSCZApq
-         uqaA8yXta9VuSkYCn7If8I1LxNZYcK9dHQQ8mVWigqFXUdoAAJ/rvKyd3dBnVwLQHjMo
-         0JDpYbOhhd9Ijniw99K8pIgoZFuR9YCj3OM/17zxPU247XQlJ4em6fcaJTqd9sYnAlsd
-         jIIbOEeV83bEfx4b3BHfe49HyHEHovVoN066cGlq6X4a1tK+WlFE1vK7vfbPSFeJ5q5I
-         t2HhhKWco2DTOJ/sHBBDkYd9ClGR5VfQJpOBh9tSfRa4fnu9FAW3TFG4vW8w57leiUlB
-         +7ZQ==
+        bh=SHY1UW5KdaFWwma2Kwk8LhNlYc/MdwVemhj3UGaGF7E=;
+        b=oXQbx2iot8D1HBcp+ZaR1LORT+JjUSjUOBaSlr8sSLYVgL8Tj74h+wmWxvm6cEKXFo
+         hftrzrwFLvhEFN1e6aqJ9fyFqXwz3wW+CvIIaeA5KNvpv24xNIV20UWgzgW6Vsclp6lM
+         G2FpbAWN7V/vLxOqSrtuUjMWluPOGzC9grjCuCD2MNBdOJMkU6MrY77+1KdUZAQ3IhvM
+         L3d3VwKY3RGnwUN5w6E7LCCfTIKNpgV7BRecccDOUebAWuCp5jHMsCDC6aDsNrM1RMxV
+         /G4rFBb09N7xMiF2lseY0ZG0J12Gx55DO3pdR66Tj5B1NhXW3pGI0pYfZu2V06q2ukD9
+         IS/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028505; x=1798633305;
+        d=1e100.net; s=20260707; t=1798028507; x=1798633307;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fjPP9nDKt0jb/71TahXQDaOxXYV9fTbSyUqw6alZly0=;
-        b=05Q2RsuzCJcF+N8Kttspu+fxYxxy8FW+z66O9LhPFK3RnhSaC2l7awmGP7bbIQP2Km
-         X7ebDUVX24O1CD1z0B0KZIxTzRj/SkvvqKy/fwV5dtAcH1HD8+d7xMHfAuQHXZYptd+f
-         7/J2wOO1xxf83qjkZdvZG+5HAZkNy5DdF0ed1Q44QEe7s59wnea6kuZ2uJwMddq1zFE4
-         q5bmhOQwhtIzMpPad8IOdNyliYCbPhkUHAQMF2+ZVOFcXt0fWsr+f1M7bB7tssvURR3J
-         Pttglo9MbGkB+LJXONp7KxQish38EwXNv+FJTJ3lx8K8v7+Txd6JDJ1qwg7s3I7lPPTi
-         //zg==
-X-Gm-Message-State: AB4q+uEhnUO31JWRQRw8sFs7gt61wqeOcKubsXXoBoba/Oag+BNok++3
-	YPKYyN29dkW7lBe1e7SFBUkggLXu2XP17IcAmMdu1T6u0bhrWRXFmd8rGREBSuiSTg==
-X-Gm-Gg: AZFdTZcRWIjjU2Xx2GPSNKUBHRQBMsm6BItGGfceXqJgLsSJFvVnANxb1dauIRcPdue
-	mPokwmRnvdZJaVj3NN9xn64a26B6HK2vc9wjPO4F+Il6peQ/pZLHvad2LO8RScfMFljByKMjFgL
-	cJLkBzBCPYqOOA+x+W9rth6rhgk8cbqSxd6wklLuiMpY2yT3hHAqYg+fTaTJ4tZMNXWO0AQsD1v
-	dCwEWhk3pF+UR1ojrx4u8RMWnM/VPKklZ/UeuC3KgmUUTZH6VjegXZnKowItAr5Vfp269nRyjBN
-	mavvldY3XxkM+wbtqXkGsL3jPE42x2F6wTU1t+pbpOTfcWjehWH6Xge2mCwLUOozXbiOtr7914n
-	d+Udhs+DRupByDHAE+skztCk8mgCfrSf8M4WnGF9uZN/uGju6gYy9KKMLsTKraihBNaO/+qInm3
-	2WgMOGkKb3AvY7TZ2WNfjMoCNz0Ed494zG0qJ5zvM6klLYhRlXGRlVHgD+ZhoS+bKrmxsYkRUIQ
-	zkRXM+kRBHh80aIgEgFmxo3JcAOozDfEdXa1zGTIkSUuRfYbPhd31h/bjJIl/9S1zrU0G5H5epX
-	VvWP6SRduL6fO6LbOcf/sTYxWUtUM4YrPEZuqzsZRr+4Z30wYou3ZJhL4RHmfxfzZoI7Y8cq2jh
-	Ia6oCdm1P88OC7P20dZxkK+ElSYAIuHcaqLIt3yCnQFa+ayMZ8DMdhU97yGmMhCx+NaBC9VJ58z
-	a4uOiPluV8RxQkW0YUmkCZ8n78DdKs9aegh43zgbiL/dRCHefwjnpH+TdOAmmMAssAPi3K2Z/g2
-	iFSSNJvtMCupVtt21myrl3yerBAoETnHCHRc5DhHilCT30S3Wb2JIkpjH3d5487kzk2GWgdIlQJ
-	+bB/igPv9dgLpJzSF3SRiUiYwnLRt1QX0EvXmfPNFtwpe9WaA+hz+9o=
-X-Received: by 2002:a05:6402:5111:b0:6c4:998c:5281 with SMTP id 4fb4d7f45d1cf-6d2fed38241mr3501928a12.7.1798028505054;
-        Wed, 23 Dec 2026 04:21:45 -0800 (PST)
+        bh=SHY1UW5KdaFWwma2Kwk8LhNlYc/MdwVemhj3UGaGF7E=;
+        b=EnMuW7mx+x0VEt0kPjbyr4qlJhM29UW+SfgagC6UBf/4Qo0Gp1R6gFh3cL7Ji4bRtl
+         PAk6zROFGG1oQqiUiDHN1JUErw1kdiu5zLBZ8M10Tw4KfvEyv0HZrspbu0b6qbSThzkJ
+         uDyzfn6v1RdbFU6HdwVkDTXG2nlsNpqLKZC1FWp8Ir3L52ACEH6C3xuaE/B7tcnDEA0E
+         8v3qebg8ymW/bdyaaNtpETKQoD0MRrauDgONXyFezKfixP6lGjuuu7w9WmX2DoEdwi/h
+         la9RZTsKkLhoXH8X6p0riUGMY+qfKNZt7WSSgo0gvuyB5H8x377d+TnvpGDIfR2w2ypZ
+         Tz7Q==
+X-Gm-Message-State: AB4q+uFPoXwJrueKDYAE9+jKqfJe4QHsL6tc/D1IDb40ntSnDoxH2vfN
+	I9/GifdCw5AP3scHQNB+mXCz4V3Yand986fkoeiYrZUlTNWTzGt8jvOwkf6qlIuDGA==
+X-Gm-Gg: AZFdTZcxmmwdDUptiIYpe2VfBAM9lRgOMNJIiVXC+6WU7xTOGRXL+lBSd0CwhavOK4w
+	hmhN0IJdIRp0rxd4E7oqpLNFgUwOFfL4uJ6g9rzNOCjE6f5n5DrfbIjoTcOUmLzsl2kbwCYv9tE
+	qo6GFqVvNyF+1UdvGXBPpleqsHtB0sud3LwbmO9OASb/so5Mb/FOxl0k73uGu8H90EzCCfvOBJu
+	mglkUkKzfTuxj6IUD9lPPNKaZ8Bg6W10JhbwEaJwQmTLbtD0Llcej4bOo3TMRg1DmFO/dpTw52O
+	3GiXVc3rFc3g9B6PNL/Yps7I4pyhPFiNUI+LUOCRoscB4O7UAmbowtD0SoPAtUF7H5RPDup3wQu
+	N73VolPKhJRcVHdPQq1Nr458LWZlNpvE+cHvxC75cUiNn8OuzOigwH982g6H/toI/W26wiHp27v
+	hSKSO27k4MLFowBX+QAH8ryOTSO/oplKAScKD0yxqelQxsc8rcSQPm9EUpEv+1Ro3es+N+7btb2
+	S988c469wg5WJbzOUsdg5EUkxPqBSsNuT7jjqXqJ3LLHV0fvagtEQti9D8/T9U9DIdsAwudMybh
+	K9dn4Oo7gUQuus5fraH2Z5xaMSecL+2OQ/dlm77sJq93rR/MMvYapfus4wwjJ0VD52mhhHQxqCg
+	ziLWQd23uXHnKfbZf8C2xDLWQyxaNnJ2E+86saixt0//EOE+zMc/P+T8mccQSJ2ikiU1zIKkyzj
+	qL+LS/NtoVsnQlO6/rlgrUVxhG8oCczLigbzYWzXt4HPibvuJWGVIS6cc7wKIg/0Z0cilUL86ws
+	/uif/Lk8g35wrOh8M5cqQtseJ0E0SwrIIL+dnfUgRVNNTWbmsXDEoNOCRaqULjsc7/rZIpZxG8o
+	YEjD1Vxow5YmfDiIdajVkkKRio4cSrCOKOPOsOgGE2XwehKUjNMH1Q4=
+X-Received: by 2002:a05:6402:3511:b0:6d4:6896:c6cf with SMTP id 4fb4d7f45d1cf-6d46896c99fmr1270470a12.18.1798028506719;
+        Wed, 23 Dec 2026 04:21:46 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf94c8ecbesm3016221a12.30.2026.12.23.04.21.42
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cf94c8ecbesm3016221a12.30.2026.12.23.04.21.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:43 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:45 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -98,9 +98,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	John Crispin <john@phrozen.org>,
 	Shashidhar Lakkavalli <slakkavalli@datto.com>
-Subject: [PATCH ath-next 3/6] wifi: ath11k: keep the maximum A-MPDU length of mesh interfaces
-Date: Wed, 23 Dec 2026 13:21:35 +0100
-Message-ID: <c0ac504ff3f204965fafc1b7ea5ccb21d0011312.1798010039.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 4/6] wifi: ath12k: keep the maximum A-MPDU length of mesh interfaces
+Date: Wed, 23 Dec 2026 13:21:36 +0100
+Message-ID: <34904990e8140560388f10ec662bd025da08ff1a.1798010039.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798010039.git.julius@bairaktaris.de>
 References: <cover.1798010039.git.julius@bairaktaris.de>
@@ -115,7 +115,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ath11k_mac_filter_he_cap_mesh() clears two capabilities of the third HE
+ath12k_mac_filter_he_cap_mesh() clears two capabilities of the third HE
 MAC capabilities octet in the fourth octet as well. There 0x10,
 Broadcast TWT Support, is the upper bit of the Maximum A-MPDU Length
 Exponent Extension. A radio that supports an extension of 3 announces 1
@@ -126,17 +126,17 @@ Clear only the capability of the fourth octet. 0x40, MU Cascading in the
 third octet, is Flexible TWT Schedule Support in the fourth, which stays
 cleared.
 
-Fixes: 13591a1c3899 ("ath11k: register HE mesh capabilities")
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath11k/mac.c | 4 +---
+ drivers/net/wireless/ath/ath12k/mac.c | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 3ce0dcf90543b..f254b9b3086cf 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -5849,9 +5849,7 @@ ath11k_mac_filter_he_cap_mesh(struct ieee80211_he_cap_elem *he_cap_elem)
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index ccc5e2d5e24a1..2a007f47b01d4 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -8885,9 +8885,7 @@ ath12k_mac_filter_he_cap_mesh(struct ieee80211_he_cap_elem *he_cap_elem)
  	    IEEE80211_HE_MAC_CAP2_MU_CASCADING;
  	he_cap_elem->mac_cap_info[2] &= ~m;
  
