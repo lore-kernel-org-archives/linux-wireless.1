@@ -1,91 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798016138;
-	b=clJrFsdyFr3u5C0RmfU1HVjxip95cz/xYIGlN6kWkg8SSOwgC7C3rQZx0OFAEzqjxHr9
-	 oM0HFgKeRdb/WR2oiGNJTZAW3ZfPHNpf7qKsVVQqxcBeNAlkChXRcecwb3Vrn40waSk5i
-	 a9ACq7YESrqLbjOzfnjckUpbLCYqEx075Q2zNHvqE1O8pfptKYCNnEFrQ4AlybS6wbd2E
-	 uJAGnIMaz2SgNlof7KJP5z0BPrAQO2yvU3AcVdLuA3sp5EdGJfrWP//+lbxVtH8JJ0z52
-	 7h8lJPmr14IZlAFZvIDZ3tw/Nv+jLg9cbRTMNOEmZ+CNbt6q675NPLw/7jvP1cO4BvQ==
+	t=1798016693;
+	b=ajuEoZGN79NyU3ZLJQz5Sbod41y1GAJaZuLK/JAeESIwSFMNfVcLGdK4QhvpWHbFU3bi
+	 VaTXNJqp9e4RT8VK3w6cCdGjLIbQVGGgmus4iob6wZ+3FCX2Hu72QhsNWdG/MPlc/DkoW
+	 NKEAWOp0S5O+qhzk/kuhQkP8+u0fjb8+yEhzRktabtNU9cqbuL/U/84/Iopjd5ER2MPHE
+	 WM/PbeMYqbWIkJ/BjjXHkuqKEx12wBVWNFVfoSP6zMwehbBI9mkNQuzu+YzinbZaIQI9z
+	 2D3152fQJRuPPZ1UAB/E/y/NKVuk56bh3NEFzV134K9pAIEFAVFiWFxwCQA5KqVoFkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798016138;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=4hpzTlrO0a3j2WDLTgpwDGu2q6Z3fD2lPw0REMrdndo=;
-	b=UWPZsQIv3kcH9pEoTaG3nOS68EmAtvfJXXZqssY/0i+rb4LjJrfpOY4NNi8W4AzBbeCm
-	 ehl0qOb0GQnTjfgUl907WHJMWy7E7Q4+txX9JOVGz6OIh856+2drTjjgR6exmQSSCJk1G
-	 lii08J13QJCa9AI0hF1UljJlh9lcs+c9PXZaujguHqk87KIpvZQIsRcn/WyKOL5tUfuOI
-	 ef7HFXFbV93MKn++o4mEUBzUDFCiOAQ6qsDzJYt88Me7KncjbRA5rlUpSJx+qZ7xys0nN
-	 w9ByDic0t1qXPgLYyxAmH2p8pcbf1R4GwPxZWxSrpAOm1kkZFiZPWGP/2OLCM2Kgdxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798016693;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Bz0RvKMUQuHkvGL8YASLI+NEz2JqPnb5xk7/Nxr03Z0=;
+	b=sGz8kfdRu/BgSY8P4GNV8Rkpabpq3666woSVkLb2hJmPUMtWEpS3vydIuWCG+6APAfnI
+	 B4064QI//Ofu80TLpbmeT+n7EpLK3XtVr76m9LsDkxGXbz2GjAQmFBryuJFUTDPWksrXC
+	 pChUksvXKsEAXrYUeYD+Sjd3rkg5JJqoccGsKzJEgMxH7y5KWj2dbzXE7bynbKHbbvzkQ
+	 jSjo1+UvU6rFA/0IvKe5v9qj/g3y7ZNLu77SB8l8YKRtdG1RG7mIoOatxKCOinFVWMlVw
+	 5+GD98YSzKwD+w/TH5wFMXOseKsuw05HAFwbEsquxAg5q5MQvBhYMBY3JebGeg/aGYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yWtWuVYj;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M7fXj+9E;
+	arc=none smtp.remote-ip=162.62.57.252
+Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E7D8606A333
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 08:55:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E7D8606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E0B4606A31A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 09:04:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E0B4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yWtWuVYj
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cc758830601so1187945a12.2
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 00:55:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798016138; x=1798620938; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4hpzTlrO0a3j2WDLTgpwDGu2q6Z3fD2lPw0REMrdndo=;
-        b=yWtWuVYj7OB9WQbieg51G3dnJZDQmQRAG1dPyIzJ1bp59h4VqLsLxJFYF8KDrG/r85
-         av4tEy6jW4JPxAm9My6x1bzVMReo8Z3INEMZujf/tNtOcHG7VIgd9gFmgRmHlXKO791p
-         +gkTGXOigllo6WNQAZXb4ohYKSYxTS88VGEbSgZICRCV7K6mhpe9aUUctvTuVqm6iJZc
-         SrnP5kGBjBJP03il5+cbmOLA1fYYQc1wL116pOFN9EdCh/y3uwA8u95mBc7k8RsG/mvJ
-         o59UckCfu7X7pJzdUtX9vlNFuhgbmrLogfXaPrdT46KhnvMttHoJjE53ZtQ/s7gyLm4c
-         KcGg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798016138; x=1798620938;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4hpzTlrO0a3j2WDLTgpwDGu2q6Z3fD2lPw0REMrdndo=;
-        b=TOKeZAvaAOqBaLbyFNj47n/i9hk6pe8C3e8Z/6JSBxhka1XiQUbD2/uSub+VGOC4Ng
-         cMHro/OeYc8nv4Hc9e9r4sNA1cl6jgbLlX9N+B08J9ZBermK4v4CIOWTW0n0P7FKUd6r
-         vNwM1k8EDPUufzmUTQEA97on5quwR/WphYKs/lKT7+TOWb/Mi0Tebk6Ep3qxeUoHP6vi
-         CszPTwagx7DtnvONgG4c7KRnx/YF/QPE9UYTjG7E67MkaIjEDVAB8mFJS2xKEdrj1+NC
-         S9QPBuM0lzsmiMW3NEfTXdHB2GPO7zoY0sLV/NiB9dpY5teQP0chTNM8vVCjCNQQw4Sz
-         Jwxw==
-X-Gm-Message-State: AB4q+uE7zmjdlDz3mie3DJf/X6K3j3sZi4BLza2QQtIXwZcAv9aMCsfL
-	0THo4axtIhLYd5LWdnbRTlXLAbJ3QP1hwGqgrPrxkzLHerp75bFEr1TO
-X-Gm-Gg: AZFdTZeDHcXjkB8HOsJgUiUE9EugaIC3v+WiSemyBz71SCT5J3jXDBFJqPayhkoBTiP
-	+CxNh1wRJx1a4wMPFetVcydCDq2Nh2oxE6eozYBijE4Q4oQsfohd+/gvP/3ChkseXz6TVJgbBvk
-	G3VlUy7pITBstdTcIvtMVOGCz6zEHthtXLsYnQPBtFG0uKWZR/uzw/iwaON4MTmEiwCiFfvwZR8
-	Q4HjmZvb0V0HQBglt5E8n/9zkXpE/tFUHfBv0JjD6Q4Wh2yK2r0qvMpTnVOERa5n+sg5tNqhyge
-	UZY7dsmktq4bKBDlG/GyxuNescSW96FTd7aSD8VOBCkoZjY6vFzhiQivxeN3nXcXKUQMhZTtC5X
-	DyMLr1/zfR6fiWHc9cumANMAPoVQdwSqYeOMiRVZTFQqPt+OC6dntVnK8Uz+nQQhOIzAr5shP5L
-	SmNL/h2J/PuaR5j3UMKrPMAE3Ix+oL7Zdvv/D6PMcISwaElKcUi6xlKCt9J41C7uSMKCzSfs2/L
-	BG7emEZGj//mpFfuO9PUUEHhKwoVAxvdG/tjmSmObfME6b6AcgEaB4RP8MDr110nJZlPtVSUCpW
-	I/Wiz3OSDoclZo3gjLBMkk+XZe8jjQYbdgHUgFJEe/JDcGJkIo4zgovYaitGBITZ1L2HoyGxrXs
-	=
-X-Received: by 2002:a05:6a20:10eb:b0:425:d31:36b8 with SMTP id adf61e73a8af0-430daddce7amr5101491637.3.1798016137507;
-        Wed, 23 Dec 2026 00:55:37 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143adcsm10611418a12.14.2026.12.23.00.55.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 00:55:37 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=M7fXj+9E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798016687; bh=Bz0RvKMUQuHkvGL8YASLI+NEz2JqPnb5xk7/Nxr03Z0=;
+	h=From:To:Cc:Subject:Date;
+	b=M7fXj+9Ey1QiEYvqlDM1KajOr5aZ8veS2hJf4lDCP8ctGxBHaqkmgGTLmuUzg69dD
+	 xpM9ZS7i36fWxAyGjoHUV3TkeD3n0Wb9Nms9x8MqPTU0Ml6+JXndBo3FhYImHLP9Mx
+	 /JcfpxH0UXeZtzo+Zb165hz77y1HwIDg1xbgHZgc=
+Received: from server36.. ([2001:da8:b000:6213:a00f:43e9:a344:9fa6])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 12D2EE24; Wed, 23 Dec 2026 17:04:45 +0800
+X-QQ-mid: xmsmtpt1798016685ts4v8p6x9
+Message-ID: <tencent_900FB8422E80F42B7F42B96597FCCAB18C0A@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznGpV041rEFFkbor/gyPwkeJ5XpSZINnWiwHJpCajLw1g5ekW4gh
+	 inzxxy0uBCzFdADpZjEsj8Z6pUgh4s+Pqu5kc6UlSciMRpD/PB+5NSdUyxZRby7UxPV3+acJU3Cx
+	 vrdjZpvma63vqFiJN/lVH9EGqO1WVOw6AlZwS7t0QAftWUQNxKfGTujVjMHWlg6EpIUPKxHhqYOQ
+	 cGH+CVLQycafyT+BWG+Hu0pDOqt+ySNJY/vLkzMhrngWUpGN14KAlDdKNaf8j9skGyRQ5IxdWV8f
+	 fhkZl2IsEQz948zFrg/eJUMH0huAEeQQ92IaD2m0KpAbjkRmFz7iLjEC7bgMcy10d6AN7tyKPnzB
+	 f0VqBDb4KtWKviawmZs57e0qxY5/LBPP6WhVa/rOk1XKdf8mN8xyjM/PAuQpobvYS7bKv4idLEqo
+	 5+NWFHimVzWUxKgoXZr4ASDMO3IAgqUlfTmzDAlP17Ec71XJH/g49xqO4WSUzH+HOSAKY5h8Cv3Y
+	 +C+8yAm1JfOEOfb3HaL/xOZtM9wahU9BdWDnUGANYYbBYB5ijXwzpCh+5rNNntoW8p6ofame8Uhk
+	 RhPrtVBcCQdoX35daQsF3CHNjRUI0tmAaE53ZtX4KhW7fLVumOHiUFLOaP/jixVm6rgQ7fljqtBF
+	 WH6TXpqYfGKvm/E9NW5qyLT8HwQjvWhFn/+WnOkLJmqftaTVCZwxEPfU3hxMhtozIiELHLdXMjQF
+	 EazxzfAnLlYfDf2KaB7PJwbgeLyeUXoaebfbV8AUlr4ot/VIUEUsk5cpNVyzCYVZ/6RvwhqqoT5N
+	 BGzdbQtqmxypUA9ZGNYoApZmSoLd6jkGEtxrrsc1XV7dA69Wp99ADs5s/FJKkNgJ5Wm6m3tp2j60
+	 kTw+dOP+XpbU1GEh7/ykdxggvXCFpDnHG89ZUHzg4e3BcDTSI77+WsxUr1+35KSCl34PJsMY43tn
+	 irL7suY2A4qokaLwO+jLywsSOUmY5FeUOpS+qXQQzaL7JEfH3bv5G2w+lbO8f3epRUCIhYV6ch9m
+	 h/XJc/XU6T9N1/IxpihhOJTf4pic0+aE6SKSTAYIB+HGHUfrfbyzjAkpr+mXBUAW6tFvR/mAxs4w
+	 SwzFjRz4YpgFeukaw=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Syh-Xiong <1850029304@qq.com>
+To: jjohnson@kernel.org
 Cc: linux-wireless@vger.kernel.org,
-	Benjamin Berg <benjamin.berg@intel.com>,
-	Ilan Peer <ilan.peer@intel.com>,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH wireless] wifi: mac80211: set link BSS for dormant links on association
-Date: Wed, 23 Dec 2026 16:55:32 +0800
-Message-ID: <20261223085533.2303569-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
+	ath12k@lists.infradead.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] wifi: ath12k: fix TOCTOU use-after-free in ath12k_bss_assoc()
+Date: Wed, 23 Dec 2026 17:04:42 +0800
+X-OQ-MSGID: <20261223090442.2399594-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -97,79 +80,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit aaba3cd33fc9 ("wifi: mac80211: Create resources for disabled
-links") updated ieee80211_assoc_success() to prepare link resources for
-disabled/dormant links so that they can later be enabled, but the first
-loop in ieee80211_set_associated() still skips links that are not in
-ieee80211_vif_usable_links().  As a result, any MLO link that is dormant
-at association time -- for example because the association response
-carries an advertised TID-to-link mapping (TTLM) leaving a partner link
-unmapped, as added in commit aebc29dec67a ("wifi: mac80211: apply
-advertised TTLM from association response") -- never runs
-ieee80211_link_set_associated(), leaving link->conf->bss NULL and
-link->u.mgd.bssid zeroed.
+ath12k_bss_assoc() has a time-of-check-to-time-of-use (TOCTOU) race on
+the AP station and link station pointers.  ap_sta is obtained with
+ieee80211_find_sta() under rcu_read_lock(), and ahsta, arsta and
+link_sta are derived from it while holding the RCU read lock.  The RCU
+read lock is then released before several sleeping WMI operations,
+including ath12k_mac_peer_assoc(), which waits up to one second for the
+peer assoc confirmation event and may wait additional time for peer
+extended and MLO peer map events.
 
-When the AP later ends the advertised TTLM (e.g. by omitting the TTLM
-element from beacons on an active link) and the driver activates the
-previously dormant link, _ieee80211_set_active_links() assigns a channel
-context without setting link->conf->bss.  On the first beacon received
-on that link, ieee80211_rx_mgmt_beacon() calls
-ieee80211_rx_our_beacon(bssid, bss_conf->bss), dereferencing NULL at
-offsetof(struct cfg80211_bss, bssid) (0x54) while holding wiphy->mtx.
+ieee80211_find_sta() only guarantees that the returned struct
+ieee80211_sta pointer is valid while the RCU read lock is held.  After
+rcu_read_unlock(), ath12k_bss_assoc() still dereferences
+link_sta->ht_cap and link_sta->he_6ghz_capa when calling
+ath12k_setup_peer_smps(), and reads ahsta->is_authorized.  A concurrent
+station or link-station removal can free these objects before the use,
+resulting in a use-after-free read and potentially feeding stale
+capability data into the SMPS peer configuration.
 
-Reproduced with mac80211_hwsim and KASAN on v7.4-rc5+ (d14d00a5fea1
-plus local KCOV instrumentation that does not modify net/mac80211,
-net/wireless or drivers/net/wireless) with a two-link MLO association
-where the AP accepts links 0 and 1, advertises a TTLM mapping all TIDs
-to link 0 only (leaving partner link 1 dormant), sends a beacon without
-a TTLM element on link 0 to end dormancy, and after link 1 is activated
-sends a beacon on link 1.  The excerpt below is from an earlier run of
-the same scenario that also carried ML reconfiguration elements, with a
-read-only kprobe module loaded:
+Copy ht_cap, he_6ghz_capa and is_authorized into local variables while
+still inside the RCU read-side critical section, mirroring the existing
+he_cap handling, and use the local copies after rcu_read_unlock() so
+that no station pointer obtained under RCU is dereferenced after the
+RCU read lock is dropped.
 
-  KASAN: null-ptr-deref in range [0x0000000000000050-0x0000000000000057]
-  Workqueue: events_unbound cfg80211_wiphy_work
-  RIP: 0010:ieee80211_rx_mgmt_beacon+0xe1b/0x3950
-  Call Trace:
-   ieee80211_sta_rx_queued_frame+0x661/0x5920
-   ieee80211_iface_work+0x59a/0x10d0
-   cfg80211_wiphy_work+0x2d1/0x460
+How discovered: manual code inspection of ath12k_bss_assoc() during an
+audit of RCU lifetime handling in the ath12k drivers, with LLM assistance.
 
-Drop the ieee80211_vif_usable_links() filter from the first loop of
-ieee80211_set_associated() so every accepted link initializes
-link->conf->bss and link->u.mgd.bssid, matching the ML reconfiguration
-add-link path.  cfg80211 already holds current_bss references for all
-accepted links (including dormant ones), ieee80211_link_set_associated()
-makes no driver calls, and the second loop keeps its usable-links
-filter for driver notifications.
+Triggered: no.  The issue was found by code inspection and is not known
+to have been triggered at runtime; no KASAN report, kernel log or
+reproducer is available.
 
-Compile-tested on v7.4-rc5+ (d14d00a5fea1) with CONFIG_MAC80211=y,
-KASAN, and W=1 -Werror; the fix itself was not runtime-tested.
-
-Fixes: aaba3cd33fc9 ("wifi: mac80211: Create resources for disabled links")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
 ---
- net/mac80211/mlme.c | 4 ----
- 1 file changed, 4 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index b5efc6ccc..34fc46d7d 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -4415,10 +4415,6 @@ static void ieee80211_set_associated(struct ieee80211_sub_if_data *sdata,
- 		    assoc_data->link[link_id].status != WLAN_STATUS_SUCCESS)
- 			continue;
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 429925b6270d..61607a94a2b2 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -4070,7 +4070,10 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 	struct ath12k_link_sta *arsta;
+ 	struct ieee80211_sta *ap_sta;
+ 	struct ath12k_sta *ahsta;
++	struct ieee80211_sta_ht_cap ht_cap;
++	struct ieee80211_he_6ghz_capa he_6ghz_capa;
+ 	u32 hemode = 0;
++	bool is_authorized;
+ 	int ret;
  
--		if (ieee80211_vif_is_mld(&sdata->vif) &&
--		    !(ieee80211_vif_usable_links(&sdata->vif) & BIT(link_id)))
--			continue;
--
- 		link = sdata_dereference(sdata->link[link_id], sdata);
- 		if (WARN_ON(!link))
- 			return;
-
-base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
+ 	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
+@@ -4112,6 +4115,10 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 		return;
+ 	}
+ 
++	ht_cap = link_sta->ht_cap;
++	he_6ghz_capa = link_sta->he_6ghz_capa;
++	is_authorized = ahsta->is_authorized;
++
+ 	ret = ath12k_peer_assoc_prepare(ar, arvif, arsta, peer_arg, false);
+ 	if (ret) {
+ 		ath12k_warn(ar->ab, "failed to prepare peer assoc for %pM: %d\n",
+@@ -4155,7 +4162,7 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 	}
+ 
+ 	ret = ath12k_setup_peer_smps(ar, arvif, bss_conf->bssid,
+-				     &link_sta->ht_cap, &link_sta->he_6ghz_capa);
++				     &ht_cap, &he_6ghz_capa);
+ 	if (ret) {
+ 		ath12k_warn(ar->ab, "failed to setup peer SMPS for vdev %d: %d\n",
+ 			    arvif->vdev_id, ret);
+@@ -4190,7 +4197,7 @@ static void ath12k_bss_assoc(struct ath12k *ar,
+ 		   arvif->vdev_id, bss_conf->bssid, vif->cfg.aid);
+ 
+ 	/* Authorize BSS Peer */
+-	if (ahsta->is_authorized) {
++	if (is_authorized) {
+ 		ret = ath12k_wmi_set_peer_param(ar, arvif->bssid,
+ 						arvif->vdev_id,
+ 						WMI_PEER_AUTHORIZE,
 -- 
-2.49.0
+2.34.1
 
