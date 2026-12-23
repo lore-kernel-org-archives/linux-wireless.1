@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798046529;
-	b=1m8BM68p6AC4+Ab3+IAkaKDlVbQLy4MscRGb8BVfB99RwAWandcpRW9uKC4Afhr/zCN9
-	 ao6BLMSgVT/4o0UA730e4S8Albo98ZvTIZXBYu4Wo2xCI7CVn7AQb2/Q7elgRC/A2ZwaT
-	 eX+5sG7EawvCmeNPFHbtMYWGI4s2uJeAgv+vFgRNlPKRlJuxk7GE6fx64gE84FGEGGzNX
-	 DfOchs7cQsz2sfKjp5zG8Z1Q9NcxwhLApvqDcZX7cyHWm8Ign1UCuhpwYLjRcHKBdRfmC
-	 hcSd2exUGiwh1RH2SK085dikLrliDYhTo1TKs1ANm1CpvS39JP9vkJDikMIsbTDod5w==
+	t=1798046632;
+	b=pzkseZYAUaUlyOU7NVRe4GMu8gdWraQw26bWmEM28R86EBXIHBQ5Vg5lAfRrHSazn2GV
+	 LjWN4AXkRauqZSWtb1hjoRbBfIaeHykF6vgK2bFC8vp3MdhdHcyIvzTRLxxV4u31A9Vat
+	 XXEXIUX7bHu7AjCIATGtDOuhAwXK9SwrrpCXyUHZvw8V1mGKjdpzGU/qNRgmygN9y2DKP
+	 KugEfKurRrpTLFbe7Z91zWJoZ8Ox5yuNo7GeSDfgEFRw+MwvEvgNjz+lbLZmfFFdfNrI4
+	 J8MQpwEMD7AFlNU69PR/1QTYa2VJgtdUSBd/Jn4MESK/hP+qmy2pfP2OPugHID5xOtw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798046529;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	b=i6P6nnTGQlzXQApaf0++weRGyp0KoNWHWVHqCljL/LKlhaEFdyVXozgLC3wI7u9KfFyj
-	 F52BsfN3tXI+AdjkPWC1q9BtmKenANotmTCdwivmcBpMd9/O7rQulKNpt67min+96cJyp
-	 fmNM+jPHmQIa9CDPiR384l8ef5H62ejvnfEd9FLBMSVeCJZdUmanbh50T2JkhKy4HHNpS
-	 C5pFRl4Tp72A5L8R6lBq5mgRxMPQSEDqijirVGdtZ2yANNjwUiO+8Cq1rUhC5XbU7GEwF
-	 B9RCftG6AumdFPsgl5SusW9r1xIusokFENevX6hsjf9YUkiPhmUvDMBnWDw0rGmGOZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798046632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
+	b=YzJx7ic9eX0x0HTT6NH/4MnosZRCZ3ECMxZ2DFGt4ScKMvvae0mFGRTmx5reHfBD0kKq
+	 TKzyr/9LEq7Q4b3mrojFtyG5Y78sInhm87JiexIC6Lgtyxy1NVKWk9RnGYwoDodfS9sNF
+	 ge6ZotRcQ4bugGGPfybX3kadcTF/2zWCxdW4sQqZGPYiPTwMma4rLTOzEQAKO/4Bebs9T
+	 tqjhJP/yIAFtQGcYGg4RpoDbEi2m1RF4/I9De3loxlRoOYJA8X9HTJBhg3EBb/6YifqjO
+	 8ANNZAXPH4t3DK19uhpCzxgBlcY6AXkoKwe8ahFGzEcxKBuKM8XR5ZU8fMTN0shz3oQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gei/i1zZ";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10EF606A31A;
-	Wed, 23 Dec 2026 17:22:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gei/i1zZ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798046528;
-	b=PkIkoPvpIEZGg8AGTFd1QYUuBu+DwQZ8S3DaFfitlOtHz+UetQjXfaVFyVnZxqjXJFyh
-	 /0QXOX2fjuMKqiHhBK3by4szSsGdSeEgiu9zSaqoYIVuM1ioagqf4loNmkLT/EaPIV4Qp
-	 yrFQsTnqx3hC4FOK/rVsGExnB5+WKuM8g8RvMzP+YtZUENEH4OoQ3JyTwJie8asTdfkwB
-	 kn6C9eEGMsoEKah4TWewjWIXIYe3rY+A+zJyfzQZ7PdH8GIxZJVdCNbTGN+ll4OQPY4eo
-	 liG48iVUQ08k/vke7UtIfnJ9dyZAO75/Sr3lfocA0BJkOX0D7Ob7nSbQbO0WEm/dpug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798046528;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	b=Ku8uMZK5qOzVgiyOu+l3SkETaJwPTQgITweTnEV3YiwQs+FrYVU/BsNOrsJq63UpfCHh
-	 fLZ8c5JnIPWKBGh1Yl8eovp1VjLbYeajT1rTn8LqqvBnmykxx6f6g0rKikimIEaNF4JCT
-	 eooeTgKVISZ871gwSKSIXNFM4OygWCvyqxFlZauLTGmR20M7WADLpvNE1gVEU9/96wvke
-	 ORDx5/3139emej9J4cWFAieE0N+m/548VoX2jr/lE58e3icTR13n6Dblu33bJa4q8FU2m
-	 FIrfzHJctkUxCCBESIsePs1zszrf2wwJiu32lwd6Spv1No6jZRdtpSgmjBu/Y5eL3Dg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hzN8iODX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.41
+Received: from mail-vs1-f41.google.com (mail-vs1-f41.google.com [209.85.217.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BA1DB1F000D9;
-	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798046528;
-	bh=PC49YYwGa4VQtFQRWlpakDmu3XkmxiU124UoU6NPuxc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gei/i1zZ+AVeKiEjwBexaKJUsAglPPk44FOhhWMIGyJK12SNVVaz9GJ2y7YSDtNRM
-	 gRUK9Ux5OjW+VsS0BYHexZQX1csLoeHe+C/pk4DuMyM2Wv/WcnU4RJxDObIqoS26Hx
-	 tZdpIjnQtWZY4kJztT253ISBf4m5x0z0Bm1NjX1rb+CLFu62XTUc2d5yI9F3A1Djwl
-	 oqgqf9oPGQeXI5Erhv+2og0XIyGJ1XRf+W2C8WJsJQg1Uweut+djjN79mfj/RtNX5W
-	 xHSWHTaXq/ANhFPqE+7M4q+tCDof1RCpcfP946SnuUYFksWxOj+jG52sC5nq7gluaQ
-	 cfrBi6rBK7jRQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 161D957091;
-	Wed, 23 Dec 2026 17:22:07 +0000 (UTC)
-From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 11:22:07 -0600
-Subject: [PATCH mt76] wifi: mt76: mt7915: report lost frames of a station
- to mac80211
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A9E3606A334
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 17:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A9E3606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hzN8iODX
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7dd7790ed25so1077967137.2
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 09:23:52 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798046631; cv=none;
+        d=google.com; s=arc-20260327;
+        b=n5yfsXyopLbGWzrSnUJ237OXQPu9HYBlRz07ayp64g/bhM8PJR5q/queuIxRXqZ+OC
+         aW/Y67mzU/Meh6Jlh47PUyZ3rW30Mbw7QyvcVumCNmMq3eMPzcc0Op6WRTaRlfZ+RURS
+         /R2gNISxrwAgiNXO2Uvx4laX2r8/f3VrMwmkgK+SgnzMH983ivpzR/41zxdFwvmPtUcY
+         EnB92NwukSCwssXzGpiytXHvP8ROTUCve3S3gv/bieclfpznG/qZfLTolhiBN5sAghwD
+         hgJ3miJEO03MtA3gKzcknoQHcjZ7ErvHhtso6v84rtwc30ztlQM3QFL61/HNiuNkQBBN
+         9Wcw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
+        fh=hGhlxBGOrjMM3t+ci7xuS3Do43MkgiXJECYVW8Bb0Vw=;
+        b=ijCOgT9QPPXP0lWkKLa8Z5FeoKfLlr05gEsOVlUD1m0GOFSOQjAeXGA+rK6M+Cf2V+
+         +MTDv7MJv/9IlbY62A7lwPyKdPuHe1Uz3u4u2N/+70jAH0nwRdECcNSObiYtFm/DIKPD
+         aERp+N7u9kyCyMy1y4H6T2V40RWUSJfxaReMDtWObLxKMs1Kk7JI2RCYl5UOUvTkEKc4
+         6uV6ErQPMrcrZoZd6FGQQ8JDZX4AA9ipr+eUbiNzpnuwjFM65CnRxs9tp4aOgAEoARlY
+         4GvwQiDToOpi23KyUPABR3hnN3UVZ0oyuTOBQryQ2Ghz5xGT4qwXWq4tnSqKUdSEoP+Y
+         vAog==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798046631; x=1798651431; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
+        b=hzN8iODX8qvTb7FJoIxUkoYtbl4huhIdOchOwnAgndYMGcc4Dm8VBKagejoD8CHcvT
+         6MA7CNTDsDcMYvSvPFIDe63oV83yLOx5sRF/NNh+pmtFwYjoE9hp+C853FAPbeJj8oXL
+         HYdjBcS55vvBlRvIDEn30SaJpnh6GDrkVm5yTLKTJi0ti9srLqGheE1clAmh5wlSeEHe
+         V6fycHtrNIkZpRaIIY3UBgbJYHY/gDK4hASyB6p9oG+WmoygwggVz8m2HA6DDOIboFCK
+         ARWtrx8Bbf+hdeXPWsdQgO7eEoaHI6dDGd0hOT2kjnAyiqo22TgDIlrU3y4LiV1ber5n
+         3R0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798046631; x=1798651431;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=XtSsd5S3mZyJfwbKAYyHxHrcLYefyZdeGekCi2RfBHc=;
+        b=fPXTznKZtgknSuOUffEs+Fq4bwHhTnU9Hb/h/ZrZfHV1LwISBvNf6a4AIeCmNbyEQO
+         ZhwzG9+1+zpRqomJt5dJFvUB/MKTgdrk2s8MjkgvfEKA8gvUO7vI5XURkScN4QYjWGtd
+         mjXUHVfw6ElaxgTuz4kJ8U3Iw89TusRzNPvhK1JbZBIZOBMTUEriw7iAgEvC9ysZtt1u
+         0cSEAYfxUVA6TStbsV2Ke4+IasLwU//UCcd7wwEnQeUn5n/r2VVsNxaNgbKpNDMEJ89K
+         AGWujyDtcFP53ERu+SwOmODAZUImsN8ifpvGMuY9T6zIWdBjOMScnqkwoHDhlHKNdeC5
+         bh2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFTWpVuT09DDBoh7LQctCtYuaiHQ4V+7/jZHaHfjzigjGFz5tMV89h4BbxYnxei9Kvsw/fpdRCEV+NDR6rJ8A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEm0BlZSG7IFl4NWjGwZdeGQHXuRuokk1s9+gy5gCwCf8ss/Xkg
+	9SpN+dKcWDnIxtYmS2BXbUsJnbJPXfHJtj1uEDKaqA2ads1/VLBBiTM1Tp6dNjGdERvom0elwMd
+	/fIq5CKhhytagIZ7yCOp+7It/BLB2N9H0x7G1JCo=
+X-Gm-Gg: AZFdTZcJSDSHVX+hTTxR/M+FkAE2CKY/FBfZCc+JPAT4nYZOjvevZtzCFLFzsq0T0lk
+	UYz8tsmzILw5w5b60tfzKaEB90w/YLN63GaOEsTz5N2WgnSs+ywuk67LVDxVpCmh5BhI1PYsbLb
+	3br1t8G5Ma4O9OL8L+o+NoB9gYrsCcCv529TSIZutFuhjcOGQ0vCqmAm4bDzGp/b9hRHTEj16Ew
+	mJh5/R7CX10hdB2RWmMgO1tIJoocd9ItyvhBxi+nABaJFLYERfc6dippRjBQwviGIydWryId93B
+	21gRnLI1Letfw/uDuf+qsREVqpDPWUH0T6Q71/8zdm5agLsnlaTH1K2chKkWfGl6WBa1PUVtfv+
+	ahIrQMVXmazAKCUcSMUDdP7Znp8QhcBAmExZUVqH0dbuBXL7x1lMhVgfe6au+pMKn4Iiocz44ja
+	/YHtBEO7WJVMIT+B9M5HsTHWDBz+gwD01MBSu6tN8=
+X-Received: by 2002:a05:6102:3e84:b0:7db:b79a:47db with SMTP id
+ ada2fe7eead31-7ddbffe5f67mr2652899137.10.1798046631081; Wed, 23 Dec 2026
+ 09:23:51 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,180 +104,91 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-b4-mt7915-report-lost-frames-v1-1-22fe48c6b5d9@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAD4DLGsC/yXMQQrCMBCF4auUWTtgRm2MVykukjrRiG3KTFqE0
- rsbdfk/eN8KypJY4dKsILwkTXmsYXYN9A8/3hnTrTbQnlpDdMBwxKFYZ04oPGUp+MpaMIofWNF
- bE8yZHEfroBKTcEzvH99BvbVw/a86hyf35SvDtn0AHsxPvIYAAAA=
-X-Change-ID: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Christopher Griffin <christophergriffin05@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798046526; l=5773;
- i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
- bh=P29Hm1W3GUpW2HkY56O2//fi8DOjPryH4xljDTyTVfY=;
- b=3zCrqLGHhqfDnrbGEgp6+LUUPz9xtliHUoEEt9THwpBN9+FFtKimAiJUP6jo6xzOz8ZDiZ7gg
- Y5cQ2vSFNyxAZ0WzWuovODXSn9nG3Yacn3ONKJfemBsTpSLKrgB4CQ7
-X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
- pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
-X-Endpoint-Received: by B4 Relay for
- christophergriffin05@gmail.com/20261024 with auth_id=1309
-X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
-Reply-To: christophergriffin05@gmail.com
-Content-Transfer-Encoding: 7bit
-
+References: <20261222201106.1923711-1-julius@bairaktaris.de>
+In-Reply-To: <20261222201106.1923711-1-julius@bairaktaris.de>
 From: Christopher Griffin <christophergriffin05@gmail.com>
+Date: Wed, 23 Dec 2026 11:23:39 -0600
+X-Gm-Features: Aa3M54pdSjXxbRgZgPq_f6YUvBl9QRvaalNcHAjU9S4Vsus0bvMUu6ngBU3iOaQ
+Message-ID: <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
+Subject: Re: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org, 
+	ath11k@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>, 
+	Tamizh Raja <tamizh.raja@oss.qualcomm.com>, Nicolas Escande <nico.escande@gmail.com>, 
+	John Crispin <john@phrozen.org>, Kalle Valo <kvalo@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-A station that leaves without a deauthentication, as when it roams to an
-AP of another make or walks out of range, stays associated on mt7915
-until hostapd's inactivity timer ends, five minutes by default. All that
-time the AP sends to it at the lowest rates, each frame with all its
-retries.
+Hi Julius,
 
-mac80211 has a check for this: after 50 lost frames in a row, and a second
-without an ACK, it tells hostapd, which drops the station ("disconnected
-due to excessive missing ACKs"). On mt7915 it does not see the data
-frames. The driver gets the result of each MPDU in the TX free event, but
-only adds it to its own counters. mt7603 and mt7615 report it with
-ieee80211_tx_status_noskb().
+I tested v2 on an Arista C-360 AP: IPQ8074 (AHB) on 5 GHz and
+QCN9074 (PCI) on 6 GHz, OpenWrt main with backports 7.2. One 2x2 HE
+station (WCN7850) downloaded for 12 s per run, and I compared the
+change in iw's "tx retries" with the pdev mpdu_requeued counter.
+That driver carries other ath11k patches too, so I placed the core.h
+and mac.c hunks by hand; the dp_rx.c hunk is as you posted it.
 
-Do the same from the TX free event: one status for each station in the
-event, with an ACK if any of its MPDUs was acknowledged. A failed
-aggregate then counts as one lost frame and not as many.
+On the QCN9074 (160 MHz, about 1.3 Gbit/s) they agree in all six
+runs: 22001 to 29649 retries, never more than 58 apart.
 
-mac80211 leaves sleeping stations out of the check, but it does not know
-which stations sleep on mt7915: the firmware buffers for them and tells
-only the driver. So do not report what a sleeping station did not
-acknowledge.
+On the IPQ8074 (40 MHz) v2 counts too many under a full TCP load:
 
-With WED the driver does not see the result of the offloaded frames, so
-nothing changes there.
+run | tx retries | mpdu_requeued
+TCP, 4 streams | 3379 | 2262
+TCP, 4 streams | 3353 | 2250
+TCP, 1 stream | 2675 | 2080
+UDP, 300 Mbit/s | 899 | 887
 
-Tested on an OpenWrt One (MT7981, WED off) with Linux 6.18 and mt76
-2026-10-28 as in OpenWrt, with stations that roam to another AP without a
-deauthentication. They are now dropped 5 to 16 seconds after they came,
-on 2.4 GHz and on 5 GHz. Before, they stayed for five minutes. No station
-that was present was dropped. No station slept while it lost frames during
-the test, so the check for sleeping stations has not been exercised. On
-this tree the patch is compile-tested only.
+Five more TCP runs were 28% to 79% too high, and UDP at 100 Mbit/s
+showed 197 against 184.
 
-This patch and message were written with Claude, an AI coding assistant.
+In the four runs of the table I also summed the TLVs. The completion
+TLV's mpdu_success adds up to less than the MPDU count in the ack_ba
+TLV (HTT_PPDU_STATS_ACK_BA_INFO_NUM_MPDU), and the difference is the
+excess, exactly in three runs and within 10 in the first. On the
+QCN9074 the two sums were equal. I don't know why the IPQ8074 firmware
+reports them differently; maybe someone at Qualcomm can say.
 
-Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chipsets")
-Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
----
-mt7996 has the same gap: its TX free handler counts the failed MPDUs and
-does not report them, and the firmware's power-save state does not reach
-mac80211 (https://github.com/openwrt/mt76/issues/1196). I have no such
-hardware to test on, so this patch leaves it alone.
----
- drivers/net/wireless/mediatek/mt76/mt7915/mac.c | 47 ++++++++++++++++++++++---
- 1 file changed, 42 insertions(+), 5 deletions(-)
+Taking the larger of the two fixes it here:
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-index e9b1704d12897..89c02b0f977b9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7915/mac.c
-@@ -866,6 +866,30 @@ mt7915_mac_tx_free_done(struct mt7915_dev *dev,
- 	}
- }
- 
-+/* mac80211 tells hostapd to drop a station that has gone away once enough
-+ * frames in a row were lost. Feed it one status per station and event. It
-+ * does not know which stations sleep (the firmware buffers for them), so
-+ * leave out what a sleeping station did not acknowledge.
-+ */
-+static void
-+mt7915_mac_report_ack(struct mt7915_dev *dev, struct ieee80211_sta *sta,
-+		      struct mt76_wcid *wcid, bool acked)
-+{
-+	struct ieee80211_tx_info info = {};
-+
-+	if (!acked && test_bit(MT_WCID_FLAG_PS, &wcid->flags))
-+		return;
-+
-+	info.status.rates[0].idx = -1;
-+	if (acked)
-+		info.flags |= IEEE80211_TX_STAT_ACK;
-+
-+	spin_lock_bh(&dev->mt76.rx_lock);
-+	ieee80211_tx_status_noskb(mt76_phy_hw(&dev->mt76, wcid->phy_idx), sta,
-+				  &info);
-+	spin_unlock_bh(&dev->mt76.rx_lock);
-+}
-+
- static void
- mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- {
-@@ -876,6 +900,7 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 	struct ieee80211_sta *sta = NULL;
- 	struct mt76_wcid *wcid = NULL;
- 	LIST_HEAD(free_list);
-+	bool acked = false, lost = false;
- 	void *end = data + len;
- 	bool v3, wake = false;
- 	u16 total, count = 0;
-@@ -903,6 +928,11 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 			struct mt7915_sta *msta;
- 			u16 idx;
- 
-+			if (sta && (acked || lost))
-+				mt7915_mac_report_ack(dev, sta, wcid, acked);
-+			acked = false;
-+			lost = false;
-+
- 			idx = FIELD_GET(MT_TX_FREE_WLAN_ID, info);
- 			wcid = mt76_wcid_ptr(dev, idx);
- 			sta = wcid_to_sta(wcid);
-@@ -915,18 +945,22 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 		}
- 
- 		if (!mtk_wed_device_active(&mdev->mmio.wed) && wcid) {
--			u32 tx_retries = 0, tx_failed = 0, count;
-+			u32 tx_retries = 0, tx_failed = 0, count, stat;
- 
- 			if (v3 && (info & MT_TX_FREE_MPDU_HEADER_V3)) {
- 				count = FIELD_GET(MT_TX_FREE_COUNT_V3, info);
-+				stat = FIELD_GET(MT_TX_FREE_STAT_V3, info);
- 				tx_retries = count ? count - 1 : 0;
--				tx_failed = tx_retries +
--					!!FIELD_GET(MT_TX_FREE_STAT_V3, info);
-+				tx_failed = tx_retries + !!stat;
-+				acked |= !stat;
-+				lost |= !!stat;
- 			} else if (!v3 && (info & MT_TX_FREE_MPDU_HEADER)) {
- 				count = FIELD_GET(MT_TX_FREE_COUNT, info);
-+				stat = FIELD_GET(MT_TX_FREE_STAT, info);
- 				tx_retries = count ? count - 1 : 0;
--				tx_failed = tx_retries +
--					!!FIELD_GET(MT_TX_FREE_STAT, info);
-+				tx_failed = tx_retries + !!stat;
-+				acked |= !stat;
-+				lost |= !!stat;
- 			}
- 			wcid->stats.tx_retries += tx_retries;
- 			wcid->stats.tx_failed += tx_failed;
-@@ -952,6 +986,9 @@ mt7915_mac_tx_free(struct mt7915_dev *dev, void *data, int len)
- 		}
- 	}
- 
-+	if (sta && (acked || lost))
-+		mt7915_mac_report_ack(dev, sta, wcid, acked);
-+
- 	mt7915_mac_tx_free_done(dev, &free_list, wake);
- }
- 
+acked = usr_stats->cmpltn_cmn.mpdu_success;
+if (usr_stats->tlv_flags &
+    BIT(HTT_PPDU_STATS_TAG_USR_COMPLTN_ACK_BA_STATUS))
+        acked = max_t(u16, acked,
+                      FIELD_GET(HTT_PPDU_STATS_ACK_BA_INFO_NUM_MPDU_M,
+                                usr_stats->ack_ba.info));
+if (usr_stats->cmpltn_cmn.mpdu_tried > acked)
+        arsta->tx_retries += usr_stats->cmpltn_cmn.mpdu_tried -
+                             acked;
 
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-change-id: 20261223-b4-mt7915-report-lost-frames-a71b1829ef79
+With that, on the same radios (the v2 column is v2's sum for the same
+traffic):
 
-Best regards,
---  
-Christopher Griffin <christophergriffin05@gmail.com>
+run | tx retries | mpdu_requeued | v2
+IPQ8074, TCP, 4 streams | 1839 | 1839 | 2928
+IPQ8074, TCP, 1 stream | 1908 | 1908 | 2504
+IPQ8074, UDP, 300 Mbit/s | 972 | 972 | 992
+QCN9074, TCP, 4 streams | 28598 | 28596 | 28566
 
+(I ran it without the final "if". No PPDU had more MPDUs acked than
+tried, so the "if" doesn't change these numbers.)
 
+There were no warnings or firmware crashes in any run. With that
+change folded in:
+
+Tested-on: IPQ8074 hw2.0 AHB WLAN.HK.2.9.0.1-02146-QCAHKSWPL_SILICONZ-1
+Tested-on: QCN9074 hw1.0 PCI WLAN.HK.2.5.r4-00683 (AP vendor's build)
+
+Tested-by: Christopher Griffin <christophergriffin05@gmail.com>
+
+Jeff, please drop my patch for the same thing,
+https://lore.kernel.org/r/20261101-b62-tx-retries-v1-1-c00d4e6e2739@gmail.com
+I sent it without having found Julius's. It counts the transmissions
+of each MSDU, so an A-MSDU counts several times: in the last QCN9074
+run above it would have shown 184403 retries.
+
+The tests and this report were done with Claude, an AI coding
+assistant.
+
+Christopher
