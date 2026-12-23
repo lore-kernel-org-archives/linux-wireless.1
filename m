@@ -1,60 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798063950;
-	b=ZwHv9AWlXQKBYk+ySHn+A4SSiO0bO5g2G47oD+bB0rjNyOn3at2XAOJUNB0NT2IGvBKK
-	 6xXj41uQuwV5tTysIz9tdGcfFFTmMjaxSAJ8E/7vFtXA2ZOxfteA1vSAaLh7Dn8FWrQ8R
-	 aXsHlHYDQwvquVb3vp1tW6xkz3WHOeZ32WG7mt9ADIKaYjE0pEUyyoqJQ43BTWdiKXPSP
-	 h489WS9qY/3GWXy0oT8l2mNsQd64G8gQ7cSpu3+/z8kKGUmEiVUJnA/HwYMilyYe2uqGV
-	 27Hd6dkLD0/r5GKP+rS608W0k0SPDGfOAKTbs4gfkF/SI9W6O5e7zf1+pvQ35fRI9Zg==
+	t=1798068550;
+	b=oj0zN/YNm+LNA/lVN2TaJPcEFjCs8HHVOZtd78UTe3Rz4wV+C7N/OPG24+LfRBXnhDe7
+	 C2vdtdM8vXbzBCAY5tXb4y9fEOcvLU3K35Kzat2e77EXZ1StFjHQf1GnB4mjSbVVdalrB
+	 W+UySQ+etylo7ehASSHWiwex0f1uvQx/JG3p8OACytF0MyCRq2PJ1/F2oovRlrB9flUgu
+	 netyp9qTDDo4Vv1fZjRBTjwAEmVZItpbxSNDiXMCqX46KLEmD3qb2vcdPyzAInuXgG/Bt
+	 c2NzWPFTzFG5SBQpAZCSlQChi5ZW1bpfRSafJEMmRPy9++wYSeWRhtfYy4Jb+kBfuKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798063950;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:Received:
-	 From:To:Cc:Subject:MIME-Version:X-Mailer:Date:Message-Id:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=0HvxUuc8i8e1ExILPQb4wxbwFwJrkRLFoyOSeCikWxs=;
-	b=DLgg5YvcDyZGvwzi4gFC+qwa6CWdiaErZO30eccBLoMTT7gIoZMo58NN2G78OmxLGwiI
-	 SOpLAi95f5esddt4deLrjKJ5vRYaeEuzdmDnh7KhKQVmupNBcne4HTJKjuGmIlT2QNcxZ
-	 UmGWwtivtM6Z7r/OEyd0N2GetMPK3a3XzAOQzLZF6Dm7vX/cJg6n3jJV5sRt6lqVb6aJU
-	 0Q7YKdNDzbQzRonaovCfCm9Q9d/Mc2fVxcoag7N27yjFPzehLa8rvgJD3gOenwr0f1UYS
-	 mzKS6PGdbr3ohzUBoPm2QRT7d4vVxRvcZTQFMnKXx3KMvJM8foSFFPCYLbS0NBDkpRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798068550;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=fBQPbBPZtyMhGDQzLAKoo9B2wB2qd7p0ziwf41zsitw=;
+	b=3NeE7lrw9PcQiuqnxUE4zT5GVveb2dv5GiJqSCgjAFgXh1lyxCkQiXJkfHEftebsKIO4
+	 2X+rL1NSNfRabE/H7jEm12MKfLin1brmT02GxpcRRfXn4bJWd54mQSJYwE0yGTr24/IGq
+	 +aXEeS5TCKXqnS0Pg2vJWfyQ6x9agExzcn1BYKlq9lJi//mSPH3UcURbCosrR6gdKhNs8
+	 qAkjSiDuGPpp5Of3p3YBbR6oSRjXQdTk1xqBw/x55xUcRW/v6SpXVE+GFhWBOd9QC1v0t
+	 ItyS9A9B3S6edrGfBBlsSTBK7M9bIWUKtaBh8qH3PC8QRUYJsSIFB1QwC25CQXT8jOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=0upti.me;
-	spf=pass smtp.mailfrom=0upti.me;
-	dkim=pass header.d=0upti.me header.i=@0upti.me header.a=rsa-sha256 header.s=mail header.b=Mc6hW2hi;
-	arc=none smtp.remote-ip=93.77.172.69
-Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4dpJCta;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0798C606A31A;
-	Wed, 23 Dec 2026 22:12:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0798C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=0upti.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0upti.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10F6606A31A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 23:29:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F10F6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=0upti.me header.i=@0upti.me header.a=rsa-sha256 header.s=mail header.b=Mc6hW2hi
-Received: from mail-nwsmtp-mxback-production-main-13 (mail-nwsmtp-mxback-production-main-13.yp-c.yandex.net)
-	by forward105e.mail.yandex.net (postfix) with ESMTPS id 9E6B2C00F2;
-	Thu, 24 Dec 2026 01:12:18 +0300 (MSK)
-Received: from mail.yandex.ru
-	by mail-nwsmtp-mxback-production-main-13 with HTTPS id JBp08G0MDKo0-pvURHnhH;
-	Thu, 24 Dec 2026 01:12:17 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0upti.me; s=mail;
-	t=1798063937; bh=0HvxUuc8i8e1ExILPQb4wxbwFwJrkRLFoyOSeCikWxs=;
-	h=Message-Id:Date:Subject:To:From:Cc;
-	b=Mc6hW2hiXERSNJsoxr24ovUpPH764EsTAxPoAQMmCM4f9Mz/Q+m5rZFxiLk7e6qT7
-	 /o0ZVlr33pWqPM7P3cBQ1PWoT9lPmmrPRsr2vOEmzv6Hw4CjKpZmBITFRgpepyBWB2
-	 SA1kt+8Fj/ODD9KoViXE+lkcHMgmajJaJmzU4F5I=
-Authentication-Results: mail-nwsmtp-mxback-production-main-13; dkim=pass header.i=@0upti.me
-Received: by mail-sendbernar-production-main-37 with HTTPS id 87d7a1c8191af9172616e7aa7bb4a6f9;
-	Thu, 24 Dec 2026 01:12:17 +0300
-From: Ilya K <me@0upti.me>
-To: Ben Greear <greearb@candelatech.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4dpJCta
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a456f1491so3115237eec.1
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 15:29:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798068549; x=1798673349; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fBQPbBPZtyMhGDQzLAKoo9B2wB2qd7p0ziwf41zsitw=;
+        b=b4dpJCtagzWgF1TqACBTqDG1bH+78CAOcHLNc/19Or2iSbSfPSkj/YHbPR5fxL7sYs
+         iSBkPV+MC351fE0FVwFBCJKAoUP9bhlzZtryFsJyJoNiOUuVmDqDpKnM0G6xi0BIMBcd
+         P8DzO00nTCi5o/9QSLeCQT25K3chn+C5P86paF3avfX4KeGBBLhdyGxImB8+P9vhgius
+         nc+trqRHHbuZjirTxJ6qbLGJ10tdlFHlcT/k4BlAbLNlag6VpitAyx3p7CYi1bX1kdXA
+         5fyF4THdseP54WktxZEJgB3E9BjX7rtrDsm1NhcRYS+K+gfXlZfat8C4dUhgl7MTMy5l
+         knaA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798068549; x=1798673349;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fBQPbBPZtyMhGDQzLAKoo9B2wB2qd7p0ziwf41zsitw=;
+        b=DVvRozcgaXCeXHoi+Uu3S4YVe6P5yVK+I1nbnlg5YvpjA4BZwKxK6S1n4E6phPPMaU
+         Vkxq850pm4VyV6svE6YYPvzw6J2PNDcnPSyJxSZKGoLFbbOwR3v0czEmlzU43NrQPFFg
+         KI5ASBq0H5IuxeqC0+ajlfXUSucf9fsh3ek1oGdsSt4WU/vStO2hf1ymVBrS3szKn0jX
+         q8AysVvJR/54dZPkzOidc3rxUvRoUHEoslvLU7D7KJp2CZI3WeY/T4/863nXkQvyX0PK
+         IYu7MhVpu+MPyjEK5U4JDCmu2pdU4rE5rv+bYoTLq/XueJOwrUd7CzxOBHKyH2Y4RUDx
+         R5Vw==
+X-Gm-Message-State: AB4q+uFJLCJDniRcSgreSJZYvyl0ON98/zWV+RPlYc/2Y3CpM+HpY5xN
+	ebPEKgZM7A4+ziFBCoLA499Suafej4KCrUBnjQPvHv2D0+TavBfhZkCX9vul1g==
+X-Gm-Gg: AZFdTZf8Z3o9FoS5SoSC/DSQ1niBqbZblsM/NDU+vXGygXqhvLneugiDvyvos95nyra
+	TtG4GZhtZlCTmgAmzDonVSEgjgtb7FkTBfW4/47ivRo2rrTYa7CVuY97pZM/ZaYjP5uINXKkMJU
+	+BUmmUq1OXMLKiaFLtsOyYwnGZYJY92NVvN5EiXAvfkYb4je0r9q0xpBI89UP8pTU72alqOppcJ
+	aYpgBUx3oN3NvRxUisCjg88zBBbzLdYkUdsVBNt6ejw/TVqPpZwBZG3/T0/edXviZZDaZoPN6I2
+	4E7Fgzf9n4GqAb/sHcQnysz40Sd3VJOgdfkKNRZk9WtRGUrU9P1pZPFufDnQSP91SBknkY5JJM2
+	klimMHTEDPiDAmU7r6WHiaWZhsMXmz3GmzNaQB05B+/71filoVLxdx3Ekps2sMlYvOkle4utvJT
+	5L3RJPQcyLHPwNxRnjAkPGDY98ewKqp0vVVO6LJYUgAex6xYinaSleBS5DMKPIdOZwAzN7RhRXF
+	X0v/Vb4obcgRAoLSogvuzsnUKEeaxTkdMObOI+3NI6BEJiTyAMs2ApOHKU+DRKWoAt7G44NLZBI
+	35jxwnQN7pqnpVc4RjUFEMlYVWMc0iokhaKTnNrIn6kzYWzLiGYEhsyb0dZT90Zf4ygbA/dH0AU
+	9PalkScq1E6MRsY28jH8DEajdkECA9Oc9fyW7srYI/5vGmR/yY3DFiDD5YdpRkCgwEVz1
+X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38b1829e054mr9597016eec.14.1798068548728;
+        Wed, 23 Dec 2026 15:29:08 -0800 (PST)
+Received: from l ([2603:8002:ea00:6800:e2fd:85bc:bd1d:9937])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm48877489eec.7.2026.12.23.15.29.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 15:29:08 -0800 (PST)
+From: Dave Seddon <dave.seddon.ca@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [bug] Triple whammy of mt7996e bugs on 7.2+
+	Amir Mohammad Jahangirzad <a.jahangirzad@gmail.com>,
+	Farid Zakaria <farid.m.zakaria@gmail.com>
+Subject: [RFC PATCH wireless-next] wifi: mac80211: mesh: keep frames that could not be moved to a gate
+Date: Wed, 23 Dec 2026 15:29:07 -0800
+Message-ID: <20261223232907.2808990-1-dave.seddon.ca@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,21 +94,119 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: Yamail
-Date: Thu, 24 Dec 2026 01:12:17 +0300
-Message-Id: <174821798063532@mail.yandex.ru>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-OK so it's been a while and here's some new results:
+When path discovery fails and a mesh gate is known,
+mesh_path_send_to_gates() calls mesh_path_move_to_queue() with copy
+set to false for the first active gate. The function takes every
+pending frame off the failed path onto a local list, then copies the
+frames one at a time to the gate's queue and frees each original.
 
-Good news: 7.4 + latest firmware from MTK + patches from mt76-next actually recovers from a firmware hang properly.
-Bad news: it still hangs occasionally, and WED is causing weird memory corruption because things keep doing DMA to places they're not supposed to, but I think the ongoing mtk_eth_soc cleanups should address that eventually.
-Weird news: I have yet to get enough data to be confident in this, but *somehow* it *seems* to not lock up when compiled with CONFIG_NL80211_TESTMODE=y, which also explains why it has always worked consistently with the -ct tree, because that does not build without it, so I always had it enabled.
+The loop stops early if the gate's queue is full or if skb_copy()
+fails. In the copy case the rest of the local list is spliced back
+onto the path it came from. In the move case the function returns
+instead, and the frames still on the local list are neither freed
+nor queued anywhere.
 
-Current tree I'm testing is here: https://github.com/K900/linux/commits/bpi-r4-74/
+Splice the remainder back in the move case too. The frames then stay
+on the failed path, as they already do when no gate is active. They
+are sent if a later discovery succeeds, or discarded with the usual
+accounting by mesh_path_flush_pending() when the path is freed.
 
-No idea what to do about the CONFIG_NL80211_TESTMODE thing except stare at the code real hard and see if it's actually doing anything different, and then try to replicate that? Open to ideas.
+I could only reach this with fault injection, on mac80211_hwsim with
+failslab limited to mesh_path_send_to_gates() and five frames
+pending. Before this patch the WARN_ON() after skb_copy() fires and
+kmemleak reports the frames. After it the WARN_ON() still fires,
+kmemleak reports nothing, the five frames are still on the path, and
+they are freed when the interface leaves the mesh. I could not reach
+the queue-full exit without a debug patch. No kernel selftest covers
+this path and this patch does not add one.
 
-Thanks for sticking with me, if anyone still is,
-Ilya
+The early exits came in with commit 4bd4c2dd8e73 ("mac80211: clean up
+mpath_move_to_queue()"). Before it, the move case queued the original
+frames on the gate and could not stop early.
+
+Found with borrIR (https://github.com/fzakaria/borrir). It reported
+the skb_copy() in this loop, and reading the loop for that report
+showed the frames left on the local list.
+
+Fixes: 4bd4c2dd8e73 ("mac80211: clean up mpath_move_to_queue()")
+Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+---
+RFC because of one question: should the frames that could not be
+moved stay on the path, as here, or be dropped with
+mesh_path_discard_frame()? Keeping them matches the copy case and
+the case with no active gate. Dropping them is what the gate's full
+queue asks for. I can send either.
+
+Tested on wireless-next 73726e7bf8e6 and on v7.4-rc4 in a KVM guest:
+three mac80211_hwsim radios, with one or two active gates, a sender
+whose destination is never resolved, and kmemleak.
+
+The other early exits need a debug patch that fails the n-th copy or
+fills the gate's queue first. With it, the unpatched kernel leaves 1
+to 10 frames behind and the patched kernel requeues the remaining
+frames. Without injection, about 17,000 moves on 4 CPUs (v7.4-rc4)
+left nothing behind.
+
+A patch from August touches the same loop and is not in
+wireless-next. It frees the copy when prepare_for_gate() fails and
+does not change the early exits. The two apply in either order.
+https://lore.kernel.org/linux-wireless/20260822165117.34396-1-a.jahangirzad@gmail.com/
+
+What I may have wrong:
+- The lock is dropped during the walk, so frames queued meanwhile
+  plus the remainder can exceed MESH_FRAME_QUEUE_LEN. The copy case
+  can already do this.
+- Freeing the remainder with kfree_skb() would be simpler. I did not
+  do that because it skips the TX status handling.
+- I have only run this on hwsim.
+
+An AI coding assistant (Claude) helped to find the cause and to write
+the patch, the tests and this message.
+
+ net/mac80211/mesh_pathtbl.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
+index 3b8ce601589a..ca70d3f0cd73 100644
+--- a/net/mac80211/mesh_pathtbl.c
++++ b/net/mac80211/mesh_pathtbl.c
+@@ -177,7 +177,7 @@ static void prepare_for_gate(struct sk_buff *skb, char *dst_addr,
+  * @gate_mpath: An active mpath the frames will be sent to (i.e. the gate)
+  * @from_mpath: The failed mpath
+  * @copy: When true, copy all the frames to the new mpath queue.  When false,
+- * move them.
++ * move them.  Frames that could not be moved stay on @from_mpath.
+  *
+  * This function is used to transfer or copy frames from an unresolved mpath to
+  * a gate mpath.  The function also adds the Address Extension field and
+@@ -231,9 +231,6 @@ static void mesh_path_move_to_queue(struct mesh_path *gate_mpath,
+ 	mpath_dbg(gate_mpath->sdata, "Mpath queue for gate %pM has %d frames\n",
+ 		  gate_mpath->dst, skb_queue_len(&gate_mpath->frame_queue));
+ 
+-	if (!copy)
+-		return;
+-
+ 	spin_lock_irqsave(&from_mpath->frame_queue.lock, flags);
+ 	skb_queue_splice(&failq, &from_mpath->frame_queue);
+ 	spin_unlock_irqrestore(&from_mpath->frame_queue.lock, flags);
+@@ -978,12 +975,13 @@ void mesh_path_tx_pending(struct mesh_path *mpath)
+ /**
+  * mesh_path_send_to_gates - sends pending frames to all known mesh gates
+  *
+- * @mpath: mesh path whose queue will be emptied
++ * @mpath: mesh path whose pending frames are sent to the gates
+  *
+  * If there is only one gate, the frames are transferred from the failed mpath
+  * queue to that gate's queue.  If there are more than one gates, the frames
+  * are copied from each gate to the next.  After frames are copied, the
+- * mpath queues are emptied onto the transmission queue.
++ * mpath queues are emptied onto the transmission queue.  Frames that could
++ * not be transferred stay on @mpath.
+  *
+  * Returns: 0 on success, -EHOSTUNREACH
+  */
+-- 
+2.56.0
+
