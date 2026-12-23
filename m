@@ -1,96 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798010328;
-	b=X0MIiyimxtgbzbVSsBZfUs+IhUMs4BPUQAIR7keQJZeuLXHx7HfKQ4veT5JhNLTObgzm
-	 SFkvMy1b+Pp+Q7N8AlHjxlOaU+AmDg7er/681VxAqL3ewiMAeau1AP6DNyWuPQ8NigG/a
-	 GD+49B0RRASzEdg6wbmF05AiTHY485rKq9E9eiT40VfdhzjmzZMXF0syyYgvAQ/Nd0qTl
-	 yE3IDNet9A1nkkJnNDPn78NEkhwHOVPHI0TF4l8VNXE/2ot3R01c93REn256Z9Iaredka
-	 EcvEEw3um6xwmOkq/BoL+qBnZqQX4LzhzMcaRWTUXdO3TazJaMfhcFjHRTd2F6XnTpg==
+	t=1798011128;
+	b=luLIXcjAsnNudR4/kYYDPgIVlAoTz+XHLBDHv/sQVtVAOd4K8Hcl1cDpLlioHaNADhvI
+	 1NvxNuIzEC/qSvK416VrEVXMr2GCCe7bQ2fPJS8NaWtcfdA3Q+DiAABOPtXxf1+9TgYdu
+	 no2TTlF7/PJUpLavsP6afVHs/yrSa1sqUwkXipBlP1eZy8MLlpn/EEDOKn065kGJie9UV
+	 M+cH61w/mOuPDs6s1d3xTGByAcIHXBFF0pJWkTzQXkJDS/hZc6mRHNSERTcIh/okUHSoQ
+	 5j09jACxPqvSBIoH/oa1InexLlSwmtvFvNhTuxyuUMQeS3SKPQZHsisHZ9GDEz340LQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798010328;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=od6cX8AN3vglaxd8kupKzdTFbrs2Ltcszg8mJHSqnvg=;
-	b=ykwPVpl6GdEV/WpuSLIdYQDotDkOVOJ2cLQ9WelyeHEo+m5rF3PDn4JK/7QRXplsM2Dw
-	 h2Iepw69/tUR6lrdlw3gW1fCIwm49ZifxPOxuAUC2By/56Kfo/NuoBFKS9jfhBRbaWM/u
-	 oMGcIsUlfr9pwl0JSQ7O/pK4O8RJUrkN2XUQN+qTwiYluWq64Kkp6hImqTtiUkYapbN5y
-	 T0lmkgxfRFEgF2P9fsJfGqiEJvJmt4TmGVV/2bH2GQlItwbbmuY6J3xZqqd1BpKY13ekH
-	 Xe3MTMrowDfOrdjsvX7r7G/TbqrNBnQ5XC1chXsFyI0LE39vuQb6BOZFRHyrGjtSy3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798011128;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=c7ACChGP3bcxlqqNfVC9LrUHk0j/p4b/NZZTBbFojzI=;
+	b=xTQMrfbS5H/CN+1EfseFczNmnljRU1+W+/DECSdq0guGpO/IFd3JNN7NZoqgf/VEU4yx
+	 f80NhGl7hBLA6Z17TfQQDgXoEpMry1Iy2P8c3S725IFdnsMf4e3/4b6wNFbp4gcytMHYw
+	 rMXQGNAM8uL44FWGDYWhEl6MZVvjpCnkdIS6klTAxUb5LN1ybp0yA8bzaVOrNQL7uZEKu
+	 PiGrpuknYFd8bxLO13Dyn4tsSpv/A4c36bU30BGCTf9Hc8v0NuTzPM9rN6HdaIKBnlc8O
+	 8yurEfXLpS8BX8cRCNOd7nyZzIyptJcZaUEXRs0TMlxCduNUuGUKkZo+jLHBOz2pTow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yG71/vBr";
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Nk5hLbKw;
+	arc=none smtp.remote-ip=43.163.128.54
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 662CE606A31A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 07:18:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 662CE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BDAA606A31A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 07:32:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BDAA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yG71/vBr
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f5a104417eso12015615ad.0
-        for <linux-wireless@vger.kernel.org>; Tue, 22 Dec 2026 23:18:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798010328; x=1798615128; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=od6cX8AN3vglaxd8kupKzdTFbrs2Ltcszg8mJHSqnvg=;
-        b=yG71/vBrOy5KLqWmS1dX7x/4UpGs88pb2xrzphhDagjQKb9x+w1kBMmv7OMGPGWU7X
-         YLA8tYO6UJuqu+8N11XVS79XjD8LOstIK0tPAy059cY7rJRRkL3h2Dz2DJahCFkjpaop
-         +gT6vmeDakhWaoIDsG2Ub5BZT5n1qlxMcAPDsoe9uRWv8y+JuXa30nbYMa6NlS7KfMAY
-         JAXdzXAqePK0iraeXl7dNJrByLH9g9jJ7Gz7YPJ7KxNBgANU8UeGyUaLwnvcvE94G3eW
-         VbK0o4KW6FK1hfZje+Xh4VE2P8Ti3mPh2x3/qHc/39dVL9tYfytroOFvyBuXbWrCG5qJ
-         5kNw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798010328; x=1798615128;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=od6cX8AN3vglaxd8kupKzdTFbrs2Ltcszg8mJHSqnvg=;
-        b=KgiVznf92Pl+aSpsrf9rWcjtVeHzcBKWn2vIXbM01b06sysyFhOHC+VUQpFN/24Vaj
-         8cfRMdaeeGNueHFxJR7hzu7R9jTISkebUBcS4EoijlUbtn6zec5L1V1S8WHpflQpFiV+
-         tJDdF3DGhxi2uWOfpoRf+m4ijvEbXKyI2CxtGsKXbUnjTPtSw2B2ggG5C+jTljDQPayi
-         gwdVr1gW0h2kTEQOUprnjKOJtzY2KRod/FX3xt369VaKATKQGITD2pHMw8fZtzyyQAG6
-         BtbXwvBHfdjbR8bPEY+Czts2Cv0G4cHGsou8Jps0knX3OTXfiLRZi3yYwImbKPK626UL
-         xEUw==
-X-Gm-Message-State: AB4q+uE2Q8vmDOuQFwLqy/y7rhw0xxR0tnljr3Ec9abpNTlb41ksR3Wr
-	2kZ6knkxZvwVCATLqIJtyvCPd7JQTuwOk4ng+BK19AkYLC7LShmPPeDC
-X-Gm-Gg: AZFdTZcfis47gO+jaxUmDd1RKOplEcRqnam6XTrpXqfDW2rDde7jnS4289SN2pid/G2
-	irKFf043qSWts8eTc3iU8p84uKRcQl+Vqgy3I+sw+AiRu5nE1LkpooYQzcZaI12s5FdKOuwYNQD
-	M8X21yNutmfu/sVdd+ZsTevKchH4m2+buXzRHsLvHlc6jbmwt3R/HLj2uAORZhzJ6fkRlwPhxWT
-	xdsDRd+7WwvKuYQe3Bmgcp52gYMFi9Ftbh2pC5JrFNwmpfgr0pFoAzWY2ilvQgXjYQK8NCSVjaE
-	d8tinMCiUIgwNoVF6uxzHufvYWPHwmIdTMVxhJpwbnGfGTykO+XO6S0nI60PUR3kaipIkrNwglX
-	DrQ+a8D5RH0+EV7CWRitnQAFRHK1HvDgEsHznYXib5vcFwgA94lZAeUjgyV4JNEn0e3JMopkKOz
-	EU8dMtbpHfhoD4uHBKrxN7gZtORrZk+IbP6UU1ga+uL5C+VUJHaXyrA+yKaHi8RFEsRfgDrZqAW
-	SWl7t2+UT4U9A7wxZMMlamwhBY3Z9ZhMmCC1+njGDqKJeFhPBmsQkVAavbwtVWjqUb+tQjSpjPr
-	QnG5gRAMTrY/ougE683WnK2ZujgdIJo60NwZ4vyMRGk26ZSHxZvx9b3/bmdPDsb+YOE=
-X-Received: by 2002:a17:902:dac1:b0:2f7:23b6:8569 with SMTP id d9443c01a7336-2f7659c4dabmr41467105ad.22.1798010327632;
-        Tue, 22 Dec 2026 23:18:47 -0800 (PST)
-Received: from Something-Special ([2001:4490:4931:dfba:8e57:b783:feeb:784])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7457db1b6sm56403495ad.74.2026.12.22.23.18.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 23:18:47 -0800 (PST)
-From: Hardik Chadha <naveenhardik12@gmail.com>
-To: 914fabian2023914@gmail.com
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Nk5hLbKw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798011117; bh=c7ACChGP3bcxlqqNfVC9LrUHk0j/p4b/NZZTBbFojzI=;
+	h=From:To:Cc:Subject:Date;
+	b=Nk5hLbKw5gxedkDvAIchHh93+7wUazhrfuYtQJNwuBB0osSjwiokpMtU6KXkSNAP4
+	 mJybQKnnv4o6PMcFwTgHt2FJvq1saHsBzRAJAozMhZvcsmQRlaI/+34DCX6s+ngU+F
+	 qOLJmxp+vKxAscmo+Uea+6x4xhPyMRpP41AwOl6w=
+Received: from server36.. ([2001:da8:b000:6213:a00f:43e9:a344:9fa6])
+	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
+	id 7F6A8862; Wed, 23 Dec 2026 15:31:54 +0800
+X-QQ-mid: xmsmtpt1798011114tk8dz4vbm
+Message-ID: <tencent_109D5C431648FB293F71DC604ADCE414C609@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25Gtq/EWKSesU27TN6Uhk8jCRK4E+JqoecyUaL8PocPbUuoVZ5iF/
+	 //0rwm4MzaQzAEGESG6ij6Ce3/hLUJPw8Ad0NKCUKTuz57QuocDzDy8hSCMnZioVmhWPugj+PIWS
+	 h2PP/KENLUGwPdnV3nUOhL+fg0yLoSbqlesN5s3JyxSLDpIPZg2HGzCuv1SI5lZT4GvVJtQjWmxq
+	 aTcPKYUNZGnBB32JjlP2uAmPVuEuuKGPf5GrOuHoh4/RqnNOVOZKIo/qR5MVzVyve8yiDbjtH3DS
+	 x68nM1RSkjWKV6/9e/9ml4hVoTTSRjBKKLAa9nRV/QRFHntx72cvp7K2iZmLOyA/0INMfNYblinI
+	 ed41w+mU/gg7V+fZ1qw0JydexoZ5z7+BZZBnD+lLoXF5ve5Zb96QWeCtdG6tp1Tug3H3vOg17reE
+	 vAM0U5EWstMc+doQ81qs0/+lZv+rSigM5sV3lkbjawoihRvJSHZ0GFTamSo3uBoHuwy6CeRElPjv
+	 d7TIMxscVQTPUetwHUu13O32MDSJiOpjfIQTeiXIgJedKJ/iZTl5+OzDgNI1bhbRzJ91/tPnB96F
+	 dB6MLvYvlMR0vjHje4mdaWPOi7AFO/RU6jfpzJULlk9HT/dbEVMAMpP2mRis07h/bP2OAgBONuQb
+	 ty00jQL9NzbgHp/BxSuXMx1oFMS6pMpUH7eGaJWKxgekw34loil9esWVmqI25ykJfPWWmKdlCtlJ
+	 lBOaFtiehX8R8UXi5cb+b0hETNZm0YK76/D6jjkJfEoMbX0AhJt0+FLxyzo6+90eKiT1x5oe5uQp
+	 UCYbF+r0y0ONhjt1E1GBm7DDUS6xiwQSMtMbaygnaYveeK8/JYFG8X1qlXYqOFhJOL3Mkvq13tdp
+	 FknE7kbbMwvv81gSvVFJiuHbbXM4ymExehtz6jANsuLkO81b2OuCdY0ubV5L8ndGZEGx6wHQgGnV
+	 IxrH7wzPQ44blN4D6rjJgOq/0q+E/oShlfc+P8eYX/F56Jh6gDP+082cFdmTyfsXOJ6zdS1klsVT
+	 wpZzQFHEhjVEVN16f5e2u1JoCF1b66mC93VCIyHtN5F26fWMTLUOJ31/WHuVxUdPQ1lAD5snq0tB
+	 6uvg4k
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Syh-Xiong <1850029304@qq.com>
+To: jjohnson@kernel.org
 Cc: linux-wireless@vger.kernel.org,
-	lorenzo@kernel.org,
-	nbd@nbd.name,
-	ryder.lee@mediatek.com,
-	sean.wang@mediatek.com,
-	shayne.chen@mediatek.com
-Subject: Re: [PATCH] wifi: mt76: mt7921: disable TX A-MPDU on 2.4 GHz for MT7902
-Date: Wed, 23 Dec 2026 12:48:09 +0530
-Message-ID: <20261223071809.3032305-1-naveenhardik12@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212174154.16163-1-914fabian2023914@gmail.com>
-References: <20261212174154.16163-1-914fabian2023914@gmail.com>
+	ath11k@lists.infradead.org,
+	Syh-Xiong <1850029304@qq.com>
+Subject: [PATCH] wifi: ath11k: fix TOCTOU use-after-free of ap_sta in ath11k_bss_assoc()
+Date: Wed, 23 Dec 2026 15:31:52 +0800
+X-OQ-MSGID: <20261223073152.2284868-1-1850029304@qq.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,21 +80,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 17:41:54 +0000, Fabian Alessandro Amesty Tiniacos wrote:
-> On MediaTek MT7902 (14c3:7902, firmware build 20251212032046a), TX Block
-> Ack on the 2.4 GHz band suffers from severe BA misses
+ath11k_bss_assoc() has a time-of-check-to-time-of-use (TOCTOU) race on
+the AP station pointer 'ap_sta'.  The pointer is obtained with
+ieee80211_find_sta() while holding rcu_read_lock(), i.e. that is the
+"check" phase where the station is looked up and assumed valid.  The
+RCU read lock is then released, and the function performs several
+sleeping operations (WMI command submission and a wait of up to one
+second for the peer assoc confirmation) before dereferencing ap_sta
+again in ath11k_setup_peer_smps(), which is the "use" phase.
 
-I ran into the same problem independently on an ASUS Vivobook X1605VA
-(MT7902 14c3:7902, same firmware build 20251212032046a), kernel 7.4,
-against a 2.4 GHz HT40 AP:
+ieee80211_find_sta() only guarantees that the returned struct
+ieee80211_sta pointer is valid while the RCU read lock is held.  A
+concurrent station removal between the check (under RCU) and the use
+(after rcu_read_unlock()) can therefore free the station, so the later
+dereference of ap_sta->deflink.ht_cap and ap_sta->deflink.he_6ghz_capa
+is a use-after-free, and the capability values used for the SMPS
+configuration may come from a reallocated object.
 
-  without the patch:  firmware "BA miss count" 6026 of 17196 A-MPDUs,
-                      449 tx packets / 1121 retries / 47 failed,
-                      14-24% loss on small pings to the AP
-  with this patch:    0 A-MPDUs sent, 0 BA misses,
-                      930 tx packets / 192 retries / 0 failed,
-                      0 of 300 pings lost to the AP (56 and 1400 bytes)
+Close the TOCTOU window by copying ht_cap and he_6ghz_capa into local
+variables during the RCU read section, mirroring the existing he_cap
+copy, and use those local copies after rcu_read_unlock() so that ap_sta
+is never dereferenced outside the RCU critical section where its
+validity was checked.
 
-I tested it applied on top of the v7.4 mt76 driver.
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Signed-off-by: Syh-Xiong <1850029304@qq.com>
+---
+ drivers/net/wireless/ath/ath11k/mac.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Tested-by: Hardik Chadha <naveenhardik12@gmail.com>
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 74e552149bcd..8afa91dc6668 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -3118,6 +3118,8 @@ static void ath11k_bss_assoc(struct ieee80211_hw *hw,
+ 	struct ath11k_peer *peer;
+ 	bool is_auth = false;
+ 	struct ieee80211_sta_he_cap  he_cap;
++	struct ieee80211_sta_ht_cap ht_cap;
++	u16 he_6ghz_capa;
+ 	int ret;
+ 
+ 	lockdep_assert_held(&ar->conf_mutex);
+@@ -3137,6 +3139,8 @@ static void ath11k_bss_assoc(struct ieee80211_hw *hw,
+ 
+ 	/* he_cap here is updated at assoc success for sta mode only */
+ 	he_cap  = ap_sta->deflink.he_cap;
++	ht_cap = ap_sta->deflink.ht_cap;
++	he_6ghz_capa = le16_to_cpu(ap_sta->deflink.he_6ghz_capa.capa);
+ 
+ 	ath11k_peer_assoc_prepare(ar, vif, ap_sta, &peer_arg, false);
+ 
+@@ -3164,8 +3168,7 @@ static void ath11k_bss_assoc(struct ieee80211_hw *hw,
+ 	}
+ 
+ 	ret = ath11k_setup_peer_smps(ar, arvif, bss_conf->bssid,
+-				     &ap_sta->deflink.ht_cap,
+-				     le16_to_cpu(ap_sta->deflink.he_6ghz_capa.capa));
++				     &ht_cap, he_6ghz_capa);
+ 	if (ret) {
+ 		ath11k_warn(ar->ab, "failed to setup peer SMPS for vdev %d: %d\n",
+ 			    arvif->vdev_id, ret);
+-- 
+2.34.1
+
