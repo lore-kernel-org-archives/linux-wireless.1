@@ -1,73 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=77.75.76.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798042223;
-	b=dEAUkxJR8pVfToJqpSX3UcQu9qhHNwZY8Y5BMHHcIEC92NerA4LOiN/Z2iHaGtHiRm3D
-	 GovovcddS1FFXeKp0ueQU5iUSdHS/DPWqoix5Knitdj4PSCi9Qsfni8h2qcD9cYXIrI/l
-	 zPIRNMjC82/0xOo9LYGrmaJgRVt+z1F8q6RA1dnP5CnFu89HsDXCjL66GlSZgqB1A5Hv4
-	 mcFmL0O/xFVSvHbqScMF+2syxJlEG8S63GvXvYtXwndaM78kutXZZzdF454+fMldX+h45
-	 zUT50ILZbOdyW4JO1kDVTJHvrYW7BmXbPHjh+13qjkPC4hX1NJoiGoH9dCvrm3CJRgQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798042223;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=uYaDvZnXEafdEcrAQWj/1F5Fd34vjNZTgthjttfGyC4=;
-	b=l9wQX9LGJvFvwG6yq2hxwhTGu75W/+//Sq3hGjTpn6wtDNK9kD+YF1KLgu4vdP5y5GBF
-	 AD06/fdX1diJXWj9+w8mEZr1U0h2D0Z1L16ztpsiUmtTnmfOAjHjpbRxnNYCGDHUwIgOM
-	 Uce1LJ6SEulfSWNbT9iRYRfZ8ODqiaHsJFcJx0+pauDEYr5wZkciS7Fyc0h2QRjqvxKrz
-	 TCp01qjEfZmkH6SkkTlYGAgzNh1zw7yJQntU2BthYVEWIPrBJKwpXfRRY5TySR3cBZBfs
-	 VH1+QB2KHex7n5YnnHJVsxLoitp+Yx1Er97+XRwqnvNy1jwY46zp9GEXI0KREquG+Hg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=email.cz;
-	spf=pass smtp.mailfrom=email.cz;
-	dkim=pass header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=hBIYncZu;
-	arc=none smtp.remote-ip=77.75.76.210
-Received: from mxd.seznam.cz (mxd.seznam.cz [77.75.76.210])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798042270;
+	b=RoBVZ4Vs61yNHztbWztXktpNgStELmG7ESYyY0vgWy6PNiUllUZQnh3zC/acJXV4TL1S
+	 0LW5SVEwvc1WZqGiO5a8H09VQ4zdqd9Dm2J2jTxjB2PiNnup7YIgkQqir8osbPb9fHqdw
+	 ynG0ZTEu+/UMdr6Ycd2Ixj2tdhM8mAu8qbeMOpoRQHsHADgAdEwrBTLvINUXmuSsVHeue
+	 VRBjksJR+P/qLHEs/0mO1QHxTDxjYSQpR7jy8SecC69mntGeU/j5NVnM4y31FbWnNXCgF
+	 PWBQ2Cq6FOy+KkGeU600nFEnnIgShTzLFAYrs+j0sEqIf+loQU0TdNwpwh7zM0N0OBg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798042270;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=N99u/DKUeb4p2vMxKda09ibhu/cLb/ALBpVljbB87xg=;
+	b=akhxW5WLlqwZZSaFobwFvsDzC8eZh9yVwCIqofj+r4SmwEBVVvZOPXs7+qKVCQ0ASYh0
+	 dx6dNu7OPNn5rVh7VrnFvJamZtA8Ur/8KNzC0VAzv37fe7WPsCYYh3euSZ38dHVYj3Z8Q
+	 R3xInEVgh8zJgrYC/sjJKhFIrOigV2Ws4rp7B1RQGxjH67RU5Iuk6pFfw1mkb3mpPRiXm
+	 wUi0VqlCbzuB2uczwplSPCxqyG8qynx+Fg9i32yWoBcSOyuWoucdOsv++eNBYyUypx2qe
+	 WbfZ1hokB0yrIsqsey5A4G3WqmH5B6UbX8+VmZ7UxSSwXV1Kr06Xf8MVd1lFUx6Q8Bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv1R8FyF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0EB4606A31A;
+	Wed, 23 Dec 2026 16:11:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv1R8FyF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798042270;
+	b=wZy47dui6MpRVysX2HvyUVhLKrb5uvYLlsRCEcsIfhC/zjPSrO6diGB8fFYm7EMUC176
+	 Q+ESanZFk101CCr2v2BM3I9+KHSBdASLAUn7mGR8HmNM9ln6LL82SE6bHroiTpQjuHcjE
+	 rog+5J+T/0lem0EASgVpnvl1w16h0nlubWlomzO8LomAs60tTnkkS9UpV5xesNhd7ddU/
+	 AtxsQrliSieHJbb9Sl/5cxATCjnLp9WLOr1pWyePvzuTvlfjRRQIey9o5bSGnAlWpailS
+	 8On8dhwk7XJBTUo4cC7oEReFTAKIeev5Ze0cWl5AkaC2dFrOdsKUTW2L3LJkSIxInag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798042270;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=N99u/DKUeb4p2vMxKda09ibhu/cLb/ALBpVljbB87xg=;
+	b=0AyfL+4Ca3YuEv+Ggu8lqwGO2YtARcYOr02NE4/T94YFHQb3tUENKuMoQbvsdAZevDgg
+	 n6yAyxj4uq/WVokDZJJi/Cr52l5g5rmpOUm6TDLXZ7Vu1197xu4lgJybT1Yoqk6pbOMvJ
+	 PpJBPAKaEdujXqvy1vUU+Ju/gRxD3o4vwyAXlObG0RuQgb52+0xtyLestEQrmOuJJH1fq
+	 1VWWxqFR/3kJwv8Va582au1hCVAvwPJ3E0bA5ul+SH2XHXdW1maaOr6sZFyfN0s037GUg
+	 hBuTdm+fAta05lSCbBIf6Y1vIISVmx+ocSWbdUKB6OYZSBynnzOLmP5taIUHTlukvZQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2190606A31A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 16:10:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2190606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=email.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=email.cz
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=hBIYncZu
-Received: from email.seznam.cz
-	by smtpc-mxd-64cc55b57b-lzmf6
-	(smtpc-mxd-64cc55b57b-lzmf6 [2a02:598:96:8a00::1200:711])
-	id 7c2e9a6e82da28c47ca01476;
-	Wed, 23 Dec 2026 17:10:05 +0100 (CET)
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1798042205; bh=uYaDvZnXEafdEcrAQWj/1F5Fd34vjNZTgthjttfGyC4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=hBIYncZu3i/0ZGTTXEUL8vadWnk8iILGM7VahYCKIlZwQ8HoBsWKj1llDsKsLr60a
-	 YUYK0nZCy8Sng6LWv7SNprPO0Ou4Y2h2JEQyN2s1hYggPNV0Sl20tToeaoFviHAixU
-	 T4D4udAyTfMMaTuezSMXN/rWfiyy/A644QodkR4BNFCCl9HK33yzum0lV5dUhCqICB
-	 bbSFlU143nVSSAMYgj61865icmGk/zOIgcjH4SI+LlI4ZUECprOaOi/1RxwrX9OZCt
-	 bWa8YqIyTCeUKDR1FsmgMMNxPisCuL5si6Hg3tX+dQOw2RDv/81/Ra7FUmvGj6GMJc
-	 TnwvWfzylxCaQ==
-Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
-	by smtpd-relay-5dfd47847-k67kg (szn-email-smtpd/2.1.9) with ESMTPSA
-	id a3600d9e-f5de-43da-843f-111446ffd835;
-	Wed, 23 Dec 2026 17:09:34 +0100
-From: Tomas Paukrt <tomaspaukrt@email.cz>
-To: jjohnson@kernel.org,
-	loic.poulain@oss.qualcomm.com
-Cc: linux-wireless@vger.kernel.org,
-	ath10k@lists.infradead.org,
-	a.bondar@8devices.com,
-	felix@kaechele.ca,
-	david@ixit.cz,
-	mick@yoxcu.de,
-	Tomas Paukrt <tomaspaukrt@email.cz>
-Subject: [PATCH ath-next v3 5/5] wifi: ath10k: usb: remove the experimental status
-Date: Wed, 23 Dec 2026 17:08:34 +0100
-Message-ID: <20261223160835.23435-6-tomaspaukrt@email.cz>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223160835.23435-1-tomaspaukrt@email.cz>
-References: <20261223160835.23435-1-tomaspaukrt@email.cz>
+	by smtp.kernel.org (Postfix) with ESMTPS id C0BF91F000DA;
+	Wed, 23 Dec 2026 16:11:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798042270;
+	bh=N99u/DKUeb4p2vMxKda09ibhu/cLb/ALBpVljbB87xg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Sv1R8FyFcQSu/ECPUdQQp0XGrN3f2pGGYzmir84UWVJ34Rbq0HaaaOBzoXvAxGHSv
+	 gqR2GfpZGdwyQSLe7/kkesnHQcNAo3IgoSLqzFAPHuCwM3jtv6S+6cIg1+FX5Rd+En
+	 w7Jz2jlqkQj1/33Te1ZAXpX2PEoHhEkYql1gNHG9ARi5oXWatTXhq+KverPgduS1Hp
+	 /RMU4F14pQE1ARN55GVvx3XgaZpou+t4qUqwbiUm8vLgpD6HxRgDgiHbSrSwDJz8jo
+	 aBzay1kBZ4poaxVZ2Y8WiGRdyPqvKj1gWDuVJYGk/Gd2KpgZexCRkqMYhYhjYcqK/P
+	 RRcvE4/g1+WJw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 17DFD57054;
+	Wed, 23 Dec 2026 16:11:09 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Subject: [PATCH ath-next 0/2] wifi: ath12k: fix the TX retry and TX failed
+ counters of a station
+Date: Wed, 23 Dec 2026 10:11:08 -0600
+Message-Id: <20261223-b4-ath12k-tx-retry-failed-counters-v1-0-62da6b1a6dfe@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -77,54 +84,72 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJzyK2sC/yWNQQ7CMAwEv1L5jCXiVhz4CuKQJg41oBQ5Lgqq+
+ vcGOI5WO7NCYRUucO5WUH5LkTk3cIcOwuTzjVFiY6AjnRxRj+OA3iZHD7SKyqYfTF6eHDHMSzb
+ WgoOPKVCMnIKHJnopJ6m/yAXaGTNXg+t/Kct452DfBmzbDgHqiuqQAAAA
+X-Change-ID: 20261223-b4-ath12k-tx-retry-failed-counters-4adfc2ddefca
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Sarika Sharma <sarika.sharma@oss.qualcomm.com>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>, 
+ Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath12k@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798042268; l=1889;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=AQnhDo+XNSo6au6ooS/S90MIYyo6ZUVeWBArVfssFzw=;
+ b=QKeyPnbYHbGx5h2v+2dEFBu/HIAVKrDqbe2rYQ/wuJR+QVITa6O1f/kZv+RTdKajm86IznF8p
+ Cm6wUE3NUWiDGzM9/kGL6dYXat0vgAhXSD6OUbrUrVR6dlSN1SVrc+k
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
 
-The USB support is functional now. A QCA9377 USB device can be probed,
-started, stopped, unloaded and connected to a protected network, so
-remove the warning that tells the user not to expect anything to work
-and the experimental status from the Kconfig entry.
+ath12k reports the MPDUs it has to send again as "tx failed", and next
+to nothing as "tx retries". It also leaves out the MPDUs of PPDUs that
+the station did not answer, and the frames that were given up. Tools
+that read these counters see failures on a good link and nothing on a
+bad one.
 
-Tested-on: QCA9377 hw1.1 USB 0.0.0.111
-Signed-off-by: Tomas Paukrt <tomaspaukrt@email.cz>
-Reviewed-by: Andrey Bondar <a.bondar@8devices.com>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Patch 1 makes "tx retries" the number of MPDUs that were not
+acknowledged. It then matches the firmware's own count. Patch 2 makes
+"tx failed" the number of frames that were given up.
+
+In the 6 GHz downloads with the old code, 42 to 59 percent of the
+unacknowledged MPDUs were in PPDUs with a response timeout, nearly all
+of them without an ACK or BA status. No PPDU was counted twice in these
+tests: the sum over all reports is within 2 of the firmware's count.
+
+Tested on an access point with an IPQ9574 and three QCN9274 radios
+running OpenWrt with Linux 6.18 and ath12k from backports 7.2, which has
+1635ecc61a24. The tested module also counted the TX completion codes. On
+ath-next this is compile-tested only (x86_64, W=1, after each patch).
+
+Not tested: MLO stations, and MU transmissions with a delayed BA. The
+first report of such a PPDU, without its result, is skipped as before.
+
 ---
- drivers/net/wireless/ath/ath10k/Kconfig | 5 ++---
- drivers/net/wireless/ath/ath10k/usb.c   | 3 ---
- 2 files changed, 2 insertions(+), 6 deletions(-)
+Christopher Griffin (2):
+      wifi: ath12k: report unacknowledged MPDUs as TX retries
+      wifi: ath12k: count frames that were given up as TX failed
 
-diff --git a/drivers/net/wireless/ath/ath10k/Kconfig b/drivers/net/wireless/ath/ath10k/Kconfig
-index efb9f022d8c6..a727cd73ec09 100644
---- a/drivers/net/wireless/ath/ath10k/Kconfig
-+++ b/drivers/net/wireless/ath/ath10k/Kconfig
-@@ -34,11 +34,10 @@ config ATH10K_SDIO
- 	  This module adds support for SDIO/MMC bus.
- 
- config ATH10K_USB
--	tristate "Atheros ath10k USB support (EXPERIMENTAL)"
-+	tristate "Atheros ath10k USB support"
- 	depends on ATH10K && USB
- 	help
--	  This module adds experimental support for USB bus. Currently
--	  work in progress and will not fully work.
-+	  This module adds support for USB bus.
- 
- config ATH10K_SNOC
- 	tristate "Qualcomm ath10k SNOC support"
-diff --git a/drivers/net/wireless/ath/ath10k/usb.c b/drivers/net/wireless/ath/ath10k/usb.c
-index 5fedb7438687..f026c46f9c53 100644
---- a/drivers/net/wireless/ath/ath10k/usb.c
-+++ b/drivers/net/wireless/ath/ath10k/usb.c
-@@ -1080,9 +1080,6 @@ static int ath10k_usb_probe(struct usb_interface *interface,
- 		goto err_usb_destroy;
- 	}
- 
--	/* TODO: remove this once USB support is fully implemented */
--	ath10k_warn(ar, "Warning: ath10k USB support is incomplete, don't expect anything to work!\n");
--
- 	return 0;
- 
- err_usb_destroy:
--- 
-2.43.0
+ drivers/net/wireless/ath/ath12k/dp_htt.c      | 39 ++++++++++++++++++---------
+ drivers/net/wireless/ath/ath12k/dp_peer.h     |  4 +--
+ drivers/net/wireless/ath/ath12k/mac.c         |  8 +++---
+ drivers/net/wireless/ath/ath12k/wifi7/dp_tx.c | 17 ++++++++++++
+ 4 files changed, 50 insertions(+), 18 deletions(-)
+---
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+change-id: 20261223-b4-ath12k-tx-retry-failed-counters-4adfc2ddefca
+
+Best regards,
+--  
+Christopher Griffin <christophergriffin05@gmail.com>
+
 
