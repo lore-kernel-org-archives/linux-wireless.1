@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798044581;
-	b=G+xDuCz4iLSTWwwdvTH/yFp4kqV01mixcpcJL1odklr9DxIrrDTafSLTh/1EqJCHGdcF
-	 TcSyBwrnpEtqzsQbu7EXmVYtDYUywqnjA1V5W32zfoXq3jQSDKwDbrsNvyl9TryCh16SI
-	 bLjawHpl8EMA+mpUWzBg2iMzUVG/PAlA8zyV/ywnYmrARO0VHYjPFveVNrQJfNemIfilQ
-	 9hdDacUk/9eo20WoGoaNqgVEtYzZYfyVFXPqBc+8WDU/PduHjdXeB2OmPdHgtgwrMqA4Z
-	 gAeM8W83wZAQfebe0ZWPMNOdUrWbvoanh4Rp/sZplarPHSYqgXpcWZwSBSttE0dZsbg==
+	t=1798045122;
+	b=c25hPwUYtqF6XWtU+GU5UWeI79EcbGtAa3LviDquV3TbFpHchjUPUkKI3AAJj5vW1ni0
+	 wOOcIAqceWPGEa8IsqajYexeEgA6NrAHROxRtwQ+o4THocB8coqQaAlH4ebeOGO6dzrcs
+	 bL7a9SIe0QCnQPU3shhaj+PtGT9xNQ/DrrfN+Jz1Nml14puRn57u/icBk+NuPpLS9G3v9
+	 HVqXJg70FFAtkPNm4oXi36STMhDoP9na0eAT+hX9KGkgpSK77A8tlQJGJjycfjdKw9atf
+	 V1AJHbnuvFxfcUXgaCy6BefEVB5e32aYji1BJzVMZTPevz07Z9PF3kVtdPRW8dt/cPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798044581;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045122;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=RDlOs7yIMkV352CIzhtfMNHO2Xjxw5qyb2PkZFEmNXQ=;
-	b=JpKT2frCZis/UB/IGWROQz1baQbZl7bIs/janIp/riH5hyHzNahSG1TS0Xo/Awp1nlxF
-	 F1itGvvujn6H+DYAti5nKtb/aH0mrJkY6EsBe4ni1L3R8DwBCdPEHUfOMqWHWDqEDV5Jy
-	 nI/fxaDxkCaefyQysVllmdh7KaO5Y81wBKxBX77Cy9yxLaA6wsbxptlTjRu7aOH5IbKf/
-	 F6FOf0YSIHUowE2aO/h6eU/6tbEAA0w6xCrsh23xL7slQJ4HD7hB1OvA7HhmmiWm6zPLn
-	 Ej/pWvk/n+djRpEJBwbI/91G7Xu1kwpaGsmHKCRTFPr4PEvA25eseedkp7YLMcsro0A==
+	bh=unmaHTUQ9AFm8lTUt/XwlNZ/Szi2T83ry9TZvSH2/0I=;
+	b=UhPgtMuNL0yPJ3uZ6ExhLxmDLKq2zqSodvaE+ARJPUOKo10YNvZ7PR/yW/yApxRpCyux
+	 ewPlHXediLKCJZKxJl/YZeBvAbDwtCTZ/Er4s6DPW2h+uHl4ShEAhfOVQQ63xWV4GQ2+L
+	 8rmztAKFJWTYCcMLF3RCnJOCjdDb0N2K/8vRcjMpDIhXBw0SBM90a6Z7ET7gFa50m2VMe
+	 QgJry7t9i3rMjJPeYGlQQSYWg4YDzWqEr+fGPX+kXrPKpAyxN13lDFK1CA6HJtWBhMBxD
+	 YhBEIJz8d6gXna/By7YOy0BvSi/HQ0uohHit8tXgOAsv4nywbWjAXMOzBd/yjbLqkiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBik9wP4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xOU1ZlwI;
+	arc=none smtp.remote-ip=95.215.58.54
+Received: from out-54.mta1.migadu.com (out-54.mta1.migadu.com [95.215.58.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AFF606A31A;
-	Wed, 23 Dec 2026 16:49:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE31606A31A
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 16:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE31606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nBik9wP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7171F000D9;
-	Wed, 23 Dec 2026 16:49:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798044580;
-	bh=RDlOs7yIMkV352CIzhtfMNHO2Xjxw5qyb2PkZFEmNXQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nBik9wP4oZzoauKdOUuAk8METpkrDdjudbLK/Ik5kEsd6Df8mD3So3R8zdFmGN2SX
-	 z09SKzZ9PSo/mfC/Ju3zMPG/RvXMQZTUM11j4kkf9g6C7EypQOHRDDfGgf5cLUaCED
-	 FPkAA4wfKF9asOktIzRPjxb0jjKkuoOaBE7V1laGw26Q7TVz9TEBZBbYMqrVryIAKL
-	 ZuwmUPVSOpSqlfpluleC0Gfce/xSiPU+hZ62tx2XYbYksOarhlT98XSUyut8llQvZD
-	 /UXx/lkHNt5M17UmIc7Xl/eyocP6yANozaXzerbJJuTbhQs7Q8JXCKAT8wnKNqoS/v
-	 vAyIsWZusKh9w==
-Date: Wed, 23 Dec 2026 08:49:39 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Veltos-Core via B4 Relay <devnull+veltoscore.proton.me@kernel.org>
-Cc: veltoscore@proton.me, Felix Fietkau <nbd@nbd.name>, Johannes Berg
- <johannes@sipsolutions.net>, Kalle Valo <kvalo@kernel.org>, Matthias
- Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
- <angelogioacchino.delregno@collabora.com>, linux-wireless@vger.kernel.org,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v3 2/2] wifi: mt7601u: add Access Point
- (AP) mode support
-Message-ID: <20261223084939.7beeee79@kernel.org>
-In-Reply-To: <20261224-mt7601u-ap-mode-v3-2-85e71a813470@proton.me>
-References: <20261224-mt7601u-ap-mode-v3-0-85e71a813470@proton.me>
-	<20261224-mt7601u-ap-mode-v3-2-85e71a813470@proton.me>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xOU1ZlwI
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=SGv8iKdS3j2O9uw6qOyRRyDSLFJnugs3EHLtPKulJ/o=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798045119; v=1; x=1798649919;
+ b=xOU1ZlwI6TaC1v8EwbcwGP4FVX+Q5++KpgFHzsK3JOW7EGkJXuFRi3jAGWU/QObiA7+cDiCH
+ wqMlRBApFwLPgx+NAlKoDEIJw40S5RUlRSfksrs6Ac9pvIaXiWwCkssN6XL0cwXwmRSw/0jb3l1
+ TfVSz8CqGQ/Q9N99aud/UPHw=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 1e1a5eefe50256fc;
+	Wed, 23 Dec 2026 16:58:39 +0000
+X-Mizu-Trace-ID: 1e1a5eefe50256fc
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Guillaume Mucwicki <guillaume.mucwicki@gmail.com>
+Cc: pkshih@realtek.com,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Subject: Re: [PATCH rtw-next] wifi: rtw88: 88xxa: take the RX channel from IEs during scan
+Date: Wed, 23 Dec 2026 17:58:34 +0100
+Message-ID: <20261223165834.182712-1-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223112456.174315-1-guillaume.mucwicki@gmail.com>
+References: <20261223112456.174315-1-guillaume.mucwicki@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,18 +68,76 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 24 Dec 2026 00:02:57 +0800 Veltos-Core via B4 Relay wrote:
-> - Expose BIT(NL80211_IFTYPE_AP) in wiphy->interface_modes. Intentionally
->   omit IEEE80211_HW_HOST_BROADCAST_PS_BUFFERING because USB has no
->   hardware TBTT/beacondone interrupt to release buffered bc/mc frames
->   deterministically after a DTIM beacon.
+Hi Guillaume,
 
-This is why AP support is intentionally left out.
+Thanks for looking into this. Four comments below.
 
-These USB chips are not suitable for AP use. Please point your LLM at
-something else.
+On December 23, 2026 12:24:56 PM GMT+01:00, Guillaume Mucwicki
+<guillaume.mucwicki@gmail.com> wrote:
 
-Nacked-by: Jakub Kicinski <kuba@kernel.org>
+[ ... ]
+
+> diff --git a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
+> index 69582929f886..638e0c0edc35 100644
+> --- a/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
+> +++ b/drivers/net/wireless/realtek/rtw88/rtw88xxa.c
+> @@ -1607,6 +1607,14 @@ void rtw88xxa_query_phy_status(struct rtw_dev *rtwdev, u8 *phy_status,
+>
+>  	rpt = (struct rtw_jaguar_phy_status_rpt *)phy_status;
+>
+> +	/* The Jaguar PHY status has no channel. During a scan the hw channel may
+> +	 * already have changed, so take it from the beacon/probe response IEs.
+> +	 * Not outside of a scan: the fallback is the center channel, which is
+> +	 * wrong for beacons on 40/80 MHz.
+> +	 */
+
+Use this comment style:
+
+	/*
+	 * Comment text
+	 */
+
+During a scan mac80211 can return to the operating channel and resume
+traffic in ieee80211_scan_state_suspend(). RTW_FLAG_SCANNING is still
+set, so rtw_update_rx_freq_from_ie() will use hal.current_channel for
+data frames too.
+
+On an 80 MHz connection with primary channel 36 we would give
+mac80211 5210 MHz instead of 5180 MHz. ieee80211_rx_valid_freq() would
+fail, so mac80211 could not match the frame to the station and would
+drop it.
+
+I think for 88xxa we should leave the frequency alone if there is no
+channel IE.
+
+> +	if (test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
+> +		pkt_stat->channel_invalid = true;
+
+So if I read it right, rtw_rx_fill_rx_status() has already calculated
+rate_idx by the time we correct the band. A 6 Mbps beacon received on
+2.4 GHz but processed after switching to 5 GHz would be reported as
+1 Mbps.
+
+The other way around, a 24 Mbps probe response from 5 GHz processed
+after switching to 2.4 GHz would have rate_idx 8 and hit this in
+ieee80211_rx_list():
+
+	if (WARN_ON(status->rate_idx >= sband->n_bitrates))
+		goto drop;
+
+Could we correct the band before calculating the rate index?
+
+As far as I can see, cfg80211 already handles this within the same
+band. If we hear a beacon from channel 6 while tuned to channel 7,
+cfg80211_update_known_bss() keeps the previous signal.
+
+With this patch we would report channel 6, so the signal measured on
+channel 7 could overwrite the old one. Maybe for 88xxa we should only
+do this when the band differs and let cfg80211 handle the rest.
+
+[ ... ]
+
+Best regards,
+Luka Gejak
