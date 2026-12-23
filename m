@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028493;
-	b=bAPMJw3guvVYFGmzEpvavrQ5tDxf5zgsCpIDDelq+ZR1ZdDFX03IWVeBKCtjD5/K/G9F
-	 zU3w4d2Ep1/XBVIZZACjTHf00FB/wr+mx6t4zGUZ5Dg0mYsMY7fLjDg7ArBzobwyB9+UD
-	 3xAfZ97q6TeJ1Lo9PnvI/QqHlGDDuoxppWDUPDQn0R+pjRX+GJ74eW1SoSIH90QUmKecL
-	 uHiyFLC+RLYC+wTcO5M3c3pJOuP/Ym0JSPXrD9Dn+XJKtz2aBAPJw3uwgcGxUYMImVcZ4
-	 V+QfwwYGliNoD8atWcDNFzUiE6ku51YhvGBs5FWAKeozPUIWVDyvd+iEb/5JZLdYtDQ==
+	t=1798028495;
+	b=ebYUEu2vLD+xnBvMdFArkhVt96MTv48gZbzrZk6TD5v5izSURbPKl128B5xPHjFahZIF
+	 EdPM+j6QBodFg5rALVheSdmskXzHxJ8qBBU5gqwMXdgP1Y8jny1Tn9gInYDg9WHx0n25x
+	 ys7t4HpJFbQcaiakjIwXGM90pcUhDWVTqzMX+rLfhJ0GpR+rYdOLLZY8qhvp3r8BJV3Dr
+	 uPrxz+xYicA94R8mesGevfB7yYFwI92Xvc8S2BGwGmBZ4I+jRWakEqz0WXQf6pEP+3YC9
+	 3Ymq9rAUfgT1/1/gpuz/UPanuMZBiFAsLFmStNRYCLPR91KtZr5Hrl7YgKX+Dy4klCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798028495;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KW/LHW3k6qU48yB2UuJi+ji6K3mqVGpkepQOhN3vsxE=;
-	b=Vqczoptp5fHZ8PChlygtQAFC10RgeGP0uiY7PCKeXcId+BFzmsuMRnAYS158ElqcE6R6
-	 vNHYQsS10cELunxr5EvAEwEAvgHv0sICFRmZVW85pGHLauD3p7OxRcl+ybsmC8zRaui70
-	 Elt4UBgnecBm3SWtUi5s7IIyjjgIpS7yGZEti8HOWsDesWc6dgcTVlX8bfPF5HO2lbJPW
-	 p6spUPekCAtcm6xUZHlN9inBvimjXhaPWsycheNzN3pKgUAkSSgI72fZ0uiswneVQYGCo
-	 Pi9jjbQ+zfOtd3YFg13Upj00jfsNmapQMXPwQ/qTXNF1mmBZCdHj3rAp3AIHoHA96JQ==
+	bh=YU7XlUPONYSVhJpJDWLk0d0+pasLgEbIJ4Sid47+dww=;
+	b=C2T3k/Jd0FtxhB8FV45cQT8xj4W0KnvQAIB9pFaPjyvD3pJNCkw+B0llBkGnaS9IR8QF
+	 /gZVPU0xB2J9JM+YrhhB+pH9epIZiTVm9pJc/5tRWvv2g1i+TJ9nG4879tHECtyMnUAV9
+	 51c6dBaBCzOIs0CFi+oWKMdCqaFiYDAVCFNuxFriPEmDdelCsNNQ0kkuRCshINoHkWHt2
+	 XZCMYaZoveSoeGi6gajB+Ag+UxcbsJ5okvh//pwEayU0Wj5T/wePnpUk2IhRTtgmTo39Q
+	 CyBubOwGJtoFTolIruwGNPse0qHN3JQ7pqkRegX+8Z4R46mj4lJxytbaKJbyOjL574A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="MqQq/9SM";
-	arc=none smtp.remote-ip=209.85.218.44
-Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=BNCWs209;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5AE606A68A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:21:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5AE606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 633BD60A382D
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 633BD60A382D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=MqQq/9SM
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c598e30a5a8so269282866b.2
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:21:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=BNCWs209
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c59b602888cso283348166b.2
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 04:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798028492; x=1798633292; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798028493; x=1798633293; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KW/LHW3k6qU48yB2UuJi+ji6K3mqVGpkepQOhN3vsxE=;
-        b=MqQq/9SMjk3NgYMRqRbzlNOO0PaupvonyREYKNRscwSwmt6Gl9rpxI8enmXqxabyzW
-         YLxrjtSLqq1nxAAVXDiMSIhNuVxqSXw6hYxuX15+q4HClSxJsrVqPqGWeWgo2vOahR9G
-         v2ZAWoII4XCNdWUfxg1Lq2lfb4mnrOwoySUTZf5UjeT/fZX6JtlU9yA7SZV3tUuaV04v
-         mMHthbLov9nqLpoXQ4oxRdt/qbpiN0zlzSp6iHxZ6kpcyXlUH6foC2yiMpgnFtWEUv5N
-         LJFprpdo9U06trwEY4djULM899TTZ61kCH584dVrkeY/H7oq2o3AyZhZqjn7JjcuPJcS
-         I6vw==
+        bh=YU7XlUPONYSVhJpJDWLk0d0+pasLgEbIJ4Sid47+dww=;
+        b=BNCWs209Y95V1UaaHLSd0uI1aJZqexUws53Q2X5ypC0x23uPpE58q8ucR97kVvBUOU
+         W1MYn4Hff+zVqhyhAApFF8iqL1/Ctc0/rFNFkqRkDC2DXsNaeHI97u66lKip/KJZRvOf
+         IcwjY5voqqiC7/xJs3/y2lmaRik6vwGbUFkJtvIoHCAL7i6Zw1kkc3zYCQ4f0zZ8h2D/
+         zDeyXrVKCWccr5sgM28qksZbXsKKFwuk4SDCTVCeZcPLqvmbQwWNdIDkNL19PyVno2kY
+         3Kby0tsJbdNKYIM6y7FFTdqvPtkPMULLZu+3x4R8YR52Y0qOXUpQ0m2KZmsa4r3BXcfZ
+         DQmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798028492; x=1798633292;
+        d=1e100.net; s=20260707; t=1798028493; x=1798633293;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KW/LHW3k6qU48yB2UuJi+ji6K3mqVGpkepQOhN3vsxE=;
-        b=gakwlim8bE1rvkBtzCHwu6IJY/OIBegakT+StcZwwauqv0akwm6WUM39ZdNs4BZ5Lv
-         yXaHIr63nFPXzX5KzX5ADhgQieDnOB80Dv8taH25oZtFSrtyHLzSIw0vSX8AKIEDZuaP
-         tf7r+lbcoH4JmTfqD3Fjk0DlNpny2eVUdRMoDcCN3+5eW3r/5wTFGry808W3Oe/ibFJB
-         Fj+4AAs+pBhFzGQLPSRf3KjVzJ5RUb1OuzVLyisE9C1ITLWlk4htxQ25NcbShsjY703l
-         Fs+NO9Nhr5nz3qgstQlXRuzsMkKJ4PsVV6v0jSyhr0WXpfUBsyJeaPjanVSTljeIVmVT
-         nKPw==
-X-Gm-Message-State: AB4q+uHDK0DhrCNQxmMo9bpZ0IySi8HvHeksh30Xi83F2qrgGDYQrMDv
-	0LFh4w6LGWGcGXmY5a+8vyjU6inNWGsQBP45H41rE7QWrX9I4JL0aty9IipoDtuQvg==
-X-Gm-Gg: AZFdTZe+X37IlUVI+zGADWJfY4tageqCn3fTn9hT4FhuFhNS5EM3hbZ67fCWYyHyBN1
-	jnHmG6hHM8hrg/ToqnftFq6EJ1dfOpTh7XBQuVbuRKiSPLwFUy8ES397B1RFPgTS3kJIIndzxcg
-	03KEj333RQ7Rf1xv9EMw4wEhiY236Xg1UO9q2PthrOKjAqGOkRKj7nXn4sXQVai9dIj+aQDKDRx
-	IfUa85QYsSCkdohPP4bx3jTyLYg/XI7bqX+NmNlC/YESX4QCtPUo/VYZEXD2jt7RiBGCTKzjuBD
-	LxE6EZ/6nfkRSZjby9BfTzB4aPmKkXD8T9gIQCzng9TqReEwgHEW4zCYVT6/Dl9vbRWuPF8+K4B
-	19qFVmPQxdR2hZBhmgMVrsDYAsobrLOlBtHXIswdRbY310/6LIGRGF9Q+20V0kNmAjpXGnV1Ggs
-	DonSQfcufKHeuoYWW5j0mjGGea1ftW4DmEmEJnYdFCivl0CPZTqC7qQAX6TOb/4OIx2LINRAw4n
-	bO7rqxEm94HkQvDHkmUkj7eq0zSinQnZdsIfZtMYmGstAZAa+ruze4NbBK9Gl2UkTxOTrn3v0zO
-	l6NUNmp0wCu+Qw5gNmriEZf60T3MNfyV/783S2+73SForPc7pEcNASJh9szMrGdn+BnNvLTJ3ha
-	3fzSqSUTMJVUgS4fQJ8dLAec3L9lLrCwfx5fS7Ai8xJ6z2tO7qxg0/769UQByjAK8gbz0+VBI9C
-	1vPUZ2YfKPMcjBRGA/YBk0oLyHQD5cGa3SSyjedoEevE4PDEnv59MQQzaOdIT/4Dumghf8o/zZw
-	VWP27i/dOo+NCY76R3L8OU7g7UYV6oP9NfGskGYWQSN0UWYlDtZtDvSw+94yUbH7APaRJsVeL9c
-	4B4ZKFihcYkMuU2kFkKVh1DOlUuEzH+3EA==
-X-Received: by 2002:a17:906:478f:b0:c56:bff3:7741 with SMTP id a640c23a62f3a-c59ea923795mr400057766b.44.1798028491573;
-        Wed, 23 Dec 2026 04:21:31 -0800 (PST)
+        bh=YU7XlUPONYSVhJpJDWLk0d0+pasLgEbIJ4Sid47+dww=;
+        b=VsWGIYrQ1xBq0WtElOa8dhGt9KgAOo4sFUQKEZ6M2HEARi0KO32C1cv+bgdmkwO9VR
+         VOTtg+k33eT6LqQsav8pIHEOy+t7NX7sYV8kIIE2KXNqAIFso0GKBgxXG9oL6xhRp3Kq
+         sEkWeBJ1HRgSGBxWNh6ehKfF3JyJQkfpU79yVA5du9VxRAzeun6qpnLNCpCL4AnQt4Xa
+         NfAOM3IIkaiUhOS60tyrstRYloAVDP6U2loBNaIHZEqkjzagVU5lgHJFUbaf7sjxIJiF
+         wzRyn/va6Un+ZAIL92wt6H25XTJG4aYc3RS1pE3ohe0gUg6wD8iBb7pI0PFDb2v3Ix1X
+         pCYw==
+X-Gm-Message-State: AB4q+uHxRosmsW9yroFMOUJpdWpNTOqy4p/SDLSDiMSZuGIcZZcVxXog
+	Ay6M9pIXJBsMgiBItbKp42znDsFbyB+xKGHnrIPcaxCiafi4nA9TanfcPrzrTBOjAQ==
+X-Gm-Gg: AZFdTZdgTzX4WGwUzj7h2MdiL/4T0DNCx5M4S00T18bdpM9v7oZN/igMrd2HR2o+VP4
+	jYpHonXIh/UdXTcQnEN+Nt5r7HY3hFlAxkw6yh5KDU4coSkD2E9Qst8zBmW1h4DONCMKferbyGS
+	YLJNFdEs4Q/QCwAtNPq95YPd6ZgDGClmQeg+J7hZP9BpEr3V/M7Hpb5GSn9YBDQ+QxUNfobqHSc
+	weddwXwFREi2wt4dQIIPF/mrGVLlsvE7Xtkw8YgET94a1wdsJZGTrkXR1RK97SZZjfQCIGI9Btg
+	0BGh+DfwneVNdw6skmjKf2bCdZ8qIYQwGVRLhDg2Wr5N8wXmuMVVo4yqeKo8ZAHM8ookQp6SvHf
+	ts/Y3R4IcA1I+MN146RilivBxtbvDTwgHT53rODwfRw8f/MsQl1UsqFAB5h3jrbWyV3qo5ZYtIN
+	nDZlFCYnmkdmf25Pf25Xi6d7FFS+kcAJf0B3FWWsDbR3Kl4r+Dg5HTmZlfcLXjQVsBr9n8CT02f
+	DM1ZKNPMg7lfjgaDkZMzhSl66XpMgszD++Nu0xa2dfFEOtcUf4di7uHtb3yPSx0hKpMYKr7+OQV
+	vTBnrL54TF+YdPdllQfuYBDnZsdJnzUjU3+KLQY2LserZbOo/R5YKMTag/ASEPYDHWxVRvjv447
+	kETKNiRxrsT93EWfu6BbXaUxWRV1zHcWi3xljd4IBRNJ3XbFUeZO8t5kUA4LjkJ07FFGA6ylMFb
+	JZEojup9VCEbWJK3v9HfGla0KT1tBlyxnOEirKmz+EmW9Xp45G7nSXE8JaSixwYXZmp92HlqR0A
+	wyJeR414Oq0e4c2VZRkHvY4G62lLT1sC3L6Btybh5vpo0rRANt15FLzck7uYYYrg7K+WTVnjXpA
+	SvxLEHbOlbrk57qe5NopqI6NOlW7LamVjw==
+X-Received: by 2002:a17:906:99c2:b0:c56:9055:25c9 with SMTP id a640c23a62f3a-c59ea826159mr356580666b.33.1798028492584;
+        Wed, 23 Dec 2026 04:21:32 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([113.30.223.165])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm318152866b.0.2026.12.23.04.21.30
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5999fa7f9esm318152866b.0.2026.12.23.04.21.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 04:21:31 -0800 (PST)
+        Wed, 23 Dec 2026 04:21:32 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: Jeff Johnson <jjohnson@kernel.org>
 Cc: linux-wireless@vger.kernel.org,
@@ -98,9 +98,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
 	John Crispin <john@phrozen.org>,
 	Sriram R <sriram.ramachandran@oss.qualcomm.com>
-Subject: [PATCH ath-next 04/11] wifi: ath12k: restore the filter of the data ring after monitor mode
-Date: Wed, 23 Dec 2026 13:21:19 +0100
-Message-ID: <6db698b7ff58dd721051c6e658316eb0560c4034.1798009677.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 05/11] wifi: ath11k: set the filter of the status ring for all its users together
+Date: Wed, 23 Dec 2026 13:21:20 +0100
+Message-ID: <7d3be1682aec5485c7a543f43befde238870d31d.1798009677.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798009677.git.julius@bairaktaris.de>
 References: <cover.1798009677.git.julius@bairaktaris.de>
@@ -115,39 +115,478 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-WCN7850 has no separate monitor ring and receives a monitor's frames
-through the ring for data. When a monitor starts, ath12k opens the filter
-of this ring for all frames of all networks and leaves out the TLV
-offsets that rxdma_ring_sel_config() sets. Nothing restores either when
-the monitor stops, so a station goes on with the filter of the monitor
-until the firmware is restarted.
+The monitor status ring serves the signal strength of the stations, the
+extended RX statistics, the packet log and a monitor interface. Each of
+them sends the firmware a filter with only what it needs itself, and the
+last one wins:
 
-Send the normal configuration of the ring again.
+- Writing pktlog_filter while a monitor runs takes the frames of other
+  networks from it.
+- When a monitor stops, the packet log loses the TLVs that the default
+  filter does not have, such as the start of a PPDU.
+- Turning ext_rx_stats on while the packet log runs in full mode takes
+  the MSDU TLVs from it, and turning it off takes the PPDU TLVs too.
+- Turning ext_rx_stats on while a monitor runs has no effect once the
+  monitor stops, because the filter to go back to is not updated.
+- ext_rx_stats configures only the first ring of QCA6390 and WCN6855,
+  which have two.
 
-Fixes: 4cd8b48f5d88 ("wifi: ath12k: add ring config for monitor mode on WCN7850")
+Compute the filter in one place from what is in use, and send that every
+time.
+
+Fixes: d5c65159f289 ("ath11k: driver for Qualcomm IEEE 802.11ax devices")
+Fixes: 67a9d399fcb0 ("ath11k: enable RX PPDU stats in monitor co-exist mode")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/dp_htt.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/ath/ath11k/core.h    |   1 -
+ drivers/net/wireless/ath/ath11k/debugfs.c | 117 ++++------------------
+ drivers/net/wireless/ath/ath11k/debugfs.h |  18 ++--
+ drivers/net/wireless/ath/ath11k/dp_tx.c   | 108 +++++++++++++-------
+ drivers/net/wireless/ath/ath11k/dp_tx.h   |   1 +
+ drivers/net/wireless/ath/ath11k/mac.c     |  33 +-----
+ 6 files changed, 100 insertions(+), 178 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/dp_htt.c b/drivers/net/wireless/ath/ath12k/dp_htt.c
-index 25c1f915defde..acccc929a8697 100644
---- a/drivers/net/wireless/ath/ath12k/dp_htt.c
-+++ b/drivers/net/wireless/ath/ath12k/dp_htt.c
-@@ -1286,6 +1286,13 @@ int ath12k_dp_tx_htt_rx_monitor_mode_ring_config(struct ath12k *ar, bool reset)
- 				return ret;
- 			}
- 		}
-+	} else {
-+		ret = ab->hw_params->hw_ops->rxdma_ring_sel_config(ab);
-+		if (ret) {
-+			ath12k_err(ab, "failed to restore filter of the rx buf ring %d\n",
-+				   ret);
-+			return ret;
-+		}
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index a0d725923ef24..e280470dcb126 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -638,7 +638,6 @@ struct ath11k_debug {
+ 	u32 pktlog_mode;
+ 	u32 pktlog_peer_valid;
+ 	u8 pktlog_peer_addr[ETH_ALEN];
+-	u32 rx_filter;
+ 	u32 mem_offset;
+ 	u32 module_id_bitmap[MAX_MODULE_ID_BITMAP_WORDS];
+ 	struct ath11k_debug_dbr *dbr_debug[WMI_DIRECT_BUF_MAX];
+diff --git a/drivers/net/wireless/ath/ath11k/debugfs.c b/drivers/net/wireless/ath/ath11k/debugfs.c
+index 70922612d3fb9..78259c0913d60 100644
+--- a/drivers/net/wireless/ath/ath11k/debugfs.c
++++ b/drivers/net/wireless/ath/ath11k/debugfs.c
+@@ -495,10 +495,7 @@ static ssize_t ath11k_write_extd_rx_stats(struct file *file,
+ 					  size_t count, loff_t *ppos)
+ {
+ 	struct ath11k *ar = file->private_data;
+-	struct ath11k_base *ab = ar->ab;
+-	struct htt_rx_ring_tlv_filter tlv_filter = {};
+-	u32 enable, rx_filter = 0, ring_id;
+-	int i;
++	u32 enable;
+ 	int ret;
+ 
+ 	if (kstrtouint_from_user(ubuf, count, 0, &enable))
+@@ -521,45 +518,15 @@ static ssize_t ath11k_write_extd_rx_stats(struct file *file,
+ 		goto exit;
  	}
  
- 	for (i = 0; i < ab->hw_params->num_rxdma_per_pdev; i++) {
+-	if (test_bit(ATH11K_FLAG_MONITOR_STARTED, &ar->monitor_flags)) {
+-		ar->debug.extd_rx_stats = enable;
+-		ret = count;
+-		goto exit;
+-	}
+-
+-	if (enable) {
+-		rx_filter =  HTT_RX_FILTER_TLV_FLAGS_MPDU_START;
+-		rx_filter |= HTT_RX_FILTER_TLV_FLAGS_PPDU_START;
+-		rx_filter |= HTT_RX_FILTER_TLV_FLAGS_PPDU_END;
+-		rx_filter |= HTT_RX_FILTER_TLV_FLAGS_PPDU_END_USER_STATS;
+-		rx_filter |= HTT_RX_FILTER_TLV_FLAGS_PPDU_END_USER_STATS_EXT;
+-		rx_filter |= HTT_RX_FILTER_TLV_FLAGS_PPDU_END_STATUS_DONE;
+-
+-		tlv_filter.rx_filter = rx_filter;
+-		tlv_filter.pkt_filter_flags0 = HTT_RX_FP_MGMT_FILTER_FLAGS0;
+-		tlv_filter.pkt_filter_flags1 = HTT_RX_FP_MGMT_FILTER_FLAGS1;
+-		tlv_filter.pkt_filter_flags2 = HTT_RX_FP_CTRL_FILTER_FLASG2;
+-		tlv_filter.pkt_filter_flags3 = HTT_RX_FP_CTRL_FILTER_FLASG3 |
+-			HTT_RX_FP_DATA_FILTER_FLASG3;
+-	} else {
+-		tlv_filter = ath11k_mac_mon_status_filter_default;
+-	}
+-
+-	ar->debug.rx_filter = tlv_filter.rx_filter;
+-
+-	for (i = 0; i < ab->hw_params.num_rxdma_per_pdev; i++) {
+-		ring_id = ar->dp.rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
+-		ret = ath11k_dp_tx_htt_rx_filter_setup(ar->ab, ring_id, ar->dp.mac_id,
+-						       HAL_RXDMA_MONITOR_STATUS,
+-						       DP_RX_BUFFER_SIZE, &tlv_filter);
++	ar->debug.extd_rx_stats = enable;
+ 
+-		if (ret) {
+-			ath11k_warn(ar->ab, "failed to set rx filter for monitor status ring\n");
+-			goto exit;
+-		}
++	ret = ath11k_dp_tx_htt_mon_status_ring_config(ar, true);
++	if (ret) {
++		ath11k_warn(ar->ab, "failed to set rx filter for monitor status ring\n");
++		ar->debug.extd_rx_stats = !enable;
++		goto exit;
+ 	}
+ 
+-	ar->debug.extd_rx_stats = enable;
+ 	ret = count;
+ exit:
+ 	mutex_unlock(&ar->conf_mutex);
+@@ -949,11 +916,10 @@ static ssize_t ath11k_write_pktlog_filter(struct file *file,
+ {
+ 	struct ath11k *ar = file->private_data;
+ 	struct ath11k_base *ab = ar->ab;
+-	struct htt_rx_ring_tlv_filter tlv_filter = {};
+-	u32 rx_filter = 0, ring_id, filter, mode;
++	u32 filter, mode, old_mode;
+ 	u8 buf[128] = {};
+-	int i, ret, rx_buf_sz = 0;
+ 	ssize_t rc;
++	int ret;
+ 
+ 	mutex_lock(&ar->conf_mutex);
+ 	if (ar->state != ATH11K_STATE_ON) {
+@@ -990,48 +956,14 @@ static ssize_t ath11k_write_pktlog_filter(struct file *file,
+ 		}
+ 	}
+ 
+-	/* Clear rx filter set for monitor mode and rx status */
+-	for (i = 0; i < ab->hw_params.num_rxdma_per_pdev; i++) {
+-		ring_id = ar->dp.rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
+-		ret = ath11k_dp_tx_htt_rx_filter_setup(ar->ab, ring_id, ar->dp.mac_id,
+-						       HAL_RXDMA_MONITOR_STATUS,
+-						       rx_buf_sz, &tlv_filter);
+-		if (ret) {
+-			ath11k_warn(ar->ab, "failed to set rx filter for monitor status ring\n");
+-			goto out;
+-		}
+-	}
+-#define HTT_RX_FILTER_TLV_LITE_MODE \
+-			(HTT_RX_FILTER_TLV_FLAGS_PPDU_START | \
+-			HTT_RX_FILTER_TLV_FLAGS_PPDU_END | \
+-			HTT_RX_FILTER_TLV_FLAGS_PPDU_END_USER_STATS | \
+-			HTT_RX_FILTER_TLV_FLAGS_PPDU_END_USER_STATS_EXT | \
+-			HTT_RX_FILTER_TLV_FLAGS_PPDU_END_STATUS_DONE | \
+-			HTT_RX_FILTER_TLV_FLAGS_MPDU_START)
+-
+-	if (mode == ATH11K_PKTLOG_MODE_FULL) {
+-		rx_filter = HTT_RX_FILTER_TLV_LITE_MODE |
+-			    HTT_RX_FILTER_TLV_FLAGS_MSDU_START |
+-			    HTT_RX_FILTER_TLV_FLAGS_MSDU_END |
+-			    HTT_RX_FILTER_TLV_FLAGS_MPDU_END |
+-			    HTT_RX_FILTER_TLV_FLAGS_PACKET_HEADER |
+-			    HTT_RX_FILTER_TLV_FLAGS_ATTENTION;
+-		rx_buf_sz = DP_RX_BUFFER_SIZE;
+-	} else if (mode == ATH11K_PKTLOG_MODE_LITE) {
++	if (mode == ATH11K_PKTLOG_MODE_LITE) {
+ 		ret = ath11k_dp_tx_htt_h2t_ppdu_stats_req(ar,
+ 							  HTT_PPDU_STATS_TAG_PKTLOG);
+ 		if (ret) {
+ 			ath11k_err(ar->ab, "failed to enable pktlog lite: %d\n", ret);
+ 			goto out;
+ 		}
+-
+-		rx_filter = HTT_RX_FILTER_TLV_LITE_MODE;
+-		rx_buf_sz = DP_RX_BUFFER_SIZE_LITE;
+-	} else {
+-		rx_buf_sz = DP_RX_BUFFER_SIZE;
+-		tlv_filter = ath11k_mac_mon_status_filter_default;
+-		rx_filter = tlv_filter.rx_filter;
+-
++	} else if (mode != ATH11K_PKTLOG_MODE_FULL) {
+ 		ret = ath11k_dp_tx_htt_h2t_ppdu_stats_req(ar,
+ 							  HTT_PPDU_STATS_TAG_DEFAULT);
+ 		if (ret) {
+@@ -1041,33 +973,20 @@ static ssize_t ath11k_write_pktlog_filter(struct file *file,
+ 		}
+ 	}
+ 
+-	tlv_filter.rx_filter = rx_filter;
+-	if (rx_filter) {
+-		tlv_filter.pkt_filter_flags0 = HTT_RX_FP_MGMT_FILTER_FLAGS0;
+-		tlv_filter.pkt_filter_flags1 = HTT_RX_FP_MGMT_FILTER_FLAGS1;
+-		tlv_filter.pkt_filter_flags2 = HTT_RX_FP_CTRL_FILTER_FLASG2;
+-		tlv_filter.pkt_filter_flags3 = HTT_RX_FP_CTRL_FILTER_FLASG3 |
+-					       HTT_RX_FP_DATA_FILTER_FLASG3;
+-	}
+-
+-	for (i = 0; i < ab->hw_params.num_rxdma_per_pdev; i++) {
+-		ring_id = ar->dp.rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
+-		ret = ath11k_dp_tx_htt_rx_filter_setup(ab, ring_id,
+-						       ar->dp.mac_id + i,
+-						       HAL_RXDMA_MONITOR_STATUS,
+-						       rx_buf_sz, &tlv_filter);
++	old_mode = ar->debug.pktlog_mode;
++	ar->debug.pktlog_mode = mode;
+ 
+-		if (ret) {
+-			ath11k_warn(ab, "failed to set rx filter for monitor status ring\n");
+-			goto out;
+-		}
++	ret = ath11k_dp_tx_htt_mon_status_ring_config(ar, true);
++	if (ret) {
++		ath11k_warn(ab, "failed to set rx filter for monitor status ring\n");
++		ar->debug.pktlog_mode = old_mode;
++		goto out;
+ 	}
+ 
+ 	ath11k_info(ab, "pktlog mode %s\n",
+ 		    ((mode == ATH11K_PKTLOG_MODE_FULL) ? "full" : "lite"));
+ 
+ 	ar->debug.pktlog_filter = filter;
+-	ar->debug.pktlog_mode = mode;
+ 	ret = count;
+ 
+ out:
+diff --git a/drivers/net/wireless/ath/ath11k/debugfs.h b/drivers/net/wireless/ath/ath11k/debugfs.h
+index 859071938a655..117022bf624e9 100644
+--- a/drivers/net/wireless/ath/ath11k/debugfs.h
++++ b/drivers/net/wireless/ath/ath11k/debugfs.h
+@@ -279,6 +279,11 @@ static inline bool ath11k_debugfs_is_pktlog_lite_mode_enabled(struct ath11k *ar)
+ 	return (ar->debug.pktlog_mode == ATH11K_PKTLOG_MODE_LITE);
+ }
+ 
++static inline bool ath11k_debugfs_is_pktlog_full_mode_enabled(struct ath11k *ar)
++{
++	return (ar->debug.pktlog_mode == ATH11K_PKTLOG_MODE_FULL);
++}
++
+ static inline bool ath11k_debugfs_is_pktlog_rx_stats_enabled(struct ath11k *ar)
+ {
+ 	return (!ar->debug.pktlog_peer_valid && ar->debug.pktlog_mode);
+@@ -300,11 +305,6 @@ static inline int ath11k_debugfs_is_extd_rx_stats_enabled(struct ath11k *ar)
+ 	return ar->debug.extd_rx_stats;
+ }
+ 
+-static inline int ath11k_debugfs_rx_filter(struct ath11k *ar)
+-{
+-	return ar->debug.rx_filter;
+-}
+-
+ void ath11k_debugfs_op_vif_add(struct ieee80211_hw *hw,
+ 			       struct ieee80211_vif *vif);
+ void ath11k_debugfs_add_dbring_entry(struct ath11k *ar,
+@@ -364,19 +364,19 @@ static inline bool ath11k_debugfs_is_pktlog_lite_mode_enabled(struct ath11k *ar)
+ 	return false;
+ }
+ 
+-static inline bool ath11k_debugfs_is_pktlog_rx_stats_enabled(struct ath11k *ar)
++static inline bool ath11k_debugfs_is_pktlog_full_mode_enabled(struct ath11k *ar)
+ {
+ 	return false;
+ }
+ 
+-static inline bool ath11k_debugfs_is_pktlog_peer_valid(struct ath11k *ar, u8 *addr)
++static inline bool ath11k_debugfs_is_pktlog_rx_stats_enabled(struct ath11k *ar)
+ {
+ 	return false;
+ }
+ 
+-static inline int ath11k_debugfs_rx_filter(struct ath11k *ar)
++static inline bool ath11k_debugfs_is_pktlog_peer_valid(struct ath11k *ar, u8 *addr)
+ {
+-	return 0;
++	return false;
+ }
+ 
+ static inline void
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.c b/drivers/net/wireless/ath/ath11k/dp_tx.c
+index f0fbef4e335bd..c82168c9597bf 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.c
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.c
+@@ -1184,6 +1184,74 @@ ath11k_dp_tx_htt_h2t_ext_stats_req(struct ath11k *ar, u8 type,
+ 	return 0;
+ }
+ 
++static void ath11k_dp_tx_monitor_pkt_filter(struct htt_rx_ring_tlv_filter *filter)
++{
++	filter->pkt_filter_flags0 = HTT_RX_MON_FP_MGMT_FILTER_FLAGS0 |
++				    HTT_RX_MON_MO_MGMT_FILTER_FLAGS0;
++	filter->pkt_filter_flags1 = HTT_RX_MON_FP_MGMT_FILTER_FLAGS1 |
++				    HTT_RX_MON_MO_MGMT_FILTER_FLAGS1;
++	filter->pkt_filter_flags2 = HTT_RX_MON_FP_CTRL_FILTER_FLASG2 |
++				    HTT_RX_MON_MO_CTRL_FILTER_FLASG2;
++	filter->pkt_filter_flags3 = HTT_RX_MON_FP_CTRL_FILTER_FLASG3 |
++				    HTT_RX_MON_MO_CTRL_FILTER_FLASG3 |
++				    HTT_RX_MON_FP_DATA_FILTER_FLASG3 |
++				    HTT_RX_MON_MO_DATA_FILTER_FLASG3;
++}
++
++/* The status ring serves the statistics of the stations, the packet log and
++ * a monitor. Ask for what those in use need together.
++ */
++int ath11k_dp_tx_htt_mon_status_ring_config(struct ath11k *ar, bool enable)
++{
++	bool monitor = test_bit(ATH11K_FLAG_MONITOR_STARTED, &ar->monitor_flags);
++	bool lite = ath11k_debugfs_is_pktlog_lite_mode_enabled(ar);
++	bool full = ath11k_debugfs_is_pktlog_full_mode_enabled(ar);
++	struct htt_rx_ring_tlv_filter tlv_filter = {};
++	struct ath11k_pdev_dp *dp = &ar->dp;
++	struct ath11k_base *ab = ar->ab;
++	u32 ring_id;
++	int i, ret;
++
++	lockdep_assert_held(&ar->conf_mutex);
++
++	if (enable) {
++		tlv_filter = ath11k_mac_mon_status_filter_default;
++
++		if (monitor || lite || full ||
++		    ath11k_debugfs_is_extd_rx_stats_enabled(ar))
++			tlv_filter.rx_filter |=
++				HTT_RX_MON_FILTER_TLV_FLAGS_MON_STATUS_RING;
++
++		if (full)
++			tlv_filter.rx_filter |=
++				HTT_RX_FILTER_TLV_FLAGS_MSDU_START |
++				HTT_RX_FILTER_TLV_FLAGS_MSDU_END |
++				HTT_RX_FILTER_TLV_FLAGS_MPDU_END |
++				HTT_RX_FILTER_TLV_FLAGS_PACKET_HEADER |
++				HTT_RX_FILTER_TLV_FLAGS_ATTENTION;
++
++		if (monitor)
++			ath11k_dp_tx_monitor_pkt_filter(&tlv_filter);
++	}
++
++	for (i = 0; i < ab->hw_params.num_rxdma_per_pdev; i++) {
++		ring_id = dp->rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
++		ret = ath11k_dp_tx_htt_rx_filter_setup(ab, ring_id, dp->mac_id + i,
++						       HAL_RXDMA_MONITOR_STATUS,
++						       lite ? DP_RX_BUFFER_SIZE_LITE :
++							      DP_RX_BUFFER_SIZE,
++						       &tlv_filter);
++		if (ret)
++			return ret;
++	}
++
++	if (enable && !ab->hw_params.rxdma1_enable)
++		mod_timer(&ab->mon_reap_timer, jiffies +
++			  msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
++
++	return 0;
++}
++
+ int ath11k_dp_tx_htt_monitor_mode_ring_config(struct ath11k *ar, bool reset)
+ {
+ 	struct ath11k_pdev_dp *dp = &ar->dp;
+@@ -1204,20 +1272,7 @@ int ath11k_dp_tx_htt_monitor_mode_ring_config(struct ath11k *ar, bool reset)
+ 
+ 	if (!reset) {
+ 		tlv_filter.rx_filter = HTT_RX_MON_FILTER_TLV_FLAGS_MON_BUF_RING;
+-		tlv_filter.pkt_filter_flags0 =
+-					HTT_RX_MON_FP_MGMT_FILTER_FLAGS0 |
+-					HTT_RX_MON_MO_MGMT_FILTER_FLAGS0;
+-		tlv_filter.pkt_filter_flags1 =
+-					HTT_RX_MON_FP_MGMT_FILTER_FLAGS1 |
+-					HTT_RX_MON_MO_MGMT_FILTER_FLAGS1;
+-		tlv_filter.pkt_filter_flags2 =
+-					HTT_RX_MON_FP_CTRL_FILTER_FLASG2 |
+-					HTT_RX_MON_MO_CTRL_FILTER_FLASG2;
+-		tlv_filter.pkt_filter_flags3 =
+-					HTT_RX_MON_FP_CTRL_FILTER_FLASG3 |
+-					HTT_RX_MON_MO_CTRL_FILTER_FLASG3 |
+-					HTT_RX_MON_FP_DATA_FILTER_FLASG3 |
+-					HTT_RX_MON_MO_DATA_FILTER_FLASG3;
++		ath11k_dp_tx_monitor_pkt_filter(&tlv_filter);
+ 	}
+ 
+ 	if (ab->hw_params.rxdma1_enable) {
+@@ -1247,30 +1302,7 @@ int ath11k_dp_tx_htt_monitor_mode_ring_config(struct ath11k *ar, bool reset)
+ 	if (ret)
+ 		return ret;
+ 
+-	for (i = 0; i < ab->hw_params.num_rxdma_per_pdev; i++) {
+-		ring_id = dp->rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
+-		if (!reset) {
+-			tlv_filter.rx_filter =
+-					HTT_RX_MON_FILTER_TLV_FLAGS_MON_STATUS_RING;
+-		} else {
+-			tlv_filter = ath11k_mac_mon_status_filter_default;
+-
+-			if (ath11k_debugfs_is_extd_rx_stats_enabled(ar))
+-				tlv_filter.rx_filter = ath11k_debugfs_rx_filter(ar);
+-		}
+-
+-		ret = ath11k_dp_tx_htt_rx_filter_setup(ab, ring_id,
+-						       dp->mac_id + i,
+-						       HAL_RXDMA_MONITOR_STATUS,
+-						       DP_RXDMA_REFILL_RING_SIZE,
+-						       &tlv_filter);
+-	}
+-
+-	if (!ar->ab->hw_params.rxdma1_enable)
+-		mod_timer(&ar->ab->mon_reap_timer, jiffies +
+-			  msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
+-
+-	return ret;
++	return ath11k_dp_tx_htt_mon_status_ring_config(ar, true);
+ }
+ 
+ int ath11k_dp_tx_htt_rx_full_mon_setup(struct ath11k_base *ab, int mac_id,
+diff --git a/drivers/net/wireless/ath/ath11k/dp_tx.h b/drivers/net/wireless/ath/ath11k/dp_tx.h
+index 9303b5ba6e012..8f0732472e3a5 100644
+--- a/drivers/net/wireless/ath/ath11k/dp_tx.h
++++ b/drivers/net/wireless/ath/ath11k/dp_tx.h
+@@ -34,6 +34,7 @@ ath11k_dp_tx_htt_h2t_ext_stats_req(struct ath11k *ar, u8 type,
+ 				   struct htt_ext_stats_cfg_params *cfg_params,
+ 				   u64 cookie);
+ int ath11k_dp_tx_htt_monitor_mode_ring_config(struct ath11k *ar, bool reset);
++int ath11k_dp_tx_htt_mon_status_ring_config(struct ath11k *ar, bool enable);
+ 
+ int ath11k_dp_tx_htt_rx_filter_setup(struct ath11k_base *ab, u32 ring_id,
+ 				     int mac_id, enum hal_ring_type ring_type,
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 7ce85b0198824..e9b4d58cfffd1 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -6570,35 +6570,6 @@ void ath11k_mac_drain_tx(struct ath11k *ar)
+ 	ath11k_mgmt_over_wmi_tx_purge(ar);
+ }
+ 
+-static int ath11k_mac_config_mon_status_default(struct ath11k *ar, bool enable)
+-{
+-	struct htt_rx_ring_tlv_filter tlv_filter = {};
+-	struct ath11k_base *ab = ar->ab;
+-	int i, ret = 0;
+-	u32 ring_id;
+-
+-	if (enable) {
+-		tlv_filter = ath11k_mac_mon_status_filter_default;
+-		if (ath11k_debugfs_rx_filter(ar))
+-			tlv_filter.rx_filter = ath11k_debugfs_rx_filter(ar);
+-	}
+-
+-	for (i = 0; i < ab->hw_params.num_rxdma_per_pdev; i++) {
+-		ring_id = ar->dp.rx_mon_status_refill_ring[i].refill_buf_ring.ring_id;
+-		ret = ath11k_dp_tx_htt_rx_filter_setup(ar->ab, ring_id,
+-						       ar->dp.mac_id + i,
+-						       HAL_RXDMA_MONITOR_STATUS,
+-						       DP_RX_BUFFER_SIZE,
+-						       &tlv_filter);
+-	}
+-
+-	if (enable && !ar->ab->hw_params.rxdma1_enable)
+-		mod_timer(&ar->ab->mon_reap_timer, jiffies +
+-			  msecs_to_jiffies(ATH11K_MON_TIMER_INTERVAL));
+-
+-	return ret;
+-}
+-
+ static void ath11k_mac_wait_reconfigure(struct ath11k_base *ab)
+ {
+ 	int recovery_start_count;
+@@ -6720,7 +6691,7 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
+ 	/* Configure monitor status ring with default rx_filter to get rx status
+ 	 * such as rssi, rx_duration.
+ 	 */
+-	ret = ath11k_mac_config_mon_status_default(ar, true);
++	ret = ath11k_dp_tx_htt_mon_status_ring_config(ar, true);
+ 	if (ret) {
+ 		ath11k_err(ab, "failed to configure monitor status ring with default rx_filter: (%d)\n",
+ 			   ret);
+@@ -6764,7 +6735,7 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
+ 	ath11k_mac_drain_tx(ar);
+ 
+ 	mutex_lock(&ar->conf_mutex);
+-	ret = ath11k_mac_config_mon_status_default(ar, false);
++	ret = ath11k_dp_tx_htt_mon_status_ring_config(ar, false);
+ 	if (ret)
+ 		ath11k_err(ar->ab, "failed to clear rx_filter for monitor status ring: (%d)\n",
+ 			   ret);
 -- 
 2.53.0
 
