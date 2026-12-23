@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.129
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798055389;
-	b=nyf7zR+FFO2T73EUjJbwhfzu4Tl9sDHrbSl1oYo8FydNcE/HnYptFtZle5taHP4b7lps
-	 FfjV2hdoEFgRAySn8kkpULvArAGUhpMAxakn+9Z5IEKOuwi9P0TwOyAhgxcduxOkY6j7C
-	 OAew51CGfscRebXrNsTPJMxc5ElFP7iRxfzlDwsbBCYq1kXxV7LoI5m8M6LRj3Lw9nKA3
-	 pwZfXe+vaQm1T6Ei8KUutRMPFIqmIFSZo4t3B26HAfaBTznW2tfwbNLtMXKapr9gVp1iF
-	 XZRDOr/FQwaH7qaYPRyIOuAiEzV5WUqVm20IaNI1LL4ynhyNRHPE2YvxNMoXShLZpHg==
+	t=1798056817;
+	b=h7TofOTcsheMS2lDF6x5b4vce57tICL//ZfK1Uca5lIN80FEGbwx7UuOpd4GlEUZOGsJ
+	 TEYXNJkd0+ApjsdDRLhwXSMs6AqkdF+mA9sM3MKrNarrfWcRYyZ/qmp/7liSk5ADDk5iV
+	 R1Ih9HeAR5bKxAPvlKnPq86/qhI9ytFufPHSRahI4rTLYbic6dCO1/jgZNquC4jYUGz2F
+	 17cI0RYnSJRU6VJ4IT56Z6xdVW554+fg441rBcfWTWGQUpDUOscJAS5GjDtxl5a33h2N0
+	 T55vydfUTWr5ZIXW819v0CVAgSH5KQZ0WZcZmOh7AdEaPURGlNTNSemPf/IDHXDFnRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798055389;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=8fAGnVdUUqXNUZIxHOQfEqxn6PZYMiwAacCKCOUe9go=;
-	b=rbW4vLVUTXgbwxJAZpttch/so3Q2VE4sA1+TyzBwyQd6wiYn1TYEpXaflEGvwiVMq61k
-	 ZwFCTidR0xlqvZwnXaUZbWhFm//2vtb4lMGtoNeFKSXpmGrAJPej24Yn+VlpL7tlRFzQo
-	 5XTfrno14aU5I/pb7wFMigGzLdxVcjtGbCiOEjsAPzw5GNFzB+WlVrd5ESX6+zfRnLEqT
-	 rZy4ZIovnP4OlbIEfcNVGc7ZSaxed/2k4FSMXzMODJgSWDg4cW+x23LiAGXRuSLGXvj/G
-	 vC9SgUBOQCEurSVegutEIexowU0RhmpTKCLBfS2IaMzKNIy4/dtCj4/qPt73BPv3VMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798056817;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MZYBnPmdNQYJQe0A4lPiHcKyBhvOlbtYmNKSMyF7ozc=;
+	b=SL4B1QCE4k9QGAN1g0t75nSAVw80EG4qg193UO5vlUmVf1jNqdatPJAMvoLu9ilXGnSt
+	 azlz1Aywdi2oCreLUiG6E/3KbxYed/RDSXDCMfRs/ZMuFtreXnVvPwS2kWgtfQLQiuhje
+	 0KH+IZWyN6xRjB8CSQLs7jinyh8sDi/2jS5daH8lZp74T4FOvAQS8Kr/QTpZoJrjBCM5/
+	 ZowjZqmCYlSeT989j/aYiBDeSnflUOhdg1zVDt8wsjCXJQ1DJYcYioOKjvgiYVB/eYzZ5
+	 vGR6qNNoK2ee5JrJ39xbwFh1d0BxamrF22gsOBJp2dM2Y6WKGtmKD8grfenCdwyNeCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.129
-Received: from mail-oo2-f1.google.com (mail-oo2-f1.google.com [74.125.231.129])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diWomHGP;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F66C606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 19:49:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F66C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f1.google.com with SMTP id 46e09a7af769-865f364f920so801862a34.0
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 11:49:49 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC19606A333
+	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 20:13:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DC19606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=diWomHGP
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so16306355e9.0
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 12:13:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798056815; x=1798661615; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MZYBnPmdNQYJQe0A4lPiHcKyBhvOlbtYmNKSMyF7ozc=;
+        b=diWomHGP4LTqyRr3xO5kqKg3PBcE2u0TrLvOJffnWhEi0jd0miSWpd6NexZWro+kMH
+         c2JlEb5UldK9Oe2NEf0w4DGZIZhXc4zBqteNkC73HK++0tFDoG4pg9lshKxCH6grGZHf
+         TdAIBDLFNxC7a50baBYEf+PEumaeqmnD2STUoXRhlnSLtCZdc0x2iP28qCjCzBu+NB0H
+         I8sKUju3moglB38YpAoOkUxjvPyZV7sVWlQphtxa0RWXGTxxmMjtFp67ZE5QJX0Ydw2W
+         ecAktjmtU4/NPLotUewevVyRqO8v4HrztMZzlE/79RGUMSTys85quOMOWnC55f2KrjR3
+         Oz5g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798055388; x=1798660188;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8fAGnVdUUqXNUZIxHOQfEqxn6PZYMiwAacCKCOUe9go=;
-        b=zt4rfrHLPeolihKnL8RYyLTYKpozmzKrdkuwzJsrjbKQqqgXzqBNsuoesHeSTIhsZf
-         XJ4nJrFXAv77WfE0HMv5kya5qt531CavZvahamyP6IOVS4ghJN3HwmhD4/UuzZoZ1cxp
-         nKq/mag8nmwWNTC07rFet1TQh76JcaNwi3EBLwjw8AeWw89GcfwKDOq+Ul5gCjX44OzD
-         CpSPeh4kwiNHJFW4arGmru5P9QGtMvJ+aoq5ka5JRKvP57bcYq9T7Oevf9GeAv5GwBKb
-         cCmQMchKM40JTaubbv3g+w0Xs5gMuq8A+NRBplVKKUGpGK0v6Ymc+fiFlYB6Q3irn0fJ
-         XLPg==
-X-Forwarded-Encrypted: i=1; AL+hErEJNVgv+r7fArhOv4wRgmzPvLzdBDZivsQV6pffJv2Rz+b+5H8EDW6YfHJPvgRuQ7dSgYGy80JIw6s7SXY+IQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGD/Q/TNXDW76A2GjsHxZYRviAGauqyLrWeCAjoNI6Snk/KLRw2
-	JyT/4ilSsxBndNmpVBne5SRuTpxIaIlaooINaDpWPnmYiIpfb4aXcxp3vJ7wscpyh7Fyh6u1CB+
-	e00Kirt6RgYhxUXi9rz17Oa/zWYExb9MecnLSZzIL0a13JYps4K5TF1tl6Ek=
+        d=1e100.net; s=20260707; t=1798056815; x=1798661615;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MZYBnPmdNQYJQe0A4lPiHcKyBhvOlbtYmNKSMyF7ozc=;
+        b=J01ryM1Kdf2kipi5cL87DwO0GJvWIo+X+ieqTMuhBcJvQY0IQCsz6726+GyFTtBp4v
+         KpmtbIajowHBde5X78F6dhnTlrUKLaDPozFuxA2tPey++5S2RYMTVgHyaJKXX30IpzhG
+         AxmyT6mT4E0/kwj0MuOKroTsUFhY7gJ1pPHDaUO47Y5NmleOLzx3nWUzfQcPRsImlmZp
+         8visTtDOs5tSvkClQXwiqHrE9KTcAHhEn/wa5y0GP0UlPDbhwKFeMv0TOZ6GqLUFnOrl
+         mrIn4bJJQN10IAxReSumnSXpFCjCLXjfubi4X2IgHJo462dgI+4+jFmLChXsdxTA3b6c
+         Ej9A==
+X-Gm-Message-State: AB4q+uH89LP3T20H2F6zIbsGCKumqxqFFlMhpB5hXRJCSnQgu01eEKQ6
+	SpkVnPPSrD+ohBSDMGCKnHpmfWYybLyfMeq3fMv8poGEtwmJ+wEwdRfM1TlO
+X-Gm-Gg: AZFdTZe5sGG9nJGcSUP7v8KAKlXCp5kQqLYwpWqZs2t4rb1f2F3Jp/8YAFNDcERRE5h
+	c6jtZBE2n95P+aCW41XodV57xOJn7d7FMPPdEFHa6ZuAkG2Zi9UmRcNg3Mlms594FVtSdwtNJkS
+	JlVTK+MZKzgaG9hPghK+wlIeU78h5lffRWKGEyWQ9K37zE6gvR+QoZ4yzrCfAHN9Ub5f8lFQCOe
+	EV1gtR+13dUxNg69hfb1MgHDvdyJ0xyP2UXzQUnaCJj2+v83UuXX703cYDqq2kxYLNaO6MrMvJU
+	SqdUyA3vrx9Wz90loXaU01ju0gwSPbc4uc6l3b4CLO18vUiB7LeM79g8Av7GC5d+RdIUbC+Y6mp
+	PejOnjzLz1oN8LOPUGwlrV/U03RO6AnZ1cZkIXganX1nvEu0X2xNTkCwVzgPwS8Z9il2wWxU1uO
+	OnVzdsg/4taBTBDRQ7zvdM+yY7rVdLbpgPFMUrVxiN606StqxMnPxAZBZu+mu6RjHNzCLP24SLz
+	3CYubYsAPbyyQz37hNe6wKKrUo1mlACEuOskhdN04ZrjgetXHQdf+PsBLJ7mgA+2VpMedfybY7H
+	r+t5jnwW77Wo0BbvCkKotMXl3iPm0KofXjgNTywsB77Sn0doNw==
+X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id 5b1f17b1804b1-4bdcf8cd934mr96274935e9.22.1798056814859;
+        Wed, 23 Dec 2026 12:13:34 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm228805915e9.1.2026.12.23.12.13.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 12:13:34 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+X-Google-Original-From: Tristan Madani <tristan@talencesecurity.com>
+To: linux-wireless@vger.kernel.org
+Cc: Christian Lamparter <chunkeey@googlemail.com>,
+	Stanislaw Gruszka <stf_xl@wp.pl>,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH wireless 0/3] wifi: fix slab OOB reads in beacon IE parsing
+Date: Wed, 23 Dec 2026 20:13:22 +0000
+Message-ID: <20261223201325.3890273-1-tristan@talencesecurity.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,175 +95,27 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:5198:b0:567:c44d:c1fa with SMTP id
- 5614622812f47-5899c4c0459mr5812282b6e.16.1798055388504; Wed, 23 Dec 2026
- 11:49:48 -0800 (PST)
-Date: Wed, 23 Dec 2026 11:49:48 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c25dc.17e21be8.380889.0512.GAE@google.com>
-Subject: [syzbot] [wireless?] WARNING in __rate_control_send_low (4)
-From: syzbot <syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com>
-To: andrei.otcheretianski@intel.com, emmanuel.grumbach@intel.com, 
-	johannes.berg@intel.com, johannes@sipsolutions.net, 
-	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
-	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+Three wireless drivers (carl9170, p54, rt2x00) share the same bug pattern
+in their find_ie() helpers: the loop condition "while (pos < end)" allows
+entering the loop body with only a single byte remaining, but the body
+reads pos[1] (IE length) unconditionally.  This overreads one byte past
+the end of the slab allocation when a malformed or truncated beacon frame
+arrives with an odd trailing byte.
 
-syzbot found the following issue on:
+Fix all three by tightening the loop condition to require at least two
+bytes before accessing the IE header fields.
 
-HEAD commit:    64d0b2eb8742 Merge branch 'wait-tail-only'
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=16bcfe4b580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=745ec80abea45127
-dashboard link: https://syzkaller.appspot.com/bug?extid=c08a37bdf16a0f4e0e39
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+Tristan Madani (3):
+  carl9170: fix slab out-of-bounds read in carl9170_find_ie()
+  p54: fix slab out-of-bounds read in p54_find_ie()
+  rt2x00: fix slab out-of-bounds read in rt2x00lib_find_ie()
 
-Unfortunately, I don't have any reproducer for this issue yet.
+ drivers/net/wireless/ath/carl9170/rx.c             | 2 +-
+ drivers/net/wireless/intersil/p54/main.c           | 2 +-
+ drivers/net/wireless/ralink/rt2x00/rt2x00dev.c     | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/002a10b00eae/disk-64d0b2eb.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/0b0eec72020f/vmlinux-64d0b2eb.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/21a9b1c1d409/bzImage-64d0b2eb.xz
-
-The issue was bisected by AI to:
-
-commit 1d2d350bbf4a1ba6cef5e3dbb63c66da11814d9a
-Author: Andrei Otcheretianski <andrei.otcheretianski@intel.com>
-Date:   Mon Oct 14 09:04:28 2013 +0000
-
-    mac80211: respect rate mask in TX
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=d0429e63-0b3c-49f4-92ec-d7adc522f8dc
-
-AI-generated root cause summary:
-A zero legacy bitrate mask (sdata->rc_rateidx_mask[NL80211_BAND_2GHZ] == 0) can
-be configured and left active for an AP interface on band 0, causing
-__rate_control_send_low() to find no matching rate during beacon generation and
-trigger WARN_ONCE. First, nl80211_parse_tx_bitrate_mask() accepts a zero-length
-NL80211_TXRATE_LEGACY attribute (setting legacy = 0) whenever HT/VHT/HE/EHT MCS
-masks are non-empty on that band. Second, ieee80211_set_bitrate_mask() skips its
-basic-rate overlap check when deflink (sdata->vif.bss_conf) is inactive, ignores
-link_id for MLO interfaces, and does not validate masks for non-current bands,
-while writing sdata->rc_rateidx_mask[i] for all bands. Third,
-ieee80211_start_ap() never invokes ieee80211_check_rate_mask() (and
-ieee80211_check_rate_mask() itself returns early without resetting the mask if
-basic_rates is 0). When ieee80211_beacon_get_finish() later passes
-txrc.rate_idx_mask == 0 to rate_control_get_rate() -> rate_control_send_low() ->
-__rate_control_send_low(), every bitrate is skipped and WARN_ONCE fires with
-rate_mask 0x0.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c08a37bdf16a0f4e0e39
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 1d2d350bbf4a ("mac80211: respect rate mask in TX")
-
-------------[ cut here ]------------
-no supported rates for sta (null) (0xffffffff, band 0) in rate_mask 0x0 with flags 0x0
-WARNING: net/mac80211/rate.c:411 at __rate_control_send_low+0x652/0x900 net/mac80211/rate.c:406, CPU#0: pr/ttyS0/35
-Modules linked in:
-CPU: 0 UID: 0 PID: 35 Comm: pr/ttyS0 Tainted: G             L      syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:__rate_control_send_low+0x67c/0x900 net/mac80211/rate.c:406
-Code: 48 8b 34 24 48 8b 44 24 20 42 0f b6 04 38 84 c0 0f 85 da 01 00 00 8b 0e 4c 89 f7 48 8b 74 24 10 44 8b 44 24 1c 44 8b 4c 24 0c <67> 48 0f b9 3a e9 36 fe ff ff 89 d9 80 e1 07 80 c1 03 38 c1 0f 8c
-RSP: 0018:ffffc900000078f8 EFLAGS: 00010246
-RAX: 0000000000000000 RBX: 000000000000000c RCX: 0000000000000000
-RDX: 00000000ffffffff RSI: 0000000000000000 RDI: ffffffff91b092f0
-RBP: ffff888056253300 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000004 R11: 0000000000000100 R12: ffff888056250fa0
-R13: ffff88807c338668 R14: ffffffff91b092f0 R15: dffffc0000000000
-FS:  0000000000000000(0000) GS:ffff8881235e0000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000055557a498a38 CR3: 0000000075638000 CR4: 00000000003526f0
-DR0: 0000000000000008 DR1: 0000000004000007 DR2: 0000000000000004
-DR3: 0000000000000008 DR6: 00000000ffff0ff0 DR7: 0000000000000400
-Call Trace:
- <IRQ>
- rate_control_send_low+0x1a7/0x7b0 net/mac80211/rate.c:434
- rate_control_get_rate+0x20b/0x5d0 net/mac80211/rate.c:942
- ieee80211_beacon_get_finish+0x385/0x6c0 net/mac80211/tx.c:5670
- __ieee80211_beacon_get+0xe2b/0x1920 net/mac80211/tx.c:-1
- ieee80211_beacon_get_tim+0xbd/0x2c0 net/mac80211/tx.c:6084
- ieee80211_beacon_get include/net/mac80211.h:5937 [inline]
- mac80211_hwsim_beacon_tx+0x378/0x820 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2512
- __iterate_interfaces+0x2af/0x5a0 net/mac80211/util.c:775
- ieee80211_iterate_active_interfaces_atomic+0xdb/0x180 net/mac80211/util.c:811
- mac80211_hwsim_beacon+0xaf/0x240 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2548
- __run_hrtimer kernel/time/hrtimer.c:2079 [inline]
- __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2136
- hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2153
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- __do_softirq kernel/softirq.c:703 [inline]
- invoke_softirq kernel/softirq.c:542 [inline]
- __irq_exit_rcu+0xc6/0x220 kernel/softirq.c:786
- irq_exit_rcu+0x9/0x30 kernel/softirq.c:809
- instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1062 [inline]
- sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1062
- </IRQ>
- <TASK>
- asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
-RIP: 0010:__raw_spin_unlock_irqrestore include/linux/spinlock_api_smp.h:211 [inline]
-RIP: 0010:_raw_spin_unlock_irqrestore+0x47/0x80 kernel/locking/spinlock.c:221
-Code: f7 e8 0d 95 93 f5 f7 c3 00 02 00 00 74 05 e8 00 5b c0 f5 9c 58 a9 00 02 00 00 75 29 f7 c3 00 02 00 00 74 01 fb bf 01 00 00 00 <e8> 64 77 84 f5 65 48 8b 05 6c 7d b2 08 48 85 c0 74 18 5b 41 5e c3
-RSP: 0018:ffffc90000ab7ca8 EFLAGS: 00000206
-RAX: 0000000000000006 RBX: 0000000000000206 RCX: 8000000000000001
-RDX: 0000000000000000 RSI: ffffffff8e692f96 RDI: 0000000000000001
-RBP: ffffc90000ab7e18 R08: ffffffff919e76bf R09: 1ffffffff233ced7
-R10: dffffc0000000000 R11: fffffbfff233ced8 R12: 0000000000000002
-R13: ffff888020aa9f40 R14: ffffffff9c031fc0 R15: dffffc0000000000
- nbcon_emit_one kernel/printk/nbcon.c:1165 [inline]
- nbcon_kthread_func+0x724/0x8d0 kernel/printk/nbcon.c:1271
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	48 8b 34 24          	mov    (%rsp),%rsi
-   4:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
-   9:	42 0f b6 04 38       	movzbl (%rax,%r15,1),%eax
-   e:	84 c0                	test   %al,%al
-  10:	0f 85 da 01 00 00    	jne    0x1f0
-  16:	8b 0e                	mov    (%rsi),%ecx
-  18:	4c 89 f7             	mov    %r14,%rdi
-  1b:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
-  20:	44 8b 44 24 1c       	mov    0x1c(%rsp),%r8d
-  25:	44 8b 4c 24 0c       	mov    0xc(%rsp),%r9d
-* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
-  2f:	e9 36 fe ff ff       	jmp    0xfffffe6a
-  34:	89 d9                	mov    %ebx,%ecx
-  36:	80 e1 07             	and    $0x7,%cl
-  39:	80 c1 03             	add    $0x3,%cl
-  3c:	38 c1                	cmp    %al,%cl
-  3e:	0f                   	.byte 0xf
-  3f:	8c                   	.byte 0x8c
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+-- 
+2.39.5
