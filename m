@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798142005;
-	b=2/wVbMb2WVpTG0HVPJ5vfY+R6AqfOHv+gfQOqHclUOec6HtOFc18rAly2Ww/B2AGeAnb
-	 4lz6ipMPj0ONalP2ODzTVKTmvH7qMR7X8pFOJt/XCsd843LI/Yv1hoVgoD77DHwtBLFBX
-	 ClG5JzJavOIsWvxpOuLQ8tG/z5Sl/3i0tA1ENG9zEiw+0HtqvAEyYFVJmLVawMZmPBM2b
-	 W/GtI7aBV4emB8A09nznTean7DFIFwo6vCKnuuefXECHGV6RulVmSk9P6BilGPdl/QUuh
-	 D7MlJuz18R0YqdZC8l/vlWWqyrktzezLxniQ6y9G9fF/QoUHl4WVYunelN6d2BdtKBQ==
+	t=1798142737;
+	b=1Ss7Fa5+r0VcbbSj34pPGMeGXEvJCTsDL4pG87hLJnwCG5ioPdPl7P0eJ0agaaFmiOwB
+	 UV6/QrR/6PZF5mGP/fHk/0lelDhwWQz7bZtXd0n1ogs3iAY6oUFKP03RpuCSqdD5C2lze
+	 Bnb+W15sc8Ow1MG1V6M6QjkraSQBqMb2AvV+9BRxvGxQySG+lK5Hcp0G8Fm6IPOuvXPyY
+	 /ZSZOviX56Lx20ChuWA46ZgYA1A2yST/wE+qP00EulFAFz6yumfYxjIKYdT2iLNL6HPqm
+	 uQ4TGlaMgkpWmXjkxrKgc7BZiq4S9McftlPncTjm/LbsVyU2NIy7UErr0udA0EiovcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798142005;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798142737;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NCf8Z03up0+Ipffcia1PDMNvDKOfdnNDi28+UGi6zZE=;
-	b=Xm5vUCaezALL4wBTrVtkp7RzDrGDq3JQwUx9jhCXqpxaaCIiOtBrK1CCTAyWL2C9yVnV
-	 nunmSEY6zZa+IkBANxp55Lsm90GzcNItisQg6K8Vsff7iYVNXQBNxCA0q93Yx0H+YCAJH
-	 zchh72M45CzetSzrz6s4vCVVfbcpDlVLpjhOebtdkRkNieJmZq9X/btc3k1HNd2/IAcEk
-	 KKoc8PxRz/ilAugrsK+U+SOXTY3sLOXAzk695l+F0PMO37B2mtJYzSkse0C24EBCFlEhO
-	 3sXRgonxXlAC+HmYgBZ/xvjDVje5/jdRI/kTcfXGFDV/vX0ReInuzyifJP7bDJGMJEg==
+	bh=J+daTtfchiOR9YYSicEW1Ghx6Hz8RztfCt1+2IlPTg8=;
+	b=nCjLy+4MgrJYYYfETiNdhMHktrZ6ZVUAAYEapGWnwMxYSEyoQNUGLnsfqamKghrOSURT
+	 Kx1jeDjJmUWPmXnXNmAI+ls0zjtZkDC5leJgaDTEIBnMeIX6JzN1rmluPHyjQdHgIZbYR
+	 vAS5dGx05BYXGr9WcUtYr09Gk0wM43515DQ6jZMCOLaELRsHpM0DRbTbpXCpgBlxPPsq0
+	 UJ7WB+EpRKkcDOLqIaYTxtbKdQDUdpyymNkrO2wo6YRGVKeVAAjX3mgYr14x6QaFp6Wsw
+	 YQMaOY/xgJXvSGYTCdWyjGsIIjpB0yIAfqrY1c5XthncEyFxhGJQM0t5/dI5YvPZs0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fp+8QR0q;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PwT4UHRY;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2ED606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 19:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF2ED606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0459C606A31A
+	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 20:05:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0459C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fp+8QR0q
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so28516205e9.3
-        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 11:53:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PwT4UHRY
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38aa42d64daso5048667eec.0
+        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 12:05:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798142003; x=1798746803; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798142736; x=1798747536; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NCf8Z03up0+Ipffcia1PDMNvDKOfdnNDi28+UGi6zZE=;
-        b=fp+8QR0q7w3YHLCV2/lKHJwGDwSTjKQmbb1aj2ejYLBfIS4yygyDWIe4+axCYZMX/q
-         sYiPi/moC/VirAJCwkhmAZQNEEBg0jITRg7JXrluP7b5H064B5qK/BEdRpH+lSOb/A3f
-         phjpWa6J/tvae1SeUHY6rzaPfq9LbjKRBuCss1VztFfsS+UKGJDfXPkXsNkzlCQRGROH
-         6N4HEinlIgIc9qgnqPx2TidZCnDXyCguA3PKSPpzgIcr46ZhutBD2DaNx8ih6lGCvV3K
-         Cbtgh1ZY9lVOl+j7AeyQDjlvBm3hix+WH1cu+QOluXqJaq4yMd5n3cPlirx3XeTH5Z45
-         ElYQ==
+        bh=J+daTtfchiOR9YYSicEW1Ghx6Hz8RztfCt1+2IlPTg8=;
+        b=PwT4UHRY5C7wXtZygVSnCOTukS5y+KE0/PRcIx8LLwd8+WTlWf7kQksapuYAVpaJM/
+         IEV0XX/kBjaYjzbX3hkdf7fuMUJP6iBccmeEVygwzpV2KseVIKAA4bBGIReVygiX6nA1
+         KiSHwbHKeIV0Hn5kb0ZhQvCWZqAxgAqQ7nQn0Ld9jyjrwZ8HIjFAwdJcYYM0bhMh0ER7
+         07uKe1Kh7UmKtfIU2FF2wMTlUkXeXx/xqa0AKF1SrbsWfyqb+SU9bcUON2NgdMpSLV4b
+         Dh1PpVt4VawjzyUfY7fkiCY7OLBmO5cl2QtdMWBh5b4NtAmX2dyaHm6Jd/VVDNIptuQ+
+         QuMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798142003; x=1798746803;
+        d=1e100.net; s=20260707; t=1798142736; x=1798747536;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NCf8Z03up0+Ipffcia1PDMNvDKOfdnNDi28+UGi6zZE=;
-        b=QDr4UgkjbFk4LdaeJIpc92NVtMdP/07T1a84jGuEnITM8NQEkqOjkTUG7u6P/d73gc
-         mtVGzzBBsd6tJF2K3UdY2j0Adak+p7MtjtSBCevLEMs7jHtQ43BCMbFwun1A+WLI0nS4
-         xn5btagwpM0mpWe+5D6igHpMkKzwaAMvu9cKEL4vvFmseFoUYt2HVYRS52qn0nRikxBp
-         apUqo5JMoxP5ViaAQ8p2gDkpeSzS7zHUZQxZk4o+Jv7IIR0l3aIRlUTVsxqOF6vARt88
-         qcMRklJMR19mj80FnQrW0w5XJSdq9+0p3/QXE2x1zgJEjq1zIgGcX9T/hZ3U0g49SgrR
-         6XnA==
-X-Forwarded-Encrypted: i=1; AL+hErHnElEjazwlm8zAxHYVsdZnHO52ozJw0FMzhvTi7bTixUVWcYbGO44YiE8qNT74+CQVZUhlwgSS2TDdqFoi0Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFF0xoQ/BiybQ1rlhjrsotqBNzvSj7cdxwEZ3E299ROSujmLgyl
-	gkqSQQEYa7qZWJYz/wp7iRd7tS0xSkj7aFYxmwyWolJfFkMKd30CPNk=
-X-Gm-Gg: AZFdTZfLcAQZU5tiTWauDVvGgmMvIkOheLJgYH20vD1uRhdJVZchVKuuJMY9SooDYYa
-	Fxe6XjlZaCRx0BkiK7QjHdJse7X7DkcvNHqqiiPRV7BIheSnvwfQItAdYyYcVBYeSsokQnhP9dc
-	iu2bJJ4tcOTty2XyIhPnroPkgc7ZnOt/2Px37DGPN5ZLEJWDubZtEFwgA/WdbG9mKnmeMCgHLw0
-	gc50vb7C0tDJ2pVBgISLDrUHZnlqX9hpayK9J2v4iS6i8sxcZTFAatKcYaqjQG55iJhDMykuyvI
-	Mgghqqj3m2ia3S3BghrjDRa2Ud937BFcVWIeEPbaTZqx8AaTEhCcyNDiUNgQIIyKRNOFwQZpdoG
-	+yQDrqefK2FzGQJdrc64foABfYlNeLGSjFwAEN8VpMBvJ1mr3rqa3js2bkwso/KKT3fS4VD4t6u
-	vgm4lXRa8vXkFjqzOoE7kTv6ONAg6d4NEo3kDVSCa7ovEu/xjlAl+7Z/PyI2XzrvGHCa6lpX6he
-	q4kDFz6vTw7sENJCWLiLrc9begPlcJbJIAc2ZNRl4rsYsVFcvT11jISTd+lkd53rVBFdfd9hHOy
-	rkFbsfAYmlGZtKxbhHafvDdi4bxvyVwmLX6c8wxnGDXHq1EyandJz8FJqyjD6yt7YbtYhreeUTf
-	XRblxp9QZhUZhweGwJJ8DnLmXzye3tzs1xPZqrTeeuYMnIBcNa4DLTG29oiYzouOyd+j7MEsUd5
-	cVW9vT/H7pLHb9UIE+77mtoJ4ltiFx9w==
-X-Received: by 2002:a05:600d:2:b0:4bd:d38b:41f5 with SMTP id 5b1f17b1804b1-4bdd38b44c4mr118308115e9.35.1798142003037;
-        Thu, 24 Dec 2026 11:53:23 -0800 (PST)
-Received: from sulf.tail786eaf.ts.net ([2a02:2455:84a1:4000:121c:56e5:bcac:230a])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda363559csm308010165e9.0.2026.12.24.11.53.22
+        bh=J+daTtfchiOR9YYSicEW1Ghx6Hz8RztfCt1+2IlPTg8=;
+        b=1PqGgBZLOat3HoxbcwRihXzOmP1rZpuSjNnLkQDOjvtEvHMMD6Xh+SYfEN9KTrzxMV
+         KdRM7eiIK5rd9OVTrKxHAz2fioFqb7iVqd4Julxc1aLTsx2OUIy4n8f7SuUfHeM91VNb
+         bFu4yXDV95/of2vjZ+UFNnTrl8Lk0l1JJCwUbW6gANZhKhZB+VIOiKHbaKJU5VqG+CoS
+         IVAnrVtmGjRPqPahLhrvUlp1xZMerqakdWz3tAUX4f4zfzZhXEoYjjb74OiCXyrVSXp3
+         uQk8QRTshP+JFU+UaePXcMRLTBoqr5PexsFcM2BNWlNyuR+smeS/4ATLUMFXGsyMS3R9
+         L0XA==
+X-Forwarded-Encrypted: i=1; AL+hErHERb2SlkAcQuE/2gGqbI9pHanRzqaWlSgGMjKMWagFTLIuC0v5PNUK+sajHOfa/ydAfmArc19G8CIlTG17UQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGib5zCGlYFzaPdMziolmPUcNQie8ClGehnQwpFYlEGKhy8DZYR
+	DCOZPz36y+6Asc2p9NJ5ILUFa3jde+S9+B+l3ekkOQMtL2tv6hD2K2aLYpeBCaMvjV4=
+X-Gm-Gg: AZFdTZe76mdDvckCFkxW/ujL04WGynwzz3wG1xRWKmnc29yEaYnIXgrF7lY/oB7/nA/
+	CLptSy8UCEGTMkRIP2H5lu+0XPw0iABIx0PCPK1K3n8v6sMt1ppW3UEfTvBl7fQIRhs/LfH4dS+
+	sSQMf9DB2jCaUQRbZMithFA1IR3RxVwcS5m3K6JokH013pOY8K3fzSYVylCp4Gj87SuxOsAiflk
+	cpGm2JRUgZmGRynPQ4sBaJtrfgOGQo8O9/08z79E1/UImZ2ZQSU+t9CTrG8gKIE4erNhE63ZnAR
+	wkvNGKC+SCf222RT0l4YPmNZqOZEo+GcIxM5zC5KPKseZOCOBW9wwHHFGJvfaOyDeOHGweKTFGx
+	KK3LAXKv+J0bGt1un6w6/EtssAMoxcztQaD+3S1hKVWWbDuNW3p2po6Nu5WgPOhwHiFtbtGXbD4
+	qrngbBVEwNIf6tAzPTeaApKj9yncrYzDghx2P7NlnSNp/MtTOv6UpjWz8oExJWRn9Hv0pQes+CR
+	UINoJA+CrOoCIyaEHhxrQRIo/GIN3tzPMFylxpT1M9jcaVOU9pGR2LkzOYn0QlrFis2fJPh9LcE
+	Yi63kiI4mUqgt7+vXfDnNo/Ff6DYRXeTSs01ANLObS70ZTjZZlt2wcpMTcJRrRg4yNXqsYLj+AG
+	aNv9AD/nd0j0zAtOBPhx7jrE=
+X-Received: by 2002:a05:7300:dc05:b0:38a:45de:f6d5 with SMTP id 5a478bee46e88-38b182d2085mr12762888eec.7.1798142735919;
+        Thu, 24 Dec 2026 12:05:35 -0800 (PST)
+Received: from VM-0-6-debian.tail7a6a77.ts.net ([170.106.175.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a300527sm57386987eec.6.2026.12.24.12.05.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 11:53:22 -0800 (PST)
-From: Daniel Betz <dnlbtz@gmail.com>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: Michael Reeves <michael.reeves077@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless] wifi: brcmfmac: pcie: Report the chip revision to the bus
-Date: Thu, 24 Dec 2026 20:53:21 +0100
-Message-ID: <20261224195321.2547887-1-dnlbtz@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Thu, 24 Dec 2026 12:05:35 -0800 (PST)
+From: Yanjun Zhou <corawz1115@gmail.com>
+To: johannes@sipsolutions.net,
+	linux-wireless@vger.kernel.org
+Cc: nbd@nbd.name,
+	syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com
+Subject: [PATCH wireless] wifi: mac80211: mesh: check sta->uploaded before fast xmit
+Date: Thu, 24 Dec 2026 15:05:34 -0500
+Message-Id: <20261224200534.622231-1-corawz1115@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,42 +98,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 7726f533e634 ("wifi: brcmfmac: pcie: Report the detected
-chip ID to the bus") the PCIe probe sets bus->chip but not
-bus->chiprev. brcmf_c_preinit_dcmds() takes both from the firmware's
-revinfo only while bus->chip is 0, so on PCIe bus->chiprev now stays
-0, and the chip name in the firmware line and in the debugfs revinfo
-shows revision 0. On a BCM43602 of revision 2:
+ieee80211_mesh_xmit_fast() and ieee80211_rx_mesh_fast_forward() take the
+next hop from the cached mesh path and pass it to
+__ieee80211_xmit_fast(), which hands it to the driver as control.sta.
+Neither checks that the station was uploaded to the driver, unlike the
+slow path, where __ieee80211_tx() clears such a station, and the regular
+fast xmit path, where ieee80211_check_fast_xmit() requires
+sta->uploaded.
 
-  brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43602-pcie for chip BCM43602/2
-  brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM43602/0 wl0: ...
+For drivers using the legacy sta_add callback, a station is only
+uploaded when it moves to IEEE80211_STA_ASSOC. Userspace can add a mesh
+peer that never gets there with NL80211_CMD_NEW_STATION and then make it
+a fixed next hop with NL80211_CMD_NEW_MPATH. The driver is then given a
+station it has never seen, and mac80211_hwsim warns in
+hwsim_check_sta_magic() because sta_add never set up its private data.
 
-Set bus->chiprev from the detected chip as well, as the SDIO bus
-does. bus->chiprev is read only for that name; the firmware request
-and the chip setup take the revision from the chip info.
+Fall back to the slow path when the next hop is not uploaded.
 
-Tested on a MacBookPro14,3 (BCM43602) with brcmfmac from master
-(a79543c10b20) built against 7.4.0: the firmware line reads
-BCM43602/2.
+The syzbot C reproducer triggers the warning in QEMU without this patch
+and no longer does with it. It only covers locally generated frames; the
+forwarding path was found by code inspection and is not tested.
 
-Fixes: 7726f533e634 ("wifi: brcmfmac: pcie: Report the detected chip ID to the bus")
-Signed-off-by: Daniel Betz <dnlbtz@gmail.com>
+Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
+Reported-by: syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=aff609de9ebd785bf4b2
+Cc: stable@vger.kernel.org
+Signed-off-by: Yanjun Zhou <corawz1115@gmail.com>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c | 1 +
- 1 file changed, 1 insertion(+)
+The analysis, the fix and this changelog were drafted with an LLM
+(Claude); I reviewed them and take responsibility for the patch.
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index 00ecb9c..5b5cd94 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -2937,6 +2937,7 @@ brcmf_pcie_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	bus->ops = &brcmf_pcie_bus_ops;
- 	bus->proto_type = BRCMF_PROTO_MSGBUF;
- 	bus->chip = devinfo->ci->chip;
-+	bus->chiprev = devinfo->ci->chiprev;
- 	bus->wowl_supported = pci_pme_capable(pdev, PCI_D3hot);
- 	bus->fwvid = drvdata[id->driver_data].vendor;
- 	devinfo->fwseed = drvdata[id->driver_data].fw_seed;
+Tested on c4a6ad67fcaf with mac80211_hwsim only, no real mesh hardware.
+The unpatched run used syzbot's prebuilt kernel; the patched kernel was
+built from the same commit and config with a different gcc.
+
+ net/mac80211/mesh.c | 2 +-
+ net/mac80211/rx.c   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/mac80211/mesh.c b/net/mac80211/mesh.c
+index 8f8814125..853ac6e5a 100644
+--- a/net/mac80211/mesh.c
++++ b/net/mac80211/mesh.c
+@@ -784,7 +784,7 @@ bool ieee80211_mesh_xmit_fast(struct ieee80211_sub_if_data *sdata,
+ 		return false;
+ 
+ 	sta = rcu_dereference(entry->mpath->next_hop);
+-	if (!sta)
++	if (!sta || !sta->uploaded)
+ 		return false;
+ 
+ 	tid = skb->priority & IEEE80211_QOS_CTL_TAG1D_MASK;
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index f8cfd04c0..6acfe8f7b 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -2902,7 +2902,7 @@ ieee80211_rx_mesh_fast_forward(struct ieee80211_sub_if_data *sdata,
+ 		return false;
+ 
+ 	sta = rcu_dereference(entry->mpath->next_hop);
+-	if (!sta)
++	if (!sta || !sta->uploaded)
+ 		return false;
+ 
+ 	tid = skb->priority & IEEE80211_QOS_CTL_TAG1D_MASK;
 -- 
-2.43.0
+2.39.5
 
