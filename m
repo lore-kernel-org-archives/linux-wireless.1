@@ -1,70 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798117439;
-	b=mX2uHk24KHsd2w+0Tb+mIT8iqi+Z3Q5HSjmYkMLyZcKdOYmdstm1uzc5iPi3TypZ40Re
-	 kqXo4qHbdRvz3tX3gPjuvTHzBpIqzLTtcQ9zo3zaMuFn87NZLPHNeY/u6fGlAn2fE/OTb
-	 ds55N8WwBcs4le8B4RTwczp4jWxVKjcDzUunUaMjeEaDsXjZA+RZkMcTEv9RiSlwRiKiJ
-	 vBqC1pCJCCbLMwf6pcxkRdiDfZO2KaaQxrsx8YGtLvFByeHaiXfP0/TP5uSNFqmpA4v5H
-	 3lHZowMEt6dTpVAmwM27FY8T87cuk5VtBpGfv14JuGURylvlegVTXU8b82pG0NcBY4w==
+	t=1798128221;
+	b=IFrn5vJt1u5jXg9oiathlARq/gN+N+0WnOzr2bdKZN6jIfL9W36b9lBaS+XFL8CiD5h9
+	 r/akfk2x/E4RdvAVbD8/zvMYbgPc81JKYTDL543nM/Oc2Jnj5jdZRyK6qVa6yB0R3shc0
+	 zJmy/5AksMoD6fJ8rvm9u08TLx7SPcIO0l3KISinB4o0lTtkqIklIPkyoD/Siwey1i7Z+
+	 dufz/vohhl16Fdr+UKJZDGHDONGWwZAqx3eQ0mCByT9yM63n0O33x304/HYh0DZg9UidX
+	 mx7ALaZMCajWy9+D74tmluJOnzFGJ7aqqZmh/1nlyWjqyCX/y+/ND8Kmxocu+TO+2RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798117439;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=6vB7qS22IhmYREBRtQUrMDz+9Hn6+9ssMbZiaRIt4As=;
-	b=GHWHivTteVUV77DwnDIYzPrYQ7QTckBACkQuIjLBSdleScMKEa1ch6KeSpr9hz/jFEnn
-	 9nJ768mecMBp3ci37VxLOCMlZCwC1ZCmJqzCjm8D6d6Ils4XGAOKqDjpJARXtc15Sf33g
-	 EtHQul3KQ//Sjsbt8wst3kLLo2Yck1UTKtNo02UX1lIOrDJ16ZSKjIlajZQSV+ETrIB2l
-	 QRFitQbjiaIYrV25VhgwakrEKheBdxGDrw1xNvT34L9EXLWc96c7qwCZIFRI0e/84PfM+
-	 x/vAQv3hDoB19KDJ6BAlnw3kVCKiJTCt9oVzEX7IMek+e7qTqSCahQ7oqoJoSdyE6VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798128221;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=h9HWdr2lmNLebjUiMuobddwsx5R8w0q39haSNuk+qJY=;
+	b=vp8CV9ookfry/2tBAIG3uBbUJ0K1mFHJiyfGEDRfPTgqixjhVg3bQmUWr7wzVhK3FRcE
+	 ubKzlWlcXjFldZS/nUt8HLEwhJeoCyic1UkbXO0ZFZTELuBaLKbDFLMDvtXMpEv1MIZsD
+	 1U+KndJbpmMCxN0gisvCfdfKLa+5cF2mJiqJoc3aILe/dzsA1hqdBGic8nrhlkoYU4jl2
+	 nnla5kR8Ofct2avSZOeOnKe22fLGJJBTYY9w9vWebC/QJ0g5kZ9f4y7voqcs3NY1ioxkK
+	 Hted+cZetIha0r93Mg+jfXfqjKBiF28kdqMxe49MYJbckkWRSalQf2p9bbPiHDqdFEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TtWAQGGP;
-	arc=none smtp.remote-ip=203.205.221.149
-Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDDF606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 13:03:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDDF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TtWAQGGP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798117428; bh=6vB7qS22IhmYREBRtQUrMDz+9Hn6+9ssMbZiaRIt4As=;
-	h=From:To:Cc:Subject:Date;
-	b=TtWAQGGPwizOlUHhCmUBV5iq+8UGj5dXav4RADEnbBc4194dzQnQEpAScNnjia6LU
-	 2S15Q8f3vu8Q82M3ZDY/BRUvj7LxJx0sR4eqeYusUrLpnCoJ3hlpqGR3KT0nXFVsmI
-	 //uwrzY4OGjAw6FxtJVd0+/y5EI4pNK064jyatLM=
-Received: from martis.localdomain ([101.7.148.253])
-	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
-	id DA07835; Thu, 24 Dec 2026 21:03:26 +0800
-X-QQ-mid: xmsmtpt1798117406tlsxx8khy
-Message-ID: <tencent_FC6D014AD7E21F922716693D743059FE2809@qq.com>
-X-QQ-XMAILINFO: N1S+bQX1UMGdTjvd26zKwDfrOn8rYvCVVHmbL/jgxVOhnvKl+keY6ER84En1RA
-	 mrVRcsBQpoD04JK2GOK3nWoVDuPIn+z0bSwbsQl49yMj6rzibYeFuV/sn3NnjXEqTy5gIJ8UnMaH
-	 Rbc6KLbqKEoCzsFGYP+pp+pqwjYK7NlCUDRQ6wlxE/V8i0a5adEW4o940wmP9CQDBvZubsfo/ZoK
-	 dfdppydOV9o/08jRJCANBnQErKgd+2Hdn0D3dKoo/hz+YUU1Mll2HWIMpEJFXd5AuYff8jevLH7t
-	 m3OVtxQa1bGvNk73N/u/MeU2vrsMx6/tVI0ghe73ItE/+Lw7SKNyHWgy1TQxIjNPSiNaDc2fmztZ
-	 CFzZyToXU0OXkb0ROHvh+4I9jwxGNALjJPwa5HEu+XsOOmBu71E/Y1D44vvklsJbwEp0FtdzZJFs
-	 +cdbV4fgXDSZXB4o64LgE1Dpdbneofx6Hq4CLFnQ+ySSN81rXq16diqZTlygM99mvnbfiRo3is6p
-	 KM8W7P+GrlTgs2q6RlJ+++XS3zR1yFRSImRDyZwXMLn7IyxleBQYLHkRCX3T6HjL+isDvZOG/wh4
-	 t6VeFbhNHicE1q6yQCPLdcl3MmTzLK828R0JT8Ob45dIT3/n34IwHLASA3+ZDYyuiM9v3oG282kM
-	 Fw/IeHtkwLFTvTTsQmGaMf+11fZgMer9bbag3UW+rjOMiF+w85k02eHX+EHr5Aw21HUo4LS7Lw++
-	 x6nBVxXPhXJoXqaqaEFUnEFqdWVAkarcX2tU0vGvxeAexOn/l2UaEnVXa4k1DjSBBQvOtE+3JE1+
-	 Z8UkCSyZeLPkRfQSSA0A5Gw4LTweMEYxZIyTy041Pe6S2XazZo+Li7cIAqe3E5bB66yGlBHa7Iut
-	 HoqnLxivoPfbuJjGiktKJcHnAbxuJQu3XrczRS4QEfyi+21E8AVopi3kNAzESxzfBoI8vBmUGxBz
-	 et2FU3c/AlnMu3yfYPDl4Pt/CcUX4DDrdI+P9H8ukFCEoY7yU+/b0/dsnt34d05rwrsqL5TJU=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: G1en-114 <1328216639@qq.com>
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH rtw-next] wifi: rtw89: don't return an error after reporting scan completion
-Date: Thu, 24 Dec 2026 08:03:23 -0500
-X-OQ-MSGID: <20261224130323.19614-1-1328216639@qq.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AFE4606A320
+	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 16:03:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AFE4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8667f7cff70so2917424a34.2
+        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 08:03:41 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798128220; x=1798733020;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=h9HWdr2lmNLebjUiMuobddwsx5R8w0q39haSNuk+qJY=;
+        b=R0ScWq3x1GxykabvtyVY3mx4DBsUqP8BrXB8R4NGvQYTlZ6QCuQk4SB7kQDZgOcCzN
+         xxQ+cY3PXUAKAqHPtcbTALfYkcfNTLbI41UDhZFFxm1yxWmypaayJpPkmfEkLmQSNPLF
+         T6SlwNdLwmASpw9H1pLsMMfkAOFtvplnmh46zjFBZRqeVdUsRGNjewm0QQtbUzZOBwf1
+         VufFTPrRv4vjXcZeODQQEFejmMmKUpPzmnFSdLYD2Zz55GlmJKqFAOJyTHRzxhvuIrky
+         a8BlH1pMLBhzeH6xwwW11aWht/oA1+P4pYwXVxti9jdSvxpjyOJD5iQ18hgbla72ngRc
+         v1EQ==
+X-Forwarded-Encrypted: i=1; AL+hErHt1qU04Ia4it/OII1+vlhqJhy9leHi02hnxXTORHSNJhWjvR5xgnzPDHhHtdcxmvPVlut2nG00izNRrDEYqA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqxysz4Z6U2+ETWjPRnv3sBogJmHsnalmaZ6hL05BeXZaWjx7c
+	ycLLabc9nMbPK6D6OtMDNNAopWkMWHvVoAZGVgcep+8FKsHiD558C1LVfqdHizo1P8eOoxIFbEE
+	l0snBGMvtwrMWh5+sdp1WmILsjFWRt/w4ZpQZ7ji/Nq+xd29NXSHF2Nku0VI=
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -74,62 +58,169 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:6415:b0:4e5:c2b4:33a4 with SMTP id
+ 5614622812f47-5899d0ae50bmr8030114b6e.50.1798128220319; Thu, 24 Dec 2026
+ 08:03:40 -0800 (PST)
+Date: Thu, 24 Dec 2026 08:03:40 -0800
+In-Reply-To: <6b2c25dc.17e21be8.380889.0512.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2d425c.c821cf8b.1dec71.0005.GAE@google.com>
+Subject: Re: [syzbot] [wireless?] WARNING in __rate_control_send_low (4)
+From: syzbot <syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com>
+To: andrei.otcheretianski@intel.com, emmanuel.grumbach@intel.com, 
+	johannes.berg@intel.com, johannes@sipsolutions.net, 
+	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
+	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-When rtw89_hw_scan_offload() fails to start a scan, rtw89_ops_hw_scan()
-calls rtw89_hw_scan_abort(), which reports ieee80211_scan_completed(),
-and then also returns the error. mac80211 drops local->scan_req on any
-non-zero return value, so the queued completion later finds no scan
-request and triggers:
+syzbot has found a reproducer for the following issue on:
 
-  rtw89_8852ce 0000:04:00.0: rtw89_hw_scan_offload failed ret 1
-  rtw89_8852ce 0000:04:00.0: HW scan failed with status: 1
-  WARNING: net/mac80211/scan.c:468 at __ieee80211_scan_completed+0x2f8/0x360 [mac80211]
-  Workqueue: events_unbound cfg80211_wiphy_work [cfg80211]
-  Call Trace:
-   ieee80211_scan_work+0x152/0x680 [mac80211]
-   cfg80211_wiphy_work+0xce/0x1c0 [cfg80211]
+HEAD commit:    742bc5bf1c12 Add linux-next specific files for 20261221
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=13c5a7b5580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=f90d88f0a3d2d65f
+dashboard link: https://syzkaller.appspot.com/bug?extid=c08a37bdf16a0f4e0e39
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=171ada87580000
 
-This happens when a scan is requested while SER is in progress. In that
-case rtw89_h2c_tx_and_wait() returns 1, which mac80211 also interprets
-as a request to fall back to software scan.
+The issue was bisected by AI to:
 
-The scan has already been reported as aborted at this point, so return 0.
+commit 1d2d350bbf4a1ba6cef5e3dbb63c66da11814d9a
+Author: Andrei Otcheretianski <andrei.otcheretianski@intel.com>
+Date:   Mon Oct 14 09:04:28 2013 +0000
 
-Tested on RTL8852CE by requesting scans in a loop while the firmware kept
-restarting. In both runs 15 scans failed to start: the unpatched driver
-triggered the warning 11 times, the patched one never did.
+    mac80211: respect rate mask in TX
 
-The issue was located and the fix prepared with the help of an AI tool.
-I reviewed the change and ran the tests above.
+reasoning:      https://syzkaller.appspot.com/ai_job?id=d0429e63-0b3c-49f4-92ec-d7adc522f8dc
 
-Fixes: 895907779752 ("rtw89: 8852a: add ieee80211_ops::hw_scan")
-Signed-off-by: G1en-114 <1328216639@qq.com>
----
- drivers/net/wireless/realtek/rtw89/mac80211.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+AI-generated root cause summary:
+A zero legacy bitrate mask (sdata->rc_rateidx_mask[NL80211_BAND_2GHZ] == 0) can
+be configured and left active for an AP interface on band 0, causing
+__rate_control_send_low() to find no matching rate during beacon generation and
+trigger WARN_ONCE. First, nl80211_parse_tx_bitrate_mask() accepts a zero-length
+NL80211_TXRATE_LEGACY attribute (setting legacy = 0) whenever HT/VHT/HE/EHT MCS
+masks are non-empty on that band. Second, ieee80211_set_bitrate_mask() skips its
+basic-rate overlap check when deflink (sdata->vif.bss_conf) is inactive, ignores
+link_id for MLO interfaces, and does not validate masks for non-current bands,
+while writing sdata->rc_rateidx_mask[i] for all bands. Third,
+ieee80211_start_ap() never invokes ieee80211_check_rate_mask() (and
+ieee80211_check_rate_mask() itself returns early without resetting the mask if
+basic_rates is 0). When ieee80211_beacon_get_finish() later passes
+txrc.rate_idx_mask == 0 to rate_control_get_rate() -> rate_control_send_low() ->
+__rate_control_send_low(), every bitrate is skipped and WARN_ONCE fires with
+rate_mask 0x0.
 
-diff --git a/drivers/net/wireless/realtek/rtw89/mac80211.c b/drivers/net/wireless/realtek/rtw89/mac80211.c
-index aea0627..98cb1cb 100644
---- a/drivers/net/wireless/realtek/rtw89/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw89/mac80211.c
-@@ -1354,11 +1354,14 @@ static int rtw89_ops_hw_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 
- 	ret = rtw89_hw_scan_offload(rtwdev, rtwvif_link, true);
- 	if (ret) {
--		rtw89_hw_scan_abort(rtwdev, rtwvif_link);
- 		rtw89_err(rtwdev, "HW scan failed with status: %d\n", ret);
-+		/* This reports ieee80211_scan_completed(), so don't return
-+		 * an error for the same scan request.
-+		 */
-+		rtw89_hw_scan_abort(rtwdev, rtwvif_link);
- 	}
- 
--	return ret;
-+	return 0;
- }
- 
- static void rtw89_ops_cancel_hw_scan(struct ieee80211_hw *hw,
--- 
-2.56.1
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c08a37bdf16a0f4e0e39
 
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 1d2d350bbf4a ("mac80211: respect rate mask in TX")
+
+------------[ cut here ]------------
+no supported rates for sta (null) (0xffffffff, band 0) in rate_mask 0x0 with flags 0x0
+WARNING: net/mac80211/rate.c:411 at __rate_control_send_low+0x652/0x900 net/mac80211/rate.c:406, CPU#1: dhcpcd-run-hook/6076
+Modules linked in:
+CPU: 1 UID: 0 PID: 6076 Comm: dhcpcd-run-hook Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:__rate_control_send_low+0x67c/0x900 net/mac80211/rate.c:406
+Code: 48 8b 34 24 48 8b 44 24 20 42 0f b6 04 38 84 c0 0f 85 da 01 00 00 8b 0e 4c 89 f7 48 8b 74 24 10 44 8b 44 24 1c 44 8b 4c 24 0c <67> 48 0f b9 3a e9 36 fe ff ff 89 d9 80 e1 07 80 c1 03 38 c1 0f 8c
+RSP: 0018:ffffc90000a486d8 EFLAGS: 00010246
+RAX: 0000000000000000 RBX: 000000000000000c RCX: 0000000000000000
+RDX: 00000000ffffffff RSI: 0000000000000000 RDI: ffffffff91f27470
+RBP: ffff888142732e20 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000004 R11: 8000000000000100 R12: ffff888142730fc0
+R13: ffff8880765a77a8 R14: ffffffff91f27470 R15: dffffc0000000000
+FS:  00007fe5e5a32c80(0000) GS:ffff88812322b000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fe5e5c967e8 CR3: 0000000059b08000 CR4: 00000000003526f0
+Call Trace:
+ <IRQ>
+ rate_control_send_low+0x1a7/0x7b0 net/mac80211/rate.c:434
+ rate_control_get_rate+0x20b/0x5d0 net/mac80211/rate.c:942
+ ieee80211_beacon_get_finish+0x385/0x6c0 net/mac80211/tx.c:5670
+ ieee80211_beacon_get_ap+0x19d5/0x20c0 net/mac80211/tx.c:-1
+ __ieee80211_beacon_get+0x117f/0x16e0 net/mac80211/tx.c:5948
+ ieee80211_beacon_get_tim+0xbd/0x2c0 net/mac80211/tx.c:6090
+ ieee80211_beacon_get include/net/mac80211.h:5955 [inline]
+ mac80211_hwsim_beacon_tx+0x378/0x820 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2526
+ __iterate_interfaces+0x2af/0x5a0 net/mac80211/util.c:774
+ ieee80211_iterate_active_interfaces_atomic+0xdb/0x180 net/mac80211/util.c:810
+ mac80211_hwsim_beacon+0xaf/0x240 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2562
+ __run_hrtimer kernel/time/hrtimer.c:2109 [inline]
+ __hrtimer_run_queues+0x3bc/0xa10 kernel/time/hrtimer.c:2166
+ hrtimer_run_softirq+0x1e3/0x2e0 kernel/time/hrtimer.c:2183
+ handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
+ __do_softirq kernel/softirq.c:703 [inline]
+ invoke_softirq kernel/softirq.c:542 [inline]
+ __irq_exit_rcu+0xce/0x250 kernel/softirq.c:794
+ irq_exit_rcu+0x9/0x30 kernel/softirq.c:817
+ instr_sysvec_apic_timer_interrupt arch/x86/kernel/apic/apic.c:1073 [inline]
+ sysvec_apic_timer_interrupt+0xa6/0xc0 arch/x86/kernel/apic/apic.c:1073
+ </IRQ>
+ <TASK>
+ asm_sysvec_apic_timer_interrupt+0x1a/0x20 arch/x86/include/asm/idtentry.h:674
+RIP: 0010:unwind_next_frame+0x19cf/0x2550 arch/x86/kernel/unwind_orc.c:-1
+Code: 00 00 48 0f bf 03 49 01 c0 49 8d 56 40 4c 89 f7 4c 89 c6 e8 33 0e 00 00 84 c0 0f 84 4e 01 00 00 48 bb 00 00 00 00 00 fc ff df <48> 8b 44 24 10 0f b6 04 18 84 c0 0f 85 7b 08 00 00 40 b5 01 8b 44
+RSP: 0018:ffffc900037e7200 EFLAGS: 00000202
+RAX: 1ffff920006fce01 RBX: dffffc0000000000 RCX: 0000000000000001
+RDX: ffffc900037e72e8 RSI: dffffc0000000000 RDI: ffffc900037e76d0
+RBP: 1ffffffff2512675 R08: ffffc900037e76d0 R09: 0000000000000000
+R10: ffffc900037e72f8 R11: fffff520006fce61 R12: dffffc0000000000
+R13: ffffffff928933ad R14: ffffc900037e72a8 R15: ffffc900037e72f0
+ arch_stack_walk+0x11b/0x150 arch/x86/kernel/stacktrace.c:25
+ stack_trace_save+0xa9/0x100 kernel/stacktrace.c:122
+ kasan_save_stack mm/kasan/common.c:57 [inline]
+ kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
+ unpoison_slab_object mm/kasan/common.c:354 [inline]
+ __kasan_slab_alloc+0x6c/0x80 mm/kasan/common.c:380
+ kasan_slab_alloc include/linux/kasan.h:258 [inline]
+ slab_post_alloc_hook mm/slub.c:4769 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ kmem_cache_alloc_noprof+0x2b4/0x600 mm/slub.c:5107
+ anon_vma_chain_alloc mm/rmap.c:143 [inline]
+ anon_vma_clone+0x3b1/0xa20 mm/rmap.c:345
+ anon_vma_fork+0x129/0x4d0 mm/rmap.c:407
+ dup_mmap+0x7f3/0x1c10 mm/mmap.c:1782
+ dup_mm kernel/fork.c:1560 [inline]
+ copy_mm+0x2ae/0x640 kernel/fork.c:1613
+ copy_process+0x1dbc/0x4380 kernel/fork.c:2348
+ kernel_clone+0x2d7/0x940 kernel/fork.c:2837
+ __do_sys_clone kernel/fork.c:2979 [inline]
+ __se_sys_clone kernel/fork.c:2963 [inline]
+ __x64_sys_clone+0x1b6/0x230 kernel/fork.c:2963
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x00007fe5e5bcc636
+Code: 89 df e8 6d e8 f6 ff 45 31 c0 31 d2 31 f6 64 48 8b 04 25 10 00 00 00 bf 11 00 20 01 4c 8d 90 d0 02 00 00 b8 38 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 52 89 c5 85 c0 75 31 64 48 8b 04 25 10 00 00
+RSP: 002b:00007ffe6524dc60 EFLAGS: 00000246 ORIG_RAX: 0000000000000038
+RAX: ffffffffffffffda RBX: 00007ffe6524dc68 RCX: 00007fe5e5bcc636
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000001200011
+RBP: 0000561441f5fe60 R08: 0000000000000000 R09: 0000000000000000
+R10: 00007fe5e5a32f50 R11: 0000000000000246 R12: 0000561441f61f70
+R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	48 8b 34 24          	mov    (%rsp),%rsi
+   4:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+   9:	42 0f b6 04 38       	movzbl (%rax,%r15,1),%eax
+   e:	84 c0                	test   %al,%al
+  10:	0f 85 da 01 00 00    	jne    0x1f0
+  16:	8b 0e                	mov    (%rsi),%ecx
+  18:	4c 89 f7             	mov    %r14,%rdi
+  1b:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+  20:	44 8b 44 24 1c       	mov    0x1c(%rsp),%r8d
+  25:	44 8b 4c 24 0c       	mov    0xc(%rsp),%r9d
+* 2a:	67 48 0f b9 3a       	ud1    (%edx),%rdi <-- trapping instruction
+  2f:	e9 36 fe ff ff       	jmp    0xfffffe6a
+  34:	89 d9                	mov    %ebx,%ecx
+  36:	80 e1 07             	and    $0x7,%cl
+  39:	80 c1 03             	add    $0x3,%cl
+  3c:	38 c1                	cmp    %al,%cl
+  3e:	0f                   	.byte 0xf
+  3f:	8c                   	.byte 0x8c
