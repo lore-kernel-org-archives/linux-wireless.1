@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798107401;
-	b=0JwuU+aqS2phD4DlTrj0/vjs7AfbUMYXQnyetMWXDajQ5kk2dBipzc+47UM79JjKqffg
-	 oaUUOvUwR4hAc84Ijc6hd1QyUTVj8xa+utzBZuxL7NbtCzyfle2IoQvTmsTJXT5Rv11A3
-	 K9ik+W8B9Fzvddsw5ubUTmXi7fXu8aEtJk2RJUimR+CQCHT8xRbJ4pNlI4jG/jwo5Behm
-	 JbT0fBWhLPk3UyX3M+26VT5rmETktHSCV5YZwqEMoLH/VNNtNbKV/ZSkl5qTEbL0zuqvA
-	 x1R0XSrykQGsP4q/dDNRYKcYd/fWxwiGdc6SKrYV97GfIns43XDWPGr4Q85KBqgozKw==
+	t=1798108299;
+	b=ZePGjfKh2NJKmm4UQF3AJrtaaWEfEBPH4yi3XeWAyAzwNUvADWSXpMwo9UL8ddBEbBWX
+	 kCuG87USn9fR+gFOA2yj+VsgNipP0fMJCtlCBOC0ZSF7A8lKr0k0MdPuvWa38epC5HsQu
+	 URRvoCsSoYZfrfk7e7ftq7ma2xW5QKb1M9S9SpBmMK1vBfOJ6RRON9I6xNlmLyJa//baZ
+	 cWS7wjWFgZtsvvtD/6oAhSKcu9hy0YRda6IsSohxhDfZvsL0l4nJ1FpV4axe+iN0apBB/
+	 5Tsqz977yq0RKLm1bWT9xmi9Dm2bbPI4i5+KzU5/QOM6y/xmazI7wH7OvyOyMynKcoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798107401;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=gXq4cWnyycgeVq8T6LIKJYjDNRUNhvhvZ88tWSx1Cyc=;
-	b=GbLse5YuhbzqKN7PwaCKr+hyy4NL4USwGLcrgmFI3sqNZsp7cEHvSJ8YbynL2EOtF6gu
-	 4A5Vw0hjvR+llB1wi2yDVZsOb7VD/laAmz8j1lGj15FTpG9Z9j5hOi2HxMSMo1h0PJOGM
-	 n7sV7QTKTncD0pQdPfBd8Ssgi4vYYpBlpSFBkrw61Te+7dha7+aiH7z1ze5GtOkCk4vCX
-	 IaWR1tFv+7cHEjQJBVBcJRSHkF20+h3Bm0IkO+vu6Ow6qwua9MVEuSrtz7ixZV9TiGBib
-	 Ar0hbckGuEJAeDjBjeYEJKEdkD4HyAK5DfAEWTmtdzl63aoOjqRI6Syxc5oBHETXPGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798108299;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=5T/0wphzgWWiTw48Rk7KHH/uZ2At/x+HvOfN2qgbfUg=;
+	b=YMRUbg6sLMJZkndPtx9iaceGYELrn7uzuwQv9V1U5ws0hyLFMYcttweEuBEy7TJj+6e/
+	 Hv4cyCEf0lmEFfyOBWw3m1pIntaMyetUHkprTxy0oatiOcAw5pHycvuFO77396DstMyjl
+	 rhz+QHlnibbMkCim9zdlRS1PMLtOrWxZHVmhwjLShxW3xol9/SflgwqP7N4S67mzmXKZl
+	 aE+AZ3cXKPqGK3FtVEOldSvLCOdjoxixDdgMLrLtZAl509vCsjYkFuAc3y/KViXlSMmwF
+	 EsULAAPfO/l7AULERnf+VTdBiyW6kCw7U5mWonEVDsJ5r2GN/M81Z2LY7C0G3xhP6LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jG0tjIqi;
-	arc=none smtp.remote-ip=79.135.106.98
-Received: from mail-10698.protonmail.ch (mail-10698.protonmail.ch [79.135.106.98])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl3tuf92;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31E13606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 10:16:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31E13606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4103B606A31A;
+	Thu, 24 Dec 2026 10:31:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=jG0tjIqi
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798107398; x=1798366598;
-	bh=gXq4cWnyycgeVq8T6LIKJYjDNRUNhvhvZ88tWSx1Cyc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=jG0tjIqiVOfGcZ/2OMk694oEDrLs1F+MPBWQ5xdXFNv4svEZG83jlAYT2r9BJieJ7
-	 6Uw/2X86nzSmKbbJSCVb54tczWNZoMaLPIqTCTB8xw850/fYYC4JnCdRbWvbI31/fq
-	 ysEqZoGUcAGC80WhySicKVCbVX/0K1ph7qE0sQ10o5/SIMgY9koWfswtPCNnK7xkRM
-	 W4DHPBtIy6Zhl8Gm36Ex2AU0FKbwnbTg6py7HiqNLhIbpRxaGzS9TD/cU+q9N4Qo+g
-	 WNiPMm0pc1EWGh+q0zSP7lJ0Wkpfj25wq5cHMv/qNml1lB4eefuONwRBjSG1NZSQUC
-	 SkC2/WPePfSTQ==
-Date: Thu, 24 Dec 2026 10:16:34 +0000
-To: "kuba@kernel.org" <kuba@kernel.org>
-From: veltoscore@proton.me
-Cc: Felix Fietkau <nbd@nbd.name>, Johannes Berg <johannes@sipsolutions.net>, Kalle Valo <kvalo@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v4 0/2] wifi: mt7601u: add Access Point (AP) mode support
-Message-ID: <yJ1exxjwNeMD2Gh6dSJnb1d6xf_64Gei6CJrYJgRBCKwqk8dn2ExMNToTGGNUUHAcqOPUwAIZJ6FnnLlCRGWRsEMCiMhhaFbzedTYL_iwGw=@proton.me>
-In-Reply-To: <20261224-mt7601u-ap-mode-v4-0-737ce73381dd@proton.me>
-References: <20261224-mt7601u-ap-mode-v4-0-737ce73381dd@proton.me>
-Feedback-ID: 240210057:user:proton
-X-Pm-Message-ID: c113161dc27929f953cf55f648ca75812a71f90e
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wl3tuf92
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CAD21F000DA;
+	Thu, 24 Dec 2026 10:31:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798108299;
+	bh=5T/0wphzgWWiTw48Rk7KHH/uZ2At/x+HvOfN2qgbfUg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Wl3tuf92lXAIM7j+RdoACWbRhHg2vwDKHwZ4p7zS+PXHnv60E0f7EVeuNsxjiGFlq
+	 H9cW0spLRvZGrDvVYGkYfxSXOuBrj6jNu6KGOgizZereterKi3bvA/oOIXudTlnhnK
+	 ST98xHWOxxnS/+lkLbmhxn66hRc1ecnIQJ+wIC4l8M+kNEqJJb13SKaucqlUAW2aP7
+	 lZUIHq3CppNSk9Q+HlpPse77ZtiqtNQnXSkcuVUDDo/1j90N87FlNBjf8nLhYXIJE7
+	 ruNEAWtrtLmmUGVB5Rb+uwfB1wPcjbqks33Vb/k2sDaSXCMOOCX157p4gnyz6VGImM
+	 jwD286DL2p4RQ==
+Date: Thu, 24 Dec 2026 11:31:35 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Jeff Johnson <jjohnson@kernel.org>, 
+	Johannes Berg <johannes@sipsolutions.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Robert Marko <robimarko@gmail.com>, linux-wireless@vger.kernel.org, devicetree@vger.kernel.org, 
+	ath11k@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ath-next 1/2] dt-bindings: net: wireless: ath11k:
+ describe the nvmem cells
+Message-ID: <20261224-mellow-righteous-flamingo-1e7d45@quoll>
+References: <20261222212954.1594349-1-julius@bairaktaris.de>
+ <20261222212954.1594349-2-julius@bairaktaris.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,9 +62,49 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+In-Reply-To: <20261222212954.1594349-2-julius@bairaktaris.de>
 
-Apologies, I missed Jakub's Nack on v3 [1] before sending v4.
-Dropping this series =E2=80=94 thanks for the explanation and review.
+On Tue, Dec 22, 2026 at 10:29:53PM +0100, Julius Bairaktaris wrote:
+> The calibration data of the AHB radios is in a flash partition on many
+> boards. Describe it as an nvmem cell named "calibration", the name that
+> qcom,ath10k.yaml uses for the same data.
+> 
+> ath11k already takes its MAC address from a "mac-address" cell through
+> device_get_mac_address(). List that one as well.
+> 
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> ---
+>  .../bindings/net/wireless/qcom,ath11k.yaml         | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+> index 929a3d60aaefe..35d4c0bc7f922 100644
+> --- a/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+> +++ b/Documentation/devicetree/bindings/net/wireless/qcom,ath11k.yaml
+> @@ -73,6 +73,20 @@ properties:
+>  
+>    ieee80211-freq-limit: true
+>  
+> +  nvmem-cells:
+> +    minItems: 1
+> +    maxItems: 2
+> +    description:
+> +      References to nvmem cells for MAC address and/or calibration data.
+> +
+> +  nvmem-cell-names:
+> +    minItems: 1
+> +    maxItems: 2
+> +    items:
+> +      enum:
 
-[1] https://lore.kernel.org/r/20261223084939.7beeee79@kernel.org
+This should not be flexible, so rather:
+minItems: 1
+items:
+ - const: mac-address
+ - const: calibration
+
+
+Best regards,
+Krzysztof
+
