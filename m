@@ -1,74 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798103648;
-	b=mmIrQrsS+73t+ykwzqZOAld69jOfFOfbbkPQHxoJOFl+H2/qUbozU4hf6dqpR6Woym5T
-	 44nN89eOTW5TWUdAQaK1t2VNVoAGunpNRSpaGUxcKjoNGV1fLc51oTimxpGMxUk6Toawa
-	 PYLaA2Rbkm8Hku0E/LsRz9DX4dGfHZcxRzRXepSctmnfYJ2d/xZebeK7mTpB4f2zlqGmt
-	 NSBEwmncRwbb3s1PFgaC4SQZLtF7Fr1EQsIVRJSlsRuLxEmO+Ku7Bqicl65w+0rWT+RTy
-	 pGZv7yf4XQbzFA+LATYXQxpKimIUzItye6NHr2X1eG4Ni4hzkuxg14W3TMwI+X97LtQ==
+	t=1798104149;
+	b=M8Dr6HdpS8OvgWKGnUIONIJbqjaXyMBXpr54y/bNArt1Dhv97ROVtWSWiAKkJ/HzRXcg
+	 +3ihi8ZSuPHwnAQC1vh+bi5kdDlQhXDIJGGc5YUSNwIdhiGJH4jWVbXxUJ7o0utOIu+9u
+	 JAKmPDRrWMLoM1OHgKCnCnEEBI1Dvvgu5APNt/HtmF2ZajznztZtRtO+FconKLADZiROp
+	 rLlIW7NSVFtdkFmwuay57+Wpx/uBKOsg31YR5PGOycrP8FKnRzt+/Ggi40JRZ8ZO8dKM3
+	 MQghPyc3pyY2iDlqt2JjwO/DLFTpOWflCemusHkf9rr4gmRg5apAX3Ok3gSrIgGJZ3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798103648;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Virus-Scanned;
-	bh=Idu7G5AyVyAAJuVP90EuAkUYgx7tqS9c0H+kHCVany4=;
-	b=UcGkDWF6D9V8qjHx3KhMDQrUa6/7ELUtrNGTgkRVc0BCr5kmKPq5+n26twW+otD0NkEU
-	 5dFQYNLq26i5x4MRLOdEQTs39nVtUvEQfCFzpGQ3u6Y7J6TaONfepxXY6fSweLqyitqnN
-	 BDPu1bc7UeSC7uQFClkZUwdxbMG7cPddw9293x6xSMZewYbNKZP7YR5aPyl3X2sYKhFIr
-	 cbtV5xDSpzlDCoGTd1R2N8dTgooWIGjXS0Fys7//U0mGuHMd5tR/4p8Idzun4ouUK+Qin
-	 Q24LV+WrLaSz+p9zpHVWv+tD9yzNHEx/BvRrV/qfsLQ7wGXpBSEa5/Bxd9AbzeC54aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104149;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=yifHjqaxGYJt/TfkORTN+ntHr0v2C+c9eXKpuJHne/w=;
+	b=FBRx5frEXJuefyOb9fA04kozZRHBTPiLKBH93T840C3AJWumhNNe52o1oPHB8CKGRQiF
+	 vD4W4IFsIjeAo7Dd0TYKaPZMZPCyaoo0FWJn5ejPuU++yD2bpZVbMSK6/CJh9jTGSycF/
+	 L6VlPU+WUWbPi0bRyOQrs5tIntvRuqmXLcYr7naRst1LRFa6GpDSjctnDe5Y6T+duy7/a
+	 rZRZ5279nzqVZos8hyABaCS/6pv+rIcE+kKgCoUI8JIaZCjMfkYUjLau4WCvHOBjrFBUx
+	 95HUnNkv1Y8RxDrDN4k0FMwdFbPJRglkMxV09UmVLP941H/LrJoS/IjXAODXOpnKjwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=gjXnihp6;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=WKxDMFUm;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B79606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 09:14:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48B79606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF62606A32A;
+	Thu, 24 Dec 2026 09:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF62606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=gjXnihp6
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:
-	Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=Idu7G5AyVyAAJuVP90EuAkUYgx7tqS9c0H+kHCVany4=; b=gjXnihp6g7aAa0tkXr7kA6MA5E
-	78K+NZCpNt0mkiKbpypTqDq1WuP635hdIHEinAczF/vOi7l2YI/6F36vgkH1UJo3JFDC1P65DR9Q3
-	TqTxgGq//jjkzWyqkgJTCLltefJR6oHi8krJRQGz2uApDY2QmowgqOtvpot0jrsxEo5qiGhkrOhDQ
-	sj2ENQooFvB2kputo2y8otYa/d8Dbt7FVAiNKjpFwXU9rgLbS/tp6N0eSjoK3bBOyZZseWn3WuEiy
-	aGNjUoWqOCJ8QDAop5afI/KPNLmhyFhRXH2N34+jX2ur/u3N39enSziohFAv/+PqK/EWx5+kx/25W
-	h6E5hdBg==;
-Received: from sslproxy04.your-server.de ([78.46.152.42])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xgetP-0004IY-2U;
-	Thu, 24 Dec 2026 10:13:47 +0100
-Received: from localhost ([127.0.0.1])
-	by sslproxy04.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xgetP-000Pjx-1j;
-	Thu, 24 Dec 2026 10:13:47 +0100
-From: Martin <martin@rfdeck.de>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	noliox <noliox@proton.me>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Hans Ulli Kroll <linux@ulli-kroll.de>,
-	Kalle Valo <kvalo@kernel.org>,
-	Martin Roessler <martin@rfdeck.de>
-Subject: [PATCH rtw-next v2] wifi: rtw88: usb: do not return stale data from a failed register read
-Date: Thu, 24 Dec 2026 10:13:24 +0100
-Message-ID: <20261224091324.458531-1-martin@rfdeck.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=WKxDMFUm
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BO9M8UG03285328, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798104128; bh=yifHjqaxGYJt/TfkORTN+ntHr0v2C+c9eXKpuJHne/w=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=WKxDMFUm1x2SiBtsVDkOhTF/yF/WQfGMkLVVSHcwaorFta6ozm6bre+/1tdAmTbyo
+	 rTwVbw65LTZrlP8MGfV/12OyFy9hkrTxxvg8DhKecD9fTibu/D4eOXrc84Th3IZcmb
+	 G4g7dAgi5CZaKjudWZ9ZHbzTxh1RmJisQx/uVPYB1pNH/P2c8Xx8QH7fx2R2GyMOnA
+	 qhIO9MP+QuuXAgm0BFY5LgJta2zTcny9y6k6qjOSNFnvi01llCNJ/jennS6X4Ek4hJ
+	 UzkgW77vX4p9dv5V4WufVrhwKi2ky0lQ+6RvJMjZ/gQbSl20tgbSUGSCiRgeYMuGPi
+	 NHRgdhulyy1yQ==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BO9M8UG03285328
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Thu, 24 Dec 2026 17:22:08 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 24 Dec 2026 17:22:08 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Thu, 24 Dec 2026 17:22:06 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Thu, 24 Dec 2026 17:22:06 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Jeremy Fareau <jeremy.fareau@gmail.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>, Luka Gejak
+	<luka.gejak@linux.dev>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH rtw-next v3] wifi: rtw88: restore the control frame filter
+ after restart in monitor mode
+Thread-Topic: [PATCH rtw-next v3] wifi: rtw88: restore the control frame
+ filter after restart in monitor mode
+Thread-Index: AQHdkeO1tObTVkJ2m0m2mmDZSPxbc7dr67Bw
+Date: Thu, 24 Dec 2026 09:22:06 +0000
+Message-ID: <6b5947ac36454a88aded01816805f23f@realtek.com>
+References: <20261222071128.40670-1-jeremy.fareau@gmail.com>
+In-Reply-To: <20261222071128.40670-1-jeremy.fareau@gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -78,148 +87,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28221/Thu Dec 24 07:26:25 2026)
 
-From: Martin Roessler <martin@rfdeck.de>
+Jeremy Fareau <jeremy.fareau@gmail.com> wrote:=20
+> diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c
+> b/drivers/net/wireless/realtek/rtw88/mac80211.c
+> index 0349fc5bc5cd..4f80557865fa 100644
+> --- a/drivers/net/wireless/realtek/rtw88/mac80211.c
+> +++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
+> @@ -110,6 +110,19 @@ static int rtw_ops_config(struct ieee80211_hw *hw, i=
+nt radio_idx, u32 changed)
+>                 }
+>         }
+>=20
+> +       /* power_on() resets REG_RXFLTMAP1, and mac80211 skips
+> +        * configure_filter() when the filter flags are unchanged, so
+> +        * restore the control frame filter here.
+> +        */
 
-rtw_usb_read() reads into a slot of the usb_data ring, which
-rtw_usb_write() uses as well, and returns the slot whatever
-usb_control_msg() returned. If the transfer fails, the caller gets the
-value that was last in that slot, usually from an unrelated register
-access, and a read-modify-write such as rtw8822b_led_set() writes that
-value back to the register. A short read is not reported at all.
+First line of block comment should be blank, but is this comment necessary?
 
-Return 0xdeaddead after a failed read, and handle a short read like a
-failed one. 0 is not a good choice, because rtw8822c_dpk_cal_coef1()
-divides by a value that rtw8822c_dpk_cal_gs() has read from a register.
+> +       if (changed & IEEE80211_CONF_CHANGE_MONITOR &&
+> +           test_bit(RTW_FLAG_POWERON, rtwdev->flags)) {
 
-Writing 0xdeaddead back to REG_LED_CFG would set BIT_LNAON_SEL_EN, which
-the driver clears at start. Skip the write in the led_set() functions
-that do a 32-bit read-modify-write of this register if the read failed.
+The RTW_FLAG_POWERON is hard requirement?=20
 
-Seen on an RTL8812BU in USB 3 mode: after control transfers timed out
-with -110 while the LED trigger was active, REG_LED_CFG kept 0x21202222
-until the adapter was unplugged; with the LED trigger off it stayed
-normal through the same timeouts. This does not explain the REG_LED_CFG
-changes discussed in the linked thread, which happen without failed
-reads.
+> +               if (hw->conf.flags & IEEE80211_CONF_MONITOR &&
+> +                   test_bit(RTW_FLAG_FIF_CONTROL, rtwdev->flags))
+> +                       rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
+> +               else
+> +                       rtw_write16(rtwdev, REG_RXFLTMAP1, rtwdev->hal.rx=
+fltmap1);
+> +       }
+> +
+>         if ((changed & IEEE80211_CONF_CHANGE_IDLE) &&
+>             (hw->conf.flags & IEEE80211_CONF_IDLE) &&
+>             !test_bit(RTW_FLAG_SCANNING, rtwdev->flags))
+> @@ -310,6 +323,12 @@ static void rtw_ops_configure_filter(struct ieee8021=
+1_hw *hw,
+>=20
+>         rtw_leave_lps_deep(rtwdev);
+>=20
+> +       /* rtw_ops_config() needs it to tell whether control frames are
+> +        * wanted, after the chip has been powered on again
+> +        */
 
-Fixes: a82dfd33d123 ("wifi: rtw88: Add common USB chip support")
-Suggested-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://lore.kernel.org/linux-wireless/20261215192515.Horde.Bhikivmhl86LIbo7zkHaOYB@mail.your-server.de/
-Signed-off-by: Martin Roessler <martin@rfdeck.de>
----
-v2:
-- Return 0xdeaddead instead of 0 after a failed or short read (Ping-Ke).
-  With 0, the 8822C DPK could divide by zero (Luka).
-- Skip the write in the led_set() of 8821C, 8822B and 8822C if reading
-  REG_LED_CFG failed (Luka).
+I think no need comment.=20
 
-v1: https://lore.kernel.org/linux-wireless/20261221212500.297849-1-martin@rfdeck.de/
+> +       assign_bit(RTW_FLAG_FIF_CONTROL, rtwdev->flags,
+> +                  *new_flags & FIF_CONTROL);
+> +
+>         if (changed_flags & FIF_CONTROL) {
+>                 if (*new_flags & FIF_CONTROL)
+>                         rtw_write16(rtwdev, REG_RXFLTMAP1, 0xffff);
 
-Testing: v2 was tested on an RTL8812BU (2357:0138, USB 3) with kernel
-7.0. 10 minutes of monitor mode were unchanged, without failed reads.
-During a 27 minute USB hang (-110) all 534 reads of REG_LED_CFG returned
-0xdeaddead, no write to REG_LED_CFG failed (two did with v1), and
-nothing derived from 0xdeaddead was in the register afterwards. The
-patch does not fix the hang itself.
-
-The DPK division is no longer reached with 0 after a failed read, so
-this does not depend on a separate DPK fix.
-
-The generic read-modify-write helpers (rtw_write32_mask() and friends)
-still write back a wrong value after a failed read, as before.
----
- drivers/net/wireless/realtek/rtw88/hci.h      |  3 +++
- drivers/net/wireless/realtek/rtw88/rtw8821c.c |  3 +++
- drivers/net/wireless/realtek/rtw88/rtw8822b.c |  3 +++
- drivers/net/wireless/realtek/rtw88/rtw8822c.c |  3 +++
- drivers/net/wireless/realtek/rtw88/usb.c      | 15 ++++++++++-----
- 5 files changed, 22 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/hci.h b/drivers/net/wireless/realtek/rtw88/hci.h
-index d4bee9c3ecfe..78d682688ad9 100644
---- a/drivers/net/wireless/realtek/rtw88/hci.h
-+++ b/drivers/net/wireless/realtek/rtw88/hci.h
-@@ -5,6 +5,9 @@
- #ifndef	__RTW_HCI_H__
- #define __RTW_HCI_H__
- 
-+/* Returned by the USB read ops, cut to the read size, if a read fails */
-+#define RTW_READ_FAILED	0xdeaddead
-+
- /* ops for PCI, USB and SDIO */
- struct rtw_hci_ops {
- 	int (*tx_write)(struct rtw_dev *rtwdev,
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821c.c b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-index 83ac6b732e80..dcddf5419d7f 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-@@ -1217,6 +1217,9 @@ static void rtw8821c_led_set(struct led_classdev *led,
- 	u32 ledcfg;
- 
- 	ledcfg = rtw_read32(rtwdev, REG_LED_CFG);
-+	if (ledcfg == RTW_READ_FAILED)
-+		return;
-+
- 	u32p_replace_bits(&ledcfg, BIT_LED_MODE_SW_CTRL, BIT_LED2_CM);
- 	ledcfg &= ~BIT_GPIO13_14_WL_CTRL_EN;
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822b.c b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-index cb05891c1627..60466f2bb3b3 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-@@ -1586,6 +1586,9 @@ static void rtw8822b_led_set(struct led_classdev *led,
- 	u32 ledcfg;
- 
- 	ledcfg = rtw_read32(rtwdev, REG_LED_CFG);
-+	if (ledcfg == RTW_READ_FAILED)
-+		return;
-+
- 	u32p_replace_bits(&ledcfg, BIT_LED_MODE_SW_CTRL, BIT_LED2_CM);
- 	ledcfg &= ~BIT_GPIO13_14_WL_CTRL_EN;
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.c b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-index a224a30bbea3..67a77a0849ea 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-@@ -4462,6 +4462,9 @@ static void rtw8822c_led_set(struct led_classdev *led,
- 	u32 ledcfg;
- 
- 	ledcfg = rtw_read32(rtwdev, REG_LED_CFG);
-+	if (ledcfg == RTW_READ_FAILED)
-+		return;
-+
- 	u32p_replace_bits(&ledcfg, BIT_LED_MODE_SW_CTRL, BIT_LED2_CM);
- 	ledcfg &= ~BIT_GPIO13_14_WL_CTRL_EN;
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
-index caf0a303f54e..d28d188ff1fc 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.c
-+++ b/drivers/net/wireless/realtek/rtw88/usb.c
-@@ -91,11 +91,16 @@ static u32 rtw_usb_read(struct rtw_dev *rtwdev, u32 addr, u16 len)
- 	ret = usb_control_msg(udev, usb_rcvctrlpipe(udev, 0),
- 			      RTW_USB_CMD_REQ, RTW_USB_CMD_READ, addr,
- 			      RTW_USB_VENQT_CMD_IDX, data, len, 1000);
--	if (ret < 0 && ret != -ENODEV &&
--	    !test_bit(RTW_FLAG_SWITCHING_USB_MODE, rtwdev->flags) &&
--	    count++ < 4)
--		rtw_err(rtwdev, "read register 0x%x failed with %d\n",
--			addr, ret);
-+	if (ret != len) {
-+		/* Don't return what the slot held before or a partial value */
-+		*data = cpu_to_le32(RTW_READ_FAILED);
-+
-+		if (ret != -ENODEV &&
-+		    !test_bit(RTW_FLAG_SWITCHING_USB_MODE, rtwdev->flags) &&
-+		    count++ < 4)
-+			rtw_err(rtwdev, "read register 0x%x failed with %d\n",
-+				addr, ret);
-+	}
- 
- 	if (rtwdev->chip->id == RTW_CHIP_TYPE_8822C ||
- 	    rtwdev->chip->id == RTW_CHIP_TYPE_8822B ||
--- 
-2.43.0
+pw-bot: cr
 
