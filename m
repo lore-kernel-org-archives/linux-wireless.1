@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798090906;
-	b=Bcv39ttc4WsHoguSoLOBnTf3Dx5kXCqzzK4cNN/uQm2/Xz6ZBDwkHGSXo4eJUODDw5ZM
-	 Ghvoi/6rVZMWIwmUj466ZvRc93sccdOZvHw71jIWytF/rGDxosknucS7qHZfh3JuBXj80
-	 l+hN4XJqCtZsMXtjUN+T6woka1Xs5Cq80e5y7iOAcYkW+kKqtXbJgkpEcRUake8GO57eZ
-	 na94HOa1Xn15E16yP7ZLecDkX9XeODJ+IhY6j5hX7eGThtKy09FDfq2QJF0i54BE8uf5a
-	 y0N1mP0Uo9la8id2itZCo/hde/3eyCgvOj7ORoHzulS6xzegyeAqbBsuWuFCez30e9A==
+	t=1798092515;
+	b=ohga5ZRP/4jPSzcfgEq17xBe931JnSE/E2KAl8oB72MxGCE7lfAjmUyVgjx8rJBc/9zU
+	 /ZCx+OvMnCRvq3Rq6/q8v5LPU3Nu+WlWJV0jeKhMe0zIDRwTOnGUQD5SHBKLiSQNn8keR
+	 10djM42Tu1r8O8932rmtwAUNWYtuTVoMSlVbopTSeXlxOb/ProbMBoL6+Y94DRFYnuuVH
+	 FxPExiSIkHNN5ceoisp97iR6E0OgRVS/ZIIoUKRSsshh+ttxy8GCo7hKDJDK6XZIaZ00n
+	 I1WoIo15/HP678KKdAVblv2B3kPUMriC1Rcjyh3QSI1fJCAHciUUlq+TmhgXeraF/Ng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798090906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798092515;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=qnr2Wi6VK5Bv/mcvq2CU+/VDZ/HiJ+IjbLhGZ/B5oK8=;
-	b=O7CztbfJbG7w2mJwvhYBjMNgPPyoVRw07NBPqYg2uWPcu022P+2Dd3g88qePkwbkjXdE
-	 nK7rgSrMq2NuKDFr88S+G5uYNPFhsYKxky6o74lnPveMKUkZLG6GNfpzqfSFBr82SzMZC
-	 eInEkyNWS0add4fICJaSb7/gL7TkBjeHHefs+83wVS6np6WH9I20zQoD7CWPUUOZW8aoV
-	 SSj7K+DE0SuXy1XziUj8bjBLqeSOT/2YOcwnnQC9tTkbBy3UdeSWKD9AfSe5a8szEWkf8
-	 fQOwlcs1elkrynOjsOWcgsX5WfXmerns8FL+sAWVu7WHveRoQsUZWJ7CLgzLailFBHQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+	b=hfMP4VWZjTWKjaRDYGVG26AZ07s5XlC/GTjfTidh6YGi5nfEhYpPp+tCAQM1zk8AdfPG
+	 DGuSCKTNmLXDqYwOgsWVutfZkrLAHg5F6f3yRRWLqlwESzPuTfI+5I7VXVQj69BxoYrFA
+	 a/0v2DFXjx/BeQ3DM7DXoWlgpEyEA51O62rho/9fCaiFKn4YExOouUS4oHS6jKKcNyclA
+	 JvsMxgsNvp++EDT4k6YQx5CxjLmzoIxilW51sGGIO6Ltg7nZPExNYId9QGZazkOAY9Icj
+	 7Q36+RFNKZ++l3SaXHZ6jI6bP7CoKghJAbb/zr6b/Xk4m3DZ7duSVUlFnNZPhuprbUA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cicY/x9H";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ij2BzHbH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.43
+Received: from mail-oo1-f43.google.com (mail-oo1-f43.google.com [209.85.161.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255E7606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 05:41:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 255E7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 725BE606A31F
+	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 06:08:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 725BE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cicY/x9H
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so23362185e9.1
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 21:41:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798090904; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ij2BzHbH
+Received: by mail-oo1-f43.google.com with SMTP id 006d021491bc7-7309ee564feso1833300eaf.0
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 22:08:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798092514; cv=none;
         d=google.com; s=arc-20260327;
-        b=VQ48qHv9DRK1MK7wgb4A5XTjTboWOEif0eLDMAOe0aA0t6wvZDfpeptYceItjrjlv8
-         meg4cLeYA1xWcboZpaSqIvwtpsCdPY9zBXeENLNGwh/Qhl3EOOHgeY53i53vx6xQZGeH
-         Ef1SKA1/PKwF/CxjNUqaCVeDhvEDe93r92HILw70aRnsJ0TJ2Yu3hyf0P3OOR+BAJI10
-         qoW87FLT5pDnjkuBqyOma5GPYJY3yzw9pMf7c6rANPI04uKQMYHTompEOIEaplEdC8Xr
-         zT8xCwksNpREKePVbCfjk1EWowkXcQSyl1bjavL58Hd50ewuU8G3TCTZPN3I2wn9U3K8
-         57pw==
+        b=Lar9IlaSzcMCEd/ROvfjE+JmuE5ACtG7tQgohcdVcSGnYddOM1IuVWOiFjrI5Kvt2o
+         J04q8vIEmY8+KiM8C2lY6z/xTLTF2IaH2YfjwHRS3djnqG8JpbFTaD9HqP+vQmofQ1dV
+         eoQcRJd1gi3zUXBMUdFbec746mpBGX08ubfzpmi461xnnI1F+4okZYO973sA+3KU/Efv
+         pqtZ2GeNToA9MXN9Hus3P7mhif2YHV5Q/mUYzXiDyjZUEVO31TK/jS/4E91fQrPyAKxF
+         Gq0j/EEbB9NhERat1BnlWMElbTp9dwEdsASFkXnO4JP04+pjwkp4AHG2GmyyuB3nHNd4
+         YngA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qnr2Wi6VK5Bv/mcvq2CU+/VDZ/HiJ+IjbLhGZ/B5oK8=;
-        fh=XPbchwI1k21BGqCCTL298y28qvuy76vSls3oGYvJk8s=;
-        b=UrdfF8zKPbWkxd+bA3D36x7HQP/2Nk6u5FCwquJie7XwVqYZhfqa242jJrpMCy7gl/
-         C02/nP+p5N8qrKSJH6iAxVUbMgWC4xLzXzi4wwktH9lhxRpCfPklvaV+hHdlyX4MRTjZ
-         cbt06PxAoGaOrzUBRHs42PMiYMztaE6IBBD2STP1O9vwxOnt0pRMYXzGi+BgSCXK7pEd
-         TN9s0pAYZdyc+5jz93X/bK9/U/Dk2G6+7E+3UR84+0QaM7678eiepaBgOiYUDzfNUdj/
-         LFaTJrbTppA19YL1Pk/EOxKqxEre6XDe+pg6T7mGvbV4MBlSfUw3nc6ArVS0aL88pS0X
-         XROA==;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+        fh=wZxyWgWdgU7AWT0eOJ+oVCNalMRocwMtPlNRoMgVomk=;
+        b=Ymi2MSV6dNF9adXWB5iXnuHTU2f8652LBLwNBQW9g3b1TQ7yN7VVZ6oXLTcKhQQ0Il
+         E9WWCxrn2vnUIpuP9oJpjMvne7+GlMl6wCjoaP2wC93QET0gmAQo8EVoUuRlP33qLjK7
+         1eepmwyRL2bdSjdsNnQ9DHcZelW10xSVWF3zAYopvObU/NftFwKmnCZMDViA2b/wgsza
+         y+X24b7M4EY9uxxWKuY2nK7D4asHJHQmHvx5ri3XXclwfoAp8gROzHnh1sdhde7rEI4W
+         uEMmRQzIxVOSV3kacaoCPFX24A7rmwenJDMLU1NlxShloZnZvkMl95AQBEYtQk0Apalf
+         hAGw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798090904; x=1798695704; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qnr2Wi6VK5Bv/mcvq2CU+/VDZ/HiJ+IjbLhGZ/B5oK8=;
-        b=cicY/x9HqEjsdNzzV49uUzYka0j1BOg+jEAFe1SeIPwKfLWO+UnU8ahsg2UBnj1vVc
-         7a9URWMj6ZtbXI62MaN79gAMZhBA4tWapr1Ndy5v7BBUtH0Le+K59ZExJwRchbgOj+h1
-         lj2YsSz10kqai6GH79LNxsr6gMvIKlm5huRfzPiAcPIHqd+7XzF7wHzK5e59dSI0iuG0
-         /1dbevGj0YUT/6GgmjGQCSEqBOcwYRaPjBSQo+G29d8WcexyDyZUacQeADnr85QJiv2T
-         6djIDEYRVI8RXdRknHWCfODnhKD2AtGquoYdiQVXJH0ZxrrhGHYjXfw6TFGgDdDcOlUf
-         9KRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798090904; x=1798695704;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798092514; x=1798697314; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qnr2Wi6VK5Bv/mcvq2CU+/VDZ/HiJ+IjbLhGZ/B5oK8=;
-        b=UXL9OmZzwsQO6cslBcVdSw2D1/TmLd2Ou7xYMyAmGy2JD73J18AWEON5PNdeXQ/SLh
-         KybErvMDDA+KlZwLlcMf/T6QyfKoBFsVJcEk8Hw+RDmVCaxC9aKEU9ZJagaKgzjt1Evx
-         H6sdzWLgvQtma6Guu6Y4U2vZ7ADB3/cyg17piwVbx2M1zn23oNkAsq8reBo75Ey23w+V
-         i83xeCmxkPPcf/oj6sumCB4FKCGVEUAAqPp/R2P9ILRRoI0BNZG8vp8KSi4RlNCIqWmj
-         WDeCgSq973dJBQBXiLb5RDXMxp87y+0OL/Erek1uIB4jaaPow9ZMQQ8PxHD7g9c0amuI
-         qXuQ==
-X-Gm-Message-State: AB4q+uGpnAV4HZkE/KamUFiRW+eKUKJBGvJa5BN/m9STx7/mszP8vqUU
-	1Yko2XknU4N4q71f5g46n8g3l0nLQLtIyXvuLhPAjItLMOpHC1bbZEOLwfOAVNN6KIYz/gLh3Pe
-	RJ9WQcJjX+k8OGSwTuYBCHZYoA0JgPjA=
-X-Gm-Gg: AZFdTZcr/SeUK13QVoc9oatojOXikqzJL3ajVlvvrYgacZBcFB0EXSL5zYvyEZOtNuD
-	kLqeGJ78e7L291GWQEX5sY3YkCp/7CQdrLGU82WL72na3sclf/Lr+hyTgUqis6nuoTwUwoUcJR3
-	tfp4eiDBvT5GHxbmxRCuVEfHoOICQHLbPukPfHik+0YykMAGhHPQapOj2X1Oc8IVA9pV87CDGZ+
-	QKueX9U5uRCKMd34J0SY/H2jI6FHcJowzEl0bqXQq3Pv00yg95me3nMsb5NAMgqrkzaz2kJS5sV
-	RnEA8+1MC5wQcUMznKfAKCvYg1LwK12cvnoGd2gpXUQ3rnH+AlM06U899oUCqr4GJ8okhql8wXn
-	1AUOFoRJLtSW59WvA811VpzYfkyV48hB0E2Ikfag8rVMSciPUtuxRbtKOdnHd1wTd+EARoZ1zoo
-	TNQKpkzIIFREgcWh9T
-X-Received: by 2002:a05:6000:2381:b0:4ed:fd2c:fe06 with SMTP id
- ffacd0b85a97d-4effb7a6177mr13693252f8f.6.1798090904296; Wed, 23 Dec 2026
- 21:41:44 -0800 (PST)
+        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+        b=Ij2BzHbHQ/39sd2j8nU+lp1IilJMzE7ZhF8hVNctmU6Xn3R1XdB++Ju4JpbPn7RqeP
+         BUoNqQBd8In2vHXWRD6bI0+6Pw8kmZE4Ziiz4Y5qjMkALmdbrFY8lRhRohJii4CnKo/G
+         a1o+a3h+BtO2vETpFENCBpVx/tAebJr3eghA1957ksamRDPgSvfu7LMfmbZVHNXtPNpV
+         coCisGdEfS0OJUEP7Y7ZzMktFT1KddYazYi9saMDBQePWvs1J3stImGNYECl9HUXHCU+
+         SGpXYxRvbf/UUEF+JiPFEyUC9Adnykh4odQciejRE7dqf0Bbx+g+FD0T1hfreY1IGR67
+         IvKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798092514; x=1798697314;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=zZHZ/RO+t8GVa9MYFzZkeaNKFCSzdhc4NPtrtC7C9mQ=;
+        b=wY5OLHg89vG0cQKOtDb6yTdNZrMsrEzty6Tfi9QjsdirT3WEtxwRREzvVXFUbfc/7+
+         eKtQ1xeAvmAMei2QqXe1UVo+lfyNNsBe8Yb0c5AxuKqAlHgukt9KhQ28/tkjITlTjgSO
+         OfBzyvoGyisOOlXO7d1oBfSCi5oWNMgkV7hIMbbX9puorwug3vL/qkWmcv8u/o3/AeUy
+         p8MYMZCUR9FkFn/CbpgxIQokJmjhOT3f7gC+aiH/+q6V6qy+IgXekwMLCHDRPoRYpf+i
+         MvCtu+bqcO9rAl0CYvsepWaDFhFBtH6u9pjkCzPwp/8NaanmJgEdK+m+2er/dljoJAg1
+         7j7w==
+X-Forwarded-Encrypted: i=1; AL+hErGDWpbBmxwVK0GGPeV0xr3Jwf4sZJPUzCOnDXhnkByjIYoNKHn/+xiQCJqDH4MlbF/oOd8A0+ygTNInc4nurg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGY5fhMGQpmNtWF5eVr8wNTzhkkbcQKEW2XXoIyqkTUPUFKWIZ9
+	64ZVlnUnm5VS9H1x8KAPPYxZl4AB9BHNAp5cSOubRNRn4d7M3X4T0JRnQCYGHSNF7W3QsHK/SK5
+	EHPai5Aa65gSJHEsvYHpJxeKmKdqhbv4=
+X-Gm-Gg: AZFdTZfizLdoSttWqM98H7617b+EribZznxuRn2dCbxq6v9r0yBNXhSiR2HyROX0MWi
+	DbT0WXLNRu6JhpR6L02iuyIM7TWP3kd7eefgzFIUSdNY/xQ5we9iwiBNQkYEfqLMTGuEwmp3EB+
+	Tw3B9mPTIee8fMaoYmvyFIPDrdtt1jaHLE7Gemi4YXO43pz+nATE2mGprgbq8UJcrn0Q/c4UxLc
+	aFGV+2lem5PSYduarO58VkOUNvQ8GSR5G2h17EKHLBb7wnsf2VlZ78Zg3lPCOWNQCQzQZS8gSC1
+	7B61D2Ng6OLbFXo6PphaowwWIQtWQLsmcN2HUK0p7bCF1I3dkCS2Ro7O/MVjPCeVwgI93iOFYsd
+	E6IHnxdawQutn+ObQ5L+SgcHanFwQtGJYgqgLDSCDPvIwwrNHalR7EcLT31TB7xr7kNRy35tzG7
+	J9709fNZuutHJyW7+MERBQ90Doekw4V36sFPrgED78Ya5/5yf5KKhb
+X-Received: by 2002:a05:6820:f026:b0:71a:ee96:b2e6 with SMTP id
+ 006d021491bc7-7395af6b37emr5819433eaf.0.1798092514405; Wed, 23 Dec 2026
+ 22:08:34 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,51 +104,90 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com> <20261218194258.1802909-1-arend.vanspriel@broadcom.com>
-In-Reply-To: <20261218194258.1802909-1-arend.vanspriel@broadcom.com>
-From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Date: Wed, 23 Dec 2026 21:41:33 -0800
-X-Gm-Features: Aa3M54pl5HNmpWlgL8isSIItDK9nR3MTg3NfARI_cTyQikIcKpCydg4J8In17tA
-Message-ID: <CAPDEY+Vt6E_2TO=uufnt557_yFZViaJUPKQApAQMbrXgMVQG8Q@mail.gmail.com>
-Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
-	brcm80211-dev-list.pdl@broadcom.com, linux-hardening@vger.kernel.org, 
-	Bill Wendling <morbo@google.com>, Kees Cook <kees@kernel.org>, 
-	Justin Stitt <justinstitt@google.com>, Ping-Ke Shih <pkshih@realtek.com>, 
-	Alejandro Colomar <alx@kernel.org>
+References: <20261213113411.2139181-1-wafgo01@gmail.com> <20261213165920.492db17b@fedora>
+ <20261214072724.2754410-1-wafgo01@gmail.com> <20261214091328.22ab859c@DELL-MOBILE03.ad.smart.it>
+ <20261214104148.2958113-1-wafgo01@gmail.com>
+In-Reply-To: <20261214104148.2958113-1-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Thu, 24 Dec 2026 14:07:58 +0800
+X-Gm-Features: Aa3M54qt0-_7QZx3lJsuVKQ8t69c64D5uHBhzQp4H1iX7zE-gnH0eyyrRIrUUMU
+Message-ID: <CABOQOSWQR3zWzkQp6xrx4=jVuVA4zY8rf=KnC37P=B6xxRC=oQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/25] wifi: brcmax: Add driver for the BCM47622
+ 802.11ax MAC
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: Alessio Ferri <alessio.ferri@mythread.it>, anand.gore@broadcom.com, 
+	arend.vanspriel@broadcom.com, bcm-kernel-feedback-list@broadcom.com, 
+	brcm80211-dev-list.pdl@broadcom.com, brcm80211@lists.linux.dev, 
+	conor+dt@kernel.org, devicetree@vger.kernel.org, 
+	florian.fainelli@broadcom.com, johannes@sipsolutions.net, krzk+dt@kernel.org, 
+	kursad.oney@broadcom.com, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, robh@kernel.org, ulfh@kernel.org, 
+	william.zhang@broadcom.com, zajec5@gmail.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 11:43=E2=80=AFAM Arend van Spriel
-<arend.vanspriel@broadcom.com> wrote:
+On Mon, 14 Dec 2026 at 18:41, Wadim Mueller <wafgo01@gmail.com> wrote:
 >
-> On Fri, 11 Dec 2026 23:19:10 -0800, Mariia Nikitash wrote:
-> > In preparation for removing the deprecated strlcat() API[1], format the
-> > complete firmware path in a single snprintf() call.
+> Hi Alessio,
 >
-> The v1 code concern is addressed and the implementation is equivalent. I
-> agree with Alejandro's comment that the commit message should explain the
-> removed conditional: an empty mp_path emits no prefix, while mp_path_len
-> controls whether the separator is inserted. Please add that explanation.
+> (Cc Jie, see the b67 question at the end.)
 >
-> The generated-content note identifies CodeMender and the part it produced=
-,
-> but it should also summarize the prompt and state how the result was test=
-ed.
+> On Mon, 14 Dec 2026 09:13:28 +0100, Alessio Ferri wrote:
+> > From insmod wl to wl up with bss out, some rounds of perical, and wl
+> > down.
 >
+> Ok.
+>
+> > https://github.com/aleferri/b43-next-trace-tools/tree/main/device/wl-mmio-trap
+> >
+> > Probably need some adapting for kernel 4.1, because I did it for kernel
+> > 4.4, but I can help you.
+>
+> Thanks, I will try the ARM build. What I see in the vendor 4.1 config
+> for this SoC: no LPAE, KALLSYMS=y but no KALLSYMS_ALL, no MODVERSIONS,
+> no module signing, and STRICT_DEVMEM=y. So I can not read do_DataAbort
+> through /dev/mem, but the module can read it from the kernel itself
+> and find fsr_info and init_mm there. The CPU is a Cortex-A7, so the
+> A32 emulator should fit. The d11 cores are not behind PCI, both slices
+> sit on an embedded backplane, so I will use win_phys= with the two
+> slice windows. I will report back when the self-test passes.
+>
+> > Not enough, I need to recreate a virtual chip that wl can drive.
+>
+> Understood. Your QEMU boards are all PCI(e) today. Here wl drives the
+> cores directly on the SoC (BCM6755, kernel 4.1, wl with core rev 130
+> ucode). Would you model the SoC like your bcm4708 machine, or put the
+> cores behind a fake PCI device? And does the PSM interpreter already
+> handle the rev 130 ucode?
+>
+> > Which kind of secrets your nvram contains? I plant all values on the
+> > fake router board for wl to read them.
+>
+> MAC addresses, the WPS PIN, the admin password and the old SSIDs with
+> passphrases. I will replace these with dummy values and send you the
+> rest as it is, off-list.
+>
+> > Fixed LP, N rev16, HT, added LCN, LCN40, AC rev1. Jie Feng added
+> > initial AX support, using some of the tools I described.
+>
+> I saw b67-next in your b43-next repo, added by Jie on Dec 13. It is for
+> the same chip (BCM63178/BCM6755, d11 rev 130, radio 20704) and has
+> much more than mine (OFDMA, VASIP, radar). Jie, is this the "something
+> similar" you wrote about? On which board did you test it, and how does
+> it work today?
+Yes this is the driver I mentioned. It works quite well, you can use
+the b67-next from the b43-next repo. Throughput is quite good too.
+It is the same chip, but I tested it on a RT-AX55, which looks like a
+stripped down version of RT-AX56U without USB and smaller flash/RAM.
 
+> Upstream will not take two drivers for the same core, and I do not
+> want to compete with you. I would prefer to work on one driver
+> together. I can test b67 on my RT-AX56U and compare with brcmax, if
+> you tell me where the b67-bcma tree is. Then we can see what to keep
+> from each.
+The b67-bcma stuff should already be merged into the bcma-next in
+b43-next, so you can either take it from there, or use your own set of
+patches, which should work too.
 
-
-Hi!
-
-Thanks for the feedback! I'll update the commit message. And in the v3
-changelog I'll summarize CodeMender's task and tooling based on the
-original submission and add the testing I did.
-
-Best,
-Mariia
-
-
-> Regards,
-> Arend
+> Thanks,
+> Wadim
