@@ -1,74 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798105608;
-	b=w53AOme+SY4nRX78pP3pc6UgIadMklBKncPoqmI2G7wFY3cSsSXANFw9Pbu6DTUe6LPv
-	 ejEeNZHa0WatOQGF1y70nHtWK2hhPF7IOgNBvEsF9rDlhxkVyknWtpMR2Adf4NfxJsnXx
-	 XHk7jUMMRpmtHtBrYrdEN69M7G94WT+CbdJEGvYY900gVYdycA04PtvEGjqAL+k/PyQaH
-	 D4Au+1y08CFoXqclzFM0EGmk2GoQqj0Flv/lBkamYsQ5DY9JLaK8npLYni7SETZIEw48F
-	 Yl8ouBeb2aTxYzSfAJK19IDluR6da8pYBveu0BZOjc1FxR/IsP+yO53BHVjrQNh9JXQ==
+	t=1798105735;
+	b=AfPvokMQT4Itm0b5mLgbiAeQLeCw49Gi1MyAWgU8cgqnUt8fGubqjRgk2VqslF7o2zGk
+	 QVbBdAYF8gk/Agm/autHDNlPFoG+11oz/T4+QytOsgeA+lRZhfMHa4HgnY9RmtOv0UeFb
+	 LJileXXC3UKGy4e1bqd983Qb0RyZlMWwS0dhVE9vi8qKLnyqv6lbSpdw2lYSmTcyqwnDc
+	 3MntlnmPAujlL93DcaSDB67b6axYRzXwglpj05RQM/efv6DiFBAp0ltoykeHk442xtoZg
+	 7Jg+UNHOb8lbJoR9/8e3zPW3lGsXivGL6uu53NDtXjY6GqksfMSQBhEu31NJBSaSeVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798105608;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=GGFBQBIASg9SpdyT6jGTIi37o/G/6qagsoULv6JZZ8I=;
-	b=KFd6WoS1fzMhQbHt5uzdiDPNh/+TBhSpZ7pAX9dsQObxcnUWQD+l6wT1vuUZjgpJ+vmX
-	 QsWc7uCHPPk6nT1eb2w0CZmtNtvPCMUEaMPaPNQpEZAg+dRLMg4oykUOTD5qtxbl0YE3D
-	 QYLiwrv2dTbWhA2D3LS4o7UdF4gwriBRk4OoOz2MzKrFqBLfBEC+QrFO9Fj3XYCrkiVXP
-	 hzkFc4PWQyZnaiDR0JEXhC1q5VlYIe6Gv4L3Y8uPnE+bgo1MPkdjmXejJnEtfDw5zrZbc
-	 B09VfUOZQXZJ4FuWGHIcWzqqlyBtmGtCQT92EiAMhFLkRMY0+dBtAcihnHdpBir4cEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798105735;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xNnZE44dLJFckFOS6bxjkvD3AM4UZoNJl/GWhNMV+90=;
+	b=Yb2Ekx5SefjDIBt5PQrvnaqr7bCghXEprdjs+YPpVHmIdDutxAXmfYaK9OOhDm7A9hnQ
+	 t9PSjnVdrYO84euJMMuieedWU1ZsAgLdSrNAunr7WXSXHZbqpbxbs7TOoRBbZAh+FXQg8
+	 sbFJtEQH8wzbl/qgvBVXlVZk7JUe7ZUqpaSmq99SFBp8z2OkJZjnaG7jYXyoK8FfOBkMD
+	 XBcTxyGBbiiyKhsGxXbIKJEpdCy8aRWT6rzf/RCzdIzXImzCAqVCQfqoMn86rcifgIXdf
+	 RRRiXER5pwO2J9N7QkRxvPhEEDAwk1F+lr7X+SvoN5Xwaogpn7+pCMgAnm94j2ygSjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=EZaCQzPt;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85EE606A31A
-	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 09:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B85EE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=EZaCQzPt
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description; bh=GGFBQBIASg9SpdyT6jGTIi37o/G/6qagsoULv6JZZ8I=; b=EZaCQ
-	zPtBQwj7kVR9lfPqqUW2a0CsXWjbN9Y9F9xsGcmPdu1CTIT23cwpdx8fqLrlUdHxh01cZaspOk7B2
-	xMP7WQduf1WkZTndr9l+8yNQgKVcT4Gs1uDqj2ZsIzWNFXEskjVnjkDfDPnSC29jlZ699KEjHns5l
-	Df/SbLqbvJtwZB7CzZK9wOXHvJqN8Iw0/S/Nn1Fs7x5I7jvthBYki49dtao/aojLzKErArqUMZkTU
-	kMYfGxTSAEdJXL5P/As62qFcPIbi+I6QUOSD+X08rfTzQnXzyKlwQiSb0ahGM+taI9i30mxFbeb69
-	WpxnPcJIhNjzQ7jdx13L50rJdZWFg==;
-Received: from sslproxy02.your-server.de ([78.47.166.47])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xgfPA-000PWz-0p;
-	Thu, 24 Dec 2026 10:46:36 +0100
-Received: from [192.168.0.31] (helo=mail.your-server.de)
-	by sslproxy02.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xgfP9-000OJp-1T;
-	Thu, 24 Dec 2026 10:46:35 +0100
-Date: Thu, 24 Dec 2026 10:46:35 +0100
-Message-ID: <20261224104635.Horde.kqvK6yQp8vlNlmXVwchImrX@mail.your-server.de>
-From: martin@rfdeck.de
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org, Bitterblue Smith
- <rtl8821cerfe2@gmail.com>, Luka Gejak <luka.gejak@linux.dev>, noliox
- <noliox@proton.me>, Sascha Hauer <s.hauer@pengutronix.de>, Hans Ulli Kroll
- <linux@ulli-kroll.de>, Kalle Valo <kvalo@kernel.org>
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: usb: do not return stale data
- from a failed register read
-References: <20261224091324.458531-1-martin@rfdeck.de>
- <5d58d7352e5848219d486cb2a88fb540@realtek.com>
-In-Reply-To: <5d58d7352e5848219d486cb2a88fb540@realtek.com>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D842606A31A
+	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 09:48:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D842606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 38d16d02ff7f11f19a56ed5b684f684d-20261224
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:ca596171-89ff-4efc-be4e-88d36efa6b48,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:1fb40adfe9993034e8603fcf2c6b6bc8,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|83|102|850|865|898,TC:nil,Content:0|15|50|99
+	,EDM:-3,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
+	SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 38d16d02ff7f11f19a56ed5b684f684d-20261224
+X-User: zhangyunfei1@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zhangyunfei1@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1097268840; Thu, 24 Dec 2026 17:48:50 +0800
+From: Zhang Yunfei <zhangyunfei1@kylinos.cn>
+To: 1850029304@qq.com
+Cc: jjohnson@kernel.org,
+	ath12k@lists.infradead.org,
+	linux-wireless@vger.kernel.org
+Subject: Re: [PATCH] wifi: ath12k: fix TOCTOU use-after-free in ath12k_mac_op_vif_cfg_changed()
+Date: Thu, 24 Dec 2026 17:48:46 +0800
+Message-Id: <20261224094846.441293-1-zhangyunfei1@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <tencent_B6FFF9D3DF2DA16459CE779CD47563C1A805@qq.com>
+References: <tencent_B6FFF9D3DF2DA16459CE779CD47563C1A805@qq.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -78,44 +70,47 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.7/28221/Thu Dec 24 07:26:25 2026)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Ping-Ke,
+Hi Syh-Xiong,
 
-> How can you ensure this value is always invalid?
+I could not find a window where the second dereference can go wrong.
+Once a sta has been published, every free path I could enumerate ends
+in __sta_info_destroy_part2() -> sta_info_free() -> kfree() while
+holding the wiphy mutex: the direct __sta_info_destroy(), the deferred
+sta_info_destroy_work() queued via cfg80211's wiphy_rcu_work_queue(),
+and the flush variants (direct sta_info_free() is limited to
+never-inserted allocations, and the insert-failure path passes
+synchronize_net() before cleanup).  Lockless RCU readers (RX, TX, NAPI)
+are covered by the same protocol - the sta is unhashed and a grace
+period passes before the kfree - so they do not rely on the mutex.
 
-I can't strictly, but I don't expect it in normal operation:
-0xdeaddead has BIT_LNAON_SEL_EN and BIT_PAPE_SEL_EN set, and
-rtw_mac_pre_system_cfg() clears both at start. If it ever matched by
-accident, one LED update would be skipped, nothing else.
+Your callback is not a lockless reader: it holds the wiphy mutex for
+its whole lifetime, including the sleeping ath12k_dp_arch_peer_assoc()
+and ath12k_bss_assoc() calls, and I could not find a wiphy_unlock() or
+mutex_unlock() anywhere in that chain (the handful of wiphy_unlock()
+sites in ath12k are work/PM/debugfs contexts that take and drop the
+mutex themselves).  Both sides use the same mutex, since each
+ieee80211_hw has its own wiphy.
 
-> If it is wrong sometime, will WiFi become unusable without this check?
-> Or just LED display unexpected?
+The same serialization covers the ABA side: every write to
+ahsta->assoc_link_id I could find is inside ath12k_mac_op_sta_state()
+under that mutex, so the two reads cannot straddle a change.  I also
+checked the driver-side async retention the mac80211 contract leaves to
+the driver - dp_peer->sta (readers hold peer_lock or RCU, and its
+cleanup runs synchronize_rcu() before kfree), arsta->update_wk (a
+wiphy_work cancelled in ath12k_mac_station_remove()), and the key cache
+(entries dropped on the matching DEL_KEY or a cache flush) - none of it
+outlives the callback-driven teardown.
 
-More than the LED, but probably not unusable. Without the check,
-led_set() would write 0xdea8dead or 0xdea0dead, so it would set
-BIT_LNAON_SEL_EN and BIT_PAPE_SEL_EN and clear BIT_DPDT_WL_SEL. Later
-LED updates keep these bits, so they would stay until the next power on
-or longer.
-
-I have not tested writing this value. But when the chip itself set
-BIT_LNAON_SEL_EN (with bits 31, 29 and 28) on our RTL8812BU, one receive
-chain became about 8 dB weaker and the download dropped by about 30 %.
-noliox sees the same chain drop.
-
-It needs a failed read followed by a successful write, so it should be
-rare.
-
-If you don't like the check, led_set() could use 8-bit access to
-REG_LED_CFG + 2 instead, like rtw8821a_led_set(). All bits it changes
-are in that byte, so bits 24 to 31 would never be written. After a
-failed read it could still set BIT_DPDT_SEL_EN by mistake, and it
-changes the normal path, so I would have to test it first.
-
-I would keep the check, but I can also drop it or send the 8-bit
-version as v3. Which do you prefer?
-
-Martin
-
-
+All of this is static code-path review; lockdep_assert_wiphy() only
+fires under CONFIG_LOCKDEP.  If you see a free path or unlock I missed,
+please point me at it - that would change the conclusion.  Otherwise
+the snapshot and the added NULL checks look fine as defensive
+hardening, but the commit message claims a use-after-free ("a station
+or link removal concurrent with the sleeping WMI operations can free it
+before the second dereference") that this locking appears to exclude,
+and the commit message itself marks the finding as static-only and
+unbuilt ("Triggered: no").  It may be worth rewording the description
+and reconsidering whether Fixes: still applies.
