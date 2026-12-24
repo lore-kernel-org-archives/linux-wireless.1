@@ -1,54 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798072466;
-	b=FaWcKI1PylfjnstLp1OUvc2ydXx/SYa3vMOIhJhOty3e+V2qJI/t+EoqbfkUtqItMRZE
-	 qyh7FpBP+lJoaAt+CH3nY2cBR/Itg+1ezQ0Au2CST/nNxHEHNiieVZwr6J3cbN0bDvS9K
-	 KWQNh1raVpUUvLHec+nOzdewaEhpu1McQdmFdfD0IiHhISngjKuNnNOe89JlKMOlk5Iqd
-	 rP7a5JsDsa9xOKd0sR/j4bDUxOhJ6pKlHUi8yIY1E8D6r8CKmS3QRx/DxevZJYe3eIQgm
-	 0DMPCQKKpLV3QGLhyGf0vlfD7ONmL24DSGp/6XCM14gF/l2CxVbj9PfQ6/YnwrODVKA==
+	t=1798073306;
+	b=1UZVMUQQNaV9b5pe36nLhvraAydGezuFc6Ea/vNDtsZl/8dSQpR1cnKrZ/URigY/NzNC
+	 rDRk0LRMGpaLNJ3qn0cKj4aSaON6Jxm7rpqziI2jOYhbiFGVJ/Rr5GHYiXhAXpuLiYyDU
+	 YV/+X88PR9oy2aPI7QBfBJ9w7E1l0oc/8uMw5Rl8Tsi8yNhEuHtJlKH/rqWRthOm7XSRj
+	 rjlXM3hENNC1JJO65BTbf5Xzrb5qf5ayQhyVDwqyKjx985OHOeTXhsQdGt0f872mWLwfO
+	 r9msB1KIIiYXx8PONXLi9NE4sPCqkIzgrIMk1Kg2tOLiA8UFcDCrb68H/BFVQqs8DHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798072466;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=Wkuy/CVzhWOxcnlyUqyVoc5FqqzANUtAfuQ4pPtsqvY=;
-	b=DCVHUCyUtDsYfRyCma1qGEmftrYenK/DJiskW172QkY87tK7UL3SWDI4Ufzx2hCVosIH
-	 88G8poiBCiDi6f+14v4xSs2meegCbF0Sh7ST8g/k2r5Z9hSmT75Az1UmXEKpkyiIbSHBS
-	 Y06hee1Q3opdlVFdtk5PUFhdd1GlVo0m74wdoV7YA/utx45snQ8o878aiGwHL1j1Bgd3K
-	 qPaim7s2S3ouuFWx9WFMj50y/EdGJO1DshrhBD+8xPNlUm1qXW2Lu5KwqfbAtQUloSd6V
-	 gYxzGVhOcJSrzS5TXG9buacO3g1jPXN9wVAaDNnIG0fAPz+AXBB/N+GmDnD2T6HbWDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798073306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=28ul7FV+kVsM7/OY7HI5GLC3mKrv62cBU4VUitY2LHY=;
+	b=ztelRUirFJtm257gM/RABBd6Hrnqs1BPM7fjO7pwWNGSZPeu6N3bc05QV0Tkw/U4ryQk
+	 WOp70B2LqHUkhlWjjxnU9vZQyoGeJr33FD1PxmhH0qAf1k/rLJG7h02gM53POM0XtLoCY
+	 7++OWYzWu9cLLaYsOXf/sxiJ3YqpuF6Og/FI0f9LTjcBI3tvi+NuFrPrrHzlepUp5ao6Y
+	 U/9Sr4dwLLylwxu6czgSRQR8oXUft44eAiD+FoDbEB/Z8AQFTP6N5IvDZOO+SDc0Rp9T2
+	 vJ5z7XJkDAe+IHp604Z0se3N28g4jA6Jdz9YS57jDnlbAGhbqSP4Jmmiiwwg1sjgylQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.138
-Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xFGJ8LrC;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54974606A339
-	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 00:34:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54974606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8668acf2465so222273a34.1
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 16:34:26 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45540606A31A
+	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 00:48:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45540606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xFGJ8LrC
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so22702455e9.2
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 16:48:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798073304; x=1798678104; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=28ul7FV+kVsM7/OY7HI5GLC3mKrv62cBU4VUitY2LHY=;
+        b=xFGJ8LrC4myEkWEorp/R+bW8gNuMdNm5+3CJt/TyI1ROk1BPHZbId+zaI8fveKSa2m
+         7oQorfwL6XtgyOWyYK5POwIf7IP39n3p9KxdW3/Eyi/UA6X+kdNm6dbkeNQhqmgkU5aL
+         RiHyMfZYKWRjAAhkziBZZo/Zo5esFMIJ02GRbsmt3IILA8VvMQtiu6JaRI4cxZZ+7wJ9
+         XDIpTe4VbGf+xExco9L77bD0fM2xn9D1ajlJXxW8FhgYuixz63kAfNHI6DuScBpc3XHm
+         Gz7DwJde7vr/JDoXuepB6gXOX3cCgIiyvYBtbjsQ5cbNhb0CePbqx+BlzmDMSow0KR7P
+         RCww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798072465; x=1798677265;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wkuy/CVzhWOxcnlyUqyVoc5FqqzANUtAfuQ4pPtsqvY=;
-        b=UHsjwdVaVRRVRm47aoADeJ3Q/pPH+vFVl2dfSmoTYUZfD3Rti7QfdkGnxW7jyZbHiY
-         Ccq1ds1kFk2BsmuTyaVCUf6qru5/YSCbAIGxfAHdSIqsLCKTQztSbEpxLuAB+ikpACyS
-         +thY3javXQDQjx75BF2Ulwip1wb8fNZRTVLKeTyZzum+fPcFrn269P+dJkhXBl9qqGC4
-         tHRduj3ne2F7hXVHzFqaQgSqtyzCtCgF0Hlr9c18eyBf5f7z9uoYxhg9VFLgPaZ1UCBj
-         H29dsyFDKf/H8XbJTJ7TWYM+y+oJkJ/gy3pi/VtBtJE+gXH1Y8fqjMp97gMfE7o+m28w
-         6v/w==
-X-Forwarded-Encrypted: i=1; AL+hErExOI9KfP65FptE5FlAhYEqlFEKg+hdJJVf9DNBaYienklEqeYb2v7TJo/SM9zyTwavruWtaXe0Yspk6cr13A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFe5SAQXTWa/fyNLzB7QEs2zo25aFPCPq+Xh4vrjB28T2hPWuP+
-	iWkNVNr+oH23AME/RWgwizI/JAYyy+A9i6/3icQS1o45a0GTYLBjuhyC1IOONGjsbq7ptJaRQxv
-	TlVHsofx+7RGRbtHj9tEZIGtzZF+j4CJWUkFIijpY6uJ0L2klEckoZiAq2Fo=
+        d=1e100.net; s=20260707; t=1798073304; x=1798678104;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=28ul7FV+kVsM7/OY7HI5GLC3mKrv62cBU4VUitY2LHY=;
+        b=lcTOPyLfjVctf6oqAKVkiTvQE9Mm82g54F2co76Qq3ET26ZJSJj/5E5k+VLRz4f3xB
+         2COXGphHNA4LsWAqV0f4Y0+1CoGp+mN3EWnb+o9b2xHxNnJUob7exo7dAofZdM/QcoWF
+         1fd5O75JXWNQjuimNn75yD4ywer6XlEpbowE5B6Fi7D92VioS/mgqfXNbuPFDFQa921r
+         ds8G1FPPavLjsUHBZ1nSPacXVxSURTPZKoAk7YJjuNlilRIOI94nq3yI1nStCG19HnWg
+         RnmqUey056u0ps3ARGGMQTKjMfizDiZNjjK6ns19lQhMOAyzz8S76Fb9OOsb9jQ3oZF3
+         mDsg==
+X-Gm-Message-State: AB4q+uH4TYW3OFvv3ynGL26uyqMoKFqLNiQdSgqHi5F5HNG9FfL2rura
+	AxtREMsKuD9UoUpKzU5zC0mrSs+rckmXxqIRB4Qz3qTD7EL6v1xR7dYKfYpE
+X-Gm-Gg: AZFdTZdO3VBsPREgh7on1tVDLVUpk1+gLJGUAB0qy46z7w6BcK9PMQbrbQOGfYWUaiD
+	LWpxgqyz7dub/SpMHpqS3ogofi/rzkihKBHEceKdnhSxsLYMr+pIzTqtVzUw+2Pa214OQ+cbUyc
+	fBp4NX/zbHZfsBPERochvHrccMgbCO8mqnvrDewx2m+7MpjAlSKZRVkejkWQUleVraSpneK8oEK
+	ts1h5ax1mEAh59NfkDqIShjQYyjwnnj9yf1yAohU+EqwHXwDwNL6cwq6GUiKWIa5s5vtjDchJRT
+	Q7+I6bYPaDCTeId6TPCPs4TgcN6PxIRg3rxypCoSE/JoN+tUSV/Yj1/Kg/vN3Q8CxvsnGXuBPw7
+	OTRf4RVWn2PcfIf//TZAhli6EC0p72nPMleHQpnDl4K6tRnwqyLnIbvsdpPsPacpwgyW0VPoVgo
+	ZVuwmiqv5exoa9AtML0iSkxZZ3IhyNbS3UdcdLJVZWSg3URbPXkl9bx571m4uqt7OM9vb05X3zI
+	e5TFe9KAxArxiYEfOac5CWWG02NoIUjYuI59yx5YLojxkAgu0vS5dc6EE1QqILn1LEYlva7EnPg
+	HBAJBiGkTh8uclLrzKUjtViD4+M1BBlgkQjtX6x6W9/GH3ZyxBPc/to0DA==
+X-Received: by 2002:a05:600c:8b71:b0:4bd:c099:7cba with SMTP id 5b1f17b1804b1-4bdcf8dca05mr123406485e9.31.1798073303450;
+        Wed, 23 Dec 2026 16:48:23 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm284665765e9.3.2026.12.23.16.48.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 16:48:23 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Kalle Valo <kvalo@kernel.org>,
+	Amitkumar Karwar <amit.karwar@redpinesignals.com>,
+	Prameela Rani Garnepudi <prameela.j04cs@gmail.com>,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH v2 wireless] wifi: rsi: cancel roc_timer in rsi_91x_deinit()
+Date: Thu, 24 Dec 2026 00:48:14 +0000
+Message-ID: <20261224004814.2094242-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,193 +95,39 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2389:b0:586:9258:74f5 with SMTP id
- 5614622812f47-5899b58ec36mr6841537b6e.5.1798072465350; Wed, 23 Dec 2026
- 16:34:25 -0800 (PST)
-Date: Wed, 23 Dec 2026 16:34:25 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b2c6891.730ae3bf.1c51ce.003a.GAE@google.com>
-Subject: [syzbot] [wireless?] WARNING in mac80211_hwsim_tx (3)
-From: syzbot <syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com>
-To: johannes.berg@intel.com, johannes@sipsolutions.net, 
-	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, nbd@nbd.name, 
-	netdev@vger.kernel.org, ryder.lee@mediatek.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+From: Tristan Madani <tristan@talencesecurity.com>
 
-syzbot found the following issue on:
+rsi_91x_deinit() frees the common struct without cancelling the
+roc_timer that was set up during initialization.  If a
+remain-on-channel operation is active at disconnect time, the pending
+timer fires after the struct has been freed.
 
-HEAD commit:    f0457033b41d Merge tag 'wq-for-7.5' of git://git.kernel.or..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=11e048ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=cbf6201c33b07640
-dashboard link: https://syzkaller.appspot.com/bug?extid=aff609de9ebd785bf4b2
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
+Add timer_shutdown_sync() before the kfree() to ensure the timer
+callback has completed and cannot be rearmed.
 
-Unfortunately, I don't have any reproducer for this issue yet.
-
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-f0457033.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/f935f80dfa97/vmlinux-f0457033.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/b9e0c9d7fb25/bzImage-f0457033.xz
-
-The issue was bisected by AI to:
-
-commit d5edb9ae8d568745f893c5c5fa3837d85311b131
-Author: Felix Fietkau <nbd@nbd.name>
-Date:   Tue Mar 14 09:59:53 2023 +0000
-
-    wifi: mac80211: mesh fast xmit support
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=cd3c5066-8075-42be-96fa-581cb90a7276
-
-AI-generated root cause summary:
-On mac80211 drivers that implement legacy .sta_add/.sta_remove callbacks instead
-of .sta_state (such as non-MLO mac80211_hwsim), a mesh peer station added
-without NL80211_STA_FLAG_AUTHENTICATED remains in IEEE80211_STA_NONE with
-sta->uploaded == false and uninitialized sta->sta.drv_priv (sp->magic == 0).
-Such a station can still be installed as an active mesh path's next_hop via
-NL80211_CMD_NEW_MPATH/SET_MPATH (mesh_path_fix_nexthop()), and
-mesh_fast_tx_cache() caches the path without checking sta->uploaded or
-WLAN_STA_AUTHORIZED (unlike ieee80211_check_fast_xmit()). On subsequent frames,
-ieee80211_mesh_xmit_fast() calls __ieee80211_xmit_fast() with this unuploaded
-sta; ieee80211_queue_skb() returns false because ieee80211_get_txq() rejects
-!sta->uploaded, causing execution to fall through to ieee80211_tx_frags().
-Unlike __ieee80211_tx(), ieee80211_tx_frags() does not clear control.sta when
-!sta->uploaded, so it passes the unuploaded station directly to drv_tx(),
-triggering WARN_ON(sp->magic != HWSIM_STA_MAGIC) in mac80211_hwsim_tx().
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=aff609de9ebd785bf4b2
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
-
-------------[ cut here ]------------
-sp->magic != HWSIM_STA_MAGIC
-WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline], CPU#3: syz.4.372/7189
-WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline], CPU#3: syz.4.372/7189
-WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at mac80211_hwsim_tx+0x1f17/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2248, CPU#3: syz.4.372/7189
-Modules linked in:
-CPU: 3 UID: 0 PID: 7189 Comm: syz.4.372 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline]
-RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline]
-RIP: 0010:mac80211_hwsim_tx+0x1f17/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2248
-Code: b6 58 1b 89 de e8 29 15 90 fa 84 db 0f 85 e5 ee ff ff e8 0c 1b 90 fa c7 44 24 38 0f 00 00 00 e9 0c ff ff ff e8 fa 1a 90 fa 90 <0f> 0b 90 e9 7c e5 ff ff 48 8b 44 24 10 48 05 88 04 00 00 48 89 44
-RSP: 0018:ffffc900217e6f58 EFLAGS: 00010283
-RAX: 00000000000002d5 RBX: 0000000000000000 RCX: ffffc90038000000
-RDX: 0000000000080000 RSI: ffffffff877f30e6 RDI: 0000000000000005
-RBP: ffff888071fbed90 R08: 000000006d537749 R09: 0000000000000000
-R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000000
-R13: ffffc900217e7110 R14: ffff88805c9732c0 R15: ffff88804f1b0f00
-FS:  0000000000000000(0000) GS:ffff88809553e000(0063) knlGS:00000000f541db40
-CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
-CR2: 000000000c327ea8 CR3: 000000006d2ba000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- drv_tx net/mac80211/driver-ops.h:38 [inline]
- ieee80211_tx_frags+0x5c9/0xa70 net/mac80211/tx.c:1810
- __ieee80211_xmit_fast+0x834/0x2b70 net/mac80211/tx.c:3894
- ieee80211_mesh_xmit_fast+0xbc1/0x1260 net/mac80211/mesh.c:823
- __ieee80211_subif_start_xmit+0xb36/0x16a0 net/mac80211/tx.c:4484
- ieee80211_subif_start_xmit+0xf8/0x7c0 net/mac80211/tx.c:4741
- __netdev_start_xmit include/linux/netdevice.h:5471 [inline]
- netdev_start_xmit include/linux/netdevice.h:5480 [inline]
- xmit_one net/core/dev.c:4072 [inline]
- dev_hard_start_xmit+0x121/0x760 net/core/dev.c:4088
- __dev_queue_xmit+0x1bef/0x48d0 net/core/dev.c:5104
- dev_queue_xmit include/linux/netdevice.h:3485 [inline]
- packet_xmit+0x24b/0x320 net/packet/af_packet.c:277
- packet_snd net/packet/af_packet.c:3179 [inline]
- packet_sendmsg+0x32eb/0x5010 net/packet/af_packet.c:3211
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- sock_write_iter+0x560/0x5d0 net/socket.c:1267
- new_sync_write fs/read_write.c:580 [inline]
- vfs_write+0x6af/0x1040 fs/read_write.c:672
- ksys_write+0x1f8/0x250 fs/read_write.c:724
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-RIP: 0023:0xf702efbc
-Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
-RSP: 002b:00000000f541d50c EFLAGS: 00000292 ORIG_RAX: 0000000000000004
-RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 0000000080000e40
-RDX: 000000000000000e RSI: 0000000000000000 RDI: 0000000000000000
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
- </TASK>
-----------------
-Code disassembly (best guess):
-   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
-   4:	e8 0c 89 02 8b       	call   0x8b028915
-   9:	5d                   	pop    %rbp
-   a:	fc                   	cld
-   b:	31 c0                	xor    %eax,%eax
-   d:	c9                   	leave
-   e:	c3                   	ret
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	90                   	nop
-  16:	90                   	nop
-  17:	90                   	nop
-  18:	90                   	nop
-  19:	90                   	nop
-  1a:	90                   	nop
-  1b:	90                   	nop
-  1c:	90                   	nop
-  1d:	90                   	nop
-  1e:	0f 1f 00             	nopl   (%rax)
-  21:	51                   	push   %rcx
-  22:	52                   	push   %rdx
-  23:	55                   	push   %rbp
-  24:	89 e5                	mov    %esp,%ebp
-  26:	0f 34                	sysenter
-  28:	cd 80                	int    $0x80
-* 2a:	5d                   	pop    %rbp <-- trapping instruction
-  2b:	5a                   	pop    %rdx
-  2c:	59                   	pop    %rcx
-  2d:	c3                   	ret
-  2e:	90                   	nop
-  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
-  36:	00
-  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
-  3e:	58                   	pop    %rax
-  3f:	b8                   	.byte 0xb8
-
-
+Fixes: df771911914a ("rsi: add support for p2p listen")
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Changes in v2:
+  - Use timer_shutdown_sync() instead of del_timer_sync() to prevent rearming
+  - Correct Fixes: tag (df771911914a, not b78e91bcfb33)
+ drivers/net/wireless/rsi/rsi_91x_main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/drivers/net/wireless/rsi/rsi_91x_main.c b/drivers/net/wireless/rsi/rsi_91x_main.c
+index 2ce5147666208..47faccf4f5aba 100644
+--- a/drivers/net/wireless/rsi/rsi_91x_main.c
++++ b/drivers/net/wireless/rsi/rsi_91x_main.c
+@@ -419,6 +419,7 @@ void rsi_91x_deinit(struct rsi_hw *adapter)
+ #endif
+ 
+ 	common->init_done = false;
++	timer_shutdown_sync(&common->roc_timer);
+ 
+ 	kfree(common);
+ 	kfree(adapter->rsi_dev);
+-- 
+2.47.3
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
