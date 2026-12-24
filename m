@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798068550;
-	b=oj0zN/YNm+LNA/lVN2TaJPcEFjCs8HHVOZtd78UTe3Rz4wV+C7N/OPG24+LfRBXnhDe7
-	 C2vdtdM8vXbzBCAY5tXb4y9fEOcvLU3K35Kzat2e77EXZ1StFjHQf1GnB4mjSbVVdalrB
-	 W+UySQ+etylo7ehASSHWiwex0f1uvQx/JG3p8OACytF0MyCRq2PJ1/F2oovRlrB9flUgu
-	 netyp9qTDDo4Vv1fZjRBTjwAEmVZItpbxSNDiXMCqX46KLEmD3qb2vcdPyzAInuXgG/Bt
-	 c2NzWPFTzFG5SBQpAZCSlQChi5ZW1bpfRSafJEMmRPy9++wYSeWRhtfYy4Jb+kBfuKg==
+	t=1798072466;
+	b=FaWcKI1PylfjnstLp1OUvc2ydXx/SYa3vMOIhJhOty3e+V2qJI/t+EoqbfkUtqItMRZE
+	 qyh7FpBP+lJoaAt+CH3nY2cBR/Itg+1ezQ0Au2CST/nNxHEHNiieVZwr6J3cbN0bDvS9K
+	 KWQNh1raVpUUvLHec+nOzdewaEhpu1McQdmFdfD0IiHhISngjKuNnNOe89JlKMOlk5Iqd
+	 rP7a5JsDsa9xOKd0sR/j4bDUxOhJ6pKlHUi8yIY1E8D6r8CKmS3QRx/DxevZJYe3eIQgm
+	 0DMPCQKKpLV3QGLhyGf0vlfD7ONmL24DSGp/6XCM14gF/l2CxVbj9PfQ6/YnwrODVKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798068550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fBQPbBPZtyMhGDQzLAKoo9B2wB2qd7p0ziwf41zsitw=;
-	b=3NeE7lrw9PcQiuqnxUE4zT5GVveb2dv5GiJqSCgjAFgXh1lyxCkQiXJkfHEftebsKIO4
-	 2X+rL1NSNfRabE/H7jEm12MKfLin1brmT02GxpcRRfXn4bJWd54mQSJYwE0yGTr24/IGq
-	 +aXEeS5TCKXqnS0Pg2vJWfyQ6x9agExzcn1BYKlq9lJi//mSPH3UcURbCosrR6gdKhNs8
-	 qAkjSiDuGPpp5Of3p3YBbR6oSRjXQdTk1xqBw/x55xUcRW/v6SpXVE+GFhWBOd9QC1v0t
-	 ItyS9A9B3S6edrGfBBlsSTBK7M9bIWUKtaBh8qH3PC8QRUYJsSIFB1QwC25CQXT8jOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798072466;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=Wkuy/CVzhWOxcnlyUqyVoc5FqqzANUtAfuQ4pPtsqvY=;
+	b=DCVHUCyUtDsYfRyCma1qGEmftrYenK/DJiskW172QkY87tK7UL3SWDI4Ufzx2hCVosIH
+	 88G8poiBCiDi6f+14v4xSs2meegCbF0Sh7ST8g/k2r5Z9hSmT75Az1UmXEKpkyiIbSHBS
+	 Y06hee1Q3opdlVFdtk5PUFhdd1GlVo0m74wdoV7YA/utx45snQ8o878aiGwHL1j1Bgd3K
+	 qPaim7s2S3ouuFWx9WFMj50y/EdGJO1DshrhBD+8xPNlUm1qXW2Lu5KwqfbAtQUloSd6V
+	 gYxzGVhOcJSrzS5TXG9buacO3g1jPXN9wVAaDNnIG0fAPz+AXBB/N+GmDnD2T6HbWDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4dpJCta;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.138
+Received: from mail-oo2-f10.google.com (mail-oo2-f10.google.com [74.125.231.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F10F6606A31A
-	for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 23:29:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F10F6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b4dpJCta
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38a456f1491so3115237eec.1
-        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 15:29:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798068549; x=1798673349; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fBQPbBPZtyMhGDQzLAKoo9B2wB2qd7p0ziwf41zsitw=;
-        b=b4dpJCtagzWgF1TqACBTqDG1bH+78CAOcHLNc/19Or2iSbSfPSkj/YHbPR5fxL7sYs
-         iSBkPV+MC351fE0FVwFBCJKAoUP9bhlzZtryFsJyJoNiOUuVmDqDpKnM0G6xi0BIMBcd
-         P8DzO00nTCi5o/9QSLeCQT25K3chn+C5P86paF3avfX4KeGBBLhdyGxImB8+P9vhgius
-         nc+trqRHHbuZjirTxJ6qbLGJ10tdlFHlcT/k4BlAbLNlag6VpitAyx3p7CYi1bX1kdXA
-         5fyF4THdseP54WktxZEJgB3E9BjX7rtrDsm1NhcRYS+K+gfXlZfat8C4dUhgl7MTMy5l
-         knaA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54974606A339
+	for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 00:34:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54974606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f10.google.com with SMTP id 46e09a7af769-8668acf2465so222273a34.1
+        for <linux-wireless@vger.kernel.org>; Wed, 23 Dec 2026 16:34:26 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798068549; x=1798673349;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fBQPbBPZtyMhGDQzLAKoo9B2wB2qd7p0ziwf41zsitw=;
-        b=DVvRozcgaXCeXHoi+Uu3S4YVe6P5yVK+I1nbnlg5YvpjA4BZwKxK6S1n4E6phPPMaU
-         Vkxq850pm4VyV6svE6YYPvzw6J2PNDcnPSyJxSZKGoLFbbOwR3v0czEmlzU43NrQPFFg
-         KI5ASBq0H5IuxeqC0+ajlfXUSucf9fsh3ek1oGdsSt4WU/vStO2hf1ymVBrS3szKn0jX
-         q8AysVvJR/54dZPkzOidc3rxUvRoUHEoslvLU7D7KJp2CZI3WeY/T4/863nXkQvyX0PK
-         IYu7MhVpu+MPyjEK5U4JDCmu2pdU4rE5rv+bYoTLq/XueJOwrUd7CzxOBHKyH2Y4RUDx
-         R5Vw==
-X-Gm-Message-State: AB4q+uFJLCJDniRcSgreSJZYvyl0ON98/zWV+RPlYc/2Y3CpM+HpY5xN
-	ebPEKgZM7A4+ziFBCoLA499Suafej4KCrUBnjQPvHv2D0+TavBfhZkCX9vul1g==
-X-Gm-Gg: AZFdTZf8Z3o9FoS5SoSC/DSQ1niBqbZblsM/NDU+vXGygXqhvLneugiDvyvos95nyra
-	TtG4GZhtZlCTmgAmzDonVSEgjgtb7FkTBfW4/47ivRo2rrTYa7CVuY97pZM/ZaYjP5uINXKkMJU
-	+BUmmUq1OXMLKiaFLtsOyYwnGZYJY92NVvN5EiXAvfkYb4je0r9q0xpBI89UP8pTU72alqOppcJ
-	aYpgBUx3oN3NvRxUisCjg88zBBbzLdYkUdsVBNt6ejw/TVqPpZwBZG3/T0/edXviZZDaZoPN6I2
-	4E7Fgzf9n4GqAb/sHcQnysz40Sd3VJOgdfkKNRZk9WtRGUrU9P1pZPFufDnQSP91SBknkY5JJM2
-	klimMHTEDPiDAmU7r6WHiaWZhsMXmz3GmzNaQB05B+/71filoVLxdx3Ekps2sMlYvOkle4utvJT
-	5L3RJPQcyLHPwNxRnjAkPGDY98ewKqp0vVVO6LJYUgAex6xYinaSleBS5DMKPIdOZwAzN7RhRXF
-	X0v/Vb4obcgRAoLSogvuzsnUKEeaxTkdMObOI+3NI6BEJiTyAMs2ApOHKU+DRKWoAt7G44NLZBI
-	35jxwnQN7pqnpVc4RjUFEMlYVWMc0iokhaKTnNrIn6kzYWzLiGYEhsyb0dZT90Zf4ygbA/dH0AU
-	9PalkScq1E6MRsY28jH8DEajdkECA9Oc9fyW7srYI/5vGmR/yY3DFiDD5YdpRkCgwEVz1
-X-Received: by 2002:a05:7301:9f04:b0:386:9f4c:e07f with SMTP id 5a478bee46e88-38b1829e054mr9597016eec.14.1798068548728;
-        Wed, 23 Dec 2026 15:29:08 -0800 (PST)
-Received: from l ([2603:8002:ea00:6800:e2fd:85bc:bd1d:9937])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a2ffc12sm48877489eec.7.2026.12.23.15.29.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 15:29:08 -0800 (PST)
-From: Dave Seddon <dave.seddon.ca@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Amir Mohammad Jahangirzad <a.jahangirzad@gmail.com>,
-	Farid Zakaria <farid.m.zakaria@gmail.com>
-Subject: [RFC PATCH wireless-next] wifi: mac80211: mesh: keep frames that could not be moved to a gate
-Date: Wed, 23 Dec 2026 15:29:07 -0800
-Message-ID: <20261223232907.2808990-1-dave.seddon.ca@gmail.com>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1798072465; x=1798677265;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Wkuy/CVzhWOxcnlyUqyVoc5FqqzANUtAfuQ4pPtsqvY=;
+        b=UHsjwdVaVRRVRm47aoADeJ3Q/pPH+vFVl2dfSmoTYUZfD3Rti7QfdkGnxW7jyZbHiY
+         Ccq1ds1kFk2BsmuTyaVCUf6qru5/YSCbAIGxfAHdSIqsLCKTQztSbEpxLuAB+ikpACyS
+         +thY3javXQDQjx75BF2Ulwip1wb8fNZRTVLKeTyZzum+fPcFrn269P+dJkhXBl9qqGC4
+         tHRduj3ne2F7hXVHzFqaQgSqtyzCtCgF0Hlr9c18eyBf5f7z9uoYxhg9VFLgPaZ1UCBj
+         H29dsyFDKf/H8XbJTJ7TWYM+y+oJkJ/gy3pi/VtBtJE+gXH1Y8fqjMp97gMfE7o+m28w
+         6v/w==
+X-Forwarded-Encrypted: i=1; AL+hErExOI9KfP65FptE5FlAhYEqlFEKg+hdJJVf9DNBaYienklEqeYb2v7TJo/SM9zyTwavruWtaXe0Yspk6cr13A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFe5SAQXTWa/fyNLzB7QEs2zo25aFPCPq+Xh4vrjB28T2hPWuP+
+	iWkNVNr+oH23AME/RWgwizI/JAYyy+A9i6/3icQS1o45a0GTYLBjuhyC1IOONGjsbq7ptJaRQxv
+	TlVHsofx+7RGRbtHj9tEZIGtzZF+j4CJWUkFIijpY6uJ0L2klEckoZiAq2Fo=
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,119 +58,193 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:2389:b0:586:9258:74f5 with SMTP id
+ 5614622812f47-5899b58ec36mr6841537b6e.5.1798072465350; Wed, 23 Dec 2026
+ 16:34:25 -0800 (PST)
+Date: Wed, 23 Dec 2026 16:34:25 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2c6891.730ae3bf.1c51ce.003a.GAE@google.com>
+Subject: [syzbot] [wireless?] WARNING in mac80211_hwsim_tx (3)
+From: syzbot <syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com>
+To: johannes.berg@intel.com, johannes@sipsolutions.net, 
+	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, nbd@nbd.name, 
+	netdev@vger.kernel.org, ryder.lee@mediatek.com, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-When path discovery fails and a mesh gate is known,
-mesh_path_send_to_gates() calls mesh_path_move_to_queue() with copy
-set to false for the first active gate. The function takes every
-pending frame off the failed path onto a local list, then copies the
-frames one at a time to the gate's queue and frees each original.
+Hello,
 
-The loop stops early if the gate's queue is full or if skb_copy()
-fails. In the copy case the rest of the local list is spliced back
-onto the path it came from. In the move case the function returns
-instead, and the frames still on the local list are neither freed
-nor queued anywhere.
+syzbot found the following issue on:
 
-Splice the remainder back in the move case too. The frames then stay
-on the failed path, as they already do when no gate is active. They
-are sent if a later discovery succeeds, or discarded with the usual
-accounting by mesh_path_flush_pending() when the path is freed.
+HEAD commit:    f0457033b41d Merge tag 'wq-for-7.5' of git://git.kernel.or..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=11e048ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=cbf6201c33b07640
+dashboard link: https://syzkaller.appspot.com/bug?extid=aff609de9ebd785bf4b2
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+userspace arch: i386
 
-I could only reach this with fault injection, on mac80211_hwsim with
-failslab limited to mesh_path_send_to_gates() and five frames
-pending. Before this patch the WARN_ON() after skb_copy() fires and
-kmemleak reports the frames. After it the WARN_ON() still fires,
-kmemleak reports nothing, the five frames are still on the path, and
-they are freed when the interface leaves the mesh. I could not reach
-the queue-full exit without a debug patch. No kernel selftest covers
-this path and this patch does not add one.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-The early exits came in with commit 4bd4c2dd8e73 ("mac80211: clean up
-mpath_move_to_queue()"). Before it, the move case queued the original
-frames on the gate and could not stop early.
+Downloadable assets:
+disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-f0457033.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/f935f80dfa97/vmlinux-f0457033.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/b9e0c9d7fb25/bzImage-f0457033.xz
 
-Found with borrIR (https://github.com/fzakaria/borrir). It reported
-the skb_copy() in this loop, and reading the loop for that report
-showed the frames left on the local list.
+The issue was bisected by AI to:
 
-Fixes: 4bd4c2dd8e73 ("mac80211: clean up mpath_move_to_queue()")
-Signed-off-by: Dave Seddon <dave.seddon.ca@gmail.com>
+commit d5edb9ae8d568745f893c5c5fa3837d85311b131
+Author: Felix Fietkau <nbd@nbd.name>
+Date:   Tue Mar 14 09:59:53 2023 +0000
+
+    wifi: mac80211: mesh fast xmit support
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=cd3c5066-8075-42be-96fa-581cb90a7276
+
+AI-generated root cause summary:
+On mac80211 drivers that implement legacy .sta_add/.sta_remove callbacks instead
+of .sta_state (such as non-MLO mac80211_hwsim), a mesh peer station added
+without NL80211_STA_FLAG_AUTHENTICATED remains in IEEE80211_STA_NONE with
+sta->uploaded == false and uninitialized sta->sta.drv_priv (sp->magic == 0).
+Such a station can still be installed as an active mesh path's next_hop via
+NL80211_CMD_NEW_MPATH/SET_MPATH (mesh_path_fix_nexthop()), and
+mesh_fast_tx_cache() caches the path without checking sta->uploaded or
+WLAN_STA_AUTHORIZED (unlike ieee80211_check_fast_xmit()). On subsequent frames,
+ieee80211_mesh_xmit_fast() calls __ieee80211_xmit_fast() with this unuploaded
+sta; ieee80211_queue_skb() returns false because ieee80211_get_txq() rejects
+!sta->uploaded, causing execution to fall through to ieee80211_tx_frags().
+Unlike __ieee80211_tx(), ieee80211_tx_frags() does not clear control.sta when
+!sta->uploaded, so it passes the unuploaded station directly to drv_tx(),
+triggering WARN_ON(sp->magic != HWSIM_STA_MAGIC) in mac80211_hwsim_tx().
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=aff609de9ebd785bf4b2
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+aff609de9ebd785bf4b2@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d5edb9ae8d56 ("wifi: mac80211: mesh fast xmit support")
+
+------------[ cut here ]------------
+sp->magic != HWSIM_STA_MAGIC
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline], CPU#3: syz.4.372/7189
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline], CPU#3: syz.4.372/7189
+WARNING: drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 at mac80211_hwsim_tx+0x1f17/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2248, CPU#3: syz.4.372/7189
+Modules linked in:
+CPU: 3 UID: 0 PID: 7189 Comm: syz.4.372 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:258 [inline]
+RIP: 0010:hwsim_check_sta_magic drivers/net/wireless/virtual/mac80211_hwsim_main.c:255 [inline]
+RIP: 0010:mac80211_hwsim_tx+0x1f17/0x2a20 drivers/net/wireless/virtual/mac80211_hwsim_main.c:2248
+Code: b6 58 1b 89 de e8 29 15 90 fa 84 db 0f 85 e5 ee ff ff e8 0c 1b 90 fa c7 44 24 38 0f 00 00 00 e9 0c ff ff ff e8 fa 1a 90 fa 90 <0f> 0b 90 e9 7c e5 ff ff 48 8b 44 24 10 48 05 88 04 00 00 48 89 44
+RSP: 0018:ffffc900217e6f58 EFLAGS: 00010283
+RAX: 00000000000002d5 RBX: 0000000000000000 RCX: ffffc90038000000
+RDX: 0000000000080000 RSI: ffffffff877f30e6 RDI: 0000000000000005
+RBP: ffff888071fbed90 R08: 000000006d537749 R09: 0000000000000000
+R10: 0000000000000001 R11: 0000000000000000 R12: 0000000000000000
+R13: ffffc900217e7110 R14: ffff88805c9732c0 R15: ffff88804f1b0f00
+FS:  0000000000000000(0000) GS:ffff88809553e000(0063) knlGS:00000000f541db40
+CS:  0010 DS: 002b ES: 002b CR0: 0000000080050033
+CR2: 000000000c327ea8 CR3: 000000006d2ba000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ drv_tx net/mac80211/driver-ops.h:38 [inline]
+ ieee80211_tx_frags+0x5c9/0xa70 net/mac80211/tx.c:1810
+ __ieee80211_xmit_fast+0x834/0x2b70 net/mac80211/tx.c:3894
+ ieee80211_mesh_xmit_fast+0xbc1/0x1260 net/mac80211/mesh.c:823
+ __ieee80211_subif_start_xmit+0xb36/0x16a0 net/mac80211/tx.c:4484
+ ieee80211_subif_start_xmit+0xf8/0x7c0 net/mac80211/tx.c:4741
+ __netdev_start_xmit include/linux/netdevice.h:5471 [inline]
+ netdev_start_xmit include/linux/netdevice.h:5480 [inline]
+ xmit_one net/core/dev.c:4072 [inline]
+ dev_hard_start_xmit+0x121/0x760 net/core/dev.c:4088
+ __dev_queue_xmit+0x1bef/0x48d0 net/core/dev.c:5104
+ dev_queue_xmit include/linux/netdevice.h:3485 [inline]
+ packet_xmit+0x24b/0x320 net/packet/af_packet.c:277
+ packet_snd net/packet/af_packet.c:3179 [inline]
+ packet_sendmsg+0x32eb/0x5010 net/packet/af_packet.c:3211
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ sock_write_iter+0x560/0x5d0 net/socket.c:1267
+ new_sync_write fs/read_write.c:580 [inline]
+ vfs_write+0x6af/0x1040 fs/read_write.c:672
+ ksys_write+0x1f8/0x250 fs/read_write.c:724
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x14d/0x8e0 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x32/0x70 arch/x86/entry/syscall_32.c:311
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+RIP: 0023:0xf702efbc
+Code: d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 c3 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 2e 8d b4 26 00 00 00 00 8d b4 26 00 00 00 00 58 b8
+RSP: 002b:00000000f541d50c EFLAGS: 00000292 ORIG_RAX: 0000000000000004
+RAX: ffffffffffffffda RBX: 0000000000000005 RCX: 0000000080000e40
+RDX: 000000000000000e RSI: 0000000000000000 RDI: 0000000000000000
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 0000000000000000 R14: 0000000000000000 R15: 0000000000000000
+ </TASK>
+----------------
+Code disassembly (best guess):
+   0:	d2 74 05 c1          	shlb   %cl,-0x3f(%rbp,%rax,1)
+   4:	e8 0c 89 02 8b       	call   0x8b028915
+   9:	5d                   	pop    %rbp
+   a:	fc                   	cld
+   b:	31 c0                	xor    %eax,%eax
+   d:	c9                   	leave
+   e:	c3                   	ret
+   f:	90                   	nop
+  10:	90                   	nop
+  11:	90                   	nop
+  12:	90                   	nop
+  13:	90                   	nop
+  14:	90                   	nop
+  15:	90                   	nop
+  16:	90                   	nop
+  17:	90                   	nop
+  18:	90                   	nop
+  19:	90                   	nop
+  1a:	90                   	nop
+  1b:	90                   	nop
+  1c:	90                   	nop
+  1d:	90                   	nop
+  1e:	0f 1f 00             	nopl   (%rax)
+  21:	51                   	push   %rcx
+  22:	52                   	push   %rdx
+  23:	55                   	push   %rbp
+  24:	89 e5                	mov    %esp,%ebp
+  26:	0f 34                	sysenter
+  28:	cd 80                	int    $0x80
+* 2a:	5d                   	pop    %rbp <-- trapping instruction
+  2b:	5a                   	pop    %rdx
+  2c:	59                   	pop    %rcx
+  2d:	c3                   	ret
+  2e:	90                   	nop
+  2f:	2e 8d b4 26 00 00 00 	cs lea 0x0(%rsi,%riz,1),%esi
+  36:	00
+  37:	8d b4 26 00 00 00 00 	lea    0x0(%rsi,%riz,1),%esi
+  3e:	58                   	pop    %rax
+  3f:	b8                   	.byte 0xb8
+
+
 ---
-RFC because of one question: should the frames that could not be
-moved stay on the path, as here, or be dropped with
-mesh_path_discard_frame()? Keeping them matches the copy case and
-the case with no active gate. Dropping them is what the gate's full
-queue asks for. I can send either.
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Tested on wireless-next 73726e7bf8e6 and on v7.4-rc4 in a KVM guest:
-three mac80211_hwsim radios, with one or two active gates, a sender
-whose destination is never resolved, and kmemleak.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-The other early exits need a debug patch that fails the n-th copy or
-fills the gate's queue first. With it, the unpatched kernel leaves 1
-to 10 frames behind and the patched kernel requeues the remaining
-frames. Without injection, about 17,000 moves on 4 CPUs (v7.4-rc4)
-left nothing behind.
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-A patch from August touches the same loop and is not in
-wireless-next. It frees the copy when prepare_for_gate() fails and
-does not change the early exits. The two apply in either order.
-https://lore.kernel.org/linux-wireless/20260822165117.34396-1-a.jahangirzad@gmail.com/
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-What I may have wrong:
-- The lock is dropped during the walk, so frames queued meanwhile
-  plus the remainder can exceed MESH_FRAME_QUEUE_LEN. The copy case
-  can already do this.
-- Freeing the remainder with kfree_skb() would be simpler. I did not
-  do that because it skips the TX status handling.
-- I have only run this on hwsim.
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch, the tests and this message.
-
- net/mac80211/mesh_pathtbl.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
-
-diff --git a/net/mac80211/mesh_pathtbl.c b/net/mac80211/mesh_pathtbl.c
-index 3b8ce601589a..ca70d3f0cd73 100644
---- a/net/mac80211/mesh_pathtbl.c
-+++ b/net/mac80211/mesh_pathtbl.c
-@@ -177,7 +177,7 @@ static void prepare_for_gate(struct sk_buff *skb, char *dst_addr,
-  * @gate_mpath: An active mpath the frames will be sent to (i.e. the gate)
-  * @from_mpath: The failed mpath
-  * @copy: When true, copy all the frames to the new mpath queue.  When false,
-- * move them.
-+ * move them.  Frames that could not be moved stay on @from_mpath.
-  *
-  * This function is used to transfer or copy frames from an unresolved mpath to
-  * a gate mpath.  The function also adds the Address Extension field and
-@@ -231,9 +231,6 @@ static void mesh_path_move_to_queue(struct mesh_path *gate_mpath,
- 	mpath_dbg(gate_mpath->sdata, "Mpath queue for gate %pM has %d frames\n",
- 		  gate_mpath->dst, skb_queue_len(&gate_mpath->frame_queue));
- 
--	if (!copy)
--		return;
--
- 	spin_lock_irqsave(&from_mpath->frame_queue.lock, flags);
- 	skb_queue_splice(&failq, &from_mpath->frame_queue);
- 	spin_unlock_irqrestore(&from_mpath->frame_queue.lock, flags);
-@@ -978,12 +975,13 @@ void mesh_path_tx_pending(struct mesh_path *mpath)
- /**
-  * mesh_path_send_to_gates - sends pending frames to all known mesh gates
-  *
-- * @mpath: mesh path whose queue will be emptied
-+ * @mpath: mesh path whose pending frames are sent to the gates
-  *
-  * If there is only one gate, the frames are transferred from the failed mpath
-  * queue to that gate's queue.  If there are more than one gates, the frames
-  * are copied from each gate to the next.  After frames are copied, the
-- * mpath queues are emptied onto the transmission queue.
-+ * mpath queues are emptied onto the transmission queue.  Frames that could
-+ * not be transferred stay on @mpath.
-  *
-  * Returns: 0 on success, -EHOSTUNREACH
-  */
--- 
-2.56.0
-
+If you want to undo deduplication, reply with:
+#syz undup
