@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798216295;
-	b=iPIfwn91BP4kOJX3ZsKXzGE4mO/IDgYKlc8ihYLTBCkTZ8dTrrb1uSTk6LrRHvPaMLVm
-	 yUuF8RzdamVJr/rDbMyqFP4nwvprvWAQg1gUvY2ndMMi2T0iTlVfV4Mhh/e83Tjbx0BXe
-	 +JtIu6n8YIPnvw6D2LZKc4fUiqS8PgTW/zNsDJHTTVAhfLCbUo97Xa3+9kqbc7oy70xZP
-	 o3Q8JQ0jtYOe8lJnLyDRoUFHBPCWl53hbsLvR7VxsUIRLmMk9McCJBFfVtgveRpOnrTYo
-	 Lem30DdeK8dKHgibKtJ8SA0dWQp/1n+zREC1tiWwgfqXEnKCMYdC8NEBZQqe6hnKeyA==
+	t=1798216300;
+	b=O/hlRPWuL7FdDi79OfNUyYn82Q3QvEfXYP2lY57a5zKpqduZbCLmu2BJ+lJj0gQnBgLN
+	 fKQBp05YY3QYFHLqvBOpTY7d6wRCaNnCOLmK/NYVMdTdH3mtcA8cCecCZhtlWjQM34QMu
+	 UgdgqM88+M4CrhB+Nqq+X3WnCRLoSkc+qIYXYkXIBJscG7tUh7GvWxtlzdNzTe9ZAy/C9
+	 /4/63VABmQQqhjfTtE4z/xfA2ZVIVTJV1jObeQM3MG8aZIxHMRdTNjcgnKxUYU9rjlh1/
+	 C3aGvVC+cnVk8CTy4In1HngL6nojS6ld+egkSlm2x0qRYkIKFpdqDgAda/f04Bs8SYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798216295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216300;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ECIEeXw5lZ8BFOzNI8usJ1xTGCtylqDT+FvDGR4RRo8=;
-	b=MHIu7BwyXFkDZBNR47F2jRcUdwzgd0pxRcrargl7Wl4qIxyR+uXnVKMq9jO94t3w/W3n
-	 T3rIUG+XPIDUFdy+WOqBZPGGQtltEbruKWdOFPFHUKNSe1CS2jm12e1Q8cDS1ttATBwsU
-	 G2tDtjaPxJaw5SwBEBiKhlTqySTaBoZklEfbvP3NjNNXnQco9ZJfwg04T4DXaLjGHbxky
-	 bOLSfHMeD2GRYTz8afagmUPcEC/GG02qgImMradPCsN+O96BXwkfWqnUwClK7h2P6ZLPP
-	 D0oEtqJBycldkf7wSkpiCgdxj0dQy4KT5j3qTTKT0dqaov05wg2fNJ5GSVahSSjXv7w==
+	bh=AD/36EEFSo7OuayJIehTu7WbP3+Ew0btxSt5rgePcUY=;
+	b=Zd5dUUWgew0y5Z3oTTv1YLoytylK3m/h1KFuDdf4tXvnsb08iXqmwiaqybk0tXZMmRXz
+	 7qb0lKfRUDbciQHEYcuSZeh+Z2fRFJdaT1tGg26F1r1MQOIFFSeLdv8Os37lGvtVHHSOF
+	 qsj6L/pTsX44QWqgvt2HDdUi8gw3vooUeayMjY6TzrOeRFkLRk5VltiMwpPCmh3sB9faN
+	 5HKSG4GWGgf3QrjJb1xdjxk7nPDn5csNWHpU4LL7tIQDNogx3f1qRzjjIBo4W5MdDzJZK
+	 vZP5OqA0ygR7CMTy/fAF159SObf8ZehTUFLCA+os3fyciP1/6D+vdyUPc68wHByNk9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHWU5arH;
-	arc=none smtp.remote-ip=95.215.58.1
-Received: from out-1.mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeAOaQBa;
+	arc=none smtp.remote-ip=91.218.175.64
+Received: from out-64.mta0.migadu.com (out-64.mta0.migadu.com [91.218.175.64])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A1A606A321
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 16:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A1A606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45493606A31F
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 16:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45493606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHWU5arH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jeAOaQBa
 X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wvDx6N44BXIcU/WFFbOtyLoTtSi1Erhflgno3hAbP0Q=;
+DKIM-Signature: a=rsa-sha256; bh=DErnM78hVlAJEu4gMshqR3cGEPVAiUfONDMGvK1NBao=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798216292; v=1; x=1798821092;
- b=oHWU5arHWHufIScfJKwpcRdEzLuXWygs1L0nufXowM2tSA89MZT4Kem1EUSPWt84gnGD9jOx
- ilEp15plUx+7MLskjKZ3tlpbA+4dhl41npQSonu12Mq/ioH0GMmm/BTBv00//34xasn8z7xCrly
- cTf1zJtkhva55YZ1P4G2Ulmc=
+ t=1798216297; v=1; x=1798821097;
+ b=jeAOaQBaIrF+Td3zVpwDUxQINbQXOplymeFQmYD7/SkrzrZMVKMd5awerNvuXLQsITNn7h4V
+ XRbnO4MROUopY5L2jTd7LiaI7wC4PEMrfv6mOZeuaSzZnIjON5mkNjnwMluEcZ6Ooympzz4f3aC
+ 0ck5HZs+DLbjB51mXcQcedus=
 X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e51c3612960d1149;
-	Fri, 25 Dec 2026 16:31:32 +0000
-X-Mizu-Trace-ID: e51c3612960d1149
+Received: by smtp.migadu.com with ESMTPS id 41a5f65fc0224418;
+	Fri, 25 Dec 2026 16:31:37 +0000
+X-Mizu-Trace-ID: 41a5f65fc0224418
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>
@@ -55,9 +55,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Trijal Saha <trijalsaha2012@gmail.com>,
 	Marcus Ramberg <marcus@means.no>,
 	Luka Gejak <luka.gejak@linux.dev>
-Subject: [PATCH wireless-next 03/15] wifi: brcmfmac: pcie: support version 9 of the shared structure
-Date: Fri, 25 Dec 2026 17:30:51 +0100
-Message-ID: <20261225163108.685822-4-luka.gejak@linux.dev>
+Subject: [PATCH wireless-next 04/15] wifi: brcmfmac: pcie: wait for the complete shared structure
+Date: Fri, 25 Dec 2026 17:30:52 +0100
+Message-ID: <20261225163108.685822-5-luka.gejak@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261225163108.685822-1-luka.gejak@linux.dev>
 References: <20261225163108.685822-1-luka.gejak@linux.dev>
@@ -74,16 +74,15 @@ Content-Transfer-Encoding: 8bit
 
 From: Trijal Saha <trijalsaha2012@gmail.com>
 
-The firmware of the BCM4390 uses version 9 of the shared structure, but
-the driver only accepts versions 5 to 7. The fields that the driver uses
-are the same, so accept versions 5 to 9. Version 8 adds a third host
-capability word, all optional, so set it to 0.
+The BCM4390 firmware publishes the address of a shared structure twice.
+The first structure appears after about 30 ms and has no ring info. The
+complete one follows after about 900 ms at another address. The driver
+takes the first one, and then uses its invalid ring info address to set
+up the rings.
 
-With ring indices in host memory, this firmware can act on a doorbell
-before the new index has arrived by DMA, and then misses messages. Use
-these doorbells for the read index of the completion rings too. They
-number the flow rings after all common rings, so change the ids of the
-flow rings, and refuse more rings than the doorbell can address.
+Read the address again until it belongs to a structure whose ring info
+is completely in device memory, and fail if there is none before the
+timeout.
 
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 Co-developed-by: Marcus Ramberg <marcus@means.no>
@@ -91,220 +90,119 @@ Signed-off-by: Marcus Ramberg <marcus@means.no>
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 ---
- .../broadcom/brcm80211/brcmfmac/pcie.c        | 101 ++++++++++++++----
- 1 file changed, 82 insertions(+), 19 deletions(-)
+ .../broadcom/brcm80211/brcmfmac/pcie.c        | 73 +++++++++++++++++--
+ 1 file changed, 68 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index 38016e177572..918e32a79a32 100644
+index 918e32a79a32..e0a1adcf3649 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2014 Broadcom Corporation
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/firmware.h>
-@@ -222,8 +223,10 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
- 						 BRCMF_PCIE_64_MB_INT_D2H7_DB1)
- 
- #define BRCMF_PCIE_SHARED_VERSION_7		7
-+#define BRCMF_PCIE_SHARED_VERSION_8		8
-+#define BRCMF_PCIE_SHARED_VERSION_9		9
- #define BRCMF_PCIE_MIN_SHARED_VERSION		5
--#define BRCMF_PCIE_MAX_SHARED_VERSION		BRCMF_PCIE_SHARED_VERSION_7
-+#define BRCMF_PCIE_MAX_SHARED_VERSION		BRCMF_PCIE_SHARED_VERSION_9
- #define BRCMF_PCIE_SHARED_VERSION_MASK		0x00FF
- #define BRCMF_PCIE_SHARED_DMA_INDEX		0x10000
- #define BRCMF_PCIE_SHARED_DMA_2B_IDX		0x100000
-@@ -251,6 +254,7 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
- #define BRCMF_SHARED_DMA_RINGUPD_ADDR_OFFSET	68
- #define BRCMF_SHARED_HOST_CAP_OFFSET		84
- #define BRCMF_SHARED_HOST_CAP2_OFFSET		112
-+#define BRCMF_SHARED_HOST_CAP3_OFFSET		116
- 
- #define BRCMF_RING_H2D_RING_COUNT_OFFSET	0
- #define BRCMF_RING_D2H_RING_COUNT_OFFSET	1
-@@ -282,6 +286,15 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
- #define BRCMF_H2D_HOST_D0_INFORM_IN_USE		0x00000008
- #define BRCMF_H2D_HOST_D0_INFORM		0x00000010
- 
-+#define BRCMF_H2D_DB_IDX			GENMASK(15, 0)
-+#define BRCMF_H2D_DB_RING			GENMASK(23, 16)
-+/*
-+ * The high byte of a version 9 doorbell selects the index: 0xdd for the
-+ * read index and 0xff for the write index.
-+ */
-+#define BRCMF_H2D_DB_RD_IDX			0xdd000000
-+#define BRCMF_H2D_DB_WR_IDX			0xff000000
-+
- #define BRCMF_PCIE_MBDATA_TIMEOUT		msecs_to_jiffies(2000)
- 
- #define BRCMF_PCIE_CFGREG_STATUS_CMD		0x4
-@@ -397,7 +410,7 @@ struct brcmf_pcie_ringbuf {
- 	u32 w_idx_addr;
- 	u32 r_idx_addr;
- 	struct brcmf_pciedev_info *devinfo;
--	u8 id;
-+	u16 id;
+@@ -121,6 +121,7 @@ static const struct brcmf_firmware_mapping brcmf_pcie_fwnames[] = {
  };
  
- /**
-@@ -1242,6 +1255,40 @@ static void brcmf_pcie_release_irq(struct brcmf_pciedev_info *devinfo)
+ #define BRCMF_PCIE_FW_UP_TIMEOUT		5000 /* msec */
++#define BRCMF_PCIE_FW_UP_POLL_MS		50 /* msec */
+ 
+ #define BRCMF_PCIE_REG_MAP_SIZE			(32 * 1024)
+ 
+@@ -2176,6 +2177,57 @@ static void brcmf_pcie_init_tcm_window(struct brcmf_pciedev_info *devinfo)
+ 		  ramend);
  }
  
- 
-+static bool brcmf_pcie_db_has_index(struct brcmf_pciedev_info *devinfo)
++static bool brcmf_pcie_is_ram_range(struct brcmf_pciedev_info *devinfo,
++				    u32 addr, u32 len)
 +{
-+	return devinfo->shared.version >= BRCMF_PCIE_SHARED_VERSION_9 &&
-+	       devinfo->dma_idx_sz;
++	u32 offset;
++
++	if (addr < devinfo->ci->rambase)
++		return false;
++
++	offset = addr - devinfo->ci->rambase;
++
++	return offset < devinfo->ci->ramsize &&
++	       len <= devinfo->ci->ramsize - offset;
 +}
 +
-+static bool brcmf_pcie_is_d2h_ring(struct brcmf_pcie_ringbuf *ring)
++/* Newer firmware publishes a structure without ring info first */
++static bool brcmf_pcie_shared_ready(struct brcmf_pciedev_info *devinfo,
++				    u32 sharedram_addr)
 +{
-+	return ring->id >= BRCMF_NROF_H2D_COMMON_MSGRINGS &&
-+	       ring->id < BRCMF_NROF_COMMON_MSGRINGS;
-+}
++	u32 addr;
++	u32 flags;
++	u32 size;
 +
-+static void brcmf_pcie_ring_doorbell(struct brcmf_pciedev_info *devinfo,
-+				     u32 value)
-+{
-+	u32 reg = BRCMF_PCIE_PCIE2REG_H2D_MAILBOX_0;
++	if (!brcmf_pcie_is_ram_range(devinfo, sharedram_addr, sizeof(flags)))
++		return false;
 +
-+	if (devinfo->shared.flags & BRCMF_PCIE_SHARED_DAR)
-+		reg = BRCMF_PCIE_64_PCIE2REG_H2D_MAILBOX_0;
-+
-+	/* iowrite32() orders this after the index in host memory */
-+	brcmf_pcie_write_pcie32(devinfo, reg, value);
-+}
-+
-+static void brcmf_pcie_ring_index_doorbell(struct brcmf_pcie_ringbuf *ring,
-+					   u32 type, u16 index)
-+{
-+	u32 value = type;
-+
-+	value |= FIELD_PREP(BRCMF_H2D_DB_RING, ring->id);
-+	value |= FIELD_PREP(BRCMF_H2D_DB_IDX, index);
-+	brcmf_pcie_ring_doorbell(ring->devinfo, value);
-+}
-+
- static int brcmf_pcie_ring_mb_write_rptr(void *ctx)
- {
- 	struct brcmf_pcie_ringbuf *ring = (struct brcmf_pcie_ringbuf *)ctx;
-@@ -1251,11 +1298,15 @@ static int brcmf_pcie_ring_mb_write_rptr(void *ctx)
- 	if (devinfo->state != BRCMFMAC_PCIE_STATE_UP)
- 		return -EIO;
- 
--	brcmf_dbg(PCIE, "W r_ptr %d (%d), ring %d\n", commonring->r_ptr,
--		  commonring->w_ptr, ring->id);
-+	brcmf_dbg(PCIE, "ring %u W r_ptr %u (w_ptr %u)\n", ring->id,
-+		  commonring->r_ptr, commonring->w_ptr);
- 
- 	devinfo->write_ptr(devinfo, ring->r_idx_addr, commonring->r_ptr);
- 
-+	if (brcmf_pcie_db_has_index(devinfo) && brcmf_pcie_is_d2h_ring(ring))
-+		brcmf_pcie_ring_index_doorbell(ring, BRCMF_H2D_DB_RD_IDX,
-+					       commonring->r_ptr);
-+
- 	return 0;
- }
- 
-@@ -1269,8 +1320,8 @@ static int brcmf_pcie_ring_mb_write_wptr(void *ctx)
- 	if (devinfo->state != BRCMFMAC_PCIE_STATE_UP)
- 		return -EIO;
- 
--	brcmf_dbg(PCIE, "W w_ptr %d (%d), ring %d\n", commonring->w_ptr,
--		  commonring->r_ptr, ring->id);
-+	brcmf_dbg(PCIE, "ring %u W w_ptr %u (r_ptr %u)\n", ring->id,
-+		  commonring->w_ptr, commonring->r_ptr);
- 
- 	devinfo->write_ptr(devinfo, ring->w_idx_addr, commonring->w_ptr);
- 
-@@ -1282,17 +1333,18 @@ static int brcmf_pcie_ring_mb_ring_bell(void *ctx)
- {
- 	struct brcmf_pcie_ringbuf *ring = (struct brcmf_pcie_ringbuf *)ctx;
- 	struct brcmf_pciedev_info *devinfo = ring->devinfo;
--	u32 reg;
- 
- 	if (devinfo->state != BRCMFMAC_PCIE_STATE_UP)
- 		return -EIO;
- 
--	brcmf_dbg(PCIE, "RING !\n");
--	reg = devinfo->shared.flags & BRCMF_PCIE_SHARED_DAR ?
--		BRCMF_PCIE_64_PCIE2REG_H2D_MAILBOX_0 :
--		BRCMF_PCIE_PCIE2REG_H2D_MAILBOX_0;
--	/* Any arbitrary value will do, lets use 1 */
--	brcmf_pcie_write_pcie32(devinfo, reg, 1);
-+	brcmf_dbg(PCIE, "ring %u ring bell\n", ring->id);
-+	if (brcmf_pcie_db_has_index(devinfo)) {
-+		brcmf_pcie_ring_index_doorbell(ring, BRCMF_H2D_DB_WR_IDX,
-+					       ring->commonring.w_ptr);
-+	} else {
-+		/* Any arbitrary value will do, lets use 1 */
-+		brcmf_pcie_ring_doorbell(devinfo, 1);
++	flags = brcmf_pcie_read_tcm32(devinfo, sharedram_addr);
++	switch (flags & BRCMF_PCIE_SHARED_VERSION_MASK) {
++	case 5:
++		size = BRCMF_SHARED_RING_INFO_ADDR_OFFSET + sizeof(u32);
++		break;
++	case 6:
++	case 7:
++		size = BRCMF_SHARED_HOST_CAP2_OFFSET + sizeof(u32);
++		break;
++	case 8:
++	case 9:
++		size = BRCMF_SHARED_HOST_CAP3_OFFSET + sizeof(u32);
++		break;
++	default:
++		return false;
 +	}
- 
- 	return 0;
- }
-@@ -1309,8 +1361,8 @@ static int brcmf_pcie_ring_mb_update_rptr(void *ctx)
- 
- 	commonring->r_ptr = devinfo->read_ptr(devinfo, ring->r_idx_addr);
- 
--	brcmf_dbg(PCIE, "R r_ptr %d (%d), ring %d\n", commonring->r_ptr,
--		  commonring->w_ptr, ring->id);
-+	brcmf_dbg(PCIE, "ring %u R r_ptr %u (w_ptr %u)\n", ring->id,
-+		  commonring->r_ptr, commonring->w_ptr);
- 
- 	return 0;
- }
-@@ -1327,8 +1379,8 @@ static int brcmf_pcie_ring_mb_update_wptr(void *ctx)
- 
- 	commonring->w_ptr = devinfo->read_ptr(devinfo, ring->w_idx_addr);
- 
--	brcmf_dbg(PCIE, "R w_ptr %d (%d), ring %d\n", commonring->w_ptr,
--		  commonring->r_ptr, ring->id);
-+	brcmf_dbg(PCIE, "ring %u R w_ptr %u (r_ptr %u)\n", ring->id,
-+		  commonring->w_ptr, commonring->r_ptr);
- 
- 	return 0;
- }
-@@ -1476,7 +1528,15 @@ static int brcmf_pcie_init_ringbuffers(struct brcmf_pciedev_info *devinfo)
- 		max_completionrings = BRCMF_NROF_D2H_COMMON_MSGRINGS;
- 	}
- 	if (max_flowrings > 512) {
--		brcmf_err(bus, "invalid max_flowrings(%d)\n", max_flowrings);
-+		brcmf_err(bus, "invalid max_flowrings(%u)\n", max_flowrings);
-+		return -EIO;
-+	}
++	if (!brcmf_pcie_is_ram_range(devinfo, sharedram_addr, size))
++		return false;
 +
-+	if (brcmf_pcie_db_has_index(devinfo) &&
-+	    max_flowrings + BRCMF_NROF_COMMON_MSGRINGS - 1 >
-+	    FIELD_MAX(BRCMF_H2D_DB_RING)) {
-+		brcmf_err(bus, "too many flowrings for the doorbell (%u)\n",
-+			  max_flowrings);
- 		return -EIO;
- 	}
++	addr = sharedram_addr + BRCMF_SHARED_RING_INFO_ADDR_OFFSET;
++	addr = brcmf_pcie_read_tcm32(devinfo, addr);
++
++	return brcmf_pcie_is_ram_range(devinfo, addr,
++				       sizeof(struct brcmf_pcie_dhi_ringinfo));
++}
++
+ static int brcmf_pcie_download_fw_nvram(struct brcmf_pciedev_info *devinfo,
+ 					const struct firmware *fw,
+ 					const struct firmware *fwsig,
+@@ -2251,9 +2303,15 @@ static int brcmf_pcie_download_fw_nvram(struct brcmf_pciedev_info *devinfo,
  
-@@ -1585,7 +1645,7 @@ static int brcmf_pcie_init_ringbuffers(struct brcmf_pciedev_info *devinfo)
- 	for (i = 0; i < max_flowrings; i++) {
- 		ring = &rings[i];
- 		ring->devinfo = devinfo;
--		ring->id = i + BRCMF_H2D_MSGRING_FLOWRING_IDSTART;
-+		ring->id = i + BRCMF_NROF_COMMON_MSGRINGS;
- 		brcmf_commonring_register_cb(&ring->commonring,
- 					     brcmf_pcie_ring_mb_ring_bell,
- 					     brcmf_pcie_ring_mb_update_rptr,
-@@ -1912,6 +1972,9 @@ brcmf_pcie_init_share_ram_info(struct brcmf_pciedev_info *devinfo,
- 		brcmf_pcie_write_tcm32(devinfo, sharedram_addr +
- 				       BRCMF_SHARED_HOST_CAP2_OFFSET, 0);
+ 	brcmf_dbg(PCIE, "Wait for FW init\n");
+ 	sharedram_addr = sharedram_addr_written;
+-	loop_counter = BRCMF_PCIE_FW_UP_TIMEOUT / 50;
+-	while ((sharedram_addr == sharedram_addr_written) && (loop_counter)) {
+-		msleep(50);
++	/*
++	 * Re-read the address marker at ramsize - 4 on every iteration: the
++	 * firmware updates it when it publishes the shared structure.
++	 */
++	loop_counter = BRCMF_PCIE_FW_UP_TIMEOUT / BRCMF_PCIE_FW_UP_POLL_MS;
++	while (loop_counter &&
++	       (sharedram_addr == sharedram_addr_written ||
++		!brcmf_pcie_shared_ready(devinfo, sharedram_addr))) {
++		msleep(BRCMF_PCIE_FW_UP_POLL_MS);
+ 		sharedram_addr = brcmf_pcie_read_ram32(devinfo,
+ 						       devinfo->ci->ramsize -
+ 						       4);
+@@ -2264,13 +2322,18 @@ static int brcmf_pcie_download_fw_nvram(struct brcmf_pciedev_info *devinfo,
+ 		err = -ENODEV;
+ 		goto fail;
  	}
-+	if (shared->version >= BRCMF_PCIE_SHARED_VERSION_8)
-+		brcmf_pcie_write_tcm32(devinfo, sharedram_addr +
-+				       BRCMF_SHARED_HOST_CAP3_OFFSET, 0);
+-	if (sharedram_addr < devinfo->ci->rambase ||
+-	    sharedram_addr >= devinfo->ci->rambase + devinfo->ci->ramsize) {
++	if (!brcmf_pcie_is_ram_range(devinfo, sharedram_addr, sizeof(u32))) {
+ 		brcmf_err(bus, "Invalid shared RAM address 0x%08x\n",
+ 			  sharedram_addr);
+ 		err = -ENODEV;
+ 		goto fail;
+ 	}
++	if (!brcmf_pcie_shared_ready(devinfo, sharedram_addr)) {
++		brcmf_err(bus, "Shared structure at 0x%08x has no ring info\n",
++			  sharedram_addr);
++		err = -ENODEV;
++		goto fail;
++	}
+ 	brcmf_dbg(PCIE, "Shared RAM addr: 0x%08x\n", sharedram_addr);
  
- 	brcmf_dbg(PCIE, "max rx buf post %d, rx dataoffset %d\n",
- 		  shared->max_rxbufpost, shared->rx_dataoffset);
+ 	return (brcmf_pcie_init_share_ram_info(devinfo, sharedram_addr));
 -- 
 2.56.1
 
