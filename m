@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798216305;
-	b=PjJ/5zI31jOmlJCxgnKNjT9PhozKAEInO2pvRf8rlLPXUkS8NiuYBqbIwdjOUIjr0ot9
-	 XO6eCs2TJHeV44PWsHHRionNKpEFx1nj9fYmefPu+HH8n2nQ0+O7KSTHhJU2ESZ+QoUfy
-	 dhwme9O9rybibCpL/ooSU6iTF5Vx21sP3eFKsuXTFh/pVhgkisAMOlS5wkMzE5J+K0Jxa
-	 4sfBBQaTQ5bH1X6uWgssghx/SvoQaS7J7+aivB9uhgFfjxw6GpNv/23kuW2EOb7zlVOI8
-	 7Ajbg4BhL8BwIhAj899IVhLvFkitKpzoPq8Wsl1eG0RkX41EpxrcVzUDrgBkvjO1CjA==
+	t=1798216306;
+	b=eoG79OVT7TUWVmUFkY5FkMrkrXtDzOuiYChNnfbt9TIhvyPibak2LkzZIEoqnE9b4+Cj
+	 BAk00cw7TP1cN89Ym3pNyDYh/OOS8lO8nB7BSbkLS7zykGjncO6VHn/BMSCVkoAoa5xAU
+	 EOxmndttgXXmeyz1NRhudZt9hNpdHmPQNdjiXGyp3FZwARRlPoffYNNb6Gcbt1NoYSR2r
+	 Bq7MABAVHmz6sl+qN+eq6Yuf5Z+r9TNMHEqog5G8pCg3HQitv3c7O2E1PTryQjCL25774
+	 LGRKFN73CdxGF5PxAXsF6PwvkxNh0axj5P2tmDSguG5BBAjiZknrJiTYpXGIRD6Zg1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798216305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216306;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=rkuJ+u5FzToJAvh8yWsJggakG94d2eB5IT65IqbEnrI=;
-	b=2TCtPwBMZuuyhM8eQz8Wr6XhKbwOg6ANtCjWid0Yd9fyrZZTOnUHXVer2yuCpjHg2pfQ
-	 DdcUxo4NPHH+FSyoMJAixR7hAGSLuhuToiSXrRw6LlZjZogjHAAUsjS1Uzb/0GYKPVHw4
-	 ybaHbZFsyISGTnpTpJHOZqDbhbiU2eoh63NA0xUBV5atRptU7PkDG4yvaCoIV6YplJB6l
-	 2OFdcAUsb+9nVkbIPEyo6wiIDr4iObKjp6CmvSxSrIOCnEvVsu+ClPkyqsf8diqnDVsZu
-	 TlYvJQ7Sq+jggWJyr1F4xS2D++s9xRpuqa9Rjhwqx88xjRtI6QsXOPAJTc2HHM3b01w==
+	bh=M2PJF/toSQzR6CUJKtqtEcite4CS9p+Qavgv9N1M8Wg=;
+	b=JUvh+kvi3U3cPhgBEnN3mIjvG+uz6j79QwWay0MnFukXJFsdxoHYcDH7ve/zrInsaR4/
+	 NFvuosptllZwe3GQyEvH3Ssc2fsZfQPTjr1uwHyons646HuxVR2vRyltTFT9j9bOlHh7c
+	 FirQI9dgVte66TsFbNZh8dcJZrbcis1GypErbw31MGqSCozwGtdti8y3cVlBd5bGA3LXL
+	 Yhx+WrqfZVhl+LQl3qgZlkiXPUoDBS4l2eGb+IU+Gbwjwk2licKQgdR21XEeagfYyqwsc
+	 uYZnu2m1oFsJBP3CPxtsE8+lRGKgJ5pIf+1d29lby7dkSwhamrIjsSJKwTJb2jxaPtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wfjU1PzT;
-	arc=none smtp.remote-ip=95.215.58.9
-Received: from out-9.mta1.migadu.com (out-9.mta1.migadu.com [95.215.58.9])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fanxYpfH;
+	arc=none smtp.remote-ip=95.215.58.11
+Received: from out-11.mta1.migadu.com (out-11.mta1.migadu.com [95.215.58.11])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7358606A333
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 16:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7358606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9115B606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 16:31:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9115B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wfjU1PzT
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fanxYpfH
 X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bNPFknr3lEfgRLXZvOsGftxjcyg2OyVY2KNfGhNun1c=;
+DKIM-Signature: a=rsa-sha256; bh=AZSaatRXQbMetZkfBoXQsJOn4bvMnJ4OQJGpYVktn0A=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
  t=1798216303; v=1; x=1798821103;
- b=wfjU1PzTKbHKT00eOmpMMhHKDgQ9jimE0sxom6+PAOmfUi4Q4NCSF3BXHKoRw0T6Vl/uFWhH
- ZF8iLbmXV/OZPsUITP4m0Hk4fd+QerZg3SUPXvBPMFR7C87wK19fmJZMu3mBfOGQYYSurc+/Dsw
- 2xvRldkvjcGARK4gFL6w54ss=
+ b=fanxYpfHKD+q80CR4Ef+AmfJmnc4jktqglDjJkXrjgk8TY3lsIbP/eSCaCcbWQjdxEkWZLGx
+ ZJ+kTbXPtZSt8MCFcuIUgPuxRR7Wc74WpDeW3i+HsuOeVeHt8GnfYxfwKC4duh8k2aGFHM6uipG
+ nhYpMkj4HocD+bE8GKesUhlo=
 X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id aee192e42b7d1f2a;
-	Fri, 25 Dec 2026 16:31:42 +0000
-X-Mizu-Trace-ID: aee192e42b7d1f2a
+Received: by smtp.migadu.com with ESMTPS id 9ccfa3c4905f004c;
+	Fri, 25 Dec 2026 16:31:43 +0000
+X-Mizu-Trace-ID: 9ccfa3c4905f004c
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>
@@ -55,9 +55,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Trijal Saha <trijalsaha2012@gmail.com>,
 	Marcus Ramberg <marcus@means.no>,
 	Luka Gejak <luka.gejak@linux.dev>
-Subject: [PATCH wireless-next 07/15] wifi: brcmfmac: pcie: enable link states only while the BCM4390 firmware runs
-Date: Fri, 25 Dec 2026 17:30:55 +0100
-Message-ID: <20261225163108.685822-8-luka.gejak@linux.dev>
+Subject: [PATCH wireless-next 08/15] wifi: brcmfmac: msgbuf: clear control messages before filling them in
+Date: Fri, 25 Dec 2026 17:30:56 +0100
+Message-ID: <20261225163108.685822-9-luka.gejak@linux.dev>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261225163108.685822-1-luka.gejak@linux.dev>
 References: <20261225163108.685822-1-luka.gejak@linux.dev>
@@ -74,22 +74,14 @@ Content-Transfer-Encoding: 8bit
 
 From: Trijal Saha <trijalsaha2012@gmail.com>
 
-The BCM4390 needs its firmware to leave L1. Without it, an access to the
-device may never complete and hangs the CPU, for example when the module
-is unloaded.
+Messages are built in place in the ring, and some of their fields are
+never written, so these keep what was in the slot before. The firmware
+of the BCM4390 uses these fields. It traps when it sets up the DMA of a
+new flow ring with old values, and it completes the wrong packets when
+it finds old flags in a transmit message.
 
-Disable all link states before the first access and before the device is
-reset or removed, and enable them when the firmware runs. Use
-pci_enable_link_state() for this because pci_disable_link_state() cannot
-be undone. Its return value does not tell whether L1 is off, as the ASPM
-policy can keep L1 enabled and pci_disable_link_state() also fails when
-L1 is already off. Read the link control register instead, and fail the
-probe or the reset if L1 is still enabled or the register cannot be
-read. On removal, leave the device alone in this case and only turn off
-its bus mastering, because its DMA buffers are freed. Enabling all
-states includes the L1 PM substates and clock power management, which
-takes the supply of the BCM4390 from 104 mW to 44 mW in a Pixel 9 Pro XL
-with the screen off.
+Clear transmit, flow ring create and delete, and ioctl messages before
+filling them in.
 
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 Co-developed-by: Marcus Ramberg <marcus@means.no>
@@ -97,189 +89,61 @@ Signed-off-by: Marcus Ramberg <marcus@means.no>
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 ---
- .../broadcom/brcm80211/brcmfmac/pcie.c        | 88 ++++++++++++++++---
- 1 file changed, 77 insertions(+), 11 deletions(-)
+ drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-index f3001b08676d..af2fed129888 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/pcie.c
-@@ -775,6 +775,45 @@ brcmf_pcie_select_core(struct brcmf_pciedev_info *devinfo, u16 coreid)
- }
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
+index 79c1891db597..0df23f35773a 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/msgbuf.c
+@@ -467,9 +467,9 @@ static int brcmf_msgbuf_tx_ioctl(struct brcmf_pub *drvr, int ifidx,
+ 	msgbuf->reqid++;
  
+ 	request = (struct msgbuf_ioctl_req_hdr *)ret_ptr;
++	memset(request, 0, sizeof(*request));
+ 	request->msg.msgtype = MSGBUF_TYPE_IOCTLPTR_REQ;
+ 	request->msg.ifidx = (u8)ifidx;
+-	request->msg.flags = 0;
+ 	request->msg.request_id = cpu_to_le32(BRCMF_IOCTL_REQ_PKTID);
+ 	request->cmd = cpu_to_le32(cmd);
+ 	request->output_buf_len = cpu_to_le16(len);
+@@ -676,9 +676,9 @@ brcmf_msgbuf_flowring_create_worker(struct brcmf_msgbuf *msgbuf,
+ 	}
  
-+/* the BCM4390 needs its firmware to leave L1 */
-+static int brcmf_pcie_disable_link_states(struct pci_dev *pdev)
-+{
-+	u16 lnkctl;
-+	int err;
-+
-+	if (!brcmf_pcie_is_4390(pdev))
-+		return 0;
-+
-+	/* the result depends on the ASPM policy, so check the register */
-+	pci_enable_link_state(pdev, 0);
-+
-+	err = pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl);
-+	if (err) {
-+		err = pcibios_err_to_errno(err);
-+		pci_err(pdev, "failed to read link control err=%d\n", err);
-+		return err;
-+	}
-+
-+	if (lnkctl & PCI_EXP_LNKCTL_ASPM_L1) {
-+		pci_err(pdev, "failed to disable L1\n");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static void brcmf_pcie_enable_link_states(struct pci_dev *pdev)
-+{
-+	int err;
-+
-+	if (!brcmf_pcie_is_4390(pdev))
-+		return;
-+
-+	err = pci_enable_link_state(pdev, PCIE_LINK_STATE_ALL);
-+	if (err)
-+		pci_warn(pdev, "failed to enable link states err=%d\n", err);
-+}
-+
- static void brcmf_pcie_reset_device(struct brcmf_pciedev_info *devinfo)
- {
- 	struct brcmf_core *core;
-@@ -1238,7 +1277,8 @@ static int brcmf_pcie_request_irq(struct brcmf_pciedev_info *devinfo)
- }
+ 	create = (struct msgbuf_tx_flowring_create_req *)ret_ptr;
++	memset(create, 0, sizeof(*create));
+ 	create->msg.msgtype = MSGBUF_TYPE_FLOW_RING_CREATE;
+ 	create->msg.ifidx = work->ifidx;
+-	create->msg.request_id = 0;
+ 	create->tid = brcmf_flowring_tid(msgbuf->flow, flowid);
+ 	create->flow_ring_id = cpu_to_le16(flowid +
+ 					   BRCMF_H2D_MSGRING_FLOWRING_IDSTART);
+@@ -800,6 +800,7 @@ static void brcmf_msgbuf_txflow(struct brcmf_msgbuf *msgbuf, u16 flowid)
  
+ 		tx_msghdr = (struct msgbuf_tx_msghdr *)ret_ptr;
  
--static void brcmf_pcie_release_irq(struct brcmf_pciedev_info *devinfo)
-+static void brcmf_pcie_release_irq(struct brcmf_pciedev_info *devinfo,
-+				   bool hw_access)
- {
- 	struct pci_dev *pdev = devinfo->pdev;
- 	struct brcmf_bus *bus = dev_get_drvdata(&pdev->dev);
-@@ -1248,7 +1288,9 @@ static void brcmf_pcie_release_irq(struct brcmf_pciedev_info *devinfo)
- 	if (!devinfo->irq_allocated)
- 		return;
++		memset(tx_msghdr, 0, sizeof(*tx_msghdr));
+ 		tx_msghdr->msg.msgtype = MSGBUF_TYPE_TX_POST;
+ 		tx_msghdr->msg.request_id = cpu_to_le32(pktid + 1);
+ 		tx_msghdr->msg.ifidx = brcmf_flowring_ifidx_get(flow, flowid);
+@@ -1533,16 +1534,15 @@ void brcmf_msgbuf_delete_flowring(struct brcmf_pub *drvr, u16 flowid)
+ 	}
  
--	brcmf_pcie_intr_disable(devinfo);
-+	WRITE_ONCE(devinfo->irq_ready, false);
-+	if (hw_access)
-+		brcmf_pcie_intr_disable(devinfo);
- 	free_irq(pdev->irq, devinfo);
- 	if (devinfo->have_msi)
- 		pci_disable_msi(pdev);
-@@ -1263,8 +1305,12 @@ static void brcmf_pcie_release_irq(struct brcmf_pciedev_info *devinfo)
- 	if (devinfo->in_irq)
- 		brcmf_err(bus, "Still in IRQ (processing) !!!\n");
+ 	delete = (struct msgbuf_tx_flowring_delete_req *)ret_ptr;
++	memset(delete, 0, sizeof(*delete));
  
--	status = brcmf_pcie_read_pcie32(devinfo, devinfo->reginfo->mailboxint);
--	brcmf_pcie_write_pcie32(devinfo, devinfo->reginfo->mailboxint, status);
-+	if (hw_access) {
-+		status = brcmf_pcie_read_pcie32(devinfo,
-+						devinfo->reginfo->mailboxint);
-+		brcmf_pcie_write_pcie32(devinfo, devinfo->reginfo->mailboxint,
-+					status);
-+	}
+ 	ifidx = brcmf_flowring_ifidx_get(msgbuf->flow, flowid);
  
- 	devinfo->irq_allocated = false;
- }
-@@ -1877,13 +1923,16 @@ static int brcmf_pcie_reset(struct device *dev)
- 	struct brcmf_fw_request *fwreq;
- 	int err;
+ 	delete->msg.msgtype = MSGBUF_TYPE_FLOW_RING_DELETE;
+ 	delete->msg.ifidx = ifidx;
+-	delete->msg.request_id = 0;
  
--	brcmf_pcie_intr_disable(devinfo);
-+	err = brcmf_pcie_disable_link_states(devinfo->pdev);
-+	if (err)
-+		return err;
+ 	delete->flow_ring_id = cpu_to_le16(flowid +
+ 					   BRCMF_H2D_MSGRING_FLOWRING_IDSTART);
+-	delete->reason = 0;
  
-+	brcmf_pcie_intr_disable(devinfo);
- 	brcmf_pcie_bus_console_read(devinfo, true);
- 
- 	brcmf_detach(dev);
- 
--	brcmf_pcie_release_irq(devinfo);
-+	brcmf_pcie_release_irq(devinfo, true);
- 	brcmf_pcie_release_scratchbuffers(devinfo);
- 	brcmf_pcie_release_ringbuffers(devinfo);
- 	brcmf_pcie_reset_device(devinfo);
-@@ -2859,6 +2908,8 @@ static void brcmf_pcie_setup(struct device *dev, int ret,
- 	if (ret)
- 		goto fail;
- 
-+	brcmf_pcie_enable_link_states(devinfo->pdev);
-+
- 	brcmf_pcie_bus_console_read(devinfo, false);
- 
- 	brcmf_pcie_fwcon_timer(devinfo, true);
-@@ -3124,6 +3175,10 @@ brcmf_pcie_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 
- 	brcmf_dbg(PCIE, "Enter %x:%x\n", pdev->vendor, pdev->device);
- 
-+	ret = brcmf_pcie_disable_link_states(pdev);
-+	if (ret)
-+		return ret;
-+
- 	ret = -ENOMEM;
- 	devinfo = kzalloc_obj(*devinfo);
- 	if (devinfo == NULL)
-@@ -3252,6 +3307,7 @@ brcmf_pcie_remove(struct pci_dev *pdev)
- {
- 	struct brcmf_pciedev_info *devinfo;
- 	struct brcmf_bus *bus;
-+	int err;
- 
- 	brcmf_dbg(PCIE, "Enter\n");
- 
-@@ -3260,12 +3316,21 @@ brcmf_pcie_remove(struct pci_dev *pdev)
- 		return;
- 
- 	devinfo = bus->bus_priv.pcie->devinfo;
--	brcmf_pcie_bus_console_read(devinfo, false);
-+	err = brcmf_pcie_disable_link_states(pdev);
-+	if (err) {
-+		pci_err(pdev, "L1 off failed, skipping device accesses\n");
-+		/* without a reset, the firmware keeps using the DMA buffers */
-+		pci_clear_master(pdev);
-+	} else {
-+		brcmf_pcie_bus_console_read(devinfo, false);
-+	}
- 	brcmf_pcie_fwcon_timer(devinfo, false);
- 
- 	devinfo->state = BRCMFMAC_PCIE_STATE_DOWN;
--	if (devinfo->ci)
-+	if (!err && devinfo->ci)
- 		brcmf_pcie_intr_disable(devinfo);
-+	else if (err)
-+		WRITE_ONCE(devinfo->irq_ready, false);
- 
- 	if (devinfo->irq_allocated)
- 		synchronize_irq(pdev->irq);
-@@ -3280,10 +3345,11 @@ brcmf_pcie_remove(struct pci_dev *pdev)
- 	kfree(bus->msgbuf);
- 	kfree(bus);
- 
--	brcmf_pcie_release_irq(devinfo);
-+	brcmf_pcie_release_irq(devinfo, !err);
- 	brcmf_pcie_release_scratchbuffers(devinfo);
- 	brcmf_pcie_release_ringbuffers(devinfo);
--	brcmf_pcie_reset_device(devinfo);
-+	if (!err)
-+		brcmf_pcie_reset_device(devinfo);
- 	brcmf_pcie_release_resource(devinfo);
- 	release_firmware(devinfo->clm_fw);
- 	release_firmware(devinfo->txcap_fw);
-@@ -3376,7 +3442,7 @@ static int brcmf_pcie_pm_leave_D3(struct device *dev)
- cleanup:
- 	devinfo->state = BRCMFMAC_PCIE_STATE_DOWN;
- 	/* the interrupt thread uses the chip */
--	brcmf_pcie_release_irq(devinfo);
-+	brcmf_pcie_release_irq(devinfo, true);
- 	brcmf_chip_detach(devinfo->ci);
- 	devinfo->ci = NULL;
- 	pdev = devinfo->pdev;
+ 	brcmf_dbg(MSGBUF, "Send Flow Delete Req flow ID %d, ifindex %d\n",
+ 		  flowid, ifidx);
 -- 
 2.56.1
 
