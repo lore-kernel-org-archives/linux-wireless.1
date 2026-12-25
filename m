@@ -1,53 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.121
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798239173;
-	b=LQxVpnEIoTqTyicWNnWJuiHsMMeGedz74gMcFWvdSpE3N/jMUbosIOW3tB7DbRco8DlI
-	 NsclOk5bKaRmytQSxfTs1+bZJmZsFhvy1gaE++YArSoHjsnYaSiSkMD0qe9Xdo+3R88lR
-	 H/6Tc7ASG1l7vXv6qdTPwDXdP+u6Wp8tZ22bkjr3Wks7+2z4iq0p5+jeLUrpZ07vCZS0b
-	 oQeLivi/ljNGoEkzkp8sFsMVZHlsX5B2/tlVJpRCL+N7EhLD03qj3vsQrqw6d/kuO50XF
-	 ToEaewSjhPtCfnd3XQJ2bljrOOdPGkOz/ytVIgfkmkxFgKZgGtBO+RR8/0XMH9yYwhg==
+	t=1798240687;
+	b=xQvw4vhNV17zjLIyDYKn22IExlMbfmIq2VelFlw3UIPT77Cfur6oqQCiH/nYIrHj0xXr
+	 GH8x2IeDZVmKmYiZlz1gWIkO0E/ifzSdm+A2sPa+pHh4R3by4uqhWZqZ31MsAJ20oh/OM
+	 w6EBvIcMD6GTwYYgYMSJPDaKNxcEQFbtVXRdg2RrFYSsvBnk0DiSErd7Ff8+dbkk/S7qw
+	 sDWhv0DB8B52JVDwaW++02+9cb4wp+qGwYrBWWnX+f0r4b3fnSWr/b4dRbYSxKfBbgyxf
+	 koa6Hh/jl3vCjf3AzrLNPR4nNYMOPG8B04KqKHQ+N8s+mUcUmOpyNkQ8d821cUeLPyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798239173;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
-	bh=5Iwb/FWPZhEzgD+UWFfrLqaZMpjno1+3/II+lyOR+3I=;
-	b=f+6J9vkhDsuf96y0ONkNHcjnOc7/ZRg11pfm8f41sp32IAYjbr9E/fyARrb0WDf07qGT
-	 lXRznpEcIMuyEMCmeYwkc/z/j34lgzA+RDck0wpNUQiJXOgvFgrFZRw69zkOnTE9+kJf9
-	 mWeb35UmwjfJJhx2Umndo4DqqNMruPueJZDWYVrELjAx08UHFegUo5Fs1C55eS4QLOpKn
-	 hnu1e4WH8rMSL98Y2BfPAL4l11f9m8jR+hPfRTdLH5Ag7hlcPGQFNb4aZp4BHPc+vILn2
-	 7XLnW4+ytoLaYM8OZpzS1hDYb3x1l7vmPN5ZLhS/zKEOfMICdSxE4Qa8Q3nrMC+2iKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798240687;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2LhLJRKSSi17Dyb6LLx50SWx+K8EKEXE41F/5ZAptco=;
+	b=AIFvGyWRWasRFRIIIOLEpyP5vP6+fPhHUnc4ERWgV6q5WRq/zoZWP+SUi58bfWXn1oHK
+	 p1XbTy9dPNzbrNc0GeN0evO3RMvLUBxjBcEKbNxg5YLU3Ls8ZnyNPvEV+ZZv3W4YJfo65
+	 1nkKCpikKjoQZWNIsedXWU70we5jHcTKnzwX0P3+4xv6oHAGBeDMpxrCg9KWcfeczVMm7
+	 2SnB8zTwo3ACzQWdEqHr5xZJu2IGOKjm2Z9CMt8YgLdg0/9quaVT1EgatUwKrM7FX+yqb
+	 IaC+0nNq6xbKRqGBapLSFfO8XT+aKmACvzFnXtxpK6iHmB/3Q0K+7TevRKv0UpURhMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=molgen.mpg.de;
-	spf=pass smtp.mailfrom=molgen.mpg.de;
-	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=T90pRbBk;
-	arc=none smtp.remote-ip=141.14.17.11
-Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="M/rv4WVV";
+	arc=none smtp.remote-ip=109.224.244.121
+Received: from mail-244121.protonmail.ch (mail-244121.protonmail.ch [109.224.244.121])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BD4606A31F;
-	Fri, 25 Dec 2026 22:52:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8BD4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA1AF606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 23:18:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA1AF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=T90pRbBk
-Received: from abreu.localdomain (dynamic-077-011-039-177.77.11.pool.telefonica.de [77.11.39.177])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 989464C14F521F;
-	Fri, 25 Dec 2026 23:52:47 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: akpm@linux-foundation.org
-Cc: linux-wireless@vger.kernel.org,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] .get_maintainer.ignore: Add Wey-Yi Guy
-Date: Fri, 25 Dec 2026 23:52:38 +0100
-Message-ID: <20261225225238.344769-2-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=M/rv4WVV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798240683; x=1798499883;
+	bh=2LhLJRKSSi17Dyb6LLx50SWx+K8EKEXE41F/5ZAptco=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=M/rv4WVV1ecP6t8TnG8XzSvSBr/+1sYGXMRk8of+0S13af3bJdvYVuzFKut7HmvgK
+	 T4zwI7xDRNvnqz/iiwexeddbzmC/hUQN33jDoPaIKsFp4SwMpY7wXOFtFuADoNYQGo
+	 VIEEoQD/OBszAQo77MFODdzQ0RYyD4A2cyGlTWWQHJP74NkeKvG7/oOJdOnRygd4q1
+	 FyoW6hV/a3q3exD2/PoPei8JZp9M1ljiuAX+d21kMuk/EfHELF2AzN78+CcFIEEvFR
+	 O8g2NxHPOULev4JSNQaYNrR74YnCZfzdreYl4ykBu58ylFDDakgts8hd1HOLAOvAUq
+	 xOe/Ejl8rE1Sg==
+Date: Fri, 25 Dec 2026 23:17:59 +0000
+To: "ath11k@lists.infradead.org" <ath11k@lists.infradead.org>
+From: Ariel Palatnik <8847444@proton.me>
+Cc: "jjohnson@kernel.org" <jjohnson@kernel.org>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+Subject: [REGRESSION] ath11k: WCN6855 hw2.1 fails to start (-110) with linux-firmware 20261224
+Message-ID: <5dB86jzHVaQqwIvjc09ZUpVcHfGi-VhnA3-BG9aVipSRjds4HXSgKpXZmQFj2cgkay70XfH8QHRcna6HSrtUjPfMCdjYQjlp-m46RGIP5VA=@proton.me>
+Feedback-ID: 64863683:user:proton
+X-Pm-Message-ID: 001acf03ef493b310c6c59592c0da4be041c3529
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -57,40 +61,37 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798239167; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=5Iwb/FWPZhEzgD+UWFfrLqaZMpjno1+3/II+lyOR+3I=; 
-	b=T90pRbBklX5TFmb72j68qHq/u4NaPBMu0za28OO+WgTgZmKJpdS7ua0xQozqyzJ3bVv9fnHpaP8+
-	DH2k2tMuH5pyAa9S3V10ed9BeR20/MEmKqKrYCyNLnFsQxnl4liDVszWAZhUB5KLAxuJs6PSFH8xWA
-	rErlaQNkt2ix49y6ty30u6qLiZVQK1PwzO7k1CycdDedtqHo/xZUGDoL/mpJx28frqBxKylS1FZK5K
-	eWYDlQqDYOGWAOjBI+LdDfjeVchu4ZtqAzG5Ub8hcyKP5Xy3Vk7Rv1RjAHT6QsSuurvhYLFK4aC5Zu
-	iJsDjcd68X7PijdG9Eu6CXfUx/kp6v/A==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Wey-Yi was removed as iwlwifi maintainer in commit 6161b02b934b
-("iwlwifi: list Emmanuel in maintainers file") in 2013, having moved on,
-and the Intel address no longer works. But Wey-Yi signed off almost 1500
-wireless commits, so get_maintainer.pl still suggests the address, for
-example, for patches with a Fixes: tag referencing one of them.
+Hi,
 
-No replacement address is known, so an entry in .mailmap is not possible.
+Wi-Fi on my ThinkPad T16 Gen 2 (AMD) stopped working after I updated
+linux-firmware from 20261124 to 20261224. There's no wlan0 at all, and
+I get this at boot:
 
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
+mhi mhi0: Requested to power ON
+mhi mhi0: Power on setup success
+mhi mhi0: Wait for device to enter SBL or Mission mode
+ath11k_pci 0000:02:00.0: failed to power up mhi: -110
+ath11k_pci 0000:02:00.0: failed to start mhi: -110
+ath11k_pci 0000:02:00.0: probe with driver ath11k_pci failed with error -11=
+0
 
- .get_maintainer.ignore | 1 +
- 1 file changed, 1 insertion(+)
+Powering off completely with the charger unplugged didn't help. I went
+back to the 20261124 Atheros firmware, powered off again, and it works.
+Same kernel both times (7.3.11-arch1-2, Arch).
 
-diff --git a/.get_maintainer.ignore b/.get_maintainer.ignore
-index 230b001d7f249..7c5e5481af36c 100644
---- a/.get_maintainer.ignore
-+++ b/.get_maintainer.ignore
-@@ -11,3 +11,4 @@ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
- Marc Gonzalez <marc.w.gonzalez@free.fr>
- Nathan Chancellor <nathan@kernel.org>
- Ralf Baechle <ralf@linux-mips.org>
-+Wey-Yi Guy <wey-yi.w.guy@intel.com>
--- 
-2.56.1
+The card is a QCNFA765, 17cb:1103 rev 01, subsystem 17aa:9309, and the
+driver calls it wcn6855 hw2.1. This is the firmware that works:
 
+fw_version 0x11088c35 fw_build_timestamp 2024-04-17 08:34 fw_build_id
+WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
+
+I compared the two packages and amss.bin is the only thing that changed
+under ath11k/WCN6855, in hw2.0 and hw2.1, and in the nfa765 folder of
+each.
+
+Happy to test something if it helps.
+
+Ariel
