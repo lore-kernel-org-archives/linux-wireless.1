@@ -1,114 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173435;
-	b=UDL6c6NTXf34NkYYjxgiMRICRXrFNofLyXuQxoG29o54luecDcZB2BeZEdrcH44Zuq2p
-	 5dum8/v3exNYPhcJL4c7r7wfP2+N+elpca8Qwp3yltbRbu32WrsKLP6glhz8XqM1ijdhi
-	 yzQSLq2ehUYJRxLk9qyrlnE+nLMgxFMDDkFfPFUd6AZmjgh8IP7KUg7KfaHfwGSL3RbVt
-	 m/frMxDlKGF7H766yDhgGDawV35HeIhijt/Phz+CswUjhyWoPwcOj3/fc3qaE2fjVOs5l
-	 Y5b6R+VYhdf0hXYUA6DaPOQQtdodmGkpwt6CzfCCruJBCKqh2CQedD0a3CgaEfQwZ8g==
+	t=1798173438;
+	b=ky2t/uhvZYPyH6YwkZCxVdfTY67/8L3XEYfnizTIqIumKs20oricpeqw3562qvjl9Qop
+	 z6G7NmR3E0xJcD1ee6hgW5jjoFv3JTZ1Z0ulfv2xZFBSsnhnrbCPAwNW0AhXEnIPVQI/7
+	 gdLxww0jrNqD4Ah/OkTOHurcBNchv1ZI3cadFpCzgqaD0mq7roz9H/etLe4iIz8+uZ6ma
+	 1vNb9B7tjOLPL+2OvznatKf8eee0AGXH5aMJcfmr1zElbau7GrzsTKTRwdXGRiDC/Ja+w
+	 mz19U29L681nRnkqp8ham45YTfQEEfwyJekhqxW7VbaQTeiy2ahDKJRPSZxJ0qC2w8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173438;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=bNY2fp7RY4Menei0UqUXLlExPnHaZ6x5kv1mAB0O7mc=;
-	b=lsxNzQoV7apg5xGjnwkx64tDnw6mIGfvdeRPssVg4Q00aUQXJFyIhNH3iLSMUMNdhcWv
-	 JySIvC1ymJWyj1zuob/u7HP5WjCZPI2CT4WE/3uir4c7ZtnbzjSIMMDbLJN1mk7EUJ+Ge
-	 b+Nhp54NPtzMJ/JXRzPDyT7APLXYMJLONy93xUvDDrHDfAsZiGpatytMZYwlKuPA02cY8
-	 2Dz1MRl7J9syQRX3bCbBuykcn1+Mc/RYldYUXDJhDE52PUMylBppdSN/tFTa3nx1NUikF
-	 u4yMbN2wUtJxSfhybdC4JU7dpnd9wyTizsEeOCGfnZrhXwX9QA8g2r68TrCACtFPVdQ==
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=1UIaEyoWfnZv8GT89Ku+Z7ODJKZXvAfb5MONt2o0CHs=;
+	b=C9y0C1bfVmSpUbj9coyZLhfY7mO1s5RN3CwYJhMH7wrAyDTkDJLsMebxgsR8iYBm00eJ
+	 AvoeQ36iXfXndhuhRiv84Dd0pzH69yl0XLNThL4vx/szKqJ76ZkCc9IoX3PAYVVdD50eV
+	 s0xMltw091qWxFTonlIsj+GUGYhzLsOJet9/oG4fNEQYbBCi1jbbnSOMjXKMrFFHLxVkk
+	 XXwafzG9WWa58nWLwyKAj/4p0vmZrsuhu5Y0rWkI0taF39Wdsp//R1FRB4mz6dwOWq6/D
+	 8Px8ktInt8tTt7zGXIHydMG081q3qSpoLOuYXqKXzhCQBa6lGFEUh6HgLxce9vvTpHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bHjAUrfy;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UqjPSLg7;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nmo9nFvj;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="T/CnuiXT";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A19606A333
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A19606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FBBF606A339
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FBBF606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bHjAUrfy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UqjPSLg7
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP410RD210018
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:14 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nmo9nFvj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=T/CnuiXT
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP4129v995506
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=bNY2fp7RY4M
-	enei0UqUXLlExPnHaZ6x5kv1mAB0O7mc=; b=bHjAUrfyoV7hl7c9oKPURmtDv8s
-	rsFLiE+bcNpihYTXI0c6GZ80GCQ3spv34/Ul4zTf4bBqhdA5PdzsWiW9+FES/C/S
-	VpPBsONmsRSHlXB87MO8HLdEQa95ECTE0ybTHAOka/dMMzcV1bcpdo7S9MeUZ3pS
-	gIoOAxXxhTuJoAzgScXOzz0e/yMmtF4/H+SuSKOKST9X2VVGwSaGV1ZjU3C1LtH5
-	jt8c+Y1b2iikQ2vuwEPOPdlXOV5I3EAutqkfs8eovyAf7ydLGUUIDIMjz33P+QMl
-	jI2xMe+SMZ8ZCEhOcQLBj6Wfdf1pex42et2WkCgv9w7XHamI3o0O2AqbO2Q==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=1UIaEyoWfnZ
+	v8GT89Ku+Z7ODJKZXvAfb5MONt2o0CHs=; b=Nmo9nFvjaJUDVOspS8VgEl13t4s
+	sQe4G6J9aN96BOdXHq6NExyMf/RfdIuoUvSLbho6TLYH+EaUpaB1+/x9gUFTR8ux
+	hcIy2DHcXEuc5CvKw371SoAEHCGhA31S+I4XEf9x7HQfWr0saGEjTeTAiP6DzaTI
+	qZyCC8QRZ580MG8aTsbCJfTc2cEPsoeuJw13gjNWgbI7t8lmioU1v8o1BT9upBD6
+	4MmxYNLOtjPY8Rc9tIfUHrwmNGZR9VxYggfGmwSK+Qzj/OFy1xTu+3/Kn0xaSPd5
+	l00nZjKa7HclDy7dtkQzfc/IFu/7RMgaApXAwHpgX8Sjevkx0A5Q32tLosw==
 Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrrpdc5kq-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrnw74fju-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:13 +0000 (GMT)
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cd5fd34fee0so2381223a12.3
-        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 20:37:13 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:16 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce457ef96a1so1760565a12.0
+        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 20:37:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798173433; x=1798778233; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798173435; x=1798778235; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bNY2fp7RY4Menei0UqUXLlExPnHaZ6x5kv1mAB0O7mc=;
-        b=UqjPSLg7dQLEm+oJOaCZFH6aQXsz4wcda8ej1VRpcm8NAoLa31s0nWdiM+ryVBobaX
-         RWeRO64l+66ggxPZgzq7toO1PD+pNa/zMhWZ+VPSQBBU03sjcFtcUkAt8tXByfc19wEB
-         5nqx7DjSE0KlVVBKTqVvu9nORJ9ZpDX3KC7cFOFCDh2+LiCa6V+apS1tWNmuG2vEKGB8
-         HByeWqjiDK9hg/YTpjBeEmreJ4DHtvztEFmi0Ev+rQgmW9HPyzuUcytelt41hc4Ah+te
-         Lb49ta4c4WsT8X76OX2lszqEvCLu1z3wFT9XJiKM1UsUnMcC4llm9LoQPTyvA2vRmu8/
-         zHCw==
+        bh=1UIaEyoWfnZv8GT89Ku+Z7ODJKZXvAfb5MONt2o0CHs=;
+        b=T/CnuiXTLGFd/pccBWY/b3p0phRkZuTAflHwF2k/d3gm0WNxACEqkFEnDf1TcIBRFj
+         giwczNb/32BOptnEvFKckIQfr2MEYasG1XTB3T4rFjbaSx5c1y8vZtfdfmuTOa0PxvGv
+         PYCEMqozdOpFbCHj49o+bHRfebFJMxK0LhEX41jyKVOJC90jmTgYi/xblHYo4SzqXkDx
+         MXwssFzCCWDw/7lplNn6sKkNkB80r4XSy2rsoP9Az4V4hzmgpih5iSiH9jHvZMkl7jQl
+         3r7i8PCN2hJahHYc4e9WqwwdVaWuyksWzQ7S0lqhnse2690PiMDnTTj1i9obcYN+/uY8
+         BWVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798173433; x=1798778233;
+        d=1e100.net; s=20260707; t=1798173435; x=1798778235;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bNY2fp7RY4Menei0UqUXLlExPnHaZ6x5kv1mAB0O7mc=;
-        b=LFxZeG+FrMpZDHEFwDmirygyMjsYKt7BWyOVLnpQFg+PhScaC1vbZAeqtSrXUW5OQX
-         4pAuzU7UGJlVP9ZUWSO6daBnIko66r7Kl1XWsa+1rYGbjiyskNIeMLdgeqUObh1PD7Y4
-         CXxUS5Va3GMm74pZrVBhZkr83Eii641qiQR6irgyOnL/t+ygB0w2nfzHZOHg6CveGuBF
-         q7WxIrydBEXmP0X8a/RxEyp5PkImeR5EYK+orX1Yl6s5r2LrEy2pgn9CNrTp4PtR7Xut
-         cBfPt+SaXxHZZK6sobBCEvTlMHYyyQsxP0YHkLuHX9zuFuRdnLR/dXuZRjoGlS+dQAeN
-         NPEg==
-X-Forwarded-Encrypted: i=1; AL+hErG5J7JdC16Rzke5DKAtcy0dGmoMh/wweew/GcQiFEKjjSa55KlHrWOL6MfF6xPnRTWsn2EvXMDfNbWTPiGSYg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8bgwHSKcFouiecTRqca8Fhc7E49h7JLz4ZGe66+aVCUB2vQUF
-	rv64UEb3DlQsmdsgUOggCqjDWD7IM+kQD8Rb3wIcotO98Gt3qF2w7idVt/CzCPVrPO7P8h9sAJz
-	DgAJBX+6+JGhmWQpCgUk906eCnzP1cQmXqTYB7p70xa1toAc55C/BKv/omaTOejjFRTqzsA==
-X-Gm-Gg: AZFdTZcEXd5IQyW7o5jVoDAgrUriiO3THg0t9iY/5hHZQr5G5UlAIC6D+LiQn1mvmOc
-	snq/O8nJz7RrB3MhemR5gC1oO7vS0eNr7ZwXnEgfwtJstXI389V9HlaRx0ON689wa/iWOg4l7dB
-	7hcEXn1SYN+AwJk0vWo1PKPY05LIyYXquzxdBb8QV5pYYqzuzsE4ShSWaciU+94msPGdzbD3X7p
-	ZABqfe5Fuax9nmGLH7kUwSF9FTLK93h/ijswhHGbCtlTN2G4RZLd1DSvMO4+ZySzjdiVVjPW0sO
-	iQ8DTlqjpvOJOb0jdkiGHUc56wUsOG5BhrBHvL/PjuHGow0ftaoolmEKOIGrfGUov5k/0UHAAI5
-	NykyLHJc1DO8ugmn7UmJ3fCkOU/pbYrmMehsdXp2MKiR6XNJZW0+jiPgrlOT6mnU8x83Qq/Swoo
-	Rki23PCblJ3DX8f4kO1v5l8OXVYJrLs2mi8FBQsZ2+8A==
-X-Received: by 2002:a05:6a21:9191:b0:42d:5e45:b2b0 with SMTP id adf61e73a8af0-430dd035c24mr11627008637.19.1798173433036;
-        Thu, 24 Dec 2026 20:37:13 -0800 (PST)
-X-Received: by 2002:a05:6a21:9191:b0:42d:5e45:b2b0 with SMTP id adf61e73a8af0-430dd035c24mr11626983637.19.1798173432542;
-        Thu, 24 Dec 2026 20:37:12 -0800 (PST)
+        bh=1UIaEyoWfnZv8GT89Ku+Z7ODJKZXvAfb5MONt2o0CHs=;
+        b=FxcUVzyt9B7f7iwEjfsrNz7MnYQ8VwkvrLfRd2t0FBK4z8gpSEekdguqpN/vKHECeq
+         D1iPZkxpWtrVg2qxH0JSqoC0/kBiJruudKABHHb7zF5Ng5uQPgaxXSPbJ2FrMxa52e5q
+         LgpNgkPAGmqMc5xMzmyxPV/CG2oErXS0mC8JWflihIKGmlGmvhhfpXUkkSnqVCITpLHb
+         9nwT7cwT6Z6h8x95PtklbIpY0Dq824hGQjIdxCz5JPqPed00bZUbO6F6XpSGn/VrlLe6
+         7gvU2JTMkkcPt1H5vSm0/4cYkpXycyQYat+DQWwRkefRL/dvTfgcls/bpPTDgC7D2c9p
+         jddA==
+X-Forwarded-Encrypted: i=1; AL+hErGU5amQu1UbQBkPSMxqptpo6B7letRTCgWCREUs1Pqj+7TYil7ceKTrdh5/IHdbKfdd1/HMJq8zVI3o5IN+2A==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKvpzhbyiQe0kVVGaaedNmmWAPo/B/B7D1JoY6yxm8SOokiJB5
+	UpOFwtohJarXFeCkIjpda3CAvkH64SRRE3+KcEz9T1JtgHNFffZaWiZUzlqN8wx13H8Zf/mtbyB
+	tdZjBnDkafDbeGDqbO5V3pUOFjeYdrzQD1Bx/xA+hsqrhfvafsmAS3it6yKuJjRgah9bDZcp6fj
+	7jeg==
+X-Gm-Gg: AZFdTZfQfufVQhFjpayegOlCxp+m7o3ek0uHtImjwJBuYUvtTOHFVXMvj3/x5/ba8Fm
+	4zX7tilzq6OQh2YzyLdj0odDOj8YCDD45wSdMEAKn0LQSfCOQ0dWkC2uN/hXOVsF07he2oh4KUJ
+	7lH+wphFOfUoXOCa5PZCUwQSCsVHpQsEKJo50ACuDrRkxY20DgMPKn1KtCHD5t45h05AQZRfIrr
+	lztf3yb7U9ds9bFZPVs9jl6h4QXIK7lvYuGNF5gskrj7cj5EgvIls2GIeQfMTzhDJVthFSQDsbs
+	ObpUlQM3CFc5sWlAFjVjrKw+ctafMIaSrl7dUSEZx30ssWGHGiwAPdFu9tQtyJobFEDOA5Tbgvr
+	UUKiU2pwUKAbRbKkl1JdqGtkEn33J1NX2SNdPNGx2VpkCaIOPrXAbh1qxtsN+mKQPO1fGactKI9
+	5JpJEjLzZCzS/ZEm1Uod9/visgByn0WEtbEtX47Q01Iw==
+X-Received: by 2002:a05:6a20:c793:b0:42f:4ac6:9980 with SMTP id adf61e73a8af0-4306cb72ee5mr8404187637.38.1798173435350;
+        Thu, 24 Dec 2026 20:37:15 -0800 (PST)
+X-Received: by 2002:a05:6a20:c793:b0:42f:4ac6:9980 with SMTP id adf61e73a8af0-4306cb72ee5mr8404173637.38.1798173434831;
+        Thu, 24 Dec 2026 20:37:14 -0800 (PST)
 Received: from Z2-SFF-G9-MQ.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457d9a571sm4382275a12.24.2026.12.24.20.37.10
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457d9a571sm4382275a12.24.2026.12.24.20.37.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 20:37:12 -0800 (PST)
+        Thu, 24 Dec 2026 20:37:14 -0800 (PST)
 From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 To: jjohnson@kernel.org
 Cc: ath12k@lists.infradead.org, linux-wireless@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
-Subject: [PATCH ath-next v4 1/7] wifi: ath12k: add WMI response handling for MLO link set active command
-Date: Fri, 25 Dec 2026 12:36:58 +0800
-Message-Id: <20261225043704.3915154-2-miaoqing.pan@oss.qualcomm.com>
+Subject: [PATCH ath-next v4 2/7] wifi: ath12k: send overwrite flags and AP MLD addr in MLO link set active
+Date: Fri, 25 Dec 2026 12:36:59 +0800
+Message-Id: <20261225043704.3915154-3-miaoqing.pan@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225043704.3915154-1-miaoqing.pan@oss.qualcomm.com>
 References: <20261225043704.3915154-1-miaoqing.pan@oss.qualcomm.com>
@@ -122,132 +123,143 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: sgAFLSuwrfydqPLv6fBnuxct5BtfgwWQ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfXzyx9xrx3brG0
- 481DSw7R+jXiKk1MbzU5fXWkALigU8SMX/PfTm0i5NzzIzCHzvuyYyvRibNDO53NSTUTAaCToNM
- cH4mJPuIJY+1K1z2tbFEGLUV3FVVQBsY/8vUzVLfXCLSot+m7QqB6mhjlh2Ctw9FbACf0obhBui
- 6XMmPuLyRSrYS4CJamMGaVUR/FH7x5IcQapWbYG9YO+88RDuTGeGiSJef6tFy5vFzaInAq8W8V2
- T5GPI+aFwThPhUgysr8WhFlehuzCd9d9f3xtuQH4Reeiu5Q9ZVY78Ej6Tmdxzras4otlmZDhw2+
- 8uC1cLZnIAaVqU/zGMYTCypt2utBAb2rqdEvDIq0Yh3DqdkEr3F6GxfojixjYemrzkw5ggoJe00
- MIrHCGRQ2/qswxRLwVEOvdAX6WMHe461/6qKdPfR4h6LbBhqevLjC6LyCXKXMopM+lWseFIhUAC
- c0uPpFIMDiHb4QV8ctg==
-X-Authority-Analysis: v=2.4 cv=ALtcAUhV c=1 sm=1 tr=0 ts=6b2df2f9 cx=c_pps
+X-Proofpoint-GUID: zcn6suUQYJOGP61rGWJuIdRiZihGKSuL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX2gJK3kAaDJQZ
+ nY/oqY69jQkHnFGP5CZ0sRqw/VKV+tIejH5tz9qA7A4bRXyJClf+sNblG2CIG4OVrloLs8h7b+k
+ Vez1/T9XCQmGoG/4IWKEjpmKP+rdO1rgdozOJH6Ph63EPozRasOkT15MDod/hXg9Iz59peOgMMn
+ 1wuh4oyaP5hEy8b+AvlKVMCiuIGfthfyiBwpwKdlk0usQyi1EQEogpSI78xsszULZZMM29oLLNm
+ e4sVUcBXucsQjaWwBpDxIVyyqodlbSkdTCn/lEyRD2FBxd1JX3SGUaxnV6sVynURI/tzXAatXxX
+ 1H0clz0Be/Q5m27SZJHuux84JQohHPjHLI6dgy6yBp6rd/HI6e9qqToxsYCw0pI4j7Z0n6B60or
+ C7xIwNMUWVkpCe27zo6wU4qpKMLLzqWXuV+Z/Ur5DjHvwKGL4o+bwsS3YiN517Hl6Y66JAJ73dz
+ OX5yOFB5uVU0Mj9zunQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX7pqTp2r9v0+Q
+ jDlS6hdaBRA6wAMhIuiPE30nDbkFXIS4hMZkt/rddsE823UrtlUBoacPfTkafGjYfrFvLCunkp7
+ xJ+sxxQOIXJx3r8yf14tC4qocSrqAvc=
+X-Proofpoint-ORIG-GUID: zcn6suUQYJOGP61rGWJuIdRiZihGKSuL
+X-Authority-Analysis: v=2.4 cv=dNQzC+Zb c=1 sm=1 tr=0 ts=6b2df2fc cx=c_pps
  a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=se8-P38KO_-aJsBOcBAA:9 a=3WC7DwWrALyhR5TkjVHa:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfXzqF+NIna5oPR
- l6Nfr82IgFVAQf8FyMymKw/3GQMbMj5tpr7Md3oTxowK4UN3g79saDEtuFsBgc0WPJQR+tbddoo
- VFoKxwJtc2yy2AOyO42xXimWaZZMa/w=
-X-Proofpoint-GUID: sgAFLSuwrfydqPLv6fBnuxct5BtfgwWQ
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=EUspDBNiAAAA:8
+ a=2wyP5r7tFOAPNzKROpoA:9 a=3WC7DwWrALyhR5TkjVHa:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 suspectscore=0 phishscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 lowpriorityscore=0 adultscore=0
+ priorityscore=1501 spamscore=0 clxscore=1015 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 lowpriorityscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250018
 
-WMI_MLO_LINK_SET_ACTIVE_CMDID allows the driver to tell firmware which
-MLO links should be active or inactive. Add parsing and logging of the
-corresponding firmware response event. Delivery of the response to the
-sender is added in a subsequent patch.
+When CTRL_F_OVERWRITE_FORCE_ACTIVE_BITMAP or
+CTRL_F_OVERWRITE_FORCE_INACTIVE_BITMAP is set in ctrl_flags, firmware
+replaces the existing force link bitmaps rather than OR-ing the new bitmap
+into the accumulated force state. Without these flags, successive commands
+accumulate: forcing link A active and then forcing link B active would
+leave both links forced simultaneously, making it impossible to clear a
+previously forced link. With the overwrite flags, each command atomically
+replaces the force bitmap, giving the driver precise control over which
+links are active.
+
+Encode the two overwrite flags in WMI_MLO_LINK_SET_ACTIVE_CMDID, and copy
+the AP MLD MAC address from the argument into the command. Also fix the
+CRTL_F_DYNC_FORCE_LINK_NUM typo.
+
+ath12k_mac_mlo_sta_set_link_active() takes the AP MLD address and sets
+both overwrite flags when the mode is FORCE_ACTIVE_INACTIVE. The existing
+caller passes NULL and uses INACTIVE_LINK_NUM, so its behavior does not
+change.
 
 Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
 Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/wmi.c | 36 +++++++++++++++++++++++++++
- drivers/net/wireless/ath/ath12k/wmi.h |  6 +++++
- 2 files changed, 42 insertions(+)
+ drivers/net/wireless/ath/ath12k/mac.c | 10 ++++++++++
+ drivers/net/wireless/ath/ath12k/wmi.c | 11 +++++++++--
+ drivers/net/wireless/ath/ath12k/wmi.h |  4 +++-
+ 3 files changed, 22 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 429925b6270d..3facff2b88c8 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -7703,6 +7703,7 @@ static bool ath12k_mac_freqs_on_same_mac(struct ath12k_base *ab,
+ static int ath12k_mac_mlo_sta_set_link_active(struct ath12k_base *ab,
+ 					      enum wmi_mlo_link_force_reason reason,
+ 					      enum wmi_mlo_link_force_mode mode,
++					      const u8 *ap_mld_addr,
+ 					      u8 *mlo_vdev_id_lst,
+ 					      u8 num_mlo_vdev,
+ 					      u8 *mlo_inactive_vdev_lst,
+@@ -7715,6 +7716,14 @@ static int ath12k_mac_mlo_sta_set_link_active(struct ath12k_base *ab,
+ 	param.reason = reason;
+ 	param.force_mode = mode;
+ 
++	if (ap_mld_addr)
++		ether_addr_copy(param.force_cmd.ap_mld_mac_addr, ap_mld_addr);
++
++	if (mode == WMI_MLO_LINK_FORCE_MODE_ACTIVE_INACTIVE) {
++		param.ctrl_flags.overwrite_force_active_bitmap = true;
++		param.ctrl_flags.overwrite_force_inactive_bitmap = true;
++	}
++
+ 	for (vdev_idx = 0; vdev_idx < num_mlo_vdev; vdev_idx++) {
+ 		vdev_id = mlo_vdev_id_lst[vdev_idx];
+ 		entry_idx = vdev_id / 32;
+@@ -7813,6 +7822,7 @@ static int ath12k_mac_mlo_sta_update_link_active(struct ath12k_base *ab,
+ 		mode = WMI_MLO_LINK_FORCE_MODE_INACTIVE_LINK_NUM;
+ 		reason = WMI_MLO_LINK_FORCE_REASON_NEW_CONNECT;
+ 		return ath12k_mac_mlo_sta_set_link_active(ab, reason, mode,
++							  NULL,
+ 							  mlo_vdev_id_lst, num_mlo_vdev,
+ 							  NULL, 0);
+ 	}
 diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
-index d082d043837f..655102c78450 100644
+index 655102c78450..79b58a4fa0b9 100644
 --- a/drivers/net/wireless/ath/ath12k/wmi.c
 +++ b/drivers/net/wireless/ath/ath12k/wmi.c
-@@ -227,6 +227,8 @@ static const struct ath12k_wmi_tlv_policy ath12k_wmi_tlv_policies[] = {
- 		.min_len = sizeof(struct wmi_obss_color_collision_event) },
- 	[WMI_TAG_PDEV_CSA_SWITCH_COUNT_STATUS_EVENT] = {
- 		.min_len = sizeof(struct ath12k_wmi_pdev_csa_event) },
-+	[WMI_TAG_MLO_LINK_SET_ACTIVE_RESP_EVENT] = {
-+		.min_len = sizeof(struct wmi_mlo_link_set_active_resp_event) },
- };
+@@ -12232,6 +12232,7 @@ int ath12k_wmi_send_mlo_link_set_active_cmd(struct ath12k_base *ab,
+ 						 sizeof(*cmd));
+ 	cmd->force_mode = cpu_to_le32(arg->force_mode);
+ 	cmd->reason = cpu_to_le32(arg->reason);
++	ether_addr_copy(cmd->ap_mld_mac_addr.addr, arg->force_cmd.ap_mld_mac_addr);
+ 	ath12k_dbg(ab, ATH12K_DBG_WMI,
+ 		   "mode %d reason %d num_link_num_param %d num_vdev_bitmap %d inactive %d num_disallow_mode_comb %d",
+ 		   arg->force_mode, arg->reason, num_link_num_param,
+@@ -12244,10 +12245,16 @@ int ath12k_wmi_send_mlo_link_set_active_cmd(struct ath12k_base *ab,
+ 					 sizeof(*link_num_param) * num_link_num_param);
+ 	buf_ptr += TLV_HDR_SIZE;
  
- __le32 ath12k_wmi_tlv_hdr(u32 cmd, u32 len)
-@@ -10053,6 +10055,37 @@ static void ath12k_wmi_gtk_offload_status_event(struct ath12k_base *ab,
- 	rcu_read_unlock();
- }
++	cmd->ctrl_flags =
++		le32_encode_bits(arg->ctrl_flags.overwrite_force_active_bitmap ? 1 : 0,
++				 CTRL_F_OVERWRITE_FORCE_ACTIVE_BITMAP) |
++		le32_encode_bits(arg->ctrl_flags.overwrite_force_inactive_bitmap ? 1 : 0,
++				 CTRL_F_OVERWRITE_FORCE_INACTIVE_BITMAP);
++
+ 	if (num_link_num_param) {
+-		cmd->ctrl_flags =
++		cmd->ctrl_flags |=
+ 			le32_encode_bits(arg->ctrl_flags.dync_force_link_num ? 1 : 0,
+-					 CRTL_F_DYNC_FORCE_LINK_NUM);
++					 CTRL_F_DYNC_FORCE_LINK_NUM);
  
-+static void ath12k_wmi_event_mlo_link_set_active(struct ath12k_base *ab,
-+						 struct sk_buff *skb)
-+{
-+	const struct wmi_mlo_link_set_active_resp_event *ev;
-+	u32 status, use_ieee;
-+	const void **tb;
-+	int ret;
-+
-+	tb = ath12k_wmi_tlv_parse(ab, skb);
-+	if (IS_ERR(tb)) {
-+		ret = PTR_ERR(tb);
-+		ath12k_warn(ab, "failed to parse mlo link set active resp: %d\n", ret);
-+		return;
-+	}
-+
-+	ev = tb[WMI_TAG_MLO_LINK_SET_ACTIVE_RESP_EVENT];
-+	if (!ev) {
-+		ath12k_warn(ab, "mlo link set active resp event tag not found\n");
-+		return;
-+	}
-+
-+	status = le32_to_cpu(ev->status);
-+	use_ieee = le32_to_cpu(ev->use_ieee_link_id_bitmap);
-+
-+	ath12k_dbg(ab, ATH12K_DBG_WMI,
-+		   "mlo link set active resp status %u use_ieee 0x%x\n",
-+		   status, use_ieee);
-+
-+	/* Response delivery to waiters will be wired up in a subsequent patch */
-+}
-+
- static void ath12k_wmi_event_mlo_setup_complete(struct ath12k_base *ab,
- 						struct sk_buff *skb)
- {
-@@ -10901,6 +10934,9 @@ static void ath12k_wmi_op_rx(struct ath12k_base *ab, struct sk_buff *skb)
- 	case WMI_GTK_OFFLOAD_STATUS_EVENTID:
- 		ath12k_wmi_gtk_offload_status_event(ab, skb);
- 		break;
-+	case WMI_MLO_LINK_SET_ACTIVE_RESP_EVENTID:
-+		ath12k_wmi_event_mlo_link_set_active(ab, skb);
-+		break;
- 	case WMI_MLO_SETUP_COMPLETE_EVENTID:
- 		ath12k_wmi_event_mlo_setup_complete(ab, skb);
- 		break;
+ 		link_num_param = buf_ptr;
+ 		for (i = 0; i < num_link_num_param; i++) {
 diff --git a/drivers/net/wireless/ath/ath12k/wmi.h b/drivers/net/wireless/ath/ath12k/wmi.h
-index d629db97baf2..a1dd8b2f023b 100644
+index a1dd8b2f023b..d431d595da8b 100644
 --- a/drivers/net/wireless/ath/ath12k/wmi.h
 +++ b/drivers/net/wireless/ath/ath12k/wmi.h
-@@ -2020,6 +2020,7 @@ enum wmi_tlv_tag {
- 	WMI_TAG_VDEV_SET_TPC_POWER_CMD = 0x3B5,
- 	WMI_TAG_VDEV_CH_POWER_INFO,
- 	WMI_TAG_MLO_LINK_SET_ACTIVE_CMD = 0x3BE,
-+	WMI_TAG_MLO_LINK_SET_ACTIVE_RESP_EVENT,
- 	WMI_TAG_EHT_RATE_SET = 0x3C4,
- 	WMI_TAG_DCS_INCUMBENT_SIGNAL_INTERFERENCE_TYPE = 0x3C5,
- 	WMI_TAG_MLO_TX_SEND_PARAMS,
-@@ -6610,6 +6611,11 @@ struct wmi_mlo_link_set_active_arg {
- 	struct wmi_ml_disallow_mode_bmap_arg disallow_bmap[WMI_ML_MAX_DISALLOW_BMAP_COMB];
- };
+@@ -6499,7 +6499,9 @@ struct wmi_vdev_set_tpc_power_cmd {
+ 	 */
+ } __packed;
  
-+struct wmi_mlo_link_set_active_resp_event {
-+	__le32 status;
-+	__le32 use_ieee_link_id_bitmap;
-+} __packed;
-+
- #define ATH12K_MAX_20MHZ_SEGMENTS	16
- #define ATH12K_MAX_NUM_ANTENNA		8
- #define ATH12K_MAX_NUM_NF_HW_DBM	32
+-#define CRTL_F_DYNC_FORCE_LINK_NUM GENMASK(3, 2)
++#define CTRL_F_OVERWRITE_FORCE_ACTIVE_BITMAP   BIT(0)
++#define CTRL_F_OVERWRITE_FORCE_INACTIVE_BITMAP BIT(1)
++#define CTRL_F_DYNC_FORCE_LINK_NUM             GENMASK(3, 2)
+ 
+ struct wmi_mlo_link_set_active_cmd {
+ 	__le32 tlv_header;
 -- 
 2.34.1
 
