@@ -1,93 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798209497;
-	b=oY0fjg71c8gY3KsAOQo2IL87TpBJpQlui9ORrcSEdKwhBPpaIhvshV8oxsOqfaA4MXJv
-	 8DI3G18e/HdUwFcs6HizeVItYjPgyykr3XowZ35ovXVGyHkrSGIJj9j3Hb/FNgaAS5rs3
-	 4H2ZqQVsXXN3zg83Bch1Z+mZWFfs608aFCDWqGkdrdN89iXFASZ99PWvDcAdLCeHWV398
-	 jvVdj4uiwg4lzOtQpaf88xguAlA0pvqPA6RBratgKuLrQ67RAEDL/jEyP2SF5yItsFHXp
-	 7hSvEkew0TVupxMPb+7LRSlxTWWvbnwfR0yNZ+WCcNcwp+/xzVJZrbZ2SB6MtASS1dw==
+	b=EFLABleUJJRTvEpsm7ILlbJa+S+sN6qn5PLF2KopdOI++EWZUTHn1pzGth5A/6A30Ga4
+	 x+csCACbPluLBb7qKUUKzGSSYR4igrOm7e37K+JQXZxIC6WhlY9C3xxgVyLatXZyza0y2
+	 uDWg4jHNsKyLAcAttgxqHe1kWPwmHVDwFabhMC5JojTCflHShCGZuOskWbvHMmZq6p5/X
+	 1a00MtlUIXSCK887412Ax+6/59M7tjBeL2J2B7RAHm8uycgM1J3r4WTN5jvCrMLRdXjMb
+	 H9yMzVehj4V7pdUkbeyym1ugxCDcKD5uF0F7llPiJsGmAgIYYJuVlUAXuASKFq5YNTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798209497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=uy1vE0By06Hh8SdWC8b4sRsXQHsXvqsrBbryUgyRIk8=;
-	b=BO87xjbZIJUfObpuntNlSZigO3swuZkOXZFrgRHOR9IvPIOvitiFfhNB5gFsFRF4xFxT
-	 jbmLwLCpJ0tOZcZ2u17cSiziVOMtb6xt9cgXeYINfH2RKPKJIMn2KrxYASHtLQjdMtSO4
-	 Fv2iHK8nhYoPNJbdimETo7TEWqAQyqPO7RUERMd4RI4E7uvZGWLbzNfC3GescjJYH47tG
-	 056xjciPYfiBldOiyZJsOg6NcY2Abnmu91gT1QM22TGgTogBE3qFIs7kdGAQgVJKTyNc+
-	 OskTrxdIoeLwEPMIdw6zSkMSTqi4CPeV2XP9W8ELgI+1k7myZB0gfaaIrEKR898zNBA==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FOu9BXY9R/EYhA20Ic3eOUlBXLV0z+mcnV6eb9AUqCI=;
+	b=qsgelCx8rBPOMh408G6SeSat67ANtiCxAhiF1cbZe2LuMYY5Dpt5Oqa1tv8wc51SyrJk
+	 W9buOr3KCiYwbx0cyCRJOavoNvogWRb/cbNcKa+o/ogmhJ9UlsDWzrNQhT6MTyG9nexYr
+	 YBCt44YVhx1o5zvmKoEUXoWSltmn2l7vSm/u7O3jzVqv9SWsKGhTvXjrkSVKK4xNaHluP
+	 k0GaEYzDGXUo4aB3Ea+xTmZooTEBBCuiG+6lSfNrcUflgGZWqU2ZCTC5b2EmYhL7IKtmC
+	 NI5XXcfg1I8/499xdtlrQHdf/mZViB3xH/v8esq3Jc+bgXfTV197afflSBVSAODEykA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZWLrJ9+;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rEQy3qJE;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932AE606A31F
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 14:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 932AE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF4B606A322
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 14:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF4B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oZWLrJ9+
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso1919987f8f.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rEQy3qJE
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1759112f8f.2
         for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 06:38:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798209495; x=1798814295; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uy1vE0By06Hh8SdWC8b4sRsXQHsXvqsrBbryUgyRIk8=;
-        b=oZWLrJ9+rbgFLWTdNetYeDa7Zf7cQgfG1FYC2sfsd/wPjOMEr4JayJ1kcvKc5uZbKt
-         CUIrjhcgTEk//dnlfnFkZvaTvC2fsuMX9D+UpH3BCQyXFYWzCg40t297e2BFEgth+78p
-         dqVT4bIO9ra4b494kHbZOU/3ARCPE+6llH7I2Dc8RgpdmcW2B+goLt/eaiGcocnRXD5s
-         CC7p5FRyajK9IR5xg8sXkDgbOFekKcHQtn0kCejflP96FrxighxDD1XsFt9QnUK0DWwl
-         DhE7tfYygsvHVpbV8XfjIJeeR8/y1q5cUfpWYL/MDjtyrG2Xh6VDJrcQi+Sj4ZpKU/2A
-         VJVg==
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FOu9BXY9R/EYhA20Ic3eOUlBXLV0z+mcnV6eb9AUqCI=;
+        b=rEQy3qJEcr8bpGEgP395Ut+gY8dfI7IA/stfTJZTl2UQGL2XXRUlodyMkPWhAlHTo8
+         SVPsYYsiFeku6vczjrmEcgAwBt2ZVQngSR/wCSFcp1svTa1aE+cIWoRQbQ/+KSZ+jkDC
+         vw3fiiVs+7/D4eLb46lpCeSJFYUQT4I5UIB61ZxwmgwJEokkLPiaZjOWx8wzxHZKTRQW
+         RSyEywBqBjdvQNHgDtXDaOyMjt/wbibbZItQewxaIvGBKBEgl4idfybbgWL4TGqC7gbx
+         OtD6CqM9WIsC9ia1eMjNy+kv6sFy8lQPxXPRPx/2l/grjAMy7j8VArDtc8hwgS3FfvSI
+         5wDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798209495; x=1798814295;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uy1vE0By06Hh8SdWC8b4sRsXQHsXvqsrBbryUgyRIk8=;
-        b=Lpl3tlCc1d8QeewpqpVN5v7Pgu3mcxB6CZUQfnbUcVUIGAFXRXXQFtnCMPwLrrtwov
-         bqedsxpVex0wrRltg3VD9Hf2/qRfZTl/4KSiKqGHqyOtkoJRBctH5G1KbcWGvPKWDOCp
-         7sYotYsNC+snzK7dJ+qp08V79BDYnTF1fYHBbaEoj36uvB3NbD+rTVQZBgqnYotslFPf
-         bwRiahTn4OnTqjVDrO4QtC05TzowD5zYZW2cCBdSq8zLWVtwwYIZlu/BCxDVOYOxLaM9
-         DwKXyPbv9xYZ/b4AUyZbz/SHPws5031MmemoSLxef5URla2Lgz16hRG7qfW8nqhyIp86
-         Lwiw==
-X-Gm-Message-State: AB4q+uHrf1i0vVAg0IpCgMAiUtWX4CruGEEgfravTcfQX8QiCaZmA6J1
-	/ydB0R+uESEJDSUb421Y1pUkwW6zRgsQ/XfX0cxGI7ssUd4QcOT43mDj
-X-Gm-Gg: AZFdTZe9LgNThy+fwbW8PuRAc1mbWBYR1x5qGWLxB/lTfEmxVDk08EpdoLekxXvcKYK
-	4ihoLiAGdl42cpbppnHF1Mg6O57QgaFISe+mWnRFVEizHlbzw+poawVKRLy4fX8HUv5Wp6xRSFp
-	9oOXiuGwiZWJxQVpCUMW90nuaYEd6CieCMxiSk7M7/yiJ4Ksn7CfrbNr3jI5Re1KGanWoPRTcSM
-	8ecWjPC8NFsz5zJKLQ7G2IFWY2r4fCRH3R0eViWvnw7xwv+POeBJ0yJusg0bewkKeLMdUYh/Mn9
-	4C2TqQP2U7GkymW8H6o33iDpn9zfuqLJgQS7kJqnYksSqQILbGWkdISAWX27rLGRLNF4m4uBg/A
-	z5Y7xOSBH4KSxcOH9NY2Mzg6bzlfgNCOcz9xm41gZTl1QwOKioe2uuEpZupporj5YLm2KFMn2rP
-	yvWDCVY6XTrRZNuBbLijftRz8rEIPIoQzUJnSxM0KcRSGK6LCX72DU78QL8rAzJ5xgqADQwUAIZ
-	3jyUvko4h7GiXQdWCBkijJ9NbAA4kBgp5yzlYk1nCIdlDR7x9dIZoaNyQtAbOI7wO00PRywohBP
-	SWjFUFPMOerHltyacRg3nVn/pahyA3wMRl3E+hIeqU3fHtoCQmtW3oeO/9M1DHH+2+hdvyvobE3
-	MLZ4R0hsnJnvgGBYriRV0KhKai0w59dQyESaqB8o0xWXdIgmSsFM7W59nybgTNxsRu9B/JYD6jT
-	7PRtuOjte4bpfrNt+gI+IyIKdTSVayuYRntddli2o9kcLMkO6PkDcgj46+lJcq0Xlmr2nEoMM/X
-	4c=
-X-Received: by 2002:a05:6000:2c13:b0:4f1:5b81:4dd9 with SMTP id ffacd0b85a97d-4f15b8156c4mr2349049f8f.22.1798209494957;
-        Fri, 25 Dec 2026 06:38:14 -0800 (PST)
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FOu9BXY9R/EYhA20Ic3eOUlBXLV0z+mcnV6eb9AUqCI=;
+        b=20fp258ywjayLj4yHKDdcNaGXr73wbnbKbryiDYt0v/I01Ka1fxd7V0ShqZZwfgQVM
+         l6WgmEgzBWHkjurN9SO0PX2qGhv3HSHqqAYfH+pvu8ENI9oLTSxQ11Kn01lVo0P/hn2n
+         A4JVRFm7MFYZuvS5pzz10TsenckNLrMELPIC7yXelNZ6dRgAbgdM4MrIEVsMhYttjx+M
+         D/nPp/hV5WU8IImQtBJxrOkg7fO1oAzp17wT2OXxKAYHfFT6GuTgFIkkq9lYv7cYsUXZ
+         qJn1AKEjAj6NtcNzeJRbfGNbgTeHlTgvl5ryAW9CaN8w3RrpLAlMyPGqcvEkGY7Nq7tk
+         U4Ow==
+X-Gm-Message-State: AB4q+uET/PrUchBwooV+nsaZGn9tAzrbP5y/TN4VSc7tasJqtdXO1r9k
+	AVDBxJ7WxGzuOPikG8RVwmLYPMA2RMk9FxKp6nS95XxeIBS9gwHXfjjz
+X-Gm-Gg: AZFdTZfnEHkW/7for5afbTrVkzDh16eGxhgXFhodwHUoxUOa209xCkIXVKV0YTomXvx
+	Vin5x2ns7fN32qWfZO/CqP6Iom3jK5pM6vSzmgZR2c5AQa97E974N4eeSjAWr1lF7avxBTmWyaK
+	MVdBIo4aFB9/DZqf/1sasO9MoZjpZ4aYzog6koqMgfX6aNf+V12jjotC1O1V5t2SJ04WOPuG5Hm
+	G4179vtKgWtVkym9++ddJ+7t1I3nk129sfJs9FeYLwCaszmR0TTdhJDaveWyNbWKFvsb14EEFgg
+	vEABFtgHBEhZlofMe2pei+Lc9vG5SoWBZMQePdvQdc2+Tev13SgtnI/tuahCaNzvKBGRFdepaau
+	BcjuCuoHebN9QZe1+84KV3gP4ZfXhUuMTE3bE1LFT84VNjkOGZlpfVCcU+8KPgyRIjoSmCZ36Z6
+	Kg3VpJEkMpg0nr+Kp1rZT0+AZBElx6/KoLsVHPKK9tQbb1ajWJMZJRCxJCON1RVVq6bmnHMfb6a
+	ezkzT8ugSVhJjLQrO38+jwDp2KmCECWDNjx5/kP0jXWjHe4UH9+vleMTY+gUEnkXSArdhXAE8ne
+	SSmowEYorOb8s8ladQmz2Nxpbzh4m7OBmD3WTcuKPedvKafkrxRbXmGUSNkwWPjT8JdTFmzlYFk
+	VSpPiS9MU3j3uqbJpz3agG0tD+bpfPLJG3OdpFHSzgDWRIEAhQ81sb3ZV9PHUL9fOvBWGVTk7z+
+	CjpV0XCZ4oqYnBjLJMROjfcnKdTphEVyBWN8lOrjvm1enKB2JLjgiF5d92lbqiXAaxApARFv6wb
+	0o=
+X-Received: by 2002:a05:6000:4555:b0:4ce:4963:cbe3 with SMTP id ffacd0b85a97d-4effbcc8e12mr14212579f8f.17.1798209495520;
+        Fri, 25 Dec 2026 06:38:15 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-19f7-25d3-f5b2-5961.ipv6.o2.cz. [2a00:1028:8388:a84e:19f7:25d3:f5b2:5961])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm33979241f8f.46.2026.12.25.06.38.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm33979241f8f.46.2026.12.25.06.38.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 06:38:14 -0800 (PST)
+        Fri, 25 Dec 2026 06:38:15 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: stable@vger.kernel.org
 Cc: linux-wireless@vger.kernel.org,
 	pkshih@realtek.com,
 	rtl8821cerfe2@gmail.com,
 	mehmet.fide@gmail.com
-Subject: [PATCH 6.12.y 0/4] wifi: rtw88: usb: fix a permanent RX stall
-Date: Fri, 25 Dec 2026 15:38:09 +0100
-Message-ID: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+Subject: [PATCH 6.12.y 1/4] wifi: rtw88: usb: Copy instead of cloning the RX skb
+Date: Fri, 25 Dec 2026 15:38:10 +0100
+Message-ID: <20261225143813.23176-2-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+References: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,58 +103,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 
-please consider these four mainline commits for 6.12.y.
+commit e9048e2935f7d797c2ba047c15b705b57c2fa99a upstream.
 
-On USB, rtw88 keeps four receive URBs in flight and allocates a new
-32 kB buffer before it submits one again. When the allocation fails, the
-URB is dropped without a message. After four failures the adapter
-receives nothing until the driver is loaded again.
+"iperf3 -c 192.168.0.1 -R --udp -b 0" shows about 40% of datagrams
+are lost. Many torrents don't download faster than 3 MiB/s, probably
+because the Bittorrent protocol uses UDP. This is somehow related to
+the use of skb_clone() in the RX path.
 
-I hit this on a Turris Omnia with a TP-Link Archer T4U v3 (RTL8822BU) in
-AP mode. The network stayed visible, but no client could connect. The
-chip had 88 packets waiting, xHCI had no receive transfer queued, and
-the log had no receive error. The router runs Turris OS, which is based
-on OpenWrt 24.10, with the driver from 6.12.96 on a 6.6 kernel. The code
-that drops the URB is the same in 6.12.y.
+Don't use skb_clone(). Instead allocate a new skb for each 802.11 frame
+received and copy the data from the big (32768 byte) skb.
 
-Patch 3 fixes it. It reuses the buffers and tries again later when an
-allocation fails. It needs patches 1 and 2, which come from the same
-series. Patch 4 fixes an out-of-bounds read in patch 1 and is already
-marked for stable.
+With this patch, "iperf3 -c 192.168.0.1 -R --udp -b 0" shows only 1-2%
+of datagrams are lost, and torrents can reach download speeds of 36
+MiB/s.
 
-Mehmet Fide asked for patch 2 alone in October [1]. The request was
-dropped, because 6.12.y does not need it without patch 3. It came from a
-6.12.112 tree with its own backport of patch 3. There an RTL8822CU in AP
-mode gave an RCU splat without patch 2 and ran clean with it.
+Tested with RTL8812AU and RTL8822CU.
 
-Patches 2 to 4 are unchanged. In patch 1 one line stays and the context
-is adjusted, because 6.12 has no rtw_rx_query_rx_desc().
+Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+Link: https://patch.msgid.link/8c9d4f9d-ebd8-4dc0-a0c4-9ebe430521dd@gmail.com
+[ 6.12 has no rtw_rx_query_rx_desc(), so the chip pointer stays. Context adjusted. ]
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+ drivers/net/wireless/realtek/rtw88/usb.c | 51 ++++++++++++++----------
+ 1 file changed, 31 insertions(+), 20 deletions(-)
 
-Run-tested on my router since 25 December with patches 1, 3 and 4. Its
-6.6 kernel has no WQ_BH, so the RX work stays on the old workqueue there.
-The whole series is build-tested on 6.12.123 for arm and arm64.
-
-6.6.y has the same bug, but needs more changes.
-
-Josef
-
-[1] https://lore.kernel.org/all/20261005145604.134614-1-mehmet.fide@gmail.com/
-
-Bitterblue Smith (3):
-  wifi: rtw88: usb: Copy instead of cloning the RX skb
-  wifi: rtw88: Handle C2H_ADAPTIVITY in rtw_fw_c2h_cmd_handle()
-  wifi: rtw88: usb: Preallocate and reuse the RX skbs
-
-Maoyi Xie (1):
-  wifi: rtw88: usb: reject oversized RX packets
-
- drivers/net/wireless/realtek/rtw88/fw.c  |   7 +-
- drivers/net/wireless/realtek/rtw88/usb.c | 133 +++++++++++++++++------
- drivers/net/wireless/realtek/rtw88/usb.h |   3 +
- 3 files changed, 106 insertions(+), 37 deletions(-)
-
+diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
+index e1df0ad..94e2a36 100644
+--- a/drivers/net/wireless/realtek/rtw88/usb.c
++++ b/drivers/net/wireless/realtek/rtw88/usb.c
+@@ -9,6 +9,7 @@
+ #include <linux/usb.h>
+ #include "main.h"
+ #include "debug.h"
++#include "mac.h"
+ #include "reg.h"
+ #include "tx.h"
+ #include "rx.h"
+@@ -666,48 +667,58 @@ static void rtw_usb_rx_handler(struct work_struct *work)
+ 	struct rtw_usb *rtwusb = container_of(work, struct rtw_usb, rx_work);
+ 	struct rtw_dev *rtwdev = rtwusb->rtwdev;
+ 	const struct rtw_chip_info *chip = rtwdev->chip;
+-	u32 pkt_desc_sz = chip->rx_pkt_desc_sz;
+ 	struct ieee80211_rx_status rx_status;
+-	u32 pkt_offset, next_pkt, urb_len;
+ 	struct rtw_rx_pkt_stat pkt_stat;
+-	struct sk_buff *next_skb;
++	struct sk_buff *rx_skb;
+ 	struct sk_buff *skb;
++	u32 pkt_desc_sz = rtwdev->chip->rx_pkt_desc_sz;
++	u32 max_skb_len = pkt_desc_sz + PHY_STATUS_SIZE * 8 +
++			  IEEE80211_MAX_MPDU_LEN_VHT_11454;
++	u32 pkt_offset, next_pkt, skb_len;
+ 	u8 *rx_desc;
+ 	int limit;
+ 
+ 	for (limit = 0; limit < 200; limit++) {
+-		skb = skb_dequeue(&rtwusb->rx_queue);
+-		if (!skb)
++		rx_skb = skb_dequeue(&rtwusb->rx_queue);
++		if (!rx_skb)
+ 			break;
+ 
+ 		if (skb_queue_len(&rtwusb->rx_queue) >= RTW_USB_MAX_RXQ_LEN) {
+ 			dev_dbg_ratelimited(rtwdev->dev, "failed to get rx_queue, overflow\n");
+-			dev_kfree_skb_any(skb);
++			dev_kfree_skb_any(rx_skb);
+ 			continue;
+ 		}
+ 
+-		urb_len = skb->len;
++		rx_desc = rx_skb->data;
+ 
+ 		do {
+-			rx_desc = skb->data;
+ 			chip->ops->query_rx_desc(rtwdev, rx_desc, &pkt_stat,
+ 						 &rx_status);
+ 			pkt_offset = pkt_desc_sz + pkt_stat.drv_info_sz +
+ 				     pkt_stat.shift;
+ 
+-			next_pkt = round_up(pkt_stat.pkt_len + pkt_offset, 8);
++			skb_len = pkt_stat.pkt_len + pkt_offset;
++			if (skb_len > max_skb_len) {
++				rtw_dbg(rtwdev, RTW_DBG_USB,
++					"skipping too big packet: %u\n",
++					skb_len);
++				goto skip_packet;
++			}
++
++			skb = alloc_skb(skb_len, GFP_KERNEL);
++			if (!skb) {
++				rtw_dbg(rtwdev, RTW_DBG_USB,
++					"failed to allocate RX skb of size %u\n",
++					skb_len);
++				goto skip_packet;
++			}
+ 
+-			if (urb_len >= next_pkt + pkt_desc_sz)
+-				next_skb = skb_clone(skb, GFP_KERNEL);
+-			else
+-				next_skb = NULL;
++			skb_put_data(skb, rx_desc, skb_len);
+ 
+ 			if (pkt_stat.is_c2h) {
+-				skb_trim(skb, pkt_stat.pkt_len + pkt_offset);
+ 				rtw_fw_c2h_cmd_rx_irqsafe(rtwdev, pkt_offset, skb);
+ 			} else {
+ 				skb_pull(skb, pkt_offset);
+-				skb_trim(skb, pkt_stat.pkt_len);
+ 				rtw_update_rx_freq_for_invalid(rtwdev, skb,
+ 							       &rx_status,
+ 							       &pkt_stat);
+@@ -716,12 +727,12 @@ static void rtw_usb_rx_handler(struct work_struct *work)
+ 				ieee80211_rx_irqsafe(rtwdev->hw, skb);
+ 			}
+ 
+-			skb = next_skb;
+-			if (skb)
+-				skb_pull(skb, next_pkt);
++skip_packet:
++			next_pkt = round_up(skb_len, 8);
++			rx_desc += next_pkt;
++		} while (rx_desc + pkt_desc_sz < rx_skb->data + rx_skb->len);
+ 
+-			urb_len -= next_pkt;
+-		} while (skb);
++		dev_kfree_skb_any(rx_skb);
+ 	}
+ }
+ 
 -- 
 2.54.0 (Apple Git-157)
 
