@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.150.252.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183977;
-	b=tT/k1stAPEIqtpr6uYDH4pAHT8zeBbYAz5zy9Qi6JfIXhdJMzljL9VhPB70IuPA3AwuL
-	 nJJZPEhcIZC2wBFckY7RVz89gZoZ56PSxzc12FI50+pDyJvZSPCHAyNHearFQvUKj4nhd
-	 u2awHs4m0y2eaIKoshAk3EhhdMF96WiBtQkOXmOLihqZAJRJl9Z9nhc37X980PpPGzocg
-	 PCLrRvwVRB5b7qrPA1GJnwbynhFvktHYDfYH7UtLJW4U331T70sEMf47Kt+Y2UBXbw3Vg
-	 P55m72GCEFuidD71RNA/s7dEFatBUon+hPIVtTzfnokRrUCl8cBhEqtLk20lsbWXVnQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183977;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Atmail-Id:X-atmailcloud-spam-action:X-atmailcloud-route;
-	bh=vpJXxAL0uSObSY6xKZ3IZqpyvQ97aRb97P9Mg01qmFg=;
-	b=zmY+A0cFWps0mbsPq2XOKoJnf4d6/cUZ3HqMMiz+6SJN9VnuYOTeNBU4ciBfkuMdfR9C
-	 3+E+QF8UMsS8oOOBwkpk7YkHHzHe/Zqzt8Wb1QSDQXuj63R6kr91L3ERqZCd4yd/k8bHK
-	 Cdsyw4LUQ9m4bfMVu9lDaaWN3YN9IdKm6DrQfiz6evCM7oB00hF7N+S2oTBE4+Oi2zGIg
-	 1lUGZmZdUnY8e3Os8p+TEjJxrWyUxznBUBDXr6Uj7h9j5X3qNW0HoFcEVBo+tMoWNaJVc
-	 mxEeQnO12Pn527+RFVbo6zYPsdaTrfnB5sL8FE1Wy6w9YuVdtun7FlseJZyxKXsms9g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=westnet.com.au;
-	spf=pass smtp.mailfrom=westnet.com.au;
-	dkim=pass header.d=westnet.com.au header.i=@westnet.com.au header.a=rsa-sha256 header.s=202309 header.b=ES8AsyZz;
-	arc=none smtp.remote-ip=103.150.252.173
-Received: from omr-01.pc5.atmailcloud.com (omr-01.pc5.atmailcloud.com [103.150.252.173])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798184374;
+	b=UiRcqi6tEQSaWOBegoLciPQrxv4uorL1vPwPxPSrJObuRI6vlA2mh3BuXGdfcOFdMGlx
+	 7ON3s6zc+myjbxUiWklI4e8DQhjGNdYkDq8a9GrUfrN7UJmCjzKgBX4uRMpEprdXOeRoO
+	 JAzicuukSRW3HlBjvEu21tEc+rwQsGUkUHta8NJUvadacatP06N5tICztcUsJnJdNwkCA
+	 mltLZS6bGs+9KNobgs4i8yJqUca3Bv2tr74ED58IguM6emJlBWMwOY9Ep714Dp+8HnckQ
+	 lcNyQlBw0HRSLHO7CI+gmfXIXCORJKt1t2F/6CLIys/S2i61jho8iFlMq8pHlP52smw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+	b=MWWyKNZJWjLYLZKo+oREd3fMYOuXSxng2mAY7TMwBGqqPabIPupY9vgRwjwsZXWUoz6I
+	 9NbPEKu9osNi1KjZNQUYqlEwOGMYDMWlrqlPqrJzfOtPydFK33vnIc5L7ni5LtMA5nyD3
+	 2mdWMcEXgOJDFkasNGoZMkswYEzjhb0ompFpvoJte5p0ijgTSo0QiOqja5/HbmNnp4vo7
+	 xHzT6ZBHJwREwJAzpI/T330NNQUNsg2u9ES/9YHI8msZy8fg1AN0Q3lyMAHWdvmwPSyFO
+	 2gEzJYHChCUPlHYwzkpEnLRqvhZfa8GjW083kZOYAyeoz5iyhTdCxVOtH98HCIiALYA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D7E606A31A
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 07:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D7E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=westnet.com.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=westnet.com.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90661606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 07:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90661606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=westnet.com.au header.i=@westnet.com.au header.a=rsa-sha256 header.s=202309 header.b=ES8AsyZz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=westnet.com.au; s=202309; h=MIME-Version:Message-ID:Date:Subject:To:From:
-	content-type; bh=vpJXxAL0uSObSY6xKZ3IZqpyvQ97aRb97P9Mg01qmFg=; b=ES8AsyZz6hma
-	TNU9fWKggPuRCXT9G20kJ/7HXaEefbKrl+ECIU/UUFxZYdlk69Pktt5GMfJGKpfZAB9857JZUULLp
-	XGb879yfTgE82ao6uD3g1dQdy84jYdIPrsqzOrBWRB3eM5SrZluAZHPg3rwEAgaoNrcKxGI5/YK+B
-	21wZekqBO8Qsi1eUwi0AcbPz/dEyD8a9gjUn/hpznNhiRHEMrq+RSWnp8TFc/Zb7Ek7mZownlZztu
-	+3AsfdrHi75av7dmzdSWcYTjoUKMjb8zzYrJKAhJD61WOa6FPCxmpXm5cSvqb5XwbDNcPwyKpfNSQ
-	vlRvQglfsOXQrXUTM/ryyQ==;
-Received: from cmr-kakadu04.internal.pc5.atmailcloud.com (cmr-kakadu04.internal.pc5.atmailcloud.com [192.168.1.6]) 
-	by omr-01.pc5.atmailcloud.com (Exim/cmr-kakadu04.i-04f890e19055307f2) with ESMTPS
-	(envelope-from <h.mclean@westnet.com.au>)
-	id 1xgznD-00000009vWo-3YJh ;
-	Fri, 25 Dec 2026 07:32:47 +0000
-Received: from [144.6.138.200] (helo=agentic.blackspot.lan)
-	 by cmr-kakadu04.i-04f890e19055307f2 with esmtpa
-	(envelope-from <h.mclean@westnet.com.au>)
-	id 1xgznD-0000000604g-0tru;
-	Fri, 25 Dec 2026 07:32:47 +0000
-From: Harrison Mclean <h.mclean@westnet.com.au>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Harrison Mclean <h.mclean@westnet.com.au>
-Subject: [PATCH wireless] wifi: mac80211: don't drop BIP-protected group mgmt frames without MFP
-Date: Fri, 25 Dec 2026 15:31:37 +0800
-Message-ID: <20261225073137.8970-1-h.mclean@westnet.com.au>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so1269711eec.0
+        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 23:39:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798184373; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LaFgGT42XAsOCJOqjDHzAT2zZFCH73S/ycG0KrV3ulXiK+gccwYjuERuk325k5jGG+
+         ThHcT9cjlPj0lQYYpCHtPXmyINQP/yMOYvk25U+lRukNlaRKGluvkzSIZuJeooEiIlmM
+         WrOtiop0yfV75A5Sx92qQQPmD3aRt0uqc1JJwe3fUX7KqMQwGDGJWSAK4VTlQcrrSuZ+
+         WpwubysROZUBShXZi/6TDPWfOhZ7JS/NhrbmW6X/J+Gd0GBNPJuVBiQ0aH/A9j6JWwUj
+         stZx1LwOxcw2/bKy6gIkARHm8OYI4nMg24OHrZxMaK03RuU1G91h7GZ1CagG/q6gJ5iW
+         92ew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        fh=yHx+XZdmY4OKwrxWh7V8lPJgzEmv0RKlR7lsOYria5w=;
+        b=KUpU7ARsek3DxvM2msibF85rApqTPCqhnqAD4V+UcO1vaafjnQDrlM+ehDf8+4u4nP
+         jdWV0U3HjbHJDb5xQ4NRCMmO0+BVyCLSoDQu/uy8Ecvs6J7M13xeicWBPeVnFhMl/X2y
+         7tbl9eK2p7u4/0yG7AcPEuRgSe8ArKt7+q91FQsMDOfk0hQyRiMGVKO0NLmqLtdz+4uY
+         bZmYp70pw76+ABWA+dwJKZyvWzNralHMHsi77BTsI3HKnDSIdzAAp1bo1SNXjYjhwN2M
+         N/w6tRiciTmF+W4jrGs3x67CDGx9ZfKOuDrlWuyoD4J4xr5CuHWMdJRFrtHXRHVy4Q4S
+         vI2g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184373; x=1798789173; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        b=bTCVhrUJFe9KtuUPF/91HDhhrYDJuK+HGUqksS9KWWrJx94enY2X6PWWqCi+hs1yyK
+         GZVbYt6+kFW/NP8EObAbaddcZkQSkAVrbxQvyraymfmXnB4C0NrkHo8U1u50BZcv0Hef
+         0dTUGpCUg3szIxISYd3Uwn41Wjyw2o9R1z+b/bGoaqOeeHNZpZVV0PYx+uDMb5CUMSJB
+         xPO1NM8ifCKVwtNJGJJMFI8zIqK6pM7r1aKkpg4u5BoYkJHoYORsqiScVXd33hUDWB5C
+         5SWhEeusCe5Mk2/+AS5FfBjspxjiWH0fFE7yIqy4nC0sUVVcx0Su6cAldvAhIM3oLelm
+         GGZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184373; x=1798789173;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
+        b=EASxWnhqGjX0c3jv4yYJ1QjsNgw4mhm8phIDMyQHeAuUpILdpE19d/PP67zaTO7kI+
+         Ni8yXUXm0vNrsfqRVIbnk/M2uIdznZgKsJgi3N3NAYuXm2HDd+0uAEu1NLEe9NecHn4Y
+         Jh/oDCntpn80HcsMWq9Jo98eug475oL+yaaDSsLLGeqPH3jo5uurNLw9WqdXuAMzPhQJ
+         SiPz0qcxqvhxPoN6GB2fBC95mOina1W3ACHCHy8KC/Nr+tvJcovz+VLmobleqLJXqU3F
+         +z2m8r40+pXn+05zldnlH98XwCrdFkvT6lTFoRX9fxQMhntLU8BF2siQY/KLOGaiQ9VN
+         2JUA==
+X-Gm-Message-State: AB4q+uG/W+Sjxv0ah/v0xORPJVLd971PUaRIcYGadtkmpcbkXneOxRuW
+	osg0z50hVxWzAk+FjrVYOzue1yBpyzAvN/dHZQJ73D2LOZN1RUBh5NWnyWqdqE3rjWEMCfFUNH1
+	f8P40OBlSdGjA15bJpl+AqE1oy2I8A+AMGTUrDbs=
+X-Gm-Gg: AZFdTZfdIa/cYVBvKOED6h3FYB9jxtOmwPH5ii79YVLXgdDxHZ29UrLto3pm5p1tl0T
+	7zQFo/PIo2FIwFXqLNtkNJ2tdEgryVFTX9B96FXayAwFj8vWkc6ZVZxZJnyiMExwEOss6OWrFHG
+	iCnwQoHTETckhTN8mHePpN0nFzvY9mQ9zkE4TadmUWhbF0+lZOwcXy93tfDGRrzkfdwClChCVlL
+	TCzrCJHgPzSc3MAuzMZU8Q2OIwpcrKj3OBWJK8Llf0wdePcEjjSiitfq+luNlItuGVinUTe1QNT
+	nw+B8zLAn+BHQGkZPisdZZrQqeonTPyHLRxU60Bka5xGiwHVdA/DLIVaF9CxIbdvSdYekMrw32G
+	Y2UDrNpYF/7MYJRtW2OSC1zUfCurWG1m8HzuxDd6wh5iCDOjt3aGX4XybdM2TavsXAjhQNXbp16
+	nOKnPmaOGnCVFLK5X6S5ROQBkibLiJ4kQ4GM4P3JhugAQ1MA==
+X-Received: by 2002:a05:7022:29c:20b0:1b2:366a:e7d1 with SMTP id
+ a92af1059eb24-1c9b837494bmr10390377c88.32.1798184372557; Thu, 24 Dec 2026
+ 23:39:32 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -68,92 +103,159 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Atmail-Id: h.mclean@westnet.com.au
-Authentication-Results: cmr-kakadu04.au-east.atmailcloud.com; auth=pass smtp.auth=h.mclean@westnet.com.au
-X-atmailcloud-spam-action: 
-X-atmailcloud-route: unknown
+References: <20261225023530.75263-1-cnfourt@gmail.com>
+In-Reply-To: <20261225023530.75263-1-cnfourt@gmail.com>
+From: Mark Anthony Agarro <markanthonyagarro@gmail.com>
+Date: Fri, 25 Dec 2026 02:39:20 -0500
+X-Gm-Features: Aa3M54qeEsxyTp9ai9d5qGRywpQcIMKjv8br2s0bh0OsoGcDzQrzVDndZ_F-8Ik
+Message-ID: <CAD-8RTCb2hCYLNaPGnAedwuFqfE2YFjHEwpEKvVkAaxTXxZBCA@mail.gmail.com>
+Subject: Re: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
+To: linux-wireless@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-A station that has not negotiated management frame protection with its
-AP holds no IGTK. ieee80211_rx_h_decrypt() still looks up a BIP key for
-every group addressed robust management frame that carries an MMIE, and
-drops the frame when there is none.
+I exercised this on MT7921-family hardware (MT7922 / mt7921e) via the
+morrownr/mt76 out-of-tree build (same driver code), kernel 7.4.0-rc4.
 
-IEEE Std 802.11-2012, 11.5.16 requires the opposite: a STA with
-dot11RSNAProtectedManagementFramesActivated equal to false "shall ignore
-the protection on received group addressed robust management frames".
-An AP that uses PMF protects these frames with BIP for all its stations,
-including those that did not negotiate PMF, as in a WPA2/WPA3
-transition mode BSS. For example, hostapd sends a single BIP-protected
-broadcast Deauthentication (reason 3) when it stops. A WPA2-only
-mac80211 station in such a BSS drops it, and notices that the AP has
-gone only through beacon loss.
+With the patch applied I triggered an in-place channel switch from the AP.
+The station followed it with no deauth and the same BSSID (i.e. a real
+channel switch, not a reconnect):
 
-When no key is found, accept the frame if the transmitter is a station
-with which MFP was not negotiated. Peers with WLAN_STA_MFP set are not
-affected: a station using PMF still discards group addressed robust
-management frames it cannot verify.
+before:
+# iw dev wlp7s0 info | grep channel
+channel 85 (6375 MHz), width: 160 MHz, center1: 6345 MHz
+# iw dev wlp7s0 link
+Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
+SSID: UniFi_UCG_UX7
+freq: 6375.0
+signal: -34 dBm
+tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
 
-The issue was found, and this patch and its reproducer written, with an
-AI coding assistant (Claude Opus 5.5 in Claude Code) while testing an
-out-of-tree USB Wi-Fi driver, then reproduced with mac80211_hwsim.
+after:
+# iw dev wlp7s0 info | grep channel
+channel 169 (6795 MHz), width: 160 MHz, center1: 6825 MHz
+# iw dev wlp7s0 link
+Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
+SSID: UniFi_UCG_UX7
+freq: 6795.0
+signal: -40 dBm
+tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
 
-Tested with mac80211_hwsim (3 radios) on 6.12.90, where this hunk applies
-unchanged, with hostapd and wpa_supplicant 2.10. The AP stops, or a
-broadcast Deauthentication with reason 3 spoofed from the BSSID is
-injected from a monitor interface:
+dmesg was cleared before the switch; across the switch the driver logged
+nothing and there was no splat:
 
-  case                                        before        after
-  transition AP stops, WPA2-only STA          reason 4 (*)  reason 3
-  WPA2 AP stops, WPA2 STA                     reason 3      reason 3
-  transition AP stops, PMF STA                reason 3      reason 3
-  forged deauth without MMIE, PMF STA         ignored       ignored
-  forged deauth, bad BIP MIC, PMF STA         ignored       ignored
-  forged deauth, bad BIP MIC, WPA2-only STA   ignored       reason 3
-  forged deauth without MMIE, WPA2-only STA   reason 3      reason 3
+# dmesg -C ; <AP channel change> ; dmesg | \
+grep -ciE 'WARNING|KASAN|BUG:|call trace|use-after|refcount'
+0
 
-  (*) locally generated, after beacon loss
+AP side (hostapd on the station's VAP) issued the switch:
 
-The second-to-last row is the intended change: a station without PMF
-already accepts an unprotected broadcast Deauthentication (last row).
+wifi2ap13: IEEE 802.11 driver had channel switch:
+iface->freq=6375, freq=6795, ht=1, ... cf1=6745
+wifi2ap13: CTRL-EVENT-CHANNEL-SWITCH freq=6795 ht_enabled=1
+ch_offset=1 ch_width=320 MHz cf1=6745 cf2=0 is_dfs0=0 dfs=0
 
-Fixes: 3cfcf6ac6d69 ("mac80211: 802.11w - Use BIP (AES-128-CMAC)")
-Signed-off-by: Harrison Mclean <h.mclean@westnet.com.au>
----
+and its station table kept the same entry (association time continuous,
+not reset), confirming the client rode the switch rather than
+reassociating:
 
-Notes:
-    Not built or run on wireless.git itself: the fix was built and tested as
-    an out-of-tree mac80211 module on 6.12.90 (Debian 6.12.90+deb13.1), where
-    the same hunk applies unchanged. A rebuild without the patch behaved
-    exactly like the distribution module in every case above, and the
-    patched build gave the same results in three runs. The reproducer (a
-    hostapd/wpa_supplicant script for 3 hwsim radios, and a small injector
-    for the forged frames) can be shared on request.
+# wlanconfig wifi2ap13 list sta
+ADDR AID CHAN ... ASSOCTIME ...
+ac:f2:3c:7e:09:bd 1 169 ... 00:06:28 ...
 
- net/mac80211/rx.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+So the added mt7921_add_chanctx()/mt7921_remove_chanctx() mutex did not
+deadlock on the connect or channel-switch paths, and mt7921_csa_work()
+completed cleanly.
 
-diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
-index f8cfd04c0..5b5e7907a 100644
---- a/net/mac80211/rx.c
-+++ b/net/mac80211/rx.c
-@@ -2113,6 +2113,16 @@ ieee80211_rx_h_decrypt(struct ieee80211_rx_data *rx)
- 		}
- 		if (!rx->key)
- 			rx->key = rcu_dereference(rx->link->gtk[mmie_keyidx]);
-+		/*
-+		 * A STA that has not negotiated management frame protection
-+		 * shall ignore the protection on received group addressed
-+		 * robust management frames (IEEE Std 802.11-2012, 11.5.16).
-+		 * An AP using PMF signs them for all its STAs, including
-+		 * those without PMF (WPA2/WPA3 transition mode), which hold
-+		 * no IGTK.
-+		 */
-+		if (!rx->key && rx->sta && !test_sta_flag(rx->sta, WLAN_STA_MFP))
-+			return RX_CONTINUE;
- 	} else if (!ieee80211_has_protected(fc)) {
- 		/*
- 		 * The frame was not protected, so skip decryption. However, we
--- 
-2.47.3
+Caveat: this is a single switch on a non-KASAN kernel, so I did not force
+the concurrent-teardown window the patch addresses -- it confirms the CSA
+path runs cleanly with the fix rather than reproducing the race itself.
 
+Tested-by: Mark Anthony Agarro <markanthonyagarro@gmail.com>
+
+On Thu, Dec 24, 2026 09:35 PM, Gris Ge <cnfourt@gmail.com> wrote:
+>
+> `mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
+> `mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
+> without holding that mutex. The worker therefore races with a concurrent
+> teardown: mac80211 frees the reserved channel context (calling
+> `drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
+> worker, so it can use a context that was just cleared and freed.
+>
+> `mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
+> wiphy mutex; the worker is not.
+>
+> Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
+> remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
+> Keep a local pointer so the context can neither become NULL nor be freed
+> while it is being used.
+>
+> `mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
+> back to the current phy chandef, so this race does not always crash, but
+> it can still dereference a freed context and silently program the wrong
+> channel.
+>
+> Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+> Cc: stable@vger.kernel.org # 6.14+
+> Signed-off-by: Gris Ge <cnfourt@gmail.com>
+> ---
+> Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
+> Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
+>
+>  drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> index 9b13e9c25cf3..6a575a2763f0 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+> @@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
+>  {
+>         struct mt792x_dev *dev = mt792x_hw_dev(hw);
+>
+> +       mutex_lock(&dev->mt76.mutex);
+>         dev->new_ctx = ctx;
+> +       mutex_unlock(&dev->mt76.mutex);
+> +
+>         return 0;
+>  }
+>
+> @@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+>  {
+>         struct mt792x_dev *dev = mt792x_hw_dev(hw);
+>
+> +       mutex_lock(&dev->mt76.mutex);
+>         if (dev->new_ctx == ctx)
+>                 dev->new_ctx = NULL;
+> +       mutex_unlock(&dev->mt76.mutex);
+>  }
+>
+>  static void
+> @@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
+>
+>  void mt7921_csa_work(struct work_struct *work)
+>  {
+> +       struct ieee80211_chanctx_conf *ctx;
+>         struct mt792x_vif *mvif;
+>         struct mt792x_dev *dev;
+>         struct ieee80211_vif *vif;
+> @@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
+>         vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
+>
+>         mt792x_mutex_acquire(dev);
+> +       ctx = dev->new_ctx;
+> +       if (!ctx) {
+> +               mt792x_mutex_release(dev);
+> +               return;
+> +       }
+> +
+>         ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
+> -                                           dev->new_ctx);
+> +                                           ctx);
+>         mt792x_mutex_release(dev);
+>
+>         ieee80211_chswitch_done(vif, !ret, 0);
+> --
+> 2.98.0
+>
