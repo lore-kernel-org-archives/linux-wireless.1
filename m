@@ -1,114 +1,114 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798173444;
-	b=OeWA60N/k3+OvJ+/9Kp7L/Glzz9bdfm8y4QYjAvM/faAicZiHx1fIy04KytG49i2byUN
-	 keQip+pODkSwoZElvcCbkXSXt9lBvLBU2plD3HoOztT6yL9MDy82ytxJGDn7KvG+Iqr/X
-	 JYBXCGYRsSmm8JAwHwWw9odlkBAeE7QLNk0UGw4rm93tn/SWtCfMsbNCDIQMqyP30jJMu
-	 zGmR2UclNPni7nkgPY1NkYWTSLgA6Z4gI83oZiOg8PR3eBHhtWh7B2XfNWduYt3LVvXna
-	 Mff3u/x6gFgy48EyGN05C7oepKUtz4aKx8Xk4fKumKr2BDd2wH4iMMe77dOG8wqbi7g==
+	t=1798173450;
+	b=Sd9/8fkhHh92VLctpBsDgT36TIFwFBgCi4uLLfbUb0dnUdpZFDw4XkGKj1+FZGrTJF8f
+	 5qMoU62aS9FIpldok/fM/8mQauRKHT122fO5EmSkfkhXHc0C/0sdSyLnXJTUVySf53V4o
+	 4UhkEf9zzGmjI6x40MFnVJ4C+ud6Bo4bOhMK5SN7y4+mtvw5bAwAWavKIXD8iq2JTr+cw
+	 t3T0c89W1ebJqXix1YrSFlvdpgDAcKLJ/eQZUw17Vi8/Enbb5Ftse7/CVk3kqAZZ2pHYT
+	 8X1AOCsic7jjWFIG4IeaUhmvsmKdBd2dBa4fIoVmJ75iEbL2PyAK8isjRmPGIi7qT+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798173444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798173450;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=D+qEP3R0CTGg0FnSdfT8Gqt2FaBKsIdMewWYkU6B/LQ=;
-	b=ZmiOkyw8LdDWQDqZlmHYEKEbvOzVunULSUw8UYd7KI04teFBzP0Yh+XRaqr4KpAC+Woc
-	 m/iZyl8wzjADPOlD9NKup2Ebl7F801Cqdu1EwjnX1Hq+GV8ZdY5HA4kRD/k/8e3Zgi0vC
-	 cjCLuQq1h+ERB5wgCtcKUBP9jy/cF13tYDJ59FLQUp5meekVPbCEF2IP3S9M0Fv/yYoRR
-	 Tzb8lzjx8MqTXTEvrajujgZWKimfqCFGQUKGljstQC7NYOmx+vRr/UoalcXh7rNChSwhR
-	 yjsvKMlzw3YwBSteAto/pHUzM1vNKeCYm+hucWxarnYKUslw8QOsOkX2MbI/hKBmB/w==
+	bh=f+Op3MIQ2U/se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=;
+	b=XGoLsDjG8wISV9BNEWRJl88yXT2Dlw4+C8/20woCtQJjtuotX9AAberS4i4RAxQkyqJq
+	 q9jyqBbvsfum3FHKmAeo8hnhKvrjooowg8wIV1rLtnZIfbThDr5cHK/+Boy+IyZY8gTVv
+	 DhkMOX5QdG5Ac800UgiYkmZBktCn5+HeY+TxHvL2NOgBI8BJ4gOVCBIdk4m3+FSPnq45e
+	 TfRlVArE+lmUrL1oaHBxM9mgfANYufhfAMKR8uMW545ZqbM0g0iBXK7DYddwRN2MCjujQ
+	 NSkpx800E22aqIQyfAPqxWzkZIoRTvEKp4itT9Y4UKSTZwcFpjN00D6I49n12dh0b+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bAm1UQKW;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="ktaE/51n";
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yr25iEN6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iyCpubBH;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA3F606A69E
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA3F606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6C5606A338
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6C5606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bAm1UQKW;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ktaE/51n
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP41LPi3655027
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:23 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yr25iEN6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iyCpubBH
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP41L1K2385757
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=D+qEP3R0CTG
-	g0FnSdfT8Gqt2FaBKsIdMewWYkU6B/LQ=; b=bAm1UQKWKLX5c3tAoKukNH3Ygdt
-	nxrOcT+bg1BLLTdDxQjyxZwLQMortsinE1CxWjiKvMWWdLBMDNwYa+3a6DU5/Vmw
-	Xph/lbYUQGLnOCo+lVuI2u4AwPiaaPHqYl+1MPtzSmCDewbrIGlVVqJlgBtrzmTz
-	NxNIbw8QbHrX7Vj4XpSbhCH72xid5JgWvYRGk4F62347IFiBOXVQxNi9k2Af7gSd
-	9VOzI+qX+QMzBWE3e0/3Ia1SJ6C7zwqW6OyQC4EKPmnsIyYWdZP4xDlvnOOeFSuk
-	75MCozx5i3Ml+av1o/2k8sRe2nS6NTUUiypMQYufH8UR7sRpe8gmU6oxvRA==
+	:mime-version:references:subject:to; s=qcppdkim1; bh=f+Op3MIQ2U/
+	se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=; b=Yr25iEN6Cjm4/Qeer2AWiixQ5S6
+	/qUeFEttteA/oJXRflZNcb4NE2sxRTMO1P84kUI98Rn/i3xyY75KR7twOAzACJHH
+	OT9/H/ZAXAgESz1EUVCTrEVaHnqxrJ/iuj/rZuZ9dRM/AMd5UZDg98E3ltf4cVRi
+	f01BukyFOuQuIF2Gsfj23rDFtcGfrTcUqaXeYHD8mVA55CAhw9/oCcN9bxge8UjD
+	A7PX1mCHMldonmBjknYQ7fqUPsoscQCJlvDvsjmEqWAwBIhdhHnG9PLOP3V/Ugz2
+	aNS7qO1KDAdggiyOjz/lw3junxpZ79+BV6lz67/6FQkUCvic8m2Nhpcz3kg==
 Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js86b96g5-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js1rnjdmq-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:23 +0000 (GMT)
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1dd962a3eso2572727a12.1
-        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 20:37:23 -0800 (PST)
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 04:37:28 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce457ef96a1so1760688a12.0
+        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 20:37:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798173443; x=1798778243; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798173448; x=1798778248; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=D+qEP3R0CTGg0FnSdfT8Gqt2FaBKsIdMewWYkU6B/LQ=;
-        b=ktaE/51n+Lq9XpvrsznBYg3u0REgdm3tkNZZ1YqcKS3DUDAbYWfiNnhwobF9QQExWb
-         9bb/UaAXFlDDOqU3XTIUcIMUHnLA1LdzDMuWP2RMLy32xRAwrDZmReZgQkGfpQ6PrsIa
-         1MTdI4U5o4w60uEYIusOQwXQgmp+xIh0LUWDWAz/g61UkqZuevqVt3Y6P+mQ3EMsg05+
-         08Z6LanufzdBm6pC9QwKnGDfPM5mKyTJsT0Fa+Jq7iRCCVC0vn3693WGOQITSVPETIEf
-         SsLfBGRE8FZzRZ6GXdgGOVyOwm43SmCftK9b1lNNkENkPK3DDftvq3fRBQvuJsUP+z0y
-         7ypA==
+        bh=f+Op3MIQ2U/se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=;
+        b=iyCpubBHDVqsuA/qois3dLOaeJkE5Qr6wjztzAMaBhFumPcCvqE0YnTrHddlG2KYTA
+         VZydwbJZN1vZn7hq5jkimiWXjmeic2FzgvkZ8GADAP3B/ibQmvtptH7RpmdT4ERRbiOM
+         Qw3NUb0jPv21t2YXiTU0S6xfVA3YmntZLFe/Nt0TseFYQ0CPicjHF9aBpjikOPjCAgb4
+         qCpvYB0PNlI6ipnRwSU77jbHsE6i7EgTwBMRNefHY3blvbcUZFqNQ/VaIdqu7QgTTr+h
+         P2DjB54NCJaaS+kyGuuNdrS35A/BByudDYlaVvZ/TNVFwEKYDzRhPViRiR7xant4cbUl
+         GedQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798173443; x=1798778243;
+        d=1e100.net; s=20260707; t=1798173448; x=1798778248;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D+qEP3R0CTGg0FnSdfT8Gqt2FaBKsIdMewWYkU6B/LQ=;
-        b=OSBHqOH9LN0tR3iERiyrkuS7rTAuV36jWIbQOVWE3muI52421p9xQLd1K6lL9ktbjc
-         mL7Yb1Oq62embM2Yz+OMVNCsngU5UlXCj0xcoHm8oJ+dfOmZChNcubZytSZzAHl0Xg2Z
-         LW1qkIRF+BaVFjfn5bVJaPsq+ItE04ImHRdvqcLNjy1++o5c05fJzyi+J0RlPdjnnGTX
-         1UrgiONQlSdGPKl/2uNl40rnqzWOG6/gNXDGdaJqpmOKgABxUOBt1q3IPvHNfpivuxAF
-         kP/R4X495hy9WRy9DXRP48zac+zV5od7cqaEqlBuVcW4s00PvxOmHli72QPo2DAffwMr
-         AyDA==
-X-Forwarded-Encrypted: i=1; AL+hErE70qzWmQpoRwssZRF7nc9pUWOA9xSNlhZldruyiOLWVZafuQTIbhCfI3Ky/KRnCQD2MoInLUTSjV9E5RK/vw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uG69/CGMFEjvB0kT8ugPqwref5Q1MUarvGmKl2hcV9HXmvWVJ8R
-	c5IaC68S57AXu7onhvPyj0dX/UqOthEo6w0chAJJvtlk/JBn0xHd+8adrltiSRegiMnNRlwHHuF
-	JZpc6ZU1UboV1O9HEyi17ONqR6VdewlMNyJ38+lE2VIjS0q4Cag/itx7iZx5O+MSd4Nwleg==
-X-Gm-Gg: AZFdTZd0AOrNtvif8GN2+i41SigcC+NYFdwnutKq8bZEt3ttmraAFAZaLJRijxQMcxM
-	ywc4MdVwRFnWhEYtwMwxjBcHEBl5ju2UK674rQj2iPDJWzGoHJERLa5A3FevzEb90VujHVBAdTi
-	vhhn0wfY5djzQ4m38OXEf/T/SdsYuZF9nSjNC5NrLfkQSvU/OuuOI02qgjaTcru6ySuJTuNXWJ4
-	9D4ilJWYs1CKKaxfVkHhgEpplsXUq0cv5W9Ae+SmCNM5qz0TK1dFPVsTBoqY7Mnm57bbFQz3w6G
-	gmeYaveuQJItSO1HcdGw14GqhLzC1t36pRs2IX9M45XFoNX+c8+i/E1aBJ0V78tBlqpgDd2FFYD
-	zlvJg51F3d0dxmH+9okGVxuJsd8oMJb1X+KFyXB5INrMBt53ADhZmjej8dTVHaVnylUwCQDoF67
-	dcH8EEa9rj3i2oHXNEZ292bMe4XPb2hmOqjNJj2wIrcg==
-X-Received: by 2002:a05:6a21:ed12:b0:3f9:7db7:735d with SMTP id adf61e73a8af0-430dd12e6cdmr10739171637.36.1798173442659;
-        Thu, 24 Dec 2026 20:37:22 -0800 (PST)
-X-Received: by 2002:a05:6a21:ed12:b0:3f9:7db7:735d with SMTP id adf61e73a8af0-430dd12e6cdmr10739141637.36.1798173442084;
-        Thu, 24 Dec 2026 20:37:22 -0800 (PST)
+        bh=f+Op3MIQ2U/se9WEx4d0ZSKQ0MbHx3G1gOyHT05A2t8=;
+        b=ZUQbRGAWZLID0I8tyBTlXNgM+OjZ77Ue6uvIUpyzg0OQejNpamKu4QrFgyKgVn4uq5
+         7tEwdAcFoKMXY+e4+zlijV6eQqS9ltZCfdUU5XmsdxEsGSgnjyMQWdZSw2B0qMX0Yi6A
+         j8DFQAe9W0fycq2X5igdfVKywbG9pR/oDCh6stfTCUhqQ8u+bFaglReQdPSI2dxEitms
+         A9OSrvKdYlIFUCW0zA5iGagqi7+CmRWx5Q5qXQ4aLoh5F7LYEz9G+A6VaZ+FrcGQiJLn
+         07yWChehXV8CSzdN4qyRIp092y1tFYUhICmDq32No4Km+Arh4rwBZjAo0/gH6VHHxutl
+         /BXA==
+X-Forwarded-Encrypted: i=1; AL+hErF5TTqfGVlar9/ICYAm8yy+w1RHJ4RJ+u4kTnzvCHYSeb4pg9TCcJxUYBb5UujD6WPhaxhO7tEOSyTVrvluXg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHImsLLU1BZKkP+GPBRKs/BJoKFnvJ7WZ6rISAOGtxrDTuHZsDu
+	iJgik3HUH9dtXVqe2TAQs9j5wKZPJgHqb/v5NgHrjgYBGPJSzCPMlgNU70/tbv6tREo+PzmuCOm
+	CsyV8/1eQQsLbBAGYl0hYeEaUV+oqQvvgJcJFyQkvI2BoQSmbHMLZXiaPWU+N7TeD96q+LQ==
+X-Gm-Gg: AZFdTZdkfILCrlwyxjPxk0gJoBKp3LiEwD+jRLf8UJ6+7JMA26dYCyx/EnwRdA5Clid
+	SRkOBreZajrk6luBm9yQTf94dlUa0D/BkClG6AgL3UNtqH+J53+uMh5N4dOcB9DhBuef+kADkOm
+	njoS7B8MK510p6SW9CJvYYa8DBUunUO9RfcMRR4tePJ0KOLwnq1HQp1fi+5EWg3cVQYv8bkBto0
+	lKhAAqiYz1vOkgr+la51kYaT18SP1Gwc/oDwOFpuCpaCCrjm8su7erzX+cfweh+sZBkbh94K65i
+	DcvMo8ebXz6kD9kNQWoNr5SNj1h+WZqMfhEjbeouiYsZgNy+fb9wGun0/x8CSMHqDBFqYeGrlyk
+	9H8Ig27w29u6nsRDbmhFifM9EC6+4MFsHKdI7F6tOhowFgeW/dMYNWw73ITndpbiBsiu7nU5yMI
+	AV1c1flwvc5qsvtv05zTmm9RjMyI4ywRNFLrU4vJypzA==
+X-Received: by 2002:a05:6a21:7016:b0:42e:a076:7ae4 with SMTP id adf61e73a8af0-4306c87664emr8801046637.37.1798173447704;
+        Thu, 24 Dec 2026 20:37:27 -0800 (PST)
+X-Received: by 2002:a05:6a21:7016:b0:42e:a076:7ae4 with SMTP id adf61e73a8af0-4306c87664emr8801028637.37.1798173447100;
+        Thu, 24 Dec 2026 20:37:27 -0800 (PST)
 Received: from Z2-SFF-G9-MQ.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457d9a571sm4382275a12.24.2026.12.24.20.37.20
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457d9a571sm4382275a12.24.2026.12.24.20.37.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 20:37:21 -0800 (PST)
+        Thu, 24 Dec 2026 20:37:26 -0800 (PST)
 From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 To: jjohnson@kernel.org
 Cc: ath12k@lists.infradead.org, linux-wireless@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
-Subject: [PATCH ath-next v4 5/7] wifi: ath12k: restart STA link vdev on chanctx assign if channel changed
-Date: Fri, 25 Dec 2026 12:37:02 +0800
-Message-Id: <20261225043704.3915154-6-miaoqing.pan@oss.qualcomm.com>
+Subject: [PATCH ath-next v4 7/7] wifi: ath12k: handle MLO active link updates
+Date: Fri, 25 Dec 2026 12:37:04 +0800
+Message-Id: <20261225043704.3915154-8-miaoqing.pan@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225043704.3915154-1-miaoqing.pan@oss.qualcomm.com>
 References: <20261225043704.3915154-1-miaoqing.pan@oss.qualcomm.com>
@@ -122,184 +122,506 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX43cVGDinUk3X
- 5ZCkoGKeuvBhiYz6IXyTVicpWaGxK4IBZfYsP81HFCjhW7gDlfVSCeO2jWkzLgaGPHG0zUAcgYc
- TW2+chll1SDqhnCn/efyw0Cnfc7oGck=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX0L2RxpSWt8n8
- 25X7egXYyAScL96qvAKHkTJUkKhZ3iKZk752XDJTCmUM4QMvnyddjRRSWQ8oxjNNFVbuFpZJIRX
- Tdcn0yBGto6dsE4K6PrWKTYoWndRpu6/dZA0guwaONwf0LQo79ryd7PyWM2z4YH5jS+PPV0AdTE
- 1Wn9lLElHoQVZMmuQ9OnCgKrMEcFENNncXHSw9kjbuC+YErmTyH9bL0f9MjzmqpyezcHQ/ze1uB
- vsSqjmrDG6mwbGrPXmLzQZWWFCFYT3/F1NLPFayPtD4uw6xXdX8BMTm/DO8L7NQ5dZmpE87XP+K
- O1JoXzNTZkbam7DivKpm5piCXOpuD3dUgxptXaLxRp/4enc17O28WiDBCK+4CHF4RPTmlI0aAB2
- X8MHEy+F6LhSTtUxTvnhw+hBXhrkzso/syuHbtpT7tjiH0QjJ+mnd05Pf3i55GgENUzgAzTWbVY
- p+JIC6gamPGC0MghNhg==
-X-Proofpoint-ORIG-GUID: aYjHMQE_e1G6gJg9z-TCU6NRGmL368Mf
-X-Authority-Analysis: v=2.4 cv=Cr8q4X4D c=1 sm=1 tr=0 ts=6b2df303 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX1PsaqOOYIjD8
+ bLxedib0vIfA8dxv+NHv9GhJv1tTKwG/Iw6gvm1eMjTKAq8yzBTPL9JB0zrc8mxP63xmy18dHJx
+ 3naPIsvvLQwg+zl8/xKNPtWHxdRG7oaWjoV8Ix5mvDReP/6X5zzZ+VzKa/BwDc6tlgdoeszwH/K
+ X7KdUvKCG8iW/GlI2TjYCTf0r00x+Btkr3oq0BQvcM2MAGSkWPbK77RaWpGV0nbSi99+vDKb5SP
+ ZtzEo+ykjAJGRbvPN1Qm3SPTojldEaC3HpUkKBPGPIYcW1xsULtppudLvp2HY5Ky70C/DZQzNGk
+ Pn4iy5vYDoUR3GJGHA+zs+IzHRO8GAN4gwDLSuDhiocpdl2I5m3yP5dx839Ti1JQdin8DpmtDdx
+ iY3UzcZ2IL3MrrEDSKXSKMFU0MTU3tUt/nRMW5Fh7Lct6ymY6VIlXCSe+fnHoWw/RkB6QcYMZln
+ L1qHGWXvNa53lF9CVoA==
+X-Proofpoint-GUID: kRO2Z7onCiSWXvvvglPOM2stSQoi1__I
+X-Proofpoint-ORIG-GUID: kRO2Z7onCiSWXvvvglPOM2stSQoi1__I
+X-Authority-Analysis: v=2.4 cv=FPiOVOos c=1 sm=1 tr=0 ts=6b2df308 cx=c_pps
  a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
- a=XL2xf8-uihB83E6xwaYA:9 a=_Vgx9l1VpLgwpw_dHYaR:22
-X-Proofpoint-GUID: aYjHMQE_e1G6gJg9z-TCU6NRGmL368Mf
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=EUspDBNiAAAA:8
+ a=83QsU64vMEpatHGK-hsA:9 a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAxOCBTYWx0ZWRfX4LJPkJNVaWrt
+ 8yS6ZurTVeW4P2+MlOUdGweXjzr0SM1NQdNT5o9iUSKLjS+hfOq+w2TVp7gHFKyjEyyddI+7xpN
+ aB/4Le8ZiH6N8qHu7ld41qFRLze+Gq8=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_02,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 impostorscore=0 clxscore=1015 adultscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250018
+ malwarescore=0 clxscore=1015 priorityscore=1501 adultscore=0
+ lowpriorityscore=0 phishscore=0 suspectscore=0 impostorscore=0 spamscore=0
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612250018
 
-When mac80211 changes the active links on an MLO STA interface it calls
-assign_vif_chanctx() and unassign_vif_chanctx() on the affected links.
-A deactivated link has its channel context released, and a link that is
-activated again gets one assigned.
+ath12k_mac_op_change_sta_links() handles both valid-link and active-link
+changes from mac80211. For an active-link change, old_links and new_links
+are the active sets. The callback returned early whenever new_links was
+smaller than old_links, and outside connect nothing sends an active-link
+command to firmware. So when an associated MLO STA deactivates a link,
+e.g. active links 0x5 -> 0x1, firmware keeps link 2 active while
+mac80211 has already released its channel context.
 
-Currently unassign_vif_chanctx() does not stop the vdev of a STA link,
-but it still clears is_started. The vdev and the BSS peer therefore stay
-in firmware while the driver believes the vdev is not started. When the
-link gets a chanctx again, assign_vif_chanctx() starts a vdev that is
-already running in firmware and counts it twice in num_started_vdevs.
+Sync the active links to firmware from the callback once the STA is
+AUTHORIZED:
 
-Fix this by not clearing is_started for a STA vdev in
-unassign_vif_chanctx(), so the driver state matches the firmware state
-and the vdev and the BSS peer stay in firmware across an active links
-change. Only non-STA vdevs, which are stopped there, clear is_started.
-A STA vdev may already have been stopped, with is_started cleared, by
-station removal, so the is_started check at entry is limited to non-STA
-vdev types.
+- Create link STAs for sta->valid_links instead of new_links. Firmware
+  cannot remove a single link sta, so removals are only logged and are
+  left to STA removal.
+- Take the active set from channel contexts: a link with a link STA and
+  a link vif is active if it holds a chanctx, inactive otherwise.
+  mac80211 releases the chanctx of a deactivated link and assigns one to
+  a newly activated link before it calls the callback.
+- Send WMI_MLO_LINK_SET_ACTIVE only when this set differs from the one
+  last programmed, cached per vif. Send it to each device that holds
+  vdevs of the STA, with that device's links, and wait up to 5 seconds
+  for each response. Two active links on the same MAC use
+  INACTIVE_LINK_NUM, as at connect, and that command is not waited for.
+  Update the cache only if all devices succeed, so a failed sync is
+  retried on the next callback.
+- Reset the cache on ASSOC -> AUTHORIZED, so the first sync after each
+  (re)connect is always sent. This also covers hw restart, where
+  mac80211 replays the station state transitions.
 
-As a result, assign_vif_chanctx() can see a STA vdev that is still
-started. Compare the new channel with the one the vdev was started on,
-recorded in started_chandef:
-
- - Same channel: nothing to do, the vdev is already running on it.
- - Channel changed: restart the vdev on the new chanctx (vdev restart if
-   it is up, otherwise stop and start), the same way
-   switch_vif_chanctx() does.
-
-A started vdev of any other type still hits WARN_ON() and returns
--EBUSY as before.
-
-Since unassign_vif_chanctx() no longer clears is_started for a STA vdev,
-clear it in ath12k_mac_station_remove(), where the STA vdev is actually
-stopped, but only if the stop succeeded. Otherwise is_started stays set
-after a disconnect although the vdev is stopped in firmware, and on
-targets using vdev_start_delay (WCN7850, QCC2072)
-ath12k_mac_station_add() skips ath12k_start_vdev_delay() on reconnect,
-so the vdev is never started.
+If the device crashes while a request is pending, the waiter still holds
+the wiphy lock. ath12k_core_pre_reconfigure_recovery() therefore releases
+the waiter before it takes the lock, otherwise recovery stalls until the
+timeout expires.
 
 Tested-on: QCC2072 hw1.0 PCI WLAN.COL.1.0.c2-00277-QCACOLSWPL_V1_TO_SILICONZ-1
 Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
 
 Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 ---
- drivers/net/wireless/ath/ath12k/core.h |  5 +++
- drivers/net/wireless/ath/ath12k/mac.c  | 47 +++++++++++++++++++++++---
- 2 files changed, 47 insertions(+), 5 deletions(-)
+ drivers/net/wireless/ath/ath12k/core.c |  15 ++
+ drivers/net/wireless/ath/ath12k/core.h |  20 ++
+ drivers/net/wireless/ath/ath12k/mac.c  | 251 +++++++++++++++++++++++--
+ drivers/net/wireless/ath/ath12k/wmi.c  |   9 +-
+ drivers/net/wireless/ath/ath12k/wmi.h  |   1 +
+ 5 files changed, 281 insertions(+), 15 deletions(-)
 
+diff --git a/drivers/net/wireless/ath/ath12k/core.c b/drivers/net/wireless/ath/ath12k/core.c
+index 65cc8ba2342c..364b37a0242e 100644
+--- a/drivers/net/wireless/ath/ath12k/core.c
++++ b/drivers/net/wireless/ath/ath12k/core.c
+@@ -1586,6 +1586,19 @@ void ath12k_core_halt(struct ath12k *ar)
+ 	idr_init(&ar->txmgmt_idr);
+ }
+ 
++static void ath12k_core_abort_mlo_link_set_active(struct ath12k_base *ab)
++{
++	struct ath12k_mlo_link_set_active_req *req;
++
++	rcu_read_lock();
++	req = rcu_dereference(ab->mlo_link_set_active_req);
++	if (req) {
++		req->status = -ESHUTDOWN;
++		complete(&req->done);
++	}
++	rcu_read_unlock();
++}
++
+ static void ath12k_core_pre_reconfigure_recovery(struct ath12k_base *ab)
+ {
+ 	struct ath12k_hw_group *ag = ab->ag;
+@@ -1600,6 +1613,8 @@ static void ath12k_core_pre_reconfigure_recovery(struct ath12k_base *ab)
+ 	if (ab->is_reset)
+ 		set_bit(ATH12K_FLAG_CRASH_FLUSH, &ab->dev_flags);
+ 
++	ath12k_core_abort_mlo_link_set_active(ab);
++
+ 	for (i = 0; i < ag->num_hw; i++) {
+ 		ah = ath12k_ag_to_ah(ag, i);
+ 		if (!ah || ah->state == ATH12K_HW_STATE_OFF ||
 diff --git a/drivers/net/wireless/ath/ath12k/core.h b/drivers/net/wireless/ath/ath12k/core.h
-index 172a02dd24e1..af12a0ba36da 100644
+index af12a0ba36da..1897851567a3 100644
 --- a/drivers/net/wireless/ath/ath12k/core.h
 +++ b/drivers/net/wireless/ath/ath12k/core.h
-@@ -331,6 +331,11 @@ struct ath12k_link_vif {
- 	bool is_created;
- 	bool is_started;
- 	bool is_up;
+@@ -402,6 +402,12 @@ struct ath12k_vif {
+ 	struct ath12k_link_vif deflink;
+ 	struct ath12k_link_vif __rcu *link[ATH12K_NUM_MAX_LINKS];
+ 	struct ath12k_vif_cache *cache[IEEE80211_MLD_MAX_NUM_LINKS];
 +	/*
-+	 * Channel the vdev was last started on. Used to tell whether a
-+	 * still started vdev needs a restart when it gets a chanctx again.
++	 * Last active/inactive link state programmed to firmware via
++	 * WMI_MLO_LINK_SET_ACTIVE. Zero means unknown: forces a resend.
 +	 */
-+	struct cfg80211_chan_def started_chandef;
- 	u8 bssid[ETH_ALEN];
- 	struct cfg80211_bitrate_mask bitrate_mask;
- 	struct delayed_work connection_loss_work;
++	u16 fw_active_links;
++	u16 fw_inactive_links;
+ 	/* indicates bitmap of link vif created in FW */
+ 	u32 links_map;
+ 	/* Must be last - ends in a flexible-array member.
+@@ -811,6 +817,12 @@ struct ath12k {
+ 	} incumbent_signal_interference;
+ };
+ 
++struct ath12k_mlo_link_set_active_req {
++	struct completion done;
++	int status;
++	struct rcu_head rcu_head;
++};
++
+ struct ath12k_hw {
+ 	struct ieee80211_hw *hw;
+ 	struct device *dev;
+@@ -1172,6 +1184,14 @@ struct ath12k_base {
+ #endif /* CONFIG_ACPI */
+ 
+ 	struct ath12k_hw_group *ag;
++
++	/*
++	 * Set-active request in flight to this device, NULL when idle. Freed
++	 * via kfree_rcu(). The links of an MLO STA can be on several devices,
++	 * and each device is programmed separately, so at most one request is
++	 * outstanding per device.
++	 */
++	struct ath12k_mlo_link_set_active_req __rcu *mlo_link_set_active_req;
+ 	struct ath12k_wsi_info wsi_info;
+ 	enum ath12k_qmi_firmware_mode fw_mode;
+ 	struct ath12k_ftm_event_obj ftm_event_obj;
 diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 69d0d147f20b..dd95007bbbd1 100644
+index 9dc80e824f9f..f8d4f24da3c2 100644
 --- a/drivers/net/wireless/ath/ath12k/mac.c
 +++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -7323,6 +7323,13 @@ static int ath12k_mac_station_remove(struct ath12k *ar,
- 		if (ret)
- 			ath12k_warn(ar->ab, "failed to stop vdev %i: %d\n",
- 				    arvif->vdev_id, ret);
-+		else
-+			/*
-+			 * vdev is stopped in firmware now; clear the flag so
-+			 * ath12k_mac_station_add() starts it again on reconnect
-+			 * (vdev_start_delay targets).
-+			 */
-+			arvif->is_started = false;
- 	}
+@@ -7813,6 +7813,8 @@ static int ath12k_mac_mlo_sta_update_link_active(struct ath12k_base *ab,
+ 	u8 num_mlo_vdev = 0;
+ 	u8 link_id;
  
- 	if (sta->mlo)
-@@ -11721,6 +11728,7 @@ ath12k_mac_vdev_start_restart(struct ath12k_link_vif *arvif,
++	lockdep_assert_wiphy(hw->wiphy);
++
+ 	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
+ 		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
+ 		/* make sure vdev is created on this device */
+@@ -8143,6 +8145,14 @@ int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
  
- 	if (!restart)
- 		ar->num_started_vdevs++;
-+	arvif->started_chandef = *chandef;
- 	ath12k_dbg(ab, ATH12K_DBG_MAC,  "vdev %pM started, vdev_id %d\n",
- 		   ahvif->vif->addr, arvif->vdev_id);
+ 	if (ieee80211_vif_is_mld(vif) && vif->type == NL80211_IFTYPE_STATION &&
+ 	    old_state == IEEE80211_STA_ASSOC && new_state == IEEE80211_STA_AUTHORIZED) {
++		/*
++		 * The cached active link state is only updated while AUTHORIZED,
++		 * so reset it on each ASSOC -> AUTHORIZED. The next active-link
++		 * sync then sends the state to firmware.
++		 */
++		ahvif->fw_active_links = 0;
++		ahvif->fw_inactive_links = 0;
++
+ 		for_each_ar(ah, ar, i) {
+ 			ab = ar->ab;
+ 			if (prev_ab == ab)
+@@ -8406,6 +8416,204 @@ static struct ath12k_link_sta *ath12k_mac_alloc_assign_link_sta(struct ath12k_hw
+ 	return arsta;
+ }
  
-@@ -12627,9 +12635,32 @@ ath12k_mac_op_assign_vif_chanctx(struct ieee80211_hw *hw,
- 		goto out;
- 	}
- 
--	if (WARN_ON(arvif->is_started)) {
--		ret = -EBUSY;
--		goto out;
-+	if (arvif->is_started) {
-+		if (WARN_ON(ahvif->vdev_type != WMI_VDEV_TYPE_STA)) {
-+			ret = -EBUSY;
-+			goto out;
++static struct ieee80211_chanctx_conf *
++ath12k_mac_link_chanctx(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
++			u8 link_id)
++{
++	struct ieee80211_bss_conf *link_conf;
++
++	link_conf = wiphy_dereference(hw->wiphy, vif->link_conf[link_id]);
++	if (!link_conf)
++		return NULL;
++
++	return wiphy_dereference(hw->wiphy, link_conf->chanctx_conf);
++}
++
++struct ath12k_mlo_dev_links {
++	u8 active_vdev[IEEE80211_MLD_MAX_NUM_LINKS];
++	u8 inactive_vdev[IEEE80211_MLD_MAX_NUM_LINKS];
++	u32 active_freq[IEEE80211_MLD_MAX_NUM_LINKS];
++	unsigned int num_active;
++	unsigned int num_inactive;
++};
++
++static u16 ath12k_mac_mlo_vif_active_links(struct ieee80211_hw *hw,
++					   struct ieee80211_vif *vif,
++					   unsigned long links)
++{
++	u16 active = 0;
++	u8 link_id;
++
++	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
++		if (ath12k_mac_link_chanctx(hw, vif, link_id))
++			active |= BIT(link_id);
++	}
++
++	return active;
++}
++
++static void ath12k_mac_mlo_sta_collect_dev_links(struct ieee80211_hw *hw,
++						 struct ath12k_vif *ahvif,
++						 struct ath12k_base *ab,
++						 unsigned long links,
++						 struct ath12k_mlo_dev_links *dl)
++{
++	struct ieee80211_chanctx_conf *conf;
++	struct ath12k_link_vif *arvif;
++	u8 link_id;
++
++	dl->num_active = 0;
++	dl->num_inactive = 0;
++
++	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
++		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
++		if (!arvif || !arvif->is_created || arvif->ar->ab != ab)
++			continue;
++
++		conf = ath12k_mac_link_chanctx(hw, ahvif->vif, link_id);
++		if (!conf) {
++			dl->inactive_vdev[dl->num_inactive++] = arvif->vdev_id;
++			continue;
 +		}
 +
-+		if (cfg80211_chandef_identical(&arvif->started_chandef, &ctx->def)) {
-+			ath12k_dbg(ab, ATH12K_DBG_MAC,
-+				   "vdev %d still started on same channel, skip restart\n",
-+				   arvif->vdev_id);
-+			return 0;
-+		}
++		dl->active_freq[dl->num_active] = conf->def.chan->center_freq;
++		dl->active_vdev[dl->num_active++] = arvif->vdev_id;
++	}
++}
 +
-+		if (arvif->is_up) {
-+			ret = ath12k_mac_vdev_restart(arvif, ctx);
-+		} else {
-+			ret = ath12k_mac_vdev_stop(arvif);
-+			if (!ret)
-+				ret = ath12k_mac_vdev_start(arvif, ctx);
-+		}
++static bool ath12k_mac_mlo_dev_same_mac(struct ath12k_base *ab,
++					const struct ath12k_mlo_dev_links *dl)
++{
++	return dl->num_active == 2 &&
++	       ath12k_mac_freqs_on_same_mac(ab, dl->active_freq[0],
++					    dl->active_freq[1]);
++}
 +
-+		if (ret)
-+			ath12k_warn(ab, "failed to restart vdev %i addr %pM on freq %d: %d\n",
-+				    arvif->vdev_id, vif->addr,
-+				    ctx->def.chan->center_freq, ret);
-+		return ret;
- 	}
- 
- 	if (ahvif->vdev_type == WMI_VDEV_TYPE_MONITOR) {
-@@ -12694,7 +12725,7 @@ ath12k_mac_op_unassign_vif_chanctx(struct ieee80211_hw *hw,
- 		   "mac chanctx unassign ptr %p vdev_id %i\n",
- 		   ctx, arvif->vdev_id);
- 
--	WARN_ON(!arvif->is_started);
-+	WARN_ON(ahvif->vdev_type != WMI_VDEV_TYPE_STA && !arvif->is_started);
- 
- 	if (ahvif->vdev_type == WMI_VDEV_TYPE_MONITOR) {
- 		ret = ath12k_mac_monitor_stop(ar);
-@@ -12711,8 +12742,14 @@ ath12k_mac_op_unassign_vif_chanctx(struct ieee80211_hw *hw,
- 		if (ret)
- 			ath12k_warn(ab, "failed to stop vdev %i: %d\n",
- 				    arvif->vdev_id, ret);
-+		arvif->is_started = false;
- 	}
--	arvif->is_started = false;
++static int ath12k_mac_mlo_sta_send_inactive_link_num(struct ath12k_base *ab,
++						     struct ath12k_mlo_dev_links *dl)
++{
++	return ath12k_mac_mlo_sta_set_link_active(ab,
++						  WMI_MLO_LINK_FORCE_REASON_NEW_CONNECT,
++						  WMI_MLO_LINK_FORCE_MODE_INACTIVE_LINK_NUM,
++						  NULL, dl->active_vdev, dl->num_active,
++						  NULL, 0);
++}
++
++static int ath12k_mac_mlo_sta_send_set_active(struct ath12k_base *ab,
++					      struct ieee80211_vif *vif,
++					      struct ath12k_mlo_dev_links *dl)
++{
++	struct ath12k_mlo_link_set_active_req *req;
++	enum wmi_mlo_link_force_mode mode;
++	int ret;
++
++	req = kzalloc_obj(*req);
++	if (!req)
++		return -ENOMEM;
++
++	init_completion(&req->done);
++	rcu_assign_pointer(ab->mlo_link_set_active_req, req);
++
++	mode = dl->num_inactive ? WMI_MLO_LINK_FORCE_MODE_ACTIVE_INACTIVE :
++				  WMI_MLO_LINK_FORCE_MODE_ACTIVE;
++
++	ret = ath12k_mac_mlo_sta_set_link_active(ab,
++						 WMI_MLO_LINK_FORCE_REASON_NEW_CONNECT,
++						 mode, vif->cfg.ap_addr,
++						 dl->active_vdev, dl->num_active,
++						 dl->inactive_vdev, dl->num_inactive);
++
++	if (!ret && !wait_for_completion_timeout(&req->done,
++						 ATH12K_MLO_LINK_SET_ACTIVE_TIMEOUT_HZ)) {
++		ath12k_warn(ab, "timeout waiting for mlo set active links resp\n");
++		ret = -ETIMEDOUT;
++	}
++
++	if (!ret && req->status)
++		ret = -EIO;
++
++	rcu_assign_pointer(ab->mlo_link_set_active_req, NULL);
++	kfree_rcu(req, rcu_head);
++
++	return ret;
++}
++
++static int ath12k_mac_mlo_sta_sync_active_links(struct ath12k_hw *ah,
++						struct ath12k_vif *ahvif,
++						struct ath12k_sta *ahsta,
++						struct ieee80211_sta *sta)
++{
++	struct ath12k_base *ab, *prev_ab = NULL;
++	struct ieee80211_hw *hw = ah->hw;
++	struct ath12k_mlo_dev_links dl;
++	unsigned long links;
++	u16 active, inactive;
++	struct ath12k *ar;
++	int ret;
++	int i;
++
++	lockdep_assert_wiphy(hw->wiphy);
++
++	links = ahsta->links_map & ahvif->links_map & ahvif->vif->valid_links;
 +
 +	/*
-+	 * is_started is intentionally not cleared for a STA vdev: it is not
-+	 * stopped here, so the flag has to keep matching the firmware state.
-+	 * assign_vif_chanctx() restarts it if the channel changed.
++	 * A link holding a channel context is active. The links of an MLO STA
++	 * can be on different devices, so the active set is derived over all
++	 * links and each device is then programmed with the links it holds.
 +	 */
++	active = ath12k_mac_mlo_vif_active_links(hw, ahvif->vif, links);
++	inactive = links & ~active;
++
++	if (!active) {
++		ath12k_hw_warn(ah, "no active link for sta %pM\n", sta->addr);
++		return -EINVAL;
++	}
++
++	if (active == ahvif->fw_active_links &&
++	    inactive == ahvif->fw_inactive_links)
++		return 0;
++
++	for_each_ar(ah, ar, i) {
++		ab = ar->ab;
++		if (ab == prev_ab)
++			continue;
++		prev_ab = ab;
++
++		ath12k_mac_mlo_sta_collect_dev_links(hw, ahvif, ab, links, &dl);
++
++		if (!dl.num_active && dl.num_inactive) {
++			ath12k_info(ab,
++				    "cannot deactivate all STA links on a device\n");
++			return 0;
++		}
++	}
++
++	prev_ab = NULL;
++	for_each_ar(ah, ar, i) {
++		ab = ar->ab;
++		if (ab == prev_ab)
++			continue;
++		prev_ab = ab;
++
++		ath12k_mac_mlo_sta_collect_dev_links(hw, ahvif, ab, links, &dl);
++
++		if (!dl.num_active && !dl.num_inactive)
++			continue;
++
++		if (ath12k_mac_mlo_dev_same_mac(ab, &dl))
++			ret = ath12k_mac_mlo_sta_send_inactive_link_num(ab, &dl);
++		else
++			ret = ath12k_mac_mlo_sta_send_set_active(ab, ahvif->vif, &dl);
++		if (ret)
++			return ret;
++	}
++
++	ahvif->fw_active_links = active;
++	ahvif->fw_inactive_links = inactive;
++
++	return 0;
++}
++
+ int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
+ 				   struct ieee80211_vif *vif,
+ 				   struct ieee80211_sta *sta,
+@@ -8413,26 +8621,22 @@ int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
+ {
+ 	struct ath12k_vif *ahvif = ath12k_vif_to_ahvif(vif);
+ 	struct ath12k_sta *ahsta = ath12k_sta_to_ahsta(sta);
++	unsigned long to_create, to_remove;
+ 	struct ath12k_hw *ah = hw->priv;
+ 	struct ath12k_link_vif *arvif;
+ 	struct ath12k_link_sta *arsta;
+-	unsigned long valid_links;
+ 	struct ath12k *ar;
++	int ret = 0;
+ 	u8 link_id;
+-	int ret;
  
- 	if (test_bit(WMI_TLV_SERVICE_11D_OFFLOAD, ab->wmi_ab.svc_map) &&
- 	    ahvif->vdev_type == WMI_VDEV_TYPE_STA &&
+ 	lockdep_assert_wiphy(hw->wiphy);
+ 
++	to_create = sta->valid_links & ~ahsta->links_map;
++	to_remove = ahsta->links_map & ~sta->valid_links;
++
+ 	if (!sta->valid_links)
+ 		return -EINVAL;
+ 
+-	/* Firmware does not support removal of one of link stas. All sta
+-	 * would be removed during ML STA delete in sta_state(), hence link
+-	 * sta removal is not handled here.
+-	 */
+-	if (new_links < old_links)
+-		return 0;
+-
+ 	if (!ahsta->ml_ready) {
+ 		ath12k_hw_warn(ah, "unable to add link for ml sta %pM", sta->addr);
+ 		return -EINVAL;
+@@ -8442,11 +8646,17 @@ int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
+ 	if (WARN_ON(ahsta->links_map == 0))
+ 		return -EINVAL;
+ 
+-	valid_links = new_links;
+-	for_each_set_bit(link_id, &valid_links, IEEE80211_MLD_MAX_NUM_LINKS) {
+-		if (ahsta->links_map & BIT(link_id))
+-			continue;
++	/*
++	 * Firmware does not support removal of one of link stas. All sta
++	 * would be removed during ML STA delete in sta_state(), hence link
++	 * sta removal is not handled here.
++	 */
++	if (to_remove)
++		ath12k_generic_dbg(ATH12K_DBG_MAC,
++				   "ignoring link sta removal 0x%lx for %pM\n",
++				   to_remove, sta->addr);
+ 
++	for_each_set_bit(link_id, &to_create, IEEE80211_MLD_MAX_NUM_LINKS) {
+ 		arvif = wiphy_dereference(hw->wiphy, ahvif->link[link_id]);
+ 		if (!arvif || !arvif->is_created)
+ 			continue;
+@@ -8468,7 +8678,20 @@ int ath12k_mac_op_change_sta_links(struct ieee80211_hw *hw,
+ 		}
+ 	}
+ 
+-	return 0;
++	/*
++	 * Active-links are only meaningful once the sta is authorized. Before
++	 * that, the connect path in sta_state() programs firmware.
++	 */
++	if (sta->mlo && vif->type == NL80211_IFTYPE_STATION &&
++	    ahsta->state == IEEE80211_STA_AUTHORIZED) {
++		ret = ath12k_mac_mlo_sta_sync_active_links(ah, ahvif, ahsta, sta);
++		if (ret)
++			ath12k_hw_warn(ah,
++				       "failed to sync mlo active links for sta %pM: %d\n",
++				       sta->addr, ret);
++	}
++
++	return ret;
+ }
+ EXPORT_SYMBOL(ath12k_mac_op_change_sta_links);
+ 
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index 79b58a4fa0b9..9c57af221b2a 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -10059,6 +10059,7 @@ static void ath12k_wmi_event_mlo_link_set_active(struct ath12k_base *ab,
+ 						 struct sk_buff *skb)
+ {
+ 	const struct wmi_mlo_link_set_active_resp_event *ev;
++	struct ath12k_mlo_link_set_active_req *req;
+ 	u32 status, use_ieee;
+ 	const void **tb;
+ 	int ret;
+@@ -10083,7 +10084,13 @@ static void ath12k_wmi_event_mlo_link_set_active(struct ath12k_base *ab,
+ 		   "mlo link set active resp status %u use_ieee 0x%x\n",
+ 		   status, use_ieee);
+ 
+-	/* Response delivery to waiters will be wired up in a subsequent patch */
++	rcu_read_lock();
++	req = rcu_dereference(ab->mlo_link_set_active_req);
++	if (req) {
++		req->status = status;
++		complete(&req->done);
++	}
++	rcu_read_unlock();
+ }
+ 
+ static void ath12k_wmi_event_mlo_setup_complete(struct ath12k_base *ab,
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.h b/drivers/net/wireless/ath/ath12k/wmi.h
+index d431d595da8b..81d1b5fb05a5 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.h
++++ b/drivers/net/wireless/ath/ath12k/wmi.h
+@@ -3104,6 +3104,7 @@ struct ath12k_wmi_ssid_params {
+ } __packed;
+ 
+ #define ATH12K_VDEV_SETUP_TIMEOUT_HZ (5 * HZ)
++#define ATH12K_MLO_LINK_SET_ACTIVE_TIMEOUT_HZ (5 * HZ)
+ 
+ enum wmi_vdev_mbssid_flags {
+ 	WMI_VDEV_MBSSID_FLAGS_NON_MBSSID_AP	= BIT(0),
 -- 
 2.34.1
 
