@@ -1,80 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798209497;
-	b=EFLABleUJJRTvEpsm7ILlbJa+S+sN6qn5PLF2KopdOI++EWZUTHn1pzGth5A/6A30Ga4
-	 x+csCACbPluLBb7qKUUKzGSSYR4igrOm7e37K+JQXZxIC6WhlY9C3xxgVyLatXZyza0y2
-	 uDWg4jHNsKyLAcAttgxqHe1kWPwmHVDwFabhMC5JojTCflHShCGZuOskWbvHMmZq6p5/X
-	 1a00MtlUIXSCK887412Ax+6/59M7tjBeL2J2B7RAHm8uycgM1J3r4WTN5jvCrMLRdXjMb
-	 H9yMzVehj4V7pdUkbeyym1ugxCDcKD5uF0F7llPiJsGmAgIYYJuVlUAXuASKFq5YNTg==
+	b=Ek3/iADZYqsQQZ06HqLB49T7rv9tSmzYLTB2D4lmdbrcBZCH1gJ3gCRWGsaXqJe2OnXt
+	 8MdEwYuLdd6FXwCRQJVYm0jSlGWkiwtaRnAh/ISr+MWDpLHoEzjmhzc0Y/z6sh7NJ5g8K
+	 tsNEadCqXVQ9D1uX0A8mxnFAtMdIOOfN5prQH7LnldeFLyf6/tO6Jf+WNzsYN5CqE6/gC
+	 qdeUrfR+15OwdnQl/cz3am6jN/78niVYUP1IR+5u9Dlwps3MD0OANzuGyQ3RLY+z/4uBz
+	 mvXjfdnCBOxZvQI4q89sNEdtGmIo9gPEoFVEPINy4scaxeamNnSdolyEYBpmrKGf/wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798209497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FOu9BXY9R/EYhA20Ic3eOUlBXLV0z+mcnV6eb9AUqCI=;
-	b=qsgelCx8rBPOMh408G6SeSat67ANtiCxAhiF1cbZe2LuMYY5Dpt5Oqa1tv8wc51SyrJk
-	 W9buOr3KCiYwbx0cyCRJOavoNvogWRb/cbNcKa+o/ogmhJ9UlsDWzrNQhT6MTyG9nexYr
-	 YBCt44YVhx1o5zvmKoEUXoWSltmn2l7vSm/u7O3jzVqv9SWsKGhTvXjrkSVKK4xNaHluP
-	 k0GaEYzDGXUo4aB3Ea+xTmZooTEBBCuiG+6lSfNrcUflgGZWqU2ZCTC5b2EmYhL7IKtmC
-	 NI5XXcfg1I8/499xdtlrQHdf/mZViB3xH/v8esq3Jc+bgXfTV197afflSBVSAODEykA==
+	bh=C73Q+mkG6pjM6gifjvqkHNfsuOY3vRKBSdaUIuRlswc=;
+	b=3g+VyCkJ+dNPVHOzRAx38nQisn4abwA5Gk3K1qXX8mTN8ahDkzLiW0GlYEGrNocZzFoN
+	 M2CLfil4RhnrXVGoIyjKay4pv+dTqfeT5CpYQWR/0jcGJUdRAadQyU0BY3r1R1QMPyIsg
+	 e80g+lXKZQ+jK2j2b38/OUKOV/AIiH2s8Tx96pqg8iVm73Yfue1XcTdmlde/HWqO7Qbto
+	 5wUCGiQIj8ehNW9AtBdG3x2ArH0tlfz0k01XKItmrdPpVf91RwopQvmizMeAiWcuxynMv
+	 dAykSRtcR/ouACI5Q6cK1f9A+6LbtHmOdyo6Gw5MPpNIQ72DtL7npWcmrZF5kmZXa8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rEQy3qJE;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MwlKvdFu;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF4B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8570F606A324
 	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 14:38:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF4B606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8570F606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rEQy3qJE
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1759112f8f.2
-        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 06:38:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MwlKvdFu
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f14dee8137so954403f8f.0
+        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 06:38:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798209495; x=1798814295; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798209496; x=1798814296; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FOu9BXY9R/EYhA20Ic3eOUlBXLV0z+mcnV6eb9AUqCI=;
-        b=rEQy3qJEcr8bpGEgP395Ut+gY8dfI7IA/stfTJZTl2UQGL2XXRUlodyMkPWhAlHTo8
-         SVPsYYsiFeku6vczjrmEcgAwBt2ZVQngSR/wCSFcp1svTa1aE+cIWoRQbQ/+KSZ+jkDC
-         vw3fiiVs+7/D4eLb46lpCeSJFYUQT4I5UIB61ZxwmgwJEokkLPiaZjOWx8wzxHZKTRQW
-         RSyEywBqBjdvQNHgDtXDaOyMjt/wbibbZItQewxaIvGBKBEgl4idfybbgWL4TGqC7gbx
-         OtD6CqM9WIsC9ia1eMjNy+kv6sFy8lQPxXPRPx/2l/grjAMy7j8VArDtc8hwgS3FfvSI
-         5wDA==
+        bh=C73Q+mkG6pjM6gifjvqkHNfsuOY3vRKBSdaUIuRlswc=;
+        b=MwlKvdFu1lzFmJrWOSTJLcTMgwm1UStKwcCAxJWpSFy+pPJXENVK7elgklHNI96ggv
+         wZS+/tauozmARznIng34/aj0JxNTHxT3pFfhL20OVpWwBF0IjkUppW18h8pFUHCqwlyZ
+         H49EVAE/to1X9Vr9QgPClr+MmhjYZHlTCCrixuCkrNkzL4Xy9fV8xxKCF7CnYvy/dZSV
+         s3KY6h/B1UOJTk9e3qEygZZpZk72RWwDJUVO7FH05wWj9/rSfBmfQkXcA7OPUNCC2zis
+         URsLn02gZLDK1hDz7nNWeYueY8zIHaCMFl823ekTSzeKlSDl116jPVZj0bqddth0iBon
+         wo2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798209495; x=1798814295;
+        d=1e100.net; s=20260707; t=1798209496; x=1798814296;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FOu9BXY9R/EYhA20Ic3eOUlBXLV0z+mcnV6eb9AUqCI=;
-        b=20fp258ywjayLj4yHKDdcNaGXr73wbnbKbryiDYt0v/I01Ka1fxd7V0ShqZZwfgQVM
-         l6WgmEgzBWHkjurN9SO0PX2qGhv3HSHqqAYfH+pvu8ENI9oLTSxQ11Kn01lVo0P/hn2n
-         A4JVRFm7MFYZuvS5pzz10TsenckNLrMELPIC7yXelNZ6dRgAbgdM4MrIEVsMhYttjx+M
-         D/nPp/hV5WU8IImQtBJxrOkg7fO1oAzp17wT2OXxKAYHfFT6GuTgFIkkq9lYv7cYsUXZ
-         qJn1AKEjAj6NtcNzeJRbfGNbgTeHlTgvl5ryAW9CaN8w3RrpLAlMyPGqcvEkGY7Nq7tk
-         U4Ow==
-X-Gm-Message-State: AB4q+uET/PrUchBwooV+nsaZGn9tAzrbP5y/TN4VSc7tasJqtdXO1r9k
-	AVDBxJ7WxGzuOPikG8RVwmLYPMA2RMk9FxKp6nS95XxeIBS9gwHXfjjz
-X-Gm-Gg: AZFdTZfnEHkW/7for5afbTrVkzDh16eGxhgXFhodwHUoxUOa209xCkIXVKV0YTomXvx
-	Vin5x2ns7fN32qWfZO/CqP6Iom3jK5pM6vSzmgZR2c5AQa97E974N4eeSjAWr1lF7avxBTmWyaK
-	MVdBIo4aFB9/DZqf/1sasO9MoZjpZ4aYzog6koqMgfX6aNf+V12jjotC1O1V5t2SJ04WOPuG5Hm
-	G4179vtKgWtVkym9++ddJ+7t1I3nk129sfJs9FeYLwCaszmR0TTdhJDaveWyNbWKFvsb14EEFgg
-	vEABFtgHBEhZlofMe2pei+Lc9vG5SoWBZMQePdvQdc2+Tev13SgtnI/tuahCaNzvKBGRFdepaau
-	BcjuCuoHebN9QZe1+84KV3gP4ZfXhUuMTE3bE1LFT84VNjkOGZlpfVCcU+8KPgyRIjoSmCZ36Z6
-	Kg3VpJEkMpg0nr+Kp1rZT0+AZBElx6/KoLsVHPKK9tQbb1ajWJMZJRCxJCON1RVVq6bmnHMfb6a
-	ezkzT8ugSVhJjLQrO38+jwDp2KmCECWDNjx5/kP0jXWjHe4UH9+vleMTY+gUEnkXSArdhXAE8ne
-	SSmowEYorOb8s8ladQmz2Nxpbzh4m7OBmD3WTcuKPedvKafkrxRbXmGUSNkwWPjT8JdTFmzlYFk
-	VSpPiS9MU3j3uqbJpz3agG0tD+bpfPLJG3OdpFHSzgDWRIEAhQ81sb3ZV9PHUL9fOvBWGVTk7z+
-	CjpV0XCZ4oqYnBjLJMROjfcnKdTphEVyBWN8lOrjvm1enKB2JLjgiF5d92lbqiXAaxApARFv6wb
-	0o=
-X-Received: by 2002:a05:6000:4555:b0:4ce:4963:cbe3 with SMTP id ffacd0b85a97d-4effbcc8e12mr14212579f8f.17.1798209495520;
+        bh=C73Q+mkG6pjM6gifjvqkHNfsuOY3vRKBSdaUIuRlswc=;
+        b=VkntVzSiRu/cY0fXOKGfqRmvBUW/skODO3h9A3xza1xAMFGatd4tDUMbb6Vvk6NB4D
+         idtCgwwho8ufxj/gKiKT9932Ra6UjIyxGwe++Br2VRhp/HQXkaPnd8nxvqRo0lKZVSHM
+         f08TCuhFwXJBBryPwW/oIq6dUOgC0KWCCb8h99bjEXMR8MTfYL5IDbYFuUdLW6STjRTB
+         GpVHXJtnVREMGBTi2FKW6x/5jw8/NqYBg5wq3jtZFPkE6U/75yfBDfEcjyItLLx4MfsH
+         +QPdncTKwIvZCrdyFXVvsA4cahy0aZV/dcwevNmPbKRGprX54mrtFcp17V53jtu14lGw
+         Ka4w==
+X-Gm-Message-State: AB4q+uFw8vnhZ46WoVKkTewVpuJ94NCcZsnftC5Bh1KhgcSvZC18S2d3
+	ulN1lPrLstTDONWtrzcUpaiCaXmBAq2Sglp25ooQnRvk+zWymepEotnF
+X-Gm-Gg: AZFdTZfgbaEpnjfYafzacbKaYN6NfKZE6lvGRwkDR1bkUdsEhESbIFuK/fp6Xt8N4iU
+	Meoulqyoijp+7ZagKnHuwXmX95QgoBhoBGi7GCtjPT+3COefbqYfzCexTGbKE684NqRez4/BGN2
+	V6NNJI3IJvc6eNXXUKbFyAb9SmTpgroU7pzXY5lE839Yi1/toLzECZKk+CblG9GByUKdkY48hje
+	e/xIRbBp0x3WPtMXhm9k35welV4V1waFuJrew17PIU52kujSjYnjz7eZi/CyRYInRA+bnNkPCDy
+	jS/T27JPw7uFe5nNBORFLnmoOvM8boIDlL0xNHagV5AuyrXDupNrrzkuQFeHBZy2+XI+uZwQiRZ
+	+x/K9yRrXiG7s2wD7BZFZYSBjFFsFFU4Q2EKM9XUgdK9K3Ke7+5MdzieROI9arZR/szWEdvIIAV
+	zMSSUJkyoU2pBqi0iiQjj6VhOBjWbcylgzNZaii1DIeKCpUsdrrFAoGhmI1VZ3FVNeLO6o4p16s
+	MzakvNq4CmFl/sV73HMYx8XkLldAGWCOeDKuNoEGbBOI8E8tDTJAOPR8Ebn/TiTOpy21r6cnGpm
+	e8ripwnMqH21F3f6RTC9gNgvxc8cSeGKGcpRcJrLyMdc0GCEkwa2lJZxY99PmxUv6v8UJ9WWw2O
+	EG2QjeyMxPwujpUtSzijAiE9H0ov61yAejOzMFPDuN16xFkPMs/Mzi99WHh0twMOVJDQVXl1/27
+	8Tl27ZXt8KIXvaoUJP4+WZztNuR2mQ96Qsn6aetGXXs9HAvievkwDpj6wdakjtcCuIh7tnGXHl2
+	9dl
+X-Received: by 2002:a05:6000:2381:b0:4ef:9d48:1176 with SMTP id ffacd0b85a97d-4effb7b54dcmr19361088f8f.1.1798209495953;
         Fri, 25 Dec 2026 06:38:15 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-19f7-25d3-f5b2-5961.ipv6.o2.cz. [2a00:1028:8388:a84e:19f7:25d3:f5b2:5961])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm33979241f8f.46.2026.12.25.06.38.15
@@ -86,9 +86,9 @@ Cc: linux-wireless@vger.kernel.org,
 	pkshih@realtek.com,
 	rtl8821cerfe2@gmail.com,
 	mehmet.fide@gmail.com
-Subject: [PATCH 6.12.y 1/4] wifi: rtw88: usb: Copy instead of cloning the RX skb
-Date: Fri, 25 Dec 2026 15:38:10 +0100
-Message-ID: <20261225143813.23176-2-pepe.schlehofer@gmail.com>
+Subject: [PATCH 6.12.y 2/4] wifi: rtw88: Handle C2H_ADAPTIVITY in rtw_fw_c2h_cmd_handle()
+Date: Fri, 25 Dec 2026 15:38:11 +0100
+Message-ID: <20261225143813.23176-3-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
 References: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
@@ -105,136 +105,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 
-commit e9048e2935f7d797c2ba047c15b705b57c2fa99a upstream.
+commit 13221be72034d1c34630ab124c43438aefe7e656 upstream.
 
-"iperf3 -c 192.168.0.1 -R --udp -b 0" shows about 40% of datagrams
-are lost. Many torrents don't download faster than 3 MiB/s, probably
-because the Bittorrent protocol uses UDP. This is somehow related to
-the use of skb_clone() in the RX path.
+The firmware message C2H_ADAPTIVITY is currently handled in
+rtw_fw_c2h_cmd_rx_irqsafe(), which runs in the RX workqueue, but it's
+not "irqsafe" with USB because it sleeps (reads hardware registers).
+This becomes a problem after the next patch, which will create the RX
+workqueue with the flag WQ_BH.
 
-Don't use skb_clone(). Instead allocate a new skb for each 802.11 frame
-received and copy the data from the big (32768 byte) skb.
-
-With this patch, "iperf3 -c 192.168.0.1 -R --udp -b 0" shows only 1-2%
-of datagrams are lost, and torrents can reach download speeds of 36
-MiB/s.
-
-Tested with RTL8812AU and RTL8822CU.
+To avoid sleeping when it's not allowed, handle C2H_ADAPTIVITY in
+rtw_fw_c2h_cmd_handle(), which runs in the c2h workqueue.
 
 Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
 Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/8c9d4f9d-ebd8-4dc0-a0c4-9ebe430521dd@gmail.com
-[ 6.12 has no rtw_rx_query_rx_desc(), so the chip pointer stays. Context adjusted. ]
+Link: https://patch.msgid.link/96e52b03-be8d-4050-ae71-bfdb478ff42f@gmail.com
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/usb.c | 51 ++++++++++++++----------
- 1 file changed, 31 insertions(+), 20 deletions(-)
+ drivers/net/wireless/realtek/rtw88/fw.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
-index e1df0ad..94e2a36 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.c
-+++ b/drivers/net/wireless/realtek/rtw88/usb.c
-@@ -9,6 +9,7 @@
- #include <linux/usb.h>
- #include "main.h"
- #include "debug.h"
-+#include "mac.h"
- #include "reg.h"
- #include "tx.h"
- #include "rx.h"
-@@ -666,48 +667,58 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 	struct rtw_usb *rtwusb = container_of(work, struct rtw_usb, rx_work);
- 	struct rtw_dev *rtwdev = rtwusb->rtwdev;
- 	const struct rtw_chip_info *chip = rtwdev->chip;
--	u32 pkt_desc_sz = chip->rx_pkt_desc_sz;
- 	struct ieee80211_rx_status rx_status;
--	u32 pkt_offset, next_pkt, urb_len;
- 	struct rtw_rx_pkt_stat pkt_stat;
--	struct sk_buff *next_skb;
-+	struct sk_buff *rx_skb;
- 	struct sk_buff *skb;
-+	u32 pkt_desc_sz = rtwdev->chip->rx_pkt_desc_sz;
-+	u32 max_skb_len = pkt_desc_sz + PHY_STATUS_SIZE * 8 +
-+			  IEEE80211_MAX_MPDU_LEN_VHT_11454;
-+	u32 pkt_offset, next_pkt, skb_len;
- 	u8 *rx_desc;
- 	int limit;
- 
- 	for (limit = 0; limit < 200; limit++) {
--		skb = skb_dequeue(&rtwusb->rx_queue);
--		if (!skb)
-+		rx_skb = skb_dequeue(&rtwusb->rx_queue);
-+		if (!rx_skb)
- 			break;
- 
- 		if (skb_queue_len(&rtwusb->rx_queue) >= RTW_USB_MAX_RXQ_LEN) {
- 			dev_dbg_ratelimited(rtwdev->dev, "failed to get rx_queue, overflow\n");
--			dev_kfree_skb_any(skb);
-+			dev_kfree_skb_any(rx_skb);
- 			continue;
- 		}
- 
--		urb_len = skb->len;
-+		rx_desc = rx_skb->data;
- 
- 		do {
--			rx_desc = skb->data;
- 			chip->ops->query_rx_desc(rtwdev, rx_desc, &pkt_stat,
- 						 &rx_status);
- 			pkt_offset = pkt_desc_sz + pkt_stat.drv_info_sz +
- 				     pkt_stat.shift;
- 
--			next_pkt = round_up(pkt_stat.pkt_len + pkt_offset, 8);
-+			skb_len = pkt_stat.pkt_len + pkt_offset;
-+			if (skb_len > max_skb_len) {
-+				rtw_dbg(rtwdev, RTW_DBG_USB,
-+					"skipping too big packet: %u\n",
-+					skb_len);
-+				goto skip_packet;
-+			}
-+
-+			skb = alloc_skb(skb_len, GFP_KERNEL);
-+			if (!skb) {
-+				rtw_dbg(rtwdev, RTW_DBG_USB,
-+					"failed to allocate RX skb of size %u\n",
-+					skb_len);
-+				goto skip_packet;
-+			}
- 
--			if (urb_len >= next_pkt + pkt_desc_sz)
--				next_skb = skb_clone(skb, GFP_KERNEL);
--			else
--				next_skb = NULL;
-+			skb_put_data(skb, rx_desc, skb_len);
- 
- 			if (pkt_stat.is_c2h) {
--				skb_trim(skb, pkt_stat.pkt_len + pkt_offset);
- 				rtw_fw_c2h_cmd_rx_irqsafe(rtwdev, pkt_offset, skb);
- 			} else {
- 				skb_pull(skb, pkt_offset);
--				skb_trim(skb, pkt_stat.pkt_len);
- 				rtw_update_rx_freq_for_invalid(rtwdev, skb,
- 							       &rx_status,
- 							       &pkt_stat);
-@@ -716,12 +727,12 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 				ieee80211_rx_irqsafe(rtwdev->hw, skb);
- 			}
- 
--			skb = next_skb;
--			if (skb)
--				skb_pull(skb, next_pkt);
-+skip_packet:
-+			next_pkt = round_up(skb_len, 8);
-+			rx_desc += next_pkt;
-+		} while (rx_desc + pkt_desc_sz < rx_skb->data + rx_skb->len);
- 
--			urb_len -= next_pkt;
--		} while (skb);
-+		dev_kfree_skb_any(rx_skb);
- 	}
- }
- 
+diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
+index fd3bcb4..50eea85 100644
+--- a/drivers/net/wireless/realtek/rtw88/fw.c
++++ b/drivers/net/wireless/realtek/rtw88/fw.c
+@@ -326,6 +326,9 @@ void rtw_fw_c2h_cmd_handle(struct rtw_dev *rtwdev, struct sk_buff *skb)
+ 	case C2H_RA_RPT:
+ 		rtw_fw_ra_report_handle(rtwdev, c2h->payload, len);
+ 		break;
++	case C2H_ADAPTIVITY:
++		rtw_fw_adaptivity_result(rtwdev, c2h->payload, len);
++		break;
+ 	default:
+ 		rtw_dbg(rtwdev, RTW_DBG_FW, "C2H 0x%x isn't handled\n", c2h->id);
+ 		break;
+@@ -361,10 +364,6 @@ void rtw_fw_c2h_cmd_rx_irqsafe(struct rtw_dev *rtwdev, u32 pkt_offset,
+ 		rtw_fw_scan_result(rtwdev, c2h->payload, len);
+ 		dev_kfree_skb_any(skb);
+ 		break;
+-	case C2H_ADAPTIVITY:
+-		rtw_fw_adaptivity_result(rtwdev, c2h->payload, len);
+-		dev_kfree_skb_any(skb);
+-		break;
+ 	default:
+ 		/* pass offset for further operation */
+ 		*((u32 *)skb->cb) = pkt_offset;
 -- 
 2.54.0 (Apple Git-157)
 
