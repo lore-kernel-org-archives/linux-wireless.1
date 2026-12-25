@@ -1,57 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798218672;
-	b=hI6/fiTYI7D3Fw5lbgHphqx9Ev2cYoEmneiEIgRnnmmzw7pmyEmmYpdoGN0VqeRNAe/6
-	 iCtmpkzOzJYEeZ0XB1ekZIMh6VzqTAVU1TL/NtunaSI79qicfoMP/Jm8BmGmSzM0NqwHg
-	 T0TdDRtL9ZaAV2tDWYvuekvgZfzYrqNfPO+W5qxfYEPQtLf8rkt9M/KGvIvXWcUTwxkaT
-	 J5eha8AYUOr6Fai4rD22wu3fxcOoR/7xWxoJBJvQ2bwxgfyfevSLZXnLaNVBmpAMFdP6o
-	 OLRtrVGkZRnbRXQrcprKxtostOphS7p6QSBIF2rTkalul8ByA+nlKrgKjqtoMAS7VdA==
+	t=1798219796;
+	b=5bEWmGRgNODMBpYsNpGXq6QKYdkCGn9y5mobeukF6HJ/7de8SnZ4pNltHnuin79wc+sK
+	 V9l178Ob822EN3NJd7yPJHm/75YZj+Pkv0saBnoNS1Qe0r0p4jqfS8SvUb+huL90fIRZp
+	 xCPCSewM8A4iZuc0hmeHvykqpIr+8d6q5Y4E3LLXjLiJY4TBk43Im1bT628g4U8eUDVIw
+	 OYjXD7ZMBExEuuXm8aKeaoCSCGC4OS2kkFJCq+PIrtPUgufAKYUNNerGCXtOo//MHR4Th
+	 EId88FpzglqVsOC6Y6ndNQbjBHqkPCpj52oIavtB2h2pDzZ0vlAG04DJyG1DzlQHZWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798218672;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=V4VdstrMDeJbUIEUnghGcDg33qmRuzpUf1Hg6uwXunY=;
-	b=2G9Zkh3Hb5fYLeUi7qI25KtjKj1sDQV11HjwDBQVxDwbc+Mp8XDgLhvjcZ3X3pbqqdPR
-	 5qjPN04rgYSmcv9nMreuM5HoAi6mHNpcOHRXpvJ0PqjugILRbpj70cRZfWWwWar5KUBC5
-	 AzSjnNVXcnmlY1FHPYOD21b89sdstRWbIXQGCatRmwzjp4PLghy6ta0/iwIgIYrdsgSNa
-	 iHJUs2eqkMo1y5R0KtJ3rzrqS5m1IyClzqWUDQ63IETXZglnBDM8ch4CXzwDwLucU56J8
-	 14jzz5JcwjgS9XDXdsBcLEvFa1JYP0ZwbNpvJTE+fWGxW43wK7u3VqhZKF38EZdl7kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798219796;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=zwJTGiYi93Bh5skhc80aeCxBS780v2j2d9dbryb9nvc=;
+	b=SdWdq54mw2KTkvWv99rMqOE8KVjCXK/0YFWA2+NXo3MsbjeVFegRdhRn6TvbTzKs+FN4
+	 2zvVtCeTJ5I0EUuucv3OKxVCXyHWHp7oQqVHe5xplT7DLd0eC6EzMKhGH1cbyHi0FKIZr
+	 DkvpMl0+EDSY55Pn1JaF7pFQ2VMzMpiWk2CET9reqBpebGrtrE3d3mP4nOBh5st/cWXIx
+	 VP67rIlvXqGpagXbx/AZKarDy+qzz9ujo54Su6Il2kMdnd6DBMWMMmIfx2TOiWlO2wAGU
+	 SpnSPf8/NemnUnq/xZsRba8HKr+BPp2yK4rci0QQCD8mileuM/cnIzfaJgdLwo/B1QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=aoogm457;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=aCVtuPau;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407B2606A31A
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 17:11:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 407B2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51573606A31A;
+	Fri, 25 Dec 2026 17:29:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51573606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=aoogm457
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798218669; x=1798477869;
-	bh=V4VdstrMDeJbUIEUnghGcDg33qmRuzpUf1Hg6uwXunY=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=aoogm457+vpK9prgBy4upp+YZZd/tUD5Xv5J/aF3tzbikJNMkOdbyGYvAifzxmzxL
-	 ++5sCInordY4tVTiA77SLJtHV5sCAXjk2hM3sbv1wJ27e+x0ZsvcJzhyFGmeKV2AHm
-	 +cU8vu3Yz5jkgZuYzDhWIwi34WdcKqHcvubdMlwv4nFzhVFyt2GcnRCMb1Nf5TCcOU
-	 YXXe79wosalQVQtzcKIZHLzZBivULIjdc5SUBNsYXIi0iwdFgjGyNXnV19CN89dZbw
-	 sA2se1orB/Fz2qmDGk/ertveABSLHt4JuJycrQkkYnuNAWn0b1vkjT3S7RSsU7+0qc
-	 8Amhrvf7gn8Gw==
-Date: Fri, 25 Dec 2026 17:11:04 +0000
-To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-From: Robin Cohen-Selmon <robin.cohenselmon@protonmail.com>
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>, "brcm80211@lists.linux.dev" <brcm80211@lists.linux.dev>, "brcm80211-dev-list.pdl@broadcom.com" <brcm80211-dev-list.pdl@broadcom.com>, John Cox <jc@kynesim.co.uk>
-Subject: [PATCH] wifi: brcmfmac: reset dongle on repeated dcmd timeouts
-Message-ID: <ST234Tpy2x9kDj8ldUEZSjW03IYbHCh6UcPB4egmoJA95qw2XojKHbH0GiK2gfDVL9M7Fn3fiHg5gc171MEddIU-X_KN_yVRnkU_HLJZWY4=@protonmail.com>
-Feedback-ID: 36477489:user:proton
-X-Pm-Message-ID: b3e5ad383f4aadf708db7b1883aa16ee7b8cdde2
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=aCVtuPau
+Received: from abreu.localdomain (dynamic-077-011-039-177.77.11.pool.telefonica.de [77.11.39.177])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 5BE424C2F3FFE7;
+	Fri, 25 Dec 2026 18:29:32 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	stable@vger.kernel.org,
+	linux-wireless@vger.kernel.org
+Subject: [PATCH] wifi: iwlwifi: dvm: Allow the highest HT rate for TX again
+Date: Fri, 25 Dec 2026 18:29:21 +0100
+Message-ID: <20261225172923.334978-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,79 +57,78 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798219772; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=zwJTGiYi93Bh5skhc80aeCxBS780v2j2d9dbryb9nvc=; 
+	b=aCVtuPaufmMMg/khfW3XwPc1Fp32r5w4cf+pexPZGsirHBQGTATXo+9Ibubmvm1NkAh0wRxN7xmK
+	8eQEGcXxzaZwn5OF+oGMnpq1hNrfCPcf43Bx8rnhV+UTqayhrgpUtriuaGMDYt/5jC8H0uV66QAkBL
+	W6B3KTXQfE3DTytlOSYNPrGo9uMOygIXj+BWN/C5Lv7/tU8xV+yfoK6/f9asp+XCzwXGcwdQTP9Vyd
+	CweSPj9rsl/aAfcS6wN0r3KY6Xw3PpJZ+IOr1bDJh39E5DboGuroQibaqx29b36Zt63+ZWPdvdIePF
+	iruxGEObr652lw3pbxveAtceeg3lUNNg==
 
-The SDIO mailbox crash detection only fires when the firmware sets
-HMB_DATA_FWHALT. A firmware that hangs without setting that bit (e.g.
-deadlocked command processor) makes every dcmd time out with -ETIMEDOUT
-while the driver keeps waiting forever: no reset is ever scheduled and
-the interface stays dead until a reboot.
+Devices using iwldvm never transmit data frames at MCS 7, or MCS 15 with
+two streams, regardless of the signal quality. A ThinkPad SL300 with an
+Intel WiFi Link 5100 (one TX stream) stays at MCS 6 with short guard
+interval, that is, 135 instead of 150 Mbit/s with HT40, and 65 instead of
+72.2 Mbit/s with HT20.
 
-Count consecutive dcmd response timeouts in brcmf_sdio_bus_rxctl() and
-escalate to brcmf_fw_crashed() after DCMD_TIMEOUT_RESET_LIMIT (3)
-consecutive timeouts, reusing the existing bus reset recovery path.
-The counter is cleared on any successful control response.
+rs_get_rate() derives the maximum rate index from the legacy rate mask.
+With the default mask, containing all legacy rates, this results in index
+11 on both bands, which is 54 Mbit/s for legacy rates and MCS 6 for HT
+rates. MCS 7 is index 12 (IWL_RATE_60M_INDEX), so the rate scaling
+treats MCS 6 as the maximum set by the user.
 
-Build- and load-tested on Raspberry Pi 5 (CYW43455, SDIO, kernel
-6.18.65+rpt-rpi-2712): the AP comes up at 80 MHz with the patched
-module. The escalation path itself still needs to be exercised against
-a real firmware hang.
+mac80211 used to set max_rate_idx to -1 (no limit), if the mask contained
+all rates. This special case got lost, when the calculation was moved into
+the driver. Restore it.
 
-Signed-off-by: Robin Cohen-Selmon <robin.cohenselmon@protonmail.com>
+With the change, the device above transmits at MCS 7 with short guard
+interval on both bands, and the TCP upload throughput with HT40 increases
+from 108 to 119 Mbit/s. A legacy rate mask set by the user, for example,
+up to 24 Mbit/s, still limits the HT rate to MCS 3 as before.
+
+Tested as a module on Debian’s 7.3.11 kernel in station mode, comparing the
+original, the patched and again the original driver on the same access point.
+Devices with two TX streams were not tested; MCS 15 is derived from the code.
+    
+Fixes: ce1d834f9d21 ("iwlwifi: dvm: remove usage of txrc->max_rate_idx")
+Cc: stable@vger.kernel.org
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
- .../broadcom/brcm80211/brcmfmac/sdio.c        | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c b/driv=
-ers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-index 80bcbb4..7bab7e9 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/sdio.c
-@@ -39,6 +39,14 @@
- #include "fwil.h"
-=20
- #define DCMD_RESP_TIMEOUT=09msecs_to_jiffies(2500)
-+
-+/* Consecutive dcmd response timeouts before declaring the dongle dead and
-+ * triggering a bus reset. A hung firmware may never set HMB_DATA_FWHALT,
-+ * in which case the mailbox-based crash detection never fires and the
-+ * driver would keep timing out forever without recovering.
-+ */
-+#define DCMD_TIMEOUT_RESET_LIMIT=093
-+
- #define CTL_DONE_TIMEOUT=09msecs_to_jiffies(2500)
- #define ULP_HUDI_PROC_DONE_TIME=09msecs_to_jiffies(2500)
-=20
-@@ -484,6 +492,7 @@ struct brcmf_sdio {
-    u8 *rxctl_orig;=09=09/* pointer for freeing rxctl */
-    uint rxlen;=09=09/* Length of valid data in buffer */
-    spinlock_t rxctl_lock;=09/* protection lock for ctrl frame resources */
-+=09atomic_t dcmd_timeouts;=09/* Consecutive dcmd response timeouts */
-=20
-    u8 sdpcm_ver;=09/* Bus protocol reported by dongle */
-=20
-@@ -3468,9 +3477,21 @@ brcmf_sdio_bus_rxctl(struct device *dev, unsigned ch=
-ar *msg, uint msglen)
-    if (rxlen) {
-        brcmf_dbg(CTL, "resumed on rxctl frame, got %d expected %d\n",
-              rxlen, msglen);
-+=09=09atomic_set(&bus->dcmd_timeouts, 0);
-    } else if (timeleft =3D=3D 0) {
-        brcmf_err("resumed on timeout\n");
-        brcmf_sdio_checkdied(bus);
-+=09=09/* A hung firmware may not set HMB_DATA_FWHALT, so the mailbox
-+=09=09 * crash detection never fires. Escalate repeated dcmd timeouts
-+=09=09 * to the firmware crash recovery path to reset the dongle.
-+=09=09 */
-+=09=09if (atomic_inc_return(&bus->dcmd_timeouts) >=3D
-+=09=09    DCMD_TIMEOUT_RESET_LIMIT) {
-+=09=09=09brcmf_err("dongle unresponsive after %d dcmd timeouts, resetting\=
-n",
-+=09=09=09=09  DCMD_TIMEOUT_RESET_LIMIT);
-+=09=09=09atomic_set(&bus->dcmd_timeouts, 0);
-+=09=09=09brcmf_fw_crashed(&sdiodev->func1->dev);
-+=09=09}
-    } else if (pending) {
-        brcmf_dbg(CTL, "cancelled\n");
-        return -ERESTARTSYS;
+Notes:
+    The problem was found and the patch was written with an LLM (claude-opus-5-6,
+    Claude Code).
+    
+    iwlegacy has the same change (a3f9d596b1ea). il4965 is probably affected too, which
+    was not tested and is not changed here.
+
+ drivers/net/wireless/intel/iwlwifi/dvm/rs.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/dvm/rs.c b/drivers/net/wireless/intel/iwlwifi/dvm/rs.c
+index ed964103281ed..969ce191e26f5 100644
+--- a/drivers/net/wireless/intel/iwlwifi/dvm/rs.c
++++ b/drivers/net/wireless/intel/iwlwifi/dvm/rs.c
+@@ -2672,8 +2672,11 @@ static void rs_get_rate(void *priv_r, struct ieee80211_sta *sta, void *priv_sta,
+ 
+ 	IWL_DEBUG_RATE_LIMIT(priv, "rate scale calculate new rate for skb\n");
+ 
+-	/* Get max rate if user set max rate */
+-	lq_sta->max_rate_idx = fls(txrc->rate_idx_mask) - 1;
++	/* Get max rate if user set max rate, the full mask is no limit */
++	if (txrc->rate_idx_mask == (1 << sband->n_bitrates) - 1)
++		lq_sta->max_rate_idx = -1;
++	else
++		lq_sta->max_rate_idx = fls(txrc->rate_idx_mask) - 1;
+ 	if (sband->band == NL80211_BAND_5GHZ && lq_sta->max_rate_idx != -1)
+ 		lq_sta->max_rate_idx += IWL_FIRST_OFDM_RATE;
+ 	if (lq_sta->max_rate_idx < 0 || lq_sta->max_rate_idx >= IWL_RATE_COUNT)
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.56.1
+
