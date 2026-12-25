@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798190485;
-	b=SNOkDPaZZZPBJKmzRMJv//mhDfaCUg/iy2yG/magK689KRNUPuU1L8SdnnoYg3mLTIbe
-	 id5b7oCBbyEI+gYfS7KSdt+wRvXuDXgDfHYIzVSMVxdDmx/fF5RGUCcb8eJEcs0xIqFE+
-	 gMxMkIPbixCNAhX7V1Wdk0wM5TbDNYPI/8JgkU5OLQtKwG5/zDkd6N3MBDtxIhmtQImIN
-	 uW2W/RQOkbWBV8NowTUHBRRGM+CGDS29EqA1OV3H5w1Z7TqGU6jrM9UCziZXhYvEDPzSv
-	 A9ozOT7iKW1unM3vUWEKTHmncpuXtf6N7+LbwHlXBGlHlJiaL81h/PlnVNgTLqseN1g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798190485;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798190986;
+	b=3qJAIDIrb0Jkttyhk4dS5fCNxleYj76ZaZaoR74s0uR5edi9e9lA7ulAKVa5pL8J23kb
+	 M52NWgjs7ejgSqGlgJ+teL5+/kxNut0H+cxJTfPr/6QBCjC90ECa+o4BvrdR0Kd+RDFtP
+	 LWSP3tRcX/wWJON06RiG0ytfCKCDb0K0AX9XGBY/f/cO0+JhURy4dpl3OSkrb79P0mhVE
+	 6kBpmt0em068n/ZVo/MEnuPKtkzSCgjGtc7s0QWpx8RIdw4rMfxsSCy7A/6VXGEUbi0aw
+	 QhHfJeYo9nN7zDN2vScMWSGHQ+UlsO2WHdXAVsDqBmG4R3Ean1DB9o4KF9V2XoGgz7g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798190986;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=;
-	b=2DDfKLOyJOqLs0brS9S4YUnTo0OfdRoaGq2FhP0h6ljLY9jiQDlDyJrsON3rJYixks0/
-	 433q4Ywg9iZfC+V3a1bAB84djT2jupqOISAZiW++SyJiZ4HB80/fMFwCAtjG6ofQS44eP
-	 BrAV7ZqdVTuM/pKeTh8hceiaRYQsbGofn552JQjmfGtvBiSMU6KkJ0Dd0jmCqj6/LicNm
-	 GHJBRJfzTTQFebxFg3/1AtvQhFs7glilU8YuevWmIybdK/Z6zaOHhT307/ITdXp4+WK0z
-	 Wi0AD1htrPZoEk36EDbRDX5FHHvHy2c30xyV9fir8me6+D4EIvyKPHpFOmO68+5fKAA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5hEVMHShqlCcvcXchUruILRsyJ/e9dCsAyypWHb7Nxw=;
+	b=KduThehtDknEzeUcewhnXoPb3upG1TelWe8X1eKAHGbFjxVZ6CqzeiXAEJUDU6eWt1Mk
+	 Wpb2duBkLuUiMPnKZH0zRQCnK088JdflcsVBu+K000p8ynqsH7tIf9nY6pUo1d2gC7E0X
+	 vE271n7Co+1fYlUP69ENHonGNj4pjAyWZ8kJPJ037Mdtt2LgLzadWZbz6rxtLo4hSc9wP
+	 19lboOA1/XO6kWg/3sXkhI9bWJ8BGYKsNX20KcQ+Apthd2gwR8ZWvlYn9YZpQAl2X+lPF
+	 lynKS+J3C9m8xLAIb7dtiAB2AFz5Dbp7LuihZnVOEp5nvZxCrtGBlklY9J7YOAH3Ivg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=htJ9hSeL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TcfZW3U6;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0120606A31A
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 09:21:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0120606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B34C606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 09:29:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B34C606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=htJ9hSeL
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-681e3bfaee2so3190931d50.0
-        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 01:21:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798190484; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TrQEOO1sDPAkAcepjZW89xQAEuL88s1o0+qFbOWtGwtj89Nmx6WbnqOwjB9iTvwt6z
-         AQcG0rIMKwU0EDenCRGWtrN/5i9yHGSFZ1oICl2pxrkEanTfz/FC/Osp3BRH53gguG1Q
-         +1nTrvLqWKR37eRedsF4jCJJt98LqZTMkbq8/Ve7VUooRH1MaMmAYdMzwytWIHC7xvbE
-         CokJfIJcJbeVzaMUtooFqTKweMcZbUNHDpgahcVChSXKVRl8lfzIhKSOevAxRo98kxre
-         SfwEOBWGNiEmCCI/7To8mitt8JCmFDE6HIp+hbAFmxIAgHK21+wN8ynTRXECrszpA7O2
-         RE9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=;
-        fh=8+69DiREZfANOFgRwtASBwvbR9jr4yJ6txCTeD/tJmY=;
-        b=VWvYb6tso1v5rafnnXM4CD5fJkcRw9IjOlXQmZ60Np5lo0RT60HT9nLqgjPejNP5rz
-         UEvSjmP2jwIYEBDk9cmLQYtAp+Wn0BF86xzh3LWe3ccabhXTUq/495JzokTMY0m2SAva
-         A6mw6K9/JQrMBnKLpf4OpOlv9wuoHeDHj6iMmqUd4DubfRcZuCl0f2vKzbWecu1jCmPM
-         paPUk7NVWqe9fQuoslJhoDHKtpeq1AKNazMfZTx45/XWUi+DCWGbcQ3ItkHKkd2hbAPj
-         e786lDPmrmKBFSZIUujSonhTkzCwQhba1ioxfOY8oXeveOR2yzlTfIP19coFghiTu+lV
-         Macw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TcfZW3U6
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so531753eec.1
+        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 01:29:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798190484; x=1798795284; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=;
-        b=htJ9hSeLCgYZrV40fmbjFLibhLw13M6C4Rob69i1mzvujfdFFgzjfG/Uh4XefN1AS1
-         zhauxho+9NiNQhva7bQJCn+R2gC3KaZSBzFkZc/Zjm6YmktvytYeM0ZK6R12Ml0r5rw+
-         28o00u5j/rUePZaDTr6AemkJ0QXNqoN1zvHhWpDH4CmPa+oxjTQa02JkDz1zyXiW6xLg
-         8QMyTeVPR9oj/Tjf9MQZZ6nu47FAZASqqj2zvSMbAlY5e+VjmxBi8afabKF6SYGs9GXH
-         bWGxxCm9iGCBmQ3tM+OhBLEpozPYtFhhZkOnEQMSZTX3ZhtcyatnWc3NRuGQxyPipyQh
-         UozQ==
+        d=gmail.com; s=20260707; t=1798190985; x=1798795785; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5hEVMHShqlCcvcXchUruILRsyJ/e9dCsAyypWHb7Nxw=;
+        b=TcfZW3U6wnGeUHmKkJYY8txn8TkXlzLFLxe+Fn8xqaxOWOo3/Ptk+rr/iCcQt2a4eH
+         JiVaSGjb3yck/xA9GDL1xEX/rlYgN+jECWh6pAdUqlP2i53KjzBrHugUk8WJF9Lea9Dp
+         tE8LTLTq0oOZGI7JI2CdxkaNt+2ynMweIsgfvDzVjtdgRrDO3u0oyEyM9XxYvCf51P8u
+         L3ecUkD/d43Evkzxlz+ujuvT/hMBCq0CRoazC8ddIMdgnBm0eJhFn7l5ejW81ewfc37M
+         wNRptnmR1j6Bgk0PQ3YtB3xPUf37L/YugYWkLPiqrDAh+zuXg0AGj4+dKBijDhsauWxt
+         v47w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798190484; x=1798795284;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+C2I9N+NxOHslU9PXUJt7VOzMgBNYIQ5rmHf9oHmIDc=;
-        b=hdXJyE4uGJYEHizey4geThWgut4pBq2bSUFcBk2jlf1fA6A5vakQKgT6mLm1vZpdZ8
-         2qu8Qi6Sud9mMDV9vrfN7iP0r0jqpr2Ok7ew5OFQ6OnPQCM8FrQKT61v7KnTsvAzGEwl
-         xnh6XZve3wofrUyDacTBnvgP97Q/tSDmfUZDK+xQUOVspQop86E2FON1FsGATCrSs6ow
-         LXgJ+xa+gZIzQXW3+NCe5NChfTcBqLC1OV2jUcao+NmHww2X/asykPzLWx1cWtBc0+Nt
-         uK5MfGVEbejRKKWo24heZH5lYtgDeT9XU95dxAnvJ9Yj70TQMPkLGW+zqVjwvEHfdQ7I
-         rIWQ==
-X-Gm-Message-State: AB4q+uHmQyb7gpghQs9/L3CyOjB4iOTwlPK1zfhKpC6zqbh9ZtYOp9eL
-	qjndKAuQa+IRiawXSPsPncxTJrFtRtibAcoWqPBsEv2ZZPlFufrkB9pgihKvnUbVXGy8h+CPCl7
-	aaPZZ32jW47Bs4xzrLNyAiTYItAEpdPwIi48FFegGQA==
-X-Gm-Gg: AZFdTZeYACpcSv6aPNnfDlI8bK4F+M4pmX3JE4xZMQhYMiW8ePLH9uuZNi80eQXVVab
-	7Alh94VbLqrU5Ssqu5jEE+uBpfJ3i/rJ87Tt+QCicJoDeAv7ZajPlt52HL82zQd++bHXiu//Tzo
-	bXUGW3cUJst0bTdowVB/AzUa5I8HOKEmmGGgIZJT4J4dLNHckAvadI2JI9QoCYATL/UTK4NRCsK
-	kV7M4+8t81zX6g6bWAOlOcHfsqLX21cCgdfvz82R0mFDkuKHVwQIc1mwVtHPAVJySJvgWc/dXBy
-	2D19jsAiLplEArcqNFwvK97vdjCMs8YsN9ZlNQ7WdHJgEGOoLRYhJF29WosDnwVh+9qiCijT3RA
-	uNqi/WXP3OmLtyxM0TjuSpwuDcuKf1lIifLfeOSYykKsw3TLDyGl78hmiw2/bx898JyG5w5Mm6T
-	4T
-X-Received: by 2002:a05:690e:4197:b0:681:f9ec:9af with SMTP id
- 956f58d0204a3-68208c0b13bmr3421988d50.29.1798190483790; Fri, 25 Dec 2026
- 01:21:23 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798190985; x=1798795785;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5hEVMHShqlCcvcXchUruILRsyJ/e9dCsAyypWHb7Nxw=;
+        b=ex2Cfa6dbt7lhUuTw61WnEpXuLbALC6zSo72TFMC9I/79LAAkQ53uBqB/qg4RCSVAG
+         SC48adVVxPs0cDmqMct+4NUfbUEEhwv9L6oaDh/KgdtZMVfPaXJdGA7X+uBbcONsp4lc
+         ddOzompw73Y27eJ3rSfCbuUozq/2sUAUVqGIZN72Vbn+rMb1NwUYR9veph42/ca+3Llr
+         +AkGYl1OaPwAbA3suOrmkQlhH9PYxxUxXJdtYgpjfT/g5Ano1ZadS6KlM5tvnzx2Ab7j
+         PLtml/ng5ey117AVHKWhiEVykGUWAFVTAKEDxyES3gnJwxYqErDdg82nzXKse6DFaOrJ
+         t7uA==
+X-Forwarded-Encrypted: i=1; AL+hErG/fOZw2yQlkk01zLhXKK3QLUvcH/vluzX10+qF2OprrQU9tHzMEId/iTagZYXkgtqyfWKqBmSsqVHvf5rI0Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVCrichCQ7LSQ3Gsx6pZipBc2TkDApKNFkFuBFNkIx8ybXMiAa
+	RKLGNh35b61R99jGWu9yZSfn9nKJAInznnrRVg64BCr3ioSISgUWVHqm
+X-Gm-Gg: AZFdTZetl7bIz8vjER+OF9RxEM3nixgqHCYAFd4wmKs9DYWnS6Q20IqaEiHajJNBHgc
+	RsdgkkPkFYzYL7mvciEUpbum2DUf/XQRcT+/e22XSFJ7DvL+4f7oxq+PTDzfyv4vgbYvXgGrcu0
+	zY2peiWn09OlTZ1DmlYlu8UkZ4aSiU5dzB2NeyW2DHoey2CXiK0hCitl6RGV1PUHBsTbh+oZSX5
+	UcFwb733FfnlPnkRYmWV7TYWh5Bx7tQ/Z7QHe2NA7fD/4ha517dQm61wx1OsiWMGdoP+D03omLk
+	4cQAGXlGYVPlCsET66Z1lrnM0DbiCa/wwwkO5+D7lNYPQPokpfMKChqJY/7yc+8rnjw6wDJo4bL
+	EblKPB5rROD7XmZv4sGveVlmxNLX/6/McfVB/iRqlGo/z980SGQ9XTQb426n4Y1Fs2ceNu9jg96
+	ec+cfEnozFCuyMWTdzkeaxEDJq2LNZSgn5ZisoQbxDQxTit1wVLTNon5xsmyg4kACiaeRKqo+lV
+	9ssEHLWvVH5epDVwXMl5BjLIDW36rtUumCOM3FFpKD0FdrcnyZdO89I8j+ggsxozP8PcO6kY6Zg
+	ZgrxnqywbMXGTM59zoWBFYUa16eQXEvxp4QLru5vbKP1mju5+1uHJzw=
+X-Received: by 2002:a05:7300:5b88:b0:38a:b324:3aac with SMTP id 5a478bee46e88-38b1830a543mr16130739eec.20.1798190985425;
+        Fri, 25 Dec 2026 01:29:45 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d0f373596sm27444187eec.16.2026.12.25.01.29.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 01:29:45 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Allen Ye <allen.ye@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-mediatek@lists.infradead.org,
+	Yanghan Ye <yyh94306@gmail.com>
+Subject: [PATCH mt76] wifi: mt76: mt7996: disable forced preamble puncturing when unpunctured
+Date: Fri, 25 Dec 2026 01:29:40 -0800
+Message-ID: <20261225092940.3729598-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -100,58 +100,44 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: amr 313 <amr313ma@gmail.com>
-Date: Fri, 25 Dec 2026 12:51:13 +0330
-X-Gm-Features: Aa3M54oe33CntElQIk_qRh1r-yGpUKPFexE-OqntnoqJDstYn1gnwayJzl_viys
-Message-ID: <CAAtUZAAg3Ypexpifwi7LBg85WgjvcRz3UCz+LBBhuZCsWR3VNA@mail.gmail.com>
-Subject: [BUG] mt7921e/MT7902: Wi-Fi stalls for up to 141 s during Bluetooth
- audio on 2.4 GHz
-To: linux-wireless@vger.kernel.org
-Cc: linux-mediatek@lists.infradead.org, sean.wang@mediatek.com, 
-	linux-bluetooth@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+mt7996_mcu_set_punct() unconditionally sends UNI_CMD_PP_EN_CTRL with
+force_bitmap_ctrl = 2 and auto_mode = 0 on 5 GHz and 6 GHz channels even
+when chandef->punctured is 0.
 
-On my MT7902, Wi-Fi on 2.4 GHz becomes unusable while audio is playing
-over Bluetooth.
+With force_bitmap_ctrl = 2, MT7996 WM firmware keeps the band in forced
+static preamble-puncturing mode and routes multi-user DL OFDMA RU
+allocation through the punctured RU path with a zero bitmap. On 6 GHz
+EHT channels with concurrent multi-station downlink traffic, this
+triggers band-wide downlink MCS collapse (MCS 1-2 for all stations,
+persisting across client reassociation until a channel or width change).
 
-System
-- Laptop: ASUS Vivobook K6604JI
-- Wi-Fi: MediaTek MT7902 [14c3:7902], AzureWave subsystem [1a3b:5520]
-- Driver: mt7921e (in-tree)
-- OS: Ubuntu 26.10, kernel 7.3.0-23-generic
-- WM firmware build time: 20251212032127
-- WLAN patch build time: 20251212032046a
-- BT firmware build time: 20250826211444
-- Bluetooth headset: Soundcore Life U2i
-- Link: 2447 MHz (channel 8), 20 MHz width
+Set force_bitmap_ctrl to 0 (matching PP_DISABLE in the vendor driver)
+when chandef->punctured is 0, while keeping mode 2 when a non-zero
+puncturing bitmap is active, so both unpunctured operation and
+punctured-to-unpunctured transitions explicitly update firmware state.
 
-Behaviour
-- The problem does not occur on 5 GHz.
-- It does not occur under Windows on the same laptop.
-- While audio is playing, replies from the gateway are delayed by many seconds.
-- Latency recovers when the audio stream appears to go idle, and
-degrades again when audio resumes.
+Fixes: a46c4c164903 ("wifi: mt76: mt7996: pass the puncturing bitmap to the firmware")
+Link: https://github.com/openwrt/mt76/issues/1204
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+---
+ drivers/net/wireless/mediatek/mt76/mt7996/mcu.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Measurements (ping -c 50 to the gateway)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+index 79772fc..0465ba1 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
+@@ -4576,7 +4576,7 @@ int mt7996_mcu_set_punct(struct mt7996_phy *phy)
+ 		.len = cpu_to_le16(sizeof(req) - 4),
+ 		.mgmt_mode = 1,
+ 		.band_idx = phy->mt76->band_idx,
+-		.force_bitmap_ctrl = 2,
++		.force_bitmap_ctrl = chandef->punctured ? 2 : 0,
+ 		.bitmap = cpu_to_le16(chandef->punctured),
+ 	};
+ 
+-- 
+2.43.0
 
-Bluetooth off:
-  50/50 received, run time 49 s
-  rtt min/avg/max/mdev = 1.703/14.565/459.419/63.853 ms
-  Most replies were around 3 ms.
-
-Bluetooth headset in use:
-  50/50 received, run time 205 s
-  rtt min/avg/max/mdev = 2.176/16391.126/141253.722/41546.437 ms
-  icmp_seq 1-5: 137-141 s
-  icmp_seq 41-45: 21-26 s
-  Low-latency replies in between coincide with pauses in audio.
-
-A similar report for MT7902 with A2DP on 2.4 GHz was posted in June 2026:
-https://ratatoskr.run/linux-wireless/2026/06/17183065
-
-I can provide more logs or test patches.
-
-Thanks,
-AMR313
