@@ -1,90 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798160515;
-	b=UOETwK7XV0FybG9tWYabj/qgQbvkCrjnJ6ZTOwNedsGF+9uK/OTUWvgI2P6JBurLO2YY
-	 D7z5U0bVNk7xkcDIIljTqcMJHIOpBLmmEQNb3Dguyj3IukubZtwV9B28quYKWj05OGWx5
-	 cUKCKQC0mxH4cvh45X9deEYFmLLJhv2aNv51Nn8iU12fjfFYCeYisxDM0oihsrC9GRoGV
-	 VlXXgiUhri7TGzUEVPZzZ68ho9RxD0krSNYocfJOFkK9KPQCTc6kXnvSXdScfO7sJu70G
-	 3ZStEXyvqv6sitbx/JX9WmKgYXnDZIAWN6GLyqaerfPRGQaiUcYqcs1gYqqRmncW0DQ==
+	t=1798166157;
+	b=4t+Ycmd0f/sc4esnOno0Z/xnYEnAkxTK6FJoUzhsV+uO3Qe5kBtyzDifiDyZO0W5w3JX
+	 l9x3kJiwg0GAtJpY/I9sK78ac78KEgbiw4HoZSfd/Yet5FdY9orhjSGWue7IR0MOx4AYE
+	 0cq7HJ0V7tiCcmD/yyDSks7cxLr55QXhmqqR6nEohR07u0btRlAPs5nloTiZEmwmlGWe1
+	 TYjRC8TXxyO2VnzSI6yMtMQ2P46BjK6jF6OFXVr90nZPw9Hpoe6SSQjD8aoGJyfzzn2dS
+	 DyhyDSZPSrHt+uJBHObSU+dQmRC3+1sEumCNih5nx/8E/0+rkgjaOJ069ivOSxL+Q9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798160515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798166157;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=eJwJBUuauSxAhDRw1WW/qTXqHx4yfuOoYExBkdCRaU8=;
-	b=WDcpouP07LVqLDGzUFZqAhGimqprqHumWHY0Z4MQjqMREIyPHu0zv1NNeIfe73GfFe77
-	 E5LuUGAQoRDSu7Lemwl8LbayiNUh0RBALTpXlMFv9Axjl5EHehxZXjfvsAaNUvkMepVwa
-	 AUJIl15G/jWU6y0N/WTPt2xgOTCcxm8PLM+PGI5Jj0vIoXjZdrtjzIqhV1tuV77cIRHGp
-	 0s9+djo1iA7jqs+1MZWJ2akSdjTE1lhcfMPsXdK25P9JfD18Bkpg9w4CigDQvQrqDELL1
-	 JCZ/H2pdybNsR3zJSn9QaaRgHjScDmFdvz1aPR8uU/eD+l8nBjS3KuaTDJkW30PdgeA==
+	bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
+	b=z0TJTaNX3KEOlW9T0+0WUzEw7VbD+C2v0NU5lAF8v58T7mGUFw1n6WC5N9bqDOdvV9bo
+	 hcZI2axCMi9ckaI9Ih/uACikC8EOchsPZbgqQ8FwRwvrFFxpYF4hEP9MRWInvOTisCfP0
+	 kJuT2uhsHr5Dm137xw9QBI+gLoiRgHIlJhNRUU1w3rSOkZs15reT49lCLNyclNZxLme9x
+	 IGPBF1sc43lFIPj/Nssq9uSBGwocqCPBZeyHdVizTKVIFzF6bdh/1bbSZtrKkDMS6iyI+
+	 L6dFZ/CatUYH70+i7Y00jvsw41mb6TIwqmlRO+yuktkvtYqUgzckeysy+fMCi07OqnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qai4guHD;
-	arc=none smtp.remote-ip=209.85.167.47
-Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QWLKUG4j;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510DC606A31A
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 01:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 510DC606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D4C606A320
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 02:35:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2D4C606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qai4guHD
-Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c5cc57c6cfso1193384e87.2
-        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 17:01:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QWLKUG4j
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a3a7cb097so6398016eec.0
+        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 18:35:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798160513; x=1798765313; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eJwJBUuauSxAhDRw1WW/qTXqHx4yfuOoYExBkdCRaU8=;
-        b=Qai4guHD8B1WbRMqPZqXkaxMnnl7zS8uyFDPVHpLpF/HpNfmbReFrOuCndPF1+cmNg
-         eARk/Ar6B1gBJzDbkXXkY8FxGKJlN419DaEXgVdQerVrfI/1NG7VWoClC9ralzjRBsjt
-         wWr32HfvA+rUizMxoECLAYm0oES5b684CAzSNIG9qmyquyasctu4BnRkLIEoV6MiMcpj
-         bg0D4erf0h053vZnVfea6puQ4TuY/Fu8xaUTpLx7T2vPyk82aEp1hdCwdsclip8yvX9D
-         wmP+E0t8gXqI48UJl5lFePk0zrtRyGdy3/ha0Uz1/GfxsJFY5NjYIw2TKUO9K8gwfVFC
-         SLNw==
+        d=gmail.com; s=20260707; t=1798166156; x=1798770956; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
+        b=QWLKUG4jL1/7xxzX3CVnvFBTARcYmwl+hgAeQqiMWPa+EercRv66SuGTsL7l7QtYLy
+         AlkPwNuj9bM7BX3rK3d1VKKpY0Ae9MRbKG2Uu3uU1j0Jkm9j7YA0zACpQfkKBeM41+64
+         qf6NFEHQM1Z8qfHkZ3OYxiR4Druv9u8Y4jH6/S9NXCxPqBskW+tjUYA78VHNvk/gomNO
+         i7r55xaDuTOfZaZcV+E0k2tIE7haUsGFY8lFpEcEjRrZhoRE9SuZGHp7mNlkSkO2jS0e
+         FUnES9IR+Mybo+Oo/7Zzj/IbsHu9C0o14zkHRzXHZ+9+F6v47fVMJu1RNqlNaUkGn5Yi
+         MSkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798160513; x=1798765313;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798166156; x=1798770956;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eJwJBUuauSxAhDRw1WW/qTXqHx4yfuOoYExBkdCRaU8=;
-        b=c6yCatlfWyXamxXKWATjtjNqCU4e+q0+xkwu0xB+X1sVSxh+4cr2KdwTQ9yuWDVI0B
-         Gc2hjei7UfwnOdQ5G0B7+L8101lCYor6X/Jz4VZRmix1isGlgHW0nx5NHAvsYqMfc1wS
-         boTVa44K9kDp7/cipvDWCUrprN+TKdk7hc6P8iAB1JGfa8I7AIytfY8DC6UZXUAwvMX7
-         HqOrHznl1k2JpJjWTxbKYFcncRzDy37cEr5tqGtkRbEliVDjDTIC1osIt0uxkivIpE1p
-         ZyP4K2SWV+MV5cFdWOBZe1nrZMvs6TOJMqqqnUHxlSsR2FEduxxyJ0hzhhra7aMhn/6j
-         htfg==
-X-Forwarded-Encrypted: i=1; AL+hErFrXinV9VxAc/ZrKq5AP5/35I9Ua19k83gZgKt8C7/1f0TNmE31sAnUqt9pS4XCvjsTVm0enxNmiI2mMLDkEg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1BsoPo2h3NQNswfoE6Tpe6ceONw0zb83E0lEY0/la5m8SSSkf
-	kDstn+aFuhEHtsLLUvdIFWdqnYSypIlrx+KXDYLi3C2tqAXSTScgnA/2Mxhymw==
-X-Gm-Gg: AZFdTZdf+mCfgpYw+VAjvCnH4s6pEHj9VBFFKcwPGzJ7QhmhhhKC01xm253c4gPFVD/
-	JlT1jKfYlcx8/eLnkF3QCsJcvpu0ur+WTh8IirkRIeSHg+MvGACW3I0+UK9NiwqR/JiJ1tAT54J
-	l1n324qHOhXdEFw5hi/GLt+RH+teGdCgdpm5XfGNgYe/zML3KBB+YazCEytBfmSpTeRfzWpC/cw
-	EdAq71z4MsSBvrNYvoghBmPH0pD17cgHoSMnE+xFW6KC9pavva1g0DsbLdSP4TrfNXeFMVJYTyq
-	S4fnfk1U+V+xICReiGCsYTWXH4kH3nNQWFwGCMwM4FeVWKT2mCYmBWM/qazWqjTVTBjEMpP6h9N
-	iBkbwTrniA7IkRuzZ8Pj8TxGs7Cg8voHhrbuykHdwjrItYC9Kueyy4GPcyq9EBtPb/6u8xFoawM
-	Kp9V6JVe9ugBH/rrBik0eAZ/CdqZ+TV40AmS4tYJUr7wv9tikLe4BmAN9c1JFWPs2CGUHUxzw0x
-	9/1j19N7wvLeOhhdE6yIChOc+yNO5MW/JLxuvjT8v8FqcBxZhA2LWPBHiHgULzBWgJe1kGnP50z
-	uWxQIC4ehR17WmtiuwSSVmWOHSRnPZx4HNyF318IKc5AzyAnXvzdi/+s+5efIAQ1+ptudB7xmH0
-	tuZkXWDtSYGP2SnE9xBGK9RYrvZw4vcuA5uWFof3FcgaSUHd8oguAA2HKVyupl3gj0aWMCuZJ9D
-	SC9sKx5S20WgVGAPmd7yXM1i1KRiCgdC8=
-X-Received: by 2002:a05:6512:124d:b0:5c5:8157:e08a with SMTP id 2adb3069b0e04-5c5a3cff514mr2658353e87.27.1798160513099;
-        Thu, 24 Dec 2026 17:01:53 -0800 (PST)
-Received: from [10.64.173.192] (host-217-213-88-100.mobileonline.telia.com. [217.213.88.100])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4c12729fsm39838841fa.39.2026.12.24.17.01.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 17:01:52 -0800 (PST)
-Message-ID: <a7d980ce-84cd-43ce-aba7-9b98b2f62bff@gmail.com>
-Date: Fri, 25 Dec 2026 02:01:49 +0100
+        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
+        b=ZEE95CP/Qn/lXhLEBYC4z1URAqSZB5spM7vd7ntDNDdhVIQuMsh1iFIpWT0iG35dPx
+         rDD6cdLMIUESBY/2LLm9Qcz9fHxJr51tBQnKCQcX1KQ+WQXIOVne3VeTgvTDENnABqZg
+         xe/nvQIc6TPlBns4FD5p6hMNTt/dlzpxRqeMRccWFryegTUoHFD3/fDJZ3IA2OSMpPg/
+         Q7L7yF5hF74bbS65biM3XOt9u4zcbzYVAudiNV4XeRLSKuNmFzAIkxRPUgCD+5y/T/nX
+         IUF8M7Hjg9p6nFtNi2oRXktxz7XA2rYV/7l/tBhX6mgUfVGel+wdbPVB1Ym4HGf91yQj
+         Sjng==
+X-Forwarded-Encrypted: i=1; AL+hErHYEOrRt3df1Nmmp2MK28Q7oNvzyDqDlJuPTBwlMCkIyjkSaqP1pwOS2QTz8mbOI7IRYvMCIPEVmXlfmRrqnA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2GOl2U4HT9izIyK4mFU2sFWsVxylYY+sHn1HkRMfRh2jKBlF0
+	DfntCVJbc7TZ1TS6USa028ifLURuAoQnsQhmcLYQSqBiMSVBR15RBfvR
+X-Gm-Gg: AZFdTZeUgA7jcPkuIlOm0ySTUBfdiS/F3KhZWA7xV73P6RsLQ/2NL6Ozf/55WOVx8LO
+	qs4ccr2lJ1bnBlzfHStxn1stZJbQTMR4sHG0gUKxtKM9ff4j5z9VwkA2Ea02dNXu8ixXCZI3ahC
+	QKQ22Z6j6GaGnsMrVuzRObHErIfbqL4kzQM2rUgxC8opM0TWD7paXR51Cg+n6MIS798mDBSldEY
+	ZBeRLeN6RqD9nzpGq7T0zBmogijLi9FOXttqjNafgOubBlHjRcPXXUUBU649pl/D/fXiT2Y6gYs
+	SkLnLERGOZycKCIMI6J62VWI4umHHDS+7fPWrNn6iKxVB8KuJ3vX41oHg93EHbh9yqDrJXKisKY
+	9+aHSzem6joQPgCMV+WOLRGjzgwyW8zqsUo00C+Rkl3b7WU9f7xzDKyj+F3sSsPydakkHwHbX5N
+	NC1InZQYOWl7Y8CC47IUXu8chLYk93x4v47Vg/4S7Hy90gKZTxm/U9QrkH5vTu8MFYpnHiobLJ8
+	hNseKwOTtqxHbL+Y+ViPTVfi8t/7Jvm6TGFEgLJ8hd4ncO9UO275vD94C/e/PK4PCKrOIAYyltK
+	jBJ/WD+D6DjbJZtv2rqyq2iw5YxQGtHduTWO8JHVQYuwGuWyji6TYepmqJ6xbdVRQF7GDEiVrrv
+	nNAsN5Q/0aJ9+YTH3D7zCjgKgO5GcFy4kk6yMYBy/J2QLf1bNu1ToRjZm
+X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr13476081eec.17.1798166155658;
+        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
+Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm52647896c88.9.2026.12.24.18.35.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
+From: Gris Ge <cnfourt@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Gris Ge <cnfourt@gmail.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	JB Tsai <jb.tsai@mediatek.com>,
+	Quan Zhou <quan.zhou@mediatek.com>,
+	Charlie-cy Wu <charlie-cy.wu@mediatek.corp-partner.google.com>,
+	Mark Anthony Agarro <markanthonyagarro@gmail.com>,
+	Leon Yen <leon.yen@mediatek.com>,
+	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
+Date: Fri, 25 Dec 2026 10:35:28 +0800
+Message-ID: <20261225023530.75263-1-cnfourt@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,62 +112,88 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] wifi: rtw89: P2P-device shadows STA in ADDR_CAM on
- RTL8852AE
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Bernie Huang <phhuang@realtek.com>, Zong-Zhe Yang
- <kevin_yang@realtek.com>,
- "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>
-References: <38ee62aa-a3d6-4fe2-9645-4ca904207b5f@gmail.com>
- <b259e31df5644450840b49be5ca03fbc@realtek.com>
- <927457f2-2f45-437f-8f1c-73c5436d1be2@gmail.com>
- <8c5ba139f3fb46c1a8fa4915186bef88@realtek.com>
- <0dc764cf-92f7-4093-9bf6-b063ab4193e4@gmail.com>
- <7fc4ca28d3244d2aa399262565f4b674@realtek.com>
- <8c6038c7-f6b4-47fd-b932-51b5ea26ec7c@gmail.com>
- <bedb1ba175a242b2a7484cc9f6dc0876@realtek.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Fredrik_S=C3=B6derstr=C3=B6m?= <tirithen@gmail.com>
-In-Reply-To: <bedb1ba175a242b2a7484cc9f6dc0876@realtek.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, 24 Dec 2026 07:14:23 +0000, Ping-Ke Shih wrote:
-> Please apply attached patch to see if it can work to you.
->
-> Note: it still can't operate in MCC mode that we are digging.
+`mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
+`mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
+without holding that mutex. The worker therefore races with a concurrent
+teardown: mac80211 frees the reserved channel context (calling
+`drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
+worker, so it can use a context that was just cleared and freed.
 
-Thanks, the attached 0001-start-CAM-for-p2p-dev-from-4.patch (cam.c,
-cam.h, core.c) works cleanly here on RTL8852AE (fw 0.13.36.2) with
-default NetworkManager (random scan MAC on) and stock mac80211.
+`mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
+wiphy mutex; the worker is not.
 
-Tested verbatim on v7.4-rc7 (taint=0, battery, Wi-Fi power save on,
-5 GHz 80 MHz):
+Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
+remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
+Keep a local pointer so the context can neither become NULL nor be freed
+while it is being used.
 
-- With this patch alone, wlp2s0 kept addr_cam_idx=0 and bssid_cam_idx=0
-  while P2P-device moved to slot 3 in both (RTW89_MAX_INTERFACE_NUM is
-  3 on v7.4-rc7). Hardware decryption and RX rates worked normally
-  across driver reload, wpa_supplicant restart, airplane mode, and
-  taking wlp2s0 down and up.
+`mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
+back to the current phy chandef, so this race does not always crash, but
+it can still dereference a freed context and silently program the wrong
+channel.
 
-- Combined with your RX band/freq patch [1], gateway pings during
-  80 MHz scans also recovered (94-100/100 vs 0-1/100 without [1]), and
-  suspend/resume worked normally. I am keeping both patches active on
-  this laptop for daily use.
+Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+Cc: stable@vger.kernel.org # 6.14+
+Signed-off-by: Gris Ge <cnfourt@gmail.com>
+---
+Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
+Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
 
-I only tested single-STA Wi-Fi with the idle P2P-device created by
-wpa_supplicant (no MCC or Wi-Fi Direct traffic). Happy to re-test if
-you revise it for MCC.
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-[1] "wifi: rtw89: rx: fill band and freq by link chanctx"
-https://lore.kernel.org/linux-wireless/20261221070818.21824-1-pkshih@realtek.com/
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+index 9b13e9c25cf3..6a575a2763f0 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+@@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
+ {
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 
++	mutex_lock(&dev->mt76.mutex);
+ 	dev->new_ctx = ctx;
++	mutex_unlock(&dev->mt76.mutex);
++
+ 	return 0;
+ }
+ 
+@@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+ {
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 
++	mutex_lock(&dev->mt76.mutex);
+ 	if (dev->new_ctx == ctx)
+ 		dev->new_ctx = NULL;
++	mutex_unlock(&dev->mt76.mutex);
+ }
+ 
+ static void
+@@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
+ 
+ void mt7921_csa_work(struct work_struct *work)
+ {
++	struct ieee80211_chanctx_conf *ctx;
+ 	struct mt792x_vif *mvif;
+ 	struct mt792x_dev *dev;
+ 	struct ieee80211_vif *vif;
+@@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
+ 	vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
+ 
+ 	mt792x_mutex_acquire(dev);
++	ctx = dev->new_ctx;
++	if (!ctx) {
++		mt792x_mutex_release(dev);
++		return;
++	}
++
+ 	ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
+-					    dev->new_ctx);
++					    ctx);
+ 	mt792x_mutex_release(dev);
+ 
+ 	ieee80211_chswitch_done(vif, !ret, 0);
+-- 
+2.98.0
 
-Tested-by: Fredrik Söderström <tirithen@gmail.com>
-
-AI disclosure: An AI assistant (Antigravity/Gemini) helped me build the
-test modules, put the test script together, and draft this reply. I ran
-the test myself.
-
-/ Fredrik
