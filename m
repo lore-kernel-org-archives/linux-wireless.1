@@ -1,99 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798209498;
-	b=hZyMfekSBVX8jgkVJxyvlJxlZ3JiqLHo0zMLfj52/ZyZBAsVtaHXPYohxqpkwgwqANWy
-	 yOT1P+RJMjq5wHm7kocgxQjxo+xoAfP0CizudtPV2IVeB6ygkQAsJB6EPJcHpkRpyzPgN
-	 Kbv0Smgl3tb5sVbP7xrnjbsjYzSu8WsPQF7qvYSIo0iAgVRdHnwemRpZrs39b1RLK1T5q
-	 h9Qun9WVhcFcHbxsi0wohJnSoHxc0HLsoAx49twsKs/F3zD4aBcMu5b1MDZEtW5BaN9oR
-	 Cj2JBz/T9SepbQxAUVIyY9Time52yYVMBFAYDvKteFU08v7uBPx4a3bCbIMUQVRc9Eg==
+	t=1798216291;
+	b=UzP+7J/JjVGTRQwsfvSjhzDGKvcDSQxbcSqMHY20P/l9wsikzmkzch2B/BbUPbKW+hY3
+	 hUp6MwCvnEFVuA6IyT3GD/9uU3xHR9P7yM16UNMD+0PpUn1iArkgqiSxPYwzynC5uoxME
+	 7NdTUb8ZeIJKh/QHZssYVu4MybZuEGI4eVHqnuznRb62GlOT0+HsBOJiJDLY9uUsPeWKE
+	 ZMpGNbUbItaQ06ADF7JSFuXDQkFExKnbr72BxudN1ohUxiV0Pgqw8s8hfJJMzKbkfYQax
+	 /C3/6H38pwLsTbLGcu+4uNQjNvKRlpAZajLfXdVwqrGGJg0XX24J9oezTLjt9qXIS/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798209498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798216291;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=x3gkeSnEVnbPr8X6crnxxuc0wXnjQlpl1m46IbWuH2Y=;
-	b=3i/LEadQxN13bgRsMfFW4Q4e6hTlKXQZHDJenVycp2sZRKKWl0P+G91LorbKxqNm+fMQ
-	 nU30OBf3EFiULtCjeIhCrGz36B/M59+63/q9XRyEPIPkKJ0w1zY1zrMlfIcMxgY0DKEri
-	 +ombj6B/4lwz41CRCtI52WYIFTsDC6IyYNbvM/T0vBNhK2eJ1j+0rbfdBsmNKK42Mid+E
-	 2XjEURAB5+SOMHu6AIIyrltIy3vAdYMUvbnivSn/mh1lcj70PVshTnqMsjopn73oXnbYQ
-	 LGZE4lA3eSYg7bDOQqUA+2ls7UtVgrg+SNuush2N0tSYrQEZbr/9RZWoSocP0BTvysA==
+	bh=6hSEufEanNzdmQTE5k8vpvibSTmzmYkwr3gMCfB9trk=;
+	b=Os45VYod8XIlCKfBBgQqgBh5qUPV8u1Xs4GGoH4zK4KZliwJXQZuod5AdyHEcG17z/gH
+	 BkjXQYTMiZBRoSOCeXHvwDIMBylUg4GDbe8UBEceUa18sMfDuUwZpRzbNO+h7wwAH2Ut/
+	 61Pk0VFA45CGdMJImQaGvUUhdetujz/z+o96YskjE8dLaviKDTlZ456UNhhB0dVnwGKVX
+	 lEa+0QzasOmuzCqjcP75GCPSiRJWTB4YtNIMOOobmAOuzQaqeWqNOWkV2Jyd0NFRHuc66
+	 gH6YSceuZwpUIW2wEyAneoxoov5ns4T4wnnu75TwJN4+R6LFteTROyV1EJp/k+J1wJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUTA+kwd;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GgM4rPue;
+	arc=none smtp.remote-ip=91.218.175.58
+Received: from out-58.mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8573C606A686
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 14:38:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8573C606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2566F606A320
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 16:31:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2566F606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xUTA+kwd
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1759118f8f.2
-        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 06:38:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798209497; x=1798814297; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x3gkeSnEVnbPr8X6crnxxuc0wXnjQlpl1m46IbWuH2Y=;
-        b=xUTA+kwdvswRxGX5jusRc3Ne3Px3NODfikhHMaMls+sy/b2IcwSz2/sTP1Q8YYp7q1
-         vQ7yx+Vp/FSBKhXW5tUSdsSVxVAbJHzER7JgKJBcPhQ/N6h7DDCc6eTfaekmIHfqzdvI
-         cqGHN6ACZwN6Z+04wnqqgB2Jd/H9tzabj0NjW1L4OPsPJbedyRvCC/buFatxu08D2q+5
-         lW1pZToyiQsBIeNRNkXnVQNh2/yHnSu3sKDQ/Eq3RawWExYPKNkNcqgNnQG/zq6XhA7a
-         IBuSnm9hzmWtJJ1aT00R04PpLo+H0aku+g68vlW6JA4eqGR3RtSG+B2xr7jvCf2AAP6W
-         ouWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798209497; x=1798814297;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=x3gkeSnEVnbPr8X6crnxxuc0wXnjQlpl1m46IbWuH2Y=;
-        b=nFUfTHtjZED8Br5OxDFzOfGis0Jm1gjAaELs90Kuh+Hwbz8Gnd2hxFjFz4o4jc5ZZb
-         5XOY3ZvOi6ILZqO3jeD9j6xTbrT+UEbcT/X23DMONvtwtFa+kvQVWkKvztIIhjXocVOs
-         wfuCU5CqH9484DQ727GhHl19YF+3ZwY2vK3t7VwCO4+Xm/yp72VvsprxENvyy19nYxfl
-         Ys0TiM4dvxQ9RnV/HnNamxkv6hlP5P7ebg/+DLKr1hlEJjuh+dpMhvf4VOqS6+fONA3o
-         tp3V+IbMPf3X1a/7ECb2u+8apsR0dp7FbA5mivb3NvgquPuDGmqLm+5bJ2oxcVhb5FQb
-         zrZQ==
-X-Gm-Message-State: AB4q+uHNoovPkx0yiuodAIfZow0HKz8y5YOf9Z+OGpbBSBvx2OKJ7/XU
-	1CHWEbtkdeoDWmrkm6u6KVsTLj744k8km8vEyOZ3suip3iekZahinxTYBYbRhAgcmMY=
-X-Gm-Gg: AZFdTZc07rT5MwilZpZCMNN55g1iSRFSux8RsnoTL6CI5YSxCfbjnlNLFHkTq5zv2VP
-	R8MK/yITokB5+eagibDTipjB00OPb4beddB+3Yq5jNtF+1f0q89LeEzVyBEdtp7OSj4RHb3YP02
-	dOXBgZpM9jrF8P1ERQZMOKG1OCbfirMSLZWz80WV4T1gVs6eONoS5aMaHyOyNl0GtRB0MrLi3DN
-	1rAIcjM2m7UFgNUAGNAobUdJRKdMef8/KvfHvioFaLkFGBJ/55NM/pbDUrw/dhOYbpDojsML6Hj
-	jTQTGt9nKu6l9gS05DoAg82JwyfgUGniWBS8izXxURWYNovBkikO1dLQbVpqOHFhOynZlUV3PCy
-	0NZZj4cel+yxrEV+cEQQnuZVtLESOQw/4LaWlR9MnkrBE0NI4QbS1kkDPbCelNkFdwWb1fo2+Jh
-	frE67V4EWVVQD5p0kLstH1/FsZDx3ruiw6X01B2+MSE2nupxJ7PRd8RFQiRsLfZZUkRvgCG14A4
-	uz1hV5KpxwECampSSOzPNqRvFl4pQBpApt4EcH4sM09ugUanYnOuCkEvVw/+JcBs2QuXcFm7ex7
-	iCiGpRAVn42EuYfeGcnbrKqhdV4u4XeTmDjKdiirtgagdAlcVHDDM6dHn+1+e0AZqqEQ7kE5UDZ
-	hH1dHQxlONRCBGF8tD9fI9XeY27lZ+tSHfDG8M5I7Dj8COXf4t7HlDvAwgRw6pFAyELWJDYyxnj
-	Pvtr3x9SzPAgxad/7w4XztYEeRYItc5qFR33ud0fSnsICDROP7FBC/BPd1P4mnfjZoZnIHxz5Cx
-	5s=
-X-Received: by 2002:a05:6000:290a:b0:4ef:eff8:61f with SMTP id ffacd0b85a97d-4effe8b8e33mr21916041f8f.39.1798209496935;
-        Fri, 25 Dec 2026 06:38:16 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-19f7-25d3-f5b2-5961.ipv6.o2.cz. [2a00:1028:8388:a84e:19f7:25d3:f5b2:5961])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm33979241f8f.46.2026.12.25.06.38.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 25 Dec 2026 06:38:16 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: stable@vger.kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GgM4rPue
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=W0nEACyyBrvBFTqdZI+1Co35KEIBHwlEeeCoRTxJ7cU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798216288; v=1; x=1798821088;
+ b=GgM4rPueIMUTZgmdP7l05ZKAf2tDO7dlMFWVByc+OzRdKFqYQyFKJvJpV0BNBzYEUOdCQmMw
+ yC0RkVb9J7WsCH6F004nTf2WUSluGZ6AkjzkuxoF1LTM9+8H7R7m1VlOe8hRpcoy0QB5/d60XVI
+ WFvFKR8pEX/ALiIJUDvm6vr4=
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id dbc96d07cc0444d8;
+	Fri, 25 Dec 2026 16:31:28 +0000
+X-Mizu-Trace-ID: dbc96d07cc0444d8
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
 Cc: linux-wireless@vger.kernel.org,
-	pkshih@realtek.com,
-	rtl8821cerfe2@gmail.com,
-	mehmet.fide@gmail.com,
-	Maoyi Xie <maoyixie.tju@gmail.com>,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	Trijal Saha <trijalsaha2012@gmail.com>,
+	Marcus Ramberg <marcus@means.no>,
 	Luka Gejak <luka.gejak@linux.dev>
-Subject: [PATCH 6.12.y 4/4] wifi: rtw88: usb: reject oversized RX packets
-Date: Fri, 25 Dec 2026 15:38:13 +0100
-Message-ID: <20261225143813.23176-5-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
-References: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+Subject: [PATCH wireless-next 01/15] wifi: brcmfmac: support chips with the NCI backplane
+Date: Fri, 25 Dec 2026 17:30:49 +0100
+Message-ID: <20261225163108.685822-2-luka.gejak@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261225163108.685822-1-luka.gejak@linux.dev>
+References: <20261225163108.685822-1-luka.gejak@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -105,51 +72,351 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+From: Trijal Saha <trijalsaha2012@gmail.com>
 
-commit 2ca95fcd555e2c1732b0401204f7ec3220813e87 upstream.
+The BCM4390 has an NCI backplane, which the driver rejects. Its EROM
+only describes the interfaces and addresses of a core. The id, the
+revision and the number of interfaces are in separate words that the
+first descriptor points to. The clock and halt bits are in the DMP
+control register, and the reset bit is in a different wrapper register
+from the one on an AXI backplane.
 
-rtw_usb_rx_handler() checks pkt_len + pkt_offset of each aggregated RX
-packet only against max_skb_len. If a corrupted descriptor claims more
-than the bytes left in the URB, skb_put_data() reads up to about 11 KB
-past the received data.
+Walk this EROM to register the cores, and add the functions that reset
+and disable them. Also use the DMP control register when halting the ARM
+core, because the wrapper does not have the AXI register that is read
+there.
 
-Stop the walk when a packet does not fit in the rest of the URB.
-
-Found with a CodeQL-based static analysis tool that we are developing.
-Reproduced in a userspace harness under AddressSanitizer. Not tested on
-hardware.
-
-Fixes: e9048e2935f7 ("wifi: rtw88: usb: Copy instead of cloning the RX skb")
-Cc: stable@vger.kernel.org
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/20261128055454.4121906-1-maoyixie.tju@gmail.com
-Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
+Co-developed-by: Marcus Ramberg <marcus@means.no>
+Signed-off-by: Marcus Ramberg <marcus@means.no>
+Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 ---
- drivers/net/wireless/realtek/rtw88/usb.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../broadcom/brcm80211/brcmfmac/chip.c        | 260 +++++++++++++++++-
+ 1 file changed, 258 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
-index 4ac1dc0..27304d7 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.c
-+++ b/drivers/net/wireless/realtek/rtw88/usb.c
-@@ -705,6 +705,13 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 				goto skip_packet;
- 			}
- 
-+			if (unlikely(rx_desc + skb_len > rx_skb->data + rx_skb->len)) {
-+				rtw_dbg(rtwdev, RTW_DBG_USB,
-+					"oversized RX packet: %u, %td bytes left\n",
-+					skb_len, rx_skb->data + rx_skb->len - rx_desc);
-+				break;
-+			}
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
+index 411188010f67..730848cf4aa8 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/chip.c
+@@ -2,6 +2,7 @@
+ /*
+  * Copyright (c) 2014 Broadcom Corporation
+  */
++#include <linux/bitfield.h>
+ #include <linux/kernel.h>
+ #include <linux/delay.h>
+ #include <linux/list.h>
+@@ -20,6 +21,46 @@
+ /* SOC Interconnect types (aka chip types) */
+ #define SOCI_SB		0
+ #define SOCI_AI		1
++#define SOCI_NCI	6
 +
- 			skb = alloc_skb(skb_len, GFP_ATOMIC);
- 			if (!skb) {
- 				rtw_dbg(rtwdev, RTW_DBG_USB,
++/* NCI EROM */
++#define NCI_NODEPTR_MASK		GENMASK(31, 3)
++#define NCI_OOBR_BASE_MASK		GENMASK(12, 0)
++#define NCI_EROM1_BASE_MASK		GENMASK(11, 0)
++
++#define NCI_ID_COREINFOPTR_MASK		GENMASK(12, 0)
++#define NCI_ID_BPID_MASK		GENMASK(23, 20)
++#define NCI_ID_NADDR_MASK		GENMASK(25, 24)
++#define NCI_ID_MASTER			BIT(26)
++#define NCI_ID_COREINFO_EROM1		BIT(27)
++#define NCI_ID_WORDOFFSET_MASK		GENMASK(31, 28)
++#define NCI_ID_ENDMARKER		0xffffffff
++
++#define NCI_COREINFO_ID_MASK		GENMASK(11, 0)
++#define NCI_COREINFO_REV_MASK		GENMASK(19, 12)
++#define NCI_COREINFO_BACKPLANE		BIT(27)
++#define NCI_COREINFO_VENDOR_BRCM		BIT(11)
++
++#define NCI_IFACECFG_OFFSET		4
++#define NCI_IFACECFG_COUNT_MASK		GENMASK(15, 12)
++
++#define NCI_SP_64BIT_ADDR	BIT(5)
++#define NCI_SP_BOUND_ADDR	BIT(6)
++#define NCI_SP_BASE_ADDR_MASK	GENMASK(31, 8)
++
++/* bytes that follow an address descriptor */
++#define NCI_SP_64BIT_ADDR_SKIP	12
++#define NCI_SP_BOUND_ADDR_SKIP	4
++
++#define NCI_BP_BOOKER			0
++#define NCI_BP_WL_PMNI			2
++#define NCI_BP_SAQM_PMNI		8
++
++#define NCI_DMP_CONTROL_OFFSET		8
++
++#define NCI_IDM_RESET_CONTROL		0x140
++#define NCI_IDM_RESET_ENTRY		BIT(0)
++#define NCI_IDM_RESET_TIMEOUT_US	5000
+ 
+ /* PL-368 DMP definitions */
+ #define DMP_DESC_TYPE_MSK	0x0000000F
+@@ -228,6 +269,7 @@ struct sbsocramregs {
+ struct brcmf_core_priv {
+ 	struct brcmf_core pub;
+ 	u32 wrapbase;
++	u32 dmp_ctrl;
+ 	struct list_head list;
+ 	struct brcmf_chip_priv *chip;
+ };
+@@ -988,6 +1030,210 @@ u32 brcmf_chip_enum_base(u16 devid)
+ 	return SI_ENUM_BASE_DEFAULT;
+ }
+ 
++static bool brcmf_chip_nci_iscoreup(struct brcmf_core_priv *core)
++{
++	struct brcmf_chip_priv *ci = core->chip;
++	u32 val;
++
++	val = ci->ops->read32(ci->ctx, core->wrapbase + NCI_IDM_RESET_CONTROL);
++
++	return !(val & NCI_IDM_RESET_ENTRY);
++}
++
++static void brcmf_chip_nci_cflags(struct brcmf_core_priv *core, u32 mask,
++				  u32 set)
++{
++	struct brcmf_chip_priv *ci = core->chip;
++	u32 val;
++
++	val = ci->ops->read32(ci->ctx, core->dmp_ctrl);
++	val = (val & ~mask) | (set & mask);
++	ci->ops->write32(ci->ctx, core->dmp_ctrl, val);
++	ci->ops->read32(ci->ctx, core->dmp_ctrl);
++}
++
++static void brcmf_chip_nci_idm_reset(struct brcmf_core_priv *core, bool assert)
++{
++	u32 reg = core->wrapbase + NCI_IDM_RESET_CONTROL;
++	struct brcmf_chip_priv *ci = core->chip;
++	u32 val;
++
++	val = ci->ops->read32(ci->ctx, reg) & ~NCI_IDM_RESET_ENTRY;
++	if (assert)
++		val |= NCI_IDM_RESET_ENTRY;
++	ci->ops->write32(ci->ctx, reg, val);
++
++	SPINWAIT(brcmf_chip_nci_iscoreup(core) == assert,
++		 NCI_IDM_RESET_TIMEOUT_US);
++	if (brcmf_chip_nci_iscoreup(core) == assert)
++		brcmf_err("core 0x%x: reset %s timed out\n", core->pub.id,
++			  assert ? "entry" : "exit");
++}
++
++static void brcmf_chip_nci_coredisable(struct brcmf_core_priv *core,
++				       u32 prereset, u32 reset)
++{
++	u32 clk = SICF_FGC | SICF_CLOCK_EN;
++
++	brcmf_chip_nci_cflags(core, clk, 0);
++	udelay(1);
++	brcmf_chip_nci_cflags(core, ~clk, prereset | reset);
++	brcmf_chip_nci_idm_reset(core, true);
++
++	brcmf_chip_nci_cflags(core, SICF_CLOCK_EN, SICF_CLOCK_EN);
++	brcmf_chip_nci_cflags(core, SICF_FGC, SICF_FGC);
++	udelay(1);
++	brcmf_chip_nci_cflags(core, clk, 0);
++}
++
++static void brcmf_chip_nci_resetcore(struct brcmf_core_priv *core, u32 prereset,
++				     u32 reset, u32 postreset)
++{
++	u32 clk = SICF_FGC | SICF_CLOCK_EN;
++
++	brcmf_chip_nci_coredisable(core, prereset, reset);
++
++	brcmf_chip_nci_idm_reset(core, false);
++	brcmf_chip_nci_cflags(core, ~clk, postreset);
++
++	brcmf_chip_nci_cflags(core, SICF_CLOCK_EN, SICF_CLOCK_EN);
++	brcmf_chip_nci_cflags(core, SICF_FGC, SICF_FGC);
++	udelay(1);
++	brcmf_chip_nci_cflags(core, SICF_FGC, 0);
++}
++
++static u32 brcmf_chip_nci_get_desc(struct brcmf_chip_priv *ci, u32 *eromaddr)
++{
++	u32 val;
++
++	val = ci->ops->read32(ci->ctx, *eromaddr);
++	*eromaddr += 4;
++
++	return val;
++}
++
++static u32 brcmf_chip_nci_get_iface(struct brcmf_chip_priv *ci, u32 *eromaddr,
++				    bool backplane, u32 *regbase, u32 *wrapbase)
++{
++	u32 wordoffset;
++	bool has_regs;
++	bool master;
++	u32 naddr;
++	u32 desc;
++	u32 node;
++	u32 bpid;
++	u32 i;
++
++	node = brcmf_chip_nci_get_desc(ci, eromaddr) & NCI_NODEPTR_MASK;
++	desc = brcmf_chip_nci_get_desc(ci, eromaddr);
++	wordoffset = FIELD_GET(NCI_ID_WORDOFFSET_MASK, desc);
++	naddr = FIELD_GET(NCI_ID_NADDR_MASK, desc);
++	bpid = FIELD_GET(NCI_ID_BPID_MASK, desc);
++	master = desc & NCI_ID_MASTER;
++
++	if (bpid == NCI_BP_BOOKER && !*wrapbase)
++		*wrapbase = node;
++
++	/* naddr is one less if addresses follow, wordoffset is 0 at the end */
++	if (!master &&
++	    (wordoffset > 1 ||
++	     (!wordoffset &&
++	      ci->ops->read32(ci->ctx, *eromaddr) != NCI_ID_ENDMARKER)))
++		naddr++;
++
++	has_regs = !master && (backplane || (bpid >= NCI_BP_WL_PMNI &&
++					     bpid <= NCI_BP_SAQM_PMNI));
++
++	for (i = 0; i < naddr; i++) {
++		desc = brcmf_chip_nci_get_desc(ci, eromaddr);
++		if (!i && has_regs && !*regbase)
++			*regbase = desc & NCI_SP_BASE_ADDR_MASK;
++
++		if (desc & NCI_SP_64BIT_ADDR)
++			*eromaddr += NCI_SP_64BIT_ADDR_SKIP;
++		else if (desc & NCI_SP_BOUND_ADDR)
++			*eromaddr += NCI_SP_BOUND_ADDR_SKIP;
++	}
++
++	return wordoffset;
++}
++
++static int brcmf_chip_nci_scan(struct brcmf_chip_priv *ci)
++{
++	struct brcmf_core_priv *priv;
++	struct brcmf_core *core;
++	bool backplane;
++	u32 wordoffset;
++	u32 erom1base;
++	u32 ifacecnt;
++	u32 coreinfo;
++	u32 eromaddr;
++	u32 oobrbase;
++	u32 wrapbase;
++	u32 coreptr;
++	u32 regbase;
++	u16 coreid;
++	u32 desc;
++	u32 i;
++
++	eromaddr = ci->ops->read32(ci->ctx,
++				   CORE_CC_REG(ci->pub.enum_base, eromptr));
++	eromaddr &= NCI_NODEPTR_MASK;
++	oobrbase = eromaddr & ~NCI_OOBR_BASE_MASK;
++	erom1base = eromaddr & ~NCI_EROM1_BASE_MASK;
++
++	while (ci->ops->read32(ci->ctx, eromaddr) != NCI_ID_ENDMARKER) {
++		desc = ci->ops->read32(ci->ctx, eromaddr + 4);
++		coreptr = (desc & NCI_ID_COREINFO_EROM1) ? erom1base : oobrbase;
++		coreptr += desc & NCI_ID_COREINFOPTR_MASK;
++
++		coreinfo = ci->ops->read32(ci->ctx, coreptr);
++		backplane = coreinfo & NCI_COREINFO_BACKPLANE;
++		coreid = coreinfo & NCI_COREINFO_ID_MASK;
++		if (coreid < 0xff)
++			coreid |= NCI_COREINFO_VENDOR_BRCM;
++
++		desc = ci->ops->read32(ci->ctx, coreptr + NCI_IFACECFG_OFFSET);
++		ifacecnt = FIELD_GET(NCI_IFACECFG_COUNT_MASK, desc);
++
++		wordoffset = 0;
++		wrapbase = 0;
++		regbase = 0;
++		for (i = 0; i < ifacecnt; i++)
++			wordoffset = brcmf_chip_nci_get_iface(ci, &eromaddr,
++							      backplane,
++							      &regbase,
++							      &wrapbase);
++
++		core = brcmf_chip_add_core(ci, coreid, regbase, wrapbase);
++		if (IS_ERR(core))
++			return PTR_ERR(core);
++
++		core->rev = FIELD_GET(NCI_COREINFO_REV_MASK, coreinfo);
++		priv = container_of(core, struct brcmf_core_priv, pub);
++		priv->dmp_ctrl = coreptr + NCI_DMP_CONTROL_OFFSET;
++
++		if (!wordoffset)
++			break;
++	}
++
++	return 0;
++}
++
++static const char *brcmf_chip_socitype_name(u32 socitype)
++{
++	switch (socitype) {
++	case SOCI_SB:
++		return "SB";
++	case SOCI_AI:
++		return "AXI";
++	case SOCI_NCI:
++		return "NCI";
++	default:
++		return "unknown";
++	}
++}
++
+ static int brcmf_chip_recognition(struct brcmf_chip_priv *ci)
+ {
+ 	struct brcmf_core *core;
+@@ -1015,7 +1261,7 @@ static int brcmf_chip_recognition(struct brcmf_chip_priv *ci)
+ 	brcmf_chip_name(ci->pub.chip, ci->pub.chiprev,
+ 			ci->pub.name, sizeof(ci->pub.name));
+ 	brcmf_dbg(INFO, "found %s chip: %s\n",
+-		  socitype == SOCI_SB ? "SB" : "AXI", ci->pub.name);
++		  brcmf_chip_socitype_name(socitype), ci->pub.name);
+ 
+ 	if (socitype == SOCI_SB) {
+ 		if (ci->pub.chip != BRCM_CC_4329_CHIP_ID) {
+@@ -1062,6 +1308,14 @@ static int brcmf_chip_recognition(struct brcmf_chip_priv *ci)
+ 		ci->resetcore = brcmf_chip_ai_resetcore;
+ 
+ 		brcmf_chip_dmp_erom_scan(ci);
++	} else if (socitype == SOCI_NCI) {
++		ci->iscoreup = brcmf_chip_nci_iscoreup;
++		ci->coredisable = brcmf_chip_nci_coredisable;
++		ci->resetcore = brcmf_chip_nci_resetcore;
++
++		ret = brcmf_chip_nci_scan(ci);
++		if (ret)
++			return ret;
+ 	} else {
+ 		brcmf_err("chip backplane type %u is not supported\n",
+ 			  socitype);
+@@ -1090,6 +1344,7 @@ static void brcmf_chip_disable_arm(struct brcmf_chip_priv *chip, u16 id)
+ {
+ 	struct brcmf_core *core;
+ 	struct brcmf_core_priv *cpu;
++	u32 reg;
+ 	u32 val;
+ 
+ 
+@@ -1104,9 +1359,10 @@ static void brcmf_chip_disable_arm(struct brcmf_chip_priv *chip, u16 id)
+ 	case BCMA_CORE_ARM_CR4:
+ 	case BCMA_CORE_ARM_CA7:
+ 		cpu = container_of(core, struct brcmf_core_priv, pub);
++		reg = cpu->dmp_ctrl ?: cpu->wrapbase + BCMA_IOCTL;
+ 
+ 		/* clear all IOCTL bits except HALT bit */
+-		val = chip->ops->read32(chip->ctx, cpu->wrapbase + BCMA_IOCTL);
++		val = chip->ops->read32(chip->ctx, reg);
+ 		val &= ARMCR4_BCMA_IOCTL_CPUHALT;
+ 		brcmf_chip_resetcore(core, val, ARMCR4_BCMA_IOCTL_CPUHALT,
+ 				     ARMCR4_BCMA_IOCTL_CPUHALT);
 -- 
-2.54.0 (Apple Git-157)
+2.56.1
 
