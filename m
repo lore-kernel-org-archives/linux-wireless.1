@@ -1,99 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798184374;
-	b=UiRcqi6tEQSaWOBegoLciPQrxv4uorL1vPwPxPSrJObuRI6vlA2mh3BuXGdfcOFdMGlx
-	 7ON3s6zc+myjbxUiWklI4e8DQhjGNdYkDq8a9GrUfrN7UJmCjzKgBX4uRMpEprdXOeRoO
-	 JAzicuukSRW3HlBjvEu21tEc+rwQsGUkUHta8NJUvadacatP06N5tICztcUsJnJdNwkCA
-	 mltLZS6bGs+9KNobgs4i8yJqUca3Bv2tr74ED58IguM6emJlBWMwOY9Ep714Dp+8HnckQ
-	 lcNyQlBw0HRSLHO7CI+gmfXIXCORJKt1t2F/6CLIys/S2i61jho8iFlMq8pHlP52smw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184374;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798186936;
+	b=yhMwYYO/B6g633mQjAeqmSg5IzE1WcM+szadhGrL8vYi8p0S1k/GJjPAS1QVxqETnBg8
+	 HuNYwPe0mMlz5KgzLm1juLmp0c3rHF2f45wcxzsotFMmldt7CDPyOmqr4diD69Kq10aXr
+	 tjX8cq/lc65/v1KWIlKwnQSWf8f+QrhkkcpPgF4DfmP5UfCpjQnn40lSauDR5+O6BrDA1
+	 hwTKgIKKU8IrYagWOBEm+Q3ZXw1qywCVrvigilszcfOe1dlIYJZFw5FQVHXWSABGDRZUV
+	 yJLZAKy3GlZg1rTw3HPk3OKvzSVeaZPjJgN53YJNAKya5OV54LTHcynwkggbahyM8fw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186936;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
-	b=MWWyKNZJWjLYLZKo+oREd3fMYOuXSxng2mAY7TMwBGqqPabIPupY9vgRwjwsZXWUoz6I
-	 9NbPEKu9osNi1KjZNQUYqlEwOGMYDMWlrqlPqrJzfOtPydFK33vnIc5L7ni5LtMA5nyD3
-	 2mdWMcEXgOJDFkasNGoZMkswYEzjhb0ompFpvoJte5p0ijgTSo0QiOqja5/HbmNnp4vo7
-	 xHzT6ZBHJwREwJAzpI/T330NNQUNsg2u9ES/9YHI8msZy8fg1AN0Q3lyMAHWdvmwPSyFO
-	 2gEzJYHChCUPlHYwzkpEnLRqvhZfa8GjW083kZOYAyeoz5iyhTdCxVOtH98HCIiALYA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+	b=FoaKyvXeA2E5K1Cw4NO4fPVLahgXLRS9lFj7VaNRqW6KUDXPYsSZLjsa3cK5ruXTDJIC
+	 KSTUv5l5fTpfaoJJVP1sX1YabKnw8b629yHDMPFszYIcjMTefT8rf7UtmLRGkwZse/pnQ
+	 vx7z+dYoZluo1OzAbgqB9P0AtBMpIm4IaGh+2v3+gj7ipPXLCHjAtNbPk4rHuLPA1s9nc
+	 u/g2mwh9JNBWn2Ww2KEJWcX2cIcqsAyHxB4/6pwnM9jWlEcinMJ3XzuQ0M3rRIywFJphy
+	 YfLEWWa9y27Zci0rYFWnjSSRwSGvwAEs58eWLVWWIwR+HgZDAGvVSiT7jqSk6ouCGDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgRDoduq;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90661606A31A
-	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 07:39:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90661606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2659B606A31A
+	for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 08:22:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2659B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTCVhrUJ
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so1269711eec.0
-        for <linux-wireless@vger.kernel.org>; Thu, 24 Dec 2026 23:39:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798184373; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LaFgGT42XAsOCJOqjDHzAT2zZFCH73S/ycG0KrV3ulXiK+gccwYjuERuk325k5jGG+
-         ThHcT9cjlPj0lQYYpCHtPXmyINQP/yMOYvk25U+lRukNlaRKGluvkzSIZuJeooEiIlmM
-         WrOtiop0yfV75A5Sx92qQQPmD3aRt0uqc1JJwe3fUX7KqMQwGDGJWSAK4VTlQcrrSuZ+
-         WpwubysROZUBShXZi/6TDPWfOhZ7JS/NhrbmW6X/J+Gd0GBNPJuVBiQ0aH/A9j6JWwUj
-         stZx1LwOxcw2/bKy6gIkARHm8OYI4nMg24OHrZxMaK03RuU1G91h7GZ1CagG/q6gJ5iW
-         92ew==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
-        fh=yHx+XZdmY4OKwrxWh7V8lPJgzEmv0RKlR7lsOYria5w=;
-        b=KUpU7ARsek3DxvM2msibF85rApqTPCqhnqAD4V+UcO1vaafjnQDrlM+ehDf8+4u4nP
-         jdWV0U3HjbHJDb5xQ4NRCMmO0+BVyCLSoDQu/uy8Ecvs6J7M13xeicWBPeVnFhMl/X2y
-         7tbl9eK2p7u4/0yG7AcPEuRgSe8ArKt7+q91FQsMDOfk0hQyRiMGVKO0NLmqLtdz+4uY
-         bZmYp70pw76+ABWA+dwJKZyvWzNralHMHsi77BTsI3HKnDSIdzAAp1bo1SNXjYjhwN2M
-         N/w6tRiciTmF+W4jrGs3x67CDGx9ZfKOuDrlWuyoD4J4xr5CuHWMdJRFrtHXRHVy4Q4S
-         vI2g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mgRDoduq
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f71d900664so30676175ad.0
+        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 00:22:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798184373; x=1798789173; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
-        b=bTCVhrUJFe9KtuUPF/91HDhhrYDJuK+HGUqksS9KWWrJx94enY2X6PWWqCi+hs1yyK
-         GZVbYt6+kFW/NP8EObAbaddcZkQSkAVrbxQvyraymfmXnB4C0NrkHo8U1u50BZcv0Hef
-         0dTUGpCUg3szIxISYd3Uwn41Wjyw2o9R1z+b/bGoaqOeeHNZpZVV0PYx+uDMb5CUMSJB
-         xPO1NM8ifCKVwtNJGJJMFI8zIqK6pM7r1aKkpg4u5BoYkJHoYORsqiScVXd33hUDWB5C
-         5SWhEeusCe5Mk2/+AS5FfBjspxjiWH0fFE7yIqy4nC0sUVVcx0Su6cAldvAhIM3oLelm
-         GGZw==
+        d=gmail.com; s=20260707; t=1798186934; x=1798791734; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+        b=mgRDoduqXBy6VSRf+p+oaXr/5aLszHXDU1QO3v1uNoLpDiiEfcryph4oQD78jihCUV
+         c4o2dulJ/0+1p9d/+AsSZmhnPehwGtMoazRKcHVHYpwrlhIkWDQAa3q5gIOKRe2tMCYP
+         awJJyfBtiGAphPprVNlcu6AKyA6iXuX/25P00neEI69z0NVoj9y8NFNyGNrMFeVVtYm5
+         yF2b9NGG3hGXyjksya0B6N6bSHKSxgLwTMbP4RqeR2X7pjtAMY/95e4gUgUHspbAGOfa
+         zhNQGqxdpwfXE/fumJv1qJ+OnQYg63A5hZyTivSNOz5I40cKl2N4NkUXrQLBR3kLGC2B
+         PZ7w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798184373; x=1798789173;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Z/f5vwa5oTbfqLPKFkt6aqNsbUSKHGiE4loQmE+7xLU=;
-        b=EASxWnhqGjX0c3jv4yYJ1QjsNgw4mhm8phIDMyQHeAuUpILdpE19d/PP67zaTO7kI+
-         Ni8yXUXm0vNrsfqRVIbnk/M2uIdznZgKsJgi3N3NAYuXm2HDd+0uAEu1NLEe9NecHn4Y
-         Jh/oDCntpn80HcsMWq9Jo98eug475oL+yaaDSsLLGeqPH3jo5uurNLw9WqdXuAMzPhQJ
-         SiPz0qcxqvhxPoN6GB2fBC95mOina1W3ACHCHy8KC/Nr+tvJcovz+VLmobleqLJXqU3F
-         +z2m8r40+pXn+05zldnlH98XwCrdFkvT6lTFoRX9fxQMhntLU8BF2siQY/KLOGaiQ9VN
-         2JUA==
-X-Gm-Message-State: AB4q+uG/W+Sjxv0ah/v0xORPJVLd971PUaRIcYGadtkmpcbkXneOxRuW
-	osg0z50hVxWzAk+FjrVYOzue1yBpyzAvN/dHZQJ73D2LOZN1RUBh5NWnyWqdqE3rjWEMCfFUNH1
-	f8P40OBlSdGjA15bJpl+AqE1oy2I8A+AMGTUrDbs=
-X-Gm-Gg: AZFdTZfdIa/cYVBvKOED6h3FYB9jxtOmwPH5ii79YVLXgdDxHZ29UrLto3pm5p1tl0T
-	7zQFo/PIo2FIwFXqLNtkNJ2tdEgryVFTX9B96FXayAwFj8vWkc6ZVZxZJnyiMExwEOss6OWrFHG
-	iCnwQoHTETckhTN8mHePpN0nFzvY9mQ9zkE4TadmUWhbF0+lZOwcXy93tfDGRrzkfdwClChCVlL
-	TCzrCJHgPzSc3MAuzMZU8Q2OIwpcrKj3OBWJK8Llf0wdePcEjjSiitfq+luNlItuGVinUTe1QNT
-	nw+B8zLAn+BHQGkZPisdZZrQqeonTPyHLRxU60Bka5xGiwHVdA/DLIVaF9CxIbdvSdYekMrw32G
-	Y2UDrNpYF/7MYJRtW2OSC1zUfCurWG1m8HzuxDd6wh5iCDOjt3aGX4XybdM2TavsXAjhQNXbp16
-	nOKnPmaOGnCVFLK5X6S5ROQBkibLiJ4kQ4GM4P3JhugAQ1MA==
-X-Received: by 2002:a05:7022:29c:20b0:1b2:366a:e7d1 with SMTP id
- a92af1059eb24-1c9b837494bmr10390377c88.32.1798184372557; Thu, 24 Dec 2026
- 23:39:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798186934; x=1798791734;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=B6IYjigIBFHvRKhCc1L+X9O+3XcLu1i7L9tIqVqCz5U=;
+        b=coa+cyMkk4xFS7kFTfSgqXDeDy9pVVPh3E29NEDHRSJ6Mt6lOxePBrgGiD2qX7J2nB
+         rzUOumDcySlbUsHeTwi3PZomFtAbMwA2DzB7vZ0BoGIEBqpDOc2BjfiJ9rRk0UNPpY3u
+         Tum9b6lth3yLaR6nSmTXpJJM+WEKHBEqmJNAWW5653xT/U3ilWy7aLgn+W2Zq45gssdO
+         I5/K+IIt8G/ZHdkBTVR/PVaizL/ObOdr/JP2aBhloGqh9xhO87Jrmend7ieTFZPTEyy3
+         KlWfLURr41FPkFGfU4koDU//b4/UuwPbmWMy65kELsaRg0bu9o3w2pCi9ns1wdd7xZfM
+         r86w==
+X-Gm-Message-State: AB4q+uGSA5053JsdJ4YqgHyRUh/wsliSRm3wY9BIZKObJnUE+kawZT8n
+	ZEpVQG6vLQPVDOzhWQVSULpgSwmHH1Z8txkpN/0uqEpn83ScL4k3EsM=
+X-Gm-Gg: AZFdTZdqZTY5DOk8aQK7FYDWV/bw4ImDCpZ6meoHyEwwzDgtPorYgbsqmS4r1Ajm5II
+	JtQDZusZcIWkqgwaGJ61YM9Ss248CAJYKCs+H4Cf+Ov7xMnzdckE7muNnbDMtxWe+2jaqkEOk7Q
+	dnPVEDVgIMyP6jWTc7HqL1qIskEmBwDTBWoxk2B25v47rKwF611hcYhOuDGULuJW/PDSo5XuUuv
+	wHWrf8Qwo8hmF1VdnWU20HUQ26wCbQsFS9NCVMCQxvyDYmQq5W3isaWVmcxUHoSwTb5QzEI0IbH
+	RP7milPa08jh5vNBUP7SGshd5hVL9zRZ+AcJTdMqMFkhlYFzN+AgSu5H+4D75aO0MbFHdkLVut9
+	ZkoMdsWIAeKvcfS1lOq+oAtZyNPamVDUR4ifuyC/gCnfGTYYJ6l65QRymRNJVRRDEzLGiHC0tFn
+	UjKvPAH3beOOftBjFJ4aYJVMewnUtaoj65AyZSAWM1P1nAamBkLbccdHLhCEYfjxx6acdn+P0fn
+	Yfy0bSC75t6zmUz0QQNrrAWHq5HzGvOJ64ZncIm5AZOnSze7DN4iH/fknN1hwOhKmbptbVNeiAa
+	4OxelaOwhgxMUsIaqpv3wSSPguE23r1sLhPRAe3gR4/Cinqfxn3LJWz7NXEvu/8wBsN08t9pYAo
+	=
+X-Received: by 2002:a17:903:230f:b0:2f7:1d93:623a with SMTP id d9443c01a7336-2f7723824c7mr92547715ad.52.1798186934245;
+        Fri, 25 Dec 2026 00:22:14 -0800 (PST)
+Received: from main-desktop ([49.216.225.133])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72cf31eaesm103693725ad.17.2026.12.25.00.22.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 00:22:13 -0800 (PST)
+From: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jhong-Ken Chen <kenny.kuo.fs@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH wireless] wifi: mac80211: don't build A-MSDUs on slow-path frames
+Date: Fri, 25 Dec 2026 16:21:44 +0800
+Message-ID: <20261225082144.553604-1-kenny.kuo.fs@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -103,159 +95,74 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225023530.75263-1-cnfourt@gmail.com>
-In-Reply-To: <20261225023530.75263-1-cnfourt@gmail.com>
-From: Mark Anthony Agarro <markanthonyagarro@gmail.com>
-Date: Fri, 25 Dec 2026 02:39:20 -0500
-X-Gm-Features: Aa3M54qeEsxyTp9ai9d5qGRywpQcIMKjv8br2s0bh0OsoGcDzQrzVDndZ_F-8Ik
-Message-ID: <CAD-8RTCb2hCYLNaPGnAedwuFqfE2YFjHEwpEKvVkAaxTXxZBCA@mail.gmail.com>
-Subject: Re: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
-To: linux-wireless@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-I exercised this on MT7921-family hardware (MT7922 / mt7921e) via the
-morrownr/mt76 out-of-tree build (same driver code), kernel 7.4.0-rc4.
+ieee80211_amsdu_aggregate() appends to the last queued frame of a flow
+and assumes that the header of that frame has the length given by
+fast_tx->hdr_len. This isn't true if the frame was queued by the slow
+path: fast_tx->hdr_len includes the space for the IV, but on the slow
+path the IV is only inserted by the encrypt handler after dequeue.
 
-With the patch applied I triggered an in-place channel switch from the AP.
-The station followed it with no deauth and the same BSSID (i.e. a real
-channel switch, not a reconnect):
+Both kinds of frames can meet in one flow queue when a station leaves
+powersave. fast_tx is cleared while it sleeps, so its frames are queued
+by the slow path, and further data can arrive on the fast path after it
+wakes up, but before the driver has emptied the queue.
 
-before:
-# iw dev wlp7s0 info | grep channel
-channel 85 (6375 MHz), width: 160 MHz, center1: 6345 MHz
-# iw dev wlp7s0 link
-Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
-SSID: UniFi_UCG_UX7
-freq: 6375.0
-signal: -34 dBm
-tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
+ieee80211_amsdu_prepare_head() then puts the first subframe header 8
+bytes too far (with CCMP), behind the LLC/SNAP header. The receiver
+takes the SNAP header for the DA, and the last two bytes of the real DA
+for the subframe length.
 
-after:
-# iw dev wlp7s0 info | grep channel
-channel 169 (6795 MHz), width: 160 MHz, center1: 6825 MHz
-# iw dev wlp7s0 link
-Connected to aa:f8:ff:96:5d:e1 (on wlp7s0)
-SSID: UniFi_UCG_UX7
-freq: 6795.0
-signal: -40 dBm
-tx bitrate: 2401.9 MBit/s 160MHz HE-MCS 11 HE-NSS 2
+This was seen with rtw88 (RTL8822BE) in AP mode. A Pixel 6a acknowledges
+such frames and drops them, so their data is lost. A Pixel 10 that gets a
+large one (2296 bytes; 1504 bytes did no harm) stops receiving anything,
+including beacons, although it still acknowledges frames. It typically
+loses its connection about 50 seconds later.
 
-dmesg was cleared before the switch; across the switch the driver logged
-nothing and there was no splat:
+Only aggregate onto frames that were queued by the fast path.
 
-# dmesg -C ; <AP channel change> ; dmesg | \
-grep -ciE 'WARNING|KASAN|BUG:|call trace|use-after|refcount'
-0
+The cause was found and the patch and this description were written with
+Claude Opus 5.6, from a capture of the transmitted frames taken during a
+stall.
 
-AP side (hostapd on the station's VAP) issued the switch:
+Fixes: bb42f2d13ffc ("mac80211: Move reorder-sensitive TX handlers to after TXQ dequeue")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Signed-off-by: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
+---
+Tested on 7.3.10 with an RTL8822BE AP (CCMP) and a Pixel 10, with bursts
+of small UDP packets forwarded to the phone as it wakes up, 25 seconds
+per run, and a monitor interface on the AP:
 
-wifi2ap13: IEEE 802.11 driver had channel switch:
-iface->freq=6375, freq=6795, ht=1, ... cf1=6745
-wifi2ap13: CTRL-EVENT-CHANNEL-SWITCH freq=6795 ht_enabled=1
-ch_offset=1 ch_width=320 MHz cf1=6745 cf2=0 is_dfs0=0 dfs=0
+  before: 28 malformed A-MSDUs in one run, the phone stopped receiving
+  after:  none in three runs (about 17800 good A-MSDUs), and none in one
+          run with a Pixel 6a (about 8500 good A-MSDUs)
 
-and its station table kept the same entry (association time continuous,
-not reset), confirming the client rode the switch rather than
-reassociating:
+Injecting a single A-MSDU with the same wrong layout also stops the Pixel
+10, while a correct one of the same size doesn't. The patch was not run on
+wireless.git itself, but the changed function is the same there. I can
+send the reproducer on request.
 
-# wlanconfig wifi2ap13 list sta
-ADDR AID CHAN ... ASSOCTIME ...
-ac:f2:3c:7e:09:bd 1 169 ... 00:06:28 ...
+ net/mac80211/tx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-So the added mt7921_add_chanctx()/mt7921_remove_chanctx() mutex did not
-deadlock on the connect or channel-switch paths, and mt7921_csa_work()
-completed cleanly.
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index 77d0325..200540f 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -3607,6 +3607,13 @@ static bool ieee80211_amsdu_aggregate(struct ieee80211_sub_if_data *sdata,
+ 	if (!head || skb_is_gso(head))
+ 		goto out;
+ 
++	/* A frame queued by the slow path (e.g. while the station slept) has
++	 * no room for the IV yet, so fast_tx->hdr_len doesn't fit it.
++	 */
++	if (!(IEEE80211_SKB_CB(head)->control.flags &
++	      IEEE80211_TX_CTRL_FAST_XMIT))
++		goto out;
++
+ 	orig_truesize = head->truesize;
+ 	orig_len = head->len;
+ 
 
-Caveat: this is a single switch on a non-KASAN kernel, so I did not force
-the concurrent-teardown window the patch addresses -- it confirms the CSA
-path runs cleanly with the fix rather than reproducing the race itself.
-
-Tested-by: Mark Anthony Agarro <markanthonyagarro@gmail.com>
-
-On Thu, Dec 24, 2026 09:35 PM, Gris Ge <cnfourt@gmail.com> wrote:
->
-> `mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
-> `mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
-> without holding that mutex. The worker therefore races with a concurrent
-> teardown: mac80211 frees the reserved channel context (calling
-> `drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
-> worker, so it can use a context that was just cleared and freed.
->
-> `mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
-> wiphy mutex; the worker is not.
->
-> Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
-> remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
-> Keep a local pointer so the context can neither become NULL nor be freed
-> while it is being used.
->
-> `mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
-> back to the current phy chandef, so this race does not always crash, but
-> it can still dereference a freed context and silently program the wrong
-> channel.
->
-> Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
-> Cc: stable@vger.kernel.org # 6.14+
-> Signed-off-by: Gris Ge <cnfourt@gmail.com>
-> ---
-> Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
-> Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
->
->  drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
->  1 file changed, 13 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-> index 9b13e9c25cf3..6a575a2763f0 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-> @@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
->  {
->         struct mt792x_dev *dev = mt792x_hw_dev(hw);
->
-> +       mutex_lock(&dev->mt76.mutex);
->         dev->new_ctx = ctx;
-> +       mutex_unlock(&dev->mt76.mutex);
-> +
->         return 0;
->  }
->
-> @@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
->  {
->         struct mt792x_dev *dev = mt792x_hw_dev(hw);
->
-> +       mutex_lock(&dev->mt76.mutex);
->         if (dev->new_ctx == ctx)
->                 dev->new_ctx = NULL;
-> +       mutex_unlock(&dev->mt76.mutex);
->  }
->
->  static void
-> @@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
->
->  void mt7921_csa_work(struct work_struct *work)
->  {
-> +       struct ieee80211_chanctx_conf *ctx;
->         struct mt792x_vif *mvif;
->         struct mt792x_dev *dev;
->         struct ieee80211_vif *vif;
-> @@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
->         vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
->
->         mt792x_mutex_acquire(dev);
-> +       ctx = dev->new_ctx;
-> +       if (!ctx) {
-> +               mt792x_mutex_release(dev);
-> +               return;
-> +       }
-> +
->         ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
-> -                                           dev->new_ctx);
-> +                                           ctx);
->         mt792x_mutex_release(dev);
->
->         ieee80211_chswitch_done(vif, !ret, 0);
-> --
-> 2.98.0
->
+base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
