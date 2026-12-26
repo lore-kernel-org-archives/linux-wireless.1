@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798297140;
-	b=w1tm41kARKbzUTlHhS41v+wQRykDgi6W3YFEG+54UFY4ZwaHcZNKhivsb/6H1Uf0t9pe
-	 HYnjWMKS63xzXwZ0MP6QKFLjIYUYyFIWoF2gJiGMDxxh7CxtKDfYXcw2x3LE6YLxd8I9d
-	 xctFLMPkZ9hk39YtBE3Qhgoajrvw1I/J898VCLoV92/aJCsas3ZLp+ZDI1BRU4qIgp+HF
-	 SiuDrqQIXghQBZv2epF/sGODOrBQMyGyNC51ZXxLbCOEMWEkFWHRuSm33esuE7VdR/KUB
-	 P3ySkV2Dme5pxLyWhh425danVsDgIlh8immCAJZlaRIfwM9Xzhc0EgSBrpT36PUcsxw==
+	t=1798300172;
+	b=AdKOwu9hYydS9RWwY96zjv8IDVv3UnIfxLSkkVHAeEqNuSSlHfs+O9iAs+jbdnCeqQwP
+	 eOoaNHzrBS2+iJa64ilEdYxSUUW01YwYtwt2D7Q+ejQcvZeTTXfulZElZCn1peNfPUjRV
+	 I2IxnUBeCiLCvq/6odSephyPRePWcI9iOxoEEiH+5v+v/P2T8smyW0yTXuzrzw5s9OD3d
+	 KYkRopdLuEssNSxSBu39yyviZP0PnpVTqlNuOqdRSI1zzPr0vwSYUbFvEmFgZhOSqd5dY
+	 IXYGoaRDFG377MHwu5rf2jyvZGT1d4Deinpwxq3CF2DRn8sFd3otg8PqSXLMiE546jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798297140;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Delivered-To:Received:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-Id:Date;
-	bh=uWhmOcwri34b3Bs6cA+kAllwYoi17QtLZgf+m04IeIA=;
-	b=bFRgqArKA4sHkxN4FTg100LIUGRGy5y4Y7GyiFCz+P6F25wBF1Biq/IcSVDf/ald6cs8
-	 UgMPrUy0Kho87hxf/tkOj5zJJoyqFZSpRMVT/9+jiGgAhhsutjWBNSoglUO25AFETNLdZ
-	 IHhGGu2DDXEkE5iWMTyyt5yUa3vlG/wvMSe016NCqt8oQJ/RVjMhHD7Xk7sN5i90Hv8r4
-	 O85cUyco/4eVrfxouRCsGul+WIJYjFqei8uPkDhYcDQ/ZAWj9a9UISvPdLubEkw35EuHp
-	 OSTLxGsj59H8VTadefG7gboyABQml3ZVTOQEtat+j/uvVKHyc90nZmx3Z7RIvvIT04Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798300172;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=AkcFLMnCewqLhOsnsGb6eyymHyS81/5Kwhl7QKt9Tqc=;
+	b=ym8q0UJ+zIwgpdGTiuzI1VTK8VZb5/fmPMNvipiHLjmIb4/OulDrKI3TwFFlOerZZ5dR
+	 /633D93qhHL9R5dS1kbuDDzFwk6Wtpy/+iYmQ5evb4y3J07tf+iq6BYr4DvUg2HIz3+vQ
+	 Ae7oUQRaSTBSL9KxinISVRzOYU9UX0152s0jQEjz5y0oImWFgx+vov99v9u95tpkAHPvg
+	 Zs74kMGOOBTzj0729wvi5SJq+uQHOGOE4u092UMo9tsEbpVy7pVXOxpqyXS+l/wXSxX0g
+	 MbOdIQ9rfwyB1dSlwqynyymLmLkXLiSn66VAAiXV8jwu/DhEbydtHaISi0LyForzhdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GU2N6CAd;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dmarc=pass header.from=justthetip.ca;
+	spf=pass smtp.mailfrom=justthetip.ca;
+	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=tUxuulxT;
+	arc=none smtp.remote-ip=95.215.58.44
+Received: from out-44.mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7E8606A31F
-	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 14:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7E8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFFE606A31A
+	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 15:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DFFE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GU2N6CAd
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso6863319eec.1
-        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 06:59:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798297139; x=1798901939; darn=vger.kernel.org;
-        h=date:message-id:references:in-reply-to:subject:cc:to:from
-         :delivered-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uWhmOcwri34b3Bs6cA+kAllwYoi17QtLZgf+m04IeIA=;
-        b=GU2N6CAduBE2ZmX4/lnqjGLyUGqPFRVApejzxXmGhRbu+ytkvZH3qtNx1Zu48qUlZf
-         j5VJzdRhxw5aZVNAp5phgtFZwm78Z3/KOMfGvCtjFskicnk3cjNRy1HXAN4fe4GDGvqC
-         GDpRssLLG9KlklkwzNV8Dy9qFmADoL1t5ySoUmHZidtbCDT1aNnnJOpJIphE09FmDTyS
-         0W8mN1vMZu9m3s5uxkxbunZcV7AbPDjUCf9aUcXP+Y/po+ctgI/DlhjJNwLwVrwOnDyI
-         D8NM9oDEXS7uArjbHRA7DMXaXQniVCotQHFnUXQ2fZkv/n+P151XFYYtM/uV1/kenva7
-         rk+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798297139; x=1798901939;
-        h=date:message-id:references:in-reply-to:subject:cc:to:from
-         :delivered-to:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uWhmOcwri34b3Bs6cA+kAllwYoi17QtLZgf+m04IeIA=;
-        b=ge/bn38znp5Qhm6IWrYFpE79eSGiYsWglpj8//dzBkCiE8xBmEny+4Zzl5dSKtaene
-         zg0dEBaZIFDIN6ZxhDFaoTBUUbgPbJqVcXR4OITjdwyhq/gVUXLoNH0o6LDAbcconF9W
-         d1tgAJuEsMSmovHq6e5xRCXQNIuY+hwS/RPrF+6ZUqCR9IC9BtPpY3wOXaLmpM1l0btz
-         QZOYk68MXCNJruuw7Xro6KAC/4uOtdxGiglqqq58TiB+l6Hvp8J1eM6TWGmI3wHXNdQo
-         kfmZKK+lVu1Oc1mCut+2ZJIBtfj/QR8u32s29qOBhrVqMt+VlV8XYCC9V+oZycFyMrcx
-         tdVg==
-X-Forwarded-Encrypted: i=1; AL+hErHWhe2OcO4rgyvdQ4EwkTi93XasD7EgBy1uNQ7rPl6y7wxAxLSIMoZMokb+7PZr/m4dTjjgmTafVefh4E2EeA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsxyFQCG+m3iOpdlm1HnLpzCJOUO6SoWQ5S/Qt1GZczhn1jI67
-	yT2FDx3TlQd8yOwjyVNDqSViDuglRv202VcyHI6y/LXy4OuUMTpSRFUKcvOpQA==
-X-Gm-Gg: AZFdTZcMnz7TaMQ23WGye1mFsqkLqhvJ4xSUl/sL1HxHtGlp0ITxnaxAcgsBcspUzeF
-	EGFfip3ymQNkZ0s3aoo/y20t/V03whZCX4iJj88ymzOa2ms8FZG92JzcB0PLHf6VYdS4yp1YHO5
-	E5J9Bxwfz3l9bcdO5GhLw7MI3c+Wop609h4X4VeSiVNafyJKOwHPmQshYvIyJtLal21gknKABsR
-	0R3Vi2r1+p3n0BJOXs8si3gkMBTqfbF3sZjlEvU85rY6nkKH3e7eYlpeyc9q1VUrhgsk8zJTlDF
-	T26sIvqJoVAa+kiVd3f0IX9atlsGtuN/BkkPljA+pIX+9nCRKCu4yxQMqxPsJULm1atKY11Zt2c
-	hJ5RjwTg4zfbDxUnLInWewGqprb8EoVo3RHWk4OBpEbxigz0nquUlDZ5Hyrz0c+d8PlsmhH9YmO
-	V6sFJPLTStf9tkh9qPwU7bFi9C3wbVYkO4LQ1N85yf6EcRK+z9zBcCh9xlsT0C2DbyyZz94HfmR
-	j6Ql/4iLroBamqzCbWEtu4N5f45YHwvByfIuvLpmrTYHL5Ww+6qzDCOiSB2orTYq/ZPN5I5prTN
-	VNbvmcqdoFyEU6npLLjvtdYz5Xq4+SN8AZb0CzuhkowS+A==
-X-Received: by 2002:a05:7300:6c20:b0:38d:19f9:e12b with SMTP id 5a478bee46e88-38d19f9e2bbmr13435823eec.21.1798297139109;
-        Sat, 26 Dec 2026 06:58:59 -0800 (PST)
-Received: from localhost ([240b:10:ff26:df00:72f2:1d28:94d2:41af])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c3397f5sm8887287eec.6.2026.12.26.06.58.58
-        for <linux-wireless@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 06:58:58 -0800 (PST)
-Received: by dl380p (Postfix, from userid 1000)
-	id E8C8DA1AC24; Sat, 26 Dec 2026 23:58:56 +0900 (JST)
-From: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
-To: ajay.kathat@microchip.com, claudiu.beznea@tuxon.dev
-Cc: johannes@sipsolutions.net, jeff.johnson@oss.qualcomm.com, linux-wireless@vger.kernel.org
-Subject: Re: [PATCH wireless-next] wifi: wilc1000: use unsigned types for the WID length and payload
-In-Reply-To: <20261201112149.1848632-1-yasuakitorimaru@gmail.com>
-References: <20261201112149.1848632-1-yasuakitorimaru@gmail.com>
-Message-Id: <20261226145856.E8C8DA1AC24@dl380p>
-Date: Sat, 26 Dec 2026 23:58:56 +0900 (JST)
+	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=tUxuulxT
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=xacwkZ10Ppj2I/u2mydyrkK+Dxk2K+zgXpl9MRHR008=;
+ c=simple/simple; d=justthetip.ca;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798300169; v=1; x=1798904969;
+ b=tUxuulxTorqzNnwXgM5xKm/IMTCNJ7PqWOrHd+Tjq5USFNcXlO95S56sUdLqdRVxDA0m3h5Y
+ 9EuCeluVDT8PqVfGiykOZhbV6jCLKJgJB7xU9bRIlKsBegAzd4YwlOwdalB+KVru7ccWZZUib7n
+ TbK4nTb47R1i1JcISQgEF4kpAGoVCd4zF7q+PI/pgKkIK5/ctwBZT2taTwNCZVtXrD83zyVOpCZ
+ oxTmx94wAz4pkc2tq1BY81SGV+c4S2nzfrILWQS8pM1G7s7vYD5Nsq45IJeaf4kHBuoN74n8x4s
+ 4LGqLMWRVHh6xEEu9meGnhiXdzVckIjCcMqJId8KtGFaA==
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 6ed3a74a45a1acad;
+	Sat, 26 Dec 2026 15:49:29 +0000
+X-Mizu-Trace-ID: 6ed3a74a45a1acad
+X-Migadu-Flow: FLOW_OUT
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
+To: Alex <yyc78573@gmail.com>
+Cc: moosager <moosager90@gmail.com>, Felix Fietkau <nbd@nbd.name>,
+ linux-wireless@vger.kernel.org
+Subject: Re: mt7921e: failure to reset causes network drop
+Date: Sat, 26 Dec 2026 08:49:23 -0700
+Message-ID: <179830016305.6275.4296463027592566375@justthetip.ca>
+In-Reply-To: <4f6060cf-9b99-495e-af4b-5f3b1bb29d0e@gmail.com>
+References: <20260914212726.15728-1-lucid_duck@justthetip.ca>
+ <4f6060cf-9b99-495e-af4b-5f3b1bb29d0e@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -97,11 +69,34 @@ List-Subscribe: <mailto:linux-wireless+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
 
-Hi Ajay, Claudiu,
+Alex,
 
-A gentle ping on this patch. Any comments, or shall I rebase it on
-a newer wireless-next?
+> Has anyone investigated this ownership handshake failure on MT7902
 
-Thanks,
-Yasuaki Torimaru
+Not on an MT7902, I don't have one. An MT7922 here has been stuck with
+the same probe error four times. Three times, pulling the power cord
+cleared it after reboots and a normal shutdown had not. The other time
+the cord didn't help either, and it came back on a later power cycle.
+
+I'd try that first. On a laptop that means the battery too. Full power
+cut and wait before re-powering.
+
+> pointers on how to capture the register value
+
+The driver already has a tracepoint for it. As root:
+
+	modprobe -r mt7921e
+	modprobe mt76
+	cd /sys/kernel/tracing
+	echo 'reg == 0xe0010' > events/mt76/reg_rr/filter
+	echo 1 > events/mt76/reg_rr/enable
+	modprobe mt7921e
+	cat trace
+
+On a working MT7922 it starts at 00000004 and ends at 00000000. If yours
+stays at 4, the firmware hasn't let go. ffffffff would mean the card
+isn't answering at all.
+
+Devin
