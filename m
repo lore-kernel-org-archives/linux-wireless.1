@@ -1,89 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798244420;
-	b=y6qL+98R58J3jiXMrJZwTtgTTLCqkl1oHX5/8hW+5xeWKzQyxRft8PM6caukc4veDeWg
-	 QBmA/b6V+zwukvjeIs6OK1poiH1WWcigqFNAvUXQmu6LF37ao2UuZBcHANwVI0Dbm57wy
-	 J7uZHMC8uBdqQKcEnqaDCsc+el3Yp+aodpXIFDwt8z4ExtYkLHOSeO8sHUFtc/kWsxB5h
-	 XBU85OAuAzHiPOwFH3WFeD+OOMZqYWJLOpycwjyxnCqeSYAHpgLh2CSEZA7v9u4GnNvhz
-	 ZIcx3zFVVhBirmp/Ea3iG5Kag9xMyzp2Dvz4OwN4N3g7YKgqrHNMtErQglc3SR/sHEg==
+	t=1798263878;
+	b=dnfAtf6wGzT54mI41+135hHOTFroUAwRb/vWvSA39KGfmaS7wHQlzA10p9y0nPYiHTTq
+	 7SykiBHNkG0Qp2nJwpPUxKlGDaoMcuMXbpcfTTpKDEvBfbu0bv8q5P98xMpYMAYCbCSG5
+	 aBbewILnujeBq7yiRNgxLxzrOQc5a1AKuj12cziWMVXYFnJZMdaT/B+eiYURkOIJTC/mC
+	 yuNtzruYy46Bb04QiVZu2ux4CZ1udEJgMPv/vN8tHvurNVSDFfqaX0ydSoB3t7o8gq2QB
+	 yik3o/LON/Dz7gwZuVKVzP6pKfrcgcl5npxzWhPc5PYilEI9zyMNVUTFPcDaAZHf3EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798244420;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=8f5sewmzkhZSQgJnEx3/IDhZveyJw2K+HfKD/DIubVM=;
-	b=JEA70WSlMuGejJk5ZAMFf486q9sxhSydVwsptRS2NVrA+L/GTWrNeopd/CarBC2AKsJ2
-	 KFCS9cKQhoEeAwDlRGoGuINGeNht55IjD+LAC2GGlLUV11vbzJrbOOrw+mNiXTntVze0t
-	 U72BsxUnnxQsniB5NAyaDa3fvx7xn5AGMIVPdBX52MPRCGcLs2iYUhH1Bx04YVqGUXIPI
-	 oASaz3U6CTb+IJ/68uHGkHcn+MQo6vLWuCqJIGIRODXXvNYlUNuLGYGlal5wawJwDOxia
-	 sgnErD2aGnZ3r7gnrwQH4zU6OT3hN9FUA5l7FqAd302uTsmU95jePae17NrUk/dCFkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798263878;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=qhbUajEiFPCSO5gFON/GIsRiSW4NQrQ2k4QUP/wIuNw=;
+	b=ZV4eEhaApb/rgKiogxVFey1DBGg9KjTnPOuMvkPD8cUsduRq0O+FSeNwrOwRR811M3ge
+	 n7dv2atf95mijKgLEuCKq1hVjxCrRvVIiTIrQs9TNXeD9iCJu+n8+BwdddniboxDiDxxz
+	 hXBJhblDpOBWEEypZpQpz5aEen1urUkNlur9IWedujZZeNZihfAXyovSdbSgALdNDLLqo
+	 lbvE9Se6K8YUR1avv7YoqiZmwFfSAg9QnEHinxtl+fr7z8c2nor0MI7TQ0cGvrLsVwFWB
+	 2UJp7ygOOJtzj/ij827oHo/SiM7KmqDC3b6wZysjdBjbZh1pAnSGPmGJjIog4wTJr4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lknb7tOa;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E46606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 00:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E46606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lknb7tOa
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso5997425ad.0
-        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 16:20:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798244419; x=1798849219; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8f5sewmzkhZSQgJnEx3/IDhZveyJw2K+HfKD/DIubVM=;
-        b=lknb7tOaTqsPfcFmfUQkmA8FSyKYqH/dTTxZvhz45kNYxOLOE5bnVPqzv57TYpSKX/
-         o4bVPescm66dI686kKweXiemj9w3fcViDTK3BixpahALiq5QaGn0htUlpswo2NibjjX8
-         44FuQe63jKXw71eiWdK7HlYMgjiwUTjSp8AIDQcLWU+dvivy1ps11OJLnIckmIz9ZqWy
-         VgpX6UOnkOLanWfM1GyAwRDeczl5k0+ILTc8t1qw4HaVzZrbLDapHJ+XmTLC3bMY7PxI
-         od4MUFsGSJzTkqh70kClkfHe+0V+NFKs6KB1fLhDb6cQ0gH893ClHutCLfJbfdwtjuy6
-         KmvQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB7A606A321
+	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 05:44:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FB7A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4c734afb8deso4187666b6e.1
+        for <linux-wireless@vger.kernel.org>; Fri, 25 Dec 2026 21:44:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798244419; x=1798849219;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8f5sewmzkhZSQgJnEx3/IDhZveyJw2K+HfKD/DIubVM=;
-        b=OQArxjXgei4hOHt8QnqORdakXmGcJ+zRmeSWC2/2BbyzmsY8GfQI/zG2mUMU4zFH88
-         qO3QnPBF+rjPjG+V7W6xaomcgHH4ZI9k9126S1Xm5Tgz8fZvG5jyxjRd+nKHv1aANnWk
-         M6B7Af3mZOEL7tXB+ByIcf0SMwtQSq3GaKwECE0QsSVtJfs4i+ri3OG3bS3YuZc7bVYt
-         fhG7enyHR6Q7gWUppxwJwDhajLVP0LjtZc4rvLA04HL6w0jcAjQK2pXf/t5OMP09yVDE
-         WQ3L45PyF+OqrBXtGVPT2/xnm6anQhon+X1u07VAo4RB2VnVaZSCUfklwHKLUuiXX/s7
-         1hZQ==
-X-Gm-Message-State: AB4q+uH7wnD+U+TBrli3wOMBlr7YrvAllC/1Nrntez0tt63SX5dLqMo3
-	7otxhLNcUSf36syLIN85jy6MNpKgr8c+2aG7UsSitx+QgEJZT/TavHeW
-X-Gm-Gg: AZFdTZft1hARcxhklCd0DDJ/oLfGpvF2vZW+klW168f1bXPNmRrMJA5RNcLbpZDBXbR
-	44k/W/0DYd2M/ubi/i620HKx2bLm2VPwISxrLQuh1sUKWQIbjHFUfCL8Ke/Hj7BK/H3hqDSDgzt
-	uu+6CIvwaiC8umyeXe8VSsJpRfExr5jJUUGWIL8T69c7LKPT1xWEZYV/uAW8aPRKJn3DXa3W/JK
-	p22lYBkTnKIh5ZaXrB3diHwL1qaOEtGWPOhvdRcstfuJZtmFCvyI8hsag1RWSDWsYy/S+Sg5/Sp
-	8pxAZZc7cKvwNPi+hurqANETnpv3bKxRvSwhgiADVFkyaGXjOr9FHTjztCjqj/3yoVS/PBFidq/
-	e+WjiNBRUp31YTT02Yc9nUXZC6ZrkRRA9yYjwyr8iKjxjZ3pYFWFQEwamFj/5iGUAJjgvqKVKn4
-	rVUK+tQJg9CSyWRBLiNz/bnNNZBCf14Fwx4MCnjvOOH8f8qqTbdCO0E1bscqt21k1m7ITbAWl/v
-	PsmxBE7MdgUBXYgUVRyq/cBb+G1mUSTzcb23h57XCiMLsHLmBKs7FAm1x0DT58sSXwLMC1kZdG7
-	yLFqNF4AkNFIksEEeGKehFmmhxLNS1VztAz0+fc/ZSo9VA26M6SpzpC2bgBgdfBWEuyxxPM1Abo
-	=
-X-Received: by 2002:a17:903:9cc:b0:2f4:f8ec:3501 with SMTP id d9443c01a7336-2f772372536mr137952465ad.53.1798244419077;
-        Fri, 25 Dec 2026 16:20:19 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b6f4b66esm36264485ad.7.2026.12.25.16.20.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 16:20:18 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH wireless] wifi: mac80211: do not complete association while interface is going down
-Date: Sat, 26 Dec 2026 08:20:15 +0800
-Message-ID: <20261226002015.3608893-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
+        d=1e100.net; s=20260707; t=1798263877; x=1798868677;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qhbUajEiFPCSO5gFON/GIsRiSW4NQrQ2k4QUP/wIuNw=;
+        b=ztI/bPL08o1nr2DDskJwCn26MbjoWnRCscMFpmCpKiIQSt1aPu/5svZdkurQnT3gBn
+         kYjBwvRVSKkr8z9JlFqbw0p4Kr6JoC1sJ/c+pCC1E74pksc99ElAueuaHZcExZvycmF6
+         32ReLYVBMXa+qQIBVvh83NmL5bV3Od33R4pQatX8CqVf0hHKkXxEbDVXAUhoem5WlWIa
+         ydlFZIu56j2HRgzbutARvgDM7cmR2QlVXbSSOs1GfXEbw0jSAxJj/rTVXhNf4FMhRhW9
+         e/glz/Hu4D05Unt0HFqvBBeijtVE96Bn3wDML87hdGU/ZOUItFHSNLBd6N3/p2/mScZQ
+         TcTA==
+X-Forwarded-Encrypted: i=1; AL+hErH1jNciM3tlibHoABnl+xxyRYKyTmH9J/fOmNjI30mLcX6PUR92CCNsNBhsOFKXICGo0JK9SHNdnqdJbcVy9g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uES4BK6l08hMCiq9Il2RlpLL9SaYrrMbUW675eMMHsyFV7F6Pz4
+	DDCDCGiQ1Dlx+yyYr3YbB7TQsx/XJQycFwbhVhPQ0HNWo99suhrpncsa9UFeSza2QrK2LW9ah1B
+	wXWDYC8CCAraBNONALJLHcxe2EPuTifupRe1xfBicB8gmGlmFlgxNUrpyGnU=
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,85 +58,136 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:4441:b0:587:ee90:1971 with SMTP id
+ 5614622812f47-589a3a75789mr12615538b6e.62.1798263877555; Fri, 25 Dec 2026
+ 21:44:37 -0800 (PST)
+Date: Fri, 25 Dec 2026 21:44:37 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2f5445.c821cf8b.1dec71.0013.GAE@google.com>
+Subject: [syzbot] [wireless?] [kasan?] WARNING in kcov_remote_start (7)
+From: syzbot <syzbot+a0122b7eb790da415875@syzkaller.appspotmail.com>
+To: johannes@sipsolutions.net, kasan-dev@googlegroups.com, kees@kernel.org, 
+	kuba@kernel.org, linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
+	netdev@vger.kernel.org, nogikh@google.com, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-When a managed interface is brought down (e.g. via dev_close() /
-__dev_close_many()), cfg80211's NETDEV_GOING_DOWN notifier sets
-wdev->is_running = false, then calls cfg80211_leave() and
-cfg80211_remove_links(), each under a separate wiphy mutex section.
-The mutex is not held between the notifier and ndo_stop()
-(ieee80211_stop() -> ieee80211_do_stop()).
+Hello,
 
-If an association is still in progress (ifmgd->assoc_data != NULL,
-wdev->connected == false), cfg80211_leave() -> cfg80211_mlme_down()
-returns without disconnecting, and SDATA_STATE_RUNNING remains set until
-ieee80211_do_stop() acquires the wiphy mutex.  In the unlocked window
-between NETDEV_GOING_DOWN and ieee80211_do_stop(), ieee80211_iface_work()
-can process a received Association Response via
-ieee80211_rx_mgmt_assoc_resp(), call ieee80211_assoc_success(), insert
-the AP station, assign link channel contexts, set sdata->vif.valid_links
-and ifmgd->associated = true, and report the connection to cfg80211 even
-though the interface is already going down.
+syzbot found the following issue on:
 
-When ieee80211_do_stop() runs immediately afterward, ieee80211_mgd_stop()
-only tears down pending auth_data/assoc_data and assumes cfg80211_leave()
-already disconnected any established association.  ieee80211_do_stop()
-then hits (observed on v7.4-rc5+ with mac80211_hwsim and no out-of-tree
-modules loaded):
+HEAD commit:    204d9a62039b Merge tag 'liveupdate-v7.5-rc1' of git://git...
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=14174fb5580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=c40cbe7e946dc2ed
+dashboard link: https://syzkaller.appspot.com/bug?extid=a0122b7eb790da415875
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1114b66b580000
 
-  [   84.792393] w0: associate with 02:00:00:00:57:10 (try 1/3)
-  [   84.792795] w0: RX AssocResp from 02:00:00:00:57:10 (capab=0x1 status=0 aid=1)
-  [   84.792816] w0: [link 0] local address 9e:fc:36:42:da:87, AP link address 02:00:00:00:57:11 (assoc)
-  [   84.792951] w0: associated
-  [   84.799592] WARNING: net/mac80211/iface.c:538 at ieee80211_do_stop+0x25f0/0x2cb0, CPU#0: guestd/1933
-  ...
-  [   84.837593]  ieee80211_stop+0x1b2/0x210
-  [   84.839261]  __dev_close_many+0x361/0x6c0
-  ...
-  [   84.894728] destroying interface with valid links 0x0001
-  [   84.894737] WARNING: net/mac80211/iface.c:565 at ieee80211_do_stop+0x257f/0x2cb0, CPU#0: guestd/1933
+The issue was bisected by AI to:
 
-and removes the interface from the driver while ifmgd->associated,
-valid_links, and channel contexts remain active, triggering subsequent
-driver-ops warnings (ieee80211_vif_cfg_change_notify,
-drv_unassign_vif_chanctx, drv_change_vif_links),
-_cfg80211_unregister_wdev warnings, and chanctx list corruption in
-ieee80211_free_chanctx().
+commit 261e411bb283d348a6a977cccb5db393594e7695
+Author: Aleksandr Nogikh <nogikh@google.com>
+Date:   Thu Oct 29 17:36:20 2020 +0000
 
-Since commit bf4911463318 ("wifi: cfg80211: track netdev running state
-under wiphy mutex"), wdev_running() reflects NETDEV_GOING_DOWN under the
-wiphy mutex.  Check wdev_running(&sdata->wdev) in
-ieee80211_rx_mgmt_assoc_resp() and ignore the response when the
-interface is no longer running, leaving the pending assoc_data to be
-cleaned up by ieee80211_mgd_stop() in ieee80211_do_stop().
+    mac80211: add KCOV remote annotations to incoming frame processing
 
-An earlier patch for the same race deauthenticated in
-ieee80211_mgd_stop() instead [1].  Ignoring the response avoids setting
-up the station, links, and channel contexts only to remove them again.
+reasoning:      https://syzkaller.appspot.com/ai_job?id=68f71e84-36f5-4be3-adaf-c6b5008ff2c2
 
-[1] https://lore.kernel.org/r/20261101201251.1106968-1-kernel@cubiculum.net
+AI-generated root cause summary:
+ieee80211_rx_list() unconditionally calls kcov_remote_start_common() and
+kcov_remote_stop(), which may only be used in kernel background threads or while
+serving softirq (in_serving_softirq()). However, ieee80211_rx_list() is also
+invoked in process context under local_bh_disable() (e.g., via
+ieee80211_stop_device() during SIOCSIFFLAGS teardown, or ieee80211_rx_ni()),
+where SOFTIRQ_DISABLE_OFFSET is set but SOFTIRQ_OFFSET is not, so in_task()
+remains true. When a user task with local kcov enabled reaches this path,
+kcov_remote_start() hits WARN_ON(in_task() && kcov_mode_enabled(mode)) and
+returns early without modifying current->kcov*, but the subsequent unconditional
+kcov_remote_stop() cannot detect the mismatch and proceeds to tear down the
+task's own local kcov state, placing its userspace-mapped kcov->area onto the
+global kcov_remote_areas[0] pool and dropping its kcov reference prematurely.
 
-Fixes: 95de817b9034 ("cfg80211: stop tracking authenticated state")
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a0122b7eb790da415875
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+a0122b7eb790da415875@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 261e411bb283 ("mac80211: add KCOV remote annotations to incoming frame processing")
+
+------------[ cut here ]------------
+in_task() && kcov_mode_enabled(mode)
+WARNING: kernel/kcov.c:912 at kcov_remote_start+0x55b/0x7e0 kernel/kcov.c:912, CPU#1: syz-executor339/6072
+Modules linked in:
+CPU: 1 UID: 0 PID: 6072 Comm: syz-executor339 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:kcov_remote_start+0x55b/0x7e0 kernel/kcov.c:912
+Code: f7 c5 00 02 00 00 0f 84 86 fc ff ff fb e9 80 fc ff ff e8 48 fc 65 0a 41 f7 c5 00 02 00 00 0f 85 67 fc ff ff e9 69 fc ff ff 90 <0f> 0b 90 e8 2d 1a 66 0a 89 c0 48 c7 c7 18 57 0e 95 48 03 3c c5 d0
+RSP: 0018:ffffc90003747158 EFLAGS: 00010002
+RAX: 8000000000000200 RBX: ffffffff81ca162c RCX: 8000000000000201
+RDX: ffff88802af12b80 RSI: ffffffff8eb5a153 RDI: ffffffff8cb053c0
+RBP: ffffc90003747410 R08: ffffc90003746f38 R09: 0000000000000020
+R10: dffffc0000000000 R11: ffffffff81a4e910 R12: ffff8880b8329718
+R13: 0000000000000246 R14: ffff88802af11f80 R15: 0000000000000000
+FS:  00005555640b0400(0000) GS:ffff888123244000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f660ebe57b0 CR3: 000000005ee52000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ kcov_remote_start_common include/linux/kcov.h:48 [inline]
+ ieee80211_rx_list+0x77e/0x4300 net/mac80211/rx.c:5779
+ ieee80211_rx_napi+0x1ad/0x3d0 net/mac80211/rx.c:5822
+ ieee80211_rx include/net/mac80211.h:5509 [inline]
+ ieee80211_handle_queued_frames+0xe4/0x1d0 net/mac80211/main.c:452
+ ieee80211_stop_device+0x3e/0xf0 net/mac80211/util.c:1658
+ ieee80211_do_stop+0x1e22/0x2460 net/mac80211/iface.c:805
+ ieee80211_stop+0x1ab/0x200 net/mac80211/iface.c:899
+ __dev_close_many+0x361/0x6e0 net/core/dev.c:1839
+ __dev_close net/core/dev.c:1852 [inline]
+ __dev_change_flags+0x3f5/0x820 net/core/dev.c:10095
+ netif_change_flags+0x7c/0x1b0 net/core/dev.c:10162
+ dev_change_flags+0x128/0x260 net/core/dev_api.c:68
+ devinet_ioctl+0x966/0x1c50 net/ipv4/devinet.c:1189
+ inet_ioctl+0x42a/0x560 net/ipv4/af_inet.c:1009
+ sock_do_ioctl+0x101/0x320 net/socket.c:1326
+ sock_ioctl+0x57a/0x7e0 net/socket.c:1447
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f44466f87cb
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007ffd0b5e30a0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 0000000000000018 RCX: 00007f44466f87cb
+RDX: 00007ffd0b5e3220 RSI: 0000000000008914 RDI: 0000000000000005
+RBP: 00007ffd0b5e3220 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000005
+R13: 000000006b2d273f R14: 00007f4445640000 R15: 0000000000000004
+ </TASK>
+
+
 ---
- net/mac80211/mlme.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index b5efc6ccc..aee4c64cf 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -7240,7 +7240,7 @@ static void ieee80211_rx_mgmt_assoc_resp(struct ieee80211_sub_if_data *sdata,
- 
- 	lockdep_assert_wiphy(sdata->local->hw.wiphy);
- 
--	if (!assoc_data)
-+	if (!assoc_data || !wdev_running(&sdata->wdev))
- 		return;
- 
- 	info.link_id = assoc_data->assoc_link_id;
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-base-commit: f6d1bb828be5f391126146200bc99f4b4ad0fee3
--- 
-2.49.0
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
