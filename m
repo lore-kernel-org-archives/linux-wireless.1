@@ -1,95 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798305867;
-	b=FudRTbfErEkECHcH3NhteBiF3CwQMFlnC2K+7L8DAHIn+B+PRZrGNalC9EoeJNx1wNRu
-	 CRKWfz1xda3f9ju/x5C4atkg7H9BzF/Cf9pndJA+5aKXmhvCQa+XXC1vxaJK7ueDmPsxa
-	 I+F5wSiPv2chzWcxxAoBaAMcgNr1+1pJPgTf3J77Het+pBQ6Y0wiYTzGP9UrK6X+/i+Pr
-	 R7dNS3BHXM6lXw9qeW5c8nQogf2HRUTeTgNafjTRoEBNes3yeRDh7rN6dsE2/Cv9/arrv
-	 bgApiZ2DB2yg8T8KBlt9uc3TDeEGTnxeoCna5fDBdXA4Xg3HrJ2kQVrEKHhafcclguw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798305867;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
-	b=cpVgL7AYx0NDiafWwwUjTrL7OeT1gx5XuhtYad7DxxM8yb0C0ZqbGrVYmUJ98QP7Ujth
-	 p9ILyUFb4gw8/+7o+p0FCc9si9fZc4HE2EG1OMYqwwuleF9xKVg2y5n4d2N40gFTGbuSW
-	 HE8aLg2vFYi42BNd8rclDi4jSBE+wAueXEbJwzKA3j87xinKd5qguBjx1aaZ08nj3BFEm
-	 LPjNXmQl5MbHi2XaunlMwegYdMKUBjnrRyIA/zXn2QujWy8JlOrLlxzD20M+f2gK0nq1w
-	 27ie3XcmACfhK8kY26S6tSNwSElYgI+7ZT57PCTzWEurHeksRy2NFA9yVFOPLVOKfww==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjSVjaZX;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798308330;
+	b=mJuLXZw85Lz1A7HVZRpJbNjfOCBuiTOw/reIMIdFZHpRzvfMgvZNRps+U6Fng/cOqlVF
+	 3h6fK3wJdUGNhwetuveUn532XuWe3JIYbzB6cClrp5PyZ2SYFqQjCe8hnhJxd7xpF/j3E
+	 wWXXO//+Eo6vgHunRXLDjvdJt6zCxVIYMla/gkpd4uIBGdXU2oYUuX3xJDXoPsi92wIhh
+	 opcMjLyF6eSpSDUE0cHjJNuFMCMLr2GMAoSM/rTZi8Unn5DlyD0gPR7CT7UL2qMJqNiMY
+	 wWAM3Nwydi788mGkShozHn+JmFR2la+pRM5OfAeks8YhDjLzR7ytCaOuxkS1Cq83Zfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798308330;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1SYXm2mHWYsdQnqBl7pLrg/S8SMmwaQxAMP+mPYV99Y=;
+	b=S2AwQTXnqD1nxBfpo56CLB3ASS0qZqaN3hoKi6MlZDGgyt0MV3F33C/jXy0/oEOCx3++
+	 wupQ5wkBqVVn0SJjB2OJHFvHGh8PvcXb94Emp8Vf6wYEAEiMNzlf8lvmh28gtze3wRRKX
+	 e18EdMmwBOaBzdge9xUlw+bM14P+EGHMOlbW2Xm+JCKiyaFMttcutEKNNKxAqO4K8fRNy
+	 zCWkOOp9TwEjPMyxVJFiTPYNZeLweMfyiwH5Qq445Jwnz0wxe6rQXgKavbVacb7O9inGL
+	 mzeXYps28m3b3ZTXupoNqaelXXJZLN3oaGAQ14kR/8c6jz595XsSIkwG+ErJp5SD9Cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/IV/el4";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B96606A31F;
+	Sat, 26 Dec 2026 18:05:30 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/IV/el4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798308330;
+	b=RjbP4kAknRhqimyfkMmbY2IA3jvF6Qh54PQN7d3HUju7btL7v2D7pT2zaNXNXQGEDkXU
+	 3C9mFpEKN3ZylahFuneVw8CAYhFWVN4MitoJuKwWH7x9m0TEFQjbS/AaxmojK5avIjNt9
+	 /eKbJIjgk/MYGe5tkqsFZMy6Vrjv56XOGIA9XVG84McAYbVTukelNl8N4B2OOQV9i1EbX
+	 QtY6aBB75XCWVd6c8BKUYt0aX9deho+xBo3IFqR81OQCwOv/JFDuq/W/i1JA7moPfMg/b
+	 vJjhewVTUPVZK5ejyM2pIjZ9OIiVXA0Q9vXFxbOE5GF243WN6TzSbgDB83kW/30ksuw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798308330;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=1SYXm2mHWYsdQnqBl7pLrg/S8SMmwaQxAMP+mPYV99Y=;
+	b=TEdPfj9EipdSufPuGnuzzwl2zz28S9whrWEhpyq8qTbUhgiBnvg2fVm36NHy2DnzRejZ
+	 B5xvoyLZkrICB0w7+OLpuNIt0tU+kX9L1KaByqd85+yVNjRPIu6S9+bFq1CBcuf3ITJUm
+	 ZftKa+FGvGXFIrE+ciXluLLn1TwOm3XyVy3oOi9/LDZtmdsCH/EVG6BWOlIJ9fpyNl+Nl
+	 KObZIbcVuTV7R5MCgU8R+n1gKMvPOpzrwyOzZzP6iDCPZ4ksC97vHvtlV7kV0u3A2nVG7
+	 Mps2klOOPEFJ8MCxMkjOrXdU4OJJJDmJVfK6VaK1MohqGbdOqu41wfI3A8GG2mc+nYA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 183C5606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 17:24:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 183C5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjSVjaZX
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so38644665e9.1
-        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 09:24:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798305865; x=1798910665; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
-        b=rjSVjaZXfeyP1PPdbM4Yv+tqsucQp85SuYB3jtVZ+bdGAOH84Nm4lTkVQmooFSeol6
-         SbpSGEkofDCzZMqMpqTa+TL/XJlewxVX8S2Byl2zvIHOwkKCEfaYWRO9UuPlQKGCUL8v
-         0yI5UgDHi6szark7FtFECHhQc8xbCYnXFADbnv25IwS8QIz93maQPYDEPu1gJYG/aw1q
-         X4a78OG9qsj7AW8thCcdqYArJSp1DM9c5Qeqw2ndkqOC2UGxNbuCa+7rtrwmuIf4Ws3H
-         Dfn4Hs+gS10bsv0GOYhkUdj5dwcg4neXscY0qlAUervJV+CiE8Jt+4WYvo1jzYG13nLB
-         18Rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798305865; x=1798910665;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rz1mJ0kgQAsUJoLJ88RgLAdRj5/i6huM3hRXFZehLzI=;
-        b=cKDHJC7EMfR3wL8Q0WNtSscGJw2qPdQJlZ1GF2RZNV2GpOxlbMA5K7r9WHyaug+ZDI
-         VRPadgC65NRtIDhVcTqTwQ9kNXl9FNnjCaJR2/Rd7GH0G0RTLZdqCTZhOhkklB4rMfU/
-         p28xbvhRSS/Popt87wIAKRi39j+ZPqk440x3pLpqopz+UVgMyvY9NJmI1sfVA3CWDuSu
-         vcE0Edg2SU7PLIb8jdo87jL80BM0Z8+YSICVy3ZyPmGuS5cu2Ft7A044eVm7iPXu9Xiw
-         YqWbGsfzcXPtGbNnuDuJAhlVpdr1jSLqOMPUb4xVnk5AumOnQerqnrushvNLo0t393MS
-         8gQg==
-X-Forwarded-Encrypted: i=1; AL+hErG9D+tgpDaKfeJuLRDVLxqkWtwbVrflvV4F9QP3I0amaJBZLSdnNU8vvFPq15uAxRUpwGtCbzYPbb6U6J+gPg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfK6D+d8B/ZmZjh+UDng/i1I/fBFp4wgP8R+yWiH5vrRpIvRBi
-	Wu5aAGD9V+hkKtQbZK5VHk0HSxieylRHVy4+xKSWT43yx07xJVprpNQm
-X-Gm-Gg: AZFdTZfRPv01URhqIhSuN6gLBCrB4A1beyDK/39TmOrhTmiHuGwjJnZDk01TVXRf6m6
-	JP/mRVWRJhXdYr5AUVrNL1RHv8Cx3xfD9DUHStHRKs+J9FwBXzSIxPyJDTIBUDMcObf8zSLueZF
-	0LA80atEaDL/O3fsJxlIqdMtNGJmXAw0crbQEPyRoq0M8cw9iOZY/vOXzoSlOVotU2dCYamWkwl
-	pxOPwtxZHzYWwKiEBteZJlHsUMOWHYylT8/GlC7YEh9RNFuOPQIplhXPm34/+rbePK2lci4MZQD
-	sRQmJpNTRbDXDXAkw/KTTJwMpOBVFcf6e3kbUuUde9QZbFssYqLcaT0oU0L9OcmGmBxkK2oEeGj
-	hhyCFnVxw2yHbGbbpb0fNWMQ/Ag2+AnTg1aFOQPUSTJc+MWANVLmbKp9FYonXlQuccLEhuN1nnh
-	Ztzk+kiR+BevCK1e51Qdg1tn2pIKlWn+juF4ZeD3vquKKAZ/HprQGsWePqoGFcxo+IGtOAO724Y
-	hpdsFaQqMGFucM7p2kbc5tSYxn9KRtHvd96swuVo5dtPcSg+pkH7KFZxqdkJbkjPJCeh4AJUt8a
-	c4I4MnVyNKBcVYBOt0j9Bb9/STcPn2XxGyLq/Ng+/sjeDVccgU8AbhP6
-X-Received: by 2002:a05:600c:1381:b0:4bf:3357:2eef with SMTP id 5b1f17b1804b1-4bf335730e7mr435645e9.33.1798305865431;
-        Sat, 26 Dec 2026 09:24:25 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm23354543f8f.11.2026.12.26.09.24.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 09:24:24 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: stable@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: Re: [PATCH 6.12.y 0/4] wifi: rtw88: usb: fix a permanent RX stall
-Date: Sat, 26 Dec 2026 18:24:22 +0100
-Message-ID: <20261226172422.1507362-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
-References: <20261225143813.23176-1-pepe.schlehofer@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id AB1F91F000DB;
+	Sat, 26 Dec 2026 18:05:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798308330;
+	bh=1SYXm2mHWYsdQnqBl7pLrg/S8SMmwaQxAMP+mPYV99Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=L/IV/el4Pi48VYhRv030zDqc1XTczAwmfKB0MxG6NYhBNLz9L1knJD++XExrx1OI4
+	 MK8+AvsWxrI3posc3KbKjrn5XcvD2jjXsapAKGL3GDamw1AkVPpoRQ/egZteeMu7Ce
+	 q0bQiOPrIcjfeET8R7QNb0IUqrx6ABcGFn8D/9UpppO+QMJJKER8kxNC4n4iK4mLtu
+	 qMeJyGza965cb7sKAyzumc6IfWnx0rfWKSxbBfeDJRAOhHTwjkdNLAdCBOLzaBb/iX
+	 iqRIUMYiWpbywIQk98BWT3tytJIgh6grRp3bybD9K7Qd1+l1fcgKkmdVRJvGFifgcf
+	 FUqnwvdRAJvYg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3C13557DAB;
+	Sat, 26 Dec 2026 18:05:29 +0000 (UTC)
+From: Bin Kong via B4 Relay <devnull+0x200kb.gmail.com@kernel.org>
+Date: Sun, 27 Dec 2026 02:05:27 +0800
+Subject: [PATCH] wifi: wcn36xx: Use v0 STA and BSS config for WCN3660 fw
+ 0.1.1.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -99,18 +83,111 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261227-lumia-05-wcn36xx-v0-v1-1-92dd359fca5b@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAOYBMGsC/yXMyw6CMBBA0V8hs3aSPrQEfsWwKHWAMVBNy6MJ4
+ d+tsDyLe3eIFJgi1MUOgVaO/PEZ8laAG6zvCfmVDUooI5UocVwmtigeuDmvTUq4ClTWaWm6e6V
+ LDbn8Buo4nddnczku7Zvc/F/BcfwA9O9jhXcAAAA=
+X-Change-ID: 20261207-lumia-05-wcn36xx-v0-2ac316f49373
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
+ Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ wcn36xx@lists.infradead.org, Bin Kong <0x200kb@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798308328; l=2946;
+ i=0x200kb@gmail.com; s=lumia-b4; h=from:subject:message-id;
+ bh=Kna6tEIWK6goBZt8q4Sn/bpfs2yUrYbl/UrJVjR6p10=;
+ b=7VxS+JoWWeBxrb1TWuyh3ZD33n6uWDC2NiwGAtr8qpMbMDqpOmXHQB+ELokLdnQBZdr15eMMP
+ qSap3Zt/EcxCf9S6k8ttuNmbgCSz1CHOc6bwtGz5g6yKREQanF886ml
+X-Developer-Key: i=0x200kb@gmail.com; a=ed25519;
+ pk=JxrXstI7t0Ch0PtgQy9T7B6frkqCxfLPD8H4RK9kxxU=
+X-Endpoint-Received: by B4 Relay for 0x200kb@gmail.com/lumia-b4 with
+ auth_id=1779
+X-Original-From: Bin Kong <0x200kb@gmail.com>
+Reply-To: 0x200kb@gmail.com
+Content-Transfer-Encoding: 7bit
 
-> please consider these four mainline commits for 6.12.y.
+From: Bin Kong <0x200kb@gmail.com>
 
-Our 6.12.123 product kernel carries backports of the same four commits,
-with functionally the same RX code as this series.
+WCN3660 firmware 0.1.1.0 shipped on MSM8960 Nokia Lumia devices uses the
+v0 HAL STA and BSS configuration message layout rather than v1. Sending v1
+messages causes STA/BSS configuration to fail during association.
 
-AP mode on i.MX8MP (arm64, PREEMPT_RT) with an RTL8822BU and two RTL8821CU,
-2.4 and 5 GHz each: 10 rounds of connect, ping, iperf3 both ways and
-disconnect, a hostapd restart and a USB rebind. All passed, no kernel
-warning.
+Select the v0 STA and BSS helpers when RF_IRIS_WCN3660 is running firmware
+0.1.1.0, in addition to firmware 1.2.2.24.
 
-Tested-by: Mehmet Fide <mehmet.fide@screeningeagle.com> # RTL8822BU, RTL8821CU
+Tested on Nokia Lumia 1020 (MSM8960 / WCN3660 fw 0.1.1.0): 5 GHz WPA2
+association and 48 MiB download with zero SHA-256 errors.
 
-Mehmet
+Signed-off-by: Bin Kong <0x200kb@gmail.com>
+---
+Base: linux-next (next-20261221)
+
+Note: wcn36xx_smd_missed_beacon_ind() also special-cases fw 1.2.2.24, but
+was left unchanged as missed-beacon indication format on fw 0.1.1.0 has
+not been verified.
+
+Tool disclosure: an AI coding assistant assisted with debugging the
+association failure and drafting this patch; the fix was verified on real
+WCN3660 hardware (Nokia Lumia 1020 RM-875) running Linux 6.12 and rebased
+onto linux-next (next-20261221).
+---
+ drivers/net/wireless/ath/wcn36xx/smd.c | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/net/wireless/ath/wcn36xx/smd.c b/drivers/net/wireless/ath/wcn36xx/smd.c
+index 32dec45db..317c55bf3 100644
+--- a/drivers/net/wireless/ath/wcn36xx/smd.c
++++ b/drivers/net/wireless/ath/wcn36xx/smd.c
+@@ -1494,6 +1494,13 @@ static int wcn36xx_smd_config_sta_v0(struct wcn36xx *wcn,
+ 	return wcn36xx_smd_send_and_wait(wcn, msg.header.len);
+ }
+ 
++static bool wcn36xx_uses_v0_sta_bss(struct wcn36xx *wcn)
++{
++	return wcn36xx_is_fw_version(wcn, 1, 2, 2, 24) ||
++	       (wcn->rf_id == RF_IRIS_WCN3660 &&
++		wcn36xx_is_fw_version(wcn, 0, 1, 1, 0));
++}
++
+ int wcn36xx_smd_config_sta(struct wcn36xx *wcn, struct ieee80211_vif *vif,
+ 			   struct ieee80211_sta *sta)
+ {
+@@ -1501,10 +1508,10 @@ int wcn36xx_smd_config_sta(struct wcn36xx *wcn, struct ieee80211_vif *vif,
+ 
+ 	mutex_lock(&wcn->hal_mutex);
+ 
+-	if (!wcn36xx_is_fw_version(wcn, 1, 2, 2, 24))
+-		ret = wcn36xx_smd_config_sta_v1(wcn, vif, sta);
+-	else
++	if (wcn36xx_uses_v0_sta_bss(wcn))
+ 		ret = wcn36xx_smd_config_sta_v0(wcn, vif, sta);
++	else
++		ret = wcn36xx_smd_config_sta_v1(wcn, vif, sta);
+ 
+ 	if (ret) {
+ 		wcn36xx_err("Sending hal_config_sta failed\n");
+@@ -1828,10 +1835,10 @@ int wcn36xx_smd_config_bss(struct wcn36xx *wcn, struct ieee80211_vif *vif,
+ 
+ 	mutex_lock(&wcn->hal_mutex);
+ 
+-	if (!wcn36xx_is_fw_version(wcn, 1, 2, 2, 24))
+-		ret = wcn36xx_smd_config_bss_v1(wcn, vif, sta, bssid, update);
+-	else
++	if (wcn36xx_uses_v0_sta_bss(wcn))
+ 		ret = wcn36xx_smd_config_bss_v0(wcn, vif, sta, bssid, update);
++	else
++		ret = wcn36xx_smd_config_bss_v1(wcn, vif, sta, bssid, update);
+ 
+ 	if (ret) {
+ 		wcn36xx_err("Sending hal_config_bss failed\n");
+
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261207-lumia-05-wcn36xx-v0-2ac316f49373
+
+Best regards,
+--  
+Bin Kong <0x200kb@gmail.com>
+
+
