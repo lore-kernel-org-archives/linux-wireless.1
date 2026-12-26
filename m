@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798321575;
-	b=p13Q7OEaExwbOrOCCnJwzXbJD5M2OHYXfiwuqkG7e6AbBdRagqBJhMbdC4qaM5SEetFF
-	 uPF82xuL92oUzX75dk5F5as5e+IQBEPzCCFBU5iulk9Tde2Kfdau/bNRC9KBlHova69TU
-	 pKrWhENCX+bixr6hPR3/gqBZzTAE7RFm3G0+yNCpCeX/P9eDoBzwPDBM1VoAr/fDbS0cA
-	 MX2uC/le5TMQkcll7vUH2TLJBb6HPJMUfNqVmk2ANYQRgoQO0X4Gqp9NHOTiWfkeFiV45
-	 tjJNLDBZ7sX9cPHXPof4U3S1YmDl4a9HASfegOJTEgY6Zw5vmATqbLBnwKk5v50pR9g==
+	t=1798321577;
+	b=DFJKrCaopVyRXzBzvgTuySXEc7H7J/D8ITbkjmI6XYmqXh5FJspNB9tfo1tbg/6ldFTs
+	 MnIcl4r2AAGOsEBbSTM8itxRxynEOHrA3qVAJJ/N/+9q9kQb3WbGmaA6icdinGHwRJ8Vd
+	 hK14d1DRE/3tZktCVAabmKTlbwoZ2DZUOR0bAVJVk/cGHWZnK+FLVuciCv4E5T26Jqx7I
+	 tq1cF8LMndYzPv13SYLD8oMdH9eaMflniLpDqyUb0XMdS7qsGf31g6Bef0kn+KzdO/z3j
+	 pDsFJpKEY+Tne5oP7o3DwtqYh7UatXpgQ4H5FpVFfNoDzfXq5zUjKKyH3SiZ0G0CUEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798321575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798321577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VXqLOl8SAoOVy0CO1Mv9MmwXgHSSvW5iQWTTXzf4EQs=;
-	b=kDXv/QCBolDC+uWm9l4YqbbrUGoxDXatXhT4CzvT8IcHGwQSbWIljoGxRTI14J+w0rwH
-	 tcwMzSIBh66ZI9HH33dr7tiWpC9xwYL/A5J7IWiK6ewpL+1EXyxEne8ve/t/st0fM+NgA
-	 PMmk/+JH1cPeConk8mebW5wQLN0KJZW4NagppzEaDVnJ95TyMZwfYRWaqtHzsJ6FqQmNt
-	 deR++25AuHwpVZqkfVhBGCefxyg8xldZWv/tE6qJ9riRvrpGJNE/xOjF71sQoLCdMtCaL
-	 QXpJg4KcWlhpsWmb67b11CYAFK+Cha1LHTYiS5vDRW0xu4bV/UnAOdB8lkx6F0j0MeA==
+	bh=88KVnnxoe/gjSDig2BU481z9MFN+5rH8woHdyr2/pRg=;
+	b=JOtTh9uieti7MOCD0Z+X1gLNH259OTEhbTkS3mkuSQ/ZfyzkkmTilVGFm6OeZw05TW0Y
+	 BQC/O8fpCcIsVEFe2P4Afvam0Mhu34r7gDxj31HL7yf664bhmSPnkd11/OSFkXGVXNW8B
+	 vHvDWqxh9telyW8VIWiFw9pdu284yihv7Z6JQMZcSaEKse81U3OHXd91bqKgXEFsqOknl
+	 fDRp4sPVsZTIEF8M0ZuogXEKrhvH48UF6UEYSApYHZ/yePYuN0EKScHnKty8RCjubvxDw
+	 MqEWeVebreLXqjJjaKgA4Ov8mqS7B8rg/hU4yRE0vW/R64IlbYigRtWIy3F9++e0JRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcI1sQsM;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMG8muOb;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74AEE606A321
-	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 21:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74AEE606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78226606A321
+	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 21:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78226606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zcI1sQsM
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so35908455e9.2
-        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 13:46:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vMG8muOb
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so1685645f8f.3
+        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 13:46:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798321574; x=1798926374; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798321576; x=1798926376; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VXqLOl8SAoOVy0CO1Mv9MmwXgHSSvW5iQWTTXzf4EQs=;
-        b=zcI1sQsMcWEWygk/S7e8OqHr91iGeEb9fIhb7CeUSjZnjYiunPMKdSTxIj+uOqgJ32
-         mNlLxLLrs4MeCPTHKIjEUHzcUzLd9yVWuD5PeLpk5ORmwMVEPMkfDzl8TEJxCPkUH3RO
-         qiQIKgqy4cA5D4Giby/5ZQCHHZLyHQgmz9FiPXqpHN8zLsp1c0PSjRByYfVP+ZsdMbfa
-         ngip+nDntzei9QKyTY7ZxFT1+8J7xoj+OVfCbQyAXzUOx8nfw43XkJcQcRqXr3zdOvAc
-         jNyXwK2X1J98lWbf9vC2j9cnnLLz+EQfMFPWkno3VO+z6F9R2OnT4FDGfoQ4qdJbiPEx
-         UzDQ==
+        bh=88KVnnxoe/gjSDig2BU481z9MFN+5rH8woHdyr2/pRg=;
+        b=vMG8muObYc0U0Sja/7ylCjBF+BOAm9fOpGTaAy/DIldP/nIzc1G+XgeZyQonipXmf0
+         YaFpb1nTpioRLprUDIDUDGD05IreKeKo/TN8FLPAYCaysaIfJsG8Sc53V+HBogCF0PMa
+         3qfPpZ8z5FAdD379PgK6mUs+VU6PEgGMWsWUHvZU7PjCDlf9tYAfQ+O/llYC7zdc6Icg
+         tt9mCBIvssofSYTm+FINQzYgQ5vlM2lAofOo2/Y1d2KF8YwSVo7engU2LUifOTQ8xa2U
+         KoiK5pcQ+2WcNnvSCib/rZtRmpViwZaHOoelspKqj7gx1rxBVOfKX70NZliY+IIc14gC
+         CQHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798321574; x=1798926374;
+        d=1e100.net; s=20260707; t=1798321576; x=1798926376;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VXqLOl8SAoOVy0CO1Mv9MmwXgHSSvW5iQWTTXzf4EQs=;
-        b=WGuCIzt535b3yZk4civwV2BjV5KiDGpMrYgnXv7MzIkv4QQZuP+I140ZxVGbTY7l/w
-         7+6U1sCNERUGa9fQG4KH2/DhdpgvC/asovYG4DNRAUklwyr+A+hf2pZBWel945cCbXKV
-         nf8ALVqUfvzyq9B5+m+iESmpb1PnIbY0IXosUsINkCgKdyTwhBRx7z1m2HS0jedqYE5F
-         spJxAuzEurKZYRklmmpe4faHBHLv6KH4FZRq2jEdgFYl9ZW3tJALtigBLFBxjD9siziJ
-         +Ywv+SA22sV+aQT2nSpVhCHl95acenPqB/nu9jRt5qByMVzbSEKeq/U0F8wD/mk9/r0T
-         d77A==
-X-Gm-Message-State: AB4q+uGEZVB6HkC3lrr/DsYnG9OhI/P0IVaSguK8Hb8vY0tT4Jgl6RzO
-	6lOtYzXrir7uVO2yS4lH6x3PnyOHbl9bclKfzdXvs3skaG+5ZEawNOPp
-X-Gm-Gg: AZFdTZd+/8tSTbiHdENX8umMeRG3PM62cI0hMlYQWuohKWvWRCTeHxihXT4/o0mxxUM
-	BtNi7rMUzqfoIFHzoyV4uN17rr6cphCva+qcfMhdP5D6FNCwWzMuPg1rQD0rLJEAKDzZRRdF6ko
-	JqSmHluiK+6d/Ac2YA7SHwnMCp+iDTPRSpEeddkNsMzOfuNbz+PPBz/9bFT4rwOlrS0sJJ5diYE
-	3FxWJm7Gm3YOqNAJifVuHhYc+tt3tydDXaeFeMyckJZC8Y9TlXNN66vJw0NlG3BIpJdbQQtvNYU
-	YXlUU7OXIb9KsoKOzpklzw54AEdp1xUY63kJUi86fOsBUPk73kU9vAc8VnOg3qmwYELLCudB94+
-	sfglEEdklXh03/D1e6IiAoXfexabYXY7JpL1Sgu857+S/w9l1zmtNXuRBF7fEK0DHhXJ/RZeQ+w
-	bqIm9+IccuKyoqra4+SbZYYfE1kPsz54Otdr0/a3do+cHJe9U9kF6oKQEiPLEBQYx2YAczVR087
-	Ffd0y0VLiBpxpKd4O97gxq7Sks/qhnZBauYBBxeOhs3/cW68xXeYD4X1C25v7gGpkVU31VEh+ga
-	fsAbQxgZfM+LZtwkgUrGpnijORty7YPp6CorGV1BI9dABuAqbYKMifKbgLD9UbJ/7TTlD0574+J
-	d2Ckp+EOhmnBw9hgWm4GnOK2YzYI=
-X-Received: by 2002:a05:600c:4e4b:b0:4bd:bf11:c3cf with SMTP id 5b1f17b1804b1-4bdcf8a0e7dmr246763565e9.16.1798321573777;
-        Sat, 26 Dec 2026 13:46:13 -0800 (PST)
+        bh=88KVnnxoe/gjSDig2BU481z9MFN+5rH8woHdyr2/pRg=;
+        b=y/89Pz1uz8+OSLEGROVoG4kl4Mz6dqkJYrZ1P/6dAMDRAORH+ZCRlSjVcjRtgIHl5q
+         9EJ/4Cpncif6zMW5WgwjsX9n6uMktyi7k0QSbTAXrNzkgY11gfpWIrslGf3FbKM/WjME
+         qDtoJZRV3aCjMODbSRnScEbdu6jDyZYrY+dMUrx2AITlNdQmlAUq6gk3Vbln6ag5Qq1Q
+         xUJmF9yO/DfGACuZrhrARlymNhs4eq8g+/0JNFCwFDmny0GsL2K6mV1RZ7ow+yuS5U0w
+         jB0rCwIbw9hDjgG+mz5lVIm5rDjGg2Wz9ygRgKGcW3f1H+67z9fjdK9QRrFUBoe042Gd
+         7/1A==
+X-Gm-Message-State: AB4q+uEJPhrOMLlR7IZOK7N4hOA6ijlM19upUKelMsYRarzLLSCKztrs
+	dJQBQVmyPpIGaRAkLr3z0MRUL+4rfbVfmBmqNoFL+85QrKR4TtUILcQN
+X-Gm-Gg: AZFdTZcTOckpVC3wKFfbt7oNbMtAlDOe2Meb+ix+aLgTfnDtfN6hOHuEIM4j7wHVSfm
+	/8Ib8I073cSfBE76hKkF8EKfmkOt3p/Xg9fK8iMDv8ZIgEfojtL5owbCxGSYe6DX3dT9EF0y2gL
+	C/kEIk6BCuTwnpbzDasiSjdUJofg0QTxqfF5bRqniywce1pf2stZ5rOKyx94Z5ltSXOmnuje1l5
+	xyBXihPlGQBnkW3Rtru3Mo7NEqCxIB1Np66HgVPGWwM0IUq21PDQiYp1fGqKRZsgYRfhR73U0Ou
+	4biwCM+Lc1R2vvhtX8We5enIWkf2kmw61K2wwCoSvo4zMGxOYbi1K3mq7f/+v2mkPBNrH6F/cUq
+	ST3LcLV+3KqYFF2WoqDUlG5eASxMIcBmsDTHVc6NeuxbcmGf9ETONnjdorNfQDgZHQ9E7V5+1sw
+	AOzlGtvaeHpJeBNRxm701OWi4GoZzm1RS0bUVyWaK/Jb7M3g+ttfOSPvh0bDDOvfixVI+JToX8P
+	qs29TkLx0ZBna4FUkVgclOy2b6RfW0ww9Aa/ww0dXB+vWucDdkFYq6D5UInEPf648zjL26eV+5M
+	ppXMyonQJm9iqaO4S8rqJA/WhmKuMUJLX0RDHmJdrFXkvPfxp2aI4X5YUnvYSLjbAjGM1h20KaC
+	WZ5azVlpis55FVlhxeuidrwiY278=
+X-Received: by 2002:a05:600c:64c8:b0:4bc:32b9:c413 with SMTP id 5b1f17b1804b1-4bdcf85bf2amr234850605e9.1.1798321575696;
+        Sat, 26 Dec 2026 13:46:15 -0800 (PST)
 Received: from [127.0.1.1] (p200300c8273c0500cf4bd438186579b1.dip0.t-ipconnect.de. [2003:c8:273c:500:cf4b:d438:1865:79b1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm48934374f8f.19.2026.12.26.13.46.13
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm367667175e9.1.2026.12.26.13.46.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:46:13 -0800 (PST)
+        Sat, 26 Dec 2026 13:46:15 -0800 (PST)
 From: Alex Novak <alx.linux.dev@gmail.com>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org,
 	rtl8821cerfe2@gmail.com,
 	luka.gejak@linux.dev,
 	christianshewitt@gmail.com
-Subject: [PATCH rtw-next v7 06/13] wifi: rtw88: sdio: implement flush_queues HCI callback
-Date: Sat, 26 Dec 2026 22:45:56 +0100
-Message-ID: <20261226214603.244693-5-alx.linux.dev@gmail.com>
+Subject: [PATCH rtw-next v7 07/13] wifi: rtw88: sdio: abort queue scan on 8723bs OQT timeout
+Date: Sat, 26 Dec 2026 22:45:57 +0100
+Message-ID: <20261226214603.244693-6-alx.linux.dev@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261226214549.244656-1-alx.linux.dev@gmail.com>
 References: <20261226214549.244656-1-alx.linux.dev@gmail.com>
@@ -101,162 +101,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-Implement .flush_queues in rtw_sdio_ops so mac80211 flush requests
-properly drop or drain queued SDIO TX frames instead of returning early.
+Return -ETIMEDOUT instead of -EBUSY from rtw_sdio_8723bs_wait_tx_oqt()
+so rtw_sdio_tx_handler() can abort the outer queue scan immediately and
+schedule a delayed retry rather than polling lower queues while OQT is
+depleted.
 
-Extract the drop path into rtw_sdio_drop_tx_queues(), which cancels
-tx_handler_data->work, frees SKBs on the selected TX queues, wakes any
-stopped mac80211 AC queues, and reschedules the TX worker if non-dropped
-queues still have pending frames.
-
-When draining, always call flush_delayed_work() before checking whether
-the selected queues are empty so frames already dequeued by an active
-worker cannot race with completion. If the 100 ms retry deadline expires
-(e.g. when an active worker pass such as the 8723bs OQT poll runs long),
-warn, cancel the worker, and drop the remaining frames via
-rtw_sdio_drop_tx_queues() so nothing is transmitted across a channel or
-key change.
+For transient -EBUSY or -ENOMEM errors, break out of the inner loop so
+lower queues are still attempted before scheduling the delayed retry.
+Keep rescheduling immediately with delay 0 after RTW_TX_QUEUE_MGMT.
 
 Signed-off-by: Alex Novak <alx.linux.dev@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/sdio.c | 121 ++++++++++++++++++++++
- 1 file changed, 121 insertions(+)
+ drivers/net/wireless/realtek/rtw88/sdio.c | 59 +++++++++--------------
+ 1 file changed, 22 insertions(+), 37 deletions(-)
 
 diff --git a/drivers/net/wireless/realtek/rtw88/sdio.c b/drivers/net/wireless/realtek/rtw88/sdio.c
-index 3742afcebaa5..a42836924eda 100644
+index a42836924eda..40cd0c8d72ad 100644
 --- a/drivers/net/wireless/realtek/rtw88/sdio.c
 +++ b/drivers/net/wireless/realtek/rtw88/sdio.c
-@@ -1712,9 +1712,130 @@ static void rtw_sdio_declaim(struct rtw_dev *rtwdev,
- 	sdio_release_host(sdio_func);
+@@ -796,7 +796,7 @@ static int rtw_sdio_8723bs_wait_tx_oqt(struct rtw_dev *rtwdev)
+ 		usleep_range(1000, 2000);
+ 	} while (time_before(jiffies, deadline));
+ 
+-	return -EBUSY;
++	return -ETIMEDOUT;
  }
  
-+static void rtw_sdio_drop_tx_queues(struct rtw_dev *rtwdev, u32 queues,
-+				    u32 sdio_queues)
-+{
-+	struct rtw_sdio *rtwsdio = (struct rtw_sdio *)rtwdev->priv;
-+	struct sk_buff *skb;
-+	bool pending = false;
-+	bool running;
-+	int q, i;
-+
-+	cancel_delayed_work_sync(&rtwsdio->tx_handler_data->work);
-+
-+	for (q = 0; q < RTK_MAX_TX_QUEUE_NUM; q++) {
-+		if (!(sdio_queues & BIT(q)))
-+			continue;
-+		while ((skb = skb_dequeue(&rtwsdio->tx_queue[q])))
-+			ieee80211_free_txskb(rtwdev->hw, skb);
-+	}
-+
-+	for (i = 0; i < IEEE80211_NUM_ACS; i++) {
-+		if (!(queues & BIT(i)))
-+			continue;
-+		q = rtw_tx_ac_to_hwq(i);
-+		scoped_guard(spinlock_irqsave, &rtwsdio->tx_queue[q].lock) {
-+			if (rtwsdio->tx_queue_stopped[q]) {
-+				rtwsdio->tx_queue_stopped[q] = false;
-+				ieee80211_wake_queue(rtwdev->hw, i);
+ static void rtw_sdio_8723bs_consume_txpg(struct rtw_dev *rtwdev, u8 queue,
+@@ -1903,39 +1903,6 @@ static int rtw_sdio_process_tx_queue(struct rtw_dev *rtwdev,
+ 	return 0;
+ }
+ 
+-/*
+- * A page or output queue shortage, and a failed skb expansion, are transient
+- * and leave the frame queued, so come back for it shortly. That matters once
+- * the mac80211 queue can be stopped: a stopped queue is handed no further
+- * frames, so nothing else would kick this work item and the access category
+- * would stay stopped for good. The remaining errors are logged where they
+- * happen and are not retried.
+- *
+- * After a management frame, restart from the highest priority queue so the
+- * join sequence is not held up behind a data backlog.
+- */
+-static bool rtw_sdio_8723bs_reschedule_tx(struct rtw_dev *rtwdev,
+-					  struct rtw_sdio_work_data *work_data,
+-					  enum rtw_tx_queue_type queue, int ret)
+-{
+-	struct rtw_sdio *rtwsdio = (struct rtw_sdio *)rtwdev->priv;
+-	unsigned long delay;
+-
+-	if (!rtw_is_8723bs(rtwdev))
+-		return false;
+-
+-	if (ret == -EBUSY || ret == -ENOMEM)
+-		delay = RTW_SDIO_TX_RETRY_DELAY;
+-	else if (ret == 0 && queue == RTW_TX_QUEUE_MGMT)
+-		delay = 0;
+-	else
+-		return false;
+-
+-	queue_delayed_work(rtwsdio->txwq, &work_data->work, delay);
+-
+-	return true;
+-}
+-
+ static void rtw_sdio_tx_handler(struct work_struct *work)
+ {
+ 	struct rtw_sdio_work_data *work_data =
+@@ -1944,6 +1911,7 @@ static void rtw_sdio_tx_handler(struct work_struct *work)
+ 	struct rtw_sdio *rtwsdio;
+ 	struct rtw_dev *rtwdev;
+ 	int limit, queue, ret;
++	bool retry = false;
+ 
+ 	rtwdev = work_data->rtwdev;
+ 	rtwsdio = (struct rtw_sdio *)rtwdev->priv;
+@@ -1962,14 +1930,31 @@ static void rtw_sdio_tx_handler(struct work_struct *work)
+ 			if (ret > 0)
+ 				break;
+ 
+-			if (rtw_sdio_8723bs_reschedule_tx(rtwdev, work_data,
+-							  queue, ret))
+-				return;
++			if (rtw_is_8723bs(rtwdev)) {
++				if (ret == -ETIMEDOUT) {
++					retry = true;
++					goto out;
++				}
++				if (ret == -EBUSY || ret == -ENOMEM) {
++					retry = true;
++					break;
++				}
++				if (ret == 0 && queue == RTW_TX_QUEUE_MGMT) {
++					queue_delayed_work(rtwsdio->txwq,
++							   &work_data->work, 0);
++					return;
++				}
 +			}
-+		}
-+	}
+ 
+ 			if (skb_queue_empty(&rtwsdio->tx_queue[queue]))
+ 				break;
+ 		}
+ 	}
 +
-+	for (q = 0; q < RTK_MAX_TX_QUEUE_NUM; q++) {
-+		if (!(sdio_queues & BIT(q)) &&
-+		    !skb_queue_empty(&rtwsdio->tx_queue[q])) {
-+			pending = true;
-+			break;
-+		}
-+	}
-+
-+	scoped_guard(mutex, &rtwsdio->irq_lock) {
-+		running = rtwsdio->running;
-+	}
-+
-+	if (pending && running)
-+		queue_delayed_work(rtwsdio->txwq,
-+				   &rtwsdio->tx_handler_data->work, 0);
-+}
-+
-+static void rtw_sdio_flush_queues(struct rtw_dev *rtwdev, u32 queues, bool drop)
-+{
-+	struct rtw_sdio *rtwsdio = (struct rtw_sdio *)rtwdev->priv;
-+	unsigned long deadline;
-+	u32 sdio_queues = 0;
-+	bool running;
-+	int q, i;
-+
-+	if (queues == BIT(rtwdev->hw->queues) - 1) {
-+		for (i = 0; i < RTK_MAX_TX_QUEUE_NUM; i++) {
-+			if (i == RTW_TX_QUEUE_BCN || i == RTW_TX_QUEUE_H2C ||
-+			    i == RTW_TX_QUEUE_HI0)
-+				continue;
-+			sdio_queues |= BIT(i);
-+		}
-+	} else {
-+		for (i = 0; i < IEEE80211_NUM_ACS; i++) {
-+			if (queues & BIT(i))
-+				sdio_queues |= BIT(rtw_tx_ac_to_hwq(i));
-+		}
-+	}
-+
-+	if (drop) {
-+		rtw_sdio_drop_tx_queues(rtwdev, queues, sdio_queues);
-+		return;
-+	}
-+
-+	deadline = jiffies + msecs_to_jiffies(100);
-+	while (true) {
-+		bool pending = false;
-+
-+		scoped_guard(mutex, &rtwsdio->irq_lock) {
-+			running = rtwsdio->running;
-+		}
-+		if (!running)
-+			return;
-+
-+		for (q = 0; q < RTK_MAX_TX_QUEUE_NUM; q++) {
-+			if ((sdio_queues & BIT(q)) &&
-+			    !skb_queue_empty(&rtwsdio->tx_queue[q])) {
-+				pending = true;
-+				break;
-+			}
-+		}
-+
-+		if (pending &&
-+		    !delayed_work_pending(&rtwsdio->tx_handler_data->work))
-+			queue_delayed_work(rtwsdio->txwq,
-+					   &rtwsdio->tx_handler_data->work, 0);
-+		flush_delayed_work(&rtwsdio->tx_handler_data->work);
-+
-+		pending = false;
-+		for (q = 0; q < RTK_MAX_TX_QUEUE_NUM; q++) {
-+			if ((sdio_queues & BIT(q)) &&
-+			    !skb_queue_empty(&rtwsdio->tx_queue[q])) {
-+				pending = true;
-+				break;
-+			}
-+		}
-+		if (!pending)
-+			return;
-+
-+		if (time_after_eq(jiffies, deadline)) {
-+			rtw_warn(rtwdev,
-+				 "failed to flush sdio tx queues, dropping remaining frames\n");
-+			rtw_sdio_drop_tx_queues(rtwdev, queues, sdio_queues);
-+			return;
-+		}
-+
-+		usleep_range(1000, 2000);
-+	}
-+}
-+
- static const struct rtw_hci_ops rtw_sdio_ops = {
- 	.tx_write = rtw_sdio_tx_write,
- 	.tx_kick_off = rtw_sdio_tx_kick_off,
-+	.flush_queues = rtw_sdio_flush_queues,
- 	.setup = rtw_sdio_setup,
- 	.start = rtw_sdio_start,
- 	.stop = rtw_sdio_stop,
++out:
++	if (retry)
++		queue_delayed_work(rtwsdio->txwq, &work_data->work,
++				   RTW_SDIO_TX_RETRY_DELAY);
+ }
+ 
+ static void rtw_sdio_free_irq(struct rtw_dev *rtwdev,
 -- 
 2.56.1
 
