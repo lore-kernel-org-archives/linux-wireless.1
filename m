@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.120.85.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798300172;
-	b=AdKOwu9hYydS9RWwY96zjv8IDVv3UnIfxLSkkVHAeEqNuSSlHfs+O9iAs+jbdnCeqQwP
-	 eOoaNHzrBS2+iJa64ilEdYxSUUW01YwYtwt2D7Q+ejQcvZeTTXfulZElZCn1peNfPUjRV
-	 I2IxnUBeCiLCvq/6odSephyPRePWcI9iOxoEEiH+5v+v/P2T8smyW0yTXuzrzw5s9OD3d
-	 KYkRopdLuEssNSxSBu39yyviZP0PnpVTqlNuOqdRSI1zzPr0vwSYUbFvEmFgZhOSqd5dY
-	 IXYGoaRDFG377MHwu5rf2jyvZGT1d4Deinpwxq3CF2DRn8sFd3otg8PqSXLMiE546jA==
+	t=1798303154;
+	b=YJjQN3zI19dLv53XMBemonB+qbv/gcQaXic3RTa87qUasm8iJbyTmzSPd2NNZi6GMEzn
+	 NCxQK6NGQUSPhIqtPD1QZdmbKZLNLpmAghtiybGw+in4ljeuhtZb0ZML8Hggx0ztntpyw
+	 9OOsVuEHw2zUz7xzHpykWAWLOiHl3ruYFOul9ugFYDTna42v5NaTc77kNeLboCJVwO3NM
+	 /km97sbomjTPuBnM3UtsT7LRfT45smDNh1jS0MkBL3uizlQvcbz+lD5rTnV4nxqz1l62C
+	 u6P00iaQpHJE5uTFw8OexHW7ADicVXhA5q5YmaPRFrpU3BwN53v4eK2dPExbJ36O5WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798300172;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=AkcFLMnCewqLhOsnsGb6eyymHyS81/5Kwhl7QKt9Tqc=;
-	b=ym8q0UJ+zIwgpdGTiuzI1VTK8VZb5/fmPMNvipiHLjmIb4/OulDrKI3TwFFlOerZZ5dR
-	 /633D93qhHL9R5dS1kbuDDzFwk6Wtpy/+iYmQ5evb4y3J07tf+iq6BYr4DvUg2HIz3+vQ
-	 Ae7oUQRaSTBSL9KxinISVRzOYU9UX0152s0jQEjz5y0oImWFgx+vov99v9u95tpkAHPvg
-	 Zs74kMGOOBTzj0729wvi5SJq+uQHOGOE4u092UMo9tsEbpVy7pVXOxpqyXS+l/wXSxX0g
-	 MbOdIQ9rfwyB1dSlwqynyymLmLkXLiSn66VAAiXV8jwu/DhEbydtHaISi0LyForzhdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798303154;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Message-ID:
+	 Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Report-Abuse:Feedback-ID:X-smtpcorp-track;
+	bh=78Oy5IltoiryFd6Y4x8C+IQ7aywsfqsgk9bNw7rsa30=;
+	b=ylkkzZjInuqeLG7h0x/uNyneV/SHcewVGGsKFo9zvGPNoOuD9DICmG6rukVrdOmXhVgH
+	 H6QFalnhgIxuESpCv1xFF8CD5dqwg5qzg3vtvM0XR+F31NzYjNwxhHQh7jEAGqn+Cv8dj
+	 rrGUw1lT2rup0g6LBOSCFxZ2k+SBfRc8ZQhEVF7ZHI75eoI/6244jeun7I2Yxb3QoyiZ5
+	 oV1VAMgt8zx7u2uT3P//8ITBXGqNWMKfrnmGTBvKRDmXJsIAgX2Od1G+9uS3cuB7FGmje
+	 RuCMVdy/aCL6pZvUSeAm0ERtPh/TFTasTl6fHKHftzGh3OMh5pZqT7bpB2MUGun9A/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=justthetip.ca;
-	spf=pass smtp.mailfrom=justthetip.ca;
-	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=tUxuulxT;
-	arc=none smtp.remote-ip=95.215.58.44
-Received: from out-44.mta1.migadu.com (out-44.mta1.migadu.com [95.215.58.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=seagle.sh;
+	spf=pass smtp.mailfrom=em1395785.seagle.sh;
+	dkim=pass header.d=seagle.sh header.i=@seagle.sh header.a=rsa-sha256 header.s=s1395785 header.b="Ful/4sAO";
+	arc=none smtp.remote-ip=158.120.85.235
+Received: from e3i491.smtp2go.com (e3i491.smtp2go.com [158.120.85.235])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFFE606A31A
-	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 15:49:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DFFE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D21C606A31A
+	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 16:39:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D21C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=seagle.sh
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=em1395785.seagle.sh
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=tUxuulxT
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=xacwkZ10Ppj2I/u2mydyrkK+Dxk2K+zgXpl9MRHR008=;
- c=simple/simple; d=justthetip.ca;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798300169; v=1; x=1798904969;
- b=tUxuulxTorqzNnwXgM5xKm/IMTCNJ7PqWOrHd+Tjq5USFNcXlO95S56sUdLqdRVxDA0m3h5Y
- 9EuCeluVDT8PqVfGiykOZhbV6jCLKJgJB7xU9bRIlKsBegAzd4YwlOwdalB+KVru7ccWZZUib7n
- TbK4nTb47R1i1JcISQgEF4kpAGoVCd4zF7q+PI/pgKkIK5/ctwBZT2taTwNCZVtXrD83zyVOpCZ
- oxTmx94wAz4pkc2tq1BY81SGV+c4S2nzfrILWQS8pM1G7s7vYD5Nsq45IJeaf4kHBuoN74n8x4s
- 4LGqLMWRVHh6xEEu9meGnhiXdzVckIjCcMqJId8KtGFaA==
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 6ed3a74a45a1acad;
-	Sat, 26 Dec 2026 15:49:29 +0000
-X-Mizu-Trace-ID: 6ed3a74a45a1acad
-X-Migadu-Flow: FLOW_OUT
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
-To: Alex <yyc78573@gmail.com>
-Cc: moosager <moosager90@gmail.com>, Felix Fietkau <nbd@nbd.name>,
- linux-wireless@vger.kernel.org
-Subject: Re: mt7921e: failure to reset causes network drop
-Date: Sat, 26 Dec 2026 08:49:23 -0700
-Message-ID: <179830016305.6275.4296463027592566375@justthetip.ca>
-In-Reply-To: <4f6060cf-9b99-495e-af4b-5f3b1bb29d0e@gmail.com>
-References: <20260914212726.15728-1-lucid_duck@justthetip.ca>
- <4f6060cf-9b99-495e-af4b-5f3b1bb29d0e@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=seagle.sh header.i=@seagle.sh header.a=rsa-sha256 header.s=s1395785 header.b=Ful/4sAO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=seagle.sh;
+ i=@seagle.sh; q=dns/txt; s=s1395785; t=1798303146; h=from : subject :
+ to : message-id : date : list-unsubscribe : list-unsubscribe-post;
+ bh=78Oy5IltoiryFd6Y4x8C+IQ7aywsfqsgk9bNw7rsa30=;
+ b=Ful/4sAOwiUk/Y9Ux5MoPpudBs/RNqdFePETUXFJAyMRNdSDP/nS88SFA14tSuzf9sNAA
+ GJ/NeSHGxafbXy/Q3HEn1q+fhmihnDuU3GQkyXbJi2/Jw0sgE0A0BRzvuHo/T7mPrjDDktE
+ 3LUPUYF2Lr3Pc3ADf3+yrsrDKtg/VdOl0n93pSCG6F84zjdUVYyun3wRw2PSexAj1nHrbr/
+ TmzLZx0nwWwUKgyXLD2kiD48OHbAhXWbtWrPrN3OLBuUOGltykvar2dTxFj7LKTv5qUIg4E
+ 2+RrSmJM3H7ixoy2cUILNRaZcI/wnsSgAVewXk+AUCEHFHURcB/rSf9L3fIw==
+Received: from [10.195.252.175] (helo=jmap.seagle.sh)
+	by smtpcorp.com with esmtpsa (TLS1.3:ECDHE_SECP384R1__RSA_PSS_RSAE_SHA512__AES_256_GCM:256:SECP384R1)
+	(Exim 4.100.3)
+	(envelope-from <marc@seagle.sh>)
+	id 1xhUnP-FnQW0hQ0lFz-AuSQ
+	for linux-wireless@vger.kernel.org;
+	Sat, 26 Dec 2026 16:39:03 +0000
+From: <marc@seagle.sh>
+To: <8847444@proton.me>
+Cc: <ath11k@lists.infradead.org>, <jjohnson@kernel.org>,
+ <linux-wireless@vger.kernel.org>
+Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails to start (-110) with
+ linux-firmware 20261224
+Message-ID: <my4n94fg.4a2d8c5e-9d2c-4544-ab3b-13b317964966@seagle.sh>
+Date: Sat, 26 Dec 2026 16:38:51 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -70,33 +66,26 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+X-Report-Abuse: Please forward a copy of this message, including all headers, to <abuse-report@smtp2go.com>
+Feedback-ID: 1395785m:1395785arSYWOr:1395785sb3gs2wph9
+X-smtpcorp-track: 6tn9sws5hIeX.hIijDu91o3mh.ydTw8goR3Sz
 
-Alex,
+Hi,
 
-> Has anyone investigated this ownership handshake failure on MT7902
+Same problem on a ThinkPad Z13 Gen 1 (21D2CTO1WW, BIOS 1.81), also with
+a QCNFA765 (17cb:1103, subsystem 17aa:9309), kernel 7.3.10-6-omarchy.
 
-Not on an MT7902, I don't have one. An MT7922 here has been stuck with
-the same probe error four times. Three times, pulling the power cord
-cleared it after reboots and a normal shutdown had not. The other time
-the cord didn't help either, and it came back on a later power cycle.
+With linux-firmware-atheros 20261224 it failed on 3 of 3 boots, one of
+them after a full power-off. Going back to 20261124 (3.6510.41) fixed it
+on the same kernel.
 
-I'd try that first. On a laptop that means the battery too. Full power
-cut and wait before re-powering.
+Original report:
+https://lore.kernel.org/all/5dB86jzHVaQqwIvjc09ZUpVcHfGi-VhnA3-BG9aVipSRjds=
+4HXSgKpXZmQFj2cgkay70XfH8QHRcna6HSrtUjPfMCdjYQjlp-m46RGIP5VA=3D@proton.me/
 
-> pointers on how to capture the register value
+I'm happy to test a fixed firmware. (Drafted with AI help.)
 
-The driver already has a tracepoint for it. As root:
-
-	modprobe -r mt7921e
-	modprobe mt76
-	cd /sys/kernel/tracing
-	echo 'reg == 0xe0010' > events/mt76/reg_rr/filter
-	echo 1 > events/mt76/reg_rr/enable
-	modprobe mt7921e
-	cat trace
-
-On a working MT7922 it starts at 00000004 and ends at 00000000. If yours
-stays at 4, the firmware hasn't let go. ffffffff would mean the card
-isn't answering at all.
-
-Devin
+Regards,
+Marc
