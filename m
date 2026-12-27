@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798404777;
-	b=CMN8fAOiLpgWu4f17mfSh9wkHa/BokC+rBXFRgVOvltFOQo6wDN+UpV6uDOGhtZns5Xa
-	 jWIm41qA6vID9PSs7tpe08ybhqMRtwmff3tWw/8u/cnJBQJ1oFkDLbeUINk/rarIrI0uT
-	 KpPwY9ss0fFZC5nWgSLt7AUTk2njcf13pdzr0ArK9TbS03SK95YiR85DnMZbzJAWL9bNd
-	 bBkikcriW9iWAb3iRCvWV0Z98WlWgfntbjbsMu/fk3QqyofaMSqeYjAZCCkQHzIpXhGPF
-	 E8Es1Ob6yN3DQZG/ySWdlR1F3prI3yTfRHXiVP131vNRJU+FHgi5iobnLiTCw0wkEcw==
+	t=1798405162;
+	b=E+5QhPGeJdfnRdxTC0Bl5jU7v7oTWbZSEEY1FPa0hsuzmnQ5+JsA4ltN45389PrDwL6A
+	 gFG3CTyUlCBUlrmMFi+KdjMcHuXStovJzZHej4XJw/3VcAH8FCY7nCLSMxjwlN/Cxiz9B
+	 NgKW2uogKJpvb9UoMgibEYoeibi+xblsVfPNIpWqLsQGZjSlMYRj0Vqg+w5QFPyZHkYvW
+	 dtnd0Jw/g7vQC5aR04YWHDxwZmD62rv6XALacwdh3NUoKAFa9/Tk5gLva8FVkHiLXEdBR
+	 0JMtHTrwvJzm0x5WOQ4i8NbwWAlkjP1UVnBHdPZcgn+J9Whu7rMwrc2CfJfRoKE5RCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798404777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798405162;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=il+Tc5uIw4nqV3mI+GmkqVz6sI1bdvnHA0SzmY14UaI=;
-	b=rtkZT+BUO+Tl+rj5MzNqFLDYAyRooPinLegZDvjhZ5Du7c0rBzoUaHIfzWspVLPXeGPL
-	 K10mCHq60Wx7IdcsAK1eCozmKYg7XnGf2TsrMCnRD9yBs/fLvRnQpYuGEux5QNlo1N8pp
-	 3AIDFXpsLUATjg5YEdEVf5CsO8DQ+IcwCDbmvifVApQHwLvITr4GU5LxNi34QdRoYlalM
-	 Twr1Ezz34mHv5Hd9UdxROJqk6Ki2ZYan0H118tmTFz5czs0Iqhmq4HmTrAAnriBqG3KwG
-	 Sy8ffByFKxYTLFklv7WNZA6o8RCuXHqjICGr/1tpdO6gLEgo1s1RE3s6xLLWkVdISDQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ti9x33ZxkccJuPNMn/wst8qgmVNyWST5yBLRll5OmYo=;
+	b=rwdphi0Lgdk60Iz/CNhatVf72wH5x0sc54xa0gDsI3DEwghB3VreGVtJT40YrQVBrHSe
+	 3pK45Ccxv0kwvrhFVYuIdb5heSBzUQOfKmHXsWiMztt2OPnNlCgmDxgUBoOUZY4oTMBJr
+	 50tVGLT48I8B1/0Yl4vEtGxF0TL+T0S4wvM8lYlCMUWF98lSeh6EeFPUbxj/tjRAvUWU6
+	 4v11w4uUUWvtHZrowy+a+tmJ09dfcUujb0MaaKN7Oyihv/E/xlHoYF94EseBsL6+SvuFs
+	 DZsZfmyhrLlDWL/86TFOM/ZS7DNfnd0WAfxqP5nyo2AZCUER7GRSGWA+WZDLcIshzeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fSFGqeS0;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3Ycm8w;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BE4606A31F
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 20:52:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BE4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB7F4606A31F
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 20:59:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB7F4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fSFGqeS0
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33fb4680717so8266951eec.1
-        for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 12:52:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xl3Ycm8w
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c33b8374ceso29627111fa.3
+        for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 12:59:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798404776; x=1799009576; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=il+Tc5uIw4nqV3mI+GmkqVz6sI1bdvnHA0SzmY14UaI=;
-        b=fSFGqeS0Va0paqoQlIELM3OXVB1dswCucKozqdUtSXEPILPeaoV8DfrTKrQJKMJN8Q
-         6hownBic4avGrQOpivlGu6ea/w8vRGWN9nmSNHQr7YyGrR8JnM4irShY1tRXg4tANLC0
-         FrX+DW9hqTxqW1LAryFP+eCptr6QqNW6kGXcXLnt9+mI4GvNbMGd+PC4JCOJlDrsI60d
-         zsUdbn9RtgwYYqB3U48gtmAXrXgfqRy2XneFsFe6h8TFDsKBmEd8PiisJGLsmEngCas3
-         J7cDHux3qcPbTqFmZPBuCqQs4WolSvX22l9byn+/6TARH0hyhNVgjTXJUEyfeswmXSaB
-         n+LQ==
+        d=gmail.com; s=20260707; t=1798405160; x=1799009960; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ti9x33ZxkccJuPNMn/wst8qgmVNyWST5yBLRll5OmYo=;
+        b=xl3Ycm8wUe/i+ZsGLOXIRBzc4lZJkjtWKCT297/AVYDWLvpwOVp6aTYI++QcVGReII
+         LB0Tb+3FbOkr+M1olKIgUHeqbK67zVUVOGU4+Ww4ACZaYYmPrzVqdtFGmQmnkY9grrBu
+         fbGz6p7UKr9E8gDn20X6mYy0mnmEfw2CbCaCeIL8M/ToDAOvfThj0IX+CXCWPsH6WYiM
+         W8MAlfGwLdNB9o4iRstFJ3UBS7eyoGnQbwQgF+z2EU2mhIUzpb6sVHWVcS5jS/LB/Km6
+         bQ5sg9g3eUxCQiuP0N+X6XqYGM8mhDNn+z0GatzG1819EGr7pIzZvFxvW+Vy5tnVbMNJ
+         4iFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798404776; x=1799009576;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=il+Tc5uIw4nqV3mI+GmkqVz6sI1bdvnHA0SzmY14UaI=;
-        b=fzVFBGI+gkXVvAiiNd42OIftu8vAPjBR6Hz6TlA9uEiQRTB7A4344/YfYElIzP3S9/
-         QriubvSra4z1a3kbDAEkNatbxN8Ua56LmOYUDtWJuweHANXprR12jYttnC80LBs4qC8z
-         8HCZwS8hGWupFuwAD0BIFBeRF7BoTLURyoNSFnHDSe4+a27IdxQNXrhi1uIZ7ZZZAtSG
-         uG5s5XeQ1aOTHPtSDy9nAPBC1XH2p2UPC6gxagRR2sOuPzrJvVQvxdhzZzdLSRyjgK49
-         O2DEuuShWzq2KMs1188lYqfZ+hV4NnBBYe2z8LNVNT53ddiYFdJVLBocYq37JI5O9LTt
-         23DQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwW6nTczb6C2CLLhCRJ7CDL+HIyWbkh/7FsLrpq4bXzvtUuedZ3sCYumHtrA2xKioS+BWk6AMUJc8O1vLsoA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEujka3Sc+opPugvwSoqoRYr0ScssOFCWHpPkTY7Uj/IVLWeyEI
-	a9MkV29NNYjrQ6wTg+StE0tGQ6IjQYvulXTVhv1JU60iAerYJ0NC5pHS0IxDdDBEHfo=
-X-Gm-Gg: AZFdTZcd4UqrZbjIXDaNqxbAQslBwpk2PMugSBUw4OcbxsxglhICkWHuLBYTbugBI0V
-	yctTOFw/fZdf5opPez/5QubchTjFxUB1vHTUYJ+DrvR+G+ART/zMUa6IifAuUSG0ZZvogqjTiDg
-	USKp6BGS3T8qP/kiY445qMPr48ctwRuY3rkmQSmYRlzdmZLQhLVwNY+xsefTZSp9+nyonDtDZzv
-	x2mvXtrxA//WfeJjoOkoF17yB1IYN6OdPlb4hOX9Vw0srEKwivNJJLxNbRvuIM0FIeTlW5XADDk
-	5N1JeNJpd7dbo4mlqmwW96Kuxprqprw0rHpHO9zuyUgsFuvNsJk8ZI6qv5upqg637Vaxsf6D+7/
-	QSATNNAjn3eMxD8myk9aN1FXqSz8i466/PxoboB0O8WAQo79WghpEKycFdp8fKDVlUBlt7pnp6k
-	JKrCGQXUmHOFJbZxWe/DqonhfRUYeq9RhAh8/BZ7ayYhnFHIMPMGbDjuge/6p/bjkOw6kbG/kps
-	9bLjepXLJ77bttrq43fDQkKGpQvvCvZyZXKk27Yc4h3priNNKmtPNnesQyi6hP5Ez5Z2W3xhaM5
-	LigaXtqD+/9cVqZksSK0Fq87xXqeKJvzCAVjmasIEmdKcxvYQSm4IO63ps73
-X-Received: by 2002:a05:7300:2383:b0:389:acac:40f1 with SMTP id 5a478bee46e88-38b27b00d42mr26754700eec.29.1798404775978;
-        Sun, 27 Dec 2026 12:52:55 -0800 (PST)
-Received: from [192.168.0.108] ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm42630613eec.8.2026.12.27.12.52.52
+        d=1e100.net; s=20260707; t=1798405160; x=1799009960;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ti9x33ZxkccJuPNMn/wst8qgmVNyWST5yBLRll5OmYo=;
+        b=tax2nf03NAzHXX+vHbV7pKLpw+nkZezVzAHLAXA+C8twWv9dS6gWpEBuHPVh9LdYPS
+         RBuDjJLQ1SUhenZBpw+6ovNbzY8RC647ohlGO0EJB+fx2gojJ1oOiZNLqJ43bu8hgheA
+         Q9Y9MiAleQTSOIH+jJ1y2i0swSmeAcueLdKs9bsGwCh45fwDUBxg7tTPeXzhHt8m1bWx
+         f3evLNDHzakdBn0bJ7fnn5M7mRgVj2MWer88OqAgHQOHnCvbW6fHXiBX3FaDwGIq4LIg
+         Sz1XTw+BwT4op/GGkLUBDcddauPpzJFcDIRLRQj15nPB9Ifuww0ctkTiNwRJl6K0NiLD
+         zK2Q==
+X-Gm-Message-State: AB4q+uGB/9hFukTAYW0/rWvXLIIyGQlrUT8tzm6rTGz6ipyEGYVr6Kzi
+	ZrN2I9ni4PAqmY0PS9IETvNICF8gvBeboOWihmMnCsSgWYzkdYFWaNGswPmE8bMD
+X-Gm-Gg: AZFdTZfn0DP1HlQDiJUV62qBteokA497IZNe5U+jBNVaeBxGxNYK+34ufuRe+O8Nh7z
+	gsY+Ioji5VTep/K1k9I9ZYfgjrrQ6qNXSA4673mjKAGkS5Anp1GXseL9CKwTPMuG8W9HsOjWcNe
+	2nXP7lvnrXL8rrXfF5GoFnRwFQwYshWYtLRGYwFlduuvo8dzyDMbl4xMIQK/camcwZVpKMwFKgG
+	bR0OhINpabUbdpvdPFkneXeyrqZa/7HKBwgq5dJgSLzQMzVEA4skVBiYU55+KlxQQmpaJn617wu
+	RfeG9mMQmnQmSrjaEk9OMxlFMsnwjZOcxigsNkWIigq8ilcUvxYr6XKUs3FUUlnXy3Di5GgQCoJ
+	6eVsUztSosgOhR8Z+BOPMvClch6NU3TZqGfm4tRU13y6qoRm95YzMIY2K4fMhK7IJR/qSUHWG3H
+	1IluuN+cl0FGPcMSiytaCp2BIcA8y9TF70IRkoG48PStYpHehQ39ZeLBtW7rUYhINYzS3ztgsag
+	ZMFmPpc8sqVpv+rzZ3hM8kxMQ9ccoa3UGnGp5i6enxMoJ9Cm9PjxdyrduP2B6tBr28Zp27zkYPM
+	8hlFiKviPSpE+BQKnO4+uB7SSb9Gkyoo2sqy+UhDI+mzwfbeu3vOQayh1QGValMIVkoKFfjojdV
+	lAR3J+hdO8vem
+X-Received: by 2002:a05:6512:b85:b0:5c5:dfe4:fe6b with SMTP id 2adb3069b0e04-5c5dfe50056mr1397087e87.1.1798405159690;
+        Sun, 27 Dec 2026 12:59:19 -0800 (PST)
+Received: from NB-PW0860Z8.ptsecurity.ru ([185.169.100.78])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d8c3764fsm1963856e87.20.2026.12.27.12.59.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 12:52:55 -0800 (PST)
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Sun, 27 Dec 2026 17:52:50 -0300
-Subject: [PATCH] wifi: ath10k: snoc: always disable and enable the
- interrupts
+        Sun, 27 Dec 2026 12:59:19 -0800 (PST)
+From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: read the frequency offset as a signed value
+Date: Sun, 27 Dec 2026 23:59:16 +0300
+Message-ID: <20261227205916.6023-1-i.t.akhmetshin@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,99 +93,39 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-ath10k-snoc-irq-balance-v1-1-5ccd6928317d@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ6CMBBA4auQWTtJ25Tx5yqGRSmjjJoiHSAkh
- Ltbdfkt3ttAOQsrXKoNMi+iMqQCe6gg9iHdGaUrBmccWeeOGKbemidqGiJKHrENr5Aioz+T78h
- SfSIDpX5nvsn6O1+bv3VuHxyn7w72/QMcU48sewAAAA==
-X-Change-ID: 20261227-ath10k-snoc-irq-balance-4964d6165860
-To: Jeff Johnson <jjohnson@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: Douglas Anderson <dianders@chromium.org>, 
- Casey Connolly <casey.connolly@linaro.org>, Kalle Valo <kvalo@kernel.org>, 
- Kang Yang <kang.yang@oss.qualcomm.com>, linux-wireless@vger.kernel.org, 
- ath10k@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Fabricio Akio <fabricioakio@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798404772; l=3166;
- i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=V7SHXZ2g6vdZCBbQJw0p4roP8MGlgSQfiFVroA85+FA=;
- b=V3oNW4Ov+TIja7lQn1T3oMLviJUmxuL+4wiGKrAu5yCoLfHGOA/3QnxYWOVYbVA4qUImyfJrm
- ripYmrRg7klAgfFyCp06/Of1bgk8OmFlvzkS1o25JagnCBp+pn9f4QH
-X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
- pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
+Content-Transfer-Encoding: 8bit
 
-When the modem restarts while the interface is down, bringing the
-interface up fails, and so does every later attempt:
+The PHY status reports the carrier frequency offset of each path as a
+signed byte, but path_cfotail[] is declared as u8 and is widened to an int
+without a cast to s8. A small negative offset therefore turns into a large
+positive one: -3 (about -7 kHz) is read as 253 (about +617 kHz).
 
-  ath10k_snoc 18800000.wifi: failed to connect htt (-110)
+rtl92ee_dm_dynamic_atc_switch() trusts this value in station mode and moves
+the crystal trim to its maximum, away from the frequency of the AP.
 
-ath10k_snoc_hif_stop() skips disable_irq() if ATH10K_FLAG_CRASH_FLUSH is
-set, and ath10k_snoc_hif_start() skips enable_irq() if
-ATH10K_SNOC_FLAG_RECOVERY is set. With the interface down the interrupts
-are already disabled when the firmware goes away and the driver sets both
-flags, so the next start leaves them disabled. That start fails and its
-error path disables them once more, so later starts fail the same way.
+Cast the value to s8.
 
-A restart without a firmware crash, as from debugfs, sets only the first
-flag, and each interrupt then warns "Unbalanced enable for IRQ".
+Found by reading the code. Tested on a router with an RTL8192EE
+(big-endian MIPS, Linux 6.18) as a station, together with other rtlwifi
+fixes: the connection is stable.
 
-The stop skipped the disable because it used to write copy engine
-registers, which must not be accessed once the firmware is down. Since
-commit 170c75d43a77 ("wifi: ath10k: Don't touch the CE interrupt
-registers after power up"), ath10k_snoc_irq_disable() only calls
-disable_irq(). Drop both conditions.
-
-Fixes: 170c75d43a77 ("wifi: ath10k: Don't touch the CE interrupt registers after power up")
-Fixes: 1650d32b92b0 ("ath10k: snoc: fix unbalanced IRQ enable in crash recovery")
-Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 ---
-Tested on a Motorola Moto X4 (SDM630, WCN3990, firmware
-WLAN.HL.1.0.1.c2-00498-QCAHLSWMTPLZ-1), on a 7.3-based tree: after a modem
-restart with the interface down, bringing it up failed in every boot
-without this patch, and with it Wi-Fi associates again. The unbalanced
-enable warnings after a restart from debugfs are gone too.
+ drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Patch 1 of Kang Yang's recovery series [1] fixes a separate problem after
-the same modem restart: the next firmware crash is not recovered.
-
-[1] https://lore.kernel.org/ath10k/20261201-recovery-v4-v5-1-f980968eec16@oss.qualcomm.com/
----
- drivers/net/wireless/ath/ath10k/snoc.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath10k/snoc.c b/drivers/net/wireless/ath/ath10k/snoc.c
-index 356d9c61d5a7..1593e4c6c550 100644
---- a/drivers/net/wireless/ath/ath10k/snoc.c
-+++ b/drivers/net/wireless/ath/ath10k/snoc.c
-@@ -925,8 +925,7 @@ static void ath10k_snoc_buffer_cleanup(struct ath10k *ar)
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+index 658591b..9652da6 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+@@ -191,7 +191,7 @@ static void _rtl92ee_query_rxphystatus(struct ieee80211_hw *hw,
+ 		if (bpacket_match_bssid) {
+ 			for (i = RF90_PATH_A; i <= RF90_PATH_B; i++)
+ 				rtl_priv(hw)->dm.cfo_tail[i] =
+-					(int)p_phystrpt->path_cfotail[i];
++					(s8)p_phystrpt->path_cfotail[i];
  
- static void ath10k_snoc_hif_stop(struct ath10k *ar)
- {
--	if (!test_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags))
--		ath10k_snoc_irq_disable(ar);
-+	ath10k_snoc_irq_disable(ar);
- 
- 	ath10k_core_napi_sync_disable(ar);
- 	ath10k_snoc_buffer_cleanup(ar);
-@@ -941,9 +940,7 @@ static int ath10k_snoc_hif_start(struct ath10k *ar)
- 
- 	netif_threaded_enable(ar->napi_dev);
- 	ath10k_core_napi_enable(ar);
--	/* IRQs are left enabled when we restart due to a firmware crash */
--	if (!test_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags))
--		ath10k_snoc_irq_enable(ar);
-+	ath10k_snoc_irq_enable(ar);
- 	ath10k_snoc_rx_post(ar);
- 
- 	clear_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags);
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261227-ath10k-snoc-irq-balance-4964d6165860
-
-Best regards,
---  
-Fabricio Akio <fabricioakio@gmail.com>
-
+ 			if (rtl_priv(hw)->dm.packet_count == 0xffffffff)
+ 				rtl_priv(hw)->dm.packet_count = 0;
