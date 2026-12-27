@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798395016;
-	b=t6c/3woXKAZUl/wo8gAY6jm8GkFLZRAL+6AGRAwUVnIT6wF/jyTzg2GJj0M86o13nWwv
-	 oyiXSrZHCRs4J0N687KXpfaz2upT9j2oCgad+FLbWWbOtByKbYlcwiZS6iDoXAyQf1acj
-	 gvZ2QirilhsvO9h/ok14Zt+L3/3p6xpnil07zLIIuSN/mNSL6AYVVaxtXLTgqAVrJMMol
-	 Ny7JwLZRvVNls/7LBcKhwdeDU7hAZFktazgkn8/yFgMYhV3tQ4g/+X/QF8MlD+lqzcGLq
-	 +KQlSIu5ECO1ucKIqqLpWHs02XGCEAWrf64KDLceIgI/KgBNfdmB6DvBInaae62NE2Q==
+	b=DoqUf1EYSRKjKitgVdo1KqGdF0EFgaNDH6luP8al263Cx2j2GoWbTnlSHCheB+cGaOF7
+	 HrfPCIG+WvSeIsd51q4E6khSyNsZBr7AenxWTMcncT92p+dflZNP8xIbztbvGYL27tdsR
+	 YfdRHHodbEMVme8ppdJswfQA9xc2JVrpIw2hXc0WlCo+uMWzPNMxIeS1KLuPkCYRK06WF
+	 0K5z2LUMQ+C/BlaiL9+o7YjLjA+I1WafvkjS+WSX9LJxI7nojiABmagtW0PJeMDYBX0en
+	 Kmxue7fcB/TYVfy/zxsPpe6zutMTwjT68Pd0wpW8yZcukxscxKf54m5HbsczE2AgC6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798395016;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-CMAE-Envelope;
-	bh=Z+9A1Deh0CC3aWuCbESivT3P+9YR2HqeJ5KcsO7tMMc=;
-	b=fpFY+DQiAE48l5fmBNtHEc4ZFgrfl+BiWc0q0MDmVjQPp1M65s6sjqdS8AAHrdz3FWYe
-	 6a0LsKvp1iBSxDct4eL6ty/h3Y6SR2ol/H+MtSOjv7r7BHUvRJo7fnLRsLONtyLUujJgJ
-	 T9jkeXLi1nt3S9YtaML54obLcarBh1GwzVUrCzXeCpWqzA9GkEqSwBot+OegCPujkErL4
-	 cHtU2o61EawFjkjDd+TFnnAmfManZqvsA1+n3aznC7amgsrXKwJ1dYI+Co/O6l9mmiPqN
-	 npJzj4+ml6BFw7mszn3uWVeMrNuMHZhYjPDFs/r7ku6MaZsI3al4314gBytFx2IAAtg==
+	bh=aoo9mdaOFF4ZOI3gaffGTEAe2ExL0f2bS41OQDQgIiY=;
+	b=bdykA3poBYuP+hRU8l+p/cRvwGqlYrxYub8NPn/ZGalAPlyvUoLxjhpbQTKrZqon57bK
+	 WVHBlbRmXSRPRMZLfFffpH/TSKZjssIstct54LY5vqmjX+KxbhF5QBLHcbknft3OANmjp
+	 wtMxklEuQL5XhxSq6Qnv8KpoxDTR6GDvdhVABwVJrjYODUppEUuYkvwimwgu2UETrs8kM
+	 jozt6Z5za2sNGTIClMol2DbA82ktl5Z/troBWRpq+zz2OIrcoHDt6xLc8uEzc5s3L+HeN
+	 NJgV3UMBrBBLxvmBxHaT1mcyRTbT/UgGGwrbEYGQxGRUdYSprhwfsqXNutylPBbEMsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mythread.it;
 	spf=pass smtp.mailfrom=mythread.it;
-	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=nPkn7hXR;
+	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=aMJV9KOf;
 	arc=none smtp.remote-ip=62.149.156.131
 Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D544606A327
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 18:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D544606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC85606A32C
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 18:10:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC85606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=nPkn7hXR
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=aMJV9KOf
 Received: from [192.168.1.237] ([94.34.125.0])
 	by Aruba SMTP with ESMTPSA
-	id hsh3xtdhbV5J9hsh4x0D42; Sun, 27 Dec 2026 19:10:06 +0100
+	id hsh3xtdhbV5J9hsh4x0D4a; Sun, 27 Dec 2026 19:10:06 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
-	t=1798395006; bh=mWCNympkXHn7hdZadYFHJdatFhR0xJMyjOebJKaXZo4=;
+	t=1798395006; bh=vYKMGoOhOgirfJpXklDtNWc6sas5FyWAaGDA8rPR02c=;
 	h=From:Date:Subject:MIME-Version:Content-Type:To;
-	b=nPkn7hXRknzLFOB73b7LdFWjjVMjRqQeOFl/MvdG9aExcT8jzqFvK4dnvFjvfVsW8
-	 +aAfE0uJwGXP9e94wliXlyJVvY2P3vth2Rad32SnggdUmHEfO8RJ02o52jxTmBwCOc
-	 JrxhhT4jbvMz1mi1IJQrNQCuzcq8GuAUo0QVg3KFFFQfIFT1CWiWcpsH33/A98zN/C
-	 V4U9w9+0KiB0kb84a07erBaE02PLmzcmJqipDWfE69bg8sLRO7b5YU5clTGQERWAwn
-	 TMyjONy+F50p0QVEp8GD6czzaHn6d2+WalioVdP5vr7zXbP1nrZdFyjqk3kbjq1AIg
-	 nhmye/ElRoIag==
+	b=aMJV9KOf0gMiLLI3zzt24A2nUYDEiC6beW+jjpxqmIiUfRgCEuvpFxZeP9V0zzSQW
+	 5VSgRcLx5PD7sPb6LXDF7M7CZVcscqA3t9ikvwScH+POIcMWf7r1d+EjpWPFULiwBG
+	 SeSK2nvhY/IrfWbkVdQolleCfgFIwhN6kw78jJMT40S19R2QyO7+oI5gZZ2cEFSbDL
+	 D1pnw9TurC+Ifgv+BQPytwLtY8ftfFGm/Fv/epFHbrcHZqSYTYRiyf/XZxJqSBQcma
+	 v3OKBkB+XM7/MA8Nwt5jUrIWKI7TsMc8mY1iFIyYT86mIAM4pfFphwomYs+PZEe9WP
+	 NL+WWKrd23mKA==
 From: Alessio Ferri <alessio.ferri@mythread.it>
-Date: Sun, 27 Dec 2026 19:10:06 +0100
-Subject: [PATCH v5 2/5] bcma: scan: support big-endian backplanes
+Date: Sun, 27 Dec 2026 19:10:07 +0100
+Subject: [PATCH v5 3/5] bcma: scan: accept wrapper-less cores on
+ wrapper-less backplanes
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -59,7 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-bcm6362-wlan-v5-2-4c40ce5a2666@mythread.it>
+Message-Id: <20261227-bcm6362-wlan-v5-3-4c40ce5a2666@mythread.it>
 References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
 In-Reply-To: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -81,58 +82,55 @@ X-CMAE-Envelope: MS4xfDXwNvwYM1+YMjRXdNbL+Q4NolcaliyG2GWkNV40DsgFBvN5HCPqSCp+29X
  ulBhYNPMnEZBQlxxQw8JDpU7TzbFV11k0KC2+LVOaxj6jk/KFZbjRy8ffMjcsdVPKGvCcUi/2cdmlU/Hpd+tiljNdjgQnDrl7RiXMEbAb5Pi95aSgWQkBchF
  gWvzCJ9J6JIM8V8fa3Ei4DPuoKtJE1gLqoCLGxd4Y+fOHLu43r7Txe96TVKNwgA/687usXQJn8VrpXKvnx6Q7jPZGWSeGGNT/Jnfv9YMUUdKeQ==
 
-On some SoCs the bcma backplane is a big-endian peripheral, so the
-ChipCommon ID/EROM pointer registers and the EROM itself read wrong
- with readl().
+The scan drops every component that publishes no master or slave
+wrapper in the EROM (NMW = NSW = 0), apart from a few known cores,
+because without a wrapper bcma has no agent registers to gate and
+crash. Since usually bcma is loaded early, it ends as a loop-crash.
 
-Add a big_endian flag to struct bcma_bus, set by the host driver
-before bcma_init_bus(), and use ioread32be() for scan-time accesses
-when it is set. Core register accesses after the scan already go
-through the host ops, which the host driver provides with the right
-endianness.
+Some backplanes, such as the integrated WLAN of the BCM6362, have
+no wrappers on any core. ChipCommon and the 802.11 core are gated
+through a SoC-level register block owned by the host driver, whose
+aread32/awrite32 ops emulate the agent registers, and core 0x837
+needs no gating.
 
-Nothing changes for other devices.
+Add a wrapperless flag to struct bcma_bus, set by the host driver
+before bcma_init_bus(), and accept these cores without wrappers when
+it is set. Other hosts keep rejecting them.
 
 Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
 Signed-off-by: Alessio Ferri <alessio.ferri@mythread.it>
 ---
- drivers/bcma/scan.c       | 4 +++-
- include/linux/bcma/bcma.h | 3 +++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ drivers/bcma/scan.c       | 6 ++++++
+ include/linux/bcma/bcma.h | 2 ++
+ 2 files changed, 8 insertions(+)
 
 diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
-index 84742408a59c..983a62ddeebb 100644
+index 983a62ddeebb..ef880b635971 100644
 --- a/drivers/bcma/scan.c
 +++ b/drivers/bcma/scan.c
-@@ -143,6 +143,8 @@ static const char *bcma_device_name(const struct bcma_device_id *id)
- 
- static u32 bcma_scan_read32(struct bcma_bus *bus, u16 offset)
- {
-+	if (bus->big_endian)
-+		return ioread32be(bus->mmio + offset);
- 	return readl(bus->mmio + offset);
- }
- 
-@@ -155,7 +157,7 @@ static void bcma_scan_switch_core(struct bcma_bus *bus, u32 addr)
- 
- static u32 bcma_erom_get_ent(struct bcma_bus *bus, u32 __iomem **eromptr)
- {
--	u32 ent = readl(*eromptr);
-+	u32 ent = bus->big_endian ? ioread32be(*eromptr) : readl(*eromptr);
- 	(*eromptr)++;
- 	return ent;
- }
+@@ -318,6 +318,12 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
+ 		case BCMA_CORE_GCI:
+ 		/* Not used yet: case BCMA_CORE_OOB_ROUTER: */
+ 			break;
++		case BCMA_CORE_CHIPCOMMON:
++		case BCMA_CORE_80211:
++		case BCMA_CORE_SHIM:
++			if (bus->wrapperless)
++				break;
++			fallthrough;
+ 		default:
+ 			bcma_erom_skip_component(bus, eromptr);
+ 			return -ENXIO;
 diff --git a/include/linux/bcma/bcma.h b/include/linux/bcma/bcma.h
-index 17fc50190014..7ab2b21e7238 100644
+index 7ab2b21e7238..5dcf877e2872 100644
 --- a/include/linux/bcma/bcma.h
 +++ b/include/linux/bcma/bcma.h
-@@ -362,6 +362,9 @@ struct bcma_bus {
- 	/* We decided to share SPROM struct with SSB as long as we do not need
- 	 * any hacks for BCMA. This simplifies drivers code. */
- 	struct ssb_sprom sprom;
-+
-+	/* Backplane registers, EROM included, are big-endian */
-+	bool big_endian;
+@@ -365,6 +365,8 @@ struct bcma_bus {
+ 
+ 	/* Backplane registers, EROM included, are big-endian */
+ 	bool big_endian;
++	/* Cores have no DMP wrappers, the host ops handle agent accesses */
++	bool wrapperless;
  };
  
  static inline u32 bcma_read8(struct bcma_device *core, u16 offset)
