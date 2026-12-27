@@ -1,97 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798394446;
-	b=qugV1sd7I/TabKSvKNPbv1oLILYd99mwTL+SJUsgZWLoBMVQMT6zZibB/xmETWoI/W4G
-	 CAoXzRCIha7bthc+jbv0IxGW7fJIrNH6hWUTEOn5FUQQToR2FTpRLjEs3AZPuW2E/+wcX
-	 8svUSJtN984jBlKUCW7VybKOtSyNME9PIoJkBqDTqUkPl/eKbbO+KzUh5g76QZDZGG1H8
-	 o0RXmrA/EoarNVBJH6aLHYodVnJOr7OXGrt7RyoKEE/u0Ao1IXakOTRw0pZGxPmho1NSb
-	 dz+JoewsSc0FqDHf75QWq1U/qxwKpF9XMP5TN+Yk0i6oUWL5yWUaHPJ+9eChrIYBtSw==
+	t=1798395016;
+	b=t6c/3woXKAZUl/wo8gAY6jm8GkFLZRAL+6AGRAwUVnIT6wF/jyTzg2GJj0M86o13nWwv
+	 oyiXSrZHCRs4J0N687KXpfaz2upT9j2oCgad+FLbWWbOtByKbYlcwiZS6iDoXAyQf1acj
+	 gvZ2QirilhsvO9h/ok14Zt+L3/3p6xpnil07zLIIuSN/mNSL6AYVVaxtXLTgqAVrJMMol
+	 Ny7JwLZRvVNls/7LBcKhwdeDU7hAZFktazgkn8/yFgMYhV3tQ4g/+X/QF8MlD+lqzcGLq
+	 +KQlSIu5ECO1ucKIqqLpWHs02XGCEAWrf64KDLceIgI/KgBNfdmB6DvBInaae62NE2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798394446;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YbSYLdmiBAIU8xu5TzT13KHM85xFgFBJlvlH1M7aTqY=;
-	b=wMsxAODgbv1vA86e01RPoD/lZTAzLCFg3Qx8nZM5dGKmQkuatQOTFIseC1vnpflIlRJk
-	 J9O8YJ90yA66smgdQL6P46yibmXLm50JUZxCFI9TYdLlG8s7l+LmRQk81CTkH65jzaZtV
-	 sYQz1LyJXafoLFgicqxMbczCY/JcAfzKN1m6hMbekZkvxukBOilLocSIM93wvEMiT0EX6
-	 IlpW8WWHTVL6fBZkoEDSa/pV39c6oupY2cWfDTTi3u4nOcskGIYDSgh4iUPl465GFliPL
-	 SYUxBcCWL4l2MROQNbY0JSfKtFFJA2F+WQVsj8BSw0yoEH4RDXjsTrWUKILNGBFBYYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798395016;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-CMAE-Envelope;
+	bh=Z+9A1Deh0CC3aWuCbESivT3P+9YR2HqeJ5KcsO7tMMc=;
+	b=fpFY+DQiAE48l5fmBNtHEc4ZFgrfl+BiWc0q0MDmVjQPp1M65s6sjqdS8AAHrdz3FWYe
+	 6a0LsKvp1iBSxDct4eL6ty/h3Y6SR2ol/H+MtSOjv7r7BHUvRJo7fnLRsLONtyLUujJgJ
+	 T9jkeXLi1nt3S9YtaML54obLcarBh1GwzVUrCzXeCpWqzA9GkEqSwBot+OegCPujkErL4
+	 cHtU2o61EawFjkjDd+TFnnAmfManZqvsA1+n3aznC7amgsrXKwJ1dYI+Co/O6l9mmiPqN
+	 npJzj4+ml6BFw7mszn3uWVeMrNuMHZhYjPDFs/r7ku6MaZsI3al4314gBytFx2IAAtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XGy4+qEz;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mythread.it;
+	spf=pass smtp.mailfrom=mythread.it;
+	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=nPkn7hXR;
+	arc=none smtp.remote-ip=62.149.156.131
+Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A912606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 18:00:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A912606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D544606A327
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 18:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D544606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XGy4+qEz
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f16b711e33so110787f8f.2
-        for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 10:00:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798394445; x=1798999245; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YbSYLdmiBAIU8xu5TzT13KHM85xFgFBJlvlH1M7aTqY=;
-        b=XGy4+qEzg+fsG9/RvLgaeCOhWFpKkCt8wAEgi3pyQe735nGOdBbLa/iwz5z6eQ9k9y
-         8RoiEKR9AMGsNG2SuDdwjX1PEXyN/7ieb45JXYrr7utw5Gbb0fu3g/NMh9nARNNX9BCI
-         YwGs/wlqDJvXr1ZY0wzdXljUlPbqBl5KVUiGLl7Y9yPN24JB3CPIpDxE5ka876q751qU
-         G29dCVrp1zi/wxAujLjD1x0Js0zI1p3kH4UFEVg6WCvrhMxEgRt5XzlOE1rvLtkxOutn
-         BBI1dlR2z87Vfgge8u6eymy1WQbFuFhmnDRnO7B+bGqFmCZKNvzJG3GYzFBqjM429MP5
-         5FmQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798394445; x=1798999245;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YbSYLdmiBAIU8xu5TzT13KHM85xFgFBJlvlH1M7aTqY=;
-        b=DND+30aPUeMCXR9eyjDPD8JIxm9gvYKm1qEMhOgTvUR+9tTtPvKAJ6kBWh7SRNVfQP
-         RD5SnDeUi6WsStQxV1BpIDBKhYt5ZNQkv7b20KLAE2WsLDuReb92eDoKzLi0AY/yLBB2
-         x/Zfbwpa90+lRlB5O/eFUsyQOan/nkqfAKl3ighXyDRcoRq9wgM2D/NI43BTocErSNNm
-         iq7WwWOgrcXRNrTiTQNCMtcLTqr4nPjMTpE7ZpRVNz2Kvi0UBQOLRMp0iR8LikUHPAKC
-         jTS4BqMxPPOqAukOzI+tUI/F0BalrLWjO+MFiB4VFY7v5LjsP+u+6wFsF5zFBzVab4NO
-         S4rg==
-X-Forwarded-Encrypted: i=1; AL+hErErQTFAfI9jBM+h22qmbObIQLuj7+JncOgTbIBpZKl5v/MuaagzaP4V9GD43znFfTiHnoKj8EAZBnWZNVWozg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHr8MWA4Xs5PPxPrzp4tAzroBaw16WAkeX/t55jSUG0dEzvoowK
-	7iaPZjHYOm1bFh3SCmeR7r91BASfGvZFjse4b0+hkX6VM575RFGVmOWs
-X-Gm-Gg: AZFdTZfzrYL2xw8Ak4LcLFAxUChBAU9JcJq2sJBw5+FdFUOWKTxXV+RyYiPGrrWqcwc
-	GQYUpY+KcRAJgX1a9Bofb0fBj/+t8FlklPb6f1I65cVz7FQBgOSsGbq6Sz959i8Qs/tbbaj1w0E
-	m7ijiJskTrG0YtuJGoz6lQrRTt43s73FS00KLf6360EgO/J74vJPxeI6/gMC1xJOZ6W2gCXFJY/
-	D+nE5omJt8wS2xKkNr4UrvlA2iN2Gm7H4LnuSgVlOHT+qodDfeiMSfKguR91pIiGAbbj3zP/6Cr
-	rnkszmDrSgG2iqdsE0SxjzgmMFzBr1SgCR4Cuu92+mwFqDoGOCXzmEP7/dXauBKP4LEZ2z6Jbnw
-	WUQFEbUbnac7WVwD4q1HDjbkoL0g4tF7mF7bhkR5zD4nIS0+kULUOQZB2R48OKIwS9zTtIsper2
-	cCFox0i5JaQCSMbCS3Q5Q6K3cm/miwRv89iKVArxlIurZDDnXvDipqAVApHDJ6sQFKgVg0woj3M
-	jGEzchc2KBn+eicVhzA5c6QuMEbnSAxdV7Y85A+lijIBmo2Y+INFftpmoYb3DJcnamitocgEskV
-	NFuV0FwrAoozPWdwg2E8otLocLzZQ2JZhHnSIUlnj2mj/Q+YFEnMP/iZ
-X-Received: by 2002:a05:6000:220e:b0:4ef:e152:8151 with SMTP id ffacd0b85a97d-4effbcc95f2mr30630480f8f.41.1798394444659;
-        Sun, 27 Dec 2026 10:00:44 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff5baad8fsm39797871f8f.34.2026.12.27.10.00.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 10:00:43 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Alan Almeida <alan241093@gmail.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	Jes Sorensen <Jes.Sorensen@gmail.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	=?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>,
-	Shreyansh Khajanchi <hi@shreyan.sh>,
-	linux-wireless@vger.kernel.org
-Subject: Re: [PATCH rtw-next v6 0/9] wifi: rtl8xxxu: implement AP mode for 8188EU
-Date: Sun, 27 Dec 2026 19:00:41 +0100
-Message-ID: <20261227180041.1786539-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <CACfKefCTDJGTqHn_r0Qp32jYkcvjoch-nNrvV0T2NQ5pV-y2mg@mail.gmail.com>
-References: <20261215125548.2635981-1-mehmet.fide@gmail.com> <CACfKefCTDJGTqHn_r0Qp32jYkcvjoch-nNrvV0T2NQ5pV-y2mg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=nPkn7hXR
+Received: from [192.168.1.237] ([94.34.125.0])
+	by Aruba SMTP with ESMTPSA
+	id hsh3xtdhbV5J9hsh4x0D42; Sun, 27 Dec 2026 19:10:06 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
+	t=1798395006; bh=mWCNympkXHn7hdZadYFHJdatFhR0xJMyjOebJKaXZo4=;
+	h=From:Date:Subject:MIME-Version:Content-Type:To;
+	b=nPkn7hXRknzLFOB73b7LdFWjjVMjRqQeOFl/MvdG9aExcT8jzqFvK4dnvFjvfVsW8
+	 +aAfE0uJwGXP9e94wliXlyJVvY2P3vth2Rad32SnggdUmHEfO8RJ02o52jxTmBwCOc
+	 JrxhhT4jbvMz1mi1IJQrNQCuzcq8GuAUo0QVg3KFFFQfIFT1CWiWcpsH33/A98zN/C
+	 V4U9w9+0KiB0kb84a07erBaE02PLmzcmJqipDWfE69bg8sLRO7b5YU5clTGQERWAwn
+	 TMyjONy+F50p0QVEp8GD6czzaHn6d2+WalioVdP5vr7zXbP1nrZdFyjqk3kbjq1AIg
+	 nhmye/ElRoIag==
+From: Alessio Ferri <alessio.ferri@mythread.it>
+Date: Sun, 27 Dec 2026 19:10:06 +0100
+Subject: [PATCH v5 2/5] bcma: scan: support big-endian backplanes
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -101,15 +57,86 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261227-bcm6362-wlan-v5-2-4c40ce5a2666@mythread.it>
+References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
+In-Reply-To: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <zajec5@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+ Jonas Gorski <jonas.gorski@gmail.com>
+Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ Alessio Ferri <alessio.ferri@mythread.it>
+X-Mailer: b4 0.14.3
+X-CMAE-Envelope: MS4xfDXwNvwYM1+YMjRXdNbL+Q4NolcaliyG2GWkNV40DsgFBvN5HCPqSCp+29XF5IRmBg6i13VKjMR/Hyb9oS5PoacnHWE0D9mFj9fQT81pf0KFWZLO21h6
+ xt3/WH5UpbLcGANzMiXKneMZzjk4Eqhrh8HAHpBaqu1OS2O7kGRK5KY1aOeoxadKnOm+ZXjmAs4bHA1FpsETJncKMWUwPK58hgntjZXkMcDKIxnoET5EiXtx
+ MG77Gm4Eyb1ssZjdGqdJ7DjpAFBUwC/3FUWU6JJMvXJVzzVFQpUSABXb2P1hQP4RWKteXRbNvAXZCs01DKe9v3jAqq5pisWxFLHBFdnvK/c1lCbF6T9HGCac
+ WJCBWXEMg4frfHiydNKgbuyqvyHEIKMJRzRG3MmAg9GO3w0gb1ddX61jal0IL8gRJUrMYrC4l6sP47nC0FfqtIKHFgpovZtw17bO3O9yYyhnzVyef0u0MAXI
+ ulBhYNPMnEZBQlxxQw8JDpU7TzbFV11k0KC2+LVOaxj6jk/KFZbjRy8ffMjcsdVPKGvCcUi/2cdmlU/Hpd+tiljNdjgQnDrl7RiXMEbAb5Pi95aSgWQkBchF
+ gWvzCJ9J6JIM8V8fa3Ei4DPuoKtJE1gLqoCLGxd4Y+fOHLu43r7Txe96TVKNwgA/687usXQJn8VrpXKvnx6Q7jPZGWSeGGNT/Jnfv9YMUUdKeQ==
 
-> Tested-by: Alan Almeida <alan241093@gmail.com>
+On some SoCs the bcma backplane is a big-endian peripheral, so the
+ChipCommon ID/EROM pointer registers and the EROM itself read wrong
+ with readl().
 
-Thank you for the test.
+Add a big_endian flag to struct bcma_bus, set by the host driver
+before bcma_init_bus(), and use ioread32be() for scan-time accesses
+when it is set. Core register accesses after the scan already go
+through the host ops, which the host driver provides with the right
+endianness.
 
-> Is anyone working on that? If not, I would like to look into it and
-> can test on this adapter.
+Nothing changes for other devices.
 
-Not here, and I know of nobody else. Please go ahead.
+Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Signed-off-by: Alessio Ferri <alessio.ferri@mythread.it>
+---
+ drivers/bcma/scan.c       | 4 +++-
+ include/linux/bcma/bcma.h | 3 +++
+ 2 files changed, 6 insertions(+), 1 deletion(-)
 
-Mehmet
+diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
+index 84742408a59c..983a62ddeebb 100644
+--- a/drivers/bcma/scan.c
++++ b/drivers/bcma/scan.c
+@@ -143,6 +143,8 @@ static const char *bcma_device_name(const struct bcma_device_id *id)
+ 
+ static u32 bcma_scan_read32(struct bcma_bus *bus, u16 offset)
+ {
++	if (bus->big_endian)
++		return ioread32be(bus->mmio + offset);
+ 	return readl(bus->mmio + offset);
+ }
+ 
+@@ -155,7 +157,7 @@ static void bcma_scan_switch_core(struct bcma_bus *bus, u32 addr)
+ 
+ static u32 bcma_erom_get_ent(struct bcma_bus *bus, u32 __iomem **eromptr)
+ {
+-	u32 ent = readl(*eromptr);
++	u32 ent = bus->big_endian ? ioread32be(*eromptr) : readl(*eromptr);
+ 	(*eromptr)++;
+ 	return ent;
+ }
+diff --git a/include/linux/bcma/bcma.h b/include/linux/bcma/bcma.h
+index 17fc50190014..7ab2b21e7238 100644
+--- a/include/linux/bcma/bcma.h
++++ b/include/linux/bcma/bcma.h
+@@ -362,6 +362,9 @@ struct bcma_bus {
+ 	/* We decided to share SPROM struct with SSB as long as we do not need
+ 	 * any hacks for BCMA. This simplifies drivers code. */
+ 	struct ssb_sprom sprom;
++
++	/* Backplane registers, EROM included, are big-endian */
++	bool big_endian;
+ };
+ 
+ static inline u32 bcma_read8(struct bcma_device *core, u16 offset)
+
+-- 
+2.56.1
+
