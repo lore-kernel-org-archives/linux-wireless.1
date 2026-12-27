@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798362877;
-	b=HQiK+hs6wb7SSuhkXXD0RqrbXcj+ZM2Pmbk+P5ZHn5sJ4S3ocwdCZy/CE/Irkto8m+FS
-	 akPN76USRnpaOp6lL6QmoF/LbFFrprgBihpI+caF8IkzAWhoSNJkPeID3Pe4gI2S74+qU
-	 rJ0K/f0lAeZI8OoxRhP+ty+ilT/pVLkWV/FbgJw03Z2U7urm9cY1WcQm1gVu4AwERW5XZ
-	 /TFQDymqZfrTSfj1bsCrWa2ThA9pI7bFA0/kZVtszEwz2yjuwQXFPlbXBSLvTKFTEbKiB
-	 2DmWE8ybE9ynuhj05wSpU0u7aBq74Su60442FeKWSLNevd0MBbxKctdO0RipX2y4xFQ==
+	b=y+Rxr22pG2Qqc8Uv1Ge0XbThyGJhyk26Q8STK0J3LZFFJkE/YsJ7KbgHJXTfKKLpYUdY
+	 I+G5Dko0Clq9T41CIFpt+RIN3MWgMgnGC6AtkId51GZunrPY57Uh5H7ZcU73qd9X/I6qk
+	 SKr2NyPOpcpFYDdW0wgVufEX4bbwKMtHzVJWnucQJwUha6MaOIQb9NAmrHYFmmK2b5qx+
+	 v+3GboSri7+74gkX8E7Pq9NI+VRgPuJghLnIZtp66L6T6n2C62puPnnyBtxjOqj2HRtcG
+	 00zKJo4HiRXcICQY8y95MUNnUORC4MNCeRg6Q39wGWnECZw+GDuC3espKzgbCyOI7lg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798362877;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=pec1WzuGyDOnwjBn9PcKduELXGbv1BwSbe4gXO323Kc=;
-	b=MXi7przSLo9dxs39n9TC0VLwO29BIPKrY+KFmh2ImHIraDAKOv+yN7PeYZTMp81G6BTZ
-	 MPsMbKLzifOlefPZ48XgKejUCCHS6GK4ZaoRjWvjKmhjDtMQeHfqLKr/T50Pxw3Jyj7lC
-	 TSquTmMsFKB8EsIQHsXe4VEz867lT3XuK9SyT+mWgvE/uY35P0xM3LePmp4q9AdIQGH+q
-	 DUDxPXyAScYLD3a2BJE73VUWPm+HPXq98WBgkyJe9oOdLeetauhPn946HwVCNqDCXp+R7
-	 X0XB+To9GV6qhNluYaRGuI+1H81rfe/v+eTPKU/SIqsO6qp7p4xgez/IhZVb2uQnZBA==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=va2z7UDFu2EZJw6EcXgj0S3Kl9KWx9kv4FkUd5sRqmY=;
+	b=tFxQt8xOZ9eALYuNMFEaWpMh41lIniXHssx7vgVgVXARRelMGT2NPOEll7FxM0tzP5Y4
+	 4cwhBD3nEs13w6SRTWsm1ywwNkfQpNFcfvxuz8rZHn1uxqXdBOIXeKJAitO9K/XfIHh2g
+	 d5Jgvd+EynoZ/qFFt7yzKVlvT2IpitN5UZ6e9j1hTSPZNMAVbXPy9rxxFfnRD2s5Gwamj
+	 w32AT5quC7xSeJEP1HUBxhCKIxbnITu/wT4fYsxfjUjrkI1zNikDiEI9e3VjhZM9oajYc
+	 6318PCUvkE54ariHUzJTwj4AKpAjlfzUaCDvjwt+0AxgqTtv7bj2i+/4JsIxjBuJbcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIWQ5g68;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqsQx5gY;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED818606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 09:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38B7D606A320
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 09:14:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIWQ5g68
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UqsQx5gY
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798362876;
-	b=fx0Zpkc173hFKJX0JzdSJwLUZTQSFzSKxv78TCGjy5efQLJq11EoaWtwuvD9iEdDWtSI
-	 V/m11v1ZajEIdmfep3DdG11zdSBRp+QOjYehxvuXJFwBzAPv4WEZyyEmN3h2LGQDJ9rYl
-	 PHTD8XkIKSOeoPKlcemPShVFGChtSUeQzDd9JuEK9MtoDs5F2Sg4HGuGZfm1ok/1X5khm
-	 5jKzzFkfZnCBdXekistFkeQCCSpF7MTggqrS8Kt/UHVXvWznfPgxvk4S8loYjDMWaHuKF
-	 KpceP3fIoMA6+yNs7DyOPdxT8BbCjFwILgRu5KDOROjPiLU5ZBXqJzJiK6JcZn0rcyA==
+	b=yt/1K2t2oFixqg9CFlalzHfM6ZXN/xw6IRH1t+oWNKWpZKt05oNDP/MW+8s/5r9G18bu
+	 RjRpN6LbLhdclBr/BsiBq5kKBehC0ZV5daLsirf/oEsfuSVt8crUrv2dszbqucLbtsHrm
+	 yAsn9byYwkPCKYgmE6m9pRuRkH++1ptPs8oK4DyZAD7h+atiIuaOH9tqNe7Rtp88V7m9r
+	 xdpat13T+lBpu0jxjlxR1Wa7zxQWChqa26FrdN64XcAotDenb9BOKuXMSsXZmua2Y8l7a
+	 Dz8+1P9zjKk4uxpNXZTqbEnqqAeazDLl/72zVq7ANgOUTdhh67B3x3ZwSMBcULRDJCw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798362876;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=pec1WzuGyDOnwjBn9PcKduELXGbv1BwSbe4gXO323Kc=;
-	b=I9IEfN3NzgTYdcbSlGbK/15eLNlXQFQH36F7oTlvVjxe1xm15fyi38zM01Hu2IgP9zw2
-	 415HBm/+if8Z9ZTJwi0DVaUCiTcSGor2FgiofGenoIXCOlBxt0g2vEqMBM2Pwkfolawdb
-	 lD9Xw71q4vet+jg/66LNyGZyBLjaYMcvm54scNqNOJbczbvvtumE4BVdoi0U2F6UFpC+n
-	 XZAL3uNClI+r/8aDpv0St/OTqXFPq941iILMMGFGslpm34l8f2ugpIG3ZbcD0pWPXfDQ9
-	 icaQ0TksfJT3zJ+YV35HhWMbp7/tkS47Wmm10z/2iY3EAzRLMiHkOry4JPctVPB1O7A==
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=va2z7UDFu2EZJw6EcXgj0S3Kl9KWx9kv4FkUd5sRqmY=;
+	b=tA8HDSdSz5It/8DVtBTADhiVVF0rXVRBptVBJfpUFK7zduj0Zwj4ZIcGZBePj112Tdnk
+	 bYIX66kxcK5AnI0Y7IJzigGrhDaXDcVBCxrtYfU6eVvLF3xoENFVaJpLvca6VtvQ7NBMh
+	 nwrjLyPib2l12viNGWuJWWfSwslA+QhB2wPWcP/E5rBFgubK4q1xr+kZ4+Bx2b3dRDDVH
+	 I/q0hIX5ETGaIonom/G81n9h7ACQAWzQfWOBnnB73w2C9sIPTisbukzbI+2f2NXaqiDnP
+	 goziUM/6Mh86r/DgriKC/clkNBoUtVA6L5zjYkJwc1TKjRXJ38ckrfOmZCQ/E+KmDKQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EBAAF1F000DA;
-	Sun, 27 Dec 2026 09:14:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 145941F000DB;
+	Sun, 27 Dec 2026 09:14:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798362876;
-	bh=pec1WzuGyDOnwjBn9PcKduELXGbv1BwSbe4gXO323Kc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=iIWQ5g68wGlaPrQhQQ7HLzeC1pW6uIp8WrctJ+9hQilzsT6kHVkDKIRYCMHwa26BU
-	 WNXACGm8UUCe3F+IwPv+9hJ9Q4L9etJTR/mS91EYo0LVvruUCNtVK2YsOv9jdn1ON6
-	 XLjEEZU0RD/H4zfBEzmCJt8iZTPAi7DiPA6K9lXEVKq3K7kr13ZT6NiCeknENDH3q2
-	 U387LE7FUjQXCOYwj01MH+Ac3XE1IgPLalusHruYikL1ECsArJvhcejuRNQSVdHBLS
-	 64gedbnr/TtRpVsxEj4vxDDBdnwf8LDXxhUYgu3VfAXJALpyHYoG7dLKgDl4gaOGpZ
-	 FV8O1F8XwjOgg==
+	bh=va2z7UDFu2EZJw6EcXgj0S3Kl9KWx9kv4FkUd5sRqmY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=UqsQx5gY4P5IV0Hi+ElywZDKaqv9qtt+9WYBuJ/saiyQQcMJ/R6xFdrKIe7abjruc
+	 DjEeOWmk7Fwh4OyXNw9+xdXHnmUXBDErge2AfjxvpA7hY01Jdnf5YsWeaTyRUOLGls
+	 bjakbNb0bWXXEkfz30us8eYAA3G3ZPlHbWhE5Z6BA/Fp9PV76qG5Ube6KAq6v9ZmQz
+	 H2ppigjEmM5+/N4a82jn19YSdNKEdLzhGRlF53jheUN549vzkztF8BH0Y7qJcmCDXW
+	 vfhWj4c60ttbHRFTdP1tyUAv6oKQPPSr3WtMJD026N/ymXT3XKMxI9JCZmnzt0kGnP
+	 Jz9a9k41CeRog==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4D53358017;
+	by lkml.kernel.org (Postfix) with ESMTP id 960F558011;
 	Sun, 27 Dec 2026 09:14:35 +0000 (UTC)
 From: Sanju Sabu via B4 Relay <devnull+sanjusabu.proton.me@kernel.org>
-Subject: [PATCH 0/2] wifi: rtlwifi: btcoex: small cleanups
-Date: Sun, 27 Dec 2026 14:41:16 +0530
-Message-Id: <20261227-rtlwifi-cleanup-2-v1-0-29a4763e4ecd@proton.me>
+Date: Sun, 27 Dec 2026 14:41:17 +0530
+Subject: [PATCH 1/2] wifi: rtlwifi: btcoex: remove redundant max_interval
+ branches
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,45 +84,92 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDQAxA0V+RrBswER/0V6QLjVEjMpUZHwXx3
- zu1y7O494Sg3jTAMznB627B3i6CHgnI2LhB0bpo4JQLYi7Rr/NhvaHM2rhtQUaSLBeqUlLOIHa
- L194+97N+/R22dlJZfyO4ri+V1YrvdQAAAA==
-X-Change-ID: 20261227-rtlwifi-cleanup-2-1c35c1801e23
+Message-Id: <20261227-rtlwifi-cleanup-2-v1-1-29a4763e4ecd@proton.me>
+References: <20261227-rtlwifi-cleanup-2-v1-0-29a4763e4ecd@proton.me>
+In-Reply-To: <20261227-rtlwifi-cleanup-2-v1-0-29a4763e4ecd@proton.me>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: linux-wireless@vger.kernel.org, Sanju Sabu <sanjusabu@proton.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798362874; l=720;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798362874; l=2451;
  i=sanjusabu@proton.me; s=20261227; h=from:subject:message-id;
- bh=n5Xl1B+3hUpu1feqa57CaxMcLnct2DXpGtjbcf6b+ys=;
- b=wOD50e86eRfiRcYbojIEc4Ag/Lx7eIqPpIUoNeCK3yMTXxm6w7E/WT1OS1Hvv2kkrwoOuylel
- gh0lX9nP23QAhbMg2GQ280zJzpwY/pjKPDuqqWXe26mYJQI+JO+o19Y
+ bh=t7zwPlOoZpZme/2ewCNs9Ziqnj9S2UULbaH/zX/2nkg=;
+ b=fFK+cDLiQhrRV6JffkSOTA4PV8EceVHHdgXeW0korf1uaq9Ibfa76xJPrDtTKE2PYGqpH7eaj
+ qhrT1px2RTKDo+Z5ecMVQYkR0VxKUE1+zX4z451WfGJnoyA4r1C8meP
 X-Developer-Key: i=sanjusabu@proton.me; a=ed25519;
  pk=lR2xornkxiR2/9RtB4kNKtBavW2pFguT+kNRkWjADec=
 X-Endpoint-Received: by B4 Relay for sanjusabu@proton.me/20261227 with
  auth_id=2006
 X-Original-From: Sanju Sabu <sanjusabu@proton.me>
 Reply-To: sanjusabu@proton.me
+Content-Transfer-Encoding: 7bit
 
-Remove and merge duplicate branches in the Bluetooth coexistence code.
+From: Sanju Sabu <sanjusabu@proton.me>
+
+The max_interval == 3 branches in
+btc8723b2ant_tdma_duration_adjust() are redundant.
+Remove them.
 
 No functional change intended. Not tested on hardware.
 
 Signed-off-by: Sanju Sabu <sanjusabu@proton.me>
 ---
-Sanju Sabu (2):
-      wifi: rtlwifi: btcoex: remove redundant max_interval branches
-      wifi: rtlwifi: btcoex: merge identical cur_ps_tdma branches
-
  .../realtek/rtlwifi/btcoexist/halbtc8723b2ant.c      | 20 --------------------
- .../realtek/rtlwifi/btcoexist/halbtc8821a2ant.c      | 16 +++-------------
- 2 files changed, 3 insertions(+), 33 deletions(-)
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-change-id: 20261227-rtlwifi-cleanup-2-1c35c1801e23
+ 1 file changed, 20 deletions(-)
 
-Best regards,
---  
-Sanju Sabu <sanjusabu@proton.me>
+diff --git a/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c b/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c
+index dac0568f6..44b58e0fc 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c
++++ b/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c
+@@ -1805,11 +1805,6 @@ static void btc8723b2ant_tdma_duration_adjust(struct btc_coexist *btcoexist,
+ 							     NORMAL_EXEC,
+ 							     true, 14);
+ 					coex_dm->ps_tdma_du_adj_type = 14;
+-				} else if (max_interval == 3) {
+-					btc8723b2ant_ps_tdma(btcoexist,
+-							     NORMAL_EXEC,
+-							     true, 15);
+-					coex_dm->ps_tdma_du_adj_type = 15;
+ 				} else {
+ 					btc8723b2ant_ps_tdma(btcoexist,
+ 							     NORMAL_EXEC,
+@@ -1827,11 +1822,6 @@ static void btc8723b2ant_tdma_duration_adjust(struct btc_coexist *btcoexist,
+ 							     NORMAL_EXEC,
+ 							     true, 10);
+ 					coex_dm->ps_tdma_du_adj_type = 10;
+-				} else if (max_interval == 3) {
+-					btc8723b2ant_ps_tdma(btcoexist,
+-							     NORMAL_EXEC,
+-						     true, 11);
+-					coex_dm->ps_tdma_du_adj_type = 11;
+ 				} else {
+ 					btc8723b2ant_ps_tdma(btcoexist,
+ 							     NORMAL_EXEC,
+@@ -1851,11 +1841,6 @@ static void btc8723b2ant_tdma_duration_adjust(struct btc_coexist *btcoexist,
+ 							     NORMAL_EXEC,
+ 							     true, 6);
+ 					coex_dm->ps_tdma_du_adj_type = 6;
+-				} else if (max_interval == 3) {
+-					btc8723b2ant_ps_tdma(btcoexist,
+-							     NORMAL_EXEC,
+-							     true, 7);
+-					coex_dm->ps_tdma_du_adj_type = 7;
+ 				} else {
+ 					btc8723b2ant_ps_tdma(btcoexist,
+ 							     NORMAL_EXEC,
+@@ -1873,11 +1858,6 @@ static void btc8723b2ant_tdma_duration_adjust(struct btc_coexist *btcoexist,
+ 							     NORMAL_EXEC,
+ 							     true, 2);
+ 					coex_dm->ps_tdma_du_adj_type = 2;
+-				} else if (max_interval == 3) {
+-					btc8723b2ant_ps_tdma(btcoexist,
+-							     NORMAL_EXEC,
+-							     true, 3);
+-					coex_dm->ps_tdma_du_adj_type = 3;
+ 				} else {
+ 					btc8723b2ant_ps_tdma(btcoexist,
+ 							     NORMAL_EXEC,
+
+-- 
+2.98.0
 
 
