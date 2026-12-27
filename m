@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798365223;
-	b=oMT3HETFTMqfcyydiVaYOoj2m8pesCCoEz1Zn4jzwMusEdXsI3nvr7+loqrZLQBbw4ux
-	 8t1qJCqxQXG5F4+cs2CH6OXIUbRnhILc9aypaxLLviqeyR9Io2i6iNl5qrPYhvtvpR/Xw
-	 hZpjsiJF0+OugQyYK/fAhab6Mi3PiVEsiCjRGJRXq1QTtLE3QlFFri1W0mHeoT0ZnqrH9
-	 7Xj0OfVlHIxTDJr6CmDhC1wWN4GZX8XtFVQUJ+gimB5I5HtVHaR53Ggq2YGGPL7Gy9crZ
-	 BOE2woYGkKb191Pfu22lc33FwYNLrIUamg9QGcC35WoZRUtmxM3CzFo12BFRjlkovgQ==
+	t=1798377703;
+	b=X+3lMYc7jdtZNFsHypwCuvRTc4SnzelcvQAJRQChiy75Xs35MnbrJLqUDFCgiMeQqWXC
+	 SdgCF4TciN8ZMlh3ysUFjrD38Z6nDseSQrMocI8/05M2xdTGB9gLXQULQXo3KntHzUKnw
+	 PXWYtu3lIKxSDDMmX4kVxU4JeJWCW2bcLnxOzkI3xjYsAGOPrt3pU71eHFRePcpkCM09/
+	 cxEj+DukT/KIVYqgTXES+1RScCQdoxxZAtKsqNVGwfDk+eHrmpNOqwGHgktqs+FTpp+24
+	 Fvo+zLxlBCjE5E9AEdApCtJZEwZHZVEo0Kyas7Z0pa4zxKtk20skjvBboONydaatT0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798365223;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=7DKix3tncyOLHQ6INdLUDNF+9h5/dvLC2hyYqKNvEQg=;
-	b=bA1kr6PK3sj4zuDzqnwtb044CjbJ08vpuu/5IK3jVoNXFzSHdAvJfNdUdozfOYyzi8Ht
-	 IrTXtIwyWuh2vMNmuE07jc31guxGl3ZspYI6HkCsNQX5FStEe10lavGTplogPpECfBiB3
-	 j5bYRnTzij1YzJM3xSV7pFGVFEuS/tYKlnyDiRmHJS/2qjZo/OLkTK+jE3lVhTOaPgWpZ
-	 aUR9E60QcRDRH9lPx8u2gNa2g33tmKVtnNa8iNoyh4OexKb9zICHzFvz9eGmWM5JbpKS5
-	 7k24L7CidcC4HaafjS0e37Qj0Jn1mjJsKyzeRW/QYd7dfUW5m3dH7eTtJZhwbXRJvcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377703;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=A9EKSbG1swAqaXj1nq+oeHBub2vMJwIdRF3KzKc4BvU=;
+	b=LQE1POFpmdlRmEvamAKobK6TdJPKsLOz57mGhrsOdSh9LyZ3Dcr2shGf5Qu3dtMIauhE
+	 Eai0+gVqgmf84F5uThm3udfYzJyKMw23QDiuSxaUGpVIeX+wxTy/+UyaBCywYlNmmZa8/
+	 pvomJQZ/LCZWekhPnLOypoua5bQsDgU6QpywDnikeKjH2YGW7U1nknah0N87m1RJStOPe
+	 OFFe9xsmFf2jnrZpErA8dhBrvOULDpjM9wMgQtC6ybZ7cQfEo0bWuCY6YWQi3KMIAvBQt
+	 C7+V4XTqjZOl5jY45DTUO5vSB4uedIg9yWWCDo7ogGKBioj8sQXxjxA7LhrIzoX/bwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="EqG4lK/x";
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300BA606A321
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 09:53:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300BA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-58b2e1bbb7aso1512609b6e.1
-        for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 01:53:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798365221; x=1798970021;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=7DKix3tncyOLHQ6INdLUDNF+9h5/dvLC2hyYqKNvEQg=;
-        b=aU4sk46BgXdQF9BNi5VfPOI6jFGNaUKDLRQpcXhDddKaBr29/8xYLt5b/FORa/NGNP
-         GfxdFed/0BPjo6aHEDCJOdlz/gAOreFsYXnHcICj+BeDSRvJQdT0UMkJ4726P83fXKMG
-         GguQRCt/Ic89i9K+Oy+8bZP4HMnBnL7PSvp1S0wKbs7JWk7NzPgcR6jOPS6KHOwX61tH
-         m/llUf8rEBIY78mHsOf6naVBN325CL98TaM1PlUPiPE8+Hep2Xp5IB9e5wqxoPIj72hc
-         AEJ/p+6PFinMNMIgzODxBh7uCCfKhztIjFl5zzG2rXVJ1nsHPN52XKv685IAoVicRAjF
-         Kpkw==
-X-Forwarded-Encrypted: i=1; AL+hErGdzJ3k4kxom0wYE3OF6jqJbMZUYr9xs7zwK8+De/2JpzQDJbtNr/ZxpMSsPUaSF2yjH7nn0jCebM0eaBzsZA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEFii7hBUH1bT0+AJEfKwo1wFLWJJBQytfw6UqcbZWdd5VMApe
-	7Ssnen7veuGPG5XPPkE0Z+oDSNBIwKMsU32WQfG79DNmyBFJnPYSUYUwjJj3RjOYOwOPCgafsoX
-	+fRvDFJDCyUKM1I/c6LtKKQxJV8cj0oQIrw26f8+tPElgXcIymPZcKWj7gYA=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F53606A31A;
+	Sun, 27 Dec 2026 13:21:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F53606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EqG4lK/x
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=A9
+	EKSbG1swAqaXj1nq+oeHBub2vMJwIdRF3KzKc4BvU=; b=EqG4lK/xcVooanSXqQ
+	bYXJzOhl6DJmtmae2+y+uUs+nY6dVPrhoABJJotxECUep3U94BM90JrzzoD96x9/
+	DUrQlyLqpgH00pGrwHo+IWFIBCD199O2sYmuZTvSLS7QJv30hFCXoo6/yBtsRdm0
+	5kYEilaB7YY57htWTyD+8xZpA=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgD3rj3SEDFrE+O2OQ--.53905S2;
+	Sun, 27 Dec 2026 21:21:23 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH wireless v2] wifi: iwlwifi: mld: fix UAF in iwl_mld_add_link() error paths
+Date: Sun, 27 Dec 2026 21:21:21 +0800
+Message-ID: <20261227132121.2034110-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,326 +60,81 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1388:b0:581:b833:6c7f with SMTP id
- 5614622812f47-589a3972e49mr15371388b6e.55.1798365221171; Sun, 27 Dec 2026
- 01:53:41 -0800 (PST)
-Date: Sun, 27 Dec 2026 01:53:41 -0800
-In-Reply-To: <6707f07f.050a0220.64b99.001b.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b30e025.61d2ff64.2be1a.001d.GAE@google.com>
-Subject: Re: [syzbot] [wireless?] INFO: task hung in cfg80211_event_work (4)
-From: syzbot <syzbot+5506b2556159a1ab6923@syzkaller.appspotmail.com>
-To: davem@davemloft.net, edumazet@google.com, greearb@candelatech.com, 
-	johannes@sipsolutions.net, kuba@kernel.org, linux-kernel@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, lizhi.xu@windriver.com, 
-	netdev@vger.kernel.org, nogikh@google.com, pabeni@redhat.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgD3rj3SEDFrE+O2OQ--.53905S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxurW3tF4UKr4DWr17tw1DWrg_yoW5Wr43pr
+	WUGr17Cr48Jrs7ZF1kAa4fAFyDXa9rCFnruFWfWwn8urnxAF9ayw409Fyftas8tFs5Ca1Y
+	yrZ0qFn3AFnrJFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jf_-9UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2xRg82sxENQ3bQAA3Y
 
-syzbot has found a reproducer for the following issue on:
+In iwl_mld_add_link(), two error paths can trigger use-after-free or
+corrupt unrelated active links:
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=111d1fea580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
-dashboard link: https://syzkaller.appspot.com/bug?extid=5506b2556159a1ab6923
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=1188d039580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15bb5187580000
+1. If iwl_mld_add_link_to_fw() fails after rcu_assign_pointer() has
+   published link to mld_vif->link[], the error path clears the
+   pointer and calls kfree(link) without waiting for an RCU grace
+   period. Concurrent RX/TX RCU readers can access freed memory.
+2. During hardware restart, link can already exist and remain
+   referenced by mld_vif->link[] with link->fw_id zeroed by
+   iwl_mld_cleanup_link(). If iwl_mld_init_link() fails (for example
+   -ENOSPC when all firmware link slots including 0 are occupied),
+   leaving mld_vif->link[link_id] populated causes error recovery in
+   iwl_mld_change_vif_links() to call iwl_mld_remove_link() on fw_id 0
+   and tear down an unrelated active link, while freeing non-default
+   links without RCU risks UAF for concurrent readers.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/d69a14993349/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/1e5ad6b8b12d/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/58bcbfa0dea3/bzImage-a79543c1.xz
+Clear mld_vif->link[bss_conf->link_id] on iwl_mld_init_link() failure
+and switch the shared free label to kfree_rcu(link, rcu_head) to match
+iwl_mld_remove_link().
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+5506b2556159a1ab6923@syzkaller.appspotmail.com
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64 and tested in QEMU with KASAN by
+invoking iwl_mld_add_link() directly during hw restart; not tested on
+real hardware.
 
-INFO: task kworker/u8:18:3310 blocked for more than 143 seconds.
-      Not tainted syzkaller #0
-"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
-task:kworker/u8:18   state:D stack:25160 pid:3310  tgid:3310  ppid:2      task_flags:0x4208060 flags:0x00080000
-Workqueue: cfg80211 cfg80211_event_work
-Call Trace:
- <TASK>
- context_switch kernel/sched/core.c:5643 [inline]
- __schedule+0x1760/0x5ba0 kernel/sched/core.c:7504
- __schedule_loop kernel/sched/core.c:7581 [inline]
- rt_mutex_schedule+0x76/0xf0 kernel/sched/core.c:7846
- rt_mutex_slowlock_block+0x540/0x6a0 kernel/locking/rtmutex.c:1670
- __rt_mutex_slowlock kernel/locking/rtmutex.c:1747 [inline]
- __rt_mutex_slowlock_locked kernel/locking/rtmutex.c:1787 [inline]
- rt_mutex_slowlock+0x2d4/0x780 kernel/locking/rtmutex.c:1827
- __rt_mutex_lock kernel/locking/rtmutex.c:1842 [inline]
- __mutex_lock_common kernel/locking/rtmutex_api.c:562 [inline]
- mutex_lock_nested+0x163/0x1d0 kernel/locking/rtmutex_api.c:580
- class_wiphy_constructor include/net/cfg80211.h:7065 [inline]
- cfg80211_event_work+0x27/0x40 net/wireless/core.c:491
- process_one_work kernel/workqueue.c:3522 [inline]
- process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
- worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
- kthread+0x38b/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
+Fixes: d1e879ec600f ("wifi: iwlwifi: add iwlmld sub-driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+v1 -> v2:
+- On iwl_mld_init_link() failure, clear mld_vif->link[bss_conf->link_id]
+  and free non-default links via kfree_rcu() so hw-restart rollback in
+  iwl_mld_change_vif_links() does not invoke iwl_mld_remove_link() on a
+  zeroed fw_id 0 and remove an unrelated active link (reported by
+  Sashiko AI review).
+- Drop the now-unnecessary allocated boolean.
+- v1: https://lore.kernel.org/r/20261227095245.1925723-1-junlin_0118@163.com
 
-Showing all locks held in the system:
-locks held by kworker/u8:0/13: 4, on CPU#0:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc90000127c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc90000127c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc90000127c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc90000127c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff888056800958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: class_wiphy_constructor include/net/cfg80211.h:7065 [inline]
- #2: ffff888056800958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: cfg80211_wiphy_work+0xb4/0x430 net/wireless/core.c:595
- #3: ffffffff8f654820 (local_bh){.+.+}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
-locks held by ktimers/0/17: 4, on CPU#0:
- #0: ffffffff8f654820 (local_bh){.+.+}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #1: ffff8880b8424c08 (psi_seq){-...}-{0:0}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #2: ffff8880b8424860 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
- #2: ffff8880b8424860 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_lock_callback kernel/softirq.c:942 [inline]
- #2: ffff8880b8424860 (tasklet_sync_callback.cb_lock){+...}-{3:3}, at: tasklet_action_common+0xc5/0x600 kernel/softirq.c:992
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
-locks held by rcub/0/19: 1, last CPU#1:
- #0: ffffffff8f7c7008 (rcu_state){+.+.}-{0:0}, at: rcu_boost kernel/rcu/tree_plugin.h:1230 [inline]
- #0: ffffffff8f7c7008 (rcu_state){+.+.}-{0:0}, at: rcu_boost_kthread+0x30d/0x4c0 kernel/rcu/tree_plugin.h:1255
-locks held by khungtaskd/42: 1, on CPU#1:
- #0: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: debug_show_all_locks+0x2e/0x180 kernel/locking/lockdep.c:6870
-locks held by kworker/u8:2/47: 3, on CPU#1:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc90000b87c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc90000b87c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc90000b87c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc90000b87c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff888020eae310 (&devlink->lock_key#3){+.+.}-{4:4}, at: nsim_dev_trap_report_work+0x57/0xca0 drivers/net/netdevsim/dev.c:834
-locks held by kworker/u8:3/49: 7, on CPU#1:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc90000bb7c40 ((work_completion)(&(&kfence_timer)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc90000bb7c40 ((work_completion)(&(&kfence_timer)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc90000bb7c40 ((work_completion)(&(&kfence_timer)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc90000bb7c40 ((work_completion)(&(&kfence_timer)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffffffff8f64d2d0 (cpu_hotplug_lock){++++}-{0:0}, at: cpus_read_batch_lock kernel/jump_label.c:190 [inline]
- #2: ffffffff8f64d2d0 (cpu_hotplug_lock){++++}-{0:0}, at: class_cpus_read_batch_lock_constructor kernel/jump_label.c:203 [inline]
- #2: ffffffff8f64d2d0 (cpu_hotplug_lock){++++}-{0:0}, at: static_key_enable+0x2d/0x70 kernel/jump_label.c:310
- #3: ffffffff8f8aac78 (jump_label_mutex){+.+.}-{4:4}, at: jump_label_lock kernel/jump_label.c:27 [inline]
- #3: ffffffff8f8aac78 (jump_label_mutex){+.+.}-{4:4}, at: jump_label_batch_lock kernel/jump_label.c:167 [inline]
- #3: ffffffff8f8aac78 (jump_label_mutex){+.+.}-{4:4}, at: class_jump_label_batch_lock_constructor kernel/jump_label.c:181 [inline]
- #3: ffffffff8f8aac78 (jump_label_mutex){+.+.}-{4:4}, at: __static_key_enable+0xd0/0x690 kernel/jump_label.c:293
- #4: ffffffff8f665018 (text_mutex){+.+.}-{4:4}, at: arch_jump_label_transform_apply+0x17/0x30 arch/x86/kernel/jump_label.c:147
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __pte_offset_map+0x29/0x200 mm/pgtable-generic.c:302
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
-locks held by kworker/u8:4/298: 8, on CPU#0:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc900041c7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc900041c7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc900041c7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc900041c7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff888026a48310 (&devlink->lock_key#5){+.+.}-{4:4}, at: nsim_dev_trap_report_work+0x57/0xca0 drivers/net/netdevsim/dev.c:834
- #3: ffff8880568c7920 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
- #3: ffff8880568c7920 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: nsim_dev_trap_report drivers/net/netdevsim/dev.c:787 [inline]
- #3: ffff8880568c7920 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: nsim_dev_trap_report_work+0x1e0/0xca0 drivers/net/netdevsim/dev.c:847
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
- #5: ffffffff8f654820 (local_bh){.+.+}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #7: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #7: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #7: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #7: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
-locks held by kworker/u8:6/1171: 3, last CPU#1:
- #0: ffff88801def5940 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801def5940 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801def5940 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801def5940 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc90004d5fc40 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc90004d5fc40 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc90004d5fc40 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc90004d5fc40 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffffffff90c3f5d8 (rtnl_mutex){+.+.}-{4:4}, at: rtnl_net_lock include/linux/rtnetlink.h:134 [inline]
- #2: ffffffff90c3f5d8 (rtnl_mutex){+.+.}-{4:4}, at: addrconf_dad_work+0x123/0x16e0 net/ipv6/addrconf.c:4285
-locks held by kworker/u8:7/1187: 4, on CPU#0:
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc90004e7fc40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc90004e7fc40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc90004e7fc40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc90004e7fc40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffffffff8f7c0ee0 (rcu_callback){....}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #2: ffffffff8f7c0ee0 (rcu_callback){....}-{0:0}, at: kvfree_rcu_bulk+0x6d/0x180 mm/slab_common.c:1595
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: class_rcu_constructor include/linux/rcupdate.h:1224 [inline]
- #3: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: unwind_next_frame+0x8f/0x2550 arch/x86/kernel/unwind_orc.c:495
-locks held by kworker/u8:10/1295: 2, on CPU#0:
- #0: ffff888032605940 ((wq_completion)udp_tunnel_nic){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff888032605940 ((wq_completion)udp_tunnel_nic){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff888032605940 ((wq_completion)udp_tunnel_nic){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff888032605940 ((wq_completion)udp_tunnel_nic){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000520fc40 ((work_completion)(&(&utn->work)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000520fc40 ((work_completion)(&(&utn->work)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000520fc40 ((work_completion)(&(&utn->work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000520fc40 ((work_completion)(&(&utn->work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
-locks held by kworker/u8:11/1394: 3, on CPU#1:
- #0: ffff88801bef8940 ((wq_completion)netns){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bef8940 ((wq_completion)netns){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bef8940 ((wq_completion)netns){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bef8940 ((wq_completion)netns){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc900054afc40 (net_cleanup_work){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc900054afc40 (net_cleanup_work){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc900054afc40 (net_cleanup_work){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc900054afc40 (net_cleanup_work){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffffffff90c306a0 (pernet_ops_rwsem){++++}-{4:4}, at: cleanup_net+0xf5/0x810 net/core/net_namespace.c:684
-locks held by kworker/u8:12/1395: 6, on CPU#0:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc900054cfc40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc900054cfc40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc900054cfc40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc900054cfc40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff8880259c0958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: class_wiphy_constructor include/net/cfg80211.h:7065 [inline]
- #2: ffff8880259c0958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: cfg80211_wiphy_work+0xb4/0x430 net/wireless/core.c:595
- #3: ffffffff8f654820 (local_bh){.+.+}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
-locks held by kworker/u8:15/3124: 6, on CPU#0:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000cf37c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000cf37c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000cf37c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000cf37c40 ((work_completion)(&rdev->wiphy_work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff8880543d0958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: class_wiphy_constructor include/net/cfg80211.h:7065 [inline]
- #2: ffff8880543d0958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: cfg80211_wiphy_work+0xb4/0x430 net/wireless/core.c:595
- #3: ffffffff8f654820 (local_bh){.+.+}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #5: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
-locks held by kworker/u8:16/3126: 6, on CPU#1:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000cdc7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000cdc7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000cdc7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000cdc7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff88801d7c4310 (&devlink->lock_key#4){+.+.}-{4:4}, at: nsim_dev_trap_report_work+0x57/0xca0 drivers/net/netdevsim/dev.c:834
- #3: ffff888024a3b520 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
- #3: ffff888024a3b520 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: nsim_dev_trap_report drivers/net/netdevsim/dev.c:787 [inline]
- #3: ffff888024a3b520 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: nsim_dev_trap_report_work+0x1e0/0xca0 drivers/net/netdevsim/dev.c:847
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
- #5: ffff88801bc40d58 (&n->list_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
- #5: ffff88801bc40d58 (&n->list_lock){+.+.}-{3:3}, at: get_partial_node_bulk mm/slub.c:3916 [inline]
- #5: ffff88801bc40d58 (&n->list_lock){+.+.}-{3:3}, at: __refill_objects_node+0x89/0x5b0 mm/slub.c:7488
-locks held by kworker/u8:17/3137: 2, on CPU#1:
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcaa940 ((wq_completion)kvfree_rcu_reclaim){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000cee7c40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000cee7c40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000cee7c40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000cee7c40 ((work_completion)(&(&krcp->krw_arr[i].rcu_work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
-locks held by kworker/u8:18/3310: 3, last CPU#1:
- #0: ffff88801def6940 ((wq_completion)cfg80211){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801def6940 ((wq_completion)cfg80211){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801def6940 ((wq_completion)cfg80211){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801def6940 ((wq_completion)cfg80211){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000d357c40 ((work_completion)(&rdev->event_work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000d357c40 ((work_completion)(&rdev->event_work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000d357c40 ((work_completion)(&rdev->event_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000d357c40 ((work_completion)(&rdev->event_work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff8880259c0958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: class_wiphy_constructor include/net/cfg80211.h:7065 [inline]
- #2: ffff8880259c0958 (&rdev->wiphy.mtx){+.+.}-{4:4}, at: cfg80211_event_work+0x27/0x40 net/wireless/core.c:491
-locks held by kworker/u8:19/3313: 5, on CPU#0:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000d367c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000d367c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000d367c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000d367c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff888025776310 (&devlink->lock_key#6){+.+.}-{4:4}, at: nsim_dev_trap_report_work+0x57/0xca0 drivers/net/netdevsim/dev.c:834
- #3: ffff8880580b9120 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: spin_lock include/linux/spinlock_rt.h:45 [inline]
- #3: ffff8880580b9120 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: nsim_dev_trap_report drivers/net/netdevsim/dev.c:787 [inline]
- #3: ffff8880580b9120 (&nsim_trap_data->trap_lock){+.+.}-{3:3}, at: nsim_dev_trap_report_work+0x1e0/0xca0 drivers/net/netdevsim/dev.c:847
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
-locks held by kworker/u8:20/3325: 8, on CPU#1:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000d207c40 ((linkwatch_work).work){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000d207c40 ((linkwatch_work).work){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000d207c40 ((linkwatch_work).work){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000d207c40 ((linkwatch_work).work){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffffffff90c3f5d8 (rtnl_mutex){+.+.}-{4:4}, at: linkwatch_event+0xe/0x60 net/core/link_watch.c:313
- #3: ffffffff8f654820 (local_bh){.+.+}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #4: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __local_bh_disable_ip+0x3d/0x340 kernel/softirq.c:186
- #5: ffff888052c60470 (&tb->tb6_lock){+...}-{3:3}, at: spin_lock_bh include/linux/spinlock_rt.h:90 [inline]
- #5: ffff888052c60470 (&tb->tb6_lock){+...}-{3:3}, at: __ip6_ins_rt net/ipv6/route.c:1399 [inline]
- #5: ffff888052c60470 (&tb->tb6_lock){+...}-{3:3}, at: ip6_route_add+0xdd/0x1d0 net/ipv6/route.c:3997
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: __rt_spin_lock kernel/locking/spinlock_rt.c:50 [inline]
- #6: ffffffff8f7c0dc0 (rcu_read_lock){....}-{1:3}, at: rt_spin_lock+0x1e2/0x400 kernel/locking/spinlock_rt.c:57
- #7: ffffffff90c9c148 (nl_table_lock){++++}-{3:3}, at: netlink_lock_table net/netlink/af_netlink.c:450 [inline]
- #7: ffffffff90c9c148 (nl_table_lock){++++}-{3:3}, at: netlink_broadcast_filtered+0x88/0x1060 net/netlink/af_netlink.c:1563
-locks held by kworker/u8:21/3372: 3, on CPU#0:
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88801bcac140 ((wq_completion)events_unbound){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #1: ffffc9000d1a7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #1: ffffc9000d1a7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #1: ffffc9000d1a7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #1: ffffc9000d1a7c40 ((work_completion)(&(&nsim_dev->trap_data->trap_report_dw)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
- #2: ffff88801da12310 (&devlink->lock_key#2){+.+.}-{4:4}, at: nsim_dev_trap_report_work+0x57/0xca0 drivers/net/netdevsim/dev.c:834
-locks held by kworker/u8:22/3397: 3, on CPU#0:
- #0: ffff88802eac5140 ((wq_completion)bat_events){+.+.}-{0:0}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
- #0: ffff88802eac5140 ((wq_completion)bat_events){+.+.}-{0:0}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
- #0: ffff88802eac5140 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3487 [inline]
- #0: ffff88802eac5140 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_scheduled_works+0x99a/0x16c0 kernel/workqueue.c:3606
+ drivers/net/wireless/intel/iwlwifi/mld/link.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/link.c b/drivers/net/wireless/intel/iwlwifi/mld/link.c
+index c7d50ba30b36..17f77a01bc31 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/link.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/link.c
+@@ -529,8 +529,10 @@ int iwl_mld_add_link(struct iwl_mld *mld,
+ 	}
+ 
+ 	ret = iwl_mld_init_link(mld, bss_conf, link);
+-	if (ret)
++	if (ret) {
++		RCU_INIT_POINTER(mld_vif->link[bss_conf->link_id], NULL);
+ 		goto free;
++	}
+ 
+ 	rcu_assign_pointer(mld_vif->link[bss_conf->link_id], link);
+ 
+@@ -545,7 +547,7 @@ int iwl_mld_add_link(struct iwl_mld *mld,
+ 
+ free:
+ 	if (!is_deflink)
+-		kfree(link);
++		kfree_rcu(link, rcu_head);
+ 	return ret;
+ }
+ 
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
+
