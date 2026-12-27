@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798362720;
-	b=JED2UUMarCytCpB8OB45jgEiZbtCE07El/Bnh29XeaZo2wNS7AkNHs7jjp4A3rOD4nUc
-	 9BWdWUtO5ocuPbyd7wwV+WvH1opicQLomJyemkLoU8kf+CItdtS82i9joJcCIpeF8Nuc7
-	 AmxS7sB82zZUb2YjLHKfAWG4cx81SBOy8pVesO/MqVyVD8Ehc20Lb12n6Iyte1NmZ6EXg
-	 g0FItfp7MRy+E9XL/ol/CrxCH2ePQXWZnAEZnps2uOjKTTpGiMfw9FedFxiBihETgSki5
-	 OJ6TR3/68ytLXec9XUwZUMKHucjp7JDAuMxQGx8PCsIrumCGz02RUXq098G4WZNbwSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798362720;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=GL7tSysNozQ5WVUJGhuvNBc3XCCezCZI5XbDlc7D2gI=;
-	b=y9CWSVUqL2IcdGt9ftsYikD9eM3IZBH1PxKPbBlG9Q0vqemgRuNhCEN6J2LjYtEcYZSi
-	 giQuuVmTpuZJ+tXljrGGq1mvSGyQwwn267liY8sjEzzNIFU8TgoydwX+Tizt09WvKuE8p
-	 nrLazlDnTIbX1ZgUjBrEHOp3dgOkTHpYKeusILjff8FfK+hxJzoHi5Ty1NWIxHtMFL2i9
-	 W2lls6OqHhMorOt5c4cUuLXPnZa/KMfDVFN55Qa+B6XwP46k7FVCe6x9QB2W/yU32gN0R
-	 WH0oBOhQW1mJo9jtgoW5qYRCcYyEt0U4KLtuxvdB0sJgMKOVq5xa/qTMTEJnwck3kdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=faVH5xKI;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798362877;
+	b=HQiK+hs6wb7SSuhkXXD0RqrbXcj+ZM2Pmbk+P5ZHn5sJ4S3ocwdCZy/CE/Irkto8m+FS
+	 akPN76USRnpaOp6lL6QmoF/LbFFrprgBihpI+caF8IkzAWhoSNJkPeID3Pe4gI2S74+qU
+	 rJ0K/f0lAeZI8OoxRhP+ty+ilT/pVLkWV/FbgJw03Z2U7urm9cY1WcQm1gVu4AwERW5XZ
+	 /TFQDymqZfrTSfj1bsCrWa2ThA9pI7bFA0/kZVtszEwz2yjuwQXFPlbXBSLvTKFTEbKiB
+	 2DmWE8ybE9ynuhj05wSpU0u7aBq74Su60442FeKWSLNevd0MBbxKctdO0RipX2y4xFQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798362877;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=pec1WzuGyDOnwjBn9PcKduELXGbv1BwSbe4gXO323Kc=;
+	b=MXi7przSLo9dxs39n9TC0VLwO29BIPKrY+KFmh2ImHIraDAKOv+yN7PeYZTMp81G6BTZ
+	 MPsMbKLzifOlefPZ48XgKejUCCHS6GK4ZaoRjWvjKmhjDtMQeHfqLKr/T50Pxw3Jyj7lC
+	 TSquTmMsFKB8EsIQHsXe4VEz867lT3XuK9SyT+mWgvE/uY35P0xM3LePmp4q9AdIQGH+q
+	 DUDxPXyAScYLD3a2BJE73VUWPm+HPXq98WBgkyJe9oOdLeetauhPn946HwVCNqDCXp+R7
+	 X0XB+To9GV6qhNluYaRGuI+1H81rfe/v+eTPKU/SIqsO6qp7p4xgez/IhZVb2uQnZBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIWQ5g68;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED818606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 09:14:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIWQ5g68
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798362876;
+	b=fx0Zpkc173hFKJX0JzdSJwLUZTQSFzSKxv78TCGjy5efQLJq11EoaWtwuvD9iEdDWtSI
+	 V/m11v1ZajEIdmfep3DdG11zdSBRp+QOjYehxvuXJFwBzAPv4WEZyyEmN3h2LGQDJ9rYl
+	 PHTD8XkIKSOeoPKlcemPShVFGChtSUeQzDd9JuEK9MtoDs5F2Sg4HGuGZfm1ok/1X5khm
+	 5jKzzFkfZnCBdXekistFkeQCCSpF7MTggqrS8Kt/UHVXvWznfPgxvk4S8loYjDMWaHuKF
+	 KpceP3fIoMA6+yNs7DyOPdxT8BbCjFwILgRu5KDOROjPiLU5ZBXqJzJiK6JcZn0rcyA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798362876;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pec1WzuGyDOnwjBn9PcKduELXGbv1BwSbe4gXO323Kc=;
+	b=I9IEfN3NzgTYdcbSlGbK/15eLNlXQFQH36F7oTlvVjxe1xm15fyi38zM01Hu2IgP9zw2
+	 415HBm/+if8Z9ZTJwi0DVaUCiTcSGor2FgiofGenoIXCOlBxt0g2vEqMBM2Pwkfolawdb
+	 lD9Xw71q4vet+jg/66LNyGZyBLjaYMcvm54scNqNOJbczbvvtumE4BVdoi0U2F6UFpC+n
+	 XZAL3uNClI+r/8aDpv0St/OTqXFPq941iILMMGFGslpm34l8f2ugpIG3ZbcD0pWPXfDQ9
+	 icaQ0TksfJT3zJ+YV35HhWMbp7/tkS47Wmm10z/2iY3EAzRLMiHkOry4JPctVPB1O7A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FC4606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 09:11:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3FC4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=faVH5xKI
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso2420593f8f.3
-        for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 01:11:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798362718; x=1798967518; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GL7tSysNozQ5WVUJGhuvNBc3XCCezCZI5XbDlc7D2gI=;
-        b=faVH5xKInRMmcLo4cj5YC6i9zLH4EwIkwZt8q/pxX6Cpn5MxiGoXHTy+/4Vo5w3I5n
-         EV83tfK66zBtOHG/bWRxAxywaCS53iURbmKAt+pVzV+BQ+rZ1ePMNIm00NXmYcSbwkSe
-         WYKa0HkvDq8AsmCtrr6Chu7avkXvWnyLvYOHW7OHi1D4SK8PWtK1x/sts66CLYZ7gWoD
-         XUN90CGCcADSAFxh1oyWF8CTYxr0k6R+MpJloURohxDg4IE3kVkSFnYOGgk27RNovWYr
-         OBB8/S/xbXL/OnepG5uF8SbSwe7JivBvG3W45Dj8ZTtc3UHGETUCmLQqOOeD2vuQq8G2
-         Ikaw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798362718; x=1798967518;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GL7tSysNozQ5WVUJGhuvNBc3XCCezCZI5XbDlc7D2gI=;
-        b=ndtJBSQwRYciwha56sdlaVRQq35FHwBE2LPeACf0BPhbd1qoXUALxa4BJyzcmeZoOe
-         QUuLud5xpYktTlh5vzFtMf0Hn3xq3NEMUzAKEnWTNNNZxiBVcGxNxoum/JhFJstBnP8T
-         lAF5hvwJnNC89OkFqMpYGn3lG4g6XVyngQGZ7sEDhzQ4nJuzK6zQDKTsMSwfPF/qVykk
-         /5i1k9dWNhYYC85jUVHfSM/jcp+EYBJurc46zVDlhvUHQBvetbyNUni3u2yruGs6fv6t
-         T6jhMWoIUvfC0j8e4wzGGNMf/oDe097kO/bzjT1Lq/ElfMl7Qx+PAwnDX+nb3PVKD1dt
-         pf+w==
-X-Forwarded-Encrypted: i=1; AL+hErHIiK2wa0aYK0QOw9WHUw8fhFlmn4UIZSjq8dWdIBHc92k4+IfvCkBaJOwkICdPCFhdNNafgKzdh52gd8F4+Q==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxs+fqZ7Bs88C8uNYnR1Pnuy7kbYYKm5SBrsTOZSsdC07K+i4y
-	46Ozb1SvpbBabAdVk07uenx3ryEBsupU5DLn449DTK5P9Ao+8yMQKDo=
-X-Gm-Gg: AZFdTZcNQuIdyMhN3wVr3VeuPDGV1LC+8zDLNX03w3XswurVyBAXxsY6+N8yvCHh2x7
-	9mvwJiZURBCtOWNce5dYYM2bOgHv2WrDGe37uGSY9rdP7QxJZ+LPx8tRKxjkMqlgWVELBnjg6Ix
-	Q48qs31qkLUQUHbVJWyNlgtrkev3XMRjuoWJgVPBgzDPHzPK12cR9vrUOiPe4SriakPStLqBpnv
-	6baeocsXWlMNxvXrzukAtBWK6juY1TmLVTXn38sT4Pc/76UDHa9FVRqJuSCzgu/0LqbLfxRN2U4
-	HpEW35rbfBlY9n9aXzUuTrDQ/fyJBi6FQxBhAfYZ/8erZ84TV6KUFNCsIIxako/cjLudnp8WUGN
-	i/hqlQ32a/oC1M7VsHTNVqTmaHkgjw6FUG7NiaIVd+BRhxcFnqc2uYMTgWcqM8lYHIAqJ11kMAo
-	4CvbBXhZkHkP74uXMB09lCcQtGo0dymK6yJxGw5Jc4koQu68q4IJrlBQCpE8e8v2pOMpop+b0qU
-	jhclGbTDmpvYkWmJEpsQ1zgoUG3qipLUtD87BsPyd9Z0TEb7xgcfLB7Yml58zS9tLEbWpSHjDoB
-	nBjNIuMpvc93kaCIwQ6KiFdNmh6qGdiAD0v5ImUcV0vdOPji0MFEpUz2jjbquxasLgVthNQxWbG
-	a7j8ZE7R4adzktVjLA40VxwUrq32+4zO74ijAlY+B3iQRHy+0onYVmL+qew1Tv6GtI6muSNJaQw
-	5wJIIH/JczI5J+ObuTajqOUOBfLv0vdw==
-X-Received: by 2002:a05:6000:2885:b0:4f1:5673:9c17 with SMTP id ffacd0b85a97d-4f156739e6dmr11353237f8f.19.1798362717880;
-        Sun, 27 Dec 2026 01:11:57 -0800 (PST)
-Received: from sulf.tail786eaf.ts.net ([2a02:2455:84a1:4000:7b2d:9712:18f2:9e9a])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm50380706f8f.12.2026.12.27.01.11.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 01:11:57 -0800 (PST)
-From: Daniel Betz <dnlbtz@gmail.com>
-To: Gwanyoung An <agy0304@gmail.com>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	linux-wireless@vger.kernel.org
-Subject: Re: [PATCH rtw-next] wifi: rtw88: usb: fix VO/VI TX failures on RTL8822BU in USB 3 mode
-Date: Sun, 27 Dec 2026 10:11:15 +0100
-Message-ID: <20261227091124.423887-1-dnlbtz@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222213345.49155-1-agy0304@gmail.com>
-References: <20261222213345.49155-1-agy0304@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id EBAAF1F000DA;
+	Sun, 27 Dec 2026 09:14:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798362876;
+	bh=pec1WzuGyDOnwjBn9PcKduELXGbv1BwSbe4gXO323Kc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=iIWQ5g68wGlaPrQhQQ7HLzeC1pW6uIp8WrctJ+9hQilzsT6kHVkDKIRYCMHwa26BU
+	 WNXACGm8UUCe3F+IwPv+9hJ9Q4L9etJTR/mS91EYo0LVvruUCNtVK2YsOv9jdn1ON6
+	 XLjEEZU0RD/H4zfBEzmCJt8iZTPAi7DiPA6K9lXEVKq3K7kr13ZT6NiCeknENDH3q2
+	 U387LE7FUjQXCOYwj01MH+Ac3XE1IgPLalusHruYikL1ECsArJvhcejuRNQSVdHBLS
+	 64gedbnr/TtRpVsxEj4vxDDBdnwf8LDXxhUYgu3VfAXJALpyHYoG7dLKgDl4gaOGpZ
+	 FV8O1F8XwjOgg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4D53358017;
+	Sun, 27 Dec 2026 09:14:35 +0000 (UTC)
+From: Sanju Sabu via B4 Relay <devnull+sanjusabu.proton.me@kernel.org>
+Subject: [PATCH 0/2] wifi: rtlwifi: btcoex: small cleanups
+Date: Sun, 27 Dec 2026 14:41:16 +0530
+Message-Id: <20261227-rtlwifi-cleanup-2-v1-0-29a4763e4ecd@proton.me>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -101,32 +83,46 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDQAxA0V+RrBswER/0V6QLjVEjMpUZHwXx3
+ zu1y7O494Sg3jTAMznB627B3i6CHgnI2LhB0bpo4JQLYi7Rr/NhvaHM2rhtQUaSLBeqUlLOIHa
+ L194+97N+/R22dlJZfyO4ri+V1YrvdQAAAA==
+X-Change-ID: 20261227-rtlwifi-cleanup-2-1c35c1801e23
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org, Sanju Sabu <sanjusabu@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798362874; l=720;
+ i=sanjusabu@proton.me; s=20261227; h=from:subject:message-id;
+ bh=n5Xl1B+3hUpu1feqa57CaxMcLnct2DXpGtjbcf6b+ys=;
+ b=wOD50e86eRfiRcYbojIEc4Ag/Lx7eIqPpIUoNeCK3yMTXxm6w7E/WT1OS1Hvv2kkrwoOuylel
+ gh0lX9nP23QAhbMg2GQ280zJzpwY/pjKPDuqqWXe26mYJQI+JO+o19Y
+X-Developer-Key: i=sanjusabu@proton.me; a=ed25519;
+ pk=lR2xornkxiR2/9RtB4kNKtBavW2pFguT+kNRkWjADec=
+X-Endpoint-Received: by B4 Relay for sanjusabu@proton.me/20261227 with
+ auth_id=2006
+X-Original-From: Sanju Sabu <sanjusabu@proton.me>
+Reply-To: sanjusabu@proton.me
 
-I can reproduce this with a Cudy WU1300S (0bda:b812, firmware 30.20.0)
-in USB 3 mode, and the patch fixes it.
+Remove and merge duplicate branches in the Bluetooth coexistence code.
 
-Tested with rtw-next f5a117028015 built for kernel 7.4.0. 7.4 has no
-ieee80211_iter_keys_atomic(), so I used ieee80211_iter_keys_rcu().
+No functional change intended. Not tested on hardware.
 
-AP mode, channel 36, 80 MHz, 2 minutes of TCP TX to one station, 275 to
-300 Mbit/s in the first minute, 5 EF pings per second. 0xfe5b was set
-to 0 before each run:
+Signed-off-by: Sanju Sabu <sanjusabu@proton.me>
+---
+Sanju Sabu (2):
+      wifi: rtlwifi: btcoex: remove redundant max_interval branches
+      wifi: rtlwifi: btcoex: merge identical cur_ps_tdma branches
 
-                                  without           with
-  run                             1        4        2       3
-  failed VO/VI transfers          593      589      0       0
-  failed transfers on endpoint 5  3        0        0       0
-  lost EF pings, first minute     284/284  280/283  13/292  18/294
+ .../realtek/rtlwifi/btcoexist/halbtc8723b2ant.c      | 20 --------------------
+ .../realtek/rtlwifi/btcoexist/halbtc8821a2ant.c      | 16 +++-------------
+ 2 files changed, 3 insertions(+), 33 deletions(-)
+---
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+change-id: 20261227-rtlwifi-cleanup-2-1c35c1801e23
 
-Pings after the first minute are not counted. The adapter gets hot by
-then and TX stalls for seconds, with and without the patch.
+Best regards,
+--  
+Sanju Sabu <sanjusabu@proton.me>
 
-The patch also fixes failed transfers on endpoint 5 (management frames
-and H2C). Without it I got 25 of them in 20 minutes of bidirectional
-traffic, and with the stock driver the AP then stopped working until I
-replugged the adapter. With the patch I got none in 127 minutes of TX,
-RX and bidirectional traffic (88 minutes in AP mode, 39 in station
-mode).
 
-Tested-by: Daniel Betz <dnlbtz@gmail.com> # RTL8822BU, 0bda:b812
