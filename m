@@ -1,107 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798467826;
-	b=5ofmM/PjbD38xF7KjH3m4OPI0smk7D9V2X686mDlOMj9+/MxpYWFQH87kp/8Q3tayt+k
-	 +oAiIuYY5QB+qjf1NIrTFk3WJ8g4vqKTgQrAmuPeCz1h9K3wYh5yu/Zs5NvhSRUjofLW1
-	 AkXg3PdErbD2uDXI6QrXGmHLroPX/I00K9tqrFzUJy9WPN7zAyQldOgLtiUhraAExp0Ow
-	 u8eFyOpK3c7J+rAmvyljAZobBgX5XRTTJ8W6QVPNDo7sc8m7xWJp8E2zdHeP4v0G0uDq5
-	 F45DsWfeowUc0rkuKBtPMpoV97rGZdlYonXTsWIqTxa2XWoSYburnOyjm1C9sN+VUNA==
+	t=1798467853;
+	b=w46CHTDSSTcLzAnhVmp94mvoUlhQPpiyKxhj5M6+s+CDwYBv5KNQFoxngvRD2bh/4UeK
+	 kLVw/wq7z/l6ZUV2yF/9Fl16NwaftEosHeNtRO6An2d2ss9r90Cqug0/OzBoVzoRox7KU
+	 EpN0Z5UJpKFR78AoantyyW4AB92CLDMvo2qZxKpFLboX6Qlq8IIUn+SUdypDkZaedqU1j
+	 uoprJiklmF6yLSv9Y/GiKdrrTJ9l9DwlSaXwaxe8vFDLU649/gaemGtRrm7BzXV6W/CiN
+	 QpHdjSwg4vVLstDCPETNmGZd1Wl6r8Mk670KsIm6zVIreHMDmLMfjZkMFGfD2wnRsog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798467826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
-	b=QpItdAJo24F5QlhUdpeSaItqDjqJkHjIrSeAznAczXhPu6SZRoAn5VcEJEIwipmdBazG
-	 XI5QXGbwZDS3uspr2ljxtFjHdN/CpFDsdxhnw5SyUbx5cWRTtAZcpLLVkKwHpcdTec9RH
-	 OFLZHrbkfIMCwIwkVqeVTJTvgJFj7F8NetnJPNCxzSWWwMngCIQM74IVdoQTV4Q8SqcbG
-	 pB63A1dTKaqKAFmqw64jvanHLajheSc5RCfDIAfawJs9tDzKMdqBaHcIrrSsLr6pje1e+
-	 Tk7gXYYCwpfBJlDPrH5zqwZsO2tW3euYZOvR+tqCviNim38efsSpZPaflaKqqaimoRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467853;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
+	b=4tJ8rYebejfsxkR5pHlnvJY5ARjKgzo1X5HnWG7UTj71dTWTgY58AfTfH0Dun9cVag7H
+	 utBTHZSgD5Z8MWrAw43lxpSozjrMq2v/jws4Pib+V0mK0pdYkzZS1GqVfDr1uqmArqywf
+	 6YSmv3mq5WUvSYMTMjV5K2OwBxu7NR8eTF5hWZNhz9xW5rgARzDj36ilWXJPMepirXCwE
+	 SB1ERhd33hfAHzrGqRVLNIuTVRNmsbpP20XSm5/siNjm6cKQMk/NfQfeM9BK32YcbBJZz
+	 1Owctlonl6VnT6wFG+EXquNbLlKp1DvSa2MyABkKssPprBnhwmUajwSjoJwg26Oh44Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cpuLv5Ke;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268D0606A693
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 14:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 268D0606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93CC6606A31F;
+	Mon, 28 Dec 2026 14:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cpuLv5Ke
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c566cf8359cso810429766b.0
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 06:23:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798467824; x=1799072624; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
-        b=cpuLv5KeeltUp5wCRd2UR0LxtN9rheihGa7Rf9YsIHcrFvSkx3Xo3lFLyR3tJxHk7B
-         6kJcZPEXHXUH0bbXL87v9StnvAvGYRBgiKClGGI7O2KEXYqfwjQ56kPXj752bzA2tOua
-         6D0npb68vyuupKczKWZpnw2hfww23LnkwlwgkWB/viLOAGNxqVG1g4kkqqLWC8W4BycO
-         xGX5HxxXdZ4xa9UY4wJiVBMW1DXkttvEE5MwLNYtDN8cFYcAQR6kLYrFZDEKa4o6mtmb
-         UCivZRr5NNbhWGYF2jMUcwAeflnOfuB1jsqepBE94MGw5fL4fqI/5V8kqyCQ9nPMQtzj
-         H1Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798467824; x=1799072624;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
-        b=f1WgY5q9BTU8vilhRpYxD7YTCRZ76p2HbImd9xf2BJjY/DswTBJopR3s/8diRe3wTZ
-         E4967PS1dej5Hk/OErzDMnb3M4pImb24tPSWThcAq9iU2g5kGkGOirOkVXGgwlbXUvJf
-         0Fd31qQqNYA8Vpon77dy96BXyY0VAcmtJJFfa8WoiCiDiE0lDSIp25hZyQtjQTooRsbI
-         1iZMdVbWu3ywTZN/ixfG0xcWWBnI+ySF3Bwmr5nP5dxM1AeLvNd4ncoE8E+eMa4Ea2rc
-         w3Zgqvii0KmFXOw8mo+vz5Q1fGNOiEqp4JHbU4FjGHX1Gk39VSn1ZPXvlCxFbbeymcCh
-         K6ww==
-X-Forwarded-Encrypted: i=1; AL+hErFYrCD+FZfTaclK5pEJBHPiVXaCEh689EyrIVHYOUuoCdUVd9nXRgGsDBlR3DNjThY8IWyTRHXeXPk/K3bEGQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHG6+E/xhmaBtGDNjfBG82+UlUnLCBWS3YFAmLcZstBuhSCs2W8
-	kn3eCQx6fPk3jLMKlegWf64R0IzLWqCZmrEmouqsEcRQrggCgBAHtMBt6FxPkqJwdXbv5/bLJ03
-	7NcK/+L4g
-X-Gm-Gg: AZFdTZc31qee79heoSjGCfSd2o4U5R+vCXMOPfUbiav1EZX6Po2GNSILxZq6urvBOdu
-	5gqL4kTK4WyK2EvWko3MfT85WImg+uTkOOWGNcmaq44XQPezFZGiGhOS4AypUJv+L3KTqDcjW+1
-	7rBQlcS+/qrpNkLVqwRKpIJN6zJ585ZXMjt1gthP91LSAyH1w8La1a8Az6f0O7kjTo68S/VCUuD
-	FhX3ROJ3VfBsHasA29FK+WD7Iaxk4G2w95a+5eieYEBvqGv6C3kSSkKliZ7WCAK3p+FlupzNERD
-	jgw30WE6QMmYzzlidBWJryMRwna4d4t4L9XTk6j2m0ePujig5hP4PGsVLlQPLlpY8mkuXkd0NkE
-	8a7ixOzKgxXI3gcGXl7Ml5Zb4joxmwzgmm/yHSrNzOpb4pUhZoRShbT9/CrwaV5QoZi+Biefgkg
-	g04PmdL+xYLnrQamllybYTprJpAeh+m3+MLoXOXWa0qcD7NRum78U3A2Nkn+R+bk9yx4ONm+IP9
-	kPpPmefMlTCNnrz9Fo1BtiBC7eBqmBLg2KJL/j/bVB6VfWw78kfElX3t/IVXNBuxNVfcD5AXbcL
-	YUPOdU5iUpbCcamxzr/spZDf8HAvyI38KzsVS0XQe/BmlcKEHivCKPt2HFecITtE1rjegJraycR
-	NbpzRV/l2pdl/29H7bCf8oQPd8Rw/KScgPdBBa0Xfd+1sE0SjJUUX6NjUXJThy2Jv0qq9OWT+2F
-	AS2KqVPT9eXygVnjp5v14Nr36510ULCY2JfpZw7tD8mbHwra9JlQga97YXa2hDJi2z5CtA6o7hM
-	PuTSgG4Cdp7bbUJpNV1WzvYLVYwBhlhnfg7hQQscuTuzTC6sLHNjP/wPZr0iOdVKoY40ZCG2nqp
-	AD11mBXDa0yQfFqg+vNhCVIxqN47a2WVH3qxC9+SjdfwGa6os+lXba4N8PIFi8U=
-X-Received: by 2002:a17:907:96aa:b0:c3f:153a:865f with SMTP id a640c23a62f3a-c59ea826446mr1216854866b.40.1798467824516;
-        Mon, 28 Dec 2026 06:23:44 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (p54aff347.dip0.t-ipconnect.de. [84.175.243.71])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ec44sm764465866b.80.2026.12.28.06.23.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:23:44 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: christophergriffin05@gmail.com
-Cc: jjohnson@kernel.org,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	baochen.qiang@oss.qualcomm.com,
-	rameshkumar.sundaram@oss.qualcomm.com,
-	tamizh.raja@oss.qualcomm.com,
-	nico.escande@gmail.com,
-	john@phrozen.org,
-	kvalo@kernel.org
-Subject: Re: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
-Date: Mon, 28 Dec 2026 15:23:42 +0100
-Message-ID: <20261228142342.1262144-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
-References: <20261222201106.1923711-1-julius@bairaktaris.de> <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tpr38sEX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B191F000DA;
+	Mon, 28 Dec 2026 14:24:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798467853;
+	bh=otYRWOOWj/KARRYnJMlwzzOmpC3Et9Bc9WSJBoU0KjE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Tpr38sEXRRD3p6hGPeJytWd/c2fmgsakGK0y3ONrIrlVBZIWPdvYIAmBf4oROrvtu
+	 tyQLeQp5UYp0BPBftNRdlEo9mSQBboCX8tAcuvi7tH5n+hXaJ2cfxFY6kFwznL6CCB
+	 k2cYT1PYf7WVF8QtuTcwZ2R+3/CEixK0OniuxU2ugOHv/0GSSdRgyUIfX0uJ1pytc4
+	 AK6R46Vj9y0WJsv1lVbiHnW9KjCE8qO6jbM5AV9AKaZy5bJgF8+HdcG3+333bMC22g
+	 drZBROU/bxwXWJbe8XMjDSbbBoka22sP8MnVHeN065OgN0bHg67H2nz/CefB2R241F
+	 ZtFe2zYuWZRLw==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 907DE4279558;
+	Mon, 28 Dec 2026 14:24:06 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Rob Herring <robh@kernel.org>, Jeff Johnson <jjohnson@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+ Marcel Holtmann <marcel@holtmann.org>, 
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Balakrishna Godavarthi <quic_bgodavar@quicinc.com>, 
+ Rocky Liao <quic_rjliao@quicinc.com>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+ Demeter Barna <me@fromdisposition.org>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
+References: <20261227-sm8350-wifi-v3-0-855d557c8922@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v3 0/5] arm64: dts: qcom: enable WiFi/BT on
+ SM8350 HDK
+Message-Id: <179839998470.962067.16872812121410265269.b4-ty@b4>
+Date: Sun, 27 Dec 2026 19:33:04 +0000
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -112,34 +79,52 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1313; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=6xupK+cRwsGb9REbIf/E68sLBhXUURQ05/N4Qx++59A=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNChlPe6491HfwodHJjWf+sns4flWbcc/Ob9pyF1cl1
+ 4Q9wsUSHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjI3SMM/3029rmWpfdzNuVk
+ Wnj8fdw4U1+ER9jqV8Q01xVJPxsO/WL4H3tpRbvhxpCQntRn+zqkdobfUlvLwsw4oXpW5AN1l90
+ yPAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Christopher Griffin wrote:
-> On the IPQ8074 (40 MHz) v2 counts too many under a full TCP load:
+On Sun, 27 Dec 2026 20:54:01 +0200, Dmitry Baryshkov wrote:
+> arm64: dts: qcom: enable WiFi/BT on SM8350 HDK
+> 
+> The SM8350 HDK has an onboard WCN6851 WiFi/BT chip, which for a long
+> time was not supported. Bring up different pieces required to enable
+> this chip.
+> 
+> 
+> [...]
 
-It does on my IPQ8074 with the same firmware too, by less: up to 336 in
-24 runs of 12 s with 545 to 173194 retries, to a VHT80 1x1 station. The
-largest gap came in a run to a station that had gone away: v2 counted
-5523 retries and mpdu_requeued did not move.
+Applied to
 
-> I don't know why the IPQ8074 firmware reports them differently
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
 
-Here the difference is about the number of PPDUs that wait for a CTS
-(response type 5 in the flags of the completion TLV) or an uplink MU
-response (type 4) instead of a block ack: 5520 MPDUs and 5528 such PPDUs
-in the run above, 340 and 340 in the load run with the largest
-difference. In both, every PPDU where the TLVs differ has mpdu_success 0
-and an ack_ba count of 1.
+Thanks!
 
-> Taking the larger of the two fixes it here:
+[2/5] regulator: dt-bindings: qcom,qca6390-pmu: document WCN6851
+      https://git.kernel.org/broonie/regulator/c/d217e25ae93b
 
-It is right here as well. With it iw stays within 13 of mpdu_requeued in
-the 24 runs, and shows 3 retries for the station that was gone.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-> No PPDU had more MPDUs acked than tried, so the "if" doesn't change
-> these numbers.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-Two of my runs had one such PPDU each, and without the "if" the counter
-goes back there.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-Julius
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
