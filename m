@@ -1,68 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798389043;
-	b=Hs6V3/D8xHjhNq4o0HElggyMuC1zN1X+FgW3CITfE91Uc3qjf2/QfPYAqrOSN+OJaX+N
-	 bqepK7SCJbWn6qUEDxx3KLcreWBUphQW43OHfTuZ2Vkw7DJPRKw2qnN4yILPXk4LmmhH0
-	 j50gQjUWD34ees4PkHSKhrrI3QXzrudu48b/U5VX+dfhDTkd0hV2h3jJLxS05FUvQjPQC
-	 C6TSawMNBeWRrBDJQG8dQyRIrJmXzWQob2yO+lWNBC6qYbXBtYjLzeGOIf61p3CmUZklV
-	 DcMPgog6OTOdD/ZWk2iVuheC134ut9FOj+CVl5bujuz5BQy5RN7h/GW4GvwuU1vQM9w==
+	t=1798391111;
+	b=BJhXPqVNXDmTWUy01WgW/x5hhfEQaf5TXN46qqIbcSloQIdfC6DT9h+2gsVneopr+1fT
+	 1olszF2lE5tCw8Invf6Aj9JBsL+IpmmtWK7s2jmd7KD3NZ2dJPnvMju5VGLDQ7eGSgr0V
+	 EvgsikdYjkQQFObPWurKRHTjGBsT0752aJqPiGfq8FFUMY/+m3mVcfxdu82cGsbF3RVqc
+	 SqFQ6uA3bSlXrLfmy8NiVRe1wbMEj3CPAB6XtE5FMGzvZdZjyhvjxd+kvo3L2tBNQEpw2
+	 qYiYBLf5aMaPPywO9qv6Ce3RZM1eMB0BoGc1fzsD2rOrtRvmklf3nbUNHJHs/6oK3cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798389043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798391111;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FbpBesBeM7bkGWreeYC25XyYcg/D8cjYYorhY1yc6iQ=;
-	b=SU0BY1Qg0ZM9K+PSay/ANR4rhb2Mbyrb0e3wqMlX+xDzwvUv7t6Gkbubc5OG0Fohw1Jd
-	 rA0T+MbRnRy9cw2iohBD5OL0Y8A/hS1cIRSi6cowFmQ3wNwdCyf1L2s728lOLbPyPVyah
-	 /tJEX3thHyk+fXOSmNYLZcr070Dz26HIt7RX9Zjo3EVc3EK43nYPtTqHtIdyuMjsNQdwy
-	 kACxJsRpPAGtp3pR9yKt+/xvmedQFTENKES5mAZCnUB1OaENTWYuzDsFSfVhrq+6aRYgH
-	 ZXPscQYCyrPerDF4DNI/X/j2vzq75psrWlEC8SmS+Jj3Hwe9a6+o9zwwLNZX6lqV9BA==
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=aS49pnJ2kAisc+flHiGz5ZcaYAVV4ibybbBN/55fBDQ=;
+	b=SCNoxhQFfBKDPA5eiC2IBkaAj52/9cUhM/EFj3T4eUdRFwb9jKwFco1DzVaXDhqyR38M
+	 0mocEAoEylfb8zzNOCGoYGa4R/Dj6u9G9sSIUGzhOciwYZ5J+bIoFRv/5SgF+FRZtIUdg
+	 8y7XU7KlIQGBgXR29GhgvIrOaSsyp/C6UqM2czfeFpwCRSEEqSEpVKuStCBBC9ELGkqS/
+	 zRneEUTS6VJMKxOWZXLRuNLfMPxKVHgsrcD5aDBSDT3FqxDIyQFHe2XrQe/xOQ+Z6b5jl
+	 kIMb3Ya9DscW6DjuBNFJoxicM/1lI/V2eTD1noTEAWo4jaHVsKVZA/Y4pum66aRSRMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=posteo.de;
 	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=L5t6s0Xx;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=JLF7HRfM;
 	arc=none smtp.remote-ip=185.67.36.66
 Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CE0606A329
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 16:30:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43CE0606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 175E1606A31F
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 17:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 175E1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=L5t6s0Xx
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=JLF7HRfM
 Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 69EEA240101
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 17:30:35 +0100 (CET)
+	by mout02.posteo.de (Postfix) with ESMTPS id 2C761240101
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 18:05:08 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798389035;
-	bh=FbpBesBeM7bkGWreeYC25XyYcg/D8cjYYorhY1yc6iQ=;
+	s=1984.8680eb; t=1798391108;
+	bh=aS49pnJ2kAisc+flHiGz5ZcaYAVV4ibybbBN/55fBDQ=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding:From;
-	b=L5t6s0XxqCa5VuogoHcpxIU6+5EaKwn+oIxAHYIbKS9BQZSfbpkZgWAUAQo91j9mw
-	 23GVI82ebEgZ+NzECvhakHa24EUmNsV226IKBGzdNlNVD4OIyGBMTW0za+PZsA33Tf
-	 AVquEo2Ggg16KItaSGGkzqP+Pm7E5uKZgZyPRVwjh8jyAukZ36v7BxrAWZLPZhpMVV
-	 y07++lM3bEsoCIUt06hNX28EGkLkuNp5bq0On4z49X7dQKGz/mS5TrVVhznvjWyzeD
-	 z9WGE31FPUy6qNsT15C8RsTPnWPsSgh/t1rMk/FHluFmhWZB9Z/nnDIsdn5S6mbOYI
-	 RL0/umPA6J7+Q==
+	b=JLF7HRfMu8dpde97Nuniktb2E1t5tgpEs72bN8zZ8+nDI0/rdLPvPP9BgPaDijoyW
+	 u79sAKI+6BHMaEYbLRF6ejczb7lO+NkcLXR5wg0NNWmFJ17niO2R9ebXV2AnbbHNiO
+	 A24eVnUdUf1Pb2FFwJVq9xx95/ng5ueixnOV+auHG7OYHJKGGkxUqstigybweA86Y2
+	 GktNnT4UeTHghnuPw/5LADGPteN1W4LG1AiYh54Dis22gE474FhBzZa8jWQRrJYG7c
+	 N5NyTeRxVCBO+x4a46sNhG0ern5AoOVRydSODY2ISsRiOjwHjKwqLGx70P1YQNVso6
+	 nd4T32RUPaaYQ==
 Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jy4hS2jYdz9rxL;
-	Sun, 27 Dec 2026 17:30:32 +0100 (CET)
+	by submission (posteo.de) with ESMTPSA id 4jy5SJ2FXXz9rxK;
+	Sun, 27 Dec 2026 18:05:04 +0100 (CET)
 From: Nick Hainke <nick.hainke@posteo.de>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
-	Sven Eckelmann <se@simonwunderlich.de>,
-	Simon Wunderlich <sw@simonwunderlich.de>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
 	Felix Fietkau <nbd@nbd.name>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-	=?UTF-8?q?Nerijus=20Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
-Subject: [PATCH ath-next 2/3] wifi: ath9k: judge RX inactivity by the time the radio could listen
-Date: Sun, 27 Dec 2026 16:30:33 +0000
-Message-ID: <20261227163001.18194-3-nick.hainke@posteo.de>
-In-Reply-To: <20261227163001.18194-1-nick.hainke@posteo.de>
-References: <20261227163001.18194-1-nick.hainke@posteo.de>
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Thomas Huehn <thomas.huehn@hs-nordhausen.de>
+Subject: [PATCH wireless-next] wifi: mac80211: apply the rate mask to probes of rate table drivers
+Date: Sun, 27 Dec 2026 17:05:04 +0000
+Message-ID: <20261227170454.21168-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -74,256 +70,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The RX inactivity check added by commit b5f871ab4913 ("wifi: ath9k: Add
-RX inactivity detection and reset chip when it occurs") resets the chip
-when it has seen fewer than one RX interrupt per second over a check
-interval of four seconds, counting the runs of the tasklet that had one
-to serve. A radio cannot receive while it transmits, and the ACKs and
-BlockAcks that answer its own frames raise no RX interrupt. An access
-point with a saturated downlink therefore falls below the limit while
-its receiver works.
+A rate mask set with "iw dev <if> set bitrates" does not reach the
+frames minstrel_ht sends as probes on hardware that uses the rate table
+(IEEE80211_HW_SUPPORTS_RC_TABLE). The table has the mask applied when it
+is set, in rate_control_set_rates(). The rate of a probe is put into the
+frame instead, and rate_control_get_rate() returns for such hardware
+before ieee80211_get_tx_rates(), which applies the mask to the rates of
+the frame for the other hardware that uses mac80211's rate control. Two
+things follow:
 
-Seen on an AR9280 (PCIe) access point on channel 36, HT20, with one
-station and a saturated UDP downlink. With the unmodified driver on
-ath-next the channel survey showed 89 to 90% transmit time and the check
-reset the chip 10 times in 300 s, the first time after 9.7 s. The
-station sent an echo request every six seconds and every one of the 50
-was answered.
+- ieee80211_tx_h_rate_ctrl() takes the unmasked rate as the rate of the
+  frame and as the station's last TX rate, so "iw dev <if> station dump"
+  can name a rate the mask excludes.
 
-Judge the radio by the time it could listen: the check interval minus
-the transmit time the channel survey counted in it. The survey is kept
-current by the ANI timer, so no register is read. Listening time and RX
-interrupts are collected over the checks until the listening time adds
-up to one check interval, or until 15 checks have passed, which takes
-about a minute at the usual interval between checks. The verdict then
-needs one RX interrupt per second of listening and at least one at all.
-At a steady 93% transmit time, 15 four-second intervals add up to 4.2 s
-of listening if no interval among them counts as transmit time for the
-reasons below; a radio that transmits up to that much is then held to
-the old rate, and one that transmits more is still reset when it has
-heard nothing in them. An idle radio is judged as before. While nothing
-updates the survey, which besides the ANI timer a survey dump and a
-change of channel do, no transmit time is seen and the rule is the old
-one.
+- ath9k sends the probe at that rate. Since commit 7f3a6f5dd207 ("ath9k:
+  switch to rate table based lookup") it copies the first rate of the
+  frame into its rate series and takes the rest from the table, without
+  calling ieee80211_get_tx_rates(). By their code, ath5k takes the first
+  rate of the frame in the same way, and mt7601u and the mt76 drivers
+  skip the call once their rate table is set, so they send such a probe
+  unmasked as well; mt76x02 still makes the call for a protected frame
+  that carries no hardware key while its station entry (WCID) has one.
+  carl9170 and mac80211_hwsim always call it and transmit at a masked
+  rate.
 
-An interval at whose ends the radio was on different channels, or in
-which the survey was cleared, counts as transmit time and so never makes
-a reset more likely. A survey is cleared through the new
-ath_clear_survey(), which makes the check forget its last reading under
-cc_lock: the counter of a busy transmitter can be back above the old
-value by the next check, so a comparison of the two readings would not
-show that it was cleared. Time spent off channel within any other
-interval counts as listening time, as all time did before.
+minstrel_ht mostly probes rates above its best one, so the leak shows
+where the top rates do not work. An AR9280 station pinned to 6 Mbit/s
+("set bitrates legacy-5 6 ht-mcs-5") on a 5 GHz link that does not carry
+MCS 15, sending 150 unicast frames of 1400 bytes per second:
 
-This trades some of the old rule's reach for a busy transmitter. The
-commit that added the check describes deaf chips that still raise a few
-RX interrupts. If such a chip also keeps its transmitter busy, for
-example with retries of frames that are never acknowledged, it is now
-judged over up to 15 checks, and a few interrupts in that time keep it
-from being reset, where the old rule reset it whenever it saw fewer than
-four in four seconds. A receiver that goes deaf while a busy transmitter
-is collecting is judged on the interrupts from before first, so its
-reset can take two such periods. Acknowledged transmissions would be a
-more direct sign of a working receiver, but whether a deaf chip still
-receives ACKs is not known to me, so this change does not use them.
+                                     before      after
+  first attempts at MCS 13 to 15     465 / 3000  0 / 3000
+  retries                            443         1 and 3 (two runs)
+  station dump names an MCS          2 / 20      0 / 40 reads
 
-The patch ran on ath-next, with this series and nothing else, on the
-access point above. With a saturated UDP downlink (89 to 90% transmit
-time) it had no reset in 300 s, where the unmodified driver had 10, the
-first after 9.7 s. With multicast at 93% transmit time it had none in
-180 s, the unmodified driver 18. With the receiver switched off through
-AR_DIAG_SW it was reset after 7.8 s when idle and after 96 s at 93%
-transmit time, the case of two periods above. With the access point
-scanning one frequency every four seconds under the saturated downlink,
-which clears the survey of its channel each time, it had no reset in
-300 s and the unmodified driver had 10. The same run without
-ath_clear_survey() had none either, so it does not show the case that
-function is there for. That case was checked with a host-side test of
-the function, which is not part of this patch.
+Apply the mask to the rates in the frame for rate table hardware as
+well. Drivers that call ieee80211_get_tx_rates() apply it a second time
+to an already masked rate, which changes nothing.
 
-The cause was analysed, and the change and this message were written,
-with the help of an AI coding assistant (Claude by Anthropic).
+Tested with the numbers above on an AR9280 station (x86_64), running
+v7.3.6 with a larger local ath9k and mac80211 tree and this patch on
+top; "before" is the same tree without it.
 
-Fixes: b5f871ab4913 ("wifi: ath9k: Add RX inactivity detection and reset chip when it occurs")
+On the ath-next tree, with nothing else changed, the patch ran on an
+AR9280 station with the same mask and 60 s of UDP at 1680 kbit/s in
+datagrams of 1400 bytes (150 per second), on a 5 GHz link without
+working two-stream rates. Without the patch 14 and 15 of 60 reads of the
+station dump named an MCS, and the station's retry counter, which starts
+with the association at the beginning of a run, stood at 2256 and 2265
+at the end of two runs; with it no read named an MCS and the counter
+stood at 4 and 0. The rate of the first attempts on the air was not
+captured in these runs. On a link that carries MCS 15 neither symptom
+showed without the patch. No other rate table driver and no VHT mask
+were tested, and on wireless-next the patch is compile-tested only.
+
+The cause was found, and the change and this message were written, with
+the help of an AI coding assistant (Claude by Anthropic).
+
+Fixes: 0d528d85c519 ("mac80211: improve the rate control API")
 Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
 ---
- drivers/net/wireless/ath/ath9k/ath9k.h   |  5 ++
- drivers/net/wireless/ath/ath9k/channel.c |  4 +-
- drivers/net/wireless/ath/ath9k/link.c    | 93 ++++++++++++++++++++++--
- drivers/net/wireless/ath/ath9k/main.c    |  2 +-
- 4 files changed, 94 insertions(+), 10 deletions(-)
+Notes:
 
-diff --git a/drivers/net/wireless/ath/ath9k/ath9k.h b/drivers/net/wireless/ath/ath9k/ath9k.h
-index 5c15b2e3cdcf..cab7f56de303 100644
---- a/drivers/net/wireless/ath/ath9k/ath9k.h
-+++ b/drivers/net/wireless/ath/ath9k/ath9k.h
-@@ -737,6 +737,7 @@ void ath9k_csa_update(struct ath_softc *sc);
- #define ATH_PLL_WORK_INTERVAL     100
- 
- void ath_hw_check_work(struct work_struct *work);
-+void ath_clear_survey(struct ath_softc *sc, struct survey_info *survey);
- void ath_reset_work(struct work_struct *work);
- bool ath_hw_check(struct ath_softc *sc);
- void ath_hw_pll_work(struct work_struct *work);
-@@ -1016,6 +1017,10 @@ struct ath_softc {
- 	u32 intrstatus;
- 	unsigned long rx_active_check_time;
- 	u32 rx_active_count;
-+	u32 rx_active_listen_ms;
-+	u32 rx_active_checks;
-+	u64 rx_active_tx_ms;
-+	int rx_active_survey_pos;
- 	u16 ps_flags; /* PS_* */
- 	bool ps_enabled;
- 	bool ps_idle;
-diff --git a/drivers/net/wireless/ath/ath9k/channel.c b/drivers/net/wireless/ath/ath9k/channel.c
-index cfb1c90eb4b6..9dd6b8eac250 100644
---- a/drivers/net/wireless/ath/ath9k/channel.c
-+++ b/drivers/net/wireless/ath/ath9k/channel.c
-@@ -60,10 +60,10 @@ static int ath_set_channel(struct ath_softc *sc)
- 
- 		sc->cur_survey = &sc->survey[pos];
- 
--		memset(sc->cur_survey, 0, sizeof(struct survey_info));
-+		ath_clear_survey(sc, sc->cur_survey);
- 		sc->cur_survey->filled |= SURVEY_INFO_IN_USE;
- 	} else if (!(sc->survey[pos].filled & SURVEY_INFO_IN_USE)) {
--		memset(&sc->survey[pos], 0, sizeof(struct survey_info));
-+		ath_clear_survey(sc, &sc->survey[pos]);
+ath9k is the only rate table driver I could test. The VHT part of the
+mask goes through the same rate_control_apply_mask() call as for other
+hardware, but it was not tested. minstrel_ht still chooses probe rates
+outside the mask; with this patch they are mapped to an allowed rate,
+as for hardware without the rate table. Making minstrel_ht respect the
+mask when it picks a probe rate would be a separate change.
+
+AI assistance: the cause was found, and the patch and this text written,
+with an AI coding assistant (Claude by Anthropic, used through Claude
+Code). The changelog says so. I have read and checked the patch before
+sending it.
+
+ net/mac80211/rate.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/net/mac80211/rate.c b/net/mac80211/rate.c
+index d74413fdaf06..7f95434b1dcd 100644
+--- a/net/mac80211/rate.c
++++ b/net/mac80211/rate.c
+@@ -958,8 +958,18 @@ void rate_control_get_rate(struct ieee80211_sub_if_data *sdata,
+ 		rate_control_send_low(NULL, txrc);
  	}
  
- 	hchan = &sc->sc_ah->channels[pos];
-diff --git a/drivers/net/wireless/ath/ath9k/link.c b/drivers/net/wireless/ath/ath9k/link.c
-index 90ba5afc1d72..dbc72dcfa7e7 100644
---- a/drivers/net/wireless/ath/ath9k/link.c
-+++ b/drivers/net/wireless/ath/ath9k/link.c
-@@ -52,27 +52,106 @@ static bool ath_tx_complete_check(struct ath_softc *sc)
- 	return false;
- }
- 
-+/*
-+ * Clear the survey of a channel. The RX inactivity check must not take a
-+ * difference across this, so it forgets where it last read the survey.
-+ */
-+void ath_clear_survey(struct ath_softc *sc, struct survey_info *survey)
-+{
-+	struct ath_common *common = ath9k_hw_common(sc->sc_ah);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&common->cc_lock, flags);
-+	memset(survey, 0, sizeof(*survey));
-+	sc->rx_active_survey_pos = -1;
-+	spin_unlock_irqrestore(&common->cc_lock, flags);
-+}
-+
- #define RX_INACTIVE_CHECK_INTERVAL (4 * MSEC_PER_SEC)
-+/* Listening time is collected over at most this many check intervals */
-+#define RX_INACTIVE_MAX_CHECKS 15
-+
-+/*
-+ * Milliseconds of the last check interval the radio spent transmitting,
-+ * taken from the channel survey, which the ANI timer keeps current. An
-+ * interval at whose ends the radio was on different channels, or in which
-+ * the survey was cleared, counts as transmit time, which never makes a
-+ * reset more likely.
-+ */
-+static u32 ath_survey_tx_ms(struct ath_softc *sc, u32 interval)
-+{
-+	struct ath_hw *ah = sc->sc_ah;
-+	struct ath_common *common = ath9k_hw_common(ah);
-+	unsigned long flags;
-+	u64 tx, last;
-+	int pos, last_pos;
-+
-+	if (!ah->curchan)
-+		return interval;
-+
-+	pos = ah->curchan - &ah->channels[0];
-+	spin_lock_irqsave(&common->cc_lock, flags);
-+	tx = sc->survey[pos].time_tx;
-+	last = sc->rx_active_tx_ms;
-+	last_pos = sc->rx_active_survey_pos;
-+	sc->rx_active_tx_ms = tx;
-+	sc->rx_active_survey_pos = pos;
-+	spin_unlock_irqrestore(&common->cc_lock, flags);
-+
-+	if (pos != last_pos || tx < last)
-+		return interval;
-+
-+	return min_t(u64, tx - last, interval);
-+}
- 
- static bool ath_hw_rx_inactive_check(struct ath_softc *sc)
- {
- 	struct ath_common *common = ath9k_hw_common(sc->sc_ah);
--	u32 interval, count;
-+	u32 interval, count, listen;
- 
- 	interval = jiffies_to_msecs(jiffies - sc->rx_active_check_time);
--	count = sc->rx_active_count;
- 
- 	if (interval < RX_INACTIVE_CHECK_INTERVAL)
- 		return true; /* too soon to check */
- 
--	sc->rx_active_count = 0;
- 	sc->rx_active_check_time = jiffies;
- 
--	/* Need at least one interrupt per second, and we should only react if
--	 * we are within a factor two of the expected interval
-+	/*
-+	 * A radio cannot receive while it transmits, and the ACKs and
-+	 * BlockAcks that answer its own frames raise no RX interrupt. Judge
-+	 * it by the time it could listen: collect that time, and the
-+	 * interrupts, until it adds up to one check interval.
-+	 */
-+	listen = interval - ath_survey_tx_ms(sc, interval);
-+
-+	/* We should only react if we are within a factor two of the expected
-+	 * interval
-+	 */
-+	if (interval > RX_INACTIVE_CHECK_INTERVAL * 2) {
-+		sc->rx_active_count = 0;
-+		sc->rx_active_listen_ms = 0;
-+		sc->rx_active_checks = 0;
-+		return true;
+-	if (ieee80211_hw_check(&sdata->local->hw, SUPPORTS_RC_TABLE))
++	if (ieee80211_hw_check(&sdata->local->hw, SUPPORTS_RC_TABLE)) {
++		/*
++		 * The rate table already has the rate mask applied. A rate
++		 * the algorithm put into the frame itself (a probe) has not.
++		 */
++		if (info->control.rates[0].idx >= 0 &&
++		    ieee80211_is_tx_data(txrc->skb))
++			rate_control_apply_mask(sdata, ista, txrc->sband,
++						info->control.rates,
++						ARRAY_SIZE(info->control.rates));
+ 		return;
 +	}
-+
-+	sc->rx_active_listen_ms += listen;
-+	if (sc->rx_active_listen_ms < RX_INACTIVE_CHECK_INTERVAL &&
-+	    ++sc->rx_active_checks < RX_INACTIVE_MAX_CHECKS)
-+		return true; /* too little listening time to check */
-+
-+	count = sc->rx_active_count;
-+	listen = sc->rx_active_listen_ms;
-+	sc->rx_active_count = 0;
-+	sc->rx_active_listen_ms = 0;
-+	sc->rx_active_checks = 0;
-+
-+	/*
-+	 * Need at least one interrupt per second of listening, and at least
-+	 * one at all, so that a radio that transmits nearly all the time is
-+	 * still reset when it has heard nothing in RX_INACTIVE_MAX_CHECKS
-+	 * checks.
- 	 */
--	if (interval > RX_INACTIVE_CHECK_INTERVAL * 2 ||
--	    count >= interval / MSEC_PER_SEC)
-+	if (count >= max(listen / MSEC_PER_SEC, 1U))
- 		return true;
  
- 	ath_dbg(common, RESET,
-diff --git a/drivers/net/wireless/ath/ath9k/main.c b/drivers/net/wireless/ath/ath9k/main.c
-index 07797cc89ee0..e32f7de76878 100644
---- a/drivers/net/wireless/ath/ath9k/main.c
-+++ b/drivers/net/wireless/ath/ath9k/main.c
-@@ -2396,7 +2396,7 @@ static void ath9k_sw_scan_start(struct ieee80211_hw *hw,
- 			sc->cur_survey = &sc->survey[pos];
- 		}
- 
--		memset(sc->cur_survey, 0, sizeof(struct survey_info));
-+		ath_clear_survey(sc, sc->cur_survey);
- 		sc->cur_survey->filled |= SURVEY_INFO_IN_USE;
- 	}
- }
+ 	ieee80211_get_tx_rates(&sdata->vif, ista, txrc->skb,
+ 			       info->control.rates,
+
+base-commit: efc24ec80017ce5a8566aedcf2bb67d2b5d8c4ea
 -- 
 2.98.0
 
