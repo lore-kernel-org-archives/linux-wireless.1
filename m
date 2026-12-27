@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798334449;
-	b=OM0XGGsj5YvnyLLp8Dzn7hZIemXYQazBTSGrfzNbBhJfK5wuocqMc/CB+5hs/IJBxvYN
-	 /cVGSOqz1zbTMNGy1rc3exOwmAEfA3Q45BwoJHKBVeoV+Wx+1mdGxhN11961xQ+SBrars
-	 J4D+d35ggdZnobHBLIDVz7DGMb6GvI6eYVl5BFxmKxpwx0Wwm+JgRNhsQaIWuozckI+O2
-	 y1ROshlkUQcyQU4LZGfk1cJ3F31o5kCZXLqWXjxqgloxgjuzCD7MjoPdeDfcLKcrXM8QK
-	 IZHS4nI0POHfCOddX89H67UUQBNdBvToubIEeQZRnwlE4rBWuSMy4JC5h0lpoBmcqrg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798334449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=vQ5RHmMhaYUCrjvh/U+Zn2zCRP27eeQmPc5qbuJvj+w=;
-	b=lOuQ/qWkxNMdrwm+ql+HYnT9E25D9qBTu3uN5uSUtSolsEPrUNdr2khODY341vYyr638
-	 oN8PbLwbkTR/2zCmPSxKOUv0uNnKEyRvJA6Q9SaGX0fef9dulj/WfVAHO8BfS/4fdbL5n
-	 RL1p0OEtbxpyu/T28ylrgU+ifoN4LQFlVDf1NlHG9bX/+OuJECDCEMN7+p1z/Mh2vrnzF
-	 nj4zgMOySClqBEqitfwyogNmgh7pZKUDk3Tt7DqF4HmVY7+l3EvUbKJgJ8zXJqN1wcfzH
-	 I5T857RsqCJV150aMzHzdBjcgO0de1jBEkqctFp+UwBxpIB7GA2H2NFFmJdvCrV5J3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MCLX+JhG;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798344792;
+	b=4A1tx/SufTE+29sjggRNesRVtBtsZbZ31zHgDk0tiVj35jVIGQ4o0XQPcplqfGyzHk3h
+	 ZKk5mJPNJHKjbWzQxIXKEoWK9KZow0TTWAlAzi7HLkHclFcmTfYTTtrEOuhybcA6Kixdg
+	 IeuG2576FK/gOWAypNyaXpPDzfByUowxLXNjQkwfpgnJFx7DkgzWhjQ7OvR9UtNADSiyQ
+	 +cWWyfCEhDvO1/OnV4WVrEaoN2qOqBMxj9unm8v21A0x/T4N45Lm29+hHENtw2ehmhUEI
+	 ev5TLxLoM87EFZTO11bbnBSfUoy5EUM0a2fBwdU/39d8qCIwRZA2zHBi7ftNPaQPVRA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798344792;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uO092hDw/TY7yfBAnnpLVupj4rTrNg3z+QKioLNlhA4=;
+	b=lLxSbon4EUZesXLeazVbAd9KyygYfgZK/R9CXPK2mZa0e/dCdc7aK3XwJmNzdYJrTYIg
+	 LuMOOl4AhwPoao6MBs/s+doPSpVaBYudSIGJKsfUmuiaIxvdP4XU/BnOLXzQyl2nDaOu5
+	 r7OVEX8TFiGnCg8emo4qFrUte/ED0E01H7NWxnuShlAUjRUkekAi7i8EBiGz5qsFXlTwF
+	 n0HPDL+g/AkTidKy0yEZ+tpVTpN0zc0f232Q4wvISyKPH1tzX17yNomayYgSNVKr369cK
+	 8uGzStbql05mY4p5WhAHWJK/e1ZrDh+SotAnGysJObyGH+707imxyexQmtox/4/TtNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gsz/Hyhk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71B73606A324;
+	Sun, 27 Dec 2026 04:13:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsz/Hyhk
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798344792;
+	b=vKAtActtncmtJl0Z2lPUMOkdN7nXdPBcjTm5a8MbXxga1ok+FVK1MQRuzJJNdn93kZ7W
+	 j0MbQYxJ6N/mL6ckM9/A619n8jq5Wgo/3Y5wKSmGbYMabv6K7OWqBYuj4C+GWy+U2CzyP
+	 H1Ko/fbCtaLegeS72A3QrkZYcdd6t/vLr3gOtwQaAgBNkIt+dqWgXR1cX6bwo7RbRmT8L
+	 eKbo9JejZhICrD0cr7gXI4boTF/MNB1uEmt/nhudOnQwm2BRT4FM7fmDttUJCUtutEzmJ
+	 EsgZRe2x3FlNbdahhx5L7pZYKa+Gm58IgL2kdFkORaeYneMcKbbJhXKAsKKfJuAgbCA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798344792;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uO092hDw/TY7yfBAnnpLVupj4rTrNg3z+QKioLNlhA4=;
+	b=qAHBML6GsTWlx5p7/ynCcvzParvlAj+rfyvzxxBAClO+sM84hNgOtLanN1y1wN+u8I+B
+	 BZyIk3CB81E1ETDKAK2IYtDnJ8KEeKEHlpe9e7dGxFJgGnDiuB/AxQqVyMMRTUEGqXSK4
+	 L7rW3Et8/03erCqzaLOhAZ8BtmL74BoCkqvNzBc5M+FzHlMlN5vpMU/eSV6CNDsEsw4yb
+	 frPIl7NYgNO7h4k3y/6aU0cFbBExw2cMYoDXes7OsYtL9Nx4XgLniIryjSpiLTIYgJ2sV
+	 j032UvKfYloaY6HWLGX0vOkc5bK4D5sJJHsEBJYzpqX0RBnUsNq2LdZ4vtJGzUrqckw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12932606A31A
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 01:20:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12932606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MCLX+JhG
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1740175b3a.1
-        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 17:20:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798334448; x=1798939248; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vQ5RHmMhaYUCrjvh/U+Zn2zCRP27eeQmPc5qbuJvj+w=;
-        b=MCLX+JhGlN6+cNpw3fk6lr86VH0YH1FpxKMqOy55wajhKAgBfwDZHzWZx2kxzIRQf4
-         Bwu3X6s0u/ylUhdrgmdfja5dk6Z7ISBaXrGF/BwFj8Sx5IaO6U7vFGIOw7wZqnbQwdiq
-         6hVkcgdcL6L9J7z+fBWSk24tdTuLWabC/quyMd/uEILvzJGAG2ZHBUYXyW99qJzdik4Q
-         51JSxt7J7kUoDuqvbGdVJJ3fPMo6z7VVmNgltjDg6wBgXvfnp8m7uuRqqssJAGG34UO4
-         Hdkphg/UC/P5lHovLrV6OqFzh8PcYeivEDKjfNYEiCk02EDd/Oukv+oIUqCwBys4okeR
-         kEAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798334448; x=1798939248;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vQ5RHmMhaYUCrjvh/U+Zn2zCRP27eeQmPc5qbuJvj+w=;
-        b=nI/Bd7vmXVJgw3jjbTOcw7cKjE5f2BKSBdw8tvax9tRr1rVVKIRhWuWRY5HWoC5ySV
-         xHA8ZimHuNX/V3S8o/saMB7o2QBUQnZAS2RBpY3c/oaWKGmgqDs2jqtJYBuzCOr/okH2
-         zwYO72l5L/Et+Novs1VbJf5OzphANGJPHDqnnBfnrNn/u2/aOFv9yCxij6KJitBwlSA9
-         EIsWujylZkBptgGJRI5S1KVcBuNsT8dSRYYjxrmSZk+TkijBaoNeApXh7CKwnVD3v+il
-         3LaVrcUj/YX2ysR8vnuBoIhVhVtC8AUm8QzwfEUoY+MKYHp1OPCPBv813YeE36s1pxg5
-         MXrw==
-X-Gm-Message-State: AB4q+uEiK6QqvaHaLMpeIe0kEM9UkkFH7IHPVxjWzURpQzO6hn+tmACM
-	oc0hEYZYYpS4+8kEdoAVY9E7W4eoaMYi1U6GUqjy6gVQ9NAuLPruEiXZR7Ibvw==
-X-Gm-Gg: AZFdTZeO0qDWqMX7+One7n775f6j8B7qXnmN4ADX5yTtZUbiCd7M/6HROQipGQ28vD/
-	X2M6fjmYZkH8pkPfagSE7t2CGSvpEUQrot2tct5peqO3cSGPl9/Cx5L2YzjFY+v25BqLpqSDBKc
-	jnCjxslaWOfke6cq2eefjO768EvjL3ev1BVum01qR8a9jqe5m5qeQKMcWyiNnbNBz68VixkzKHY
-	lkhnJB4iWHvZgRKW295E/Qmxvp76Y9DVFZ50FrIcoSrcDqYKbypJ2SoR0UGagQhGCrmVtL/WHg0
-	6tYEEZ36qsXQrroYxKdXbRVt3vHgeEzke1sKapSkRaqir4qYZFyURQMB9Sx1HmLtaGqZ6SWQHkb
-	LW1MaVPO4NuU+lxCno2Mra5NMnn9UtoOAs2xinGjhtKDr3E3m0oA354VlgzagsACayRSevqoken
-	l+OQH8uSZXhN8QzOETvP/vbHhTTT7Yl9TfM896inL2e1E2kBMgosAVxvRElMu58tJ699+69wwxl
-	Ou/kAfrVSuALkNC9bpWcqJkP+xxt8y67uEFx1f5+91F3PVoqA4iikSKRZnqnnYZh4QIOlA2zp73
-	8mnYN8JcjlqxWdmIQvCvhNa7k30e9mW3zmBnTEBbKJjuJlL9nsnkXFJDgOoVcmfTFYbllGZFo6R
-	J+onOUZV0HhruSDi3BoyReJvgEyoXOMEvZx40KuVZUzxJjhm/w2AVTv1iLuahargk2vZwgFN6Lq
-	9EgSYt37oM8CUGZmbzDjMpTxP3MB1/rrJn0ZnoI7eTcgGAPYZ27/0mtGro69g=
-X-Received: by 2002:a05:6a00:420c:b0:898:9b2:605b with SMTP id d2e1a72fcca58-8f274dfd3abmr12821113b3a.56.1798334448273;
-        Sat, 26 Dec 2026 17:20:48 -0800 (PST)
-Received: from ryzen.lan ([2601:644:8000:37f::e34])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628adf7sm17558088b3a.42.2026.12.26.17.20.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 17:20:47 -0800 (PST)
-From: Rosen Penev <rosenp@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Jeff Johnson <jjohnson@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-hardening@vger.kernel.org (open list:KERNEL HARDENING (not covered by other areas):Keyword:\b__counted_by(_le|_be|_ptr)?\b)
-Subject: [PATCH ath-next] wifi: ath: dfs_pattern_detector: count the detectors of a channel
-Date: Sat, 26 Dec 2026 17:20:46 -0800
-Message-ID: <20261227012046.1241497-1-rosenp@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id B4A831F000D9;
+	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798344792;
+	bh=uO092hDw/TY7yfBAnnpLVupj4rTrNg3z+QKioLNlhA4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Gsz/HyhkFc2MtFS+ztdr+h7m4GvZE+PbGeXHJvhohvaNZ8JCMUyhz+hgi7L4c2Fgp
+	 XtUdmuC095J4Q3Dji1EkQO7rwVLSvm5mWjtjj8mhXAlu5NCaz9jUPIBkJeLDQm4h17
+	 P7b5+XJVH5DiL9L1YevvzvaxJUHTkrMwaU3X5bOfw46mAEpDningtSnOgP0AZnLzfH
+	 sYXqT7rUYeGBlQMcRVgpBnbVF/JBtxyPXThhj+L4iyVJbjnF6/vsYaN6ynT4EQ/+wT
+	 8zs2MWV9mZWiSJv9E7C/OjV6vzZ0ru4y4MRCLSDrveqv41MT+s2OdkaglNnt4TR0mB
+	 n5Lk72JirRzZw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4111357F4E;
+	Sun, 27 Dec 2026 04:13:11 +0000 (UTC)
+From: Christopher Griffin via B4 Relay <devnull+christophergriffin05.gmail.com@kernel.org>
+Date: Sat, 26 Dec 2026 22:13:11 -0600
+Subject: [PATCH ath-next 2/2] wifi: ath12k: reconnect the stations of an AP
+ after a restart
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -96,119 +83,105 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-2-4873737b2b2b@gmail.com>
+References: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
+In-Reply-To: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>, 
+ Chaitanya Tata <chaitanya.mgit@gmail.com>, 
+ Florian Maurer <fmaurer@disroot.org>, 
+ Julius Bairaktaris <julius@bairaktaris.de>, 
+ Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+ linux-wireless@vger.kernel.org, ath11k@lists.infradead.org, 
+ ath12k@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Christopher Griffin <christophergriffin05@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798344790; l=3007;
+ i=christophergriffin05@gmail.com; s=20261024; h=from:subject:message-id;
+ bh=PH9H2xL3PO7I7iYSFPtJXlfmAIqov0IW6S61hucDixk=;
+ b=nNb0YmaorFMo16YsGVZ7rWVuS0mhEjCK5WS0QmUpLmGWcFn9/z56R5AuYeau3JF95rKLY+NIL
+ sTOWSUP+kK7ASVoNx4zt/+tLAp97jxi+f6NYnPpcw7nqRw8ma5EM0QE
+X-Developer-Key: i=christophergriffin05@gmail.com; a=ed25519;
+ pk=oa9tkTNpiGoFWdGvpDHXLSobApmsh9BfrJRJrRJAvWA=
+X-Endpoint-Received: by B4 Relay for
+ christophergriffin05@gmail.com/20261024 with auth_id=1309
+X-Original-From: Christopher Griffin <christophergriffin05@gmail.com>
+Reply-To: christophergriffin05@gmail.com
+Content-Transfer-Encoding: 7bit
 
-The number of entries in channel_detector.detectors[] is only kept in the
-dfs_pattern_detector, so the array cannot be annotated with
-__counted_by().
+From: Christopher Griffin <christophergriffin05@gmail.com>
 
-Store the count in struct channel_detector, where it fits in existing
-padding, and annotate the array with it. This allows bounds checking with
-CONFIG_UBSAN_BOUNDS and CONFIG_FORTIFY_SOURCE.
+After a firmware crash and recovery, mac80211 installs the same keys
+again and the stations of an AP stay associated. The restarted firmware
+begins at 0 with the sequence number of its data frames and with the
+packet number (PN) of the pairwise key. The stations drop the frames as
+old or as replays, and an encrypted station that has been connected for
+a while gets no more data until it reconnects. It also means that packet
+numbers are used twice with one key, which CCMP and GCMP do not allow.
 
-Use the new count wherever the array is walked. channel_detector_exit()
-no longer needs the dfs_pattern_detector then, so drop the argument.
+For its own station interfaces the driver already disconnects after a
+restart, because of the PN. Do the like for an AP: report every station
+with ieee80211_report_low_ack(), as for a kickout by the firmware.
+hostapd then disassociates the station, if disassoc_low_ack is set, and
+it comes back with a new key and new numbers.
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Tested on an access point with an IPQ9574 and three QCN9274 (ath12k from
+backports 7.2), with forced firmware crashes on the 2.4 GHz and the
+5 GHz radio, one WPA2 client, and 1000 or 3000 pings before the crash.
+With this patch the client was associated again by itself after 4 of 4
+crashes, and data was back 5 to 8 seconds after the crash. With
+disassoc_low_ack=0, 2 of 2 crashes left it without data to the end of
+the run, 45 seconds. On ath-next this is compile-tested only.
+
+The change and this message were written with Claude, an AI coding
+assistant.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Link: https://lore.kernel.org/r/20261210113649.3085487-1-fmaurer@disroot.org
+Signed-off-by: Christopher Griffin <christophergriffin05@gmail.com>
 ---
- .../net/wireless/ath/dfs_pattern_detector.c   | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/net/wireless/ath/dfs_pattern_detector.c b/drivers/net/wireless/ath/dfs_pattern_detector.c
-index ce5a6a39c0ad..cc8fe435c03b 100644
---- a/drivers/net/wireless/ath/dfs_pattern_detector.c
-+++ b/drivers/net/wireless/ath/dfs_pattern_detector.c
-@@ -152,6 +152,7 @@ get_dfs_domain_radar_types(enum nl80211_dfs_regions region)
-  * struct channel_detector - detector elements for a DFS channel
-  * @head: list_head
-  * @freq: frequency for this channel detector in MHz
-+ * @num_detectors: number of elements in @detectors
-  * @detectors: array of dynamically created detector elements for this freq
-  *
-  * Channel detectors are required to provide multi-channel DFS detection, e.g.
-@@ -161,7 +162,8 @@ get_dfs_domain_radar_types(enum nl80211_dfs_regions region)
- struct channel_detector {
- 	struct list_head head;
- 	u16 freq;
--	struct pri_detector *detectors[];
-+	u8 num_detectors;
-+	struct pri_detector *detectors[] __counted_by(num_detectors);
- };
- 
- /* channel_detector_reset() - reset detector lines for a given channel */
-@@ -171,20 +173,19 @@ static void channel_detector_reset(struct dfs_pattern_detector *dpd,
- 	u32 i;
- 	if (cd == NULL)
- 		return;
--	for (i = 0; i < dpd->num_radar_types; i++)
-+	for (i = 0; i < cd->num_detectors; i++)
- 		cd->detectors[i]->reset(cd->detectors[i], dpd->last_pulse_ts);
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 429925b6270d8..c6db9889b4246 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -13767,6 +13767,15 @@ ath12k_mac_op_set_bitrate_mask(struct ieee80211_hw *hw,
  }
+ EXPORT_SYMBOL(ath12k_mac_op_set_bitrate_mask);
  
- /* channel_detector_exit() - destructor */
--static void channel_detector_exit(struct dfs_pattern_detector *dpd,
--				  struct channel_detector *cd)
-+static void channel_detector_exit(struct channel_detector *cd)
- {
- 	u32 i;
- 	if (cd == NULL)
- 		return;
- 	list_del(&cd->head);
- 
--	for (i = 0; i < dpd->num_radar_types; i++) {
-+	for (i = 0; i < cd->num_detectors; i++) {
- 		struct pri_detector *de = cd->detectors[i];
- 		if (de != NULL)
- 			de->exit(de);
-@@ -203,10 +204,11 @@ channel_detector_create(struct dfs_pattern_detector *dpd, u16 freq)
- 	if (cd == NULL)
- 		goto fail;
- 
-+	cd->num_detectors = dpd->num_radar_types;
- 	INIT_LIST_HEAD(&cd->head);
- 	cd->freq = freq;
- 
--	for (i = 0; i < dpd->num_radar_types; i++) {
-+	for (i = 0; i < cd->num_detectors; i++) {
- 		const struct radar_detector_specs *rs = &dpd->radar_spec[i];
- 		struct pri_detector *de = pri_detector_init(rs);
- 		if (de == NULL)
-@@ -219,7 +221,7 @@ channel_detector_create(struct dfs_pattern_detector *dpd, u16 freq)
- fail:
- 	ath_dbg(dpd->common, DFS,
- 		"failed to allocate channel_detector for freq=%d\n", freq);
--	channel_detector_exit(dpd, cd);
-+	channel_detector_exit(cd);
- 	return NULL;
++static void ath12k_mac_restart_disconnect_sta(void *data,
++					      struct ieee80211_sta *sta)
++{
++	struct ath12k_sta *ahsta = ath12k_sta_to_ahsta(sta);
++
++	if (ahsta->ahvif->vdev_type == WMI_VDEV_TYPE_AP)
++		ieee80211_report_low_ack(sta, 1);
++}
++
+ void
+ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+ 				enum ieee80211_reconfig_type reconfig_type)
+@@ -13847,6 +13856,14 @@ ath12k_mac_op_reconfig_complete(struct ieee80211_hw *hw,
+ 			}
+ 		}
+ 	}
++
++	/* The restarted firmware numbers its data frames from 0 again, both the
++	 * sequence number and the PN of the unchanged key, and the stations drop
++	 * them as old. Let user space disconnect the stations of an AP: they come
++	 * back with a new key.
++	 */
++	ieee80211_iterate_stations_atomic(hw, ath12k_mac_restart_disconnect_sta,
++					  NULL);
  }
+ EXPORT_SYMBOL(ath12k_mac_op_reconfig_complete);
  
-@@ -260,7 +262,7 @@ static void dpd_exit(struct dfs_pattern_detector *dpd)
- {
- 	struct channel_detector *cd, *cd0;
- 	list_for_each_entry_safe(cd, cd0, &dpd->channel_detectors, head)
--		channel_detector_exit(dpd, cd);
-+		channel_detector_exit(cd);
- 	kfree(dpd);
- }
- 
-@@ -288,7 +290,7 @@ dpd_add_pulse(struct dfs_pattern_detector *dpd, struct pulse_event *event,
- 	dpd->last_pulse_ts = event->ts;
- 
- 	/* do type individual pattern matching */
--	for (i = 0; i < dpd->num_radar_types; i++) {
-+	for (i = 0; i < cd->num_detectors; i++) {
- 		struct pri_detector *pd = cd->detectors[i];
- 		struct pri_sequence *ps = pd->add_pulse(pd, event);
- 		if (ps != NULL) {
-@@ -329,7 +331,7 @@ static bool dpd_set_domain(struct dfs_pattern_detector *dpd,
- 
- 	/* delete all channel detectors for previous DFS domain */
- 	list_for_each_entry_safe(cd, cd0, &dpd->channel_detectors, head)
--		channel_detector_exit(dpd, cd);
-+		channel_detector_exit(cd);
- 	dpd->radar_spec = rt->radar_types;
- 	dpd->num_radar_types = rt->num_radar_types;
- 
+
 -- 
-2.98.0
+2.43.0
+
 
