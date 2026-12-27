@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798326199;
-	b=RWtwzFh+eEMql+dp7QW1G3DVi/98wdXrFpkDo/rVi0F65DDwTg/208IBtI6VqwgxT/hH
-	 GyGEJ6lI7fr3JLIHLIhSdmrLHb7/YXnTa06LNHiO8akbwVMgYlTOK+NhPTmRsr3wFad4i
-	 Gd0N6W6wpu1lrcsuviyPVPyHPM2qlbh0O2O0F44NzHcfUgaRi10aepxGhVZCXeuHUHn4N
-	 3dRuNODqU8G3vtHQInXPWEBWwATzd8htXz36oHmJD9PYuRNs7MdYxCdXoh73i3lMvf9+S
-	 HFw81YsVrpNSIQ7zZb9TtG0hPs44esZ+R19E94oQgMVcZE9kQdH/AY4TT/yC8xB30Iw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798326199;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798332106;
+	b=iVmniaoQ4ibhigPtQvw/5L0EVmnj8puWl7yCcn8dmoNkiDMnFvSRV7xSZ4GgoEYCPVTW
+	 fjUpQ3re5ZrAWmVl8gvFS+sS46fo9Khj3y5Tx+NTfmhQaa9nsdzFmUthrDACdDfaHDr7w
+	 VkbxOL6CRKoYC5s4QpvCB28vyuH9BNIj2QSt9uOLz5v4oopodA9gt0/3jyesxdWiDMBlP
+	 lqJi0CA2ewBBwwBDzdSpMv60Joai/0ReTDgdX4Ecc49e5MfGic0WcHy7UlzmAT5nsMffC
+	 W5+kJOKehf6bo9jLYqBLV4adeOoCby2YCy+o4jMrC/VPYvIZiyBBl4GWCyieqvOV0kA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798332106;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-	b=iUEvr5xi1BOAWb78YIxhLJpHVYW335vaKMcmYWnySNUuNqzMTD5Hi4jSE5sy6R5jrTzo
-	 lki8F7Ucj9USarwjWnP+zHvaq/ObCsNmJfiveLAoXUXe9u+U/0fSkH5YIyDu5xAcLI7Y0
-	 YEvqllZXLg03K8IsOqgw+tM2+FzrItJPLegNqg+dSDJhBN4q7w62PFO9+D6s1ecBj2POy
-	 h3oi9Be0V2hV9y3aTvFKTKsrdScSaGkbYP/J1tY/ADPvpd8re6ZWupmamtVK/Ba4+x5w6
-	 W/XJh/eO0kaNj0UaU2J/72KtFO7UndhOLkEboRE2BqAOhMpg8AbfNPdar1fhZzWySyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=umass.edu;
-	spf=pass smtp.mailfrom=umass.edu;
-	dkim=pass header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=aLTAeIUU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lg26QfwjS/Nit/5DqAY7v12RyGGulcHBeKl+0At0D6o=;
+	b=FaR+gt1bKkn4zR+OVf6jtYKXrryFz2u9RIWSv50CqhnrAJ6WyM83IwIk4rAjdrxL9miU
+	 J0/n7lBEmShrk6hEB76wxZb2ZnEYKkH6T7oft2mJFp5wHP6qdU/zTphxRoqFmaq3dFyn/
+	 Xdod197FTOO92YOjbPfZ/29c+2FehEiek1j9YrC+uP/peglIPY84MGlJAruVm/KutnMvl
+	 jMdl3Um24MY9vd1PtXvhFVRQyvW0gX+2D1jY9crWfBC/AnBRyNZlK/zx5Hh/PiDIN9HGo
+	 QvBg1xo9Ebe+8lLkmTbrf519YrQt2IFSIyV2oqnZYljW0qr6AeGWdjKjszlCFoviSbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUBGmtz5;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBA4606A31F
-	for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 23:03:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBA4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=umass.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=umass.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1599C606A31A
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 00:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1599C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=umass.edu header.i=@umass.edu header.a=rsa-sha256 header.s=google header.b=aLTAeIUU
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8dfd7870927so2486427b3a.1
-        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 15:03:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798326197; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d9A+geQyaAkQJiCoiN62BeldvNq6qRldOiput1H3+TaTRakhzlgjCa/s29MPKLpRAN
-         a/aZsgZpMOZCIihFJAqswEXiGqLxiSlYsR+ZK2KlaE6yLJ0XtoN7V4N3+wbeOwLU8ZdC
-         wnq/5ae57liNJy0zw6rXHZCAm1Xq5fqF1becO+A7LqwywHYvIrDFzTnwsDz7gQDpof+q
-         WYMmacRb6m0Os/oDuJx8ehmv52aZmciRdihkElbRPYAYgInoK+pZLWi+Htu0C6+V9GjL
-         LxtuiODM22Fx4hGGbXSEMaLplmImGvHI/hP/nKT5SujoRxqi6wN1D4Lo5JTBF50Xdgnw
-         FIBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-        fh=wMYyU5/Gh3vIB3poOeJ/PIA37iTDaDmfzJNpR42sYFA=;
-        b=s7u5uLAI8ZXQDnFFsxMqQEkGexBgzrDG/ZM0C67Ti0mPg1XxnvM2WEo6ug3XOU8SJE
-         vttQ6y9GOaWhpRsARnbr0lc8o1FKsAFen9fyW8U5ZTv1H7vT25JgUeQ7hnYxFRsjF0wW
-         5nVNTmX6F2nV7yHcCPvH/rtJuc4G63tZ3mTBNR/iJbiDp5OUW5UgIMkElATWKP7sJnDd
-         IblgI9FgCKld/6oq0YEpOB0Qu8LI72n+DC/zaGH+gENVmhNcB+sOwye2nBBe+Z1XrPMy
-         TR6CE9xGe2oK/eT4ZoDEvGuJ5Q1mfFhImT0DvdIvjLk/we9ZVhMnPLB32jBTJJinBDwe
-         7J7w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUBGmtz5
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so31053805e9.2
+        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 16:41:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=umass.edu; s=google; t=1798326197; x=1798930997; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-        b=aLTAeIUU3DQ+aSEritXEVDqo9ilZQB7fzPYxpeMGOYGlOq75LL9Ip2wsN7wm0SD3+J
-         pUqAoJv121Ct4YUlh3l6yGSFxzj+d4EibRK2pu8CdoBmoR1Mc4YHCaGV6utrzp0vWbsW
-         AZIEkMpA91ZwFRrX+MKopNfxMTJ/ZKgwb8b3s=
+        d=gmail.com; s=20260707; t=1798332104; x=1798936904; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lg26QfwjS/Nit/5DqAY7v12RyGGulcHBeKl+0At0D6o=;
+        b=yUBGmtz5hpkIGjHP6EKCtQthKBptIZONw4Jypl38xqEdZgEA0yVfnHhdkd5Ai1GoYh
+         ZCKecVPjCqwXoiKigdFhZg55he2qEDGkxijOGYzWvH9NAeOg/st+Zp2+x+GeHGic8alX
+         vnc3XT4poLj7ZTszo8mdFULv9ldmILxxo34cageQDSq30Ip8yWmv0tRr41xXT9E6kLyF
+         hZUogLoOFbxIAoYlCvQFNQ07kBWARxI7Nt5s6iyzmMy3/4A8ot5yZfAL/1Za9TD4B7/Q
+         FxKmRh95h4Bx+QyQJ3ZQzU3wYiN9D4ImCumOprr7uLivlNC8GRFy+n2Zcf47CWDEyeoY
+         bARw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798326197; x=1798930997;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OO2DAGDEH01+rU2OPglytVsm0urVhkz8m0l/lR80le8=;
-        b=WjvRxJZlyyBVFtM4PGzshhxTRfJI07WJrIQ7y8YJAeHfU7GtpvuvrC7NnsSG1ya5hO
-         Bm37x/viub0d5+cObfl5IR9qIEYeCRO1GiYm2EEtgbM9JPI/5NCwEm76HGSyqdCPi61o
-         +dPj3bERX7Ec3vkZl8hOfrfOXsKRaqIDOYREFp9PDxy501pX7fCkT9LGDbaafifnHMTD
-         phgN/ypQsoQ1ZHiJgDx1VImVINFTXUmivzLJj+TzAkM4LCektxRpbUxR2824ZfXg9XR/
-         m2Ly/7jdG5AoT97dcQNqgQy5a55qn/LKg38n4ZFXnKqeorVJTP2ztUwW7DGJ3G3w2C/e
-         yeOQ==
-X-Gm-Message-State: AB4q+uG32ORnoYc7YjJXqiwPeFBZpGj4OzsHovu/y2az9tzFVcLZsEwo
-	YO6ploTIFrDmtNIqgt/f64cWx3KgO5tV0PwsspzUH9nF0v7X5HjWDGE4rNgJl1K46Wg8I9OI37u
-	jS1Yf60BRSQlAoITjT6OZhVyLqMHUYUP20/J47x6cfw==
-X-Gm-Gg: AZFdTZczwmAl6LTZ+ALjYM9c7vE5NgDc5hFwoVptgxdTwR08NmhS1jwLlAoP4EPWR78
-	ZjLrEBc568hR9rfwYsunDm57WhvNn9wEDJd/idrJY3LQ6hv4LF420///ZQG4ovcjEqGR1sEOBn3
-	coKyhUnarThhwl26N7HIhcoDStjQgnQERvfmIEifRdGAIHfcCGsyn4qnB49ECW50SrAWH/+7bj5
-	o2ASUy3yOMDbv29BvHC7jKlDsyvX64DrNamiFUI1T21rlBg1h2iDXZ92lfzH6rtOu7PV9XvLwFd
-	3ZESJISQPgpov57fC98Eo/lhEJQ+b8257Iw8yeCzVoWZZfuPR8CgsiKX2qB8+szjT1z1YNF4wWj
-	zW0JiWGogEzSt96xwH8eKw9+1Eh/ljixO0/QzE8/r3QSKLPIL8G44AWoVmQN7g5xqQqBeJOgYrc
-	i9MrrmYVU9JyqbMf+ccHISAbINWWVm
-X-Received: by 2002:a05:6a00:9514:b0:8e3:f90a:7b86 with SMTP id
- d2e1a72fcca58-8f274dca52bmr11449724b3a.24.1798326197338; Sat, 26 Dec 2026
- 15:03:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798332104; x=1798936904;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lg26QfwjS/Nit/5DqAY7v12RyGGulcHBeKl+0At0D6o=;
+        b=KSXF7+O6KvJtGcGifVUBLHkJVMeel14xS5zXaOMVfxQzoN6ArCc65oe33BJujpd+n6
+         XjZR+1PcmxiZLUleiyv+TUolsLPu4f99DtaO6sRsdIRkVkM2ch6Lza4/13VwGDH1Dije
+         1FMzbUS9nAAIHB8Xqc1Qr8oCk1ddownPZDVCYqEDUcv4WXvcuQrWKGEIcpBh0YMBWBzF
+         q17oOXfe35CdD76CJ8erxJunkA46aq4Rs5/zk9wxXApy8PD46sB00+p44Ig8X18yUxoB
+         Gpwe/A6Veh4ip5lUjXXykbw2nVMwintDGyUndl/rHyI3Rx8gaxLq5gHY7Ie6b1nxiu0M
+         AgFg==
+X-Forwarded-Encrypted: i=1; AL+hErG6O/tafuagAdm7p7yPE9E2q2JJDUnOov+sqituE+XnWIJEolgCKL1HXsrhaM0bHFIDlwBeHgNafGhtsA3Nfw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZwBILKWaaJZtuniDYXmpuPVV3sg0xuUQ8A71T06zeDX1ESSES
+	yo99CvWumNP5cXTJDnHk5Akx+6x33MvinveaQ5aoEdtLyDu2VfoUW0Xl
+X-Gm-Gg: AZFdTZcyYiJJzepmtEf+1R1u3Ax4WFu/qjvOhMpzBNEF/v9QWneEU4w/372TO0uB+Jc
+	0mAbM/QJDmkdRpoaq6sChfcB/Ubit2S6mOgEkUrSGEKD7qyCPPouVDe8s4WBKeRmtZcXH77Btue
+	y+hh2kEC6x3y6EDxLj/LONXeobOze4sveabQ4KXJjsyp9ZtYw2IZmGyYVBHfcGxvscmvyskGKGr
+	KAn4sw5/gMIpr1bEOmy7b23GJ1KaUDKth/ApS5vLr78tAc76xe7Dqk8t7ROXKlIu/4H8fWM4Zof
+	d5PAxHpI5CjxGpuSKTkNXc4twipVFrjgYS3s/g5qQlfiNYg1ZeI33Eq6Paw8vHTu9fBBTR7Wq8o
+	3+/69rlhjoyJkXR2/BnWC2DPYuuRqcHOcO8deKa6Q0A1l0/nBj9E0UD1HzxezVvi/zaQReXk4Rm
+	vfFraRkhFk0uyLmr9D2/pqWOCAhyC/+PFarJVjyQs+cG63wT0QPwPtCumysk2LKorIgseCUVA89
+	7Z8fROnmTK0RgPPP68pM+Jw2bm+x7C8eP3r+uMB430uynQzsZozAm9+fmTTpIJQeCcVjWC/UV3X
+	EJZN398XuICznuP4wWth3vq/ja/WQ2hCHetB/2PDbPDbinkOXwZjW1qk33FbJE8O04FcQ6etgfd
+	rv5duNP1/Ak+cE+PScrTtNPySEhYqFT6HZR74HxJKpLVvnSfOovxaV0XJkPVMCgRGByX22tM6Gz
+	rDPWBxT40Ooz8xcRFtz8p5ep1PllSWp22OCZYmbA4cmH+NIJE+0YZ6NzGRX9O7LTvYSwcOyPduQ
+	mV5
+X-Received: by 2002:a05:600c:3b89:b0:4bd:cc48:250c with SMTP id 5b1f17b1804b1-4bdcf8a25f9mr229115565e9.15.1798332104262;
+        Sat, 26 Dec 2026 16:41:44 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-bcec-8e5f-47e5-7dd6.ipv6.o2.cz. [2a00:1028:8388:a84e:bcec:8e5f:47e5:7dd6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm47375628f8f.21.2026.12.26.16.41.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 16:41:44 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: stable@vger.kernel.org
+Cc: Brian Norris <briannorris@chromium.org>,
+	Francesco Dolcini <francesco@dolcini.it>,
+	Rafael Beims <rafael.beims@toradex.com>,
+	linux-wireless@vger.kernel.org
+Subject: 6.12.y: wifi: mwifiex: enable host mlme on sdio W8997 chipsets
+Date: Sun, 27 Dec 2026 01:41:43 +0100
+Message-ID: <20261227004143.36619-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -97,57 +99,36 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Jared Cole <jaredcole@umass.edu>
-Date: Sat, 26 Dec 2026 18:03:05 -0500
-X-Gm-Features: Aa3M54rVesiCwQbRvZjsC6U-u2zJTLjvOdHrgbCVNFnVVImVbetDhb0yBG2c7P0
-Message-ID: <CALMx9ERmFu_PBpt3=NGc5nGK_DixYWZZN=cG3zV4ctfeAXYY5A@mail.gmail.com>
-Subject: [REGRESSION] mt7925e (14c3:0717) Wi-Fi connection failures and slow
- downloads with linux-firmware 20261224
-To: jb.tsai@mediatek.com
-Cc: linux-wireless@vger.kernel.org, linux-firmware@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi JB and maintainers,
+Hello,
 
-After an Arch Linux update, my MT7925 repeatedly failed to connect to
-my home Wi-Fi with automatic band selection. Forcing 2.4 GHz let me
-connect, but I got about 2 Mbps down and 14 Mbps up. Downgrading only
-linux-firmware-mediatek from 20261224-1 to 20261124-1 and rebooting
-restored normal operation on the same kernel.
+please consider this commit for 6.12.y:
 
-Hardware and software
+  659e43fd37e8 ("wifi: mwifiex: enable host mlme on sdio W8997 chipsets")
 
-  MediaTek MT7925 (RZ717), PCI ID 14c3:0717, driver mt7925e
-  ASRock B850M Steel Legend WiFi, BIOS 4.43
-  Arch Linux, kernel 7.3.11-arch1-2, NetworkManager
-  Home network on an Xfinity gateway
+Without it the 88W8997 on SDIO has no WPA3 in 6.12, neither as a client
+nor as an access point. The driver has had the code for it since 6.12,
+but only the IW416 has it enabled there. The commit changes one line and
+applies cleanly to 6.12.123.
 
-The original system update also changed the kernel and wpa_supplicant.
-I kept both at their updated versions for the firmware rollback.
+The later fixes for host MLME are already in 6.12.y (d51cafee5d5f,
+1bc55db2d347 and 25c45a2075cc), and 6.18.y and newer have the commit from
+mainline. If the firmware does not have key API v2, the driver keeps host
+MLME disabled.
 
-With 20261224-1, the kernel logged these mt7925e build times:
+A Turris MOX user tested WPA3 access points on two of these routers, with
+the driver from 6.12.96 and only this change [1].
 
-  HW/SW Version: 0x8a108a10, Build Time: 20261126112940a
-  WM Firmware Version: ____000000, Build Time: 20261126113102
+The commit also moves client mode on this chip to host MLME, so it
+affects WPA2 networks too. Two series with more fixes for host MLME are
+on the list and not merged yet [2][3]. Brian, Francesco, Rafael, are you
+fine with this commit in 6.12.y now, or should it wait for them?
 
-These match linux-firmware commit
-15110556531baf9ce28f4f187a4d29d0c3dfa081
-("linux-firmware: update firmware for MT7925 WiFi device").
-
-On 2.4 GHz, iw reported about 206 Mbps RX and 138 Mbps TX despite
-the low download throughput. I saw successful association and no
-obvious firmware load errors in the kernel log for that connection.
-
-After the rollback I verified that the older firmware loaded, removed
-the 2.4 GHz restriction and got close to 500 Mbps down. These are
-Internet speed tests with different band settings. I did not record
-the band used for the 500 Mbps result or repeat the upgrade.
-
-I also tightened a loose antenna retaining nut during troubleshooting.
-The poor performance persisted before the firmware rollback.
-
-Is this a known issue with these builds? Would a comparison on a
-specific band or additional mt7925e logs help narrow it down?
+[1] https://forum.turris.cz/t/turris-mox-unresolved-issues/12571/34
+[2] https://lore.kernel.org/linux-wireless/20261208-mwifiex-host-mlme-fixes-v1-0-ed6d16639549@gmail.com/
+[3] https://lore.kernel.org/linux-wireless/20261221074510.27297-1-antoine.pichot@gmail.com/
 
 Thanks,
-Jared
+Josef
