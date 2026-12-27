@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.156.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798395016;
-	b=DoqUf1EYSRKjKitgVdo1KqGdF0EFgaNDH6luP8al263Cx2j2GoWbTnlSHCheB+cGaOF7
-	 HrfPCIG+WvSeIsd51q4E6khSyNsZBr7AenxWTMcncT92p+dflZNP8xIbztbvGYL27tdsR
-	 YfdRHHodbEMVme8ppdJswfQA9xc2JVrpIw2hXc0WlCo+uMWzPNMxIeS1KLuPkCYRK06WF
-	 0K5z2LUMQ+C/BlaiL9+o7YjLjA+I1WafvkjS+WSX9LJxI7nojiABmagtW0PJeMDYBX0en
-	 Kmxue7fcB/TYVfy/zxsPpe6zutMTwjT68Pd0wpW8yZcukxscxKf54m5HbsczE2AgC6g==
+	b=iXQzlTkOD4KGohxviXQ5TB5KxMqb7tWQLL91e5HSJmEsmMB3fN11sK3vMzXrtWhjmdu6
+	 83kehdFvZMHfFTsW08wiJNOCibRxQ8wlSW3de3VO+afjETgmfk0GleVWqYgKivYhXsr89
+	 m+1MvA76y/UwcD6JNJ92BBpx6MQhBxlVOwWTq+Rv0ClzauSGLwDBQ2q3T3oy7omeT2jsq
+	 DD/BD6uL/Ji+ONKjTFLTjX3EREduYhgCw/2/IEqdAegJNbN5gU2GpHyFLMWYzo2yakw8O
+	 w6C44h01j7amfd9RTRPy4pWitMJXzft/y5DWmPmvdl7u+3X/RBVY3MUMQrSRmqayZ3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798395016;
 	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-CMAE-Envelope;
-	bh=aoo9mdaOFF4ZOI3gaffGTEAe2ExL0f2bS41OQDQgIiY=;
-	b=bdykA3poBYuP+hRU8l+p/cRvwGqlYrxYub8NPn/ZGalAPlyvUoLxjhpbQTKrZqon57bK
-	 WVHBlbRmXSRPRMZLfFffpH/TSKZjssIstct54LY5vqmjX+KxbhF5QBLHcbknft3OANmjp
-	 wtMxklEuQL5XhxSq6Qnv8KpoxDTR6GDvdhVABwVJrjYODUppEUuYkvwimwgu2UETrs8kM
-	 jozt6Z5za2sNGTIClMol2DbA82ktl5Z/troBWRpq+zz2OIrcoHDt6xLc8uEzc5s3L+HeN
-	 NJgV3UMBrBBLxvmBxHaT1mcyRTbT/UgGGwrbEYGQxGRUdYSprhwfsqXNutylPBbEMsQ==
+	bh=OuEQOb1HJS2VXPXvJU7Idp+XK9DTGXCxGNyZQvhWhEo=;
+	b=xl9HColZICM7DLFSYYNuJbT7Khxd28zz/C4B1PFQ541DNIp+bwR3BhkAC4KHpR69JPWl
+	 pQN8llDdfRlD3ickzhdVQNegCFWrZlgyFaqn8ZQqpLGOl/fZQIfRanFORAbq4lix8RnqJ
+	 NFdtRtWcJcYJAQ7bv7KDyPkfXSEI1fictqTwU3D4KwRLdEuQ2rN7iBdUa+0oBA5u0tM9+
+	 h0rpksgGG5USAE7cosR1hIaqKEFlLlavElPyqHd4oIqcpGdAfdxDGqrYSYFf2x8sZUGT/
+	 l9o3ZcjN70Nb2uxsBoFmG0oQnG/DbHRrs2xt0/De0byO0aNAW+hiKY4rbxlI7UtWevQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mythread.it;
 	spf=pass smtp.mailfrom=mythread.it;
-	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=aMJV9KOf;
+	dkim=pass header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=EnAgaq6q;
 	arc=none smtp.remote-ip=62.149.156.131
 Received: from smtpcmd12131.aruba.it (smtpcmd12131.aruba.it [62.149.156.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC85606A32C
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 18:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAC85606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D42D606A324
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 18:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D42D606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mythread.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mythread.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=aMJV9KOf
+	dkim=pass (2048-bit key) header.d=mythread.it header.i=@mythread.it header.a=rsa-sha256 header.s=a1 header.b=EnAgaq6q
 Received: from [192.168.1.237] ([94.34.125.0])
 	by Aruba SMTP with ESMTPSA
-	id hsh3xtdhbV5J9hsh4x0D4a; Sun, 27 Dec 2026 19:10:06 +0100
+	id hsh3xtdhbV5J9hsh3x0D3H; Sun, 27 Dec 2026 19:10:06 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=mythread.it; s=a1;
-	t=1798395006; bh=vYKMGoOhOgirfJpXklDtNWc6sas5FyWAaGDA8rPR02c=;
+	t=1798395006; bh=C8gLH4HmbcrLt1zfeHXXRFVX7sKLEO7R1PT7/P0VIeo=;
 	h=From:Date:Subject:MIME-Version:Content-Type:To;
-	b=aMJV9KOf0gMiLLI3zzt24A2nUYDEiC6beW+jjpxqmIiUfRgCEuvpFxZeP9V0zzSQW
-	 5VSgRcLx5PD7sPb6LXDF7M7CZVcscqA3t9ikvwScH+POIcMWf7r1d+EjpWPFULiwBG
-	 SeSK2nvhY/IrfWbkVdQolleCfgFIwhN6kw78jJMT40S19R2QyO7+oI5gZZ2cEFSbDL
-	 D1pnw9TurC+Ifgv+BQPytwLtY8ftfFGm/Fv/epFHbrcHZqSYTYRiyf/XZxJqSBQcma
-	 v3OKBkB+XM7/MA8Nwt5jUrIWKI7TsMc8mY1iFIyYT86mIAM4pfFphwomYs+PZEe9WP
-	 NL+WWKrd23mKA==
+	b=EnAgaq6qTjF4WXiXZ69MLuH2qnpGBXQ2psEs/SCRTrk0oIEsmBKrH2Pu1+BR6hgtp
+	 c4eBeQaKZsZLZWi6O5mmtvpTpcMQtEB7PmxmyXsBp8PZ8nivQjLch+J8EEI8Ryb7zS
+	 MP7zKx3rgqgLwxe5/kMCxK24oby53dNZZWU1UkxxdeZs4q4bMSQ+dvAYFGGBAfkHEE
+	 NtnFR5YUBfOaHlGiQ0JiPjTBE8oXdNNrvU4tWXxorTe1A9t641TFO3rT6zK0QI+rM8
+	 3oFQaA4yVRLtoRn4wBCBg4as3XHOUJwBv/+g3crU36UsnLRuMVtBKAFqcQHF/m4uBF
+	 J/FB2mMdQarTg==
 From: Alessio Ferri <alessio.ferri@mythread.it>
-Date: Sun, 27 Dec 2026 19:10:07 +0100
-Subject: [PATCH v5 3/5] bcma: scan: accept wrapper-less cores on
- wrapper-less backplanes
+Date: Sun, 27 Dec 2026 19:10:05 +0100
+Subject: [PATCH v5 1/5] dt-bindings: bus: add Broadcom BCM6362 WLAN AXI
+ backplane
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -60,7 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261227-bcm6362-wlan-v5-3-4c40ce5a2666@mythread.it>
+Message-Id: <20261227-bcm6362-wlan-v5-1-4c40ce5a2666@mythread.it>
 References: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
 In-Reply-To: <20261227-bcm6362-wlan-v5-0-4c40ce5a2666@mythread.it>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -73,67 +73,150 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  Jonas Gorski <jonas.gorski@gmail.com>
 Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
- Alessio Ferri <alessio.ferri@mythread.it>
+ Alessio Ferri <alessio.ferri@mythread.it>, 
+ Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.14.3
 X-CMAE-Envelope: MS4xfDXwNvwYM1+YMjRXdNbL+Q4NolcaliyG2GWkNV40DsgFBvN5HCPqSCp+29XF5IRmBg6i13VKjMR/Hyb9oS5PoacnHWE0D9mFj9fQT81pf0KFWZLO21h6
- xt3/WH5UpbLcGANzMiXKneMZzjk4Eqhrh8HAHpBaqu1OS2O7kGRK5KY1aOeoxadKnOm+ZXjmAs4bHA1FpsETJncKMWUwPK58hgntjZXkMcDKIxnoET5EiXtx
- MG77Gm4Eyb1ssZjdGqdJ7DjpAFBUwC/3FUWU6JJMvXJVzzVFQpUSABXb2P1hQP4RWKteXRbNvAXZCs01DKe9v3jAqq5pisWxFLHBFdnvK/c1lCbF6T9HGCac
- WJCBWXEMg4frfHiydNKgbuyqvyHEIKMJRzRG3MmAg9GO3w0gb1ddX61jal0IL8gRJUrMYrC4l6sP47nC0FfqtIKHFgpovZtw17bO3O9yYyhnzVyef0u0MAXI
- ulBhYNPMnEZBQlxxQw8JDpU7TzbFV11k0KC2+LVOaxj6jk/KFZbjRy8ffMjcsdVPKGvCcUi/2cdmlU/Hpd+tiljNdjgQnDrl7RiXMEbAb5Pi95aSgWQkBchF
- gWvzCJ9J6JIM8V8fa3Ei4DPuoKtJE1gLqoCLGxd4Y+fOHLu43r7Txe96TVKNwgA/687usXQJn8VrpXKvnx6Q7jPZGWSeGGNT/Jnfv9YMUUdKeQ==
+ xt3/WH5UpbLcGOZSFyNOzutVNDdTDSEsnNr64IPp2Qg/SmZtjekUFZqZQ4auih8yR0G1bDlNiqC0BF+/WukpU70oZffY0JflmYQCWCgfhf10qPPi1EX6vlRK
+ U5A/kErTtCihewbje1oMllVuDs7HGuMf7c6MJpCkxD1nRFvYjVGapmoxZjZizlH4l4iS7M76Ou+U6WrVm3ZUbUs0+EwsqbZrJipBBuxcFSBqoY4TRZ/hwXaO
+ b8U5z5XzYbMhyOSXhixhd5UDur8zXflwtoCMZx/7UxalthLA/fHllRypJbymuxXvL8of6zstWb8hjRph6cUNKiryH7nMi+QYxValc4DqYtn1k0Ak/swY7x8g
+ 3/gSFiw+4pkU5WewmasK95Jgl8lm+hoEwy9s26qwLGo3I174vHIKwb5e2rnnh+pVC4umZHgqFQ93mWq8Pw0RjnmelptRbkTIk876817CURMzLTxdw7LINyOV
+ mkUk7WcNjICp1ABFxt9RByi4v+vP0uq36c8Ne/AOK4nxtz1gJDSvx+LS38aolu3L085sYuvLhmKlPvQHDU4zTJT0/FUI9SRUGRg7A3tN5H7K3MvoZWHe9ZTD
+ BHZ+V15V9UWNj0k3dlHHMhiWjM+pGVTN
 
-The scan drops every component that publishes no master or slave
-wrapper in the EROM (NMW = NSW = 0), apart from a few known cores,
-because without a wrapper bcma has no agent registers to gate and
-crash. Since usually bcma is loaded early, it ends as a loop-crash.
+The BCM6362 integrates a WLAN macro on its own AXI backplane.
+Unlike the backplanes covered by brcm,bus-axi, its cores have no
+wrappers: clock gating and reset are driven through a separate
+WLAN control register block, and the macro needs a clock, two
+resets and the WLAN pads power domain before the backplane can be
+accessed. The backplane registers are big-endian.
 
-Some backplanes, such as the integrated WLAN of the BCM6362, have
-no wrappers on any core. ChipCommon and the 802.11 core are gated
-through a SoC-level register block owned by the host driver, whose
-aread32/awrite32 ops emulate the agent registers, and core 0x837
-needs no gating.
+Add a binding describing the ChipCommon and WLAN control register
+blocks, the clock, resets and power domain, and the interrupt-map
+used to route core interrupts, following the brcm,bus-axi
+convention.
 
-Add a wrapperless flag to struct bcma_bus, set by the host driver
-before bcma_init_bus(), and accept these cores without wrappers when
-it is set. Other hosts keep rejecting them.
-
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Alessio Ferri <alessio.ferri@mythread.it>
 ---
- drivers/bcma/scan.c       | 6 ++++++
- include/linux/bcma/bcma.h | 2 ++
- 2 files changed, 8 insertions(+)
+ .../bindings/bus/brcm,bcm6362-wlan-bus-axi.yaml    | 109 +++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
 
-diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
-index 983a62ddeebb..ef880b635971 100644
---- a/drivers/bcma/scan.c
-+++ b/drivers/bcma/scan.c
-@@ -318,6 +318,12 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
- 		case BCMA_CORE_GCI:
- 		/* Not used yet: case BCMA_CORE_OOB_ROUTER: */
- 			break;
-+		case BCMA_CORE_CHIPCOMMON:
-+		case BCMA_CORE_80211:
-+		case BCMA_CORE_SHIM:
-+			if (bus->wrapperless)
-+				break;
-+			fallthrough;
- 		default:
- 			bcma_erom_skip_component(bus, eromptr);
- 			return -ENXIO;
-diff --git a/include/linux/bcma/bcma.h b/include/linux/bcma/bcma.h
-index 7ab2b21e7238..5dcf877e2872 100644
---- a/include/linux/bcma/bcma.h
-+++ b/include/linux/bcma/bcma.h
-@@ -365,6 +365,8 @@ struct bcma_bus {
- 
- 	/* Backplane registers, EROM included, are big-endian */
- 	bool big_endian;
-+	/* Cores have no DMP wrappers, the host ops handle agent accesses */
-+	bool wrapperless;
- };
- 
- static inline u32 bcma_read8(struct bcma_device *core, u16 offset)
+diff --git a/Documentation/devicetree/bindings/bus/brcm,bcm6362-wlan-bus-axi.yaml b/Documentation/devicetree/bindings/bus/brcm,bcm6362-wlan-bus-axi.yaml
+new file mode 100644
+index 000000000000..c27efd719989
+--- /dev/null
++++ b/Documentation/devicetree/bindings/bus/brcm,bcm6362-wlan-bus-axi.yaml
+@@ -0,0 +1,109 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/bus/brcm,bcm6362-wlan-bus-axi.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Broadcom BCM6362 integrated WLAN AXI backplane
++
++maintainers:
++  - Alessio Ferri <alessio.ferri@mythread.it>
++
++description: |
++  The BCM6362 integrates a WLAN macro on a dedicated AXI backplane
++  (bcma), whose cores are discovered at runtime from the backplane
++  EROM.
++
++  The cores have no DMP wrappers: clock gating and reset of the
++  ChipCommon and 802.11 cores are controlled through a separate WLAN
++  control register block. The backplane registers are big-endian.
++
++  Interrupts of the cores are described with an interrupt-map, as for
++  brcm,bus-axi: bcma looks up each core interrupt with the core base
++  address and the core interrupt index as key. The node has no child
++  nodes; #address-cells only sets the size of the address part of the
++  key.
++
++properties:
++  compatible:
++    const: brcm,bcm6362-wlan-bus-axi
++
++  reg:
++    items:
++      - description: ChipCommon core registers
++      - description: WLAN control registers
++
++  reg-names:
++    items:
++      - const: chipcommon
++      - const: wlan-ctrl
++
++  clocks:
++    maxItems: 1
++
++  resets:
++    items:
++      - description: WLAN macro reset
++      - description: WLAN UBUS interface reset
++
++  reset-names:
++    items:
++      - const: wlan
++      - const: wlan-ubus
++
++  power-domains:
++    maxItems: 1
++
++  "#address-cells":
++    const: 1
++
++  "#interrupt-cells":
++    const: 1
++
++  interrupt-map-mask:
++    items:
++      - const: 0x000fffff
++      - const: 0xffff
++
++  interrupt-map:
++    description:
++      Interrupt of the 802.11 core, keyed by the low 20 bits of the core
++      base address and by the core interrupt index.
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - clocks
++  - resets
++  - reset-names
++  - power-domains
++  - "#address-cells"
++  - "#interrupt-cells"
++  - interrupt-map-mask
++  - interrupt-map
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/bcm6362-clock.h>
++    #include <dt-bindings/reset/bcm6362-reset.h>
++    #include <dt-bindings/soc/bcm6362-pm.h>
++
++    bus@10004000 {
++        compatible = "brcm,bcm6362-wlan-bus-axi";
++        reg = <0x10004000 0x1000>, <0x10007000 0x100>;
++        reg-names = "chipcommon", "wlan-ctrl";
++
++        #address-cells = <1>;
++        clocks = <&periph_clk BCM6362_CLK_WLAN_OCP>;
++        #interrupt-cells = <1>;
++        interrupt-map = <0x00005000 0 &periph_intc 7>;
++        interrupt-map-mask = <0x000fffff 0xffff>;
++        power-domains = <&periph_pwr BCM6362_POWER_DOMAIN_WLAN_PADS>;
++        resets = <&periph_rst BCM6362_RST_WLAN_SHIM>,
++                 <&periph_rst BCM6362_RST_WLAN_UBUS>;
++        reset-names = "wlan", "wlan-ubus";
++    };
 
 -- 
 2.56.1
