@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798349567;
-	b=QffF0NrAqEFvbllcTmkyHMEFdmHAXfYV10kNsaIUGoW+0QHzomTCFvyZdgtqL2CfuIfA
-	 /kBhzuoG8kWdwzCoOOg2Gv+/+7YJJVA4rUNs6VesOgl0sqO9AdA/+n6yUyRePXdhLqeeo
-	 dz2TnGVVe6R4kDJl+88GVGF07gl5zyL/m9gBL7vHcUlcYwjApa1YDO0k8K71ZhfqwIr27
-	 btSfulzhdjvg96N0OQrnNdphfJvZBZIeq3OhY5ayDOGcA1zkZ8mu0MqePXdF8GrAmWQ/H
-	 1N/bGM8jVY/vQBuy6O6tIllmVOg1wyxXWCogNoroRLJVxcOXP0U/eenVhjCHJXjEz8w==
+	t=1798351550;
+	b=y74fnl1JpRlZcKfI+8gsxl+NMwIygQgGuwRKj2PvnUG9EQjYaR+V4P0jgF2g90sSb9fI
+	 H03syTClOdE7LCFvgHYbjzLi3F4t9CErkj4ndgAryLCoKtHE5mEhKhO8x3HSNILYGZgY5
+	 yeQQYkhmQa9Zhxbh0FvEAhlT1rQqyO2wxY6CUNzlPOVImB+C3PETZ7SbCLFXBYVtTt5k1
+	 ZL3H7bd8gW/un1NcC5oR8Zfte0OXAeAX/flJ0bNzrSYbprLeNbMcvaiyN3qyJq/bS8HOx
+	 4DGNHZJkNkNKdo0hNr6dwuXdIF/bpdLEo4s9Lw43MaNTmi4tZrCs92+15Lykwg3snBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798349567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798351550;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jNW1Oj1WhX2kY74vncuB9yke9+CQTE+w/7l/4beM4EE=;
-	b=4kyH3MIfHMXR6u/AMknwq+mezAI6EAdw21Qir1i62nxMnDKd446eK7oEhPOZz15eyPay
-	 eaH1juV9Kv8AZu6IacPQK6qR4u/RC/p8v/Accm4/eXJnP1ckCMtS4ZmQI0/WgQ1DiSRS/
-	 prpVSyXVELYcgjGu7eVA9MxtTdMUbYqfXG9DF7twPZl5AlE7tWtj1M5kEpym0Fz6VLLgb
-	 CCcm83RbpgY7tA44ShxXgZVrkh/dTRhmBXdtS0cjdXQKM5Mp5wR7sXcmI/FtlMKd71Q2U
-	 mwczFOB/92rX5PsmR9M8eetm6/B/yRZOyU0NO2TdGFqPeDVev22GdqaattoSbauSPUw==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WhStDICouunahYMDnQEIJklMsySMIgv5M7r7odyx4rs=;
+	b=3MK655qpcJ+ZMUpypOKaNhGSNXEzeJHGDo3BPcFbs/1JQNX8CoF0oAzDPP3mN2aVQ71J
+	 Mf0Arxdqa0qFolFlPZQgCiARJNQfvTwpJnSf66ZZvdAckO6n2jTgzDu17Aj0ku5Uc0wbu
+	 XX7GJRxQ1Uz7oWIKw0FgC9vr6x6JVDN4r+E09/bwLbXOILiHvc3yH1nH8vIdtz1iyPqzn
+	 s4WN7OmtvDL0Q2eehvYuu/R0PzndYNlIP2tFGdTNAV/60XEotwf948GAfOmhOo8GEfoJv
+	 oHVjTRnYQHXNZo0bjIUt97vr6qR0qowvHdlVZAEu+rzuzRndPDxIwqyZAzfT5zlcV3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNAoiOBi;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CATXsb1H;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B850B606A31F
-	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 05:32:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B850B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0989E606A31F
+	for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 06:05:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0989E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNAoiOBi
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso7417540eec.0
-        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 21:32:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CATXsb1H
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bb6841cc91so632405a91.3
+        for <linux-wireless@vger.kernel.org>; Sat, 26 Dec 2026 22:05:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798349566; x=1798954366; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jNW1Oj1WhX2kY74vncuB9yke9+CQTE+w/7l/4beM4EE=;
-        b=WNAoiOBiKblX0DZszrobKIA175+f5uwQvTg7nPV8o4uO6DsfcOaKpYAG5r8YtsCaWZ
-         qcYfArbzmlvilEVq9wYweOd1TpckSYRVLscyzoC1tDCHZbFg7rbTToodG8rDwx92rCQn
-         IRzhSHQok3mFTCG5rBVKXNCpEpDa/8kLi99VKgOPAllZ6wypmmjxbq66QWCbvsRKCbhz
-         VajpxH14bIcI7jqMMaBU4wla1b2hAkzGmqCp1GYL9qJoqJ7siCGJv338IGbRCNp/0jjB
-         zYiRyKXzndhbE9wVhnJzBvgfjtdOkpw8EEPTsJPF2ZX821GSchAF4hVAQ0vS/T8G/SB9
-         3Gkg==
+        d=gmail.com; s=20260707; t=1798351549; x=1798956349; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WhStDICouunahYMDnQEIJklMsySMIgv5M7r7odyx4rs=;
+        b=CATXsb1H5eDMoobZsMJ1bTXo+6rrkf/ky5E7GBl1AVbAQF4tx8Agp8NcjeTrGgrWdy
+         W+vT7mnspMnGZGg0mtXQmfrTLxV1HYhEML1ZTpajYvIP4r3e36kgzw50kbsNtfU2XE3V
+         gT95aCFQ8GFxTjzdd3I2fnBxCWpVG/wL60B+dsXNL5WnBprvMkZQuYG8EnEBSK028PrN
+         eLWrAwgCO8GOf2O531uOj0hoIpG5pMkNenYb4cY37JrEN8UegfP8bwVvOCO5VdvORy17
+         lGjDRGxPIiuFlpg2qkRMMV3TGmFRXY41K9QbfRTMf8ufOqKKG/d4IQYngzE+CZdUnNYg
+         Ao8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798349566; x=1798954366;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jNW1Oj1WhX2kY74vncuB9yke9+CQTE+w/7l/4beM4EE=;
-        b=ZC6wyHyFz8wsI7U01coI5GHH0TJiODR9BUBRlv9cxnpB4/7mIPrIQELavELeVlz2xN
-         hyONvcCVte0OzCrMlR7Q3B4+ff7MdZ1mEIIS0pss6jyBHsMZGrcTA7fayEbMcLRunm+f
-         z2LIDALRjlWrt3onaTg7xNhLuwKecxtR2xAhKWJZ/JVsurzLyzz9n81kXVrCwBmjZeq+
-         O5KlaDvXchm+9o7qbNhGNoinUNMfEzbqnclYlsvU3XDQYpjH7rjTmx+YIcGYhbqe48/0
-         t8WJPdPJk/PUAjzsMCaFh7qY1/FfcvdGKK7QHsgqIRbY3bCSGw9XzmhADJvb32L5ToGQ
-         kBIQ==
-X-Gm-Message-State: AB4q+uEeNfOfuAk34zIiwhf+rMmi9wcYW9pbC3/Unr2gkObtFPumO25h
-	8jqlibS+MxlSFdcDhmp8PKUt32oGdaKp6o+LTRKB5mlyHxFka9UlsG5P
-X-Gm-Gg: AZFdTZftguXANKqXg57fqTcUijYsITOmxUoHbDp2H9XGomSQ4CyP7wAu86Z3b8hwBFy
-	AIcyo80SywzT1UwkG+yU2N7TyU65FoPHDA8rxChpzNut4w/YfYy0/RcxrpztHC3WHko+gIhDJdL
-	lDRonJlzf0aiZz+hZtCcynxBGPztYuUoEgKjrbWF7lhhzXYw08YMqkVoe0a2wi+B/Vj1wJnD1y9
-	YF8B2GnGHmSG4kUkoZwtjrkowMD1+nP27sXgPUas+DWlq/04jv/JVHRQSqoA61jUUQ3QWzVnqy6
-	B5LIbhjW6KYN5Wz4/GkUk3eCHNkgCsWqQEAMct9IZFVEAfnm5fT+kel0CzXewRQmXH3yVvW06p4
-	emdZ6QHFzsv0HqkwKW6ntKpmRc3qott2/yHcCz3UYDtlBrjICezrXy02OCixqWsn525ipHkBDzi
-	rB6DREst0ExVO/lBC23usAVe/HrlwtWQQ+5LeefxwSO2d62EpZ2OyczvW7ZOdkB9lInNLLwHCGZ
-	1goGf3O3w0+ZUgJgTH9/6DImMhQ2fyiAaBW915VMbEo8UkbRhIzYnin5huPatWPLsW+fo8Vh3tR
-	TX9bcrPFd8ESIQIS72Y/45jlofDxlDXSPU22XBrsIrEeIhp8cHDi5g5+NIRemV3e7iwuzb/jHmk
-	7giM=
-X-Received: by 2002:a05:7300:8196:b0:38a:5525:9f9b with SMTP id 5a478bee46e88-38b278cf02cmr24898717eec.20.1798349565696;
-        Sat, 26 Dec 2026 21:32:45 -0800 (PST)
-Received: from [192.168.1.199] ([129.225.209.75])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm54641792eec.15.2026.12.26.21.32.44
+        d=1e100.net; s=20260707; t=1798351549; x=1798956349;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WhStDICouunahYMDnQEIJklMsySMIgv5M7r7odyx4rs=;
+        b=BybhkJR53bcT260YbQCiBij24076LIzJF5yd+ETtk4D6vLjknFtL/dPl0/5QHl3X8R
+         SGm4HVltRXmTV5tCaLwt50U8RsI2z9ooLomQzoIBvkxWho4geZjI9ffOGRTNuCS91bah
+         I3JyVRQ1uQXoL2boddlQoWml1vi1wroRY/WT4MolRE8ElfmLejmEge4i/fM3DS6cfqf2
+         dc7DtGoLdNZtHdC0zwl2ivhb+FaJSPD2cJcRPYRl5QAguTUEwl1vCWNM+3j2yG3LwGMN
+         YYn4n88PYG+DyWuAwlvAsQzfnys8AO4b6Ifc3WneLA6kkL8cw1AYGgs0ZRXuv+FARHsp
+         +J9g==
+X-Gm-Message-State: AB4q+uF1TZjHtIVgFdwnlS4IuSQa/y/sy0+OIu249VsZDpTi5i7tFTKi
+	Sc5MTxbHVFaq0gQ7qeZo7Tzl1cEqL54u8wMxtJoxWADfS0kBahjtoYZf
+X-Gm-Gg: AZFdTZedS4jxwHxNXvXRs5Uc1O4XTNszWWmsoR0jZlgVpNmi5pKRL5TaAf8+eVhxDQi
+	45I5zAS+EKH7ylyR2HAyK1zZsDO9emdiFurc5bBAP1cCNL13rOBXfZO/NXsFTC2CZr8VtfTblx6
+	ui/d/hsPO7M3E4FcdI6thKPfMBwDo14NmLDK3rZBj3JjOY0tQvcxY4ZyfHKduhIfhvrwO3Dbou7
+	g7oizWNgyRWZvEC9DrDJPaxkVePIRZhNOalpbUmv/VwUvck+DyI1jEZHykgjR45z5DYo+SNgO3T
+	Nx5KEMboGXIJpNbm+m+5rN2lwoM/bBTNr10G+gLoMHyCdNHLQaIYHg0m7kLNYRD+GIXUcpaNVpN
+	UGnUk9Vag62E1h/zBnCOns6ZH4PaILWEnX+SxxytleJsLvVQA5+7dp+YX58ZuCJKiBOrGFHREFL
+	Ow4ihJ223FjJ5rlAiYHAhws98ctKFg62s16ccY4/AnQDSsCRjeQ2xpU2O4oNN9YRqoll6BHKtGk
+	TuUDvwaFAWHs9yz5y5cExDV1fPosCyVQX4nB/ZHW7yi0U5Lf9IKnRQSRMOXI+4OBz0/RyGidQbR
+	YkcyPRH5kNBOGGSb5UlhDQbd5kLqOK/eNcWu2/+TvCiiqOaQqvvPEifFPhysB6Zc3vtpVcyD
+X-Received: by 2002:a17:903:2284:b0:2f0:7d6d:4a09 with SMTP id d9443c01a7336-2f77210d06cmr212194945ad.1.1798351549187;
+        Sat, 26 Dec 2026 22:05:49 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626c7e8sm17716825b3a.36.2026.12.26.22.05.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 21:32:45 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
+        Sat, 26 Dec 2026 22:05:48 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
 To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
-Subject: [PATCH] wifi: mac80211: check rate mask when starting AP, mesh, IBSS,
- or OCB
-Date: Sun, 27 Dec 2026 13:32:31 +0800
-Message-ID: <179834955123.31160.1372524242764139745@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] mac80211: ieee80211_chsw_switch_ctxs() looks at the wrong channel context; already-swapped pairs are driver-removed and re-added
+Date: Sun, 27 Dec 2026 06:05:46 +0000
+Message-ID: <20261227140507.36801188-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,142 +92,143 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit e8e4f5280ddd ("mac80211: reject/clear user rate mask if not
-usable") added ieee80211_check_rate_mask() to reset an unusable user
-bitrate mask when associating as a station or updating basic rates via
-NL80211_CMD_SET_BSS, and validated active interfaces in
-ieee80211_set_bitrate_mask().
+Hello,
 
-However, an interface that is UP before starting operation (without a
-chanctx yet) accepts NL80211_CMD_SET_TX_BITRATE_MASK with an empty
-legacy rate mask (for example when HT/VHT/HE/EHT are supported). When
-the interface subsequently starts beaconing or operating as AP, mesh,
-IBSS, or OCB, ieee80211_check_rate_mask() is never called. For AP
-beacons, ieee80211_beacon_get_finish() falls back to
-sdata->rc_rateidx_mask[band] == 0 and triggers WARN_ONCE() in
-__rate_control_send_low() ("no supported rates ... in rate_mask 0x0").
+Commit a1dc648aa76d ("wifi: mac80211: remove chanctx to link
+back-references") replaced
 
-Moreover, AP (before SET_BSS), mesh (without basic rates), and OCB
-can enter operation with link->conf->basic_rates == 0, where
-ieee80211_check_rate_mask() previously warned and returned early
-without clearing the unusable mask.
+	if (!list_empty(&ctx->replace_ctx->assigned_links))
+		continue;
 
-Update ieee80211_check_rate_mask() to fall back to all supported legacy
-rates on the operating band when basic_rates is zero (preserving the
-existing basic_rates overlap check whenever basic_rates is non-zero),
-and call it from ieee80211_start_ap(), ieee80211_join_mesh(),
-__ieee80211_sta_join_ibss(), and ieee80211_ocb_join() once the channel
-context is configured.
+with
 
-Fixes: e8e4f5280ddd ("mac80211: reject/clear user rate mask if not usable")
-Reported-by: syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b2c25dc.17e21be8.380889.0512.GAE@google.com/
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
+	if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
+		continue;
+
+in ieee80211_chsw_switch_ctxs() (net/mac80211/chan.c:1884), and likewise
+in the error-rollback loop (chan.c:1901). The count has to be taken on
+the replaced context, ctx->replace_ctx, not on the replacement: it is
+the links still assigned to the old context that decide whether the
+pair may be touched here.
+
+ieee80211_chanctx_num_assigned(local, ctx) is always 0 at this point,
+because link_conf->chanctx_conf is only repointed to the replacement
+later in ieee80211_vif_use_reserved_switch() (chan.c:2076, after the
+ieee80211_chsw_switch_ctxs() call at chan.c:2047). The guard therefore
+never skips, and every replacement pair is processed, including pairs
+whose old context was already swapped in the driver by
+ieee80211_chsw_switch_vifs() -> drv_switch_vif_chanctx(...,
+CHANCTX_SWMODE_SWAP_CONTEXTS). That driver call already set
+new_ctx->driver_present = true and old_ctx->driver_present = false
+(net/mac80211/driver-ops.c:418-432), so switch_ctxs then
+
+  - calls ieee80211_del_chanctx(local, ctx->replace_ctx), which hits
+    WARN_ON(!ctx->driver_present) in drv_remove_chanctx()
+    (net/mac80211/driver-ops.h:1012) and returns early, and
+
+  - calls ieee80211_add_chanctx(local, ctx) a second time on the
+    replacement context (drv_add_chanctx, driver-ops.h:988, has no
+    driver_present guard). With drivers that allocate chanctx drv_priv
+    in add_chanctx (e.g. iwlwifi stores a phy_ctxt id there and fails
+    with -ENOSPC when out of PHY contexts) this is a second, unbalanced
+    driver add. If that add fails, the error rollback (chan.c:1895-1906)
+    carries the same wrong guard; from reading the code, the pairs are
+    then rolled back wrongly and the channel contexts freed on the way
+    out can still be in use by the driver. That part was not
+    reproduced: mac80211_hwsim's add_chanctx cannot fail, so on hwsim
+    the visible defect is the warning and the double add.
+
+Reproducer
+==========
+
+Root in a QEMU guest, mac80211_hwsim only, raw netlink (no iw/hostapd
+needed):
+
+ 1. HWSIM_CMD_NEW_RADIO with HWSIM_ATTR_CHANNELS=2 (real chanctx ops
+    including switch_vif_chanctx with SWMODE_SWAP_CONTEXTS, and an
+    iface combination limiting the radio to 2 concurrent channels).
+ 2. Two AP interfaces on that radio, beaconing on 2412 and 2462, so
+    both channel-context slots are occupied.
+ 3. NL80211_CMD_CHANNEL_SWITCH on AP0 to 2462 (count 30): creating a
+    third context is impossible, so ieee80211_link_reserve_chanctx()
+    makes an in-place replacement reservation (chan.c:1573-1581).
+ 4. NL80211_CMD_CHANNEL_SWITCH on AP1 to 2462 while AP0's countdown
+    runs: ieee80211_find_reservation_chanctx() attaches AP1 to the
+    same reserved replacement context, as an assign-type reservation.
+ 5. Both countdowns end; ieee80211_vif_use_reserved_switch() runs with
+    n_vifs_switch=1 and n_vifs_assign=1, so ieee80211_chsw_switch_vifs()
+    swaps the pair in the driver and then ieee80211_chsw_switch_ctxs()
+    processes the very same pair again.
+
+Result on c44104f3642d (v7.4-rc3-803), KASAN + lockdep, plain hwsim:
+
+  WARNING: net/mac80211/driver-ops.h:1012 at ieee80211_del_chanctx+0x458/0x530, CPU#0: kworker/u8:0/13
+  CPU: 0 UID: 0 PID: 13 Comm: kworker/u8:0 Not tainted 7.4.0-rc3 #1 PREEMPT(lazy)
+  Workqueue: events_unbound cfg80211_wiphy_work
+  RIP: 0010:ieee80211_del_chanctx+0x458/0x530
+  Call Trace:
+   <TASK>
+   ieee80211_vif_use_reserved_switch+0xff0/0x19b0
+   ieee80211_link_use_reserved_context+0x206/0x320
+   ieee80211_csa_finalize+0x1cb/0x14b0
+   cfg80211_wiphy_work+0x218/0x510
+   process_one_work+0x8ac/0x1940
+   worker_thread+0x4ee/0xe70
+   kthread+0x2ce/0x3b0
+   ret_from_fork+0x52e/0x780
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
+
+The warning is the WARN_ON(!ctx->driver_present) in drv_remove_chanctx(),
+reached from the ieee80211_del_chanctx(local, ctx->replace_ctx, false) at
+chan.c:1887. ieee80211_chsw_switch_ctxs() is inlined, so it does not show
+by name.
+
+With the fix below, the same sequence switches both interfaces
+silently: the pair with an already-swapped old context is skipped,
+exactly as before the regression.
+
+The sibling occurrence of the same copy/paste in
+ieee80211_vif_use_reserved_switch() was already fixed by de3c5142349c
+("wifi: mac80211: fix channel switching code"); chan.c:1884 and
+chan.c:1901 were missed. Both commits are in v6.19; master a79543c10b20
+(2026-12-24) still has the two, and its net/mac80211/chan.c is identical
+to the tested commit.
+
+I can send the reproducer (a single C file, raw netlink) and the full log
+if you want them.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: a1dc648aa76d ("wifi: mac80211: remove chanctx to link
+ back-references")
 ---
-AI assistance: Antigravity/Gemini assisted with root-cause analysis,
-reproducing the warning in QEMU x86_64 with mac80211_hwsim using the
-syzbot C reproducer, writing the fix and changelog, and verifying the
-patch before and after the change.
+ net/mac80211/chan.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- net/mac80211/cfg.c  |  4 ++++
- net/mac80211/ibss.c |  1 +
- net/mac80211/ocb.c  |  2 ++
- net/mac80211/rate.c | 16 ++++++++++------
- 4 files changed, 17 insertions(+), 6 deletions(-)
-
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 9d7c03b6a..f07f79ba0 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -2037,6 +2037,8 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 			goto error;
- 	}
+diff --git a/net/mac80211/chan.c b/net/mac80211/chan.c
+index 9cba795..407d7f4 100644
+--- a/net/mac80211/chan.c
++++ b/net/mac80211/chan.c
+@@ -1881,7 +1881,7 @@ static int ieee80211_chsw_switch_ctxs(struct ieee80211_local *local)
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+ 			continue;
  
-+	ieee80211_check_rate_mask(link);
-+
- 	err = drv_start_ap(sdata->local, sdata, link_conf);
- 	if (err) {
- 		ap_tmpl_replace(link, link->u.ap.beacon, NULL);
-@@ -3648,6 +3650,8 @@ static int ieee80211_join_mesh(struct wiphy *wiphy, struct net_device *dev,
- 	if (err)
- 		return err;
+-		if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
++		if (ieee80211_chanctx_num_assigned(local, ctx->replace_ctx) != 0)
+ 			continue;
  
-+	ieee80211_check_rate_mask(&sdata->deflink);
-+
- 	err = ieee80211_start_mesh(sdata);
- 	if (err)
- 		ieee80211_link_release_channel(&sdata->deflink);
-diff --git a/net/mac80211/ibss.c b/net/mac80211/ibss.c
-index 69c462c71..ec105088a 100644
---- a/net/mac80211/ibss.c
-+++ b/net/mac80211/ibss.c
-@@ -312,6 +312,7 @@ static void __ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 	sdata->vif.bss_conf.enable_beacon = true;
- 	sdata->vif.bss_conf.beacon_int = beacon_int;
- 	sdata->vif.bss_conf.basic_rates = basic_rates;
-+	ieee80211_check_rate_mask(&sdata->deflink);
- 	sdata->vif.cfg.ssid_len = ifibss->ssid_len;
- 	memcpy(sdata->vif.cfg.ssid, ifibss->ssid, ifibss->ssid_len);
- 	bss_change = BSS_CHANGED_BEACON_INT;
-diff --git a/net/mac80211/ocb.c b/net/mac80211/ocb.c
-index 90c43eec6..e57bd7e8e 100644
---- a/net/mac80211/ocb.c
-+++ b/net/mac80211/ocb.c
-@@ -208,6 +208,8 @@ int ieee80211_ocb_join(struct ieee80211_sub_if_data *sdata,
- 	if (err)
- 		return err;
+ 		ieee80211_del_chanctx(local, ctx->replace_ctx, false);
+@@ -1898,7 +1898,7 @@ err:
+ 		if (ctx->replace_state != IEEE80211_CHANCTX_REPLACES_OTHER)
+ 			continue;
  
-+	ieee80211_check_rate_mask(&sdata->deflink);
-+
- 	ieee80211_bss_info_change_notify(sdata, changed);
+-		if (ieee80211_chanctx_num_assigned(local, ctx) != 0)
++		if (ieee80211_chanctx_num_assigned(local, ctx->replace_ctx) != 0)
+ 			continue;
  
- 	ifocb->joined = true;
-diff --git a/net/mac80211/rate.c b/net/mac80211/rate.c
-index 10e6ad537..6d4c8476b 100644
---- a/net/mac80211/rate.c
-+++ b/net/mac80211/rate.c
-@@ -296,6 +296,7 @@ void ieee80211_check_rate_mask(struct ieee80211_link_data *link)
- 	struct ieee80211_local *local = sdata->local;
- 	struct ieee80211_supported_band *sband;
- 	u32 user_mask, basic_rates = link->conf->basic_rates;
-+	u32 all_rates, req_rates;
- 	enum nl80211_band band;
- 
- 	if (WARN_ON(!link->conf->chanreq.oper.chan))
-@@ -307,19 +308,22 @@ void ieee80211_check_rate_mask(struct ieee80211_link_data *link)
- 		return;
- 	}
- 
--	if (WARN_ON_ONCE(!basic_rates))
-+	sband = local->hw.wiphy->bands[band];
-+	if (WARN_ON_ONCE(!sband || !sband->n_bitrates))
- 		return;
- 
-+	all_rates = (1 << sband->n_bitrates) - 1;
-+	req_rates = basic_rates ?: all_rates;
- 	user_mask = sdata->rc_rateidx_mask[band];
--	sband = local->hw.wiphy->bands[band];
- 
--	if (user_mask & basic_rates)
-+	if (user_mask & req_rates)
- 		return;
- 
- 	sdata_dbg(sdata,
--		  "no overlap between basic rates (0x%x) and user mask (0x%x on band %d) - clearing the latter",
--		  basic_rates, user_mask, band);
--	sdata->rc_rateidx_mask[band] = (1 << sband->n_bitrates) - 1;
-+		  "no overlap between %s rates (0x%x) and user mask (0x%x on band %d) - clearing the latter",
-+		  basic_rates ? "basic" : "supported",
-+		  req_rates, user_mask, band);
-+	sdata->rc_rateidx_mask[band] = all_rates;
- }
- 
- static bool rc_no_data_or_no_ack_use_min(struct ieee80211_tx_rate_control *txrc)
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.47.3
-
+ 		ieee80211_del_chanctx(local, ctx, false);
