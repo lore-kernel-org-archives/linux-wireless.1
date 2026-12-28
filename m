@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798446167;
-	b=NwC6LpD8PIOoGG66Hxik8Ia5UEzBXS6B1lANufsY/kjbnG7NRYJBY1A7bcnae6Km9bmU
-	 qQ3M/JeqpeAhxvBBbxqh+q9HTXCBUjsvCX0E0fC49GPoY8n96CXbFcd9RxxFDZ9jSnGcp
-	 /7vBoJcO9u8AoHhwdWWuECxtx3ZhuJvVsE/WWv+FFXe/piSx+Um8C3nOyqFLYvWLFM7Oe
-	 oqZSzU43w1T/wZn3l4sA4IW1BB4OYzM6aUkgbix/9MIfBBDUIvVY+olGfUuPe7evh/h+F
-	 8M2pzy3E/Hj+XW+hebFdSPodf5rj0vaGDPIEd+UAOWS6eC0RMfcg5iqnIqR1VlBQE1Q==
+	t=1798446470;
+	b=y1II/iBej+FXzpZHZEj6+/tDBIyfaaPxlwJfrX//4jMuEGjmwkKHR81qqfjLP9CdbhXq
+	 9jizG9cr6jfQPT4jCT6LKV3S/U7HPPorQrntSctTmUsEmmYaTzjFwlP3TSTe9ZIMLEToK
+	 Tq/kgMciJ6e94FAegSO//Gu715IEuzbkoerQ//slclNMBSDEDHEcdDtSOIwU0eZGo61Ns
+	 l7wMNAwgLFloYxmAm6a2k4LBKyE4H+HZtBjZ8rZTTS2+Da72FIUWB52aSNKqWUhP35WEy
+	 chb/cd8hJ0HCwM36xccwcvSbNnisAGYZio3oHuFYQDgj5oc52buAVL8T4boigUWu0QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798446167;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=VWFOKiHmViK4w/iuS0QxUuw19LbJ7+NUSd3XuSmTAks=;
-	b=kI3xQd28F8e/2/GZTXycgIf4uv0S5e+C+BJyAcg1tE8GXzQQ61l+YXuLST8vR36QLL99
-	 5wLlYonLPeeSzzD7W5L7k7n/+ieCwvs9aEbzHjMMHBxVNh4z2og7bTTNZuJ29CO3lsKAU
-	 GNlGOgUZRmJnLdt4rEeEUNRHXn3SKQwGOsmzTAngLTqFEUsKA3MFTPlCuFJymVU2VKrqU
-	 bXgnKdLMkpiOov3EScZpPNyy1lrOro5nfMKHufZCS18JMSgwCD/APxx9RhjIb8Hakv2cj
-	 ngjHyN1cavHkJ2cZ4KC5cHBSEIs82gDrynNyx0E9FWwjS/HQiD5EwDmZNgjZHSbbNJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798446470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JRmX9poVxItQgZtFt7GkUvTNSzIo/Tcg77jkLGFvUr8=;
+	b=CcvrjKI8jGnpex1tuhm90C4rXTjZK7jXZB36D1aLkxhBzm81nvjif4MxcwIOMQ30a7+U
+	 j9kAf69ljpzCKCHAX4ymDbCVtysPfiHxr6L4ItJE7rPWYK3cHUZWqQR607aqWBZGPuTu+
+	 BghrBLfkraom7PFYSCRX/z2oMv1DYgbAp1B7I2ONCP+sZsrZi4+3KLJ7QddedsPC2l+t4
+	 gcmA0ISxqDwQjIzAbwl/9ZxZ6pWAAvSkFNTXrQ0ZepFWz1EcQVq5Nrmrq5mP/uSnZZxHH
+	 4B98hT2QKkifSuXn0gSRuT3Vw2JQ5/30D72tTkOlFsIyHVw32nagbtGOo1MJdBbFhTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="E8hz/nRa";
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iaG8FHbl;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51B2606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 08:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51B2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0DF606A682
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 08:27:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF0DF606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=E8hz/nRa
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BS8MgWkA2287094, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798446162; bh=VWFOKiHmViK4w/iuS0QxUuw19LbJ7+NUSd3XuSmTAks=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=E8hz/nRaunZCYFG0hgiwkhzmaf57IHdW20nnXDT+mPoKN2G5gdDJJ2W9vSw0KhPQC
-	 5ufUIeuBNQiDtrPEn76S5sYpM+IaaBL181swBjXfN/UMerSrFteG+EChL+Dl/NOFLf
-	 eZgHGPoy+WBBQdW+6mkLXIYwTKzRNekJs1F7C/cisj+Y3jI4ZNVI+Fmr37bnNo75En
-	 RS0JtmE0cYHFokkFZkv3phXtJmm+GlB1dtsnOee7EQLDOj+PPqRgX1/xhtzP0cb4xT
-	 RlviR9SErRknLR+GqJMhBJhnT5Jv31Wk6tBNJgzqVcM9jFPggXPT7LBEYvCRjr+qz1
-	 tkhNCM56mC0ZQ==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BS8MgWkA2287094
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 28 Dec 2026 16:22:42 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 16:22:39 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 28 Dec 2026 16:22:39 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Matt <4lannan@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: RE: [BUG] rtw89_8852bte (10ec:b520): all-ones SER reads followed by
- TXWD log flood
-Thread-Topic: [BUG] rtw89_8852bte (10ec:b520): all-ones SER reads followed by
- TXWD log flood
-Thread-Index: AQHdlMFbMm2g75rkkUWdtOYMLu0dd7dyHlkA
-Date: Mon, 28 Dec 2026 08:22:39 +0000
-Message-ID: <becd13e606b74d8fa3a91759f999ad3c@realtek.com>
-References: <CA+3dwq=qWQYcONsCD6NqQkuu6anNYU4r0FyZX0N5fLmjcO-iSg@mail.gmail.com>
-In-Reply-To: <CA+3dwq=qWQYcONsCD6NqQkuu6anNYU4r0FyZX0N5fLmjcO-iSg@mail.gmail.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iaG8FHbl
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso8584023eec.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 00:27:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798446469; x=1799051269; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JRmX9poVxItQgZtFt7GkUvTNSzIo/Tcg77jkLGFvUr8=;
+        b=iaG8FHbl5YyjZ0MRkKB4/RCm5N47t9IbfyvLlx9QDvBdxGtnkbrZzaBsmslB7aPFQ7
+         zjlQOtdtli1OWxNYN/dtFOF0yb3h4icEux9w9w9z1TTzywlrDj/VFPNmZc3ssvL+uTiL
+         BQIpxZNIrChBC1dcAWt9ar9GCzPWkm5EeNod3bkv9N7Nf98OKci0Ic7nUEKWjqQ8/J0L
+         hJSrJa92jv+lF17YEM4epGqjYQyiqxBmrLUDxkXZXCXT4WWZcABCqFHBKdLGNGv2UYZN
+         16l0XgxIkjvvuDZ9gXLeR6JWlaXudZYmfrxMp0ilxNGz6pLh2LCbnpz6Qm1CwQ4R6Dev
+         T6mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798446469; x=1799051269;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JRmX9poVxItQgZtFt7GkUvTNSzIo/Tcg77jkLGFvUr8=;
+        b=SPBBecMV4LdxT7yEEmj2sv8cjaESfcnQeFTpDyPWvw7TE63L1K3Gd6nSPBjbp9QH7h
+         Avxp2Go9TFUraj98ILXZLz6ctwFtrnTNsi9JaV3DO3dQrPNKWKyc5YOAxODHgva0zsJI
+         ZH56idgDvfS5d5uLaHon8pSVDvFsA/4tQ9EhuI+JqR2gLzzu3YWYa+zj08jHDaU/m6DW
+         Hh0TN6pbTEWBiLC2jeHIGo3Zd5R8sAqcmsqxTXKcBAA3Lxiya3bjHqMNUHZG/e6IH4gm
+         9eEd0S/Je+3jig/7lY5Ay23Rdt6SNUr+ppQ+ohfBSEnJeCEzITftVOxU7+sUAe4goQ8O
+         q0Tg==
+X-Gm-Message-State: AB4q+uF9w+Vu4XNTvh6vnbVwwif5NC5e64V103e5RCDwG4w0B0jLj2qv
+	8SkJMcOH7EgIbIKKKD3HZycHnB1tn8wHy7fx5hcDJfBs6xRwtWK2BCiN
+X-Gm-Gg: AZFdTZffrAISvm5a8wnbN2VCzqVXbFtjBq9O5Wh7H42piL10jtFHqr2JnKJ7CFUfmzm
+	eE3HasnUsG5Erw7+ogBdYLQVVycq0qJakOFIDLc+PrAVkcD5Q39goCBe6Gha9CB78tzQNoVKy4/
+	H2wzYRwZ0LB+U59UauiKPecCOhMPN29izb4VukViOFfmPHaK1mCVaUjpncpyo+vSNIsSwZXzjSV
+	0q5Vzooe2yZ20YTal4GGkaMR93uRx7wtoEl8sIUuRg0oqswAZ0kBlAVZZD++sZZDPKYWO2nz/XB
+	6AG93uosaQPUDmyJENdraGU3blN0rWsp66g9zmBDmnGi1u3jDqq03XVPMDJiZtwj/lknfttFxrz
+	94zJDVOQWnIjLOBAJLa29Ez5DmHj3ztP2pxLPaG6+jOcJHNn2GStiDiNq+ifkXn1XTSYuURftF2
+	LSnOvcusl9Ef5nqEQ0b+AWN7Ha4r77JlFp6VqU1iU0d4qaJR8UdMBjo2f4oPujqrtXPtoGHWJ83
+	C8NIdQLP5VMbA+kYyZUbUQC9IB7Oh/nMjjx8XzQ/MAXEkCSLGLaSKCYlwIuBofCVQGwc9/MU/7Q
+	vMxx1UddgOTDidh0uhM9vm/GQ57gVVvclWs4e3DrTKRkdFQzmEerDIJSCAVt9KIwrx4yjCu/kOw
+	im4ZinErvRSWxbkXOeU/AQhk5ZZvyaQ==
+X-Received: by 2002:a05:701b:2304:b0:1c4:b62b:d6c4 with SMTP id a92af1059eb24-1c9b8b325f9mr21459717c88.25.1798446468688;
+        Mon, 28 Dec 2026 00:27:48 -0800 (PST)
+Received: from tofu.. ([2407:8700:0:53ab:15a4:6025:1837:c459])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm78889684c88.12.2026.12.28.00.27.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 00:27:48 -0800 (PST)
+From: Alan Almeida <alan241093@gmail.com>
+To: Jes Sorensen <Jes.Sorensen@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Martin Kaistra <martin.kaistra@linutronix.de>,
+	=?UTF-8?q?Krzysztof=20Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>,
+	Mehmet Fide <mehmet.fide@gmail.com>
+Subject: [PATCH rtw-next v2] wifi: rtl8xxxu: keep the group key slot when another key is removed
+Date: Mon, 28 Dec 2026 13:57:14 +0530
+Message-ID: <20261228082714.5882-1-alan241093@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -81,51 +97,59 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-TWF0dCA8NGxhbm5hbkBnbWFpbC5jb20+IHdyb3RlOg0KPiBIaSBQaW5nLUtlIGFuZCBsaW51eC13
-aXJlbGVzcywNCj4gDQo+IE15IEhQIE9tbmlEZXNrIGJlY2FtZSB1bnJlc3BvbnNpdmUgb24gRGVj
-ZW1iZXIgMjUgd2hpbGUgdGhlIFJlYWx0ZWsNCj4gV2ktRmkgZHJpdmVyIGZsb29kZWQgdGhlIGtl
-cm5lbCBsb2cuIEnigJltIHJlcG9ydGluZyB0aGUgb2JzZXJ2ZWQNCj4gZmFpbHVyZSBhbmQgd291
-bGQgYXBwcmVjaWF0ZSBndWlkYW5jZSBvbiB3aGF0IHRvIGNhcHR1cmUgaWYgaXQgaGFwcGVucw0K
-PiBhZ2Fpbi4NCj4gDQo+IEhhcmR3YXJlOiBIUCBPbW5pRGVzayBEZXNrdG9wIE0wMi0weHh4LCBi
-b2FyZCA4RDMyLCBCSU9TIEYuMTIuDQo+IEFkYXB0ZXI6IFJUTDg4NTJCRS1WVCBbMTBlYzpiNTIw
-XSwgSFAgc3Vic3lzdGVtIFsxMDNjOjg4ZTldLCBQQ0kgMDAwMDowNDowMC4wLg0KPiBTb2Z0d2Fy
-ZTogWm9yaW4gT1MgMTguMiAoVWJ1bnR1IDI0LjA0IGJhc2UpLCBVYnVudHUgSFdFIGtlcm5lbA0K
-PiA3LjAuMC00NC1nZW5lcmljICg3LjAuMC00NC40NH4yNC4wNC4xKSwgaW4tdHJlZSBydHc4OV84
-ODUyYnRlLg0KPiBGaXJtd2FyZTogcnR3ODkvcnR3ODg1MmJ0X2Z3LmJpbiwgMC4yOS4xMjIuMCAo
-NTY1OTE5N2QpLg0KPiANCj4gVGhlIGZpcnN0IGVycm9ycyBhdCAxMzo0MzoxOCBDU1QsIHdpdGgg
-dGhlIGhvc3RuYW1lIGFuZCByZXBlYXRlZCBwcmVmaXggb21pdHRlZDoNCj4gDQo+ICAgICBGVyBz
-dGF0dXMgPSAweGZmZmZmZmZmDQo+ICAgICBGVyBCQURBRERSID0gMHhmZmZmZmZmZg0KPiAgICAg
-RlcgRVBDL1JBID0gMHhmZmZmZmZmZg0KPiAgICAgRlcgTUlTQyA9IDB4ZmZmZmZmZmYNCj4gICAg
-IFJfQVhfSEFMVF9DMkggPSAweGZmZmZmZmZmDQo+ICAgICBSX0FYX1NFUl9EQkdfSU5GTyA9IDB4
-ZmZmZmZmZmYNCj4gICAgIFtFUlJdZncgUEMgPSAweGZmZmZmZmZmDQo+ICAgICBTRVIgY2F0Y2hl
-cyBlcnJvcjogMHhmZmZmZmZmZg0KPiAgICAgU0VSIGNhbm5vdCByZWNvZ25pemUgZXJyb3I6IDB4
-ZmZmZmZmZmYNCj4gICAgIE5vIGJ1c3kgdHh3ZCBwYWdlcyBhdmFpbGFibGUNCj4gICAgIHF1ZXVl
-IDAgdHh3ZCAxNSBpcyBub3QgaWRsZQ0KDQpCeSB0aGVzZSAweGZmZmZmZmZmLCBJIHRoaW5rIFdp
-RmkgY2FyZCAoUENJIGxpbmspIGdldHMgbG9zdC4NCg0KPiANCj4gVGhlIFRYV0Qgd2FybmluZ3Mg
-ZG9taW5hdGVkIC92YXIvbG9nL2tlcm4ubG9nIGFuZCAvdmFyL2xvZy9zeXNsb2csDQo+IHdoaWNo
-IGdyZXcgdG8gcm91Z2hseSAyNDQgR2lCIGNvbWJpbmVkLiBUaGUgcHJldmlvdXMgYm9vdCdzIGpv
-dXJuYWwNCj4gc3RpbGwgc2hvd3MgdGhlIHdhcm5pbmdzIGF0IDE1OjQyOjQwIENTVCwganVzdCBi
-ZWZvcmUgdGhlIDE1OjQzDQo+IHJlYm9vdC4gRXhpc3RpbmcgYXRvcCBzYW1wbGVzIGF0dHJpYnV0
-ZSByb3VnaGx5IDMzIEdpQiBvZiB3cml0ZXMgcGVyDQo+IHRlbi1taW51dGUgaW50ZXJ2YWwgdG8g
-cnN5c2xvZ2QgYXQgdGhlIGhlaWdodCBvZiB0aGUgZmxvb2QuDQo+IA0KPiBUaGUgdHJpZ2dlciBi
-ZWZvcmUgdGhlIGZpcnN0IGZhaWxlZCBkZXZpY2UgcmVhZHMgaXMgdW5rbm93bi4gT2xkZXINCj4g
-bG9ncyBzaG93IG90aGVyIFNFUiBlcnJvcnMgKDB4MTAwMCBhbmQgMHg0MDAwIGFtb25nIHRoZW0p
-IG9uIGJvdGgNCj4gNy4wLjAtNDMgYW5kIDcuMC4wLTQ0LiBJIGhhdmUgbm8ga25vd24tZ29vZCB2
-ZXJzaW9uIG9yIHJlbGlhYmxlDQo+IHJlcHJvZHVjZXIsIGFuZCBJIGhhdmUgbm90IHRlc3RlZCA3
-LjAuMC01NiBvciBhIGN1cnJlbnQgbWFpbmxpbmUNCj4gYnVpbGQuDQo+IA0KPiBBZnRlciB0aGUg
-cmVib290IEkgdGVtcG9yYXJpbHkgZGlzYWJsZWQgUENJZSBMMSBBU1BNIG9ubHkgb24gdGhpcw0K
-PiBXaS1GaSBsaW5rIHVzaW5nIGl0cyBwZXItZGV2aWNlIHN5c2ZzIGNvbnRyb2wuIE5ldHdvcmtN
-YW5hZ2VyJ3MgV2ktRmkNCj4gcG93ZXIgc2F2aW5nIHdhcyBhbHJlYWR5IGRpc2FibGVkIHdoZW4g
-Y2hlY2tlZC4gR2F0ZXdheSB0cmFmZmljIGFuZA0KPiBMQU4gcmVhY2hhYmlsaXR5IHdvcmtlZCBi
-ZWZvcmUgYW5kIGFmdGVyIHRoZSBMMSBjaGFuZ2UsIGFuZCB0aGUNCj4gd2FybmluZ3MgZGlkIG5v
-dCByZWN1ciBkdXJpbmcgdGhlIG9ic2VydmVkIHRlc3Qgd2luZG93LiBBIHJlYm9vdCBoYWQNCj4g
-YWxyZWFkeSBjbGVhcmVkIHRoZSBhY3RpdmUgZmF1bHQsIHNvIHRoZSB0ZXN0IGhhcyBub3QgZXN0
-YWJsaXNoZWQgdGhhdA0KPiBMMSBjYXVzZWQgaXQuDQoNClRoZXNlIGFyZSBvcHRpb25zIEknZCBz
-dWdnZXN0IGRpc2FibGluZy4gDQoNCj4gDQo+IElzIHRoZXJlIGEgcmVjb21tZW5kZWQgZmlybXdh
-cmUva2VybmVsIGJ1aWxkIG9yIGEgZm9jdXNlZCBkaWFnbm9zdGljDQo+IHRvIGRpc3Rpbmd1aXNo
-IGEgUENJZSBsaW5rIGZhaWx1cmUgZnJvbSBhIGZpcm13YXJlIGZhdWx0IGhlcmU/IEEgcmF0ZQ0K
-PiBsaW1pdCBmb3IgdGhlIHJlcGVhdGVkIFRYV0Qgd2FybmluZyB3b3VsZCBhbHNvIGhlbHAgY29u
-dGFpbiB0aGUgZGlzaw0KPiBpbXBhY3QgaWYgcmVjb3ZlcnkgZmFpbHMuDQoNClRvIGRpYWdub3Nl
-IFBDSWUgbGluaywgd2UgbmVlZCBDQVQtQyB0byBtZWFzdXJlIHRoZSBzaWduYWxzLCBzbw0KSSBz
-dWdnZXN0IGtlZXBpbmcgdGhlIG9wdGlvbnMuIA0KDQpQaW5nLUtlDQoNCg==
+In AP mode, broadcast and multicast frames are sent with the security CAM
+entry in rtlvif->hw_key_idx, which is set when mac80211 installs the
+group key. DISABLE_KEY resets it for every key, so removing the pairwise
+key of a station that leaves also drops the group key entry. From then on
+group addressed frames are sent without a valid entry, and the remaining
+stations receive none of them until a new group key is installed.
+
+Only reset hw_key_idx when the key being removed is the one it refers to.
+
+Fixes: b837f78fbffa ("wifi: rtl8xxxu: add hw crypto support for AP mode")
+Signed-off-by: Alan Almeida <alan241093@gmail.com>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+---
+v2:
+ - no code change
+ - move the test details and links from the commit message to these notes
+ - use lore links, the patchwork link to [2] was wrong
+ - drop the Assisted-by tag and disclose the LLM use here instead
+ - add Acked-by from Ping-Ke
+
+v1: https://lore.kernel.org/linux-wireless/20261227204019.830523-1-alan241093@gmail.com/
+
+Tested on RTL8188EUS (TL-WN722N v2/v3) with the pending AP mode series [1]
+and group key fix [2] applied. A station joins, leaves and joins again,
+then the AP sends 40 broadcast frames: 0 of 40 are received before this
+change, 40 of 40 after it.
+
+[1] https://lore.kernel.org/linux-wireless/20261215125548.2635981-1-mehmet.fide@gmail.com/
+[2] https://lore.kernel.org/linux-wireless/20261220-rtw-next-v2-1-cd1e04506a1b@gmail.com/
+
+LLM disclosure: Claude (claude-opus-5-6) was used to find the bug and to
+write the patch, the commit message and the test scripts. I ran the tests
+on my own hardware.
+
+ core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+index b332d28..9b13fbf 100644
+--- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
++++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
+@@ -7258,7 +7258,8 @@ static int rtl8xxxu_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 		val32 = CAM_CMD_POLLING | CAM_CMD_WRITE |
+ 			key->hw_key_idx << CAM_CMD_KEY_SHIFT;
+ 		rtl8xxxu_write32(priv, REG_CAM_CMD, val32);
+-		rtlvif->hw_key_idx = 0xff;
++		if (rtlvif->hw_key_idx == key->hw_key_idx)
++			rtlvif->hw_key_idx = 0xff;
+ 		clear_bit(key->hw_key_idx, priv->cam_map);
+ 		retval = 0;
+ 		break;
+-- 
+2.43.0
+
