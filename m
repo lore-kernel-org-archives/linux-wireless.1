@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798475355;
-	b=yENU6tX8sByihDnEOkdHb5BY81htqMb9KEavUYWvIqK2AihMolnmfkBoXgNsssjibGKL
-	 VhappFEqsXWEAo0Y6ZF0w6UaqtA7O6/tK65aONieEKGtt9YNnmOJ74oTceP8UmBA1k8f4
-	 SqaPrUIQ+WweN08pPf9aYRH8WKvUrdbgfYbgXs84p5Q7XkxBTVuwIQa/5THIHQLfVs9pJ
-	 TsWKI/fbXgiVS8zaQbatTHtY3+g5eKTjhOaspZVixwsAU6A60aXm+Vcnn5egZC87dp1bf
-	 u+zTSyRVPtaJRzja3ODsiatH0+zBZwFitgljj+rq01H4QxW5eUzWdOn86xysT5m4KfQ==
+	t=1798475520;
+	b=4gBrsinR4JEpANQb1L9fnSqNBEhWJWwLRDLBK3sVkAv1e9BCWtEaQjhleTZXWff0CIX5
+	 vot4/E9a6rQ6/xATQUtPVl0AN2Dmd/7zsFxwIN6JV5BWx+4cXH3+9VeSxMOye435YKgbl
+	 YxR4oi8xunir5RIftPD4ixl0uw+TpeqBeB5Vo2kEwJzjyDjsSqQxW3F7Nshfs07h5V3is
+	 mKagIJl1C4aI6F8napmHb0t68r9RfU/rMNvcg6zOTNFGOj2qKrJnRihz4hCVOgPPteNwq
+	 KfJXtE4CA5nuJ2zxf9+FPeSKx4JF70ZqTa6dXFABd8UUANCpjURbEGSeWhoTeW201+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798475355;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GB6gOcPZA+miBfLlRksYwzM6nJXsuSzsbZlN934HIXw=;
-	b=28wYvGNj6deAzqnlKcKdhj2RufO15biSoKJHy4DUjywI/Xs9bpqNcy2qCq/aHVe6QRY2
-	 7MzTZLs/rsh3RhAy3DWSXKYg1ybmxfHxT3iVrHXFrypwM4BdXlmUSA2PaAKZiz5CGuIcN
-	 t+qHDCwab0H87K2S8X4wJDgqHxGfoK8/xPcwaG/Uwa9yDloSEbvt3KXrM6DQkHF5figEs
-	 PnwclCaYq9Pyz5emuCkXUMkZdn28qM7ZTFYucTUKdIQ1w1W+l+u/BTItPrbc8bRd+XIxz
-	 2k9bQ4jXJ+Zwfpt/rOpfAnQUiTkdL1b+hcPcBGT3zAHFxqHVyN5tO/D+xuYTORXEnrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798475520;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=ERMQrt2YgHeZ3xyfG7aSw8rctO3WRUuFEoC54otMydI=;
+	b=XO1CzP6ndZ/1h5QxDz5ovxnq2JDf3oGxuWuPYKofnJjQyj827w/T+DBVvkslYFjmOVfL
+	 p2WGC/z7MZgzWYKDu6bHOeaxwZPht2wsFZWoiVwu3WmN3AnvH76kuVl/qVIbzLTfhmhz3
+	 5fiogQv5Tg6Xh0iuFIxWCaUxdRj/ekTG15/2SW3j1ff6TccSHlhB4iBQxTCun6FB66YZJ
+	 6X802oHABSYJiBv+ak67t6eWtF12ypO2VkPO9+0m0HGYmdFSqxyaiAjqulpj+6Win9Vk+
+	 PN8VHcTAfNi9UG0qXjY0Nri5xsAisGoNSRgflZ0zTUb/UfFdhKNKH5SlKARHINg7VTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PMp8nruJ;
-	arc=none smtp.remote-ip=91.218.175.162
-Received: from out-162.mta0.migadu.com (out-162.mta0.migadu.com [91.218.175.162])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=PgVTFye0;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CA5606A335
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 16:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8CA5606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17526606A31F;
+	Mon, 28 Dec 2026 16:31:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PMp8nruJ
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=pXy9TS6i9Jo44e/8QkAUS3lkWv9ZaTU8NDBbzuKAL78=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798475351; v=1; x=1799080151;
- b=PMp8nruJ2vFdk9asupff4RHNWPIZi+06E8nwG+0YL9i+dhvbzWKYsxxlcErTvoRWr/ksuObp
- PbqyAGiSCg0n8+xVxPVUU1/quXAXEIgOFRqCfOfARnNFtOZjlGKKdXdzG5XQeYy9+hDqNkGeUKT
- Bo+80N7OBDG81C3R2d30ZM1E=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7767f93ac5c84ab8;
-	Mon, 28 Dec 2026 16:29:11 +0000
-X-Mizu-Trace-ID: 7767f93ac5c84ab8
-X-Migadu-Flow: FLOW_OUT
-Date: Mon, 28 Dec 2026 17:29:09 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: linux-wireless@vger.kernel.org, Ping-Ke Shih <pkshih@realtek.com>,
- =?ISO-8859-1?Q?Josu=E9_Rivas?= <rivasjosue3242@gmail.com>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: =?US-ASCII?Q?RE=3A_wifi=3A_rtw89=3A_8852be=3A_RTL8852BE-V?=
- =?US-ASCII?Q?S_5_GHz_download_speed_drops_sharply?=
-In-Reply-To: <0bde745153594729b455d192035e9f6e@realtek.com>
-References: <CACzZ0QFPsm1Zh3jHBo8Fmt0XzH0c4zc4iuabRx91-1oYneyONQ@mail.gmail.com> <ef15a00f38ef4e51bc742faaaa8ffe8f@realtek.com> <CACzZ0QGL-Pr8Mj_JqACgLUexVCw4cms1ysJZz1L+sUypFYnhuw@mail.gmail.com> <6e04766e45714dbf884e6d8a9765fb94@realtek.com> <CACzZ0QGj1eP_rZGCbSNDrwMqMrOZvJTOFnh2EabrK+KBaGr-+A@mail.gmail.com> <0bde745153594729b455d192035e9f6e@realtek.com>
-Message-ID: <E404E212-35B9-4944-8D83-3BE2864AAC84@linux.dev>
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=PgVTFye0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=ERMQrt2YgHeZ3xyfG7aSw8rctO3WRUuFEoC54otMydI=;
+	t=1798475519; x=1799685119; b=PgVTFye0a/OvnKVnL5f/6RoRHdTnRxnh46iPrqoaUqm/UQJ
+	4XeOh9d/BEEbW1EhTz3ol6yL4+eKdJXZnRS46DONI+svnIgrYt4tfsjJrtvFqGQnOY6F270P9MBgw
+	C6kCWQis+15VY4XQB+Ew09acPZyoERClMeIl+HkouD4j2pZfTTpMU8E1vbLsr1lCU8b4JWFDP75Oh
+	2BdBkYLntnjnbG0SvF1XU2EepFkcjOj/JD0zrWHFcWEjCuUIBlQIpE6UXMmVb2DqlwxmVbSqJcvEE
+	R1LLkcUSCzIFLvgfgQ4Rd0JZlTth2F7kGDPSPCuyDOuPAD7YE+LJnXRiFHl2x9rw==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiDdd-0000000DO56-2lls;
+	Mon, 28 Dec 2026 17:31:57 +0100
+Message-ID: <24f5c3762d49ba71b43e6ee45498f72b7228dabf.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless] wifi: mac80211: don't build A-MSDUs on
+ slow-path frames
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Jhong-Ken Chen <kenny.kuo.fs@gmail.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 17:31:56 +0100
+In-Reply-To: <20261225082144.553604-1-kenny.kuo.fs@gmail.com> (sfid-20261225_092218_390939_85947E4F)
+References: <20261225082144.553604-1-kenny.kuo.fs@gmail.com>
+	 (sfid-20261225_092218_390939_85947E4F)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,50 +70,43 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+X-malware-bazaar: not-scanned
 
-Hi Ping-Ke, Josué,
+On Fri, 2026-12-25 at 16:21 +0800, Jhong-Ken Chen wrote:
+> ieee80211_amsdu_aggregate() appends to the last queued frame of a flow
+> and assumes that the header of that frame has the length given by
+> fast_tx->hdr_len. This isn't true if the frame was queued by the slow
+> path: fast_tx->hdr_len includes the space for the IV, but on the slow
+> path the IV is only inserted by the encrypt handler after dequeue.
+>=20
+> Both kinds of frames can meet in one flow queue when a station leaves
+> powersave. fast_tx is cleared while it sleeps, so its frames are queued
+> by the slow path, and further data can arrive on the fast path after it
+> wakes up, but before the driver has emptied the queue.
+>=20
+> ieee80211_amsdu_prepare_head() then puts the first subframe header 8
+> bytes too far (with CCMP), behind the LLC/SNAP header. The receiver
+> takes the SNAP header for the DA, and the last two bytes of the real DA
+> for the subframe length.
+>=20
+> This was seen with rtw88 (RTL8822BE) in AP mode. A Pixel 6a acknowledges
+> such frames and drops them, so their data is lost. A Pixel 10 that gets a
+> large one (2296 bytes; 1504 bytes did no harm) stops receiving anything,
+> including beacons, although it still acknowledges frames. It typically
+> loses its connection about 50 seconds later.
+>=20
+> Only aggregate onto frames that were queued by the fast path.
+>=20
+> The cause was found and the patch and this description were written with
+> Claude Opus 5.6, from a capture of the transmitted frames taken during a
+> stall.
+>=20
+> Fixes: bb42f2d13ffc ("mac80211: Move reorder-sensitive TX handlers to aft=
+er TXQ dequeue")
+> Cc: stable@vger.kernel.org
 
-On December 28, 2026 7:38:12 AM GMT+01:00, Ping-Ke Shih
-<pkshih@realtek.com> wrote:
->Josué Rivas <rivasjosue3242@gmail.com> wrote:
->> Hi Ping-Ke,
->> 
->> I tested both antennas.
->> 
->> Antenna B (0x2 0x2): much better.
->> First run: 200, 79, 97, 165, 149 and 108 Mbps.
->> Second run, later: 199, 199.8, 200.9, 199.9 and 195.9 Mbps.
->> 
->> The second run matches the speed I expect.
->> 
->> Antenna A (0x1 0x1): the laptop often cannot connect, and when it
->> does, it disconnects after a short time.
->> 
->> Is there a proper way to make antenna B the default for this hardware?
->
->The mechanism is determined by hardware setting programmed in efuse, so
->it just operates like that.
->
->I asked LLM's help to add a rule to set antenna, but I didn't test it
->please try it yourself. If it doesn't work, you can try LLM yourself. 
->
->sudo tee /etc/udev/rules.d/99-wlan0-antenna.rules <<'EOF'
->ACTION=="add", SUBSYSTEM=="net", KERNEL=="wlan0", RUN+="/usr/sbin/iw dev
->%k set antenna 0x2 0x2"
->EOF
->
->Ping-Ke
->
+My whole TXQ rework fixes this bug and I'm not going to take such a
+long-standing issue through the wireless/stable channels myself. If you
+want it in stable eventually, you'll have to organise that yourself.
 
-Let me chime in, since I have the same chip inside my laptop and had a
-same problem. This seems to be solved by Bitterblue's patch [1]. So can you
-try the latest kernel or at least 7.4 release with the latest firmware
-revision?
-
-[1]:https://lore.kernel.org/linux-wireless/c6f85442-dd1e-4971-943a-31bfb54eb0ed@gmail.com/
-
-Best regards,
-Luka Gejak
+pw-bot: rejected
