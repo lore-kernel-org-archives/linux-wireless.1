@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798465201;
-	b=qQ+AHxB1uPHs8yZ6RbVObwlp+oNuOT3zt6tSswGFVz3g54Xdz+FzX/CQU74NA5co6UUr
-	 u8LutNgzRPrmv8uOCArHUFn6gcUVubbYXRGFL5WQh2EcrFKxe9EDOa303YvaW0MbsGOKK
-	 iknxS+i7J/3qpcA5zsUQsWrtB/mFOQ287ucFQyUmrmJIVi+OUHqEdx8IHWpUVsRh/ontn
-	 PQt5MRtHolfno2ZyPBatGNityk8F7t+2TIriQVX9u9YWG60PSaBhYMCrIlw6tzB+xXjX9
-	 6UvV6+hNhDFmR3qWuR9sIvEwNUpk9D0bPieu4WrSKhwJGZKr0vTAC52S701YNzmZQAg==
+	t=1798466507;
+	b=afDemjMcrKM3BvC6OH/7lmAfdPjs5BansnhmCf/UuuRhKC7gB0m9SK1GAcmZ0APa9OmP
+	 v0q39t/sFTcVZBkGfM05Sye3vUf0oQRS4sdWcbO5vKbno83bU710p/GH0BojrSrlOv0de
+	 ThUmAdZQbiodgnB9Vm4+9U4qNLdh6YQXwqS4yS7tvJoK1QwN0JXrl0jF2OnQU2b7UaW//
+	 jufzqCBZ4UxVmndtLqAzAacZr6+rzde+46Id0Ej3ZSvA6FmzF12H4CkJ8ppUJlD0eEPls
+	 dCqOpOJB/6jvCqHWeCOcQLJPzpeajYfeHM7qWT/xLQ8QzbQtltfUR+O9DtCHZ/KbBIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798465201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466507;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jw7v9RghUj7vOFd/adYiJCfvHLOZWgbIPaNXhIaWEVw=;
-	b=U44nJWPUxdMvuByqa9E92Hzr/elLFh/UIkDCY+Nv/dP4M8mJmbBCN+4TnANimhtlisrX
-	 u3buhbCMk8cpM5T3M2Z4IagWzNkPZv2EfkoeFaO50uQuJ+D5QKt22LAeOgvPGHFOZh4Cs
-	 pHwOHn0S+VL2oJCYOKzt0pjM9qHvLZlqX3l0C2b1gfKK+jXhq5GzqmPDJmvvKeLglNAbA
-	 pTWTiGAYgMQY8gxbEC7EUbqWT+EI8jJBGhG4TFT8VrOuCG8fj3Qlqxf44ub5iVLOsfy5n
-	 17QpU3qh/i44/jnuHmHdzMQjy5ayFlfbfEAKfXy25Kx3VAzcl/KgJmRoZwnMVEaPQBw==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-PGP-Key;
+	bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
+	b=aYoe+cfgBSKrQlSBdX+TLUxtVWz4VAZirLS2+dAt3K6tIKm3xWVOuM6rsLbsbcVXEJgF
+	 yvFXIB88lCc62dDEHxU1+6dLlVP9attpZprvnuRb4XlH7H5BQ+4BM87eZl/r7gS7+tLG3
+	 7henDgqg3Oy5pk/jNyiprDUOFD/Xs0bVwkcYZwtr8e5tm9s8QSHciT8TLYWscR4pfx4Ja
+	 5X/6rxvyxT1Z6MTp73fjqN7BoHvVVD04GyCjBnekRvYA/x76tIMSvElbabOlEBhzCYxZc
+	 Ig2Rwx0AiKdzePyV3kLaMHpsmEZBkqBur+Mkp1DO39WyNIIt/uo45MyDswPUmdzuoWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=tuYvsGju;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgFVVMwG;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B838606A695
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 13:40:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B838606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26552606A682
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 14:01:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26552606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=tuYvsGju
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso5681237a12.1
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 05:40:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgFVVMwG
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a456f1491so2242074eec.1
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 06:01:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798465199; x=1799069999; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jw7v9RghUj7vOFd/adYiJCfvHLOZWgbIPaNXhIaWEVw=;
-        b=tuYvsGjuWm5NqwNZ7FxOH3ZFac7arlgN9xnneE/UQz1Xs/f3kEnidrnssFmF5smfTl
-         X87IWlxPiXpVupuFxrovJC4eev/iH/VHC2NSoQ61rg+NI3LHvn9qTEzPEutebVculQHP
-         ZzZmTFcwWOBgl2NP61WNiP7CfKV6NC0Dz+a0rBMlRqKDtw5zkCrRI4ZhcHGRGaR+eZCS
-         f5SA+E7o5rLB3zKtBzHPNr0SFpE+9/feahpPrM4QuqgJeMj/LcnAKA8fVYVYowv2bzU+
-         WrvudsmyJbUHXxKgjhTmLzss0tll56Ip+d4N6AmSFnWsdllUFYFxO1Uo+aX8gE9wggxL
-         ffvg==
+        d=gmail.com; s=20260707; t=1798466506; x=1799071306; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
+        b=IgFVVMwGB//Ag0cvIpO2pECigA0p0orphzck+OWeBl7RePiQ9m4bxwDdhgbjOkWtKW
+         Ty+sjZtk78W+r3FOQz3+LKs3NIkpPmpV3EGy8Yy0BY/fT4OPXWzu8VILscXWy5jKH7ok
+         P/9hyKp3pd6DWVQV3/tiBLnknSt9muq1FYMd1Xj9IHpU3zNfCL3Aq7PDDS3Kh+fneQjg
+         +/nb8YeA0DlDTqIv4eS5LlqzpgimEFXceu7G4QIw+0sM8MVMgChdbvOEVOB+EY4Lgp3v
+         iXZBr60jED8ape1n8TQ2yTGvwKcadu7RNUX+WuhAxOMdcZhkDo090NjUhugd8vXnF5jV
+         g8Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798465199; x=1799069999;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jw7v9RghUj7vOFd/adYiJCfvHLOZWgbIPaNXhIaWEVw=;
-        b=r3IPZHrjYn6hfmqr0ty2dPpKWMbcnuCbLEukCG1Lns/7gZ3ZgQq6oNo+Kc4Ebux06M
-         L3+h1n/H4qdCYRMex+2Xw/DB/Zwew0mJeZwp/9D3lmxvv1mRJbttwCemvu+hbPaI1B9g
-         tNwhbRPolK+SNWIg+z9KpajKwvuhK8t3SF+ZZLGcdw8/oCvbgHiCHVHsEIkEmRkP8Vx3
-         LmFCvGb8RDBp7uynUZLP5EPqUurSkS9Tm0tHzmOfr8oqpDvuSBauu3mrN48XcQ6kcGSz
-         +72FCPqAwkrjgpz8sbY74ibdVxLZoW1eN6LIfodryBSRptrntx1MUhwT8SiQasv++Bo6
-         5How==
-X-Forwarded-Encrypted: i=1; AL+hErEE341UB+KdRTOTVFjLFjXDhuFOks4Af633VaDTQkMliV4vdqNTFWrJHXexBpOGd+mt5vQpCPz1RszBAI5kCw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvuuPz0LuPS9xQW1XrAH1RCXZ2DhpeC7XnXIK+cMwWTHsD+yCP
-	edEouPt1jigzM/RdknPQAkFL2ISSeG+yk3XfZ5sLMIlyyZsAth3x5MktRrLD66Gokw==
-X-Gm-Gg: AZFdTZdJN7IIwRmV8N831bUx3iS2yniwF/G03GipGYVX9qDAtfUPPiMxp5ui9EddXEN
-	UsMNatAbgM9qo+ODEeX4nlUYtby7+rKROknTPLRxfnMxYDFGv7jEk6qCNitkwIkl/4vGGwOQI+a
-	ROgPHSTeHHHtvLNS/c8LDn1yXiAKL+Sg68YCgNUhvTG7qWm0mS76Y/k9O4qf9C1dxjpCHwzj/0s
-	LDQsOzryaJKYIymieI9QaPeSMzg1QpyWnZdUl4dYWY7UTTCOHFFyxlkhQ2CRF552RJFYMeIcM+s
-	Kn1yHDmX8ux6+c+Nlyciv2gKJfxkSghotnl75r9L6hDIHX4Z7is2b91LbFFfELRjseJeCVBxCDk
-	93pl2nVEiC9wkxOL7Q1TEzX9VxjTBawqOPu8acK4NPuljQOt2Eae9hdu9hLgjJLcC9VFjz+9UmD
-	nW11e3R/xLRlUnyY/h9O9Do9f/qbWn6Z1aVGkWVvvHSPPqaiu1dTJHcZrV2DiTtDtKgDTPHZATw
-	uGwmAR41ma8pjRvgMNkR/SHh9eB2DZPnH7TCUb29uNS6+1SYMeyLsaTfh8/Gd46FfmcvOJ7b9ch
-	IYgxQArSks2Tis8HMDgytSMiDo0uJyHITgEvJbljIT9vnGMd7YqB3N77Pj2uvJdi0JYlaB6ly3F
-	o5ZrjDU9o0KUHdUMVXx3YdMEKkodCpErnKYWQg2wyWdVuR/hTcxPO78K+va2MIjuN+2/sl8AATX
-	QtSfE0rCIOO+6XFBOfA4bZafaXxYEocmtLyb/4fqNsmhINAn7CS7HRiTvkvtFFqaauSSmk19dKg
-	Ggw1vtym6OAoSqCA1efoZAgUMCOGvPLw6cKr5dSo/RrkUEPO25PjcjFpJ/jM0iUITSmr2m7JRWP
-	lFlIC6mxJj8uusmEke7toezVs6TRnMaAhFFn5y281yo3TPBkrq2nOJDCZcnLy/4=
-X-Received: by 2002:a05:6402:270e:b0:6cf:2d47:587 with SMTP id 4fb4d7f45d1cf-6d2fed382a4mr10607657a12.15.1798465199547;
-        Mon, 28 Dec 2026 05:39:59 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2bf3afd00sm6115023a12.4.2026.12.28.05.39.57
+        d=1e100.net; s=20260707; t=1798466506; x=1799071306;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
+        b=2PUlsGPz6LBVe/E+m+RrKUin54YfjgI/BqTem21LfuWZTzJZv3b3HQGLBXcrp8VBHM
+         VWWmGK6hULFdVvg3ROgp8vVD2IpgF38YEKlcHT4Hmr2dmfjqNNQPFSnOYujJCFqRQ/Kj
+         7X1kC85SOpGeUUQ1faFYiUis/W8/nN12Dnc8/jA/gFEy3GAo8ASa3Y0sN8qT4b9QlfLt
+         urwRUnX5o4v63MI5E3jfcucRkyQbAI2DavlGRXGWLjTChS/aGWjeH2TZGEWN6ENugpI7
+         6swwqj1fP5hnFyqmKIXL3dmgs3uSZ3rZEwxTpRF0iFRU3MAsqC1DVb4ZNYaGlYI4sDFp
+         6wtA==
+X-Forwarded-Encrypted: i=1; AL+hErHYCEyaY1ik69L657wA5CxNEhr6p0fE7h5iyh5hbYaLJ0Qr+esGGU2qzRJqEerhBPjNqCp17v/ikgEbfsr2SQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIUbJJFYbHNuDF01Y3HTdf4Lqd6xW7n1NOmP5n0kDgsAlsa1C2
+	XP5UcMoW9bEBYS9gqoq/pyg/23z9TmC2nZmdMGlCYiFlJkEzIj0pDbnJ
+X-Gm-Gg: AZFdTZcz4ZMbEramoMz+Kt/w+ODfe8cHLEowyX3PXgBKUYZ3Ld/PEP8jT3yLawqi76Y
+	hZKvBeqzi5oxPIWYiF2hT1d35eaPhfxG8hhcsyuCu5rAWuITLxV8vn3BwBH1Xa0bmGzWn0z6lF9
+	sb4VyXfD0zDnRgEEJ7O3zFcZqdoBUYXjUIos7v+8qggTq5XRyix6pidFq+QIB/fdtJIiOCh+H6S
+	QIW1EjOnLcbLVPZMR4w7FEM2YtSoWNauXMC+MwrFuXE4Ej9VQ+cKod+jN8yEBC1ATFSAaEydmhM
+	b2jHZHsAsJ0Xswz291jhF1rgL1Nw/CZQf/SYi95CR7s+tUqd7KRYC0tR5kW6JscLVxEQ+v2EfAp
+	bqbf9r19H/sPM0UgOtsPeBnVFvPNXUq0Yh5Slv0VMoyLiQxEcwcUtpxzncrnTE6HklvFKb4a6NY
+	GGqTsFx7meNQgQcYtMC500P4JzMpq6MK7aKz+Ygw2jAfHzaM6CE7N0ByO949M9U/2ntCNgpDisU
+	40I2WoAiq8GQJpNgdbhQd5FrsRyNW72j+N4r8MXGYSf8W8KRjQCcjq6mT3uCLs0upGyIQGz2wI2
+	EsJIkDGwnQgyZjIKEuEw+TBxYUTtqvnTKaeFCdMvmrAtZR5m/N3g6S9chwRXLLpdwcvZiUKMQms
+	uq7Iqk+2oF7E=
+X-Received: by 2002:a05:7301:1293:b0:38a:cc6b:bb94 with SMTP id 5a478bee46e88-38d472d5fe9mr8679286eec.6.1798466506058;
+        Mon, 28 Dec 2026 06:01:46 -0800 (PST)
+Received: from gmail.com (gia.grisge.info. [67.230.185.89])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm44751878eec.27.2026.12.28.06.01.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:39:58 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: Benjamin Berg <benjamin.berg@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Ben Greear <greearb@candelatech.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless-next v2 2/2] wifi: mac80211: fix debugfs use-after-free after interface removal
-Date: Mon, 28 Dec 2026 14:39:51 +0100
-Message-ID: <b995d4c4db66baf7cee2a124c4c988a9edac030a.1798465182.git.julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798465182.git.julius@bairaktaris.de>
-References: <cover.1798465182.git.julius@bairaktaris.de>
+        Mon, 28 Dec 2026 06:01:45 -0800 (PST)
+Date: Mon, 28 Dec 2026 22:01:38 +0800
+From: Gris Ge <cnfourt@gmail.com>
+To: Vincenzo Palazzo <vincenzopalazzodev@gmail.com>
+Cc: nbd@nbd.name, lorenzo@kernel.org, ryder.lee@mediatek.com,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	stable@vger.kernel.org, shayne.chen@mediatek.com,
+	sean.wang@mediatek.com, mingyen.hsieh@mediatek.com,
+	lucid_duck@justthetip.ca, yu-ching.liu@mediatek.com,
+	leon.yen@mediatek.com, linux-wireless@vger.kernel.org,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
+Message-ID: <azJrwjyrIkxkaK5I@gmail.com>
+References: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,156 +104,58 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ICa7CxnvZAbNmUVK"
+Content-Disposition: inline
+In-Reply-To: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
+X-PGP-Key: https://keys.openpgp.org/vks/v1/by-fingerprint/48FD6FAE515A77B48436821C8789567B8715CEBC
 
-drv_remove_interface() recreates the debugfs directory of the interface
-to get rid of the driver's files. The links, stations and default keys
-have entries in there too, and mac80211 keeps its pointers to them. If
-the interface is only removed for suspend, or because a restart failed,
-they still exist, and removing one of them later removes its freed
-directory again, e.g. for a link of an AP MLD after resume:
+--ICa7CxnvZAbNmUVK
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
- BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x2c/0x40
- Call Trace:
-  debugfs_remove+0x3f/0x60
-  ieee80211_link_debugfs_remove+0x99/0x160
-  ieee80211_vif_update_links+0x103a/0x2280
-  ieee80211_vif_set_links+0x8e/0x110
-  cfg80211_remove_link+0x146/0x4f0
+On Mon, Dec 28, 2026 at 02:22:50PM +0100, Vincenzo Palazzo wrote:
+>
+> Adding one more data point, this time on aarch64.
+>   CPU: 9 Comm: kworker/u80:6 Tainted: G O 7.0.0-1025-nvidia #26~24.04.1-Ubuntu
+>   Hardware name: NVIDIA NVIDIA_DGX_Spark/P4242, BIOS 5.36_0ACUM027 06/12/2026
+>   Workqueue: phy0 mt7925_csa_work [mt7925_common]
+>
+> Vincent
 
-Clear the pointers when the directory is removed, and add the link
-directories and the default key symlinks again. A station has no
-directory until it reconnects, don't warn about that. An MLD doesn't use
-deflink, so don't add debugfs files for it when an MLD is added to the
-driver again on resume.
+Hi Vincent,
 
-Fixes: 0a3d898ee9a8 ("wifi: mac80211: add/remove driver debugfs entries as appropriate")
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
----
- net/mac80211/debugfs_netdev.c | 41 +++++++++++++++++++++++++++++++----
- net/mac80211/debugfs_sta.c    |  4 ++--
- net/mac80211/driver-ops.c     |  5 +++--
- 3 files changed, 42 insertions(+), 8 deletions(-)
+The bug does not impact 7.0 vanilla kernel(the `mt7925_csa_work()` only
+introduced by 7900da40e315 in 7.1), it seems your linux-nvidia-7.0 has
+backported wifi patches from 7.1+.
 
-diff --git a/net/mac80211/debugfs_netdev.c b/net/mac80211/debugfs_netdev.c
-index 81d18ab835435..a309ee9eeccc2 100644
---- a/net/mac80211/debugfs_netdev.c
-+++ b/net/mac80211/debugfs_netdev.c
-@@ -21,6 +21,7 @@
- #include "rate.h"
- #include "debugfs.h"
- #include "debugfs_netdev.h"
-+#include "debugfs_key.h"
- #include "driver-ops.h"
- 
- struct ieee80211_if_read_sdata_data {
-@@ -1012,23 +1013,48 @@ static void ieee80211_debugfs_add_netdev(struct ieee80211_sub_if_data *sdata,
- 	sprintf(buf, "netdev:%s", sdata->name);
- 	sdata->vif.debugfs_dir = debugfs_create_dir(buf,
- 		sdata->local->hw.wiphy->debugfsdir);
--	/* deflink also has this */
--	sdata->deflink.debugfs_dir = sdata->vif.debugfs_dir;
- 	sdata->debugfs.subdir_stations = debugfs_create_dir("stations",
- 							sdata->vif.debugfs_dir);
- 	add_files(sdata);
--	if (!mld_vif)
-+	if (!mld_vif) {
-+		/* deflink also has this */
-+		sdata->deflink.debugfs_dir = sdata->vif.debugfs_dir;
- 		add_link_files(&sdata->deflink, sdata->vif.debugfs_dir);
-+	}
- }
- 
- void ieee80211_debugfs_remove_netdev(struct ieee80211_sub_if_data *sdata)
- {
-+	struct ieee80211_link_data *link;
-+	struct link_sta_info *link_sta;
-+	struct sta_info *sta;
-+
- 	if (!sdata->vif.debugfs_dir)
- 		return;
- 
-+	/* these are all below vif.debugfs_dir */
-+	sdata->deflink.debugfs_dir = NULL;
-+	for_each_link_data(sdata, link)
-+		link->debugfs_dir = NULL;
-+
-+	list_for_each_entry(sta, &sdata->local->sta_list, list) {
-+		/* it doesn't follow a station that moves to a VLAN */
-+		if (IS_ERR_OR_NULL(sta->debugfs_dir) ||
-+		    sta->debugfs_dir->d_parent != sdata->debugfs.subdir_stations)
-+			continue;
-+
-+		for (int i = 0; i < ARRAY_SIZE(sta->link); i++) {
-+			link_sta = wiphy_dereference(sdata->local->hw.wiphy,
-+						     sta->link[i]);
-+			if (link_sta)
-+				link_sta->debugfs_dir = NULL;
-+		}
-+		sta->debugfs_dir = NULL;
-+	}
-+
- 	debugfs_remove_recursive(sdata->vif.debugfs_dir);
- 	sdata->vif.debugfs_dir = NULL;
--	sdata->debugfs.subdir_stations = NULL;
-+	memset(&sdata->debugfs, 0, sizeof(sdata->debugfs));
- }
- 
- void ieee80211_debugfs_rename_netdev(struct ieee80211_sub_if_data *sdata)
-@@ -1045,8 +1071,15 @@ void ieee80211_debugfs_rename_netdev(struct ieee80211_sub_if_data *sdata)
- void ieee80211_debugfs_recreate_netdev(struct ieee80211_sub_if_data *sdata,
- 				       bool mld_vif)
- {
-+	struct ieee80211_link_data *link;
-+
- 	ieee80211_debugfs_remove_netdev(sdata);
- 	ieee80211_debugfs_add_netdev(sdata, mld_vif);
-+	ieee80211_debugfs_key_update_default(sdata);
-+
-+	for_each_link_data(sdata, link)
-+		if (link != &sdata->deflink)
-+			ieee80211_link_debugfs_add(link);
- 
- 	if (sdata->flags & IEEE80211_SDATA_IN_DRIVER) {
- 		drv_vif_add_debugfs(sdata->local, sdata);
-diff --git a/net/mac80211/debugfs_sta.c b/net/mac80211/debugfs_sta.c
-index 8d6b4a1bb8d66..bf89b077a2fcf 100644
---- a/net/mac80211/debugfs_sta.c
-+++ b/net/mac80211/debugfs_sta.c
-@@ -1328,7 +1328,7 @@ void ieee80211_sta_debugfs_remove(struct sta_info *sta)
- 
- void ieee80211_link_sta_debugfs_add(struct link_sta_info *link_sta)
- {
--	if (WARN_ON(!link_sta->sta->debugfs_dir))
-+	if (!link_sta->sta->debugfs_dir)
- 		return;
- 
- 	/* For non-MLO, leave the files in the main directory. */
-@@ -1379,7 +1379,7 @@ void ieee80211_link_sta_debugfs_remove(struct link_sta_info *link_sta)
- 
- void ieee80211_link_sta_debugfs_drv_add(struct link_sta_info *link_sta)
- {
--	if (WARN_ON(!link_sta->debugfs_dir))
-+	if (!link_sta->debugfs_dir)
- 		return;
- 
- 	drv_link_sta_add_debugfs(link_sta->sta->local, link_sta->sta->sdata,
-diff --git a/net/mac80211/driver-ops.c b/net/mac80211/driver-ops.c
-index f810df400f6b3..573928efb4e9a 100644
---- a/net/mac80211/driver-ops.c
-+++ b/net/mac80211/driver-ops.c
-@@ -80,8 +80,9 @@ int drv_add_interface(struct ieee80211_local *local,
- 		sdata->flags |= IEEE80211_SDATA_IN_DRIVER;
- 
- 		drv_vif_add_debugfs(local, sdata);
--		/* initially vif is not MLD */
--		ieee80211_link_debugfs_drv_add(&sdata->deflink);
-+		/* initially vif is not MLD, but it can be on resume */
-+		if (!sdata->vif.valid_links)
-+			ieee80211_link_debugfs_drv_add(&sdata->deflink);
- 	}
- 
- 	return 0;
--- 
-2.53.0
+Anyway, nbd has my patch merged into his/her branch:
+https://github.com/nbd168/wireless/commit/e238cb144718f05f637162aa81b2e83d78ae5e8f
 
+So I would assume it is on its track to upstream. And the linux-stable robot
+will backport to 7.1+ as stated in commit message.
+
+--
+Gris Ge
+
+--ICa7CxnvZAbNmUVK
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEESP1vrlFad7SENoIch4lWe4cVzrwFAmsya8IACgkQh4lWe4cV
+zrxaxRAA3uFdVt2ExYioxTfoPBVX/+k63AMTJqC6NeyhnvQM/qNzEKI8fjjsRMYt
+j0fZJuD1JNQbl4fwX0HtZJ5tiil2L50PXwcwOQnvEKxvyaHtdlDv2CeJzZr1Ehm9
+G1eganqPCXVyctQTzhZCn4lKNkHp8tyLGludlQKkrnRWoQdyiW/P5e6/mmAYksoV
+ocA9eFK6qbKZlu96z51zmYQiSa0fqUUelmXBPcYJaON7dbfqIcoi7sme7E7v75us
+xXWIU3eoEubBNI+141SJVwCggXJJ9zui9FxGTtWbd2JK/4AGl3Ow9yJ9L5eoOfVu
+RAJv6LsO/eebCfNRdLS9qX3KphNmXgUY2xxSPVhzCoKemB8fbk8Ok76EvuutFEps
+LXrfVg2j5Z0z3xLFt6WGZK6+OLxaBrqLrF3+iRoaGiBqavjsLsfe2SnwqMPkZZBp
+y18/1NEkwLjKveBCV06cAH0rApW8ohdTxgtn8nbz3FvQ+54fd0z8jxm9WdQsN5jM
+FhfUyWQ6MTcyYEJbvigrS0z03lG7d0OcNCed1hgT519VjwDaqAOg7u7GRn54z+aj
+vQEeKNe8PAbwolzIU2YtKs1ppSQl6s5hfnuvZP/ArA1kQEWr5biDfJYLrulfstSo
+qfLIWz3BK1EOao21tOLrVFhSu1BbD0FO0ycxIvR6kZbt0+B6TjQ=
+=2XNJ
+-----END PGP SIGNATURE-----
+
+--ICa7CxnvZAbNmUVK--
