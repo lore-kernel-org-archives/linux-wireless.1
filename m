@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466507;
-	b=afDemjMcrKM3BvC6OH/7lmAfdPjs5BansnhmCf/UuuRhKC7gB0m9SK1GAcmZ0APa9OmP
-	 v0q39t/sFTcVZBkGfM05Sye3vUf0oQRS4sdWcbO5vKbno83bU710p/GH0BojrSrlOv0de
-	 ThUmAdZQbiodgnB9Vm4+9U4qNLdh6YQXwqS4yS7tvJoK1QwN0JXrl0jF2OnQU2b7UaW//
-	 jufzqCBZ4UxVmndtLqAzAacZr6+rzde+46Id0Ej3ZSvA6FmzF12H4CkJ8ppUJlD0eEPls
-	 dCqOpOJB/6jvCqHWeCOcQLJPzpeajYfeHM7qWT/xLQ8QzbQtltfUR+O9DtCHZ/KbBIA==
+	t=1798467826;
+	b=5ofmM/PjbD38xF7KjH3m4OPI0smk7D9V2X686mDlOMj9+/MxpYWFQH87kp/8Q3tayt+k
+	 +oAiIuYY5QB+qjf1NIrTFk3WJ8g4vqKTgQrAmuPeCz1h9K3wYh5yu/Zs5NvhSRUjofLW1
+	 AkXg3PdErbD2uDXI6QrXGmHLroPX/I00K9tqrFzUJy9WPN7zAyQldOgLtiUhraAExp0Ow
+	 u8eFyOpK3c7J+rAmvyljAZobBgX5XRTTJ8W6QVPNDo7sc8m7xWJp8E2zdHeP4v0G0uDq5
+	 F45DsWfeowUc0rkuKBtPMpoV97rGZdlYonXTsWIqTxa2XWoSYburnOyjm1C9sN+VUNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798467826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-PGP-Key;
-	bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
-	b=aYoe+cfgBSKrQlSBdX+TLUxtVWz4VAZirLS2+dAt3K6tIKm3xWVOuM6rsLbsbcVXEJgF
-	 yvFXIB88lCc62dDEHxU1+6dLlVP9attpZprvnuRb4XlH7H5BQ+4BM87eZl/r7gS7+tLG3
-	 7henDgqg3Oy5pk/jNyiprDUOFD/Xs0bVwkcYZwtr8e5tm9s8QSHciT8TLYWscR4pfx4Ja
-	 5X/6rxvyxT1Z6MTp73fjqN7BoHvVVD04GyCjBnekRvYA/x76tIMSvElbabOlEBhzCYxZc
-	 Ig2Rwx0AiKdzePyV3kLaMHpsmEZBkqBur+Mkp1DO39WyNIIt/uo45MyDswPUmdzuoWQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
+	b=QpItdAJo24F5QlhUdpeSaItqDjqJkHjIrSeAznAczXhPu6SZRoAn5VcEJEIwipmdBazG
+	 XI5QXGbwZDS3uspr2ljxtFjHdN/CpFDsdxhnw5SyUbx5cWRTtAZcpLLVkKwHpcdTec9RH
+	 OFLZHrbkfIMCwIwkVqeVTJTvgJFj7F8NetnJPNCxzSWWwMngCIQM74IVdoQTV4Q8SqcbG
+	 pB63A1dTKaqKAFmqw64jvanHLajheSc5RCfDIAfawJs9tDzKMdqBaHcIrrSsLr6pje1e+
+	 Tk7gXYYCwpfBJlDPrH5zqwZsO2tW3euYZOvR+tqCviNim38efsSpZPaflaKqqaimoRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgFVVMwG;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cpuLv5Ke;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26552606A682
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 14:01:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26552606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 268D0606A693
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 14:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 268D0606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IgFVVMwG
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a456f1491so2242074eec.1
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 06:01:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=cpuLv5Ke
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c566cf8359cso810429766b.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 06:23:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798466506; x=1799071306; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=bairaktaris.de; s=google; t=1798467824; x=1799072624; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
-        b=IgFVVMwGB//Ag0cvIpO2pECigA0p0orphzck+OWeBl7RePiQ9m4bxwDdhgbjOkWtKW
-         Ty+sjZtk78W+r3FOQz3+LKs3NIkpPmpV3EGy8Yy0BY/fT4OPXWzu8VILscXWy5jKH7ok
-         P/9hyKp3pd6DWVQV3/tiBLnknSt9muq1FYMd1Xj9IHpU3zNfCL3Aq7PDDS3Kh+fneQjg
-         +/nb8YeA0DlDTqIv4eS5LlqzpgimEFXceu7G4QIw+0sM8MVMgChdbvOEVOB+EY4Lgp3v
-         iXZBr60jED8ape1n8TQ2yTGvwKcadu7RNUX+WuhAxOMdcZhkDo090NjUhugd8vXnF5jV
-         g8Bw==
+        bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
+        b=cpuLv5KeeltUp5wCRd2UR0LxtN9rheihGa7Rf9YsIHcrFvSkx3Xo3lFLyR3tJxHk7B
+         6kJcZPEXHXUH0bbXL87v9StnvAvGYRBgiKClGGI7O2KEXYqfwjQ56kPXj752bzA2tOua
+         6D0npb68vyuupKczKWZpnw2hfww23LnkwlwgkWB/viLOAGNxqVG1g4kkqqLWC8W4BycO
+         xGX5HxxXdZ4xa9UY4wJiVBMW1DXkttvEE5MwLNYtDN8cFYcAQR6kLYrFZDEKa4o6mtmb
+         UCivZRr5NNbhWGYF2jMUcwAeflnOfuB1jsqepBE94MGw5fL4fqI/5V8kqyCQ9nPMQtzj
+         H1Aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798466506; x=1799071306;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798467824; x=1799072624;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Vf4pkyrmQCRENbaSvn6GP4jsDANe06NvRqFDwj9mJdU=;
-        b=2PUlsGPz6LBVe/E+m+RrKUin54YfjgI/BqTem21LfuWZTzJZv3b3HQGLBXcrp8VBHM
-         VWWmGK6hULFdVvg3ROgp8vVD2IpgF38YEKlcHT4Hmr2dmfjqNNQPFSnOYujJCFqRQ/Kj
-         7X1kC85SOpGeUUQ1faFYiUis/W8/nN12Dnc8/jA/gFEy3GAo8ASa3Y0sN8qT4b9QlfLt
-         urwRUnX5o4v63MI5E3jfcucRkyQbAI2DavlGRXGWLjTChS/aGWjeH2TZGEWN6ENugpI7
-         6swwqj1fP5hnFyqmKIXL3dmgs3uSZ3rZEwxTpRF0iFRU3MAsqC1DVb4ZNYaGlYI4sDFp
-         6wtA==
-X-Forwarded-Encrypted: i=1; AL+hErHYCEyaY1ik69L657wA5CxNEhr6p0fE7h5iyh5hbYaLJ0Qr+esGGU2qzRJqEerhBPjNqCp17v/ikgEbfsr2SQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIUbJJFYbHNuDF01Y3HTdf4Lqd6xW7n1NOmP5n0kDgsAlsa1C2
-	XP5UcMoW9bEBYS9gqoq/pyg/23z9TmC2nZmdMGlCYiFlJkEzIj0pDbnJ
-X-Gm-Gg: AZFdTZcz4ZMbEramoMz+Kt/w+ODfe8cHLEowyX3PXgBKUYZ3Ld/PEP8jT3yLawqi76Y
-	hZKvBeqzi5oxPIWYiF2hT1d35eaPhfxG8hhcsyuCu5rAWuITLxV8vn3BwBH1Xa0bmGzWn0z6lF9
-	sb4VyXfD0zDnRgEEJ7O3zFcZqdoBUYXjUIos7v+8qggTq5XRyix6pidFq+QIB/fdtJIiOCh+H6S
-	QIW1EjOnLcbLVPZMR4w7FEM2YtSoWNauXMC+MwrFuXE4Ej9VQ+cKod+jN8yEBC1ATFSAaEydmhM
-	b2jHZHsAsJ0Xswz291jhF1rgL1Nw/CZQf/SYi95CR7s+tUqd7KRYC0tR5kW6JscLVxEQ+v2EfAp
-	bqbf9r19H/sPM0UgOtsPeBnVFvPNXUq0Yh5Slv0VMoyLiQxEcwcUtpxzncrnTE6HklvFKb4a6NY
-	GGqTsFx7meNQgQcYtMC500P4JzMpq6MK7aKz+Ygw2jAfHzaM6CE7N0ByO949M9U/2ntCNgpDisU
-	40I2WoAiq8GQJpNgdbhQd5FrsRyNW72j+N4r8MXGYSf8W8KRjQCcjq6mT3uCLs0upGyIQGz2wI2
-	EsJIkDGwnQgyZjIKEuEw+TBxYUTtqvnTKaeFCdMvmrAtZR5m/N3g6S9chwRXLLpdwcvZiUKMQms
-	uq7Iqk+2oF7E=
-X-Received: by 2002:a05:7301:1293:b0:38a:cc6b:bb94 with SMTP id 5a478bee46e88-38d472d5fe9mr8679286eec.6.1798466506058;
-        Mon, 28 Dec 2026 06:01:46 -0800 (PST)
-Received: from gmail.com (gia.grisge.info. [67.230.185.89])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm44751878eec.27.2026.12.28.06.01.41
+        bh=T7VQzYA0KyFijIcZnOFK0XuLp4ioqLH2vy/z/4rM8wg=;
+        b=f1WgY5q9BTU8vilhRpYxD7YTCRZ76p2HbImd9xf2BJjY/DswTBJopR3s/8diRe3wTZ
+         E4967PS1dej5Hk/OErzDMnb3M4pImb24tPSWThcAq9iU2g5kGkGOirOkVXGgwlbXUvJf
+         0Fd31qQqNYA8Vpon77dy96BXyY0VAcmtJJFfa8WoiCiDiE0lDSIp25hZyQtjQTooRsbI
+         1iZMdVbWu3ywTZN/ixfG0xcWWBnI+ySF3Bwmr5nP5dxM1AeLvNd4ncoE8E+eMa4Ea2rc
+         w3Zgqvii0KmFXOw8mo+vz5Q1fGNOiEqp4JHbU4FjGHX1Gk39VSn1ZPXvlCxFbbeymcCh
+         K6ww==
+X-Forwarded-Encrypted: i=1; AL+hErFYrCD+FZfTaclK5pEJBHPiVXaCEh689EyrIVHYOUuoCdUVd9nXRgGsDBlR3DNjThY8IWyTRHXeXPk/K3bEGQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHG6+E/xhmaBtGDNjfBG82+UlUnLCBWS3YFAmLcZstBuhSCs2W8
+	kn3eCQx6fPk3jLMKlegWf64R0IzLWqCZmrEmouqsEcRQrggCgBAHtMBt6FxPkqJwdXbv5/bLJ03
+	7NcK/+L4g
+X-Gm-Gg: AZFdTZc31qee79heoSjGCfSd2o4U5R+vCXMOPfUbiav1EZX6Po2GNSILxZq6urvBOdu
+	5gqL4kTK4WyK2EvWko3MfT85WImg+uTkOOWGNcmaq44XQPezFZGiGhOS4AypUJv+L3KTqDcjW+1
+	7rBQlcS+/qrpNkLVqwRKpIJN6zJ585ZXMjt1gthP91LSAyH1w8La1a8Az6f0O7kjTo68S/VCUuD
+	FhX3ROJ3VfBsHasA29FK+WD7Iaxk4G2w95a+5eieYEBvqGv6C3kSSkKliZ7WCAK3p+FlupzNERD
+	jgw30WE6QMmYzzlidBWJryMRwna4d4t4L9XTk6j2m0ePujig5hP4PGsVLlQPLlpY8mkuXkd0NkE
+	8a7ixOzKgxXI3gcGXl7Ml5Zb4joxmwzgmm/yHSrNzOpb4pUhZoRShbT9/CrwaV5QoZi+Biefgkg
+	g04PmdL+xYLnrQamllybYTprJpAeh+m3+MLoXOXWa0qcD7NRum78U3A2Nkn+R+bk9yx4ONm+IP9
+	kPpPmefMlTCNnrz9Fo1BtiBC7eBqmBLg2KJL/j/bVB6VfWw78kfElX3t/IVXNBuxNVfcD5AXbcL
+	YUPOdU5iUpbCcamxzr/spZDf8HAvyI38KzsVS0XQe/BmlcKEHivCKPt2HFecITtE1rjegJraycR
+	NbpzRV/l2pdl/29H7bCf8oQPd8Rw/KScgPdBBa0Xfd+1sE0SjJUUX6NjUXJThy2Jv0qq9OWT+2F
+	AS2KqVPT9eXygVnjp5v14Nr36510ULCY2JfpZw7tD8mbHwra9JlQga97YXa2hDJi2z5CtA6o7hM
+	PuTSgG4Cdp7bbUJpNV1WzvYLVYwBhlhnfg7hQQscuTuzTC6sLHNjP/wPZr0iOdVKoY40ZCG2nqp
+	AD11mBXDa0yQfFqg+vNhCVIxqN47a2WVH3qxC9+SjdfwGa6os+lXba4N8PIFi8U=
+X-Received: by 2002:a17:907:96aa:b0:c3f:153a:865f with SMTP id a640c23a62f3a-c59ea826446mr1216854866b.40.1798467824516;
+        Mon, 28 Dec 2026 06:23:44 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff347.dip0.t-ipconnect.de. [84.175.243.71])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ec44sm764465866b.80.2026.12.28.06.23.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:01:45 -0800 (PST)
-Date: Mon, 28 Dec 2026 22:01:38 +0800
-From: Gris Ge <cnfourt@gmail.com>
-To: Vincenzo Palazzo <vincenzopalazzodev@gmail.com>
-Cc: nbd@nbd.name, lorenzo@kernel.org, ryder.lee@mediatek.com,
-	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
-	stable@vger.kernel.org, shayne.chen@mediatek.com,
-	sean.wang@mediatek.com, mingyen.hsieh@mediatek.com,
-	lucid_duck@justthetip.ca, yu-ching.liu@mediatek.com,
-	leon.yen@mediatek.com, linux-wireless@vger.kernel.org,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
-Message-ID: <azJrwjyrIkxkaK5I@gmail.com>
-References: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
+        Mon, 28 Dec 2026 06:23:44 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: christophergriffin05@gmail.com
+Cc: jjohnson@kernel.org,
+	linux-wireless@vger.kernel.org,
+	ath11k@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	baochen.qiang@oss.qualcomm.com,
+	rameshkumar.sundaram@oss.qualcomm.com,
+	tamizh.raja@oss.qualcomm.com,
+	nico.escande@gmail.com,
+	john@phrozen.org,
+	kvalo@kernel.org
+Subject: Re: [PATCH ath-next v2] wifi: ath11k: report TX retries in station statistics
+Date: Mon, 28 Dec 2026 15:23:42 +0100
+Message-ID: <20261228142342.1262144-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
+References: <20261222201106.1923711-1-julius@bairaktaris.de> <CAKobHXD0bAM_Wt9-YH05_P=QAzsD2KNWP9zrimkm2M7HWZ6ZLA@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,58 +111,35 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ICa7CxnvZAbNmUVK"
-Content-Disposition: inline
-In-Reply-To: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
-X-PGP-Key: https://keys.openpgp.org/vks/v1/by-fingerprint/48FD6FAE515A77B48436821C8789567B8715CEBC
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
---ICa7CxnvZAbNmUVK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Christopher Griffin wrote:
+> On the IPQ8074 (40 MHz) v2 counts too many under a full TCP load:
 
-On Mon, Dec 28, 2026 at 02:22:50PM +0100, Vincenzo Palazzo wrote:
->
-> Adding one more data point, this time on aarch64.
->   CPU: 9 Comm: kworker/u80:6 Tainted: G O 7.0.0-1025-nvidia #26~24.04.1-Ubuntu
->   Hardware name: NVIDIA NVIDIA_DGX_Spark/P4242, BIOS 5.36_0ACUM027 06/12/2026
->   Workqueue: phy0 mt7925_csa_work [mt7925_common]
->
-> Vincent
+It does on my IPQ8074 with the same firmware too, by less: up to 336 in
+24 runs of 12 s with 545 to 173194 retries, to a VHT80 1x1 station. The
+largest gap came in a run to a station that had gone away: v2 counted
+5523 retries and mpdu_requeued did not move.
 
-Hi Vincent,
+> I don't know why the IPQ8074 firmware reports them differently
 
-The bug does not impact 7.0 vanilla kernel(the `mt7925_csa_work()` only
-introduced by 7900da40e315 in 7.1), it seems your linux-nvidia-7.0 has
-backported wifi patches from 7.1+.
+Here the difference is about the number of PPDUs that wait for a CTS
+(response type 5 in the flags of the completion TLV) or an uplink MU
+response (type 4) instead of a block ack: 5520 MPDUs and 5528 such PPDUs
+in the run above, 340 and 340 in the load run with the largest
+difference. In both, every PPDU where the TLVs differ has mpdu_success 0
+and an ack_ba count of 1.
 
-Anyway, nbd has my patch merged into his/her branch:
-https://github.com/nbd168/wireless/commit/e238cb144718f05f637162aa81b2e83d78ae5e8f
+> Taking the larger of the two fixes it here:
 
-So I would assume it is on its track to upstream. And the linux-stable robot
-will backport to 7.1+ as stated in commit message.
+It is right here as well. With it iw stays within 13 of mpdu_requeued in
+the 24 runs, and shows 3 retries for the station that was gone.
 
---
-Gris Ge
+> No PPDU had more MPDUs acked than tried, so the "if" doesn't change
+> these numbers.
 
---ICa7CxnvZAbNmUVK
-Content-Type: application/pgp-signature; name=signature.asc
+Two of my runs had one such PPDU each, and without the "if" the counter
+goes back there.
 
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEESP1vrlFad7SENoIch4lWe4cVzrwFAmsya8IACgkQh4lWe4cV
-zrxaxRAA3uFdVt2ExYioxTfoPBVX/+k63AMTJqC6NeyhnvQM/qNzEKI8fjjsRMYt
-j0fZJuD1JNQbl4fwX0HtZJ5tiil2L50PXwcwOQnvEKxvyaHtdlDv2CeJzZr1Ehm9
-G1eganqPCXVyctQTzhZCn4lKNkHp8tyLGludlQKkrnRWoQdyiW/P5e6/mmAYksoV
-ocA9eFK6qbKZlu96z51zmYQiSa0fqUUelmXBPcYJaON7dbfqIcoi7sme7E7v75us
-xXWIU3eoEubBNI+141SJVwCggXJJ9zui9FxGTtWbd2JK/4AGl3Ow9yJ9L5eoOfVu
-RAJv6LsO/eebCfNRdLS9qX3KphNmXgUY2xxSPVhzCoKemB8fbk8Ok76EvuutFEps
-LXrfVg2j5Z0z3xLFt6WGZK6+OLxaBrqLrF3+iRoaGiBqavjsLsfe2SnwqMPkZZBp
-y18/1NEkwLjKveBCV06cAH0rApW8ohdTxgtn8nbz3FvQ+54fd0z8jxm9WdQsN5jM
-FhfUyWQ6MTcyYEJbvigrS0z03lG7d0OcNCed1hgT519VjwDaqAOg7u7GRn54z+aj
-vQEeKNe8PAbwolzIU2YtKs1ppSQl6s5hfnuvZP/ArA1kQEWr5biDfJYLrulfstSo
-qfLIWz3BK1EOao21tOLrVFhSu1BbD0FO0ycxIvR6kZbt0+B6TjQ=
-=2XNJ
------END PGP SIGNATURE-----
-
---ICa7CxnvZAbNmUVK--
+Julius
