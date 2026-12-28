@@ -1,102 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798449221;
-	b=lYbYo+Wm+Q9oA7BXHDfUUhGz01q8N8tM/dHL2YVXbZn0fTMH8ffsrk5Qk7ZT/DYoQuUu
-	 sgbEA6o8WkNdHwhKFmrC9c40hz1h/8uZ/tHF208DxMcMG0MgyQ8AnAVqLbXxB0nNZvc+B
-	 XxsYBkcDbE39+e6EQNruxEfaRVmX6o38/EByTjrbZxqj/QOQKV7qmnpHVelXO3KkIY1gW
-	 /9wTtblZ3NHqvyL5uXYcyqNXIyCVvWdnL8C+t5AJt5NcOhpNkatTlhp+i8vUrkW7pRlI4
-	 9uye/rTgYBCYCGihfKkRmxGokhMwhNHiQTyOg6HzJntipgcvxXP7rH7vLT2AGzwb6qA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798449221;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=na0QQCdfKo9nBXzf3MnweHawNc5PIBun6h8E7m7m0Nk=;
-	b=kqkBX0CkXezopbz/MkO5pFsx5V8V6sV/zDb9KsC0hG/oUJgDwriURiQxCdGwQ7iSHZFq
-	 f4RYe670BORSq2ILoJOAD3/IKlbICR4hZ4rqkcyYy1K5BGMYljMqv7HLTLJQWJ5PKva5j
-	 MXfCcoYT9LPw8zJXdaABdSKSd5vO4Khe7Y665qbfQru4ax48aNr0f9tv1w6HvaWirJDQU
-	 9Cnw+0T42xWXGPI6yMs5+q9EUZncV6HXyHcKpx6UiCviONhrdh90Ivexi7bUf32gd01Gn
-	 JbMDO3i+2y3Rd9gZ33lK8V9GWFJGpOkg8LS0r4V2MBF/M0rR72DiyHFbDpTTZ1oKEfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKK8eDGK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798449543;
+	b=pvPKgIb06au/6JUhbSOdE+G82w1jnbTqtsxvp03d9xrpOKJvQNCczilkUsYz+4TqgRKO
+	 3xmrDyq9rJPuy7EVyuw5pRIjO0aFfTPmo21yTil58X2HCtirjGLERfIpLlDxLm9h/Ks1S
+	 UpX3yZJs5AHcqc43c/sYzDWltp2fqa7Be9vn7/YYn06Z7l2oSqxCULJ8gdOPRqkOzyJ6Y
+	 2XLiSUZilDRId6Qe7wD81uWpglcwXF2HVmIvVon/WsbODYM5/idYWCfEb0RMHo2N8y4EK
+	 P1gn9Fsl4qdYnIpmny70IxU6jjZE/QOAJoWXlnmREA9OdnWo3PMQw+tU/Kp3ORad5Sw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798449543;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=9DcD0sSPnp2SiyVg9MsYURsrC7AZd441q9aFWnz0NNY=;
+	b=IKvkWKMyW5fIKH9toLj2DGND9W13iWzgbXwwlpNYJlF9bLmbnE6eSaBbcCuW9DS1SP1C
+	 k+9vFtF3kweU9I8JN3QxuczjY5IuN5h0bRmVpJu44VrXp40wvRhophWs0tCSAtcL+aO1L
+	 LcsnQMbv66ybmu3c9kV2f0niABNxSvKAYRiUB+6h7PEobGecgY2Wr7AOvgTpzKX/frswd
+	 z9YubB5Sn4BkCdNF9y2ecpG8SUXxCYYZnVValMB/TgZP+3HBNlo2iQxsOqyKxhdBYTg/I
+	 zeINseTwmm3jvq2iuXhmj/h0eVQq6S9+7i2AxzADksVC8VkLgOpP1Q/j9qp1X9GGvTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b="jkT/qqx2";
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD01A606A684
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 09:13:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD01A606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F276C606A682
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 09:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F276C606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yKK8eDGK
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38aa699ce1cso8577058eec.1
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 01:13:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798449220; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aJDpQfjie4//OoWs+/tvnX16D6t4b77iY3Vn0bPj9TljN4A2EKL+Tn5OYdPFTLB0We
-         XFFaRyw4AQ7CkrR3U9mGPmJYJf5ur2PfCl6JI00Uj48V1UUjpaE5ifaqrf1kiIa4BY3h
-         x2YfwX/4DlW0NcwL3LW6J+Hn4jIe+a6b7iYNbtZzm1z7YpqLspBO3tXqMXSPpCeLqQsB
-         nojC+vn5FxwyHy5GKF/EeLvuFUm3VuSMofz6q9FoLNaDKDBr+8tRD/2HV2Oo1mjh78vC
-         SxZG9odjn9w2175Jtn5nwnRnak//nWo9BlFm5MfDLRpGbenFvtzzB2aKsPDxs8G4LgYF
-         4Ccg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=na0QQCdfKo9nBXzf3MnweHawNc5PIBun6h8E7m7m0Nk=;
-        fh=YaVU00hZ0xsVn8yJu9mfuhnsrmahNLXfBXecSd55n/A=;
-        b=qoSLiQ8jMOQPKpY+DD5Glz2EWv+vuhuDEsM4cOvvPVbUN3lKsrDhXKXwKQ9daBM69D
-         X4mjJhrR29Pt9ZT56w+DOuugb/YJeAdeMxj7kw63IRLFvmCQrBHvR3s3vhmUl8W9bW+Q
-         hnv2HkQ7h+qsFmYEZnwfGXx+gWjVntv3PFwVudH+RFu1+N5CPXjQ8CqUHtWlhQWgGZeJ
-         uEoLhcIlgfsglg8DEmZW9HcVwFIBkp3sX8vC78ZX70/u+23HgLO118PlVkFy1RtcDpTb
-         zL9mSqU0NYgAVu5dvES700xlm1qKEaSh3afgBGfljEZp4w7b1TBn7GjngSHxDiQjbmX6
-         8FgA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798449220; x=1799054020; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=na0QQCdfKo9nBXzf3MnweHawNc5PIBun6h8E7m7m0Nk=;
-        b=yKK8eDGKf25DHJQ8Zz+5JPOC0fjVJV7/IdcqsBFrDAYIN8RGr30XSRhw3QoyRYWi6C
-         VEfj15osBsy4/m1e2l0TyEuXnFVPfCs4DBhLZubLqCphpC9SV3etVVOoYyOf8rzQ6c7k
-         BvhIfNspWUDoLw4KTYOqX0xAfuFrT7muIogj6ifBrNaPuaP8shquzfmWbYqw/NVsFL5w
-         SYLJaI1z56s/ztWXELIchIHL5wm0gEffjNtS3iTBn4Nqg730o3QoFtZX0lQO1tLQBRkq
-         eWOH0QKcfQI1dH3Yhoi3sxOnqMtBJj4GVCWbO8BIRc1WMDs0CDeX4sRWtFYpjWLHQPHB
-         kGzg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798449220; x=1799054020;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=na0QQCdfKo9nBXzf3MnweHawNc5PIBun6h8E7m7m0Nk=;
-        b=Yc39TMHfrWMA0mAiROcZL59QcX02GL2jmocrSjJI3cjgpeU07GwY7KE21A+XybJrPa
-         KqwYcG0CRKTGeQ3neABoKJqNzb7h9xHzAy1EwdSkEtKclX/ixBzqBmmEmymhLafjMYZy
-         KlCcGTzOV5h4PUawqNmj+kCWGDxGHwEV5am4cKwb7MQqSw8GGuRkwBm5IDfSb0smjzMt
-         Q+WmNDv7JjUDOzg5zipoaXXgS1Jcz8EBJx8WLQgsRmbp8IWUPtiibYs2eQ0dMPJFAKaH
-         zLzjj4DLxqF7o44VWYQuAGCJw4THxYIn6v5lCDxTKve1kmLZzEt0RP6rZkDvM+uU3hUH
-         R25w==
-X-Forwarded-Encrypted: i=1; AL+hErGXSpvR3cfh1nqFQfwfZS7dvpJaw1dNKYjua8ibv3tAyRIQ1Hp8EBk7rGYxCCvUhI1W5ha6jNzg+QJ39/QjtA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFVyTvrp0RjWGDMQYGTgXRAJngadzUOQKhqimWeg6iE/iA5WpJi
-	43dlKG7BKPpJAJ31KnMArcFPwRqbxtY04R67bG36SZ0xYgmbFsobQesNdVlGHdYGzi/uPQ9eISi
-	C280jJzghRnGsL8I0iE9RN9rHH2DVDrTGWCF9piNMNg==
-X-Gm-Gg: AZFdTZcpoNXtm7qCqyAFG3LABYskfB1Pz8ZwStYYQT4HG0UIPSoLjBn3BbAr09vNd+D
-	tESdV8vNfbowW0yxZqGzi+dQRsvrBHO2F+5SMuFm8WVdUqjtJgkg+18YrTxg8r2IgRZb2xkNHRV
-	dQKVrDAfEsxl1sHEZ0bwQNs0UIPTNzGFnuPk/aqpGjb6n0vnaXpf71Gw22VjShAcLfD1XsWsiF0
-	QuFjOAly9WoorL5B1mFDGEUUIn2PkHI6djdx12kOHo5gNt17j5M4ODQje/UWUCLKrdPoASgp0Y8
-	n5t/BXO/jLkcYyXS/X55kWxFurV51JnfwJ62tm8nqxvcMRs2W7jNswDFP6BOGyKcGYfVv084IbV
-	IGVTqRJD8GTdN9q3z+hO+TlLxXZaUWh2zd1CUkBeNJVcXfNKUvroUvGicpd7WdKq+/6al7ng8/f
-	lgAMptaw9JKWSQfUY5mnkv9c0PKNDOjxr94I7uTBxj/37XJCpiU/Fsxpum6MP6qD7CgEyCFxY/Y
-	g==
-X-Received: by 2002:a05:7300:372c:b0:38d:1c2:d942 with SMTP id
- 5a478bee46e88-38d01c2db43mr27757978eec.22.1798449219805; Mon, 28 Dec 2026
- 01:13:39 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=jkT/qqx2
+X-UUID: b1d1bb08029f11f2a7aecdb2598be72c-20261228
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=9DcD0sSPnp2SiyVg9MsYURsrC7AZd441q9aFWnz0NNY=;
+	b=jkT/qqx2YXp74ibPga5r74naULuWJgrZJja/9MJKkecTN5G74tqKstazvmXqN1Mdth9yzuJ9rouwG5WC/yoxB6YAJrWs1PcrCBtuKezYNGNpc1VVcnMWHvydTpW53R5AWXubgyOzF9rpOtqlOd0DHEoAZ+y9TmjjfBXxRz3jRMw=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:a2f118e0-adc5-42e8-9517-f49310a7b9ad,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:103ad1ae-948d-4265-9e20-dd2e93f645b7,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: b1d1bb08029f11f2a7aecdb2598be72c-20261228
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
+	(envelope-from <eason.lai@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 94754933; Mon, 28 Dec 2026 17:18:50 +0800
+Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Mon, 28 Dec 2026 17:18:50 +0800
+Received: from mtksitap99.mediatek.inc (10.233.130.16) by
+ mtkmbs11n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Mon, 28 Dec 2026 17:18:50 +0800
+From: Eason Lai <eason.lai@mediatek.com>
+To: <nbd@nbd.name>, <lorenzo@kernel.org>
+CC: <linux-wireless@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+	<kun.wu@mediatek.com>, <deren.wu@mediatek.com>, <sean.wang@mediatek.com>,
+	<quan.zhou@mediatek.com>, <ryder.lee@mediatek.com>, <leon.yen@mediatek.com>,
+	<litien.chang@mediatek.com>, <jb.tsai@mediatek.com>, <eason.lai@mediatek.com>
+Subject: [PATCH v2 3/3,RESEND] wifi: mt76: mt792x: Restrict TX page pool to MT8196  platform
+Date: Mon, 28 Dec 2026 17:18:43 +0800
+Message-ID: <20261228091843.93216-4-eason.lai@mediatek.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261228091843.93216-1-eason.lai@mediatek.com>
+References: <20261228091843.93216-1-eason.lai@mediatek.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -106,141 +84,61 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261227204822.831800-1-alan241093@gmail.com> <a6361399f7944b01a0ece674cdebd612@realtek.com>
-In-Reply-To: <a6361399f7944b01a0ece674cdebd612@realtek.com>
-From: Alan Almeida <alan241093@gmail.com>
-Date: Mon, 28 Dec 2026 14:43:28 +0530
-X-Gm-Features: Aa3M54okLHTY4r1b_yfj-DuhBl30elz4p0U1Ua7x7EK-zWBW-lK04AoTkA2o3hY
-Message-ID: <CACfKefCiVugcdK9KqxurrPEc9qJnzChyzE7A=pi1k6TMN35w_A@mail.gmail.com>
-Subject: Re: [RFC PATCH rtw-next] wifi: rtl8xxxu: advance the DTIM count and
- buffer group frames on 8188e
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Jes Sorensen <Jes.Sorensen@gmail.com>, 
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	Martin Kaistra <martin.kaistra@linutronix.de>, Bitterblue Smith <rtl8821cerfe2@gmail.com>, 
-	=?UTF-8?Q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>, 
-	Mehmet Fide <mehmet.fide@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Ping-Ke Shih <pkshih@realtek.com> wrote:
-> question: How many stations did you connect to AP mode simultaneously?
+The TX page pool optimization significantly improves performance on
+MT8196 when IOMMU is enabled, but this benefit is platform-specific.
+Restrict this feature to MT8196 where it has been tested and validated.
 
-Only one at a time for the results in v1. I have now tested three at
-once, an mt7921u and two phones, all in power save. All group frames
-were sent after a DTIM beacon. The details are in the notes of v2.
+On MT8196 with IOMMU enabled, DMA mapping overhead increases
+dramatically compared to IOMMU-disabled configurations:
 
-> > +               IEEE80211_SKB_CB(skb)->control.vif =3D vif;
->
-> Is this necessary? mac80211 missed to set vif for buffered BC?
+dma_unmap_single() in mt76_connac_txp_skb_unmap_hw() (NAPI context):
+- IOMMU disabled: 181.25 ns (avg over 20,000 calls)
+- IOMMU enabled:  5216.19 ns (avg over 21,000 calls)
 
-No, ieee80211_xmit() sets it before the frame is buffered. I removed
-the line and tested again.
+dma_map_single() in mt76_dma_tx_queue_skb() (workqueue context):
+- IOMMU disabled: 880.20 ns (avg over 20,000 calls)
+- IOMMU enabled:  2106.65 ns (avg over 20,000 calls)
 
-I sent v2 as a normal patch, with the LLM disclosure in the notes.
+The TX page pool mitigates this overhead by reusing DMA mappings,
+but should only be enabled on platforms where it has been verified
+to work correctly.
 
-On Mon, Dec 28, 2026 at 1:25=E2=80=AFPM Ping-Ke Shih <pkshih@realtek.com> w=
-rote:
->
-> Alan Almeida <alan241093@gmail.com> wrote:
-> > In AP mode the driver uploads a beacon once and the chip repeats it. Th=
-e
-> > DTIM count in it never changes, the multicast bit of the TIM is never s=
-et,
-> > and group addressed frames are sent right away. Stations in power save
-> > sleep through most of them, ARP requests included.
-> >
-> > rtw88 lets the hardware count (REG_DTIM_COUNTER_ROOT, 0x5a8), but the
-> > 8188e does not have that counter: 0x5a8 always reads back 0. What it do=
-es
-> > have is a high queue that holds frames until the next beacon, whatever =
-the
-> > DTIM count of that beacon is.
-> >
-> > So do it like mt76x02u: get a new beacon from mac80211 for every beacon
-> > interval, halfway between two beacons according to the TSF, and let
-> > mac80211 buffer the group addressed frames
-> > (IEEE80211_HW_HOST_BROADCAST_PS_BUFFERING). Once a DTIM beacon has been
-> > uploaded, put the buffered frames in the high queue, and the chip sends
-> > them right after it.
-> >
-> > Limit how much is queued per DTIM to what fits in the 12 ms ATIM window=
-.
-> > The frames go out at 1 Mbps, and about 10 frames with 60 bytes of paylo=
-ad
-> > or a single one with 1400 bytes were seen per beacon. The rest waits in
-> > mac80211, so it cannot fill the TX buffer of the chip.
-> >
-> > This is only enabled for the 8188e, the other chips are not tested.
-> >
-> > Tested on RTL8188EUS (TL-WN722N v2/v3) with a DTIM period of 2:
-> >
-> > - On air, the DTIM count is right in 419 of 419 beacons and all held fr=
-ames
-> >   follow a DTIM beacon that has the multicast bit set.
-> > - A phone with the screen locked answers 45 and 48 of 50 broadcast ARP
-> >   requests in two runs, and 5 of 50 without this change.
-> > - With a station asleep and 50 broadcast frames per second offered,
-> >   mac80211 fills its buffer of 128 frames, no beacon update fails, and
-> >   after that a station still joins in 0.4 s and answers 25 of 25 pings.
->
-> question: How many stations did you connect to AP mode simultaneously?
->
-> >
-> > Assisted-by: Claude:claude-opus-5-6
->
-> No need this tag now.
->
-> > Signed-off-by: Alan Almeida <alan241093@gmail.com>
->
-> Only a small question. You can send format patch by next version.
->
-> [...]
->
-> > @@ -5843,6 +5852,67 @@ static void rtl8xxxu_send_beacon_frame(struct ie=
-ee80211_hw *hw,
-> >                 dev_err(dev, "%s: Failed to read beacon valid bit\n", _=
-_func__);
-> >  }
-> >
-> > +/*
-> > + * The chip sends the frames in the high queue right after the next be=
-acon,
-> > + * whatever its DTIM count is, so hand them over only once the DTIM be=
-acon is
-> > + * in place. What does not fit in the ATIM window stays in mac80211 un=
-til the
-> > + * next DTIM, otherwise the high queue fills up the TX buffer of the c=
-hip.
-> > + */
-> > +static void rtl8xxxu_send_buffered_bc(struct ieee80211_hw *hw,
-> > +                                     struct ieee80211_vif *vif)
-> > +{
-> > +       struct sk_buff *skb, *next;
-> > +       struct ieee80211_hdr *hdr;
-> > +       u32 bytes =3D 0;
-> > +
-> > +       skb =3D ieee80211_get_buffered_bc(hw, vif);
-> > +
-> > +       while (skb) {
-> > +               bytes +=3D skb->len + RTL8XXXU_BC_OVERHEAD;
-> > +               next =3D bytes < RTL8XXXU_BC_BYTES_PER_DTIM ?
-> > +                      ieee80211_get_buffered_bc(hw, vif) : NULL;
-> > +
-> > +               if (!next) {
-> > +                       hdr =3D (struct ieee80211_hdr *)skb->data;
-> > +                       hdr->frame_control &=3D ~cpu_to_le16(IEEE80211_=
-FCTL_MOREDATA);
-> > +               }
-> > +
-> > +               IEEE80211_SKB_CB(skb)->control.vif =3D vif;
->
-> Is this necessary? mac80211 missed to set vif for buffered BC?
->
-> > +               rtl8xxxu_tx(hw, NULL, skb);
-> > +               skb =3D next;
-> > +       }
-> > +}
->
->
+Signed-off-by: Eason Lai <eason.lai@mediatek.com>
+--
+v2: no change
+---
+ drivers/net/wireless/mediatek/mt76/mt792x_dma.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_dma.c b/drivers/net/wireless/mediatek/mt76/mt792x_dma.c
+index 9f052c56d1b2..833298b5d497 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x_dma.c
++++ b/drivers/net/wireless/mediatek/mt76/mt792x_dma.c
+@@ -478,6 +478,7 @@ int mt792x_dma_tx_page_pool_init(struct mt792x_dev *dev)
+ {
+ 	struct mt76_dev *mdev = &dev->mt76;
+ 	int i, ret, pool_count = 0;
++	bool is_mt8196;
+ 
+ 	if (!iommu_get_domain_for_dev(mdev->dma_dev))
+ 		return 0;
+@@ -485,6 +486,13 @@ int mt792x_dma_tx_page_pool_init(struct mt792x_dev *dev)
+ 	if (!mt76_is_mmio(mdev))
+ 		return 0;
+ 
++	is_mt8196 = of_machine_is_compatible("mediatek,mt8196");
++	if (!is_mt8196) {
++		dev_info(mdev->dev, "Not MT8196 platform, TX page pool optimization disabled\n");
++		return 0;
++	}
++
++	dev_info(mdev->dev, "MT8196 platform detected, enabling TX page pool optimization\n");
+ 	mdev->tx_prealloc_enabled = true;
+ 
+ 	for (i = 0; i < ARRAY_SIZE(mdev->phy.q_tx); i++) {
+-- 
+2.45.2
+
