@@ -1,60 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492448;
-	b=ve6pu8RUeMmAQnb8c1hUCe2jvh3FYXyNlzqw5oLc6NgByzVeDfDu7ntEj/RTiMztDXk+
-	 pJH1je3ACwgXK1QpSkFmZTX+K3ftACQVO793mYnTOvVaWRDIwwiXA1ccPClbwTJBM6/+d
-	 wN9tpbtjOXzxrhi1X/SfgMUBhE3UVlQJYwswQxh9hmu/Bg0ee2Qu9lEG3OTWmAFS6PJPY
-	 ioBuMDptnv8GaTVl00MEtrP/uhclA0YtBdu3VKYaBTS0oXvOhuTwZ+9tldP9y8lVc7CEz
-	 GiMsivMNrikS1IOOpOZK8qc7KVCOxGIHGYMe7tIzyciNXRK+0CEHZ1loASk8Xye6ldw==
+	t=1798492664;
+	b=BGQKzxlN4gdrI3LrduxX+Lo/79L0OjqensT2LbcULeBFYWjiARdZa364mRxdS0iVpKBc
+	 cFd/hFGMMpldw//eUjFYN9/MaArQD5m1RIpylV5RRambwwsTBvbgfjOlhw0Q0zq0JjlpD
+	 ytwMmABVxVYIyx7diCTgRUcvnbzu8BXVVMlW8j0fAi0RKHHsbg1NKNlunK5OdOT30X26P
+	 vRZnI6cEe9P4YIgTiHwX+Cw84Xy+H76uqCmPswECUb4ajZqPWB0IQzSxKe+cPG+rIFIgq
+	 vIOwCj9kxnfa8i2xelFvrv3TI0d8FeGmOQwTGSgnj1F+KmhuCyHGwQN8LBH1DiaXV9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492664;
 	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=pWtdT/XnO3EsDWQfccDgmYxEg6OLlBT8NdNwlGy2OGo=;
-	b=lOJxgATfj1CBPSpzqASVieNGre3OeYfLOAdNA8BttHZxsy58HexpeXj2jlcfRYgLDa/R
-	 LpD9B4mFDeYhVEUM5LKsxLCqHzjnu35V3yj1zrWsSZajbCCjkAbtgnMC+kIWjIgmat0Ws
-	 0ow8N2slCu32m/MjhkaSlJKnRqplDS0Om4tPevNOEqArXl3xIsKepC5aULvjsKYBKrcde
-	 F5Y54jdk0eMSbyAHxc8NQQNx5uEbIvJy93w9Dx87PrhfxC1gKW26HpYaZcEW6I8JyoxLh
-	 B1ooWiZaxau1iAGp2VTT0K0mJBJDUwsGhsD3lQiO86pg3DQgNOZz3m7RL4HZRKYgUDw==
+	bh=+ShGLG1sIxXuISqAH6i4biIFcsUlH/zOFipyywo+QIQ=;
+	b=XYx+d1DQfTBZsD5gUnntOwyNljVy3xVh11xrQHsYtkYz+L3cM6/6iOERWdvyGGkJ4/Mh
+	 LmNjaHAdOOUNMN0LKp/E2um63mtcIDI2MDLNBek2TDjRKzu09Stdqpxv5JqM9eOcRHfIk
+	 VL81pX7SCmvZQ2ZIZ56JZa/tY6BWr+zgrlBKYzWa9vpsRDI+8ErGdQse81+TbG/rDPz4M
+	 e2xgbGq1A3/iPD2X8mAxIZ7rBh8oNpfZKAZQKUfxgpf9aFHAxrAI8Wg6aZ3ceU8vv+m/p
+	 Qg+neihPVeNbmPc/f85ZN8j/PfxNsIuZz9hQSmYB3VZIIIuznHCDIjE98xZwD3uhRgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzx7D2Q5;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=rAPShldW;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4809E606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:14:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8315F606A31F;
+	Mon, 28 Dec 2026 21:17:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzx7D2Q5
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=rAPShldW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
 	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=pWtdT/XnO3EsDWQfccDgmYxEg6OLlBT8NdNwlGy2OGo=;
-	t=1798492447; x=1799702047; b=lzx7D2Q5I7TzqqMdl+7WcN+HQ/LQ2i9FOUyt1bQHn5lLZfM
-	p3uEHJx8nuhR4v9S5vrOaoqpwB/pn5Gs7+TnCMtMXvo2+HnfH3NOtlYatqRkN4JJHmtffF807KNQ0
-	H0j5asoJ+oa6s59lazQu9r52rD1fCWI5aaYvGIzIW10EkW8SPRhJTOUQe7/MPqNWUADNSy3f4i97s
-	u2K/xaZfPcWwYAiCPPJkAA8E30ndqOOSlcMiMsWG+U7lFQiDHxL3WoRV7KAV3iL1GdhYgPDJaXKat
-	W35C2l3EVZ4AxWgKe1/VkobhPgAy8fvXZ5kI6/tklBostMgFQ4v9d+Wnoo/pn69Q==;
+	Resent-Cc:Resent-Message-ID; bh=+ShGLG1sIxXuISqAH6i4biIFcsUlH/zOFipyywo+QIQ=;
+	t=1798492663; x=1799702263; b=rAPShldWVn/nw+W3p9oDwH07H7oAyeO4vBxIsjzPViKBIX+
+	u+vNAGMjAgze4J8v+6fGINfNCW8jyq//YYEpZGuFFQ5s2fhmaN6K5qx7aiBYHGPvH8EM+RoXIpg5I
+	AL0Schz3MtMteLlBJn02rFaBNrFVqXj9+stOnhJ77LfRcWPI5ZRB/aBQlOKTNe7Xzl1I1rEb+KeO8
+	yERtX9FxQE765J/ZVOzk9cefYXCNVoOCBoKmgxstMuzfZMltFMqrhsRi0Ts0hRJebjf2sLEF8le3e
+	WehSkHGQ84C1ksnWentIlVfuwO2jgVdc5lEa3GRaukE20uxlfr7sH9sjKYjSRwkQ==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiI2c-0000000F26L-1VBs;
-	Mon, 28 Dec 2026 22:14:02 +0100
-Message-ID: <52c65ad670d16fac6f14bea8fbe2dfe8c4ef1f81.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next] wifi: nl80211: handle CIP in connect path
+	id 1xiI67-0000000F47X-2XjT;
+	Mon, 28 Dec 2026 22:17:40 +0100
+Message-ID: <5ad8421609574dbc307a713a24839e484fa0e6eb.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v2 2/2] wifi: mac80211: fix debugfs
+ use-after-free after interface removal
 From: Johannes Berg <johannes@sipsolutions.net>
-To: Jay Shukla <jay.shukla@oss.qualcomm.com>
-Cc: linux-wireless@vger.kernel.org, benjamin.berg@intel.com
-Date: Mon, 28 Dec 2026 22:14:00 +0100
-In-Reply-To: <20261215-b4-cip-connect-v1-1-d2e5043f03eb@oss.qualcomm.com>
-References: <20261215-b4-cip-connect-v1-1-d2e5043f03eb@oss.qualcomm.com>
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Benjamin Berg <benjamin.berg@intel.com>, Miri Korenblit	
+ <miriam.rachel.korenblit@intel.com>, Ben Greear <greearb@candelatech.com>, 
+	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 22:17:38 +0100
+In-Reply-To: <b995d4c4db66baf7cee2a124c4c988a9edac030a.1798465182.git.julius@bairaktaris.de> (sfid-20261228_144005_503799_0913F9F2)
+References: <cover.1798465182.git.julius@bairaktaris.de>
+	 <b995d4c4db66baf7cee2a124c4c988a9edac030a.1798465182.git.julius@bairaktaris.de>
+	 (sfid-20261228_144005_503799_0913F9F2)
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -69,14 +74,30 @@ Precedence: list
 MIME-Version: 1.0
 X-malware-bazaar: not-scanned
 
-On Tue, 2026-12-15 at 16:37 +0530, Jay Shukla wrote:
-> Commit 3191dfbf0779 ("wifi: cfg80211: add Control Integrity Protocol
-> (CIP) APIs") added NL80211_ATTR_ASSOC_CIP for NL80211_CMD_ASSOCIATE, but
-> nl80211_connect() does not handle the attribute. As a result, userspace
-> cannot request CIP through the normal connect path: cfg80211 leaves
-> ASSOC_REQ_CIP clear, and the driver does not receive the request.
->=20
+On Mon, 2026-12-28 at 14:39 +0100, Julius Bairaktaris wrote:=20
+>  void ieee80211_debugfs_remove_netdev(struct ieee80211_sub_if_data *sdata=
+)
+>  {
+> +	struct ieee80211_link_data *link;
+> +	struct link_sta_info *link_sta;
+> +	struct sta_info *sta;
+> +
+>  	if (!sdata->vif.debugfs_dir)
+>  		return;
+> =20
+> +	/* these are all below vif.debugfs_dir */
+> +	sdata->deflink.debugfs_dir =3D NULL;
+> +	for_each_link_data(sdata, link)
+> +		link->debugfs_dir =3D NULL;
+> +
+> +	list_for_each_entry(sta, &sdata->local->sta_list, list) {
+> +		/* it doesn't follow a station that moves to a VLAN */
+> +		if (IS_ERR_OR_NULL(sta->debugfs_dir) ||
+> +		    sta->debugfs_dir->d_parent !=3D sdata->debugfs.subdir_stations)
+> +			continue;
 
-*shrug*. there isn't going to be any driver that needs it.
+I'm not convinced poking into the details like that is a good idea.
+
+Maybe we need (another) lifetime review of the whole thing.
 
 pw-bot: cr
