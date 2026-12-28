@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798463744;
-	b=Ildv/orMt68c5p0iUdFx486fihgFauRzAd78mrbRAxDD8+aN5aBsJGiU7SY4VIHMWaPw
-	 ogRpsK8DDEwOjjg4H2UgYdhkE0aY2cAI6GBycpBXUz7K2GqS3uZaE8bmNH/QWfGKWr59D
-	 5O8PFhY7lPgAzZ4Sv599Uh+mALQU5pAHZ5LAT9m9fG9+fu5wupk+JNUBWzJO9WVETA8IS
-	 VodAbOi5ROul+UumQ9xAeHANtSmzjwOKUMj0sk+i/dW89QTio0j9yXDgsiZURRxXyvErT
-	 G32oJB8xS2HeSSEbbZkruMmn0SS2yqHW5Dh1Ol/BmkmxjTwwbQTGGl34r9NOXiA1Z/A==
+	t=1798463745;
+	b=eUxsu0sOvcETng5fSEN5wpaizU9TiT2GG3M5V2tIbs2ExxqtfZENRD1pPrv5QB/be91D
+	 eMMhYOcUf66akPUgFgbxR7PPXiQukVGQ0O4VI0LLdP+1pIXR9g0yqVqt58ffxaeCIZr5/
+	 w3wIH4VpqwZO/+UIIhyBPICweoorWzd8+s8V7Ntx8ygTmjbSjA40RNHrRF2ll6/AslT1v
+	 UoQRcNTStbZRuMTjWW2JoQdJ8Nc8MzX6Hf/5TP32cXWFntwc6/wi5vlbne7aNfJHlK+M6
+	 L9XjoutM4xVRTTRMBxWR9PFfhpBR72Cs9J07tVD72Qa4JwGAL+YD7+uigV+UzLMRzkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798463744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798463745;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=H+3GDB0ZpvHznV9toAE4e8JoCSYivi63yCQkKggndKo=;
-	b=Z7BCCnZqoop1N7MCmi7QYkQt5WEMYCX8EW5e7zB9lnXmGC1esbYoS0JGe5N3/LeYHjor
-	 TOYoOhhWBZywH4SWR05h4PtIqdD1JeNa/sHr6dAEp/o72YtBxhw4TfZNHOQaDuPxg9RrL
-	 e2bjsPF+6hCxmrwi+fnNMfIyMIN/DSXTSu24zfiMZ0/2tqgoTyd6BvG9XwazOzM/lszTH
-	 hHEwlPQevSRqX7AMsWUe13djNG4nvcB9aYq5Ct13MH+XYM9NBcTbagFfhr42tP/j3Zus2
-	 0qBOjWvmQlFWFR1Amrnc/myiFgZTwEeX+2JqtkviA/EYx+w4Nywp4rX+QKKM+VO3DJg==
+	bh=y5Mz4YdxZYQWYxWb9PnshIUdL9GuwyIvbzsaXdrfQKQ=;
+	b=QJaKzTPiudCxyvBJYVcKY/ckNb4YGfDH8FMeNaYf5Ub+R6Z3yKfYe45nE6A5ImAXymTn
+	 JwwiaEUU2wyN3nGDjznJa0XZ9qB+U5ZizpIz1SCKtKLp1GITfCJ46ZpBw0E5SOd12mGD0
+	 cVVc6/E/BYWVsmjigfuP0k0Avsz6SUZwgysylcDD1KjxVWd8QoKXeWDtYVjve2WIn432q
+	 pE9z71h0lFm/XvgjDDPjXrXz+fTeyo/6ZAKyJuCYHjWGl0a9tNIxKlutITJqr4xxYMEF2
+	 GFyOcVOaf03HHZoYAu0yaOAyWo7hIcu+/XtrVM5DL8ckVu/CFJp0FlA/8tlr+0/gt9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=DjfSGXbG;
-	arc=none smtp.remote-ip=209.85.218.43
-Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lBzgOtuN;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DB0606A6A0
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 13:15:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03DB0606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0471060A3818
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 13:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0471060A3818
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=DjfSGXbG
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c530a7692bcso613224466b.2
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 05:15:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=lBzgOtuN
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c59b602888cso864149266b.2
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 05:15:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798463742; x=1799068542; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1798463743; x=1799068543; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H+3GDB0ZpvHznV9toAE4e8JoCSYivi63yCQkKggndKo=;
-        b=DjfSGXbGNM8VIwpMj8TjVD67+GhRa+VCr+cRXr+6BGkqPPM5FoJo/F3vFvNJiqjyuf
-         Rrs5RwmO7kpxxJzTXJmOlNndr+Vdq9+0DVqIUmGgch0K9I5x7bVH1PYLVynS0uWA+Nql
-         23FjBolDfEaV73G1HcNhRMuRrseAdPwZH+InoURD1zcw8G7A+lZt4ArF3Ewf3jlYpq42
-         AHacBIeIrilL8Y0Uz9HHFH2aJHQmLxvML4TcQTR7FMjNCHaI3CGUBvpGiQ6X7bjnPdN+
-         ue7ajT43ZSiIBP8rnmYsGk1sArSA7C+B3owK5S4ilF3jaIWNrxZjnwgOFaoIUVM6DDA3
-         pipw==
+        bh=y5Mz4YdxZYQWYxWb9PnshIUdL9GuwyIvbzsaXdrfQKQ=;
+        b=lBzgOtuN4Rn4diyHUTpP2FfY8ipS7XiairNhT5zekADj5Y4IZvnTtS70s489bV8R72
+         9NebUqg25vHzc+9VpSN2VRsCZ1xbgNjkcRuHwBd5ESFvK7IsvHBl8vn0A4dnl8BLPspg
+         BcF3aMIgPedsqpxCR5ySobm7xVOm1b95RnMADPPHcs1912QGFQ31qkim8kV18o55ccDj
+         4KleK1+JxDIZSlzkDm8bzAL0g/ghoKv6zhNIheoiAv/aH9XxPL1iKuJzD4t5EbTcNIeS
+         OuzR+FN6Zv92HONtbrUDpCgfNQPY1LkB/rBwoxR65wA1o+jgrbdgD9+6hgNgYfB9/Oov
+         al4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463742; x=1799068542;
+        d=1e100.net; s=20260707; t=1798463743; x=1799068543;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H+3GDB0ZpvHznV9toAE4e8JoCSYivi63yCQkKggndKo=;
-        b=2ROuU9fxeeiER5qLgIAYZhc9UVKX1pzYQD0MGXaOzo9Gxuq/B86ZTIgXoQO6b2J7bk
-         KGPeYsDhVmkjuYLLcrp7grTWEjGxkfKJ5oEHsxKRhl9MXuP+LSD2BQk3BfNoac8B0AR0
-         YNVroziHjQycci8jzYIel6i4JhkBOdpf8uY4keDSbutKi7ZztfH9QeN1R2tqujBesMrK
-         nwfNtgk+FSP6u7cvcDbxGe/aQeZUid73l6HwATKxS2w7bwvmK+ZzgmYrNJQjZ2KJY4Id
-         5KFg9CqesuIpWhWX0yrK8plwRv/LIjfniT9MIwskzN6EAhGeh/8rjN5tok6ni0irPM4d
-         /Lkg==
-X-Gm-Message-State: AB4q+uEy/LFJ7AzMuLzXzXbGFsxMVYE34sZR5biNj0is9DUL0cIJrS7N
-	4TEoNrNnWSRTgSYXFrgBmcdc65v8QYUg6NPaQsh6oHOaD4G1fcjuEinxx1+eecoP0Q==
-X-Gm-Gg: AZFdTZd+tFju96yz4WXF4CfTKD0sJ2kNQfq2FV946BmAjIenJIOM9YBPO/0QZBwr3i6
-	bDfeF3ojHdqAF712aG70N+RTYbVDe9BHriDlnpmLKBx9LBYDJJpODg1BZkiyM7/aSx3s4ziItaB
-	JTDQ8xbeat+QhgxGCSjkF4rQSaN3XB71dLzv3LBJy8pw3v5/SfIZf6CWESfnIckMOCUBRKcP53r
-	8jRlTnXKdSwb3iubBgcogctvSV5XjIZVMGWsDKZ80aXnuh3p2xMIWAJOOrgJgaTyEDVRp8sZC8T
-	KKyBWfnp0y3fF0G032nkiHhsZQcUghO0SZVkELtOEelf4R311Rr/Axoo2vop8Ny9VZ7N580l2Du
-	yl4Ew1DozOj9lpi9rjewWrXT7nQkzQBgPFJDaHbJh9B8XRqzl4Q9kccgR0QNrR645dMC8sQMlGr
-	+Gm2l6IL1ZUfmc5Q/lyfo6OKbWhViIIXRVpjbLeztYGE4aozTZVUzIJ5MA4VjLXLESazwHFy85U
-	NVPmVPrXmhuHgr9jWlj5g9UyVng+J0MAulz8WDXdiVpS2svwL2LjkN6WBhWHfy/1yGAMhsoSUdi
-	NHltRlWivuZN7Gbi60Z+JZPM1rHgM9wo8Lmp6NLoMkhqhtbz7sHW0d7m7Myg2HlJbSP/Q0CKBJJ
-	XTRYzhZzAATLzvPBRAJW6oaUWPbORO+h06X/yViuSq3IkHSJBqG99Rg6Lw+19AaYEmj/OeWundh
-	XvcbVbqzqFk6DLYj9f4Rb6e/b1ZIPz5QB03lqbpBqe1vEwV+cfkprRpwJ/tdM4xWBp5eI2PSsmg
-	qyi699dIbjcgyX+LhAxeJsyr/KFOYAPDsv31FQqgq+8T15PyVESeoAntjXYM4jVu8kAs2VcW3Q0
-	j0jGPcFZDI1Z9KTxs4zstX/Fh1PhlQufDwo/H0UGu4XoxZJOk2OC8H+vxpruDfZNoGhT7uomNJg
-	I5FevPeNQ
-X-Received: by 2002:a17:907:86a5:b0:c56:c70a:7fcc with SMTP id a640c23a62f3a-c59ea801397mr1134344966b.15.1798463742402;
-        Mon, 28 Dec 2026 05:15:42 -0800 (PST)
+        bh=y5Mz4YdxZYQWYxWb9PnshIUdL9GuwyIvbzsaXdrfQKQ=;
+        b=suHCU1IKuvloxxjXmsIJkpoaHN7qFAV05HfCGys8GOz3yb7jFRXdYM+zZ3ZOEJ0qhZ
+         BryN4fzOfutV7ECCJsQIh2JqLERSN42RoDmfo4ccWNjIbySWk1EOOVDJ5D1/VhOzI4Wa
+         AKqAuiuDEJ+3A+X4pOEsh6O6l7aUgYogaaH1xMFfU4rA2+aPSSzVZ/U5aO3J7kU4kTOd
+         aaXgmC7rys37NE9qiF0KqvGTQNOyXoSbo6r0Ka2vlCNg4OJLVoakIrCFS79Xv+TZAmlA
+         6Ek8ddI0aXhbihxDLybRDoF8SxY7a1GasFxGiDm+N7GIK8YFwhODaneaqpdLeVBQ//23
+         BaaA==
+X-Gm-Message-State: AB4q+uEuqW0LX0/L7+aBhY+CctEqjlK+7JayErlKh/eey4BDoqOwZBB8
+	AByhKBB1kgriIXiuIIXH3jwrnX0jz6Difn+PVndwkqYTllq88qpDW1iePtTK215GKQ==
+X-Gm-Gg: AZFdTZdXa5I0tb67Um8eeGk35jJIxXipnHX1lAmmyUPbZoZmnQnpVIRYaS7IXhEz/Op
+	aELZsZR9mQR6air3K2PlTYQDkiI7z1gPN7WmZjdewMJDxQ//WwyGwQGO/DGhrl/c9kniSSZjFYY
+	5TDotZDii5Ht4TtWyYG05onyNnNEjtvwj+hezcL1xYOBA7Txp7uLuSy53EyRbcOr7V1QgfVvRs5
+	9Ln0nw6r8zIl1mHrqAdIJ4h+Z9u7TyWHQR4eaKJoudu8laMmi6cYcK4c7wJpKF9bTBJpMT7mwMD
+	sezPm9HYX60GC2pow1PN9QrNUiwlw2HDBcw28X2iK4Ie8q8v2nGNvIGewdovu9udqt6Rt8qyrQ1
+	RWK1OSxKg/3C//ObpHd2uyXzFGZuwj+7Wbwp97y+4Np+1RrSb7ux2kW8A6oFCQ6wuKFy7nwMcOq
+	/xlzWZEsPtRzimlX00b0tWKv1QM38NXvHHEGBM7nfqGWub2sCT9tVluQWbpPLSIJ4XbP1BcZnWN
+	fCXUQRuugfUtdQ0B20TZPCqIh6+wDDHV0Kv2aHP8v8RJMTj/WFIL7jDwfIu4RbgoeIGPGi0Dio6
+	vnpbMxMziYd+4yfadWNSDjZSP1uL0oXiG1/iLPuMM5HI8WjXVLKlUWH+sdgK5iYbs/IDct1riRw
+	N5RfG/NF4KgOynU/Snl2z1Fk+sRMm0Sm8TcDQJUuq2ff2CXLLQB2acXAThrv2UAzK4zP5stLTIl
+	KyHyfa9hMzD87B3R8pSnJ/E26Rjp2Wd5/XZRFb9cmbsEKQ0bj7ULupwd+EBXRu8GWUsQklDuYyp
+	Bpq5kz8s/P/pDW70WP0B7Jkt2QuApUrwx9utRdWDi64RystOdD4IfaZrCRMKU2DmnRMJRosutrf
+	v/lailzQhxHf18U9QPn3WZsIJ6ugk3I/Mehy8zY1uI5n0nCA5Cy1jUh/b03KfR8=
+X-Received: by 2002:a17:907:96a7:b0:c56:b7ff:10a8 with SMTP id a640c23a62f3a-c59ea931b01mr1262797866b.41.1798463743262;
+        Mon, 28 Dec 2026 05:15:43 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm784844066b.1.2026.12.28.05.15.41
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a440027sm784844066b.1.2026.12.28.05.15.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Mon, 28 Dec 2026 05:15:42 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
@@ -106,9 +105,9 @@ Cc: linux-wireless@vger.kernel.org,
 	Balamurugan Selvarajan <quic_bselvara@quicinc.com>,
 	P Praneesh <praneesh.p@oss.qualcomm.com>,
 	Wei Zhang <wei.zhang@oss.qualcomm.com>
-Subject: [PATCH ath-next 09/12] wifi: ath12k: keep the HE settings of a BSS over a restart
-Date: Mon, 28 Dec 2026 14:15:29 +0100
-Message-ID: <dae9eb28858e183939d64ead54c6345d959c3f27.1798033252.git.julius@bairaktaris.de>
+Subject: [PATCH ath-next 10/12] wifi: ath11k: keep the SAR table over a restart
+Date: Mon, 28 Dec 2026 14:15:30 +0100
+Message-ID: <5f71ce4e3542ac3a860c5de1f22798ce379abeba.1798033252.git.julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1798033252.git.julius@bairaktaris.de>
 References: <cover.1798033252.git.julius@bairaktaris.de>
@@ -123,65 +122,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac80211 passes the BSS color, the OBSS PD thresholds and TWT to the
-driver when an AP starts or when they change. ieee80211_reconfig()
-repeats none of them after a firmware restart, and the new firmware
-does not know them. The AP then sends its HE frames without the BSS
-color its beacons announce, and it has lost spatial reuse and TWT. As a
-client, BSS color collision detection and TWT are gone.
+User space sets the SAR limits of the device once. The driver passes
+them to the firmware and does not keep them, and mac80211 does not
+repeat them. After a firmware restart the device transmits without the
+limits, until user space happens to set them again.
 
-mac80211 still holds all of them in the BSS configuration. Take them
-from there while the interfaces are added again.
+Keep the table and send it whenever the radio starts, as ath10k does
+with its SAR limits. The start fails if the firmware does not take the
+table.
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-Fixes: 7b789ea39045 ("wifi: ath12k: support OBSS PD configuration for AP mode")
+Fixes: 652f69ed9c1b ("ath11k: Add support for SAR")
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- drivers/net/wireless/ath/ath12k/mac.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ drivers/net/wireless/ath/ath11k/core.h |  3 ++
+ drivers/net/wireless/ath/ath11k/mac.c  | 47 +++++++++++++++++---------
+ 2 files changed, 34 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 74dba647661e7..73b6611b458b7 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -4952,6 +4952,28 @@ static int ath12k_mac_config_obss_pd(struct ath12k_link_vif *arvif,
- 	return 0;
+diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
+index e6490635cad53..ea673d0c81582 100644
+--- a/drivers/net/wireless/ath/ath11k/core.h
++++ b/drivers/net/wireless/ath/ath11k/core.h
+@@ -729,6 +729,9 @@ struct ath11k {
+ 	/* pdev_idx starts from 0 whereas pdev->pdev_id starts with 1 */
+ 	u8 pdev_idx;
+ 	u8 lmac_id;
++	/* the table user space has set, protected by conf_mutex */
++	u8 bios_sar_tbl[BIOS_SAR_TABLE_LEN];
++	bool has_bios_sar;
+ 
+ 	struct completion peer_assoc_done;
+ 	struct completion peer_delete_done;
+diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
+index 9d1e15aa6c876..be9a59071c6bc 100644
+--- a/drivers/net/wireless/ath/ath11k/mac.c
++++ b/drivers/net/wireless/ath/ath11k/mac.c
+@@ -6665,6 +6665,25 @@ static void ath11k_mac_wait_reconfigure(struct ath11k_base *ab)
+ 				    ATH11K_RECONFIGURE_TIMEOUT_HZ);
  }
  
-+/*
-+ * The settings of a BSS that mac80211 passes when they are made or change, but does
-+ * not repeat after a firmware restart.
-+ */
-+static u64 ath12k_mac_bss_lost_on_restart(struct ieee80211_vif *vif,
-+					  struct ieee80211_bss_conf *info)
++static int ath11k_mac_send_bios_sar(struct ath11k *ar, const u8 *sar_tbl)
 +{
-+	u64 changed = 0;
++	int ret;
 +
-+	/* the setting is one of the radio, leave it alone when this BSS has no TWT */
-+	if (info->twt_requester || info->twt_responder)
-+		changed |= BSS_CHANGED_TWT;
++	lockdep_assert_held(&ar->conf_mutex);
 +
-+	if (vif->type == NL80211_IFTYPE_AP && info->he_support)
-+		changed |= BSS_CHANGED_HE_OBSS_PD;
++	ret = ath11k_wmi_pdev_set_bios_geo_table_param(ar);
++	if (ret) {
++		ath11k_warn(ar->ab, "failed to set geo table: %d\n", ret);
++		return ret;
++	}
 +
-+	if (info->he_bss_color.enabled)
-+		changed |= BSS_CHANGED_HE_BSS_COLOR;
++	ret = ath11k_wmi_pdev_set_bios_sar_table_param(ar, sar_tbl);
++	if (ret)
++		ath11k_warn(ar->ab, "failed to set sar power: %d\n", ret);
 +
-+	return changed;
++	return ret;
 +}
 +
- static void ath12k_mac_bss_info_changed(struct ath12k *ar,
- 					struct ath12k_link_vif *arvif,
- 					struct ieee80211_bss_conf *info,
-@@ -4975,6 +4997,9 @@ static void ath12k_mac_bss_info_changed(struct ath12k *ar,
+ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
+ {
+ 	struct ath11k *ar = hw->priv;
+@@ -6750,6 +6769,13 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
+ 		goto err;
+ 	}
  
- 	lockdep_assert_wiphy(ath12k_ar_to_hw(ar)->wiphy);
- 
-+	if (ath12k_ar_to_ah(ar)->state == ATH12K_HW_STATE_RESTARTED)
-+		changed |= ath12k_mac_bss_lost_on_restart(vif, info);
++	/* the firmware may have been restarted and must not exceed the limits */
++	if (ar->has_bios_sar) {
++		ret = ath11k_mac_send_bios_sar(ar, ar->bios_sar_tbl);
++		if (ret)
++			goto err;
++	}
 +
- 	if (changed & BSS_CHANGED_BEACON_INT) {
- 		arvif->beacon_interval = info->beacon_int;
+ 	__ath11k_set_antenna(ar, ar->cfg_tx_chainmask, ar->cfg_rx_chainmask);
+ 
+ 	/* TODO: Do we need to enable ANI? */
+@@ -9690,8 +9716,8 @@ static int ath11k_mac_op_set_bios_sar_specs(struct ieee80211_hw *hw,
+ {
+ 	struct ath11k *ar = hw->priv;
+ 	const struct cfg80211_sar_sub_specs *sspec;
++	u8 sar_tbl[BIOS_SAR_TABLE_LEN] = {};
+ 	int ret, index;
+-	u8 *sar_tbl;
+ 	u32 i;
+ 
+ 	if (!sar || sar->type != NL80211_SAR_TYPE_POWER ||
+@@ -9706,18 +9732,6 @@ static int ath11k_mac_op_set_bios_sar_specs(struct ieee80211_hw *hw,
+ 		goto exit;
+ 	}
+ 
+-	ret = ath11k_wmi_pdev_set_bios_geo_table_param(ar);
+-	if (ret) {
+-		ath11k_warn(ar->ab, "failed to set geo table: %d\n", ret);
+-		goto exit;
+-	}
+-
+-	sar_tbl = kzalloc(BIOS_SAR_TABLE_LEN, GFP_KERNEL);
+-	if (!sar_tbl) {
+-		ret = -ENOMEM;
+-		goto exit;
+-	}
+-
+ 	sspec = sar->sub_specs;
+ 	for (i = 0; i < sar->num_sub_specs; i++) {
+ 		if (sspec->freq_range_index >= (BIOS_SAR_TABLE_LEN >> 1)) {
+@@ -9735,11 +9749,12 @@ static int ath11k_mac_op_set_bios_sar_specs(struct ieee80211_hw *hw,
+ 		sspec++;
+ 	}
+ 
+-	ret = ath11k_wmi_pdev_set_bios_sar_table_param(ar, sar_tbl);
++	ret = ath11k_mac_send_bios_sar(ar, sar_tbl);
+ 	if (ret)
+-		ath11k_warn(ar->ab, "failed to set sar power: %d", ret);
++		goto exit;
+ 
+-	kfree(sar_tbl);
++	memcpy(ar->bios_sar_tbl, sar_tbl, sizeof(sar_tbl));
++	ar->has_bios_sar = true;
+ exit:
+ 	mutex_unlock(&ar->conf_mutex);
  
 -- 
 2.53.0
