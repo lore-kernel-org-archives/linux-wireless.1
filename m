@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798501939;
-	b=lPI1Ghii6t4n7iZdrtph0PH19jKbXxQSYfWsHeRY+3jfTW+P2klsD2oxFBEU8JAMZR1K
-	 g1/maW9akTK9xw8UofSd/kKDOCXLAi5/aYEvqo6DN7L2y48SMWkoaXSPCHjxs+17kDO6/
-	 94RBy5CQ88bgriJc7ryB0rvByD/trc2ylbOm9PwI8olhVw7o2MQZqFJffDHGtN/VH4Xe3
-	 0k2y1R025JcT2qI1sll0w+ON1eB9JMHVK9zzAzmE4PdzrSE0BLDv7u6pLG2A0axpg8jcE
-	 +uCVE1qhOopCy2Axp/MSrrPkRhi1FrRVjGSZeejM3nTi2drNfadLGaIrf0atQMMbUkg==
+	t=1798502192;
+	b=TFOfcIlLFEJrB78v4ltAlvj4vZP3O4OH2JCFI4v3t85ZbuIr9VvdsFksAXn2zVu0656T
+	 0MRbYG06dSbKbCg7KrRVv4MJ+qDVHNQ8Fi3W/PgPzUYjdqxNMzR1gLEtgvYVAHHJfM6OH
+	 A3mcCJM46MJnFaR5toLFoLqkE55ArU3zb8dLqrBVSnRoi8MM4E8WiJyrIi8kbTn9tdYXk
+	 /fq7MQC4TSq6sX/jTjVqZCs9vdWACPTocXClscYhL9gHErm9KPTgfgd+ltune8rQ+qc18
+	 IiVs84OoCmO2Dr9SUg0vYrnlCFzGcCrIQ3g9H8XK8dRSxBRT2MVUk1jlOek6lB4+Kig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798501939;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=z/xua9eT0w9VZyaYbKB9+OOoTYgpzcwTkP8SvDkUh3E=;
-	b=fOFiwqrabsaRmVRGBiyGFNJQfKC4xWejO6GtQoqZms3pIwdWYJu9K2TlkCRsXaOSJyXi
-	 XUkR3R5vjXeaLFcnESaII/C8uvGviXiYpic+R2o6D7JpqQZ599aHyvQoHzRYtfLbK4k2q
-	 qT4oZx0oLyBo0SurNM08LD6huaBCt6SqR35ZSvyJnWZ9HRnAXZ+VSLeWenCk09s2KZv4+
-	 nZB3TrXVD5IZbkq9r7PnOv1IelNEBBaeGJm7NBWbGH0xtjVq1nu9FuyOjSpFTOXvILK/3
-	 A9Ij5x5K/nFag4QKyABheOn7mqDMhAWzzzObZxnDZW9Mn5qkwUUUuOkaS9Aq4NAAHHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798502192;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=lbUjwi/OkIZMY3AE1xh6qIFZqSXNSNJ23sECrysWjzg=;
+	b=It7TVqAqszw8Pzp7ldP0/D3It9iONis+wS5wnAS4kBolOUO3wfm1DgZa4nmP0//+UIFx
+	 o0sNFmLq/gCaksEKidqPejuCPZmSQQU5rIoLNNOVVrjxM0DLFbJpcP0e69YLVyyfQipkF
+	 t1cBCFSQEBRLBUgG5BwJFamP9LcuMJHhTRbQunZr4UQ0sRyoVwdblJSQmHSHlmrpS/fdf
+	 RDnQ1DZfmDM/QIcgf+VAtip1uBzB7WPPNi9Xz9X1GCmge0Rde9PXL5iiT6ZeeAaV4F0Mn
+	 BS33bnQ1LF4c6L8l3Cl48egtGYVML2PH+RmP8LEAFSA4jVxdm39kCcR+K47waoxU8BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=v47HGGSP;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=SUknEyH3;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0917A606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 23:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC2A606A330;
+	Mon, 28 Dec 2026 23:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=v47HGGSP
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=SUknEyH3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-To:Resent-Cc:
-	Resent-Message-ID:In-Reply-To:References;
-	bh=z/xua9eT0w9VZyaYbKB9+OOoTYgpzcwTkP8SvDkUh3E=; t=1798501938; x=1799711538; 
-	b=v47HGGSPrfvS4DDGMvG9hp3uN7y7T8bc2xc8y8GEYBORqAUFKhmu4Y3A9UCb8YbhR/poPQZ0fKh
-	dKV0zqsNLm8F8+nBxD4VTadi/IPPiiHwGZt+e4wzLoYZgSrmcbf6Gpbopsn8/Xq1RtUVDHkzcq8L+
-	W+8yDLWYaXlIuqr0Tn+Ixj5SY01N1Uqhp8eUipFbToOLvFlScM1RlOIxZ6pDScgKUGb8p3urEKMYu
-	04FOZAWvtuIIgKDormm1iwwUZ41OO74u/vk1rOPwuJFqwhKXffLlVKhVNoADX/OegECSdQN63cydD
-	dqjY5Z9P+N1BFt4IV6pp6+OpsGlOyH1cCV8g==;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=lbUjwi/OkIZMY3AE1xh6qIFZqSXNSNJ23sECrysWjzg=;
+	t=1798502191; x=1799711791; b=SUknEyH3H1LHabVwwn4BSInbDDV5m5k5MWiZtZNz/BQxhQc
+	l1+FIGwj8hDsQ4ObENfscz/7ZFAxYGld5nyXhA3YTOPhgy0DyaKUnFuR3On1AaLHHfjqeyxHbucpz
+	JR6HsyyMaKumBXtgABUEEXd2q0NfAhecjqzP49iyjSmRFHUxGiSoyYn3rhkC6a2CmukO4jtyCa9H9
+	5tDie+UgItN09wbwIi+9UZ0Xw4fLLyipvgAWTq/vYm9mTDEVJxiu0FwwpO79c85aptofBfa3wcLWq
+	2KrI7JL21j+7mej4nRsOCVz+9r5Txkyqelgn8Unz39LUBRlYuiPpNiZG0cwrsHAg==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiKVf-0000000GBMC-2AuL;
-	Tue, 29 Dec 2026 00:52:15 +0100
+	id 1xiKZo-0000000GDQi-1wMf;
+	Tue, 29 Dec 2026 00:56:28 +0100
+Message-ID: <0e3c189537e55593fbd579151d059b358d72213a.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v5 10/19] wifi: nl80211/cfg80211: add
+ support for querying ST context for target AP MLD
 From: Johannes Berg <johannes@sipsolutions.net>
-To: linux-wireless@vger.kernel.org
-Cc: Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH v2] wifi: iwlwifi: mld: keep STA ID until removing from FW
-Date: Tue, 29 Dec 2026 00:52:07 +0100
-Message-ID: <20261229005207.c5537cbb480e.I5b301c02fdf9c0bac9e982b26e68d713e41f15f4@changeid>
-X-Mailer: git-send-email 2.56.1
+To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 00:56:26 +0100
+In-Reply-To: <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
+References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
+	 <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -63,92 +69,31 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-malware-bazaar: not-scanned
 
-From: Johannes Berg <johannes.berg@intel.com>
+Come to think of it,
 
-In pre_rcu_remove the station's entries in fw_id_to_link_sta[] are
-set to NULL, which then allows ID reuse, but the removal from FW
-is only later. This can now (due to async destroy) happen after a
-new station is added, which could then get the same ID, clashing
-in FW.
 
-Set the entry to an error pointer to prevent the ID reuse, it'll
-be cleared by iwl_mld_remove_link_sta() later.
+> +	int	(*get_st_ctx)(struct wiphy *wiphy, struct wireless_dev *wdev,
+> +			      const u8 *addr, enum nl80211_st_ctx_type type);
 
-TLC and BA notifications could now come between the two, so drop
-those silently if the station is in the new state (FW only) and
-don't complain about it.
+Maybe we should give some small context to the driver here (ideally not
+allocated though) that it gives back to us?
 
-Fixes: fa83b13ae4f7 ("wifi: mac80211: destroy AP stations asynchronously")
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
----
- drivers/net/wireless/intel/iwlwifi/mld/mac80211.c | 2 +-
- drivers/net/wireless/intel/iwlwifi/mld/tlc.c      | 4 ++++
- drivers/net/wireless/intel/iwlwifi/mld/tx.c       | 9 ++++++---
- 3 files changed, 11 insertions(+), 4 deletions(-)
+> +/**
+> + * cfg80211_notify_get_st_ctx_done - deliver async GET_ST_CTX result to
+> + *	userspace
+> + * @wdev: wireless device that handled the request
+> + * @sta_addr: non-AP MLD address the context was collected for
+> + * @st_info: SMD Transition Info (set @st_info->ctx to NULL to indicate
+> + *	failure)
+> + *
+> + * Sends a multicast %NL80211_CMD_ST_CTX_EVENT reply to userspace (MLME =
+group).
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-index 3f458f919c2a..897d19abb8b3 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/mac80211.c
-@@ -2616,7 +2616,7 @@ static void iwl_mld_sta_pre_rcu_remove(struct ieee80211_hw *hw,
- 
- 	for_each_mld_link_sta(mld_sta, mld_link_sta, link_id)
- 		RCU_INIT_POINTER(mld->fw_id_to_link_sta[mld_link_sta->fw_id],
--				 NULL);
-+				 ERR_PTR(-ENOENT));
- 
- 	if (sta == mld_vif->ap_sta)
- 		mld_vif->ap_sta = NULL;
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-index af28c3bd5c90..58bfafe1fbb4 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/tlc.c
-@@ -941,6 +941,10 @@ void iwl_mld_handle_tlc_notif(struct iwl_mld *mld,
- 	link_sta = wiphy_dereference(mld->wiphy,
- 				     mld->fw_id_to_link_sta[notif->sta_id]);
- 
-+	/* station is being removed */
-+	if (link_sta == ERR_PTR(-ENOENT))
-+		return;
-+
- 	if (WARN(IS_ERR_OR_NULL(link_sta),
- 		 "link_sta of sta id (%d) doesn't exist\n", notif->sta_id))
- 		return;
-diff --git a/drivers/net/wireless/intel/iwlwifi/mld/tx.c b/drivers/net/wireless/intel/iwlwifi/mld/tx.c
-index 32df7f7228c2..4bc0af074bb9 100644
---- a/drivers/net/wireless/intel/iwlwifi/mld/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mld/tx.c
-@@ -1375,15 +1375,13 @@ void iwl_mld_handle_tx_resp_notif(struct iwl_mld *mld,
- 
- 	link_sta = rcu_dereference(mld->fw_id_to_link_sta[sta_id]);
- 	if (!link_sta) {
--		/* This can happen if the TX cmd was sent before pre_rcu_remove
--		 * but the TX response was received after
--		 */
- 		IWL_DEBUG_TX_REPLY(mld,
- 				   "Got valid sta_id (%d) but sta is NULL\n",
- 				   sta_id);
- 		goto out;
- 	}
- 
-+	/* internal station, or TX response came after pre_rcu_remove */
- 	if (IS_ERR(link_sta))
- 		goto out;
- 
-@@ -1608,6 +1606,11 @@ void iwl_mld_handle_compressed_ba_notif(struct iwl_mld *mld,
- 	rcu_read_lock();
- 
- 	link_sta = rcu_dereference(mld->fw_id_to_link_sta[sta_id]);
-+
-+	/* station is being removed */
-+	if (link_sta == ERR_PTR(-ENOENT))
-+		goto out;
-+
- 	if (IWL_FW_CHECK(mld, IS_ERR_OR_NULL(link_sta),
- 			 "Got valid sta_id (%d) but link_sta is NULL\n",
- 			 sta_id))
--- 
-2.56.1
+Then this can just unicast directly back, which may be nicer?
 
+But if we allocate some struct we need to track it etc. so that'd not
+really be worth it.
+
+johannes
