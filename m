@@ -1,67 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798474786;
-	b=dHM294GM1wJwHOqTCCSBfWvUULxmvo+fYAmJ0TeljtRJrC3QP23uQvfhYOpgI9XAWVye
-	 aJQ8k+sIwhdjJbjWApkQM9T/15E2L5jchVFGsHLwbErJvl3pthY3eLWQ2BojP+1EGl2TJ
-	 bmRrsyR/AJvFqp2UXwPOyS6tVCEoFLwPl3gMepilEAoWCCEtFmAZM2vwXHOOmHYHQUVLV
-	 zBzZUyOXplWtN/dsTHWGlcNuaFijlyiFDRYzTD6VZ/xrgjObRftOEtk0pTSiFO/o5GqLQ
-	 4FuJ9iuP3C7u+u2gMVKvl6w2WVF168f15oCLYClnZc0JUv1g0p9ngzSLBsLsmBwnXaA==
+	t=1798474839;
+	b=jBFr66t8d4v1BJ/tyBzcGE7fMz6GM4w4gvl00DV6bFzKk6hXZfHNPqaHG+dZ6/xKbGgp
+	 h5yvNXDtI31ea/u5ROQ5Dr9e9ekHr6DcIJ+uu7+ykYFoy8+23I95oqZwfOwyzqp2Hv+wC
+	 cUGnZnZIXMwA+qvCXvha4smT/8QQ2VKbaC/+7JrV5k9YE66sqLJZASO05DfNPRa0juNWh
+	 wK8L5bUE9Vqwx3vFo48ezSdk4zaI/fUImDXlwK0v1L6rs9k76fMFeToHStzeHq9JQA7DR
+	 XZuFr74WPE2nObeaJ9J+G1KcJK4cnoJPuZVOVQ10EnQbbdinNlWllS7CpurI3+RchzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798474786;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1CPQO8odnIIsKoy5o3ZD3qBD4kCJfTpvrWKmhjbTPR4=;
-	b=Vbk5q8UwqUYFYWBmJS+8QS4K0iIWxN8vukX99oliimhXOwovntRU5Beu2GQSVuEBOE5r
-	 rddeDCkGUZ5fMuRWA1/nyAkt8tMT+X7jCKg16kkUMrOwRuILCKUjwfxO7+sN6n3IcGYaV
-	 bxUbnYobc/WeQ1QqR2dvomwIaZoqo4a99UM+azORCLGlhvJ6hnPP1iHmHbNAmlVRmCMOY
-	 WE09x7pixf2ffcN41Ox4nVIcAHuoBcfNzI+4lq3ZZ349i/7qp66KGy/0suX98kAXxCxlG
-	 JRE0rwIs02/nG1gQmS73Y/fxZioPDvHyXE07URKHBlUiQQWMz4wnqy1+C0cYvGJcWZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474839;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=plZpZgp6t13uAWqXZeowih5XEbXQUM8vle4mJTA1WIk=;
+	b=nbgvX6AhxQtNIQwtWNTR39r/fYdVfxLCCF/3v/odxwV2U5Hgb/HuY4G39v+rx0TGgbi/
+	 rmQjF60wWcpJSXWjcESt318hpdA3RzvwJy6qDfoAk/T4EHNtK+mClLOwmPqA2kVTWdf4h
+	 LMzc89YxVcBwWPTq7BDzAikXUcr/TTfWoJP+yO5IbkjIIeukRFJ1O+H/4vGetF/duTBJt
+	 DYxdug7tG+yS3huBPGjhxCunorqcSvWaqX95/p3/ZZ9+bW/LO67pOhraRwbWrtSSQfEgG
+	 rOZfsbR6nMQq5yVO3zE6b/sbvEddyaVCVeHtwzzDHplBT6yBxzIPhJaUieon0hnlR/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=justthetip.ca;
-	spf=pass smtp.mailfrom=justthetip.ca;
-	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=ed3uob7N;
-	arc=none smtp.remote-ip=95.215.58.68
-Received: from out-68.mta1.migadu.com (out-68.mta1.migadu.com [95.215.58.68])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=michael.bentlage@web.de header.a=rsa-sha256 header.s=s29768273 header.b=iP9aPgyA;
+	arc=none smtp.remote-ip=212.227.15.3
+Received: from mout.web.de (mout.web.de [212.227.15.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A10AC606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 16:19:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A10AC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA8B606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 16:20:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA8B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=ed3uob7N
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=taw8oVT+6+oBimqoilHqDKpZMHpFkwFoap+kCBvTQD8=;
- c=simple/simple; d=justthetip.ca;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798474782; v=1; x=1799079582;
- b=ed3uob7NzgIDYgpRwukvis1lEU6QOMYuwcfllCuiyMUEID0MJ+NxuYnU1O+tqIxuOJ2b/JuC
- GFMof4LKH0gf0+CawhmbGF2utpJ7a8KUEwj3cx7daprnUNpGTTf3PpgwrRxREeRzMJYbKYEpW2l
- WBeTnXM3fUwZ5+uF6QaVvL40Dzje2qrO1l5QCnPWsTFmezI5iME6WRAmmH2fDqTxQipa1WyW750
- UxsXY20V08ZhuC4iLW3BkbF38EdgpyWSfjOPGN371dLZzvtX74qR0ArYEnPOJi99ycKNtMC4dy/
- xTJXuUXNdH1ach78DHgj/jJU41P02vJPpzxSxoSpIlxPA==
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f03f7b2ce7087043;
-	Mon, 28 Dec 2026 16:19:42 +0000
-X-Mizu-Trace-ID: f03f7b2ce7087043
-X-Migadu-Flow: FLOW_OUT
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
-To: Sebby <santosjester738@gmail.com>
-Cc: jb.tsai@mediatek.com,
-	Felix Fietkau <nbd@nbd.name>,
-	linux-firmware@kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [REGRESSION] MT7925: throughput capped at ~7-10 Mbps w/firmware
-Date: Mon, 28 Dec 2026 09:19:35 -0700
-Message-ID: <20261228161935.7081-1-lucid_duck@justthetip.ca>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CALePzo4RWKfWZ7zJ9B8h8B6JbLEq5jNayq6A0ycx-cZ5m2vSwA@mail.gmail.com>
-References: <CALePzo4RWKfWZ7zJ9B8h8B6JbLEq5jNayq6A0ycx-cZ5m2vSwA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=michael.bentlage@web.de header.a=rsa-sha256 header.s=s29768273 header.b=iP9aPgyA
+DKIM2-Signature:  i=1; m=1; t=1798474829;
+ mf=PE1pY2hhZWwuQmVudGxhZ2VAd2ViLmRlPg==;
+ rt=PGxpbnV4LXdpcmVsZXNzQHZnZXIua2VybmVsLm9yZz4=;
+ d=web.de;
+ s=s29768273:rsa-sha256:jWpZSkd/5+vY2XAVVIBlv/1XaTub
+   WD9k+qScVDLz+VnOXsO1ziALNTAOcFwFxcD/Zts01zCVQDamVgQuhwo6e5qMGF181M/EYaYx53z
+   MaArw4MhNtG5uwFXw1NjzWd2wObKK8d+hLEBttHGggWgasnkLsVUfv/wO3TeBFd2eidw9IPHwAX
+   xaIByPO4YfPs68UaXGL3Hgjel70Wk5qwtP6Z2YgNYUrRcIJvTgdcOw5H+RXoLdHmXpyS8NbtXjV
+   Ljw/fnf9+lWAtY/QtbjYCTfHhSe8YKAun3qai8XSNyI7h9xp2PDBWX+woU2FAW+VGRJUmWnv/b8
+   e0/2K8IhweQbXg==;
+Message-Instance:  m=1;
+ h=sha256:
+   qwbpSXZs5nXYGi/4/m8iX+JJ28+6qhS0WGCoB8fc724=:
+   plZpZgp6t13uAWqXZeowih5XEbXQUM8vle4mJTA1WIk=,
+  sha512:
+   Cf18/Eg+KrnSva453aM7s3Cr5AWg1sawR4tiN3SNfpHgykhbIPvZTOgI61DcuYwClX0Hx3rTZI5SjWfhEuFLlg==:
+   gXnSWiMZqLCVxq1tGarMAlKr2x5Ye/+2vQGfeHOAxPvr4MxTe0v3SnKebsZ5XOjuWHBhCrRtkmq3fVeAXyJnQQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1798474810; x=1799079610; i=michael.bentlage@web.de;
+	bh=plZpZgp6t13uAWqXZeowih5XEbXQUM8vle4mJTA1WIk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=iP9aPgyA//zwUk10l58MOszWmNcvkOTu9EQyJwLrQEiy6a0A7wsvZ2qkvpt45kzk
+	 pPYR/wln5fqpqIQpEgm70/9T4vP/LF3fcCHp0mllYF+VUxSLV1GReymhxXN36Jf/4
+	 7/A7ZHbflHQ+SXmZd8W9GVmx5sqiiyVqER2WrXPfCY/SFnl2Kj54acYGgOTqtcNHc
+	 bjnY3ynhBTwkkM6qXXlQtdkh8zFsIH+wW/LZUOPvWzZ+ylhJ2eVGdp/yJKdXyjTVM
+	 88yTmPiKHl/vGn9/2FbQrqriRC7MiF8B9d2BHelgK8ia+d/YMEFOrRReC6H+p6tfL
+	 Q4d6hW0oc9aFjeEQqg==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1MiMAE-1yDRT541B8-00btLj; Mon, 28
+ Dec 2026 17:20:10 +0100
+Message-ID: <d47b565a-9c13-479c-aff5-f8121c2c8ddd@web.de>
+Date: Mon, 28 Dec 2026 17:20:09 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -71,356 +81,158 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [BUG] rtw89: 8852b: 5 GHz TX power drops ~8 dB after every scan
+ until driver reload
+To: kornel11051986@gmail.com, pkshih@realtek.com
+Cc: linux-wireless@vger.kernel.org
+References: <e946d888-7ebc-4c4f-8855-441782108491@gmail.com>
+Content-Language: en-US
+From: Michael Bentlage <Michael.Bentlage@web.de>
+In-Reply-To: <e946d888-7ebc-4c4f-8855-441782108491@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:zHRZQMB0F3lj6jPePzRFvKjNV4COSJseFRUiWHXVdA3VT+v7L9o
+ wznX0MczzSZav4Ot+wGwkU/n9pxEJORZF8DT0/kpZo3rRgJQ8R+9F9fesCrDjnGW0HpT+gw
+ x7mOdQC0d+wwWmykvgvJRbaazJAAf2veKe7ORrWos1W4QODdkzz7bGOrlo/U/bVFY/ox53y
+ 6g7aFay0rLQda0Ugg86Zg==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:YT1dRvu5LYM=;Gn1mRSK/R4aYrmxO1D+mh7271D3
+ cl5PxDl4HJvFlBYK/73ygsLRxA1KAJwGu3IhfI88DLTFuAuGywgnyvVTMdbk+aEsRAPGq+sjY
+ hYS9/VUazF/7g00wOQgX/SerdiboAAQ2p8Hp4ogoln4XkbKYhDTjVxrL1rIJHmYGfjOCvT+5x
+ mwSHYpPEFzbKI9hqKjRH/ll/BDAhovjWHRWI3V0jC4ZAcD8VBPbofRo3WSTX/3TCVgVhCOjlO
+ XYB56x2yHi5tnPIVlSUkw11b7ko93EUR/AK0lDxg0Hz7Mv3Vs/nHyGqrm06EUHBWDUOCRT71i
+ XmR/9esMjXNfH3OoxG9YZwEvO8k8fBaewlu/j5YAml0JomJEAodrdRxV7+Zf35ansMdJX/XAx
+ +qkuLZbZO5o2MbiixiOLt/bbj0TCkmhHsBi1bSwiyL3ygB9wjxTj0WKgKwdKyN2I5uqEwFJux
+ vr8pT0cQhvqq8WJCKhBgTKQCO8i+LdsPKuGl4uHlpKhTATe8aH8qWThxCSH/zKqbISCnXGk52
+ Opm3B6qV+wIi/+Pi7idFzQyVlmMc4EN2NXwlvaVw+ioxkSi3nSGYLRBGg/z3BMUIW0GvOxISL
+ biKw7lixVHQKvp9GwAPAnznVbvuboF5OXchZ/EtgV9CwKOQ26zc1viAHaqu1IFxGIwa9GfLKC
+ Wpp7BZvbmoIRPxqB2WrUIOjrGu07EmX1DSPfFX79JQy2a2IBTW15buUaW4RHz98JpiK7TYsQ8
+ +ZiPzyaIbbPb8nOuch34fGoZdhtt9hm0tTuM00onr1V9S4f2LAxuYIhb7/UL2Jkcsnt2xOnU2
+ 49ocjhNgGt/gtHY+grn2hFdI3VDgBWYtvjE+txvWuUa7EWdl1JkBdw0kSy2lIomLbuiAyKtZ5
+ WuKzTRqIWb45xHnxT4ckeJ50lEvCuNpEoOs5u+ZD8Wp34h6EP2km8e+deB0KUb0agy1WG0RZ/
+ xiWWL2QtChEuR0ls6v8Vi667ZfLt42f0UMBzEsAOngDYF5Nrk95NlCIYyC6h0SAoTeM5az0hW
+ MEjMRZiU05vC76CrK157DmJPEm4vJnmQgw5iuzbuvE9lT9mngdRJxiY+fy1LXOSmhM8i/ONrm
+ eIBrZ905fzkp8W1KSH6ukoGkmxcyyYuUqOX+Vg4WgH8FEQDBjCA+u0lGhRWchwiIofu3GUs3V
+ TVgIusaNJxOJgrLi5jCsh79Ju25bH+yv5g2MyZff7is5b/37IJeUAIGKx3Z570Vc2yf9nc9G/
+ /U+cavdA8gs36h+jWvm40sbmVWxbSV+lN1R9Wlv2C28Skh8XihTfOhGum1sdJWehlcuPxUZMv
+ ebfGDFtMohaO6qyLhgssimTLjDaYWLbI/UYQ5bGzUGaj7oh9jwSSUBluGnOvnhNEYaW/nNfCa
+ KJFiBmuXdIUZfa6tIjp31475yuETajIu7u2CcBqX8DgRJyyaoK0DOGF/xrcCp0DW4FMXDCOnL
+ /ntebdKs+oDkUApqlxeU7hKMY3OTWAQFElzutKuY18eYtUc7tQO2a03wY5QkYG5L2hrh+/91k
+ lZsCnUuOktQGNTmm8ehfhJ8LWmDKD+PdhuyHLI42u/iGFGc3aHOUuP6xgUM6dfJHdy7mx8qC/
+ ZDM41L0EnEV3Khq8yia0Gs5cWovpEGSK6UJRbSq2j+ATUfCLr9PVHukYLszn88Sb3OMTyPiF4
+ uf9773fqEtQ/j+cqvTe18B5qEaTkhZJ/SoGU05dutTLPEtj5mNrTUCxAuc9XMXEMuswh45TzI
+ 5D8zvgUECZFZoFrEmlGBP18SGEV6FmeDUA4tOZcLtxzbUY5VinSmMVRIOLycmpO2WdyxqoHz4
+ ypI4nqVl5/fP7/dWEPAChZ/Veu0UMcsBSQyIqaXoKtub9nbbk6uiLlD97cUW9XP9I8W8Y6Fll
+ fA3bhXIIPbRSh0r2LsfvaEyu68+tr8pWOe9H9GkJl0atJ4ZNRQJvKHr429POSErpEP2UdAzF/
+ 0Ncm04IATbZszNgrAXFUFu1uVhOsTLcQ/PxLYOXHLtmVOb2f1O+Gq3Jl2Am2amjeEuuRkDfwS
+ MY3pvvXboh5NKBcCTKuj/qpZg2bjxMcCROlduGq1zoZJcRJuxwFmqMNn5mM2Qct8+DIi+LhlK
+ jcb1HvbqrzwHm/7pLhGRP46NoAXQQzjP+8iM3u62FRf9VMaiZO6hQgQ7bO6kHui0m3a5w1nFW
+ G/+Tx80YffDJL5gFwWZlNg2f8ye3wTIJy01PySpOGddg5KUiWu4Kel3dsD4UAJtzREaWFZtwz
+ fhEvOyP+nsWZBu6h7XI5GMS5btDwCtq/0vDg8Se9BViwQsKhOYbWDlZ1vHp5+mew0H2X8Z4nQ
+ fOzln+2dr17+TfKktTP5pS7Nb4yFp9vIKl/5zYA392NAgjKRjnTa5UYyJu4qCZBPRajBvZpF/
+ JHjgyDdmEwFWdNCaTzNSR5e0wuSSUJKEh+YYIuTaYCMf/AeExz0npNVnRtBTve3RUZ+Yis50L
+ NVGd4F5Q9NHqrVgD9jcxbXTva8uOMOeKV4RZVMw6vTmhhrZ113sZKfNjPjtldTrWHokgDQ4N4
+ Q+myJHnZbBRCZ+oXqtYkaGAW9BcVU+GRwt9UQX6hsFewAQpYQtRoUn7XrvniMZCppvZ6wXEqm
+ yr7YQZcbyT6tovvc7Cli7VQzill+YhZaihsMFqG72aTrbsSGRBnekvbiCLvPAe1IQuHOGWNuw
+ 4USG+UOKo4aWju9f8xiBd3Psw0BsJwOvjzdpNaZz3RbG0jwD+luB+lZEe+Uwc8z6t0S6aMjiW
+ 4iGkka4X4nsLhrtDCHJM+jg6M+kQT3isItuqGF+a0MDBcEayUkJmGjIih1p4/vZjAwwNsOgKn
+ j6GeynPW+YL+S1KUvI6osBxRCGkEvUpKAuGnyzf2cw+hzQMvsCnWfVlZo4FKhRswYfi5MrGiS
+ 2+DMzDrk+r6IYCUrQgW1EQYtUdtdiKZVmYSa8WMdveXJ7e456HU7FPJT9Mefwo6y2lBkyj14O
+ Ul7yGTLEgTbLF6Noj5pcg7jKPWU/gPKi/OZky8A6rnE4o5rZl0PKXKw02QixtsLCWeJwrK9re
+ 9JhpOu6zW9qLi3BCKPmnIdoVyO24rO68lhbZEAD3u8/wCLSAuHJGrBswwogTv8OzHDe8HGrxj
+ LXAXLfPmm4lyJhatO+YYdz+fdhX4jmTvd3jftql9lEMa/Rx1KR+Ljtp8VG8RbD5cpvZa1dJLR
+ nAiDElHeI6NvAW3BlzKCNzTu7YOiPE3hU3xZ4TaxU6vOIgCKjjB2RIZm1bDQYVPaCQxsT6Oo0
+ R5vyBjTrGcGGD2RI0H/gSwx0PQOmabRemP4sACrm+ity1csyjdgQS+56A6H1o+7w+3A7e/8yR
+ p5/3atPRD81cIZme7+HkkCaiYXa86mlV1OXNOe6jjZ3cPQbfrb934xxCs0v38SeeoXPnFh8Xu
+ GpcswPCSWq5/LFnoMIYIoqC0DtONCAQIsx6jOgSW84JfRglQjyEYh+goJZWjobPGzuRmf5Wn8
+ My7XsiXNn0MGfU9nBsz4VliKt9KQ5wqk9BVEy4epxxDGP1GRfTH7E2lwPJFDQP6MFGlRJJFS9
+ VCWzcEuRhOy+9pSg9LwUzrNAZqXzlZOVSdKhbIlByZrjGi2UCL1nLOfZUPyJiIp8JSsEOlvTV
+ nSJ/qwix+OLdmBRX2TyiSa7Jk2+9mpjooMQ415qQNW8lwECezYRxFloCqh4TNSGajO0tFSImh
+ ZsPtdASWQYIRrvh8NF8W9BR6+SSXpjVSqd7ketU5gBjK7tXXsDr68IY5ETxavx0HsBSwEJ4Mj
+ MdiSYd30BDiO4aNCcs5mczQMNyM65H9GmRnwAQAz6AmkhlO/6hWopydGDFYzG2Lwvl/nSX60D
+ QvJs17F1dyxHojOUaEHFJZmvxLpxSSTX++X8GYgWmWoEoOCiQ2TJbpu6X+bUYku/5pjjKk4m6
+ X74xckllhCDz4UzbQY79qnkzn/esk5A8bwwVNZ53zC2hsM0sE8Xo8LWMz+dhaKTvFlhCzK6X0
+ lt6gNK90Pc6nQBUtSf8kmTpqJi4Q/U5cmsH5+fTfmVbDCLDQ6RLQ/ZEF36cGcY8tLzLcpP6p8
+ zrcF3xZ6ndSHVdyMgBDop1zno/7CdA31MH8F9dkA0iul1bR4yj1aF63dGre+rCITSy/2Lwpq8
+ z9nMQbeVMgDIXZ2AnUHovhsf52QoC9awEtGR77firrBSkuPrzv+bfpsP/3TkULTwyTOirh6Um
+ 0/OjMSIeR+DVCDSLVV4qzIFzR7Tdc75tjGr7B8z8nGAs+G/msPGMzrjG2ot17saz0+7DJ+zxR
+ zO7TQKOJoMca/1mBU7VnNcPQ1nFQTJ2F12/comMi6zv1URpYiTesQLted6PhVU3vz3Kotlju3
+ sRQsRFpSmnCv5MGzCKmYJJ7e6qGH1Gfoem1Shna+Djjea4YeSUHqYduf8rrXUxL656xPJ/XyH
+ wx2BMU8bITiNH+M/RmKIhyaWWWKYdmAzA43Bl0a9pG57aT9gQ5IpOaJgGXmAl+Ig3PnpI7i2n
+ VUavhZ40oVrkERM+y/1VpIFkCzG1gMDqgsEuGzxL/ppQNujhVQuMGOxb9CQeddZaQuqEFVkeu
+ O/FuHnZB/a3GuPk75Ru7YpEg2KeoMyNmo1Dmr6MWPIT32G2jg6HZXGsmw6tkiGGsKixD2SZHY
+ IdOLoTt2OpFVNGdPFQnH3ULRJxUQj675W2GAVti8ONopuBJYT5+7/liHzWrhBl4A/FKPVFhUM
+ L5NVBzlOGlZdGAbVQRFzGHeHHCLCmJ4cZNSHeKODBXV3sT8Yr09hNLnoRoBsuDCKYahj8lvGb
+ NE/IZs0G48jDZBgT73IdDrhQbHmFcur2OQ2/CcCcoLqoCT9Qqerm/mtYb7v+hYFoknKMsYRaR
+ 17ztUNf0h02IXDWv1NaNzoUChG1W2cThGWBwJrvKzNqSDBP501kJ/BdV6PSd3reIZiWo6eVPF
+ 5hvKP8POoOFhApechhBtNnjFkGn7O/n+H8GZ2dw0rZM1dTCp9b7I8cJ+M/RBS6jCK8/jh/vHT
+ Lbea+QtYakj4gjW+ZfzntHzWP8pvCRqahy66i7t+GqqnfYrrK46xSEcQtzUPDAvxiNALY2Apo
+ 0PPWVu6rM06Oc8nOI3Ol1mMNt1XrtC57quHT4VGDrJouOI9dsXim/ymm/0+aYNrpLOa5NGTQe
+ L6kgdacSYRICO0TasCAMhkn3wMbHEzhxImYNVHyxheaHXyQJw7SQV6OjZ+K5S44q+CkSaRgeM
+ YZfHIkClpz2AdmmCSGBwVtcDTvFZL06ianXxzX8ZH1nK2GG6uOBNv1mTyATkKmAqJyZ3/lLwl
+ SVhnufY6NWKIXSEtSmkebUC0+YClg5WYole+cSzO9pXMEjKCTtyYmSLadin0IRGgMsZiS8cNv
+ oCU1dVkw5x8w9SXCbnBeaANjtlHaiLnyPCd3qrkzUMO3DQ/O1qF5VoWJn6t9ryDGFbzxDJS6T
+ tCw1FQdaoj2Ncr7eLZLQc14upUkDGpBMoV12BYCMWaJSsqC2E3CjsmIRoRKeT+y7mf3gMFi4m
+ cFmKRGd1jIDVjeWM9b1JaeLhgS6eAuJbYeT3DSYh8az0BSMFkhz6AYeJEBRyM31FquszCFBNw
+ aO1L8KTcXkJJ28P/wdmJfJ+VVQcpmutYFfwlnIs+V4VLFaaet8++zh5z5gmFgRIcNx54C61XH
+ WwMgE0qHtr3svxB3nGBTvnfF3bHH7d96dgsKYn/L4FsAiVSWTZlURhugebfa+usZgJpZG3plJ
+ 0A3z8dQ/mqR/AXygV/kqKfmujjrb1+UIQ4wC/gPbkiRj3WpHJYaS5UfBSTL+R02AVZR5OzSUn
+ F+Lom7p0GX9xllJCv+pjUoJIgZje7JC0u4lhKD38QZEIQ/aOGCr+wZqiQlbDJd/dFYTS6wu/k
+ jkwYqnt4ew6symC52BeFiTD5aVIH608npo8nWcLgqwe4gGot9+VBULRXgln6JYuZEg/seEH41
+ In7ROEqlcl2iMy/z38mIfxKz2PGZyE15WpUaUIGYn9xW4gOW5azdJ8T3MCd47Cz+1XSp3Jrw4
+ w9UPU6zR9MWiLbMckZuc3xGHWHXkxCd74HG/c53IQGsOpSvfAnbLAdHNF1DJYnLvSje3bRgi7
+ 7x1WCwQr8TrcgykLOhY9pOLt9Z5BUmouz/5exB7fz+aJ/1LaOguGcqEoTI9XbDstNrzcG7Pj2
+ AYEeUfAMu7uKkD8nf8ZGitRDzHc++wQrIq+aQkEvm3N+JehFebYvTFqpSUhTANNbNCtvqR/K2
+ UsZHn/TPj6BmdEWj+rdFLfceGTIWnEdICn79lHZJMyYuB/HYHQX8vT0LnppNvq937jzeaVyPD
+ uKR4yTSsmL6DQ3HQF2kxIILgFQKak3yerkYheFvRGLJrDtMXzzplUBGs574kXvVyM9UHZha+e
+ j7NZKIk5P+7PBmt47326KGo+rzVDbc0vMu4whPOIsF9KU+I7L22KAHntRhqEgVPGOGdubueEj
+ 9HCs60kz0W4+WS3rFZjiiguRDUETzJIIrxL13ex002Fzrm5sTtDVVyW5BW/IpwOgkMui1zkRV
+ tJOgr81iw5EscfnZo4KifmMpBMV00mFcw+UJ3TasKXIihA9F/WnX2OLhF3PhxyeuvFQz8SGLp
+ OVRjeTGxBwRDNPKm0/m6jLsEG5u/n/opq/CPvEcXjyaRimrJO27r9S+OEW9MDAB+iJh/hs7GP
+ p6+nda1tpTcw4lkt1gqhn4ZsIzkEkLqVQ4eiBaXcXzhViejG4A+bKu/Zu9IBNIgqmclTL8Nwg
+ bslyGeEpwavzw5gAOuKdxpi5A0Ek4vwlkZrMQooVSTMkljTprFMWsSEVJtutRJiwIEZWL/3er
+ fDHz6+j/y+ZmyT/Xo2ntnXsDtaOMirtLdhrBV08RXf7Fel2G9imkJ6Ak868A+vIZSSVRc2cdQ
+ THAvirs/YxYip6b3VxtXoiSHX4hkxc/RQ7j2wP2WN4E/glEV/cOpNovxZMbQXSHoWYfMLrM4h
+ M7oMnlL20CszbFFpQ6fBEdPyBuew3cDZpv8KHfW4hfHl8h1sq34zdCztv3ks8BcVidfNSvRn7
+ /G9ri2PqMyOkmX2bF+e+xEEdsJF3bGsQX37E4OpIhlTwnMPWqbmoqjuPxgg/ALG6SaBpOzAH0
+ XYZfvBGbfUmmVuIJjRr00S2Er1vGaxlkwSEFRT0j2MyWGjpaAKkTCfMaBncRPfCjfdx3Hx8eX
+ NYeydqZGMji7tbuUX07hOJvz1tRHApZvcGnb1Qc6ChW9ViAKs5WXgV84FlP8xhACinZiqAvjO
+ gsT29aY9N3ZI7Ow/pKI2xZwQ4BIx3glAXm3z3eq6as6FKlrghXF8WPwpz+ea4QE8uR0S8cPDk
+ R1a+W6BnEqBFsFGstkuHI8bu6icqUsp4/fOIajHlBauUpib2awd89JPdWOHGPyLRuTvU03Ft6
+ IJ0ZiAGwiPA4BC52yFQJaJlZ/g2BnC+KeGCQfSCJ691x8QFRNNds+yyg6k=
 
-> With the new firmware shipped, throughput is
-> 'capped' roughly at 7-10 Mbps down, and 10.6 - 18.19 Mbps up.
+Hi Ping-Ke, hi Kornel,
 
-Hi Sebby,
+I can reproduce the txagc_offset freeze after a scan on my
+RTL8852BE [10ec:b852] (RFE 1, CV 1),
+kernel 7.3.11-zen1 with the unmodified driver, fw 0.29.29.19 rollback
+(linux-firmware 20261224), FRITZ!Box AP, channel 100, 80 MHz, signal
+around -77 dBm.
 
-You found the right commit. My MT7925 gets slower on that firmware too,
-on the same kernel as yours, and pings hang for up to a second. The
-firmware changed how it does block ack and the driver hasn't caught up.
+Driver reloaded before each run, BSSID locked, iperf3 TCP upload:
 
-I sent a patch for the driver last night [1]. Two runs of each here, on
-5 GHz (one for the old firmware):
+run=C2=A0 event=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0txagc_offset after=C2=A0 =
+=C2=A0 upload before -> after
+1=C2=A0 =C2=A0 forced scan=C2=A0 =C2=A0-64 / -64, constant=C2=A0 =C2=A0104=
+ -> 17 Mbit/s
+2=C2=A0 =C2=A0 no scan=C2=A0 =C2=A0 =C2=A0 =C2=A0varies=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 101 -> 104 Mbit/s
+3=C2=A0 =C2=A0 no scan=C2=A0 =C2=A0 =C2=A0 =C2=A0varies=C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 102 -> 92 Mbit/s
+4=C2=A0 =C2=A0 forced scan=C2=A0 =C2=A0-64 / -64, constant=C2=A0 =C2=A035 =
+-> 5 Mbit/s
 
-20260813 firmware:  854 Mbit/s down
-20261126 firmware:  736, 779
-20261126 + patch:   862, 852
+Before each scan, txagc_offset was varying on both paths. In both
+scan runs, txagc_offset remained at -64 on both paths for the rest
+of the run (about 25 seconds).
 
-Mine never dropped anywhere near 7-10 Mbps though, so I don't know if
-this fixes all of it for you. If you'd rather not mess with it, just
-stay on 20261124-1, since that works for you.
+Run 4 was slower overall, I don't know why.
 
-If you do want to try it, one warning first. You'd have to go back to
-linux-firmware-mediatek 20261224-1, and two people have lost Bluetooth
-on that one [2]. One of them has a Framework 13 Pro with the same card
-as you. If yours goes missing, put 20261124-1 back and shut the laptop
-right down before turning it on again. That got theirs back.
+My normal connection was already in this state before the test
+(-64 / -64, 17 Mbit/s). NetworkManager configures bgscan with
+simple:30:-70:86400 here, so at my usual signal level I would
+expect the issue to occur shortly after connecting.
 
-There's a version of the patch for your kernel at the bottom of this
-mail. Install base-devel, git and linux-headers, save this mail as
-fix.eml and run:
+Michael
 
-  git clone --depth 1 -b v7.3.11 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
-  cd linux
-  patch -p1 < ../fix.eml
-  K=/usr/lib/modules/7.3.11-arch1-2
-  M=$PWD/drivers/net/wireless/mediatek/mt76
-  make -C $K/build M=$M modules
-  sudo make -C $K/build M=$M INSTALL_MOD_DIR=updates/mt76 modules_install
-
-Then reboot and run your speed test again. The first upload after
-connecting is still slow for a few seconds, so don't go by the start of
-it. To take the patch out again, run this and reboot:
-
-  sudo rm -r /usr/lib/modules/7.3.11-arch1-2/updates/mt76
-  sudo depmod 7.3.11-arch1-2
-
-Happy New Year to you too!
-
-Devin
-
-[1] https://lore.kernel.org/linux-wireless/20261228023923.88006-1-lucid_duck@justthetip.ca/
-[2] https://lore.kernel.org/linux-firmware/CAEu19-TQCOLcb_=4WgADC3PGcUdg1G=KaS9LJxJb=z0_Ms7_xw@mail.gmail.com/
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-index 0ededa569e9a..c392196c16be 100644
---- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
-@@ -1099,6 +1099,7 @@ enum {
- 	MCU_UNI_EVENT_RDD_REPORT = 0x11,
- 	MCU_UNI_EVENT_ROC = 0x27,
- 	MCU_UNI_EVENT_MBMC = 0x28,
-+	MCU_UNI_EVENT_BA_OFFLOAD = 0x2c,
- 	MCU_UNI_EVENT_TX_DONE = 0x2d,
- 	MCU_UNI_EVENT_THERMAL = 0x35,
- 	MCU_UNI_EVENT_RSSI_MONITOR = 0x41,
-@@ -1481,6 +1482,7 @@ enum {
- 	MT_NIC_CAP_6G,
- 	MT_NIC_CAP_CHIP_CAP = 0x20,
- 	MT_NIC_CAP_EML_CAP = 0x22,
-+	MT_NIC_CAP_BA_OFFLOAD = 0x48,
- };
- 
- #define UNI_WOW_DETECT_TYPE_MAGIC		BIT(0)
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-index 8c3049b66a85..1c6a06d9638e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
-@@ -267,6 +267,8 @@ int mt7925_register_device(struct mt792x_dev *dev)
- #endif
- 	skb_queue_head_init(&dev->phy.scan_event_list);
- 	skb_queue_head_init(&dev->coredump.msg_list);
-+	INIT_WORK(&dev->ba_offload_work, mt7925_ba_offload_work);
-+	skb_queue_head_init(&dev->ba_offload_events);
- 
- 	INIT_WORK(&dev->reset_work, mt7925_mac_reset_work);
- 	INIT_WORK(&dev->init_work, mt7925_init_work);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-index 7af996abe294..fab2de4ff9d5 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
-@@ -867,7 +867,8 @@ mt7925_mac_write_txwi(struct mt76_dev *dev, __le32 *txwi,
- }
- EXPORT_SYMBOL_GPL(mt7925_mac_write_txwi);
- 
--static void mt7925_tx_check_aggr(struct ieee80211_sta *sta, struct sk_buff *skb,
-+static void mt7925_tx_check_aggr(struct mt792x_dev *dev,
-+				 struct ieee80211_sta *sta, struct sk_buff *skb,
- 				 struct mt76_wcid *wcid)
- {
- 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
-@@ -876,7 +877,7 @@ static void mt7925_tx_check_aggr(struct ieee80211_sta *sta, struct sk_buff *skb,
- 	bool is_8023;
- 	u16 fc, tid;
- 
--	if (!sta)
-+	if (!sta || dev->fw_ba_offload)
- 		return;
- 
- 	link_sta = rcu_dereference(sta->link[wcid->link_id]);
-@@ -1286,7 +1287,7 @@ void mt7925_txwi_free(struct mt792x_dev *dev, struct mt76_txwi_cache *t,
- 	txwi = (__le32 *)mt76_get_txwi_ptr(mdev, t);
- 	if (sta) {
- 		if (likely(t->skb->protocol != cpu_to_be16(ETH_P_PAE)))
--			mt7925_tx_check_aggr(sta, t->skb, wcid);
-+			mt7925_tx_check_aggr(dev, sta, t->skb, wcid);
- 
- 		wcid_idx = wcid->idx;
- 	} else {
-@@ -1694,7 +1695,8 @@ void mt7925_usb_sdio_tx_complete_skb(struct mt76_dev *mdev,
- 	sta = wcid_to_sta(wcid);
- 
- 	if (sta && likely(e->skb->protocol != cpu_to_be16(ETH_P_PAE)))
--		mt7925_tx_check_aggr(sta, e->skb, wcid);
-+		mt7925_tx_check_aggr(container_of(mdev, struct mt792x_dev, mt76),
-+				     sta, e->skb, wcid);
- 	rcu_read_unlock();
- 
- 	skb_pull(e->skb, headroom);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index ebf454bf1eda..ebe5d2859a3d 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -694,6 +694,18 @@ mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
- 	case MCU_UNI_EVENT_TX_DONE:
- 		mt7925_mcu_tx_done_event(dev, skb);
- 		break;
-+	case MCU_UNI_EVENT_BA_OFFLOAD:
-+		/* The firmware negotiates block ack itself and keeps the
-+		 * peer's block ack frames, so a TX session started by mac80211
-+		 * would replace the firmware's at the peer and then time out.
-+		 */
-+		dev->fw_ba_offload = true;
-+		if (test_bit(MT76_STATE_RUNNING, &dev->mphy.state)) {
-+			skb_queue_tail(&dev->ba_offload_events, skb);
-+			ieee80211_queue_work(mt76_hw(dev), &dev->ba_offload_work);
-+			return;
-+		}
-+		break;
- 	case MCU_UNI_EVENT_BSS_BEACON_LOSS:
- 		mt7925_mcu_connection_loss_event(dev, skb);
- 		break;
-@@ -713,6 +725,88 @@ mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
- 	dev_kfree_skb(skb);
- }
- 
-+static void
-+mt7925_mcu_ba_offload_rx(struct mt792x_dev *dev, struct tlv *tlv)
-+{
-+	struct mt7925_mcu_rx_addba_tlv *addba = (void *)tlv;
-+	struct mt7925_mcu_rx_delba_tlv *delba = (void *)tlv;
-+	u16 tag = le16_to_cpu(tlv->tag), len = le16_to_cpu(tlv->len);
-+	struct mt76_wcid *wcid;
-+	u16 idx;
-+	u8 tid;
-+
-+	if (tag == UNI_EVENT_BA_OFFLOAD_RX_ADDBA && len >= sizeof(*addba)) {
-+		idx = le16_to_cpu(addba->wlan_idx);
-+		tid = addba->tid;
-+	} else if (tag == UNI_EVENT_BA_OFFLOAD_RX_DELBA &&
-+		   len >= sizeof(*delba)) {
-+		idx = le16_to_cpu(delba->wlan_idx);
-+		tid = delba->tid;
-+	} else {
-+		return;
-+	}
-+
-+	if (idx >= MT76_N_WCIDS || tid >= IEEE80211_NUM_TIDS)
-+		return;
-+
-+	mt792x_mutex_acquire(dev);
-+	wcid = rcu_dereference_protected(dev->mt76.wcid[idx],
-+					 lockdep_is_held(&dev->mt76.mutex));
-+	if (wcid && wcid->sta) {
-+		struct mt792x_link_sta *mlink;
-+
-+		/* Reorder on the station's default link, as ampdu_action does */
-+		mlink = container_of(wcid, struct mt792x_link_sta, wcid);
-+		wcid = &mlink->sta->deflink.wcid;
-+
-+		if (tag == UNI_EVENT_BA_OFFLOAD_RX_ADDBA)
-+			mt76_rx_aggr_start(&dev->mt76, wcid, tid,
-+					   le16_to_cpu(addba->ssn) >> 4,
-+					   le16_to_cpu(addba->win_size));
-+		else
-+			mt76_rx_aggr_stop(&dev->mt76, wcid, tid);
-+	}
-+	mt792x_mutex_release(dev);
-+}
-+
-+static void
-+mt7925_mcu_ba_offload_event(struct mt792x_dev *dev, struct sk_buff *skb)
-+{
-+	struct tlv *tlv;
-+	u32 tlv_len;
-+
-+	if (!skb_pull(skb, sizeof(struct mt7925_mcu_rxd) + 4))
-+		return;
-+
-+	tlv_len = skb->len;
-+	tlv = (struct tlv *)skb->data;
-+
-+	while (tlv_len >= sizeof(*tlv) &&
-+	       le16_to_cpu(tlv->len) >= sizeof(*tlv) &&
-+	       le16_to_cpu(tlv->len) <= tlv_len) {
-+		mt7925_mcu_ba_offload_rx(dev, tlv);
-+
-+		tlv_len -= le16_to_cpu(tlv->len);
-+		tlv = (struct tlv *)((u8 *)tlv + le16_to_cpu(tlv->len));
-+	}
-+}
-+
-+/* The firmware reports the receive block ack sessions it agreed to and
-+ * tore down. mac80211 never saw those ADDBA requests, so start and stop
-+ * the reordering here instead.
-+ */
-+void mt7925_ba_offload_work(struct work_struct *work)
-+{
-+	struct mt792x_dev *dev = container_of(work, struct mt792x_dev,
-+					      ba_offload_work);
-+	struct sk_buff *skb;
-+
-+	while ((skb = skb_dequeue(&dev->ba_offload_events))) {
-+		mt7925_mcu_ba_offload_event(dev, skb);
-+		dev_kfree_skb(skb);
-+	}
-+}
-+
- void mt7925_mcu_rx_event(struct mt792x_dev *dev, struct sk_buff *skb)
- {
- 	struct mt7925_mcu_rxd *rxd = (struct mt7925_mcu_rxd *)skb->data;
-@@ -1126,6 +1220,10 @@ mt7925_mcu_get_nic_capability(struct mt792x_dev *dev)
- 		case MT_NIC_CAP_EML_CAP:
- 			mt7925_mcu_parse_eml_cap(dev, tlv->data);
- 			break;
-+		case MT_NIC_CAP_BA_OFFLOAD:
-+			if (is_mt7925(&dev->mt76) && len > sizeof(*tlv) && tlv->data[0])
-+				dev->fw_ba_offload = true;
-+			break;
- 		default:
- 			break;
- 		}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-index 11f9eac13ffc..b71956507ceb 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
-@@ -41,6 +41,32 @@ struct mt7925_mcu_rxd {
- 	u8 tlv[];
- };
- 
-+enum {
-+	UNI_EVENT_BA_OFFLOAD_RX_ADDBA = 0,
-+	UNI_EVENT_BA_OFFLOAD_RX_DELBA = 1,
-+	UNI_EVENT_BA_OFFLOAD_TX_ADDBA = 2,
-+};
-+
-+struct mt7925_mcu_rx_addba_tlv {
-+	__le16 tag;
-+	__le16 len;
-+	__le16 wlan_idx;
-+	__le16 win_size;
-+	__le16 timeout;
-+	__le16 ssn;	/* sequence control, the SSN in bits 4-15 */
-+	u8 token;
-+	u8 tid;
-+	u8 rsv[2];
-+} __packed;
-+
-+struct mt7925_mcu_rx_delba_tlv {
-+	__le16 tag;
-+	__le16 len;
-+	__le16 wlan_idx;
-+	u8 tid;
-+	u8 rsv;
-+} __packed;
-+
- struct mt7925_mcu_uni_event {
- 	u8 cid;
- 	u8 pad[3];
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-index ef72b50e1a7c..5c349724922f 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
-@@ -367,6 +367,7 @@ void mt7925_mcu_set_suspend_iter(void *priv, u8 *mac,
- void mt7925_connac_mcu_set_suspend_iter(void *priv, u8 *mac,
- 					struct ieee80211_vif *vif);
- void mt7925_set_ipv6_ns_work(struct work_struct *work);
-+void mt7925_ba_offload_work(struct work_struct *work);
- void mt7925_nan_deferred_work(struct work_struct *work);
- 
- int mt7925_mcu_set_sniffer(struct mt792x_dev *dev, struct ieee80211_vif *vif,
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-index 12c1f7868d91..6687c70e1bad 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
-@@ -51,6 +51,8 @@ static void mt7925e_unregister_device(struct mt792x_dev *dev)
- 	mt76_unregister_device(&dev->mt76);
- 	set_bit(MT76_REMOVED, &dev->mphy.state);
- 	cancel_work_sync(&dev->reset_work);
-+	cancel_work_sync(&dev->ba_offload_work);
-+	skb_queue_purge(&dev->ba_offload_events);
- 	mt76_for_each_q_rx(&dev->mt76, i)
- 		napi_disable(&dev->mt76.napi[i]);
- 	cancel_delayed_work_sync(&pm->ps_work);
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-index f97f787b2198..be59c303739e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-@@ -364,8 +364,11 @@ static void mt7925u_disconnect(struct usb_interface *usb_intf)
- 	/* mt792xu_disconnect() ends in mt76_free_device(), so the work has to
- 	 * go before it rather than after mt76_unregister_device() as on PCI.
- 	 */
--	if (dev)
-+	if (dev) {
- 		cancel_work_sync(&dev->nan_deferred_work);
-+		cancel_work_sync(&dev->ba_offload_work);
-+		skb_queue_purge(&dev->ba_offload_events);
-+	}
- 
- 	mt792xu_disconnect(usb_intf);
- }
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 7b838a8655be..802768b98f91 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -315,6 +315,7 @@ struct mt792x_dev {
- 	bool hif_resumed:1;
- 	bool regd_change:1;
- 	bool skip_wpdma_reinit:1;
-+	bool fw_ba_offload;
- 	wait_queue_head_t wait;
- 
- 	struct work_struct init_work;
-@@ -335,6 +336,9 @@ struct mt792x_dev {
- 	/* IPv6 addresses for WoWLAN */
- 	struct sk_buff_head ipv6_ns_list;
- 
-+	struct work_struct ba_offload_work;
-+	struct sk_buff_head ba_offload_events;
-+
- 	enum environment_cap country_ie_env;
- 	u32 backup_l1;
- 	u32 backup_l2;
