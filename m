@@ -1,89 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798428887;
-	b=E73rEnpgWNX0m4yy6KccYkJzV56vIaa1a4PEPnRNHYW4WDZr5AJ9WvmV+EwGKz3kAKcv
-	 gb3DnOzECwQi2+Zp6e5M176obQM5dNRyZUs/TZD/tdCG2kbSoMBhAJi+b57iUO3PplCnr
-	 hoHqxIKu/MX+8N2rfN46D96HRNpjnUovIlF0jHOCvJkvcTkG/Sl7LmrqZSBJNinqiZQDC
-	 P6NOnTxmyyZbnp+S4AFVQHj9nTUuRrzt7j+QwwTRzzSzknbX/rywsOhEKkV51vKpXQOZT
-	 0FSxj0NILXS94QEZQJmLJNfGqx7+tU+UPTNTVYldE0L1JzheUg0VvlomM3WJnrhDipQ==
+	t=1798430290;
+	b=mx8ENCqUUF49YMEAu3dnjepLZ/QVbJ3Zgj/3Iab6uFvThEsTs5A28auhz4PR1HkViQkf
+	 2Ifl3kFSTFflQwbOfyWJoQ6dtZVehQFw5Sn8af6TzUtjvQM1+trJThCJvqbwyVP6T7OG2
+	 zoXEL9TyEzikWEscvPpAYSikS5c0Gz3qSMGUBk3FakgSVbSiYyNgcwODeCx64VlS8mvmm
+	 WRm+nVSugTwm2Z+f4kyt5N0V7EQtYreChq1FWt12GD+CgALMNq8JlAh7KZbNyckHJZmPK
+	 aePcvs8bwUhBndCzNOPIhUb5bYjIup/HGb/X7K/2KkV9UDyqeTWBydlfC0024hTYK4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798428887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer;
-	bh=UeFTPICWFKiLO61IYxyKWQZq4lUzapubDZ+tAw9nZIg=;
-	b=T8J8Ph5wNu9kaPg4w8p9W3MxeH/lMhWTD+yhLgmDEiuhfEmj3SJ90hiih7PR3DBCuYXw
-	 hEIfHAAjYJXl6Gbw2q3RFlRaK+GmOyWSTNIo7dSALVO7mzXrjg1mkCCy9RA9WeS7fBH7y
-	 gr1Ypi5YMC7cRhkHA4l053MV6HtRFjwS4/WBPcSsIzqN3CVwWuRh2CyxJICXFuF5Rxxou
-	 M1AhuRe9aT9Sti/p8LVTQ/d8CgTErZEgrMlgz3iLRU+PluUC70ARdTtqehQAtKF43IYzO
-	 6SgcTeioN5RpbPPuUq86AxjGtU2TZBRFXtm8MMGU093tWb34Ra8054CuBsCBHKf9EWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798430290;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CnRGl4E+HvGFqOcuZJs1bp1mullrsWD8TM3l4o6cvTo=;
+	b=Fo4f5UGM26LJ1o33ZI9eGQ3aYzt+SMwLBegCEnm7Cf/qufCiTuP94eiKWbZHkoS7paJ+
+	 YkpWYXf3Ua4l4T5byM0BL8RRb0KwuwDzlDs65KVQPcsdL6KwJF/KyKLq7x7YYxDIphxDK
+	 PMptecCFnaaYSwoKs5G9Rq1FFiuCWg2IS0vc1NplK8c/DG6kSxHMApXAtAGs5cQ8qFPV2
+	 EfvH7F0JDgjwYDA4JOLNeGeb9rC64zJ9KWQ18EhIKIJa17xH5fPPCY82egPNZgbn86l2S
+	 MyXjsB0fiPicg8CuEnYv/LbVpnfn4AxhYUt1qPYdGrSCmm0vGVWvM7pNfDNH/8GZDOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0arV8DFN;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	dmarc=pass header.from=justthetip.ca;
+	spf=pass smtp.mailfrom=justthetip.ca;
+	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=gJiJrz2C;
+	arc=none smtp.remote-ip=95.215.58.218
+Received: from out-218.mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C03C5606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 03:34:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C03C5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75732606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 03:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75732606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0arV8DFN
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c598afac7ebso618027166b.1
-        for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 19:34:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798428885; x=1799033685; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :message-id:cc:to:from:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=UeFTPICWFKiLO61IYxyKWQZq4lUzapubDZ+tAw9nZIg=;
-        b=0arV8DFNXi5xnNnpT/tgJw2vYfDe1A1qS29B1SR+MDhekVse1UmHApKNWjEZL/F5wB
-         rrecouDEVwMxIwVvflHHa13EKyI2Yy+IiYZYB1Wpuk0LGLUds3vj+Xh4g/paoTaPMfPA
-         3mHaipJWE+wkXck8FcLePfrQUiGDrWjMUCHtfuOBTLTqCGuaGEt4IUJk37jWyP6shkj4
-         Pnrj4t9rCM+y5j7fapN80V1pUnkgfZG15IYkLkHSfHeXv+WxCVquu6Fc5fKoAlpf99v7
-         aEWJo9/oxYtpCIKO/+GnrHW1w1YPgbBpvV7C1b7Eb20xLAgdo2477ODrc9mlWZPGfpfP
-         H+/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798428885; x=1799033685;
-        h=content-transfer-encoding:content-type:mime-version:subject
-         :message-id:cc:to:from:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UeFTPICWFKiLO61IYxyKWQZq4lUzapubDZ+tAw9nZIg=;
-        b=ARckO4H3YppjKZcC5zN+8grHGUuVxPxJqZkkzMBFBWa0Kqr4T1BJ11kj98OCzh4LyK
-         bl4riIaRDaiIhD9esoWG416xDnxVH0dv5P6tHLKfTGM7DeQl3NXR3WdQUjWa1oOTCXsA
-         ccc0uXOfdHJ4PnvmUgdBe+QQmCxD+SLlfOZ8aoRpjzddEQOSRLWyKkeEz4lHaedcYngr
-         /6CJwwt+YbK5QG1n/wTnpOh0eItKaLPJJliVATW2x7kF85ZwOarKTFIFOTvmWRFMpKSf
-         79C8fP859lQxsayj/c0CTdJ5l/SS6jWFRPzfKsheyggCCPTI2YYQpyGZRx5NwdnrqO3B
-         6OAA==
-X-Gm-Message-State: AB4q+uGKuyV/lMheMFvkecFSbOKFKYk+WQWfKAz5aiRamdIeqV4ABzUO
-	pA/Dcl17PpYYPGiuQRy42M9HFdJj66CRe7x5OcvQd2XhoV/jht1tzpY0X57G8SSz
-X-Gm-Gg: AZFdTZe7AoJjCf1c7r2cjDQtnEhwIn6CzXJwO9l538ULQd3gDVR4aQsmDWKg9Nn+TRT
-	ENVNdqO7FLvcmaH6BGejSjqibAJfDj9QZW8K8zlLh/KVQEkgsMJPEkCiIipo1Aj6gm9yyeuSocp
-	BteaPKzB3o5plGRU2wABYWa+T7a9To1ou5XHvgXnX0K0p9M6L0t4wcwZSVzy84ZZsPd7GImpk2a
-	HF3acysiW0VUjG6pAq2Xah9wNkMle0iTu4N5cZ5tMVZMB+1wsITF9pR7rAICKjVOWSl8MnTACHS
-	KVh5lyQU/Lh9HDKFPQrhHeI4F449d69t7Fp19/7u4TOHX1QHfPLn3r3UrrjMDLdWEd1T8+Dad+7
-	lK2TX0mZaNg9Ig3mm0nqh84EbBlgBkKvHJxGXOMYJfmBSdfwmm1UNA9zcMPz1O2Ml+MkFPk/Edx
-	QNkpNHEDsjmWSQYAgi/PJAU4bfuMZsc3uT0Z8vSxJ925ST9RVym2CvPeGeuMNIr/YBkRkGCmGCH
-	de/cCtOg+CcCcXubHvjDhrYk0sSb5pKYamxLfTUjgwpEz04VA21GQL2FP0M55ULljjUt1Oyuek2
-	qQjpSWwHoQn2klANLK2WHf/VOwLB3kKQF5zmqib9Uaj4BXMo0tuNrfGdI9Cp9Ucs3Wc=
-X-Received: by 2002:a17:907:2d2a:b0:c55:8652:d134 with SMTP id a640c23a62f3a-c59ea7ffca3mr1090096466b.13.1798428884697;
-        Sun, 27 Dec 2026 19:34:44 -0800 (PST)
-Received: from localhost ([185.103.153.40])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d65ae04cbfsm3393996a12.20.2026.12.27.19.34.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Sun, 27 Dec 2026 19:34:42 -0800 (PST)
-Date: Mon, 28 Dec 2026 04:34:40 +0100 (GMT+01:00)
-From: kornel11051986@gmail.com
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org
-Message-ID: <e946d888-7ebc-4c4f-8855-441782108491@gmail.com>
-Subject: [BUG] rtw89: 8852b: 5 GHz TX power drops ~8 dB after every scan
- until driver reload
+	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=gJiJrz2C
+X-Envelope-To: linux-wireless@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jnolgEB15tSSz7VRgrq4lH2Dzsrg3W7Bo+AU8dhtpvY=;
+ c=simple/simple; d=justthetip.ca;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798430287; v=1; x=1799035087;
+ b=gJiJrz2CqouO7VueeloIE9uhxgZ7+kqTpN08mZrr9hKZTHk5zw9roEPlwZsyfpooE2FJ1OOc
+ 5tmERa4lm8PIQ8HVuGOncjANsiqyfr9qS9FZT0YHysmL/AeKw8+9poZR++NxGOTn9cEyBVnE60i
+ 0ev3tpeyifHMvizwO+YvIuXw8IQBH6P7bVL2AQaBGfw3RkhS0iv2HbOX2G9pYM0uT8VjknEx27S
+ z9nZs4Zg44/AM6zyqqojkCy3zo9cT706HXDgDZ0Vd4y76eMFrrDbubRLSOiA7ots8yZdXqi6NSP
+ TwADYsbCyx2Q9NHbwXxowP/UlS422HkOfazc3v5SyxGiA==
+X-Envelope-To: linux-wireless@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 442d1ed48555d3ae;
+	Mon, 28 Dec 2026 03:58:07 +0000
+X-Mizu-Trace-ID: 442d1ed48555d3ae
+X-Migadu-Flow: FLOW_OUT
+From: Devin Wittmayer <lucid_duck@justthetip.ca>
+To: Drew Noel <drewmnoel@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>,
+	linux-mediatek@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-firmware@kernel.org
+Subject: Re: [REGRESSION] mt7925e: ~100ms latency stalls with firmware 20261126113102
+Date: Sun, 27 Dec 2026 20:58:00 -0700
+Message-ID: <20261228035800.92610-1-lucid_duck@justthetip.ca>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAF3yUvcA1-Tg7GLo1QMq_yAnh+XPu-w8K27P-AwdMi6ftoNNtw@mail.gmail.com>
+References: <CAF3yUvcA1-Tg7GLo1QMq_yAnh+XPu-w8K27P-AwdMi6ftoNNtw@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,73 +70,364 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Mailer: OmniMail
+Content-Transfer-Encoding: 8bit
 
-Hi Ping-Ke,
+> good:  00/225 over 50ms, avg 6ms, max 16ms
+> bad:   34/125 over 50ms, avg 34ms, max 209ms
+>
+> Happy to test stuff out if that helps!
 
-As you asked, this is a separate report for the scan issue I mentioned in
-the "fw 0.29.29.19 breaks 5 GHz" thread
-(<242926879.0.1798194859090@localhost>). It is independent of the firmware
-version.
+Hi Drew,
 
-Hardware/setup: RTL8852BE [10ec:b852], RFE 1, CID 0, CV 1. Kernel 7.3.9
-(rtw89 identical to v7.3.9). UniFi Dream Router 7 AP, channel 64, 80 MHz,
-regdomain PL. Power save disabled. Reproduced with fw 0.29.29.18, and with
-0.29.29.19 plus your TSSI v1 RFT patch.
+Your numbers made this easy to check, thanks. My MT7925 does the same
+thing on your kernel:
 
-Symptom: 5-6 minutes after the driver is loaded, the AP-side RSSI of the
-station drops from -58/-59 dBm to -66/-68 dBm and stays there until the
-driver is reloaded. The station-side RSSI does not change (-53 dBm), and
-other clients on the same AP are not affected. The drop happens at the
-first background scan (NetworkManager/wpa_supplicant bgscan, every 300 s).
+good:   0/400 over 50ms, avg 11ms, max 21ms
+bad:   25/400 over 50ms, avg 40ms, max 920ms
+fixed:  0/400 over 50ms, avg 11ms, max 22ms
 
-Debug log (CONFIG_RTW89_DEBUGMSG, debug_mask RFK|RFK_TRACK|TSSI|TXPWR|PHY_TRACK):
+(my good is 20260813)
 
-  10:08:27 chanctx pause (rsn: 0)        <- HW scan
-  10:08:31 chanctx proceed, [TXPWR] set txpwr byrate/limit/reference ch=58 bw=2
-  before:  [DPK_TRK] txagc_bb = 0x4..0x5, txagc_offset = -4 (S0) / 13 (S1)
-  after:   [DPK_TRK] txagc_bb = 0x0, txagc_offset = -64 / -64 (all 298 readings until unload)
+The new firmware changed how it does block ack and the driver hasn't
+caught up. I sent a patch for it tonight [1]. That one is for newer
+kernels, so I put a 6.18 version at the bottom of this mail.
 
-Analysis: at SCAN_END, rtw8852b_tssi_default_txagc() writes the 0xc0 start
-point to 0x5818/0x7818[7:0] and toggles TSSI_OFT_EN. Two things go wrong:
+If you want to give it a go, switch back to the bad firmware, make sure
+you have linux-lts-headers, save this mail as fix.eml and run:
 
-1. The offset converged by TSSI tracking before the scan is lost.
-   rtw8852c_tssi_default_txagc() saves it at SCAN_START and restores it at
-   SCAN_END. 8852B does not.
-2. Even when only the saved offset is restored, tracking stays frozen after
-   the scan: txagc_offset was constant in 215 of 215 DPK_TRK readings. It
-   resumes only if the full enable sequence from _tssi_enable() is repeated
-   (MV_CLR, TSSI_EN 0->1, RF TRK_EN, RFC=3, then OFT/OFT_EN).
+  git clone --depth 1 -b v6.18.71 https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+  cd linux
+  patch -p1 < ../fix.eml
+  K=/usr/lib/modules/6.18.71-2-lts
+  M=$PWD/drivers/net/wireless/mediatek/mt76
+  make -C $K/build M=$M modules
+  sudo make -C $K/build M=$M INSTALL_MOD_DIR=updates/mt76 modules_install
 
-Workaround: lock the BSSID in the NetworkManager connection, so no bgscan
-is configured. AP-side RSSI then stays at -58/-59 dBm.
+Then reboot. If you want it gone again:
 
-Fix tested locally (two patches on rtw8852b_rfk.c, out-of-tree build):
+  sudo rm -r /usr/lib/modules/6.18.71-2-lts/updates/mt76
+  sudo depmod 6.18.71-2-lts
 
-  a) keep the TSSI tracking offset across scan: read the TXAGC_BB offset at
-     SCAN_START (skip 0xc000 and 0), restore it at SCAN_END (fall back to
-     0xc0), and clear the saved value in rtw8852b_tssi() on a full setup;
-  b) at SCAN_END, re-run the _tssi_enable() sequence with the kept offsets
-     instead of writing only OFT/OFT_EN.
+Let me know how it goes!
 
-Results with forced scans at ~2 and ~5 min, fw .18, AP-side RSSI:
+Devin
 
-| driver                        | before scan | after scans                  | txagc_offset after scan  |
-|-------------------------------|-------------|------------------------------|--------------------------|
-| v7.3.9                        | -58/-59 dBm | -67 dBm until reload         | -64 / -64, constant      |
-| (a) only                      | -62 dBm     | -61..-63 dBm (1 sample -69)  | -4 / 13, constant 215/215|
-| (a) + (b)                     | -62/-63 dBm | -62/-63 dBm, no drop (24/24) | varies, S0 -9..-1, S1 11..17 |
+[1] https://lore.kernel.org/linux-wireless/20261228023923.88006-1-lucid_duck@justthetip.ca/
 
-These were short runs (about 10 minutes, two scans each). I have not yet
-done a 24 h run with normal bgscan.
-
-I am not sure (b) is the right way to resume tracking, since you know the
-hardware sequence. If the approach looks acceptable, I can send the two
-patches as RFC, or you may prefer to fix it your own way. I can also log
-the TSSI registers before and after SCAN_END with RTW89_DBG_RFK if that
-helps.
-
-Thanks,
-Kornel
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
+index a24979698a8d..9f99d52baa64 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mcu.h
+@@ -1061,6 +1061,7 @@ enum {
+ 	MCU_UNI_EVENT_SCAN_DONE = 0x0e,
+ 	MCU_UNI_EVENT_RDD_REPORT = 0x11,
+ 	MCU_UNI_EVENT_ROC = 0x27,
++	MCU_UNI_EVENT_BA_OFFLOAD = 0x2c,
+ 	MCU_UNI_EVENT_TX_DONE = 0x2d,
+ 	MCU_UNI_EVENT_THERMAL = 0x35,
+ 	MCU_UNI_EVENT_RSSI_MONITOR = 0x41,
+@@ -1426,6 +1427,7 @@ enum {
+ 	MT_NIC_CAP_6G,
+ 	MT_NIC_CAP_CHIP_CAP = 0x20,
+ 	MT_NIC_CAP_EML_CAP = 0x22,
++	MT_NIC_CAP_BA_OFFLOAD = 0x48,
+ };
+ 
+ #define UNI_WOW_DETECT_TYPE_MAGIC		BIT(0)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/init.c b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+index d7d5afe365ed..ab0f0556b433 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/init.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/init.c
+@@ -365,6 +365,8 @@ int mt7925_register_device(struct mt792x_dev *dev)
+ #endif
+ 	skb_queue_head_init(&dev->phy.scan_event_list);
+ 	skb_queue_head_init(&dev->coredump.msg_list);
++	INIT_WORK(&dev->ba_offload_work, mt7925_ba_offload_work);
++	skb_queue_head_init(&dev->ba_offload_events);
+ 
+ 	INIT_WORK(&dev->reset_work, mt7925_mac_reset_work);
+ 	INIT_WORK(&dev->init_work, mt7925_init_work);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+index 4e41ef92d623..cdeed35798e8 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mac.c
+@@ -841,7 +841,8 @@ mt7925_mac_write_txwi(struct mt76_dev *dev, __le32 *txwi,
+ }
+ EXPORT_SYMBOL_GPL(mt7925_mac_write_txwi);
+ 
+-static void mt7925_tx_check_aggr(struct ieee80211_sta *sta, struct sk_buff *skb,
++static void mt7925_tx_check_aggr(struct mt792x_dev *dev,
++				 struct ieee80211_sta *sta, struct sk_buff *skb,
+ 				 struct mt76_wcid *wcid)
+ {
+ 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+@@ -850,7 +851,7 @@ static void mt7925_tx_check_aggr(struct ieee80211_sta *sta, struct sk_buff *skb,
+ 	bool is_8023;
+ 	u16 fc, tid;
+ 
+-	if (!sta)
++	if (!sta || dev->fw_ba_offload)
+ 		return;
+ 
+ 	link_sta = rcu_dereference(sta->link[wcid->link_id]);
+@@ -1086,7 +1087,7 @@ void mt7925_txwi_free(struct mt792x_dev *dev, struct mt76_txwi_cache *t,
+ 	txwi = (__le32 *)mt76_get_txwi_ptr(mdev, t);
+ 	if (sta) {
+ 		if (likely(t->skb->protocol != cpu_to_be16(ETH_P_PAE)))
+-			mt7925_tx_check_aggr(sta, t->skb, wcid);
++			mt7925_tx_check_aggr(dev, sta, t->skb, wcid);
+ 
+ 		wcid_idx = wcid->idx;
+ 	} else {
+@@ -1482,7 +1483,8 @@ void mt7925_usb_sdio_tx_complete_skb(struct mt76_dev *mdev,
+ 	sta = wcid_to_sta(wcid);
+ 
+ 	if (sta && likely(e->skb->protocol != cpu_to_be16(ETH_P_PAE)))
+-		mt7925_tx_check_aggr(sta, e->skb, wcid);
++		mt7925_tx_check_aggr(container_of(mdev, struct mt792x_dev, mt76),
++				     sta, e->skb, wcid);
+ 	rcu_read_unlock();
+ 
+ 	skb_pull(e->skb, headroom);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+index ea79bf40b5c6..7792ba796f1b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
+@@ -593,6 +593,18 @@ mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
+ 	case MCU_UNI_EVENT_TX_DONE:
+ 		mt7925_mcu_tx_done_event(dev, skb);
+ 		break;
++	case MCU_UNI_EVENT_BA_OFFLOAD:
++		/* The firmware negotiates block ack itself and keeps the
++		 * peer's block ack frames, so a TX session started by mac80211
++		 * would replace the firmware's at the peer and then time out.
++		 */
++		dev->fw_ba_offload = true;
++		if (test_bit(MT76_STATE_RUNNING, &dev->mphy.state)) {
++			skb_queue_tail(&dev->ba_offload_events, skb);
++			ieee80211_queue_work(mt76_hw(dev), &dev->ba_offload_work);
++			return;
++		}
++		break;
+ 	case MCU_UNI_EVENT_BSS_BEACON_LOSS:
+ 		mt7925_mcu_connection_loss_event(dev, skb);
+ 		break;
+@@ -609,6 +621,88 @@ mt7925_mcu_uni_rx_unsolicited_event(struct mt792x_dev *dev,
+ 	dev_kfree_skb(skb);
+ }
+ 
++static void
++mt7925_mcu_ba_offload_rx(struct mt792x_dev *dev, struct tlv *tlv)
++{
++	struct mt7925_mcu_rx_addba_tlv *addba = (void *)tlv;
++	struct mt7925_mcu_rx_delba_tlv *delba = (void *)tlv;
++	u16 tag = le16_to_cpu(tlv->tag), len = le16_to_cpu(tlv->len);
++	struct mt76_wcid *wcid;
++	u16 idx;
++	u8 tid;
++
++	if (tag == UNI_EVENT_BA_OFFLOAD_RX_ADDBA && len >= sizeof(*addba)) {
++		idx = le16_to_cpu(addba->wlan_idx);
++		tid = addba->tid;
++	} else if (tag == UNI_EVENT_BA_OFFLOAD_RX_DELBA &&
++		   len >= sizeof(*delba)) {
++		idx = le16_to_cpu(delba->wlan_idx);
++		tid = delba->tid;
++	} else {
++		return;
++	}
++
++	if (idx >= MT76_N_WCIDS || tid >= IEEE80211_NUM_TIDS)
++		return;
++
++	mt792x_mutex_acquire(dev);
++	wcid = rcu_dereference_protected(dev->mt76.wcid[idx],
++					 lockdep_is_held(&dev->mt76.mutex));
++	if (wcid && wcid->sta) {
++		struct mt792x_link_sta *mlink;
++
++		/* Reorder on the station's default link, as ampdu_action does */
++		mlink = container_of(wcid, struct mt792x_link_sta, wcid);
++		wcid = &mlink->sta->deflink.wcid;
++
++		if (tag == UNI_EVENT_BA_OFFLOAD_RX_ADDBA)
++			mt76_rx_aggr_start(&dev->mt76, wcid, tid,
++					   le16_to_cpu(addba->ssn) >> 4,
++					   le16_to_cpu(addba->win_size));
++		else
++			mt76_rx_aggr_stop(&dev->mt76, wcid, tid);
++	}
++	mt792x_mutex_release(dev);
++}
++
++static void
++mt7925_mcu_ba_offload_event(struct mt792x_dev *dev, struct sk_buff *skb)
++{
++	struct tlv *tlv;
++	u32 tlv_len;
++
++	if (!skb_pull(skb, sizeof(struct mt7925_mcu_rxd) + 4))
++		return;
++
++	tlv_len = skb->len;
++	tlv = (struct tlv *)skb->data;
++
++	while (tlv_len >= sizeof(*tlv) &&
++	       le16_to_cpu(tlv->len) >= sizeof(*tlv) &&
++	       le16_to_cpu(tlv->len) <= tlv_len) {
++		mt7925_mcu_ba_offload_rx(dev, tlv);
++
++		tlv_len -= le16_to_cpu(tlv->len);
++		tlv = (struct tlv *)((u8 *)tlv + le16_to_cpu(tlv->len));
++	}
++}
++
++/* The firmware reports the receive block ack sessions it agreed to and
++ * tore down. mac80211 never saw those ADDBA requests, so start and stop
++ * the reordering here instead.
++ */
++void mt7925_ba_offload_work(struct work_struct *work)
++{
++	struct mt792x_dev *dev = container_of(work, struct mt792x_dev,
++					      ba_offload_work);
++	struct sk_buff *skb;
++
++	while ((skb = skb_dequeue(&dev->ba_offload_events))) {
++		mt7925_mcu_ba_offload_event(dev, skb);
++		dev_kfree_skb(skb);
++	}
++}
++
+ void mt7925_mcu_rx_event(struct mt792x_dev *dev, struct sk_buff *skb)
+ {
+ 	struct mt7925_mcu_rxd *rxd = (struct mt7925_mcu_rxd *)skb->data;
+@@ -983,6 +1077,10 @@ mt7925_mcu_get_nic_capability(struct mt792x_dev *dev)
+ 		case MT_NIC_CAP_EML_CAP:
+ 			mt7925_mcu_parse_eml_cap(dev, tlv->data);
+ 			break;
++		case MT_NIC_CAP_BA_OFFLOAD:
++			if (is_mt7925(&dev->mt76) && len > sizeof(*tlv) && tlv->data[0])
++				dev->fw_ba_offload = true;
++			break;
+ 		default:
+ 			break;
+ 		}
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+index 148aa3c05c8c..d15ff220861c 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.h
+@@ -41,6 +41,32 @@ struct mt7925_mcu_rxd {
+ 	u8 tlv[];
+ };
+ 
++enum {
++	UNI_EVENT_BA_OFFLOAD_RX_ADDBA = 0,
++	UNI_EVENT_BA_OFFLOAD_RX_DELBA = 1,
++	UNI_EVENT_BA_OFFLOAD_TX_ADDBA = 2,
++};
++
++struct mt7925_mcu_rx_addba_tlv {
++	__le16 tag;
++	__le16 len;
++	__le16 wlan_idx;
++	__le16 win_size;
++	__le16 timeout;
++	__le16 ssn;	/* sequence control, the SSN in bits 4-15 */
++	u8 token;
++	u8 tid;
++	u8 rsv[2];
++} __packed;
++
++struct mt7925_mcu_rx_delba_tlv {
++	__le16 tag;
++	__le16 len;
++	__le16 wlan_idx;
++	u8 tid;
++	u8 rsv;
++} __packed;
++
+ struct mt7925_mcu_uni_event {
+ 	u8 cid;
+ 	u8 pad[3];
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+index cfeaaa635c8b..a56711b4be40 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/mt7925.h
+@@ -331,6 +331,7 @@ void mt7925_mcu_set_suspend_iter(void *priv, u8 *mac,
+ void mt7925_connac_mcu_set_suspend_iter(void *priv, u8 *mac,
+ 					struct ieee80211_vif *vif);
+ void mt7925_set_ipv6_ns_work(struct work_struct *work);
++void mt7925_ba_offload_work(struct work_struct *work);
+ 
+ int mt7925_mcu_set_sniffer(struct mt792x_dev *dev, struct ieee80211_vif *vif,
+ 			   bool enable);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
+index 7972111d53a4..48f97717ffba 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/pci.c
+@@ -38,6 +38,8 @@ static void mt7925e_unregister_device(struct mt792x_dev *dev)
+ 
+ 	cancel_work_sync(&dev->init_work);
+ 	mt76_unregister_device(&dev->mt76);
++	cancel_work_sync(&dev->ba_offload_work);
++	skb_queue_purge(&dev->ba_offload_events);
+ 	mt76_for_each_q_rx(&dev->mt76, i)
+ 		napi_disable(&dev->mt76.napi[i]);
+ 	cancel_delayed_work_sync(&pm->ps_work);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
+index 0ad86526dddc..b64efc88aa4a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
+@@ -335,6 +335,21 @@ static int mt7925u_resume(struct usb_interface *intf)
+ }
+ #endif /* CONFIG_PM */
+ 
++static void mt7925u_disconnect(struct usb_interface *usb_intf)
++{
++	struct mt792x_dev *dev = usb_get_intfdata(usb_intf);
++
++	/* mt792xu_disconnect() ends in mt76_free_device(), so the work has to
++	 * go before it rather than after mt76_unregister_device() as on PCI.
++	 */
++	if (dev) {
++		cancel_work_sync(&dev->ba_offload_work);
++		skb_queue_purge(&dev->ba_offload_events);
++	}
++
++	mt792xu_disconnect(usb_intf);
++}
++
+ MODULE_DEVICE_TABLE(usb, mt7925u_device_table);
+ MODULE_FIRMWARE(MT7925_FIRMWARE_WM);
+ MODULE_FIRMWARE(MT7925_ROM_PATCH);
+@@ -343,7 +358,7 @@ static struct usb_driver mt7925u_driver = {
+ 	.name		= KBUILD_MODNAME,
+ 	.id_table	= mt7925u_device_table,
+ 	.probe		= mt7925u_probe,
+-	.disconnect	= mt792xu_disconnect,
++	.disconnect	= mt7925u_disconnect,
+ #ifdef CONFIG_PM
+ 	.suspend	= mt7925u_suspend,
+ 	.resume		= mt7925u_resume,
+diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
+index a13f2fde4806..5076099cec31 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt792x.h
++++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
+@@ -237,6 +237,7 @@ struct mt792x_dev {
+ 	bool hif_idle:1;
+ 	bool hif_resumed:1;
+ 	bool regd_change:1;
++	bool fw_ba_offload;
+ 	wait_queue_head_t wait;
+ 
+ 	struct work_struct init_work;
+@@ -254,6 +255,9 @@ struct mt792x_dev {
+ 	/* IPv6 addresses for WoWLAN */
+ 	struct sk_buff_head ipv6_ns_list;
+ 
++	struct work_struct ba_offload_work;
++	struct sk_buff_head ba_offload_events;
++
+ 	enum environment_cap country_ie_env;
+ 	u32 backup_l1;
+ 	u32 backup_l2;
