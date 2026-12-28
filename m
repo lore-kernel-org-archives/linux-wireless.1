@@ -1,77 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798425860;
-	b=LWcAlWZXj8kLVCwwULXqusGSANJBmbvVe3UBj4EWpWSeesQkFibyD8XupubmwmzguhGd
-	 4wxISFu8CzKnkDNWbNJ7op7/CFEwZ8w7XbiG1K7Q3jOHoeztV6kSmHPlq+3I6DBZIA4qb
-	 UtAuZUVFfo5uo55snM3K5byu7O2NCgaEvujdwZbrHGkWzxveFFC1jSwjOa9FewB2mNFVt
-	 i5im/pmPrU/iakWCF8DBkrhWfw26FFkqmyC4eB3DjqMiK71eJ3TzueDni3m1dxN1+fu7G
-	 1cEzXs/LZklrn5VVmiRXKybpwUR+wSDpo2DwgnptWjc8lCLhPG6jVlA1nNAEooHIAdw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798425860;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=2F58jcjM/Y2GB7SKm9wRlCz/McWsj8VNmhSKPwhmkjM=;
-	b=m6HiMZnR90nkpn9+vx7TsuHHOXmgDu2hsWI78ph9MqDEhz3GhVBM5+Ddn2M/8/CrhT63
-	 SGV/P9jJUbg7bFSCQDMy1xW2rdY0hhATmiMF95+01kP+WJDZS/bj2wylqy/AwVeCdUjqk
-	 SIKyyTQi1yecLRamBxaTGx+FuObXHKUqY2FTVrvIrkpaFpito48WEudvWrDY1g1NP3/UF
-	 Ze15jYzKsaLcGay02vpw7O6SZSZrBPP5MQIlQ8QOd1ZTwt11XP2hvf0kJTvd4Zh3wywKG
-	 G8uxZrSwOv86Ycl9MtQebvmoR0LdSn2hQ+qy1HU/YwhA8q28VoLQZCq3CWJIc/ELy+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FEyINon9;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798425867;
+	b=IDPSvjfDRIwFdIsTQU3n9eBFz47TyLp75s5T+GRnL/3xhxZQkDdN1o0TW2coapKFzsef
+	 QoAkDa2u9HYiGuYYvafIynOiii/Z8KB2E/nv6UprAh/o3GCQ2qSQk5F4LewYldJjXpI10
+	 6vT8ZtI6z+F/GKmMEvYPiJkLwORKcZA5Ls7WjDAwu5QWVQerNRlIDynEQKzLVFQ+muxA/
+	 0M6rkmnLLdla0XAkaj4/qHtJAJcr/c376/mSIcR6Bx6c/jBFSvBO4fFJSQ7dNTgE4Thxr
+	 EQb1FtReRfKiH5NTQyYikbPxerQuz2wn0UUUIyKptQSKJF/HvtwvTv744AJhGrmd1/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798425867;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EtaSJtNZg3kkcfR2+AJyBC66SBE/BvcX0vNz+0ZUKN4=;
+	b=1l8c4qwprK3mqR8fhyBzrr/KEaRpHqIQ6ZxeXOR03pLHN//BdtBGCSgh0mYSTxL3usW4
+	 GfWVvWRqmhTcJOiqw0a6Rx8mz0mnbxqbJ+drQd83MNy/pvboKMMJr8x9AlXCu7p/y7KXO
+	 zFzrVjL2Ik26m5J6lBiOI0o3b6rj0xqTzdk1WNHAtA0TVuTi0zyp/QHldnVAf4k760ELN
+	 WjhjAC7gLfXwSLvVdKfsLw8BtNaxrKHrRQ+kkpQrP8Mh2jguoBjR3jfIydmAWdADRkbGx
+	 0Bdjm64zd81LTt27hU+9Z03wzmlmOuAjozzfBHMlPpcqmwmQkRsRgoPM1cyH7/zEzIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8aMVeel;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5F1606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 02:44:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S8aMVeel
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798425866;
+	b=XuDTS08I5Xi33dpV91v/4IM9oraBIZTolXwKh9/COr5FMO1FXvNy3Hal6Utqo63zWwP/
+	 OPwvdtmrWUOjdnVk7x43S4bjDQPN1UTTQjVHjoEZJ+p3RCEO5RV5oD3+w3DLh1uls7puS
+	 yKWRCFR3vNTuCt1QIaGVQnk5pDOxPcZe6EP9ef2vH/8sI2cyIsI/XboQzagYJmNapU0hP
+	 //GzGC4KuKV22iCpfoMONS6HFi9Zi6JI0/nwNwy9jmW+8nArfWxnHLPSiE5nUFiterW1d
+	 Yx8RrwwklPg2486Tj0VOKYOpzdwiZfaibsAFvCnqC1wps1WQblt8v1zCrn4srM5m6iA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798425866;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EtaSJtNZg3kkcfR2+AJyBC66SBE/BvcX0vNz+0ZUKN4=;
+	b=v77sWhbcsW/Do3HmaMEr9fw33iz/qYDDleCXAt33dLJE08E8hmFjeVo3YvdWBlmfkoue
+	 ZqyOVt0EvPRCtLT/dRnYyCTptaoWxnzWUYu+3LNzHc0kFoouaTdcOKMwmHTyaHnqB8K5V
+	 o3rWzX0Hdfv1IYMPz6ChhVJsuS2WeuV+uUUJk9V0sarXSBPsyflzSvTzBCxPK6DjKhNPj
+	 xdATKb2GoVEF+L8bjXuA3CbMv/Skz6TjfWVNZQmSO9+cFEoVckMBRJpZTGdH1FyU/lX3g
+	 3SBv2ao5HFf8uMzdv3078MQ3H9ywIcczV5U+2SgBT9nE8wzHvVWqzLzdyP+g0V+baGw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8B69606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 02:44:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8B69606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=FEyINon9
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BS2iEzeD2099325, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798425855; bh=2F58jcjM/Y2GB7SKm9wRlCz/McWsj8VNmhSKPwhmkjM=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=FEyINon9jQxjwTJQIGPir0CpbZSWsQiP3WPbqUwtzsS++n6KnqOfMGKKZxJ3g2b7c
-	 uRA45abYrRALwdsbn++tR76Hsi+6SuHGHNTcYGpa+6/9dWiVJbRQ8/MD3HaZEWEIqy
-	 C4bLvB/PhkeD/qQCshZsacQPcqH1xQ/KVVUriLg/4ah5u/bA2YP713x0dsUNzxY71S
-	 xY5gNxkmSUDv3heMeLZJMhIX/1Qn+AXld4h6ion0gdxGnva2zSXi+93R7tKIZsUSaa
-	 c1qrGf8e5fDP2yC8wtN6RXjJOgxEOabHfnyKpQNRuyakb7z2Ww44CzF/erRSXyAN2u
-	 1ddKS/QoANB4w==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BS2iEzeD2099325
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 28 Dec 2026 10:44:15 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 10:44:14 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 28 Dec 2026 10:44:14 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: "kornel11051986@gmail.com" <kornel11051986@gmail.com>
-CC: "Michael.Bentlage@web.de" <Michael.Bentlage@web.de>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-Subject: RE: [BUG] rtw89: 8852b: fw 0.29.29.19 breaks 5 GHz, 0.29.29.18 works
-Thread-Topic: [BUG] rtw89: 8852b: fw 0.29.29.19 breaks 5 GHz, 0.29.29.18 works
-Thread-Index: AQHdkGWu2+7lg6HyMEytsUn87MkajrdnGftg//+1/ICAAK4N2IAAoVIAgAHD1LCAABLUkP//zLYAgACHCHD//4N7gABoXACAAJcuAIA=
-Date: Mon, 28 Dec 2026 02:44:13 +0000
-Message-ID: <d9b16c6b1e0c4b3a92aa5c569174c65d@realtek.com>
-References: <73f1f337-bba2-464d-ba74-50e047d569d2@web.de>
- <242926879.0.1798194859090@localhost>
-In-Reply-To: <242926879.0.1798194859090@localhost>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	by smtp.kernel.org (Postfix) with ESMTPS id 670AB1F000D9;
+	Mon, 28 Dec 2026 02:44:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798425866;
+	bh=EtaSJtNZg3kkcfR2+AJyBC66SBE/BvcX0vNz+0ZUKN4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=S8aMVeelwuJ8eTiBTqu/vqjdhCSzbCFEKgb2GZP9dh4sSdc9GYAh/fyP+wpHj7Z6t
+	 BUZ3tpoM75+4onytNGRTgnobTqMtI/CP62cNV+TYxzm3bIrcmc/c2ZTrK/YFvT9aB6
+	 znoL2uq4l45l8EsanGrOJUOiGQ9GJZmfRNI0f0poPwmYaM+pzR6iGryHt6vOPGDGfl
+	 ZSC75BGQv3MOgejDk8m9pbWugc6ysQ3tII7Su+R25rw+QQJgzo4EQCAIEZYeG2FPy7
+	 lz9pAHJ5OEEsJi+asUOZU7mSU3o5CdKqdjVKf0EEPT7vPlgHeYNwG2VfchEpwZn/IO
+	 Atg+PJT1TwKVw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AE9EC5824C;
+	Mon, 28 Dec 2026 02:44:25 +0000 (UTC)
+From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
+Date: Mon, 28 Dec 2026 03:44:06 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7996: do not upload beacons before the
+ BSS is set up again
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -81,37 +83,96 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261228-b4-mt7996-beacon-restart-v1-1-0c2ec1f23cbb@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LM2omFCG29inHBwGgxkRoGjUnTu
+ wt1+V/e+ysI58gC526FzJ8ocUl1qEMHfnbpzhhD3aB7bZXWI9IJn2WYJovEzi8JM0txueDIyvW
+ kB2NMgJq/Mt/id7++QE0sXP9U3vRgX9pr88gJI2WX/NxQonDc7W37AW37w8adAAAA
+X-Change-ID: 20261228-b4-mt7996-beacon-restart-8e1a0b27555d
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798425864; l=2919;
+ i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=N4MeLBBr3hySuSzRUcr3/mHVLExSEdLrT+qzL08KExI=;
+ b=/ZzExKaXd93oLGZ0mcMmaw8vanrvBpjVFzyE49qZWy037TmDFGsNxYjEBUy1Xcm7V0HH7K+GJ
+ x9O8hUeEmUZCZhCIE+CxPfKxN1tVhG41jaWaP7/X05zq3fw14b6B9bd
+X-Developer-Key: i=achterin@gmail.com; a=ed25519;
+ pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
+X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
+ auth_id=2023
+X-Original-From: Christoph Krapp <achterin@gmail.com>
+Reply-To: achterin@gmail.com
+Content-Transfer-Encoding: 7bit
 
-a29ybmVsMTEwNTE5ODZAZ21haWwuY29tIDxrb3JuZWwxMTA1MTk4NkBnbWFpbC5jb20+IHdyb3Rl
-Og0KPiBJbiBhbGwgdGhyZWUgZ29vZCBjb25maWd1cmF0aW9ucyB3ZSBhbHNvIHNlZSBhIHN0ZXAg
-b2YgYWJvdXQgLTgvLTkgZEIgaW4gQVAtc2lkZSBSU1NJIDUtNiBtaW51dGVzIGFmdGVyDQo+IHRo
-ZSBkcml2ZXIgaXMgbG9hZGVkLA0KPiB3aXRoIHRoZSBzdGF0aW9uIHNpZGUgdW5jaGFuZ2VkLiBP
-dGhlciBjbGllbnRzIG9uIHRoZSBzYW1lIEFQIGRvIG5vdCBzaG93IHRoaXMuIFdpdGggYQ0KPiBD
-T05GSUdfUlRXODlfREVCVUdNU0cgYnVpbGQgKHBsYWluIHY3LjMuOSwNCj4gZncgMC4yOS4yOS4x
-OCwgZGVidWdfbWFzayBSRktfVFJBQ0t8VFNTSXxUWFBXUnxQSFlfVFJBQ0spIHRoZSBzdGVwIGNv
-aW5jaWRlcyBleGFjdGx5IHdpdGggdGhlIGZpcnN0DQo+IGJhY2tncm91bmQgc2Nhbg0KPiAod3Bh
-X3N1cHBsaWNhbnQgYmdzY2FuIGZyb20gTmV0d29ya01hbmFnZXIsIGV2ZXJ5IDMwMCBzKToNCj4g
-DQo+ICAgMTA6MDg6MjcgY2hhbmN0eCBwYXVzZSAocnNuOiAwKSAgICAgICAgPC0gSFcgc2Nhbg0K
-PiAgIDEwOjA4OjMxIGNoYW5jdHggcHJvY2VlZCwgW1RYUFdSXSBzZXQgdHhwd3IgYnlyYXRlL2xp
-bWl0L3JlZmVyZW5jZSBjaD01OCBidz0yLCB0c3NpX29mc3RfY3c9MTcyDQo+ICAgYmVmb3JlOiAg
-W0RQS19UUktdIHR4YWdjX2JiX3RwIC8gdHhhZ2NfYmIgPSAweDAgLyAweDQuLjB4NSwgdHhhZ2Nf
-b2Zmc2V0ID0gLTQgKFMwKSAvIDEzIChTMSkNCj4gICBhZnRlcjogICBbRFBLX1RSS10gdHhhZ2Nf
-YmJfdHAgLyB0eGFnY19iYiA9IDB4MCAvIDB4MCwgICAgICB0eGFnY19vZmZzZXQgPSAtNjQgLyAt
-NjQgIChhbGwgMjk4DQo+IHJlYWRpbmdzIHVudGlsIHVubG9hZCkNCj4gDQo+IEFQLXNpZGUgUlNT
-SSBnb2VzIGZyb20gLTU4Ly01OSBkQm0gdG8gLTY3IGRCbSBhdCB0aGUgc2FtZSBtb21lbnQgYW5k
-IHN0YXlzIHRoZXJlIHVudGlsIHRoZSBkcml2ZXIgaXMNCj4gcmVsb2FkZWQuDQo+IHJ0dzg4NTJi
-X3Rzc2lfZGVmYXVsdF90eGFnYyhTQ0FOX0VORCkgd3JpdGVzIDB4YzAgdG8gMHg1ODE4LzB4Nzgx
-OFs3OjBdIGFuZCB0b2dnbGVzIFRTU0lfT0ZUX0VOLiBJdA0KPiBsb29rcyBsaWtlIHRoZSBUU1NJ
-IHRyYWNraW5nDQo+IGRvZXMgbm90IHJlc3VtZSBhZnRlciB0aGF0LiBXZSBjYW4gcmVwZWF0IHdp
-dGggUlRXODlfREJHX1JGSyB0byBsb2cgdGhlIHJlZ2lzdGVyIHZhbHVlcyBiZWZvcmUgYW5kIGFm
-dGVyDQo+IFNDQU5fRU5EIGlmIGhlbHBmdWwuDQo+IA0KPiBXb3JrYXJvdW5kIGNvbmZpcm1lZCBo
-ZXJlOiB3aXRoIHRoZSBCU1NJRCBsb2NrZWQgaW4gdGhlIE5ldHdvcmtNYW5hZ2VyIGNvbm5lY3Rp
-b24gKHNvIG5vIGJnc2NhbiBpcw0KPiBjb25maWd1cmVkKSwgdGhlcmUgYXJlIG5vDQo+IGJhY2tn
-cm91bmQgc2NhbnMgYW5kIHRoZSBBUC1zaWRlIFJTU0kgc3RheXMgYXQgLTU4Ly01OSBkQm0gKGNo
-ZWNrZWQgMTMgbWludXRlcyBhZnRlciBhc3NvY2lhdGlvbiwNCj4gdW5wYXRjaGVkIGRyaXZlciwg
-ZncgLjE4KS4NCj4gTm90ZSB0aGF0IHRoZSBBL0IvQSBudW1iZXJzIGFib3ZlIHdlcmUgdGFrZW4g
-d2l0aGluIHRoZSBmaXJzdCBtaW51dGVzIGFmdGVyIGVhY2ggcmVsb2FkLCBpLmUuIGJlZm9yZQ0K
-PiB0aGUgZmlyc3QgYmFja2dyb3VuZCBzY2FuLg0KPiBJZiB5b3UgcHJlZmVyLCBJIGNhbiBzZW5k
-IHRoZSBzY2FuIGlzc3VlIGFzIGEgc2VwYXJhdGUgcmVwb3J0Lg0KDQpQbGVhc2Ugb3BlbiBhbm90
-aGVyIHJlcG9ydCB3aXRoIHByb3BlciBzdWJqZWN0IHRvIGJlIGVhc2llciB0byB0cmFjay4NCg0K
-UGluZy1LZQ0KDQo=
+From: Christoph Krapp <achterin@gmail.com>
+
+After a full chip reset, the firmware does not know the BSS until mac80211
+has set it up again. A color change or channel switch that is requested
+during the reset waits for the mt76 mutex and then uploads a beacon with a
+countdown before mac80211 calls mt7996_start(). The firmware accepts it,
+but never reports the end of the countdown, not even after the BSS is set
+up and the beacon is uploaded again.
+
+The color change or channel switch then does not end until the next full
+reset. The AP stays on the old channel, or hostapd can no longer update the
+beacon ("Cannot set beacons during CCA period").
+
+Skip beacon uploads while MT76_RESTART is set. mt7996_start() clears it,
+and mac80211 uploads the beacon when it sets up the BSS.
+
+Fixes: 27015b6fbcca ("wifi: mt76: mt7996: enable full system reset support")
+Signed-off-by: Christoph Krapp <achterin@gmail.com>
+---
+I used an LLM (Claude) to find the cause and write the fix, reviewed it
+and tested it as described below.
+
+Tested on an ASUS RT-BE59 (MT7991AV, PCI ID 14c3:7992) on 5 GHz, using the
+mt76 driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
+mac80211, with small changes to make it build and load there, debug prints
+and my patch "wifi: mt76: mt7996: do not queue mac_work on a stopped phy"
+[1]. Each request was made one second after the start of a full reset:
+
+                      without the fix    with the fix
+  color change        0 of 5 finished    5 of 5 finished
+  channel switch      0 of 5 finished    5 of 5 finished
+
+I also connected a phone after such a color change. Without the fix, it
+kept disconnecting and reconnecting. With the fix, it stayed connected.
+
+[1] https://patch.msgid.link/20261228-b4-mt7996-mac-work-v1-1-7debf1cbb924@gmail.com
+---
+ drivers/net/wireless/mediatek/mt76/mt7996/main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+index 27d9c3cea..2ce31d170 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
+@@ -1246,8 +1246,11 @@ mt7996_link_info_changed(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
+ 						    &info->he_bss_color);
+ 	}
+ 
+-	if (changed & (BSS_CHANGED_BEACON |
+-		       BSS_CHANGED_BEACON_ENABLED)) {
++	/* After a full reset, the firmware does not know the BSS until mac80211
++	 * has set it up again, which also uploads the beacon.
++	 */
++	if ((changed & (BSS_CHANGED_BEACON | BSS_CHANGED_BEACON_ENABLED)) &&
++	    !test_bit(MT76_RESTART, &dev->mphy.state)) {
+ 		link->mt76.beacon_rates_idx =
+ 			mt7996_get_rates_table(phy, info, true, false);
+ 
+
+---
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+change-id: 20261228-b4-mt7996-beacon-restart-8e1a0b27555d
+
+Best regards,
+--  
+Christoph Krapp <achterin@gmail.com>
+
+
