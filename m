@@ -1,137 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.99
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798447605;
-	b=ehVrciAAqh+MqfsQ9ZFwzTwfmlMrjGl+3r7Rg0vWfessdzWaRZPi6bbpvN27WjJIja9n
-	 NtuY3nuSrv/7ooqaM13ejjxb14qICQXK2xK1zdhNSaWcst+nJK+Dhh5JDfWbTm6QF+62l
-	 pNPCeBk5wsdaBClsdHaGMvw5mhrxWC1znSrfU9O8KNt1ntCS35tJ1xeuwbLHpmOwld+d/
-	 NJbcHvwSAbHsCuhI8xxLTz4rAwA0WVN+6T7EZ+CS+EBu9495SFecxACe5C/49oWLD3oh3
-	 inMjnpC834OvCp4scazAemputwjzYA7sysCr5GgJ6wTKutl+pawT8OjQtOj7/M4tCRQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798447605;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=zcrYLKI+LpHu4OY5qYS5kwYd0oaPUigno1taw0aID24=;
-	b=gFvOdXFaP4EWwmr6eD3Qo9RI+TqYZZ5qht0iWjnyzOPdaZGQ5II6MzgaOFBNX0bEYnTx
-	 C5BoggmKth1AmHU2cNIJKl1U13n8TIC4F7FB7hfgw/W+8dmrAkIkhXwgZ145wRUE/O9kP
-	 2i4al7BXagMq8J1oTOdCFeJJbRWRNxJBh/nDDxj5yfO/6U4DGjdmnuzsGeaJt9KGAPFnH
-	 y1Fx4YMtTw0KmzTTtED5hqVtBMqjtQmUVNMn+7x+NdCGzxF+r7jeoG48Mw8nE1W8CKJXX
-	 6ixBmJoeW2VS/scHEPg1dlcJky3jl/PMq98PukQiC0hy/RWWle2stZlrJTH4ixejlWg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fer.hr;
-	spf=pass smtp.mailfrom=fer.hr;
-	dkim=pass header.d=fer.hr header.i=@fer.hr header.a=rsa-sha256 header.s=selector1 header.b=AHFb3H3j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.99
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021099.outbound.protection.outlook.com [52.101.65.99])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798447980;
+	b=ttdAS2bpi6QJULpJh5PcWyX4CYjHRmVLWV9XmpdKddLC2ORRCjPcCOt41bBigb54DnzT
+	 6U4CY9egVuxUPFyuC+UDJ1rJMHE0ZaO9U5mEM2DIBQHD9yxQs3JjMA5qtZ4q2o3t2KLYO
+	 YooNdgN1Xzut7OFL5IKp/B4mGokYIOyngWSvXCVbvzSIGCbF7qgBMJTg47NXxIJDOaXwl
+	 rMmzhR8i/RcHwcGBw5mDKnFJHPQASSmYIoAdeWKufxtQhWf/e11ACO71N7/nWA/AuG2Bt
+	 yrji5uVH7QL2rUDwkz+dW4aT9rRIFfbd6jfNfowHl3ucl2pNVAGrTi0PFsyK8zdsj4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798447980;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:To:Cc:Subject:Content-Language:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=27s2xkBjLpWD8+IA8go1jnz7Gq8Am1pv6mFOfJSTKBM=;
+	b=Lu66Ys0+GKPyPpy2rogfz/I82MkCLdLQukxAgyQd59Hfciw3fbjinYwcEHZGQnzTaWJS
+	 K/ESzvyK+hJ8dZPpq4TTQHll2uv+q0uBx+U9+58P0NS5TqzskvxBOw8q3TqC2MXEwbpLn
+	 CfSFu/phrocn8MlAyVpeAgan9CQ8YGYwPEUvavaXQtsE5dD0cOJHBYiRiSOQ+c6dAmXWI
+	 FBLc2FauTOt/ANdJsDxMYvdq2kSAxz6hyGYqyr/M4d1UlO95EqPQ/N66qfzQoahc1et8n
+	 wD+mWxfKZ4H+auFIDZ8yyW1TY97bqw5IoH1XhxRLFpxrQlRt3uHhXHHKdknPH2TW0tw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIx7jWES;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 358FF606A31F;
-	Mon, 28 Dec 2026 08:46:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 358FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=fer.hr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fer.hr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CA7606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 08:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CA7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fer.hr header.i=@fer.hr header.a=rsa-sha256 header.s=selector1 header.b=AHFb3H3j
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=c/HbUtXYFjfNXwtiqACq26I1SvrxmLOt+yEs6g1IebRTSALzEVrJ99BBQtukxEEGIAw4cDiRHA7B476ey1hGzGzsZenIYg9dFpLpDMepZ9HWbWdZ+l5zy/UtGlkdcfTbgUw8tsyMb9xBY1RXJvDm6zvjTiYeHoOqkjQ4+dc+ePTtyR8tnA1mhwSx0OYYkQVnWYserDh/gPGTVmuxPMmAIHNYlRBu09Yw25o0tXLGW9XMj2TPoXdGsHXd5yr8uh0nyVTZ9rhlAwUvHtWYtM9MhwjAHPT+X0SEB+vGG+tCvassgwgvjwsQKNGA9PE57TFMPHH5oZ+ZuFX2rA4sOfRMUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=zcrYLKI+LpHu4OY5qYS5kwYd0oaPUigno1taw0aID24=;
- b=IuKpFINdIjL45xD5tkKdmKSgBPGkb67zI0y3SETpcvuwWsa+Jlf0+PxW0NaLAr3X37J7NNxkFXi9U62jIAt/JXHGNtEv6dHbhLaewn5zfJvpzJolznvFVi41gC2GHgXosweSfPeaZ+U8ly9Ck6zZURcoenTOTvw9bg375+l4PfZQpJE5LBHMW6anunHxBc6cdU2TG5dsql9sl/lImBBrQyEOFsBUxxin1q33jham9PHaKEuA1Zy0NKGTm+3y11GoOSuQPUTB8gzsx87mKVihjmfiJ9FlYa3IDPSfGTZioyMFXim+emH0c5JQG1G13V2fueIvKjD1V6qXCyhHmVMvZw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=fer.hr; dmarc=pass action=none header.from=fer.hr; dkim=pass
- header.d=fer.hr; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fer.hr; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zcrYLKI+LpHu4OY5qYS5kwYd0oaPUigno1taw0aID24=;
- b=AHFb3H3jQuInF8zfKegfzi31ZVzAuwlfqzubSJqXz8L3F+DTED7HrhcXY9ub/kTNeXjFY+/c0Q1Le+7UvmDHjvMIUokx9JpU2oK7rod22d+dq7PtpxJAE64lbtOc6QeG/yTmNI3m1LEHWyrV77vvGYEHJMyyoIZ68QkhZ4Qz3co=
-Received: from AS8PR08MB6488.eurprd08.prod.outlook.com (2603:10a6:20b:33b::6)
- by DU0PR08MB9701.eurprd08.prod.outlook.com with HTTP via P2P; Mon, 28 Dec
- 2026 08:46:39 +0000
-Received: from AS8PR08MB6488.eurprd08.prod.outlook.com
- ([fe80::94c7:59f6:d4b4:d33c]) by AS8PR08MB6488.eurprd08.prod.outlook.com
- ([fe80::94c7:59f6:d4b4:d33c%6]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
- 08:46:39 +0000
-From: =?iso-8859-2?Q?Petar_Mesi=E6?= <Petar.Mesic@fer.hr>
-To: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-CC: "pkshih@realtek.com" <pkshih@realtek.com>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>, =?iso-8859-2?Q?Petar_Mesi=E6?= <Petar.Mesic@fer.hr>
-Subject: [PATCH wireless] wifi: rtw89: always sync bw/NSS to fw on RA refresh
-Thread-Topic: [PATCH wireless] wifi: rtw89: always sync bw/NSS to fw on RA
- refresh
-Thread-Index: AQHdlqf0s79PkZq2RE6knsI4Lh5T1g==
-Date: Mon, 28 Dec 2026 08:46:38 +0000
-Message-ID: <20261228084638.72670-1-petar.mesic@fer.hr>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=fer.hr;
-x-ms-traffictypediagnostic: AS8PR08MB6488:EE_|DU0PR08MB9701:EE_
-x-ms-publictraffictype: Email
-client-request-id: 0af3cb8d-bd1d-4b90-916a-996742cb1bd2
-request-id: d5ffc53a-749e-49eb-d5f3-08df64bf169a
-x-ms-office365-filtering-correlation-id: d5ffc53a-749e-49eb-d5f3-08df64bf169a
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|19092799006|786006|376014|366016|261223233116899003|23010399003|18002099003|38070700021|10067099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261022105027099003|261009223027099003|261028144727099003|261102123227099003|5023799004|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- QkalnY7QZgiqxbd6ON0LJkc0PLYqD+4GTj8juD00bpPC+zeQ0USzwGPPhNDq/oYrXFwOrk7yX4he20qhwOuvhCXmnhcvHIbCAbal8QE8NxngpcH26Czhfdgpx22u9IJeMYGjn/omyuTQNtIuiErAsI8a6StlfdvoKiAirTjBXKrXwAjAk5QOMssHCDhBFgzG9uGRihCyvm8RRkRrRdYdz3g65EM4diioFRqhmP4Dpsxdwqb0uk8QKUPBCpk3c6QTzu1bD75je7WPFwELtNzZwA5+qZC3X2TiCdZKaaetpNjAjfrJaTdoLHkffmwHE39F+kzin65CddV1AAymJxByliCY9ZCyAVBCKOufWRpl/3mjIfmCO4GTJp5h4OZYUMuPVZW970HjwTeuI3o1V5di5vuFowoasyK92xDBu4+u5lMLZUBt9rJhrwxP1t297nQGkUD4m+KJJtsiRjtWaeWsxq7EwSAXeY3o0WClF/O++9iAIVjm9FsOC6s3JS2nmKQ4kTdXVv+7+rHGJQbPQCozkgq9je2nRwPFXla/WEveCSimEgNzvT1vt82cvrJi8tL0qXxtM5FfkLHUhtDBOOVbEXpnJD6dodx8KZRnl7HnfK/n1UiA+ixhk2UtaQ6PEC7JiICwnyEs8AjiHyJhaUJB3ffBdBYLs3vgAqxtvsSwZa6dQ03b11rQUxqVihtWU5p/Rl2/1YGaonXH+aLfMb55/alL20m52VcGoXpxlLL65bo=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(786006)(376014)(366016)(261223233116899003)(23010399003)(18002099003)(38070700021)(10067099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022105027099003)(261009223027099003)(261028144727099003)(261102123227099003)(5023799004)(11063799006)(56012099006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-2?Q?EBjm7WGGo0hzjCK3xVPQnd1E5RGVrIME/h3xof/2mAoPXhgeH/u+UnhSvu?=
- =?iso-8859-2?Q?J0z21glQo8I90dpiPlQdyeCDuE16jLUMnZLQqEpnR/NZQY9taNewwBq+va?=
- =?iso-8859-2?Q?pT1NY9/vC8Tzg/mNtlamJnnzteyejLDZBEGdfvrMbop+GiQNDv8s4sgu/J?=
- =?iso-8859-2?Q?2SBtOfEWAoR2mSaPnGYE5AHcJfoU5cA4KXLpgl7vgpS6J7sLw/OBo5gH37?=
- =?iso-8859-2?Q?/ACZseQVICp6dhZICJeyIL78GztV0E//DCOlosOjXoxjBwfXN4AqCMtxCK?=
- =?iso-8859-2?Q?eJtuXC9YPtR2lR3ctoB6FgMjqTUZjUUUUqknU1rvNmLk41K8lNGvTUP7it?=
- =?iso-8859-2?Q?XOLl75S7aXDxTwDWwnLxiuSNtKKSISX2eS8l4yPjtyB7Ci9UBwxnLHnsqL?=
- =?iso-8859-2?Q?l+3ETuCvK4iXbkzr89x+GIH1jxoCDbB05V9+MQjUKrdrwm6LI8+ol0MoAx?=
- =?iso-8859-2?Q?gR3mMNXr26zCQhPEJziIw6tjd1rXB3muEEd0JJKtB8+YbG2NrmXS3e4VHo?=
- =?iso-8859-2?Q?YRk7eHjeMmrb/SJRpNsI7NqnBOUZ8AMkMbQAcV73WnCSlJ/zk1FrcTltM1?=
- =?iso-8859-2?Q?iQ7sgzcMJsgt+5+BEGI5OtHlNEUOieTvP3kMy55QAChfIlwdoTHlkwIhk2?=
- =?iso-8859-2?Q?/QfbjC3O9XMUu0cnwm+ggRt1mQKrf2tHHpd4cUJgnG1YxKa1ifWMNJMTOE?=
- =?iso-8859-2?Q?ntLaK6gZfCb1LztUxQ7hfiLDCuyZeS4neijwbMUuzw/AtCsDiMUWwGiTcF?=
- =?iso-8859-2?Q?vHWVCRO0bwLXSE+bFFU+UC7ung99uC6DW6wEVe1nIR+829FZpOhc55ttQ6?=
- =?iso-8859-2?Q?1M0Di8XFYGGtQg+TOBbblwu90C4GbjIIlzZC//c0L6yzwRQYCUZWinb/SY?=
- =?iso-8859-2?Q?CnYt/nN+a+UriTLlqnryQybPHEBbFclM+cyjN2WbRdDZf8o8bf5lwl3xrC?=
- =?iso-8859-2?Q?XAZ+L+bGzc62Srt3YYCDEllVOmK1Nta1HwawojXiSt+8GpdIzVDv543OIq?=
- =?iso-8859-2?Q?stoMTVDS4XivGopHUAf0d18CLgLHnkJjc7ZSt2k0wOF1Gb9giSu9c+0XXu?=
- =?iso-8859-2?Q?ROPZcVSgEdxRvPgMnipFPOt9D/4VJfduAjsK+UJKZCKdGX0JYHZwj4ojmR?=
- =?iso-8859-2?Q?LPb1d9csdH8IDwcfkixmLVix9Cp28dikEe/22EjESFOxcka7mx3biOEBYO?=
- =?iso-8859-2?Q?AuG8Ownlp7YLFoRAwHIpEoV3Bv1hjawH0CdLOXW+1g4PvLvS2tPwCb6DfL?=
- =?iso-8859-2?Q?Ezzr2xKZ0poGlh0oNE6tkJsGZDmg27kgkJ224Ahtg578gkHPoS1lu2C+0S?=
- =?iso-8859-2?Q?LZVpQVOsdexCUWcyRXLvY0BywR4DvxQPzXE0qB6jQ05A5m0mTI5ejYGfRO?=
- =?iso-8859-2?Q?Fa+/o+Fv4pUukNLyL5cDhivRZH2p9/BCrRlghGTjkfhLl9Onl1blOHLJQS?=
- =?iso-8859-2?Q?TiQTqX9ht1WqkWfgl6Ldefn89MBnOA9TZ0NEjGKmSEMiXR7fkzFLfwbpZU?=
- =?iso-8859-2?Q?btKzsLyaxVcYfZaASlfQoE/jXs55nSpR3emQQTnOxkbNlcK3Gh/laLn1Pm?=
- =?iso-8859-2?Q?1CJDLowq+kuWeKs/bXa+3sKUGqSwPlG33cuDS5ckmTrps8tQTmlzo97icU?=
- =?iso-8859-2?Q?qsfNbpvmjhSvQosmobN66gA6pGezZtIS5BDXauFGg9nDgFNTdSKAM6hAZx?=
- =?iso-8859-2?Q?iBLul6Gnv8JmFNFJk5t+wQsVsuy1/VYy/pH3UiIg6s22N64vegBDS2o8Pk?=
- =?iso-8859-2?Q?u1f0JGjXcshl1IXmRCWr1Wb7BZa1m4599Yc6YLORtba85Q?=
-Content-Type: text/plain; charset="iso-8859-2"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BIx7jWES
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso47843125e9.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 00:52:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798447978; x=1799052778; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:content-language:subject:cc
+         :to:from:user-agent:mime-version:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=27s2xkBjLpWD8+IA8go1jnz7Gq8Am1pv6mFOfJSTKBM=;
+        b=BIx7jWESwscbYdYD9NEz1HvIR6A4CHIA7j9qHzDQ7OADE374ooWVaHJ7p3nUnmvzWF
+         P/bjaaxXZ7mIOq7WtaELc+3iWonZHt4UK2ZYpn00e+JaNc/xSY2T50kSf/xVfmFwX7XF
+         BRaAFqO1mVsVKO2Lrv1yCo5PXNTsroy/OitGxP7MXI0+iMBXsu5wnm68y4DiRnWxpSVR
+         REZVgchvMPmCDGbxaet+tW9yBFNdZncdt0rZEcAq1WA0v5C+Uayr1sllbFLQGrdTdHsi
+         SkZYx3FyOKI4Rr02EwebNwKUgwBiCiGqJAWD+jcY3/7TVBLS9XuRXfW0kLWEbGCLzFCJ
+         acDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798447978; x=1799052778;
+        h=content-transfer-encoding:content-type:content-language:subject:cc
+         :to:from:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=27s2xkBjLpWD8+IA8go1jnz7Gq8Am1pv6mFOfJSTKBM=;
+        b=xnlirryRN2Ef/+di1d6SWMqNJqQQFKyKAHa9x1f/6eYJPVd2WvxJFwD6li6QBoL1oA
+         5VAFSBYjyheTwt4TWR2uMd8czRd3+LR6Sfk0kd4YNd2EbrLkfX+ePv+ZVs7e53zsjxKy
+         qOzV+nCNzsOqAHNkG3EhG+dlZEwUltMeK47O+WQs7vON3F0u37cIJfhRevfeFJQqZbDb
+         k88JP4Gx/UOSbraUpV1smco39hk3hRp+uhaSQgk0Wa57xpS6G8qOGJ5JwfIUs2J35vS+
+         VXR41Sg8omgy76QJfslJ4LxNIy+/RjAwlRCwofGkKwHQD0Jwi3YDYwY1FyfkTQgcsT8X
+         6+Zg==
+X-Gm-Message-State: AB4q+uHGRYW3FrncjrFqxo4ukPB4V/fE4Yk2c1yI1Z1FbX0+ijXQYEij
+	nhzaIeRIonJv6qbInqSkg9TWOlbJ2EqXrIHynAskOi926H9B2ZLPP1S7
+X-Gm-Gg: AZFdTZeCN3X216ysl8rwrLdLtzYueSSfbSEp0t8x4wiyc+M5I3HJnRTznUkOL8eS8vy
+	QR2H7/Ka8dCa7JD0tdy9m7MsN5Al9nDaUrMGOTIKHFfhdZojIgToXKtJ4ruE2AJpwD0v7h5FC+J
+	+5oIIwC14PvLh3ddM7U4yw9Crp7/abrsR7YQsgf1aVQ9gn5j+KhTS088Owf+6CQd+JgFMTzB7QN
+	QtQKWDkIh50TpSfflqmQ6nvWCw91D4Z4THqFYREkyvB3KscRTB1j7DleFpsXMoopC3KZaTkqalD
+	TfFA5/BENmtrqghYk0kVt9CPEBEUDGJpSBZrWc4S6hvoKHQJ361UhWMnmXJyXwP0M/RArPzU34J
+	P2FcX3IwRyJUqLO0CSMbgm5kv11JUJayQm07jNkcyDZ2DO3zTM1Bf3iEjWl9R1BO2jarM5QuEod
+	8IXN595+a1Ge3w656R4WxjxIm3IyQAYWBpTxvXNMEk5+vfue7erLDMnDPoEX7xLP8kvWeU+ZDae
+	K4b9KPVVIV3Qf/o8EFygVJCiWANKujKUAMmapbRWQ5A7Bo1izfBWpdxd7ZzrfGcb55zCD8lo16K
+	/LWIwZfqn1iZxGVhmyYGzFIYOaAnF16wpXKrg1Ym1LHEzXmgdETTFXv98Fs=
+X-Received: by 2002:a05:600c:4746:b0:4bd:cc5a:d91 with SMTP id 5b1f17b1804b1-4bdcf8ce812mr320684635e9.24.1798447977926;
+        Mon, 28 Dec 2026 00:52:57 -0800 (PST)
+Received: from [192.168.1.10] ([95.70.132.192])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm357239555e9.4.2026.12.28.00.52.56
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Dec 2026 00:52:57 -0800 (PST)
+Message-ID: <096c2d4a-f3db-47d8-a25a-f1681f1fd1df@gmail.com>
+Date: Mon, 28 Dec 2026 11:52:55 +0300
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -141,77 +89,74 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: fer.hr
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AS8PR08MB6488.eurprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d5ffc53a-749e-49eb-d5f3-08df64bf169a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Dec 2026 08:46:39.0093
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: ca71eddc-cc7b-4e5b-95bd-55b658e696be
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: foUHCFcV2llYn24rzTfasqNlZjnVtfawX5EVBzh+wBNN/Vu9+7aT4hJvIN009L8N
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB9701
+User-Agent: Mozilla Thunderbird
+From: Ali Bozkurt <ali.bozkurt.cs@gmail.com>
+To: linux-mediatek@lists.infradead.org
+Cc: linux-wireless@vger.kernel.org, nbd@nbd.name, lorenzo@kernel.org,
+ ryder.lee@mediatek.com, shayne.chen@mediatek.com, sean.wang@mediatek.com
+Subject: Re: mt7921e: repeated driver own failures cause hanging
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The periodic rate-adaptation refresh, rtw89_phy_ra_update() as called
-from rtw89_core_track(), passes IEEE80211_RC_SUPP_RATES_CHANGED only.
-That sets ra->upd_mask but not ra->upd_bw_nss_mask, so every tick hands
-ra->bw_cap to the firmware without telling it to apply the value.
+Hi,
 
-Propagating bw_cap to the firmware therefore relies solely on mac80211
-sending IEEE80211_RC_BW_CHANGED at least once.  If the link station's
-bandwidth is finalised after the initial sta_rc_update() -- as observed
-on RTL8922AE, where the AP's HE 160 MHz operation is parsed late -- the
-firmware keeps the 20 MHz bw_cap received at association and nothing
-ever corrects it.
+I am not the original reporter, but I see the same failure as in
+this thread on an MT7922, and I can reproduce it:
 
-The resulting link receives at the full channel width but transmits at
-20 MHz:
+https://lists.infradead.org/pipermail/linux-mediatek/2026-January/102545.html
 
-  [Chanctx] band 1, ch 50, bw 3              (160 MHz chanctx)
-  ra update: macid =3D 0, bw =3D 3, nss =3D 1      (driver value is correct=
-)
-  TX rate: HE-MCS 2, NSS 2, 20 MHz =3D 51.6 Mbit/s, constant across
-           RSSI -37..-75 dBm, idle and under 12 MB of sustained
-           upload, tx retries 0, tx failed 0
-  RX rate: 160 MHz, MCS 0..8, 68..1633 Mbit/s
-  iperf3 upstream 29.3 Mbit/s vs 138 Mbit/s downstream
+Below are answers, for my machine, to the questions asked there (how
+to reproduce, firmware version, the suggested firmware commit, ASPM).
 
-With the firmware told to apply bw/NSS on each refresh, the same link
-reports HE-MCS 6, NSS 2, 160 MHz =3D 1297.1 Mbit/s, expected throughput
-1049 Mbit/s instead of a frozen 44.31 Mbit/s, and iperf3 upstream rises
-to 201 Mbit/s.
+Trigger: resume from S3 after a long sleep with WoWLAN (magic packet)
+enabled. Not at runtime, not under traffic.
 
-Cc: stable@vger.kernel.org
-Fixes: 9d9a9edcf8ed ("rtw89: add ieee80211::sta_rc_update ops")
-Signed-off-by: Petar Mesic <petar.mesic@fer.hr>
----
- drivers/net/wireless/realtek/rtw89/phy.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+   WoWLAN off: 130 suspend/resume cycles, at least nine over 2 h,
+               no failure.
+   WoWLAN on:  sleeps of <1, 5, 22 and 51 min were fine;
+               sleeps of 2 h 50 min, 7 h 43 min and 25 h all hung
+               on resume.
 
-diff --git a/drivers/net/wireless/realtek/rtw89/phy.c b/drivers/net/wireles=
-s/realtek/rtw89/phy.c
-index 9d13d3177e40..26aea6109425 100644
---- a/drivers/net/wireless/realtek/rtw89/phy.c
-+++ b/drivers/net/wireless/realtek/rtw89/phy.c
-@@ -545,8 +545,15 @@ void rtw89_phy_ra_update_sta_link(struct rtw89_dev *rt=
-wdev,
-=20
- 	if (changed & IEEE80211_RC_SUPP_RATES_CHANGED)
- 		ra->upd_mask =3D 1;
--	if (changed & (IEEE80211_RC_BW_CHANGED | IEEE80211_RC_NSS_CHANGED))
--		ra->upd_bw_nss_mask =3D 1;
-+	/* Always keep the firmware's view of bw/NSS in sync.  The periodic
-+	 * RA refresh (rtw89_phy_ra_update() from rtw89_core_track()) only
-+	 * passes IEEE80211_RC_SUPP_RATES_CHANGED, so if the station's
-+	 * bandwidth is finalised after the initial sta_rc_update(),
-+	 * upd_bw_nss_mask is never set and the firmware keeps the bw_cap
-+	 * taken at association.  On 8922A that pins TX to 20 MHz on a
-+	 * 160 MHz channel while RX uses the full width.
-+	 */
-+	ra->upd_bw_nss_mask =3D 1;
-=20
- 	rtw89_debug(rtwdev, RTW89_DBG_RA,
- 		    "ra update: macid =3D %d, bw =3D %d, nss =3D %d, gi =3D %d %d",
---=20
-2.98.0
+The 7 h 43 min one was a deliberate test and was woken with the power
+button, so no magic packet is needed. After the hang the card stays
+dead ("driver own failed", probe error -5) across module reload, PCI
+reset, warm reboot and a normal shutdown. Only removing mains power
+brings it back.
+
+   Card:     MT7922 [14c3:0616], ASIC revision 79220010
+   Board:    Gigabyte B650 GAMING X AX V2, BIOS F33a, Ryzen 7 7800X3D
+   Kernel:   Fedora 7.3.8-300.fc45 (two hangs),
+             7.3.11-300.fc45 (one hang)
+   Firmware: linux-firmware 20261124
+             HW/SW Version: 0x8a108a10, Build Time: 20261027203145a
+             WM Firmware Version: ____000000,
+             Build Time: 20261027203227
+   Link:     5 GHz, 80 MHz, HE, WPA-PSK (CCMP)
+   ASPM:     already off in all three hangs (mt7921e disable_aspm=1;
+             sysfs l1_aspm=0, l1_1_aspm=0, l1_2_aspm=0, clkpm=0)
+
+Kernel log on resume (7.3.11; the other two were the same):
+
+11:15:13 ACPI: PM: Waking up from system sleep state S3
+11:15:13 PM: suspend exit
+11:15:17 wlp9s0: associated
+11:15:20 mt7921e 0000:09:00.0: Message 00020003 (seq 5) timeout
+11:15:20 wlp9s0: failed to set key (1, ff:ff:ff:ff:ff:ff) to
+          hardware (-110)
+11:15:23 mt7921e 0000:09:00.0: Message 00002ced (seq 6) timeout
+11:15:25 mt7921e 0000:09:00.0: MCU is not ready for firmware download
+11:15:28 mt7921e 0000:09:00.0: Message 00000010 (seq 10) timeout
+11:15:28 mt7921e 0000:09:00.0: Failed to get patch semaphore
+... (repeats) ...
+11:16:32 mt7921e 0000:09:00.0: chip reset failed
+
+Firmware commit: the linux-firmware commit suggested in that thread,
+5cf85776762a (2025-07-03), only changes the MT7921 files
+(WIFI_MT7961_*). This card loads WIFI_MT7922_*, and my linux-firmware
+(20261124) is newer than that commit, so it is already in place.
+
+I can try patches; each run takes a night's sleep and a power cycle.
+
+Thanks,
+Ali Bozkurt
