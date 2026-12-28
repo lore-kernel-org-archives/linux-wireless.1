@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798498548;
-	b=rmtNv/jc5HKJjcovxdmL7ARTtzW9Yypv9xe4dhmufWooxFvpCaBVzVZJ1rAc8sb7hX9q
-	 ZnUggxNFMdYYiV+UEJDS8/QmabebpiU79RylShOAcdQQRCAcy/nHeG/AjZtM/iBh5GTcq
-	 V87z/cW2Mi+tMEs6QxanKkPvB6YANwWC+K/r0y69RfB7/lpmUjkIEVKhyVg5dS2ZbxYyO
-	 otz2f1pdao1vXAISNWjIAJL+EVJLJQnP0JZVozHL7VCJImgqGmD4QiYAwFFJAeUizFGro
-	 3ZwFlF6T2lRMQERkdWyBdCIdQyK0zG3NqN8zIB/p5ynJL0oRDJZBYgx5ccBYiTkgvcg==
+	t=1798498732;
+	b=O+5uyyyo5sYsSIy33Zd7DeK5zJX204Q9dYkQTytx5r/KH8aYGBbKFJ1lF8R/K3orODT0
+	 X43unYk9hW/pZ0sp2ajn1bphko1+wI3GLAY9RL5At4IyYJIHj3kGrlN8sj9xGKyujXHVg
+	 waRItCw4tRAPcpGefsQ8pd9zPp1dSxpU8Jr8aa5jOtNg9HkUeQGxkDPEEPLuVH2aNuGc6
+	 jKKDiv9VkxPxjYxlcDBl4McGdL/yBK4fTIbD/oPrzKgIL22kzEdf9nwMdqCRAkzrHBbMf
+	 STLr/XKB4Cbn6P5h0qt5Gt3f4vLhUt6Z5WThroam/bSp2PNnUOWbapocaXs8rWpLEzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798498548;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798498732;
 	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=D349N3HlwqB/KOYutZv66kzUX4qe70YiPaInkfORY3s=;
-	b=p/pBGsaMuUCzxCjCd2OnqZlIgF8b4nourHkkPDks+dRamzjTCQgNYcHyiao/e3fvHsXj
-	 c4GtslGw3Bbpk/EjGuK7sytZ2UyIfeCy5PF0+DwAlx94M8F9ocIVsjkRoOfVZa5db3VDt
-	 PdcF33Df+rUHgxQbp1qCzr//WNGMdU3MOnR/tqX1k/uf+moYqGSJVHRDE67jWVkLdF4SD
-	 nh+AAyGT5v/M7P9oVHTRChK4FJYXGRDDicU5taG+yB9SC5ZPTuLCR40iBUrX6n5WgorXC
-	 j3LQ3CxTyU6vIWP8tSaVjeDr21PDKsfEdevKSeQ0PZPT6/KB3IqsBG4Q8vDyD1AeybQ==
+	bh=qqSp4Nip6+8A+0Ht0y0cHK4BQTA4p13sPDoOu6GoedY=;
+	b=QcJvlYjlw66/2ES4J4DyCwIwWkDTTV62yfbvYJrTsPU2y3ysATmFscMHnXUPvRswD1NC
+	 vShW9iAMuLmP0yTnL3+0D4n7XGyDeL5j1Mdu7pK0qB5wD8p2Bxgz+QiHFlRceHlleA54K
+	 9fEEJT3ST3mRvh5SZsqLP86JbdlxhAdGU4mltuUUnPoKBigFukcMoBrjhnpu24TovlT7/
+	 tXXrSTe5dJfli7hGKRArle8FPHtL/u34Z5q2PcnDS5Yt+5Hm7AptOFGN4z+bDG6rIIyj3
+	 VJRO2DyCWg1XR62PuZ9g+GQIgN0hoTaYS1/e2T2QLZv/b9baZYAMqBg9aJrVv9zkeJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JB+ClhhG;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=NpalTmKs;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B04C606A693;
-	Mon, 28 Dec 2026 22:55:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D08E606A335;
+	Mon, 28 Dec 2026 22:58:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JB+ClhhG
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=NpalTmKs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
 	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=D349N3HlwqB/KOYutZv66kzUX4qe70YiPaInkfORY3s=;
-	t=1798498547; x=1799708147; b=JB+ClhhGmZ1kkygpC1OM4Ph5RIedT5ijVXI59qLpxkb2oHO
-	XJQuEnfVMRrNdBdLnETUbscLi9yCs2sfHDwM8Iq+eBRL2ZWhRLfN4wZ4gAjSO6gsT/e1qNE3LXjyI
-	def7lcFoLD74NuSF1ldLEHHOahPdvruGi07uzZfSbFvaIBJlyhG6yNPZJIQ4Y9TH5gAUVVE0Xcus2
-	fJjN9XMLRX9rbnx44bPRMEJKWN4cXVxOcCJYnj1LfKkSO4Q+7SQvizSk4H6fYcQDCLLtzeKl4ClzF
-	DqYqITkC2JaMaS3H4tbDl8N1L5oIV4e4h+2D3yfUAqq0CZs7h5X2VL1f0wC19hzQ==;
+	Resent-Cc:Resent-Message-ID; bh=qqSp4Nip6+8A+0Ht0y0cHK4BQTA4p13sPDoOu6GoedY=;
+	t=1798498732; x=1799708332; b=NpalTmKsjRKVYBWIfbzmzV1Om14fK4B62GrnpM71oam0AK2
+	njsZcw/I7QTmQ+hF7Z5nC3lyHklzMRkpe5sklOr+h59oXj2XaidLhk0xkCQQZbzKGSX09n8riqe8Y
+	Y4PjBHPh4vPWSLjWPDwddzeKBH6DXsyUlwMJt6qBg3w6cMMmBIPi5d0sNDSJJQn0dshhNZyoR7nty
+	LGwg/Gm7GK0/gifwBvo0CDURKlPT9CtP4/0pUbhw+LWsjk967gwEobFWD+oZz+DbPJcSibKG30frS
+	f8sdCLnXmEFzWDF4VWLfuhDmKugVAAB1pZL4cIGbbGsJG41rjQQLjxTfFwj9tFOg==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiJd1-0000000Fm7l-3jZ6;
-	Mon, 28 Dec 2026 23:55:44 +0100
-Message-ID: <fe28363107566897756d1cf35dada083aacb7e22.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v5 10/19] wifi: nl80211/cfg80211: add
- support for querying ST context for target AP MLD
+	id 1xiJg0-0000000FnVN-2KQY;
+	Mon, 28 Dec 2026 23:58:48 +0100
+Message-ID: <9966d06bbe12c53f8b0a25d26db9649989db37a5.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v5 16/19] wifi: mac80211: handle UHR Link
+ Reconfiguration frame
 From: Johannes Berg <johannes@sipsolutions.net>
 To: Pooventhiran G <pooventhiran.g@oss.qualcomm.com>
 Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Mon, 28 Dec 2026 23:55:43 +0100
-In-Reply-To: <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
+Date: Mon, 28 Dec 2026 23:58:47 +0100
+In-Reply-To: <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com> (sfid-20261202_112928_475178_CD073B57)
 References: <20261202-smd-v5-0-1b020be65c7c@oss.qualcomm.com>
-	 <20261202-smd-v5-10-1b020be65c7c@oss.qualcomm.com>
+	 <20261202-smd-v5-16-1b020be65c7c@oss.qualcomm.com>
+	 (sfid-20261202_112928_475178_CD073B57)
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -73,21 +74,33 @@ X-malware-bazaar: not-scanned
 
 On Wed, 2026-12-02 at 15:58 +0530, Pooventhiran G wrote:
 >=20
-> +static int nl80211_get_st_ctx(struct sk_buff *skb, struct genl_info *inf=
-o)
+> +static void
+> +ieee80211_rx_h_userspace_mgmt_st_req_frame(struct cfg80211_rx_info *info=
+,
+> +					   struct ieee80211_rx_data *rx)
 > +{
-> +	struct cfg80211_registered_device *rdev =3D info->user_ptr[0];
-> +	struct net_device *dev =3D info->user_ptr[1];
-> +	struct wireless_dev *wdev =3D dev->ieee80211_ptr;
-> +	enum nl80211_st_ctx_type type;
-> +	const u8 *addr =3D NULL;
-> +	int err;
+> +	struct ieee80211_mgmt *mgmt =3D (void *)info->buf;
+> +	u8 type;
 > +
-> +	if (!rdev->ops->get_st_ctx)
-> +		return -EOPNOTSUPP;
->=20
+> +	if (!rx->st_ctx)
+> +		return;
+> +
+> +	type =3D mgmt->u.action.uhr_link_reconf_req.type;
+> +
+> +	info->st_info.type =3D type;
 
-This doesn't do much for mac80211 drivers, should check the feature
-flag? Same for other APIs I guess.
+This is confusing, you defined a separate enum (nl80211_st_ctx_type) for
+this. If you're going to use the spec values then don't define a new
+enum, and if you want them identical put a BUILD_BUG_ON somewhere?
+
+> +	rx.st_ctx =3D st_ctx;
+> +
+> +	if (WARN_ONCE((status->flag & RX_FLAG_8023) && rx.st_ctx,
+> +		      "802.3 packet but with IEEE P802.11bn ST context"))
+> +		goto drop;
+
+"P802.11bn" will be strange in a few months time ...
+
+Also, that drop goes over kcov_remote_stop().
 
 johannes
