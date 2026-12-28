@@ -1,64 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798456363;
-	b=2wLtfuv2h8iUioFMrJll5NQJnEF7jU2rLQ/BiZHW+MR9Fn6My2Oy2cWLSupZ/RqYfCqq
-	 Lusn3OaWq1yYJO4IMmVHv1H26fg7/+4YKbS2t8P3KLwpYqXBSOHOmNHnUvZugX/C7S7UV
-	 iw71ur9YerR3egKKFn1zFYdP7RYpS9RbC4+Aj2hIxHX+IBWzsav+1UPuV+ojWVs1yUZng
-	 KbS8Gz4UEGtuW9hkRCGckRlEc1l0FxnZ7oPON9CLeTOe9uTFkFOY+/mks5gjk91Gv0wpH
-	 qFQzo4uuXNTENzFMQYhqmv44BaIbijbOu6e6xrkCNJ2z4u8ZbW3mliAMQjzbMGPWTjA==
+	t=1798456457;
+	b=AI71BmWfaVTzbm2u9i/W6E5wREYIZ39Y82zXCvribByKP9CQ+Vz9/tk/hQYpMXXjlZXF
+	 uQun3IDjiczo+7DUH9mCsisNu9O7Qv0YSElQTmG75ZbkHr3fpWpbdWIhPwjC2b5Dtf0YC
+	 8bhcGy/iP8cEYWAwj1oz/OICo7a4nYcECpfhjZQP5DziUD5DOJQAo9LX+7wbU8cO+snLr
+	 0CZCknBV8xxUw7hZEcwbHDg0VAaAqN8G7bPnVlVlscU/lpEiK3Xufzrtxm5Sa/w+cY7BX
+	 y7BPdCC1mD4fxwM3vuYa6w/ilYlqJ2amOOjBK3PPoRX3tjZjBD/sHYnD3zVdgfrjzmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798456363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798456457;
 	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=NkujsxuEU2FgRa8zGDt6GtiD+fjNetGhZC+4v0j0vBc=;
-	b=MzyY9YvFAA7/gFGqb7M8c7SE8/4mgoxsaKwQIp/HaAPgMx7AcDeqxpgKIohlScI/w8Mp
-	 kY6Q4XWJpHNqbX7EVM3zO/RVumBvG0LDNb1h4oo/V6y8x9fygIL0e651wa6k9AzTOo0/3
-	 j3/kbkzsZTmIKUMrO4VgdshVMRbY43r7T6aEFHuwLzs0p39cc/hPXIoNj8X108pBfuCFG
-	 s4rfe5zlqIr+HbszimxzdJVXzumT1VyUtRVYlqo2VyQshQuk95Tn2KDtDOIPqSpckJ/6D
-	 ON199qXe8uZ4nHxrLc+A8SXOSm2MOhXOorXXW5wHBVvG7JaWoM9WexK5NL5cpirD9jA==
+	bh=tYpVLRiiPHfCAQtD0sa8tZbiy0be7zuwZSQ67kIGcuc=;
+	b=lEtWgiG99z4d0yXfVo/Uc3iOUAv8fEDIukR9CBztUB9HuyUjcz98JLozkwrJ1lj3b0FQ
+	 nofDnRgyhzWb5ZKOzmfY4N5u2RjKfdxw6puBsR0JLVuOAr2XCR2kzmfxuaJhDmDlz4EIP
+	 sYmvNICKQHDqokFXSAnBfS83+hqOhv/CItD03nDaRunnCco5ScoEhXOZ4yzccGOlzzI4a
+	 Wqu2U4xCrJwOTM2zj0KhCrOAO6+Rm0lIDVWRRMmnvPxXt36ccYZj4m+pW2AXY/zUM5yCJ
+	 zuHfh7DR/y3E64v/ntYtlAu9y1Lp6F0L0ZIz8VuVcSFUO3Ffdx6MjYfV7aPJKedLfFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=bbxlYAN+;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JKlv9aEe;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71584606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 11:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27732606A31F;
+	Mon, 28 Dec 2026 11:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=bbxlYAN+
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=JKlv9aEe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
 	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=NkujsxuEU2FgRa8zGDt6GtiD+fjNetGhZC+4v0j0vBc=;
-	t=1798456362; x=1799665962; b=bbxlYAN+77A8h8+Hx4i+FPCd4XcGwmznEPly2LRwRVqhiJ/
-	Hg+9iJlfvSXLFWxfmPbgYs1j8Be3eDHZJ1Msf4auMxQ0Cy/dmzqVrzGX75ycP6i0Ps8m7ihvQcN24
-	UufdoBtnFL3hufso0PiDUuJqCikXbS/X7jah5pgGdJbz0SqYgIrBv0O8d7F5A9vUi/uA+V5EDO5YW
-	Z2Xih+YyTOPrXRvFMdPvaiBZb0FiMBqeax5l1Q49S8LHyMrkEH6VHIUG5Mxm6tNW61NXU2+w/fqJ8
-	uO7lraKMV57cVkrP3SxOsgQJzDoVaJx6Dv1hx813mgoQTd3mWOoVeTbX+2fSyahA==;
+	Resent-Cc:Resent-Message-ID; bh=tYpVLRiiPHfCAQtD0sa8tZbiy0be7zuwZSQ67kIGcuc=;
+	t=1798456456; x=1799666056; b=JKlv9aEepfy3lQ5Lkjjm6ktvt8ZGGwQC8CVEmlj61Yruzg/
+	L6wQHoOGWjTiqN2vbO0Bd+XnZ8YFY3/29fT6fklRd3oiM74KcMvHi9x5RbgxO28ngNPx13lW2JjFA
+	BUnadf2X1VM5j5im3HfMC76NUcVp2sjJhAL9wPCPNRn79NV70bkla+f/i1Zte90kEWxVggL4mHZkX
+	8jcDdWv/31j3L0MXB2oaR4rObDBF2oY6F4CTRxiQH0HcfyTIWTwA+BYQkjyUe+uwosfcsWOHYrDDV
+	QWFhpqOZb/mrhBAP16lTdQUosyKzHeB28OKPA5SJqwOobN7gydXj3+EwMjojpaxQ==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xi8eb-00000009v6v-3eU2;
-	Mon, 28 Dec 2026 12:12:38 +0100
-Message-ID: <edca9af9616663103a26b02fc0663cf96689cefb.camel@sipsolutions.net>
-Subject: Re: [PATCH linux-wireless 0/2] wifi: mac80211: fix stale debugfs
- dentries after reset
+	id 1xi8g8-00000009wBi-3tlw;
+	Mon, 28 Dec 2026 12:14:13 +0100
+Message-ID: <e226d04e3810277ebcc9b7977099586d4a0bb678.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next] wifi: mac80211: fix debugfs
+ use-after-free after interface removal
 From: Johannes Berg <johannes@sipsolutions.net>
-To: Chenguang Zhao <chenguang.zhao@linux.dev>
-Cc: greearb@candelatech.com, linux-wireless@vger.kernel.org, Chenguang Zhao
-	 <zhaochenguang@kylinos.cn>
-Date: Mon, 28 Dec 2026 12:12:36 +0100
-In-Reply-To: <20261223031957.368137-1-chenguang.zhao@linux.dev>
-References: <20261223031957.368137-1-chenguang.zhao@linux.dev>
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+To: Julius Bairaktaris <julius@bairaktaris.de>
+Cc: Benjamin Berg <benjamin.berg@intel.com>, Gregory Greenman	
+ <gregory.greenman@intel.com>, Miri Korenblit
+ <miriam.rachel.korenblit@intel.com>,  Ben Greear <greearb@candelatech.com>,
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Mon, 28 Dec 2026 12:14:11 +0100
+In-Reply-To: <20261222225302.1830374-1-julius@bairaktaris.de>
+References: <20261222225302.1830374-1-julius@bairaktaris.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -71,6 +73,27 @@ Precedence: list
 MIME-Version: 1.0
 X-malware-bazaar: not-scanned
 
-This doesn't really fix the UAF in links.
+On Tue, 2026-12-22 at 23:53 +0100, Julius Bairaktaris wrote:
+> drv_remove_interface() recreates the debugfs directory of the interface
+> to get rid of the driver's files. That also removes what the links,
+> stations and default keys have in there, but not the pointers to it. If
+> the interface is only removed for suspend, or because a restart failed,
+> they can still exist, and removing one of them then removes its freed
+> directory again, e.g. for a link of an AP MLD after resume:
+>=20
+>  BUG: KASAN: slab-use-after-free in _raw_spin_lock+0x2c/0x40
+>  Call Trace:
+>   debugfs_remove+0x3f/0x60
+>   ieee80211_link_debugfs_remove+0x99/0x160
+>   ieee80211_vif_update_links+0x103a/0x2280
+>   ieee80211_vif_set_links+0x8e/0x110
+>   cfg80211_remove_link+0x146/0x4f0
+>=20
+> Clear the pointers when the directory is removed, and add the link
+> directories again. A station can then be without a directory, don't warn
+> about that. An MLD doesn't use deflink, so don't add debugfs files for
+> it when an MLD is added to the driver again on resume.
+
+This would seem to never restore key symlinks.
 
 pw-bot: cr
