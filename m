@@ -1,87 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798420746;
-	b=jjxzNUxrsUbsVmbCVcP6y11cAA2rDkof6ZiUYt7tE7uz+/zT+P4ttP9vxJZgtDy4aCIA
-	 VFOjdCxkgQ1AytMUdyW/CvEyMw4uE+bESMZcx1ohh7n9Q5NJQUO7Gt9XaPwJ73fpGIcEx
-	 BsAYSFsV4IeKmZmtxbbowseoF/1tgMgxtXCqHDn85bqUUjfTHnW10gfo1otkPdh0DjDtV
-	 HCzQNaKyDY77EOGVSUQbgwD3WgVKU1xksvL+rRMHKEUmPgi0Dkj6AivqweYz7cugpQB4a
-	 J+xQf3wEIJHM/8jXE8A0rSA4VGyNFtpauTk2IQbcdnvNNN5eZ9GBWNnK4UFjNeDX44A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798420746;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=zLhqUs1kgTd1cbv0F4mvNwObhUmP1ChRrz1GlETRYig=;
-	b=UNohKtu/oUYJDNdbGQT7qact3MJz96LLOWSdcjd+bEm6OUHo/likE642F+vaLivWDc90
-	 ufyja+w7eqE+1+mVZlpg0aQIjVE5l69K8SDLp1r5XjHR2FLRcrMsdf27BD9UfViwje0eg
-	 PWM8Ll/KuoQa87eFrSYN8DqiLM4fAhgBqrSXTxv3ssay0vYPK8PVvNum09vHc/MZ5GuJ6
-	 MI8nsnjWkRmbJLQGvUH3aiPXntzAmcpbcMoR5wf8jA97q9Mo+/e2h1PjobifKRgpm68aW
-	 D/zwgJ+owKS4jimCOVpngXcLfNnFSSrluv3whC3Yvtm3cexfYAN46AVHzyO7fhvHXyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VIhu4vGc;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798421811;
+	b=qo2oDWIC+MyTT0lBXhYqFxb1vqYBK/znYgwOp4WkFA5B6/mh+U7M/aWaTqUpNyBgFccw
+	 FvL2twDwZzB2BKda88nBzdOaqmh287w08UulatLG5w/DNienJVc0lEWW6uiZ3UW4IICPz
+	 glLm236nSt87DMYy2/KbWwIcpuRQWhiyorTsCFaRLXoBH0DZ05e1HOPkzujgjdsfi6cDX
+	 taXOReEQsb1qhKqYtUymTsdOKatV3Ozwe/v+gA5R8Ui1RqAYe2zZFEJjmLhFt7FV2TTtD
+	 Ih/4exNd+Eb0/jGK4yGKbBlMfvrWCB3YWwDi/1Xbi/gDFTn2mCm0Dkl3HGLN8iM4gJg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798421811;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+	b=vD8IFI17au9757CRHh1K5HGlQqg/aKT8ueT0IJ/f6Xqcu9qdahxiRee7fFWo88Wu/Sdm
+	 YdAAddkkzVAWtuFtwBkNONg/73N/UozySahSqxIq8WrERFaluy6V4NkI8Ew0qgQStIJRT
+	 OUay94a5dmv32I2g3Ou34Tb1LIHEFiu7Yc0n2tS32xzmZ/HhNfr14TiW6KTaHYLZhzaO5
+	 xZ77vURTDvZZoOhh6Zrui/+ySfem+qdlfxNr5YK1gkeiKdLtBGGLQVsMY6R7Ic5eTpySv
+	 yCGPeNuPl+fIiXHwzqko3WbxGHIgh9QkFWVFPYodVYW90iqa7X9vfIRpYUwvmXuZ4Pg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UY0v6VfX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B459606A33C
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 01:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B459606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69783606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 01:36:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69783606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=VIhu4vGc
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BS1HWXB02051068, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798420652; bh=zLhqUs1kgTd1cbv0F4mvNwObhUmP1ChRrz1GlETRYig=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=VIhu4vGc5seHRKs6nF7ojGIdJ7nErthmqy6612hps/RH7fvb7VSXV9N1nUnM7hUeJ
-	 JqMXP4JbhwksqGyfZC0xn0neIjBTNjk2MMDAwVIqzXSfLS+o7Xrsn0X+cnHWKF9pSr
-	 YIc2Y8876PJDDnj5gKEeEt+Zh9zPsEFbQVRwCUaFCwLkoBsr+zr+SU637oYlh2vECU
-	 Ktu2l8KLt1ay8Xn2tGE979Br+H6i0WmF7oelaH+JmE9jRJDxRwjxzkxfCUS4oWL0l0
-	 WnzGPCldVrnnaiZfeLNFRulJcdEZoKxWmG56+qmMLL3cszrLC/arZrxO+ZlE6cWhrx
-	 hxZvRr7r0DEuQ==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BS1HWXB02051068
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Mon, 28 Dec 2026 09:17:32 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 09:17:33 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 28 Dec 2026 09:17:32 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Mon, 28 Dec 2026 09:17:32 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: "martin@rfdeck.de" <martin@rfdeck.de>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>, Luka Gejak
-	<luka.gejak@linux.dev>, noliox <noliox@proton.me>, Sascha Hauer
-	<s.hauer@pengutronix.de>, Hans Ulli Kroll <linux@ulli-kroll.de>, Kalle Valo
-	<kvalo@kernel.org>
-Subject: RE: [PATCH rtw-next v2] wifi: rtw88: usb: do not return stale data
- from a failed register read
-Thread-Topic: [PATCH rtw-next v2] wifi: rtw88: usb: do not return stale data
- from a failed register read
-Thread-Index: AQHdk4c6huM0sApin0OCaVIVUqwUDLdr6bdA//+AcYCABjr8wA==
-Date: Mon, 28 Dec 2026 01:17:32 +0000
-Message-ID: <7a652558287f411d8a408958ed9c140b@realtek.com>
-References: <20261224091324.458531-1-martin@rfdeck.de>
- <5d58d7352e5848219d486cb2a88fb540@realtek.com>
- <20261224104635.Horde.kqvK6yQp8vlNlmXVwchImrX@mail.your-server.de>
-In-Reply-To: <20261224104635.Horde.kqvK6yQp8vlNlmXVwchImrX@mail.your-server.de>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UY0v6VfX
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-6821834c848so3226201d50.1
+        for <linux-wireless@vger.kernel.org>; Sun, 27 Dec 2026 17:36:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798421810; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FcqrE789Wyz9CYcutqnCJy8LWWjG7g+IqqMeetvwTJclNqnorSTuJAp57KvrWQRs6c
+         ZeoMmo0TZvhKSJ9dZs8TRoanjoksfvybneLKDhitqYcy5wJN75+56PHLZi0sFvDg4DMj
+         OYUe/7aBk6naylsqfIBQrA3v+ZONbiqQsF7/wps7swngHxVTeTDTh/lO7y+fqYS87YFp
+         bMoXuyEoA21hB3WlV3Ervb972o6cZ7gZtCv6A8WKS1f2509HILR5IG9RxrYxab1LH52Z
+         b2374ek+PlEBPxHDqLXM3s9O4ICkoH7Bidi1P+d4AT1OtzrWicJIpwSNT97m1XpvBZ/8
+         hLjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+        fh=swl3X4UDNVUqDflV4dqMoxxHnMiuCU3s5hFfMnOC/AU=;
+        b=fEL0HKPgh0Fsd/3WPz+i5+Ej9SPR/MBRrHQgWRoaREcWyvDmN/oK9A2zowbpaoj1Fa
+         tSrrSpf4tgpvzF4kR0uHN35L/wwnisY2kL5Vw1rXKwUMQwf+hQTFn8vS9GIvagqwAe2g
+         BuzkbfNBsU0+uvKIABn5297HOVysL3+SL3LnGIC6m3i8kYEnP2n7oyPEy4tV6G40gZiG
+         ZJ3Q48WSRzUjeXtkeBBr2rjCY2JkU1rjdJkSuPFKPZjt6sPr0GmhUFJjyvvlkOHcjQLB
+         lIEHOVrgA0V6M+pW02aBYjNFwseTVgn+QnTXEe6lxR4ZzjBRO5ybzDO7KvKL56oWCwDb
+         182g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798421810; x=1799026610; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+        b=UY0v6VfXa2Pqq3L0O+djkSGmoRO2iZ6NZpN+2EAnXZ1fpE8N15KmCRlLWwnesTxalP
+         KZc5sAc28jcqwXDgDVJDuTSoD+4pgjt1xMDMdTPeMNEBPPkEiclL7ilObsTSix0AF34i
+         eRd6ruMQEmo6GJsKUIyc9OBXeP9q4qkxyQy8vYLbZq5cxun5zofQkYrnBfj9Z7vpjH2L
+         Jls3lWt3ojKNHHmjn707izOUUOGgItiRScjLkKrwjz8sa7F4CGDE73ORDo02wEUF7PwK
+         uoafe0eMC8g0zHVKKtEdWrU93uTlh6E/RpGYB2qy5VRB+cOtdi+8SaLIjRFln9rf4en8
+         p9CA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798421810; x=1799026610;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Nf/ZqwfjP5mld0zrNaIym3LRuWw4By9RxdZW64MIS2A=;
+        b=dTodVk+UZU8zHwPSKWztQzaD3CtXjZauUcfUt5UQx5CpIi8kvJ1N5zcUx/ydjYFvaD
+         JENvRjcs5iwDPfJ3QqmQbiJ1f5lxt+47X+TSZ2TvFm8OPphGQd+RBLcJDRQPXgZ+ijKn
+         Q18WCG2/LmnmCGxIozQrr2SryCTm1sGKzLJ7hF5cuaeNUDlsHR6JzKHc7LksNgAhhI1X
+         7OCW13JJNtYzvwEVlhK7UrENhQFEPy8v4yasw9hK9ir5arenNHYiHocvKSTnRk79OJvi
+         tMPXaezz+UstIn5zJ6PGAJC2LuLiEJerv/j/zG2zbM4L3z6fFTi1mrHO+emYY901QFev
+         z8/Q==
+X-Gm-Message-State: AB4q+uGl3f1qC5Rp19OTivB4VupT2/1liwMaioCrTbftrgXAmhkhn4Ox
+	ZZfacVzHY4P+p00jxqMo73t4eNTmMzvwiP6QDoyT5Mhtj/a1Mw6RIzo1olYXJ8kv7qfTFyS1I0G
+	gg9iXOI6uDMup5OrhYjk9uhRsDj7qsr5/k/Gr
+X-Gm-Gg: AZFdTZdbfDzRV/cX58i6TTUusXwdZkkVj5A8rgq9nCKzMDXw5lmZQyu1PC9ESIXI+sP
+	YCZyMg6emBn61Z7pUjURqqcZBvB+/pqitUa1MRM2kuvH+wbDGxttaXnLP6dbFxdatI9g6FElbfY
+	bLGsU6Gvhk6MXbngcNjz13imliHmh5HO6YIsQFRDIIL1xHSM14P8BJHOYK+Hy8IbQpVQCJDxa8y
+	ykSNNYdL/tVxW8V0iHBUrcMqLXPfEzueiqhEJ/F7Alaxjl3ZuVBmMeQt0zIP4psTYJXFBtbHgzc
+	JpCBO6oMaN0j7x4fKd7suhOs8y853KpxbvmUvF7+F852jwfxx+FYGI/vr0J3qNFuwP0Zgcgee7y
+	RgUjOMTCPACEaESPmQmoOpkqsQW/V+ujpkkMZCPR6LVqxFyxzmnXz+jBD
+X-Received: by 2002:a05:690e:4084:b0:682:29ce:18c5 with SMTP id
+ 956f58d0204a3-68229ce27d9mr2639302d50.11.1798421810494; Sun, 27 Dec 2026
+ 17:36:50 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -91,39 +99,48 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+From: Drew Noel <drewmnoel@gmail.com>
+Date: Sun, 27 Dec 2026 20:36:39 -0500
+X-Gm-Features: Aa3M54q4WpGZc0ShRF_BZfyB4PL9DXRnT18rX8OtHJDvmwaoGhqSS5hczsCS_Ms
+Message-ID: <CAF3yUvcA1-Tg7GLo1QMq_yAnh+XPu-w8K27P-AwdMi6ftoNNtw@mail.gmail.com>
+Subject: [REGRESSION] mt7925e: ~100ms latency stalls with firmware 20261126113102
+To: linux-mediatek@lists.infradead.org
+Cc: linux-wireless@vger.kernel.org, linux-firmware@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-bWFydGluQHJmZGVjay5kZSA8bWFydGluQHJmZGVjay5kZT4gd3JvdGU6DQo+IEhpIFBpbmctS2Us
-DQo+IA0KPiA+IEhvdyBjYW4geW91IGVuc3VyZSB0aGlzIHZhbHVlIGlzIGFsd2F5cyBpbnZhbGlk
-Pw0KPiANCj4gSSBjYW4ndCBzdHJpY3RseSwgYnV0IEkgZG9uJ3QgZXhwZWN0IGl0IGluIG5vcm1h
-bCBvcGVyYXRpb246DQo+IDB4ZGVhZGRlYWQgaGFzIEJJVF9MTkFPTl9TRUxfRU4gYW5kIEJJVF9Q
-QVBFX1NFTF9FTiBzZXQsIGFuZA0KPiBydHdfbWFjX3ByZV9zeXN0ZW1fY2ZnKCkgY2xlYXJzIGJv
-dGggYXQgc3RhcnQuIElmIGl0IGV2ZXIgbWF0Y2hlZCBieQ0KPiBhY2NpZGVudCwgb25lIExFRCB1
-cGRhdGUgd291bGQgYmUgc2tpcHBlZCwgbm90aGluZyBlbHNlLg0KPiANCj4gPiBJZiBpdCBpcyB3
-cm9uZyBzb21ldGltZSwgd2lsbCBXaUZpIGJlY29tZSB1bnVzYWJsZSB3aXRob3V0IHRoaXMgY2hl
-Y2s/DQo+ID4gT3IganVzdCBMRUQgZGlzcGxheSB1bmV4cGVjdGVkPw0KPiANCj4gTW9yZSB0aGFu
-IHRoZSBMRUQsIGJ1dCBwcm9iYWJseSBub3QgdW51c2FibGUuIFdpdGhvdXQgdGhlIGNoZWNrLA0K
-PiBsZWRfc2V0KCkgd291bGQgd3JpdGUgMHhkZWE4ZGVhZCBvciAweGRlYTBkZWFkLCBzbyBpdCB3
-b3VsZCBzZXQNCj4gQklUX0xOQU9OX1NFTF9FTiBhbmQgQklUX1BBUEVfU0VMX0VOIGFuZCBjbGVh
-ciBCSVRfRFBEVF9XTF9TRUwuIExhdGVyDQo+IExFRCB1cGRhdGVzIGtlZXAgdGhlc2UgYml0cywg
-c28gdGhleSB3b3VsZCBzdGF5IHVudGlsIHRoZSBuZXh0IHBvd2VyIG9uDQo+IG9yIGxvbmdlci4N
-Cj4gDQo+IEkgaGF2ZSBub3QgdGVzdGVkIHdyaXRpbmcgdGhpcyB2YWx1ZS4gQnV0IHdoZW4gdGhl
-IGNoaXAgaXRzZWxmIHNldA0KPiBCSVRfTE5BT05fU0VMX0VOICh3aXRoIGJpdHMgMzEsIDI5IGFu
-ZCAyOCkgb24gb3VyIFJUTDg4MTJCVSwgb25lIHJlY2VpdmUNCj4gY2hhaW4gYmVjYW1lIGFib3V0
-IDggZEIgd2Vha2VyIGFuZCB0aGUgZG93bmxvYWQgZHJvcHBlZCBieSBhYm91dCAzMCAlLg0KPiBu
-b2xpb3ggc2VlcyB0aGUgc2FtZSBjaGFpbiBkcm9wLg0KPiANCj4gSXQgbmVlZHMgYSBmYWlsZWQg
-cmVhZCBmb2xsb3dlZCBieSBhIHN1Y2Nlc3NmdWwgd3JpdGUsIHNvIGl0IHNob3VsZCBiZQ0KPiBy
-YXJlLg0KPiANCj4gSWYgeW91IGRvbid0IGxpa2UgdGhlIGNoZWNrLCBsZWRfc2V0KCkgY291bGQg
-dXNlIDgtYml0IGFjY2VzcyB0bw0KPiBSRUdfTEVEX0NGRyArIDIgaW5zdGVhZCwgbGlrZSBydHc4
-ODIxYV9sZWRfc2V0KCkuIEFsbCBiaXRzIGl0IGNoYW5nZXMNCj4gYXJlIGluIHRoYXQgYnl0ZSwg
-c28gYml0cyAyNCB0byAzMSB3b3VsZCBuZXZlciBiZSB3cml0dGVuLiBBZnRlciBhDQo+IGZhaWxl
-ZCByZWFkIGl0IGNvdWxkIHN0aWxsIHNldCBCSVRfRFBEVF9TRUxfRU4gYnkgbWlzdGFrZSwgYW5k
-IGl0DQo+IGNoYW5nZXMgdGhlIG5vcm1hbCBwYXRoLCBzbyBJIHdvdWxkIGhhdmUgdG8gdGVzdCBp
-dCBmaXJzdC4NCj4gDQo+IEkgd291bGQga2VlcCB0aGUgY2hlY2ssIGJ1dCBJIGNhbiBhbHNvIGRy
-b3AgaXQgb3Igc2VuZCB0aGUgOC1iaXQNCj4gdmVyc2lvbiBhcyB2My4gV2hpY2ggZG8geW91IHBy
-ZWZlcj8NCg0KTGV0J3MgbWUgY2xhcmlmeSBob3cgZnJlcXVlbnQgdGhlIHJlYWQgdGltZW91dCBo
-YXBwZW5zPw0KQWZ0ZXIgaXQgaGFwcGVucywgV2lGaSBjYW4gc3RpbGwgd29yaywgcmlnaHQ/IA0K
-DQpJIGFsc28gd29uZGVyIGlmIHRoZSB0aW1lb3V0IGlzIGJlY2F1c2Ugb2YgdGhlIFVTQiBwb3J0
-PyBIYXZlIHlvdQ0KdHJpZWQgYW5vdGhlciBVU0IgcG9ydD8gSWYgdGhpcyBpcyBhIHNwZWNpZmlj
-IGhhcmR3YXJlIGlzc3VlLCBJIHRoaW5rDQp3ZSBtaWdodCBqdXN0IHByZXZlbnQga2VybmVsIGNy
-YXNoLg0KDQpCdXQgaWYgdGhlIGZhaWxlZCByZWdpc3RlciByZWFkIHJlYWxseSBib3RoZXJzIHlv
-dSwgSSB3aWxsIGNvbnNpZGVyDQp0aGlzIHBhdGNoLiANCg0KUGluZy1LZQ0KDQo=
+Hi,
+
+My mt7925 wifi on my Framework 16 got noticeably slower after updating
+linux-firmware from 20261124 to 20261224. About 25% of pings to my AP
+take 50ms+, some at 104ms or 1000ms+ (similarly-positioned devices
+average ~10ms). Almost no packet loss (about 0.1%), and nothing in
+dmesg looks like a relevant error from mt7925e.
+
+I swapped back to the previous version of the mediatek firmware, same
+kernel (6.18.71-2-lts Arch + zfs), and the pings went back to about
+7ms.
+
+good: 20261016233029
+bad:  20261126113102
+
+ping -i 0.2 to the AP, 5GHz ch 40:
+
+good:  00/225 over 50ms, avg 6ms, max 16ms
+bad:   34/125 over 50ms, avg 34ms, max 209ms
+
+The first few runs on the bad one were worse, avg around 80ms and max
+over 1000ms.
+
+Example of one of the ping sequences (in ms):
+
+3.7 104 104 104 1.93 1.8 2.3 1.99 2.54 104 104 4.82 104 3.15 2.57
+
+I figured it was power saving, but turning that off didn't help, and
+neither did setting runtime-pm and deep-sleep to 0 in debugfs. The
+downgrade did also rollback the Bluetooth 20261126113256 ->
+20261016233221, so I can't definitely rule that out, but nothing was
+connected to BT.
+
+Happy to test stuff out if that helps!
+
+Drew Noel
