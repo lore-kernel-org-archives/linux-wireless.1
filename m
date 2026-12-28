@@ -1,64 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482401;
-	b=F/lkjfH8IfSeiWVLs0S9WIOboqm9FH74f7p2AWY6Q8SXcH+4v9KYwb26AOH9fACHCJX+
-	 uak5B8n34EjJvxYttqgMEOdIRfx5rIp6La5Jw9jhICR2WaFepgPgdf9pAL94Fblg1XRk0
-	 JemyGNS1e2dT+zONZJVPZ2CBATvRkdGmryA06iMbqrG0CXrIR80suKFmN8eMYKWJoFscx
-	 VeDhJ99B64iehR8aiL34eY2EhKeK8ZHOKjArFEcUyqJDSqWZVi0COOSZhrMMLXaLumNUu
-	 Ar9jxbQznei6r4sbFg+tGRpm9PqWkZFxZ2Ad0ZsQUF3mnsZ+Fp/hMrJh1PhST0OEbqw==
+	t=1798482906;
+	b=xXqLFK6IY0drJWweiCtYS6JIMf5mvyB5fzJHz91b9DW7LfU+ZaWriFqqNl/hljduMn1V
+	 aOHiGcrEVT7EZ9E2j5rxpXywHXHBpMZXQ8Crq8GlzxMquFhYtBcFxBKaW6oD77Vpk2KK6
+	 w97vXiPbZGGYOAVbLssRqzmuv9+pIt5jb15C6AYjUZyzaEvPlkX3QuKaw51k70sd68fZd
+	 taQAdIy0uvE/9QgCftMfD0wvRSnzbpxqESCql/pV+IZIXXHAEzEHJ9ZrkL19GaLWr7zTv
+	 QpNS3K29qw4Vvwi+GzAgbZQV8nyXCjFnQaXVB0dyhwKBo1Xkh/pnlYSKqvjM5uzH1SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482401;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=OTJcdRFz68bOf9aw5F9IWatsgReGiagwG9dh9YgGvIg=;
-	b=f2E93LJVyJfjtumqGWt2YQkpihVNlRWNGrT6O0Vr4hpV3Uqdg/Qhj1apyGgUroYdxjR2
-	 SdFdNe1DPqn9281HfTSPbVCwJFCslLt+79SVHXK8KyV8bWnR0GFkPI86a0WJ2oN9VRLGI
-	 h72VUUz1lm62obk0gS6tJbbjb21jxUDSvHNZgZka8cUALDOYJk8DRcFV7biwKlP+QERO6
-	 Py//Ei8Q1wvEoOrFWChJbkIp0YWSuZilqh4qT/hlRTqTqH4YBSBaB335MF8eaNkXrF7Ha
-	 Y7a/NtAOPyN3CBz8bddUcS6+WM2GhzcIGr+H8AZTWdooITGGuqBeky2+8KG5/iJPeYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482906;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xp1kPe+dgJ6xuaT3nq6dwKDsk7IuA49o9ZGG396d084=;
+	b=s/XvPqR0KGkBO6wDImP5+uVQzDgoD1qC4aM6Wm71smzb+POUbbz2GDNZWHd8NO+w5eVi
+	 BSeMTu8vUaHrl7OBZQwCwNWYnQytAVD9rM7ztd6rVPp6iCZAsFp8Hs/H7VW8MYq69cVAK
+	 tExe7XLQ/hW78fYEqWExCu6U0lr1WcvPXIGg4BOQkmZRwVg/M8nhucErsnimajMqKtaMb
+	 76piY1cGroDXyBaA7RPDW/1u6tBL17oPBm0JYKimdgf/OsD7sx+m7kbZos/6uFDLI0nkB
+	 uaAEHibYNtHPyZLJNJlPOhzoin+rxdS6MmIi5qSLKIj0rvHxzGHhVD5EckYL3VE/9qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QjGSNvIF;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vw00DQHG;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E77606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 18:26:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E77606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BD6606A335
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 18:35:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BD6606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QjGSNvIF
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 267ED240101
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 19:26:32 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798482392;
-	bh=OTJcdRFz68bOf9aw5F9IWatsgReGiagwG9dh9YgGvIg=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=QjGSNvIFA+mdgXI8LbBtrAGqAPwstUa3GrMJSaPyKCdrFBNsy7/bimW2TMv8BIeRO
-	 UCs7oBJ4N2djNgmpCxliggrgvBpwG4keUZbZ5BeSR+wTk7ZQ3xU6H0hkY0+Dt/PukV
-	 /iyv273nojylHjkP8EFchAvuADND7rXz186TqaeckFJAib7a/jp/pIV27rzQAEQRoJ
-	 4pjrNeciIBO49oxHlQ2tTiEPeqlBAx3aaHINaommpDErp2fp3i+/qCAjEFIb/gfgzH
-	 voLKhzcLRZs3NMI/guG86y27NNi+DXj5XVDCq4PHTjXgpJEyc5p7AIPIvhnwrexDwO
-	 LuMZX1gvFCa+Q==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jylCh2MPxz6v2K;
-	Mon, 28 Dec 2026 19:26:24 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vw00DQHG
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b589050416so3675543c88.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 10:35:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798482905; x=1799087705; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xp1kPe+dgJ6xuaT3nq6dwKDsk7IuA49o9ZGG396d084=;
+        b=Vw00DQHGy+n4ZxWZdN2DPnFpku8A3Mipc+tm6DNI62xx1plmnSbJFGpCaPJ8p8C0Ae
+         VX3LeReohYH0N9zCjsxRTT/m2ShhBv39iuA00OWd2leDiDbktRaIW2hm69vU+AFQVyIw
+         yQ7sBXApprlXnt1ysuD2V9Oxaz9hePuLVQW5d7cjrWkWnn1S7vAP637MJH1JW9CtTfAX
+         qFNHZQ76ygQDTHMUo7/HgBcr/ct44Yf5uaODvG01KXjjoHhIxAQVcn+vV7qDdk3jadYC
+         jm7MUm9bvQ40inJv0tOxsNOwXKtkK/MAE5tpPLL+582JQmuKCtrd7tFpHNrMMYY1K0Lp
+         1PpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798482905; x=1799087705;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xp1kPe+dgJ6xuaT3nq6dwKDsk7IuA49o9ZGG396d084=;
+        b=1pvTdNWhiycekc+pmGLdnv0Sm7EoMRjc+xgtGXBAa6+agUOrVpMqQD6sqUV+EYaeCX
+         Vls+RosYi0PATpaupKyZJxmSiMUJxTRrjBnLZ+B48rXIqsVbyzW44QV2adLq1tpxtAfr
+         EbFLpBPGvjjScJiqpdQ/KzRirKzGI7yuRny4itELeVkEEyV8/Gcl206cBCWZMM5gUtWB
+         c95jMF7QC1ZbSPzL7sAk7tVdnTslF/54lfMHXVFKf21F3NFKF16qdIMqot0bUA72VIOp
+         hsJekTIzCC/A5QKX7jUURxu1J1GzRZbcoQM3pChACV1BwXHMxK0x86ZP44gy46lItQjr
+         48Wg==
+X-Gm-Message-State: AB4q+uE0EzKDo/lf0dfhJ0npPt44UUrceS7cCrbVtWFb4Dj610vmtauL
+	f5fOMM1eOMUgCuTbpk29uZSgyFcB5QN5+Iw3cvxgri0yJ4fjEmuF3wyz
+X-Gm-Gg: AZFdTZdV9mpJdZMZnxU26b9jZPgIvZYhvpIkCYHx/K7s4vYgDZ1rPF4nnGysOOYV4jV
+	J9raOp3v/asInBDdzldpqzbK7RktntVvfhCblo/+IO/agBoi2Xq9Fg3jqbXZpdzuyhIlOew43Kw
+	m3SiHRLT26kELoUPgv3jDXfViWUnqbjooLRxlUjwdMelErwkuy4iKG59fhspiXyCYG+7/LiXcvn
+	DNdEZhknvz5OcAUP8QI5c7Tb65tr4Y7u2Mib+YxL6R3HjCHLcKrzAIjBw72K+UGQZfD7e2Mj3ef
+	JBdHmU782r7EReA5lL+hW2r4yvfBUDLR65EvmVAZYXL6ZDGKYrEsO10P2t7Ta2lKYjn44FakSNw
+	3UEzRnyZY+xI0AJMJi4bNqyh8e0DQA70jqfbVhGISNWhczl4SIEM4hGQOddxxvHAIOE48/Rn/tz
+	aq6FCkx2VC93ETcQlNpYD7ndcn2PpV/8lhIAzEYth/5PaCTxCgW0FPjFLbNmt3VEJd+4Htcq3T8
+	jnJzKps93Pi7HJaunllPNQVHvZa/FhK3XWgT/0aRYbd7J82XgVwI2mtWGUbGhBBKejDO1CfNZwn
+	sx3wTL2Qm0khDLeCGeC4m9tZ0swVApi4J8BLNCT9YQhScfunLlbofxtPamHMLV5xoVL6Ms3OH8w
+	=
+X-Received: by 2002:a05:7023:c9e2:10b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1c9b6b6c44dmr17554234c88.16.1798482904772;
+        Mon, 28 Dec 2026 10:35:04 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm96773727c88.11.2026.12.28.10.35.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 10:35:04 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
 To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Felix Fietkau <nbd@nbd.name>,
-	Jonas Jelonek <jelonek.jonas@gmail.com>,
-	Thomas Huehn <thomas.huehn@hs-nordhausen.de>
-Subject: [PATCH wireless-next v2] wifi: mac80211: apply the rate mask to probes of rate table drivers
-Date: Mon, 28 Dec 2026 18:26:24 +0000
-Message-ID: <20261228182612.20564-1-nick.hainke@posteo.de>
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH wireless] wifi: mac80211_hwsim: read skb->len before queueing to pending
+Date: Tue, 29 Dec 2026 02:35:00 +0800
+Message-ID: <20261228183500.2755518-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -70,49 +95,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For hardware with IEEE80211_HW_SUPPORTS_RC_TABLE the rate mask is only
-applied to the rate table. A probe rate that minstrel_ht puts into the
-frame itself is not masked, because rate_control_get_rate() returns
-before ieee80211_get_tx_rates(). ath9k sends the probe at that rate,
-and it shows up as the TX rate in the station dump.
+Once my_skb is on data->pending, a TX status reply (netlink or virtio)
+can dequeue and free it, so reading my_skb->len after queueing it is a
+use-after-free:
 
-Apply the mask to the rates in the frame for these drivers as well.
+  BUG: KASAN: slab-use-after-free in mac80211_hwsim_tx_frame_nl+0x12b8/0x12c0
+  Read of size 4 at addr ff1100000ec39070 by task kworker/u8:4/68
+  Call Trace:
+   mac80211_hwsim_tx_frame_nl+0x12b8/0x12c0
+   mac80211_hwsim_tx+0x1577/0x26e0
+   ieee80211_hwsim_wake_tx_queue+0x157/0x1f0
+  Freed by task 2334:
+   kmem_cache_free+0x129/0x510
+   ieee80211_tx_status_skb+0x26b/0x350
+   ieee80211_handle_queued_frames+0x11f/0x1f0
 
-Tested with ath9k (AR9280) limited to 6 Mbit/s: 465 of 3000 frames
-were first sent at MCS 13-15 without the patch, none with it.
+Update the TX statistics before queueing the skb.  Found by fuzzing.
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
-
-Fixes: 0d528d85c519 ("mac80211: improve the rate control API")
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+Fixes: 2155c3f82327 ("mac80211-hwsim: add ethtool stats support")
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
- net/mac80211/rate.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/mac80211/rate.c b/net/mac80211/rate.c
-index d74413fdaf06..2e4a9368fa4b 100644
---- a/net/mac80211/rate.c
-+++ b/net/mac80211/rate.c
-@@ -958,8 +958,15 @@ void rate_control_get_rate(struct ieee80211_sub_if_data *sdata,
- 		rate_control_send_low(NULL, txrc);
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index 4703b6fc32..8b3b7e6667 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -1766,10 +1766,11 @@ static void mac80211_hwsim_tx_frame_nl(struct ieee80211_hw *hw,
+ 			goto err_free_txskb;
  	}
  
--	if (ieee80211_hw_check(&sdata->local->hw, SUPPORTS_RC_TABLE))
-+	if (ieee80211_hw_check(&sdata->local->hw, SUPPORTS_RC_TABLE)) {
-+		/* the table is masked, a probe rate in the frame is not */
-+		if (info->control.rates[0].idx >= 0 &&
-+		    ieee80211_is_tx_data(txrc->skb))
-+			rate_control_apply_mask(sdata, ista, txrc->sband,
-+						info->control.rates,
-+						ARRAY_SIZE(info->control.rates));
- 		return;
-+	}
+-	/* Enqueue the packet */
+-	skb_queue_tail(&data->pending, my_skb);
+ 	data->tx_pkts++;
+ 	data->tx_bytes += my_skb->len;
++
++	/* Enqueue the packet */
++	skb_queue_tail(&data->pending, my_skb);
+ 	return;
  
- 	ieee80211_get_tx_rates(&sdata->vif, ista, txrc->skb,
- 			       info->control.rates,
-
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+ nla_put_failure:
 -- 
-2.98.0
+2.49.0
 
