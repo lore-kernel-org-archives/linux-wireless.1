@@ -1,103 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798464645;
-	b=IqPvMh/I733La/ZCqID3L3s+YBHfiBIkyQqVUSB9Go7RLY6rtjhL6M7hOTqnpKRvoNDy
-	 wIkHLjQjX1o3quVxWYDFRy9dceA11SOvkRAJqlUNS18KIDRF9QvW9tP9Q9oljeW+NTUex
-	 GyMHqDkEzOTpc1/h2MMnnYjxmb2tbD2QKuXt5VkeBVY3dIc2gnrEIrWQksKOt9tUXMSw1
-	 wxFztN6Qri5Nl2VVJ11FIkRchKx/I8Caj97+oIPzflnVrqM3me9CFpE6XT60EFBxZPYVk
-	 E9nbkK1EoJDf/4sefGD3f+8PuyW7Dv5+XmpP/udaogc6ltBG16UtVmgS5rqOdtpZAoA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798464645;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798465197;
+	b=f3eYXshRbsrZrnM75z7nvDrsAxKPgb9GzTGLYjtXnkGqAA0lYyn2ltR6hHlb9KqWmM7Y
+	 jY0y3hMF9ICZxYwRojadueEiKu2D0B5+Nd+LFL6VCK+xUalbZFEXihDpPhFjEtfK6wjos
+	 TC8Li4Wqsmm2Zg9+M3mwIb4DqN4ixA4vOlMonF6xc5VYMUlAik+5tQ8wIRomtTY8e+ws6
+	 0INFm+Z8omFkAOwG1qJBNpigLjGTeF195dhzIQbgsPbMs4MSIdNmU8VBat4+jpAkJySj9
+	 a+LeWzlRJF9VuRp/BqTCIGSrkrTc0n7XFGoGZcxI8OHZ6RWYqwdntJi3MiFJ5Hg0lnA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798465197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=vMwzeYaZnSxOXejc9nqSdf0wR0IdMriIFz/6xHqx8fQ=;
-	b=IyIEp8sMKbTchzfFALwZYEcXkjFrffCOBRxJspxKTwN2d7ajsXJ2ZpysRkfIEmR9M2Ed
-	 xV9m9mRi5O06CK9n/BrMgx2yK52/UF+vv/Amj6+LVrRVsNW8ZfIQrkv+0pwgIGyqAq5mR
-	 W9+7cYsQpT/ZcudGH+T7xEBg7nwx4/nEklvrk1yEcSib0JOGilFI8jvgOHwWm4o17AYZs
-	 yK4jVkKV0tEDJLgv5xe9JBitVH3Mk9xrXViA4iDG0jmmliWfGnjKbPMJdacmf575fpImI
-	 62QG+eeNUdOjIuR8QP6f1ICXEPUM2VwBEpJVw+OJPbdjBL8gHdBOZSozGKlfrvo+BEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=rpSUwQM/P6K+V90oGWZKu9soZH1m+33C/8Sl0F8Hx0U=;
+	b=GKagT//+Yneds8WbQwiqbA6+N42UK3jEfuPrKZ1JIkSlvxt1kizumIzy+kmMoiqtKEpL
+	 wQMPCLp0eYZ2FXFTykOZvtAJf7R23EOKuMF98bv/bTnzgtgslTaC7vHj+FGNfo4wipgb0
+	 lG5SLr+HT0zZkIUEN909FpFsT7MXO6G7w5VIBgE8ga8pl3O8NaZFwkUJutH73cWEjMXXE
+	 +osZqs44ki/DSR2UTjTwXMXRHjp/6aFf68Vv+0o6jdooYpSCYt8WPi0I206EMD5xNTK7B
+	 FBibve52XI6djn1idVboe5dAobV6gMAupDc420E+LfQ6ZI3q1jq2Sz6A77rYm4ZpSfg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=crm0nTYK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
-Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xK5TMwwX;
+	arc=none smtp.remote-ip=209.85.208.45
+Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2548606A684
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 13:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2548606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00354606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 13:39:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00354606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=crm0nTYK
-Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-68254bbaa18so854214d50.1
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 05:30:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798464644; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kCEoeInBwt1xDymi/15GgkcpbCYUz993BTI+tmyUNcZ3AIn/72pPdghsIkgEye/tq4
-         72Ptak58gBBt5YQlGtGAER+id6qBsrA9uevramyyp2bt6Q1HNNrQjcMC46nq5WqRPOdT
-         vDeVikzOo2TdD2GCSIuivM08yk2X4k9Ftty5IL7kzB1rjyMNS051oZ8FYqYuJ8hyDZ/G
-         bSf/adS+QLtpnIhjlZrq87VvuNpa+i3JxZCXUcAaTgbc7qDSfV6YYDv6+yQ2WhM7zpP7
-         QFU5R/n93a1vjm3/xFbpcGal0i8Zfwbt1VxImzU/FU9GytmkfEc8Pl6upKf4UaW35Ns9
-         p2Dg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=vMwzeYaZnSxOXejc9nqSdf0wR0IdMriIFz/6xHqx8fQ=;
-        fh=3IjvkX4MO1jvebo8ugBSn4qMVRUYJ/o/Y05xNNRpzlQ=;
-        b=DKP9iUnN04KGC81YCa7Fx0TNt+2msSeULSA3CtNbvZ/eUPjEb7Y0NZxkCZqA8DgxmR
-         7tyShMvpfPxd5X3oiDCz6AGxA61imYhQMuItPwOFoU6WzLOU1I7q1wGWUl0/3S1J9HKM
-         Y2COo9Zt3C3s1yPObaG70WbWPdF1AmEkPrSkjDLxuYioIIJRfA74qfq5qdwWdADuxsqE
-         5PZ6gBJs8d6u3eUc3p/3+COpzZ5sj1WOyIKiI0GOVW+4WFxKPRFOWsHiEpCbGq+/SSTH
-         Hu4Dy9ELX86rRy46FNG27LqSD2K3ImYzaVW9ftEMTv1VixEDupSHH+y4jM2+BpOCbp9I
-         Rhgw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=xK5TMwwX
+Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6de3e5774a8so521766a12.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 05:39:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798464644; x=1799069444; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vMwzeYaZnSxOXejc9nqSdf0wR0IdMriIFz/6xHqx8fQ=;
-        b=crm0nTYK5vXofaAqYRE1XYF3vXkOzKycGPotj+OCL2t/ewfq4aeIoOag0cGCa7W3bi
-         WVMahh9k7ebhgvMdZykY/TvpeAd21Ak6TxEtCJWjcLgoleNOGkEzgr1tRT6h2IynWyz2
-         9d52GRNKdbnOBLjki7wA5q9IxQ1Mw0Magu8/uJnjUGp/sMP/jZnMVuqrmoplUCMCAULd
-         rb0vE5D1BnApYJrpBqbAh04x9/YczXbBFlJwTdisB7zJWj7aCbXaXqThmgVzfHdQUy1u
-         SjQsH7xqMifjg59uMswV76mknnhYo5cZOEyc/EPqfJi4+SySGtDUFzfSy0nrh1bpb9Z2
-         EaRA==
+        d=bairaktaris.de; s=google; t=1798465195; x=1799069995; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rpSUwQM/P6K+V90oGWZKu9soZH1m+33C/8Sl0F8Hx0U=;
+        b=xK5TMwwXdJh8G8JIO1hUW08Q6lTaB8SwBMVh/5CqeWXP/zJglQeYC4ebhBezyfUNSS
+         3yRM53QM/ocEYeKHnbXytrEbTkaDlJV+9s7LTkDSeXHVmjxx+88hqEqlFA0wzh3wNqdG
+         xALM5b/yXlgfmAdNZrouhyAuRk3LzCPgEeNcMLGJvUx2FTlgv1ygR34Dnnvxv7m+Z8vo
+         pKxXu80gCViuTerwZ27hk3x1Efq1UoDMQZREJqor8ms43J3OikjY3PPUPRzwx/bFlegz
+         1Lauogo1QJc4L/36JtXhnSjO4qy2+MzrLCIOgV+VDBOqXNBgW0GpxOlL8vEWlMoZaHDH
+         Hh0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798464644; x=1799069444;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vMwzeYaZnSxOXejc9nqSdf0wR0IdMriIFz/6xHqx8fQ=;
-        b=TQ4dLLlwamymDWVNrC3h3GWQ/uaPYJ0nPR4n5I1ofihbpEd6zgVjRE4dMRfkQu1qoS
-         mFbbSdnvuwiOdsrUPY2bptvNEOuNtofXcGufmpvV1jJEd6FJ52gTsQr5+Rkvy6i2du6c
-         JPD9KROuFnvc48milG0HGmKgiuNb4Fqi7L2ZlBDrR9X96PP/SS7EDNRV+EsTc0Rjm89A
-         ONewsEhEDuEL1CLIcOXVuDOaqDxgqAeHqLwA2wU6FxgPEjm7lMPIjJ3HbkYP92D5u8CL
-         WtNT9sFVO2XGfctfn1Um6vSLfniIcy2LroVaN5Xj5sW8xlXOXkMBGWogcquud15/dwo9
-         RHVw==
-X-Forwarded-Encrypted: i=1; AL+hErFVn0qb631B6BHy3dLY9SJkSnY76ABgIdas3vQE8mKLR5kVFXpXzcnpJ6IQo+9YdTAwLbniIcNPtDqS0oCAtQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHbeJDs/rLELDczoerI0Rjo5IDZ5Ae2ykeWKSOfvCFPsF+MKky5
-	J6NwT0ei7EpW3CKcENODltYs3xgIcpsX9hoC+VtahZF88cghOIzfVo4g+/05mnGThEvNB59NrxO
-	6W66pY+YJtzzyPMkV/v72Jh+xgWp3beG8NtAhmtMq
-X-Gm-Gg: AZFdTZcXehk1oCDrB0E90mY7FQGDTkujgkzKFdf5CFbmD1nfgtKq+kg4JSM7L7q5R1h
-	ppLEnKoZ3gnsC6KUqhjyn1BbK/EEWaxZWF7Y1RbLxKXStvwgMhnnGwKk3Kkrri0u8nmBmLVTUxz
-	fh179cfLalDoOBWPe60xYeX8i/Uy995HK0D847K2AQRvsfS2nmGir9qCyHYmzU1lf4mZnbJtZID
-	XulUBGRCqNFre/ufVP+BU2lCdvsBI5gr+wA0Mxe1KORcVW0/+k6x6dkLfW6MjVin/loUz1LiOk6
-	+5vlSUgjEuyGRHZKv2dpFMP5ZLOeeUB++Y1YrN/4mv0lQ/yLDJ3qr68KVcx3AU136pYXb6KXtAu
-	KQXy1eOzfV8qPxnAyvOK4AggSYYZzSWsxRVoE+zEKpdecHTDsINhpsQCG/Qtc8l5hAloShyNIbc
-	jB2CCOezT1P22wPkFhJNxsfouHwz1tQeBTWY5Q1rBJxF+4Z6/gsy2oR2VMFfe3SlgLrUaBBOPSD
-	y+b1ksLoVMTOAcMgWWnvc+Ra+7Ckfn0IwagW41dCZpw3XkG1PSMYoBvBLEm60rBmkAYrs2sAyfW
-	SuuHqq0tEqvlC+gNDe2JpWg2lQuXN9NS7hKnAHy3OiYkdkDk1YBRWmKz9l1cRkFtKu/DYIuEGB9
-	iajkp02jOIMKbfzY1KMuUEDS4ipTCJ8UrkWZOe0vDR1L8UxID6nlt
-X-Received: by 2002:a05:690e:1381:b0:682:170d:6553 with SMTP id
- 956f58d0204a3-682170d7079mr6310432d50.26.1798464643868; Mon, 28 Dec 2026
- 05:30:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798465195; x=1799069995;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rpSUwQM/P6K+V90oGWZKu9soZH1m+33C/8Sl0F8Hx0U=;
+        b=PayvxvFYXSbxRhQVI4Ai4VuXiJHBbp3rT02noQozxexgYKhZAqWB2z20NmkZgDgCNA
+         Lw7+i5Xi7lT2vF73LGLr5vF5GTND37xOxA3zwprIsnnn88wSrmcd8V9gPDHDZPigK1c6
+         s+ept6qu2KYWlYZQDbiwZ0JOvQj8F75Ok8DcNnQ1pQHBKYzmnq0wBtYC4zIpNqShf1Nd
+         pJo2hL8RdmCfiMojjT1a69XwQMVl6+yU6hWPmlKDQE9Tczd3GU5DX5fM0ShmztXY2M5+
+         D8HHK4KMVm5pLOzU0hvdWj5ejz1l2x0FBjiBfjZ7GdhHUZqiAV5bzF9m/MoRC5n32kvq
+         PpAg==
+X-Forwarded-Encrypted: i=1; AL+hErHDQAyIA/a3xX0Vkrdc4bH2RTYZDv+WczeVcdmdlqh7FI17ABRcq7X2UPIsgZArECUJ9s+cQBtY5UulcK67LQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO8YUTVz1vxrBwak43aY4CJZeormMMrPK2z9KgdD6c5bY+qC7l
+	6/9eqf683lUaHzRZ2v/F6C6+QdDOUH207MOc/HSH2/OA+FjKD8Brw/JWaGz3tTHnzQ==
+X-Gm-Gg: AZFdTZdaxnwhylrqAQVDeeNTXOUATJiLa6LlBOd6RNp9NMpchlCZWxx6qhj58xtAiI+
+	11k7rQbiqu9psbJf4bJ2orSgVmHL92/4kYFaft6jpJnhcNv+2KTpYtNq8EqblM+bDcNvH9HIIS/
+	e69AV5irvLcuwXrJq6ClICvXICIVqXHVAr9fkgBDLB0A9vzIEI8e2acDe6LBBDzD90wOmN4mfHr
+	LLV1m59W4pSgmN1VZnLXMiX7ag66sLP7eS07Nz5zv8EXn3HBTOJ4N4uI5WFfTKHhk89DZdWAKKG
+	v1RZkhu1D0LBZuyGRSDVEbPFEjm0iK3wHcIgLZDaYpp/XLB49xUdeuZToc4z5qiXGC9fjzOzGvk
+	Vp/G6AlLcz80MW4nEIhn9DlopQPqSQhzSUXq1lhPGHwh1ZEIj5UB3496QT7mP5ZFO6k2O/7b15K
+	rWfKOn6v0E9u179ahzdWKLRzzORJQ2EguAOgFkhfmXNl8ymss92TiG/1P0JXmibtJC3K4+9pFEu
+	mFnstPnNEnmd7gTebxrHvE2RF4lq73YPzCU9zp/muDVF1cv/i5EAoEUj1g223uXrHP78ydFeVtg
+	qjktoPaRB55NM+lFatd73mzpjHuHIsNGnD/k7+QdIi/W/n5Jnqx9v0EtUxscElVo+/TwSXpH8Gx
+	Z6IpxdrDvWbzD5T0VEIJcwvEnrdnoT7fXxXtgQl6fU5Vuu8LZDyPcqFDmS0DcRu/jYRVBpkdlc9
+	5MVMR5GpelVHGxjh9dzFtlzCjs9CjZXdUnd3WwpFbTqAK7KE2+dt3w3ulgNv6UMOc1wN4n6dbfX
+	u1Kbx9cfFW/zTA1uQqORYCE/EFkP50oUTEQLfF3m2LS20ew7fjTHT8Y0Nj/2eBSMx5abpLgioLf
+	eufuTTIebXP92gPscZbzw9kCQgh66VFO2QK2IlNfi8rDpi2yDr32Zqg8EuabN1oBkfCuaqi774q
+	MEPQ4wawl
+X-Received: by 2002:a05:6402:916:b0:6d2:398c:34e7 with SMTP id 4fb4d7f45d1cf-6d2fef25edfmr10762872a12.15.1798465195360;
+        Mon, 28 Dec 2026 05:39:55 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513ab7.dip0.t-ipconnect.de. [217.81.58.183])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d2bf3afd00sm6115023a12.4.2026.12.28.05.39.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 05:39:53 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: Benjamin Berg <benjamin.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Ben Greear <greearb@candelatech.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wireless-next v2 0/2] wifi: mac80211: debugfs fixes
+Date: Mon, 28 Dec 2026 14:39:49 +0100
+Message-ID: <cover.1798465182.git.julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -107,18 +102,49 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261222225302.1830374-1-julius@bairaktaris.de> <e226d04e3810277ebcc9b7977099586d4a0bb678.camel@sipsolutions.net>
-In-Reply-To: <e226d04e3810277ebcc9b7977099586d4a0bb678.camel@sipsolutions.net>
-From: Julius Bairaktaris <julius@bairaktaris.de>
-Date: Mon, 28 Dec 2026 14:30:07 +0100
-X-Gm-Features: Aa3M54qLDsIzCO9J43ikkaP2-g-U_U1zoP0r0dojc3NQr6asioBj2ooXfnXK2GM
-Message-ID: <CAC1t37+w4FLHPOKM4UGXgt1Pd_3tSf2Hg8WvcqBJ1zSSQofXxw@mail.gmail.com>
-Subject: Re: [PATCH wireless-next] wifi: mac80211: fix debugfs use-after-free
- after interface removal
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: Benjamin Berg <benjamin.berg@intel.com>, Gregory Greenman <gregory.greenman@intel.com>, 
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>, Ben Greear <greearb@candelatech.com>, 
-	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-True, will resend fixed.
+Two fixes for when the debugfs directory of an interface is recreated.
+
+Patch 1 is new. The review of v1 by Sashiko pointed at the error path.
+With an hwsim changed to reject the first link of an AP, txpower,
+user_power_level, ap_power_level and the driver's skip_beacons were gone
+afterwards. With the patch they are still there.
+
+I found the use-after-free in patch 2 while testing hardware restarts
+with mac80211_hwsim and KASAN. These crash without the patch and are fine
+with it: suspend with an AP MLD and then remove a link; a restart that
+fails (I made hwsim do that) with a station connected; and the debugfs
+"reset" file with a WPA2 AP, for the group key.
+
+Ben Greear posted patches that clear the link and station pointers [1],
+[2]. Patch 2 also covers the keys and stations that moved to a VLAN, and
+the link directories and default key symlinks are still there after
+resume.
+
+I used Claude (Anthropic) to help write these patches.
+
+v2:
+ - patch 1: new
+ - patch 2: add the default key symlinks again (Johannes)
+
+v1: https://lore.kernel.org/r/20261222225302.1830374-1-julius@bairaktaris.de
+
+[1] https://lore.kernel.org/r/20260312170026.285494-8-greearb@candelatech.com
+[2] https://lore.kernel.org/r/20260312170026.285494-11-greearb@candelatech.com
+
+Julius Bairaktaris (2):
+  wifi: mac80211: restore debugfs files when adding links fails
+  wifi: mac80211: fix debugfs use-after-free after interface removal
+
+ net/mac80211/debugfs_netdev.c | 41 +++++++++++++++++++++++++++++++----
+ net/mac80211/debugfs_sta.c    |  4 ++--
+ net/mac80211/driver-ops.c     |  5 +++--
+ net/mac80211/link.c           |  2 ++
+ 4 files changed, 44 insertions(+), 8 deletions(-)
+
+
+base-commit: 52ea7895c537e60cb3b6e15831ab729d3f9fac2e
+-- 
+2.53.0
+
