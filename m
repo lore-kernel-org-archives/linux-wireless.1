@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491125;
-	b=FFepKtvhDd2AAub9XcGWmtmF9AShk2ckJkdCpKxTNUFXRtU4+T2NXnuy4MGLelz+fFuT
-	 om/3oxSoRY/UZJAfpDUwsxX/1pu19zw0oazwG2YlZ2DufMYeP1boixu0rJKtINJFjfwXn
-	 6GYNsjpHNbUovnNM6ETidusbi92fRmDfTwNvDU37rO1tQxiH7cu6rkVgZXf3CZQNvmVCI
-	 b5jNIW17LSWuqUiEBhmQcinCPvHrBCoiDh7rpfJAIugBX601HeAvYy6LwOULE4Ac/IkoC
-	 qXh90/5eBeSaxZB8hOZy8yJyTo9+FS8tCXTAIwAyoHoMlKtUHSkZYPTO87KMZ7+uRfA==
+	t=1798491788;
+	b=nJ0T1OYVZhQwyyxkles53yG/rvA5Uhmq/g5qC+iDzuDGlD2kNXtkxaJubvySF9fZ8jnM
+	 QESr+AIJIga7tdtkws2IuPTz5ql0Y7JgtTzdeiHYWQALBddOijIui00eAbLsEipDZCB+N
+	 Sctlq2wT+xFcPNWnvzmUvtZ/raJxvvb6zwmXNmsM+m5s9BEk90ow8qW4bbrIv1LqoOG/d
+	 X15tipkNZU8r9PgkhuGj6lVZBFSusfjMUm9tiMS59TaxpAEP22mDaE7GxSvC2J3N79Nl/
+	 x836yVms7EhYJGPH2xKn4fck5i1BdpKfYLhVQ/lAJOs847KO2pBWkhrqajYR2IiIRSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491125;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=cGU16A/U/9HeHYbKSEyXeSgHnM4oPhPiSonVSePqACg=;
-	b=BzErUpRI8KPgBY4hhn641v487gUIWu1xU5YWojaoeEuS+s9bfe1B80kolKnL8cQXGQhK
-	 qXex+MZJN++Gra6nDHCjx37g/YPtGNLUffYe+zLZJkjiJbp1lh+GU6ZkK/qcexA9pZ2o/
-	 3/qRkW94Un5xcnYbxCCWSMa9XyuwvwGJrnQY6qfOoX3Vs2RMLZ0tHD+PPzC0+imFNMiko
-	 72DGQGh16CcJ5C4VIhrNXWf6d34ohTjNDk867lYydBmCYEMh0Q3XgKa8ZXFc30eMb4f0B
-	 RoeVKGjVxcYVapvdMXzzN33x1BXlGxMK49SSS9Zq92MIgPgC2asdej7DXoAUzpvVztg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798491788;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=6lHxB6oYX0x19NoCiSYRrn6J7/tgF/Ua5LGiG+Iit9o=;
+	b=cnWPrwWj2NY7rUXVTPaEuECLU5Zs018l7atA2v87Ymqc5615xq+StIHM7AtmdHAPVedo
+	 8EiVdfqAGUmNie/j39/AlRxn2rMSGe5ain7oYxe+dbMJj3Jzy9wvy5i+H49oTd+xnv4fw
+	 8PblUyVbGpyOyKaXX8HtITAgJb0zMD1CgOaTe0+BIckZ0TAj6SUotbQhiCouijMKPA91Y
+	 JEHJ6K/GvN5EWLDln/BZ6dBtGvieg41UCfpItXk03agU7GaT+84eaZLkQEJ5ekfGLib3H
+	 G+DJCWFd2DhmZNXhw+d5zcHCggwTK8d4tr0Tp+QXKvXTXFsxD+EZxKeYrIbTFXyazSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="As/juIVq";
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69B5B606A31F;
-	Mon, 28 Dec 2026 20:52:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69B5B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b="ua/LQwqL";
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A814606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:03:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=As/juIVq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=cGU16
-	A/U/9HeHYbKSEyXeSgHnM4oPhPiSonVSePqACg=; b=As/juIVqwn86fKfDkc+HV
-	qGOBntqoatsqOOmt/mFthLkXnXaWBvKAEgHewD9nv3qXRysUxQQTpIeq5SKB/ZlC
-	Hx2k5Xh834O1j4l7L8m4oqu6rkJg6t0vYNOnzE0wI2IovosWMcHBo36goG1NFJya
-	ACgdU+CJsP36ZvdkUvh2kw=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQAXnLfxyzJraA9TAA--.37221S2;
-	Tue, 29 Dec 2026 04:52:01 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Cc: Felix Fietkau <nbd@nbd.name>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] wifi: ath9k: Avoid waiting for the no-stomp timer under sc_pm_lock
-Date: Tue, 29 Dec 2026 04:51:50 +0800
-Message-ID: <20261228205150.69552-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=ua/LQwqL
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=6lHxB6oYX0x19NoCiSYRrn6J7/tgF/Ua5LGiG+Iit9o=;
+	t=1798491787; x=1799701387; b=ua/LQwqLwXgp8LiKoBj7IWR4VO5rC6jXM5CzgDZrVdYbiGr
+	M/+Epq5k42sjdY5aR8oeedFVquEF6bOmVigV3aTeeVOkQIdwnRAJ/xqaJtKEMptfRFvjY1oQhWBsq
+	nvmqxh8xVffYnNb9Ftf+sYETdw/FD8t9ht1K/ca/fX52uUNRClY6/PtbnWPUU8XwfvUQI4DYSp1i8
+	ZebF5RrrfCqCbm0bTgYNClXj/e7Wbk0p9nc5xM7WenKNKQylkkSDSAXMd5mkwgxgdYnIaI9boJ5jU
+	HTJyB6EqbK3qR2eNyMKYRCgiyjrLt/itcN4a/8FVVBDLntkDX7phhgOQ94F5lLbg==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiHs0-0000000Etta-1U4n;
+	Mon, 28 Dec 2026 22:03:04 +0100
+Message-ID: <9bad9fad17a758c04b914d478a8685086cfe94af.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next v4] wifi: mac80211: change the monitor
+ channel in place under chanctx emulation
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Nerijus =?UTF-8?Q?Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
+Cc: linux-wireless@vger.kernel.org
+Date: Mon, 28 Dec 2026 22:03:03 +0100
+In-Reply-To: <20261216224559.1079327-1-nerijus.bendziunas@gmail.com> (sfid-20261216_234607_178277_9FB44154)
+References: <20261216224559.1079327-1-nerijus.bendziunas@gmail.com>
+	 (sfid-20261216_234607_178277_9FB44154)
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,56 +69,53 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQAXnLfxyzJraA9TAA--.37221S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Ww17WFyxAw4kKr4rKw47XFb_yoW8Xr45pr
-	Wrua13Kr4UXw48JrWIvrs7CFyrJan3Xry5CF18t3y3urs5WFyFyFWfGFyqgFZFkF4xWF9I
-	vw4Utw45JFZY9rJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvab7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6r
-	W5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lc2xSY4AK67AK6F1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2
-	IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v2
-	6r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAIcVC0I7IYx2
-	IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv
-	67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyT
-	uYvjxUVH7KDUUUU
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/
+X-malware-bazaar: not-scanned
 
-When the last power-save user releases its reference and the device
-can enter network sleep with Bluetooth coexistence enabled,
-ath9k_ps_restore() stops the no-stomp timer under sc_pm_lock.
+On Thu, 2026-12-17 at 00:45 +0200, Nerijus Bend=C5=BEi=C5=ABnas wrote:
+>=20
+> +int ieee80211_link_retune_chanctx(struct ieee80211_link_data *link,
+> +				  const struct ieee80211_chan_req *chanreq)
+> +{
+> +	struct ieee80211_local *local =3D link->sdata->local;
+> +	struct ieee80211_chanctx_user_iter iter;
+> +	struct ieee80211_chanctx *old_ctx, *new_ctx;
+> +	int ret;
+> +
+> +	lockdep_assert_wiphy(local->hw.wiphy);
+> +
+> +	if (!local->emulate_chanctx)
+> +		return 1;
+> +
+> +	old_ctx =3D ieee80211_link_get_chanctx(link);
+> +	if (!old_ctx)
+> +		return 1;
+> +
+> +	if (old_ctx->replace_state !=3D IEEE80211_CHANCTX_REPLACE_NONE ||
+> +	    old_ctx->will_be_used)
+> +		return 1;
+> +
+> +	for_each_chanctx_user_all(local, old_ctx, &iter) {
+> +		if (iter.link !=3D link || iter.reserved)
+> +			return 1;
+> +	}
+> +
+> +	new_ctx =3D ieee80211_alloc_chanctx(local, chanreq, old_ctx->mode,
+> +					  old_ctx->conf.radio_idx);
+> +	if (!new_ctx)
+> +		return -ENOMEM;
+> +
+> +	new_ctx->conf.rx_chains_static =3D old_ctx->conf.rx_chains_static;
+> +	new_ctx->conf.rx_chains_dynamic =3D old_ctx->conf.rx_chains_dynamic;
+> +
+> +	ret =3D drv_add_chanctx(local, new_ctx);
+> +	if (ret) {
+> +		kfree(new_ctx);
+> +		return ret;
+> +	}
+>=20
 
-The timer callback takes the same lock in ath9k_ps_wakeup() and
-ath9k_ps_restore(). Waiting for it under the lock can deadlock
-against a callback on another CPU. The callback can also end up
-waiting for itself if its own restore enters network sleep.
+This looks completely stupid. I can understand why it works with the
+"emulate" check, but it's abusing all the APIs. If you don't understand
+it and have to rely on an LLM, just don't do it.
 
-Use timer_delete() in this path. An in-flight callback balances its
-own power reference and does not rearm itself. The pause path still
-drains the periodic timer and the no-stomp timer synchronously.
-
-Fixes: 168c6f89a27b ("ath9k_hw: use a software timer for btcoex no_stomp_timer")
-Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
----
- drivers/net/wireless/ath/ath9k/gpio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/ath/ath9k/gpio.c b/drivers/net/wireless/ath/ath9k/gpio.c
-index d525d8ef9369..949d97b19ce6 100644
---- a/drivers/net/wireless/ath/ath9k/gpio.c
-+++ b/drivers/net/wireless/ath/ath9k/gpio.c
-@@ -336,7 +336,7 @@ void ath9k_btcoex_stop_gen_timer(struct ath_softc *sc)
- {
- 	struct ath_btcoex *btcoex = &sc->btcoex;
- 
--	timer_delete_sync(&btcoex->no_stomp_timer);
-+	timer_delete(&btcoex->no_stomp_timer);
- }
- 
- u16 ath9k_btcoex_aggr_limit(struct ath_softc *sc, u32 max_4ms_framelen)
-
+pw-bot: cr
