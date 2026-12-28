@@ -1,61 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479575;
-	b=1cFjX+5mSfCqhfSMagLIayfiC/SNyy6E3SW5HCjmBORfVDHxiekbq+wgCrjkfbkIBk7m
-	 2rZppBGO6suvi813pKzLxnxra6iWa0hPemTAXeeYilWLmBnmm4OQz/ulViW6sZxky51yn
-	 qvbwKYt40+VrI2+efofK6g42iMHO9izXhJbZv6cGEnAVkrG81hfV90SW7j/IKY8xyK00v
-	 EQ7NCM0ukQJuI+5nH4G8/Z/Je5y/W33r8yqEP3SUoxDxEYDvzZrdxeW8OJBOApNJLYO/2
-	 BACgnngA/kC1hVHxbDSGpYHSX/g5Gg5KoLAKuJtDIItEMhD9FKACYdKthA2TxDvJPbw==
+	t=1798479643;
+	b=4+9BB0ruKX0ld5mpslI9x9jAeochUPripjx5qlzzNs8unWjm4wsNd3unTr5nKMBzXIbr
+	 9RwW925RKOOo4cCeHVmjccCy9RwUmLfCblQYWBOoGYd+yES2qzIl+3vq1n+XyVDNouO9p
+	 /PySTXc4W8iO2JlnL3CuTLQ2GcoJ7tGP+GE+B1yM5nReQWwvWq82v7+olM9MOPf5Rrj09
+	 na7fXXFpK3yYrD1aR6rgjYmbQgf8bjHq3SjRAKQHX/FYzHBlHgloo5KmgbNiM0q0TaORC
+	 ovUvnW/AjrSMhxyGxpxZK0s0y8v7CBlhO+rlbUmBiVBTCvRoIOlAQRBgSsmz0RFYIJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479643;
 	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=Tu2lfqNBifY6O9ZBCtUWHTJVJtEnmrbQcaN3+JkZwTY=;
-	b=k/t29jQASrHZ6K7bJdXSuTpcKGu18FCcAgY5ulQePZz9sW+Q7AEQkIFc6gH9o/GY/bI8
-	 VFJ9tlcKz/rBwwVeYk7+KaLZqfrS925Yp2HzlVUJuDwG8HwDWUrWTscJwtx1rsDO2vb0y
-	 59kNSvHP/S4N4q9avrnMqj3fAgMj8cAoAJndB0CrU7Xz5d65nHglX1CgKok90vJSim5B3
-	 xfrEVF78JmGt3l4XqVwU3cSfmZ0/dM2It9//oWcLgMdI7EMghb69PGtTIUeKOpJnfpvuf
-	 IXnOiLMb6LVJu4ckm/dI9OtacZVWqVDMUtPsW665TP4Lk91uoI7VJzWJM5Xi9fVn3Ng==
+	bh=PTfOez+zzxDdhj4BTRXBFg9bMSJzOprSAUSBwTCVpzI=;
+	b=riCAQUrOFaM4UsGax6Mwd0bR8rPalpBC1IRxUN+bU4m0YFTE8PlSroqBTx3jVs5BFSqC
+	 B0M22spk/HrFcS7Ww9cZrp3GHb92ydj3y4Mjr/h1b1XdosDHK7wOjUkynWpVKBMTijNgA
+	 6eeQAueNyM7pmKsYGLCqhZoQvzWIOTqP/sDcFgIg3n5De6mrnkmtPQeD1iqtgRKYEtra4
+	 IjCAwFhi6iBLd5KoE/04UGsD2FAUcFVireHUOLUgRDcUL2Fjgi9itTmsu1NgSTqzFq6DT
+	 rFrdR3kjnhp/DbTFlIXhDm0V2BxpoufpZhFu3PH0d5Bnm47UzktP3a3gijCCkAxvkTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=DR+vuhmt;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=CAEGKln6;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D5A606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 17:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AE8606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 17:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=DR+vuhmt
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=CAEGKln6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
 	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=Tu2lfqNBifY6O9ZBCtUWHTJVJtEnmrbQcaN3+JkZwTY=;
-	t=1798479574; x=1799689174; b=DR+vuhmtxlf0AivNUs8t85yW/Dl6jwh6Y8Porl1W6efolGp
-	bPFpvGpcCQSHwKlL/ZQFbqXoz9Z54av0az4vMXTC9mQtd8BrHIpeuCRCr9VnnTVzv1txDztNDqknb
-	aufP7Eg4XbFspS6FFmm3hn7XydfwQPki2sKkT/tHlU+fwYJ7owcNULfZlOKbYm7cldPXlZcUt7xym
-	Qh7fEvE6hV67IpaWeFZKZXwCvmX5MoALSqoq2b1pMZU24+EAYwNJ2aUBxvY/pNrlHwIJLn66JeAWS
-	OFVrdzvkHhF2W0LhF3rorVNRaHVcjnOi8o1xfQxn6JWRRjTp24Z1vMZIlIYYxvtg==;
+	Resent-Cc:Resent-Message-ID; bh=PTfOez+zzxDdhj4BTRXBFg9bMSJzOprSAUSBwTCVpzI=;
+	t=1798479642; x=1799689242; b=CAEGKln6DdUZqRWruULdfOjgZCQNgmJaF2b535W8iarv4Ml
+	2vwZXGb4k2M8afE5Hzp3dnhxpvtbRQowY4mq774TaufwgxYErUwLAk67R0VeLawBqkjNhDqhG9Ey3
+	VPPr4MNXs+ZBfkNFSpHKLXzP9CDOveTqSBQaUWBc8qkGlVYcmM2M8KCxlImvp603ZGaquu3f1j+As
+	8V8bWeDx4jasgi1NO9PWGESazd2BRiLXO1vu7bZjFu0/ujt6MRueUhILUn6Ld01wW9T/wAF3cZScU
+	7n/dBNWEnLSKT5thjBqCDo8ANMtS7oMWl7hoVf12LCySnIaxHSlTCugXBEnsnUoQ==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiEh1-0000000DUPq-35Em;
-	Mon, 28 Dec 2026 18:39:31 +0100
-Message-ID: <e41ea8ef1c44af4b9583a451d2677df74f36fc11.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless] wifi: mac80211: don't add interfaces while
- unregistering the hardware
+	id 1xiEi7-0000000DUXn-49PT;
+	Mon, 28 Dec 2026 18:40:40 +0100
+Message-ID: <887c405549881e1cf9d8caf13196fdd47e776f59.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless 1/1] wifi: mac80211: validate TX status rate
+ index
 From: Johannes Berg <johannes@sipsolutions.net>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: linux-wireless@vger.kernel.org
-Date: Mon, 28 Dec 2026 18:39:31 +0100
-In-Reply-To: <179602355921.3998312.3726184549033788769@skku.edu>
-References: <179602355921.3998312.3726184549033788769@skku.edu>
+To: Ren Wei <weir@nebusec.ai>, linux-wireless@vger.kernel.org
+Cc: nbd@openwrt.org, linville@tuxdriver.com, vega@nebusec.ai, 
+	sashiko-bot@kernel.org, rakukuip@gmail.com
+Date: Mon, 28 Dec 2026 18:40:39 +0100
+In-Reply-To: <a1886cf5258ea351da34887435172587a9cacc5f.1798027568.git.rakukuip@gmail.com>
+References: <cover.1798027568.git.rakukuip@gmail.com>
+	 <a1886cf5258ea351da34887435172587a9cacc5f.1798027568.git.rakukuip@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -70,55 +72,18 @@ Precedence: list
 MIME-Version: 1.0
 X-malware-bazaar: not-scanned
 
-On Mon, 2026-11-30 at 16:29 +0900, Kyuwon Cho wrote:
-> ieee80211_unregister_hw() removes the interfaces and drops the RTNL
-> long before wiphy_unregister() marks the wiphy unregistered. In
-> between, NL80211_CMD_NEW_INTERFACE still finds the wiphy, and
-> ieee80211_add_iface() adds a new interface. wiphy_unregister() then
-> warns that the wdev list is not empty, and the netdev outlives the
-> wiphy, which the driver frees right after. Closing the netdev later
-> uses the freed wiphy:
+On Fri, 2026-12-25 at 10:59 +0800, Ren Wei wrote:
+> From: Luxiao Xu <rakukuip@gmail.com>
 >=20
->   WARNING: net/wireless/core.c:1383 at wiphy_unregister+0xa69/0xca0
->   ...
->   BUG: KASAN: use-after-free in __mutex_lock
->   Read of size 8
->   Call Trace:
->    __mutex_lock (kernel/locking/mutex.c:625 kernel/locking/mutex.c:821)
->    cfg80211_netdev_notifier_call (include/net/cfg80211.h:6989 net/wireles=
-s/core.c:1832)
->    notifier_call_chain (kernel/notifier.c:86)
->    unregister_netdevice_many_notify (net/core/dev.c:2353 net/core/dev.c:2=
-367 net/core/dev.c:12776)
->    default_device_exit_batch (net/core/dev.c:12847 net/core/dev.c:13570)
->    ops_undo_list (net/core/net_namespace.c:206 net/core/net_namespace.c:2=
-53)
->    cleanup_net (net/core/net_namespace.c:713)
->=20
-> If the new interface is up already, wiphy_unregister() instead waits for
-> it with the wiphy mutex taken inside wait_event() and warns "do not call
-> blocking ops when !TASK_RUNNING".
->=20
-> With mac80211_hwsim, a user in its own user and network namespace gets
-> there by adding an interface while it deletes a radio.
->=20
-> ieee80211_unregister_hw() frees the TX flows with
-> ieee80211_txq_teardown_flows() right after removing the interfaces,
-> under the same RTNL hold, and an interface added later would use the
-> freed flows. Refuse new interfaces once the flows are gone.
+> ieee80211_tx_status_drop_invalid_rates() validates HT and VHT rate
+> indices in ieee80211_tx_status_ext() and ieee80211_tx_rate_update(),
+> but leaves legacy ieee80211_tx_rate indices unvalidated. An out-of-range
+> legacy rate index (such as idx=3D12 supplied via mac80211_hwsim
+> HWSIM_CMD_TX_INFO_FRAME on 2.4 GHz, which only has 12 legacy rates
+> 0..11) therefore remains valid in info->status.rates[] and propagates
+> into sta->deflink.tx_stats.last_rate and downstream consumers.
 
-
-
-> +++ b/net/mac80211/cfg.c
-> @@ -227,6 +227,10 @@ static struct wireless_dev *ieee80211_add_iface(stru=
-ct wiphy *wiphy,
->  	struct ieee80211_sub_if_data *sdata;
->  	int err;
-> =20
-> +	/* the hardware is being unregistered and the TX flows are freed */
-> +	if (!local->cvars)
-
-This is something stupid only an LLM could come up with. Find a better
-fix.
+This really seems like hwsim only, I might not mind fixing it in
+mac80211 if the patch weren't a large pile of generated code.
 
 pw-bot: cr
