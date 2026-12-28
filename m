@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461998;
-	b=pubvLcnI4bigd6elpvuZtBXRJqY6lKqR1pt0lkYMqYb/mZqBCkNEvKBxss0UR3SRr0XE
-	 T9iSJipc1MmodE/7jtxmY0s4l1vFq/9+t7WLf2f77c1MXOoRI48qDUrY6cd9ABD9Vkvu1
-	 JOcYbnHyRfczA0un+fQAVit1V0oP4y/IvC2uthU4rr/kzoUFezeumTS+iiKjwRXbzeuqp
-	 RAPWVjtNFQF/N6+EYKgmN6gRq4E8cDA6+nyPoiooHIovtjkSfksiwjzmVxFS61msJucgY
-	 z0c5eiRIGs/5JiIg9rXAd+P3gVawokEKA27pAIQX805YdTjZwj6KR/TaJ9wJaNhKvlQ==
+	t=1798462422;
+	b=h7KtW4p0v+Tvnsf1cyYbfiw83pkLQGI/nTkznmvfciZwYYnSwuohHvBfa+ojDiylRu3O
+	 aXUgqemtz0B0NTIXfT7DN7cr9pNAJ7ICS+onzl4lizVVO9oaDNteXI47lMo0jw2I8gtk9
+	 NkZct5lPoKX476ncg8X+7ldKXUX/0mOuB47u+MrvSh57vjpbSsRrWBT0phsa7M/WTScSV
+	 4z6/pWw533vmNX5j/GAP1+ZCVJlaHPHoLdvMQ/sbOsS7utb4I9UdlT0nvFTDvJmaIkMik
+	 IcOIv5GTPFvnPI6IdCphzlLiKr9BagIow29y4Hi6ZsQzh2puB9TR4XRhTg10JeEx6JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461998;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pfF/m74il3yNIEdEVjeInjDvfkWg9hpGK204DcTTAAY=;
-	b=Gzpm0E8XsdvoVLid2Mo4W/vGfynKQl33jlrx8TRzUWB58UUv2vNSi5m30LZXlN8dggI6
-	 8OF4gPYyC/ks6lJ2o9CpyJCcnlGOsz6d6TYHHfOSaNXoKn5QQSwRAnFS1exJZctohQpcp
-	 AKPAmUePKag5s2erKAisw2DZB2rK8Dzk11pGNKDjaqzeow811hSOda7Eng/bjW0foHFle
-	 Nj+pRQVI7Mj9aAMDiMU1vMVsQ57djP0rIUwuYP32F559RWqevH0/Uj755K6ClkvcjJTyK
-	 xMYn1j5fByy92ih1PezRSk5DDIAhiuNXgK2atm73nJaqyIbysU4upXP+0nRgCMXikDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798462422;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=dtQGDEZsSW4rIa+8jCJr9dZCnIO7m8LzyagpD4dOqQw=;
+	b=2cGSbYWN4CYfvuq0WdziuMHhYu9AgV5aU4aYjZ4Rgg8TccSeEzsj1kUFQxXMG1Dj4a6n
+	 Tg4eOe0WAmhfvHj7SDHlKfzXXD7WGVUdtEfxcl6GEdBBGRPxpXzSxNGinKFBmTpuCujaQ
+	 kpzYJs6RBo39wWymqberdxSSkKU+u1/uYbwK2HZovAJ5eaWXiy0RS25KJ7Xk7Hes+Tivi
+	 k2rWHdIX2I17kOhrsQl0EwZuZ/In1mlE/zWgjokBw8Ho+VfmYPYm39swy3++I/+eXD/Dz
+	 py60TUKk1tImH9U+cH1tMF8sQ0UeZUesNkplJB97Ke6nNPW7gyCkouI7Pf9EfCnQHZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=t3b5p85n;
-	arc=none smtp.remote-ip=79.135.106.30
-Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRV02JQP;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C105606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 12:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C105606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA44606A69B
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 12:53:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BA44606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=t3b5p85n
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798461995; x=1798721195;
-	bh=pfF/m74il3yNIEdEVjeInjDvfkWg9hpGK204DcTTAAY=;
-	h=Date:To:From:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=t3b5p85ndgrhnVPjC10EUsqaFUtNuj9Zb+GagHvU67OKlcH56/pOdu7FB+NbR3POF
-	 lh/9CZM0LwoG2XnIAguXYtW1QRUC7KM+SDRmLlis8mT151IQ9OXCbYs0AHnf8620Rt
-	 WZFKW7PFcfT6jJMiOXc30kpyaXn030cin8Ub22wAbUVmPWt6yXyKjjttNoYsuh+P5L
-	 sfsXox+g9nS5LIiVi7BnwoC1Texa6KItjHYsL2tBphOEwGVALj+9mzLqanwdrL1HGO
-	 yEAfc5cCLU/yEkC5/ayZ99TTmpjTNRewdpZacJ/tFTOloEMrHd/82fvV5kZKHD4Kw3
-	 6OJstWX4mCjUA==
-Date: Mon, 28 Dec 2026 12:46:28 +0000
-To: linux-wireless@vger.kernel.org
-From: Robin Cohen-Selmon <robin.cohenselmon@protonmail.com>
-Subject: [PATCH] wifi: brcmfmac: fix 2.4GHz HT40 capability announcement
-Message-ID: <20261228124631.1248-1-robin.cohenselmon@protonmail.com>
-Feedback-ID: 36477489:user:proton
-X-Pm-Message-ID: 011c5b6fe9231be6f0dc1c049fc40acdd3f631f3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FRV02JQP
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38adbe81e8dso6454695eec.1
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 04:53:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798462421; x=1799067221; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dtQGDEZsSW4rIa+8jCJr9dZCnIO7m8LzyagpD4dOqQw=;
+        b=FRV02JQPfTsgnFaDMsERyAE1RE2wnehVPNsCbsKYMFr+4ojQ6+VKUmpEpIbpmmccTz
+         3Rq+QJRX9zQcv1W3iELOP5FM19TTCOwNwtAd3CUv7bQLYdApZOeu4h+S5MloMeAps/N/
+         GssIGuseQEUXLHSw5yniA0Wm2a4P+OnSe6SA8SaklFYx+O+O/pXancO8E1fDtZRS2RW5
+         PXqKxuIhehAXgfmP88cTz+tvZaUvNoPjwoHojV9lgJnOk8n8jwjoJUibK2gFSu0xw5Ft
+         Ar1lpvQnw3IxI6pz4RVXKjD68w3CvFHV23mgFFtSfhOXtdl58Auq2S/Vx4VZjepmVib0
+         M5RA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798462421; x=1799067221;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dtQGDEZsSW4rIa+8jCJr9dZCnIO7m8LzyagpD4dOqQw=;
+        b=YOVXLHuFMiotEkaTmdUB5EA0RSCYn18mALCVuSQDo1b25YD2U7GHwwbMR43l6gZvlh
+         43UVtbgJfVYosk/4f5g4dC+wR6AsnVe2rXZKBOtpSczkhFrljBs1CYQfpgWJLkdToAeh
+         X+05PUeeZ0T615EcTMk/yKUHHXEouNjSsv9+mr8YpqDNycpmQl23oD3zlE++mp7Gr2nG
+         C/9nSVMk199kTcZwPVWjutRkwdfptHtTy4Z5iKEuhVrhWCX8h19AaS8ns6OyoDv68Wqt
+         TihkFRsdU/EndCYear5Ciuzwk/6V16xeu/+4xcbLg1Fn1BgLcVvXmwqRAjRfgY+Er+LI
+         SJBw==
+X-Gm-Message-State: AB4q+uEjOhb9jcQgplwD1dnbPQcLeGhOSC24DM7wD7XsXpvamN/pFzyf
+	dKKUZpU4ixLQPTWIycgcXyE/VN8eTkgCqybfhEs/McMFw3gYRbyzr9tN
+X-Gm-Gg: AZFdTZeDG/Nj7FEQX9PoY5vra2pGUT3wVq7cFrRWHk1uX0bjczU5t1cgUlbOYFzxq4s
+	4gSSD7BIKUalCERWHu25i4QF79XRCCQSgivfw9Z1x79/dxfTmHFSbIELJE/8p27qdH2fcIJpL0S
+	Driw6JODjYT9w3M2wWZKNoznIjBDpbpMrss3vC4d2ygfcomeUDRu89j5a1Uo9hAo6ezDAmlC+Do
+	WXQeUwGkTRuge+QLG11C9TAhLnRu5xVWv9buZmAfOb2siGYQlmGJdD4JR641+XSKTGg6k/b+AgJ
+	m5Z2GM3YzZLj+H0UJo+OqTkhM0ekC3mG2hdxCuHxisdHR764Vw2zBng/hWLmgKULyOQCZ9ZHNuH
+	aFHWbHIvyvo6z02jvC3CINS7BEzc5rtaRNKNcqETyMFrogzW0cLjAFqZbH7md1tlVhHvC+3Dlxt
+	TF8/abAPxPEcWIrsTaQRwqJp8wmIusnZ+SUNrIt6fO8MWXjZFqiEd+r7L74DYjBAoz1t7jfxj8I
+	1I1dPLmsBy1vkZ8239PYs2rE501wsFYBN1A2WS40AQtjbBpvakB9TF0FmiHtq9JfPbpbadz+8my
+	nkmd/6eHytRlEUOtm5yBliOMx7/Ju8lapc9p9i85ySPjXnjJkj9XHvEfBjNGgwZrPERW
+X-Received: by 2002:a05:7300:f692:b0:38a:ac63:84a with SMTP id 5a478bee46e88-38b27881c71mr30606052eec.30.1798462420675;
+        Mon, 28 Dec 2026 04:53:40 -0800 (PST)
+Received: from fedora.taila337d.ts.net ([191.253.4.28])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm59474900eec.1.2026.12.28.04.53.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 04:53:40 -0800 (PST)
+From: Mateus Seiboth <mateusseiboth@gmail.com>
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	Hans de Goede <hansg@kernel.org>
+Subject: [PATCH wireless-next 1/2] wifi: brcmfmac: Add DMI nvram filename quirk for Mobile Demand Flex10A
+Date: Mon, 28 Dec 2026 08:53:32 -0400
+Message-ID: <20261228125333.2845252-1-mateusseiboth@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -60,100 +94,73 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-The firmware defaults to 40MHz disabled in the 2.4GHz band. To expose
-HT40 to userspace anyway, brcmf_cfg80211_attach() forces
-IEEE80211_HT_CAP_SUP_WIDTH_20_40 into the 2.4GHz band capabilities and
-then tries to enable 40MHz in the firmware via brcmf_enable_bw40_2g(),
-clearing the announced capability again if that fails.
+The Mobile Demand Flex10A is a rugged Cherry Trail (Atom x5-Z8350)
+tablet with an Ampak AP6255 (BCM43455) SDIO Wi-Fi module. It has no
+nvram in an EFI variable, and its DMI strings do not make a usable
+board name, so brcmfmac finds no nvram file and the firmware load
+fails with "HT Avail timeout".
 
-The firmware only accepts bw_cap changes while the interface is down
-and rejects the set at attach time with BCME_NOTDOWN, because the
-firmware interface is already up by then. The announced capability is
-therefore always rolled back and 2.4GHz HT40 is never offered to
-userspace: hostapd refuses HT40 configurations with "Driver does not
-support configured HT capability [HT40*]" before even reaching the
-mandatory coexistence scan.
+The nvram file of the MINIX NEO Z83-4 mini PC, which uses the same
+module and is already in linux-firmware, makes Wi-Fi work. The nvram
+file used on the Flex10A is byte for byte identical to
+brcmfmac43455-sdio.MINIX-NEO Z83-4.txt, so add a DMI quirk that points
+the Flex10A at it.
 
-Attempt the bw_cap set first, exactly as before, and only when the
-firmware rejects it (firmware errors are mapped to -EBADE by the fwil
-layer) cycle the interface down/up around a retry, following the
-pattern already used by brcmf_p2p_set_firmware() for the apsta iovar.
-Devices where the direct set succeeds keep the exact previous
-behavior, and transport errors are returned unchanged. This function
-is only called from brcmf_cfg80211_attach(), where the firmware
-interface is up.
+The vendor was only seen in the DMI modalias, which drops spaces
+("MobileDemand"), so match it on "Mobile", together with the exact
+product and board names.
 
-With the retry succeeding, the announced HT40 capability is kept and
-obss_coex gets configured (BRCMF_OBSS_COEX_AUTO). This does not bypass
-coexistence scanning: hostapd's own 20/40 coexistence scan still runs.
-
-The down/up cycle happens at attach time, before event registration
-and netdev registration. The driver's cfg->dongle_up state is not
-touched by the cycle (it is false at this point both before and
-after), matching the pre-existing firmware/driver state relationship.
-
-Tested on Raspberry Pi 5 (CYW43455, SDIO, firmware 7.45.265, kernel
-6.18.65+rpt-rpi-2712). Before the patch the bw_cap set fails with
-BCME_NOTDOWN and the 2.4GHz band is announced with capabilities 0x1020
-(HT20 only). After the patch the set succeeds on retry, obss_coex is
-configured and the band is announced with 0x1022 (HT20/HT40). With
-hostapd v2.10 configured for 2.4GHz HT40, the coexistence scan runs
-and completes, and hostapd falls back to 20MHz when overlapping BSSes
-are present, as the 20/40 coexistence rules require.
-
-Signed-off-by: Robin Cohen-Selmon <robin.cohenselmon@protonmail.com>
+Closes: https://github.com/mateusseiboth/android_device_pc_x86_64/issues/294
+Signed-off-by: Mateus Seiboth <mateusseiboth@gmail.com>
 ---
- .../broadcom/brcm80211/brcmfmac/cfg80211.c    | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/=
-drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 28a94d9..b993c7a 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -7316,7 +7316,7 @@ static int brcmf_enable_bw40_2g(struct brcmf_cfg80211=
-_info *cfg)
- =09struct brcmf_chanspec_list *list;
- =09u8 *pbuf;
- =09u32 val;
--=09int err;
-+=09int err, ret;
- =09struct brcmu_chan ch;
- =09u32 num_chan;
- =09int i, j;
-@@ -7331,6 +7331,27 @@ static int brcmf_enable_bw40_2g(struct brcmf_cfg8021=
-1_info *cfg)
- =09=09band_bwcap.bw_cap =3D cpu_to_le32(WLC_BW_CAP_40MHZ);
- =09=09err =3D brcmf_fil_iovar_data_set(ifp, "bw_cap", &band_bwcap,
- =09=09=09=09=09       sizeof(band_bwcap));
-+
-+=09=09if (err =3D=3D -EBADE) {
-+=09=09=09/* The firmware rejected the set while the interface
-+=09=09=09 * is up (e.g. BCME_NOTDOWN): bw_cap changes are only
-+=09=09=09 * accepted while down. Cycle the interface around a
-+=09=09=09 * retry, like brcmf_p2p_set_firmware() does for the
-+=09=09=09 * apsta iovar. Devices where the direct set succeeds
-+=09=09=09 * are unaffected. Called only from attach, where the
-+=09=09=09 * firmware interface is up.
-+=09=09=09 */
-+=09=09=09ret =3D brcmf_fil_cmd_int_set(ifp, BRCMF_C_DOWN, 1);
-+=09=09=09if (ret)
-+=09=09=09=09return ret;
-+
-+=09=09=09err =3D brcmf_fil_iovar_data_set(ifp, "bw_cap",
-+=09=09=09=09=09=09       &band_bwcap,
-+=09=09=09=09=09=09       sizeof(band_bwcap));
-+=09=09=09ret =3D brcmf_fil_cmd_int_set(ifp, BRCMF_C_UP, 1);
-+=09=09=09if (!err)
-+=09=09=09=09err =3D ret;
-+=09=09}
- =09} else {
- =09=09brcmf_dbg(INFO, "fallback to mimo_bw_cap\n");
- =09=09val =3D WLC_N_BW_40ALL;
---=20
-2.56.1.windows.2
+Notes:
+    Tested by the reporter on the Flex10A (Wi-Fi works) with a downstream
+    7.2.15 based kernel that gives this board the same nvram content under
+    a file name of its own. On linux-next itself the change was only compile
+    checked.
 
+ .../wireless/broadcom/brcm80211/brcmfmac/dmi.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
+index 1eb69bd33..0169dd6fc 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/dmi.c
+@@ -46,6 +46,14 @@ static const struct brcmf_dmi_data meegopad_t08_data = {
+ 	BRCM_CC_43340_CHIP_ID, 2, "meegopad-t08"
+ };
+ 
++/* The Mobile Demand Flex10A uses the exact same nvram file as the
++ * MINIX NEO Z83-4 mini PC. Since the nvram for the MINIX NEO Z83-4 is
++ * already in linux-firmware we just point to that here.
++ */
++static const struct brcmf_dmi_data mobiledemand_flex10a_data = {
++	BRCM_CC_4345_CHIP_ID, 6, "MINIX-NEO Z83-4"
++};
++
+ static const struct brcmf_dmi_data pov_tab_p1006w_data = {
+ 	BRCM_CC_43340_CHIP_ID, 2, "pov-tab-p1006w-data"
+ };
+@@ -162,6 +170,16 @@ static const struct dmi_system_id dmi_platform_data[] = {
+ 		},
+ 		.driver_data = (void *)&meegopad_t08_data,
+ 	},
++	{
++		/* Mobile Demand Flex10A rugged tablet */
++		.matches = {
++			/* Seen as "MobileDemand" in the modalias, which drops spaces */
++			DMI_MATCH(DMI_SYS_VENDOR, "Mobile"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "Flex10A"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "02.PMA.EMH88111V03"),
++		},
++		.driver_data = (void *)&mobiledemand_flex10a_data,
++	},
+ 	{
+ 		/* Point of View TAB-P1006W-232 */
+ 		.matches = {
+-- 
+2.56.1
 
