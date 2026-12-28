@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.248
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479401;
-	b=oVpUWx7p2jPeDflbHCPpHjulau/fCPeuq+r/7Y2z1g+HqmYIyLblPr+Trj+6CYxC0uFr
-	 KkVyXi1GNhZEiM/3+SZfq/ctcKvA2ef4OOJJDNbVvWpKZ5Zlude1vN/MFsHYCGZuriMZT
-	 lxQ/aHmV4xJJvzcfzB27qv9CuL6NEix3tawMuNUSoCPpIjZoOsZeRTqwgy54pBngVvtbC
-	 d4sbYMBg/Qa/QRjquHmRTgLAWN+srGz9l3a3KfS+7FUUjXHxbT5WMTTxFW6Y7+5LtFEqQ
-	 vP6mQELlh+rNvfwvu7N4lQJFpq87mPV82jIT6lDG53QfEp+FWU47Q5lcOZGkCROFfmg==
+	t=1798479510;
+	b=atES6YIIfm9KzzFC34Ck0zVJuVK34VwiQ1d+ZUXXq8yV2UbbOgvyCEOz5t/Sl4j6glu6
+	 cDsUxy3A5lLfJSqQ9Im0uMENxCLfoITWP98h2fmFo3w3+oUULsyWLvMh460Dfi997RLhs
+	 5fZX8GBix3qGmabarP/iipx+ac6tIv8YMGAwjpVj2jHP9Vt36Y7MgCuu/J5O7oVou+lt0
+	 wsuMX24QnknyDglBfwZTfzeD5nVK5oksUeUy8TG1z0hv6faPXaybLI/znFefFcu5gmOkW
+	 9h/sIM+ixFtiTc7eVleCWvStaEFjzMx5YWWp7Yjl0YsLrjcdBnlX3n8m579Rp63ZzXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479401;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5zRP/P6RF18HImKdWD+cOXxwHytsx62ZjKrubTSmcKk=;
-	b=uFSKRUfUmufrP3O8aTFRwzDXfMCjlShojpU1nQE834KfyfL6pF3SYXY70cTdgoVki1w+
-	 pzgWKIPh00iInPwUyhzEcdkYXzgMgtnrgoOaxws3PVSiSk8uAgHqUKEUDR75zUgLV9pd+
-	 MDEkYd/TzmKKfy2lXmoUXkx+xZVZELjaIwQN5I4/un7mwIveE4kIQUpqiFCom5YVXia1+
-	 jTaRb77cfDmC8t0qRYkA7YTXAp1v7xr8jDLwkWHjomFwg1VUtOQGfuGVEzBhnCSyCd3TS
-	 ezTHcyxEl1wEQL6v2VSfYLo0AuJCgVlI/rX+lfIu+4xkdF1D6RSPRQOvP+IsqzOJ89g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798479510;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=NMUyfaRklVR1o1J99DxY0Qx/qc6MB7gJko+VugR72kI=;
+	b=ijpA3iPvE+Wa2nr7omALYIhPsTIlTWXI42K+eQzIJrjghvvwTM/7QZ9UGn+e4ukcoVeq
+	 jJDSRoM1mwt3PgH4Y03S0/w6qw8yVMtAPyYaTgEuoXNXqnNzTEn+SdCgjVSbe2HClFgte
+	 xQSJcTzPjDfdKfKhg0zvZVEdvthCJE3zenkH2zSaVFBIf3RPwd1eEGRzbZkCiGzwxm1/1
+	 FHepInImhKEVpSZKkLcmgxNBDPZvjUQzz+ieFwg9AAOkzbsfxymUFg93avveRch7+ZDvi
+	 9Gko4HDXjbLCKLsFB6X2aLzg9PklLuidz9A9YnfcvB0LEpPYb0Ho7FDZ1XNW2a+W+Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=justthetip.ca;
-	spf=pass smtp.mailfrom=justthetip.ca;
-	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=o0VhfoML;
-	arc=none smtp.remote-ip=95.215.58.248
-Received: from out-248.mta1.migadu.com (out-248.mta1.migadu.com [95.215.58.248])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=fOKehPmj;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BD6606A335
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 17:36:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BD6606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BA7606A685
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 17:38:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=o0VhfoML
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=tBbZeOiTwr33rzqJEKcyunmCRE6fBPzTSlot/+PjwD8=;
- c=simple/simple; d=justthetip.ca;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798479398; v=1; x=1799084198;
- b=o0VhfoMLd6OYX/hhNCvPfiTORLgjwEYqDxe9x7RBHw4cjnft3M0CAKUOQk0SpRhFIqke0Mjp
- m2WZ+gy/rsGyPpEcOy6jbde5mOuY8/5alzyPHqYWnr4Kwqsqzx/jP2khi/EYn3FRBRsgGsbFlT3
- uyEvwhoyBmiFDZu6vJPL6WH7P2YnAmcpoVC1ne9POVGiHIj4955kMevjeSDZj+fIyjcq0qwo+is
- Id0tI6m9KQ3MBotvvrW496SNCxZLaN++Drw5eL8iR1YhrG7oDK02uCGWuB1eYeXHh/XtEYC3Bsx
- dibggV5ZhYaHeb0LIUEsqz6LMXfCklTCzXf8s0W2rnsOA==
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id bd91137c4b3b9f72;
-	Mon, 28 Dec 2026 17:36:38 +0000
-X-Mizu-Trace-ID: bd91137c4b3b9f72
-X-Migadu-Flow: FLOW_OUT
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
-To: Jared Cole <jaredcole@umass.edu>
-Cc: jb.tsai@mediatek.com,
-	linux-mediatek@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-firmware@kernel.org
-Subject: Re: [REGRESSION] mt7925e (14c3:0717) Wi-Fi connection failures and slow downloads with linux-firmware 20261224
-Date: Mon, 28 Dec 2026 10:36:31 -0700
-Message-ID: <20261228173631.9158-1-lucid_duck@justthetip.ca>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228053625.95448-1-lucid_duck@justthetip.ca>
-References: <20261228053625.95448-1-lucid_duck@justthetip.ca>
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=fOKehPmj
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=NMUyfaRklVR1o1J99DxY0Qx/qc6MB7gJko+VugR72kI=;
+	t=1798479509; x=1799689109; b=fOKehPmjJbqUA3t3IJ70tiMzpDWvOVgAWRdh3TR3RxGj041
+	8JjRdH1xTQc4Zvh4mlSnrFVAJWzljJOPgqeuacII0fCNnHBjLIsQkqldX+1S07Kh8tTk4w/39NhZD
+	4ln10G5e7pKzwCdWnb+qrp7oKRBOiwJZPyr1ox8azZlWic55dHjebyKnn46Ggb4lJEbWuI3Y7bMxF
+	JonX2SMeuipxcJU7wg8Qw2SxOeoxqKBqGczUxVUpNri1BBpo+vhQMZ71cDXXCF+fzYIeL99i0rc9W
+	uerOBLzEDZdw5dMMinkfImRohIhl+7VgFCdkvxMvr7CYg7Rwcd+WNRzcjTRgc2zg==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiEfx-0000000DUHN-0M8P;
+	Mon, 28 Dec 2026 18:38:25 +0100
+Message-ID: <0604722e08795bc98c0c220204ba49332c53e45c.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless v2] wifi: mac80211: apply ap_isolate to AP_VLAN
+ stations
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Christopher Hill <ch6574@gmail.com>
+Cc: linux-wireless@vger.kernel.org, Miroslav =?ISO-8859-1?Q?R=FDzek?=
+	 <miroslav.ryzek@gmail.com>
+Date: Mon, 28 Dec 2026 18:38:24 +0100
+In-Reply-To: <20261202140941.16134-1-ch6574@gmail.com>
+References: <20261202140941.16134-1-ch6574@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -70,31 +69,32 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-malware-bazaar: not-scanned
 
-Hi Jared,
+On Wed, 2026-12-02 at 09:09 -0500, Christopher Hill wrote:
+> ap_isolate is set via nl80211 SET_BSS, which is only accepted on AP and
+> P2P GO interfaces, so ieee80211_change_bss() sets
+> IEEE80211_SDATA_DONT_BRIDGE_PACKETS on the AP sdata only. AP_VLAN
+> interfaces never get it, but the intra-BSS forwarding decisions in
+> ieee80211_deliver_skb() and ieee80211_check_fast_rx() test the flag on
+> the station's own sdata, which is the AP_VLAN for stations assigned to a
+> VLAN (e.g. hostapd dynamic_vlan). As a result, mac80211 keeps forwarding
+> frames between stations of the same AP_VLAN although ap_isolate is
+> enabled, and client isolation is silently ineffective for them.
+>=20
+> Copy the flag from the AP to an AP_VLAN when the AP_VLAN is opened, like
+> the control port settings, and apply a change of ap_isolate to the open
+> AP_VLANs of the AP as well. ieee80211_check_fast_rx_iface() already
+> re-evaluates the fast-rx state of the AP_VLAN stations afterwards. An
+> AP_VLAN that is not open takes the current value when it is opened.
+>=20
+> Fixes: 7b7b5e56d7bd ("mac80211: implement ap isolation support")
+> Closes: https://lore.kernel.org/linux-wireless/20E87267-920A-4FD9-9443-05=
+0AE7676E45@gmail.com/
+> Signed-off-by: Christopher Hill <ch6574@gmail.com>
+>=20
 
-If you haven't tried the patch yet, please don't go back to 20261224-1
-for it like I said last night. It has new Bluetooth firmware in it too,
-and two people have lost Bluetooth with that [1]. Sorry, I should have
-caught that before I wrote to you.
+Doesn't apply on wireless-next, and I'm not taking a conflict for such
+an old bug.
 
-Stay on 20261124-1 and add just the two new Wi-Fi files:
-
-  sudo mkdir -p /lib/firmware/updates/mediatek/mt7925
-  cd /lib/firmware/updates/mediatek/mt7925
-  sudo curl -fLO https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261224/mediatek/mt7925/WIFI_MT7925_PATCH_MCU_1_1_hdr.bin
-  sudo curl -fLO https://gitlab.com/kernel-firmware/linux-firmware/-/raw/20261224/mediatek/mt7925/WIFI_RAM_CODE_MT7925_1_1.bin
-  cd ~
-
-Then reboot. Linux looks in that folder first, and your Bluetooth
-firmware stays as it is. To go back, run this and reboot:
-
-  sudo rm -r /lib/firmware/updates/mediatek/mt7925
-
-If you've already lost Bluetooth, put 20261124-1 back and power the
-computer right off before turning it on again. That got theirs back.
-
-Devin
-
-[1] https://lore.kernel.org/linux-firmware/CAEu19-TQCOLcb_=4WgADC3PGcUdg1G=KaS9LJxJb=z0_Ms7_xw@mail.gmail.com/
+pw-bot: cr
