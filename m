@@ -1,105 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798479936;
-	b=5f9GS5YtVLwv1pVte8E43XbpFV015meEmLfQFuQ+b7wJwlQtB1LyR2xF9+D4sA1m4TMi
-	 NBQqzhNDEzVRoXGLJBxzgYUPD3bXbu89MdrCBYqEKQF/X8eHoicH4jgad8AUKE+tHu4Wn
-	 JiaiCS58ddkFrxo9HnufR421kRmndksdKgZE4vPuVHVcyceVh+nO4rwSEgcEAADt0Cxuo
-	 1TBVE1bcIVKfhFlQl4RuQJDom7kxzxKZD25tyVKdM7i2W3PQdGe/bqaMxW7uH359xXgN+
-	 MjTNpYxIZq2b+F2uOys4o63oPgA1aD6C9VsQZ8pynQvoRYBpsGjNJMsfx+mcHkHALsw==
+	t=1798481258;
+	b=GZ6OeumptHw0MkZuN3Dkooo/+Z2C/m3ihFgxeYBJIoE5Xkw6ioW9V2KnQ9gFs9DecPWl
+	 1amxxPDHU+y6jYt5PoqOaTusvSvQlIIu/+MRs4Z2i7MQXEpTXh4qd21vO3mbRekvBf48u
+	 SwQZPxJ/mMnBW7KaPsfNt5O9Cwnb5ncm6GT94R7woScFjV9PYi8SYAI4C/8bca9RY/NgG
+	 l5xH2VmD2YHQqREvyQ6rmHcojgyMkwsXRvdNOfB8R7U5F2n98oxorH0jw3MArGDIaH0n+
+	 ktBHu1RPwNL/ZcXeDkzvNin8EI7blOg7WTvkBtrLLI7xGqjndZd0Vktz1DWoM3AaDgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798479936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798481258;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
-	b=OHQk6NC0BCm9Z/t6RgImaQjZTKj1mTnzKVSKt4lVYh//ZFUIMiRjorOx+vnEsFEU77g5
-	 FnVRtCaFF2wDQy6rQOxuySwhxKsd16NSZ5PKZl0NS7YdkE7EiMlhCcXAU/VLkg+ACTqnc
-	 +NP7WsNd8BqBGwbRZf1ADmpkOxF3CnBUG31ekM0eYucKUj29jY1HzSH6pNZI76EtAHGwl
-	 Ahqgg6Q0F2deR7eobNB0mLT0Rc9leDowbmSHd9ctdUYHX+objYkial8mgg62poUP9FDq6
-	 U09Z7rEKx11X2T3kuTGMh/QNIQvi0+LMumF6hfmMBWuADD0qi7Jf9vuqEdwZ0OIxKKg==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D12DgUuZeNnVLrb8yVtRsJj2/hMXyI8LGBDWylrNT5I=;
+	b=FqOCCto7YPFJWOYJn8OhzhTECRzCVn+Z3keBszVXXClRyalU/jrJdVVgxTzaW2Rfopkd
+	 nXfDbSoH1YBT9dy3vZkrErZXLyt/jVaw/Ntlv4AsCJ6fgjNB2pWz1G5sRSwsVrWxDHMQ7
+	 D8OoYw6ouem7A3SDdwQbTKN9r0T27rZi5PpNG4SSgU4LweJzFivxK1W/dZNjHGzcKDr+4
+	 yHnDIdTetAXD0li40p7pzBQLNt2fGskJk+gbnV8j1S5RVvADFEd3HYj2G7WHbOn6Hdb/o
+	 ddsCtEldomrSf69AyWHukhnGkJwB2YjJ7j581YqGVUD540BnalBHOXNSx34BInNl1+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OSTDZmfe;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nDOoZsgE;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FD8606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 17:45:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FD8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC7D606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 18:07:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DC7D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=OSTDZmfe
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c598f0c533fso770556466b.0
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 09:45:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nDOoZsgE
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso9765025eec.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 10:07:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798479934; x=1799084734; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
-        b=OSTDZmfeboD7g+QwYl2GaxxZ2iX75BkoT+cuDDuZDY3FUuFUBOohMrksxidZ3VTlSV
-         yqXvZYbeTE6ZGmxFliA5Tw8qEC2FmBfxS4/HOceNcE+w4dNOgUKDEFnAMuAAT7E4nDXs
-         xrbJQNZhLCceREEwG6am/azZ5wB++wpwmLUD4Z6E95WYq7fBSyUnutUimDGFejOVctAI
-         aJCAoxL3SUNyuqq/oDe3iOT7dzOCHDhsH293fQ1U6LxWUI16ujZoj2BSxfUxehJwfiHe
-         foIQODnNCW3fn3RrV1d1vXtmsifmq6tPwNq/XBrvpivx8miFAcWISxGJO3K9W1uqFJ/G
-         QbVg==
+        d=gmail.com; s=20260707; t=1798481257; x=1799086057; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D12DgUuZeNnVLrb8yVtRsJj2/hMXyI8LGBDWylrNT5I=;
+        b=nDOoZsgEEeWE/WO1MjrlNsp3Wv8S1I8twJNVI55tOmlsPxPhfhT4b9ilmnHu8fDSa7
+         YOzUzeBCieFL72u+Mz/Pu+ZgWfjbgVAmfh2bUisx6I5F1WSuaKNaqbpS6NZvihRsmBTg
+         KYUtpLZ3NtMda3w9F82LQtFvQvMoAP3l9nMOxbUhLqcG/qgS1fIqpj0cR2+1b3w2VHun
+         N5qkQXOR3icEA1iGU/PC+w1XeFcsp5gNbxVGts4+GYvYYtLXf08cVySz8xmeOUPsIJFx
+         /wUI/MYHbacVjtDrahNQTn0ukVZTDCrGx7bERgBQgle9P8nD2oGv8ogLWzLBLo/cAPbf
+         V21A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798479934; x=1799084734;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RCx3bxKr2X1s4UXUfUTe/FgfMTbySgZ43oKKzUEER2A=;
-        b=Aipsiyao2IVkAu2XV/PcbgW+z+Ukcf5pOyrfaGNhPGXzJ/AaqFRstVgNUp4DgN9xyq
-         IUP2x5439rCi/YnqZmGKaxXWQF83hc6HDoJnbfydZ0WdPGISwfucYBsm5mAj56WxP8z+
-         S7Q4O61kae+xok9p2cMXAnL3k9MAXino7jzBmNvSPu1LB3F0JzeDdbdTnt871oJemWMT
-         jnRnNs9pIzH7pMGoAFkEGCOhGdzARx2PYugKy71c32xNDmzNsp5d+GJ8pr9ZjLWBoGOb
-         NcJ4tMhIm9h7n9TedA4TBzHWQ/Tt5o/A950RmUSYI5VAs6hlV2I/KeUYPBkTABBKTPOn
-         ro8g==
-X-Forwarded-Encrypted: i=1; AL+hErHFgjcXzwMh7/vIQtp72A4bzLNj1TeADrIP9VCEPDIhP4tS3tmX9MQ1l+c2Cr8pNqr1r1xUtFDHLS4/o34GwQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT2Bg1YXOWbW86KUjy9oX6Y4s0D137URyWhglTChwD/V9UYljG
-	QUPHyoSHGRN8mGp9G6CHtM5aPTd4cINHNqXpIsqygpdrn2S7S+P7krnU5Wd4Bvshew==
-X-Gm-Gg: AZFdTZdwkSnNnAR8kwtjucesJW/+ijK5CgRX321qZNRlVBjdFahgN5iypEd5geF+aeW
-	JPoAeqoAAuNXP03Chv0D2gS3nFqX/74TxqLXesuaTYNOYhod6yBqqSNaoeC9R+I4JtFCZA/s4iu
-	2YcAaSC8BZ2jdRc9wEkso7WjxHhX/LjIYndEz4dXGVGF7iSdurBjr5JwDr/m83ixca0Eu94szAj
-	zGczkiPs8FGME4Ch1XfIKBpYvUtlZySiwahyOt4JRHM496wDaAY+EQUKAmzazGrdBmrNF+ymC08
-	XdI2QnbuA6fmxbcZqTnlTXX90RU5xP56bS3QBeb2veUA8Zc9ijH0dEDufU9HX3EYSnKh2m29TfW
-	Bdw18BW2EjgvZOqrK9XgK/LzD2m3Q30Ru6q4IfVnoNdPPy19XWEp+3wfLdyrTWWeCSmQ4JT5Qjg
-	4CUj9ysKEyGHfQzLjAU20mStl1oCHo6KyZghpOqwuFvl8BSPy4E49s+8NXtQi0ERqit/ugz3xwR
-	Pm2Sb1qqB6gR6cGzVIdHb6qsoYhMxVPY8iBumHU2MU2aBQkMSKKiqpjfTt0fPVUw441nxjtwUWX
-	ZWCrnYBnundgC3D2RJ8tZn2APmLhPxiCAMrRfunqz1D3dFG3O7zh5MmjRqDjNroSzpnrxUcuPsL
-	yUsSh6MNjBKp4TzXZuuqjfvN/qACnqv15PAZpyw83DLFKASDf+Jdtt6+0nTP6jtarzZGbFIaUM1
-	OGjPXayinIA+J4R+XTjZrImQYOutbaDg4VXMvBd+jjljyfPunyPCYS0W4+Ig69ZT+gnIWPLwP7u
-	BrHYaEKuB2X+vJLUyFZYML349D3e/rDFNdjIIF2uEWM5/gX2HUMWZrpdqfeXDv956fAPyafGraP
-	eqr0UtFhlXDpn8rYdUIpUx+OOjuuc8HPk11lA/WXJYItaXW6rydyCb+62i2Z2g==
-X-Received: by 2002:a17:907:94cf:b0:c56:c0e0:900b with SMTP id a640c23a62f3a-c59ea811600mr1211403166b.26.1798479933845;
-        Mon, 28 Dec 2026 09:45:33 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd951383c.dip0.t-ipconnect.de. [217.81.56.60])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a637508sm792708266b.57.2026.12.28.09.45.32
+        d=1e100.net; s=20260707; t=1798481257; x=1799086057;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D12DgUuZeNnVLrb8yVtRsJj2/hMXyI8LGBDWylrNT5I=;
+        b=g17vwHjVRwNA2Z9Js3ziKyhIOFWzw2BzjG1hQPk6e7J/MBNfJdr248Hal4/mq2WY40
+         Rz7E+EjM2hKVFXdb1HypxdKLI1HZaSV3pw666jlm+JwU1VFUKiGSmdnxXnicADQDpfEr
+         ckVRCCoK653OKS1sCO0FyQCcBvF4fllNYERMC73gFzLP+lZTBP6GVjDlDpsZtJgQXmrn
+         ZIWUHPOlOXL3vGGuQ2pXhryFZi3aPZPP9langImGezmTGGPojONyPsAiAMExsyxCxvxM
+         08d00k3xtuf0YHQVmMFdDH/Ycg8DceqMKv0HMnjNgTCq3Sk04QYDlKjdxxKqdGO/pznu
+         SBSA==
+X-Gm-Message-State: AB4q+uE6WBj8bRSR8Z/jpKk9+5eCcuQiGU6KMKSfGQ9tgW8BkdA/lgnD
+	lP0UxFSoZDqVSyWWPyLuzxcetIV6Euc9ya0QfDhsjj3xR1hTZUJ74Lb1
+X-Gm-Gg: AZFdTZfNAD5COcnzXOWOwXvehQTEOramaCHHuuLId/ehisRDhqxYQhp1kP7VC25Ni1X
+	0jiwxPZJ6j55agxEUuhNq4y5fBMxQ8fBgA1HRWcuaoxtxsT7PA816UKhWT0UwtQLGXsMkqDh3D3
+	P4m6zklqm3G9Sy+LGk8cJbUHrLVDc7RmWlN4vSBgCLEvdWuhOC0k1oGqam41/2jiNGpSMAC+l13
+	5TsaVjEXgPmmgHQaVPLiGQ0vUZX7COYdeFjf2ENovzqWZSbgIAYxRZ0YrOJFrkjNERWuJh8vVuT
+	615Ao5EY8Zfb/o948RC+owPGxDUkD+QDCk4LyzMPdRp+PKWP39AwEvF5Fy6k9pLHcbe5c4BMiuu
+	ttWVQzqp8wZ841uo+ruvOfme/7Qizyy/uDOrdTS5I9gL4YLY1jM4fTfulFtuUgiABD2QBIPil+J
+	/5pv+VFM6R8JhRHKTP5FCX1Z3jTZLtJx2uDe3n5IILEmZ66q/31M0NkpZLlJxx8OIp8tngKwKUB
+	oJg1QbLctKCEiWFPmMoJlpMHYX6Yflj4iMh/riv9MgIRb6sIkTEB23dQK+o4ZkCnm+6caG3VNFM
+	2f86T90fuLGXIPXdzgbX0+3YcbauWUo+FjHTQFgdaPojpnsn5AZIryTfqLlHBYTG0/GjwgYqWbO
+	vBWd+ZM6rIAv9O5YXv8L3
+X-Received: by 2002:a05:7300:4349:b0:387:5117:e0 with SMTP id 5a478bee46e88-38b2785a3c2mr31815475eec.7.1798481256829;
+        Mon, 28 Dec 2026 10:07:36 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.220.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm33527650eec.26.2026.12.28.10.07.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:45:33 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: christophergriffin05@gmail.com
-Cc: jjohnson@kernel.org,
-	johannes@sipsolutions.net,
-	chaitanya.mgit@gmail.com,
-	fmaurer@disroot.org,
-	baochen.qiang@oss.qualcomm.com,
-	linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ath-next 1/2] wifi: ath11k: reconnect the stations of an AP after a restart
-Date: Mon, 28 Dec 2026 18:45:31 +0100
-Message-ID: <20261228174531.3511461-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
-References: <20261226-b4-ath-recovery-reconnect-ap-clients-v1-0-4873737b2b2b@gmail.com> <20261226-b4-ath-recovery-reconnect-ap-clients-v1-1-4873737b2b2b@gmail.com>
+        Mon, 28 Dec 2026 10:07:36 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	Zong Cao <zong.carry@gmail.com>
+Subject: Re: [PATCH wireless] wifi: mac80211: do not complete association while interface is going down
+Date: Tue, 29 Dec 2026 02:07:32 +0800
+Message-ID: <20261228180732.2686634-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
+In-Reply-To: <4b83e88ca9951c4cebe6d022fbe8ce4973b62001.camel@sipsolutions.net>
+References: <20261226002015.3608893-1-zong.carry@gmail.com> <4b83e88ca9951c4cebe6d022fbe8ce4973b62001.camel@sipsolutions.net>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -109,24 +97,24 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Christopher Griffin wrote:
-> hostapd then disassociates the station, if disassoc_low_ack is set, and
-> it comes back with a new key and new numbers.
+On Mon, 2026-12-28 at 18:42 +0100, Johannes Berg wrote:
+> This fix doesn't make sense to me, why doesn't the assoc-data check
+> already prevent it?
 
-It does so on my AP too, an AX3600 (IPQ8074 hw2.0,
-WLAN.HK.2.12-01460-QCAHKSWPL_SILICONZ-1) with ath11k from backports 7.2
-on 7.3.11 and my recovery series [1]. A WPA2 station pinged the AP five
-times a second while I crashed the firmware, 3 runs per build:
+Because assoc_data is still non-NULL in the window between
+NETDEV_GOING_DOWN and ndo_stop().  On NETDEV_GOING_DOWN,
+cfg80211_leave() -> cfg80211_mlme_down() returns early on
+`if (!wdev->connected)`, so mac80211 isn't notified and only clears
+ifmgd->assoc_data later in ieee80211_do_stop() -> ieee80211_mgd_stop()
+under a separate wiphy_lock section.  In between, ieee80211_iface_work()
+can run ieee80211_rx_mgmt_assoc_resp() with assoc_data != NULL and
+complete the association, which ieee80211_mgd_stop() then doesn't tear
+down.
 
-  without the patch: 0 of 596 pings answered after the crash in each run
-  with the patch: 572 of 597, 590 of 596 and 573 of 597, with data back
-  after 3.4, 1.2 and 3.4 seconds
-
-Tested-by: Julius Bairaktaris <julius@bairaktaris.de>
-
-[1] https://lore.kernel.org/r/20261222215457.2646267-1-julius@bairaktaris.de
-
-Julius
+Checking wdev_running() here was just a minimal way to close that gap,
+though nothing else in mac80211 uses it.  Would you prefer clearing
+pending auth_data/assoc_data during NETDEV_GOING_DOWN (so the existing
+`!assoc_data` check prevents it directly), or disconnecting in
+ieee80211_mgd_stop() if ifmgd->associated became true?
