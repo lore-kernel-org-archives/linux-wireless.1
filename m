@@ -1,62 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798491788;
-	b=nJ0T1OYVZhQwyyxkles53yG/rvA5Uhmq/g5qC+iDzuDGlD2kNXtkxaJubvySF9fZ8jnM
-	 QESr+AIJIga7tdtkws2IuPTz5ql0Y7JgtTzdeiHYWQALBddOijIui00eAbLsEipDZCB+N
-	 Sctlq2wT+xFcPNWnvzmUvtZ/raJxvvb6zwmXNmsM+m5s9BEk90ow8qW4bbrIv1LqoOG/d
-	 X15tipkNZU8r9PgkhuGj6lVZBFSusfjMUm9tiMS59TaxpAEP22mDaE7GxSvC2J3N79Nl/
-	 x836yVms7EhYJGPH2xKn4fck5i1BdpKfYLhVQ/lAJOs847KO2pBWkhrqajYR2IiIRSg==
+	t=1798492448;
+	b=ve6pu8RUeMmAQnb8c1hUCe2jvh3FYXyNlzqw5oLc6NgByzVeDfDu7ntEj/RTiMztDXk+
+	 pJH1je3ACwgXK1QpSkFmZTX+K3ftACQVO793mYnTOvVaWRDIwwiXA1ccPClbwTJBM6/+d
+	 wN9tpbtjOXzxrhi1X/SfgMUBhE3UVlQJYwswQxh9hmu/Bg0ee2Qu9lEG3OTWmAFS6PJPY
+	 ioBuMDptnv8GaTVl00MEtrP/uhclA0YtBdu3VKYaBTS0oXvOhuTwZ+9tldP9y8lVc7CEz
+	 GiMsivMNrikS1IOOpOZK8qc7KVCOxGIHGYMe7tIzyciNXRK+0CEHZ1loASk8Xye6ldw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798491788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492448;
 	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=6lHxB6oYX0x19NoCiSYRrn6J7/tgF/Ua5LGiG+Iit9o=;
-	b=cnWPrwWj2NY7rUXVTPaEuECLU5Zs018l7atA2v87Ymqc5615xq+StIHM7AtmdHAPVedo
-	 8EiVdfqAGUmNie/j39/AlRxn2rMSGe5ain7oYxe+dbMJj3Jzy9wvy5i+H49oTd+xnv4fw
-	 8PblUyVbGpyOyKaXX8HtITAgJb0zMD1CgOaTe0+BIckZ0TAj6SUotbQhiCouijMKPA91Y
-	 JEHJ6K/GvN5EWLDln/BZ6dBtGvieg41UCfpItXk03agU7GaT+84eaZLkQEJ5ekfGLib3H
-	 G+DJCWFd2DhmZNXhw+d5zcHCggwTK8d4tr0Tp+QXKvXTXFsxD+EZxKeYrIbTFXyazSA==
+	bh=pWtdT/XnO3EsDWQfccDgmYxEg6OLlBT8NdNwlGy2OGo=;
+	b=lOJxgATfj1CBPSpzqASVieNGre3OeYfLOAdNA8BttHZxsy58HexpeXj2jlcfRYgLDa/R
+	 LpD9B4mFDeYhVEUM5LKsxLCqHzjnu35V3yj1zrWsSZajbCCjkAbtgnMC+kIWjIgmat0Ws
+	 0ow8N2slCu32m/MjhkaSlJKnRqplDS0Om4tPevNOEqArXl3xIsKepC5aULvjsKYBKrcde
+	 F5Y54jdk0eMSbyAHxc8NQQNx5uEbIvJy93w9Dx87PrhfxC1gKW26HpYaZcEW6I8JyoxLh
+	 B1ooWiZaxau1iAGp2VTT0K0mJBJDUwsGhsD3lQiO86pg3DQgNOZz3m7RL4HZRKYgUDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=permerror header.from=sipsolutions.net;
 	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b="ua/LQwqL";
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzx7D2Q5;
 	arc=none smtp.remote-ip=168.119.38.16
 Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A814606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:03:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4809E606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:14:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=ua/LQwqL
+	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzx7D2Q5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
 	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
 	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=6lHxB6oYX0x19NoCiSYRrn6J7/tgF/Ua5LGiG+Iit9o=;
-	t=1798491787; x=1799701387; b=ua/LQwqLwXgp8LiKoBj7IWR4VO5rC6jXM5CzgDZrVdYbiGr
-	M/+Epq5k42sjdY5aR8oeedFVquEF6bOmVigV3aTeeVOkQIdwnRAJ/xqaJtKEMptfRFvjY1oQhWBsq
-	nvmqxh8xVffYnNb9Ftf+sYETdw/FD8t9ht1K/ca/fX52uUNRClY6/PtbnWPUU8XwfvUQI4DYSp1i8
-	ZebF5RrrfCqCbm0bTgYNClXj/e7Wbk0p9nc5xM7WenKNKQylkkSDSAXMd5mkwgxgdYnIaI9boJ5jU
-	HTJyB6EqbK3qR2eNyMKYRCgiyjrLt/itcN4a/8FVVBDLntkDX7phhgOQ94F5lLbg==;
+	Resent-Cc:Resent-Message-ID; bh=pWtdT/XnO3EsDWQfccDgmYxEg6OLlBT8NdNwlGy2OGo=;
+	t=1798492447; x=1799702047; b=lzx7D2Q5I7TzqqMdl+7WcN+HQ/LQ2i9FOUyt1bQHn5lLZfM
+	p3uEHJx8nuhR4v9S5vrOaoqpwB/pn5Gs7+TnCMtMXvo2+HnfH3NOtlYatqRkN4JJHmtffF807KNQ0
+	H0j5asoJ+oa6s59lazQu9r52rD1fCWI5aaYvGIzIW10EkW8SPRhJTOUQe7/MPqNWUADNSy3f4i97s
+	u2K/xaZfPcWwYAiCPPJkAA8E30ndqOOSlcMiMsWG+U7lFQiDHxL3WoRV7KAV3iL1GdhYgPDJaXKat
+	W35C2l3EVZ4AxWgKe1/VkobhPgAy8fvXZ5kI6/tklBostMgFQ4v9d+Wnoo/pn69Q==;
 Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
 	(Exim 4.98.2)
 	(envelope-from <johannes@sipsolutions.net>)
-	id 1xiHs0-0000000Etta-1U4n;
-	Mon, 28 Dec 2026 22:03:04 +0100
-Message-ID: <9bad9fad17a758c04b914d478a8685086cfe94af.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v4] wifi: mac80211: change the monitor
- channel in place under chanctx emulation
+	id 1xiI2c-0000000F26L-1VBs;
+	Mon, 28 Dec 2026 22:14:02 +0100
+Message-ID: <52c65ad670d16fac6f14bea8fbe2dfe8c4ef1f81.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless-next] wifi: nl80211: handle CIP in connect path
 From: Johannes Berg <johannes@sipsolutions.net>
-To: Nerijus =?UTF-8?Q?Bend=C5=BEi=C5=ABnas?= <nerijus.bendziunas@gmail.com>
-Cc: linux-wireless@vger.kernel.org
-Date: Mon, 28 Dec 2026 22:03:03 +0100
-In-Reply-To: <20261216224559.1079327-1-nerijus.bendziunas@gmail.com> (sfid-20261216_234607_178277_9FB44154)
-References: <20261216224559.1079327-1-nerijus.bendziunas@gmail.com>
-	 (sfid-20261216_234607_178277_9FB44154)
+To: Jay Shukla <jay.shukla@oss.qualcomm.com>
+Cc: linux-wireless@vger.kernel.org, benjamin.berg@intel.com
+Date: Mon, 28 Dec 2026 22:14:00 +0100
+In-Reply-To: <20261215-b4-cip-connect-v1-1-d2e5043f03eb@oss.qualcomm.com>
+References: <20261215-b4-cip-connect-v1-1-d2e5043f03eb@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
@@ -71,51 +69,14 @@ Precedence: list
 MIME-Version: 1.0
 X-malware-bazaar: not-scanned
 
-On Thu, 2026-12-17 at 00:45 +0200, Nerijus Bend=C5=BEi=C5=ABnas wrote:
->=20
-> +int ieee80211_link_retune_chanctx(struct ieee80211_link_data *link,
-> +				  const struct ieee80211_chan_req *chanreq)
-> +{
-> +	struct ieee80211_local *local =3D link->sdata->local;
-> +	struct ieee80211_chanctx_user_iter iter;
-> +	struct ieee80211_chanctx *old_ctx, *new_ctx;
-> +	int ret;
-> +
-> +	lockdep_assert_wiphy(local->hw.wiphy);
-> +
-> +	if (!local->emulate_chanctx)
-> +		return 1;
-> +
-> +	old_ctx =3D ieee80211_link_get_chanctx(link);
-> +	if (!old_ctx)
-> +		return 1;
-> +
-> +	if (old_ctx->replace_state !=3D IEEE80211_CHANCTX_REPLACE_NONE ||
-> +	    old_ctx->will_be_used)
-> +		return 1;
-> +
-> +	for_each_chanctx_user_all(local, old_ctx, &iter) {
-> +		if (iter.link !=3D link || iter.reserved)
-> +			return 1;
-> +	}
-> +
-> +	new_ctx =3D ieee80211_alloc_chanctx(local, chanreq, old_ctx->mode,
-> +					  old_ctx->conf.radio_idx);
-> +	if (!new_ctx)
-> +		return -ENOMEM;
-> +
-> +	new_ctx->conf.rx_chains_static =3D old_ctx->conf.rx_chains_static;
-> +	new_ctx->conf.rx_chains_dynamic =3D old_ctx->conf.rx_chains_dynamic;
-> +
-> +	ret =3D drv_add_chanctx(local, new_ctx);
-> +	if (ret) {
-> +		kfree(new_ctx);
-> +		return ret;
-> +	}
+On Tue, 2026-12-15 at 16:37 +0530, Jay Shukla wrote:
+> Commit 3191dfbf0779 ("wifi: cfg80211: add Control Integrity Protocol
+> (CIP) APIs") added NL80211_ATTR_ASSOC_CIP for NL80211_CMD_ASSOCIATE, but
+> nl80211_connect() does not handle the attribute. As a result, userspace
+> cannot request CIP through the normal connect path: cfg80211 leaves
+> ASSOC_REQ_CIP clear, and the driver does not receive the request.
 >=20
 
-This looks completely stupid. I can understand why it works with the
-"emulate" check, but it's abusing all the APIs. If you don't understand
-it and have to rely on an LLM, just don't do it.
+*shrug*. there isn't going to be any driver that needs it.
 
 pw-bot: cr
