@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.252
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451401;
-	b=IUwlhC197ZyzCJLs+hX9CY2Qx8aq9WR1u6TQq+Et6O5yiKJ/NcHLP9CTPniRYH55TUNc
-	 f0ObxJHbJ3YTkI7d6WsBwgov9PImDKqQjyy72uxvDcSz4xWa2oHGZEosKl0pMUe86hv0t
-	 TrLL93M03vVXlp1y58VZm8Ce4ZmhK2cniZyuc4FGBF2IJAxxEt/JxOhHh0VtK5/hYHne1
-	 ux+JuEQvBWSEmdwhsv8M5nAgL2625d5lJr21Zl4iTisiGy0tUrxiNXbIVm2IRxO4ZPxp3
-	 JX0at6qZE1LamfkxobFxHRRh/dEgEOLwGsXfYiPcximmBcFafd77Z/P1aiZWkn0fndg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451401;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JbHc5xAe/UVexwrRa44JqWBsNaCxu1gNprAErrO0Tfw=;
-	b=DFCf0LJrxBZsb3fhGbdpwv1x/H5K+9+0j3zbrzMIHfTyrI1ljiwjRws+UjcTusgBx2Cp
-	 nWc2+Be+MbyrrNjZMq94B0Fw4FRxwaE4DF2T+WqFsYqfHp4tYY5x+BMj/EYUcV9+BLTMg
-	 SMTF1unZf3AsIqMlPilhdT8I/Bp4IWjoAnVlLa2EfqDuW3P2GJz9b2CZcYHFZOgrw6tVy
-	 Cx5ousfdoM1uUFoNSqfQMiYb9iVsW7bRk9psWBl3Zq/eoTI4HpjrqqC4/mWH04dFwB1vW
-	 +qeG73xgYC6TStN8lZnPo4Od4OhbZRq8DtS+OdMcqpLfQuRoh0kk9yH1FbUxsa5gYfA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LfVjWvgu;
-	arc=none smtp.remote-ip=162.62.57.252
-Received: from out162-62-57-252.mail.qq.com (out162-62-57-252.mail.qq.com [162.62.57.252])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798452417;
+	b=EZbZPkszD53ky7c2PZMvhhmcUa+3R0Y7rOrxr/07cNJzYRJLvn/YMKylsDsm+QIGTX28
+	 rYm9MTx5vcoIT7Aqo3Pj9yoOwAfFcJ5E/L49vxJn8vd/oguEY3lefLCrQqbqj4gbcpcFP
+	 1JF/JzpdOPOfE9KzZtRDarai3Tvi0go23XeNLWzbhL+cLY3NibJ6+szsSnKlo6f8cJ0z7
+	 oCkf2Pt4NB5v3xQ85g3wkpnhgvy3PXXFSOWI8TXhP3F/1UBe26HggRVIF92u8XCf2cPcy
+	 Tdb9EYVLN6QHXYJ2KlTbSJBLn1BtQBiKukIvNpJLfNZWz6eCu5NcZ3ngoWM5sXu72eQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452417;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=c1JH115Q4eAhVdGxJyzzM98RksB8+hOeBSGE0xJM7HQ=;
+	b=p54w3lUAGHgQty/qaULAPlGbpB8TaKPzqSTtqn0fE/mgkGBGgK/tPaI7tPlzgZlUjuwo
+	 /CS3IEqkLWtwZLHNpYjKzfDe27J5InnhQHQ9bmfTlZPVYLX+Xk5RQFmFU3neTl9HjZD3i
+	 pmymUZHA8Nb09aq3NzIWJq5NgNcjvu+3FMMjWQcdgkJuE1rtdfEtc77JMDf42i7s+/siS
+	 ujVEfZLd5MhqZNWczonSXcqT7uvn97CIi/h80blb4p5m64ZhL1rsfDGp8rT6P3lpuKL9Q
+	 0IX2r5t00N6OwS4rQKgqAfvQrI1fwAxo37cDOc0Xh4NYwV4icQMft+62QP2DnqVC7kw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="G7F/H/Df";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.230.70
+Received: from mail-lr2-f6.google.com (mail-lr2-f6.google.com [74.125.230.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E7C8606A31F
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 09:49:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E7C8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9C2606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 10:06:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA9C2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LfVjWvgu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798451396; bh=JbHc5xAe/UVexwrRa44JqWBsNaCxu1gNprAErrO0Tfw=;
-	h=From:To:Cc:Subject:Date;
-	b=LfVjWvguyOoqVvRvC2gizfSGh67B8ODDZDtdXVfaDpQP3PkG8I3masOFSqXf0Bd9B
-	 Ob4vPNj4lBps/0gXPm4f1vloJTJYyhT/ngSEBYfOFNHvZkrnALBwH4D5S2Y4b5PuQw
-	 Wl45vDDOaWTZ+6S+9PvZMTUDfg8gt0BWjhDRvQHc=
-Received: from martis ([110.178.11.233])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id C6D2666E; Mon, 28 Dec 2026 17:49:45 +0800
-X-QQ-mid: xmsmtpt1798451385tas0732lr
-Message-ID: <tencent_7707F3F2AFC576B2B42DFE283974D1DD2305@qq.com>
-X-QQ-XMAILINFO: Nx5J06Esz7r7mVYI1yzXZww80iElwEM41a6lrrH7it+LzGl1CSZpoZrvkytf1f
-	 A/xoasvz/x5O+G6tnkVBOAHcXDMKrejhFC4YX3iLKb4gfQU9N5UKkjx4WLmvFN4TXgsvWFui0v28
-	 fB66009/UaRV0jxr/J/m9Sqm5SqrnAtdOFPVN0WpXpPxXgOvJStTvHFvqdp/jwR0F0lGPH/gEGMl
-	 RQk+nPk8igXBCJG84RMsR4OLwKIeHepKe0r1zaWxSC0R28M4EPjTdGqlkX7Cdu146HhoqkyrjWJD
-	 fKqAoIWog9OBw/4p8cJ0UjuOZ0CBsrFbjccapKmINeimKOPIaBZdtzLoqroOndp+blvUrwZmTT9n
-	 ZiRpNo2+weeWrGzOgtI4YGs1tCOire8OOtK0tkLuScN68rTp4xDZThowVGrVrLSDDyoVWCivZ2VC
-	 51+UuJrgswL9WBIpOugwxtVirTuEK9y46eHB15x8lGplNBsfRlBPDVLWSXMeNB5X6KDaJSz9qvA7
-	 Y/5Vl7SLM49BmvgPPis7ImtaWN9zm522LmyLxeHs035NN48A5lu6NzOitchRvL8RpgNdz4pQy8Pi
-	 ++/f7WTf6drsMbxUdhz1heuiFcEJIXk0dhUB+hrqxzbEbt6Np0s2psP5WGs+thmlFnfH/yF1aSUn
-	 o8QAbvqXb4O6uBcRXjOvSdhfO1i8L4VEKEWKZVm6gMPHYfvvf4RMPWrinu6GWp1DMY+637fkEoXk
-	 DYWvbN+KLF8yL+pBxwEW+aH5vy/I0Q5k4+sLKe3dbRTentrSN842CEC4e5u2gjv6vzPavkTmJDNn
-	 UiITMRSMe9cz9GNgW9cdYEF19RHj5z6iVlCgLSvx7725AGMPOqp1bFF9iSas3b632NdK38L6byFl
-	 sIRlzjXRRhPwl38RpIbmAAH8k01ItNM41/26fisxtK3k6r0kgtvHl/2MKHhmXRXg0Vq4E9NWtWNB
-	 Knyz4UzKWJSgPYovx22BatzQVsbZGAhE0iahEo/DapLqIDCc8VJinHWq9zew00trNvrD/w/H2HJ4
-	 dIawjvNwEH33uZJNZj6cB1FFMjnOowgtmXCC1ogaU57M4EwN32P0BPRIKEUdI=
-X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
-From: Haoxiang Lin <1328216639@qq.com>
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org
-Subject: [PATCH rtw-next v2] wifi: rtw89: don't return an error after reporting scan completion
-Date: Mon, 28 Dec 2026 04:49:41 -0500
-X-OQ-MSGID: <20261228094941.152791-1-1328216639@qq.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G7F/H/Df
+Received: by mail-lr2-f6.google.com with SMTP id 38308e7fff4ca-3c2b628d437so31850871fa.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 02:06:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798452415; cv=none;
+        d=google.com; s=arc-20260327;
+        b=lh/GA6KqgN0MHMNxKI46dFhi3uno/fBFuMLydWWznqEyJKL7gsA+bcnaR69sWGBtdb
+         rw0FKoceu7VjQmrpy3gnfgEqHcViiwEQrzJGji8ehvD4xmd1wlUsFSPq7rsvWZ8IB0NX
+         DpYZgvEiUN8pVVn4PY4iNKLROQ1u54lfwfLsOa5+Y+ywDtI9xQif9B4NJKU5lWZ+NWUH
+         3bBunG6imw4QqSFpYU0MYuD+4elbZSaEqbrJV6gkSb+iYbnO1lGUdeCo0GKJV36NC7+f
+         5bdHzGzVdLaLfJ/Ho8Zg3S/3KlfR/71AWPqkXD8ZBSKHi6tfj2MEC4uyltPdb1GvUaYd
+         dJBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=c1JH115Q4eAhVdGxJyzzM98RksB8+hOeBSGE0xJM7HQ=;
+        fh=IViOGu4n3pQtxOhPbqmikTS/EsSEFEU0oHo3cPswhlo=;
+        b=mgjsBBTepJmmwE5EJrqZ4aezKxgSqqh9av3HPxKZQqPJ/UMVYcbqxU30OQhfMDuTaa
+         J3NIMv6SL7H1vAgUIRVh6ImNsl3YgcBu/fy4sA48MCNhqSDE3bDrUllcBKu0QBPds491
+         lnNzvNkyuacqdN194muSPizBhjL5XSpT40FiKCpSke56kdT5oB2C8fRL7b8hIbNjr11s
+         zOfC9Csayl2hOC6XFrzSTZGpSVyuaeyGvYCf3PvELJp/efZdK6QPutbETvOoXUdHZ1Um
+         UJim1ExY2BuJBQO4x/p7hMV9HwcwRZ2xNUwdSeRfAYo1CH0o7Ha4lFu+cLq3Uvb9Cvm2
+         MUhw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798452415; x=1799057215; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=c1JH115Q4eAhVdGxJyzzM98RksB8+hOeBSGE0xJM7HQ=;
+        b=G7F/H/DfUFhC87HQbi+edB1vcpE57MA0rg0iGzO+xzPbSjOERaNTtiHCKa5mQX6Gx6
+         I6hylEN+aHYBy4s4mNdrnc0dLQNB7jX1WBfCZKizWLxkG63MFDhUxUGUrEENUlSddPDI
+         UK4z3BYwge7yNoqAgfQM4rqMTUXTezQAWdW7qZ3TE3ihNQE7H7qKeK6gDNxLbaHa6PG6
+         MfHS78GW2LsW9nSo6p2OJUh/TF/qXZjARiFBEbpNCqxQ3jFjlyWrgQXTYFBpwjNWLDrX
+         RIk7a6A0xOZyBR52916UVOxuQXlAbb90FeVbcDVGrAaQSKHteNIS4fPpgLF6hs0bcgEU
+         NgJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798452415; x=1799057215;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=c1JH115Q4eAhVdGxJyzzM98RksB8+hOeBSGE0xJM7HQ=;
+        b=GqU18rAhuOsRqr24w9ZJnhr3O+JMPftHUC4kc54fJedRJ28W48dNVa24BB2XSSJe+a
+         PMdC91X/KJO2yn/0TwbPeop2n0TWM3d0zL0E2LV6oHrj7eEq3zYFTti/VFIHYnGxDWiO
+         fgdRwHn1HwUBi4jDa8svbSh24T7QFaL05BgjSTQIZ2GzQvbyJnx6D+W7u3kRHibLql38
+         U41kDYhXipnb2QbP0qMsS8AgWa7FbSwXkSLY91DcFfsuFyDO+2Cw8Phvb3uIM8ebb572
+         pcseN/TmLVIVUvi5/E2BCpRK8NWhFvb9VT+VENnHd4vZc0GQS9/lq+M3KB6gXRBDRNpI
+         AHZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFaan+XLGBTitDjo0SwIX0LzeitHGLa21EE/rwEiJ7TXfAPofStM6yDtB9DeoPaWY+a0sjM1tl+F+L8L+hl3g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKhvi3DkjF5uGDrbhLdF8FbOfYsnEAlGtkd9W1J/WhmEBZ97XQ
+	64fHYMWO+srMgNKswgty8sUodPNLvPaCu/KhoD/MfaLLYw27BEVFo0y/FixrjaKo1nbtt4mlgHd
+	DSgE9C/Vq7nUKfx2jlVbAkE0TYIHJ3TQVbJmYR65iAw==
+X-Gm-Gg: AZFdTZcUGGiQyOwzmBt2CJ24bojLqm1ZXTjIuUL1pYrnS3v3kHb6v9qAgT/Nc6p2Xjd
+	2qM3H1kXdLQs1eIquK/MqRB6lb4QyCu8IpsmN8qxM3dWHNyxtSIxNfAqEmUufaTxJfbBaN/MkJ1
+	PGFyUzs8j+FiT4V5+0vXnWQN6Zj1Ggn+hQleW2qTa3+TTyJBeSl9nhpVeDApi4T66x6sePonKOC
+	cmwAnuffvybp+P0yeSXzZXYJFaDGEY2SyjejIlFn7asPvCXcTD7tS4KdI5fvisgg1Ph0TL4w8VN
+	AfMh2zWUMBrzBlRpmV7/4oEA+d4YAgC3ROAw4JV2krhQk+DC2VViPNiGRj/EiIG/vSrvBF4jc3c
+	/gbLDr/FXT/OtZQlD4CTE9OXduiCddqPyz/j4o0it2RddniU52jZ4SiGQCSty6qif9YA23PPh7J
+	ec6PqmGQ==
+X-Received: by 2002:a05:651c:1987:b0:3c4:9307:e80c with SMTP id
+ 38308e7fff4ca-3c49307e93amr26667651fa.18.1798452414671; Mon, 28 Dec 2026
+ 02:06:54 -0800 (PST)
+Received: from 722389167566 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 28 Dec 2026 05:06:53 -0500
+From: pietro.terrizzi@suse.com
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -75,72 +105,99 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Mon, 28 Dec 2026 05:06:53 -0500
+X-Gm-Features: Aa3M54qYUjKBrMbjIV9NUmjJkO7QzGjPqrBl4Nil5DbWczp9_P4Djd1cEIHI8UE
+Message-ID: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
+Subject: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
+ linux-firmware 20261224 on ThinkPad P14s Gen 4
+To: ath11k@lists.infradead.org
+Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org, 
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>, 
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
 
-When rtw89_hw_scan_offload() fails to start a scan, rtw89_ops_hw_scan()
-calls rtw89_hw_scan_abort(), which reports ieee80211_scan_completed(),
-and then also returns the error. mac80211 drops local->scan_req on any
-non-zero return value, so the queued completion later finds no scan
-request and triggers:
+Hi,
 
-  rtw89_8852ce 0000:04:00.0: rtw89_hw_scan_offload failed ret 1
-  rtw89_8852ce 0000:04:00.0: HW scan failed with status: 1
-  WARNING: net/mac80211/scan.c:468 at __ieee80211_scan_completed+0x2f8/0x360 [mac80211]
-  Workqueue: events_unbound cfg80211_wiphy_work [cfg80211]
-  Call Trace:
-   ieee80211_scan_work+0x152/0x680 [mac80211]
-   cfg80211_wiphy_work+0xce/0x1c0 [cfg80211]
+Wi-Fi stopped working on my ThinkPad P14s Gen 4 after updating
+linux-firmware-atheros from 20261124 to 20261224.
 
-This happens when a scan is requested while SER is in progress. In that
-case rtw89_h2c_tx_and_wait() returns 1, which mac80211 also interprets
-as a request to fall back to software scan.
+There is no wlan0 interface, and boot fails with an MHI timeout:
+  mhi mhi0: Requested to power ON
+  mhi mhi0: Power on setup success
+  mhi mhi0: Wait for device to enter SBL or Mission mode
+  ...
+  ath11k_pci 0000:02:00.0: failed to power up mhi: -110
+  ath11k_pci 0000:02:00.0: failed to start mhi: -110
+  ath11k_pci 0000:02:00.0: failed to power up :-110
+  ath11k_pci 0000:02:00.0: failed to create soc core: -110
+  ath11k_pci 0000:02:00.0: probe with driver ath11k_pci failed with error -110
 
-The scan has already been reported as aborted at this point, so return 0.
+The failure occurs after about 20 seconds and is reproducible across cold boots.
+A full power-off with the charger unplugged did not help.
 
-Tested on RTL8852CE by requesting scans in a loop while the firmware kept
-restarting. In both runs 15 scans failed to start: the unpatched driver
-triggered the warning 11 times, the patched one never did.
+Hardware:
+  Machine: Lenovo ThinkPad P14s Gen 4
+  Product: 21K6S0A00C
+  BIOS: R2FET71W (1.51 )
+  Wi-Fi: Qualcomm QCNFA765 Wireless Network Adapter (WCN6855 hw2.1)
+  PCI: 02:00.0 Network controller [0280]: Qualcomm Technologies, Inc
+QCNFA765 Wireless Network Adapter [17cb:1103] (rev 01)
+  Subsystem: Lenovo Device [17aa:9309]
+  Driver: ath11k_pci
 
-The issue was located and the fix prepared with the help of an AI tool.
-I reviewed the change and ran the tests above.
+Affected package/firmware:
+  linux-firmware-atheros 1:20261224-2
+  amss.bin version WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.45
+  sha256 of decompressed WCN6855/hw2.0/amss.bin:
+  3557a7dd8bc800dd844f06d7b24e31c091d9d7ea0e3bb96161adf0862a755de3
 
-Fixes: 895907779752 ("rtw89: 8852a: add ieee80211_ops::hw_scan")
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Haoxiang Lin <1328216639@qq.com>
----
+Working package/firmware:
+  linux-firmware-atheros 1:20261124-1
+  amss.bin version WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
+  sha256 of decompressed WCN6855/hw2.0/amss.bin:
+  e12b23ddc4b8d2d2a10a651a5d6fdcd00f60fcae884d2cf5dad17627211fcdfd
 
-Notes:
-    v2:
-     - use my real name in From and Signed-off-by
-     - start the block comment with an empty line
-     - keep rtw89_hw_scan_abort() in its original place
-     - collect Acked-by from Ping-Ke
-    v1: https://lore.kernel.org/linux-wireless/tencent_FC6D014AD7E21F922716693D743059FE2809@qq.com/
+With 20261124-1, the same machine boots normally and reports:
+  chip_id 0x12 chip_family 0xb board_id 0xff soc_id 0x400c1211
+  fw_version 0x11088c35 fw_build_timestamp 2024-04-17 08:34
+  fw_build_id WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
 
- drivers/net/wireless/realtek/rtw89/mac80211.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+The only relevant firmware change between the two packages is
+ath11k/WCN6855/hw2.0/amss.bin (used by hw2.1 through the amss.bin
+symlink). board-2.bin and m3.bin for WCN6855 are identical.
 
-diff --git a/drivers/net/wireless/realtek/rtw89/mac80211.c b/drivers/net/wireless/realtek/rtw89/mac80211.c
-index aea0627..e4cad96 100644
---- a/drivers/net/wireless/realtek/rtw89/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw89/mac80211.c
-@@ -1354,11 +1354,15 @@ static int rtw89_ops_hw_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
- 
- 	ret = rtw89_hw_scan_offload(rtwdev, rtwvif_link, true);
- 	if (ret) {
-+		/*
-+		 * This reports ieee80211_scan_completed(), so don't return
-+		 * an error for the same scan request.
-+		 */
- 		rtw89_hw_scan_abort(rtwdev, rtwvif_link);
- 		rtw89_err(rtwdev, "HW scan failed with status: %d\n", ret);
- 	}
- 
--	return ret;
-+	return 0;
- }
- 
- static void rtw89_ops_cancel_hw_scan(struct ieee80211_hw *hw,
--- 
-2.56.1
+I compared the two AMSS builds:
+- 3.6510.41 is eval_v2_TOQ/HASTINGSPRIME_V2/QURT 03.01.27.06.00.00.08
+- 3.6510.45 is eval_v1_TOQ/HASTINGSPRIME/QURT 03.01.27.06.00.00.03.
 
+The regression is not kernel-specific: I reproduced the same -110
+failure with linux-cachyos 7.4.0-6 and with kernel 6.18.69.
+Downgrading only linux-firmware-atheros to 1:20261124-1 immediately
+restores Wi-Fi.
+
+I found similar reports from other ThinkPad models with the same
+QCNFA765 17cb:1103 / subsystem 17aa:9309:
+-  https://lore.kernel.org/ath11k/5dB86jzHVaQqwIvjc09ZUpVcHfGi-VhnA3-BG9aVipSRjds4HXSgKpXZmQFj2cgkay70XfH8QHRcna6HSrtUjPfMCdjYQjlp-m46RGIP5VA=@proton.me/
+- https://lore.kernel.org/ath11k/my4n94fg.4a2d8c5e-9d2c-4544-ab3b-13b317964966@seagle.sh/
+
+This appears to be a regression from commit
+d2f64dafe28f275d763e086463968ca9ee4b05c7 ("ath11k: WCN6855 hw2.0:
+update to WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.45"),
+which updated the generic hw2.0 firmware to 3.6510.45.
+
+Workaround: keep linux-firmware-atheros pinned to 1:20261124-1.
+
+Happy to test a candidate firmware if it helps.
+
+Thanks,
+Pietro
+--
+Pietro Terrizzi
+Platform Engineer
+
+Contact me:
+pietro.terrizzi@suse.com
++34 678 18 27 77
+
+SUSE
+www.suse.com
