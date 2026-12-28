@@ -1,124 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482260;
-	b=SWbdgNFmL9e6WKCo841GdFM2KLW1xAVnRsVo0LkidsMb84vraCIzwPIOplBiKxu0JwXi
-	 +HIviereUxZhcL8xvTBlC5GtpR5M+9JCj8aAuRQnztTYMmIyl5+nrZqlOXA4njCBjdZf4
-	 1YUVqtFcTZ0M9VCKsrDYymMNLFHjlPk9GWeQZb8D9+eE2kM/JHn8IMb613UcY/BYE08ly
-	 eU/wT+aXb7dD9TJTsdrqTyNXqYZG5mwtg99mrcQ/Oq3QNk5BhqBDS8woYoAK4h8iPngWV
-	 p0dQrbuBSQy2DZ4KFROgSHAamQMduJ6YDYl/yeQ8yTgrrGd8A9rfEqhPKt24Gjx1/8A==
+	t=1798482401;
+	b=F/lkjfH8IfSeiWVLs0S9WIOboqm9FH74f7p2AWY6Q8SXcH+4v9KYwb26AOH9fACHCJX+
+	 uak5B8n34EjJvxYttqgMEOdIRfx5rIp6La5Jw9jhICR2WaFepgPgdf9pAL94Fblg1XRk0
+	 JemyGNS1e2dT+zONZJVPZ2CBATvRkdGmryA06iMbqrG0CXrIR80suKFmN8eMYKWJoFscx
+	 VeDhJ99B64iehR8aiL34eY2EhKeK8ZHOKjArFEcUyqJDSqWZVi0COOSZhrMMLXaLumNUu
+	 Ar9jxbQznei6r4sbFg+tGRpm9PqWkZFxZ2Ad0ZsQUF3mnsZ+Fp/hMrJh1PhST0OEbqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482260;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FSWK3m2FT0cUtRZ0XvwkoNSaQgcWCNc3R88xnIDz0JE=;
-	b=M0qBw5F6kQkeRAsqZTJr+qOqdYKXDpxR3tNuvwWico5q/OJzHXVO62zSntinsZ6rSl2j
-	 bELfOO1RYXCoOm6Qg6uIpI7Zf2Czww8bSR6If1Jcqg9832U+irYePklvlsEgAVYo/KVER
-	 nLMaKzhxrQDcaMqJ+aDeh/ppyNxTNpNvwoYRhdqhKefjoWp9YS0rMGEfoH6go0gZQP5nU
-	 Z+z74/UMiswI92jy0R4OOXmQvCEkjBJQNN7qzE80YeZB26nIax2ImQg+Aju+RVf03Hc6p
-	 km3UU49qsrCNo+Vmh/YIn1lzVUhN8m4d7vmr+bfw71xt/VLU339Zybfd8OtkDmDTaxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798482401;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
+	bh=OTJcdRFz68bOf9aw5F9IWatsgReGiagwG9dh9YgGvIg=;
+	b=f2E93LJVyJfjtumqGWt2YQkpihVNlRWNGrT6O0Vr4hpV3Uqdg/Qhj1apyGgUroYdxjR2
+	 SdFdNe1DPqn9281HfTSPbVCwJFCslLt+79SVHXK8KyV8bWnR0GFkPI86a0WJ2oN9VRLGI
+	 h72VUUz1lm62obk0gS6tJbbjb21jxUDSvHNZgZka8cUALDOYJk8DRcFV7biwKlP+QERO6
+	 Py//Ei8Q1wvEoOrFWChJbkIp0YWSuZilqh4qT/hlRTqTqH4YBSBaB335MF8eaNkXrF7Ha
+	 Y7a/NtAOPyN3CBz8bddUcS6+WM2GhzcIGr+H8AZTWdooITGGuqBeky2+8KG5/iJPeYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rwR7SueP;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QjGSNvIF;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 629E1606A335
-	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 18:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 629E1606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E77606A31F
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 18:26:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63E77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=rwR7SueP
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6de557d8bbcso722650a12.2
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 10:24:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1798482259; x=1799087059; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FSWK3m2FT0cUtRZ0XvwkoNSaQgcWCNc3R88xnIDz0JE=;
-        b=rwR7SuePQZDhQuzdB5bAdvtaDFV8XxSd2255uySVGkeYrSaMXFJe1MTu1zUvyTYjun
-         mReOnY3Xc0lymrpBFPcLv0xco8jYPKn5kM8i/tIhLOuOJDAvUdKetXE9gZl5g7X+s42h
-         zk35yRKU3DJ6NvD7ld/NuDmB7MpTti4Oy4KKoAmm3vxCxA5zG4oqkd3Tgj4vmoE0fmGH
-         IB7uTG6D7K9pSqFWj5e+gi27S+mWdRS07xHa+mluRI4o6H3JJRnbAhk9wBzuPUBGCs4v
-         bBUk4BUE533c9j7fbUcf+yosbSOuUvQvHbU96oLBXPToEfalT6Odp3huR2eAzwfNzN73
-         ruCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798482259; x=1799087059;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FSWK3m2FT0cUtRZ0XvwkoNSaQgcWCNc3R88xnIDz0JE=;
-        b=Pz68V+75kllZRrAybzBbRiplecZ51BsoobklWF3mag7hjbr8R3WCrJbrd+yaeidZ7L
-         9UveYISsuyfyG9uvsKeOGO8o22XG3HMYwbAvkAjaZFd3Qg1P05/EQJaMY4D6QjHUSCkR
-         51BK7cr9/SD5vF9ufmV8jHKIIO7uElXgMNwgwOtRRBqLRaDB65jTIoMmoF/mN7J8x4Eq
-         9LTKNYyFapgr3o8SSTnc+It+ShekDTiBjEPOLFcFJ7aTRx/yERo/8n9qN4Tf3gANLDB0
-         Q4pbOOjdsj5YUBnqShV7XFvO703AmOAKqX7M7YYyMxZmke63P20UbCEdo2L74t69X9zf
-         3IaQ==
-X-Gm-Message-State: AB4q+uHJhVfzK0q4ZB3GHI7OLXnMYZ9jDZWjuXbszbFWCBjAKTCElHHG
-	hFrfjyY9m26nSlF1QJOsgKs8hujpDLiaI24TV3lLuxIp6bvUUi0/8vQajbpZtVirjA==
-X-Gm-Gg: AZFdTZdxz9lzDAXRqeEid03mFJVXuvde2UCk9xwwswvlLvLSHlcpCEBP+5cPxXi5G4I
-	dBs/NoanXELeKgsj2jcsLt38ldqmzpkZP9bRPqBpZXIY1UxnJGG6ViwDP3YSbwYzXqiZXCLfVs2
-	ZTnGYFM3Yk8Fp5DIqk0Lz/Iaefk3Hs8AtFQRJQEUxmOhLtIUYOxxgzfmfEUCRi8d0LnxEfqCthT
-	+H1waEW/jvotLMyS9baC2GbvZjbO1qnFb5xrwbcJBbVl5ru/ZxjlUast/DcCWTkYf2uVI5BfN2h
-	6I6319MNs7u+ah8aKts4qw5BRO+oznTb7JoB1bvQJ8c5hdbbZIfAAA6HcEYoreLOQCwS9K+2fuW
-	lsainJASyhHuPBtl0Tpi9OEP8EpBCbyzKmGdGAJcS2sj7JarrvU+0uV5r0z+2d87WIhJOHno/f7
-	yPbxT/FRSV15q04RwwX8+Od3YDwq8W8JJiCGJi9FGxF1UEHKD2pn3jJB+gXIZ4Ewu0TV51CmBM2
-	kr+q9kMDXGhTXHwj2UQmJaw+JfPfAAFmjokT3V1Hu8LvP4m25LxNqs5ylf+qsiLcPWa3pFm5XPA
-	OgxUEea177eMfSYGgB8owZh13OZAK/LRYg1VEAtH4nVUrL3jc6NKnc0497P7+aIppbrDv5J51jQ
-	jWUdodOZwO4YuDYpVa1BK5YejqDyzXrHlkAydGwVcDR7D3ZdCk0T4/hAtsSG7wK9FMsn07W9MuK
-	GEs4nWd19epHG2lRwfVzefpgybU6wjCzhxA2vu066sHajRUo7P0RrCMGLvFSl64zIyKz5fu615X
-	RKzbwBJWnP4ErlsO6ujtTbKbOoePb1nXg7tuUITKZkc8BdtEReZZ80ZA3kstIfEx/TGzlI/f/Zr
-	zBSvbr29A3ZGW9lP/knqKTqeRXHbGQ2I6kiFfKJyN4oHfys6hE4VSx7rUzOANw==
-X-Received: by 2002:a05:6402:2423:b0:6d2:8b03:9c60 with SMTP id 4fb4d7f45d1cf-6d2ff9c76c7mr10436197a12.17.1798482258605;
-        Mon, 28 Dec 2026 10:24:18 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd951383c.dip0.t-ipconnect.de. [217.81.56.60])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3cc504376sm5433344a12.3.2026.12.28.10.24.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 10:24:17 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: jjohnson@kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=QjGSNvIF
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 267ED240101
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 19:26:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1798482392;
+	bh=OTJcdRFz68bOf9aw5F9IWatsgReGiagwG9dh9YgGvIg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=QjGSNvIFA+mdgXI8LbBtrAGqAPwstUa3GrMJSaPyKCdrFBNsy7/bimW2TMv8BIeRO
+	 UCs7oBJ4N2djNgmpCxliggrgvBpwG4keUZbZ5BeSR+wTk7ZQ3xU6H0hkY0+Dt/PukV
+	 /iyv273nojylHjkP8EFchAvuADND7rXz186TqaeckFJAib7a/jp/pIV27rzQAEQRoJ
+	 4pjrNeciIBO49oxHlQ2tTiEPeqlBAx3aaHINaommpDErp2fp3i+/qCAjEFIb/gfgzH
+	 voLKhzcLRZs3NMI/guG86y27NNi+DXj5XVDCq4PHTjXgpJEyc5p7AIPIvhnwrexDwO
+	 LuMZX1gvFCa+Q==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jylCh2MPxz6v2K;
+	Mon, 28 Dec 2026 19:26:24 +0100 (CET)
+From: Nick Hainke <nick.hainke@posteo.de>
+To: Johannes Berg <johannes@sipsolutions.net>
 Cc: linux-wireless@vger.kernel.org,
-	ath11k@lists.infradead.org,
-	ath12k@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	baochen.qiang@oss.qualcomm.com,
-	rameshkumar.sundaram@oss.qualcomm.com,
-	vasanthakumar.thiagarajan@oss.qualcomm.com,
-	karthikeyan.periyasamy@oss.qualcomm.com,
-	aaradhana.sahu@oss.qualcomm.com,
-	praneesh.p@oss.qualcomm.com,
-	sriram.ramachandran@oss.qualcomm.com,
-	tamizh.raja@oss.qualcomm.com,
-	kvalo@kernel.org,
-	john@phrozen.org,
-	quic_mpubbise@quicinc.com,
-	quic_pradeepc@quicinc.com,
-	quic_vnaralas@quicinc.com,
-	quic_msinada@quicinc.com,
-	quic_ssreeela@quicinc.com,
-	quic_bselvara@quicinc.com,
-	quic_jouni@quicinc.com,
-	quic_rgnanase@quicinc.com,
-	quic_cjhuang@quicinc.com,
-	quic_mkenna@quicinc.com,
-	quic_murugana@quicinc.com,
-	vitor.soares@toradex.com,
-	aishwarya.r@oss.qualcomm.com,
-	reshma.rajkumar@oss.qualcomm.com,
-	ooonea@gmail.com
-Subject: Re: [PATCH ath-next v2 00/14] wifi: ath11k, ath12k: TX completion and peer lifetime fixes
-Date: Mon, 28 Dec 2026 19:24:16 +0100
-Message-ID: <20261228182416.247483-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798032364.git.julius@bairaktaris.de>
-References: <cover.1798032364.git.julius@bairaktaris.de>
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Felix Fietkau <nbd@nbd.name>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Thomas Huehn <thomas.huehn@hs-nordhausen.de>
+Subject: [PATCH wireless-next v2] wifi: mac80211: apply the rate mask to probes of rate table drivers
+Date: Mon, 28 Dec 2026 18:26:24 +0000
+Message-ID: <20261228182612.20564-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -128,22 +68,51 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-Julius Bairaktaris wrote:
->   wifi: ath11k: send the queued management frames of a removed interface
->   wifi: ath12k: send the queued management frames of a removed interface
+For hardware with IEEE80211_HW_SUPPORTS_RC_TABLE the rate mask is only
+applied to the rate table. A probe rate that minstrel_ht puts into the
+frame itself is not masked, because rate_control_get_rate() returns
+before ieee80211_get_tx_rates(). ath9k sends the probe at that rate,
+and it shows up as the TX rate in the station dump.
 
-Please do not apply 13/14 and 14/14. The others do not depend on them.
+Apply the mask to the rates in the frame for these drivers as well.
 
-In 14/14, wiphy_work_flush() first runs the works queued earlier. If one
-of them is ath12k_scan_vdev_clean_work() for the link that is being
-removed, it frees the link, and ath12k_mac_remove_link_interface() goes
-on with it.
+Tested with ath9k (AR9280) limited to 6 Mbit/s: 465 of 3000 frames
+were first sent at MCS 13-15 without the patch, none with it.
 
-In 13/14, flush_work() can wait behind reset_work on workqueue_aux with
-the RTNL held. reset_work waits for a restart that needs the RTNL, so the
-removal hangs until that wait times out after 20 seconds.
+An AI coding assistant (Claude) helped to find the cause and to write
+the patch.
 
-Julius
+Fixes: 0d528d85c519 ("mac80211: improve the rate control API")
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+ net/mac80211/rate.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/net/mac80211/rate.c b/net/mac80211/rate.c
+index d74413fdaf06..2e4a9368fa4b 100644
+--- a/net/mac80211/rate.c
++++ b/net/mac80211/rate.c
+@@ -958,8 +958,15 @@ void rate_control_get_rate(struct ieee80211_sub_if_data *sdata,
+ 		rate_control_send_low(NULL, txrc);
+ 	}
+ 
+-	if (ieee80211_hw_check(&sdata->local->hw, SUPPORTS_RC_TABLE))
++	if (ieee80211_hw_check(&sdata->local->hw, SUPPORTS_RC_TABLE)) {
++		/* the table is masked, a probe rate in the frame is not */
++		if (info->control.rates[0].idx >= 0 &&
++		    ieee80211_is_tx_data(txrc->skb))
++			rate_control_apply_mask(sdata, ista, txrc->sband,
++						info->control.rates,
++						ARRAY_SIZE(info->control.rates));
+ 		return;
++	}
+ 
+ 	ieee80211_get_tx_rates(&sdata->vif, ista, txrc->skb,
+ 			       info->control.rates,
+
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+-- 
+2.98.0
+
