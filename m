@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798541343;
-	b=30Hx206CJM0xypOK8ZCkD8n1z1kPVOHQnrZWkL4z7d6/zNn8rPcdMauvR/x4F1JL1WmS
-	 HDwAAEOUFDUUX/3WzO26bYKqtCRMiH2SJi4aiWsoJ5L9by9nRt89w3nmJl8ZIleror4J4
-	 mBDzrUbexORExpTdtX//RyXjRhrDs3y/P/4l3XUYpMkQR/7OqOFEK2//6aKdMJfECN5S3
-	 v85GrUQ8ANH+itYJLg8sauT89O7TjVuU/UkGx7ytQWfCFwiHLgpPi4E5htJKSV6SuceoJ
-	 5P5HimTgPlGeMg2c8pTqFy4OECDUVCqgbJxc1ZIBgHK6y8BylC8FO0VLGWJh7GlOkGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541343;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798543338;
+	b=NiBGAG4pykoNWVINE5fUF9aSQADC0EAs+9WC8ykzmhOe7ZyDnUg95oLGX/RuugPB82h+
+	 tSDw4QvktTquJkgAtDbhqhkJArWyjS2EvCPFwB4LTIOIQe6JCwjecqAKyU317n0Cjgj4D
+	 mAKdIoctYfimPZbxoxZ1WO/fmlWYPORm940bjL6t9B9UNpqV+v6WlMApGTrhnjSpDk6p7
+	 mK2cUsXgQHeVFrcuJKK9meLFSalEn6ed/eKiVmp4hbFxCTt4VP+UJIP7SijdzEa+Wg5FA
+	 /iOesWhsiJu8EdjP5hkKNedWGuWPvFGeKrppbBCadUkZcGdm7CmpO2i1RQ4hKX6TU9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798543338;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=X7YXWtxcOeXrjRGad3ECYEgttdurpyEWHkiQFJ8bKkg=;
-	b=h7RjCoUY82q2KDBrmQzaZlvT/EJrvvQJG0xqSofqfh/XENnNBGR5BIoetR9tgt67G/+I
-	 /OASY7BkatwKqxjFZlrOs9UIT7WQwkhq0moLPr1YfnkVivdF0vIuwNmbndckIEdtrueot
-	 ratmsOAwYCInQeSJZN/yOv3hvauJ6H5r5hbWQI1bzXaD6FZ3XNV9RlVbfqyiJA8TbrdDm
-	 ogLvcyZQijZLzJNl9W0y4KxcUyJ6l9Zbx3r1OEbhFGPnZLDukKGnBxO/KcXt6xmrMxy3Q
-	 pl/D6S1+1Xn1zOW/lIF6XaXqKmvfhTo/TZKSQrpQ9S+eqdLXuHMVSbN1b0MZWNCM7fw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Gw32MO1xDtpU7XI1ilnRQ3ys4Q2uoFywe8Bze+R0/eg=;
+	b=1Ewyofi+x1irsSaam6MAAjwwQt0DvwP4L7vD0hUvEfTs7OO57FAfih1Veasg9RG0vPKd
+	 8GHJd+z42CFmCrMcvCY9Y5Ub2SfntL8sb00tZ7hTugshAeUGhu4CbUQErYkfeGwueiLsh
+	 V4TT9mtVUI1mpQ73uFo8mxn9Rm6IOMUZ2DVQ9J9kvar1xFlTOMMYxMAGn/epTaCJhigkV
+	 huA5vYadaGtGUlPWbIPCtyQBYsrtQ1+LR/wZt7oJBPzp+jwvm8ZHcXywE5ZEdynl9Ws7r
+	 EXqnIrP3fRKMfXIijueB4zk07ndlb3EW0PrLXLWAMfeoBrgr/d/4W/bBpDajMAX49zg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9Ccp6fN;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTEK52Wo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DFD606A330
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 10:49:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DFD606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46CD3606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 11:22:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46CD3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9Ccp6fN
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so2988119a91.0
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 02:49:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JTEK52Wo
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55ece5e9717so81507711cf.1
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 03:22:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798543337; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MXGu6XHPWzl4/tWCh0YdsLzl/sHZAQpNHphBrP+lX5MH+5eXQ2jZbzWBPBJPgawv9v
+         OVE3oYjY6Vp0Q/GPiVpHcMSNcpcc1AZFiNeDHIY6tdOA0egEoihIoNKBNgBKVyOxHfy+
+         9ffTfwXsrjqtBuxOCDFKkS8debaysEegpcdwLjShSxI5ce+UubuAc/GzS65Rhj3nokeh
+         HxSvHIelsy+6lrC+A8EAGBKGRdYH2iZPShFO8/ydVRCqohuVS9hHvpZuQ68RsRQebfEo
+         G88T7yYYeVyPR+6xqhu58VAou9qv2wrrsJz2ATF6U0Nk2Te+P1DF5MWRT/QySN30rqzA
+         o/lg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Gw32MO1xDtpU7XI1ilnRQ3ys4Q2uoFywe8Bze+R0/eg=;
+        fh=dpvO6WP+0fZNAXJP7+qMJEFH5sW9MLINCRL0Bx1Ow1M=;
+        b=N7bS/jV1DW403q7ChiFwyu6vUne5iKzXehk1nai2HrC1sOqWz2e/lTk9swVE3x4iFl
+         aey/55N/g7T7I2SaiMxB7S6YZ1PgPe8dEesWdxujxiJaGgAgxjU+MS4JjDzCuAYkiK6B
+         8/SrMHCQp5Gq2D10WlxqP5upjWqXuySthRVt+VKPnMLTwl8JlQbJkwOWdEECMhuvQs1C
+         dXg8oYIGonKGvOU4+I2GQgD0+S1R2QQUw18Ed8eHePCkcCl1BPxZ2GIT2elJb0x+hq7Y
+         JF90MuFfHvmHfH2tK4pwdctzw17CWwv9gS81IboP1vZPC7DDa+dQfYlBBN4jdgK8k7rg
+         80rQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798541342; x=1799146142; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X7YXWtxcOeXrjRGad3ECYEgttdurpyEWHkiQFJ8bKkg=;
-        b=u9Ccp6fNOl6lDhWXLuy9bm64yQ+QjnIpK1//Tu6ktVAm2+WcheA7PTVIvy5Sys4LVL
-         y82JocHQQMvs9Af6WLCZwubbdKAnUtmwmGxvwEtH47/WRsTKaccVCeDx45dtNNpYwrs/
-         hdPS6kW4+uOTnQeV1QiBdfVrW3idTfhONiDd6G1pOPb5pW9O5Jb3Kc7DoSTJBhfqjU1Y
-         ZqajidoulBI98oLrniVaS2UGtevK4Ou6/Ms3LkbTX05d0FJY0GjC0lI2azZMzAVygFoe
-         ks744Xflxro4hDuPI9vXhHDpWsQCnNdeeOV3KmSsF2zEfLqOq8yipy6xYGzwrh39KRNE
-         wI7Q==
+        d=gmail.com; s=20260707; t=1798543337; x=1799148137; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Gw32MO1xDtpU7XI1ilnRQ3ys4Q2uoFywe8Bze+R0/eg=;
+        b=JTEK52WoHdQFYu5cUnauHZHYL1Twqz10EbtCAHQ4E3Tt88xIqbwarMaE++j0CN8JD+
+         QA65HSCVMv2TcR82lZm1G8WdZHYIRKskAgoJqFmZsfxuEIHV+oinRD+b9IByvtBZp4my
+         oywBgiawGXPuBZxK1qG3M5b3U/lejADxj/bb8uXIJvwBtW1txMvn6P74vD9wm5YShaT6
+         /AwjGTPxpxYeZd4JjTJ76B6XLSESFyOISsF/WLDiaG+NxOIXbofhkknwAngpIMBKQpDQ
+         NnhyPJNJYbAudmVupyWFuDW0uN4jKkjHEi0osK1lX2hTDVd6uuxPfqEmrskpQ9M/QHNZ
+         cnTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798541342; x=1799146142;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X7YXWtxcOeXrjRGad3ECYEgttdurpyEWHkiQFJ8bKkg=;
-        b=EfoM1n14/jQLvhaaRWicekr2hQfCmmUOM5nVWYNAIYpPy7qztbOeG31tmDOkbPSRxb
-         SbT1OtnAVVdylJ08pyLETjggjdVWd7VBfYuIjAHthqWEt2zSKzYXt/K8WXv16AedWVb1
-         lVCh+3MUdfWHU6JVpZ9wqRh+GdnI6ZAY/1ruCH3IeQTTC1CrDrzWoC4AZ2rbX3QViaG5
-         ZW4YGJjHnGws0feSW/FsRW+hNL/wrBE6attwYnNfsajcRhA6WQR8d46yNCbMRMv+ITO/
-         YZNNGeciPca+qX/64Cqi2QDahTzXzKpxDJxE5Gi4oQZ6/3mkZow5W382vu4KbxEGqtrP
-         nj1A==
-X-Gm-Message-State: AB4q+uHAICZv3efRjnB9eUlZDFRh4HyJa5e/oK5ShPWkpRJw2XgAyxek
-	oWIESHRceWJhRWGYVIKfjvsUBUeTXm+rGI8wrrRm+v5DQvchECeCvx43
-X-Gm-Gg: AZFdTZfEYUK022UDKmtO2SnWQm9pej4dPLdYoUllsss9abVW6g/l8CVoqp7yNnUnmpb
-	QfK7X9GSSsp8iazVj6dr//62HkLO8cpTPiCcGLT1BJELgCzS3nCbayFGg70NIyq2gEu05lUryMR
-	cwmVwtcKZogFhrfG5nTX9wlfQsOA6+h/j6i4N2jHniW3cuW6i6m/KltoSf9gcRxDLTvZ5JL5Qry
-	qK7qvFAU+B6z77bTUtIFq3lL9QpQtVtqBEGB/bMo9j8OzO89F09UqY3VV8NX2hosXEkqaGDkbUl
-	izVrIQhj0wr3zNLwvanQHOSGl9ZtR7/utWYhSPdYToKtI+3Fb/pCPVXKOj67jfQEsZKaHddXLzl
-	ItmeRdFal/IlHll97BsEbO8uEoaNfSV1YtsUZIIiNi7Ep5Zx6Bga1Tunn8/ulIF8eSWlc3GyuV/
-	ndt3WjFsxGdnbPvwbF0LWXthbHyHk8EZwfTpnWGOS2DkIOVJCTtlQJkCnt4qUWH6WHwagM0i4v5
-	rsAebGH0IdQ9tAyaDbdshyFvLrujkgOIc5xjHdlZOo8/RETOgPS2XQeflOPRgngTJlg/NDYJgNP
-	eUiuZquc9hTXUx0lKILLA+4UaC7GI9YB2WrvvdOXu5Ym0gWcLfV9wSmGRNLpN+2nP2sLAH/4NYA
-	=
-X-Received: by 2002:a17:90b:4407:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3bbbb7d1fb9mr17412688a91.40.1798541341744;
-        Tue, 29 Dec 2026 02:49:01 -0800 (PST)
-Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm52511568a91.16.2026.12.29.02.48.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 02:49:01 -0800 (PST)
-From: Zong Cao <zong.carry@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org,
-	Ilan Peer <ilan.peer@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Zong Cao <zong.carry@gmail.com>
-Subject: [PATCH wireless] wifi: mac80211: invalidate beacon CRC when ML reconf adds links
-Date: Tue, 29 Dec 2026 18:48:57 +0800
-Message-ID: <20261229104857.508147-1-zong.carry@gmail.com>
-X-Mailer: git-send-email 2.49.0
+        d=1e100.net; s=20260707; t=1798543337; x=1799148137;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Gw32MO1xDtpU7XI1ilnRQ3ys4Q2uoFywe8Bze+R0/eg=;
+        b=ivVnYLhjiKdxrcjgy/aglr10wWyGI2FsBeZBMzB5piBCE59181DBJVSqlL4sfPrgGm
+         tD6QwTogAP2Yw1f4Mncc5IHEPlemsFBS+xM29Qbel9glgOvevMQGPnzGRh1MacRDcUcd
+         QFky+7yLlfYQ6CNNnCTS+ELBvGeT8uVMinAlY2y5MehZB89eGAPAMJ/CvlsNhsEh4AVt
+         wXkIpxOVYAqf4MkgS9C58yAR9IP+67IviPvA3oio766RAdmYaG+fmjDcfn0NlgsAcxkW
+         8w5OGsa/3z1/KRnE9TMMdNVryJfF/pVSIcJ4doB6xEwy+rnREYFEqtdYc8bO0g/tGPOP
+         Fj0Q==
+X-Gm-Message-State: AB4q+uHRYaQAOXmXIeKcjU0Y6J3c/c+m0YBtEHLDhFr0Plu8ybCdc60s
+	2O27jZKe04CGiUXtTB9+poMmd3yVGDPUJ7DjQshzcreXcRfL5Ws0N15Jh/f22iIjdb+W0jxYX7v
+	w5BFqTgbCouXsg2prf22i1ThyCp++bzo=
+X-Gm-Gg: AZFdTZek6XRxEZ/Gt7F066O/MWQiZsQWYvKx88j1rWAEPBhR4xGWi41Nb+yW031lYbP
+	e1Q6scFPxmNI3DOiXNiap99YTuXPJtGM811YRSnSIm0/oQxFSzo5wttVGelkqY+SscLMe9XNq+3
+	YG4V6Egws1qk95MpjCAlBzLzYB290FSc5GDyDeAdbqm0CSP/3z9t81GjwmvGaDrYaiktsO5Pnfh
+	Bzcxzqo1IFQYLKDphFGHpJ/7a3qIaBHIn5zfYfWVDf7MIO4tT5Gicw1ufv6JL7Q13spJnPl/912
+	msbJvjP1YYjJ4f6+0Iqix9qnZ7kuroIN8jjuua5vpCuX7siEEKPRyMriIXbTHeRxBEdYQP1oP9+
+	sIhU26J5qPtaYMBX69/xzcw2F5Sc6zQKXxpMd0C5j2b/VW1GoLMqkKvE=
+X-Received: by 2002:a05:622a:a09:b0:560:7d48:a583 with SMTP id
+ d75a77b69052e-5608c93c73fmr382843571cf.15.1798543337148; Tue, 29 Dec 2026
+ 03:22:17 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -95,75 +103,130 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261229055033.38349-1-pkshih@realtek.com> <73AAB435-8681-45DF-90C8-4B0A91632877@linux.dev>
+In-Reply-To: <73AAB435-8681-45DF-90C8-4B0A91632877@linux.dev>
+From: =?UTF-8?B?0JzQsNGA0Log0J/QtdGC0YPRhdC+0LI=?= <midimaxicraft@gmail.com>
+Date: Tue, 29 Dec 2026 16:22:05 +0500
+X-Gm-Features: Aa3M54r8bNKYMvAr6UlJX4PryBeAxm_fcXbQpHSyvmtCPKUst4VQbpD97NiPXU8
+Message-ID: <CAKRcyWDS062cwVB8FRVHvJRLSnFti7jMYsrifmG8Q9EJA+Kfwg@mail.gmail.com>
+Subject: Re: [PATCH rtw-next] wifi: rtw88: 8822c: fix DAC calibration path selection
+To: kevin_yang@realtek.com, Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org, Luka Gejak <luka.gejak@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In ieee80211_rx_mgmt_beacon(), mac80211 caches a CRC of the parsed
-beacon elements (including the EHT Multi-Link elements) in
-link->u.mgd.beacon_crc and skips most of the beacon processing when a
-later beacon on the same link has the same CRC.  This assumes that
-processing an unchanged beacon again cannot change anything, but
-ieee80211_ml_reconfiguration() also depends on station state: it only
-schedules the removal of links that are in sdata->vif.valid_links.
+Hello Ping-Ke and Zong-Zhe,
 
-ieee80211_process_ml_reconf_resp() can add links to
-sdata->vif.valid_links while the existing links keep their cached
-beacon CRC.  If an existing link earlier received a beacon with a
-Reconfiguration Multi-Link element for a link that was not yet valid,
-the element was ignored at that time.  If the AP then sends the same
-element again after that link was added (for example because it does
-not include or does not count down the AP Removal Timer), the beacon
-is skipped by the CRC check and the link removal is not scheduled.
+Thank you for investigating the issue and providing the patch.
 
-Reproduced on v7.4-rc5+ (d14d00a5fea1, mac80211_hwsim, no modules
-loaded, with local coverage instrumentation enabled):
-1. Authenticate and associate MLO STA on link 0 (valid_links=0x1).
-2. Receive a beacon on link 0 with a Reconfiguration ML element
-   removing link 2 (AP Removal Timer=2); it is ignored since link 2 is
-   not valid, and link 0 caches the beacon CRC.
-3. Add links 1 and 2 via ML reconfiguration (valid_links=0x7).
-4. Receive a beacon on link 0 with the same Reconfiguration ML element
-   for link 2; mac80211 skips it on the CRC match and valid_links stays
-   0x7 instead of dropping link 2 (0x3).
+I have successfully tested the patch on my RTL8822CE adapter. The
+results confirm a significant reduction in hardware initialization
+time and RTNL mutex hold time, as well as a reduction in the number of
+DAC calibration iterations.
 
-Clear link->u.mgd.beacon_crc_valid on all links after adding links in
-ieee80211_process_ml_reconf_resp(), so that the next beacon on each
-link is fully processed again, similar to how
-ieee80211_csa_switch_work() resets the CRC so that an unchanged beacon
-after a channel switch is not ignored.
+**Test environment:**
 
-Fixes: 36e05b0b8390 ("wifi: mac80211: Support dynamic link addition and removal")
-Signed-off-by: Zong Cao <zong.carry@gmail.com>
----
- net/mac80211/mlme.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+- Laptop: MSI GE70 2QE
+- CPU: Intel Core i7-4720HQ
+- Wireless adapter: Realtek RTL8822CE (PCI ID: 10ec:c822)
+- Driver: rtw88_8822ce
+- Kernel: 7.4.0-6-cachyos-bore-lto (x86_64)
+- Firmware: 9.9.15
+- Compiler: Clang 23.1.7
+- Linker: LLD 23.1.7
+- LTO: ThinLTO
+- Wireless daemon: iwd
 
-diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
-index 7d0d459077..db986c4f95 100644
---- a/net/mac80211/mlme.c
-+++ b/net/mac80211/mlme.c
-@@ -11697,6 +11697,20 @@ ieee80211_process_ml_reconf_resp(struct ieee80211_sub_if_data *sdata,
- 	ieee80211_vif_set_links(sdata, valid_links, sdata->vif.dormant_links);
- 	ieee80211_vif_cfg_change_notify(sdata, BSS_CHANGED_MLD_VALID_LINKS);
- 
-+	/*
-+	 * The Reconfiguration Multi-Link element is only acted upon for
-+	 * links in valid_links, so make sure the next beacon on each link
-+	 * is fully processed again now that links were added, even if it
-+	 * is unchanged.
-+	 */
-+	for (link_id = 0; link_id < IEEE80211_MLD_MAX_NUM_LINKS; link_id++) {
-+		struct ieee80211_link_data *link;
-+
-+		link = sdata_dereference(sdata->link[link_id], sdata);
-+		if (link)
-+			link->u.mgd.beacon_crc_valid = false;
-+	}
-+
- 	ieee80211_recalc_ps(local);
- 	ieee80211_recalc_ps_vif(sdata);
- 
+**Testing methodology:**
 
-base-commit: 8a4df7805a923c5064cfbd342a3a37816f262368
--- 
-2.49.0
+I applied the patch without modifications to the corresponding CachyOS
+kernel sources and rebuilt only the rtw88_8822c module using Kbuild
+and the matching kernel headers.
 
+A/B testing was performed on the same hardware and running kernel,
+comparing the original distribution module with the patched module.
+
+Before the first measurement of each variant, the rtw88_8822ce and
+rtw88_8822c modules were unloaded and reloaded to avoid reusing
+previously saved DAC calibration results.
+
+Function execution times and RTNL mutex hold times were measured using
+bpftrace during interface initialization.
+
+**Results =E2=80=94 full initialization after module reload:**
+
+| Metric | Original | Patched | Reduction |
+|---|---:|---:|---:|
+| rtw_power_on() | 1110.215 ms | 356.501 ms | 67.89% |
+| rtw_ops_start() | 1110.262 ms | 356.534 ms | 67.89% |
+| RTNL mutex hold time | 1112.603 ms | 358.868 ms | 67.75% |
+| rtw8822c_dac_cal_step2() calls | 11 | 2 | 81.82% |
+
+**RTNL mutex hold time across initialization cycles:**
+
+| Initialization | Original | Patched |
+|---|---:|---:|
+| Initial start after module reload | 1112.603 ms | 358.868 ms |
+| Subsequent start 1 | 238.789 ms | 223.147 ms |
+| Subsequent start 2 | 225.492 ms | 219.334 ms |
+
+The reduction from 11 to 2 calls to rtw8822c_dac_cal_step2() is
+consistent with the explanation of the incorrect RF path selection and
+repeated calibration attempts.
+
+The patch reduces the RTNL mutex hold time during full initialization
+by approximately 754 ms. Subsequent initializations using saved
+calibration results show no noticeable performance regression.
+
+**Functional testing:**
+
+The patched driver successfully passed module loading and unloading,
+repeated interface initialization, connection to a 5 GHz WPA2-Personal
+network, DHCP, DNS resolution, and basic connectivity tests with no
+packet loss.
+
+No new rtw88-related errors were observed in the kernel log during testing.
+
+Based on these results, I can confirm that the patch substantially
+reduces the prolonged RTNL mutex contention reported on my RTL8822CE
+adapter.
+
+Tested-by: =D0=9C=D0=B0=D1=80=D0=BA =D0=9F=D0=B5=D1=82=D1=83=D1=85=D0=BE=D0=
+=B2 <midimaxicraft@gmail.com>
+
+Thank you again for your work on resolving this issue.
+
+Best regards,
+=D0=9C=D0=B0=D1=80=D0=BA =D0=9F=D0=B5=D1=82=D1=83=D1=85=D0=BE=D0=B2
+
+=D0=B2=D1=82, 29 =D0=B4=D0=B5=D0=BA. 2026=E2=80=AF=D0=B3. =D0=B2 12:04, Luk=
+a Gejak <luka.gejak@linux.dev>:
+>
+> On December 29, 2026 6:50:33 AM GMT+01:00, Ping-Ke Shih
+> <pkshih@realtek.com> wrote:
+> >From: Zong-Zhe Yang <kevin_yang@realtek.com>
+> >
+> >The RTL8822C DAC (Digital-to-Analog Converter) calibration should select
+> >which RF path to measure in registers 0x1c3c and 0x1b00. But with wrong
+> >settings, path B measured for path A instead of itself. Hence, it failed
+> >to converge and retried calibration up to max times when rtw_ops_start()=
+,
+> >and then RTNL is held over 1 second.
+> >
+> >Fix the registers' settings by path-select values.
+> >
+> >Fixes: e3037485c68e ("rtw88: new Realtek 802.11ac driver")
+> >Reported-by: =D0=9C=D0=B0=D1=80=D0=BA =D0=9F=D0=B5=D1=82=D1=83=D1=85=D0=
+=BE=D0=B2 <midimaxicraft@gmail.com>
+> >Closes: https://lore.kernel.org/linux-wireless/CAKRcyWBDs_CZpUUGNzCEuLv4=
+GKQ+k-Bv0CLLuQYK-jMLb=3D0d4A@mail.gmail.com/
+> >Signed-off-by: Zong-Zhe Yang <kevin_yang@realtek.com>
+> >Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
+> >---
+>
+> Looks good to me,
+>
+> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+>
+> Best regards,
+> Luka Gejak
