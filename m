@@ -1,90 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516600;
-	b=VOCuKBDPpLUygLPmQKu8FrMDHrG2vHCuz2IfloxBHktz2gQF7RLB+5SRycZJfnIZDG/7
-	 y5EX4fazvW9O1C45OnjNxuSIrLu0WAHO9ytFW1AsVaLZ84hQWKqR5mjCSPBNNXY3qLcFE
-	 5Cpwz4tR3FF4FP7QhdVDczIbYKOiUGBbNjItW0e+L830TTbkVqUd/WF0hU0PxJZdq9M6Y
-	 5QaRh+rs1o1SG/EBuALTvXPH+Pqtr4bViBHZmaVCwBI3N1UimVSNNef0Wr40XEoDoSktT
-	 5jacoJQ77JE4Q+7Noq1ZAZfg8TuuXthngZ5PYipZ4PsBdlIYBkVSwh1NiEcexXg2BqA==
+	t=1798517088;
+	b=Lxaoy5matR5AzNMWyTr9+/2le0CpQNSiyR0tnsnXqxRceoEjUIj7aBkXuVqYWIjYtsw5
+	 KjgSEGNkMFEczbfNvKjSzzBf8Z1b1g+VgW8HcF2R/AYGG0DmOJwCAF7cl/NCQmbYsnTee
+	 gFyTNUViXMwiX9/xY5FX+5azrFCYqJfMjI1Wg30plfgLjb3oFBMDaEDnX5pcsWni4CFbm
+	 SZkWPJhrUxHVijwC205a+lOudBEhKLbEV5Th9/7Dy7xSZFWZo5h2r6j2RECh6RRalrNhq
+	 Cj0GebGNi3HcmoTtCLI0YzTbcWgJtrHL0HxhGK1ZlMxltV1wVcC9tPFBTlSMyebgZyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516600;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=4NS0Q7g+nq33ERbplKUDLQMgR59U2n3JTJEff+QbO40=;
-	b=Ge3T2GVMgO921AoiXpb+4AL0Yc0JgJdwYhqtGMHJasLAO0wazofXcJKtn9wXAai/UaP4
-	 LtoZrIdI72LnvROHtMVNcmbpfoSuvw+9tspPDC1+tSfp5p43lL71UcppaGicBNkp4AgM5
-	 ulBHH1x713skDSH/TKueNoscWchP4VeVmyCibNNB3dC300BSvj2HlMuamDUFj9fF1sjXy
-	 A9UcnNqxxdTqtYq2v7e1yQipDI1zJYDPr4fT2xgvxEjOSc1s7jJl0ALvKde13E9YS9vjn
-	 pzAvzDdi6RaSgChQYLp1C9OmSj4Qg6X4RmwuPzzvlWZ3Sx4wMW2oHTVdWq0CNodfmbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798517088;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=;
+	b=PKCLK0ZIh2/UPOKgs7VEuR93byFa1aF5U2XwK7HaOxUoXum+WIVLM0lUX9E2zQCAbXLG
+	 aeMcgv5gO3xYSBTzSEJ0t210C2hMaHhxrNlpeUUDAMJLtLy6FoD+DUjpQAhxz4knSgCW7
+	 IBq3tdanMStep3Y2RwpQadvRz+Rol0ki4eAza004uu/83C8tkhwypiG4GpahmoyJpRUYG
+	 xvUaKOG4/eP/QxS5WSBqFclAO/KAUcOMQMWeq6dbC/5trp82Ot6CCqFK4j8oPiuQPt5rw
+	 uWeIGlDr3rA3EItUD1NnM74WOWdedPh665l1PZKC6oHzMfvfRadm2ISVchwcI1uEFOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o1miZouj;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=heerink.com;
+	spf=pass smtp.mailfrom=heerink.com;
+	dkim=pass header.d=heerink.com header.i=@heerink.com header.a=rsa-sha256 header.s=fm1 header.b=MW2FClD2;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K9W2SgbU;
+	arc=none smtp.remote-ip=202.12.124.154
+Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73F5D606A330
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 03:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73F5D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138F3606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 04:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 138F3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=heerink.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=heerink.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o1miZouj
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce3cb325425so2299722a12.1
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 19:56:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798516600; x=1799121400; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4NS0Q7g+nq33ERbplKUDLQMgR59U2n3JTJEff+QbO40=;
-        b=o1miZoujLAkN7A/YaF9fWMgBM+bopuaNAjPCmmiam1CIO2Ja+p2M+hVCqrC37rKBDb
-         IlPrNlmXOxW+NDRDmYXll3lGyGplT/SyffeonXPL33BAsp70GGLpfN1ulfTAGWMxCI+j
-         Y14KM7zLy/sf8vfdNYUZkC+KfymPhBwH9OWu2gkl+DcBJ9c2G28mgKLnXcxr/u22Ls8M
-         BaNpy91rhlbdp/kY8U4OJZ7tSjQxULgRajgQeiUPuo723+EG8CIFcSQOGbuZVUSk/9Qv
-         qp6fcyeTnOM/P9wZUFjkWAClAx8gZBr29s+A1nPXOUfiSvISHR2vlyrfhbW0luY9St4r
-         rCiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516600; x=1799121400;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4NS0Q7g+nq33ERbplKUDLQMgR59U2n3JTJEff+QbO40=;
-        b=hZC8MxxnkCETRdb2YKBGVqNnz6HlJmz1pZEdiWjfiE8MDkEleUfrjJlicRM8uhbXnE
-         bh7eU560ao5DxPlMJpMs3ZPSEvu/R8kla2NM4/kdTI77xe9YoqDAJkMB7AYvYtXiY2WC
-         gw8GbxO2YsljKmlth81hSw8nboxEcT8yT3ifCcOH1HlE4kebXKdcvxmXjlm2ikeskoy1
-         8SFQ1UOHDW2iH2/WUVXLWga8jehj0nmtzBbQiNEcUQZdICEbqmM48owk3UIthweT42be
-         azKiC8vE56VQgWl6h6siR1f8VfsktHGLqcy/rv46y6ylltR47aFAsGF6jk59RVlZaMcI
-         qz7A==
-X-Gm-Message-State: AB4q+uFmbHCJRJoeyEGYjhIwPofWcI8e4KDg+VF4Q2slZNDAwaqakBCG
-	xaPZeol45fhW4HOC5Erh5pAEDzTC27w1dyRFMuz4nE+C+4bZiFhftZIA
-X-Gm-Gg: AZFdTZcJRuqndHOnnzAZxtBOQ0MGkhb90X5KcsYQ4MtyLZcl73J6nNld+R4X0bGEGa+
-	2rwsN5dONbbhgI4g1d+NK/rjEGCh8lwW2RmNl69Rnqen9CS7n3XrFeJTnd1VtQDpbO56kid7J1P
-	SNsbJAGV+LXQySfdQzI2wFhI5nb1bfa9tHOxhRd/LCVgv5JyO0aiMa7eiUuU+9LFXhvk2+K1Pyu
-	FWzwHg31gJ1kwfVYd+DdyuftqG+UV5p/XtwzZum+f7M5TRBogBJgjP/w1r+J0KH7/5vl+jZgIzl
-	zxVKssjvvb2T+OOwPofRIhnYEg2VcC3NGp1Fn173Zs8jAwlEwh+p44j1psZqDPe2BlaCr74PPxj
-	plXlgy7DXFFGKGUi3ejK2LINk+dK8s74sFNP+mTNYmFUx4kQKETwofVX7C0bLPb3917nF1fzgUl
-	Z0/cZbKMV+LOKtCZ0jxej56s8GMsm38B7ijA3gGv0mmsgpt6RWocmTUNAqbxEA5fL8R6293u5L7
-	taHWGtABRxMcGJRMSk213Jne4lz6Kv//X98v8PUnRyEdp9ckNV8TDenK2ykp2TOEAJ5Pdja06nH
-	YoYHzrPq41kryyoKIZsyn1T8vro3MoOdOo/JWxkjihC5A5dS+pBsKhscjkngfPNwf8SBAPZIGOY
-	ZF3PRRhOkCzS5Q1yIR/GUODWTnvQ55iTqZQHlc9rHWd8Kswrg7+osXKC1szxbp+09aFxVaL6oe2
-	hAQGiD6QewJTeERUhkJHZZ
-X-Received: by 2002:a05:6a20:7491:b0:3e2:3392:53f1 with SMTP id adf61e73a8af0-430dade047dmr20664327637.5.1798516599788;
-        Mon, 28 Dec 2026 19:56:39 -0800 (PST)
-Received: from [127.0.1.1] (125-227-154-99.hinet-ip.hinet.net. [125.227.154.99])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce478d45112sm4829396a12.22.2026.12.28.19.56.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:56:39 -0800 (PST)
-From: LiangCheng Wang <zaq14760@gmail.com>
-Date: Tue, 29 Dec 2026 11:56:30 +0800
-Subject: [PATCH wireless-next 4/4] wifi: brcmfmac: use the BIP algorithm id
- for the IGTK on BCM43752
+	dkim=pass (2048-bit key, unprotected) header.d=heerink.com header.i=@heerink.com header.a=rsa-sha256 header.s=fm1 header.b=MW2FClD2;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=K9W2SgbU
+Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 1C9617A0135
+	for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 23:04:47 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-01.internal (MEProxy); Mon, 28 Dec 2026 23:04:47 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=heerink.com; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1798517082;
+	 x=1798603482; bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=; b=
+	MW2FClD21gTVkE6RUE5XM84idz7+OaSxzOqSWJ3T6k3VGI/IfDPfBuuSM8F3lAKX
+	WSRpOB7yV5rfYoWwvhTErkqpH1GL/4KRwSIOoG5d4ErrsNcy11G935U4DHHgLG/3
+	3K46WhPZhfife/+m/PV+ZtfHFSa4SEvjqosAbBTzECRLD3DB3l5kO3AnRXN+29K5
+	kVySPPI6JTnk9wLHaXuAuUROQi/z/OXDhX2R7VaGpdFlp3TamlIGhTYTEvCuHHr3
+	wlCxty0DYKoaU7NsxKGURZq8OKHUxnKcJalnoUabQQSc5+OR7jSWnpNZaaUojuvJ
+	KiKuqpuNF13qT3PSUqWCqQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798517082; x=
+	1798603482; bh=KQObetxpL7m2ma5tGCIFbbqZCaln1z7zKcqbTYY4xYc=; b=K
+	9W2SgbUaDTeRNrGHS0IMY6HjVrsljXUfgqepx5proLwsHx61LY2McKOaYClK+wJa
+	WxWqXcmslxMTC7FpQPJlrl0kfPEs/aOZ9tz0cUYFDHGvREJj5bJ0qF1ZIACwSlng
+	CNUlKNIpGjIv/Poxst7pHkSR99SOfxa47znMNNMHBJ6BlIc1G88Jf98qvkFGWuA+
+	yxKAU+xqS6V8xek9bpQa1wwA8fRI8kZe9r6rnBmRt4J7sMSbWIJHl+xHYfeq3efc
+	3b+LWe2oWEgt6QYcv+J2IusjFUrsSNhEyBfq2HnLQScq9j8rrDpCpMJh6Hh1QuF8
+	p8zNK9Tiy3mNj7/8SeEIg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=heerink.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798517082; d=heerink.com;
+	mf=PGJyYW1AaGVlcmluay5jb20+;
+	rt=PGxpbnV4LXdpcmVsZXNzQHZnZXIua2VybmVsLm9yZz4=;
+	s=fm1:rsa-sha256:HLf6e140m9sb0ONIgxlgr6kXG5Y+EAYNcCBKooUG5Ozq4HQ
+	xiO8D04A+t05Qtnw5ZxWE7JhLXQ6BHs3mrJ+tyGqWe/F45PEu8l+53z7Ltw713/x
+	PEWmcdjS0D5/WYxsb5NKAImDD5Hn86kAzS2RzMmjBkXui5N88SzW3tvZZqvpNhJL
+	YlVFsmHuzXeT5t4xckHYlGpE649bWcV8DvwWaLJFsckyR+CFY0WHuYqFl3FbPN0t
+	/VoG9mO4tG2+D3vuSmGGnQK3+Y1JaEiXfyGYzOYnAbNxF7Pbt1+J4FQREDqlP0gf
+	F5eb6nRNqUfE0AqBBmJQ0o2ho9mC5aCdaWDCWHQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:3B9JQfcr71UnH/3cjgJLPIDO8H+ROb3CDPzKeP0XOL8=:89dEVrEeDX2gMVuj6IsT6DaF2AsHeEhE0sKn8N/bDwU=;
+X-ME-Sender: <xms:VzEzawFwI5YGKhgeEemC60VBUz8zcFQOJSzqrtt1tWHx4oDJuq2w9Q>
+    <xme:VzEza0JqMr4cWOk_QE-D2C4VMzw9_BHzD9alWxX62jf3v1sQFLPOTy6bYwlHZacwY
+    isiq9BwtH8KbohHHYZp7LZHrJS9cVlM2XT3lSxB-GoBV3oNzyla>
+X-ME-Proxy-Cause: dmFkZTE1RXe/weyASSVJtKmi5009KwLeuxP6w+Ni6DFvSSkNc1Y0mxP1wA5hQaCEYZflu5
+    y7f3LOoOJrzRHUUHMMpxgsVOSI6almH1N0E/EBpivFrE7sL98YzWo6i6sarvMI1K7XvI0U
+    CnNPyg7VV87oFOqTh24DRhTL9VtT6L++hTlXkQJzZJSig23IK9JfFpDBFnrGiF1kBu68LC
+    GvVfSsXWi3vmTHoX06iI4UlN7ly6UH0RekNsKfFiRKhRz2IRvf0F2vV4xtNLaP6+hzNW0x
+    yCywPxAbBAjn+I89/jF9PArfELop1MMaEsi1UybWNP6gqb6BtvSijurUJ4tEFKMnbR0xh+
+    scTTl8yQJmA+Jj21ZjS5k39Wrc8pHe76r7UGz2QC4m+pDn6ynl2t5jFfrVk9dGVotvQ5O9
+    fmGSbHqtHOhs8OK4wXouKKre6VjfuEJG9ADLe55kmFlhhO3E9fSMEDbRxWVNTeaIWaTVR0
+    aVXkrtI/WrzzFJJb5h55terNvW8QpReCK8+0vH+UPk/302T+KYEewCmZnOqMfrUur49oHx
+    oO03a9uVo8MYnzn2CRrrPFVtkB6w1dbOV1+OdiGJddoJvf9c9sSLqh3lY+yLfooTDIfluI
+    DiWt/x0XK9BmWwcUOeOolQZAsABhvvKzJTQEhu37E5bgImcrR16Vnff+R7lA
+X-ME-Proxy: <xmx:WDEzaycZ2BguwtBsGgmLdT5E3n4uFH8pQftkNa4DRywdmI1292rfCQ>
+    <xmx:WDEza84tP0u5i9cSmhciaZj0u7myKwG8rjOYCRxi3k6TX5nXRONM4Q>
+    <xmx:WDEzaxtpqvJmxFeCGrF6LMmK1k5W-wlWIpPKbSWc08_ILo5W4-9inw>
+    <xmx:WDEza0hiLg6zF1lnSHYTlIbKky8QobeT6CcbQfnwNC_IAzES4LX8vA>
+    <xmx:WjEzazmBml2j8RSfOFTdKgI5UPrIohK0KvPaMFCGo3fDcDu40iE_MQpd>
+Feedback-ID: i498840e3:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 4611832A009C; Mon, 28 Dec 2026 23:04:39 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -94,72 +115,69 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Date: Mon, 28 Dec 2026 23:03:35 -0500
+From: "Bram Heerink" <bram@heerink.com>
+To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
+Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
+ "Jeff Johnson" <jeff.johnson@oss.qualcomm.com>,
+ "Baochen Qiang" <baochen.qiang@oss.qualcomm.com>
+Message-Id: <fc59a213-183e-4d21-8e46-a3a9eb7fe19b@slotai03m01>
+In-Reply-To: <c9da28c7-51b3-4ae8-94e6-4ca8aab41fdc@app.fastmail.com>
+References: 
+ <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
+ <c9da28c7-51b3-4ae8-94e6-4ca8aab41fdc@app.fastmail.com>
+Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
+ linux-firmware 20261224 on ThinkPad P14s Gen 4
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-brcmfmac-p2p-43752-v1-4-3f5260229115@gmail.com>
-References: <20261229-brcmfmac-p2p-43752-v1-0-3f5260229115@gmail.com>
-In-Reply-To: <20261229-brcmfmac-p2p-43752-v1-0-3f5260229115@gmail.com>
-To: Arend van Spriel <arend.vanspriel@broadcom.com>, 
- Angus Ainslie <angus@akkea.ca>, Kalle Valo <kvalo@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Hector Martin <marcan@marcan.st>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
- brcm80211-dev-list.pdl@broadcom.com, LiangCheng Wang <zaq14760@gmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516589; l=2213;
- i=zaq14760@gmail.com; h=from:subject:message-id;
- bh=+E9jhojYgwNRH3vZZyLrY4Cdt0nTHhDTtMSCO4Pycj4=;
- b=cLvZGXGm+2zo5cODk1zwr2W3z211uck0vkVusuHu7DPtX3764k9Np27iizgjbuyXJ4hu2jK2E
- u2zZCmcMqL1Bq3TCN5XRh/ml+EwsjCPbqbj9N0Qz1CFkAGbn7p6wq/z
-X-Developer-Key: i=zaq14760@gmail.com; a=ed25519;
- pk=5IaLhzvMqasgGPT47dsa8HEpfb0/Dv2BZC0TzSLj6E0=
 
-The BCM43752 firmware rejects an IGTK installed as CRYPTO_ALGO_AES_CCM:
+One more data point that may help find the cause. I went through the
+history of ath11k/WCN6855/hw2.0/amss.bin in linux-firmware and read the
+IMAGE_VARIANT_STRING of every version:
 
-  send_key_to_dongle: wsec_key error (-52)
+  2022-03-07  36f2ea9f7931  3.6510      eval_v2_TOQ
+  2022-04-24  be63fc0c6ca9  3.6510.7    eval_v2_TOQ
+  2022-05-30  82b0ef7166e2  3.6510.9    eval_v2_TOQ
+  2023-02-15  c7a57ef688f7  3.6510.23   eval_v2_TOQ
+  2023-12-21  17509e53b97b  3.6510.36   eval_v2_TOQ
+  2024-01-30  5217b76bed90  3.6510.37   eval_v2_TOQ
+  2024-08-13  c362cc882ea7  3.6510.41   eval_v2_TOQ
+  2026-12-15  d2f64dafe28f  3.6510.45   eval_v1_TOQ
 
-As a result, connections that require management frame protection fail,
-both as station and as AP. Starting a P2P group owner fails as well when
-wpa_supplicant enables management frame protection for the group.
+Every earlier version is a v2 build (HASTINGSPRIME_V2). 3.6510.45 is the
+first and only v1 build (HASTINGSPRIME), with an older QuRT kernel
+(03.01.27.06.00.00.03 vs .08) and a different segment layout (about 210 KB
+smaller). It looks as if the v1 variant was shipped in place of the v2 one.
 
-On this chip, use the BIP algorithm id, like newer versions of the vendor
-driver (bcmdhd) do.
+Bram
 
-Fixes: d2587c57ffd8 ("brcmfmac: add 43752 SDIO ids and initialization")
-Signed-off-by: LiangCheng Wang <zaq14760@gmail.com>
----
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c  | 5 ++++-
- drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h | 1 +
- 2 files changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-index 28a94d94b6ca2410cd92183866c94fd4dd89f836..b633bfb3bdc3184e3dad2182f3126b675f9504c9 100644
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c
-@@ -2872,7 +2872,10 @@ brcmf_cfg80211_add_key(struct wiphy *wiphy, struct wireless_dev *wdev,
- 		brcmf_dbg(CONN, "WLAN_CIPHER_SUITE_TKIP\n");
- 		break;
- 	case WLAN_CIPHER_SUITE_AES_CMAC:
--		key->algo = CRYPTO_ALGO_AES_CCM;
-+		if (drvr->bus_if->chip == BRCM_CC_43752_CHIP_ID)
-+			key->algo = CRYPTO_ALGO_BIP;
-+		else
-+			key->algo = CRYPTO_ALGO_AES_CCM;
- 		val = AES_ENABLED;
- 		brcmf_dbg(CONN, "WLAN_CIPHER_SUITE_AES_CMAC\n");
- 		break;
-diff --git a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
-index c465208c4331824a57fc6e69df340b46d66e603e..a00a37d11acdafb4ea62394cdfc89661037e3379 100644
---- a/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
-+++ b/drivers/net/wireless/broadcom/brcm80211/include/brcmu_wifi.h
-@@ -200,6 +200,7 @@ static inline bool ac_bitmap_tst(u8 bitmap, int prec)
- #define CRYPTO_ALGO_AES_RESERVED1	5
- #define CRYPTO_ALGO_AES_RESERVED2	6
- #define CRYPTO_ALGO_NALG		7
-+#define CRYPTO_ALGO_BIP			13
- 
- /* wireless security bitvec */
- 
-
--- 
-2.34.1
-
+On 2026-12-29T09:58:06+07:00, Bram Heerink wrote:
+> On Mon, 28 Dec 2026, pietro.terrizzi@suse.com wrote:
+>> Wi-Fi stopped working on my ThinkPad P14s Gen 4 after updating
+>> linux-firmware-atheros from 20261124 to 20261224.
+>
+> Same here on another model, with the same card:
+>
+>   Machine:   Lenovo ThinkPad T14 Gen 5 AMD (21MC003FTH)
+>   BIOS:      R2LET43W (1.24 )
+>   Wi-Fi:     QCNFA765 / WCN6855 hw2.1 [17cb:1103] (rev 01),
+>              subsystem 17aa:9309, ath11k_pci
+>   Distro:    NixOS 26.11 (linux-firmware 20261224)
+>
+> Same MHI timeout after about 20 seconds, on every boot, also after a cold
+> boot. The amss.bin hashes match yours exactly (.45: 3557a7dd..., .41:
+> e12b23dd...).
+>
+> Swapping only ath11k/WCN6855/hw2.0/amss.bin back to 3.6510.41, with the
+> rest of linux-firmware 20261224 and kernel 7.4.0 unchanged, restores
+> Wi-Fi:
+>
+>   fw_build_id WLAN.HSP.1.1-03125-QCAHSPSWPL_V1_V2_SILICONZ_LITE-3.6510.41
+>
+> So on this machine too it is the firmware, not the kernel (7.3.7 and
+> 7.4.0 both work with .41).
+>
+> Happy to test a candidate firmware as well.
+>
+> Thanks,
+> Bram Heerink
