@@ -1,78 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507558;
-	b=O3htNpomHrvhPGZtaPA9NsKw60sVWA6aDvBe4MjlJtS+IKconnh2L3kYl1U2FBI5frj8
-	 N7oRfB/MXSg7bEyhOtO4mBhONiavNHTUTYr/WflBlIfPxaTlVBOkhYQz8JvcCINWWYZr9
-	 TxhWVYLbqCQuA5KMMi1K4Ns8lniKSP+F6yGPJ3Zf+iUWy3Jz9ZFd5NORqP+lq0K+J36GB
-	 3w+l9LlNQtp+clH23+a6p/8TYIzyUyPf7NjXM9Ebmlid5+GPxBzyipIidYH+YK7hK7bJy
-	 xyz7dMBz9O+ieVkVNkZtpXgeGLqrAivXAq7a7DmFvlV/+D4GWM+FbnPP7HWu7DtwwPA==
+	t=1798507833;
+	b=GiP1NKMDxAJuWXuDG/VWNJXib2vLj8FQsL1R95Kn9Xbp7cY96e+H2hcNhfqRqiLampdj
+	 NOb+rleh3uOlni5XdZxoMvDfurYEk6WveBgPAJA+p3d2AQHG7wkjgXWDYPne5iP5/zXBn
+	 g+/waNH//IGbMQDaWksu3Sl4uvfioIk4HwbxFGqw5QZExE0XEEQQwWQvjwe9DZ6SUdwdF
+	 adQWpyroMh1opBiINxem0vRuXX4V1IPXPepFkppNpp06uvjiu2CDD5qiQXYBdSNddD9Ft
+	 jb432byERWW69kJKhRzPPc+eEUFuSNKK9diQekWTovfXowYDw2LH5xHv6FOyqlpRB2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507833;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
 	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=2Lgv2fMV/+Lg1zkYJiVnatCyiwaKqX82XZVPHpuX5ys=;
-	b=au8LOlVvL/AhNzIb+spz4iR4OQe9W6fKykyMz+kwVvR8HpPBSQllxhLBEvSwH5ViEk41
-	 gt37dEQgGa9X7YapBcjXie6M4HSD2kxBdKjGOd16Ay30Ir2T646d+jLpMsPaJdCoaZrZF
-	 2IFMzmP5+2e2cALpVASYZlLlmPsPU9IBe7DaXRyDzmhed61Et5uKDH4kyyppbm3o7A6mY
-	 d6Cj4lcmnKPhEjNhhLfxEgjo8H4DFjK9RxPfCXgPfzGW81b2eIqkFjepewQwtjrny0Gws
-	 cKH9Pn2VkcLJe9Z0QFWEfT4mJagWeMyZnShUq4nuJm+ZG4XWDpdOOKUXbdSf/aKlHBQ==
+	bh=+I20Mr7DAzzwtnVua+b15QZ5Bvjatyt1z1tvBYYjvGY=;
+	b=JNjiyCHTX1VCjQWSavNTqxzkby4Ovj9YVqC6VbtuahsveB70jnOdCY4goh8NeSvti0Mf
+	 4gQp5tKRnoIY4IapX0EQuK8F/8ThxghQbjveWOq1cAwf/kYy7iZU9a8OTZQIJF7GlDVys
+	 cxmoiT19sM4HA0pvvxd2vhwiXw/2X09enwcT74yU/TWG0DKxj9Vk33YjW4hL2LAo6YodW
+	 d6IqsYA5VLdMIkSrTHZad7WrX+/N4hi73qX0T+c0JgLwPYaZGHgAyzWEWTHX3WEkWPy8U
+	 V9yAoox2u56V/K5tRqHuqiMdmHjEZX0sn8zO9cIV6dglffxd0mCHyiUScWmrZcrM3qA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LLY7tmtH;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Y0GmA1oL;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D379D606A330;
-	Tue, 29 Dec 2026 01:25:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D379D606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF8F3606A69E;
+	Tue, 29 Dec 2026 01:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF8F3606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LLY7tmtH
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT1PkJvA2867017, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=Y0GmA1oL
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT1ULYz82868890, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798507546; bh=2Lgv2fMV/+Lg1zkYJiVnatCyiwaKqX82XZVPHpuX5ys=;
+	t=1798507821; bh=+I20Mr7DAzzwtnVua+b15QZ5Bvjatyt1z1tvBYYjvGY=;
 	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=LLY7tmtHckHpo4butB150+hjuDMKYVUscS6p3CfpOBxP88OEXWmu1WteIK6Jwme9b
-	 boEW/By4fud75iwx7vrPUDt3OzqtXXipYhtVuZK0A3w5jher7QYbWv10aVO1orGCub
-	 yB6wL6JTLPv5gn5ocsr26jCnoVApsMZ8MxZM8ZVqMrW3aFbxYHDRlM8RvJgQs+lOXB
-	 noKeeQc8TSJ9zd29S56xAOjldkQ6ZxTeyCiNJCurwF2pOWTG3sue0MsnpS+pkVjD76
-	 kqifaEy/IPFx4dhbdlp0zbhCvVJlzxhDraL+s5AnPPFLkJrh0U35FNAhnckavcJ0HU
-	 FxfhkQkqE/zrA==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT1PkJvA2867017
+	b=Y0GmA1oLkd2KRngzhHII8NC1YqZy+9uDcENWArZCosBea/JzYVsTNwWRO6DSH/+oW
+	 kg1DVau94iJYWLZTBJiK0VDQ5F7oPAq8EDmYODk1bIs40zrtjTz61EyUrY8LPoqWmp
+	 dsJLa8e1rZbj+PQF+9g3nmKEJwjCrAjROLzk3stEsRQNFxyZD1QIyaW8AlW3KLoq16
+	 fqYw6E9WGxiIAATz73sfRsimyXsoTwp36hbzsNLUsmMdQR1Zqq0XMHshJgJmXBAFxk
+	 2MsrxJGqLbqGMPVu8ZOE/GH4WCqhMTqOjvpxklQesbHGs/dK3bA0Y4iZzuMESM7Yvm
+	 k8xZTMIXo0WIw==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT1ULYz82868890
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 29 Dec 2026 09:25:46 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 09:25:47 +0800
+	Tue, 29 Dec 2026 09:30:21 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 09:25:47 +0800
+ 15.2.2562.58; Tue, 29 Dec 2026 09:30:22 +0800
 Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
  RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Tue, 29 Dec 2026 09:25:47 +0800
+ 15.02.2562.058; Tue, 29 Dec 2026 09:30:22 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+To: Jeremy Fareau <jeremy.fareau@gmail.com>
 CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v2 rtw-next] wifi: rtlwifi: rtl8192ee: read the frequency
- offset as a signed value
-Thread-Topic: [PATCH v2 rtw-next] wifi: rtlwifi: rtl8192ee: read the frequency
- offset as a signed value
-Thread-Index: AQHdlsJTTnHvVOZtbk20DQTQi9QcLLdzOVkg
-Date: Tue, 29 Dec 2026 01:25:47 +0000
-Message-ID: <aaffe32031db4d22b2c32b4b4a27323d@realtek.com>
-References: <20261228115517.667-1-i.t.akhmetshin@gmail.com>
-In-Reply-To: <20261228115517.667-1-i.t.akhmetshin@gmail.com>
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>, Luka Gejak
+	<luka.gejak@linux.dev>, "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH rtw-next v4] wifi: rtw88: restore the control frame filter
+ after restart in monitor mode
+Thread-Topic: [PATCH rtw-next v4] wifi: rtw88: restore the control frame
+ filter after restart in monitor mode
+Thread-Index: AQHdlsXZ1vHdWJBPFkieKAJYxhY+xbdzOhQg
+Date: Tue, 29 Dec 2026 01:30:21 +0000
+Message-ID: <560b532c4d8b4dd2b92ae91ef693431f@realtek.com>
+References: <20261228122027.110673-1-jeremy.fareau@gmail.com>
+In-Reply-To: <20261228122027.110673-1-jeremy.fareau@gmail.com>
 Accept-Language: en-US, zh-TW
 Content-Language: zh-TW
 Content-Type: text/plain; charset="us-ascii"
@@ -87,26 +84,35 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Igor Akhmetshin <i.t.akhmetshin@gmail.com> wrote:
-> The PHY status reports the carrier frequency offset of each path as a
-> signed byte, but path_cfotail[] is declared as u8. A small negative offse=
-t
-> therefore turns into a large positive one: -3 (about -7 kHz) is read as 2=
-53
-> (about +617 kHz).
+Jeremy Fareau <jeremy.fareau@gmail.com> wrote:
+> In monitor mode, after an interface down/up cycle, the card does not
+> receive any control frame anymore: no RTS, no CTS and no ACK.
 >=20
-> rtl92ee_dm_dynamic_atc_switch() trusts this value in station mode and mov=
-es
-> the crystal trim to its maximum, away from the frequency of the AP.
+> This happens because REG_RXFLTMAP1, the register that filters these
+> frames, is reset to the chip default when the chip is powered back on.
+> mac80211 does not call configure_filter() again, because from its point
+> of view nothing has changed.
 >=20
-> Declare path_cfotail[] as s8, as rtl8723be does. Change rtl8188ee too to
-> keep the drivers consistent; it does not read the field.
+> Remember in configure_filter() whether control frames were requested.
+> Write REG_RXFLTMAP1 when monitor mode is enabled and control frames
+> were requested, to let all control frames through, and set it back to
+> the normal value otherwise.
 >=20
-> Found by reading the code.
+> Tested on an RTL8814AU and an RTL8812AU: after a down/up cycle, both
+> cards receive control frames again.
 >=20
-> Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the=
- regular tree")
-> Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+> Fixes: ed51a86b787f ("wifi: rtw88: Enable receiving control frames in mon=
+itor mode")
+> Cc: stable@vger.kernel.org # 7.3.x: a8429ce158ef: wifi: rtw88: restore ch=
+annel when leaving idle in
+> monitor mode
+> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+> Signed-off-by: Jeremy Fareau <jeremy.fareau@gmail.com>
 
 Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+
+> - Keep the Reviewed-by from Luka: the rest of the code is unchanged.
+
+Luka, could you take a look at v4? Then I can take your Reviewed-by.
+
 
