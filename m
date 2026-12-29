@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523439;
-	b=zRUdAY0Iopvd8moNIo65iRcQRmbdKGzqObbVfHhkENpScdG7N2TODobLExyQ0CqEOqBZ
-	 n1G5qFQU2erImDbcRxObRhcPW9zsGZw42cC/C2xpbv2H6Ng3p52D8qSxUv9PBpCQKNQZH
-	 seSMiR/QPl8SJourOVViyVtUghqdtYlOjMddDxeWcu9rCkiglugDX/+mmaK6Noiz4usrS
-	 LxtAWCMN9/RsovpxgLRWesd/MGFwZ1RtFcrFjcdNEiZc9yNjDihnnxPhS5kFYIBheYpj1
-	 j/gCFJwj0J3CFe5j4wKW1Ly8jknNfgQtD5Q7YEY00hhAo/DKIsBqbCzP3enCRWiToRA==
+	t=1798523698;
+	b=Y/n0vzemoj5AftCSDi9qRPyvCQgd58mujriJ7OQrfUgRqO6ODN3HNb3HQ1TyrCrHPmt0
+	 PhgRtgv60i9FiGREz+fo+64MKpjzyk7ZNqqV6RW5Aej0UYA7DQSjUdFGJSx0Az6a6Go90
+	 gZ/gTkYEfs54GuH2U82z1wyCvg2MC3ufS+4bvUYBPzev2ESTAmAPTjfkUbsVUjsSnQDjH
+	 Q+nAyH3aMOTuc1ADGi7CJJHI8m82GJPEms5bTe3uge10V75vC5CJh8XXR5XOaHfRqBA8i
+	 +lCZUL9CjXjr04+h//rYhR1dFAbEte00RZKZwHsyMak29YT8q/drHvpNxknANXB7NRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523439;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=evqWTaEAPWRSBmYlcYUp7OAB3A4aaKYZmCyhY0VKmoI=;
-	b=tYOx3KzwTwK3IGMDDKYzZXk9rjnB/rk8VT95ayQLlIzldfOw1SS1HBCNJloWe+0WQiOT
-	 VpxkXv2/Pj9Mw2ysjxnytVL2oQvC36+5+WypBOWPd6T5gB7WjYcwGZXUovpWckDcrZWxk
-	 +UFQfy5JFZZtRY/IkKju8GdQyLip3LFsgN3qe8EJ9hZCTF3X4TMpj/vmOKWIIGYKAMuLz
-	 fT72WCJPz4LKNezufDa4GnDYMkr0AyJqDODgT+rnviuSIMkMMfywOUXxDwbULLcaFxCO9
-	 LmJwv2sSAHoI4avP7pQp0xE6U0wKVszJl330el7Vx7ALvUpu9sUIOaCZI+8wqEw1O+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798523698;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8LH5xK7x/Wzbsg34WXgDgSH1zKMLu+kkJDorIq1OtrY=;
+	b=de0Yfejztf8ix1hbQdXJ4T0ROP4uNwbxzJc5++G3rM8YnfsJ1LV99P5Erd4/oOpwrfMw
+	 /61XCyArzJ91NwtqARXSFfx5+ZGb8bbGR1XV8nTZ55gOUiADU7PioZVluhNwdX8aKaRmt
+	 AWZ4dMzLHKlR4t1lY4lMwVP6P4ZfKiA4niB1j0KZRqFcQD0CE2q4xq2oO0Kmtw4Y955dI
+	 LvnbvTSZ1il4bo6Jc9pa2P/uCxlZCJrQlUyQQaQU8Gaju5JoopLcUqLSiqzSKDMV8NFt+
+	 vFqCA0LIw8bRKtbssnMVhPBlS7jI72XNZD7omF/EChJ72ylthEEkrEhLaJjkFMqs6Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=DatWXDyu;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vbo26PvP;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8C8B606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8C8B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D84B606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D84B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=DatWXDyu
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT5oYcrD3031334, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798523434; bh=evqWTaEAPWRSBmYlcYUp7OAB3A4aaKYZmCyhY0VKmoI=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=DatWXDyuc4nZEoUw9OF0XIram87BjEkl7WJhtJ9WKOo6IJHat+X3KxlLXJEs5l8CJ
-	 UxDshm6u04d48tabMGD/PdepvN445oc5IzQ3DWMeNNnxRWi19BMFQrQkxQ4fBOkrXE
-	 tTKlUlomYydDon2F1GnU0mPrwT//jNckcKPrRf04C1YbyCYjMrVF2aMEY+ES6yxsCD
-	 ELrEAwNgdK6ZWAPBTPbPjTK2XosUjcACAfmEVofsyrz6nI9L//0irYoi1cpyTShsEt
-	 ht/oCsnBILBdtm1j8sz8e+RszHMMnyXDsZZt4kmxNY2c4bL7+CdGs7v3gQtNmI2had
-	 MDLjbL5nR920g==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT5oYcrD3031334
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Tue, 29 Dec 2026 13:50:34 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 13:50:34 +0800
-Received: from RTKEXHMBS04.realtek.com.tw (10.21.1.54) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 13:50:34 +0800
-Received: from [127.0.1.1] (172.21.40.75) by RTKEXHMBS04.realtek.com.tw
- (10.21.1.54) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Tue, 29 Dec 2026 13:50:34 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: <linux-wireless@vger.kernel.org>
-CC: <kevin_yang@realtek.com>, <midimaxicraft@gmail.com>
-Subject: [PATCH rtw-next] wifi: rtw88: 8822c: fix DAC calibration path selection
-Date: Tue, 29 Dec 2026 13:50:33 +0800
-Message-ID: <20261229055033.38349-1-pkshih@realtek.com>
-X-Mailer: git-send-email 2.53.0
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vbo26PvP
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so3703672f8f.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:54:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798523697; x=1799128497; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8LH5xK7x/Wzbsg34WXgDgSH1zKMLu+kkJDorIq1OtrY=;
+        b=Vbo26PvP683E0nWCt9EoA1K0SczeS1qTwvPdtP1gnmCGr0QTFIONLmtB1rdbf2XNBL
+         0rUL6zxobGaRM+h+femwEIruUPSd3vAL92HhQFTiCIHVqz5SHyrMV/9wP4gbTkiq6Yj+
+         UYsoRHy7Ibbn3051Z3jDnLJJzW9zTSvSF5wytbr8rM5vihAzfGLZdNu4suNspJGZPQbE
+         I+L+nNoEeXITszMugZ4Be3A7PPgFFn0OMe1CngYO8aNqIgJnKmJBc0ERtY8ur4x2synG
+         soOXiCiiQ7857JZJKX0r/qCRnW5/+VCHjSGFU+hJxw1iut+jrutGfqkXFX4P/c+bCWkn
+         d4nA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798523697; x=1799128497;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8LH5xK7x/Wzbsg34WXgDgSH1zKMLu+kkJDorIq1OtrY=;
+        b=VRum0x9cWoh1uVGlTDBWygeP7UltWQ5aYCKnKFWD2+LEaQdEWfp4uxUcUeDf7anPJ3
+         fbChCw8ElcUeK+DoKrmXnxaXc/eh/6TpDfCugeIrMWGWQvYMJSHYj+4epQIF58FDpzuv
+         BxQQwWG86IDBGhqp6VuSDp5i+Msr6Ndjq0JyvjkrgV5LCU84iriyJd/x0SOTE0furWjl
+         +5b9kC9xfeaK3iir8cvWxUFRlXkDzTjAnjL3KjjGEW/WmZlJsVtWC+hN52uiXaF/TSlV
+         leUTGFIylD0HFP4py/jLuA4bDzsJ3Hownet/+iKkVOEGG2lk6fcV+Y8aFIorNnsLSA1f
+         kS5A==
+X-Forwarded-Encrypted: i=1; AL+hErFrgxiWQZTuK0Q31N76FO7vu5td80ekUlZ1sBU2AEFx7OiatZn2JL9Pw5+Y2hIk+z7I7YyMcBkosjhPqnLj+g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJyepV7TlATQfI8GciCOVQcycgxUW312NVOs2ZtiZetKtgZZWW
+	8+KCqzsVqP9xFQ/DfKA7x6C34Y5SfLMyX7jeo4kfBXyeqf018oSA5Uqc
+X-Gm-Gg: AZFdTZfwLvQWVrSOPpkj5jQl8DrNE5JZWlbvNFYhtmz7BJamn6f/cWPFAJyHHLNveQQ
+	ojG027Cl7KsHbBzYNMXbWigCT61zGajMzjessp8ksTcXy03HV74akIZkNxZiyTbcmcdU4gQJ7+R
+	Rst8bE8WyYu7hWfvRswBFTrgqS15xrQOwF91CoU9Fu6eNPDtInGkzGNwVV/47M8qsTR5KhCt/mn
+	gP2xQAYZaCm3Azw5ldAZxCT8vEwW+C49owyqNge7Ft+JrUjvjj3Zy0inRfNs+AKU/d+DlJ9Ppcg
+	IuZ/7MmoEyhr+h7zYm0H0iwSrq9wzoGDxmE22MIcP5yXHJd/g6s0Njl2S1cn4jviDHn5fjgVRf4
+	x4QTPgJwdgEt4J8L+nKmKGFxa8QQuVTW5ezJxXsmqPtwvCrqjUIH8bC1uFhaFJxNAMEarNNnxwp
+	K/jGwViHTMOO3sjo08mBna8tQ+5gw+NQ4Bw2SOPmuAc52Q2L0vnDEpZD0tmkTIJu69tGtpLtlmb
+	WwHzZadePIUVoH69feiiNzXbhnOojjSmWDpWqUTlVQ/wdGd5TVz4bXg2m4GeSXwmwu274YgblMi
+	4uQSKyR2Q/euJzWl/cQ/fbrEwrOemaMsUvnVpRrfJ4a81GlGdCY/Gj8S
+X-Received: by 2002:a05:6000:4549:b0:4f1:4d43:28fa with SMTP id ffacd0b85a97d-4f14d432a7fmr14800896f8f.16.1798523696589;
+        Mon, 28 Dec 2026 21:54:56 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm42191172f8f.51.2026.12.28.21.54.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 21:54:55 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
+	Martin Kaistra <martin.kaistra@linutronix.de>,
+	Kalle Valo <kvalo@kernel.org>,
+	Taehee Yoo <ap420073@gmail.com>,
+	Andrea Merello <andrea.merello@gmail.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	=?UTF-8?q?Georg=20M=C3=BCller?= <georgmueller@gmx.net>,
+	Shreyansh Khajanchi <hi@shreyan.sh>,
+	linux-wireless@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: Re: [PATCH rtw-next v6 3/9] wifi: rtl8xxxu: handle rate control per station for 8188e
+Date: Tue, 29 Dec 2026 06:54:48 +0100
+Message-ID: <20261229055453.3496407-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <1fa2210697c246a4ac1ee0f16b235b18@realtek.com>
+References: <20261215125548.2635981-1-mehmet.fide@gmail.com> <20261215125548.2635981-4-mehmet.fide@gmail.com> <1fa2210697c246a4ac1ee0f16b235b18@realtek.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -77,50 +105,14 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 
-RnJvbTogWm9uZy1aaGUgWWFuZyA8a2V2aW5feWFuZ0ByZWFsdGVrLmNvbT4KClRoZSBSVEw4ODIy
-QyBEQUMgKERpZ2l0YWwtdG8tQW5hbG9nIENvbnZlcnRlcikgY2FsaWJyYXRpb24gc2hvdWxkIHNl
-bGVjdAp3aGljaCBSRiBwYXRoIHRvIG1lYXN1cmUgaW4gcmVnaXN0ZXJzIDB4MWMzYyBhbmQgMHgx
-YjAwLiBCdXQgd2l0aCB3cm9uZwpzZXR0aW5ncywgcGF0aCBCIG1lYXN1cmVkIGZvciBwYXRoIEEg
-aW5zdGVhZCBvZiBpdHNlbGYuIEhlbmNlLCBpdCBmYWlsZWQKdG8gY29udmVyZ2UgYW5kIHJldHJp
-ZWQgY2FsaWJyYXRpb24gdXAgdG8gbWF4IHRpbWVzIHdoZW4gcnR3X29wc19zdGFydCgpLAphbmQg
-dGhlbiBSVE5MIGlzIGhlbGQgb3ZlciAxIHNlY29uZC4KCkZpeCB0aGUgcmVnaXN0ZXJzJyBzZXR0
-aW5ncyBieSBwYXRoLXNlbGVjdCB2YWx1ZXMuCgpGaXhlczogZTMwMzc0ODVjNjhlICgicnR3ODg6
-IG5ldyBSZWFsdGVrIDgwMi4xMWFjIGRyaXZlciIpClJlcG9ydGVkLWJ5OiDQnNCw0YDQuiDQn9C1
-0YLRg9GF0L7QsiA8bWlkaW1heGljcmFmdEBnbWFpbC5jb20+CkNsb3NlczogaHR0cHM6Ly9sb3Jl
-Lmtlcm5lbC5vcmcvbGludXgtd2lyZWxlc3MvQ0FLUmN5V0JEc19DWnBVVUdOekNFdUx2NEdLUStr
-LUJ2MENMTHVRWUstak1MYj0wZDRBQG1haWwuZ21haWwuY29tLwpTaWduZWQtb2ZmLWJ5OiBab25n
-LVpoZSBZYW5nIDxrZXZpbl95YW5nQHJlYWx0ZWsuY29tPgpTaWduZWQtb2ZmLWJ5OiBQaW5nLUtl
-IFNoaWggPHBrc2hpaEByZWFsdGVrLmNvbT4KLS0tCiBkcml2ZXJzL25ldC93aXJlbGVzcy9yZWFs
-dGVrL3J0dzg4L3J0dzg4MjJjLmMgfCAyMSArKysrKysrKysrKysrKystLS0tCiAxIGZpbGUgY2hh
-bmdlZCwgMTcgaW5zZXJ0aW9ucygrKSwgNCBkZWxldGlvbnMoLSkKCmRpZmYgLS1naXQgYS9kcml2
-ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg4L3J0dzg4MjJjLmMgYi9kcml2ZXJzL25ldC93
-aXJlbGVzcy9yZWFsdGVrL3J0dzg4L3J0dzg4MjJjLmMKaW5kZXggYTIyNGEzMGJiZWEzLi5lNGYw
-MTM4YjZlYjcgMTAwNjQ0Ci0tLSBhL2RyaXZlcnMvbmV0L3dpcmVsZXNzL3JlYWx0ZWsvcnR3ODgv
-cnR3ODgyMmMuYworKysgYi9kcml2ZXJzL25ldC93aXJlbGVzcy9yZWFsdGVrL3J0dzg4L3J0dzg4
-MjJjLmMKQEAgLTQwNSwxMCArNDA1LDEwIEBAIHN0YXRpYyB2b2lkIHJ0dzg4MjJjX2RhY19jYWxf
-YWRjKHN0cnVjdCBydHdfZGV2ICpydHdkZXYsCiAJYmFzZV9hZGRyID0gcnR3ODgyMmNfZ2V0X3Bh
-dGhfd3JpdGVfYWRkcihwYXRoKTsKIAlzd2l0Y2ggKHBhdGgpIHsKIAljYXNlIFJGX1BBVEhfQToK
-LQkJcGF0aF9zZWwgPSAweGEwMDAwOworCQlwYXRoX3NlbCA9IDB4ODAwMDA7CiAJCWJyZWFrOwog
-CWNhc2UgUkZfUEFUSF9COgotCQlwYXRoX3NlbCA9IDB4ODAwMDA7CisJCXBhdGhfc2VsID0gMHhh
-MDAwMDsKIAkJYnJlYWs7CiAJZGVmYXVsdDoKIAkJV0FSTl9PTigxKTsKQEAgLTUxOSwxOCArNTE5
-LDMxIEBAIHN0YXRpYyB2b2lkIHJ0dzg4MjJjX2RhY19jYWxfc3RlcDIoc3RydWN0IHJ0d19kZXYg
-KnJ0d2RldiwKIHsKIAl1MzIgYmFzZV9hZGRyOwogCXUzMiBpYywgcWMsIGljX2luLCBxY19pbjsK
-Kwl1MzIgcGF0aF9zZWw7CiAKIAliYXNlX2FkZHIgPSBydHc4ODIyY19nZXRfcGF0aF93cml0ZV9h
-ZGRyKHBhdGgpOworCXN3aXRjaCAocGF0aCkgeworCWNhc2UgUkZfUEFUSF9BOgorCQlwYXRoX3Nl
-bCA9IDB4ODAwMDA7CisJCWJyZWFrOworCWNhc2UgUkZfUEFUSF9COgorCQlwYXRoX3NlbCA9IDB4
-YTAwMDA7CisJCWJyZWFrOworCWRlZmF1bHQ6CisJCVdBUk5fT04oMSk7CisJCXJldHVybjsKKwl9
-CisKIAlydHdfd3JpdGUzMl9tYXNrKHJ0d2RldiwgYmFzZV9hZGRyICsgMHhiYywgMHhmMDAwMDAw
-MCwgMHgwKTsKIAlydHdfd3JpdGUzMl9tYXNrKHJ0d2RldiwgYmFzZV9hZGRyICsgMHhjMCwgMHhm
-LCAweDgpOwogCXJ0d193cml0ZTMyX21hc2socnR3ZGV2LCBiYXNlX2FkZHIgKyAweGQ4LCAweGYw
-MDAwMDAwLCAweDApOwogCXJ0d193cml0ZTMyX21hc2socnR3ZGV2LCBiYXNlX2FkZHIgKyAweGRj
-LCAweGYsIDB4OCk7CiAKLQlydHdfd3JpdGUzMihydHdkZXYsIDB4MWIwMCwgMHgwMDAwMDAwOCk7
-CisJcnR3X3dyaXRlMzIocnR3ZGV2LCAweDFiMDAsIHBhdGhfc2VsID4+IDE2KTsKIAlydHdfd3Jp
-dGU4KHJ0d2RldiwgMHgxYmNjLCAweDAzZik7CiAJcnR3X3dyaXRlMzIocnR3ZGV2LCBiYXNlX2Fk
-ZHIgKyAweDBjLCAweGRmZjAwMjIwKTsKIAlydHdfd3JpdGUzMihydHdkZXYsIGJhc2VfYWRkciAr
-IDB4MTAsIDB4MDJkNTA4YzUpOwotCXJ0d193cml0ZTMyKHJ0d2RldiwgMHgxYzNjLCAweDAwMDg4
-MTAzKTsKKwlydHdfd3JpdGUzMihydHdkZXYsIDB4MWMzYywgcGF0aF9zZWwgKyAweDgxMDMpOwog
-CiAJcnR3ODgyMmNfZGFjX2NhbF9yZl9tb2RlKHJ0d2RldiwgJmljX2luLCAmcWNfaW4pOwogCWlj
-ID0gaWNfaW47CgpiYXNlLWNvbW1pdDogY2U1ZjNlYzNmN2EwMTFlZmQ4Yzg0MGU0MGQ4ODBiMWNi
-NDdjZGE2YQotLSAKMi41My4wCgo=
+Hi Ping-Ke,
+
+> _rx_desc[4] and _rx_desc [5] should be __le32, not u32.
+
+rtl8xxxu_parse_rxdesc16() converts the words of the RX descriptor to
+CPU order in place before it queues the report, so they are u32 here.
+The expression is the existing one.
+
+Mehmet
