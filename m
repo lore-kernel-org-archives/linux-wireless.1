@@ -1,95 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551706;
-	b=cmfoDPxc8S040dOqkk8Ckm2DHddl13BareVzjr4HeAv47wHfTZ3bzZ4R120yfmn+xSQ0
-	 taMuYG8oWGP4Hyl+ztQ5q1GRCyG/PP4uz9MgSPMKtn9EjkN9l6Qqvc3eG5Mo/RlZjeWao
-	 FTIRJJ/PXb9mqcBvsF4Muue1RP2crMyRxydLmWxmTbt8xPcA0tDa24YaF0doUGKX5SMQC
-	 CqasBPlRt8n7Tt64F3khPR61mm4jfYcrVXlvglbYQO0JcHulVC3qWkUaCHPKKd2+nxWNE
-	 t6XUhQ0ajfuve56FJU72MhI8bVcim4jZofD3Fik0uEzBYnPSSRUK3HwWQDWQeq/3E6g==
+	t=1798554972;
+	b=OT7OBBF5qOrBvwAWRvqUZdjF5/Mo4uXzFqwMPiTb4fphlSwkGCtPrdygV6FP1kt3/r8H
+	 c5VFGl4ji2+JygW3Zoyq8UkUFKVLTSC37tv1Emo1fnmnNexMzhlO3U48kyUsFGnpynj7h
+	 01JAYuwmmxlvW4cKjDGGPFTjw/0tx/+0RRnNAFBaQNEwXxeUqu+vyGvVA7Fivi4YN9Mfv
+	 0++IBf1aC/MBfrKDFs4wzWHyF7QBd4aYxiHOCLVwIWf+ST1joOdu6wys81+R/P79XvjkI
+	 AN8c7sbhMXB1Euj9Hadh3+i4HHer4jvoCUWWDoouTLh1goMjlah7W6gME5kNozbOC8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554972;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=f1JUQlJVEDH5KTNcpBY3+V0sQTLm4XfqfHco8Z0xY+U=;
-	b=pmQt7OiMKIIWqGDgxQXUu+cl7YCsd63gkKSXtwNHfQkR5RVviJWz7yu877vXtUP7U49p
-	 KOhPRO+WAoixazml9xHbbY6TVOundWqjv89qRAaBnonluI172xjDCCpu5yhCMbVaFlbPF
-	 lRTdcCrukaWxbX8U5HR7jcxVBcZsKiqVOS3adrr9BIgU3cQBx/ebt7WmwvjC5lsSCfaQk
-	 9Upd93niUT7IZUPRrc6PSPC++DN5ceB0F7OBMjrZgFUuZs184//lz9h+J1LPx7rDYHCoa
-	 FCtq+jrceBZA9LpiKH8dFWfqRDLomYW+aVKNLZXGsizYWCyNc9XcCDSx0uvt4L8znyg==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=JQJkjKivA1PugenK7EzC26yVy399w3vwvl2+bBHPBbY=;
+	b=dEEXgTWUv7j6hpEvnpMeBGHmpToUtcvqC+Hxw70ns2ztpYMZfeL6JF7k9YKIC1KRy9X/
+	 eUo1bX7L7zpCIW/7/3/+9MTKct3t6MMiTlfV4aHcu9jJuR7Wm7TwSWqer1/svUAag8QBa
+	 JuKjMy2OnSSxz1bTJeRoC7mOonGZWVM5HLn5gKPxkDVefuvVwMiRvGI7eg999wC6Z9Doq
+	 gHR3ZFFAC2k2uaAWE633QSpsJ/VCthHUqAiy9zZ8TwAAImDuc3vy2cUMILvWFiB+gsYLm
+	 uId/m05nuhCQGV5JZjXtv+23oKCuYrSedO+qSrkQxJDUIvrHS12zu9orn69fvbPourQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ+pnrVQ;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl+OHJ4o;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B78F606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 13:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B78F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5EE5606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 14:36:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5EE5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ+pnrVQ
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f712c0186cso36402555ad.3
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:41:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vl+OHJ4o
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so44614265e9.2
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 06:36:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798551705; x=1799156505; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=f1JUQlJVEDH5KTNcpBY3+V0sQTLm4XfqfHco8Z0xY+U=;
-        b=DQ+pnrVQKz0ucrfczkvIARbwyQLPHZfBzNrZ+yiia9QC2FPjOXqHCssn5gjlRXFpZg
-         KX18+1X8cWehqtxPCfFJpTiX2z+IzhtuW1NI6usikmXT5/guElcC/b9tjdsdaYUmQE/E
-         5f1PUUDa+nJ/yW3bnfuel64g1+D7eWUsco6bhtCFsNTioxI/+DhZulEj4sJLAxLf5ciz
-         wXVQ+roRqaYwjpdiBfFjsaAatqeiAESXhbDrDPlhFhpOZ5CbiE2s3OjOO590qt0jx5SN
-         YDRJwAJsRWd3S5Er9fNL6Yj8aefvL3ul0rVaDfp4K5GT4daIqnNASP/7mo30/Ae+PZhg
-         LwJQ==
+        d=gmail.com; s=20260707; t=1798554970; x=1799159770; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JQJkjKivA1PugenK7EzC26yVy399w3vwvl2+bBHPBbY=;
+        b=vl+OHJ4oLWRNFYoo935HW4LO2YHcci+6tdj2MnyZYIcADVgun6tnGekeC4RzrBEgEq
+         ZqOq1uf5AfGpCBW16EOFWWdeU6ErFAw8+X84Hg/PmjxXK+WzNflyJdfWD9oWygIPahRs
+         PeSo4OyUWg9LCWOnvaB7MuBF9ZT4mLgJi+xpJYGW7MVHnVCHvn26+r8PDD6Nk9ZFmuRE
+         nhATAZHTZuJY5sXffS0w1rTN7HGdLHCP/8rE92WB2f/1WDHlXeC3sPZ5Zuo2wmd8F5M6
+         lpBRVazarHbea2PQWPL5AL1uwD4Eia2ZQyZrgCvZEbNEH0263saqE0PD1PsFd1UM1Dk1
+         DZTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798551705; x=1799156505;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=f1JUQlJVEDH5KTNcpBY3+V0sQTLm4XfqfHco8Z0xY+U=;
-        b=aU1/3aWUH4wzvLRgbpT+BuCuWT9H0B2zmnYxLJg6ypCJ9EiXIZ9N0li/RHHROs+Qip
-         I1Mle5CWROu/DRf5ns0fxmCX1oIMMObu3bb5QcyvXdKHUqJ2Ef2e5SGob9BEKabeASNj
-         d/LeFAgNaa6i8xWK2mT6wMUAtArxlubIn0c6VPPYKKLAK/U8dGpXNPYgbzdp2MZ0HeaP
-         6fqoH/nq2nAXp0lkwcHf6RjuFkZlgpjTcCFsuK6R8dQxjCbWm6uMcDpsearUqI09K9JA
-         mGHgU4AaXPpdAaOqvDbaoK6bPt1AzjNlSsrLuYER7tNTZkF+G1Fb8y+NhXlHqDNiT9Rc
-         fcbw==
-X-Gm-Message-State: AB4q+uExc6oiaVQrY/yyzTgJWrM4AoZazsuzh8bZbxPqpHO7FZxC2Snk
-	fbW91v0z1FXpyUbNOD2nRUYdNfkPwg8Bryb4n6qztwAKzYeGXITyWlMkP0/nQf9M
-X-Gm-Gg: AZFdTZf0GZEnoGheXvZq4CADITGJqpXkaib84ipeUNWonlAwqLqIAgsqmsq4KMgBFEm
-	ojl3My49ugkUN1dqW/LXm4MOzcksGDrHd32RguEdHNI5HsuxQYvXndT287XPtP3zZ33j+Kvd9Ls
-	YaANOxn/En+wHQNlOGhWBRXc3c6WAs9HyWEQoyH9EQM0UgPEKLsFskGn2g7atKC7cxcCEkzsCT+
-	CPlInANjorb2pxm3H4OexQ2Hn3ff2gDCiKPw96KwLEH5GGCgAdIE8o/UeV8RPxlIfoS9z4KiTmp
-	XFkq9HZUuFw5qB/+bkA/kRvybkJYyRH57wdB/pRMCVQeBzYmGJ6WPlaakX8NasAPEUFbq5axEQe
-	IDZdlaVrqxOZHuu5pHmCcMCoJ/BzdO49Yc9Ry/dL3H6W35Qf44BDcOoQUa8ua/KVM4VxJqRo6ul
-	7qwtujiV+SYN380VbPdPVC0znElBUsvIi730iWTAcG67t1kx7FrJSknYO9plRGBRUSDJkiW+ZIz
-	RqWlvLOzGE3dpGzAlTG7nvNYTH3VKInfudOGLOXPyMqdaqEcMUQAZV1Ty4JDxid46WkEdcpN8vR
-	fsbsMQsR7+N2FjJI3FSxD4MOd+Ljk2f6sIH2BQnGF+V9nPGLrqfUxBGzgPKS8ro5tl3TtCl8b99
-	G9KoCpSuJNITqtBCNU4kM6iA8sKfAxSwymRSpV3jP5CZ01yDOIOFwfo71FdZQURRgQw==
-X-Received: by 2002:a17:903:32c8:b0:2f1:ac49:7e28 with SMTP id d9443c01a7336-2f7722eac6fmr183260845ad.43.1798551705479;
-        Tue, 29 Dec 2026 05:41:45 -0800 (PST)
-Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm150787195ad.24.2026.12.29.05.41.43
+        d=1e100.net; s=20260707; t=1798554970; x=1799159770;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JQJkjKivA1PugenK7EzC26yVy399w3vwvl2+bBHPBbY=;
+        b=iNxr5oKwoO3uMmoR5ZUslPdkX4GqqrSyju3yvrtViRe0HYAMDitSkV72XgUBS0jpCG
+         jy/1z6z0m1Xt6k1+yAS9SmOiQrTbx9Argo9j9zR6scgQ5uvBB7Vp3M6y0mqANDrX5pEM
+         S28TrbCE8uEsjVeMMq4wabsbGIclaxQ/2Bn0Uc2Qvb5rGKsIR9eSyT0QX9EySuwHbuJb
+         yTC4e3ASy6b9OhnVXh4bOp4l8oESzfErM1Y83oDLvkaowR8Bo72KsxdiO4mzTEbenJC2
+         WEtAbcrOwzlTJLYiBV/fPK7VC2xnavOJ8kUo0SOgtv2uMBwxskGM4QGQmV9kPx61v2zc
+         V8Wg==
+X-Gm-Message-State: AB4q+uFBdS6jHfREJjqQ10SYimjcVFiNmDYH0snoUJ6c01cMnQiuOZhQ
+	dKgIHbqFVGTxLwrOTRfbL00/Q2pIHDRcZFZmdJBr1r0WY5ps42QvY3w2
+X-Gm-Gg: AZFdTZen5Q9VEdwvVSYQOR6txjijshiE8Fht8dbyitvYjhu2FC65/f7Esxybv6AnRDr
+	5MCDoRn8srIjZZaLrgjv9oNuZPsy4OHCdPAsyVVXKTblkYGUdos4ZZYIXulkRkFzU9voOFNFGTH
+	ils8HFXKrvP297XcNnXoLOngKpF1HT2OY2NxCL5e8q2J/hR5RLL33gEKg7QpVzsqz8rEl3k7cv2
+	ci2ZJV22KllclKsHJhUehZjyFlea7BcuDEZeainQyG5n2QYujBrP9fpUYFfW/69alH7bOGdlRi0
+	sXKSYfwWnWeWIgbG41/zjv+orEVktwcgJsjjPm3S7nHOOgJC9E/jENj0RskAcgWFZpXyk8hqysp
+	RghwWcHpAX7vX3bX01vRhqJV0wq+RTOZIGstQA+O8NkvpIaNU/5yXbt3qYg8lRqZtyW73BLDRif
+	R22fO3KdgEJIV0FlEzEiDjmZFCy/mMPGDqKWT6qhuzq4epy+i6W4tnZn91Bt305+WMn5qY/Mxgn
+	//XwCTvIeddWqRPn7FSL8dJlSY5JNor12uT8ojecjWUZxvIKySNFOEIiNHeiUIAk23EkMAQnwM+
+	9FykADiDmsZ/fc5EBQOW40Jo5OMA6gkfRRQeg/Mvh4TKLBeOsrZ9QMievdIHtOBKwv4GNeZJPGc
+	=
+X-Received: by 2002:a05:600c:4ecd:b0:4bd:c862:b807 with SMTP id 5b1f17b1804b1-4bdcf8ba12emr344234605e9.8.1798554970178;
+        Tue, 29 Dec 2026 06:36:10 -0800 (PST)
+Received: from malek-lenovo.lan ([2001:861:8c82:e400:1fda:3a8f:1f8b:614])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm69513228f8f.56.2026.12.29.06.36.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:41:45 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: [PATCH rtw-next 5/5] wifi: rtl8xxxu: Report the A-MPDU of each received MPDU
-Date: Tue, 29 Dec 2026 21:41:10 +0800
-Message-ID: <20261229134116.810383-6-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229134116.810383-1-hjf3108@gmail.com>
-References: <20261229134116.810383-1-hjf3108@gmail.com>
+        Tue, 29 Dec 2026 06:36:09 -0800 (PST)
+From: Abdelmalek AMIR HASSEN <abdelmalek.amirhassen@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	abdelmalek.amirhassen@gmail.com
+Subject: [PATCH rtw-next] wifi: rtw88: 8822ce: disable PCIe completion timeout
+Date: Tue, 29 Dec 2026 15:36:06 +0100
+Message-ID: <20261229143606.30022-1-abdelmalek.amirhassen@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -101,50 +95,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The RX descriptor says whether an MPDU was part of an A-MPDU, but this
-isn't passed to mac80211.
+On a Lenovo V15 G4 IRU (Intel i5-13420H) the RX DMA engine of RTL8822CE
+gets stuck within seconds once the platform enters its deepest idle state.
+REG_RXPKT_NUM (0x284) stays at 0x00080000 (RXDMA_REQ set, RXDMA_IDLE
+clear), the RX ring index stops, and no beacons or C2H reports arrive
+anymore until the interface is restarted.
 
-All the MPDUs of an A-MPDU have the same RX timestamp, so use it as the
-A-MPDU reference.
+The device logs a Completion Timeout in its AER Uncorrectable Error Status
+register when this happens. Disabling the completion timeout avoids both
+the error and the stuck RX DMA, without restricting idle states.
 
-Tested on RTL8188FU and RTL8192CU. The other chips are compile tested
-only.
+Commit 9ebacb1e7e75 ("rtw88: pci: 8821c: Disable 21ce completion timeout")
+fixed the same symptom for RTL8821CE. Do the same for RTL8822CE.
 
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Tested on 7.0 with the screen locked and off. Without the change, RX got
+stuck within 6 seconds in 12 of 12 rounds. With the completion timeout
+disabled, 5 of 5 one minute rounds were fine, 2 of them with this change
+and 3 with the same bit set from user space.
+
+The debugging, this patch and its description were done with substantial
+help from an AI assistant (Claude Opus 5.6 in Claude Code). All tests were
+run on the laptop mentioned above.
+
+Signed-off-by: Abdelmalek AMIR HASSEN <abdelmalek.amirhassen@gmail.com>
 ---
- drivers/net/wireless/realtek/rtl8xxxu/core.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/net/wireless/realtek/rtw88/pci.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-index 8088162d087f..13c66d40620e 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-@@ -6657,6 +6657,12 @@ int rtl8xxxu_parse_rxdesc16(struct rtl8xxxu_priv *priv, struct sk_buff *skb)
- 			rx_status->mactime = rx_desc->tsfl;
- 			rx_status->flag |= RX_FLAG_MACTIME_START;
+diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
+index 6e715f67c..5d1b7470d 100644
+--- a/drivers/net/wireless/realtek/rtw88/pci.c
++++ b/drivers/net/wireless/realtek/rtw88/pci.c
+@@ -1526,8 +1526,9 @@ static void rtw_pci_phy_cfg(struct rtw_dev *rtwdev)
  
-+			/* All the MPDUs of an A-MPDU have the same timestamp */
-+			if (rx_desc->paggr) {
-+				rx_status->flag |= RX_FLAG_AMPDU_DETAILS;
-+				rx_status->ampdu_reference = rx_desc->tsfl;
-+			}
-+
- 			if (!rx_desc->swdec &&
- 			    rx_desc->security != RX_DESC_ENC_NONE)
- 				rx_status->flag |= RX_FLAG_DECRYPTED;
-@@ -6765,6 +6771,12 @@ int rtl8xxxu_parse_rxdesc24(struct rtl8xxxu_priv *priv, struct sk_buff *skb)
- 			rx_status->mactime = rx_desc->tsfl;
- 			rx_status->flag |= RX_FLAG_MACTIME_START;
+ 	rtw_pci_link_cfg(rtwdev);
  
-+			/* All the MPDUs of an A-MPDU have the same timestamp */
-+			if (rx_desc->paggr) {
-+				rx_status->flag |= RX_FLAG_AMPDU_DETAILS;
-+				rx_status->ampdu_reference = rx_desc->tsfl;
-+			}
-+
- 			if (!rx_desc->swdec &&
- 			    rx_desc->security != RX_DESC_ENC_NONE)
- 				rx_status->flag |= RX_FLAG_DECRYPTED;
+-	/* Disable 8821ce completion timeout by default */
+-	if (chip->id == RTW_CHIP_TYPE_8821C) {
++	/* Disable 8821ce/8822ce completion timeout by default */
++	if (chip->id == RTW_CHIP_TYPE_8821C ||
++	    chip->id == RTW_CHIP_TYPE_8822C) {
+ 		ret = pcie_capability_set_word(pdev, PCI_EXP_DEVCTL2,
+ 					       PCI_EXP_DEVCTL2_COMP_TMOUT_DIS);
+ 		if (ret)
 -- 
-2.98.0
+2.53.0
 
