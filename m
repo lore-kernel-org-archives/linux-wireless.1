@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798549748;
-	b=0IGS/RZJbHPz3FFGwRlQxDoP/xd85DNMatE1IDw1tCX+99BRQL4r+uQJCZ7be0OefOIA
-	 FLEnuF9eudogzv1t5Fq7aQXxTv4BaK4mZu/pkcE2iUIvasAIgRYlM9jvFLzfwLAVC8NjO
-	 1bOlH69jTJTTP33vflRaZfxMPHK0oAXCiqCN7qyXn76sAgHtWJ3ORSOi93lmauuGPPtHL
-	 Sj3SZNmrCScjZtnOeTLljGx3M5ZNDXkKvEoqvldujMqMdb0SY3ChOJzy5+N+Uu9dmYAnS
-	 WwVeEbZvmofVpxvjtu5PgQkpWGYDljJczUNGW1NYDwDp41DVM9bHdDlP4U6BpfqSbCA==
+	t=1798549749;
+	b=JvbxIfbgNgiGSRpJrtfvxvsGvvfc060NwJn9ju5Yah4vmqU6A0wfRUnWUzOB8zPGEZmw
+	 AY43lnKHb4iK/OfeELAS0qWXCyaBiXTllblQEVAqO2UkR2fAh7MHf705/wb3lprmEXOIC
+	 pwgm4grskuG7Xg1crcEhqHWrq/puFELoz5vok71uGB+Uaj17HEGoJwwTgUbMncIRCyUmC
+	 S3gEHePI0uYwFzE0Rcko12OICQ9ehq8YYbN+2mZAvnZWAypmgJMvByI2THoiVZ7qfVhzw
+	 ZvQfKy8oKIjGBXqJfMW2vtmzQB/UZ5Zpfy1Vh6begMcKK+NZvVlRwEAHmDSdt+IOL5g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549749;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GiWbsPrVpmrtMXuiE+HVM6pB9aaUUr9nw/7Wc8m9QtM=;
-	b=zp6i3SUX/1KZHKm9ncmvDHkb/NrZcViOipk9nCkwDZTsJR7KxLsdGWMPvH+gjie5NCHd
-	 W/FQmzL7L+sHNnFVsf6EsuwsM+EmHfkIj2Zzh84Q7KKz0pl5dFiegpXvRz5ARjq+9kZDf
-	 PrltVrcHKGGoqWuXbsye9chcauM1oxc1wOqXV1DQY6mywLOM5R2OhkhimoLjkE3ChRilV
-	 mHrc5+xGMj1scJ2sbY6yqT2uA2BawO6/6GTxpAdAVHtMnnfK4bElfe2rUXPM2NFSrCLaW
-	 ZkAQ1EaCg7GTxQ4BGHz+9BROMPY0qOpajvZBJ9NaDJ3sxgy6JenObm4oUN3vaQIDmVA==
+	bh=HdH9+IRlDv2RsY+nrgAkcz3XGZdqAlrw5zatY2E45EQ=;
+	b=31bMfcgEz0D7NZ36lr9L+jOL237ofc1o5POcauhu/wVUBRpm+ABelJPJvJDD6ofhE2ZZ
+	 Q95TeEhZP6+byvSTn5M09HnoIIZ7ziDxIHDKl+7UUOD+0fGs0N9ZwItw11oBE2ZPLa9/P
+	 P05Gq3BxUATalAnsgEaz8V/d8iddQa07MFXsfu96BbCmvR6EiB12yUJdRGoUJddVsWlAp
+	 N2Xp7YSfwCNyPuefyMP7xhxJqBZbNseRmukVC3TCnxnrdt7TfHAvteYLfx3MRyZKsJYgC
+	 eJe+GDsodjtkVA0bttYYxGNLKhQgZ4fzXdIlPeqrtOUwjLt/kQch1hVWb0i7EaLN9Qw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cYU/J38F";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0WL4ogu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60EE6606A695;
-	Tue, 29 Dec 2026 13:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C0C606A68B;
+	Tue, 29 Dec 2026 13:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cYU/J38F
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0WL4ogu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798549748;
-	b=TfhrZnqHrfu5tRvbegLwf4xON0m25dBAA+19kOL2uSeFh6MfEuxta4rb5kxHhYpWT/Ig
-	 FBAWMI88RyQB8gzAwH93KW4qwzxzY2t+wA4dAghZ7ZKARW9eqSa/AvPioHG5ymMbWORdh
-	 XjbgmNW7RuEFJdSd1DIuVYg5HS4bvLFKBNYfWgb+7CS9Ew+zs0Bpo1yltFfbJjzUoXNn6
-	 UgJI/QJillU0Z7bdS7qHqzfUtkDnnUo1oS0Vd5O+ecVoldnQq1PWVryLsDDN+ns31r0lk
-	 dmZOVLDLsDemCwPMLIKcB3A2iBNcsv3vNzCxEoB+piHQxmcWYq3MNIxjOTZtLqYzGbw==
+	b=ZRoRYCmGpX59AsOj7YrKWxb1Lf24Gu6OhvHfB0f/myVcFPaI1cacIGTrzdFty/+Pv2/e
+	 5Ywaj4AlAxr0+rDj3UC2seL9mxQWKgQLU/eJQwVVCmKNuxyF7kbm/kNE6mmu9ZeiQNFi4
+	 aDRuEUCNTog7TLqKbusApPRR8nKjTJOTIX+rP2i9AMSR4hBouhpHr2Z5ZjTV6Ef2o4dzl
+	 EgNtsx2kBoxIv91qgjUmRNUfZCvZyvx0bp+dR0UG9lh2ADf3qqIj/XrihMlJrhJmqaX1X
+	 JuwB+bQSR4i/4IjAbYf6eNVStHinasu0n6GX+4mn3xnyJkIOlUWYqvFnJfOrwWRfRLw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798549748;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GiWbsPrVpmrtMXuiE+HVM6pB9aaUUr9nw/7Wc8m9QtM=;
-	b=kCNt+PLuQ/VaJilzENi/TdJh/ZBaEq8fJBnUcNNE1i9rON+Mo+Ou5UMpZ/U4X0pygp4G
-	 UdNr2Zl1GE5vxnF26xq/AYmyztv8dms4K19oex2nnDNdisdb4GHpVv3H3+U3NVpNgN3lA
-	 eaFZxq5JT9SdP8RQ5C+W/jdU5mETO0b53kFrrSNv+8vAFA5zLjrhVrZOiUkxBJn6wIckx
-	 eHK8otgtbU9l2gk7ugSy+UVDCS3eBL/iBV+kZAaLDENyx0ia+qQewLMsKYtDk39rWh/Y8
-	 pwsEWg/2ZSwDZ05ta6l2XpRmvTkpAkkHo0Lhtsqg8S4K4XhFuhZkjc1GQMaU+7RA3mA==
+	bh=HdH9+IRlDv2RsY+nrgAkcz3XGZdqAlrw5zatY2E45EQ=;
+	b=3KhKtAlT3UcP0gKwZJHpklGcEJMIDNJVB2BQQO4RctmjqIfyH57NHZjY0eEe5MJCWiMf
+	 /GZ6pjS6gUEO3ec37i/Gh3ymrb64I+clIpNFHrOcndY4bKCsIIrONk7vlY0gvSX2izTfs
+	 wOSBgJxh1LWhlDlmM5axD3lZSsyGDtMptIZKZeEpjeZ0H90ZuBYGUR2mSh+6fXMkcJOkP
+	 ajECHfYEIqZQYVSDU3G9P9Qiheamg3kk9vXRlG/KHuoOQXKs0vfrotmaeJcXEPe7AXAz3
+	 w4K0l4oVfuDM7qSGgYR3uLDz6+dX9uh86QHfINpKIqSo11KVAcwnVNlMMsdfW0La9rw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C77591F000D9;
-	Tue, 29 Dec 2026 13:09:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6EB491F000DD;
+	Tue, 29 Dec 2026 13:09:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798549748;
-	bh=GiWbsPrVpmrtMXuiE+HVM6pB9aaUUr9nw/7Wc8m9QtM=;
+	bh=HdH9+IRlDv2RsY+nrgAkcz3XGZdqAlrw5zatY2E45EQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cYU/J38FWopPz8TV2sit8G+1LPsZk2353zq+X7ZNWrVQBuLmBFI2Rn5veTw4x7+xk
-	 9K9cxZ4ZUMHibyJgxtC5ckwJ1VckRGAnD21BUVk+K3EJWl27nGq7puBsv46UxNkIjl
-	 7Mz56CZegjzE+q7PiqZw8EuJCR7r0XpeUstCKuxUYU534lHBNZ0niiJM70jFFbd9ZD
-	 pWqQSt8yjulYrLLrfe1MOBcd5JS49QJaOWldsL3FgIbBdcknWKUHRU4g4ah2IZv/mu
-	 7meWaldJFKogyl34qqSwek6IGvKfONPuD6RJ7NsKE7qdlnUWrrI0NGZkLUpnoA9XBX
-	 5YKVDzKSg0eNg==
+	b=a0WL4oguujEvnliBwtRY38cdD8SbLBI6dzy803wGYYQrjjo4FnRNEay1oPPKQNOip
+	 koMRexf6K8oUcriH8vjux9bVJNegaRMhHSC+tIZzmhoNKn2yz/dl6oU1OTNwPqISYX
+	 qybJ98w11byyl/VF8D9vz5442jQ/lRRyVaC+fq/LzZQ9K7qker8EsetlvS9EPGcjMA
+	 +c9zXflHZiL/dXosG/wYiQN/EnyMdRzw9sO1ZMh0/PteHyA/aPoG66uSY9lqMItuGA
+	 TZm5Y0GghIhYaWgk0p6YHjiBgmJPvaOZ2qB6YQB21lNsuuaJxPhfvFT/O2PJeIL7H/
+	 3bTk+nTkC7u+g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4E2D4586BC;
-	Tue, 29 Dec 2026 13:09:07 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 03E16586C2;
+	Tue, 29 Dec 2026 13:09:08 +0000 (UTC)
 From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 16:09:07 +0300
-Subject: [PATCH rtw-next 3/5] wifi: rtw88: limit hw_scan to two SSIDs with
- 4-page probe requests
+Date: Tue, 29 Dec 2026 16:09:09 +0300
+Subject: [PATCH rtw-next 5/5] wifi: rtw88: keep receiving all beacons in
+ monitor mode after a scan
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,18 +84,18 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-rtw88-hw-scan-fixes-v1-3-d74a1b17213c@protonmail.com>
+Message-Id: <20261229-rtw88-hw-scan-fixes-v1-5-d74a1b17213c@protonmail.com>
 References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com>
 In-Reply-To: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
  =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549745; l=1963;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549745; l=1318;
  i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=x/5DpBY+SaazcrO5OxvXoX3iZ/pgKnxYqqjgdlW1ZLQ=;
- b=zUTFciV65CiUpUYm9NLxQiAPhhuzY/7K3LDBdXuidgXPoRyMWEyU+3EYQhGZRXBp/wOl/ELZP
- TDckNgmTf1ICcdPgosnMfumOM5BBh9I+YVtpR1hNyzd0/X93tO7FdfN
+ bh=awXJgZmeu32R0wQGL5QF9uZqcLXnF6Gv+lgEy5rUULs=;
+ b=HNF46NmZzHFBAFmQcUrMjgfnaZinAXUrhaD/AQ8FqZjgNJtyGKD3IwqZfkuwDZG2Pqof+/T1J
+ /leTrcmOkwyApvkaBEFY6yjGm789/0Z+J1r+6qghW0E74oC3NU06SvA
 X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
  pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
 X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
@@ -106,45 +106,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Eren Özen <erenozen@protonmail.com>
 
-RTL8822C firmware 9.9.13 and newer uses 4 pages per probe request, and
-every SSID needs one probe request per band. Only 24 pages are reserved
-for them and the channel list. With four SSIDs the channel list is written
-into the H2C queue, where H2C commands can overwrite it.
+The beacon filter (BIT_CBSSID_BCN) is turned off for a scan and always
+turned on when the scan ends. A monitor interface needs it off, so after a
+scan it no longer gets the beacons of other networks.
 
-On RTL8822CE with the Fedora 7.3.10 kernel, "iw scan ssid" with four SSIDs
-found nothing in 3 of 3 tries while not connected. The firmware reported
-channel 255 and the driver warned in rtw_get_channel_group(). While
-connected, four SSIDs worked in 3 of 3 tries. wpa_supplicant sends such a
-scan when three hidden networks are saved.
+Don't turn the filter on while there is a monitor interface.
 
-Three SSIDs worked in my tests, but they need more than 24 pages too, so
-allow two. nl80211 now rejects requests with more. wpa_supplicant reads
-the limit and used two scans instead of one, without warnings.
+Found with the help of an AI assistant. Tested on RTL8822CE with tcpdump
+on channel 1: 18 beacons in 3 seconds before a scan and 1 after it. With
+this patch it was 19 before and 18 after.
 
-Found with the help of an AI assistant.
-
-Fixes: d2eb7cb97c7d ("wifi: rtw88: 8822c: extend supported probe request size")
+Fixes: 10d162b2ed39 ("rtw88: 8822c: add ieee80211_ops::hw_scan")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/main.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/wireless/realtek/rtw88/fw.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
-index e0aee595e..0f2026091 100644
---- a/drivers/net/wireless/realtek/rtw88/main.c
-+++ b/drivers/net/wireless/realtek/rtw88/main.c
-@@ -2317,6 +2317,10 @@ int rtw_register_hw(struct rtw_dev *rtwdev, struct ieee80211_hw *hw)
+diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
+index d715b1ca2..e5cb42829 100644
+--- a/drivers/net/wireless/realtek/rtw88/fw.c
++++ b/drivers/net/wireless/realtek/rtw88/fw.c
+@@ -2431,7 +2431,8 @@ void rtw_hw_scan_complete(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
+ 	if (!vif)
+ 		return;
  
- 	hw->wiphy->features |= NL80211_FEATURE_SCAN_RANDOM_MAC_ADDR;
- 	hw->wiphy->max_scan_ssids = RTW_SCAN_MAX_SSIDS;
-+	/* the reserved pages only fit 4-page probe requests for two SSIDs */
-+	if (rtw_fw_feature_check(&rtwdev->fw, FW_FEATURE_SCAN_OFFLOAD) &&
-+	    !rtw_fw_feature_ext_check(&rtwdev->fw, FW_FEATURE_EXT_OLD_PAGE_NUM))
-+		hw->wiphy->max_scan_ssids = 2;
- 	hw->wiphy->max_scan_ie_len = rtw_get_max_scan_ie_len(rtwdev);
+-	rtwdev->hal.rcr |= BIT_CBSSID_BCN;
++	if (!(rtwdev->hw->conf.flags & IEEE80211_CONF_MONITOR))
++		rtwdev->hal.rcr |= BIT_CBSSID_BCN;
+ 	rtw_write32(rtwdev, REG_RCR, rtwdev->hal.rcr);
  
- 	if (rtwdev->chip->id == RTW_CHIP_TYPE_8822C) {
+ 	rtw_core_scan_complete(rtwdev, vif, true);
 
 -- 
 2.56.1
