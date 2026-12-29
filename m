@@ -1,92 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551697;
-	b=4+ntMC5EQu7UHitZdo9rY5e+ku+h63GGdWjxDgyfu/IwRD1eSu22GVKIzpyiGVTH3y1/
-	 izU4Lx6VPlHA4Oq/Dd+ODs5C+EY7lrwyuVlhJZyFBB/OMmZnKT2ZijEIBCV3HopKRTmlg
-	 pB9YXv6EQCkguBPMyZLzp8tDOMJS0IlWh6I+y9v9zktvHCoSXx4T5VahA/NTTYf/SNjx3
-	 VVi4qW6jxt2WrlAeCydJ2K16PVNd2FhKbxNXVCtW5kM2h/jno1/e3HameZV7yd8aMtPmT
-	 P6q9qh6KBQt/nwbwXy5Yz5Z4mlrihTPzLvNabRuSO0hHu5P9YIfo++QPPPXDtzP8QmA==
+	t=1798551700;
+	b=nMC2s908OKvRfVuFxOsBJIMIt3BfxJgCgiFZwYwKg5ZeGTPI6kS7thgnGqx7orRhI2g9
+	 4+itpRdfuLRA3u/XktAGCqzwumBo5c5jZL9DtYFeW5NtsuXbyWw5Y2n/DeJYV3fMTLEN9
+	 EcKZrqm8rPG/DQEgnvJUtT9HVriOKrSGNmtSPZ3zUddZZsOBSXDm2syd086wTad7ucUWt
+	 DFSbXhMqvklyWiUXhjvZsHMSgZ7GwZxEuV5klElsEFjjWDXUrRD4+8dgqqMUxUAOXmK66
+	 iMm3p0zmrT20ZMEC3817i5Rhdsx0FzcBGUyDYcH0mEU+WfeLba63EptSabjD+6nEK4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551700;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=wMaKbeoiSfPyRm4tCanVKKLSeGAuz4xassP7NrmJm8Q=;
-	b=z16Y8vfBszvCPJVUCJYn97P1pNp0b4LaXabe5zpbFXeJkN9lKhRwi/nMrjjYncR8kr4Y
-	 DAFWMX2JqLsWq/vwT3xjkzC8W7XGgv3Waswnb9EJ7wMDiVAKjZ42n4GD2+rX2rcxa3kEM
-	 miBG9PjD9b4TabyVCX/c2qPf5ajnAkRhGZaDJFWXHwa6f7sKAhxMNrCE+UEFRsFPSLfoo
-	 Wr+hNAKTSA6dbmkqelfs5o7jtGfsonLVAIKMa1rIZl063xRIse9KeOOIodz8DB6A3/jYy
-	 wQoV6uslRpZa6JqoFtQQ8Fy9rRh6ZFPcry3UbgClqdxzJgQxl6Ua5oOVPU0BsXR8p0Q==
+	bh=U+cxZ0nWikm6ImHPZTwo9gT/oF6RI/aL5X0cSZbl+Fw=;
+	b=SOheSodZSPDJWzoTV3ypObaWX6gA6Q1A15UyCIz5dm/70lOMtuTShSlQ6E+mi81dxD1q
+	 Sq2b0qPUJ0cx9PyytAjDmS6EPTQUlhKVLWKMjkTmRYiG+UKsPmlhr6FGIKDYgMuyzc3zw
+	 E4PWLpdJoLnLLlQndng+e+KRIRXspm9wS9DElBjDg6XEkef9OmLyeD8eMSPSbbevNxzzy
+	 7/UOSsnCVirdspiWcJut1Qsfg+Vm/M39dR44CeFQXFHduJk9x+LbKTvMWMyZVYgzKfTRZ
+	 7sVLDUcAQzUDJlP7+YtZ9tEJ7Xe8DbNOd90Q+M0bnHGi3FYvY+qwpL5x4zG8aJhhUhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ddn1E78o;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="cl/C+9Rq";
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D730606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 13:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D730606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1027E606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 13:41:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1027E606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ddn1E78o
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f723cd65f8so26781235ad.0
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:41:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cl/C+9Rq
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f7309e15a4so51151625ad.3
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:41:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798551696; x=1799156496; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798551699; x=1799156499; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wMaKbeoiSfPyRm4tCanVKKLSeGAuz4xassP7NrmJm8Q=;
-        b=Ddn1E78o8Bnzs7nDqTwMeE5m1gtyiBsWHaFr7nId7I+bojMf/KvM9Wt7xmLTR4U/Fy
-         zAnh02WxgE9AqntCo6RWDNlbcIi+IGAryxycJpFPXRxgv7z3D6WuQK/z7b3drRMLp6eS
-         /yqnkVTNUQBNKPvB6a7ORzbE2CI8lM6r9Z1XRino4IeyXHOvTxrHoZ3lzma5WZNz8a1J
-         UT4ajVVl7Z2jgPBT822rGgAUOh8iqxTb8D+yuZbzH6NxmVUrYJXysHTaEApeZwq4WQFx
-         3403pcjq/TsKHNdApW379Ynupu6CgRB8WUvuhCoxq1dsmtvoujMyjcI4EsQZs6sNVebd
-         agVQ==
+        bh=U+cxZ0nWikm6ImHPZTwo9gT/oF6RI/aL5X0cSZbl+Fw=;
+        b=cl/C+9Rqfjtx5j5ONO2Moa7HY1fKr2ybqGc332lXlCWrgruwsHTN646QaTe2eN8Qj7
+         Gtcg5MHhfkz33RpAwtjm7ubrF6B8PhMs95ftx8gDFlvvRkFwWEdD56avXoJN4tLLTIPf
+         P3++3gajwfI5jY9+JOoquDAIZH+t1Tr1y+43lxPdY3Ux8H3Dbd3n+OKxD8XHTsFP3qx0
+         eL8f6Pd62mPyI2w5SliuE4/42GOV39a4Wg1jl3mJrt2cOPBIDQvk+zoQmGevB6J9FTZe
+         Hw5xI8vpN7gDga5E22rAqkRzqyni+uabZPKFsz7IdnF81ExB3o52mFXcZpapMr/fZaUQ
+         6MUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798551696; x=1799156496;
+        d=1e100.net; s=20260707; t=1798551699; x=1799156499;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wMaKbeoiSfPyRm4tCanVKKLSeGAuz4xassP7NrmJm8Q=;
-        b=0IOh35OoyoU1wVCT1F+N5EohtgxKUVJPiuHdvzXhh2Z+/3XIz13bGGpQTwnt4CkSHH
-         lXrQInOVL+vE2JR8h/2ipPa/RLr9/s7ZvQ/rqEjUzXQLJkkJrSPsTBKYXZ78mWhRcmk6
-         k5HoceSjykAzRjQfs/KSUgxn+MP3JD3qVNfBtC+BPP71608fChM0ao4BEIThX7wzx5Lm
-         EmtzV4PkLjdfD/fqTp7yKjDumXLDEudfMAv54syJzeMXhoqY3mZdU6R240450aNoVIl1
-         8P5xsZ8mGxmu/JIpdxF0B+FxOhLtnIVqsxtDyZDcauIjijTmW9gHNf6TfHx3gPbjDsUL
-         9H0g==
-X-Gm-Message-State: AB4q+uFCnU8MZRCKyKWGE0ncEBeduP3475rz0aMSF0L/rfUX+3M7kx1Q
-	A7sotvsLUPCHVfcpi12fKy1lnbH10bVGppqG6OWbb1c00KJtXtJeD04vtmRM6VvX
-X-Gm-Gg: AZFdTZeLs5IGm/baqPPhUwZn4RNs7JA0q0EEIxz2y/GHtx8s0rudGlkCPWDL3QUP+HE
-	m2nr5SGrV07PqKN55pPEWO+cqt82Abe+cLKUSKTiHohr7j9UyCOp/wcqAEGQazdeCvN32nKrMmc
-	0o1tykSnKWBcMniEaiAQ27C6Lr+tKbZ6Ie5ycAe6xjzzyYC05n84KJ1hcmvjS6S69I56A0u669L
-	IOsEfUZsgwG+fU4eF6yzwHPOSdFNm0h7H2KLBYgQvI21e4EI1rGhqnccvhfs01/Xn6xgEzd5TED
-	lYqddZEkoI9Y0ElGnM4nDk3m5zBv3cRpPO4Ce300ievahnLKYrsWs6VltdvWDMukQvi6VEyC7vj
-	xuJ0olmPF/tvQqKO8AeSW9ShnkN87AFOdbfnc1/c9G8o5Y30Tsn97DeFujq82nRXinklyNIcTI6
-	TzraO6iomAAmHG9jWB3eLQbVLkE9Nirh+VTlgC2WbtQ5JITkVvTeaxdd4o2nlLcdeZpl6HATorX
-	HrX3el+BIinufic4At7y4OdFjuh4AC4zShDIuhJzXVbRc9w/Qa1qMTUZX3JO82h+F0j682v8t4+
-	E7RaRrnABWx/zZW9Ue/wBru6VxFyXdj0Rm/7KRBZwfEp3NT2rU/5O/BpTfhzZtOf4SCHvTvbXRs
-	CeshIhzlf0iMiEZOeriIXLQdpRE3vM+7B6ZrWA1DVG+Lg821Pk9wBjZU8WVBnNyUQ5A==
-X-Received: by 2002:a17:902:e54c:b0:2f7:2f17:a46d with SMTP id d9443c01a7336-2f77225912amr155187735ad.25.1798551696380;
-        Tue, 29 Dec 2026 05:41:36 -0800 (PST)
+        bh=U+cxZ0nWikm6ImHPZTwo9gT/oF6RI/aL5X0cSZbl+Fw=;
+        b=jFoKdcBMTlbEY5wMuLIzE/PO2bm46gSybWCOg0sX1aXk7Q9UWxn/SzV3m9xcLOy93/
+         E3NXOSuxsW4lA1v6YPK/OyQZIHtsuLq7+raVSirRwLgs/A5usrP96VnVtfIL9kA73f4i
+         Qh4AKph3eqhpSSgH/q8BUYeoJkSDGxhE9cGK6ZXHZFbU1F1x/f1EAoKRoiYcm2BIm7ml
+         kV36BxZyZrcbz7zJkygSTBvfEEkGRHZn65xFTITX5HiDW8sCB1l5VANoh5K8ZxrHcWMG
+         B+6/Cbte2WkhiubEzANJgdkF7MENWhO2lXg8tpJozMo5dJigXEJ/UC4dShJq4W/v6tW3
+         BRlA==
+X-Gm-Message-State: AB4q+uH9bFOTh8UPcB9hNPeNP0vlPWEkLQ7gtF0Hh5JSy1IbuekxuKbB
+	sWhtzw6wne15ej+ezikl6YXKYiE+xpa+8xT8guw+YukvcQ+8qAS5gO20Mx7KqxQg
+X-Gm-Gg: AZFdTZdJ/kqx4ezKVS26bsQtxd1y+8t7AWGSUDyAVlnXPI0zodbd67TidqP9WMl8MSt
+	Lgs01L9X9cTz8kcYX4HHs9Wnt5avSzAB6JbqT3XW3cCw26BgL5iuVdzA4FLNh8aT4odZwjYRBBd
+	qPXuYXnJyDQ4yTWCqhPWwJfN7Fneo/RppaXeF3Cdn/CmrKjKEeT7vvQlkl6zozTBvYFBf/UrEa8
+	9w9i8lg9JegeyYogpy+lzw28PkObNwHNiOT/2V+DZNV9KwEd2CWWXDREKC5vlAXJevxrs0RGV3I
+	TjyRd99b8stwb2khl5d2T+tVwOLVq38t3ohjFStwvwQBc9RiTDV+HCb8uGJP5Yeo25qcacny6uE
+	RKywg5sAW/VzOhvL0psDta2pKg9WKlXv0ZGS6fGpmTFn8EWZxxJRX7FViMgCOHruHwkrPzoAO6v
+	aK49x/5+pcFf9+LvTbZBN4dq1r2tTh31Vj+n7SOA+UdpwuBZzeCBDk935T/Laq40WPcwHUdvBWy
+	IwOElbRfqfIPtSHT0N8hnUr7IFhp/ws3Jr8ZR/xbGGoDkloe12RKxKCNPT1R7O4mM6PEXyobWR+
+	PX3/5vol8fso2ujIFRTCkq8IcV9A91tGLwCsn2n8EGBes4hvCydrZOgrUXqmSQVj1xnzd/2hYlt
+	RnLJzVGuHU+MYopiZgIeokKaaOWZftImqBRVPO2J7jp9IoBgsHUv7S1WKojVAewEtQoAm9Lr7W7
+	EyhI1XqEujwZs=
+X-Received: by 2002:a17:902:c943:b0:2f1:7ce0:9f41 with SMTP id d9443c01a7336-2f772374c69mr184043045ad.35.1798551699332;
+        Tue, 29 Dec 2026 05:41:39 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm150787195ad.24.2026.12.29.05.41.34
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm150787195ad.24.2026.12.29.05.41.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:41:36 -0800 (PST)
+        Tue, 29 Dec 2026 05:41:39 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: linux-wireless@vger.kernel.org
 Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
 	Ping-Ke Shih <pkshih@realtek.com>,
 	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
 	Kalle Valo <kvalo@kernel.org>
-Subject: [PATCH rtw-next 2/5] wifi: rtl8xxxu: Report the TX rate on RTL8192CU and RTL8723AU
-Date: Tue, 29 Dec 2026 21:41:07 +0800
-Message-ID: <20261229134116.810383-3-hjf3108@gmail.com>
+Subject: [PATCH rtw-next 3/5] wifi: rtl8xxxu: Report the TX rate in the TX status
+Date: Tue, 29 Dec 2026 21:41:08 +0800
+Message-ID: <20261229134116.810383-4-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229134116.810383-1-hjf3108@gmail.com>
 References: <20261229134116.810383-1-hjf3108@gmail.com>
@@ -101,113 +102,98 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The TX rate of RTL8192CU and RTL8723AU is set once at association, to
-the highest rate of the rate mask, so iw always shows the same rate.
+The TX status has no rate, so mac80211 doesn't know the last TX rate of
+the station.
 
-Read the actual rate in the watchdog.
+The data frames to the AP are sent at the rate picked by the rate
+adaptation. Report it in the TX status of these frames when they
+are acked.
 
-Tested on RTL8192CU. RTL8723AU is compile tested only.
+Tested on RTL8188FU and RTL8192CU.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- drivers/net/wireless/realtek/rtl8xxxu/8192c.c |  1 +
- drivers/net/wireless/realtek/rtl8xxxu/8723a.c |  1 +
- drivers/net/wireless/realtek/rtl8xxxu/core.c  | 25 +++++++++++++++++++
- drivers/net/wireless/realtek/rtl8xxxu/regs.h  |  1 +
- .../net/wireless/realtek/rtl8xxxu/rtl8xxxu.h  |  1 +
- 5 files changed, 29 insertions(+)
+ drivers/net/wireless/realtek/rtl8xxxu/core.c | 50 ++++++++++++++++++--
+ 1 file changed, 47 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/8192c.c b/drivers/net/wireless/realtek/rtl8xxxu/8192c.c
-index e31bf16d0ee5..a031f354184c 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/8192c.c
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/8192c.c
-@@ -723,6 +723,7 @@ struct rtl8xxxu_fileops rtl8192cu_fops = {
- 	.tx_desc_size = sizeof(struct rtl8xxxu_txdesc32),
- 	.rx_desc_size = sizeof(struct rtl8xxxu_rxdesc16),
- 	.has_c2hevt_tx_report = 1,
-+	.has_inidata_rate = 1,
- 	.supports_ap = 1,
- 	.hw_feature_report = 0,
- 	.max_macid_num = 32,
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/8723a.c b/drivers/net/wireless/realtek/rtl8xxxu/8723a.c
-index 18e038b82f49..d8113f7cae1d 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/8723a.c
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/8723a.c
-@@ -632,6 +632,7 @@ struct rtl8xxxu_fileops rtl8723au_fops = {
- 	.rx_agg_buf_size = 16000,
- 	.tx_desc_size = sizeof(struct rtl8xxxu_txdesc32),
- 	.rx_desc_size = sizeof(struct rtl8xxxu_rxdesc16),
-+	.has_inidata_rate = 1,
- 	.hw_feature_report = 0,
- 	.max_sec_cam_num = 32,
- 	.adda_1t_init = 0x0b1b25a0,
 diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-index f426b7e20a04..9691e2525a5a 100644
+index 9691e2525a5a..b248c615470f 100644
 --- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
 +++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-@@ -7557,6 +7557,28 @@ static void rtl8xxxu_track_cfo(struct rtl8xxxu_priv *priv)
- 	rtl8xxxu_set_atc_status(priv, abs(cfo_average) >= CFO_TH_ATC);
+@@ -5197,6 +5197,45 @@ static bool rtl8xxxu_tx_report_release(struct rtl8xxxu_priv *priv,
+ 	return claimed;
  }
  
-+static void rtl8xxxu_gen1_read_tx_rate(struct rtl8xxxu_priv *priv,
-+				       struct ieee80211_sta *sta)
++static void rtl8xxxu_tx_status_rate(struct rtl8xxxu_priv *priv,
++				    struct sk_buff *skb, u8 count)
 +{
-+	u8 macid = rtl8xxxu_get_macid(priv, sta);
-+	u8 rate, bw;
-+	int sgi = 0;
++	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
++	struct ieee80211_tx_info *tx_info = IEEE80211_SKB_CB(skb);
++	struct ieee80211_tx_rate *rate = &tx_info->status.rates[0];
++	struct rtl8xxxu_ra_report *rarpt = &priv->ra_report;
++	u8 desc_rate = rarpt->desc_rate;
 +
-+	rate = rtl8xxxu_read8(priv, REG_INIDATA_RATE_SEL + macid);
-+	rate = u8_get_bits(rate, INIDATA_RATE_SEL_RATE);
++	if (tx_info->flags & IEEE80211_TX_CTL_INJECTED ||
++	    !ieee80211_is_data(hdr->frame_control) ||
++	    !ieee80211_has_tods(hdr->frame_control) ||
++	    ieee80211_has_fromds(hdr->frame_control) ||
++	    !rarpt->bit_rate)
++		return;
 +
-+	if (sta->deflink.ht_cap.cap &
-+	    (IEEE80211_HT_CAP_SGI_40 | IEEE80211_HT_CAP_SGI_20))
-+		sgi = 1;
++	rate->flags = 0;
++	if (desc_rate >= DESC_RATE_MCS0) {
++		rate->idx = desc_rate - DESC_RATE_MCS0;
++		rate->flags |= IEEE80211_TX_RC_MCS;
++		if (rarpt->txrate.flags & RATE_INFO_FLAGS_SHORT_GI)
++			rate->flags |= IEEE80211_TX_RC_SHORT_GI;
++		if (rarpt->txrate.bw == RATE_INFO_BW_40)
++			rate->flags |= IEEE80211_TX_RC_40_MHZ_WIDTH;
++	} else {
++		/* rtl8xxxu_rates is in DESC_RATE order */
++		rate->idx = desc_rate;
++	}
++	rate->count = count;
++	tx_info->status.rates[1].idx = -1;
 +
-+	if (conf_is_ht40(&priv->hw->conf))
-+		bw = RATE_INFO_BW_40;
-+	else
-+		bw = RATE_INFO_BW_20;
-+
-+	rtl8xxxu_update_ra_report(&priv->ra_report, rate, sgi, bw);
++	/* mac80211 ignores the rate of A-MPDU frames without these */
++	if (tx_info->flags & IEEE80211_TX_CTL_AMPDU) {
++		tx_info->flags |= IEEE80211_TX_STAT_AMPDU;
++		tx_info->status.ampdu_len = 1;
++		tx_info->status.ampdu_ack_len = 1;
++	}
 +}
 +
- static void rtl8xxxu_ra_iter(void *data, struct ieee80211_sta *sta)
+ static void rtl8xxxu_tx_report_poll_work(struct work_struct *work)
  {
- 	struct rtl8xxxu_sta_info *sta_info = (struct rtl8xxxu_sta_info *)sta->drv_priv;
-@@ -7566,6 +7588,9 @@ static void rtl8xxxu_ra_iter(void *data, struct ieee80211_sta *sta)
- 	priv->fops->report_rssi(priv, rtl8xxxu_get_macid(priv, sta),
- 				rtl8xxxu_signal_to_snr(signal));
- 	rtl8xxxu_refresh_rate_mask(priv, signal, sta, false);
-+
-+	if (priv->fops->has_inidata_rate)
-+		rtl8xxxu_gen1_read_tx_rate(priv, sta);
- }
+ 	struct rtl8xxxu_priv *priv = container_of(work, struct rtl8xxxu_priv,
+@@ -5243,8 +5282,11 @@ static void rtl8xxxu_tx_report_poll_work(struct work_struct *work)
+ 		tx_info->status.rates[0].idx = -1;
+ 	tx_info->status.rates[0].count = min((retry & CCX_RETRY_CNT_MASK) + 1,
+ 					     IEEE80211_MAX_TX_RETRY);
+-	if (status & CCX_PKT_OK)
++	if (status & CCX_PKT_OK) {
+ 		tx_info->flags |= IEEE80211_TX_STAT_ACK;
++		rtl8xxxu_tx_status_rate(priv, skb,
++					tx_info->status.rates[0].count);
++	}
  
- struct rtl8xxxu_stas_entry {
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/regs.h b/drivers/net/wireless/realtek/rtl8xxxu/regs.h
-index 508f1b042b1f..a5381c15d446 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/regs.h
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/regs.h
-@@ -625,6 +625,7 @@
- #define REG_DATA_SUBCHANNEL		0x0483
- /* 8723au */
- #define REG_INIDATA_RATE_SEL		0x0484
-+#define  INIDATA_RATE_SEL_RATE		GENMASK(5, 0)
- /* MACID_SLEEP_1/3 for 8723b, 8192e, 8812a, 8821a */
- #define REG_MACID_SLEEP_3_8732B		0x0484
- #define REG_MACID_SLEEP_1_8732B		0x0488
-diff --git a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-index 293cd5dfee84..e2093e02f751 100644
---- a/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-+++ b/drivers/net/wireless/realtek/rtl8xxxu/rtl8xxxu.h
-@@ -2015,6 +2015,7 @@ struct rtl8xxxu_fileops {
- 	u8 has_s0s1:1;
- 	u8 has_tx_report:1;
- 	u8 has_c2hevt_tx_report:1;
-+	u8 has_inidata_rate:1;
- 	u8 gen2_thermal_meter:1;
- 	u8 needs_full_init:1;
- 	u8 init_reg_rxfltmap:1;
+ 	ieee80211_tx_status_irqsafe(priv->hw, skb);
+ }
+@@ -5279,10 +5321,12 @@ static void rtl8xxxu_tx_complete(struct urb *urb)
+ 	tx_info->status.rates[0].count = 0;
+ 
+ 	if (!urb->status) {
+-		if (tx_info->flags & IEEE80211_TX_CTL_NO_ACK)
++		if (tx_info->flags & IEEE80211_TX_CTL_NO_ACK) {
+ 			tx_info->flags |= IEEE80211_TX_STAT_NOACK_TRANSMITTED;
+-		else
++		} else {
+ 			tx_info->flags |= IEEE80211_TX_STAT_ACK;
++			rtl8xxxu_tx_status_rate(priv, skb, 1);
++		}
+ 	}
+ 
+ 	ieee80211_tx_status_irqsafe(hw, skb);
 -- 
 2.98.0
 
