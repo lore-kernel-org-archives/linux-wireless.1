@@ -1,89 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545796;
-	b=I4PuKuB1lC306Gnlnv19Kb8G4rFcY4xtzhGYZiTqpzl5Au3QjCyIhG7jyfpEKtkXhmqT
-	 kJ+xvfTyS+ADJOBX8xEHemrxrEGa5FuPhxc93CxGQwzZoumqFCKh3qfovWtKCTxcXk38e
-	 ZL1G2lIpmUsabLAjkSekY3P+SthD7iyoLOrOQe5cn2hSHz/V29q8G3fQOfG1dFuJK24zB
-	 dbC4qr3+HwftZElsG1ETaDSPH9IFhqARJeYtoBzKO4/5e5Gyph6S6e3j3OOTUjPYzN5Ek
-	 7ERWVfXKnyMypxtxXJjHmV4Rg9mcnA66XDh9tKApY2q/E58Df/vhjuBhmdF9xyZCH7g==
+	t=1798546337;
+	b=FaBStSut+ju528lD4PXs00wxYasDUNxhWGS1H8QQFQDzbFNIGhlLPqaFgmv1wks/2yWn
+	 K2n2+xjwMMbN0DRh1Q4m8FwTAj3cTq6+Wke0cdT0U4J60kL024UzXU361g8qtd05wvV+k
+	 uG8oU1yT7frDNBdNeh79k9qSQKU+mQATqjEuRQSq76uWWWEAsZiLqRFSVHvi7uaEFdQr2
+	 C5sOT0lh9L32y+Xni5Th9tSQ6qcRHeHQV2p21Pw9wyU697LCL1s9Lbn7SPuAgavDoaZnU
+	 BdVua8gapFjSIGtGB65pm3mzWzKlyVoWktR6TIH6StoYBoNKL0RsVOymjr9kKhuT31g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546337;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
-	b=N7fQHMegn2L//nHdruVckxJ4S67ebQhGPClirmWnQjLao0ytwwR9tbo7qEJOLeshM8X9
-	 7cbQHQ3uurqGJD+DYLZ04NsrJuBv0VdpG++dx0Oj1SKl5tZhQE+OnYUsQcoVf1Vzyj/PR
-	 4/KAM40fzFS1NsWQTW+Rhb0GYfgtAikFyiSIvilVgGGJ9nQ98Y884nS4zpfFmMUgS7MzH
-	 58TM6JF8eXbTk66c3OnefjOxD/EB26ZI4oFM62pXAWvVKkmYI/atMuzRzLhXINZedWUet
-	 /HmVq2mcbG1XqWorfq8Z7GSTzD/EuXxLOc3hljKX/yvYAgOyLzqZ12pg9xKOIJu24ag==
+	bh=UFJePVOCfKxuDVxaSIYF3LAdeeV3pKmEpDRi1nLfPxU=;
+	b=vVjUzo878CbXAMYP0MX0hP2RQrJ3PcXa0A3TxK3YKPJZYhOthvD1b3kvnje7WtnfOIKW
+	 UwTIT3BpTw3Jc7SZv9uX19XdpoJYG2AY2VSGxQowfPp9XnBpQ44SqSQ76DSburc/P85zP
+	 mTvkTpB+bzuE/tWk2ZueaaGmxJP9wQJlFQlBxc3QsuQG4nPdm/Fq48sbZQs+q3KbCGHgY
+	 /eBw1KZzgfQ2s3j31ZebTnOXWg5rhzJeVmMNGrQUDilZrGvyriqh7D1aNXvx2cypWXfBO
+	 iNcxDporQx26ytM8ydtbhBrobRJCFpvxiEWkZlP3TcdscMYFDjpjzi/orWNWW+snFEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/SrQT5R";
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOJvprF1;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B37EC606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 12:03:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B37EC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A69D6606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 12:12:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A69D6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/SrQT5R
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3c344338b16so55381551fa.0
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 04:03:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOJvprF1
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so1696931f8f.0
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 04:12:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798545794; x=1799150594; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798546335; x=1799151135; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
-        b=p/SrQT5R7JYexS+CaZnOcV2NXTsdHkIopgGsKap743UtHvC8gU+1KPFDz8b9ssKh4l
-         bLCf3A29DF1+Af+R+s/HhEhu9aO0oP1isSRE72KUJsDiXj1gHSvAaCr1qkmffFIhA8o5
-         aUtqPtM3Ll93okLwlCQMhCUbKULRgg8JaX8VtnFA0i2UMFXVUfJWoUFukkxB5V3xDR5o
-         tfwgFuDHlKyFbrXcn47iVeJTDIXaUiMoZ18EOrGf34SWyS6xC+VBIT8rJu+iRVvDRikd
-         bVRcmvSnBLmnchzXgiFUhKxDOtn9QafISc8DbgKD6Ynb3NfmKRERCkZ7bj5VCyrZ5heS
-         iD/w==
+        bh=UFJePVOCfKxuDVxaSIYF3LAdeeV3pKmEpDRi1nLfPxU=;
+        b=EOJvprF11GJ8dUjqCnHMSgl0S/5Yny5j7Nbc+ET1oVZP8DEplUIyTcJFBcnERxqMIj
+         mKBT5MJnHzajc9nQs1zlELB7GuZILILuSYqAqShGvi4kdTq7CuWz7Kosklb/JIH61UXO
+         979sMXjyh+a0m2KL1uSH++bl18+cGI4pY6+SDqIQBou1Nq/h8meCrNnZdJpM23K1htUv
+         I9kDdB6GBenpCIE/oxdGHHmcRXG2BhzduDnf9vOcPNgO3UviqsdhL1nqm/BNn9heu+fN
+         aWKdFL5WPCEgU5q0gRRDgYmnJrnfDwhEOQm8sEwyatdORefnIUenNOmggGHWsACqvzjG
+         PebQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798545794; x=1799150594;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D7hRXCTjER/PgHz3+yJZCNV6YCptC7X4YYIel7lnNkk=;
-        b=CpCSOo7n6PDT+TpZ6emrBBjeXyzBgoQlttLpazd4K//QQpiZGLwGzmIKGshmg+y0CM
-         90WXBxTpOd7Ez0+oXVFMdvprpXIalmcZxcDTzv7ej5v85JIgAwm9NWVjnGVgrYWCC9+a
-         2v0WEWRaJQ0i3vUL0OW26xwhelKHRahCct3x+zHs9NnmgVJGZGOGl6A0OXxl0cgZJQ/o
-         W11IuYY9vJ5f3ABhIgvHSW4juZJcvz6eELXzgEhmNFoyUlRg6lBsGlUUX2JbCI5bxGEF
-         5ZZCXQ7Nh/BJg/BwqNAGFNndG78aqCpeqjWsMBfTjlcBI4DcjRWWSY1cwXOpP0x0jTht
-         qHtQ==
-X-Forwarded-Encrypted: i=1; AL+hErEtVxeuoBqFs3VkbTrpSszLS9u/PY5j7zdIVTIWpZAj+Ho4PyZMI3IarfH3mq79nNnQnCmlhWeR7lKV68MCnA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEiEKcSwhQOWvdHUJiOovmWra/fGyMFwaBXw91xLgISNwD8bwn5
-	36VMRWGjBEU62uLHHAraIo5mdTrPuyzs7yopNBnRdwYOiCuD+JYfEsox
-X-Gm-Gg: AZFdTZcIns9t45bN3zbet7RQOylrAD2vKBArkgQPDIunLp+2DtWcN4mHQQ/FC8Z+jI3
-	cjSgOjGUohrp2ZMjvJoc9yFRx8OWSnVzbRXFntw+8qsEZ8icbDcgUd8gnUZWFBj2oKTZVn+LpAd
-	p3/KxGVRsxS9Vf2WNFMh0UZin9xu5OSVfL5DKrV+4c/zcLNwPVFZtepco9kOLvYGv4RruJoF35e
-	mccyjKYoGk5blPjqccxflIQB7qt9NreNzjf5olIELjWlesUenU1IRlK4nSENEJ8OQH3J0INpfDc
-	/UK6MAdn6cnBUiMbYjWmgh3YDA3l8TOVptqB9g5Btr+l5zz7slOEKHFB2xzIzZWJujpbfl9bNvO
-	pG+tpNKmkmh2I1iTC9DIJlztDxzZtQlNJhQ5ud4GuqhrQKf2dID9mNxIZRTNMrdMaK9Cx75t46I
-	MLMOSRceeeyoPk4B5BX2SeN1bmkiGA1c9rBzXN9FG1SyKOC+Bpi0DX/wHGVtC7UOLAj/Msn46A6
-	yg+ZLvISKFbvVp7Wt7zMWoUR2oY9/dnFnq/9GMshEiuSvejp9sIN5n84UwQqIHYKLt8q899UYBj
-	BIJ2WjRT0ZEIFpjgUT5KoDYIoRIF9zWxotE2m45dfzdtspdiARoSeDKxm/d1JGiHWp7sPO3r+RB
-	3fOtG753+hQ==
-X-Received: by 2002:a2e:be09:0:b0:3b5:24b7:28ec with SMTP id 38308e7fff4ca-3c2519f4247mr42427981fa.1.1798545793534;
-        Tue, 29 Dec 2026 04:03:13 -0800 (PST)
-Received: from [192.168.1.68] (host-93-124-126-216.dsl.sura.ru. [93.124.126.216])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c6a0bf3e2csm33377141fa.29.2026.12.29.04.03.12
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 04:03:12 -0800 (PST)
-Message-ID: <03ce69c8-352e-4229-a91f-db11b8fab6dc@gmail.com>
-Date: Tue, 29 Dec 2026 15:03:11 +0300
+        d=1e100.net; s=20260707; t=1798546335; x=1799151135;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UFJePVOCfKxuDVxaSIYF3LAdeeV3pKmEpDRi1nLfPxU=;
+        b=NSdzrxSZ/BaI05e57BGY4PKzvw2UwHSjE5E9ye9bRcoJ1cRDkTKVSaPykGWz1aKSKl
+         pgQlPKhISXBYxhhcnz9nl+N+DmrhjNdmwSULiDQVabYDDb4XDNL7PQhn6XV5ccRS4v78
+         iWgFt6UsA4uIrknuvgjmf9JVGnlECS2K4SsE8FvB1ktuOV4cOPhyy14NEYGkdaHMRueC
+         I7qarQBXr3mAwWn4rrvhrGx/kIx0tHpNPqSj8yUHCEPejWVWdPyzWV8Bs/d/AuR8hWoq
+         5SPpn7J6aXl9YucdGsVEH76wnw4irdrtoxBNmmjsMSnt8MhHE6uhHt0uk0LpGCGYGpfN
+         0z4A==
+X-Gm-Message-State: AB4q+uFkoQaooZP3oGLX8wAnYWJ3oNr2HKK8aDsN2Wgbkwd0nFwKB/pm
+	SioqInkT/z2kg7R0g3qAPPLeiiUXcwHV1oJbK/jqQxy7IdvcahvXcJZE
+X-Gm-Gg: AZFdTZeJIgyW62gO6UbT6APLpMnC/Lb+cxy1C17WVFLYoG9XUTIxWHpoKVidT8NHaN4
+	tl0zb/moSrsliz+3P7VT3SQpdFWcufp0Ekag426skZql0uF1BA5ZrWxov5tKlX2V84Z5gxuGKpt
+	jbiYWnV2Q+yF2Uh8qZuADCRCnUFAz0bW8RdofipeM2x7wegy3N10rHhNLCQtXhyAdUuLDm/t2Gv
+	w+68SUUfBKFl0mt2KblMQu8j8DpeWV1WbWL9IumctACc9DH/naJuNJ3F9HWIbo+ViALU1cK3Ngu
+	AiyYG+VKeKmj84ZhpoUHdbZmM063rSHQ4lu+/rMy4qFxDsRdaCM5zvresvMukQOuur77hH94XiK
+	Ms1EiBrv1b8w3Om98UFLLznc1Zn6aCgNMFtYHicgnqx/Vj+o4DlePBYJ8dBBbJ4uXOks4TQGCLg
+	Y3G+2JAWnz8FEjMVcrRpQfcbW36KgOqcvCozRPqA5aq/69rCVhqLnOz8S/tK6MLzB2ijcW7ZzTo
+	ZbGbkThzuCMSlOMJi7WVNlGIRLPsLReAfhCBw5GY4mAV6b8s1JX0jF8mM489MCZngmzL4MKtqoc
+	q/9xV7vRZ2rW6N+w1fwREczodjWhzksPg9wXb7txH7nEpBkZyhc5oL0vt2YHyB9w9czmppjEWu5
+	xrQ==
+X-Received: by 2002:a05:6000:1845:b0:4f1:4df7:5270 with SMTP id ffacd0b85a97d-4f14df752f4mr27632326f8f.32.1798546334749;
+        Tue, 29 Dec 2026 04:12:14 -0800 (PST)
+Received: from oldium-gen2 ([2a0c:b181:2:2001:78b6:1589:52d0:bbfa])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f169a5492csm13587438f8f.0.2026.12.29.04.12.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:12:14 -0800 (PST)
+From: =?UTF-8?q?Old=C5=99ich=20Jedli=C4=8Dka?= <oldium.pro@gmail.com>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,
+	=?UTF-8?q?Old=C5=99ich=20Jedli=C4=8Dka?= <oldium.pro@gmail.com>
+Subject: [PATCH wireless-next v2] wifi: cfg80211: fix the DFS region used for CAC results
+Date: Tue, 29 Dec 2026 13:12:00 +0100
+Message-ID: <20261229121200.40-1-oldium.pro@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.5
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,34 +95,108 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] ath11k: WCN6855 hw2.1 fails MHI power-up (-110) with
- linux-firmware 20261224 on ThinkPad P14s Gen 4
-To: pietro.terrizzi@suse.com, ath11k@lists.infradead.org
-Cc: linux-firmware@kernel.org, linux-wireless@vger.kernel.org,
- Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
- Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-References: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
-Content-Language: en-US
-From: =?UTF-8?B?0JzQsNC60YHQuNC8?= <detopuse@gmail.com>
-In-Reply-To: <CAKWy_t_ncmork6mB7+-gWauVg1KG8FfrSOTzCjOWMJB-1Wiosw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- >   ath11k_pci 0000:02:00.0: failed to power up mhi: -110
+The pre-CAC DFS region checks do not take user hints into account. When
+the driver hints US and the user sets CZ, the CAC result is handled
+according to the FCC rules instead of the ETSI ones, so it expires after
+2 seconds. Use the DFS region that applies to the channels.
 
-I can confirm the same failure on an HONOR BMH-WDX9 running Arch Linux
-with a Qualcomm QCNFA765 (17cb:1103, subsystem 105b:e0cc), WCN6855 hw2.1.
+Fixes: b35a51c7dd25 ("cfg80211: Make pre-CAC results valid only for ETSI domain")
+Fixes: 8976672736d6 ("cfg80211: Share Channel DFS state across wiphys of same DFS domain")
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Oldřich Jedlička <oldium.pro@gmail.com>
+---
+v2: manually written commit description, removed unnecessary comment
+    saying the same as the code
+v1: https://lore.kernel.org/linux-wireless/20261226201711.584-1-oldium.pro@gmail.com/
 
-Wi-Fi kept working after upgrading linux-firmware-atheros from
-20261124-1 to 20261224-1. It first failed on resume from s2idle
-on 7.3.6-zen1-1-zen. The same MHI timeout then occurred at boot
-on both 7.3.11-zen1-2-zen and 6.18.71-2-lts.
+Tested on OpenWrt Git main with ath10k (TP-Link Archer C7 v4/v5) and region CZ.
 
-Downgrading only linux-firmware-atheros to 20261124-1 and rebooting
-was not enough. After a full shutdown and power-on, Wi-Fi worked
-again on 7.3.11-zen1-2-zen. The kernel log confirms that firmware
-3.6510.41 loaded successfully.
+ net/wireless/reg.c | 46 ++++++++++++++++------------------------------
+ 1 file changed, 16 insertions(+), 30 deletions(-)
 
-Thanks!
+diff --git a/net/wireless/reg.c b/net/wireless/reg.c
+index 090d21739..c0fea32d8 100644
+--- a/net/wireless/reg.c
++++ b/net/wireless/reg.c
+@@ -1155,6 +1155,16 @@ static const struct ieee80211_regdomain *reg_get_regdomain(struct wiphy *wiphy)
+ 	return get_cfg80211_regdom();
+ }
+ 
++static enum nl80211_dfs_regions reg_get_cac_dfs_region(struct wiphy *wiphy)
++{
++	if (wiphy->regd &&
++	    wiphy->regulatory_flags & (REGULATORY_STRICT_REG |
++				       REGULATORY_CUSTOM_REG))
++		return get_wiphy_regdom(wiphy)->dfs_region;
++
++	return reg_get_regdomain(wiphy)->dfs_region;
++}
++
+ static unsigned int
+ reg_get_max_bandwidth_from_range(const struct ieee80211_regdomain *rd,
+ 				 const struct ieee80211_reg_rule *rule)
+@@ -3010,23 +3020,12 @@ reg_process_hint_country_ie(struct wiphy *wiphy,
+ 
+ bool reg_dfs_domain_same(struct wiphy *wiphy1, struct wiphy *wiphy2)
+ {
+-	const struct ieee80211_regdomain *wiphy1_regd = NULL;
+-	const struct ieee80211_regdomain *wiphy2_regd = NULL;
+-	const struct ieee80211_regdomain *cfg80211_regd = NULL;
+ 	bool dfs_domain_same;
+ 
+ 	rcu_read_lock();
+ 
+-	cfg80211_regd = rcu_dereference(cfg80211_regdomain);
+-	wiphy1_regd = rcu_dereference(wiphy1->regd);
+-	if (!wiphy1_regd)
+-		wiphy1_regd = cfg80211_regd;
+-
+-	wiphy2_regd = rcu_dereference(wiphy2->regd);
+-	if (!wiphy2_regd)
+-		wiphy2_regd = cfg80211_regd;
+-
+-	dfs_domain_same = wiphy1_regd->dfs_region == wiphy2_regd->dfs_region;
++	dfs_domain_same = reg_get_cac_dfs_region(wiphy1) ==
++			  reg_get_cac_dfs_region(wiphy2);
+ 
+ 	rcu_read_unlock();
+ 
+@@ -4283,26 +4282,13 @@ bool regulatory_indoor_allowed(void)
+ 
+ bool regulatory_pre_cac_allowed(struct wiphy *wiphy)
+ {
+-	const struct ieee80211_regdomain *regd = NULL;
+-	const struct ieee80211_regdomain *wiphy_regd = NULL;
+-	bool pre_cac_allowed = false;
++	bool pre_cac_allowed;
+ 
+ 	rcu_read_lock();
+ 
+-	regd = rcu_dereference(cfg80211_regdomain);
+-	wiphy_regd = rcu_dereference(wiphy->regd);
+-	if (!wiphy_regd) {
+-		if (regd->dfs_region == NL80211_DFS_ETSI)
+-			pre_cac_allowed = true;
+-
+-		rcu_read_unlock();
+-
+-		return pre_cac_allowed;
+-	}
+-
+-	if (regd->dfs_region == wiphy_regd->dfs_region &&
+-	    wiphy_regd->dfs_region == NL80211_DFS_ETSI)
+-		pre_cac_allowed = true;
++	pre_cac_allowed =
++		get_cfg80211_regdom()->dfs_region == NL80211_DFS_ETSI &&
++		reg_get_cac_dfs_region(wiphy) == NL80211_DFS_ETSI;
+ 
+ 	rcu_read_unlock();
+ 
+
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+-- 
+2.55.0.windows.5
 
