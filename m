@@ -1,92 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798551703;
-	b=j1K+bxhMc4RTgrvTxiPla/PL5C5PDoLtyefZlb1ePL/5Pkt2isd+hoBuJZ6j4fCsWuNu
-	 FGwJXDB7L48PJKXtVv12IO1FVH4ezBw9ywbB6QQnK+6QtxnVLRQ1DAhSnk39/z6awv0bb
-	 exveDviETEJggp1wv2mDaBlSz0SZrQMd64ljQ2XNCnbOg+wBGMZcgi1fXkuigF0Hs0Kkn
-	 s7ZXXanMtzEKyg2A16DhqLq70wAwCT7kRHS9MwhDPqIDdfcF9e+4juLBvkARSpU/xOG1j
-	 4Qp/d2s8JeuZt9q8QxAyRugWypwwxl6d9rrcVNOxDK+L/3c+vT4lTa4MZTjMWMEgukg==
+	t=1798551706;
+	b=cmfoDPxc8S040dOqkk8Ckm2DHddl13BareVzjr4HeAv47wHfTZ3bzZ4R120yfmn+xSQ0
+	 taMuYG8oWGP4Hyl+ztQ5q1GRCyG/PP4uz9MgSPMKtn9EjkN9l6Qqvc3eG5Mo/RlZjeWao
+	 FTIRJJ/PXb9mqcBvsF4Muue1RP2crMyRxydLmWxmTbt8xPcA0tDa24YaF0doUGKX5SMQC
+	 CqasBPlRt8n7Tt64F3khPR61mm4jfYcrVXlvglbYQO0JcHulVC3qWkUaCHPKKd2+nxWNE
+	 t6XUhQ0ajfuve56FJU72MhI8bVcim4jZofD3Fik0uEzBYnPSSRUK3HwWQDWQeq/3E6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798551703;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551706;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FbnjLK+9QbUs3WHo7M0seens4S8dbaHc2O+3TUo/S6Y=;
-	b=Cb2cHuP2fqmWSZX/ybtCy8wZ/spSEs/bUrWNDLHqk/Y/hnwDQfBM2g6gmxp3V7zvFzsW
-	 lxugydMij60cNnEgrinfHO9kdvGRNMCNtaSZcg8C0XB4k3nWcEzZQvmzELDG2F5U2iuHb
-	 eI/Tk0BE9KT1thZVuqHu7hXCh+CdHaQIRjRQ6bhyNy/0ktOKBzSLGQH7UWwYDHX844U2N
-	 JzSoTsfWe9O2NRxeiMYkToAiJpZaNy4z+GJDi07WDa9W6WI/Lqllow9QpuagRk6o8XdaW
-	 cl5L7pMosPZOU1WxH6gg7Gcw+1cWix8NldmD4gC9VGhYSll2NQK6iQBl8N+xinOmclw==
+	bh=f1JUQlJVEDH5KTNcpBY3+V0sQTLm4XfqfHco8Z0xY+U=;
+	b=pmQt7OiMKIIWqGDgxQXUu+cl7YCsd63gkKSXtwNHfQkR5RVviJWz7yu877vXtUP7U49p
+	 KOhPRO+WAoixazml9xHbbY6TVOundWqjv89qRAaBnonluI172xjDCCpu5yhCMbVaFlbPF
+	 lRTdcCrukaWxbX8U5HR7jcxVBcZsKiqVOS3adrr9BIgU3cQBx/ebt7WmwvjC5lsSCfaQk
+	 9Upd93niUT7IZUPRrc6PSPC++DN5ceB0F7OBMjrZgFUuZs184//lz9h+J1LPx7rDYHCoa
+	 FCtq+jrceBZA9LpiKH8dFWfqRDLomYW+aVKNLZXGsizYWCyNc9XcCDSx0uvt4L8znyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3Lr0MUP;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ+pnrVQ;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75EA2606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 13:41:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75EA2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B78F606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 13:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B78F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H3Lr0MUP
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f738ca2c22so37276095ad.2
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:41:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQ+pnrVQ
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f712c0186cso36402555ad.3
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:41:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798551702; x=1799156502; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798551705; x=1799156505; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FbnjLK+9QbUs3WHo7M0seens4S8dbaHc2O+3TUo/S6Y=;
-        b=H3Lr0MUPa1TpObzvw+Prl54C1X+/LhwHdAwO2dpeE+j/YW4RdDr6HPd+2D/ABCQzal
-         x1+BY7akE5Mqt3jUiSrBNqgayqHJNJveCwGWicSFtsLH1c74VYyju9vRpMKSwb38ifYg
-         NAJuvVuDL5bqwOBEf8EO4n5d1nCgl8yjDkHQIImX7Vpq8Z22/btC3H7KOSn7dCg8/EY8
-         9uLJmGmJz6vS8Fs+uW+P8ZwM9BuIhNVbW5vi+wt2vVmE+1svw5l5KgNcFlbxfCD+X6EH
-         C+1RMj7fQ4qMXlZyuHhGKoG+VyXOaMfqQ9YsW7/iG3HXaoihLn2A6XLzkMj3/2xeKcZ2
-         31Bg==
+        bh=f1JUQlJVEDH5KTNcpBY3+V0sQTLm4XfqfHco8Z0xY+U=;
+        b=DQ+pnrVQKz0ucrfczkvIARbwyQLPHZfBzNrZ+yiia9QC2FPjOXqHCssn5gjlRXFpZg
+         KX18+1X8cWehqtxPCfFJpTiX2z+IzhtuW1NI6usikmXT5/guElcC/b9tjdsdaYUmQE/E
+         5f1PUUDa+nJ/yW3bnfuel64g1+D7eWUsco6bhtCFsNTioxI/+DhZulEj4sJLAxLf5ciz
+         wXVQ+roRqaYwjpdiBfFjsaAatqeiAESXhbDrDPlhFhpOZ5CbiE2s3OjOO590qt0jx5SN
+         YDRJwAJsRWd3S5Er9fNL6Yj8aefvL3ul0rVaDfp4K5GT4daIqnNASP/7mo30/Ae+PZhg
+         LwJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798551702; x=1799156502;
+        d=1e100.net; s=20260707; t=1798551705; x=1799156505;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FbnjLK+9QbUs3WHo7M0seens4S8dbaHc2O+3TUo/S6Y=;
-        b=agkDJ9cGtodK341kDuUSO5jm+RGtWqVHEm5FwUEfbvBydf6gGwqOsMixI/lpOnJe0X
-         rxL1ztS4tQexUWOHE27inxpWIs73THLAri4NwGXSTpANe7WQQdIAY/KKZRFZZgxoe4MO
-         0EOAvDJB8QjnjVNFhZH/1OFJKmwElb7cEaIHq40mZFiS3Bd/xBV7HJTXd4Y9hYxD8dHz
-         WMlNbyAjCL/z3PMy9mWz9u4HhVfQ4EzmGcqztX0MjFy2yqyXJ67FjFUdbRqXnnFTqDp1
-         wAq74EHtPDrsDYWs/C2fuRdQidW+We3rTx7rgjG05ROlweXc/22LY5ZMM0rOw5pMwIfk
-         gM8g==
-X-Gm-Message-State: AB4q+uFaaSgtv4tKFgOTHSrPcDhjpEbN1cV+3VXuBZt/3RkJ/22zI8yu
-	S+yXJmQIc+M4+Ku2xaK/2U1s3hcAidrad13Osz/yaHW1w8+JdL9jZS/3Kmmcl4gh
-X-Gm-Gg: AZFdTZdr09wGr/KlrikCd0NdXvJMXaMXvPuv55F4lO9y+XTPeHjj5dYe6oXo4zpTxWx
-	LX1b5mnctmaVtShXAwLJmQgKRTDXU7lDKP+a+Eongx17NAEvI7G2aUOIqaBhs4fSqIB3VIm3xBD
-	irewC8xGH3yHaFTqgSPPhUdCwmXFkvVa/6Bt8+g127RYrpIcgqDgZ56z5tO4ZWDY9p4cPELs9BN
-	prpqGYrqfMEmqtzh9FuS5MWPD+KEdcSS49PDDt+mAz3sUwcPoIRNGqVBKgKsKuej4534pqhHbG8
-	bRZ6N3QmmfABwRerpGRst/CjLHFlfNGW2nkwEyTGkl6tpYBtI3RMHy5DCy9yz8A+SycqmtbbUf2
-	fPRWsn95VjpeaQLiu4MFBACFw8z26VXGLgix2sG3z2mR6rAaXWW4+966zJE1DTyKPgAKamHB+/F
-	t0QNskv4KagXB7b9px3v9DZQxqRMHFIfLnRqbV5qhx21sAvgua0ivZjO36ilSBJcT9cUPCNwl8Q
-	5KwZ5+Kh30NJsclf0lplfPNc55DXp9qLCoS7xP5hnnovAGIfd2aEDx9b4fiMVDvO9JUmTp7oYXn
-	1L0EdPXRrmmR0O5C3UBpB4VVCXQelh57U8Zycohsw83YFkbWxj/pkj5RMPR7fKSyeq5ux48w+yf
-	EO43t0xiupsx8wokHMMY7qWW65O0351cNYdDVvrtgjAzKQh/iqA1b/Tl5g+ldM4ta0Q==
-X-Received: by 2002:a17:902:e54e:b0:2f7:6c5c:e984 with SMTP id d9443c01a7336-2f7722fe7e4mr186107765ad.25.1798551702421;
-        Tue, 29 Dec 2026 05:41:42 -0800 (PST)
+        bh=f1JUQlJVEDH5KTNcpBY3+V0sQTLm4XfqfHco8Z0xY+U=;
+        b=aU1/3aWUH4wzvLRgbpT+BuCuWT9H0B2zmnYxLJg6ypCJ9EiXIZ9N0li/RHHROs+Qip
+         I1Mle5CWROu/DRf5ns0fxmCX1oIMMObu3bb5QcyvXdKHUqJ2Ef2e5SGob9BEKabeASNj
+         d/LeFAgNaa6i8xWK2mT6wMUAtArxlubIn0c6VPPYKKLAK/U8dGpXNPYgbzdp2MZ0HeaP
+         6fqoH/nq2nAXp0lkwcHf6RjuFkZlgpjTcCFsuK6R8dQxjCbWm6uMcDpsearUqI09K9JA
+         mGHgU4AaXPpdAaOqvDbaoK6bPt1AzjNlSsrLuYER7tNTZkF+G1Fb8y+NhXlHqDNiT9Rc
+         fcbw==
+X-Gm-Message-State: AB4q+uExc6oiaVQrY/yyzTgJWrM4AoZazsuzh8bZbxPqpHO7FZxC2Snk
+	fbW91v0z1FXpyUbNOD2nRUYdNfkPwg8Bryb4n6qztwAKzYeGXITyWlMkP0/nQf9M
+X-Gm-Gg: AZFdTZf0GZEnoGheXvZq4CADITGJqpXkaib84ipeUNWonlAwqLqIAgsqmsq4KMgBFEm
+	ojl3My49ugkUN1dqW/LXm4MOzcksGDrHd32RguEdHNI5HsuxQYvXndT287XPtP3zZ33j+Kvd9Ls
+	YaANOxn/En+wHQNlOGhWBRXc3c6WAs9HyWEQoyH9EQM0UgPEKLsFskGn2g7atKC7cxcCEkzsCT+
+	CPlInANjorb2pxm3H4OexQ2Hn3ff2gDCiKPw96KwLEH5GGCgAdIE8o/UeV8RPxlIfoS9z4KiTmp
+	XFkq9HZUuFw5qB/+bkA/kRvybkJYyRH57wdB/pRMCVQeBzYmGJ6WPlaakX8NasAPEUFbq5axEQe
+	IDZdlaVrqxOZHuu5pHmCcMCoJ/BzdO49Yc9Ry/dL3H6W35Qf44BDcOoQUa8ua/KVM4VxJqRo6ul
+	7qwtujiV+SYN380VbPdPVC0znElBUsvIi730iWTAcG67t1kx7FrJSknYO9plRGBRUSDJkiW+ZIz
+	RqWlvLOzGE3dpGzAlTG7nvNYTH3VKInfudOGLOXPyMqdaqEcMUQAZV1Ty4JDxid46WkEdcpN8vR
+	fsbsMQsR7+N2FjJI3FSxD4MOd+Ljk2f6sIH2BQnGF+V9nPGLrqfUxBGzgPKS8ro5tl3TtCl8b99
+	G9KoCpSuJNITqtBCNU4kM6iA8sKfAxSwymRSpV3jP5CZ01yDOIOFwfo71FdZQURRgQw==
+X-Received: by 2002:a17:903:32c8:b0:2f1:ac49:7e28 with SMTP id d9443c01a7336-2f7722eac6fmr183260845ad.43.1798551705479;
+        Tue, 29 Dec 2026 05:41:45 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm150787195ad.24.2026.12.29.05.41.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm150787195ad.24.2026.12.29.05.41.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 05:41:42 -0800 (PST)
+        Tue, 29 Dec 2026 05:41:45 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: linux-wireless@vger.kernel.org
 Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
 	Ping-Ke Shih <pkshih@realtek.com>,
 	Kalle Valo <kvalo@kernel.org>,
 	Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Subject: [PATCH rtw-next 4/5] wifi: rtl8xxxu: Report the signal of each RX chain
-Date: Tue, 29 Dec 2026 21:41:09 +0800
-Message-ID: <20261229134116.810383-5-hjf3108@gmail.com>
+Subject: [PATCH rtw-next 5/5] wifi: rtl8xxxu: Report the A-MPDU of each received MPDU
+Date: Tue, 29 Dec 2026 21:41:10 +0800
+Message-ID: <20261229134116.810383-6-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229134116.810383-1-hjf3108@gmail.com>
 References: <20261229134116.810383-1-hjf3108@gmail.com>
@@ -101,106 +101,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The PHY status has the RX power of each path, but only the combined
-signal is reported.
+The RX descriptor says whether an MPDU was part of an A-MPDU, but this
+isn't passed to mac80211.
 
-Report each path too, converted to dBm.
+All the MPDUs of an A-MPDU have the same RX timestamp, so use it as the
+A-MPDU reference.
 
 Tested on RTL8188FU and RTL8192CU. The other chips are compile tested
 only.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- drivers/net/wireless/realtek/rtl8xxxu/core.c | 41 +++++++++++++-------
- 1 file changed, 28 insertions(+), 13 deletions(-)
+ drivers/net/wireless/realtek/rtl8xxxu/core.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/drivers/net/wireless/realtek/rtl8xxxu/core.c b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-index b248c615470f..8088162d087f 100644
+index 8088162d087f..13c66d40620e 100644
 --- a/drivers/net/wireless/realtek/rtl8xxxu/core.c
 +++ b/drivers/net/wireless/realtek/rtl8xxxu/core.c
-@@ -5905,6 +5905,8 @@ void rtl8723au_rx_parse_phystats(struct rtl8xxxu_priv *priv,
- 				 u32 rxmcs, struct ieee80211_hdr *hdr,
- 				 bool crc_icv_err)
- {
-+	int rx_path;
+@@ -6657,6 +6657,12 @@ int rtl8xxxu_parse_rxdesc16(struct rtl8xxxu_priv *priv, struct sk_buff *skb)
+ 			rx_status->mactime = rx_desc->tsfl;
+ 			rx_status->flag |= RX_FLAG_MACTIME_START;
+ 
++			/* All the MPDUs of an A-MPDU have the same timestamp */
++			if (rx_desc->paggr) {
++				rx_status->flag |= RX_FLAG_AMPDU_DETAILS;
++				rx_status->ampdu_reference = rx_desc->tsfl;
++			}
 +
- 	if (phy_stats->sgi_en)
- 		rx_status->enc_flags |= RX_ENC_FLAG_SHORT_GI;
+ 			if (!rx_desc->swdec &&
+ 			    rx_desc->security != RX_DESC_ENC_NONE)
+ 				rx_status->flag |= RX_FLAG_DECRYPTED;
+@@ -6765,6 +6771,12 @@ int rtl8xxxu_parse_rxdesc24(struct rtl8xxxu_priv *priv, struct sk_buff *skb)
+ 			rx_status->mactime = rx_desc->tsfl;
+ 			rx_status->flag |= RX_FLAG_MACTIME_START;
  
-@@ -5930,6 +5932,13 @@ void rtl8723au_rx_parse_phystats(struct rtl8xxxu_priv *priv,
- 
- 		rx_status->signal =
- 			(phy_stats->cck_sig_qual_ofdm_pwdb_all >> 1) - 110;
++			/* All the MPDUs of an A-MPDU have the same timestamp */
++			if (rx_desc->paggr) {
++				rx_status->flag |= RX_FLAG_AMPDU_DETAILS;
++				rx_status->ampdu_reference = rx_desc->tsfl;
++			}
 +
-+		for (rx_path = 0; rx_path < priv->rx_paths; rx_path++) {
-+			u8 gain = phy_stats->path_agc[rx_path].gain & 0x3f;
-+
-+			rx_status->chains |= BIT(rx_path);
-+			rx_status->chain_signal[rx_path] = gain * 2 - 110;
-+		}
- 	}
- }
- 
-@@ -5947,6 +5956,22 @@ static void jaguar2_rx_parse_phystats_type0(struct rtl8xxxu_priv *priv,
- 	rx_status->signal = rx_power;
- }
- 
-+static void jaguar2_rx_parse_pwdb(struct rtl8xxxu_priv *priv,
-+				  struct ieee80211_rx_status *rx_status,
-+				  const u8 *pwdb)
-+{
-+	u8 pwdb_max = 0;
-+	int rx_path;
-+
-+	for (rx_path = 0; rx_path < priv->rx_paths; rx_path++) {
-+		pwdb_max = max(pwdb_max, pwdb[rx_path]);
-+		rx_status->chains |= BIT(rx_path);
-+		rx_status->chain_signal[rx_path] = pwdb[rx_path] - 110;
-+	}
-+
-+	rx_status->signal = pwdb_max - 110;
-+}
-+
- static void jaguar2_rx_parse_phystats_type1(struct rtl8xxxu_priv *priv,
- 					    struct ieee80211_rx_status *rx_status,
- 					    struct jaguar2_phy_stats_type1 *phy_stats1,
-@@ -5959,8 +5984,7 @@ static void jaguar2_rx_parse_phystats_type1(struct rtl8xxxu_priv *priv,
- 			 !rtl8xxxu_is_sta_sta(priv) &&
- 			 (rtl8xxxu_is_packet_match_bssid(priv, hdr, 0) ||
- 			  rtl8xxxu_is_packet_match_bssid(priv, hdr, 1));
--	u8 pwdb_max = 0, rxsc;
--	int rx_path;
-+	u8 rxsc;
- 
- 	if (parse_cfo) {
- 		/* Only path-A and path-B have CFO tail and short CFO */
-@@ -5970,10 +5994,7 @@ static void jaguar2_rx_parse_phystats_type1(struct rtl8xxxu_priv *priv,
- 		priv->cfo_tracking.packet_count++;
- 	}
- 
--	for (rx_path = 0; rx_path < priv->rx_paths; rx_path++)
--		pwdb_max = max(pwdb_max, phy_stats1->pwdb[rx_path]);
--
--	rx_status->signal = pwdb_max - 110;
-+	jaguar2_rx_parse_pwdb(priv, rx_status, phy_stats1->pwdb);
- 
- 	if (rxmcs >= DESC_RATE_6M && rxmcs <= DESC_RATE_54M)
- 		rxsc = phy_stats1->l_rxsc;
-@@ -5992,13 +6013,7 @@ static void jaguar2_rx_parse_phystats_type2(struct rtl8xxxu_priv *priv,
- 					    u32 rxmcs, struct ieee80211_hdr *hdr,
- 					    bool crc_icv_err)
- {
--	u8 pwdb_max = 0;
--	int rx_path;
--
--	for (rx_path = 0; rx_path < priv->rx_paths; rx_path++)
--		pwdb_max = max(pwdb_max, phy_stats2->pwdb[rx_path]);
--
--	rx_status->signal = pwdb_max - 110;
-+	jaguar2_rx_parse_pwdb(priv, rx_status, phy_stats2->pwdb);
- }
- 
- void jaguar2_rx_parse_phystats(struct rtl8xxxu_priv *priv,
+ 			if (!rx_desc->swdec &&
+ 			    rx_desc->security != RX_DESC_ENC_NONE)
+ 				rx_status->flag |= RX_FLAG_DECRYPTED;
 -- 
 2.98.0
 
