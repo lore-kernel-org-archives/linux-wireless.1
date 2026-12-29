@@ -1,88 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798512648;
-	b=f45j+6Iqz7kr5E0Hvr6Xd46Cijst4V2ktpwTYMR7eyomeXO1wnCUZENmhs9KYYzo0PkC
-	 955vytBtx1cf05ElmZUYT64RnqftiEdnxc3EHVI22N5vv48cxC2CAy0UAkLhtv7BK1Tfg
-	 PsepxX5nR00xqLAmMkL/1X/AkVeQIMJ68UqTfd2ckNICJYYObONGODYJxEn5qvQjeTv6V
-	 QZv3QX+23h/iL1n63C9FUTI2LD68+JqaUfOMERZS8Z1IawoksfwGcseKsgygd4K3JhsSP
-	 CH6fBv4cvaa1YZtp/b6rVqGQxis8rwZKJnOYg2Wm7Hr02BszgE04dMm2CYM3RjY4rWQ==
+	t=1798513083;
+	b=jUXHj0Aju2QvttYQ4aQBoGp/BZQla+/WK+BfSNC6Nu5eSxrwoZLhqslzqGgfu09Dyc2E
+	 B4Ojdev+ErFM6d7Om57niDWOkGWpGaa9zvVU8yDU46fWuyDSZD8zyHlenrrrRTWBJHQba
+	 9cI2wb8+XNe85jbRhwO06tupfTrB7Ciy+B2HQWDKQQK9JjfCeK5AOcbrLKMhp1pJFTvwE
+	 bowf9hZAIfNSWG4cnQSqL7uqZXMhWPID/RswFLSXcLMqRCvB+nrZnx5c80Ckw+i+XiPEw
+	 XVEzKwIcLtLUSE4WNoRJFeamdS4YhN+9Kv8jXCuKMF5TuRs11sZZbbCDZPO2ZgqeOXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512648;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bD6YgHK8Qd2mq/KyJc9xovpetbDGozvcDJf6K6+ggKI=;
-	b=3ejKZ56Do9QZz5bDnD3mCqdRRLmhya6ZNXKmPBa4rYDqIJpyZ8bP0dkiXd5nLdPwYSgl
-	 sg5l85UJzv7n87zG73o8pNO0TX2egOVhEkdEC6rDIQdptMacPAPVfdgfsJwy8WT536jt9
-	 hF9dcLSNoTkAxhoBUYe3dCfivop6X25j1hKVlA1g1calRON6ZDG7zTbbAr05SGKzyiNei
-	 auJqh1jsgszOHXQjz51dZTEG7uW8B/sxVg/fc/K0kZus+L6RoDv3GLq8stZL/sJ1R/D01
-	 EbzggfDHHc2E3NGNHnV9e7PLuULH9CEtNyW9g6G7b7gm+CMYEjmzYuFZ3CEgYdOp+SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513083;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=hDVjvK/pwuYERYlAYna2Gzz6im5Y7sjXy439R/Dl5nY=;
+	b=47vUYV7Yw0R2A0Y7Iow+TiYIrDYO+JEZMjnzrQYiGTh3Ri6jwlByst3H0svuWd7+ZS4E
+	 E2ciJjInJwljHgyNH6Ll0mD4G0fLzhmw4SsKMzA8xpWTtSa7i6ZKZTI8uzJzVdfH0Ai/p
+	 2emuq7c6Q/XW+Oa60RpqwbT6Cbop6WGylhr4XyzIrigHnTw2o3yuYIe4vpphNrh/Xzlbi
+	 qaTFJZ74PbRBAz+EX2xVIY+F40Q2Zn37Q/QU5mfQnX/mmwTkZ2FQ2r2lblLPO/Hf5lgeA
+	 W5fUR26RpE08BryKluCw9o+Skfa6DYjGptQA1V+E3cxIZsXm7sISkhdqQycYuQ7WZaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDo1yGXG;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ZtUODA5l;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69E40606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 02:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69E40606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93A6606A31F;
+	Tue, 29 Dec 2026 02:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93A6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDo1yGXG
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so4031678b3a.3
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 18:50:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798512647; x=1799117447; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bD6YgHK8Qd2mq/KyJc9xovpetbDGozvcDJf6K6+ggKI=;
-        b=vDo1yGXGc3ZMta3bpfgU1KjLgPW0J4TI/GTm046x0ZVWnnna9QHsLLn0fXHgJIRf0Y
-         /3ZGYm/T3pB1WcRlQ7N8nM/M1XNuIcZ/yvdBuw5DgTc3P91Bz3shTVcAhjqnzDOysTJ6
-         9ECia2GvLVKRoTVA04zrFcLlyQ3Jq8f1Isv+WE8vqC3KmcP08lpCNYQdCJAuwa7xUURC
-         ug8Ey/zfJ20sB6sFNXXdDyCtQylDhdgQqQ3lUQZ7guAQZ4XqJNps0GcMyr84P2xmrk2n
-         wBhXWPLpmlzvpZTxyz+/TpI6rA7FcPWD0piV8Ad/QRLnNQg0YzNQjntjGxE7ziZm54lO
-         c7Bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798512647; x=1799117447;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bD6YgHK8Qd2mq/KyJc9xovpetbDGozvcDJf6K6+ggKI=;
-        b=JPudwtdkzaYISHZvvSv3Nai1XRZIF8aCMoNk6tNugfdeAZ4cJ5344R76qRzF/Hk4I5
-         lbniQDgaKR7bnzRKGTdMw3sugE5H/yFQ9eBJ6WWqY/OYaSxeEXZjP4j6oy5kM2/QvpsF
-         hZvnkJNQ1xyxDiD2ZbvhXwAVizYSlm1/jVkyuvlFr+7sR41hHGip3uF32Xnbn7BfLtmG
-         bOuXPX3JJe8ms9kGk6ZoG+w51STOk2qx+rGCfl4tFmEtLBWeq8HW14T2q5lGGxA9Ixqq
-         WEOaAGSAUAxk66GuCq1c3m/0LwBGSJPIa8qQ1cvMet5r/vSKppXHHpfFEwMUNTjii7fQ
-         FZuw==
-X-Gm-Message-State: AB4q+uEAHAtqMZ8rFdQOEHv6i7EtSUcGxrE1lRp39nT0fB4Q2hVZgpoW
-	mkMq3i6j+gOIs9F4syIu9OmifLzDwcfQ9TfXxzSwSjaEG8ngKdUNqHBO
-X-Gm-Gg: AZFdTZeSDT24avEeR21zNAVubB7FsHnsop/Su62xe73wym4Kn2VYYkjotTL/HRqbuNO
-	USjV2feRMtzK6Xnp8oMhdLsSFlm60ZEuCGRwTtQZYShP0h4BlOCC4FY528iYuAKslO5JeYtNlA4
-	x+mik6oZJ/pqvVJTlQchOy8PPZ8hpPJ75qz6dPl5ov3CNyDmAEEb08SUZhpA7IA+bdjyTlXGlgq
-	2JiLHbUEpV8PkIgCz5LztzTqAR9YnBi5qM8EOV+y81ilxRuML+6TNEZUzLCvDGCxOpeaWz31gZ0
-	gt79pVi9a0zXq5fuvsko4a7xjerkaCZikIQWQgc7iSlyFDaWt0E9C1iWwX1zLcir0IoNwM55JCD
-	hgZ2TjPwmGHCzxc0xAOxZcy0eLOa3Em5XF7xNSUUlDByIIK+KMR7jQKaF6/aQB8Ge49MXp1hww8
-	U9Bhxibk/FATuPKwGmEMqXS9/P9/fIxFuRnR+G7FHWku0HIu//tf3CFCkVawfz768JPwgfUv6GJ
-	nC+REHGjEiIR3jy50yeOnB45aGJRIDi1zX6Q85RnDuyx7Wzh/r2c61C92UQvqqUyK15g91a1Jg5
-	xGcXhdwRxFJWT36+K5rJ9MGpkhgm9XvL/z6sRJV30y98stqL0MQdGtQX
-X-Received: by 2002:a05:6a00:1704:b0:899:21db:3f6c with SMTP id d2e1a72fcca58-8f274c09440mr16666498b3a.1.1798512646638;
-        Mon, 28 Dec 2026 18:50:46 -0800 (PST)
-Received: from [192.168.1.10] ([129.225.209.75])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987basm20982607b3a.3.2026.12.28.18.50.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 18:50:46 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] wifi: mac80211: reject unusable rate mask when starting
- AP, mesh, IBSS, or OCB
-Date: Tue, 29 Dec 2026 10:50:31 +0800
-Message-ID: <179851263148.33968.3480872303772565333@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ZtUODA5l
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT2vtdL72927744, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798513076; bh=hDVjvK/pwuYERYlAYna2Gzz6im5Y7sjXy439R/Dl5nY=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=ZtUODA5lY+HjJp1LfrNfBF1/bdcbBZkW/hWlcEVHtERCoIu7WX2M37k4Oj+TlrrfX
+	 GgmGkDw0a+kN3vMHnI7W7UdZHrjECN1NvQchu4JYxDBDJnYq1RKU4ZUV0dsal9crXX
+	 b4MKkQny976mhWGXSqV9FfxnY2fTH2eHrW9GLSZkA8/Y9vDFFnp0laA6Y60egIRXIV
+	 3rAqQPySIODTPWXtnowi8NCeEaG0AV3gm+rtRrMo/zhysO44QIxVPzDQafu3/1FtET
+	 weEQw+wzXdYnkP+mEg1xOZ1/DVrNYYX6QEfUfZZCkMFJGc34KY0kHHMG6TrwH0cDij
+	 w/Q7pyvtJLcIw==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT2vtdL72927744
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 10:57:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 10:57:56 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 10:57:55 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Tue, 29 Dec 2026 10:57:55 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: =?iso-8859-2?Q?Petar_Mesi=E6?= <Petar.Mesic@fer.hr>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
+CC: "stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH wireless] wifi: rtw89: always sync bw/NSS to fw on RA
+ refresh
+Thread-Topic: [PATCH wireless] wifi: rtw89: always sync bw/NSS to fw on RA
+ refresh
+Thread-Index: AQHdlqf0s79PkZq2RE6knsI4Lh5T1rdzUg9g
+Date: Tue, 29 Dec 2026 02:57:55 +0000
+Message-ID: <a19bb67ad4a541ca957fb6e24cf5359c@realtek.com>
+References: <20261228084638.72670-1-petar.mesic@fer.hr>
+In-Reply-To: <20261228084638.72670-1-petar.mesic@fer.hr>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="iso-8859-2"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -92,306 +86,87 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-Commit e8e4f5280ddd ("mac80211: reject/clear user rate mask if not
-usable") added ieee80211_check_rate_mask() to reset an unusable user
-bitrate mask when associating as a station or updating basic rates via
-NL80211_CMD_SET_BSS, and validated active interfaces in
-ieee80211_set_bitrate_mask().
 
-However, an interface that is UP before starting operation (without a
-chanctx yet) accepts NL80211_CMD_SET_TX_BITRATE_MASK with an empty
-legacy rate mask (for example when HT/VHT/HE/EHT are supported). When
-the interface subsequently starts AP, mesh, IBSS, or OCB, the unusable
-mask is never rejected. For AP beacons, ieee80211_beacon_get_finish()
-falls back to sdata->rc_rateidx_mask[band] == 0 and triggers WARN_ONCE()
-in __rate_control_send_low() ("no supported rates ... in rate_mask 0x0").
+Petar Mesi=E6 <Petar.Mesic@fer.hr> wrote:
+> The periodic rate-adaptation refresh, rtw89_phy_ra_update() as called
+> from rtw89_core_track(), passes IEEE80211_RC_SUPP_RATES_CHANGED only.
+> That sets ra->upd_mask but not ra->upd_bw_nss_mask, so every tick hands
+> ra->bw_cap to the firmware without telling it to apply the value.
+>=20
+> Propagating bw_cap to the firmware therefore relies solely on mac80211
+> sending IEEE80211_RC_BW_CHANGED at least once. =20
 
-Moreover, ieee80211_set_bitrate_mask() only checks sdata->vif.bss_conf,
-misses pending IBSS configurations without a chanctx yet, and fails to
-fall back to all supported legacy rates when basic_rates is zero.
+I suppose mac80211 will notify driver via rtw89_ops_sta_rc_update with
+IEEE80211_RC_BW_CHANGED changed, and driver send an update with
+ra->upd_bw_nss_mask=3D1 to firmware.
 
-Add ieee80211_rate_mask_usable() to check that a proposed or configured
-legacy rate mask overlaps basic_rates (or all supported legacy rates on
-the band when basic_rates is zero), skipping NL80211_BAND_S1GHZ since
-it does not use the legacy rate mask in __rate_control_send_low().
+Doesn't it happen?
 
-Reject unusable configurations with -EINVAL instead of silently clearing
-the user mask:
-- validate before mutating state or acquiring a chanctx in
-  ieee80211_start_ap(), ieee80211_join_mesh(), ieee80211_ibss_join(),
-  and ieee80211_ocb_join();
-- skip discovered IBSS peers in ieee80211_sta_join_ibss() when their
-  band or basic rates are incompatible with the configured mask;
-- validate all active links and pending IBSS configurations in
-  ieee80211_set_bitrate_mask();
-- reset stale link_conf->basic_rates on AP start and OCB join.
+> If the link station's
+> bandwidth is finalised after the initial sta_rc_update() -- as observed
+> on RTL8922AE, where the AP's HE 160 MHz operation is parsed late -- the
+> firmware keeps the 20 MHz bw_cap received at association and nothing
+> ever corrects it.
+>=20
+> The resulting link receives at the full channel width but transmits at
+> 20 MHz:
+>=20
+>   [Chanctx] band 1, ch 50, bw 3              (160 MHz chanctx)
+>   ra update: macid =3D 0, bw =3D 3, nss =3D 1      (driver value is corre=
+ct)
+>   TX rate: HE-MCS 2, NSS 2, 20 MHz =3D 51.6 Mbit/s, constant across
+>            RSSI -37..-75 dBm, idle and under 12 MB of sustained
+>            upload, tx retries 0, tx failed 0
+>   RX rate: 160 MHz, MCS 0..8, 68..1633 Mbit/s
+>   iperf3 upstream 29.3 Mbit/s vs 138 Mbit/s downstream
+>=20
+> With the firmware told to apply bw/NSS on each refresh, the same link
+> reports HE-MCS 6, NSS 2, 160 MHz =3D 1297.1 Mbit/s, expected throughput
+> 1049 Mbit/s instead of a frozen 44.31 Mbit/s, and iperf3 upstream rises
+> to 201 Mbit/s.
+>=20
+> Cc: stable@vger.kernel.org
+> Fixes: 9d9a9edcf8ed ("rtw89: add ieee80211::sta_rc_update ops")
+> Signed-off-by: Petar Mesic <petar.mesic@fer.hr>
+> ---
+>  drivers/net/wireless/realtek/rtw89/phy.c | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/net/wireless/realtek/rtw89/phy.c b/drivers/net/wirel=
+ess/realtek/rtw89/phy.c
+> index 9d13d3177e40..26aea6109425 100644
+> --- a/drivers/net/wireless/realtek/rtw89/phy.c
+> +++ b/drivers/net/wireless/realtek/rtw89/phy.c
+> @@ -545,8 +545,15 @@ void rtw89_phy_ra_update_sta_link(struct rtw89_dev *=
+rtwdev,
+>=20
+>         if (changed & IEEE80211_RC_SUPP_RATES_CHANGED)
+>                 ra->upd_mask =3D 1;
+> -       if (changed & (IEEE80211_RC_BW_CHANGED | IEEE80211_RC_NSS_CHANGED=
+))
+> -               ra->upd_bw_nss_mask =3D 1;
+> +       /* Always keep the firmware's view of bw/NSS in sync.  The period=
+ic
+> +        * RA refresh (rtw89_phy_ra_update() from rtw89_core_track()) onl=
+y
+> +        * passes IEEE80211_RC_SUPP_RATES_CHANGED, so if the station's
+> +        * bandwidth is finalised after the initial sta_rc_update(),
+> +        * upd_bw_nss_mask is never set and the firmware keeps the bw_cap
+> +        * taken at association.  On 8922A that pins TX to 20 MHz on a
+> +        * 160 MHz channel while RX uses the full width.
+> +        */
+> +       ra->upd_bw_nss_mask =3D 1;
 
-Leave ieee80211_check_rate_mask() unchanged for station association and
-NL80211_CMD_SET_BSS where the peer or BSS changes basic rates after the
-interface is already active.
+This will reset adaptive mechanism in firmware periodically. I think this
+has side effect.=20
 
-Fixes: e8e4f5280ddd ("mac80211: reject/clear user rate mask if not usable")
-Reported-by: syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b2c25dc.17e21be8.380889.0512.GAE@google.com/
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
----
-Changes in v2:
-- Reject unusable user rate masks with -EINVAL before mutating state or
-  acquiring a chanctx instead of silently clearing them in
-  ieee80211_check_rate_mask(), as suggested by Johannes Berg.
-- Keep ieee80211_check_rate_mask() unchanged for station association and
-  NL80211_CMD_SET_BSS.
-- Validate all active links and pending IBSS configurations in
-  ieee80211_set_bitrate_mask(), and fall back to all supported legacy
-  rates when basic_rates is zero.
-- Skip incompatible discovered IBSS peers in ieee80211_sta_join_ibss()
-  (returning bool) and clear stale basic_rates on AP start and OCB join.
+>=20
+>         rtw89_debug(rtwdev, RTW89_DBG_RA,
+>                     "ra update: macid =3D %d, bw =3D %d, nss =3D %d, gi =
+=3D %d %d",
+> --
+> 2.98.0
 
-AI assistance: Antigravity/Gemini assisted with reviewing the v1
-feedback, refining and validating the v2 patch (including QEMU x86_64
-mac80211_hwsim tests and the syzbot C reproducer), and drafting the
-changelog.
-
- net/mac80211/cfg.c  | 37 +++++++++++++++++++++++++------------
- net/mac80211/ibss.c | 21 +++++++++++++++++----
- net/mac80211/ocb.c  |  4 ++++
- net/mac80211/rate.c | 24 ++++++++++++++++++++++++
- net/mac80211/rate.h |  4 ++++
- 5 files changed, 74 insertions(+), 16 deletions(-)
-
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 9d7c03b6a..a8528c1ba 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -1803,6 +1803,9 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 	if (old)
- 		return -EALREADY;
- 
-+	if (!ieee80211_rate_mask_usable(sdata, params->chandef.chan, 0, NULL))
-+		return -EINVAL;
-+
- 	link->smps_mode = IEEE80211_SMPS_OFF;
- 
- 	link->needed_rx_chains = sdata->local->rx_chains;
-@@ -1976,6 +1979,8 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 			params->crypto.control_port_no_preauth;
- 	}
- 
-+	/* SET_BSS supplies the basic rates for the new BSS. */
-+	link_conf->basic_rates = 0;
- 	link_conf->dtim_period = params->dtim_period;
- 	link_conf->enable_beacon = true;
- 	link_conf->allow_p2p_go_ps = sdata->vif.p2p;
-@@ -3632,6 +3637,10 @@ static int ieee80211_join_mesh(struct wiphy *wiphy, struct net_device *dev,
- 
- 	lockdep_assert_wiphy(sdata->local->hw.wiphy);
- 
-+	if (!ieee80211_rate_mask_usable(sdata, setup->chandef.chan,
-+					setup->basic_rates, NULL))
-+		return -EINVAL;
-+
- 	memcpy(&ifmsh->mshcfg, conf, sizeof(struct mesh_config));
- 	err = copy_mesh_setup(ifmsh, setup);
- 	if (err)
-@@ -4440,6 +4449,7 @@ static int ieee80211_set_bitrate_mask(struct wiphy *wiphy,
- {
- 	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
- 	struct ieee80211_local *local = wdev_priv(dev->ieee80211_ptr);
-+	struct ieee80211_link_data *link;
- 	int i, ret;
- 
- 	if (!ieee80211_sdata_running(sdata))
-@@ -4448,23 +4458,26 @@ static int ieee80211_set_bitrate_mask(struct wiphy *wiphy,
- 	if (!(sdata->flags & IEEE80211_SDATA_IN_DRIVER))
- 		return -ENETDOWN;
- 
--	/*
--	 * If active validate the setting and reject it if it doesn't leave
--	 * at least one basic rate usable, since we really have to be able
--	 * to send something, and if we're an AP we have to be able to do
--	 * so at a basic rate so that all clients can receive it.
--	 */
--	if (rcu_access_pointer(sdata->vif.bss_conf.chanctx_conf) &&
--	    sdata->vif.bss_conf.chanreq.oper.chan) {
--		u32 basic_rates = sdata->vif.bss_conf.basic_rates;
--		enum nl80211_band band;
-+	/* The per-band masks are shared by all links. */
-+	for_each_link_data(sdata, link) {
-+		struct ieee80211_bss_conf *conf = link->conf;
- 
--		band = sdata->vif.bss_conf.chanreq.oper.chan->band;
-+		if (!rcu_access_pointer(conf->chanctx_conf) ||
-+		    !conf->chanreq.oper.chan)
-+			continue;
- 
--		if (!(mask->control[band].legacy & basic_rates))
-+		if (!ieee80211_rate_mask_usable(sdata, conf->chanreq.oper.chan,
-+						conf->basic_rates, mask))
- 			return -EINVAL;
- 	}
- 
-+	/* IBSS creation is asynchronous and may not have a chanctx yet. */
-+	if (sdata->vif.type == NL80211_IFTYPE_ADHOC && sdata->u.ibss.ssid_len &&
-+	    sdata->u.ibss.chandef.chan &&
-+	    !ieee80211_rate_mask_usable(sdata, sdata->u.ibss.chandef.chan,
-+					sdata->u.ibss.basic_rates, mask))
-+		return -EINVAL;
-+
- 	if (ieee80211_hw_check(&local->hw, HAS_RATE_CONTROL)) {
- 		ret = drv_set_bitrate_mask(local, sdata, mask);
- 		if (ret)
-diff --git a/net/mac80211/ibss.c b/net/mac80211/ibss.c
-index 69c462c71..079c32afa 100644
---- a/net/mac80211/ibss.c
-+++ b/net/mac80211/ibss.c
-@@ -375,7 +375,7 @@ static void __ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 	cfg80211_ibss_joined(sdata->dev, ifibss->bssid, chan, GFP_KERNEL);
- }
- 
--static void ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
-+static bool ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 				    struct ieee80211_bss *bss)
- {
- 	struct cfg80211_bss *cbss =
-@@ -434,6 +434,10 @@ static void ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 		}
- 	}
- 
-+	/* A discovered IBSS can use a different band or basic rate set. */
-+	if (!ieee80211_rate_mask_usable(sdata, cbss->channel, basic_rates, NULL))
-+		return false;
-+
- 	rcu_read_lock();
- 	ies = rcu_dereference(cbss->ies);
- 	tsf = ies->tsf;
-@@ -445,6 +449,7 @@ static void ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 				  basic_rates,
- 				  cbss->capability,
- 				  tsf, false);
-+	return true;
- }
- 
- int ieee80211_ibss_csa_beacon(struct ieee80211_sub_if_data *sdata,
-@@ -1131,7 +1136,9 @@ static void ieee80211_rx_bss_info(struct ieee80211_sub_if_data *sdata,
- 		ibss_dbg(sdata,
- 			 "beacon TSF higher than local TSF - IBSS merge with BSSID %pM\n",
- 			 mgmt->bssid);
--		ieee80211_sta_join_ibss(sdata, bss);
-+		if (!ieee80211_sta_join_ibss(sdata, bss))
-+			goto put_bss;
-+
- 		supp_rates = ieee80211_sta_get_rates(sdata, elems, band, NULL);
- 		ieee80211_ibss_add_sta(sdata, mgmt->bssid, mgmt->sa,
- 				       supp_rates);
-@@ -1407,6 +1414,7 @@ static void ieee80211_sta_find_ibss(struct ieee80211_sub_if_data *sdata)
- 
- 	if (cbss) {
- 		struct ieee80211_bss *bss;
-+		bool joining;
- 
- 		bss = (void *)cbss->priv;
- 		ibss_dbg(sdata,
-@@ -1416,9 +1424,10 @@ static void ieee80211_sta_find_ibss(struct ieee80211_sub_if_data *sdata)
- 			   "Selected IBSS BSSID %pM based on configured SSID\n",
- 			   cbss->bssid);
- 
--		ieee80211_sta_join_ibss(sdata, bss);
-+		joining = ieee80211_sta_join_ibss(sdata, bss);
- 		ieee80211_rx_bss_put(local, bss);
--		return;
-+		if (joining)
-+			return;
- 	}
- 
- 	/* if a fixed bssid and a fixed freq have been provided create the IBSS
-@@ -1735,6 +1744,10 @@ int ieee80211_ibss_join(struct ieee80211_sub_if_data *sdata,
- 	if (ret < 0)
- 		return ret;
- 
-+	if (!ieee80211_rate_mask_usable(sdata, params->chandef.chan,
-+					params->basic_rates, NULL))
-+		return -EINVAL;
-+
- 	if (params->bssid) {
- 		memcpy(sdata->u.ibss.bssid, params->bssid, ETH_ALEN);
- 		sdata->u.ibss.fixed_bssid = true;
-diff --git a/net/mac80211/ocb.c b/net/mac80211/ocb.c
-index 90c43eec6..a37b3e998 100644
---- a/net/mac80211/ocb.c
-+++ b/net/mac80211/ocb.c
-@@ -199,6 +199,9 @@ int ieee80211_ocb_join(struct ieee80211_sub_if_data *sdata,
- 	if (ifocb->joined == true)
- 		return -EINVAL;
- 
-+	if (!ieee80211_rate_mask_usable(sdata, setup->chandef.chan, 0, NULL))
-+		return -EINVAL;
-+
- 	sdata->deflink.operating_11g_mode = true;
- 	sdata->deflink.smps_mode = IEEE80211_SMPS_OFF;
- 	sdata->deflink.needed_rx_chains = sdata->local->rx_chains;
-@@ -208,6 +211,7 @@ int ieee80211_ocb_join(struct ieee80211_sub_if_data *sdata,
- 	if (err)
- 		return err;
- 
-+	sdata->vif.bss_conf.basic_rates = 0;
- 	ieee80211_bss_info_change_notify(sdata, changed);
- 
- 	ifocb->joined = true;
-diff --git a/net/mac80211/rate.c b/net/mac80211/rate.c
-index 10e6ad537..85a2bf9d6 100644
---- a/net/mac80211/rate.c
-+++ b/net/mac80211/rate.c
-@@ -290,6 +290,30 @@ static void rate_control_free(struct ieee80211_local *local,
- 	kfree(ctrl_ref);
- }
- 
-+/* Check a proposed mask, or the configured one if mask is NULL. */
-+bool ieee80211_rate_mask_usable(struct ieee80211_sub_if_data *sdata,
-+				const struct ieee80211_channel *chan,
-+				u32 basic_rates,
-+				const struct cfg80211_bitrate_mask *mask)
-+{
-+	enum nl80211_band band = chan->band;
-+	struct ieee80211_supported_band *sband;
-+	u32 legacy;
-+
-+	if (band == NL80211_BAND_S1GHZ)
-+		return true;
-+
-+	sband = sdata->local->hw.wiphy->bands[band];
-+	if (WARN_ON_ONCE(!sband || !sband->n_bitrates))
-+		return false;
-+
-+	legacy = mask ? mask->control[band].legacy : sdata->rc_rateidx_mask[band];
-+	if (!basic_rates)
-+		basic_rates = BIT_ULL(sband->n_bitrates) - 1;
-+
-+	return legacy & basic_rates;
-+}
-+
- void ieee80211_check_rate_mask(struct ieee80211_link_data *link)
- {
- 	struct ieee80211_sub_if_data *sdata = link->sdata;
-diff --git a/net/mac80211/rate.h b/net/mac80211/rate.h
-index 5e4bde598..d96bb789f 100644
---- a/net/mac80211/rate.h
-+++ b/net/mac80211/rate.h
-@@ -85,6 +85,10 @@ static inline void rate_control_add_debugfs(struct ieee80211_local *local)
- #endif
- }
- 
-+bool ieee80211_rate_mask_usable(struct ieee80211_sub_if_data *sdata,
-+				const struct ieee80211_channel *chan,
-+				u32 basic_rates,
-+				const struct cfg80211_bitrate_mask *mask);
- void ieee80211_check_rate_mask(struct ieee80211_link_data *link);
- 
- /* Get a reference to the rate control algorithm. If `name' is NULL, get the
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.47.3
+pw-bot: reject
 
