@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798516594;
-	b=pJCNmyJ51fK6H39bdEU0EUogHjxhkXQznflC5YWVzMiYAv2kYUSH/HP8A8RHRna1slfr
-	 Q10ACEn020Lc2bin3+whb8WdYZ/slT3kglVk+JfeX5ojFf6IyK7Y72HZejb3VlyqWkmAX
-	 hLFJujCbEJ5PkQWjS4RD+cdu0x0P+n47MwGJggqOkE2r/c/P0Wapu1Zheu0I/RDkJumJT
-	 Z1t3VWvEAEaNxu76GYgejZ/o7uXIdk5fllWRf00KNvPRLVUocFYaLt+HLZ212AFl3DxV3
-	 P263PEGjW88AIQ++RwfPsgsIYJ/2aX1IUWq23Yqqz205HIEvAWweYQn6MVE7uZ2RZ0g==
+	t=1798516596;
+	b=RNkfyYSfd7SMtFDywCRBzwetFw85aWThgDYeM24sRuVXo3yDeGHLQCxcFJ/cVyLx+mEI
+	 /Prv3WHjUUenB8DTP1CUr4Lau2ZUmiwYS+gGsqpWFn/hfCDLLASHzjhvGlCFLtb/klINo
+	 Ju2epKHWrbCbK82iPkd5Tp2h9nLCutqwrGTulb7krSsb35dFAI0RddceymIP5X0ovBZrh
+	 nk9UM9+pV2maoBx9U0FTeRc7HdUoRBbufKVt1aTBJYaFtrtxC9JmwJMRsjdUSOY7IhV4m
+	 wPnYErZHlE2+Q9D8AGrDnnXbkJNTYSf0Gh7ZA7Frt/0YlsZUP5lKguRiniaykV2bu+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798516594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798516596;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=n/i98Z33lh1tYfmqGetSjPJJPNb7S24pgawjRfOPQus=;
-	b=37nYFBb8KikKroPs+aPJA09O5pIZDnQgc2pxeHUw4CPv58jeeMn0IEe5nBjWDTM96LA+
-	 /yR3MCRvLeEI9R+2aG+eoP4qNdtl1NQ2yBKcuwhy/Ug1c4U7coy/WJa8z1jPWBrHnrwXE
-	 FAIQJ+nWE+DchfEe9JdG6autZ0HxjJcI7WW+J+bWtj8kh+kQ0ZYcvr4V4itV0jDKA/2+d
-	 hUz64Z2GzenQNGzUwj8eR5UaqKqkmpI9dJ9fPvR/VE1UWFOahDeM8s1Vt5TBdiiP1EXnE
-	 NxtC3+2s8HfpZAF9zqISnLTl+or+cJpUX0KpkNzJxSiI9p/7JT0/0e+TkWq06OrNinA==
+	bh=gLgmJgAiuf57QdQmEz9bPYSe+tWEehmyP1Q3W7zFCeE=;
+	b=hMXQqePOYI6GV8Uyp+u51z0u8IoLOqdaoq/FGZ/h5SdoS9hby3uFcT2vTPvW2Z4zzBHu
+	 1lS0Kfz4j3rS67ugAwygXqbYpIHtNkvqenrM/PsrxBLDnt7R/FPesmJTbCF+mcNxUidwP
+	 3Ildo1WDx4DSH4pZvwofX1WfVAYjbDdzX58VgMnmYF2JeT2V5J3yHmVBOHxFAEBsPDMfH
+	 VqWJ4E47pIYvssB8C1Krbudjjlz5YQEbQyTYpxjV1No/zaJwv9vx/NTMbJIBzN2BtqInS
+	 UMbNyzY5tJFPGM3nOE7ka1UjXnLd5fEOXbfQ+6nWIOMqFd4F5jetP99MNskzt0AbcOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kP0vCu8n;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7U2evhI;
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C113606A330
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 03:56:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C113606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 338EE606A330
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 03:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 338EE606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kP0vCu8n
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so4967962a12.3
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 19:56:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D7U2evhI
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso3068899a12.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 19:56:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798516594; x=1799121394; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798516595; x=1799121395; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n/i98Z33lh1tYfmqGetSjPJJPNb7S24pgawjRfOPQus=;
-        b=kP0vCu8nNRP0f4IwHPWeDTo4+CyNOHMKuLGD6W/5r327RamvSVKsJDUobuPm64DL+A
-         4zEPhwosvkcJVN3vhNFeLj4MAWCjRth3p4UVzZgK9kokLGyMtHsmJCEBCsqWs/yhkCEE
-         ApRjS8Fw8hoo1pXXeuywzMpsF+qqzf2k/UjhIrFfvooYeUyxxoL2a4/6QGTI1pvAnx8K
-         YjMgy6NUI+oM2ybhcSv7/wVVbEqgYIzpVi/GU3auEJHPSTc6O1aKym4OY2Q44UzrlPxG
-         71zCiM0mZ8lebq4wMochrMwrpOimMRPqmgeymriRV3pjuEVeNS0h1YzmoqWY6TMr50qh
-         e9XA==
+        bh=gLgmJgAiuf57QdQmEz9bPYSe+tWEehmyP1Q3W7zFCeE=;
+        b=D7U2evhIIejFIMWJn80hYFY7eNGG7XcFjAkAmHbXurRzHE92CAmypA2J92vXq1Ea6o
+         TmMVBsa6CILL/QWRCjhllEnmlK4SJEA/icDtxxVcoWVERoIk4Ov1Qm2DydrEea3J3HVI
+         JBtMbpJgAYbPP5GgfWgWeS2mJNNZwxad0lVgysF6+1T57CvRhHN5U0nnhQbyrVXu1I7k
+         o7UKi9bL/p9xwwsAHxNr2QICqP//s6fvRWEnHlsDRMakgid/Dkbzr6hLNY3ru9QFnykL
+         0SdbLj2L4gYj6zBb8YlUy5PwdbirawLU4NHLo+5FrTowGcufu5k/HLj4a4bl2wPRohy3
+         zkGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798516594; x=1799121394;
+        d=1e100.net; s=20260707; t=1798516595; x=1799121395;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=n/i98Z33lh1tYfmqGetSjPJJPNb7S24pgawjRfOPQus=;
-        b=AZyFn19aEWzxYEVnSUMjpEBOMsJVkiqjtb7VbfJUxI7v/XT+lH8PwSKQ7Qp2vpzlhG
-         9YZhX7qSq7Y4h4thYvvjkaaHG68HPNdZy4Rp9i/RbkFI67H4SFI+OT0KBxU+0G1nom+7
-         aIsRhnRhqBDF1jZutnbeM88zTgKPi5+Mt+vOIAS7S99ZPph6S/I/Nkm6ittS90/vc9JA
-         gMf0Erz/mt2AG41YvU6C3wpwxLgxGiY4tSx79sVqWLromFECWzZsBvs2JTrdd0pJIAKF
-         OXu8BHcGx9llXfI+K5ghn22cfcuXnpLssdgALoru617gE5hitWanbb28MN7QcXfuHdUb
-         v8+A==
-X-Gm-Message-State: AB4q+uHHnpaAOhUL3WifFqOtFUDdF7JNSlvIPvkTpFsymxZK+SrZjmUr
-	xAlJXJoRfFbhqSQ4tH1Ih90EOJXbYRU/IXq243nCeMsoT6HgM5W36mSE
-X-Gm-Gg: AZFdTZcV7viXXXgE7egH1J+uj2JaRT2ddH2knsJIf8mL5niyqwoi65H/svIKCRFOVhM
-	JnAffHXY0COaeFszix8nKRYb4ck7uzrs3+IZW2qXbh6/N3sdCd64XhCILjO7GEnpJYOikNfvgJV
-	xQZuOZeswk9RNAyufZWKajtsCLGLLEMJ4ZQpaRzt8FVbG7jnyVY1909IzayRdwBmAY9J1iuHW5D
-	SUWSyx3wv4QFLJgKmuSygW5VwGRV31a0oY7fIM1w0ZHgKevsWRSbK12G6WZ2LddSwrvwZXowsp+
-	7Uvpm1aOF/POcXRCjU1ESTHrf3+gvOmSrAIgU3ycfVkw/S0gePFb6eQrTVvy94hmjMP6JEkh6hw
-	mIRSDVymmwMVYnvCl3PQUZWMHR0Fp+7WeWH7XYkOA+Vx1lIgg+Wbjk9Ih1ctgl71ysFxU70bj/v
-	Lr87oUuDkZIiq5eM4vikhrFT0EebINb/FIB16m9vsgLfKi/GKfd/E+ZB4kLRwGY2wcy7Auuw4X6
-	0bkfnAtwc3ZTJ8rXDeSYdu33bMmaAzQbEnV9gMJ7rMHUkDSdcjxKNNTA7FXCHVx7F11WgYChgF5
-	4mLCKNg/ZK8EQR7DOw3eGVIXvBadYfgrgSR1DY1dJsiMVqSINXODqbADqxkPIYw5xnJISB69HsE
-	3BUzq99CCOq+WZT7LRPYSM8dFAqI3IqaEUEiX2D6ZKE7CRP2nCV4233URJv8oMa3SfGHVuic2yL
-	fUlIR51bgtsXM3N3lSm736
-X-Received: by 2002:a05:6a21:e081:b0:42f:9446:a1f8 with SMTP id adf61e73a8af0-430dce3ab7emr19044139637.17.1798516593608;
-        Mon, 28 Dec 2026 19:56:33 -0800 (PST)
+        bh=gLgmJgAiuf57QdQmEz9bPYSe+tWEehmyP1Q3W7zFCeE=;
+        b=zrGC/M2WO28yYcB6wwtjOpZSMcHGPGxaBXohFSHAyXeer105xDc+EP8spJD7QqB9vg
+         VOdqpDnFsptYJ92Kme5bmPybU+xbmPkvLsImobqOt5TXShnm16TvrQwz7chNxeu8aTSo
+         V05RN6l0lMNeNhOR6sDpR6UX4aJlcDskhP/KSulZlcOwS3U0kjWvIZf1qKTkbToNaQSh
+         dLdXNP+n0psJap/ML1g3CDmkRW36Mosd7U1GniBwSj4xuLPQxAysQRGxNfjL0P7hDuQ/
+         ODV1kJIY7XlcNlwKy/2JTV3Un2zZciBCvaBUJ5g5SoPr+Yc6q0hoY/Xjewz3forZZ1Ud
+         24Bw==
+X-Gm-Message-State: AB4q+uE7i0jWLq9XaeXXyh6bHoCIY+sFRuVWc9clOO62bXzfbK8Zw3OS
+	7X2v+xp5tyM5fENxxicAzy7YpyO7JrPI7NUkMQp1BggB2XZLB8ciUrXC
+X-Gm-Gg: AZFdTZf1c2FXA/dqqFQUN67hPGzodpOgvnznvc/7VSCeRC1ZiXeYa+9qjDbXONbLurC
+	3SUklSmK+TibWzquX/5mddDPYElNyHqK1g23pyegb6ru4ca521mckfg8EO8hNhXgYwNmA/7iZA0
+	mpDCzG7xYMDL2cYp6CLP5cg5YzJOiqKiXFB68sqDcaWoCWxOMGHUPWWcVV4nrmNw3lKKV5iw49x
+	o9fDSuKc8ADF9mgJkCq/q5fra8ZWgzpmJ9seA4Ktoq7F4i3rOZNmV0kAK1KkzBn6mSV16DX383/
+	0V/w+xee95AwOxaWgihTmOB2FaVmYFwEuPJR7Q4G2vyP/HeMjmG0b2s8Hbo08g+lx20x0oVBMLC
+	trZBKH6kGKshYtS6Nk8YjpyqELuHrV1pLSCiT65+NjcHQmWwP57C5/Sqz7/cCVCqqL+kDlHC4cS
+	si45E6nB8UlrxJqV4JxjT+uXz+v5s5Rx9TRuLA33c3PkyppVrTPsgM7YFsm+UjWZTDe77+bWWTQ
+	xUpJMgdBHPEtt+p1s6Ys4h2nnVDaPxs6YcRRd3sNQcwCOoHy8q5bWfNayM6VMRVBw5cZ88NIBCy
+	DvmovR50W4O9quSxH6t5tXVpfNjBwHAv7V5+KBLJUxjaRNJHRkIzn8VoJh3le4Q0L3O5nEG3MLO
+	EhDoyC0eo/lcCoq3t2bWABB+aNi0sv2c6tVqIFhBfi/2+ObuUKGAMyCUExW6IzqPffGX69KOC+I
+	KQCBNX+3oHkrY0YDhazAwSVMBydQfpN52YSo7CAlqrhA==
+X-Received: by 2002:a17:90a:6c90:b0:3bb:bc5b:a344 with SMTP id 98e67ed59e1d1-3bbbc6ae7d3mr11645901a91.44.1798516595489;
+        Mon, 28 Dec 2026 19:56:35 -0800 (PST)
 Received: from [127.0.1.1] (125-227-154-99.hinet-ip.hinet.net. [125.227.154.99])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce478d45112sm4829396a12.22.2026.12.28.19.56.31
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce478d45112sm4829396a12.22.2026.12.28.19.56.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 19:56:33 -0800 (PST)
+        Mon, 28 Dec 2026 19:56:35 -0800 (PST)
 From: LiangCheng Wang <zaq14760@gmail.com>
-Date: Tue, 29 Dec 2026 11:56:27 +0800
-Subject: [PATCH wireless-next 1/4] wifi: brcmfmac: create the P2P device
- without IF_ADD event on BCM43752
+Date: Tue, 29 Dec 2026 11:56:28 +0800
+Subject: [PATCH wireless-next 2/4] wifi: brcmfmac: use v2 scan parameters
+ for the P2P scan
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-brcmfmac-p2p-43752-v1-1-3f5260229115@gmail.com>
+Message-Id: <20261229-brcmfmac-p2p-43752-v1-2-3f5260229115@gmail.com>
 References: <20261229-brcmfmac-p2p-43752-v1-0-3f5260229115@gmail.com>
 In-Reply-To: <20261229-brcmfmac-p2p-43752-v1-0-3f5260229115@gmail.com>
 To: Arend van Spriel <arend.vanspriel@broadcom.com>, 
@@ -105,79 +105,75 @@ To: Arend van Spriel <arend.vanspriel@broadcom.com>,
 Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
  brcm80211-dev-list.pdl@broadcom.com, LiangCheng Wang <zaq14760@gmail.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516589; l=2296;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798516589; l=2656;
  i=zaq14760@gmail.com; h=from:subject:message-id;
- bh=iw3iHlhdTKqrxH4MhzDzp1IrU+UEl4JiVRnw8AQbITc=;
- b=eU1gPOhS+0Wz91XxxjYaaVVGmnLjPK4ppXz/C9e+dgOTIbHXWG+AKiwDQ1TnIYr1GU6IHzYEW
- 8xxhPk9/6ISBehWoBiWOv90N15QUkiJINTT4XFgsiuKI6EcOYP/LSHm
+ bh=HgZ60PBOabGPD3WFBrCEz3pd1VxX9IyP5hcFdFM36MQ=;
+ b=WRk9QmPmuwdNUfWzd1BxN59jABmKN2q13GziDINJqLo6OFOPsIDhNssywy8fKKoUMSRFKvgVJ
+ 9La6xVz1qAYD559wwT7f4Hwf0Uq5dPI4BHcYC79Yfgjp6puYGAg8bt8
 X-Developer-Key: i=zaq14760@gmail.com; a=ed25519;
  pk=5IaLhzvMqasgGPT47dsa8HEpfb0/Dv2BZC0TzSLj6E0=
 
-The BCM43752 firmware creates the P2P discovery interface but never sends
-the IF_ADD event for it, so adding the P2P device fails:
+brcmf_p2p_escan() always uses the v1 scan parameters. Firmware that
+expects v2, such as on the BCM43752, rejects them with -52 and P2P
+discovery finds no peer.
 
-  brcmf_p2p_create_p2pdev: timeout occurred
+Use the v2 layout when the firmware does.
 
-When the wait times out, read the bsscfg index with the "p2p_dev" iovar,
-like the vendor driver (bcmdhd) does, and add the interface from there.
-Do this for the BCM43752 only, and not in the legacy P2P mode (p2pon=1).
-
-Fixes: d2587c57ffd8 ("brcmfmac: add 43752 SDIO ids and initialization")
+Fixes: 398ce273d6b1 ("wifi: brcmfmac: cfg80211: Add support for scan params v2")
 Signed-off-by: LiangCheng Wang <zaq14760@gmail.com>
 ---
- .../net/wireless/broadcom/brcm80211/brcmfmac/p2p.c | 28 +++++++++++++++++++---
- 1 file changed, 25 insertions(+), 3 deletions(-)
+ .../net/wireless/broadcom/brcm80211/brcmfmac/p2p.c | 38 ++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
 diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
-index e6f73188d42d08ae2142e95ff69fd9beee65f8b2..7633849e68aa7a72b44b0368c9abf3b7f424423c 100644
+index 7633849e68aa7a72b44b0368c9abf3b7f424423c..92e9f3c45d66d16713fd36e071ae680e519c9cc6 100644
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/p2p.c
-@@ -9,10 +9,13 @@
- #include <linux/unaligned.h>
- #include <net/cfg80211.h>
- 
-+#include <brcm_hw_ids.h>
- #include <brcmu_wifi.h>
- #include <brcmu_utils.h>
- #include <defs.h>
- #include "core.h"
-+#include "bus.h"
-+#include "common.h"
- #include "debug.h"
- #include "fwil.h"
- #include "fwil_types.h"
-@@ -2218,9 +2221,28 @@ static struct wireless_dev *brcmf_p2p_create_p2pdev(struct brcmf_p2p_info *p2p,
- 	brcmf_cfg80211_arm_vif_event(p2p->cfg, NULL);
- 	brcmf_fweh_p2pdev_setup(pri_ifp, false);
- 	if (!err) {
--		bphy_err(drvr, "timeout occurred\n");
--		err = -EIO;
--		goto fail;
-+		if (drvr->bus_if->chip != BRCM_CC_43752_CHIP_ID ||
-+		    drvr->settings->p2p_enable) {
-+			bphy_err(drvr, "timeout occurred\n");
-+			err = -EIO;
-+			goto fail;
-+		}
+@@ -779,6 +779,44 @@ static s32 brcmf_p2p_escan(struct brcmf_p2p_info *p2p, u32 num_chans,
+ 	p2p_params->eparams.version = cpu_to_le32(BRCMF_ESCAN_REQ_VERSION);
+ 	p2p_params->eparams.action =  cpu_to_le16(WL_ESCAN_ACTION_START);
+ 	p2p_params->eparams.sync_id = cpu_to_le16(0x1234);
++	if (drvr->scan_param_handler.version == BRCMF_SCAN_PARAMS_VERSION_V2) {
++		struct brcmf_scan_params_v2_le *v2;
++		struct brcmf_p2p_scan_le *req;
 +
-+		err = brcmf_fil_iovar_int_get(pri_ifp, "p2p_dev", &bsscfgidx);
-+		if (err || bsscfgidx >= BRCMF_MAX_IFS) {
-+			bphy_err(drvr, "retrieving discover bsscfg index failed\n");
-+			err = -EIO;
-+			goto fail;
++		memsize = offsetof(struct brcmf_p2p_scan_le,
++				   eparams.params_v2_le.channel_list) +
++			  roundup(num_chans * sizeof(__le16), sizeof(u32));
++		req = kzalloc(max_t(size_t, memsize, sizeof(*req)), GFP_KERNEL);
++		if (!req) {
++			ret = -ENOMEM;
++			goto exit;
 +		}
++		req->type = p2p_params->type;
++		req->eparams.version = cpu_to_le32(BRCMF_ESCAN_REQ_VERSION_V2);
++		req->eparams.action = p2p_params->eparams.action;
++		req->eparams.sync_id = p2p_params->eparams.sync_id;
 +
-+		p2p_ifp = brcmf_add_if(drvr, bsscfgidx, 0, true, "p2p-dev",
-+				       p2p->dev_addr);
-+		if (IS_ERR(p2p_ifp)) {
-+			err = PTR_ERR(p2p_ifp);
-+			goto fail;
-+		}
-+		p2p_ifp->vif = p2p_vif;
-+		p2p_vif->ifp = p2p_ifp;
- 	}
- 
- 	/* discovery interface created */
++		v2 = &req->eparams.params_v2_le;
++		v2->version = cpu_to_le16(BRCMF_SCAN_PARAMS_VERSION_V2);
++		v2->length = cpu_to_le16(BRCMF_SCAN_PARAMS_V2_FIXED_SIZE +
++					 roundup(num_chans * sizeof(__le16),
++						 sizeof(u32)));
++		v2->ssid_le = sparams->ssid_le;
++		memcpy(v2->bssid, sparams->bssid, ETH_ALEN);
++		v2->bss_type = sparams->bss_type;
++		v2->scan_type = cpu_to_le32(sparams->scan_type);
++		v2->nprobes = sparams->nprobes;
++		v2->active_time = sparams->active_time;
++		v2->passive_time = sparams->passive_time;
++		v2->home_time = sparams->home_time;
++		v2->channel_num = sparams->channel_num;
++		memcpy(v2->channel_list, sparams->channel_list,
++		       num_chans * sizeof(__le16));
++
++		kfree(memblk);
++		memblk = (u8 *)req;
++	}
++
+ 	/* perform p2p scan on primary device */
+ 	ret = brcmf_fil_bsscfg_data_set(vif->ifp, "p2p_scan", memblk, memsize);
+ 	if (!ret)
 
 -- 
 2.34.1
