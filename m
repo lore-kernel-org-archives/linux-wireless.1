@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548621;
-	b=D0kqasLCAfAXSHOEZCOtGTBabFjzrtQhvqFscsEdxJbwzyEzF1SquLzvAGadk6N46sKn
-	 QJig1EoldY4uVJukGVA90QIDc+OPOAHuEpQ1ble5cNXqdB7RxQ5KUtw3GpOpLqRQqxFXF
-	 RTf2zXLjn/kiy7RA32m5WIaU2RpTAQ4+D+ZEoQqyY0N+UIOCQOLeE4mZ76XqJ5AM0pYZr
-	 WIVJ9BgHRI2qcN6xtRrwQ4QnkVi49gwJCu2heriun3HQ5V8NtRhJ18Qdo/yp6M9o2fsDb
-	 2nDXI9I04pANlzcThcjSBI0FLORMrEIoR1Mlfz5AgbQvWx4u1NZuiDEY2OQWsF8B2Cg==
+	t=1798548624;
+	b=xXRTZ50LaGu632GCW9oV2eJoZ4X1GFv11PJ4D2/xL2HpLRxJvaRL3zAqJzkT5Cqt+uEB
+	 eSOj07ICkBybZVM5sLpr1sX1mjQOTnMKnrJIXcH+wQIyRSChs/4Oa6/kZYamcXSJowCZn
+	 RdyqK8ue6uHdKNxPy55loJ9GCbUR3Q4ML6iuAD+i3PzUq+l74Xih85Nh0vEDTYjJpHCbu
+	 9NMT6xcjAS9Ms32kLFd3o4HZBkFWbP1Eg5fccsiszU40MqwzAk2cGzJmNsIh8hkSYJM3f
+	 Bgsh1FL/UsGgHYpGJNnc8GIl88ldvkdd2XzI+2MGEM9/lY3VllHlM/K3hoh/65yYPkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548624;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=+ZsIHUZVjfo6kJs1x5/N4y/O67qcqGaT/Tqn/qCphkU=;
-	b=Bpb1Muf35oFatfAEimm5XLALqmFjIQAy3WMkAM6fYKxnLRq4oauhz1j/NE9hQQcEFigy
-	 2Rsy/NcJTgICQjO9QWFf/gA5PLPr7aWYyhsVcbpxIBX88qKLhta9bteIUYYf1CKzL96xB
-	 NQUVWyq562VzicbX5wxd474HzYEt2hDoMlAVM7tVuxG4NYWjkXWcIWmqPpbCubWLuRfV9
-	 h7hRwzNpS+QCiwNwMkAbk4SDspUdyRYMJtLaIleTsE4wpYYRFwT9mFGTS7rtEQQP2ao8Q
-	 HuF0gANXJlN/glLFlLJ7cUxEifPFEMABvMywARC1BjB3yjixhRP3M0XoUKkcEJRXBoQ==
+	bh=rZiPwj33t9M/gbzX1Ae2pD/m9MzV7rGcnh23yzvX8T0=;
+	b=ZebnbU6qKhKAnnLf0iuBdAMUpLzqbc2UbelDZwur3s3EivvCiZ6PIEy6s+v3atC3CmHL
+	 X+Yb0bESr7n+32ry4oTuad3SmVgylOWkvnf1xdPKHbCjLmbCqUQqactdULYE9KziTCSVB
+	 jGIerBhxQfslTrbzXLe0YxkDobZbGdSrsyI5YwShtTwsxegXRTsTB90Um/w0RWADYJzUB
+	 foALemfC7Xd+hg2pchqBtHgdS83QmaqIVcw0awvLIwu8Ih1VrL8cbb4+oelUYt8ZXV4gH
+	 zlkqNXVlabVqzoGlePVoiB0S3P3dy3srD+IrB6u4IyQ9hxP5tTSzEe4Vg/+Kz/VAspQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S4xm36e9;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAUttz0l;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47138606A335
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 12:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47138606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AEF606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 12:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3AEF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S4xm36e9
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce48a9322f6so1099395a12.1
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 04:50:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAUttz0l
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bc87b5e9dbso722791a91.0
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 04:50:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798548620; x=1799153420; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798548623; x=1799153423; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+ZsIHUZVjfo6kJs1x5/N4y/O67qcqGaT/Tqn/qCphkU=;
-        b=S4xm36e94LvBoJ8kZ4Ivj9VXyUjiscMUQOPoeEMthx7jxGFLmWZrfskIRJY8u+AFWh
-         YCtVfmmU7fLWsRsyNa8fA0ka+e1i2fFuzihvqAqNgNUcPoCNKSx8M7Kd3SH+a9TPXXVL
-         Mgq9r5lsuQDZt6tpSO5bThA+XgWwUQQwyIaZ6ZjscNmc3ucTqZYqcfUjRIYaJAwukhb9
-         GxI9DfnEFW6Eu5IpJbct4PuQDuBx47BW8Nbwu8Veug8TyiRiPmZsaKYXs6JoeeWqzsYp
-         mP3Mz+YvGIWAIOzccE8rOogpb2Rpgs5tuY3ezkB0FYxeiODixH7nlHfAc2+zp4UUrraa
-         CJZw==
+        bh=rZiPwj33t9M/gbzX1Ae2pD/m9MzV7rGcnh23yzvX8T0=;
+        b=HAUttz0lzuWK1+BsyQ/ZYd6GPpct8y3uxKuZs8UTaXQJ051Zc5iOPaGaZEbkeyhLJs
+         N3dvRGqweVUsyoFWVZe5FBd8L7qhlea1pjTYJpkaIzR3s3hvYAFWmw/s50PryDnLysyw
+         kpKpw0OYzFjz98icidgliXeKZrTJF0MjETnyPm4H50Mh7kWRIfLKJOc1nDunV2/XNWX6
+         YsjcRnho9TzJ025278HPO9Yb8Yr7MK1/RDh0RpXJEo1LLCjHchPwiHhko6IoFMzx6FrN
+         QWv39lXEDVzKeUHAE6MvGDvYBj1MdrnFlYqE9tXr4NEnCYYsEPJub9rMaPIDkeKekjZo
+         1Abg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548620; x=1799153420;
+        d=1e100.net; s=20260707; t=1798548623; x=1799153423;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+ZsIHUZVjfo6kJs1x5/N4y/O67qcqGaT/Tqn/qCphkU=;
-        b=snHTOZo/ZRzTWJW+vuB5FENf6LbALP7PgvypiyLftaezTcN/92w4SkA1s8ZZjvqHkS
-         o3WFfcXZg2VbmuRJ3MC5yAS5PJ7IwCE/TOBYZ3svpDiZhGcaHarv7ZHoM3cIKdlapPlM
-         PUbpdlmyJbyyuqHnjmNjaU3IG3FfO/yTHO/1er6uwgU2mEx0JDpJnAKL89VCwNs3dm3e
-         YEQ7tCL4EYTt3o1Mp/xpNctoGHsr9o1SaGgVNLZCY3r2kiNC2/9S+2LmUGRgWL0GMGnY
-         nKVq6fleIYgmIDBST2i1EDzxVnk748wbVev3RI+92IcU9huaXfy51WbJ5glco5DGOv48
-         B7Vg==
-X-Gm-Message-State: AB4q+uHDf4RuZVcNobxyXUk0id0CrezYji54TlgxN9JW7ycqGcwE43Lq
-	1QHTydUMABjvX3aG+u9i4rwn3DhRpREliQknL3j6iCnrzB0jLqzDLlUs
-X-Gm-Gg: AZFdTZe4F/zMlYZ3HupvSMXe4D3cuvPVrvpLBjdeEPjuk9/bv5Nku+MMZ3R4mW2eqtY
-	/ot1PyBBu2qhYQ42abTKibv+Nv6PTkW77p4fw3hh/rib6KcStUbq0k53lLVGwDjWhpGrhY1X0ie
-	lAVFHePRgfbdP7dfnPpQtUq4qjf/wkpUNvAiqchfWhfA8crK1ExADLR8Pl8MsPA25Vs04DHBaNL
-	VfT2NguLXv8xKRTy7+TqhZ9R/jxuNC7NGoh13AapdkryvFIWy+eNJVLznsnedeCcmyB3p5OSVuo
-	HjIQejOdO+aDNXMkqm1iSMNjHhihy3xnnj4XrmDfdGprJ91IeGxXLRPESmZyc81MLJykNfDaz9O
-	EGxO4GlsfBTZu/gTdtniMIQB9I57UPb72yOcwJhnZy6B75vK2poiZU0pmGJZW76uTOZ7a7Dfryw
-	jNIUnh6fVrfPhnGXVnWsqVNXIwKaeDpicVuiNw7t2wPmH7hytAquw5P/DDHgl+BBwwI4EWDBZmW
-	jMfR40MNLrVNN2m6OTMHmHu2LbiPexU43JziJlwsaHhvlpP88bGZp8cOKqEB89zY22Y/L0/cWr+
-	iKMR53r/4mHwibeSk1artv8bIh9oLXuhGATFD5b5I6Xrqmi1YUBiGAq+vBH1FJIqzkY9o58Ypi6
-	yvWStCFimeMBwTJTTkLUnHdRcbJCCazuQwlDN1gZCfKEaOdisgcgl7SIX4WluHF9RoQ==
-X-Received: by 2002:a17:90b:380d:b0:3bc:de0d:4fa7 with SMTP id 98e67ed59e1d1-3bcde0d51c6mr86727a91.56.1798548619607;
-        Tue, 29 Dec 2026 04:50:19 -0800 (PST)
+        bh=rZiPwj33t9M/gbzX1Ae2pD/m9MzV7rGcnh23yzvX8T0=;
+        b=byxktAfLJFavgeM7Oscr43dn6BN2Nwog+ElyHJ3nmcwcq8NmU0IvGO8LEg9ikvwDUI
+         MD2MAL+GTIFwK9xmslyDD8bai/P6M0NbPgxMPue+HCyPS2RItD0Gj0AxrSBYDi8LKPID
+         NVh4jJi3OjNwYxek679UIwbWjeaX4/920Apd4a+P1kvoSXAHBGiXbJjBGMGQX9P5RWnP
+         FXFDWgRBR6mjt0e4+wnaT+tHkMztAa6pNSphCiZNleJIcuX6vFkeTIQAZ8WgGLF1vEnj
+         G8CjD+kbmJs5S8pV8ze7Ki2GGZm0MDiZyuEZHiXW1AfEr0g5STKDPtPxOIMJXevjFzTS
+         UxEg==
+X-Gm-Message-State: AB4q+uG5eqx+115IIaoxT0fErPXXyw74nZhPj6sbQbqcSw0imWwuuqkJ
+	YXvtAukW2jxRdtdwtukuYTqpdZC4XnlKtVDq0HkO4Oujbq0QLZDEmIpf
+X-Gm-Gg: AZFdTZdgk7nj/KEUUw/jfLn44kwIGNXPkaAQt1Uf8V4jyxVtqI9Xpg2jWJCwfIvZlKH
+	1oIf9llpA8XeZ0PKrlzq/FxhY3qjxaosF5cyTj74N3HKGdhyao2bGIutltqRbSBOF23Paco3Ti7
+	FtJcVXCaF81W0HqFkHIB5DbG4KBN5e/nhTy8BNReAj82v34dt34/b9E9Mnp/rsaOSJkVFo+3kWq
+	0YVGkFpgiQ8mAcicv/0cNU2Pi4lG1MMR34WmAJ2jpI9Rd+Xe6AWFIOZGJHgwK+c62Z2d+QDhqZs
+	JhxQZZK8ZdSgvlYVtc+e1EaWEVF05u62PVycozS0LMLTUcznhqBEJV6nUqmLqm3dbNhrIZtLHMn
+	Vvtj1pL7B5QHUoJUOlMwIp1tumoLyN3GlkAxFaFk1KqZ/grUB1dMyMF9cVlqdNAr55R4wj3gEeq
+	/LpPcINSL9BBTh5zUPQ5Y8gPzvY4urbN+lk3QEsQVcpquLir1KFIGS/9uSBARmFdjhPc0MUD37d
+	aPfZ65COGmcC0UqsTSk5TC5bRR4f3ybFOqzelcaqJSeBMa7UNj+akOTIphm7Y0sZCgF+9queRTQ
+	V2K96IEO1k4YewrLefKRt5FtzUcIeyI8kXOXexF5QotkGmE7zDfHF18Uc5h1kGlpNcyzRhCIQcC
+	s964yPWFU5Np79gB405/c+NW1sIu3CMMiXe4RhWw9xktpv9c86yIo72KZrxvSNcd+8w==
+X-Received: by 2002:a17:90b:4b04:b0:3bb:abc9:bdd5 with SMTP id 98e67ed59e1d1-3bbbb226fadmr17676632a91.15.1798548622848;
+        Tue, 29 Dec 2026 04:50:22 -0800 (PST)
 Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm54476201a91.0.2026.12.29.04.50.18
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm54476201a91.0.2026.12.29.04.50.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:50:19 -0800 (PST)
+        Tue, 29 Dec 2026 04:50:22 -0800 (PST)
 From: Ho Jie Feng <hjf3108@gmail.com>
 To: pkshih@realtek.com
 Cc: linux-wireless@vger.kernel.org,
 	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH rtw-next 3/4] wifi: rtw88: 8723x: Report short GI, LDPC and STBC
-Date: Tue, 29 Dec 2026 20:49:17 +0800
-Message-ID: <20261229124921.699650-4-hjf3108@gmail.com>
+Subject: [PATCH rtw-next 4/4] wifi: rtw88: 8821c/8822b/8822c: Report LDPC and STBC
+Date: Tue, 29 Dec 2026 20:49:18 +0800
+Message-ID: <20261229124921.699650-5-hjf3108@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229124921.699650-1-hjf3108@gmail.com>
 References: <20261229124921.699650-1-hjf3108@gmail.com>
@@ -99,71 +99,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-RTL8703B and RTL8723B also has the bits in the RX descriptor.
+RTL8821C, RTL8822B and RTL8822C have them in the PHY status.
 Short GI not implemented because it is not known which bit they
 report them in.
 
-Tested on RTL8723BS. RTL8703B and RTL8723D are compile tested only.
+Compile tested only.
 
 Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/rtw8703b.c | 1 +
- drivers/net/wireless/realtek/rtw88/rtw8723b.c | 1 +
- drivers/net/wireless/realtek/rtw88/rtw8723d.c | 3 +++
- drivers/net/wireless/realtek/rtw88/rtw8723d.h | 4 ++++
- drivers/net/wireless/realtek/rtw88/rx.c       | 2 ++
- 5 files changed, 11 insertions(+)
+ drivers/net/wireless/realtek/rtw88/rtw8821c.c | 3 +++
+ drivers/net/wireless/realtek/rtw88/rtw8821c.h | 4 ++++
+ drivers/net/wireless/realtek/rtw88/rtw8822b.c | 3 +++
+ drivers/net/wireless/realtek/rtw88/rtw8822b.h | 4 ++++
+ drivers/net/wireless/realtek/rtw88/rtw8822c.c | 3 +++
+ drivers/net/wireless/realtek/rtw88/rtw8822c.h | 4 ++++
+ 6 files changed, 21 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8703b.c b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
-index bf2dde05f3a0..f23172280ed2 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8703b.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8703b.c
-@@ -1941,6 +1941,7 @@ const struct rtw_chip_info rtw8703b_hw_spec = {
- 	.hw_feature_report = true,
- 	.c2h_ra_report_size = 7,
- 	.old_datarate_fb_limit = true,
-+	.rx_enc_flags = true,
- 
- 	.path_div_supported = false,
- 	.ht_supported = true,
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723b.c b/drivers/net/wireless/realtek/rtw88/rtw8723b.c
-index 19bb9fd7417b..c9a7028d088e 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8723b.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8723b.c
-@@ -2492,6 +2492,7 @@ const struct rtw_chip_info rtw8723b_hw_spec = {
- 	.hw_feature_report = false,
- 	.c2h_ra_report_size = 4,
- 	.old_datarate_fb_limit = true,
-+	.rx_enc_flags = true,
- 	.path_div_supported = false,
- 	.ht_supported = true,
- 	.vht_supported = false,
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723d.c b/drivers/net/wireless/realtek/rtw88/rtw8723d.c
-index a2b3e7a2ad99..6c582cfbca1b 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8723d.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8723d.c
-@@ -191,6 +191,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
- 	pkt_stat->rx_power[RF_PATH_A] = GET_PHY_STAT_P1_PWDB_A(phy_status) - 110;
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821c.c b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
+index 83ac6b732e80..42cb1e324b73 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8821c.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
+@@ -657,6 +657,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
  	pkt_stat->rssi = rtw_phy_rf_power_2_rssi(pkt_stat->rx_power, 1);
+ 	dm_info->rssi[RF_PATH_A] = pkt_stat->rssi;
  	pkt_stat->bw = bw;
 +	pkt_stat->ldpc = GET_PHY_STAT_P1_LDPC(phy_status);
 +	pkt_stat->stbc = GET_PHY_STAT_P1_STBC(phy_status);
  	pkt_stat->signal_power = max(pkt_stat->rx_power[RF_PATH_A],
  				     min_rx_power);
- 	pkt_stat->rx_evm[RF_PATH_A] = GET_PHY_STAT_P1_RXEVM_A(phy_status);
-@@ -2144,6 +2146,7 @@ const struct rtw_chip_info rtw8723d_hw_spec = {
+ }
+@@ -2004,6 +2006,7 @@ const struct rtw_chip_info rtw8821c_hw_spec = {
  	.hw_feature_report = true,
  	.c2h_ra_report_size = 7,
- 	.old_datarate_fb_limit = true,
+ 	.old_datarate_fb_limit = false,
 +	.rx_enc_flags = true,
  	.ht_supported = true,
- 	.vht_supported = false,
- 	.lps_deep_mode_supported = 0,
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8723d.h b/drivers/net/wireless/realtek/rtw88/rtw8723d.h
-index fba06c9f480e..fa2212e59f38 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8723d.h
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8723d.h
-@@ -24,6 +24,10 @@ extern const struct rtw_chip_info rtw8723d_hw_spec;
+ 	.vht_supported = true,
+ 	.lps_deep_mode_supported = BIT(LPS_DEEP_MODE_LCLK),
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821c.h b/drivers/net/wireless/realtek/rtw88/rtw8821c.h
+index ea85b7e73050..30a664c9af08 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8821c.h
++++ b/drivers/net/wireless/realtek/rtw88/rtw8821c.h
+@@ -199,6 +199,10 @@ extern const struct rtw_chip_info rtw8821c_hw_spec;
  	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(11, 8))
  #define GET_PHY_STAT_P1_HT_RXSC(phy_stat)                                      \
  	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(15, 12))
@@ -173,20 +150,79 @@ index fba06c9f480e..fa2212e59f38 100644
 +	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
  #define GET_PHY_STAT_P1_RXEVM_A(phy_stat)                                      \
  	le32_get_bits(*((__le32 *)(phy_stat) + 0x04), GENMASK(7, 0))
- #define GET_PHY_STAT_P1_CFO_TAIL_A(phy_stat)                                   \
-diff --git a/drivers/net/wireless/realtek/rtw88/rx.c b/drivers/net/wireless/realtek/rtw88/rx.c
-index e9e8feea20e8..8de1cd1bc85e 100644
---- a/drivers/net/wireless/realtek/rtw88/rx.c
-+++ b/drivers/net/wireless/realtek/rtw88/rx.c
-@@ -320,6 +320,8 @@ int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
- 	pkt_stat->bw = le32_get_bits(rx_desc->w4, RTW_RX_DESC_W4_BW);
- 
- 	switch (rtwdev->chip->id) {
-+	case RTW_CHIP_TYPE_8703B:
-+	case RTW_CHIP_TYPE_8723B:
- 	case RTW_CHIP_TYPE_8812A:
- 	case RTW_CHIP_TYPE_8821A:
- 		/* short preamble with the CCK rates */
+ #define GET_PHY_STAT_P1_RXEVM_B(phy_stat)                                      \
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822b.c b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
+index cb05891c1627..64cba978c6d5 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822b.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
+@@ -884,6 +884,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
+ 	pkt_stat->rx_power[RF_PATH_B] = GET_PHY_STAT_P1_PWDB_B(phy_status) - 110;
+ 	pkt_stat->rssi = rtw_phy_rf_power_2_rssi(pkt_stat->rx_power, 2);
+ 	pkt_stat->bw = bw;
++	pkt_stat->ldpc = GET_PHY_STAT_P1_LDPC(phy_status);
++	pkt_stat->stbc = GET_PHY_STAT_P1_STBC(phy_status);
+ 	pkt_stat->signal_power = max3(pkt_stat->rx_power[RF_PATH_A],
+ 				      pkt_stat->rx_power[RF_PATH_B],
+ 				      min_rx_power);
+@@ -2554,6 +2556,7 @@ const struct rtw_chip_info rtw8822b_hw_spec = {
+ 	.hw_feature_report = true,
+ 	.c2h_ra_report_size = 7,
+ 	.old_datarate_fb_limit = false,
++	.rx_enc_flags = true,
+ 	.ht_supported = true,
+ 	.vht_supported = true,
+ 	.lps_deep_mode_supported = BIT(LPS_DEEP_MODE_LCLK),
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822b.h b/drivers/net/wireless/realtek/rtw88/rtw8822b.h
+index 1083953e0f82..6ef9a84d46f0 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822b.h
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822b.h
+@@ -136,6 +136,10 @@ _rtw_write32s_mask(struct rtw_dev *rtwdev, u32 addr, u32 mask, u32 data)
+ 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(11, 8))
+ #define GET_PHY_STAT_P1_HT_RXSC(phy_stat)                                      \
+ 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(15, 12))
++#define GET_PHY_STAT_P1_LDPC(phy_stat)                                         \
++	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(29))
++#define GET_PHY_STAT_P1_STBC(phy_stat)                                         \
++	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
+ #define GET_PHY_STAT_P1_RXEVM_A(phy_stat)                                      \
+ 	le32_get_bits(*((__le32 *)(phy_stat) + 0x04), GENMASK(7, 0))
+ #define GET_PHY_STAT_P1_RXEVM_B(phy_stat)                                      \
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.c b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
+index a224a30bbea3..5ba5d6073a5f 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822c.c
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
+@@ -2632,6 +2632,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
+ 	pkt_stat->rx_power[RF_PATH_B] = GET_PHY_STAT_P1_PWDB_B(phy_status) - 110;
+ 	pkt_stat->rssi = rtw_phy_rf_power_2_rssi(pkt_stat->rx_power, 2);
+ 	pkt_stat->bw = bw;
++	pkt_stat->ldpc = GET_PHY_STAT_P1_LDPC(phy_status);
++	pkt_stat->stbc = GET_PHY_STAT_P1_STBC(phy_status);
+ 	pkt_stat->signal_power = max3(pkt_stat->rx_power[RF_PATH_A],
+ 				      pkt_stat->rx_power[RF_PATH_B],
+ 				      min_rx_power);
+@@ -5277,6 +5279,7 @@ const struct rtw_chip_info rtw8822c_hw_spec = {
+ 	.hw_feature_report = true,
+ 	.c2h_ra_report_size = 7,
+ 	.old_datarate_fb_limit = false,
++	.rx_enc_flags = true,
+ 	.default_1ss_tx_path = BB_PATH_A,
+ 	.path_div_supported = true,
+ 	.ht_supported = true,
+diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.h b/drivers/net/wireless/realtek/rtw88/rtw8822c.h
+index c27e4c394a43..0cbceaf66048 100644
+--- a/drivers/net/wireless/realtek/rtw88/rtw8822c.h
++++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.h
+@@ -164,6 +164,10 @@ const struct rtw_table name ## _tbl = {			\
+ 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(15, 12))
+ #define GET_PHY_STAT_P1_CHANNEL(phy_stat)				       \
+ 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(23, 16))
++#define GET_PHY_STAT_P1_LDPC(phy_stat)                                         \
++	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(29))
++#define GET_PHY_STAT_P1_STBC(phy_stat)                                         \
++	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
+ #define GET_PHY_STAT_P1_RXEVM_A(phy_stat)                                      \
+ 	le32_get_bits(*((__le32 *)(phy_stat) + 0x04), GENMASK(7, 0))
+ #define GET_PHY_STAT_P1_RXEVM_B(phy_stat)                                      \
 -- 
 2.98.0
 
