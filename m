@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798549749;
-	b=o/R82ecB64YMHaQypawjjV1pK/UM6ue9Zf9XLWfRqSwrxMxIHWj00QMk024mJuCPLci6
-	 GMIc5WOsGwS5MHQnk65Ayz4TzQJ8IGUxAnZnkYG7pkF4NU6yzNcVi//1hcrumQ5pcpqkt
-	 +miXZ+10JlSRMzqoSddWT9SHlJzsZh5RGLp0yA+H7JEOA04FgbKyxUXcTgwUpDOM3NGDm
-	 qIEm84FjONmFqKQBDwrcabRISfTiJzancI6ypZ+r2UACa3cZiMGnPDTQumwNjpECKNggJ
-	 wj5uDqZf1DqKQTUUhSpMh6l3lSXoRD9LZkw3IjNRimVK2IMQNaR0bzZsnq9ORN8C1tA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549749;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UTx+i3ZDnaQQAxHqcw0LGhuVRBKLC1fkPGSkd6ubM64=;
-	b=J0tDii7ZmZSelIB/QK0pVoPjApwOKkTEkK4WcGovtXegwr537MSv2YtK/puC+7H0rJZn
-	 A62VLf0awKsFmSjrDfjh35wvISX7etKa06ekhUWJlxIfas9OP0VfI/k8WwkHrDOz/RXOo
-	 NIYzFU97DDf3yTisv5kANZSEbaGeZ+HG3I5dxwX23RqghUQZui0MKdy3+WJxDSxuDBcym
-	 SFX9pXMhD001pBs2wfCnGyf55MFl/eRXdgPCPNEI2TM8fGhclJLVgTzIgXzXkh5MctBdG
-	 pXS2zziI9ZeHr84Zx2SpTjFuobQBn5cRNEpuYVD6YhYe7BTjYjI1ZxGDD9C1QROomoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Reg/Mpbz";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B7F606A683;
-	Tue, 29 Dec 2026 13:09:08 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Reg/Mpbz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798549748;
-	b=HSfCr2ZDMsnh/2AQac7J7QEqOqkwOh6gQpZh3WTbS0pdPxFYdkOdHiefh1s4bVSq2FGQ
-	 f0u6dVNfw06PNsqDpxxuTaft9i8QeiGnSZGul/tfc5BMYtrc+eJXpwT1Ms6swID9+OOvw
-	 7rLtmNGluxMug2UiQzpACjDPu8XETtKg+lM+OKkHVpAwlvnqetj1D3UuBamSYYJwRQ2F7
-	 n0+Iuqjo8aQ3zO3VHb4M0LrD/FkhZ8K2HgeDKa30cHZBcTU2RSq4JBHPcPRANDtXBiPpq
-	 5XlG5l8BGFF8uhq2RtWtAAOIT02oJ4ockj3CbVXc92xTeO6Ssex0HBvZAu0/1Klrhaw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798549748;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UTx+i3ZDnaQQAxHqcw0LGhuVRBKLC1fkPGSkd6ubM64=;
-	b=pSL/da1sBSD1hANzHesYKwA3UT2b+Q/Po8ZN9cmN1CfPL/6fVUfYzMRfghYMCx084MCF
-	 WJ/5Ntx8BY+U0xUxIYfXW4upBuK8jm6Dujc2s4k1t7OwUHTASm4a9XEGcuUNA0vhUNHpK
-	 tg2ajZoewGk7yesfPOzYl7f1p4oRCbgprOWNDsPMgGZPxoRFDJMJwdfqOQ1xke0i7ms1v
-	 NSqpvYNuzpuhzvSQ2fxxlGgHdx2/WTd8YahMMVHTunMVz42mCBsWOZDZ/26iXCgQzzth9
-	 8F7FAXICziCRYe+J5g5SFzfhsMHbKxX0LFiQfRoyrGFgRp8sLHlqpEi8TWOhJkBTNGQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798551691;
+	b=3gCSC44tl4GTe8fXNGFw4HpSd0FC5C+EvDZlPKWw0W0N3SVCtu8VdsGQGJ2nsWvnC1O5
+	 KGlP8iddXL76NyCo2Af2SdZB0jWY1DZiYIGWb+h05HWZ1X8BQyErh3C/obwnoAPmGxce9
+	 EvD5J063ab7U4N7SnYSdYO29YYKfP58rJ46VfXicDT7gbO9j4uHEI4yJhtzMYr/OCbjpz
+	 YXbdwutgmbIIMPW70h0GTBEHcJT9hVVVXSAQtQRR7XSE8i6bbsu7NjcPzLCzGb88w8vxP
+	 Gvml348tPl1UFDrc9qLOBkf+1DDMtuN44BOeNFGq72Ax/8tN8AAB/XP8R+DvFHzx1TA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798551691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=/PJzas2BUVMNT7mdJs4AAOdOkTx2J78W3ISujwT9lqc=;
+	b=XJeU2VundqJ3EC88as52lu/1bxy5f8O+Uz8pXqjnk+c3unQKkj8solvsYsXUXSgH4k04
+	 g4KjJxcGwRuVmjdIvTJv61m1kTt1QSQp8UTibPkXZV80830okuFYBABTuCuYinrbBCVzW
+	 bDZ95gi5Cv0/z78nmQgJAjgntUcvebypOJlAla8pCHOSYWnJm2RChMGVdKyMaipXscC2/
+	 BZQjOFJjz9/F2jfueb7TS2VheVBnRJtOZ7HPhCc3poZkZYTybjfpB0SkdEY1lw3ukgTF3
+	 f3BeROpRfbOywi4jkafPp1Afz/g/Sa9diy5N46OUUpB2juXtpmdylBGF2TMuJpxRnEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQEoKAEz;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 277C71F000DA;
-	Tue, 29 Dec 2026 13:09:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549748;
-	bh=UTx+i3ZDnaQQAxHqcw0LGhuVRBKLC1fkPGSkd6ubM64=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Reg/Mpbz8eK+SOihlP6sLFSdGuFl+2s0CauSaSwfaM/7+Acy5Km8RAKo9ph+31Kbc
-	 ttHieD/L/XP1ohSrdmBww+72G+wxSTeYCV7UxPvm1LW4f0FX1vhYf1HhZ+sMSH83wl
-	 kBI1jJzv9jiiLwaSB6blWjlPgS0hxyLCQ/QnPFjPUbvESP6tVxdjL0AiI8olbWYm9o
-	 NChgTsdXer0xfUlst/TmIfXhHAiAUPdniBLwjDt6G6s1+zY6qkxTnInEVUo+j16gDD
-	 1bEY3jTqY4zDgzE7Vjjs3PGe9hQWk/4vpHuw/tVyUJRsRtvT6QqWLTyl1KV/Jlmw54
-	 VGPexOPxd1CJw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AEFAD586C0;
-	Tue, 29 Dec 2026 13:09:07 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 16:09:08 +0300
-Subject: [PATCH rtw-next 4/5] wifi: rtw88: stop a running scan before
- starting an AP
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C705B606A31F
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 13:41:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C705B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OQEoKAEz
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f843a0e381so4895485ad.3
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:41:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798551690; x=1799156490; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/PJzas2BUVMNT7mdJs4AAOdOkTx2J78W3ISujwT9lqc=;
+        b=OQEoKAEzTWq1+tkwdGEIP5pS9CHx2641pXpjjILtMvVenyI9/HVj/I/mdG0ePMYwBe
+         AndDbmfcuuPKNTEJ3eNS908UV2w7QMc/zIhow+rYH4wd3Ed29sMMgsbPrrpUTymuHSKz
+         qsaXncBjBSE2IYBe1+QmTDunlO7bVtjLil84gSzwxIDhnzGV4hmkd60FvOLTgRzkAOnj
+         GgoAoPcSOyRm3E8+B1AMhQnQqk+Kyog8G8LjTWlaX9IdTi9FyDToNqHBPBwW2rGVM7ZA
+         a4Xyy+DO2lUy0IFYTY73mQNhEvMFnd/wQVe+Rz6wH0cJycXBKGwJcwyDWhaKr3X93C8Q
+         hgyw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798551690; x=1799156490;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/PJzas2BUVMNT7mdJs4AAOdOkTx2J78W3ISujwT9lqc=;
+        b=u1Db9AT+7Kx7tduJmP+cztYu29j1QNcwjgw/Lb+xA/a+Rs6Knu4yvbfePrnFziexJ4
+         pRJealS0tNDauV9BrA+9YTACmJ9jnnkBBz9+DzMyaIiL7H0jsILKojIX3bm8etJmNlo+
+         1rZRM86MXH1FB01GrMQzMFVOc31qrSCkkH44e7kGpqwhyqlqxRrS/GO0zp+zxIqH1oj6
+         vFGnnhL0FeB6paIGtzz/nno161k9hRmIc9vNB/N0Tsr56PfwWDq0WPVItXCtn+f3jejV
+         aXLBCvRAdfVtUuJ1q9g13Kd36a6sdrkAiC/ukkV8w+3qMyhbHy8HXuMwVIbggkxNCJnS
+         77dw==
+X-Gm-Message-State: AB4q+uFCaWFVcUKZSMVFLZFjfMAu8Ze0wSI0nb7OQ2RW3dYv2yMfoMas
+	cK+/qZR6i/jonvTmVpXjig+gTkzOSk62CJ9lGRStkoHhbCf10B3gz1yLtMK7Wh9+
+X-Gm-Gg: AZFdTZci6AB7MgiM5ZaMtyUksvAUtSiYq2TWJkympT6J39qrD9npSj+49SoG2mfXG9Z
+	d3jkHqskO3HMu3kMqcoOHGPC7pyOw8CWdhPn6UegA9fdf0umF3m/9fJ2AiuIYYAUaYSeTtCX6yR
+	sOKaExR6lmbl7U2Af2nOTLPNzy4Gsk3dURNXgGgOXBrLENqKkcV+gnb/SF0xTiFwpPcAO8UOaAw
+	PBVfJ60pCsKySTPWktMkdxEUK5frZx9yWMgWw6lLcKUL8kcDBloFvWNzZsnnE7sxPcSrKdWdEyp
+	jlMIEZ9KZSRk8KdhPqxuHCnqOFZPVmnDsO8cnQzR4v0i15Bn5+d7sLsoMAsXAyiF8LJvWZ6v2Km
+	5gr7JAp3gL/t+e5MvvPHX6k23hMMOn/8ifJ86W4gBVzH/8uqW0O5vZaVTsNyrLb9G0Uz1reMtIB
+	vaP4dC4FKJDplLb1VOq22n4Uutvo4nf56bRas9a8Va4BSNA/WzK6Wzh9mX3b2Cr9KyLeYfcFi2x
+	ZHIe3E9xjHGtSJywMQ5kWAlIQzySMHVA9qnOHgPf0wjGm8aSC2pLviKRCD5P2OPXep0uG7b5vqI
+	BMs8ovDhgc0euPeqhR+pKtBCpCRHcH60+igbjRw0PRfb3ffzO3pFKGubbKBbPW1n/GfyeHdGROw
+	3CRECtCszG1/PPzHEC7DvrZ8c0I9g4OtNcqyGATH2ycovtULhgknmLcZf5P3AxxZ9Yw==
+X-Received: by 2002:a17:902:f651:b0:2f0:6cc3:74e9 with SMTP id d9443c01a7336-2f7721618f9mr187952905ad.57.1798551690078;
+        Tue, 29 Dec 2026 05:41:30 -0800 (PST)
+Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm150787195ad.24.2026.12.29.05.41.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:41:29 -0800 (PST)
+From: Ho Jie Feng <hjf3108@gmail.com>
+To: linux-wireless@vger.kernel.org
+Cc: Jes Sorensen <Jes.Sorensen@gmail.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
+	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
+	Kalle Valo <kvalo@kernel.org>
+Subject: [PATCH rtw-next 0/5] wifi: rtl8xxxu: Report TX rates, RX chains and A-MPDUs
+Date: Tue, 29 Dec 2026 21:41:05 +0800
+Message-ID: <20261229134116.810383-1-hjf3108@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,69 +95,31 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-rtw88-hw-scan-fixes-v1-4-d74a1b17213c@protonmail.com>
-References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com>
-In-Reply-To: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549745; l=1745;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=7TmIiGOIsIHV/VN5o54iu9n3mCIchadge6kidZsPcA8=;
- b=etmuy668XAntEMoWNmkqVgpQpd4cBjGTRiHhDtVjGJftXB7WIsOrKEp4SgZ+MM8ue14CZtQXR
- zn1ksVjRcs9CTvuo80cjp43wKVgAT2fteRmrTbg60uAnK40Sh/jvTAa
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Eren Özen <erenozen@protonmail.com>
+Fix reporting various details of frames to mac80211.
+With this, AQL can be supported, but will be sent in a separate
+follow up patch.
 
-If an AP is started during a firmware scan and the station isn't
-connected, the scan goes on and leaves the radio on the last scanned
-channel. The driver and mac80211 think that the AP is on its own channel,
-but its beacons go out on the wrong one.
+Tested with RTL8188FU and RTL8192CU. The other chips are compile tested
+only.
 
-If the station is connected, the firmware goes back by itself, but
-rtw_ops_start_ap() can save the channel being scanned as the operating
-channel. This is only from reading the code, not tested.
+Ho Jie Feng (5):
+  wifi: rtl8xxxu: Use the channel width for the TX rate at association
+  wifi: rtl8xxxu: Report the TX rate on RTL8192CU and RTL8723AU
+  wifi: rtl8xxxu: Report the TX rate in the TX status
+  wifi: rtl8xxxu: Report the signal of each RX chain
+  wifi: rtl8xxxu: Report the A-MPDU of each received MPDU
 
-Abort the scan and set the channel again before starting the AP.
+ drivers/net/wireless/realtek/rtl8xxxu/8192c.c |   1 +
+ drivers/net/wireless/realtek/rtl8xxxu/8723a.c |   1 +
+ drivers/net/wireless/realtek/rtl8xxxu/core.c  | 130 +++++++++++++++---
+ drivers/net/wireless/realtek/rtl8xxxu/regs.h  |   1 +
+ .../net/wireless/realtek/rtl8xxxu/rtl8xxxu.h  |   1 +
+ 5 files changed, 117 insertions(+), 17 deletions(-)
 
-Found with the help of an AI assistant. Tested on RTL8822CE by starting an
-AP on channel 1 after "iw scan trigger", while not connected. Read
-through a debug parameter, the RF chip was still on channel 140 in 4 of 4
-tries. With this patch it was on channel 1 in 4 of 4.
 
-Fixes: 96fbb84de4ff ("wifi: rtw88: handle station mode concurrent scan with AP mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
----
- drivers/net/wireless/realtek/rtw88/mac80211.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index 0349fc5bc..9fb37525f 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -514,6 +514,10 @@ static int rtw_ops_start_ap(struct ieee80211_hw *hw,
- 	const struct rtw_chip_info *chip = rtwdev->chip;
- 
- 	mutex_lock(&rtwdev->mutex);
-+	if (test_bit(RTW_FLAG_SCANNING, rtwdev->flags)) {
-+		rtw_hw_scan_abort(rtwdev);
-+		rtw_set_channel(rtwdev);
-+	}
- 	rtw_write32_set(rtwdev, REG_TCR, BIT_TCR_UPDATE_HGQMD);
- 	rtw_write16(rtwdev, REG_ATIMWND, ATIMWND_AP);
- 	rtwdev->ap_active = true;
-
+base-commit: ce5f3ec3f7a011efd8c840e40d880b1cb47cda6a
 -- 
-2.56.1
-
+2.98.0
 
