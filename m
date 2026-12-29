@@ -1,95 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518745;
-	b=xHO4ecHmh2RFz0pMqnfu4TtxIA7tAvmk466ULs+KmR1OXpDOLlIw0jQJUHk0dR/jD1SN
-	 vJ7YJrpP4+CvfONXr8Cro95sjYAU/PEDYaXuAavpzBsA7N01EQ6QCKK3PJNI3/luNIuFl
-	 PG3nvli7G2xF22udqBplGkE/SfXjYoXvwCvOf9oiU93DQ2KrMnjKNsgD/nifQnw/kpg8x
-	 rzZW/2gLMdSRGwRWgoUb+vGL4obgnVVKXKOCVIHzUCT4kGLxjDRn3za3aFZEEEKIyEjMY
-	 g7DFHLA/xZqkgGY3IxyCqvO31RPWxNkqYKD2Ye0D6kDun/OEoK8ooDzpl71M0AriWrQ==
+	t=1798520657;
+	b=Rtp5p4wiVfwTtZ2oOw7v/mpvsqjFgTM2b9xo5qGQ+sqhKFe+kk5u5Ut+5BSv9y9dzRmA
+	 sQwLBaf1wEv9aGy2Wy4sSUASEDqPnt4O00T2J0DOaesbeG8NbSOjNbQ2iFFwc69xumh8x
+	 MDCahSSJra1W5XJyfNo1ZwS6cAvxXbWM1yoYSi/SWLyMKCx1YNat3Yv3d72R3eMuHJh8z
+	 olQawKnMlEqtZ7vy/sawQeTrB2RwzSdl5o15Lfy3uKmj+6v99TZxHGCSZFvnT4nUOVvW+
+	 neu+Qm4pM0Tl4HNbGaSjvt2+wFOm6Ez67A3RviPwHHFt/E6OI6bEdERfVMA2mpuo1LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798520657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5ZVkQEfhQCMq1kmvVpUYgRrgssm61vJ6uKXQp+msWg4=;
-	b=RwJfvMg+F3wHHfnHFqede8hrO44aB0xde9Uq5GwIXenBiE5XNwapaa5mwiey27VKcnf7
-	 dogwh6qP/Ka7HW4Iz4zf9rot7l/ExGaucWW4mxzYuu+85Lsyl+ADHOPWHI7MaltFP5Kpr
-	 P6uWTCaiEMfCoKRogC4JXq6lTxnVGMmGFV5pPRPc52pB7Aza8vfhsnxoM9boqR9z+2cW9
-	 z4L7bji0ynnpwVaGMM+wpKxFSTWVNW+xfNB1frYGlR+Q0oolXlbgeuS58uICj13Yt7lel
-	 jCfycHzwXED/+YelpraQY0OKcUyzT9W6c2ps929C1ZYx5TXpNroDvLXWWNNFEuz+Y/Q==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
+	b=Ro4uqxu8j6e3xZPGE4ur5cd8690D/qYp21yuE4xMVbwOA9efiVTi/NM4GPcYN7+X0nCy
+	 S/ID5RqhImOF5Ld1gaE/1k397XtYt6i8mxWO2L1rxj8QzcTWWf0xCUtYVg2LVHYa+toDW
+	 zAIv54GttVQRDAiBoNzLJLtNPV7rmfs2T/5CrGr4PqH8F4+dfZBXsUr1MaqH6FNrXVIWP
+	 jDvq/Bci4kJ6KuCKncJ1s1FgRugogmHReOZsaEe2YoI+X6OtrJ83sLH11Er+MHIQrQtZb
+	 3qawzbKH4+eAg77vLMQ5ebU4ybZ9lyOEGxX8ntv2guIAGK/lzk+EWZffMrE/bFI0qPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7g0HA7g;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPsSQRww;
+	arc=none smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF236606A330
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 04:32:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF236606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FAAC606A330
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FAAC606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v7g0HA7g
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b9b6a8629eso922234a91.2
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 20:32:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPsSQRww
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c5ae7750ecso3989950e87.2
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:04:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798518744; x=1799123544; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798520655; x=1799125455; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5ZVkQEfhQCMq1kmvVpUYgRrgssm61vJ6uKXQp+msWg4=;
-        b=v7g0HA7ga6L/PsBaUzof1zNu6St0ZjOpzE/cw/OjKfVlvmnzNFjz2EFTWsgX5SHEW/
-         CBTIflYvH306jGPsGYpBDGZ2v+S//vpKetsybIlwNAGnhDpQ6PMRJr38ltY4f9JW7vHd
-         lqdqfVdM8DAnmEX3SU1d18bWCIKui0v/erx1cuDFGdc0R99MaDUnq39O3mcpPdLLsTFH
-         kV0Mcx+vhDWVbvbOww0dsD1roE5Y35QS+0zi5WrhZHYHuXglfJ5/vLn/pJfdBOIqwYbJ
-         XnzZE1wHTqBIJCcWxnnhURXRF6y97QVIFdvNE31+x/iLGgyiPN7JTr62gJt2mVHCFN9T
-         SpMg==
+        bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
+        b=vPsSQRwwpqX6RwGqX+KBeBuLzBGA39PmHud82MICxERhoP7nXiA2GDvwriwdlmRkCQ
+         xVYBf3jx8mH+/CRKYbXcUkggCvUT1F3j9yi+fQgYsIKa8lBDMdm12s3GoYt/2D3am3lB
+         ZMFk+nH4J1b7rOIy6bSvs2FGxyikxE9tdWSLYwm4chriU3cb7UujSXSauyiDzvszXa54
+         YnLn9sPympE0Da1Dg792kybk/tSU7YOdTygmLMXAN36mrRonD22SsHMfJalN3eyBR6qG
+         ewMzuZmfNdbuSCFcpBAK2R94QXRHcD+q9HX9G+rV3pnnZigjsXqFC3pizVz/6u2HT6UH
+         GO8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798518744; x=1799123544;
+        d=1e100.net; s=20260707; t=1798520655; x=1799125455;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5ZVkQEfhQCMq1kmvVpUYgRrgssm61vJ6uKXQp+msWg4=;
-        b=Gw+ELubOSqK/nX0tTKakeTpU/J9RLjlmyi5xXVVHZyLcvHLgbf71WkGPxZrNtCd/8R
-         WwRF8cOc9r58eLc8yV4sGpSNSkML2gGWU/u9pq2fLkIJkDXZrdj1840DUrP2tYhgKDIW
-         bbDBknoAsBHb1sCfYCht/4UYoX1rYMCdaPiktujzrUJzXlafTPUAvmtOEmrhDFwgh1IX
-         yEKfiCqh9ktnYPsBPteV0kw8fU2F0T+gvd3OD6psMo1KID7eU35Bxw7qUsPUk8BMXcNd
-         mhslq12Qbll4mryA7prOH26bdzLKgFqD1p3I8jbrJsdtJfCDXcWlJPJpQG3bCd+u/R9E
-         zXNQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7oX60gUxK5l0v+zlRceR+gVDwnJdquf4gLe/9wZn77UNZXqdO8x4Mt/BSvhMkDm4cXd3uWiR9xnWsJTV+CQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uERHhwAr4nyqoA04yGxsC4T/MBtr50IpDE3ZtrXlbSnpAaCl+qa
-	ME4FT0HGGVcX7PHRX3pBDv/SFSY+uCNQJojmohLDYVJY+A8oDnclu8M+
-X-Gm-Gg: AZFdTZcKMNmfRfhHvXSseqaG8W3KZNkKj5XMCtmuIyJZy2iDY3FQlc9FFBH9uYeMq5h
-	X++idWbnJSkydMpWgN8773YA1z1dCd2A2NQJJLVfymAjTsFzR0OE21yTy0tRd5PS3YJARCVTRnD
-	WGlkajHmlfj/58HXoz11ZnMDZ0mAeSIkNjs5/4rcJXHVcLCAsyElGAjSd3sLLMjxW+OdT+ypdGV
-	Pp9d1M+ATIXwnE099vIjzTwUbCtEEtIX6q96bTfcNl3d0qupi5SgrMR/XiVJXOthrtIR1pxbAJo
-	Nw3E4QZDo53bLJJ4WQjFzMqEd3Egr/YagYt3gh/w8saV8oPIOzC40J97Wq8pVH5YKJFQ7Ip5wMh
-	CUHih3/wWBqO8R0hqH0c05SR4VL3PnEg1c81o5plDLqS7hDus+eqLMlA5rf/elm+WTwuEmckS6k
-	gTVpchCFfnmWCcl9vzmIrnUPbTAraDgYc938LvS2NG71s5gcMXcu/jL9YyNarnJSuKRbJqP7G6X
-	tvSfcFkwolHhdzWPXwzkGjGUarsorhjpreAsWhuOkKa0+ukP3EZKc6y/6qTDW4l2vjwNRBeN1Sj
-	LuDfrIqZjpMRWsWJkCQnmu8f+qMZRJjp7LDXVnpDX/yvRcCDd4lzDZkduNJlng==
-X-Received: by 2002:a17:90b:4487:b0:3b8:b407:300 with SMTP id 98e67ed59e1d1-3bbbb7dc856mr28755406a91.4.1798518743883;
-        Mon, 28 Dec 2026 20:32:23 -0800 (PST)
-Received: from gmail.com ([219.142.237.12])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4ed87bsm30640128a91.2.2026.12.28.20.32.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 20:32:23 -0800 (PST)
-From: Ziyu Zhang <ziyuzhang201@gmail.com>
+        bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
+        b=dRNdS3ZS06wM//cM1or5QrNJgjT2bWPBTxQxxvEBDCXsFqcbVWt9oog9ERqfHxALSp
+         ExT2Y4UtOoDp085nqvyKznbqKKqO5a8RBEFSPDeMQc4n6pINkY1WHU59kbKT6MdonXcZ
+         ErLN9ALLnJw6Cfg3udqp5gpi/Anw7xrqIcrGygwV/PpNENo4vvKMah9nF/he1XNT6coj
+         fa1dVKso4spadwch2a/I9iXqUuP9DzaedMrrks/BuuOcQFn+Dv55MSbJso7CKQNhHN1O
+         X64Ga583LW0zAj2pNmpmignvDuMfPXD5oHUD753yrmjuUjj6dJXo/9Dyu1sxtaUg1o6Y
+         U4OQ==
+X-Gm-Message-State: AB4q+uEgvb5JVJ5v159uM3SjZyCKnZo5PFEo2ofGkprt/7xS1iOygeQL
+	RKg8uMI47xjylwuXJ45kDClQMspIZDzRopz7xeeMC1c3m5lcWQx6mMkI
+X-Gm-Gg: AZFdTZcT0mYcbs3XUIMfF66SfZQaf8SOZi+plKACc+6ouYmrDcZe6L11eQ7TTDnUCx8
+	bsgWZkUADRZ0Bbd1Yo6U7bbDqFoU82FtQKMouAFTmSMfmnln3efYCwt+taStRrWCcpEqGiC6mt0
+	vwnEU5++bnMZ97JS+U8SAux2WwdaXlMttxnWwfqYYpShTsGR4L9TOR2JhdimM8EolyB5CwbG5i8
+	ioBm/rx3yO/GtgzXi/Sknr/OvSBDy2irOHcXhkSZ89gArst1vZBLEELTYnlbzI2axR/7S7GtePf
+	mmDf4wzT8ifuL9PJ8BNBfsZxWamQ/x0HhWwxN0jUmAYVgSizv5rQBgHClRTC3ldvK0FVnkLe43R
+	EwfXa1JA3muJ89DTuvlcL6uXxZdYyFGA6NQNgXRtAef7nBBzfY/aOtLTVxXD6ZQkiZ5pbbN11a9
+	cSOIT2Vzgkz9JOxNM1f+nYFIUALcrYO9G9U0VOX2YAaG2Ni7zzQysGpYuHR3i/yAEfIahGRm1un
+	4s6mes11Hsl2j9LDrrPWRlucfzFcZbcwF7HgyMxGwnDORbMna3KEAUJ4+GlTb+O7utgElp4iJYX
+	V2aYm1i+Nfd0G4K0Xr889CQDQ6xzYgy/I4lHeFhimFhSMcP5FtpCr/JZqngjJz8jtXM=
+X-Received: by 2002:a05:6512:ad5:b0:5c5:dbc5:e89b with SMTP id 2adb3069b0e04-5c5dbc5ed85mr3897908e87.21.1798520655158;
+        Mon, 28 Dec 2026 21:04:15 -0800 (PST)
+Received: from localhost ([185.169.100.78])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d8c376f4sm2743368e87.28.2026.12.28.21.04.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 21:04:14 -0800 (PST)
+From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Yan-Hsuan Chuang <yhchuang@realtek.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	Chin-Yen Lee <timlee@realtek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com,
-	Ziyu Zhang <ziyuzhang201@gmail.com>
-Subject: [PATCH] wifi: rtw88: Fix deadlock between WoWLAN suspend and watchdog work
-Date: Tue, 29 Dec 2026 12:31:56 +0800
-Message-Id: <20261229043156.30866-1-ziyuzhang201@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: report the HT rate and bandwidth of received frames
+Date: Tue, 29 Dec 2026 08:04:12 +0300
+Message-ID: <20261229050412.3056-1-i.t.akhmetshin@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -101,60 +94,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtw_ops_suspend() holds rtwdev->mutex across rtw_wow_suspend() ->
-rtw_wow_leave_ps() -> rtw_wow_leave_linked_ps(), which calls
-cancel_delayed_work_sync(&rtwdev->watch_dog_work). Because
-rtw_watch_dog_work() acquires rtwdev->mutex, an AB-BA deadlock occurs if
-the watchdog timer fires concurrently with suspend:
+rtl92ee_rx_query_desc() uses status->is_ht and status->rx_is40mhzpacket,
+but nothing sets them for this chip. mac80211 gets every 802.11n frame as a
+legacy frame with rate index 0, so the reported RX bitrate is the lowest
+one, 1.0 MBit/s, whatever the real rate is.
 
-  rtw_ops_suspend()                    rtw_watch_dog_work()
-  -----------------                    --------------------
-  mutex_lock(&rtwdev->mutex)
-  rtw_wow_leave_linked_ps()
-    cancel_delayed_work_sync(wd)       mutex_lock(&rtwdev->mutex)
+Derive HT from the rate and take the bandwidth from bits 4-5 of dword 4 of
+the RX descriptor. The drivers for RTL8821AE and RTL8723BE read it from the
+same place, and so does the descriptor layout in rtl8xxxu. The other
+rtlwifi drivers set both fields already.
 
-Cancel rtwdev->watch_dog_work before acquiring rtwdev->mutex in
-rtw_ops_suspend() and remove the cancellation from
-rtw_wow_leave_linked_ps(). Outside of self-rearming (which
-cancel_delayed_work_sync() stops), watch_dog_work is only queued from
-rtw_core_start() and rtw_wow_resume_trx(), both serialized with suspend by
-mac80211. If WoWLAN suspend fails, mac80211 falls back to drv_stop() and
-later restarts the device on resume.
+Tested with an RTL8192EE as a station on a 20 MHz channel (big-endian MIPS,
+Linux 6.18 with backported wireless and other rtlwifi changes):
+"iw station dump" shows "rx bitrate: 117.0 MBit/s MCS 14". Reception with
+40 MHz was not tested. On Linux 7.4 this is compile tested only.
 
-Fixes: 44bc17f7f5b3 ("rtw88: support wowlan feature for 8822c")
-Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
+Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
+Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 ---
- drivers/net/wireless/realtek/rtw88/mac80211.c | 2 ++
- drivers/net/wireless/realtek/rtw88/wow.c      | 3 ---
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c | 3 +++
+ drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h | 5 +++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index 0349fc5bc5cd..83198aad908d 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -908,6 +908,8 @@ static int rtw_ops_suspend(struct ieee80211_hw *hw,
- 	struct rtw_dev *rtwdev = hw->priv;
- 	int ret;
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+index 658591b..5ea1024 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+@@ -352,6 +352,9 @@ bool rtl92ee_rx_query_desc(struct ieee80211_hw *hw,
+ 	status->isampdu = (bool)(get_rx_desc_paggr(pdesc) == 1);
+ 	status->timestamp_low = get_rx_desc_tsfl(pdesc);
+ 	status->is_cck = RTL92EE_RX_HAL_IS_CCK_RATE(status->rate);
++	status->is_ht = status->rate >= DESC_RATEMCS0 &&
++			status->rate <= DESC_RATEMCS15;
++	status->rx_is40mhzpacket = status->is_ht && get_rx_desc_bw(pdesc) == 1;
  
-+	cancel_delayed_work_sync(&rtwdev->watch_dog_work);
+ 	status->macid = get_rx_desc_macid(pdesc);
+ 	if (get_rx_status_desc_pattern_match(pdesc))
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
+index 4c6cf4f..bd51dfe 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
+@@ -435,6 +435,11 @@ static inline int get_rx_desc_rxmcs(__le32 *__pdesc)
+ 	return le32_get_bits(*(__pdesc + 3), GENMASK(6, 0));
+ }
+ 
++static inline int get_rx_desc_bw(__le32 *__pdesc)
++{
++	return le32_get_bits(*(__pdesc + 4), GENMASK(5, 4));
++}
 +
- 	mutex_lock(&rtwdev->mutex);
- 	rtw_fw_csa_stop(rtwdev, rtwdev->csa.vif);
- 	ret = rtw_wow_suspend(rtwdev, wowlan);
-diff --git a/drivers/net/wireless/realtek/rtw88/wow.c b/drivers/net/wireless/realtek/rtw88/wow.c
-index 9de9144e7e04..1d43a8f404c6 100644
---- a/drivers/net/wireless/realtek/rtw88/wow.c
-+++ b/drivers/net/wireless/realtek/rtw88/wow.c
-@@ -575,9 +575,6 @@ static void rtw_wow_check_pno(struct rtw_dev *rtwdev,
- 
- static int rtw_wow_leave_linked_ps(struct rtw_dev *rtwdev)
+ static inline int get_rx_status_desc_pattern_match(__le32 *__pdesc)
  {
--	if (!test_bit(RTW_FLAG_WOWLAN, rtwdev->flags))
--		cancel_delayed_work_sync(&rtwdev->watch_dog_work);
--
- 	rtw_leave_lps(rtwdev);
- 
- 	return 0;
--- 
-2.34.1
-
+ 	return le32_get_bits(*(__pdesc + 3), BIT(29));
