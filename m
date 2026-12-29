@@ -1,79 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798540012;
-	b=s6/cHMGXm6DaGuuwoOVZ/Iu4u/BMp+0DMy/aEcOvWF1rMUL90BYQvSeEJ+tFLLVp6QQq
-	 u7GjDwUKp2pG8h8g6l64LkHKmF+X7KOVGdoZ8vHl/CV72EbM87gp8aATe66uq4govUXHi
-	 TupuO/p4uyaY/h6rbXYf9Xf7qgVgF0yMWb9Qkto2DBj7mni8huCbSk3fy44eU+w2tdzni
-	 bRYHgyG5WCh/oBOrNwGJz8fkhZc3McUT0uKPSTKmBJBE7nCIYzmwefI+95wF1xboQCkYC
-	 anipIRWAFwGHqL+Wc4dVAnNhQTPEtBcBvKIjc9FQ3Xw8ksalK3MKp6HWhafaKax+nAw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798540012;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tyyPRRh+MuHbui2+9u+EEXJ2pdgOX3Pa1c8s5NOKS1M=;
-	b=sGtbN2OWAuDW5wdNv7t16NDHdDFXMzqgmiEzC7G4m8r5oWLcM5yeb5xWIUaXhLColsLD
-	 QqeRP0p0N/E9LRmqTyI0ybf6FNFnxTgFNgOBlN8D7f/J031bhiEQy6SboQsC4AfekQ7yM
-	 jdBGrQ8YQ2ywNDlrE3XnDLpldCSd73zSB01LFltnRnGc+s/NRM60RgD5x9ZofescDqLUR
-	 Zoft7hq7xOFT3M9s4QJra4th61fLzJvlsJo8dYfcyHKVSCeTwS9NiJ3ZxoP27uwhpUKHQ
-	 Vajhy+68q8KWi/dQM9h6KzU4I6/oA5xTVvrCOjlAoGnxl0Dm33G29Lk1SMxS+9CgTkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKCiyjPs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7035D606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 10:26:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eKCiyjPs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798540012;
-	b=utMGMuqYvwV7ebTQ+etHy+fjMbbEf/k68hCGd1AvpcfQzKf5TIIAH+ctjoDH6BhhvT8e
-	 xb7JejBwQpSEH3X4P+Txstcwk7hkhq5yBsEsy7zc/R/yQaQCD3JWkoY+icZbxKEqHGWZl
-	 iQEGYpHTg/Z7SbXW0W3+mOu6bFrQ3J4/yghRfmF6iPsmm5a94d2/tq7YupfTh+StKiXyl
-	 xXK3v8Y3JG+f9oVMWQ8ip1vXylvyUA7D0ZKehORjEk0RTNJ2AY7gsxJzodj6uFcFu6XUH
-	 bSGn3oMkjSV2trdZX/1bItChzN6uA+JSDFtdUkXrWDgKlvB6FhbNhjzG92ekauvYKIw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798540012;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tyyPRRh+MuHbui2+9u+EEXJ2pdgOX3Pa1c8s5NOKS1M=;
-	b=qF+Nn10S5DOupFJkSbtU9SWMCUflo6Q5BqSHbTi6JHw5JDK9Ku1LQqzhZzQzbgeGj9l1
-	 7r+Gc4h2XiW8op5Y4b7ioRG0AMLyfzg+BTm98cW7iDEM6wAfpz9h0SJPxLf52A5LujJM7
-	 pJLgfQJjxRlftuWoL0AAUpPlreDVOAd3hJlWySWJrcYHczOy3giIquwnP7yoe2cmUVL+g
-	 socvCWyHMwpF01HPZw+ABOxpFIxoe1omFsGenfYhZUr/NhXul/BnZdGrNsw8wKsAG34tl
-	 7BJFhs1rsRFYE4nH7HNcY4FdN23ihfeNwqPATkw0FqKARC6b9XdFo0SnpMYu83mk1HA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798541343;
+	b=30Hx206CJM0xypOK8ZCkD8n1z1kPVOHQnrZWkL4z7d6/zNn8rPcdMauvR/x4F1JL1WmS
+	 HDwAAEOUFDUUX/3WzO26bYKqtCRMiH2SJi4aiWsoJ5L9by9nRt89w3nmJl8ZIleror4J4
+	 mBDzrUbexORExpTdtX//RyXjRhrDs3y/P/4l3XUYpMkQR/7OqOFEK2//6aKdMJfECN5S3
+	 v85GrUQ8ANH+itYJLg8sauT89O7TjVuU/UkGx7ytQWfCFwiHLgpPi4E5htJKSV6SuceoJ
+	 5P5HimTgPlGeMg2c8pTqFy4OECDUVCqgbJxc1ZIBgHK6y8BylC8FO0VLGWJh7GlOkGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798541343;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=X7YXWtxcOeXrjRGad3ECYEgttdurpyEWHkiQFJ8bKkg=;
+	b=h7RjCoUY82q2KDBrmQzaZlvT/EJrvvQJG0xqSofqfh/XENnNBGR5BIoetR9tgt67G/+I
+	 /OASY7BkatwKqxjFZlrOs9UIT7WQwkhq0moLPr1YfnkVivdF0vIuwNmbndckIEdtrueot
+	 ratmsOAwYCInQeSJZN/yOv3hvauJ6H5r5hbWQI1bzXaD6FZ3XNV9RlVbfqyiJA8TbrdDm
+	 ogLvcyZQijZLzJNl9W0y4KxcUyJ6l9Zbx3r1OEbhFGPnZLDukKGnBxO/KcXt6xmrMxy3Q
+	 pl/D6S1+1Xn1zOW/lIF6XaXqKmvfhTo/TZKSQrpQ9S+eqdLXuHMVSbN1b0MZWNCM7fw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9Ccp6fN;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D0401F000D9;
-	Tue, 29 Dec 2026 10:26:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798540011;
-	bh=tyyPRRh+MuHbui2+9u+EEXJ2pdgOX3Pa1c8s5NOKS1M=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=eKCiyjPsKOoeei2aGNw75nMegE13puYQEp+7ronzBLNKHrIzTDEhRoZ/JYCUxB0c4
-	 jVAPCIsVtZ/RGPPmWxq2XVPrxp78jbvSlKczxp0YXkhu63qXkWp485fOFauDO/vLXu
-	 XnGzzHWbzdfPrtjt+gEU47pRaHuGAPBmTTMGraxEnpi+XcjJoJO/D4hipmRmRnQvRI
-	 JyLfwiM1poHDhQEHhC3n7z4+987bH/QmXOVoQQPMG2ayj+FCcGDC1I8y0XQwGOwjy/
-	 P3JlMk474LvQqewEikPMlD8AgSShhp5N9Ba3V3SUOa1JLpFqHRufDBRSuGjHaunMb0
-	 0y+FcVELgs4JQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 09F91585FD;
-	Tue, 29 Dec 2026 10:26:51 +0000 (UTC)
-From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 11:26:49 +0100
-Subject: [PATCH mt76] wifi: mt76: mt7996: keep the throttle state when a
- band starts
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DFD606A330
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 10:49:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DFD606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u9Ccp6fN
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so2988119a91.0
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 02:49:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798541342; x=1799146142; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X7YXWtxcOeXrjRGad3ECYEgttdurpyEWHkiQFJ8bKkg=;
+        b=u9Ccp6fNOl6lDhWXLuy9bm64yQ+QjnIpK1//Tu6ktVAm2+WcheA7PTVIvy5Sys4LVL
+         y82JocHQQMvs9Af6WLCZwubbdKAnUtmwmGxvwEtH47/WRsTKaccVCeDx45dtNNpYwrs/
+         hdPS6kW4+uOTnQeV1QiBdfVrW3idTfhONiDd6G1pOPb5pW9O5Jb3Kc7DoSTJBhfqjU1Y
+         ZqajidoulBI98oLrniVaS2UGtevK4Ou6/Ms3LkbTX05d0FJY0GjC0lI2azZMzAVygFoe
+         ks744Xflxro4hDuPI9vXhHDpWsQCnNdeeOV3KmSsF2zEfLqOq8yipy6xYGzwrh39KRNE
+         wI7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798541342; x=1799146142;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X7YXWtxcOeXrjRGad3ECYEgttdurpyEWHkiQFJ8bKkg=;
+        b=EfoM1n14/jQLvhaaRWicekr2hQfCmmUOM5nVWYNAIYpPy7qztbOeG31tmDOkbPSRxb
+         SbT1OtnAVVdylJ08pyLETjggjdVWd7VBfYuIjAHthqWEt2zSKzYXt/K8WXv16AedWVb1
+         lVCh+3MUdfWHU6JVpZ9wqRh+GdnI6ZAY/1ruCH3IeQTTC1CrDrzWoC4AZ2rbX3QViaG5
+         ZW4YGJjHnGws0feSW/FsRW+hNL/wrBE6attwYnNfsajcRhA6WQR8d46yNCbMRMv+ITO/
+         YZNNGeciPca+qX/64Cqi2QDahTzXzKpxDJxE5Gi4oQZ6/3mkZow5W382vu4KbxEGqtrP
+         nj1A==
+X-Gm-Message-State: AB4q+uHAICZv3efRjnB9eUlZDFRh4HyJa5e/oK5ShPWkpRJw2XgAyxek
+	oWIESHRceWJhRWGYVIKfjvsUBUeTXm+rGI8wrrRm+v5DQvchECeCvx43
+X-Gm-Gg: AZFdTZfEYUK022UDKmtO2SnWQm9pej4dPLdYoUllsss9abVW6g/l8CVoqp7yNnUnmpb
+	QfK7X9GSSsp8iazVj6dr//62HkLO8cpTPiCcGLT1BJELgCzS3nCbayFGg70NIyq2gEu05lUryMR
+	cwmVwtcKZogFhrfG5nTX9wlfQsOA6+h/j6i4N2jHniW3cuW6i6m/KltoSf9gcRxDLTvZ5JL5Qry
+	qK7qvFAU+B6z77bTUtIFq3lL9QpQtVtqBEGB/bMo9j8OzO89F09UqY3VV8NX2hosXEkqaGDkbUl
+	izVrIQhj0wr3zNLwvanQHOSGl9ZtR7/utWYhSPdYToKtI+3Fb/pCPVXKOj67jfQEsZKaHddXLzl
+	ItmeRdFal/IlHll97BsEbO8uEoaNfSV1YtsUZIIiNi7Ep5Zx6Bga1Tunn8/ulIF8eSWlc3GyuV/
+	ndt3WjFsxGdnbPvwbF0LWXthbHyHk8EZwfTpnWGOS2DkIOVJCTtlQJkCnt4qUWH6WHwagM0i4v5
+	rsAebGH0IdQ9tAyaDbdshyFvLrujkgOIc5xjHdlZOo8/RETOgPS2XQeflOPRgngTJlg/NDYJgNP
+	eUiuZquc9hTXUx0lKILLA+4UaC7GI9YB2WrvvdOXu5Ym0gWcLfV9wSmGRNLpN+2nP2sLAH/4NYA
+	=
+X-Received: by 2002:a17:90b:4407:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3bbbb7d1fb9mr17412688a91.40.1798541341744;
+        Tue, 29 Dec 2026 02:49:01 -0800 (PST)
+Received: from w2lab-server.comp.nus.edu.sg ([137.132.218.132])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b0932a87sm52511568a91.16.2026.12.29.02.48.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 02:49:01 -0800 (PST)
+From: Zong Cao <zong.carry@gmail.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org,
+	Ilan Peer <ilan.peer@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Zong Cao <zong.carry@gmail.com>
+Subject: [PATCH wireless] wifi: mac80211: invalidate beacon CRC when ML reconf adds links
+Date: Tue, 29 Dec 2026 18:48:57 +0800
+Message-ID: <20261229104857.508147-1-zong.carry@gmail.com>
+X-Mailer: git-send-email 2.49.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -83,93 +95,75 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-mt7996-throttle-v1-1-10d2310fc2fc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBBFr9LMWqKQBsWrGBcMjIJRambQmDS9e
- 6Eu38/7bwYhziRwHmZg+mbJU2mgdwOE5MudVI6NwRyM1cY49apH56yqiadan6QQUZ+s81bHEdr
- rzXTLv614gSZbuP5X+eCDQu2x7qGXdmZfQupTwbjf7GVZAUJTjJSUAAAA
-X-Change-ID: 20261229-mt7996-throttle-bbb1869a61d4
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Shayne Chen <shayne.chen@mediatek.com>, 
- Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798540010; l=2666;
- i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
- bh=zsKHNazUrkFZV42RrNNn1fHryCzDVHNm18Uthn9V59s=;
- b=qosjN6BygW1b9fR4QHpc1Lj8s9cZPhB2Gyz5n0wytBzHH7Gk91JI47QDWXG75fpMjhx8+pwaJ
- O2mH2yMbkz3DBF7JOBI3U9rr0CbsDRRXytRLXnuq2KBAOihWvuL/7Bd
-X-Developer-Key: i=achterin@gmail.com; a=ed25519;
- pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
-X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
- auth_id=2023
-X-Original-From: Christoph Krapp <achterin@gmail.com>
-Reply-To: achterin@gmail.com
 Content-Transfer-Encoding: 8bit
 
-From: Christoph Krapp <achterin@gmail.com>
+In ieee80211_rx_mgmt_beacon(), mac80211 caches a CRC of the parsed
+beacon elements (including the EHT Multi-Link elements) in
+link->u.mgd.beacon_crc and skips most of the beacon processing when a
+later beacon on the same link has the same CRC.  This assumes that
+processing an unchanged beacon again cannot change anything, but
+ieee80211_ml_reconfiguration() also depends on station state: it only
+schedules the removal of links that are in sdata->vif.valid_links.
 
-mt7996_run() always sets the throttling duty cycle to its maximum, but
-cdev_state still holds the state set through the cooling device. After a
-band was stopped and started again, or after a full chip reset, the cooling
-device reports a state that is no longer in effect. Writing the same state
-again does not help, because mt7996_thermal_set_cur_throttle_state()
-returns early if the state did not change.
+ieee80211_process_ml_reconf_resp() can add links to
+sdata->vif.valid_links while the existing links keep their cached
+beacon CRC.  If an existing link earlier received a beacon with a
+Reconfiguration Multi-Link element for a link that was not yet valid,
+the element was ignored at that time.  If the AP then sends the same
+element again after that link was added (for example because it does
+not include or does not count down the AP Removal Timer), the beacon
+is skipped by the CRC check and the link removal is not scheduled.
 
-A state set while the band is stopped gets lost in the same way.
+Reproduced on v7.4-rc5+ (d14d00a5fea1, mac80211_hwsim, no modules
+loaded, with local coverage instrumentation enabled):
+1. Authenticate and associate MLO STA on link 0 (valid_links=0x1).
+2. Receive a beacon on link 0 with a Reconfiguration ML element
+   removing link 2 (AP Removal Timer=2); it is ignored since link 2 is
+   not valid, and link 0 caches the beacon CRC.
+3. Add links 1 and 2 via ML reconfiguration (valid_links=0x7).
+4. Receive a beacon on link 0 with the same Reconfiguration ML element
+   for link 2; mac80211 skips it on the CRC match and valid_links stays
+   0x7 instead of dropping link 2 (0x3).
 
-Use cdev_state to set the duty cycle when a band starts.
+Clear link->u.mgd.beacon_crc_valid on all links after adding links in
+ieee80211_process_ml_reconf_resp(), so that the next beacon on each
+link is fully processed again, similar to how
+ieee80211_csa_switch_work() resets the CRC so that an unchanged beacon
+after a channel switch is not ignored.
 
-Fixes: 21f290884bc1 ("wifi: mt76: connac: add thermal protection support for mt7996")
-Signed-off-by: Christoph Krapp <achterin@gmail.com>
+Fixes: 36e05b0b8390 ("wifi: mac80211: Support dynamic link addition and removal")
+Signed-off-by: Zong Cao <zong.carry@gmail.com>
 ---
-I used an LLM (Claude) to find the bug and write the fix, reviewed it and
-tested it as described below.
+ net/mac80211/mlme.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Tested on an ASUS RT-BE59 (MT7991AV, PCI ID 14c3:7992), using the mt76
-driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and mac80211,
-with small changes to make it build and load there. For the test, I also
-lowered the minimum for temp1_crit and temp1_max so that throttling starts
-at 30 °C, and used the thermal event IDs from openwrt/mt76 commit
-d60b677dde52, because throttle1 always reads 0 without them.
-
-Duty cycle reported by the firmware and download speed on 5 GHz, with the
-cooling device at state 60. Throttling in effect is 10 %, state 0 gives
-25 %:
-
-                                 without the fix    with the fix
-  5 GHz stopped and started      25 %, 241 Mbit/s   10 %, 101 Mbit/s
-  state set while 5 GHz stopped  25 %, 235 Mbit/s   10 %, 102 Mbit/s
-  full chip reset                25 %, 234 Mbit/s   10 %, 99 Mbit/s
-
-mt7915_run() sets the maximum in the same way, so mt7915 looks affected as
-well. I left it unchanged because I have not tested it.
----
- drivers/net/wireless/mediatek/mt76/mt7996/main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/main.c b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
-index 27d9c3cea..57591f763 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/main.c
-@@ -39,7 +39,8 @@ int mt7996_run(struct mt7996_phy *phy)
- 	if (ret)
- 		goto disable_radio;
+diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
+index 7d0d459077..db986c4f95 100644
+--- a/net/mac80211/mlme.c
++++ b/net/mac80211/mlme.c
+@@ -11697,6 +11697,20 @@ ieee80211_process_ml_reconf_resp(struct ieee80211_sub_if_data *sdata,
+ 	ieee80211_vif_set_links(sdata, valid_links, sdata->vif.dormant_links);
+ 	ieee80211_vif_cfg_change_notify(sdata, BSS_CHANGED_MLD_VALID_LINKS);
  
--	ret = mt7996_mcu_set_thermal_throttling(phy, MT7996_THERMAL_THROTTLE_MAX);
-+	ret = mt7996_mcu_set_thermal_throttling(phy, MT7996_THERMAL_THROTTLE_MAX -
-+						     phy->cdev_state);
- 	if (ret)
- 		goto disable_radio;
++	/*
++	 * The Reconfiguration Multi-Link element is only acted upon for
++	 * links in valid_links, so make sure the next beacon on each link
++	 * is fully processed again now that links were added, even if it
++	 * is unchanged.
++	 */
++	for (link_id = 0; link_id < IEEE80211_MLD_MAX_NUM_LINKS; link_id++) {
++		struct ieee80211_link_data *link;
++
++		link = sdata_dereference(sdata->link[link_id], sdata);
++		if (link)
++			link->u.mgd.beacon_crc_valid = false;
++	}
++
+ 	ieee80211_recalc_ps(local);
+ 	ieee80211_recalc_ps_vif(sdata);
  
 
----
-base-commit: 238127baf88779c7d6c4656baca0882affd8276d
-change-id: 20261229-mt7996-throttle-bbb1869a61d4
-
-Best regards,
---  
-Christoph Krapp <achterin@gmail.com>
-
+base-commit: 8a4df7805a923c5064cfbd342a3a37816f262368
+-- 
+2.49.0
 
