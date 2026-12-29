@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798520657;
-	b=Rtp5p4wiVfwTtZ2oOw7v/mpvsqjFgTM2b9xo5qGQ+sqhKFe+kk5u5Ut+5BSv9y9dzRmA
-	 sQwLBaf1wEv9aGy2Wy4sSUASEDqPnt4O00T2J0DOaesbeG8NbSOjNbQ2iFFwc69xumh8x
-	 MDCahSSJra1W5XJyfNo1ZwS6cAvxXbWM1yoYSi/SWLyMKCx1YNat3Yv3d72R3eMuHJh8z
-	 olQawKnMlEqtZ7vy/sawQeTrB2RwzSdl5o15Lfy3uKmj+6v99TZxHGCSZFvnT4nUOVvW+
-	 neu+Qm4pM0Tl4HNbGaSjvt2+wFOm6Ez67A3RviPwHHFt/E6OI6bEdERfVMA2mpuo1LA==
+	t=1798521473;
+	b=h8epWDcYs3VPj6bPMjk5tD9HDmVeAjNXPz6E/awTSUqmcjrf7zKGgXFS0YPZvBqZwaQi
+	 Df+PKDXG7tvmdutS5BfePV5HEWOrEf5qbaT+pDDKmwBPQe6Qq0wEwsyX9SqHiuzEAjMa8
+	 BEm2h3nb2QJy2UkNjqxUa8hA3q503zMzUO+5NMVG2sv5G48Xz2c6XTOIHRyHJZPfDp20m
+	 9Yt7TRYxITmtWIOnqzrMQR1LNeR9qZ2wbPwGU2WW9urV9Nd5skiGOU/ZxBNAFjJ4ZfGH0
+	 nrf8355TEkCm4XR7kWn3pXuoCmmJfZsr9M2zAydbUEhcHUL56u7WvKrv5pf9aVPVmDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798520657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798521473;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
-	b=Ro4uqxu8j6e3xZPGE4ur5cd8690D/qYp21yuE4xMVbwOA9efiVTi/NM4GPcYN7+X0nCy
-	 S/ID5RqhImOF5Ld1gaE/1k397XtYt6i8mxWO2L1rxj8QzcTWWf0xCUtYVg2LVHYa+toDW
-	 zAIv54GttVQRDAiBoNzLJLtNPV7rmfs2T/5CrGr4PqH8F4+dfZBXsUr1MaqH6FNrXVIWP
-	 jDvq/Bci4kJ6KuCKncJ1s1FgRugogmHReOZsaEe2YoI+X6OtrJ83sLH11Er+MHIQrQtZb
-	 3qawzbKH4+eAg77vLMQ5ebU4ybZ9lyOEGxX8ntv2guIAGK/lzk+EWZffMrE/bFI0qPQ==
+	bh=j64oL2ZFNUXABTqQmCLrtge7vBQBUY4XqSoh+HxR5R4=;
+	b=L1h6E/f9uUOY07AtFaBC1q0kjUn/EO68nnCF5JRtrCvqs5ynG67xvailDvQ4FLiJ34TT
+	 STS+YUSzMPuKHINZlE49jGYQSOujTuxqe1HiKB+yyoxMqAbKD1FeuBWQVDkpFg8AZpTh/
+	 lCufH0flHIx5H6F1YdKRKNbNYqF+UTO1c6k0PAuHS9ZrCpFmBqViY2gv2Ug0+v9T1OQif
+	 Qac+11KR7E2baSVe45phFhtdJrAASUmSs8g26XsWqfTm+mi1bwKZ5PxlvwaQ9Q6nXH6Js
+	 HiWxVO0mfy7Us9J+Jw4W2ctpm40paXrKj/sC1HZvygRgCFS1yo+b1EH1pQCmjzJjfig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPsSQRww;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMNVB5cC;
+	arc=none smtp.remote-ip=209.85.167.43
+Received: from mail-lf1-f43.google.com (mail-lf1-f43.google.com [209.85.167.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FAAC606A330
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:04:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FAAC606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43C76606A330
+	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 05:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43C76606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPsSQRww
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c5ae7750ecso3989950e87.2
-        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:04:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMNVB5cC
+Received: by mail-lf1-f43.google.com with SMTP id 2adb3069b0e04-5c56afafe3aso3947944e87.0
+        for <linux-wireless@vger.kernel.org>; Mon, 28 Dec 2026 21:17:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798520655; x=1799125455; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798521471; x=1799126271; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
-        b=vPsSQRwwpqX6RwGqX+KBeBuLzBGA39PmHud82MICxERhoP7nXiA2GDvwriwdlmRkCQ
-         xVYBf3jx8mH+/CRKYbXcUkggCvUT1F3j9yi+fQgYsIKa8lBDMdm12s3GoYt/2D3am3lB
-         ZMFk+nH4J1b7rOIy6bSvs2FGxyikxE9tdWSLYwm4chriU3cb7UujSXSauyiDzvszXa54
-         YnLn9sPympE0Da1Dg792kybk/tSU7YOdTygmLMXAN36mrRonD22SsHMfJalN3eyBR6qG
-         ewMzuZmfNdbuSCFcpBAK2R94QXRHcD+q9HX9G+rV3pnnZigjsXqFC3pizVz/6u2HT6UH
-         GO8A==
+        bh=j64oL2ZFNUXABTqQmCLrtge7vBQBUY4XqSoh+HxR5R4=;
+        b=wMNVB5cCL2DmaCzRnZu45lB9f7a3idN0YSQ347Uc5Hk/HXTWyWPyJncRPexsuWFBov
+         WMJDqvquNnzUvdeYsqFhqGq2HNd+Le4Fhd1OlhW5c01tDGX/YdnHorv6tKv4r+gaWOqQ
+         wKafQRS2h6aDMVlG9h0ncaLBTZSoCCJMiy1Tdh9JZpIvHFgHu2CtXvj/LH9I6MN6m9Zu
+         P1+cp4FX95NsMLaZ3y0cwFf4fphNuBoRDgiyDGZ0vnuYU9jnaas9uKECNOV4mzG9NbO1
+         CkbAIYgVX51tHpmq+qSS9pdQPpc1n8cwgEQ/ydRGMv3ui89Dl/Z5nfQCgobA9j7iwO2c
+         wyZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798520655; x=1799125455;
+        d=1e100.net; s=20260707; t=1798521471; x=1799126271;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
-        b=dRNdS3ZS06wM//cM1or5QrNJgjT2bWPBTxQxxvEBDCXsFqcbVWt9oog9ERqfHxALSp
-         ExT2Y4UtOoDp085nqvyKznbqKKqO5a8RBEFSPDeMQc4n6pINkY1WHU59kbKT6MdonXcZ
-         ErLN9ALLnJw6Cfg3udqp5gpi/Anw7xrqIcrGygwV/PpNENo4vvKMah9nF/he1XNT6coj
-         fa1dVKso4spadwch2a/I9iXqUuP9DzaedMrrks/BuuOcQFn+Dv55MSbJso7CKQNhHN1O
-         X64Ga583LW0zAj2pNmpmignvDuMfPXD5oHUD753yrmjuUjj6dJXo/9Dyu1sxtaUg1o6Y
-         U4OQ==
-X-Gm-Message-State: AB4q+uEgvb5JVJ5v159uM3SjZyCKnZo5PFEo2ofGkprt/7xS1iOygeQL
-	RKg8uMI47xjylwuXJ45kDClQMspIZDzRopz7xeeMC1c3m5lcWQx6mMkI
-X-Gm-Gg: AZFdTZcT0mYcbs3XUIMfF66SfZQaf8SOZi+plKACc+6ouYmrDcZe6L11eQ7TTDnUCx8
-	bsgWZkUADRZ0Bbd1Yo6U7bbDqFoU82FtQKMouAFTmSMfmnln3efYCwt+taStRrWCcpEqGiC6mt0
-	vwnEU5++bnMZ97JS+U8SAux2WwdaXlMttxnWwfqYYpShTsGR4L9TOR2JhdimM8EolyB5CwbG5i8
-	ioBm/rx3yO/GtgzXi/Sknr/OvSBDy2irOHcXhkSZ89gArst1vZBLEELTYnlbzI2axR/7S7GtePf
-	mmDf4wzT8ifuL9PJ8BNBfsZxWamQ/x0HhWwxN0jUmAYVgSizv5rQBgHClRTC3ldvK0FVnkLe43R
-	EwfXa1JA3muJ89DTuvlcL6uXxZdYyFGA6NQNgXRtAef7nBBzfY/aOtLTVxXD6ZQkiZ5pbbN11a9
-	cSOIT2Vzgkz9JOxNM1f+nYFIUALcrYO9G9U0VOX2YAaG2Ni7zzQysGpYuHR3i/yAEfIahGRm1un
-	4s6mes11Hsl2j9LDrrPWRlucfzFcZbcwF7HgyMxGwnDORbMna3KEAUJ4+GlTb+O7utgElp4iJYX
-	V2aYm1i+Nfd0G4K0Xr889CQDQ6xzYgy/I4lHeFhimFhSMcP5FtpCr/JZqngjJz8jtXM=
-X-Received: by 2002:a05:6512:ad5:b0:5c5:dbc5:e89b with SMTP id 2adb3069b0e04-5c5dbc5ed85mr3897908e87.21.1798520655158;
-        Mon, 28 Dec 2026 21:04:15 -0800 (PST)
+        bh=j64oL2ZFNUXABTqQmCLrtge7vBQBUY4XqSoh+HxR5R4=;
+        b=lmMtfD0V3wdnIzKpER8DeIFIcod0dDUeCM8ZN8qcKxQBdMZT2WQFvYNOPx9sjQnCyl
+         vBztJTuI63ScBcut49E2iEuvPwuy/4SSvQsxfVU8kO4MRIazuDlxWEoXRLcZpyx+Czau
+         nMJSTO7J1Gh15OBSLmyI1LTGWciGF9ma0t4iSvXMaMYwtGthqj47kBj7BbHxLQ4h/FaQ
+         5luVDrrgFHTwN4vS8uiOLREEgxJDLpk2rnT2Fv2TnmPfpbY4IdKU1qqNQKgkLEyu6r5Q
+         T1wMDSzOPSxD4YiYuPbsXES4VEcfdrHzXeKZvrlVl559mjXn4gwxASZS/AnlSYhjgc5f
+         taDA==
+X-Gm-Message-State: AB4q+uFSsCVt/xLmepBuErXhXydCPF+QJqLEYvxTCWq4eBpy1ExXMD46
+	8vH1H2/34I9hNhPRX3ekeKJujgTaD36biwREpb36n4r7ZFA4ZXpCo+2G
+X-Gm-Gg: AZFdTZcgf+OSHfz+Id2/0APJs0DowFMEpZx5alJfG5VAwLR4ram8AEwdxFl3yndoH+F
+	zwtd1+hRLRUyGisdOyMV5t8ob5UhmhkdcnQwyToNlMYaXmT9tpoja8d0+dDSDpSwEQtvn2rnbMJ
+	eYEGOe8d0BRtCdim2tvkJlMN1H+iXOkmlySZ79a4oTI+rgG6w6QXLE/7C3alv8ZpBjsf6JrModQ
+	ZmLGVnZwU39lzjFY5MxMQoaUeV9yNSLvXxcBOYEGMj3E+QC6E6rKdvPZj8D83ECj2NrzIQwoEcU
+	U1C3y/Y3oyGwq/MHdT09vONcmHwK5auRI8I3FDj7a5VQXB4SIG1JrZSZXgnTtwKRMTuU9DbOL3S
+	CEcgQCp28vS8Dzg6rCy6zbXdr4aTC9/48Bztg0Ay25HzO/7XpTvwoCHcJWCUIOhpOkzHdWMk3IV
+	5/ChxnEgf/kDkNpDYQfVJTYlgefGybrGL2bkgbJeYFr8qD0Va5+Klbdt7ztr0uO+guJhFXlOo7E
+	1V7ZD0PoGnT6hR5Jet/ljUeRrNToSzEddj8BNCVjN08uushfFMpWDedxrYeUjt9loRnnhXIxheW
+	YYo7jOByWdwfdtDs9/9iyLkqDLRw91ey9in02yHgKMxnWE+5UxmU1LffYpnaDlUrbih3
+X-Received: by 2002:a05:6512:2381:b0:5c5:cee9:34bf with SMTP id 2adb3069b0e04-5c5cee937a9mr3044543e87.44.1798521471159;
+        Mon, 28 Dec 2026 21:17:51 -0800 (PST)
 Received: from localhost ([185.169.100.78])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d8c376f4sm2743368e87.28.2026.12.28.21.04.14
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5bf512517sm3943563e87.80.2026.12.28.21.17.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 21:04:14 -0800 (PST)
+        Mon, 28 Dec 2026 21:17:50 -0800 (PST)
 From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 To: Ping-Ke Shih <pkshih@realtek.com>
 Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: report the HT rate and bandwidth of received frames
-Date: Tue, 29 Dec 2026 08:04:12 +0300
-Message-ID: <20261229050412.3056-1-i.t.akhmetshin@gmail.com>
+Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: load the reserved page from its own buffer
+Date: Tue, 29 Dec 2026 08:17:47 +0300
+Message-ID: <20261229051747.3212-1-i.t.akhmetshin@gmail.com>
 X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -94,55 +94,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rtl92ee_rx_query_desc() uses status->is_ht and status->rx_is40mhzpacket,
-but nothing sets them for this chip. mac80211 gets every 802.11n frame as a
-legacy frame with rate index 0, so the reported RX bitrate is the lowest
-one, 1.0 MBit/s, whatever the real rate is.
+When a client connects, the driver loads a page with frames for the
+firmware through the beacon queue. It fills only the frame descriptor, but
+this chip finds a frame through a separate buffer descriptor, and that one
+is left as it was. The page is never loaded, all five attempts of the
+driver fail.
 
-Derive HT from the rate and take the bandwidth from bits 4-5 of dword 4 of
-the RX descriptor. The drivers for RTL8821AE and RTL8723BE read it from the
-same place, and so does the descriptor layout in rtl8xxxu. The other
-rtlwifi drivers set both fields already.
+After the radio has worked as an access point, the buffer descriptor still
+describes the last beacon. If that beacon was not sent yet, the chip takes
+it, with a length that does not fit and from memory that is already free.
+The transmit DMA then stops (register 0x210 reads 0x6020): the client
+associates, but the key exchange times out, and the queues stay stuck.
 
-Tested with an RTL8192EE as a station on a 20 MHz channel (big-endian MIPS,
-Linux 6.18 with backported wireless and other rtlwifi changes):
-"iw station dump" shows "rx bitrate: 117.0 MBit/s MCS 14". Reception with
-40 MHz was not tested. On Linux 7.4 this is compile tested only.
+Fill the buffer descriptor too, as for every other frame. RTL8192EE is the
+only chip in rtlwifi with separate buffer descriptors.
+
+Tested on a router with an RTL8192EE (big-endian MIPS, Linux 6.18 with
+backported wireless and other rtlwifi changes). The hang comes at random,
+so the state was forced: the OWN bit of the old beacon was set by hand
+before the client connected.
+
+- without the fix the first connection hangs, 0x210 reads 0x6020
+- with the fix 3 of 3 connections work, 0x210 reads 0
+
+In a QEMU model of the chip the page is loaded in 3 of 3 connections with
+the fix and in 0 of 3 without it. On Linux 7.4 this is compile tested only.
 
 Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
 Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 ---
- drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c | 3 +++
- drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h | 5 +++++
- 2 files changed, 8 insertions(+)
+ .../net/wireless/realtek/rtlwifi/rtl8192ee/trx.c    | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
-index 658591b..5ea1024 100644
+index 658591b..3f26aa1 100644
 --- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
 +++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
-@@ -352,6 +352,9 @@ bool rtl92ee_rx_query_desc(struct ieee80211_hw *hw,
- 	status->isampdu = (bool)(get_rx_desc_paggr(pdesc) == 1);
- 	status->timestamp_low = get_rx_desc_tsfl(pdesc);
- 	status->is_cck = RTL92EE_RX_HAL_IS_CCK_RATE(status->rate);
-+	status->is_ht = status->rate >= DESC_RATEMCS0 &&
-+			status->rate <= DESC_RATEMCS15;
-+	status->rx_is40mhzpacket = status->is_ht && get_rx_desc_bw(pdesc) == 1;
- 
- 	status->macid = get_rx_desc_macid(pdesc);
- 	if (get_rx_status_desc_pattern_match(pdesc))
-diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
-index 4c6cf4f..bd51dfe 100644
---- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
-+++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
-@@ -435,6 +435,11 @@ static inline int get_rx_desc_rxmcs(__le32 *__pdesc)
- 	return le32_get_bits(*(__pdesc + 3), GENMASK(6, 0));
- }
- 
-+static inline int get_rx_desc_bw(__le32 *__pdesc)
-+{
-+	return le32_get_bits(*(__pdesc + 4), GENMASK(5, 4));
-+}
-+
- static inline int get_rx_status_desc_pattern_match(__le32 *__pdesc)
+@@ -834,6 +834,9 @@ void rtl92ee_tx_fill_cmddesc(struct ieee80211_hw *hw, u8 *pdesc8,
  {
- 	return le32_get_bits(*(__pdesc + 3), BIT(29));
+ 	struct rtl_priv *rtlpriv = rtl_priv(hw);
+ 	struct rtl_pci *rtlpci = rtl_pcidev(rtl_pcipriv(hw));
++	struct rtl8192_tx_ring *ring = &rtlpci->tx_ring[BEACON_QUEUE];
++	u8 *bd_desc = (u8 *)&ring->buffer_desc[0];
++	u8 temp_one = BEACON_QUEUE;
+ 	u8 fw_queue = QSLT_BEACON;
+ 	dma_addr_t mapping = dma_map_single(&rtlpci->pdev->dev, skb->data,
+ 					    skb->len, DMA_TO_DEVICE);
+@@ -845,7 +848,11 @@ void rtl92ee_tx_fill_cmddesc(struct ieee80211_hw *hw, u8 *pdesc8,
+ 			"DMA mapping error\n");
+ 		return;
+ 	}
+-	clear_pci_tx_desc_content(pdesc, txdesc_len);
++	/* The chip finds the frame through the buffer descriptor. Without this
++	 * it still points to the last beacon that was sent as an AP.
++	 */
++	rtl92ee_pre_fill_tx_bd_desc(hw, bd_desc, pdesc8, BEACON_QUEUE, skb,
++				    mapping);
+ 
+ 	set_tx_desc_offset(pdesc, txdesc_len);
+ 
+@@ -878,6 +885,10 @@ void rtl92ee_tx_fill_cmddesc(struct ieee80211_hw *hw, u8 *pdesc8,
+ 
+ 	set_tx_desc_use_rate(pdesc, 1);
+ 
++	/* flushes the descriptors before the queue is started */
++	dma_wmb();
++	rtl92ee_set_desc(hw, bd_desc, true, HW_DESC_OWN, &temp_one);
++
+ 	RT_PRINT_DATA(rtlpriv, COMP_CMD, DBG_LOUD,
+ 		      "H2C Tx Cmd Content\n", pdesc, txdesc_len);
+ }
