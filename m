@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548624;
-	b=xXRTZ50LaGu632GCW9oV2eJoZ4X1GFv11PJ4D2/xL2HpLRxJvaRL3zAqJzkT5Cqt+uEB
-	 eSOj07ICkBybZVM5sLpr1sX1mjQOTnMKnrJIXcH+wQIyRSChs/4Oa6/kZYamcXSJowCZn
-	 RdyqK8ue6uHdKNxPy55loJ9GCbUR3Q4ML6iuAD+i3PzUq+l74Xih85Nh0vEDTYjJpHCbu
-	 9NMT6xcjAS9Ms32kLFd3o4HZBkFWbP1Eg5fccsiszU40MqwzAk2cGzJmNsIh8hkSYJM3f
-	 Bgsh1FL/UsGgHYpGJNnc8GIl88ldvkdd2XzI+2MGEM9/lY3VllHlM/K3hoh/65yYPkQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548624;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rZiPwj33t9M/gbzX1Ae2pD/m9MzV7rGcnh23yzvX8T0=;
-	b=ZebnbU6qKhKAnnLf0iuBdAMUpLzqbc2UbelDZwur3s3EivvCiZ6PIEy6s+v3atC3CmHL
-	 X+Yb0bESr7n+32ry4oTuad3SmVgylOWkvnf1xdPKHbCjLmbCqUQqactdULYE9KziTCSVB
-	 jGIerBhxQfslTrbzXLe0YxkDobZbGdSrsyI5YwShtTwsxegXRTsTB90Um/w0RWADYJzUB
-	 foALemfC7Xd+hg2pchqBtHgdS83QmaqIVcw0awvLIwu8Ih1VrL8cbb4+oelUYt8ZXV4gH
-	 zlkqNXVlabVqzoGlePVoiB0S3P3dy3srD+IrB6u4IyQ9hxP5tTSzEe4Vg/+Kz/VAspQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAUttz0l;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798549065;
+	b=xejPec64ysyI0INduDq6sKwbyHzdbWFNghTUhVxUlTfEPyLl2Tmqhrjma3j0VJgM16eY
+	 YnYrodAeFVYqjz3Xa9hroj0HEMMcdQ0hKCMDAtLFRgDoCwZqXnwxE2tC91IMZMQwT9fpc
+	 6duZmFKLkeJHgO1N32r0l2DBvNU5nLusa4Si9dQpvs0w+FMChQC0ZXoLn1oNLj9UKuaNm
+	 y1yjV8dM/x0L1XCdUPEVBsYecwcnSa/rjcLY4IitAz5aTWjBrY99nFbm0zi9LcV05vgu7
+	 ybJdCAWuu0EyG532mzuGBypQ1OCBMcxGQtjtHhWcgXKPC2Ur0diPIhDlt0r/f2nEsCg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549065;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ni4eByFzcrVlBUfRQ9U6vnoHbDcAIqzdiRG4yifLynk=;
+	b=qTX0b/JeELwDstRGHKme5Km8Syz9tIpededwF+D3cdRgu2qubmu2GyFGwNGomSsD5pbe
+	 65yKwu9PwF3pGbjrDmQLTL8UCm8rQjqSAMHXYLi7X5LXXQUNjGc6dLtb896exHUJSOTyt
+	 rwUKmT6mHLIZCW+Ol4WXG4LibqK7+FKGIP3UgNBwWcZAAh0wbcr/k5YajZboj0f3dE6hC
+	 1Dw0x7+qqLeKk87Mcr0nqIYaRktG2ZPEaPkc+zBsTZorMN6Bq5dil2KvnKESYksXEPKqJ
+	 LX5OjRzqgIZfDXP3XWmM1jnDDd6oNT5lyzcEPc+qA57YH1SA3hY4jTo7B3bCwkZKCZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ay/wkhf9";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF969606A31F;
+	Tue, 29 Dec 2026 12:57:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ay/wkhf9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798549065;
+	b=0w82HPI5dPX5CB3gyjNOXel0itMxQOl45vp1CH/+8nigku5lcTxkhZ6IH8RLU4O3Xi/c
+	 29H7bNBvCogp+37+V/E1gXHY1JEfSZvtb7OCzBgfnpgnxaMNhUzEn16gD69f3jMfrayx7
+	 650rJkEZjGppbpFu25SIsggFCAZjcaPOycFQ6wTiwx5bQmD9AJ6Gf64ZdxDKtfcylzZt9
+	 0j6CB9CpXfKFOrhwd8P7v4iCp1YSQCLEBgSneJT5LpgMs3TXY9n07v6q7aAWjxNDD92+M
+	 qpEdvH3FmJ4h/ifuvFEIXzjAF92mWWE1sOAHTGB2auTjbSvQld0any5XjqAwwdgGT3A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798549065;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Ni4eByFzcrVlBUfRQ9U6vnoHbDcAIqzdiRG4yifLynk=;
+	b=aQoJVeoFGfmovI5RcExBa4368diDQph/w7JI39j/1U3AE4zo/hTsr//rxFzoGuhuLyE+
+	 isV6FI1kJpXrEt0HfHjWKsbrJBZMvsEJoXwQQQNyEKiaG5LwpFCryZwyv2dZtmVLLtgPW
+	 aDkpTy6RSw7PgP0nLmW70KiTizk8uFF6yD5+S7efAVbSvHJWYkD/hAPz3V9BpTKLRcr7a
+	 wUfIGNgz4PD9fTqok12RhodXwKtlNJbHxhwADa80Ab6iQQ7FhEWPSeP4aGVDQNam8p6s0
+	 zceaUncYLv8rPazD7FMYjPU6KgHgQkyIrFB+Dtn9Drhsb90QcRsddhD3ils0Oyqx5fA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3AEF606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 12:50:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3AEF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HAUttz0l
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bc87b5e9dbso722791a91.0
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 04:50:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798548623; x=1799153423; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rZiPwj33t9M/gbzX1Ae2pD/m9MzV7rGcnh23yzvX8T0=;
-        b=HAUttz0lzuWK1+BsyQ/ZYd6GPpct8y3uxKuZs8UTaXQJ051Zc5iOPaGaZEbkeyhLJs
-         N3dvRGqweVUsyoFWVZe5FBd8L7qhlea1pjTYJpkaIzR3s3hvYAFWmw/s50PryDnLysyw
-         kpKpw0OYzFjz98icidgliXeKZrTJF0MjETnyPm4H50Mh7kWRIfLKJOc1nDunV2/XNWX6
-         YsjcRnho9TzJ025278HPO9Yb8Yr7MK1/RDh0RpXJEo1LLCjHchPwiHhko6IoFMzx6FrN
-         QWv39lXEDVzKeUHAE6MvGDvYBj1MdrnFlYqE9tXr4NEnCYYsEPJub9rMaPIDkeKekjZo
-         1Abg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548623; x=1799153423;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rZiPwj33t9M/gbzX1Ae2pD/m9MzV7rGcnh23yzvX8T0=;
-        b=byxktAfLJFavgeM7Oscr43dn6BN2Nwog+ElyHJ3nmcwcq8NmU0IvGO8LEg9ikvwDUI
-         MD2MAL+GTIFwK9xmslyDD8bai/P6M0NbPgxMPue+HCyPS2RItD0Gj0AxrSBYDi8LKPID
-         NVh4jJi3OjNwYxek679UIwbWjeaX4/920Apd4a+P1kvoSXAHBGiXbJjBGMGQX9P5RWnP
-         FXFDWgRBR6mjt0e4+wnaT+tHkMztAa6pNSphCiZNleJIcuX6vFkeTIQAZ8WgGLF1vEnj
-         G8CjD+kbmJs5S8pV8ze7Ki2GGZm0MDiZyuEZHiXW1AfEr0g5STKDPtPxOIMJXevjFzTS
-         UxEg==
-X-Gm-Message-State: AB4q+uG5eqx+115IIaoxT0fErPXXyw74nZhPj6sbQbqcSw0imWwuuqkJ
-	YXvtAukW2jxRdtdwtukuYTqpdZC4XnlKtVDq0HkO4Oujbq0QLZDEmIpf
-X-Gm-Gg: AZFdTZdgk7nj/KEUUw/jfLn44kwIGNXPkaAQt1Uf8V4jyxVtqI9Xpg2jWJCwfIvZlKH
-	1oIf9llpA8XeZ0PKrlzq/FxhY3qjxaosF5cyTj74N3HKGdhyao2bGIutltqRbSBOF23Paco3Ti7
-	FtJcVXCaF81W0HqFkHIB5DbG4KBN5e/nhTy8BNReAj82v34dt34/b9E9Mnp/rsaOSJkVFo+3kWq
-	0YVGkFpgiQ8mAcicv/0cNU2Pi4lG1MMR34WmAJ2jpI9Rd+Xe6AWFIOZGJHgwK+c62Z2d+QDhqZs
-	JhxQZZK8ZdSgvlYVtc+e1EaWEVF05u62PVycozS0LMLTUcznhqBEJV6nUqmLqm3dbNhrIZtLHMn
-	Vvtj1pL7B5QHUoJUOlMwIp1tumoLyN3GlkAxFaFk1KqZ/grUB1dMyMF9cVlqdNAr55R4wj3gEeq
-	/LpPcINSL9BBTh5zUPQ5Y8gPzvY4urbN+lk3QEsQVcpquLir1KFIGS/9uSBARmFdjhPc0MUD37d
-	aPfZ65COGmcC0UqsTSk5TC5bRR4f3ybFOqzelcaqJSeBMa7UNj+akOTIphm7Y0sZCgF+9queRTQ
-	V2K96IEO1k4YewrLefKRt5FtzUcIeyI8kXOXexF5QotkGmE7zDfHF18Uc5h1kGlpNcyzRhCIQcC
-	s964yPWFU5Np79gB405/c+NW1sIu3CMMiXe4RhWw9xktpv9c86yIo72KZrxvSNcd+8w==
-X-Received: by 2002:a17:90b:4b04:b0:3bb:abc9:bdd5 with SMTP id 98e67ed59e1d1-3bbbb226fadmr17676632a91.15.1798548622848;
-        Tue, 29 Dec 2026 04:50:22 -0800 (PST)
-Received: from acemagic-m1.tail4fb79.ts.net ([2401:7400:c804:b668:6336:cbd8:5c5c:5bf9])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm54476201a91.0.2026.12.29.04.50.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:50:22 -0800 (PST)
-From: Ho Jie Feng <hjf3108@gmail.com>
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org,
-	Ho Jie Feng <hjf3108@gmail.com>
-Subject: [PATCH rtw-next 4/4] wifi: rtw88: 8821c/8822b/8822c: Report LDPC and STBC
-Date: Tue, 29 Dec 2026 20:49:18 +0800
-Message-ID: <20261229124921.699650-5-hjf3108@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229124921.699650-1-hjf3108@gmail.com>
-References: <20261229124921.699650-1-hjf3108@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id CF8B81F000DB;
+	Tue, 29 Dec 2026 12:57:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798549065;
+	bh=Ni4eByFzcrVlBUfRQ9U6vnoHbDcAIqzdiRG4yifLynk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Ay/wkhf9J7uxIz5ciSNxCm9vDxShniq/2qB9PKcDtcjFDtLQu3MNhby7wZw0WXU9k
+	 2DXJaEKqPZVT2aVHHCHkn2ey9WBHRlOnYzoIID56pyWd0GjOvrLBE1k+dbQbtjuCIT
+	 2ECX+gymOwZyzcwuYlTbHuFMXnYKgt1TKflVQlDwWu8O6WDQgLy4XGW+sQ2rm49NtK
+	 hgmPxT1HCc18THTzlmJdeIECebNke1ATDEMVbaYy7gfZZ+OlrGLPWfXpWdlLeVBygH
+	 VWjYQrxfhhfJcAVIv4HtWtOwSAB+u5vBQLRtcBYkLpMtHywT+MgroJOVmgdz9KILvn
+	 Akyhs+OB4RnwA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5EEE25865C;
+	Tue, 29 Dec 2026 12:57:44 +0000 (UTC)
+From: Shahak Morag via B4 Relay <devnull+smorag.akamai.com@kernel.org>
+Date: Tue, 29 Dec 2026 14:57:39 +0200
+Subject: [PATCH] wifi: iwlwifi: mld: check the IE sizes before building the
+ sched scan probe
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -97,132 +83,95 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-p-19-v1-1-34a1a1aad155@akamai.com>
+X-B4-Tracking: v=1; b=H4sIAEKuM2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyML3QJdQ0tds+Sk1OTEZBMzc4MUJaDSgqLUtMwKsDHRsRB+cWlSVmp
+ yCUivUm0tAEHtcJxoAAAA
+X-Change-ID: 20261228-p-19-6cbecac4670d
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>, 
+ Yedidya Benshimol <yedidya.ben.shimol@intel.com>, 
+ Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>, 
+ Avraham Stern <avraham.stern@intel.com>, 
+ Daniel Gabay <daniel.gabay@intel.com>
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>, 
+ linux-wireless@vger.kernel.org, Arad Cohen <arcohen@akamai.com>, 
+ stable@vger.kernel.org, Shahak Morag <smorag@akamai.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549058; l=2311;
+ i=smorag@akamai.com; s=20261228; h=from:subject:message-id;
+ bh=f4jRbe4MGX6O1oELIUniQmmd5dPf5L6cWu2gEELu1Y0=;
+ b=as0PQIQP+IuZCYxPg1eAJcsIr1N5MWtMYAPJbua04a+Oa2CARWFmQkqWxxE8I954/xTN1aNIj
+ FFz4adKaLIeBVe1PRJbaUri3YuQfr+QP7D96hi099xW+yJTXt7EXrHX
+X-Developer-Key: i=smorag@akamai.com; a=ed25519;
+ pk=q1prGq9QL1BKPmff6tqQEAiGPqJMbq6axbIXMryVotQ=
+X-Endpoint-Received: by B4 Relay for smorag@akamai.com/20261228 with
+ auth_id=2027
+X-Original-From: Shahak Morag <smorag@akamai.com>
+Reply-To: smorag@akamai.com
+Content-Transfer-Encoding: 7bit
 
-RTL8821C, RTL8822B and RTL8822C have them in the PHY status.
-Short GI not implemented because it is not known which bit they
-report them in.
+From: Shahak Morag <smorag@akamai.com>
 
-Compile tested only.
+iwl_mld_sched_scan_start() builds the probe request template with
+iwl_mld_scan_build_probe_req(), which copies the scan IEs into the
+fixed size params.preq.buf on the stack, and only afterwards checks
+with iwl_mld_scan_fits() that they fit. The IEs passed in by mac80211
+include its own elements on top of the user supplied ones, which are
+only limited to max_sched_scan_ie_len, so they can be larger than the
+template and the copy then overflows preq.buf before -ENOBUFS is
+returned.
 
-Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Commit 4f155d262b31 ("wifi: iwlwifi: mvm: fix sched scan IE sizing")
+fixed the same ordering in the mvm op-mode, but not in mld, which
+has had it since it was added. The regular scan path in mld already
+does the check first.
+
+Build the probe request only after iwl_mld_scan_fits() has passed.
+This also covers the net-detect configuration, which uses the same
+function.
+
+Found with an AI-assisted code review (Claude Code).
+Compile-tested only (x86_64); not tested on hardware driven by iwlmld.
+
+Fixes: d1e879ec600f ("wifi: iwlwifi: add iwlmld sub-driver")
+Cc: stable@vger.kernel.org
+Co-developed-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Arad Cohen <arcohen@akamai.com>
+Signed-off-by: Shahak Morag <smorag@akamai.com>
 ---
- drivers/net/wireless/realtek/rtw88/rtw8821c.c | 3 +++
- drivers/net/wireless/realtek/rtw88/rtw8821c.h | 4 ++++
- drivers/net/wireless/realtek/rtw88/rtw8822b.c | 3 +++
- drivers/net/wireless/realtek/rtw88/rtw8822b.h | 4 ++++
- drivers/net/wireless/realtek/rtw88/rtw8822c.c | 3 +++
- drivers/net/wireless/realtek/rtw88/rtw8822c.h | 4 ++++
- 6 files changed, 21 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/mld/scan.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821c.c b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-index 83ac6b732e80..42cb1e324b73 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821c.c
-@@ -657,6 +657,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
- 	pkt_stat->rssi = rtw_phy_rf_power_2_rssi(pkt_stat->rx_power, 1);
- 	dm_info->rssi[RF_PATH_A] = pkt_stat->rssi;
- 	pkt_stat->bw = bw;
-+	pkt_stat->ldpc = GET_PHY_STAT_P1_LDPC(phy_status);
-+	pkt_stat->stbc = GET_PHY_STAT_P1_STBC(phy_status);
- 	pkt_stat->signal_power = max(pkt_stat->rx_power[RF_PATH_A],
- 				     min_rx_power);
- }
-@@ -2004,6 +2006,7 @@ const struct rtw_chip_info rtw8821c_hw_spec = {
- 	.hw_feature_report = true,
- 	.c2h_ra_report_size = 7,
- 	.old_datarate_fb_limit = false,
-+	.rx_enc_flags = true,
- 	.ht_supported = true,
- 	.vht_supported = true,
- 	.lps_deep_mode_supported = BIT(LPS_DEEP_MODE_LCLK),
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8821c.h b/drivers/net/wireless/realtek/rtw88/rtw8821c.h
-index ea85b7e73050..30a664c9af08 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8821c.h
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8821c.h
-@@ -199,6 +199,10 @@ extern const struct rtw_chip_info rtw8821c_hw_spec;
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(11, 8))
- #define GET_PHY_STAT_P1_HT_RXSC(phy_stat)                                      \
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(15, 12))
-+#define GET_PHY_STAT_P1_LDPC(phy_stat)                                         \
-+	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(29))
-+#define GET_PHY_STAT_P1_STBC(phy_stat)                                         \
-+	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
- #define GET_PHY_STAT_P1_RXEVM_A(phy_stat)                                      \
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x04), GENMASK(7, 0))
- #define GET_PHY_STAT_P1_RXEVM_B(phy_stat)                                      \
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822b.c b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-index cb05891c1627..64cba978c6d5 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822b.c
-@@ -884,6 +884,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
- 	pkt_stat->rx_power[RF_PATH_B] = GET_PHY_STAT_P1_PWDB_B(phy_status) - 110;
- 	pkt_stat->rssi = rtw_phy_rf_power_2_rssi(pkt_stat->rx_power, 2);
- 	pkt_stat->bw = bw;
-+	pkt_stat->ldpc = GET_PHY_STAT_P1_LDPC(phy_status);
-+	pkt_stat->stbc = GET_PHY_STAT_P1_STBC(phy_status);
- 	pkt_stat->signal_power = max3(pkt_stat->rx_power[RF_PATH_A],
- 				      pkt_stat->rx_power[RF_PATH_B],
- 				      min_rx_power);
-@@ -2554,6 +2556,7 @@ const struct rtw_chip_info rtw8822b_hw_spec = {
- 	.hw_feature_report = true,
- 	.c2h_ra_report_size = 7,
- 	.old_datarate_fb_limit = false,
-+	.rx_enc_flags = true,
- 	.ht_supported = true,
- 	.vht_supported = true,
- 	.lps_deep_mode_supported = BIT(LPS_DEEP_MODE_LCLK),
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822b.h b/drivers/net/wireless/realtek/rtw88/rtw8822b.h
-index 1083953e0f82..6ef9a84d46f0 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822b.h
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822b.h
-@@ -136,6 +136,10 @@ _rtw_write32s_mask(struct rtw_dev *rtwdev, u32 addr, u32 mask, u32 data)
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(11, 8))
- #define GET_PHY_STAT_P1_HT_RXSC(phy_stat)                                      \
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(15, 12))
-+#define GET_PHY_STAT_P1_LDPC(phy_stat)                                         \
-+	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(29))
-+#define GET_PHY_STAT_P1_STBC(phy_stat)                                         \
-+	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
- #define GET_PHY_STAT_P1_RXEVM_A(phy_stat)                                      \
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x04), GENMASK(7, 0))
- #define GET_PHY_STAT_P1_RXEVM_B(phy_stat)                                      \
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.c b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-index a224a30bbea3..5ba5d6073a5f 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.c
-@@ -2632,6 +2632,8 @@ static void query_phy_status_page1(struct rtw_dev *rtwdev, u8 *phy_status,
- 	pkt_stat->rx_power[RF_PATH_B] = GET_PHY_STAT_P1_PWDB_B(phy_status) - 110;
- 	pkt_stat->rssi = rtw_phy_rf_power_2_rssi(pkt_stat->rx_power, 2);
- 	pkt_stat->bw = bw;
-+	pkt_stat->ldpc = GET_PHY_STAT_P1_LDPC(phy_status);
-+	pkt_stat->stbc = GET_PHY_STAT_P1_STBC(phy_status);
- 	pkt_stat->signal_power = max3(pkt_stat->rx_power[RF_PATH_A],
- 				      pkt_stat->rx_power[RF_PATH_B],
- 				      min_rx_power);
-@@ -5277,6 +5279,7 @@ const struct rtw_chip_info rtw8822c_hw_spec = {
- 	.hw_feature_report = true,
- 	.c2h_ra_report_size = 7,
- 	.old_datarate_fb_limit = false,
-+	.rx_enc_flags = true,
- 	.default_1ss_tx_path = BB_PATH_A,
- 	.path_div_supported = true,
- 	.ht_supported = true,
-diff --git a/drivers/net/wireless/realtek/rtw88/rtw8822c.h b/drivers/net/wireless/realtek/rtw88/rtw8822c.h
-index c27e4c394a43..0cbceaf66048 100644
---- a/drivers/net/wireless/realtek/rtw88/rtw8822c.h
-+++ b/drivers/net/wireless/realtek/rtw88/rtw8822c.h
-@@ -164,6 +164,10 @@ const struct rtw_table name ## _tbl = {			\
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(15, 12))
- #define GET_PHY_STAT_P1_CHANNEL(phy_stat)				       \
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), GENMASK(23, 16))
-+#define GET_PHY_STAT_P1_LDPC(phy_stat)                                         \
-+	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(29))
-+#define GET_PHY_STAT_P1_STBC(phy_stat)                                         \
-+	le32_get_bits(*((__le32 *)(phy_stat) + 0x01), BIT(30))
- #define GET_PHY_STAT_P1_RXEVM_A(phy_stat)                                      \
- 	le32_get_bits(*((__le32 *)(phy_stat) + 0x04), GENMASK(7, 0))
- #define GET_PHY_STAT_P1_RXEVM_B(phy_stat)                                      \
--- 
-2.98.0
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/scan.c b/drivers/net/wireless/intel/iwlwifi/mld/scan.c
+index 929a0bacfb8a..d0dd0621529d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/scan.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/scan.c
+@@ -1763,8 +1763,6 @@ int iwl_mld_sched_scan_start(struct iwl_mld *mld,
+ 	if (ret)
+ 		return ret;
+ 
+-	iwl_mld_scan_build_probe_req(mld, vif, ies, &params);
+-
+ 	ret = iwl_mld_sched_scan_handle_non_psc_channels(&params,
+ 							 &non_psc_included);
+ 	if (ret)
+@@ -1775,6 +1773,8 @@ int iwl_mld_sched_scan_start(struct iwl_mld *mld,
+ 		goto out;
+ 	}
+ 
++	iwl_mld_scan_build_probe_req(mld, vif, ies, &params);
++
+ 	uid = iwl_mld_scan_build_cmd(mld, vif, &params, type,
+ 				     scan_iter_data.global_low_latency);
+ 	if (uid < 0) {
+
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-p-19-6cbecac4670d
+
+Best regards,
+--  
+Shahak Morag <smorag@akamai.com>
+
 
