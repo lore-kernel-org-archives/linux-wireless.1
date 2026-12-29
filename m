@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549326;
-	b=3oR5ZBZo4oSMkzSxUKlA1m2C2alRHjQBT4HaAQS7PcP3K1EhuzAMg8pXbH42R9UQSeM8
-	 vjSG3cKqqd9C5pdSndvUz02Z43due29/eAFyvvSlEWQhkZByvScYnoZhYuUe1W2C+tiwe
-	 YtpYcEayY52l+PM2+z/lDJ3hIeXsAmAsfe1BVSIEVHayaIPDf77tSFkhHawksVB6mzu7V
-	 uyGQ3ewnW8QEVfQiDLr/sdbOgDg76Hkxj3M2BJZ8/XYyhOeodbplwpGNo6a4Uh7R2YDIq
-	 Pvu/Pk9Y9Z5TgoxS5vUOVn9GXU9hlZM1UvyxDDeRlWX/tOeuJ8EpYG/4OpfE44yvHVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549326;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Lbnj1k8u9B2UBiWgz4I5bY1CzdCv5798oBGupoNoVPo=;
-	b=nN/Ck61UpYkYusRGOgLVnuJDuqk6GHYlTA0yFy9YwYLr2AGROLzED7yH1ok8dNvZKfHd
-	 GLJVojwv8qilxLcR02TExdtplW1ha09wAMoF+UvEhjKFbTRvt1rQMdUw24B+ZVQ7Ylkcb
-	 uQ3f81J2gkD6bU9fxOE7m4fC7EgeIlhfkibOHUJTWHSR77n1F3AGQr/vd9AdSg2F3UE0r
-	 ibz/RYsHpo93oNrGj0JVt2p1NJsHMmtpuIVceNMk8m43+xvNFZtBVGm3onlzgO2u5jmgL
-	 RZyTKMlDYp6cgoKnXfmjKkEQ5Y+zE+NVy2yMh6nm8+Ba9ri/bAEvwGXieFt1fV+1YAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dGDYX7Ob;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798549747;
+	b=Xd2CWpf2jgIvQdG1U7RyCr4EKhB3Qjc0gB/ht0ZJOAokPFJm4sW288BcIN1POV0LXa8i
+	 uXCVa7d9Az7BUVm/APb2nXukMVzi+QcFB4CkCvl2nDZC7WyDaUWHFLIeggmCOTXWA9YT2
+	 +Lq6dMlQH9/BMpgCVxP0LP+8dIENzGv6l8CM4v6y4EOhcbyZT9N0RaWsEb2BmzQaw+cDJ
+	 1NX5OSYS9oqPStYE88Fs6QtI/BWqOO6hgFhOjQypwPkVptLjbKpT06rBtsYMIUsjpHUJb
+	 yMTelVtJjQVVL0BhUkPTlSgerZ0leYAbpJGTia3EbSN8TGgvdDEEc4kK1n31EtHCz4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549747;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=lByr2kZ8kvTXvwE+lc8/nm895kfJ06IQu40ewBLuJnA=;
+	b=QQvAH3e3zX2f2Fzq1QT44kwGddMe3co3WSu+hvO5rfrt/2NjHxsC2uIbMo59XSR5dYRJ
+	 N84BMcvRKOgsKujn7IWC0cFZIfu2GeN1X3WdbCohESKD6ujMpi5zhGUneTqyWdqYw2W+C
+	 JadvQVkrWnbALlWvQatiTu4Jf2yzPULrYoSSI/PbuU15DzpzYmpUA6rczub6HksO+QnIZ
+	 CzQBatvFRBAbCkgRpuUMMWGkimRs12S7yteEKDFVa3kG+6ubjV5cvuWmMeAEBlXHBaCZ5
+	 eQPWWfOeDi7/sO/ykqBBjcplbfL+paceDPks0eIq0t4TwsfA5KwDg1PE4m3XVvry1uA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RCjv/N6s";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C357606A31F;
+	Tue, 29 Dec 2026 13:09:07 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RCjv/N6s
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798549747;
+	b=isaa/wjeLE5AEwJPynVQP9ONNIfnXUSD93qs7QXcGUn2fCxX0GKWNbp9I9txShexd7gZ
+	 AdIY5fFwyDtr4MfNPTsnd+5kkj+mo1PDaV73GkjZGpHj41Jx9m6RM4WE/O6DGyaYA1bo7
+	 x04hbDc+r38fUe/EH78mnhhH3Ra3Z7LJFWFs+bIsOoMtH0es9gTOPySVNdppaPyf2f2mC
+	 l1l4INdLDYRWf/gJttcrJKfzZo0BHL070A2c5/MtLvGvMwKi/SENVy0QOZccTqk2m4vcf
+	 XSbXSIJDQU7zketKvqWMt1t7a99TSpTL4fpqin4eJOdG/nVBVK5qTb8p82FWDE5RP4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798549747;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lByr2kZ8kvTXvwE+lc8/nm895kfJ06IQu40ewBLuJnA=;
+	b=jO9e3fsAZFZ44SYy+D1p1RfRbGvmbadpayUe3eMEfbJ8xbNimnPuB6LhBERgRSuWrLFf
+	 70frtUdcGRMDL8fCXoDoz0BpXzJXvg03jOMeoytZegkxJTKU4jyMWS+7/EzqoejF6hULz
+	 cHmvUsGEFdbTNFappDff9F6oLXdwxctCDwMfUza0cPnD3gnWIRxr2U6qU/0dOTMVinUMd
+	 lbzooANO3UdAvZgqxnXH3H33GyclYDv+iM1lp+v7GdJVflpVGh0LCuuv5UuIIWiC+Is2y
+	 KyDZ3GPM0ggk+GvtSIpmjzyoXZa7BrHVu0PwVsq6NQFN8Vj1udUVtZjpaPzfjUhhlUA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D7E606A31F
-	for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 13:02:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07D7E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=dGDYX7Ob
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798549323; x=1798808523;
-	bh=Lbnj1k8u9B2UBiWgz4I5bY1CzdCv5798oBGupoNoVPo=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=dGDYX7Ob+uaWSR1n07DogQ7/aHsZq1uD7dq5jNw0E+NmFEbbVvmZqoVZ4AOWgZTrB
-	 1pxSkSYK34a3JhZI23lLsvLf9GXoz4dXgGC6QS80lyuMf9QRJX3aQpx5uqu10gYbZa
-	 4SShMFE3oW3SZVZ+RfNJomlKQnUSsEeynVv49AE4SA7DSWa0JmGnBTPIhFuG3sn5Vg
-	 TZh9ZYKRICR0bdn7KbCdLy1KReAwUniD+hqwU/rC/yLr+DyKNkQwNgujlOdTASgjuF
-	 LpNM9LAo+XZTTYG6zIE2H7tDHj+hKvnkY5TVW1VJw8VADUXcIAdMKitH1TKqM8fuia
-	 5keZo0MLYjWdA==
-Date: Tue, 29 Dec 2026 13:01:57 +0000
-To: Ping-Ke Shih <pkshih@realtek.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: linux-wireless@vger.kernel.org, kevin_yang@realtek.com, midimaxicraft@gmail.com
-Subject: Re: [PATCH rtw-next] wifi: rtw88: 8822c: fix DAC calibration path selection
-Message-ID: <1JyFgRjxGWJrUJa9LTeeFerxQ9xGs0Uxr09IrgA9LQ4XkQZZ_BNnIVdwd1EklReGZBLnxd3ObayDhkaprgQuz7lGfz0vXqxidx2RByYVMRM=@protonmail.com>
-In-Reply-To: <20261229055033.38349-1-pkshih@realtek.com>
-References: <20261229055033.38349-1-pkshih@realtek.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 26818457a6d62310e4d8a5e620ba9aaa182b0d6f
+	by smtp.kernel.org (Postfix) with ESMTPS id D5A6F1F000D9;
+	Tue, 29 Dec 2026 13:09:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798549747;
+	bh=lByr2kZ8kvTXvwE+lc8/nm895kfJ06IQu40ewBLuJnA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=RCjv/N6selh1sYEZ4ViljOCCFI9bMzLJi4FWwOLDH4r4jigk8MYBGw0VoLHjdG6Au
+	 4Uf74rCnFOm2yVLjKG6OFJ+KOEFK6Vi+cav0fUBWmX6Td93muWrVfctu9aO+WFCbOY
+	 FBeeii6nD0QcP1EVVvD1uhTPfXdIHEsPwHUOP/1nw3q5IOTyaYPJvNKzwYjuxuJEaP
+	 mC2AGSuEXGK6xgCAhR6paD7YQzU2RQFI4YRhj2tmdHWwBg/Nn2LG0koSmfeTNvHeXS
+	 kkfc4p2//Ts03/8rm0qtVKQCCFzl/5LQOw0CEoOp9/w3oqCEuOLLkCzb4X747A4asn
+	 6JFpSLqz5p7gw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 35585586B4;
+	Tue, 29 Dec 2026 13:09:06 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
+Subject: [PATCH rtw-next 0/5] wifi: rtw88: hw_scan fixes
+Date: Tue, 29 Dec 2026 16:09:04 +0300
+Message-Id: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,27 +83,62 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3JQQrCMBAF0KsMf90BE62NuYq4CHVqZxNlJphC6
+ d0F3/btcDEVR6YdJl91fVdkCgNhXkt9CesTmRBP8RpinNhaT4nXzj6Xyotu4jyO6Vxui0yhXDA
+ QPib/QKY7rHWusjU8juMHQ5CO7m8AAAA=
+X-Change-ID: 20261227-rtw88-hw-scan-fixes-5583a9fe71a4
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798549745; l=1475;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=OSGmmhqX9z3krcBAhorByhghhH9JrAe9d50UKXuV9bg=;
+ b=wRjcuEigYt0Ccc3Cg7ZpAVFCDJMOm/Arinle9U/A822mDBLvAe54F0GGHwSafpgtiSpiliIA4
+ QgzMjjlHO4XBK9n9appPqVktjqDXbeq5nFqfHyyGGR3rUmRyhCrfubn
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Reply-To: erenozen@protonmail.com
 
-On Tue, 29 Dec 2026 13:50:33 +0800, Ping-Ke Shih wrote:
-> The RTL8822C DAC (Digital-to-Analog Converter) calibration should select
-> which RF path to measure in registers 0x1c3c and 0x1b00. But with wrong
-> settings, path B measured for path A instead of itself. Hence, it failed
-> to converge and retried calibration up to max times when rtw_ops_start(),
-> and then RTNL is held over 1 second.
+Five fixes for scans that the firmware runs, tested on RTL8822CE with
+firmware 9.9.15.
 
-I see the same on another laptop with an RTL8822CE (Huawei MateBook 16,
-firmware 9.9.15, Fedora kernel 7.3.10).
+The bug in patch 1 needs the scan setup to fail while an AP is active, so
+I forced that in a modified driver. The others can be triggered with iw
+and wpa_supplicant. For patches 2 and 4 I read the registers through a
+debug parameter.
 
-Time for the first "ip link set wlp1s0 up" after loading the driver, 5
-runs each:
+I tested the same changes on 7.3.10. On rtw-next they are only built.
 
-  without the patch: 928 - 940 ms, median 928 ms
-  with the patch:    324 - 327 ms, median 325 ms
+The probe request leak that Luyao Bai is working on is not touched here:
+https://lore.kernel.org/linux-wireless/20261222215149.2691389-1-bailuyao1997@gmail.com/
 
-Later starts take about 194 ms with both. 5 GHz Wi-Fi still works normally
-with the patch.
+Claude Code helped me find these bugs and write the patches, the messages
+and the test scripts. I ran the tests on my laptop.
 
-Tested-by: Eren =C3=96zen <erenozen@protonmail.com> # RTL8822CE
+---
+Eren Özen (5):
+      wifi: rtw88: don't lose the hw_scan error while an AP is active
+      wifi: rtw88: turn the AP beacon back on after an aborted scan
+      wifi: rtw88: limit hw_scan to two SSIDs with 4-page probe requests
+      wifi: rtw88: stop a running scan before starting an AP
+      wifi: rtw88: keep receiving all beacons in monitor mode after a scan
+
+ drivers/net/wireless/realtek/rtw88/fw.c       | 7 ++++---
+ drivers/net/wireless/realtek/rtw88/mac80211.c | 4 ++++
+ drivers/net/wireless/realtek/rtw88/main.c     | 4 ++++
+ 3 files changed, 12 insertions(+), 3 deletions(-)
+---
+base-commit: f5a117028015ec3f135673e3c2584df4a1c9a238
+change-id: 20261227-rtw88-hw-scan-fixes-5583a9fe71a4
+
+Best regards,
+-- 
+Eren Özen <erenozen@protonmail.com>
+
 
