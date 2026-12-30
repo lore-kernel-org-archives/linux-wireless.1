@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668034;
-	b=blefsVqe3nj4znYa9axH3APBWeyzA18pUA9R0p3qF+4H7viPUaikp3hzW/4ago1+eN5b
-	 3WNSggJUihygpSnjwja/+cBMNUrwZW9ytw8JFHh96qfhkSxo8AcN1+B++vNeA1YeES2g0
-	 KjBflemJDk1FEzBjDLDL/ilYLLpdCxR0QGxreqaY5FK87dL1x/Uw3ZGgoF8TB/7SE0Os5
-	 teFR3+l//AL83v3tvN+1D9MpShvd/cdVcvqGVfSX/fkcaiUXcjzvJd23nM+ccmjkDqC1h
-	 HOTe9x0/sOc/xixHEYL7aDgGR7DY9F81aYb9aEGlavz5xuYeqCdX6zmuCdFgZw/yy7Q==
+	t=1798668032;
+	b=pFg6DLFhyCcNFQaPgkiz7TBP3qwNFI7xfmZZwyquBa7Oaal0bOBDFkos/+kMTs2XNp4g
+	 hQyQJFiqEZ3b4Ogj7E0GCg2JUnhTYzwMZJ2aKOhkxUq9lLHujT/v1HoGaiYRyq1okrTPS
+	 pgsfKNZ+YyE4BjtR0LfPDPINhnrg3mGIDK9vSiN3qnZpHIdMCPRSWAqxfLwUrUq+YOKwH
+	 UGdsvICGxpWpAna9MSr09cFfP5kl9PEGPUgeG1zkvKWlFnLhuv9IEo2toge2pgbYovWEu
+	 hPAlNsz0/FXFfyu5mdleNL8iX8fmHL9m/LrUGXoZrvidKAHunEkVwxWFqmq6WTjPcUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668032;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FqVyC5UYxCmNGdB7/tg6ExcYCIvjj1UcnsFVnOqiMOM=;
-	b=YU0FYgdM4seO/2zhaFTZkBumpK/q9jACV3sz2iPopyBKER3mGpBOA+USeRs5COxZXSYH
-	 CrGMATVEKwTX9SAlE1M2X1TOUwiOpQ2QooYls7jnCL0VK2oxWlekrPOdjsZSAhnpGAwQF
-	 i815AJ77fPdeBzh4iFqFcSVD4SecVtrtRYpaTSHJYpVibOGuvcKipXrmZTHeeUn1P9uon
-	 HAdQJPTg3i8le756D28Nm/YzVNkZ0jliGqpBYPIbhjzV+BtBNNFVQUz9uezRHys0dZAQS
-	 s/4wyKX1PC8DAF1THT4yxOCy6F5HS1yxeUYErc+a/MByWJh/1uQhyTCpeNEUyklgtmg==
+	bh=5zZcyzU2SKnb6gVv3yvcO/NRYAjmmjdKAbSHvtPz16E=;
+	b=VPdezdXQRT4JOiWZV06ccNGertKAW8v7So0a6dfmqudSNAWZ8502NnH1b14BA/ENf58P
+	 B/X7DHzChBtqaQiV5X+HXpu+IocuMxTaxqZLkm4/aBCRfBIXjHWCb+BMdzrNHSTRjyJhy
+	 PUeGKTqw0tkIfv62WM7iNJqx4OJLuKGdJqO+K+cMU6iBtqSmXHBmEfaZhw3OCrKw+qZ/2
+	 Ue8QTqLBLb7TnLGoQSwVVwSN+Mwj+JhGtBELozUxWZBSSsIq+Vksk48n09WlgWgCT696v
+	 WFIMW18qJ/TPU7sN5zWx6Qcfszqrifsw+U9ud0XYeuTVH/SHizOfZXijnRxLQ4F5RLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APxmCfDn;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cv0Na7hN;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A182606A6A0
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 22:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A182606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E3D606A699
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 22:00:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E3D606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APxmCfDn
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so3645240f8f.2
-        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 14:00:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cv0Na7hN
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso4637230f8f.2
+        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 14:00:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798668032; x=1799272832; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798668031; x=1799272831; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FqVyC5UYxCmNGdB7/tg6ExcYCIvjj1UcnsFVnOqiMOM=;
-        b=APxmCfDniRmFrkF5FRETpkFI6CF+Z6+EnM04wv7Xg6BlxJ1PBBDEP17TGALbpsQ+/j
-         wnDTjBXXZQXZqGtO5NhEFeYe7bsWYpsLao6VhhL66os1ggXSr/N9fKR647mtO5wAefG/
-         +J7oDmyMPh61Rsl5GVKQKB7dtPtS0f1x+vq/vBjkagZMySxbMWhJL+fIvO36rW2f5uO/
-         d5dZPX54qbSB5uiTREwSRnpuB6SQi/fDLlaLUedef+MaAoIuhVpZuD1Xnw8GrA/f4WwO
-         q8mJiFOrfwzypRBtJutsEZbcjCqLWM+d5PdB4NSHUs51pBBQfCOploDjT/XIMQEioMw1
-         oCeg==
+        bh=5zZcyzU2SKnb6gVv3yvcO/NRYAjmmjdKAbSHvtPz16E=;
+        b=cv0Na7hNdhaGEO/2Ud/b7vtzqh4qwlNibmw3/zP0K+/sNhj3OlBJ4C5VwXGXiwPPiw
+         HxHfQc1F6C3qx1nAXGNKNc4phgkrK5nTmsbUHCWtkRu2t0l6pnh9OdGLSghIW0rsZ0PP
+         A6wGvqoctYByVMzuOaZS6Jk9XXOfh+TVIa/bKVgOnAVvdN6FA3zBVTJsqDsS2GKeNWLO
+         YqgG1xtso2HfVDhtv5AcCmjsOvRDPD+XWxklBTZTuqfqd1s4v/tlrc5Nf8mO1/b+Gc8d
+         Nr9zPESF8TR6Jhm5ivK4XnZQzItfyElJfdHaotD05YQguSm4kID/aYaJ3CAy8PbyxHNx
+         jT9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798668032; x=1799272832;
+        d=1e100.net; s=20260707; t=1798668031; x=1799272831;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FqVyC5UYxCmNGdB7/tg6ExcYCIvjj1UcnsFVnOqiMOM=;
-        b=qz9MFg5ZHhmpuMZwwmYCcVG20OJVoZt0A0hfMLoK/e0DiUqjFeDoOX0l4EMxVlASqW
-         leGloavpB6qupGgR6OADbkFnhH+ZXUp6QgoMxrdabHRPIblcaGLWoAQH5tnNuDMOyH2U
-         mY5nPkjK++QHt+bOBezbhiCTmgW8/T7meEAgyx2oPkmaGDfsSC06jCxHNAuy8YSfVOrr
-         9qKXLPkFuimmKYQQpMgcUHuMTaPKoEmnsNtkNgxR1jYXzfYrpV5i2n6+vTlzCKSDLq9u
-         wgbzeYkxxJJUX6mxobrLK8HXpbDgCVHFRy+xi2NIe+jnMCsNdzRIp8wyA1XBNdbXu3xO
-         Hc8w==
-X-Forwarded-Encrypted: i=1; AL+hErGuyFCPAwB2xKryumTOAdjiaJsv60BzVvz0kJYq9zJ6wm/YV8kMRsSSnxrdrUeExGjNBwwmv+td0ICyI3R3VA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXiR+TdpRP751jtueOen7tvOwMqNMO6l3tut+R3aFwothxvZvv
-	u9LtdVDV8sSZs5JVLbSZ5iOQ2a/TdTznxulSdTRchcU17W5WTegAR60d
-X-Gm-Gg: AZFdTZcTynbK8WY/kxeo6/bNz1aX6nnD3dp3cDeLVchaai/1MxddpXbsYoF55/ERBZE
-	XdDG2qsiXZs4L+rkEd2hEvgcQ33FRx3JDItNujPlK7jQjJ5TYKvSc3UGcWcX7uLqtWtd0aUS/tz
-	/++vGZ30QyYI2xhqud+wXNRKpHJbIue5YFlsB8eM76UoqwnCAOythPdXnrbYy9Q52eydRt8YPpS
-	jTetIWokJF8zeHwgmCc7apGYU0el0XjNLflyyWPk9izLiEdowMmAnH83711+6PBgnS1EcVP5Vg7
-	AVZsdFm7DbTCaQfEzJ+lHR4ZSQFAoQbyVvlbgynPBk+pswJoIi2Rh1FXncGy0XnR8yFhOB447Ln
-	h4mtfajqQDIzb1fWr0Tu+recmPl6ByES8V9M8Wd8cR7816vekoxsTi9DG7AqcpOS2MiZc5ZsyYk
-	athosSenxTNAq41fmD5W9hJJLCCzBOVfpLd9wHoqrRVc2uzrZ+tXKaOtEcWW2XvK5QVmcjVaDp1
-	XNhK9ibdmPfJFyHp4cc8rpLG/65rNmBi7LML4/mnyXT3+qvHj65DF5zL25Qny+RDjUoEC08HJnk
-	yQmid/og+tlv5kHF1RRCqwvtyMyI0+hqsrdU2FddvEyLVn0NKFZJ+MCR
-X-Received: by 2002:a05:6000:4510:b0:4f1:53c1:2c8f with SMTP id ffacd0b85a97d-4f153c13119mr21122204f8f.8.1798668032298;
-        Wed, 30 Dec 2026 14:00:32 -0800 (PST)
+        bh=5zZcyzU2SKnb6gVv3yvcO/NRYAjmmjdKAbSHvtPz16E=;
+        b=YwW0vYdynNbGVV1DReTzs+mgS15x92IuRM18GSacYC0D1x0ff9UfWrjjdbumz0LHt/
+         ZWpnCG5GSw503thhfsNHlHYle8ky+nxH18nPtVIhEBzoIKtDWIwcANoSdtvHcQO+t8D3
+         66In1HeTOxFIwEAV5eOlEMhyjAtF95xfyMv2JJUWM3pxNG6l3WThlEFWAQASNkIPUS+V
+         EjkfIAtP2/fxPabu14ygaPdjKCPPzcEkUOKb147Yuu6WP/K+YDjf/YnK69ATxiD2ew5Q
+         ifdgm6Cq+kBcNzvXflN8FnqBrdHykSAVxFV9PfeOuj+JLmZhOdMb+niuWKuMkLlNh46M
+         ZX3A==
+X-Forwarded-Encrypted: i=1; AL+hErEILy0bXYf5TzIbr/Jw9lPlelQEBlyXoo2+mdxlThCIj1vtvH1b2Zfn23S0kXBWJfRgpSzrCy0kUBiR1cWsSQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGEMEkFo+Rud87m6MrWO3dmvZjPNy7iT57/y3n9kA1kYgtIthvZ
+	cMwBy4PY/QrXRXvcHxwDIPLTTZLPAA7GmkHY6ANLLL9qMAHjKSBF7Dwb
+X-Gm-Gg: AZFdTZdEHwjlbTZN9sXDjSRn01Il8o4XPHBYZYllqKBdxvNB3hHWlppGZAYgD8Ls/vI
+	yQQx53Z7qz/m217QYsO2hZI8o7pG3GYrQ8+f7pkFW7ndP/lcneb94y62OQ2jjeQEPVMvbli0sCY
+	G/bjovHWXvSLhcgYTGjcR1fa6GdRX3CJPTpRBzwbDNjiWJMerMmnw0a4HW1pjZsY5d3VQhR5y2w
+	7ON2lH+YstY2Yo0NR/+uIyZffZL9CrOdxv7ZMEajz+JwexmK78X/LwFENL1se5/J5S9+kOMVZbq
+	/952VSgTy8od4BC1cSQhAi6emLNMgAjyp0DAnDL+5vdY9N1TECnWXZ1eypk/HZ6Iu5OaRDlANGG
+	bWu6bzmeYLmP/oBzuB6S+QGuvfAMrZWP3XbnnSgH2CxTkrPoqBEaPg3To5M7S9hLXDOSaZLYeEp
+	URgOnGBsfjh4V6zf4HkjtcE4JIHeZzTbrECZo7S6GQnjKz8NHjRJxUFIkxCurFCqCBDJmZ9tHZa
+	1YIa8xLL2EYw0iY8tHNkMUNMUNdmFg3ahMCXFJi6Gh2SwXAXSCrEUvdg+1SasG5XIsYgnQFy3Gi
+	q9XeSfspdAmE2WJgLgUa8bupQThianGYI+lDuxiiXrojOM4eUN/6LmSbVfTCzVTN9Q8sZq7tUGx
+	r5Q==
+X-Received: by 2002:a5d:6608:0:b0:4a6:bc53:246b with SMTP id ffacd0b85a97d-4f00dc052a4mr36195439f8f.30.1798668030610;
+        Wed, 30 Dec 2026 14:00:30 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm73525805f8f.9.2026.12.30.14.00.30
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm73525805f8f.9.2026.12.30.14.00.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:00:31 -0800 (PST)
+        Wed, 30 Dec 2026 14:00:29 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 Cc: Brooke Basile <brookebasile@gmail.com>,
@@ -86,9 +87,9 @@ Cc: Brooke Basile <brookebasile@gmail.com>,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH ath-next 3/3] wifi: ath9k: hif_usb: do not leave the device with half a TX frame
-Date: Wed, 30 Dec 2026 23:00:24 +0100
-Message-ID: <20261230220024.3867650-4-mehmet.fide@gmail.com>
+Subject: [PATCH ath-next 2/3] wifi: ath9k: hif_usb: keep the TX buffers of cancelled URBs
+Date: Wed, 30 Dec 2026 23:00:23 +0100
+Message-ID: <20261230220024.3867650-3-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261230220024.3867650-1-mehmet.fide@gmail.com>
 References: <20261230220024.3867650-1-mehmet.fide@gmail.com>
@@ -105,147 +106,68 @@ Content-Transfer-Encoding: 8bit
 
 From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-hif_usb_stop() kills the TX URB in flight in the middle of a frame of
-the stream. The device takes the first bytes of the next transfer as
-the rest of that frame, so the first frame after a channel change is
-lost without a TX status, its skb is held for the three seconds of the
-TX timeout and a TCP flow pauses for two to three seconds.
+Since commit 03fb92a432ea ("ath9k: hif_usb: fix race condition between
+usb_get_urb() and usb_kill_anchored_urbs()") hif_usb_stop() frees each
+TX buffer whose URB is pending. The eight buffers are allocated at probe
+only and hif_usb_stop() runs at every channel change and chip reset, so
+under traffic the pool runs empty and no data frame is sent any more,
+while beacons and management frames, which use their own URBs, still
+are.
 
-Let the URBs in flight finish before they are killed and send the rest
-of a frame that was cut all the same before TX is started again.
+Only cancel the URBs; their completion handler puts the buffers back.
 
-Fixes: ff8f59b5bbdf ("ath9k_htc: Handle pending URBs properly")
+Fixes: 03fb92a432ea ("ath9k: hif_usb: fix race condition between usb_get_urb() and usb_kill_anchored_urbs()")
+Cc: stable@vger.kernel.org
 Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 ---
 
 Notes:
-    Same test: with 1/3 and 2/3 the flow paused for 2 to 2.5 s after 5 of
-    70 channel switches, with this patch after none of 70.
+    AR9271 access point, firmware 1.4.0, TCP flow to a station, hostapd
+    switching between channels 1, 6 and 11 every 33 s; ath9k of this
+    branch built for a 7.3 kernel:
+    
+      ath-next       data stops at switch 10 of 25 and stays off
+      with 1/3, 2/3  data runs through 70 switches
 
- drivers/net/wireless/ath/ath9k/hif_usb.c | 47 ++++++++++++++++++++++--
- drivers/net/wireless/ath/ath9k/hif_usb.h |  3 ++
- 2 files changed, 47 insertions(+), 3 deletions(-)
+ drivers/net/wireless/ath/ath9k/hif_usb.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
-index e71a9d2aac1a..e01ef1df5c0d 100644
+index 9e73efcfc24d..e71a9d2aac1a 100644
 --- a/drivers/net/wireless/ath/ath9k/hif_usb.c
 +++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
-@@ -258,6 +258,25 @@ static inline void ath9k_skb_queue_complete(struct hif_device_usb *hif_dev,
- 	}
- }
- 
-+/* The device still waits for the rest of the frame this transfer ends in */
-+static void hif_usb_tx_cut(struct hif_device_usb *hif_dev,
-+			   struct tx_buf *tx_buf, u32 sent)
-+{
-+	struct sk_buff *skb;
-+	u32 start = 0, end;
-+
-+	skb_queue_walk(&tx_buf->skb_queue, skb) {
-+		end = min_t(u32, start + round_up(skb->len + 4, 4),
-+			    tx_buf->len);
-+		if (sent > start && sent < end) {
-+			hif_dev->tx.cut_buf = tx_buf->buf + sent;
-+			hif_dev->tx.cut_len = end - sent;
-+			return;
-+		}
-+		start += round_up(skb->len + 4, 4);
-+	}
-+}
-+
- static void hif_usb_tx_cb(struct urb *urb)
- {
- 	struct tx_buf *tx_buf = urb->context;
-@@ -288,6 +307,8 @@ static void hif_usb_tx_cb(struct urb *urb)
- 			ath9k_skb_queue_purge(hif_dev, &tx_buf->skb_queue);
- 			return;
- 		}
-+		if (hif_dev->tx.flags & HIF_USB_TX_STOP)
-+			hif_usb_tx_cut(hif_dev, tx_buf, urb->actual_length);
- 		spin_unlock(&hif_dev->tx.tx_lock);
- 
- 		break;
-@@ -434,6 +455,14 @@ static void hif_usb_start(void *hif_handle)
- 
- 	hif_dev->flags |= HIF_USB_START;
- 
-+	if (hif_dev->tx.cut_len) {
-+		usb_bulk_msg(hif_dev->udev,
-+			     usb_sndbulkpipe(hif_dev->udev, USB_WLAN_TX_PIPE),
-+			     hif_dev->tx.cut_buf, hif_dev->tx.cut_len, NULL,
-+			     100);
-+		hif_dev->tx.cut_len = 0;
-+	}
-+
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	hif_dev->tx.flags &= ~HIF_USB_TX_STOP;
- 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
-@@ -441,10 +470,12 @@ static void hif_usb_start(void *hif_handle)
- 
+@@ -442,8 +442,9 @@ static void hif_usb_start(void *hif_handle)
  static void hif_usb_stop(void *hif_handle)
  {
-+	unsigned long end = jiffies + msecs_to_jiffies(HIF_USB_TX_STOP_WAIT);
  	struct hif_device_usb *hif_dev = hif_handle;
- 	struct tx_buf *tx_buf;
+-	struct tx_buf *tx_buf = NULL, *tx_buf_tmp = NULL;
++	struct tx_buf *tx_buf;
  	unsigned long flags;
- 	struct urb *urb;
-+	bool pending;
++	struct urb *urb;
  
  	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
  	ath9k_skb_queue_complete(hif_dev, &hif_dev->tx.tx_skb_queue, false);
-@@ -452,11 +483,20 @@ static void hif_usb_stop(void *hif_handle)
- 	hif_dev->tx.flags |= HIF_USB_TX_STOP;
- 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
+@@ -453,14 +454,13 @@ static void hif_usb_stop(void *hif_handle)
  
--	/* The pending URBs have to be canceled. */
-+	/* A URB that is killed in flight ends in the middle of a frame. */
-+	do {
-+		spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
-+		pending = !list_empty(&hif_dev->tx.tx_pending);
-+		spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
-+		if (pending)
-+			usleep_range(500, 1000);
-+	} while (pending && time_before(jiffies, end));
-+
-+	/* The pending URBs have to be canceled, the one in flight last. */
+ 	/* The pending URBs have to be canceled. */
  	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	while (!list_empty(&hif_dev->tx.tx_pending)) {
--		tx_buf = list_first_entry(&hif_dev->tx.tx_pending,
--					  struct tx_buf, list);
-+		tx_buf = list_last_entry(&hif_dev->tx.tx_pending,
-+					 struct tx_buf, list);
- 		urb = usb_get_urb(tx_buf->urb);
+-	list_for_each_entry_safe(tx_buf, tx_buf_tmp,
+-				 &hif_dev->tx.tx_pending, list) {
+-		usb_get_urb(tx_buf->urb);
++	while (!list_empty(&hif_dev->tx.tx_pending)) {
++		tx_buf = list_first_entry(&hif_dev->tx.tx_pending,
++					  struct tx_buf, list);
++		urb = usb_get_urb(tx_buf->urb);
  		spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
- 		usb_kill_urb(urb);
-@@ -822,6 +862,7 @@ static void ath9k_hif_usb_dealloc_tx_urbs(struct hif_device_usb *hif_dev)
- 
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	hif_dev->tx.flags |= HIF_USB_TX_FLUSH;
-+	hif_dev->tx.cut_len = 0;
+-		usb_kill_urb(tx_buf->urb);
+-		list_del(&tx_buf->list);
+-		usb_free_urb(tx_buf->urb);
+-		kfree(tx_buf);
++		usb_kill_urb(urb);
++		usb_put_urb(urb);
+ 		spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
+ 	}
  	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
- 
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
-diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.h b/drivers/net/wireless/ath/ath9k/hif_usb.h
-index b3e7b0fb54b8..7b75172f8dc5 100644
---- a/drivers/net/wireless/ath/ath9k/hif_usb.h
-+++ b/drivers/net/wireless/ath/ath9k/hif_usb.h
-@@ -55,6 +55,7 @@ extern int htc_use_dev_fw;
- #define MAX_TX_BUF_NUM  256
- #define MAX_TX_BUF_SIZE 32768
- #define MAX_TX_AGGR_NUM 20
-+#define HIF_USB_TX_STOP_WAIT 200 /* ms */
- 
- #define MAX_RX_URB_NUM  8
- #define MAX_RX_BUF_SIZE 16384
-@@ -102,6 +103,8 @@ struct hif_usb_tx {
- 	struct list_head tx_buf;
- 	struct list_head tx_pending;
- 	spinlock_t tx_lock;
-+	u8 *cut_buf;
-+	u32 cut_len;
- };
- 
- struct cmd_buf {
 -- 
 2.56.0
 
