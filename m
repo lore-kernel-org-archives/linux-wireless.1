@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798619716;
-	b=XQGEhG2Xgtv7c2yfAVIITL1FgZZIjOQubUCPimV+NfJkVwn3C2nkqIrD8kRZNaQ1lTVc
-	 2jLONOJ9z7i444uSAoISFhJnrSjIuvjnnKoLw1Ar/hXwgOcM1SOSa67OxJQ8RzvFlncyx
-	 iOyRARh8zLnpFUlo71+aKPgQLucJYg54cB2oRt13sbp1cZVBKZo2x1OCkElMkljMwz0CW
-	 twOahK33hLS/d30iVuweDT1Se+kXtdz3KtwnTd50z8h8cFsmy1yqbAWP/u4MbXL3uxXxf
-	 OucalWz59+cp7GfuUb/aGGF25NMddcL0lD9yYIJbeFahZAvxdIvYXjIa4nNp0S7iGOw==
+	t=1798619718;
+	b=Qg6F4wMfyGyBy5GWMQJp8KjOE8MugDNStyckEXnJjhsyAv/ptYjYbXIVpLA9ZGmndoSw
+	 lF8jhz9C/1dWz9nHMTGSpaOVWw5hRukpxAUgseAbmqzj5PUWt5Bgjln/my1mWAFASJY2R
+	 TNZaeApujexZ1Z0CWow26jOVhAlr98mx8728oSR8/Q8JEd+1sxp2jUKgcc/bOHUatjSKB
+	 iXLx7W3VT0DBYr8xGib5s4bPbiA6DK3FRDLDT4WnSeiRFfRNKlyynofudmZP/k04dp0VW
+	 9l2SKJZ3XoBpy/xEZfoTJdqvJgEA62Bgv/MsIsJGQbAT6i22ZcsvcZRLJ5ZFF2LGxng==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619718;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=59MxCz1pJzPuDKMBw4udtUdt9Jz3ctwndFZ9KHtEIB4=;
-	b=T3wJI9Ol9DFaiiD4umk9Plf3uIiEctQtTwKJvc/M+Lv+4Nhlv08YPuQ/hqlth8ZQOsNw
-	 coIXlaYrHCpoMtaUaAJCm3zealM57Rfk4gkSOs6h5ospH0vQK168m11VtQkamjgN6LHN5
-	 er2g341JCnOooeah9B55HNHnLsYEZRHU7oZdkuqJT+HsxYS49fZF43pPKrSUGHJn0ZoXz
-	 Mb40Vyl9Fg1Vg6u5aPtUJCbjsHhwg3TlQH5C0jeTQ5mnKTxpoFGFP//HyGv/HLXmlQ3qk
-	 IN2UCGRucLRREaa5BwX5ikhvo2Jf8fYXQmqbs0a0Mk8HVfMrFIfDOC4sTGQF9wAs1Cw==
+	bh=BAFDNuxdRfdTpBJV7haOQi9+4mPJ5Sg2tOecp6zJDH8=;
+	b=X8GIYxc4r9HscY1OMlx8bkApwk+lYCVDJWpIMldfOMDQgq+30UN385gu8VXuxWd+XrUo
+	 xgaaiqheqhbr/xxKMCgrox0xwhI6weCzV597bMALA+f6JBYSu5cTNh60ULhiPReSx9hel
+	 BNaeV3f19nEDw+YksuN0rqbENYeX5mFrKXMbnoO8xo5zsLZKXQNFDthPfuWSNIyYnomrQ
+	 vkutlRkpzaTqYCfkzztZ1FIauhqyroFeRONqr/LrAEZ/sbijaiKoxq2io4w2WSsEA+5LW
+	 +LX0REc/p2RYGUJSKJbz4TK9YNDEZRqvmSIRB0seSb5jJunlRAG3Bx6rFYAQVIO9QTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Anr1D3Uu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZvQUV0p;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE648606A686
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 08:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484AD606A686
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 08:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Anr1D3Uu
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZvQUV0p
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798619716;
-	b=o2qEJZBXQCE2RGTD5rBNh3oPfMAjPHrYfw01qORmj2CZCDRzVpkKMS/EUDCavbgEJEId
-	 Xy9zKEywK4MRnW+M+zEWzmstFAlVtfuKmvVLt9OI8TQkZAe/XOOGOaEQF2b3kGtQr8mlQ
-	 vBbwjJoJ3HUqKsvuoeiKRY0M1DG8qBsNOYHzSZMgBjK1NMXXsmLsqTb6W3RNKE/dWoGxe
-	 r3aawtwzT7bn7p93Ev0nWvBHud0+Uj+9KGPwGe2pseZofLW88YBPEd3zqoqTakDEVPxmw
-	 qL85bQAtMFEnCejzxKSSjOs4YpHmxGNshFL/xMr7f1sXy3sW9ozUMzyB+qlnAD2R5Lg==
+	t=1798619717;
+	b=ZUOZYsoOYpCY4m+Nti7dI9VEuECrMkNN7+Vqirw8+uu7lC3nN6ee5rRXmZ2b5l1NgaPL
+	 mGwxvNfKIKouu0jhf1V31GqEcMDhvEvznhonJO77ZYHQ7SKcpPH2J1jEpX/oIJzusvzmL
+	 l9DuMAW+tY5EyEAgkrNbE9S1L8Tm84Gq3EwQtb/EnbGmheBkxHb+lWZ+MKleZ4b//unUV
+	 2h0LIoBCbgTcbFYR7vqpCQFnUTqAMXSESgDwiHHbt24wPAr+ybnXCMiJSahAZHLPt/hn9
+	 hbl9XunFP6a65/IvU5VaJcYKX1RyMMNfU3LQwV+eX2oaZDWgWMZUXKY0FB7R/0O4vGg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798619716;
+	c=relaxed/relaxed; t=1798619717;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=59MxCz1pJzPuDKMBw4udtUdt9Jz3ctwndFZ9KHtEIB4=;
-	b=JersUG7Wl6JydWJWo+45AvSyJnbk9Zjzq6SoIbGwJqXh80OZU9KRjtACl35slyKr8YOA
-	 7ya4bqDzmU6RpEB3+wkp1ZbNDKC7yMz8LCcR52BE3bDn01p0uZgkPyy4ixkWQpEHvl68F
-	 4Afc8TWVSIieSbQjRzti0nRNUJmMs1jwfs8TIoM4yIkONMxDJmnQf6lrrGWVSTh5nV4ze
-	 kQX7Hqr1amdIfXfWSVu93nvfMbJaa/U8+ZnSj+h+y2VpezaptbwP4v4VD3r7ZkIuLQqjU
-	 V+1vPZsmMbzGQh0ZDZIDCccl51cFDYrwhFd/8jR6K+cNH8Q4VxvwCsCvX/yko6uqR2Q==
+	bh=BAFDNuxdRfdTpBJV7haOQi9+4mPJ5Sg2tOecp6zJDH8=;
+	b=y7NanMn48NZFnFMmc1mFrpyP1TgXsN//AUc1ZyWt5dFPb5gjXvoyo74aC8eN60Ges1XW
+	 VY0WcBSNk/F5OR639J2fGpFmp988LRuMy6X8GhCw8BZFfT4svoxzLRaum/PqIUDrTxdjA
+	 9U24Wo9erlkK6onzXnnlQAnfBSOvZ4rs+AzfyoHRLVSOKyCSR2pol3Pk7i+XfJ4DAuqMl
+	 2oQT471C9pQBEh0H9W07DYi8Z0A10XJNo3f+uxXVSQcm0GNbgF6NoR03vLPqZm2APmo+D
+	 Ui2LF+o4VVSMg5ecS9bECg+BGKOnXre9haYyIgHi2a4Feutt6RI9eSg+8GHc3kfOMCg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 24B481F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5F9891F000E4;
 	Wed, 30 Dec 2026 08:35:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798619716;
-	bh=59MxCz1pJzPuDKMBw4udtUdt9Jz3ctwndFZ9KHtEIB4=;
+	s=k20260515; t=1798619717;
+	bh=BAFDNuxdRfdTpBJV7haOQi9+4mPJ5Sg2tOecp6zJDH8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Anr1D3UuSQ7E3gxMUOzXUbmKc8qB5fhVoJKLR7jU5eljhwkTnstd0udV/bhHxq5s7
-	 R2KJgIwbY4/UE5smxs6z4sN/+LYJ2Uc3x5bckyKejmaJdi3WPfMATCg0KWJF4SLNtb
-	 Ks9NsGcdwpzca4ISg78riz6qTzBuF2mzolItHqeswr1mUkBEh/NQi2ezU+pcevRmFz
-	 iAgmn7pYduhDSYdJGRlq5w9yuvuPK23cH9Y58Ghi29bbblszBVzVj5EakkI1EVsUBu
-	 8Uicd4h8DnAEJ0bNfC8lfl0SUtNTQzDpLtgRRV8TggUwVdqIQMeOAqBdK1yX7p+cp4
-	 lE/y0o/pIkgsQ==
+	b=JZvQUV0p/nkjgfEKP05yZ/INmkIiQEltS0IrSNqz8+041r7vRstVvPrllqhreLGqI
+	 xMt27rNhwHH5EcZwK/VFTVdTiOHJtVrwQZe2wKvpXgv0CFuoPsYK7bF1sKBvX2p2HF
+	 rJHLzjOYjxaJbZzRIeRduodV0YJ4wwRwaK3GkE8fSWJCTUBM22GJbvwtrLxvPLjrtd
+	 pdEvSsn1Z0mQuwrUFRHBDgczhwnlPtNqKqYGAgaKvvCcOntiaTgw5kiyqO/bDelrHK
+	 ljWP4nqZhdMLlUtOBRy927q0Xng/wjirxmi40he6DaEK9EYXPIijMF6oGWvyIWS2ox
+	 f8mfG+cy1jb2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AAF4758A68;
+	by lkml.kernel.org (Postfix) with ESMTP id E586158A69;
 	Wed, 30 Dec 2026 08:35:15 +0000 (UTC)
 From: Maoyi Xie via B4 Relay <devnull+maoyixie.tju.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 16:35:15 +0800
-Subject: [PATCH iwlwifi-next 1/2] wifi: iwlwifi: fw: avoid u32 overflow in
- the RXF dump size
+Date: Wed, 30 Dec 2026 16:35:16 +0800
+Subject: [PATCH iwlwifi-next 2/2] wifi: iwlwifi: fw: avoid u32 overflow in
+ the TXF dump size
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,17 +84,17 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-iwlwifi-fw-dump-size-overflow-v1-1-d664d52b117e@gmail.com>
+Message-Id: <20261230-iwlwifi-fw-dump-size-overflow-v1-2-d664d52b117e@gmail.com>
 References: <20261230-iwlwifi-fw-dump-size-overflow-v1-0-d664d52b117e@gmail.com>
 In-Reply-To: <20261230-iwlwifi-fw-dump-size-overflow-v1-0-d664d52b117e@gmail.com>
 To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Cc: Maoyi Xie <maoyixie.tju@gmail.com>, linux-wireless@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798619714; l=1312;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798619714; l=1808;
  i=maoyixie.tju@gmail.com; s=20261205; h=from:subject:message-id;
- bh=FTS8tsWvnxuVdk36/u+Rs3333q/qd+tBds7N/dWLVe0=;
- b=HODflLUw/2YRalg7Z3YVDvrPr82y4AwkTdSvrCQXNmaI8NBM8YCgRkXXc2BJ99ys8r3sis4n1
- tv+cXJ8ytq/COUp4DzLuqDRkPF+0nQMFEH7aObBu17V/hndbhAPUTRb
+ bh=8iwaN9F9C2n3covEuHHSJ6ZFQPen0lJS7Ukdqtz+IRU=;
+ b=jWSFKI5ZY4vp4lVypHrbSEWZtmfBehAkah+bO/KC7/Mto9etR9pPsHD2HLkuM1jrBvXdDj85E
+ kDrWmS8CKZ4DzLuGYY+PDIAG89N/vWNKARtuAAlBFUVTEb18xJ1jTKm
 X-Developer-Key: i=maoyixie.tju@gmail.com; a=ed25519;
  pk=ydzJ0f1uQvj5L6EhJ06HNQgqdJc9AbK3VpVFt+TW8R8=
 X-Endpoint-Received: by B4 Relay for maoyixie.tju@gmail.com/20261205 with
@@ -105,39 +105,55 @@ Content-Transfer-Encoding: 7bit
 
 From: Maoyi Xie <maoyixie.tju@gmail.com>
 
-iwl_dump_ini_rxf_get_size() adds the firmware's RX FIFO size to the
-region size in u32. A FIFO size close to 4 GiB wraps the sum. The dump
-buffer is then too small, and iwl_dump_ini_rxf_iter() writes past its
-end.
+iwl_dump_ini_txf_get_size() adds the TX FIFO sizes from the firmware
+to the region size in u32. Sizes that add up to 4 GiB or more wrap the
+sum. The dump buffer is then too small, and iwl_dump_ini_txf_iter()
+writes past its end. A sum that wraps to exactly 0 also restarts the
+FIFO iteration, so the loop never ends.
 
-Check the sum with check_add_overflow() and skip the region on overflow,
-as commit 56fe437aef2d ("wifi: iwlwifi: fw: fix integer overflow in INI
-dump size calc") did for three other handlers.
+Check each addition with check_add_overflow() and skip the region on
+overflow, as for the RXF region.
 
-Found with a CodeQL-based static analysis tool. Reproduced in a
-userspace harness under AddressSanitizer. Not tested on hardware.
+Noticed during an LLM-assisted review. Reproduced in a userspace
+harness under AddressSanitizer. Not tested on hardware.
 
 Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
 ---
 I used an LLM to help write the harness and this patch.
 ---
- drivers/net/wireless/intel/iwlwifi/fw/dbg.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/fw/dbg.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-index af27df41b66b..3f5143e5510d 100644
+index 3f5143e5510d..1b6e63bce548 100644
 --- a/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
 +++ b/drivers/net/wireless/intel/iwlwifi/fw/dbg.c
-@@ -1213,7 +1213,8 @@ static u32 iwl_dump_ini_rxf_get_size(struct iwl_fw_runtime *fwrt,
- 		return size;
+@@ -1188,15 +1188,21 @@ static u32 iwl_dump_ini_txf_get_size(struct iwl_fw_runtime *fwrt,
+ 		       sizeof(struct iwl_fw_ini_error_dump_register);
  
- 	iwl_ini_get_rxf_data(fwrt, reg_data, &rx_data);
--	size += rx_data.size;
-+	if (check_add_overflow(size, rx_data.size, &size))
+ 	while (iwl_ini_txf_iter(fwrt, reg_data, size)) {
+-		size += fifo_hdr;
+-		if (!reg->fifos.hdr_only)
+-			size += iter->fifo_size;
++		if (check_add_overflow(size, fifo_hdr, &size))
++			return 0;
++		if (!reg->fifos.hdr_only &&
++		    check_add_overflow(size, iter->fifo_size, &size))
++			return 0;
+ 	}
+ 
+ 	if (!size)
+ 		return 0;
+ 
+-	return size + sizeof(struct iwl_fw_ini_error_dump);
++	if (check_add_overflow(size, (u32)sizeof(struct iwl_fw_ini_error_dump),
++			       &size))
 +		return 0;
- 
- 	return size;
++
++	return size;
  }
+ 
+ static u32 iwl_dump_ini_rxf_get_size(struct iwl_fw_runtime *fwrt,
 
 -- 
 2.34.1
