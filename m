@@ -1,51 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.149.83.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637890;
-	b=Vnhu9Yj2NXNDZB2uiN+V1D+vSQVzz2X1d9q3Oii5MzbjtHg0x5l4WTs/p5GCwjOfQvTf
-	 UvX2ktC6FUGggdWHDt6f9XHr4FN+1pIeu1Tk4hk6hVSEylmXLtvEDQtEbKujdH0vlmslx
-	 b0GaV16qL6/CXAIeQ9wLZuTuzIViqVSm0Bp+wK+mkun9RRGuX/5AhCo1YhJ56YJRRS0JG
-	 6fc0n+LuSAiSzQ082/bbcYCSIBa7FsqQtrqKKavDCUvO2UALeXK7N2wf0syUGb5vqnOQJ
-	 cSJjLP4wVWneDR1CBVHoWPWK3Ei2r9qfbCzxhGHr8bI3gS5F1Nwp6vchBYPC8GqvhWg==
+	t=1798639606;
+	b=g8rSdSWKaVPRGp755PVgCaar4hzrJE7d1cQU4MmdIemgQ6IQP2uF7PUprwWleJbRBI1B
+	 tm6r8PtjtVecbjx773QTz5JwbogmzFu4n0h1EBXiE3EulQafkuogYffvfPe6WaYN0Un3O
+	 +gHuBWmPmE0DeVPxqw2OU2L2cqOghR4mPsoix/uMcKAeKfcBUvM/sZfbyxD5FkVtkWXNf
+	 gVCVUiYeW38POXJc3usTC76SuvD48DsPxwInPpkWwkzAKNqEX0dDfwK2fR/ylSm13mI5y
+	 9P89wn1KPSPvAEQaLpzZ++P2FgPP/6VuYbXmhXJEoy3ugjBSJ9aFyjDnFRHUwce6puw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637890;
-	h=DMARC-Filter:X-EHLO:X-David-Sender-Ip:X-David-Authenticated-Sender:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=RFTD3mUGHOYP/+kvWtgr1HwHgpdAm9phbhp5Wb63GyQ=;
-	b=P1kJegDycyv7bCfeTjZueIN7yH7WAtDZFeGxJdCbr1/T3FNuMomuUU9s08kesOiAaE9C
-	 LQoxgHqiNmahVVcUBCU/yihAU4vhGyvi6zHshNvmANoS/Yq4jteYpljsrqSjXhNscVnwP
-	 Z9VOWwn85CPkKFjtaQv/wU5aUYwdJXePz5jlsS0eSxKHFYN13v10Oiyn2VSs6Lp3HE1Zh
-	 XvSnABBNnrmZS1wHh//DUgLOofAAA2I3c/KpOhMRcKGKUjclIKIgQGHsgWMuyRKXiAn6v
-	 JqaXrWPIxfO5jmaBx4hV0wdXED2sJcIM5oyphA8kxF9n+Ry9DjhWWRskKbepQkARc1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639606;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9LGnQThKD6HZZhFrapnDHksyrR/O4DnzI4vVSFoBimE=;
+	b=ZRNr3BVbGOiGf/Xgd0USDYP9Vvr80PwuLyqQPMCFkpNFIU+h/25tJ090OieNPp4OD9bs
+	 ZrhsKuC457D4b6YhV/xPFPZSpelq6OqsrN3pc5QDqLW8j2kLhPhcUO001z1Cpg5bYm2th
+	 fCcWb2mmU4oiAA7x0jJ50ZdjqGzZbcojSTHuGsLqQP4lNv6qlrKo0YErTgeF5ksSp4LJf
+	 yx4fdjabxGziTP7ZCw5tm7F6YXRU66Q5X1N6tNnkkWbteosqdJXzkLl5GPxFC4CjuM9NF
+	 hK/w2LR2FBU2jfXpEMTxPuXOSXwZHckqcuI2mHxb0ACQFQOVNCBv/2fWu7UjVQAayvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hertz.st;
-	spf=pass smtp.mailfrom=hertz.st;
-	arc=none smtp.remote-ip=80.149.83.69
-Received: from mail.hertznet.de (mail.hertznet.de [80.149.83.69])
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=mnCjRJbY;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80EC2606A683
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 13:38:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80EC2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hertz.st
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hertz.st
-X-EHLO:localhost.localdomain
-X-David-Sender-Ip:10.1.1.254
-X-David-Authenticated-Sender:1
-Received: from localhost.localdomain [10.1.1.254] by mail.hertznet.de with Postman by Tobit.Software (0751.4649434C4547474D4F51) (TLS (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256));
- 30 Dec 2026 13:38:00 UT
-From: Sancho Dauskardt <sda@hertz.st>
-To: pkshih@realtek.com
-Cc: linux-wireless@vger.kernel.org,
-	andre.lintelmann@hertz.st,
-	arno.willig@hertz.st
-Subject: [PATCH rtw-next 2/2] wifi: rtlwifi: rtl8192c: fix poor RX after AP start
-Date: Wed, 30 Dec 2026 14:37:45 +0100
-Message-ID: <20261230133745.18193-2-sda@hertz.st>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261230133745.18193-1-sda@hertz.st>
-References: <20261230133745.18193-1-sda@hertz.st>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733B0606A31F;
+	Wed, 30 Dec 2026 14:06:45 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=mnCjRJbY
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=Content-Transfer-Encoding:MIME-Version:
+	Message-ID:Date:Subject:Cc:To:From:Content-Type:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-To:Resent-Cc:
+	Resent-Message-ID:In-Reply-To:References;
+	bh=9LGnQThKD6HZZhFrapnDHksyrR/O4DnzI4vVSFoBimE=; t=1798639605; x=1799849205; 
+	b=mnCjRJbYuH5vkdAoEiTHiqRtchl3p1CzOBGgClglqPe+vTPOoP5Jt+MAb+zuDsalP7DUKQPx94+
+	+wghmkKBQDZajTgo2OIiZRyTjs50qFxMXgRHQgw0Q/3x5MNDRZV04V8KC5Hz/8ku4GP6jIFB48OR7
+	ekZhpTr8hzaBBUYLIGw9LPFigAKIe+TPTQjyzozMi/HiWMEh1mjD6ptKbUaxHgmEhAW/WynwNoM9R
+	KkrTj3uXFRwqOV1AgarmJIQSUJ2VaP9aWGhaOElupajRTrgqpTsbF4rlB+kLAQT2jxBMHQSMqr2MH
+	QHSN2ktlZwR+/sZgRT0FWrJxJ7RbjNO/+POQ==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xiuKA-00000001LTs-3Esn;
+	Wed, 30 Dec 2026 15:06:43 +0100
+From: Johannes Berg <johannes@sipsolutions.net>
+To: netdev@vger.kernel.org
+Cc: linux-wireless@vger.kernel.org
+Subject: [GIT PULL] wireless-2026-12-30
+Date: Wed, 30 Dec 2026 15:06:06 +0100
+Message-ID: <20261230140638.1000157-3-johannes@sipsolutions.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -57,71 +65,120 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With an RTL8188CUS as an access point, clients have a very poor uplink for
-the first 40 to 55 seconds after hostapd has started. This happened on
-every start. After that, the uplink becomes good within a few seconds.
+Hi,
 
-The initial gain starts at its most sensitive end. On a busy channel the
-receiver then sees about 16000 false alarms in each 2 second interval and
-misses most of the frames that are meant for it. The gain is raised by 2 in
-each interval, and rtl92c_dm_write_dig() takes 1 off again, so it needs
-more than 20 intervals to get out of this.
+Couple of fixes before I go into hiding for a while
+over New Years. Some seem fairly important, but wifi
+is always a local thing, luckily.
 
-Raise the gain by 8 instead of 2 in AP mode while there are more than 10000
-false alarms. This is the limit that this function already uses for an
-abnormally large number of false alarms. Station mode is not changed.
+Please pull and let us know if there's any problem.
 
-Tested with an Edimax EW-7811Un (7392:7811) on channel 13, HT20, with an
-iPhone that sends print jobs. The success rate is the share of its RTS
-frames for which the iPhone received a CTS. Time is counted from the start
-of the access point, one run each:
+Thanks,
+johannes
 
-                                        before        after
-  time until false alarms are < 2000    43 s          9 s
-  RTS/CTS success, 20 to 30 s           -             96 - 97 %
-  RTS/CTS success, 35 to 45 s           14 - 24 %     90 - 92 %
-  RTS/CTS success, 60 s and later       68 - 96 %     84 - 96 %
 
-In both cases the gain then settles at 0x32 to 0x36.
 
-This problem was found, and the patch and this description were written,
-with the help of claude-opus-5-6.
-Tests were made on real hardware, with the debug output of the driver and
-the log of the iPhone.
+The following changes since commit 52ea7895c537e60cb3b6e15831ab729d3f9fac2e:
 
-Fixes: 796e453436b1 ("rtlwifi: rtl8192c: Update dynamic gain calculations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Sancho Dauskardt <sda@hertz.st>
----
-The step of 8 was chosen from the measured values. It overshoots by one step
-because the counters are read after the gain has been written, and settles
-after about 35 s. Tested on 6.6.159 only, see patch 1.
+  Merge tag 'bpf-next-7.5' of git://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next (2026-12-22 08:36:02 -0800)
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192c/dm_common.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192c/dm_common.c
-index e016f4c..5073ec7 100644
---- a/drivers/net/wireless/realtek/rtlwifi/rtl8192c/dm_common.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192c/dm_common.c
-@@ -285,6 +285,7 @@ static void rtl92c_dm_ctrl_initgain_by_rssi(struct ieee80211_hw *hw)
- {
- 	struct rtl_priv *rtlpriv = rtl_priv(hw);
- 	struct dig_t *digtable = &rtlpriv->dm_digtable;
-+	struct rtl_mac *mac = rtl_mac(rtlpriv);
- 	u32 isbt;
- 
- 	/* modify DIG lower bound, deal with abnormally large false alarm */
-@@ -344,8 +345,13 @@ static void rtl92c_dm_ctrl_initgain_by_rssi(struct ieee80211_hw *hw)
- 			digtable->back_val = DM_DIG_BACKOFF_DEFAULT;
- 		}
- 	} else {
--		/* Adjust initial gain by false alarm */
--		if (rtlpriv->falsealm_cnt.cnt_all > 1000)
-+		/* Adjust initial gain by false alarm. An AP has no beacon RSSI to
-+		 * start from, so leave a false alarm flood in large steps.
-+		 */
-+		if (mac->opmode == NL80211_IFTYPE_AP &&
-+		    rtlpriv->falsealm_cnt.cnt_all > 10000)
-+			digtable->cur_igvalue = digtable->pre_igvalue + 8;
-+		else if (rtlpriv->falsealm_cnt.cnt_all > 1000)
- 			digtable->cur_igvalue = digtable->pre_igvalue + 2;
- 		else if (rtlpriv->falsealm_cnt.cnt_all > 750)
- 			digtable->cur_igvalue = digtable->pre_igvalue + 1;
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless.git tags/wireless-2026-12-30
+
+for you to fetch changes up to 8a4df7805a923c5064cfbd342a3a37816f262368:
+
+  wifi: mac80211: free add_links_data when ML reconf rejects all links (2026-12-28 21:26:19 +0100)
+
+----------------------------------------------------------------
+Couple of fixes:
+ - various driver issues (mwifiex, cw1200, rt2x00, b43)
+ - cfg80211/mac80211
+   - tracing regression NULL ptr deref
+   - RCU async regression fix for beacons
+   - various small issues that could potentially
+     be hit over the air (mostly with malicious APs)
+
+----------------------------------------------------------------
+Alessandro Ferrara (1):
+      wifi: cfg80211: allow IGTK key indexes on mesh points
+
+Alessandro Petrozzelli (1):
+      wifi: rt2x00: rt2800lib: fallback to default RF config when EEPROM_NIC_CONF0 is 0x0000
+
+Anh Nguyen Hoang (1):
+      wifi: mwifiex: Fix skb leak for intra-BSS A-MSDU subframes in AP mode
+
+Antoine Pichot (2):
+      wifi: mwifiex: pcie: stop the card work before tearing down the adapter
+      wifi: mwifiex: pcie: skip the card work once the adapter is gone
+
+Devin Wittmayer (1):
+      wifi: cfg80211: keep the user's setting when another hint times out
+
+Florian Maurer (1):
+      wifi: mac80211: mesh: tear down BA sessions when the peer link goes down
+
+Georgi Valkov (3):
+      wifi: mwifiex: sdio: fix NULL dereference and deadlock in mwifiex_sdio_work()
+      wifi: mwifiex: stop cmd timer before cleaning up the interface
+      wifi: mwifiex: sdio: add extra delay for firmware ready on SD8887
+
+Ho Jie Feng (1):
+      wifi: rt2x00: upload beacon before starting the beacon queue
+
+Jaeyeong Lee (1):
+      wifi: mwifiex: wait for rgpower host command responses
+
+Johannes Berg (2):
+      wifi: cfg80211: don't add to the list of an unlinked transmitting BSS
+      wifi: cfg80211: don't treat nontransmitted BSSID profiles as mesh
+
+Kyuwon Cho (1):
+      wifi: mac80211: wait for beacon users before releasing the AP channel
+
+Maoyi Xie (1):
+      wifi: mac80211: don't pass monitor-only frames to the RX handlers
+
+Peter Chiu (1):
+      wifi: mac80211: use sta.mlo when selecting ADDBA buffer size
+
+Rosen Penev (1):
+      wifi: b43: encrypt robust management frames in software
+
+Sasha Levin (1):
+      wifi: cw1200: fix conf_mutex self-deadlock on a failed join
+
+Taiqi Ding (1):
+      wifi: cfg80211: handle NULL netdev in NETDEV_ASSIGN tracepoint
+
+Yangxi Xiang (1):
+      wifi: cw1200: avoid sleeping cancel_work_sync() under bss_loss_lock
+
+Zizhen Liu (1):
+      wifi: mac80211: unshare cloned skb before writing mesh header in fast xmit
+
+Zong Cao (2):
+      wifi: mac80211: set link BSS for dormant links on association
+      wifi: mac80211: free add_links_data when ML reconf rejects all links
+
+ drivers/net/wireless/broadcom/b43/main.c        |  6 +++
+ drivers/net/wireless/marvell/mwifiex/main.c     |  9 ++++-
+ drivers/net/wireless/marvell/mwifiex/pcie.c     | 36 ++++++++++++++---
+ drivers/net/wireless/marvell/mwifiex/sdio.c     | 52 ++++++++++++++++++++++---
+ drivers/net/wireless/marvell/mwifiex/sta_cmd.c  |  2 +-
+ drivers/net/wireless/marvell/mwifiex/uap_txrx.c |  4 +-
+ drivers/net/wireless/ralink/rt2x00/rt2800lib.c  |  2 +-
+ drivers/net/wireless/ralink/rt2x00/rt2x00mac.c  | 10 +++--
+ drivers/net/wireless/st/cw1200/sta.c            | 28 +++++++------
+ net/mac80211/agg-tx.c                           |  2 +-
+ net/mac80211/cfg.c                              |  6 ++-
+ net/mac80211/mesh.c                             |  5 +++
+ net/mac80211/mesh_plink.c                       |  8 ++++
+ net/mac80211/mlme.c                             |  9 ++---
+ net/mac80211/rx.c                               |  5 +++
+ net/wireless/reg.c                              |  6 ++-
+ net/wireless/scan.c                             |  9 +++++
+ net/wireless/trace.h                            | 13 +++++--
+ net/wireless/util.c                             |  7 +++-
+ 19 files changed, 173 insertions(+), 46 deletions(-)
