@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798604548;
-	b=bmFpu0WtQSl2IFtxZOm2C4dCJyuOA/z9fw/q4eEq6rIS4unEm9pd/C9M2f3Xgok8/lUb
-	 ecvnzq4EGPi1MFCT4bWklQIRx0uIx3wNhyUcsOb9Yr94UzBgomEDFI97a5boNLjUtMVJS
-	 BQO3pPQLbgkRQqR+3dIBtLdjghz5zOChv6t7j1PvAQwc7a3QXV5BEinKwF+yDOzqQE5/j
-	 kzy/aY6u48Ll30Zs35T4Ke9SuEtT5CZ+67JNvIK8YWDQl0SYilZaqfoo5dtORBSh/m0OP
-	 GRUDT9FxmEtM5k+LQJ+7Bb30pM/QoFmDnr6MkwQeqGOHFR29TYjqbrH1ZmC9nka3CBQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798604548;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=856tSpgm12ktSGrBlVxF+ugMHrXT+/AQfvQuC1DZ5oU=;
-	b=tnkDlVR7GOu1aSoM5a7uTLawSe/Mh29jdzb7gaHGNw4khQzoolFLiBWjmbd/0ZtoG7JH
-	 1pQrljMsUzyfoTu6860j57CmSO3spbLolGrq5v48bVXDrc1xKt9mMIqbmYScj4xRC7mFG
-	 8WnCzwqw5cbPgTSQ99RiUD+rcQPyAkKRx5ykS7Ls9yD5hHk5f1HOE64/xKVCzszEAcz+V
-	 KJ/XFhte0wwP8Jcc2jLjxLRf1Ins/1xfxdrUTFuhoeas6qPNHgvdWgz2gP/N4MtZoSkdZ
-	 yTrkbTxrrE5CQfPVRs/hJfPkHrMRFjF31fpbgPSAZ+wj+gjvXH7Mw7um4ESZXL37IiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.202
-Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798608633;
+	b=R18sod31j8Gh5Ni9qyj814HSAhvhzrgTAMtvGVmmvs3jMxCpfOilfPJWKiozeftMpyLI
+	 481YAY1ksLm4ud1YI5EWqEJ/qQDH8JJL6gEk9vKXM9Vj51aOrL5CCMtYrauTOf3a4CHEz
+	 NAnLuJjjZixprfYJcMhf01VAKWLReztSsnvInjhz2QndXwqLC1xIBwrzmgD5k8EbQgQ+S
+	 g6MTuv5qkWFDSbdnz9b26mnYIQrsx9IUwudPBCNa0JMm4hsbv4tNbdJ5LfaqFu8v5Fq7L
+	 XPjoy1FZ01SJrpCmEqTrCJqC/BUoiJ/5L7Q5NbH15Bs8Lh5iWOAuQz3s5fTjlJZpdyA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798608633;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Disposition:Status:Lines:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=b4qAjCsDMLY6o/sceorgGasHrtOPB6hPc4joRXVbSAw=;
+	b=J8H7v1dPqFdItHU9c3M6lsspy50NiG5vADe/J5MUxSSxqF0BSIsr1gu5KiDZzKgtKaFq
+	 wzZdpqr8uIM+4V8oScgOOMVX0HRBM6jS1AuYjqfyFFMMLhiun0mWVYm1w/UIau9lCfrNP
+	 +PTOyK6UDJkXiusy0FdcEuYCY9x3ySti07iC9M5asjNgNNszxj54ngIGaC/8aHMMLIrO1
+	 ElCl5S5XrgAcyrm4h9w/OCq8kXW8a0yXvkEorJMnsjtvgM6gA8pp7AJdEWfmPe4L09TPQ
+	 rKTHD7GscskkmjQ9D4neTHH++7Gn3W73p3oPAoIxSP1BpoEwdyRfl9/BjJkVpWYsnUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xhGEds6s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.68
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011068.outbound.protection.outlook.com [52.101.70.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928D5606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 04:22:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 928D5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so2979619b6e.0
-        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 20:22:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798604546; x=1799209346;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=856tSpgm12ktSGrBlVxF+ugMHrXT+/AQfvQuC1DZ5oU=;
-        b=u2c5mB1Pl3zBUmsvfRtJ4H/gLcFWNc2seUjiiq+cCI1845ya5W8EOjTXkjPAD2y2pZ
-         QyS9giyL24R8uFFgrOYyEWJ184E5wXS6RYPR9H3tAAArp0w7HcO9d/79dSjN05+M/ozJ
-         6FE2p3dR7BMul5eCXLXZcd1DqDncluhq8O3p7PTVZVQXtrO009m2A7WdBDKOCBRXtBI9
-         PyILSARXPbM1d6RYPyt+N8ojGIkeCms4PkJxvVjYUCCkiMfop661xCnJ+eU2CppXaoIF
-         /8/5s5Tiucev+YJf/ggfz1HKoFpOqEn29IBc2tTsY9hrOQcMeDt/I/OVw5A0MptItsAl
-         0u0g==
-X-Forwarded-Encrypted: i=1; AL+hErE9fxiajgOnLwwa0c4wL09WwSqqv52iXmxwZIX2/asVnc3XCith0pE/LIomorCsHzofVMXEcfaglnvGuN9VGw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+aKr9aGiRvIsEBcswp/lDVy69eSdjT4mFfUDdnQP5enpIyAAb
-	ftp8Yzlb6ivOl+NuI7cFa2o7TPrdrp3T5xx4FMRNrGD8PNRtKy4vpccF9025q/ZlUjaGwdCxkTQ
-	vUqIVkSLAVO5hHbPoOkbqOwfhZH8dRI8jF/AhUr12fdis0UD8sDlYGerYpCQ=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E7A606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 05:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6E7A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xhGEds6s
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h0JYce5xaqialsPqulAuec39xBtt+8Ajx3tOkXz412M0luHpoSSKxPdOtg687sTX30GrU+d2R9iQF3TIdyJvCnewpO9T+GWn9lzYfG0YsNxi24W09OF3VrphOaW4Wu3RXqEoscWSoeXs4DfB4ImPnN4/ywRn+Mwjuf9QntmxAiAaeE4UZLD2DIMCJu0PsPtAph22fxvBNkEDmCFsESFxvso6pSAubQ5MKzTf029d1W/iyI/cS51wGIXOC12NzSTO1W19+b7udV04OmtqZXy2EspMBdc9RdOAZEnzZtgREu4ppgBI0wAD+daw+m/C1jAytr3NmlxZ13QGl3uKN7zMSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=b4qAjCsDMLY6o/sceorgGasHrtOPB6hPc4joRXVbSAw=;
+ b=P8jIvrLDaOoDy/1qGRtfwe+W4vmjY19KvmzQ2HAiqNery3V1sfQOnxqyVDOKpRZ4BAIaP+g8y4XUJueCTRrt9ce6IS3GKORGDhvxqoSMkyz+U9J1VrFNK1LqUyw0UvDlZeJFU9xIJZOQzMtPa0yXz+VrtNzPVoqu/tNeEAwghlZJA70JJIVrLyy8r+jBhp/AxmisH9yhJLh+ZroERIZS0Apv73KEC+QCaqQ18uxTtN5HSl67aywpDbaJVfyi88K/Wg05jOlMZKSufgOdt9K23Wjfotp6f1tPz4OhGaXyAGSgOEqc2ATp1wyy83GBw0rqnAT7r7Wa8y1Yiz0ZdB+BQw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=b4qAjCsDMLY6o/sceorgGasHrtOPB6hPc4joRXVbSAw=;
+ b=xhGEds6sOowIkbkFNFf8PLxFNAo6Im7jW2Upf8QNAlBGDDpq2MG39nNZ3euoVVQpZY4PuKjLmwfgdBeGFIVVMy5ubmw+4B6WvSEPsb+3tVxospbNJgKhoIW8H65BgsOK9J25L4XZWC/8rQG7QxOT0Jnghs9+z9F5uiDrmBK3RlVIJ84XPdiyhdpD8M/EIwc3PAcy/zTTU9oTd0Tctil6u31D+9bUSzs+GrxXP/4lBUEHXBzhvUjQUO6rjSsdReL6HXF13cRDAR0Cu72EI09nVDhTVLonyBM/Ix7DUDaAVMV5dMXDEe+E3Z7Mt2St0fvuVnplBbvgxDbzxM6inlv9aQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VE1PR04MB7280.eurprd04.prod.outlook.com (2603:10a6:800:1af::22)
+ by DU2PR04MB8981.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
+ 2026 05:30:27 +0000
+Received: from VE1PR04MB7280.eurprd04.prod.outlook.com
+ ([fe80::92fd:f75a:a302:f859]) by VE1PR04MB7280.eurprd04.prod.outlook.com
+ ([fe80::92fd:f75a:a302:f859%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 05:30:27 +0000
+From: jeff.chen_1@oss.nxp.com
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: Jeff Chen <jeff.chen_1@nxp.com>,
+	"jeff.chen_1@oss.nxp.com" <jeff.chen_1@oss.nxp.com>,
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"johannes@sipsolutions.net" <johannes@sipsolutions.net>,
+	"francesco@dolcini.it" <francesco@dolcini.it>
+Subject: Re: [PATCH wireless-next 1/2] wifi: nxpwifi: add firmware TRPC command support
+Date: Wed, 30 Dec 2026 13:30:09 +0800
+Message-Id: <20261230053009.1188248-1-jeff.chen_1@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <899aa00f36de4427bb155516e512761d@realtek.com>
+References: <20261230025720.1122573-1-jeff.chen_1@oss.nxp.com> <20261230025720.1122573-2-jeff.chen_1@oss.nxp.com> <899aa00f36de4427bb155516e512761d@realtek.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: TPYP295CA0004.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:9::13) To VE1PR04MB7280.eurprd04.prod.outlook.com
+ (2603:10a6:800:1af::22)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,200 +99,112 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4491:b0:594:529a:28d0 with SMTP id
- 5614622812f47-594529a2d67mr6618061b6e.9.1798604546616; Tue, 29 Dec 2026
- 20:22:26 -0800 (PST)
-Date: Tue, 29 Dec 2026 20:22:26 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b348702.be6d0952.1f44bd.0027.GAE@google.com>
-Subject: [syzbot] [wireless?] general protection fault in __simple_recursive_removal
- (3)
-From: syzbot <syzbot+e702b8d949d476344187@syzkaller.appspotmail.com>
-To: benjamin.berg@intel.com, dakr@kernel.org, driver-core@lists.linux.dev, 
-	gregkh@linuxfoundation.org, gregory.greenman@intel.com, johan@kernel.org, 
-	johannes.berg@intel.com, linux-kernel@vger.kernel.org, 
-	linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, 
-	netdev@vger.kernel.org, rafael@kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7280:EE_|DU2PR04MB8981:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4db72cbf-bf96-4f4c-8838-524b4f8bf90b
+request-id: 034fad84-6238-4109-9774-08df663602ac
+X-MS-Office365-Filtering-Correlation-Id: 034fad84-6238-4109-9774-08df663602ac
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|19092799006|261223233116899003|22082099003|18002099003|10067099003|261022105027099003|261022075727099003|261028144727099003|261026140227099003|261009223027099003|11063799006|4143699003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	HsEYIqiW1Qgfa6XteTUVsgMvpJhu2vQpnqBiznBgs/S14SneW3EqwecLpOfmzsjJnbkkR+NUs5sGZkhSdCneVT/ySmWPv/+FViQKICjHNnZbjPu7sCh6vJeUvtV6pir1XP8LPx364KK8zNqOBwnBe7l1US0Ty0gVkG3ug739HbyERP02L8vyXyao2WJyOe0NY+9Ek5Ky+B2p1pVVv+bwpmZsGW39HuDMZx4ddb71/v35vAdXVtFHjQuyANJT5pB0u5nilFrZgQk8X3/x4xuhen3cDrRtfSN0KnvBMYDRaHZdxRj4O/0ZgOiMFHCHd0o9FKjr5j8fL3s/h/uz0456jFRrRdfTqP9gHEboMEzqbIOzNVeqnhbFKCTgsPUe/+QlIwMDZtXMI/qvsm1vd2+a9KgOfGnWJtf6VuKMc00HEHytaf3St2kIOv4YFio+puPrSq9GrEKqJZJNVRV038uNUkXiCPC6T9AGNWlJh5bmlCeosfkLVBxIf38C2wJlJho3ynlxXYzQ6cQZzol0e6ekOfEnP8LHlYA0xSwqoUnMxAFcR8P5gvp2qKmmYctwiKJx1BNQd5Bt0mbMjRf5RnFPHPvI6X0PNxHw7+HV/AynjerZpfkQzHAVjZun/CRULCNjUukoToiadU8mh5+PEhusDqUHYV1D4AK3HXh317HlmL8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(19092799006)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261022075727099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?IxWfVhLBay0dgoGdMfny6U6xvkAbwwMJoecX7FiZDI2TJQB2JNABy0wi76Ed?=
+ =?us-ascii?Q?gDrRFZbTECv2zkljuiSIEntscAPWEc8WHOadR5FPcmNdyE2nVgbmzQ941b8P?=
+ =?us-ascii?Q?NTf3zTRRt+5ABq9edkxT1XtrIWFYzhoCSLNOmNVrFY4t9S40P9NfCzpw1hg/?=
+ =?us-ascii?Q?ZRSYj1U/o81Y7R40byvVdRxZQoTOlrg7LtW1WhzgVg638iD70ri3bfDg1J+K?=
+ =?us-ascii?Q?bDMrdtY4Zaax3jG4bYOPOgGEB9PxeeGEGmPa3ELSqWZbwlcR3dIofTQY0EHR?=
+ =?us-ascii?Q?9jAm5fbnRCWK5yvopSi5xFr2JJHw6GJVYfzcOP5yZrQVn7bMPiUZPAkKCZ3w?=
+ =?us-ascii?Q?+BsXjLbla4Q4kLR1XJVpUu42WBku2bF615eY6wz3HlUtdplF4POKKLHZJUT+?=
+ =?us-ascii?Q?pRNTtzzW3crftTBiIUn8Fj3jumsyU0xvO6UQ2ty4rO7bl9DFIppyAm+4VqJR?=
+ =?us-ascii?Q?OrA6wsxA8sSjzhYNeLalq/rZXfmh/+DOkxF1NxlYYmYzBjbjr0B38sBJWAXl?=
+ =?us-ascii?Q?6KxgzMj+YszRiEJOga0QzkkwVpCA/aT3XAjoeA+9f/u643ddby0NFkh+ziFo?=
+ =?us-ascii?Q?tnTruzve1rjbJiXebzRulP/d9zjUKpBINO3fWrZ/Baw3a/FQUeZrrJYwf+HD?=
+ =?us-ascii?Q?v/wmEKrtDuAQd/jv0YDBIQLVrKnrp77xspyu+NHERZPFkYdcuZsTpwH1Lltf?=
+ =?us-ascii?Q?6l0kXeXgM0c7cDEHx0tRmfUq0X4bcBgBAvcKWykp+ihfca78EBwCKHqJ7cxr?=
+ =?us-ascii?Q?yXg0N45QbPM2VJLPyXOdc9jO1qhtowbr9APEIxOurIUFWib81xjKAOT9xLZh?=
+ =?us-ascii?Q?kSbYH13gp1IGEsST5Zn1RWTmyNlXWPfOISUJHWqKqShjXBQSrkvRBUWzjoX3?=
+ =?us-ascii?Q?SHiJRwfsE+dxkwSQKcmXmVQnzc092HBqwPUu53GlLZos3ql8hO8ytkFG34TI?=
+ =?us-ascii?Q?BqK++DnEXoj8zDK9te2yVDc69X4TI8fbpL0O+6xkYrFQkH8jisbjWsb+C6Qj?=
+ =?us-ascii?Q?LpVsHAjrrLQ8TkkovsyTKxVwOHNJNBBaIzjfHyR5Ay5GwfNgxDlT05irUmmy?=
+ =?us-ascii?Q?49DShkuzqzxTyR9byrTdaGiKq0+BdQXBqhmEwPkNpNU+F+h60IjsVn8YKxC+?=
+ =?us-ascii?Q?e70QSa4kUOaPzPy2OfSVSZopxTwg0jE+6NOB+7eBY2nHrxVWoaD3CNZhRCTP?=
+ =?us-ascii?Q?ICTyhqUWPvdINCQKpSIZy3OEsXXDxH+H4fyNqirY27sTsa+S+E/6l/+vQ/cS?=
+ =?us-ascii?Q?wXo1t+wlHLwntMQ64dKm0des/FFtSIOzoDhYnup7/I6rE8emE4xgKB4Y4dar?=
+ =?us-ascii?Q?MR+yj2gg3Yw8EV1z6T2rXioMYJj7nYUI4DKUTBvew+jRtmfBmvx4E5MDgHop?=
+ =?us-ascii?Q?CtJbyBjo/IFrnYysZRPTDcqpyB1NpSmesosWTTK+zqJzgQCU/9wxX6OezzaC?=
+ =?us-ascii?Q?ViUeimtK5TLezzeo9Fpa4fz26wx24UtWz1em335gdijFvXZiEb1rMF24pX4+?=
+ =?us-ascii?Q?p8quLZBiHa27KLRFqBxFPgEDTXJ6yFRMjkvZ1cqTpL8qXAYa8ecnB/CQG/ty?=
+ =?us-ascii?Q?BqiUyg4UR9A4TZQaCgq0gw5wNUQtQUQwE4UuYE6oM9B41JlHsCmTqBTaN/N2?=
+ =?us-ascii?Q?/cm8idDEcKBH2o/1GOR/1ww5QznDO3fnOfucWyCZDlqkPk9Lm67tgSCwGOV8?=
+ =?us-ascii?Q?qwUD4+XUnDllUaBiIu6KJPRwJ6vX+i1OAUQerxprFa+Lzj4CgOjERf6x46VP?=
+ =?us-ascii?Q?zSZbXtdRkt5wxlcKmoxig5ECc5KU4HMYInjG8ZCJ7SMWq0ogfnR0?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 034fad84-6238-4109-9774-08df663602ac
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7280.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:30:27.4896
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: goT896S82arhpUTG0ezS35bSQvO3b8w7z4AZtUL0KhZhcUhtGMOtROC16y7P2Wn1vlpFYV3tZ5feaDOSWYNqjlg+J6wl5NyyMWxM+Vo85AH8Hx1kr+EvZWlEWfrxEOYT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8981
 
-Hello,
+From: Jeff Chen <jeff.chen_1@nxp.com>
 
-syzbot found the following issue on:
+On Wed, Dec 30, 2026 at 03:49:02AM +0000, Ping-Ke Shih wrote:
+> jeff.chen_1@oss.nxp.com <jeff.chen_1@oss.nxp.com> wrote:
+> > +static int nxpwifi_ret_chan_trpc_cfg(struct nxpwifi_private *priv,
+> > +                                    struct host_cmd_ds_command *resp,
+> > +                                    u16 cmdresp_no, void *data_buf)
+> > +{
+> > +       struct host_cmd_chan_trpc_cfg *chan_trpc_cfg =
+> > +               &resp->params.ch_trpc_cfg;
+> > +       struct nxpwifi_ds_chan_trpc_cfg *usr_chan_trpc_cfg =
+> > +               (struct nxpwifi_ds_chan_trpc_cfg *)data_buf;
+> 
+> No need casting from void*
+> 
+> > +
+> > +       if (le16_to_cpu(chan_trpc_cfg->action) == HOST_ACT_GEN_GET) {
+> 
+> Early return will be more readable and reduce indent. 
+> 
+> > +               u16 resp_size = le16_to_cpu(resp->size);
+> > +               u16 resp_len;
+> > +
+> > +               if (resp_size < S_DS_GEN)
+> > +                       return -EINVAL;
+> > +
+> > +               resp_len = resp_size - S_DS_GEN;
+> > +               /* The firmware response contains action, subband, and TRPC
+> 
+> First line of block comment should be blank. 
+> 
+> > +                * data. Validate that the payload length is within bounds.
+> > +                */
+> > +               if (resp_len < sizeof(chan_trpc_cfg->action) +
+> > +                              sizeof(chan_trpc_cfg->subband) ||
+> 
+> resp_len < sizeof(*chan_trpc_cfg) ?
+> 
+> > +                   resp_len > sizeof(chan_trpc_cfg->action) +
+> > +                              sizeof(chan_trpc_cfg->subband) +
+> > +                              NXPWIFI_MAX_TRPC_BUF) {
+> 
+> resp_len > struct_size(chan_trpc_cfg, tlvbuffer, NXPWIFI_MAX_TRPC_BUF) ?
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=1654c0ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=7e8d55f22b0423eb
-dashboard link: https://syzkaller.appspot.com/bug?extid=e702b8d949d476344187
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+Hi Ping-Ke,
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Thanks, will fix in v2.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/72d3d9c95c08/disk-19ccdec1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/d8c55f8b8711/vmlinux-19ccdec1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/5a3f4dc58f78/bzImage-19ccdec1.xz
-
-The issue was bisected by AI to:
-
-commit 0a3d898ee9a8303d5b3982b97ef0703919c3ea76
-Author: Benjamin Berg <benjamin.berg@intel.com>
-Date:   Wed Dec 20 02:38:01 2023 +0000
-
-    wifi: mac80211: add/remove driver debugfs entries as appropriate
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=a31853ba-b09b-48fb-acf1-a17308c8842c
-
-AI-generated root cause summary:
-ieee80211_debugfs_remove_netdev() and ieee80211_debugfs_recreate_netdev() in
-net/mac80211/debugfs_netdev.c recursively delete sdata->vif.debugfs_dir (which
-destroys stations/ and every child sta->debugfs_dir) without clearing or
-recreating sta->debugfs_dir on existing sta_info entries belonging to sdata.
-When drv_remove_interface() invokes ieee80211_debugfs_recreate_netdev() while
-stations remain alive (such as during __ieee80211_suspend() via debugfs
-reset_write or ieee80211_reconfig() rollback), sta->debugfs_dir becomes a
-dangling pointer to a killed/freed dentry with d_inode == NULL. Later station
-teardown in ieee80211_sta_debugfs_remove() passes that stale dentry to
-debugfs_remove_recursive() -> __simple_recursive_removal(), crashing on a NULL
-inode dereference in inode_lock_nested().
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e702b8d949d476344187
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e702b8d949d476344187@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 0a3d898ee9a8 ("wifi: mac80211: add/remove driver debugfs entries as appropriate")
-
-netlink: 8 bytes leftover after parsing attributes in process `syz.0.1356'.
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000028: 0000 [#1] SMP KASAN PTI
-KASAN: null-ptr-deref in range [0x0000000000000140-0x0000000000000147]
-CPU: 0 UID: 0 PID: 12439 Comm: syz.0.1356 Tainted: G             L       syzkaller #0 PREEMPT(full) 
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:kasan_byte_accessible+0x15/0x30 mm/kasan/generic.c:210
-Code: 00 00 0f 1f 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 48 b8 00 00 00 00 00 fc ff df 48 c1 ef 03 48 01 c7 <0f> b6 07 3c 07 0f 96 c0 e9 8e e8 81 09 66 66 2e 0f 1f 84 00 00 00
-RSP: 0018:ffffc90003527188 EFLAGS: 00010286
-RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: ffffffff81e9646f RDI: dffffc0000000028
-RBP: 0000000000000140 R08: 0000000000000001 R09: 0000000000000000
-R10: ffff88805c0fd43b R11: 0000000000000000 R12: ffffffff81e9646f
-R13: 0000000000000001 R14: 0000000000000002 R15: 0000000000000000
-FS:  00007f81934076c0(0000) GS:ffff88812218d000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f61c1721368 CR3: 000000002efbe000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- __kasan_check_byte+0x13/0x50 mm/kasan/common.c:587
- kasan_check_byte include/linux/kasan.h:407 [inline]
- lock_acquire kernel/locking/lockdep.c:5915 [inline]
- lock_acquire+0x132/0x380 kernel/locking/lockdep.c:5898
- down_write_nested+0x8f/0x1f0 kernel/locking/rwsem.c:1767
- inode_lock_nested include/linux/fs.h:1076 [inline]
- __simple_recursive_removal+0x7f/0x5c0 fs/libfs.c:581
- debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
- ieee80211_sta_debugfs_remove+0x38/0x80 net/mac80211/debugfs_sta.c:1316
- __sta_info_destroy_part1+0x679/0x1920 net/mac80211/sta_info.c:1501
- __sta_info_flush+0x3af/0x720 net/mac80211/sta_info.c:1919
- sta_info_flush net/mac80211/sta_info.h:1010 [inline]
- ieee80211_del_station+0x98/0xc0 net/mac80211/cfg.c:3011
- rdev_del_station net/wireless/rdev-ops.h:230 [inline]
- nl80211_del_station+0x595/0x930 net/wireless/nl80211.c:10294
- genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
- genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
- genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
- netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
- genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
- netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
- netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
- netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
- sock_sendmsg_nosec net/socket.c:798 [inline]
- __sock_sendmsg net/socket.c:816 [inline]
- ____sys_sendmsg+0xa13/0xb90 net/socket.c:2711
- ___sys_sendmsg+0x208/0x270 net/socket.c:2768
- __sys_sendmsg+0x168/0x220 net/socket.c:2800
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f81925a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f8193407028 EFLAGS: 00000246 ORIG_RAX: 000000000000002e
-RAX: ffffffffffffffda RBX: 00007f8192836098 RCX: 00007f81925a9c99
-RDX: 0000000020040080 RSI: 0000200000000080 RDI: 0000000000000005
-RBP: 00007f819263e253 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f8192836130 R14: 00007f8192836098 R15: 00007fffb55a2448
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:kasan_byte_accessible+0x15/0x30 mm/kasan/generic.c:210
-Code: 00 00 0f 1f 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 48 b8 00 00 00 00 00 fc ff df 48 c1 ef 03 48 01 c7 <0f> b6 07 3c 07 0f 96 c0 e9 8e e8 81 09 66 66 2e 0f 1f 84 00 00 00
-RSP: 0018:ffffc90003527188 EFLAGS: 00010286
-RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000000
-RDX: 0000000000000000 RSI: ffffffff81e9646f RDI: dffffc0000000028
-RBP: 0000000000000140 R08: 0000000000000001 R09: 0000000000000000
-R10: ffff88805c0fd43b R11: 0000000000000000 R12: ffffffff81e9646f
-R13: 0000000000000001 R14: 0000000000000002 R15: 0000000000000000
-FS:  00007f81934076c0(0000) GS:ffff88812218d000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fff83a1bf98 CR3: 000000002efbe000 CR4: 00000000003526f0
-----------------
-Code disassembly (best guess):
-   0:	00 00                	add    %al,(%rax)
-   2:	0f 1f 00             	nopl   (%rax)
-   5:	90                   	nop
-   6:	90                   	nop
-   7:	90                   	nop
-   8:	90                   	nop
-   9:	90                   	nop
-   a:	90                   	nop
-   b:	90                   	nop
-   c:	90                   	nop
-   d:	90                   	nop
-   e:	90                   	nop
-   f:	90                   	nop
-  10:	90                   	nop
-  11:	90                   	nop
-  12:	90                   	nop
-  13:	90                   	nop
-  14:	90                   	nop
-  15:	0f 1f 40 d6          	nopl   -0x2a(%rax)
-  19:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
-  20:	fc ff df
-  23:	48 c1 ef 03          	shr    $0x3,%rdi
-  27:	48 01 c7             	add    %rax,%rdi
-* 2a:	0f b6 07             	movzbl (%rdi),%eax <-- trapping instruction
-  2d:	3c 07                	cmp    $0x7,%al
-  2f:	0f 96 c0             	setbe  %al
-  32:	e9 8e e8 81 09       	jmp    0x981e8c5
-  37:	66                   	data16
-  38:	66                   	data16
-  39:	2e                   	cs
-  3a:	0f                   	.byte 0xf
-  3b:	1f                   	(bad)
-  3c:	84 00                	test   %al,(%rax)
+regards,
+Jeff
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
