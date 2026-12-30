@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631386;
-	b=mNhxkEuabDC7zTMoPJ/hTSfVpSE4kVHHj3AZo+A+xtJAVkwa9sMVUGymFlWnciDX3f5o
-	 nw0dbTdLYcRc4sAF+uyi4JfPMxNFeQTavzIZcLkJukZlncMN+woTOv/z96e+eJq333ZMc
-	 nVOyCT1qfzCHB8l8BYGXoVd6JWXYuOrSaWW6TVSpSZdFtzsC5F9+rYFy4STN2ANdIo1O/
-	 CfQKxbe1xAmVz0Sg/x21L71qpfA3ioA+zRFA1A5cxgPM66bXBKhz33RrdztJzywwtZUtX
-	 o7a0Ylym9NY7zp9Tvepey8KfnT8XtPivVcaIGhMkdr/Wq7EOi/hsI0/7nWJuyVLTy/w==
+	t=1798631430;
+	b=0J0zvpXzF4/rEaV3n3Wab5YsWaiiZQodPGGOFKY4dXYV9oUDuiYstAM0HZE28EY2ljxI
+	 at1H793NhKLwOrtjV1X/lAXy8gDxewlWSJE8cgs6pwpKsjgzMd2ZZvgGITTBgIKKbkfEB
+	 SE8v7w9fWe/DcKn9xrjWPGPZp+k8UoHjxNwN/fWslQt9bBUTllrWMdEdVunMoW/tmbKee
+	 2yekmIxWRq9nXKgUfqhbRfR87jx1g0nC1pmp9xhzNrOV0/DYIJ5QA9ELIFl9I1Z/hV51r
+	 okO0Y6sdoGYRTlQVRI7UhvmROo6rK7LggvIAMHmFjHd8DVmYSpewTbH74C913y1vvUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631430;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=P8fSC5qWJpxBdwPW+KDEoHHFy+XCRwTVNIzeTiEHmTY=;
-	b=Th73xU0FJUNVjjMucljj/Pyz51iF/UM6wFIcpokxdgT7EZ9eaDSuk9l9ql2bmDSHa+lh
-	 pEGslB/y/hIhPU21zVlxltTfzPT4gAVBwUXwU6SwcBT1nwy8stPN/MkjA9OJ1hSnGGLxs
-	 Yoob835nk+FGM6HxQs1gRs8nsl5aHDy38+o41GXkZGTKje2OPtoFg5GkgM40o44m/HpEs
-	 59UsBBufFs3LoviK38rLWATCwrbkK4y5Vv2P9Zd2rom2/Ax0Z+GgeNZ1PiVugIxtomEI/
-	 kYV63J4Yynf+vJgIEQtm0Um2UfKKPkTdHyp2KwU+oGEjO+EiFPeUoR5QyZ5/JrUS1uQ==
+	bh=SucHrSxukHa09eGZkGNgLJdj/8jHWkK5i2wVFgDidgg=;
+	b=NIcMVAHumpKJuVnilYmJRZsHXYKjYZ1Fm/dU7tmlXfZ97JSTnXbvtqDhrS4kH8wpNIhQ
+	 Q+KXH1vPDP2CI6ukZt4J9OweWXtWHoNZ8G6p/D0eki49XDLBHAu6fbl3p9qiJY5waxEmV
+	 f8cVpGfgyWvB5rGkMs/UxKXSsPtLL+ZjpuIhzlD+c9A2fHLKkM8QqsaSuzDOIj93XIyCR
+	 iBcpxpSDs0L4qO7Co/MuC0FKIYU/Eg5WOyclteTF+619U24lytBjaHbdIVz85XnuZxk/t
+	 R+jKfKKEUcgONPxMY2HmmSIzZFoBU4RZJx72x+dR+OfyJRbw26lS1wU7/JKv+kcnyHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cNYqysgU;
-	arc=none smtp.remote-ip=109.224.244.123
-Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="fDfLjzH/";
+	arc=none smtp.remote-ip=185.70.43.102
+Received: from mail-43102.protonmail.ch (mail-43102.protonmail.ch [185.70.43.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05181606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 11:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05181606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7351A606A687
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 11:50:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7351A606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cNYqysgU
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=fDfLjzH/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798631383; x=1798890583;
-	bh=P8fSC5qWJpxBdwPW+KDEoHHFy+XCRwTVNIzeTiEHmTY=;
+	s=protonmail3; t=1798631427; x=1798890627;
+	bh=SucHrSxukHa09eGZkGNgLJdj/8jHWkK5i2wVFgDidgg=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=cNYqysgUNnbkGiL3BRoVPrGA3eGv1yyYvhxvGJw2kRnlZOwkmNC+pLtirGkqeV3ts
-	 YCg5w3mo090e6GaazxmYOuGlg+qKKaux+A3UFyg6yVTJ2ZbD0gQ0Xeahgvk4UueMEm
-	 ngVpwDn6Zmq/hCQC5WbRHwqqfBAHbLC2nKG59tAObvwrEXJ2x4aZaoAWmoCNdeVGty
-	 2YJcxXwqZdHjn9QktpIrTfEbsNjWLz0mTzC6BijVwc5PV2J77WJhErgflb82EGNIF5
-	 2Xpo8RenlOtcNZ5djEl+ISKRViHCJ8bFI3Fdc18o7hqQG5NTIjyFNkIxx09pugh+3m
-	 E2+gSmEDp5liA==
-Date: Wed, 30 Dec 2026 11:49:39 +0000
+	b=fDfLjzH/xSBs3Fxa1osr9Ad+qVsUP75t0jN9dIVj6ig2iBR47EXa8e8zSms6K2H+s
+	 fRDANSFnrQuzck9AOOR9sFORtfCWl7DMrHqXhfDd+GXFu593iwn9hLpR3nwK3WLjCG
+	 GgxopIGgcn6gBx93NavdfqnVw1A4NI0+oU8TPBl56UTcvDDYePLOGM1GJx01UPpViu
+	 DIkDdAoc5PwhWxusfGQcCme+geBiJF3TGLMmCL2/p+I9Wiprpu861FtVm4SxsBjviM
+	 oWwPSeILOxOkBwadQKTUnTtXRTsfsc3RPKYdzI31zlMooeOrcCoWfmvcq3jVPx5Am+
+	 Gj4qikK7rS0mQ==
+Date: Wed, 30 Dec 2026 11:50:21 +0000
 To: Luka Gejak <luka.gejak@linux.dev>
 From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH rtw-next 5/5] wifi: rtw88: keep receiving all beacons in monitor mode after a scan
-Message-ID: <3LZ75vcPnhNvIqu4DR2SAfKE9QRilJrOqXnXeEmwhqNmVXemQhcpzqfpoh27l9lSrhusnYui0EAkLQOJ1AcPhUBC1ewIeJbP-0_bZ-tK9gA=@protonmail.com>
-In-Reply-To: <8CB143FD-86D6-4E1C-9945-9869FE538086@linux.dev>
-References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com> <20261229-rtw88-hw-scan-fixes-v1-5-d74a1b17213c@protonmail.com> <8CB143FD-86D6-4E1C-9945-9869FE538086@linux.dev>
+Subject: Re: [PATCH rtw-next 4/5] wifi: rtw88: stop a running scan before starting an AP
+Message-ID: <NatliBX4aavrLxzDqeqJOrXHQAr0tkoO_FISWVMUyp-g1TbiaYOwvOHsNSd4R9UUIPzDQd1-zRmM0drnf3GaVB8PEF8LQVK0DJOvJNJxNkM=@protonmail.com>
+In-Reply-To: <69AE8D10-6D85-4A87-801E-69D58AB946A6@linux.dev>
+References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com> <20261229-rtw88-hw-scan-fixes-v1-4-d74a1b17213c@protonmail.com> <69AE8D10-6D85-4A87-801E-69D58AB946A6@linux.dev>
 Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: d3c89e395cb88beed870d23ed80a1bc22d8b3a77
+X-Pm-Message-ID: eade101ca1426270d2f612ef6c256ce0d0433738
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -67,15 +67,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 30 Dec 2026 10:50 UTC, Luka Gejak wrote:
-> rtw_ops_configure_filter() already gets FIF_BCN_PRBRESP_PROMISC from
-> mac80211. Would it make sense to keep track of that flag there and use
-> it here as well?
+On Wed, 30 Dec 2026 10:49 UTC, Luka Gejak wrote:
+> If mac80211 is scanning another channel, hw->conf.chandef can still point
+> to that channel here. So we just set the scan channel again and the
+> software scan carries on.
+>
+> How about checking rtwdev->scan_info.scanning_vif here instead? As far
+> as I can see only rtw_hw_scan_start() sets it and we already hold the
+> mutex.
 
-Yes, that's better. mac80211 sets it when there is a monitor interface,
-so it covers this case, and hw->conf.flags is no longer needed here. I'll
-change it in v2.
+Sorry, you're right, I missed the software scan case. scanning_vif is also
+cleared when the scan completes, so it fits here. I'll use it in v2.
 
-Thanks a lot,
+Thanks,
 Eren
 
