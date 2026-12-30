@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668032;
-	b=pFg6DLFhyCcNFQaPgkiz7TBP3qwNFI7xfmZZwyquBa7Oaal0bOBDFkos/+kMTs2XNp4g
-	 hQyQJFiqEZ3b4Ogj7E0GCg2JUnhTYzwMZJ2aKOhkxUq9lLHujT/v1HoGaiYRyq1okrTPS
-	 pgsfKNZ+YyE4BjtR0LfPDPINhnrg3mGIDK9vSiN3qnZpHIdMCPRSWAqxfLwUrUq+YOKwH
-	 UGdsvICGxpWpAna9MSr09cFfP5kl9PEGPUgeG1zkvKWlFnLhuv9IEo2toge2pgbYovWEu
-	 hPAlNsz0/FXFfyu5mdleNL8iX8fmHL9m/LrUGXoZrvidKAHunEkVwxWFqmq6WTjPcUg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668032;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5zZcyzU2SKnb6gVv3yvcO/NRYAjmmjdKAbSHvtPz16E=;
-	b=VPdezdXQRT4JOiWZV06ccNGertKAW8v7So0a6dfmqudSNAWZ8502NnH1b14BA/ENf58P
-	 B/X7DHzChBtqaQiV5X+HXpu+IocuMxTaxqZLkm4/aBCRfBIXjHWCb+BMdzrNHSTRjyJhy
-	 PUeGKTqw0tkIfv62WM7iNJqx4OJLuKGdJqO+K+cMU6iBtqSmXHBmEfaZhw3OCrKw+qZ/2
-	 Ue8QTqLBLb7TnLGoQSwVVwSN+Mwj+JhGtBELozUxWZBSSsIq+Vksk48n09WlgWgCT696v
-	 WFIMW18qJ/TPU7sN5zWx6Qcfszqrifsw+U9ud0XYeuTVH/SHizOfZXijnRxLQ4F5RLg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cv0Na7hN;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798668115;
+	b=Y1iX8sR5fHFQb5pBv0zz1EsDyeNizYO8P6eHEf8Aj2HqwMh0fPsLdOJ1uMjbqEnjPMLq
+	 Ht5g3Yqom854mih35reQz+ZmSOFnzjpEfH6LxbcdAUS/0aAoQVzEnBdxWaAZlv3GlZqMm
+	 n0/XOvk6intUr9juRll080vKajU9CR0ajcNBE6w6qRcXzILWXvGIU3i91uQ3u4L2/aPcA
+	 YSZRQi18S7U7snqY1fIpVO1Qf4GIUUXxElLa6O6iiIaaeK+lGLyBtur/sAfpFGfxNAxSz
+	 i0iFUaNiOzUSRJq6YOm13wyRqv64VPKSeJlsCWY+z4sSecj9+GI416JH+gnLs2GJ9IA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668115;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CAVeXV4Epjtqjg8FjViNyPni2nCZzSbAoNKwDQNztjc=;
+	b=TRt807heQ1lJ6gRy9X1HiIciOIAyahaih0GTMN2Z/tssSesDNFQ3Tc+FImV1KVUKoXlP
+	 7y/aA7kT9EKpM5AX5uJjG8pVjDmp4H0Z0djA17OXgoJOzbTyaBEdcPnpS4dYFm7ZH/Fdb
+	 Ih0yP/kAhHS6cjOWQlhqO2qwviM5hvFQxJ3B0IFYtWTUhHEXCw8a86wifpsPD9KxSijMg
+	 r8xsLP8XFGqONaC13orb8sCQWDfket8o30lJYlvLvjRaSQkNEOSkcDVLn5j7LT1FQd8o/
+	 HJrdgoJMFgQERoNiTaBfJZow2+lQEYDxpmp+Kv8SCKQaXvgnwUHJCTH0tzcutPpVy6w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbM71Ajb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35D6606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 22:01:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbM71Ajb
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798668114;
+	b=j3stDmpbXh7mILUzBCd57x/I4i+p8S419/RjggbyskraeDsIHhS0b04EaKEBZqbMOyyt
+	 nj+V2FDQia4wKcGoPgRCQK+W71u8mShLwRmWfmacGI4rC7UmD9dcXd00idKSxRgAVm5Fd
+	 X9Z6U3eef2GpuFt+Zbw4yLrhdyqRHHcNglyEJYOJMnfIFt+bOqpFLT8GMIEtM9awFi//4
+	 zF8RemfOPqv0Gd3xsyBabzznMMat4k03a2Rhwr27lVkRez/Ip2PNfzvFqdiRAW7Pk1piV
+	 xF/JJBu3rHkTbc2gVnl1fxBvyS2v3Xh6yzp80mHObO9IuxaS6z/UewCun24p1FRnFQw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798668114;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=CAVeXV4Epjtqjg8FjViNyPni2nCZzSbAoNKwDQNztjc=;
+	b=0dWOrrCHVUsdVm9IVKlA0LErXKhg1hsh0oDK1ciMoZY3OzX7FOOtS/nf4ybpdOm4JKc/
+	 pot9eds1MYLx8KtCAZrRoAD/feXW5C55C2P2c1LR6QJF8g4HEPH/IgP0rbDjMN7dS8ey/
+	 oW5vYg+Su8lLVOpGJdJxjO/cZX1sSV3iDnjB3XuNp2mfZWrQiDs8DcuRSmZuITqi7+LoF
+	 eDAHmEnBtpqCkdUK7t5X3th8+s06FoUdC/DTSBMcmsvDcIIWwF7usJR9qmgiwq3rmEdSL
+	 uiBrzTbum1/o7Ec+9w7iqM6snQmRDWuhLS8KroDiSuydIrGuKcaJJ9gXAEhyN1KS+6g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E3D606A699
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 22:00:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E3D606A699
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cv0Na7hN
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso4637230f8f.2
-        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 14:00:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798668031; x=1799272831; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5zZcyzU2SKnb6gVv3yvcO/NRYAjmmjdKAbSHvtPz16E=;
-        b=cv0Na7hNdhaGEO/2Ud/b7vtzqh4qwlNibmw3/zP0K+/sNhj3OlBJ4C5VwXGXiwPPiw
-         HxHfQc1F6C3qx1nAXGNKNc4phgkrK5nTmsbUHCWtkRu2t0l6pnh9OdGLSghIW0rsZ0PP
-         A6wGvqoctYByVMzuOaZS6Jk9XXOfh+TVIa/bKVgOnAVvdN6FA3zBVTJsqDsS2GKeNWLO
-         YqgG1xtso2HfVDhtv5AcCmjsOvRDPD+XWxklBTZTuqfqd1s4v/tlrc5Nf8mO1/b+Gc8d
-         Nr9zPESF8TR6Jhm5ivK4XnZQzItfyElJfdHaotD05YQguSm4kID/aYaJ3CAy8PbyxHNx
-         jT9A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798668031; x=1799272831;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5zZcyzU2SKnb6gVv3yvcO/NRYAjmmjdKAbSHvtPz16E=;
-        b=YwW0vYdynNbGVV1DReTzs+mgS15x92IuRM18GSacYC0D1x0ff9UfWrjjdbumz0LHt/
-         ZWpnCG5GSw503thhfsNHlHYle8ky+nxH18nPtVIhEBzoIKtDWIwcANoSdtvHcQO+t8D3
-         66In1HeTOxFIwEAV5eOlEMhyjAtF95xfyMv2JJUWM3pxNG6l3WThlEFWAQASNkIPUS+V
-         EjkfIAtP2/fxPabu14ygaPdjKCPPzcEkUOKb147Yuu6WP/K+YDjf/YnK69ATxiD2ew5Q
-         ifdgm6Cq+kBcNzvXflN8FnqBrdHykSAVxFV9PfeOuj+JLmZhOdMb+niuWKuMkLlNh46M
-         ZX3A==
-X-Forwarded-Encrypted: i=1; AL+hErEILy0bXYf5TzIbr/Jw9lPlelQEBlyXoo2+mdxlThCIj1vtvH1b2Zfn23S0kXBWJfRgpSzrCy0kUBiR1cWsSQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEMEkFo+Rud87m6MrWO3dmvZjPNy7iT57/y3n9kA1kYgtIthvZ
-	cMwBy4PY/QrXRXvcHxwDIPLTTZLPAA7GmkHY6ANLLL9qMAHjKSBF7Dwb
-X-Gm-Gg: AZFdTZdEHwjlbTZN9sXDjSRn01Il8o4XPHBYZYllqKBdxvNB3hHWlppGZAYgD8Ls/vI
-	yQQx53Z7qz/m217QYsO2hZI8o7pG3GYrQ8+f7pkFW7ndP/lcneb94y62OQ2jjeQEPVMvbli0sCY
-	G/bjovHWXvSLhcgYTGjcR1fa6GdRX3CJPTpRBzwbDNjiWJMerMmnw0a4HW1pjZsY5d3VQhR5y2w
-	7ON2lH+YstY2Yo0NR/+uIyZffZL9CrOdxv7ZMEajz+JwexmK78X/LwFENL1se5/J5S9+kOMVZbq
-	/952VSgTy8od4BC1cSQhAi6emLNMgAjyp0DAnDL+5vdY9N1TECnWXZ1eypk/HZ6Iu5OaRDlANGG
-	bWu6bzmeYLmP/oBzuB6S+QGuvfAMrZWP3XbnnSgH2CxTkrPoqBEaPg3To5M7S9hLXDOSaZLYeEp
-	URgOnGBsfjh4V6zf4HkjtcE4JIHeZzTbrECZo7S6GQnjKz8NHjRJxUFIkxCurFCqCBDJmZ9tHZa
-	1YIa8xLL2EYw0iY8tHNkMUNMUNdmFg3ahMCXFJi6Gh2SwXAXSCrEUvdg+1SasG5XIsYgnQFy3Gi
-	q9XeSfspdAmE2WJgLgUa8bupQThianGYI+lDuxiiXrojOM4eUN/6LmSbVfTCzVTN9Q8sZq7tUGx
-	r5Q==
-X-Received: by 2002:a5d:6608:0:b0:4a6:bc53:246b with SMTP id ffacd0b85a97d-4f00dc052a4mr36195439f8f.30.1798668030610;
-        Wed, 30 Dec 2026 14:00:30 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm73525805f8f.9.2026.12.30.14.00.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:00:29 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Cc: Brooke Basile <brookebasile@gmail.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	"John W . Linville" <linville@tuxdriver.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH ath-next 2/3] wifi: ath9k: hif_usb: keep the TX buffers of cancelled URBs
-Date: Wed, 30 Dec 2026 23:00:23 +0100
-Message-ID: <20261230220024.3867650-3-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261230220024.3867650-1-mehmet.fide@gmail.com>
-References: <20261230220024.3867650-1-mehmet.fide@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 2513D1F000DA;
+	Wed, 30 Dec 2026 22:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798668114;
+	bh=CAVeXV4Epjtqjg8FjViNyPni2nCZzSbAoNKwDQNztjc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=hbM71AjbArIK9+Mpbs1sp36POdX7/wYG0zn2Cn97C80BTxlgnxkZXGhECdBKfUPBy
+	 Wn0Yqvi8E8keBfjASrMbqkANdJasBgCB5ufmNbVGK6GTurfdgGCiOt3EgbvlA6wReG
+	 POQiMKNft+h2vWEDoh8h9jbCDi1rWIBVvSCc2cNsDu8b+Y4JSX8UZaYAPJMTEtLZ1v
+	 oZKYu6qytdlEEVeRpq16UGcIHtu8NlTuDAygxnfooCuxzN+0PXS7+3lwcVF927Ao2I
+	 ztBWC7KQJALtyzGLpDGuEAyjPSSa2soDe5FHBFbVzXp+npxbu0OYls1KbkRVJbdN8s
+	 WKweLTzq1M1zg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AA22E58C8C;
+	Wed, 30 Dec 2026 22:01:53 +0000 (UTC)
+From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 23:01:53 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7915: do not count the time a band is
+ stopped in the survey
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -102,72 +83,100 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-mt7915-survey-v1-1-72c895f6fc66@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBBFr0JmbQOtUsGrGBeddpCaWM0MEA3h7
+ ra4fC/v/xWEOJLApVqBaYkSXymDPlTgR5fupGLIDKYxVptjo57TudetkpkX+ioabEc9YmfDCfL
+ mzTTEz/53hZxauP2tzPggP5Wr0qETUsgu+bGohKHe6237AcaeTkqSAAAA
+X-Change-ID: 20261230-mt7915-survey-ef68e9bb86d4
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798668113; l=2841;
+ i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=OVHqLet0wVmn9LiDTnahABs3GIkQr0Y2Q0hYG8CPdo8=;
+ b=IFff1tZmfDTlzRE6RgwPwRxAq1OgzAiuPBKunNrgImCcScZ+i711eAAxcB/TVrdZbqQjcrsnn
+ 3vRtwWwyp+pDSWBlPj+JeOK1IaPfD+rM9qXHhhEFi2ybCFPei8gpz/O
+X-Developer-Key: i=achterin@gmail.com; a=ed25519;
+ pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
+X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
+ auth_id=2023
+X-Original-From: Christoph Krapp <achterin@gmail.com>
+Reply-To: achterin@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+From: Christoph Krapp <achterin@gmail.com>
 
-Since commit 03fb92a432ea ("ath9k: hif_usb: fix race condition between
-usb_get_urb() and usb_kill_anchored_urbs()") hif_usb_stop() frees each
-TX buffer whose URB is pending. The eight buffers are allocated at probe
-only and hif_usb_stop() runs at every channel change and chip reset, so
-under traffic the pool runs empty and no data frame is sent any more,
-while beacons and management frames, which use their own URBs, still
-are.
+mt7915_run() normally restarts survey_time only on the first start of a
+band or if no other band is running. When a band starts again while the
+other one is running, the next survey update adds the time it was stopped
+to the active time of the channel. This also happens after both bands were
+stopped, to the band that starts last.
 
-Only cancel the URBs; their completion handler puts the buffers back.
+The channel then looks less busy than it is. hostapd uses the ratio of busy
+to active time to select a channel.
 
-Fixes: 03fb92a432ea ("ath9k: hif_usb: fix race condition between usb_get_urb() and usb_kill_anchored_urbs()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Restart survey_time on every start.
+
+Fixes: e57b7901469f ("mt76: add mac80211 driver for MT7915 PCIe-based chipsets")
+Signed-off-by: Christoph Krapp <achterin@gmail.com>
 ---
+I used an LLM (Claude) to find the bug, write the fix and run the test
+below on my router. I reviewed the patch and the results.
 
-Notes:
-    AR9271 access point, firmware 1.4.0, TCP flow to a station, hostapd
-    switching between channels 1, 6 and 11 every 33 s; ath9k of this
-    branch built for a 7.3 kernel:
-    
-      ath-next       data stops at switch 10 of 25 and stays off
-      with 1/3, 2/3  data runs through 70 switches
+This is the mt7915 part of the bug I reported for mt7996. mt7915 needs
+both patches: [1] stops the counting in mt76_update_survey() while the band
+is stopped, and this one leaves out the stopped time when the band starts
+again.
 
- drivers/net/wireless/ath/ath9k/hif_usb.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Tested on a D-Link DIR-X1550 A1 (MT7621, MT7915DAN), using the mt76
+driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
+mac80211, with small changes to make it build there.
 
-diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
-index 9e73efcfc24d..e71a9d2aac1a 100644
---- a/drivers/net/wireless/ath/ath9k/hif_usb.c
-+++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
-@@ -442,8 +442,9 @@ static void hif_usb_start(void *hif_handle)
- static void hif_usb_stop(void *hif_handle)
- {
- 	struct hif_device_usb *hif_dev = hif_handle;
--	struct tx_buf *tx_buf = NULL, *tx_buf_tmp = NULL;
-+	struct tx_buf *tx_buf;
- 	unsigned long flags;
-+	struct urb *urb;
+I stopped 5 GHz for at least 25 seconds and started it again. Between the
+two survey dumps, it was running for at most 12 seconds, so the active
+time of its channel must not grow by more than that. It grew by:
+
+                            neither   only [1]   only this   both
+  only 5 GHz stopped        33 s      33 s       4 s         4 s
+  both bands stopped        36 s      36 s       6 s         5 s
+
+I also read the survey every 3 seconds for 15 seconds while 5 GHz was
+stopped. The active time must not grow at all here. It grew by:
+
+                            neither   only [1]   only this   both
+  5 GHz stopped             15 s      0 s        15 s        0 s
+
+The busy time did not grow while the band was stopped.
+
+[1] https://patch.msgid.link/20261228-mt7996-survey-v1-1-5e8710223f68@gmail.com
+---
+ drivers/net/wireless/mediatek/mt76/mt7915/main.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+index 4bb3e86c85c7..a8160036a6fd 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+@@ -81,6 +81,8 @@ int mt7915_run(struct ieee80211_hw *hw)
+ 	if (ret)
+ 		goto out;
  
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	ath9k_skb_queue_complete(hif_dev, &hif_dev->tx.tx_skb_queue, false);
-@@ -453,14 +454,13 @@ static void hif_usb_stop(void *hif_handle)
++	/* leave out the time the band was stopped */
++	phy->mt76->survey_time = ktime_get_boottime();
+ 	set_bit(MT76_STATE_RUNNING, &phy->mt76->state);
  
- 	/* The pending URBs have to be canceled. */
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
--	list_for_each_entry_safe(tx_buf, tx_buf_tmp,
--				 &hif_dev->tx.tx_pending, list) {
--		usb_get_urb(tx_buf->urb);
-+	while (!list_empty(&hif_dev->tx.tx_pending)) {
-+		tx_buf = list_first_entry(&hif_dev->tx.tx_pending,
-+					  struct tx_buf, list);
-+		urb = usb_get_urb(tx_buf->urb);
- 		spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
--		usb_kill_urb(tx_buf->urb);
--		list_del(&tx_buf->list);
--		usb_free_urb(tx_buf->urb);
--		kfree(tx_buf);
-+		usb_kill_urb(urb);
-+		usb_put_urb(urb);
- 		spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	}
- 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
--- 
-2.56.0
+ 	if (!mt76_testmode_enabled(phy->mt76))
+
+---
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+change-id: 20261230-mt7915-survey-ef68e9bb86d4
+
+Best regards,
+--  
+Christoph Krapp <achterin@gmail.com>
+
 
