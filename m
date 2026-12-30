@@ -1,60 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798665917;
-	b=GbUR4D4SNocvMiGopzzR4UXQTw3qrCvdI1zflA979M1NemAYm9ZsRwvHCZyXFRkX5gdL
-	 UNNZIIANaNFArgFjFq9TMHC7EXP3a5IN5rtqkdUnKgEb5IWbH6ZZoslG7LOPM9ZkX7tum
-	 XIdrm9wqTb6JlfexXdWlM2c7eI4agcp6S69ZQByTrF7UAOzAk+RUi9VC4+OahS0yvmL4W
-	 Vl8WLSm+ki0WlVYLOcruVBjp+Kwp8huisiX1kyBdwuYcjQI/xDOvfpyl/wh8/kxwt79MW
-	 c2SYkXE7ViaFWqTXA6HAUuzAOPahkexOqvi4fND30BjbA96G/TZKWwbic6tvNEhqtLw==
+	t=1798668029;
+	b=2Dqo7yF7+ZKs6cHt8pu6CNV6XBBvMWFGG3MXuEFSp7K1O9D9Ie/nn/z5eK0svGlyM+FF
+	 NCkFiBG5YC18EW4BdYzmvehZdoIsxOyUSYl4UgGzOqIyxyAXgtFyPi/mvayYmceTVghk6
+	 0yIA1T8xkclCtvkb4tHOPNw8+SiRN7GvPtOKWRrzqymP+z9+cn64kW2O8FnKY5M/7nn7b
+	 YzPXiGBjjieqP5p8H9m2XtcN1qtn6QR+RE0Q5zVzbcOzbhJI77kq+CBPuoxAe4k3VG0ek
+	 10jUIHLcTzv/TN51k/P+BI2jLS/QuTeTk65EIWxf8oSz7VrW0uccq7x05/YpO6Jqf0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798665917;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DU+S6Uc9KCf54NOOFGwB/eS7JdjO2a4pDXyBtkSQKuM=;
-	b=hzmh6xMEFgMfKQ7c06GKhNWro88TwMBmwW37fYIqqFkpnavwHEO+7JA4Ot9UrH+afB89
-	 HmsnlCpDhKMkJx6D7il6EvW5TVS4EFgSuKD0KpVzfVRxJDD0jTLTAjQb2bCUfHfCq0vic
-	 qALSBWC+prXhst1IM57wOI1sfhwbtkO8jdftTPK3/RkdaieBRBrM3lgU+S9JsQFuZmxHC
-	 D0lyOk3anRhCUD9NA2cGRtA4wDBe2D1fdciR35UHKhK+8YYC83x+pCDj0fcCDTxU3EgYc
-	 VpPQ/GpGLZ9JZ4LUnh7kVJ2FwPeOKzdb1hLq4JznGjpDfQlsMu6C0zcchX+9VvBmDdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668029;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=nmqG0xwI961SD76QOOuU6PY7rTewfpWo55emmboMl2A=;
+	b=dOLsbtYrCb4OPIgDv0AyHS/ftmE4AK9OLyJvTKD2PcwNEF4BHyAJV9sqYnyYzO0a7fer
+	 fNDBavd/yZrtm6iiLV6klBhc29OHGWsmM0ME1Ru9/+s0lIcgj3sDjgvdv34rU1ZhMiIiq
+	 QHF279TQXNeVfVyHygCKCA67VZx74706O83JTut/7Txdy/bZqWKdhs81+3QQsC2tlabdn
+	 1lE0wnt3bptK0t6AfJuHc1RqoQxz9S9RN1CmhswAnTMGe/U8E2X36hmIZKUvIGjcoNb6f
+	 XjYzMDk9zPq6F5c8BL9sTAdZLetO6HbKQQOXzdS/Rykcjb8ITHdGlonrdqyB+UJuvdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="R/+D5YJw";
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aIYUFF3Y;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54CB8606A683
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 21:25:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54CB8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9751606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 22:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9751606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=R/+D5YJw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798665913; x=1798925113;
-	bh=DU+S6Uc9KCf54NOOFGwB/eS7JdjO2a4pDXyBtkSQKuM=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=R/+D5YJw3C9Ye3vzXDcDdfxmgAu/L4F5Cbnm9ffQAXOPDhUB0gryNkJ7rmgiF650G
-	 tARvUNXoSu1ra49EGPWMtFMo/pg548PFcM5/jhMuqkyVe39giCdUdOHzsTV3qawzjZ
-	 Eq3+cDhQmaWoWC4ljB/jqxFddyOeSIe2MyYrJCLdqdMcS5J4d/uWHCs4JUZTF6QIIf
-	 5ltMXTEn+m3RTIb2NZFWHA5XFAm8Am7jiy8q86iBFIRBb7aKyar68FCOKaqQspQE6h
-	 eOY73GSlTWL5QDTJ07/gN9DlOoz5U9EjK/hMxTx01VLqNTj+eh5E6VU93PO3/257wH
-	 t7rtdTc5BXaqA==
-Date: Wed, 30 Dec 2026 21:25:07 +0000
-To: Mario Limonciello <mario.limonciello@amd.com>
-From: Cristian <cristianpacheco@protonmail.com>
-Cc: Thorsten Leemhuis <regressions@leemhuis.info>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, "linux-firmware@kernel.org" <linux-firmware@kernel.org>, "regressions@lists.linux.dev" <regressions@lists.linux.dev>, "nbd@nbd.name" <nbd@nbd.name>, "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, "lorenzo@kernel.org" <lorenzo@kernel.org>, "ryder.lee@mediatek.com" <ryder.lee@mediatek.com>, "shayne.chen@mediatek.com" <shayne.chen@mediatek.com>, "sean.wang@mediatek.com" <sean.wang@mediatek.com>
-Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) with linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-Message-ID: <N_0hrMMjBGu3Gk0HYOF0eRYV6Zdk7k5__m1gdsBLwSMKKFi1OcjelnVYUwomWJlZiGAgwGdrqT5OsqUqKURtit5Wh45aIxsPNdcFlPM9h-0=@protonmail.com>
-In-Reply-To: <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-References: <hH7Nnr6W9EhCwq2SF8HddxIKbaTLK4eC9IaTwiKyOGg6QZ9PPPNgQNJw2HVjwHgePGwsG8WLU86CW0XdP-j1aO6-T7jbtNk9Ge5mktmNxsI=@protonmail.com> <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info> <92810cdd-200d-4a93-874d-a3fb227617d5@app.fastmail.com> <2359851e-c153-4ac0-bc1c-94cddf2cb1a2@leemhuis.info> <0ef5750f-d5e2-4428-9401-df4867096ca7@amd.com> <3a2bf455-835d-4537-9c4c-85b628a27c6d@leemhuis.info> <09dcd97c-cce2-4dc9-a176-098bfebbb48a@amd.com> <78d5290b-531c-4267-aa45-61590c8b3d9b@leemhuis.info> <42f626de-7ac0-4fa8-bd93-0ac1c9181e15@amd.com>
-Feedback-ID: 5024784:user:proton
-X-Pm-Message-ID: ffeb0b6150f576dc68379e0ce741d499353c0ae3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aIYUFF3Y
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so62050775e9.2
+        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 14:00:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798668027; x=1799272827; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nmqG0xwI961SD76QOOuU6PY7rTewfpWo55emmboMl2A=;
+        b=aIYUFF3YwnpfxHX4UzkVmDF3GPG99sH0U11ZnwD/Pe672Sqk+kDEJ24mP/EKVbRAB/
+         ONDZF1sDwpyQYafm8y9TxvfDTgSOB5CwbjV1HhpRZfLu5HcMN+s6vHuaEnerf4gkwWjE
+         uRhuaO07zgqfhsppnd64AtTuEgbSqYdopOIFjRCbPFWzr9SlL4f5PInpr8LSIfjxsFpP
+         K885w4mfyzacmz3e/ZOpqBKouc7NMjOsNMJx8nZfQNRLm4xe+mcmvPsipamg8f28VZVJ
+         yWmzZz7dFIUueAd1blRZDOiwyX248hJ91isTbJZjPldjfIzPwKKvtGIrVWpKu95mw+QQ
+         DaZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798668027; x=1799272827;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nmqG0xwI961SD76QOOuU6PY7rTewfpWo55emmboMl2A=;
+        b=TOpLqdzq10kNcy6XreOVCXRz5ww8KPJDoXD+TMEchB+gM2h6q81Kx9BsuXkU7rq4/u
+         AhtwaLL/VTSrqvvVTM3DKsh6qTrnTqNlAdu7Y0CKj9wHcrAygdtZ5c3hsPZeoHqeTexZ
+         LHYIM6dU292d6s5wMOOtcENZUQeoVGWbWxpPJEcMGyapuh2afiFMY0TRo6poj+ycPvqJ
+         KvDbBqGVYb0fUIippAF301ncVARhkSgb8CVDYDlJ6B4OKM4k7QoZBdgGnsb9qqvhgdaG
+         jfWDctQHXB4VFTY9B8O5dYQNDwGC0uqP6mrOtlKJAunPZao39iog4OLGZgaS8YZTFofu
+         3Z0A==
+X-Forwarded-Encrypted: i=1; AL+hErH6RbuDIeToWjW8qenXaeksR47RrLsJr8W36qQ4F51lV/68dUdZxxikPBH6+5rzLuZ/3I44YheeDsC2IeWziQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFN18mhpzPLZMrP3dBPE8MyrrceAEVXXFFTFmoSh89teZbzU2SX
+	I64+k0y9BVaQEUb1uMLBfvSgrdrMXQk3fzmWSeaAS78WWCYzSw3AHMre
+X-Gm-Gg: AZFdTZecuZPtewGeeLZFtBMjIOvPCwUTci0Ox0iM1souqrGdhwHD6e3vKqt5gNM5VZP
+	VOBzZGCupeLWtY1FsFmhEzNOr6AU7bAkzrMWAZmM/cJehAvIHwxwuDu5qDbgiLfSHUqmMzj0+0i
+	MTCAU6RXx0HJ2jXSg+sTaRgPK6WCZDinf539/q86Mr0WfLLmO+mVKQSxNDCrDRTuk9/c70nojBF
+	hf7XaqBQoSc7xJGEKM0ST3PVcKdeI3Ftz3o1UY7YtT8m5JZUSaCsYPr2oTdXbIxwmt2l6nfp1B2
+	R9FQTLbV+EOLtxagRVaeJIDG+xb1OeklUzvB4aIYGrfIZafnzLzkyzIRfx4B2u1ka9pQNsLeS1m
+	IlgfWKxJM9ZtG7fK0F3nGJj+sZZa/nC/ZUBgd37I0PtuOeph+e8pcfquyaXtQcWzOh5EI/0dU/e
+	ZWw+4R1shlJ8QDFtX81qBbQ7n2QKtC7bMSCk2blvNXPMeY2+/VJNMFtRgf/X8jwmfgx41wkjwHC
+	Jc/7O8v3/VBBaSrsXqvoLdlyts6gfESpO3g1cDtxWNTLhdEIQkjTzORewGZ3JX1uFBAsF7h5HgH
+	suOfo46bya+zpIm0+djqlon3fjljkfTYPWRlHvTLPvMfqMV11HUNqCMI
+X-Received: by 2002:a05:600c:3e85:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bdcf8d67e4mr437167755e9.21.1798668026957;
+        Wed, 30 Dec 2026 14:00:26 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm73525805f8f.9.2026.12.30.14.00.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 14:00:26 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+Cc: Brooke Basile <brookebasile@gmail.com>,
+	Kalle Valo <kvalo@kernel.org>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH ath-next 0/3] wifi: ath9k: hif_usb: TX stops or pauses after a channel change
+Date: Wed, 30 Dec 2026 23:00:21 +0100
+Message-ID: <20261230220024.3867650-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -64,145 +98,31 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On 12/22/26 03:43, Mario Limonciello wrote:
-> It's the holidays.  I really think getting more info (such as a bisect
-> with the "bad" firmware in place) will help decide which way to move the
-> needle.
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Agreed, I will bisect the kernel with the bad firmware in place when I
-am back at my desk in early January.
+An ath9k_htc access point under traffic stops sending data for good
+after a few channel switches, because hif_usb_stop() frees the TX
+buffers of the URBs it cancels. 2/3 fixes that and needs 1/3. 3/3
+removes a pause of two to three seconds that follows some of the
+channel switches.
 
-In the meantime, two other users have reported the same problem on the
-revert MR (https://gitlab.com/kernel-firmware/linux-firmware/-/merge_reques=
-ts/1448):
+1/3 and 2/3 apply to 7.2.y and later; older stable trees need a
+backport of 2/3.
 
-- ThinkPad P14s Gen 6 AMD, same MT7925 [14c3:7925] / [17aa:e025],
-  kernel 7.3.11, 5 GHz to a FRITZ!Box 7590: with 20261126 (15110556),
-  iperf3 TX drops to under 1 Mbit/s with hundreds of retransmissions,
-  while iw still reports VHT-MCS 7. With 20261016 it gets 286-409 Mbit/s.
-  They also report that the Bluetooth firmware shipped with it
-  (20261126113256, 9a4b898c) fails with "Execution of wmt command
-  timed out".
+Mehmet Fide (3):
+  wifi: ath9k: hif_usb: clear HIF_USB_TX_FLUSH when the TX URBs are
+    allocated
+  wifi: ath9k: hif_usb: keep the TX buffers of cancelled URBs
+  wifi: ath9k: hif_usb: do not leave the device with half a TX frame
 
-- NETGEAR WiFi 7 USB adapter (mt7925u, 0846:9072), kernel 7.4.0,
-  5 GHz: with 20261126, ping to the router reaches 1-2 seconds on
-  average and downloads stall. With 20261016 it is back to a few ms.
-
-So 15110556 is bad on PCIe and USB, on 7.3.x and 7.4, and with
-three different APs. That makes a driver change between 6.18 and 7.3
-less likely to be the only cause, at least for 15110556. Note that I
-tested 6.18 with 20261016 (5a3f625f), not with 15110556.
-
-For both of them 20261016 works on 5 GHz. For me 20261016 breaks 6 GHz
-and degrades 5 GHz, which is why the MR goes back to 20260813. I have
-asked them to test 20260813 as well, so that we know the revert target
-is safe on their setups too.
-
-The bad firmware is now in tag 20261224, so distributions are shipping
-it (Arch has linux-firmware-mediatek 20261224).
-
-Thanks,
-Cristian Pacheco
+ drivers/net/wireless/ath/ath9k/hif_usb.c | 60 ++++++++++++++++++++----
+ drivers/net/wireless/ath/ath9k/hif_usb.h |  3 ++
+ 2 files changed, 54 insertions(+), 9 deletions(-)
 
 
+base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+-- 
+2.56.0
 
-
-
-Sent with Proton Mail secure email.
-
-On Tuesday, December 22nd, 2026 at 3:43 AM, Mario Limonciello <mario.limonc=
-iello@amd.com> wrote:
-
->=20
->=20
-> On 12/22/26 03:40, Thorsten Leemhuis wrote:
-> > On 14.12.26 14:41, Mario Limonciello wrote:
-> >> On 12/14/26 04:39, Thorsten Leemhuis wrote:
-> >>> On 12/4/26 15:22, Mario Limonciello wrote:
-> >>>> On 12/4/26 01:40, Thorsten Leemhuis wrote:
-> >>>>> On 12/2/26 21:46, Cristian Pacheco wrote:
-> >>>>>> In-Reply-To: <1478cfe8-f70f-4c65-b3e0-800e2d04d384@leemhuis.info>
-> >>>>>> Subject: Re: [REGRESSION] mt7925e: TX broken on 6 GHz (no DHCP) wi=
-th
-> >>>>>> linux-firmware 20261124 on 7.3.x; fine on 6.18 LTS
-> >>>>>> On 12/2/26 11:34, Thorsten Leemhuis wrote:
-> >>>>>>> Thx for the report. In case there is no reply here soon, please
-> >>>>>>> report
-> >>>>>>> an issue in https://gitlab.com/kernel-firmware/linux-firmware and=
- ask
-> >>>>>>> for a revert while describing the problem, as this from what I sh=
-ould
-> >>>>>>> not happen, as explained in
-> >>>>>>> Documentation/driver-api/firmware/firmware-usage-guidelines.rst.
-> >>>>>> Thanks, Thorsten. Issues appear to be disabled on that project: th=
-ere
-> >>>>>> is no Issues entry, and /-/issues/new returns 404 even when logged=
- in.
-> >>>>> Ohh, that must have changed recently, as I think the path I outline=
-d
-> >>>>> worked a few months ago for two other reverts (or I'm confused).
-> >>>>     I accepted pull requests from the robot from
-> >>>> Mediatek requested firmware changes.
-> >>>>
-> >>>> If a revert is needed and Mediatek agrees; send a PR with a revert.
-> >>>
-> >>> Well, a week went by and Mediatek afaics didn't even react from what =
-I
-> >>> see in this thread and the recent comment from Cristian in the follow=
-ing
-> >>> draft with a revert (or am I missing something?):
-> >>> https://gitlab.com/kernel-firmware/linux-firmware/-/merge_requests/14=
-48
-> >>>
-> >>> What now? Wait longer? Or revert to enforce our rules?
-> >>
-> >> Has anyone figured out why 6.18.y is OK and 7.3 isn't?
-> >
-> > Does that matter? If Linux' rules wrt to regressions apply for
-> > Linux-firmware as well, then users should be free to update one without
-> > changing the other without breaking anything.
->=20
-> It matters to explain the issue.
->=20
-> I say this because perhaps the right answer is actually to revert a
-> linux kernel commit.
->=20
-> >
-> > At least afaics. Or am I missing something? Or do we have different rul=
-es?
-> >
->=20
-> Gray area.
->=20
-> >> I would think there is some related driver work to understand this mea=
-ns.
-> >>
-> >> I have no problem reverrting firmware in linux-firmware but we really
-> >> need the vendor's permission.
-> >
-> > If we don't have different rules, that the linux-firmware maintainers
-> > should not have to wait for the vendors permissions. Of course it would
-> > be nice to have that (especially as a revert always bears the risk or
-> > introducing other regressions), but given that now another week went by
-> > without any reaction from the vendor (or was there one I missed?) is
-> > unfortunate.
->=20
-> It's the holidays.  I really think getting more info (such as a bisect
-> with the "bad" firmware in place) will help decide which way to move the
-> needle.
->=20
-> >
-> > Ciao, Thorsten
-> >
-> >>    They might prefer to have a firmware> binary change.
-> >>> A) An ack on a mailing list is totally fine.
-> >> B) A message on the revert MR.
-> >>
-> >> Just something we can link to.
-> >>
-> >>>
->=20
-> 
