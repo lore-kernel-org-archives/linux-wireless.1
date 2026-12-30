@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631457;
-	b=QFnFGiXf6jzD6N3iFAoKwCGux2LIBFfi5CMJoCP4SCtbQVxX0TskHOt5t7aVQlbN8TdI
-	 liKcobPEFYPaQT1ZeV2s356xb0GLQWWS8yv+BIDf7ALG1T9DY2Cip7ERIvEtigvEUEyT3
-	 /JZd5jmOjGFQR6LcrIDJKfG83Fr45Q8kVSQw1QEDlpyMhZuqAzfCowXbZoX9RGmSx8+F7
-	 p+5JCqJMcypZyqBk/lRTw9DBgQ5flm3vOqiq0wUYE/M9e3gJcs8XZgbm6KjKSUnQDYfOp
-	 CtZVxh1RlnB6mnWWZseFEZyZCayAPEVF+z3LZdisyjul+siQo+6+FrxkVVzTD/SMnzw==
+	t=1798631484;
+	b=1Adh9BQen/tkCKYJpHNlMWSeeHCQqNN/7zsR22kH4Dw9iJ6KbkMvbwnyGVnAc8UScDxG
+	 3LGKMllYP80IGrzi9ppGiCQDKNmaEcSmWx+3x5jeuY5Kgcb1qMT/kUR3QLsvRdEqkh79Z
+	 Oc0xlt8RKcNchHlx7PtGO3oaFKA8DwvOBgeiFgKJorwYJtmm0yJnr9h56NroQbpq9lD5y
+	 jNsoLBfTVUVLxOCvDL09pQpUFD8WYeV4n4uF0Zq+kPXZqHmMehiUOTvwkH/P7DFhNcUeo
+	 52cQMT8b5AzLbW5vxbGVT9zaYf8Qu3TN4yqqNIB5/1ItgzRl5V1syZyLIudEP1DkZLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631484;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=J88izu404/dqCRo5qMunvgL8qJ0xKgEEOCKziUzqB3o=;
-	b=0rX+vV67y+H+Ge5mhJpXWZRhbSWj2KgH3WSvq6DH7AJ0qiYCtId4cprDhMFueFRtjEFH
-	 zuhYSfSN3zZTFDmPAd4jI2jXKCVTK0TdeRE8WUthH7MZfyFe5qtiCBtbq+iOshCB1MhYZ
-	 jlmv6Ze7ejnLORNHcCsu6v1O413YTPfj5sE+ScK8tgtXFiR+JNnHYiUDF3c22gTK+dxM5
-	 wThMZpLw9gsY2ExZPC9chHII9CkEH7YrHNLh39mk9pu5DjcerJ5JDV6ywmeB7168U5QoP
-	 F5yPLG8kEU1LjgcoMk3IlnvLBoX48PXEcjffV4RfUx+GrUgXcWHDP97gZTOvVaI/2Pg==
+	bh=SEZM5R7r4L3shRg/EKjXZM3NLwzBC0U4LcdF9D7HQ18=;
+	b=aYsMReGaThGf51Gj4DQzHx8eAGaiaNnfxoS+pjGMrBqVcLi//c6+VXEZcQv2vN2gCvEw
+	 vkJ0v5Zko8no7MmMLSGFe84kekydMqGRw6F6qG3AzGa/7BDn8GaUstuHpeP0tfofRYRRP
+	 M8h08CSl93IbGNstWxU5a6N9kUAayj/nIJJFV7CJas0A/SCDUW/H8izCSGLPlPaXd/eVu
+	 gKsDjeCFI5O4o2lVl+waZIxmNhy67eeDbTCOoUSS1QON/94qw21F4vYX5/XxZBJiPU3ey
+	 BlMn1xDMJm8CSIVP4Vliz3dP8WLzXqy4XohuHjcHPg0OIzaqCWsTXDGtHH0mSTCC+7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pCf2BXpL;
-	arc=none smtp.remote-ip=185.70.43.16
-Received: from mail-4316.protonmail.ch (mail-4316.protonmail.ch [185.70.43.16])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cFdFvnr0;
+	arc=none smtp.remote-ip=79.135.106.31
+Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6838606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 11:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6838606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19931606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 11:51:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19931606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=pCf2BXpL
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cFdFvnr0
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798631454; x=1798890654;
-	bh=J88izu404/dqCRo5qMunvgL8qJ0xKgEEOCKziUzqB3o=;
+	s=protonmail3; t=1798631482; x=1798890682;
+	bh=SEZM5R7r4L3shRg/EKjXZM3NLwzBC0U4LcdF9D7HQ18=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=pCf2BXpLJKtz+tN7euF01kx2mktzmg3FzpAXkZ9h6o0SRLEIPv2NOWi/buIolWZaT
-	 80IU5m4Jf85Mre1VEK7D3pSqwnPFr5jRuLEgiLUtoow1EbSuLyA+H2ADEbLdjtGUG1
-	 lisM48IcjYp0g7aPQ+eLeJ+86CogGc2hclq2O+NX1IFHqV77J9cMQQ0sLAqMd1BDcn
-	 DG693pxqa74IXB9JwyMG3kDh5aYFXDfb18adI2ilgbT9UZx6F8F+tslFS9Z19qo0/w
-	 RJrAOMwF2QLwm7IeyvJH4dyMOsr0lpsQc0aGeNltQSQ/Lx+5kVfQMGE2+h3Bt7k1H0
-	 VAztfiW94iHtQ==
-Date: Wed, 30 Dec 2026 11:50:49 +0000
+	b=cFdFvnr0th4W6J/cDPyOKouvs0ZauHpDsV1+4z3cSSaqANfvMMxIcQ2NiZSxgt1Yc
+	 ntOEZGUCeExHurO1ZOsaCB4Ojv4mGvNf8ns9SOziMMCzGctddY08W/LMhQFNWE8bMD
+	 KepfXnSs3WkUyO4dxulkJWNjEASjSzKi6/oIP39dVTihl91jWGrsMekWwyyfs+tj6c
+	 ECGikzPgs21XPlZmMiZHLFTJIILr5fKUZqiZmXAiM6yG5ZbzMAuoqsOvN6qVkYIil/
+	 AIsVKwmfv4D8mkWoRvbMPicilh+a2MK1kBvlcvi5D1T2wqqNSn6eyfuNkal4+m8pfz
+	 Ic7o5a3MRBOHg==
+Date: Wed, 30 Dec 2026 11:51:16 +0000
 To: Luka Gejak <luka.gejak@linux.dev>
 From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
 Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH rtw-next 3/5] wifi: rtw88: limit hw_scan to two SSIDs with 4-page probe requests
-Message-ID: <3ZuVIryofKYOFnYTzykJbSKCttA78dJ64ExIISr_Kf7KgMbatpOhk9R7OmG1bwqmRy-4HEuXC8CVxWsu3ZOnjCH04a1CMHXyPEFTVy739D4=@protonmail.com>
-In-Reply-To: <C0DA72D8-EB92-4061-BDB1-72013CBE6032@linux.dev>
-References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com> <20261229-rtw88-hw-scan-fixes-v1-3-d74a1b17213c@protonmail.com> <C0DA72D8-EB92-4061-BDB1-72013CBE6032@linux.dev>
+Subject: Re: [PATCH rtw-next 1/5] wifi: rtw88: don't lose the hw_scan error while an AP is active
+Message-ID: <RI7nrw2fJ7LSCuJIMzD4yRLTflB_ON6pe2ez7sB9evZd2lPi_f-e-UIkYdbVkdtZx_5zwmHgKRpEll2IrevjGs1qpwmTpRwkjFTg4lNCQng=@protonmail.com>
+In-Reply-To: <43E6C2F8-CFDA-4714-B27D-03311F37826D@linux.dev>
+References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com> <20261229-rtw88-hw-scan-fixes-v1-1-d74a1b17213c@protonmail.com> <43E6C2F8-CFDA-4714-B27D-03311F37826D@linux.dev>
 Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 07ad2ffe6fb7822062fee07d8f37cea643050ce8
+X-Pm-Message-ID: 6fbf4c2f5ec2d034e0bd0872ec57100da66d6f5f
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -67,19 +67,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, 30 Dec 2026 10:49 UTC, Luka Gejak wrote:
-> rtw_get_max_scan_ie_len() already checks both firmware flags. Maybe turn
-> it into rtw_set_scan_limits() and set both limits there? That would keep
-> the SSID count and the space available per probe request together.
+On Wed, 30 Dec 2026 10:47 UTC, Luka Gejak wrote:
+> Maybe mention that the beacon download has to succeed for this to happen.
+> If it fails too, rtw_ops_hw_scan() already sees an error and aborts the
+> scan.
 
-Good idea, I'll do that in v2.
+Right, I'll add that in v2.
 
-> I think the comment would be clearer if it mentioned that we need one
-> probe request per band. With two bands, three SSIDs would already take
-> all 24 pages before we account for the dummy page and the channel list.
+> I think we should still undo the scan setup and wake the queues here,
+> but leave out ieee80211_scan_completed() when returning an error from
+> .hw_scan(). The same goes for the existing error path without an AP.
 
-Yes, that explains the limit better. I'll change the comment.
+Agreed, the hw_scan description in mac80211.h says the same. The path
+without an AP already has this problem today, so I'll fix both in a
+separate patch in v2.
 
-Thanks,
+Thanks a lot for the review,
 Eren
 
