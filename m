@@ -1,85 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602573;
-	b=gMS5KBqK7EbIrfloajBxIYZuu1fzpQ2UlEiS5yX8DUWD/GX1qhVkOdAq+sZPxzUGUpzv
-	 BjupVZoatIVTtb9sAMYwGiFXWcU4+bRv8bY4gRABl2et8IqT7/HmEVj8N0Fnac8ICpRKD
-	 KYwizHk3nf9LvU+vgNVVeax0Neq7CT3aKDEtJZsROIjXRx3J0ynl3eGASscgETIgmVb+s
-	 Ktn27kz/XIUYa5H2wDHd7hP8BsGEmxmVEbi5KmD2mLeqm5ox1kaZjbPDC3ezHpV48A5L1
-	 WA6bRKn4R6nWPm/r36sSzvhcXuzLAZWEGRfqol2tJDU3E9nMcavM6NCdwKxVHEY1f0Q==
+	t=1798604548;
+	b=bmFpu0WtQSl2IFtxZOm2C4dCJyuOA/z9fw/q4eEq6rIS4unEm9pd/C9M2f3Xgok8/lUb
+	 ecvnzq4EGPi1MFCT4bWklQIRx0uIx3wNhyUcsOb9Yr94UzBgomEDFI97a5boNLjUtMVJS
+	 BQO3pPQLbgkRQqR+3dIBtLdjghz5zOChv6t7j1PvAQwc7a3QXV5BEinKwF+yDOzqQE5/j
+	 kzy/aY6u48Ll30Zs35T4Ke9SuEtT5CZ+67JNvIK8YWDQl0SYilZaqfoo5dtORBSh/m0OP
+	 GRUDT9FxmEtM5k+LQJ+7Bb30pM/QoFmDnr6MkwQeqGOHFR29TYjqbrH1ZmC9nka3CBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602573;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=o1bPtDpecSbaNk1B4Q0KWlDINLRw8XPM7Hmo7uqDaMQ=;
-	b=i4r1pPXZ4pHz4IiUwoE3BJ5ubq9N2eyFI53iZmz2AqGvpupFI24s06AQcG+y4jWhqKbw
-	 w6I52ZvX/ZWiwbwTnYDUoXk/lWLwalmlFi2JKk0mmI5F+OD70kOSPj67HruJy0s013YpB
-	 rhANI8HAOjnu80ZQXQFBaLjPBN8g68YMOX/bIbVbKzfpem5aZLlYTF50rRt+Jvi7rnZQi
-	 g/v+alyBN3SRCBPTRNAwdMTQ7KjUTIWZbIDq2Pm7HrlVxyzRxcFpOveUTcQhbw5U6REtk
-	 SOIzR+AvcSAuAwXgJlM8d+llM6g5nrfSjaPVnZ0ocKSIkBQg1+spPRXnkC8MyW0tx5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604548;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=856tSpgm12ktSGrBlVxF+ugMHrXT+/AQfvQuC1DZ5oU=;
+	b=tnkDlVR7GOu1aSoM5a7uTLawSe/Mh29jdzb7gaHGNw4khQzoolFLiBWjmbd/0ZtoG7JH
+	 1pQrljMsUzyfoTu6860j57CmSO3spbLolGrq5v48bVXDrc1xKt9mMIqbmYScj4xRC7mFG
+	 8WnCzwqw5cbPgTSQ99RiUD+rcQPyAkKRx5ykS7Ls9yD5hHk5f1HOE64/xKVCzszEAcz+V
+	 KJ/XFhte0wwP8Jcc2jLjxLRf1Ins/1xfxdrUTFuhoeas6qPNHgvdWgz2gP/N4MtZoSkdZ
+	 yTrkbTxrrE5CQfPVRs/hJfPkHrMRFjF31fpbgPSAZ+wj+gjvXH7Mw7um4ESZXL37IiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=diQ5RqYU;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 631AC606A685
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 03:49:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 631AC606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=diQ5RqYU
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BU3n2GB13828070, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798602542; bh=o1bPtDpecSbaNk1B4Q0KWlDINLRw8XPM7Hmo7uqDaMQ=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=diQ5RqYUqpqG84fv7gt3UiSLXOBRpfC2HkYk9GyuguNrSdHO53lOfT+aojLwp5Kjt
-	 h+2sz8r4NXvM7EMHZOXmpP04104Z/B1QvjxX+uaJgL4cLrR2rOLDIc4VbYtWWPKMIo
-	 61A1Bv0PymK7QmORjVULJwL2nwAZBWa9AZjRFO7SCUK41V4xnwnS5z3crmGe69sF3q
-	 0LsDLlNG1U3q/gL4/O3q87op9XQEDn5N0Fj6u4N/KvEs9I/ea8lnNnYXRA9lw2l9EL
-	 WA36DIwUNw5ccBb22Ua042cWAPbUNloJzKwksEeRKhRyIH1W6TWYQ2Zn2AFzobqtaL
-	 xG0/obgIkXcUw==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BU3n2GB13828070
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 30 Dec 2026 11:49:02 +0800
-Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 11:49:02 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 11:49:02 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Wed, 30 Dec 2026 11:49:02 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: "jeff.chen_1@oss.nxp.com" <jeff.chen_1@oss.nxp.com>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>
-CC: "johannes@sipsolutions.net" <johannes@sipsolutions.net>,
-	"francesco@dolcini.it" <francesco@dolcini.it>, Jeff Chen
-	<jeff.chen_1@nxp.com>
-Subject: RE: [PATCH wireless-next 1/2] wifi: nxpwifi: add firmware TRPC
- command support
-Thread-Topic: [PATCH wireless-next 1/2] wifi: nxpwifi: add firmware TRPC
- command support
-Thread-Index: AQHdmAmbXQZQSSCq7k+svA/kCPDUebd07ogw
-Date: Wed, 30 Dec 2026 03:49:02 +0000
-Message-ID: <899aa00f36de4427bb155516e512761d@realtek.com>
-References: <20261230025720.1122573-1-jeff.chen_1@oss.nxp.com>
- <20261230025720.1122573-2-jeff.chen_1@oss.nxp.com>
-In-Reply-To: <20261230025720.1122573-2-jeff.chen_1@oss.nxp.com>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928D5606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 04:22:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 928D5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-5803be34d75so2979619b6e.0
+        for <linux-wireless@vger.kernel.org>; Tue, 29 Dec 2026 20:22:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798604546; x=1799209346;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=856tSpgm12ktSGrBlVxF+ugMHrXT+/AQfvQuC1DZ5oU=;
+        b=u2c5mB1Pl3zBUmsvfRtJ4H/gLcFWNc2seUjiiq+cCI1845ya5W8EOjTXkjPAD2y2pZ
+         QyS9giyL24R8uFFgrOYyEWJ184E5wXS6RYPR9H3tAAArp0w7HcO9d/79dSjN05+M/ozJ
+         6FE2p3dR7BMul5eCXLXZcd1DqDncluhq8O3p7PTVZVQXtrO009m2A7WdBDKOCBRXtBI9
+         PyILSARXPbM1d6RYPyt+N8ojGIkeCms4PkJxvVjYUCCkiMfop661xCnJ+eU2CppXaoIF
+         /8/5s5Tiucev+YJf/ggfz1HKoFpOqEn29IBc2tTsY9hrOQcMeDt/I/OVw5A0MptItsAl
+         0u0g==
+X-Forwarded-Encrypted: i=1; AL+hErE9fxiajgOnLwwa0c4wL09WwSqqv52iXmxwZIX2/asVnc3XCith0pE/LIomorCsHzofVMXEcfaglnvGuN9VGw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+aKr9aGiRvIsEBcswp/lDVy69eSdjT4mFfUDdnQP5enpIyAAb
+	ftp8Yzlb6ivOl+NuI7cFa2o7TPrdrp3T5xx4FMRNrGD8PNRtKy4vpccF9025q/ZlUjaGwdCxkTQ
+	vUqIVkSLAVO5hHbPoOkbqOwfhZH8dRI8jF/AhUr12fdis0UD8sDlYGerYpCQ=
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -89,62 +58,200 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Received: by 2002:a05:6808:4491:b0:594:529a:28d0 with SMTP id
+ 5614622812f47-594529a2d67mr6618061b6e.9.1798604546616; Tue, 29 Dec 2026
+ 20:22:26 -0800 (PST)
+Date: Tue, 29 Dec 2026 20:22:26 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b348702.be6d0952.1f44bd.0027.GAE@google.com>
+Subject: [syzbot] [wireless?] general protection fault in __simple_recursive_removal
+ (3)
+From: syzbot <syzbot+e702b8d949d476344187@syzkaller.appspotmail.com>
+To: benjamin.berg@intel.com, dakr@kernel.org, driver-core@lists.linux.dev, 
+	gregkh@linuxfoundation.org, gregory.greenman@intel.com, johan@kernel.org, 
+	johannes.berg@intel.com, linux-kernel@vger.kernel.org, 
+	linux-wireless@vger.kernel.org, miriam.rachel.korenblit@intel.com, 
+	netdev@vger.kernel.org, rafael@kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-jeff.chen_1@oss.nxp.com <jeff.chen_1@oss.nxp.com> wrote:
-> +static int nxpwifi_ret_chan_trpc_cfg(struct nxpwifi_private *priv,
-> +                                    struct host_cmd_ds_command *resp,
-> +                                    u16 cmdresp_no, void *data_buf)
-> +{
-> +       struct host_cmd_chan_trpc_cfg *chan_trpc_cfg =3D
-> +               &resp->params.ch_trpc_cfg;
-> +       struct nxpwifi_ds_chan_trpc_cfg *usr_chan_trpc_cfg =3D
-> +               (struct nxpwifi_ds_chan_trpc_cfg *)data_buf;
+Hello,
 
-No need casting from void*
+syzbot found the following issue on:
 
-> +
-> +       if (le16_to_cpu(chan_trpc_cfg->action) =3D=3D HOST_ACT_GEN_GET) {
+HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=1654c0ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=7e8d55f22b0423eb
+dashboard link: https://syzkaller.appspot.com/bug?extid=e702b8d949d476344187
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
 
-Early return will be more readable and reduce indent.=20
+Unfortunately, I don't have any reproducer for this issue yet.
 
-> +               u16 resp_size =3D le16_to_cpu(resp->size);
-> +               u16 resp_len;
-> +
-> +               if (resp_size < S_DS_GEN)
-> +                       return -EINVAL;
-> +
-> +               resp_len =3D resp_size - S_DS_GEN;
-> +               /* The firmware response contains action, subband, and TR=
-PC
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/72d3d9c95c08/disk-19ccdec1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/d8c55f8b8711/vmlinux-19ccdec1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/5a3f4dc58f78/bzImage-19ccdec1.xz
 
-First line of block comment should be blank.=20
+The issue was bisected by AI to:
 
-> +                * data. Validate that the payload length is within bound=
-s.
-> +                */
-> +               if (resp_len < sizeof(chan_trpc_cfg->action) +
-> +                              sizeof(chan_trpc_cfg->subband) ||
+commit 0a3d898ee9a8303d5b3982b97ef0703919c3ea76
+Author: Benjamin Berg <benjamin.berg@intel.com>
+Date:   Wed Dec 20 02:38:01 2023 +0000
 
-resp_len < sizeof(*chan_trpc_cfg) ?
+    wifi: mac80211: add/remove driver debugfs entries as appropriate
 
-> +                   resp_len > sizeof(chan_trpc_cfg->action) +
-> +                              sizeof(chan_trpc_cfg->subband) +
-> +                              NXPWIFI_MAX_TRPC_BUF) {
+reasoning:      https://syzkaller.appspot.com/ai_job?id=a31853ba-b09b-48fb-acf1-a17308c8842c
 
-resp_len > struct_size(chan_trpc_cfg, tlvbuffer, NXPWIFI_MAX_TRPC_BUF) ?
+AI-generated root cause summary:
+ieee80211_debugfs_remove_netdev() and ieee80211_debugfs_recreate_netdev() in
+net/mac80211/debugfs_netdev.c recursively delete sdata->vif.debugfs_dir (which
+destroys stations/ and every child sta->debugfs_dir) without clearing or
+recreating sta->debugfs_dir on existing sta_info entries belonging to sdata.
+When drv_remove_interface() invokes ieee80211_debugfs_recreate_netdev() while
+stations remain alive (such as during __ieee80211_suspend() via debugfs
+reset_write or ieee80211_reconfig() rollback), sta->debugfs_dir becomes a
+dangling pointer to a killed/freed dentry with d_inode == NULL. Later station
+teardown in ieee80211_sta_debugfs_remove() passes that stale dentry to
+debugfs_remove_recursive() -> __simple_recursive_removal(), crashing on a NULL
+inode dereference in inode_lock_nested().
 
-> +                       nxpwifi_dbg(priv->adapter, ERROR,
-> +                                   "chan_trpc bad resp len: %u\n", resp_=
-len);
-> +                       return -EINVAL;
-> +               }
-> +
-> +               usr_chan_trpc_cfg->len =3D resp_len;
-> +               memcpy(&usr_chan_trpc_cfg->action, chan_trpc_cfg, resp_le=
-n);
-> +       }
-> +
-> +       return 0;
-> +}
-> +
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e702b8d949d476344187
 
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+e702b8d949d476344187@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 0a3d898ee9a8 ("wifi: mac80211: add/remove driver debugfs entries as appropriate")
+
+netlink: 8 bytes leftover after parsing attributes in process `syz.0.1356'.
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000028: 0000 [#1] SMP KASAN PTI
+KASAN: null-ptr-deref in range [0x0000000000000140-0x0000000000000147]
+CPU: 0 UID: 0 PID: 12439 Comm: syz.0.1356 Tainted: G             L       syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+RIP: 0010:kasan_byte_accessible+0x15/0x30 mm/kasan/generic.c:210
+Code: 00 00 0f 1f 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 48 b8 00 00 00 00 00 fc ff df 48 c1 ef 03 48 01 c7 <0f> b6 07 3c 07 0f 96 c0 e9 8e e8 81 09 66 66 2e 0f 1f 84 00 00 00
+RSP: 0018:ffffc90003527188 EFLAGS: 00010286
+RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: ffffffff81e9646f RDI: dffffc0000000028
+RBP: 0000000000000140 R08: 0000000000000001 R09: 0000000000000000
+R10: ffff88805c0fd43b R11: 0000000000000000 R12: ffffffff81e9646f
+R13: 0000000000000001 R14: 0000000000000002 R15: 0000000000000000
+FS:  00007f81934076c0(0000) GS:ffff88812218d000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f61c1721368 CR3: 000000002efbe000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ __kasan_check_byte+0x13/0x50 mm/kasan/common.c:587
+ kasan_check_byte include/linux/kasan.h:407 [inline]
+ lock_acquire kernel/locking/lockdep.c:5915 [inline]
+ lock_acquire+0x132/0x380 kernel/locking/lockdep.c:5898
+ down_write_nested+0x8f/0x1f0 kernel/locking/rwsem.c:1767
+ inode_lock_nested include/linux/fs.h:1076 [inline]
+ __simple_recursive_removal+0x7f/0x5c0 fs/libfs.c:581
+ debugfs_remove+0x5d/0x80 fs/debugfs/inode.c:792
+ ieee80211_sta_debugfs_remove+0x38/0x80 net/mac80211/debugfs_sta.c:1316
+ __sta_info_destroy_part1+0x679/0x1920 net/mac80211/sta_info.c:1501
+ __sta_info_flush+0x3af/0x720 net/mac80211/sta_info.c:1919
+ sta_info_flush net/mac80211/sta_info.h:1010 [inline]
+ ieee80211_del_station+0x98/0xc0 net/mac80211/cfg.c:3011
+ rdev_del_station net/wireless/rdev-ops.h:230 [inline]
+ nl80211_del_station+0x595/0x930 net/wireless/nl80211.c:10294
+ genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
+ genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+ genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
+ netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
+ genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+ netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+ netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
+ netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
+ sock_sendmsg_nosec net/socket.c:798 [inline]
+ __sock_sendmsg net/socket.c:816 [inline]
+ ____sys_sendmsg+0xa13/0xb90 net/socket.c:2711
+ ___sys_sendmsg+0x208/0x270 net/socket.c:2768
+ __sys_sendmsg+0x168/0x220 net/socket.c:2800
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x780 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f81925a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f8193407028 EFLAGS: 00000246 ORIG_RAX: 000000000000002e
+RAX: ffffffffffffffda RBX: 00007f8192836098 RCX: 00007f81925a9c99
+RDX: 0000000020040080 RSI: 0000200000000080 RDI: 0000000000000005
+RBP: 00007f819263e253 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f8192836130 R14: 00007f8192836098 R15: 00007fffb55a2448
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:kasan_byte_accessible+0x15/0x30 mm/kasan/generic.c:210
+Code: 00 00 0f 1f 00 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 90 0f 1f 40 d6 48 b8 00 00 00 00 00 fc ff df 48 c1 ef 03 48 01 c7 <0f> b6 07 3c 07 0f 96 c0 e9 8e e8 81 09 66 66 2e 0f 1f 84 00 00 00
+RSP: 0018:ffffc90003527188 EFLAGS: 00010286
+RAX: dffffc0000000000 RBX: 0000000000000000 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: ffffffff81e9646f RDI: dffffc0000000028
+RBP: 0000000000000140 R08: 0000000000000001 R09: 0000000000000000
+R10: ffff88805c0fd43b R11: 0000000000000000 R12: ffffffff81e9646f
+R13: 0000000000000001 R14: 0000000000000002 R15: 0000000000000000
+FS:  00007f81934076c0(0000) GS:ffff88812218d000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007fff83a1bf98 CR3: 000000002efbe000 CR4: 00000000003526f0
+----------------
+Code disassembly (best guess):
+   0:	00 00                	add    %al,(%rax)
+   2:	0f 1f 00             	nopl   (%rax)
+   5:	90                   	nop
+   6:	90                   	nop
+   7:	90                   	nop
+   8:	90                   	nop
+   9:	90                   	nop
+   a:	90                   	nop
+   b:	90                   	nop
+   c:	90                   	nop
+   d:	90                   	nop
+   e:	90                   	nop
+   f:	90                   	nop
+  10:	90                   	nop
+  11:	90                   	nop
+  12:	90                   	nop
+  13:	90                   	nop
+  14:	90                   	nop
+  15:	0f 1f 40 d6          	nopl   -0x2a(%rax)
+  19:	48 b8 00 00 00 00 00 	movabs $0xdffffc0000000000,%rax
+  20:	fc ff df
+  23:	48 c1 ef 03          	shr    $0x3,%rdi
+  27:	48 01 c7             	add    %rax,%rdi
+* 2a:	0f b6 07             	movzbl (%rdi),%eax <-- trapping instruction
+  2d:	3c 07                	cmp    $0x7,%al
+  2f:	0f 96 c0             	setbe  %al
+  32:	e9 8e e8 81 09       	jmp    0x981e8c5
+  37:	66                   	data16
+  38:	66                   	data16
+  39:	2e                   	cs
+  3a:	0f                   	.byte 0xf
+  3b:	1f                   	(bad)
+  3c:	84 00                	test   %al,(%rax)
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
