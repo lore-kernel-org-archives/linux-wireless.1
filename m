@@ -1,61 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.88.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798654594;
-	b=KK/tpPGSdK5l7GkgKaEF5uOMfFML+feCKgFoDI0WHYZdDlgirz2ThYHDM4rJEO+UBXyi
-	 TTNh8fhJJf4bIlB8xqmYWGEddyFLLTne313AKjICh0Q4Go7i/ifY5n6pqP8KD6YZqz4vH
-	 HygGbgx91Qh5BxxQkEEYcdYQ1v/2dIVFN40/G1R7cAmd5Pda9keZPrve7FrYZc7gQYcKh
-	 ZSlF/XCCNp/9wCko0D7ytpMAGMyukLUYacQi564WXHsSv2HGkfXHaq1CIkQoFtH6eAuE0
-	 4lWdO8HOTeZrb5ynIl4G+lIlYM8uz3EfeXo64oYTgg0iBLcF50DRp0K0H/lrAFFQCpA==
+	t=1798655084;
+	b=VljKxwZ8pLFWRPfewR9PpQ7Srxu+c64mPWM/T8WubzJOob4k3zt9j31ZXzBEx2uaMciW
+	 ofJKb79tNz9ipZEO6gWNaKcbEdqSRVSdxPPB6k7wW8B8aLrtlB6LIrwRsMALGhVTfdwxH
+	 /gthPhvBBqn4v3Nb1w6aA8Mzz2gwAfCaSO569OfBAwZmOogAcNPKnfl5YzHORxEsTQmEu
+	 sbEDsWqkwV35HDxrPYkfnY74ikAqVT14+HeVflpN+ID98YjFvKI8F6UGKUOzKQ7fpM7aZ
+	 hNoWxFjWepyxf7eCv4w/Ak0cMdeqrbmwEF4kuKww6xy/fJd73KGhX4InaZ1/IE90UEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654594;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hQLciqCxtd9hBhbgR2W0tYfSy9Y9pQFoDD9yX89/ZX8=;
-	b=xXTCyqtWEY4tFc2MsoQnpP1dWPWqxrMcxt8cERFnLFwnoxf42ywC468J2rshK/Vw0C1Z
-	 Gsmpzn8wJN4tmagxzj0uQpLiCNYs1rcDe6JldXbQYHe3rGbGLvAHpVYnyc3rkljaiF2h4
-	 rt0DDhASw5C8mHRq1gEY31yUb5nQBR/5AiTzog+b2mB6hBysq+MRHGgusUxpFUEWkogpC
-	 vPVpbREHcNnNsVNSnzRZyyxqwQogYJCSVhFD7E0n9/z0FB39p4vCDt8x7Yzn5Bnxyy0Zq
-	 rviaGZcofBGpLnEEwTx/oRcu9N/qtVmxQPHa9vFWxbpEg0mumHsnc2A3ZnxpFnHUE7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655084;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Authority-Info-Out:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=YpgrWOmiyNNZj1mKW1dQx3I2oOpKyxbv5KIpWRms45s=;
+	b=khfm0ue1D49AYINxoTf63k5PFcXmiCXKhDe7L+lEtWwqLlURZCqQTa3lhB8xY35/kvUG
+	 j2s8A6nzrgZG/+P6dxAwnMTh92sprxJ8qdy9bCR3or1tAxj36g9PE+ThzpVX8hj0OQe5Q
+	 6Za+6yblqejG+4tgiw+QkhS7LKsFLrbOvW/WpUtLwGkTLpudTR4YpDBQ7tri4JOUOrwxB
+	 XnTOI0CMYRmcc5M8jjRN0MjZMc7BO5Hu9RaQCavwEl08lvJ4r2/+qDU/dSmdufVzTkN5h
+	 lIAw4y2xuUlh8u13SM5Yx9aAMLoeD2Df9xtwqiZ2E2qcedMHRFOGYfOFJ5qNNj5ng4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FXAb0G58;
-	arc=none smtp.remote-ip=95.215.58.206
-Received: from out-206.mta1.migadu.com (out-206.mta1.migadu.com [95.215.58.206])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=BkJ9XZml;
+	arc=none smtp.remote-ip=57.103.88.115
+Received: from outbound.ci.icloud.com (ci-2007l-snip4-2.eps.apple.com [57.103.88.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B92E606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 18:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B92E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4925B606A683
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 18:24:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4925B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FXAb0G58
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=sQYrjJ/gitM9WT9Faq6DOYih+Lmzfxv/CCdzXrezaw0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798654591; v=1; x=1799259391;
- b=FXAb0G58SMw7Hyh2GZKDuTnf7fzJN7J81Dv4BzYGdYsX5avmtEK/jkb8mQoZ/sfuzqXheejZ
- 45yToUlJOUt4XZl0F/cF2qC4aRT3GyzJY8WbRuzTZnDM4yFcMuRZ0q95IAYUn8519FfKBPsHkFG
- aVBP5pi9cbkoksxeCoMzJaSc=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ad51a2abc4fe82ed;
-	Wed, 30 Dec 2026 18:16:31 +0000
-X-Mizu-Trace-ID: ad51a2abc4fe82ed
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 30 Dec 2026 19:16:25 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Bitterblue Smith <rtl8821cerfe2@gmail.com>, linux-wireless@vger.kernel.org
-CC: Ping-Ke Shih <pkshih@realtek.com>
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next=5D_wifi=3A_rtw88=3A_pci=3A_D?=
- =?US-ASCII?Q?isable_ASPM_for_ASUS_VivoBook_15_X540UAR?=
-In-Reply-To: <843c169b-bdb8-4a99-9946-a4f24b7a11f6@gmail.com>
-References: <d832464c-e80a-4b68-9f41-fb60242c7a93@gmail.com> <3C47948C-8AE4-4E9A-8921-98C89303289F@linux.dev> <843c169b-bdb8-4a99-9946-a4f24b7a11f6@gmail.com>
-Message-ID: <5C513DDE-041C-4E07-9FDC-6D3F2B9E2D56@linux.dev>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=BkJ9XZml
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-1 (Postfix) with ESMTPS id 9462E180133D;
+	Wed, 30 Dec 2026 18:24:40 +0000 (UTC)
+X-ICL-RepId: 01a2c832-7853-7bda-b225-7857c9a4ea5f
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798655082; x=1830191082; bh=YpgrWOmiyNNZj1mKW1dQx3I2oOpKyxbv5KIpWRms45s=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=BkJ9XZmlyU10NV26NIWDzik6DVeHZf56kueRm8GThygsWjEJzCzycm50YwAcXFvGrhKE9nGFgfqEK9iTiTGDXnxBSofZ8EQLDb117EaX8iN9fsU/a8blKGjvvNuK3/6RSS0StzBh6IUfGTDtgFQ1uX3QoKONGH7O8/Gm7yYMxYnttQuxBYrJbHxU6KNHz8mkGW7rs1QPalLML2azyWMhP/JO21+d9nRmSn1iydjN6Sm93poeoRKBi3sEgMrgPO0PLypxrg9rJlUWR9limrnHh4yex6KRy2Q0zophOeMn8yMmCJkUoad6FQCNNsIYAS/u88K+rOXAhwkMBEHoha54NA==
+mail-alias-created-date: 1798386034529
+Received: from localhost (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-1 (Postfix) with ESMTPSA id AD2FA1800C92;
+	Wed, 30 Dec 2026 18:24:38 +0000 (UTC)
+From: =?UTF-8?q?Paris=20S=C3=B6zbilir?= <paris.oss@icloud.com>
+To: stable@vger.kernel.org
+Cc: pepe.schlehofer@gmail.com,
+	pkshih@realtek.com,
+	linux-wireless@vger.kernel.org
+Subject: Please apply baad96aeac74 ("wifi: rtw89: regd: avoid freeing devm-allocated 6 GHz band") to 6.18.y, 7.3.y and 7.4.y
+Date: Wed, 30 Dec 2026 21:24:20 +0300
+Message-ID: <20261230182420.10020-1-paris.oss@icloud.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -65,65 +62,94 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=A5v5rKWG c=1 sm=1 tr=0 ts=6b354c68
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=M51BFTxLslgA:10 a=x7bEGLp0ZPQA:10 a=F800Xm4j85IA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22 a=rTYalSTkCNLXJ8AnNgZk:22
+ a=v3ZZPjhaAAAA:8 a=wSPVg8UhnCYBc76bshsA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX3h8xrozLnYW/
+ GAw7xLqkMuiVaz7RVjvnZgm4uC7N25sKXsm3dgyBm4Mkk2THQ4iEOqzOQ6B9ne7F3WjIvfoqesM
+ ZEHeudYQ9vwy9CPi05S0Ghk3/zE2UA9D55oYKnBDa+6IIL2jch8K/FJNhQiCMtV7rtp6J05GCia
+ Oc0JXuBqZptuRRp7M1MBCNM6KC8OxwysXAMaomztZ6o7XLBYhkgDvLSPiBpa9Op72BP+Jd2+Vtw
+ Cl378SYGq3510HVlSYz4njxLQkwRQmo87KSkYUVLpRNdgsXQufZK9b0b5lhGMTVhx93S10QUI7g
+ kbZ309gfIydt0OabGu0T62LZYtslKnq7/6QddOx3eFzo/Cr9wAhVq7rg8jti38=
+X-Proofpoint-GUID: dJ3Bc9DrXkyvsKhNeOs52z8An7R1KMwG
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA3MSBTYWx0ZWRfX+xLAXm6y79Pp
+ 3IYm8OLeCpHAoLR67k5iKZXLqkEvXzhFHA7+s1BTNzIRWnEetWj+yt+TWJfKNDYnj3DaHM/sZta
+ jkqsXXoGp//XtMqe2t8DQ0pqmSeaZnE=
+X-Proofpoint-ORIG-GUID: dJ3Bc9DrXkyvsKhNeOs52z8An7R1KMwG
+X-JNJ: AAAAAAABEsq523xpPS1sHcYkpMdyaBUTV409+eiLzRK4x9t2hH2BlZbXDrPwB0/ZYgwIQi
+ RkWYZazjKuDq6LIT0N6zHrawioW4S15k98ymdF8d8smFABW5b5+CY586y23u2E6SKW/f6D
+ bS9C35M0H/XXeMkJmOL2hp69l0ZjUZXMJjOJ8njFuGRRTkL4FcrVRCzFx/zXxaFUDJERjT
+ m0bF/0L2ERCtY6powDY7Eu0WXg4KGyVKi3eb967O/hK/QrF1dVudNjq0LBpVRZy9J9kV51
+ yVc7q0Gi9Jh78g9DJgQrV9qVzdCg8uSwFpNKcyu571zSBi1EhEOpV+tU0Fvh9/EVjfwu7T
+ hS/pfS2QbBJiKQMMj+elqY7vvRbpz7yJvGLXBd+JJHoXa37JCuFM47LHukDI/QI4SRTAZN
+ 8p+PAd71bVRJK/pYVHRNlWQgcyi/yO0VLKy6O6bpgh+/T8NOGsJYkknqWe7jvpxIIWyyZb
+ oKmYuK/3xW3xxTp8bkPZete0ZSXllGSI4M/jhAUk9FYGlKMzbrOEFXTVzDX5kuGZcgBcQq
+ Ewsgk1QzlRq2QElHwU05D3hvg59x2cHWbm5Y8ROPCvIhKqtXSmIXeM0y85KPqQkOwXIi6h
+ E19RGeA/MjXjDL9eIjD6VUJF+JTPO/ZoCwf/u1w1/4VO4hd4hCV7B5as4ZQTdRTIztGNKH
+ QGsKIWOkyJZ1WsfImEa/qPI3YmbWgck+boHzGaOmYZTOS5qJ+dY5eOI+Ezj11rxwTcFjOl
+ KnpPy7eCPyb5eBsmV76iiHNPfgYbjG0N1XSSkKqDXeKN5d11hpZC+LJexa9O+IH6b1mXC2
+ GNumXhsf+zPunVUiuikb+w/6kkyAAjXb0dKvkFIoT2U7thczSboi2ygPnXN+f+ko3qAile
+ fOpumJL4vDEmD7SO768xsmVoARJ0f1EhWYifqlNrsy91pOP0C4R/NBYe2XvPS+Chq7nLNY
+ 4h+WkL32EpptDO7A/qc/deRszkp40MsHkvAwK8ZzkNRBQobsj9v2MrL7kZ0mXd5pj/MeeI
+ Loji6CUWHWLTy+vHB7/mHtcsUxdNyLHrE8iX1m9BpGAFQFED7VAETBKNODk1KTqSeg/LPp
+ l6BK0qAqC+g3mm+gpuB1EPDGR2Sxvdrz+Z4gG9DRXDYvHAv2W9K6xdKMQXuyP2gyx/zBKs
+ 7/3laJXX0+uWN/eDAaw2KoffI+iJ11FnLRhT4W+S/twj1YJXVELHT7VAupHwR63QNuW3qV
+ euOiEJJMQvLypQnrya/iUhU7besOzYPqRznG2ncEnRfY2QddE2JklxvQKe8dNqRReOYTqC
+ 0r+3KemEE1nFI=
 
-On December 30, 2026 6:28:14 PM GMT+01:00, Bitterblue Smith
-<rtl8821cerfe2@gmail.com> wrote:
->On 30/12/2026 12:17, Luka Gejak wrote:
->> Hi Bitterblue,
->> 
->> On December 29, 2026 10:11:19 PM GMT+01:00, Bitterblue Smith
->> <rtl8821cerfe2@gmail.com> wrote:
->>> A user reports errors which go away when ASPM is disabled:
->>>
->>> [ 14.489284] rtw88_8821ce 0000:02:00.0: PCIe Bus Error:
->>> severity=Correctable
->>> [ 14.489286] rtw88_8821ce 0000:02:00.0: device [10ec:c821] error
->>> status/mask=00000001/0000c000
->>> [ 14.489290] rtw88_8821ce 0000:02:00.0: [ 0] RxErr | Receiver |
->Physical
->>> Layer
->>>
->>> and
->>>
->>> [   59.194117] firmware failed to ack driver for leaving Deep Power
->mode
->>> ...
->>> [   59.195208] rtw88_8821ce 0000:02:00.0: failed to read ASPM, ret=-5
->>> [   59.198396] rtw88_8821ce 0000:02:00.0: failed to send h2c command
->>> [   59.306182] rtw88_8821ce 0000:02:00.0: firmware failed to leave lps
->>> state
->>> [   59.309405] rtw88_8821ce 0000:02:00.0: failed to send h2c command
->>> [   59.912060] rtw88_8821ce 0000:02:00.0: failed to send h2c command
->>> [   59.915265] rtw88_8821ce 0000:02:00.0: failed to send h2c command
->>> [   59.918461] rtw88_8821ce 0000:02:00.0: failed to send h2c command
->>>
->>> Add a quirk to disable ASPM for this laptop.
->>>
->>> Link: https://github.com/lwfinger/rtw88/issues/471
->> 
->> On top of what Ping-Ke said, should this be Closes, as it is a bug
->report
->> with a patch addressing it?
->
->Sorry, I don't know.
->
+Hi,
 
-I'm fine with either. Closes: just sounds more logical to me, but it isn't
-a big deal.
+Please apply this mainline commit to 6.18.y, 7.3.y and 7.4.y:
 
->> 
->>> Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
->>> ---
->> 
->> Either way, quirk looks good to me,
->> 
->> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
->> 
+  baad96aeac74 ("wifi: rtw89: regd: avoid freeing devm-allocated 6 GHz band")
 
-Ping-Ke, please carry my Reviewed-by in v2.
+It fixes 145df52a8671 ("wifi: rtw89: Convert
+rtw89_core_set_supported_band to use devm_*"). All three trees still have
+the bug. The commit has a Fixes: tag but no Cc: stable.
 
-Best regards,
-Luka Gejak
+The changelog describes a second free at device teardown. On my laptop the
+first free is already a problem, on every boot. When ACPI disallows 6 GHz,
+rtw89_regd_setup_6ghz() passes two devm-allocated pointers to kfree().
+They point 0x28 bytes into the slab object, after the devres header, so
+the slab gets corrupted during probe.
+
+Hardware is a Lenovo ThinkBook 14 G7+ (21TH) with an RTL8922AE. With
+slab_debug=FZPU,kmalloc-* on 6.18.69 (distro build, rtw89 source identical
+to v6.18.69):
+
+  BUG kmalloc-512 (Not tainted): Invalid object pointer 0xffff8b98b4ec2028
+  Call Trace:
+   slab_err+0x6c/0x90
+   free_to_partial_list.cold+0xfe/0x15b
+   kfree+0x3a8/0x4a0
+   rtw89_regd_setup+0x1fe/0x880 [rtw89_core]
+   rtw89_core_register+0x2b4/0xb30 [rtw89_core]
+   rtw89_pci_probe+0x95a/0xb60 [rtw89_pci]
+   pci_device_probe+0x14c/0x390
+  FIX kmalloc-512: Object at 0xffff8b98b4ec2028 not freed
+  BUG kmalloc-192 (Tainted: G    B   W          ): Invalid object pointer 0xffff8b98b5f39868
+   (same path, rtw89_regd_setup+0x206/0x880)
+
+Results with slab_debug enabled:
+
+  without the fix: both reports on 3 of 3 boots
+  with the fix:    no reports on 3 of 3 boots, Wi-Fi works
+
+Without slab_debug this laptop had random oopses in unrelated code
+(ALSA, amdgpu, driver core) on 6.18.y and 7.3.y, mostly around boot. I
+believe this bug is the cause, but I have not run the fix long enough
+without slab_debug to be sure.
+
+I only tested the fix on 6.18.69. It merges without conflicts on the
+current 6.18.y, 7.3.y and 7.4.y branches. 6.12.y does not have
+145df52a8671 and does not need it.
+
+Tested-by: Paris Sözbilir <paris.oss@icloud.com> # 6.18.69, RTL8922AE
+
+Thanks,
+Paris
