@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798647034;
-	b=4p/5vTlJpr8+1c7RHvfdHQOXND2dqDM7IGLoBLg+5Fd9zLYzyIet9VMo09rhjpH0T5PY
-	 StPJd2kuLTHU/gSzVqRwvJhrf/Qg5oK+/KX/zrT8Wyp5g+jX61OcaYRv45PR1RuaCZfnU
-	 SFpKm5o6GpIQUFGYQoo2QaoTfKodtMC+jdD2/Oapb8x61qNT+jLrcf9HegU5Xt/pCwUtc
-	 whL+8FF6mKAdy07nhNbFNbmh+QBbdQILvnWSDDB6qzjs/B8vY3+CauG/eHqalhCFV/9xJ
-	 NENNCWX/YYj4Xjr7/6eAyplHpr43zHgHIUJjgu56qxZyPx9BDcdhGL87+WCS3t5qi9w==
+	t=1798647615;
+	b=JhmFEAO8XXHZ+4++tVbALg7bMe3j+YjB7aBLzr2sVQovW7dutVItsgZKtBbuwf2euDJu
+	 Eitw14jKvoX90z6rLbAFdjI4G6Ma8vFPaUeVEANowW8QQF9tAcCYwUTYKjjgFEQ/9SEKG
+	 rWeJ2cHNlr58R2mOZGViwiyTir/KLrhkKGKfS7qRfPzP74C6/LWiICftKmtRIebfqu3Qu
+	 Qq6J9UpMu//p+iobGMIu5W2Nh5fnMv1q5dPkkHD2uQHwMl+umzw43mPqBpOkllcucpZCS
+	 tvYdrmqwme5xNhLokqALpn82EwvfmiEibxpKyEHTLFLxlgrmhgD2jWscg/k8thhs+5Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647615;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jcrWZVsiT6Mzoteve6xeBwV4WRAa7ZQiZkRPI1WpjiE=;
-	b=3ioZymbyWEpwXvZd0SMwYxqghrU7OWY4TZQinS5mUWKfUAZ11XLTA4YiWdKVruQPcxp3
-	 vJDcq3UPBmwze8RSFohIJXlq4tuu89daJUp/QnLituBLVwg/bbcnnG7073TnDLpUoyPga
-	 dv3iBT0sBdTFAM3xETaXsGlVucvoxILxwPXK7C4E/v4qbDnPhOG2crnq1LHV1NMwScXm0
-	 p5dSanrKoSevJI/5lIqWsbPMyHiUWg0DwPej/P3cb8XgQYyJLb7kmAYfWsC7be8sASXwJ
-	 QqhpfA6Ya8u+juLMFlMTWompAebAVXs75A7g33VLFCfgtlo83oGetCOhkedF9HsmazA==
+	bh=nIA91mSsNjCP1g878PYWnnNy7mb8JSA++LVV3PjR+TI=;
+	b=lItUWQdly/Jeee93oXwoCHpOg1isc7hKxCHOiIPuCxG0QYFiCsXX5s8aJUdtXZCYZo1q
+	 n3Syay/Nh325ricJmVeZOYcxjNH6MToWgOJs94cwtlMrVnKHEHQhQVjAjIkwlLnJkAidn
+	 KrfJdKZsSBzm55v+QHYhAaWLTXqiks/DclNpvnpYhNhoTunrBMnIYqU1gOfsKpj+tML7I
+	 OoiKvORKUHkU0Lqo9nCFg+TcaDSkKnf5cMG1RwLQq0lm0g5FYzablqwoXY417VGlkTkbp
+	 CU9KdesF04DB0QVaExfkjQAkO6A6AOLel0aoLxpbTTdxp9oVJ0SsrZ+3PbpYi/YGKaQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXja5Kli;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IX35W9T+;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD953606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 16:10:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC810606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 16:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXja5Kli
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IX35W9T+
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798647034;
-	b=ESyaFPAi8HtWC7GKYmaDu8BHLfPGa+AdP9ocMnXOfF8m+ThZwlaPqoSwXxEty5Wo7OiQ
-	 lZdgG5ZMuXxNfFBlp80iDx33SEvCqGpFa3SyAkByUhnpfmVtEiPK90mVNDjTlGj+V43wb
-	 lvCyf12EwlQ3OM/EpI3Nu2/uGXey6jkm3ABLwDWYozEOACfhECTHUWJwBerW1gk5Uo+Gs
-	 VF+Uc7yWslqk5UtsR72fH4zZNKc6C85kJmO0Hv+tURG5mCu9/raV+ctc9ivF0Wt4AKeOx
-	 criKUbYBA0ALHj6nT5eVEkzioPx6agSUDtEdp3DnNR1sCdA9g0V8HlCMHcMTeZLzTtg==
+	t=1798647615;
+	b=KgyLndEm94MYqs4ypXGCkTgWmXGIXGYOwsiL6R3EqRopeNJn9xkyGkmrmiz2mz2U97pW
+	 bjrdsUdcMWqh1nj//v4v57NG94SZwqdIBiKTfR8vui9ZF224OJS5I6Rje3ZsMpm5DcElx
+	 yHaPUFHG5U4eul0rULIEm4czV0fgcXwH2HRHONBo0OsF8D08AnmXLTQlNyfjKveZ+lpQa
+	 WP74LMuPTDAYKdKQLcUR/vYa8Mq0HkwRQnJR9BkjATKxJFKNg1PuN97b5Ga6V6XQM/PSu
+	 eOPO9jqOBylTZY688LOTbb1WRUmvB97i49rAloGxJSBGldyvJmAAuzkEZehIasTGQuQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798647034;
+	c=relaxed/relaxed; t=1798647615;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jcrWZVsiT6Mzoteve6xeBwV4WRAa7ZQiZkRPI1WpjiE=;
-	b=FR2MYuDeCo7X+MmGsoCCDpULxoScVumAdQb5LeaSEujXqhmFlWZjeOVDs91023+WLPcm
-	 W9GVyDftdzePao3si4TfC361BA/uLEJ6/GkKO3v+qm35XN5eN6CYXq4WrWBE4Fk+saBdh
-	 Ry+e08semwDI+Poij7Nu4XDrof/VfaXc8W/BBFWaSZsciymZbQfZ8+cR+mvkrrkF15ebA
-	 VFO26ONKfaeuAAdn6AquyHdYnFstL/hMqI9JE3UIAETGf2p44TpsPLaTFJEycLvX2E7WU
-	 xg53IKWWj0RqO3+8ISl+jUbxjp1A8STzK5aWdTBle7jdreLXcBLU8Gcazfs2Sqx9Dmw==
+	bh=nIA91mSsNjCP1g878PYWnnNy7mb8JSA++LVV3PjR+TI=;
+	b=3bz+Bys2Q9rsaIuPKLlO5egKQF0MiPTgubZdqSKyV48KUoLsWFK3LX+Dgigy0XXj5RY1
+	 vGZzDbmtB0ezjv+AYgXc6aAQlC84yxlUciqQVoz/f3tJ2KCl9j1m/Gx2w5g1xZwOxgJ1C
+	 aM2z1l7pPFZNckNJtOK9YZnKR9RgWIh9WTJzI9g48+MrxsFbeS7MPAs9sc2m6snFQw5BL
+	 SfuPjjglyitcJN0m8UNhGrmo0bxA68dOHa+FQH8EHMEBrMwIsKVD9D6TwZTjyCyu3y5vq
+	 X7ZipqpolWjqiB7Xx6qkkgFLw0tf4Mg97rSP/1cclZ5GQYu0C023F+WtIzM5J85dttA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F0DC41F000D9;
-	Wed, 30 Dec 2026 16:10:33 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BE0501F000D9;
+	Wed, 30 Dec 2026 16:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798647034;
-	bh=jcrWZVsiT6Mzoteve6xeBwV4WRAa7ZQiZkRPI1WpjiE=;
+	s=k20260515; t=1798647615;
+	bh=nIA91mSsNjCP1g878PYWnnNy7mb8JSA++LVV3PjR+TI=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SXja5Kli0tlPWH82S4GQ1Cs8f0U5BBeNXlSirdAZylZer9zWjJGvbPKMmjAAXTtGe
-	 OXUF19p1sifdWpUdhfq35O6pUJcvotWJX9JkO9KeRyHxCFAnRxuEinbJGqgqmH6eIa
-	 77K0gR/nSglxBBxiU8BMDg94VmU4TQHLJaoE8QfZJb/w+o6bA2tRBKOBazCt9vQzCC
-	 Vt9BmExTM8rjU5XmNAwJCtAYi3uzazpthaOmmYAQzeoMpREmbBYQJXmgYoer0XnmFa
-	 zn+A0Dr5kDWkjA6SaUWldijrRDuDeQK9XnLjITm+KkHOik/FehYRh6LaFnXQ+R/JTE
-	 O04dt+oytUJbw==
+	b=IX35W9T+tfl2G5B/WJ26EZGCKPi/oU6sx4O3sI7XFY/ktEvD5yaNcZwWdSnop2oh6
+	 IjkYdpMX27ghwedX++Y6SQvjorKnPsDWx98M5RXYDao+E/nJg6rIw4iKsptYGIYmvV
+	 n5aDX6TrpiLqXWPivt9DoayVndTmuh5PJ19MHUWtMPwBM+4j3IXoKP/mIRuElc721J
+	 h94abAv8OBSSZyNy4iLVg6HmkWdON94b/dpt7WW5Yef8IEkS39daDow85IuJFrQmRs
+	 S3jUiEGkXP6xP5/5IEdiMEPUGgzCKuk/ZppAqlAl8XE9VfjwGhyXC7twyJRv4kBeo8
+	 C2wwwhUHLezwg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7DEC758BBF;
-	Wed, 30 Dec 2026 16:10:33 +0000 (UTC)
-From: Sanju Sabu via B4 Relay <devnull+sanjusabu.proton.me@kernel.org>
-Date: Wed, 30 Dec 2026 21:40:31 +0530
-Subject: [PATCH rtw-next] wifi: rtlwifi: btcoex: merge identical coex table
- cases
+	by lkml.kernel.org (Postfix) with ESMTP id 23B9F58BB8;
+	Wed, 30 Dec 2026 16:20:14 +0000 (UTC)
+From: Christoph Krapp via B4 Relay <devnull+achterin.gmail.com@kernel.org>
+Date: Wed, 30 Dec 2026 17:20:11 +0100
+Subject: [PATCH mt76] wifi: mt76: mt7915: keep the bitrate mask over a full
+ chip reset
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -84,76 +84,107 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-fix-coex-table-cases-v1-1-26005fe8e2c5@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMywrCMBBFf6XM2oE2Plr8Felimlx1RFLJRA2U/
- rtRl4d7z1nIkBRGx2ahhJeazrFCt2nIXyVewBoqk2vdoXPbls9a2M8onGW6g70YjId+6IOXvds
- Foao+Eurvlz1Rym+OKJnG/2LP6Qafv1Va1w8gs6m9ggAAAA==
-X-Change-ID: 20261230-fix-coex-table-cases-8787dca524da
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: linux-wireless@vger.kernel.org, Sanju Sabu <sanjusabu@proton.me>
+Message-Id: <20261230-mt7915-bitrate-v1-1-7ce49dbcdc5e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBBFr1Jm7WATa0SvUlxkkqkdwSiZKELp3
+ U3q8j3e/wsoZ2GFS7dA5o+oPFMFs+sgzD7dGCVWBttbZ+yhx0c5nc0RSUr2hTGwjYaGyXk7QB2
+ 9Mk/y3Q5HqK2D69/qm+4cSvtqHXllpOxTmJtKFPdbva4/AoAF+pMAAAA=
+X-Change-ID: 20261230-mt7915-bitrate-ce2d1b4f6a24
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Shayne Chen <shayne.chen@mediatek.com>, 
+ Sean Wang <sean.wang@mediatek.com>, linux-wireless@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, Christoph Krapp <achterin@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798647032; l=1698;
- i=sanjusabu@proton.me; s=20261227; h=from:subject:message-id;
- bh=gaW1vImGvfheul5ZrPpyz5yoV2Wh70BL8BZsljhdZ9Q=;
- b=NaW2WSlX22LivGByyghfKu39IN1tRtmXLPusZIdzf1EwyFods4NH94gAWRcpsGDW/BpAbfJJb
- xCoFQLarnMkAvGRvAqDHAql7S8+p+dykd2EqSwafZADqmfkfDgCqu0q
-X-Developer-Key: i=sanjusabu@proton.me; a=ed25519;
- pk=lR2xornkxiR2/9RtB4kNKtBavW2pFguT+kNRkWjADec=
-X-Endpoint-Received: by B4 Relay for sanjusabu@proton.me/20261227 with
- auth_id=2006
-X-Original-From: Sanju Sabu <sanjusabu@proton.me>
-Reply-To: sanjusabu@proton.me
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798647613; l=3309;
+ i=achterin@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=DodpMLdejpBKSOIBstDjeYJoYdFRZUhn6sLfnXdybeM=;
+ b=WtUN/3rXsZkiWuD5TfvOO2BOIVgrAdAwpTnW9Mrc2rqptZ6y3buuHcfhi3CoG8d7346ux0NVT
+ 7Zq3PNJ0PEZBG0fykOUHyR341jLHwLlvIdOu/AhpiGkEkbr/BsPbQC9
+X-Developer-Key: i=achterin@gmail.com; a=ed25519;
+ pk=9L4CrZCPWHcNu/C6ylT1u733Wn02NIbhnh/RsIJjeW4=
+X-Endpoint-Received: by B4 Relay for achterin@gmail.com/20261228 with
+ auth_id=2023
+X-Original-From: Christoph Krapp <achterin@gmail.com>
+Reply-To: achterin@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Sanju Sabu <sanjusabu@proton.me>
+From: Christoph Krapp <achterin@gmail.com>
 
-In btc8723b2ant_coex_table_with_type(), cases 7 to 12 use the
-same coex table values. Let them share one body.
+After a full chip reset, mac80211 adds the interfaces again, but does not
+call set_bitrate_mask() again. The driver still has the mask, but
+mt7915_add_interface() overwrites it with the default. Rates set with
+"iw dev <interface> set bitrates" are lost, and nothing reports it.
 
-No functional change intended. Compile tested only.
+Set the default mask only when a new interface is added. mac80211 clears
+the driver data when it removes an interface, but not when it restarts
+the hardware, so mvif->phy is only unset for a new interface.
 
-Signed-off-by: Sanju Sabu <sanjusabu@proton.me>
+Fixes: 8a55712d124f ("wifi: mt76: mt7915: enable full system reset support")
+Signed-off-by: Christoph Krapp <achterin@gmail.com>
 ---
- .../wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c  | 15 ---------------
- 1 file changed, 15 deletions(-)
+I used an LLM (Claude) to find the bug, write the fix and run the test
+below on my router. I reviewed the patch and the results.
 
-diff --git a/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c b/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c
-index dac0568f6..ab385a109 100644
---- a/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c
-+++ b/drivers/net/wireless/realtek/rtlwifi/btcoexist/halbtc8723b2ant.c
-@@ -942,25 +942,10 @@ static void btc8723b2ant_coex_table_with_type(struct btc_coexist *btcoexist,
- 					0x5a5a5a5a, 0xffffff, 0x3);
- 		break;
- 	case 7:
--		btc8723b2ant_coex_table(btcoexist, force_exec, 0x55dd55dd,
--					0x5ada5ada, 0xffffff, 0x3);
--		break;
- 	case 8:
--		btc8723b2ant_coex_table(btcoexist, force_exec, 0x55dd55dd,
--					0x5ada5ada, 0xffffff, 0x3);
--		break;
- 	case 9:
--		btc8723b2ant_coex_table(btcoexist, force_exec, 0x55dd55dd,
--					0x5ada5ada, 0xffffff, 0x3);
--		break;
- 	case 10:
--		btc8723b2ant_coex_table(btcoexist, force_exec, 0x55dd55dd,
--					0x5ada5ada, 0xffffff, 0x3);
--		break;
- 	case 11:
--		btc8723b2ant_coex_table(btcoexist, force_exec, 0x55dd55dd,
--					0x5ada5ada, 0xffffff, 0x3);
--		break;
- 	case 12:
- 		btc8723b2ant_coex_table(btcoexist, force_exec, 0x55dd55dd,
- 					0x5ada5ada, 0xffffff, 0x3);
+This is the same bug as in mt7996:
+https://patch.msgid.link/20261229-mt7996-bitrate-v1-1-2337ddb13625@gmail.com
+
+Tested on a D-Link DIR-X1550 A1 (MT7621, MT7915DAN), using the mt76
+driver from this tree (238127baf887) on OpenWrt's 6.18 kernel and
+mac80211, with small changes to make it build there. The driver with the
+fix also contained the patch "wifi: mt76: mt7915: keep the throttle state
+when a band starts", which I am sending separately. Both drivers had
+changes to the thermal code for testing that patch.
+
+HE TX rate in Mbit/s to a client on 5 GHz (80 MHz), limited with
+"iw dev <interface> set bitrates he-mcs-5 1:3", read once a second. 136 is
+HE-MCS 3 with one stream, the limit. Without a limit, the rate varied:
+
+                       readings   without the fix   with the fix
+  no limit             5          817-1134          817-1134
+  limit set            5          136               136
+  client reconnected   5          136               136
+  full chip reset      25 / 24    544-613           136
+  limit removed        5          408-817           272-907
+  limit set again      5          136               136
+
+With the fix, a new interface still starts without a limit after Wi-Fi was
+stopped and started.
+---
+ drivers/net/wireless/mediatek/mt76/mt7915/main.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7915/main.c b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+index 4bb3e86c85c7..4c00d3eabf4b 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7915/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7915/main.c
+@@ -233,6 +233,12 @@ static int mt7915_add_interface(struct ieee80211_hw *hw,
+ 		goto out;
+ 	}
+ 	mvif->mt76.omac_idx = idx;
++
++	/* a hardware restart adds the interface again without a remove, and
++	 * mac80211 does not set the bitrate mask again
++	 */
++	if (!mvif->phy)
++		mt7915_init_bitrate_mask(vif);
+ 	mvif->phy = phy;
+ 	mvif->mt76.band_idx = phy->mt76->band_idx;
+ 	mvif->mt76.wcid = &mvif->sta.wcid;
+@@ -274,7 +280,6 @@ static int mt7915_add_interface(struct ieee80211_hw *hw,
+ 		vif->offload_flags = 0;
+ 	vif->offload_flags |= IEEE80211_OFFLOAD_ENCAP_4ADDR;
+ 
+-	mt7915_init_bitrate_mask(vif);
+ 	memset(&mvif->cap, -1, sizeof(mvif->cap));
+ 
+ 	rcu_assign_pointer(dev->mt76.wcid[idx], &mvif->sta.wcid);
 
 ---
-base-commit: ce5f3ec3f7a011efd8c840e40d880b1cb47cda6a
-change-id: 20261230-fix-coex-table-cases-8787dca524da
+base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+change-id: 20261230-mt7915-bitrate-ce2d1b4f6a24
 
 Best regards,
 --  
-Sanju Sabu <sanjusabu@proton.me>
+Christoph Krapp <achterin@gmail.com>
 
 
