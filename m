@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627810;
-	b=UyLqONrBeKpIgP74mljNsVkCkPJmyF5CBi0F6k2le2uBE4Dgj9AnuLrnWmxE2/9CRV4z
-	 0b1T8qHx/HaET7yJZfNfgzmXOlYp3wIHBmqEZGMI4vUPC6TFZgnNDB0/sJVyxD8moaHzq
-	 uf1rMqmtGs600J8jiJgMTem7jW6X9+kY9OHwPLvE0ZV5ZCWvE/x/HJXlrItxlAJvlAao+
-	 QIj1JkJqiIIkSp0etjC05Gmme9X/Ktyqcqthb3v8I9tAknn2100csit84UAWpdnYVuiXH
-	 H+ppxoDtUzMvErMIuWLLqHZSAU82Gi8tn27yv091F+UsKIwEQEbKAcNRVECDD6VBniw==
+	t=1798631386;
+	b=mNhxkEuabDC7zTMoPJ/hTSfVpSE4kVHHj3AZo+A+xtJAVkwa9sMVUGymFlWnciDX3f5o
+	 nw0dbTdLYcRc4sAF+uyi4JfPMxNFeQTavzIZcLkJukZlncMN+woTOv/z96e+eJq333ZMc
+	 nVOyCT1qfzCHB8l8BYGXoVd6JWXYuOrSaWW6TVSpSZdFtzsC5F9+rYFy4STN2ANdIo1O/
+	 CfQKxbe1xAmVz0Sg/x21L71qpfA3ioA+zRFA1A5cxgPM66bXBKhz33RrdztJzywwtZUtX
+	 o7a0Ylym9NY7zp9Tvepey8KfnT8XtPivVcaIGhMkdr/Wq7EOi/hsI0/7nWJuyVLTy/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627810;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bksrBXRyzQ9ItBYvM+WYU5R9+QLaNlaEv+wqgk0jjh0=;
-	b=PBUrcIwUaf2op0Tu8QftQOLxt6qcP/URz3wOrEGSycxcXLQ3aubKQiHJnW5LRowObSN/
-	 ccQ7dz/D4JlvLaCVNawzUivGv3+MyIOuBhHDDp+mUMFhsy5/L41QS72KbW4+uFbTvyQG/
-	 CStBrSxQZK8dA3w4UxxhoYkc9b0WtBvOLjsrUrzA4cq5qsE8hpkiXz0aN8ikCKfYVpSAK
-	 Ik3t0iDoJ0FJye8U7N8IWLMVk9kRE+1wzfNkQm+obVrs5BMnA9VTn+qGqHFAQbVP28wuv
-	 BbTBn7Nb5YnTo8yOyyeu3iazseUdyKRPJb8dBYuGYFmL8Hd5w3WRFenLdNZ1h1lszCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631386;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=P8fSC5qWJpxBdwPW+KDEoHHFy+XCRwTVNIzeTiEHmTY=;
+	b=Th73xU0FJUNVjjMucljj/Pyz51iF/UM6wFIcpokxdgT7EZ9eaDSuk9l9ql2bmDSHa+lh
+	 pEGslB/y/hIhPU21zVlxltTfzPT4gAVBwUXwU6SwcBT1nwy8stPN/MkjA9OJ1hSnGGLxs
+	 Yoob835nk+FGM6HxQs1gRs8nsl5aHDy38+o41GXkZGTKje2OPtoFg5GkgM40o44m/HpEs
+	 59UsBBufFs3LoviK38rLWATCwrbkK4y5Vv2P9Zd2rom2/Ax0Z+GgeNZ1PiVugIxtomEI/
+	 kYV63J4Yynf+vJgIEQtm0Um2UfKKPkTdHyp2KwU+oGEjO+EiFPeUoR5QyZ5/JrUS1uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pxf3TlyG;
-	arc=none smtp.remote-ip=91.218.175.8
-Received: from out-8.mta0.migadu.com (out-8.mta0.migadu.com [91.218.175.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cNYqysgU;
+	arc=none smtp.remote-ip=109.224.244.123
+Received: from mail-244123.protonmail.ch (mail-244123.protonmail.ch [109.224.244.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C58606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 10:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5C58606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05181606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 11:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05181606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pxf3TlyG
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2ZgwuFEGfJFEzjj0Z0k7GRyzbLAAbZ7SNiFXkKgvkAY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798627807; v=1; x=1799232607;
- b=pxf3TlyGWXD9p380lSMURyT9uknqdkXvYl1GJCDm8OY/sHpwfYODtGU8WsvTiCcDw00bpCOM
- ayTYVcLuAD8mc3d5pyItlYigefRXXY00u6ufS6NYrMbAbv2/RhJMqTiD0u1k5yEwOd863Jv6z4f
- 07weIztUbZtSji0xI+WM41wI=
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 55f060e9293fc25e;
-	Wed, 30 Dec 2026 10:50:07 +0000
-X-Mizu-Trace-ID: 55f060e9293fc25e
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 30 Dec 2026 11:50:01 +0100
-From: Luka Gejak <luka.gejak@linux.dev>
-To: =?ISO-8859-1?Q?Eren_=D6zen?= <erenozen@protonmail.com>,
- Ping-Ke Shih <pkshih@realtek.com>
-CC: linux-wireless@vger.kernel.org, stable@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_rtw-next_5/5=5D_wifi=3A_rtw88=3A_keep_rec?=
- =?US-ASCII?Q?eiving_all_beacons_in_monitor_mode_after_a_scan?=
-In-Reply-To: <20261229-rtw88-hw-scan-fixes-v1-5-d74a1b17213c@protonmail.com>
-References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com> <20261229-rtw88-hw-scan-fixes-v1-5-d74a1b17213c@protonmail.com>
-Message-ID: <8CB143FD-86D6-4E1C-9945-9869FE538086@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cNYqysgU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798631383; x=1798890583;
+	bh=P8fSC5qWJpxBdwPW+KDEoHHFy+XCRwTVNIzeTiEHmTY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cNYqysgUNnbkGiL3BRoVPrGA3eGv1yyYvhxvGJw2kRnlZOwkmNC+pLtirGkqeV3ts
+	 YCg5w3mo090e6GaazxmYOuGlg+qKKaux+A3UFyg6yVTJ2ZbD0gQ0Xeahgvk4UueMEm
+	 ngVpwDn6Zmq/hCQC5WbRHwqqfBAHbLC2nKG59tAObvwrEXJ2x4aZaoAWmoCNdeVGty
+	 2YJcxXwqZdHjn9QktpIrTfEbsNjWLz0mTzC6BijVwc5PV2J77WJhErgflb82EGNIF5
+	 2Xpo8RenlOtcNZ5djEl+ISKRViHCJ8bFI3Fdc18o7hqQG5NTIjyFNkIxx09pugh+3m
+	 E2+gSmEDp5liA==
+Date: Wed, 30 Dec 2026 11:49:39 +0000
+To: Luka Gejak <luka.gejak@linux.dev>
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: Ping-Ke Shih <pkshih@realtek.com>, linux-wireless@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH rtw-next 5/5] wifi: rtw88: keep receiving all beacons in monitor mode after a scan
+Message-ID: <3LZ75vcPnhNvIqu4DR2SAfKE9QRilJrOqXnXeEmwhqNmVXemQhcpzqfpoh27l9lSrhusnYui0EAkLQOJ1AcPhUBC1ewIeJbP-0_bZ-tK9gA=@protonmail.com>
+In-Reply-To: <8CB143FD-86D6-4E1C-9945-9869FE538086@linux.dev>
+References: <20261229-rtw88-hw-scan-fixes-v1-0-d74a1b17213c@protonmail.com> <20261229-rtw88-hw-scan-fixes-v1-5-d74a1b17213c@protonmail.com> <8CB143FD-86D6-4E1C-9945-9869FE538086@linux.dev>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: d3c89e395cb88beed870d23ed80a1bc22d8b3a77
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -66,32 +64,18 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Eren,
+On Wed, 30 Dec 2026 10:50 UTC, Luka Gejak wrote:
+> rtw_ops_configure_filter() already gets FIF_BCN_PRBRESP_PROMISC from
+> mac80211. Would it make sense to keep track of that flag there and use
+> it here as well?
 
-Thanks for picking this up. One comment below.
+Yes, that's better. mac80211 sets it when there is a monitor interface,
+so it covers this case, and hw->conf.flags is no longer needed here. I'll
+change it in v2.
 
-On December 29, 2026 4:09:09 PM GMT+03:00, Eren Özen
-<erenozen@protonmail.com> wrote:
+Thanks a lot,
+Eren
 
-[ ... ]
-
-> -     rtwdev->hal.rcr |= BIT_CBSSID_BCN;
-> +     if (!(rtwdev->hw->conf.flags & IEEE80211_CONF_MONITOR))
-> +             rtwdev->hal.rcr |= BIT_CBSSID_BCN;
->       rtw_write32(rtwdev, REG_RCR, rtwdev->hal.rcr);
-
-rtw_ops_configure_filter() already gets FIF_BCN_PRBRESP_PROMISC from
-mac80211. Would it make sense to keep track of that flag there and use
-it here as well?
-
-That way the two places deciding whether to set BIT_CBSSID_BCN would
-use the same setting under rtwdev->mutex. It would also save us having
-to read hw->conf.flags from the firmware event worker, which runs
-without the wiphy mutex.
-
-Best regards,
-Luka Gejak
