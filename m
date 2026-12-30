@@ -1,92 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635215;
-	b=IZcaV97vrxbuOnGBYRvidfDc3CbMv9Gma/rl+TuWis5oC8l/IfZ15StH64aGaTCIKHnY
-	 IeEQ8/Qx0Y+uTMNQV1EENfIk3s/6Gv/RZnQH2eVfdi8yz8+7Hu6oqNh1ud+Zqw0RxU0Xy
-	 zx32BewWLGOGDHuVWS10xf/fokW4kLef0eDzCqgHz0uEOk0CILBWT8MWEdzdb9VVfKlWm
-	 n5Np6WUDlxuBzxhYrZ12pumyrUUCrAImXYMZBMXO5KDLT6XSiLUuFrzuIr2rFStFvgHuK
-	 IM3oLhtQ9ti/tHSEXxWW3/1jkbYvWuDsoLRiifKo13FrEYzlOggwnLWwD2KW1LUVi1g==
+	t=1798637501;
+	b=O3c4bND4YQyd6rkoPByql+CzAljNpcLlqONor+3ARL3ST8mlIOVcT4flUcXUtoEPhEq/
+	 khM1KN4+TMmaefVCP3uJl2X+oOVIbtDb/CmIK6pI+FAZyXX/ryDqhj2lN+9QZkTzvtLys
+	 VFMc0PNiiS8WR1MAMXhxVyoLYcUHyqh/LGePdvRj2RDHFJJnOLEgA5ioDELpr1S12CbFY
+	 WUnVsNhkzBsNH4siQx8pv/NtTrdxCIY/2EF4vDi4e2qmddi/QhWynpd+3JpJg0ZrDRRxI
+	 ARppzOlzJjJ8pDeKBU/IwChct6dBjDJ2VBlgitfyEUjVFEiWeTmILkzNItNwSg1ir3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637501;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=IH7ETFC0FkB+R6lBtiKAtnEHpRCwALRpjze4iEUsS9M=;
-	b=jkOGSXWMU73Gq+y+5dE+FSrRzrI2unoQtOxUZODxkZRzFG2SaR9YPmagRimbuXsTJqVc
-	 6oR4XKFdUMpQgvtxr06gNxW598e16xP53SNf4jbkAXb59XxsHa1Pw0Hni8RFKrmGgxr4o
-	 ZeY1SKjNxH66ilQN7bEbrSVe2DjOKfE8lr6e4sbamHvKRmIwONcodfz3PTtw5ElbdfTtW
-	 1SFaF0LDH678LfddvY0qlFQfZNZH2LMvHie7sMW2JhdoM9821x47hB7hReT2plDHa2ccb
-	 9VwhQqbVIwTeqp8LutzGYFthQNBhdadrchGZO5Ilcjo6Y8ipt6i1at/baiXuCr9EwjQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sJE1PiUbp09X/CjPZtKf00qspUeN2vjmDhNjoUgOmCU=;
+	b=uBUcKSjiTLSuSYr3tEwF8AkKWP8NSXP19UUR2NYiZ0SHr49CnoUVtJ8abHTjWmoC3eKV
+	 bsCPgitZ5Afows+Q/XxNw15EzgaISykPYzKj9izE7nXLIOzpn/otPKzLAVL28ZlRfHxa6
+	 FH5vTw6IWg5x1i1vtOizkVgCql2p0UtnJTXJcWeBteb6YfQ/2nJIaV59fyBPXrEtyqbZX
+	 3mpJ0q1z65USWmL7A8R8W4/g/GavvQkQvouhg76yn+A/1fyRukDn0+D6N2Rv2czqFaW0O
+	 j54WCG5Mre26zs0Px3VQWRnsdxKUNagEDogOkJ/6TdToiA46X404WLADkz6ClV5CFJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GcHtkr8q;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQFFVZk3;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1649E606A682
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 12:53:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1649E606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C75606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 13:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07C75606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GcHtkr8q
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f16c8604f0so1496532f8f.2
-        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 04:53:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WQFFVZk3
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso6439473f8f.1
+        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 05:31:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798635213; x=1799240013; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IH7ETFC0FkB+R6lBtiKAtnEHpRCwALRpjze4iEUsS9M=;
-        b=GcHtkr8qR4C/Ho9RGTKmXOESd3WiReVcDkPpTI+6Af9yeKhhPZTdqrn9MYo/ZWPil4
-         pXx9iKD4hKhIMyZ4LS4JIi31yxsVE/fHdzb1szAD0QObeLP8alm/ewc2kGd9xI50Ln61
-         ZzYHtAamCDnEYgzbtSpWoqqFmPVkUQLgwwlw+zDC+U022Q0hLvszqHDDjRPKFCz2dXvh
-         5wP5mw7svoxQElpyaWc179KND4kvduCHAgGl3SF6Pnl3dnhuh+1OlBsGoopTxyqFzo5p
-         JoKRf4OpMw4qdEX1fvX6nNfIFKHe5Q/FMz0vRXCz/+G9k2aSHde8vGYmya5ZhsZpH/5i
-         1lKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635213; x=1799240013;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798637499; x=1799242299; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IH7ETFC0FkB+R6lBtiKAtnEHpRCwALRpjze4iEUsS9M=;
-        b=QRWMWjtLaLLaQ9Jm0wQWGpvUc9vS9oD5Yd3d/v8DRZSv/x2reESRgZayvTt2RqYlKF
-         P6IN5ggNvRhD500yEwmcr8Im4uxdvaiNa07imtEE1O1Hh1UtwarzaihPVG0pmg1PX6x+
-         tb5H2A+nawD0Yd9RQIRLILGVoES+1kdvH09VZEetVi4Wt+FhxCjuHW99sfOzQZprjWo2
-         IOksPzpoTHUxmI9xUY7OSwLaN1ERMe5ZgtBExr5LC+P/PVJBseFAXGE/MB0l2QP4whxZ
-         qtzCmh1of2nKSA2WdBjkaG/fiAiat4BaDCXml3+fmcDaHo1vLkzDK3xEJ0vw6unMajah
-         L6BQ==
-X-Forwarded-Encrypted: i=1; AL+hErEmkFO/oFAc9BUKfwn/huz5m+H9IeJOrtJYSFu4rknoqOyYk4PMx7MyzBYdbhLIMIoe1s/5+3K4aVh1sR9txA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxgFjzrep2cZ/QQQ/gnAgFnZVhWzwJfWKWDoiWZzxRlI72UCW6
-	Hr7tAlOzA75Yctn49wWYTU2uqqxZz6bGTLPvytaznjZo/NyZzS3pXia6pzm95l0IbEzyoviKZ/B
-	gs0M5OdY=
-X-Gm-Gg: AZFdTZdiAzOqB7V5zBjQoLmycziyrZuS5ugpyTgG5gcjJNeLHX10EF1jjg0bSsU1N5z
-	hoWr/hvTHKk6aNvVZ9VFjq+BLzXs9betWDYjrBw4NsPq7WEQGlF+uzLwkLZ4Oh/Bmf39qa/0+Y4
-	4nI73AElyQ5YmaL/jhya6ATpQIDhYno9NYCwGVzHyxRGG1ckpQY3q2ovbi4GdJYw4IqV5B6GHRv
-	oyvB3TX5mCJXzHSPMhfL98o049Mk8dDua7VXhPLHJThRz6loOVficFMn5/zWv0t560SL6wP/X9C
-	6l9h+1RKdnYI2XFlIcPQMshBH4Vzxgz5JcrMM3x885hN8z+vHY4H9xbZVcKHfuPE93tvQxr2cOE
-	5OnFVcJLb/xaTbaTvgodnDl9GIEr0Q/8aZS56gItt0L2B6K/9ofDrW+nvS8EA6pQKb3FVeaX4YI
-	KIsufk33pf2w2PAmYHkBUtkNQAB1CqSGg0pm48fY9ylN5PElfAJlhP0U0luwVU+BMQtrKghYUty
-	xG6wSax+hbIuEmLrZegxc/kpnr+tSI/lMJe38ftc8XekmEQ+BFMxXz2RLsGcgQTd6tj6mnlivuc
-	9oaO6L0YUkYAgzW8jykLOCx39Fkx9JR6W9ottKEIWdjHgDhwYYPZyVyoS1c5BQ==
-X-Received: by 2002:a05:6000:2281:b0:4ef:129f:c10b with SMTP id ffacd0b85a97d-4effe7bd206mr41116840f8f.39.1798635213326;
-        Wed, 30 Dec 2026 04:53:33 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1718a4862sm10376595f8f.46.2026.12.30.04.53.32
+        bh=sJE1PiUbp09X/CjPZtKf00qspUeN2vjmDhNjoUgOmCU=;
+        b=WQFFVZk3XWD52pfoO50pDVrByldmJMdXKeMNj3JBCe0z7LG3BVxzKxDwz9xYKa9wd0
+         bjs2ViL/VAeUyfhkqC1xTWjo3RX/ouxiqbBGaAO/efy7hZ/c06CYKKMnb1oKCIfw/weD
+         u11+1tS3xwY82FsJZh8NuA8dbuFpLx7F3wQKBSlZP1o+W2aNTVyar8KufBjGlRLYJVVC
+         yK4isK3YssL8LTingVVUaTZSXbpVipY77BGWw8w2gMt7J/f8dzUVUEBXfbruuZL7Stpq
+         V8Uk2QPjdyFe/+B7iXA8MitfGtoai5fNHwjyz5gc5FVG5yds3WNCGsGKcD2EAH1q1GfN
+         j1VA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798637499; x=1799242299;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sJE1PiUbp09X/CjPZtKf00qspUeN2vjmDhNjoUgOmCU=;
+        b=s/Q8+yLVayj/gDIkWj5SkZim0BzJVYTWz9LxqxxVLRB7tVDmuqu5qdNhJmSgtT13Po
+         s5jzlTaTBeB6IuQ3oBpbcEQzQbounHpILMp023qjjlARafvozcSJGUln7t8xXG1eb9tM
+         EmxpjfmwLkN0r+PUkhPboeZXfCfv1bJDnKLSGMpp6fZT4O4R7fI3l0hv7hN4do/bo6nu
+         vECbPUcOA2VlYJX8b7E6cD5xpPZtrIgYpk6C7dC+UiKgS1qebQmaHWECKxVDqVS3bXmz
+         3uDJOI6ncuO0U8QaX1kVroAaJ0FojueQoqDe0Dgu0vDb+EqwG1vcxIZOsnqycpMHaXHB
+         hA7A==
+X-Forwarded-Encrypted: i=1; AL+hErHwnWby2DQ+oYX8K0MLgTV3DU/xilyoW1Q59+CemVBpDflxQNAgLPMzrULXaicWDOCjWAfgAU3izAnTQY294Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH98lveAbTWktE10/MHBGLB2vPygeu0Rk0HlwbYavp5LYUjmx4a
+	nvBzkoWlTQDbj0gJZQ3FBMbLdZSAl2GMtidsTejFW/uIdqQWk0vSkrsVRi+tOAaN9Wk=
+X-Gm-Gg: AZFdTZfA4VBm/btm32P4BmxHmBb5SrfQFKccnGXNCTzGFc9XAKMkUJO14QbSsfuyOdm
+	kYV8RFP95lhb8Ql8uEh5xjPGnYdjtLIzyWttFbnw9sKbGktCX/Eqp7qYAWh7KUj+neIl8eRLAbE
+	ibP/jfNPs/zj5cOGjzR5FYPxKBPyJSz4Pn8wggqhai6g652GdefnT7NTv5U+5Tdsq2C7EvlWj65
+	qKXxD/7algkKhKwHg11HqIhuaXaZxRd/nrgX+R7Mvli81xuvgE60B1oLwmuPsgeMqE+3GRfxAFu
+	SvtFHPMISgrY3Sv+hn3g+iLuP8kEnyGm2/j4D6gBEdFzE7/j0ztX9mZc2Rie59bw7qT8ZfcZ+6R
+	2dKKVGZq56zMqzxHkFYoFmKTFbFAvrTPnUtbq/HJf85Lx8lRPptQOq99h9m70tbCDknhcLvlZCt
+	r6mXgPORCBVmo/pydXvQBS3AO+sK7C8tWtPzA0fSuCyhMgMMC/m84wDwsblQFepqdBAHD1HEomk
+	rXzBlouR8kyGEp/Q/CP8me5/3rpe+r+snUh2s61xylYC4CqmbvCpZkESGlewLeHJ/K0nNlQdne5
+	HqCPnnuc7+ho3yTDpYC+K3ZEiQh9w+5mAKCo1IAEA0cMRwCpc4YSYNEZaZP2gYhAMn+ufdTaqmc
+	=
+X-Received: by 2002:a05:6000:2284:b0:4ef:ec52:5206 with SMTP id ffacd0b85a97d-4f00dbffbbbmr43943460f8f.26.1798637499240;
+        Wed, 30 Dec 2026 05:31:39 -0800 (PST)
+Received: from malek-lenovo.lan ([2001:861:8c82:e400:bc5e:1b78:c882:e588])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm76928777f8f.20.2026.12.30.05.31.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:53:32 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:53:29 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Sarika Sharma <quic_sarishar@quicinc.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	linux-wireless@vger.kernel.org
-Subject: [bug report] wifi: cfg80211: add statistics for providing overview
- for MLO station
-Message-ID: <azT-yVJQmx8a5sXY@stanley.mountain>
+        Wed, 30 Dec 2026 05:31:38 -0800 (PST)
+From: Abdelmalek AMIR HASSEN <abdelmalek.amirhassen@gmail.com>
+To: Luka Gejak <luka.gejak@linux.dev>
+Cc: Ping-Ke Shih <pkshih@realtek.com>,
+	linux-wireless@vger.kernel.org,
+	abdelmalek.amirhassen@gmail.com
+Subject: Re: [PATCH rtw-next] wifi: rtw88: 8822ce: disable PCIe completion timeout
+Date: Wed, 30 Dec 2026 14:30:00 +0100
+Message-ID: <20261230133000.7908-1-abdelmalek.amirhassen@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <B1681D09-C553-4E77-B410-0E7C29DACBE0@linux.dev>
+References: <B1681D09-C553-4E77-B410-0E7C29DACBE0@linux.dev>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -96,77 +99,42 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hello Sarika Sharma,
+Hi Luka,
 
-Commit 2d226d41db4b ("wifi: cfg80211: add statistics for providing
-overview for MLO station") from May 28, 2025 (linux-next), leads to
-the following Smatch static checker warning:
+Thanks for the review.
 
-	net/wireless/nl80211.c:8827 cfg80211_sta_set_mld_sinfo()
-	error: uninitialized symbol 'link_inactive_time'.
+> Which PCI ID does your Lenovo have?
 
-net/wireless/nl80211.c
-    8717 static void cfg80211_sta_set_mld_sinfo(struct station_info *sinfo)
-    8718 {
-    8719 	struct link_station_info *link_sinfo;
-    8720 	int link_id, init = 0;
-    8721 	u32 link_inactive_time;
-    ...
-    8819 		}
-    8820 
-    8821 		/* Update MLO inactive_time, bss_param based on least
-    8822 		 * value for corresponding field of link.
-    8823 		 */
-    8824 		if ((link_sinfo->filled &
-    8825 		     BIT_ULL(NL80211_STA_INFO_INACTIVE_TIME)) &&
-    8826 		    (!init ||
---> 8827 		     link_inactive_time > link_sinfo->inactive_time)) {
+10ec:c822, subsystem 17aa:c123.
 
-init is incremented at the end of every loop iteration (line 8877),
-not only when link_inactive_time is set.  So if the first link doesn't
-have NL80211_STA_INFO_INACTIVE_TIME filled, then on the second link
-link_inactive_time is used without being initialized.  The same at
-lines 8849, 8856, 8864 and 8872.
+> Do we know if this affects RTL8822CE in general or only certain
+> platforms?
 
-    8828 			link_inactive_time = link_sinfo->inactive_time;
-    8829 			sinfo->inactive_time = link_sinfo->inactive_time;
-    8830 			sinfo->filled |= NL80211_STA_INFO_INACTIVE_TIME;
+I can't say for sure. I only have this one laptop, and I haven't tested
+0xc82f. The trigger here is on the host side: RX gets stuck when the CPU
+enters its deepest idle state (C3_ACPI, 1048 us exit latency), and it
+didn't happen in 10 rounds with the slow idle states blocked. So I expect
+it to depend on the platform, but not to be limited to this laptop.
 
-Also this is missing a BIT_ULL().  NL80211_STA_INFO_INACTIVE_TIME is 1,
-so this sets the __NL80211_STA_INFO_INVALID bit.
+I would still prefer to keep it for both IDs. Other Realtek PCIe drivers
+already set this bit regardless of the host: rtlwifi does it for all its
+PCIe chips, and rtw89 for all except one RTL8922D variant. Commit
+9ebacb1e7e75 also did it for every RTL8821CE, although the timeouts were
+only seen on "certain platforms".
 
-    8831 		}
-    8832 
-    8833 		if (link_sinfo->filled & BIT_ULL(NL80211_STA_INFO_BSS_PARAM) &&
-    8834 		    (!init ||
-    8835 		     sinfo->bss_param.dtim_period >
-    8836 		      link_sinfo->bss_param.dtim_period)) {
-    8837 			sinfo->bss_param.dtim_period =
-    8838 				link_sinfo->bss_param.dtim_period;
-    8839 			sinfo->filled |= NL80211_STA_BSS_PARAM_DTIM_PERIOD;
-    8840 			sinfo->bss_param.beacon_interval =
-    8841 				link_sinfo->bss_param.beacon_interval;
-    8842 			sinfo->filled |= NL80211_STA_BSS_PARAM_BEACON_INTERVAL;
+If you or Ping-Ke prefer, I can limit it to 0xc822 or use a DMI quirk.
 
-The NL80211_STA_BSS_PARAM_ values are attribute numbers for the nested
-bss_param attribute, not NL80211_STA_INFO_ bits, so these two lines set
-unrelated bits in sinfo->filled.  I think the intent was
-BIT_ULL(NL80211_STA_INFO_BSS_PARAM).
+> Also shorten the commit message. There is no need for it to be this long.
 
-    8843 		}
-    8844 
-    8845 		/* Update MLO rates as per last updated link rate */
-    8846 		if ((link_sinfo->filled &
-    8847 		     BIT_ULL(NL80211_STA_INFO_TX_BITRATE)) &&
-    8848 		    (!init ||
-    8849 		     link_inactive_time > link_sinfo->inactive_time)) {
-    8850 			sinfo->txrate = link_sinfo->txrate;
-    8851 			sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_BITRATE);
-    8852 		}
-    8853 		if ((link_sinfo->filled &
+Will do in v2.
 
-regards,
-dan carpenter
+> maybe use the comment to explain what goes wrong instead, e.g.
+>
+>         /* Avoid RX stalls seen with PCIe completion timeouts. */
+
+Makes sense, I'll use that in v2.
+
+Best regards,
+Abdelmalek
