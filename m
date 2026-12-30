@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798595560;
-	b=4rd0eUTVs85nEfklyT7N0Z/rw5dsgqnyNC+7/vKg0zKEWEiNAGt2oxuAvsoPHH557LvI
-	 CQFhTk1UUwpT68iYTSP0AQWq4/WU2cc+DLgsHANiubswzKdBER8Nr/f0G6KQoPHyLnW0K
-	 +zIduk1bzynT/zumvgI5FLSnNKqqKZn6alJIESBOqGV6ny4y703sd3PaRsXoyAHDxZo+G
-	 VuoNfq88xx+buXDM6LbYtqLyDKGykv4fqRqVnhOAwSBpt0w0/CHCGOeEpwZ4a3EXyLDVI
-	 EgddlnwVyd8pW0+m0VHtCB/Rl+8XtxeHbEtuySFdCKHS5bk7Lmv8PZemk9bYu6SXvww==
+	t=1798595634;
+	b=UUxAUR6R7DXpTaTlPYNVfeaSxSv0rKPTtLhy1KVaap4MDRki4Gh5wpz7qR7UllQY+/X4
+	 c7uK46lpUsy7WVSep9BeBHjRgNF/GTfaWnN29M2lu9evCKqEDtQR1Kwrd3pecNLEwMZMl
+	 q0ZqanMuRjwD8qe3jY0hA2H9g5TbG43c6rnPyGzdUZqnwwxNntPnOLH9DSpdC3Uv7u+Hu
+	 MNwk4Bf3fbMuIUKSo/FOnvVJbXMOvevBwYR7MT8V9opOGABWcgDY7UbmnK+JPfV0IwlL3
+	 j2pZ8/d5chpbeyuR/qf4XJiUAOvrPHNl7C0NQ0NMMoOvEyK+zUH0T6ylQ5i7eoKBo4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595634;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
 	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
 	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=7qp4IJ4QDa37sbZ/yuhxc4Y/gfC02kA/clGxzJSq3ko=;
-	b=InP9ip0dvArQiwB/q0Saxz9/0VBLe+weltbzOJQKw2x1I2Eh1oJH3uuh3vk7/K+Qfse6
-	 NZk66GOL0zVRM17uedgG1ra4+u82b4FSQGc/b28haoqBNwH2MWW8rYf7yz8s2ESoihUTz
-	 FkLS7vGPDHWvZyZgVqQypwY1htUBd4G1UjjjHDckInacok4XULnGZxMB0CtwgJ1u95gU1
-	 Y/cb0rPkPuit+uOSnfcEsxIyvpuILn0MEtw/rOQ1jDMw39Wugw2kHkPXHhpyQoSSw1bAk
-	 zshcjpQcUJNgxpwOxQtvvim53q8Rcbt/9a0e0G52vE1foX1XgQoHjO1EOESfVWHV55Q==
+	bh=JJydenU3foWqLnsGaJC0IEQfuGgVE377Ui4gHT2Bulk=;
+	b=JFFPOWbb6M3uvDEsG9jWmktm+kAwHeqPrL/mqh558NtjgHGv6a7TEfPc7fS3bRva3fyf
+	 Xgb/3ZvXV72O+b2BkGSNoW63ZZFAve64N+LAzjsSB+vhjitV2Ah4OBQhrJPt5oJTfNyAN
+	 szuR3LNbgAfaexy16QXxBNP356A5aifHZr+982g98BnqfmHV50vS5ShBfiDzXd0cNWOii
+	 VmWu8hrkXL1Tr4dJG8Im71vXMf7mpGu+ggnLYy06fTt3oHbUPZu13CMIj1cedJJpcUA25
+	 YRSugYErHHtamyHp7zi2LNcDt9/91SI7+L87e0us9AsYbqFbr25gHmBh/64KoDP/LzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=F5EMSAn6;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=F80Y+zj0;
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 781B2606A31F
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 01:52:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 781B2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABECA606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 01:53:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABECA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=F5EMSAn6
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BU1qGGs93772351, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=F80Y+zj0
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BU1rLwgD3772761, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798595536; bh=7qp4IJ4QDa37sbZ/yuhxc4Y/gfC02kA/clGxzJSq3ko=;
+	t=1798595602; bh=JJydenU3foWqLnsGaJC0IEQfuGgVE377Ui4gHT2Bulk=;
 	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=F5EMSAn65j9at8i6nAMdSxzSqxjgYZ9H90uHR9SGkg2aEfPM972J7IjaCEqIrTnop
-	 suucQRUkchZoRmEML/QDjBWUIb5W5vID037KZ6fOLBiGJ2WvomOmgfrvzJeKUaKqon
-	 c4hq0OEvtOXieZTtFMJvIOPDxI26GH5Q2+MlYQ0xCjRVL9g8aBvQT6wImqNVAnzYDi
-	 f+cpJtZVPSO9or326pHhcus8MoqthNq8TTjIszLrSIKv3g756NzGlkD3A3DUX/d91f
-	 KVwQ9+Gz2TiswA3zvAWn5PhwHf72egEd5Vs5DxB8mU5P2oxyG+Jf3iyafQ+vyUSQeK
-	 ehdbLBbnSeUFg==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BU1qGGs93772351
+	b=F80Y+zj0HnErV+nlw89/vr4N8qn/N1iGHOcwlXhz9rGjSX4Bi5Zs/cLmY67zD84W5
+	 Z72vrP9N67I0ABTMODCm3dcQqzt8tnY5WCISOjDA2meugrl53KKLPzSpAAs9ptjFd5
+	 gpAikO+8D1fBbHvTJbpRnooxU6GTmEbfCwbNzH1v+0t1p8EHRhckKKhNxGUIKFu6YF
+	 I+w3+B3RlIcQe5IFD3zJd+g3fOzYqE86qzjv8sNs7r8hSdgY2Wge2nX5pofkpWypD7
+	 AzSOuHQySDKuCssPY6+9FZNUJdPfFaCWc1BFGUrCsoI7F9kMGV1aje6+oEw6aMDSdp
+	 tZeO+Qfl/AUPQ==
+Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BU1rLwgD3772761
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 30 Dec 2026 09:52:16 +0800
-Received: from RTKEXHMBS01.realtek.com.tw (172.21.6.40) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+	Wed, 30 Dec 2026 09:53:21 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 09:52:16 +0800
+ 15.2.2562.58; Wed, 30 Dec 2026 09:53:21 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS01.realtek.com.tw (172.21.6.40) with Microsoft SMTP Server
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 09:52:15 +0800
+ 15.2.2562.58; Wed, 30 Dec 2026 09:53:21 +0800
 Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
  RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Wed, 30 Dec 2026 09:52:15 +0800
+ 15.02.2562.058; Wed, 30 Dec 2026 09:53:21 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
 To: Mehmet Fide <mehmet.fide@gmail.com>
 CC: Jes Sorensen <Jes.Sorensen@gmail.com>, Martin Kaistra
@@ -70,16 +70,16 @@ CC: Jes Sorensen <Jes.Sorensen@gmail.com>, Martin Kaistra
 	<alan241093@gmail.com>, "linux-wireless@vger.kernel.org"
 	<linux-wireless@vger.kernel.org>, "mehmet.fide@screeningeagle.com"
 	<mehmet.fide@screeningeagle.com>
-Subject: RE: [PATCH rtw-next v7 07/10] wifi: rtl8xxxu: keep the 8188e beacon
- in the queue
-Thread-Topic: [PATCH rtw-next v7 07/10] wifi: rtl8xxxu: keep the 8188e beacon
- in the queue
-Thread-Index: AQHdl8c6MwZqSKqRdUqLneL433EMCrd00SVQ
-Date: Wed, 30 Dec 2026 01:52:15 +0000
-Message-ID: <925714776b1e46949684c8578dc775b9@realtek.com>
+Subject: RE: [PATCH rtw-next v7 08/10] wifi: rtl8xxxu: use the vendor TBTT
+ hold time on the 8188e
+Thread-Topic: [PATCH rtw-next v7 08/10] wifi: rtl8xxxu: use the vendor TBTT
+ hold time on the 8188e
+Thread-Index: AQHdl8c6MeCAm4bjWUi0w2bKfvEZALd00Wsg
+Date: Wed, 30 Dec 2026 01:53:21 +0000
+Message-ID: <1d00f871376944eb92e9a339dbe2ef34@realtek.com>
 References: <20261229190250.3651374-1-mehmet.fide@gmail.com>
- <20261229190250.3651374-8-mehmet.fide@gmail.com>
-In-Reply-To: <20261229190250.3651374-8-mehmet.fide@gmail.com>
+ <20261229190250.3651374-9-mehmet.fide@gmail.com>
+In-Reply-To: <20261229190250.3651374-9-mehmet.fide@gmail.com>
 Accept-Language: en-US, zh-TW
 Content-Language: zh-TW
 Content-Type: text/plain; charset="iso-8859-1"
@@ -94,17 +94,13 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-
 Mehmet Fide <mehmet.fide@gmail.com> wrote:
 > From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 >=20
-> An 8188e AP sends a single beacon after it starts. The chip clears the
-> beacon queue after each beacon unless bits 3 and 4 of REG_MBID_NUM are
-> set, which rtl8xxxu never does. Clients then find the AP only by an
-> active scan.
->=20
-> Set the bits when an AP interface is added, as the vendor driver does
-> in its AP mode setup.
+> With the hold time rtl8xxxu sets in REG_TBTT_PROHIBIT, an 8188e AP
+> misses 2 to 5 % of its beacons. Use the value of the vendor driver,
+> 0xff in the second byte and bit 0 of the third byte set, which brings
+> the misses to 0 to 3 %.
 >=20
 > Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
