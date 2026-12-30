@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.3.145.57
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649630;
-	b=Uc/X61CU1rOTD2klZpmn6r313C2YbZsRIGk4ke9o+k3rtnYqWSCcqzoVoPkt77TdSdtH
-	 nBdp/lFSlxXK6WKQ+6gXS7sPe3azH1g22lp00bY55JD6+kJw6K661WQT+9q/OSn3mLUiq
-	 EZk85fySmU/qVuGSSP0HWo/eQfEiVl9VKsNA7akH3g0FYOWaeTwgVrH8rSu9A8KRPLXRQ
-	 CLARyW/jJ7OL5iDMf94LIMiBGofbeSWx5ZNwKpRjzyIcOxgNvqjaJWrctElDi2PrdQSJB
-	 JSgvS4gWtr0UPINHAMTPyqNUZF8Anlfw6gj4UDkk3Dly3CBpZ27rmw83nlmpQTcgfmw==
+	t=1798650899;
+	b=vl6VRbIdwAGB+1dwud1p6xM98mI8S7uJkIx6Jk+utYDO7NfZVtaH8Nfzo5eEiN/4xEP2
+	 FTUfjzJchwkjSueOPnGPULnq2MB7DztQdZ5ipNjZzoO8hAMBF3WHBoBv/L/n9jcA5MBOo
+	 4FzL6F5neoNyRv/qMMa4SRz6WHI4GIAhfFwX3/BuZeT4SL9FkuHeq1VeCN4oWkPLDJQfZ
+	 niIoUdg2zwPe8/2MGtBzGRa4Ca+Dh1kyAxRwXM3jxkSdxxTVdPeE0CV9SjEfKROpPJiyn
+	 SkJ+I4jAledDoxdp6yK3B7C99wz+AvXFcCYqoyyRM1IX7FAtWoVBweRXn3RGmyzZjyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649630;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=bmutIBOgVVYiEZ54FCxI609Jip5C/3durkBVnJcpgdI=;
-	b=PFoTwx2FTNKh9AEjhZrDCp96Mck+iK9OB4v+RdpSg6lmc75q7/8DclOjr5Iwx9qCxirJ
-	 FQJ7QtiVGPkw69ipGd2xIMs/w2lvzUBVpS75SnDDvocIX41aHEIG/zKqZfO/CKugWk2aI
-	 dvtJHNT8AY8VHWZMYghfVbDy6huKxEQBZYMiMGA7ku+EQHE0Pco9D+Dnv2jFdYeR0OENE
-	 Z1QJ21nRUQxelV3K62TRqMYNvAW2xuMrxcl80LcgY59y4YEmrsKPmZwyC+z1CfH1orZoD
-	 qkSIcEw1HM8cJ8A7QsmPoGgsXxqoVoEU3YntOeWyJMo/V9DMzh9gM3SZe7YHnQU7oAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798650899;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject;
+	bh=BizWspXn/aqNB3byKfom9N1OrKDeO91fDolIudkarwY=;
+	b=p7yj6qUbexYNUOYhsVyy0XY/JJAnVYaGYJYe4lT9rBMSESR0gq6buHHEPlkpXal9kMMO
+	 oKjogHiFzlWdy3krdKK4hfao4w6GuODRolMiqGQ20jKUfD+cgS6sb5VMPCb88h66c4jSw
+	 LCjYrbnEStJ7L/nKihc+C28hqYAeGzr3+zpdvoAcEqVZ8YY5q2bKzmKFu9D3I86IsShVh
+	 rUTOtg6lAiyq4wtIMN6D3YODbhi5qe6tVr2x1B+Mz8MYeGbxXq0FZG+/jzOUvj6JwjCV1
+	 0wLio6J8m5KHeDlsJHTcidjLi7RtgpYF0DWjuFunjtS46HMV1ml9uXbqFDse7+eMoJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=srsheavyindustries.com;
+	spf=pass smtp.mailfrom=srsheavyindustries.com;
+	dkim=pass header.d=srsheavyindustries.com header.i=@srsheavyindustries.com header.a=rsa-sha256 header.s=mail header.b=Iv10Cvij;
+	arc=none smtp.remote-ip=192.3.145.57
+Received: from srsheavyindustries.com (srsheavyindustries.com [192.3.145.57])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp521r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B1F0606A685
-	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 16:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B1F0606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-4f61e12e8e0so496778b6e.0
-        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 08:53:50 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798649629; x=1799254429;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bmutIBOgVVYiEZ54FCxI609Jip5C/3durkBVnJcpgdI=;
-        b=N6nOC9GXvC4Mf+s8axEciEXXne/3Y5GPZrHtXinkghBXMSccZcqC2Y2WvqYbLUW2cn
-         R3PxL+7bPaQLZ42V6eX2gr2lTdppLVqiXbMd4HIStw4nDwYWnI8OhB0GL/3b0L1Mp0Cj
-         3s9estolgcFVBdWdKdTu9nLeionqhcxYFjoOuEJg9SINWahh2SD1FO5cjHDwkOv9rKxH
-         lQjx4a/09LpUOGNzO7bSKapUkkEWagYxBEOT+lcQ9bIi8OHQrLLAePywibjdY0UV3V51
-         KkGvbWScchSdQ/iULOP2VevCF5LVU+P6Q0Eih/m9+L9mmD57dWGiCxOhjgp8TORRG+9d
-         sNIg==
-X-Forwarded-Encrypted: i=1; AL+hErHt2HWphPeGmhPgCQUr0U+UV4I8TRbIa7P1LAS9XCIbeRzzR0jSV4FcvSPgkZ1/ZAbGVgagbLmw216SGzEK+g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEp4/Y4hZz/hlenm09Pat5VM53qfDRqA8v44VEdB4fYDjntPUqs
-	2QR6S3NUK16owAYjSLR9hzOrjNdc/yBVquV0rvcoTRRcB7Hxf6yRLeR4pzlQtYUew1kMjLznkm/
-	8JFlr5NgsxlbhiAT1vbC3LpKONeXqjihTweeQF/NohGwyo3dbFNBDnCYsshU=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47E1606A31F
+	for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 17:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47E1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=srsheavyindustries.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=srsheavyindustries.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=srsheavyindustries.com header.i=@srsheavyindustries.com header.a=rsa-sha256 header.s=mail header.b=Iv10Cvij
+Received: by srsheavyindustries.com (Postfix, from userid 1001)
+	id 0C80CB6C9; Wed, 30 Dec 2026 10:14:52 -0700 (MST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=srsheavyindustries.com;
+	s=mail; t=1798650892;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=BizWspXn/aqNB3byKfom9N1OrKDeO91fDolIudkarwY=;
+	b=Iv10CvijC3Gaf+zk2SDZoBEwsrsfZ0R3/EmTAcTAepsRYTF0paH4VtGLThH6dniJakAME5
+	/d9FPrzn19iGwTliPue/6FBx6sA3dCkDAjXez8FjqTC8/ROiEaFRFgnXBQj1J6jdFmiJoP
+	JKn3+2/k/VJ07Z4G4cXPouDd80B0EWj25zUl1CHT61OSnGSMyr8WG6/GnoSwKqxOyHGptq
+	nczN0s2vrd4aF8eT8FKY5f2EcnDuPsYvWXFXauHZAEsPidR/sd9tXTfMJp57OPefg2Ac/N
+	fjkA3p9g1AWLFM8Q9Eu8rANwuoTGCCoxBbbTxlm30+f3kZkZRX/I1Qy687HWpg==
+From: Mike Witkowski <mike@srsheavyindustries.com>
+To: Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org
+Date: Wed, 30 Dec 2026 10:14:48 -0700
+Message-ID: <20261230101448.1162364.csa@srsheavyindustries.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -58,126 +59,62 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:171a:b0:53b:1d13:dffd with SMTP id
- 5614622812f47-5899b58ef6cmr20355974b6e.7.1798649629316; Wed, 30 Dec 2026
- 08:53:49 -0800 (PST)
-Date: Wed, 30 Dec 2026 08:53:49 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b35371d.00b9346b.be1cf.0776.GAE@google.com>
-Subject: [syzbot] [wireless?] WARNING in cfg80211_scan_done (2)
-From: syzbot <syzbot+5fe46da6d1ab766ce3ac@syzkaller.appspotmail.com>
-To: johannes.berg@intel.com, johannes@sipsolutions.net, 
-	linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org, 
-	netdev@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Subject: [PATCH wireless] wifi: mac80211: read the next beacon after a public action CSA
 
-Hello,
+Anyone in radio range can stop a client from sending data with one forged
+frame. The client still shows as connected, and the block has no time
+limit. Networks with management frame protection are affected too.
 
-syzbot found the following issue on:
+An unprotected public action frame with a channel switch announcement is
+not trusted. If it asks for quiet, the queues are blocked anyway, until
+the next beacon confirms or refutes the switch.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=14dfdf73580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=7e8d55f22b0423eb
-dashboard link: https://syzkaller.appspot.com/bug?extid=5fe46da6d1ab766ce3ac
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: i386
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=12b2fd83580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=11c3efb5580000
+A beacon that has not changed never gets that far. Its CRC matches the
+stored one and ieee80211_rx_mgmt_beacon() returns before it handles the
+channel switch, so the queues stay blocked. The connection remains up
+because beacons still arrive, but no data is sent until some element of
+the beacon changes.
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/3855cc981d3a/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/41446fb6e147/bzImage-a79543c1.xz
+Invalidate the stored beacon CRC when the queues are blocked, so that the
+next beacon is always parsed.
 
-The issue was bisected by AI to:
+Tested on mainline (2026-12-28) with mac80211_hwsim, and on 6.18 with
+mt7916 radios. In the radio test, a third radio outside the network sent
+the frame to a WPA2 client that uses management frame protection.
 
-commit a05829a7222e9d10c416dd2dbbf3929fe6646b89
-Author: Johannes Berg <johannes.berg@intel.com>
-Date:   Fri Jan 22 15:19:43 2021 +0000
+Without this change, the client stopped sending data and had not recovered
+when the test was ended after 38 seconds. With it, no data was lost. Both
+results were the same in two runs.
 
-    cfg80211: avoid holding the RTNL when calling the driver
+The bug was found by OpenAI Codex (gpt-6.3-astra) while it reviewed a
+related change. Claude Code (Claude Opus 5.6) wrote the fix, the test and
+this changelog, and ran the tests on hardware provided by the submitter.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=e661e8fa-ec4d-416b-878b-868a2d90b31b
-
-AI-generated root cause summary:
-cfg80211_wext_siwscan() in net/wireless/scan.c (called under rtnl_lock() without
-wiphy_lock) checks rdev->scan_req || rdev->scan_msg without holding
-rdev->wiphy.mtx, and then acquires wiphy_lock and unconditionally overwrites
-rdev->scan_req = creq without re-checking. Racing against a scan started under
-wiphy_lock without rtnl_lock() (such as nl80211_trigger_scan() or
-cfg80211_conn_scan()) causes cfg80211_wext_siwscan() to clobber the active
-rdev->scan_req, fail rdev_scan() with -EBUSY (because mac80211's local->scan_req
-is already set), reset rdev->scan_req to NULL, and free only creq. When the
-original scan completes via __ieee80211_scan_completed() ->
-cfg80211_scan_done(), intreq matches neither rdev->scan_req nor
-rdev->int_scan_req, triggering the WARN_ON at net/wireless/scan.c:1229 and
-leaking both the original scan request and its net_device reference.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=5fe46da6d1ab766ce3ac
-
-AI patch candidate, your feedback is welcome:
-wifi: cfg80211: hold wiphy mutex throughout WEXT scan handlers
-https://lore.kernel.org/all/d0e7c9ac-8cae-46c5-b980-1aae522e5624@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+5fe46da6d1ab766ce3ac@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: a05829a7222e ("cfg80211: avoid holding the RTNL when calling the driver")
-
-------------[ cut here ]------------
-intreq != rdev->scan_req && intreq != rdev->int_scan_req
-WARNING: net/wireless/scan.c:1229 at cfg80211_scan_done+0x207/0x5c0 net/wireless/scan.c:1229, CPU#1: kworker/u33:8/1169
-Modules linked in:
-CPU: 1 UID: 0 PID: 1169 Comm: kworker/u33:8 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Workqueue: events_unbound cfg80211_wiphy_work
-RIP: 0010:cfg80211_scan_done+0x207/0x5c0 net/wireless/scan.c:1229
-Code: b8 00 00 00 00 00 fc ff df 48 89 fa 48 c1 ea 03 80 3c 02 00 0f 85 8e 03 00 00 4d 39 bc 24 f8 f9 ff ff 74 09 e8 fa d2 ad f6 90 <0f> 0b 90 e8 f1 d2 ad f6 4c 89 fa 48 b8 00 00 00 00 00 fc ff df 48
-RSP: 0018:ffffc90006bef9b8 EFLAGS: 00010293
-RAX: 0000000000000000 RBX: ffff88806a370028 RCX: 0000000000000000
-RDX: ffff888025f54b80 RSI: ffffffff8b621734 RDI: ffff88804e4301b8
-RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: ffffffff928df25f R11: 0000000000000000 R12: ffff88804e4307c0
-R13: 1ffff92000d7df39 R14: ffff88804e432678 R15: ffff88806a370000
-FS:  0000000000000000(0000) GS:ffff88809508d000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 000000005810d1fc CR3: 000000005236c000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- __ieee80211_scan_completed+0x33d/0xe30 net/mac80211/scan.c:515
- ieee80211_scan_work+0x472/0x2010 net/mac80211/scan.c:1198
- cfg80211_wiphy_work+0x2ba/0x550 net/wireless/core.c:609
- process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
- process_scheduled_works kernel/workqueue.c:3606 [inline]
- worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
- kthread+0x373/0x450 kernel/kthread.c:436
- ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
- </TASK>
-
-
+Fixes: 414e090bc41d ("wifi: mac80211: restrict public action ECSA frame handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mike Witkowski <mike@srsheavyindustries.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+A reproducer for mac80211_hwsim is available to the maintainers in private.
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+ net/mac80211/mlme.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+diff --git a/net/mac80211/mlme.c b/net/mac80211/mlme.c
+index 4ea214e25..69e4e8f70 100644
+--- a/net/mac80211/mlme.c
++++ b/net/mac80211/mlme.c
+@@ -3468,6 +3468,8 @@ ieee80211_sta_process_chanswitch(struct ieee80211_link_data *link,
+ 		if (csa_ie.mode) {
+ 			link->u.mgd.csa.blocked_tx = true;
+ 			ieee80211_vif_block_queues_csa(sdata);
++			/* even an unchanged beacon must be parsed to end this */
++			link->u.mgd.beacon_crc_valid = false;
+ 		}
+ 		return;
+ 	}
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.34.1
