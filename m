@@ -1,87 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709844;
-	b=o4HlTgSo0mS0uXRRE+WDfEM5Ie6wYiMyvS6Bb24jdEizr8Vz2cLPiYpRalRCoL29BEW9
-	 35OBd7o3uBw7eRP0e1VoNRAolbxBtWtJKLt5eDVR0TsNtXwkMH7/yNocRvaMRh7HS22uc
-	 Cf7JZjJDgthQ2W5I9JdcSqWIMx1IV5I5J1NTJkEtUAx2aEL8XJq9MKVTcinqcA5+jH+Qv
-	 sDAavjYvVnfRhB9bYEZPY/QVEVtP1CyiWnZ7s/9nmN1zqdhaGm3JnFvNUXHEWBKyP7z7U
-	 x+cdziWaD1/b8GDeJ665SGSq0gcFjapzFf49JR1WsGd7WJ+xfFE/lW4vS0QFi5i5Avg==
+	t=1798710231;
+	b=kahG/Zcpr4iUXlOWnopApQWxb0y3fqd2LvfG8dWiWI7V/l4xP2XW8FKSc4J79/wDqpw5
+	 aFekgnmFX5kaaxq0dOEkbKlIhS0gXLwmGUa8+Lp7eT8PQYjeJsp/NAr4DxgFkzOdWDFt4
+	 tiTiXAWh1xt3iyTFD5Su98K3ZdEsY8a7da8Z8tPwJ5ANGE5cevqagZ74O1dxEzB+tjQxi
+	 4tzuBd5sUFf2+A8Sipd0bSVPaDBR1amQek78NGsChrf8JxAJR64nzMZOg9PUEHcIFQGfk
+	 1IthUJdLCM97DSekLp8cwsvM9HuhV71G8NcRdqdeH4QPwlYlqFGcaFYRyiNP4OrzRWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709844;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=SJFX+E2byzlbj1/GSB5N6ZGDSV/dz2aDlXtLrZSy4mM=;
-	b=NwlfNit8AyCYRX+nsIQyR32QVXJMqtaMV4QBb5ZC3Vnnag+cJt5KjTJT1UzWTtnwKLKv
-	 QEa4cbA/jL9JDVyapwlRdVYgcMnl7mzBe7FC3FnPkM7k3CwQzRRpJtCClqiVi7w6R0jOa
-	 v4TaogMc2TDIQVLDEDAlggYuCB71v/odrJfXTVekAF2l3mPdFKWbstdzqwnpInfgEBLmu
-	 RGnWysq96WtiEn2oOADki91SHdK7MTy1bDI7YNJUOpH/JFu+LdLAUA9V/zi2a4YaFZqM7
-	 g+YatJ6GKsbl0u7RvWYJ6L8fKNp9OYBYMgS31ck8j4jv3lxmWMU/LJLU80sEriL8FWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710231;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KKXtNrgsJ6LXlVrvO8G1ovtsYHJDYsHxJ1A8iwrLEKg=;
+	b=lE1aL06nBP9eo3EvKqa9287+G7p9Xxe5DJsCSafD+DJh3X7SLKqS4e1dEq+1rMjEKiR+
+	 eGfN1aQMQ77eZ25r5gHMj9i7n0O7/YGbeQjNb8ciZSwLVAIU2+vESeT3UV6g4WWB510iN
+	 fusK2tFhukG6KMgwZ2+XnELtnx5JH8wuwHQTVRtzBDl0WU9uFaCm30N36VOXbyOxSgTF3
+	 sJ06g8XcsQRbsnaBPEUQ1SPOENzPKgJ8cC9SeiJDfVcR+mbLZrmG1bAarvWAGwOGmWHqD
+	 g7jJHwsKD24LnC6Z/unHsnlpOusuca2yKGr2SBs0vY0itwT6O2F57ZMGYWPFE61YSEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPlR4ZX7;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Zd4QHCum;
+	arc=none smtp.remote-ip=185.67.36.65
+Received: from mout01.posteo.de (mout01.posteo.de [185.67.36.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042F2606A683
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042F2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B55EF606A683
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:43:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B55EF606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPlR4ZX7
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so56871645e9.0
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 01:37:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798709842; x=1799314642; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SJFX+E2byzlbj1/GSB5N6ZGDSV/dz2aDlXtLrZSy4mM=;
-        b=wPlR4ZX7Lu414d8i1bKnfJvx0fF5ErDYedio0RjhY43jHe3i1OuClSzA/+igSe1KDT
-         OARaD+Bn/c8KEH6HCtoAPUQfVM0pLWPDycr2pM+6j1F8I6TzOd0cx3z5blq1gLrfYMxX
-         Jt7Lw00Ml6BaX0rV2zg9dBI20NYLKbl/AOqhK/gcwpQ3KP0qCouVd90KTLrtMWmQ/ZTW
-         x1qC9DERVQrhLdK83dOS5at+0rIiUbhAF0faRLXLBuBKyiT0bQvd0iW4FWZ1WRUYWs2d
-         1GXWigx8vzIkga0/EoUUb48ZXrS6f5qee7OnvsPzO8Ix7tFpWQbvlFMyJLWWNii+CmLn
-         J1YA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709842; x=1799314642;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SJFX+E2byzlbj1/GSB5N6ZGDSV/dz2aDlXtLrZSy4mM=;
-        b=KrdvygPaI5pAazipKMTz++SH2dgAMI2r23/ZoUjK7MlVEKubHmPRcVDaWSHFemYUwn
-         tUEiNjELoCwiRm1WKpAAAXDKjY0V8enBipoFBTIMeyo7CFx+YrG/uxucI5H8/+5EXLx7
-         MixeVAJ/tsIwSz5hm0W9ukDYnlIaSlFPb+evT04T4bqjEtsd4YJgSUyVV+gj5NOfgLZw
-         zN55tYQJFr9sGp5wEEOQYlCjmSfjGBWbA4tLeUMfmRuFqltCQQX8P3A3pdKbRmQOYtjl
-         4sHsbRuww9cfRLHwLQ+KDde2/m+Wmcj657mq9XnTkx+yJlM50Zot+ynLi6anvp3A6il6
-         940Q==
-X-Gm-Message-State: AB4q+uF8SJnApc7WeksoQoW4KOyiiAapPkzk4qLsMHGKNlRxoOTbLEey
-	wCBuCKzakzmWB7eQxZcUV2o1v58GuvUQxAq12Soepls0RW1G89jgxHi8
-X-Gm-Gg: AZFdTZcy9jPymiT3I6S1e3oz9q4u4MmJZetXrt2eG4m7AR4z7QOdyb0Sn7E4RroQUE8
-	iBEzTytgvkGEIiZMGgtU1MGFHfb5voYruMiE8FQaLE6Q/oIokX+0NraT+Gj60iGzJ9foMHq2K8x
-	+odRwb+9Ylp0/UJ+dxh9zRGa+fLruykRCHmNVUEXXEF5F3pT3sVhJQ/MFWBbheUBXtHt6ewYRbX
-	Vn7xcAAzNXUZ/rxYbBpBxY5gUTWJXqpMtSKqukcwNpKITs8YB9pdb5w1qhc+v4InPZ7oiR5fYHN
-	67hECAVDPZdhu6QuoI/DQr+2s7Pi40uuAvubjLTH7s70UBpItRRfqmJJ8XIzOZD/5qlUdIyYK+2
-	gtB3TchaJ1q73of6XHGKeDqe0ZM3sCEy0cw62TESw4l2Uz0daxA2g9VP3+gsjxS3lnhwrbww3D9
-	UabPSS6q+DBL06H3HQsJbhEp3NQuPXQ/hRODgUppIIEDznk55W+lStK48XEEiBoPeqSnudXU7ez
-	GgIwuyAGKZEMHuTpnmG4SQl4LUJkBCHHF+52VZceqXxU0zWRjf6pXpwQmTkN07CQwJyFSDq55qP
-	aOEk3GVQfk5uxVqG/4MLhj2UIrYK+Bz44twrR0Iek6ZU1kTh4iw/RKpopDBWAdK/i+DckljZufC
-	cehb2Awq0W3C8/mJGb1E9aQ==
-X-Received: by 2002:a05:600c:3501:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bdccf635a4mr535651885e9.15.1798709842352;
-        Thu, 31 Dec 2026 01:37:22 -0800 (PST)
-Received: from ?IPV6:2a00:6020:4693:df00:49f3:259:c12c:30f0? ([2a00:6020:4693:df00:49f3:259:c12c:30f0])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1718a4862sm14991047f8f.46.2026.12.31.01.37.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 01:37:21 -0800 (PST)
-Message-ID: <b39f9085-2b25-4d8d-91f4-c28288de6800@gmail.com>
-Date: Thu, 31 Dec 2026 10:37:20 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=Zd4QHCum
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout01.posteo.de (Postfix) with ESMTPS id E032B240027
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 10:43:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1798710222;
+	bh=KKXtNrgsJ6LXlVrvO8G1ovtsYHJDYsHxJ1A8iwrLEKg=;
+	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From;
+	b=Zd4QHCum6FYN2v8LnZd3DKhjEi6YvuOQOc9jNg4Bji+z8qsFhyTp2CEVvKvc3YxE1
+	 x20HUhDXw06vTSQHVCwFc9gZvf/g+koOoPSFOxo6aPwAQ00TY3pa8ZF/mT8/ugxGjQ
+	 2EX+TYzpY07Q5vWma9Sj2y0aNIlp3adfa0o00cp51JQSzhgczTRhm+hWUOJiOFPbBn
+	 Za8o6WhElpJLo20qPeXJTrZ/ystVGZacnqEy3u3PyTsgLtVQx8mnjsSTJOKbtzcpuY
+	 kOwDBJZ5uXwtLeqD7pTuSABrKXz3JyLtzxRnfyXcmS7CpX+L0eE/DGQ+sQPBjmQ4B5
+	 3h7CEMn9BlDBQ==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4k0MT92qmKz6v4X;
+	Thu, 31 Dec 2026 10:43:41 +0100 (CET)
+From: Nick Hainke <nick.hainke@posteo.de>
+To: linux-wireless@vger.kernel.org
+Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Nick Kossifidis <mickflemm@gmail.com>,
+	Luis Chamberlain <mcgrof@kernel.org>,
+	Jonas Jelonek <jelonek.jonas@gmail.com>,
+	Thomas Huehn <thomas.huehn@hs-nordhausen.de>
+Subject: [PATCH ath-next 2/2] wifi: ath5k: take the rates from ieee80211_get_tx_rates() again
+Date: Thu, 31 Dec 2026 09:43:42 +0000
+Message-ID: <20261231094315.591380-3-nick.hainke@posteo.de>
+In-Reply-To: <20261231094315.591380-1-nick.hainke@posteo.de>
+References: <20261231094315.591380-1-nick.hainke@posteo.de>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -91,31 +72,90 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH rtw-next] wifi: rtlwifi: usb: keep register buffers in
- separate cache lines
-To: Ping-Ke Shih <pkshih@realtek.com>, Alexander Mergel <alexion4@gmail.com>
-Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261231084216.26653-1-alexion4@gmail.com>
- <9a3a1ddbc03a4045bf5b00c8be6796cd@realtek.com>
-Content-Language: en-US
-From: Alexander Mergel <alexion4@gmail.com>
-In-Reply-To: <9a3a1ddbc03a4045bf5b00c8be6796cd@realtek.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Since commit a5d862da9105 ("ath5k: switch to rate table based lookup")
+ath5k copies the rate table of a station itself. What
+ieee80211_get_tx_rates() adds for each frame is lost: RTS above the RTS
+threshold, ERP protection, the short preamble and control.skip_table.
+ath5k takes RTS and CTS-to-self from the flags of the first rate, which
+the rate table does not set, so it sends neither.
 
- > I have discussion [1] using __aligned(ARCH_DMA_MINALIGN). I'm still
- > consider which one is better or sensible. Any input from your 
-perspective?
+Go back to ieee80211_get_tx_rates(), which reads the same table.
 
-Thanks for the pointer, I had not seen that thread.
+Compile-tested only. The same change in ath9k is tested on AR9280.
 
-Handling it at compile time sounds sensible to me and you are the expert 
-here.
+An AI coding assistant (Claude) helped to find the cause and to write
+the patch.
 
-If you agree, I will test that variant on my Raspberry Pi and send a v2,
-with credit to Benhua for the report and the experimental diff.
+Fixes: a5d862da9105 ("ath5k: switch to rate table based lookup")
+Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
+---
+ drivers/net/wireless/ath/ath5k/base.c | 44 ++-------------------------
+ 1 file changed, 2 insertions(+), 42 deletions(-)
 
-Alexander
+diff --git a/drivers/net/wireless/ath/ath5k/base.c b/drivers/net/wireless/ath/ath5k/base.c
+index 610a3321b497..564b120e266a 100644
+--- a/drivers/net/wireless/ath/ath5k/base.c
++++ b/drivers/net/wireless/ath/ath5k/base.c
+@@ -727,43 +727,6 @@ ath5k_get_rate_hw_value(const struct ieee80211_hw *hw,
+ 	return hw_rate;
+ }
+ 
+-static bool ath5k_merge_ratetbl(struct ieee80211_sta *sta,
+-				struct ath5k_buf *bf,
+-				struct ieee80211_tx_info *tx_info)
+-{
+-	struct ieee80211_sta_rates *ratetbl;
+-	u8 i;
+-
+-	if (!sta)
+-		return false;
+-
+-	ratetbl = rcu_dereference(sta->rates);
+-	if (!ratetbl)
+-		return false;
+-
+-	if (tx_info->control.rates[0].idx < 0 ||
+-	    tx_info->control.rates[0].count == 0)
+-	{
+-		i = 0;
+-	} else {
+-		bf->rates[0] = tx_info->control.rates[0];
+-		i = 1;
+-	}
+-
+-	for ( ; i < IEEE80211_TX_MAX_RATES; i++) {
+-		bf->rates[i].idx = ratetbl->rate[i].idx;
+-		bf->rates[i].flags = ratetbl->rate[i].flags;
+-		if (tx_info->control.use_rts)
+-			bf->rates[i].count = ratetbl->rate[i].count_rts;
+-		else if (tx_info->control.use_cts_prot)
+-			bf->rates[i].count = ratetbl->rate[i].count_cts;
+-		else
+-			bf->rates[i].count = ratetbl->rate[i].count;
+-	}
+-
+-	return true;
+-}
+-
+ static int
+ ath5k_txbuf_setup(struct ath5k_hw *ah, struct ath5k_buf *bf,
+ 		  struct ath5k_txq *txq, int padsize,
+@@ -796,11 +759,8 @@ ath5k_txbuf_setup(struct ath5k_hw *ah, struct ath5k_buf *bf,
+ 	else
+ 		sta = NULL;
+ 
+-	if (!ath5k_merge_ratetbl(sta, bf, info)) {
+-		ieee80211_get_tx_rates(info->control.vif,
+-				       sta, skb, bf->rates,
+-				       ARRAY_SIZE(bf->rates));
+-	}
++	ieee80211_get_tx_rates(info->control.vif, sta, skb, bf->rates,
++			       ARRAY_SIZE(bf->rates));
+ 
+ 	rate = ath5k_get_rate(ah->hw, info, bf, 0);
+ 
+-- 
+2.98.0
+
