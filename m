@@ -1,70 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.112.30.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721141;
-	b=OsxjLXAC61wBJbX9Hz0azJBDr59ZY0AYcGw3c9CrRPk55S8y6LQPR5cByBXSN9pzS7G+
-	 HNiDduSQ/b3FkTqntO6QbETb3s9bxySTdRAJuzrK557CQNHhCpPB8lKkYYVjMyeUQCaIW
-	 RIpdq3JfRs6ZdYtLRh5G+SFxhHI9JDJSWU1RG16ybfKe3EbuNnT+WlW4CQmjNn3ouuPLX
-	 S0i91Hx8e9kxZOX/RBbjwc3bPN/l9ViUA5t/NI9fN56w2KBZpPbkRMn4B5xjchnLOTuXt
-	 r2zJvH8T2tOhJ9sBdK9Ld+ZivqcE+LM3mcCRpqhHeHkhUd0zCLV0q4Ld1Np1qYInPeA==
+	t=1798723014;
+	b=GsgNzngjTLBITGPp2tTEwfVOaqKcWwnAjad0zp6/itht8EiAKhrw8U4ov1oiMU1gnrdD
+	 Ww6EuNPuXOULkshvXPya1QFSR9u+EgQiaYVX69QNA3xDipKvUR1BxOv7gjD2recr5D2an
+	 SgOs/2GHqXdW9Vf1lTbrzDFMifoaRz1zefAAqiXLXAC13cfPceBUmxzfHyL1o2egewhY6
+	 onTdqhu7HAZzrJ+f6ROCC8rNRdwL/B+R72X11cOSv7VvCL/fwN3B0ZZKu0qI45EnKVpnR
+	 UHObSY9EU1SULQXT+nCRnaPnpDhB3qwo9zph1yEsQzDX+b6JD0ESKax0QXNQeBj1Z3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721141;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
-	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=sWVfuao9j7x4IRUO5CDKYT+Hu8/BHG/BAMWGJeJJq8s=;
-	b=5VrE3nYAxLcCZalp9n+k5xq2i3zG+jRIgKg7sWbfQYRqcVQVtlHtZCw2GBgwIXMt5wJI
-	 sV/4JRV3bv4weQogOPsD1UGM9dvDK3S2nr1a2UB2HwZwEinVqnNLMzC8hZsrf1H6CsFph
-	 M1WCDeonDQroCsrkHYVbkQJkUN9c15j86iOQAw6GQufyACp88oXGKQc3kN//eiC37P3ZE
-	 qUKTAXNxa14IvZ6OYLWKw8abMYQ73w/2fcp9epP3wmdnlY+P4JcgXk3AsBuv7KJGtVwHW
-	 hakAvdmEvySksqJ0yus1Txwc7zSA+QyibprVDQ9JWaqTweKdfKdxq36cOt81AAF32KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723014;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=E9Ql824/O6veuXRBHC/8jUNdTcA+2UikhWHfIYSAq20=;
+	b=xubK/cIVTbxzRUM4NjzsbvjXutfUdvC5oxPYl3ByAeYzOCz0bTwJ4RtGjNFmq0Lrgg0d
+	 ISDEiGHvbJWaGQOq1stgzE7/fE9lC+c4FU64dMFXzLshNPGzz1o4sk2+vjHBRVy5aAgaJ
+	 TkF+tJL8dTm+cCZjXwT7ComuxDqda151TvB4plgVyvkz2md40gPjona2mzRVHYD5baWrk
+	 9VaLBdJohjzls5SwktkEje6V9kczpTfqpx6gKs5UUbE5PJWAH5jE92NWCPhQXyzhbPo8y
+	 GSiRlykj7ahXEz1EMCl2wozbYYHF+trwMBMYSobW73xHNqaMJi+XXh3f2keHxg00ugw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HeWX9pvZ;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=wens.tw;
+	arc=none smtp.remote-ip=140.112.30.76
+Received: from wens.tw (mirror2.csie.ntu.edu.tw [140.112.30.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5A606A31F;
-	Thu, 31 Dec 2026 12:45:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B5A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HeWX9pvZ
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id 593F183305;
-	Thu, 31 Dec 2026 13:45:39 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8tpCq8kaheUN; Thu, 31 Dec 2026 13:45:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1798721138; bh=Yg5izBl0S/vFRTP7qlJpaSQVkENPbEkraigGrBIlp1w=;
-	h=From:To:Cc:Subject:Date;
-	b=HeWX9pvZsnciJX4ysueqPKJXpP9PCtoPeJijIf9T/bNxV0rVzIDsYfpubpoO9CV1W
-	 AUU6oTM3a+GBO82qwYs925EMnWPIHgAz3wiTr6fHbrZ7VS3CtlwmgQ356b/JL31vvb
-	 2jsUBwBvdIUg5PnmHkaChT7uWyF9gKZF4VMvevtDtClzFGheRCjzOC2wzn5cgr1cp6
-	 ysOSao1TEd6SOEOBxGvgpxHtw2NYmwHqYEeOm+vqq4FLps2czK7K4ZC6XlH9gqACVg
-	 zcBN3mXrMn9WFbK7Y1WpmQu2/dCKCR5jApCNpgp7IBvt25uQM04NftcrfP/+NXlC4g
-	 faSJgr1xcxNUA==
-From: Florian Maurer <fmaurer@disroot.org>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: Florian Maurer <fmaurer@disroot.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sven Eckelmann <sven@narfation.org>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76] wifi: mt76: mt7996: fix A3 of mesh management frames
-Date: Thu, 31 Dec 2026 12:45:20 +0000
-Message-ID: <20261231124521.2001069-1-fmaurer@disroot.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1831606A31F
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 13:16:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1831606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wens.tw
+Received: by wens.tw (Postfix, from userid 1000)
+	id 373B05FF99; Thu, 31 Dec 2026 21:16:45 +0800 (CST)
+From: Chen-Yu Tsai <wens@kernel.org>
+To: wireless-regdb@lists.infradead.org
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	linux-wireless@vger.kernel.org
+Subject: [PATCH] wireless-regdb: Add support for sha256sum
+Date: Thu, 31 Dec 2026 21:16:43 +0800
+Message-ID: <20261231131644.579607-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -76,49 +50,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac80211 leaves the BSSID of a mesh interface zero. The address
-translation, which is no longer disabled for all frames, copies that
-BSSID into A3 of management frames sent to a station entry. Mesh peering
-frames then have A3 = 00:00:00:00:00:00. ath11k drops them, so no peer
-link is established.
+It is recommended to migrate away from SHA-1 to SHA-2 or SHA-3.
 
-Use the interface address as BSSID of mesh interfaces. mac80211 puts the
-same address into A3 of mesh management frames.
+Add support for sha256sum now so we have a migration path for users.
 
-Fixes: f0b0b239b8f3 ("wifi: mt76: mt7996: rework mt7996_mac_write_txwi() for MLO support")
-Link: https://github.com/openwrt/mt76/pull/1132
-Tested-by: Sven Eckelmann <sven@narfation.org>
-Signed-off-by: Florian Maurer <fmaurer@disroot.org>
+Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
-A reviewer of the pull request linked above confirms that this change
-fixes mesh between mt7996 and ath12k devices.
+ Makefile | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Tested with this change on openwrt/mt76 467ae2e3, on a Gemtek W1700K
-(MT7996) meshing with a Xiaomi AX3600 (ath11k): the peer links on 2.4
-and 5 GHz came up and stayed up during 30 minutes of iperf3.
-
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-index 79772fc3b94b..14cbe150fad9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-@@ -1358,7 +1358,11 @@ mt7996_mcu_bss_basic_tlv(struct sk_buff *skb,
- 		return 0;
- 	}
+diff --git a/Makefile b/Makefile
+index 42ca1e7..f49a5e1 100644
+--- a/Makefile
++++ b/Makefile
+@@ -7,6 +7,7 @@ FIRMWARE_PATH ?= /lib/firmware
+ MANDIR ?= $(PREFIX)/share/man/
  
--	memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
-+	/* a mesh has no BSSID, but the TX address translation copies it to A3 */
-+	if (vif->type == NL80211_IFTYPE_MESH_POINT)
-+		memcpy(bss->bssid, link_conf->addr, ETH_ALEN);
-+	else
-+		memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
- 	bss->bcn_interval = cpu_to_le16(link_conf->beacon_int);
- 	bss->dtim_period = link_conf->dtim_period;
- 	bss->phymode = mt76_connac_get_phy_mode(phy, vif,
-
-base-commit: 238127baf88779c7d6c4656baca0882affd8276d
+ SHA1SUM ?= /usr/bin/sha1sum
++SHA256SUM ?= /usr/bin/sha256sum
+ LSB_RELEASE ?= /usr/bin/lsb_release
+ WHOAMI ?= /usr/bin/whoami
+ 
+@@ -36,14 +37,14 @@ REGDB_PUBCERT ?= $(REGDB_AUTHOR).x509.pem
+ 
+ REGDB_UPSTREAM_PUBKEY ?= wens.key.pub.pem
+ 
+-REGDB_CHANGED = $(shell $(SHA1SUM) -c --status sha1sum.txt >/dev/null 2>&1; \
++REGDB_CHANGED = $(shell $(SHA256SUM) -c --status sha256sum.txt >/dev/null 2>&1; \
+         if [ $$? -ne 0 ]; then \
+                 echo maintainer-clean $(REGDB_PUBKEY) $(REGDB_PUBCERT); \
+         fi)
+ 
+ .PHONY: all clean mrproper install maintainer-clean install-distro-key
+ 
+-all: $(REGDB_CHANGED) regulatory.bin sha1sum.txt regulatory.db.p7s
++all: $(REGDB_CHANGED) regulatory.bin sha1sum.txt sha256sum.txt regulatory.db.p7s
+ 
+ clean:
+ 	@rm -f *.pyc *.gz
+@@ -73,7 +74,10 @@ regulatory.db.p7s: regulatory.db $(REGDB_PRIVKEY) $(REGDB_PUBCERT)
+ 		-outform DER -out $@
+ 
+ sha1sum.txt: db.txt
+-	sha1sum $< > $@
++	$(SHA1SUM) $< > $@
++
++sha256sum.txt: db.txt
++	$(SHA256SUM) $< > $@
+ 
+ $(REGDB_PUBKEY): $(REGDB_PRIVKEY)
+ 	@echo "Generating public key for $(REGDB_AUTHOR)..."
 -- 
-2.47.3
+2.53.0
 
