@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798748972;
-	b=2sRKAGwoyQ8nj3W3HDyz4czI+AaaGDRoD6otFaJUFofk63V7VmYVF4zGl4SJuH+LKWUG
-	 1iMQfsSwOHkaAnsBBmSoVfbZaKMIWJSgDB1h/bnnAWIfJMdE3jrNNH3oUn3al35H0wxGT
-	 PIxoynmyxchl1ezvUUoRkHv8MEDNp0odnk+GbZC6zC+9eoXFSUfSn4gQ7FjXi9HRj7Wj5
-	 GWnU33l95JStloZCbabdPmtxWTSRHknL5RG6M6ueGjj1t3DzaUQOq1ODFLdhBweaPIUAn
-	 v5/mIYS0k2uuI4FN+7/UdUPPjTYrucJQSxzd0pcr02bsNdsZI7ADehF10/tBUAfk03w==
+	t=1798748983;
+	b=PSCXTo74WDU2JYhgXa9kUbkczeKNp6u89XEH4phajcbbG23ihhoP4uBAMMFGH2YgsRL2
+	 cq6rpvDvQd0bo31IWMY+DDayGUtqfAAfCtGs45Epkbo5KI/ioNPYZQXk5/6fVAO3TbUhO
+	 xjYjyy4Yk/gN3AWxp10dNmXGyj/+vOayQzalAiBy7u8eNg8lXzpJdEhkNpekr/X8hmR/X
+	 JPO05odjJfnIOkjv8qwxVpoOvCspyGxYBRAIw64/69sbmZ4E1ZFhBJQ1HWHWeR6PAEeLl
+	 VFb5jBNaFdHkB2d8LHl3HTtyjXxtK+BPBS9xkQiGs+h9KCjMyUeQECvrCbr4nttIqsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798748972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798748983;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=nGtwzRDfy1A4zbMoA501HbKPMqUau0KlLWF0obyap+s=;
-	b=ywpk9CYAY4mnxq7lj9o3zK7z1m4NNmCrX7AT/zxmUMgjGt80mlgjBjXno0H7is3ETL4Z
-	 mIboOOxeFArTKpOL77vtMGJHuN0M6/0mgsXMxJL+HAYQHNG+nZoIhTnsXi3mTWnW1F6nW
-	 6CCLlMYMmygJ0llcRBSVOHc5Wt0jh2yvNmRpLaKNaempC6FZhJPqfDX2to0sNba5RDNwt
-	 rv0T5f9EZOwlgiFbrTxtPq0KYRzXzaqsc3AdABtVb6FAxuHLhTE4AS1ylgGybXnhNQ0mb
-	 Y1ulGvW1BH2FehC5DaARuecvcsDmlT3Zgm64KsQcLe3Lc2zt+g0JBjwZN5PsdVW2r5g==
+	bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
+	b=SheCO2Sz2uY3Fg7SY9KL6O5VoQhtnQzhV4agTxpL6hnDbaWsKiAvqGQqP/j3kX1UjEuj
+	 7K9Zj2Ibkc3DGOMH/BCeJtg25FQ/Q+B89uN6UVLCMiu+wxJ5FP1L1j4C61SOyds1kLVvY
+	 KIkvaUmXRADk8vN4daA2WYQUj2MRu5QNZCYZsriOU4eva4O64AKGVAl67D2SLmLeGIlHP
+	 t9dJGq7g/00X/c37vcNg9v3DdjlUXj9NKCtERpH/sdkV7R9YWjGk4CcUtDbKCIpL1SEne
+	 eYTQFmDnAkjrlRi7BYgz8lArJ/PzsMVLdPjMC0fqu/M19J2sl3S954lPNUg/9y65+Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PTnsxi9Q;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EPtKpe/Q";
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ECE0606A683
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 20:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ECE0606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E49C606A683
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 20:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E49C606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PTnsxi9Q
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa699ce1cso14226138eec.1
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 12:29:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EPtKpe/Q
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b5ffcf1681so11186677c88.1
+        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 12:29:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798748971; x=1799353771; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798748983; x=1799353783; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nGtwzRDfy1A4zbMoA501HbKPMqUau0KlLWF0obyap+s=;
-        b=PTnsxi9Q8hqgJe5F9sHnDXgn2Kgntnx5R2EHcNsVIDxVrToWT0S7JNlhVelCzy2NZ0
-         wXJI03Cs+ySsxmmYDpKqcSJX8pSuM3NLFgzAQTupbIqjAWSSCV4MRWUhFu2NjUi0c5SZ
-         zTUs8oyDcBnF7jbYq+GYYcVrDIGWam/mIEvrB6BYRI6bFjkPlQHwwlVaOVwOv+TG7Qqm
-         AdQbP39E6/oncMY83FSqsDPsNsDUWqyYq2P30t5/MnaiahGLc9O1n5sqJWYhtEpRKfIr
-         C/l4842mOeAIpkreqMbUoEfo1rPcaiQQteqI5CKPusERjke8O1Gqh4JFMb3zqAytBsCv
-         sWHw==
+        bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
+        b=EPtKpe/Qrs0Z/tKe//rNmkSwP9S8G2e/xV4RI1lsd6vu/ADuiKkk+fazN+DxAtgbvn
+         r7HYgxg2HAMosASQD+uuXcvEyIWp85tM4yz0UD0wREDKoOvlZvrTpofUR9m83rkLYTRn
+         YfnSPMKxndd85bW0LzuvY9JjtVv7J8MHojilQ0ArAe5R0x0bFo0ATWb460nkDPoq9Evl
+         6NHB2IaOlPG2aYLYlTfo05mqjFLlfvIeqSGoF5ha0+C4l65F0ZSPAa8qVKDs+11VJHjW
+         2Oy7ZzFJ5s7SDiFNDe/c+likzmZ2+6mQt3e14RhPwck8gY1rFAo9BmCJi60mccRZMPJD
+         lpGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798748971; x=1799353771;
+        d=1e100.net; s=20260707; t=1798748983; x=1799353783;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nGtwzRDfy1A4zbMoA501HbKPMqUau0KlLWF0obyap+s=;
-        b=dfNSF/TVvsMIPCGsLCkQY3t4x71ngSj/6jGERO2VzdFC3prp/9oP2WqEmVmDImjqBS
-         BHu5OyLbj9/VomLrO8wuLR68kCQqP4pd90gog19jUEWN3DN/TaDtppapIpJJ3eSBw4nU
-         S3cb60xnMRbqNHaR8zM92fkPlBImAf/nv/01Bep/Gq1DPXD1h5j9/5Xcb121aR1rn1/q
-         hpU4Dgb5U72CAdWFrt6mbkjk4ilzpHlk0qSdHROuKrqeLpjtOV2tNESRfwfr0CQP5qhw
-         6IHDQeQciRH32KPJbJX+ZhBanT4jAz8bK904UN1S0Y+dVXIdDcgiW6AIfE3d4AMUv+L/
-         HwZg==
-X-Gm-Message-State: AB4q+uHec6UJz+0XWccRoPl1pER4xgzzYyytpZjKFhPaFO7NkPwIxFAy
-	zGwtWLGrryRqhXRAR35w5Kw+mUfYi28M8GzFrBxBBMGedQnKItBxRSp3
-X-Gm-Gg: AZFdTZefiP3VSHFqlShH/Na048HaNFpb/RQeCh18NZBnVFoCMkz46t9059JZzAD9Sjd
-	zHqNbrSJQwrAnemGknlBOt5mgGs//PGjEqhBPKp5ZEGkQQOPOggsu/7GjdikdUUHy8SRcVAgpdq
-	yb9PI821Ti4WIcyqssoTd4mwdj3LoBJA2eZhIS/PDdFxsOIh4GeowJc3vprEySZWdc90uYx8Rhx
-	A5vDtPAePXRuvoY0+U0QJm7xVoRWsSJSE8+Hd7qXp505wINUoXo1shGvsEG+EahGBePp9v8FtXK
-	gpeabExQIgrPG1c3X3OFzq9DBtACUautfE79YZaAEbAUz34ARIYG8RsSmo0rpDYiNC/QNfzWO+o
-	7x6sscNKHbzWsUD3xtynz+oaH6UAPiuU0ghAYYObGuWpzz5d9eZJ/AQ2Z69NGpqTBRw7Qn4dk/m
-	hVFmRRrQjIua/108Smb49d/uVQ8jHUHS77iQvFqb5bxJQM7U5Apsg9oJuuTKTfvtGQxXBjZXLVq
-	HdAk6o/vqu4+6F9ip+XYQuMpSbZsTPHD51MaryeXBOjb7mYngZ3e7oJrSaZvqr50hxhk/BnaTYS
-	cxdoXED2AqAcgWwqKR/cIY8kf1zx24hdlrh+
-X-Received: by 2002:a05:7300:72c3:b0:38a:b324:3aa8 with SMTP id 5a478bee46e88-38b27839c19mr42275504eec.11.1798748970554;
-        Thu, 31 Dec 2026 12:29:30 -0800 (PST)
+        bh=koFHsz4mhBau9LcCeJ8kI1VgV1bXYYkiGWaP9dgv3dc=;
+        b=FQx4J1LTFEBaQSSVSFT+VTgDE4nvP30Of85ATcULgBuWeI1aBPRJ0F4IRjzKJACidm
+         ODKnPRiS8mAs9Xg6YCldHJIzxqZjhGQ/yOVnSP/o2M8ZVQR8CVE2Cb7KjqEmWXq37ELo
+         pnOZnaXU1bdTmExZaIdFomZGkqIHrKTyzwi9bU4ptwNMUXCrhbU5nVzw7BfdWxK2uFgN
+         aaDwpRj5Xh7pbctb1Pxabk7avC4w2Uzkzby8exAu1VZf0h3MKZRWZC4pFATqeoVHejGn
+         zQLw0hh/KznYfN6DOtAcgMuCX9dCfT+8kVXMm4dALNtW5eu9aMniMxzBqPxWmIlmKeMI
+         A+rQ==
+X-Gm-Message-State: AB4q+uGQroIhnzOhnxfZkMvyktGMTu1nVDX7WAHkbcyKqF/T1SVJ0Xxp
+	tmBPBS8hr6v68OKn48n7K+8qNiaiIoaa8nO+aJ5LgOsU73qLxXgPQxt2
+X-Gm-Gg: AZFdTZeU3OgkGoRiisiHrY75ZFMznqIIGDWbmlNvQexxkWOmikdspwSG1yGVb0FvwZp
+	GMo2vH+Y3afOBGwal+JXuvBPKJ/EZAFu1zQaa74VvjqofX2b+E2Z541RyBZMU5SAiuHD9Plr/Io
+	DrmC7oozLC3l0DKfOUd/2vvOgzw+hoJg4D/hbJW2hhH03+3poNIFV0qT9YMtUM5v4RQQdRgpIuZ
+	7YCJsTdFJdFkv79/8BSvnfMo1uvgMl3Ellp1DGF5CgojzTpos0L18iicP/mTmrRrfWq+CTCdUEt
+	oIV7Zymm+hNDL+ryOWcGICIFY4jGdAt2y+GuoH7+CvtMYgKk+hlfDt2hz2jcVUZh3/S9YKa78QJ
+	963vvBywvCPM2KPbbvBNCiWDkX31uH+4CVV0sanics7cjjdjZ7mXQAeTgiPZGtzomfbnS/SPws1
+	w8x22cOMzl00ZOeHBYYxI/rOgW/NRwms/Yn5DTPMQhb6vjNTOFWTvTbIe3arZpwoXml4UGEOjCt
+	bGKT3KuqYKX2OnCdVWk7SVYGwHyNp7N5X9LfMbXLfPwPuyhQBPevymMSLAf7hASQ9JgCrbCGa2p
+	27MTQo5EziDtxM63ugHmyISvI/XS5mahHmo=
+X-Received: by 2002:a05:7022:e887:b0:1b0:430d:d81c with SMTP id a92af1059eb24-1c9b98bdc98mr37841345c88.25.1798748982615;
+        Thu, 31 Dec 2026 12:29:42 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm50236763eec.17.2026.12.31.12.29.28
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18c351sm106315995c88.3.2026.12.31.12.29.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:29:30 -0800 (PST)
+        Thu, 31 Dec 2026 12:29:42 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Stanislav Yakovlev <stas.yakovlev@gmail.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
 Cc: linux-wireless@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] wifi: ipw2100: fix sysfs remove vs rf_kill deadlock
-Date: Fri,  1 Jan 2027 04:29:26 +0800
-Message-ID: <20261231202926.3226037-1-0xbeac@gmail.com>
+Subject: [PATCH] wifi: iwlwifi: mei: unregister debugfs before mutex
+Date: Fri,  1 Jan 2027 04:29:38 +0800
+Message-ID: <20261231202938.3226286-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
@@ -94,41 +94,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ipw2100_pci_remove_one() holds action_mutex while calling
-sysfs_remove_group(), which waits for active sysfs callbacks to drain.
-A concurrent rf_kill_store() holds the sysfs active reference and then
-takes action_mutex in ipw_radio_kill_sw(), producing an AB-BA deadlock
-between sysfs removal and the rf_kill writer.
+iwl_mei_remove() calls iwl_mei_dbgfs_unregister() while holding
+iwl_mei_mutex.  debugfs_remove_recursive() waits for active debugfs file
+references, while the req_ownership debugfs write callback takes
+iwl_mei_mutex in iwl_mei_get_ownership(), producing an AB-BA deadlock
+between removal and an active debugfs writer.
 
-Remove the sysfs group before taking action_mutex so active rf_kill
-writers can complete and release their kernfs reference before the
-remove path acquires the mutex.
+Unregister the debugfs files before taking iwl_mei_mutex in
+iwl_mei_remove(), so any active writer can finish and drop its debugfs
+reference before the removal path acquires the mutex.
 
-Fixes: 2c86c275015c ("Add ipw2100 wireless driver.")
+Fixes: 4ea7da5fad43 ("iwlwifi: mei: add debugfs hooks")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/net/wireless/intel/ipw2x00/ipw2100.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mei/main.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/intel/ipw2x00/ipw2100.c b/drivers/net/wireless/intel/ipw2x00/ipw2100.c
-index 43b4e43..c907028 100644
---- a/drivers/net/wireless/intel/ipw2x00/ipw2100.c
-+++ b/drivers/net/wireless/intel/ipw2x00/ipw2100.c
-@@ -6323,12 +6323,12 @@ static void ipw2100_pci_remove_one(struct pci_dev *pci_dev)
- 	struct ipw2100_priv *priv = pci_get_drvdata(pci_dev);
- 	struct net_device *dev = priv->net_dev;
+diff --git a/drivers/net/wireless/intel/iwlwifi/mei/main.c b/drivers/net/wireless/intel/iwlwifi/mei/main.c
+index b01c51b..caeb96a 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mei/main.c
++++ b/drivers/net/wireless/intel/iwlwifi/mei/main.c
+@@ -2065,6 +2065,12 @@ static void iwl_mei_remove(struct mei_cl_device *cldev)
+ 	struct iwl_mei *mei = mei_cldev_get_drvdata(cldev);
+ 	int i;
  
-+	sysfs_remove_group(&pci_dev->dev.kobj, &ipw2100_attribute_group);
++	/* Remove debugfs files without holding iwl_mei_mutex: an active
++	 * debugfs writer may take iwl_mei_mutex inside its callback, so
++	 * removing the files under the mutex can deadlock with that writer.
++	 */
++	iwl_mei_dbgfs_unregister(mei);
 +
- 	mutex_lock(&priv->action_mutex);
+ 	/*
+ 	 * We are being removed while the bus is active, it means we are
+ 	 * going to suspend/ shutdown, so the NIC will disappear.
+@@ -2187,8 +2193,6 @@ static void iwl_mei_remove(struct mei_cl_device *cldev)
  
- 	priv->status &= ~STATUS_INITIALIZED;
+ 	iwl_mei_free_shared_mem(cldev);
  
--	sysfs_remove_group(&pci_dev->dev.kobj, &ipw2100_attribute_group);
+-	iwl_mei_dbgfs_unregister(mei);
 -
- #ifdef CONFIG_PM
- 	if (ipw2100_firmware.version)
- 		ipw2100_release_firmware(priv, &ipw2100_firmware);
+ 	mei_cldev_set_drvdata(cldev, NULL);
+ 
+ 	kfree(mei->nvm);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
