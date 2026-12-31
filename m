@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712888;
-	b=qww48rIR9upDnRTyOuTs6Nv0i7XaYCi/W3dehUzuU9smtUzDwkmQR3LgdmrsUCjvMKtR
-	 hB+HBuydoT/bAxBsQuc+dERm4sid09Xd1jSR+bvrW+rdQKRfKo5ntNR6sUb5PQupRh2R0
-	 BPecswS39Mu0SA9F3RNCxx1MufIoBBH6jg31zDZI3kd9kLIf1ej0EHIPQgLxSqvjohC84
-	 l3yDjjAbLVSyLjC28bk/wWD2j1cN5tfu+B4hAClTzDZvmDhfVIvqu1Up5huTyB4F+9mkv
-	 jPkmaS4t9ePpbMQHXfYy987nNlDLjMFo4Y7YVewgOAbsTyRe3bE5wLrAg7NvvkAVdvA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712888;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fVTvVU2AAlVGe3Ud79t/CmVMMxY1skdNeeKWvht8tXE=;
-	b=xOBC4+ua6PhtobkGOIHxmhIGdh8qigEFgwHZ8naczrJSGflo5T6At+CzUFu3zorIadxu
-	 3qQ7cWSMOf/A/47PCoK0XqCpnQhgYiKMB+ZGB7bLaUH3WqdiMUwXVccFbtxB8ExuIq6XT
-	 w15YtcGSEaI55SSNq0k58L3aOgJCq26aqh6P2Cf4KkcS844E91/EBCf5cqE4ljLoQ8VTT
-	 IQuXDvSgIltLz1sXpeOhHY+rYTcqjmJAyzCM4RoywrsRaLVAXSxsQB1OFd0m3XKxY6OoX
-	 NCm8V2SOil86MIQECxJYA+0TpvgmZfRCpZI76o+z+I2AsJs+wwawjx5pHX7XdiUB3QA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrHeElyO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798714276;
+	b=IhkK0rMtfBfVb2jw6lJbH0FaSBZ5SqyFDfBolu4w2RQWwBRyZB+bI4Bf8bK5KjOXkJKU
+	 d0GXZGSqKdAmb1rSNlRlEtvBvR3oeMETpJfe1xkL/pyqU79pDKcFNGUq6vjc9QIllz8M9
+	 VVPF81B5nEYdXqFlVCUUDf+UMIb8ZZA1SGEHytns1uMdE35GPMrdkgZ03pkhcWYVILvEP
+	 g2C10og9B+gqV+47kTVCRXu1ChvmvwFmDexwxZvKulwLD6II2YiI1xUQS3voJPqK0kQdm
+	 I8ygUmNoZpyDwdNzJIQJqFEBThiwtbhLqwiERqsD+1gm4usd7rdV917FnBtwAYB+48g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714276;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=pLK36sf99+qZl5sJyXYlu0GHL3DnlRIjFXa45tVxFKo=;
+	b=ppxmIjvIfOYuLpkfbbjT8ddLPYnOJG4lSgNwK4Ln79I/6nfQ9Cu4iEApA94KqanVKoGx
+	 48c6VnxwbwyX8Jbrk3plMZQQTXjRAvb3ZxbkGI3UeYmAydDmbpGsCWcRu+8RoPSFXV82e
+	 pFBbzjecl6AGALUgoCxQT6kZ0Glbq40g5EWEJe1/8dmvPk+sbXl9jMf71YgqAnZ/7B2G5
+	 5qvwZUpWSPIjVgjGQ6+HkmKJIky0UT/SZKjRS0lp11NFvyW2U8kEoX9WW2dprZ2vobzG/
+	 N8RZrfhBA5ARCvtiftb6M+v/0Pda70jWDrI6bL5yyaQzP4hwU4ALIQb5ZriEJKbm4Dw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HFnYlhSA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A568606A698;
-	Thu, 31 Dec 2026 10:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD658606A68A
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 10:51:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD658606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrHeElyO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0A531F000DB;
-	Thu, 31 Dec 2026 10:28:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712887;
-	bh=fVTvVU2AAlVGe3Ud79t/CmVMMxY1skdNeeKWvht8tXE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mrHeElyOAJOVMcgqnbYoKUIr41PRTS6lrZ1zs6CPJWsDzPR1DUqA5Gn4OUpKW7rzq
-	 l2r+q0wx2iqT9f17GYViXmA1hQVM6L0YW9qm7UHZFho/U5PJS2teH23zGOKUMsdK7H
-	 x5Dhpg/npM6LX1GgDBu4VJlgTOaU8WQE3JA/uj8hL8xYI+0IAKnlqTS0oQBdjds8jB
-	 ht3XHrMulVD/ZJtubZacevWaEnZZ9v7ledPbxC5qv25We52qJVXqj+7y/zeF2EGLRt
-	 sNlvpnLMS+Eh26Wz//ncCeXrNFAhRcIb/XEU617rvtcKFLcRU/apFQvG3QrnKRhhWr
-	 VQ9Egqr93TEaA==
-Date: Thu, 31 Dec 2026 11:28:01 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com, alx@kernel.org
-Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <azYt4ml62RYUSSQZ@devuan>
-References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
- <ay0T78UUXkb-ddjF@devuan>
- <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HFnYlhSA
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so63597855e9.3
+        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 02:51:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798714274; cv=none;
+        d=google.com; s=arc-20260327;
+        b=iWWUSeaKab6scbU2J0gQyz9t3WFeyAi4jH84pr3p759zyvh0Ltb4dRr8dZ2NnDomhx
+         2DHoqbGp1kAs1gX/62b+roLGWeRocFs2GOlEZuX5owlRoXaI5IovJvfR8cElx0cPZ/xj
+         QxzMLLH3SMbhSjjopxFJbXkzJiqe28l6Ub6r4ahE13IXOtKBu6O4W2nBN2szra2T/TKv
+         iaVzF6mux3+Af+1tGLoop6QgaF6h7My0v8WA2id8A2ny8JfD/mZVkOKiq3vHHblLQKZI
+         wiRcT9cvKEKrOoBBTc3KIXjTa1FwyMemaCppbDdCxfhIwb+Xf8wZxajnjV0FDpGoQqp8
+         ALHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=pLK36sf99+qZl5sJyXYlu0GHL3DnlRIjFXa45tVxFKo=;
+        fh=QyFa8gcE1ab+rvQrHhPT53DOoY4Z3EyTO2nFXGeK6oU=;
+        b=rOVF3V2HhTgN8Q3efYLpPSuyFzarowFkPgXnfqcZ2Ew3CpQN05ty5ryF1PRBHRMWnW
+         OECcdP/Opd9FkYcN/hXyw2bDBc7n0wYTBbx2tmUhf7m1waydEj0fu9qIs0eqURZhA8/u
+         DUw7q9CpD49skBhcALKk0waiYPPSeVue13IbMZ4ZMuVhjafYpc1p4CK9q+X2HMBBMqj7
+         s0zWU7dpZnpHRySmGsBqtaQQVd8iQ19ED/DXEymU/qWzpMLPWAne+ENZ9toQ592BFRXn
+         oUTG2kOh/2WYdAlfXU3CvaskC7OIm1bSeENrZL5cJtD0qAlwW/Xb3M+/8ajH81V+j9el
+         fdhQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798714274; x=1799319074; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pLK36sf99+qZl5sJyXYlu0GHL3DnlRIjFXa45tVxFKo=;
+        b=HFnYlhSABWpCp4x2GHyilbGckIcd1LQfDp0UzRiI9qDLI3iDm/rNDY6kvlwnAN5xOL
+         +iETWjZ8v5f4EwZ0e30TAsIwKgiC2iifRHyiQ/MMmawFpGUYenPMW1gBNnWde0Uyw0Hw
+         RIfkd+78h+i3SQhcdgv7g3o7ep71L2wRaJkbax3EimZ5cLjPXMcVWEVFs6v95mngV4iP
+         mptnmWGA8FeZwVvG5vFPnFnVDDu+PCsuId6rmPdZ8Kixb/DXnjRPLF/03Glw9G8PxfGL
+         /PQZg18z8QeGgHeGtyE0dgjoSpr2G4RuC9us1s5T9XPcIMKn2FNFBUOo50CsPA6O4+QA
+         eQmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798714274; x=1799319074;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pLK36sf99+qZl5sJyXYlu0GHL3DnlRIjFXa45tVxFKo=;
+        b=o8UUBjnLDIkSBMvyCjYow9JxCJSPilw8iZAcANHbf7Ok3lpOxpjFOSo8iRk8MUpFtS
+         FbCsmvrn27BxDRQVZyZQtGyLKXSkzUw1S6JBMpS23Ihumg1DizeBv+V6P7FGUMQkc7oY
+         tBOowbXbYyDWTLW0EMkbU8nH1Kggx6F2fgvut0TkTCulSbxMJXhqp9yocUaY8A3aVQrf
+         H7Befq3r94X6eP3P6IlI6xp8yklaswS+0zLT8l//ptmkok0xAy2jtHEo6TudjY+yUsVL
+         Q8GOvzXRoPvDLr2umimv12MAC/G3zO750r3nZK7S5Api8PUmvvX6ne3lruGc9jlbSG12
+         ZeQg==
+X-Forwarded-Encrypted: i=1; AL+hErHc52i0l/bTu8vnbKpB8ohHgS0eLM/cpSScCApKScr3f522tKJWnMBAL0BmAYqth3AgpbDJlqd5Fg8wZYXcbQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtIvsI0BKe6y0wEs/q3h6EtJ6uV2LGv6SHMn30a9FEWT+cQavY
+	7yxfiVSmZdXMSq0kJH/4JViX6pduBNR6v8QIXlnvkXJ9EBXqHsdePTNtJHVT9Y9YTWUAiJ9IWYz
+	NehMxkYvml25Swapt9F5HWkwoRz0xGXU=
+X-Gm-Gg: AZFdTZdPjjHkVfcS8qMYKM2jMAKa9M9J2MNEC54/59RBqwijmicS/JW4ZxPYVl9lV9R
+	FK/nhGX1t+g9/5Ywdx3jXPGBbUJ9JaXqxbM4XN3FrywwX1iPoBlDBgWOqPTszSHv3pCmVClH1Pz
+	3wOCrbQam4Ln4AoFUPsLrUyuOabkiuqlRpcpRoQdmUWivQVQ/Z/j/V22UwHSyKUuR5WQ0lhVmcP
+	azCruK0vWNzvDzJcakB6WHYYWAv6LSWQ8zDHAhdwwqAA1bZ443n/pS3c6ZANHRO/27HS5/+9lpN
+	y0Tb1psUjiyCFnhx0ObndSX26UUnHSLtl4yHOGEZEVbX1omRLHpUNzxI7L1X3fAWdGrWgM7TmIZ
+	nfGU3ZZXSxDVal04TUVqGxeYL3lpQZpYHZmcJJ7mBvIXUKBGFj+uAbuU2Li4gTmutuakE0g==
+X-Received: by 2002:a05:600c:638f:b0:4bd:cbc9:5205 with SMTP id
+ 5b1f17b1804b1-4bdcf8bea62mr443865555e9.32.1798714274159; Thu, 31 Dec 2026
+ 02:51:14 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -61,100 +103,80 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="zfwxerrgzfuhtn72"
-Content-Disposition: inline
-In-Reply-To: <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
+References: <20261231080504.1061191-1-MeiChia.Chiu@mediatek.com> <CALSZ6VZEdF5yu6swRwCihDUeTWnVPbo-eiFkGDZtPJvfxEK9oA@mail.gmail.com>
+In-Reply-To: <CALSZ6VZEdF5yu6swRwCihDUeTWnVPbo-eiFkGDZtPJvfxEK9oA@mail.gmail.com>
+From: Christoph Krapp <achterin@gmail.com>
+Date: Thu, 31 Dec 2026 11:51:02 +0100
+X-Gm-Features: Aa3M54q0vvNssRgZRVliEjfqPVXvw6pUb-cPt1bCVAV-Q2rCdpuoIjvXbRcztGc
+Message-ID: <CAEQ_PoyvkT7qxAFHje2sq7iwe0b3o5+q2Qyn=NGvZ5jroKkJvQ@mail.gmail.com>
+Subject: Re: [PATCH mt76 0/3] wifi: mt76: fix the per-band LEDs of mt7996
+To: Petr Wozniak <petr.wozniak@gmail.com>
+Cc: MeiChia.Chiu@mediatek.com, nbd@nbd.name, lorenzo@kernel.org, 
+	ryder.lee@mediatek.com, shayne.chen@mediatek.com, sean.wang@mediatek.com, 
+	evelyn.tsai@mediatek.com, money.wang@mediatek.com, 
+	linux-wireless@vger.kernel.org, linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi MeiChia, hi Petr,
 
---zfwxerrgzfuhtn72
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com, alx@kernel.org
-Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <azYt4ml62RYUSSQZ@devuan>
-References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
- <ay0T78UUXkb-ddjF@devuan>
- <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
+> We are currently developing and validating a version for the per-band
+> LEDs of mt7996 internally.
+> [...]
+> If you would like to try it before then, I can send you the patch
+> off-list in the meantime
 
-Hi Mariia,
+It is good to hear that you are already working on this. Yes, please send
+me the patch. I can test it on my ASUS RT-BE59 (MT7991AV, 2.4 and 5 GHz),
+which has a separate LED for each band. I will check:
 
-> Date: 2026-12-30 19:57:02-0800
-> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
->
-[...]
-> > > +                      (mp_path_len && end !=3D '/') ? "/" : "",
-> >
-> > I find positive logic slightly easier to follow on average than negativ=
-e,
-> > and I think in this case it'd improve the code.  How about this?
-> >
-> >                         (mp_path_len && end =3D=3D '/') ? "" : "/",
-> >
->=20
-> Thanks for the suggestion! I think it would change the behavior when
-> mp_path_len is zero, as it would insert a leading '/' even when no
-> alternative firmware path is provided.
-> An equivalent alternative would be:
->=20
->                           (!mp_path_len || end =3D=3D '/') ? "" : "/"
+- that both LEDs are registered and follow their own band
+- that the LED goes off when only its band is disabled, and comes back on
+  when the band is enabled again
+- that no LED is left behind after unloading the driver
 
-Ouch!  Indeed!
+I will report the results back to you and am also happy to review and test
+the version you post to the list.
 
-> However, since Arend confirmed in the v2 review that the
-> implementation is equivalent to the original code, I think we could
-> keep the current expression.
+> I have read all three patches and have no objections.
+> [...]
+> I have not run your patches on hardware yet. I will do that on the same
+> board in January, including stopping and starting each band on its own,
+> and send the results here.
 
-That's fine too; thanks!
+Thank you, Petr. I have no hardware with three bands, so a test on the
+BPI-R4 would help a lot.
 
-> > Sorry for not having seen this in v2!
-> >
-> >
-> > Have a lovely day!
-> > Alex
->=20
->=20
-> Happy holidays!
->=20
-> Best,
-> Mariia
+> There is also an OpenWrt pull request that takes another approach, with a
+> separate software trigger per radio.
 
-Have a lovely new year!
+https://github.com/openwrt/openwrt/pull/27398
 
-Cheers,
-Alex
+I have only read the code, not tested it. The main difference is what the
+LEDs react to:
 
---=20
-Alejandro Colomar
-PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
+- In my series, all bands share the mac80211 trigger, so the blink rate
+  depends on the traffic of all bands together. The hardware does the
+  blinking, and only when its own band transmits data. This should also
+  work for traffic that is offloaded to the hardware, but I have not tested
+  that.
+- In the pull request, every radio has its own trigger, so the LED follows
+  the traffic of its own band in both directions. The bytes are counted for
+  each packet in the driver, so offloaded traffic is missed.
 
---zfwxerrgzfuhtn72
-Content-Type: application/pgp-signature; name="signature.asc"
+It may be possible to combine both: one trigger per band that takes the
+traffic from the counters of the firmware instead of counting packets. With
+WED active, mt7996_mac_work() already requests the tx and rx bytes of every
+station twice a second (UNI_ALL_STA_TXRX_ADM_STAT), and they could be summed
+up per band. This is only an idea, I have not tried it. I also do not know
+if these counters include the traffic that is not offloaded.
 
------BEGIN PGP SIGNATURE-----
+MeiChia, do you know if they do, and how does your version handle this?
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms2LicACgkQ64mZXMKQ
-wqn0XA//YSsCHA46mKcYOkwXqwuFYsT/kRxcVAHzedh/KBoDNVBo9GS4N7mosFKd
-6DIkvfaIvf1gC98P7vacEZvRpUc33MlCmGwKB35fzLF5Mqi4M+iClGVTfY5otZnk
-xyd3qv2+P4ussn++WUgGGHXJfbBOjJrt17SK6dgk0NbYz6YHMlRfbGg0NM79Lzut
-j8jaq7JqLfBVSksZjklg5JX6ljXhGu08mG2GFdoMRlz7iYyFLGMOdAzLNRAUk5kN
-RMVrLHFgwUd8IgaxwPLQgXyxAB6idZmd9XhG23NiB/3GOdHrVvRwE0D1cB2dPctG
-pXttBYiFhllqo7rO/kyXXbHLNjWAA5WQvWFEAjIR+GcRHRXIKeWI1xXlBo0oJjBK
-YvtXrIP7YauSeQpJaBJL0KCbecs1leSchXrj1n0k3oQV22nCCeaFWwAFPuh3+6qL
-UjqJ4sA6Ne0cS69RYm7egt6B2nm4ykWNSyG1DOe82vrvdP3b1jMmsQFQrPNmXE4k
-RaNS9/rkpwpI80duGRm/6fxgWYDSYLIhyWadoGOVUkndbHn03XMw1YVSMhS/RPub
-HpEDmxekW8BT/gVnBNrn+Nukp2BN2k1lv+Jsc1WUb807LWigfNImzrVpJ2slsTn7
-F5ZaOjPMZU3vU6Cf2nYbcdX/f16ZjDycczfhELXnIze0w3xK40U=
-=z+u8
------END PGP SIGNATURE-----
+The pull request and my series also name the LEDs differently. The pull
+request names all of them mt76-phyN-radioM, including the first one. My
+series keeps mt76-phyN for the first band, so that existing configurations
+continue to work, and only adds the band index for the others, e.g.
+mt76-phy0.1.
 
---zfwxerrgzfuhtn72--
+Best regards,
+Christoph
