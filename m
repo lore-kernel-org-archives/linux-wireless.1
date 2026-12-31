@@ -1,81 +1,82 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798707692;
-	b=miG/u3KHj2AcNlmxZhao3EZBQTP0cJx0Ciraalz+8Mn0GpdXDO+8R5wJ5hT2tPUIV8/e
-	 Q1wyNO7v6x28ruqwInkPOUQ7p8Ex74j3xqYcY6weDinSNz8w2lp6bTDnqhprhs06FHvVA
-	 WDCuVvOck6VkzkWLBrJXsjrXsmI3QfIuOA6dR4r+gHiQKYfAOTYqxFxjVNYQUNkZxjoSq
-	 3klji3KCr1qG9VZRtI3lpbIJ8Vpi3L4EjNUfcoTU4h+m7tvyrDIwg0w1FdBoG3St8hXOz
-	 3DmVQ6li2HjqhIpZODGHxi2il7Rq4F/u0A3jXKFnsAb00G0erVb55fTzGbUmQm1SjOQ==
+	t=1798708129;
+	b=Hv0nXyVl2887OJenJhLWfzVhgSanFgGy4KO8wkfwORsRX+SxlXHMKiuZhb7PHy07HZDc
+	 igl8us271wkelqicYfvOGn35YIf+ghQE+BB/jkJjcy6cR8buC7KpVets5ro7urKbFdxQp
+	 WE2+XdmE2NjPlKmcvGPw8H7ABL7/dKNhPJzO9zaeQ/3FY3iFvE8T6dKnti3a4E3XgQtgU
+	 jnZnzZWHVO/V/gH9YPat7HYh7X64vr2H7XPPCPa34Zvloxim3CmlqlgbbanIg7Amn9ljI
+	 DW7U8gCtRq31FZkiyHFmer+z+JXZYJ6RTUgVFNEEqffF/TmhW/pLtqCCDfgBasl4MEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708129;
 	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Subject:Thread-Topic:Thread-Index:Date:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
 	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
 	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=qKwOzCS/yITQ6e1+X8kBfqLidTwQpzJFIsXWffOGTP8=;
-	b=TZC0OPMU7LNaplqAw2pLiVCiNC40YWeid1WSfrKfXyRzryrP/uFH+rz4Sl/kHZJ8ALBu
-	 L+0C3u/iJdt5mJ43b3sS9R1dSFIEFFhXaBoScECFVrsnG9NydHvu9DmIG8VtZ2bavNGjr
-	 vSW7hp8beaO9gI1WQGpHoi7PyFwxZrKRlF+GYOFAqiKXlKOoeIy9OKPttCJuwBQaCkuXB
-	 NJ6qbTQRKFTVwKUwGdubewH0Pzo1trw7gv9w/cG6103a352kNi1zTXnvnMk7andfyPNq8
-	 EDrwP73DFbhTF4WsDh881qcqS0eUCJ3hoTqE75mUQ/zxu9sX+53y5ND421RVV7P8rMw==
+	bh=defDpNZF8dsWQjA4JVP1L3tnUXsiGMMtell8owmqpMw=;
+	b=M6PjAys/gclZx/r3qkmf0zeNrxnh6hB/NOZ7+j3EtCRpnYLZbmmLg3qTkcYn2wNOfcmA
+	 2kImOQm43AKTb7oWux/ETcicR27J2QYoCRj3AXZcMfgV2MaPMzX1lz1qTr/tMyDaIef4F
+	 jzqjO/t55hkXx2rxu+YeZOwHDBy3OB1gvYgkby28QlIr7uV5IQneEIajLmnyQ48iez3uB
+	 wpDgwLyX5DbsFPZmeG9DEKsEI5OpH9opU34wKI61Jn1+wgAHIpzUUvlWtYsDAgo+VlH71
+	 Njy3WG14MdaHAGlhY/K/LMBcnZZTjyXlRKrI4rDgkDyZtmCDx50+lc3gjotO/kITwbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=realtek.com;
 	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lqqB4DMk;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b="LspB0/ar";
 	arc=none smtp.remote-ip=211.75.126.72
 Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 458EA606A68A
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:01:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 458EA606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6F1606A31F;
+	Thu, 31 Dec 2026 09:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C6F1606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=lqqB4DMk
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BV91H3E0686825, This message is accepted by code: ctloc85258
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LspB0/ar
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BV98i2T2688873, This message is accepted by code: ctloc85258
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798707677; bh=qKwOzCS/yITQ6e1+X8kBfqLidTwQpzJFIsXWffOGTP8=;
-	h=From:To:Subject:Date:Message-ID:References:In-Reply-To:
+	t=1798708124; bh=defDpNZF8dsWQjA4JVP1L3tnUXsiGMMtell8owmqpMw=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=lqqB4DMkWXhAvwNmepjR2r7M4v2Pokmo+Y+jU9PIb+PWPPCVYYH38xq/8qhxC+7aB
-	 vqtQkpTHsTJnLR1ZP+xxm9VhJQENwOqgX/8PrAa65uROEImrSi4ShqtGB0yecISdE4
-	 N7oCf/hj+lG8kdHWeFLYoxfnUCZGTGPPIYblnJ8iaD73GcD9SEqfGJDhuN95JfBrk1
-	 hEqYlerEmzn2R9u/DRa5R60YXS8D4LWfSWLcE00Humm/rpEs+QyYRcMCtcy3VDAKbG
-	 QongcYdov/HzRM1kjUBeTCt9jjmNycfRRUOUyHU2+3VLCbLeUziFsBYzfOvTyF0pEq
-	 +o1TW71o1DfEA==
+	b=LspB0/arM04x6pDGcExkPW6W2kCUZQF92Pdl8zyi6gnaLtuX9iStoqOn+YebpH+T8
+	 1K7uEEuUWzLdZCeFFtzNNubMpA/Ac13s+M2QqYkEGhayDWe/weeePk62s2ZFndocJO
+	 uk/zeD6FGBXqm6mi9KDCyu6O+gert+pLyfmHDld3q/q/hLQGhJCipBkazv4Wlo2fwa
+	 xLl/IKI8XbUQIhY+bUP9clh6ClB01a9w2olde0Z4jPxdsj620Gz2Ms9v4bRIhfPHso
+	 CxlxO9Dg3KpI1yAtqUqp853/GuqrRCH4Mcbz4YWBA1VdlEpmpdk8G56L+i4+UAhVh/
+	 9uLBlu0WbULGQ==
 Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BV91H3E0686825
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BV98i2T2688873
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 31 Dec 2026 17:01:17 +0800
+	Thu, 31 Dec 2026 17:08:44 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
  RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 17:01:18 +0800
+ 15.2.2562.58; Thu, 31 Dec 2026 17:08:44 +0800
 Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
  RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 17:01:18 +0800
+ 15.2.2562.58; Thu, 31 Dec 2026 17:08:41 +0800
 Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
  RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Thu, 31 Dec 2026 17:01:17 +0800
+ 15.02.2562.058; Thu, 31 Dec 2026 17:08:41 +0800
 From: Ping-Ke Shih <pkshih@realtek.com>
-To: Jaeyeong Lee <lee@jaeyeong.cc>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>
-Subject: RE: [PATCH v4] wifi: rtw89: release PNO packet offloads on setup
- failure
-Thread-Topic: [PATCH v4] wifi: rtw89: release PNO packet offloads on setup
- failure
-Thread-Index: AQHdmPssepenkXMYc06mcsDIl+Jccrd22LUg
-Date: Thu, 31 Dec 2026 09:01:17 +0000
-Message-ID: <edf4752cf8ab4bd3b18d88306a751c79@realtek.com>
-References: <20261231.rtw89-pno.v4.85b1892bb23c8864@jaeyeong.cc>
-In-Reply-To: <20261231.rtw89-pno.v4.85b1892bb23c8864@jaeyeong.cc>
+To: Alexander Mergel <alexion4@gmail.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"stable@vger.kernel.org" <stable@vger.kernel.org>
+Subject: RE: [PATCH rtw-next] wifi: rtlwifi: usb: keep register buffers in
+ separate cache lines
+Thread-Topic: [PATCH rtw-next] wifi: rtlwifi: usb: keep register buffers in
+ separate cache lines
+Thread-Index: AQHdmQLz5gi/zv4eT0SF11HRdyuo3rd22m3g
+Date: Thu, 31 Dec 2026 09:08:41 +0000
+Message-ID: <9a3a1ddbc03a4045bf5b00c8be6796cd@realtek.com>
+References: <20261231084216.26653-1-alexion4@gmail.com>
+In-Reply-To: <20261231084216.26653-1-alexion4@gmail.com>
 Accept-Language: en-US, zh-TW
 Content-Language: zh-TW
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -86,22 +87,18 @@ List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-SmFleWVvbmcgTGVlIDxsZWVAamFleWVvbmcuY2M+IHdyb3RlOg0KPiBQTk8gc2V0dXAgY2FuIGFs
-bG9jYXRlIHdpbGRjYXJkIGFuZCBwZXItbWF0Y2ggcGFja2V0LW9mZmxvYWQgSURzIGJlZm9yZQ0K
-PiBhIGxhdGVyIGFsbG9jYXRpb24gb3IgY2hhbm5lbC1saXN0IGNvbW1hbmQgZmFpbHMuIFRoZSB3
-aWxkY2FyZC1oZWxwZXIsDQo+IHByb2JlLXJlcXVlc3QgYWxsb2NhdGlvbiBhbmQgY2hhbm5lbC1s
-aXN0IGZhaWx1cmUgcGF0aHMgcmV0dXJuIHdpdGhvdXQNCj4gcmVsZWFzaW5nIHRoZSBJRHMgYWxy
-ZWFkeSBhbGxvY2F0ZWQuIFBlci1tYXRjaCBsaXN0IGVudHJpZXMgY2FuIHJlbWFpbg0KPiBhbGxv
-Y2F0ZWQgdG9vLCBhbmQgc3Vic2VxdWVudCBzZXR1cCBjYW4gbG9zZSB0cmFjayBvZiB0aGVzZSBy
-ZXNvdXJjZXMuDQo+IA0KPiBSZWxlYXNlIHRoZSBwYWNrZXQgbGlzdCBmcm9tIGEgY29tbW9uIGVy
-cm9yIHBhdGggaW4NCj4gcnR3ODlfcG5vX3NjYW5fb2ZmbG9hZCgpLCBjb3ZlcmluZyBib3RoIHBy
-b2JlLXJlcXVlc3QgcHJlcGFyYXRpb24gYW5kDQo+IGNoYW5uZWwtbGlzdCBzZXR1cCBmYWlsdXJl
-cy4gUmVtb3ZlIHRoZSByZWxlYXNlcyBmcm9tIHRoZSBsb3dlci1sZXZlbA0KPiBwcm9iZS1yZXF1
-ZXN0IGhlbHBlciBzbyBpdHMgY2FsbGVyIG93bnMgY2xlYW51cCwgYXMgaW4gbm9ybWFsIGhhcmR3
-YXJlDQo+IHNjYW4uIEtlZXAgdGhlIGxvY2FsIHNrYiBhbmQgdW5saW5rZWQgaW5mbyBjbGVhbnVw
-IGluIHRoZSBoZWxwZXIuDQo+IA0KPiBUaGlzIGlzc3VlIHdhcyBmb3VuZCB3aXRoIHN0YXRpYyBh
-bmFseXNpcy4NCj4gDQo+IEZpeGVzOiBjMGJjMWJjZTEyZTQgKCJ3aWZpOiBydHc4OTogd293OiBh
-ZGQgV29XTEFOIG5ldC1kZXRlY3Qgc3VwcG9ydCIpDQo+IFN1Z2dlc3RlZC1ieTogUGluZy1LZSBT
-aGloIDxwa3NoaWhAcmVhbHRlay5jb20+DQo+IFNpZ25lZC1vZmYtYnk6IEphZXllb25nIExlZSA8
-bGVlQGphZXllb25nLmNjPg0KDQpBY2tlZC1ieTogUGluZy1LZSBTaGloIDxwa3NoaWhAcmVhbHRl
-ay5jb20+DQoNCg0K
+Alexander Mergel <alexion4@gmail.com> wrote:
+> +static unsigned int rtl_usb_data_stride(void)
+> +{
+> +       return ALIGN(sizeof(__le32), dma_get_cache_alignment()) / sizeof(=
+__le32);
+> +}
+
+I have discussion [1] using __aligned(ARCH_DMA_MINALIGN). I'm still
+consider which one is better or sensible. Any input from your perspective?
+
+[1] https://lore.kernel.org/linux-wireless/20261209075828.204629-1-a2321117=
+678@gmail.com/#t
+
+
+
