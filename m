@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710637;
-	b=sUun923Tgxs9ORG+E3Z10lL+GgXrgu+Xj5gbqRdPwf04zPzhg9jMj8p+VJ/0dM4tiwy5
-	 wtD5FVTP2cfpBW7HIVI8Xyh2SDmDW+w1i5fAn2O/w/DK8WKJfEEZBfz9EpT9aVIEZq1V0
-	 SKcPipE6+t313NSR9lPCaEoPxa0TKZ/oukAQ0Ry6aQzzF/MF/DUZSxgGqtJOfh82VVGCl
-	 IOPDLnVRiCMpCHYhirit8RpMAD7eLdTXYWyvOq+sUg0QSiRgLekwk9SuuSPHFGstDPF2/
-	 rCmPoVYlVagcxt0VmGm0CuSH2D7uafy2dTIPFrEVYcU73vc4JnE8icJyb1iKA7hggrA==
+	t=1798712888;
+	b=qww48rIR9upDnRTyOuTs6Nv0i7XaYCi/W3dehUzuU9smtUzDwkmQR3LgdmrsUCjvMKtR
+	 hB+HBuydoT/bAxBsQuc+dERm4sid09Xd1jSR+bvrW+rdQKRfKo5ntNR6sUb5PQupRh2R0
+	 BPecswS39Mu0SA9F3RNCxx1MufIoBBH6jg31zDZI3kd9kLIf1ej0EHIPQgLxSqvjohC84
+	 l3yDjjAbLVSyLjC28bk/wWD2j1cN5tfu+B4hAClTzDZvmDhfVIvqu1Up5huTyB4F+9mkv
+	 jPkmaS4t9ePpbMQHXfYy987nNlDLjMFo4Y7YVewgOAbsTyRe3bE5wLrAg7NvvkAVdvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710637;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vgSfkEOpvHhcIr76KZSLLNiL5W67hrqvQO40rhHjpG4=;
-	b=bgRMZlqta/9oJH92OeSf5HnDGvwyscwYUc0oxpEuPLSqmVLoINA5456wJo9pBKantHnT
-	 +majLRqOSS/OBWarU3NuZ90I/w9XX9KGSz28OD6gK6xCYDnjzgCyu18I+5c00KhvXVdSI
-	 TxT7jXaDm61IBWRTYpsIJxpa0chaV2qCPP2oH1Vq0LUFRGtb8AoBHj/gDY7c1MBAC+qGf
-	 vTW9zx4n4S/kyq964NuPjgKoz5DXpxZuBafpl6jeaF3lAX7fR55rHrF+G2j2nNfcwI3eC
-	 A6lfdgXwt8a3gLKHeD+4BoObGJ+KXvIhoe+Hh5tvjsA831hF5IIgBfQOQTOmdcnwxqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712888;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fVTvVU2AAlVGe3Ud79t/CmVMMxY1skdNeeKWvht8tXE=;
+	b=xOBC4+ua6PhtobkGOIHxmhIGdh8qigEFgwHZ8naczrJSGflo5T6At+CzUFu3zorIadxu
+	 3qQ7cWSMOf/A/47PCoK0XqCpnQhgYiKMB+ZGB7bLaUH3WqdiMUwXVccFbtxB8ExuIq6XT
+	 w15YtcGSEaI55SSNq0k58L3aOgJCq26aqh6P2Cf4KkcS844E91/EBCf5cqE4ljLoQ8VTT
+	 IQuXDvSgIltLz1sXpeOhHY+rYTcqjmJAyzCM4RoywrsRaLVAXSxsQB1OFd0m3XKxY6OoX
+	 NCm8V2SOil86MIQECxJYA+0TpvgmZfRCpZI76o+z+I2AsJs+wwawjx5pHX7XdiUB3QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=JNbHqAq7;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrHeElyO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43902606A687
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:50:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43902606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A568606A698;
+	Thu, 31 Dec 2026 10:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=JNbHqAq7
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id A9862240101
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 10:50:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1798710634;
-	bh=vgSfkEOpvHhcIr76KZSLLNiL5W67hrqvQO40rhHjpG4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=JNbHqAq7J2aEMO0mjzTM4OmrWn+snzi+Fct5g3damhsSmtn/oFvH6bRhUvD/YE2dd
-	 fgpQeJhChPv8qHZK35YMqHoKDweQX3/3TtKUVkHpWwnYt8+vQRo71WitfF0yyx09LO
-	 0oGYsWua84KnPNmHJXNpGipp1Tvd1BfG25hIFucO1KWRfg7hyqmGIAuVRp7n0qXNPI
-	 8hyryRV6MV1qRBSnjilNgpFM8EiSJoMmd7WlxmZaej4yZKELMsZ0u/1eB4gLlPofwm
-	 xxrlpsm9vAXG/dQag02jpdb1wmomjtiHZr8KGTmbNk2CzzZeKCh5hsM4msizk4PAok
-	 BNjkCGFOobe9A==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4k0Md420p0z9rxV;
-	Thu, 31 Dec 2026 10:50:32 +0100 (CET)
-From: Nick Hainke <nick.hainke@posteo.de>
-To: linux-wireless@vger.kernel.org
-Cc: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Subject: [PATCH ath-next 3/3] wifi: ath9k: calibrate a radio that only monitors
-Date: Thu, 31 Dec 2026 09:50:32 +0000
-Message-ID: <20261231095016.592402-4-nick.hainke@posteo.de>
-In-Reply-To: <20261231095016.592402-1-nick.hainke@posteo.de>
-References: <20261231095016.592402-1-nick.hainke@posteo.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrHeElyO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0A531F000DB;
+	Thu, 31 Dec 2026 10:28:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798712887;
+	bh=fVTvVU2AAlVGe3Ud79t/CmVMMxY1skdNeeKWvht8tXE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mrHeElyOAJOVMcgqnbYoKUIr41PRTS6lrZ1zs6CPJWsDzPR1DUqA5Gn4OUpKW7rzq
+	 l2r+q0wx2iqT9f17GYViXmA1hQVM6L0YW9qm7UHZFho/U5PJS2teH23zGOKUMsdK7H
+	 x5Dhpg/npM6LX1GgDBu4VJlgTOaU8WQE3JA/uj8hL8xYI+0IAKnlqTS0oQBdjds8jB
+	 ht3XHrMulVD/ZJtubZacevWaEnZZ9v7ledPbxC5qv25We52qJVXqj+7y/zeF2EGLRt
+	 sNlvpnLMS+Eh26Wz//ncCeXrNFAhRcIb/XEU617rvtcKFLcRU/apFQvG3QrnKRhhWr
+	 VQ9Egqr93TEaA==
+Date: Thu, 31 Dec 2026 11:28:01 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com, alx@kernel.org
+Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <azYt4ml62RYUSSQZ@devuan>
+References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+ <ay0T78UUXkb-ddjF@devuan>
+ <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -67,143 +61,100 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="zfwxerrgzfuhtn72"
+Content-Disposition: inline
+In-Reply-To: <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
 
-A radio that is started with only passive monitors is in station opmode
-without a station interface, and ath_check_ani() stops the calibration
-timer in that case. The IQ calibration a reset starts is never read
-back, so an AR9002 monitor receives without IQ correction, and the
-noise floor calibration is not repeated.
 
-In my lab tree an AR9280 monitor on channel 6 decoded none of 1000
-probes at MCS 13 on the first attempt after a fresh boot without the
-IQ correction, and 88 to 97% with it.
+--zfwxerrgzfuhtn72
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com, alx@kernel.org
+Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <azYt4ml62RYUSSQZ@devuan>
+References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+ <ay0T78UUXkb-ddjF@devuan>
+ <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
 
-Keep the timer running while the radio monitors. mac80211 adds no
-interface for a passive monitor, so check in ath9k_config() when
-IEEE80211_CONF_MONITOR is reported, and when another interface is
-removed and leaves the monitor behind. ath9k_stop() clears
-ATH_OP_ANI_RUN so that the next start arms the timer again.
+Hi Mariia,
 
-Two things change besides:
+> Date: 2026-12-30 19:57:02-0800
+> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+>
+[...]
+> > > +                      (mp_path_len && end !=3D '/') ? "/" : "",
+> >
+> > I find positive logic slightly easier to follow on average than negativ=
+e,
+> > and I think in this case it'd improve the code.  How about this?
+> >
+> >                         (mp_path_len && end =3D=3D '/') ? "" : "/",
+> >
+>=20
+> Thanks for the suggestion! I think it would change the behavior when
+> mp_path_len is zero, as it would insert a leading '/' even when no
+> alternative firmware path is provided.
+> An equivalent alternative would be:
+>=20
+>                           (!mp_path_len || end =3D=3D '/') ? "" : "/"
 
-- A radio that only monitors gets the calibrations but not ANI. ANI
-  raises the detection thresholds: with its highest level the monitor
-  received 0.01 instead of 19 frames per second at -80 dBm or below. A
-  monitor left behind by a beaconing access point used to keep that
-  interface's ANI and no longer does.
-- ath_check_ani() now also runs at the first configuration after the
-  start. This gives an OCB radio the timer and ANI, which it did not
-  have.
+Ouch!  Indeed!
 
-An active monitor is not covered.
+> However, since Arend confirmed in the v2 review that the
+> implementation is equivalent to the original code, I think we could
+> keep the current expression.
 
-Tested on ath-next on two AR9280 (PCIe) boards: a monitor had the IQ
-correction 1.0 to 1.2 s after the start and after each of 17 resets.
-Without the patch it stayed off.
+That's fine too; thanks!
 
-An AI coding assistant (Claude) helped to find the cause and to write
-the patch.
+> > Sorry for not having seen this in v2!
+> >
+> >
+> > Have a lovely day!
+> > Alex
+>=20
+>=20
+> Happy holidays!
+>=20
+> Best,
+> Mariia
 
-Signed-off-by: Nick Hainke <nick.hainke@posteo.de>
----
- drivers/net/wireless/ath/ath9k/link.c | 17 +++++++++++++++--
- drivers/net/wireless/ath/ath9k/main.c | 16 ++++++++++++++--
- 2 files changed, 29 insertions(+), 4 deletions(-)
+Have a lovely new year!
 
-diff --git a/drivers/net/wireless/ath/ath9k/link.c b/drivers/net/wireless/ath/ath9k/link.c
-index 34db59ecbe84..08a85991c1ba 100644
---- a/drivers/net/wireless/ath/ath9k/link.c
-+++ b/drivers/net/wireless/ath/ath9k/link.c
-@@ -323,6 +323,16 @@ void ath_paprd_calibrate(struct work_struct *work)
- 	ath9k_ps_restore(sc);
- }
- 
-+/* A radio that only monitors is calibrated, but does not run ANI. */
-+static bool ath_ani_monitor_only(struct ath_softc *sc)
-+{
-+	struct ath_hw *ah = sc->sc_ah;
-+
-+	return READ_ONCE(ah->is_monitoring) &&
-+	       ah->opmode == NL80211_IFTYPE_STATION &&
-+	       !test_bit(ATH_OP_PRIM_STA_VIF, &ath9k_hw_common(ah)->op_flags);
-+}
-+
- /*
-  *  ANI performs periodic noise floor calibration
-  *  that is used to adjust and optimize the chip performance.  This
-@@ -338,7 +348,8 @@ void ath_ani_calibrate(struct timer_list *t)
- 	bool longcal = false;
- 	bool shortcal = false;
- 	bool aniflag = false;
--	bool ani_enabled = !READ_ONCE(common->disable_ani);
-+	bool ani_enabled = !READ_ONCE(common->disable_ani) &&
-+			   !ath_ani_monitor_only(sc);
- 	unsigned int timestamp = jiffies_to_msecs(jiffies);
- 	u32 cal_interval, short_cal_interval, long_cal_interval;
- 	unsigned long flags;
-@@ -504,7 +515,9 @@ void ath_check_ani(struct ath_softc *sc)
- 				goto stop_ani;
- 		}
- 	} else if (ah->opmode == NL80211_IFTYPE_STATION) {
--		if (!test_bit(ATH_OP_PRIM_STA_VIF, &common->op_flags))
-+		/* a radio that only monitors needs the calibrations too */
-+		if (!test_bit(ATH_OP_PRIM_STA_VIF, &common->op_flags) &&
-+		    !ah->is_monitoring)
- 			goto stop_ani;
- 	}
- 
-diff --git a/drivers/net/wireless/ath/ath9k/main.c b/drivers/net/wireless/ath/ath9k/main.c
-index 07797cc89ee0..b7ad0796428f 100644
---- a/drivers/net/wireless/ath/ath9k/main.c
-+++ b/drivers/net/wireless/ath/ath9k/main.c
-@@ -961,6 +961,9 @@ static void ath9k_stop(struct ieee80211_hw *hw, bool suspend)
- 
- 	set_bit(ATH_OP_INVALID, &common->op_flags);
- 
-+	/* let the next start arm the timer of a passive monitor again */
-+	clear_bit(ATH_OP_ANI_RUN, &common->op_flags);
-+
- 	ath9k_hw_phy_disable(ah);
- 
- 	ath9k_hw_configpcipowersave(ah, true);
-@@ -1434,6 +1437,10 @@ static void ath9k_remove_interface(struct ieee80211_hw *hw,
- 
- 	ath9k_calculate_summary_state(sc, avp->chanctx);
- 
-+	/* this may leave only a passive monitor */
-+	if (sc->sc_ah->is_monitoring)
-+		ath_check_ani(sc);
-+
- 	ath9k_set_txpower(sc, NULL);
- 
- 	mutex_unlock(&sc->mutex);
-@@ -1527,11 +1534,13 @@ static int ath9k_config(struct ieee80211_hw *hw, int radio_idx, u32 changed)
- 	if (changed & IEEE80211_CONF_CHANGE_MONITOR) {
- 		if (conf->flags & IEEE80211_CONF_MONITOR) {
- 			ath_dbg(common, CONFIG, "Monitor mode is enabled\n");
--			sc->sc_ah->is_monitoring = true;
-+			WRITE_ONCE(sc->sc_ah->is_monitoring, true);
- 		} else {
- 			ath_dbg(common, CONFIG, "Monitor mode is disabled\n");
--			sc->sc_ah->is_monitoring = false;
-+			WRITE_ONCE(sc->sc_ah->is_monitoring, false);
- 		}
-+		/* a passive monitor has no interface, so check here */
-+		ath_check_ani(sc);
- 	}
- 
- 	if (!ath9k_is_chanctx_enabled() && (changed & IEEE80211_CONF_CHANGE_CHANNEL)) {
-@@ -2666,6 +2675,9 @@ static void ath9k_unassign_vif_chanctx(struct ieee80211_hw *hw,
- 	ctx->nvifs_assigned--;
- 	list_del(&avp->list);
- 	ath9k_calculate_summary_state(sc, ctx);
-+	/* as in ath9k_remove_interface() */
-+	if (sc->sc_ah->is_monitoring)
-+		ath_check_ani(sc);
- 	for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
- 		vif->hw_queue[ac] = IEEE80211_INVAL_HW_QUEUE;
- 
--- 
-2.98.0
+Cheers,
+Alex
 
+--=20
+Alejandro Colomar
+PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
+
+--zfwxerrgzfuhtn72
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms2LicACgkQ64mZXMKQ
+wqn0XA//YSsCHA46mKcYOkwXqwuFYsT/kRxcVAHzedh/KBoDNVBo9GS4N7mosFKd
+6DIkvfaIvf1gC98P7vacEZvRpUc33MlCmGwKB35fzLF5Mqi4M+iClGVTfY5otZnk
+xyd3qv2+P4ussn++WUgGGHXJfbBOjJrt17SK6dgk0NbYz6YHMlRfbGg0NM79Lzut
+j8jaq7JqLfBVSksZjklg5JX6ljXhGu08mG2GFdoMRlz7iYyFLGMOdAzLNRAUk5kN
+RMVrLHFgwUd8IgaxwPLQgXyxAB6idZmd9XhG23NiB/3GOdHrVvRwE0D1cB2dPctG
+pXttBYiFhllqo7rO/kyXXbHLNjWAA5WQvWFEAjIR+GcRHRXIKeWI1xXlBo0oJjBK
+YvtXrIP7YauSeQpJaBJL0KCbecs1leSchXrj1n0k3oQV22nCCeaFWwAFPuh3+6qL
+UjqJ4sA6Ne0cS69RYm7egt6B2nm4ykWNSyG1DOe82vrvdP3b1jMmsQFQrPNmXE4k
+RaNS9/rkpwpI80duGRm/6fxgWYDSYLIhyWadoGOVUkndbHn03XMw1YVSMhS/RPub
+HpEDmxekW8BT/gVnBNrn+Nukp2BN2k1lv+Jsc1WUb807LWigfNImzrVpJ2slsTn7
+F5ZaOjPMZU3vU6Cf2nYbcdX/f16ZjDycczfhELXnIze0w3xK40U=
+=z+u8
+-----END PGP SIGNATURE-----
+
+--zfwxerrgzfuhtn72--
