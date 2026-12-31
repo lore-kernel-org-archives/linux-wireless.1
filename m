@@ -1,89 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709642;
-	b=LpjJmUNoRwaclVKx2QJZDC1L1fp+21uW354anAifvgS0GBl4OqQJpazZrNhg+6zVa9BQ
-	 /KOK78VxVXzyAfTru+xNAJixnCHehWuGG0i6dLVZSABrnEI7o4EMctXI1ACj2qtL2ypP+
-	 tiHycNNJoJ/9Zyk0FSwMvtCSYGh4IxCRmU7PWi1mxMn4Kv14/m1id8tdAR7kNOF7m2nwd
-	 IWkSyuO87Po5p1bQxiga1mVtzhkXTYzM95G9r8fh+TGTm+vynPplydlAo0OdK+bpy2iTo
-	 kXSBuBbWZLrBnvLHrfIhtyJfxIdVKQQOoLM7Z1Ayvicda40NONK3HTmQecbwDacGD+A==
+	t=1798709844;
+	b=o4HlTgSo0mS0uXRRE+WDfEM5Ie6wYiMyvS6Bb24jdEizr8Vz2cLPiYpRalRCoL29BEW9
+	 35OBd7o3uBw7eRP0e1VoNRAolbxBtWtJKLt5eDVR0TsNtXwkMH7/yNocRvaMRh7HS22uc
+	 Cf7JZjJDgthQ2W5I9JdcSqWIMx1IV5I5J1NTJkEtUAx2aEL8XJq9MKVTcinqcA5+jH+Qv
+	 sDAavjYvVnfRhB9bYEZPY/QVEVtP1CyiWnZ7s/9nmN1zqdhaGm3JnFvNUXHEWBKyP7z7U
+	 x+cdziWaD1/b8GDeJ665SGSq0gcFjapzFf49JR1WsGd7WJ+xfFE/lW4vS0QFi5i5Avg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709642;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=GubOzdLrB9Phk0MczLdxvZw/uYKFXhdnZ6EpOimKXSM=;
-	b=D5Y58E8SFJ+TLZludHIy2M9D2JTQd7Q26YpJHN1xbkRtVRZItdaQmKD+4Sxw1ApbNoWT
-	 RhB5r73Ieuz6LR7r0aMQoOz7rCC/2Hbmwn+ckCJufpJBJ54f8UK9kXTTriCS1DDKGxpEt
-	 vNSFcVKUBn92qN2o1DpQqLjlhc/uvlsvjsRVmMBKMcYX0IHaTuorUedJt5bibbQ6SeKw8
-	 Me1zUCxFibN2o+WUIA1idop1/La97dR1CZnutIGYH9m7yTzowdQ8HJIKLLMxS1k4xDjg7
-	 23PZ1NxWVI/d/vqDrflnUHlmOd4ZWnD9yi7h4wMSoxRXMc+Hxx5Y2yLigEhRJmRC7Cw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=SJFX+E2byzlbj1/GSB5N6ZGDSV/dz2aDlXtLrZSy4mM=;
+	b=NwlfNit8AyCYRX+nsIQyR32QVXJMqtaMV4QBb5ZC3Vnnag+cJt5KjTJT1UzWTtnwKLKv
+	 QEa4cbA/jL9JDVyapwlRdVYgcMnl7mzBe7FC3FnPkM7k3CwQzRRpJtCClqiVi7w6R0jOa
+	 v4TaogMc2TDIQVLDEDAlggYuCB71v/odrJfXTVekAF2l3mPdFKWbstdzqwnpInfgEBLmu
+	 RGnWysq96WtiEn2oOADki91SHdK7MTy1bDI7YNJUOpH/JFu+LdLAUA9V/zi2a4YaFZqM7
+	 g+YatJ6GKsbl0u7RvWYJ6L8fKNp9OYBYMgS31ck8j4jv3lxmWMU/LJLU80sEriL8FWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=B2LaSCaW;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPlR4ZX7;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E387606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:34:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E387606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042F2606A683
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 09:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042F2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=B2LaSCaW
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f1507310a7so3463808f8f.0
-        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 01:34:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wPlR4ZX7
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so56871645e9.0
+        for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 01:37:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798709641; x=1799314441; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798709842; x=1799314642; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GubOzdLrB9Phk0MczLdxvZw/uYKFXhdnZ6EpOimKXSM=;
-        b=B2LaSCaWywurW0WH+UAPQX8a8sCCSO+MOVkNtyS7BHImHzbazOnAlI118L3BHRWmhk
-         RIKuxMfqoyrFSn/xk/ztjiSq8jkXBjWG6Rb0Qq3pR9q3KzR8Zhcc2Rh3re7TA3SL4CJt
-         XZZmhDW0r7BPsrzqVkB4c6LB9sk1ko1awMDtlP5/+do7jLqXDvDfCQabS0fcr6x2ULC2
-         qYPjWYWzNzF/aciKVej+7Y6UW9MOUbLNK34Va+BpOIY4ZwPe6fvDup4mfYpRLdb9l+DC
-         ELpugjE4qfSoDq88GFLjocuxaAJ2+1CAc2b1QX4zDoCrcR/e2+Blc4eknywRI4sYCOwP
-         2hmg==
+        bh=SJFX+E2byzlbj1/GSB5N6ZGDSV/dz2aDlXtLrZSy4mM=;
+        b=wPlR4ZX7Lu414d8i1bKnfJvx0fF5ErDYedio0RjhY43jHe3i1OuClSzA/+igSe1KDT
+         OARaD+Bn/c8KEH6HCtoAPUQfVM0pLWPDycr2pM+6j1F8I6TzOd0cx3z5blq1gLrfYMxX
+         Jt7Lw00Ml6BaX0rV2zg9dBI20NYLKbl/AOqhK/gcwpQ3KP0qCouVd90KTLrtMWmQ/ZTW
+         x1qC9DERVQrhLdK83dOS5at+0rIiUbhAF0faRLXLBuBKyiT0bQvd0iW4FWZ1WRUYWs2d
+         1GXWigx8vzIkga0/EoUUb48ZXrS6f5qee7OnvsPzO8Ix7tFpWQbvlFMyJLWWNii+CmLn
+         J1YA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798709641; x=1799314441;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798709842; x=1799314642;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GubOzdLrB9Phk0MczLdxvZw/uYKFXhdnZ6EpOimKXSM=;
-        b=AHK1CePv8tgEcFOyy1CdXvWJui8T/4EyB46C7moKWEf9+ntxtVtUQWEVGc77bnrmvU
-         QWU3wfl6DgwC618+4ibUnnIdBRnCV4f14Lqnb/DMUt+QzVRB6ZQ3PlezYYEbaZHPX7Ee
-         Y4kpFbiQyPjZ3Smur6X9kql62sMzbBEoKxIdPMj5iQbycqWkK5tHu2wdkq0LOgfjDHkS
-         BkElmX8eglgIJGSz9TWI4sYnmemYqn5uoYbnozLmnogYYN/MGf+Ywxi6iBHgskk2xjdL
-         I8dIvxOvFThlNm9R47zCtOJCdKk7wO4trjpALpS6iVEMtnDpO2NbmgFxD7hpBS8zmjpc
-         2y0g==
-X-Forwarded-Encrypted: i=1; AL+hErEcwsyb/cohicsQDQghFOR16jZ9iKDLJsjKXqNENEv3Law5HsUGcWWW1kWZTBn4SOVNp0XIcgBo1lYjMiGQiw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH2F6lY39k+UEZS9jdT1HIEorWAoVXR4eYadhG3D5Jh6cl+H0ZH
-	TLwJWv+wUecZ4E1xwccx65ciYlV6AA1ag4yIsDjac5y0P+La6OqumM9LGNCsjMh0LZU=
-X-Gm-Gg: AZFdTZd3/U4KZm+zHlS3aq2reJaNmHIXB5z4uUSlKnvajoH0WfmqK5vOwcr4uMqYL4q
-	1BXV54amoCDJsYgb1E/TvwjS7CHY4G0AYnQZSB4ey3REb6wstQH0Lsx9ja13SU4pTnkp2h9cxLX
-	e2JAv6JeLPhUzgVkD5cqlOtgVv0CqsRPeSldpliK90NwhTbzxpX198XZi/arYF6pse57LBm+F4h
-	7L/gd3c67RzurOS4tYsywfNuBCTZ225bZO3h0H6J0mlImLM3H0/msCezs96rtlFTY9E86VXUO9D
-	/3LJMhbu2krLdFauwHpsqMTaAefup7bS2GaC+s7v/v8xA5a11Mn5W6Gu4fTDy54xqra9TNis9b2
-	TGestyzjuBWgN0O7hBdssRRsnQXqsFiR+nxZwIMNnE0nAY2fckoY6VR9yVAnMbomnxU8hj+M+wj
-	vZ2AR9//iq7XNJEN4FPjpMjKBc736pks1aZhQJfn76LcrPxJd/NNl/f7sSSgoaMVK9VT7Z1pWGe
-	qCdIk9Q3stG6pmVFdJeVbXrVng2IJdjx9rZ68Zc8jMi4wAl9nhRbfpjEMtlATW82ByWhNawmOp2
-	vo58wq2YG4gWCvYZouFlSKZ3yk9pH/nw9dWfmYvK
-X-Received: by 2002:a05:6000:2887:b0:4f1:6708:8fe3 with SMTP id ffacd0b85a97d-4f16708907cmr25051466f8f.31.1798709640525;
-        Thu, 31 Dec 2026 01:34:00 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm68887023f8f.25.2026.12.31.01.33.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:34:00 -0800 (PST)
-Date: Thu, 31 Dec 2026 12:33:56 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Stanislav Yakovlev <stas.yakovlev@gmail.com>
-Cc: Jeff Garzik <jgarzik@pobox.com>, linux-wireless@vger.kernel.org
-Subject: [PATCH] wifi: ipw2x00: fix use after free in libipw_xmit()
-Message-ID: <azYhhKjWEOp3zfLb@stanley.mountain>
+        bh=SJFX+E2byzlbj1/GSB5N6ZGDSV/dz2aDlXtLrZSy4mM=;
+        b=KrdvygPaI5pAazipKMTz++SH2dgAMI2r23/ZoUjK7MlVEKubHmPRcVDaWSHFemYUwn
+         tUEiNjELoCwiRm1WKpAAAXDKjY0V8enBipoFBTIMeyo7CFx+YrG/uxucI5H8/+5EXLx7
+         MixeVAJ/tsIwSz5hm0W9ukDYnlIaSlFPb+evT04T4bqjEtsd4YJgSUyVV+gj5NOfgLZw
+         zN55tYQJFr9sGp5wEEOQYlCjmSfjGBWbA4tLeUMfmRuFqltCQQX8P3A3pdKbRmQOYtjl
+         4sHsbRuww9cfRLHwLQ+KDde2/m+Wmcj657mq9XnTkx+yJlM50Zot+ynLi6anvp3A6il6
+         940Q==
+X-Gm-Message-State: AB4q+uF8SJnApc7WeksoQoW4KOyiiAapPkzk4qLsMHGKNlRxoOTbLEey
+	wCBuCKzakzmWB7eQxZcUV2o1v58GuvUQxAq12Soepls0RW1G89jgxHi8
+X-Gm-Gg: AZFdTZcy9jPymiT3I6S1e3oz9q4u4MmJZetXrt2eG4m7AR4z7QOdyb0Sn7E4RroQUE8
+	iBEzTytgvkGEIiZMGgtU1MGFHfb5voYruMiE8FQaLE6Q/oIokX+0NraT+Gj60iGzJ9foMHq2K8x
+	+odRwb+9Ylp0/UJ+dxh9zRGa+fLruykRCHmNVUEXXEF5F3pT3sVhJQ/MFWBbheUBXtHt6ewYRbX
+	Vn7xcAAzNXUZ/rxYbBpBxY5gUTWJXqpMtSKqukcwNpKITs8YB9pdb5w1qhc+v4InPZ7oiR5fYHN
+	67hECAVDPZdhu6QuoI/DQr+2s7Pi40uuAvubjLTH7s70UBpItRRfqmJJ8XIzOZD/5qlUdIyYK+2
+	gtB3TchaJ1q73of6XHGKeDqe0ZM3sCEy0cw62TESw4l2Uz0daxA2g9VP3+gsjxS3lnhwrbww3D9
+	UabPSS6q+DBL06H3HQsJbhEp3NQuPXQ/hRODgUppIIEDznk55W+lStK48XEEiBoPeqSnudXU7ez
+	GgIwuyAGKZEMHuTpnmG4SQl4LUJkBCHHF+52VZceqXxU0zWRjf6pXpwQmTkN07CQwJyFSDq55qP
+	aOEk3GVQfk5uxVqG/4MLhj2UIrYK+Bz44twrR0Iek6ZU1kTh4iw/RKpopDBWAdK/i+DckljZufC
+	cehb2Awq0W3C8/mJGb1E9aQ==
+X-Received: by 2002:a05:600c:3501:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bdccf635a4mr535651885e9.15.1798709842352;
+        Thu, 31 Dec 2026 01:37:22 -0800 (PST)
+Received: from ?IPV6:2a00:6020:4693:df00:49f3:259:c12c:30f0? ([2a00:6020:4693:df00:49f3:259:c12c:30f0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1718a4862sm14991047f8f.46.2026.12.31.01.37.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 01:37:21 -0800 (PST)
+Message-ID: <b39f9085-2b25-4d8d-91f4-c28288de6800@gmail.com>
+Date: Thu, 31 Dec 2026 10:37:20 +0100
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -93,40 +91,31 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rtw-next] wifi: rtlwifi: usb: keep register buffers in
+ separate cache lines
+To: Ping-Ke Shih <pkshih@realtek.com>, Alexander Mergel <alexion4@gmail.com>
+Cc: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261231084216.26653-1-alexion4@gmail.com>
+ <9a3a1ddbc03a4045bf5b00c8be6796cd@realtek.com>
+Content-Language: en-US
+From: Alexander Mergel <alexion4@gmail.com>
+In-Reply-To: <9a3a1ddbc03a4045bf5b00c8be6796cd@realtek.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The ->hard_start_xmit() function takes ownership of txb.  On the drop
-path in ipw_tx_skb() it frees txb and returns NETDEV_TX_OK, and on
-success the TX completion can free it at any time.  Save the
-payload_size before the call instead of reading it afterwards.
 
-Fixes: b453872c35cf ("[NET] ieee80211 subsystem")
-Signed-off-by: Dan Carpenter <dan@pereq.eu>
----
- drivers/net/wireless/intel/ipw2x00/libipw_tx.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ > I have discussion [1] using __aligned(ARCH_DMA_MINALIGN). I'm still
+ > consider which one is better or sensible. Any input from your 
+perspective?
 
-diff --git a/drivers/net/wireless/intel/ipw2x00/libipw_tx.c b/drivers/net/wireless/intel/ipw2x00/libipw_tx.c
-index 6e16060834b..ae0dcc931b4 100644
---- a/drivers/net/wireless/intel/ipw2x00/libipw_tx.c
-+++ b/drivers/net/wireless/intel/ipw2x00/libipw_tx.c
-@@ -495,10 +495,13 @@ netdev_tx_t libipw_xmit(struct sk_buff *skb, struct net_device *dev)
- 	dev_kfree_skb_any(skb);
- 
- 	if (txb) {
--		netdev_tx_t ret = (*ieee->hard_start_xmit)(txb, dev, priority);
-+		int payload_size = txb->payload_size;
-+		netdev_tx_t ret;
-+
-+		ret = (*ieee->hard_start_xmit)(txb, dev, priority);
- 		if (ret == NETDEV_TX_OK) {
- 			dev->stats.tx_packets++;
--			dev->stats.tx_bytes += txb->payload_size;
-+			dev->stats.tx_bytes += payload_size;
- 			return NETDEV_TX_OK;
- 		}
- 
--- 
-2.55.0
+Thanks for the pointer, I had not seen that thread.
 
+Handling it at compile time sounds sensible to me and you are the expert 
+here.
+
+If you agree, I will test that variant on my Raspberry Pi and send a v2,
+with credit to Benhua for the report and the experimental diff.
+
+Alexander
