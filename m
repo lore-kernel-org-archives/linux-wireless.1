@@ -1,75 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798724888;
-	b=3pHB6DXkqr3Pm64Kma5ek1AioMD3N6uuRWk1cWG7VGv9OQN2YVaASX+sExBuzlUQ75dG
-	 rC5Kyvpo44/HNJaHJpUSMRxCbCZWwjkBm6vesG4EJIqOVc4wmYY6YvIDcQSlaXViO+JE9
-	 k4mbyOmek1Hw4yDv5v6TV+gXALnYO8CzE6bbG3AaGLePyfT9TPwws4/O4Wo4ElcpNNq2a
-	 G0x2V5UOqB7GKL64vUPHhzw7GJAtACaOwC7ylI/bcSFCEn9b0YfVy/wbwO4vXxL4gjXMG
-	 1VzwZXFwWpOE31P134JJYUmICFQFCJJcgOklMRLSC2WV7hayigwtuEj+0LfyS8Esl4Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798724888;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Organization:
-	 Content-Transfer-Encoding;
-	bh=bGiM2KuExDDWj1hprZledi5B8d8hHmdKHCvb61qRLY0=;
-	b=zFSCiNyECoYaAP/DZ+f7CZuCtUmox6LK4XwLAIIBmadBSPhtS24RXCLCPhLXUJLYWqnJ
-	 WgyId1ULHEJwdr2VGH4D4of0ClyVMHgXS8KVgkW4b+GUDbrD+in4mF+ov5olyG213D34u
-	 BkyGhE0T9Tz9M74mldV0zNoZFnCBoK7yl0VaU6uLNJGsXxieCC3i3VYG+TrJfV7wmKc/5
-	 vATEgXSwKchyPOTeuklufZNvv8iijbZDA9esOb+Mm+4kTRlbyxDHwg90E4vTNb3x3/mSX
-	 hchobChUZMfE7cRm9uY0DdGRKWT3pVADqbK9Mx2qis3QNHdGcPJY+P/DI5tCnPtcYkA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PXt7uMkT;
-	arc=none smtp.remote-ip=192.198.163.6
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798726632;
+	b=u0zwC2ULhg6e0AXIvesxRtSjzH0Z2ZFxnjrm+JjZQNJiORbkcZjDgdhBNAcvWLnxF5zN
+	 ItTZp828ALx98BbFalZaSwhb8dQ37uuZkQJOLVY/jsGXHSw1KAdrqf+IQvep85pB7D1pM
+	 B/uGp0BwA5Eep10RmonvoiiR5Z1kQi/1xIvFKM3yLqSRxqS0Z9tTFZHviHwp4lcH9qUlF
+	 RtMJMd7dEIZlkIPvr2dW41ula4fSu3bhNq0eYVeqw8LQ0jfWiF79lTMPzjMZI3e7b4aL7
+	 utdCH8w70eHsrJ0wX2bO634EFqf3c+azsfHxGRv3lLNlR9Am64zKSeFd02YPya0/4Jg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798726632;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
+	b=BbWW+iuMA4lmmEAFLdO/8QXL0mMigeNQRsZHDCVllyT+eHSnv5FLI+vp/SWH8sgzs4Fy
+	 vYXizaVd/wffeggMgrwcS3giLruhpEkDo7+2ZcBKVFy3nVKC51LVnJ+HWHfwzPPTjrd+T
+	 cuI1tpvPtvfGCC4Ezo9xHWw4jka5SbnV8HrRHqVD2O8NsGrVKnFkKRkkBCBU5SW3XFjUi
+	 ja6MbG4VcMtxS2hH9uDfkYuCsADkgaOwTrhdzyBG7o9TCE6hiTg3osDNnURMe4WnmtYQq
+	 j/Ss/gOTpNr5NibRFtlDR5wlUHy2JWKK0L9XaKgRpWsppIgwYBsFhk7dTsFKY8tiWJA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WYveRCm/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88BE606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 13:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E88BE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F069D606A685;
+	Thu, 31 Dec 2026 14:17:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PXt7uMkT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798724888; x=1830260888;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=/CNKytk7f5l8XcgLs5oRxql5cFmMs3Y7tMxRUN2fUpg=;
-  b=PXt7uMkTxC3EmD/XRcFSN0aGnu/wf1lWoALYDKQMVppJUosNmzhFSlfX
-   im6Gz4bVkKbSn3qU+OzMJdj8sXq3R7vPpzp+/iKIqphewSaSDGsSdxsPm
-   WIV4Z8GXycrwR0igTPcpD99Re+PDzQO1jbEs8UwZnOdX1o0Tri7/hBIEx
-   8V/pdciQn6edbKnJK/HB9S2us66+3IWqVda1uvzj4YvrV7mS/puIz5Asr
-   v6odVjT9GuTWTraqkWOSG94jrzD6YY2IRnQfhGlrAfRF6i2usxtgzVIXz
-   FCmio604LDiXsQMBjdKYnytbckeGQang3UU5L88WNNwbvKkVRWYNhE/Cy
-   Q==;
-X-CSE-ConnectionGUID: kjNpju6CSMW1iQbexmiDFQ==
-X-CSE-MsgGUID: FOvrMLEvSCy0Pp6vkHnjng==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="416009"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="416009"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 05:48:07 -0800
-X-CSE-ConnectionGUID: uvc4YmCZTCaMYmq1MrggVw==
-X-CSE-MsgGUID: xcLevFsKSyqugReAub27/g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="17704688"
-Received: from weis0040.iil.intel.com ([10.12.217.108])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 05:48:06 -0800
-From: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-To: miriam.rachel.korenblit@intel.com
-Cc: linux-wireless@vger.kernel.org,
-	Nathan Errera <nathan.errera@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH wireless-next] wifi: cfg80211: nan: add high priority slots to the local schedule
-Date: Thu, 31 Dec 2026 15:49:51 +0200
-Message-Id: <20261231154925.d4de6227fa4f.If2bb9b70faa04b41c098a7d13a9c868fc0d19b7b@changeid>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYveRCm/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798726631;
+	b=G2oFIV+fBdjKdvj/WyJeV35TkBbmqXDiXUuXelb8LF4X936Sb0iLq5ZGAGVNCje4iH6F
+	 X5ifZ9hpBMgYiASJiHatQmT2yp6SodTJ90BaDPxQDDnVJdLA9LRF35IJ5646bBkOBovWf
+	 VqUU/737yUbZ5GY9nd+931sBwPXS16on3EwAkMhWLs9cxLjLsqgtfw9geJ+SXDa8nXCQx
+	 w8ki+Xv1EkismLpEPFDWUoVwMXjegrijgK2pUmJyvu8czOfj6PKK1fkF0pe2mfFnmpEhy
+	 mJ+y4rPgFjaex349kEHoghqtg/ikaFONK+UW0wjs7XdLLDAuxhskT1XjgtRVz4YUvBg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798726631;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
+	b=IBSXseAeXIFrR4wt5zCUmGv27b6Ho+BmbH64Gw61cQ0+rt+0n0dp75kA8aBZHmz1rXZh
+	 iAVxmS4GckV+PIE7DBk6H3SbDDDvQZD9T10WIefjfZpIGmMUQiumY7tGHf+4FGwSEyJwW
+	 3QQYwIzy7KFzNM8CuGX1VXO/Md9/o3ba5+UqKOKesdXz5hG8pOvV2BKgQ+y6O9UkigIjE
+	 faCVGqOPXKOezLDRIx/g/UrwxqG8TR1EcEK3QXhK5CXhd8+PGdzlaGxX+N4M+vXncVMEl
+	 2ekU1MT2HFE8CLS27k1rXRKmWijc6xRW/OTczr82pHlcpfk+BBACM++JhxdJmomy98Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id CA4901F000DA;
+	Thu, 31 Dec 2026 14:17:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798726631;
+	bh=U7LpiFtLVDzqbDlvojPjrZxqujr1REaHyR9ei9zn1p8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=WYveRCm/8rzu8tzNogXXilvpBwsvkt73+3aQ5iuLMjszHvntQ5rP1m7uUCAzHNZs7
+	 arJxa7MkUBdVBmASppEN1f9J6f+8c+IoyR4Gi0+xSAw4umzjsLNpJBsunOY3TeW8Kr
+	 sHo5O6iHz3MsnbO8+KguuO476fOYNq2SZLLu/1QdFlu2qD7DeDeKVcnv3zS2wha7Or
+	 6dJgf8zVXNbWnT0i77drujdlFUdRywuJOc+Q0NuyX3s6ZyHqiaYG0h13RTWqLwfLr4
+	 R/Je4ZX/n8iWvBTMAqd9/WIzMbP8dxzK7ravqxr7suM8gKaacAu74FdEY0F5g0SmAQ
+	 f/+EmSBEd9IgA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2A49F58EB8;
+	Thu, 31 Dec 2026 14:17:10 +0000 (UTC)
+From: Yuanjiang Li via B4 Relay <devnull+yuanjiang.li.amlogic.com@kernel.org>
+Subject: [PATCH 0/2] Add support for Amlogic W165X1 family
+Date: Thu, 31 Dec 2026 22:16:24 +0800
+Message-Id: <20261231-amlogic-w165x1-v1-0-547e6d36a35c@amlogic.com>
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -79,230 +83,79 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Israel (74) Limited
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALhjNmsC/x3MQQqAIBBA0avErBMaowm6SrQIHWugNBRKkO6et
+ HyL/wskjsIJpqZA5FuSBF+BbQNmX/3GSmw16E4T6h7Veh5hE6MepCGj0ma0IzkmawhqdEV2kv/
+ hvLzvB043cpVgAAAA
+X-Change-ID: 20261231-amlogic-w165x1-2c7d76fe6dc6
+To: Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-wireless@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Yuanjiang Li <yuanjiang.li@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798726626; l=2573;
+ i=yuanjiang.li@amlogic.com; s=20261231; h=from:subject:message-id;
+ bh=oxnpWn4mzhpXkXG029nyWAMAAyCit05dc9CAMYBNZfI=;
+ b=X3RStwHkeOCqINztR/ZawNBOpTRjWCve3sq19VIeqZJTlRihIGhBQ39ElSKZjIbO02aucN/+A
+ IcLDKubfLLBAd93/T1P7d0KNu46HjIlf/mwRcPUA958YUq+Wd0Cz+fH
+X-Developer-Key: i=yuanjiang.li@amlogic.com; a=ed25519;
+ pk=ufEk4kD2Osp5lVLYZEa4mcIHqsisXGf23J0wOuS4bdg=
+X-Endpoint-Received: by B4 Relay for yuanjiang.li@amlogic.com/20261231 with
+ auth_id=2061
+X-Original-From: Yuanjiang Li <yuanjiang.li@amlogic.com>
+Reply-To: yuanjiang.li@amlogic.com
 
-From: Nathan Errera <nathan.errera@intel.com>
+Add the driver and dt-binding document for Amlogic W165X1 family chipset.
 
-The NAN local schedule is set by user space, but the device may still
-take some of its slots for other activities (e.g. scan or remain on
-channel), and announce it to the peers with an Unaligned Schedule
-attribute (ULW).
-When a concurrent BSS is operating along with NAN, user space will
-need to reduce the number of slots allocated for NAN to make room for
-BSS. The user space may decide to keep specific slots for NAN to
-guarantee a minimum service for NAN. Those slots could still be
-overridden by the device using ULW.
-Add an attribute to let the device know about those specific slots. This
-allows the device to know that those slots must have a higher
-priority than others and must not be overridden by a scan, a remain on
-channel or any other activity that can be delayed. This new attribute
-aligns the device's behavior with the user space's policy.
-Note that this attribute is optional and is optionally supported by the
-device so that the user space cannot be sure that its policy will be
-followed.
-
-Since devices supporting this new attribute will need to honor a new
-constraint, it can't include too many slots (or the device will not
-be able to schedule any activity). The minimum is 4 slots, the max is 8
-slots and they must be contiguous to be effective.
-
-There are activities that are time sensitive and cannot be delayed e.g.
-the BSS's TBTT/DTIM. Whether to stay on the NAN's slots or to go to the
-BSS's TBTT is left to the device to decide.
-
-Signed-off-by: Nathan Errera <nathan.errera@intel.com>
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Yuanjiang Li <yuanjiang.li@amlogic.com>
 ---
- include/net/cfg80211.h       |  4 +++
- include/uapi/linux/nl80211.h | 27 ++++++++++++++++++
- net/wireless/nl80211.c       | 55 ++++++++++++++++++++++++++++++++++++
- net/wireless/trace.h         |  8 ++++--
- 4 files changed, 92 insertions(+), 2 deletions(-)
+Xianwei Zhao (1):
+      dt-bindings: net: wireless: Add Amlogic W165X1 Wi-Fi family
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 7ab99507724a..dd87f45c2e69 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -4312,6 +4312,9 @@ struct cfg80211_nan_channel {
-  *	after the slot in which the updated NAN Availability was sent).
-  *	See %NL80211_ATTR_NAN_SCHED_DEFERRED for more details.
-  *	If false, the schedule is applied immediately.
-+ * @high_prio_slots: bitmap of the scheduled time slots that the device should
-+ *	not take for one-time activities, bit N corresponds to @schedule[N].
-+ *	See %NL80211_ATTR_NAN_HIGH_PRIO_SLOT for more details.
-  * @nan_channels: array of NAN channel definitions that can be scheduled.
-  */
- struct cfg80211_nan_local_sched {
-@@ -4320,6 +4323,7 @@ struct cfg80211_nan_local_sched {
- 	const u8 *nan_avail_blob;
- 	u16 nan_avail_blob_len;
- 	bool deferred;
-+	u32 high_prio_slots;
- 	struct cfg80211_nan_channel nan_channels[] __counted_by(n_channels);
- };
- 
-diff --git a/include/uapi/linux/nl80211.h b/include/uapi/linux/nl80211.h
-index 4f2e19b25169..4efe876a563d 100644
---- a/include/uapi/linux/nl80211.h
-+++ b/include/uapi/linux/nl80211.h
-@@ -1441,6 +1441,8 @@
-  *	from the device to perform an announced schedule update. See
-  *	%NL80211_ATTR_NAN_SCHED_DEFERRED for more details.
-  *	If not set, the schedule should be applied immediately.
-+ *	%NL80211_ATTR_NAN_HIGH_PRIO_SLOT is optional and marks some of the
-+ *	scheduled time slots as high priority.
-  *	Setting a new schedule is always allowed and is never treated as an
-  *	evacuation, even if it removes channels that were previously marked as
-  *	non-evacuable with %NL80211_CMD_NAN_SET_NON_EVAC_CHANNELS. The
-@@ -3351,6 +3353,29 @@ enum nl80211_commands {
-  * @NL80211_ATTR_ASSOC_PROTECTED_TWT: Enable protected TWT for the association,
-  *	requires protected TWT support (flag attribute)
-  *
-+ * @NL80211_ATTR_NAN_HIGH_PRIO_SLOT: (u16) Index of a local NAN schedule
-+ *	time slot that the device should not take for one-time activities such
-+ *	as scans, remain-on-channel, or other non-periodic activities.
-+ *	There can be multiple attributes of this type, one per high priority
-+ *	slot. Each slot may be given only once.
-+ *	The purpose is to allow a minimum contiguous service for NAN. Since
-+ *	setting this attribute adds a constraint on the device, it has
-+ *	limitations: it cannot include less than 4 slots, and not more than 8
-+ *	and the slots must be contiguous.
-+ *	The device will use this information to schedule scans,
-+ *	remain-on-channel and other activities on slots that are not marked
-+ *	as high priority.
-+ *	Periodic activities such as the TBTT of the BSS/GO cannot be
-+ *	synchronized with the NAN slots and the device may still have to be
-+ *	away from the NAN schedule for those activities even if they fall on
-+ *	high priority slots. This is implementation dependent.
-+ *	The index refers to a time slot of %NL80211_ATTR_NAN_TIME_SLOTS and
-+ *	must point at a scheduled time slot. Optional with
-+ *	%NL80211_CMD_NAN_SET_LOCAL_SCHED; if not present, no slot is high
-+ *	priority.
-+ *	If the device does not support high priority slots, this attribute will
-+ *	be ignored.
-+ *
-  * @NUM_NL80211_ATTR: total number of nl80211_attrs available
-  * @NL80211_ATTR_MAX: highest attribute number currently defined
-  * @__NL80211_ATTR_AFTER_LAST: internal use
-@@ -3958,6 +3983,8 @@ enum nl80211_attrs {
- 
- 	NL80211_ATTR_ASSOC_PROTECTED_TWT,
- 
-+	NL80211_ATTR_NAN_HIGH_PRIO_SLOT,
-+
- 	/* add attributes here, update the policy in nl80211.c */
- 
- 	__NL80211_ATTR_AFTER_LAST,
-diff --git a/net/wireless/nl80211.c b/net/wireless/nl80211.c
-index fce13185646f..29fe37a234fa 100644
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -1223,6 +1223,8 @@ static const struct nla_policy nl80211_policy[NUM_NL80211_ATTR] = {
- 	[NL80211_ATTR_ASSOC_CIP] = { .type = NLA_FLAG },
- 	[NL80211_ATTR_CIP_CAPABILITIES] = { .type = NLA_U8 },
- 	[NL80211_ATTR_ASSOC_PROTECTED_TWT] = { .type = NLA_FLAG },
-+	[NL80211_ATTR_NAN_HIGH_PRIO_SLOT] =
-+		NLA_POLICY_MAX(NLA_U16, CFG80211_NAN_SCHED_NUM_TIME_SLOTS - 1),
- };
- 
- /* policy for the key attributes */
-@@ -18268,6 +18270,55 @@ static bool nl80211_nan_is_sched_empty(struct cfg80211_nan_local_sched *sched)
- 	return true;
- }
- 
-+static int
-+nl80211_parse_nan_high_prio_slots(struct genl_info *info,
-+				  struct cfg80211_nan_local_sched *sched)
-+{
-+	struct nlattr *attr;
-+	u32 slots = 0;
-+	int rem;
-+
-+	BUILD_BUG_ON(CFG80211_NAN_SCHED_NUM_TIME_SLOTS != BITS_PER_TYPE(slots));
-+
-+	nlmsg_for_each_attr_type(attr, NL80211_ATTR_NAN_HIGH_PRIO_SLOT,
-+				 info->nlhdr, GENL_HDRLEN, rem) {
-+		u16 slot = nla_get_u16(attr);
-+
-+		if (sched->schedule[slot] == NL80211_NAN_SCHED_NOT_AVAIL_SLOT) {
-+			NL_SET_ERR_MSG_FMT(info->extack,
-+					   "High priority slot %u is not scheduled",
-+					   slot);
-+			return -EINVAL;
-+		}
-+
-+		if (slots & BIT(slot)) {
-+			NL_SET_ERR_MSG_FMT(info->extack,
-+					   "High priority slot %u is duplicated",
-+					   slot);
-+			return -EINVAL;
-+		}
-+
-+		slots |= BIT(slot);
-+	}
-+
-+	if (!slots)
-+		return 0;
-+
-+	if (hweight32(slots) < 4 || hweight32(slots) > 8) {
-+		NL_SET_ERR_MSG(info->extack, "High priority slots must number between 4 and 8");
-+		return -EINVAL;
-+	}
-+
-+	if (hweight32(slots & ~ror32(slots, 1)) != 1) {
-+		NL_SET_ERR_MSG(info->extack, "High priority slots must be contiguous");
-+		return -EINVAL;
-+	}
-+
-+	sched->high_prio_slots = slots;
-+
-+	return 0;
-+}
-+
- static int nl80211_nan_set_local_sched(struct sk_buff *skb,
- 				       struct genl_info *info)
- {
-@@ -18315,6 +18366,10 @@ static int nl80211_nan_set_local_sched(struct sk_buff *skb,
- 	if (ret)
- 		return ret;
- 
-+	ret = nl80211_parse_nan_high_prio_slots(info, sched);
-+	if (ret)
-+		return ret;
-+
- 	sched_empty = nl80211_nan_is_sched_empty(sched);
- 
- 	sched->deferred =
-diff --git a/net/wireless/trace.h b/net/wireless/trace.h
-index b0ff3cc4176d..0cba3f8d610c 100644
---- a/net/wireless/trace.h
-+++ b/net/wireless/trace.h
-@@ -2486,17 +2486,21 @@ TRACE_EVENT(rdev_nan_set_local_sched,
- 		WIPHY_ENTRY
- 		WDEV_ENTRY
- 		__array(u8, schedule, CFG80211_NAN_SCHED_NUM_TIME_SLOTS)
-+		__field(u32, high_prio_slots)
- 	),
- 	TP_fast_assign(
- 		WIPHY_ASSIGN;
- 		WDEV_ASSIGN;
- 		memcpy(__entry->schedule, sched->schedule,
- 		       CFG80211_NAN_SCHED_NUM_TIME_SLOTS);
-+		__entry->high_prio_slots = sched->high_prio_slots;
- 	),
--	TP_printk(WIPHY_PR_FMT ", " WDEV_PR_FMT ", schedule: %s",
-+	TP_printk(WIPHY_PR_FMT ", " WDEV_PR_FMT
-+		  ", schedule: %s, high prio: 0x%08x",
- 		  WIPHY_PR_ARG, WDEV_PR_ARG,
- 		  __print_array(__entry->schedule,
--				CFG80211_NAN_SCHED_NUM_TIME_SLOTS, 1))
-+				CFG80211_NAN_SCHED_NUM_TIME_SLOTS, 1),
-+		  __entry->high_prio_slots)
- );
- 
- TRACE_EVENT(rdev_nan_set_peer_sched,
+Yuanjiang Li (1):
+      wifi: amlogic: Add Amlogic W165X1 driver
+
+ .../bindings/net/wireless/amlogic,w165s1-wifi.yaml |   76 ++
+ MAINTAINERS                                        |    8 +
+ drivers/net/wireless/Kconfig                       |    1 +
+ drivers/net/wireless/Makefile                      |    1 +
+ drivers/net/wireless/amlogic/Kconfig               |   17 +
+ drivers/net/wireless/amlogic/Makefile              |    3 +
+ drivers/net/wireless/amlogic/w165x1/Kconfig        |   32 +
+ drivers/net/wireless/amlogic/w165x1/Makefile       |    9 +
+ drivers/net/wireless/amlogic/w165x1/aml.h          |  299 +++++
+ drivers/net/wireless/amlogic/w165x1/cali.c         |  990 ++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/cmdevt.c       | 1357 ++++++++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/cmdevt.h       |  467 +++++++
+ drivers/net/wireless/amlogic/w165x1/efuse.c        |  313 +++++
+ drivers/net/wireless/amlogic/w165x1/fw.h           | 1183 +++++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/fw_load.c      |  358 ++++++
+ drivers/net/wireless/amlogic/w165x1/hif.h          |  340 +++++
+ drivers/net/wireless/amlogic/w165x1/init.c         |  630 +++++++++
+ drivers/net/wireless/amlogic/w165x1/irq.c          |   82 ++
+ drivers/net/wireless/amlogic/w165x1/mac.c          |  471 +++++++
+ drivers/net/wireless/amlogic/w165x1/mac.h          |  139 ++
+ drivers/net/wireless/amlogic/w165x1/msg.c          |  157 +++
+ drivers/net/wireless/amlogic/w165x1/msg.h          |  122 ++
+ drivers/net/wireless/amlogic/w165x1/rx.c           |  357 +++++
+ drivers/net/wireless/amlogic/w165x1/rx.h           |   32 +
+ drivers/net/wireless/amlogic/w165x1/sdio.c         | 1030 +++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/sdio.h         |   81 ++
+ drivers/net/wireless/amlogic/w165x1/tx.c           | 1154 +++++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/tx.h           |  117 ++
+ drivers/net/wireless/amlogic/w165x1/tx_mpdu.c      |  233 ++++
+ drivers/net/wireless/amlogic/w165x1/usb.c          |  970 ++++++++++++++
+ drivers/net/wireless/amlogic/w165x1/usb.h          |   77 ++
+ 31 files changed, 11106 insertions(+)
+---
+base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
+change-id: 20261231-amlogic-w165x1-2c7d76fe6dc6
+
+Best regards,
 -- 
-2.34.1
+Yuanjiang Li <yuanjiang.li@amlogic.com>
+
 
