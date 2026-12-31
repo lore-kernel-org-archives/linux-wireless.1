@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693930;
-	b=jKTpB5/C19LU8CepKuMiOJZWgOgxZVa3TkP69fnXhvrKwPK+fsvWM+zVrZxo/X9ubRUR
-	 EA6qsTSUczV4XprGvp5WFIAOZAChiLgYuMDp7c1xEDZqDrojJHg2vwH7n7Y68fcAoQJ0l
-	 FY6JOYwWulOaGjRNlyDusKdvvUfVcunER4AU4a76DOMzZXWmZ3buT+T1JFhafhg9R11JJ
-	 perbIjh6IOj07ClBNx9wjbB9XcEGKsJT71e8wK7lChn3dh03dcZaNC4hDnoJW0+2BRE+5
-	 0klmVfO/tHwO5Q6mjsmN0G5lroYS+d0j3A+2+OY6WEekKptVD6VJ9DKLJpZDA4BlAbA==
+	t=1798695451;
+	b=uXp4Gx2eeAlNfzFqFNDNVg1jGHOIjqV+uOjFVpLFB9dlR0lykDLQh56OXyvxQdetoIHW
+	 +tlHsUwExBQ5602JNVzHTI+r5mHxeeyHYMiYGbVRSMTMoC38EPgXkeZOHLw6hpEMRphc8
+	 P4XQoDZgHROeFiGwpD8s7HdnwzO4UkgtAzOvCT0v7v0qUikuMlVWjFTAEbupFs9f80TXi
+	 fKz44U4NJaQ+8mwPF4Nwk2+hw1oOCbaBZq1TECfEYuyUudCqp3/cxfVyqhdKhtAHPcdn0
+	 n3L12mruflOTksIysl2DetNW3kquPVthROVx3nudI49lj3446fXhT+DBX2fP/XC3CdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693930;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=txkDoxTXxOf0QYKNYx/smYirtnBc3K5gGAEHFR47uo0=;
-	b=gy6BZ125LL0TL15jgvPI19UHPxvnvrj/hNAowI9WGCKAmrWRrnl3Vrf7Z5JEqVJfGD5z
-	 jtg6iXpKNZDKBLanect2wVy8Vz32F322ALv+PzgjsgQKmiKCXosBZ6PHiynkEYGGN+4KE
-	 14cgqGy5Doll5mTvE4EaAD/M1wRa0O1XlsRykrgBt+XOBfJZU8JnIFHiGcbBN1HDnAa/D
-	 pX1Q6re+3dFlhaVVmaJUb3dPXkWPO0sb3q0Vf9UpzMIvsaxvP/n770Ow+aA5SqscnrWnQ
-	 uuZt/DK34lFJFlad9NTMrziWQnIbeA1hW1skSamWFixPfDUq1K5VB69QsrqM/1fIeGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695451;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+uxZKFJMbcrN21se87dtRVVTRRso783mYPmC0XhNJe0=;
+	b=icuYdNQgDHh5bhlrm3HM+GRGvqGODHTgbWZCKVdTUiyvoY+xUkrnzNh5NzzdgUCqIsPs
+	 hz9B/RowCgkNqMHUm5KR1JpP5aagOTMiZmfOV2NMGOgjyG5Ie+9EEIGndmTuFzTZ7qlM6
+	 PektIDupOQeccJzwWePgDZiq4n6eLCFCvHhvMawx3dmcuZV/+VPqcDyV55ySjEqkwOcQS
+	 UAe3MocS2ophzZeDtym1IH5NtM114f53VU5h9f74gRUBAHzDg/vpF/76C15Wq+xqq7MLO
+	 jgbzjeq0hJ9TLBXUJ1av+PPTJ0e56kGsUAJor+YPqZrYc5yMdtfh7TeH7W14+aTxNTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=justthetip.ca;
-	spf=pass smtp.mailfrom=justthetip.ca;
-	dkim=pass header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=UZe5QH5Z;
-	arc=none smtp.remote-ip=95.215.58.241
-Received: from out-241.mta1.migadu.com (out-241.mta1.migadu.com [95.215.58.241])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=jaeyeong.cc;
+	spf=pass smtp.mailfrom=jaeyeong.cc;
+	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=kjIIU8+M;
+	arc=none smtp.remote-ip=185.70.43.18
+Received: from mail-4318.protonmail.ch (mail-4318.protonmail.ch [185.70.43.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231C5606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 05:12:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 231C5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=justthetip.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=justthetip.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA198606A31F
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 05:37:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA198606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=justthetip.ca header.i=@justthetip.ca header.a=rsa-sha256 header.s=key1 header.b=UZe5QH5Z
-X-Envelope-To: linux-wireless@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=OoCG4zD/xY0H8VTy5esIordjl1NXnbtYoMPzrzAdsfc=;
- c=simple/simple; d=justthetip.ca;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798693926; v=1; x=1799298726;
- b=UZe5QH5Z+yndmApXt4qfr9Lhxk4R4xA+QnMEIA6DDv0kZGHv12rpdOPA+YDQpRf7rCSzTbWf
- NxU5+rdAaegVioILR8XDSPPazY69zEIhS3Zi/+Bx6iisIioP5Ry2WL4qTunIvi/8M21z1kOABvl
- mXVMeS6cdwUJdm5fzOJO1/oQ7Wis85htWS2PYzajdqDgQE+fZLK9/yQ28xIvUQBcymKx3RXPJy7
- dj4g5qwBRNaopu0Yu4jSXrOPFChV/sf4a+RBlTs/eh3vofonvfoGefUFKGP8os+m7hNgb7SCAOG
- FqS/mHQIu6iwFpJq1zYkc+P9gvRr6OfG4oq9w8QZjvRbg==
-X-Envelope-To: linux-wireless@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id da49b8129a7a4233;
-	Thu, 31 Dec 2026 05:12:05 +0000
-X-Mizu-Trace-ID: da49b8129a7a4233
-X-Migadu-Flow: FLOW_OUT
-From: Devin Wittmayer <lucid_duck@justthetip.ca>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>
-Cc: Deren Wu <deren.wu@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	JB Tsai <jb.tsai@mediatek.com>,
-	linux-mediatek@lists.infradead.org,
-	linux-wireless@vger.kernel.org
-Subject: [PATCH mt76] wifi: mt76: mt7925: report management frame protection only when in use
-Date: Wed, 30 Dec 2026 22:11:58 -0700
-Message-ID: <20261230221158.76251-1-lucid_duck@justthetip.ca>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=kjIIU8+M
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
+	s=protonmail2; t=1798695447; x=1798954647;
+	bh=+uxZKFJMbcrN21se87dtRVVTRRso783mYPmC0XhNJe0=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=kjIIU8+Mu/POCv2ntdSbX//c9FVuS64dEaMYHbVigOKWUKvXmA9fUh8b2h/5/+R51
+	 OU8prX3t8j/+1+H5LWVy+vIERyfVHC90SAncshH0fhE2zj2yj3Kr4QYHNmYbozWiEd
+	 bnNcRSMlEw50pOyNi36H+UhxJ4xToB8cwJX7OoS/f9zIKkmlETlF9fSsmtCFDP5NSZ
+	 UsFtyOINXGmsVv2wrnlCaz/0XNu/Sg9rC8pf4ZELPOcQNgjXDPXkG95QYckwR1olhE
+	 wUAH9d0iAAKeeMEhLTyD7smCtyBPTmdozro3ZBnz1LgVS6nLOL08yGsL6atSJmtTzh
+	 4w19vjcobF7eg==
+Date: Thu, 31 Dec 2026 05:37:23 +0000
+To: linux-wireless@vger.kernel.org
+From: Jaeyeong Lee <lee@jaeyeong.cc>
+Cc: Ping-Ke Shih <pkshih@realtek.com>
+Subject: [PATCH v2] wifi: rtw89: release PNO packet offloads on setup failure
+Message-ID: <20261231.rtw89-pno-v2.2554c1941c230336@jaeyeong.cc>
+In-Reply-To: <dcbf7b311a7b49c6bdcd61c62c06a3af@realtek.com>
+References: <20261227.bug22.266b48aad3bde087@jaeyeong.cc> <dcbf7b311a7b49c6bdcd61c62c06a3af@realtek.com>
+Feedback-ID: 177356447:user:proton
+X-Pm-Message-ID: b0fa2a8103dec21b6ce8f187fb1893491f996829
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -71,49 +64,90 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-The driver tells the firmware that every station uses management frame
-protection, even when it does not. Firmware 20261126 answers block ack
-requests itself, so on a network without protection those answers go out
-encrypted. My router ignores them, nothing is aggregated and the speed
-collapses.
+PNO setup can allocate wildcard and per-match packet-offload IDs before
+a later allocation or channel-list command fails. The wildcard helper
+can also fail after allocating IDs for earlier bands.
 
-Tell the firmware what was negotiated.
+The wildcard-helper failure, probe-request allocation failure and
+channel-list command failure paths return without releasing the IDs
+already allocated. Per-match list entries can remain allocated too.
+Subsequent setup can lose track of these resources.
 
-On 7.4 with that router, an MT7925 card goes from about 60 Mbit/s up and
-80 down to over 400 up and 800 down.
+Run the existing release helper on these failure paths, as is already
+done for packet-offload information allocation and command failures.
+Mark each wildcard ID unused after deleting it so later cleanup cannot
+attempt to delete that ID again.
 
-Fixes: 00e1ca0cad2e ("wifi: mt76: mt7925: set mt7925_mcu_sta_key_tlv according to link id")
-Signed-off-by: Devin Wittmayer <lucid_duck@justthetip.ca>
+This issue was found with static analysis.
+
+Fixes: c0bc1bce12e4 ("wifi: rtw89: wow: add WoWLAN net-detect support")
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
 ---
-Group keys have no station, so they keep the old value.
+LLM assistance was used for the patch and commit message.
 
-This applies with or without my pending block ack series. The mt76 tree
-needs both: with this patch alone the download only reaches about 110 to
-160 Mbit/s.
+Changes in v2:
+- Rebase onto rtw-next (ce5f3ec3f7a0).
+- Add Ping-Ke Shih's Acked-by.
+- Send the hardware-scan cleanup change as a separate patch.
 
-Tested with an MT7925 PCIe card in two machines and a Netgear A9000 at USB
-2.0 and 3.0, with and without protection. An MT7927 shows no clear change.
+ drivers/net/wireless/realtek/rtw89/wow.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
- drivers/net/wireless/mediatek/mt76/mt7925/mcu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/drivers/net/wireless/realtek/rtw89/wow.c b/drivers/net/wireles=
+s/realtek/rtw89/wow.c
+index 91fbb6d..6653320 100644
+--- a/drivers/net/wireless/realtek/rtw89/wow.c
++++ b/drivers/net/wireless/realtek/rtw89/wow.c
+@@ -1472,8 +1472,10 @@ static void rtw89_fw_release_pno_pkt_list(struct rtw=
+89_dev *rtwdev,
+=20
+ =09for_each_set_bit(idx, rtwdev->supported_bands, NUM_NL80211_BANDS) {
+ =09=09wildcard_pkt_id =3D scan_info->wildcard_pkt_id[idx];
+-=09=09if (wildcard_pkt_id !=3D RTW89_SCANOFLD_PKT_NONE)
++=09=09if (wildcard_pkt_id !=3D RTW89_SCANOFLD_PKT_NONE) {
+ =09=09=09rtw89_fw_h2c_del_pkt_offload(rtwdev, wildcard_pkt_id);
++=09=09=09scan_info->wildcard_pkt_id[idx] =3D RTW89_SCANOFLD_PKT_NONE;
++=09=09}
+ =09}
+=20
+ =09list_for_each_entry_safe(info, tmp, pkt_list, list) {
+@@ -1497,16 +1499,20 @@ static int rtw89_pno_scan_update_probe_req(struct r=
+tw89_dev *rtwdev,
+=20
+ =09ret =3D rtw89_hw_scan_append_wildcard_probe_req(rtwdev, rtwvif_link,
+ =09=09=09=09=09=09      rtwvif_link->mac_addr, true);
+-=09if (ret)
++=09if (ret) {
++=09=09rtw89_fw_release_pno_pkt_list(rtwdev, rtwvif_link);
+ =09=09return ret;
++=09}
+=20
+ =09for (i =3D 0; i < num; i++) {
+ =09=09skb =3D ieee80211_probereq_get(rtwdev->hw, rtwvif_link->mac_addr,
+ =09=09=09=09=09     nd_config->match_sets[i].ssid.ssid,
+ =09=09=09=09=09     nd_config->match_sets[i].ssid.ssid_len,
+ =09=09=09=09=09     nd_config->ie_len + sizeof(basic_rate_ie));
+-=09=09if (!skb)
++=09=09if (!skb) {
++=09=09=09rtw89_fw_release_pno_pkt_list(rtwdev, rtwvif_link);
+ =09=09=09return -ENOMEM;
++=09=09}
+=20
+ =09=09skb_put_data(skb, basic_rate_ie, sizeof(basic_rate_ie));
+ =09=09skb_put_data(skb, nd_config->ie, nd_config->ie_len);
+@@ -1556,6 +1562,7 @@ static int rtw89_pno_scan_offload(struct rtw89_dev *r=
+twdev, bool enable)
+ =09=09ret =3D mac->add_chan_list_pno(rtwdev, rtwvif_link);
+ =09=09if (ret) {
+ =09=09=09rtw89_err(rtwdev, "Update channel list failed\n");
++=09=09=09rtw89_fw_release_pno_pkt_list(rtwdev, rtwvif_link);
+ =09=09=09return ret;
+ =09=09}
+ =09}
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-index 7e64d05df5ea..993722bebf38 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/mcu.c
-@@ -1896,7 +1896,7 @@ mt7925_mcu_sta_key_tlv(struct mt76_wcid *wcid,
- 	sec = (struct sta_rec_sec_uni *)tlv;
- 	sec->bss_idx = mconf->mt76.idx;
- 	sec->is_authenticator = 0;
--	sec->mgmt_prot = 1; /* only used in MLO mode */
-+	sec->mgmt_prot = sta ? sta->mfp : 1;
- 	sec->wlan_idx = (u8)wcid->idx;
- 
- 	if (sta) {
-
-base-commit: 238127baf88779c7d6c4656baca0882affd8276d
--- 
-2.56.1
+base-commit: ce5f3ec3f7a011efd8c840e40d880b1cb47cda6a
 
