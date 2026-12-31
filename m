@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798701887;
-	b=MDHGuqIdkgfw0YUxnpIiLiLWke+PlqbilpupFAiwC4SGqTle4dyIHF5QMCEpSH/QVoCE
-	 sPOM18rVC7OrGleNgt0NbYXhF4KA2sRnPhesW9Aq2zm23nlRRBgpXbLBbTudNT68iSjVj
-	 3z+jwjq4cZarT9jcDkSmoj7O6mN3y+55Q0luQ4cBnAIFAGx8LQOrcypNPMbkxoxZx3PRV
-	 RrTzmhfUuSTSnGBHlDslOudleh0m8PphtL97M3TSab1aYpMr5IYKQUZ1U9rHuDS4Z13xO
-	 hFTZz4slNUUWkx50OOqfl3BdbtDse12D4ftURet0N4k8mbJHZp+rZfpO8X/gvwCKbnw==
+	t=1798701927;
+	b=GbN7gvppCFJRg/jR7+Et0kVgOrFwRKN9b03uBHlTf5T7nN1aIjnJeVfL3XO0x2KcSZpu
+	 rPViwczS9ZVSJM1u7kXfGfKLe0uXMfANj32Ras5GsjXyVlQ8SSB7vx0GoJIGgyZknf26l
+	 4JnM6kFGUbGw6eoN56+kYLELGUk7bTVzUSnqmvSnSrti2n1hz/nihbNQYvUdLa5x6CsUb
+	 6+3kTJ7cUm6b1AovjzuYcQx3gu1YKOPw8Q1lNVmyfF1xXEtzbv7TuQwKbdDakeGou92Fw
+	 KKdf9AwbLWkqmCItjwnDbfWAqIP1Rc7sXpwxRElEMwWD1TUEEwe2sXnhSsLmI1jX5hw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798701887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798701927;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=J18mb7aXI5rl03NSF1eQ4wB5qdhRi7b1AUXfBJwlH2M=;
-	b=wZALp8iC2+HJnpdN4HrjhAfOdgw08xLXmo6p8sPkzRl5UcgP6vEjUnc96tfF5HSSO9VB
-	 WG8FzrKpZm6UZ1AkRcrblnRoXaftXBVK70/350+01N6Tc6E+09jmIbzg8sn8MI1AHb+7j
-	 RyHCCXzXtzVTQ+jnR3XAFqEMMBd2FOu0X74DuXR38R4lQwYRMv82xqOv9f/x/w9otcAzB
-	 VZTnPiD0t1LMZofvNgEEnZqMZFIwCLsY+azatPmjfUY4ofdcE00mgjkXmwaLY4662XKL5
-	 GKzQ75wD0/ZMInvKlTI0c1mnrXfRFTdPo6Ai7e4y6oihXpM75BltiL2Ej9qXC2gnBbQ==
+	bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=;
+	b=By/CC1qi2r9+kHpDQKNinENb56O5/+utdo/SMMCLNaB8E9FY405J57ee+aBLX9VXBSX1
+	 gdVmNRRvVq1LcxolaAVGtZwPHnq+AJjNzl7+8oks79tUg2yRWI/r8Kyv00JxCXFtQ08xD
+	 yF4+4d6LHuO1S26NX4emWitvMrtsIpGxghXM9y0jw726r/PPMVWPuBCWB8+Ei+uPp7MkU
+	 EC1FmrmM32CoIyscSi1ibdo7wb7QaOJZN8bPaQ2MI4CeBo8AcDOrVyvJHGXFQJL1IzLMw
+	 UH59dXC/W2Ny2rwtUqufmHOM5PJDDuLNlhaAiFZH/u52l5/MycJygIT/mx/adk4Z15Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OznA9rNu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQZ0IQaf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE70D606A31F
-	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 07:24:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE70D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E58C2606A31F
+	for <linux-wireless@vger.kernel.org>; Thu, 31 Dec 2026 07:25:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E58C2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OznA9rNu
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6d353b3a710so8553603a12.1
-        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 23:24:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798701885; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eQZ0IQaf
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c56bf0629c1so1291207466b.1
+        for <linux-wireless@vger.kernel.org>; Wed, 30 Dec 2026 23:25:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798701925; cv=none;
         d=google.com; s=arc-20260327;
-        b=HmBuJmhRFZv9tkt6NP/6lqWppbrE9RAH0FoXpSj6uVwgRwaHzUEg4RNCI3DomF5qNp
-         EVwqcKtDO+IF3WEUq9hj4K47DFqLsI/rxgUvz8y8ca/NjVoSgjz2ZwR0aleEkrCK4B9b
-         O8AedN8O3sfQZRtsOoRB//TGM7wEA0xDZoPkg+P+JBQ+2x3kh5hJNs2/w31gi4WOfAoO
-         gBO4unWwQ7yFTGgM6poNkbM8FPPkntCk8LUSgnA+rXyXP3bxenziT2fwFIIZlt7wgRgL
-         sCtkfGr3kERDq8AkgK0vplquQX18LvnzUCr1LUvlwik3m1v15hLU4nh0qCDrtisp7FaJ
-         T3Bw==
+        b=ULqTW7wW/re3Y0PxnGqAMHbbD9Y83SOUpdudBzYD+Lc6beqOcVmhD5V5m1393qEM7C
+         ++2EdODzw/7SkI/0OEfzdA2T8xf0I+TreHxiZKWulE4X7pBbUiPUEwQc0BqmfbAH2Gcd
+         YomwpOcaTMo4J0tt/g59glXMQFloc2Q/2CSaeXZUbO8ulBSJLqUxhCqsoj+CBoK5mlA8
+         IrivtWi9IFfUl8BaiB3pEu+puR8uyFMSMe9XZsDF96Ye1thHwRz/+StRecCYO9Vv4ZbJ
+         fb3oidFtgZPlBw9G98dyh+QGbxrWMGPvi5FnndRaWWgsZCTX2ZTzHhTxkVR9RV3ZmKuY
+         K0vA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:in-reply-to:references
          :mime-version:dkim-signature;
-        bh=J18mb7aXI5rl03NSF1eQ4wB5qdhRi7b1AUXfBJwlH2M=;
-        fh=QXaJVicfkm6yzmgioL5jsiJrEC3s2ivH2mtEGQX0nNY=;
-        b=CXtd+Pwi6Gy0zVAMe12VrJCC9V4JO7z90Nl0ED+KBt5W6MlkxaEyMW2unhMSLdKgUl
-         Q+rnvXCmtJpWv6oU/aABee/p6WKx0yNJvc1WuQRYWK/As9YU/3ruUR3UgsGCRIVaZms2
-         Hs9BUMrXtidFvIKkncUSCf+ZTAjbfieY3PC2kq+maV99b4BgZWfc6VOhB61H7qD3iCyg
-         jl4A76kFc+Br+7GtNOtuOkiFQFBxQ87js25Dy71dJqC2FoBfA1hfReMS+++fx2CCiSrD
-         StXG3D2iB+a1jSCJY5wUr0A3teNIey2plCfHe5iujEiwzXXQFCwS6V/p+Z05SOhHqSEv
-         PObw==;
+        bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=;
+        fh=jqlevUZOJHRAILil5HpT3IhvDmhxOJCqCX69quB8qQY=;
+        b=h7GlK8L1yljexn/A/o3OflOnr2KaMmLFVGFczHzVUwjrzF061m4OMplMaR4ss+Lcz4
+         NbAo2Z4QGI7UjRyuGPBgJ1F4w/lvE+39UO8yqgbvnl9N4QA+q0a35fjed4CsjDyf0SSJ
+         /uOkMbNR78sfxtt1vStGqttqBJxTn2fZ8Jp/A8AyJya50sePBOkkfwR+eNbsTgC9FQBx
+         lQyV8N3EwLn2i2U413N2XDn7B0pI9RW49Es5ReCSvX0+bCJ18AJtlyjXdTfak7Xj3tVC
+         460anhNOl3qjw16N3DzgEBwckd+jywf6HsHwxk3oJazO9vrqg8rmDAKcKdjkzLdZX2k8
+         VvCw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798701885; x=1799306685; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798701925; x=1799306725; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J18mb7aXI5rl03NSF1eQ4wB5qdhRi7b1AUXfBJwlH2M=;
-        b=OznA9rNuoiwvX5O0S9ywfCqnZny5OxEx8Z+D0aOdzkWziaKqgmBEUT+5rOnIUxWWQh
-         rHXo8MFQwxeBn31Le5qFtwWP27CRMK7jzi5pMtnKXlmZn5z4xQ3L5NQtF3dE1TF54c51
-         PdKeE34Ehs7vqILhFSmMUX7HSe3XMxsBKNeR9awSiI2Ptgcsdut5SqBumlZ36RBK2yTz
-         YoCbIz0sGHeHK7DXih87Y3PnXUCrs8MaZeCyy16WXgF4brR6wbBj72LyGMkYep/w/aoJ
-         g3ixORsXTNu+6n9Fmj29m02PvL5zs/UMTp+KJH06YAYWpDHjjhjMMMyU1ZDEdsgpgJRb
-         OhVQ==
+        bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=;
+        b=eQZ0IQafK+UuegvVK9VkjhjILKlvKAXjtlVAWa/av0MZrpD1E5yPo1xVSVmtMLgIh4
+         BizXsfp8/0b5baCQQwJ/mM+7hmLcWzpnrOiN36xhQ2Z9wiWmdwIMi02GcI1jdcs6HqwS
+         DD2DDgvJTwPiwjAQrqK3XLkZGKUmkgec2CQAQFNNDDdEh3bDCTbnfit1LBoPA1q9mI9g
+         vUX6IgNh5yQpjZ5NrQdPzPqHMMBTtRycftj3qnNcy5rvX69Twi+321Ye+0Jv8giIBIQC
+         1/xgZaQ0hluGgYsX8o7j9g08gpzGB2Q3iRqVuZDfNRAFU8CH3q+S4qX/cQfonXU6KHqe
+         xtFg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798701885; x=1799306685;
+        d=1e100.net; s=20260707; t=1798701925; x=1799306725;
         h=content-type:cc:to:subject:message-id:date:from:in-reply-to
          :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=J18mb7aXI5rl03NSF1eQ4wB5qdhRi7b1AUXfBJwlH2M=;
-        b=TNR6SQioPJeE6RmXxyHbB1GFHwcpfC/cGURSa5QvJKKQoOBVwNG8kra1N0Lb4ZMFrS
-         Xl8YypW4RWMQetSsE6l3qfYUFyhwlfHkiKBySpMvga0QA5i66Zoblz4jXJXS7MglZ5s2
-         lzdvhxWj6/puZwfloBvrDgde+JD2try0SZXxEKJDLE5WA81E2Jh6y8dAHN6QCKxkwC/0
-         Dl+vjS0f5836rSmnR/bfl42xBV5N4QGHYkzcSdpaaiqjTRHUxED35X5AHAIHgSnMd8N6
-         maFzym/pvUaFbAyE+mNUgJBR5bj1T+EcetdtPtfga64v2p6i+Ora0yJyevq+ON/MECDk
-         UqVw==
-X-Forwarded-Encrypted: i=1; AL+hErHz50DTdsMJFLNBccsG2S5/Laje5s59ef55D5B72Wu4+wABhKFERO1QFzV3/XJ7KgwmHxqAbOFXStFxeVWlVw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFo5UTAfo00mUuljsAeUhTzBi1tug6SqEj+hfQImatf2MN2/aR0
-	6Y60KLuADgK3+n91j+ex6MnWRgLBIXQYMb0oJW6y5l0glk4IhzEV/EW10PkfRAlt+VFGVe44Dbt
-	ZwnZDBvr2sA2wKJjHE4Bm4zY8jQyDtEU=
-X-Gm-Gg: AZFdTZfL9G+JHzy3eNnaRp0OxmUUYJkmGAvhbr8KwLrPLnXr1uzI8rgSHKcEvDc0gNm
-	rbORE3+sAv8iQM/z2lzRFW9J/q5bw6wldFj9v1jnY1idKemcPrAeIZVcs0CFcEwS5aQmM87U4WX
-	UK9TWuJcKh5aR+GLjOnWTVHyMd6scsvgMY6Cp4HlsI+PRHfBG1P3jalXx6y15qdr9qCxD5BwpWD
-	rDEXIuUk63324AqTVllEF6dN44KlftoKR+d2hKcNIzq2CoOIN9xMYo76KWvO1aNimpn3rhekXZx
-	s2F6soMiOlJ+XcrVxDBd8By/lP8M0eQxVlzXJY1GS+lvqTLH7g53z+Y9042El2v275yMZNyx6IS
-	lUGvSotfBKI95LE0dgWZe/mWNyOIgnXhVEeIINELvYxGv0U+4Kkg8PDhUoERp91aOhLd9duZVAK
-	NPhiI=
-X-Received: by 2002:a05:6402:1d4d:b0:6d3:c664:4b0b with SMTP id
- 4fb4d7f45d1cf-6d3c6644da8mr14381990a12.42.1798701884986; Wed, 30 Dec 2026
- 23:24:44 -0800 (PST)
+        bh=1hk8vms16slJbSUM3R55E6wbIAn+Hss8tEFMPyNg4NI=;
+        b=Q0tdISiQP1x6azcR7tKTHZ8AMdDMoK4SIZpslqtzrGaxMpdZS3nEnWRcJzt/DqTnU+
+         WX2Nl0hygvrNhAlM3fDDKRYPVYnbZbsl8IEIt7WxoImpXZZN64xG/espiRTIIdN6ZHzX
+         NeiOQLSW8RLO0hzdyfsQyWjai6Qjt2SnZRP0bniJ7iI01cHFaTNhDRIbgKMMDtTEQDUr
+         4RAyk52IX+V0xA/oFNZ5CPToTg2/aaJTFs6rdSqZdQjITjyqMI/j25cnNrLdLbEH3vfI
+         ckC3A/w8Qp+lwnUtReypW6Y79fRAYAXlO7Vgr9IGkfjjiVPQZ6Ponm1OW+UPD49LYz5j
+         quDw==
+X-Forwarded-Encrypted: i=1; AL+hErGWPAyngPke4/RaA4YW6vV2Jb4hZIwyjkUzrccjiCpJCw2WUFNTH7dELsthhe0feybVcXwqVBrrEZKFST4quw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgB6CAp54sY7n7e2ZnJ/sjgPQplKlqiL3ulzk8FH9bu0uYuc1H
+	ZP1cq+vQ3+Ne2jkB9r2OXplPMmgyFnMBUpC6IJx2PHuHvvIvOl7kWJfLvx6yWQ5CQqeyl5OyEQf
+	oWZclmXxcek+uZYN7n0Ek7cs9X9+yqT4=
+X-Gm-Gg: AZFdTZcYiPo9Ju5idGLUHruryVcvHVlvaqSrT1Fp17ElU8gY/yPm8cGpZpUf/8cUOU4
+	OeCyvM8mYLUCcd5YKt4e1OQXvi1MXAI4ynUZAHqvRQ9a+W6/jhxyux5QrxTliwN77DvjBZFJGXV
+	Llw5pCiuAMPc7SB/GXuS/ObTC/yuM/Eg4C+xAWRc/uyRCzoe9cmpi2FWRrvAUNTIZVX45neaHg8
+	cwET1WrAwU5jk3mHP6mrpRQPnA3+XnWe6sfT3e3GwaIrr7yl+OJMIUJ/k2NZpHrkB9e/W9+IGTm
+	xjjeD+p2k51cDT0M3tf/D2UywtezQJCLXkY/tgEvBlDRorETm/YtsPAiRBCCD4W0LhP3iPDVlFd
+	kZV5gMD3Yr7qTgUqkknt/SyCC5Enq1L8sy/+x4o0CL4WDdUQiuQiCDCgK
+X-Received: by 2002:a05:6938:e051:20b0:c5a:7648:40c9 with SMTP id
+ a640c23a62f3a-c5a764841f9mr327578766b.20.1798701925127; Wed, 30 Dec 2026
+ 23:25:25 -0800 (PST)
 X-Mailing-List: linux-wireless@vger.kernel.org
 List-Id: <linux-wireless.vger.kernel.org>
 List-Post: <mailto:linux-wireless@vger.kernel.org>
@@ -104,55 +103,26 @@ List-Unsubscribe: <mailto:linux-wireless+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-wireless+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261229071909.3793879-1-wens@kernel.org>
-In-Reply-To: <20261229071909.3793879-1-wens@kernel.org>
+References: <20261230061619.22539-1-wens@kernel.org>
+In-Reply-To: <20261230061619.22539-1-wens@kernel.org>
 From: Ping-Ke Shih <pkshih@gmail.com>
-Date: Thu, 31 Dec 2026 15:24:32 +0800
-X-Gm-Features: Aa3M54rU05ZO0aJUnSzs1r4z_IKHGe_LVkSxtKefFdTsa4wladupMa_wreqaSO4
-Message-ID: <CAHrRpun5HB4MJ+BE5gP3B00Jj9khPwpcx=9tkH-+2rmDBc14Ug@mail.gmail.com>
-Subject: Re: [PATCH v2] wireless-regdb: Update regulatory info for Saudi
- Arabia (SA)
+Date: Thu, 31 Dec 2026 15:25:12 +0800
+X-Gm-Features: Aa3M54oUuLVLfPKdrkEacH_5JI3atNfxam_klAwM9CFXDzFX3Kx3tDTCOcK8UJs
+Message-ID: <CAHrRpum7nQB1Y0_UcWf7pw7xBzQG=wh5J+MoTCJx8ySedmts4g@mail.gmail.com>
+Subject: Re: [PATCH] wireless-regdb: Add AUTO-BW to 5150-5350 MHz for India (IN)
 To: Chen-Yu Tsai <wens@kernel.org>
 Cc: wireless-regdb@lists.infradead.org, Ping-Ke Shih <pkshih@realtek.com>, 
-	linux-wireless@vger.kernel.org, Mohammad Alhomoud <moalhomo@gmail.com>
+	linux-wireless@vger.kernel.org, 
+	Aashish Sharma <aashish.sharma007.as@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 
 Chen-Yu Tsai <wens@kernel.org> wrote:
 >
-> Mohammad reported that the country SA entry was missing a rule for the
-> 5725-5875 MHz band.
+> Add AUTO-BW to 5150-5350 MHz rules so that the two bands can be combined
+> and used together for a 160 MHz wide channel.
 >
-> Besides the missing entry, the existing 2.4 GHz and 5 GHz entries are
-> using old band ranges that line up with the channel boundaries, not the
-> actual band boundaries commonly used in regulatory text. Also, some of
-> the power limits are incorrect, and indoor restrictions are missing on
-> the lower 5 GHz bands.
->
-> Update the rules to follow the regulatory text and references:
-> - Band boundary frequencies and power limits use numbers from the text
-> - 5150-5250 MHz bumped to 200 mW
-> - 5150-5250, 5250-5350 MHz bands gained NO-OUTDOOR flag
-> - 6 GHz band reduced by PSD to 200 mW then further reduced by 3 dB
->   for lack of TPC
-> - Missing 5.8 GHz and 60 GHz bands added
-> - wmmrule=ETSI added (per EN 301 893 in RI117)
->
-> Also update the URL to match the updated domain name, and add the URL
-> for RI117, which gives the technical restrictions and applicable ETSI
-> standards.
->
-> Reported-by: Mohammad Alhomoud <moalhomo@gmail.com>
-> Closes: https://lore.kernel.org/wireless-regdb/CAEAEWWvOXxk=Bu0=F233pDiOQh-Yg7upu4d8NrcfyY2DWPKf=g@mail.gmail.com/
+> Reported-by: Aashish Sharma <aashish.sharma007.as@gmail.com>
+> Closes: https://lore.kernel.org/wireless-regdb/CANTG8c2Zr-WD9EiwbpAoksE99TuMngKtkM5jqJDCLqLMCftRUg@mail.gmail.com/
 > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
 Reviewed-by: Ping-Ke Shih <pkshih@realtek.com>
-
-> +       # Client max is 250 mW, capped at 200 mW by 10 mW/MHz PSD at 20 MHz;
-> +       # RI117 also mandates TPC, so 3 dB less without TPC
-> +       (5925 - 7125 @ 320), (100 mW), NO-OUTDOOR
-
-Not sure if you intentionally keep this unit in mW? Other rules with 3
-dB reduction are
-in unit of dBm. (Not really matter)
-
-Ping-Ke
